@@ -1,0 +1,20 @@
+{
+  "name": "senaryo-sende",
+  "version": "0.1.0",
+  "description": "Senaryo Sende: seçimlere dayalı, three.js ile çalışan etkileşimli hikâye oyunu",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "private": true,
+  "type": "module"
+}

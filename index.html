@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Senaryo Sende</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="stage"><canvas id="gl"></canvas></div>
+<div class="vignette"></div>
+<div id="fade"><div id="card" class="serif"></div></div>
+<div id="toast"></div>
+<div id="top">
+  <div class="t"><span id="topTur">Etkileşimli dizi</span><b class="serif" id="topAd">Senaryo Sende</b></div>
+  <span><button id="restart" style="display:none">Baştan</button> <button id="toMenu" style="display:none">Dünyalar</button></span>
+</div>
+
+<div id="play">
+  <div class="dlg" id="dlg">
+    <span id="who" class="narr">Anlatıcı</span>
+    <div id="text"></div>
+    <div id="hint">devam etmek için dokun</div>
+    <div id="choices"></div>
+  </div>
+</div>
+
+<div class="overlay" id="menu">
+  <div class="menuin">
+    <h1 class="serif">SENARYO <span>SENDE</span></h1>
+    <p>Bir dünya seç, başrole geç. Kararlarını sen verirsin; hikâye bildiğin dizi gibi de bitebilir, raydan çıkıp bambaşka bir şeye de dönüşebilir.</p>
+    <div class="who"><span>Başrol: <b id="whoAd"></b></span><button id="editProfil">Avatarı düzenle</button><button id="openKol">Koleksiyon</button><button id="openKur">Kurallar</button></div>
+    <div id="worlds"></div>
+    <div class="foot">Bütün hikâyeler ve karakterler özgündür. Her son sana koleksiyonluk bir ödül bırakır; bazılarını avatarına takabilirsin.</div>
+  </div>
+</div>
+
+<div class="overlay" id="profil">
+  <div class="pcard">
+    <h2 class="serif">Başrol kim?</h2>
+    <p>Kendini yarat. Hikâyelerde karakterler sana bu adla seslenecek.</p>
+    <div class="tabs" id="pTabs"></div>
+    <div id="pBody"></div>
+    <button id="pOk">Sahneye çık</button>
+  </div>
+</div>
+
+<div class="overlay" id="kurallar">
+  <div class="kolin">
+    <h2 class="serif">Kurallar ve ipuçları</h2>
+    <ol>
+      <li>Metne ya da sahneye dokununca hikâye ilerler. Karar anında iki ya da üç seçenek çıkar.</li>
+      <li>Kararlar geri alınmaz. Bazıları hemen sonuç verir, bazıları hatırlanır ve bölümler sonra karşına çıkar.</li>
+      <li>Takılırsan karar ekranındaki “İpucu göster”e dokun. İpucu yolu söylemez, yalnızca neyin değişeceğini sezdirir.</li>
+      <li>Her hikâyenin birden çok sonu var. Her son koleksiyonuna ayrı bir ödül bırakır; bazı ödüller avatarına takılır.</li>
+      <li>Hikâye kendiliğinden kaydedilir. Çıkıp sonra geldiğinde kaldığın yerden devam edersin; “Baştan” ile sıfırlarsın.</li>
+    </ol>
+    <button id="kurKapat" style="width:100%;margin-top:10px;border:0;border-radius:14px;background:var(--gold);color:#1a1405;font-weight:800;font-size:15px;padding:12px">Anladım</button>
+  </div>
+</div>
+
+<div class="overlay" id="kol">
+  <div class="kolin">
+    <h2 class="serif">Koleksiyon</h2>
+    <p id="kolNote"></p>
+    <div id="kolList"></div>
+    <button class="ghostb" id="kolKapat" style="width:100%;margin-top:12px;border:0;border-radius:14px;background:var(--gold);color:#1a1405;font-weight:800;font-size:15px;padding:12px">Kapat</button>
+  </div>
+</div>
+
+<div class="overlay" id="end">
+  <div class="endcard">
+    <span id="endTip">Klasik son</span>
+    <h2 class="serif" id="endAd"></h2>
+    <p id="endText"></p>
+    <div id="endOdul"></div>
+    <p id="endCount"></p>
+    <div class="row"><button class="p" id="again">Başka bir yol dene</button><button id="endMenu">Dünyalar</button></div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

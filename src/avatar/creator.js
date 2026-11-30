@@ -1,0 +1,40 @@
+import { WORLDS } from '../stories/index.js';
+import { realEnds } from '../engine/progress.js';
+import { S } from '../engine/state.js';
+import { profil, saveProfil, SACLAR, KIYAFET, TENLER, GOZLER, SACMODEL, AKSLAR } from './profil.js';
+import { hex } from './faceTex.js';
+import { buildMe } from '../scene/stage.js';
+import { els, $ } from '../ui/dom.js';
+import { showMenu } from '../ui/menu.js';
+
+// Avatar yaratma ekranı ("Başrol kim?").
+const pf = { o: $('profil'), tabs: $('pTabs'), body: $('pBody'), ok: $('pOk') };
+// Hikâye sonlarından kazanılan aksesuarlar.
+const earnedAks = () => { const s = new Set([null]); for (const w of WORLDS) for (const id of realEnds(w)) { const od = w.nodes[id].odul; if (od && od.aks) s.add(od.aks); } return s; };
+const TABS = [
+  ['Ad', () => { field('Adın'); const i = document.createElement('input'); i.id = 'pAd'; i.type = 'text'; i.maxLength = 14; i.autocomplete = 'off'; i.placeholder = 'Adını yaz'; i.value = profil.ad;
+      i.addEventListener('input', () => { profil.ad = i.value; }); i.addEventListener('keydown', e => e.stopPropagation()); pf.body.appendChild(i);
+      chips('Sana nasıl hitap edilsin?', [['h', 'Hanım'], ['b', 'Bey']], 'hitap'); }],
+  ['Yüz', () => { sw('Ten', TENLER, 'ten'); sw('Göz rengi', GOZLER, 'goz'); }],
+  ['Saç', () => { chips('Saç modeli', SACMODEL, 'sacModel'); sw('Saç rengi', SACLAR, 'sac'); }],
+  ['Kaş ve kirpik', () => { chips('Kaş', [[0, 'İnce'], [1, 'Orta'], [2, 'Kalın']], 'kas'); chips('Kirpik', [[0, 'Yok'], [1, 'Doğal'], [2, 'Dolgun']], 'kirpik'); chips('Eyeliner', [[false, 'Yok'], [true, 'Var']], 'liner'); }],
+  ['Makyaj', () => { chips('Ruj', [[0, 'Doğal'], [1, 'Pembe'], [2, 'Kırmızı'], [3, 'Bordo'], [4, 'Şeftali']], 'ruj'); chips('Far', [[0, 'Yok'], [1, 'Kahve'], [2, 'Mor'], [3, 'Mavi'], [4, 'Altın']], 'far'); chips('Allık', [[0, 'Yok'], [1, 'Hafif'], [2, 'Belirgin']], 'allik'); }],
+  ['Kıyafet', () => { sw('Kıyafet rengi', KIYAFET, 'renk'); const e = earnedAks(); chips('Aksesuar (hikâye sonlarından kazanılır)', AKSLAR, 'aks', v => !e.has(v)); }]
+];
+let tabI = 0;
+function field(t) { const l = document.createElement('label'); l.textContent = t; pf.body.appendChild(l); }
+function sw(label, list, keyName) { field(label); const box = document.createElement('div'); box.className = 'sw';
+  for (const c of list) { const b = document.createElement('button'); b.style.background = hex(c); b.setAttribute('aria-label', label); if (profil[keyName] === c) b.className = 'sel';
+    b.addEventListener('click', () => { profil[keyName] = c; drawTab(); buildMe(); }); box.appendChild(b); } pf.body.appendChild(box); }
+function chips(label, list, keyName, locked) { field(label); const box = document.createElement('div'); box.className = 'chips';
+  for (const [v, t] of list) { const b = document.createElement('button'); b.textContent = t; if (profil[keyName] === v) b.className = 'sel'; if (locked && locked(v)) { b.disabled = true; b.textContent = t + ' (kilitli)'; }
+    b.addEventListener('click', () => { profil[keyName] = v; drawTab(); buildMe(); }); box.appendChild(b); } pf.body.appendChild(box); }
+function drawTab() { pf.tabs.textContent = ''; TABS.forEach(([t], i) => { const b = document.createElement('button'); b.textContent = t; if (i === tabI) b.className = 'sel'; b.addEventListener('click', () => { tabI = i; drawTab(); }); pf.tabs.appendChild(b); });
+  pf.body.textContent = ''; TABS[tabI][1](); }
+
+export function openProfil() { els.menu.classList.remove('on'); S.creating = true; tabI = 0; drawTab(); pf.o.classList.add('on'); }
+function closeProfil() { saveProfil(); S.creating = false; pf.o.classList.remove('on'); showMenu(); }
+export function initCreator() {
+  pf.ok.addEventListener('click', closeProfil);
+  $('editProfil').addEventListener('click', openProfil);
+}

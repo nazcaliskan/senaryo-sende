@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Senaryo Sende</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #f5efe4; --muted: #b9b1a3; --gold: #f0b54a; --panel: rgba(14,13,18,.86); --line: rgba(255,255,255,.14); }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; background: #0b0a0f; color: var(--ink); overflow: hidden;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .serif { font-family: "Playfair Display", Georgia, "Times New Roman", serif; }
+  #stage { position: fixed; inset: 0; background: linear-gradient(#1b2a4a, #0b0a0f); transition: background 1s; }
+  #gl { width: 100%; height: 100%; display: block; }
+  .vignette { position: fixed; inset: 0; pointer-events: none; background:
+    linear-gradient(to bottom, rgba(0,0,0,.55), transparent 16%, transparent 52%, rgba(0,0,0,.82) 88%); }
+  #top { position: fixed; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; gap: 10px; }
+  #top .t { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  #top .t b { color: var(--ink); letter-spacing: .04em; text-transform: none; font-size: 17px; display: block; }
+  #toMenu, #restart { background: rgba(0,0,0,.45); border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px; font-size: 13px; font-weight: 600; }
+  #play { position: fixed; left: 0; right: 0; bottom: 0; padding: 0 12px 14px; display: none; justify-content: center; }
+  #play.on { display: flex; }
+  .dlg { width: min(680px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px 12px; backdrop-filter: blur(6px); min-height: 132px; }
+  #who { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; background: #444; color: #fff; margin-bottom: 8px; }
+  #who.narr { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+  #text { font-size: 17px; line-height: 1.5; min-height: 52px; }
+  #hint { text-align: right; font-size: 12px; color: var(--muted); margin-top: 6px; height: 16px; }
+  #choices { display: none; flex-direction: column; gap: 8px; margin-top: 10px; }
+  #choices.on { display: flex; }
+  #choices button { text-align: left; background: rgba(255,255,255,.06); border: 1px solid var(--gold); border-radius: 14px; padding: 12px 14px; font-size: 15.5px; font-weight: 600; line-height: 1.35; }
+  #choices button:hover, #choices button:focus-visible { background: var(--gold); color: #1a1405; outline: none; }
+  #choices small { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; font-weight: 800; }
+  #choices button:hover small, #choices button:focus-visible small { color: #1a1405; }
+  .overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 14px; overflow: auto; }
+  .overlay.on { display: flex; }
+  #menu { background: rgba(8,7,12,.62); align-items: flex-start; }
+  .menuin { width: min(760px, 100%); margin: auto; text-align: center; padding: 10px 0; }
+  .menuin h1 { font-size: clamp(38px, 9vw, 64px); margin: 0; line-height: 1; letter-spacing: .01em; }
+  .menuin h1 span { color: var(--gold); }
+  .menuin p { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 10px auto 18px; max-width: 520px; }
+  #worlds { text-align: left; } #worlds .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .world { text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px; border-top: 4px solid var(--c, #888); }
+  .world:hover, .world:focus-visible { border-color: var(--c); outline: none; transform: translateY(-2px); }
+  .world .tur { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+  .world b { font-size: 21px; }
+  .world .d { font-size: 13px; color: var(--muted); line-height: 1.4; flex: 1; }
+  .world .s { font-size: 12px; color: var(--ink); margin-top: 6px; }
+  .world .s i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--muted); margin-right: 4px; }
+  .world .s i.f { background: var(--gold); border-color: var(--gold); }
+  .foot { font-size: 12px; color: var(--muted); margin-top: 14px; }
+  #end { background: rgba(8,7,12,.5); align-items: flex-end; }
+  .endcard { width: min(620px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px 18px 16px; text-align: center; backdrop-filter: blur(6px); margin-bottom: 4px; }
+  #endTip { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; padding: 4px 12px; border-radius: 99px; background: #2c5a3c; }
+  #endTip[data-t="karanlik"] { background: #4a2330; } #endTip[data-t="sapma"] { background: #6a3aa8; } #endTip[data-t="komik"] { background: #8a5a12; }
+  #endAd { font-size: 30px; margin: 8px 0 8px; }
+  #endText { font-size: 15.5px; line-height: 1.55; color: var(--ink); text-align: left; margin: 0 0 10px; }
+  #endCount { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .row button { border-radius: 14px; padding: 12px; font-weight: 800; font-size: 15px; border: 1px solid var(--line); background: rgba(255,255,255,.06); }
+  .row button.p { background: var(--gold); color: #1a1405; border-color: var(--gold); }
+  #profil { background: none; align-items: flex-end; padding: 10px; }
+  @media (min-width: 821px) { #profil { justify-content: flex-end; align-items: center; padding-right: 4vw; } .pcard { width: 400px !important; max-height: 88vh !important; } }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; margin: 12px 0 2px; padding-bottom: 4px; }
+  .tabs button { flex: none; border: 1px solid var(--line); background: rgba(255,255,255,.06); border-radius: 99px; padding: 7px 13px; font-size: 13px; font-weight: 700; }
+  .tabs button.sel { background: var(--gold); color: #1a1405; border-color: var(--gold); }
+  .chips { display: flex; gap: 7px; flex-wrap: wrap; }
+  .chips button { border: 1px solid var(--line); background: rgba(255,255,255,.06); border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; }
+  .chips button.sel { background: var(--gold); color: #1a1405; border-color: var(--gold); }
+  .chips button:disabled { opacity: .4; cursor: not-allowed; }
+  .raf { text-align: left; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 16px 2px 8px; }
+  .world.soon { opacity: .5; border-top-color: #555; cursor: default; } .world.soon:hover { transform: none; border-color: var(--line); border-top-color: #555; }
+  .world .go { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #1a1405; background: var(--gold); border-radius: 99px; padding: 2px 9px; align-self: flex-start; margin-top: 4px; }
+  #ipucu { background: none; border: 0; color: var(--gold); font-size: 13px; font-weight: 700; padding: 4px 0; text-align: left; text-decoration: underline; }
+  #ipucuT { font-size: 13.5px; color: var(--gold); font-style: italic; line-height: 1.4; }
+  #kurallar { background: rgba(8,7,12,.72); }
+  #kurallar ol { text-align: left; margin: 8px 0 4px; padding-left: 20px; font-size: 14.5px; line-height: 1.5; } #kurallar li { margin-bottom: 7px; }
+  #endOdul { display: inline-block; border: 1px dashed var(--gold); color: var(--gold); border-radius: 12px; padding: 8px 14px; font-size: 14px; font-weight: 700; margin: 0 0 10px; }
+  #kol { background: rgba(8,7,12,.7); }
+  .kolin { width: min(560px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px; max-height: 90vh; overflow: auto; }
+  .kolin h2 { margin: 0 0 4px; text-align: center; font-size: 26px; } .kolin p { text-align: center; color: var(--muted); font-size: 13.5px; margin: 0 0 8px; }
+  .item { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border-top: 1px solid var(--line); font-size: 14px; }
+  .item.lock { color: var(--muted); } .item span { color: var(--muted); font-size: 12px; text-align: right; }
+  .item b { font-weight: 700; } .item.lock b { font-weight: 500; }
+  .pcard { max-height: 54vh; overflow: auto; width: min(520px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px; backdrop-filter: blur(6px); }
+  .pcard h2 { margin: 0 0 2px; font-size: 26px; text-align: center; }
+  .pcard p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; text-align: center; }
+  .pcard label { display: block; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 10px 0 5px; }
+  #pAd { width: 100%; background: rgba(255,255,255,.07); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font: inherit; font-size: 17px; color: var(--ink); user-select: text; -webkit-user-select: text; }
+  #pAd:focus { outline: none; border-color: var(--gold); }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .seg button { border: 1px solid var(--line); background: rgba(255,255,255,.06); border-radius: 12px; padding: 10px; font-weight: 700; font-size: 14px; }
+  .seg button.sel { background: var(--gold); color: #1a1405; border-color: var(--gold); }
+  .sw { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sw button { width: 38px; height: 38px; border-radius: 50%; border: 3px solid transparent; padding: 0; box-shadow: 0 0 0 1px var(--line); }
+  .sw button.sel { border-color: var(--gold); }
+  #pOk { width: 100%; margin-top: 16px; border: 0; border-radius: 14px; background: var(--gold); color: #1a1405; font-weight: 800; font-size: 16px; padding: 13px; }
+  .who { display: inline-flex; gap: 10px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: 6px 8px 6px 16px; font-size: 14px; margin-bottom: 16px; }
+  .who b { color: var(--gold); } .who button { border: 1px solid var(--line); background: rgba(255,255,255,.08); border-radius: 99px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; }
+  #fade { position: fixed; inset: 0; background: #000; opacity: 0; transition: opacity .4s; pointer-events: none; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  #fade.on { opacity: 1; }
+  #card { color: var(--gold); font-size: clamp(24px, 6vw, 38px); text-align: center; letter-spacing: .02em; }
+  #toast { position: fixed; top: 64px; left: 50%; transform: translate(-50%, -8px); background: rgba(14,13,18,.92); border: 1px solid var(--gold); color: var(--gold); border-radius: 99px;
+    padding: 7px 16px; font-size: 13.5px; font-weight: 700; opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none; max-width: 92%; text-align: center; }
+  #toast.on { opacity: 1; transform: translate(-50%, 0); }
+  #endTip[data-t="buruk"] { background: #3a4a6a; }
+  @media (max-width: 520px) { #worlds .grid { grid-template-columns: 1fr; } #text { font-size: 16px; } .world b { font-size: 19px; } }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="gl"></canvas></div>
+<div class="vignette"></div>
+<div id="fade"><div id="card" class="serif"></div></div>
+<div id="toast"></div>
+<div id="top">
+  <div class="t"><span id="topTur">Etkileşimli dizi</span><b class="serif" id="topAd">Senaryo Sende</b></div>
+  <span><button id="restart" style="display:none">Baştan</button> <button id="toMenu" style="display:none">Dünyalar</button></span>
+</div>
+
+<div id="play">
+  <div class="dlg" id="dlg">
+    <span id="who" class="narr">Anlatıcı</span>
+    <div id="text"></div>
+    <div id="hint">devam etmek için dokun</div>
+    <div id="choices"></div>
+  </div>
+</div>
+
+<div class="overlay" id="menu">
+  <div class="menuin">
+    <h1 class="serif">SENARYO <span>SENDE</span></h1>
+    <p>Bir dünya seç, başrole geç. Kararlarını sen verirsin; hikâye bildiğin dizi gibi de bitebilir, raydan çıkıp bambaşka bir şeye de dönüşebilir.</p>
+    <div class="who"><span>Başrol: <b id="whoAd"></b></span><button id="editProfil">Avatarı düzenle</button><button id="openKol">Koleksiyon</button><button id="openKur">Kurallar</button></div>
+    <div id="worlds"></div>
+    <div class="foot">Bütün hikâyeler ve karakterler özgündür. Her son sana koleksiyonluk bir ödül bırakır; bazılarını avatarına takabilirsin.</div>
+  </div>
+</div>
+
+<div class="overlay" id="profil">
+  <div class="pcard">
+    <h2 class="serif">Başrol kim?</h2>
+    <p>Kendini yarat. Hikâyelerde karakterler sana bu adla seslenecek.</p>
+    <div class="tabs" id="pTabs"></div>
+    <div id="pBody"></div>
+    <button id="pOk">Sahneye çık</button>
+  </div>
+</div>
+
+<div class="overlay" id="kurallar">
+  <div class="kolin">
+    <h2 class="serif">Kurallar ve ipuçları</h2>
+    <ol>
+      <li>Metne ya da sahneye dokununca hikâye ilerler. Karar anında iki ya da üç seçenek çıkar.</li>
+      <li>Kararlar geri alınmaz. Bazıları hemen sonuç verir, bazıları hatırlanır ve bölümler sonra karşına çıkar.</li>
+      <li>Takılırsan karar ekranındaki “İpucu göster”e dokun. İpucu yolu söylemez, yalnızca neyin değişeceğini sezdirir.</li>
+      <li>Her hikâyenin birden çok sonu var. Her son koleksiyonuna ayrı bir ödül bırakır; bazı ödüller avatarına takılır.</li>
+      <li>Hikâye kendiliğinden kaydedilir. Çıkıp sonra geldiğinde kaldığın yerden devam edersin; “Baştan” ile sıfırlarsın.</li>
+    </ol>
+    <button id="kurKapat" style="width:100%;margin-top:10px;border:0;border-radius:14px;background:var(--gold);color:#1a1405;font-weight:800;font-size:15px;padding:12px">Anladım</button>
+  </div>
+</div>
+
+<div class="overlay" id="kol">
+  <div class="kolin">
+    <h2 class="serif">Koleksiyon</h2>
+    <p id="kolNote"></p>
+    <div id="kolList"></div>
+    <button class="ghostb" id="kolKapat" style="width:100%;margin-top:12px;border:0;border-radius:14px;background:var(--gold);color:#1a1405;font-weight:800;font-size:15px;padding:12px">Kapat</button>
+  </div>
+</div>
+
+<div class="overlay" id="end">
+  <div class="endcard">
+    <span id="endTip">Klasik son</span>
+    <h2 class="serif" id="endAd"></h2>
+    <p id="endText"></p>
+    <div id="endOdul"></div>
+    <p id="endCount"></p>
+    <div class="row"><button class="p" id="again">Başka bir yol dene</button><button id="endMenu">Dünyalar</button></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+  'use strict';
+  /* ====================== HİKÂYELER ====================== */
+  const N = '*';   // anlatıcı
+  const WORLDS = [
+    { id: 'yali', ad: 'Yalıdaki Sır', tur: 'Yalı draması', sure: 'uzun bölüm · 12 dk', renk: '#e0a04a', set: 'yali',
+      ozet: 'Babaannen yalının kime kalacağını açıklayacağı gece kapı çalar: gelen, üç yıl önce seni düğüne bir hafta kala terk eden adamdır.',
+      cast: { muzeyyen: { ad: 'Müzeyyen Hanım', renk: 0x6b3f8f, sac: 0xd9d6d0, ek: ['topuz'] }, kenan: { ad: 'Kenan', renk: 0x22355e, sac: 0x2a1c14, ek: ['kravat'] },
+        hatice: { ad: 'Hatice Kalfa', renk: 0x3f7a5a, sac: 0x9a948c, ek: ['topuz', 'onluk'] }, selim: { ad: 'Selim', renk: 0x4a4f5c, sac: 0x1c1410, ek: ['kravat'] } },
+      start: 'b1', nodes: {
+        b1: { bolum: 'Bölüm 1 · Sofra', on: ['muzeyyen', 'kenan'], lines: [
+          [N, 'Boğaz’da bir sonbahar akşamı. Karahanlı Yalısı’nın uzun yemek masasında çatal sesinden başka ses yok. Babaannen bu akşam herkesi çağırdı; nedenini kimseye söylemedi.'],
+          ['muzeyyen', '{ad}, {evlat}. Doktorum bana fazla vakit vermedi. Bu gece, ben hayattayken, yalının kime kalacağını açıklayacağım.'],
+          ['kenan', 'Babaanne, böyle konuşma. Hem açıklanacak bir şey yok. Otel zinciri teklifini yeniledi. İmzalarız, hepimiz kurtuluruz.'],
+          ['muzeyyen', 'Kurtulmak mı? Neyden kurtulacakmışız Kenan?'],
+          [N, 'Kenan cevap vermiyor. Tam o sırada kapı çalıyor. Hatice Kalfa misafiri içeri alıyor ve sen nefes almayı unutuyorsun.']], next: 'b1b' },
+        b1b: { on: ['muzeyyen', 'selim', 'kenan'], lines: [
+          [N, 'Kapıdaki adam Selim. Üç yıl önce, düğününüze bir hafta kala, tek satır yazmadan ortadan kaybolan nişanlın.'],
+          ['selim', 'İyi akşamlar. Arslan Otelleri adına geldim... Merhaba {ad}.'],
+          ['kenan', 'Selim Bey’i ben çağırdım. Teklifi kendisi sunacak.']],
+          ipucu: 'Bu karar sonu değiştirmez ama Selim’in iskelede sana nasıl açılacağını belirler.',
+          choices: [{ t: 'Buz gibi davran: “Hoş geldiniz Selim Bey. Paltonuzu alayım mı?”', to: 'b1c', toast: 'Selim gözlerini kaçırdı.' },
+                    { t: 'Herkesin önünde sor: “Üç yıl önce neden gittin?”', to: 'b1c', set: 'yuzles', toast: 'Babaannen çatalını bıraktı.' }] },
+        b1c: { on: ['muzeyyen', 'selim', 'kenan'], mood: 'gergin', lines: [
+          ['selim', 'Bunu burada konuşamam {ad}. Ama konuşacağım. Bu gece. Söz.', 'yuzles'],
+          ['selim', 'Teklifimiz açık Müzeyyen Hanım. Yalnız bilmeniz gereken bir şey var: yalı on aydır bankaya ipotekli. On gün içinde borç kapanmazsa satışa gerek kalmayacak. Banka el koyacak.'],
+          ['muzeyyen', 'İpotek mi? Bu evin tapusu benim kasamda durur. Kim ipotek ettirmiş?'],
+          [N, 'Kimse konuşmuyor. Herkes Kenan’a bakıyor. Kenan ise masa örtüsüne.'],
+          ['kenan', 'Ben ettirdim. Şirket üç yıldır batık babaanne. Maaşları, senin hastane faturalarını, bu sofradaki gümüşü... Hepsini o parayla ödedim. Sen üzülme diye.'],
+          [N, 'Babaannen ayağa kalkmak istiyor, kalkamıyor. Eli göğsüne gidiyor. Hatice Kalfa koşup koluna giriyor ve onu odasına çıkarıyor.']], next: 'b1d' },
+        b1d: { on: ['kenan', 'selim'], lines: [
+          [N, 'Salonda üçünüz kalıyorsunuz. Geri çekilirken sırtın piyanoya çarpıyor; kapağın altından sararmış bir zarf düşüyor. Üstünde dedenin el yazısı: “Yalı için. Zamanı gelince.”']],
+          ipucu: 'Zarfı herkesin önünde açarsan Kenan da sandığın peşine düşer.',
+          choices: [{ t: 'Zarfı ikisinin de önünde aç', to: 'b1e', set: 'acik' },
+                    { t: 'Zarfı kimse görmeden cebine at', to: 'b2', toast: 'Sır şimdilik yalnızca sende.' }] },
+        b1e: { on: ['kenan', 'selim'], mood: 'gergin', toast: 'Kenan artık sandığı biliyor.', lines: [
+          [N, 'Yüksek sesle okuyorsun: “Bu yalıyı 1984’te bir gecede, bir kumar masasında kaybettim. Onu bana geri veren, bahçıvanımız Rıfat’tır. Karşılığında tek bir şey istedi: sessizlik. Asıl tapu mahzende, sandıktadır.”'],
+          ['kenan', 'Ver onu bana. {ad}, ver dedim!'],
+          [N, 'Kenan mektubu elinden kapıp salondan çıkıyor. Selim’in yüzü kireç gibi. “1984” dediğin anda ona bir şey oldu.']], next: 'b2' },
+        b2: { set: 'iskele', bolum: 'Bölüm 2 · İskele', on: ['selim'], lines: [
+          [N, 'Nefes almak için iskeleye çıkıyorsun. Boğaz simsiyah. Arkandan ayak sesleri geliyor.'],
+          ['selim', 'Söz vermiştim. Dinlersen anlatacağım.', 'yuzles'],
+          ['selim', '{ad}. Beş dakika. Sonra istersen bir daha yüzümü görmezsin.', '!yuzles'],
+          ['selim', 'Düğünden bir hafta önce babaannen beni buraya, bu iskeleye çağırdı. Bana tek bir isim söyledi: Nevzat Arslan. Babam.'],
+          ['selim', '1984’te deden bu yalıyı bir kumar masasında kaybetmiş. Kazanan adam benim babammış. Babaannen “o adamın oğlu bu eve damat giremez” dedi. Haklıydı. Ben de sana anlatacak yüzü bulamadım.'],
+          [N, 'Üç yıldır beklediğin cevap buymuş. Bir kumar masası; sen doğmadan önce oynanmış.'],
+          ['selim', 'Babam o geceden beri bu yalıyı istiyor. Beni de bunun için gönderdi. Ben satın almaya gelmedim {ad}. Seni uyarmaya geldim: bankadaki iş onun işi. On gün sonra yalı zaten onun olacak.']],
+          ipucu: 'Selim’e güvenirsen finalde yeni bir seçenek açılır.',
+          choices: [{ t: 'Ona inan: “O zaman bana yardım et. Babana karşı.”', to: 'b2b', set: 'selim', toast: 'Selim başını salladı. Bu sefer kaçmadı.' },
+                    { t: 'Onu kov: “Bu iskeleden bir kere gittin. Yine git.”', to: 'b2b', toast: 'Selim gitti. Giderken bir kere dönüp baktı.' }] },
+        b2b: { set: 'iskele', on: ['hatice', 'selim?selim'], lines: [
+          [N, 'İskelenin ucunda bir fener beliriyor. Hatice Kalfa. Boynundaki zincirde, kırk yıldır taşıdığı küçük pirinç anahtar parlıyor.'],
+          ['hatice', '{Kh}, babaannen uyudu. Uyumadan önce bana tek bir şey söyledi: “Sandığı {ad} açsın.”'],
+          ['hatice', 'Bu anahtarı bana rahmetli deden verdi. “Neyi açtığını sorma, günü gelince anlarsın” dedi. Kırk yıl sormadım.'],
+          ['hatice', 'Acele edelim. Kenan Bey elinde levyeyle mahzene indi.', 'acik'],
+          ['hatice', 'Kenan Bey çalışma odasında, bankayla bağıra bağıra konuşuyor. Vaktimiz var ama çok değil.', '!acik']], next: 'b3' },
+        b3: { set: 'mahzen', bolum: 'Bölüm 3 · Mahzen', on: ['hatice', 'selim?selim'], lines: [
+          [N, 'Mahzen taş, rutubet ve eski şarap kokuyor. Mum ışığında tozlu bir sandık duruyor. Hemen arkasında, duvara gömülü paslı bir demir kapı var.'],
+          [N, 'Sandığın kilidinde taze levye izleri var. Kenan denemiş, açamamış. Yukarıdan ayak sesleri geliyor.', 'acik'],
+          ['hatice', 'Anahtar kilide uyuyor {kh}. Benim elim titriyor. Sen çevir.']],
+          ipucu: 'Demir kapı seni bambaşka bir türe götürür. Aile sırrı ise sandıkta.',
+          choices: [{ t: 'Anahtarı çevir, sandığı aç', to: 'b3b' },
+                    { t: 'Önce demir kapıya bak: dedem onu neden gizlemiş?', to: 's_deniz' }] },
+        b3b: { set: 'mahzen', on: ['hatice', 'selim?selim'], lines: [
+          [N, 'Sandıktan üç şey çıkıyor: Rıfat Efendi adına düzenlenmiş asıl tapu, bir kumar senedi ve dedenin ikinci mektubu.'],
+          [N, 'Mektubu okuyorsun: “Rıfat yalıyı geri almak için bütün birikimini, teknesini, her şeyini verdi. Çünkü torununu korumak istiyordu. Müzeyyen bilmez: Hatice benim kızımdır.”'],
+          [N, 'Mum titriyor. Hatice Kalfa mektubu senden alıyor, bir kere daha okuyor, sonra duvara tutunuyor.'],
+          ['hatice', 'Ben... Ben kırk yıl bu evin hizmetçisi sandım kendimi. Baban benim kardeşimmiş. Sen benim yeğenimsin.'],
+          ['selim', '{ad}, bu tapu Rıfat Efendi adınaysa Kenan’ın ipoteği geçersiz. Ne banka ne de babam bu yalıya dokunabilir.', 'selim'],
+          [N, 'Merdivenlerde bir gölge beliriyor. Kenan. Her şeyi duymuş.']], next: 'b3c' },
+        b3c: { set: 'mahzen', on: ['kenan', 'hatice'], mood: 'gergin', lines: [
+          ['kenan', 'Demek öyle. Yalı bizim bile değilmiş. Ben kimin için batırdım kendimi?'],
+          ['kenan', '{ad}, dinle beni. O kâğıtlar ortaya çıkarsa babaannem bu gece ölür. Kocasının kırk yıllık yalanını kaldıramaz. İpotek düşerse banka dolandırıcılıktan peşime düşer. Ben hapse girerim.'],
+          [N, 'Kenan sehpadaki mumu alıp kâğıtlara doğru uzatıyor. Eli titriyor. Ağlıyor; çocukluğunuzdan beri onu ilk kez ağlarken görüyorsun.'],
+          ['kenan', 'Yak gitsin. Ne olur. Hiçbir şey olmamış gibi devam edelim.']],
+          ipucu: 'Üç yol, üç ayrı son. Babaannenin ne bildiğini görmek istiyorsan yalanı durdur.',
+          choices: [{ t: 'Bileğini tut: “Yeter ağabey. Bu ev yalanla ayakta durmayacak.”', to: 'b4', toast: 'Kenan mumu bıraktı.' },
+                    { t: 'Kâğıtları Hatice Kalfa’ya uzat: “Karar senin. Bu senin hayatın.”', to: 's_kalfa' },
+                    { t: 'Mumu ağabeyinin elinden al ve kâğıtları kendin yak', to: 's_kuller' }] },
+        b4: { set: 'bahce', bolum: 'Bölüm 4 · Sabah', on: ['muzeyyen', 'hatice', 'kenan'], lines: [
+          [N, 'Sabah. Babaannen bahçeye, kahvaltı masasına inmiş. Yüzü solgun ama sırtı dik. Tapuyu ve mektubu önüne koyuyorsun.'],
+          [N, 'Okuyor. Bitiriyor. Gözlüğünü çıkarıyor. Bahçede kuş sesinden başka ses yok.'],
+          ['muzeyyen', 'Kırk yıldır aynı çatının altında yaşadığım kadının kim olduğunu bilmediğimi mi sandınız?'],
+          ['muzeyyen', 'Gözleri onun gözleri. Yürüyüşü onun yürüyüşü. Ben onu bu evden göndermedim; yanımda tuttum. Affedemedim ama gönderemedim de.'],
+          ['hatice', 'Hanımım...'],
+          ['muzeyyen', 'Hanımım deme artık Hatice. Otur şu sofraya.']], next: 'b4r' },
+        b4r: { route: [['selim', 'b4s'], ['', 's_hala']] },
+        b4s: { set: 'bahce', on: ['selim', 'muzeyyen', 'kenan'], lines: [
+          [N, 'Bahçe kapısı açılıyor. Selim. Bir elinde babasının hazırlattığı satış sözleşmesi, öbür elinde sararmış bir kâğıt var.'],
+          ['selim', 'Müzeyyen Hanım, babamın 1984’teki o masada hile yaptığını gösteren senedi kasasından aldım. Bunu savcılığa götürürsem otel de banka da geri çekilir. Babam da beni evlatlıktan siler.'],
+          [N, 'Selim sana bakıyor. Karar yine sende.']],
+          ipucu: 'İkisi de yalıyı kurtarır. Fark, Selim’in ödeyeceği bedelde.',
+          choices: [{ t: '“Götür. Ben de seninle geliyorum.”', to: 's_imza' },
+                    { t: '“Götürme. Babanla arandaki köprüyü ben yaktırmam. Tapu bize yeter.”', to: 's_hala' }] },
+        s_hala: { odul: { ad: 'Gümüş Sofra Takımı' }, end: 'klasik', ad: 'Sofradaki Sandalye', set: 'bahce', on: ['muzeyyen', 'hatice', 'kenan'], t: 'Hatice sofraya oturuyor; kırk yıldır servis yaptığı masada ilk kez kendi tabağı var. Tapu Rıfat Efendi adına olduğu için ipotek düşüyor, banka geri çekiliyor. Kenan’ın borcu yerinde duruyor ama artık tek başına taşımıyor: babaannen yüzüğünü, sen arabanı, Hatice halan birikimini masaya koyuyor. Müzeyyen Hanım o kışı çıkaramıyor. Vasiyetinde tek cümle var: “Yalı, sofrasında oturan herkesindir.”' },
+        s_imza: { odul: { ad: 'İmzalı İfade Tutanağı' }, end: 'klasik', ad: 'İki İmza', set: 'iskele', on: ['selim'], t: 'Savcılık koridorunda yan yana oturuyorsunuz. Selim ifadesini imzalıyor, sen tanık olarak. Nevzat Arslan’ın otel zinciri bir hafta içinde tekliften çekiliyor, banka dosyayı kapatıyor. Selim’in telefonu o günden sonra babasından hiç çalmıyor. Bir akşam iskelede, üç yıl önce seni bıraktığı yerde duruyor. “Bu sefer gitmeden önce soracağım” diyor. “Kalabilir miyim?” Cevabını sezon finaline saklıyorsun.' },
+        s_kalfa: { odul: { ad: 'Pirinç Anahtar' }, end: 'buruk', ad: 'Kalfa', set: 'bahce', on: ['hatice', 'muzeyyen'], t: 'Hatice Kalfa mektubu katlayıp göğsüne koyuyor, tapuyu ise sana geri veriyor: “Tapuyla bankayı durdur. Mektup bende kalsın. Ben kırk yıldır bu evin kızıyım zaten; bunu bir kâğıdın söylemesine ihtiyacım yok.” Yalı kurtuluyor. Hatice ertesi sabah yine herkesten önce kalkıp çayı demliyor. Babaannen fincanı alırken elini bir an fazla tutuyor. İkisi de tek kelime etmiyor. Bazı sırlar söylenmeden de biliniyor.' },
+        s_kuller: { odul: { ad: 'Bir Avuç Kül' }, end: 'karanlik', ad: 'Küller', set: 'mahzen', mood: 'gece', on: ['kenan'], t: 'Kâğıtlar avucunda kıvrılıp küle dönüyor. Hatice Kalfa hiçbir şey demiyor; boynundaki anahtarı çıkarıp sandığın üstüne bırakıyor. Yalı on gün sonra Arslan Otelleri’ne satılıyor, borç kapanıyor, hesabınıza sekiz haneli bir para yatıyor. Babaannen gerçeği hiç öğrenmiyor. Hatice bir sabah küçük bir valizle bahçe kapısından çıkıyor ve arkasına bakmıyor. Yıllar sonra o otelin lobisinde kahve içerken duvarda çerçevelenmiş eski bir pirinç anahtar görüyorsun. Altında “yalının hatırası” yazıyor.' },
+        s_deniz: { odul: { ad: 'Kaptan Şapkası', aks: 'kaptan' }, end: 'sapma', ad: 'Boğaz’ın Altında', set: 'mahzen', mood: 'sualti', on: ['hatice'], t: 'Demir kapı gıcırdayarak açılıyor. Arkasında dar bir tünel, tünelin ucunda da pirinç kaplama, küçük bir denizaltı var. Üstünde “Karahanlı I” yazıyor. Kaptan koltuğunda dedenin şapkası ve bir not duruyor: “Tapular, borçlar, kumar masaları... Hepsi yukarıda kalsın. Asıl miras bu.” Hatice Kalfa şapkayı başına takıp motoru çalıştırıyor. Aile draması burada bitiyor. Yeni sezonun adı: Boğaz’ın Altında Yirmi Bin Kulaç.' } } },
+
+    { id: 'ekip', ad: 'Gece Vardiyası', tur: 'Polisiye', sure: 'kısa bölüm · 3 dk', renk: '#5aa0e6', set: 'sokak',
+      ozet: 'Ekipteki ilk gecen. Dar bir sokak, kırık bir kuyumcu vitrini ve hırsızın bıraktığı yarım bir simit.',
+      cast: { cemil: { ad: 'Cemil Amir', renk: 0x1f2f55, sac: 0x3a3a3a, ek: ['sapka', 'biyik'] }, zeynep: { ad: 'Komiser Zeynep', renk: 0x23232a, sac: 0x5a2d16, ek: ['uzun'] }, husnu: { ad: 'Simitçi Hüsnü', renk: 0xb8443a, sac: 0x2a2a2a, ek: ['onluk', 'biyik'] } },
+      start: 'n1', nodes: {
+        n1: { on: ['cemil', 'zeynep'], lines: [
+          [N, 'Ekipteki ilk gecen. Beyaz ekip minibüsü mahallenin dar sokağına giriyor. Köşedeki kuyumcunun vitrini kırık.'],
+          ['cemil', 'Çaylak, ilk vakan hayırlı olsun. Tek bir bilezik çalınmış. Kasadaki paraya dokunulmamış.'],
+          ['zeynep', 'Hırsız arkasında tek bir şey bırakmış amirim: yarısı yenmiş bir simit. Hâlâ sıcak.'],
+          [N, 'O anda sokağın ucundaki çıkmazda bir gölgenin kıpırdadığını görüyorsun.']],
+          ipucu: 'Simit seni bir insana, gölge ise bambaşka bir şeye götürür.',
+          choices: [['Simidin izini sür: köşedeki simitçiyle konuş', 'simit'], ['Gölgenin peşinden çıkmaz sokağa koş', 'golge']] },
+        simit: { on: ['husnu', 'zeynep'], lines: [
+          ['husnu', 'Vallahi komiserim, o simidi yarım saat önce Nuri Amca’ya sattım. Her gece gelir, vitrine bakar bakar gider.'],
+          ['zeynep', 'Nuri Amca seksen yaşında. Kuyumcu soyacak adam değil.'],
+          [N, 'Sokağın sonundaki bankta yaşlı bir adam oturuyor. Avucunda bir bilezik parlıyor. Seni görünce kaçmıyor.'],
+          [N, 'Adam anlatıyor: bilezik rahmetli eşininmiş. Hastane masrafı için rehin bırakmış, geri alacak parayı bir türlü bulamamış.']],
+          ipucu: 'Kanun mu, mahalle mi? Amirin birini daha çok sever.',
+          choices: [['Kelepçeyi tak: kanun kanundur', 'e1'], ['Kuyumcuyu ara, bir orta yol bul', 'e2']] },
+        golge: { on: ['cemil'], mood: 'gergin', lines: [
+          [N, 'Çıkmaz sokağa dalıyorsun. Gölge çöp konteynerlerinin arasından süzülüyor, sen peşinde.'],
+          ['cemil', 'Çaylak! Telsizini aç! Tek başına nereye gidiyorsun?'],
+          [N, 'Gölge duvarın dibinde duruyor. Ağzında bir şey parlıyor. Bu bir insan değil.']],
+          ipucu: 'Sakin kalan sürprizle, telaşlanan manşetle karşılaşır.',
+          choices: [['Yavaşça yaklaş, elini uzat', 'e3'], ['Telsizle destek iste, sokağı kuşattır', 'e4']] },
+        e1: { odul: { ad: 'İmzalı Rapor' }, end: 'karanlik', ad: 'Kural Kuraldır', mood: 'gece', on: ['cemil'], t: 'Nuri Amca’yı ekip minibüsüne bindiriyorsun. Yol boyunca kimse konuşmuyor. Cemil Amir raporu imzalarken yüzüne bakmıyor: “Doğru olanı yaptın çaylak. Ama doğru olan her zaman iyi gelmez.” Jenerik akarken fonda hüzünlü bir bağlama çalıyor.' },
+        e2: { odul: { ad: 'Demli Çay Bardağı' }, end: 'klasik', ad: 'Mahalle Usulü', on: ['cemil', 'zeynep', 'husnu'], t: 'Kuyumcu önce bağırıyor, hikâyeyi dinleyince susuyor. Bilezik Nuri Amca’da kalıyor; karşılığında o da her sabah dükkânın camını silecek. Cemil Amir sırtına vuruyor: “Bu mahallede polislik böyle yapılır.” Ekip minibüsünde çaylar tazeleniyor. Bölüm sonu: herkes aynı sofrada.' },
+        e3: { odul: { ad: 'Ekip Şapkası', aks: 'polis' }, end: 'sapma', ad: 'Tekir Dosyası', mood: 'sihir', on: ['zeynep'], t: 'Hırsız, mahallenin tekir kedisi. Bileziği yavrularının yattığı karton kutuya taşımış; kutuda üç yüzük, bir kol saati ve Cemil Amir’in iki yıldır kayıp olan düdüğü de var. Ertesi gün kedi ekibe “fahri iz sürücü” olarak atanıyor. Dizi polisiyeden çıkıp belgesele dönüyor: Mahallenin Kedileri, her salı.' },
+        e4: { odul: { ad: 'Gazete Manşeti' }, end: 'komik', ad: 'Dev Operasyon', mood: 'disko', on: ['cemil'], t: 'On dakika içinde sokakta altı ekip, bir helikopter ve bir canlı yayın aracı var. Projektörler çıkmaza çevriliyor. Konteynerin arkasından bir tekir kedi çıkıyor; ağzında bilezik, kameraya bakıyor. Ertesi sabahın manşeti: “Dev operasyonla kedi yakalandı.” Cemil Amir seni arşive veriyor. Arşivde en azından çıkmaz sokak yok.' } } },
+
+    { id: 'fal', ad: 'Fincandaki Büyü', tur: 'Fantastik gençlik', sure: 'kısa bölüm · 3 dk', renk: '#b98cf0', set: 'oda',
+      ozet: 'On altıncı yaş günün. Anneannenden kalan bakır cezvede pişen kahvenin falı çıkmıyor, gerçek oluyor.',
+      cast: { anne: { ad: 'Anneannen', renk: 0xb0567a, sac: 0xdcd8d2, ek: ['topuz'] }, ece: { ad: 'Ece', renk: 0xe2b33c, sac: 0x3a2416, ek: ['uzun'] } },
+      start: 'n1', nodes: {
+        n1: { on: ['anne'], lines: [
+          [N, 'On altıncı yaş günün. Anneannen sana kadife bir kesenin içinde eski, bakır bir cezve veriyor.'],
+          ['anne', 'Bu cezve ailemizde yedi kuşaktır elden ele geçer. İçinde pişen kahvenin falı çıkmaz kuzum. Falı gerçek olur.'],
+          ['anne', 'Yalnız dikkat et: fincana ne söylersen, kelimesi kelimesine o olur.'],
+          [N, 'Akşam en yakın arkadaşın Ece sana geliyor. Yarın okul gösterisinde tek başına şarkı söyleyecek ve korkudan sesi titriyor. Senin de sabah matematik sınavın var; tek satır çalışmadın.']],
+          ipucu: 'Anneannen uyardı: fincan her şeyi kelimesi kelimesine alır.',
+          choices: [['Fincana fısılda: “Yarınki sınavın bütün cevaplarını bileyim”', 'sinav'], ['Fincana fısılda: “Ece’nin sesi dünyanın en güzel sesi olsun”', 'ses']] },
+        sinav: { on: ['ece'], mood: 'sihir', lines: [
+          [N, 'Fincan ısınıyor. Bir anda kafanın içi cevaplarla doluyor. Yalnız matematik değil: bütün cevaplar. Komşunun internet şifresi, kedinin ne düşündüğü, Ece’nin sana söylemediği şey.'],
+          ['ece', 'Niye öyle bakıyorsun? Yüzümde bir şey mi var?'],
+          [N, 'Ece’nin sırrını artık biliyorsun: gösteriden sonra ailesiyle başka bir şehre taşınacak ve bunu sana söylemeye cesaret edemiyor.']],
+          ipucu: 'Bilmek ile söylemek aynı şey değil.',
+          choices: [['Bildiğini söyle', 'e1'], ['Fincanı ters çevir, büyüyü geri al', 'e2']] },
+        ses: { on: ['ece'], mood: 'sihir', lines: [
+          [N, 'Fincan ısınıyor. Ece hapşırıyor ve ağzından bir nota çıkıyor. Gerçek bir nota: havada asılı duran, parlak, sarı bir “la”.'],
+          ['ece', 'Bu... Bu benden mi çıktı?'],
+          [N, 'Ece konuştukça oda notalarla doluyor. Pencereden sızan notalar sokaktaki arabaları durduruyor. Kelimesi kelimesine: dünyanın en güzel sesi.']],
+          ipucu: 'Pencereyi açarsan dizi tür değiştirir.',
+          choices: [['Pencereyi aç, bütün mahalle duysun', 'e3'], ['Anneanneni çağır, büyüyü ayarlamasını iste', 'e4']] },
+        e1: { odul: { ad: 'Büyüsüz Fincan' }, end: 'klasik', ad: 'Söylenmeyenler', on: ['ece'], t: '“Taşınacağını biliyorum” diyorsun. Ece önce donuyor, sonra ağlıyor, sonra gülüyor. Sabaha kadar konuşuyorsunuz. Sınavdan yüz alıyorsun ama aklında kalan o olmuyor. Ece giderken sana bir fincan bırakıyor: “Bunun büyüsü yok. Sadece her pazar aynı saatte kahve içelim diye.”' },
+        e2: { odul: { ad: 'Kırk Beşlik Karne' }, end: 'klasik', ad: 'Kelimesi Kelimesine', mood: 'normal', on: ['ece', 'anne'], t: 'Fincanı ters çeviriyorsun; cevaplar kafandan su gibi akıp gidiyor. Geriye tek bir şey kalıyor: Ece’nin bir derdi olduğu hissi. “Bir şey mi var?” diye soruyorsun. Bu kez o anlatıyor, kendi isteğiyle. Sınavdan kırk beş alıyorsun. Anneannen karneye bakıp göz kırpıyor: “Büyünün en zoru, kullanmamaktır.”' },
+        e3: { odul: { ad: 'Nota Tacı', aks: 'tac' }, end: 'sapma', ad: 'Müzikal', mood: 'disko', on: ['ece'], t: 'Pencereyi açıyorsun. Notalar sokağa dökülüyor ve mahalle şarkı söylemeye başlıyor: bakkal, postacı, karşı apartmandaki huysuz teyze, hepsi aynı koreografide. Hayatın artık bir müzikal. Kimse düz konuşamıyor, sen dahil. Matematik sınavını da şarkı söyleyerek çözüyorsun. Şaşırtıcı biçimde doksan alıyorsun.' },
+        e4: { odul: { ad: 'Sönmüş Nota' }, end: 'klasik', ad: 'İnce Ayar', mood: 'normal', on: ['anne', 'ece'], t: 'Anneannen terlikleriyle içeri giriyor, havadaki bir notayı parmağıyla söndürüyor: “Kuzum, ben kelimesi kelimesine dedim.” Cezveyi üç kez ters çeviriyor. Ertesi gün Ece sahnede kendi sesiyle söylüyor: biraz titrek, biraz detone, tamamen gerçek. Salon ayakta alkışlıyor. Sen en ön sıradasın, cebinde boş bir fincanla.' } } },
+
+    { id: 'racon', ad: 'Barış Masası', tur: 'Mafya draması', sure: 'kısa bölüm · 3 dk', renk: '#e0584f', set: 'gazino',
+      ozet: 'Eski bir gazino, yirmi yıllık kavgayı bitirecek bir masa ve ortadan kaybolan kehribar bir tespih. Sen babanın sağ kolusun.',
+      cast: { kadir: { ad: 'Kadir Baba', renk: 0x16161c, sac: 0xb9b6b0, ek: ['biyik', 'kravat'] }, sahin: { ad: 'Şahin Reis', renk: 0x6e1f2c, sac: 0x1c1410, ek: ['biyik'] }, nejat: { ad: 'Gazinocu Nejat', renk: 0xe9e4d6, sac: 0x4a3524, ek: ['kravat'] } },
+      start: 'n1', nodes: {
+        n1: { on: ['kadir', 'sahin'], lines: [
+          [N, 'Gece yarısı, eski bir gazino. İki ailenin yirmi yıllık kavgası bu masada bitecek. Sen Kadir Baba’nın sağ kolusun; sandalyesinin hemen arkasında duruyorsun.'],
+          ['sahin', 'Kadir, el sıkışmadan önce bir mesele var. Rahmetli babamın kehribar tespihi az önce masadaydı. Şimdi yok.'],
+          ['kadir', 'Benim masamda hırsızlık olmaz Şahin. Adamlarıma kefilim.'],
+          [N, 'Salondaki herkes yavaşça ceketinin iç cebine uzanıyor. Bütün gözler sende.']],
+          ipucu: 'Aramak seni suçluya, blöf ise riske götürür.',
+          choices: [['Öne çık: “Kimse kıpırdamasın. Tespihi ben bulacağım.”', 'ara'], ['Blöf yap: “Tespih bende. Emanet aldım.”', 'blof']] },
+        ara: { on: ['nejat', 'sahin'], mood: 'gergin', lines: [
+          [N, 'Salonu dolaşıyorsun. Garsonlar, çalgıcılar, kapıdaki adamlar. Kimsede yok. Sonra bir şey dikkatini çekiyor.'],
+          [N, 'Gazinocu Nejat terliyor. İki aile yeniden savaşırsa bu semtteki bütün mekânlar ona kalacak.'],
+          ['nejat', 'Bana niye öyle bakıyorsun delikanlı? Ben burada ev sahibiyim. Buyurun, ikramlarım olsun.']],
+          ipucu: 'Terleyen her zaman suçlu mudur? Salonda konuşabilen bir tanık daha var.',
+          choices: [['Nejat’ın ceketini herkesin önünde ara', 'e1'], ['Sahnenin yanındaki papağan kafesine bak', 'e3']] },
+        blof: { on: ['kadir', 'sahin'], mood: 'gergin', lines: [
+          [N, 'Salon donuyor. Kadir Baba yavaşça sana dönüyor. Bakışında hem öfke hem merak var.'],
+          ['sahin', 'Emanet mi aldın? O zaman emaneti masaya koy evlat. Hemen.'],
+          [N, 'Cebinde tespih yok. Ama zaman kazandın: gözün, sahnenin yanından sessizce kapıya süzülen Gazinocu Nejat’a takılıyor.']],
+          ipucu: 'Blöfü vaktinde bırakmayı bilen kazanır.',
+          choices: [['Nejat’ı işaret et: “Emanet onda. Kapıdan çıkmadan durdurun.”', 'e4'], ['Blöfü sürdür: “Tespihi sabah, helalleşince vereceğim.”', 'e2']] },
+        e1: { odul: { ad: 'Reis Yüzüğü' }, end: 'klasik', ad: 'Yeni Reis', on: ['kadir', 'sahin'], t: 'Tespih Nejat’ın iç cebinden çıkıyor. Salon uğulduyor. Şahin Reis tespihi alıp alnına götürüyor, sonra sana dönüyor: “Bu çocuk bu gece iki aileyi de kurtardı.” Kadir Baba kendi yüzüğünü çıkarıp parmağına takıyor. Jenerikte ağır çekimde gazinodan çıkıyorsun. Arkanda iki aile, yan yana.' },
+        e2: { odul: { ad: 'Tek Kehribar Tanesi' }, end: 'karanlik', ad: 'Sabaha Kadar', mood: 'gece', on: [], t: 'Blöf sabaha kadar dayanmıyor. Gün ağarırken iki aile yine düşman; sen iki tarafın arasında tek başınasın. İlk vapurla şehirden ayrılıyorsun. Güvertede elini cebine atıyorsun: içinde tek bir kehribar tanesi var. Onu oraya kimin koyduğunu hiçbir zaman öğrenemiyorsun. Final sahnesi: martılar, sis, bitiş yazısı.' },
+        e3: { odul: { ad: 'Papağan Tüylü Fötr', aks: 'fotr' }, end: 'sapma', ad: 'Papağan', mood: 'disko', on: ['kadir', 'sahin', 'nejat'], t: 'Kafesin dibinde kehribar taneleri parlıyor. Gazinonun papağanı Cevdet tespihi yuvasına taşımış. İki reis kafesin önünde yan yana duruyor. Cevdet ikisine bakıp bağırıyor: “Barış! Barış!” Salon kahkahaya boğuluyor. Altı ay sonra iki aile ortak bir iş kuruyor: semtin en büyük kuş pazarı. Mafya draması bitti; yeni sezon bir aile komedisi.' },
+        e4: { odul: { ad: 'İşaretli İskambil Kâğıdı' }, end: 'klasik', ad: 'Kumarbaz', on: ['kadir', 'sahin'], t: 'Nejat kapıda yakalanıyor, tespih cebinden çıkıyor. Şahin Reis sana uzun uzun bakıyor: “Elinde hiçbir şey yokken masaya oturdun. Ya çok cesursun ya çok deli.” Kadir Baba gülüyor: “İkisi de.” O geceden sonra semtte adın değişiyor: artık herkes sana Blöf diyor.' } } },
+    { id: 'masa', ad: 'Yanlış Masa', tur: 'Romantik komedi', sure: 'kısa bölüm · 3 dk', renk: '#f07aa0', set: 'bahce',
+      ozet: 'Kuzeninin nişan kahvaltısı. Seni “Bekârlar” masasına oturtmuşlar, sağdıç da seni organizatör sanıyor. Üstelik yüzükler kayıp.',
+      cast: { deniz: { ad: 'Deniz', renk: 0x2f5fa8, sac: 0x2a1c14, ek: ['kravat'] }, nermin: { ad: 'Nermin Teyze', renk: 0xb0567a, sac: 0x8a2a2a, ek: ['topuz'], ruj: 2, far: 2 } },
+      start: 'n1', nodes: {
+        n1: { on: ['nermin', 'deniz'], lines: [
+          [N, 'Kuzeninin nişan kahvaltısı, Boğaz kıyısında bir bahçe. Oturma planında adını arıyorsun ve buluyorsun: “Masa 7: Bekârlar.” Planı kimin yaptığı belli.'],
+          ['nermin', 'Aa, geldin mi yavrum! Seni bilerek o masaya koydum. Sağındaki çocuk mimar, solundaki diş hekimi. İkisi de anasına düşkün.'],
+          [N, 'Masaya yürürken biri koluna dokunuyor. Lacivert ceketli, telaşlı bir adam.'],
+          ['deniz', 'Organizasyondan mısınız? Ne olur evet deyin. Ben sağdıcım, yüzükler bendeydi ve yüzükler kayıp.']],
+          ipucu: 'Küçük bir yalan seni iskeleye, dürüstlük Nermin Teyze’ye götürür.',
+          choices: [['“Evet, organizasyondanım. Sakin olun, hallederiz.”', 'rol'], ['“Hayır, ben de davetliyim. Ama aramanıza yardım ederim.”', 'durust']] },
+        rol: { set: 'iskele', mood: 'bahce', on: ['deniz'], lines: [
+          [N, 'Yirmi dakikadır “organizatör” olarak ortalıkta dolaşıyorsun. Üç garsona talimat verdin, bir çiçekçiyi azarladın. Fena da gitmiyor. Yüzüklerin izi sizi iskeleye getirdi.'],
+          ['deniz', 'Kutuyu en son burada çıkarmıştım, konuşmamı prova ederken. Sonra bir martı... Yok artık. Olamaz.'],
+          [N, 'İskelenin babasında bir martı duruyor. Gagasında kadife bir kutu var. Size bakıyor.']],
+          ipucu: 'Martılar pazarlığa açıktır.',
+          choices: [['Martıya simit uzat, takas teklif et', 'e_dans'], ['Deniz’e gerçeği söyle: “Ben organizatör değilim. O martıyla da pazarlık edemem.”', 'e_itiraf']] },
+        durust: { on: ['nermin', 'deniz'], lines: [
+          [N, 'Birlikte masaların altına bakıyorsunuz. Tam o sırada arkanızda tanıdık bir ses yükseliyor.'],
+          ['nermin', 'Aaa! Tanışmışsınız bile! Deniz oğlum, bu bizim yeğen. Yemek yapar, araba kullanır, üstelik burcu da seninkine uyuyor, baktırdım.'],
+          ['deniz', 'Teyzeciğim, şu an bir yüzük krizinin ortasındayız, acaba...'],
+          ['nermin', 'Yüzük mü? Maşallah, hemen yüzük konuşmaya başlamışsınız!']],
+          ipucu: 'Nermin Teyze’nin çantasında beklenmedik bir şey var.',
+          choices: [['Deniz’in koluna gir: “Teyze haklı. Gel, yüzüklere iskelede bakalım.”', 'e_liste'], ['Kaç: “Ben bir lavaboya gideyim.”', 'e_kac']] },
+        e_dans: { end: 'klasik', ad: 'İskelede İlk Dans', set: 'iskele', mood: 'bahce', on: ['deniz'], odul: { ad: 'Yarım Simit' }, t: 'Martı simidi alıp kutuyu bırakıyor. Yüzükler törene otuz saniye kala yetişiyor. Nişan bitince Deniz seni iskelede buluyor: “Organizatör olmadığını garsonlardan öğrendim. Çiçekçi hâlâ senden korkuyor.” Bahçeden müzik geliyor. Elini uzatıyor. Kabul ediyorsun; ikiniz de dans etmeyi bilmiyorsunuz ve bu hiç sorun olmuyor.' },
+        e_itiraf: { end: 'komik', ad: 'Dürüstlük Krizi', set: 'iskele', mood: 'bahce', on: ['deniz'], odul: { ad: 'Islak Konuşma Kâğıdı' }, t: 'İtirafının tam ortasında martı havalanıyor. Deniz bir sana bir martıya bakıyor, sonra ceketini çıkarıp iskeleden denize atlıyor. Yüzükleri kurtarıyor, konuşmasını ıslak gömlekle yapıyor ve bütün bahçe onu ayakta alkışlıyor. Konuşmanın sonunda bardağını sana kaldırıyor: “Ve bana hayatımın en pahalı yalanını söyleyen sahte organizatöre.”' },
+        e_liste: { end: 'sapma', ad: 'Nermin Teyze’nin Defteri', mood: 'disko', on: ['nermin', 'deniz'], odul: { ad: 'Çöpçatan Defteri' }, t: 'İskeleye yürürken Nermin Teyze çantasından kalın bir defter çıkarıyor. İçinde mahalledeki bütün bekârların burçları, meslekleri ve annelerinin huyları yazıyor. Deniz defteri karıştırırken duruyor: “Teyze, bu bir veri tabanı. Bununla şirket kurulur.” Altı ay sonra üçünüz bir çöpçatanlık uygulamasının ortağısınız. Romantik komedi bitti; yeni sezon bir girişim hikâyesi. Yüzükler mi? Martı onları hâlâ iade etmedi.' },
+        e_kac: { end: 'buruk', ad: 'Yanlış Zaman', set: 'iskele', mood: 'gece', on: [], odul: { ad: 'Cevaplanmamış Mesaj' }, t: 'Lavabo bahanesiyle bahçeden çıkıp eve dönüyorsun. Akşam telefonuna bilinmeyen bir numaradan mesaj geliyor: “Yüzükleri bir martıda bulduk. Sen olsan daha çabuk bulurduk. Deniz.” Numaranı kimin verdiğini tahmin etmek zor değil. Cevap yazıp yazmamak ise sana kalmış. Ekran kararıyor.' } } },
+
+    { id: 'gece', ad: 'Üçüncü Basamak', tur: 'Gerilim', sure: 'kısa bölüm · 3 dk', renk: '#7ad0c0', set: 'yali',
+      ozet: 'Bir haftalığına boş bir yalıya göz kulak olacaksın. Bekçinin tek kuralı var: mahzene inme, inersen üçüncü basamağa basma.',
+      cast: { salih: { ad: 'Bekçi Salih', renk: 0x4a4032, sac: 0x9a948c, ek: ['biyik', 'sapka'] }, feride: { ad: 'Komşu Feride', renk: 0x3a5a7a, sac: 0x5a2d16, ek: ['uzun'] } },
+      start: 'n1', nodes: {
+        n1: { mood: 'gece', on: ['salih'], lines: [
+          [N, 'Bir haftalığına, yıllardır boş duran eski bir yalıya göz kulak olacaksın. Bekçi anahtarları verirken gözlerini kaçırıyor.'],
+          ['salih', 'Her odaya girebilirsin. Yalnız mahzene inme. İnecek olursan da üçüncü basamağa basma.'],
+          [N, 'Nedenini soramadan gidiyor. Gece yarısı salonda otururken aşağıdan bir ses geliyor. Ritmik, boğuk. Biri bir şeye vuruyor.'],
+          [N, 'Sonra ses kesiliyor ve piyanonun bir tuşu kendi kendine basılıyor.']],
+          ipucu: 'Yalnız inersen sesi, komşuya gidersen hikâyeyi öğrenirsin.',
+          choices: [['Feneri al, mahzene in', 'in'], ['Yan yalıdaki komşunun kapısını çal', 'komsu']] },
+        in: { set: 'mahzen', on: [], lines: [
+          [N, 'Merdivenin başındasın. Fenerin ışığı titriyor. Birinci basamak. İkinci basamak. Üçüncü basamağın tahtası ötekilerden daha yeni; üstünde tebeşirle çizilmiş bir çarpı var.'],
+          [N, 'Aşağıdan soğuk bir hava ve çok hafif bir ses geliyor. Biri fısıltıyla konuşuyor. Kelimeleri seçemiyorsun ama aynı cümle durmadan tekrarlanıyor.']],
+          ipucu: 'Bekçi neden özellikle üçüncü basamak dedi?',
+          choices: [['Üçüncü basamağı atla, sese doğru yürü', 'e_misafir'], ['Üçüncü basamağa bilerek bas', 'e_basamak']] },
+        komsu: { mood: 'gece', on: ['feride'], lines: [
+          ['feride', 'O yalıda mı kalıyorsun? Tek başına mı? İçeri gel. Kapıyı kapat.'],
+          ['feride', 'Otuz yıl önce o evin kızı bir gece mahzene indi ve bir daha çıkmadı. O günden beri her gece yarısı aynı ses gelir. Bekçi Salih de her sabah mahzene bir tepsi yemek indirir. Kime, diye hiç sormadım.'],
+          [N, 'Feride pencereden yalıya bakıyor. Salonun ışığı yanıyor. Sen çıkarken söndürmüştün.']],
+          ipucu: 'Kaçmak da bir sondur, ama en karanlığı.',
+          choices: [['Geri dön: tepsinin kime gittiğini öğren', 'e_misafir'], ['Bu gece burada kal, sabah ilk vapurla git', 'e_vapur']] },
+        e_misafir: { end: 'klasik', ad: 'Mahzendeki Misafir', set: 'mahzen', on: ['salih'], odul: { ad: 'Yarım Kalmış Halı' }, t: 'Mahzenin dibinde, mum ışığında yaşlı bir kadın oturuyor. Elinde bir kirkit, önünde yarım kalmış bir halı tezgâhı var; gece yarısı duyduğun ses buymuş. Otuz yıl önce kaybolan kız o: dünyaya küsmüş, aşağı inmiş ve bir daha çıkmak istememiş. Bekçi Salih merdivende beliriyor: “Sırrını sakladım, çünkü o böyle istedi.” Kadın sana bakıyor ve otuz yıl sonra ilk kez yeni birine gülümsüyor: “Yukarıda hava nasıl?”' },
+        e_basamak: { end: 'sapma', ad: 'Canlı Yayın', set: 'mahzen', mood: 'disko', on: ['salih'], odul: { ad: 'Altın Basamak' }, t: 'Basamak bir düğme gibi çöküyor. Işıklar yanıyor, duvarlar iki yana açılıyor ve kendini bir televizyon stüdyosunda buluyorsun. Seyirciler alkışlıyor. Bekçi Salih smokin giymiş, elinde mikrofon: “Tebrikler! Yedi yıldır hiçbir yarışmacı üçüncü basamağa basmaya cesaret edememişti!” Gerilim dizisi bitti. Büyük ödülün: yalının bir yıllık doğal gaz faturası.' },
+        e_vapur: { end: 'karanlik', ad: 'İlk Vapur', set: 'iskele', mood: 'gece', on: ['salih'], odul: { ad: 'Paslı Anahtarlık' }, t: 'Sabah ilk vapuru beklerken yalıya son kez bakıyorsun: üst kat penceresinde biri duruyor ve sana el sallıyor. Bekçi Salih değil; o iskelede, tam yanında. “Anahtarları geri getirdiğin iyi oldu” diyor. “Yalnız bir şey soracağım: mahzen kapısını sen mi açık bıraktın?” Hayır. Sen o kapıya hiç dokunmadın.' } } }
+  ];
+  const TIP = { klasik: 'Klasik son', karanlik: 'Karanlık son', sapma: 'Raydan çıktı', komik: 'Komik son', buruk: 'Buruk son' };
+
+  /* ====================== PROFİL ====================== */
+  const SACLAR = [0x1c1410, 0x5a2d16, 0xb9803a, 0xd9c08a, 0x8a2a2a, 0xd9d6d0], KIYAFET = [0xb8403a, 0x2f5fa8, 0x3f7a5a, 0x6b3f8f, 0xe2b33c, 0x22222a, 0xf2ece0, 0xe98aa8];
+  const TENLER = [0xfbe0cc, 0xf1c9a5, 0xe0ac80, 0xc48a5c, 0x8d5a3a, 0x5c3a26], GOZLER = [0x5a3a22, 0x2a1a10, 0x8a6a2a, 0x4a7a4a, 0x3a6aa0, 0x7a8a90];
+  const SACMODEL = [['kisa', 'Kısa'], ['kut', 'Küt'], ['uzun', 'Uzun'], ['topuz', 'Topuz'], ['atkuyrugu', 'At kuyruğu']];
+  const AKSLAR = [[null, 'Yok'], ['kaptan', 'Kaptan şapkası'], ['polis', 'Ekip şapkası'], ['tac', 'Nota tacı'], ['fotr', 'Tüylü fötr']];
+  const VARS = { ad: '', hitap: 'h', sac: SACLAR[1], renk: KIYAFET[0], ten: TENLER[1], goz: GOZLER[0], sacModel: 'uzun', kas: 1, kirpik: 1, ruj: 0, far: 0, allik: 1, liner: false, aks: null };
+  let profil = Object.assign({}, VARS), hasProfil = false;
+  try { const pr = JSON.parse(localStorage.getItem('senaryo_profil') || 'null');
+    if (pr && typeof pr.ad === 'string') { hasProfil = true; pr.ad = pr.ad.slice(0, 14);
+      const ok = { hitap: ['h', 'b'], sac: SACLAR, renk: KIYAFET, ten: TENLER, goz: GOZLER, sacModel: SACMODEL.map(m => m[0]), kas: [0, 1, 2], kirpik: [0, 1, 2], ruj: [0, 1, 2, 3, 4], far: [0, 1, 2, 3, 4], allik: [0, 1, 2], liner: [true, false], aks: AKSLAR.map(m => m[0]) };
+      profil.ad = pr.ad; for (const k in ok) if (ok[k].includes(pr[k])) profil[k] = pr[k]; } } catch (e) {}
+  const adim = () => profil.ad.trim() || (profil.hitap === 'b' ? 'Can' : 'Nil');
+  const fmt = t => t.replace(/\{ad\}/g, adim()).replace(/\{evlat\}/g, profil.hitap === 'b' ? 'oğlum' : 'kızım').replace(/\{kh\}/g, profil.hitap === 'b' ? 'küçük bey' : 'küçük hanım').replace(/\{Kh\}/g, profil.hitap === 'b' ? 'Küçük bey' : 'Küçük hanım');
+
+  /* ====================== İLERLEME ====================== */
+  let found = {};
+  try { found = JSON.parse(localStorage.getItem('senaryo_sonlar') || '{}') || {}; } catch (e) { found = {}; }
+  const saveFound = () => { try { localStorage.setItem('senaryo_sonlar', JSON.stringify(found)); } catch (e) {} };
+  const endsOf = w => Object.keys(w.nodes).filter(k => w.nodes[k].end);
+
+  /* ====================== 3B SAHNE ====================== */
+  const MOODS = {
+    yali:   { bg: 0x23335a, amb: [0xffe6c8, 0.62], key: [0xffd9a0, 0.75], pt: [0xffb060, 1.1] },
+    sokak:  { bg: 0x0d1428, amb: [0x8fa6d8, 0.5],  key: [0x9db4ff, 0.45], pt: [0xffc070, 1.2] },
+    oda:    { bg: 0x241a3a, amb: [0xf2dcff, 0.62], key: [0xffe0c0, 0.55], pt: [0xffc890, 1.0] },
+    gazino: { bg: 0x1a0810, amb: [0xffc8b0, 0.5],  key: [0xff9a70, 0.55], pt: [0xffb070, 1.2] },
+    iskele: { bg: 0x0a1428, amb: [0x8fa8e0, 0.52], key: [0xa0b8ff, 0.5],  pt: [0xffc070, 1.3] },
+    mahzen: { bg: 0x0c0907, amb: [0xffc890, 0.36], key: [0xff9a50, 0.32], pt: [0xff8a30, 1.7] },
+    bahce:  { bg: 0xa8d4f2, amb: [0xffffff, 0.86], key: [0xfff2d0, 0.9],  pt: [0xfff0c0, 0.3] },
+    gece:   { bg: 0x070b18, amb: [0x7f95d0, 0.36], key: [0x8aa2ff, 0.4],  pt: [0x9fb8ff, 0.7] },
+    gergin: { bg: 0x1c0a0e, amb: [0xffb4a0, 0.42], key: [0xff6a4a, 0.7],  pt: [0xff5030, 1.1] },
+    sihir:  { bg: 0x2a1250, amb: [0xdcc0ff, 0.6],  key: [0xc890ff, 0.7],  pt: [0xffd24a, 1.3], part: 0xffd86a },
+    disko:  { bg: 0x2a0a3a, amb: [0xffd0f0, 0.55], key: [0xff70d0, 0.7],  pt: [0x40e0ff, 1.5], part: 0xff8ae0, disko: true },
+    sualti: { bg: 0x06384a, amb: [0x9fe8ff, 0.55], key: [0x40d0e0, 0.7],  pt: [0x80ffe0, 1.0], part: 0xcff6ff }
+  };
+  const has3d = typeof THREE !== 'undefined';
+  let renderer, scene, camera, amb, key, pt, parts, setGroup = null, setName = null, setAnim = null;
+  const chars = {};                // key -> {g, x, show, pop}
+  let curMood = MOODS.yali, speaker = null, lookX = 0, t0 = 0;
+  const cv = document.getElementById('gl'), stage = document.getElementById('stage');
+
+  function L(c, e) { return new THREE.MeshLambertMaterial({ color: c, emissive: e || 0 }); }
+  function box(g, w, h, d, c, x, y, z, e) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), L(c, e)); m.position.set(x, y, z); g.add(m); return m; }
+  function cyl(g, rt, rb, h, c, x, y, z, e, seg) { const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg || 20), L(c, e)); m.position.set(x, y, z); g.add(m); return m; }
+  function sph(g, r, c, x, y, z, e) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 14), L(c, e)); m.position.set(x, y, z); g.add(m); return m; }
+  function rnd(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+
+  const SETS = {
+    yali(g) {
+      box(g, 30, 0.1, 30, 0x7a4c2e, 0, -0.05, -4);                       // parke
+      box(g, 6.4, 0.02, 3.2, 0x8a2c34, 0, 0.01, -1.2);                   // halı
+      for (const x of [-7, -3.5, 0, 3.5, 7]) box(g, 0.55, 4.2, 0.4, 0xf0e6d2, x, 2.1, -5);   // sütunlar
+      box(g, 16, 0.7, 0.4, 0xf0e6d2, 0, 0.35, -5); box(g, 16, 0.6, 0.4, 0xf0e6d2, 0, 4.1, -5);
+      for (const x of [-7.6, 7.6]) box(g, 1.0, 4.2, 0.3, 0x7a1f2a, x, 2.1, -4.8);            // perdeler
+      box(g, 60, 0.1, 30, 0x1f4f86, 0, -0.4, -24, 0x0a2040);                                 // Boğaz
+      const R = rnd(7); for (let i = 0; i < 26; i++) { const w = 1 + R() * 1.6, h = 0.8 + R() * 2.2; box(g, w, h, 1, 0x1a2438, -24 + i * 1.9, h / 2 - 0.3, -34, R() < 0.6 ? 0x554420 : 0); }
+      sph(g, 0.9, 0xfff3c8, 7, 9, -36, 0xfff3c8);                                            // ay
+      box(g, 4.6, 0.08, 1.3, 0xf7f2e8, 0, 0.8, -2.6); box(g, 4.4, 0.75, 1.1, 0x5a3a22, 0, 0.38, -2.6);   // masa
+      for (const x of [-1.5, 0, 1.5]) { cyl(g, 0.03, 0.05, 0.3, 0xd9b45a, x, 0.99, -2.6); sph(g, 0.05, 0xffd070, x, 1.2, -2.6, 0xffb040); }
+      for (const x of [-1.8, -0.6, 0.6, 1.8]) box(g, 0.45, 1.1, 0.1, 0x6a4326, x, 0.75, -3.4);          // sandalyeler
+      box(g, 1.7, 1.0, 1.1, 0x111114, 4.4, 0.5, -3.2); box(g, 1.7, 0.06, 0.35, 0xf5f5f0, 4.4, 0.86, -2.55);   // piyano
+      for (let i = 0; i < 7; i++) sph(g, 0.09, 0xffe0a0, Math.cos(i) * 0.5, 3.5 + Math.sin(i * 2) * 0.12, -1.6 + Math.sin(i) * 0.5, 0xffc060);   // avize
+      cyl(g, 0.02, 0.02, 0.8, 0xd9b45a, 0, 4.0, -1.6);
+      box(g, 0.9, 1.3, 0.06, 0xd9b45a, -4.6, 2.2, -4.75); box(g, 0.75, 1.15, 0.07, 0x3a4a5a, -4.6, 2.2, -4.72);   // portre
+    },
+    sokak(g) {
+      box(g, 30, 0.1, 40, 0x24262c, 0, -0.05, -8);
+      for (const x of [-3.6, 3.6]) box(g, 1.6, 0.16, 40, 0x6a6a70, x, 0.08, -8);
+      for (let i = 0; i < 8; i++) box(g, 0.14, 0.02, 1.2, 0xe9e2cf, 0, 0.01, -1 - i * 2.6);
+      const R = rnd(11);
+      for (const side of [-1, 1]) for (let i = 0; i < 7; i++) {
+        const h = 4 + R() * 4, z = 1 - i * 3.2, col = [0x6a4a3a, 0x4a4f5e, 0x7a6a52, 0x54423a][(R() * 4) | 0];
+        box(g, 3, h, 3, col, side * 5.9, h / 2, z);
+        for (let k = 0; k < 6; k++) if (R() < 0.55) box(g, 0.05, 0.55, 0.45, 0xffd070, side * 4.38, 1.6 + ((k / 2) | 0) * 1.3, z - 0.8 + (k % 2) * 1.4, 0xffb030);
+      }
+      box(g, 12, 9, 2, 0x3a3f4e, 0, 4.5, -22);
+      const v = new THREE.Group(); g.add(v); v.position.set(-2.1, 0, -4.2); v.rotation.y = 0.25;      // ekip minibüsü
+      box(v, 1.9, 1.5, 4, 0xf4f4f0, 0, 1.15, 0); box(v, 1.92, 0.3, 4.02, 0x1f4fa8, 0, 0.95, 0); box(v, 1.94, 0.5, 2.6, 0x1a2230, 0, 1.55, 0.3);
+      for (const [x, z] of [[-0.95, 1.3], [0.95, 1.3], [-0.95, -1.3], [0.95, -1.3]]) { const w = cyl(v, 0.36, 0.36, 0.25, 0x111111, x, 0.36, z); w.rotation.z = Math.PI / 2; }
+      const lr = box(v, 0.5, 0.16, 0.3, 0xff2020, -0.35, 1.98, 0.6, 0xff0000), lb = box(v, 0.5, 0.16, 0.3, 0x2040ff, 0.35, 1.98, 0.6, 0x0020ff);
+      box(g, 2.2, 1.6, 0.12, 0xffe2a0, 4.35, 1.5, -1.6, 0xd09a30).rotation.y = Math.PI / 2;                 // kuyumcu vitrini
+      box(g, 2.6, 0.5, 0.2, 0x8a2020, 4.3, 2.75, -1.6).rotation.y = Math.PI / 2;
+      cyl(g, 0.06, 0.08, 4.4, 0x2a2a2e, 3.0, 2.2, -5.5); sph(g, 0.22, 0xffe0a0, 2.6, 4.3, -5.5, 0xffc060); box(g, 0.7, 0.06, 0.06, 0x2a2a2e, 2.8, 4.4, -5.5);
+      box(g, 1.3, 1.1, 0.9, 0x2f6a3a, -3.5, 0.7, -9); box(g, 1.3, 1.1, 0.9, 0x2f6a3a, -3.5, 0.7, -10.2);     // konteynerler
+      return t => { const on = Math.floor(t * 4) % 2; lr.material.emissive.setHex(on ? 0xff0000 : 0x220000); lb.material.emissive.setHex(on ? 0x000022 : 0x0030ff); };
+    },
+    oda(g) {
+      box(g, 12, 0.1, 12, 0xcaa678, 0, -0.05, -1);
+      box(g, 12, 5, 0.2, 0xcbb8e6, 0, 2.5, -4); box(g, 0.2, 5, 12, 0xbfa9de, -5.2, 2.5, -1); box(g, 0.2, 5, 12, 0xbfa9de, 5.2, 2.5, -1);
+      cyl(g, 1.9, 1.9, 0.03, 0xe98aa8, 0, 0.02, -0.9, 0, 32);                                              // halı
+      box(g, 2.2, 2.0, 0.06, 0x101a3a, 0.3, 2.6, -3.88, 0x0a1230); box(g, 2.4, 0.12, 0.14, 0xf5f0e6, 0.3, 1.55, -3.85); box(g, 0.1, 2.0, 0.1, 0xf5f0e6, 0.3, 2.6, -3.84);
+      sph(g, 0.22, 0xfff3c8, 0.9, 3.1, -3.8, 0xfff3c8);
+      box(g, 2.3, 0.5, 3.4, 0xf5f0e6, -3.8, 0.35, -2); box(g, 2.3, 0.2, 3.4, 0x7a9be0, -3.8, 0.68, -1.8); box(g, 1.6, 0.25, 0.7, 0xffffff, -3.8, 0.85, -3.3); box(g, 2.4, 1.3, 0.15, 0xe9dcc8, -3.8, 0.75, -3.85);
+      box(g, 2.0, 0.08, 0.9, 0xe9dcc8, 3.6, 1.0, -3.3); for (const x of [2.7, 4.5]) box(g, 0.08, 1.0, 0.8, 0xe9dcc8, x, 0.5, -3.3);
+      cyl(g, 0.05, 0.12, 0.5, 0x33333a, 4.2, 1.3, -3.4); sph(g, 0.16, 0xffe6a0, 4.2, 1.62, -3.4, 0xffc860);
+      for (const [x, y, c] of [[-1.9, 3.0, 0xf2a03a], [-2.9, 2.2, 0x4ac0b0], [2.6, 3.1, 0xe0507a]]) box(g, 0.8, 1.0, 0.03, c, x, y, -3.88);
+      for (let i = 0; i < 16; i++) sph(g, 0.06, [0xffd86a, 0xff8ab0, 0x8ad8ff][i % 3], -4.6 + i * 0.6, 4.3 + Math.sin(i * 1.3) * 0.12, -3.85, [0xffb020, 0xff4a80, 0x40b0ff][i % 3]);
+      cyl(g, 0.5, 0.5, 0.06, 0xf5f0e6, 0, 0.5, -1.6, 0, 24); cyl(g, 0.06, 0.2, 0.47, 0xe9dcc8, 0, 0.25, -1.6);   // sehpa
+      const cz = cyl(g, 0.1, 0.13, 0.2, 0xc8783a, 0, 0.64, -1.6, 0x301000); box(g, 0.3, 0.03, 0.03, 0x5a3a22, 0.24, 0.72, -1.6);
+      cyl(g, 0.07, 0.05, 0.08, 0xffffff, -0.25, 0.57, -1.5); cyl(g, 0.11, 0.11, 0.015, 0xffffff, -0.25, 0.535, -1.5);
+      return t => { cz.material.emissive.setRGB(0.25 + 0.2 * Math.sin(t * 3), 0.08, 0); };
+    },
+    gazino(g) {
+      box(g, 30, 0.1, 30, 0x4a1420, 0, -0.05, -5);
+      box(g, 9, 0.5, 3, 0x2a1810, 0, 0.25, -7.5);                                                          // sahne
+      for (let i = 0; i < 15; i++) box(g, 0.75, 6, 0.3 + (i % 2) * 0.15, i % 2 ? 0x8a1424 : 0xa01a2c, -5.3 + i * 0.75, 3, -9);
+      box(g, 12, 0.8, 0.6, 0x6a0f1c, 0, 5.8, -8.6);
+      for (const x of [-2.2, 0, 2.2]) sph(g, 0.16, 0xfff0c0, x, 5.2, -7.2, 0xffd080);
+      cyl(g, 0.03, 0.03, 1.4, 0xc0c0c0, 0, 1.2, -7.2); sph(g, 0.09, 0x333333, 0, 1.95, -7.2);                // mikrofon
+      const tb = (x, z, r) => { cyl(g, r, r, 0.06, 0xf7f2e8, x, 0.78, z, 0, 28); cyl(g, 0.07, 0.25, 0.75, 0x2a1810, x, 0.38, z); sph(g, 0.07, 0xffd080, x, 0.9, z, 0xffa030); };
+      tb(0, -2.3, 1.15); tb(-3.6, -4.2, 0.7); tb(3.6, -4.2, 0.7); tb(-5.6, -1.6, 0.7); tb(5.6, -1.6, 0.7);
+      box(g, 0.6, 1.1, 5, 0x2a1810, 8, 0.55, -4); box(g, 0.3, 3, 5, 0x1a0c08, 8.6, 1.5, -4);                 // bar
+      for (let i = 0; i < 9; i++) cyl(g, 0.06, 0.07, 0.35, [0x3fa060, 0xc09030, 0x9a3030][i % 3], 8.4, 1.9 + (i % 2) * 0.7, -6 + i * 0.5, 0x101010);
+      box(g, 3.2, 0.5, 0.08, 0xff4a9a, -6.5, 3.6, -8.7, 0xff2080);                                          // neon
+      const kf = new THREE.Group(); g.add(kf); kf.position.set(3.6, 0.5, -6.9);                             // papağan kafesi
+      cyl(kf, 0.03, 0.03, 1.5, 0xc9a84a, 0, 0.75, 0);
+      const cage = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.9, 12, 1, true), new THREE.MeshBasicMaterial({ color: 0xd9b45a, wireframe: true })); cage.position.y = 1.9; kf.add(cage);
+      const bird = sph(kf, 0.15, 0x2fb050, 0, 1.75, 0); sph(kf, 0.1, 0x3fc060, 0.02, 1.95, 0.05); const bk = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.12, 8), L(0xffb020)); bk.position.set(0.02, 1.94, 0.17); bk.rotation.x = Math.PI / 2; kf.add(bk);
+      return t => { bird.position.y = 1.75 + Math.abs(Math.sin(t * 2.2)) * 0.04; };
+    },
+    iskele(g) {
+      box(g, 90, 0.1, 90, 0x10305a, 0, -0.6, -25, 0x061630);
+      box(g, 5.6, 0.2, 18, 0x7a5636, 0, -0.1, -4);
+      for (let i = 0; i < 18; i++) box(g, 5.6, 0.02, 0.05, 0x553a22, 0, 0.01, 4.5 - i);
+      for (const x of [-2.65, 2.65]) for (const z of [3, -1, -5, -9, -12.8]) { cyl(g, 0.11, 0.13, 1.3, 0x4a321e, x, 0.45, z); if (z > -12) box(g, 0.04, 0.04, 4, 0xc9b48a, x, 0.95, z - 2); }
+      cyl(g, 0.06, 0.08, 3.6, 0x22242a, 2.5, 1.9, -3.2); sph(g, 0.2, 0xffe0a0, 2.5, 3.75, -3.2, 0xffc060);
+      const R = rnd(5); for (let i = 0; i < 34; i++) { const w = 1 + R() * 1.8, hh = 0.8 + R() * 2.6; box(g, w, hh, 1, 0x141c30, -32 + i * 1.95, hh / 2 - 0.5, -52, R() < 0.65 ? 0x66501e : 0); }
+      sph(g, 1.3, 0xfff3c8, -9, 12, -56, 0xfff3c8);
+      const boat = new THREE.Group(); g.add(boat); boat.position.set(-4.4, -0.42, -3.5); boat.rotation.y = 0.15;
+      box(boat, 1.25, 0.42, 3.6, 0x8a3020, 0, 0, 0); box(boat, 0.95, 0.1, 3.2, 0xc9a070, 0, 0.2, 0); box(boat, 1.0, 0.06, 0.25, 0x6a4426, 0, 0.26, 0.4);
+      return t => { boat.position.y = -0.42 + Math.sin(t * 1.1) * 0.05; boat.rotation.z = Math.sin(t * 0.8) * 0.05; };
+    },
+    mahzen(g) {
+      box(g, 14, 0.1, 14, 0x4a4640, 0, -0.05, -2); box(g, 14, 5, 0.4, 0x3a3632, 0, 2.5, -5.2);
+      for (const x of [-5, 5]) box(g, 0.4, 5, 14, 0x34302c, x, 2.5, -2);
+      box(g, 14, 0.3, 14, 0x2a2622, 0, 4.3, -2); for (const z of [-4, -2, 0]) box(g, 10, 0.25, 0.3, 0x3a2a1c, 0, 4.05, z);
+      const R = rnd(3); for (let i = 0; i < 22; i++) box(g, 0.7 + R() * 0.6, 0.35, 0.05, 0x46423c, -4.4 + R() * 8.8, 0.4 + R() * 3.4, -4.98);
+      for (let i = 0; i < 3; i++) { const b = cyl(g, 0.55, 0.55, 1.3, 0x6a4426, -3.7, 0.55, -4 + i * 1.25); b.rotation.x = Math.PI / 2; const r1 = cyl(g, 0.57, 0.57, 0.08, 0x2a2a2a, -3.7, 0.55, -4.35 + i * 1.25); r1.rotation.x = Math.PI / 2; }
+      const b2 = cyl(g, 0.55, 0.55, 1.3, 0x5a3a20, -3.7, 1.5, -3.4); b2.rotation.x = Math.PI / 2;
+      box(g, 2.2, 2.4, 0.4, 0x3a2a1c, 3.7, 1.2, -4.8); for (let i = 0; i < 10; i++) cyl(g, 0.06, 0.07, 0.36, 0x2f5a3a, 2.9 + (i % 5) * 0.4, 0.9 + ((i / 5) | 0) * 0.9, -4.6, 0x061008);
+      box(g, 1.7, 2.7, 0.1, 0x1c1f24, 0, 1.35, -4.97); box(g, 1.4, 2.4, 0.12, 0x2f353d, 0, 1.2, -4.93, 0x0a0c10);            // demir kapı
+      for (const x of [-0.5, 0.5]) for (const y of [0.4, 1.2, 2.0]) sph(g, 0.05, 0x8a8f96, x, y, -4.86); sph(g, 0.09, 0x9a7a3a, 0.5, 1.2, -4.84);
+      box(g, 1.5, 0.7, 0.9, 0x6a4424, 0, 0.35, -2.9); box(g, 1.54, 0.26, 0.94, 0x7a5230, 0, 0.83, -2.9);                       // sandık
+      for (const x of [-0.5, 0.5]) box(g, 0.1, 0.98, 0.96, 0xc9a84a, x, 0.49, -2.9); sph(g, 0.08, 0xd9b45a, 0, 0.62, -2.43, 0x4a3a10);
+      box(g, 0.6, 0.6, 0.6, 0x5a4028, -1.7, 0.3, -2.3); cyl(g, 0.045, 0.045, 0.26, 0xf5f0e0, -1.7, 0.73, -2.3);
+      const fl = sph(g, 0.06, 0xffc040, -1.7, 0.92, -2.3, 0xff9020);
+      return t => { fl.scale.setScalar(1 + Math.sin(t * 13) * 0.22); fl.position.y = 0.92 + Math.sin(t * 17) * 0.008; };
+    },
+    bahce(g) {
+      box(g, 80, 0.1, 80, 0x6fae5a, 0, -0.05, -10); box(g, 3, 0.02, 22, 0xd9cfb4, 0, 0.01, -5);
+      box(g, 40, 0.06, 80, 0x3b8fd0, 32, -0.03, -10, 0x0a3050);
+      box(g, 16, 7, 3, 0xf4efe4, 0, 3.5, -13); box(g, 17, 0.6, 4, 0x8a3a2a, 0, 7.3, -13); box(g, 17, 0.25, 3.6, 0xe4dccb, 0, 3.6, -12.6);
+      for (const y of [1.9, 5.3]) for (let i = 0; i < 5; i++) { const x = -6 + i * 3; if (y < 3 && i === 2) continue; box(g, 1.3, 1.8, 0.1, 0x4a6a8a, x, y, -11.45); box(g, 0.32, 1.8, 0.08, 0x5a7a5a, x - 0.85, y, -11.42); box(g, 0.32, 1.8, 0.08, 0x5a7a5a, x + 0.85, y, -11.42); }
+      box(g, 1.7, 2.7, 0.1, 0x5a3a22, 0, 1.35, -11.45);
+      for (const [x, z, s] of [[-6.5, -5, 1.3], [6.5, -6.5, 1.5], [-9, -10, 1.7], [9.5, -2, 1.2], [-4.5, -9.5, 1.0]]) { cyl(g, 0.18 * s, 0.24 * s, 2.2 * s, 0x6a4a2a, x, 1.1 * s, z); sph(g, 1.3 * s, 0x4f8a4b, x, 2.9 * s, z); sph(g, 0.9 * s, 0x69a35c, x - 0.5 * s, 3.4 * s, z + 0.3); }
+      const R = rnd(9); for (let i = 0; i < 26; i++) sph(g, 0.1, [0xff6a8a, 0xffd04a, 0xffffff, 0xc080ff][i % 4], (R() < 0.5 ? -1 : 1) * (1.8 + R() * 0.8), 0.12, 2 - R() * 12);
+      box(g, 2.8, 0.06, 1.3, 0xffffff, 0, 0.8, -2.6); box(g, 2.6, 0.74, 1.1, 0xf2ece0, 0, 0.4, -2.6);
+      cyl(g, 0.14, 0.16, 0.22, 0xd9b45a, 0.2, 0.95, -2.6); cyl(g, 0.1, 0.12, 0.16, 0xd9b45a, 0.2, 1.14, -2.6);
+      for (const x of [-0.9, -0.4, 0.8]) { cyl(g, 0.16, 0.16, 0.02, 0xffffff, x, 0.845, -2.4); cyl(g, 0.05, 0.035, 0.09, 0xc04030, x + 0.2, 0.88, -2.75, 0x200000); }
+      for (const x of [-1.1, 0, 1.1]) box(g, 0.45, 1.05, 0.08, 0xf5f0e6, x, 0.72, -3.4);
+    }
+  };
+
+  const hex = c => '#' + c.toString(16).padStart(6, '0');
+  const RUJ = ['#b8695c', '#e0728a', '#c8202f', '#7a1832', '#d98a6a'], FAR = [null, '#8a5a3a', '#7a4a9a', '#3a6a9a', '#c9a03a'];
+  function faceTex(o) {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d'), cx = 256, m = o.erkek ? 0.86 : 1;
+    x.fillStyle = hex(o.ten); x.fillRect(0, 0, 1024, 512);
+    const gr = x.createLinearGradient(0, 300, 0, 430); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(90,40,20,.16)'); x.fillStyle = gr; x.fillRect(0, 300, 1024, 212);
+    x.translate(cx, 272); x.scale(1.5, 1.28); x.translate(-cx, -272);
+    if (o.allik) { x.fillStyle = 'rgba(232,96,112,' + (0.17 * o.allik) + ')'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 80, 292, 36, 22, 0, 0, 7); x.fill(); } }
+    if (o.yasli) { x.strokeStyle = 'rgba(110,70,50,.3)'; x.lineWidth = 2.5; for (const yy of [176, 190]) { x.beginPath(); x.moveTo(cx - 44, yy); x.quadraticCurveTo(cx, yy - 5, cx + 44, yy); x.stroke(); }
+      for (const s of [-1, 1]) { x.beginPath(); x.moveTo(cx + s * 22, 288); x.quadraticCurveTo(cx + s * 37, 304, cx + s * 35, 324); x.stroke(); } }
+    x.lineCap = 'round';
+    for (const s of [-1, 1]) { const ex = cx + s * 50, ey = 244;
+      if (FAR[o.far]) { x.globalAlpha = 0.55; x.fillStyle = FAR[o.far]; x.beginPath(); x.ellipse(ex, ey - 13, 31, 17, 0, 0, 7); x.fill(); x.globalAlpha = 1; }
+      x.fillStyle = '#fbfbf7'; x.beginPath(); x.ellipse(ex, ey, 24, 11.5, 0, 0, 7); x.fill();
+      x.save(); x.beginPath(); x.ellipse(ex, ey, 24, 11.5, 0, 0, 7); x.clip();
+      x.fillStyle = hex(o.goz); x.beginPath(); x.arc(ex, ey - 1, 11.5, 0, 7); x.fill(); x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = 2; x.stroke();
+      x.fillStyle = '#0c0c0c'; x.beginPath(); x.arc(ex, ey - 1, 5.2, 0, 7); x.fill(); x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath(); x.arc(ex + 4, ey - 5, 2.6, 0, 7); x.fill(); x.restore();
+      x.strokeStyle = '#24160f'; x.lineWidth = o.liner ? 6.5 : (o.erkek ? 3 : 4); x.beginPath(); x.moveTo(ex - 25, ey + 1); x.quadraticCurveTo(ex, ey - 22, ex + 25, ey + 1); x.stroke();
+      if (o.liner) { x.lineWidth = 5; x.beginPath(); x.moveTo(ex + s * 23, ey); x.lineTo(ex + s * 37, ey - 10); x.stroke(); }
+      if (o.kirpik) { x.lineWidth = 2.2; for (let i = 0; i < 6; i++) { const q = i / 5, px = ex + s * (2 + q * 23), py = ey - 10.5 + q * q * 11; x.beginPath(); x.moveTo(px, py); x.lineTo(px + s * (2 + q * 5) * o.kirpik, py - (8 - q * 3) * (0.6 + 0.4 * o.kirpik)); x.stroke(); } }
+      x.strokeStyle = 'rgba(70,35,25,.3)'; x.lineWidth = 2; x.beginPath(); x.moveTo(ex - 20, ey + 6); x.quadraticCurveTo(ex, ey + 15, ex + 20, ey + 6); x.stroke();
+      x.strokeStyle = hex(o.kasRenk); x.lineWidth = [4.5, 7.5, 11][o.kas]; x.beginPath(); x.moveTo(ex - s * 27, ey - 29); x.quadraticCurveTo(ex + s * 4, ey - 43, ex + s * 29, ey - 31); x.stroke(); }
+    x.strokeStyle = 'rgba(120,65,45,.4)'; x.lineWidth = 3; x.beginPath(); x.moveTo(cx - 10, 288); x.quadraticCurveTo(cx, 295, cx + 10, 288); x.stroke();
+    if (o.biyik) { x.fillStyle = hex(o.kasRenk); x.beginPath(); x.moveTo(cx - 30, 313); x.quadraticCurveTo(cx - 14, 296, cx, 303); x.quadraticCurveTo(cx + 14, 296, cx + 30, 313); x.quadraticCurveTo(cx, 306, cx - 30, 313); x.fill(); }
+    const ly = 322, lw = 25 * m; x.fillStyle = RUJ[o.ruj] || RUJ[0];
+    x.beginPath(); x.moveTo(cx - lw, ly); x.quadraticCurveTo(cx - lw * 0.45, ly - 11 * m, cx, ly - 6 * m); x.quadraticCurveTo(cx + lw * 0.45, ly - 11 * m, cx + lw, ly); x.quadraticCurveTo(cx, ly + 4, cx - lw, ly); x.fill();
+    x.beginPath(); x.moveTo(cx - lw, ly); x.quadraticCurveTo(cx, ly + 20 * m, cx + lw, ly); x.quadraticCurveTo(cx, ly + 3, cx - lw, ly); x.fill();
+    x.strokeStyle = 'rgba(70,20,20,.55)'; x.lineWidth = 2; x.beginPath(); x.moveTo(cx - lw, ly); x.quadraticCurveTo(cx, ly + 4, cx + lw, ly); x.stroke();
+    if (o.ruj > 0) { x.fillStyle = 'rgba(255,255,255,.28)'; x.beginPath(); x.ellipse(cx, ly + 8 * m, 9, 2.6, 0, 0, 7); x.fill(); }
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    const tx = new THREE.CanvasTexture(c); tx.anisotropy = 4; return tx;
+  }
+  function makeChar(def) {
+    const g = new THREE.Group(), ek = def.ek || [], sac = def.sac;
+    const fem = def.fem !== undefined ? def.fem : (ek.includes('topuz') || ek.includes('uzun'));
+    const ten = def.ten || 0xf1c9a5, grey = [0xd9d6d0, 0x9a948c, 0xdcd8d2, 0xb9b6b0].includes(sac), pant = 0x22222a;
+    const o = { ten, goz: def.goz || 0x5a3a22, kasRenk: grey ? 0x8a8680 : sac, kas: def.kas !== undefined ? def.kas : (fem ? 0 : 2), kirpik: def.kirpik !== undefined ? def.kirpik : (fem ? 1 : 0),
+      ruj: def.ruj || 0, far: def.far || 0, allik: def.allik !== undefined ? def.allik : (fem ? 1 : 0), liner: !!def.liner, erkek: !fem, biyik: ek.includes('biyik'), yasli: grey && def.yasli !== false };
+    const sh = new THREE.Mesh(new THREE.CircleGeometry(0.4, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.3 })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.02; g.add(sh);
+    if (fem) { cyl(g, 0.19, 0.3, 0.6, def.renk, 0, 0.56, 0).scale.z = 0.8; for (const s of [-1, 1]) { cyl(g, 0.05, 0.045, 0.3, ten, s * 0.09, 0.18, 0); box(g, 0.09, 0.06, 0.2, 0x1a1a1e, s * 0.09, 0.03, 0.04); } }
+    else for (const s of [-1, 1]) { cyl(g, 0.1, 0.085, 0.82, pant, s * 0.105, 0.45, 0); box(g, 0.12, 0.07, 0.25, 0x1a1a1e, s * 0.105, 0.035, 0.04); }
+    cyl(g, 0.185, 0.2, 0.2, fem ? def.renk : pant, 0, 0.93, 0).scale.z = 0.75;
+    cyl(g, 0.225, 0.18, 0.5, def.renk, 0, 1.25, 0).scale.z = 0.7;
+    sph(g, 0.235, def.renk, 0, 1.47, 0).scale.set(1.1, 0.4, 0.68);
+    for (const s of [-1, 1]) { const u = cyl(g, 0.062, 0.055, 0.36, def.renk, s * 0.285, 1.3, 0); u.rotation.z = s * 0.13; const lo = cyl(g, 0.052, 0.045, 0.32, def.renk, s * 0.325, 0.99, 0.02); lo.rotation.z = s * 0.05; sph(g, 0.052, ten, s * 0.335, 0.8, 0.03); }
+    cyl(g, 0.062, 0.072, 0.13, ten, 0, 1.56, 0);
+    const head = new THREE.Group(); head.position.y = 1.78; g.add(head);
+    const hm = new THREE.Mesh(new THREE.SphereGeometry(0.21, 36, 26), new THREE.MeshLambertMaterial({ map: faceTex(o) })); hm.scale.set(0.93, 1.08, 0.97); head.add(hm);
+    for (const s of [-1, 1]) sph(head, 0.04, ten, s * 0.19, -0.01, 0);
+    sph(head, 0.017, ten, 0, -0.045, 0.2).scale.set(1, 1.3, 1);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.223, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), L(sac)); cap.rotation.x = -0.34; cap.position.y = 0.025; cap.scale.set(0.95, 1.08, 1); head.add(cap);
+    const model = def.sacModel || (ek.includes('topuz') ? 'topuz' : ek.includes('uzun') ? 'uzun' : 'kisa');
+    if (model === 'topuz') sph(head, 0.1, sac, 0, 0.2, -0.13);
+    if (model === 'kut') { box(head, 0.37, 0.3, 0.12, sac, 0, -0.08, -0.14); for (const s of [-1, 1]) box(head, 0.06, 0.3, 0.2, sac, s * 0.185, -0.08, -0.04); }
+    if (model === 'uzun') { box(head, 0.38, 0.62, 0.12, sac, 0, -0.23, -0.15).rotation.x = 0.06; for (const s of [-1, 1]) box(head, 0.065, 0.5, 0.15, sac, s * 0.19, -0.2, -0.03); }
+    if (model === 'atkuyrugu') { sph(head, 0.07, sac, 0, 0.1, -0.21); cyl(head, 0.05, 0.022, 0.44, sac, 0, -0.12, -0.27).rotation.x = -0.28; }
+    const aks = def.aks || (ek.includes('sapka') ? 'polis' : null);
+    if (aks === 'polis') { cyl(head, 0.215, 0.225, 0.11, 0x1a2848, 0, 0.2, 0); box(head, 0.28, 0.028, 0.17, 0x10182c, 0, 0.15, 0.22).rotation.x = 0.2; sph(head, 0.028, 0xf0c040, 0, 0.21, 0.215, 0x806010); }
+    if (aks === 'kaptan') { cyl(head, 0.2, 0.225, 0.1, 0xffffff, 0, 0.2, 0); cyl(head, 0.23, 0.2, 0.05, 0xffffff, 0, 0.27, 0); box(head, 0.28, 0.028, 0.17, 0x10182c, 0, 0.15, 0.22).rotation.x = 0.2; sph(head, 0.035, 0xf0c040, 0, 0.21, 0.21, 0x806010); }
+    if (aks === 'fotr') { cyl(head, 0.165, 0.19, 0.15, 0x3a3a42, 0, 0.24, 0); cyl(head, 0.31, 0.31, 0.016, 0x3a3a42, 0, 0.16, 0); cyl(head, 0.193, 0.193, 0.035, 0x16161a, 0, 0.185, 0); box(head, 0.02, 0.2, 0.06, 0x2fb050, 0.19, 0.28, 0, 0x0a3010).rotation.z = -0.4; }
+    if (aks === 'tac') { const tr = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.018, 8, 28), L(0xf0c040, 0x6a4a00)); tr.rotation.x = Math.PI / 2; tr.position.y = 0.2; head.add(tr); for (let i = 0; i < 5; i++) { const an = -0.9 + i * 0.45; sph(head, i === 2 ? 0.04 : 0.028, 0xfff0a0, Math.sin(an) * 0.16, 0.25 + (i === 2 ? 0.02 : 0), Math.cos(an) * 0.16, 0xffc020); } }
+    if (ek.includes('kravat')) { box(g, 0.15, 0.3, 0.015, 0xf5f2ea, 0, 1.32, 0.152); box(g, 0.045, 0.27, 0.015, 0x9a2030, 0, 1.3, 0.162); }
+    if (ek.includes('onluk')) { box(g, 0.28, 0.3, 0.015, 0xf5f2ea, 0, 1.2, 0.16); box(g, 0.34, 0.45, 0.015, 0xf5f2ea, 0, 0.72, 0.21).rotation.x = -0.14; }
+    g.traverse(m => { if (m.isMesh && m.material.isMeshLambertMaterial) { m.castShadow = true; m.receiveShadow = true; } });
+    g.userData.head = head; g.scale.setScalar(0.001); g.visible = false;
+    return g;
+  }
+
+  function init3d() {
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      scene = new THREE.Scene(); scene.background = new THREE.Color(MOODS.yali.bg); scene.fog = new THREE.Fog(MOODS.yali.bg, 14, 46);
+      camera = new THREE.PerspectiveCamera(46, 1, 0.1, 120);
+      amb = new THREE.AmbientLight(0xffffff, 0.6); scene.add(amb);
+      key = new THREE.DirectionalLight(0xffffff, 0.7); key.position.set(4, 8, 6); scene.add(key); key.target.position.set(0, 0, -3); scene.add(key.target);
+      key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.04; const sc = key.shadow.camera; sc.left = -12; sc.right = 12; sc.top = 12; sc.bottom = -12; sc.near = 1; sc.far = 40;
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3020, 0.12));
+      pt = new THREE.PointLight(0xffb060, 1.1, 14, 1.6); pt.position.set(0, 3.2, 1.2); scene.add(pt);
+      const n = 220, arr = new Float32Array(n * 3); for (let i = 0; i < n; i++) { arr[i * 3] = (Math.random() - 0.5) * 11; arr[i * 3 + 1] = Math.random() * 4.5; arr[i * 3 + 2] = -6 + Math.random() * 8; }
+      const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+      parts = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffd86a, size: 0.09, transparent: true, opacity: 0 })); scene.add(parts);
+      resize(); return true;
+    } catch (e) { renderer = null; return false; }
+  }
+  function resize() {
+    if (!renderer) return; const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 0.8 ? 62 : 46; camera.updateProjectionMatrix();
+  }
+  let me = null;
+  let creating = false;
+  function buildMe() { if (!renderer) return; const keep = me ? me.userData.s : 0.001; if (me) scene.remove(me); me = makeChar({ renk: profil.renk, sac: profil.sac, fem: profil.hitap === 'h', ten: profil.ten, goz: profil.goz, sacModel: profil.sacModel, kas: profil.kas, kirpik: profil.kirpik, ruj: profil.ruj, far: profil.far, allik: profil.allik, liner: profil.liner, aks: profil.aks, yasli: false, ek: [] }); me.position.set(0, 0, 0.2); scene.add(me); me.userData.s = keep; me.scale.setScalar(keep); me.visible = keep > 0.02; }
+  let curSet = 'yali';
+  function loadSet(name) {
+    const same = setName === name; curSet = name;
+    if (!renderer || same) return;
+    if (setGroup) scene.remove(setGroup);
+    setGroup = new THREE.Group(); setAnim = SETS[name](setGroup) || null; scene.add(setGroup); setName = name;
+    setGroup.traverse(m => { if (m.isMesh && m.material.isMeshLambertMaterial) { m.receiveShadow = true; const e = m.material.emissive; m.castShadow = (e.r + e.g + e.b) < 0.2; } });
+  }
+  function loadCast(w) {
+    if (!renderer) return;
+    for (const k in chars) { scene.remove(chars[k].g); delete chars[k]; }
+    for (const k in w.cast) { const g = makeChar(w.cast[k]); scene.add(g); chars[k] = { g, x: 0, show: false, s: 0.001 }; }
+  }
+  function stageCast(on) {
+    if (!renderer) return; const n = on.length, portrait = camera.aspect < 0.8, gap = portrait ? 1.0 : 1.5;
+    for (const k in chars) chars[k].show = false;
+    on.forEach((k, i) => { const c = chars[k]; if (!c) return; c.show = true; c.x = (i - (n - 1) / 2) * gap; c.g.position.z = -0.6 - Math.abs(i - (n - 1) / 2) * 0.25; if (c.s < 0.01) c.g.position.x = c.x; });
+  }
+  function setMood(name) { curMood = (name && name !== 'normal' && MOODS[name]) || MOODS[curSet]; if (!renderer) stage.style.background = 'linear-gradient(#' + curMood.bg.toString(16).padStart(6, '0') + ', #0b0a0f)'; }
+
+  const tmpC = has3d ? new THREE.Color() : null;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const t = now / 1000, dt = Math.min(0.05, t - t0); t0 = t;
+    tickText(dt);
+    if (!renderer) return;
+    const k = Math.min(1, dt * 2.5), m = curMood;
+    scene.background.lerp(tmpC.setHex(m.bg), k); scene.fog.color.copy(scene.background);
+    amb.color.lerp(tmpC.setHex(m.amb[0]), k); amb.intensity += (m.amb[1] - amb.intensity) * k;
+    key.color.lerp(tmpC.setHex(m.key[0]), k); key.intensity += (m.key[1] - key.intensity) * k;
+    if (m.disko) pt.color.setHSL((t * 0.35) % 1, 1, 0.6); else pt.color.lerp(tmpC.setHex(m.pt[0]), k);
+    pt.intensity += (m.pt[1] - pt.intensity) * k;
+    parts.material.opacity += ((m.part ? 0.9 : 0) - parts.material.opacity) * k; if (m.part) parts.material.color.lerp(tmpC.setHex(m.part), k);
+    if (parts.material.opacity > 0.02) { const p = parts.geometry.attributes.position; for (let i = 0; i < p.count; i++) { let y = p.getY(i) + dt * (0.25 + (i % 5) * 0.08); if (y > 4.6) y = 0; p.setY(i, y); p.setX(i, p.getX(i) + Math.sin(t + i) * dt * 0.1); } p.needsUpdate = true; }
+    if (setAnim) setAnim(t);
+    let sx = 0;
+    for (const id in chars) { const c = chars[id], target = c.show ? 1 : 0.001; c.s += (target - c.s) * Math.min(1, dt * 7); c.g.visible = c.s > 0.02; c.g.scale.setScalar(c.s);
+      c.g.position.x += (c.x - c.g.position.x) * Math.min(1, dt * 5);
+      const talk = speaker === id; if (talk) sx = c.x;
+      c.g.position.y = talk ? Math.abs(Math.sin(t * 7)) * 0.05 : Math.sin(t * 1.4 + c.x) * 0.012;
+      c.g.rotation.y = Math.sin(t * 0.7 + c.x * 2) * 0.06 - c.x * 0.1;
+      c.g.userData.head.rotation.x = talk ? Math.sin(t * 9) * 0.05 : 0; c.g.userData.head.rotation.z = Math.sin(t * 0.9 + c.x) * 0.03; }
+    if (me) { const tg = playing ? 0.001 : 1; me.userData.s += (tg - me.userData.s) * Math.min(1, dt * 6); me.visible = me.userData.s > 0.02; me.scale.setScalar(me.userData.s); me.rotation.y = Math.sin(t * 0.6) * (creating ? 0.38 : 0.25); me.position.y = Math.sin(t * 1.4) * 0.012; }
+    lookX += (sx * 0.55 - lookX) * Math.min(1, dt * 2);
+    const portrait = camera.aspect < 0.8, inMenu = !playing;
+    const sway = m === MOODS.sualti ? 0.18 : 0.06;
+    camera.position.set(Math.sin(t * 0.25) * (inMenu ? 1.6 : 0.25) + lookX * 0.25, (portrait ? 1.75 : 1.6) + Math.sin(t * 0.6) * sway, (portrait ? 4.9 : 4.3) + (inMenu ? 1.2 : 0));
+    camera.lookAt(lookX, portrait ? 0.95 : 1.12, -1.2);
+    if (creating) { if (portrait) { camera.position.set(0, 1.72, 2.5); camera.lookAt(0, 1.0, 0.2); } else { camera.position.set(0.5, 1.7, 2.0); camera.lookAt(0.5, 1.5, 0.2); } }
+    renderer.render(scene, camera);
+  }
+
+  /* ====================== DİYALOG MOTORU ====================== */
+  const $ = id => document.getElementById(id);
+  const els = { menu: $('menu'), play: $('play'), end: $('end'), who: $('who'), text: $('text'), hint: $('hint'), choices: $('choices'), worlds: $('worlds'), topAd: $('topAd'), topTur: $('topTur'), toMenu: $('toMenu'),
+    endTip: $('endTip'), endAd: $('endAd'), endText: $('endText'), endCount: $('endCount'), again: $('again'), endMenu: $('endMenu'), dlg: $('dlg'), fade: $('fade'), card: $('card'), toast: $('toast') };
+  let playing = false, world = null, node = null, lines = [], lineI = 0, full = '', shown = 0, typing = false, waitingChoice = false, busy = false, toastT = null;
+  const flags = new Set();
+  let saves = {}; try { saves = JSON.parse(localStorage.getItem('senaryo_kayit') || '{}') || {}; } catch (e) { saves = {}; }
+  const putSaves = () => { try { localStorage.setItem('senaryo_kayit', JSON.stringify(saves)); } catch (e) {} };
+  const cond = c => !c || (c[0] === '!' ? !flags.has(c.slice(1)) : flags.has(c));
+  const realEnds = w => (found[w.id] || []).filter(id => w.nodes[id] && w.nodes[id].end);
+  function toast(t) { els.toast.textContent = t; els.toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => els.toast.classList.remove('on'), 3000); }
+
+  function tickText(dt) {
+    if (!typing) return; shown += dt * 52;
+    if (shown >= full.length) { shown = full.length; typing = false; els.hint.textContent = 'devam etmek için dokun'; }
+    els.text.textContent = full.slice(0, Math.floor(shown));
+  }
+  const lum = c => ((c >> 16) & 255) * 0.3 + ((c >> 8) & 255) * 0.59 + (c & 255) * 0.11;
+  function showLine() {
+    const [k, t] = lines[lineI];
+    if (k === N) { els.who.textContent = 'Anlatıcı'; els.who.className = 'narr'; els.who.style.background = ''; els.who.style.color = ''; speaker = null; }
+    else { const c = world.cast[k]; els.who.textContent = c.ad; els.who.className = ''; els.who.style.background = '#' + c.renk.toString(16).padStart(6, '0'); els.who.style.color = lum(c.renk) > 150 ? '#1a1405' : '#fff'; speaker = k; }
+    full = fmt(t); shown = 0; typing = true; els.text.textContent = ''; els.hint.textContent = '';
+  }
+  function goNode(id) {
+    let n = world.nodes[id];
+    while (n.route) { id = n.route.find(r => cond(r[0]))[1]; n = world.nodes[id]; }
+    const set = n.set || world.set, change = set !== curSet || !!n.bolum, w0 = world;
+    els.choices.classList.remove('on'); els.choices.textContent = ''; waitingChoice = false; speaker = null;
+    const enter = () => {
+      node = n; loadSet(set); setMood(n.mood);
+      stageCast((n.on || []).map(k => k.split('?')).filter(p => cond(p[1])).map(p => p[0]));
+      if (n.toast) toast(n.toast);
+      if (n.end) { delete saves[world.id]; putSaves(); els.play.classList.remove('on'); setTimeout(() => showEnd(id), 1200); return; }
+      saves[world.id] = { n: id, f: [...flags] }; putSaves();
+      lines = n.lines.filter(l => cond(l[2])); lineI = 0;
+      if (!busy) { els.play.classList.add('on'); showLine(); }
+    };
+    if (!change) { enter(); return; }
+    busy = true; els.play.classList.remove('on'); els.card.textContent = n.bolum || ''; els.fade.classList.add('on');
+    setTimeout(() => {
+      if (!playing || world !== w0) { els.fade.classList.remove('on'); busy = false; return; }
+      enter();
+      setTimeout(() => { els.fade.classList.remove('on'); busy = false; if (playing && node === n && !n.end) { els.play.classList.add('on'); showLine(); } }, n.bolum ? 1600 : 260);
+    }, 430);
+  }
+  function advance() {
+    if (!playing || waitingChoice || busy || !node || node.end) return;
+    if (typing) { shown = full.length; return; }
+    if (lineI < lines.length - 1) { lineI++; showLine(); return; }
+    if (!node.choices) { goNode(node.next); return; }
+    waitingChoice = true; els.hint.textContent = 'kararın?'; speaker = null;
+    node.choices.map(c => Array.isArray(c) ? { t: c[0], to: c[1] } : c).filter(c => cond(c.if)).forEach((c, i) => {
+      const b = document.createElement('button'), s = document.createElement('small'); s.textContent = 'Seçim ' + (i + 1); b.append(s, document.createTextNode(fmt(c.t)));
+      b.addEventListener('click', e => { e.stopPropagation(); if (c.set) flags.add(c.set); if (c.toast) toast(c.toast); goNode(c.to); }); els.choices.appendChild(b); });
+    if (node.ipucu) { const hb = document.createElement('button'); hb.id = 'ipucu'; hb.textContent = 'İpucu göster'; const tip = node.ipucu;
+      hb.addEventListener('click', e => { e.stopPropagation(); const d = document.createElement('div'); d.id = 'ipucuT'; d.textContent = 'İpucu: ' + tip; hb.replaceWith(d); }); els.choices.appendChild(hb); }
+    els.choices.classList.add('on');
+  }
+  function showEnd(id) {
+    if (!playing || node !== world.nodes[id]) return;
+    const n = world.nodes[id], list = found[world.id] = found[world.id] || []; if (!list.includes(id)) { list.push(id); saveFound(); }
+    const isNew = !(found[world.id] || []).includes(id) || true; $('endOdul').style.display = n.odul ? '' : 'none'; if (n.odul) $('endOdul').textContent = 'Ödül: ' + n.odul.ad + (n.odul.aks ? ' · Avatarına takabilirsin' : '');
+    els.endTip.textContent = TIP[n.end]; els.endTip.dataset.t = n.end; els.endAd.textContent = n.ad; els.endText.textContent = fmt(n.t);
+    const total = endsOf(world).length, got = realEnds(world).length;
+    els.endCount.textContent = 'Bu dünyada bulduğun sonlar: ' + got + ' / ' + total + (got < total ? '. Başka kararlar başka sonlara çıkıyor.' : '. Hepsini buldun!');
+    els.again.textContent = got < total ? 'Başka bir yol dene' : 'Baştan oyna';
+    els.end.classList.add('on');
+  }
+  function startWorld(w, fresh) {
+    world = w; playing = true; flags.clear(); busy = false; node = null; loadCast(w); lookX = 0;
+    els.menu.classList.remove('on'); els.end.classList.remove('on'); els.toMenu.style.display = ''; $('restart').style.display = '';
+    els.topAd.textContent = w.ad; els.topTur.textContent = w.tur;
+    const sv = !fresh && saves[w.id];
+    if (sv && w.nodes[sv.n] && !w.nodes[sv.n].end) { for (const f of sv.f || []) flags.add(f); goNode(sv.n); } else goNode(w.start);
+  }
+  function showMenu() {
+    playing = false; speaker = null; node = null; busy = false; els.fade.classList.remove('on'); els.toast.classList.remove('on');
+    els.play.classList.remove('on'); els.end.classList.remove('on'); els.menu.classList.add('on'); els.toMenu.style.display = 'none'; $('restart').style.display = 'none';
+    els.topAd.textContent = 'Senaryo Sende'; els.topTur.textContent = 'Etkileşimli dizi'; for (const k in chars) chars[k].show = false; $('whoAd').textContent = adim(); renderWorlds();
+  }
+  function renderWorlds() {
+    els.worlds.textContent = ''; let lastTur = null, grid = null;
+    const shelf = t => { const hd = document.createElement('div'); hd.className = 'raf'; hd.textContent = t; els.worlds.appendChild(hd); grid = document.createElement('div'); grid.className = 'grid'; els.worlds.appendChild(grid); };
+    for (const w of WORLDS) {
+      if (w.tur !== lastTur) { shelf(w.tur); lastTur = w.tur; }
+      const b = document.createElement('button'); b.className = 'world'; b.style.setProperty('--c', w.renk);
+      const tur = document.createElement('span'); tur.className = 'tur'; tur.textContent = w.sure;
+      const ad = document.createElement('b'); ad.className = 'serif'; ad.textContent = w.ad;
+      const d = document.createElement('span'); d.className = 'd'; d.textContent = w.ozet;
+      const s = document.createElement('span'); s.className = 's'; const total = endsOf(w).length, got = realEnds(w).length;
+      for (let i = 0; i < total; i++) { const dot = document.createElement('i'); if (i < got) dot.className = 'f'; s.appendChild(dot); }
+      s.appendChild(document.createTextNode(' ' + got + ' / ' + total + ' son'));
+      b.append(tur, ad, d, s);
+      if (saves[w.id] && w.nodes[saves[w.id].n]) { const go = document.createElement('span'); go.className = 'go'; go.textContent = 'Kaldığın yerden devam'; b.appendChild(go); }
+      b.addEventListener('click', () => { let seen = null; try { seen = localStorage.getItem('senaryo_kural'); } catch (e) {} if (seen) startWorld(w); else openKur(() => startWorld(w)); });
+      b.addEventListener('pointerenter', () => { if (!playing && !creating) { loadSet(w.set); setMood(); } });
+      grid.appendChild(b);
+    }
+    shelf('Yakında');
+    for (const t of ['Dönem dizisi', 'Hastane', 'Bilim kurgu', 'Ağa konağı']) { const b = document.createElement('div'); b.className = 'world soon'; const ad = document.createElement('b'); ad.className = 'serif'; ad.textContent = t; const d = document.createElement('span'); d.className = 'd'; d.textContent = 'Bu türün hikâyesi yazılıyor.'; b.append(ad, d); grid.appendChild(b); }
+  }
+  const pf = { o: $('profil'), tabs: $('pTabs'), body: $('pBody'), ok: $('pOk') };
+  const earnedAks = () => { const s = new Set([null]); for (const w of WORLDS) for (const id of realEnds(w)) { const od = w.nodes[id].odul; if (od && od.aks) s.add(od.aks); } return s; };
+  const TABS = [
+    ['Ad', () => { field('Adın'); const i = document.createElement('input'); i.id = 'pAd'; i.type = 'text'; i.maxLength = 14; i.autocomplete = 'off'; i.placeholder = 'Adını yaz'; i.value = profil.ad;
+        i.addEventListener('input', () => { profil.ad = i.value; }); i.addEventListener('keydown', e => e.stopPropagation()); pf.body.appendChild(i);
+        chips('Sana nasıl hitap edilsin?', [['h', 'Hanım'], ['b', 'Bey']], 'hitap'); }],
+    ['Yüz', () => { sw('Ten', TENLER, 'ten'); sw('Göz rengi', GOZLER, 'goz'); }],
+    ['Saç', () => { chips('Saç modeli', SACMODEL, 'sacModel'); sw('Saç rengi', SACLAR, 'sac'); }],
+    ['Kaş ve kirpik', () => { chips('Kaş', [[0, 'İnce'], [1, 'Orta'], [2, 'Kalın']], 'kas'); chips('Kirpik', [[0, 'Yok'], [1, 'Doğal'], [2, 'Dolgun']], 'kirpik'); chips('Eyeliner', [[false, 'Yok'], [true, 'Var']], 'liner'); }],
+    ['Makyaj', () => { chips('Ruj', [[0, 'Doğal'], [1, 'Pembe'], [2, 'Kırmızı'], [3, 'Bordo'], [4, 'Şeftali']], 'ruj'); chips('Far', [[0, 'Yok'], [1, 'Kahve'], [2, 'Mor'], [3, 'Mavi'], [4, 'Altın']], 'far'); chips('Allık', [[0, 'Yok'], [1, 'Hafif'], [2, 'Belirgin']], 'allik'); }],
+    ['Kıyafet', () => { sw('Kıyafet rengi', KIYAFET, 'renk'); const e = earnedAks(); chips('Aksesuar (hikâye sonlarından kazanılır)', AKSLAR, 'aks', v => !e.has(v)); }]
+  ];
+  let tabI = 0;
+  function field(t) { const l = document.createElement('label'); l.textContent = t; pf.body.appendChild(l); }
+  function sw(label, list, keyName) { field(label); const box = document.createElement('div'); box.className = 'sw';
+    for (const c of list) { const b = document.createElement('button'); b.style.background = hex(c); b.setAttribute('aria-label', label); if (profil[keyName] === c) b.className = 'sel';
+      b.addEventListener('click', () => { profil[keyName] = c; drawTab(); buildMe(); }); box.appendChild(b); } pf.body.appendChild(box); }
+  function chips(label, list, keyName, locked) { field(label); const box = document.createElement('div'); box.className = 'chips';
+    for (const [v, t] of list) { const b = document.createElement('button'); b.textContent = t; if (profil[keyName] === v) b.className = 'sel'; if (locked && locked(v)) { b.disabled = true; b.textContent = t + ' (kilitli)'; }
+      b.addEventListener('click', () => { profil[keyName] = v; drawTab(); buildMe(); }); box.appendChild(b); } pf.body.appendChild(box); }
+  function drawTab() { pf.tabs.textContent = ''; TABS.forEach(([t], i) => { const b = document.createElement('button'); b.textContent = t; if (i === tabI) b.className = 'sel'; b.addEventListener('click', () => { tabI = i; drawTab(); }); pf.tabs.appendChild(b); });
+    pf.body.textContent = ''; TABS[tabI][1](); }
+  function openProfil() { els.menu.classList.remove('on'); creating = true; tabI = 0; drawTab(); pf.o.classList.add('on'); }
+  function closeProfil() { profil.ad = profil.ad.trim().slice(0, 14); try { localStorage.setItem('senaryo_profil', JSON.stringify(profil)); } catch (e) {} creating = false; pf.o.classList.remove('on'); showMenu(); }
+  pf.ok.addEventListener('click', closeProfil);
+  $('editProfil').addEventListener('click', openProfil);
+  /* koleksiyon */
+  function openKol() {
+    const list = $('kolList'); list.textContent = ''; let got = 0, total = 0;
+    for (const w of WORLDS) { const mine = realEnds(w); for (const id of endsOf(w)) { const n = w.nodes[id]; if (!n.odul) continue; total++; const has = mine.includes(id); if (has) got++;
+      const row = document.createElement('div'); row.className = 'item' + (has ? '' : ' lock'); const b = document.createElement('b'); b.textContent = has ? n.odul.ad + (n.odul.aks ? ' (avatara takılır)' : '') : '? ? ?';
+      const s = document.createElement('span'); s.textContent = w.ad + (has ? ' · ' + n.ad : ''); row.append(b, s); list.appendChild(row); } }
+    $('kolNote').textContent = got + ' / ' + total + ' ödül. Her son farklı bir ödül bırakır.'; $('kol').classList.add('on');
+  }
+  let afterKur = null;
+  const openKur = cb => { afterKur = cb || null; $('kurallar').classList.add('on'); };
+  $('openKur').addEventListener('click', () => openKur());
+  $('kurKapat').addEventListener('click', () => { $('kurallar').classList.remove('on'); try { localStorage.setItem('senaryo_kural', '1'); } catch (e) {} const cb = afterKur; afterKur = null; if (cb) cb(); });
+  $('openKol').addEventListener('click', openKol); $('kolKapat').addEventListener('click', () => $('kol').classList.remove('on'));
+  els.dlg.addEventListener('click', advance); stage.addEventListener('click', advance);
+  els.toMenu.addEventListener('click', showMenu); els.endMenu.addEventListener('click', showMenu);
+  els.again.addEventListener('click', () => startWorld(world, true));
+  $('restart').addEventListener('click', () => { if (world) { els.fade.classList.remove('on'); startWorld(world, true); } });
+  window.addEventListener('keydown', e => {
+    if (!playing) return;
+    if (waitingChoice && (e.key === '1' || e.key === '2' || e.key === '3')) { const b = els.choices.querySelectorAll('button:not(#ipucu)')[+e.key - 1]; if (b) b.click(); }
+    else if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); advance(); }
+  });
+  window.addEventListener('resize', resize);
+
+  if (has3d && init3d()) { loadSet('yali'); setMood(); } else stage.style.background = 'linear-gradient(#23335a, #0b0a0f)';
+  buildMe(); renderWorlds();
+  if (hasProfil) showMenu(); else openProfil();
+  requestAnimationFrame(frame);
+  window.__senaryo = { get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, goNode, advance, showMenu, flags, state: () => ({ node, busy, waitingChoice, typing, lineI, n: lines.length }) };
+})();
+</script>
+</body>
+</html>

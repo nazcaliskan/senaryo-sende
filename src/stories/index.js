@@ -1,0 +1,9 @@
+// Menüde görünen sırayla bütün hikâyeler.
+import yali from './yali.js';
+import ekip from './ekip.js';
+import fal from './fal.js';
+import racon from './racon.js';
+import masa from './masa.js';
+import gece from './gece.js';
+
+export const WORLDS = [yali, ekip, fal, racon, masa, gece];
