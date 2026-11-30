@@ -179,3 +179,4 @@ html, body { height: var(--vvh, 100%); }
 #defter .kalp { color: #f07aa0; font-size: 16px; letter-spacing: 2px; }
 #defter .delil { text-align: left; padding: 9px 4px; border-top: 1px solid var(--line); } #defter .delil b { display: block; font-size: 14.5px; } #defter .delil span { font-size: 13px; color: var(--muted); }
 #defter p { text-align: left; color: var(--muted); font-size: 13.5px; }
+#defter .guven { color: var(--gold); font-size: 14px; letter-spacing: 2px; }

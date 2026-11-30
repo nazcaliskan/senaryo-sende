@@ -4,7 +4,7 @@ import { GUVEN_VARSAYILAN } from '../engine/rules.js';
 import { $ } from './dom.js';
 
 // Defter: cinayet hikâyelerinde bulunan deliller, flört hikâyelerinde karakterlerle yakınlık.
-// Hikâye nesnesi:  deliller: { kimlik: { ad, t } }   iliskiler: { guvenAnahtari: { ad } }
+// Hikâye nesnesi:  deliller: { kimlik: { ad, t } }   iliskiler: { guvenAnahtari: { ad, tur?: 'guven' } }  (tur 'guven': kalp yerine ● gösterilir)
 export function defterGoster(w) { $('defterBtn').style.display = w && (w.deliller || w.iliskiler) ? '' : 'none'; }
 
 function ac() {
@@ -12,11 +12,11 @@ function ac() {
   $('dfAd').textContent = w.deliller ? 'Dedektif defteri' : 'Defter';
   const il = $('dfIliski'); il.textContent = '';
   if (w.iliskiler) {
-    const h = document.createElement('div'); h.className = 'sezon'; h.textContent = 'Yakınlık'; il.appendChild(h);
+    const h = document.createElement('div'); h.className = 'sezon'; h.textContent = 'Yakınlık ve güven'; il.appendChild(h);
     for (const k in w.iliskiler) {
       const v = guven[k] !== undefined ? guven[k] : GUVEN_VARSAYILAN, row = document.createElement('div'); row.className = 'item';
-      const b = document.createElement('b'); b.textContent = w.iliskiler[k].ad || k;
-      const s = document.createElement('span'); s.className = 'kalp'; s.textContent = '♥'.repeat(v) + '♡'.repeat(5 - v); row.append(b, s); il.appendChild(row);
+      const b = document.createElement('b'); b.textContent = w.iliskiler[k].ad || k; const gv = w.iliskiler[k].tur === 'guven';
+      const s = document.createElement('span'); s.className = gv ? 'guven' : 'kalp'; s.textContent = gv ? '●'.repeat(v) + '○'.repeat(5 - v) : '♥'.repeat(v) + '♡'.repeat(5 - v); row.append(b, s); il.appendChild(row);
     }
   }
   const dl = $('dfDelil'); dl.textContent = '';

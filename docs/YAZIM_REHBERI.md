@@ -30,7 +30,7 @@ kurallarını hem de veri biçimini anlatır. Örnek dosyalar: `src/stories/yali
 // Son (yalnızca son bölümde): { end: 'klasik'|'karanlik'|'sapma'|'komik'|'buruk', ad, t, odul: { ad, aks? }, set?, mood?, on? }
 ```
 - Koşul: `'bayrak'`, `'!bayrak'`, `'aras>=3'` (ölçer karşılaştırması). Delil koşulu: `'delil_kimlik'`.
-- Ölçerler (güven/ilişki) 0-5, başlangıç 2; adlarını hikâye seçer (ör. `aras`, `deniz`). `iliskiler: { aras: { ad: 'Aras' } }` verilirse defterde kalp olarak görünür ve değişince "Aras bunu beğendi ♥" notu çıkar.
+- Ölçerler (güven/ilişki) 0-5, başlangıç 2; adlarını hikâye seçer (ör. `aras`, `deniz`). `iliskiler: { aras: { ad: "Aras" }, amir: { ad: "Amir", tur: "guven" } }` verilirse (tur guven: kalp yerine ●, not "sana daha çok güveniyor") defterde kalp olarak görünür ve değişince "Aras bunu beğendi ♥" notu çıkar.
 - Deliller: hikâye `deliller: { kimlik: { ad: 'Kısa ad', t: 'Bir cümlelik açıklama' } }` tanımlar; karar ya da düğüm `delil: 'kimlik'` verir; oyuncu defterinde görür.
 - Bölüm: `{ ad, start, nodes, cast? }` · Sezonlu hikâye: `{ id, ad, tur, sure, renk, ozet, set, cast, guven?, iliskiler?, deliller?, sonlar?, sezonlar: [{ ad, bolumler: [...] }] }`.
 - Her ara bölümde tam bir `son: true` düğümü (lines'ı olan, `gelecek` cümlesiyle); son bölümde `son: true` yok, `end` düğümleri var.

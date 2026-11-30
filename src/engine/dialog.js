@@ -27,7 +27,8 @@ function delilBildir(d) {
 function iliskiBildir(once) {
   const w = S.world; if (!once || !w || !w.iliskiler) return;
   for (const k in w.iliskiler) { const a = once[k] !== undefined ? once[k] : 2, b = guven[k] !== undefined ? guven[k] : 2;
-    if (b > a) { toast((w.iliskiler[k].ad || k) + ' bunu beğendi ♥'); return; } if (b < a) { toast((w.iliskiler[k].ad || k) + ' bunu unutmayacak'); return; } }
+    const ad = w.iliskiler[k].ad || k, guvenTuru = w.iliskiler[k].tur === 'guven';
+    if (b > a) { toast(guvenTuru ? ad + ' sana daha çok güveniyor' : ad + ' bunu beğendi ♥'); return; } if (b < a) { toast(ad + ' bunu unutmayacak'); return; } }
 }
 let lines = [], lineI = 0, full = '', shown = 0, typing = false, waitingChoice = false, busy = false;
 
