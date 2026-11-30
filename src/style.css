@@ -172,3 +172,10 @@ html, body { height: var(--vvh, 100%); }
 #profil.kucuk .pcard { max-height: 132px !important; overflow: hidden; }
 #profil.kucuk .pcard > :not(h2):not(.pust) { display: none; }
 @media (max-width: 820px) { .pcard { max-height: 50vh; } }
+
+/* Defter */
+#defterBtn { background: rgba(0,0,0,.45); border: 1px solid var(--gold); color: var(--gold); border-radius: 99px; padding: 7px 14px; font-size: 13px; font-weight: 600; }
+#defter { background: rgba(8,7,12,.72); }
+#defter .kalp { color: #f07aa0; font-size: 16px; letter-spacing: 2px; }
+#defter .delil { text-align: left; padding: 9px 4px; border-top: 1px solid var(--line); } #defter .delil b { display: block; font-size: 14.5px; } #defter .delil span { font-size: 13px; color: var(--muted); }
+#defter p { text-align: left; color: var(--muted); font-size: 13.5px; }

@@ -24,6 +24,10 @@ export function evalCond(c, flags, guven) {
 
 // Bir kararın bayrak ve güven etkisini uygular.
 export function applyChoice(c, flags, guven) {
-  if (c.set) flags.add(c.set);
+  if (c.set) for (const f of [].concat(c.set)) flags.add(f);
+  if (c.delil) for (const d of [].concat(c.delil)) flags.add('delil_' + d);
   if (c.guven) for (const k in c.guven) guven[k] = clampGuven(guvenOf(guven, k) + c.guven[k]);
 }
+
+// Düğüme girince kazanılan deliller: { delil: 'kimlik' } ya da ['a', 'b']. Bayrak olarak 'delil_kimlik' konur.
+export function applyNode(n, flags) { if (n && n.delil) for (const d of [].concat(n.delil)) flags.add('delil_' + d); }

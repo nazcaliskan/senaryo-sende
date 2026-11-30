@@ -1,7 +1,7 @@
 import { S } from './state.js';
 import { flags, guven, cond, saves, putSaves, resetState } from './progress.js';
 import { normChoice } from './graph.js';
-import { applyChoice } from './rules.js';
+import { applyChoice, applyNode } from './rules.js';
 import { episodesOf, isSeason, endKey } from './episodes.js';
 import { beginEpisode, saveAt, completeEpisode, finishSeason } from './sezon.js';
 import { fadeThrough, clearFade } from './transition.js';
@@ -11,11 +11,23 @@ import { els, $, toast } from '../ui/dom.js';
 import { loadSet, setMood, stageCast, loadCast, currentSet, setHazirla } from '../scene/stage.js';
 import { showEnd } from '../ui/end.js';
 import { showOnceki, showBolumSonu } from '../ui/bolum.js';
+import { defterGoster } from '../ui/defter.js';
 import { sesTur, sesMekan, sesSatir, sesKarar } from '../audio/ses.js';
 
 // Diyalog motoru: düğümler arasında gezinir, satırları daktilo efektiyle yazar, kararları gösterir.
 // S.world oynanan hikâye, S.ep oynanan bölüm (kısa hikâyelerde tek bölüm), S.k bu bölümdeki kararlar.
 let gecis = 0;
+
+// Delil defteri ve ilişki göstergesi (hikâye `deliller` ve `iliskiler` tanımlıyorsa).
+function delilBildir(d) {
+  const w = S.world; if (!d || !w || !w.deliller) return;
+  for (const k of [].concat(d)) if (!flags.has('delil_' + k) && w.deliller[k]) toast('Deftere eklendi: ' + w.deliller[k].ad);
+}
+function iliskiBildir(once) {
+  const w = S.world; if (!once || !w || !w.iliskiler) return;
+  for (const k in w.iliskiler) { const a = once[k] !== undefined ? once[k] : 2, b = guven[k] !== undefined ? guven[k] : 2;
+    if (b > a) { toast((w.iliskiler[k].ad || k) + ' bunu beğendi ♥'); return; } if (b < a) { toast((w.iliskiler[k].ad || k) + ' bunu unutmayacak'); return; } }
+}
 let lines = [], lineI = 0, full = '', shown = 0, typing = false, waitingChoice = false, busy = false;
 
 export function tickText(dt) {
@@ -51,6 +63,7 @@ export function goNode(id) {
     S.node = n; loadSet(set); setMood(n.mood); sesMekan(set, n.mood);
     stageCast((n.on || []).map(k => k.split('?')).filter(p => cond(p[1])).map(p => p[0]));
     if (n.toast) toast(n.toast);
+    delilBildir(n.delil); applyNode(n, flags); iliskiBildir(null);
     if (n.end) {
       if (isSeason(world)) finishSeason(world, S.ei, S.k); else { delete saves[world.id]; putSaves(); }
       els.play.classList.remove('on'); setTimeout(() => showEnd(id), 1200); return;
@@ -82,7 +95,7 @@ export function advance() {
   waitingChoice = true; S.kararAni = true; els.hint.textContent = 'kararın?'; S.speaker = null;
   node.choices.map(normChoice).filter(c => cond(c.if)).forEach((c, i) => {
     const b = document.createElement('button'), s = document.createElement('small'); s.textContent = 'Seçim ' + (i + 1); b.append(s, document.createTextNode(fmt(c.t)));
-    b.addEventListener('click', e => { e.stopPropagation(); sesKarar(); applyChoice(c, flags, guven); if (c.toast) toast(c.toast); S.k.push({ t: fmt(c.t), not: c.toast || '' }); goNode(c.to); }); els.choices.appendChild(b); });
+    b.addEventListener('click', e => { e.stopPropagation(); sesKarar(); const once = { ...guven }; applyChoice(c, flags, guven); delilBildir(c.delil); if (c.toast) toast(c.toast); else iliskiBildir(once); S.k.push({ t: fmt(c.t), not: c.toast || '' }); goNode(c.to); }); els.choices.appendChild(b); });
   if (node.ipucu) { const hb = document.createElement('button'); hb.id = 'ipucu'; hb.textContent = 'İpucu göster'; const tip = node.ipucu;
     hb.addEventListener('click', e => { e.stopPropagation(); const d = document.createElement('div'); d.id = 'ipucuT'; d.textContent = 'İpucu: ' + tip; hb.replaceWith(d); }); els.choices.appendChild(hb); }
   els.choices.classList.add('on');
@@ -92,7 +105,7 @@ function enterPlay(w, ei) {
   const ep = episodesOf(w)[ei];
   S.world = w; S.ep = ep; S.ei = ei; S.playing = true; busy = false; S.node = null; loadCast(ep.cast); S.lookX = 0;
   for (const id of ['menu', 'end', 'bolumler', 'bolumSonu', 'onceki']) $(id).classList.remove('on');
-  els.toMenu.style.display = ''; $('restart').style.display = '';
+  els.toMenu.style.display = ''; $('restart').style.display = ''; defterGoster(w);
   els.topAd.textContent = w.ad; els.topTur.textContent = isSeason(w) ? w.tur + ' · Bölüm ' + ep.no : w.tur;
   sesTur(w.tur);
   return ep;

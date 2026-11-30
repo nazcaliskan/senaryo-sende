@@ -14,10 +14,11 @@ import { initKurallar } from './ui/kurallar.js';
 import { initKoleksiyon } from './ui/koleksiyon.js';
 import { initBolum, openBolumler } from './ui/bolum.js';
 import { initAyarlar, onKalite } from './ui/ayarlar.js';
+import { initDefter } from './ui/defter.js';
 import { sesBaslat, sesDurum, sesOrnekle } from './audio/ses.js';
 
 // Giriş noktası: olayları bağlar, sahneyi kurar, döngüyü başlatır.
-initCreator(); initKurallar(); initKoleksiyon(); initBolum(); initAyarlar();
+initCreator(); initKurallar(); initKoleksiyon(); initBolum(); initAyarlar(); initDefter();
 els.dlg.addEventListener('click', advance); $('stage').addEventListener('click', advance);
 els.toMenu.addEventListener('click', showMenu); els.endMenu.addEventListener('click', showMenu);
 els.again.addEventListener('click', restartCurrent);

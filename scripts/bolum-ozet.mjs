@@ -1,11 +1,14 @@
 // Bir bölümün ölçüleri: kelime, karar, mekân, koşullu satır sayısı.
 // Kullanım: node scripts/bolum-ozet.mjs yali 3
 import { WORLDS } from '../src/stories/index.js';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { episodesOf } from '../src/engine/episodes.js';
 import { normChoice } from '../src/engine/graph.js';
 
 const [id = 'yali', no = '1'] = process.argv.slice(2);
-const w = WORLDS.find(w => w.id === id), ep = episodesOf(w).find(e => e.no === +no);
+const ekler = await Promise.all((process.env.EK_HIKAYE || '').split(',').filter(Boolean).map(p => import(pathToFileURL(path.resolve(p)).href).then(m => m.default)));
+const w = ekler.find(w => w.id === id) || WORLDS.find(w => w.id === id), ep = episodesOf(w).find(e => e.no === +no);
 if (!ep || !ep.nodes) { console.error('bölüm yok'); process.exit(1); }
 const words = s => (s || '').replace(/\{[^}]+\}/g, 'x').split(/\s+/).filter(Boolean).length;
 let kelime = 0, karar = 0, kosullu = 0, ipucsuz = [], etkisiz = [];

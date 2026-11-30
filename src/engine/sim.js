@@ -1,6 +1,6 @@
 // Bölüm benzetimi: bir bölümü, verilen başlangıç durumundan bütün karar dizileriyle oynar.
 // Testler kullanır; motorla aynı kuralları (rules.js) uygular.
-import { evalCond, applyChoice } from './rules.js';
+import { evalCond, applyChoice, applyNode } from './rules.js';
 import { normChoice } from './graph.js';
 
 // state: { f: Set, g: {} }. Dönen her sonuç: { tip: 'son'|'end', id, f, g, yol }
@@ -16,6 +16,7 @@ export function playEpisode(ep, state, maxDepth = 300) {
       id = r[1]; n = ep.nodes[id];
       if (!n) { err.push('düğüm yok: ' + id); return; }
     }
+    if (n.delil) { f = new Set(f); applyNode(n, f); }
     if (n.end || n.son) { out.push({ tip: n.end ? 'end' : 'son', id, f, g, yol: [...yol, id] }); return; }
     if (!n.choices) {
       let to = n.next;
@@ -48,6 +49,7 @@ export function exploreEpisode(ep, state, keep) {
     if (!n) continue;
     const key = id + '|' + stateKey(proj({ f, g }));
     if (seen.has(key)) continue; seen.add(key);
+    if (n.delil) { f = new Set(f); applyNode(n, f); }
     if (n.end || n.son) { const s = proj({ f, g }); exits.set((n.end ? 'end:' : 'son:') + id + '|' + stateKey(s), { tip: n.end ? 'end' : 'son', id, f: s.f, g: s.g }); continue; }
     if (!n.choices) {
       let to = n.next;

@@ -5,6 +5,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { WORLDS } from '../src/stories/index.js';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { edges } from '../src/engine/graph.js';
 import { episodesOf, playable, isSeason } from '../src/engine/episodes.js';
 import { exploreEpisode, usedFlags, stateKey } from '../src/engine/sim.js';
@@ -19,7 +21,12 @@ test('altı hikâye yüklü', () => {
   assert.deepEqual(WORLDS.map(w => w.id), ['yali', 'ekip', 'fal', 'racon', 'masa', 'gece']);
 });
 
-for (const w of WORLDS) {
+// Henüz listeye eklenmemiş (yazılmakta olan) hikâyeler: EK_HIKAYE=src/stories/x/index.js,src/stories/y/index.js npm test
+const EK = (process.env.EK_HIKAYE || '').split(',').filter(Boolean);
+const ekler = await Promise.all(EK.map(p => import(pathToFileURL(path.resolve(p)).href).then(m => m.default)));
+const HEPSI = [...WORLDS.filter(w => !ekler.some(e => e.id === w.id)), ...ekler];
+
+for (const w of HEPSI) {
   const eps = episodesOf(w).filter(playable);
   test(`${w.id}: en az bir oynanabilir bölüm var`, () => assert.ok(eps.length > 0));
 
@@ -45,6 +52,8 @@ for (const w of WORLDS) {
         for (const k of n.on || []) assert.ok(ep.cast[k.split('?')[0]], `${id}: sahnedeki ${k} cast'ta yok`);
         for (const l of n.lines || []) assert.ok(l[0] === N || ep.cast[l[0]], `${id}: konuşan ${l[0]} cast'ta yok`);
         if (n.end) assert.ok(n.ad && n.t, `${id}: sonun adı ya da metni yok`);
+        for (const d of [].concat(n.delil || [], ...(n.choices || []).map(c => (Array.isArray(c) ? [] : [].concat(c.delil || [])))))
+          assert.ok(w.deliller && w.deliller[d], `${id}: delil '${d}' hikâyenin deliller listesinde yok`);
       }
     });
 
