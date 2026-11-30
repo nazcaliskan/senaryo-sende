@@ -5,13 +5,15 @@ import { tickText, advance, goNode, startWorld, startEpisode, restartCurrent, is
 import { WORLDS } from './stories/index.js';
 import { profil, profilVar } from './avatar/profil.js';
 import { openProfil, initCreator } from './avatar/creator.js';
-import { init3d, resize, loadSet, setMood, buildMe, renderFrame, visibleCast } from './scene/stage.js';
+import { init3d, resize, loadSet, setMood, buildMe, renderFrame, visibleCast, rebuildChars, setKalite, avatarDondur, avatarBirak } from './scene/stage.js';
+import { modelleriYukle, modelKalitesi } from './avatar/model.js';
+import { ayar, putAyar } from './engine/progress.js';
 import { els, $ } from './ui/dom.js';
 import { showMenu, renderWorlds } from './ui/menu.js';
 import { initKurallar } from './ui/kurallar.js';
 import { initKoleksiyon } from './ui/koleksiyon.js';
 import { initBolum, openBolumler } from './ui/bolum.js';
-import { initAyarlar } from './ui/ayarlar.js';
+import { initAyarlar, onKalite } from './ui/ayarlar.js';
 
 // Giriş noktası: olayları bağlar, sahneyi kurar, döngüyü başlatır.
 initCreator(); initKurallar(); initKoleksiyon(); initBolum(); initAyarlar();
@@ -26,8 +28,35 @@ window.addEventListener('keydown', e => {
 });
 window.addEventListener('resize', resize);
 
-if (init3d()) { loadSet('yali'); setMood(); } else $('stage').style.background = 'linear-gradient(#23335a, #0b0a0f)';
+const has3d = init3d();
+if (has3d) { loadSet('yali'); setMood(); } else $('stage').style.background = 'linear-gradient(#23335a, #0b0a0f)';
 buildMe(); renderWorlds();
+
+// Gerçekçi modeller: kaliteye göre yüklenir; yüklenene kadar (ya da yüklenemezse) basit karakterler görünür.
+export const istenenKalite = () => (ayar.kalite === 'yuksek' || ayar.kalite === 'dusuk') ? ayar.kalite : (ayar.otoSonuc === 'dusuk' ? 'dusuk' : 'yuksek');
+export function kaliteUygula() {
+  if (!has3d) return Promise.resolve(false);
+  const k = istenenKalite(); setKalite(k);
+  return modelleriYukle(k).then(ok => { if (ok) rebuildChars(); return ok; });
+}
+const modellerHazir = kaliteUygula();
+onKalite(kaliteUygula);
+
+// Avatar ekranında modeli parmakla döndürme.
+let surukX = null;
+$('gl').addEventListener('pointerdown', e => { if (S.creating) { surukX = e.clientX; $('gl').setPointerCapture(e.pointerId); } });
+$('gl').addEventListener('pointermove', e => { if (surukX !== null) { avatarDondur(e.clientX - surukX); surukX = e.clientX; } });
+for (const ev of ['pointerup', 'pointercancel']) $('gl').addEventListener(ev, () => { surukX = null; avatarBirak(); });
+
+// Otomatik kalite: kare hızı 3 saniyelik iki ölçümde üst üste 30'un altındaysa hafif modellere geçer.
+let fpsN = 0, fpsT = 0, yavas = 0;
+function fpsOlc(dt) {
+  if (ayar.kalite !== 'otomatik' || modelKalitesi() !== 'yuksek' || document.hidden) return;
+  fpsN++; fpsT += dt; if (fpsT < 3) return;
+  const fps = fpsN / fpsT; fpsN = 0; fpsT = 0;
+  yavas = fps < 30 ? yavas + 1 : 0;
+  if (yavas >= 2) { ayar.otoSonuc = 'dusuk'; putAyar(); kaliteUygula(); }
+}
 if (profilVar()) showMenu(); else openProfil();
 
 let t0 = 0;
@@ -36,8 +65,9 @@ function frame(now) {
   const t = now / 1000, dt = Math.min(0.05, t - t0); t0 = t;
   tickText(dt);
   renderFrame(t, dt);
+  if (dt > 0 && dt < 0.5) fpsOlc(dt);
 }
 requestAnimationFrame(frame);
 
 // Testler ve hata ayıklama için.
-window.__senaryo = { get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, state: debugState, visibleCast };
+window.__senaryo = { S, get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, state: debugState, visibleCast, modellerHazir, rebuildChars, kaliteUygula };

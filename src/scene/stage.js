@@ -53,7 +53,8 @@ export function resize() {
 // Oyuncunun kendi avatarı (menüde ve avatar ekranında görünür).
 export function buildMe() {
   if (!renderer) return; const keep = me ? me.userData.s : 0.001; if (me) scene.remove(me);
-  me = makeChar({ renk: profil.renk, sac: profil.sac, fem: profil.hitap === 'h', ten: profil.ten, goz: profil.goz, sacModel: profil.sacModel, kas: profil.kas, kirpik: profil.kirpik, ruj: profil.ruj, far: profil.far, allik: profil.allik, liner: profil.liner, aks: profil.aks, yasli: false, ek: [] });
+  me = makeChar({ anahtar: 'oyuncu', renk: profil.renk, sac: profil.sac, fem: profil.hitap === 'h', ten: profil.ten, goz: profil.goz, sacModel: profil.sacModel, kas: profil.kas, kirpik: profil.kirpik, ruj: profil.ruj, far: profil.far, allik: profil.allik, liner: profil.liner, aks: profil.aks, yasli: false,
+    yuz: profil.yuz, sakal: profil.sakal, ek: profil.hitap === 'b' ? ['ceket'] : [] });
   me.position.set(0, 0, 0.2); scene.add(me); me.userData.s = keep; me.scale.setScalar(keep); me.visible = keep > 0.02;
 }
 
@@ -67,10 +68,35 @@ export function loadSet(name) {
 }
 
 // cast: { anahtar: karakter tanımı } (bölümün karakterleri)
+let curCast = {};
 export function loadCast(cast) {
+  curCast = cast || {};
   if (!renderer) return;
   for (const k in chars) { scene.remove(chars[k].g); delete chars[k]; }
-  for (const k in cast) { const g = makeChar(cast[k]); scene.add(g); chars[k] = { g, x: 0, show: false, s: 0.001 }; }
+  for (const k in cast) { const g = makeChar(Object.assign({ anahtar: k }, cast[k])); scene.add(g); chars[k] = { g, x: 0, show: false, s: 0.001 }; }
+}
+
+// Modeller (ya da kalite) değişince bütün karakterleri yeniden kurar; sahnedeki yerleri korunur.
+export function rebuildChars() {
+  if (!renderer) return;
+  const eski = {}; for (const k in chars) eski[k] = chars[k];
+  loadCast(curCast);
+  for (const k in chars) if (eski[k]) { const e = eski[k], c = chars[k]; Object.assign(c, { x: e.x, show: e.show, s: e.s }); c.g.position.copy(e.g.position); c.g.scale.setScalar(e.s); c.g.visible = e.g.visible; }
+  buildMe();
+}
+
+// Avatar ekranı: parmakla döndürme ve yüze yakınlaşma.
+let meRot = 0, yakin = false, surukleniyor = false;
+export function avatarDondur(dx) { meRot += dx * 0.012; surukleniyor = true; }
+export function avatarBirak() { surukleniyor = false; }
+export function avatarYakin(v) { yakin = v === undefined ? !yakin : v; return yakin; }
+
+// Kalite: piksel yoğunluğu ve gölge çözünürlüğü.
+export function setKalite(k) {
+  if (!renderer) return;
+  renderer.setPixelRatio(k === 'dusuk' ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  key.shadow.mapSize.set(k === 'dusuk' ? 1024 : 2048, k === 'dusuk' ? 1024 : 2048); if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; }
+  resize();
 }
 
 // Sahnede görünecek karakterleri dizer.
@@ -88,6 +114,15 @@ export function setMood(name) {
   if (!renderer) stage.style.background = 'linear-gradient(#' + curMood.bg.toString(16).padStart(6, '0') + ', #0b0a0f)';
 }
 
+// Avatar ekranında kamera hedefe yumuşakça gider.
+const camP = new THREE.Vector3(), camL = new THREE.Vector3(); let camOn = false;
+function camTo(px, py, pz, lx, ly, lz, dt) {
+  if (!camOn) { camP.copy(camera.position); camL.set(lx, ly, lz); camOn = true; }
+  const k = Math.min(1, dt * 5); camP.lerp(tmpV.set(px, py, pz), k); camL.lerp(tmpV.set(lx, ly, lz), k);
+  camera.position.copy(camP); camera.lookAt(camL);
+}
+const tmpV = new THREE.Vector3();
+
 // Her karede çağrılır.
 export function renderFrame(t, dt) {
   if (!renderer) return;
@@ -104,15 +139,28 @@ export function renderFrame(t, dt) {
   for (const id in chars) { const c = chars[id], target = c.show ? 1 : 0.001; c.s += (target - c.s) * Math.min(1, dt * 7); c.g.visible = c.s > 0.02; c.g.scale.setScalar(c.s);
     c.g.position.x += (c.x - c.g.position.x) * Math.min(1, dt * 5);
     const talk = S.speaker === id; if (talk) sx = c.x;
-    c.g.position.y = talk ? Math.abs(Math.sin(t * 7)) * 0.05 : Math.sin(t * 1.4 + c.x) * 0.012;
-    c.g.rotation.y = Math.sin(t * 0.7 + c.x * 2) * 0.06 - c.x * 0.1;
-    c.g.userData.head.rotation.x = talk ? Math.sin(t * 9) * 0.05 : 0; c.g.userData.head.rotation.z = Math.sin(t * 0.9 + c.x) * 0.03; }
-  if (me) { const tg = S.playing ? 0.001 : 1; me.userData.s += (tg - me.userData.s) * Math.min(1, dt * 6); me.visible = me.userData.s > 0.02; me.scale.setScalar(me.userData.s); me.rotation.y = Math.sin(t * 0.6) * (S.creating ? 0.38 : 0.25); me.position.y = Math.sin(t * 1.4) * 0.012; }
+    if (c.g.userData.insan) {               // gerçekçi model: nefes, göz kırpma, konuşma
+      if (c.g.visible) c.g.userData.update(t, dt, talk);
+      c.g.rotation.y = Math.sin(t * 0.3 + c.x * 2) * 0.04 - c.x * 0.12;
+    } else {
+      c.g.position.y = talk ? Math.abs(Math.sin(t * 7)) * 0.05 : Math.sin(t * 1.4 + c.x) * 0.012;
+      c.g.rotation.y = Math.sin(t * 0.7 + c.x * 2) * 0.06 - c.x * 0.1;
+      c.g.userData.head.rotation.x = talk ? Math.sin(t * 9) * 0.05 : 0; c.g.userData.head.rotation.z = Math.sin(t * 0.9 + c.x) * 0.03;
+    } }
+  if (me) { const tg = S.playing ? 0.001 : 1; me.userData.s += (tg - me.userData.s) * Math.min(1, dt * 6); me.visible = me.userData.s > 0.02; me.scale.setScalar(me.userData.s);
+    if (!S.creating) { meRot *= Math.max(0, 1 - dt * 2); yakin = false; }
+    me.rotation.y = meRot + (surukleniyor ? 0 : Math.sin(t * 0.6) * (S.creating ? (yakin ? 0.12 : 0.3) : 0.25));
+    if (me.userData.insan) { if (me.visible) me.userData.update(t, dt, false); } else me.position.y = Math.sin(t * 1.4) * 0.012; }
   S.lookX += (sx * 0.55 - S.lookX) * Math.min(1, dt * 2);
   const portrait = camera.aspect < 0.8, inMenu = !S.playing, lookX = S.lookX;
   const sway = m === MOODS.sualti ? 0.18 : 0.06;
   camera.position.set(Math.sin(t * 0.25) * (inMenu ? 1.6 : 0.25) + lookX * 0.25, (portrait ? 1.75 : 1.6) + Math.sin(t * 0.6) * sway, (portrait ? 4.9 : 4.3) + (inMenu ? 1.2 : 0));
   camera.lookAt(lookX, portrait ? 0.95 : 1.12, -1.2);
-  if (S.creating) { if (portrait) { camera.position.set(0, 1.72, 2.5); camera.lookAt(0, 1.0, 0.2); } else { camera.position.set(0.5, 1.7, 2.0); camera.lookAt(0.5, 1.5, 0.2); } }
+  if (S.creating) {
+    const yY = me && me.userData.yuzY ? me.userData.yuzY : 1.66;
+    if (yakin) { if (portrait) { camTo(0, yY + 0.02, 0.2 + 0.62, 0, yY - 0.09, 0.2, dt); } else { camTo(0.2, yY, 0.2 + 0.6, 0.2, yY - 0.02, 0.2, dt); } }
+    else if (portrait) camTo(0, 1.45, 3.1, 0, 0.62, 0.2, dt); else camTo(0.55, 1.35, 2.6, 0.55, 1.0, 0.2, dt);
+  } else camOn = false;
+  if (S.debugCam) { camera.position.fromArray(S.debugCam[0]); camera.lookAt(...S.debugCam[1]); }   // testler için
   renderer.render(scene, camera);
 }

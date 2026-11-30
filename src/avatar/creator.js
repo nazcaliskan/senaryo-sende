@@ -1,9 +1,10 @@
 import { WORLDS } from '../stories/index.js';
 import { realEnds, endNode } from '../engine/progress.js';
 import { S } from '../engine/state.js';
-import { profil, saveProfil, SACLAR, KIYAFET, TENLER, GOZLER, SACMODEL, AKSLAR } from './profil.js';
+import { profil, saveProfil, SACLAR, KIYAFET, TENLER, GOZLER, SACMODEL, AKSLAR, YUZ } from './profil.js';
 import { hex } from './faceTex.js';
-import { buildMe } from '../scene/stage.js';
+import { buildMe, avatarYakin } from '../scene/stage.js';
+import { modelHazir } from './model.js';
 import { els, $ } from '../ui/dom.js';
 import { showMenu } from '../ui/menu.js';
 
@@ -15,8 +16,8 @@ const TABS = [
   ['Ad', () => { field('Adın'); const i = document.createElement('input'); i.id = 'pAd'; i.type = 'text'; i.maxLength = 14; i.autocomplete = 'off'; i.placeholder = 'Adını yaz'; i.value = profil.ad;
       i.addEventListener('input', () => { profil.ad = i.value; }); i.addEventListener('keydown', e => e.stopPropagation()); pf.body.appendChild(i);
       chips('Sana nasıl hitap edilsin?', [['h', 'Hanım'], ['b', 'Bey']], 'hitap'); }],
-  ['Yüz', () => { sw('Ten', TENLER, 'ten'); sw('Göz rengi', GOZLER, 'goz'); }],
-  ['Saç', () => { chips('Saç modeli', SACMODEL, 'sacModel'); sw('Saç rengi', SACLAR, 'sac'); }],
+  ['Yüz', () => { sw('Ten', TENLER, 'ten'); sw('Göz rengi', GOZLER, 'goz'); if (modelHazir()) for (const [k, t] of YUZ) slider(t, k); }],
+  ['Saç', () => { chips('Saç modeli', SACMODEL, 'sacModel'); sw('Saç rengi', SACLAR, 'sac'); if (profil.hitap === 'b') chips('Sakal', [[false, 'Yok'], [true, 'Var']], 'sakal'); }],
   ['Kaş ve kirpik', () => { chips('Kaş', [[0, 'İnce'], [1, 'Orta'], [2, 'Kalın']], 'kas'); chips('Kirpik', [[0, 'Yok'], [1, 'Doğal'], [2, 'Dolgun']], 'kirpik'); chips('Eyeliner', [[false, 'Yok'], [true, 'Var']], 'liner'); }],
   ['Makyaj', () => { chips('Ruj', [[0, 'Doğal'], [1, 'Pembe'], [2, 'Kırmızı'], [3, 'Bordo'], [4, 'Şeftali']], 'ruj'); chips('Far', [[0, 'Yok'], [1, 'Kahve'], [2, 'Mor'], [3, 'Mavi'], [4, 'Altın']], 'far'); chips('Allık', [[0, 'Yok'], [1, 'Hafif'], [2, 'Belirgin']], 'allik'); }],
   ['Kıyafet', () => { sw('Kıyafet rengi', KIYAFET, 'renk'); const e = earnedAks(); chips('Aksesuar (hikâye sonlarından kazanılır)', AKSLAR, 'aks', v => !e.has(v)); }]
@@ -29,12 +30,17 @@ function sw(label, list, keyName) { field(label); const box = document.createEle
 function chips(label, list, keyName, locked) { field(label); const box = document.createElement('div'); box.className = 'chips';
   for (const [v, t] of list) { const b = document.createElement('button'); b.textContent = t; if (profil[keyName] === v) b.className = 'sel'; if (locked && locked(v)) { b.disabled = true; b.textContent = t + ' (kilitli)'; }
     b.addEventListener('click', () => { profil[keyName] = v; drawTab(); buildMe(); }); box.appendChild(b); } pf.body.appendChild(box); }
+// Yüz biçimi kaydırıcısı: modeli yeniden kurmadan morph değerini değiştirir, bırakınca kaydeder.
+let sliderT = null;
+function slider(label, k) { field(label); const i = document.createElement('input'); i.type = 'range'; i.min = -1; i.max = 1; i.step = 0.1; i.value = profil.yuz[k]; i.className = 'kaydir';
+  i.addEventListener('input', () => { profil.yuz[k] = +i.value; clearTimeout(sliderT); sliderT = setTimeout(buildMe, 60); }); pf.body.appendChild(i); }
 function drawTab() { pf.tabs.textContent = ''; TABS.forEach(([t], i) => { const b = document.createElement('button'); b.textContent = t; if (i === tabI) b.className = 'sel'; b.addEventListener('click', () => { tabI = i; drawTab(); }); pf.tabs.appendChild(b); });
   pf.body.textContent = ''; TABS[tabI][1](); }
 
-export function openProfil() { els.menu.classList.remove('on'); S.creating = true; tabI = 0; drawTab(); pf.o.classList.add('on'); }
+export function openProfil() { els.menu.classList.remove('on'); S.creating = true; tabI = 0; drawTab(); pf.o.classList.add('on'); avatarYakin(false); $('pYakin').textContent = 'Yüze yaklaş'; }
 function closeProfil() { saveProfil(); S.creating = false; pf.o.classList.remove('on'); showMenu(); }
 export function initCreator() {
   pf.ok.addEventListener('click', closeProfil);
+  $('pYakin').addEventListener('click', () => { $('pYakin').textContent = avatarYakin() ? 'Tüm boy' : 'Yüze yaklaş'; });
   $('editProfil').addEventListener('click', openProfil);
 }

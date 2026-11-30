@@ -1,9 +1,8 @@
 import { defineConfig } from 'vite';
-import { viteSingleFile } from 'vite-plugin-singlefile';
 
-// dist/index.html tek başına (file:// ile bile) açılabilsin diye bütün JS ve CSS sayfanın içine gömülür.
+// Modeller (public/models) ve geç yüklenen mekânlar ayrı dosyalardır; dist/ bir web sunucusundan açılmalıdır
+// (npm run preview ya da GitHub Pages). base './' sayesinde alt klasörde de çalışır.
 export default defineConfig({
   base: './',
-  plugins: [viteSingleFile()],
-  build: { target: 'es2019', chunkSizeWarningLimit: 2000 }
+  build: { target: 'es2019', chunkSizeWarningLimit: 1500 }
 });

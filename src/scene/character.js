@@ -1,10 +1,30 @@
 import * as THREE from 'three';
 import { L, box, cyl, sph } from './prims.js';
 import { faceTex } from '../avatar/faceTex.js';
+import { makeHuman, modelHazir } from '../avatar/model.js';
 
 // Karakter üretimi. def: { renk, sac, ten, goz, fem, sacModel, kas, kirpik, ruj, far, allik, liner, aks, yasli, ek: [...] }
-// ek: 'topuz', 'uzun', 'kravat', 'onluk', 'biyik', 'sapka'
+// ek: 'topuz', 'uzun', 'kravat', 'onluk', 'biyik', 'sapka', 'ceket', 'pantolon', 'baston', 'orkide'
+// Şapkalar ve taçlar: kafanın merkezine göre konumlanmış bir grup döndürür.
+export function aksesuar(aks) {
+  const a = new THREE.Group();
+  if (aks === 'polis') { cyl(a, 0.215, 0.225, 0.11, 0x1a2848, 0, 0.2, 0); box(a, 0.28, 0.028, 0.17, 0x10182c, 0, 0.15, 0.22).rotation.x = 0.2; sph(a, 0.028, 0xf0c040, 0, 0.21, 0.215, 0x806010); }
+  if (aks === 'kaptan') { cyl(a, 0.2, 0.225, 0.1, 0xffffff, 0, 0.2, 0); cyl(a, 0.23, 0.2, 0.05, 0xffffff, 0, 0.27, 0); box(a, 0.28, 0.028, 0.17, 0x10182c, 0, 0.15, 0.22).rotation.x = 0.2; sph(a, 0.035, 0xf0c040, 0, 0.21, 0.21, 0x806010); }
+  if (aks === 'fotr') { cyl(a, 0.165, 0.19, 0.15, 0x3a3a42, 0, 0.24, 0); cyl(a, 0.31, 0.31, 0.016, 0x3a3a42, 0, 0.16, 0); cyl(a, 0.193, 0.193, 0.035, 0x16161a, 0, 0.185, 0); box(a, 0.02, 0.2, 0.06, 0x2fb050, 0.19, 0.28, 0, 0x0a3010).rotation.z = -0.4; }
+  if (aks === 'tac') { const tr = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.018, 8, 28), L(0xf0c040, 0x6a4a00)); tr.rotation.x = Math.PI / 2; tr.position.y = 0.2; a.add(tr); for (let i = 0; i < 5; i++) { const an = -0.9 + i * 0.45; sph(a, i === 2 ? 0.04 : 0.028, 0xfff0a0, Math.sin(an) * 0.16, 0.25 + (i === 2 ? 0.02 : 0), Math.cos(an) * 0.16, 0xffc020); } }
+  return a;
+}
+
+// Karakter üretir: gerçekçi modeller yüklendiyse insan modeli, yüklenmediyse basit (stilize) figür.
 export function makeChar(def) {
+  if (modelHazir()) {
+    const aks = def.aks || ((def.ek || []).includes('sapka') ? 'polis' : null);
+    return makeHuman(def, { aksesuar: aks ? aksesuar(aks) : null });
+  }
+  return makeCharBasit(def);
+}
+
+export function makeCharBasit(def) {
   const g = new THREE.Group(), ek = def.ek || [], sac = def.sac;
   const fem = def.fem !== undefined ? def.fem : (ek.includes('topuz') || ek.includes('uzun'));
   const ten = def.ten || 0xf1c9a5, grey = [0xd9d6d0, 0x9a948c, 0xdcd8d2, 0xb9b6b0].includes(sac), pant = 0x22222a;
@@ -29,10 +49,7 @@ export function makeChar(def) {
   if (model === 'uzun') { box(head, 0.38, 0.62, 0.12, sac, 0, -0.23, -0.15).rotation.x = 0.06; for (const s of [-1, 1]) box(head, 0.065, 0.5, 0.15, sac, s * 0.19, -0.2, -0.03); }
   if (model === 'atkuyrugu') { sph(head, 0.07, sac, 0, 0.1, -0.21); cyl(head, 0.05, 0.022, 0.44, sac, 0, -0.12, -0.27).rotation.x = -0.28; }
   const aks = def.aks || (ek.includes('sapka') ? 'polis' : null);
-  if (aks === 'polis') { cyl(head, 0.215, 0.225, 0.11, 0x1a2848, 0, 0.2, 0); box(head, 0.28, 0.028, 0.17, 0x10182c, 0, 0.15, 0.22).rotation.x = 0.2; sph(head, 0.028, 0xf0c040, 0, 0.21, 0.215, 0x806010); }
-  if (aks === 'kaptan') { cyl(head, 0.2, 0.225, 0.1, 0xffffff, 0, 0.2, 0); cyl(head, 0.23, 0.2, 0.05, 0xffffff, 0, 0.27, 0); box(head, 0.28, 0.028, 0.17, 0x10182c, 0, 0.15, 0.22).rotation.x = 0.2; sph(head, 0.035, 0xf0c040, 0, 0.21, 0.21, 0x806010); }
-  if (aks === 'fotr') { cyl(head, 0.165, 0.19, 0.15, 0x3a3a42, 0, 0.24, 0); cyl(head, 0.31, 0.31, 0.016, 0x3a3a42, 0, 0.16, 0); cyl(head, 0.193, 0.193, 0.035, 0x16161a, 0, 0.185, 0); box(head, 0.02, 0.2, 0.06, 0x2fb050, 0.19, 0.28, 0, 0x0a3010).rotation.z = -0.4; }
-  if (aks === 'tac') { const tr = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.018, 8, 28), L(0xf0c040, 0x6a4a00)); tr.rotation.x = Math.PI / 2; tr.position.y = 0.2; head.add(tr); for (let i = 0; i < 5; i++) { const an = -0.9 + i * 0.45; sph(head, i === 2 ? 0.04 : 0.028, 0xfff0a0, Math.sin(an) * 0.16, 0.25 + (i === 2 ? 0.02 : 0), Math.cos(an) * 0.16, 0xffc020); } }
+  if (aks) head.add(aksesuar(aks));
   if (ek.includes('kravat')) { box(g, 0.15, 0.3, 0.015, 0xf5f2ea, 0, 1.32, 0.152); box(g, 0.045, 0.27, 0.015, 0x9a2030, 0, 1.3, 0.162); }
   if (ek.includes('onluk')) { box(g, 0.28, 0.3, 0.015, 0xf5f2ea, 0, 1.2, 0.16); box(g, 0.34, 0.45, 0.015, 0xf5f2ea, 0, 0.72, 0.21).rotation.x = -0.14; }
   g.traverse(m => { if (m.isMesh && m.material.isMeshLambertMaterial) { m.castShadow = true; m.receiveShadow = true; } });

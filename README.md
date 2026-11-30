@@ -7,7 +7,8 @@ Seçimlere dayalı, three.js ile çalışan etkileşimli hikâye oyunu.
 ```bash
 npm install
 npm run dev      # geliştirme sunucusu
-npm run build    # dist/index.html: tek dosya, tarayıcıda doğrudan açılabilir
+npm run build    # dist/: bir web sunucusundan açılır (npm run preview ya da GitHub Pages)
+npm run preview  # dist/'i http://localhost:4173 adresinde açar
 npm test         # hikâye grafiği testleri
 ```
 
@@ -17,7 +18,8 @@ npm test         # hikâye grafiği testleri
 |---|---|
 | `src/engine/` | Diyalog motoru (`dialog.js`), bayraklar ve kayıt (`progress.js`), ekran geçişi (`transition.js`), paylaşılan durum (`state.js`), grafik yardımcıları (`graph.js`) |
 | `src/scene/` | three.js sahnesi (`stage.js`), ruh hâlleri (`moods.js`), karakter üretimi (`character.js`), mekânlar (`sets/`, her mekân ayrı dosya) |
-| `src/avatar/` | Profil verisi (`profil.js`), yüz dokusu (`faceTex.js`), avatar yaratma ekranı (`creator.js`) |
+| `src/avatar/` | Profil verisi (`profil.js`), gerçekçi insan modeli (`model.js`: morph'lar, makyaj katmanları, kıyafet, animasyon), avatar yaratma ekranı (`creator.js`), basit figürün yüz dokusu (`faceTex.js`) |
+| `public/models/` | İnsan modelleri (GLB), yüksek ve hafif kalite. Kaynak ve lisans: `ASSETS.md`. Yeniden üretmek için `scripts/build-models.mjs` |
 | `src/stories/` | Her hikâye ayrı dosya; sıralama `index.js` içinde. Yalıdaki Sır `yali/` klasöründe: her bölüm ayrı dosya, sezon finali sonları `sonlar.js` |
 | `src/ui/` | Menü, koleksiyon, kurallar, son ekranı |
 | `legacy/` | Projenin tek dosyalık ilk hâli (karşılaştırma için) |

@@ -20,6 +20,7 @@ export let saves = {};
 try { saves = JSON.parse(localStorage.getItem('senaryo_kayit') || '{}') || {}; } catch (e) { saves = {}; }
 export const putSaves = () => { try { localStorage.setItem('senaryo_kayit', JSON.stringify(saves)); } catch (e) {} };
 
-export const ayar = { gunluk: false };   // gunluk: sonraki bölüm ertesi gün açılır
+// gunluk: sonraki bölüm ertesi gün açılır; kalite: 'otomatik' | 'yuksek' | 'dusuk'; otoSonuc: otomatik kalitenin vardığı yer
+export const ayar = { gunluk: false, kalite: 'otomatik', otoSonuc: null };
 try { Object.assign(ayar, JSON.parse(localStorage.getItem('senaryo_ayar') || '{}') || {}); } catch (e) {}
 export const putAyar = () => { try { localStorage.setItem('senaryo_ayar', JSON.stringify(ayar)); } catch (e) {} };

@@ -129,3 +129,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #bolumSonu .endcard, #onceki .endcard { max-height: 90vh; overflow: auto; }
 .who { flex-wrap: wrap; justify-content: center; max-width: 100%; border-radius: 22px; }
 @media (max-width: 520px) { .who { padding: 8px 10px; gap: 6px 8px; } .who > span { width: 100%; text-align: center; } }
+
+/* Avatar ekranı */
+.yakinb { display: block; margin: 0 auto 4px; border: 1px solid var(--gold); color: var(--gold); background: none; border-radius: 99px; padding: 6px 14px; font-size: 13px; font-weight: 700; }
+.kaydir { width: 100%; accent-color: var(--gold); }
+#gl { touch-action: none; }
