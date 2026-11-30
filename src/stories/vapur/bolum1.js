@@ -36,7 +36,7 @@ export const bolum1 = {
   start: 'a1',
   nodes: {
     // ---------- Karaköy iskelesi ----------
-    a1: { set: 'sokak', bolum: 'Bölüm 1 · Fırtına', mood: 'gece', on: ['metin'], delil: 'ihbar', lines: [
+    a1: { set: 'iskele', bolum: 'Bölüm 1 · Fırtına', mood: 'gece', on: ['metin'], delil: 'ihbar', lines: [
       [N, 'Bu gece son vapura yedi yolcu binecek. Kadıköy’e altı kişi inecek.'],
       [N, 'Karaköy iskelesi, kasım, saat on biri beş geçiyor. Yağmur yatay yağıyor. Simitçi tezgâhının camını indiriyor, son iki simidi bir poşete atıp koltuğunun altına sıkıştırıyor.'],
       [N, 'Telefonun avucunda ısınmış. Ekranda iki saattir açık duran bir e-posta var. Gönderenin adı yok, soyadı yok, imzası yok.'],
