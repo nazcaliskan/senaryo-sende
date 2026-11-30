@@ -25,9 +25,9 @@ test('demir kapı sandığa döner ve demir_kapi bayrağını koyar', () => {
   const c = b1.nodes.b3.choices.find(c => c.set === 'demir_kapi');
   assert.ok(c); assert.equal(b1.nodes[c.to].next, 'b3b');
   const { out } = playEpisode(b1, { f: new Set(), g: {} });
-  assert.equal(out.length, 16, '1. bölümde 2 x 2 x 2 x 2 karar dizisi');
+  assert.equal(out.length, 768, '1. bölümde 2 x 2 x 2 x 2 x (2 + 1) x 2 x 2 x 2 x 2 karar dizisi (b1f yalnızca zarf açıkken)');
   assert.ok(out.every(o => o.tip === 'son' && o.id === 'b3b'));
-  assert.equal(out.filter(o => o.f.has('demir_kapi')).length, 8);
+  assert.equal(out.filter(o => o.f.has('demir_kapi')).length, 384);
 });
 
 test('altı son sonlar.js içinde, koleksiyonda düz anahtarlarla duruyor (eski kayıtlar korunur)', () => {
@@ -44,14 +44,14 @@ test('2. bölüm: yeni mekân ve karakterler', () => {
   assert.ok(Object.values(b2.nodes).some(n => n.set === 'hastane'));
 });
 
-test('1 -> 2 geçişi: her çıkış durumunda 3 x 3 x 3 x 2 birleşimin hepsi bölüm sonuna ulaşır', () => {
+test('1 -> 2 geçişi: her çıkış durumunda 3 x 2 x 3 x 2 x 2 x 2 x 4 x 2 birleşimin hepsi bölüm sonuna ulaşır', () => {
   const cikis = new Map();
   for (const o of playEpisode(b1, { f: new Set(), g: Object.assign({}, yali.guven) }).out) cikis.set(stateKey(o), o);
   assert.ok(cikis.size >= 8);
   for (const giris of cikis.values()) {
     const { out, err } = playEpisode(b2, giris);
     assert.deepEqual(err, []);
-    assert.equal(out.length, 54, 'k1 x k3 x k6 x k7 = 3 x 3 x 3 x 2');
+    assert.equal(out.length, 1152, 'k1 x k2b x k3 x (k5d | k5e) x k5c x k5m x k6 (k6c yalnızca nevzat_sordu ile) x k7 = 3 x 2 x 3 x 2 x 2 x 2 x (1 + 1 + 2) x 2');
     const birlesim = new Set();
     for (const o of out) {
       assert.equal(o.tip, 'son'); assert.equal(o.id, 'k8');
@@ -68,7 +68,7 @@ test('1 -> 2 geçişi: her çıkış durumunda 3 x 3 x 3 x 2 birleşimin hepsi b
       for (const k in o.g) assert.ok(o.g[k] >= 0 && o.g[k] <= 5, k + ' güveni 0-5 dışında');
       birlesim.add(o.yol.filter(s => s.includes('#')).join(' '));
     }
-    assert.equal(birlesim.size, 54, 'birleşimler birbirinden farklı');
+    assert.equal(birlesim.size, 1152, 'birleşimler birbirinden farklı');
   }
 });
 

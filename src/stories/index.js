@@ -4,7 +4,8 @@ import ekip from './ekip/index.js';
 import fal from './fal/index.js';
 import racon from './racon/index.js';
 import masa from './masa/index.js';
-import gece from './gece.js';
+import gece from './gece/index.js';
 import pencere from './pencere/index.js';
+import vapur from './vapur/index.js';
 
-export const WORLDS = [yali, pencere, ekip, fal, racon, masa, gece];
+export const WORLDS = [yali, vapur, pencere, ekip, fal, racon, masa, gece];
