@@ -1,70 +1,83 @@
-// Hikâye grafiği testleri: her hikâyede her düğüm bir sona ulaşmalı, hiçbir yol çıkmaza girmemeli.
-// Çalıştırma: npm test
+// Hikâye grafiği testleri. Çalıştırma: npm test
+// Her bölümde her düğüm bir bölüm sonuna (`son: true`) ya da bir sona (`end`) ulaşmalı;
+// bayraklar ve güven değerleriyle oynanan her karar dizisi de öyle. Sezonlu hikâyelerde bir bölümün
+// bütün olası çıkış durumları sonraki bölüme giriş olarak verilir.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { WORLDS } from '../src/stories/index.js';
-import { edges, normChoice } from '../src/engine/graph.js';
+import { edges } from '../src/engine/graph.js';
+import { episodesOf, playable, isSeason } from '../src/engine/episodes.js';
+import { playEpisode, stateKey } from '../src/engine/sim.js';
 import { SETS } from '../src/scene/sets/index.js';
 import { MOODS } from '../src/scene/moods.js';
 import { N } from '../src/stories/_ortak.js';
 
-const condOk = (flags, c) => !c || (c[0] === '!' ? !flags.has(c.slice(1)) : flags.has(c));
-const isEnd = n => !!n.end;
+const bitis = n => !!(n.end || n.son);
 
 test('altı hikâye yüklü', () => {
   assert.deepEqual(WORLDS.map(w => w.id), ['yali', 'ekip', 'fal', 'racon', 'masa', 'gece']);
 });
 
 for (const w of WORLDS) {
-  test(`${w.id}: başlangıç ve bütün hedefler var`, () => {
-    assert.ok(w.nodes[w.start], 'start düğümü yok');
-    for (const [id, n] of Object.entries(w.nodes)) {
-      for (const to of edges(n)) assert.ok(w.nodes[to], `${id} -> ${to} düğümü yok`);
-      if (!isEnd(n)) assert.ok(n.route || n.next || (n.choices && n.choices.length), `${id} çıkmaz: next/choices/route yok`);
-      if (n.route) assert.ok(n.route.some(r => !r[0]), `${id}: route'ta varsayılan ('') dal yok`);
+  const eps = episodesOf(w).filter(playable);
+  test(`${w.id}: en az bir oynanabilir bölüm var`, () => assert.ok(eps.length > 0));
+
+  for (const ep of eps) {
+    const ad = `${w.id} / ${ep.no}. bölüm`;
+
+    test(`${ad}: başlangıç ve bütün hedefler var`, () => {
+      assert.ok(ep.nodes[ep.start], 'start düğümü yok');
+      for (const [id, n] of Object.entries(ep.nodes)) {
+        for (const to of edges(n)) assert.ok(ep.nodes[to], `${id} -> ${to} düğümü yok`);
+        if (!bitis(n)) assert.ok(n.route || n.next || (n.choices && n.choices.length), `${id} çıkmaz: next/choices/route yok`);
+        if (n.route) assert.ok(n.route.some(r => !r[0]), `${id}: route'ta varsayılan ('') dal yok`);
+        if (n.son) assert.ok(!n.choices && !n.next && !n.end, `${id}: son: true düğümünden çıkış olmamalı`);
+      }
+    });
+
+    test(`${ad}: karakterler, mekânlar ve ruh hâlleri tanımlı`, () => {
+      const sets = new Set(Object.keys(SETS));
+      assert.ok(sets.has(ep.set), `mekân ${ep.set} yok`);
+      for (const [id, n] of Object.entries(ep.nodes)) {
+        if (n.set) assert.ok(sets.has(n.set), `${id}: mekân ${n.set} yok`);
+        if (n.mood && n.mood !== 'normal') assert.ok(MOODS[n.mood], `${id}: mood ${n.mood} yok`);
+        for (const k of n.on || []) assert.ok(ep.cast[k.split('?')[0]], `${id}: sahnedeki ${k} cast'ta yok`);
+        for (const l of n.lines || []) assert.ok(l[0] === N || ep.cast[l[0]], `${id}: konuşan ${l[0]} cast'ta yok`);
+        if (n.end) assert.ok(n.ad && n.t, `${id}: sonun adı ya da metni yok`);
+      }
+    });
+
+    test(`${ad}: her düğüm bölüm sonuna ya da bir sona ulaşabiliyor`, () => {
+      const back = {};
+      for (const [id, n] of Object.entries(ep.nodes)) for (const to of edges(n)) (back[to] = back[to] || []).push(id);
+      const ok = new Set(Object.keys(ep.nodes).filter(id => bitis(ep.nodes[id])));
+      const q = [...ok];
+      while (q.length) { const id = q.pop(); for (const p of back[id] || []) if (!ok.has(p)) { ok.add(p); q.push(p); } }
+      assert.deepEqual(Object.keys(ep.nodes).filter(id => !ok.has(id)), [], 'ulaşamayan düğümler');
+    });
+  }
+
+  test(`${w.id}: bayraklar ve güvenle oynanan her karar dizisi bölüm sonunda ya da bir sonda bitiyor`, () => {
+    // Bölümden bölüme bütün çıkış durumlarını taşır.
+    let girisler = [{ f: new Set(), g: Object.assign({}, w.guven) }];
+    const ulasilan = new Set();
+    for (const ep of episodesOf(w)) {
+      if (!playable(ep)) break;
+      const cikis = new Map();
+      for (const st of girisler) {
+        const { out, err } = playEpisode(ep, st);
+        assert.deepEqual(err, [], `${ep.no}. bölüm`);
+        assert.ok(out.length > 0, `${ep.no}. bölüm: hiçbir yol bitmiyor`);
+        for (const o of out) { ulasilan.add(ep.ei + '/' + o.id); if (o.tip === 'son') cikis.set(stateKey(o), { f: o.f, g: o.g }); }
+      }
+      girisler = [...cikis.values()];
+      if (!girisler.length) break;
     }
+    const tum = episodesOf(w).filter(playable).flatMap(ep => Object.keys(ep.nodes).filter(id => bitis(ep.nodes[id])).map(id => ep.ei + '/' + id));
+    assert.deepEqual(tum.filter(x => !ulasilan.has(x)), [], 'oynanarak ulaşılamayan bitişler');
   });
 
-  test(`${w.id}: karakterler, mekânlar ve ruh hâlleri tanımlı`, () => {
-    const sets = new Set(Object.keys(SETS));
-    assert.ok(sets.has(w.set), `hikâye mekânı ${w.set} yok`);
-    for (const [id, n] of Object.entries(w.nodes)) {
-      if (n.set) assert.ok(sets.has(n.set), `${id}: mekân ${n.set} yok`);
-      if (n.mood && n.mood !== 'normal') assert.ok(MOODS[n.mood], `${id}: mood ${n.mood} yok`);
-      for (const k of n.on || []) assert.ok(w.cast[k.split('?')[0]], `${id}: sahnedeki ${k} cast'ta yok`);
-      for (const l of n.lines || []) assert.ok(l[0] === N || w.cast[l[0]], `${id}: konuşan ${l[0]} cast'ta yok`);
-      if (n.end) assert.ok(n.ad && n.t, `${id}: sonun adı ya da metni yok`);
-    }
-  });
-
-  test(`${w.id}: her düğüm bir sona ulaşabiliyor`, () => {
-    // Sonlardan geriye doğru arama.
-    const back = {};
-    for (const [id, n] of Object.entries(w.nodes)) for (const to of edges(n)) (back[to] = back[to] || []).push(id);
-    const ok = new Set(Object.keys(w.nodes).filter(id => isEnd(w.nodes[id])));
-    const q = [...ok];
-    while (q.length) { const id = q.pop(); for (const p of back[id] || []) if (!ok.has(p)) { ok.add(p); q.push(p); } }
-    const stuck = Object.keys(w.nodes).filter(id => !ok.has(id));
-    assert.deepEqual(stuck, [], 'sona ulaşamayan düğümler');
-  });
-
-  test(`${w.id}: bayraklarla oynanan her karar dizisi bir sonda bitiyor`, () => {
-    // Oyunu motorun kurallarıyla (bayraklar, koşullu kararlar, route) bütün yollarda oynar.
-    let paths = 0;
-    const ends = new Set();
-    const walk = (id, flags, depth, trail) => {
-      assert.ok(depth < 200, `sonsuz döngü: ${trail.join(' > ')}`);
-      let n = w.nodes[id];
-      while (n.route) { const r = n.route.find(r => condOk(flags, r[0])); assert.ok(r, `${id}: route eşleşmedi`); id = r[1]; n = w.nodes[id]; }
-      if (isEnd(n)) { paths++; ends.add(id); return; }
-      if (!n.choices) { walk(n.next, flags, depth + 1, [...trail, id]); return; }
-      const cs = n.choices.map(normChoice).filter(c => condOk(flags, c.if));
-      assert.ok(cs.length > 0, `${id}: gösterilecek karar yok`);
-      for (const c of cs) { const f = new Set(flags); if (c.set) f.add(c.set); walk(c.to, f, depth + 1, [...trail, id]); }
-    };
-    walk(w.start, new Set(), 0, []);
-    assert.ok(paths > 0);
-    const all = Object.keys(w.nodes).filter(id => isEnd(w.nodes[id]));
-    assert.deepEqual([...ends].sort(), all.sort(), 'oynanarak ulaşılamayan sonlar var');
+  if (isSeason(w)) test(`${w.id}: sezon biçimi`, () => {
+    for (const s of w.sezonlar) for (const b of s.bolumler) assert.ok(b.ad, 'bölüm adı yok');
   });
 }

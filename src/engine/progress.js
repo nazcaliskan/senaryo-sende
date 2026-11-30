@@ -1,16 +1,25 @@
-// Bayraklar, kayıt ve bulunan sonlar.
-// localStorage anahtarları: senaryo_sonlar (bulunan sonlar), senaryo_kayit (kaldığın yer).
+// Bayraklar, güven ölçerleri, kayıt, ayarlar ve bulunan sonlar.
+// localStorage anahtarları: senaryo_sonlar (bulunan sonlar), senaryo_kayit (kaldığın yer), senaryo_ayar (ayarlar).
+import { evalCond } from './rules.js';
+import { allEnds } from './episodes.js';
 
 export const flags = new Set();
-// Koşul: 'bayrak' ya da '!bayrak'; boş koşul her zaman doğrudur.
-export const cond = c => !c || (c[0] === '!' ? !flags.has(c.slice(1)) : flags.has(c));
+export const guven = {};   // { kenan: 3, hatice: 1, ... } — oynanan hikâyenin güven değerleri
+export const resetState = (f = [], g = {}) => { flags.clear(); for (const x of f) flags.add(x); for (const k in guven) delete guven[k]; Object.assign(guven, g); };
+export const cond = c => evalCond(c, flags, guven);
 
 export let found = {};
 try { found = JSON.parse(localStorage.getItem('senaryo_sonlar') || '{}') || {}; } catch (e) { found = {}; }
 export const saveFound = () => { try { localStorage.setItem('senaryo_sonlar', JSON.stringify(found)); } catch (e) {} };
-export const endsOf = w => Object.keys(w.nodes).filter(k => w.nodes[k].end);
-export const realEnds = w => (found[w.id] || []).filter(id => w.nodes[id] && w.nodes[id].end);
+// Bir hikâyenin bütün son anahtarları ve oyuncunun bulduğu sonlar.
+export const endsOf = w => allEnds(w).map(e => e.key);
+export const realEnds = w => { const all = new Set(endsOf(w)); return (found[w.id] || []).filter(k => all.has(k)); };
+export const endNode = (w, key) => (allEnds(w).find(e => e.key === key) || {}).node;
 
 export let saves = {};
 try { saves = JSON.parse(localStorage.getItem('senaryo_kayit') || '{}') || {}; } catch (e) { saves = {}; }
 export const putSaves = () => { try { localStorage.setItem('senaryo_kayit', JSON.stringify(saves)); } catch (e) {} };
+
+export const ayar = { gunluk: false };   // gunluk: sonraki bölüm ertesi gün açılır
+try { Object.assign(ayar, JSON.parse(localStorage.getItem('senaryo_ayar') || '{}') || {}); } catch (e) {}
+export const putAyar = () => { try { localStorage.setItem('senaryo_ayar', JSON.stringify(ayar)); } catch (e) {} };

@@ -1,7 +1,7 @@
 import './style.css';
 import { S } from './engine/state.js';
 import { flags } from './engine/progress.js';
-import { tickText, advance, goNode, startWorld, isWaitingChoice, debugState } from './engine/dialog.js';
+import { tickText, advance, goNode, startWorld, startEpisode, restartCurrent, isWaitingChoice, debugState } from './engine/dialog.js';
 import { WORLDS } from './stories/index.js';
 import { profil, profilVar } from './avatar/profil.js';
 import { openProfil, initCreator } from './avatar/creator.js';
@@ -10,14 +10,15 @@ import { els, $ } from './ui/dom.js';
 import { showMenu, renderWorlds } from './ui/menu.js';
 import { initKurallar } from './ui/kurallar.js';
 import { initKoleksiyon } from './ui/koleksiyon.js';
-import { clearFade } from './engine/transition.js';
+import { initBolum, openBolumler } from './ui/bolum.js';
+import { initAyarlar } from './ui/ayarlar.js';
 
 // Giriş noktası: olayları bağlar, sahneyi kurar, döngüyü başlatır.
-initCreator(); initKurallar(); initKoleksiyon();
+initCreator(); initKurallar(); initKoleksiyon(); initBolum(); initAyarlar();
 els.dlg.addEventListener('click', advance); $('stage').addEventListener('click', advance);
 els.toMenu.addEventListener('click', showMenu); els.endMenu.addEventListener('click', showMenu);
-els.again.addEventListener('click', () => startWorld(S.world, true));
-$('restart').addEventListener('click', () => { if (S.world) { clearFade(); startWorld(S.world, true); } });
+els.again.addEventListener('click', restartCurrent);
+$('restart').addEventListener('click', restartCurrent);
 window.addEventListener('keydown', e => {
   if (!S.playing) return;
   if (isWaitingChoice() && (e.key === '1' || e.key === '2' || e.key === '3')) { const b = els.choices.querySelectorAll('button:not(#ipucu)')[+e.key - 1]; if (b) b.click(); }
@@ -39,4 +40,4 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 // Testler ve hata ayıklama için.
-window.__senaryo = { get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, goNode, advance, showMenu, flags, state: debugState };
+window.__senaryo = { get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, state: debugState };

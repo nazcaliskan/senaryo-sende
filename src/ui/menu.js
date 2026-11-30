@@ -2,6 +2,9 @@ import { WORLDS } from '../stories/index.js';
 import { S } from '../engine/state.js';
 import { saves, endsOf, realEnds } from '../engine/progress.js';
 import { startWorld, stopPlay } from '../engine/dialog.js';
+import { isSeason, episodesOf, playable } from '../engine/episodes.js';
+import { badge } from '../engine/sezon.js';
+import { openBolumler } from './bolum.js';
 import { adim } from '../avatar/profil.js';
 import { loadSet, setMood, hideCast } from '../scene/stage.js';
 import { els, $ } from './dom.js';
@@ -10,7 +13,8 @@ import { openKur, kuralGoruldu } from './kurallar.js';
 // Ana menü: türlere göre raflanmış hikâye kartları.
 export function showMenu() {
   stopPlay(); els.toast.classList.remove('on');
-  els.play.classList.remove('on'); els.end.classList.remove('on'); els.menu.classList.add('on'); els.toMenu.style.display = 'none'; $('restart').style.display = 'none';
+  els.play.classList.remove('on'); els.end.classList.remove('on'); for (const id of ['bolumler', 'bolumSonu', 'onceki']) $(id).classList.remove('on');
+  els.menu.classList.add('on'); els.toMenu.style.display = 'none'; $('restart').style.display = 'none';
   els.topAd.textContent = 'Senaryo Sende'; els.topTur.textContent = 'Etkileşimli dizi'; hideCast(); $('whoAd').textContent = adim(); renderWorlds();
 }
 
@@ -27,8 +31,13 @@ export function renderWorlds() {
     for (let i = 0; i < total; i++) { const dot = document.createElement('i'); if (i < got) dot.className = 'f'; s.appendChild(dot); }
     s.appendChild(document.createTextNode(' ' + got + ' / ' + total + ' son'));
     b.append(tur, ad, d, s);
-    if (saves[w.id] && w.nodes[saves[w.id].n]) { const go = document.createElement('span'); go.className = 'go'; go.textContent = 'Kaldığın yerden devam'; b.appendChild(go); }
-    b.addEventListener('click', () => { if (kuralGoruldu()) startWorld(w); else openKur(() => startWorld(w)); });
+    if (isSeason(w)) { const eps = episodesOf(w), ep = document.createElement('span'); ep.className = 'bl';
+      ep.textContent = eps.length + ' bölüm' + (eps.some(e => !playable(e)) ? ' · ' + eps.filter(playable).length + ' bölüm yayında' : ''); b.insertBefore(ep, s); }
+    const rozet = isSeason(w) ? badge(w) : (saves[w.id] && w.nodes[saves[w.id].n] ? 'Kaldığın yerden devam' : null);
+    if (rozet) { const go = document.createElement('span'); go.className = 'go'; go.textContent = rozet; b.appendChild(go); }
+    // Sezonlu hikâyede karta dokununca bölüm listesi açılır.
+    const open = () => (isSeason(w) ? openBolumler(w) : startWorld(w));
+    b.addEventListener('click', () => { if (kuralGoruldu()) open(); else openKur(open); });
     b.addEventListener('pointerenter', () => { if (!S.playing && !S.creating) { loadSet(w.set); setMood(); } });
     grid.appendChild(b);
   }

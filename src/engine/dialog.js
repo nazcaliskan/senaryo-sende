@@ -1,14 +1,19 @@
 import { S } from './state.js';
-import { flags, cond, saves, putSaves } from './progress.js';
+import { flags, guven, cond, saves, putSaves, resetState } from './progress.js';
 import { normChoice } from './graph.js';
+import { applyChoice } from './rules.js';
+import { episodesOf, isSeason, endKey } from './episodes.js';
+import { beginEpisode, saveAt, completeEpisode, finishSeason } from './sezon.js';
 import { fadeThrough, clearFade } from './transition.js';
 import { N } from '../stories/_ortak.js';
 import { fmt } from '../avatar/profil.js';
 import { els, $, toast } from '../ui/dom.js';
 import { loadSet, setMood, stageCast, loadCast, currentSet } from '../scene/stage.js';
 import { showEnd } from '../ui/end.js';
+import { showOnceki, showBolumSonu } from '../ui/bolum.js';
 
 // Diyalog motoru: düğümler arasında gezinir, satırları daktilo efektiyle yazar, kararları gösterir.
+// S.world oynanan hikâye, S.ep oynanan bölüm (kısa hikâyelerde tek bölüm), S.k bu bölümdeki kararlar.
 let lines = [], lineI = 0, full = '', shown = 0, typing = false, waitingChoice = false, busy = false;
 
 export function tickText(dt) {
@@ -20,33 +25,43 @@ const lum = c => ((c >> 16) & 255) * 0.3 + ((c >> 8) & 255) * 0.59 + (c & 255) *
 function showLine() {
   const [k, t] = lines[lineI];
   if (k === N) { els.who.textContent = 'Anlatıcı'; els.who.className = 'narr'; els.who.style.background = ''; els.who.style.color = ''; S.speaker = null; }
-  else { const c = S.world.cast[k]; els.who.textContent = c.ad; els.who.className = ''; els.who.style.background = '#' + c.renk.toString(16).padStart(6, '0'); els.who.style.color = lum(c.renk) > 150 ? '#1a1405' : '#fff'; S.speaker = k; }
+  else { const c = S.ep.cast[k]; els.who.textContent = c.ad; els.who.className = ''; els.who.style.background = '#' + c.renk.toString(16).padStart(6, '0'); els.who.style.color = lum(c.renk) > 150 ? '#1a1405' : '#fff'; S.speaker = k; }
   full = fmt(t); shown = 0; typing = true; els.text.textContent = ''; els.hint.textContent = '';
 }
 
+function saveNode(id) {
+  const w = S.world;
+  if (isSeason(w)) saveAt(w, S.ei, id, flags, guven, S.k);
+  else { saves[w.id] = { n: id, f: [...flags] }; putSaves(); }
+}
+
 export function goNode(id) {
-  const world = S.world;
-  let n = world.nodes[id];
-  while (n.route) { id = n.route.find(r => cond(r[0]))[1]; n = world.nodes[id]; }
-  const set = n.set || world.set, change = set !== currentSet() || !!n.bolum, w0 = world;
+  const world = S.world, ep = S.ep, nodes = ep.nodes;
+  let n = nodes[id];
+  while (n.route) { id = n.route.find(r => cond(r[0]))[1]; n = nodes[id]; }
+  const set = n.set || ep.set, change = set !== currentSet() || !!n.bolum, ep0 = ep;
   els.choices.classList.remove('on'); els.choices.textContent = ''; waitingChoice = false; S.speaker = null;
   const enter = () => {
     S.node = n; loadSet(set); setMood(n.mood);
     stageCast((n.on || []).map(k => k.split('?')).filter(p => cond(p[1])).map(p => p[0]));
     if (n.toast) toast(n.toast);
-    if (n.end) { delete saves[world.id]; putSaves(); els.play.classList.remove('on'); setTimeout(() => showEnd(id), 1200); return; }
-    saves[world.id] = { n: id, f: [...flags] }; putSaves();
-    lines = n.lines.filter(l => cond(l[2])); lineI = 0;
+    if (n.end) {
+      if (isSeason(world)) finishSeason(world, S.ei, S.k); else { delete saves[world.id]; putSaves(); }
+      els.play.classList.remove('on'); setTimeout(() => showEnd(id), 1200); return;
+    }
+    if (n.son) completeEpisode(world, S.ei, flags, guven, S.k); else saveNode(id);
+    lines = (n.lines || []).filter(l => cond(l[2])); lineI = 0;
+    if (!lines.length) { els.play.classList.remove('on'); if (n.son) setTimeout(() => showBolumSonu(), 600); return; }
     if (!busy) { els.play.classList.add('on'); showLine(); }
   };
   if (!change) { enter(); return; }
   busy = true; els.play.classList.remove('on');
   fadeThrough(n.bolum, () => {
-    if (!S.playing || S.world !== w0) return false;
+    if (!S.playing || S.ep !== ep0) return false;
     enter();
   }, n.bolum ? 1600 : 260, ok => {
     busy = false;
-    if (ok && S.playing && S.node === n && !n.end) { els.play.classList.add('on'); showLine(); }
+    if (ok && S.playing && S.node === n && !n.end && lines.length) { els.play.classList.add('on'); showLine(); }
   });
 }
 
@@ -55,26 +70,53 @@ export function advance() {
   if (!S.playing || waitingChoice || busy || !node || node.end) return;
   if (typing) { shown = full.length; return; }
   if (lineI < lines.length - 1) { lineI++; showLine(); return; }
+  if (node.son) { els.play.classList.remove('on'); S.speaker = null; showBolumSonu(); return; }
   if (!node.choices) { goNode(node.next); return; }
   waitingChoice = true; els.hint.textContent = 'kararın?'; S.speaker = null;
   node.choices.map(normChoice).filter(c => cond(c.if)).forEach((c, i) => {
     const b = document.createElement('button'), s = document.createElement('small'); s.textContent = 'Seçim ' + (i + 1); b.append(s, document.createTextNode(fmt(c.t)));
-    b.addEventListener('click', e => { e.stopPropagation(); if (c.set) flags.add(c.set); if (c.toast) toast(c.toast); goNode(c.to); }); els.choices.appendChild(b); });
+    b.addEventListener('click', e => { e.stopPropagation(); applyChoice(c, flags, guven); if (c.toast) toast(c.toast); S.k.push({ t: fmt(c.t), not: c.toast || '' }); goNode(c.to); }); els.choices.appendChild(b); });
   if (node.ipucu) { const hb = document.createElement('button'); hb.id = 'ipucu'; hb.textContent = 'İpucu göster'; const tip = node.ipucu;
     hb.addEventListener('click', e => { e.stopPropagation(); const d = document.createElement('div'); d.id = 'ipucuT'; d.textContent = 'İpucu: ' + tip; hb.replaceWith(d); }); els.choices.appendChild(hb); }
   els.choices.classList.add('on');
 }
 
+function enterPlay(w, ei) {
+  const ep = episodesOf(w)[ei];
+  S.world = w; S.ep = ep; S.ei = ei; S.playing = true; busy = false; S.node = null; loadCast(ep.cast); S.lookX = 0;
+  for (const id of ['menu', 'end', 'bolumler', 'bolumSonu', 'onceki']) $(id).classList.remove('on');
+  els.toMenu.style.display = ''; $('restart').style.display = '';
+  els.topAd.textContent = w.ad; els.topTur.textContent = isSeason(w) ? w.tur + ' · Bölüm ' + ep.no : w.tur;
+  return ep;
+}
+
+// Sezonlu hikâyede bir bölümü başlatır. mode: 'devam' ya da 'yeni'.
+export function startEpisode(w, ei, mode) {
+  const ep = enterPlay(w, ei), b = beginEpisode(w, ei, mode);
+  resetState(b.f, b.g); S.k = b.k.slice();
+  if (b.n && ep.nodes[b.n]) goNode(b.n);
+  else if (b.onceki && b.onceki.length) showOnceki(w, ep, b.onceki, () => { if (S.playing && S.ep === ep) goNode(ep.start); });
+  else goNode(ep.start);
+}
+
+// Kısa hikâyeyi başlatır (sezonlu hikâyede sıradaki bölümü).
 export function startWorld(w, fresh) {
-  S.world = w; S.playing = true; flags.clear(); busy = false; S.node = null; loadCast(w); S.lookX = 0;
-  els.menu.classList.remove('on'); els.end.classList.remove('on'); els.toMenu.style.display = ''; $('restart').style.display = '';
-  els.topAd.textContent = w.ad; els.topTur.textContent = w.tur;
+  if (isSeason(w)) { const s = saves[w.id]; const ei = s && typeof s.b === 'number' ? s.b : 0; startEpisode(w, ei, fresh ? 'yeni' : 'devam'); return; }
+  const ep = enterPlay(w, 0); S.k = [];
   const sv = !fresh && saves[w.id];
-  if (sv && w.nodes[sv.n] && !w.nodes[sv.n].end) { for (const f of sv.f || []) flags.add(f); goNode(sv.n); } else goNode(w.start);
+  resetState();
+  if (sv && ep.nodes[sv.n] && !ep.nodes[sv.n].end) { resetState(sv.f || []); goNode(sv.n); } else goNode(ep.start);
+}
+
+// Oynanan bölümü baştan başlatır ("Baştan" ve "Başka bir yol dene").
+export function restartCurrent() {
+  if (!S.world) return; clearFade();
+  if (isSeason(S.world)) startEpisode(S.world, S.ei, 'yeni'); else startWorld(S.world, true);
 }
 
 // Menüye dönerken motoru durdurur.
 export function stopPlay() { S.playing = false; S.speaker = null; S.node = null; busy = false; clearFade(); }
 
 export const isWaitingChoice = () => waitingChoice;
-export const debugState = () => ({ node: S.node, busy, waitingChoice, typing, lineI, n: lines.length });
+export const currentEndKey = id => endKey(S.ei, id);
+export const debugState = () => ({ node: S.node, busy, waitingChoice, typing, lineI, n: lines.length, ei: S.ei, flags: [...flags], guven: { ...guven }, k: S.k });

@@ -1,0 +1,29 @@
+// Koşullar ve kararların etkisi (DOM'dan bağımsız; motor da testler de kullanır).
+//
+// Koşul biçimleri:
+//   'bayrak'      bayrak konmuşsa
+//   '!bayrak'     bayrak konmamışsa
+//   'selim>=3'    güven ölçeri karşılaştırması (>=, <=, >, <, ==, !=)
+// Güven değerleri 0-5 arasındadır; hiç değişmemiş ölçer GUVEN_VARSAYILAN sayılır.
+
+export const GUVEN_MIN = 0, GUVEN_MAX = 5, GUVEN_VARSAYILAN = 2;
+export const clampGuven = v => Math.max(GUVEN_MIN, Math.min(GUVEN_MAX, v));
+export const guvenOf = (guven, kim) => (guven[kim] !== undefined ? guven[kim] : GUVEN_VARSAYILAN);
+
+const OLCER = /^\s*([\wçğıöşüÇĞİÖŞÜ]+)\s*(>=|<=|==|!=|>|<)\s*(-?\d+)\s*$/;
+
+export function evalCond(c, flags, guven) {
+  if (!c) return true;
+  const m = c.match(OLCER);
+  if (m) {
+    const v = guvenOf(guven, m[1]), n = +m[3];
+    switch (m[2]) { case '>=': return v >= n; case '<=': return v <= n; case '>': return v > n; case '<': return v < n; case '==': return v === n; default: return v !== n; }
+  }
+  return c[0] === '!' ? !flags.has(c.slice(1)) : flags.has(c);
+}
+
+// Bir kararın bayrak ve güven etkisini uygular.
+export function applyChoice(c, flags, guven) {
+  if (c.set) flags.add(c.set);
+  if (c.guven) for (const k in c.guven) guven[k] = clampGuven(guvenOf(guven, k) + c.guven[k]);
+}

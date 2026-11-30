@@ -29,7 +29,7 @@
   <div class="menuin">
     <h1 class="serif">SENARYO <span>SENDE</span></h1>
     <p>Bir dünya seç, başrole geç. Kararlarını sen verirsin; hikâye bildiğin dizi gibi de bitebilir, raydan çıkıp bambaşka bir şeye de dönüşebilir.</p>
-    <div class="who"><span>Başrol: <b id="whoAd"></b></span><button id="editProfil">Avatarı düzenle</button><button id="openKol">Koleksiyon</button><button id="openKur">Kurallar</button></div>
+    <div class="who"><span>Başrol: <b id="whoAd"></b></span><button id="editProfil">Avatarı düzenle</button><button id="openKol">Koleksiyon</button><button id="openKur">Kurallar</button><button id="openAyar">Ayarlar</button></div>
     <div id="worlds"></div>
     <div class="foot">Bütün hikâyeler ve karakterler özgündür. Her son sana koleksiyonluk bir ödül bırakır; bazılarını avatarına takabilirsin.</div>
   </div>
@@ -76,6 +76,42 @@
     <div id="endOdul"></div>
     <p id="endCount"></p>
     <div class="row"><button class="p" id="again">Başka bir yol dene</button><button id="endMenu">Dünyalar</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="bolumler">
+  <div class="kolin">
+    <h2 class="serif" id="blAd"></h2>
+    <p id="blNot"></p>
+    <div class="blist" id="blList"></div>
+    <button class="kbtn" id="blKapat">Kapat</button>
+  </div>
+</div>
+
+<div class="overlay" id="onceki">
+  <div class="endcard">
+    <span class="etiket">Önceki bölümde</span>
+    <div class="ozet" id="oncekiList"></div>
+    <button class="kbtn" id="oncekiBasla"></button>
+  </div>
+</div>
+
+<div class="overlay" id="bolumSonu">
+  <div class="endcard">
+    <span class="etiket" id="bsEtiket"></span>
+    <h2 class="serif" id="bsAd" style="font-size:28px;margin:8px 0 2px"></h2>
+    <h3>Bu bölümde</h3>
+    <div class="ozet" id="bsList"></div>
+    <p class="gelecek" id="bsGelecek"></p>
+    <div class="row"><button class="p" id="bsSonraki">Sonraki bölüm</button><button id="bsMenu">Dünyalar</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="ayarlar">
+  <div class="kolin">
+    <h2 class="serif">Ayarlar</h2>
+    <div class="ayar"><span><b>Günde bir bölüm</b><small>Açıksa bir bölümü bitirince sonraki bölüm ertesi gün açılır.</small></span><button class="anahtar" id="ayGunluk" role="switch" aria-checked="false" aria-label="Günde bir bölüm"></button></div>
+    <button class="kbtn" id="ayKapat">Kapat</button>
   </div>
 </div>
 

@@ -1,5 +1,5 @@
 import { WORLDS } from '../stories/index.js';
-import { realEnds } from '../engine/progress.js';
+import { realEnds, endNode } from '../engine/progress.js';
 import { S } from '../engine/state.js';
 import { profil, saveProfil, SACLAR, KIYAFET, TENLER, GOZLER, SACMODEL, AKSLAR } from './profil.js';
 import { hex } from './faceTex.js';
@@ -10,7 +10,7 @@ import { showMenu } from '../ui/menu.js';
 // Avatar yaratma ekranı ("Başrol kim?").
 const pf = { o: $('profil'), tabs: $('pTabs'), body: $('pBody'), ok: $('pOk') };
 // Hikâye sonlarından kazanılan aksesuarlar.
-const earnedAks = () => { const s = new Set([null]); for (const w of WORLDS) for (const id of realEnds(w)) { const od = w.nodes[id].odul; if (od && od.aks) s.add(od.aks); } return s; };
+const earnedAks = () => { const s = new Set([null]); for (const w of WORLDS) for (const key of realEnds(w)) { const od = endNode(w, key).odul; if (od && od.aks) s.add(od.aks); } return s; };
 const TABS = [
   ['Ad', () => { field('Adın'); const i = document.createElement('input'); i.id = 'pAd'; i.type = 'text'; i.maxLength = 14; i.autocomplete = 'off'; i.placeholder = 'Adını yaz'; i.value = profil.ad;
       i.addEventListener('input', () => { profil.ad = i.value; }); i.addEventListener('keydown', e => e.stopPropagation()); pf.body.appendChild(i);

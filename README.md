@@ -22,10 +22,25 @@ npm test         # hikâye grafiği testleri
 | `src/ui/` | Menü, koleksiyon, kurallar, son ekranı |
 | `legacy/` | Projenin tek dosyalık ilk hâli (karşılaştırma için) |
 
-localStorage anahtarları: `senaryo_profil`, `senaryo_sonlar`, `senaryo_kayit`, `senaryo_kural`.
+localStorage anahtarları: `senaryo_profil`, `senaryo_sonlar`, `senaryo_kayit`, `senaryo_kural`, `senaryo_ayar`.
 
 ## Yeni hikâye eklemek
 
 1. `src/stories/` altına `yali.js` biçiminde bir dosya yaz (düğümler, kararlar, sonlar).
 2. `src/stories/index.js` içindeki `WORLDS` dizisine ekle.
 3. `npm test`: bütün düğümlerin bir sona ulaştığını ve karakter/mekân adlarının tanımlı olduğunu denetler.
+
+## Sezonlu hikâyeler
+
+```js
+{ id, ad, tur, cast, set, guven: { kenan: 3 },          // guven: başlangıç değerleri (yoksa 2)
+  sezonlar: [{ ad: '1. Sezon', bolumler: [
+    { ad: 'Sofra', start: 'b1', nodes: { ... } },        // oynanabilir bölüm
+    { ad: 'Kriz' }                                       // düğümü yok: menüde "yakında"
+  ] }] }
+```
+
+- Karar: `{ t, to, set: 'bayrak', guven: { kenan: -1, hatice: +1 }, toast: 'Kenan bunu unutmayacak.' }`. Güven 0-5 arasında kalır, ekranda sayı gösterilmez.
+- Koşul (`lines[2]`, `if`, `route`): `'bayrak'`, `'!bayrak'`, `'selim>=3'`, `'hatice<2'`.
+- `son: true` olan düğümde bölüm biter; `gelecek` alanı bölüm sonu ekranında görünür. `end` olan düğümler sezonun gerçek sonlarıdır.
+- Bayraklar ve güven değerleri bir sonraki bölüme taşınır. Ayarlardaki "Günde bir bölüm" açıksa sonraki bölüm ertesi gün açılır.
