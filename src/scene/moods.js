@@ -24,6 +24,10 @@ export const MOODS = {
   sariyer_sahil: { bg: 0x070d1a, amb: [0x8fa0c8, 0.08], key: [0x9db0e8, 0.6],  pt: [0xffc080, 3],  env: 0.4,  poz: 1.0,  bloom: 0.6,  vinyet: 0.55, sicaklik: -0.35, doygunluk: 0.8 },
   avukat_burosu: { bg: 0x1a1612, amb: [0xfff0dc, 0.12], key: [0xe8eeff, 0.8],  pt: [0xffe0b8, 4],  env: 0.6,  poz: 1.0,  bloom: 0.35, vinyet: 0.35, sicaklik: 0.1 },
   resmi_daire:   { bg: 0x10141a, amb: [0xe8eef8, 0.12], key: [0xe0e8ff, 0.5],  pt: [0xf0f4ff, 3],  env: 0.5,  poz: 0.95, bloom: 0.3,  vinyet: 0.35, sicaklik: -0.2, doygunluk: 0.75 },
+  gazino_bugun:  { bg: 0x0a0a0c, amb: [0x9fb4e0, 0.08], key: [0x9fb4e0, 0.3],  pt: [0xfff0d8, 2],  env: 0.3,  poz: 1.0,  bloom: 0.45, vinyet: 0.65, sicaklik: -0.2, doygunluk: 0.7 },
+  sariyer_barinak: { bg: 0x060c18, amb: [0x8fa0c8, 0.12], key: [0x9db0e8, 0.8], pt: [0xffc080, 6], env: 0.45, poz: 1.0, bloom: 0.55, vinyet: 0.55, sicaklik: -0.35, doygunluk: 0.8 },
+  // yangın: turuncu titreyen ışık, uçuşan kıvılcımlar, duman tonu (alev: kamera yanındaki ışık titrer)
+  yangin:        { bg: 0x1a0804, amb: [0xff9a60, 0.15], key: [0xff7a30, 1.2],  pt: [0xff6a20, 14], env: 0.35, poz: 1.0,  bloom: 0.9,  vinyet: 0.6,  sicaklik: 0.8, doygunluk: 1.1, part: 0xffa040, alev: true },
   // hastane: gece, soğuk floresan. win: pencere camının ışığı.
   hastane: { bg: 0x0b1420, amb: [0xd4e6f2, 0.1],  key: [0xcfe2ff, 0.4],  pt: [0xe8f4ff, 3],  env: 0.45, poz: 0.9,  bloom: 0.3,  vinyet: 0.35, sicaklik: -0.35, doygunluk: 0.85, win: 0x0d1a33 },
   // şafak: soğuk maviden sıcak sarıya; hiz küçük olduğu için geçiş birkaç saniye sürer.

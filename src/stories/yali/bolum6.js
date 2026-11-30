@@ -14,11 +14,11 @@ import { N } from '../_ortak.js';
 //
 // YENİ KARAKTER (bu bölümün cast'ında): balikci (Balıkçı Yaşar, Sarıyer barınağı; 5. bölümde adı verilmeden
 //   görünen balıkçı). nevzat, perihan, komiser, memur 5. bölümden aynen alındı.
-// YENİ MEKÂN GEREKİYOR: gazino_bugun — Tarabya'daki gazinonun bugünkü hâli: tabelasının harfleri sökülmüş, üst katta
+// MEKÂN (yapıldı): gazino_bugun — Tarabya'daki gazinonun bugünkü hâli: tabelasının harfleri sökülmüş, üst katta
 //   çarşafla örtülü yeşil çuhalı masa, üç sandalye, sırrı dökülmüş büyük ayna, duvara gömülü yeşil kasa, kapalı
 //   panjurlar; arka bahçeden denize inen basamaklar — s1, s2, s3, s4 (şimdilik 'gazino_ust'; masadaki kartlar,
 //   fişler ve duman bu bölümde görünmemeli).
-// YENİ MEKÂN GEREKİYOR: sariyer_barinak — Sarıyer'de gece balıkçı barınağı: tek ışığı yanan tekne, ağ yığınları,
+// MEKÂN (yapıldı): sariyer_barinak — Sarıyer'de gece balıkçı barınağı: tek ışığı yanan tekne, ağ yığınları,
 //   ters çevrilmiş balık kasaları, otoparkın altındaki kayalık ve kayaya çakılı paslı demir halka; Kenan'ın arabası
 //   çekilmiş, polis şeridinin bir ucu direkte — k4, k5 (şimdilik 'iskele'; 'sariyer_sahil'de araba durduğu için
 //   kullanılmadı).
@@ -160,7 +160,7 @@ export const bolum6 = {
       route: [['selim>=3', 's1'], ['', 'k1']] },
 
     // ---------- Selim'in yolu: Tarabya, eski gazino ----------
-    s1: { set: 'gazino_ust', bolum: 'Tarabya · Eski gazino · 22.00', mood: 'gece', on: ['selim'], lines: [
+    s1: { set: 'gazino_bugun', bolum: 'Tarabya · Eski gazino · 22.00', mood: 'gece', on: ['selim'], lines: [
       [N, 'Selim frene basıyor. Tampon dizinden bir karış önde duruyor. Cam iniyor. “Bin” diyor. Dosyayı arka koltuğa atıyor. Kemeri senin için çözüyor.', 'selime_kostun'],
       [N, 'Yokuşun dibinde babasının arabasının yanından geçiyorsunuz. Selim başını çevirmiyor. Sen çeviriyorsun. Arka cam karanlık.', 'selime_kostun'],
       [N, 'Telefonun titriyor. Selim: “Tarabya. Eski gazino. Saat onda. Yalnız gel. Kimseye söyleme. Perihan Hanım’a hiç.”', '!selime_kostun'],
@@ -196,7 +196,7 @@ export const bolum6 = {
         { t: '“Babanın kasasının önünde mi konuşacağız? Hâlâ onun odasındasın.”', to: 's2', set: 'selime_sert', guven: { selim: -1 }, toast: 'Selim kasaya döndü. Sırtını ona verdi.' },
         { t: 'Çarşafın öbür ucunu tut. Birlikte kaldırın.', to: 's2', set: 'masa_ortusu', toast: 'Çarşaf kalkarken masadan ince bir toz bulutu yükseldi.' }] },
 
-    s2: { set: 'gazino_ust', mood: 'gece', on: ['selim'], lines: [
+    s2: { set: 'gazino_bugun', mood: 'gece', on: ['selim'], lines: [
       ['selim', 'Çünkü imzalamazsam bu kâğıt kasadan çıkmayacaktı. Kırk iki yıl kimse çıkaramadı. Babam onu bir imza karşılığında elime verdi.', 'selim_neden'],
       [N, 'Selim kasanın çarkına elini koyuyor. Çevirmiyor. Aynadan sana bakıyor. Yüzüne değil, aynadaki yüzüne.', 'selime_sert'],
       ['selim', 'Onun odasındayım. Hep onun odasındaydım. Bu gece son kez. Bu yüzden buradayız.', 'selime_sert'],
@@ -235,7 +235,7 @@ export const bolum6 = {
         { t: '“Bu imza seni hapse sokar. Biliyor musun?”', to: 's3', set: 'bedel_soruldu', guven: { selim: +1 }, toast: 'Selim başını salladı. Bunu çoktan hesaplamış.' },
         { t: 'Telefonunu çıkar. Kurutma kâğıdının aynadaki hâlini fotoğrafla.', to: 's3', set: 'sumen_foto', toast: 'Flaş aynada patladı. Selim gözlerini kapadı.' }] },
 
-    s3: { set: 'gazino_ust', mood: 'gece', on: ['selim'], lines: [
+    s3: { set: 'gazino_bugun', mood: 'gece', on: ['selim'], lines: [
       ['selim', 'Onu babamın ağzından duyacaksın. Benden değil. O ad benden çıkarsa babam “oğlum yalan söylüyor” der. Herkes de inanır.', 'kalem_soruldu'],
       [N, 'Kasanın üstünde, tozun içinde, yuvarlak bir iz var. Bir şişenin dibi kadar. Bir hokkanın. Kim kaldırdı onu oradan?', 'kalem_soruldu'],
       ['selim', 'Biliyorum. Resmî tutanağa bile bile yanlış beyan. Adı var, maddesi var. Bu yüzden imzayı yavaş attım. Mahkemede “bu imza benim” diyeceğim. Her harfini tanımalıyım.', 'bedel_soruldu'],
@@ -273,7 +273,7 @@ export const bolum6 = {
         { t: '“Senin planın. Sen taşı.” Zarfı ona geri it.', to: 's4', set: 'senet_selimde', toast: 'Selim zarfı aldı. Dosyaya değil, gömleğinin altına koydu.' },
         { t: '“Kasaya geri koy. Kırk iki yıl orada durdu. Bir gece daha durur.”', to: 's4', set: 'senet_kasada', toast: 'Kasa kapandı. Çark sağa, sola, sağa döndü.' }] },
 
-    s4: { set: 'gazino_ust', mood: 'gece', on: ['selim'], lines: [
+    s4: { set: 'gazino_bugun', mood: 'gece', on: ['selim'], lines: [
       [N, 'Zarf göğsünde. Tapuyu da iki gece orada taşımıştın. Bu evin kâğıtları hep birinin göğsünde uyuyor.', 'senet_sende'],
       [N, 'Selim zarfı gömleğinin altına, göğsüne koyuyor. Ceketini ilikliyor. Babasının kâğıdı, oğlunun kalbinin üstünde.', 'senet_selimde'],
       [N, 'Selim zarfı kasaya koyuyor. Klasörü de. Mektup destesine dokunmadan. Kapağı itiyor. Çark dönüyor. Kasa kırk iki yıldır olduğu gibi. Kurutma kâğıdı Selim’in cebinde.', 'senet_kasada'],
@@ -415,7 +415,7 @@ export const bolum6 = {
         { t: 'Fotoğrafları montunun astarına sakla. Kimseye bir şey söyleme.', to: 'k4', set: 'foto_sakli', guven: { kenan: +1 }, toast: 'Kenan’ın üç aylık sırrı şimdi senin astarında.' }] },
 
     // ---------- Kenan'ın yolu: Sarıyer balıkçı barınağı ----------
-    k4: { set: 'iskele', bolum: 'Sarıyer · Balıkçı barınağı · 22.40', mood: 'gece', on: ['balikci'], lines: [
+    k4: { set: 'sariyer_barinak', bolum: 'Sarıyer · Balıkçı barınağı · 22.40', mood: 'gece', on: ['balikci'], lines: [
       [N, 'Perihan açıyor. Arkada bir piyano. Kadeh sesleri. Bir otel lobisi.', 'perihan_arandi'],
       ['perihan', 'Kenan Bey’den haber mi var? ...Yok. Peki. Ben de bekliyorum. Telefonum açık. Siz de dinlenin. Yarın uzun bir gün.', 'perihan_arandi'],
       [N, 'Arkadan bir erkek sesi bir ad söylüyor. Yarısını duyuyorsun: “...zat Bey sizi...” Hat kapanıyor. Perihan mı kapattı, rüzgâr mı?', 'perihan_arandi'],
@@ -455,7 +455,7 @@ export const bolum6 = {
         { t: 'Kayalığa yürü. İzin bittiği yere.', to: 'k5', set: 'kayalik_arama', toast: 'Feneri Yaşar verdi. “Kaygan” dedi. “Ayağına bak.”' },
         { t: 'Komiser Tuncay’ı ara: “Bir tekne varmış. Işıksız.”', to: 'k5', set: 'komisere_tekne', guven: { kenan: -1 }, toast: 'Komiser bir süre konuşmadı. Sonra “geliyorum” dedi.' }] },
 
-    k5: { set: 'iskele', mood: 'gece', on: ['balikci', 'komiser?komisere_tekne'], lines: [
+    k5: { set: 'sariyer_barinak', mood: 'gece', on: ['balikci', 'komiser?komisere_tekne'], lines: [
       [N, 'Tekne barınaktan çıkıyor. Yaşar ışıkları yakmıyor. “Onun gördüğünü görelim” diyor. Kıyı karanlık bir duvar gibi akıyor.', 'tekneyle_arama'],
       [N, 'Rumeli Kavağı’na kadar çıkıyorsunuz. Kalenin altı. Kayalar. Bir koy. Hiçbir şey. Yaşar motoru rölantiye alıyor. Tekne dalgada sallanıyor.', 'tekneyle_arama'],
       [N, 'Dönüşte Yaşar feneri kayalığa tutuyor. Otoparkın tam altı. Işık bir şeye takılıyor. Kayaya çakılmış paslı bir demir halka. Halkada bir düğüm.', 'tekneyle_arama'],

@@ -149,7 +149,7 @@ export function renderFrame(t, dt) {
   amb.color.lerp(tmpC.setHex(m.amb[0]), k); amb.intensity += (m.amb[1] - amb.intensity) * k;
   key.color.lerp(tmpC.setHex(m.key[0]), k); key.intensity += (m.key[1] - key.intensity) * k;
   if (m.disko) pt.color.setHSL((t * 0.35) % 1, 1, 0.6); else pt.color.lerp(tmpC.setHex(m.pt[0]), k);
-  pt.intensity += (m.pt[1] - pt.intensity) * k;
+  pt.intensity += (m.pt[1] * (m.alev ? 0.75 + 0.25 * Math.sin(t * 9) * Math.sin(t * 23 + 1) : 1) - pt.intensity) * Math.max(k, m.alev ? 0.5 : 0);
   scene.environmentIntensity += ((m.env !== undefined ? m.env : 0.6) - scene.environmentIntensity) * k;
   renderer.toneMappingExposure += ((m.poz || 1) - renderer.toneMappingExposure) * k;
   parts.material.opacity += ((m.part ? 0.9 : 0) - parts.material.opacity) * k; if (m.part) parts.material.color.lerp(tmpC.setHex(m.part), k);
