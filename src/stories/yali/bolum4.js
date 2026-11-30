@@ -11,10 +11,10 @@ import { N } from '../_ortak.js';
 // YENİ KARAKTERLER (bu bölümün cast'ında): bekir (Bekir, Kumkapılı tefeci, 1984'teki Halim Efendi'nin oğlu),
 // sahin (Şahin, Bekir'in adamı), nadide (Nadide Hanım, Rıfat'ın Kuzguncuk'taki komşusu). rifat 3. bölümden aynen
 // alındı; burada yalnızca ödeme defterindeki notların sesi.
-// YENİ MEKÂN GEREKİYOR: kuzguncuk_bahce — Kuzguncuk'ta yokuş üstünde iki katlı, boyası dökülmüş mavi ahşap ev;
+// MEKÂN (yapıldı): kuzguncuk_bahce — Kuzguncuk'ta yokuş üstünde iki katlı, boyası dökülmüş mavi ahşap ev;
 //   bahçe duvarından sokağa sarkan incir, kapağı kilitli bir kuyu, sırıklı domates fideleri, yan bahçede komşunun
 //   hasır sandalyeleri ve semaveri — k1, k2k, k2n, k2p, k3a, k3b (şimdilik 'bahce').
-// YENİ MEKÂN GEREKİYOR: kuzguncuk_oda — aynı evin alt katında alçak tavanlı tek oda: eşyaların üstünde beyaz
+// MEKÂN (yapıldı): kuzguncuk_oda — aynı evin alt katında alçak tavanlı tek oda: eşyaların üstünde beyaz
 //   çarşaflar, bir sedir, bir soba, pencerenin altında mahzendeki sandığın ikizi olan ceviz sandık — o1, o2s, o2, o3, o4
 //   (şimdilik 'oda').
 // Not: yalının bahçesi ve bahçıvan kulübesi (y1, y2) de şimdilik 'bahce' ile oynanıyor.
@@ -142,7 +142,7 @@ export const bolum4 = {
       next: 'k1' },
 
     // ---------- Kuzguncuk: Rıfat'ın evinin bahçesi ----------
-    k1: { set: 'bahce', bolum: 'Kuzguncuk · Öğleden sonra', on: ['nadide'], lines: [
+    k1: { set: 'kuzguncuk', bolum: 'Kuzguncuk · Öğleden sonra', on: ['nadide'], lines: [
       [N, 'Taksi köprüden geçiyor. Aşağıda Boğaz gri ve düz. Dün geceki deniz değil. Bir şilep bütün suyu tek başına çiziyor.'],
       [N, 'Taksi seni yokuşun dibinde bırakıyor. Yukarısı arabaya dar. Ahşap evler birbirine yaslanmış; cumbalar sokağın üstünde neredeyse birbirine değiyor. Bir kedi bir kapı eşiğinden ötekine geçiyor.'],
       [N, 'Yokuşun başında bir fırın var. Kapısında iki adam tavla oynuyor. Biri zarı atarken sana bakıyor. Yabancıları bu sokakta hemen tanıyorlar. Sen de yabancısın.'],
@@ -167,7 +167,7 @@ export const bolum4 = {
         { t: 'Evin arkasına dolaş. İncirin dalından mutfak penceresine tırman.', to: 'k2p', set: 'pencereden', guven: { hatice: -1 }, toast: 'İncirin dalı seni taşıdı. Pencerenin mandalı taşımadı.' },
         { t: 'Önce Nadide Hanım’ın çayını iç. Bu evi o tanıyor.', to: 'k2n', set: 'nadide_anlatti', toast: 'Nadide Hanım ikinci bardağı da doldurdu.' }] },
 
-    k2k: { set: 'bahce', on: [], lines: [
+    k2k: { set: 'kuzguncuk', on: [], lines: [
       [N, 'Kapıyı çalıyorsun. Üç kere. Hafif.'],
       [N, '“Hatice. Benim. {ad}.”'],
       [N, 'Cevap yok. Bekliyorsun. Nadide Hanım duvarın arkasından çekiliyor; bir pencere kapanıyor. Sokak susuyor.'],
@@ -180,7 +180,7 @@ export const bolum4 = {
       [N, 'Sürgünün demirine bir el dokunuyor. Duruyor.']],
       route: [['hatice>=3', 'k3a'], ['', 'k3b']] },
 
-    k2n: { set: 'bahce', on: ['nadide'], lines: [
+    k2n: { set: 'kuzguncuk', on: ['nadide'], lines: [
       [N, 'Nadide Hanım’ın bahçesi duvarın öbür yanında. Bir masa, iki hasır sandalye, bir semaver. Çay ince belli bardakta, rengi tavşan kanı.'],
       ['nadide', 'Rıfat Efendi’yi gelin geldiğim yıl tanıdım. O zaman bu evde karısıyla otururdu. Karısı erken gitti. Sonra kızıyla. Saliha. Güzel kızdı. Yalıda, mutfakta çalışmaya başladı.'],
       ['nadide', 'Saliha hastalandı. Rıfat Efendi bu yokuşu gece yarısı ilaç için kaç kere indi çıktı, ben saydım. Sonra bu eve bir bebek geldi. Saliha gelmedi.'],
@@ -193,7 +193,7 @@ export const bolum4 = {
       ['nadide', 'Ne bekliyorsun {evlat}?']],
       route: [['hatice>=3', 'k3a'], ['', 'k3b']] },
 
-    k2p: { set: 'bahce', on: ['nadide'], lines: [
+    k2p: { set: 'kuzguncuk', on: ['nadide'], lines: [
       [N, 'Evin arkasına dolaşıyorsun. İncirin kalın dalı mutfak penceresinin hizasına uzanmış. Dala tırmanıyorsun. Kabuğu avuçlarını çiziyor.'],
       [N, 'Pencerenin kanadı eski, macunu dökülmüş. Omzunla itiyorsun. Mandal yerinden çıkıyor. Cam titriyor ama kırılmıyor.'],
       [N, 'Mutfağa atlıyorsun. Ayağın bir leğene çarpıyor. Ses bütün evde yankılanıyor.'],
@@ -201,7 +201,7 @@ export const bolum4 = {
       [N, 'Nadide Hanım’ın sesi duvarın öbür yanından geliyor. Cevap vermiyorsun. Mutfaktan koridora çıkıyorsun. Koridorun ucunda bir kapı aralık. İçeriden bir ışık sızıyor. Kapıyı itiyorsun.']],
       next: 'o1' },
 
-    k3a: { set: 'bahce', on: ['hatice'], lines: [
+    k3a: { set: 'kuzguncuk', on: ['hatice'], lines: [
       [N, 'Sürgü çekiliyor. Kapı içeri doğru açılıyor; menteşeler kırk yılın pasını bir seferde döküyor.'],
       [N, 'Hatice eşikte. Dünkü elbisesi, dünkü önlüğü. Saçı topuzundan çözülmüş, omzuna dökülmüş. Kırk yıl hep topuzluydu.'],
       ['hatice', 'Babamın notunu buldun demek. Faturanın arkasındakini. Bana yazmış. Yirmi iki yıl okudum. Bir kere bile kapıyı kaldırmadım.'],
@@ -210,7 +210,7 @@ export const bolum4 = {
       [N, 'Kenara çekiliyor. Yanından geçerken elini kolunda hissediyorsun. Bir an. Sonra çekiyor. İçeri bir adım atıyorsun; arkanda kapı yavaş yavaş kapanmaya başlıyor.']],
       next: 'o1' },
 
-    k3b: { set: 'bahce', on: ['nadide'], lines: [
+    k3b: { set: 'kuzguncuk', on: ['nadide'], lines: [
       [N, 'Sürgü çekilmiyor. Ayak sesleri kapıdan uzaklaşıyor. Evin içinde bir kapı kapanıyor.'],
       ['nadide', 'Açmayacak. Rıfat Efendi’nin kızı. İnatta babasına çekmiş.'],
       [N, 'Nadide Hanım duvarın üstünden bir şey uzatıyor. Kara, iri, eski bir anahtar. Ucuna mavi bir kurdele bağlanmış.'],
@@ -221,7 +221,7 @@ export const bolum4 = {
       next: 'o1' },
 
     // ---------- Rıfat'ın evi ----------
-    o1: { set: 'oda', bolum: 'Rıfat’ın evi', on: ['hatice'], lines: [
+    o1: { set: 'kuzguncuk_oda', bolum: 'Rıfat’ın evi', on: ['hatice'], lines: [
       [N, 'Oda tek pencereli, alçak tavanlı. Bütün eşyaların üstünde beyaz çarşaflar var. Bir dolap, bir masa, bir soba. Çarşafların hepsi kırk yılın tozunu taşıyor. Biri hariç.'],
       [N, 'Duvarda bir takvim asılı. Yaprakları sararmış. 1984. Ekim. Kimse yaprağını koparmamış. Yanında bir çivi, çivide bir anahtar demeti. Paslanmış.'],
       [N, 'Sedirin örtüsü kaldırılmış, katlanıp yere konmuş. Hatice sedirde oturuyor. Önünde, pencerenin altında bir sandık.'],
@@ -252,7 +252,7 @@ export const bolum4 = {
         { t: 'Mutfaktan Rıfat’ın keserini getir: “Kilidi kıralım. Baban bunu kilit için değil, içindeki için yaptırdı.”', to: 'o2', if: '!anahtar', set: 'kilit_kirildi', toast: 'Pirinç çapa yere yuvarlandı.' },
         { t: 'Hiçbir şeye dokunma. Sor: “Sen açmak istiyor musun? Yoksa gideyim mi?”', to: 'o2s', set: 'hatice_sordun', guven: { hatice: +1 }, toast: 'Hatice ilk kez sana doğrudan baktı.' }] },
 
-    o2s: { set: 'oda', on: ['hatice'], lines: [
+    o2s: { set: 'kuzguncuk_oda', on: ['hatice'], lines: [
       [N, 'Hatice sana bakıyor. Bu evde ona bunu kimse sormamış gibi. Bir süre susuyor.'],
       ['hatice', 'İstiyorum. Ama ben açacağım. Babamın sandığını babamın kızı açar.'],
       [N, 'Elini uzatıyor. Avucu açık. Anahtarı boynundan çıkarıp avucuna bırakıyorsun. Kilidi tek seferde çeviriyor. Elleri titremiyor.', 'anahtar'],
@@ -260,7 +260,7 @@ export const bolum4 = {
       [N, 'Kapağı kaldırıyor.']],
       next: 'o2' },
 
-    o2: { set: 'oda', on: ['hatice'], lines: [
+    o2: { set: 'kuzguncuk_oda', on: ['hatice'], lines: [
       [N, 'Hatice anahtarı kilide sokuyor. Çeviremiyor. Bir daha deniyor. Elin onun elinin üstüne gidiyor. Birlikte çeviriyorsunuz. Kilit uzun bir iç çekişle açılıyor.', 'hatice_acti'],
       [N, 'Anahtarı sen çeviriyorsun. Kilit önce direniyor, sonra bırakıyor. Hatice ellerini dizlerinin arasına sıkıştırmış. Kapağı kaldırmanı izliyor.', 'sen_actin'],
       [N, 'Keserin sırtıyla iki kere vuruyorsun. Üçüncüde kilidin dili kırılıyor. Pirinç çapa yere yuvarlanıyor. Hatice eğilip onu alıyor, avucunda saklıyor.', 'kilit_kirildi'],
@@ -299,7 +299,7 @@ export const bolum4 = {
       [N, 'Hatice zarfı alıyor. Çeviriyor. Parmağını kapağın altına sokuyor. Duruyor.']],
       next: 'o2b' },
 
-    o2b: { set: 'oda', on: ['hatice'], lines: [
+    o2b: { set: 'kuzguncuk_oda', on: ['hatice'], lines: [
       [N, 'Zarfı açmadan dizine bırakıyor. Avucundaki patiklere bakıyor. Sonra sana.'],
       ['hatice', 'Hanımım bilmiyor muydu? Kırk yıl aynı evde. Her ayın birinde babam sabah erkenden çıkardı. Öğlene dönerdi. Ayakkabıları tozlu. Hanımım hiç sormadı mı?'],
       [N, 'Cevap vermiyorsun. Gazinonun bahçesinde Rıfat dedene “Hanımınıza bu gece bir şey söylemeyin” demişti. “Sabah ben gelip söylerim. Ya da hiç söylemem.” Söyledi mi? Hiç mi söylemedi?'],
@@ -312,7 +312,7 @@ export const bolum4 = {
       [N, 'Hatice ayağa kalkıp pencereye gidiyor. Perdeyi bir parmak aralıyor. Yokuşta bir çocuk bisikletini itiyor. Hatice onu izliyor. Çocuk köşeyi dönüyor. Hatice perdeyi bırakmıyor.']],
       next: 'o3' },
 
-    o3: { set: 'oda', on: ['hatice'], lines: [
+    o3: { set: 'kuzguncuk_oda', on: ['hatice'], lines: [
       [N, 'Hatice zarfı açmıyor. Elbisesinin içine, göğsünün üstüne koyuyor. Bir süre elini üstünde tutuyor.'],
       ['hatice', 'Bunu burada açmayacağım. Babam kırk yıl sustu. Bir gün daha susabilir.'],
       [N, 'Ayağa kalkıyor. Ellerini arkasına götürüp önlüğünün bağını çözüyor. Önlüğü başından çıkarıyor. Kenan bir keresinde “Hatice uyurken bile önlüğünü çıkarmaz” demişti. Şakaydı. Belki değildi.'],
@@ -337,7 +337,7 @@ export const bolum4 = {
         { t: '“Babaannem uyanır uyanmaz bunu kaldıramaz. Biraz bekle.”', to: 'o4', set: 'hatice_bekle', guven: { hatice: -1, muzeyyen: +1 }, toast: 'Hatice önlüğü yeniden boynuna geçirdi. Bağlamadı.' },
         { t: '“Uyandığında ben de orada olacağım. Bunu ona ikimiz soracağız.”', to: 'o4', set: 'birlikte_soracagiz', guven: { hatice: +1, muzeyyen: -1 }, toast: 'Hatice başını salladı. İmzası olmayan bir anlaşma.' }] },
 
-    o4: { set: 'oda', on: ['hatice'], lines: [
+    o4: { set: 'kuzguncuk_oda', on: ['hatice'], lines: [
       [N, 'Önlüğü birlikte sandığa, siyah defterin yanına koyuyorsunuz. Hatice kapağı kapatmıyor. “Sen kapat” diyor. “Benim elim gitmez.”', 'onluk_sandikta'],
       [N, 'Hatice önlüğü sandığın kenarından alıyor. Yeniden boynuna geçiriyor. Bağını bağlamıyor; uçları sallanıyor.', 'hatice_bekle'],
       ['hatice', 'Bekleyeyim. Kırk yıl bekledim. Biraz daha beklerim.', 'hatice_bekle'],

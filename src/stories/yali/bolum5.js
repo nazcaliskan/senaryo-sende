@@ -13,13 +13,13 @@ import { N } from '../_ortak.js';
 // alması, bu bölümde açık edilmez, yalnızca ipucu: Selim'e "babam selam söyledi", telefonda "N.A.", ücret hanesinin boş
 // olması, Nevzat'ın arabasıyla aynı dakikada gelmesi, "Nevzat Bey şekersiz içer"), komiser (Komiser Tuncay, Sarıyer
 // Karakolu), memur (İcra memuru Nurten Hanım). nevzat 2. bölümden aynen alındı.
-// YENİ MEKÂN GEREKİYOR: sariyer_sahil — Sarıyer'de gece sahil otoparkı ve kumsal: polis şeridi, kapısı açık lacivert
+// MEKÂN (yapıldı): sariyer_sahil — Sarıyer'de gece sahil otoparkı ve kumsal: polis şeridi, kapısı açık lacivert
 //   araba, el fenerleri, kumda iki iz, uzakta sahil güvenlik botunun ışığı — d1, d2 (şimdilik 'iskele').
-// YENİ MEKÂN GEREKİYOR: avukat_burosu — Nişantaşı'nda eski bir apartmanın üçüncü katı: pirinç levha, kafes kapılı
+// MEKÂN (yapıldı): avukat_burosu — Nişantaşı'nda eski bir apartmanın üçüncü katı: pirinç levha, kafes kapılı
 //   asansör, dosya dolu raflar, yeşil mürekkepli dolma kalem, pencerede çınar — d4, d5 (şimdilik 'oda').
-// YENİ MEKÂN GEREKİYOR: icra_dairesi — Çağlayan Adliyesi'nde icra dairesi: sıra numaratörü, floresan, tavana kadar
+// MEKÂN (yapıldı): icra_dairesi — Çağlayan Adliyesi'nde icra dairesi: sıra numaratörü, floresan, tavana kadar
 //   dosya, tahta bank, cam bölmeli gişe — d6, d7 (şimdilik 'hastane').
-// YENİ MEKÂN GEREKİYOR: tapu_mudurlugu — Beşiktaş Tapu Müdürlüğü: gişe, arşivden gelen sararmış akit tabloları,
+// MEKÂN (yapıldı): tapu_mudurlugu — Beşiktaş Tapu Müdürlüğü: gişe, arşivden gelen sararmış akit tabloları,
 //   koridorda tek pencere — d8, d9 (şimdilik 'hastane').
 //
 // Önceki bölümlerden okunan bayraklar: gece_selim / gece_hatice / kenan_cekmece, defter_kenanda, tapu_piyanoda,
@@ -51,7 +51,7 @@ export const bolum5 = {
   start: 'd1',
   nodes: {
     // ---------- Sarıyer sahili: soğuk açılış ----------
-    d1: { set: 'iskele', bolum: 'Bölüm 5 · Dosya', mood: 'gece', on: ['komiser', 'selim?gece_selim'], lines: [
+    d1: { set: 'sariyer_sahil', bolum: 'Bölüm 5 · Dosya', mood: 'gece', on: ['komiser', 'selim?gece_selim'], lines: [
       [N, 'Kumda iki kişinin ayak izi var: biri yola çıkıyor, öbürü suyun kenarında bitiyor.'],
       [N, 'Memur bunu söyledikten sonra bir süre susuyor. Hattın öbür ucunda bir telsiz cızırdıyor. “Gelebilir misiniz?” diyor. Saat on ikiyi yirmi geçiyor.'],
       [N, 'Selim yirmi dakikada kapının önünde. Arabanın kapısını içeriden açıyor. Bir şey sormuyor. Sinyal tıkırdıyor, sonra yol boyunca hiçbir şey tıkırdamıyor.', 'gece_selim'],
@@ -85,7 +85,7 @@ export const bolum5 = {
         { t: '“Derdi yoktu. Babaannemiz hasta, o kadar.”', to: 'd2', set: 'sahil_sustun', guven: { kenan: +1 }, toast: 'Komiser defterini kapattı. Kalemini kapatmadı.' },
         { t: '“Üç aydır her gece buraya geliyordu. Gece ikiden sabaha.”', to: 'd2', set: 'sahil_otopark', toast: 'Komiser başını kaldırıp direkteki kameraya baktı.' }] },
 
-    d2: { set: 'iskele', mood: 'gece', on: ['komiser', 'selim?gece_selim'], lines: [
+    d2: { set: 'sariyer_sahil', mood: 'gece', on: ['komiser', 'selim?gece_selim'], lines: [
       ['komiser', 'Bekir. Kumkapı. Soyadı yok. Tanıyorum aslında. Herkes tanır. Sabah çağırırız. Gelir; Bekir her çağrıldığında gelir. Ondan korkarım.', 'sahil_bekir'],
       [N, 'Bekir’in krem rengi kartviziti hâlâ cebinde. Çıkarıp komisere veriyorsun. Komiser kartı ışığa tutuyor, arkasını çeviriyor, boş. Geri veriyor.', 'kartvizit'],
       ['komiser', 'Derdi yoktu. Peki. Derdi olmayan adam gece yarısı arabasının kapısını açık bırakıp suya yürümez. Ama siz bilirsiniz.', 'sahil_sustun'],
@@ -143,7 +143,7 @@ export const bolum5 = {
       next: 'd4' },
 
     // ---------- Avukat bürosu ----------
-    d4: { set: 'oda', bolum: 'Nişantaşı · Avukat bürosu · 09.00', mood: 'oda', on: ['perihan'], lines: [
+    d4: { set: 'avukat_burosu', bolum: 'Nişantaşı · Avukat bürosu · 09.00', mood: 'oda', on: ['perihan'], lines: [
       [N, 'Eski bir apartman. Kapının yanında pirinç bir levha: “Av. Perihan Sayar.” Asansörün kafes kapısını kendin çekiyorsun. Asansör üçüncü kata öksürerek çıkıyor.'],
       [N, 'Kapıyı bir kadın açıyor. Ellilerine yaklaşmış. Kısa kesilmiş saçlarında kır teller. Bileğinde iri bir erkek saati. Gözleri önce sana, sonra arkana gidiyor. Merdivene. Asansöre.'],
       ['perihan', 'Polis sabah yedide aradı. Kartımı bir sahilde bulmuşlar. Kenan Bey’in kardeşisiniz. Geleceğinizi tahmin etmiştim. Buyurun.', 'kart_polise'],
@@ -180,7 +180,7 @@ export const bolum5 = {
         { t: 'İmzala ama üstüne kendi elinle yaz: “Yalnızca bu icra dosyası için.”', to: 'd5', set: 'vekalet_dosya', toast: 'Perihan eklediğin satırı okudu. Bir şey demedi.' },
         { t: 'İmzalama: “Önce dosyayı görelim.”', to: 'd5', set: 'vekalet_yok', toast: 'Perihan kalemi geri aldı ve kapağını kapattı.' }] },
 
-    d5: { set: 'oda', mood: 'oda', on: ['perihan'], lines: [
+    d5: { set: 'avukat_burosu', mood: 'oda', on: ['perihan'], lines: [
       [N, 'Perihan kâğıdı çekmeceye koyup çekmeceyi kilitliyor. Anahtarı ceketinin cebine atıyor. Saatine bakıyor.', 'vekalet_tam'],
       ['perihan', 'Güzel. Artık sizin adınıza konuşabilirim. Her yerde.', 'vekalet_tam'],
       [N, 'Eklediğin satırı bir daha okuyor. “Yalnızca bu icra dosyası için.” Dudakları kıpırdıyor; sesli okumuyor. Kâğıdı dosyanın içine koyuyor.', 'vekalet_dosya'],
@@ -209,7 +209,7 @@ export const bolum5 = {
         { t: 'Yalan söyle: “Hangi tapu? Kenan size masal anlatmış.”', to: 'd6', set: 'tapu_inkar', guven: { kenan: -1 }, toast: 'Perihan gülümsedi. Bir sonraki soruyu sormadı.' }] },
 
     // ---------- İcra dairesi ----------
-    d6: { set: 'hastane', bolum: 'Çağlayan · İcra dairesi · 11.40', mood: 'hastane', on: ['perihan'], lines: [
+    d6: { set: 'resmi_daire', bolum: 'Çağlayan · İcra dairesi · 11.40', mood: 'hastane', on: ['perihan'], lines: [
       [N, 'Perihan tapuyu açıyor. Okumuyor. Önce alttaki imzalara bakıyor. Sonra katlayıp çantasına koyuyor. Çantanın fermuarını çekiyor. “Akşam getiririm” diyor.', 'tapu_perihanda'],
       [N, 'Fotokopi makinesi tapuyu ağır ağır yutup geri veriyor. Aslı yine iç cebinde. Perihan kopyayı çantasına koyarken kopyanın köşesini kıvırıyor.', 'tapu_sakli'],
       [N, 'Perihan Hatice’nin adını defterine yazıyor ve altını çiziyor. Bir kere. Sonra bir kere daha.', 'tapu_haticeye'],
@@ -249,7 +249,7 @@ export const bolum5 = {
         { t: 'Perihan’a söyle: “O boşluğa bir çizgi çekilmişti. Biliyorum.”', to: 'd7', if: 'senet_cizdi', set: 'cizgi_soylendi', toast: 'Perihan sana uzun uzun baktı. “Nereden?” dedi.' },
         { t: 'Bir şey söyleme. Dosyayı Perihan’a geri it.', to: 'd7', set: 'senet_sustun', guven: { kenan: +1 }, toast: 'Perihan dosyayı lastikledi. Fotokopi en üstte kaldı.' }] },
 
-    d7: { set: 'hastane', mood: 'hastane', on: ['perihan', 'selim'], lines: [
+    d7: { set: 'resmi_daire', mood: 'hastane', on: ['perihan', 'selim'], lines: [
       [N, 'Telefonu fotokopiye yaklaştırıyorsun. Ekranda harfler büyüyor. “Kabul ve taahhüt eder.” Satırın mürekkebi, imzanınkinden bir ton koyu. Fotokopide bile.', 'senet_foto'],
       [N, 'Perihan telefonuna bakıyor. Bir şey diyecek. Demiyor. Dosyayı biraz kendine doğru çekiyor.', 'senet_foto'],
       ['perihan', 'Nereden biliyorsunuz? Kırk iki yıl önceki bir kâğıdın üstünde ne olduğunu?', 'cizgi_soylendi'],
@@ -281,7 +281,7 @@ export const bolum5 = {
         { t: 'Arkanı dön. Asansöre yürü.', to: 'd8', set: 'selimden_kactin', guven: { selim: -1 }, toast: 'Asansörün kapısı kapanırken Selim hâlâ eşikteydi.' }] },
 
     // ---------- Tapu müdürlüğü: bilgi kırılması ----------
-    d8: { set: 'hastane', bolum: 'Beşiktaş · Tapu müdürlüğü · 14.10', mood: 'hastane', on: ['perihan'], lines: [
+    d8: { set: 'resmi_daire', bolum: 'Beşiktaş · Tapu müdürlüğü · 14.10', mood: 'hastane', on: ['perihan'], lines: [
       ['selim', 'Ben yazmadım.', 'selime_soru'],
       [N, 'Selim bunu kapının eşiğinden, avukatın omzunun üstünden söylüyor. Kim yazdı diye sormana fırsat kalmıyor. Kapı kapanıyor.', 'selime_soru'],
       [N, 'Selim’in eli soğuk. Eli bir an seninkini sıkıyor. Sonra gevşiyor. Bırakan sen oluyorsun. Kapı kapanıyor; arkasından bir kahkaha. Selim’in değil.', 'selim_el'],
@@ -333,7 +333,7 @@ export const bolum5 = {
         { t: 'Bir şey söyleme. Perihan lavaboya gidince akit tablosunun fotoğrafını çek.', to: 'd9', set: 'suret_alindi', toast: 'Gişedeki memur gördü. Görmemiş gibi yaptı.' },
         { t: 'Koridora çık, Hatice’yi ara: “Mart 2004’te Rıfat Efendi şehre indi mi?”', to: 'd9', set: 'hatice_mart', guven: { hatice: +1 }, toast: 'Hatice uzun süre sustu. Sonra hatırladı.' }] },
 
-    d9: { set: 'hastane', bolum: 'Öğleden sonra', mood: 'hastane', on: ['perihan'], lines: [
+    d9: { set: 'resmi_daire', bolum: 'Öğleden sonra', mood: 'hastane', on: ['perihan'], lines: [
       ['perihan', 'Siz bu dosyada müvekkilsiniz. Müvekkil sorar, avukat cevap verir. Ama her soruya değil. Bugün değil.', 'imza_soruldu'],
       [N, 'Perihan akit tablosunu memura geri uzatıyor. Memur dosyayı alıp arşiv rafına koyuyor. Rafın gözü numaralı. Numarayı aklına yazıyorsun.', 'imza_soruldu'],
       [N, 'Perihan lavabodan dönüyor. Elleri ıslak; kâğıt havlu bulamamış. Dosya gişede, aynı yerde. Senin telefonun cebinde. İçinde bir sayfa daha var artık.', 'suret_alindi'],

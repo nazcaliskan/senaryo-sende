@@ -16,10 +16,10 @@ import { N } from '../_ortak.js';
 // YENİ KARAKTERLER (bu bölümün cast'ında): cevdet (Cevdet Karahanlı, 1984; bugünkü sahnelerde defterin sesi),
 // muzeyyen84 (Müzeyyen, 1984), nevzat84 (Nevzat Arslan, 1984), rifat (Rıfat Efendi, 1984), hatice_kucuk (Hatice, 17 yaşında),
 // krupiye (Vahap, gazinonun krupiyesi; yalnızca bu bölümde). doktor 2. bölümden aynen alındı.
-// YENİ MEKÂN GEREKİYOR: gazino_ust — Tarabya'da bir gazinonun üst katı, 1984: yeşil çuhalı tek masa, üç sandalye,
+// MEKÂN (yapıldı): gazino_ust — Tarabya'da bir gazinonun üst katı, 1984: yeşil çuhalı tek masa, üç sandalye,
 //   tavandan sarkan tek lamba, sigara dumanı, Boğaz'a bakan pencere — g1, g1b, g2, g3, g4, g5, g5b, g6, g7, g8; koridor/lavabo/telefon g4a, merdiven dibi
 //   ve mutfak kapısı g7b (şimdilik hepsi 'gazino').
-// YENİ MEKÂN GEREKİYOR: gazino_bahce — aynı gazinonun denize inen arka bahçesi, gece: çakıllı basamaklar, bir bank,
+// MEKÂN (yapıldı): gazino_bahce — aynı gazinonun denize inen arka bahçesi, gece: çakıllı basamaklar, bir bank,
 //   sahil duvarı, duvara bağlı küçük bir motor — b1, b2, b3 (şimdilik 'bahce' + 'gece' ruh hâli).
 //
 // Önceki bölümlerden okunan bayraklar: anahtar, kagit_sende / kagit_haticede / kagit_kul, duydu_sen / duydu_hatice /
@@ -193,7 +193,7 @@ export const bolum3 = {
       next: 'g1' },
 
     // ---------- 1984: gazino ----------
-    g1: { set: 'gazino', bolum: 'Tarabya · Gazinonun üst katı · 23.00', on: ['nevzat84', 'krupiye'], lines: [
+    g1: { set: 'gazino_ust', bolum: 'Tarabya · Gazinonun üst katı · 23.00', on: ['nevzat84', 'krupiye'], lines: [
       [N, 'Aşağıda orkestra bir tango çalıyor. Masalarda rakı, sahnede tüllü bir şarkıcı. Kimse sana bakmıyor. Bakmamak için para alıyorlar.'],
       [N, 'Merdivenin başında iri bir adam kapıyı açıp kenara çekiliyor. Üst kat sigara dumanından, kolonyadan ve sessizlikten ibaret.'],
       [N, 'Odanın ortasında yeşil çuhalı bir masa. Tavandan sarkan tek bir lamba. Pencereden Boğaz görünüyor; karşı kıyıda Beykoz’un ışıkları.'],
@@ -217,7 +217,7 @@ export const bolum3 = {
       ['nevzat84', 'Küçük mü başlayalım, yoksa ikimiz de vakit kaybetmeyi sevmiyor muyuz?']],
       next: 'g1b' },
 
-    g1b: { set: 'gazino', on: ['nevzat84', 'krupiye'], lines: [
+    g1b: { set: 'gazino_ust', on: ['nevzat84', 'krupiye'], lines: [
       [N, 'Küçük başlamayı seçiyorsun. Nevzat başıyla onaylıyor, sanki doğru cevabı vermişsin gibi.'],
       [N, 'İlk eller yavaş geçiyor. Fişler bir sana, bir ona gidiyor. Nevzat oynarken konuşuyor. Kumarbazlar genelde konuşmaz. O konuşuyor.'],
       ['nevzat84', 'Çocukken sizin iskelenize simit satmaya gelirdim, biliyor musunuz? On yaşındaydım. Rahmetli babanız beni bir kere kovmuştu. “Bu iskeleye her önüne gelen yanaşamaz” demişti.'],
@@ -233,7 +233,7 @@ export const bolum3 = {
       [N, 'Vahap desteyi karıştırıyor. Kartlar ellerinde su gibi akıyor. Sen kartlara değil, onun ellerine bakıyorsun. Neden bakıyorsun? Henüz bilmiyorsun.']],
       next: 'g2' },
 
-    g2: { set: 'gazino', on: ['nevzat84', 'krupiye'], lines: [
+    g2: { set: 'gazino_ust', on: ['nevzat84', 'krupiye'], lines: [
       [N, 'Saat on biri yarım geçiyor. Bahisler büyüyor. Ve bir şey değişiyor. Bir eli sen alıyorsun. Sonrakini de. Üçüncüde elinde bir çift papaz var; Nevzat kartlarını kapatıp çekiliyor.'],
       [N, 'Nevzat artık konuşmuyor. Sigarasını içiyor, fişlerini sayıyor, sayarken dudakları kıpırdıyor. Bir ara kalkıp pencereyi aralıyor. Boğaz’dan serin bir rüzgâr giriyor; lambanın zinciri sallanıyor.'],
       [N, 'Saat gece yarısını geçiyor. Önündeki fiş yığını büyüyor. Nevzat’ınki küçülüyor. Her kaybedişte Nevzat gülümsüyor ve yeni bir sigara yakıyor.'],
@@ -253,7 +253,7 @@ export const bolum3 = {
         { t: 'Sus ve oyna. Kartlar senden yanaysa sana ne?', to: 'g3', set: 'hile_sustu', toast: 'Fiş yığının büyümeye devam etti.' },
         { t: 'Kartlara değil, Nevzat’a bak. Kaybeden adam neden gülümsüyor?', to: 'g3', set: 'nevzat_izledi', toast: 'Nevzat’ın gözleri bir kez daha üçüncü sandalyeye kaydı.' }] },
 
-    g3: { set: 'gazino', on: ['nevzat84', 'krupiye'], lines: [
+    g3: { set: 'gazino_ust', on: ['nevzat84', 'krupiye'], lines: [
       [N, 'Oda susuyor. Aşağıdaki orkestra bile bir an susmuş gibi. Vahap Nevzat’a bakıyor. Nevzat omuz silkiyor.', 'hile_gordu'],
       ['nevzat84', 'Elbette. Yeni deste. Kendi elinizle açın. Kendi elinizle karın. Vahap yalnızca dağıtsın.', 'hile_gordu'],
       [N, 'Mühürü sen koparıyorsun. Desteyi sen karıyorsun, üç kere, sonra bir kere daha. Vahap yalnızca dağıtıyor. Ve kartlar yine sana geliyor.', 'hile_gordu'],
@@ -309,7 +309,7 @@ export const bolum3 = {
         { t: 'Sayfayı yerinde bırak: “Okuduysa okudu. Bu onun da hikâyesi.”', to: 'g4a', set: 'sayfa_yerinde', guven: { muzeyyen: +1 }, toast: 'Defter bütün kaldı.' }] },
 
     // ---------- 1984: gazino, gecenin ikinci yarısı ----------
-    g4a: { set: 'gazino', bolum: 'Tarabya · Gece 01.40', mood: 'gece', on: [], lines: [
+    g4a: { set: 'gazino_ust', bolum: 'Tarabya · Gece 01.40', mood: 'gece', on: [], lines: [
       [N, 'Sayfayı çeviriyorsun ve yeniden o gecedesin. “Beş dakika” diyorsun ve masadan kalkıyorsun. Nevzat elini kaldırıyor: buyurun.'],
       [N, 'Koridorun sonunda küçük bir lavabo. Musluğu açıp yüzüne su çarpıyorsun. Aynadaki adam kırk beş yaşında. Gözlerinin altı mor. Kravatı hâlâ düzgün.'],
       [N, 'Koridorda duvara asılı siyah bir telefon var. Jetonu cebinden çıkarıyorsun. Kandilli’nin numarasını ezbere biliyorsun. Çeviriyorsun.'],
@@ -322,7 +322,7 @@ export const bolum3 = {
       [N, 'Nevzat yalnız. Vahap köşede desteleri sayıyor. Nevzat sana bakıp gülümsüyor. “Kendi kendime konuşurum Cevdet Bey. Yaşlanıyorum.” Kırk yaşında.']],
       next: 'g4' },
 
-    g4: { set: 'gazino', bolum: 'Tarabya · Gece 02.10', mood: 'gergin', on: ['nevzat84', 'krupiye'], lines: [
+    g4: { set: 'gazino_ust', bolum: 'Tarabya · Gece 02.10', mood: 'gergin', on: ['nevzat84', 'krupiye'], lines: [
       [N, 'Yeniden masadasın. Saat ikiyi on geçiyor. Önündeki fişler bütün borçlarını kapatmaya yetiyor. Fazlasıyla.'],
       [N, 'Kalk, diyor içinden bir ses. Şimdi kalk. Paltonu al, merdivenleri in, bir taksi çevir, eve git. Sabah Müzeyyen’e kahvaltıda anlat.'],
       [N, 'Kalkmıyorsun. Yirmi yıldır kalkmadın.'],
@@ -347,7 +347,7 @@ export const bolum3 = {
         { t: '“Kaybedecek adam şart koşmaz. Bu şartı sana kim söyletiyor?”', to: 'g5', set: 'nevzat_sartini_sordu', toast: 'Nevzat cevap vermeden önce üçüncü sandalyeye baktı.' },
         { t: 'Tapunun yanına anahtarı da koy: “Kapıyı da veriyorum. Aç kartını.”', to: 'g5', if: 'anahtar_cepte', set: 'anahtar_masada', toast: 'Pirinç anahtar çuhanın üstünde parladı.' }] },
 
-    g5: { set: 'gazino', mood: 'gergin', on: ['nevzat84', 'krupiye'], lines: [
+    g5: { set: 'gazino_ust', mood: 'gergin', on: ['nevzat84', 'krupiye'], lines: [
       ['nevzat84', 'Peki. Sizin bileceğiniz iş. Ben söyleyeceğimi söyledim. Bir kere söyleyecektim; söyledim.', 'gurur'],
       ['nevzat84', 'Kimse söyletmiyor Cevdet Bey. Size acıyorum, o kadar.', 'nevzat_sartini_sordu'],
       [N, 'Yalan söylerken gözünü kırpmayan adamlar tanıdın. Nevzat onlardan biri değil. Üç kere kırpıyor.', 'nevzat_sartini_sordu'],
@@ -367,7 +367,7 @@ export const bolum3 = {
       ['nevzat84', 'Senet yazalım. Bu işler kâğıtsız olmaz. Kâğıtsız olursa ikimiz de yarın sabah başka hatırlarız.']],
       next: 'g5b' },
 
-    g5b: { set: 'gazino', mood: 'gergin', on: ['nevzat84', 'krupiye'], lines: [
+    g5b: { set: 'gazino_ust', mood: 'gergin', on: ['nevzat84', 'krupiye'], lines: [
       [N, 'Kalkmak istiyorsun. Bacakların kalkmıyor. Sandalyenin kenarını tutuyorsun. Tahta parmaklarının altında ılık; bütün gece senin sıcaklığını emmiş.'],
       [N, 'Konyak kadehine uzanıyorsun. Boş. Ne zaman içtin? Hatırlamıyorsun.'],
       ['nevzat84', 'Bir şey söyleyeyim mi Cevdet Bey? Size kızgın değilim. Hiç olmadım. Bu gece benim için bir hesap değil. Bir kapanış.'],
@@ -380,7 +380,7 @@ export const bolum3 = {
       [N, 'Göğüs cebine dokunuyorsun. Kalemin orada. Müzeyyen’in nişanda sana aldığı dolma kalem. Çıkarıyor musun?']],
       next: 'g6' },
 
-    g6: { set: 'gazino', mood: 'gergin', on: ['nevzat84', 'krupiye'], lines: [
+    g6: { set: 'gazino_ust', mood: 'gergin', on: ['nevzat84', 'krupiye'], lines: [
       [N, 'Kalemi çıkarmıyorsun. Elini cebin üstüne bastırıyorsun. Müzeyyen’in kalemi o kâğıda değmeyecek. Bu gece kendi verdiğin ilk karar bu.'],
       [N, 'Vahap masanın çekmecesinden iki boş senet çıkarıyor. Kendi dolma kalemiyle doldurmaya başlıyor. Yazısı güzel. Fazla güzel; bu işi çok yapmış bir elin yazısı.'],
       [N, '“Boğaziçi, Yeniköy. Karahanlı Yalısı ve müştemilatı. Borç sebebi: oyun.” Altında tarih. Altında senin adın.'],
@@ -397,7 +397,7 @@ export const bolum3 = {
         { t: 'İmzayı at ve boşluğa çapraz bir çizgi çek. Bastırarak.', to: 'g7', set: 'senet_cizdi', toast: 'Vahap çizgiye baktı. Bir şey demedi.' },
         { t: 'Bakma. İmzala ve kalk. Bu odada bir dakika daha duramazsın.', to: 'g7', set: 'senet_bos', toast: 'İmzanın altındaki boşluk boş kaldı.' }] },
 
-    g7: { set: 'gazino', mood: 'gergin', on: ['nevzat84', 'krupiye'], lines: [
+    g7: { set: 'gazino_ust', mood: 'gergin', on: ['nevzat84', 'krupiye'], lines: [
       [N, 'Çizgini çekiyorsun. Kalemin ucu kâğıdı hafifçe yırtıyor. Nevzat pencereden dönmüyor ama camdaki yansımasında yüzünü görüyorsun. Kaşları kalkıyor.', 'senet_cizdi'],
       ['nevzat84', 'Dikkatli adamsınız Cevdet Bey. Keşke bütün gece öyle olsaydınız.', 'senet_cizdi'],
       [N, 'İmzanı atıyorsun. Kalemi Vahap’a geri veriyorsun. Vahap ikinci nüshayı katlayıp Nevzat’ın sandalyesine asılı ceketin iç cebine koyuyor.', 'senet_bos'],
@@ -410,7 +410,7 @@ export const bolum3 = {
       [N, 'Merdivenin dibinde gazinonun kapıcısı seni bekliyor. İri, yaşlı bir adam. Yıllardır sana kapı açar, bahşişini alır, adını bilmez. Bu gece biliyor.']],
       next: 'g7b' },
 
-    g7b: { set: 'gazino', mood: 'gece', on: [], lines: [
+    g7b: { set: 'gazino_ust', mood: 'gece', on: [], lines: [
       [N, 'Kapıcı kolundan tutuyor. Sesini alçaltıyor. Nefesi anason kokuyor.'],
       [N, '“Ön kapıdan çıkmayın Cevdet Bey. Kumkapı’dan iki adam gelmiş. Arabada bekliyorlar. Sizi soruyorlar.”'],
       [N, 'Kumkapı. Tefeci. Bu gece borcunu kapatacaktın. Bir saat önce kapatacak paran vardı. Şimdi cebinde bir senet var, o kadar.'],
@@ -427,7 +427,7 @@ export const bolum3 = {
       next: 'b1' },
 
     // ---------- 1984: gazinonun arka bahçesi ----------
-    b1: { set: 'bahce', bolum: 'Gazinonun arka bahçesi · 02.50', mood: 'gece', on: [], lines: [
+    b1: { set: 'gazino_bahce', bolum: 'Gazinonun arka bahçesi · 02.50', mood: 'gece', on: [], lines: [
       [N, 'Bahçe denize doğru basamak basamak iniyor. Çakıllar ayağının altında çatırdıyor. Bir çınar, kurumuş bir havuz, budanmamış güller.'],
       [N, 'Fener aşağıda, iskelenin ucunda sabit duruyor. Kimin elinde olduğu görünmüyor. Sana doğru gelmiyor. Bekliyor.'],
       [N, 'Sahil duvarına kadar yürüyorsun. Su siyah ve çok yakın. Elini ceketinin iç cebine atıyorsun. Tapu yok. Yerinde katlanmış bir senet var.'],
@@ -446,7 +446,7 @@ export const bolum3 = {
         { t: 'Mendili katla, göğüs cebine koy.', to: 'b2', set: 'mendil_cepte', toast: 'Lavanta kokusu artık senin cebinde.' },
         { t: 'Mendili banka geri bırak: “İstanbul’da lavanta kokan bin kadın var.”', to: 'b2', set: 'mendil_birakti', guven: { muzeyyen: +1 }, toast: 'Mendil bankta kaldı.' }] },
 
-    b2: { set: 'bahce', mood: 'gece', on: ['rifat'], lines: [
+    b2: { set: 'gazino_bahce', mood: 'gece', on: ['rifat'], lines: [
       [N, 'Fener basamakları çıkıyor. Arkasında, sahil duvarına bağlı küçük bir motor sallanıyor. Adı burnuna beyaz boyayla yazılmış: Martı.'],
       [N, 'Fenerin altında bir yüz. Rıfat. Bahçıvanın. Altmışını geçmiş. Elleri toprak, yüzü güneş. Kasketini çıkarıp göğsüne bastırıyor.'],
       [N, 'Motorun içinde bir branda, altında bir şeyler. Bir çanta. Bir kutu. Rıfat bu gece balığa çıkmamış. Rıfat bu gece bir şey taşımış.'],
@@ -477,7 +477,7 @@ export const bolum3 = {
         { t: 'Elini sık ama pazarlık et: “Sen öldükten sonra öğrenecek. Bir mektupla. Bu kadarını bana bırak.”', to: 'b3', set: 'rifat_mektup', guven: { hatice: +1 }, toast: 'Rıfat uzun süre sustu. Sonra başını salladı.' },
         { t: 'Elini sıkma: “Senin kırk yılını alamam Rıfat. Bu benim borcum.”', to: 'b3', set: 'rifat_ret', guven: { hatice: +1 }, toast: 'Rıfat elini indirdi. Gitmedi.' }] },
 
-    b3: { set: 'bahce', mood: 'gece', on: ['rifat'], lines: [
+    b3: { set: 'gazino_bahce', mood: 'gece', on: ['rifat'], lines: [
       ['rifat', 'Siz sözünüzü tutun Beyim. Ben tutacağım. Mezara kadar.', 'rifat_soz'],
       [N, 'Elini sıkıyor. Avucu kuru ve sert. Bırakmıyor. Bir süre daha bırakmıyor. Sonra bırakıyor.', 'rifat_soz'],
       ['rifat', 'Ben öldükten sonra. Ben toprağa girdikten sonra ne yazarsanız yazın. Ama ben yaşarken tek kelime yok. Tek kelime.', 'rifat_mektup'],
@@ -505,7 +505,7 @@ export const bolum3 = {
       next: 'g8' },
 
     // ---------- 1984: gazino, son ----------
-    g8: { set: 'gazino', bolum: 'Tarabya · 03.20', mood: 'gergin', on: ['nevzat84', 'krupiye'], son: true, lines: [
+    g8: { set: 'gazino_ust', bolum: 'Tarabya · 03.20', mood: 'gergin', on: ['nevzat84', 'krupiye'], son: true, lines: [
       [N, 'Kapıyı itiyorsun.'],
       [N, 'Menteşe gıcırdıyor. Odanın içindekiler aynı anda susuyor. Bir saniye önce konuşuyorlardı. Şimdi kimse konuşmuyor.'],
       [N, 'Lamba hâlâ yanıyor. Çuhanın üstünde fişler dağınık. Vahap desteleri topluyor; seni görünce elleri duruyor.'],

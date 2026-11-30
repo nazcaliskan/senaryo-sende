@@ -17,6 +17,13 @@ export const MOODS = {
   sihir:   { bg: 0x2a1250, amb: [0xdcc0ff, 0.2],  key: [0xc890ff, 1.0],  pt: [0xffd24a, 7],  env: 0.6,  poz: 1.05, bloom: 1.0,  vinyet: 0.35, part: 0xffd86a },
   disko:   { bg: 0x2a0a3a, amb: [0xffd0f0, 0.15], key: [0xff70d0, 1.0],  pt: [0x40e0ff, 9],  env: 0.5,  poz: 1.05, bloom: 1.1,  vinyet: 0.35, part: 0xff8ae0, disko: true, doygunluk: 1.2 },
   sualti:  { bg: 0x06384a, amb: [0x9fe8ff, 0.2],  key: [0x40d0e0, 1.0],  pt: [0x80ffe0, 6],  env: 0.5,  poz: 1.0,  bloom: 0.7,  vinyet: 0.45, part: 0xcff6ff, sicaklik: -0.5 },
+  gazino_ust:    { bg: 0x0c0806, amb: [0xffd0a0, 0.06], key: [0xffb070, 0.2],  pt: [0xffc080, 2],  env: 0.3,  poz: 1.0,  bloom: 0.5,  vinyet: 0.65, sicaklik: 0.5, doygunluk: 0.85 },
+  gazino_bahce:  { bg: 0x081224, amb: [0x8fa8e0, 0.25], key: [0xa8bcff, 1.4],  pt: [0xffc070, 12],  env: 0.6,  poz: 1.0,  bloom: 0.6,  vinyet: 0.5,  sicaklik: -0.1, doygunluk: 0.85 },
+  kuzguncuk:     { bg: 0xb8d4ea, amb: [0xffffff, 0.05], key: [0xfff0d8, 1.3],  pt: [0xfff0c0, 0.3], env: 0.4,  poz: 0.7,  bloom: 0.1,  vinyet: 0.25, sicaklik: 0.1, sis: 0xd8e4ec },
+  kuzguncuk_oda: { bg: 0x1a140e, amb: [0xffe8c8, 0.08], key: [0xffe0b0, 0.3],  pt: [0xffd8a0, 2],  env: 0.35, poz: 1.0,  bloom: 0.5,  vinyet: 0.55, sicaklik: 0.35, doygunluk: 0.8 },
+  sariyer_sahil: { bg: 0x070d1a, amb: [0x8fa0c8, 0.08], key: [0x9db0e8, 0.6],  pt: [0xffc080, 3],  env: 0.4,  poz: 1.0,  bloom: 0.6,  vinyet: 0.55, sicaklik: -0.35, doygunluk: 0.8 },
+  avukat_burosu: { bg: 0x1a1612, amb: [0xfff0dc, 0.12], key: [0xe8eeff, 0.8],  pt: [0xffe0b8, 4],  env: 0.6,  poz: 1.0,  bloom: 0.35, vinyet: 0.35, sicaklik: 0.1 },
+  resmi_daire:   { bg: 0x10141a, amb: [0xe8eef8, 0.12], key: [0xe0e8ff, 0.5],  pt: [0xf0f4ff, 3],  env: 0.5,  poz: 0.95, bloom: 0.3,  vinyet: 0.35, sicaklik: -0.2, doygunluk: 0.75 },
   // hastane: gece, soğuk floresan. win: pencere camının ışığı.
   hastane: { bg: 0x0b1420, amb: [0xd4e6f2, 0.1],  key: [0xcfe2ff, 0.4],  pt: [0xe8f4ff, 3],  env: 0.45, poz: 0.9,  bloom: 0.3,  vinyet: 0.35, sicaklik: -0.35, doygunluk: 0.85, win: 0x0d1a33 },
   // şafak: soğuk maviden sıcak sarıya; hiz küçük olduğu için geçiş birkaç saniye sürer.
