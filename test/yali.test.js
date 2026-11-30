@@ -30,9 +30,11 @@ test('demir kapı sandığa döner ve demir_kapi bayrağını koyar', () => {
   assert.equal(out.filter(o => o.f.has('demir_kapi')).length, 8);
 });
 
-test('beş son sonlar.js içinde, koleksiyonda eski anahtarlarıyla duruyor', () => {
-  assert.deepEqual(Object.keys(sonlar), ['s_hala', 's_imza', 's_kalfa', 's_kuller', 's_deniz']);
-  assert.deepEqual(allEnds(yali).map(e => e.key), ['s_hala', 's_imza', 's_kalfa', 's_kuller', 's_deniz']);
+test('altı son sonlar.js içinde, koleksiyonda düz anahtarlarla duruyor (eski kayıtlar korunur)', () => {
+  const alti = ['s_deniz', 's_hala', 's_imza', 's_kalfa', 's_kuller', 's_varis'];
+  assert.deepEqual(Object.keys(sonlar).sort(), alti);
+  assert.deepEqual(allEnds(yali).map(e => e.key).sort(), alti);
+  assert.ok(allEnds(yali).every(e => e.ep && e.ep.no === 10), 'bütün sonlar 10. bölümde');
   assert.equal(sonlar.s_deniz.odul.aks, 'kaptan');
 });
 

@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 
-// Yalıdaki Sır'ın beş sonu. Eskiden 1. bölümün sonundaydılar; plana göre 10. bölümde ("Vasiyet") kullanılacaklar.
-// Henüz hiçbir bölümden bunlara yol yok. Koleksiyonda kilitli görünürler; eski oyuncuların bulduğu sonlar
+// Yalıdaki Sır'ın sonları. İlk beşi eskiden 1. bölümün sonundaydı; hepsi 10. bölümde ("Vasiyet") kullanılır
+// (bolum10.js bunları aynı kimlik, ad ve ödülle, sezona göre yeniden yazılmış metinlerle genişletir). Koleksiyonda kilitli görünürler; eski oyuncuların bulduğu sonlar
 // (ve kazandığı Kaptan Şapkası) aynı anahtarla korunur.
 // Plan: Sofradaki Sandalye (s_hala), İki İmza (s_imza), Kalfa (s_kalfa), Küller (s_kuller),
 // gizli son Boğaz'ın Altında (s_deniz; yalnızca `anahtar` oyuncudaysa ve demir kapı görüldüyse), Yalnız Vâris (yazılacak).
@@ -11,6 +11,8 @@ export const sonlar = {
   s_kalfa: { odul: { ad: 'Pirinç Anahtar' }, end: 'buruk', ad: 'Kalfa', set: 'bahce', on: ['hatice', 'muzeyyen'], t: 'Hatice Kalfa mektubu katlayıp göğsüne koyuyor, tapuyu ise sana geri veriyor: “Tapuyla bankayı durdur. Mektup bende kalsın. Ben kırk yıldır bu evin kızıyım zaten; bunu bir kâğıdın söylemesine ihtiyacım yok.” Yalı kurtuluyor. Hatice ertesi sabah yine herkesten önce kalkıp çayı demliyor. Babaannen fincanı alırken elini bir an fazla tutuyor. İkisi de tek kelime etmiyor. Bazı sırlar söylenmeden de biliniyor.' },
   s_kuller: { odul: { ad: 'Bir Avuç Kül' }, end: 'karanlik', ad: 'Küller', set: 'mahzen', mood: 'gece', on: ['kenan'], t: 'Kâğıtlar avucunda kıvrılıp küle dönüyor. Hatice Kalfa hiçbir şey demiyor; boynundaki anahtarı çıkarıp sandığın üstüne bırakıyor. Yalı on gün sonra Arslan Otelleri’ne satılıyor, borç kapanıyor, hesabınıza sekiz haneli bir para yatıyor. Babaannen gerçeği hiç öğrenmiyor. Hatice bir sabah küçük bir valizle bahçe kapısından çıkıyor ve arkasına bakmıyor. Yıllar sonra o otelin lobisinde kahve içerken duvarda çerçevelenmiş eski bir pirinç anahtar görüyorsun. Altında “yalının hatırası” yazıyor.' },
   s_deniz: { odul: { ad: 'Kaptan Şapkası', aks: 'kaptan' }, end: 'sapma', ad: 'Boğaz’ın Altında', set: 'mahzen', mood: 'sualti', on: ['hatice'], t: 'Demir kapı gıcırdayarak açılıyor. Arkasında dar bir tünel, tünelin ucunda da pirinç kaplama, küçük bir denizaltı var. Üstünde “Karahanlı I” yazıyor. Kaptan koltuğunda dedenin şapkası ve bir not duruyor: “Tapular, borçlar, kumar masaları... Hepsi yukarıda kalsın. Asıl miras bu.” Hatice Kalfa şapkayı başına takıp motoru çalıştırıyor. Aile draması burada bitiyor. Yeni sezonun adı: Boğaz’ın Altında Yirmi Bin Kulaç.' },
+  // 10. bölümde eklenen altıncı son (metni bolum10.js içinde).
+  s_varis: { end: 'buruk', ad: 'Yalnız Vâris', set: 'yali', mood: 'gece', odul: { ad: 'Tek Kişilik Fincan' }, t: '' },
 };
 
 // Eski 1. bölümde sonlara götüren sahneler. 10. bölüm yazılırken başvuru için duruyor; oyunda kullanılmıyor.

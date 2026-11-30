@@ -2,8 +2,8 @@
 
 Kararlarını senin verdiğin, tarayıcıda çalışan etkileşimli bir dizi. Kendi avatarını yaratırsın, bir dünya seçersin
 ve başrole geçersin: yalı draması, polisiye, fantastik gençlik, mafya draması, romantik komedi, gerilim. Kararlar
-hikâyeyi değiştirir; her son koleksiyonuna bir ödül bırakır. *Yalıdaki Sır* on bölümlük bir sezondur: kararların
-ve karakterlerin sana duyduğu güven bölümden bölüme taşınır, final sezon boyunca kime güvendiğine göre açılır.
+hikâyeyi değiştirir; her son koleksiyonuna bir ödül bırakır. *Yalıdaki Sır* on bölümlük bir sezondur (her bölüm 6.000-7.000 kelime, 9-10 karar): kararların
+ve karakterlerin sana duyduğu güven bölümden bölüme taşınır, final altı sondan birine, sezon boyunca kime güvendiğine göre açılır.
 
 Three.js ile gerçek zamanlı 3B sahneler: gerçekçi insan modelleri (yüz biçimi, makyaj, kıyafet, göz kırpma,
 konuşma), PBR dokulu mekânlar, HDRI ışık, bloom ve renk düzeltme, kodla üretilen müzik ve ortam sesleri.
