@@ -76,7 +76,7 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 // Testler ve hata ayıklama için.
-window.__senaryo = { S, get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, state: debugState, visibleCast, modellerHazir, rebuildChars, kaliteUygula, sesDurum, sesOrnekle };
+window.__senaryo = { S, loadSet, setMood, get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, state: debugState, visibleCast, modellerHazir, rebuildChars, kaliteUygula, sesDurum, sesOrnekle };
 
 // ---------------------------------------------------------------- telefon ve yayın
 

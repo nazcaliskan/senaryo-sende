@@ -26,6 +26,11 @@ export const MOODS = {
   resmi_daire:   { bg: 0x10141a, amb: [0xe8eef8, 0.12], key: [0xe0e8ff, 0.5],  pt: [0xf0f4ff, 3],  env: 0.5,  poz: 0.95, bloom: 0.3,  vinyet: 0.35, sicaklik: -0.2, doygunluk: 0.75 },
   gazino_bugun:  { bg: 0x0a0a0c, amb: [0x9fb4e0, 0.08], key: [0x9fb4e0, 0.3],  pt: [0xfff0d8, 2],  env: 0.3,  poz: 1.0,  bloom: 0.45, vinyet: 0.65, sicaklik: -0.2, doygunluk: 0.7 },
   sariyer_barinak: { bg: 0x060c18, amb: [0x8fa0c8, 0.12], key: [0x9db0e8, 0.8], pt: [0xffc080, 6], env: 0.45, poz: 1.0, bloom: 0.55, vinyet: 0.55, sicaklik: -0.35, doygunluk: 0.8 },
+  vapur:         { bg: 0x0a0c12, amb: [0xffe0c0, 0.12], key: [0xffd8b0, 0.5],  pt: [0xffc890, 5],  env: 0.45, poz: 1.0,  bloom: 0.5,  vinyet: 0.5,  sicaklik: 0.3 },
+  vapur_guverte: { bg: 0x05080e, amb: [0x8090b0, 0.12], key: [0x8a9ab8, 0.4],  pt: [0xffc880, 4],  env: 0.35, poz: 1.0,  bloom: 0.5,  vinyet: 0.6,  sicaklik: -0.4, doygunluk: 0.7 },
+  kafe:          { bg: 0x1a120c, amb: [0xffe8c8, 0.15], key: [0xffe0b0, 0.6],  pt: [0xffc890, 6],  env: 0.55, poz: 1.0,  bloom: 0.55, vinyet: 0.35, sicaklik: 0.45 },
+  apartman:      { bg: 0x121620, amb: [0xffe8d0, 0.12], key: [0xb8c8e8, 0.6],  pt: [0xffd0a0, 5],  env: 0.5,  poz: 1.0,  bloom: 0.55, vinyet: 0.4,  sicaklik: 0.2 },
+  okul:          { bg: 0xdde4ec, amb: [0xffffff, 0.15], key: [0xfff4dc, 1.6],  pt: [0xffffff, 3],  env: 0.6,  poz: 0.95, bloom: 0.25, vinyet: 0.25, sicaklik: 0.05 },
   // yangın: turuncu titreyen ışık, uçuşan kıvılcımlar, duman tonu (alev: kamera yanındaki ışık titrer)
   yangin:        { bg: 0x1a0804, amb: [0xff9a60, 0.15], key: [0xff7a30, 1.2],  pt: [0xff6a20, 14], env: 0.35, poz: 1.0,  bloom: 0.9,  vinyet: 0.6,  sicaklik: 0.8, doygunluk: 1.1, part: 0xffa040, alev: true },
   // hastane: gece, soğuk floresan. win: pencere camının ışığı.
