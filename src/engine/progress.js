@@ -21,6 +21,7 @@ try { saves = JSON.parse(localStorage.getItem('senaryo_kayit') || '{}') || {}; }
 export const putSaves = () => { try { localStorage.setItem('senaryo_kayit', JSON.stringify(saves)); } catch (e) {} };
 
 // gunluk: sonraki bölüm ertesi gün açılır; kalite: 'otomatik' | 'yuksek' | 'dusuk'; otoSonuc: otomatik kalitenin vardığı yer
-export const ayar = { gunluk: false, kalite: 'otomatik', otoSonuc: null };
+// muzik, efekt: ses düzeyleri (0-1)
+export const ayar = { gunluk: false, kalite: 'otomatik', otoSonuc: null, muzik: 0.6, efekt: 0.8 };
 try { Object.assign(ayar, JSON.parse(localStorage.getItem('senaryo_ayar') || '{}') || {}); } catch (e) {}
 export const putAyar = () => { try { localStorage.setItem('senaryo_ayar', JSON.stringify(ayar)); } catch (e) {} };

@@ -5,6 +5,7 @@ import { startEpisode } from '../engine/dialog.js';
 import { fmt } from '../avatar/profil.js';
 import { $ } from './dom.js';
 import { showMenu } from './menu.js';
+import { sesBolumSonu } from '../audio/ses.js';
 
 // Sezonlu hikâyelerin ekranları: bölüm listesi, "Önceki bölümde", bölüm sonu.
 
@@ -64,7 +65,7 @@ export function showBolumSonu() {
   btn.disabled = !(st.tip === 'siradaki' || st.tip === 'devam');
   btn.textContent = btn.disabled ? (st.acilir ? 'Sonraki bölüm ' + saat(st.acilir) : next ? 'Sonraki bölüm yakında' : 'Sezon bitti') : 'Sonraki bölüm';
   btn.onclick = () => { if (!btn.disabled) startEpisode(w, next.ei, 'yeni'); };
-  $('bolumSonu').classList.add('on');
+  $('bolumSonu').classList.add('on'); sesBolumSonu();
 }
 
 export function initBolum() {
