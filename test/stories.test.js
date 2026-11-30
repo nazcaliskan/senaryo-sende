@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { WORLDS } from '../src/stories/index.js';
 import { edges } from '../src/engine/graph.js';
 import { episodesOf, playable, isSeason } from '../src/engine/episodes.js';
-import { playEpisode, stateKey } from '../src/engine/sim.js';
+import { exploreEpisode, usedFlags, stateKey } from '../src/engine/sim.js';
 import { SETS } from '../src/scene/sets/index.js';
 import { MOODS } from '../src/scene/moods.js';
 import { N } from '../src/stories/_ortak.js';
@@ -58,22 +58,24 @@ for (const w of WORLDS) {
   }
 
   test(`${w.id}: bayraklar ve güvenle oynanan her karar dizisi bölüm sonunda ya da bir sonda bitiyor`, () => {
-    // Bölümden bölüme bütün çıkış durumlarını taşır.
+    // Bölümden bölüme bütün çıkış durumlarını taşır. Durumlar, sonraki bölümlerde koşul olarak geçmeyen
+    // bayraklar ayıklanarak birleştirilir; bölüm içindeki arama her giriş durumu için eksiksizdir.
+    const all = episodesOf(w).filter(playable);
     let girisler = [{ f: new Set(), g: Object.assign({}, w.guven) }];
     const ulasilan = new Set();
-    for (const ep of episodesOf(w)) {
-      if (!playable(ep)) break;
+    for (const ep of all) {
+      const keep = usedFlags(all.filter(e => e.ei > ep.ei));
       const cikis = new Map();
       for (const st of girisler) {
-        const { out, err } = playEpisode(ep, st);
+        const { exits, err } = exploreEpisode(ep, st, keep);
         assert.deepEqual(err, [], `${ep.no}. bölüm`);
-        assert.ok(out.length > 0, `${ep.no}. bölüm: hiçbir yol bitmiyor`);
-        for (const o of out) { ulasilan.add(ep.ei + '/' + o.id); if (o.tip === 'son') cikis.set(stateKey(o), { f: o.f, g: o.g }); }
+        assert.ok(exits.length > 0, `${ep.no}. bölüm: hiçbir yol bitmiyor`);
+        for (const o of exits) { ulasilan.add(ep.ei + '/' + o.id); if (o.tip === 'son') cikis.set(stateKey(o), { f: o.f, g: o.g }); }
       }
       girisler = [...cikis.values()];
       if (!girisler.length) break;
     }
-    const tum = episodesOf(w).filter(playable).flatMap(ep => Object.keys(ep.nodes).filter(id => bitis(ep.nodes[id])).map(id => ep.ei + '/' + id));
+    const tum = all.flatMap(ep => Object.keys(ep.nodes).filter(id => bitis(ep.nodes[id])).map(id => ep.ei + '/' + id));
     assert.deepEqual(tum.filter(x => !ulasilan.has(x)), [], 'oynanarak ulaşılamayan bitişler');
   });
 
