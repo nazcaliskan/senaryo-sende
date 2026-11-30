@@ -12,6 +12,7 @@ import { loadSet, setMood, stageCast, loadCast, currentSet, setHazirla } from '.
 import { showEnd } from '../ui/end.js';
 import { showOnceki, showBolumSonu } from '../ui/bolum.js';
 import { defterGoster } from '../ui/defter.js';
+import { anlaticiHazirla, anlaticiOku, anlaticiDur } from '../audio/anlatici.js';
 import { sesTur, sesMekan, sesSatir, sesKarar } from '../audio/ses.js';
 
 // Diyalog motoru: düğümler arasında gezinir, satırları daktilo efektiyle yazar, kararları gösterir.
@@ -38,8 +39,10 @@ export function tickText(dt) {
 const lum = c => ((c >> 16) & 255) * 0.3 + ((c >> 8) & 255) * 0.59 + (c & 255) * 0.11;
 function showLine() {
   const [k, t] = lines[lineI];
-  if (k === N) { els.who.textContent = 'Anlatıcı'; els.who.className = 'narr'; els.who.style.background = ''; els.who.style.color = ''; S.speaker = null; }
-  else { const c = S.ep.cast[k]; els.who.textContent = c.ad; els.who.className = ''; els.who.style.background = '#' + c.renk.toString(16).padStart(6, '0'); els.who.style.color = lum(c.renk) > 150 ? '#1a1405' : '#fff'; S.speaker = k; }
+  if (k === N) { els.who.textContent = 'Anlatıcı'; els.who.className = 'narr'; els.who.style.background = ''; els.who.style.color = ''; S.speaker = null; anlaticiOku(S.world.id, t); }
+  else anlaticiDur();
+  if (k !== N) {
+    const c = S.ep.cast[k]; els.who.textContent = c.ad; els.who.className = ''; els.who.style.background = '#' + c.renk.toString(16).padStart(6, '0'); els.who.style.color = lum(c.renk) > 150 ? '#1a1405' : '#fff'; S.speaker = k; }
   full = fmt(t); shown = 0; typing = true; els.text.textContent = ''; els.hint.textContent = '';
 }
 
@@ -105,7 +108,7 @@ function enterPlay(w, ei) {
   const ep = episodesOf(w)[ei];
   S.world = w; S.ep = ep; S.ei = ei; S.playing = true; busy = false; S.node = null; loadCast(ep.cast); S.lookX = 0;
   for (const id of ['menu', 'end', 'bolumler', 'bolumSonu', 'onceki']) $(id).classList.remove('on');
-  els.toMenu.style.display = ''; $('restart').style.display = ''; defterGoster(w);
+  els.toMenu.style.display = ''; $('restart').style.display = ''; defterGoster(w); anlaticiHazirla(w.id);
   els.topAd.textContent = w.ad; els.topTur.textContent = isSeason(w) ? w.tur + ' · Bölüm ' + ep.no : w.tur;
   sesTur(w.tur);
   return ep;
@@ -136,7 +139,7 @@ export function restartCurrent() {
 }
 
 // Menüye dönerken motoru durdurur.
-export function stopPlay() { S.playing = false; S.speaker = null; S.node = null; busy = false; clearFade(); }
+export function stopPlay() { anlaticiDur(); S.playing = false; S.speaker = null; S.node = null; busy = false; clearFade(); }
 
 export const isWaitingChoice = () => waitingChoice;
 export const currentEndKey = id => endKey(S.ei, id, S.world);

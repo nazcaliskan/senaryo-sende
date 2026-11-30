@@ -1,0 +1,43 @@
+// Anlatıcı satırlarını ElevenLabs ile seslendirir.
+// Önce sayım (ücretsiz, API çağrısı yok):   node scripts/seslendir.mjs yali
+// Üretim (ElevenLabs kredisi harcar):        node scripts/seslendir.mjs yali --uret --ses <voice_id> [--bolum 3] [--sinir 50]
+// Çıktı: public/ses/<hikâye>/<kimlik>.mp3 ve manifest.json. Var olan dosyalar yeniden üretilmez.
+// {ad}, {kh} gibi oyuncuya göre değişen yer tutucular içeren satırlar seslendirilmez (metin olarak kalır).
+import fs from 'node:fs';
+import path from 'node:path';
+import { WORLDS } from '../src/stories/index.js';
+import { episodesOf } from '../src/engine/episodes.js';
+import { N } from '../src/stories/_ortak.js';
+
+function satirKimligi(t) { let h = 2166136261; for (const ch of t) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16).padStart(8, '0'); }
+const arg = process.argv.slice(2), al = k => { const i = arg.indexOf(k); return i >= 0 ? arg[i + 1] : null; };
+const id = arg[0], w = WORLDS.find(x => x.id === id);
+if (!w) { console.error('hikâye yok: ' + id + ' (' + WORLDS.map(x => x.id).join(', ') + ')'); process.exit(1); }
+const bolum = al('--bolum') ? +al('--bolum') : null, sinir = al('--sinir') ? +al('--sinir') : Infinity;
+const ses = al('--ses') || 'EXAVITQu4vr4xnSDxMaL', model = al('--model') || 'eleven_multilingual_v2';
+
+const satirlar = new Map();
+for (const ep of episodesOf(w)) {
+  if (!ep.nodes || (bolum && ep.no !== bolum)) continue;
+  for (const n of Object.values(ep.nodes)) for (const l of n.lines || []) if (l[0] === N && !/\{[a-zA-Z]+\}/.test(l[1])) satirlar.set(satirKimligi(l[1]), l[1]);
+}
+const dir = path.join('public/ses', id), mf = path.join(dir, 'manifest.json');
+const manifest = fs.existsSync(mf) ? JSON.parse(fs.readFileSync(mf, 'utf8')) : {};
+const eksik = [...satirlar].filter(([k]) => !manifest[k]);
+const harf = eksik.reduce((s, [, t]) => s + t.length, 0);
+console.log(`${id}${bolum ? ' / ' + bolum + '. bölüm' : ''}: ${satirlar.size} anlatıcı satırı, ${eksik.length} tanesi henüz seslendirilmemiş (${harf} karakter).`);
+if (!arg.includes('--uret')) { console.log('Üretmek için --uret ekleyin (ElevenLabs kredisi harcar).'); process.exit(0); }
+
+fs.mkdirSync(dir, { recursive: true });
+let n = 0;
+for (const [k, t] of eksik.slice(0, sinir)) {
+  const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${ses}?output_format=mp3_22050_32`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'xi-api-key': 'proxy' },
+    body: JSON.stringify({ text: t, model_id: model, voice_settings: { stability: 0.55, similarity_boost: 0.75, style: 0.25 } })
+  });
+  if (!r.ok) { console.error('hata', r.status, (await r.text()).slice(0, 200)); break; }
+  fs.writeFileSync(path.join(dir, k + '.mp3'), Buffer.from(await r.arrayBuffer()));
+  manifest[k] = k + '.mp3'; n++;
+  if (n % 10 === 0) { fs.writeFileSync(mf, JSON.stringify(manifest)); console.log(n + ' / ' + Math.min(eksik.length, sinir)); }
+}
+fs.writeFileSync(mf, JSON.stringify(manifest)); console.log('bitti:', n, 'dosya');
