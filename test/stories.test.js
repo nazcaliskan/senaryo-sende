@@ -13,7 +13,7 @@ import { MOODS } from '../src/scene/moods.js';
 import { N } from '../src/stories/_ortak.js';
 
 const bitis = n => !!(n.end || n.son);
-const AZAMI_GIRIS = 250;
+const AZAMI_GIRIS = 120;
 
 test('altı hikâye yüklü', () => {
   assert.deepEqual(WORLDS.map(w => w.id), ['yali', 'ekip', 'fal', 'racon', 'masa', 'gece']);
