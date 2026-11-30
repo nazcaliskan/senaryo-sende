@@ -8,5 +8,7 @@ export const S = {
   node: null,       // şu anki düğüm
   creating: false,  // avatar yaratma ekranı açık mı
   speaker: null,    // konuşan karakterin anahtarı (anlatıcıda null)
-  lookX: 0          // kameranın konuşana dönüşü
+  lookX: 0,         // kameranın konuşana dönüşü
+  kararAni: false,  // karar seçenekleri ekranda (kamera hafifçe yaklaşır)
+  debugCam: null    // testler için sabit kamera [[x,y,z],[hedef]]
 };

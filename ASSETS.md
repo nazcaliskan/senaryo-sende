@@ -21,3 +21,18 @@ Paket morph target, kıyafet ve animasyon içermez; bunlar `src/avatar/model.js`
 | **Quaternius Universal Base Characters** | CC0 | Rig'li (UE iskeleti), UV'li, düşük çokgen (~7 bin köşe), saç/kaş/sakal dahil, telefonda hafif | Kıyafet ve morph target yok; "süper kahraman" vücut oranları | **Seçildi** |
 | MakeHuman / MPFB2 ile üretilen modeller | Üretilen modeller ve sistem varlıkları CC0 | En gerçekçi; kıyafet ve yüz hedefleri var | Blender + eklenti ile üretim hattı gerekir; modeller telefon için ağır (20 bin+ köşe) | İleride gerçekçilik artırılırsa |
 | Ready Player Me / Mixamo karakterleri | Özel kullanım şartları (CC0 değil) | Hazır kıyafetli | Ham dosyaların dağıtımı serbest değil | Elendi |
+
+## Mekânlar (5. prompt)
+
+Bütün mekân varlıkları **Poly Haven**'dan (https://polyhaven.com), lisansları **CC0 1.0**.
+`scripts/build-sahne.mjs` ile indirilip küçültüldü (dokular 512 px WebP, modeller en çok 8-12 bin köşe, meshopt sıkıştırma);
+HDRI'lar `scripts/hdr-kucult.mjs` ile 512x256'ya indirildi.
+
+| Tür | Dosyalar (public/sahne/) | Poly Haven kimlikleri |
+|---|---|---|
+| PBR dokular | `doku/*_{renk,normal,arm,puruz}.webp` | herringbone_parquet, painted_plaster_wall, marble_01, fabric_pattern_05, weathered_planks, dark_wooden_planks, castle_brick_07, stone_tiles, leafy_grass, gravel_floor, white_plaster_02, old_linoleum_flooring_01, cobblestone_01, red_brick, yellow_plaster, wood_floor_worn, velour_velvet, plastered_wall, wood_floor, clay_roof_tiles |
+| HDRI (ortam ışığı) | `hdri/*.hdr` | lythwood_room (yalı, oda), moonlit_golf (iskele), castle_zavelstein_cellar (mahzen), qwantani_morning_puresky (bahçe), hospital_room (hastane), cobblestone_street_night (sokak), billiard_hall (gazino) |
+| Modeller | `model/*.glb` | Chandelier_01, Chandelier_02, ArmChair_01, Sofa_01, coffee_table_round_01, fancy_picture_frame_01, mantel_clock_01, Lantern_01, old_military_crate, street_lamp_01, street_lamp_02, outdoor_table_chair_set_01, potted_plant_02, potted_plant_04, painted_wooden_bench, round_wooden_table_01, SchoolDesk_01, desk_lamp_arm_01, dining_chair_02, WoodenTable_02 |
+
+Kodla üretilenler (proje içi): su yüzeyinin dalga normal haritası, gökyüzü (three.js Sky), karşı kıyı silueti ve ışıkları,
+yıldızlar, ay, ahşap fıçılar, piyano, sandık, demir kapı, sandal, ağaçlar, çiçekler ve mekânların duvar/zemin geometrisi.

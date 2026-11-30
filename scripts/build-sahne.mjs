@@ -1,0 +1,62 @@
+// Mekânlar için Poly Haven (CC0) dokularını, HDRI'larını ve modellerini indirir, web için küçültür.
+// Kullanım: node scripts/build-sahne.mjs   (çıktı: public/sahne/{doku,hdri,model}/)
+import { NodeIO } from '@gltf-transform/core';
+import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
+import { prune, dedup, weld, simplify, textureCompress, reorder, quantize } from '@gltf-transform/functions';
+import { MeshoptSimplifier, MeshoptEncoder } from 'meshoptimizer';
+import sharp from 'sharp';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+
+export const DOKULAR = ['herringbone_parquet', 'painted_plaster_wall', 'marble_01', 'fabric_pattern_05', 'weathered_planks', 'dark_wooden_planks',
+  'castle_brick_07', 'stone_tiles', 'leafy_grass', 'gravel_floor', 'white_plaster_02', 'old_linoleum_flooring_01', 'cobblestone_01', 'red_brick',
+  'yellow_plaster', 'wood_floor_worn', 'velour_velvet', 'plastered_wall', 'wood_floor', 'clay_roof_tiles'];
+export const HDRILER = ['lythwood_room', 'moonlit_golf', 'castle_zavelstein_cellar', 'qwantani_morning_puresky', 'hospital_room', 'cobblestone_street_night', 'billiard_hall'];
+export const MODELLER = ['Chandelier_01', 'ArmChair_01', 'Sofa_01', 'coffee_table_round_01', 'fancy_picture_frame_01', 'mantel_clock_01',
+  'Lantern_01', 'old_military_crate', 'street_lamp_01', 'street_lamp_02', 'outdoor_table_chair_set_01',
+  'potted_plant_02', 'painted_wooden_bench', 'round_wooden_table_01', 'Chandelier_02', 'SchoolDesk_01', 'desk_lamp_arm_01',
+  'dining_chair_02', 'WoodenTable_02', 'potted_plant_04'];
+const AZAMI = { Chandelier_01: 12000, Chandelier_02: 12000 };   // diğerleri en çok 8000 köşe
+
+const OUT = 'public/sahne', TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'sahne-'));
+const api = async u => (await fetch('https://api.polyhaven.com/' + u)).json();
+const indir = async (u, dst) => { if (fs.existsSync(dst)) return; const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); fs.mkdirSync(path.dirname(dst), { recursive: true }); fs.writeFileSync(dst, Buffer.from(await r.arrayBuffer())); };
+const kb = f => Math.round(fs.statSync(f).size / 1024) + ' KB';
+const sadece = process.argv[2];
+
+if (!sadece || sadece === 'doku') for (const id of DOKULAR) {
+  const f = await api('files/' + id); fs.mkdirSync(path.join(OUT, 'doku'), { recursive: true });
+  for (const [ad, kaynak] of [['renk', f.Diffuse || f.col_01 || f.diff], ['normal', f.nor_gl], ['arm', f.arm || f.ARM], ['puruz', f.Rough]]) {
+    const u = kaynak && kaynak['1k'] && (kaynak['1k'].jpg || kaynak['1k'].png); if (!u) continue;
+    const dst = path.join(OUT, 'doku', `${id}_${ad}.webp`); if (fs.existsSync(dst)) continue;
+    const ham = path.join(TMP, id + ad); await indir(u.url, ham);
+    await sharp(ham).resize(512, 512).webp({ quality: ad === 'renk' ? 82 : 78 }).toFile(dst);
+  }
+  console.log('doku', id);
+}
+if (!sadece || sadece === 'hdri') for (const id of HDRILER) {
+  const f = await api('files/' + id); const dst = path.join(OUT, 'hdri', id + '.hdr');
+  await indir(f.hdri['1k'].hdr.url, dst); console.log('hdri', id, kb(dst));
+}
+if (!sadece || sadece === 'model') {
+  await MeshoptEncoder.ready;
+  const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
+  for (const id of MODELLER) {
+    const dst = path.join(OUT, 'model', id + '.glb'); if (fs.existsSync(dst)) { console.log('model', id, kb(dst)); continue; }
+    const f = await api('files/' + id), g = f.gltf['1k'].gltf, dir = path.join(TMP, id);
+    await indir(g.url, path.join(dir, path.basename(g.url)));
+    for (const [rel, v] of Object.entries(g.include || {})) await indir(v.url, path.join(dir, rel));
+    const doc = await io.read(path.join(dir, path.basename(g.url)));
+    let kose = 0; for (const m of doc.getRoot().listMeshes()) for (const p of m.listPrimitives()) kose += p.getAttribute('POSITION').getCount();
+    const adim = [dedup(), prune()];
+    const azami = AZAMI[id] || 8000;
+    if (kose > azami) adim.push(weld(), simplify({ simplifier: MeshoptSimplifier, ratio: azami / kose, error: 0.01 }));
+    adim.push(textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [512, 512], quality: 80 }), prune(), reorder({ encoder: MeshoptEncoder }), quantize());
+    await doc.transform(...adim);
+    doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
+    fs.mkdirSync(path.dirname(dst), { recursive: true }); await io.write(dst, doc);
+    console.log('model', id, kose, 'köşe', kb(dst));
+  }
+}
+fs.rmSync(TMP, { recursive: true, force: true });

@@ -1,21 +1,76 @@
-import { box, cyl, sph, rnd } from '../prims.js';
+import * as THREE from 'three';
+import { mat, kutu, silindir, duzlem, isik, mum, titret, cam, isikli } from './_ortak.js';
+import { su, karsiKiyi, yildizlar, ay } from '../dis.js';
 
-// Yalı salonu: parke, sütunlar, Boğaz, yemek masası, piyano, avize.
-// Mekânı verilen gruba kurar; animasyon gerekiyorsa (t => ...) döndürür.
-export default function yali(g) {
-  box(g, 30, 0.1, 30, 0x7a4c2e, 0, -0.05, -4);                       // parke
-  box(g, 6.4, 0.02, 3.2, 0x8a2c34, 0, 0.01, -1.2);                   // halı
-  for (const x of [-7, -3.5, 0, 3.5, 7]) box(g, 0.55, 4.2, 0.4, 0xf0e6d2, x, 2.1, -5);   // sütunlar
-  box(g, 16, 0.7, 0.4, 0xf0e6d2, 0, 0.35, -5); box(g, 16, 0.6, 0.4, 0xf0e6d2, 0, 4.1, -5);
-  for (const x of [-7.6, 7.6]) box(g, 1.0, 4.2, 0.3, 0x7a1f2a, x, 2.1, -4.8);            // perdeler
-  box(g, 60, 0.1, 30, 0x1f4f86, 0, -0.4, -24, 0x0a2040);                                 // Boğaz
-  const R = rnd(7); for (let i = 0; i < 26; i++) { const w = 1 + R() * 1.6, h = 0.8 + R() * 2.2; box(g, w, h, 1, 0x1a2438, -24 + i * 1.9, h / 2 - 0.3, -34, R() < 0.6 ? 0x554420 : 0); }
-  sph(g, 0.9, 0xfff3c8, 7, 9, -36, 0xfff3c8);                                            // ay
-  box(g, 4.6, 0.08, 1.3, 0xf7f2e8, 0, 0.8, -2.6); box(g, 4.4, 0.75, 1.1, 0x5a3a22, 0, 0.38, -2.6);   // masa
-  for (const x of [-1.5, 0, 1.5]) { cyl(g, 0.03, 0.05, 0.3, 0xd9b45a, x, 0.99, -2.6); sph(g, 0.05, 0xffd070, x, 1.2, -2.6, 0xffb040); }
-  for (const x of [-1.8, -0.6, 0.6, 1.8]) box(g, 0.45, 1.1, 0.1, 0x6a4326, x, 0.75, -3.4);          // sandalyeler
-  box(g, 1.7, 1.0, 1.1, 0x111114, 4.4, 0.5, -3.2); box(g, 1.7, 0.06, 0.35, 0xf5f5f0, 4.4, 0.86, -2.55);   // piyano
-  for (let i = 0; i < 7; i++) sph(g, 0.09, 0xffe0a0, Math.cos(i) * 0.5, 3.5 + Math.sin(i * 2) * 0.12, -1.6 + Math.sin(i) * 0.5, 0xffc060);   // avize
-  cyl(g, 0.02, 0.02, 0.8, 0xd9b45a, 0, 4.0, -1.6);
-  box(g, 0.9, 1.3, 0.06, 0xd9b45a, -4.6, 2.2, -4.75); box(g, 0.75, 1.15, 0.07, 0x3a4a5a, -4.6, 2.2, -4.72);   // portre
-}
+// Yalı salonu (gece): balıksırtı parke, sıvalı duvarlar, mermer sütunlar, Boğaz'a bakan yüksek pencereler,
+// uzun yemek masası, avize, şamdanlar, piyano, koltuklar, dedenin portresi. Pencereden su ve karşı kıyı ışıkları.
+export default {
+  hdri: 'lythwood_room',
+  bilgi: { sis: [30, 160] },
+  async kur(g, { doku, model, kalite }) {
+    const [parke, siva, mermer, hali, kadife, ahsap] = await Promise.all([
+      doku('herringbone_parquet', 0.5, 0.5), doku('painted_plaster_wall', 1, 1, { color: 0xf3ead8 }), doku('marble_01', 1, 1, { roughness: 0.4 }),
+      doku('fabric_pattern_05', 0.6, 0.6, { color: 0xc06070 }), doku('velour_velvet', 1, 1, { color: 0x6a1622 }), doku('dark_wooden_planks', 1, 1)]);
+    const W = 14, D = 10, H = 4.3, arka = -5;
+    // zemin, duvarlar, tavan
+    kutu(g, W, 0.1, D + 4, parke, 0, -0.05, -1);
+    for (const s of [-1, 1]) kutu(g, 0.3, H, D + 4, siva, s * W / 2, H / 2, -1);
+    kutu(g, W, 0.25, D + 4, mat(0xf4efe4, 0.9), 0, H, -1).userData.golgesiz = true;
+    kutu(g, W, 0.18, 0.18, mat(0xe8dfcc, 0.6), 0, H - 0.12, arka + 0.1);                         // korniş
+    // arka duvar: sütunlar arası yüksek pencereler
+    const pencereler = [-4.5, -1.5, 1.5, 4.5];
+    kutu(g, W, 0.8, 0.3, siva, 0, 0.4, arka); kutu(g, W, 0.7, 0.3, siva, 0, H - 0.35, arka);
+    for (const x of [-6.25, -3, 0, 3, 6.25]) { const w = x === -6.25 || x === 6.25 ? 1.2 : 0.9; kutu(g, w, H, 0.34, mermer, x, H / 2, arka); }
+    const camM = cam();
+    for (const x of pencereler) {
+      duzlem(g, 2.1, 2.8, camM, x, 2.2, arka + 0.02).userData.golgesiz = true;
+      for (const dx of [-1.05, 0, 1.05]) kutu(g, 0.06, 2.8, 0.08, mat(0xf2ede2, 0.5), x + dx, 2.2, arka + 0.05);
+      for (const y of [0.82, 1.75, 2.7, 3.6]) kutu(g, 2.1, 0.05, 0.08, mat(0xf2ede2, 0.5), x, y, arka + 0.05);
+      for (const s of [-1, 1]) { const p = kutu(g, 0.45, H - 0.3, 0.12, kadife, x + s * 1.2, (H - 0.3) / 2 + 0.05, arka + 0.25); p.scale.z = 1 + Math.random() * 0.3; }
+    }
+    // dışarısı: Boğaz, karşı kıyı, ay, yıldızlar
+    const dis = new THREE.Group(); g.add(dis);
+    const suAnim = kalite === 'dusuk' ? (() => { duzlem(dis, 400, 300, mat(0x0a1a2e, 0.15, 0.2), 0, -1.6, -150, -Math.PI / 2); return () => {}; })()
+      : su(dis, { y: -1.6, z: -105, boyut: 200, renk: 0x081a2c, gunes: new THREE.Vector3(-0.2, 0.15, -1), gunesRenk: 0x6a5a48, bozulma: 1.2 });
+    const kiyi = karsiKiyi(dis, { z: -95, genislik: 220, sayi: 300 }); yildizlar(dis); ay(dis, -18, 22, -110, 2.4);
+    duzlem(dis, 30, 3, mat(0x2a2620, 0.95), 0, -1.0, arka - 2, -Math.PI / 2);                   // rıhtım
+    // halı ve yemek masası
+    duzlem(g, 6.4, 3.4, hali, 0, 0.012, -2.4, -Math.PI / 2);
+    const masa = new THREE.Group(); masa.position.set(0, 0, -2.6); g.add(masa);
+    kutu(masa, 3.6, 0.06, 1.2, mat(0xf7f3ea, 0.85), 0, 0.77, 0);                                // örtü
+    kutu(masa, 3.62, 0.22, 1.22, mat(0xf2ede2, 0.9), 0, 0.66, 0);
+    for (const [x, z] of [[-1.6, -0.45], [1.6, -0.45], [-1.6, 0.45], [1.6, 0.45]]) kutu(masa, 0.08, 0.72, 0.08, ahsap, x, 0.36, z);
+    const alevler = [], mumIsik = [];
+    for (const x of [-1.1, 0, 1.1]) { alevler.push(mum(masa, x, 0.8, 0, 0.2)); }
+    for (const x of [-1.4, -0.7, 0, 0.7, 1.4]) { silindir(masa, 0.13, 0.13, 0.012, mat(0xffffff, 0.3), x, 0.81, -0.32); silindir(masa, 0.03, 0.025, 0.09, mat(0xddeeff, 0.05, 0, { transparent: true, opacity: 0.5 }), x + 0.18, 0.85, -0.42); }
+    mumIsik.push(isik(masa, 0xffa050, 2.2, 0, 1.15, 0, 6));
+    const sandalye = await model('dining_chair_02', { boy: 1.0, eksen: 'y' });
+    for (const x of [-1.2, 0, 1.2]) { const c = sandalye.clone(); c.position.set(x, 0, -0.85); masa.add(c); }
+    for (const s of [-1, 1]) { const c = sandalye.clone(); c.position.set(s * 2.1, 0, 0); c.rotation.y = -s * Math.PI / 2; masa.add(c); }
+    // avize
+    const avize = await model('Chandelier_01', { boy: 1.1 }); avize.position.set(0, H - 1.25, -2.6); g.add(avize);
+    avize.traverse(m => { if (m.isMesh) m.castShadow = false; });
+    const avizeIsik = isik(g, 0xffd7a0, 14, 0, H - 1.0, -2.6, 12);
+    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; const k = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), isikli(0xffd090, 5)); k.position.set(Math.cos(a) * 0.38, H - 1.25 + 0.15, -2.6 + Math.sin(a) * 0.38); k.userData.golgesiz = true; g.add(k); }
+    // piyano (dik): parlak siyah lake
+    const lake = new THREE.MeshPhysicalMaterial({ color: 0x0a0a0c, roughness: 0.15, clearcoat: 1, clearcoatRoughness: 0.05 });
+    const piyano = new THREE.Group(); piyano.position.set(4.9, 0, -3.9); piyano.rotation.y = -0.35; g.add(piyano);
+    kutu(piyano, 1.55, 1.3, 0.62, lake, 0, 0.65, 0); kutu(piyano, 1.45, 0.05, 0.3, lake, 0, 0.78, 0.42); kutu(piyano, 1.4, 0.03, 0.18, mat(0xf6f3ea, 0.3), 0, 0.81, 0.4);
+    for (let i = 0; i < 20; i++) kutu(piyano, 0.03, 0.018, 0.1, lake, -0.65 + i * 0.07, 0.83, 0.37);
+    alevler.push(mum(piyano, -0.55, 1.3, 0, 0.18)); mumIsik.push(isik(piyano, 0xffa050, 0.8, -0.55, 1.6, 0.1, 4));
+    // oturma köşesi
+    const [koltuk, kanepe, sehpa, saat, cerceve, bitki] = await Promise.all([model('ArmChair_01', { boy: 1.0, eksen: 'y' }), model('Sofa_01', { boy: 2.1, eksen: 'x' }),
+      model('coffee_table_round_01', { boy: 0.9, eksen: 'x' }), model('mantel_clock_01', { boy: 0.4, eksen: 'y' }), model('fancy_picture_frame_01', { boy: 1.3, eksen: 'y' }), model('potted_plant_02', { boy: 1.4, eksen: 'y' })]);
+    koltuk.position.set(-4.6, 0, -1.2); koltuk.rotation.y = 1.0; g.add(koltuk);
+    kanepe.position.set(-5.6, 0, -3.4); kanepe.rotation.y = Math.PI / 2; g.add(kanepe);
+    sehpa.position.set(-4.4, 0, -2.9); g.add(sehpa);
+    const konsol = kutu(g, 1.6, 0.85, 0.45, ahsap, 6.6, 0.43, -1.6, -Math.PI / 2); void konsol;
+    saat.position.set(6.6, 0.86, -1.6); saat.rotation.y = -Math.PI / 2; g.add(saat);
+    cerceve.position.set(-6.82, 2.2, -1.8); cerceve.rotation.y = Math.PI / 2; g.add(cerceve);     // dedenin portresi
+    bitki.position.set(-6.2, 0, -4.4); g.add(bitki); const b2 = bitki.clone(); b2.position.set(6.2, 0, -4.4); g.add(b2);
+    // duvar apliği ışığı
+    for (const s of [-1, 1]) { kutu(g, 0.1, 0.25, 0.1, mat(0xc9a24a, 0.3, 1), s * 6.8, 2.6, 0.4); const l = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 8), isikli(0xffcc88, 3)); l.position.set(s * 6.68, 2.8, 0.4); l.userData.golgesiz = true; g.add(l); mumIsik.push(isik(g, 0xffc080, 1.6, s * 6.4, 2.8, 0.4, 7)); }
+    const taban = mumIsik.map(l => l.intensity);
+    return (t, m, dt) => { suAnim(t); kiyi(t); titret(alevler, mumIsik, t, taban); avizeIsik.intensity = 14 * (0.97 + 0.03 * Math.sin(t * 3)); void dt; };
+  }
+};

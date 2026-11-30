@@ -1,0 +1,48 @@
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+
+// Mekân varlıkları (Poly Haven, CC0; bkz. ASSETS.md): PBR dokular, HDRI ortam ışığı, modeller.
+// Hepsi önbelleğe alınır; yüklenemeyen varlık mekânı bozmaz, yerine düz renk/boş grup kullanılır.
+
+const KOK = './sahne/';
+const texLoader = new THREE.TextureLoader();
+const gltfLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const hdrLoader = new HDRLoader();
+const cache = new Map();
+const bir = (key, f) => { if (!cache.has(key)) cache.set(key, f().catch(e => { console.warn('Yüklenemedi:', key, e && e.message); return null; })); return cache.get(key); };
+
+function resim(id, ad, srgb) {
+  return bir('t:' + id + ad, () => texLoader.loadAsync(KOK + 'doku/' + id + '_' + ad + '.webp').then(t => {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4; return t; }));
+}
+
+// PBR malzeme: doku kimliği, tekrar sayısı (x, y), isteğe bağlı renk çarpanı ve malzeme ayarları.
+export async function doku(id, rx = 1, ry = rx, ek = {}) {
+  const [renk, normal, arm, puruz] = await Promise.all([resim(id, 'renk', true), resim(id, 'normal'), resim(id, 'arm'), resim(id, 'puruz')]);
+  const kopya = t => { if (!t) return null; const c = t.clone(); c.repeat.set(rx, ry); c.needsUpdate = true; return c; };
+  const m = new THREE.MeshStandardMaterial(Object.assign({ color: 0xffffff, roughness: 1, metalness: 0 }, ek));
+  if (renk) m.map = kopya(renk); else m.color.set(ek.yedek || 0x888888);
+  if (normal) { m.normalMap = kopya(normal); m.normalScale.set(ek.normalGuc || 1, ek.normalGuc || 1); }
+  if (arm) { const a = kopya(arm); m.roughnessMap = a; m.aoMap = a; m.aoMapIntensity = 0.8; }
+  else if (puruz) m.roughnessMap = kopya(puruz);
+  return m;
+}
+
+// Model: her çağrıda yeni bir kopya döner. hedefBoy verilirse en büyük boyutu ona ölçeklenir.
+export async function model(id, ayar = {}) {
+  const g = await bir('m:' + id, () => gltfLoader.loadAsync(KOK + 'model/' + id + '.glb'));
+  if (!g) return new THREE.Group();
+  const o = g.scene.clone(true);
+  o.traverse(m => { if (m.isMesh) { m.castShadow = ayar.golge !== false; m.receiveShadow = true; } });
+  if (ayar.boy) { const b = new THREE.Box3().setFromObject(o), s = b.getSize(new THREE.Vector3()); o.scale.setScalar(ayar.boy / (ayar.eksen ? s[ayar.eksen] : Math.max(s.x, s.y, s.z))); }
+  return o;
+}
+
+// HDRI: PMREM ortam haritası.
+let pmrem = null;
+export function hdri(id, renderer) {
+  if (!pmrem) { pmrem = new THREE.PMREMGenerator(renderer); }
+  return bir('h:' + id, () => hdrLoader.loadAsync(KOK + 'hdri/' + id + '.hdr').then(t => { t.mapping = THREE.EquirectangularReflectionMapping; const env = pmrem.fromEquirectangular(t).texture; t.dispose(); return env; }));
+}

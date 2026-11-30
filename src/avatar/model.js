@@ -41,7 +41,8 @@ export function modelleriYukle(kalite) {
 // ---------------------------------------------------------------- hazırlık
 
 const bul = (root, f) => { let r = null; root.traverse(o => { if (!r && f(o)) r = o; }); return r; };
-const hamDokuya = m => { for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap']) if (m[k]) m[k].colorSpace = THREE.NoColorSpace; };
+// renk dokuları sRGB, diğerleri (normal, pürüz) veri
+const hamDokuya = m => { if (m.map) m.map.colorSpace = THREE.SRGBColorSpace; for (const k of ['normalMap', 'roughnessMap', 'metalnessMap']) if (m[k]) m[k].colorSpace = THREE.NoColorSpace; };
 
 function hazirla(ad) {
   const g = lib[ad], sahne = g.scene;
@@ -169,7 +170,7 @@ function yuzDokusu(b, o) {
   if (o.ruj) { const [cx, cy] = P(u.agiz, 0, 0); x.globalCompositeOperation = 'multiply'; x.globalAlpha = 0.75; x.fillStyle = RUJ[o.ruj];
     x.beginPath(); x.ellipse(cx, cy, 0.0205 * S, 0.0085 * S, 0, 0, 7); x.fill(); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; }
   if (o.biyikGolge) { const [cx, cy] = P(u.agiz, 0, 0.01); x.fillStyle = 'rgba(60,40,30,.18)'; x.beginPath(); x.ellipse(cx, cy + 0.02 * S, 0.035 * S, 0.03 * S, 0, 0, 7); x.fill(); }
-  const tx = new THREE.CanvasTexture(c); tx.flipY = false; tx.colorSpace = THREE.NoColorSpace; tx.anisotropy = 4; return tx;
+  const tx = new THREE.CanvasTexture(c); tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; return tx;
 }
 
 const gozCache = {};
@@ -183,7 +184,7 @@ function gozDokusu(img, renk) {
     const w = 1 - ss(r * 0.8, r, dd); for (let j = 0; j < 3; j++) d[i + j] = d[i + j] * (1 - w) + Math.min(255, t[j] * 255 * (0.35 + l * 1.6)) * w;
   }
   x.putImageData(id, 0, 0);
-  const tx = new THREE.CanvasTexture(c); tx.flipY = false; tx.colorSpace = THREE.NoColorSpace; return (gozCache[key] = tx);
+  const tx = new THREE.CanvasTexture(c); tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; return (gozCache[key] = tx);
 }
 
 // ---------------------------------------------------------------- kıyafet

@@ -17,7 +17,8 @@ npm test         # hikâye grafiği testleri
 | Klasör | İçerik |
 |---|---|
 | `src/engine/` | Diyalog motoru (`dialog.js`), bayraklar ve kayıt (`progress.js`), ekran geçişi (`transition.js`), paylaşılan durum (`state.js`), grafik yardımcıları (`graph.js`) |
-| `src/scene/` | three.js sahnesi (`stage.js`), ruh hâlleri (`moods.js`), karakter üretimi (`character.js`), mekânlar (`sets/`, her mekân ayrı dosya) |
+| `src/scene/` | three.js sahnesi (`stage.js`: ışık, kamera, geç yükleme), ruh hâlleri (`moods.js`: ışık ve post-processing değerleri), varlık yükleyici (`varlik.js`), post-processing (`post.js`), dış mekân parçaları (`dis.js`: gökyüzü, su, karşı kıyı), karakter üretimi (`character.js`), mekânlar (`sets/`, her mekân ayrı dosya ve ilk kullanıldığında yüklenir) |
+| `public/sahne/` | Mekân dokuları, HDRI'lar ve modelleri (Poly Haven, CC0). Yeniden üretmek için `scripts/build-sahne.mjs` |
 | `src/avatar/` | Profil verisi (`profil.js`), gerçekçi insan modeli (`model.js`: morph'lar, makyaj katmanları, kıyafet, animasyon), avatar yaratma ekranı (`creator.js`), basit figürün yüz dokusu (`faceTex.js`) |
 | `public/models/` | İnsan modelleri (GLB), yüksek ve hafif kalite. Kaynak ve lisans: `ASSETS.md`. Yeniden üretmek için `scripts/build-models.mjs` |
 | `src/stories/` | Her hikâye ayrı dosya; sıralama `index.js` içinde. Yalıdaki Sır `yali/` klasöründe: her bölüm ayrı dosya, sezon finali sonları `sonlar.js` |

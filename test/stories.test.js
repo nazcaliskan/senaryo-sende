@@ -8,7 +8,7 @@ import { WORLDS } from '../src/stories/index.js';
 import { edges } from '../src/engine/graph.js';
 import { episodesOf, playable, isSeason } from '../src/engine/episodes.js';
 import { exploreEpisode, usedFlags, stateKey } from '../src/engine/sim.js';
-import { SETS } from '../src/scene/sets/index.js';
+import { SET_ADLARI } from '../src/scene/sets/index.js';
 import { MOODS } from '../src/scene/moods.js';
 import { N } from '../src/stories/_ortak.js';
 
@@ -36,7 +36,7 @@ for (const w of WORLDS) {
     });
 
     test(`${ad}: karakterler, mekânlar ve ruh hâlleri tanımlı`, () => {
-      const sets = new Set(Object.keys(SETS));
+      const sets = new Set(SET_ADLARI);
       assert.ok(sets.has(ep.set), `mekân ${ep.set} yok`);
       for (const [id, n] of Object.entries(ep.nodes)) {
         if (n.set) assert.ok(sets.has(n.set), `${id}: mekân ${n.set} yok`);

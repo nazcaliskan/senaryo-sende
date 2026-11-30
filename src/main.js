@@ -58,6 +58,7 @@ function fpsOlc(dt) {
   if (yavas >= 2) { ayar.otoSonuc = 'dusuk'; putAyar(); kaliteUygula(); }
 }
 if (profilVar()) showMenu(); else openProfil();
+try { performance.mark('menu-hazir'); } catch (e) {}
 
 let t0 = 0;
 function frame(now) {

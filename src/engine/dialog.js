@@ -8,12 +8,13 @@ import { fadeThrough, clearFade } from './transition.js';
 import { N } from '../stories/_ortak.js';
 import { fmt } from '../avatar/profil.js';
 import { els, $, toast } from '../ui/dom.js';
-import { loadSet, setMood, stageCast, loadCast, currentSet } from '../scene/stage.js';
+import { loadSet, setMood, stageCast, loadCast, currentSet, setHazirla } from '../scene/stage.js';
 import { showEnd } from '../ui/end.js';
 import { showOnceki, showBolumSonu } from '../ui/bolum.js';
 
 // Diyalog motoru: düğümler arasında gezinir, satırları daktilo efektiyle yazar, kararları gösterir.
 // S.world oynanan hikâye, S.ep oynanan bölüm (kısa hikâyelerde tek bölüm), S.k bu bölümdeki kararlar.
+let gecis = 0;
 let lines = [], lineI = 0, full = '', shown = 0, typing = false, waitingChoice = false, busy = false;
 
 export function tickText(dt) {
@@ -43,7 +44,8 @@ export function goNode(id) {
   // Satırı olmayan route düğümü hemen yönlendirir; satırı olan, satırlar bitince yönlendirir.
   while (n.route && !n.lines) { id = routeOf(n); n = nodes[id]; }
   const set = n.set || ep.set, change = set !== currentSet() || !!n.bolum, ep0 = ep;
-  els.choices.classList.remove('on'); els.choices.textContent = ''; waitingChoice = false; S.speaker = null;
+  const benim = ++gecis;          // daha yeni bir geçiş başlarsa bu iptal olur
+  els.choices.classList.remove('on'); els.choices.textContent = ''; waitingChoice = false; S.kararAni = false; S.speaker = null;
   const enter = () => {
     S.node = n; loadSet(set); setMood(n.mood);
     stageCast((n.on || []).map(k => k.split('?')).filter(p => cond(p[1])).map(p => p[0]));
@@ -60,12 +62,13 @@ export function goNode(id) {
   if (!change) { enter(); return; }
   busy = true; els.play.classList.remove('on');
   fadeThrough(n.bolum, () => {
+    if (benim !== gecis) return null;
     if (!S.playing || S.ep !== ep0) return false;
     enter();
   }, n.bolum ? 1600 : 260, ok => {
     busy = false;
     if (ok && S.playing && S.node === n && !n.end && lines.length) { els.play.classList.add('on'); showLine(); }
-  });
+  }, setHazirla(set));
 }
 
 export function advance() {
@@ -75,7 +78,7 @@ export function advance() {
   if (lineI < lines.length - 1) { lineI++; showLine(); return; }
   if (node.son) { els.play.classList.remove('on'); S.speaker = null; showBolumSonu(); return; }
   if (!node.choices) { goNode(node.next || routeOf(node)); return; }
-  waitingChoice = true; els.hint.textContent = 'kararın?'; S.speaker = null;
+  waitingChoice = true; S.kararAni = true; els.hint.textContent = 'kararın?'; S.speaker = null;
   node.choices.map(normChoice).filter(c => cond(c.if)).forEach((c, i) => {
     const b = document.createElement('button'), s = document.createElement('small'); s.textContent = 'Seçim ' + (i + 1); b.append(s, document.createTextNode(fmt(c.t)));
     b.addEventListener('click', e => { e.stopPropagation(); applyChoice(c, flags, guven); if (c.toast) toast(c.toast); S.k.push({ t: fmt(c.t), not: c.toast || '' }); goNode(c.to); }); els.choices.appendChild(b); });

@@ -31,5 +31,5 @@ export function faceTex(o) {
   x.strokeStyle = 'rgba(70,20,20,.55)'; x.lineWidth = 2; x.beginPath(); x.moveTo(cx - lw, ly); x.quadraticCurveTo(cx, ly + 4, cx + lw, ly); x.stroke();
   if (o.ruj > 0) { x.fillStyle = 'rgba(255,255,255,.28)'; x.beginPath(); x.ellipse(cx, ly + 8 * m, 9, 2.6, 0, 0, 7); x.fill(); }
   x.setTransform(1, 0, 0, 1, 0, 0);
-  const tx = new THREE.CanvasTexture(c); tx.anisotropy = 4; return tx;
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; return tx;
 }
