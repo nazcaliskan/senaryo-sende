@@ -9,10 +9,11 @@ import { adim } from '../avatar/profil.js';
 import { loadSet, setMood, hideCast } from '../scene/stage.js';
 import { els, $ } from './dom.js';
 import { openKur, kuralGoruldu } from './kurallar.js';
+import { sesMenu } from '../audio/ses.js';
 
 // Ana menü: türlere göre raflanmış hikâye kartları.
 export function showMenu() {
-  stopPlay(); els.toast.classList.remove('on');
+  stopPlay(); sesMenu(); els.toast.classList.remove('on');
   els.play.classList.remove('on'); els.end.classList.remove('on'); for (const id of ['bolumler', 'bolumSonu', 'onceki']) $(id).classList.remove('on');
   els.menu.classList.add('on'); els.toMenu.style.display = 'none'; $('restart').style.display = 'none';
   els.topAd.textContent = 'Senaryo Sende'; els.topTur.textContent = 'Etkileşimli dizi'; hideCast(); $('whoAd').textContent = adim(); renderWorlds();

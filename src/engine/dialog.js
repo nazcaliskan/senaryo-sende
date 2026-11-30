@@ -11,6 +11,7 @@ import { els, $, toast } from '../ui/dom.js';
 import { loadSet, setMood, stageCast, loadCast, currentSet, setHazirla } from '../scene/stage.js';
 import { showEnd } from '../ui/end.js';
 import { showOnceki, showBolumSonu } from '../ui/bolum.js';
+import { sesTur, sesMekan, sesSatir, sesKarar } from '../audio/ses.js';
 
 // Diyalog motoru: düğümler arasında gezinir, satırları daktilo efektiyle yazar, kararları gösterir.
 // S.world oynanan hikâye, S.ep oynanan bölüm (kısa hikâyelerde tek bölüm), S.k bu bölümdeki kararlar.
@@ -47,7 +48,7 @@ export function goNode(id) {
   const benim = ++gecis;          // daha yeni bir geçiş başlarsa bu iptal olur
   els.choices.classList.remove('on'); els.choices.textContent = ''; waitingChoice = false; S.kararAni = false; S.speaker = null;
   const enter = () => {
-    S.node = n; loadSet(set); setMood(n.mood);
+    S.node = n; loadSet(set); setMood(n.mood); sesMekan(set, n.mood);
     stageCast((n.on || []).map(k => k.split('?')).filter(p => cond(p[1])).map(p => p[0]));
     if (n.toast) toast(n.toast);
     if (n.end) {
@@ -75,13 +76,13 @@ export function advance() {
   const node = S.node;
   if (!S.playing || waitingChoice || busy || !node || node.end) return;
   if (typing) { shown = full.length; return; }
-  if (lineI < lines.length - 1) { lineI++; showLine(); return; }
+  if (lineI < lines.length - 1) { lineI++; sesSatir(); showLine(); return; }
   if (node.son) { els.play.classList.remove('on'); S.speaker = null; showBolumSonu(); return; }
-  if (!node.choices) { goNode(node.next || routeOf(node)); return; }
+  if (!node.choices) { sesSatir(); goNode(node.next || routeOf(node)); return; }
   waitingChoice = true; S.kararAni = true; els.hint.textContent = 'kararın?'; S.speaker = null;
   node.choices.map(normChoice).filter(c => cond(c.if)).forEach((c, i) => {
     const b = document.createElement('button'), s = document.createElement('small'); s.textContent = 'Seçim ' + (i + 1); b.append(s, document.createTextNode(fmt(c.t)));
-    b.addEventListener('click', e => { e.stopPropagation(); applyChoice(c, flags, guven); if (c.toast) toast(c.toast); S.k.push({ t: fmt(c.t), not: c.toast || '' }); goNode(c.to); }); els.choices.appendChild(b); });
+    b.addEventListener('click', e => { e.stopPropagation(); sesKarar(); applyChoice(c, flags, guven); if (c.toast) toast(c.toast); S.k.push({ t: fmt(c.t), not: c.toast || '' }); goNode(c.to); }); els.choices.appendChild(b); });
   if (node.ipucu) { const hb = document.createElement('button'); hb.id = 'ipucu'; hb.textContent = 'İpucu göster'; const tip = node.ipucu;
     hb.addEventListener('click', e => { e.stopPropagation(); const d = document.createElement('div'); d.id = 'ipucuT'; d.textContent = 'İpucu: ' + tip; hb.replaceWith(d); }); els.choices.appendChild(hb); }
   els.choices.classList.add('on');
@@ -93,6 +94,7 @@ function enterPlay(w, ei) {
   for (const id of ['menu', 'end', 'bolumler', 'bolumSonu', 'onceki']) $(id).classList.remove('on');
   els.toMenu.style.display = ''; $('restart').style.display = '';
   els.topAd.textContent = w.ad; els.topTur.textContent = isSeason(w) ? w.tur + ' · Bölüm ' + ep.no : w.tur;
+  sesTur(w.tur);
   return ep;
 }
 

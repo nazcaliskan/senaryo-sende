@@ -14,6 +14,7 @@ import { initKurallar } from './ui/kurallar.js';
 import { initKoleksiyon } from './ui/koleksiyon.js';
 import { initBolum, openBolumler } from './ui/bolum.js';
 import { initAyarlar, onKalite } from './ui/ayarlar.js';
+import { sesBaslat, sesDurum, sesOrnekle } from './audio/ses.js';
 
 // Giriş noktası: olayları bağlar, sahneyi kurar, döngüyü başlatır.
 initCreator(); initKurallar(); initKoleksiyon(); initBolum(); initAyarlar();
@@ -27,6 +28,9 @@ window.addEventListener('keydown', e => {
   else if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); advance(); }
 });
 window.addEventListener('resize', resize);
+// Ses: tarayıcılar sesi ancak bir kullanıcı etkileşiminden sonra başlatır. Her dokunuşta askıdaysa sürdürülür
+// (eski iOS Safari pointerdown'ı etkileşim saymadığı için touchend ve click de dinlenir).
+for (const ev of ['pointerdown', 'keydown', 'touchend', 'click']) window.addEventListener(ev, sesBaslat, { capture: true, passive: true });
 
 const has3d = init3d();
 if (has3d) { loadSet('yali'); setMood(); } else $('stage').style.background = 'linear-gradient(#23335a, #0b0a0f)';
@@ -71,4 +75,4 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 // Testler ve hata ayıklama için.
-window.__senaryo = { S, get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, state: debugState, visibleCast, modellerHazir, rebuildChars, kaliteUygula };
+window.__senaryo = { S, get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, state: debugState, visibleCast, modellerHazir, rebuildChars, kaliteUygula, sesDurum, sesOrnekle };

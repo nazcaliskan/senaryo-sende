@@ -3,6 +3,7 @@ import { found, saveFound, endsOf, realEnds } from '../engine/progress.js';
 import { endKey } from '../engine/episodes.js';
 import { fmt } from '../avatar/profil.js';
 import { els, $ } from './dom.js';
+import { sesOdul } from '../audio/ses.js';
 
 // Son ekranı: son türü, adı, metni, ödülü ve bu dünyada kaç son bulunduğu.
 export const TIP = { klasik: 'Klasik son', karanlik: 'Karanlık son', sapma: 'Raydan çıktı', komik: 'Komik son', buruk: 'Buruk son' };
@@ -16,5 +17,5 @@ export function showEnd(id) {
   const total = endsOf(world).length, got = realEnds(world).length;
   els.endCount.textContent = 'Bu dünyada bulduğun sonlar: ' + got + ' / ' + total + (got < total ? '. Başka kararlar başka sonlara çıkıyor.' : '. Hepsini buldun!');
   els.again.textContent = got < total ? 'Başka bir yol dene' : 'Baştan oyna';
-  els.end.classList.add('on');
+  els.end.classList.add('on'); sesOdul(!!n.odul);
 }
