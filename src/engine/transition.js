@@ -5,6 +5,9 @@ import { els } from '../ui/dom.js';
 // bekle: verilirse (ör. yeni mekânın yüklenmesi) ekran karanlıkken onun bitmesi de beklenir.
 export function fadeThrough(card, mid, hold, done, bekle) {
   els.card.textContent = card || ''; els.fade.classList.add('on');
+  // mekân yarım saniyede hazır olmazsa karartmada "Yükleniyor…" yazsın
+  let bitti = false; const yaz = setTimeout(() => { if (!bitti) els.fade.classList.add('yukle'); }, 600);
+  Promise.resolve(bekle).finally(() => { bitti = true; clearTimeout(yaz); els.fade.classList.remove('yukle'); }).catch(() => {});
   Promise.all([new Promise(r => setTimeout(r, 430)), Promise.resolve(bekle).catch(() => {})]).then(() => {
     const r = mid();
     if (r === null) return;                                    // yerini daha yeni bir geçiş aldı: karartmaya dokunma

@@ -8,7 +8,7 @@ import { openProfil, initCreator } from './avatar/creator.js';
 import { init3d, resize, loadSet, setMood, buildMe, renderFrame, visibleCast, rebuildChars, setKalite, avatarDondur, avatarBirak } from './scene/stage.js';
 import { modelleriYukle, modelKalitesi } from './avatar/model.js';
 import { ayar, putAyar } from './engine/progress.js';
-import { els, $ } from './ui/dom.js';
+import { els, $, yukleniyorken } from './ui/dom.js';
 import { showMenu, renderWorlds } from './ui/menu.js';
 import { initKurallar } from './ui/kurallar.js';
 import { initKoleksiyon } from './ui/koleksiyon.js';
@@ -41,7 +41,7 @@ export const istenenKalite = () => (ayar.kalite === 'yuksek' || ayar.kalite === 
 export function kaliteUygula() {
   if (!has3d) return Promise.resolve(false);
   const k = istenenKalite(); setKalite(k);
-  return modelleriYukle(k).then(ok => { if (ok) rebuildChars(); return ok; });
+  return yukleniyorken(modelleriYukle(k).then(ok => { if (ok) rebuildChars(); return ok; }));
 }
 const modellerHazir = kaliteUygula();
 onKalite(kaliteUygula);
@@ -76,3 +76,25 @@ requestAnimationFrame(frame);
 
 // Testler ve hata ayıklama için.
 window.__senaryo = { S, get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, state: debugState, visibleCast, modellerHazir, rebuildChars, kaliteUygula, sesDurum, sesOrnekle };
+
+// ---------------------------------------------------------------- telefon ve yayın
+
+// Klavye açılınca görünür alan küçülür: ekranlar görünür yüksekliğe göre boyutlansın (--vvh).
+function gorunurAlan() { const v = window.visualViewport; document.documentElement.style.setProperty('--vvh', (v ? v.height : window.innerHeight) + 'px'); }
+gorunurAlan();
+if (window.visualViewport) window.visualViewport.addEventListener('resize', gorunurAlan);
+window.addEventListener('orientationchange', () => setTimeout(() => { gorunurAlan(); resize(); }, 250));
+// Ad kutusuna dokununca klavyenin altında kalmasın.
+document.addEventListener('focusin', e => { if (e.target && e.target.id === 'pAd') setTimeout(() => e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300); });
+
+// Çevrimdışı uyarısı
+let cevrimT = null;
+const cevrim = () => { const e = $('cevrimdisi'), off = navigator.onLine === false; e.classList.toggle('on', off); e.classList.remove('gizle'); clearTimeout(cevrimT); if (off) cevrimT = setTimeout(() => e.classList.add('gizle'), 5000); };
+window.addEventListener('online', cevrim); window.addEventListener('offline', cevrim); cevrim();
+
+// Çevrimdışı çalışma için service worker (yalnızca derlenmiş sürümde)
+if (import.meta.env.PROD && 'serviceWorker' in navigator) window.addEventListener('load', () => {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  const bildir = () => navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({ onbellek: performance.getEntriesByType('resource').map(e => e.name).filter(u => u.startsWith(location.origin)) }));
+  bildir(); modellerHazir.then(bildir);
+});

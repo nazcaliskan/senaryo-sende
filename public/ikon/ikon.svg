@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a4a"/><stop offset="1" stop-color="#0b0a0f"/></linearGradient></defs>
+  <rect width="512" height="512" fill="url(#g)"/>
+  <circle cx="356" cy="150" r="46" fill="#fff3c8"/>
+  <path d="M0 360 Q128 330 256 352 T512 344 V512 H0Z" fill="#14233d"/>
+  <g fill="#f0b54a"><rect x="120" y="238" width="272" height="20" rx="4"/><rect x="138" y="258" width="14" height="96"/><rect x="360" y="258" width="14" height="96"/>
+  <rect x="150" y="190" width="16" height="48"/><rect x="248" y="178" width="16" height="60"/><rect x="346" y="190" width="16" height="48"/></g>
+  <g fill="#ffd27a"><ellipse cx="158" cy="180" rx="7" ry="13"/><ellipse cx="256" cy="168" rx="7" ry="13"/><ellipse cx="354" cy="180" rx="7" ry="13"/></g>
+  <text x="256" y="452" font-family="Georgia, serif" font-weight="700" font-size="64" text-anchor="middle" fill="#f5efe4">SENARYO</text>
+</svg>

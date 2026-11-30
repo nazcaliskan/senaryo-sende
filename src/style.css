@@ -138,3 +138,31 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Ayarlar: ses düzeyi kaydırıcıları */
 #ayarlar .duzey { display: block; width: 100%; margin: 0 0 8px; accent-color: var(--gold); }
 #ayarlar output { flex: none; font-size: 13px; font-weight: 700; color: var(--gold); min-width: 3.2em; text-align: right; }
+
+/* Telefon: çentik, klavye, ekran dönüşü */
+#top { padding-top: max(12px, env(safe-area-inset-top)); padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
+#play { padding-bottom: max(14px, env(safe-area-inset-bottom)); padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+.overlay { height: var(--vvh, 100%); bottom: auto; }
+html, body { height: var(--vvh, 100%); }
+
+/* Yüklenme göstergesi ve çevrimdışı uyarısı */
+#yukleniyor { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translate(-50%, 10px); display: flex; align-items: center; gap: 8px;
+  background: rgba(14,13,18,.9); border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px; font-size: 13px; color: var(--muted);
+  opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none; z-index: 20; }
+#yukleniyor.on { opacity: 1; transform: translate(-50%, 0); }
+#yukleniyor i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--gold); animation: don 0.8s linear infinite; }
+#fade.yukle #card::after { content: 'Yükleniyor…'; display: block; font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; color: var(--muted); letter-spacing: .1em; margin-top: 12px; }
+@keyframes don { to { transform: rotate(360deg); } }
+#cevrimdisi { position: fixed; top: max(58px, calc(env(safe-area-inset-top) + 46px)); left: 50%; transform: translateX(-50%); background: rgba(14,13,18,.92); border: 1px solid var(--line);
+  border-radius: 99px; padding: 6px 14px; font-size: 12.5px; color: var(--muted); display: none; z-index: 20; max-width: 92%; text-align: center; }
+#cevrimdisi.on { display: block; }
+
+/* Dar ve alçak ekranlar */
+@media (max-width: 420px) { #top .t { font-size: 10.5px; letter-spacing: .1em; } #top .t b { font-size: 15px; } #toMenu, #restart { padding: 6px 11px; font-size: 12px; } }
+@media (max-height: 500px) and (orientation: landscape) {
+  .dlg { min-height: 0; padding: 9px 14px 8px; width: min(620px, 70%); }
+  #text { font-size: 15px; min-height: 0; line-height: 1.4; } #who { margin-bottom: 4px; } #hint { margin-top: 2px; }
+  #choices button { padding: 8px 12px; font-size: 14px; } #choices { gap: 6px; margin-top: 6px; }
+}
+#cevrimdisi { top: auto; bottom: max(64px, calc(env(safe-area-inset-bottom) + 56px)); transition: opacity .4s; }
+#cevrimdisi.gizle { opacity: 0; }

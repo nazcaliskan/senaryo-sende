@@ -2,7 +2,15 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0b0a0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Senaryo">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./ikon/ikon.svg">
+<link rel="apple-touch-icon" href="./ikon/ikon-180.png">
 <title>Senaryo Sende</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 </head>
@@ -11,6 +19,8 @@
 <div class="vignette"></div>
 <div id="fade"><div id="card" class="serif"></div></div>
 <div id="toast"></div>
+<div id="yukleniyor" role="status" aria-live="polite"><i></i><span>Yükleniyor</span></div>
+<div id="cevrimdisi" role="status">Çevrimdışısın: oynadığın bölümler çalışmaya devam eder.</div>
 <div id="top">
   <div class="t"><span id="topTur">Etkileşimli dizi</span><b class="serif" id="topAd">Senaryo Sende</b></div>
   <span><button id="restart" style="display:none">Baştan</button> <button id="toMenu" style="display:none">Dünyalar</button></span>

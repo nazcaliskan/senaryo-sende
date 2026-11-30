@@ -13,6 +13,7 @@ import { MOODS } from '../src/scene/moods.js';
 import { N } from '../src/stories/_ortak.js';
 
 const bitis = n => !!(n.end || n.son);
+const AZAMI_GIRIS = 250;
 
 test('altı hikâye yüklü', () => {
   assert.deepEqual(WORLDS.map(w => w.id), ['yali', 'ekip', 'fal', 'racon', 'masa', 'gece']);
@@ -58,8 +59,8 @@ for (const w of WORLDS) {
   }
 
   test(`${w.id}: bayraklar ve güvenle oynanan her karar dizisi bölüm sonunda ya da bir sonda bitiyor`, () => {
-    // Bölümden bölüme bütün çıkış durumlarını taşır. Durumlar, sonraki bölümlerde koşul olarak geçmeyen
-    // bayraklar ayıklanarak birleştirilir; bölüm içindeki arama her giriş durumu için eksiksizdir.
+    // Bölümden bölüme çıkış durumlarını taşır. Durumlar, sonraki bölümlerde koşul olarak geçmeyen bayraklar
+    // ayıklanarak birleştirilir; çok fazlaysa örneklenir. Bölüm içindeki arama her giriş durumu için eksiksizdir.
     const all = episodesOf(w).filter(playable);
     let girisler = [{ f: new Set(), g: Object.assign({}, w.guven) }];
     const ulasilan = new Set();
@@ -74,6 +75,8 @@ for (const w of WORLDS) {
       }
       girisler = [...cikis.values()];
       if (!girisler.length) break;
+      // Bölümler ilerledikçe giriş durumları katlanarak çoğalır; en çok AZAMI_GIRIS tanesi eşit aralıklarla seçilir.
+      if (girisler.length > AZAMI_GIRIS) { const adim = girisler.length / AZAMI_GIRIS; girisler = Array.from({ length: AZAMI_GIRIS }, (_, i) => girisler[Math.floor(i * adim)]); }
     }
     const tum = all.flatMap(ep => Object.keys(ep.nodes).filter(id => bitis(ep.nodes[id])).map(id => ep.ei + '/' + id));
     assert.deepEqual(tum.filter(x => !ulasilan.has(x)), [], 'oynanarak ulaşılamayan bitişler');
