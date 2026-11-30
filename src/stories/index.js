@@ -5,5 +5,6 @@ import fal from './fal/index.js';
 import racon from './racon/index.js';
 import masa from './masa/index.js';
 import gece from './gece.js';
+import pencere from './pencere/index.js';
 
-export const WORLDS = [yali, ekip, fal, racon, masa, gece];
+export const WORLDS = [yali, pencere, ekip, fal, racon, masa, gece];

@@ -153,7 +153,7 @@ export function renderFrame(t, dt) {
   scene.environmentIntensity += ((m.env !== undefined ? m.env : 0.6) - scene.environmentIntensity) * k;
   renderer.toneMappingExposure += ((m.poz || 1) - renderer.toneMappingExposure) * k;
   parts.material.opacity += ((m.part ? 0.9 : 0) - parts.material.opacity) * k; if (m.part) parts.material.color.lerp(tmpC.setHex(m.part), k);
-  if (parts.material.opacity > 0.02) { const p = parts.geometry.attributes.position; for (let i = 0; i < p.count; i++) { let y = p.getY(i) + dt * (0.25 + (i % 5) * 0.08); if (y > 4.6) y = 0; p.setY(i, y); p.setX(i, p.getX(i) + Math.sin(t + i) * dt * 0.1); } p.needsUpdate = true; }
+  if (parts.material.opacity > 0.02) { const p = parts.geometry.attributes.position; for (let i = 0; i < p.count; i++) { let y = m.yagis ? p.getY(i) - dt * (5 + (i % 5)) : p.getY(i) + dt * (0.25 + (i % 5) * 0.08); if (y > 4.6) y = 0; if (y < 0) y = 4.6; p.setY(i, y); p.setX(i, p.getX(i) + (m.yagis ? dt * 0.4 : Math.sin(t + i) * dt * 0.1)); if (p.getX(i) > 5.5) p.setX(i, -5.5); } p.needsUpdate = true; }
   if (setAnim) setAnim(t, m, dt);
   let sx = 0, konusan = false;
   for (const id in chars) { const c = chars[id], target = c.show ? 1 : 0.001; c.s += (target - c.s) * Math.min(1, dt * 7); c.g.visible = c.s > 0.02; c.g.scale.setScalar(c.s);

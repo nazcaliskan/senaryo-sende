@@ -31,6 +31,7 @@ export const MOODS = {
   kafe:          { bg: 0x1a120c, amb: [0xffe8c8, 0.15], key: [0xffe0b0, 0.6],  pt: [0xffc890, 6],  env: 0.55, poz: 1.0,  bloom: 0.55, vinyet: 0.35, sicaklik: 0.45 },
   apartman:      { bg: 0x121620, amb: [0xffe8d0, 0.12], key: [0xb8c8e8, 0.6],  pt: [0xffd0a0, 5],  env: 0.5,  poz: 1.0,  bloom: 0.55, vinyet: 0.4,  sicaklik: 0.2 },
   okul:          { bg: 0xdde4ec, amb: [0xffffff, 0.15], key: [0xfff4dc, 1.6],  pt: [0xffffff, 3],  env: 0.6,  poz: 0.95, bloom: 0.25, vinyet: 0.25, sicaklik: 0.05 },
+  yagmur:        { bg: 0x0c121c, amb: [0x9fb0cc, 0.14], key: [0xa8b8d8, 0.5],  pt: [0xffd0a0, 4],  env: 0.45, poz: 1.0,  bloom: 0.5,  vinyet: 0.5,  sicaklik: -0.3, doygunluk: 0.8, part: 0xa8c0e0, yagis: true },
   // yangın: turuncu titreyen ışık, uçuşan kıvılcımlar, duman tonu (alev: kamera yanındaki ışık titrer)
   yangin:        { bg: 0x1a0804, amb: [0xff9a60, 0.15], key: [0xff7a30, 1.2],  pt: [0xff6a20, 14], env: 0.35, poz: 1.0,  bloom: 0.9,  vinyet: 0.6,  sicaklik: 0.8, doygunluk: 1.1, part: 0xffa040, alev: true },
   // hastane: gece, soğuk floresan. win: pencere camının ışığı.
