@@ -1,7 +1,7 @@
 // Menüde görünen sırayla bütün hikâyeler.
 import yali from './yali/index.js';
 import ekip from './ekip.js';
-import fal from './fal.js';
+import fal from './fal/index.js';
 import racon from './racon.js';
 import masa from './masa.js';
 import gece from './gece.js';
