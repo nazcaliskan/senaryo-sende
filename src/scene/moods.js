@@ -12,5 +12,9 @@ export const MOODS = {
   gergin: { bg: 0x1c0a0e, amb: [0xffb4a0, 0.42], key: [0xff6a4a, 0.7],  pt: [0xff5030, 1.1] },
   sihir:  { bg: 0x2a1250, amb: [0xdcc0ff, 0.6],  key: [0xc890ff, 0.7],  pt: [0xffd24a, 1.3], part: 0xffd86a },
   disko:  { bg: 0x2a0a3a, amb: [0xffd0f0, 0.55], key: [0xff70d0, 0.7],  pt: [0x40e0ff, 1.5], part: 0xff8ae0, disko: true },
-  sualti: { bg: 0x06384a, amb: [0x9fe8ff, 0.55], key: [0x40d0e0, 0.7],  pt: [0x80ffe0, 1.0], part: 0xcff6ff }
+  sualti: { bg: 0x06384a, amb: [0x9fe8ff, 0.55], key: [0x40d0e0, 0.7],  pt: [0x80ffe0, 1.0], part: 0xcff6ff },
+  // hastane: gece, soğuk floresan. win: pencere camının ışığı.
+  hastane: { bg: 0x0b1420, amb: [0xd4e6f2, 0.58], key: [0xcfe2ff, 0.45], pt: [0xe8f4ff, 0.9], win: 0x0d1a33 },
+  // şafak: soğuk maviden sıcak sarıya; hiz küçük olduğu için geçiş birkaç saniye sürer.
+  safak:   { bg: 0x2a2430, amb: [0xffe4c0, 0.66], key: [0xffc070, 0.95], pt: [0xffd8a0, 0.8], win: 0xffb860, hiz: 0.25 }
 };

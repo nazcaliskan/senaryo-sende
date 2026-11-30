@@ -63,13 +63,14 @@ export function loadSet(name) {
   if (!renderer || same) return;
   if (setGroup) scene.remove(setGroup);
   setGroup = new THREE.Group(); setAnim = SETS[name](setGroup) || null; scene.add(setGroup); setName = name;
-  setGroup.traverse(m => { if (m.isMesh && m.material.isMeshLambertMaterial) { m.receiveShadow = true; const e = m.material.emissive; m.castShadow = (e.r + e.g + e.b) < 0.2; } });
+  setGroup.traverse(m => { if (m.isMesh && m.material.isMeshLambertMaterial) { m.receiveShadow = true; const e = m.material.emissive; m.castShadow = !m.userData.golgesiz && (e.r + e.g + e.b) < 0.2; } });
 }
 
-export function loadCast(w) {
+// cast: { anahtar: karakter tanımı } (bölümün karakterleri)
+export function loadCast(cast) {
   if (!renderer) return;
   for (const k in chars) { scene.remove(chars[k].g); delete chars[k]; }
-  for (const k in w.cast) { const g = makeChar(w.cast[k]); scene.add(g); chars[k] = { g, x: 0, show: false, s: 0.001 }; }
+  for (const k in cast) { const g = makeChar(cast[k]); scene.add(g); chars[k] = { g, x: 0, show: false, s: 0.001 }; }
 }
 
 // Sahnede görünecek karakterleri dizer.
@@ -78,6 +79,8 @@ export function stageCast(on) {
   for (const k in chars) chars[k].show = false;
   on.forEach((k, i) => { const c = chars[k]; if (!c) return; c.show = true; c.x = (i - (n - 1) / 2) * gap; c.g.position.z = -0.6 - Math.abs(i - (n - 1) / 2) * 0.25; if (c.s < 0.01) c.g.position.x = c.x; });
 }
+// Testler için: sahnede görünen karakterler.
+export const visibleCast = () => Object.keys(chars).filter(k => chars[k].show);
 export function hideCast() { for (const k in chars) chars[k].show = false; }
 
 export function setMood(name) {
@@ -88,7 +91,7 @@ export function setMood(name) {
 // Her karede çağrılır.
 export function renderFrame(t, dt) {
   if (!renderer) return;
-  const k = Math.min(1, dt * 2.5), m = curMood;
+  const m = curMood, k = Math.min(1, dt * (m.hiz || 2.5));   // hiz: ruh hâli geçişinin hızı
   scene.background.lerp(tmpC.setHex(m.bg), k); scene.fog.color.copy(scene.background);
   amb.color.lerp(tmpC.setHex(m.amb[0]), k); amb.intensity += (m.amb[1] * LEGACY - amb.intensity) * k;
   key.color.lerp(tmpC.setHex(m.key[0]), k); key.intensity += (m.key[1] * LEGACY - key.intensity) * k;
@@ -96,7 +99,7 @@ export function renderFrame(t, dt) {
   pt.intensity += (m.pt[1] * PT_LEGACY - pt.intensity) * k;
   parts.material.opacity += ((m.part ? 0.9 : 0) - parts.material.opacity) * k; if (m.part) parts.material.color.lerp(tmpC.setHex(m.part), k);
   if (parts.material.opacity > 0.02) { const p = parts.geometry.attributes.position; for (let i = 0; i < p.count; i++) { let y = p.getY(i) + dt * (0.25 + (i % 5) * 0.08); if (y > 4.6) y = 0; p.setY(i, y); p.setX(i, p.getX(i) + Math.sin(t + i) * dt * 0.1); } p.needsUpdate = true; }
-  if (setAnim) setAnim(t);
+  if (setAnim) setAnim(t, m, dt);
   let sx = 0;
   for (const id in chars) { const c = chars[id], target = c.show ? 1 : 0.001; c.s += (target - c.s) * Math.min(1, dt * 7); c.g.visible = c.s > 0.02; c.g.scale.setScalar(c.s);
     c.g.position.x += (c.x - c.g.position.x) * Math.min(1, dt * 5);

@@ -8,7 +8,7 @@ import { els, $ } from './dom.js';
 export const TIP = { klasik: 'Klasik son', karanlik: 'Karanlık son', sapma: 'Raydan çıktı', komik: 'Komik son', buruk: 'Buruk son' };
 
 export function showEnd(id) {
-  const world = S.world, key = endKey(S.ei, id);
+  const world = S.world, key = endKey(S.ei, id, S.world);
   if (!S.playing || S.node !== S.ep.nodes[id]) return;
   const n = S.ep.nodes[id], list = found[world.id] = found[world.id] || []; if (!list.includes(key)) { list.push(key); saveFound(); }
   $('endOdul').style.display = n.odul ? '' : 'none'; if (n.odul) $('endOdul').textContent = 'Ödül: ' + n.odul.ad + (n.odul.aks ? ' · Avatarına takabilirsin' : '');

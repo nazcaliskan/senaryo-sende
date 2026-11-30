@@ -4,6 +4,7 @@
 export const normChoice = c => Array.isArray(c) ? { t: c[0], to: c[1] } : c;
 
 // Bir düğümden çıkan bütün kenarlar: next, kararlar ve route.
+// route: satırı olmayan düğümde hemen, satırı olan düğümde satırlar bitince çalışır.
 export function edges(n) {
   const out = [];
   if (n.next) out.push(n.next);

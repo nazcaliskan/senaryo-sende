@@ -5,7 +5,7 @@ import { tickText, advance, goNode, startWorld, startEpisode, restartCurrent, is
 import { WORLDS } from './stories/index.js';
 import { profil, profilVar } from './avatar/profil.js';
 import { openProfil, initCreator } from './avatar/creator.js';
-import { init3d, resize, loadSet, setMood, buildMe, renderFrame } from './scene/stage.js';
+import { init3d, resize, loadSet, setMood, buildMe, renderFrame, visibleCast } from './scene/stage.js';
 import { els, $ } from './ui/dom.js';
 import { showMenu, renderWorlds } from './ui/menu.js';
 import { initKurallar } from './ui/kurallar.js';
@@ -40,4 +40,4 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 // Testler ve hata ayıklama için.
-window.__senaryo = { get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, state: debugState };
+window.__senaryo = { get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, state: debugState, visibleCast };

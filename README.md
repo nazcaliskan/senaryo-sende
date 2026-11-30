@@ -18,7 +18,7 @@ npm test         # hikâye grafiği testleri
 | `src/engine/` | Diyalog motoru (`dialog.js`), bayraklar ve kayıt (`progress.js`), ekran geçişi (`transition.js`), paylaşılan durum (`state.js`), grafik yardımcıları (`graph.js`) |
 | `src/scene/` | three.js sahnesi (`stage.js`), ruh hâlleri (`moods.js`), karakter üretimi (`character.js`), mekânlar (`sets/`, her mekân ayrı dosya) |
 | `src/avatar/` | Profil verisi (`profil.js`), yüz dokusu (`faceTex.js`), avatar yaratma ekranı (`creator.js`) |
-| `src/stories/` | Her hikâye ayrı dosya; sıralama `index.js` içinde |
+| `src/stories/` | Her hikâye ayrı dosya; sıralama `index.js` içinde. Yalıdaki Sır `yali/` klasöründe: her bölüm ayrı dosya, sezon finali sonları `sonlar.js` |
 | `src/ui/` | Menü, koleksiyon, kurallar, son ekranı |
 | `legacy/` | Projenin tek dosyalık ilk hâli (karşılaştırma için) |
 
@@ -42,5 +42,6 @@ localStorage anahtarları: `senaryo_profil`, `senaryo_sonlar`, `senaryo_kayit`, 
 
 - Karar: `{ t, to, set: 'bayrak', guven: { kenan: -1, hatice: +1 }, toast: 'Kenan bunu unutmayacak.' }`. Güven 0-5 arasında kalır, ekranda sayı gösterilmez.
 - Koşul (`lines[2]`, `if`, `route`): `'bayrak'`, `'!bayrak'`, `'selim>=3'`, `'hatice<2'`.
+- `route: [[koşul, düğüm], ...]`: satırı olmayan düğümde hemen, satırı olan düğümde satırlar bitince ilk uyan koşula gider; son dal `''` olmalı.
 - `son: true` olan düğümde bölüm biter; `gelecek` alanı bölüm sonu ekranında görünür. `end` olan düğümler sezonun gerçek sonlarıdır.
 - Bayraklar ve güven değerleri bir sonraki bölüme taşınır. Ayarlardaki "Günde bir bölüm" açıksa sonraki bölüm ertesi gün açılır.

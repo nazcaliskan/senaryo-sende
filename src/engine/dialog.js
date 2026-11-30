@@ -29,6 +29,8 @@ function showLine() {
   full = fmt(t); shown = 0; typing = true; els.text.textContent = ''; els.hint.textContent = '';
 }
 
+const routeOf = n => n.route.find(r => cond(r[0]))[1];
+
 function saveNode(id) {
   const w = S.world;
   if (isSeason(w)) saveAt(w, S.ei, id, flags, guven, S.k);
@@ -38,7 +40,8 @@ function saveNode(id) {
 export function goNode(id) {
   const world = S.world, ep = S.ep, nodes = ep.nodes;
   let n = nodes[id];
-  while (n.route) { id = n.route.find(r => cond(r[0]))[1]; n = nodes[id]; }
+  // Satırı olmayan route düğümü hemen yönlendirir; satırı olan, satırlar bitince yönlendirir.
+  while (n.route && !n.lines) { id = routeOf(n); n = nodes[id]; }
   const set = n.set || ep.set, change = set !== currentSet() || !!n.bolum, ep0 = ep;
   els.choices.classList.remove('on'); els.choices.textContent = ''; waitingChoice = false; S.speaker = null;
   const enter = () => {
@@ -71,7 +74,7 @@ export function advance() {
   if (typing) { shown = full.length; return; }
   if (lineI < lines.length - 1) { lineI++; showLine(); return; }
   if (node.son) { els.play.classList.remove('on'); S.speaker = null; showBolumSonu(); return; }
-  if (!node.choices) { goNode(node.next); return; }
+  if (!node.choices) { goNode(node.next || routeOf(node)); return; }
   waitingChoice = true; els.hint.textContent = 'kararın?'; S.speaker = null;
   node.choices.map(normChoice).filter(c => cond(c.if)).forEach((c, i) => {
     const b = document.createElement('button'), s = document.createElement('small'); s.textContent = 'Seçim ' + (i + 1); b.append(s, document.createTextNode(fmt(c.t)));
@@ -118,5 +121,5 @@ export function restartCurrent() {
 export function stopPlay() { S.playing = false; S.speaker = null; S.node = null; busy = false; clearFade(); }
 
 export const isWaitingChoice = () => waitingChoice;
-export const currentEndKey = id => endKey(S.ei, id);
+export const currentEndKey = id => endKey(S.ei, id, S.world);
 export const debugState = () => ({ node: S.node, busy, waitingChoice, typing, lineI, n: lines.length, ei: S.ei, flags: [...flags], guven: { ...guven }, k: S.k });

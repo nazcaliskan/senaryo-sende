@@ -6,5 +6,6 @@ import gazino from './gazino.js';
 import iskele from './iskele.js';
 import mahzen from './mahzen.js';
 import bahce from './bahce.js';
+import hastane from './hastane.js';
 
-export const SETS = { yali, sokak, oda, gazino, iskele, mahzen, bahce };
+export const SETS = { yali, sokak, oda, gazino, iskele, mahzen, bahce, hastane };

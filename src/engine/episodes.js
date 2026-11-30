@@ -24,9 +24,11 @@ export function episodesOf(w) {
 export const playable = ep => !!(ep && ep.nodes && ep.start);
 
 // Sonların kayıt anahtarı: ilk bölümde düğüm adı (eski kayıtlarla uyumlu), sonrakilerde 'ei/düğüm'.
-export const endKey = (ei, id) => (ei === 0 ? id : ei + '/' + id);
+// Hikâyenin `sonlar` sözlüğündeki sonlar (sezon finali için ayrılmış) her zaman yalnızca düğüm adıyla saklanır.
+export const endKey = (ei, id, w) => (ei === 0 || (w && w.sonlar && w.sonlar[id]) ? id : ei + '/' + id);
 export function allEnds(w) {
-  const out = [];
-  for (const ep of episodesOf(w)) if (ep.nodes) for (const id in ep.nodes) if (ep.nodes[id].end) out.push({ key: endKey(ep.ei, id), id, node: ep.nodes[id], ep });
+  const out = [], seen = new Set();
+  for (const ep of episodesOf(w)) if (ep.nodes) for (const id in ep.nodes) if (ep.nodes[id].end) { const key = endKey(ep.ei, id, w); if (!seen.has(key)) { seen.add(key); out.push({ key, id, node: ep.nodes[id], ep }); } }
+  if (w.sonlar) for (const id in w.sonlar) if (!seen.has(id)) { seen.add(id); out.push({ key: id, id, node: w.sonlar[id], ep: null }); }
   return out;
 }

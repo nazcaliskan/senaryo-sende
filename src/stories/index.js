@@ -1,5 +1,5 @@
 // Menüde görünen sırayla bütün hikâyeler.
-import yali from './yali.js';
+import yali from './yali/index.js';
 import ekip from './ekip.js';
 import fal from './fal.js';
 import racon from './racon.js';

@@ -5,7 +5,10 @@
 //   next:    karar yoksa gidilecek düğüm;  route: [[koşul, düğüm], ...]
 //   set:     mekân ('mahzen', 'yali', 'hastane' ...);  bolum: bölüm kartı yazısı
 // Yeni gerekenler: 'hastane' mekânı, 'nevzat' ve 'doktor' karakterleri, guven ölçeri.
-// Bölüm 1'den gelen bayraklar: acik, yuzles, selim.
+// Bölüm 1'den gelen bayraklar: acik, yuzles, selim, demir_kapi. Güven: selim.
+// Bu bölümün bayrakları (sonraki bölümler kullanır): kagit_sende / kagit_haticede / kagit_kul,
+// duydu_sen / duydu_hatice / duydu_kenan, nevzat_red / nevzat_oyala / nevzat_sordu, anahtar.
+// Mekân ruh hâlleri: 'hastane' (gece, soğuk floresan), 'safak' (soğuk maviden sıcak sarıya yavaş geçiş).
 
 const N = '*';
 
@@ -86,7 +89,7 @@ export const bolum2 = {
       [N, 'Bastonuna yaslanıp ayağa kalkıyor. Orkideleri hemşire bankosuna bırakıyor.'],
       ['nevzat', 'Büyükannene sor. Uyanırsa.']], next: 'k7' },
 
-    k7: { set: 'hastane', bolum: 'Şafak', on: [], lines: [
+    k7: { set: 'hastane', bolum: 'Şafak', mood: 'safak', on: [], lines: [
       [N, 'Koridorun penceresi ağarıyor. Bir ara gözlerin kapanmış. Uyandığında koridor boş.'],
       [N, 'Kenan’ın oturduğu sandalyede yalnızca ceketi var. Telefonu kapalı.'],
       [N, 'Hatice’nin sandalyesinde ise iki şey duruyor: boynundan kırk yıldır çıkarmadığı pirinç anahtar ve dörde katlanmış bir kâğıt.'],
@@ -97,7 +100,7 @@ export const bolum2 = {
         { t: 'Anahtarı al, zincirini boynuna geçir', to: 'k8', set: 'anahtar', toast: 'Anahtar artık sende.' },
         { t: 'Anahtarı sandalyede bırak: “O, onun. Dönünce kendi alır.”', to: 'k8', guven: { hatice: +1 } }] },
 
-    k8: { set: 'hastane', on: [], son: true, lines: [
+    k8: { set: 'hastane', mood: 'safak', on: ['doktor'], son: true, lines: [
       [N, 'Yoğun bakımın kapısı açılıyor. Dr. Aylin maskesini indiriyor, yüzünden hiçbir şey okunmuyor.'],
       [N, 'Tam ağzını açacakken telefonun titriyor. Bankadan bir mesaj:'],
       [N, '“Sayın ilgili, ipotekli taşınmaza ilişkin dosyanız icra müdürlüğüne devredilmiştir. Tahliye tarihi: 9 gün sonra.”'],
