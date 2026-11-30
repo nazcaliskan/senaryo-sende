@@ -18,7 +18,9 @@ export const SACLAR = {
   cifttopuz: ['sac_buns'], kazinmis: ['sac_buzzed'], atkuyrugu: ['sac_buzzedfemale', 'atkuyrugu']
 };
 const DOSYALAR = ['kadin', 'erkek', 'sac_long', 'sac_simpleparted', 'sac_buns', 'sac_buzzed', 'sac_buzzedfemale', 'sac_beard', 'kas_female', 'kas_regular'];
-export const MORPHLAR = ['yuzGen', 'cene', 'burun', 'gozAra', 'dudak'];
+export const MORPHLAR = ['yuzGen', 'cene', 'burun', 'gozAra', 'dudak', 'elmacik', 'gozBuyuk', 'kasYuksek', 'yanak'];
+// Vücut ayarları (-1..1): boy, kilo, omuz, kalca, gogus
+export const VUCUT = ['boy', 'kilo', 'omuz', 'kalca', 'gogus'];
 
 const lib = {}, base = {};
 let kaliteYuklu = null, yukleniyor = null;
@@ -103,6 +105,20 @@ function morphUret(gb, ge, L) {
     }
     const dx = v.x / 0.03, dy = (v.y - L.agiz.y) / 0.013, wd = (1 - ss(0.6, 1.25, Math.hypot(dx, dy))) * on;
     if (wd > 0) set('dudak', i, 0, (v.y - L.agiz.y) * 0.4 * wd, 0.005 * wd);
+    // elmacık kemiği: gözün altında, yanlarda dışarı ve öne
+    const ex = Math.abs(v.x), we = (1 - ss(0.012, 0.028, Math.hypot((ex - Math.abs(L.gozL.x) - 0.012) * 1.2, v.y - (L.gozY - 0.03)))) * on;
+    if (we > 0) set('elmacik', i, Math.sign(v.x) * 0.005 * we, 0.002 * we, 0.004 * we);
+    // yanak dolgunluğu: ağız hizasında yanlar
+    const wy = (1 - ss(0.015, 0.035, Math.hypot(ex - 0.045, v.y - (L.agiz.y + 0.008)))) * ss(0.02, 0.035, ex);
+    if (wy > 0) set('yanak', i, Math.sign(v.x) * 0.007 * wy, 0, 0.003 * wy);
+    // kaş yüksekliği: kaş kemeri yukarı
+    const wk = (1 - ss(0.0, 0.016, Math.abs(v.y - (L.gozY + 0.022)))) * (1 - ss(0.035, 0.06, ex)) * on;
+    if (wk > 0) set('kasYuksek', i, 0, 0.006 * wk, 0);
+    // göz büyüklüğü: göz kapakları göz merkezinden uzaklaşır
+    for (const g of [L.gozL, L.gozR]) {
+      const dx2 = v.x - g.x, dy2 = v.y - g.y, d = Math.hypot(dx2, dy2 * 1.3), w = (1 - ss(0.008, 0.022, d)) * on;
+      if (w > 0 && d > 0.002) set('gozBuyuk', i, dx2 / d * 0.0025 * w, dy2 / d * 0.0025 * w, 0);
+    }
     // ağız açma: alt dudak ve çene aşağı
     const wa = ss(L.agiz.y + 0.002, L.agiz.y - 0.006, v.y) * (1 - ss(0.025, 0.055, Math.abs(v.x))) * ss(L.ceneY - 0.05, L.ceneY, v.y) * on;
     if (wa > 0) set('agiz', i, 0, -0.011 * wa, -0.002 * wa);
@@ -110,9 +126,10 @@ function morphUret(gb, ge, L) {
   gb.morphAttributes.position = Object.keys(T).map(k => { const a = new THREE.Float32BufferAttribute(T[k], 3); a.name = k; return a; });
   gb.morphTargetsRelative = true;
   // göz küreleri de göz aralığıyla kayar
-  const E = ge.attributes.position, te = new Float32Array(E.count * 3), tk = new Float32Array(E.count * 3);
-  for (let i = 0; i < E.count; i++) te[i * 3] = Math.sign(E.getX(i)) * 0.006;
-  const A = [new THREE.Float32BufferAttribute(te, 3), new THREE.Float32BufferAttribute(tk, 3)]; A[0].name = 'gozAra'; A[1].name = 'kirp';
+  const E = ge.attributes.position, te = new Float32Array(E.count * 3), tk = new Float32Array(E.count * 3), tb = new Float32Array(E.count * 3);
+  for (let i = 0; i < E.count; i++) { te[i * 3] = Math.sign(E.getX(i)) * 0.006; const g = E.getX(i) > 0 ? L.gozL : L.gozR;
+    tb[i * 3] = (E.getX(i) - g.x) * 0.12; tb[i * 3 + 1] = (E.getY(i) - g.y) * 0.12; tb[i * 3 + 2] = (E.getZ(i) - g.z) * 0.12; }
+  const A = [new THREE.Float32BufferAttribute(te, 3), new THREE.Float32BufferAttribute(tk, 3), new THREE.Float32BufferAttribute(tb, 3)]; A[0].name = 'gozAra'; A[1].name = 'kirp'; A[2].name = 'gozBuyuk';
   ge.morphAttributes.position = A; ge.morphTargetsRelative = true;
   void gozAraX;
 }
@@ -169,6 +186,14 @@ function yuzDokusu(b, o) {
   }
   if (o.ruj) { const [cx, cy] = P(u.agiz, 0, 0); x.globalCompositeOperation = 'multiply'; x.globalAlpha = 0.75; x.fillStyle = RUJ[o.ruj];
     x.beginPath(); x.ellipse(cx, cy, 0.0205 * S, 0.0085 * S, 0, 0, 7); x.fill(); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; }
+  // yaş: alın çizgileri, kaz ayağı, burun-dudak kıvrımı
+  if (o.yas > 0.05) {
+    x.strokeStyle = 'rgba(90,55,40,' + (0.28 * o.yas) + ')'; x.lineWidth = Math.max(1, 0.0012 * S);
+    const orta = { x: (u.gL.x + u.gR.x) / 2, y: (u.gL.y + u.gR.y) / 2 };
+    for (let i = 0; i < 3; i++) { const [a1, b1] = P(orta, -0.03, 0.045 + i * 0.009), [a2, b2] = P(orta, 0, 0.049 + i * 0.009), [a3, b3] = P(orta, 0.03, 0.045 + i * 0.009); x.beginPath(); x.moveTo(a1, b1); x.quadraticCurveTo(a2, b2, a3, b3); x.stroke(); }
+    for (const [g, s] of gozler) for (let i = -1; i <= 1; i++) { const [a1, b1] = P(g, s * 0.016, i * 0.004), [a2, b2] = P(g, s * 0.024, i * 0.007); x.beginPath(); x.moveTo(a1, b1); x.lineTo(a2, b2); x.stroke(); }
+    for (const s of [-1, 1]) { const [a1, b1] = P(u.burun, s * 0.012, 0.0), [a2, b2] = P(u.agiz, s * 0.026, 0.004), [a3, b3] = P(u.agiz, s * 0.028, -0.01); x.lineWidth = Math.max(1.2, 0.0018 * S); x.beginPath(); x.moveTo(a1, b1); x.quadraticCurveTo(a2, b2, a3, b3); x.stroke(); }
+  }
   if (o.biyikGolge) { const [cx, cy] = P(u.agiz, 0, 0.01); x.fillStyle = 'rgba(60,40,30,.18)'; x.beginPath(); x.ellipse(cx, cy + 0.02 * S, 0.035 * S, 0.03 * S, 0, 0, 7); x.fill(); }
   const tx = new THREE.CanvasTexture(c); tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; return tx;
 }
@@ -309,7 +334,7 @@ function kiyafetGiydir(ad, b, root, body, o) {
   const kabuk = (tip, kal) => { const m = new THREE.SkinnedMesh(kabukGeometri(ad, b, body, tip, kal), kumasMat(tip)); m.bind(body.skeleton, body.bindMatrix); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; body.parent.add(m); return m; };
   kabuk('ust', o.ceket ? 0.016 : 0.01);
   if (!o.elbise) kabuk('alt', 0.009);
-  else { const e = new THREE.Mesh(etekGeometri(b, body), kumasMat('etek', true)); e.castShadow = true; const pel = root.getObjectByName('pelvis'); root.updateMatrixWorld(true); pel.attach(e); }
+  else { const e = new THREE.Mesh(etekGeometri(b, body), kumasMat('etek', true)); e.name = 'etek'; e.castShadow = true; const pel = root.getObjectByName('pelvis'); root.updateMatrixWorld(true); pel.attach(e); }
 }
 
 // ---------------------------------------------------------------- iskelet ve poz
@@ -356,6 +381,7 @@ export function makeHuman(def, ekstra) {
   const TEN = [0xfbe0cc, 0xf1c9a5, 0xe0ac80, 0xc48a5c, 0xe8bc94, 0xd9a47a];
   const o = {
     ten: def.ten || TEN[(R() * TEN.length) | 0], allik: def.allik !== undefined ? def.allik : (fem ? 1 : 0), far: def.far || 0, ruj: def.ruj || 0,
+    yas: def.yas !== undefined ? def.yas : ([0xd9d6d0, 0x9a948c, 0xdcd8d2, 0xb9b6b0].includes(def.sac) ? 0.8 : 0),
     liner: !!def.liner, kirpik: def.kirpik !== undefined ? def.kirpik : (fem ? 1 : 0),
     ust: def.renk, alt: def.alt || (fem ? 0x2a2a30 : 0x22222a), ayakkabi: 0x1a1a1e, elbise: def.elbise !== undefined ? def.elbise : (fem && !ek.includes('pantolon')),
     kravat: ek.includes('kravat'), onluk: ek.includes('onluk'), ceket: ek.includes('kravat') || ek.includes('ceket')
@@ -391,8 +417,17 @@ export function makeHuman(def, ekstra) {
   if (ekstra && ekstra.aksesuar) { const a = ekstra.aksesuar; a.scale.setScalar(0.5); kemigeTak(head, a, new THREE.Vector3(0, ustY - 0.115, -0.01)); }
   // vücut oranı: "süper kahraman" oranlarını yumuşat
   const bq = {}; for (const n in bones) bq[n] = bones[n].quaternion.clone();
-  for (const s of ['l', 'r']) { bones['upperarm_' + s].scale.set(1, 0.86, 0.86); bones['thigh_' + s].scale.set(1, 0.92, 0.92); }
-  bones.spine_03.scale.set(fem ? 0.93 : 0.87, 1, fem ? 0.93 : 0.88);
+  // vücut tipi: oyuncu için profilden, öbür karakterler için anahtardan türetilir
+  const vu = Object.assign({}, def.vucut);
+  for (const k of VUCUT) if (vu[k] === undefined) vu[k] = def.anahtar === 'oyuncu' ? 0 : (R() * 2 - 1) * 0.45;
+  const kilo = 1 + vu.kilo * 0.16, omuz = 1 + vu.omuz * 0.1, kalca = 1 + vu.kalca * 0.14, gogus = 1 + vu.gogus * (fem ? 0.14 : 0.07);
+  const s3x = (fem ? 0.9 : 0.86) * omuz, s3z = (fem ? 0.88 : 0.86) * gogus;
+  bones.spine_01.scale.set(kilo * (1 + (kalca - 1) * 0.6), 1, kilo);
+  bones.spine_03.scale.set(s3x, 1, s3z);
+  bones.neck_01.scale.set(1 / (kilo * s3x), 1, 1 / (kilo * s3z));          // baş büyümesin
+  for (const s of ['l', 'r']) { bones['upperarm_' + s].scale.set(1, 0.84 * kilo, 0.84 * kilo); bones['thigh_' + s].scale.set(1, 0.9 * kilo * kalca, 0.9 * kilo * kalca); }
+  const boy = 1 + vu.boy * 0.06; root.scale.setScalar(boy);
+  const etek = root.getObjectByName('etek'); if (etek) etek.scale.set(kilo * kalca, 1, kilo * kalca);
   // dinlenme pozu: kollar yanlara iner
   const Z = new THREE.Vector3(0, 0, 1), X = new THREE.Vector3(1, 0, 0);
   const poz = (t, nefes) => {
@@ -428,6 +463,6 @@ export function makeHuman(def, ekstra) {
     dunyaDondur(head, new THREE.Vector3(0, 1, 0), Math.sin(t * 0.37 + kirpT) * 0.08, headQ);
   };
   g.userData.morph = morph; g.userData.insan = true; g.userData.head = new THREE.Object3D();
-  g.userData.yuzY = b.L.gozY;
+  g.userData.yuzY = b.L.gozY * boy;
   return g;
 }

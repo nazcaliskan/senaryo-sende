@@ -52,7 +52,7 @@ export function resize() {
 export function buildMe() {
   if (!renderer) return; const keep = me ? me.userData.s : 0.001; if (me) scene.remove(me);
   me = makeChar({ anahtar: 'oyuncu', renk: profil.renk, sac: profil.sac, fem: profil.hitap === 'h', ten: profil.ten, goz: profil.goz, sacModel: profil.sacModel, kas: profil.kas, kirpik: profil.kirpik, ruj: profil.ruj, far: profil.far, allik: profil.allik, liner: profil.liner, aks: profil.aks, yasli: false,
-    yuz: profil.yuz, sakal: profil.sakal, ek: profil.hitap === 'b' ? ['ceket'] : [] });
+    yuz: profil.yuz, vucut: profil.vucut, yas: profil.yas, sakal: profil.sakal, ek: profil.hitap === 'b' ? ['ceket'] : [] });
   me.position.set(0, 0, 0.2); scene.add(me); me.userData.s = keep; me.scale.setScalar(keep); me.visible = keep > 0.02;
 }
 
@@ -179,8 +179,16 @@ export function renderFrame(t, dt) {
   const hp = new THREE.Vector3(), hl = new THREE.Vector3();
   if (S.creating) {
     const yY = me && me.userData.yuzY ? me.userData.yuzY : 1.66;
-    if (yakin) { if (portrait) { hp.set(0, yY + 0.02, 0.82); hl.set(0, yY - 0.09, 0.2); } else { hp.set(0.2, yY, 0.8); hl.set(0.2, yY - 0.02, 0.2); } }
-    else if (portrait) { hp.set(0, 1.45, 3.1); hl.set(0, 0.62, 0.2); } else { hp.set(0.55, 1.35, 2.6); hl.set(0.55, 1.0, 0.2); }
+    // Avatar, panelin kapatmadığı alana sığdırılır: dikey ekranda panelin üstüne, yatayda soluna.
+    const kart = document.querySelector('#profil .pcard'), r = kart ? kart.getBoundingClientRect() : null, W = innerWidth, H = innerHeight;
+    const ustAlan = portrait && r ? Math.max(H * 0.3, r.top) : H, solAlan = !portrait && r ? Math.max(W * 0.4, r.left) : W;
+    const tanF = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const hedefBoy = yakin ? 0.42 : 2.05, gorunur = hedefBoy * H / ustAlan, d = gorunur / 2 / tanF;
+    const merkezY = yakin ? yY - 0.03 : yY * 0.53;
+    camera.setViewOffset(W, H, portrait ? 0 : (W - solAlan) / 2, portrait ? (H - ustAlan) / 2 : 0, W, H);
+    hp.set(0, merkezY + (yakin ? 0.02 : 0.15), 0.2 + d); hl.set(0, merkezY, 0.2);
+  } else if (camera.view && camera.view.enabled) camera.clearViewOffset();
+  if (S.creating) {
   } else if (!S.playing) {
     hp.set(Math.sin(t * 0.25) * 1.4, (portrait ? 1.7 : 1.6) + Math.sin(t * 0.6) * sway, portrait ? 5.6 : 5.0); hl.set(0, portrait ? 0.95 : 1.12, -1.2);
   } else {

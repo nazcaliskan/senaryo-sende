@@ -41,7 +41,7 @@ export const istenenKalite = () => (ayar.kalite === 'yuksek' || ayar.kalite === 
 export function kaliteUygula() {
   if (!has3d) return Promise.resolve(false);
   const k = istenenKalite(); setKalite(k);
-  return yukleniyorken(modelleriYukle(k).then(ok => { if (ok) rebuildChars(); return ok; }));
+  return yukleniyorken(modelleriYukle(k).then(ok => { if (ok) { rebuildChars(); if (S.creating) document.querySelector('#pTabs .sel')?.click(); } return ok; }));
 }
 const modellerHazir = kaliteUygula();
 onKalite(kaliteUygula);

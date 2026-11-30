@@ -166,3 +166,9 @@ html, body { height: var(--vvh, 100%); }
 }
 #cevrimdisi { top: auto; bottom: max(64px, calc(env(safe-area-inset-bottom) + 56px)); transition: opacity .4s; }
 #cevrimdisi.gizle { opacity: 0; }
+
+/* Avatar ekranı: önizle */
+.pust { display: flex; justify-content: center; gap: 8px; margin-bottom: 4px; } .pust .yakinb { margin: 0; }
+#profil.kucuk .pcard { max-height: 132px !important; overflow: hidden; }
+#profil.kucuk .pcard > :not(h2):not(.pust) { display: none; }
+@media (max-width: 820px) { .pcard { max-height: 50vh; } }
