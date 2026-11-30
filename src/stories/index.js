@@ -2,7 +2,7 @@
 import yali from './yali/index.js';
 import ekip from './ekip/index.js';
 import fal from './fal/index.js';
-import racon from './racon.js';
+import racon from './racon/index.js';
 import masa from './masa.js';
 import gece from './gece.js';
 
