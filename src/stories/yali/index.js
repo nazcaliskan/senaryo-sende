@@ -4,6 +4,7 @@ import { bolum3, cast as cast3 } from './bolum3.js';
 import { bolum4, cast as cast4 } from './bolum4.js';
 import { bolum5, cast as cast5 } from './bolum5.js';
 import { bolum6, cast as cast6 } from './bolum6.js';
+import { bolum7, cast as cast7 } from './bolum7.js';
 import { sonlar } from './sonlar.js';
 
 // Yalıdaki Sır · 1. sezon planı: SEZON1_YALIDAKI_SIR.md
@@ -17,5 +18,5 @@ export default { id: 'yali', ad: 'Yalıdaki Sır', tur: 'Yalı draması', sure: 
     bolum1,
     { ad: 'Kriz', ...bolum2, cast: cast2 },
     { ad: '1984', ...bolum3, cast: cast3 }, { ad: 'Kayıp', ...bolum4, cast: cast4 }, { ad: 'Dosya', ...bolum5, cast: cast5 }, { ad: 'İhanet', ...bolum6, cast: cast6 },
-    { ad: 'Yangın' }, { ad: 'Müzeyyen' }, { ad: 'Hesap' }, { ad: 'Vasiyet' }
+    { ad: 'Yangın', ...bolum7, cast: cast7 }, { ad: 'Müzeyyen' }, { ad: 'Hesap' }, { ad: 'Vasiyet' }
   ] }] };
