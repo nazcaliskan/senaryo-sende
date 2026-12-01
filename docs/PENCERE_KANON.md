@@ -1,0 +1,205 @@
+# Karşı Pencere · yazılmış bölümler, bayraklar ve kanon
+
+Yeni bölüm yazan önce bunu, sonra `docs/YAZIM_REHBERI.md`'yi ve önceki bölüm dosyalarını okur.
+Her bölüm bitince özetini, bayraklarını ve kanona eklediği ayrıntıları buraya ekler.
+
+## Ölçerler
+aras, deniz, ege (iliskiler: kalp), nermin (güven). 0-5, başlangıç 2. Koşul: 'aras>=3'.
+
+## Karakterler ve kanon ayrıntıları
+- Oyuncu ({ad}): 28 yaşında, solak (elinin yanında mürekkep lekesi). Leylak Apartmanı 7 numaraya kiracı olarak taşındı
+  (babaannesi Saniye Hanım'ın eski dairesi; 11 yaşında son yazını burada geçirdi). İşi, evi, bir ilişkiyi bırakıp geldi.
+  Annesi Eskişehir'de (dört saatlik yol). Annenin sesli mesajı 3. bölüm sonuna kadar dinlenmedi.
+- Aras Yalın: karşı bina 3. kat, reklam müzikleri yazar, gece hep aynı yarım şarkıyı ("Karşı") çalar. Lacivert, dirsekleri
+  yamalı hırka. Sağ bileğinde ameliyat izi (11 yaşında bacağı kırıldı, bütün yaz alçıda). O yazın "Karşıdan" imzalı notlarının
+  öbür ucu. Buzdolabında oyuncunun çocukken katladığı kâğıt kuş; rafında sarı mandallarla dolu kavanoz. Dedesi Muammer'i
+  bakımevinde tutmak için dairesine Ege'nin şirketiyle satış vaadi imzaladı, Telve'nin dükkânının vekili olarak "evet" dedi.
+  Üç kere yanıp sönen lamba: iyi geceler (ya da "gel").
+- Deniz: Telve'nin sahibi (zemin kat, 11 yıl, kiracı). Her sabah altıda tebeşirle kara tahtaya yazar. Babaannesinin çentikli,
+  kulpu eğri bakır cezvesi kimseye yapılmaz. Kahve makinesinin adı Bülent (oyuncunun çocukken yakaladığı yengecin adı).
+  Aras'ın altı yaşından beri en yakın arkadaşı ("kardeşten çok"); 15 yaşında bir yaz ona âşıktı. Birikim zarfını Aras'a
+  vermek istedi. Telve adını Muammer koydu: "Her şey dibinde bir şey bırakır."
+- Ege Tunalı: oyuncunun ilk aşkı (17'de Topkapı'da tanıştılar, 7 yıl). Mimar. Dört yıl önce Lizbon'a gitti (babası felç),
+  annenin adresine 12 mektup yazdı, cevap gelmedi. "Bina dediğin yaşar; içindekiler gidince ölür." Sade, şekersiz kahve,
+  pencere kenarı. Kaşının üstünde yara izi. Çakıl taşı çevirir. Gözlüğünü kötü haberde siler. Sigarayı yakar, içmez.
+- Nermin Hanım: 2. kat 4 numara, yönetici (41 yıl). Kedisi Paşa (diyette). Paspas: "Sil". Hasır sepet, ucu çengelli bambu sırık.
+  1964'te 7 numarada oturuyordu; Muammer ipi gerdi, her gece mektup. Gönderilmemiş, pullu damgasız cevabı çekmecede.
+  "Ona inanma" notunu o yazdı. Dairesinde yedi saat, hepsi başka saat.
+- Muammer Bey: Aras'ın dedesi, bakımevinde, tekerlekli sandalye, bembeyaz bıyık, fötr. Her gece "iyi geceler, Nermin" der.
+- Kapıcı Hüsnü: bıyıklı, tahmin oyunu (yeni kiracı kaç ay kalır), kırmızı kapaklı tutanak defteri, eski minibüs.
+- Kaptan Bayram Bey: 1 numara, emekli vapur kaptanı, sabah beşte düdük. "Ben gemiden en son inerim."
+- Apartman: 1 Bayram, 2 boş, 3 üniversiteli ikizler, 4 Nermin, 5-6 Almanya'da (yazın gelirler), 7 oyuncu (malik Kâmil Bey,
+  Almanya), dükkân Telve (malik Muammer, vekili Aras). Çatı: taş teras, semaver. Karşı binada Aras.
+- Sokak: Moda'da dar yokuş, fırın, Remzi'nin bakkalı. İki binanın 3. katları arasında çamaşır ipi, ortasında tek sarı mandal.
+  Oyuncunun anahtarlığında ahşap sarı mandal. Babaannenin yaldızlı ince belli bardakları (her biri bir yıl; biri kırıldı).
+- Teneke kutu: o yazın notları. Son iki not: Aras'ın "yarın alçı çıkıyor, dokuzda kapında" ve oyuncunun gönderilmemiş
+  "Sonunu buldum! Mi, re, do, sonra yine mi." Kapağın içinde Saniye: "Bir gün geri dönersen, karşıya bak. Hâlâ bekliyor. S."
+
+## 1-3. Bölüm özeti
+1 Yeni Daire: taşınma, Deniz'in tahtası, taşan küvet, Aras'la yokuş, Ege'nin imzası, sepet, teneke kutu, çatı çayı,
+  "Ona inanma" notu. 2 Yanlış Anlama: Ege döner, sahilde 12 mektup, apartman toplantısı (oy), Aras'ın dairesi, yağmurda
+  Deniz-Aras zarf sahnesi, fırtına gecesi (Aras/Deniz/Nermin/Ege), Aras taşınıyor notu. 3 Son Şarkı: festival günü, Deniz'in
+  askıda kahve kavanozu, Nermin'in mektupları, kutudaki dört nota, iskelede Ege'nin iki bileti, eski Yıldız Sineması konseri.
+
+## Bayraklar (1-3)
+1: deniz_atisma/tabela_sende/deniz_soguk, alkis/karanlikta/perde, kendi_indi/husnu_cagirdi/boru_tamir, cocukluk_anlatti/
+  kova_flort/kira_dedi, sarki_sordu/yonetmelik/hala_sordu/aras_soguk, ege_soyledi/ege_sakladi/ip_sordu, sepet_aras/
+  sepet_deniz/sepet_merdiven, eski_not/yeni_not/deniz_mesaj/kutu_kapali, deniz_randevu/atki/deniz_fark/erken_indi.
+2: pencereye_davet/telve_davet/ikinci_yazi_sordu/cevap_yok, ege_kovuldu/ege_sarildi/ege_alay/ege_hesap, ege_el/bina_sordu/
+  mektup_kanit/sahilden_gitti, oy_hayir/oy_evet/oy_erteledi, kus_gordu/piyano_el/neden_evet, ege_semsiye/yuzlesti/
+  perde_cekti, gece_aras/gece_deniz/gece_nermin(+mektup_bulundu)/gece_ege, opucuk_aras/pencere_sirri/sir_yaklasti/
+  bekle_aras, opucuk_deniz/fal_bakti/deniz_itiraf(+pencere_sirri), opucuk_ege/ege_hayir/ege_bekle.
+3: neden_sordu/deniz_sordu/ege_suclandi/koli_yardim, kafe_kampanya/deniz_flort/deniz_ask_sordu/kafe_bos, muammer_davet/
+  mektup_posta/mektup_cekmece, son_not_gitti/son_not_cepte/kutu_deniz (+pencere_sirri), bilet_aldi/ege_vazgec/ege_veda,
+  iki_davet/davet_aras/davet_deniz/davet_yok, sahne_opucuk/mandal_verdi/stand_yardim, son_nota/muammer_sahne/
+  deniz_yaninda/disari_cikti, gece yarısı (sezon uzatmasıyla): yari_aras/yari_deniz/yari_ege/yari_nermin/yari_yalniz.
+
+## Sezon uzatması (10 bölüm) · plan
+3. bölümün final kararı 10. bölüme taşındı. 3. bölüm artık c8'de gece yarısı kararı (yari_*) ve c9 (son: true) ile biter:
+kapıya kırmızı mühürlü "riskli yapı" tebligatı asılır (60 gün içinde tahliye), Ege "bunu ben yapmadım" der, oyuncu annenin
+sesli mesajını sonunda dinler: "Ege'nin mektupları bende. On ikisi de. Yarın sabah oradayım."
+
+Mevsimler: 4 Ekim (lodos) · 5 Kasım (ilk soğuk) · 6 Aralık (yılbaşı) · 7 Ocak (kar) · 8 Şubat (14 Şubat, hastane) ·
+9 Mart-Nisan (erguvan) · 10 Mayıs (Hıdrellez gecesi, final).
+
+Gizem: riskli yapı başvurusunu kim yaptı? Çözüm: Kaptan Bayram Bey. Fırtına gecesi (2. bölüm) bodrum su aldı; kolondaki
+çatlağı gördü; ikizler ve herkes için, kimseye söylemeden belediyeye başvurdu (karısı 1999 depreminde Gölcük'te öldü, o
+denizdeydi). Kırmızı ringa: Ege/Defne (şirket), Nermin (Kâmil Bey'in vekili; 6. bölüm sonunda Bayram'ı korumak için
+yalandan üstlenir), Aras (paraya ihtiyacı var). Kilit deliller (hikâyenin `deliller`i): dilekce (4), catlak (5),
+vekalet (6, ringa), defne_listesi (7, Defne'yi aklar), basvuru_no (8), seyir_defteri (9). 10. bölümde doğru suçlama
+seyir_defteri ya da catlak+basvuru_no ile açılır.
+
+Yeni karakterler: anne (Annen; Eskişehir'den gelir, Ege'nin mektuplarını saklamıştı; babanın Almanya'dan gelip
+dönmeyen mektupları yüzünden), defne (Defne Aksoy, Ege'nin ortağı, otelin arkasındaki güç), lale (Lale, prodüktör, Aras'ın
+konservatuvardan düet arkadaşı; şarkıyı reklama ister), kerem (Kerem, Karaköy'de kavurucu "Kavruk"; Deniz'e ortaklık ve flört),
+memur (4. bölüm, belediye), bayram, husnu, muammer.
+
+Sonlar (sonlar.js, 10. bölümde): p_aras (klasik, sec_aras + aras>=4), p_deniz (klasik, sec_deniz + deniz>=4),
+p_ege (karanlik, sec_ege), p_nermin (sapma, sec_nermin), p_copcatan (komik, iki_davet ya da iki_not + sec_aras/sec_deniz),
+p_kendin (buruk, diğer her şey). Apartmanın kaderi 10. bölümde ayrı bir kararla (bina_*) yazılır.
+
+## 4. Bölüm · Lodos (bolum4.js) — yazıldı
+Ekim başı. Gece yarısı annen gelir (üç hafta önce de gelmiş, zile basamamış); Ege'nin 12 mektubunu açmadan saklamış, çünkü
+baban Almanya'dan dokuz yıl "bir yıl daha" diye mektup yazıp dönmemiş. Sabah mühürlü kapı önünde apartman; Nermin itiraz
+defteri açar (15 gün), Bayram Bey "Gemi su alıyorsa..." deyip bodrum penceresine bakar. Telve'de Defne Aksoy (Ege'nin ortağı,
+krem takım, tablet) düşük fiyat listesi getirir, zemin kat projede "lobi". Akşam toplantısı: ikizler korkuyor, Ege "önce
+doğruyu bilelim" der (bilirkişi, karot testi). Aras'ın satışı tapudaki şerh yüzünden dondu: ne gidebiliyor ne kalabiliyor;
+yeni işaret: lamba bir kere = bekle. Belediye (resmi_daire): başvuru fırtınanın ertesi şafağı 7.40'ta, elden, bütün bina için,
+ekinde bodrumun dibinden kolon fotoğrafı (delil dilekce). Lodosta oyuncunun makarası çıkar, ip kopar, sarı mandalı Deniz
+yakalar. Gece bodrumda el feneri; Ege bavuluyla 2 numaraya taşınır: şirket (Defne) iki ay önce 2 numarayı almış.
+Bayraklar: anne_sarildi/anne_kutu/anne_soguk, mektup_acti/mektup_kapali/mektup_ege, itiraz_nermin/bodrum_sordu/ege_sorgu,
+defne_sordu/defne_alay/cezve_as, belediye_ege/belediye_aras/belediye_nermin, toplanti_para/toplanti_ikiz/bayram_kapi,
+aras_kal/aras_para/aras_sitem, memur_guldu/memur_kizdi/memur_birak, ip_aras/ip_husnu/ip_kopuk. Delil: dilekce.
+Kanon: annen kaşığı saat yönünde çevirir, paltosunu yanlış ilikler; kırık mavi nazarlığı annen kırmıştı. Bodrumun anahtarı
+"üç kişide": Hüsnü, Nermin, bir de (Bayram). Deniz'in tahtası: "Bugünün kahvesi, inat" + kale çizimi.
+
+## 5. Bölüm · İlk Soğuk (bolum5.js) — yazıldı
+Kasım. İtiraz verildi; tahliye süresi bilirkişi raporuna kadar durdu (bilirkişi baharda). Ege 2 numarada bir aydır kiracı
+gibi yaşıyor; kombisi bozuk, sabahları duş için yukarı çıkar. Annenin adı Nuran (Ege eskiden "Nuran Hanım" derdi). Bodrum
+(mahzen): merdivenin arkasındaki kolonda çapraz çatlak, gemi tebeşiriyle işaretli, fırtına gecesinin tarihi ve küçük bir çapa
+(delil catlak, isteğe bağlı); bodrumun 3. anahtarı eski yöneticinin dairesinde kalmıştı: bir numara; çamurda dalga desenli
+lastik çizme izi. Telve'de Kerem (Karaköy, "Kavruk", sakallı, dövmeli; "ikinci koku asıl kokudur") Deniz'e Karaköy'de ortaklık
+ve dükkân anahtarı (bakır cezveli anahtarlık) bırakır. Lale (bakır saçlı prodüktör, Aras'ın konservatuvar düet arkadaşı)
+festival videosu (ikizler internete koydu, yüz binler izledi) üzerine şarkıyı banka reklamı için ister. Muammer Bey banyoda
+düşüp kalçasını kırdı, ameliyat ve özel bakım gerekiyor. Defne Ege'yi seviyor (Lizbon'da tanıştılar; Ege her binada makaralı
+bir pencere çizdi). Çatıda annen babanın tek kelimelik son mektubunu ("Geliyorum") gösterir; baban Köln'de aile kurmuş;
+"Saniye'nin dairesi... o daire benim yüzümden senin değil" cümlesi yarım. Kestane gecesi; Bayram Bey 1999'u anlatır
+(Yalova seferi, karısı Gölcük'te), dürbünle bodrum penceresine bakar, şapkasında sırma çapa. Son: kasımın son gecesi
+Telve'nin televizyonunda banka reklamı: "Müzik Aras Yalın, söyleyen Lale"; Aras lambayı bir, bir, bir yakar.
+Bayraklar: ege_kahvalti/ege_telve/ege_havlu, catlak_foto(+delil)/anahtar_sordu/iz_bakti, deniz_kiskanc/deniz_ozgur/
+kerem_dost, lale_kapi/lale_tanistir/lale_uyar, sarki_satma/sarki_senin/nota_hediye, defne_ege/defne_ask/defne_bodrum,
+anne_affet/anne_saniye/anne_git (anne_git: annen Eskişehir'e döndü), cati_deniz/cati_ege/cati_aras,
+bayram_sordu/bayram_sessiz/bayram_catlak.
+
+## 6. Bölüm · Yılbaşı (bolum6.js) — yazıldı
+Aralık. Reklam her yerde çalıyor (Remzi sesini kısar, Hüsnü reklamı sayar). Aras'ın zarfı: Muammer'in kalçasına platin, yürüteçle
+iki adım, "Nermin'e söyleyin"; ameliyatı bankanın parası ödedi; yeni işaret: lamba bir, bir, bir = özür. Lale'nin Cihangir
+stüdyosu (oda; piyanonun tozunda A ve L): Lale ile Aras on yıl önce bir otobüs durağında öpüşmüştü, Aras ona hiç şarkı
+yazmadı. Banka devam filmini Leylak'ta, gerçek ipte çekmek istiyor; para bilirkişiye. Telve'de Kerem (Deniz'e "ortak" der,
+kırmızı el örgüsü şal verdi). Ege: Kâmil Bey 14 yıl önce Nermin'e vekâlet vermiş (delil vekalet, mavi dosya). Yapay kar çekimi;
+kapıdaki mühür plastik çelengin arkasında. Defne gece yedi numaraya sütlü kahveyle gelir: fırtına sabahı 7.40'ta Lizbon-İstanbul
+uçağındaydı (iniş 8.15; uçuş kartı), fiyat listesini mühürden iki gün sonra hazırladı; "hesap makineleri daha az incinir".
+Annen ve Nermin ayva tatlısı yapar (Nermin annene Nuran der; düğün gecesi lokum, Paşa'nın ninesi). "Saniye'nin vasiyeti"
+anılır. Ege'nin yılbaşı hediyesi: Leylak'ın güçlendirme çizimi (çelik kuşaklar, makara ve ip korunmuş). Aras'ın hediyesi:
+yeni, sarı ahşap mandal ("her ip iki mandal taşır"); Ege'nin cebinde Moda sahilinden çakıl. Gece yarısı Nermin Telve'de
+herkesin önünde başvuruyu kendisinin yaptığını söyler (yalan; Bayram'ı koruyor), yöneticilikten istifa eder; kapıda Bayram'a
+sert bir bakış atar.
+Bayraklar: aras_affet/aras_kirgin/aras_yuz, cekim_evet/cekim_hayir/cekim_aras, yb_deniz/yb_ege/yb_bos, nermin_sorgu/
+vekalet_sakla/ege_birak (+delil vekalet), cekim_cik/cekim_kalabalik/cekim_kahve, defne_kapi/defne_cay/defne_dinle,
+hediye_aras/hediye_deniz/hediye_ege, dans_deniz/dans_ege/dans_aras, yb_opucuk/yb_el/yb_bekle.
+
+## 7. Bölüm · Kar (bolum7.js) — yazıldı
+Ocak, gerçek kar. Bina yöneticisiz; merdiven ampulü yanık, annen karanlık basamakta bileğini burktu. Nermin'in kırmızı
+kapaklı aidat defterinin son sayfası: "Bu binada son yalanım." Yeni yönetici seçimi (yonetici_*; Bayram defteri reddeder:
+"ellerim bu deftere layık değil"). Nermin kapıyı açmıyor; kapı_koru seçilirse: "Bir kere daha suçlanmayı kaldıramayacak
+birini koruyorum". Telve karda açık (tahta: "kar tatili yok" -> karın altında "yok"); Deniz bir haftalığına Karaköy'e
+(Kerem'in dükkânı, bir ay bedava deneme) gidecek. Defne karda yokuşu yürüyerek çıkar, sütlü kahve ister; fiyat listesi
+ve e-posta zinciri (haberi emlakçıdan, mühürden öğrendiler; delil defne_listesi, isteğe bağlı). Aras dedesinin 1931 yapımı
+piyanosunu Kadıköy'deki yeni, deniz gören bakımevine taşıtır; piyanonun arka kapağından zarf düşer: "Nermin'e. Tam."
+Eylül 1965 — şarkının gerçek sonu (zarf_nermin: oyuncu Nermin'e götürecek / zarf_muammer: Aras dedesine / zarf_acik:
+çalındı, soru gibi biten bir son). Piyano buzlu yokuştan Hüsnü'nün katranlı gemi halatıyla indirilir. Kartopu savaşı
+(Kerem ve Ege iki takım). Ege'ye Defne ültimatom verdi: proje ya da ortaklık (ege_istifa: istifa e-postasını gönderdi).
+Ege'nin babası felçten beri ilk kez "Ege" dedi. Lale'nin ayarladığı Viyana teklifi: bir film müziği, bir yıl, mayıs başı.
+Annen: "Gidiyorum diyen insana gitme demek de bir hak." Gece vapuru (iskele): Deniz babaannesinin cezvesiyle Karaköy'e
+(deniz_dur: gitmedi; deniz_yolcu: gitti, "Kokladım"; deniz_vapur: oyuncu da gitti, Kerem'in dükkânına girmedi, taksiyle döndü).
+Son: Bayram Bey gece yarısı bodrum kapısında karda baygın; "Kolona bakmaya geldim. Kar ağırlık yapar."; iç cebinde tuzlu
+suyla kararmış deri bir defter.
+Bayraklar: yonetici_sen/yonetici_bayram/yonetici_nermin, kapi_yemek/kapi_bekle/kapi_koru, kar_adam/kar_kal/kar_kerem,
+liste_bak(+delil)/liste_ege/liste_yok, zarf_nermin/zarf_muammer/zarf_acik, halat_aras/halat_ege/halat_herkes,
+ege_istifa/ege_kal/kartopu, viyana_git/viyana_kal/viyana_konus, deniz_dur/deniz_yolcu/deniz_vapur.
+
+## 8. Bölüm · On Dört Şubat (bolum8.js) — yazıldı
+Şubat. Bayram yoğun bakımda (hipotermi, kalp; 78 yaşında). Seyir defterinin kapağında bir vapur adı ve 1983; son sayfa
+(defter_ac): fırtına tarihi, "bodrum", "su", iki kere çizili "çocuklar". Nermin hastaneye gelir (yılbaşından beri ilk kez dışarıda,
+Ege getirdi): 1999'da Gölcük'ten dönen Bayram şapkasını denize atmak istemişti, Nermin tuttu; "bir kere daha suçlanırsa...".
+Muammer zatürreyle göğüs servisinde; Aras üç gecedir başında, bıyığını her sabah tarıyor; yürütecinde sarı kurdele. Muammer
+zarfı 1965'te "Nermin'in yerine" piyanonun karnına koymuş; karısına "piyanonun içinde hiçbir şey yok" demiş. Muammer'in tek
+isteği: Nermin'le evlenmek (soz_muammer). Son bir soru: "beni bekledin mi?" Hastane bahçesi: Aras Viyana sözleşmesini mart
+başında imzalamalı; Lale "bitmiş bir şarkıyı sever gibi" seviyor. Annen vasiyeti anlatır: Saniye 7 numarayı torununa
+bırakmış; annen (vekâletle) babanın borçları yüzünden altı yıl önce Kâmil Bey'e satmış. Saniye'nin mektubu: "Bu daire senin.
+Ama asıl sana bıraktığım daire değil; pencere. O ipi bırakma." Telve'de askıda kalp; Kerem'in Karaköy sözleşmesi (mart başı);
+harmanın adı (telve_isim: Tavandaki Leke / telve_kerem: Kavruk ve Telve / telve_karar: Deniz "Karşıdan" yazar). On dört şubat
+daveti: Aras (Kadıköy bakımevinde konser, şarkının sonu), Deniz (gece yarısı çatı, saçları açık), Ege (2 numarada makarna,
+Lizbon ve 2 numaranın anahtarları; Ege'nin babası "kızı buldun mu" diyor), ya da hiçbiri (Hüsnü'yle çay; Hüsnü'ye Nermin'den
+not). İtiraz dosyasında başvuru formunun kayan gri bandı: "Daire bir" (delil basvuru_no). Bilirkişi raporu: bina kesin riskli;
+güçlendirme ya da yıkım, 90 gün; son toplantı 5 Mayıs, Hıdrellez. Şirket 2, 3 (ikizlerin babası), 5, 6'yı aldı: 4 oy. Kalan:
+Bayram (1), Nermin (4), dükkân (Aras), 7 (Kâmil/Nermin vekil/kiracı). Son: Bayram uyanır, "Nermin yalan söyledi, benim için.
+Başvuruyu..." derken monitör öter.
+Bayraklar: defter_geri/defter_husnu/defter_ac, nermin_bayram/nermin_muammer/nermin_yalniz, soz_muammer/itiraf_soyle/son_sor,
+lale_sor/karar_aras/aras_el, vasiyet_affet/vasiyet_kizgin/vasiyet_oku, telve_isim/telve_kerem/telve_karar,
+davet14_aras/davet14_deniz/davet14_ege/davet14_yok, form_bak(+delil basvuru_no)/form_guven/form_nermin,
+sevgili_itiraf/sevgili_opucuk/sevgili_bekle.
+
+## 9. Bölüm · Erguvan (bolum9.js) — yazıldı
+Mart sonu-nisan. Bayram üç dakikalık kalp durmasından döner, haftalarca konuşamaz. Aras Viyana sözleşmesine lambayla karar
+bırakır (bir kere imzala / üç kere yırt / hiç: kendi karar verir; aras_imza: Viyana'ya 10 Mayıs). Deniz'in Karaköy sözleşmesi
+(deniz_imza: haziranda taşınma; deniz_yirt: Kerem sözleşmeyi bırakır, Deniz çerçeveletir; deniz_ortak: "Kiracı Kavruk, ortak
+Telve"). Lale veda eder, Viyana'ya gider; on yıllık kaset (A ve L): kaydın sonunda yirmi yaşındaki Aras: "Bir gün karşıdaki
+dönerse, bunu ona çalacağım. Sonunu o bilir." Belediye Ege'nin güçlendirme projesini uygulanabilir bulur (mavi mühür); Defne'nin
+4 oyu kararı belirleyecek; bir yatırımcı (gri takım) yokuşta. Defne'ye sebep (defne_ikna / ege_halletsin / ortak_kumbara:
+şirketin dairelerini sakinler bir kavanozla alsın). Moda iskelesinde Bayram'ın bankı (B ve N oyuğu; karısı Nevin): seyir
+defteri fırtına sayfası: "Gece yarısı. Lodos. Bodrum su aldı. Hüsnü kova taşıyor. Kolon. Çatlak uzamış. Tebeşirle işaretledim.
+Çocuklar uyuyor. Haber verilecek. Sabah. Elden. Kaptan en son iner." + "Yedi kırk. Belediye. Yapıldı." + çapa (delil
+seyir_defteri, defter_oku) / bayram_anlatti (Hıdrellez'de herkesin önünde anlatacak) / defter_nermin. Muammer'in mendili
+(Nermin işlemiş, N ve M) ve 1965'te Kapalıçarşı'dan aldığı yüzük; Hıdrellez'de soracak (dugun_plan / dugun_sonra /
+nermin_cevap). Annen Eskişehir'deki evi satıp 7 numarayı Kâmil Bey'den almak ister (anne_ev / anne_hayir / anne_birlikte);
+Kâmil Bey kararını Hıdrellez toplantısında verecek. Hüsnü'nün kapıcı dairesi (projede bodrum depo olacak), Saniye'nin
+verdiği yaldızlı bardak. Erguvan gecesi Deniz ile Ege kavga eder ("Sen dört yıl gittin, ben on bir yıl kaldım"). Son:
+Hıdrellez arifesi, mandalda üç not: Aras, Deniz (D.), Ege (E.) — hepsi "yarın gece gül ağacının altında" (fırının yanındaki
+bahçe, Saniye'nin diktiği gül; Hüsnü budayıp kurdele bağladı).
+Bayraklar: aras_imza/aras_yirt/aras_kendi, deniz_imza/deniz_yirt/deniz_ortak, lale_saril/lale_emanet/lale_soguk,
+defne_ikna/ege_halletsin/ortak_kumbara, defter_oku(+delil)/bayram_anlatti/defter_nermin, dugun_plan/dugun_sonra/nermin_cevap,
+anne_ev/anne_hayir/anne_birlikte, husnu_soz/husnu_gercek/husnu_saka, kavga_deniz/kavga_ege/kavga_aras.
+
+## 10. Bölüm · Hıdrellez (bolum10.js) — yazıldı (sezon finali)
+5 Mayıs. Sabah (sabah_bayram: Bayram düdüğünü oyuncuya emanet eder). İkindi: babaannenin adına gül ağacına emanet
+(emanet_bardak / emanet_kutu / emanet_nazarlik; Saniye her Hıdrellez ağacın dibine bir şey gömermiş, bir yıl ikinci sarı
+mandalı). Telve'de son toplantı; Kâmil Bey (yeşil fötr, tüy) Almanya'dan gelir, oyunu "kiracım ne derse o, ama önce gerçeği
+söylesin" diye gerçeğe bağlar. Gizemin çözümü (j3a; route: seyir_defteri / bayram_anlatti / basvuru_no delili varsa açılır):
+Bayram itiraf eder (gercek). Yanlış suçlamalar: Nermin (yalan masada kalır), şirket, ya da kimse. Oylama (j4): bina_guclendir
+(gercek / defne_ikna / ortak_kumbara / ege>=4 ise kazanır, aksi hâlde 4-4 ve belediye yıkım kararı verir; Ege "yeniden yapım
+bizim kararımız olur" der), bina_otel (satış, lobide cam fanusta makara ve mandal), bina_yeniden (bir yıl, kat karşılığı,
+aynı sakinler; Telve bir yıl Karaköy'de). Hüsnü kalır. Toplantıdan sonra kiminle çıkıldığı (cik_*), gül ağacı (Muammer'in
+piyanosu, Nermin'in dantel tacı dugun_plan ise), dilek (iki_not / tek_not / not_yok), son karar (sec_*) ve sonlar.
+Sonlar sonlar.js'de sezona göre yeniden yazıldı (kimlik, ad, ödül, end aynı); p_copcatan ve p_nermin mekânı 'bahce'
+(gül ağacı) oldu; çöpçatan sonunun koşulu iki_not (3. bölümdeki iki_davet artık kullanılmıyor).

@@ -1,8 +1,8 @@
 import { N } from '../_ortak.js';
-import { sonlar } from './sonlar.js';
 
 // Karşı Pencere · 1. Sezon · Bölüm 3: "Son Şarkı"
-// Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Bu bölümde `son: true` yok; bölüm sezonun sonlarıyla (`end`) biter.
+// Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Sezon 10 bölüme uzatıldı: final kararı ve sonlar 10. bölüme taşındı;
+// bu bölüm gece yarısı kararıyla (c8) ve c9'daki `son: true` düğümüyle biter.
 //
 // MEKÂNLAR: 'apartman' (yedi numara, Nermin Hanım'ın dairesi; c1, c3, c4), 'kafe' (Telve; c2), 'iskele' (Moda iskelesi; c5),
 //   'gazino' (festival gecesi eski Yıldız Sineması: koltukları sökülmüş salon, sahnede eski bir piyano; c6, c7, c8).
@@ -16,8 +16,8 @@ import { sonlar } from './sonlar.js';
 // Bu bölümün bayrakları: neden_sordu / deniz_sordu / ege_suclandi / koli_yardim, kafe_kampanya / deniz_flort / kafe_bos /
 //   deniz_ask_sordu, muammer_davet / mektup_posta / mektup_cekmece, son_not_gitti / son_not_cepte / kutu_deniz,
 //   bilet_aldi / ege_vazgec / ege_veda, iki_davet / davet_aras / davet_deniz / davet_yok, son_nota / deniz_yaninda /
-//   disari_cikti / muammer_sahne, sec_aras / sec_deniz / sec_ege / sec_nermin / sec_yalniz.
-// Sonların yönlendirmesi: sonlar.js başındaki açıklama.
+//   disari_cikti / muammer_sahne, gece yarısı: yari_aras / yari_deniz / yari_ege / yari_nermin / yari_yalniz.
+// Sonların yönlendirmesi 10. bölümde (sonlar.js başındaki açıklama).
 
 export const cast = {
   husnu: { ad: 'Kapıcı Hüsnü', renk: 0x5a4a32, sac: 0x3a3a3a, ek: ['biyik'] },
@@ -441,26 +441,51 @@ export const bolum3 = {
       [N, 'Bütün bu üç haftayı düşünüyorsun. Bir kırık bardak, taşan bir küvet, bir sepet, bir teneke kutu, bir oy, bir fırtına, bir ip. Ve hepsinin başında, ortasında ve sonunda, iki pencere.'],
       [N, 'Gece yarısı. Bir yerde Aras, bir yerde Deniz, bir yerde Ege.'],
       [N, 'Bir yerde senin kendi pencerene dönen boş bir yokuş. Bu gece nereye gidiyorsun?']],
-      ipucu: 'Son karar. Kalbin kimi seçerse seçsin, o kalp de seni seçmiş olmalı. Ölçerlerin seni nereye taşıyacağını biliyor.',
+      ipucu: 'Gece yarısı kime gidersen, bu gecenin sonunu onunla göreceksin. Ama bu gece henüz bir son değil; sabah, bu sokağa başka bir kapıdan girecek.',
       choices: [
-        { t: 'Aras’a git. İpin öbür ucuna.', to: 'yon', set: 'sec_aras', if: 'aras>=3' },
-        { t: 'Deniz’e git. Bakır cezvenin başına.', to: 'yon', set: 'sec_deniz', if: 'deniz>=3' },
-        { t: 'Ege’ye git. İskeleye. Sabah dörtte motor var.', to: 'yon', set: 'sec_ege', if: 'ege>=3' },
-        { t: 'Nermin Hanım’ın koluna gir, onu Muammer Bey’e götür', to: 'yon', set: 'sec_nermin', if: 'muammer_davet' },
-        { t: 'Kimseye gitme. Yokuşu çık, kendi pencerene dön.', to: 'yon', set: 'sec_yalniz' }] },
+        { t: 'Aras’a git. İpin öbür ucuna.', to: 'c9', set: 'yari_aras', guven: { aras: +1 }, if: 'aras>=3' },
+        { t: 'Deniz’e git. Bakır cezvenin başına.', to: 'c9', set: 'yari_deniz', guven: { deniz: +1 }, if: 'deniz>=3' },
+        { t: 'Ege’ye git. İskeleye. Sabah dörtte motor var.', to: 'c9', set: 'yari_ege', guven: { ege: +1 }, if: 'ege>=3' },
+        { t: 'Nermin Hanım’ın koluna gir, onu Muammer Bey’e götür', to: 'c9', set: 'yari_nermin', guven: { nermin: +1 }, if: 'muammer_davet' },
+        { t: 'Kimseye gitme. Yokuşu çık, kendi pencerene dön.', to: 'c9', set: 'yari_yalniz' }] },
 
-    // ---------- Yönlendirme ----------
-    yon: { route: [['sec_ege', 'p_ege'], ['sec_nermin', 'p_nermin'], ['iki_davet', 'yon_komik'], ['sec_aras', 'yon_aras'], ['sec_deniz', 'yon_deniz'], ['', 'p_kendin']] },
-    yon_komik: { route: [['sec_yalniz', 'p_kendin'], ['', 'p_copcatan']] },
-    yon_aras: { route: [['aras>=4', 'p_aras'], ['', 'p_kendin']] },
-    yon_deniz: { route: [['deniz>=4', 'p_deniz'], ['', 'p_kendin']] },
-
-    // ---------- Sonlar (metinleri sonlar.js içinde) ----------
-    p_aras: { ...sonlar.p_aras },
-    p_deniz: { ...sonlar.p_deniz },
-    p_kendin: { ...sonlar.p_kendin },
-    p_ege: { ...sonlar.p_ege },
-    p_copcatan: { ...sonlar.p_copcatan },
-    p_nermin: { ...sonlar.p_nermin }
+    c9: { set: 'sokak', mood: 'gece', bolum: 'Gece yarısını yirmi geçe', on: ['husnu', 'ege', 'aras?yari_aras', 'deniz?yari_deniz', 'nermin?yari_nermin'], son: true, lines: [
+      [N, 'Balkon merdivenini çıkıyorsun. Aras en üst basamakta, elinde iki kâğıt, senin notların. Yanına oturuyorsun; basamak ikiniz için dar, tabure gibi.', 'yari_aras'],
+      [N, 'Aras konuşmuyor. Elini uzatıyor, avucu yukarı. Elini koyuyorsun. Aşağıda boş salonda piyano, kapağı açık, sizi dinliyor gibi.', 'yari_aras'],
+      [N, 'Tezgâhın başına gidiyorsun. Deniz cezveyi ocaktan alıyor, iki fincana bölüyor. Kimin için olduğunu şimdi söylüyor: “Senin için. Hep senin içindi.”', 'yari_deniz'],
+      [N, 'Fincanlar tokuşmuyor. Deniz’in parmakları fincanın üstünden seninkilere geçiyor ve orada kalıyor. Duvardaki cezvelerin yarısı kolide, yarısı sizi izliyor.', 'yari_deniz'],
+      [N, 'Yokuştan iskeleye iniyorsun. Ege iskelenin ucunda, trençkotu omzunda. Seni görünce ayağa kalkmıyor; yanındaki tahtaya vuruyor iki kere. Otur.', 'yari_ege'],
+      [N, 'Oturuyorsun. Su siyah, adalar uzakta birer avuç ışık. Ege bir çakıl arıyor, bulamıyor, elini senin elinin yanına koyuyor. Değdirmeden.', 'yari_ege'],
+      [N, 'Nermin Hanım’ın koluna giriyorsun. Salonu boydan boya geçiyorsunuz; sökülmüş koltukların izlerinin üstünden, altmış yılın üstünden.', 'yari_nermin'],
+      [N, 'Muammer Bey sandalyesinde dikleşiyor. Nermin Hanım önünde duruyor. İkisi de bir şey söylemiyor. Muammer Bey elini kaldırıyor ve havada, görünmez bir mandala dokunur gibi duruyor.', 'yari_nermin'],
+      [N, 'Yokuşu tek başına çıkıyorsun. Festival ışıkları birer birer sönüyor. Apartmanın kapısına geldiğinde anahtarı arıyorsun; anahtarlıktaki ahşap mandal parmaklarına takılıyor.', 'yari_yalniz'],
+      [N, 'Yukarıda, iki pencere arasında, ip karanlıkta bile seçiliyor. Bir gece kimseye gitmemek de bir yere gitmektir. Bunu ilk kez düşünüyorsun.', 'yari_yalniz'],
+      [N, 'Sonra bir ses bu gecenin üstüne bir bıçak gibi iniyor. Hüsnü Efendi’nin sesi. Yokuşun başından, nefes nefese, adını değil, binanın adını bağırıyor.'],
+      [N, 'Leylak! Leylak Apartmanı!'],
+      [N, 'Herkes sokağa dökülüyor. Sinemanın kapısından, Telve’nin tezgâhından, iskele yolundan. Hüsnü Efendi apartmanın kapısının önünde durmuş, elindeki el fenerini kapıya tutuyor.'],
+      [N, 'Kapının camına, tam pirinç tokmağın üstüne, bir kâğıt yapıştırılmış. Beyaz, resmî, köşesinde kırmızı bir mühür. Mühür fener ışığında ıslak gibi parlıyor.'],
+      ['husnu', 'Ben sinemadaydım. Bir saat önce yoktu bu. Ben kapıyı kilitledim, kâğıt yoktu.'],
+      ['husnu', 'Belediyeden adam gece yarısı mı gelir? Gelmez. Biri getirdi. Biri astı.'],
+      [N, 'Kâğıdı okuyorsun. Satırlar kısa, kelimeler uzun. Riskli yapı tespiti. Bina, deprem yönetmeliğine göre riskli bulunmuştur.'],
+      [N, 'Malikler ve kiracılar, tebliğden itibaren altmış gün içinde binayı tahliye etmekle yükümlüdür. Altında bir imza, bir tarih, bir dosya numarası.'],
+      [N, 'Altmış gün. Hüsnü Efendi’nin tahmin oyununda kimse bu kadar kısa bir süre söylememişti.'],
+      [N, 'Arkandan ayak sesleri. Ege. Trençkotu omzundan kaymış, yüzü fener ışığında bembeyaz. Kâğıda bakıyor, sonra sana.'],
+      ['ege', 'Bunu ben yapmadım.'],
+      ['ege', 'Bana inanmak zorunda değilsin. Ama bunu ben yapmadım. Bu bir mühür, bir imza değil. Biri bu binayı benden önce yıkmaya karar vermiş.'],
+      [N, 'Ege gözlüğünü çıkarıp siliyor. Kötü bir haber karşısında hep yaptığı gibi. Bu sefer camlar temiz; elleri yine de bırakmıyor.'],
+      [N, 'Nermin Hanım merdivenin başında, lacivert elbisesiyle, broşu yamulmuş. Kâğıda dokunmuyor. Kırk bir yıldır yöneticisi olduğu kapıya bakıyor; sanki kapı ona yalan söylemiş.'],
+      [N, 'Telve’nin camında Deniz’in yüzü. Ellerini cama dayamış. Duvarındaki cezveler arkasında, bir koro gibi, susuyor.'],
+      [N, 'Karşı binanın üçüncü katında bir ışık yanıyor. Aras pencerede. Aşağı inmiyor. Bir kere yakıyor, bir kere söndürüyor.'],
+      [N, 'Bir kere. Bu, ne iyi geceler ne gel. Bu yeni bir işaret. Ne demek?'],
+      [N, 'O sırada telefonun titriyor. Ekranda annenin adı yok; yalnızca o eski bildirim. Dinlenmemiş bir sesli mesaj, üç haftalık.'],
+      [N, 'Bu kez başparmağın düşünmeden oynat tuşuna basıyor. Belki gecenin gürültüsünden. Belki artık dinlemeyecek bir şeyin kalmamasından.'],
+      [N, 'Annenin sesi. Kısık, yolda kaydedilmiş gibi; arkada bir otobüs anonsu.'],
+      [N, '“Ben annen. Telefonunu açmıyorsun, biliyorum. Hakkın var.”'],
+      [N, '“Bir şey söylemem gerek. Ege’nin mektupları bende. On ikisi de. Hiçbirini açmadım. Hiçbirini atamadım.”'],
+      [N, '“Yarın sabah oradayım. Lütfen kapıyı aç.”'],
+      [N, 'Mesajın tarihi üç hafta önce. Yarın sabah dediği gün çoktan geçmiş. Peki annen geldiyse, üç haftadır nerede?'],
+      [N, 'Yokuşun dibinde bir taksi duruyor. Kapısı açılıyor. Sokak lambasının altına bir valiz iniyor, sonra eski bir ayakkabı kutusu, kurdeleyle bağlı.'],
+      [N, 'Kırmızı mühür kapıda, ıslak gibi parlıyor. Bir bina yıkılmak üzere, bir kutu açılmak üzere. Hangisi önce çöker?']],
+      gelecek: 'Gelecek bölümde: lodos sokağı sarsıyor, annen dört yıllık bir sırrı kapına getiriyor, Ege’nin ortağı binaya fiyat biçmeye geliyor ve belediyedeki bir dosya, başvurunun binanın içinden yapıldığını fısıldıyor.' }
   }
 };
