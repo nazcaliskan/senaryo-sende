@@ -9,5 +9,6 @@ import pencere from './pencere/index.js';
 import vapur from './vapur/index.js';
 import evarkadasi from './evarkadasi/index.js';
 import ailegrubu from './ailegrubu/index.js';
+import ilkmaas from './ilkmaas/index.js';
 
-export const WORLDS = [yali, evarkadasi, ailegrubu, vapur, pencere, ekip, fal, racon, masa, gece];
+export const WORLDS = [yali, evarkadasi, ailegrubu, ilkmaas, vapur, pencere, ekip, fal, racon, masa, gece];
