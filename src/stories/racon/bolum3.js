@@ -1,21 +1,13 @@
 import { N } from '../_ortak.js';
 
-// Barış Masası · Bölüm 3: "Sabah Ezanı" (final)
-// Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Bu bölümde `son: true` düğümü YOK; bölüm sonlarla (`end`) biter.
+// Barış Masası · Bölüm 3: "Sabah Ezanı"
+// Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Sezon 10 bölüme uzatıldı: bu bölüm artık `son: true` (c7) ile biter.
 // Yapı: iskele, ezana kırk dakika (iki ailenin farları arasında adım) -> Rüstem silah çeker, Kadir Baba alır ->
 //   iskeleden gazinoya dönüş (kimin arabası) -> mahzen (Nejat: Tahsin'in notu) -> salon, sahne: Cevdet'in perde karnişindeki
-//   yuvası (tespih ve Leyla'nın küpesi) -> üst kat (Tahsin'in teklifi) -> salonun penceresi (Leyla) -> masa, ezan -> hesap.
-//
-// Çözüm: Tahsin ipi puro makasıyla kesti, tespihi Rüstem'e verdi; Rüstem yem kabına sakladı, taneyi ceketine koydu;
-//   Cevdet tespihi karnişteki yuvasına taşıdı. İkisi Eski Ambar'ı sahte imzalarla Mavi Körfez'e sattı.
-// Sonlar (`hesap` / `eksik` / masa kararları):
-//   e1 Yeni Reis      "Delilleri masaya koy" + üç kilit delil: vestiyer_defteri, puro_makasi, ambar_sozlesmesi
-//   e4 Kumarbaz       bir kilit delil eksik, blöf: 1. bölümde blöf yapmışsan (blofcu) ya da sahin>=3
-//   e2 Sabaha Kadar   blöf tutmaz / teslim olursun / Nejat'ı suçlarsın (Rüstem'le anlaşma yoksa)
-//   e3 Papağan        Cevdet'in kafesini açarsın (yalnızca 1. bölümde cevdet_dost)
-//   e5 Ezan Vakti     YENİ · Leyla'yla gidersin (yalnızca leyla>=4)
-//   e6 Sol Kol        YENİ · Rüstem'le anlaştığın gibi Nejat'ı verirsin (yalnızca 2. bölümde rustem_teklif)
-// Eski kısa hikâyenin sonları (e1-e4) aynı kimlik, ad, ödül ve türle `sonlar` sözlüğündedir; metinleri sezona göre yazıldı.
+//   yuvası (tespih ve Leyla'nın küpesi) -> üst kat (Tahsin'in teklifi) -> salonun penceresi (Leyla) -> masa, ezan.
+// Bölüm sonu (c7, son: true): tespih masada, Şahin "kim aldı?" derken Cevdet "Yangın!" diye bağırır; Eski Ambar yanıyor,
+//   Tahsin "ben yakmadım" der, tarifede olmayan beyaz bir vapur iskeleden ayrılır. Hesap ertelenir.
+// Eski final kararı (hesap / eksik / blof_yon) ve sonlar (e1-e6) 10. bölüme ("Ezan") taşındı; sonlar artık sonlar.js'te.
 //
 // Mekânlar: iskele, mahzen, gazino, gazino_ust. YENİ MEKÂN YOK. YENİ KARAKTER YOK (saniye 2. bölümden).
 // Önceki bölümlerden okunan bayraklar: blofcu, cevdet_dost, cakmak_leylada, leyla_yakin1, imame_sende, golge_takip,
@@ -28,14 +20,6 @@ export const cast = {
   saniye: { ad: 'Vestiyerci Saniye', renk: 0x5a2a36, sac: 0xa8a29a, ek: ['topuz'] }
 };
 
-export const sonlar = {
-  e1: { odul: { ad: 'Reis Yüzüğü' }, end: 'klasik', ad: 'Yeni Reis', set: 'gazino', mood: 'safak', on: ['kadir', 'sahin', 'leyla'], t: 'Ezanın son sesi salonda dağılırken Leyla tespihi babaannesinin ipeğiyle yeniden diziyor: karnişten inen yirmi dokuz tane, masanın altından çıkan üç tane, bir de senin cebinden düşen tane. Otuz üç tane, otuz üç düğüm. Şahin Reis tespihi alıp alnına götürüyor, sonra sana dönüyor: “Bu çocuk bu gece iki aileyi de kurtardı. Birbirimizden değil. Kendi evimizdekilerden.” Tahsin gümüş makasını zincirinden çözüp ağabeyinin önüne bırakıyor ve tek kelime etmeden kapıdan çıkıyor. Rüstem’i kapıya Kadir Baba kendisi götürüyor: “Kanımı kapıdan ben çıkarırım.” Mavi Körfez’in sözleşmesi o sabah iki aile tarafından birlikte yırtılıyor; Eski Ambar’ın zinciri birlikte açılıyor. Senet imzalanıyor. Kadir Baba K harfinin içine noktasını koyuyor; Şahin Reis S harfini kendi eliyle, yirmi yıldır yazdığı gibi yazıyor. Saniye Hanım kareli defterine bir satır ekliyor: “Ezan. Barış.” Nejat pikaba yeniden Mualla Hanım’ın plağını koyuyor; bu sefer ışıklar açık. Sonra kendi yüzüğünü çıkarıp parmağına takıyor. Cebindeki cevizi geri veriyorsun; iki ceviz yeniden bir arada dönmeye başlıyor. Jenerikte ağır çekimde gazinodan çıkıyorsun. Arkanda iki aile, yan yana. Kapının eşiğinde Leyla’nın gözü sende; bu sefer kimse ona gözünü ayır demiyor.' },
-  e2: { odul: { ad: 'Tek Kehribar Tanesi' }, end: 'karanlik', ad: 'Sabaha Kadar', set: 'iskele', mood: 'gece', on: [], t: 'Ezan bitiyor. Tespih masada ama onu kimin aldığını gösteremiyorsun; masada senin sözünden başka bir şey yok. Söz yetmiyor. Şahin Reis tespihi kızının elinden alıp masadan kalkıyor; Kadir Baba seni teslim etmiyor, ama seni savunacak bir cümle de bulamıyor. Gün ağarırken iki aile yine düşman. Barış senedi Kadir Baba’nın yarım K harfiyle masada kalıyor; noktası hiç konmuyor. Eski Ambar bir ay sonra Mavi Körfez’in tabelasıyla açılıyor. Sen iki tarafın arasında tek başınasın: biri seni hırsız sanıyor, öbürü hain. Kadir Baba son kez sana bakıyor; cevizini istemiyor, cebinde kalsın diye elini sallıyor. Leyla babasının arabasına biniyor ve camı indirmiyor. İlk vapurla şehirden ayrılıyorsun. Güvertede elini cebine atıyorsun: içinde tek bir kehribar tanesi var. Senin cebinden düşen tane Şahin Reis’in mendilinde kalmıştı. Bu başka bir tane. Onu oraya kimin koyduğunu hiçbir zaman öğrenemiyorsun. Final sahnesi: martılar, sis, bitiş yazısı.' },
-  e3: { odul: { ad: 'Papağan Tüylü Fötr', aks: 'fotr' }, end: 'sapma', ad: 'Papağan', mood: 'disko', on: ['kadir', 'sahin', 'nejat'], t: 'Kafesin kapısını ardına kadar açıyorsun. Cevdet bir an eşikte duruyor, sonra kanatlarını açıp salonun üstünde bir tur atıyor. Herkes başını kaldırıyor. Cevdet masaya süzülüyor, mendilin üstündeki tespihi gagasına alıyor; Şahin Reis’in adamları ellerini ceketlerine götürürken bir tur daha atıyor ve tespihi, kendi bulmuş gibi, masanın tam ortasına, iki reisin arasına geri bırakıyor. Sonra ikisine bakıp bağırıyor: “Barış! Barış!” Ardından başını Rüstem’e çeviriyor: “Sus kuzum! Sus!” Salon kahkahaya boğuluyor. Önce Nejat, sonra Şahin Reis’in adamları, sonra Kadir Baba; en son Şahin Reis. Yirmi yıldır kimse onu gülerken görmemişti. Kahkahanın ortasında kimse sözleşmeyi, ambarı, makası sormuyor; Rüstem ile Tahsin kimse görmeden kapıdan sıvışıyor. Altı ay sonra Eski Ambar’ın zinciri iki anahtarla birlikte açılıyor ve iki aile ortak bir iş kuruyor: semtin en büyük kuş pazarı. Saniye Hanım kuş pazarının vestiyerini açıyor; kafeslere numara veriyor, defterine yazıyor. Nejat her cumartesi Mualla Hanım’ın plaklarını çalıyor. Açılış kurdelesini Cevdet kesiyor; gagasıyla, tek hamlede, dümdüz. Mafya draması bitti; yeni sezon bir aile komedisi.' },
-  e4: { odul: { ad: 'İşaretli İskambil Kâğıdı' }, end: 'klasik', ad: 'Kumarbaz', on: ['kadir', 'sahin'], t: 'Elini ceketinin iç cebine koyup bekliyorsun. Cebinde bir ceviz var, başka bir şey yok. Ama yüzün öyle söylemiyor. Tahsin’in gözlüğünün arkasında bir şey kırılıyor; Rüstem kapıya doğru bir adım atıyor. Bir adım fazla. Şahin Reis’in adamları onu kapıda yakalıyor, cebinden Mavi Körfez’in makbuzu çıkıyor. Tahsin purosunu masaya bırakıyor ve yirmi yılda ilk kez yakıyor. “Hesap ortada” diyor. Bu sefer doğru. Şahin Reis sana uzun uzun bakıyor: “Elinde hiçbir şey yokken masaya oturdun. Ya çok cesursun ya çok deli.” Kadir Baba gülüyor: “İkisi de.” Senet ezanın son sesiyle imzalanıyor. Kadir Baba Nejat’ın masasındaki iskambil destesinden bir kâğıt çekip sana uzatıyor: köşesi tırnakla işaretlenmiş bir maça kızı. Kâğıdı alıp cebine koyuyorsun; cevizin yanına. Leyla masanın öbür ucundan sana bakıyor ve bir kaşını kaldırıyor: bunu bir gün bana da yapacak mısın? O geceden sonra semtte adın değişiyor: artık herkes sana Blöf diyor.' },
-  e5: { odul: { ad: 'Eşi Bulunmuş Küpe' }, end: 'buruk', ad: 'Ezan Vakti', set: 'iskele', mood: 'safak', on: ['leyla'], t: 'Ezan başladığında masaya değil, kapıya yürüyorsun. Leyla’nın eli elinde. Kimse sizi durdurmuyor; herkes masaya, tespihe, birbirine bakıyor. Arkanızda iki ailenin sesi yükseliyor; hangisi kazanıyor, hangisi kaybediyor, dönüp bakmıyorsun. Yokuşu birlikte iniyorsunuz, iskeleden ilk motora biniyorsunuz. Leyla karnişten çıkan küpeyi kulağına takıyor; iki küpe, yıllar sonra ilk kez aynı yüzde. Senin çakmağını avucunda çeviriyor ve sonunda yakıyor; yakacak bir şeyi olmadığı hâlde. Motor Boğaz’ın ortasına geldiğinde minarelerin sesi birbirine karışıyor. Barış imzalandı mı, hiçbir zaman tam olarak öğrenmiyorsun. Bir yıl sonra Kadir Baba’ya postayla tek bir ceviz gönderiyorsun. Cevap gelmiyor. Ama ertesi bayram kapına bir paket bırakılıyor: içinde öbür ceviz. Leyla paketi açarken gülüyor: “Bizimkiler de kabak çekirdeği yollamış. Babamın dükkânından. Not yok.” İki aile ilk kez aynı ay, aynı adrese, aynı sessizlikle bir şey gönderiyor. Bazı aileler insanı bırakmaz; yalnızca uzaktan sever.' },
-  e6: { odul: { ad: 'Tek Ceviz' }, end: 'karanlik', ad: 'Sol Kol', set: 'gazino', mood: 'gece', on: ['rustem'], t: 'Nejat’ın adını söylüyorsun. Rüstem başını sallıyor, “Ben de öyle düşünmüştüm” diyor, sanki aklına yeni gelmiş gibi. Nejat’ı Şahin Reis’in adamları kolundan tutup götürüyor; kapıda bir kez dönüp sana bakıyor, bir şey söylemiyor. Barış imzalanmıyor ama kimse ölmüyor; Rüstem sözünü tutuyor. Kadir Baba bir ay sonra yokuşu yeğenine bırakıp bahçeli bir eve çekiliyor. Cevizlerin birini sana veriyor, öbürünü yanında götürüyor; bir daha bir araya gelmiyorlar. Eski Ambar Mavi Körfez’in oluyor, Yakamoz Gazinosu Tahsin’in. Sen yeni masada, Rüstem’in sandalyesinin arkasında duruyorsun. Sağ kol. Rüstem sırtını kapıya vererek oturuyor; hiç dönüp bakmıyor, çünkü kapıya senin baktığını biliyor. Leyla’yı bir kere görüyorsun, iskelede, uzaktan; başını çeviriyor. Saniye Hanım vestiyeri kapatıyor, defterini yanına alıp gidiyor. Bir gece o kapı açılıyor. Ne yaptığını jenerik söylemiyor. Cebindeki tek ceviz bir daha hiç dönmüyor.' }
-};
 
 export const bolum3 = {
   start: 'c1',
@@ -265,7 +249,7 @@ export const bolum3 = {
         { t: 'Avucunu kapat, elini geri it: “Ezandan sonra yine iki ayrı masadayız Leyla.”', to: 'c7', set: 'leyla_veda', guven: { kadir: +1, leyla: -1 } }] },
 
     // ---------- Masa, ezan ----------
-    c7: { set: 'gazino', mood: 'safak', on: ['kadir', 'sahin', 'tahsin', 'rustem', 'leyla'], lines: [
+    c7: { set: 'gazino', mood: 'safak', on: ['kadir', 'sahin', 'tahsin', 'rustem', 'leyla'], son: true, lines: [
       [N, 'Küpeyi kulağına takıyorsun. Parmakların titriyor; kilidi iki kere ıskalıyorsun. Leyla gülmüyor, kıpırdamıyor, bekliyor. Üçüncüde oluyor. İki küpe, yıllar sonra ilk kez aynı yüzde.', 'kupe_takti'],
       [N, 'Leyla bir süre cevap vermiyor. Sonra küpeyi senin avucuna bırakıyor ve avucunu kendi eliyle kapatıyor. “Bunu ezandan sonra bana geri verirsin” diyor. “O zaman cevabımı da veririm.”', 'leyla_davet'],
       [N, 'Leyla elini geri çekiyor. Küpeyi kendi kulağına takıyor, kendi eliyle, tek seferde. “Haklısın” diyor. Sonra babasının yanına yürüyor. Arkasına bakmıyor.', 'leyla_veda'],
@@ -294,67 +278,26 @@ export const bolum3 = {
       [N, 'Leyla’nın dudaklarından bir ses çıkıyor; ne kelime ne nefes. Tespih otuz üç taneydi. Burada yirmi dokuz var, mendilde bir, masanın altında üç kalmıştı. Hepsi bu salonda. Hiçbiri bu salondan çıkmadı.'],
       ['sahin', 'Tespih masada. Ama tespihi masaya koyan, onu almış olabilir. Şimdi söyle: kim aldı? Kanıtınla söyle. Kanıtın yoksa sus. Susarsan seni alırım.'],
       ['kadir', 'Söyle {evlat}. Kim olursa olsun.'],
-      [N, 'Masadaki herkes sana bakıyor. Rüstem’in çenesi kıpırdıyor; nane şekeri yok bu sefer. Tahsin’in parmağı makasın zincirinde. Ezanın ilk cümlesi bitiyor. Ne yapacaksın?']],
-      ipucu: 'Gerçeği söylemek için onun bütün halkalarını elinde tutman gerekir; eksik halka, gerçeği bir blöfe çevirir. Masa dışında da yollar var, ama her biri bir şeyi geride bırakır.',
-      choices: [
-        { t: 'Delilleri tek tek masaya koy', to: 'hesap', set: 'delilleri_koydu', guven: { sahin: +1 } },
-        { t: 'Nejat’ı göster: “Şalteri o indirdi. Borcu boğazında.”', to: 'e2', set: 'nejati_gosterdi', guven: { kadir: -1 }, if: '!rustem_teklif' },
-        { t: 'Rüstem’le anlaştığın gibi: “Hırsız Nejat.”', to: 'e6', set: 'anlasmayi_tuttu', guven: { kadir: -2 }, if: 'rustem_teklif' },
-        { t: 'Hiçbir şey söyleme; masadan kalk, Cevdet’in kafesine yürü', to: 'e3', set: 'kafesi_acti', guven: { sahin: -1 }, if: 'cevdet_dost' },
-        { t: 'Masaya arkanı dön; Leyla’nın elini tut ve kapıya yürü', to: 'e5', set: 'leylayla_gitti', guven: { leyla: +1 }, if: 'leyla>=4' }] },
-
-    // ---------- Hesap: kilit deliller ----------
-    hesap: { route: [
-      ['!delil_vestiyer_defteri', 'eksik'],
-      ['!delil_puro_makasi', 'eksik'],
-      ['!delil_ambar_sozlesmesi', 'eksik'],
-      ['', 'dogru']] },
-
-    dogru: { set: 'gazino', mood: 'safak', on: ['tahsin', 'rustem', 'sahin', 'kadir', 'leyla'], lines: [
-      [N, 'Önce imameyi koyuyorsun. Kesik ipin ucu ışığa dönük. Kopmamış; tek hamlede kesilmiş. Leyla başını sallıyor: “O ipi ben dizdim. O ip kopmaz.”'],
-      [N, 'Sonra makası istiyorsun. Tahsin vermiyor. Şahin Reis elini uzatıyor. Tahsin ağabeyinin eline bakıyor ve zincirden çözüp veriyor. Şahin Reis makası ışığa tutuyor. Bıçakların arasında bal rengi lif. Uzun süre bakıyor.'],
-      [N, 'Sonra vestiyerin defterini. Saniye Hanım kendi eliyle açıyor, kendi parmağıyla gösteriyor. “On dört. Gece yarısını yirmi geçe. Rüstem Bey aldı. Beş dakika sonra geri astı. Yakasını içe kıvırmış.”'],
-      [N, 'Sonra sözleşme. Eski Ambar, Mavi Körfez, sahte bir S, noktasız bir K. Şahitler hanesinde iki ad.'],
-      [N, 'Kâğıdı ceketinin iç cebinden çıkarıp masaya açıyorsun. Göğsünün sıcaklığı hâlâ kâğıtta.', 'sozlesme_sende'],
-      [N, 'Leyla paltosunun içinden çıkarıp babasının önüne koyuyor. Babasının sahte imzası babasının önünde.', 'sozlesme_leylada'],
-      [N, 'Kadir Baba bir adamını ambara yollamıştı; dosya yerindeydi, tuzak bozulmamıştı. Adam soluk soluğa dönüp dosyayı masaya bırakıyor.', 'sozlesme_yerinde'],
-      [N, 'Kadir Baba sözleşmeyi alıyor. Kendi imzasına bakıyor. K harfinin içi boş. Kalemi alıp senedin üstündeki yarım K’yı tamamlıyor; içine noktasını koyuyor. Sonra iki kâğıdı yan yana tutuyor. Salondaki herkes farkı görüyor.'],
-      [N, 'Nejat sahnenin kenarından öne çıkıyor. Elindeki kâğıdı Şahin Reis’in önüne koyuyor. “İki öksürük. On bir saniye.” Tahsin’in el yazısı. Nejat bir şey demeden geri çekiliyor.', 'nejat_tanik'],
-      [N, 'Rüstem bir adım geri atıyor. Kadir Baba’nın adamları kıpırdamıyor; yalnızca yerlerinde duruyorlar, Rüstem’in geri adımına yer kalmayacak kadar yakın.'],
-      ['rustem', 'Dayı... Dayı, ben... Ambar çürüyordu. Yirmi yıl. Siz konuşmadınız, ambar çürüdü. Biz yalnızca...'],
-      ['kadir', 'Sus kuzum.'],
-      [N, 'Kafesten bir ses yükseliyor: “Sus kuzum! Sus!” Kimse gülmüyor. Rüstem susuyor. Bu gece ilk kez.'],
-      [N, 'Ceketinden Tahsin’in zarfını çıkarıp masaya, sözleşmenin yanına bırakıyorsun. “Payım” diyorsun. “Ezanda ortada olsun dediniz.” Şahin Reis zarfa bakıyor, sonra kardeşine.', 'tahsin_oyun'],
-      [N, 'Tahsin gözlüğünü çıkarıyor. Bu sefer silmiyor. Katlayıp masanın üstüne, makasın yanına koyuyor. Gözlüksüz yüzü yaşlı ve çok yorgun. Ağabeyine bakmıyor.'],
-      ['tahsin', 'Hesap ortada ağabey.'],
-      [N, 'Ezanın son sesi salonun tavanında dağılıyor. Şahin Reis tespihi avucuna alıyor. Kadir Baba elini uzatıp avucunu açıyor; senin cebindeki cevizi istiyor.']],
-      next: 'e1' },
-
-    eksik: { set: 'gazino', mood: 'gergin', on: ['tahsin', 'rustem', 'sahin', 'kadir'], lines: [
-      [N, 'İmameyi koyuyorsun. Kesik ipi. Sonra elini cebine atıyorsun, bir sonraki halkayı arıyorsun. Ve orada bir şey olmadığını hatırlıyorsun.'],
-      [N, 'Saniye Hanım’ın defterini görmedin. Rüstem’in ceketini aldığını bilen tek kişi vestiyerde, ama defteri kapalı. Söylersen bir sözün olur, kanıtın değil.', '!delil_vestiyer_defteri'],
-      [N, 'Tahsin’in makasının içine bakmadın. İpi kesen bıçak bu masada, bir zincirin ucunda sallanıyor; ama içinde ne olduğunu yalnızca sen sanıyorsun, bilmiyorsun.', '!delil_puro_makasi'],
-      [N, 'Sözleşme elinde değil. Ambarda ne gördüğünü bir sen biliyorsun.', '!delil_ambar_sozlesmesi'],
-      [N, 'Masanın üstüne koyduğun şeylere bakıyorsun: bir imame, bir ip, belki bir senet, belki bir kâğıt. Hepsi bir şeye işaret ediyor. Hiçbiri bir ada.'],
-      [N, 'Tahsin bunu görüyor. Gözlüğünün arkasındaki gözler sakinleşiyor. Purosunu yeniden ağzına alıyor.'],
-      ['tahsin', 'Ağabey. Çocuk yorgun. Bütün gece koşturdu. Bir imame, bir ip. İp kesilmiş, tamam. Kim kesti? Bunu söyleyemiyor.'],
-      ['rustem', 'Dayı, ben sana söylemiştim. Taneyi cebinde bulduk. Hikâye uyduruyor.'],
-      [N, 'Şahin Reis yüzüğünü bir kere çeviriyor. Bu gece bunu çok az yaptı. Her yaptığında bir karar verdi.'],
-      [N, 'Leyla dudaklarını ısırıyor. Bir şey söylemek istiyor; söylerse babasının yüzüne karşı söylemiş olacak. Söylemiyor. Henüz.'],
-      [N, 'Kadir Baba sana bakıyor. Gözlerinde bir soru var: başka bir şey var mı? Şahin Reis bekliyor. Ezanın ikinci cümlesi başlıyor. Zamanın yok.'],
-      [N, 'Masanın altında, örtünün gölgesinde, bu gece Leyla’yla diz dize oturmuştun. O zaman her şey daha basitti: bir ip kesilmişti, kimin kestiğini bulacaktın. Şimdi biliyorsun. Bilmek yetmiyor.'],
-      [N, 'Elinde bir halka eksik. Ya eksik halkayı varmış gibi masaya koyacaksın ya da elindekilerle duracaksın. Ne yapacaksın?']],
-      ipucu: 'Blöf, ancak karşındaki sana inanmaya hazırsa tutar. Bu gece masada kim sana inanmaya hazır, onu düşün.',
-      choices: [
-        { t: 'Elini ceketinin iç cebine koy, bekle: “Eksik kâğıt burada. Göstermemi ister misin Tahsin Bey?”', to: 'blof_yon', set: 'son_blof', guven: { kadir: +1 } },
-        { t: 'Ellerini masaya koy: “Elimde bu kadar var. Gerisini racon bilir.”', to: 'e2', set: 'teslim_oldu', guven: { sahin: +1 } }] },
-
-    blof_yon: { route: [
-      ['blofcu', 'e4'],
-      ['sahin>=3', 'e4'],
-      ['', 'e2']] },
-
-    // ---------- Sonlar ----------
-    ...sonlar
+      [N, 'Masadaki herkes sana bakıyor. Rüstem’in çenesi kıpırdıyor; nane şekeri yok bu sefer. Tahsin’in parmağı makasın zincirinde. Ağzını açıyorsun.'],
+      [N, 'Ve Cevdet bağırıyor.'],
+      [N, 'Hoş geldin demiyor. Barış demiyor. Kırk yıldır bu salonda kimsenin ondan duymadığı bir kelime: “Yangın! Yangın!”'],
+      [N, 'Herkes kafese dönüyor. Cevdet tünekte kanatlarını çırpıyor, başı pencereye dönük. Leyla’nın yüzü pencerenin camında turuncu.'],
+      ['leyla', 'Ambar.'],
+      [N, 'Pencereye koşuyorsun. Aşağıda, denizin kenarında, Eski Ambar’ın çökük çatısından alev çıkıyor. Önce bir dil, sonra bir duvar. Kıvılcımlar morarmış gökyüzüne doğru uçuyor.'],
+      [N, 'İskelenin tahtaları alevin ışığında kızıl. Hâlâ yanık duran araba farları, yangının yanında birden sönük ve gülünç görünüyor.'],
+      [N, 'Masada sandalyeler devriliyor. Şahin Reis’in adamları kapıya koşuyor, Kadir Baba’nınkiler arkalarından. Yirmi yılın iki düşman ordusu aynı kapıdan, omuz omuza çıkıyor.'],
+      ['kadir', 'Ambarda kimse var mı? Bizden kimse kaldı mı orada?'],
+      ['rustem', 'Ben buradayım dayı! Bütün gece buradaydım, herkes gördü, ben buradayım!'],
+      [N, 'Kimse ona bir şey sormadı. Rüstem bunu söyledikten sonra fark ediyor; ağzını kapatıyor.'],
+      [N, 'Tahsin yerinden kalkmamış. Yüzü kâğıt gibi. Bu gece ilk kez gözlüğünü silmeyi unutuyor. Sonra kalkıp yanına geliyor ve kolunu tutuyor. Parmakları soğuk.'],
+      ['tahsin', 'Ben yakmadım. Duyuyor musun evladım? Bu benim hesabımda yoktu. Bu benim defterimde hiç yoktu.'],
+      [N, 'Tahsin’in gözlerinde gördüğün şey yalan değil. Korku. Hesabın bir satırının, kendi elinden çıkıp başka bir ele geçtiğini gören bir kâtibin korkusu.'],
+      [N, 'Şahin Reis lacivert mendilin uçlarını tespihin üstüne kapatıyor. Mendili düğümleyip paltosunun iç cebine koyuyor. Sana bakıyor.'],
+      ['sahin', 'Ezan bitti. Hesap bitmedi. Kimse bu salondan benim iznim olmadan bir yere kaybolmasın. Sen hele hiç.'],
+      [N, 'Denizden uzun, tek bir düdük sesi geliyor. Pencereden bakıyorsun. Ambarın iskelesinden beyaz bir vapur ayrılıyor; ışıkları yanık, bacası dumansız. Bu saatte bu iskeleye hiçbir vapur uğramaz.'],
+      [N, 'Leyla da görüyor. Elini cama koyuyor. Vapur yangının ışığında bir an pembeleşiyor, sonra sisin içine giriyor.'],
+      [N, 'Kafeste Cevdet sesini alçaltıyor. Artık bağırmıyor; kendi kendine, bir şarkının ilk notası gibi, aynı kelimeyi tekrarlıyor: “Yangın. Yangın.”'],
+      [N, 'Eski Ambar yanıyor. Yirmi yıldır kimsenin girmediği, bu gece herkesin girdiği bina. İçinde ne vardı? Ve onu, tam ezan okunurken, kim yaktı?']],
+      gelecek: 'Gelecek bölümde: Eski Ambar kül oluyor, Şahin Reis yedi günlük bir mühlet veriyor ve dumanın içinden iskeleye beyaz bir vapur yanaşıyor. Mavi Körfez’in sahibi sonunda yüzünü gösteriyor.' }
   }
 };
