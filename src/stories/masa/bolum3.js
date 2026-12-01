@@ -2,40 +2,19 @@ import { N } from '../_ortak.js';
 
 // Yanlış Masa · Mini dizi · Bölüm 3: "Düğün"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
-// Bu bölümde `son: true` düğümü YOK; bölüm sezonun sonlarıyla (`end`) biter. Sonların hepsi aşağıdaki `sonlar`
-// sözlüğündedir (index.js bunu hikâyenin `sonlar` alanına koyar); eski kısa hikâyenin dört sonu (e_dans, e_itiraf,
-// e_liste, e_kac) aynı kimlik, ad, ödül ve tür ile korunur, metinleri sezona göre yeniden yazılmıştır.
+// Sezon uzatmasında (10 bölüm) bu bölüm artık d6 `son: true` düğümüyle biter: martı yüzükleri kaçırır, nikâh yüzüksüz
+// kıyılır, Nermin Teyze yüzük törenini ve Büyükada balayını açıklar, aile grubuna gizli bir fotoğraf düşer.
+// Eski final kararı (iskele / teras / Nermin Teyze / kapı), d5a-d5c ve sonlar 10. bölüme taşındı (sonlar: sonlar.js).
 //
-// Mekânlar: oda (eski gazinonun kulisi, gelin odası), gazino (düğün salonu), bahce (salonun bahçesi; gece terası 'yali'
-//   ışığıyla), iskele (salonun altındaki iskele).
+// Mekânlar: oda (eski gazinonun kulisi, gelin odası), gazino (düğün salonu), bahce (salonun bahçesi), iskele (d6'da anılır).
 // Ölçerler: deniz, toprak, nermin.
 // Önceki bölümlerden okunan bayraklar: kina_deniz / kina_toprak / kina_kendin, ezgi_evet / ezgi_bilmem / ezgi_hayir,
 //   defter, defter_yazdi, foto_sil, toprak_poz, kahve_sozu, belki, kayik, kural, ceren_soru, inkar, cerene_soyledi,
 //   ceren_dost, necdet.
 // Bu bölümün bayrakları: ozur / koz / ezgi_gunu, ayakkabi_deniz / ayakkabi_toprak / ayakkabi_yalniz, foto_cuzdan / foto_geri / deniz_sordu, acik_soz / saka / sonra,
-//   madde4_ceren / madde4_bekle / ceren_masa, sahit / ceren_sahit, son_deniz / son_toprak / son_nermin / son_kapi,
-//   takas_son / itiraf, kadraj / masa7_don, defter_ac / kendi_masam.
-//
-// SONLAR ve koşulları (hepsi d4b'deki son kararla başlar):
-//   e_dans    İskelede İlk Dans (klasik)       iskeleye koş + deniz>=4 iken yarım simitleri martıya uzat
-//   e_itiraf  Dürüstlük Krizi (komik)          iskeleye koş + "Önce ben söyleyeceğim"
-//   e_kare    Son Kare (klasik, YENİ)          terasa çık (yalnızca toprak>=3 iken açık) + Toprak'ı çek
-//   e_tac     Masa 7 (komik, YENİ, ödül: tac)  terasta Toprak'a teşekkür et ya da Nermin Teyze'ye "kendi masama döneceğim"
-//   e_liste   Nermin Teyze'nin Defteri (sapma) Nermin Teyze'nin yanında kal + defteri 2. bölümde okumuşsan (defter) "Aç"
-//   e_kac     Yanlış Zaman (buruk)             kalabalığın arasından çıkış kapısına yürü
+//   madde4_ceren / madde4_bekle / ceren_masa, sahit / ceren_sahit.
 
 export const cast = {};
-
-const T = 'yali'; // gece terası
-
-export const sonlar = {
-  e_dans: { end: 'klasik', ad: 'İskelede İlk Dans', set: 'iskele', on: ['deniz'], odul: { ad: 'Yarım Simit' }, t: 'İki yarım simidi birden uzatıyorsun. Martı bir simitlere bakıyor, bir sana. Sonra kutuyu tahtaların üstüne bırakıp simitleri alıyor ve gidiyor. Bu sefer pazarlık dürüst. Yüzükler nikâh masasına otuz saniye kala yetişiyor; memur gözlüğünü yerden alıp okumaya kaldığı yerden devam ediyor. Düğün bitince Deniz seni iskelede buluyor. Cebinden peçeteyi çıkarıyor, katlarını açıyor ve başparmağını ilk kez çekiyor. “Madde 4: Eğer biri bu sözleşmeyi bozarsa, ilk bozan ben olayım.” Altında bir tarih var: nişan günü. “Sabahtan beri bozuktu” diyor. Peçeteyi ikiye yırtıyor, yarısından bir kayık katlayıp suya bırakıyor. Öbür yarısını sana veriyor; yeni maddeler için. Salondan müzik geliyor. Elini uzatıyor. Kabul ediyorsun. İkiniz de dans etmeyi bilmiyorsunuz ve bu hiç sorun olmuyor. Deniz iki kez ayağına basıyor, sen bir kez onunkine; tahtalar gıcırdıyor, ay ışığı suyun üstünde bir yol çiziyor. “Haritada bu iskele yok” diyor Deniz. “Ben ekleyeceğim.” Pazartesi sabahı telefonuna bir fotoğraf geliyor. Bir peçete. Bu sefer kayık değil, kuğu değil. İki küçük el, iç içe. Yukarıda, terasın korkuluğunda, Nermin Teyze defterine bir şey yazıyor. Altını iki kez çiziyor.' },
-  e_itiraf: { end: 'komik', ad: 'Dürüstlük Krizi', set: 'iskele', on: ['deniz'], odul: { ad: 'Islak Konuşma Kâğıdı' }, t: 'Ona dönüyorsun. “Deniz, bu bir aydır...” diye başlıyorsun. Cümlenin tam ortasında martı havalanıyor ve kutuyu suya düşürüyor. Deniz bir sana bakıyor, bir suya. Sonra ceketini çıkarıp sana atıyor ve iskeleden denize atlıyor. Yeşil çoraplarıyla. Kutuyu kurtarıyor. Nikâhın geri kalanını sırılsıklam bir gömlekle yapıyor, yüzükleri titreyen ellerle tepsiye koyuyor ve bütün salon onu ayakta alkışlıyor. Gece konuşmasını yaparken cebinden ıslak bir peçete çıkarıyor. Mürekkep akmış. “Madde 4” diye okuyor; gerisi bir mavi lekeden ibaret. Bardağını sana kaldırıyor: “Ve bana hayatımın en güzel sahte ilişkisini yaşatan kişiye. Madde 4’ü suya kaptırdım. Yarın sabah yeniden yazalım mı? Bu sefer ikimiz.” Salon gülüyor. Sen gülüyorsun. Deniz’in saçından su damlıyor. Cevabını ıslak peçetenin arkasına yazıyorsun. Mürekkep hemen yayılıyor; okunmuyor. Deniz yine de okuyor gibi yapıyor, sonra kulaklarına kadar kızarıyor. Gecenin sonunda Nermin Teyze ikinize birer havlu getiriyor, havluların köşesine altın simle adlarınızı işletmiş. Ne zaman yaptırdığını kimse sormuyor. Martı ise iskelenin ucunda, kuru bir yerde, bütün düğünü izliyor.' },
-  e_liste: { end: 'sapma', ad: 'Nermin Teyze’nin Defteri', set: 'gazino', mood: 'disko', on: ['nermin', 'deniz', 'toprak'], odul: { ad: 'Çöpçatan Defteri' }, t: 'Teyzen defteri açıyor. Martılar, sayfa sayfa, üç kuşak. Deniz iskeleden eli boş dönüp sayfalara bakınca duruyor: “Teyze, bu bir veri tabanı. Bununla şirket kurulur.” Toprak makinesini indirip defterin fotoğrafını çekiyor; sayfa sayfa, bütün gece. Nikâh, Nermin Teyze’nin kendi alyansı ve Deniz’in annesinin peçeteden katladığı bir yüzükle kıyılıyor. Ezgi hiç itiraz etmiyor. Altı ay sonra dördünüz bir çöpçatanlık uygulamasının ortağısınız. Adı “Yanlış Masa.” Kullanıcılar kimseyi seçmiyor; uygulama onları yanlış masaya oturtuyor. Mimar ilk kullanıcı. Dişçi ikinci. Romantik komedi bitti; yeni sezon bir girişim hikâyesi. Yüzükler mi? Martı onları hâlâ iade etmedi. Defterde onun da bir sayfası var artık. Toprak uygulamanın bütün fotoğraflarını çekiyor; hiçbir kullanıcı kendi fotoğrafını seçemiyor. Deniz her eşleşmeyi bir haritaya işliyor; harita her ay büyüyor. Nermin Teyze yönetim kurulu başkanı. Toplantılara rugan çantasıyla geliyor ve her toplantıyı aynı cümleyle bitiriyor: “Ben karışmam.”' },
-  e_kac: { end: 'buruk', ad: 'Yanlış Zaman', set: 'iskele', mood: 'gece', on: [], odul: { ad: 'Cevaplanmamış Mesaj' }, t: 'Kalabalığın arasından geçip salondan çıkıyorsun. Kimse fark etmiyor; herkes teras kapısında, herkes martıda. Sahil yolunda yürürken arkandan uzun bir alkış sesi geliyor. Yüzükler bulunmuş olmalı. Eve dönüyorsun. Avucundaki kına sönmüş bir harita gibi. Gece yarısı telefonuna bir mesaj geliyor: “Yüzükleri yine bir martıda bulduk. Sen olsan daha çabuk bulurduk. Madde 4’ü sana okuyamadım. Pazartesi geldi. Deniz.” Mesajın altında bir fotoğraf var: peçeteden bir kuğu. Kanadı yamuk. Bir saat sonra bir mesaj daha: Ezgi’den. “Ayakkabımın altındaki isimler silindi. Seninki hâlâ duruyor. Gel bir gün, birlikte silelim.” Sabaha karşı bir üçüncü mesaj: Nermin Teyze’den, dört dakikalık bir sesli mesaj. Dinlemiyorsun. Henüz. Cevap yazıp yazmamak sana kalmış. Ekran kararıyor.' },
-  e_kare: { end: 'klasik', ad: 'Son Kare', set: 'bahce', mood: T, on: ['toprak'], odul: { ad: 'Banyo Edilmemiş Film' }, t: 'Makineyi çeviriyorsun ve deklanşöre basıyorsun. Flaş patlıyor. Martı irkilip kutuyu bırakıyor; kutu pastanın yanına, Toprak’ın açık kollarının arasına düşüyor. Ama Toprak kutuya bakmıyor. Sana bakıyor; kadrajın içinden, üç yüz düğünden sonra ilk kez. Yüzükler nikâh masasına yetişiyor. Aşağıda Deniz iskeleden yukarı bakıyor, bir an duruyor, sonra başını sallayıp salona dönüyor; gidişi bir teşekkür gibi. Düğünden sonraki pazartesi, sözleşmenin bittiği gün, bir kafede kahve içiyorsunuz. Toprak makinesini evde bırakmış. Masaya bir film rulosu koyuyor. “İçinde tek kare var” diyor. “Benim fotoğrafım. Sen çektin. Banyo etmeyeceğim. Bazı fotoğraflar yalnızca çekildikleri için güzeldir.” Ruloyu avucuna bırakıyor. Kahveler soğuyor. Kimse fark etmiyor. Bir hafta sonra Nermin Teyze’nin aile grubuna bir fotoğraf düşüyor: kafede, iki fincan, iki el, bir film rulosu. Fotoğrafı kim çekmiş, yazmıyor. Altına teyzen yalnızca bir cümle yazıyor: “Plan B diye bir şey yoktur. Her plan A’dır.” Yüz on iki kalp.' },
-  e_tac: { end: 'komik', ad: 'Masa 7', set: 'gazino', mood: 'disko', on: ['nermin', 'ezgi', 'ceren'], odul: { ad: 'Bekârlar Masası Tacı', aks: 'tac' }, t: 'Masa 7’ye dönüp oturuyorsun. Masa boş; herkes martının peşinde. Kalp biçimli aranjmanın önünde tek başına bir limonata içiyorsun. Tam o anda martı terastan salona süzülüyor, avizenin çevresinde bir tur atıyor ve kutuyu tam Masa 7’nin ortasına, çiçekten kalbin içine bırakıyor. Sonra senin tabağındaki böreği alıp gidiyor. Adil bir takas. Yüzükleri nikâh masasına sen götürüyorsun; salon ayakta. Gecenin geri kalanında Masa 7 düğünün en kalabalık masası: mimar peçetelere bina çiziyor, dişçi herkesin gülüşünü puanlıyor, Ceren ile bebek aynı ekmek kabuğunu paylaşıyor. Gelin buketi atıldığında kimseye bakmadan yakalıyorsun. Ezgi saçındaki küçük tacı çıkarıp senin başına koyuyor: “Masa 7’nin başına.” Nermin Teyze defterini açıp senin sayfana yeni bir satır yazıyor: “Plan: Kendisi.” Altını iki kez çiziyor. Gece yarısı orkestra son şarkıyı çalarken Masa 7 halayın başında. Mendili sen sallıyorsun; doğru yöne. Arkanda dişçi, mimar, dayı oğlu, Ceren ve bebeğin mama sandalyesini iten bir garson. Ertesi sabah oturma planı çöpe gidiyor. Ama biri “Masa 7” kartını kesip saklıyor. Sen.' }
-};
 
 export const bolum3 = {
   start: 'd0',
@@ -245,79 +224,40 @@ export const bolum3 = {
       [N, 'Ezgi gelinliğinin eteğini toplamış, Bora’ya bakıyor. Bora omuz silkiyor. “Yüzük olmadan da evliyiz” diyor. Memur “Kanunen evet, annesine göre hayır” diyor. Nermin Teyze başını sallıyor; memurla hemfikir.'],
       [N, 'Masa 7 ayakta. Mimar terasın yüksekliğini hesaplıyor, dişçi martının gagasının kapanma kuvvetini tahmin ediyor. Bebek alkışlıyor.'],
       [N, 'Herkes bir yöne koşuyor. Sen nereye koşacaksın?']],
-      ipucu: 'Gecenin sonunda kimin yanında olacağını bu koşu belirler. Bazı kapılar ancak kalbin yeterince açıksa görünür.',
-      choices: [
-        { t: 'İskeleye koş, Deniz’in peşinden', to: 'd5a', set: 'son_deniz' },
-        { t: 'Toprak’la terasa çık: “Flaşın hazır mı?”', to: 'd5b', if: 'toprak>=3', set: 'son_toprak' },
-        { t: 'Nermin Teyze’nin yanında kal: “Teyze, o defterde martılar da var mı?”', to: 'd5c', set: 'son_nermin' },
-        { t: 'Kalabalığın arasından sessizce çıkış kapısına yürü', to: 'e_kac', set: 'son_kapi' }] },
+      next: 'd6' },
 
-    d5a: { set: 'iskele', on: ['deniz'], lines: [
-      [N, 'İskele salonun tam altında. Tahtaları eski ve ıslak. Akşamın son ışığı suyun üstünde turuncu bir şerit. Martı iskelenin ucundaki demir babada. Tabii ki.'],
-      [N, 'Deniz babaya üç adım kala durmuş. Elleri iki yanında, nefes nefese. Kravatı yamulmuş. Seni görünce omuzları bir karış iniyor.'],
-      [N, 'Yukarıdan merdivenlerden inen ayak sesleri. Birileri peşinizden geliyor ama yavaşlıyor, duruyor. Galiba Ezgi onları durdurdu. İskelede yalnızca ikiniz ve bir martı varsınız.'],
-      ['deniz', 'Geldin. Bir ay önce de geldin. Hep geliyorsun.'],
-      [N, 'Deniz’in ceketi omzunda değil; merdivenlerde bir yerde kalmış. Gömleğinin kolları sıvalı. Kına izleri bilek kemiklerinde hâlâ silik bir turuncu.'],
-      [N, 'Martı ikinize bakıyor. Kutu gagasında sallanıyor. Hiç acelesi yok.'],
-      [N, 'Ezgi’nin ayakkabısının altında, kalbin içinde, adın Deniz’in adının yanında. Dans pistinde silinmeye başlamış mıdır?', 'ayakkabi_deniz'],
-      [N, 'Cebinde, bir aydır taşıdığın yarım simit var. Yanında Deniz’in kına gecesinde getirdiği öbür yarı. İkisi de taş gibi. Ama martılar seçici değildir.'],
-      [N, 'Cebinde bir de Deniz’in kuğusu var. Kanadı yamuk. Parmakların ona değiyor.', 'acik_soz'],
-      ['deniz', 'Sana bir şey itiraf edeyim. O peçete bir aydır benim cebimde. Her gün ceket değiştirdim, her gün peçeteyi yeni cebe koydum. Bir kere bile kaybetmedim. Hayatımda kaybetmediğim ilk şey.'],
-      [N, 'Rüzgâr ikinizin arasından geçiyor. Salondan orkestra bekleme müziği çalıyor; kimse ne yapacağını bilmiyor. Martı bile bekliyor.'],
-      ['deniz', 'Madde 4’ü sana burada söyleyeceğim. Martı kutuyu bırakmasa bile. Önce...'],
-      [N, 'Martı tüylerini kabartıyor. Kutu bir sağa, bir sola. Yukarıda, salonun teras korkuluğuna bütün düğün dizilmiş; Ezgi’nin duvağı rüzgârda bir bayrak gibi dalgalanıyor.'],
-      [N, 'Deniz bir adım atıyor, martıya değil, sana. Tahta gıcırdıyor. Martı başını çeviriyor. Kutu bir an gagasından kayıp yine tutuluyor; yukarıdan bütün düğün “Ooo” diyor.'],
-      [N, 'Deniz’in elleri titremiyor. Bir aydır ilk kez titremiyor. Cebindeki peçetenin köşesi dışarı taşmış; rüzgâr onu bir bayrak gibi oynatıyor.'],
-      [N, 'Uzaktan, salonun açık pencerelerinden orkestranın beklerken çaldığı eski bir şarkı geliyor. Nişandaki şarkı. Kim istedi bunu? Herhalde biri istedi.'],
-      [N, 'Deniz’in gözleri seninkilerde. Simit cebinde. Cümle ağzında. Hangisi önce?']],
-      ipucu: 'Martılar pazarlığa açıktır, ama yalnızca güvenen iki kişinin uzattığı ele. Gerçeğin ise martıyla işi yoktur.',
-      choices: [
-        { t: 'İki yarım simidi birlikte martıya uzat', to: 'e_dans', if: 'deniz>=4', set: 'takas_son' },
-        { t: '“Önce ben söyleyeceğim, Deniz.” De ve ona dön.', to: 'e_itiraf', set: 'itiraf' }] },
-
-    d5b: { set: 'bahce', mood: T, on: ['toprak'], lines: [
-      [N, 'Teras salonun üstünde, denize uzanan geniş bir taş balkon. Fenerler, saksılar, bir köşede düğün pastasının yedeği. Martı aşağı inmemiş; korkuluğun ucunda, pastanın tam üstünde duruyor.'],
-      [N, 'Ezgi’nin ayakkabısının altında adın Toprak’ın adının yanında. Bunu ona söylemedin. Söylemen gerekmiyor belki; Toprak her şeyi zaten bir kare olarak görüyor.', 'ayakkabi_toprak'],
-      [N, 'Toprak flaşı makinenin üstüne takıyor. Elleri hızlı ama sakin. Fötrü uçmasın diye bir elini başına bastırıyor.'],
-      [N, 'Terasın taşları gün boyu güneşi emmiş, hâlâ ılık. Fenerlerin ışığı Toprak’ın yüzünün bir yarısını turuncuya boyamış; öbür yarısı denizin karanlığında.'],
-      ['toprak', 'Nişanda işe yaramıştı. Martılar flaştan hoşlanmaz. Ama bu sefer bir sorun var. Martı pastanın üstünde. Flaş patlarsa kutu pastaya düşer. Pasta da denize.'],
-      [N, 'Aşağıda, iskelede, Deniz’in lacivert ceketi görünüyor. Martıya doğru bağırıyor. Martı ona bakmıyor bile.'],
-      [N, 'Teras kapısında birkaç misafir birikmiş, telefonlarını kaldırmışlar. Toprak onlara dönüp bir parmağını dudaklarına götürüyor. Misafirler telefonlarını indiriyor. Toprak bir düğünde bunu yapabilen tek kişi.'],
-      ['toprak', 'Biliyor musun, bütün düğünleri çektim ama kendimi hiç çekmedim. Üç yüz düğün. Bir karede bile yokum. Fotoğrafçının kuralı bu: hep makinenin arkasında kalırsın.'],
-      ['toprak', 'Bir de şunu bil. Kına gecesinde sana neden diye sormuştum. Cevabını bekledim. Bekledim. Cevap aslında bendeydi: ben de neden burada olduğumu bilmiyordum. Şimdi biliyorum.'],
-      [N, 'Makineyi sana uzatıyor. “Sen çek” diyor. “Martıyı. Ben kutuyu yakalarım.” Makine ağır ve sıcak; onun ellerinin sıcaklığı.'],
-      [N, 'Makinenin kayışında bir etiket var, el yazısıyla: “Kemeraltı, 1987.” Babasının makinesi. Toprak bunu sana söylemiyor. Söylemesine gerek yok; makineyi uzatırken ellerinin bir an duraksadığını görüyorsun.'],
-      [N, 'Vizörden bakıyorsun. Martı orada. Pasta orada. Kadrajın kenarında, kutuyu yakalamak için kollarını açmış, fötrü yamulmuş, hem ciddi hem komik, Toprak. Deklanşör parmağının altında.'],
-      [N, 'Martı başını yana yatırıp size bakıyor. Pasta kremasının kokusu, deniz, Toprak’ın limon kolonyası. Aşağıdan Deniz’in sesi bir kez daha geliyor; senin adını söylüyor mu, martınınkini mi, rüzgârdan anlaşılmıyor.'],
-      [N, 'Kimi çekeceksin?']],
-      ipucu: 'Bir fotoğrafçıyı kadraja almak ona bir kapı açmaktır. Makineyi geri vermek de bir cevaptır.',
-      choices: [
-        { t: 'Makineyi çevir ve Toprak’ı çek', to: 'e_kare', set: 'kadraj', guven: { toprak: +1 } },
-        { t: 'Makineyi geri ver: “Teşekkür ederim, Toprak. Ben Masa 7’ye dönüyorum.”', to: 'e_tac', set: 'masa7_don' }] },
-
-    d5c: { set: 'gazino', on: ['nermin'], lines: [
-      [N, 'Salon boşalmış; herkes teras kapısına ya da iskeleye koşmuş. Ön masada yalnızca Nermin Teyze kalmış; dökülen çantasının yanında, defteri kucağında.'],
-      [N, 'Teyzenin yanında beyaz saten bir ayakkabı duruyor; Ezgi nikâh için çıkarıp annesine emanet etmiş. Tabanda, kalbin tam ortasında, tek başına senin adın. Teyzen ayakkabıyı kucağına almış, adını okşuyor.', 'ayakkabi_yalniz'],
-      [N, 'Teyzenin topuzundan iki toka düşmüş. Toplamamış. Ruju hafif taşmış; aynaya bakmadan sürmüş olmalı. Nermin Teyze’yi ilk kez bu kadar dağınık görüyorsun.'],
-      [N, 'Yanına oturuyorsun. Teyzen sana bakmıyor; defterin kapağına bakıyor. Bordo deri, köşeleri kıvrık, kırk yıllık.'],
-      ['nermin', 'Bu sefer ben yapmadım. Gerçekten. Bir ömür boyu her şeyi ben yaptım, ilk kez bir şeyi ben yapmadım ve bütün salon bana baktı. Ne garip.'],
-      ['nermin', 'Biliyor musun yavrum, bu defteri annemden aldım. Annem de kendi annesinden. Üç kuşak. Bu mahallede kim kiminle evlendiyse burada yazar. Kimin kimden ayrıldığı da.'],
-      ['nermin', 'Bir de martılar. Annem martıları da yazardı. Hangisi hangi iskeleden ne çalar. İnanmazsın. Beş sayfa.'],
-      [N, 'Sesi alçak, neredeyse fısıltı. Salonun öbür ucunda biri “Martı terasta!” diye bağırıyor; teyzen başını bile kaldırmıyor.'],
-      [N, 'Defterin arka kapağını açıyor. Sararmış sayfalarda, üç farklı el yazısıyla, martılar. Tarihler, iskeleler, çalınanlar: bir şapka, bir mendil, bin dokuz yüz yetmiş ikide bir nişan yüzüğü.'],
-      [N, 'Martı sayfalarının sonuncusunda, yeni bir mürekkeple, dün gece yazılmış bir satır var: “Sahil yolu. Gri sırtlı. Yüzük kutusu sever. Simide zaafı var.” Altında bir soru işareti. Teyzen artık martıyı da hesaba katıyor.'],
-      [N, 'Defteri okumuştun. Teyzen bunu biliyor. Gözleri bir an seninkilere kayıyor. “Sen benim defterimin ilk okuru oldun” diyor. “Annemden sonra.”', 'defter'],
-      [N, 'Defteri hiç okumadın. Teyzen bunu da biliyor. “Sen benim defterime hiç bakmadın” diyor. “Bunu sevdim. Ama bakmayan, içinde ne olduğunu bilmez.”', '!defter'],
-      ['nermin', 'Annem bir keresinde martıya kendi nişan yüzüğünü kaptırmış. Babam iskeleden atlamış. Yüzüğü bulamamış ama annemi bulmuş. Annem bu sayfayı yazarken gülmüş, mürekkep yayılmış, bak.'],
-      [N, 'Sayfanın ortasında eski, mavi bir mürekkep lekesi. Lekenin içinde, zar zor okunan bir tarih. Teyzen lekenin üstüne parmağını koyuyor; sanki hâlâ ıslakmış gibi.'],
-      ['nermin', 'Şimdi söyle. Açayım mı? Martının adresi burada yazıyor olabilir. Ya da kapatayım, biz de herkes gibi kendi masamıza dönelim.'],
-      [N, 'Defterin kenarına iliştirilmiş siyah beyaz bir fotoğraf var. Genç bir Nermin, gür bir topuz, Masa 12. Yanında peçetesini kovalayan zayıf bir adam. Fotoğrafın arkasında: “Yanlış masa. Doğru adam.”'],
-      [N, 'Teras kapısından martının çığlığı geliyor. Uzaktan Deniz’in sesi. Salonun ortasında Masa 7, kalp biçimli aranjmanıyla, boş. Teyzenin parmağı sayfaların arasında. Ne diyeceksin?']],
-      ipucu: 'Bir defteri açtırmak için önce onu bir kez okumuş olmak gerekir. Masa 7 ise herkese her zaman açık.',
-      choices: [
-        { t: '“Aç teyze. Bu defter bir hazine.”', to: 'e_liste', if: 'defter', set: 'defter_ac', guven: { nermin: +1 } },
-        { t: '“Kapat teyze. Bu gece kendi masama döneceğim.”', to: 'e_tac', set: 'kendi_masam' }] },
-
-    ...sonlar
+    d6: { set: 'gazino', son: true, on: ['ezgi', 'nermin', 'deniz', 'toprak'], lines: [
+      [N, 'Bir adım atıyorsun ve bileğinde bir el. Dantel eldivenli, sıcak, kararlı. Ezgi.'],
+      ['ezgi', 'Sen bir yere gitmiyorsun. Şahidim olmasan da kuzenimsin. Gelin bugün yalnız kalmaz.'],
+      [N, 'Teras kapısının ardında martı havalanıyor. Bir tur atıyor, salonun ışıklarına bakıyor, sonra suyun üstüne süzülüyor. Kadife kutu gagasında küçük, lacivert bir nokta.'],
+      [N, 'İskelenin ucunda Deniz duruyor. Dizine kadar suya girmiş; yeşil çorapları ıslak, kravatı omzunda. Martı başının üstünden geçerken bir kez bağırıyor. Sonra sahil yolunun ışıklarına doğru gidiyor ve kayboluyor.'],
+      [N, 'Teraste bir flaş patlıyor. Bir tane. Toprak’ın makinesi. Geç kalmış bir flaş; ama bir kareyi yakalamış olmalı, çünkü Toprak makineyi indirip uzun uzun ekrana bakıyor.'],
+      [N, 'Nikâh memuru gözlüğünü yerden alıyor, camına üflüyor, takıyor. Defterini düzeltiyor. Salonun ortasında, bir martının bıraktığı sessizlikte, boğazını temizliyor.'],
+      [N, '“Kanunen” diyor, “yüzük şart değildir. İmza şarttır.” Kalemi Ezgi’ye uzatıyor. Ezgi imzalıyor. Bora imzalıyor. Salon önce kararsız, sonra bütün gücüyle alkışlıyor.'],
+      [N, 'Şahit imzasını sen atıyorsun. Kalem titremiyor. Deniz’in imzası defterde seninkinin hemen altında; ıslak bir parmak izi bırakmış.', 'sahit'],
+      [N, 'Şahit imzasını Ceren atıyor. Kalemi bırakırken sana bakıyor ve çok hafif gülümsüyor. Deniz’in imzası defterde onunkinin altında; ıslak bir parmak izi bırakmış.', 'ceren_sahit'],
+      [N, 'Ezgi’yle Bora yüzüksüz evleniyor. Bora, Ezgi’nin parmağına peçeteden bir halka geçiriyor. Masalardan birinden kapılmış bir peçete. Saadet Hanım’ın kuğularından biri, açılmış ve yeniden katlanmış.'],
+      [N, 'Gece uzuyor. Orkestra çalıyor. Kimse martıyı unutmuyor ama herkes onu unutmuş gibi oynuyor. Düğünlerin kuralı bu.'],
+      [N, 'Deniz gecenin ortasında Masa 7’ye geliyor. Pantolonunun paçaları hâlâ ıslak. Ayakkabılarından birinin içinde su şıpırdıyor. Yanındaki boş sandalyeyi çekmeden önce sana bakıyor.'],
+      ['deniz', 'Madde 4’ü bu gece okuyacaktım. Yüksek sesle. Okumayacağım.', 'acik_soz'],
+      ['deniz', 'Bir dans borcum vardı, cezai şart. Islak ayakkabıyla dans edilmez. Borcum duruyor.', 'saka'],
+      ['deniz', 'Sonra konuşuruz demiştin. Sonra geldi. Ama ben hazır değilim.', 'sonra'],
+      ['deniz', 'Yüzükleri ben kaybettim. İki kez. Onları bulmadan sana o maddeyi okumam. Okursam bir şeyi daha kaybedeceğim gibi geliyor. Bu bir söz. Haritacı sözü.'],
+      [N, 'Göğüs cebine dokunuyor. Peçete orada. Islanmamış; Deniz suya girmeden önce onu cebinden çıkarıp ağzına almış. Dişlerinin izi köşesinde duruyor.'],
+      [N, 'Masanın öbür ucunda Toprak oturuyor; makine dizinin üstünde. Ekranı sana çeviriyor. Gün batımı, suyun üstünde siyah bir martı, gagasında bir kutu. Kutunun aralığından küçük, altın bir parıltı.'],
+      ['toprak', 'Üç yüz düğünün en kötü zamanlaması. Ve en iyi karesi. Bak, sahil yoluna dönüyor. Yuvası o tarafta bir yerde.'],
+      [N, 'Gece yarısına yakın bir mikrofon cızırtısı. Salon irkilmiyor; artık alıştı. Nermin Teyze sahnede. Topuzu yerinde. Tokalar yerinde. Elinde bir zarf.'],
+      ['nermin', 'Bir saat doldu. Söz verdiğim gibi. Şimdi beni dinleyin.'],
+      ['nermin', 'Yüzüksüz nikâh kanunen nikâhtır ama bence yarım nikâhtır. Yüzükler bulununca bu salonda yüzük töreni yapacağız. Salonu bir ay sonrasına tuttum. Kaporası verildi.'],
+      ['nermin', 'İkincisi. Gelinimle damadım pazartesi sabahı Büyükada’ya balayına gidiyor. Otelini ben ayarladım. Biletlerini ben aldım. Herkesinkini.'],
+      [N, 'Zarfı açıp biletleri bir iskambil destesi gibi yelpaze yapıyor. Altı bilet. Gelin. Damat. Sağdıç. Şahit. Fotoğrafçı. Ve bir de, en sonda, altın simli küçük bir yıldızla işaretlenmiş olanı: kendisi.'],
+      [N, 'Ezgi’nin “Anne!” diye bağırışı orkestrayı susturuyor. Bora’nın kahkahası tavana çarpıyor. Toprak fötrünü yüzüne kapatıyor. Deniz sana dönüyor; yüzünde hesap yapan birinin ifadesi.'],
+      ['deniz', 'Pazartesi. Madde 3’ün günü. Olgun ve medeni ayrılık. Vapurda mı ayrılacağız?'],
+      [N, 'Tam o sırada salondaki bütün telefonlar aynı anda titriyor. Nermin Teyze’nin aile grubu. İki yüz on dört kişi aynı anda ekranına bakıyor.'],
+      [N, 'Gruba bir fotoğraf düşmüş. Nikâh masası, bir saat önce. Martı pervazda, Deniz’in eli göğüs cebinde, sen kalemi tutuyorsun. Öyle bir açıdan çekilmiş ki o köşede kimse durmuyordu.', 'sahit'],
+      [N, 'Gruba bir fotoğraf düşmüş. Masa 7, bir saat önce. Martı pervazda; sen Masa 7’de nikâh masasına, Deniz’e bakıyorsun. Öyle bir açıdan çekilmiş ki o köşede kimse durmuyordu.', 'ceren_sahit'],
+      [N, 'Gönderen kayıtlı değil. Bir numara, adı yok, yalnızca bir nokta. Profil fotoğrafı bir martı. Nermin Teyze ekrana bakıyor ve ilk kez, ömründe ilk kez, ne diyeceğini bilmiyor.'],
+      [N, 'Fotoğrafın altında tek bir cümle var: “Pazartesi görüşürüz.” Kim yazdı bunu?']],
+      gelecek: 'Gelecek bölüm: Pazartesi. Madde 3’ün günü, Büyükada vapuru, altı bilet ve bir gizli fotoğrafçı. Nermin Teyze vapurda da oturma planı yaptı.' }
   }
 };
