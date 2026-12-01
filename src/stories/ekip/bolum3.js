@@ -1,52 +1,28 @@
 import { N } from '../_ortak.js';
+import { kadro } from './kadro.js';
 
-// Gece Vardiyası · Mini dizi · Bölüm 3: "Sabah Raporu" (final)
+// Gece Vardiyası · Bölüm 3: "Sabah Raporu"
 // Yapı: karakol (açığa alınmış çaylak, gece 02.10) -> [gece fotoğrafları] -> yokuş (Nuri Amca, kedi, Ilgaz) -> çıkmazdaki kedi kutusu
-//   ya da Ilgaz'ın kaydı -> karakolun arka odası (Tarık konuşur) -> balıkçı barınağı (06.30, takımın teslimi) -> kuyumcunun önü (09.00, rapor).
+//   ya da Ilgaz'ın kaydı -> karakolun arka odası (Tarık konuşur) -> balıkçı barınağı (06.30, takımın teslimi) -> kuyumcunun önü (09.00).
 //
-// ÇÖZÜM: Saffet borcuna karşılık zümrüt takımı haftalar önce Sermet'e vermiş, sonra takımın teminatını üç katına çıkarıp
-//   yeğeni Tarık'a vitrini içeriden kırdırmıştır (sahte soygun, sigorta dolandırıcılığı). Sermet, Saffet'in rehin formlarının
-//   arkasına satış vaadi yazdırarak yaşlıların evlerini almaktadır (tapu işi); Nuri Amca'nın evi sonuncusudur. Kundaklamayı ve
-//   bodrumdaki tuzağı (küpe) Tarık, Sermet'in isteğiyle yapmıştır. Nuri Amca yalnızca kırık vitrinden karısının bileziğini almıştır.
-// KİLİT DELİLLER (tam çözüm sonu e5 için): cam_disarida (vitrin içeriden kırıldı), toz_izi (takım haftalardır vitrinde değil),
-//   rehin_arkasi (satış vaadi rehin formunun arkasında), ve anahtar YA DA kamera (içeriden, anahtarla girilmiş).
-//   Bu bölümde gece fotoğraflarına bakılırsa cam_disarida ve toz_izi; kedinin kutusundan anahtar; Ilgaz'dan kamera yeniden bulunabilir.
-//   rehin_arkasi yalnızca 2. bölümde (tapu) bulunur.
+// SEZON UZATMASI (10 bölüm): Eski final kararı (r11/r11t: rapor) ve bütün sonlar (e1-e5) 10. bölüme taşındı; sonlar artık sonlar.js'te.
+//   Barınaktaki "bütün ekipler" kararı (operasyon) artık e4'e değil r8op'a gider (operasyon gecikir, sahne r9'la sürer).
+//   Bölüm r12 ile biter (`son: true`): müdürün önünde Nuri Amca gerdanlığın yedi taşının cam olduğunu söyler (delil cam_tas).
+//
+// 3. bölümde bilinenler: Saffet borcuna karşılık takımı Sermet'e vermiş, teminatı büyütüp Tarık'a vitrini içeriden kırdırmış
+//   (sahte soygun). Sermet rehin formlarının arkasına satış vaadi yazdırarak yaşlıların evlerini alıyor; kundaklama ve bodrum tuzağı
+//   Tarık'ın işi, Sermet'in isteğiyle. Sezonun büyük sırrı (Yedi Taş ağı) için: docs/EKIP_KANON.md.
 // KIRMIZI RİNGA: Hurdacı Gani (2. bölüm), Nuri Amca (bileziği alan, eli kesik yaşlı adam).
 //
-// SONLAR (hepsi burada; aynı kimlikler index.js `sonlar` sözlüğünde):
-//   e5 Tam Rapor (klasik, yeni)        kilit deliller varsa son rapor sahnesinde
-//   e2 Mahalle Usulü (klasik)          cemil>=3 ise son rapor sahnesinde
-//   e1 Kural Kuraldır (karanlik)       son rapor sahnesinde her zaman
-//   e3 Tekir Dosyası (sapma)           kedinin kutusu açıldıysa (kutu_acildi) son rapor sahnesinde
-//   e4 Dev Operasyon (komik)           barınakta telsizle bütün ekipler çağrılırsa
-//
 // MEKÂNLAR: resmi_daire (karakol), kuzguncuk (yokuş), sokak (çıkmaz ve kuyumcunun önü), sariyer_barinak (mahallenin balıkçı barınağı).
-// YENİ KARAKTER: yok (gani 2. bölümden aynen).
+// YENİ KARAKTER: mudur (Emniyet Müdürü Hikmet Sezer; kadro.js). gani 2. bölümden aynen.
 // 1. ve 2. bölümden okunan bayraklar: kedi_dost, telsiz_panik, nuri_gozalti, orta_yol, nuri_emanet, rehin_kurtardi, motor_kovaladi,
 //   cemil_haberli, zeynep_haberli, yalniz, bodrum_kavga, bodrum_foto, tarik_iz, tarik_uyandi, serh, sessiz_tapu, ilgaz_yakin,
 //   kayit_zeynep, sermet_konustu, gani_temiz, gani_gozalti, eksper_ortak.
+// Bu bölümün bayrakları (sonraki bölümler kullanır): anlatti / cemil_istedi, foto_bakti / dogruca, kutu_acildi / ilgaz_aradi,
+//   dudugu_aldi / kupe_ikiz, ilgaz_soz / ilgaz_bekle, tarik_delil / tarik_dayi, operasyon / kayit_aldi / ortaya_cikti, saffet_dondu / yuzuk.
 
-export const cast = {
-  gani: { ad: 'Hurdacı Gani', renk: 0x55603a, sac: 0x1c1410, ek: ['biyik', 'pantolon'] }
-};
-
-const e1 = { odul: { ad: 'İmzalı Rapor' }, end: 'karanlik', ad: 'Kural Kuraldır', set: 'sokak', mood: 'gece', on: ['cemil'],
-  t: 'Raporu kurala göre yazıyorsun. Yalnızca kesin olanı. Vitrini Tarık kırdı, kapıyı Tarık yaktı. Bileziği kırık camdan Nuri Amca aldı. Gerisi savcının işi. Müdür raporu beğeniyor, kimliğini geri veriyor. Öğleden sonra Sermet’in avukatları geliyor; Saffet’in dört milyonluk ihbarı “şüpheli ama ispatsız” diye dosyada kalıyor. Ertesi sabah saat on birde tapu müdürlüğünde bir mühür basılıyor. Nuri Amca hırsızlıktan ertelenmiş bir ceza alıyor; mavi evin anahtarını yokuşun başındaki taş kuyunun kenarına bırakıp sahildeki asansörlü daireye taşınıyor. Bir ay sonra yokuşta ilk kule yükseliyor. Hüsnü tezgâhını sahile taşıyor; bankta artık kimse oturmuyor. Tekir kedi bir sabah yavrularıyla birlikte çıkmazdan çıkıp gidiyor ve bir daha görünmüyor. Cemil Amir raporu imzalarken yüzüne bakmıyor: “Doğru olanı yaptın çaylak. Ama doğru olan her zaman iyi gelmez.” Jenerik akarken fonda hüzünlü bir bağlama çalıyor.' };
-
-const e2 = { odul: { ad: 'Demli Çay Bardağı' }, end: 'klasik', ad: 'Mahalle Usulü', set: 'sokak', mood: 'safak', on: ['cemil', 'zeynep', 'husnu'],
-  t: 'Saffet’i dükkânının önünde, bütün mahallenin gözü önünde Hüsnü’nün taburesine oturtuyorsunuz. Kuyumcu önce bağırıyor, hikâyeyi baştan dinleyince susuyor. Sigorta ihbarını o sabah geri çekiyor, satış vaadi kâğıdını tapuda kendi eliyle yırtıyor, Nuri Amca’nın evine yeni bir kapı yaptırmaya söz veriyor. Bilezik Nuri Amca’da kalıyor; karşılığında o da her sabah dükkânın yeni camını silecek. Tarık kundaklamadan yargılanıyor, Sermet ise o gün mahalleden çekiliyor ve maketin ortasındaki boşluğa kimse bir şey dikmiyor. Raporda adı geçmiyor; Cemil Amir bunu biliyor ve bir şey demiyor. Zeynep raporu okuyunca kalemini kapatıp uzun süre pencereden dışarı bakıyor, sonra imzalıyor. Ilgaz o akşam eczanenin önüne iki tabure koyuyor. Sırtına vuruyor: “Bu mahallede polislik böyle yapılır.” Ekip minibüsünde çaylar tazeleniyor. Bölüm sonu: herkes aynı sofrada.' };
-
-const e3 = { odul: { ad: 'Ekip Şapkası', aks: 'polis' }, end: 'sapma', ad: 'Tekir Dosyası', set: 'sokak', mood: 'sihir', on: ['zeynep', 'cemil'],
-  t: 'Raporun altına iki imza atılıyor: seninki ve bir pati izi. Davayı çözen, mahallenin tekir kedisi çıkıyor. Kedi aylardır Saffet’in bodrumundaki rehin kutularından parlak ne bulursa yavrularının yattığı karton kutuya taşımış: üç yüzük, bir kol saati, kırmızı etiketli bir arka kapı anahtarı, zümrüt küpenin ikizi ve Cemil Amir’in iki yıldır kayıp olan düdüğü. Yüzükler ve saat, Saffet’in “satıldı” dediği rehinler çıkıyor; sahipleri yokuştaki altı yaşlı. Müdür dosyayı okuyunca gözlüğünü çıkarıp uzun süre tavana bakıyor. Sonra Saffet’in bodrumundaki eski havalandırma deliğinin fotoğrafını istiyor ve fotoğrafı görünce gülmemek için öksürüyor. Sermet’in avukatları her şeye itiraz ediyor ama bir kedinin ifadesine nasıl itiraz edileceğini bilemiyorlar. Ertesi gün kedi ekibe “fahri iz sürücü” olarak atanıyor, Cemil Amir düdüğünü bir daha boynundan çıkarmıyor. Dizi polisiyeden çıkıp belgesele dönüyor: Mahallenin Kedileri, her salı.' };
-
-const e4 = { odul: { ad: 'Gazete Manşeti' }, end: 'komik', ad: 'Dev Operasyon', set: 'sariyer_barinak', mood: 'disko', on: ['cemil'],
-  t: 'On dakika içinde barınakta altı ekip, bir helikopter, iki deniz polisi botu ve bir canlı yayın aracı var. Projektörler balıkçı teknesine çevriliyor. Sermet ve Saffet ellerini havaya kaldırıyor; teknenin ambarı canlı yayında açılıyor. Ambarda zümrüt takım yok. Yalnızca bir tekir kedi var; ağzında zümrüt bir küpe, kameraya bakıyor. Takımı Sermet kargaşa başlamadan çoktan bir kayığa vermiş, kayık sisin içinde kaybolmuş. Avukatlar öğlene kadar ikisini de dışarı çıkarıyor. Canlı yayının sunucusu kediyi kucağına alıp kameraya “İşte operasyonun kahramanı” diyor; kedi sunucuyu tırmalıyor ve görüntü o akşam bütün kanallarda dönüyor. Ertesi sabahın manşeti: “Dev operasyonla kedi yakalandı.” Cemil Amir seni arşive veriyor. Arşivde en azından balıkçı barınağı yok.' };
-
-const e5 = { odul: { ad: 'Çaylak Rozeti' }, end: 'klasik', ad: 'Tam Rapor', set: 'sokak', mood: 'safak', on: ['zeynep', 'cemil', 'nuri', 'ilgaz'],
-  t: 'Rapor dört sayfa sürüyor ve müdür dört sayfayı da ayakta okuyor. Kaldırımdaki cam, tozlu kadife, Saffet’in el yazısıyla ARKA yazan anahtar, bir rehin formunun arkasına yazılmış bir ev. Öğlene kadar Saffet sigorta dolandırıcılığından, Sermet sahtecilikten ve kundaklamaya azmettirmekten gözaltında. Zümrüt takım balıkçı teknesinin ambarından çıkıyor; yüzüğün eksik taşı Sermet’in parmağında. Yokuştaki altı evin dosyası yeniden açılıyor, Nuri Amca’nın tapusu kimseye geçmiyor. Tarık her şeyi anlatıyor ve bir gün bunun için sana teşekkür edecek. Zeynep kimliğini masaya bırakırken yalnızca “İyi yazmışsın” diyor; Cemil Amir ince belli bardağını ağzına kadar doldurup sana uzatıyor. Akşam Nuri Amca, bileğinde Saniye’nin bileziği, yanık kapının yerine takılan yeni kapının önünde bir simidi ikiye bölüyor. Yarısı sana. Ilgaz’ın termosundaki çay hâlâ sıcak ve bu sefer eczanenin önünde değil, yokuşun başındaki taş kuyunun kenarında içiliyor. Tekir kedi yeni kapının eşiğinde uyuyor. Gece vardiyan başlamak üzere.' };
-
-export const sonlar = { e1, e2, e3, e4, e5 };
+export const cast = { gani: kadro.gani, mudur: kadro.mudur };
 
 export const bolum3 = { set: 'resmi_daire', start: 'r1', nodes: {
 
@@ -366,9 +342,20 @@ export const bolum3 = { set: 'resmi_daire', start: 'r1', nodes: {
     [N, 'Kendi bacakların altında. Üçünden birini seçmen gerekiyor ve ikisini kullanmak için zaman yok.']],
     ipucu: 'Telsiz her şeyi büyütür. Kayıt her şeyi saklar. Ayağa kalkmak her şeyi şimdi bitirir. Bu sabah hangisi senin işin?',
     choices: [
-      { t: 'Telsizle bütün ekipleri çağır, barınağı karadan ve denizden kuşattır', to: 'e4', set: 'operasyon', guven: { cemil: -1 } },
+      { t: 'Telsizle bütün ekipleri çağır, barınağı karadan ve denizden kuşattır', to: 'r8op', set: 'operasyon', guven: { cemil: -1 } },
       { t: 'Telefonun kayıt düğmesine bas, bir dakika daha bekle', to: 'r9', set: 'kayit_aldi', guven: { zeynep: +1 } },
       { t: 'Ayağa kalk, mendireğe yürü: “Günaydın Sermet Bey. Kutuyu yere bırakın.”', to: 'r9', set: 'ortaya_cikti', guven: { cemil: +1 } }] },
+
+  r8op: { set: 'sariyer_barinak', mood: 'gergin', on: ['sermet', 'saffet'], lines: [
+    [N, 'Telsizin düğmesine basıyorsun. Sesin bu sefer titremiyor ama fazla yüksek çıkıyor: “Merkez, balıkçı barınağı, kaçakçılık şüphesi, bütün ekipler, deniz desteği, hava desteği.”'],
+    [N, 'Merkez bir saniye susuyor. Sonra telsizden üç ayrı ses birden konuşmaya başlıyor. Biri helikopterin kalkış izni istiyor. Biri “bu tekir olayındaki çaylak mı?” diye soruyor.'],
+    ['cemil', 'Duydum çaylak. Bütün İstanbul duydu. Ben trafikteyim, sen sakın kıpırdama.'],
+    [N, 'Uzakta, sahil yolunun ucunda bir siren başlıyor. Sonra bir tane daha. Sesler yaklaşmıyor, yalnızca çoğalıyor.'],
+    [N, 'Mendireğin ucundaki bereli adam başını kaldırıp sahile bakıyor. Sermet de bakıyor. Kutuyu kapatıp koltuğunun altına alıyor.'],
+    ['sermet', 'Acele et. Biri bütün şehri ayağa kaldırmış.'],
+    ['saffet', 'Senetlerim! Sermet, senetlerim!'],
+    [N, 'Merkez telsizde tahmini varış süresini söylüyor. On iki dakika. Tekne iki dakikada denizde olur.'],
+    [N, 'Kendi kurduğun operasyonun gelmesini bekleyecek vaktin yok. Ağların arasından doğrulmak zorundasın.']], next: 'r9' },
 
   r9: { set: 'sariyer_barinak', mood: 'safak', on: ['sermet', 'saffet', 'cemil', 'zeynep'], lines: [
     [N, 'Kaydediyorsun. Senetler. Takım.', 'kayit_aldi'],
@@ -429,67 +416,45 @@ export const bolum3 = { set: 'resmi_daire', start: 'r1', nodes: {
     [N, 'Fotoğrafında hâlâ gülüyorsun. Zeynep fotoğrafa bakıyor, sonra sana.'],
     ['zeynep', 'Kimliğin. Al. Raporu da sen yaz.'],
     ['zeynep', 'Ben yazarsam Sermet’in avukatları üç günde dağıtır. Sen yazarsan... Bakalım.']],
-    route: [['!delil_cam_disarida', 'r11'], ['!delil_toz_izi', 'r11'], ['!delil_rehin_arkasi', 'r11'], ['delil_anahtar', 'r11t'], ['', 'r11']] },
+    next: 'r12' },
 
-  r11: { set: 'sokak', bolum: 'Sabah Raporu · 09.00', mood: 'safak', on: ['zeynep', 'cemil', 'nuri', 'husnu'], lines: [
-    [N, 'Saat dokuz. Kuyumcunun önü.'],
-    [N, 'Kırık vitrine bir naylon gerilmiş; rüzgârda inip kalkıyor, nefes alıyormuş gibi. Müdürün siyah arabası köşede.'],
+  r12: { set: 'sokak', bolum: 'Sabah Raporu · 09.00', mood: 'safak', on: ['zeynep', 'cemil', 'nuri', 'husnu'], son: true, delil: 'cam_tas', lines: [
+    [N, 'Saat dokuz. Kuyumcunun önü. Kırık vitrine bir naylon gerilmiş; rüzgârda inip kalkıyor, nefes alıyormuş gibi.'],
     [N, 'Bütün mahalle burada. Hüsnü tezgâhıyla, Nuri Amca bastonuyla, fırıncının çırağı, bakkalın karısı, pencerelerdeki yüzler. Ilgaz eczanenin kapısında, önlüksüz.'],
-    [N, 'Elinde rapor formu. Boş satırlar. Yazacakların var, ama bir şeyler eksik.'],
-    [N, 'Bir halka. Sermet’in avukatlarının parmaklarını sokacağı bir boşluk.'],
-    [N, 'Belki kaldırımdaki camı hiçbir fotoğrafta görmedin. Belki kadifedeki tozu.'],
-    [N, 'Belki arka kapıyı hırsıza kimin açtırdığını gösteren o anahtar hiç eline geçmedi. Bir tek halka eksikse zincir kopar.'],
-    [N, 'Saffet ekip arabasında başını cama dayamış, gözleri kapalı. Tarık karakolda, Zeynep’in masasının yanında, önünde bir bardak çayla oturuyor. Kendi adı yazılı bir dosyanın yanında.'],
-    [N, 'Sermet kelepçeli ama gülümsüyor. Avukatı yolda. Raporda bir boşluk varsa, o gülümseme öğlene kadar karakoldan çıkıp yokuşa yürüyecek.'],
-    ['cemil', 'Ne yazacaksın çaylak? Her rapor bir seçimdir. Kimse her şeyi yazamaz.'],
-    ['nuri', 'Ne yazarsan yaz {evlat}. Ama Saniye’nin bileziği bir daha o vitrine konmasın.'],
-    [N, 'Kedi kırık vitrinin altındaki kaldırımda oturmuş, patisini yalıyor. İlk gece yarım simidin durduğu yerde.', 'kutu_acildi'],
-    [N, 'Müdürün arabasının kapısı açılıyor. İnce, gri saçlı bir adam iniyor; saatine bakıyor.'],
-    [N, 'Zeynep ona doğru yürüyor, bir şey söylüyor, eliyle seni gösteriyor. Müdür başını sallıyor ve bekliyor.'],
-    [N, 'Ilgaz eczanenin kapısından sana bakıyor. Başını hafifçe eğiyor.'],
-    [N, 'Ne yaparsan yap, diyor bu baş. Ama yap.'],
-    [N, 'Hüsnü tezgâhından bir bardak çay doldurup Cemil Amir’e uzatıyor. Cemil Amir kendi ince belli bardağını çıkarıp uzatıyor. Hüsnü dolduruyor.'],
-    [N, 'Cemil Amir bardağa bakıyor ama içmiyor. Vaka çözüldü mü, emin değil.'],
-    [N, 'Kalemi doğru tutuyorsun. Ucunu kâğıda koyuyorsun.']],
-    ipucu: 'Elindeki delillerin yetmediği yerde ya kurala ya mahalleye ya da hiç beklemediğin bir tanığa yaslanırsın.',
-    choices: [
-      { t: 'Yalnızca kesin olanı yaz: camı kıran Tarık, bileziği alan Nuri Amca. Gerisi savcının işi.', to: 'e1', set: 'rapor_kural', guven: { zeynep: +1 } },
-      { t: 'Kalemi bırak. Saffet’i Hüsnü’nün taburesine oturt, mahallenin önünde konuş.', to: 'e2', if: 'cemil>=3', set: 'rapor_mahalle', guven: { cemil: +1 } },
-      { t: 'Raporun altına bir tanık daha ekle: kırık vitrinin önünde patisini yalayan tekir', to: 'e3', if: 'kutu_acildi', set: 'rapor_kedi', guven: { cemil: +1 } }] },
-
-  r11t: { set: 'sokak', bolum: 'Sabah Raporu · 09.00', mood: 'safak', on: ['zeynep', 'cemil', 'nuri', 'husnu'], lines: [
-    [N, 'Saat dokuz. Kuyumcunun önü.'],
-    [N, 'Kırık vitrine bir naylon gerilmiş; rüzgârda inip kalkıyor, nefes alıyormuş gibi. Müdürün siyah arabası köşede.'],
-    [N, 'Bütün mahalle burada. Hüsnü tezgâhıyla, Nuri Amca bastonuyla, fırıncının çırağı, bakkalın karısı, pencerelerdeki yüzler. Ilgaz eczanenin kapısında, önlüksüz.'],
-    [N, 'Elinde rapor formu. Boş satırlar.'],
-    [N, 'Ve bu sefer, ilk kez, her satıra ne yazacağını biliyorsun. Halkalar tek tek yerine oturuyor.'],
-    [N, 'Bir. Kırıklar kaldırımda.'],
-    [N, 'Vitrin içeriden kırıldı. Soygun dışarıdan gelmedi; içeriden yapıldı.'],
-    [N, 'İki. Kadifedeki toz. Zümrüt takım o gece vitrinde değildi.'],
-    [N, 'Haftalardır değildi. Çalınan bir takım yok; çalınmış gibi gösterilen bir takım var.'],
-    [N, 'Üç. Arka kapı zorlanmadı.'],
-    [N, 'Hırsız kaçarken bir anahtar düşürdü; etiketinde Saffet’in kendi el yazısıyla ARKA yazıyor. Kapıyı açan anahtarı, hırsıza dükkânın sahibi vermiş.'],
-    [N, 'Dört. Tapudaki satış vaadi, Saffet Kuyumculuk’un sıfır dört yüz on yedi numaralı rehin formunun arkasına yazıldı.'],
-    [N, 'Nuri Amca evini satmadı. Bir bileziği rehin bıraktı.'],
-    [N, 'Saffet ekip arabasında başını cama dayamış, gözleri kapalı. Tarık karakolda, Zeynep’in masasının yanında, önünde bir bardak çayla oturuyor. Kendi adı yazılı bir dosyanın yanında.'],
-    [N, 'Beşi Tarık söyledi, altıyı Saffet, yediyi Sermet’in parmağındaki taş. Ama ilk dördü senin. Sermet’in avukatlarının parmaklarını sokacakları bir boşluk yok.'],
-    ['cemil', 'Ne yazacaksın çaylak? Her rapor bir seçimdir. Ama bu sefer seçim senin, avukatların değil.'],
-    ['nuri', 'Ne yazarsan yaz {evlat}. Ama Saniye’nin bileziği bir daha o vitrine konmasın.'],
-    [N, 'Kedi kırık vitrinin altındaki kaldırımda oturmuş, patisini yalıyor. İlk gece yarım simidin durduğu yerde.', 'kutu_acildi'],
-    [N, 'Müdürün arabasının kapısı açılıyor. İnce, gri saçlı bir adam iniyor; saatine bakıyor.'],
-    [N, 'Zeynep ona doğru yürüyor, bir şey söylüyor, eliyle seni gösteriyor. Müdür başını sallıyor ve bekliyor.'],
-    [N, 'Sermet ekip arabasının arka koltuğunda, camın arkasından sana bakıyor. Gülümsemiyor artık. İlk kez bir şey hesaplıyor ve hesap tutmuyor.'],
-    [N, 'Ilgaz eczanenin kapısından sana bakıyor. Başını hafifçe eğiyor.'],
-    [N, 'Ne yaparsan yap, diyor bu baş. Ama yap.'],
-    [N, 'Hüsnü tezgâhından bir bardak çay doldurup Cemil Amir’e uzatıyor. Cemil Amir bardağı almıyor; ceketinin cebinden kendi ince belli bardağını çıkarıp uzatıyor. Hüsnü onu ağzına kadar dolduruyor.'],
-    ['cemil', 'Bardak doldu çaylak. Şimdi sıra sende.'],
-    [N, 'Kalemi doğru tutuyorsun. Ucunu kâğıda koyuyorsun.']],
-    ipucu: 'Bütün halkalar elinde. Hepsini yazarsan bu sabah herkesin sabahı olur. Ama yazmamayı seçmek de hâlâ elinde.',
-    choices: [
-      { t: 'Hepsini yaz: cam, toz, kapı, rehin formunun arkası. Saffet’in de Sermet’in de adını ilk sayfaya koy.', to: 'e5', set: 'rapor_tam', guven: { zeynep: +1, cemil: +1 } },
-      { t: 'Yalnızca kesin olanı yaz: camı kıran Tarık, bileziği alan Nuri Amca. Gerisi savcının işi.', to: 'e1', set: 'rapor_kural', guven: { zeynep: +1 } },
-      { t: 'Kalemi bırak. Saffet’i Hüsnü’nün taburesine oturt, mahallenin önünde konuş.', to: 'e2', if: 'cemil>=3', set: 'rapor_mahalle', guven: { cemil: +1 } },
-      { t: 'Raporun altına bir tanık daha ekle: kırık vitrinin önünde patisini yalayan tekir', to: 'e3', if: 'kutu_acildi', set: 'rapor_kedi', guven: { cemil: +1 } }] },
-
-  e1, e2, e3, e4, e5
+    [N, 'Köşede siyah bir araba duruyor. İnce, gri saçlı bir adam iniyor ve saatine bakıyor. Emniyet Müdürü Hikmet Sezer. Takım elbisesinin cebinden ütülü bir mendil taşıyor.'],
+    [N, 'Mahallenin üstünde bir helikopter dönüyor. Barınağa yarım saat geç kalmış, şimdi kimin için döndüğünü kimse bilmiyor.', 'operasyon'],
+    [N, 'Çocuklar ona el sallıyor. Cemil Amir başını kaldırmıyor bile.', 'operasyon'],
+    ['cemil', 'Senin helikopterin çaylak. Hayırlı olsun. Kendisi geldi, kahvaltıya kalacak galiba.', 'operasyon'],
+    [N, 'Elinde rapor formu var. Boş satırlar. Sağ alt köşede senin adının yazılacağı kutu.'],
+    [N, 'Zeynep kadife kutuyu bir masanın üstüne koyuyor. Hüsnü’nün katlanır masası; yarısında simit, yarısında delil.'],
+    ['zeynep', 'Müdürüm, zümrüt takım. Balıkçı barınağında, teknenin merdiveninde bulundu. Bir yüzük taşı eksik; o da Sermet Karan’ın parmağındaydı.'],
+    [N, 'Müdür kutuya eğiliyor. Gözlüğünü takmıyor. Kutunun kapağını iki parmağıyla açıyor ve sabah güneşi yedi yeşil taşa değiyor.'],
+    ['mudur', 'Güzel. Çok güzel. Basın öğlen burada olacak. Takım bulundu, şüpheliler içeride, mahalle rahat.'],
+    ['mudur', 'Dosyayı akşama kapatırız komiserim. Tebrik ederim. Hepinizi.'],
+    [N, 'Müdür bunu söylerken sana bakmıyor. Senin hakkındaki rapor hâlâ masasında; bunu ikiniz de biliyorsunuz.'],
+    [N, 'Nuri Amca bastonuna dayanıp masaya yaklaşıyor. Kimse ona yol vermiyor ama kimse onu durdurmuyor da.'],
+    ['nuri', 'Müsaade eder misin kızım? Bir bakayım. Elimi sürmem.'],
+    ['zeynep', 'Eldiven takarsan sürebilirsin Nuri Amca.'],
+    [N, 'Nuri Amca senin uzattığın eldivenleri giyiyor. Parmakları eldivenin içinde kayboluyor. Gerdanlığı kutudan değil, yalnızca bir taşın altından kaldırıyor; güneşe doğru, gözünün hizasına.'],
+    [N, 'Bir süre hiç konuşmuyor. Dudakları kıpırdıyor, sayıyor gibi.'],
+    ['nuri', 'Ben kırk yıl Kapalıçarşı’da taş kestim. Saniye’nin bileziği benim ilk maaşım değildir, ilk taşımdır.'],
+    ['nuri', 'Zümrüdün içinde bahçe olur evlat. Küçük çizgiler, otlar, sis gibi şeyler. Hiçbir zümrüt temiz değildir. Temiz zümrüt yalan söyler.'],
+    [N, 'Taşı biraz daha çeviriyor. Güneş taşın içinden geçip kadifenin üstüne yeşil, kusursuz bir leke düşürüyor.'],
+    ['nuri', 'Bunun içinde bahçe yok. Hiçbirinde yok. Yedisi de cam.'],
+    [N, 'Kimse konuşmuyor. Hüsnü’nün demliği ocakta fokurduyor. Bir martı vitrinin naylonuna konup kalkıyor.'],
+    ['nuri', 'Usta işi cam ama. Kenarları elle kesilmiş. Bu camı kesen eli tanırım gibi geliyor. Kimin eli, şimdi bilemem.'],
+    ['nuri', 'Küpeler gerçek. Yüzüğün taşı da gerçekmiş, Sermet’in parmağında gördüm. Gerdanlık sahte.'],
+    [N, 'Cebindeki delil poşetine dokunuyorsun. Kedinin kutusundan aldığın ikiz küpe. Gerçek bir taş, sahte bir hikâyenin içinde.', 'kupe_ikiz'],
+    [N, 'Kedi kırık vitrinin altındaki kaldırımda oturmuş, patisini yalıyor. İlk gece yarım simidin durduğu yerde. Gerdanlığa bakıp burun kıvırıyor.', 'kutu_acildi'],
+    ['mudur', 'Komiserim, bunu basına söylemeyeceğiz. Bilirkişi raporu gelene kadar takım takımdır.'],
+    ['zeynep', 'Müdürüm, gerdanlığın yedi taşı kayıpsa dosya kapanmaz. Açılır.'],
+    ['mudur', 'Dosya benim dediğim zaman açılır komiserim. Benim dediğim zaman da kapanır.'],
+    [N, 'Ekip arabasının arka koltuğunda Sermet camın arkasından her şeyi izliyor. Kelepçeli elleri dizinde. Nuri Amca “cam” dediğinde ilk kez gülüyor; sesini duymuyorsun, yalnızca omuzlarının sarsıldığını görüyorsun.'],
+    [N, 'Sonra camı buğuluyor ve parmağıyla bir şey yazıyor. Tek bir rakam. Yedi.'],
+    [N, 'Saffet öbür arabada başını cama dayamış. Rakamı o da görüyor. Yüzü kâğıt gibi oluyor.'],
+    ['cemil', 'Bardağımı doldurma Hüsnü. Daha erken.'],
+    [N, 'Cemil Amir ince belli bardağını cebine geri koyuyor. Boş. Rapor formu elinde ağırlaşıyor; bir saat önce bitmiş sandığın hikâye şimdi yeni başlıyor gibi.'],
+    [N, 'Yokuştaki altı ev. Nuri Amca’nın kapısı. Bir bodrum, bir tekne, yedi cam taş.'],
+    [N, 'Biri, bu mahallenin hesabını senin kalemine bırakmayacak kadar büyük bir defterde tutuyor. Kalemi kâğıda koyuyorsun ve ilk kelimeyi yazmadan duruyorsun.']],
+    gelecek: 'Gelecek bölümde: Yedi zümrüt kayıp. Müdür dosyayı kapatmak istiyor, Sermet ise yalnızca seninle konuşacağını söylüyor. Gece, barınakta.' }
 } };
