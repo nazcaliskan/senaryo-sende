@@ -40,7 +40,7 @@ export function tickText(dt) {
 const lum = c => ((c >> 16) & 255) * 0.3 + ((c >> 8) & 255) * 0.59 + (c & 255) * 0.11;
 function showLine() {
   const [k, t] = lines[lineI];
-  if (k === N) { els.who.textContent = 'Anlatıcı'; els.who.className = 'narr'; els.who.style.background = ''; els.who.style.color = ''; S.speaker = null; anlaticiOku(S.world.id, t); }
+  if (k === N) { els.who.textContent = 'Anlatıcı'; els.who.className = 'narr'; els.who.style.background = ''; els.who.style.color = ''; S.speaker = null; anlaticiOku(S.world, t, fmt(t)); }
   else anlaticiDur();
   if (k !== N) {
     const c = S.ep.cast[k]; els.who.textContent = c.ad; els.who.className = ''; els.who.style.background = '#' + c.renk.toString(16).padStart(6, '0'); els.who.style.color = lum(c.renk) > 150 ? '#1a1405' : '#fff'; S.speaker = k; }
@@ -109,7 +109,7 @@ function enterPlay(w, ei) {
   const ep = episodesOf(w)[ei];
   S.world = w; S.ep = ep; S.ei = ei; S.playing = true; busy = false; S.node = null; loadCast(ep.cast); S.lookX = 0;
   for (const id of ['menu', 'end', 'bolumler', 'bolumSonu', 'onceki']) $(id).classList.remove('on');
-  els.toMenu.style.display = ''; $('restart').style.display = ''; defterGoster(w); anlaticiHazirla(w.id);
+  els.toMenu.style.display = ''; $('restart').style.display = ''; defterGoster(w); anlaticiHazirla(w);
   els.topAd.textContent = w.ad; els.topTur.textContent = isSeason(w) ? w.tur + ' · Bölüm ' + ep.no : w.tur;
   sesTur(w.tur);
   return ep;
