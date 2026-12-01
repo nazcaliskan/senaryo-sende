@@ -10,5 +10,6 @@ import vapur from './vapur/index.js';
 import evarkadasi from './evarkadasi/index.js';
 import ailegrubu from './ailegrubu/index.js';
 import ilkmaas from './ilkmaas/index.js';
+import oda214 from './oda214/index.js';
 
-export const WORLDS = [yali, evarkadasi, ailegrubu, ilkmaas, vapur, pencere, ekip, fal, racon, masa, gece];
+export const WORLDS = [yali, evarkadasi, ailegrubu, ilkmaas, oda214, vapur, pencere, ekip, fal, racon, masa, gece];
