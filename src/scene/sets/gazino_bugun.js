@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mat, kutu, silindir, kure, duzlem, isik, isikli } from './_ortak.js';
 import { karsiKiyi } from '../dis.js';
+import { ortu, kumasMat } from './_prosedur.js';
 
 // Gazinonun bugünkü hâli (Tarabya, terk edilmiş üst kat): tozlu döşeme, kabaran duvar kâğıdı, çarşaf örtülü masa
 // ve sandalyeler, kırık avize, kirli camlı pencereden karşı kıyı, el fenerinin ışık konisi, havada toz.
@@ -21,10 +22,9 @@ export default {
     kutu(g, 2.2, 1.7, 0.05, mat(0x3a4048, 0.4, 0, { transparent: true, opacity: 0.55 }), 3, 1.9, -4.95).userData.golgesiz = true;
     for (const dx of [-1.1, 0, 1.1]) kutu(g, 0.06, 1.8, 0.1, mat(0x2a1e14, 0.7), 3 + dx, 1.9, -4.9);
     // çarşaf örtülü masa (1984'teki masa) ve sandalyeler
-    const carsaf = mat(0xcfc8b8, 0.95);
-    const masa = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.15, 0.85, 28, 1, false), carsaf); masa.position.set(0, 0.425, -2.3); g.add(masa);
-    const ust = new THREE.Mesh(new THREE.SphereGeometry(1.0, 28, 10, 0, Math.PI * 2, 0, Math.PI / 2), carsaf); ust.scale.y = 0.08; ust.position.set(0, 0.85, -2.3); g.add(ust);
-    for (const [a, r] of [[Math.PI * 0.5, 1.4], [Math.PI * 1.17, 1.4], [Math.PI * 1.83, 1.6]]) { const s = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), carsaf); s.scale.set(0.3, 0.55, 0.3); s.position.set(Math.cos(a) * r, 0.5, -2.3 + Math.sin(a) * r); g.add(s); }
+    const carsaf = kumasMat(0xcfc8b8, { roughness: 1 });
+    ortu(g, 2.1, 0.85, 2.1, 0, -2.3, carsaf, { tohum: 6, yuvarlak: true });
+    for (const [a, r, i] of [[Math.PI * 0.5, 1.45, 0], [Math.PI * 1.17, 1.45, 1], [Math.PI * 1.83, 1.6, 2]]) ortu(g, 0.55, 0.5, 0.55, Math.cos(a) * r, -2.3 + Math.sin(a) * r, carsaf, { tohum: 7 + i, sirt: 0.5, ry: -a - Math.PI / 2 });
     // kırık avize
     silindir(g, 0.006, 0.006, 0.9, mat(0x222222, 0.5), 0, 3.15, -2.3);
     const avize = new THREE.Group(); avize.position.set(0, 2.6, -2.3); avize.rotation.z = 0.25; g.add(avize);

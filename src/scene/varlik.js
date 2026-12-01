@@ -22,9 +22,10 @@ function resim(id, ad, srgb) {
 export async function doku(id, rx = 1, ry = rx, ek = {}) {
   const [renk, normal, arm, puruz] = await Promise.all([resim(id, 'renk', true), resim(id, 'normal'), resim(id, 'arm'), resim(id, 'puruz')]);
   const kopya = t => { if (!t) return null; const c = t.clone(); c.repeat.set(rx, ry); c.needsUpdate = true; return c; };
-  const m = new THREE.MeshStandardMaterial(Object.assign({ color: 0xffffff, roughness: 1, metalness: 0 }, ek));
-  if (renk) m.map = kopya(renk); else m.color.set(ek.yedek || 0x888888);
-  if (normal) { m.normalMap = kopya(normal); m.normalScale.set(ek.normalGuc || 1, ek.normalGuc || 1); }
+  const { yedek, normalGuc, ...malzeme } = ek;              // yedek, normalGuc: bizim ayarlarımız (malzeme özelliği değil)
+  const m = new THREE.MeshStandardMaterial(Object.assign({ color: 0xffffff, roughness: 1, metalness: 0 }, malzeme));
+  if (renk) m.map = kopya(renk); else m.color.set(yedek || 0x888888);
+  if (normal) { m.normalMap = kopya(normal); m.normalScale.set(normalGuc || 1, normalGuc || 1); }
   if (arm) { const a = kopya(arm); m.roughnessMap = a; m.aoMap = a; m.aoMapIntensity = 0.8; }
   else if (puruz) m.roughnessMap = kopya(puruz);
   return m;

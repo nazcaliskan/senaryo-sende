@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mat, kutu, silindir, kure, duzlem, isik, isikli } from './_ortak.js';
+import { ortu, kumasMat, kilim, cerceve, levha } from './_prosedur.js';
 
 // Kuzguncuk evinin alt katı: alçak tavan, kırk yıldır kapalı tek oda. Eşyaların üstünde beyaz çarşaflar,
 // sedir, döküm soba, duvarda Ekim 1984'te kalmış takvim, mahzendekinin ikizi pirinç kuşaklı sandık,
@@ -14,9 +15,15 @@ export default {
     kutu(g, 9, 0.12, 9, mat(0xcfc4ae, 0.9), 0, 2.62, -1.5).userData.golgesiz = true;
     for (const z of [-3.6, -1.8, 0]) kutu(g, 9, 0.16, 0.2, ahsap, 0, 2.5, z).userData.golgesiz = true;
     // çarşaflı eşyalar: yumuşak, düzensiz biçimler
-    const carsaf = mat(0xe8e4da, 0.95);
-    const ortulu = (w, h, d, x, z) => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), carsaf); m.scale.set(w / 2, h, d / 2); m.position.set(x, 0, z); g.add(m); kutu(g, w * 0.95, 0.02, d * 0.95, carsaf, x, 0.01, z); return m; };
-    ortulu(2.2, 0.9, 0.9, -3.0, -3.8); ortulu(1.0, 1.4, 0.8, 3.4, -3.9); ortulu(1.3, 0.8, 1.1, 3.2, -1.2);
+    const carsaf = kumasMat(0xe6e0d2, { roughness: 1 });
+    ortu(g, 2.2, 0.85, 0.9, -3.0, -3.8, carsaf, { tohum: 1, sirt: 0.45 });                 // örtülü kanepe
+    ortu(g, 1.0, 1.55, 0.6, 3.4, -4.0, carsaf, { tohum: 2 });                              // örtülü dolap
+    ortu(g, 1.3, 0.75, 1.1, 3.2, -1.2, carsaf, { tohum: 3 });                              // örtülü masa
+    ortu(g, 0.55, 0.5, 0.55, 3.1, 0.05, carsaf, { tohum: 4, sirt: 0.45, ry: -0.6 });       // örtülü sandalye
+    // eski kilim ve duvarda soluk lekeler (kaldırılmış çerçevelerin izi)
+    levha(g, 2.6, 1.7, mat(0xffffff, 1, 0, { map: kilim([0x6a2a22, 0xcab48a, 0x2a3048, 0x3a1a14], 5), color: 0xb8a890 }), 0.3, 0.006, -2.2, -Math.PI / 2).userData.golgesiz = true;
+    for (const [x, y, w, h] of [[-2.6, 1.7, 0.5, 0.65], [-1.9, 1.55, 0.35, 0.45]]) duzlem(g, w, h, mat(0xe6dcc4, 0.95), x, y, -4.49).userData.golgesiz = true;
+    cerceve(g, 0.4, 0.5, 1.2, 1.65, -4.49, { tohum: 9, tur: 'manzara', renk: 0x6a4a2a });
     // sedir
     kutu(g, 0.8, 0.4, 3.2, mat(0x6a2a2a, 0.9), -3.9, 0.2, -1.4); kutu(g, 0.25, 0.5, 3.2, mat(0x7a3434, 0.9), -4.25, 0.65, -1.4);
     // döküm soba ve borusu

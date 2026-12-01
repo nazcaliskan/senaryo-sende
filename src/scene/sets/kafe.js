@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mat, kutu, silindir, kure, isik, isikli } from './_ortak.js';
+import { sehir, levha, cerceve, kitaplar, fincan, bardak, saksi, kagitlar, kablo } from './_prosedur.js';
 
 // Mahalle kafesi: tuğla duvar, ahşap tezgâh ve espresso makinesi, tebeşir tahtası menü, küçük yuvarlak masalar,
 // sarkıt ampuller, raflarda kavanozlar, vitrinde yağmurlu sokak.
@@ -29,10 +30,20 @@ export default {
     for (const [x, z] of [[-3.2, -1.5], [-3.2, 0.8], [3.6, -0.6]]) {
       if (masa) { const t = masa.clone(); t.position.set(x, 0, z); g.add(t); }
       if (sandalye) for (const s of [-1, 1]) { const ch = sandalye.clone(); ch.position.set(x + s * 0.65, 0, z); ch.rotation.y = -s * Math.PI / 2; g.add(ch); }
-      silindir(g, 0.045, 0.035, 0.09, mat(0xffffff, 0.4), x + 0.1, 0.8, z);
+      fincan(g, x + 0.12, 0.755, z + 0.08, 0xf4f0ea, true); if (x > 0) { fincan(g, x - 0.15, 0.755, z - 0.1, 0xf4f0ea, true); bardak(g, x, 0.755, z - 0.2, 0.7); } else saksi(g, x - 0.05, 0.755, z - 0.12, { boy: 0.08, renk: 0xf2f2f2, tohum: Math.round(z * 10) });
     }
     // vitrin: yağmurlu sokak
-    kutu(g, 0.05, 2.0, 3.4, isikli(0x2a3a4a, 0.5), -5.38, 1.5, -1.4).userData.golgesiz = true;
+    const vm = new THREE.MeshBasicMaterial({ map: sehir({ gece: true, tohum: 31, bogaz: false }).clone(), color: 0x9aa4b4 }); vm.map.repeat.set(0.35, 0.45); vm.map.offset.set(0.2, 0.1); vm.map.needsUpdate = true;
+    levha(g, 3.4, 2.0, vm, -5.38, 1.5, -1.4, 0, Math.PI / 2).userData.golgesiz = true;
+    for (const z of [-3.1, -1.4, 0.3]) kutu(g, 0.08, 2.1, 0.08, mat(0x2a201a, 0.5), -5.36, 1.5, z); for (const y of [0.47, 2.53]) kutu(g, 0.1, 0.08, 3.5, mat(0x2a201a, 0.5), -5.35, y, -1.4);
+    // tezgâhta kek fanusu, şeker, peçetelik; duvarda çerçeveler, raf kitapları, köşede bitki
+    silindir(g, 0.16, 0.16, 0.02, mat(0xe8e2d4, 0.3), 0.4, 1.11, -3.7, 24); silindir(g, 0.12, 0.13, 0.09, mat(0x8a4a2a, 0.7), 0.4, 1.165, -3.7, 20);
+    const fanus = new THREE.Mesh(new THREE.SphereGeometry(0.17, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat(0xeef4f8, 0.05, 0, { transparent: true, opacity: 0.25, depthWrite: false })); fanus.position.set(0.4, 1.12, -3.7); fanus.scale.y = 1.2; fanus.userData.golgesiz = true; g.add(fanus);
+    kutu(g, 0.12, 0.1, 0.06, mat(0xd8d8d8, 0.3, 0.8), 3.4, 1.16, -3.5); kagitlar(g, 3.6, 1.11, -3.6, 2, 8);
+    cerceve(g, 0.5, 0.65, -3.6, 2.2, -4.89, { tohum: 4 }); cerceve(g, 0.45, 0.35, -0.2, 2.4, -4.89, { tohum: 9, tur: 'manzara', renk: 0x6a4a2a });
+    cerceve(g, 0.7, 0.5, 5.39, 2.0, -1.0, { tohum: 6, ry: -Math.PI / 2 });
+    kutu(g, 0.25, 0.03, 1.4, mat(0x6a4a30, 0.6), 5.27, 1.5, -2.6); kitaplar(g, 5.27, 1.515, -2.0, 1.2, { tohum: 6, ry: Math.PI / 2, derinlik: 0.18 });
+    saksi(g, 4.8, 0, -4.4, { boy: 0.7, renk: 0x6a6a6a, tohum: 3 }); saksi(g, -4.8, 0, 0.9, { boy: 0.6, renk: 0xc8704a, tohum: 6 });
     // sarkıt ampuller
     const amp = [];
     for (let i = 0; i < 6; i++) { const x = -3.5 + i * 1.4; silindir(g, 0.004, 0.004, 0.9, mat(0x111111), x, 2.95, -1.4); amp.push(kure(g, 0.06, isikli(0xffc870, 4), x, 2.5, -1.4)); amp[i].userData.golgesiz = true; }

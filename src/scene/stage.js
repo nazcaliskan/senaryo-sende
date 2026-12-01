@@ -29,7 +29,8 @@ export function init3d() {
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
     scene = new THREE.Scene(); scene.background = new THREE.Color(MOODS.yali.bg); scene.fog = new THREE.Fog(MOODS.yali.bg, 18, 60);
     camera = new THREE.PerspectiveCamera(46, 1, 0.1, 5000);
-    amb = new THREE.AmbientLight(0xffffff, 0.2); scene.add(amb);
+    // ortam ışığı: yarımküre (üstten gök rengi, alttan koyu zemin yansıması) düz ambient'ten daha doğal gölgelenir
+    amb = new THREE.HemisphereLight(0xffffff, 0x2a2420, 0.2); scene.add(amb);
     key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(4, 8, 6); scene.add(key); key.target.position.set(0, 0, -3); scene.add(key.target);
     key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.02; key.shadow.radius = 6; key.shadow.blurSamples = 12;
     const sc = key.shadow.camera; sc.left = -10; sc.right = 10; sc.top = 10; sc.bottom = -10; sc.near = 1; sc.far = 30;
@@ -45,7 +46,7 @@ export function init3d() {
 export function resize() {
   if (!renderer) return; const w = window.innerWidth, h = window.innerHeight;
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 0.8 ? 60 : 44; camera.updateProjectionMatrix();
-  if (post) post.boyut(w, h, renderer.getPixelRatio());
+  if (post) { post.boyut(w, h, renderer.getPixelRatio()); post.ao(kalite !== 'dusuk' && Math.min(w, h) >= 560); }   // telefonda AO kapalı
 }
 
 // Oyuncunun kendi avatarı (menüde ve avatar ekranında görünür).
@@ -146,7 +147,7 @@ export function renderFrame(t, dt) {
   if (!renderer) return;
   const m = curMood, k = Math.min(1, dt * (m.hiz || 2.5));   // hiz: ruh hâli geçişinin hızı
   if (scene.background) { scene.background.lerp(tmpC.setHex(m.bg), k); scene.fog.color.copy(scene.background); } else scene.fog.color.lerp(tmpC.setHex(m.sis || m.bg), k);
-  amb.color.lerp(tmpC.setHex(m.amb[0]), k); amb.intensity += (m.amb[1] - amb.intensity) * k;
+  amb.color.lerp(tmpC.setHex(m.amb[0]), k); amb.groundColor.copy(amb.color).multiplyScalar(0.35); amb.intensity += (m.amb[1] * 1.6 - amb.intensity) * k;
   key.color.lerp(tmpC.setHex(m.key[0]), k); key.intensity += (m.key[1] - key.intensity) * k;
   if (m.disko) pt.color.setHSL((t * 0.35) % 1, 1, 0.6); else pt.color.lerp(tmpC.setHex(m.pt[0]), k);
   pt.intensity += (m.pt[1] * (m.alev ? 0.75 + 0.25 * Math.sin(t * 9) * Math.sin(t * 23 + 1) : 1) - pt.intensity) * Math.max(k, m.alev ? 0.5 : 0);

@@ -11,12 +11,17 @@ import os from 'node:os';
 
 export const DOKULAR = ['herringbone_parquet', 'painted_plaster_wall', 'marble_01', 'fabric_pattern_05', 'weathered_planks', 'dark_wooden_planks',
   'castle_brick_07', 'stone_tiles', 'leafy_grass', 'gravel_floor', 'white_plaster_02', 'old_linoleum_flooring_01', 'cobblestone_01', 'red_brick',
-  'yellow_plaster', 'wood_floor_worn', 'velour_velvet', 'plastered_wall', 'wood_floor', 'clay_roof_tiles'];
-export const HDRILER = ['lythwood_room', 'moonlit_golf', 'castle_zavelstein_cellar', 'qwantani_morning_puresky', 'hospital_room', 'cobblestone_street_night', 'billiard_hall'];
+  'yellow_plaster', 'wood_floor_worn', 'velour_velvet', 'plastered_wall', 'wood_floor', 'clay_roof_tiles',
+  // gündelik mekânlar (ev, ofis)
+  'laminate_floor_02', 'floor_tiles_06', 'kitchen_wood', 'dirty_carpet', 'terrazzo_tiles'];
+export const HDRILER = ['lythwood_room', 'moonlit_golf', 'castle_zavelstein_cellar', 'qwantani_morning_puresky', 'hospital_room', 'cobblestone_street_night', 'billiard_hall', 'hotel_room', 'unfinished_office'];
 export const MODELLER = ['Chandelier_01', 'ArmChair_01', 'Sofa_01', 'coffee_table_round_01', 'fancy_picture_frame_01', 'mantel_clock_01',
   'Lantern_01', 'old_military_crate', 'street_lamp_01', 'street_lamp_02', 'outdoor_table_chair_set_01',
   'potted_plant_02', 'painted_wooden_bench', 'round_wooden_table_01', 'Chandelier_02', 'SchoolDesk_01', 'desk_lamp_arm_01',
-  'dining_chair_02', 'WoodenTable_02', 'potted_plant_04'];
+  'dining_chair_02', 'WoodenTable_02', 'potted_plant_04',
+  // gündelik mekânlar ve dağınıklık
+  'sofa_02', 'modern_coffee_table_01', 'throw_pillows_01', 'pachira_aquatica_01', 'modern_ceiling_lamp_01',
+  'office_notepads', 'wall_clock', 'ceramic_vase_01', 'Ottoman_01'];
 const AZAMI = { Chandelier_01: 12000, Chandelier_02: 12000 };   // diğerleri en çok 8000 köşe
 
 const OUT = 'public/sahne', TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'sahne-'));

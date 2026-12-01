@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mat, kutu, silindir, kure, duzlem, isik, isikli } from './_ortak.js';
+import { kilim, kumasMat, pencereMat, levha, cerceve, kitaplar, kablo, saksi, fincan, bardak } from './_prosedur.js';
 
 // Eski apartman dairesi (Moda/Cihangir): yüksek tavan, kartonpiyer, eski parke, koliler (yeni taşınılmış),
 // büyük pencere ve tam karşıda öbür apartmanın ışıklı penceresi (içinde piyano ve bir silüet), saksılar, ip ışıklar.
@@ -18,7 +19,7 @@ export default {
     // karşı apartman ve onun penceresi
     kutu(g, 14, 12, 0.5, karsi, 0, 4, -11);
     const pencereler = [];
-    for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) { const acik = r === 0 && c === 1; const p = kutu(g, 1.1, 1.5, 0.05, acik ? isikli(0xffd8a0, 1.4) : isikli(0x101820, 0.3), -4.5 + c * 3, 1.5 + r * 2.8, -10.7); p.userData.golgesiz = true; if (acik) pencereler.push(p); }
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) { const acik = r === 0 && c === 1; const p = acik ? kutu(g, 1.1, 1.5, 0.05, isikli(0xffd8a0, 1.4), -4.5 + c * 3, 1.5 + r * 2.8, -10.7) : levha(g, 1.1, 1.5, pencereMat((r * 4 + c) % 5 === 3, r * 4 + c + 7), -4.5 + c * 3, 1.5 + r * 2.8, -10.72); kutu(g, 1.3, 0.08, 0.25, mat(0xd8ccb0, 0.7), -4.5 + c * 3, 0.71 + r * 2.8, -10.6); p.userData.golgesiz = true; if (acik) pencereler.push(p); }
     const silu = kutu(g, 0.35, 0.8, 0.02, mat(0x1a120c, 1), -1.3, 1.45, -10.66); silu.userData.golgesiz = true;
     kutu(g, 0.7, 0.35, 0.02, mat(0x0a0a0c, 0.3), -1.65, 0.95, -10.66).userData.golgesiz = true;  // piyano silüeti
     duzlem(g, 14, 6, mat(0x1a1e24, 0.9), 0, -2, -8, -Math.PI / 2);
@@ -28,7 +29,22 @@ export default {
     const [kanepe, bitki] = await Promise.all([model('Sofa_01', { boy: 2.0, eksen: 'x' }).catch(() => null), model('potted_plant_04', { boy: 0.7, eksen: 'y' }).catch(() => null)]);
     if (kanepe) { kanepe.position.set(-3.6, 0, -1.6); kanepe.rotation.y = Math.PI / 2; g.add(kanepe); }
     if (bitki) { bitki.position.set(1.4, 0.86, -4.8); g.add(bitki); }
-    kutu(g, 2.4, 0.04, 1.4, mat(0x7a5a8a, 0.95), -1.6, 0.01, -1.6).userData.golgesiz = true;      // kilim
+    levha(g, 2.6, 1.6, mat(0xffffff, 0.98, 0, { map: kilim([0x7a3a5a, 0xe8d8c0, 0x2a4a5a, 0x4a1a2a], 13) }), -1.6, 0.012, -1.6, -Math.PI / 2).userData.golgesiz = true;      // kilim
+    // yeni taşınılmış: duvara dayalı çerçeveler, açık koli ve kitap yığınları, yerde lamba, sarılı halı, perdeler
+    for (const [x, t, w, h] of [[4.7, 2, 0.7, 0.9], [4.62, 5, 0.55, 0.7]]) { const c = cerceve(g, w, h, x, h / 2 + 0.02, -2.6 + t * 0.12, { tohum: t, ry: -Math.PI / 2, renk: 0x3a2a1a }); c.rotation.z = 0; c.rotation.x = 0; c.rotateX(-0.12); }
+    kutu(g, 0.55, 0.42, 0.45, mat(0xb8905a, 0.9), 2.6, 0.21, -3.7); for (const s of [-1, 1]) { const k = kutu(g, 0.55, 0.01, 0.28, mat(0xa8804a, 0.9), 2.6, 0.48, -3.7 + s * 0.33); k.rotation.x = s * 0.9; }
+    kitaplar(g, 2.4, 0.42, -3.7, 0.4, { tohum: 4, derinlik: 0.2 });
+    for (let i = 0; i < 5; i++) kutu(g, 0.24, 0.04, 0.17, mat([0x7a2a2a, 0x2a4a6a, 0xd8c8a0, 0x3a5a3a, 0x1a1a1a][i], 0.7), 1.7, 0.02 + i * 0.04, -3.9, i * 0.15);
+    const silindirHali = silindir(g, 0.14, 0.14, 2.0, kumasMat(0x8a3a2a), -4.4, 0.14, -3.4, 16); silindirHali.rotation.x = Math.PI / 2; silindirHali.rotation.z = 0.2;
+    silindir(g, 0.12, 0.12, 0.03, mat(0x2a2a2a, 0.4, 0.5), 0.9, 0.015, -1.0, 20); kutu(g, 0.03, 1.4, 0.03, mat(0x2a2a2a, 0.4, 0.5), 0.9, 0.72, -1.0);
+    const abajur = silindir(g, 0.14, 0.2, 0.25, mat(0xf2e6cc, 0.9, 0, { emissive: 0x6a4a20 }), 0.9, 1.5, -1.0, 20); abajur.userData.golgesiz = true; isik(g, 0xffc888, 1.6, 0.9, 1.35, -1.0, 4);
+    kablo(g, [[0.9, 0.03, -1.0], [1.4, 0.01, -1.6], [2.2, 0.01, -3.0], [3.2, 0.3, -4.85]], 0x111111, 0.005);
+    fincan(g, -0.5, 0.0, -0.5, 0xf2eee6, false); bardak(g, -0.3, 0.0, -0.6, 0.4);
+    for (const sx of [-1, 1]) { const pr = kutu(g, 0.35, 2.8, 0.05, kumasMat(0xe8dcc4), sx * 2.1, 2.05, -4.82); pr.userData.golgesiz = true; }
+    kutu(g, 4.6, 0.03, 0.03, mat(0x2a2a2a, 0.4, 0.6), 0, 3.45, -4.82).userData.golgesiz = true;
+    for (const x of [-5, 5]) kutu(g, 0.03, 0.1, 10, mat(0xf2ede4, 0.6), x * 0.978, 0.05, -1.5);
+    // kartonpiyer
+    kutu(g, 10, 0.12, 0.12, mat(0xf2ede4, 0.6), 0, 3.52, -4.86).userData.golgesiz = true;
     // ip ışıklar
     const amp = []; for (let i = 0; i < 12; i++) { const a = kure(g, 0.035, isikli(0xffd080, 3), -2 + i * 0.35, 3.0 - Math.sin(i / 11 * Math.PI) * 0.25, -4.85); a.userData.golgesiz = true; amp.push(a); }
     isik(g, 0xffc080, 5, 0, 2.6, -3.8, 0); isik(g, 0xffd8a0, 3, -1.3, 1.6, -9.5, 0);

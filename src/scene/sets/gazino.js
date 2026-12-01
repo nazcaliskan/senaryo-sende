@@ -1,8 +1,11 @@
 import * as THREE from 'three';
 import { mat, kutu, silindir, kure, isik, isikli } from './_ortak.js';
+import { ortu, kumasMat, bardak, cerceve } from './_prosedur.js';
 
 // Eski gazino: eskimiş ahşap zemin, kadife sahne perdeleri, sahne ve mikrofon, örtülü yuvarlak masalar,
 // avize, bar ve şişeler, pembe neon, papağan kafesi. Işıklar sıcak ve loş.
+function golgesiz2(m) { m.userData.golgesiz = true; return m; }
+
 export default {
   hdri: 'billiard_hall',
   bilgi: { sis: [12, 40] },
@@ -17,15 +20,25 @@ export default {
     for (const x of [-2.2, 0, 2.2]) { kure(g, 0.12, isikli(0xfff0c0, 4), x, 5.2, -7.2).userData.golgesiz = true; sahneIsik.push(isik(g, 0xffd8a0, 6, x, 4.6, -6.8, 8)); }
     silindir(g, 0.02, 0.02, 1.4, mat(0xc0c0c0, 0.2, 1), 0, 1.2, -7.2); kure(g, 0.07, mat(0x222222, 0.5, 0.5), 0, 1.95, -7.2);
     // masalar
-    const [masa, avize] = await Promise.all([model('round_wooden_table_01', { boy: 1.3, eksen: 'x' }), model('Chandelier_02', { boy: 1.2 })]);
+    const [masa, avize, sandalye] = await Promise.all([model('round_wooden_table_01', { boy: 1.3, eksen: 'x' }), model('Chandelier_02', { boy: 1.2 }), model('dining_chair_02', { boy: 0.95, eksen: 'y' }).catch(() => null)]);
+    const ortuM = kumasMat(0xf2ece0, { roughness: 0.9 }), rakiM = mat(0xeef4f0, 0.05, 0, { transparent: true, opacity: 0.6 });
     const mumlar = [];
     for (const [x, z, s] of [[0, -2.3, 1.4], [-3.6, -4.2, 1], [3.6, -4.2, 1], [-5.6, -1.6, 1], [5.6, -1.6, 1]]) {
       const m = masa.clone(); m.scale.multiplyScalar(s); m.position.set(x, 0, z); g.add(m);
       const b = new THREE.Box3().setFromObject(m), y = b.max.y;
-      silindir(g, 0.66 * s, 0.7 * s, 0.03, mat(0xf4efe6, 0.85), x, y + 0.012, z, 32);
+      const o = ortu(g, 1.45 * s, 0.32, 1.45 * s, x, z, ortuM, { tohum: Math.round(x * 3 + 20), yuvarlak: true }); o.position.y = y - 0.3;
+      // masa üstü: rakı şişesi, kadehler, meze tabakları
+      silindir(g, 0.04, 0.045, 0.28, rakiM, x + 0.18 * s, y + 0.16, z - 0.1, 12); silindir(g, 0.014, 0.014, 0.06, mat(0x1a1a1a, 0.4), x + 0.18 * s, y + 0.33, z - 0.1, 8);
+      for (let k = 0; k < 4; k++) { const a = k / 4 * Math.PI * 2 + 0.4; bardak(g, x + Math.cos(a) * 0.38 * s, y + 0.02, z + Math.sin(a) * 0.38 * s, 0.5); silindir(g, 0.09, 0.07, 0.02, mat(0xf8f6f0, 0.3), x + Math.cos(a + 0.5) * 0.25 * s, y + 0.03, z + Math.sin(a + 0.5) * 0.25 * s, 16); }
+      if (sandalye) for (let k = 0; k < 3; k++) { const a = k / 3 * Math.PI * 2 + (x > 0 ? 0.6 : -0.2) + Math.PI / 2; if (z > -2.5 && Math.sin(a) > 0.3) continue; const c = sandalye.clone(); c.position.set(x + Math.cos(a) * 0.95 * s, 0, z + Math.sin(a) * 0.95 * s); c.rotation.y = -a - Math.PI / 2; g.add(c); }
       kure(g, 0.04, isikli(0xffb050, 2), x, y + 0.12, z).userData.golgesiz = true; mumlar.push(isik(g, 0xffa050, 1.2, x, y + 0.3, z, 3));
     }
     avize.position.set(0, 3.4, -3); g.add(avize); isik(g, 0xffd0a0, 10, 0, 3.4, -3, 12);
+    // tavan, sahne önü ışıkları, duvarda eski plak ve fotoğraflar
+    kutu(g, 18, 0.2, 20, mat(0x140a08, 0.9), 0, 6.1, -5).userData.golgesiz = true;
+    for (let i = 0; i < 9; i++) golgesiz2(kure(g, 0.05, isikli(0xffd8a0, 3), -4 + i, 0.52, -6.05));
+    for (const [z, t] of [[-6.5, 1], [-4.5, 2], [-2.5, 3]]) cerceve(g, 0.5, 0.65, -8.84, 2.6, z, { ry: Math.PI / 2, tohum: t + 40, tur: t % 2 ? 'soyut' : 'manzara', renk: 0xc9a24a });
+    for (const z of [-7, -5, -3]) { silindir(g, 0.2, 0.2, 0.01, mat(0x0a0a0a, 0.3), 8.6 - 0.01, 3.4, z, 32).rotation.z = Math.PI / 2; }
     // bar
     kutu(g, 0.6, 1.1, 5, mat(0x3a2014, 0.4), 8, 0.55, -4); kutu(g, 0.7, 0.06, 5.1, mat(0x8a6a4a, 0.25, 0.3), 8, 1.12, -4); kutu(g, 0.3, 3, 5, mat(0x1a0c08, 0.7), 8.75, 1.5, -4);
     const sise = [0x3fa060, 0xc09030, 0x9a3030].map(c => mat(c, 0.1, 0, { transparent: true, opacity: 0.85 }));

@@ -1,7 +1,7 @@
 // Ruh hâlleri. Her mekânın kendi adıyla bir varsayılan ruh hâli vardır; düğümler `mood` ile bunu değiştirebilir.
 //   bg: arka plan/sis rengi        amb, key, pt: [renk, yoğunluk] (ortam, yönlü ana ışık, kamera yanındaki dolgu ışığı)
 //   env: HDRI ortam ışığı gücü     poz: pozlama (ACES)
-//   bloom, vinyet, sicaklik (-1 soğuk .. 1 sıcak), doygunluk: post-processing
+//   bloom, vinyet, sicaklik (-1 soğuk .. 1 sıcak), doygunluk, ao (ortam kapatma gücü, varsayılan 0.85): post-processing
 //   part: parçacık rengi           disko: renk değiştiren ışık     win: (hastane) pencere ışığı
 //   hiz: geçiş hızı (küçükse yavaş; şafak gibi uzun geçişler için)
 export const MOODS = {
@@ -31,6 +31,9 @@ export const MOODS = {
   kafe:          { bg: 0x1a120c, amb: [0xffe8c8, 0.15], key: [0xffe0b0, 0.6],  pt: [0xffc890, 6],  env: 0.55, poz: 1.0,  bloom: 0.55, vinyet: 0.35, sicaklik: 0.45 },
   apartman:      { bg: 0x121620, amb: [0xffe8d0, 0.12], key: [0xb8c8e8, 0.6],  pt: [0xffd0a0, 5],  env: 0.5,  poz: 1.0,  bloom: 0.55, vinyet: 0.4,  sicaklik: 0.2 },
   okul:          { bg: 0xdde4ec, amb: [0xffffff, 0.15], key: [0xfff4dc, 1.6],  pt: [0xffffff, 3],  env: 0.6,  poz: 0.95, bloom: 0.25, vinyet: 0.25, sicaklik: 0.05 },
+  // gündelik mekânlar: ev (öğleden sonra güneşi giren apartman dairesi), ofis (gün ışığı + soğuk tavan aydınlatması)
+  ev:            { bg: 0xcfc4b4, amb: [0xfff2e4, 0.2],  key: [0xffd6a0, 2.8],  pt: [0xffe8cc, 2.5], env: 0.75, poz: 1.0,  bloom: 0.3,  vinyet: 0.28, sicaklik: 0.2,  ao: 1.0 },
+  ofis:          { bg: 0xd2dae2, amb: [0xf0f6ff, 0.22], key: [0xfff2dc, 2.2],  pt: [0xf2f6ff, 2.5], env: 0.8,  poz: 1.0,  bloom: 0.25, vinyet: 0.25, sicaklik: -0.05, ao: 1.0 },
   yagmur:        { bg: 0x0c121c, amb: [0x9fb0cc, 0.14], key: [0xa8b8d8, 0.5],  pt: [0xffd0a0, 4],  env: 0.45, poz: 1.0,  bloom: 0.5,  vinyet: 0.5,  sicaklik: -0.3, doygunluk: 0.8, part: 0xa8c0e0, yagis: true },
   // yangın: turuncu titreyen ışık, uçuşan kıvılcımlar, duman tonu (alev: kamera yanındaki ışık titrer)
   yangin:        { bg: 0x1a0804, amb: [0xff9a60, 0.15], key: [0xff7a30, 1.2],  pt: [0xff6a20, 14], env: 0.35, poz: 1.0,  bloom: 0.9,  vinyet: 0.6,  sicaklik: 0.8, doygunluk: 1.1, part: 0xffa040, alev: true },

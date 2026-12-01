@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mat, kutu, silindir, kure, duzlem, isik, isikli } from './_ortak.js';
+import { pencereMat, levha, kablo } from './_prosedur.js';
 import { su, karsiKiyi } from '../dis.js';
 
 // Vapurun güvertesi (gece, fırtına): ıslak tahta güverte, korkuluklar, cankurtaran simidi, baca, kaptan köşkünün
@@ -16,7 +17,15 @@ export default {
     for (const s of [-1, 1]) { for (let i = 0; i < 9; i++) silindir(g, 0.03, 0.03, 1.0, mat(0xe8e4dc, 0.5, 0.3), s * 3.9, 0.5, 4 - i * 2); kutu(g, 0.06, 0.06, 16, mat(0xe8e4dc, 0.5, 0.3), s * 3.9, 1.0, -3); }
     for (const s of [-1, 1]) { const c = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.08, 10, 24), mat(0xe8402a, 0.6)); c.position.set(s * 3.85, 1.3, -1.5); c.rotation.y = Math.PI / 2; g.add(c); }
     silindir(g, 0.6, 0.7, 3.5, mat(0xe8e2d4, 0.6), 0, 1.75, -8); kutu(g, 1.45, 0.25, 1.45, mat(0x1a1a1a, 0.6), 0, 3.4, -8);
-    kutu(g, 4, 2.4, 2.5, mat(0xe8e2d4, 0.6), 0, 1.2, -5.2); for (let i = 0; i < 4; i++) kutu(g, 0.7, 0.6, 0.05, isikli(0xffd8a0, 0.8), -1.2 + i * 0.8, 1.7, -3.93).userData.golgesiz = true;
+    kutu(g, 4, 2.4, 2.5, mat(0xe8e2d4, 0.6), 0, 1.2, -5.2); for (let i = 0; i < 4; i++) { levha(g, 0.62, 0.55, pencereMat(true, 50 + i), -1.2 + i * 0.8, 1.7, -3.94).userData.golgesiz = true; kutu(g, 0.72, 0.06, 0.06, mat(0x3a3a3a, 0.4, 0.6), -1.2 + i * 0.8, 1.41, -3.92); kutu(g, 0.72, 0.06, 0.06, mat(0x3a3a3a, 0.4, 0.6), -1.2 + i * 0.8, 1.99, -3.92); }
+    // kamara: panel derzleri, perçin hattı, kapı, üst korkuluk, çatı kenarı, yanında bank ve halat
+    for (let i = 0; i < 6; i++) kutu(g, 0.012, 2.4, 0.01, mat(0xc8c2b4, 0.6), -2 + i * 0.8, 1.2, -3.94);
+    kutu(g, 4.1, 0.08, 2.6, mat(0x2a2a2a, 0.5, 0.4), 0, 2.44, -5.2); for (let i = 0; i < 9; i++) silindir(g, 0.015, 0.015, 0.45, mat(0xe8e4dc, 0.5, 0.3), -1.9 + i * 0.475, 2.7, -3.98);
+    kutu(g, 4.0, 0.03, 0.03, mat(0xe8e4dc, 0.5, 0.3), 0, 2.93, -3.98);
+    kutu(g, 0.75, 1.9, 0.04, mat(0x6a4a30, 0.5), 1.65, 0.95, -3.93); kure(g, 0.03, mat(0xc9a24a, 0.3, 1), 1.38, 1.0, -3.9);
+    kutu(g, 4.0, 0.12, 0.06, mat(0x2a2a2a, 0.5), 0, 0.06, -3.93);
+    for (const x of [-1.6, -0.4]) { kutu(g, 1.1, 0.05, 0.4, mat(0x6a4a30, 0.6), x + 0.55, 0.45, -3.7); for (const dx of [0.1, 1.0]) kutu(g, 0.05, 0.45, 0.35, mat(0x2a2a2a, 0.5, 0.5), x + dx, 0.22, -3.7); }
+    for (let i = 0; i < 5; i++) { const h = new THREE.Mesh(new THREE.TorusGeometry(0.28 - i * 0.04, 0.03, 6, 20), mat(0xb89a6a, 0.9)); h.rotation.x = Math.PI / 2; h.position.set(2.9, 0.03 + i * 0.05, -2.5); g.add(h); }
     const lamba = new THREE.Group(); lamba.position.set(1.5, 2.6, -2); g.add(lamba);
     silindir(lamba, 0.005, 0.005, 0.5, mat(0x222222), 0, -0.25, 0); kure(lamba, 0.09, isikli(0xffd090, 4), 0, -0.55, 0).userData.golgesiz = true;
     const lIsik = isik(lamba, 0xffc880, 8, 0, -0.6, 0, 0);

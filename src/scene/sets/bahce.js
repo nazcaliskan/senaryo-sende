@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mat, kutu, silindir, duzlem } from './_ortak.js';
 import { su, gokyuzu, karsiKiyi } from '../dis.js';
+import { agac, cicekTarhi, saksi, fincan } from './_prosedur.js';
 
 // Bahçe (sabah): gökyüzü, çimen ve çakıl yol, beyaz badanalı yalı cephesi (kiremit çatı, panjurlu pencereler),
 // kahvaltı masası, bank, saksılar, ağaçlar ve çiçekler; sağda Boğaz ve karşı kıyının sabah silueti.
@@ -25,17 +26,12 @@ export default {
     const pencere = (x, y) => { kutu(yali, 1.3, 1.8, 0.1, mat(0x2a3a4a, 0.1, 0.4), x, y, 1.52); for (const s of [-1, 1]) kutu(yali, 0.62, 1.8, 0.08, ahsap, x + s * 0.98, y, 1.56); kutu(yali, 1.5, 0.1, 0.25, mat(0xf2ede4, 0.7), x, y - 0.95, 1.6); };
     for (const y of [1.9, 5.3]) for (let i = 0; i < 5; i++) { if (y < 3 && i === 2) continue; pencere(-6 + i * 3, y); }
     kutu(yali, 1.7, 2.7, 0.12, mat(0x5a3a22, 0.6), 0, 1.35, 1.52); kutu(yali, 3, 0.2, 1.2, mat(0xe8e0d2, 0.8), 0, 0.1, 2.0);
-    // ağaçlar: gövde + yaprak kümeleri
-    const yaprak = new THREE.MeshStandardMaterial({ color: 0x4c7a3c, roughness: 0.9 }), yaprak2 = new THREE.MeshStandardMaterial({ color: 0x6a9a4a, roughness: 0.9 });
-    const R = (() => { let s = 9; return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; })();
-    for (const [x, z, s] of [[-6.5, -5, 1.3], [6.2, -7, 1.5], [-9, -10, 1.8], [-4.8, -10, 1.0], [12, -16, 2]]) {
-      silindir(g, 0.14 * s, 0.22 * s, 2.6 * s, mat(0x5a4230, 0.9), x, 1.3 * s, z, 10);
-      for (let i = 0; i < 9; i++) { const k = new THREE.Mesh(new THREE.IcosahedronGeometry((0.6 + R() * 0.5) * s, 1), R() < 0.5 ? yaprak : yaprak2); k.position.set(x + (R() - 0.5) * 1.6 * s, (2.6 + R() * 1.6) * s, z + (R() - 0.5) * 1.4 * s); k.scale.y = 0.8; g.add(k); }
-    }
-    // çiçek tarhları
-    const cicekRenk = [0xff6a8a, 0xffd04a, 0xffffff, 0xc080ff, 0xff8a3a].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7 }));
-    const cg = new THREE.SphereGeometry(0.06, 8, 6);
-    for (let i = 0; i < 90; i++) { const s = R() < 0.5 ? -1 : 1, c = new THREE.Mesh(cg, cicekRenk[i % 5]); c.position.set(s * (1.6 + R() * 1.1), 0.1 + R() * 0.12, 2 - R() * 13); c.userData.golgesiz = true; g.add(c); }
+    // ağaçlar (kartlı, ışığı süzen taçlar) ve çiçek tarhları
+    const R = (() => { let s = 9; return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; })(); void R;
+    [[-6.5, -5, 1.3], [6.2, -7, 1.5], [-9, -10, 1.8], [-4.8, -10, 1.0], [12, -16, 2]].forEach(([x, z, s], i) => agac(g, x, z, s, i + 1));
+    for (const sx of [-1, 1]) cicekTarhi(g, sx * 2.05, -4.5, 0.9, 12, { tohum: sx > 0 ? 3 : 4 });
+    // yol kenarı taş bordür
+    for (const sx of [-1, 1]) kutu(g, 0.12, 0.08, 24, mat(0xb8b0a0, 0.85), sx * 1.36, 0.04, -5);
     // kahvaltı masası ve bank
     const [takim, bank, saksi] = await Promise.all([model('outdoor_table_chair_set_01', { boy: 1.9, eksen: 'x' }), model('painted_wooden_bench', { boy: 1.6, eksen: 'x' }), model('potted_plant_04', { boy: 0.9, eksen: 'y' })]);
     g.add(takim); const tb0 = new THREE.Box3().setFromObject(takim), mer = tb0.getCenter(new THREE.Vector3());
