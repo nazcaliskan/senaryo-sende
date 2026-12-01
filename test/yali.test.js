@@ -1,5 +1,6 @@
 // Yalıdaki Sır: 1. bölümden 2. bölüme geçiş ve 2. bölümdeki karar birleşimleri.
-import { test } from 'node:test';
+import { test as asil } from 'node:test';
+const test = (ad, f) => asil(ad, { skip: !!process.env.SADECE_HIKAYE && process.env.SADECE_HIKAYE !== 'yali' }, f);
 import assert from 'node:assert/strict';
 import yali from '../src/stories/yali/index.js';
 import { sonlar } from '../src/stories/yali/sonlar.js';

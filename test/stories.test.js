@@ -24,7 +24,8 @@ test('hikâyeler yüklü', () => {
 // Henüz listeye eklenmemiş (yazılmakta olan) hikâyeler: EK_HIKAYE=src/stories/x/index.js,src/stories/y/index.js npm test
 const EK = (process.env.EK_HIKAYE || '').split(',').filter(Boolean);
 const ekler = await Promise.all(EK.map(p => import(pathToFileURL(path.resolve(p)).href).then(m => m.default)));
-const HEPSI = [...WORLDS.filter(w => !ekler.some(e => e.id === w.id)), ...ekler];
+const SADECE = process.env.SADECE_HIKAYE;   // yalnızca bu hikâyeyi test et (paralel yazarken)
+const HEPSI = [...WORLDS.filter(w => !ekler.some(e => e.id === w.id)), ...ekler].filter(w => !SADECE || w.id === SADECE);
 
 for (const w of HEPSI) {
   const eps = episodesOf(w).filter(playable);
