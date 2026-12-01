@@ -7,5 +7,6 @@ import masa from './masa/index.js';
 import gece from './gece/index.js';
 import pencere from './pencere/index.js';
 import vapur from './vapur/index.js';
+import evarkadasi from './evarkadasi/index.js';
 
-export const WORLDS = [yali, vapur, pencere, ekip, fal, racon, masa, gece];
+export const WORLDS = [yali, evarkadasi, vapur, pencere, ekip, fal, racon, masa, gece];
