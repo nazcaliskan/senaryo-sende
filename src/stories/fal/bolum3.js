@@ -1,21 +1,18 @@
 import { N } from '../_ortak.js';
 
-// Fincandaki Büyü · Mini dizi · Bölüm 3: "Okul Gösterisi" (final)
+// Fincandaki Büyü · 1. sezon · Bölüm 3: "Okul Gösterisi"
+// SEZON UZATMASI: Son karar ve sonlar 10. bölüme taşındı. c8 artık `son: true`: Lâl Hanım gümüş cezvesiyle gelir,
+// termosu soğutur, Gümüş Fincan Gazinosu'nun kartını bırakır; Ece telefonda "Kamyonet gelmeyecek. Ben bir şey yaptım."
+// Sonlar (e1-e6) artık bolum10.js'te ve index.js'teki `sonlar` sözlüğünde.
+// YENİ KARAKTER: lal (Lâl Hanım, gümüş cezvenin bekçisi) bu bölümün cast'ında.
 // Biçim: src/stories/yali/bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: sabah anneannenin son kuralı -> okul yolu (plan ve Kaan) -> okul bahçesinde "ben" diyemeyen Defne ->
 // kulis, Ece'yle son konuşma -> gösteri başlar, Defne'nin dileği salonu ele geçirir -> gösteriyi durdurma bulmacası
-// ("gösteride" kelimesi) -> karanlık kuliste kese ve termos -> yeşil kapıda Saniye ile Nermin -> son karar.
-// Son karar yeşil kapının önünde verilir; Ece'nin solosu yokuşun başındaki salondan duyulur.
+// ("gösteride" kelimesi) -> karanlık kuliste kese ve termos -> yeşil kapıda Saniye ile Nermin -> Lâl Hanım gelir (son: true).
 // Kural (bu bölümde açılır): cezvede pişen kahve soğuyana kadar cezvenindir. Kurumuş bir dilek, iki ikiz fincan
 // aynı cezvenin kahvesiyle doldurulup dileğin kelimeleri söylenerek aynı anda ters çevrilince çözülür ve bedelini geri verir.
 //
-// Sonlar (hepsi bu bölümde ve index.js'teki `sonlar` sözlüğünde; e1-e4 eski kısa hikâyenin kimlik, ad, ödül ve türüyle):
-//   e1 Söylenmeyenler (klasik)       Ece'ye her şeyi anlattıysan (ece_her_sey): dilek dilemeden salona koşarsın.
-//   e2 Kelimesi Kelimesine (klasik)   her zaman açık: termosu dökersin, cezveyi anneannene geri verirsin.
-//   e3 Müzikal (sapma)               her zaman açık: bütün mahalle şarkı söylesin, gösteri hiç bitmesin.
-//   e4 İnce Ayar (klasik)            anneannen geldiyse (anne_geliyor): Saniye ile Nermin fincanları birlikte çevirir.
-//   e5 Telvede İki Harf (klasik, YENİ) kaan>=4: Kaan'la fincanları çevirirsin; Nermin özgür kalır.
-//   e6 Hiç Gitmesin (karanlik, YENİ)  her zaman açık: anneannenin elli yıl önceki dileğini Ece için tekrarlarsın.
+// Sonlar: mini dizi sürümünde bu bölümdeydi; şimdi 10. bölümde (bolum10.js), aynı kimlik, ad, ödül ve türle.
 //
 // YENİ MEKÂN GEREKİYOR: okul — kulis, sigorta panosu, ışık kabini, projeksiyon perdesi. Şimdilik salon 'gazino', okul bahçesi 'bahce'.
 // Karakterler: nermin bu bölümün cast'ında (2. bölümdekiyle aynı).
@@ -29,19 +26,9 @@ import { N } from '../_ortak.js';
 // fincan_bizde, ozur_yazi / ozur_sen / kapi_sustu, ve son kararın bayrakları (son_*).
 
 export const cast = {
-  nermin: { ad: 'Nermin Hanım', renk: 0x3d5a6b, sac: 0xe0ddd6, ek: ['topuz', 'baston'] }
+  nermin: { ad: 'Nermin Hanım', renk: 0x3d5a6b, sac: 0xe0ddd6, ek: ['topuz', 'baston'] },
+  lal: { ad: 'Lâl Hanım', renk: 0x23304f, sac: 0xc9cdd6, ek: ['topuz', 'orkide', 'ceket'] }
 };
-
-const sonNodes = {
-  e1: { odul: { ad: 'Büyüsüz Fincan' }, end: 'klasik', ad: 'Söylenmeyenler', set: 'gazino', on: ['ece'], t: 'Termosu Kaan’a bırakıp yokuşu koşarak çıkıyorsun. Salonun arka kapısından giriyorsun. Ece sahnede, mikrofonun önünde, salon ona değil Defne’ye dönük. Kimse dinlemiyor. Sen dinliyorsun. Şarkı bitince sahneye çıkıyor, onu kulise çekiyorsun. Karton ayın önünde her şeyi bir kere daha söylüyorsun; adını söyleyemiyorsan kâğıda yazıyorsun, yazamadığını gözlerinle söylüyorsun. “Gitme demeyeceğim” diyorsun. “Git. Ama bil.” Ece önce donuyor, sonra ağlıyor, sonra gülüyor. Sabaha kadar balkonda, kolilerin arasında konuşuyorsunuz. Pazar sabahı kamyonet yokuşu inerken Ece pencereden bir şey uzatıyor: sıradan, beyaz, kulpu biraz eğri bir fincan. “Bunun büyüsü yok” diyor. “Sadece her pazar aynı saatte kahve içelim diye.” Her pazar saat on birde telefon çalıyor. İki kısa, bir uzun. Termos ne oldu, yeşil kapı ne oldu, onu Kaan’dan öğreniyorsun: Nermin Hanım o gece çizginin üstünde sabaha kadar beklemiş ve sabah içeri girerken ilk kez gülümsemiş. Bazı dilekler bir gece daha bekleyebilir. Bazı arkadaşlıklar bekleyemez.' },
-  e2: { odul: { ad: 'Kırk Beşlik Karne' }, end: 'klasik', ad: 'Kelimesi Kelimesine', set: 'oda', mood: 'normal', on: ['anne', 'ece'], t: 'Termosun kapağını açıp kahveyi yeşil kapının önündeki toprağa döküyorsun. Buhar bir an yükseliyor, sonra kayboluyor. Kimse bir şey demiyor. Gösteri o gece Defne’nin sesiyle bitiyor; salon onu dinliyor, sen Ece’yi. Ertesi sabah kesenin içinde cezve, iki fincan ve bir boşluk yok artık. Cezveyi anneannene geri veriyorsun. Anneannen onu camlı dolabın en üst rafına, Nermin’in fotoğrafının yanına koyuyor. Pazartesi Nurhan Hoca gösteri karmaşasında kaybolan kâğıtlar yüzünden matematik sınavını yeniden yaptırıyor. Bu sefer kafanda tek bir cevap yok. Kırk beş alıyorsun. Kırk beşin hepsi senin. Anneannen karneye bakıp göz kırpıyor: “Büyünün en zoru, kullanmamaktır.” Hayır kelimesi hâlâ yok. Ama bir gün, Ece’nin pazar telefonunda, ağzından kendiliğinden bir “olmaz” çıkıyor ve ikiniz de gülmekten ölüyorsunuz. Yokuşun sonundaki yeşil kapı hâlâ kapalı. Ama her sabah okul yolunda önünden geçerken Nermin Hanım’a el sallıyorsun ve o da sana sallıyor. Anneannen bir gün sana bir mektup veriyor, zarfı kapalı: “Bunu ona sen götür.” Büyüsüz bir mektup. En zoru.' },
-  e3: { odul: { ad: 'Nota Tacı', aks: 'tac' }, end: 'sapma', ad: 'Müzikal', set: 'sokak', mood: 'disko', on: ['ece'], t: 'Fincanları termosla dolduruyorsun ve yokuşa dönüp bağırıyorsun: “Bu gece bütün mahalle şarkı söylesin, gösteri hiç bitmesin!” Kelimesi kelimesine. Salonun camları açılıyor ve Ece’nin solosu sokağa dökülüyor. Bakkal, postacı, simitçi, karşı apartmandaki huysuz teyze, hepsi aynı koreografide. Nermin Hanım bastonunu tef gibi sallayarak bahçe kapısının önünde dans ediyor; çizgiyi geçmiyor ama artık umursamıyor. Gösteri bitmiyor. Pazartesi bitmiyor. Defne sonsuza kadar sunucu ve “herkes yalnızca beni dinlesin” dileği gösteriyle birlikte büyüyor: Defne her sabah mahalleye günün programını şarkıyla anons ediyor. Hayatın artık bir müzikal. Kimse düz konuşamıyor, sen dahil. Hayır diyemiyorsun ama “la la la” diyebiliyorsun ve bu yetiyor. Nurhan Hoca’nın yeniden sınavını şarkı söyleyerek çözüyorsun. Şaşırtıcı biçimde doksan alıyorsun. Anneannen balkonda, mor hırkasıyla, ikinci sesi tutuyor. Ece İzmir’e taşınmıyor; taşınamıyor değil, taşınmak istemiyor, çünkü bir müzikalin ortasında kimse sahneden inmez. Bir gün Kaan seni bir şarkının ortasında öpmeye kalkıyor; tam o anda bütün mahalle nakarata giriyor ve ikiniz de gülmekten devam edemiyorsunuz.' },
-  e4: { odul: { ad: 'Sönmüş Nota' }, end: 'klasik', ad: 'İnce Ayar', set: 'gazino', mood: 'normal', on: ['anne', 'ece'], t: 'Anneannen bir fincanı alıyor, Nermin Hanım ötekini. Termosun kahvesi iki fincana eşit bölünüyor. Anneannen gözlüğünü hırkasının ucuyla siliyor. İkisi aynı anda, elli yıl önceki cümleyi söylüyor, bu sefer geri almak için: “Nermin hiç gitmesin.” Fincanlar dönüyor. Telve tabaklara akıyor. Nermin Hanım bahçe kapısındaki beyaz çizginin üstünden geçiyor. Bir adım. İki. Anneannen bir şey söylemek için ağzını açıyor ve elli yıldır bulamadığı kelime geliyor: “Özür dilerim.” Nermin Hanım cevap vermiyor; koluna giriyor. Yokuşu birlikte çıkıyorlar. Salona girdiklerinde Defne sahnede, mikrofonun başında; babaannesinin kapıdan girdiğini görüyor. Nermin Hanım ona bakıyor. Yalnızca ona. Defne mikrofonu Ece’ye uzatıyor: “Onu dinleyin.” Salon yalnızca Defne’yi dinliyor ve Defne Ece’yi dinletiyor. Ece kendi sesiyle söylüyor: biraz titrek, biraz detone, tamamen gerçek. Salon ayakta alkışlıyor. Sen en ön sıradasın, cebinde boş bir fincanla. Gösteriden sonra iki yaşlı kadın kulisteki karton ayın önünde oturup elli yıl önceki şarkıyı söylüyor; biri birinci ses, öteki ikinci. Yüksek yerde ikisinin de sesi çatlıyor. Kimse büyü yapmıyor. Kimse buna gerek duymuyor.' },
-  e5: { odul: { ad: 'Mineli Fincan' }, end: 'klasik', ad: 'Telvede İki Harf', set: 'sokak', mood: 'sihir', on: ['kaan'], t: 'Kaan bir fincanı alıyor, sen ötekini. Parmakların kulpta, onunkiler seninkinin yanında. “Nermin gitsin” diyorsunuz aynı anda. “Nereye isterse.” Fincanları ters çeviriyorsunuz. Nermin Hanım bahçe kapısından çıkıyor; önce yokuşun başına, anneannenin penceresinin altına kadar yürüyor, sonra pencereye bir taş atıyor, on altı yaşındaki gibi. Ertesi hafta Kaan babaannesini İzmir’e, denizi görmeye götürüyor. Ece’nin yeni evinin iki sokak ötesine. Bir hafta sonra Kaan geri dönüyor. Sana bir kavanoz deniz kumu, bir de mineli fincanlardan birini getiriyor; Nermin Hanım yollamış, “Kese boş kalmasın” diye. Kaan seni bahçedeki banka çağırıyor. “Benimle bir kahve içer misin?” diye soruyor. “Büyüsüz. Sade. Senin ortan, benim sadem.” Hayır diyemiyorsun. Ama zaten demeyecektin. Telveye bakıyorsun: iki harf, yan yana, aralarında çiziksiz küçük bir kalp. Cezvenin sapındaki çizikli kalbin yanına, bir akşam, anneannenin izniyle, çakıyla iki harf daha kazıyorsunuz. Bu sefer kimse kalbi çizmiyor.' },
-  e6: { odul: { ad: 'Kırık Kulp' }, end: 'karanlik', ad: 'Hiç Gitmesin', set: 'sokak', mood: 'gece', on: ['nermin'], t: 'Termosu fincana boşaltıyorsun. Nermin Hanım’ın yüzü bembeyaz oluyor; ne yapacağını senden önce anlıyor. “Yapma” diyor. Fincana eğiliyorsun: “Ece hiç gitmesin.” Kelimesi kelimesine. Pazar sabahı kamyonetin lastiği patlıyor. Pazartesi bilet kayboluyor. Salı Ece’nin babası yolda kalıyor. Ailesi bir ay sonra gidiyor; Ece teyzesinin yanında kalıyor. Kalıyor ve sana her gün gülümsüyor ve her gün biraz daha az konuşuyor. Bir sabah onu okul yolunda, eczanenin önünde bekliyorsun. Gelmiyor. Evine gidiyorsun. Balkonda, kolilerin hâlâ açılmamış olduğu yerde oturmuş, yokuşun başına bakıyor. Bir pencereden bakar gibi. Telve kuruduğunda senden bir kelime daha almış: “Git.” Ece’ye bir gün git diyebilmek isteyeceksin. Diyemeyeceksin. Mineli fincanın kulpu o gece kendiliğinden kırılıyor. Anneannen kırık kulbu avucuna koyuyor ve hiçbir şey demiyor. Söyleyecek kelimesi yok. Senin de. Yokuşun sonunda Nermin Hanım hâlâ çizginin üstünde bekliyor. Şimdi yokuşun başında da biri bekliyor. Mahalle artık iki pencerelik.' }
-};
-
-export const sonlar = sonNodes;
 
 export const bolum3 = {
   start: 'c1',
@@ -300,7 +287,7 @@ export const bolum3 = {
         { t: 'Nermin Hanım’a dön: “Anneannem diyemiyor. Ben diyeyim. Özür dilerim.”', to: 'c8', set: 'ozur_sen', guven: { kaan: +1 } },
         { t: 'Hiçbir şey söyleme, termosun kapağını aç', to: 'c8', set: 'kapi_sustu', guven: { ece: +1 } }] },
 
-    c8: { set: 'sokak', mood: 'sihir', on: ['nermin', 'anne?anne_geliyor', 'kaan?fincan_bizde'], lines: [
+    c8: { set: 'sokak', mood: 'sihir', on: ['nermin', 'anne?anne_geliyor', 'kaan?fincan_bizde', 'lal'], son: true, lines: [
       [N, 'Anneannen kalemi alıyor. Gösteri programının arkasına titrek harflerle bir kelime yazıyor. Katlıyor. Çubukların arasından uzatıyor. Nermin Hanım açıyor. Okuyor. Gözlüğü yok; okumuyor, biliyor.', 'ozur_yazi'],
       [N, 'Özür dilerim, diyorsun. Senin ağzından, anneannenin yerine. Nermin Hanım sana bakıyor, sonra anneannene, sonra yine sana. “Saniye de böyle derdi” diyor. “Hiçbir zaman demedi ama böyle derdi.”', 'ozur_sen'],
       [N, 'Termosun kapağını açıyorsun. Kimse bir şey demiyor. Buhar yükseliyor, çubukların arasından bahçeye süzülüyor. Limon ağacının yaprakları kıpırdıyor.', 'kapi_sustu'],
@@ -315,16 +302,32 @@ export const bolum3 = {
       [N, 'Anneannen Nermin’in elini bırakmadan sana dönüyor. Seçimin, diyor gözleri. Cezvenin sahibi sensin.', 'anne_geliyor'],
       [N, 'Defne de burada. Yokuşu seninle indi. Babaannesine yaklaşmıyor. Kapıdan üç adım geride, kurdelesini parmağına dolayarak bekliyor. Nermin Hanım onu görüyor. Bir şey diyecek. Demiyor. Ama gözlerini ondan ayırmıyor.', 'defne_ortak'],
       [N, 'Yokuşun başında kalan Defne’yi düşünüyorsun. Elinden kese çekilirken parmakları nasıl açıldı. Hiç direnmedi. Bunu şimdi fark ediyorsun.', 'zorla'],
-      [N, 'Termos ılık. Soğumak üzere. Bir dolum. Bir dönüş. Bir dilek ya da hiç. Yokuşun başında Ece nakaratın yüksek yerine geliyor. Ve duruyor. Bekliyor.']],
-      ipucu: 'Bu son karar. Fincanı kime verirsen, elli yıllık hikâyenin sonunu o yazar. Kendi ağzınla dilersen, bedelini de sen ödersin.',
-      choices: [
-        { t: 'Fincanları anneannenle Nermin Hanım’a ver: elli yıllık dileği birlikte çevirsinler', to: 'e4', if: 'anne_geliyor', set: 'son_ince', guven: { anne: +1 } },
-        { t: 'Bir fincanı Kaan’a uzat: “Birlikte çevirelim. Nermin gitsin, nereye isterse.”', to: 'e5', if: 'kaan>=4', set: 'son_kaan', guven: { kaan: +1 } },
-        { t: 'Termosu bırak, yokuşu koşarak çık, Ece’ye yetiş', to: 'e1', if: 'ece_her_sey', set: 'son_ece', guven: { ece: +1 } },
-        { t: 'Yokuşa dön, fincana bağır: “Bu gece bütün mahalle şarkı söylesin, gösteri hiç bitmesin!”', to: 'e3', set: 'son_muzikal' },
-        { t: 'Termosu toprağa dök. Cezveyi anneannene geri ver. Hiçbir şey dileme.', to: 'e2', set: 'son_birak', guven: { anne: +1 } },
-        { t: 'Fincana eğil ve fısılda: “Ece hiç gitmesin.”', to: 'e6', set: 'son_gitmesin', guven: { ece: -2 } }] },
+      [N, 'Termos ılık. Soğumak üzere. Bir dolum. Bir dönüş. Bir dilek ya da hiç. Yokuşun başında Ece nakaratın yüksek yerine geliyor. Ve duruyor. Bekliyor.'],
+      [N, 'Termosun kapağını çeviriyorsun. Kahve iki fincana akıyor; önce biri, sonra öteki, tam yarı yarıya. Buhar iki ince iplik gibi yükselip yukarıda birbirine dolanıyor.'],
+      [N, 'Fincanları kaldırıyorsun. Kulpları parmaklarının arasında ılık. Ağzını açıyorsun; dilin bir cümlenin ilk kelimesine dokunuyor.'],
+      [N, 'Ve yokuşun dibinde bir motor sesi. Ağır, eski, öksürür gibi. Siyah, uzun burunlu bir araba köşeyi dönüp yeşil kapının önünde duruyor. Farları sönüyor. Motor susuyor.'],
+      [N, 'Arka kapı açılıyor. Önce bir baston değil, ince, sivri topuklu bir ayakkabı iniyor kaldırıma. Sonra kürk yakalı, uzun, gece mavisi bir palto. Sonra bir kadın.'],
+      [N, 'Uzun boylu, dimdik. Saçları gümüş, sıkı bir topuzda, topuzun yanında solgun bir orkide. Boynunda ince bir zincir, zincirin ucunda avuç içi kadar, parlak, gümüş bir cezve.'],
+      ['lal', 'İyi akşamlar. Geç kalmadım, değil mi? Elli yıldır hiçbir yere geç kalmadım.'],
+      [N, 'Kadın zincirdeki cezveyi iki parmağıyla kaldırıyor, ağzını yokuşa çeviriyor. Bütün sokak lambaları aynı anda bir kere titreşip kısılıyor. Elindeki fincanlar bir anda buz kesiyor.'],
+      [N, 'Kahvenin buharı yarı yolda kesiliyor. Fincanın içinde kahvenin yüzü kararıp donuk bir ayna oluyor. Parmakların porselene yapışacak kadar soğuk.'],
+      ['lal', 'Cezvede pişen kahve soğuyana kadar cezvenindir. Soğudu işte. Artık kimsenin değil. Elli yıllık bir hesap, sabahtan kalma bir termosla kapanmaz, {kh}.'],
+      ['nermin', 'Sen. Sen hâlâ yaşıyor musun?'],
+      ['lal', 'Yaşıyorum Nermin. Şarkı da söylüyorum. Sen hâlâ o çizginin üstünde duruyorsun, görüyorum. Yorulmadın mı?'],
+      [N, 'Anneannen kadına bakıyor ve yüzündeki bütün kan çekiliyor. Nermin’in elini bırakmıyor, aksine daha sıkı tutuyor. Elli yılın ortasına üçüncü biri girmiş gibi.', 'anne_geliyor'],
+      ['lal', 'Saniye. Hırkan hâlâ mor. Kelimen de hâlâ bende, biliyorsun. Hiç sormadın. Elli yılda bir kere bile sormadın.', 'anne_geliyor'],
+      [N, 'Yokuşun başında anneannenin penceresi aydınlık. Kadın başını kaldırıp oraya bakıyor, eğilip selam verir gibi yapıyor. Perde kıpırdamıyor.', 'tek_basina'],
+      [N, 'Kadın sana dönüyor. Kahverengi değil, neredeyse gümüş gözleri var. Bir telvenin içine bakar gibi bakıyor yüzüne; neyi aradığını bulmuş gibi, hafifçe gülümsüyor.'],
+      ['lal', 'Hayır diyemiyorsun, değil mi? Biliyorum. O kelime benim rafımda. Yanında iki tane daha var. Biri bir ad. Biri ben.'],
+      [N, 'Kadın palto cebinden bir kart çıkarıp donmuş fincanın tabağına bırakıyor. Krem rengi, kenarları yaldızlı. Üstünde kabartma harflerle: Gümüş Fincan Gazinosu. Altında bir adres, sahil yolunda.'],
+      [N, 'Kartın arkasında elle çizilmiş küçük bir kalp. Ortasından bir çizik geçiyor. Cezvenin sapındaki kalbin aynısı.'],
+      ['lal', 'Yarın akşam. Ocak toplanıyor. Cezveni getir. Ya da getirme; o zaman Ocak sana gelir. Hangisi daha kibar, sen karar ver.'],
+      [N, 'Kadın arabaya biniyor. Kapı kapanmadan önce bir şarkı mırıldanıyor; anneannenin radyosundaki nakarat. Yüksek yere geliyor ve tam orada, kusursuz, hiç çatlamadan tutuyor.'],
+      [N, 'Araba yokuşun dibinde kayboluyor. Lambalar yeniden parlıyor. Fincanların içinde kahve değil, simsiyah, kuru bir telve var artık. Hiç ıslak olmamış gibi.'],
+      [N, 'Ve yokuşun başından, salonun açık pencerelerinden gelen ses kesiliyor. Ece’nin sesi. Nakaratın yüksek yerinde. Tam orada. Bir nota yarıda kalıyor ve geri gelmiyor.'],
+      [N, 'Telefonun cebinde titriyor. Ekranda Ece’nin adı. Açıyorsun. Bir nefes. Uzakta alkış. Sonra Ece fısıldıyor: “Kamyonet gelmeyecek. Ben bir şey yaptım.”'],
+      [N, 'Devam edecek.']],
+      gelecek: 'Gelecek bölümde: Gümüş Fincan. Sahil yolunda bir gazino, rafında kayıp kelimeler. Ve Ece’nin sana söylemediği bir dilek.' },
 
-    ...sonNodes
   }
 };
