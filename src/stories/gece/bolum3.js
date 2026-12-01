@@ -2,7 +2,7 @@ import { N } from '../_ortak.js';
 
 // Üçüncü Basamak · Bölüm 3: "Yedinci Gece"
 // Beşinci, altıncı ve yedinci gün. Kerem'in kırmızı ringası (Salih'in banka cüzdanı: "kızı esir tutup halılarını satıyor"),
-// Feride'nin son hatırası, mahzenin arka duvarındaki taş kaplı kapı (sürgü içeriden), yedinci gece Nermin, gerçek ve sonlar.
+// Feride'nin son hatırası, mahzenin arka duvarındaki taş kaplı kapı (sürgü içeriden), yedinci gece Nermin, şafakta yeni bir kanca.
 //
 // ÇÖZÜM: 14 Kasım 1996'da Rüştü Bey yalıyı satmak için kızının imzasını taklit eder; satış ancak Nermin tapuda bizzat
 // görünürse tamamlanacaktır. Nermin "bir haftalığına" annesinin halı tezgâhının durduğu, kayıkhaneye bitişik eski kiler odasına
@@ -19,28 +19,12 @@ import { N } from '../_ortak.js';
 // 2. bölümden okunan: mektubu_aldi, salihe_guvendi, polis_dedi, davet_yazdi, ikinci_bardak, tepsiye_dokunmadi, adini_yazdi,
 //   soru_yazdi, dosyayi_okudu, keremi_sordu, keremle_kaldi, mimari_oyaladi, inandi, feride_suphe, el_ele, feridele_kaldi,
 //   gordugunu_sordu, haliya_bakti, salihi_sordu, ucu_birlikte.
-// Sonlar (hepsi bu bölümde; anahtarlar `sonlar` sözlüğünde):
-//   e_gunisigi  Gün Işığı (yeni, tam çözüm)        iz>=4: altı kilit delilden en az dördü
-//   e_kayikhane Kayıkhane (yeni, Kaptan Şapkası)   salih>=4
-//   e_misafir   Mahzendeki Misafir (eski)          her zaman
-//   e_basamak   Canlı Yayın (eski, sapma)          her zaman
-//   e_vapur     İlk Vapur (eski, karanlık)         her zaman
+// SEZON UZATMASI: eski final kararı ve sonlar 10. bölüme (bolum10.js, sonlar.js) taşındı. Bölüm artık c8 ile biter (`son: true`):
+//   şafakta herkes salondayken aşağıda zil çalar; üçüncü basamakta yabancı bir erkek ayakkabısının tuzlu izi (delil yabanci_iz);
+//   kapıda Tayfun Sabuncuzade (4. bölümde sahneye çıkar). Bkz. docs/GECE_KANON.md.
 
 export const cast = {
   nermin: { ad: 'Nermin', renk: 0x5a4a5e, sac: 0xdcd8d2, ek: ['uzun'] }
-};
-
-export const sonlar = {
-  e_gunisigi: { end: 'klasik', ad: 'Gün Işığı', set: 'bahce', on: ['nermin', 'salih', 'feride', 'kerem'], odul: { ad: 'Kirkit' },
-    t: 'Delilleri salonun masasına diziyorsun: piyanonun teli, Feride’nin halısı, taklit imzalı sözleşme, Salih’e yazılmış mektup, içeriden sürgülenen kapı, otuz yılı düğüm düğüm tutan defter. Kerem dosyadaki paragrafı yüksek sesle okuyor: kayıp kişi sağ çıkarsa karar hükümsüz kalır. Sonra mahzenden ince bir zil sesi geliyor. Nermin, otuz yıl sonra ilk kez, üçüncü basamağa bütün ağırlığıyla basıyor ve merdiveni çıkıyor. Bahçede güneş var. Gözlerini kısıyor, Salih’in koluna giriyor, annesinin gül ağacının önünde duruyor. Pazartesi sabahı tapuya gidiyor; satış için değil, kimliği için. Gaiplik kararı düşüyor, beton dökülmüyor. Feride o akşam piyanoda Nermin’in öğrettiği tek şarkıyı çalıyor. Gece yarısı Nermin kendi odasında uyuyor. Saat on ikide uyanıp parmaklarıyla komodine yirmi bir kez vuruyor. Otuz yıl bir insanın içinden bir haftada çıkmıyor. Sabah kahvaltıya iniyor, gün ışığına çıkıyor, Feride’ye el sallıyor. Merdivenden inerken üçüncü basamakta yine bir an duruyor. Sonra basıyor.' },
-  e_kayikhane: { end: 'buruk', ad: 'Kayıkhane', set: 'iskele', mood: 'gece', on: ['nermin', 'salih'], odul: { ad: 'Kaptan Şapkası', aks: 'kaptan' },
-    t: 'Kayıkhanenin demir kapısını ardına kadar açıyorsun. Salih beyaz kayığın halatını çözüyor, Nermin’i kolundan tutup bindiriyor. Nermin otuz yıldır bu kayıkla yalnızca geceleri, ışıkları sönük kıyılar boyunca açılıp dönmüştü. Bu sefer dönmeyecek. Salih’in Marmara’daki köyünde bir ev, bir tezgâh ve denize bakan bir pencere var; o evin hiç merdiveni yok. Yalı satılıyor. Nermin kâğıtta ölü kalmayı seçiyor; yaşadığını yalnızca üç kişi bilecek. Salih küreklere geçmeden önce eski kaptan şapkasını çıkarıp senin başına koyuyor: “Bekçi artık sensin. Bir hafta için değil.” Kayık şafakta gri suya karışıyor. Arkandaki yalıda piyanonun tuşu son bir kez çalıyor. Tel artık hiçbir yere bağlı değil. Salih sabah gidip bakıyor, sen gidip bakıyorsun. Çekicin ucunda, tuşun altında, kopuk bir tel. Kimse çekmemiş. Kimse.' },
-  e_misafir: { end: 'klasik', ad: 'Mahzendeki Misafir', set: 'mahzen', on: ['nermin', 'salih'], odul: { ad: 'Yarım Kalmış Halı' },
-    t: 'Sırrı saklıyorsun. Pazar akşamı alıcının mimarı ölçü almak için mahzene iniyor; saat on ikide taşın ardından gelen yirmi bir vuruşu ve yukarıda kendi kendine çalan notayı dinledikten sonra hiçbir şey ölçmeden çıkıyor. Feride’nin paşa efsanesi iki gün içinde bütün sahile yayılıyor. Alıcı çekiliyor, satış düşüyor. Ev yine kimsenin olmuyor; yani yine onun. Bir haftalık işin bir yıla uzuyor. Her sabah tepsiyi artık sen indiriyorsun, üçüncüyü atlayarak. Mahzenin dibinde, mum ışığında, Nermin yarım kalmış halının başında kirkitini bırakıp başını kaldırıyor ve otuz yıldır yalnızca bir kişiye sorduğu soruyu sana soruyor: “Yukarıda hava nasıl?” Sen de her sabah, kocaman büyük harflerle, bir kâğıda yazıyorsun: AÇIK.' },
-  e_basamak: { end: 'sapma', ad: 'Canlı Yayın', set: 'mahzen', mood: 'disko', on: ['salih'], odul: { ad: 'Altın Basamak' },
-    t: 'Üçüncü basamağa bütün ağırlığınla basıyorsun. Aşağıda bir zil değil, bir gong çalıyor. Işıklar yanıyor, mahzenin duvarları iki yana açılıyor ve kendini bir televizyon stüdyosunda buluyorsun. Seyirciler ayakta alkışlıyor. Kerem kulaklık takmış, yönetmen koltuğunda oturuyor; Feride sunucunun kartlarını tutuyor. Bekçi Salih smokin giymiş, elinde mikrofon: “Tebrikler! Yedi gecedir hiçbir yarışmacı üçüncü basamağa basmaya cesaret edememişti!” Nermin perdenin arkasından el sallıyor; programın yapımcısıymış. Gerilim dizisi bitti. Büyük ödülün: yalının bir yıllık doğal gaz faturası.' },
-  e_vapur: { end: 'karanlik', ad: 'İlk Vapur', set: 'iskele', mood: 'gece', on: ['salih'], odul: { ad: 'Paslı Anahtarlık' },
-    t: 'Anahtarları Salih’in avucuna bırakıyor ve şafakta iskeleye iniyorsun. İlk vapuru beklerken yalıya son kez bakıyorsun: üst kattaki genç kız odasının penceresinde biri duruyor ve sana el sallıyor. Beyaz saçlı, ince, kımıldamadan. Bekçi Salih yanında, iskelede. “Anahtarları geri getirdiğin iyi oldu” diyor. “Yalnız bir şey soracağım: mahzen kapısını sen mi açık bıraktın? Otuz yıldır o kapı hiç açık kalmadı.” Hayır. Sen o kapıya hiç dokunmadın. Vapur yanaşıyor. Pazartesi imza atılıyor, salı beton dökülüyor. Yalının yeni sahipleri o pencerede kimseyi görmüyor. Feride görüyor. Her gece.' }
 };
 
 export const bolum3 = { start: 'c1', nodes: {
@@ -371,7 +355,7 @@ export const bolum3 = { start: 'c1', nodes: {
     [N, 'Bütün ev o basamağa bakıyor gibi. Perdeler, piyano, fotoğraflardaki yüzler. Bir haftadır her şey ona doğru akıyor. Bir girdabın ortası gibi.']],
     next: 'c8' },
 
-  c8: { set: 'yali', bolum: 'Şafak', mood: 'gergin', on: ['nermin', 'salih', 'feride', 'kerem?yaninda_kerem'], lines: [
+  c8: { set: 'yali', bolum: 'Şafak', mood: 'gergin', on: ['nermin', 'salih', 'feride', 'kerem?yaninda_kerem'], delil: 'yabanci_iz', son: true, lines: [
     [N, 'Salonda şafak. Perdeler açık. Gri bir ışık halının üstüne yayılıyor, piyanonun kapağında duruyor. Nermin ışığın bir adım gerisinde, gölgede.'],
     [N, 'Bir haftadır bu salonda uyudun. İlk gece bu kanepede kitabın aynı satırını beş kez okudun. Şimdi aynı kanepenin kenarında otuz yıl önce kaybolmuş bir kız oturuyor ve ışığa bakamıyor.'],
     [N, 'Masada, sabaha kadar biriktirdiğin her şey duruyor. Defterine baktıkça liste uzuyor.'],
@@ -381,21 +365,27 @@ export const bolum3 = { start: 'c1', nodes: {
     [N, 'İçeriden sürgülenen kapı. Kimsenin esir olmadığının kanıtı.', 'delil_surgu'],
     [N, 'Düğüm defteri. Otuz yılın her gecesi, yirmi bir vuruşla.', 'delil_dugum_defteri'],
     [N, 'Ve Feride’nin halısı. Merdiven, beyaz basamak, bir mektup gibi.', 'delil_hali'],
-    [N, 'Bunlar yeter. Bir avukata da, bir hâkime de, bir kuzene de. Gerçeği yüksek sesle söylemek için yeter.', 'iz>=4'],
-    [N, 'Ellerin yarım. Bir kâğıt eksik, bir kanıt eksik. Bir hâkim “olmaz” der, bir kuzen güler. Ama gerçeği biliyorsun. Bilmek, göstermek değil.', 'iz<4'],
-    [N, 'Salih sana bakıyor. Halatı tutan, feneri tutan, otuz yıl kapıyı tutan eller şimdi bomboş. Sana bir şey verecek gibi.', 'salih>=4'],
-    ['nermin', 'Karar senin. Bu gece kapımı sen açtırdın. Ne dersen onu yapacağım. Bir haftalığına değil. Gerçekten.'],
-    [N, 'Feride piyanonun yanında duruyor, eli kapağın üstünde. Salih kapının ağzında, şapkası elinde. İlk kez başı açık görüyorsun; saçları bembeyaz, seyrek, rüzgârda kıpırdıyor.'],
-    ['nermin', 'Pazartesi ne derse o olacak. Yedinci gece hep böyle biter. Annem öyle derdi: yedinci gece ya kapı açılır ya bir daha açılmaz.', 'plan_tapu'],
-    [N, 'Kerem’in dosyası masada açık. Gaiplik kararı en üstte. O paragrafın altı kurşun kalemle çizilmiş. Kerem çizmiş. Bir gece, uyuyamadığı bir gece.', 'dosyayi_okudu'],
-    [N, 'Mahzenin dibinden, kimse çekmediği hâlde, tel bir kez titriyor. Piyano çalmıyor. Yalnızca titriyor. Sanki ev de cevabını bekliyor.']],
-    ipucu: 'Elindeki deliller yetiyorsa gerçeği herkesin önüne koyabilirsin; Salih sana yeterince güveniyorsa kayığını verir. Basamak ise her zaman orada, bastırılmayı bekliyor.',
-    choices: [
-      { t: 'Delilleri masaya diz: “Nermin yaşıyor. Satış duracak.”', to: 'e_gunisigi', if: 'iz>=4', set: 'son_cozum' },
-      { t: 'Kayıkhanenin kapısını aç. Nermin’i Salih’le denize çıkar.', to: 'e_kayikhane', if: 'salih>=4', set: 'son_deniz' },
-      { t: 'Sırrı sakla. Alıcıyı Feride’nin paşa efsanesiyle korkut.', to: 'e_misafir', set: 'son_sir' },
-      { t: 'Mahzene in ve üçüncü basamağa bilerek bas.', to: 'e_basamak', set: 'son_basamak' },
-      { t: 'Anahtarları Salih’e bırak. İlk vapura yetiş.', to: 'e_vapur', set: 'son_vapur' }] },
-
-  ...sonlar
+    [N, 'Salih kapının ağzında, şapkası elinde. İlk kez başı açık görüyorsun; saçları bembeyaz, seyrek. Feride piyanonun yanında, eli kapağın üstünde.'],
+    ['nermin', 'Bir karar vereceğiz, biliyorum. Ama önce bir kahve. Otuz yıldır yukarıda kahve içmedim.'],
+    [N, 'Feride gülüyor, mutfağa yürüyor. Salih şapkasını sandalyenin arkasına asıyor. Bir an, yalnızca bir an, bu salon sıradan bir evin salonu gibi.'],
+    [N, 'Mahzenin dibinden, kimse çekmediği hâlde, tel bir kez titriyor. Piyanonun çekici yerinden kıpırdıyor ama nota çıkmıyor.'],
+    [N, 'Nermin başını kaldırıyor. Yüzündeki renk bir anda çekiliyor. Elleri dizlerinin üstünde kaskatı.'],
+    ['nermin', 'O tel benim değil. Ben buradayım. Telin öbür ucunda kimse olmamalı.'],
+    [N, 'Kimse kıpırdamıyor. Feride mutfağın kapısında, elinde cezve. Salih’in eli şapkasına uzanmış, havada kalmış.'],
+    [N, 'Sonra aşağıdan, merdivenin dibinden, ince ve berrak bir zil sesi geliyor. Tıng. Biri üçüncü basamağa bastı.'],
+    [N, 'Hepiniz buradasınız. Nermin burada. Salih burada. Feride burada. Bu evde o basamağın sırrını bilen herkes şu anda bu salonda nefesini tutuyor.'],
+    ['salih', 'Kimse kıpırdamasın.'],
+    [N, 'Salih feneri kapıp mahzen kapısına koşuyor. Sen arkasındasın. İkiniz de üçüncüyü atlıyorsunuz; ayaklarınız bunu artık düşünmeden yapıyor.'],
+    [N, 'Mahzen boş. Fıçılar yerinde. Nermin’in kapısı aralık, sobası sönmeye yüz tutmuş. Kimse yok.'],
+    [N, 'Ama üçüncü basamakta, tebeşir çarpısının tam ortasında, ıslak bir ayakkabı izi var. Büyük. Bir erkek ayakkabısı. Tabanının çizgileri tuzla beyazlamış.'],
+    [N, 'Çarpının yanına biri yeni bir işaret çizmiş. Bir daire. Tebeşiri ötekinden kalın. Fenerin sarı ışığında rengini seçemiyorsun.'],
+    [N, 'İz basamaktan aşağı iniyor, kayıkhaneye giden alçak dehlize giriyor. Dehlizin dibinde su çalkalanıyor. Bir kürek sesi. Bir tane daha. Sonra hiçbir şey.'],
+    ['salih', 'Otuz yıldır bu merdivene ondan ve benden başka kimse inmedi. Kimse.'],
+    [N, 'Salih’in sesi titremiyor. Fenerin ışığı titriyor. Otuz yıl tuttuğu kapının menteşesi, gözünün önünde, bir yabancının elinde gıcırdamış.'],
+    [N, 'Yukarı çıktığınızda Nermin piyanonun başında ayakta. Parmağı sessiz tuşun üstünde. Basmıyor. Yalnızca dokunuyor, bir yarayı yoklar gibi.'],
+    [N, 'Yokuşun başından bir araba kornası geliyor. Uzun, sabırsız. Kerem’in kornası böyle bağırmaz.'],
+    [N, 'Pencereden siyah, uzun bir araba görünüyor. İçinden kır saçlı, deve tüyü paltolu bir adam iniyor. Yalıya bakıyor. Bir misafirin değil, bir sahibin bakışıyla.'],
+    ['salih', 'Tayfun Bey. Tapu dokuzda. Saat daha altı.'],
+    [N, 'Adam bahçe kapısını kendi anahtarıyla açıyor. Salih’in yüzü kül gibi. O kapının ikinci bir anahtarı olduğunu bilmiyordu.']],
+    gelecek: 'Gelecek bölüm: Sekizinci Gün. Bir hafta bitti ama kimse gitmiyor. Bu sabah üçüncü basamağa basan yabancı kimdi, ve neden şimdi?' },
 } };
