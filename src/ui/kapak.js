@@ -2,7 +2,7 @@
 // arka planın önünde. Karakter çizimi src/karakter2d'nin dışa açık fonksiyonlarıyla yapılır; her kapak bir kez
 // üretilip önbelleğe alınır (SVG -> blob URL -> <img>).
 import { karakterSVG } from '../karakter2d/ciz.js';
-import { kadroEsle } from '../karakter2d/eslem.js';
+import { hikayeEsle } from '../karakter2d/eslem.js';
 
 // Kapakta görünecek karakterler (kadro anahtarı, ifade). Tanımlı değilse ilişki listesinden ya da kadrodan ilk ikisi.
 const BAS = {
@@ -38,7 +38,7 @@ const MEKAN = {
 function tohum(s) { let h = 2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => ((h = Math.imul(h ^ (h >>> 15), 2246822519) ^ 0x9e3779b9) >>> 0) / 4294967296; }
 
 // Kapalı göz ve konuşma ağızlarını gizleyen stil (karakterSVG bütün varyantları birlikte üretir).
-const SABIT = '<style>.k2-goz-kapali,.k2-agiz-1,.k2-agiz-2{display:none}</style>';
+const SABIT = '<style>.k2-goz-kapali,.k2-agiz-1,.k2-agiz-2,.k2-agiz-3,.k2-agiz-4{display:none}</style>';
 const onbellek = {};
 
 function secilenler(w) {
@@ -63,7 +63,7 @@ export function kapak(w) {
     `radial-gradient(90% 40% at 50% 100%, rgba(0,0,0,.55), transparent 70%)`,
     `linear-gradient(170deg, ${m[1]} 0%, color-mix(in srgb, ${m[1]} 55%, ${m[2]}) 55%, ${m[2]} 100%)`
   ].join(', ');
-  const params = kadroEsle(w.cast || {}, w.id), sec = secilenler(w);
+  const params = hikayeEsle(w), sec = secilenler(w);
   const kisiler = sec.map(([k, ifade], i) => {
     // Tam boy çizim, kapak için baştan kalçaya kırpılır (yalnızca viewBox değişir).
     const svg = karakterSVG(params[k], { ifade }).replace(/viewBox="[^"]*"/, 'viewBox="35 8 430 640"').replace('<defs>', SABIT + '<defs>');

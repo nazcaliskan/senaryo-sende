@@ -13,3 +13,6 @@ export const S = {
   yaziyor: false,   // satır daktiloyla yazılıyor (2D karakterin ağzı oynar)
   debugCam: null    // testler için sabit kamera [[x,y,z],[hedef]]
 };
+
+// Hareket azaltma (işletim sistemi ayarı): açıksa kamera kayması, başlık ve seçim animasyonları kısılır.
+export const azHareket = () => { try { return typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };

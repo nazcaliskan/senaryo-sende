@@ -1,5 +1,5 @@
 // Oyuncunun 2D avatarı: profil.k2 içinde saklanır. Yoksa (ya da bozuksa) eski 3D seçimlerinden türetilir.
-import { profil } from '../avatar/profil.js';
+import { profil, profilVar, saveProfil } from '../avatar/profil.js';
 import { VARSAYILAN, VUCUTLAR } from './ciz.js';
 import { profildenEski } from './eslem.js';
 import { YUZ_BICIM, GOZ_BICIM, BURUN_BICIM, DUDAK_BICIM, KAS_BICIM } from './yuz.js';
@@ -37,6 +37,8 @@ export function oyuncu2d() {
   if (!profil.k2 || typeof profil.k2 !== 'object' || profil.k2._v !== 1) {
     const eski = profildenEski(profil);
     profil.k2 = Object.assign(dogrula(profil.k2 && typeof profil.k2 === 'object' ? profil.k2 : null, eski), { _v: 1 });
+    // Türetilen görünüm hemen kaydedilir: sonra hitap ya da eski 3D seçimleri değişse de avatar kendiliğinden değişmez.
+    if (profilVar()) saveProfil();
   } else profil.k2 = Object.assign(dogrula(profil.k2), { _v: 1 });
   return profil.k2;
 }

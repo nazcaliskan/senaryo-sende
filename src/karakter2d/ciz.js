@@ -45,11 +45,16 @@ export function normalize(p0) {
   return p;
 }
 
-// İfadenin konuşma ağızları: 0 = ifadenin kendi ağzı, 1 = yarı açık, 2 = açık
+// İfadenin konuşma ağızları (konusma.js AGIZ): 0 = ifadenin kendi ağzı, 1 = yarı açık (ı/i ve çoğu ünsüz),
+// 2 = geniş açık (a/e), 3 = yuvarlak (o/ö/u/ü), 4 = kapalı (m/b/p, duraklama)
+export const AGIZ_SAYISI = 5;
 function konusmaIfadesi(e, i) {
   if (!i) return e;
-  const A = e.agiz, a = i === 1 ? Math.max(A.a, 4.2) : Math.max(A.a + 3, 8.5);
-  return Object.assign({}, e, { agiz: Object.assign({}, A, { a, sik: 0, g: A.o ? A.g : Math.max(0.9, A.g * 0.95), c: A.c * (A.a > 6 ? 1 : 0.7) }) });
+  const A = e.agiz;
+  if (i === 3) return Object.assign({}, e, { agiz: Object.assign({}, A, { a: Math.max(A.o ? A.a * 0.85 : 0, 11.5), o: 1, sik: 0, dis: 0, g: 0.56, c: A.c * 0.2 }) });
+  if (i === 4) return Object.assign({}, e, { agiz: Object.assign({}, A, { a: 0, o: 0, dis: 0, sik: 1, g: Math.min(A.g, 0.94), c: A.c * 0.5 }) });
+  const a = i === 1 ? Math.max(A.a, 6.5) : Math.max(A.a + 3, 13.5);
+  return Object.assign({}, e, { agiz: Object.assign({}, A, { a, sik: 0, o: 0, g: i === 2 ? Math.max(1.02, A.g * 1.04) : Math.max(0.9, A.g * 0.95), c: A.c * (A.a > 6 ? 1 : 0.7) }) });
 }
 
 export function karakterSVG(p0, opt = {}) {
@@ -84,7 +89,7 @@ export function karakterSVG(p0, opt = {}) {
   yuz += kaslar(c, g, p, t, e);
   yuz += burun(c, g, p, t);
   yuz += sakal(c, g, p, t);
-  for (let i = 0; i < 3; i++) yuz += `<g class="k2-agiz-${i}">${agiz(c, g, p, t, konusmaIfadesi(e, i), konusmaIfadesi(e, i).agiz.a, i)}</g>`;
+  for (let i = 0; i < AGIZ_SAYISI; i++) { const ki = konusmaIfadesi(e, i); yuz += `<g class="k2-agiz-${i}">${agiz(c, g, p, t, ki, ki.agiz.a, i)}</g>`; }
   if (kulakAcik) yuz += kupe(c, g, p.kupe);
   let on = sacCiz(c, g, p, 'on');
   on += gozluk(c, g, p.gozluk);

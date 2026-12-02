@@ -52,3 +52,13 @@ export function profilAnahtari(w) {
   return turdenProfil(w && typeof w === 'object' ? w.tur : '');
 }
 export const profilOf = w => PROFILLER[profilAnahtari(w)];
+
+// Tarayıcı TTS ayarı: profilin sesi, hız türe göre ince ayarlı (korku/gerilim yavaş, komedi biraz hızlı).
+// ElevenLabs üretimini (scripts/seslendir.mjs) etkilemez.
+export function ttsAyari(w) {
+  const p = Object.assign({ cinsiyet: 'kadin', pitch: 1, rate: 1 }, (profilOf(w) || {}).tts);
+  const tur = kucuk(w && typeof w === 'object' ? w.tur : '');
+  if (/komedi|komik|eğlence/.test(tur)) p.rate = Math.round(p.rate * 1.08 * 100) / 100;
+  else if (/korku|gerilim|dehşet|paranormal/.test(tur) && profilAnahtari(w) !== 'korku') p.rate = Math.round(p.rate * 0.9 * 100) / 100;
+  return p;
+}

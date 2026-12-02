@@ -5,7 +5,7 @@ import { makeChar } from './character.js';
 import { doku, model, hdri } from './varlik.js';
 import { postKur } from './post.js';
 import { profil } from '../avatar/profil.js';
-import { S } from '../engine/state.js';
+import { S, azHareket } from '../engine/state.js';
 import { k2Aktif } from '../karakter2d/ayar2d.js';
 import { kadro2dYukle, kadro2dSahne, kadro2dGizle, kadro2dGorunen, kadro2dSatir, kadro2dTon, kadro2dOyuncu } from '../karakter2d/sahne2d.js';
 import { oyuncu2d } from '../karakter2d/profil2d.js';
@@ -152,6 +152,18 @@ export function setMood(name) {
 
 const camP = new THREE.Vector3(0, 1.6, 4), camL = new THREE.Vector3(0, 1.2, -1); let camIlk = true;
 
+// Aynı mekânda yeni sahne: kamera hafifçe yana kayıp yaklaşır, sonra yerine süzülür (kesme ya da sıçrama yok).
+const DOLLY_SURE = 3.2;
+let dollyT = -1, dollyYon = 1;
+export function kameraKay() { if (!renderer || azHareket()) return; dollyYon = -dollyYon; dollyT = 0; }
+const yumusak = x => x * x * (3 - 2 * x);
+function dollyZarf(dt) {
+  if (dollyT < 0) return 0;
+  dollyT += dt; const p = dollyT / DOLLY_SURE;
+  if (p >= 1) { dollyT = -1; return 0; }
+  return p < 0.28 ? yumusak(p / 0.28) : yumusak((1 - p) / 0.72);
+}
+
 export function renderFrame(t, dt) {
   if (!renderer) return;
   const m = curMood, k = Math.min(1, dt * (m.hiz || 2.5));   // hiz: ruh hâli geçişinin hızı
@@ -205,6 +217,8 @@ export function renderFrame(t, dt) {
     const yak = (konusan ? 0.35 : 0) + (S.kararAni ? 0.7 : 0);
     hp.set(Math.sin(t * 0.25) * 0.2 + lookX * 0.3, (portrait ? 1.7 : 1.58) + Math.sin(t * 0.6) * sway - (S.kararAni ? 0.08 : 0), (portrait ? 4.4 : 3.8) - yak);
     hl.set(lookX, portrait ? 1.05 : 1.22, -1.2);
+    const z = dollyZarf(dt);
+    if (z > 0) { hp.x += dollyYon * 0.32 * z; hp.z -= 0.38 * z; hl.x += dollyYon * 0.12 * z; }
   }
   if (camIlk) { camP.copy(hp); camL.copy(hl); camIlk = false; }
   const kc = Math.min(1, dt * (S.creating ? 5 : 2.2)); camP.lerp(hp, kc); camL.lerp(hl, kc);

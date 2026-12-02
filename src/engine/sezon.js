@@ -39,17 +39,18 @@ export function status(w, ei, now = Date.now()) {
 export const replayLosesProgress = (w, ei) => { const s = peek(w); return !!s && (s.tamam.some(x => x > ei) || (s.b > ei && !!s.n)); };
 
 // Bölümü başlatır. mode: 'devam' (kayıttan) ya da 'yeni' (bölüm başından).
-// Dönen: { n (devam edilecek düğüm ya da null), f, g, k, onceki (önceki bölümün son 3 kararı) }
+// Dönen: { n (devam edilecek düğüm ya da null), f, g, k, onceki (önceki bölümün son 3 kararı), oncekiTum (bütün kararları) }
 export function beginEpisode(w, ei, mode) {
   const s = sezonKaydi(w);
-  if (mode === 'devam' && s.b === ei && s.n) return { n: s.n, f: s.f, g: s.g, k: s.k, onceki: null };
+  if (mode === 'devam' && s.b === ei && s.n) return { n: s.n, f: s.f, g: s.g, k: s.k, onceki: null, oncekiTum: null };
   const snap = ei === 0 ? { f: [], g: Object.assign({}, w.guven) } : (s.basla[ei] || { f: s.f, g: s.g });
   s.tamam = s.tamam.filter(x => x < ei);
   for (const key of ['kararlar']) for (const x in s[key]) if (+x >= ei) delete s[key][x];
   for (const key of ['basla', 'acilir']) for (const x in s[key]) if (+x > ei) delete s[key][x];
   s.basla[ei] = snap; s.b = ei; s.n = null; s.f = [...snap.f]; s.g = Object.assign({}, snap.g); s.k = [];
   putSaves();
-  return { n: null, f: s.f, g: s.g, k: s.k, onceki: ei > 0 ? (s.kararlar[ei - 1] || []).slice(-3) : null };
+  const once = ei > 0 ? (s.kararlar[ei - 1] || []) : null;
+  return { n: null, f: s.f, g: s.g, k: s.k, onceki: once && once.slice(-3), oncekiTum: once && once.slice() };
 }
 
 export function saveAt(w, ei, n, f, g, k) {
@@ -68,6 +69,9 @@ export function completeEpisode(w, ei, f, g, k, now = Date.now()) {
 }
 
 // Sezonun gerçek sonlarından birine (`end`) gelindi.
+// Bölüm başındaki durum (bölüm sonu özetindeki değişimler için).
+export const bolumBasi = (w, ei) => (saves[w.id] && saves[w.id].basla && saves[w.id].basla[ei]) || null;
+
 export function finishSeason(w, ei, k) {
   const s = sezonKaydi(w);
   if (!s.tamam.includes(ei)) s.tamam.push(ei);

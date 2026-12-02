@@ -88,13 +88,18 @@
 </div>
 
 <div class="overlay" id="end">
-  <div class="endcard">
+  <div class="endcard sonkart">
+    <span class="son-dizi" id="endDizi"></span>
     <span id="endTip">Klasik son</span>
     <h2 class="serif" id="endAd"></h2>
+    <i class="ac-cizgi" aria-hidden="true"></i>
     <p id="endText"></p>
-    <div id="endOdul"></div>
+    <button class="devam-oku" id="endDevam">Devamını oku</button>
+    <div id="endOdul"><span class="od-et">Ödül</span><b id="endOdulAd"></b><small id="endOdulNot"></small></div>
+    <h3>Bu hikâyenin sonları</h3>
+    <div class="sonlar" id="endSonlar"></div>
     <p id="endCount"></p>
-    <div class="row"><button class="p" id="again">Başka bir yol dene</button><button id="endMenu">Dünyalar</button></div>
+    <div class="row" id="endRow"><button class="p" id="again">Başka son ara</button><button id="bastan">Baştan oyna</button><button id="endMenu">Dünyalar</button></div>
   </div>
 </div>
 
@@ -107,21 +112,33 @@
   </div>
 </div>
 
-<div class="overlay" id="onceki">
-  <div class="endcard">
-    <span class="etiket">Önceki bölümde</span>
-    <div class="ozet" id="oncekiList"></div>
-    <button class="kbtn" id="oncekiBasla"></button>
+<div class="overlay" id="acilis" role="dialog" aria-label="Bölüm açılışı">
+  <div class="ac-ic">
+    <span class="ac-dizi" id="acDizi"></span>
+    <span class="ac-no" id="acNo"></span>
+    <h2 class="serif ac-ad" id="acAd"></h2>
+    <i class="ac-cizgi" aria-hidden="true"></i>
+    <div class="ac-ozet"><span class="ac-et" id="acEt">Önceki bölümde…</span><div class="ozet" id="acList"></div></div>
+    <button class="ac-basla" id="acBasla">Bölümü başlat</button>
+    <span class="ac-sayac" id="acSayac"></span>
   </div>
 </div>
 
 <div class="overlay" id="bolumSonu">
-  <div class="endcard">
+  <div class="bs-cliff" id="bsCliff" role="button" tabindex="0" aria-label="Bölüm özetine geç">
+    <span class="bs-son" id="bsSon"></span>
+    <span class="bs-gelet" id="bsGelEt">Gelecek bölümde</span>
+    <p class="serif bs-gel" id="bsGelecek"></p>
+    <span class="bs-devam">Bölüm özeti için dokun</span>
+  </div>
+  <div class="endcard bs-ozet">
     <span class="etiket" id="bsEtiket"></span>
-    <h2 class="serif" id="bsAd" style="font-size:28px;margin:8px 0 2px"></h2>
-    <h3>Bu bölümde</h3>
+    <h2 class="serif" id="bsAd"></h2>
+    <h3>Verdiğin kararlar</h3>
     <div class="ozet" id="bsList"></div>
-    <p class="gelecek" id="bsGelecek"></p>
+    <div id="bsIliski"></div>
+    <div id="bsDelil"></div>
+    <p class="bs-kilit" id="bsKilit"></p>
     <div class="row"><button class="p" id="bsSonraki">Sonraki bölüm</button><button id="bsMenu">Dünyalar</button></div>
   </div>
 </div>

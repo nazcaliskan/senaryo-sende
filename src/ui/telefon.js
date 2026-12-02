@@ -3,6 +3,7 @@
 // anlatıcının aktardığı mesajlar (Ad: “…”, Ad yazıyor: “…”, bir mesaj: “…”) telefona da düşer.
 // Motor ve kurallar bu alanı okumaz; karar/bayrak/akış değişmez.
 import { $ } from './dom.js';
+import { sesMesaj } from '../audio/ses.js';
 
 const el = { play: $('play'), tel: $('tel'), akis: $('telAkis'), ad: $('telAd'), alt: $('telAlt'), av: $('telAv'), saat: $('telSaat'), dlg: $('dlg') };
 
@@ -140,7 +141,7 @@ function balon(m) {
   const z = document.createElement('small'); z.className = 'tel-z'; z.textContent = saatYaz(saat) + (ben ? ' ✓✓' : ''); b.appendChild(z);
   sonGonderen = ben ? '__ben' : kimAd;
   if (!ben && kimAd && !uyeler.includes(kimAd)) uyeler.push(kimAd);
-  el.akis.appendChild(b);
+  el.akis.appendChild(b); sesMesaj(ben);
   while (el.akis.children.length > 40) el.akis.firstChild.remove();
   el.saat.textContent = saatYaz(saat);
   asagi(); altBaslik();

@@ -1,13 +1,15 @@
-import { S } from '../engine/state.js';
-import { episodesOf } from '../engine/episodes.js';
-import { status, replayLosesProgress } from '../engine/sezon.js';
+import { S, azHareket } from '../engine/state.js';
+import { episodesOf, isSeason } from '../engine/episodes.js';
+import { status, replayLosesProgress, bolumBasi } from '../engine/sezon.js';
+import { flags, guven } from '../engine/progress.js';
+import { enOnemliler, ilkAnlati, bolumFarki, ONEM_ESIK } from '../engine/onem.js';
 import { startEpisode } from '../engine/dialog.js';
 import { fmt } from '../avatar/profil.js';
 import { $ } from './dom.js';
 import { showMenu } from './menu.js';
 import { sesBolumSonu } from '../audio/ses.js';
 
-// Sezonlu hikâyelerin ekranları: bölüm listesi, "Önceki bölümde", bölüm sonu.
+// Sezonlu hikâyelerin ekranları: bölüm listesi, sinematik bölüm açılışı, cliffhanger ve bölüm sonu özeti.
 
 const DURUM = { oynandi: 'Oynandı', devam: 'Devam et', siradaki: 'Sıradaki', kilitli: 'Kilitli', yakinda: 'Yakında' };
 const saat = ts => new Date(ts).toLocaleString('tr-TR', { weekday: 'long', hour: '2-digit', minute: '2-digit' });
@@ -41,35 +43,118 @@ export function openBolumler(w) {
   $('menu').classList.remove('on'); $('bolumler').classList.add('on');
 }
 
-// Yeni bölüm açılırken: önceki bölümün son üç kararı.
-export function showOnceki(w, ep, kararlar, onStart) {
-  ozet($('oncekiList'), kararlar);
-  const btn = $('oncekiBasla'); btn.textContent = ep.no + '. Bölüm · ' + ep.ad;
-  btn.onclick = e => { e.stopPropagation(); $('onceki').classList.remove('on'); onStart(); };
-  $('onceki').classList.add('on');
+// ---------------------------------------------------------------- bölüm açılışı
+
+// Sinematik açılış kartı: siyah ekrandan dizi adı, "Bölüm N", bölüm adı; altında "Önceki bölümde…"
+// (önceki bölümün en etkili 2-3 kararı) ya da bölümün ilk anlatı cümlesi. Dokununca ekran yavaşça açılır.
+// Dönen söz, oyuncu başlatınca (ya da kart iptal edilince) çözülür.
+let acilisBitir = null, acilisT = null;
+export function showAcilis(w, ep, oncekiKararlar) {
+  acilisKapat();
+  const box = $('acilis'), sezonlu = isSeason(w), eps = episodesOf(w);
+  $('acDizi').textContent = sezonlu ? w.ad : 'Kısa hikâye';
+  $('acNo').textContent = sezonlu ? (w.sezonlar.length > 1 ? ep.sezonAd + ' · ' : '') + 'Bölüm ' + ep.no : w.tur;
+  $('acAd').textContent = sezonlu ? ep.ad : w.ad;
+  $('acSayac').textContent = sezonlu ? ep.no + ' / ' + eps.length : '';
+  const sec = enOnemliler(oncekiKararlar || [], 3), list = $('acList'); list.textContent = '';
+  if (sec.length) {
+    $('acEt').textContent = 'Önceki bölümde…'; $('acEt').style.display = '';
+    for (const k of sec) { const d = document.createElement('div'); d.className = 'k'; d.textContent = k.t; if (k.not) { const i = document.createElement('i'); i.textContent = k.not; d.appendChild(i); } list.appendChild(d); }
+  } else {
+    const t = ilkAnlati(ep, flags, guven);
+    $('acEt').style.display = 'none';
+    if (t) { const q = document.createElement('p'); q.className = 'alinti serif'; q.textContent = fmt(t); list.appendChild(q); }
+  }
+  $('acBasla').textContent = sezonlu ? 'Bölümü başlat' : 'Hikâyeyi başlat';
+  box.classList.remove('kapan'); box.classList.add('on');
+  return new Promise(r => {
+    let bitti = false;
+    acilisBitir = (iptal) => {
+      if (bitti) return; bitti = true; acilisBitir = null;
+      if (iptal) { box.classList.remove('on', 'kapan'); r(); return; }
+      box.classList.add('kapan'); r();
+      acilisT = setTimeout(() => { box.classList.remove('on', 'kapan'); acilisT = null; }, azHareket() ? 350 : 1300);
+    };
+  });
+}
+// Kart kapanışı: oyuncu başlatınca yavaşça açılır.
+function acilisBaslat() { if (acilisBitir) acilisBitir(false); }
+// İptal (menüye dönüş, baştan başlama): kart hemen kalkar, bekleyen geçiş kendini bırakır.
+export function acilisKapat() {
+  if (acilisBitir) acilisBitir(true);
+  clearTimeout(acilisT); acilisT = null; $('acilis').classList.remove('on', 'kapan');
 }
 
 function ozet(box, kararlar) {
   box.textContent = '';
   if (!kararlar.length) { const d = document.createElement('div'); d.className = 'k'; d.textContent = 'Bu bölümde karar vermedin.'; box.appendChild(d); return; }
-  for (const k of kararlar) { const d = document.createElement('div'); d.className = 'k'; d.textContent = k.t; if (k.not) { const i = document.createElement('i'); i.textContent = k.not; d.appendChild(i); } box.appendChild(d); }
+  for (const k of kararlar) { const d = document.createElement('div'); d.className = 'k' + ((+k.o || 0) >= ONEM_ESIK ? ' agir' : ''); d.textContent = k.t; if (k.not) { const i = document.createElement('i'); i.textContent = k.not; d.appendChild(i); } box.appendChild(d); }
 }
 
-// `son: true` düğümünün satırları bitince: bölümün kararları, "gelecek" cümlesi, sonraki bölüm.
+// ---------------------------------------------------------------- bölüm sonu
+
+// Güven/ilişki göstergesi: ●●●○○ ya da ♥♥♥♡♡
+const olcek = (v, tur) => tur === 'guven' ? '●'.repeat(v) + '○'.repeat(5 - v) : '♥'.repeat(v) + '♡'.repeat(5 - v);
+const KARAR_EN_COK = 6;
+
+// `son: true` düğümünün satırları bitince: önce "gelecek bölümde" (cliffhanger), sonra bölüm özeti.
 export function showBolumSonu() {
-  const w = S.world, ep = S.ep, n = S.node, eps = episodesOf(w), next = eps[ep.ei + 1];
+  const w = S.world, ep = S.ep, n = S.node, box = $('bolumSonu');
+  if (!w || !ep || !n || box.classList.contains('on')) return;
+  const gel = n.gelecek ? fmt(n.gelecek) : '';
+  box.classList.remove('ozetli'); box.classList.add('on'); sesBolumSonu();
+  ozetDoldur(w, ep);
+  if (!gel) { box.classList.add('ozetli'); return; }
+  // "Gelecek bölümde: ..." öneki küçük etiket olur; metin kelime kelime belirir.
+  const m = gel.match(/^\s*(Gelecek bölümde|Sonraki bölümde)\s*[:：]\s*/i);
+  $('bsSon').textContent = ep.no + '. Bölümün sonu';
+  $('bsGelEt').textContent = m ? m[1] : 'Gelecek bölümde';
+  const metin = m ? gel.slice(m[0].length) : gel, g = $('bsGelecek'); g.textContent = '';
+  metin.split(/(\s+)/).forEach((p, i) => { if (!p) return; if (/^\s+$/.test(p)) { g.appendChild(document.createTextNode(p)); return; }
+    const sp = document.createElement('span'); sp.textContent = p; sp.style.setProperty('--d', (0.9 + i * 0.035).toFixed(3) + 's'); g.appendChild(sp); });
+  g.setAttribute('aria-label', metin);
+}
+
+function ozetDoldur(w, ep) {
+  const eps = episodesOf(w), next = eps[ep.ei + 1];
   $('bsEtiket').textContent = ep.no + '. Bölüm bitti'; $('bsAd').textContent = ep.ad;
-  ozet($('bsList'), S.k);
-  $('bsGelecek').textContent = n.gelecek ? fmt(n.gelecek) : ''; $('bsGelecek').style.display = n.gelecek ? '' : 'none';
-  const btn = $('bsSonraki'), st = next ? status(w, next.ei) : { tip: 'yakinda' };
+  // Kararlar: en etkili altısı, oynandığı sırayla.
+  const k = S.k || [], sec = k.length > KARAR_EN_COK ? enOnemliler(k, KARAR_EN_COK) : k;
+  ozet($('bsList'), sec);
+  if (k.length > sec.length) { const d = document.createElement('div'); d.className = 'k daha'; d.textContent = 've ' + (k.length - sec.length) + ' küçük karar daha'; $('bsList').appendChild(d); }
+  // Değişen göstergeler ve yeni deliller
+  const fark = bolumFarki(w, bolumBasi(w, ep.ei), flags, guven);
+  const il = $('bsIliski'); il.textContent = ''; il.style.display = fark.iliski.length ? '' : 'none';
+  if (fark.iliski.length) { const h = document.createElement('h3'); h.textContent = 'Değişen ilişkiler'; il.appendChild(h);
+    for (const r of fark.iliski) { const row = document.createElement('div'), up = r.simdi > r.once; row.className = 'gosterge ' + (up ? 'art' : 'azal');
+      const b = document.createElement('b'); b.textContent = r.ad;
+      const sc = document.createElement('span'); sc.className = 'olcek ' + (r.tur === 'guven' ? 'guven' : 'kalp'); sc.textContent = olcek(r.simdi, r.tur);
+      const ok = document.createElement('small'); ok.textContent = (up ? '▲ +' : '▼ −') + Math.abs(r.simdi - r.once);
+      ok.setAttribute('aria-label', up ? 'arttı' : 'azaldı'); row.append(b, sc, ok); il.appendChild(row); } }
+  const dl = $('bsDelil'); dl.textContent = ''; dl.style.display = fark.deliller.length ? '' : 'none';
+  if (fark.deliller.length) { const h = document.createElement('h3'); h.textContent = 'Bulunan deliller'; dl.appendChild(h);
+    const c = document.createElement('div'); c.className = 'cipler'; for (const d of fark.deliller) { const s = document.createElement('span'); s.textContent = d.ad; c.appendChild(s); } dl.appendChild(c); }
+  // Sonraki bölüm ve günlük kilit
+  const btn = $('bsSonraki'), st = next ? status(w, next.ei) : { tip: 'yakinda' }, kilit = $('bsKilit');
   btn.disabled = !(st.tip === 'siradaki' || st.tip === 'devam');
-  btn.textContent = btn.disabled ? (st.acilir ? 'Sonraki bölüm ' + saat(st.acilir) : next ? 'Sonraki bölüm yakında' : 'Sezon bitti') : 'Sonraki bölüm';
+  btn.textContent = btn.disabled ? (st.acilir ? 'Kilitli' : next ? 'Sonraki bölüm yakında' : 'Sezon bitti') : 'Sonraki bölüm';
+  kilit.textContent = st.acilir ? 'Günde bir bölüm açık: ' + next.no + '. Bölüm ' + saat(st.acilir) + ' açılır.' : '';
+  kilit.style.display = st.acilir ? '' : 'none';
   btn.onclick = () => { if (!btn.disabled) startEpisode(w, next.ei, 'yeni'); };
-  $('bolumSonu').classList.add('on'); sesBolumSonu();
 }
 
 export function initBolum() {
   $('blKapat').addEventListener('click', () => { $('bolumler').classList.remove('on'); showMenu(); });
   $('bsMenu').addEventListener('click', showMenu);
-  for (const id of ['bolumler', 'bolumSonu', 'onceki']) $(id).addEventListener('click', e => e.stopPropagation());
+  for (const id of ['bolumler', 'bolumSonu', 'acilis']) $(id).addEventListener('click', e => e.stopPropagation());
+  // Açılış kartı: düğmeye ya da karta dokunmak, Enter/boşluk bölümü başlatır.
+  $('acilis').addEventListener('click', acilisBaslat);
+  // Bölüm sonu: cliffhanger ekranına dokunmak özete geçer.
+  const ozeteGec = () => { const b = $('bolumSonu'); if (b.classList.contains('on')) b.classList.add('ozetli'); };
+  $('bsCliff').addEventListener('click', ozeteGec);
+  window.addEventListener('keydown', e => {
+    if (e.code !== 'Space' && e.code !== 'Enter') return;
+    if ($('acilis').classList.contains('on') && !$('acilis').classList.contains('kapan')) { e.preventDefault(); acilisBaslat(); }
+    else if ($('bolumSonu').classList.contains('on') && !$('bolumSonu').classList.contains('ozetli')) { e.preventDefault(); ozeteGec(); }
+  });
 }

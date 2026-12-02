@@ -15,7 +15,7 @@ import { kapak } from './kapak.js';
 // Ana menü: kapaklı hikâye kartları, kategori filtresi ve "Kaldığın yerden" rafı.
 export function showMenu() {
   stopPlay(); sesMenu(); els.toast.classList.remove('on');
-  els.play.classList.remove('on'); els.end.classList.remove('on'); for (const id of ['bolumler', 'bolumSonu', 'onceki']) $(id).classList.remove('on');
+  els.play.classList.remove('on'); els.end.classList.remove('on'); for (const id of ['bolumler', 'bolumSonu']) $(id).classList.remove('on', 'ozetli');
   els.menu.classList.add('on'); els.toMenu.style.display = 'none'; $('restart').style.display = 'none'; $('defterBtn').style.display = 'none'; $('defter').classList.remove('on');
   els.topAd.textContent = 'Senaryo Sende'; els.topTur.textContent = 'Etkileşimli dizi'; hideCast(); $('whoAd').textContent = adim(); renderWorlds();
 }

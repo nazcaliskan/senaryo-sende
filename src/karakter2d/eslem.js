@@ -4,6 +4,7 @@
 import { hx, rgb, lum, mix, TENLER, GOZ_RENK, RUJ_RENK } from './renk.js';
 import { tohum } from './temel.js';
 import { OZEL } from './kadro2d.js';
+import { episodesOf } from '../engine/episodes.js';
 
 const KADIN_AD = new Set(('müzeyyen hatice aylin nadide perihan nurten ece saniye hülya selin sevim defne selma feride sevgi su gülay nazlı fehime lale nermin zeynep leyla ' +
   'şükran melahat nurhan lâl lal mualla ceren ezgi saadet nazan aslı elif ayşe fatma emine zehra merve büşra esra özge pınar gizem ilknur sibel neslihan meltem tuğba ' +
@@ -128,6 +129,40 @@ export function kadroEsle(cast, dunya) {
     if (oz) p = Object.assign(p, oz);
     out[k] = p; kullanilan.push(p);
   }
+  return out;
+}
+
+// Hikâye düzeyinde tek kadro: bölümlerin kadroları (bölüm sırasıyla) ve hikâyenin ortak kadrosu birleştirilir.
+// Aynı anahtar birden çok bölümde farklı tanımlanmışsa ilk tanım esas alınır, yalnızca eksik alanlar sonrakilerden tamamlanır.
+// Böylece bir karakterin görünüşü (cinsiyet, saç, kıyafet, ten...) bölümden bölüme değişmez; çakışma çözümü de
+// her bölümde aynı sırayla, aynı kadro üzerinde yapılır.
+export function hikayeKadrosu(w) {
+  const out = {};
+  const ekle = cast => { for (const [k, def] of Object.entries(cast || {})) {
+    if (!def || typeof def !== 'object') continue;
+    if (!out[k]) out[k] = Object.assign({}, def);
+    else for (const a in def) if (out[k][a] === undefined) out[k][a] = def[a];
+  } };
+  if (w) { for (const ep of episodesOf(w)) ekle(ep.cast); ekle(w.cast); }
+  return out;
+}
+const hikayeOnbellek = new WeakMap();
+// Bir hikâyenin bütün karakterlerinin 2D parametreleri (hikâye id + karakter anahtarına göre deterministik, önbellekli).
+// Dönen nesneler paylaşılır: çağıran değiştirmemeli (kopyalayarak kullanmalı).
+export function hikayeEsle(w) {
+  if (!w || typeof w !== 'object') return {};
+  let m = hikayeOnbellek.get(w);
+  if (!m) { m = kadroEsle(hikayeKadrosu(w), w.id || ''); for (const p of Object.values(m)) Object.freeze(p); hikayeOnbellek.set(w, m); }
+  return m;
+}
+
+// Bir bölümün kadrosu için 2D parametreler: görünüş hikâye düzeyindeki tek kaynaktan (hikayeEsle) gelir; bölüm kadrosu
+// yalnızca kimin sahnede olabileceğini söyler. Hikâyede bulunmayan (beklenmedik) anahtar kendi tanımından eşlenir.
+export function bolumEsle(w, cast, dunya) {
+  const hikaye = w && (!dunya || w.id === dunya) ? hikayeEsle(w) : {};
+  const eksik = {}; for (const k in cast || {}) if (!hikaye[k]) eksik[k] = cast[k];
+  const yedek = Object.keys(eksik).length ? kadroEsle(eksik, dunya || (w && w.id) || '') : {};
+  const out = {}; for (const k in cast || {}) out[k] = hikaye[k] || yedek[k];
   return out;
 }
 

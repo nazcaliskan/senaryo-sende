@@ -1,6 +1,6 @@
 import './style.css';
 import { S } from './engine/state.js';
-import { flags } from './engine/progress.js';
+import { flags, guven } from './engine/progress.js';
 import { tickText, advance, goNode, startWorld, startEpisode, restartCurrent, isWaitingChoice, debugState } from './engine/dialog.js';
 import { WORLDS } from './stories/index.js';
 import { profil, profilVar } from './avatar/profil.js';
@@ -15,12 +15,13 @@ import { initKoleksiyon } from './ui/koleksiyon.js';
 import { initBolum, openBolumler } from './ui/bolum.js';
 import { initAyarlar, onKalite } from './ui/ayarlar.js';
 import { initDefter } from './ui/defter.js';
+import { initEnd } from './ui/end.js';
 import { sesBaslat, sesDurum, sesOrnekle } from './audio/ses.js';
 import { k2Aktif } from './karakter2d/ayar2d.js';
 import { kadro2dKare } from './karakter2d/sahne2d.js';
 
 // Giriş noktası: olayları bağlar, sahneyi kurar, döngüyü başlatır.
-initCreator(); initKurallar(); initKoleksiyon(); initBolum(); initAyarlar(); initDefter();
+initCreator(); initKurallar(); initKoleksiyon(); initBolum(); initAyarlar(); initDefter(); initEnd();
 els.dlg.addEventListener('click', advance); $('stage').addEventListener('click', advance);
 // Telefon ekranı açıkken #play bütün ekranı kaplar: telefona ya da boşluğa dokunmak da hikâyeyi ilerletir.
 els.play.addEventListener('click', e => { if (!e.target.closest('#dlg')) advance(); });
@@ -82,7 +83,7 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 // Testler ve hata ayıklama için.
-window.__senaryo = { S, loadSet, setMood, get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, state: debugState, visibleCast, modellerHazir, rebuildChars, kaliteUygula, sesDurum, sesOrnekle };
+window.__senaryo = { S, loadSet, setMood, get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, guven, state: debugState, visibleCast, modellerHazir, rebuildChars, kaliteUygula, sesDurum, sesOrnekle };
 
 // ---------------------------------------------------------------- telefon ve yayın
 

@@ -1,8 +1,10 @@
 // 2D karakter katmanı: 3D mekânın (canvas) üstünde, kameraya hizalı DOM katmanı.
-// Her karakter için ifade başına dört hazır görüntü (normal, göz kırpma, yarı açık ağız, açık ağız) üretilir; <img> olarak
+// Her karakter için ifade başına hazır görüntüler (normal, göz kırpma, dört konuşma ağzı) üretilir; <img> olarak
 // üst üste durur, yalnızca biri görünür. Böylece animasyon sırasında SVG yeniden çizilmez (telefonda akıcı).
-import { karakterSVG } from './ciz.js';
-import { kadroEsle } from './eslem.js';
+import { karakterSVG, AGIZ_SAYISI } from './ciz.js';
+import { agizBilgi, ara } from './konusma.js';
+import { okumaKonumu } from '../audio/anlatici.js';
+import { bolumEsle } from './eslem.js';
 import { ifadeTahmin, anlaticiIfade } from './ifade.js';
 import { S } from '../engine/state.js';
 
@@ -10,12 +12,16 @@ const kok = document.getElementById('kadro2d');
 let params = {}, adlar = {}, dunya = '';
 const kutular = {};            // anahtar -> { el, ic, ifade, setler: { ifade: { el, hazir } }, durum, kirpT, agizT, x, gor }
 let sahnede = [], konusan = null, oyuncuP = null, sonKonusan = null, rim = undefined;
+let konusMetin = '', konusBasladi = false;
 
-const DURUMLAR = [{ k: 0, a: 0 }, { k: 1, a: 0 }, { k: 0, a: 1 }, { k: 0, a: 2 }];
+// Görüntü durumları: 0 normal, 1 göz kırpma, 2.. konuşma ağızları (ciz.js AGIZ_SAYISI: yarı, geniş, yuvarlak, kapalı)
+const DURUMLAR = [{ k: 0, a: 0 }, { k: 1, a: 0 }];
+for (let a = 1; a < AGIZ_SAYISI; a++) DURUMLAR.push({ k: 0, a });
 function varyant(svg, d) {
   const g = (sinif, acik) => `.${sinif}{display:${acik ? 'inline' : 'none'}}`;
-  const stil = `<style>${g('k2-goz-acik', !d.k)}${g('k2-goz-kapali', d.k)}${g('k2-agiz-0', d.a === 0)}${g('k2-agiz-1', d.a === 1)}${g('k2-agiz-2', d.a === 2)}</style>`;
-  return svg.replace('<defs>', stil + '<defs>');
+  let stil = g('k2-goz-acik', !d.k) + g('k2-goz-kapali', d.k);
+  for (let a = 0; a < AGIZ_SAYISI; a++) stil += g('k2-agiz-' + a, d.a === a);
+  return svg.replace('<defs>', '<style>' + stil + '</style><defs>');
 }
 function urlOf(s) { return URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' })); }
 
@@ -23,7 +29,7 @@ function kutuOlustur(k) {
   const el = document.createElement('div'); el.className = 'k2kutu gizli'; el.dataset.k = k;
   const ic = document.createElement('div'); ic.className = 'k2ic'; el.appendChild(ic);
   kok.appendChild(el);
-  return { el, ic, ifade: null, setler: {}, durum: 0, kirpT: 1 + Math.random() * 3, kirpBit: 0, agizT: 0, agiz: 0, x: 0, gor: false, _bekle: 0 };
+  return { el, ic, ifade: null, setler: {}, durum: 0, kirpT: 1 + Math.random() * 3, kirpBit: 0, agizT: 0, agiz: 0, hece: -1, x: 0, gor: false, _bekle: 0 };
 }
 // Bir ifadenin dört görüntüsünü hazırlar (önbellekli)
 function setHazirla(k, kutu, ifade) {
@@ -59,7 +65,10 @@ function temizle(kutu) {
 // Bölümün kadrosu yüklenince
 export function kadro2dYukle(cast, dunyaId) {
   for (const k in kutular) if (k !== '__oyuncu') { temizle(kutular[k]); delete kutular[k]; }
-  dunya = dunyaId || ''; params = kadroEsle(cast || {}, dunya); adlar = {};
+  dunya = dunyaId || '';
+  // Görünüş hikâye düzeyinde tek kaynaktan gelir (bütün bölümlerde aynı); bölüm kadrosu yalnızca kimin olduğunu söyler.
+  params = bolumEsle(S.world && S.world.id === dunya ? S.world : null, cast || {}, dunya);
+  adlar = {};
   for (const k in cast || {}) adlar[k] = cast[k].ad || k;
   sahnede = []; konusan = null; sonKonusan = null;
 }
@@ -69,7 +78,7 @@ export function kadro2dSahne(on) {
   for (const k of sahnede) { if (!kutular[k]) kutular[k] = kutuOlustur(k); if (!kutular[k].ifade) ifadeAyarla(k, 'notr'); }
   yerlestir();
 }
-export function kadro2dGizle() { sahnede = []; konusan = null; yerlestir(); }
+export function kadro2dGizle() { sahnede = []; konusan = null; konusMetin = ''; yerlestir(); }
 export const kadro2dGorunen = () => sahnede.slice();
 export const kadro2dParam = k => params[k];
 
@@ -77,6 +86,8 @@ export const kadro2dParam = k => params[k];
 export function kadro2dSatir(k, metin, mood) {
   // sahnede olmayan biri konuşuyorsa (ses dışarıdan) kimse karartılmaz
   konusan = k && params[k] && sahnede.includes(k) ? k : null;
+  // ağız: yalnızca konuşan karakterin satırı; anlatıcı satırında ve telefon mesajında (k = null) kimsenin ağzı oynamaz
+  konusMetin = konusan ? String(metin || '') : ''; konusBasladi = false;
   if (konusan) sonKonusan = konusan;
   if (konusan) {
     const once = kutular[k] && kutular[k].ifade;
@@ -183,6 +194,19 @@ window.addEventListener('resize', yerlestir);
 
 // ---------------------------------------------------------------- kare: göz kırpma, konuşma
 
+const AGIZ_SURE = 0.085;
+// Konuşan karakterin satırda nerede olduğu (karakter sırası) ya da null (konuşmuyor: ağız kapalı).
+// Önce daktilo efekti (dialog.js S.yaziKonum); yazı bitmişse ve aynı satır sesli okunuyorsa okuma konumu
+// (speechSynthesis `boundary` olayları, yoksa okuma hızından tahmin).
+function agizKonumu() {
+  if (!konusMetin) return null;
+  if (S.yaziyor && typeof S.yaziKonum === 'number') { konusBasladi = true; return S.yaziKonum < konusMetin.length ? S.yaziKonum : null; }
+  const o = okumaKonumu();
+  if (o && o.metin === konusMetin) return o.oran < 1 ? o.oran * konusMetin.length : null;
+  // satırın ilk karesinde daktilo henüz başlamamış olabilir
+  return konusBasladi ? null : 0;
+}
+
 export function kadro2dKare(t, dt) {
   if (!kok) return;
   const og = !S.playing && !S.creating && !!oyuncuP;
@@ -196,12 +220,20 @@ export function kadro2dKare(t, dt) {
     kutu.kirpT -= dt;
     if (kutu.kirpT <= 0) { kutu.kirpBit = 0.13; kutu.kirpT = 2.2 + Math.random() * 3.6; if (Math.random() < 0.15) kutu.kirpT = 0.25; }
     if (kutu.kirpBit > 0) { kutu.kirpBit -= dt; d = 1; }
-    // konuşurken ağız
-    if (k === konusan && S.yaziyor) {
-      kutu.agizT -= dt;
-      if (kutu.agizT <= 0) { kutu.agizT = 0.08 + Math.random() * 0.07; kutu.agiz = [0, 2, 1, 2, 1, 0, 2][Math.floor(Math.random() * 7)]; }
-      if (d !== 1 && kutu.agiz) d = kutu.agiz + 1;
-    }
+    // konuşurken ağız: hece hece (konusma.js); şekil en az AGIZ_SURE kadar kalır ki hızlı daktiloda titremesin
+    if (k === konusan) {
+      const konum = agizKonumu();
+      if (konum === null) { kutu.agiz = 0; kutu.agizT = 0; kutu.hece = -1; }
+      else {
+        kutu.agizT -= dt;
+        if (kutu.agizT <= 0) {
+          const b = agizBilgi(konusMetin, konum);
+          if (b.sekil !== kutu.agiz) { kutu.agiz = b.sekil; kutu.agizT = AGIZ_SURE; kutu.hece = b.hece; }
+          else if (b.hece !== kutu.hece) { kutu.agiz = ara(b.sekil); kutu.agizT = AGIZ_SURE * 0.7; kutu.hece = b.hece; }
+        }
+      }
+      if (kutu.agiz) d = kutu.agiz + 1;   // konuşurken ağız göz kırpmaya baskın
+    } else if (kutu.agiz) { kutu.agiz = 0; kutu.agizT = 0; kutu.hece = -1; }
     if (d !== kutu.durum) { kutu.durum = d; kutu.el.dataset.d = d; }
   }
 }
