@@ -21,7 +21,10 @@ export const MODELLER = ['Chandelier_01', 'ArmChair_01', 'Sofa_01', 'coffee_tabl
   'dining_chair_02', 'WoodenTable_02', 'potted_plant_04',
   // gündelik mekânlar ve dağınıklık
   'sofa_02', 'modern_coffee_table_01', 'throw_pillows_01', 'pachira_aquatica_01', 'modern_ceiling_lamp_01',
-  'office_notepads', 'wall_clock', 'ceramic_vase_01', 'Ottoman_01'];
+  'office_notepads', 'wall_clock', 'ceramic_vase_01', 'Ottoman_01',
+  // zayıf mekânların ikinci elden geçirilişi (sahil, barınak, hastane, mahzen, resmî daire, vapur...)
+  'lifebuoy', 'wine_bottles_01', 'wooden_crate_01', 'plastic_crate_01', 'wheelchair_01', 'WetFloorSign_01',
+  'korean_fire_extinguisher_01', 'old_tyre', 'caged_hanging_light', 'Television_01', 'tea_set_01', 'vintage_suitcase'];
 const AZAMI = { Chandelier_01: 12000, Chandelier_02: 12000 };   // diğerleri en çok 8000 köşe
 
 const OUT = 'public/sahne', TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'sahne-'));

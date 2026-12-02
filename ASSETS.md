@@ -32,10 +32,17 @@ HDRI'lar `scripts/hdr-kucult.mjs` ile 512x256'ya indirildi.
 |---|---|---|
 | PBR dokular | `doku/*_{renk,normal,arm,puruz}.webp` | herringbone_parquet, painted_plaster_wall, marble_01, fabric_pattern_05, weathered_planks, dark_wooden_planks, castle_brick_07, stone_tiles, leafy_grass, gravel_floor, white_plaster_02, old_linoleum_flooring_01, cobblestone_01, red_brick, yellow_plaster, wood_floor_worn, velour_velvet, plastered_wall, wood_floor, clay_roof_tiles, laminate_floor_02, floor_tiles_06, kitchen_wood, dirty_carpet, terrazzo_tiles |
 | HDRI (ortam ışığı) | `hdri/*.hdr` | lythwood_room (yalı, oda), moonlit_golf (iskele), castle_zavelstein_cellar (mahzen), qwantani_morning_puresky (bahçe), hospital_room (hastane), cobblestone_street_night (sokak), billiard_hall (gazino), hotel_room (ev), unfinished_office (ofis) |
-| Modeller | `model/*.glb` | Chandelier_01, Chandelier_02, ArmChair_01, Sofa_01, coffee_table_round_01, fancy_picture_frame_01, mantel_clock_01, Lantern_01, old_military_crate, street_lamp_01, street_lamp_02, outdoor_table_chair_set_01, potted_plant_02, potted_plant_04, painted_wooden_bench, round_wooden_table_01, SchoolDesk_01, desk_lamp_arm_01, dining_chair_02, WoodenTable_02, sofa_02, modern_coffee_table_01, throw_pillows_01, pachira_aquatica_01, modern_ceiling_lamp_01, office_notepads, wall_clock, ceramic_vase_01, Ottoman_01 |
+| Modeller | `model/*.glb` | Chandelier_01, Chandelier_02, ArmChair_01, Sofa_01, coffee_table_round_01, fancy_picture_frame_01, mantel_clock_01, Lantern_01, old_military_crate, street_lamp_01, street_lamp_02, outdoor_table_chair_set_01, potted_plant_02, potted_plant_04, painted_wooden_bench, round_wooden_table_01, SchoolDesk_01, desk_lamp_arm_01, dining_chair_02, WoodenTable_02, sofa_02, modern_coffee_table_01, throw_pillows_01, pachira_aquatica_01, modern_ceiling_lamp_01, office_notepads, wall_clock, ceramic_vase_01, Ottoman_01, lifebuoy, wine_bottles_01, wooden_crate_01, plastic_crate_01, wheelchair_01, WetFloorSign_01, korean_fire_extinguisher_01, old_tyre, caged_hanging_light, Television_01, tea_set_01, vintage_suitcase |
 
 Gündelik mekânlar (`ev`, `ofis`) için eklenen dokular/modeller de Poly Haven CC0'dır; aynı betikle indirildi
 (toplam ek boyut yaklaşık 2,8 MB; her mekân yalnızca kendi varlıklarını, ilk açıldığında yükler).
+
+Zayıf kalan mekânların ikinci elden geçirilişinde (sahil, barınak, gazino bahçesi/üst kat, vapur, resmî daire, hastane,
+mahzen, iskele, avukat bürosu) 12 küçük Poly Haven CC0 modeli daha eklendi: lifebuoy, wine_bottles_01, wooden_crate_01,
+plastic_crate_01, wheelchair_01, WetFloorSign_01, korean_fire_extinguisher_01, old_tyre, caged_hanging_light,
+Television_01, tea_set_01, vintage_suitcase (https://polyhaven.com/a/<kimlik>, CC0 1.0; toplam yaklaşık 2,3 MB, aynı betikle küçültüldü).
+Aynı turda kodla üretilenler (`src/scene/sets/_gece.js`, projeye ait): gece gök kubbesi, ışık havuzları ve haleler, yakın kıyı
+siluetleri (ışıklı pencereli yapılar, cami, ağaçlar), balıkçı teknesi gövdeleri, tabela ve afiş dokuları.
 
 Kodla üretilenler (`src/scene/sets/_prosedur.js`, projeye ait): kilim/halı desenleri, kumaş dokusu, soyut ve manzara tablolar,
 pencere dışı İstanbul manzarası (gündüz/gece), ekran içerikleri (kod, hesap tablosu, grafik, haber, mesajlaşma), dışarıdan görülen

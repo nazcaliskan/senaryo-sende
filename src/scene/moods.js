@@ -17,7 +17,7 @@ export const MOODS = {
   sihir:   { bg: 0x2a1250, amb: [0xdcc0ff, 0.2],  key: [0xc890ff, 1.0],  pt: [0xffd24a, 7],  env: 0.6,  poz: 1.05, bloom: 1.0,  vinyet: 0.35, part: 0xffd86a },
   disko:   { bg: 0x2a0a3a, amb: [0xffd0f0, 0.15], key: [0xff70d0, 1.0],  pt: [0x40e0ff, 9],  env: 0.5,  poz: 1.05, bloom: 1.1,  vinyet: 0.35, part: 0xff8ae0, disko: true, doygunluk: 1.2 },
   sualti:  { bg: 0x06384a, amb: [0x9fe8ff, 0.2],  key: [0x40d0e0, 1.0],  pt: [0x80ffe0, 6],  env: 0.5,  poz: 1.0,  bloom: 0.7,  vinyet: 0.45, part: 0xcff6ff, sicaklik: -0.5 },
-  gazino_ust:    { bg: 0x0c0806, amb: [0xffd0a0, 0.06], key: [0xffb070, 0.2],  pt: [0xffc080, 2],  env: 0.3,  poz: 1.0,  bloom: 0.5,  vinyet: 0.65, sicaklik: 0.5, doygunluk: 0.85 },
+  gazino_ust:    { bg: 0x0c0806, amb: [0xffd0a0, 0.1],  key: [0xffb070, 0.3],  pt: [0xffc080, 3],  env: 0.4,  poz: 1.0,  bloom: 0.55, vinyet: 0.55, sicaklik: 0.5, doygunluk: 0.85 },
   gazino_bahce:  { bg: 0x081224, amb: [0x8fa8e0, 0.25], key: [0xa8bcff, 1.4],  pt: [0xffc070, 12],  env: 0.6,  poz: 1.0,  bloom: 0.6,  vinyet: 0.5,  sicaklik: -0.1, doygunluk: 0.85 },
   kuzguncuk:     { bg: 0xb8d4ea, amb: [0xffffff, 0.05], key: [0xfff0d8, 1.3],  pt: [0xfff0c0, 0.3], env: 0.4,  poz: 0.7,  bloom: 0.1,  vinyet: 0.25, sicaklik: 0.1, sis: 0xd8e4ec },
   kuzguncuk_oda: { bg: 0x1a140e, amb: [0xffe8c8, 0.08], key: [0xffe0b0, 0.3],  pt: [0xffd8a0, 2],  env: 0.35, poz: 1.0,  bloom: 0.5,  vinyet: 0.55, sicaklik: 0.35, doygunluk: 0.8 },
