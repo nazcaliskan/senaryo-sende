@@ -2,11 +2,12 @@
 // arka katman (vücudun arkasında), ön katman (yüzün üstünde), tel çizgileri ve parlaklık eğrileri döndürür.
 import { P, pt, lg, rg, klip, yol, cizgi, elips, egri } from './temel.js';
 import { mix, koyu, lum, acik } from './renk.js';
+import { erkekSacCiz, ERKEK_MODELLER } from './sacErkek.js';
 
 export const SAC_KADIN = { uzun: 'Uzun düz', dalgali: 'Uzun dalgalı', kakul: 'Kâküllü', kut: 'Küt', topuz: 'Topuz', yantopuz: 'Yan topuz', atkuyrugu: 'At kuyruğu', kisa: 'Kısa', kivircik: 'Kıvırcık', orgu: 'Örgü' };
-export const SAC_ERKEK = { kisa: 'Kısa', geri: 'Geriye taralı', dalgali: 'Dalgalı', yukari: 'Dikleştirilmiş', kazinmis: 'Kazınmış', kivircik: 'Kıvırcık', uzun: 'Uzun', kel: 'Açılmış' };
+export const SAC_ERKEK = { kisa: 'Kısa', fade: 'Fade', yana: 'Yana taralı', geri: 'Geriye taralı', dalgali: 'Dalgalı', yukari: 'Dikleştirilmiş', kazinmis: 'Kazınmış', kivircik: 'Kıvırcık', uzun: 'Uzun', kel: 'Açılmış' };
 // Saçın kulakları ve küpeleri açıkta bırakıp bırakmadığı
-export const KULAK_ACIK = new Set(['topuz', 'yantopuz', 'atkuyrugu', 'kisa', 'kazinmis', 'geri', 'kel', 'yukari', 'kisa_e', 'kivircik_e', 'orgu']);
+export const KULAK_ACIK = new Set(['topuz', 'yantopuz', 'atkuyrugu', 'kisa', 'kazinmis', 'geri', 'kel', 'yukari', 'kisa_e', 'kivircik_e', 'orgu', 'fade', 'yana']);
 
 const kivrim = (pts, gen) => pts.map((p, i) => [p[0] + (i % 2 ? gen : -gen), p[1], p[2]]);
 
@@ -135,7 +136,7 @@ const MODELLER = {
     tel: [[U(-1.05, 0.25), U(-1.04, 0.5)], [U(1.05, 0.25), U(1.04, 0.5)]], parla: [], kel: true
   })
 };
-const ERKEK_ESLE = { kisa: 'kisa_e', dalgali: 'dalgali_e', kivircik: 'kivircik_e', uzun: 'uzun_e' };
+export const ERKEK_ESLE = { kisa: 'kisa_e', dalgali: 'dalgali_e', kivircik: 'kivircik_e', uzun: 'uzun_e' };
 
 function egriDaire(m, rx, ry, U) {
   const hw = U(1, 0)[0] - U(0, 0)[0], pts = [];
@@ -165,8 +166,9 @@ function modelAl(g, ad) {
 export function sacCiz(c, g, p, katman) {
   const ad = p.sac || (g.k ? 'uzun' : 'kisa');
   const U = (u, v, k) => { const q = [g.cx + u * g.hw * 1.0, g.y0 + v * g.Hh]; if (k) q.push(true); return q; };
-  const m = modelAl(g, ad)(U);
   const r = sacRenkSeti(p.sacRenk || '#2a1b13');
+  if (!g.k) { const an = ERKEK_ESLE[ad] || ad; if (ERKEK_MODELLER[an]) return erkekSacCiz(c, g, p, katman, an, r, U); }
+  const m = modelAl(g, ad)(U);
   const H = g.Hh;
   const dolgu = ad2 => lg(c, ad2, 0, g.y0 - H * 0.3, 0, g.y0 + H * 2.1, [[0, r.isik], [0.18, r.ana], [0.6, mix(r.ana, r.golge, 0.5)], [1, r.golge]]);
   let s = '';

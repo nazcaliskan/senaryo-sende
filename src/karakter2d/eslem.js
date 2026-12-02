@@ -64,7 +64,7 @@ export function tanimdan2d(def, anahtar, dunya) {
     else if (ek.includes('uzun')) p.sac = sec(R, ['uzun', 'dalgali', 'kakul', 'dalgali', 'orgu', 'uzun']);
     else p.sac = sec(R, ['kut', 'kisa', 'kut', 'atkuyrugu']);
   } else {
-    p.sac = yas === 'yasli' ? sec(R, ['kel', 'geri', 'kisa', 'kel']) : yas === 'orta' ? sec(R, ['geri', 'kisa', 'kisa', 'dalgali', 'kel']) : sec(R, ['kisa', 'dalgali', 'yukari', 'kivircik', 'geri', 'kazinmis', 'kisa']);
+    p.sac = yas === 'yasli' ? sec(R, ['kel', 'geri', 'kisa', 'kel']) : yas === 'orta' ? sec(R, ['geri', 'kisa', 'yana', 'dalgali', 'kel']) : sec(R, ['kisa', 'dalgali', 'yana', 'kivircik', 'fade', 'kazinmis', 'geri', 'yukari']);
   }
   // sakal
   if (!k) p.sakal = ek.includes('biyik') ? (yas === 'genc' ? sec(R, ['biyik', 'sakal', 'keci']) : sec(R, ['biyik', 'biyik', 'sakal'])) : (R() < 0.22 ? sec(R, ['kirli', 'kirli', 'keci']) : null);
@@ -109,7 +109,7 @@ export function tanimdan2d(def, anahtar, dunya) {
 }
 
 // Bütün kadro: ayırt edilebilirlik için aynı cinsiyette aynı saç modeli + benzer saç rengi çakışmalarını çözer.
-const KADIN_SAC = ['uzun', 'dalgali', 'kakul', 'kut', 'atkuyrugu', 'kisa', 'orgu', 'kivircik'], ERKEK_SAC = ['kisa', 'dalgali', 'geri', 'yukari', 'kivircik', 'kazinmis', 'uzun'];
+const KADIN_SAC = ['uzun', 'dalgali', 'kakul', 'kut', 'atkuyrugu', 'kisa', 'orgu', 'kivircik'], ERKEK_SAC = ['kisa', 'fade', 'yana', 'dalgali', 'geri', 'yukari', 'kivircik', 'kazinmis', 'uzun'];
 const renkFark = (a, b) => { const A = rgb(a), B = rgb(b); return Math.abs(A[0] - B[0]) + Math.abs(A[1] - B[1]) + Math.abs(A[2] - B[2]); };
 export function kadroEsle(cast, dunya) {
   const out = {}, kullanilan = [];

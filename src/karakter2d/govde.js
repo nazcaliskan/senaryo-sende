@@ -1,5 +1,5 @@
 // Vücut ve kıyafetler: boyun/göğüs derisi, kollar ve eller, üst giysi, dış giysi (ceket, hırka, önlük...), alt (pantolon, etek).
-import { P, pt, lg, rg, klip, yol, cizgi, elips, egri } from './temel.js';
+import { P, pt, lg, rg, klip, yol, cizgi, elips, egri, serit } from './temel.js';
 import { mix, acik, koyu, lum } from './renk.js';
 
 // Kıyafet tanımları. ic: içteki üst, dis: üstüne giyilen, alt: pantolon/etek/elbise.
@@ -72,41 +72,57 @@ function kolYolu(g, s, poz, oran = 1, gen = 0, ucBol = 0) {
   const ust = [[cx + s * (sw * 0.6 - gen * 0.3), sy + 2 - gen * 0.7, true], [cx + s * (sw - 6 + gen * 0.4), sy + 19 - gen * 0.6]];
   return { d: egri([...ust, ...dis.slice(1), ...ic.slice(1).reverse(), [cx + s * (ox - b.u - gen - 2), sy + 70], [cx + s * (ox - b.u * 1.6 - gen), sy + 30]], true), m };
 }
+// El: bilekten aşağı uzanan yerel çerçevede (+y parmak ucu yönü, +x dış kenar) avuç, dört parmak ve başparmak.
+// Duruşa göre döndürülür: serbest (yanda, parmaklar hafif içe kıvrık), onde (önde kavuşmuş), bel (kalçada, parmaklar aşağı).
+const PARMAK = [ // [kök x (W oranı), kök y (L oranı), boy (L oranı), yarı genişlik, kıvrım]
+  [0.74, 0.44, 0.27, 3.2, -2.2], [0.28, 0.48, 0.34, 3.6, -2.8], [-0.2, 0.5, 0.37, 3.8, -3.2], [-0.64, 0.49, 0.34, 3.7, -3.6]];
+function parmakYolu(k, u, b, fw) {
+  const dx = u[0] - k[0], dy = u[1] - k[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+  const p1 = [k[0] + dx * 0.36 + nx * b * 0.6, k[1] + dy * 0.36 + ny * b * 0.6], p2 = [k[0] + dx * 0.72 + nx * b, k[1] + dy * 0.72 + ny * b];
+  return serit(k, p1, p2, u, tt => 2 * fw * (1 - tt * 0.16) * (tt > 0.78 ? Math.max(0.42, Math.sqrt(1 - Math.pow((tt - 0.78) / 0.24, 2))) : 1), 9);
+}
 function el(c, g, s, t, poz) {
-  const w = g.kol.w, L = g.elBoy, m = kolMerkez(g, s, poz), son = m[m.length - 1], once = m[m.length - 2];
-  const renk = lg(c, 'el' + s, son[0] - w * 2.5, 0, son[0] + w * 2.5, 0, s < 0 ? [[0, t.isik], [0.6, t.ana], [1, t.golge]] : [[0, t.ana], [0.5, t.ana], [1, t.golge]]);
-  if (poz === 'bel' || poz === 'onde') {
-    // yumruk/el sırtı: önkol yönünde yuvarlak şekil
-    let dx = son[0] - once[0], dy = son[1] - once[1]; const D = Math.hypot(dx, dy) || 1; dx /= D; dy /= D;
-    const a = Math.atan2(dy, dx) * 180 / Math.PI, mx = son[0] + dx * L * 0.26, my = son[1] + dy * L * 0.26;
-    const rx = L * (poz === 'bel' ? 0.34 : 0.36), ry = w * (poz === 'bel' ? 1.45 : 1.35);
-    let s2 = `<g transform="rotate(${a.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)})">`;
-    s2 += yol(egri([[mx - rx, my - ry * 0.85], [mx + rx * 0.3, my - ry * 1.05], [mx + rx, my - ry * 0.4], [mx + rx * 1.02, my + ry * 0.5], [mx + rx * 0.2, my + ry], [mx - rx, my + ry * 0.8]], true), renk, `stroke="${t.cizgi}" stroke-width="1.5"`);
-    for (let i = 0; i < 3; i++) s2 += cizgi(`M${P(mx + rx * 0.45, my - ry * 0.5 + i * ry * 0.48)} l${P(rx * 0.45, ry * 0.05)}`, t.cizgi, 1, 0.45);
-    s2 += cizgi(`M${P(mx - rx * 0.6, my + ry * 0.55)} q${P(rx * 0.5, ry * 0.25)} ${P(rx * 0.9, ry * 0.05)}`, t.cizgi, 1.1, 0.5);
-    return s2 + '</g>';
+  const W = g.kol.w, L = g.elBoy * 1.06, m = kolMerkez(g, s, poz), son = m[m.length - 1], once = m[m.length - 2];
+  let dx = son[0] - once[0], dy = son[1] - once[1]; const D = Math.hypot(dx, dy) || 1; dx /= D; dy /= D;
+  let aci = Math.atan2(-dx, dy) * 180 / Math.PI;
+  // serbest: el dikine yakın sarkar; bel: parmaklar kalçaya doğru aşağı; onde: bilek yönünde, biraz aşağı dönük
+  const kivir = poz === 'serbest' ? 1 : poz === 'bel' ? 1.9 : 2.3, boyK = poz === 'serbest' ? 1 : poz === 'bel' ? 0.82 : 0.74;
+  if (poz === 'serbest') aci *= 0.4; else if (poz === 'bel') aci = aci * 0.25 + s * 8; else aci = aci * 0.55;
+  // ışık ekranın solundan: yerel x, s'ye göre ekranda yön değiştirir
+  const isikSol = s > 0;
+  const dol = lg(c, 'el' + s, -W - 6, 0, W + 6, 0, isikSol ? [[0, t.isik], [0.5, t.ana], [1, mix(t.ana, t.golge, 0.7)]] : [[0, mix(t.ana, t.golge, 0.7)], [0.5, t.ana], [1, t.isik]]);
+  const cz = `stroke="${t.cizgi}" stroke-width="1.25" stroke-linejoin="round"`;
+  let h = '';
+  // avuç / el sırtı
+  const avuc = egri([[W - 0.5, -6], [W + 2.6, L * 0.2], [W + 2.4, L * 0.4], [W * 0.9, L * 0.5], [0, L * 0.53], [-W * 0.75, L * 0.52], [-W - 1, L * 0.38], [-W - 2.4, L * 0.2], [-W + 0.5, -6]], true);
+  // parmaklar: arkadan (serçe) öne (işaret)
+  for (const [fx, fy, fl, fw, fb] of PARMAK) {
+    const k = [fx * W, fy * L - 2], uz = fl * L * boyK;
+    const u = [k[0] - kivir * 2.2 + fx * 1.5, k[1] + uz];
+    h += yol(parmakYolu(k, u, fb * kivir, fw * (W / 10.5) * 1.05), dol, cz);
+    // tırnak (parmak ucunda, dış yüzde hafif)
+    if (poz === 'serbest' && fx < 0.5) h += elips(u[0] + 0.6, u[1] - 3.2, fw * 0.45, 2.2, '#fff', 0.22);
+    // boğum çizgisi
+    h += cizgi(`M${P(k[0] - fw * 0.6, k[1] + uz * 0.5)} q${P(fw * 0.6, 1)} ${P(fw * 1.2, 0)}`, t.cizgi, 0.8, 0.35);
   }
-  const wx = son[0], y = son[1];
-  const Q = (dx, f) => [wx + s * dx, y + L * f];
-  const pts = [Q(w, -0.04), Q(w + 2.2, 0.2), Q(w + 3.2, 0.42), Q(w + 2.4, 0.62), Q(w + 0.6, 0.8), Q(w - 2.2, 0.93), Q(w - 5.5, 0.995), Q(w - 9.5, 1.0), Q(w - 12.5, 0.95), Q(w - 13.5, 0.85),
-    Q(-w + 3.5, 0.68), Q(-w + 1.2, 0.63), Q(-w - 2.6, 0.57), Q(-w - 4, 0.45), Q(-w - 3.8, 0.27), Q(-w - 1.5, 0.1), Q(-w, -0.04)];
-  pts[0] = Q(w - 0.3, -0.1); pts[pts.length - 1] = Q(-w + 0.3, -0.1);
-  let s2 = yol(egri(pts, true), renk);
-  // dış çizgi bilekte açık kalır (kolla dikişsiz birleşir)
-  s2 += cizgi(egri(pts.slice(0, pts.length)), t.cizgi, 1.5, 0.9);
-  // başparmak kıvrımı, parmak ayrımları, eklem gölgesi
-  s2 += cizgi(egri([Q(-w + 1.5, 0.28), Q(-w + 2.5, 0.45), Q(-w + 3.5, 0.62)]), t.cizgi, 1.1, 0.5);
-  for (let i = 0; i < 3; i++) s2 += cizgi(egri([Q(w - 1 - i * 3.6, 0.72 + i * 0.02), Q(w - 2.5 - i * 3.6, 0.84 + i * 0.03), Q(w - 4.5 - i * 3.4, 0.93 + i * 0.02)]), t.cizgi, 0.9, 0.35);
-  s2 += yol(egri([Q(-w - 1, 0.3), Q(-w - 3, 0.45), Q(-w + 1, 0.6), Q(-w + 2, 0.42)], true), t.golge, 'opacity=".35"');
-  return s2;
+  h = yol(avuc, dol, cz) + h;
+  // başparmak (önde, iç kenarda)
+  if (poz !== 'bel') {
+    const bk = [-W * 0.55, L * 0.12], bu = [-W - 1.5 - kivir * 0.6, L * (0.52 - (kivir - 1) * 0.08)];
+    h = yol(parmakYolu(bk, bu, -2.4, 4.0 * (W / 10.5)), mix(t.ana, t.isik, isikSol ? 0.35 : 0), cz) + elips(bu[0] + 1.4, bu[1] - 3.4, 2, 2.6, '#fff', 0.22) + h;
+  }
+  // el sırtında tendon/eklem ışığı ve gölgesi
+  h += cizgi(`M${P(-W * 0.2, L * 0.08)} Q${P(-W * 0.1, L * 0.3)} ${P(-W * 0.25, L * 0.46)}`, t.isik, 2, 0.35);
+  h += yol(egri([[W - 1, L * 0.05], [W + 2.2, L * 0.25], [W + 1.6, L * 0.45], [W * 0.5, L * 0.4]], true), t.golge, 'opacity=".35"');
+  return `<g transform="translate(${son[0].toFixed(1)} ${son[1].toFixed(1)}) rotate(${aci.toFixed(1)}) scale(${s} 1)">${h}</g>`;
 }
 
 // ---------------------------------------------------------------- deri: boyun, omuz, göğüs
 
 export function boyunGogus(c, g, t) {
   const { cx, sy, sw, nk, ey } = g;
-  const pts = [[cx - nk, ey + 30], [cx - nk * 0.98, sy - 28], [cx - nk - 10, sy - 10], [cx - sw * 0.55, sy + 2], [cx - sw + 6, sy + 19], [cx - sw - 4, sy + 52],
-    [cx - sw + 16, sy + 130], [cx - g.bw + 4, 470, true], [cx + g.bw - 4, 470, true], [cx + sw - 16, sy + 130], [cx + sw + 4, sy + 52], [cx + sw - 6, sy + 19], [cx + sw * 0.55, sy + 2], [cx + nk + 10, sy - 10], [cx + nk * 0.98, sy - 28], [cx + nk, ey + 30]];
+  const pts = [[cx - nk, ey + 30], [cx - nk * 0.99, sy - 32], [cx - nk * 1.08, sy - 18], [cx - nk - 16, sy - 5], [cx - sw * 0.55, sy + 2], [cx - sw + 6, sy + 19], [cx - sw - 4, sy + 52],
+    [cx - sw + 16, sy + 130], [cx - g.bw + 4, 470, true], [cx + g.bw - 4, 470, true], [cx + sw - 16, sy + 130], [cx + sw + 4, sy + 52], [cx + sw - 6, sy + 19], [cx + sw * 0.55, sy + 2], [cx + nk + 16, sy - 5], [cx + nk * 1.08, sy - 18], [cx + nk * 0.99, sy - 32], [cx + nk, ey + 30]];
   let s = yol(egri(pts, true), lg(c, 'bg', cx - sw, 0, cx + sw, 0, [[0, t.isik], [0.38, t.ana], [0.62, t.ana], [1, t.golge]]), `stroke="${t.cizgi}" stroke-width="1.6"`);
   // boyun gölgesi ve kaslar
   s += yol(`M${P(cx - nk, ey + 30)} L${P(cx + nk, ey + 30)} L${P(cx + nk, sy - 20)} C${P(cx + 8, sy - 30)} ${P(cx - 8, sy - 30)} ${P(cx - nk, sy - 20)} Z`, lg(c, 'bng', 0, ey + 40, 0, sy - 10, [[0, t.derin, 0.55], [0.6, t.golge, 0.25], [1, t.golge, 0]]));
@@ -196,13 +212,19 @@ function govdeYolu(g, boy, yaka, gen = 0, yan = 0) {
 function kivrimlar(g, k, boy, yumusak) {
   const { cx, sy, sw, bw, ww } = g; let s = '';
   for (const s2 of [-1, 1]) {
-    // koltuk altından göğse çekme kıvrımları
+    // koltuk altından göğse çekme kıvrımları: gölge + yanında ışık (kumaşın kabarık sırtı)
     s += cizgi(`M${P(cx + s2 * (sw - 22), sy + 96)} C${P(cx + s2 * (sw - 34), sy + 118)} ${P(cx + s2 * (bw - 26), 450)} ${P(cx + s2 * (bw - 40), 470)}`, k.golge, 4, 0.4);
+    s += cizgi(`M${P(cx + s2 * (sw - 26), sy + 92)} C${P(cx + s2 * (sw - 38), sy + 114)} ${P(cx + s2 * (bw - 30), 444)} ${P(cx + s2 * (bw - 44), 462)}`, k.isik, 2.4, 0.3);
+    // gövde yanından bele inen yumuşak dökülme
+    s += cizgi(`M${P(cx + s2 * (bw - 14), 500)} C${P(cx + s2 * (bw - 22), 540)} ${P(cx + s2 * (ww - 6), 570)} ${P(cx + s2 * (ww - 20), g.belY + 4)}`, k.golge, 5, 0.22);
     // bel kıvrımları
     s += cizgi(`M${P(cx + s2 * (ww - 2), g.belY - 50)} C${P(cx + s2 * (ww - 18), g.belY - 30)} ${P(cx + s2 * (ww - 26), g.belY - 16)} ${P(cx + s2 * (ww - 42), g.belY - 10)}`, k.golge, 3.2, 0.38);
     if (boy > g.belY + 30) s += cizgi(`M${P(cx + s2 * (ww + 2), g.belY + 26)} C${P(cx + s2 * (ww - 14), g.belY + 32)} ${P(cx + s2 * (ww - 30), g.belY + 50)} ${P(cx + s2 * (ww - 36), boy - 8)}`, k.golge, 3, 0.3);
     if (g.k) s += cizgi(`M${P(cx + s2 * (bw - 18), 474)} C${P(cx + s2 * (bw - 34), 488)} ${P(cx + s2 * 30, 486)} ${P(cx + s2 * 14, 478)}`, k.golge, yumusak ? 5 : 4, 0.4);
   }
+  // ortam gölgesi: kolların gövdeye değdiği yanlar ve yaka altı
+  for (const s2 of [-1, 1]) s += `<ellipse cx="${(cx + s2 * (bw - 4)).toFixed(1)}" cy="480" rx="16" ry="80" fill="${k.derin}" opacity="${s2 < 0 ? 0.22 : 0.34}" filter="url(#${g.id}blr)"/>`;
+  s += `<ellipse cx="${cx}" cy="${sy + 6}" rx="${(g.nk + 18).toFixed(1)}" ry="12" fill="${k.derin}" opacity=".22" filter="url(#${g.id}blr)"/>`;
   // göğüs ışığı
   s += `<ellipse cx="${cx - bw * 0.42}" cy="430" rx="${bw * 0.34}" ry="44" fill="${k.isik}" opacity=".22" filter="url(#${g.id}blr)"/>`;
   if (g.k) s += `<ellipse cx="${cx + bw * 0.42}" cy="444" rx="${bw * 0.3}" ry="36" fill="${k.golge}" opacity=".22" filter="url(#${g.id}blr)"/>`;
@@ -211,8 +233,8 @@ function kivrimlar(g, k, boy, yumusak) {
 
 function gomlekYaka(c, g, k) {
   const { cx, sy, nk } = g; let s = '';
-  // arka yaka bandı
-  s += yol(`M${P(cx - nk - 6, sy - 12)} C${P(cx - nk - 4, sy - 26)} ${P(cx - nk + 4, sy - 32)} ${P(cx, sy - 33)} C${P(cx + nk - 4, sy - 32)} ${P(cx + nk + 4, sy - 26)} ${P(cx + nk + 6, sy - 12)} L${P(cx + nk - 2, sy - 10)} C${P(cx + nk - 4, sy - 22)} ${P(cx - nk + 4, sy - 22)} ${P(cx - nk + 2, sy - 10)} Z`, k.golge, `stroke="${k.cizgi}" stroke-width="1.4"`);
+  // yakanın boyna değdiği yerde yumuşak gölge
+  s += elips(cx, sy - 4, nk + 4, 7, k.derin, 0.25, `filter="url(#${g.id}blr)"`);
   for (const s2 of [-1, 1]) {
     const d = `M${P(cx + s2 * (nk + 1), sy - 26)} C${P(cx + s2 * (nk + 14), sy - 14)} ${P(cx + s2 * (nk + 26), sy + 8)} ${P(cx + s2 * (nk + 30), sy + 24)} L${P(cx + s2 * 3, sy + 40)} C${P(cx + s2 * 8, sy + 22)} ${P(cx + s2 * (nk - 4), sy)} ${P(cx + s2 * (nk - 3), sy - 14)} Z`;
     s += yol(d, s2 < 0 ? k.isik : k.ana, `stroke="${k.cizgi}" stroke-width="1.6"`);
@@ -229,13 +251,26 @@ function kravat(c, g, renk) {
 }
 
 // Üst ve dış giysiler; kollar dahil. Sıra: iç gövde, dış gövde, yaka/kravat, kollar, eller.
+const icRenkOf = (ic, kv) => ic.icRenk === 1 ? kv.icRenk || '#f2efe8' : ic.icRenk === 2 ? (lum(kv.ustRenk) > 0.75 ? '#7ab8c0' : kv.ustRenk) : ic.icRenk === 3 ? mix(kv.ustRenk, '#222', 0.5) : kv.ustRenk;
+// Gömlek yakasının arka bandı: boynun ARKASINDA kalır (önce çizilir), yalnızca boynun iki yanından görünür.
+export function yakaArka(c, g, kv) {
+  const tanim = KIYAFETLER[kv.tip] || KIYAFETLER.tisort, ic = tanim.ic, dis = tanim.dis;
+  if (ic.yaka !== 'gomlek' || (dis && dis.tip === 'mont')) return '';
+  const k = kum(icRenkOf(ic, kv)), { cx, sy, nk } = g;
+  return yol(`M${P(cx - nk - 7, sy - 10)} C${P(cx - nk - 6, sy - 28)} ${P(cx - nk + 2, sy - 36)} ${P(cx, sy - 37)} C${P(cx + nk - 2, sy - 36)} ${P(cx + nk + 6, sy - 28)} ${P(cx + nk + 7, sy - 10)} Z`,
+    lg(c, 'yab', cx - nk, 0, cx + nk, 0, [[0, k.ana], [1, k.derin]]), `stroke="${k.cizgi}" stroke-width="1.4"`);
+}
+
 export function ust(c, g, p, t, kv) {
   const tanim = KIYAFETLER[kv.tip] || KIYAFETLER.tisort, ic = tanim.ic, dis = tanim.dis;
-  const icRenk = ic.icRenk === 1 ? kv.icRenk || '#f2efe8' : ic.icRenk === 2 ? (lum(kv.ustRenk) > 0.75 ? '#7ab8c0' : kv.ustRenk) : ic.icRenk === 3 ? mix(kv.ustRenk, '#222', 0.5) : kv.ustRenk;
+  const icRenk = icRenkOf(ic, kv);
   const ki = kum(icRenk), kd = dis ? kum(dis.tip === 'doktor' ? '#f3f3ef' : kv.ustRenk) : null;
   const { cx, sy, sw, nk } = g; let s = '';
   // iç gövde
   const icBoy = ic.elbise ? g.belY + 6 : ic.boy;
+  // etek ucunun alta (pantolona) düşürdüğü gölge
+  const etekUc = dis ? Math.max(icBoy, dis.boy) : icBoy;
+  if (etekUc < 900) s += `<ellipse cx="${cx + 6}" cy="${etekUc + 4}" rx="${g.kal + 6}" ry="12" fill="#0c0810" opacity=".35" filter="url(#${g.id}blr)"/>`;
   const icD = govdeYolu(g, icBoy, ic.yaka, ic.kalin ? 3 : 0);
   s += yol(icD, kumasDolgu(c, 'ic', g, ki), `stroke="${ki.cizgi}" stroke-width="2"`);
   const icK = klip(c, 'ick', icD);

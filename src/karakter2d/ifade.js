@@ -2,14 +2,14 @@
 // kas: [iç uç yukarı, dış uç yukarı, genel kalkma]  goz: göz açıklığı  alt: alt kapağın kalkması (gülüşte göz kısılır)
 // agiz: { c: köşelerin kalkması (eksi: düşer), a: ağız açıklığı, g: genişlik çarpanı, o: yuvarlak (şaşkın), sik: sıkılmış dudak, dalga: titrek çizgi }
 export const IFADELER = {
-  notr:     { ad: 'Nötr', kas: [0, 0, 0], goz: 1, alt: 0.05, agiz: { c: 1.2, a: 0, g: 1 }, allik: 0 },
-  gulumse:  { ad: 'Gülümseme', kas: [0.5, 1.5, 1], goz: 0.9, alt: 0.4, agiz: { c: 4.2, a: 1.6, g: 1.1, dis: 1 }, allik: 0.12 },
-  kahkaha:  { ad: 'Kahkaha', kas: [1, 3, 3], goz: 0, mutlu: true, alt: 0.7, agiz: { c: 5.5, a: 14, g: 1.2 }, allik: 0.3 },
-  uzgun:    { ad: 'Üzgün', kas: [6, -3, 0], goz: 0.78, uzgun: 1, alt: 0.1, agiz: { c: -3.4, a: 0, g: 0.9 }, allik: 0.08, bak: [0, 0.6] },
-  kizgin:   { ad: 'Kızgın', kas: [-6.5, 2.5, -2], goz: 0.86, kizgin: 1, alt: 0.25, agiz: { c: -2.2, a: 0, g: 0.92, sik: 1 }, allik: 0.05 },
-  saskin:   { ad: 'Şaşkın', kas: [6, 5, 6], goz: 1.28, alt: 0, agiz: { c: 0, a: 8, g: 0.56, o: 1 }, allik: 0 },
-  endiseli: { ad: 'Endişeli', kas: [6, -1.5, 2.5], goz: 1.06, uzgun: 0.4, alt: 0.05, agiz: { c: -1.6, a: 0, g: 0.86, dalga: 1 }, allik: 0, bak: [0.4, 0] },
-  utangac:  { ad: 'Utangaç', kas: [3.5, -0.5, 0.5], goz: 0.82, alt: 0.35, agiz: { c: 2.6, a: 0, g: 0.82 }, allik: 0.75, bak: [-0.6, 0.7] }
+  notr:     { ad: 'Nötr', kas: [0, 0, 0], goz: 1, alt: 0.08, agiz: { c: 1.6, a: 0, g: 1 }, allik: 0 },
+  gulumse:  { ad: 'Gülümseme', kas: [1, 2, 1.6], goz: 0.88, alt: 0.5, agiz: { c: 6.2, a: 2.8, g: 1.12, dis: 1 }, allik: 0.2, yanak: 1 },
+  kahkaha:  { ad: 'Kahkaha', kas: [1.5, 3.5, 3.5], goz: 0, mutlu: true, alt: 0.7, agiz: { c: 6.5, a: 15, g: 1.22 }, allik: 0.38, yanak: 1.4 },
+  uzgun:    { ad: 'Üzgün', kas: [8.5, -4, 0], goz: 0.72, uzgun: 1.2, alt: 0.12, agiz: { c: -5, a: 0, g: 0.86 }, allik: 0.12, bak: [0, 0.8], islak: 1, alin: 1 },
+  kizgin:   { ad: 'Kızgın', kas: [-9.5, 3.5, -3], goz: 0.74, kizgin: 1.3, alt: 0.35, agiz: { c: -3.4, a: 0, g: 0.86, sik: 1 }, allik: 0.1, catik: 1 },
+  saskin:   { ad: 'Şaşkın', kas: [8, 7, 8], goz: 1.36, alt: 0, agiz: { c: 0, a: 14, g: 0.7, o: 1 }, allik: 0, alin: 0.7 },
+  endiseli: { ad: 'Endişeli', kas: [8.5, -2.5, 3], goz: 1.1, uzgun: 0.5, alt: 0.05, agiz: { c: -2.4, a: 1.2, g: 0.82, dalga: 1 }, allik: 0, bak: [0.6, 0.1], alin: 1 },
+  utangac:  { ad: 'Utangaç', kas: [4.5, -0.5, 0.5], goz: 0.78, alt: 0.42, agiz: { c: 3.6, a: 0, g: 0.8 }, allik: 0.95, bak: [-0.7, 0.8] }
 };
 export const IFADE_ADLARI = Object.keys(IFADELER);
 

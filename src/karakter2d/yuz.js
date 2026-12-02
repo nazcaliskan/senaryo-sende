@@ -73,6 +73,8 @@ export function bas(c, g, p, t, e) {
   for (const k of [-1, 1]) {
     if (allik > 0.01) ic += elips(cx + k * hw * 0.56, ey + 27, hw * 0.33, 15, rg(c, 'al' + k, cx + k * hw * 0.56, ey + 27, hw * 0.33, [[0, t.allik, Math.min(0.85, allik)], [0.6, t.allik, Math.min(0.85, allik) * 0.45], [1, t.allik, 0]]));
   }
+  // gülerken elmacıklar kalkar: yuvarlak ışık
+  if (e.yanak) for (const k of [-1, 1]) ic += elips(cx + k * hw * 0.5, ey + 22, hw * 0.24, 10, rg(c, 'ym' + k, cx + k * hw * 0.5 - 3, ey + 18, hw * 0.26, [[0, '#fff6ee', 0.3 * e.yanak], [1, '#fff6ee', 0]]));
   // çene ışığı, alt dudak gölgesi
   ic += elips(cx - 2, cy - 12, 12, 7, rg(c, 'ci', cx - 2, cy - 12, 12, [[0, '#fff6ee', 0.14], [1, '#fff6ee', 0]]));
   ic += elips(cx + 1, g.my + 15, 13, 5, rg(c, 'dg', cx + 1, g.my + 15, 13, [[0, t.golge, 0.4], [1, t.golge, 0]]));
@@ -87,7 +89,7 @@ function yasCizgileri(g, p, t, e) {
   const yas = p.yas === 'yasli' ? 2 : p.yas === 'orta' ? 1 : 0;
   const c = e.agiz.c || 0;
   // gülerken her yaşta hafif yanak çizgisi
-  const naz = yas === 2 ? 0.5 : yas === 1 ? 0.32 : c > 4.5 ? 0.16 : 0;
+  const naz = yas === 2 ? 0.5 : yas === 1 ? 0.32 : c > 6.3 ? 0.14 : 0;
   for (const k of [-1, 1]) {
     if (naz) s += cizgi(`M${P(cx + k * (g.nw + 5), ny - 3)} C${P(cx + k * (g.nw + 13), ny + 6)} ${P(cx + k * (mw + 9), my - 6 - c * 0.5)} ${P(cx + k * (mw + 6 + c * 0.3), my + 3 - c * 0.6)}`, t.derin, 1.6, naz);
     if (yas >= 1) s += cizgi(`M${P(cx + k * (g.ex - g.ew * 0.6), ey + 11)} Q${P(cx + k * g.ex, ey + 15)} ${P(cx + k * (g.ex + g.ew * 0.75), ey + 9)}`, t.derin, 1.1, yas === 2 ? 0.45 : 0.25);
@@ -142,8 +144,9 @@ export function gozler(c, g, p, t, e) {
     // üst kapağın gölgesi
     gi += yol(`M${P(I[0], I[1] - 14)} L${P(O[0], O[1] - 14)} L${P(O[0], O[1] - 0.5)} C${P(u2[0], u2[1] + 5)} ${P(u1[0], u1[1] + 5)} ${P(I[0], I[1] + 0.5)} Z`, '#3a1e1a', 'opacity=".28"');
     // ışık parlamaları
-    gi += elips(ix - ir * 0.38, iy - ir * 0.42, ir * 0.3, ir * 0.27, '#fff', 0.95);
-    gi += elips(ix + ir * 0.42, iy + ir * 0.4, ir * 0.13, ir * 0.13, '#fff', 0.75);
+    gi += elips(ix - ir * 0.36, iy - ir * 0.4, ir * 0.34, ir * 0.3, '#fff', 0.97);
+    gi += elips(ix + ir * 0.42, iy + ir * 0.38, ir * 0.15, ir * 0.15, '#fff', 0.8);
+    if (e.islak) gi += elips(ix + ir * 0.1, iy + ir * 0.62, ir * 0.7, ir * 0.16, '#fff', 0.55);
     s += `<g clip-path="${kid}">${gi}</g>`;
     // alt kapak: ince açık ten çıkıntısı ve soluk kirpik hattı
     s += cizgi(`M${P(O[0] - k * 2, O[1] + 1.5)} C${P(l1[0], l1[1] + 1.2)} ${P(l2[0], l2[1] + 1.2)} ${P(I[0] + k * 2.5, I[1] + 1.2)}`, t.isik, 1.6, 0.6);
@@ -157,6 +160,7 @@ export function gozler(c, g, p, t, e) {
     const w = g.k ? 3.6 : 2.8;
     s += yol(serit([I[0] + k * 0.5, I[1] - 0.5], u1, u2, [O[0] + k * 1.2, O[1] + 0.3], tt => (0.3 + Math.min(1, tt * 1.6) * 0.85 - Math.max(0, tt - 0.9) * 2.5) * w, 16), lash);
     // eyeliner kuyruğu
+    if (e.islak) s += cizgi(`M${P(O[0] - k * 3, O[1] + 2.6)} C${P(l1[0], l1[1] + 2)} ${P(l2[0], l2[1] + 2)} ${P(I[0] + k * 3, I[1] + 2)}`, '#e8f4ff', 1.4, 0.6);
     if (p.liner) s += yol(serit(O, [O[0] + k * 3, O[1] - 1], [O[0] + k * 6, O[1] - 3], [O[0] + k * 9, O[1] - 5.5], tt => 3 * (1 - tt), 6), lash);
     // kirpikler: dış yarıda kısa, kıvrık
     if (kirpik) {
@@ -194,6 +198,10 @@ export function kaslar(c, g, p, t, e) {
     const c1 = [ecx - k * ew * 0.35, ey - 27.5 - kavis - ku - ki * 0.5], c2 = [ecx + k * ew * 0.55, ey - 29 - kavis - ku - kd * 0.6];
     const d = serit(Bi, c1, c2, Bo, tt => kalin * (tt < 0.15 ? 0.7 + tt * 2 : 1 - Math.pow((tt - 0.15) / 0.85, 1.6) * 0.78), 14);
     s += yol(d, lg(c, 'kb' + k, Bi[0], 0, Bo[0], 0, [[0, mix(renk, p.ten || '#c08a62', 0.25)], [0.3, renk], [1, renk]]), 'opacity=".95"');
+    // kaş çatılınca burun kökünde dikey kırışıklar
+    if (e.catik) s += cizgi(`M${P(cx + k * 4.5, ey - 24)} q${P(k * 1.5, 6)} ${P(k * 0.5, 12)}`, t.derin, 1.4, 0.5);
+    // kaşlar kalkınca alında ince çizgiler
+    if (e.alin && ki > 4) s += cizgi(`M${P(cx + k * 2, ey - 42 - ku)} q${P(k * ew * 0.6, -3)} ${P(k * ew * 1.2, 0)}`, t.derin, 1.1, 0.22 * e.alin);
   }
   return s;
 }
@@ -253,7 +261,7 @@ export function agiz(c, g, p, t, e, ac, ad) {
     const icD = ic1 + ' ' + ic2 + ' Z';
     const kid = klip(c, 'ai' + ad, icD);
     let ic = yol(icD, '#4a1218');
-    const disH = Math.min(a * 0.42, 5.2);
+    const disH = A.o ? 0 : Math.min(a * 0.42, 5.2);
     ic += `<rect x="${cx - mw}" y="${ortaU - 3}" width="${mw * 2}" height="${disH + 3}" fill="#f6f0ec"/>`;
     ic += cizgi(`M${P(cx - mw, ortaU + disH)} Q${P(cx, ortaU + disH + 1.6)} ${P(cx + mw, ortaU + disH)}`, '#cbbab6', 1, 0.8);
     if (a > 7) ic += elips(cx + 1, ortaA + 1, mw * 0.55, a * 0.32, '#c0505a');

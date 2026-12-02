@@ -5,7 +5,7 @@
 // opt: { ifade: 'notr'|..., kadraj: 'govde'|'portre'|'tam' }
 import { tenSeti, mix, lum, TENLER } from './renk.js';
 import { YUZ_BICIM, kulaklar, bas, gozler, kaslar, burun, agiz, sakal } from './yuz.js';
-import { boyunGogus, alt, ust, KIYAFETLER } from './govde.js';
+import { boyunGogus, alt, ust, yakaArka, KIYAFETLER } from './govde.js';
 import { sacCiz, KULAK_ACIK } from './sac.js';
 import { gozluk, kupe, sapka, rozet } from './aksesuar.js';
 import { IFADELER } from './ifade.js';
@@ -32,7 +32,7 @@ export function geometri(p) {
   const sy = cy + (k ? 48 : 50);
   return {
     k, cx, y0, Hh, cy, ey, hw, jw: yz.jw * (k ? 0.95 : 1.02), jy: ey + (cy - ey) * yz.jy, cw: yz.cw * (k ? 1 : 1.3) * (p.vucut === 'dolgun' ? 1.2 : 1),
-    ex: hw * 0.44, ew: k ? 17.4 : 15.8, eh: k ? 7.6 : 6.4, ir: k ? 9.4 : 8.5, ny, my, mw: k ? 18.5 : 19.5, nw: k ? 7.6 : 9.2,
+    ex: hw * 0.44, ew: k ? 17.6 : 16.2, eh: k ? 7.8 : 6.8, ir: k ? 9.9 : 9.1, ny, my, mw: k ? 18.5 : 19.5, nw: k ? 7.6 : 9.2,
     sy, sw: (k ? 116 : 140) * v.o, nk: (k ? 21 : 28) * v.n, bw: (k ? 100 : 124) * v.g, ww: (k ? 74 : 100) * v.bel, kal: (k ? 116 : 106) * v.kal,
     belY: 590, dirsekY: 585, bilekY: 772, elBoy: k ? 80 : 88,
     kol: { u: (k ? 17 : 21) * v.kol, e: (k ? 12.5 : 15.5) * v.kol, f: (k ? 13.5 : 17) * v.kol, w: (k ? 9.2 : 11.2) * v.kol }
@@ -57,6 +57,10 @@ export function karakterSVG(p0, opt = {}) {
   const c = { id: 'k' + (++sayac).toString(36) + '_', defs: [] };
   const g = geometri(p), t = tenSeti(p.ten); g.id = c.id;
   c.defs.push(`<filter id="${c.id}blr" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>`);
+  // Kenar ışığı (rim light): siluetin sağ ve üst kenarında, mekân ışığının renginde ince parlak şerit.
+  // Kaynak alfanın kaydırılmış kopyasından farkla bulunur; tüm katmanlar (saç, yüz, kıyafet) aynı ışığı alır.
+  const rim = opt.rim === null ? null : (opt.rim || '#fff0dc'), rimG = opt.rimGuc !== undefined ? opt.rimGuc : 0.4;
+  if (rim) c.defs.push(`<filter id="${c.id}rim" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feOffset in="SourceAlpha" dx="-4.5" dy="2" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="k"/><feGaussianBlur in="k" stdDeviation="0.9" result="kb"/><feFlood flood-color="${rim}" flood-opacity="${rimG}"/><feComposite in2="kb" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="r"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="r"/></feMerge></filter>`);
   const e = IFADELER[opt.ifade] || IFADELER.notr;
   const tanim = KIYAFETLER[p.kiyafet];
   const ustRenk = tanim.sabitRenk && !p._renkSerbest ? tanim.sabitRenk : p.ustRenk;
@@ -68,6 +72,7 @@ export function karakterSVG(p0, opt = {}) {
   let arka = sacCiz(c, g, p, 'arka');
   let govde = '';
   govde += alt(c, g, p, t, kv);
+  govde += yakaArka(c, g, kv);
   govde += boyunGogus(c, g, t);
   govde += ust(c, g, p, t, kv);
   govde += rozet(c, g, p.rozet);
@@ -87,5 +92,5 @@ export function karakterSVG(p0, opt = {}) {
 
   const vb = opt.kadraj === 'omuz' ? '60 200 380 320' : opt.kadraj === 'el' ? '300 700 120 200' : opt.kadraj === 'ust' ? '30 200 440 560' : opt.kadraj === 'onizle' ? '50 -14 400 800' : opt.kadraj === 'portre' ? '100 -12 300 352' : opt.kadraj === 'yuz' ? '150 40 200 250' : '0 -30 500 1030';
   return `<svg class="k2" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet"><defs>${c.defs.join('')}</defs>` +
-    `<g transform="translate(250 1000) scale(${(1 + Math.max(-1, Math.min(1, +p.boy || 0)) * 0.05).toFixed(3)}) translate(-250 -1000)"><g class="k2-nefes"><g class="k2-bas">${arka}</g><g class="k2-govde">${govde}</g><g class="k2-bas">${yuz}${on}</g></g></g></svg>`;
+    `<g transform="translate(250 1000) scale(${(1 + Math.max(-1, Math.min(1, +p.boy || 0)) * 0.05).toFixed(3)}) translate(-250 -1000)"><g class="k2-nefes"${rim ? ` filter="url(#${c.id}rim)"` : ''}><g class="k2-bas">${arka}</g><g class="k2-govde">${govde}</g><g class="k2-bas">${yuz}${on}</g></g></g></svg>`;
 }
