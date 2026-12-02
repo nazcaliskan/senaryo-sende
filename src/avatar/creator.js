@@ -7,6 +7,8 @@ import { buildMe, avatarYakin } from '../scene/stage.js';
 import { modelHazir } from './model.js';
 import { els, $ } from '../ui/dom.js';
 import { showMenu } from '../ui/menu.js';
+import { k2Aktif } from '../karakter2d/ayar2d.js';
+import { ac as ac2d, kur as kur2d } from '../karakter2d/duzenleyici.js';
 
 // Avatar yaratma ekranı ("Başrol kim?").
 const pf = { o: $('profil'), tabs: $('pTabs'), body: $('pBody'), ok: $('pOk') };
@@ -46,9 +48,10 @@ function yukleniyorNotu() { field('Gerçekçi model yükleniyor…'); }
 function drawTab() { pf.tabs.textContent = ''; TABS.forEach(([t], i) => { const b = document.createElement('button'); b.textContent = t; if (i === tabI) b.className = 'sel'; b.addEventListener('click', () => { tabI = i; drawTab(); }); pf.tabs.appendChild(b); });
   pf.body.textContent = ''; TABS[tabI][1](); }
 
-export function openProfil() { els.menu.classList.remove('on'); S.creating = true; tabI = 0; drawTab(); pf.o.classList.add('on'); pf.o.classList.remove('kucuk'); avatarYakin(false); $('pYakin').textContent = 'Yüze yaklaş'; $('pOnizle').textContent = 'Önizle'; }
+export function openProfil() { if (k2Aktif()) return ac2d(); els.menu.classList.remove('on'); S.creating = true; tabI = 0; drawTab(); pf.o.classList.add('on'); pf.o.classList.remove('kucuk'); avatarYakin(false); $('pYakin').textContent = 'Yüze yaklaş'; $('pOnizle').textContent = 'Önizle'; }
 function closeProfil() { saveProfil(); S.creating = false; pf.o.classList.remove('on'); showMenu(); }
 export function initCreator() {
+  if (k2Aktif()) return kur2d();   // 2D çizim karakterler: ayrı düzenleyici
   pf.ok.addEventListener('click', closeProfil);
   $('pYakin').addEventListener('click', () => { $('pYakin').textContent = avatarYakin() ? 'Tüm boy' : 'Yüze yaklaş'; });
   // Önizle: paneli küçültür, avatar ekranın tamamında görünür

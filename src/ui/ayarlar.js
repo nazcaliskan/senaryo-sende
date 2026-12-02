@@ -19,6 +19,9 @@ function draw() {
   const box = $('ayKalite'); box.textContent = '';
   for (const [v, t] of KALITE) { const b = document.createElement('button'); b.textContent = t; if (ayar.kalite === v) b.className = 'sel';
     b.addEventListener('click', () => { ayar.kalite = v; if (v !== 'otomatik') ayar.otoSonuc = null; putAyar(); draw(); kaliteDegisti(); }); box.appendChild(b); }
+  const kb = $('ayKarakter'); if (kb) { kb.textContent = '';
+    for (const [v, t] of [['2d', 'Çizim (2D)'], ['3d', '3D model']]) { const b = document.createElement('button'); b.textContent = t; if ((ayar.karakter || '2d') === v) b.className = 'sel';
+      b.addEventListener('click', () => { if ((ayar.karakter || '2d') === v) return; ayar.karakter = v; putAyar(); location.reload(); }); kb.appendChild(b); } }
 }
 export function initAyarlar() {
   $('openAyar').addEventListener('click', () => { draw(); $('ayarlar').classList.add('on'); });

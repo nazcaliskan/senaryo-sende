@@ -16,6 +16,8 @@ import { initBolum, openBolumler } from './ui/bolum.js';
 import { initAyarlar, onKalite } from './ui/ayarlar.js';
 import { initDefter } from './ui/defter.js';
 import { sesBaslat, sesDurum, sesOrnekle } from './audio/ses.js';
+import { k2Aktif } from './karakter2d/ayar2d.js';
+import { kadro2dKare } from './karakter2d/sahne2d.js';
 
 // Giriş noktası: olayları bağlar, sahneyi kurar, döngüyü başlatır.
 initCreator(); initKurallar(); initKoleksiyon(); initBolum(); initAyarlar(); initDefter();
@@ -42,6 +44,7 @@ export const istenenKalite = () => (ayar.kalite === 'yuksek' || ayar.kalite === 
 export function kaliteUygula() {
   if (!has3d) return Promise.resolve(false);
   const k = istenenKalite(); setKalite(k);
+  if (k2Aktif()) return Promise.resolve(false);   // 2D karakterlerde insan modelleri yüklenmez
   return yukleniyorken(modelleriYukle(k).then(ok => { if (ok) { rebuildChars(); if (S.creating) document.querySelector('#pTabs .sel')?.click(); } return ok; }));
 }
 const modellerHazir = kaliteUygula();
@@ -49,7 +52,7 @@ onKalite(kaliteUygula);
 
 // Avatar ekranında modeli parmakla döndürme.
 let surukX = null;
-$('gl').addEventListener('pointerdown', e => { if (S.creating) { surukX = e.clientX; $('gl').setPointerCapture(e.pointerId); } });
+$('gl').addEventListener('pointerdown', e => { if (S.creating && !k2Aktif()) { surukX = e.clientX; $('gl').setPointerCapture(e.pointerId); } });
 $('gl').addEventListener('pointermove', e => { if (surukX !== null) { avatarDondur(e.clientX - surukX); surukX = e.clientX; } });
 for (const ev of ['pointerup', 'pointercancel']) $('gl').addEventListener(ev, () => { surukX = null; avatarBirak(); });
 
@@ -71,6 +74,7 @@ function frame(now) {
   const t = now / 1000, dt = Math.min(0.05, t - t0); t0 = t;
   tickText(dt);
   renderFrame(t, dt);
+  kadro2dKare(t, dt);
   if (dt > 0 && dt < 0.5) fpsOlc(dt);
 }
 requestAnimationFrame(frame);

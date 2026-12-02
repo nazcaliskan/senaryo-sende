@@ -57,3 +57,9 @@ Oyundaki bütün sesler Web Audio API ile **kodla üretilir**: ses dosyası yokt
 Not: OpenGameArt'taki CC0 işaretli bir martı kaydı değerlendirildi ama yükleyicinin kaydı başkasının videosundan
 kestiği anlaşıldığı için (lisans zinciri belirsiz) kullanılmadı. Gerçek bir martı kaydı eklemek için
 `public/audio/` altına dosya koyup `src/audio/ortam.js` içindeki `MARTI_DOSYALARI` listesine yazmak yeterli.
+
+## 2D çizim karakterler (src/karakter2d/)
+
+Dış varlık kullanılmadı. Bütün karakter görselleri (yüz, gözler, saç modelleri, kıyafetler, aksesuarlar, ifadeler)
+`src/karakter2d/` içindeki kodla, parametrik ve katmanlı SVG olarak çalışma anında üretilir; bu kod projenin kendi
+kodudur. Hazır vektör parça, yazı tipi ya da görsel üretim servisi kullanılmadı, dolayısıyla ek lisans yükümlülüğü yoktur.

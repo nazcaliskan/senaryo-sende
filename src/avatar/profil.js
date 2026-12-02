@@ -22,7 +22,8 @@ let hasProfil = false;
 try { const pr = JSON.parse(localStorage.getItem('senaryo_profil') || 'null');
   if (pr && typeof pr.ad === 'string') { hasProfil = true; pr.ad = pr.ad.slice(0, 14);
     const ok = { hitap: ['h', 'b'], sac: SACLAR, renk: KIYAFET, ten: TENLER, goz: GOZLER, sacModel: SACMODEL.map(m => m[0]), kas: [0, 1, 2], kirpik: [0, 1, 2], ruj: [0, 1, 2, 3, 4], far: [0, 1, 2, 3, 4], allik: [0, 1, 2], liner: [true, false], aks: AKSLAR.map(m => m[0]), sakal: [true, false] };
-    profil.ad = pr.ad; for (const k in ok) if (ok[k].includes(pr[k])) profil[k] = pr[k];
+    profil.ad = pr.ad; if (pr.k2 && typeof pr.k2 === 'object' && !Array.isArray(pr.k2)) profil.k2 = pr.k2;   // 2D avatar (karakter2d/profil2d.js doğrular)
+    for (const k in ok) if (ok[k].includes(pr[k])) profil[k] = pr[k];
     for (const [alan, liste] of [['yuz', YUZ], ['vucut', VUCUT_AYAR]]) if (pr[alan] && typeof pr[alan] === 'object') for (const [k] of liste) { const v = +pr[alan][k]; if (v >= -1 && v <= 1) profil[alan][k] = Math.round(v * 10) / 10; }
     if (+pr.yas >= 0 && +pr.yas <= 1) profil.yas = +pr.yas; } } catch (e) {}
 

@@ -6,6 +6,9 @@ import { doku, model, hdri } from './varlik.js';
 import { postKur } from './post.js';
 import { profil } from '../avatar/profil.js';
 import { S } from '../engine/state.js';
+import { k2Aktif } from '../karakter2d/ayar2d.js';
+import { kadro2dYukle, kadro2dSahne, kadro2dGizle, kadro2dGorunen, kadro2dSatir, kadro2dTon, kadro2dOyuncu } from '../karakter2d/sahne2d.js';
+import { oyuncu2d } from '../karakter2d/profil2d.js';
 
 // three.js sahnesi: ışıklar, mekân, karakterler, kamera.
 // Gerçekçi boru hattı: renk yönetimi açık, ACES ton eşleme, HDRI ortam ışığı (mekâna göre), yumuşak (VSM)
@@ -51,6 +54,7 @@ export function resize() {
 
 // Oyuncunun kendi avatarı (menüde ve avatar ekranında görünür).
 export function buildMe() {
+  if (k2Aktif()) { kadro2dOyuncu(oyuncu2d()); return; }
   if (!renderer) return; const keep = me ? me.userData.s : 0.001; if (me) scene.remove(me);
   me = makeChar({ anahtar: 'oyuncu', renk: profil.renk, sac: profil.sac, fem: profil.hitap === 'h', ten: profil.ten, goz: profil.goz, sacModel: profil.sacModel, kas: profil.kas, kirpik: profil.kirpik, ruj: profil.ruj, far: profil.far, allik: profil.allik, liner: profil.liner, aks: profil.aks, yasli: false,
     yuz: profil.yuz, vucut: profil.vucut, yas: profil.yas, sakal: profil.sakal, ek: profil.hitap === 'b' ? ['ceket'] : [] });
@@ -96,6 +100,7 @@ let curCast = {};
 // cast: { anahtar: karakter tanımı } (bölümün karakterleri)
 export function loadCast(cast) {
   curCast = cast || {};
+  if (k2Aktif()) { kadro2dYukle(curCast, S.world && S.world.id); return; }
   if (!renderer) return;
   for (const k in chars) { scene.remove(chars[k].g); delete chars[k]; }
   for (const k in cast) { const g = makeChar(Object.assign({ anahtar: k }, cast[k])); scene.add(g); chars[k] = { g, x: 0, show: false, s: 0.001 }; }
@@ -103,7 +108,7 @@ export function loadCast(cast) {
 
 // Modeller (ya da kalite) değişince bütün karakterleri yeniden kurar; sahnedeki yerleri korunur.
 export function rebuildChars() {
-  if (!renderer) return;
+  if (!renderer || k2Aktif()) return;
   const eski = {}; for (const k in chars) eski[k] = chars[k];
   loadCast(curCast);
   for (const k in chars) if (eski[k]) { const e = eski[k], c = chars[k]; Object.assign(c, { x: e.x, show: e.show, s: e.s }); c.g.position.copy(e.g.position); c.g.scale.setScalar(e.s); c.g.visible = e.g.visible; }
@@ -126,16 +131,20 @@ export function setKalite(k) {
 
 // Sahnede görünecek karakterleri dizer.
 export function stageCast(on) {
+  if (k2Aktif()) { kadro2dSahne(on); return; }
   if (!renderer) return; const n = on.length, portrait = camera.aspect < 0.8, gap = portrait ? 0.85 : 1.25;
   for (const k in chars) chars[k].show = false;
   on.forEach((k, i) => { const c = chars[k]; if (!c) return; c.show = true; c.x = (i - (n - 1) / 2) * gap; c.g.position.z = -0.6 - Math.abs(i - (n - 1) / 2) * 0.25; if (c.s < 0.01) c.g.position.x = c.x; });
 }
 // Testler için: sahnede görünen karakterler.
-export const visibleCast = () => Object.keys(chars).filter(k => chars[k].show);
-export function hideCast() { for (const k in chars) chars[k].show = false; }
+export const visibleCast = () => k2Aktif() ? kadro2dGorunen() : Object.keys(chars).filter(k => chars[k].show);
+export function hideCast() { kadro2dGizle(); for (const k in chars) chars[k].show = false; }
+// Satır gösterilince (2D karakterlerin ifadesi ve ağız hareketi için)
+export function satirGoster(k, metin, mood) { if (k2Aktif()) kadro2dSatir(k, metin, mood); }
 
 export function setMood(name) {
   curMood = (name && name !== 'normal' && MOODS[name]) || MOODS[curSet] || MOODS.yali;
+  if (k2Aktif()) kadro2dTon(name && name !== 'normal' ? name : null);
   if (!renderer) stage.style.background = 'linear-gradient(#' + curMood.bg.toString(16).padStart(6, '0') + ', #0b0a0f)';
 }
 

@@ -1,0 +1,153 @@
+// 2D avatar düzenleyici ("Başrol kim?"): büyük önizleme her zaman görünür, kategoriler, renk seçiciler, rastgele.
+import { WORLDS } from '../stories/index.js';
+import { realEnds, endNode } from '../engine/progress.js';
+import { S } from '../engine/state.js';
+import { profil, saveProfil } from '../avatar/profil.js';
+import { buildMe } from '../scene/stage.js';
+import { els, $ } from '../ui/dom.js';
+import { showMenu } from '../ui/menu.js';
+import { karakterSVG, VUCUTLAR } from './ciz.js';
+import { oyuncu2d } from './profil2d.js';
+import { YUZ_BICIM, GOZ_BICIM, BURUN_BICIM, DUDAK_BICIM, KAS_BICIM } from './yuz.js';
+import { SAC_KADIN, SAC_ERKEK } from './sac.js';
+import { KIYAFETLER, DURUSLAR } from './govde.js';
+import { GOZLUKLER, KUPELER, SAPKALAR } from './aksesuar.js';
+import { IFADELER } from './ifade.js';
+import { TENLER, SAC_RENK, GOZ_RENK, KIYAFET_RENK, RUJ_RENK } from './renk.js';
+import { tohum } from './temel.js';
+
+const pf = { o: $('profil'), tabs: $('pTabs'), body: $('pBody'), ok: $('pOk') };
+const on = $('k2onizle');
+let tabI = 0, ifade = 'gulumse', yakin = false;
+const P = () => profil.k2;
+const liste = o => Object.entries(o).map(([k, v]) => [k, typeof v === 'string' ? v : v.ad]);
+const FAR_RENK = [null, '#8a5a3a', '#7a4a8a', '#3a5a8a', '#b8903a'];
+const ALT_RENK = ['#1c1c22', '#2c3446', '#3a3430', '#4a4038', '#5a5048', '#2a3a52', '#6b5a48', '#c8b89a', '#f2ece0', '#8a2f4f'];
+// Hikâye sonlarından kazanılan şapkalar (eski aksesuarlar): yalnızca kazanılınca açılır
+const KILITLI = new Set(['kaptan', 'polis', 'tac', 'fotr']);
+const kazanilan = () => { const s = new Set(); for (const w of WORLDS) for (const key of realEnds(w)) { const od = endNode(w, key).odul; if (od && od.aks) s.add(od.aks); } return s; };
+
+function ciz() {
+  const svg = karakterSVG(P(), { ifade, kadraj: yakin ? 'portre' : 'onizle' });
+  on.innerHTML = svg;
+}
+function degis(k, v) { P()[k] = v; if (k === 'cins') { const l = v === 'k' ? SAC_KADIN : SAC_ERKEK; if (!l[P().sac]) P().sac = v === 'k' ? 'uzun' : 'kisa'; if (v === 'k') P().sakal = null; } ciz(); drawTab(); }
+
+function field(t) { const l = document.createElement('label'); l.textContent = t; pf.body.appendChild(l); }
+function chips(label, list, key, kilit) {
+  field(label); const box = document.createElement('div'); box.className = 'chips';
+  for (const [v, t] of list) {
+    const b = document.createElement('button'); b.textContent = t; if (P()[key] === v) b.className = 'sel';
+    if (kilit && kilit(v)) { b.disabled = true; b.textContent = t + ' (kilitli)'; }
+    b.addEventListener('click', () => degis(key, v)); box.appendChild(b);
+  }
+  pf.body.appendChild(box);
+}
+// Renk örnekleri + serbest renk seçici
+function renk(label, list, key, bos) {
+  field(label); const box = document.createElement('div'); box.className = 'k2renk';
+  for (const c of list) {
+    const b = document.createElement('button'); b.setAttribute('aria-label', label + (c ? ' ' + c : ' yok'));
+    b.style.background = c || 'repeating-linear-gradient(45deg,#555 0 4px,#333 4px 8px)';
+    if ((P()[key] || null) === c) b.className = 'sel';
+    b.addEventListener('click', () => degis(key, c)); box.appendChild(b);
+  }
+  if (!bos || P()[key]) {
+    const i = document.createElement('input'); i.type = 'color'; i.value = P()[key] || '#888888'; i.setAttribute('aria-label', label + ' (serbest renk)');
+    i.addEventListener('input', () => { P()[key] = i.value; ciz(); }); i.addEventListener('change', drawTab); box.appendChild(i);
+  }
+  pf.body.appendChild(box);
+}
+function kaydirici(label, key, min, max, step) {
+  field(label); const i = document.createElement('input'); i.type = 'range'; i.min = min; i.max = max; i.step = step; i.value = P()[key] || 0; i.className = 'kaydir';
+  i.addEventListener('input', () => { P()[key] = +i.value; ciz(); }); pf.body.appendChild(i);
+}
+
+const TABS = [
+  ['Ad', () => {
+    field('Adın'); const i = document.createElement('input'); i.id = 'pAd'; i.type = 'text'; i.maxLength = 14; i.autocomplete = 'off'; i.placeholder = 'Adını yaz'; i.value = profil.ad;
+    i.addEventListener('input', () => { profil.ad = i.value; }); i.addEventListener('keydown', e => e.stopPropagation()); pf.body.appendChild(i);
+    field('Sana nasıl hitap edilsin?'); const box = document.createElement('div'); box.className = 'chips';
+    for (const [v, t] of [['h', 'Hanım'], ['b', 'Bey']]) { const b = document.createElement('button'); b.textContent = t; if (profil.hitap === v) b.className = 'sel';
+      b.addEventListener('click', () => { const eskiUyum = (profil.hitap === 'b') === (P().cins === 'e'); profil.hitap = v; if (eskiUyum) degis('cins', v === 'b' ? 'e' : 'k'); else drawTab(); }); box.appendChild(b); }
+    pf.body.appendChild(box);
+    chips('Görünüm', [['k', 'Kadın'], ['e', 'Erkek']], 'cins');
+  }],
+  ['Yüz', () => {
+    chips('Yüz şekli', liste(YUZ_BICIM), 'yuz'); chips('Göz şekli', liste(GOZ_BICIM), 'gozTip'); renk('Göz rengi', GOZ_RENK, 'gozRenk');
+    chips('Kaş', liste(KAS_BICIM), 'kasTip'); chips('Burun', liste(BURUN_BICIM), 'burunTip'); chips('Dudak', liste(DUDAK_BICIM), 'dudakTip');
+  }],
+  ['Ten', () => { renk('Ten tonu', TENLER, 'ten'); chips('Yaş', [['genc', 'Genç'], ['orta', 'Orta yaş'], ['yasli', 'Yaşlı']], 'yas'); }],
+  ['Saç', () => {
+    chips('Saç modeli', liste(P().cins === 'k' ? SAC_KADIN : SAC_ERKEK), 'sac'); renk('Saç rengi', SAC_RENK, 'sacRenk');
+    if (P().cins === 'e') chips('Sakal ve bıyık', [[null, 'Yok'], ['kirli', 'Kirli sakal'], ['biyik', 'Bıyık'], ['keci', 'Keçi sakalı'], ['sakal', 'Sakal']], 'sakal');
+  }],
+  ['Vücut', () => { chips('Görünüm', [['k', 'Kadın'], ['e', 'Erkek']], 'cins'); chips('Vücut tipi', liste(VUCUTLAR), 'vucut'); chips('Duruş', liste(DURUSLAR), 'poz'); kaydirici('Boy', 'boy', -1, 1, 0.1); }],
+  ['Kıyafet', () => {
+    chips('Kıyafet', liste(KIYAFETLER).filter(([k]) => P().cins === 'k' || !KIYAFETLER[k].kadin), 'kiyafet');
+    const t = KIYAFETLER[P().kiyafet];
+    if (!t.sabitRenk) renk(t.dis ? 'Dış giysi rengi' : 'Rengi', KIYAFET_RENK, 'ustRenk');
+    if (t.ic && t.ic.icRenk === 1) renk('Gömlek rengi', ['#f2efe8', '#dfe8f2', '#f2e8de', '#c9d8e8', '#22222a', '#e98aa8'], 'icRenk');
+    if (t.kravat && !t.kravatRenk) renk('Kravat', ['#8a2030', '#2a3a6a', '#3a5a3a', '#6a4a20', '#5a2a5a', '#111111'], 'vurgu');
+    if (P().cins === 'k' && !t.alt) chips('Alt', [['pantolon', 'Pantolon'], ['etek', 'Etek']], 'alt');
+    if (!t.altAyni && t.alt !== 'elbise') renk(P().alt === 'etek' && P().cins === 'k' ? 'Etek rengi' : 'Pantolon rengi', ALT_RENK, 'altRenk');
+  }],
+  ['Aksesuar', () => {
+    chips('Gözlük', [[null, 'Yok'], ...liste(GOZLUKLER)], 'gozluk');
+    chips('Küpe', [[null, 'Yok'], ...liste(KUPELER)], 'kupe');
+    const e = kazanilan(); chips('Şapka (bazıları hikâye sonlarından kazanılır)', [[null, 'Yok'], ...liste(SAPKALAR)], 'sapka', v => KILITLI.has(v) && !e.has(v));
+    renk('Ruj', RUJ_RENK, 'ruj', true); renk('Far', FAR_RENK, 'far', true);
+    chips('Eyeliner', [[false, 'Yok'], [true, 'Var']], 'liner'); chips('Kirpik', [[0, 'Doğal'], [1, 'Belirgin'], [2, 'Dolgun']], 'kirpik');
+  }]
+];
+
+function drawTab() {
+  pf.tabs.textContent = '';
+  TABS.forEach(([t], i) => { const b = document.createElement('button'); b.textContent = t; if (i === tabI) b.className = 'sel'; b.addEventListener('click', () => { tabI = i; drawTab(); }); pf.tabs.appendChild(b); });
+  pf.body.textContent = ''; TABS[tabI][1](); yerlestir();
+}
+
+// Önizleme alanı: dikey ekranda panelin üstü, yatayda solu
+function yerlestir() {
+  if (!S.creating) return;
+  const r = document.querySelector('#profil .pcard').getBoundingClientRect(), W = innerWidth, H = innerHeight;
+  if (W / H < 0.9 || W <= 820) { const ust = 54; Object.assign(on.style, { left: '0', right: '0', top: ust + 'px', width: 'auto', height: Math.max(H * 0.28, r.top - 4 - ust) + 'px' }); }
+  else Object.assign(on.style, { left: '0', right: 'auto', top: '56px', width: Math.max(W * 0.4, r.left - 10) + 'px', height: (H - 60) + 'px' });
+}
+window.addEventListener('resize', yerlestir);
+
+// Rastgele avatar (cinsiyet korunur)
+function rastgele() {
+  const R = tohum(Date.now() + ':' + Math.random()), s = l => l[Math.floor(R() * l.length)], p = P(), k = p.cins === 'k';
+  Object.assign(p, {
+    ten: s(TENLER), yuz: s(Object.keys(YUZ_BICIM)), gozTip: s(Object.keys(GOZ_BICIM)), gozRenk: s(GOZ_RENK), kasTip: s(Object.keys(KAS_BICIM)), burunTip: s(Object.keys(BURUN_BICIM)),
+    dudakTip: s(Object.keys(DUDAK_BICIM)), sac: s(Object.keys(k ? SAC_KADIN : SAC_ERKEK)), sacRenk: s(SAC_RENK.slice(0, 10)), vucut: s(Object.keys(VUCUTLAR)), boy: Math.round((R() - 0.5) * 12) / 10,
+    kiyafet: s(Object.keys(KIYAFETLER).filter(x => !['polis', 'kaptan', 'hasta', 'doktor'].includes(x) && (k || !KIYAFETLER[x].kadin))), ustRenk: s(KIYAFET_RENK), altRenk: s(ALT_RENK.slice(0, 7)),
+    gozluk: R() < 0.25 ? s(Object.keys(GOZLUKLER)) : null, kupe: k && R() < 0.6 ? s(Object.keys(KUPELER)) : null, sakal: !k && R() < 0.45 ? s(['kirli', 'biyik', 'keci', 'sakal']) : null,
+    ruj: k && R() < 0.5 ? s(RUJ_RENK.slice(1)) : null, liner: k && R() < 0.4, alt: k ? s(['pantolon', 'etek']) : 'pantolon', yas: R() < 0.8 ? 'genc' : 'orta', sapka: null
+  });
+  ciz(); drawTab();
+}
+
+let kirpT = null;
+export function ac() {
+  els.menu.classList.remove('on'); S.creating = true; tabI = 0; oyuncu2d(); ifade = 'gulumse'; yakin = false;
+  pf.o.classList.add('on', 'k2'); pf.o.classList.remove('kucuk'); on.classList.add('on');
+  $('pYakin').textContent = 'Yüze yaklaş'; $('pOnizle').textContent = 'Önizle';
+  drawTab(); ciz(); yerlestir();
+  clearInterval(kirpT); kirpT = setInterval(() => { on.classList.add('kirp'); setTimeout(() => on.classList.remove('kirp'), 130); }, 3200);
+}
+function kapat() { saveProfil(); S.creating = false; clearInterval(kirpT); pf.o.classList.remove('on', 'k2'); on.classList.remove('on'); buildMe(); showMenu(); }
+
+export function kur() {
+  pf.ok.addEventListener('click', kapat);
+  $('pYakin').addEventListener('click', () => { yakin = !yakin; $('pYakin').textContent = yakin ? 'Tüm boy' : 'Yüze yaklaş'; ciz(); });
+  $('pOnizle').addEventListener('click', () => { const k = pf.o.classList.toggle('kucuk'); $('pOnizle').textContent = k ? 'Düzenle' : 'Önizle'; requestAnimationFrame(yerlestir); });
+  $('editProfil').addEventListener('click', ac);
+  // ek düğmeler: rastgele, ifade dene
+  const ust = document.querySelector('#profil .pust');
+  const r = document.createElement('button'); r.className = 'yakinb k2yalniz'; r.id = 'pRastgele'; r.textContent = 'Rastgele'; r.addEventListener('click', rastgele); ust.appendChild(r);
+  const ad = Object.keys(IFADELER), f = document.createElement('button'); f.className = 'yakinb k2yalniz'; f.id = 'pIfade'; f.textContent = 'İfade: ' + IFADELER[ifade].ad;
+  f.addEventListener('click', () => { ifade = ad[(ad.indexOf(ifade) + 1) % ad.length]; f.textContent = 'İfade: ' + IFADELER[ifade].ad; ciz(); }); ust.appendChild(f);
+  const p = document.querySelector('#profil .pcard > p'); if (p) p.textContent = 'Kendini yarat. Hikâyelerde karakterler sana bu adla seslenecek.';
+}

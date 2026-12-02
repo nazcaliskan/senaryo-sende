@@ -10,5 +10,6 @@ export const S = {
   speaker: null,    // konuşan karakterin anahtarı (anlatıcıda null)
   lookX: 0,         // kameranın konuşana dönüşü
   kararAni: false,  // karar seçenekleri ekranda (kamera hafifçe yaklaşır)
+  yaziyor: false,   // satır daktiloyla yazılıyor (2D karakterin ağzı oynar)
   debugCam: null    // testler için sabit kamera [[x,y,z],[hedef]]
 };

@@ -8,7 +8,7 @@ import { fadeThrough, clearFade } from './transition.js';
 import { N } from '../stories/_ortak.js';
 import { fmt } from '../avatar/profil.js';
 import { els, $, toast } from '../ui/dom.js';
-import { loadSet, setMood, stageCast, loadCast, currentSet, setHazirla } from '../scene/stage.js';
+import { loadSet, setMood, stageCast, loadCast, currentSet, setHazirla, satirGoster } from '../scene/stage.js';
 import { showEnd } from '../ui/end.js';
 import { showOnceki, showBolumSonu } from '../ui/bolum.js';
 import { defterGoster } from '../ui/defter.js';
@@ -33,6 +33,7 @@ function iliskiBildir(once) {
 let lines = [], lineI = 0, full = '', shown = 0, typing = false, waitingChoice = false, busy = false;
 
 export function tickText(dt) {
+  S.yaziyor = typing;
   if (!typing) return; shown += dt * 52;
   if (shown >= full.length) { shown = full.length; typing = false; els.hint.textContent = 'devam etmek için dokun'; }
   els.text.textContent = full.slice(0, Math.floor(shown));
@@ -45,6 +46,7 @@ function showLine() {
   if (k !== N) {
     const c = S.ep.cast[k]; els.who.textContent = c.ad; els.who.className = ''; els.who.style.background = '#' + c.renk.toString(16).padStart(6, '0'); els.who.style.color = lum(c.renk) > 150 ? '#1a1405' : '#fff'; S.speaker = k; }
   full = fmt(t); shown = 0; typing = true; els.text.textContent = ''; els.hint.textContent = '';
+  satirGoster(k === N ? null : k, full, S.node && S.node.mood);
 }
 
 const routeOf = n => n.route.find(r => cond(r[0]))[1];

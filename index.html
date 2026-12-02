@@ -16,6 +16,8 @@
 </head>
 <body>
 <div id="stage"><canvas id="gl"></canvas></div>
+<div id="kadro2d" aria-hidden="true"></div>
+<div id="k2onizle" aria-hidden="true"></div>
 <div class="vignette"></div>
 <div id="fade"><div id="card" class="serif"></div></div>
 <div id="toast"></div>
@@ -133,6 +135,8 @@
     <div class="ayar"><span><b>Günde bir bölüm</b><small>Açıksa bir bölümü bitirince sonraki bölüm ertesi gün açılır.</small></span><button class="anahtar" id="ayGunluk" role="switch" aria-checked="false" aria-label="Günde bir bölüm"></button></div>
     <div class="ayar"><span><b>Görüntü kalitesi</b><small>Otomatik: telefon yavaşlarsa (saniyede 30 karenin altı) hafif modellere geçer.</small></span></div>
     <div class="chips" id="ayKalite"></div>
+    <div class="ayar"><span><b>Karakterler</b><small>Çizim (2D) karakterler ya da gerçekçi 3D modeller. Değişiklik sayfayı yeniden yükler.</small></span></div>
+    <div class="chips" id="ayKarakter"></div>
     <div class="ayar"><span><b>Müzik</b><small>Türün teması ve gergin sahnelerdeki gerilim katmanı.</small></span><output id="ayMuzikV" for="ayMuzik"></output></div>
     <input class="duzey" type="range" id="ayMuzik" min="0" max="100" step="5" aria-label="Müzik düzeyi">
     <div class="ayar"><span><b>Efektler</b><small>Mekân sesleri ve dokunma, karar, ödül sesleri.</small></span><output id="ayEfektV" for="ayEfekt"></output></div>
