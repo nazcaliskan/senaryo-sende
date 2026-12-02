@@ -9,10 +9,10 @@ import { bolum8, cast as cast8 } from './bolum8.js';
 import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10, sonlar } from './bolum10.js';
 
-// Fincandaki Büyü · sezonluk dizi (10 bölüm). Kanon ve bayraklar: docs/FAL_KANON.md.
+// Sihr-i Fincan · sezonluk dizi (10 bölüm). Kanon ve bayraklar: docs/FAL_KANON.md.
 // Eski kısa hikâye src/stories/fal.js'te duruyor; sonları (e1-e6) aynı kimlik, ad, ödül ve türle 10. bölümde ve `sonlar`
 // sözlüğünde. e7 (Kelimeye Kelime, buruk) sezonla gelen yeni son.
-export default { id: 'fal', ad: 'Fincandaki Büyü', tur: 'Fantastik gençlik', sure: 'sezonluk dizi · 10 bölüm', renk: '#b98cf0', set: 'oda',
+export default { id: 'fal', ad: 'Sihr-i Fincan', tur: 'Fantastik gençlik', sure: 'sezonluk dizi · 10 bölüm', renk: '#b98cf0', set: 'oda',
   ozet: 'On altıncı yaş günün. Anneannenden kalan bakır cezvede pişen kahvenin falı çıkmıyor, gerçek oluyor. Kelimesi kelimesine.',
   cast: {
     anne: { ad: 'Anneannen', renk: 0xb0567a, sac: 0xdcd8d2, ek: ['topuz'] },
@@ -35,14 +35,14 @@ export default { id: 'fal', ad: 'Fincandaki Büyü', tur: 'Fantastik gençlik', 
     leman_kaydi: { ad: 'Yırtık sayfa', t: 'Ocak defterinin eksik yarısı, gümüşün mahzeninde bir fanusun altında: Gümüş · Leman · 1974 · “Saniye ile Nermin hiç barışmasın.” Bedel: Leman.' }
   },
   sezonlar: [{ ad: '1. Sezon', bolumler: [
-    { ad: 'On Altı', ...bolum1, cast: cast1 },
-    { ad: 'Kelimesi Kelimesine', ...bolum2, cast: cast2 },
-    { ad: 'Okul Gösterisi', ...bolum3, cast: cast3 },
-    { ad: 'Gümüş Fincan', ...bolum4, cast: cast4 },
-    { ad: 'Pirinç', ...bolum5, cast: cast5 },
-    { ad: 'Ocak Defteri', ...bolum6, cast: cast6 },
-    { ad: 'Kelimeye Kelime', ...bolum7, cast: cast7 },
-    { ad: 'Hastane', ...bolum8, cast: cast8 },
-    { ad: 'Kuzum', ...bolum9, cast: cast9 },
-    { ad: 'Fincandaki Büyü', ...bolum10, cast: cast10 }
+    { ad: 'Bakır Cezve', ...bolum1, cast: cast1 },
+    { ad: 'Bedeli Olan Dilek', ...bolum2, cast: cast2 },
+    { ad: 'Perde Açılırken', ...bolum3, cast: cast3 },
+    { ad: 'Raftaki Şişeler', ...bolum4, cast: cast4 },
+    { ad: 'Söylenmeyen Kelime', ...bolum5, cast: cast5 },
+    { ad: 'Elli Yıllık Sayfa', ...bolum6, cast: cast6 },
+    { ad: 'İlk Hayır', ...bolum7, cast: cast7 },
+    { ad: 'İki Sandalye', ...bolum8, cast: cast8 },
+    { ad: 'Vedasız Gidilmez', ...bolum9, cast: cast9 },
+    { ad: 'Telve Kurumadan', ...bolum10, cast: cast10 }
   ] }] };

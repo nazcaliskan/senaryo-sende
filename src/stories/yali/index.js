@@ -10,16 +10,16 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-// Yalıdaki Sır · 1. sezon planı: SEZON1_YALIDAKI_SIR.md
+// Sırr-ı Sahil · 1. sezon planı: SEZON1_YALIDAKI_SIR.md
 // Düğümü olmayan bölümler menüde "yakında" görünür.
-export default { id: 'yali', ad: 'Yalıdaki Sır', tur: 'Yalı draması', sure: 'sezonluk dizi', renk: '#e0a04a', set: 'yali',
+export default { id: 'yali', ad: 'Sırr-ı Sahil', tur: 'Yalı draması', sure: 'sezonluk dizi', renk: '#e0a04a', set: 'yali',
   ozet: 'Babaannen yalının kime kalacağını açıklayacağı gece kapı çalar: gelen, üç yıl önce seni düğüne bir hafta kala terk eden adamdır.',
   cast: { muzeyyen: { ad: 'Müzeyyen Hanım', renk: 0x6b3f8f, sac: 0xd9d6d0, ek: ['topuz'] }, kenan: { ad: 'Kenan', renk: 0x22355e, sac: 0x2a1c14, ek: ['kravat'] },
     hatice: { ad: 'Hatice Kalfa', renk: 0x3f7a5a, sac: 0x9a948c, ek: ['topuz', 'onluk'] }, selim: { ad: 'Selim', renk: 0x4a4f5c, sac: 0x1c1410, ek: ['kravat'] } },
   sonlar,
   sezonlar: [{ ad: '1. Sezon', bolumler: [
     bolum1,
-    { ad: 'Kriz', ...bolum2, cast: cast2 },
-    { ad: '1984', ...bolum3, cast: cast3 }, { ad: 'Kayıp', ...bolum4, cast: cast4 }, { ad: 'Dosya', ...bolum5, cast: cast5 }, { ad: 'İhanet', ...bolum6, cast: cast6 },
-    { ad: 'Yangın', ...bolum7, cast: cast7 }, { ad: 'Müzeyyen', ...bolum8, cast: cast8 }, { ad: 'Hesap', ...bolum9, cast: cast9 }, { ad: 'Vasiyet', ...bolum10, cast: cast10 }
+    { ad: 'Söz Verilmişti', ...bolum2, cast: cast2 },
+    { ad: 'Dedenin Defteri', ...bolum3, cast: cast3 }, { ad: 'Vadesi Gelen', ...bolum4, cast: cast4 }, { ad: 'Kumdaki İzler', ...bolum5, cast: cast5 }, { ad: 'Tanıdık İmza', ...bolum6, cast: cast6 },
+    { ad: 'Alev Gecesi', ...bolum7, cast: cast7 }, { ad: 'Kırk Yıllık İtiraf', ...bolum8, cast: cast8 }, { ad: 'Eşikteki Misafir', ...bolum9, cast: cast9 }, { ad: 'Mühür Kalkınca', ...bolum10, cast: cast10 }
   ] }] };

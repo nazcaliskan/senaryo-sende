@@ -2,7 +2,7 @@
 
 Kararlarını senin verdiğin, tarayıcıda çalışan etkileşimli bir dizi. Kendi avatarını yaratırsın, bir dünya seçersin
 ve başrole geçersin: yalı draması, polisiye, fantastik gençlik, mafya draması, romantik komedi, gerilim. Kararlar
-hikâyeyi değiştirir; her son koleksiyonuna bir ödül bırakır. *Yalıdaki Sır* on bölümlük bir sezondur (her bölüm 6.000-7.000 kelime, 9-10 karar): kararların
+hikâyeyi değiştirir; her son koleksiyonuna bir ödül bırakır. *Sırr-ı Sahil* on bölümlük bir sezondur (her bölüm 6.000-7.000 kelime, 9-10 karar): kararların
 ve karakterlerin sana duyduğu güven bölümden bölüme taşınır, final altı sondan birine, sezon boyunca kime güvendiğine göre açılır.
 
 Three.js ile gerçek zamanlı 3B sahneler: gerçekçi insan modelleri (yüz biçimi, makyaj, kıyafet, göz kırpma,
@@ -44,14 +44,14 @@ Menüdeki **Ayarlar**: günde bir bölüm (sonraki bölüm ertesi gün açılır
 | `public/sahne/` | Mekân dokuları, HDRI'lar ve modelleri (Poly Haven, CC0). Yeniden üretmek için `scripts/build-sahne.mjs` |
 | `src/avatar/` | Profil verisi (`profil.js`), gerçekçi insan modeli (`model.js`: morph'lar, makyaj katmanları, kıyafet, animasyon), avatar yaratma ekranı (`creator.js`), basit figürün yüz dokusu (`faceTex.js`) |
 | `public/models/` | İnsan modelleri (GLB), yüksek ve hafif kalite. Kaynak ve lisans: `ASSETS.md`. Yeniden üretmek için `scripts/build-models.mjs` |
-| `src/stories/` | Her hikâye ayrı dosya; sıralama `index.js` içinde. Yalıdaki Sır `yali/` klasöründe: her bölüm ayrı dosya, sezon finali sonları `sonlar.js` |
+| `src/stories/` | Her hikâye ayrı dosya; sıralama `index.js` içinde. Sırr-ı Sahil `yali/` klasöründe: her bölüm ayrı dosya, sezon finali sonları `sonlar.js` |
 | `src/ui/` | Menü, koleksiyon, kurallar, son ekranı |
 | `legacy/` | Projenin tek dosyalık ilk hâli (karşılaştırma için) |
 
 | `src/audio/` | Web Audio ile kodla üretilen müzik temaları, gerilim katmanı, mekân ve arayüz sesleri |
 | `public/` | `models/` (insan modelleri), `sahne/` (mekân varlıkları), `ikon/`, `manifest.webmanifest`, `sw.js` |
 | `scripts/` | Varlık üretim betikleri (`build-models.mjs`, `build-sahne.mjs`, `hdr-kucult.mjs`) ve bölüm ölçümü (`bolum-ozet.mjs`) |
-| `docs/YALI_KANON.md` | Yalıdaki Sır'ın yazılmış bölümleri, bütün bayraklar ve kanon ayrıntıları |
+| `docs/YALI_KANON.md` | Sırr-ı Sahil'in yazılmış bölümleri, bütün bayraklar ve kanon ayrıntıları |
 
 localStorage anahtarları: `senaryo_profil`, `senaryo_sonlar`, `senaryo_kayit`, `senaryo_kural`, `senaryo_ayar`.
 

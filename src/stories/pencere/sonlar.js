@@ -1,4 +1,4 @@
-// Karşı Pencere'nin sonları. Sezon 10 bölüme uzatıldı; hepsi 10. bölümde ("Hıdrellez") kullanılır, koleksiyonda düz anahtarlarla durur.
+// Aşk-ı Nâtamam'ın sonları. Sezon 10 bölüme uzatıldı; hepsi 10. bölümde ("Gül Ağacına Dilek") kullanılır, koleksiyonda düz anahtarlarla durur.
 // Yönlendirme (bolum10.js, düğüm 'yon'):
 //   sec_ege                              -> p_ege      (karanlik)  Ege'yle Lizbon'a
 //   sec_nermin                           -> p_nermin   (sapma)     Nermin ile Muammer'in altmış yıllık kavuşması

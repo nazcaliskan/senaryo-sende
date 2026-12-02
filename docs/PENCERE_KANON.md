@@ -1,4 +1,4 @@
-# Karşı Pencere · yazılmış bölümler, bayraklar ve kanon
+# Aşk-ı Nâtamam · yazılmış bölümler, bayraklar ve kanon
 
 Yeni bölüm yazan önce bunu, sonra `docs/YAZIM_REHBERI.md`'yi ve önceki bölüm dosyalarını okur.
 Her bölüm bitince özetini, bayraklarını ve kanona eklediği ayrıntıları buraya ekler.
@@ -36,9 +36,9 @@ aras, deniz, ege (iliskiler: kalp), nermin (güven). 0-5, başlangıç 2. Koşul
   "Sonunu buldum! Mi, re, do, sonra yine mi." Kapağın içinde Saniye: "Bir gün geri dönersen, karşıya bak. Hâlâ bekliyor. S."
 
 ## 1-3. Bölüm özeti
-1 Yeni Daire: taşınma, Deniz'in tahtası, taşan küvet, Aras'la yokuş, Ege'nin imzası, sepet, teneke kutu, çatı çayı,
-  "Ona inanma" notu. 2 Yanlış Anlama: Ege döner, sahilde 12 mektup, apartman toplantısı (oy), Aras'ın dairesi, yağmurda
-  Deniz-Aras zarf sahnesi, fırtına gecesi (Aras/Deniz/Nermin/Ege), Aras taşınıyor notu. 3 Son Şarkı: festival günü, Deniz'in
+1 İpteki Not: taşınma, Deniz'in tahtası, taşan küvet, Aras'la yokuş, Ege'nin imzası, sepet, teneke kutu, çatı çayı,
+  "Ona inanma" notu. 2 Yanlış Pencere: Ege döner, sahilde 12 mektup, apartman toplantısı (oy), Aras'ın dairesi, yağmurda
+  Deniz-Aras zarf sahnesi, fırtına gecesi (Aras/Deniz/Nermin/Ege), Aras taşınıyor notu. 3 Şarkının Sonu: festival günü, Deniz'in
   askıda kahve kavanozu, Nermin'in mektupları, kutudaki dört nota, iskelede Ege'nin iki bileti, eski Yıldız Sineması konseri.
 
 ## Bayraklar (1-3)
@@ -78,7 +78,7 @@ Sonlar (sonlar.js, 10. bölümde): p_aras (klasik, sec_aras + aras>=4), p_deniz 
 p_ege (karanlik, sec_ege), p_nermin (sapma, sec_nermin), p_copcatan (komik, iki_davet ya da iki_not + sec_aras/sec_deniz),
 p_kendin (buruk, diğer her şey). Apartmanın kaderi 10. bölümde ayrı bir kararla (bina_*) yazılır.
 
-## 4. Bölüm · Lodos (bolum4.js) — yazıldı
+## 4. Bölüm · Açılmamış Mektuplar (bolum4.js) — yazıldı
 Ekim başı. Gece yarısı annen gelir (üç hafta önce de gelmiş, zile basamamış); Ege'nin 12 mektubunu açmadan saklamış, çünkü
 baban Almanya'dan dokuz yıl "bir yıl daha" diye mektup yazıp dönmemiş. Sabah mühürlü kapı önünde apartman; Nermin itiraz
 defteri açar (15 gün), Bayram Bey "Gemi su alıyorsa..." deyip bodrum penceresine bakar. Telve'de Defne Aksoy (Ege'nin ortağı,
@@ -93,7 +93,7 @@ aras_kal/aras_para/aras_sitem, memur_guldu/memur_kizdi/memur_birak, ip_aras/ip_h
 Kanon: annen kaşığı saat yönünde çevirir, paltosunu yanlış ilikler; kırık mavi nazarlığı annen kırmıştı. Bodrumun anahtarı
 "üç kişide": Hüsnü, Nermin, bir de (Bayram). Deniz'in tahtası: "Bugünün kahvesi, inat" + kale çizimi.
 
-## 5. Bölüm · İlk Soğuk (bolum5.js) — yazıldı
+## 5. Bölüm · Kasım Ayazı (bolum5.js) — yazıldı
 Kasım. İtiraz verildi; tahliye süresi bilirkişi raporuna kadar durdu (bilirkişi baharda). Ege 2 numarada bir aydır kiracı
 gibi yaşıyor; kombisi bozuk, sabahları duş için yukarı çıkar. Annenin adı Nuran (Ege eskiden "Nuran Hanım" derdi). Bodrum
 (mahzen): merdivenin arkasındaki kolonda çapraz çatlak, gemi tebeşiriyle işaretli, fırtına gecesinin tarihi ve küçük bir çapa
@@ -111,7 +111,7 @@ kerem_dost, lale_kapi/lale_tanistir/lale_uyar, sarki_satma/sarki_senin/nota_hedi
 anne_affet/anne_saniye/anne_git (anne_git: annen Eskişehir'e döndü), cati_deniz/cati_ege/cati_aras,
 bayram_sordu/bayram_sessiz/bayram_catlak.
 
-## 6. Bölüm · Yılbaşı (bolum6.js) — yazıldı
+## 6. Bölüm · Susan Pencere (bolum6.js) — yazıldı
 Aralık. Reklam her yerde çalıyor (Remzi sesini kısar, Hüsnü reklamı sayar). Aras'ın zarfı: Muammer'in kalçasına platin, yürüteçle
 iki adım, "Nermin'e söyleyin"; ameliyatı bankanın parası ödedi; yeni işaret: lamba bir, bir, bir = özür. Lale'nin Cihangir
 stüdyosu (oda; piyanonun tozunda A ve L): Lale ile Aras on yıl önce bir otobüs durağında öpüşmüştü, Aras ona hiç şarkı
@@ -128,7 +128,7 @@ Bayraklar: aras_affet/aras_kirgin/aras_yuz, cekim_evet/cekim_hayir/cekim_aras, y
 vekalet_sakla/ege_birak (+delil vekalet), cekim_cik/cekim_kalabalik/cekim_kahve, defne_kapi/defne_cay/defne_dinle,
 hediye_aras/hediye_deniz/hediye_ege, dans_deniz/dans_ege/dans_aras, yb_opucuk/yb_el/yb_bekle.
 
-## 7. Bölüm · Kar (bolum7.js) — yazıldı
+## 7. Bölüm · Piyanodaki Zarf (bolum7.js) — yazıldı
 Ocak, gerçek kar. Bina yöneticisiz; merdiven ampulü yanık, annen karanlık basamakta bileğini burktu. Nermin'in kırmızı
 kapaklı aidat defterinin son sayfası: "Bu binada son yalanım." Yeni yönetici seçimi (yonetici_*; Bayram defteri reddeder:
 "ellerim bu deftere layık değil"). Nermin kapıyı açmıyor; kapı_koru seçilirse: "Bir kere daha suçlanmayı kaldıramayacak
@@ -148,7 +148,7 @@ Bayraklar: yonetici_sen/yonetici_bayram/yonetici_nermin, kapi_yemek/kapi_bekle/k
 liste_bak(+delil)/liste_ege/liste_yok, zarf_nermin/zarf_muammer/zarf_acik, halat_aras/halat_ege/halat_herkes,
 ege_istifa/ege_kal/kartopu, viyana_git/viyana_kal/viyana_konus, deniz_dur/deniz_yolcu/deniz_vapur.
 
-## 8. Bölüm · On Dört Şubat (bolum8.js) — yazıldı
+## 8. Bölüm · Üç Davet (bolum8.js) — yazıldı
 Şubat. Bayram yoğun bakımda (hipotermi, kalp; 78 yaşında). Seyir defterinin kapağında bir vapur adı ve 1983; son sayfa
 (defter_ac): fırtına tarihi, "bodrum", "su", iki kere çizili "çocuklar". Nermin hastaneye gelir (yılbaşından beri ilk kez dışarıda,
 Ege getirdi): 1999'da Gölcük'ten dönen Bayram şapkasını denize atmak istemişti, Nermin tuttu; "bir kere daha suçlanırsa...".
@@ -170,7 +170,7 @@ lale_sor/karar_aras/aras_el, vasiyet_affet/vasiyet_kizgin/vasiyet_oku, telve_isi
 davet14_aras/davet14_deniz/davet14_ege/davet14_yok, form_bak(+delil basvuru_no)/form_guven/form_nermin,
 sevgili_itiraf/sevgili_opucuk/sevgili_bekle.
 
-## 9. Bölüm · Erguvan (bolum9.js) — yazıldı
+## 9. Bölüm · Erguvanlar Açarken (bolum9.js) — yazıldı
 Mart sonu-nisan. Bayram üç dakikalık kalp durmasından döner, haftalarca konuşamaz. Aras Viyana sözleşmesine lambayla karar
 bırakır (bir kere imzala / üç kere yırt / hiç: kendi karar verir; aras_imza: Viyana'ya 10 Mayıs). Deniz'in Karaköy sözleşmesi
 (deniz_imza: haziranda taşınma; deniz_yirt: Kerem sözleşmeyi bırakır, Deniz çerçeveletir; deniz_ortak: "Kiracı Kavruk, ortak
@@ -191,7 +191,7 @@ Bayraklar: aras_imza/aras_yirt/aras_kendi, deniz_imza/deniz_yirt/deniz_ortak, la
 defne_ikna/ege_halletsin/ortak_kumbara, defter_oku(+delil)/bayram_anlatti/defter_nermin, dugun_plan/dugun_sonra/nermin_cevap,
 anne_ev/anne_hayir/anne_birlikte, husnu_soz/husnu_gercek/husnu_saka, kavga_deniz/kavga_ege/kavga_aras.
 
-## 10. Bölüm · Hıdrellez (bolum10.js) — yazıldı (sezon finali)
+## 10. Bölüm · Gül Ağacına Dilek (bolum10.js) — yazıldı (sezon finali)
 5 Mayıs. Sabah (sabah_bayram: Bayram düdüğünü oyuncuya emanet eder). İkindi: babaannenin adına gül ağacına emanet
 (emanet_bardak / emanet_kutu / emanet_nazarlik; Saniye her Hıdrellez ağacın dibine bir şey gömermiş, bir yıl ikinci sarı
 mandalı). Telve'de son toplantı; Kâmil Bey (yeşil fötr, tüy) Almanya'dan gelir, oyunu "kiracım ne derse o, ama önce gerçeği

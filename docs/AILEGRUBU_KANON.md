@@ -1,8 +1,8 @@
-# Aile Grubu · kanon, bayraklar ve sezon planı
+# Sessize Al · kanon, bayraklar ve sezon planı
 
 Yeni bölüm yazan önce bunu, sonra YAZIM_REHBERI.md ve SEZON_UZATMA.md'yi okur. Her bölüm bitince özet, bayraklar ve
 kanona eklenen ayrıntılar buraya yazılır. Klasör: src/stories/ailegrubu/ (id 'ailegrubu'). Gündelik hayat, mizah ve
-sıcaklık; doğaüstü yok, suç yok. Yanlış Masa (masa) ile tekrar yok: çöpçatan teyze, martı, peçete sözleşmesi,
+sıcaklık; doğaüstü yok, suç yok. Oturma Planı (masa) ile tekrar yok: çöpçatan teyze, martı, peçete sözleşmesi,
 bilinmeyen numara, vapur balayı, kına gecesi KULLANILMAZ.
 
 ## Ölçerler
@@ -38,16 +38,16 @@ ege, alaz (iliskiler, kalp), selin (iliskiler, kalp: ablanla bağın). 0-5, baş
 - Sevim Hanım: Onur ile Ege'nin annesi, dünür. Her şeyi telefondan canlı yayınlar.
 
 ## Sezon planı
-1 Yanlış Grup (arife) · 2 Bayram Ziyareti (Kuzguncuk) · 3 Gelinlik Provası · 4 Üst Kat (apartman toplantısı) ·
-5 Bekârlığa Veda · 6 Sesli Mesaj (oyuncunun kendi yanlış mesajı; babanın eli yanar, hastane) ·
-7 Kutudaki Mektup (salon iflas eder; Selin'in sırrı) · 8 Belediye (gizli nikâh denemesi, anneannenin kursu) ·
-9 Kınasız Gece (düğünden önceki gece, Kuzguncuk yokuşunda hazırlık) · 10 Düğün (Kuzguncuk yokuşunda mahalle düğünü).
+1 Arife Mesajı (arife) · 2 Eşikte Yedi Yıl (Kuzguncuk) · 3 İğne İplik · 4 Olağanüstü Toplantı (apartman toplantısı) ·
+5 İskelede Gece Yarısı · 6 Kayıttaki Ses (oyuncunun kendi yanlış mesajı; babanın eli yanar, hastane) ·
+7 Yedi Yıllık Mektup (salon iflas eder; Selin'in sırrı) · 8 Nikâh Defteri (gizli nikâh denemesi, anneannenin kursu) ·
+9 Kararsız Gece (düğünden önceki gece, Kuzguncuk yokuşunda hazırlık) · 10 Yokuştan İnen Gelin (Kuzguncuk yokuşunda mahalle düğünü).
 Her bölümde aile grubuna biri yanlışlıkla bir mesaj atar ve bir sır açılır.
 
 ## Sonlar (10. bölüm, sonlar.js)
 e_ege (klasik), e_alaz (klasik), e_grup (komik), e_firin (sapma), e_gorudu (buruk), e_sessiz (karanlik).
 
-## 1. Bölüm · Yanlış Grup (bolum1.js) — 5.024 kelime, 10 karar, mekân: apartman, oda, kafe, sokak
+## 1. Bölüm · Arife Mesajı (bolum1.js) — 5.024 kelime, 10 karar, mekân: apartman, oda, kafe, sokak
 Özet: Arife sabahı 07.12, babanın mesajı gruba düşer ("Rıza Usta, hamur yine oturdu. İkramiyenin yarısı fırına gitti zaten.
 Gülten duymasın. Sabah dörtte oradayım."). Buzdolabında "Düğüne doksan bir gün", Selin'in el yazısıyla "Panik yok".
 Kahvaltı: Selin + Onur (simit, mendil, "efendim"), baba kaşında unla gelir. Annen sinirlenince peyniri kalın keser, cam
@@ -68,7 +68,7 @@ Bayraklar: sessize_al / babayi_ara / anneye_goster; ort_bas / arda_suclu / baba_
 oy_alaz / oy_fethi / oy_selin; polaroid_al / polaroid_selin / polaroid_alaz; ege_sor / ege_umursama / selin_bak;
 takip / anne_iz / uyu; anneanne_ara / selin_yaz / sabahi_bekle; firin / baba_kizgin / firin_sir.
 
-## 2. Bölüm · Bayram Ziyareti (bolum2.js) — 5.017 kelime, 10 karar, mekân: kuzguncuk, kuzguncuk_oda, iskele
+## 2. Bölüm · Eşikte Yedi Yıl (bolum2.js) — 5.017 kelime, 10 karar, mekân: kuzguncuk, kuzguncuk_oda, iskele
 Özet: Bayramın ilk günü 15.00. Parmaklıkta Turgut Dayı'nın astığı kırmızı "Satılık" levhası, anneannenin çamaşır
 mandalıyla. Anneanne: saçında mavi tarak, broş, dedenin tütün kokulu kolonyası ("Sen hep tek elini verirsin").
 Misafir terlikleri; oyuncununki yeşil iplikli. Bahçede erik ağacı (kovada kuş yuvası), kahve lekeli bayram örtüsü.
@@ -93,7 +93,7 @@ arda_kurtar / arda_kendi / arda_ifsa; satma / sen_bilirsin / bizimle_yasa; hile_
 hile_yakala / hile_sus; alaz_eski / alaz_ters / alaz_bakis; cemil_engel / cemil_haber / cemil_korkut;
 ege_korktum / ege_sen_gittin / ege_gecmis; anneanne_kal / eve_don / son_vapur (Ege'nin kulaklığı oyuncuda).
 
-## 3. Bölüm · Gelinlik Provası (bolum3.js) — 5.013 kelime, 10 karar, mekân: apartman, kafe, sokak
+## 3. Bölüm · İğne İplik (bolum3.js) — 5.013 kelime, 10 karar, mekân: apartman, kafe, sokak
 Özet: Bayramın ikinci günü 10.00, Moda'da terzi Melahat Hanım'ın evi (annenin gelinliğini annesiyle anneanne dikmiş;
 annesinin makinesi pencerenin önünde; karşı pencerede her sabah onda piyano çalan bir siluet). Selin'in sade ipek
 gelinliği; tablo satırı "Prova dört. Durum: son." Sevim Hanım kabarık prenses gelinlik istiyor ("Ben karışmam" DEMEZ;
@@ -122,7 +122,7 @@ kendim; kacis_saka / kucuk_dugun / yanindayim; kalip_selin / kalip_surpriz / kal
 cevap_ege; sarki_ege / sarki_alaz / sarki_aile; anne_yanina / babaya_haber / uzak_izle; kemal_oyala / firina_sakla /
 defne_tanis; pzt_anneanne / pzt_dayi / pzt_selin.
 
-## 4. Bölüm · Üst Kat (bolum4.js) — 5.007 kelime, 10 karar, mekân: apartman, sokak, kuzguncuk, kuzguncuk_oda
+## 4. Bölüm · Olağanüstü Toplantı (bolum4.js) — 5.007 kelime, 10 karar, mekân: apartman, sokak, kuzguncuk, kuzguncuk_oda
 Özet: Pazar 09.20 Kemal Bey'in apartman grubuna yanlış mesajı: "Hanım, Rıza Usta'ya söyle, Karaca'nın oğlunun unu
 yine yarı fiyatına. Ama Nihat duymasın. Gururludur... Zafer Abi bana ilk unumu veresiye vermişti, kırk yıl önce."
 (Kemal Bey "sahibini tanımıyorum" derken yarı yalan söylemişti.) Kemal Bey telefonunu çorbaya düşürdü (pirinçte).
@@ -149,7 +149,7 @@ gurultu_arda; oy_baba / oy_kemal / oy_defne; ege_kal / ege_neden / ege_onur; tda
 oku_dogru / oku_atla / sen_oku; okuma_sir / okuma_anne / okuma_ders; alaz_firin_davet / alaz_madde / alaz_uzak;
 veda_karaoke / veda_sakin / veda_surpriz.
 
-## 5. Bölüm · Bekârlığa Veda (bolum5.js) — 5.013 kelime, 10 karar, mekân: sokak, iskele, gazino, kuzguncuk
+## 5. Bölüm · İskelede Gece Yarısı (bolum5.js) — 5.013 kelime, 10 karar, mekân: sokak, iskele, gazino, kuzguncuk
 Özet: Gece 23.20 apartman basamağı. iskele_git: son otobüsle Kuzguncuk iskelesi; Ege bakkalın son simidiyle.
 sevime_yaz: Sevim Hanım (makyajsız, beyaz ezik araba, lavanta) seni alır; arabada bekler, utangaç el sallar; "Yayın
 olmasa babasını hiç göremeyecekti" (babasının ameliyatı, Berlin'den hemşirenin adını sormuştu). ege_yaz: Ege kendi
@@ -176,19 +176,19 @@ sepet_anneanne; dc_sir / dc_onur / dc_sen; v_alaz_dans / v_alaz_foto / v_alaz_ka
 v_ege_disari; mektup_sor / mektup_sus / mektup_ege; sabah_firin / sabah_selin / sabah_yalniz.
 
 ## Kalan bölümler için plan (6-10)
-6 Sesli Mesaj: Selin'in eski odası, kutu açılacakken baban fırında elini yakar (hastane acil). Hastanede herkes;
+6 Kayıttaki Ses: Selin'in eski odası, kutu açılacakken baban fırında elini yakar (hastane acil). Hastanede herkes;
   oyuncu Ege'ye ya da Alaz'a (ya da Selin'e) attığı itiraf sesli mesajını yanlışlıkla Karacalar Resmi'ye atar.
   Mesajın içeriği oyuncunun seçimine göre (ege / alaz / aile). Anneannenin katarakt ameliyatı konuşulur.
-7 Kutudaki Mektup: kutu açılır, mektup ve kulaklıktaki kayıt (Selin'in sesi: "Ege, mektubu vereceğim. Söz.");
+7 Yedi Yıllık Mektup: kutu açılır, mektup ve kulaklıktaki kayıt (Selin'in sesi: "Ege, mektubu vereceğim. Söz.");
   Selin'in nedeni (kardeşi gitmesin, Ege'yi bekleyip kırılmasın diye; sonra utanıp saklamış). Yeni düğün yeri
   araması: Kuzguncuk yokuşu fikri (anneannenin evi + mahalle).
-8 Belediye: Selin ile Onur gizlice resmi nikâh için belediyeye (resmi_daire); aile peşinden; anneanne şahit olmak
+8 Nikâh Defteri: Selin ile Onur gizlice resmi nikâh için belediyeye (resmi_daire); aile peşinden; anneanne şahit olmak
   için gelir ve adını yazmaya çalışır. Ev kararı.
-9 Kınasız Gece: düğünden önceki gece yokuşta hazırlık; iki aile, apartman, Kemal Bey'ler; Ege ve Alaz'la son
+9 Kararsız Gece: düğünden önceki gece yokuşta hazırlık; iki aile, apartman, Kemal Bey'ler; Ege ve Alaz'la son
   konuşmalar; Turgut Dayı'nın borcu çözülür (ya da çözülmez).
-10 Düğün: Kuzguncuk yokuşunda mahalle düğünü; sonlar.
+10 Yokuştan İnen Gelin: Kuzguncuk yokuşunda mahalle düğünü; sonlar.
 
-## 6. Bölüm · Sesli Mesaj (bolum6.js) — 5.003 kelime, 10 karar, mekân: oda, sokak, hastane
+## 6. Bölüm · Kayıttaki Ses (bolum6.js) — 5.003 kelime, 10 karar, mekân: oda, sokak, hastane
 Özet: Pazar 10.15 Selin'in eski odası (depo: koliler, koşu bandı, takvimde son çarpı Selin'in üniversiteye gittiği
 gün, kurumuş kaktüs, pervazda boy çizgileri, en üstte on yedi yaş). Kutu: "Üniversite. Notlar. Dokunma." Rıza Usta
 arar: baban fırın kapağına elini yaktı (menteşe gıcırdıyordu, yağlanmamıştı). Kemal Bey gri eski arabasıyla
@@ -213,7 +213,7 @@ firin_kapat; bekle_ege / bekle_alaz / bekle_selin; ameliyat_simdi / ameliyat_son
 baba_guzel_hata / baba_anneyle; ses_ege / ses_alaz / ses_selin; ses_sil / ses_cik / ses_sahiplen; yuz_acik /
 yuz_saka / yuz_bekle; kutu_bugece / kutu_yarin / kutu_ege.
 
-## 7. Bölüm · Kutudaki Mektup (bolum7.js) — 5.005 kelime, 10 karar, mekân: oda, apartman, kafe, kuzguncuk
+## 7. Bölüm · Yedi Yıllık Mektup (bolum7.js) — 5.005 kelime, 10 karar, mekân: oda, apartman, kafe, kuzguncuk
 Özet: Kutu: Selin'in renkli üniversite notları, kurumuş papatya, Gizem'le iki kişilik sinema bileti, oyuncunun
 Ankara'nın ilk kışından Selin'e yazdığı kartpostal ("Burası soğuk. Simit yok"), kapalı beyaz zarf (oyuncunun adı +
 kaset çizimi), "Yan Yana, Taraf C" kaseti. Selin'in yedi yıl önceki sesi (Ege'nin kaydı): "Ege, mektubu vereceğim.
@@ -244,7 +244,7 @@ tarafc_sakla / tarafc_selin; yer_yokus / yer_gazino / yer_kucuk; olcu_alaz / olc
 borc_ege_kira / borc_dayi; ege_kal_de / ege_bilmem / ege_yeni; alaz_randevu / alaz_sonra / alaz_hayir; madde_sil /
 madde_kal / madde_ege; bel_selin / bel_herkes / bel_anne.
 
-## 8. Bölüm · Belediye (bolum8.js) — 5.001 kelime, 10 karar, mekân: apartman, sokak, resmi_daire, kuzguncuk_oda
+## 8. Bölüm · Nikâh Defteri (bolum8.js) — 5.001 kelime, 10 karar, mekân: apartman, sokak, resmi_daire, kuzguncuk_oda
 Özet: Perşembe 07.00 mutfak: anneanne yirmi kez SANİYE yazdı (kalemi bıçakla açtı; baban Arda'nın eski
 kalemtıraşını getirdi); annen her sabah buzdolabına bir kelime asıyor (bugün NİKÂH). ameliyat_simdi: sağ gözde bant,
 "Harfler kıpırdamıyor artık." Belediye: pirinç tabela, kırmızılı gelin (damadı trafikte, kırk sekiz numara),
@@ -272,7 +272,7 @@ sahit_anneanne_ege / sahit_ben_ege; evrak_kos / evrak_baba / evrak_memur; korido
 koridor_selin; yaz_bekle / yaz_el / yaz_parmak; aksam_ege / aksam_alaz / aksam_selin; ege_yakin / ege_sarki /
 ege_yavas; alaz_yakin / alaz_kare / alaz_yavas; selin_hediye / selin_firin / selin_sir.
 
-## 9. Bölüm · Kınasız Gece (bolum9.js) — 5.001 kelime, 10 karar, mekân: kuzguncuk, kuzguncuk_oda, iskele
+## 9. Bölüm · Kararsız Gece (bolum9.js) — 5.001 kelime, 10 karar, mekân: kuzguncuk, kuzguncuk_oda, iskele
 Özet: İki ay sonra, düğünden önceki gün. Buzdolabı: "Bir. Panik yok." + Selin: "Panik var. Ama güzel." Elli iki
 masa, dört yüz sandalye, yokuş 114 m; Hayriye Hanım (karşı ev, sarma, "Limon az"), berber, bakkal (yüz kasa gazoz),
 Necla Abla örtü dikiyor, Nebahat Hanım tutanak tutuyor, Paşa ve Hasan Efendi geldi, Fethi Bey Alaz'ın merdivenini
@@ -297,7 +297,7 @@ kapak_sen; konusma_yardim / konusma_kendi / konusma_kagitsiz; okumadim / okudum_
 turgut_konus / turgut_sus / turgut_yaz; yayin_evet / yayin_hayir / yayin_ozel; soz_bugece / soz_yarin / soz_yok;
 selin_kalip (yalnızca kalip_surpriz) / selin_ters / selin_uyku; gece_ege / gece_alaz / gece_yalniz.
 
-## 10. Bölüm · Düğün (bolum10.js, final) — 5.004 kelime (sonlarla), 10 karar, mekân: kuzguncuk_oda, kuzguncuk, iskele, sokak
+## 10. Bölüm · Yokuştan İnen Gelin (bolum10.js, final) — 5.004 kelime (sonlarla), 10 karar, mekân: kuzguncuk_oda, kuzguncuk, iskele, sokak
 Akış: j0 alt katta gelin (kalıp askıda; Selin'in bağcığında kırık kalem kapağı; duvak: duvak_anne / duvak_anneanne /
 duvak_sen) > j1 yokuş 17.45 elektrik kesilir (isik_kemal sigorta / isik_mum kırk mum / isik_mahalle üç ayrı priz) >
 j2 18.12 gelin yokuşu iner, baban bu kez gözleri açık (yokus_yan / yokus_on / yokus_onur) > j2b buket sana gelir

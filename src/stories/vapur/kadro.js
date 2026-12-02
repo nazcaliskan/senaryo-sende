@@ -1,4 +1,4 @@
-// Son Vapur · 4-10. bölümlerin yeni karakterleri. Her bölüm kendi cast’ına bunlardan gerekenleri koyar.
+// Birinci Mevki · 4-10. bölümlerin yeni karakterleri. Her bölüm kendi cast’ına bunlardan gerekenleri koyar.
 export const komiser = { ad: 'Komiser Feride Aksoy', renk: 0x1f2f55, sac: 0x2a1c14, ek: ['sapka', 'topuz'] };
 export const suat = { ad: 'Av. Suat Demirel', renk: 0x2b2b33, sac: 0x8a8580, ek: ['kravat', 'ceket'] };
 export const yusuf = { ad: 'Yusuf Reis', renk: 0x23324a, sac: 0xd0ccc4, ek: ['biyik', 'sapka', 'baston'] };

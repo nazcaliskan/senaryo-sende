@@ -10,14 +10,14 @@ import { bolum8 } from './bolum8.js';
 import { bolum9 } from './bolum9.js';
 import { bolum10 } from './bolum10.js';
 
-// Üçüncü Basamak · sezonluk dizi (10 bölüm; 4-10. bölümler ikinci hafta). Kanon: docs/GECE_KANON.md.
+// Yirmi Bir Vuruş · sezonluk dizi (10 bölüm; 4-10. bölümler ikinci hafta). Kanon: docs/GECE_KANON.md.
 // SEZON: yeni karakterler tayfun, orhan, hamdi, nazan, zeynep ve 4-10. bölümler için nermin (ortak cast'ta).
 // Yeni gizli sayaçlar: sir (yabancının izi, 0'dan), cozum (yalnızca 10. bölüm, 0'dan). Sonlar 10. bölümde (sonlar.js).
 // Eski not: Eski kısa hikâye: src/stories/gece.js (kayıt uyumu için duruyor).
 // YENİ KARAKTERLER: kerem (Emlakçı Kerem, bütün bölümler), ses (2. bölüm: duvarın ardındaki ses), nermin (3. bölüm).
 // Gizli ölçer `iz`: kilit delillerin sayacı (0'dan başlar). Kilit deliller: piyano_teli, hali, tapu, mektup, surgu, dugum_defteri.
 // Tam çözüm sonu (e_gunisigi) iz>=4 ile açılır.
-export default { id: 'gece', ad: 'Üçüncü Basamak', tur: 'Gerilim', sure: 'sezonluk dizi · 10 bölüm', renk: '#7ad0c0', set: 'yali',
+export default { id: 'gece', ad: 'Yirmi Bir Vuruş', tur: 'Gerilim', sure: 'sezonluk dizi · 10 bölüm', renk: '#7ad0c0', set: 'yali',
   ozet: 'Bir haftalığına boş bir yalıya göz kulak olacaksın. Bekçinin tek kuralı var: mahzene inme, inersen üçüncü basamağa basma. Her gece yarısı aşağıdan yirmi bir vuruş geliyor.',
   cast: { salih: { ad: 'Bekçi Salih', renk: 0x4a4032, sac: 0x9a948c, ek: ['biyik', 'sapka'] }, feride: { ad: 'Komşu Feride', renk: 0x3a5a7a, sac: 0x5a2d16, ek: ['uzun'] },
     kerem: { ad: 'Emlakçı Kerem', renk: 0x2f4a3a, sac: 0x2a1c14, ek: ['ceket', 'pantolon'] },
@@ -64,4 +64,4 @@ export default { id: 'gece', ad: 'Üçüncü Basamak', tur: 'Gerilim', sure: 'se
   },
   // Sonlar 3. bölümde; eski kısa hikâyenin sonları (e_misafir, e_basamak, e_vapur) aynı anahtar, ad ve ödülle korunur.
   sonlar,
-  sezonlar: [{ ad: '1. Sezon', bolumler: [bolum1, { ad: 'Feride’nin Anlattıkları', ...bolum2, cast: cast2 }, { ad: 'Yedinci Gece', ...bolum3, cast: cast3 }, { ad: 'Sekizinci Gün', ...bolum4 }, { ad: 'Kızlar Senedi', ...bolum5 }, { ad: 'Sarnıç', ...bolum6 }, { ad: 'Leman’ın Defteri', ...bolum7 }, { ad: 'Kerem’in Annesi', ...bolum8 }, { ad: 'Lodos', ...bolum9 }, { ad: 'On Dördüncü Gece', ...bolum10 }] }] };
+  sezonlar: [{ ad: '1. Sezon', bolumler: [bolum1, { ad: 'Duvarın Ardındaki Ses', ...bolum2, cast: cast2 }, { ad: 'Bir Haftanın Sonu', ...bolum3, cast: cast3 }, { ad: 'Yabancının İzi', ...bolum4 }, { ad: 'Kayıp Senet', ...bolum5 }, { ad: 'Havuzun Altında', ...bolum6 }, { ad: 'Kilitli Oda', ...bolum7 }, { ad: 'Piyanonun İçi', ...bolum8 }, { ad: 'Fırtına Öncesi', ...bolum9 }, { ad: 'On Dört Kasım', ...bolum10 }] }] };

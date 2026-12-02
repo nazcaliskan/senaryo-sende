@@ -10,9 +10,9 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-// İlk Maaş · sezonluk dizi. Kanon: docs/ILKMAAS_KANON.md
+// Demli Mesai · sezonluk dizi. Kanon: docs/ILKMAAS_KANON.md
 // Ofis sahneleri 'ofis' mekânında, ev sahneleri 'ev' mekânında.
-export default { id: 'ilkmaas', ad: 'İlk Maaş', tur: 'Ofis dramı · romantik komedi', sure: 'sezonluk dizi · 10 bölüm', renk: '#e8a23a', set: 'ofis',
+export default { id: 'ilkmaas', ad: 'Demli Mesai', tur: 'Ofis dramı · romantik komedi', sure: 'sezonluk dizi · 10 bölüm', renk: '#e8a23a', set: 'ofis',
   ozet: 'Karaköy’de bir reklam ajansında ilk günün. Kendini beğenmiş bir takım lideri, seninle aynı kadroyu isteyen bir stajyer, her şeyi bilen muhasebe, aşağıdaki kafede eski sevgilin ve annenin çantana koyduğu KPSS kitabı. Bir de ofisten biri, fikirleri rakip ajansa sızdırıyor.',
   cast: {
     kaan: { ad: 'Kaan', renk: 0x1e1e24, sac: 0x1a1410, ek: ['ceket'] },
@@ -39,15 +39,15 @@ export default { id: 'ilkmaas', ad: 'İlk Maaş', tur: 'Ofis dramı · romantik 
   // Sonlar 10. bölümde (sonlar.js): e_sahne, e_kalem, e_kose, e_memur, e_cay, e_yanlis.
   sonlar,
   sezonlar: [{ ad: '1. Sezon', bolumler: [
-    { ad: 'İlk Gün', ...bolum1, cast: cast1 },
-    { ad: 'Fikir Kavanozu', ...bolum2, cast: cast2 },
-    { ad: 'Sızıntı', ...bolum3, cast: cast3 },
-    { ad: 'Misafir Kullanıcı', ...bolum4, cast: cast4 },
-    { ad: 'İlk Maaş', ...bolum5, cast: cast5 },
+    { ad: 'Seksen Altı Basamak', ...bolum1, cast: cast1 },
+    { ad: 'Üçüncü Fikir', ...bolum2, cast: cast2 },
+    { ad: 'Yedinci Sayfa', ...bolum3, cast: cast3 },
+    { ad: 'Yazıcıdaki İz', ...bolum4, cast: cast4 },
+    { ad: 'Turnikedeki Saat', ...bolum5, cast: cast5 },
    
-    { ad: 'Vapur', ...bolum6, cast: cast6 },
-    { ad: 'Mezarlık', ...bolum7, cast: cast7 },
-    { ad: 'Kanarya', ...bolum8, cast: cast8 },
-    { ad: 'Abi', ...bolum9, cast: cast9 },
-    { ad: 'Büyük Sunum', ...bolum10, cast: cast10 }
+    { ad: 'Ödünç Bardaklar', ...bolum6, cast: cast6 },
+    { ad: 'Gömülü Fikirler', ...bolum7, cast: cast7 },
+    { ad: 'Kanarya Susunca', ...bolum8, cast: cast8 },
+    { ad: 'Kavanozun Dibi', ...bolum9, cast: cast9 },
+    { ad: 'Kim Önce Söylerse', ...bolum10, cast: cast10 }
   ] }] };

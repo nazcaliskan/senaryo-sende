@@ -10,7 +10,7 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-export default { id: 'ailegrubu', ad: 'Aile Grubu', tur: 'Aile komedisi · romantik', sure: 'sezonluk dizi · 10 bölüm', renk: '#5fb3a1', set: 'ev',
+export default { id: 'ailegrubu', ad: 'Sessize Al', tur: 'Aile komedisi · romantik', sure: 'sezonluk dizi · 10 bölüm', renk: '#5fb3a1', set: 'ev',
   ozet: 'Ablanın düğününe üç ay var. Baban aile grubuna yanlış mesaj attı, anneannen evi satıyor, kardeşin bir şey saklıyor ve yedi yıl önce “Görüldü”de bıraktığın kişi düğünün müziğini çalacak.',
   cast: {
     anne: { ad: 'Annen', renk: 0xb04a5a, sac: 0x4a2a1a, ek: ['topuz', 'onluk'] },
@@ -30,14 +30,14 @@ export default { id: 'ailegrubu', ad: 'Aile Grubu', tur: 'Aile komedisi · roman
   sonlar,
   iliskiler: { ege: { ad: 'Ege' }, alaz: { ad: 'Alaz' }, selin: { ad: 'Selin' } },
   sezonlar: [{ ad: '1. Sezon', bolumler: [
-    { ad: 'Yanlış Grup', ...bolum1, cast: cast1 },
-    { ad: 'Bayram Ziyareti', ...bolum2, cast: cast2 },
-    { ad: 'Gelinlik Provası', ...bolum3, cast: cast3 },
-    { ad: 'Üst Kat', ...bolum4, cast: cast4 },
-    { ad: 'Bekârlığa Veda', ...bolum5, cast: cast5 },
-    { ad: 'Sesli Mesaj', ...bolum6, cast: cast6 },
-    { ad: 'Kutudaki Mektup', ...bolum7, cast: cast7 },
-    { ad: 'Belediye', ...bolum8, cast: cast8 },
-    { ad: 'Kınasız Gece', ...bolum9, cast: cast9 },
-    { ad: 'Düğün', ...bolum10, cast: cast10 }
+    { ad: 'Arife Mesajı', ...bolum1, cast: cast1 },
+    { ad: 'Eşikte Yedi Yıl', ...bolum2, cast: cast2 },
+    { ad: 'İğne İplik', ...bolum3, cast: cast3 },
+    { ad: 'Olağanüstü Toplantı', ...bolum4, cast: cast4 },
+    { ad: 'İskelede Gece Yarısı', ...bolum5, cast: cast5 },
+    { ad: 'Kayıttaki Ses', ...bolum6, cast: cast6 },
+    { ad: 'Yedi Yıllık Mektup', ...bolum7, cast: cast7 },
+    { ad: 'Nikâh Defteri', ...bolum8, cast: cast8 },
+    { ad: 'Kararsız Gece', ...bolum9, cast: cast9 },
+    { ad: 'Yokuştan İnen Gelin', ...bolum10, cast: cast10 }
   ] }] };

@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Yalıdaki Sır'ın sonları. İlk beşi eskiden 1. bölümün sonundaydı; hepsi 10. bölümde ("Vasiyet") kullanılır
+// Sırr-ı Sahil'in sonları. İlk beşi eskiden 1. bölümün sonundaydı; hepsi 10. bölümde ("Mühür Kalkınca") kullanılır
 // (bolum10.js bunları aynı kimlik, ad ve ödülle, sezona göre yeniden yazılmış metinlerle genişletir). Koleksiyonda kilitli görünürler; eski oyuncuların bulduğu sonlar
 // (ve kazandığı Kaptan Şapkası) aynı anahtarla korunur.
 // Plan: Sofradaki Sandalye (s_hala), İki İmza (s_imza), Kalfa (s_kalfa), Küller (s_kuller),

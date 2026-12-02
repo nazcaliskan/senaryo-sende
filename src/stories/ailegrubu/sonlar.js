@@ -1,4 +1,4 @@
-// Aile Grubu · sezon finalinin sonları (10. bölümde oynanır; bolum10.js bunları nodes'a yayar).
+// Sessize Al · sezon finalinin sonları (10. bölümde oynanır; bolum10.js bunları nodes'a yayar).
 //
 // Koşullar (10. bölümde):
 //   e_ege     Taraf C (klasik)              dansta Ege (yalnızca !berlin_git) > iskelede, ege>=4 iken "Kal" sütununu doldur

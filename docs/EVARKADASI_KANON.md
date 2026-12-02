@@ -1,4 +1,4 @@
-# Ev Arkadaşı · kanon (id `evarkadasi`, klasör `src/stories/evarkadasi/`)
+# Çifte Kilit · kanon (id `evarkadasi`, klasör `src/stories/evarkadasi/`)
 
 Gündelik dram, 10 bölümlük sezon. Doğaüstü ya da suç örgütü yok. Ton: Wattpad; mesajlar, post-it'ler, kira, aile baskısı, flört.
 
@@ -42,7 +42,7 @@ Koordinatörün eklediği `ev` mekânı kullanılıyor: ev içi (salon, mutfak, 
 ## Bölümler
 (Her bölümden sonra güncellenir.)
 
-### 1. Taşınma Günü (bolum1.js, 5.017 kelime, 9 karar; apartman, oda, kafe, sokak)
+### 1. Yeni Anahtar (bolum1.js, 5.017 kelime, 9 karar; apartman, oda, kafe, sokak)
 Taşınma; merdivende kavanozlar, Umut'la tanışma (kapısında "Kayıt var" notu, kapılar arasında dondurma çubuklu saksı).
 Nevzat Bey: Melahat'in sardunyaları, mavi kadife perdeler (Saniye dikti), "Ev Defteri" çekmecede, anahtarlıkta kırmızı iplikli anahtar.
 Ece'nin 4 kuralı buzdolabında (Kural 5 "Çatı kapısını aç..." silinmiş izi). Gece Umut'la duvar (tık dili). Fincan'da Ege
@@ -54,7 +54,7 @@ Bayraklar: umut_saka/umut_tesekkur/duvar_sor · sardunya/yazili/anahtar_sor · k
 duvar_tik/duvar_inat/duvar_not · ege_ortak/ege_ret/ege_sart · anne_durust/anne_yalan/anne_kacir · recel_mesaj/recel_postit/etiket ·
 saniye_eski/saniye_ece/saniye_canta · kapi_ac/umut_cagir/kayit. Delil: kavanoz.
 
-### 2. Buzdolabı Notları (bolum2.js, 5.011 kelime, 9 karar; oda, okul, apartman, kafe)
+### 2. Yabancı El Yazısı (bolum2.js, 5.011 kelime, 9 karar; oda, okul, apartman, kafe)
 Yabancı yuvarlak el yazılı post-it ("Yoğurdu da ben yedim"), yeni ucuz yoğurt. Ece unlu, avuçlarında fırın yanıkları; "hastanede misin"
 diye dil sürçmesi. Banyoda ikinci (mavi) diş fırçası. Umut'un "En iyi baba" kupası (babasının), balkonda gömülü kulaklık.
 Nevzat sardunyaya gübre getirir; "Kiracının evine girilmez" diyen Tolga. Saksıdaki ikinci çubuk: "Ben de koparmadım" (Kaan'ın yazısı).
@@ -68,7 +68,7 @@ Bayraklar: yazi_sor/kavanoz_goster/cay_demle · umut_cay/umut_duydu/umut_mesafe 
 ege_merdiven/ege_is/ege_sir · saniye_defter/cati_bak/koku_gec · ece_kapusonlu/sac_teli/kamera · cocuk_sor/ayva_paylas/kapusonlu_sor ·
 tanistir/umut_yuru/ege_kapat · kayit_iste/ece_haber/nevzat_ara. Deliller: koku, kayit.
 
-### 3. Kombi Bakımı (bolum3.js, 5.022 kelime, 10 karar; oda, apartman, iskele, sokak)
+### 3. Kapıdaki Yabancı (bolum3.js, 5.022 kelime, 10 karar; oda, apartman, iskele, sokak)
 Tolga (lacivert takım, çorapsız kahverengi makosen, gümüş anahtar kabartmalı yüzük, nane sakızı, biberli parfüm), Nevzat ve kombici Şükrü
 Usta. Tolga'nın sesi = Duvar_1. Banyoda ıslak makosen izi, topuğunda çentik (iz_foto -> delil makosen). Tolga Ece'nin kapı kolunu dener.
 Zarf: 1 Ocak'tan itibaren 38.000 TL; zarfın arkasında Tolga'nın notu "6 numara fotolar tamam. 5 numara? Duvar sorunu." Pazarlıkta 32'ye
@@ -85,16 +85,16 @@ birlikte/ayri/dogru_iste · iskele_umut/iskele_ege/iskele_ucu · paylas/aile_ac/
 firin_durust/firin_kuzen/firin_not · eve_kos/cemal_sor/hulya_ara · cati_cal/cati_dinle/cati_not. Deliller: makosen, kapusonlu.
 
 ### Gözden geçirilmiş plan (4-10)
-4 Çatı Arası: Ece'nin itirafı (tıp, fırın), Kaan'la tanışma, ateş -> hastane acili (veli sorunu), Kaan nerede kalacak; son: Hülya
+4 Çatıdaki Misafir: Ece'nin itirafı (tıp, fırın), Kaan'la tanışma, ateş -> hastane acili (veli sorunu), Kaan nerede kalacak; son: Hülya
   "Kaan kayıp, babası polise gitti" (Ece "bende değil" der).
-5 İhtarname: noter ihtarnamesi (ihtiyaç), avukat bürosu, Nevzat'ın anahtarlığından eksik anahtar (delil anahtar), perşembe Arka Oda.
-6 Annem Geliyor: annenin baskını, Saniye'nin defteri (delil defter), salı günü kira zarfı kaybolur; Kaan kaçar ("Ben almadım").
-7 İlan: Kaan'ı arama (vapur/iskele), Ege ilanı bulur (delil ilan: fotoğrafta zarf, salı tarihi). Hülya erken gelir.
-8 Beyaz Önlük: Hülya, hastane gösterisi, aile patlaması; Tolga Hülya'yı arar; arabuluculuk daveti.
+5 Kırmızı Damga: noter ihtarnamesi (ihtiyaç), avukat bürosu, Nevzat'ın anahtarlığından eksik anahtar (delil anahtar), perşembe Arka Oda.
+6 Otogardan Gelen: annenin baskını, Saniye'nin defteri (delil defter), salı günü kira zarfı kaybolur; Kaan kaçar ("Ben almadım").
+7 Gecelik Kiralık: Kaan'ı arama (vapur/iskele), Ege ilanı bulur (delil ilan: fotoğrafta zarf, salı tarihi). Hülya erken gelir.
+8 Yarım Kalan Önlük: Hülya, hastane gösterisi, aile patlaması; Tolga Hülya'yı arar; arabuluculuk daveti.
 9 Tanıklar: Kaan'ın tanıklığı (delil tanik), Nevzat'ın yumuşaması, flört doruğu; son: arabuluculuk yarın.
-10 Arabuluculuk: suçlama ve sonlar.
+10 Masanın İki Ucu: suçlama ve sonlar.
 
-### 4. Çatı Arası (bolum4.js, 5.005 kelime, 9 karar; oda, apartman, hastane, sokak)
+### 4. Çatıdaki Misafir (bolum4.js, 5.005 kelime, 9 karar; oda, apartman, hastane, sokak)
 Ece Kaan'la iner. İtiraf: tıp beşinci sınıfta bırakıldı (ameliyathanede iki kez bayıldı, elleri titredi); babası eczacı, dedesi doktor;
 annesi "Bizim doktorumuz" der. Bir buçuk yıldır Gece Fırını'nda; kirayı fırından öder, annesinin "intern maaşı" parasını almaz.
 Kaan: babası tıp dershanesine yazdırdı, gitarını sattı; Bursa'dan kaçtı, üç haftadır çatıda. Çatı anahtarı Melahat Hanım'ın Ev
@@ -111,7 +111,7 @@ dogru_kayit/ece_konus/kaan_secsin · selim_ort/ece_yuzles/kaan_iceri · telefon_
 salon_kal/cati_kal/umut_sor (Kaan nerede kalıyor) · saniye_sir/kuzen_yalan/pasa_arkadas · balkon_umut/ege_ara/aile_masa.
 Ölçer kaan (güven) eklendi.
 
-### 5. İhtarname (bolum5.js, 5.010 kelime, 9 karar; oda, avukat_burosu, apartman, kafe)
+### 5. Kırmızı Damga (bolum5.js, 5.010 kelime, 9 karar; oda, avukat_burosu, apartman, kafe)
 Kaan'ın kayıp ilanı mahalle gruplarında ("Bu çocuk iskelede simit alıyordu"). Noter ihtarnamesi: ihtiyaç nedeniyle 31 Aralık'ta tahliye,
 "kiralananın 4. maddeye aykırı üçüncü kişiye kullandırılması". Tolga'nın kendi evi Fenerbahçe'de havuzlu sitede. Av. Leyla Aksoy (Umut'un
 kuzeni, Moda, turuncu kedi, "Dünyanın en iyi teyzesi" kupası): TÜFE sınırı, ihtiyaç samimi olmalı, kira uyuşmazlığında arabuluculuk dava
@@ -126,7 +126,7 @@ Bayraklar: kaan_ara_teklif/sakla/kaan_karar · avukat_ece/avukat_umut/avukat_tek
 anahtar_bak/tolga_ifsa/melahat_cay · sessiz_takip/anahtar_iste/defter_goster · ege_davet/ege_kaan/proje_odak ·
 kaan_sahne/kaan_gizle/sen_sahne · umut_el/ege_el/yalniz_don · tolga_gece/tolga_foto/kaan_icer. Delil: anahtar.
 
-### 6. Annem Geliyor (bolum6.js, 5.012 kelime, 9 karar; iskele, oda, sokak, apartman)
+### 6. Otogardan Gelen (bolum6.js, 5.012 kelime, 9 karar; iskele, oda, sokak, apartman)
 Salı. Annen (4 poşet, börek; dördüncü poşette Ece'ye otobüste örülmüş yeşil hırka). Annenin annesi köyde fırıncıydı; Ece'yi "fırıncı"
 diye bağrına basar. Üç diş fırçası. Kira zarfı 18.000 TL (Ece 9, sen 9) Nevzat çarşamba alacak; konduğu yer zarf_cekmece/zarf_dolap/zarf_oda.
 Kaan bütün gün Umut'la vapurda (23 martı). Çarşı: bilet cuma 09.00 İzmir, koltuk 17, Burak'ın bankasında 14.00 mülakat. Ege annene kahve
@@ -139,7 +139,7 @@ izmir_evet/izmir_hayir/izmir_belki · anne_umut/anne_ege/anne_yok · saniye_tani
 kaan_suphe/tolga_suphe/sakin · anne_para_al/anne_para_ret/anne_borc · kaan_inan/kaan_bilmem/kaan_sus. Delil: defter.
 NOT (test süresi): 7-10. bölümlerde önceki bayraklardan yalnızca zaten okunanları kullan (bkz. bölüm başı listeleri).
 
-### 7. İlan (bolum7.js, 5.010 kelime, 9 karar; oda, kafe, iskele, vapur)
+### 7. Gecelik Kiralık (bolum7.js, 5.010 kelime, 9 karar; oda, kafe, iskele, vapur)
 Çarşamba. Nevzat kirayı almaya gelir (annenin parası / 7.000 / borç senedi). İlan: "Moda'ya 5 dakika! Tarihi Lale Apartmanı", gecelik
 2.500, "Ocak'tan itibaren", ev sahibi Tolga, "Süper Ev Sahibi", 42 değerlendirme; "Ev sahibi aynı binada oturuyor". Fotoğraflarda
 sardunyalar kadraj dışına itilmiş, balkonda şampanya kadehi; 4. fotoğrafta annenin folyolu börek tepsisi (salı sabahı saati) ve kira
@@ -155,7 +155,7 @@ Bayraklar: nevzat_zarf/erteleme/ilan_nevzat · ilan_kaydet/ilan_sikayet/tolga_ar
 yaklas/sarki_bitsin/bozuk_para · eve_gel/anneyi_ara/kaan_sec · umut_yakin/ece_saril/ege_yakin/umut_mesaj/ege_mesaj/denize_bak ·
 gercek_plan/selim_plan/karsila_plan · gece_ece/gece_umut/gece_ege. Delil: ilan.
 
-### 8. Beyaz Önlük (bolum8.js, 5.002 kelime, 9 karar; oda, hastane, sokak, apartman)
+### 8. Yarım Kalan Önlük (bolum8.js, 5.002 kelime, 9 karar; oda, hastane, sokak, apartman)
 Hülya Hanım (kahverengi manto, topuz, içli köfte tepsisi, mavi kapaklı ders defteri: edebiyat öğretmeni olacaktı, hiç girmediği
 derslerin planları, kendi şiiri "Kapıyı kim çalsa ben açarım / bir tek kendi kapımı açamam"). Tolga onu gece kefil diye aramış:
 "Kefaletin sona erdirilmesi ve tahliye taahhüdü" kâğıdı. Hülya-Kaan karşılaşması (avucu yanağında). Hastane: Ece önlüğü Selim'e geri
@@ -170,7 +170,7 @@ Bayraklar: kira_durust/hulya_otur/ece_anlatsin · aile_alan/yaninda_kal/kaan_bal
 hulya_takip/ece_kal/kaan_git · ece_ovgu/dekanlik/tolga_anlat · ekmek_yap/firin_birak/cemal_tanistir · imzalama/ilan_goster/leyla_ara ·
 saniye_oku/kapi_goster/nevzat_cagir · cati_umut/cati_ege/cati_yalniz.
 
-### 9. Vekâletname (bolum9.js, 5.001 kelime, 9 karar; oda, hastane, kafe, apartman)
+### 9. Dolaptaki İmza (bolum9.js, 5.001 kelime, 9 karar; oda, hastane, kafe, apartman)
 Cuma: İzmir otobüsü (online mülakat / iptal / ertele); Burak'ın teklifi (izmir_online: "Pazartesiye kadar cevap").
 Kozyatağı'nda Nevzat (kızı Şule). Vekâletname: Melahat'in ölümünden 3 ay sonra, "her türlü işlem"; altında Nevzat'ın mavi tükenmezle
 notu: "Bu vekâleti geri alıyorum... Benim evim, benim kiracılarım. Noterde iptal ettireceğim." Tolga'nın kripto borcu; "vergi" diye
@@ -187,7 +187,7 @@ Bayraklar: izmir_online/izmir_iptal/izmir_erte · noter_hastane/nevzat_gel/sagli
 strateji_hepsi/strateji_uzlas/strateji_tuzak · kaan_tanik/kaan_ses/kaan_disari · ege_ask/ege_bekle/ege_dost ·
 umut_ask/umut_bekle/umut_dost · ece_fakulte/ece_firin/ece_karar · teklif_ret/teklif_dusun/teklif_kayit. Delil: tanik.
 
-### 10. Arabuluculuk (bolum10.js, 5.001 kelime, 10 karar; resmi_daire, apartman, ev, kafe) — FİNAL
+### 10. Masanın İki Ucu (bolum10.js, 5.001 kelime, 10 karar; resmi_daire, apartman, ev, kafe) — FİNAL
 Arabuluculuk Bürosu oda 4, arabulucu Gülten Hanım; Tolga + genç avukatı. Nevzat tekerlekli sandalyeyle (nevzat_gel) / Şule azilname
 getirir (noter_hastane) / el yazısı not (saglik). Saniye tanık (saniye_tanik), Umut Duvar_5, ilan görüntüleri, teklif kaydı.
 Suçlama: makosen izi (delil_makosen) / Kaan'ın tanıklığı (delil_tanik) / kayıt+ilan+defter+boş ip (herkese açık) -> Tolga zarfı

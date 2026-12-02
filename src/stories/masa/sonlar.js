@@ -1,4 +1,4 @@
-// Yanlış Masa · sezon finalinin sonları (10. bölümde oynanır; bolum10.js bunları nodes'a yayar).
+// Oturma Planı · sezon finalinin sonları (10. bölümde oynanır; bolum10.js bunları nodes'a yayar).
 // Eski kısa hikâyenin dört sonu (e_dans, e_itiraf, e_liste, e_kac) ve 3. bölümün iki sonu (e_kare, e_tac)
 // aynı kimlik, ad, ödül ve tür ile korunur; metinler sezona (yüzük töreni) göre yeniden yazıldı.
 //

@@ -10,8 +10,8 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-// Oda 214 · sezonluk dizi (10 bölüm). Kanon, bayraklar, çözüm: docs/ODA214_KANON.md.
-export default { id: 'oda214', ad: 'Oda 214', tur: 'Kampüs gizemi', sure: 'sezonluk dizi · 10 bölüm', renk: '#5fb3a8', set: 'oda',
+// Fısıltı Kutusu · sezonluk dizi (10 bölüm). Kanon, bayraklar, çözüm: docs/ODA214_KANON.md.
+export default { id: 'oda214', ad: 'Fısıltı Kutusu', tur: 'Kampüs gizemi', sure: 'sezonluk dizi · 10 bölüm', renk: '#5fb3a8', set: 'oda',
   ozet: 'İstanbul’daki ilk dönemin. Yurtta 214 numaralı odadasın. Vizelerden önceki gece oda arkadaşın çantasını alıp gidiyor; aynı saatte kampüsün anonim itiraf hesabı herkesin sırlarını yazmaya başlıyor.',
   cast: {
     ekin: { ad: 'Ekin', renk: 0x6a7686, sac: 0x1a1410, ek: ['ceket', 'pantolon'] },
@@ -43,14 +43,14 @@ export default { id: 'oda214', ad: 'Oda 214', tur: 'Kampüs gizemi', sure: 'sezo
   },
   sonlar,
   sezonlar: [{ ad: '1. Sezon', bolumler: [
-    { ad: 'İki Yüz On Dört', ...bolum1, cast: cast1 },
-    { ad: 'Boş Yatak', ...bolum2, cast: cast2 },
-    { ad: 'Kayıt Denetimi', ...bolum3, cast: cast3 },
-    { ad: 'Sabah Fırını', ...bolum4, cast: cast4 },
-    { ad: 'Mektup Kutusu', ...bolum5, cast: cast5 },
-    { ad: 'Kuzey Gecesi', ...bolum6, cast: cast6 },
-    { ad: 'İlk Vapur', ...bolum7, cast: cast7 },
-    { ad: 'Haydarpaşa', ...bolum8, cast: cast8 },
-    { ad: '03:17', ...bolum9, cast: cast9 },
-    { ad: 'Oda 214', ...bolum10, cast: cast10 }
+    { ad: 'Yurtta İlk Gece', ...bolum1, cast: cast1 },
+    { ad: 'Saksıdaki Not', ...bolum2, cast: cast2 },
+    { ad: 'Kırk İki Gönderi', ...bolum3, cast: cast3 },
+    { ad: 'Sabaha Karşı', ...bolum4, cast: cast4 },
+    { ad: 'Adressiz Zarf', ...bolum5, cast: cast5 },
+    { ad: 'Işıklar Sönmeden', ...bolum6, cast: cast6 },
+    { ad: 'Şafak Seferi', ...bolum7, cast: cast7 },
+    { ad: 'Yüze Söylenmeyen', ...bolum8, cast: cast8 },
+    { ad: 'Üçü On Yedi Geçe', ...bolum9, cast: cast9 },
+    { ad: 'Herkesin Önünde', ...bolum10, cast: cast10 }
   ] }] };

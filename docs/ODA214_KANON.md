@@ -1,4 +1,4 @@
-# Oda 214 · kanon (id: oda214, klasör src/stories/oda214/)
+# Fısıltı Kutusu · kanon (id: oda214, klasör src/stories/oda214/)
 
 Gündelik kampüs gizemi + gençlik draması, 10 bölüm. Doğaüstü yok, mafya yok.
 
@@ -47,7 +47,7 @@ e_sarp (klasik), e_ilgaz (klasik), e_bos_yatak (buruk), e_firin (sapma), e_fisil
 
 ## Bölümler
 
-### 1. Oda 214 (bolum1.js) — apartman, oda, bahce, kafe
+### 1. Yurtta İlk Gece (bolum1.js) — apartman, oda, bahce, kafe
 Varış, Nurten Abla (pestil), 214, Ekin ve "214 Anayasası" (1: gece dörtte uyanma, 2: Profesör'ü üç günde bir sula, 3: mavi deftere
 dokunma; 4. madde oyuncunun: kendi_kural ise "Kimse kimseye yalan söylemeyecek"). Annenin kuru köftesi ("214 için"). Oryantasyonda
 Su ("gerçekten çok kritik"), Barış ("herkez", sarı kılıf), Ilgaz (kaşında ince yara izi, iki simit), Sarp (Radyo Kuzey 98.4; 214'ü
@@ -56,7 +56,7 @@ Ekin'in defterinde "Yıldız" sütunu, "Dokunulmadı". Kafede Ilgaz (havuçlu ke
 03:17 gönderisi, 04:12 Ekin gider; aynada sarı not (delil not_ayna), saksıda katlanmış kâğıt.
 Bayraklar: bolum1.js başında.
 
-### 2. Boş Yatak (bolum2.js) — oda, okul, apartman, resmi_daire
+### 2. Saksıdaki Not (bolum2.js) — oda, okul, apartman, resmi_daire
 Saksıdaki not: "Babam gelirse ona iyi olduğumu söyle... Gerisini söyleme. Lütfen." Gülay Hoca'nın vizesi; Sarp: Ekin 04:30'da
 radyodan "Gece Yarısı Treni"ni istedi. Gülay Hoca'nın kaktüs sözü. Nurten turnike: 04:12 (delil kart_saat); geçen nisan Ekin bir hafta
 yoktu, annesi hastaydı. Cengiz Bey (yurt müdürü; otuz yıl önceki oda arkadaşı hikâyesi): kayıt denetimi, 10 gün, bekleme listesinde 42 kişi.
@@ -65,7 +65,7 @@ pastası (delil baba_mesaj). Ilgaz pencereye çakıl atar, mısır; 03:17 elle a
 ve DM atar. Son: denetim cumaya alındı, baba cumartesi geliyor, Sarp: "Ekin'in neden gittiğini sanırım biliyorum. Kafede, saat beşte."
 Bayraklar: bolum2.js başında. Yeni karakter: mudur (Cengiz Bey).
 
-### 3. Kayıt Denetimi (bolum3.js) — kafe, apartman, oda, okul
+### 3. Kırk İki Gönderi (bolum3.js) — kafe, apartman, oda, okul
 Ilgaz 42 gönderiyi basmış: hepsi 03:17, on dokuzunda "herkez" (delil herkez, herkez_buldu/herkez_sir). Barış "herkez"i ağzından kaçırıp
 düzeltir, "pilavustası" hesabıyla oyuncuyu savunmuş. Gülay Hoca'nın boşanması yazıldı. Sarp kafede: öğrenci işlerinde yarı zamanlı;
 nisan sonunda Ekin'in dilekçesini o aldı (ne olduğunu söylemiyor); kendi sırrı: İstatistik'i dördüncü kez alıyor, şubatta işe başlayacak.
@@ -75,7 +75,7 @@ Kütüphanede Su: "Ekin'i çok erken bir saatte kampüs dışında gördüm, o d
 Kantinde Fısıltı ilk kez 19:40'ta Gülay Hoca'yı arabada ağlarken yazar; grubun ilk kavgası (grup_*); o gece 03:17'de gönderi yok.
 Son: cumartesi 05:30, Haydar Bey danışmada, gece üçten beri pasta kutusuyla bekliyor: "Ekin nerede?"
 
-### 4. Sabah Fırını (bolum4.js) — apartman, sokak, kafe, iskele
+### 4. Sabaha Karşı (bolum4.js) — apartman, sokak, kafe, iskele
 Haydar Bey (Hacı Yıldız'ın vakfı; gazete kupürü "Köyümüzün Gururuna Tam Burs"; annesinin bal kavanozu). Huzur Pansiyon, iskelenin arkası,
 bir hafta kalacak. Pasta buzdolabında. Moda: Sabah Fırını (1974), Remzi Usta, kedi Hamur, takvimde her gün "E.". Ekin nisandan beri
 gece vardiyasında; gittiği gece iki gece arka odada un çuvallarının arasında uyudu; arka odada moleküler biyoloji kitabı, notlar
@@ -85,7 +85,7 @@ gece vardiyasında; gittiği gece iki gece arka odada un çuvallarının arasın
 03:17 elle atılıyor, "Düzenlendi" (delil saat_317). Gönderi: oyuncunun 07:05'te fırın kapısındaki fotoğrafı, deniz tarafından, köşede
 pembe bulanıklık. Fırının adresi yayıldı. Son: Pazartesi 09:10 Haydar Bey öğrenci işlerinden arar; Sarp bankoda "söyleyemem" demiş.
 
-### 5. Mektup Kutusu (bolum5.js) — resmi_daire, kafe, bahce, okul
+### 5. Adressiz Zarf (bolum5.js) — resmi_daire, kafe, bahce, okul
 Öğrenci işleri: Sarp "Öğrenci Asistanı" kartıyla; arka koridorda tablet: "Kayıt durumu: Donduruldu. Bahar. Ailevi ve maddi zorunluluk.
 Dilekçe 27 Nisan. Güz: yenilenmedi" (delil kayit_dondurma). Ocakta başvurursa dönebilir. Yıldız Vakfı geçen salı "bir ihbar üzerine"
 belge istemiş (Ekin'in gittiği sabah). vakif_geciktir: Sarp cumaya kadar girmeyecek. Kantinde Haydar'a fırın/kayıt anlatıldı ya da
@@ -96,7 +96,7 @@ dondurmayı sormuş; ocak sonuna kadar dilekçe. Çimlerde Su'nun pembe kılıf�
 Su gece çimlerde yarım itiraf: "Ekin beni bir yerde gördü ve ben korktum"; teyzesi Esenyurt'ta. Son: 04:02 Remzi Usta arar; zarf geldi
 ("214"), kapıda Haydar Bey gece üçten beri oturuyor.
 
-### 6. Kuzey Gecesi (bolum6.js) — kafe, sokak, oda, gazino (disko)
+### 6. Işıklar Sönmeden (bolum6.js) — kafe, sokak, oda, gazino (disko)
 Fırında "214" zarfı: Ekin'in mektubu (iskelede babasını gördü, "üç metre yürüyemedim"; burs parasını hiç harcamadı; üçüncü madde
 kaldırıldı; "İlk gün bana bağcık bıraktın") ve içinde bantlı "Babama" zarfı — ne zaman verileceğine oyuncu karar verecek.
 Şafakta Moda Kahve'de Su barista (moda_girdi: Su "Esenyurt'tan iki otobüs bir metrobüs" der). Mavi defter (delil burs_defteri):
@@ -107,7 +107,7 @@ Kuzey Gecesi: Sarp DJ, Gece Yarısı Treni remiksi; Fısıltı ilk kez canlı (2
 yansıması, köşesi kırık (delil sari_kilif, foto_incele). Kaldırımda Sarp (Ekin'in ilk isteği: "kimse dinlemezken konuşuyorsun").
 Durakta ağlayan Barış (ekranda siyah profil kare). Son: 03:40 Ekin yeni numaradan: "Yarın sabah altıda. Kadıköy iskelesi. İlk vapur. Yalnız gel."
 
-### 7. İlk Vapur (bolum7.js) — sokak, iskele, vapur, vapur_guverte
+### 7. Şafak Seferi (bolum7.js) — sokak, iskele, vapur, vapur_guverte
 Taksici (ilk vapur hikâyesi). Ekin iskelede: saçlarını kendisi kesmiş, ayakkabısında kahverengi bağcık, Profesör anahtarlığı.
 Vapurda öğrenci Ekin'i çekmeye çalışır (kamera_*). Ekin'in anlattıkları: annesi şubatta böbrek, diyaliz; babası fabrikadan çıkarıldı;
 nisanda kayıt donduruldu. TERS KÖŞE: gittiği gecenin üçüncü gecesi fırından danışmayı aradı; Nurten Abla onu Kuzguncuk'taki kız
@@ -120,7 +120,7 @@ Dönüşte iskelede Haydar Bey; Ekin yürüyemez (ittin: koşar; birlikte_yurudu
 03:17: gazete kupürüyle "Babası bu hafta Kadıköy'de bir pansiyonda" (düzenlenmemiş, telaşsız: metni ihbarcı yazdı, Barış yalnızca
 son satırı ekledi — Su'nun ikinci ihbarı; korkusu: Ekin ve oyuncu onu Moda'da gördü). 04:31 pansiyon arar: Haydar Bey düştü, ambulans.
 
-### 8. Haydarpaşa (bolum8.js) — hastane, okul, kafe, oda
+### 8. Yüze Söylenmeyen (bolum8.js) — hastane, okul, kafe, oda
 Haydar Bey gözlemde (hipertansif kriz); köyden kuzeni Mehmet Amca gönderiyi yollamış. "Yüzüne söylenmeyen laf sırtına yük olur."
 Ekin gelir (nurten_haber: Saniye Hanım'la), uyuyan babasının elini tutar; akşam baba uyanır: "Saçın kısa olmuş." Köy telefonu (koy_*).
 Bekleme salonunda Su; arşivde "Moda 05:02 #sabahrutini", vitrinin camında önlüklü Ekin (delil su_firin; arsiv_gor/su_sor).
@@ -133,7 +133,7 @@ Sabah: dilekçe tamam (vakfa ödeme planı + dekontlar), "Cuma 10:00. Dekanlık.
 Fısıltı'dan DM: "Yarın gece 03:17'de son gönderim... herkezin sırrı... Durdurmak istersen beni bul."
 Not (test süresi): sonraki bölümlerde önceki bayraklara gönderme az ve tekrar eden bayraklarla yapılmalı (durum uzayı büyüyor).
 
-### 9. 03:17 (bolum9.js) — oda, kafe, bahce, apartman
+### 9. Üçü On Yedi Geçe (bolum9.js) — oda, kafe, bahce, apartman
 Profesör bir yavru verdi. Moda Kahve'de Su (son günü, istifa): annesi babası Almanya'da ayrı; fırın fotoğrafını kendisinin çekip
 yolladığını itiraf eder; Ekin ihbarını söylemez ("yarın"). Çimlerde Ilgaz+Sarp ile plan (plan_tuzak/kanit/nobet). Gece 01:10 Ekin
 hastaneden arar (babası da gençken fırında çalışmış; "kimseyi kırma"). Nurten Abla gece nöbeti; bulmacanın son kelimesi MAHREM.
@@ -144,7 +144,7 @@ ihbarcının kim olduğunu bulmuş ama son gönderiye yazmamış. Hesap kararı 
 sifre_aldi (şifre peçetenin arkasında). Ilgaz: Barış'ı o gece kutuyu çekerken görmüş, susmuş. Şafakta sabah_ilgaz/sabah_sarp/sabah_yalniz.
 Son: anonim_1903 Barış'a: "Ben kendim söyleyeceğim. Bugün saat onda. Dekanlığın önünde." Su grupta: "Bir şey söylemem lazım. Herkese."
 
-### 10. Oda 214 (bolum10.js, sonlar.js) — okul, kafe, bahce, oda (final)
+### 10. Herkesin Önünde (bolum10.js, sonlar.js) — okul, kafe, bahce, oda (final)
 Dekanlık koridoru: Su gelir. isim_ben → delil_su_firin ve delil_dm_dil ikisi de varsa oyuncu ismi kanıtla koyar (j0k), yoksa Su
 kendisi söyler (j0z). Su: "anonim_1903 benim" (1903: annesinin Almanya'daki apartman numarası); Ekin'i, fırın fotoğrafını, pansiyonu
 o yazdı; hesabı siler. Ekin: "Korkan birini yazmam... yine seni yazmayacağım." (su_ekine/su_savun/su_ifsa). Komisyon (Gülay Hoca):

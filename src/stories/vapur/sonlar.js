@@ -1,4 +1,4 @@
-// Son Vapur’un sonları. Sezon uzatmasıyla hepsi 10. bölümde ("Son Sefer") kullanılır; bolum10.js bunları aynı kimlikle
+// Birinci Mevki’nin sonları. Sezon uzatmasıyla hepsi 10. bölümde ("Son Düdük") kullanılır; bolum10.js bunları aynı kimlikle
 // düğüm olarak koyar. Kimlik, ad, ödül ve son türü ilk sezondakiyle aynı; metinler on bölümlük sezona göre yeniden yazıldı.
 // Koşullar:
 //   v_tam     (klasik)   Nazlı’yı suçla ve üç kilit delili sırayla göster: zamanli, noktali_virgul, ilk_cumle.

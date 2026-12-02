@@ -1,4 +1,4 @@
-// Üçüncü Basamak · sonlar (10. bölümde; kayıt anahtarları eski sürümlerle aynı).
+// Yirmi Bir Vuruş · sonlar (10. bölümde; kayıt anahtarları eski sürümlerle aynı).
 // e_misafir, e_basamak, e_vapur eski kısa hikâyeden; e_gunisigi, e_kayikhane 3 bölümlük mini diziden; e_beton sezonla eklendi.
 // Koşullar 10. bölümün final kararında (bolum10.js, j9): e_gunisigi cozum>=2, e_kayikhane salih>=4, e_beton cozum<1.
 

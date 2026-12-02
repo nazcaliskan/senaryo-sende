@@ -1,4 +1,4 @@
-# Fincandaki Büyü · yazılmış bölümler, bayraklar ve kanon
+# Sihr-i Fincan · yazılmış bölümler, bayraklar ve kanon
 
 Yeni bölüm yazan önce bunu, sonra `docs/YAZIM_REHBERI.md`'yi ve önceki bölüm dosyalarını (`src/stories/fal/`) okur.
 Her bölüm bitince özetini, bayraklarını ve kanona eklediği ayrıntıları buraya ekler.
@@ -24,17 +24,17 @@ iliskiler: kaan, ece (kalp), arda (kalp, 4. bölümden).
 7. Cezvede pişen kahve soğuyana kadar cezvenindir; termosta ne kadar kahve varsa o kadar dilek.
 (4. bölümden itibaren eklenenler aşağıda, bölüm notlarında.)
 
-## 1. Bölüm · On Altı (bolum1.js)
+## 1. Bölüm · Bakır Cezve (bolum1.js)
 Yaş günü gecesi anneanne bakır cezveyi ve keseyi verir (kesede bir fincan, bir boş yuva). Ece'yle ilk dilek; Kaan ve Defne ile tanışma; matematik sınavı (konferans salonu); seçme; bahçede Kaan 1974 fotoğrafını gösterir (Saniye ve Nermin). Bitiş: oyuncu "hayır" diyemez.
 Bayraklar: bedeli_sordu / inanmadi / harfleri_gordu; ece_biliyor / ece_bilmiyor; dilek_sinav / dilek_ses / dilek_dikkatli; tasinma_acik / ters_cevirdi; pencere / anne_ayar; kaan_flort / kaan_supheli / ece_tanisti; defne_soruldu / defneden_kacti / kuzen_ogrendi; durust / hepsini_yazdi / kaana_not; duet / isaret / kaan_pesinde; foto_sende / anneye_sadik.
 Deliller: harfler (sapta S ve N, aralarında ortasından çizik kalp), ikiz_fincan, eski_fotograf.
 
-## 2. Bölüm · Kelimesi Kelimesine (bolum2.js)
+## 2. Bölüm · Bedeli Olan Dilek (bolum2.js)
 "Hayır"sız cevap; anneannenin itirafı (1974: "Nermin hiç gitmesin" dileği; Nermin'in fincanı havada dönüp ona geri düştü; anneanne o gece bir kelime kaybetti: özür); pazartesi Defne; Ece için ikinci dilek (dilek_titreme/dilek_korku: oyuncu "Ece" adını da kaybeder); ikiz fincanda Defne'nin yazısı; genel prova; Nermin'in kapısı; cezve kaybolur (Defne aldı).
 Kanon: camlı dolaptaki eski programda "Kapanış şarkısı: Saniye ve Nermin", ikinci adın üstü kurşun kalemle çizilmiş (kim çizdi, bilinmiyor). Fotoğrafın arkasında gösteri tarihi = bu cumartesi, elli yıl arayla. Nermin: gösteri sabahı bavul kilidi bozuldu, bilet kayboldu, babasının arabası yolda kaldı. Nermin fincanı Saniye'ye "ona ulaşsın diye" fırlattı.
 Bayraklar: olmaz / sahte_cezve / nermin_sozu; ceket / kaan_neden / ece_aradi; anne_kelime / anneye_kizdi / sarildi; defne_takas / ece_kalkan / sustu; dilek_titreme / dilek_korku / dileksiz; defneye_yazdi / izi_sildi / kaana_gosterdi; geri_aldi / birakti / kabin; nermine_soz / bulusma_fikri / kaan_sorgu; anneye_anlatti / kaana_yazdi / eceye_yazdi.
 
-## 3. Bölüm · Okul Gösterisi (bolum3.js)
+## 3. Bölüm · Perde Açılırken (bolum3.js)
 Anneannenin son kuralı (6 ve 7); okul yolu; Defne "ben" diyemiyor; Nermin saat beşte; kulis, Ece; gösteri: salon yalnızca Defne'yi dinliyor; gösteri durdurulur; kuliste Defne fincanı çevirdi ama telve kurumuş; kese ve termos oyuncuda; yokuş; yeşil kapı, iki eski arkadaş (anne_geliyor ise). Gösteri yeniden başladı, Ece kapanış şarkısını söylüyor.
 Bayraklar: anne_geliyor / tek_basina; kaanla_plan / eceyle_plan / yalniz_plan; kahve_sozu / boncuk / flort_kacti; defne_ben / dolap; ece_her_sey / ece_habersiz / gitme_dedi; isik_kesti / yazi_perdede / alarm; zorla / defne_ortak / kaanla_aldi (+ hepsinde fincan_bizde); ozur_yazi / ozur_sen / kapi_sustu.
 UZATMA: 3. bölümün son kararı ve sonlar 10. bölüme taşındı. c8 artık `son: true`: oyuncu termosu iki fincana boşaltırken yokuşun dibinde siyah eski bir araba durur; gümüş cezveli Lâl Hanım iner, cezvesini kaldırınca termos buz kesilir (kahve soğudu, artık cezvenin değil). "Elli yıllık hesap bir termosla kapanmaz." Saniye'ye: "Kelimen hâlâ bende." Oyuncuya bir kart bırakır (Gümüş Fincan Gazinosu). Ece'nin şarkısı yüksek yerde kesilir.
@@ -49,7 +49,7 @@ e4 İnce Ayar (klasik, Sönmüş Nota), e5 Telvede İki Harf (klasik, Mineli Fin
 - Ece'nin taşınması: Ece gösteri gecesi Köpük'te pirinç cezveden içip "Taşınmamız ertelensin" dedi (süre söylemedi). Kamyonet gelmiyor, işler bozuluyor; Ece ikinci bir Nermin olma yolunda.
 - Kaan: Lâl Hanım onu bu mahalleye cezveyi getirmesi için yollamıştı (karşılığında Nermin'i serbest bırakacaktı). 6. bölümde ortaya çıkar.
 
-## 4. Bölüm · Gümüş Fincan (bolum4.js) — YAZILDI
+## 4. Bölüm · Raftaki Şişeler (bolum4.js) — YAZILDI
 Pazar. Anneanne: Ocak = yedi cezve ailesi; bakır yapar, pirinç bekletir, döküm unutturur, gümüş saklar (biri camdan, biri topraktan, biri "hiç konuşmaz"). Kayıp kelimeler gümüşe çöker. Kalbi sapa anneanne Nermin'in saç tokasıyla kazıdı; ortadaki çiziği o atmadı (bir sabah oradaydı). Lâl = dilsiz.
 Ece'nin apartmanı: koliler ("Ece kırılır" yazan koli, Ece'nin el yazısı), kamyonet yolda kaldı, İzmir'deki evin borusu patladı, babanın arabası çalışmıyor; babası pazartesi İzmir'de işe başlayacaktı. Ece cumartesi saat beşte Köpük'te pirinç cezveden içti: "Taşınmamız ertelensin" (süre yok).
 Köpük: sahil yolunun çarşıya döndüğü köşe, camda köpük bulutu, beş masa, duvarda on biri yedi geçe durmuş saat (Arda'nın babaannesi o saatte dilek tuttu), rafta yüzlerce fincan, ortada sapında kırmızı kurdele olan pirinç cezve. Arda: 17-18, kızıl kahverengi önlük, bilekte kahve lekesi, kıvırcık; gülüşü yana kayar; "orta kahve = dengeli". Pirinç: bedel dilek bitince, o güne kadar söylenmeyen en önemli kelime; dilek dileyen kendi ağzıyla "yeter" deyince biter. Babaannesinin bildiği adam düğününü erteledi, kırk yıl nişanlı kaldı.
@@ -63,7 +63,7 @@ Bayraklar: anneye_kart / karti_sakla / ocak_soru; ece_kizdin / ece_sarildin / ec
 Deliller: kartvizit (d1 düğümü), sise_ozur (sise_gordu).
 Zaman çizelgesi: 4 pazar; 5 pazar gecesi-pazartesi; 6 salı-çarşamba; 7 perşembe; 8 cuma (Hoca'nın büyüsüz sınavı); 9 cumartesi; 10 yedinci gece (pazar gecesi... pratikte cumartesi gecesinden pazara).
 
-## 5. Bölüm · Pirinç (bolum5.js) — YAZILDI
+## 5. Bölüm · Söylenmeyen Kelime (bolum5.js) — YAZILDI
 Pazar gecesi sahil yolu (iskele, tek lamba, balıkçı): Kaan, Lâl Hanım'ın geçen kış Ankara'daki evlerine geldiğini, bir teklif yaptığını, ondan sonra babaannesine taşındığını söyler (kaan_zorla ise: "Bakır cezveyi getirirsem babaannemi bahçeden çıkaracaktı. Gümüş bir çizgiyi silebilirmiş." "Gerisi daha kötü."). Simitçi bayat simit verdi; Kaan büyük yarısını uzattı.
 Pazartesi okul: kimse gösteriyi hatırlamıyor (panoda "Başarılı bir akşam"). Nurhan Hoca: döküm anı alır (dilek tutan bir anı kaybeder); 17 yaşında "unutayım" diye diledi, ne unuttuğunu da unuttu, kırk yıldır her sınav kâğıdına aynı birine dört dize yazıyor; annesi Ocak'ın defterini tutardı, şimdi o tutuyor ("Döküm hatırlar ki herkes unutabilsin"); 1974 sayfasını ÇARŞAMBA okuldan sonra gösterecek. (hocadan_kac ise defteri sıraya bırakıp "Çarşamba getirirsin" dedi.)
 Koridor: Kaan'ın dolabı bomboş, en üst rafta defteri ve bir Gümüş Fincan kartı (kart_kaana değilse: Kaan'ın KENDİ kartı). Dolap şifresi 777 (bilerek gösterdi). Kaan döküm kahvesini içmedi, kabindeydi, her şeyi hatırlıyor.
@@ -75,13 +75,13 @@ Gece: anneanne ilk kez evin önündeki basamakta oturuyor (annesi otururdu); "Bu
 BİTİŞ: Ece'nin annesi Mert'i alıp İzmir'e (teyzesine) gidiyor; Ece babasıyla kalıyor. "Taşınmamız ertelendi. Annemin taşınması ertelenmedi." Sabah yedide yokuşun dibinde veda.
 Bayraklar: kaan_bekle / kaan_zorla / alin_alina; hocaya_guven / hoca_siir / hocadan_kac; eceyle_defne / eceyi_sec / uc_kiz_foto; ece_sor / ece_sorma; arda_randevu / arda_dost / ece_arda; yeter_simdi / yeter_bekle / soylenmeyen; nermine_ugra / eve_don / kaanla_yuru; anneye_ocak / anneyi_koru.
 
-## 6. Bölüm planı · Ocak Defteri
+## 6. Bölüm planı · Elli Yıllık Sayfa
 Kaan'ın "gerisi": 2. bölümdeki genel provada (k7) ışıkları yarım saniye söndüren Kaan'dı (Lâl'in mesajıyla); Defne çantayı o anda aldı. Lâl, Defne'ye de not yollamıştı ("Fincanının ikizi bakırdan doluyor. Bir kere dile; baksın sana."). Lâl'in amacı (10. bölümde tam açılır): bakır cezveyi Ocak yoluyla gümüşün emanetine almak; çünkü gümüş, kendi bekçisinden aldığı adı geri veremez, yalnızca bakırın "söylenen olur"u verebilir: Leman adını geri istiyor.
 Ocak defteri 1974 sayfası: "Bakır · Saniye · 'Nermin hiç gitmesin.' Bedel: özür. Gümüşe çöktü." Altındaki ikinci kayıt yırtılmış; yırtığın kenarında gümüş mürekkep. Kenarda Hoca'nın annesinin notu: "Üçüncü kız kuliste ağladı."
 Hoca'nın kaydı: "Döküm · Nurhan · 1984 · 'Rıza'yı unutayım.'" Her yıl "R." imzalı kartpostal gelir.
 Bitiş: Kaan kendi en değerli kelimesini (oyuncunun ADI) Lâl'e verip oyuncunun "hayır"ını geri aldı. Oyuncu bir hafta sonra ilk kez "Hayır" der; Kaan sesli mesajda adını söyleyemez.
 
-## 6. Bölüm · Ocak Defteri (bolum6.js) — YAZILDI
+## 6. Bölüm · Elli Yıllık Sayfa (bolum6.js) — YAZILDI
 Salı 07.00 yokuşun dibi: Ece'nin annesi ve Mert teyzenin kocasının beyaz İzmir plakalı arabasıyla gitti. Mert parola için cama iki kısa bir uzun vurdu; mert_parola ise kalesinin kapısı olan mavi terliği oyuncuya verdi ("Ablam içine girsin diye").
 Arka merdiven (spor salonu yanı, kırık cam bantlı): Kaan'ın tam itirafı: Lâl geçen kış Ankara'daki kapılarını çaldı; adını ve doğum gününü o verdi; provada Lâl'in mesajıyla ışıkları yarım saniye söndürdü, Defne çantayı aldı; döküm içmedi ("Unutmak istemedim. Seni."). Lâl'in mesajlarını defterine kopyalayıp oyuncuya verdi; son mesaj: "Kelimeye kelime, çocuk. Herkesin bir fiyatı var. Seninki ne?" Vitrinlerde Lâl'in arabasını arıyormuş.
 Okul kapısı: Arda bisikletle ıhlamur getirdi (Ece için). Köpük'te gizli toplantı (kapıda "Tadilat"), altı sandalye: Ece, Defne, Arda, Kaan, oyuncu, bir boş. Lâl Defne'ye imzasız gümüş mürekkepli not yollamıştı: "Fincanının ikizi bakırdan doluyor. Bir kere dile; baksın sana." Arda: "Elli yıldır kelime biriktiren biri kendi kelimesini arıyordur." ekip_hep: kâğıt (Ece: Korkuyorum; Arda: Ben de; Kaan: karalanmış bir ad, altında O harfi; Defne: Babaannemin bana bakmasını istiyorum). Toplantı sonunda Defne fincanını geri aldı (zaten almadıysa). Köpük'ün önünde kuzenler kavgası (bariyer).
@@ -90,11 +90,11 @@ Anneanne ilk kez yokuşa indi (fırın, yarı yol); ayakkabılar. Cumartesi Ocak
 BİTİŞ: Pervazda boş şişe "hayır"; oyuncu yeniden HAYIR diyebiliyor. Kaan kelimeye kelime olarak oyuncunun ADINI verdi; artık söyleyemiyor; ona "Orta" diyor.
 Bayraklar: mert_parola / ece_anne_konus / ece_yaninda; kaani_affet / kaana_kiz / kaana_neden; yanak / el_sik / yuru_git; ekip_sen / ekip_defne / ekip_hep; kuzen_baris / defne_yaninda / kuzen_kendi; yirtik_sayfa / anne_kaydi / hoca_kaydi; hocaya_okudu / hocaya_okumadi; anneyi_indir / anneyi_cikar / anneyi_izle; telveye_yaz / telveye_bak.
 
-## 7. Bölüm planı · Kelimeye Kelime (perşembe)
+## 7. Bölüm planı · İlk Hayır (perşembe)
 Okul arşivi (bodrum, 'mahzen'): 1974 asıl program: "Kapanış şarkısı: Saniye ve Nermin. Fotoğraflar: Leman Sarraf." Leman okulun fotoğrafçısı, hep kadrajın dışında. Film negatifleri: kuliste ağlayan, elinde küçük gümüş cezve tutan bir kız (Leman). Akşam iskelede büyüsüz ateş (Arda'nın yürüyüşü herkese dönüşür). Gece Nermin çizgiyi geçmeye çalışır, düşer; ambulans (bitiş).
 Çözüm notu: anneannenin programındaki Nermin adının üstünü kurşun kalemle SANİYE kendisi çizdi (suçluluk; kırmızı ringa). Kalbin ortasındaki çizik ve defterin yırtık sayfası: Leman (gümüş). Leman'ın dileği: "Saniye ile Nermin hiç barışmasın." Bedeli: kendi adı.
 
-## 7. Bölüm · Kelimeye Kelime (bolum7.js) — YAZILDI
+## 7. Bölüm · İlk Hayır (bolum7.js) — YAZILDI
 Perşembe. Oyuncu herkese "hayır" diyor (simitçi: "Hayır diyen müşteriye bedava"). Kaan oyuncuya "Orta" diyor; herkesin adını söyleyebiliyor, bir tek oyuncununkini değil. Kaan'ın anlattığı: gazinoda kendi eliyle etiket yazdırdı; her gece yatmadan "İyi geceler" + oyuncunun adını söylüyordu.
 Nurhan Hoca çarşambayı hatırlamıyor ("Dün sana bir şey mi anlattım?"); yeni dizesi: "Bisiklet zili değil, bir ıslık; kimin ıslığı, bilmem."
 Ece'nin babası kolileri açtı; "Ece kırılır" kolisinde annesinin fincanları, biri kırık. Mert'in kalesine dokunmadı. Babası annenin yanına gitmeye kalktı; depo dolu olduğu halde otoyol girişinde benzin bitti ("Bu evde bir şey var. Ben deliriyorum.").
@@ -106,10 +106,10 @@ Gece: Nermin bastonsuz çizgide ("Saniye yarı yola indi; ben de"), bahçedeki e
 Bayraklar: adimi_geri / orta_kalsin / kaana_sitem; arsiv_defne / arsiv_ece / arsiv_hep; program_al / negatif_al / telefonla_cek; lale_acima / lale_ofke; ece_babaya / ece_kafede / ece_yalniz; anneye_leman / leman_sakla; ates_kaan / ates_arda / ates_ece; opucuk / cumartesiden_sonra / hayir_dedin; nermine_bekle / nermine_el / kaani_uyar.
 Deliller: program_1974, negatif.
 
-## 8. Bölüm planı · Hastane (cuma)
+## 8. Bölüm planı · İki Sandalye (cuma)
 Hastane (Saniye ile Nermin aynı odada, iki sandalye), okulda büyüsüz sınav, hastane kantininde Ece-Arda, gazinoda Lâl ile yüzleşme, gece Nermin eve getirilir (doktorlar bir şey bulamaz). BİTİŞ: anneanne keseyi alıp gece Nermin'in mutfağında bakır cezveyle diler: "Nermin uyansın." Nermin uyanır; anneannenin bedeli o gün en çok söylediği kelime: "kuzum". Artık oyuncuya kuzum diyemez.
 
-## 8. Bölüm · Hastane (bolum8.js) — YAZILDI
+## 8. Bölüm · İki Sandalye (bolum8.js) — YAZILDI
 Cuma. Hastane koridoru, otomatta "orta yok". Nermin'in nabzı her saat düşüyor, biri pencereyi (kuzeye, eve doğru) açınca düzeliyor. Hemşire odaya iki sandalye koymuş. Anneanne gece ikiden beri kapıda; içeri girdi; "özür"ü deneyip diyemedi. sarki_soyle: nakarat, monitör yükseldi; kagit_uzat: anneanne yazmadı ("Yazarsan gider"), boş kâğıdı Nermin'in avucuna koydu.
 Konferans salonunda büyüsüz sınav; en arka sandalyede "L. S." kazınmış fotoğraf makinesi kapağı (Lâl her yıl gösteriye gelip en arkadan fotoğraf çeker). Hoca'nın cep defteri: "Bakırlıya güven. Cumartesi Ocak'ta onun yanında dur. Rıza'yı sorma, unut. Ama ıslığı unutma. N." hoca_yaninda / hoca_ortada.
 Kantin: Ece yarın Ocak'ta "yeter" diyecek; önce yedinciyi söyleyecek. arda_cesaret: Arda itiraf: Ece'ye pirinçten kahveyi "gitmeni istemedim" diye yaptı, fincanı o tuttu. Ece'nin babası: "Kolileri bir daha açmayacağım. Sizi bekleyeceğim." Lâl hemşireye kart bırakmış: "Bakırın kızı, bu akşam yedide. Yalnız gel ya da gelme. L."
@@ -125,7 +125,7 @@ Gümüşün mahzeni gazinonun altında; yırtık sayfa orada: "Gümüş · Leman
 Ocak, Nermin bahçeden çıkamadığı için yokuşta, yeşil kapının önünde toplanır (3. bölümdeki "Ocak sana gelir").
 e7 (YENİ, buruk) "Kelimeye Kelime": oyuncu kendi bir kelimesini gönüllü verip herkesin kelimesini ve Leman'ın adını geri getirir.
 
-## 9. Bölüm · Kuzum (bolum9.js) — YAZILDI
+## 9. Bölüm · Vedasız Gidilmez (bolum9.js) — YAZILDI
 Cumartesi şafağı Nermin'in mutfağı. Nermin'in dileği açıldı ("Saniye beni hiç unutmasın", bedel "elveda"; "Vedasız gidilmez"). adimla_seslen: anneanne oyuncunun adını ilk kez söyledi (adı o koymuş). Yedinci masa fincan ailesinin; Nermin'in annesi fincanla Ocak'a giderdi; Defne fincan ailesi.
 Köpük: saat yürüyor (amca_soyle) ya da tezgâhta (amca_birak). Arda'nın annesi (yana kayan gülüş, bilekte kahve lekesi) Ece'nin fişini bıraktı: saat 17.11, "Ece. Ağlıyordu. Ücret alınmadı." Gazinonun mahzen kapısı arka avluda, yeşil, sarmaşıklı. Defne Ocak'ta konuşmak istedi (defne_konussun / defne_sus / defne_birlikte; kronometre üç dakika).
 Sahil: Ece bütün simidi kendine yedi ("yedincinin bir parçası"); babasına İzmir'de başka iş ihtimali. Ece yedinci kelimeyi yeter demeden hemen önce söyleyecek; yanında kim: ece_ben_yaninda / ece_arda_yaninda / ece_mert. Ece bağcığın öbür yarısını verdi ("İkisini birleştir. Bir şey bağla.").
@@ -135,6 +135,6 @@ BİTİŞ: Ocak yokuşa geldi: yedi fener; Lâl (gece mavisi elbise, orkide), Ard
 Bayraklar: adimla_seslen / kuzum_geri / anneye_sitem; plan_mahzen / plan_ocak / plan_lal; defne_konussun / defne_sus / defne_birlikte; ece_ben_yaninda / ece_arda_yaninda / ece_mert; kuzum_sisesi / yirtik_kayit / eli_bos; lale_soz / lale_hesap / lale_ret; kaanla_yokus / kaana_not2 / kaan_bekle2; yelek_giy / yelek_anneye / terlik_cepte.
 Ece'nin yedinci kelimesi (10. bölüm): "kardeşim".
 
-## 10. Bölüm · Fincandaki Büyü (bolum10.js) — YAZILDI (sezon finali)
+## 10. Bölüm · Telve Kurumadan (bolum10.js) — YAZILDI (sezon finali)
 Ocak yokuşta. Cam cezveli yaşlı adam, kırık toprak cezveyi mendilde getiren kadın. anne_arkada / anne_yaninda; Defne kendi dileğini Ocak'a anlatır (2:41), defne_affet / defne_ceza (bir yıl Ocak kâtibi) / defne_ben_iste (Defne "bu kişi"yi verip "ben"i geri alır). Gizem: suclu_anne / suclu_nermin / suclu_leman / suclu_kanit (delil_leman_kaydi ile; Nurhan defteri tamamlar). Lâl itiraf eder. Ece yedinci kelimeyi söyler ("Kardeşim. Sen benim kardeşimsin.") ve "Yeter" der; pirinç bir şey bulamaz; kırmızı kurdele çözülür; babasına İzmir'den iş, yarın sabah yola çıkıyorlar. ece_git_de / ece_kal_de / ece_bilir. Kaan: kaan_masada (bağcığın iki yarısı bileğinde düğümlenir) / kaan_yanimda. Lâl'in son teklifi: lal_yok / lal_ocaga / lal_anlasma. Nermin'in mutfağında son cezve: cezve_defne / cezve_anne / cezve_sen; kronometre on iki dakika (soğuma).
 Son karar (m7): e4 if anne_yaninda; e5 if kaan>=4; e1 if ece_bilir; e7 if lal_anlasma; e3, e2, e6 her zaman. Sonların metinleri sezona göre yeniden yazıldı; e7 "Kelimeye Kelime" (buruk, ödül "Adsız Şişe"): Leman adını geri alır, oyuncu kendi adını verir, bütün şişeler sahiplerine döner.

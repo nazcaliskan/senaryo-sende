@@ -10,8 +10,8 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-// Barış Masası · sezonluk dizi (10 bölüm). Eski kısa hikâye src/stories/racon.js'ten büyüdü; sonlar (e1-e6) aynı
-// anahtarla korunur, e7 yeni. Sonlar sonlar.js'te; 10. bölümde ("Ezan") kullanılır. Kanon ve bölüm notları: docs/RACON_KANON.md.
+// Hesab-ı Kehribar · sezonluk dizi (10 bölüm). Eski kısa hikâye src/stories/racon.js'ten büyüdü; sonlar (e1-e6) aynı
+// anahtarla korunur, e7 yeni. Sonlar sonlar.js'te; 10. bölümde ("Tespih Masada") kullanılır. Kanon ve bölüm notları: docs/RACON_KANON.md.
 //
 // Gizem 1 (tespih): Tahsin (Şahin Reis'in kardeşi, kâtip) ışıklar söndüğünde ipi gümüş puro makasıyla kesti, lavabo
 //   koridorunda Rüstem'e (Kadir Baba'nın yeğeni) verdi. Rüstem tespihi Cevdet'in yem kabına gömdü, bir taneyi oyuncunun
@@ -31,7 +31,7 @@ import { sonlar } from './sonlar.js';
 //   anlatıcı ağzından.
 // YENİ MEKÂN YOK: gazino, gazino_ust, mahzen, sokak, iskele (Eski Ambar'ın içi dahil), vapur, vapur_guverte, hastane,
 //   resmi_daire (karakol), bahce ve oda (Kumru Ada'daki köşk), gazino_bahce.
-export default { id: 'racon', ad: 'Barış Masası', tur: 'Mafya draması', sure: 'sezonluk dizi · 10 bölüm', renk: '#e0584f', set: 'gazino',
+export default { id: 'racon', ad: 'Hesab-ı Kehribar', tur: 'Mafya draması', sure: 'sezonluk dizi · 10 bölüm', renk: '#e0584f', set: 'gazino',
   ozet: 'Eski bir gazino, yirmi yıllık kavgayı bitirecek bir masa ve ışıklar söndüğünde kaybolan kehribar bir tespih. Sen Kadir Baba’nın sağ kolusun. Sabah ezanına kadar hırsızı bulamazsan, hırsız sen olacaksın.',
   cast: {
     kadir: { ad: 'Kadir Baba', renk: 0x16161c, sac: 0xb9b6b0, ek: ['biyik', 'kravat'] },
@@ -75,14 +75,14 @@ export default { id: 'racon', ad: 'Barış Masası', tur: 'Mafya draması', sure
   },
   sonlar,
   sezonlar: [{ ad: '1. Sezon', bolumler: [
-    { ad: 'Masa', ...bolum1 },
-    { ad: 'Racon', ...bolum2, cast: cast2 },
-    { ad: 'Sabah Ezanı', ...bolum3, cast: cast3 },
-    { ad: 'Kül', ...bolum4, cast: cast4 },
-    { ad: 'Kakım Kürk', ...bolum5, cast: cast5 },
-    { ad: 'Maça Kızı', ...bolum6, cast: cast6 },
-    { ad: 'Yangın Yeri', ...bolum7, cast: cast7 },
-    { ad: 'Kumru Ada', ...bolum8, cast: cast8 },
-    { ad: 'Kâtip', ...bolum9, cast: cast9 },
-    { ad: 'Ezan', ...bolum10, cast: cast10 }
+    { ad: 'Yirmi Yıl Sonra', ...bolum1 },
+    { ad: 'Ezana Kadar', ...bolum2, cast: cast2 },
+    { ad: 'Kırk Dakika', ...bolum3, cast: cast3 },
+    { ad: 'Beyaz Vapur', ...bolum4, cast: cast4 },
+    { ad: 'Kırk Bir Yıl Önce', ...bolum5, cast: cast5 },
+    { ad: 'İşaretli Kart', ...bolum6, cast: cast6 },
+    { ad: 'İki Kilit, İki Anahtar', ...bolum7, cast: cast7 },
+    { ad: 'Adaya Giden Motor', ...bolum8, cast: cast8 },
+    { ad: 'Oyma Sandalye', ...bolum9, cast: cast9 },
+    { ad: 'Tespih Masada', ...bolum10, cast: cast10 }
   ] }] };

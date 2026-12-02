@@ -1,4 +1,4 @@
-# Üçüncü Basamak (id: gece) · kanon, bayraklar, sezon planı
+# Yirmi Bir Vuruş (id: gece) · kanon, bayraklar, sezon planı
 
 Önce bunu, sonra `docs/YAZIM_REHBERI.md`'yi ve önceki bölüm dosyalarını oku. Her bölüm bitince özetini ve bayraklarını buraya ekle.
 
@@ -50,19 +50,19 @@
 e_gunisigi (klasik, Kirkit) `cozum>=2` · e_kayikhane (buruk, Kaptan Şapkası) `salih>=4` · e_misafir (klasik) · e_basamak (sapma) ·
 e_vapur (karanlık) · YENİ e_beton (karanlık, "Beton", Gümüş Çakmak) `cozum<1`.
 
-## 1. Bölüm · Birinci Gece
+## 1. Bölüm · Basma Sakın
 İlk akşam, kural, Kerem, piyano, 21 vuruş ve nota, Feride, tepsi, basamağın altındaki kutu ("Yeni gelen basmadı. İyi. Adı ne?").
 Bayraklar: kurali_sordu/soz_verdi/alay_etti · satisi_sordu/kerem_yaka/piyano_caldi · oda_bakti/mutfak_bakti/el_salladi ·
 ilk_gece_indi/ilk_gece_komsu/piyanoya_bakti/tel_buldu · atladi/carpiya_bakti/geri_cikti · geri_dondu/feridede_kaldi/nermini_sordu ·
 yolunu_kesti/cay_koydu/salihi_izledi · kereme_anlatti/kereme_yalan/kerem_davet · basamagi_kaldirdi/feride_tanik/iz_birakmadi.
 
-## 2. Bölüm · Feride'nin Anlattıkları
+## 2. Bölüm · Duvarın Ardındaki Ses
 Kutuya cevap, 1996 gecesi, halı, Kerem'in dosyası, çiydeki izler, Salih'in mektubu, tepsiyle yazışma, duvarın ardındaki ses adını söyler.
 Bayraklar: adini_yazdi/soru_yazdi/bos_birakti · haliya_bakti/salihi_sordu/gordugunu_sordu · inandi/feride_suphe/el_ele ·
 dosyayi_okudu/keremi_sordu/mimari_oyaladi · kayikhaneye_gitti/kulubeye_gitti/gece_feride · mektubu_aldi/salihe_guvendi/polis_dedi ·
 davet_yazdi/ikinci_bardak/tepsiye_dokunmadi · keremle_kaldi/ucu_birlikte/feridele_kaldi · duvara_vurdu/adini_soyledi/bekledi.
 
-## 3. Bölüm · Yedinci Gece (uzatmada değişti)
+## 3. Bölüm · Bir Haftanın Sonu (uzatmada değişti)
 Banka cüzdanı, Feride'nin feneri, taş kaplı kapı, Nermin, bahçe, iskele, şafakta salon. ESKİ final kararı (c8) ve sonlar 10. bölüme taşındı.
 YENİ BİTİŞ (c8, `son: true`, delil yabanci_iz): şafakta herkes salondayken tel titrer ("O tel benim değil"), aşağıda zil çalar; üçüncü
 basamakta tuzlu, büyük bir erkek ayakkabısı izi, yanında yeni bir tebeşir dairesi; iz dehlize gider, kürek sesi. Yokuşta siyah araba:
@@ -72,9 +72,9 @@ araliga_bakti/not_kaydirdi/zorladi · neden_sordu/esaret_sordu/deftere_bakti · 
 pencereye_el/nota_elle/sessiz_yildiz · yaninda_feride/yaninda_kerem/yaninda_salih.
 
 ## Sezon planı (4-10, ikinci hafta: 8-14 Kasım; imza 15 Kasım sabahı)
-4 Sekizinci Gün · 5 Kızlar Senedi · 6 Sarnıç · 7 Leman'ın Defteri · 8 Kerem'in Annesi · 9 Lodos · 10 On Dördüncü Gece.
+4 Yabancının İzi · 5 Kayıp Senet · 6 Havuzun Altında · 7 Kilitli Oda · 8 Piyanonun İçi · 9 Fırtına Öncesi · 10 On Dört Kasım.
 
-## 4. Bölüm · Sekizinci Gün (bolum4.js, yazıldı)
+## 4. Bölüm · Yabancının İzi (bolum4.js, yazıldı)
 Şafak: yabancı iz (44-45 numara güverte ayakkabısı, tuz, tıraş losyonu; dehlizde kesik halat, motor yağı). Tayfun gelir (çakmak, "kedi",
 "yirmi bir"i bilir, babası Necdet "hiç bağırmazdı"). Tapu: 1951 şerhi (Saadet Hanım, kız evlat; kenarda "1971'de malik değişikliği talebi,
 reddedildi"). Satış on beş kasım sabahına, noterle yalıda. Tayfun oyuncuyu bir hafta daha tutar; mahzene kilit ister. Mimar Orhan yarın gelecek,
@@ -87,7 +87,7 @@ serh_kopya/tayfunu_izledi/kereme_destek · tayfun_anahtar/kilide_hayir/kerem_soz
 nermine_soz (söz düğümü bileklerde)/nermini_zorladi/lemani_sordu · notu_saliha/notu_nermine/notu_sakladi · feride_l/feride_yakin/anneyi_sordu ·
 kerem_sofra/kerem_disarida/keremi_gonderdi.
 
-## 5. Bölüm · Kızlar Senedi (bolum5.js, yazıldı)
+## 5. Bölüm · Kayıp Senet (bolum5.js, yazıldı)
 Şafak: kuru havuzun ızgarası (sarnıcın ağzı), taze taş tozu; Salih: "Babam 'orada bir yemin var' dedi". Sarnıç: ızgaradan merdiven, yarıda demir
 parmaklık, ardında kuru sahanlık, sonra su. Orhan gelir (keten gömlek, lacivert güverte ayakkabısı, balık kılçığı taban, mavi tozlu eller,
 Teras Mimarlık kartviziti mavi lekeli; planında havuzun altında "SARNIÇ, KURU KISIM"; mahzenin dış penceresini "içeriden görünmüyor" diye bilir).
@@ -102,7 +102,7 @@ Bayraklar: vurus_kaydi/sarnici_sordu/havuza_bakti · plani_gordu/orhani_yonlendi
 hamdiye_dogru/hamdiye_yalan/hamdiye_nermin · l_hali_aldi/sevimi_sordu/hamdiye_sordu · ikisini_cekti/ikisine_selam/eve_kostu ·
 feride_soyledi/birlikte_aradi/feride_bekledi · anahtar_aldi/anahtar_feridede/anahtar_kutuda · bagirdi/tas_atti/kayikhaneye_kostu.
 
-## 6. Bölüm · Sarnıç (bolum6.js, yazıldı)
+## 6. Bölüm · Havuzun Altında (bolum6.js, yazıldı)
 İsmail'in "Bahçe" defteri: 14 Kasım 1971 "Küçük hanım yok... Havuzun kapağı kilitli. Anahtar Necdet Bey'de"; Leman tezgâhı geçen yaz serin diye
 sarnıca taşıtmış, yirmi bir vuruş; ızgaradan ekmek; Necdet imza ister; 21 Kasım yedinci gece menteşeyi söküp kayıkla Çengelköy'e, "Rıza'nın evine".
 Kenar notu: "Anahtarı küçük hanıma verdim. Bir gün dönerse." Arka kapakta kroki (kubbenin köşesinde L'li kare). Necdet yedinci gece Ankara'daymış.
@@ -118,7 +118,7 @@ Bayraklar: defteri_okudu/salih_okudu/defteri_cekti · salihle_gitti/orhani_durdu
 tayfuna_defter/tayfuna_sus/tayfunu_kovdu · kerem_arastir/kerem_nobet/kerem_eve · nermin_kayik/telefon_salih/dokudu · yaklasti/nermin_icin_dondu ·
 tebesir_aldi/pusu/tanik_cagirdi · kovaladi/kapiyi_tuttu/adini_seslendi.
 
-## 7. Bölüm · Leman'ın Defteri (bolum7.js, yazıldı)
+## 7. Bölüm · Kilitli Oda (bolum7.js, yazıldı)
 İskele tahtasıyla sahanlığa geçilir; Leman'ın anahtarı küçük demir kapıyı açar (Salih: "Anahtar iki kere döner"). 1971 odası: demir karyola,
 teneke maşrapa, küçük tezgâhta iki basamaklı yarım halı (üçüncü yok), duvarda yedi çentik ve kayıkta iki çöp adam. Mavi okul defteri "Leman. 1971":
 14 Kasım Necdet kilitledi, payını yaz dedi (senet: ev kızlarındır); 15 tezgâh geçen yaz serin diye indirilmiş, annesinin öğrettiği 21 vuruş,
@@ -135,7 +135,7 @@ Bayraklar: feride_once/nermin_once/sen_once · feride_okudu/sen_okudun/nermin_ok
 kerem_yuzles/keremi_izledi/kereme_guven · orhani_sordu7/sevim_geldi/lavanta_aldi · tabani_gordu/orhana_hayri/feride_cekildi ·
 kuzen_bulusma/feride_gizli (mavi defter çalındı)/feride_sarildi · piyano_tahmin/zil_tahmin/tezgah_tahmin · kerem_affedildi/kerem_soguk/kerem_gorev.
 
-## 8. Bölüm · Kerem'in Annesi (bolum8.js, yazıldı)
+## 8. Bölüm · Piyanonun İçi (bolum8.js, yazıldı)
 Hırsızlığın sabahı (feride_gizli ise mavi defter de çalındı; değilse Nermin'in tezgâhında). Tayfun telefonda "eski fotoğraflar"ı sorulmadan bilir.
 Av. Zeynep Aral (Kadıköy, eski han, Kerem'in okul arkadaşı, ödevlerini yapardı, Kerem ona simit): Teras Mimarlık (2 yıl önce; Orhan %40, Tayfun %60,
 adres Tayfun'un Nişantaşı bürosu); TERAS teknesi şirkete kayıtlı, bağlama yeri Çengelköy; geçen ay üç gece Kuzguncuk açığında "motor arızası".
@@ -151,7 +151,7 @@ Bayraklar: feride_yalida/nermine_anlatti8/tayfunu_aradi · kayit_onayli/feride_h
 nazana_anlatti/nazan_tanik/nazana_feride · alacakaranlik/kendi_basina/sarki_calindi · ayakkabi_karsilasti/yazdirdi/orhani_kovdu8 ·
 kayik_hazir/kacis_yok/nermin_karar · feride_teras/kerem_piyano/uclu_sofra · feridenin_eli/keremin_omzu/yalniz_kaldi.
 
-## 9. Bölüm · Lodos (bolum9.js, yazıldı)
+## 9. Bölüm · Fırtına Öncesi (bolum9.js, yazıldı)
 13 Kasım, lodos. Duruşma: hâkim vasiyetin aslını 14 Kasım akşam altıya kadar ister; yoksa şerh kalkar. Tayfun: piyano taşıyıcıları 14 öğlen.
 Levha mekanizması: tel çekilince çekiç kalkar, pirinç yayı çeker, levha kayar; YALNIZCA aşağıdan çekilince. Yukarıdan zorlamak kilitler.
 Telin iki ucu halıcı düğümüyle bağlanacak (aşağıda Nermin, yukarıda biri). Şarkının son notası sessiz tuş; şarkı çalınınca levhanın ardında
@@ -167,7 +167,7 @@ Bayraklar: senede_odak/tayfuna_gitti/zeynebe_kostu · teli_onar/piyanoyu_zorla/s
 tasidi/elini_tuttu/dehlizden · defterler_kurtuldu/hali_kurtuldu/tel_baglandi · leman_anildi/mutfak_feride/merdiven_kerem ·
 plan_gece/plan_aksam/plan_sabah · yaliya_yalniz/kerem_isik/salih_uyandi.
 
-## 10. Bölüm · On Dördüncü Gece (bolum10.js, yazıldı · final)
+## 10. Bölüm · On Dört Kasım (bolum10.js, yazıldı · final)
 14 Kasım. Telin üst ucunu Feride/Kerem/oyuncu bağlar (ust_*); Nermin sabah gölgede ya da bir dakika güneşte (sabah_gunes/golgede_kal/kuzenler_gul).
 Tel çekişi (plan saatine göre): iz>=4 / feride>=4 (şarkı) / delil_leman_defteri / salih>=4 ise levha kayar, Kızlar Senedi çıkar (cozum+1; delil senet;
 arkasında Leman: "Bu kâğıdı bulan kız: basamağa bas. Geldiğini söyle. L."; Nermin üçüncüye basar). Zorlanırsa yay kırılır (levha_zorlandi).

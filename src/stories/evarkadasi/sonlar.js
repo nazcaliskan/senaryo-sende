@@ -1,4 +1,4 @@
-// Ev Arkadaşı · sezon finalinin sonları (10. bölümde oynanır; bolum10.js bunları nodes'a yayar).
+// Çifte Kilit · sezon finalinin sonları (10. bölümde oynanır; bolum10.js bunları nodes'a yayar).
 // EV SAHNESİ: ev içi (salon, mutfak, balkon) yeni 'ev' mekânında; merdiven, sahanlık ve çatı arası 'apartman'.
 //
 // Koşullar (hepsi 10. bölümün son düğümlerinden açılır):

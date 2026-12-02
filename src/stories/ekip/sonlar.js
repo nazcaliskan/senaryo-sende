@@ -1,5 +1,5 @@
-// Gece Vardiyası · sonlar. e1-e4 eski kısa hikâyeden, e5 3 bölümlük mini diziden (koleksiyon anahtarları korunur).
-// Hepsi 10. bölümde ("Gece Vardiyası") kullanılır; bolum10.js bunları aynı kimlik, ad, ödül ve son türüyle,
+// Çınaraltı Nöbeti · sonlar. e1-e4 eski kısa hikâyeden, e5 3 bölümlük mini diziden (koleksiyon anahtarları korunur).
+// Hepsi 10. bölümde ("Parola: Simit") kullanılır; bolum10.js bunları aynı kimlik, ad, ödül ve son türüyle,
 // sezona göre yeniden yazılmış metinlerle genişletir. e6 ve e7 10. bölümde eklendi (metinleri bolum10.js içinde).
 
 const e1 = { odul: { ad: 'İmzalı Rapor' }, end: 'karanlik', ad: 'Kural Kuraldır', set: 'sokak', mood: 'gece', on: ['cemil'],

@@ -10,7 +10,7 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-export default { id: 'evarkadasi', ad: 'Ev Arkadaşı', tur: 'Gündelik dram', sure: 'sezonluk dizi · 10 bölüm', renk: '#e0a33c', set: 'ev',
+export default { id: 'evarkadasi', ad: 'Çifte Kilit', tur: 'Gündelik dram', sure: 'sezonluk dizi · 10 bölüm', renk: '#e0a33c', set: 'ev',
   ozet: 'Kadıköy’de eski bir daireye, gece çalışan ve kapısını iki kez kilitleyen Ece’nin yanına taşındın. Duvar ince, kira artacak, dolaptan bir şeyler kayboluyor.',
   cast: {
     ece: { ad: 'Ece', renk: 0xd9a441, sac: 0x2a1a10, ek: ['uzun'] },
@@ -38,14 +38,14 @@ export default { id: 'evarkadasi', ad: 'Ev Arkadaşı', tur: 'Gündelik dram', s
   // Sonlar 10. bölümde (sonlar.js): e_balkon, e_firin, e_yonetici, e_bavul, e_imza.
   sonlar,
   sezonlar: [{ ad: '1. Sezon', bolumler: [
-    { ad: 'Taşınma Günü', ...bolum1, cast: cast1 },
-    { ad: 'Buzdolabı Notları', ...bolum2, cast: cast2 },
-    { ad: 'Kombi Bakımı', ...bolum3, cast: cast3 },
-    { ad: 'Çatı Arası', ...bolum4, cast: cast4 },
-    { ad: 'İhtarname', ...bolum5, cast: cast5 },
-    { ad: 'Annem Geliyor', ...bolum6, cast: cast6 },
-    { ad: 'İlan', ...bolum7, cast: cast7 },
-    { ad: 'Beyaz Önlük', ...bolum8, cast: cast8 },
-    { ad: 'Vekâletname', ...bolum9, cast: cast9 },
-    { ad: 'Arabuluculuk', ...bolum10, cast: cast10 }
+    { ad: 'Yeni Anahtar', ...bolum1, cast: cast1 },
+    { ad: 'Yabancı El Yazısı', ...bolum2, cast: cast2 },
+    { ad: 'Kapıdaki Yabancı', ...bolum3, cast: cast3 },
+    { ad: 'Çatıdaki Misafir', ...bolum4, cast: cast4 },
+    { ad: 'Kırmızı Damga', ...bolum5, cast: cast5 },
+    { ad: 'Otogardan Gelen', ...bolum6, cast: cast6 },
+    { ad: 'Gecelik Kiralık', ...bolum7, cast: cast7 },
+    { ad: 'Yarım Kalan Önlük', ...bolum8, cast: cast8 },
+    { ad: 'Dolaptaki İmza', ...bolum9, cast: cast9 },
+    { ad: 'Masanın İki Ucu', ...bolum10, cast: cast10 }
   ] }] };

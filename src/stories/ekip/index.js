@@ -10,7 +10,7 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-// Gece Vardiyası · sezonluk dizi (10 bölüm). Eski kısa hikâye (../ekip.js) 1. bölümün tohumu.
+// Çınaraltı Nöbeti · sezonluk dizi (10 bölüm). Eski kısa hikâye (../ekip.js) 1. bölümün tohumu.
 // Kanon ve sezonun sırrı: docs/EKIP_KANON.md. Yan kadro: kadro.js.
 // Sonlar (sonlar.js; hepsi 10. bölümde): e1-e4 eski kısa hikâyeden (koleksiyon anahtarları korunur), e5 mini diziden (tam çözüm),
 //   e6 Yanlış Taş ve e7 İki Kişilik Nöbet sezonla eklendi.
@@ -21,7 +21,7 @@ import { sonlar } from './sonlar.js';
 //   Saffet'in yeğeni). Bölüm cast'larında: gani (Hurdacı Gani), leyla (sigorta eksperi), sukran (tapu memuru).
 // YENİ MEKÂN GEREKİYOR (isteğe bağlı): karakol. Şimdilik 'resmi_daire' kullanılıyor.
 
-export default { id: 'ekip', ad: 'Gece Vardiyası', tur: 'Polisiye', sure: 'sezonluk dizi · 10 bölüm', renk: '#5aa0e6', set: 'sokak',
+export default { id: 'ekip', ad: 'Çınaraltı Nöbeti', tur: 'Polisiye', sure: 'sezonluk dizi · 10 bölüm', renk: '#5aa0e6', set: 'sokak',
   ozet: 'Ekipteki ilk gecen. Dar bir sokak, içeriden kırılmış bir kuyumcu vitrini, hırsızın bıraktığı yarım bir simit. Sabaha kadar bütün mahalle bir şey saklıyor.',
   cast: {
     cemil: { ad: 'Cemil Amir', renk: 0x1f2f55, sac: 0x3a3a3a, ek: ['sapka', 'biyik'] },
@@ -65,13 +65,13 @@ export default { id: 'ekip', ad: 'Gece Vardiyası', tur: 'Polisiye', sure: 'sezo
   sonlar,
   sezonlar: [{ ad: '1. Sezon', bolumler: [
     bolum1,
-    { ad: 'Mahalle', ...bolum2, cast: cast2 },
-    { ad: 'Sabah Raporu', ...bolum3, cast: cast3 },
-    { ad: 'Cam Taşlar', ...bolum4, cast: cast4 },
-    { ad: 'Yedi Adres', ...bolum5, cast: cast5 },
-    { ad: 'Kardeş', ...bolum6, cast: cast6 },
-    { ad: 'Duman', ...bolum7, cast: cast7 },
-    { ad: 'Taşçı', ...bolum8, cast: cast8 },
-    { ad: 'Vardiya Dışı', ...bolum9, cast: cast9 },
-    { ad: 'Gece Vardiyası', ...bolum10, cast: cast10 }
+    { ad: 'Zümrüt Takım', ...bolum2, cast: cast2 },
+    { ad: 'İki Rapor', ...bolum3, cast: cast3 },
+    { ad: 'Sahte Parıltı', ...bolum4, cast: cast4 },
+    { ad: 'Yanık Evler', ...bolum5, cast: cast5 },
+    { ad: 'Altı Yıllık Küslük', ...bolum6, cast: cast6 },
+    { ad: 'Kül Olan Arşiv', ...bolum7, cast: cast7 },
+    { ad: 'Hanın Bodrumu', ...bolum8, cast: cast8 },
+    { ad: 'Rozetsiz', ...bolum9, cast: cast9 },
+    { ad: 'Parola: Simit', ...bolum10, cast: cast10 }
   ] }] };

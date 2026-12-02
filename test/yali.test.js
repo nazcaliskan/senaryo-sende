@@ -1,4 +1,4 @@
-// Yalıdaki Sır: 1. bölümden 2. bölüme geçiş ve 2. bölümdeki karar birleşimleri.
+// Sırr-ı Sahil: 1. bölümden 2. bölüme geçiş ve 2. bölümdeki karar birleşimleri.
 import { test as asil } from 'node:test';
 const test = (ad, f) => asil(ad, { skip: !!process.env.SADECE_HIKAYE && process.env.SADECE_HIKAYE !== 'yali' }, f);
 import assert from 'node:assert/strict';
@@ -12,7 +12,7 @@ const [b1, b2] = episodesOf(yali);
 const bir = (f, list) => list.filter(x => f.has(x));
 
 test('1. bölüm sandık açılıp Kenan merdivende belirince biter; sonu yok', () => {
-  assert.equal(b1.ad, 'Sofra'); assert.equal(b2.ad, 'Kriz');
+  assert.equal(b1.ad, 'Boş Sandalye'); assert.equal(b2.ad, 'Söz Verilmişti');
   const ids = Object.keys(b1.nodes);
   assert.ok(ids.every(id => !b1.nodes[id].end), '1. bölümde end düğümü kalmamalı');
   const son = ids.filter(id => b1.nodes[id].son);

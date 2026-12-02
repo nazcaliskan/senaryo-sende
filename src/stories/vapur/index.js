@@ -10,7 +10,7 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-// Son Vapur · cinayet çözme dizisi, 1. sezon (10 bölüm). Sezon kanonu ve bölüm özetleri: docs/VAPUR_KANON.md.
+// Birinci Mevki · cinayet çözme dizisi, 1. sezon (10 bölüm). Sezon kanonu ve bölüm özetleri: docs/VAPUR_KANON.md.
 //
 // ÇÖZÜM (yazarlar için; oyunda açık edilmez):
 //   Katil: Nazlı Erk, Ulubay Yapım’ın yirmi yıllık senaristi. Babası Rıza Erk bu vapurun kaptanıydı; 2003’te bir kasım
@@ -46,7 +46,7 @@ import { sonlar } from './sonlar.js';
 //   vapur_salon (yolcu salonu ve büfe; şimdilik 'gazino'), vapur_guverte (açık güverte, fırtına; şimdilik 'iskele'),
 //   vapur_kapali_salon (eski birinci mevki salonu, cinayet yeri; şimdilik 'oda'), vapur_murettebat (mürettebat odası;
 //   şimdilik 'oda'), vapur_makine (makine dairesi; şimdilik 'mahzen'), kadikoy_iskele (şimdilik 'iskele' ve 'sokak').
-export default { id: 'vapur', ad: 'Son Vapur', tur: 'Cinayet', sure: 'sezonluk dizi · 10 bölüm', renk: '#7aa6e0', set: 'iskele',
+export default { id: 'vapur', ad: 'Birinci Mevki', tur: 'Cinayet', sure: 'sezonluk dizi · 10 bölüm', renk: '#7aa6e0', set: 'iskele',
   ozet: 'Kasım gecesi, son vapur fırtınada denizin ortasında duruyor; kapalı salonda bir yapımcı ölü, telsiz bozuk ve katil hâlâ gemide.',
   cast: {
     metin: { ad: 'Metin', renk: 0x2a3a52, sac: 0x1c1410, ek: ['ceket', 'pantolon'] },
@@ -90,14 +90,14 @@ export default { id: 'vapur', ad: 'Son Vapur', tur: 'Cinayet', sure: 'sezonluk d
   },
   sonlar,
   sezonlar: [{ ad: '1. Sezon', bolumler: [
-    { ad: 'Fırtına', ...bolum1 },
-    { ad: 'Yalanlar', ...bolum2 },
-    { ad: 'Kadıköy İskelesi', ...bolum3, cast: cast3 },
-    { ad: 'Gözaltı', ...bolum4, cast: cast4 },
-    { ad: 'Vasiyet', ...bolum5, cast: cast5 },
-    { ad: 'Kaptan', ...bolum6, cast: cast6 },
-    { ad: 'Kimin Sesi', ...bolum7, cast: cast7 },
-    { ad: '2004', ...bolum8, cast: cast8 },
-    { ad: 'Rıza', ...bolum9, cast: cast9 },
-    { ad: 'Son Sefer', ...bolum10, cast: cast10 }
+    { ad: 'Telsiz Sustu', ...bolum1 },
+    { ad: 'Ajandadan Bir Sayfa', ...bolum2 },
+    { ad: 'Tek Suçlama', ...bolum3, cast: cast3 },
+    { ad: 'Manşetteki Şüpheli', ...bolum4, cast: cast4 },
+    { ad: 'Noktasız Mektup', ...bolum5, cast: cast5 },
+    { ad: 'İskele Kahvesi', ...bolum6, cast: cast6 },
+    { ad: 'Telefondaki Ses', ...bolum7, cast: cast7 },
+    { ad: 'Kalem İzi', ...bolum8, cast: cast8 },
+    { ad: 'Cenaze Vapuru', ...bolum9, cast: cast9 },
+    { ad: 'Son Düdük', ...bolum10, cast: cast10 }
   ] }] };

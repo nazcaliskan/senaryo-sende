@@ -10,7 +10,7 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-export default { id: 'masa', ad: 'Yanlış Masa', tur: 'Romantik komedi', sure: 'sezonluk dizi · 10 bölüm', renk: '#f07aa0', set: 'bahce',
+export default { id: 'masa', ad: 'Oturma Planı', tur: 'Romantik komedi', sure: 'sezonluk dizi · 10 bölüm', renk: '#f07aa0', set: 'bahce',
   ozet: 'Kuzeninin nişan kahvaltısında seni “Bekârlar” masasına oturttular. Sağdıç seni organizatör sanıyor, yüzükleri bir martı kaptı ve düğüne bir ay var.',
   cast: {
     deniz: { ad: 'Deniz', renk: 0x2f5fa8, sac: 0x2a1c14, ek: ['kravat'] },
@@ -38,14 +38,14 @@ export default { id: 'masa', ad: 'Yanlış Masa', tur: 'Romantik komedi', sure: 
   // (e_kare, e_tac) aynı anahtarla korunur.
   sonlar,
   sezonlar: [{ ad: '1. Sezon', bolumler: [
-    { ad: 'Nişan Kahvaltısı', ...bolum1, cast: cast1 },
-    { ad: 'Kına Gecesi', ...bolum2, cast: cast2 },
-    { ad: 'Düğün', ...bolum3, cast: cast3 },
-    { ad: 'Pazartesi', ...bolum4, cast: cast4 },
-    { ad: 'Balayı Süiti', ...bolum5, cast: cast5 },
-    { ad: 'Masa 7 Kulübü', ...bolum6, cast: cast6 },
-    { ad: 'Karanlık Oda', ...bolum7, cast: cast7 },
-    { ad: 'İskele', ...bolum8, cast: cast8 },
-    { ad: 'Kadrajın Arkası', ...bolum9, cast: cast9 },
-    { ad: 'Yüzük Töreni', ...bolum10, cast: cast10 }
+    { ad: 'Bekârlar Masası', ...bolum1, cast: cast1 },
+    { ad: 'Kına Tepsisi', ...bolum2, cast: cast2 },
+    { ad: 'Madde Dört', ...bolum3, cast: cast3 },
+    { ad: 'Ada Vapuru', ...bolum4, cast: cast4 },
+    { ad: 'İki Kişilik Süit', ...bolum5, cast: cast5 },
+    { ad: 'Kuruluş Yemeği', ...bolum6, cast: cast6 },
+    { ad: 'Kırmızı Işık', ...bolum7, cast: cast7 },
+    { ad: 'Martının Yuvası', ...bolum8, cast: cast8 },
+    { ad: 'Boş Çerçeve', ...bolum9, cast: cast9 },
+    { ad: 'Herkesin Bir Yeri', ...bolum10, cast: cast10 }
   ] }] };

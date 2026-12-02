@@ -10,7 +10,7 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-export default { id: 'pencere', ad: 'Karşı Pencere', tur: 'Romantik dram', sure: 'sezonluk dizi · 10 bölüm', renk: '#f08aa8', set: 'apartman',
+export default { id: 'pencere', ad: 'Aşk-ı Nâtamam', tur: 'Romantik dram', sure: 'sezonluk dizi · 10 bölüm', renk: '#f08aa8', set: 'apartman',
   ozet: 'Yeni dairenin karşı penceresinden her gece aynı şarkı çalıyor ve hep aynı notada susuyor; üçüncü gece, iki pencere arasındaki çamaşır ipinde sana yazılmış bir not asılı.',
   cast: {
     aras: { ad: 'Aras', renk: 0x2c3e5a, sac: 0x1c1410, ek: ['ceket'] },
@@ -30,14 +30,14 @@ export default { id: 'pencere', ad: 'Karşı Pencere', tur: 'Romantik dram', sur
   },
   sonlar,
   sezonlar: [{ ad: '1. Sezon', bolumler: [
-    { ad: 'Yeni Daire', ...bolum1, cast: cast1 },
-    { ad: 'Yanlış Anlama', ...bolum2, cast: cast2 },
-    { ad: 'Son Şarkı', ...bolum3, cast: cast3 },
-    { ad: 'Lodos', ...bolum4, cast: cast4 },
-    { ad: 'İlk Soğuk', ...bolum5, cast: cast5 },
-    { ad: 'Yılbaşı', ...bolum6, cast: cast6 },
-    { ad: 'Kar', ...bolum7, cast: cast7 },
-    { ad: 'On Dört Şubat', ...bolum8, cast: cast8 },
-    { ad: 'Erguvan', ...bolum9, cast: cast9 },
-    { ad: 'Hıdrellez', ...bolum10, cast: cast10 }
+    { ad: 'İpteki Not', ...bolum1, cast: cast1 },
+    { ad: 'Yanlış Pencere', ...bolum2, cast: cast2 },
+    { ad: 'Şarkının Sonu', ...bolum3, cast: cast3 },
+    { ad: 'Açılmamış Mektuplar', ...bolum4, cast: cast4 },
+    { ad: 'Kasım Ayazı', ...bolum5, cast: cast5 },
+    { ad: 'Susan Pencere', ...bolum6, cast: cast6 },
+    { ad: 'Piyanodaki Zarf', ...bolum7, cast: cast7 },
+    { ad: 'Üç Davet', ...bolum8, cast: cast8 },
+    { ad: 'Erguvanlar Açarken', ...bolum9, cast: cast9 },
+    { ad: 'Gül Ağacına Dilek', ...bolum10, cast: cast10 }
   ] }] };

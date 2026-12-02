@@ -1,4 +1,4 @@
-# Son Vapur · yazılmış bölümler, bayraklar ve kanon
+# Birinci Mevki · yazılmış bölümler, bayraklar ve kanon
 
 Yeni bölüm yazan herkes önce bunu, sonra önceki bölüm dosyalarını okur. Her bölüm bitince özetini, bayraklarını ve
 kanona eklediği ayrıntıları buraya ekler. Hikâye klasörü: src/stories/vapur/ (id 'vapur'). Sezon: 10 bölüm.
@@ -37,7 +37,7 @@ metin (kalp, flört), ece, nazli, komiser (Komiser Feride; tur guven, 4. bölüm
 - Final (10. bölüm): Nilüfer Hanım emekliye ayrılıyor; Komiser Feride son seferde (perşembe, 23.15, Karaköy) olay
   yeri canlandırması yapar. Suçlama orada.
 
-## 1. Bölüm · Fırtına (bolum1.js)
+## 1. Bölüm · Telsiz Sustu (bolum1.js)
 Karaköy, 23.15 son vapur Nilüfer Hanım. Oyuncu Kıyı Haber muhabiri, 21.12'de isimsiz e-postayla geldi ("Son vapur
 kimseyi beklemez; bu gece Cemal Ulubay her şeyi anlatacak"). Cemal Birinci Mevki'ye kapanır. 23.22 Kemal çay
 götürür (Cemal telefonda "Yirmi yıl oldu, kimse hatırlamıyor"); 23.28 fırtına, Nazlı "lavaboya" gider, ıslak saçla
@@ -52,7 +52,7 @@ Cemal'in çayına üç yıldır bir tutam tuz atıyordu. Bora otuz bir yaşında
 yıllık eş, boşanma avukatı cuma dokuzda. Cemal hep büyük harf, hiç noktalama. Nazlı her cümle sonunda kalemini kaldırıp
 bir an bekler; bergamot kokar; peçeteyi dört kere katlar, tırnağıyla bastırır.
 
-## 2. Bölüm · Yalanlar (bolum2.js)
+## 2. Bölüm · Ajandadan Bir Sayfa (bolum2.js)
 Ece'yi cankurtaran sandalında bulma; Nazlı'nın ajanda sayfası tuzağı; ikinci sorgular; Cemal'in telefonu oyuncunun
 montundan çıkar; oyuncu mürettebat odasına kilitlenir; kapı altından not: "Sen değilsin; biliyorum. Ama bunu kimseye
 kanıtlayamazsın."
@@ -64,7 +64,7 @@ geçilmiş (bastırarak yazar). Köşkte çerçeve: "Son sefer de bir seferdir. 
 ve ben. Nilüfer Hanım, 1986." ve şerit: "Son vapur kimseyi beklemez; babam her akşam böyle derdi ve her akşam herkesi
 beklerdi. Rıza Erk, 1941 ile 2003." Metin oyuncuya lacivert kazağını verdi. Metin'in babası o vapurda tayfaydı.
 
-## 3. Bölüm · Kadıköy İskelesi (bolum3.js)
+## 3. Bölüm · Tek Suçlama (bolum3.js)
 Kapı açılır (metin>=3 Metin, değilse Kemal); son kontroller (Cemal'in çantası: roman tomarı, basın bülteni, "VASİYET
 YENİ HALİ CUMA İMZA" zarfı / lavabo penceresi / Ece bergamotu tanır); Hayri köşkte 2003'ü anlatır; Sevim, Nazlı'nın
 yazısı ya da Bora; Nazlı'nın güverte daveti; Kadıköy'de Komiser Feride Aksoy biner; Birinci Mevki'de oyuncuyu dinler.
@@ -76,7 +76,7 @@ cuma imzalanacak vasiyetle her şey "Rıza Erk Vakfı"na kalacaktı, başkanı N
 yazılmış mühürlü bir zarf var. Nazlı'nın yüzü ilk kez kıpırdar; defteri elinden kalasa düşer. Komiser oyuncuyu
 arabasına alır.
 
-## 4. Bölüm · Gözaltı (bolum4.js) · cuma
+## 4. Bölüm · Manşetteki Şüpheli (bolum4.js) · cuma
 Özet: Kadıköy Emniyeti'nde sorgu (telefonda Cemal'in, Sevim'in ve dokunduysa oyuncunun izi; teslim_ettin ise oyuncunun
 izi yok). Komiser üç dosyadan birini gösterir: telefon raporu (zamanli; ekran kilidi yıllardır yok, 23.31'den sonra
 ekran hiç açılmamış), olay yeri fotoğrafları (pecete: ödülde parmak izi yok, kaidesinde peçete lifleri), Ece'nin ifadesi
@@ -101,7 +101,7 @@ yirmi yıldır polis; "Suçlular ilk soruda avukat ister, masumlar üçüncüde.
 sonraki sayfa yırtılmış ("Çay döktüm, attım"). Ece telefona adını "Sandal" (ece_sakladin) ya da yalnızca yıldız
 olarak kaydetti. Nilüfer Hanım Karaköy'de polis mührüyle bekliyor.
 
-## 5. Bölüm · Vasiyet (bolum5.js) · cumartesi
+## 5. Bölüm · Noktasız Mektup (bolum5.js) · cumartesi
 Özet: Şafakta oyuncu romanın ilk bölümünü okumuştur (kız her perşembe iskelede büyük bir defterle bekler, babası onu
 görünce düdüğü iki kere kısa çalar, "bir onun için"; kaptan kızının uydurduğu yolcu hikâyelerinin sonuna nokta ile
 virgülü birlikte koyar: "Bunlar bitmez. Yalnızca durur."). Nazlı'ya bir cümle yollar (cumle_ilk: ilk_cumle delili).
@@ -131,7 +131,7 @@ yazi_karsilastir / nazliya_ne_zaman; sevime_soz / sevime_ret / sevime_defter; bo
 komiserle_yurudun / tek_yurudun; kemale_soyledin / metine_soyledin / nazliya_soyledin; guvertede_kaldin /
 metin_anlatti / iskeleden_gittin; hayriye_evet / hayriye_simdi / hayri_komisere.
 
-## 6. Bölüm · Kaptan (bolum6.js) · pazar
+## 6. Bölüm · İskele Kahvesi (bolum6.js) · pazar
 Özet: Gece yarısı oyuncu Nazlı'ya cevap verir (nazli_git "Dinlerim." / nazli_gitme "Haklısın; ama ben haklı olanı hiç
 seçmedim." / nazli_cevapsiz). Oyuncu Nazlı'yı telefonuna "N" diye kaydetti. Pazar sabahı Kuzguncuk iskele kahvesi:
 Yusuf Reis (yetmişlerinde, kasketli, beyaz bıyıklı, sağ kulağı az duyar, bastonunun sapı oyma çapa; kendi kendine tavla
@@ -170,7 +170,7 @@ zarf_komisere; bora_uyardin / bora_nerede / bora_gecistirdin; nazliyi_aradin6 / 
 bekledin_karakoy / hayriyi_aradin / tersaneye_kostun; bilege_baktin / koske_baktin / kalasa_baktin.
 (Not: metinle_kuzguncuk / yalniz_kuzguncuk bayrakları başlıkta anıldı ama kullanılmadı; Metin her yolda Kuzguncuk'ta.)
 
-## 7. Bölüm · Kimin Sesi (bolum7.js) · pazartesi
+## 7. Bölüm · Telefondaki Ses (bolum7.js) · pazartesi
 Özet: Emniyette ifade; oyuncu Nazlı'nın 00.52 mesajını gösterir ya da saklar. Karaköy kameraları: 23.00-24.30 saçak
 altında kimse yok; bankta yalnız oyuncu (on ikiye yirmi kala). 112 kaydı (40 sn): alçak, fısıltıya yakın kadın sesi
 "112. Hasköy tersanesi. Bir adam suya düştü." duraklama "Son vapurun kaptanı. Çabuk." Ad vermez, kapatır.
@@ -209,7 +209,7 @@ doktora_bilek / doktora_saat / doktora_cep; boraya_inandin / borayi_sikistirdin 
 ece_tuzak; sevim_oda_evet / sevim_oda_komiser / sevim_oda_hayir; metine_inandim / metine_sordun / metine_sustun;
 nazli_yalan_yuz / nazli_inanmis / nazli_takip; kamera_izledin / kamera_komisere / kamera_sakla.
 
-## 8. Bölüm · 2004 (bolum8.js) · salı
+## 8. Bölüm · Kalem İzi (bolum8.js) · salı
 Özet: Şafakta Metin oyuncunun kapısında sıcak simitle (elinde yeni sargı); basamağa tebeşirle eğri bacalı bir vapur
 ve iki kısa düdük çizgisi çizmişti (tebesir_sordun). metin_iceri: Metin panoda kendi adını Fikret'in yanında görür;
 oyuncu ona iki şekerli çay koyar, "Ben şekersiz içerim" der, yine içer. metin_kizdin: "Bazı şeyler haber olmasın
@@ -247,7 +247,7 @@ kemal_hayri / kemal_vakif; lale_roman / lale_sozlesme / lale_eposta; lale_bolum 
 mandalina_anlattin / mandalina_aldin / fehime_dogrudan; nazliya_eposta / fehimeyi_soyledin / karanfil_aldin;
 nazliyi_cagirin / cenazeyi_bekle / savciya_git; metinle_kaldin / ece_aradin8 / yalniz_yazdin.
 
-## 9. Bölüm · Rıza (bolum9.js) · salı gecesi / çarşamba
+## 9. Bölüm · Cenaze Vapuru (bolum9.js) · salı gecesi / çarşamba
 Özet: Bebek'teki Ulubay köşkü (set yali), Cemal'in yirmi yıldır kilitli odası (koyu ceviz kapı, önü hep silinmiş; toz,
 ödüller, deri koltuk, hiç açılmamış perde, yüzüstü kapatılmış bir çerçeve). Rıza Kaptan'ın yolcu defteri (kapağında
 kazınmış çapa; her hikâyenin sonunda nokta ile virgül; kızın uydurduğu hikâyeler de içinde). defteri_actin
@@ -286,7 +286,7 @@ bora_gitti / bora_tanik; cenaze_nazli / cenaze_metin / cenaze_yusuf; yusuf_soyle
 bilek_sordun / kaptan_ne_dedi / mektuplari_soyledin; ece_yaninda9 / kemal_yaninda9 / komiser_yaninda9; canlandirma_sen /
 canlandirma_nazli / canlandirma_komiser; metine_soz / once_bitsin / iskelede_opustun.
 
-## 10. Bölüm · Son Sefer (bolum10.js) · perşembe, final
+## 10. Bölüm · Son Düdük (bolum10.js) · perşembe, final
 Özet: Karaköy 23.00, Nilüfer Hanım'ın son seferi (bacada siyah kurdele; afiş "1961 ile bu gece"); köşkte şirketten genç
 bir kaptan. Kalası nazliyla_bindin / metinle_bindin10 / son_binen (Fehime babanın üstüne "Kaptana" bir mandalina bırakır).
 Salonda son hazırlık: eksik kilit delillerden biri alınabilir (k2a zamanli, k2b noktali_virgul, k2c ilk_cumle; bayrak

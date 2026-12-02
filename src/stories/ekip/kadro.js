@@ -1,4 +1,4 @@
-// Gece Vardiyası · 4-10. bölümlerin ortak yan kadrosu (bölüm cast'larına yayılır).
+// Çınaraltı Nöbeti · 4-10. bölümlerin ortak yan kadrosu (bölüm cast'larına yayılır).
 // 2. bölümden: gani, leyla, sukran (aynı görünüş). Yeni: mudur, vedat, selin, melahat, behram, kerem, cengiz, kirkor.
 export const kadro = {
   gani: { ad: 'Hurdacı Gani', renk: 0x55603a, sac: 0x1c1410, ek: ['biyik', 'pantolon'] },
