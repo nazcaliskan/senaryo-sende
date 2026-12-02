@@ -336,7 +336,7 @@ export const bolum1 = {
         { t: '“Kadrolu, anne. Sigorta da tam.”', to: 'a9b', set: 'anneye_yalan' },
         { t: '“Yorgunum anne. Yarın konuşalım.”', to: 'a9b', set: 'anneye_sus', guven: { anne: -1 } }] },
 
-    a9b: { set: 'ev', mood: 'gece', on: ['anne'], lines: [
+    a9b: { tel: { ad: 'Kaan', tur: 'dm' }, set: 'ev', mood: 'gece', on: ['anne'], lines: [
       [N, 'Annen bir süre hiçbir şey söylemiyor. Sonra elini uzatıp saçını düzeltiyor. Bir kez.', 'anneye_durust'],
       ['anne', 'Üç ay. Peki. Üç ay bekleriz. Ama sınav da üç ay sonra. Bir gözün orada olsun. Ben bir şey demiyorum.', 'anneye_durust'],
       [N, 'Annen rahatlıyor. Omuzları iniyor, kaşları açılıyor. Kalkıp sana bir bardak süt ısıtıyor. Bardağı önüne koyarken “Dayına söylerim” diyor. “Sevinir.”', 'anneye_yalan'],

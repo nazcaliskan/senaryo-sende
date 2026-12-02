@@ -12,6 +12,7 @@ import { loadSet, setMood, stageCast, loadCast, currentSet, setHazirla, satirGos
 import { showEnd } from '../ui/end.js';
 import { showOnceki, showBolumSonu } from '../ui/bolum.js';
 import { defterGoster } from '../ui/defter.js';
+import { telDugum, telAnlati, telSatir, telBitir, telMesgul, telKapat, mesajSecimi, telGonder } from '../ui/telefon.js';
 import { anlaticiHazirla, anlaticiOku, anlaticiDur } from '../audio/anlatici.js';
 import { sesTur, sesMekan, sesSatir, sesKarar } from '../audio/ses.js';
 
@@ -39,8 +40,18 @@ export function tickText(dt) {
   els.text.textContent = full.slice(0, Math.floor(shown));
 }
 const lum = c => ((c >> 16) & 255) * 0.3 + ((c >> 8) & 255) * 0.59 + (c & 255) * 0.11;
+// Önceki iki anlatıcı satırı (telefon ekranı için bağlam).
+const oncekiAnlati = () => lines.slice(Math.max(0, lineI - 2), lineI).filter(l => l[0] === N).map(l => fmt(l[1])).join(' ');
 function showLine() {
   const [k, t] = lines[lineI];
+  // Telefon açıkken karakter satırı mesaj balonu olur; anlatı kutusu yalnızca "devam" ipucunu gösterir.
+  if (k !== N && telSatir(k, fmt(t), oncekiAnlati())) {
+    anlaticiDur(); els.dlg.classList.add('telk'); S.speaker = null;
+    full = fmt(t); shown = full.length; typing = false; els.text.textContent = ''; els.hint.textContent = 'devam etmek için dokun';
+    satirGoster(null, full, S.node && S.node.mood); return;
+  }
+  els.dlg.classList.remove('telk');
+  if (k === N) telAnlati(fmt(t), oncekiAnlati());
   if (k === N) { els.who.textContent = 'Anlatıcı'; els.who.className = 'narr'; els.who.style.background = ''; els.who.style.color = ''; S.speaker = null; anlaticiOku(S.world, t, fmt(t)); }
   else anlaticiDur();
   if (k !== N) {
@@ -68,6 +79,7 @@ export function goNode(id) {
   const enter = () => {
     S.node = n; loadSet(set); setMood(n.mood); sesMekan(set, n.mood);
     stageCast((n.on || []).map(k => k.split('?')).filter(p => cond(p[1])).map(p => p[0]));
+    telDugum(n, ep.cast);
     if (n.toast) toast(n.toast);
     delilBildir(n.delil); applyNode(n, flags); iliskiBildir(null);
     if (n.end) {
@@ -94,14 +106,22 @@ export function goNode(id) {
 export function advance() {
   const node = S.node;
   if (!S.playing || waitingChoice || busy || !node || node.end) return;
-  if (typing) { shown = full.length; return; }
+  if (typing) { shown = full.length; telBitir(); return; }
+  if (telMesgul()) { telBitir(); return; }
   if (lineI < lines.length - 1) { lineI++; sesSatir(); showLine(); return; }
   if (node.son) { els.play.classList.remove('on'); S.speaker = null; showBolumSonu(); return; }
   if (!node.choices) { sesSatir(); goNode(node.next || routeOf(node)); return; }
   waitingChoice = true; S.kararAni = true; els.hint.textContent = 'kararın?'; S.speaker = null;
+  els.dlg.classList.remove('telk'); telBitir();
+  let secildi = false;
   node.choices.map(normChoice).filter(c => cond(c.if)).forEach((c, i) => {
-    const b = document.createElement('button'), s = document.createElement('small'); s.textContent = 'Seçim ' + (i + 1); b.append(s, document.createTextNode(fmt(c.t)));
-    b.addEventListener('click', e => { e.stopPropagation(); sesKarar(); const once = { ...guven }; applyChoice(c, flags, guven); delilBildir(c.delil); if (c.toast) toast(c.toast); else iliskiBildir(once); S.k.push({ t: fmt(c.t), not: c.toast || '' }); goNode(c.to); }); els.choices.appendChild(b); });
+    const metin = fmt(c.t), mesaj = mesajSecimi(metin);
+    const b = document.createElement('button'), s = document.createElement('small'); s.textContent = mesaj ? 'Mesaj yaz · ' + (i + 1) : 'Seçim ' + (i + 1); b.append(s, document.createTextNode(metin));
+    if (mesaj) b.className = 'mesaj';
+    b.addEventListener('click', e => { e.stopPropagation(); if (secildi) return; secildi = true; sesKarar(); const once = { ...guven }; applyChoice(c, flags, guven); delilBildir(c.delil); if (c.toast) toast(c.toast); else iliskiBildir(once); S.k.push({ t: metin, not: c.toast || '' });
+      // Mesaj seçiminde balon telefona düşsün, sonra hikâye ilerlesin (yalnızca görsel gecikme).
+      if (mesaj) { telGonder(mesaj); els.choices.classList.remove('on'); const n0 = S.node, ep0 = S.ep; setTimeout(() => { if (S.playing && S.node === n0 && S.ep === ep0) goNode(c.to); }, 750); }
+      else goNode(c.to); }); els.choices.appendChild(b); });
   if (node.ipucu) { const hb = document.createElement('button'); hb.id = 'ipucu'; hb.textContent = 'İpucu göster'; const tip = node.ipucu;
     hb.addEventListener('click', e => { e.stopPropagation(); const d = document.createElement('div'); d.id = 'ipucuT'; d.textContent = 'İpucu: ' + tip; hb.replaceWith(d); }); els.choices.appendChild(hb); }
   els.choices.classList.add('on');
@@ -109,7 +129,7 @@ export function advance() {
 
 function enterPlay(w, ei) {
   const ep = episodesOf(w)[ei];
-  S.world = w; S.ep = ep; S.ei = ei; S.playing = true; busy = false; S.node = null; loadCast(ep.cast); S.lookX = 0;
+  S.world = w; S.ep = ep; S.ei = ei; S.playing = true; busy = false; S.node = null; loadCast(ep.cast); S.lookX = 0; telKapat();
   for (const id of ['menu', 'end', 'bolumler', 'bolumSonu', 'onceki']) $(id).classList.remove('on');
   els.toMenu.style.display = ''; $('restart').style.display = ''; defterGoster(w); anlaticiHazirla(w);
   els.topAd.textContent = w.ad; els.topTur.textContent = isSeason(w) ? w.tur + ' · Bölüm ' + ep.no : w.tur;
@@ -142,7 +162,7 @@ export function restartCurrent() {
 }
 
 // Menüye dönerken motoru durdurur.
-export function stopPlay() { anlaticiDur(); S.playing = false; S.speaker = null; S.node = null; busy = false; clearFade(); }
+export function stopPlay() { telKapat(); anlaticiDur(); S.playing = false; S.speaker = null; S.node = null; busy = false; clearFade(); }
 
 export const isWaitingChoice = () => waitingChoice;
 export const currentEndKey = id => endKey(S.ei, id, S.world);

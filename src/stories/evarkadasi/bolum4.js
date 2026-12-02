@@ -264,7 +264,7 @@ export const bolum4 = {
         { t: 'Ege’yi ara. Yarın için kayıtları gözden geçirin.', to: 'd9', set: 'ege_ara', guven: { ege: +1 } },
         { t: 'Masada kal. Ece’ye bir bardak çay koy.', to: 'd9', set: 'aile_masa', guven: { ece: +1, kaan: +1 } }] },
 
-    d9: { set: 'ev', mood: 'gece', son: true, on: ['ece', 'kaan'], lines: [
+    d9: { tel: { ad: 'Hülya Hanım', tur: 'dm' }, set: 'ev', mood: 'gece', son: true, on: ['ece', 'kaan'], lines: [
       [N, 'Balkon. İki balkon değil, bu kez tek bir balkon; senin balkonun. Umut boşluktan atlamadı, kapıdan geldi. Sardunyaların yanında, korkuluğa yaslanmış. Kolu kolunun yanında.', 'balkon_umut'],
       ['umut', 'Bugün bir çocuğu sırtımda kırk iki basamak indirdim. Hayatımda yaptığım en anlamlı montaj. Hiçbir şeyi kesmedim. Her şey olduğu gibi kaldı.', 'balkon_umut'],
       [N, 'Umut sana bakıyor. Sokak lambası yüzünün yarısını aydınlatıyor. Bir şey söyleyecek. Söylemiyor. Elini korkuluğun üstünde, senin elinin bir parmak ötesinde bırakıyor. Bir parmak.', 'balkon_umut'],

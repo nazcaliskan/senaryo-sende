@@ -245,7 +245,7 @@ export const bolum4 = {
         { t: '“Sakin bir şey. Sadece kadınlar, anneannenin bahçesi, gece.”', to: 'd10', set: 'veda_sakin', guven: { selin: +1 }, toast: 'Selin başını omzuna yasladı. Bir saniye.' },
         { t: '“Sürpriz. Sana hiçbir şey söylemeyeceğim.”', to: 'd10', set: 'veda_surpriz', toast: 'Selin bir kalem kapağını ikiye ısırdı.' }] },
 
-    d10: { set: 'apartman', mood: 'gece', on: [], son: true, lines: [
+    d10: { tel: { ad: 'Karaca ve Aydın Düğün 💍', tur: 'grup' }, set: 'apartman', mood: 'gece', on: [], son: true, lines: [
       [N, 'Selin tabloya “karaoke” yazıyor. Siliyor. Yine yazıyor. “Ben şarkı söylemem” diyor. “Biliyorum” diyorsun. “O yüzden.” Selin gülüyor. Bu ay ilk kez tablosundan bir şeyi silip yeniden yazdı.', 'veda_karaoke'],
       [N, 'Selin başını omzuna yaslıyor. Bir saniye. “Anneannemin bahçesi” diyor. “Gece. Erik ağacının altı.” Sonra başını kaldırıp ekliyor: “Ev daha satılmadı. Satılmadan önce bir gece orada olalım.”', 'veda_sakin'],
       [N, 'Selin bir kalem kapağını ikiye ısırıyor. “Sürprizlerden nefret ederim” diyor. “Biliyorum” diyorsun. Selin bir süre sana bakıyor. Sonra “Peki” diyor. Selin hayatında ilk kez bir tablo satırını boş bıraktı.', 'veda_surpriz'],

@@ -311,7 +311,7 @@ export const bolum9 = {
         { t: 'İskeleye, Arda’nın simitçisine.', to: 'h7b', set: 'pazar_arda', guven: { arda: +1 } },
         { t: 'İskeleye, Defne’nin son provasına.', to: 'h7b', set: 'pazar_defne', guven: { defne: +1 } }] },
 
-    h7b: { set: 'iskele', mood: 'gece', on: ['kaan?pazar_kaan', 'arda?pazar_arda', 'defne?pazar_defne'], lines: [
+    h7b: { tel: { ad: 'Tolga', tur: 'dm' }, set: 'iskele', mood: 'gece', on: ['kaan?pazar_kaan', 'arda?pazar_arda', 'defne?pazar_defne'], lines: [
       [N, 'Evde kalıyorsun. Annen dolmaları tabağına koyuyor; altı tane. Kâğıt yok bu sefer. Baban defterinden bir sayfa koparıp sana veriyor: bir çay bardağı, bardağın ağzından kuşlar. “Yarın için” diyor. Sonra üçünüz balkona çıkıyorsunuz. Karaköy’ün ışıkları uzakta, bir kıyı gibi.', 'pazar_aile'],
       [N, 'Karaköy iskelesi. Kaan korkuluğun önünde, iki kâğıt bardak çayla. Birini sana uzatıyor. Bardağın üstüne siyah kalemle bir şey yazmış: “Yarın.” Bir şey konuşmuyorsunuz. Vapurlar gelip gidiyor. Kaan’ın omzu omzunda.', 'pazar_kaan'],
       ['kaan', 'Yarın ne olursa olsun, salı günü bir çekmeceyi boşaltacağım. Mezarlığı. Hepsini sahiplerine geri vereceğim. Seninkini sana. Arkasında yazanı okursun.', 'pazar_kaan'],

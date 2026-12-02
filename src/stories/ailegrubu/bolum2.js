@@ -271,7 +271,7 @@ export const bolum2 = {
         { t: 'Ailenle eve dön', to: 'b10', set: 'eve_don', toast: 'Arabada Arda omzunda uyudu.' },
         { t: '“Ben son vapura yürüyeceğim. Biraz yalnız.”', to: 'b10', set: 'son_vapur', guven: { ege: +1 }, toast: 'Ege “Ben de o tarafa” dedi.' }] },
 
-    b10: { set: 'kuzguncuk', mood: 'gece', on: [], son: true, lines: [
+    b10: { tel: { ad: 'Karacalar Resmi 👨‍👩‍👧‍👦', tur: 'grup' }, set: 'kuzguncuk', mood: 'gece', on: [], son: true, lines: [
       [N, 'Anneannenin evinde kalıyorsun. Sedirin üstüne bir yatak yapılıyor; çarşaflar naftalin ve kolonya kokuyor. Gece yarısı alt kattan bir ses geliyor: bir sandığın kapağı. Sonra bir kalem sesi. Bir şey yazılıyor. Yavaş, harf harf.', 'anneanne_kal'],
       [N, 'Arabada Arda omzunda uyuyor. Uyurken telefonu elinden kayıyor, ekranı yanıyor: “Defter: Babam her şeyi duymuş.” Arda uyanmıyor. Telefonu ters çevirip cebine koyuyorsun. Bu ailede herkes bir gün herkesin telefonunu ters çeviriyor.', 'eve_don'],
       [N, 'Üsküdar’a yürüyorsun. Ege “Ben de o tarafa” diyor. Yol boyunca konuşmuyorsunuz. Vapur iskelesinde ayrılırken Ege kulaklığını çıkarıp senin boynuna takıyor. “Yarın geri alırım” diyor. Kulaklıktan bir şarkı geliyor. Taraf B.', 'son_vapur'],

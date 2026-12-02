@@ -328,7 +328,7 @@ export const bolum3 = {
         { t: 'Arda’ya: “Dikkat et. Teşekkür ederim.”', to: 's8', set: 'mesaj_arda', guven: { arda: +1 } },
         { t: 'Defne’ye: “Dokuzda Köprü. Ben çay getiririm, sen listeyi.”', to: 's8', set: 'mesaj_defne', guven: { defne: +1 } }] },
 
-    s8: { set: 'ev', mood: 'gece', on: [], lines: [
+    s8: { tel: { ad: 'Mesajlar', tur: 'dm' }, set: 'ev', mood: 'gece', on: [], lines: [
       [N, 'Mesajı gönderiyorsun. İki gri tik, sonra mavi. Okundu. Cevap hemen gelmiyor. Telefonu göğsüne koyuyorsun.', 'mesaj_kaan'],
       [N, 'Bir dakika sonra Kaan’dan tek kelime: “Susamlı.” Sonra bir kelime daha: “Lütfen.” Kaan Bey “lütfen” dedi. Gülüyorsun, karanlıkta, yalnız.', 'mesaj_kaan'],
       [N, 'Mesajı gönderiyorsun. Arda hemen yazıyor: “Sen de dikkat et. Ve uyu. Gerçekten.” Sonra bir şey daha: iki kulak, klavyeyle çizilmiş.', 'mesaj_arda'],

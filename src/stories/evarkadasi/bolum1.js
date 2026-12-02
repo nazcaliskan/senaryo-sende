@@ -274,7 +274,7 @@ export const bolum1 = {
         { t: '“Ece’yi tanıyor musunuz? Nasıl biri?”', to: 'a8', set: 'saniye_ece' },
         { t: '“Yarın pazara gidiyorsanız çantanızı ben taşıyayım.”', to: 'a8', set: 'saniye_canta', toast: 'Saniye Teyze defterine bir yıldız çizdi.' }] },
 
-    a8: { set: 'ev', mood: 'gece', on: [], lines: [
+    a8: { tel: { ad: 'Ece', tur: 'dm' }, set: 'ev', mood: 'gece', on: [], lines: [
       ['saniye', 'Melahat öldükten sonra iki yıl boş kaldı. Sonra bir çift geldi, altı ay durdu. Sonra bir öğrenci, üç ay. Sonra Ece. Bu ev kimseyi tutmaz, {kh}. Ya da kimse bu evi tutmaz.', 'saniye_eski'],
       ['saniye', 'Ece kız iyidir. Kibar. Bana ekmek getirir, sabahları. Sıcak ekmek. Hangi çağrı merkezi sıcak ekmek verir, bilmem. Sormam. Ben sormam. Yazarım.', 'saniye_ece'],
       ['saniye', 'Pazartesi pazarı. Sekizde. Çantam tekerlekli ama tekerleği yamuk. Gelirsen sana kurabiye yaparım. Ve sana bir sır söylerim. Küçük bir sır. Apartman sırrı.', 'saniye_canta'],

@@ -236,7 +236,7 @@ export const bolum7 = {
         { t: '“Selim’i ara. Bir gün. Bir önlük. Sonra gerçeği söylersin, kendi zamanında.”', to: 'g8', set: 'selim_plan' },
         { t: '“Onu ben karşılarım. İskelede. Sen hazırlan; ne söyleyeceksen.”', to: 'g8', set: 'karsila_plan', guven: { ece: +1, kaan: +1 } }] },
 
-    g8: { set: 'ev', mood: 'gece', on: ['ece', 'kaan'], lines: [
+    g8: { tel: { ad: 'Mesajlar', tur: 'dm' }, set: 'ev', mood: 'gece', on: ['ece', 'kaan'], lines: [
       ['ece', 'Gerçeği. Yarın. Önlüksüz. Bir buçuk yıl, sonra bir sabah. Tamam. Ben... tamam. Biri bana söyletsin. Sen söyletirsin. Yanımda dur.', 'gercek_plan'],
       [N, 'Ece Selim’in numarasına uzun uzun bakıyor. Arıyor. Selim açıyor. Ece konuşuyor; kısa, alçak. Selim bir şey söylüyor. Ece gözlerini kapatıyor. “Tamam” diyor. “Sabah dokuzda. Acilin kapısında. Önlüğünü getir.”', 'selim_plan'],
       [N, 'Ece sana bakıyor. “Sen mi?” diyor. “Annemi sen mi karşılayacaksın?” Sonra gülüyor; yorgun, kırık. “Annem seni sever. Annem herkesi sever. Bir tek beni... beni de sever. Yanlış beni.”', 'karsila_plan'],

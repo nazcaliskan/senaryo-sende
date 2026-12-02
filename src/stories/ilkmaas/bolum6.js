@@ -321,7 +321,7 @@ export const bolum6 = {
         { t: 'Sus. Şimdi değil. Defne’nin elini sık, bir kez.', to: 'v8b', set: 'defne_sessiz', guven: { defne: -1 } },
         { t: '“Tolga abi, dosyanın alındığı akşam Nurten Abla’nın masasındaydın.”', to: 'v8b', set: 'tolga_sucla', guven: { kaan: -1, defne: +1 } }] },
 
-    v8b: { set: 'ofis', on: ['selma', 'defne', 'kaan', 'tolga', 'nurten'], lines: [
+    v8b: { tel: { ad: 'Mesajlar', tur: 'dm' }, set: 'ofis', on: ['selma', 'defne', 'kaan', 'tolga', 'nurten'], lines: [
       [N, 'Sesin ofisin taş duvarlarında yankılanıyor. Selma Hanım gözlüğünü burnunun ucuna indiriyor. “Kanıtla” diyor. “Lütfen. Bir hafta. Sana da bir hafta.” Defne sana bakıyor; ıslak, şaşkın, minnettar.', 'defne_kalkan'],
       [N, 'Kaan bir adım öne çıkıyor. “Ben de” diyor. “Ben de kanıtlayacağım.” Selma Hanım ikinize bakıyor. Bir şey söylemiyor. Ama yüzünde bir şey yumuşuyor.', 'defne_kalkan'],
       [N, 'Defne’nin elini buluyorsun. Bir kez sıkıyorsun. Defne elini çekmiyor ama sıkmıyor da. Elini bırakıp çantasını alıyor.', 'defne_sessiz'],

@@ -268,7 +268,7 @@ export const bolum6 = {
         { t: 'Bir fotoğraf çek. Ağlayan Barış, sarı kılıf, ekrandaki siyah kare.', to: 'f9', set: 'baris_foto', guven: { baris: -1 } },
         { t: 'Hiçbir şey yapma. Bir sonraki otobüs onunki olsun. Bin, git.', to: 'f9', set: 'baris_git' }] },
 
-    f9: { set: 'oda', mood: 'gece', on: [], son: true, lines: [
+    f9: { tel: { ad: 'Bilinmeyen numara', tur: 'dm' }, set: 'oda', mood: 'gece', on: [], son: true, lines: [
       [N, 'Durağa girip yanına oturuyorsun. Barış irkiliyor. Telefonunu ters çeviriyor, kucağına bastırıyor. Seni görünce bir şey söylemeye çalışıyor, söyleyemiyor. Sonra “Benimki de” diyor. “Benimki de gelmedi. Hiç gelmeyecek galiba.” Otobüs geliyor. Onunki. Binmiyor. Bir sonrakini bekliyorsunuz. Hiç konuşmadan.', 'baris_durak'],
       [N, 'Barış otobüse binerken sana dönüyor. “Sen iyisin” diyor. “Sen çok iyisin. Bu yüzden...” Duruyor. Kapı kapanıyor. Cama elini koyuyor. Otobüs gidiyor.', 'baris_durak'],
       [N, 'Fotoğrafı çekiyorsun. Flaş kapalı ama deklanşör sesi açık. Barış başını kaldırıyor. Seni görüyor. Telefonunu. Yüzünde bir şey kırılıyor. Hiçbir şey söylemiyor. Kalkıp karanlığa yürüyor, otobüsü beklemeden. Fotoğraf telefonunda. Bir kanıt. Ya da başka bir şey.', 'baris_foto'],

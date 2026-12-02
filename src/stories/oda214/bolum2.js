@@ -50,7 +50,7 @@ export const bolum2 = {
         { t: 'Danışmaya git. Nurten Abla bir şey biliyor.', to: 'b1', set: 'nurten_once', guven: { nurten: +1 }, toast: 'Nurten Abla telefonu kapattı.' },
         { t: 'Koşarken Ilgaz’ı aç: “Ekin gitti. Bir şey yapmam lazım.”', to: 'b1', set: 'ilgaz_aradi', guven: { ilgaz: +1 } }] },
 
-    b1: { set: 'okul', on: ['gulay', 'su', 'baris'], lines: [
+    b1: { tel: { ad: 'Sarp', tur: 'dm' }, set: 'okul', on: ['gulay', 'su', 'baris'], lines: [
       [N, 'Koşuyorsun. Hiç koşmadığın kadar. Kampüsün çimlerinin üstünden, “Çimlere basmayın” tabelasının hemen yanından. Amfinin kapısına 08:59’da varıyorsun. Nefesin ciğerlerinde değil, boğazında.', 'vizeye_kos'],
       [N, 'Nurten Abla telefonu kapatıp camı aralıyor. “Bu sabah dörde on üç kala ikinci kattan biri indi” diyor. “Ben uyumuyordum. Kart okuttu, çıktı. Ardından bakmadı. Akşam konuşalım. Koş şimdi.” Koşuyorsun. Amfiye dokuzu yedi geçe varıyorsun.', 'nurten_once'],
       [N, 'Ilgaz ilk çalışta açıyor. Sen nefes nefese anlatırken o hiç sözünü kesmiyor. Sonunda yalnızca “Sınava gir” diyor. “Ben bakarım. Çıkışta amfinin önündeyim.” Kapatıyor. Amfiye dokuzu iki geçe varıyorsun.', 'ilgaz_aradi'],
@@ -194,7 +194,7 @@ export const bolum2 = {
         { t: 'Laptopu aşağı getir, danışmanın önünde Nurten Abla’nın gözü önünde birlikte aç.', to: 'b6', set: 'laptop_birlikte', guven: { sarp: +1, nurten: +1 } },
         { t: 'Ceketini yerden al, ona uzat: “Önce sen otur ve bana Ekin’i anlat. Kahve borcu.”', to: 'b6', set: 'sarp_bulusma', guven: { sarp: +1 } }] },
 
-    b6: { set: 'oda', mood: 'gece', on: [], delil: 'baba_mesaj', lines: [
+    b6: { tel: { ad: 'Babam', tur: 'dm' }, set: 'oda', mood: 'gece', on: [], delil: 'baba_mesaj', lines: [
       [N, 'Sarp bir an itiraz edecek gibi oluyor. Sonra ceketini yerden alıyor. “Haklısın” diyor. “Ekin de böyle derdi.” Kapıya yürürken arkasına dönüp ekliyor: “Bir şey olursa radyoyu aç. Gece yarısı. Ben oradayım.”', 'laptop_vermedi'],
       [N, 'Laptopu açıyorsunuz. Nurten Abla camın arkasından izliyor. Sarp masaüstünde “İst_Proje_S” diye bir klasör buluyor, kendi flaş belleğine kopyalıyor. Başka bir şeye dokunmuyor. Ama masaüstünün bir köşesinde “Yıldız” adında bir dosyaya gözü takılıyor. Hızla başka yere bakıyor.', 'laptop_birlikte'],
       [N, 'Sarp ceketini alıyor. Koltuğa oturuyor. “Ekin, geçen yıl istatistikte yanımda oturuyordu” diyor. “Ben üçüncü kez alıyordum o dersi. Kimse bilmiyor. Ekin bana her hafta ders çalıştırdı. Para almadı. Sadece radyoda bir şarkı istedi. Her gece aynı şarkıyı.” Sesi yumuşuyor. “Bu bizim sırrımız. Sen de bil.”', 'sarp_bulusma'],

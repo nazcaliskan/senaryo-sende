@@ -96,3 +96,19 @@ for (const w of HEPSI) {
     for (const s of w.sezonlar) for (const b of s.bolumler) assert.ok(b.ad, 'bölüm adı yok');
   });
 }
+
+// Telefon mesajlaşma ekranı: `tel` yalnızca görsel bir alan; biçimi { ad: yazı, tur: 'grup' | 'dm' }.
+test('tel alanı (telefon ekranı) doğru biçimde', () => {
+  let sayi = 0;
+  for (const w of HEPSI) for (const ep of episodesOf(w).filter(playable)) for (const [id, n] of Object.entries(ep.nodes)) {
+    if (n.tel === undefined) continue;
+    sayi++;
+    const yer = `${w.id} / ${ep.no}. bölüm / ${id}`;
+    assert.ok(n.tel && typeof n.tel === 'object' && !Array.isArray(n.tel), `${yer}: tel bir nesne olmalı`);
+    assert.deepEqual(Object.keys(n.tel).filter(k => k !== 'ad' && k !== 'tur'), [], `${yer}: tel yalnızca ad ve tur alır`);
+    assert.ok(typeof n.tel.ad === 'string' && n.tel.ad.trim().length > 0 && n.tel.ad.length <= 40, `${yer}: tel.ad boş olmayan kısa bir yazı olmalı`);
+    assert.ok(n.tel.tur === 'grup' || n.tel.tur === 'dm', `${yer}: tel.tur 'grup' ya da 'dm' olmalı`);
+    assert.ok(n.lines && n.lines.length, `${yer}: telefon ekranı satırı olan düğümde kullanılır`);
+  }
+  if (!SADECE && !EK.length) assert.ok(sayi > 0, 'hiçbir düğümde tel alanı yok');
+});

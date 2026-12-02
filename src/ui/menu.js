@@ -2,7 +2,7 @@ import { WORLDS } from '../stories/index.js';
 import { S } from '../engine/state.js';
 import { saves, endsOf, realEnds } from '../engine/progress.js';
 import { startWorld, stopPlay } from '../engine/dialog.js';
-import { isSeason, episodesOf, playable } from '../engine/episodes.js';
+import { isSeason, episodesOf } from '../engine/episodes.js';
 import { badge } from '../engine/sezon.js';
 import { openBolumler } from './bolum.js';
 import { adim } from '../avatar/profil.js';
@@ -10,8 +10,9 @@ import { loadSet, setMood, hideCast } from '../scene/stage.js';
 import { els, $ } from './dom.js';
 import { openKur, kuralGoruldu } from './kurallar.js';
 import { sesMenu } from '../audio/ses.js';
+import { kapak } from './kapak.js';
 
-// Ana menü: türlere göre raflanmış hikâye kartları.
+// Ana menü: kapaklı hikâye kartları, kategori filtresi ve "Kaldığın yerden" rafı.
 export function showMenu() {
   stopPlay(); sesMenu(); els.toast.classList.remove('on');
   els.play.classList.remove('on'); els.end.classList.remove('on'); for (const id of ['bolumler', 'bolumSonu', 'onceki']) $(id).classList.remove('on');
@@ -19,29 +20,70 @@ export function showMenu() {
   els.topAd.textContent = 'Senaryo Sende'; els.topTur.textContent = 'Etkileşimli dizi'; hideCast(); $('whoAd').textContent = adim(); renderWorlds();
 }
 
+// Kategoriler (filtre çipleri). Bir hikâye birden çok kategoride olabilir.
+const KATEGORI = {
+  yali: ['Gizem'], evarkadasi: ['Gündelik', 'Romantik'], ailegrubu: ['Gündelik', 'Romantik'], ilkmaas: ['Gündelik', 'Romantik'],
+  oda214: ['Gizem', 'Gündelik'], vapur: ['Gizem', 'Gerilim / Korku'], pencere: ['Romantik'], ekip: ['Gizem', 'Gerilim / Korku'],
+  fal: ['Romantik', 'Gizem'], racon: ['Gerilim / Korku'], masa: ['Romantik', 'Gündelik'], gece: ['Gerilim / Korku']
+};
+const KATEGORILER = ['Tümü', 'Gündelik', 'Romantik', 'Gizem', 'Gerilim / Korku'];
+let secKat = 'Tümü';
+const kategorisi = w => KATEGORI[w.id] || ['Gündelik'];
+
+function ilerleme(w) {
+  const total = endsOf(w).length, got = realEnds(w).length;
+  if (!isSeason(w)) return { oran: total ? got / total : 0, yazi: got + ' / ' + total + ' son', bas: !!(saves[w.id] && w.nodes[saves[w.id].n]) };
+  const eps = episodesOf(w), s = saves[w.id], bitti = s && s.tamam ? s.tamam.length : 0;
+  const yarim = s && s.n ? 0.5 : 0;
+  return { oran: Math.min(1, (bitti + yarim) / eps.length), yazi: (bitti ? bitti + ' / ' + eps.length + ' bölüm' : eps.length + ' bölüm') + (total ? ' · ' + got + ' / ' + total + ' son' : ''), bas: !!s && (bitti > 0 || !!s.n) };
+}
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+
+function kart(w, kucuk) {
+  const b = el('button', 'world' + (kucuk ? ' mini' : '')); b.style.setProperty('--c', w.renk);
+  const kp = kapak(w), cv = el('div', 'kapak'); cv.style.background = kp.arka;
+  for (const k of kp.kisiler) { const im = el('img', 'kk k' + k.i + ' n' + k.n); im.src = k.src; im.alt = ''; im.draggable = false; im.decoding = 'async'; cv.appendChild(im); }
+  cv.appendChild(el('span', 'etk tur', kategorisi(w)[0]));
+  if (isSeason(w)) cv.appendChild(el('span', 'etk bl', episodesOf(w).length + ' bölüm'));
+  const bs = el('div', 'baslik'); bs.append(el('small', '', w.tur), el('b', 'serif', w.ad)); cv.appendChild(bs);
+  const pr = ilerleme(w), alt = el('div', 'alt');
+  if (!kucuk) alt.appendChild(el('span', 'd', w.ozet));
+  const bar = el('div', 'ilerle'), dol = el('i'); dol.style.width = Math.round(pr.oran * 100) + '%'; bar.appendChild(dol);
+  alt.append(bar, el('span', 's', pr.yazi));
+  const rozet = isSeason(w) ? badge(w) : (pr.bas ? 'Kaldığın yerden devam' : null);
+  if (rozet) alt.appendChild(el('span', 'go', rozet));
+  else if (!pr.bas) alt.appendChild(el('span', 'yeni', 'Başla'));
+  b.append(cv, alt);
+  b.setAttribute('aria-label', w.ad + ', ' + w.tur + (rozet ? ', ' + rozet : ''));
+  // Sezonlu hikâyede karta dokununca bölüm listesi açılır.
+  const open = () => (isSeason(w) ? openBolumler(w) : startWorld(w));
+  b.addEventListener('click', () => { if (kuralGoruldu()) open(); else openKur(open); });
+  b.addEventListener('pointerenter', () => { if (!S.playing && !S.creating) { loadSet(w.set); setMood(); } });
+  return b;
+}
+
 export function renderWorlds() {
-  els.worlds.textContent = ''; let lastTur = null, grid = null;
-  const shelf = t => { const hd = document.createElement('div'); hd.className = 'raf'; hd.textContent = t; els.worlds.appendChild(hd); grid = document.createElement('div'); grid.className = 'grid'; els.worlds.appendChild(grid); };
-  for (const w of WORLDS) {
-    if (w.tur !== lastTur) { shelf(w.tur); lastTur = w.tur; }
-    const b = document.createElement('button'); b.className = 'world'; b.style.setProperty('--c', w.renk);
-    const tur = document.createElement('span'); tur.className = 'tur'; tur.textContent = w.sure;
-    const ad = document.createElement('b'); ad.className = 'serif'; ad.textContent = w.ad;
-    const d = document.createElement('span'); d.className = 'd'; d.textContent = w.ozet;
-    const s = document.createElement('span'); s.className = 's'; const total = endsOf(w).length, got = realEnds(w).length;
-    for (let i = 0; i < total; i++) { const dot = document.createElement('i'); if (i < got) dot.className = 'f'; s.appendChild(dot); }
-    s.appendChild(document.createTextNode(' ' + got + ' / ' + total + ' son'));
-    b.append(tur, ad, d, s);
-    if (isSeason(w)) { const eps = episodesOf(w), ep = document.createElement('span'); ep.className = 'bl';
-      ep.textContent = eps.length + ' bölüm' + (eps.some(e => !playable(e)) ? ' · ' + eps.filter(playable).length + ' bölüm yayında' : ''); b.insertBefore(ep, s); }
-    const rozet = isSeason(w) ? badge(w) : (saves[w.id] && w.nodes[saves[w.id].n] ? 'Kaldığın yerden devam' : null);
-    if (rozet) { const go = document.createElement('span'); go.className = 'go'; go.textContent = rozet; b.appendChild(go); }
-    // Sezonlu hikâyede karta dokununca bölüm listesi açılır.
-    const open = () => (isSeason(w) ? openBolumler(w) : startWorld(w));
-    b.addEventListener('click', () => { if (kuralGoruldu()) open(); else openKur(open); });
-    b.addEventListener('pointerenter', () => { if (!S.playing && !S.creating) { loadSet(w.set); setMood(); } });
-    grid.appendChild(b);
+  els.worlds.textContent = '';
+  // Kaldığın yerden: yarım kalan hikâyeler yatay kaydırılan bir rafta.
+  const yarim = WORLDS.filter(w => ilerleme(w).bas);
+  if (yarim.length) {
+    els.worlds.appendChild(el('div', 'raf', 'Kaldığın yerden'));
+    const sira = el('div', 'sira'); for (const w of yarim) sira.appendChild(kart(w, true)); els.worlds.appendChild(sira);
   }
-  shelf('Yakında');
-  for (const t of ['Dönem dizisi', 'Hastane', 'Bilim kurgu', 'Ağa konağı']) { const b = document.createElement('div'); b.className = 'world soon'; const ad = document.createElement('b'); ad.className = 'serif'; ad.textContent = t; const d = document.createElement('span'); d.className = 'd'; d.textContent = 'Bu türün hikâyesi yazılıyor.'; b.append(ad, d); grid.appendChild(b); }
+  const fl = el('div', 'filtre'); fl.setAttribute('role', 'tablist');
+  const grid = el('div', 'grid kapaklar');
+  const doldur = () => {
+    grid.textContent = '';
+    for (const w of WORLDS) if (secKat === 'Tümü' || kategorisi(w).includes(secKat)) grid.appendChild(kart(w));
+  };
+  for (const k of KATEGORILER) {
+    const c = el('button', k === secKat ? 'sel' : '', k); c.setAttribute('role', 'tab'); c.setAttribute('aria-selected', k === secKat);
+    c.addEventListener('click', () => { secKat = k; for (const x of fl.children) { x.classList.toggle('sel', x === c); x.setAttribute('aria-selected', x === c); } doldur(); });
+    fl.appendChild(c);
+  }
+  els.worlds.append(el('div', 'raf', 'Hikâyeler'), fl, grid); doldur();
+  els.worlds.appendChild(el('div', 'raf', 'Yakında'));
+  const yk = el('div', 'grid yakin');
+  for (const t of ['Dönem dizisi', 'Hastane', 'Bilim kurgu', 'Ağa konağı']) { const b = el('div', 'world soon'); b.append(el('b', 'serif', t), el('span', 'd', 'Bu türün hikâyesi yazılıyor.')); yk.appendChild(b); }
+  els.worlds.appendChild(yk);
 }

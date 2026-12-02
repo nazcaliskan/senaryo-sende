@@ -127,7 +127,7 @@ export const bolum3 = {
         { t: '“Haklısın, bu senin sorunun. Ben kendi payımı düşüneceğim.”', to: 'c4', set: 'ayri', guven: { ece: -1 } },
         { t: '“Önce bana doğruyu söyle. Gece nerede çalışıyorsun?”', to: 'c4', set: 'dogru_iste' }] },
 
-    c4: { set: 'ev', on: ['ece'], lines: [
+    c4: { tel: { ad: 'Mesajlar', tur: 'dm' }, set: 'ev', on: ['ece'], lines: [
       [N, 'Işık sönüyor. Karanlıkta Ece’nin eli senin koluna dokunuyor. Bir saniye. Sonra çekiliyor. “Birlikte” diyor, sanki kelimeyi ilk kez duyuyormuş gibi. “Tamam. Bir deneyelim.”', 'birlikte'],
       [N, 'Ece başını sallıyor. “Doğru” diyor. “Herkes kendi payını düşünür.” Kapısına yürüyor. Kilit. İki kez. Bu sefer kilidin sesi daha yüksek.', 'ayri'],
       [N, 'Ece sana uzun uzun bakıyor. Işık sönüyor. Karanlıkta cevabı geliyor: “Söyleyeceğim. Ama bugün değil. Bugün bir şey daha kaldıramam.” Kapısı kapanıyor. Kilit. Bir kez.', 'dogru_iste'],
@@ -277,7 +277,7 @@ export const bolum3 = {
         { t: 'Kıpırdama. Dinlemeye devam et.', to: 'c10', set: 'cati_dinle', guven: { ece: -1 } },
         { t: 'Kese kâğıdını kapının önüne bırak. Üstüne yaz: “Cemal Abi’den. Ben aşağıdayım.” İn.', to: 'c10', set: 'cati_not', guven: { ece: +1 }, toast: 'Kapının ardında biri ağladı. Çok kısa.' }] },
 
-    c10: { set: 'ev', mood: 'safak', son: true, on: ['ece?cati_cal'], lines: [
+    c10: { tel: { ad: 'Mesajlar', tur: 'dm' }, set: 'ev', mood: 'safak', son: true, on: ['ece?cati_cal'], lines: [
       [N, 'Üç tık. Duvar dilinde “kayıttayım.” Burada bir anlamı yok. Kapı bir parmak aralanıyor. Ece’nin yüzü, aralığı tamamen kaplıyor. Arkasını göremiyorsun. Gözleri kıpkırmızı.', 'cati_cal'],
       ['ece', 'Lütfen. Sabah. Sabah her şeyi anlatacağım. Şimdi değil. O hasta. Lütfen in. Kimseye söyleme. Lütfen.', 'cati_cal'],
       [N, 'Kese kâğıdını aralıktan uzatıyorsun. Ece alıyor. Kokluyor. Bir an gözlerini kapatıyor. “Cemal Abi” diyor. Kapı kapanıyor. Kilit içeriden takılıyor.', 'cati_cal'],

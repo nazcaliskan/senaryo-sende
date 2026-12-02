@@ -26,7 +26,7 @@ export const cast = {};
 export const bolum5 = {
   start: 'e0',
   nodes: {
-    e0: { set: 'sokak', mood: 'gece', bolum: 'Bölüm 5 · Bekârlığa Veda', on: [], lines: [
+    e0: { tel: { ad: 'Karaca ve Aydın Düğün 💍', tur: 'grup' }, set: 'sokak', mood: 'gece', bolum: 'Bölüm 5 · Bekârlığa Veda', on: [], lines: [
       [N, 'Gece on biri yirmi geçe, apartmanın basamağında oturuyorsun ve telefonunda iki mesaj yan yana duruyor. Biri bir annenin yalvarışı. Öbürü bir iskelenin adresi.'],
       [N, 'Sevim Hanım’ın mesajının altında yirmi iki kişilik bir sessizlik var. Kimse yazmıyor. Selin yazıp siliyor. Onur yazıp siliyor. Annen bir kalp atıyor; sonra kalbi geri alıyor. Bu ailede kalpler bile emin değil bu gece.'],
       [N, 'Ege’nin mesajı tek satır. “Sen bilen tek kişisin.” Sana basamakta, sokak lambasının altında söyledi. Bir gün önce. Bir gün bir sırrın ömrü için ne kadar kısa.'],
@@ -226,7 +226,7 @@ export const bolum5 = {
         { t: 'Selin’in düşen ayakkabısını al, yanına git', to: 'e7', set: 'v_ege_selin', guven: { selin: +1 }, toast: 'Selin ayakkabıyı almadı. Elini tuttu.' },
         { t: 'İkisini bırak, iskelenin öbür ucuna yürü', to: 'e7', set: 'v_ege_disari', toast: 'Şarkı arkanda devam etti.' }] },
 
-    e7: { set: 'iskele', mood: 'gece', on: ['selin'], lines: [
+    e7: { tel: { ad: 'Selin', tur: 'dm' }, set: 'iskele', mood: 'gece', on: ['selin'], lines: [
       [N, 'Ege’nin yanına oturuyorsun. Şarkıya eşlik ediyorsun; sözleri yedi yıl önceki gibi biliyorsun, yanlış yerde nefes alıyorsun, Ege bir an çalmayı unutuyor. Sonra devam ediyor. Bir kıta boyunca ikiniz birlikte söylüyorsunuz. Selin iskelenin ucunda, sırtını size dönmüş, dinliyor.', 'v_ege_sarki'],
       [N, 'Selin’in ayakkabısını alıp yanına gidiyorsun. Selin ayakkabıyı almıyor. Elini tutuyor. Sıkıca. Şarkı bitene kadar bırakmıyor. Şarkı bitince “Bu şarkıyı bir daha duymak istemiyorum” diyor. Sonra “Hayır, istiyorum” diyor. Sonra hiçbir şey demiyor.', 'v_ege_selin'],
       [N, 'İkisini bırakıp iskelenin öbür ucuna yürüyorsun. Şarkı arkanda devam ediyor. Fenerin altında durup suya bakıyorsun. Arkanda iki kişi bir şarkının içinde duruyor; sen bir şarkının dışında. Bu ailenin içinde ilk kez kendini dışarıda hissediyorsun.', 'v_ege_disari'],
@@ -269,7 +269,7 @@ export const bolum5 = {
         { t: 'Babana teşekkür et, Selin’in evine yürü', to: 'e9', set: 'sabah_selin', guven: { selin: +1 }, toast: 'Baban bir simit sarıp eline verdi. “Ablana.”' },
         { t: 'Sahile in. Yalnız kal.', to: 'e9', set: 'sabah_yalniz', toast: 'Martılar bile susuyordu.' }] },
 
-    e9: { set: 'sokak', mood: 'safak', on: [], son: true, lines: [
+    e9: { tel: { ad: 'Karacalar Resmi 👨‍👩‍👧‍👦', tur: 'grup' }, set: 'sokak', mood: 'safak', on: [], son: true, lines: [
       [N, 'Önlüğü bağlıyorsun. Rıza Usta hamuru sana doğru itiyor. Yoğuruyorsun. Sırrı yoğuruyorsun; içine katıp katıp açıyorsun. Hamur oturmuyor. Rıza Usta “Aklın başka yerde ama elin burada” diyor. “Bu iyi. Hamur ikisini de sever.”', 'sabah_firin'],
       [N, 'Alaz kaldırımdan kalkıp kapıda duruyor. İçeri girmiyor. Makineyi kaldırıyor; un bulutunun içinde, turuncu ışıkta senin ellerini çekiyor. Yalnızca ellerini. “Bu kareyi kimseye vermeyeceğim” diyor. “Sana bile.”', 'alaz_firin_davet'],
       [N, 'Selin’in evine yürüyorsun. Selin ile Onur’un düğünden sonra taşınacakları ev, ama Selin şimdiden orada uyuyor; koliler arasında. Kapıyı çalmıyorsun. Babanın simidini kapının koluna asıyorsun. Bir de bir not: “Yarın.” Altını üç kez çiziyorsun.', 'sabah_selin'],

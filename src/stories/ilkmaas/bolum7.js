@@ -315,7 +315,7 @@ export const bolum7 = {
         { t: 'Annenin kapısını çal. “Gitmeyeceğim anne. Sunumum var.”', to: 'g7', set: 'mulakat_hayir', guven: { anne: -1, kaan: +1 } },
         { t: 'Kapıyı çalma. Zarfı katla, çantana koy. Sabaha kadar düşün.', to: 'g7', set: 'mulakat_belki' }] },
 
-    g7: { set: 'ev', mood: 'gece', on: ['anne?mulakat_evet', 'anne?mulakat_hayir'], lines: [
+    g7: { tel: { ad: 'Mesajlar', tur: 'dm' }, set: 'ev', mood: 'gece', on: ['anne?mulakat_evet', 'anne?mulakat_hayir'], lines: [
       [N, 'Annen kapıyı açıyor. Gözleri kırmızı. “Gideceğim” diyorsun. Annen bir şey demiyor. Sana sarılıyor. Kırk bir yıllık bir zarfın gecesinde, yeni bir zarfa sarılır gibi.', 'mulakat_evet'],
       ['anne', 'Gidersen git. Ama ben bu sefer kapatmayacağım. Kapıyı sen seç. Bu bir söz.', 'mulakat_evet'],
       [N, 'Annen kapıyı açıyor. “Gitmeyeceğim” diyorsun. Annen başını sallıyor. Yavaşça. Bir şey diyecek; demiyor. Bileğindeki bileziği çeviriyor.', 'mulakat_hayir'],

@@ -27,7 +27,7 @@ export const cast = {};
 export const bolum9 = {
   start: 'i00',
   nodes: {
-    i00: { set: 'oda', mood: 'gece', bolum: 'Bölüm 9 · 03:17', on: [], next: 'i0', lines: [
+    i00: { tel: { ad: 'Mesajlar', tur: 'dm' }, set: 'oda', mood: 'gece', bolum: 'Bölüm 9 · 03:17', on: [], next: 'i0', lines: [
       [N, 'Yarın gece 03:17. Son gönderi. Herkezin sırrı. Mesaj telefonunda, ekran parlaklığı en düşükte. Saat 05:20. Ekin’in yatağı toplu, yastığında artık dosya yok; dosya senin çantanda.'],
       [N, 'Uyumadın. Bir saat uzandın, tavana baktın. Fosforlu yıldızlar. Yarısı sönük, yarısı yeşil. Bir yıldız bu gece düştü; sabah yerde, Ekin’in yatağının dibinde buldun. Yapıştırmadın. Masanın üstüne koydun.'],
       [N, 'Telefonunda Su’nun dün geceki mesajı. “Bu gerçekten...” Yarım. Altında yeni bir mesaj, saat 05:02’de: “Moda Kahve. Altı buçukta. Tezgâhın arkasındayım. Gelir misin? Lütfen.” Bir adres, bir harita iğnesi.'],
@@ -290,7 +290,7 @@ export const bolum9 = {
         { t: 'Sarp’ın yanına otur: “Program bitti. Çay?”', to: 'i8', set: 'sabah_sarp', guven: { sarp: +1 } },
         { t: 'Kalk. “Ben yalnız yürüyeceğim biraz. Dekanlıkta görüşürüz.”', to: 'i8', set: 'sabah_yalniz', guven: { ekin: +1 } }] },
 
-    i8: { set: 'oda', mood: 'safak', on: [], son: true, lines: [
+    i8: { tel: { ad: 'Mesajlar', tur: 'dm' }, set: 'oda', mood: 'safak', on: [], son: true, lines: [
       [N, 'Ilgaz’ın omzuna yaslanıyorsun. Ilgaz bir süre nefes almıyor gibi. Sonra kolunu, çok yavaş, arkandan dolaştırıyor. Termosu çalkalıyor; dibinde biraz çay kalmış. Kapağına döküp sana uzatıyor. Sarp kalkıyor, ikinize bakıyor, gülümsüyor. “İyi programlar” diyor. Gidiyor.', 'sabah_ilgaz'],
       [N, 'Sarp’ın yanına oturuyorsun. Sarp termosu sallıyor, boş. Gülüyor. “Kantin yedide açılır” diyor. “Bir saat. Bir saat sadece oturalım.” Ilgaz kalkıyor. Montunun fermuarını çekiyor. “Dekanlıkta görüşürüz” diyor. Sesinde bir şey var. Gidiyor. Cebinde hâlâ bir kâğıt.', 'sabah_sarp'],
       [N, 'Kalkıyorsun. İkisi de başını sallıyor. Anlıyorlar. Kampüsün içinden yürüyorsun. Çiy ayakkabılarına geçiyor. Kimseyle olmadan, bir sabahın içinde. İki haftadır ilk kez.', 'sabah_yalniz'],

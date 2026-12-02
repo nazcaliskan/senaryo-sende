@@ -25,7 +25,7 @@ export const cast = {};
 export const bolum1 = {
   start: 'a0',
   nodes: {
-    a0: { set: 'ev', bolum: 'Bölüm 1 · Yanlış Grup', on: [], lines: [
+    a0: { tel: { ad: 'Karacalar Resmi 👨‍👩‍👧‍👦', tur: 'grup' }, set: 'ev', bolum: 'Bölüm 1 · Yanlış Grup', on: [], lines: [
       [N, 'Arife sabahı, yediyi on iki geçe, telefonun yastığın altında üç kez titriyor. Sonra on kez. Sonra susmuyor.'],
       [N, 'Yarı uykuda elini yastığın altına sokuyorsun. Telefon avucunda sıcak, titreşimden neredeyse kayıyor. Gözünü açmadan bile biliyorsun: bu evde bir şey oldu.'],
       [N, 'Ekranda aynı isim: Karacalar Resmi. Otuz dört kişilik aile grubu. Bu saatte bu grupta yalnızca günaydın çiçekleri olur. Bu sabah çiçek yok.'],

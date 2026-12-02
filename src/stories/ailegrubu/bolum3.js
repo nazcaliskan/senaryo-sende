@@ -55,7 +55,7 @@ export const bolum3 = {
         { t: 'Selin’e dön: “Sen ne istiyorsun abla?”', to: 'c1', set: 'selin_sor', guven: { selin: +1 }, toast: 'Selin aynada sana baktı.' },
         { t: '“Sevim Hanım, telefonunuz yayında galiba!” de ve kapattır', to: 'c1', set: 'yayin_kapat', toast: 'Sevim Hanım telefonuna dalıp gitti.' }] },
 
-    c1: { set: 'apartman', on: ['sevim', 'anne', 'selin'], lines: [
+    c1: { tel: { ad: 'Karaca ve Aydın Düğün 💍', tur: 'grup' }, set: 'apartman', on: ['sevim', 'anne', 'selin'], lines: [
       [N, 'Sevim Hanım dergiyi kapatıyor. Kıvrık sayfa düzelmiyor. “Tabii canım” diyor. “Tabii ki. Ben sadece söyledim.” Annen sana bir saniye bakıyor; dünürle kavga etmeyen bir annenin, kavga edene teşekkür eden bakışı.', 'sevim_karsi'],
       [N, 'Selin aynada sana bakıyor. Uzun uzun. Sonra Sevim Hanım’a dönmeden, aynaya konuşuyor: “Ben bunu istiyorum. Düz. Ben düz bir insanım.” Melahat Hanım bir iğneyi yastığa batırıp gülümsüyor.', 'selin_sor'],
       [N, 'Sevim Hanım telefonuna bakıyor. “Yayında mıyım? Değilim. Ay, şarjım yüzde on. Melahat Hanım, priziniz nerede?” Ve prizin peşinde mutfağa kayboluyor. Gelinlik konusu prizle birlikte unutuluyor.', 'yayin_kapat'],

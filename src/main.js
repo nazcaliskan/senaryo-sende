@@ -22,6 +22,8 @@ import { kadro2dKare } from './karakter2d/sahne2d.js';
 // Giriş noktası: olayları bağlar, sahneyi kurar, döngüyü başlatır.
 initCreator(); initKurallar(); initKoleksiyon(); initBolum(); initAyarlar(); initDefter();
 els.dlg.addEventListener('click', advance); $('stage').addEventListener('click', advance);
+// Telefon ekranı açıkken #play bütün ekranı kaplar: telefona ya da boşluğa dokunmak da hikâyeyi ilerletir.
+els.play.addEventListener('click', e => { if (!e.target.closest('#dlg')) advance(); });
 els.toMenu.addEventListener('click', showMenu); els.endMenu.addEventListener('click', showMenu);
 els.again.addEventListener('click', restartCurrent);
 $('restart').addEventListener('click', restartCurrent);
