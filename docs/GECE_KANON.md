@@ -176,3 +176,16 @@ Orhan "Siz dediniz" der); Kerem (kerem-2) ya da Salih (salih-2) yanlış; ya da 
 Hâkim levha açıldıysa saat onda gelir, "yarın sabah, gün ışığında". Gece yarısı son 21 vuruş (son_feride/son_kerem/son_salih), son nota; halının
 son sırasında kâğıtta kırmızı bir S. Gece bir: Nazan ve Feride gül dibinde. Şafak 15 Kasım (safak_nermin/safak_salih/safak_feride) ve final kararı:
 e_gunisigi cozum>=2 · e_kayikhane salih>=4 · e_misafir · e_basamak · e_vapur · e_beton cozum<1 (yeni). Sonlar sonlar.js'te, metinler sezona göre yeniden yazıldı.
+
+## Mantık denetimi (mantık ve sokak dili turu)
+- Salih'in yaşı: kanonda elli (1996'da yirmi), metinde "altmışını geçmiş / altmış yaşında" yazıyordu (1-3, 6). Düzeltildi: "ellisinde ama altmış gösteriyor"; kalbi zayıf.
+- Kerem "Tayfun İstanbul'da yaşamıyor bile" diyordu, oysa 8. bölümde Teras'ın adresi Tayfun'un Nişantaşı bürosu. Düzeltildi: "otuz yılda yalıya bir kere gelmedi".
+- Oyuncu kim, neden orada belli değildi. 1. bölümün ilk satırlarına eklendi: ilandaki bir haftalık bekçilik işi, para lazım, sigorta şartı.
+- Mahkeme süresi çelişkisi: süre 14 Kasım 18.00'de doluyor ama noter 21.00'de, hâkim 22.00'de geliyor, plan_gece çekişi 20.30'da. Düzeltildi: Zeynep altıdan önce kâğıdın yerini bildirirse hâkim aslını görmeye gece yalıya geliyor (10); Tayfun'un kartı "süre altıda doluyor, dokuzda şerh kalkmış olur" diyor (9).
+- Sevim'in geç tescili: Hayri "seksende geldiler, on yedi yaşında kayda geçti" diyordu, kanon 1972. Düzeltildi: yetmiş ikide Çengelköy'de, on sekiz yaşında; Zeynep'in kaydında tahminî yaş on sekiz (7, 8).
+- 3. bölüm açılışında tepsinin yönü karışıktı. Düzeltildi: Salih tepsiyi mahzenden geri getiriyor, aşağıdan iki bardak dönmüş.
+- 1. bölüm sonunda kutudaki notun kime yazıldığı çelişkiliydi. Düzeltildi: not Salih'e; Salih sabah okumuş, yeni gelenin adını vermemiş.
+- Feride Salih'in mahzene tepsi indirdiğini pencereden göremez. Düzeltildi: "elinde tepsiyle yalıya girer, eli boş çıkar".
+- Nazan Hanım "altmışlarının sonunda" ama 1979'da yirmilerinde. Düzeltildi: yetmişini geçmiş. İsmail'in defteri "kırk yıllık" değil, elli yıllık.
+- Yeni karakterler tek cümleyle tanıtıldı: Kerem (satışı yapan emlakçı), Tayfun (evi satan mirasçı kuzen), Orhan (alıcının mimarı), Hamdi (Salih'in halılarını otuz yıldır satan halıcı), Zeynep (avukat), Nazan (Kerem'in annesi), İsmail (Salih'in babası, eski bahçıvan); 6. bölümde Leman ile Feride'nin annesi arasındaki bağ ("Rıza") açıkça soruldu.
+- Dil: anlatıcı satırları kısaltıldı, gündelik dile çekildi; gerilim sahnelerinde espri az tutuldu.
