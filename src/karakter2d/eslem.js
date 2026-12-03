@@ -118,6 +118,11 @@ export function tanimdan2d(def, anahtar, dunya) {
     p.liner = R() < 0.3;
     p.kirpik = 1 + (R() < 0.3 ? 1 : 0);
   }
+  // Yüz yapısı çeşitliliği (çene, burun boyu, göz arası/iriliği, kaş yüksekliği): ayrı tohumdan, yukarıdaki seçimleri bozmaz
+  const R3 = tohum((dunya || '') + ':' + (anahtar || def.ad || '?') + ':yuz');
+  p.ceneTip = k ? sec(R3, ['zarif', 'zarif', 'zarif', 'sivri', 'yuvarlak']) : sec(R3, ['duz', 'kare', 'sivri', 'yuvarlak', 'yarik', 'kare', 'duz', 'sivri']);
+  const ayar = () => Math.round((R3() * 2 - 1) * 100) / 100;
+  p.burunBoy = ayar(); p.gozAra = ayar(); p.gozBoy = ayar(); p.kasYuk = ayar(); p.agizEn = ayar(); p.kasAci = ayar(); p.yuzEn = ayar();
   return p;
 }
 

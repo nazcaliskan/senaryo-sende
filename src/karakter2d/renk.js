@@ -27,9 +27,9 @@ export function tenSeti(ten) {
   const L = lum(ten);
   return {
     ana: ten,
-    isik: mix(ten, '#fff3e4', L > 0.6 ? 0.34 : 0.26),
-    golge: mix(mul(ten, [0.8, 0.62, 0.58]), '#6a2038', L > 0.5 ? 0.1 : 0.14),
-    derin: mix(mul(ten, [0.58, 0.4, 0.38]), '#2a0818', 0.22),
+    isik: mix(ten, '#fff3e4', L > 0.6 ? 0.38 : 0.3),
+    golge: mix(mul(ten, L > 0.4 ? [0.75, 0.57, 0.53] : [0.82, 0.64, 0.6]), '#6a2038', L > 0.5 ? 0.12 : 0.14),
+    derin: mix(mul(ten, L > 0.4 ? [0.5, 0.34, 0.32] : [0.6, 0.42, 0.4]), '#2a0818', L > 0.4 ? 0.25 : 0.2),
     cizgi: mix(mul(ten, [0.36, 0.22, 0.2]), '#12040a', L > 0.5 ? 0.35 : 0.5),
     allik: L > 0.55 ? '#f0707a' : L > 0.35 ? '#d0585a' : '#a0403e',
     dudak: mix(ten, L > 0.5 ? '#b8505a' : '#6a2430', L > 0.5 ? 0.5 : 0.45)

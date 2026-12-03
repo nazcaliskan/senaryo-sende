@@ -8,7 +8,7 @@ import { els, $ } from '../ui/dom.js';
 import { showMenu } from '../ui/menu.js';
 import { karakterSVG, VUCUTLAR, ACILAR } from './ciz.js';
 import { oyuncu2d } from './profil2d.js';
-import { YUZ_BICIM, GOZ_BICIM, BURUN_BICIM, DUDAK_BICIM, KAS_BICIM } from './yuz.js';
+import { YUZ_BICIM, GOZ_BICIM, BURUN_BICIM, DUDAK_BICIM, KAS_BICIM, CENE_BICIM } from './yuz.js';
 import { SAC_KADIN, SAC_ERKEK } from './sac.js';
 import { KIYAFETLER, DURUSLAR } from './govde.js';
 import { GOZLUKLER, KUPELER, SAPKALAR } from './aksesuar.js';
@@ -74,7 +74,7 @@ const TABS = [
     chips('Görünüm', [['k', 'Kadın'], ['e', 'Erkek']], 'cins');
   }],
   ['Yüz', () => {
-    chips('Yüz şekli', liste(YUZ_BICIM), 'yuz'); chips('Göz şekli', liste(GOZ_BICIM), 'gozTip'); renk('Göz rengi', GOZ_RENK, 'gozRenk');
+    chips('Yüz şekli', liste(YUZ_BICIM), 'yuz'); chips('Çene', liste(CENE_BICIM), 'ceneTip'); chips('Göz şekli', liste(GOZ_BICIM), 'gozTip'); renk('Göz rengi', GOZ_RENK, 'gozRenk');
     chips('Kaş', liste(KAS_BICIM), 'kasTip'); chips('Burun', liste(BURUN_BICIM), 'burunTip'); chips('Dudak', liste(DUDAK_BICIM), 'dudakTip');
   }],
   ['Ten', () => { renk('Ten tonu', TENLER, 'ten'); chips('Yaş', [['genc', 'Genç'], ['orta', 'Orta yaş'], ['yasli', 'Yaşlı']], 'yas'); }],
@@ -120,7 +120,7 @@ window.addEventListener('resize', yerlestir);
 function rastgele() {
   const R = tohum(Date.now() + ':' + Math.random()), s = l => l[Math.floor(R() * l.length)], p = P(), k = p.cins === 'k';
   Object.assign(p, {
-    ten: s(TENLER), yuz: s(Object.keys(YUZ_BICIM)), gozTip: s(Object.keys(GOZ_BICIM)), gozRenk: s(GOZ_RENK), kasTip: s(Object.keys(KAS_BICIM)), burunTip: s(Object.keys(BURUN_BICIM)),
+    ten: s(TENLER), yuz: s(Object.keys(YUZ_BICIM)), gozTip: s(Object.keys(GOZ_BICIM)), gozRenk: s(GOZ_RENK), kasTip: s(Object.keys(KAS_BICIM)), burunTip: s(Object.keys(BURUN_BICIM)), ceneTip: s(k ? ['zarif', 'zarif', 'sivri', 'yuvarlak'] : ['duz', 'kare', 'sivri', 'yuvarlak', 'yarik']),
     dudakTip: s(Object.keys(DUDAK_BICIM)), sac: s(Object.keys(k ? SAC_KADIN : SAC_ERKEK)), sacRenk: s(SAC_RENK.slice(0, 10)), vucut: s(Object.keys(VUCUTLAR)), boy: Math.round((R() - 0.5) * 12) / 10,
     kiyafet: s(Object.keys(KIYAFETLER).filter(x => !['polis', 'kaptan', 'hasta', 'doktor'].includes(x) && (k || !KIYAFETLER[x].kadin))), ustRenk: s(KIYAFET_RENK), altRenk: s(ALT_RENK.slice(0, 7)),
     gozluk: R() < 0.25 ? s(Object.keys(GOZLUKLER)) : null, kupe: k && R() < 0.6 ? s(Object.keys(KUPELER)) : null, sakal: !k && R() < 0.45 ? s(['kirli', 'biyik', 'keci', 'sakal']) : null,

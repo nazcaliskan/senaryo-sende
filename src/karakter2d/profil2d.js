@@ -2,7 +2,7 @@
 import { profil, profilVar, saveProfil } from '../avatar/profil.js';
 import { VARSAYILAN, VUCUTLAR } from './ciz.js';
 import { profildenEski } from './eslem.js';
-import { YUZ_BICIM, GOZ_BICIM, BURUN_BICIM, DUDAK_BICIM, KAS_BICIM } from './yuz.js';
+import { YUZ_BICIM, GOZ_BICIM, BURUN_BICIM, DUDAK_BICIM, KAS_BICIM, CENE_BICIM } from './yuz.js';
 import { SAC_KADIN, SAC_ERKEK } from './sac.js';
 import { KIYAFETLER, DURUSLAR } from './govde.js';
 import { GOZLUKLER, KUPELER, SAPKALAR } from './aksesuar.js';
@@ -10,7 +10,7 @@ import { GOZLUKLER, KUPELER, SAPKALAR } from './aksesuar.js';
 const renkMi = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
 const IZIN = {
   cins: ['k', 'e'], vucut: Object.keys(VUCUTLAR), yuz: Object.keys(YUZ_BICIM), gozTip: Object.keys(GOZ_BICIM), burunTip: Object.keys(BURUN_BICIM), dudakTip: Object.keys(DUDAK_BICIM),
-  kasTip: Object.keys(KAS_BICIM), poz: Object.keys(DURUSLAR), yas: ['genc', 'orta', 'yasli'], kiyafet: Object.keys(KIYAFETLER), alt: ['pantolon', 'etek'],
+  kasTip: Object.keys(KAS_BICIM), ceneTip: Object.keys(CENE_BICIM), poz: Object.keys(DURUSLAR), yas: ['genc', 'orta', 'yasli'], kiyafet: Object.keys(KIYAFETLER), alt: ['pantolon', 'etek'],
   sakal: [null, 'biyik', 'kirli', 'sakal', 'keci'], gozluk: [null, ...Object.keys(GOZLUKLER)], kupe: [null, ...Object.keys(KUPELER)], sapka: [null, ...Object.keys(SAPKALAR)], liner: [true, false], kirpik: [0, 1, 2], aci: [0, 1, -1]
 };
 const RENKLER = ['ten', 'gozRenk', 'sacRenk', 'ustRenk', 'altRenk', 'icRenk', 'vurgu'], BOS_RENK = ['ruj', 'far', 'sapkaRenk'];

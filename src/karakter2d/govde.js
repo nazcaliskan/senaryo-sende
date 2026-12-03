@@ -22,13 +22,13 @@ export const KIYAFETLER = {
   kaptan:  { ad: 'Kaptan üniforması', ic: { yaka: 'gomlek', kol: 'uzun', icRenk: 1, boy: 690 }, dis: { tip: 'kaptan', boy: 750 }, kravat: 1, kravatRenk: '#111', sabitRenk: '#1a2440', altAyni: 1 },
   onluk:   { ad: 'Önlük', ic: { yaka: 'gomlek', kol: 'uzun', dugme: 1, boy: 700 }, dis: { tip: 'onluk', boy: 920 } },
   mont:    { ad: 'Mont', ic: { yaka: 'balikci', kol: 'uzun', icRenk: 3, boy: 690 }, dis: { tip: 'mont', boy: 740 } },
-  deri:    { ad: 'Deri ceket', ic: { yaka: 'yuvarlak', kol: 'kisa', icRenk: 1, boy: 690 }, dis: { tip: 'deri', boy: 668 } },
+  deri:    { ad: 'Deri ceket', ic: { yaka: 'yuvarlak', kol: 'kisa', icRenk: 1, boy: 656 }, dis: { tip: 'deri', boy: 668 } },
   kapusonlu: { ad: 'Kapüşonlu', ic: { yaka: 'yuvarlak', kol: 'uzun', boy: 688, kapus: 1, kalin: 1 } },
   yazlik:  { ad: 'Yazlık elbise', ic: { yaka: 'aski', kol: 'yok', boy: 600, elbise: 1, yumusak: 1 }, alt: 'elbise', kadin: 1 }
 };
 export const KIYAFET_ADLARI = Object.keys(KIYAFETLER);
 
-const kum = (c, t) => { const L = lum(c); return { ana: c, isik: mix(c, '#fff4e8', L > 0.75 ? 0.45 : L < 0.15 ? 0.16 : 0.2), golge: koyu(c, L > 0.75 ? 0.24 : 0.4), derin: koyu(c, L > 0.75 ? 0.45 : 0.68), cizgi: mix(koyu(c, 0.85), '#08040a', 0.4) }; };
+const kum = (c, t) => { const L = lum(c); return { ana: c, isik: mix(c, '#fff4e8', L > 0.75 ? 0.45 : L < 0.15 ? 0.18 : 0.24), golge: koyu(c, L > 0.75 ? 0.28 : 0.46), derin: koyu(c, L > 0.75 ? 0.5 : 0.74), cizgi: mix(koyu(c, 0.85), '#08040a', 0.4) }; };
 
 // Cel gölgeli kumaş dolgusu: soldan ışık; ışık, ana ton, gölge ve koyu gölge sert geçişli bantlar
 const bantlar = (k, a = 0.2, b = 0.64) => [[0, k.isik], [a, k.isik], [a + 0.025, k.ana], [b, k.ana], [b + 0.03, k.golge], [0.93, k.golge], [0.95, k.derin], [1, k.derin]];
@@ -305,7 +305,9 @@ export function yakaArka(c, g, kv) {
 
 export function ust(c, g, p, t, kv) {
   const tanim = KIYAFETLER[kv.tip] || KIYAFETLER.tisort, ic = tanim.ic, dis = tanim.dis;
-  const icRenk = icRenkOf(ic, kv);
+  let icRenk = icRenkOf(ic, kv);
+  // deri ceketin altındaki açık renk tişört ceketin gölgesinde kalır: parlak beyaz şerit gibi durmasın
+  if (dis && dis.tip === 'deri' && lum(icRenk) > 0.78) icRenk = mix(icRenk, '#4a4a58', 0.3);
   const ki = kum(icRenk), kd = dis ? kum(dis.tip === 'doktor' ? '#f3f3ef' : kv.ustRenk) : null;
   const { cx, sy, sw, nk } = g; let s = '';
   // iç gövde
@@ -512,18 +514,20 @@ function deriCeket(c, g, kv, ki, kd, dis) {
   s += yol(d, lg(c, 'drc', cx - g.sw - 20, 0, cx + g.sw + 20, 0, bantlar(k, 0.16, 0.6)), `stroke="${k.cizgi}" stroke-width="2.4"`);
   const dk = klip(c, 'drk', d);
   let det = kivrimlar(g, k, boy, false);
-  // açıklık: içteki tişört
-  det += yol(`M${P(cx - nk - 9, sy - 16)} L${P(cx - 26, 470)} L${P(cx - 34, boy + 6)} L${P(cx + 30, boy + 6)} L${P(cx + 20, 470)} L${P(cx + nk + 9, sy - 16)} Z`, kumasDolgu(c, 'drv', g, ki), `stroke="${ki.cizgi}" stroke-width="1.6"`);
+  // açıklık: içteki tişört (dar; ceketin gölgesinde kalır, kenarları koyulaşır; etek ucunun altına taşmaz)
+  const acD = `M${P(cx - nk - 9, sy - 16)} L${P(cx - 22, 470)} L${P(cx - 28, boy + 6)} L${P(cx + 24, boy + 6)} L${P(cx + 16, 470)} L${P(cx + nk + 9, sy - 16)} Z`;
+  det += yol(acD, lg(c, 'drv', cx - 30, 0, cx + 26, 0, [[0, ki.golge], [0.16, ki.golge], [0.2, ki.ana], [0.55, ki.ana], [0.6, ki.golge], [1, ki.derin]]), `stroke="${ki.cizgi}" stroke-width="1.6"`);
+  det += yol(acD, lg(c, 'drg', 0, sy, 0, boy, [[0, '#0a0610', 0.4], [0.25, '#0a0610', 0.12], [0.7, '#0a0610', 0.1], [1, '#0a0610', 0.42]]));
   // parlak deri: omuz ve göğüste keskin beyaz ışık çizgileri
   for (const [a, b, w] of [[[cx - g.sw + 20, sy + 30], [cx - g.bw + 10, 430], 5], [[cx - 70, sy + 70], [cx - 52, 460], 3.5], [[cx - g.bw + 4, 500], [cx - g.ww + 8, boy - 30], 3]]) det += yol(kivrim(a, b, -6, w), mix(k.ana, '#ffffff', 0.55), 'opacity=".6"');
   // bel bandı
   det += yol(`M${P(cx - g.kal, boy - 22)} L${P(cx + g.kal, boy - 22)} L${P(cx + g.kal, boy + 6)} L${P(cx - g.kal, boy + 6)} Z`, k.derin, 'opacity=".55"');
   s += `<g clip-path="${dk}">${det}</g>`;
   // fermuar (açık ceketin iki kenarında)
-  s += cizgi(`M${P(cx - 27, 478)} L${P(cx - 35, boy)}`, '#b8b8c0', 2.2) + cizgi(`M${P(cx + 21, 478)} L${P(cx + 31, boy)}`, '#8a8a92', 2.2);
+  s += cizgi(`M${P(cx - 23, 478)} L${P(cx - 29, boy)}`, '#b8b8c0', 2.2) + cizgi(`M${P(cx + 17, 478)} L${P(cx + 25, boy)}`, '#8a8a92', 2.2);
   // geniş yaka (klapa) ve çıtçıtlar
   for (const s2 of [-1, 1]) {
-    const L = `M${P(cx + s2 * (nk + 6), sy - 22)} C${P(cx + s2 * (nk + 30), sy - 6)} ${P(cx + s2 * (nk + 50), sy + 30)} ${P(cx + s2 * (nk + 58), sy + 52)} L${P(cx + s2 * (nk + 34), sy + 70)} L${P(cx + s2 * (s2 < 0 ? 26 : 20), 470)} L${P(cx + s2 * (nk + 4), sy + 6)} Z`;
+    const L = `M${P(cx + s2 * (nk + 6), sy - 22)} C${P(cx + s2 * (nk + 30), sy - 6)} ${P(cx + s2 * (nk + 50), sy + 30)} ${P(cx + s2 * (nk + 58), sy + 52)} L${P(cx + s2 * (nk + 34), sy + 70)} L${P(cx + s2 * (s2 < 0 ? 22 : 16), 470)} L${P(cx + s2 * (nk + 4), sy + 6)} Z`;
     s += yol(L, s2 < 0 ? k.isik : k.golge, `stroke="${k.cizgi}" stroke-width="2"`);
     s += `<circle cx="${(cx + s2 * (nk + 44)).toFixed(1)}" cy="${sy + 46}" r="3" fill="#c8c8d0" stroke="${k.cizgi}"/>`;
   }

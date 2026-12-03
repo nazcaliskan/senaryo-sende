@@ -1,10 +1,10 @@
 // Parametrik 2D karakter: katmanlı SVG üretir.
 // p: { cins: 'k'|'e', vucut, boy (-1..1), ten, yuz, gozTip, gozRenk, kasTip, burunTip, dudakTip, yas: 'genc'|'orta'|'yasli',
 //      sac, sacRenk, sakal, gozluk, kupe, sapka, sapkaRenk, kiyafet, ustRenk, altRenk, icRenk, vurgu, alt: 'pantolon'|'etek',
-//      ruj, far, allik, kirpik, liner, rozet }
+//      ruj, far, allik, kirpik, liner, rozet, ceneTip ve isteğe bağlı ince ayarlar (-1..1): burunBoy, gozAra, gozBoy, kasYuk, kasAci, agizEn, yuzEn }
 // opt: { ifade: 'notr'|..., kadraj: 'govde'|'portre'|'tam' }
 import { tenSeti, mix, lum, TENLER } from './renk.js';
-import { YUZ_BICIM, kulaklar, bas, gozler, kaslar, burun, agiz, sakal, yuzDonusum } from './yuz.js';
+import { YUZ_BICIM, CENE_AYAR, kulaklar, bas, gozler, kaslar, burun, agiz, sakal, yuzDonusum } from './yuz.js';
 import { boyunGogus, alt, ust, yakaArka, KIYAFETLER } from './govde.js';
 import { sacCiz, KULAK_ACIK } from './sac.js';
 import { gozluk, kupe, sapka, rozet } from './aksesuar.js';
@@ -30,12 +30,17 @@ export function geometri(p, yon) {
   const k = p.cins !== 'e', yz = YUZ_BICIM[p.yuz] || YUZ_BICIM.oval, v = VUCUTLAR[p.vucut] || VUCUTLAR.orta;
   // Gerçekçi oranlar: baş boyu ~1/6.5 boy, göz hattı başın ortasında, uzun boyun.
   const cx = 250, sy = k ? 296 : 306, Hh = (k ? 150 : 160) * yz.uz, cy = sy - (k ? 50 : 54), y0 = cy - Hh, ey = y0 + Hh * 0.5;
-  const hw = (k ? 50 : 55) * yz.w * (p.vucut === 'dolgun' ? 1.05 : 1);
-  const ny = ey + Hh * 0.212, my = ny + Hh * 0.098;
+  const ia = v => typeof v === 'number' && isFinite(v) ? Math.max(-1, Math.min(1, v)) : 0;
+  const hw = (k ? 50 : 55) * yz.w * (p.vucut === 'dolgun' ? 1.05 : 1) * (1 + ia(p.yuzEn) * (k ? 0.04 : 0.085));
+  // yüz ince ayarları (-1..1; yoksa 0): burun boyu, göz arası, göz iriliği, kaş yüksekliği. Çene biçimi: CENE_BICIM.
+  const bB = ia(p.burunBoy), gA = ia(p.gozAra), gB = ia(p.gozBoy), kY = ia(p.kasYuk), aE = ia(p.agizEn);
+  const cn = CENE_AYAR[p.ceneTip] || CENE_AYAR[k ? 'zarif' : 'duz'];
+  const ny = ey + Hh * (0.212 + bB * 0.036), my = ey + Hh * (0.31 + bB * 0.014);
   const sc = hw / 60;
   const g = {
-    k, cx, y0, Hh, cy, ey, hw, jw: yz.jw * (k ? 0.95 : 1.02), jy: ey + (cy - ey) * yz.jy, cw: yz.cw * sc * (k ? 1 : 1.3) * (p.vucut === 'dolgun' ? 1.2 : 1),
-    ex: hw * 0.42, ew: hw * (k ? 0.235 : 0.22), eh: hw * (k ? 0.092 : 0.082), ir: hw * (k ? 0.122 : 0.112), ny, my, mw: hw * (k ? 0.33 : 0.35), nw: hw * (k ? 0.15 : 0.18),
+    k, cx, y0, Hh, cy, ey, hw, jw: yz.jw * (k ? 0.95 : 1.02) + cn.jw, jy: ey + (cy - ey) * (yz.jy + cn.jy), cw: yz.cw * sc * (k ? 1 : 1.3) * (p.vucut === 'dolgun' ? 1.2 : 1) * cn.cw, cene: p.ceneTip || (k ? 'zarif' : 'duz'),
+    ex: hw * (0.42 + gA * 0.05), ew: hw * (k ? 0.235 : 0.22) * (1 + gB * 0.12), eh: hw * (k ? 0.092 : 0.082) * (1 + gB * 0.2), ir: hw * (k ? 0.122 : 0.112) * (1 + gB * 0.08), ny, my, mw: hw * (k ? 0.33 : 0.35) * (1 + aE * 0.16), nw: hw * (k ? 0.15 : 0.18) * (1 + aE * 0.1),
+    kasY: -kY * Hh * 0.026, kasA: ia(p.kasAci) * 3.2, burunB: bB,
     sy, sw: (k ? 116 : 148) * v.o, nk: (k ? 19 : 27) * v.n, bw: (k ? 100 : 128) * v.g, ww: (k ? 74 : 102) * v.bel, kal: (k ? 116 : 106) * v.kal,
     belY: 590, dirsekY: 585, bilekY: 772, elBoy: k ? 78 : 88,
     kol: { u: (k ? 17 : 22) * v.kol, e: (k ? 12.5 : 16) * v.kol, f: (k ? 13.5 : 17.5) * v.kol, w: (k ? 9 : 11.2) * v.kol }

@@ -150,8 +150,10 @@ export function kadro2dSatir(k, metin, mood) {
 const varsayilan = mood => (mood === 'gergin' || mood === 'yangin' || mood === 'hastane') ? 'endiseli' : 'notr';
 
 // Ruh hâline göre renk tonu (mekânın ışığına uyum)
-const TON = { gece: 'brightness(.9) saturate(.95)', gergin: 'brightness(.92) saturate(.95) sepia(.06)', yangin: 'brightness(.97) sepia(.18) saturate(1.15)', hastane: 'brightness(.94) saturate(.85)',
-  safak: 'sepia(.12) saturate(1.08)', yagmur: 'brightness(.88) saturate(.85)', sihir: 'saturate(1.1) hue-rotate(-8deg)', disko: 'saturate(1.2)', mahzen: 'brightness(.8) sepia(.2)', sualti: 'hue-rotate(10deg) saturate(.85)' };
+// Karakter katmanı zemine göre hafif kontrast ve doygunluk alır (KONTRAST), mood tonu bunun üstüne eklenir.
+const KONTRAST = 'contrast(1.12) saturate(1.06)';
+const TON = { gece: 'brightness(.92) saturate(.95)', gergin: 'brightness(.94) saturate(.95) sepia(.06)', yangin: 'brightness(.98) sepia(.18) saturate(1.15)', hastane: 'brightness(.96) saturate(.85)',
+  safak: 'sepia(.12) saturate(1.08)', yagmur: 'brightness(.9) saturate(.85)', sihir: 'saturate(1.1) hue-rotate(-8deg)', disko: 'saturate(1.2)', mahzen: 'brightness(.84) sepia(.2)', sualti: 'hue-rotate(10deg) saturate(.85)' };
 // Sinematik ışık: kenar ışığı (rim, sağ/üst) ve karşı ışık (sol kenar). Gece mavi/mor neon, gün batımı turuncu,
 // iç mekân sıcak, gerilimde turuncu-mavi zıtlığı.
 const ISIK = {
@@ -171,7 +173,7 @@ const ISIK = {
 };
 const IC_MEKAN = { rim: '#ffc27a', rimGuc: 0.85, rim2: '#ff8a5a', rim2Guc: 0.25 };
 export function kadro2dTon(mood) {
-  kok.style.setProperty('--k2ton', TON[mood] || 'brightness(1)');
+  kok.style.setProperty('--k2ton', KONTRAST + (TON[mood] ? ' ' + TON[mood] : ''));
   const yeni = ISIK[mood] || IC_MEKAN;
   if (yeni === isik) return;
   const ilk = isik === null; isik = yeni;

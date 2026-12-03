@@ -9,6 +9,8 @@ import { karakterSVG } from '../src/karakter2d/ciz.js';
 import { ifadeTahmin, anlaticiIfade, IFADE_ADLARI } from '../src/karakter2d/ifade.js';
 import { SAC_KADIN, SAC_ERKEK } from '../src/karakter2d/sac.js';
 import { KIYAFETLER } from '../src/karakter2d/govde.js';
+import { CENE_BICIM } from '../src/karakter2d/yuz.js';
+import { dogrula } from '../src/karakter2d/profil2d.js';
 
 const tekrarId = svg => { const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); return ids.filter((v, i) => ids.indexOf(v) !== i); };
 
@@ -113,4 +115,28 @@ test('konuşma ağızları çizilir (beş ağız, yinelenen id yok)', () => {
   const svg = karakterSVG({ cins: 'e' }, { ifade: 'kahkaha' });
   for (let i = 0; i < 5; i++) assert.ok(svg.includes('k2-agiz-' + i), 'ağız ' + i);
   assert.deepEqual(tekrarId(svg), []);
+});
+
+test('yüz yapısı çeşitliliği: çene biçimi ve ince ayarlar deterministik, aralıkta; erkek yüzleri birbirinden ayrışır', () => {
+  const AYAR = ['burunBoy', 'gozAra', 'gozBoy', 'kasYuk', 'kasAci', 'agizEn', 'yuzEn'];
+  for (const w of WORLDS) {
+    const imzalar = new Set(), m = hikayeEsle(w);
+    for (const [k, p] of Object.entries(m)) {
+      assert.ok(CENE_BICIM[p.ceneTip], w.id + '.' + k + ' çene: ' + p.ceneTip);
+      for (const a of AYAR) assert.ok(typeof p[a] === 'number' && p[a] >= -1 && p[a] <= 1, w.id + '.' + k + ' ' + a);
+      if (p.cins === 'e') { const imza = [p.yuz, p.ceneTip, p.gozTip, p.burunTip, ...AYAR.map(a => Math.round(p[a] * 2))].join('|'); assert.ok(!imzalar.has(imza), w.id + '.' + k + ' aynı yüz'); imzalar.add(imza); }
+    }
+  }
+  // geçersiz/eksik ince ayar bozuk sayı üretmez (eski kayıtlar: alanlar yok)
+  for (const ceneTip of [...Object.keys(CENE_BICIM), undefined, 'yok']) for (const cins of ['k', 'e']) {
+    const svg = karakterSVG({ cins, ceneTip, burunBoy: 5, gozAra: NaN, gozBoy: '1', kasYuk: -3, kasAci: null, agizEn: 0.5, yuzEn: -1 }, { ifade: 'kahkaha', yon: 1 });
+    assert.ok(!/NaN|undefined/.test(svg), cins + '/' + ceneTip);
+  }
+  const eski = dogrula({ cins: 'e', yuz: 'kare', ceneTip: 'kare', burunBoy: 0.3 });
+  assert.equal(eski.ceneTip, 'kare'); assert.equal(dogrula({ ceneTip: 'bozuk' }).ceneTip, undefined);
+});
+
+test('deri ceketin altındaki tişört ceketin eteğinden taşmaz', () => {
+  const d = KIYAFETLER.deri;
+  assert.ok(d.ic.boy < d.dis.boy);
 });
