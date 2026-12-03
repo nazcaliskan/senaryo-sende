@@ -4,6 +4,8 @@ import { renderWorlds } from './menu.js';
 import { sesDuzey, sesSatir } from '../audio/ses.js';
 import { anlaticiDuzey } from '../audio/anlatici.js';
 import { muzikAtiflari } from '../audio/kayitlar.js';
+import { HIZLAR } from '../engine/altyazi.js';
+import { otoDuraklat } from '../engine/dialog.js';
 
 let kaliteDegisti = () => {};
 export const onKalite = f => { kaliteDegisti = f; };
@@ -16,6 +18,10 @@ let ornekT = 0;
 // Ayarlar ekranı. senaryo_ayar anahtarında saklanır.
 function draw() {
   $('ayGunluk').setAttribute('aria-checked', ayar.gunluk ? 'true' : 'false');
+  $('ayOto').setAttribute('aria-checked', ayar.oto !== false ? 'true' : 'false');
+  const hb = $('ayHiz'); hb.textContent = '';
+  for (const [v, t] of HIZLAR) { const b = document.createElement('button'); b.textContent = t; if ((ayar.hiz || 'normal') === v) b.className = 'sel';
+    b.addEventListener('click', () => { ayar.hiz = v; putAyar(); draw(); }); hb.appendChild(b); }
   for (const [k, id, vid] of DUZEY) { $(id).value = yuzde(ayar[k]); $(vid).textContent = '%' + yuzde(ayar[k]); }
   const box = $('ayKalite'); box.textContent = '';
   for (const [v, t] of KALITE) { const b = document.createElement('button'); b.textContent = t; if (ayar.kalite === v) b.className = 'sel';
@@ -38,6 +44,7 @@ export function initAyarlar() {
   atifEkle();
   $('openAyar').addEventListener('click', () => { draw(); $('ayarlar').classList.add('on'); });
   $('ayGunluk').addEventListener('click', () => { ayar.gunluk = !ayar.gunluk; putAyar(); draw(); });
+  $('ayOto').addEventListener('click', () => { ayar.oto = ayar.oto === false; putAyar(); otoDuraklat(false); draw(); });
   for (const [k, id, vid] of DUZEY) $(id).addEventListener('input', e => {
     ayar[k] = +e.target.value / 100; $(vid).textContent = '%' + yuzde(ayar[k]); putAyar(); sesDuzey(); anlaticiDuzey();
     // Efekt düzeyi değişince kısa bir örnek tık (çok sık değil).

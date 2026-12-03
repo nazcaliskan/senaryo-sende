@@ -153,13 +153,20 @@ export function postKur(renderer, scene, camera) {
       dof.uniforms.piksel.value.set(1 / (w * pr), 1 / (h * pr));
     },
     // kalite: 'yuksek' (AO, alan derinliği, kromatik sapma, yarım çözünürlük bloom) | 'dusuk' (yalnızca çeyrek bloom + son geçiş)
-    kalite(k) { mod = k === 'dusuk' ? 'dusuk' : 'yuksek'; sahne.rt.samples = mod === 'dusuk' ? 2 : 4; bloomBoyut(); },
+    kalite(k) { mod = k === 'dusuk' ? 'dusuk' : 'yuksek'; sahne.rt.samples = mod === 'dusuk' ? 2 : 4; sahne.rt.dispose(); bloomBoyut(); },
     // AO aç/kapat (telefonda kapalı)
     ao(v) { aoAcik = !!v; ao.enabled = aoAcik; },
     // odak uzaklığı (metre): karakterlerin durduğu düzlem
     odak(d) { dof.uniforms.odak.value += (d - dof.uniforms.odak.value) * 0.1; },
-    ciz(m, k, poz) {
-      for (const key in ayar) { const hedef = m[key] !== undefined ? m[key] : VARSAYILAN[key]; ayar[key] += (hedef - ayar[key]) * k; }
+    // sahnenin çizildiği HDR hedef (gölgelendiricileri gerçek koşullarla önceden derlemek için)
+    hedef() { return sahne.rt; },
+    // ruh hâline göre görüntü ayarları yumuşakça hedefe gider; toplam değişimi döner (sahne oturdu mu?)
+    guncelle(m, k) {
+      let fark = 0;
+      for (const key in ayar) { const hedef = m[key] !== undefined ? m[key] : VARSAYILAN[key]; fark += Math.abs(hedef - ayar[key]); ayar[key] += (hedef - ayar[key]) * k; }
+      return fark * 0.2;
+    },
+    ciz(poz) {
       const yuksek = mod !== 'dusuk';
       bloom.strength = ayar.bloom * (yuksek ? 1 : 0.85);
       const u = son.uniforms;

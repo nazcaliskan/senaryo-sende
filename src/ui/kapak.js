@@ -47,7 +47,38 @@ function secilenler(w) {
   return (keys.length ? keys : Object.keys(w.cast || {})).slice(0, 2).map(k => [k, 'gulumse']);
 }
 
-// { arka: CSS background, kisiler: [{ src, sol }] }
+// Kapaktaki karakter görüntüleri: SVG çizimi pahalıdır (karakter başına ~120 KB, çizmesi de rasterlemesi de ana iş
+// parçacığını tutar). Bu yüzden görüntüler kart ekrana gelince, boşta, tek tek üretilir; bir kez rasterlanıp (WebP/PNG)
+// tarayıcı önbelleğinde (Cache Storage) saklanır, sonraki açılışlarda doğrudan oradan gelir.
+const ONBELLEK = 'senaryo-kapak-v1', KAPAK_BOY = 640, KAPAK_EN = 430;
+function ozet(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+const bosta = f => (typeof requestIdleCallback === 'function' ? requestIdleCallback(f, { timeout: 600 }) : setTimeout(f, 30));
+let sira = Promise.resolve();
+const tek = is => (sira = sira.then(() => new Promise(r => bosta(() => Promise.resolve().then(is).then(r, r)))));
+
+async function rasterle(svg) {
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  try {
+    const im = new Image(); im.src = url; await im.decode();
+    const cv = document.createElement('canvas'); cv.width = KAPAK_EN; cv.height = KAPAK_BOY;
+    cv.getContext('2d').drawImage(im, 0, 0, KAPAK_EN, KAPAK_BOY);
+    return await new Promise(r => cv.toBlob(b => r(b), 'image/webp', 0.86));
+  } finally { URL.revokeObjectURL(url); }
+}
+async function kisiGorseli(w, k, ifade, p) {
+  const anahtar = './kapak/' + w.id + '/' + k + '-' + ozet(JSON.stringify(p) + ifade) + '.img';
+  let cache = null;
+  try { cache = typeof caches !== 'undefined' ? await caches.open(ONBELLEK) : null; } catch (e) { cache = null; }
+  if (cache) { const h = await cache.match(anahtar).catch(() => null); if (h) return URL.createObjectURL(await h.blob()); }
+  // Tam boy çizim, kapak için baştan kalçaya kırpılır (yalnızca viewBox değişir).
+  const svg = karakterSVG(p, { ifade }).replace(/viewBox="[^"]*"/, 'viewBox="35 8 430 640"').replace('<defs>', SABIT + '<defs>');
+  const blob = await rasterle(svg).catch(() => null);
+  if (!blob) return URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  if (cache) cache.put(anahtar, new Response(blob, { headers: { 'Content-Type': blob.type } })).catch(() => {});
+  return URL.createObjectURL(blob);
+}
+
+// { arka: CSS arka plan, kisiler: [{ i, n, src: Promise<url> }] } — görüntüler istenince (yukle) üretilir.
 export function kapak(w) {
   if (onbellek[w.id]) return onbellek[w.id];
   const m = MEKAN[w.set] || MEKAN.ev, R = tohum(w.id);
@@ -63,11 +94,10 @@ export function kapak(w) {
     `radial-gradient(90% 40% at 50% 100%, rgba(0,0,0,.55), transparent 70%)`,
     `linear-gradient(170deg, ${m[1]} 0%, color-mix(in srgb, ${m[1]} 55%, ${m[2]}) 55%, ${m[2]} 100%)`
   ].join(', ');
-  const params = hikayeEsle(w), sec = secilenler(w);
-  const kisiler = sec.map(([k, ifade], i) => {
-    // Tam boy çizim, kapak için baştan kalçaya kırpılır (yalnızca viewBox değişir).
-    const svg = karakterSVG(params[k], { ifade }).replace(/viewBox="[^"]*"/, 'viewBox="35 8 430 640"').replace('<defs>', SABIT + '<defs>');
-    return { src: URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })), i, n: sec.length };
-  });
-  return (onbellek[w.id] = { arka, kisiler, vurgu: w.renk || '#f0b54a' });
+  const sec = secilenler(w);
+  let params = null, sozler = null;
+  const kisiler = sec.map(([k, ifade], i) => ({ i, n: sec.length, k, ifade }));
+  // Görüntüleri sırayla (boşta) üretir; aynı kapak için bir kez.
+  const yukle = () => sozler || (sozler = kisiler.map(x => tek(() => { params = params || hikayeEsle(w); return kisiGorseli(w, x.k, x.ifade, params[x.k]); })));
+  return (onbellek[w.id] = { arka, kisiler, yukle, vurgu: w.renk || '#f0b54a' });
 }

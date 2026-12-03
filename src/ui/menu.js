@@ -11,24 +11,17 @@ import { els, $ } from './dom.js';
 import { openKur, kuralGoruldu } from './kurallar.js';
 import { sesMenu } from '../audio/ses.js';
 import { kapak } from './kapak.js';
+import { kategorisi, KATEGORILER } from './kategori.js';
 
 // Ana menü: kapaklı hikâye kartları, kategori filtresi ve "Kaldığın yerden" rafı.
 export function showMenu() {
   stopPlay(); sesMenu(); els.toast.classList.remove('on');
   els.play.classList.remove('on'); els.end.classList.remove('on'); for (const id of ['bolumler', 'bolumSonu']) $(id).classList.remove('on', 'ozetli');
-  els.menu.classList.add('on'); els.toMenu.style.display = 'none'; $('restart').style.display = 'none'; $('defterBtn').style.display = 'none'; $('defter').classList.remove('on');
+  els.menu.classList.add('on'); els.toMenu.style.display = 'none'; $('restart').style.display = 'none'; $('otoBtn').style.display = 'none'; $('defterBtn').style.display = 'none'; $('defter').classList.remove('on');
   els.topAd.textContent = 'Senaryo Sende'; els.topTur.textContent = 'Etkileşimli dizi'; hideCast(); $('whoAd').textContent = adim(); renderWorlds();
 }
 
-// Kategoriler (filtre çipleri). Bir hikâye birden çok kategoride olabilir.
-const KATEGORI = {
-  yali: ['Gizem'], evarkadasi: ['Gündelik', 'Romantik'], ailegrubu: ['Gündelik', 'Romantik'], ilkmaas: ['Gündelik', 'Romantik'],
-  oda214: ['Gizem', 'Gündelik'], vapur: ['Gizem', 'Gerilim / Korku'], pencere: ['Romantik'], ekip: ['Gizem', 'Gerilim / Korku'],
-  fal: ['Romantik', 'Gizem'], racon: ['Gerilim / Korku'], masa: ['Romantik', 'Gündelik'], gece: ['Gerilim / Korku']
-};
-const KATEGORILER = ['Tümü', 'Gündelik', 'Romantik', 'Gizem', 'Gerilim / Korku'];
-let secKat = 'Tümü';
-const kategorisi = w => KATEGORI[w.id] || ['Gündelik'];
+let secKat = 'Tümü', onizleT = 0;
 
 function ilerleme(w) {
   const total = endsOf(w).length, got = realEnds(w).length;
@@ -37,12 +30,16 @@ function ilerleme(w) {
   const yarim = s && s.n ? 0.5 : 0;
   return { oran: Math.min(1, (bitti + yarim) / eps.length), yazi: (bitti ? bitti + ' / ' + eps.length + ' bölüm' : eps.length + ' bölüm') + (total ? ' · ' + got + ' / ' + total + ' son' : ''), bas: !!s && (bitti > 0 || !!s.n) };
 }
+// Kapak görüntüleri kart ekrana yaklaşınca üretilir (kapak.js: boşta, tek tek, önbellekli).
+const izleyici = typeof IntersectionObserver === 'function' ? new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { izleyici.unobserve(e.target); const f = e.target._yukle; e.target._yukle = null; if (f) f(); } }, { rootMargin: '200px' }) : null;
+function kapakIzle(cv, f) { if (!izleyici) { f(); return; } cv._yukle = f; izleyici.observe(cv); }
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
 
 function kart(w, kucuk) {
   const b = el('button', 'world' + (kucuk ? ' mini' : '')); b.style.setProperty('--c', w.renk);
   const kp = kapak(w), cv = el('div', 'kapak'); cv.style.background = kp.arka;
-  for (const k of kp.kisiler) { const im = el('img', 'kk k' + k.i + ' n' + k.n); im.src = k.src; im.alt = ''; im.draggable = false; im.decoding = 'async'; cv.appendChild(im); }
+  const imgler = kp.kisiler.map(k => { const im = el('img', 'kk k' + k.i + ' n' + k.n); im.alt = ''; im.draggable = false; im.decoding = 'async'; cv.appendChild(im); return im; });
+  kapakIzle(cv, () => kp.yukle().forEach((p, i) => p.then(src => { const im = imgler[i]; if (!src || !im) return; im.onload = () => im.classList.add('hazir'); im.src = src; })));
   cv.appendChild(el('span', 'etk tur', kategorisi(w)[0]));
   if (isSeason(w)) cv.appendChild(el('span', 'etk bl', episodesOf(w).length + ' bölüm'));
   const bs = el('div', 'baslik'); bs.append(el('small', '', w.tur), el('b', 'f-dizi', w.ad)); cv.appendChild(bs);
@@ -58,7 +55,9 @@ function kart(w, kucuk) {
   // Sezonlu hikâyede karta dokununca bölüm listesi açılır.
   const open = () => (isSeason(w) ? openBolumler(w) : startWorld(w));
   b.addEventListener('click', () => { if (kuralGoruldu()) open(); else openKur(open); });
-  b.addEventListener('pointerenter', () => { if (!S.playing && !S.creating) { loadSet(w.set); setMood(); } });
+  // Fareyle kartın üstünde bir süre durunca arkadaki mekân o hikâyeninkine geçer (kartlar arasında gezinirken her birini kurmaz).
+  b.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; clearTimeout(onizleT); onizleT = setTimeout(() => { if (!S.playing && !S.creating && els.menu.classList.contains('on')) { loadSet(w.set); setMood(); } }, 450); });
+  b.addEventListener('pointerleave', () => clearTimeout(onizleT));
   return b;
 }
 

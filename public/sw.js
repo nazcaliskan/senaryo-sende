@@ -1,7 +1,7 @@
 // Çevrimdışı çalışma: uygulama kabuğu önbelleğe alınır; oynanırken yüklenen her dosya (kod, modeller,
 // mekân dokuları, HDRI'lar, yazı tipleri) ilk kullanımda saklanır. Böylece internet koparsa daha önce
 // oynanmış bölümler ve görülmüş mekânlar çalışmaya devam eder.
-const SURUM = 'senaryo-v3';
+const SURUM = 'senaryo-v4';
 const KABUK = ['./', './index.html', './manifest.webmanifest', './ikon/ikon-192.png', './ikon/ikon-512.png'];
 
 // Kurulumda kabuk, index.html'in yüklediği (adı derlemede değişen) JS/CSS dosyaları ve önceden yüklenen yazı tipleri de saklanır.

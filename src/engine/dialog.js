@@ -1,5 +1,6 @@
 import { S, azHareket } from './state.js';
-import { flags, guven, cond, saves, putSaves, resetState } from './progress.js';
+import { flags, guven, cond, saves, putSaves, resetState, ayar } from './progress.js';
+import { okumaSuresi, yazmaHizi, konusmaHizi } from './altyazi.js';
 import { normChoice } from './graph.js';
 import { applyChoice, applyNode } from './rules.js';
 import { episodesOf, isSeason, endKey } from './episodes.js';
@@ -14,7 +15,8 @@ import { showEnd } from '../ui/end.js';
 import { showAcilis, acilisKapat, showBolumSonu } from '../ui/bolum.js';
 import { defterGoster } from '../ui/defter.js';
 import { telDugum, telAnlati, telSatir, telBitir, telMesgul, telKapat, mesajSecimi, telGonder } from '../ui/telefon.js';
-import { anlaticiHazirla, anlaticiOku, anlaticiDur } from '../audio/anlatici.js';
+import { anlaticiHazirla, anlaticiOku, anlaticiDur, anlaticiKonusuyor } from '../audio/anlatici.js';
+import { gorselSatir } from '../gorsel/index.js';   // GÖRSEL ANLATIM KANCASI (src/gorsel/) — tek çağrı showLine'da
 import { sesTur, sesMekan, sesSatir, sesKarar, sesDelil, sesGuven } from '../audio/ses.js';
 
 // Diyalog motoru: düğümler arasında gezinir, satırları daktilo efektiyle yazar, kararları gösterir.
@@ -34,31 +36,73 @@ function iliskiBildir(once) {
 }
 let lines = [], lineI = 0, full = '', shown = 0, typing = false, waitingChoice = false, busy = false;
 
+// Altyazı akışı: satır hızla belirir, okunma süresi kadar (altyazi.js) ekranda kalır ve kendiliğinden ilerler.
+// Dokunmak/boşluk hızlandırır (yazıyı tamamla -> sonraki satır). Anlatıcı sesi açıksa okuma bitene kadar beklenir;
+// telefon ekranında mesajlar düşene kadar beklenir. Ayarlar > Otomatik oynat kapalıysa ya da duraklatılmışsa dokunuşla ilerler.
+let kalan = 0, satirSure = 1, agiz = 0, agizHiz = 14, agizVar = false, sesSus = 0, duraklat = false, cubukV = -1;
+const otoAcik = () => ayar.oto !== false && !duraklat;
+const ORTU = '#defter.on, #ayarlar.on, #kurallar.on, #acilis.on, #bolumSonu.on, #end.on, #menu.on';
+const cubuk = typeof document !== 'undefined' ? document.getElementById('otoCubuk') : null;
+function cubukYaz(v) { if (!cubuk || Math.abs(v - cubukV) < 0.004) return; cubukV = v; cubuk.style.transform = 'scaleX(' + v.toFixed(3) + ')'; }
+function ipucuYaz() {
+  if (waitingChoice) return;
+  els.hint.textContent = otoAcik() ? '' : duraklat ? 'duraklatıldı · devam için dokun' : 'devam etmek için dokun';
+  els.play.classList.toggle('oto', otoAcik());
+}
+// Duraklat düğmesi (üst çubuk) ve P tuşu.
+export function otoDuraklat(v) {
+  duraklat = v === undefined ? !duraklat : !!v;
+  const b = typeof document !== 'undefined' && document.getElementById('otoBtn');
+  if (b) { b.classList.toggle('dur', duraklat || ayar.oto === false); b.setAttribute('aria-pressed', duraklat ? 'true' : 'false');
+    b.setAttribute('aria-label', duraklat || ayar.oto === false ? 'Otomatik akışı başlat' : 'Otomatik akışı duraklat'); b.title = b.getAttribute('aria-label'); }
+  ipucuYaz(); return duraklat;
+}
+export const otoDurum = () => ({ acik: otoAcik(), duraklat, kalan, satirSure, oto: ayar.oto !== false });
+
 export function tickText(dt) {
-  S.yaziyor = typing;
-  if (!typing) return; shown += dt * 52;
-  if (shown >= full.length) { shown = full.length; typing = false; els.hint.textContent = 'devam etmek için dokun'; }
-  els.text.textContent = full.slice(0, Math.floor(shown));
-  S.yaziKonum = shown;   // 2D karakterlerin ağız hareketi (karakter2d/sahne2d.js) yazılan konumu izler
+  if (typing) {
+    shown += dt * yazmaHizi(ayar.hiz);
+    if (shown >= full.length) { shown = full.length; typing = false; }
+    els.text.textContent = full.slice(0, Math.floor(shown));
+  }
+  // 2D karakterlerin ağız hareketi (karakter2d/sahne2d.js) doğal konuşma hızında ilerler
+  if (agizVar) { agiz += dt * agizHiz; if (agiz >= full.length) agizVar = false; }
+  S.yaziyor = agizVar; S.yaziKonum = agiz;
+  otoIlerle(dt);
+}
+function otoIlerle(dt) {
+  if (!S.playing || waitingChoice || busy || !lines.length || !S.node || S.node.end) return;
+  if (!otoAcik() || telMesgul()) return;
+  if (document.hidden || document.querySelector(ORTU) || els.fade.classList.contains('on')) return;
+  kalan -= dt;
+  // anlatıcı sesi: okuma bitince kısa bir nefes payı
+  if (anlaticiKonusuyor()) sesSus = 0.35; else if (sesSus > 0) sesSus -= dt;
+  cubukYaz(Math.min(1, Math.max(0, 1 - kalan / satirSure)));
+  if (!typing && kalan <= 0 && sesSus <= 0) advance();
 }
 const lum = c => ((c >> 16) & 255) * 0.3 + ((c >> 8) & 255) * 0.59 + (c & 255) * 0.11;
 // Önceki iki anlatıcı satırı (telefon ekranı için bağlam).
 const oncekiAnlati = () => lines.slice(Math.max(0, lineI - 2), lineI).filter(l => l[0] === N).map(l => fmt(l[1])).join(' ');
 function showLine() {
   const [k, t] = lines[lineI];
-  // Telefon açıkken karakter satırı mesaj balonu olur; anlatı kutusu yalnızca "devam" ipucunu gösterir.
+  gorselSatir(lines[lineI], fmt(t), S.node);   // GÖRSEL ANLATIM KANCASI: anlatılan nesne/olay ekranda insert olarak belirir (src/gorsel/)
+  satirSure = kalan = okumaSuresi(fmt(t), ayar.hiz); sesSus = 0; agizVar = false; agiz = 0; cubukV = -1; cubukYaz(0);
+  // Telefon açıkken karakter satırı mesaj balonu olur; altyazı şeridi yalnızca ilerleme çubuğunu gösterir.
   if (k !== N && telSatir(k, fmt(t), oncekiAnlati())) {
     anlaticiDur(); els.dlg.classList.add('telk'); S.speaker = null;
-    full = fmt(t); shown = full.length; typing = false; els.text.textContent = ''; els.hint.textContent = 'devam etmek için dokun';
+    full = fmt(t); shown = full.length; typing = false; els.text.textContent = ''; ipucuYaz();
     satirGoster(null, full, S.node && S.node.mood); return;
   }
   els.dlg.classList.remove('telk');
   if (k === N) telAnlati(fmt(t), oncekiAnlati());
-  if (k === N) { els.who.textContent = 'Anlatıcı'; els.who.className = 'narr'; els.who.style.background = ''; els.who.style.color = ''; S.speaker = null; anlaticiOku(S.world, t, fmt(t)); }
+  if (k === N) { els.who.textContent = 'Anlatıcı'; els.who.className = 'narr'; els.who.style.background = ''; els.who.style.color = ''; els.who.style.removeProperty('--kc'); S.speaker = null; anlaticiOku(S.world, t, fmt(t)); }
   else anlaticiDur();
   if (k !== N) {
-    const c = S.ep.cast[k]; els.who.textContent = c.ad; els.who.className = ''; els.who.style.background = '#' + c.renk.toString(16).padStart(6, '0'); els.who.style.color = lum(c.renk) > 150 ? '#1a1405' : '#fff'; S.speaker = k; }
-  full = fmt(t); shown = 0; typing = true; els.text.textContent = ''; els.hint.textContent = '';
+    const c = S.ep.cast[k], renk = '#' + c.renk.toString(16).padStart(6, '0');
+    els.who.textContent = c.ad; els.who.className = ''; els.who.style.background = ''; els.who.style.color = ''; els.who.style.setProperty('--kc', lum(c.renk) > 60 ? renk : '#c9c1b4'); S.speaker = k; }
+  full = fmt(t); shown = 0; typing = true; els.text.textContent = ''; ipucuYaz();
+  if (k !== N) { agizVar = true; agizHiz = konusmaHizi(full, ayar.hiz); }
+  els.dlg.classList.toggle('anlati', k === N);
   satirGoster(k === N ? null : k, full, S.node && S.node.mood);
 }
 
@@ -78,7 +122,7 @@ export function goNode(id, acilis) {
   while (n.route && !n.lines) { id = routeOf(n); n = nodes[id]; }
   const set = n.set || ep.set, change = set !== currentSet() || !!n.bolum || !!acilis, ep0 = ep, onceki = S.node;
   const benim = ++gecis;          // daha yeni bir geçiş başlarsa bu iptal olur
-  els.choices.classList.remove('on'); els.choices.textContent = ''; waitingChoice = false; S.kararAni = false; S.speaker = null;
+  els.choices.classList.remove('on'); els.choices.textContent = ''; els.play.classList.remove('karar'); waitingChoice = false; S.kararAni = false; S.speaker = null;
   const enter = () => {
     S.node = n; loadSet(set); setMood(n.mood); sesMekan(set, n.mood);
     stageCast((n.on || []).map(k => k.split('?')).filter(p => cond(p[1])).map(p => p[0]));
@@ -87,22 +131,23 @@ export function goNode(id, acilis) {
     delilBildir(n.delil); applyNode(n, flags); iliskiBildir(null);
     if (n.end) {
       if (isSeason(world)) finishSeason(world, S.ei, S.k); else { delete saves[world.id]; putSaves(); }
-      els.play.classList.remove('on'); setTimeout(() => showEnd(id), 1200); return;
+      els.play.classList.remove('on'); setTimeout(() => showEnd(id), 700); return;
     }
     if (n.son) completeEpisode(world, S.ei, flags, guven, S.k); else saveNode(id);
     lines = (n.lines || []).filter(l => cond(l[2])); lineI = 0;
-    if (!lines.length) { els.play.classList.remove('on'); if (n.son) setTimeout(() => showBolumSonu(), 600); return; }
+    if (!lines.length) { els.play.classList.remove('on'); if (n.son) setTimeout(() => showBolumSonu(), 300); return; }
     if (!busy) { els.play.classList.add('on'); showLine(); }
   };
   // Aynı mekânda yeni sahne: karartma yok, kamera hafifçe kayar.
   if (!change) { if (onceki && onceki !== n) kameraKay(); enter(); return; }
   busy = true; els.play.classList.remove('on');
-  const hazir = setHazirla(set);
+  // Mekân en çok ~350 ms beklenir: hazır değilse sahne ruh hâli rengiyle başlar, mekân yüklenince belirir (stage.js).
+  const hazir = Promise.race([setHazirla(set), new Promise(r => setTimeout(r, 350))]);
   fadeThrough(acilis ? '' : n.bolum, () => {
     if (benim !== gecis) return null;
     if (!S.playing || S.ep !== ep0) return false;
     enter();
-  }, acilis ? 900 : n.bolum ? 1600 : 260, ok => {
+  }, acilis ? 80 : n.bolum ? 1000 : 40, ok => {
     busy = false;
     if (ok && S.playing && S.node === n && !n.end && lines.length) { els.play.classList.add('on'); showLine(); }
   }, acilis ? Promise.all([hazir, acilis]) : hazir);
@@ -116,7 +161,7 @@ export function advance() {
   if (lineI < lines.length - 1) { lineI++; sesSatir(); showLine(); return; }
   if (node.son) { els.play.classList.remove('on'); S.speaker = null; showBolumSonu(); return; }
   if (!node.choices) { sesSatir(); goNode(node.next || routeOf(node)); return; }
-  waitingChoice = true; S.kararAni = true; els.hint.textContent = 'kararın?'; S.speaker = null;
+  waitingChoice = true; S.kararAni = true; els.hint.textContent = ''; S.speaker = null; agizVar = false; cubukYaz(1);
   els.dlg.classList.remove('telk'); telBitir();
   let secildi = false;
   node.choices.map(normChoice).filter(c => cond(c.if)).forEach((c, i) => {
@@ -129,20 +174,20 @@ export function advance() {
     b.addEventListener('click', e => { e.stopPropagation(); if (secildi) return; secildi = true; sesKarar(!!(c.toast || c.delil || c.guven)); const once = { ...guven }; applyChoice(c, flags, guven); delilBildir(c.delil); if (c.toast) toast(c.toast); else iliskiBildir(once); S.k.push({ t: metin, not: c.toast || '', o: agirlik });
       const n0 = S.node, ep0 = S.ep, sonra = (ms, f) => setTimeout(() => { if (S.playing && S.node === n0 && S.ep === ep0) f(); }, ms);
       // Mesaj seçiminde balon telefona düşsün, sonra hikâye ilerlesin (yalnızca görsel gecikme).
-      if (mesaj) { telGonder(mesaj); els.choices.classList.remove('on'); sonra(750, () => goNode(c.to)); return; }
+      if (mesaj) { telGonder(mesaj); els.choices.classList.remove('on'); els.play.classList.remove('karar'); sonra(750, () => goNode(c.to)); return; }
       // Seçilen seçenek kısa bir an vurgulanır, ötekiler söner; sonra hikâye ilerler.
       b.classList.add('secildi'); els.choices.classList.add('secim');
       sonra(azHareket() ? 160 : 460, () => goNode(c.to)); }); els.choices.appendChild(b); });
   if (node.ipucu) { const hb = document.createElement('button'); hb.id = 'ipucu'; hb.textContent = 'İpucu göster'; const tip = node.ipucu;
     hb.addEventListener('click', e => { e.stopPropagation(); const d = document.createElement('div'); d.id = 'ipucuT'; d.textContent = 'İpucu: ' + tip; hb.replaceWith(d); }); els.choices.appendChild(hb); }
-  els.choices.classList.remove('secim'); els.choices.classList.add('on');
+  els.choices.classList.remove('secim'); els.choices.classList.add('on'); els.play.classList.add('karar');
 }
 
 function enterPlay(w, ei) {
   const ep = episodesOf(w)[ei];
   S.world = w; S.ep = ep; S.ei = ei; S.playing = true; busy = false; S.node = null; loadCast(ep.cast); S.lookX = 0; telKapat(); acilisKapat();
   for (const id of ['menu', 'end', 'bolumler', 'bolumSonu']) $(id).classList.remove('on');
-  els.toMenu.style.display = ''; $('restart').style.display = ''; defterGoster(w); anlaticiHazirla(w);
+  els.toMenu.style.display = ''; $('restart').style.display = ''; $('otoBtn').style.display = ''; otoDuraklat(false); defterGoster(w); anlaticiHazirla(w);
   els.topAd.textContent = w.ad; els.topTur.textContent = isSeason(w) ? w.tur + ' · Bölüm ' + ep.no : w.tur;
   sesTur(w.tur);
   return ep;

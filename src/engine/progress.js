@@ -23,6 +23,7 @@ export const putSaves = () => { try { localStorage.setItem('senaryo_kayit', JSON
 // gunluk: sonraki bölüm ertesi gün açılır; kalite: 'otomatik' | 'yuksek' | 'dusuk'; otoSonuc: otomatik kalitenin vardığı yer
 // muzik, efekt: ses düzeyleri (0-1)
 // karakter: '2d' (çizim karakterler, varsayılan) | '3d' (gerçekçi modeller)
-export const ayar = { gunluk: false, kalite: 'otomatik', otoSonuc: null, muzik: 0.6, efekt: 0.8 , anlatici: 0.9, karakter: '2d' };
+// oto: altyazı satırları kendiliğinden ilerler; hiz: altyazı hızı 'yavas' | 'normal' | 'hizli'
+export const ayar = { gunluk: false, kalite: 'otomatik', otoSonuc: null, muzik: 0.6, efekt: 0.8 , anlatici: 0.9, karakter: '2d', oto: true, hiz: 'normal' };
 try { Object.assign(ayar, JSON.parse(localStorage.getItem('senaryo_ayar') || '{}') || {}); } catch (e) {}
 export const putAyar = () => { try { localStorage.setItem('senaryo_ayar', JSON.stringify(ayar)); } catch (e) {} };

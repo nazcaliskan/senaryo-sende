@@ -8,13 +8,22 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 
 const KOK = './sahne/';
 const texLoader = new THREE.TextureLoader();
+// Dokular mümkünse ana iş parçacığının dışında çözülür (createImageBitmap): yükleme sırasında takılma olmaz.
+// Safari'nin eski sürümleri ve Firefox seçenekleri tam desteklemez: onlarda klasik yükleyici.
+const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
+const bitmapVar = typeof createImageBitmap !== 'undefined' && !/^((?!chrome|android).)*safari/i.test(ua) && !/firefox/i.test(ua);
+const bmpLoader = bitmapVar ? new THREE.ImageBitmapLoader().setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }) : null;
+function resimYukle(url) {
+  if (!bmpLoader) return texLoader.loadAsync(url);
+  return bmpLoader.loadAsync(url).then(b => { const t = new THREE.Texture(b); t.flipY = false; t.needsUpdate = true; return t; });
+}
 const gltfLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const hdrLoader = new HDRLoader();
 const cache = new Map();
 const bir = (key, f) => { if (!cache.has(key)) cache.set(key, f().catch(e => { console.warn('Yüklenemedi:', key, e && e.message); return null; })); return cache.get(key); };
 
 function resim(id, ad, srgb) {
-  return bir('t:' + id + ad, () => texLoader.loadAsync(KOK + 'doku/' + id + '_' + ad + '.webp').then(t => {
+  return bir('t:' + id + ad, () => resimYukle(KOK + 'doku/' + id + '_' + ad + '.webp').then(t => {
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4; return t; }));
 }
 

@@ -11,6 +11,7 @@ export const S = {
   lookX: 0,         // kameranın konuşana dönüşü
   kararAni: false,  // karar seçenekleri ekranda (kamera hafifçe yaklaşır)
   yaziyor: false,   // satır daktiloyla yazılıyor (2D karakterin ağzı oynar)
+  kalite: 'yuksek', // görüntü kalitesi ('yuksek' | 'dusuk'; scene/stage.js belirler)
   debugCam: null    // testler için sabit kamera [[x,y,z],[hedef]]
 };
 

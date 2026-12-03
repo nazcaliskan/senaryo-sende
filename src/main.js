@@ -1,11 +1,11 @@
 import './style.css';
 import { S } from './engine/state.js';
 import { flags, guven } from './engine/progress.js';
-import { tickText, advance, goNode, startWorld, startEpisode, restartCurrent, isWaitingChoice, debugState } from './engine/dialog.js';
+import { tickText, advance, goNode, startWorld, startEpisode, restartCurrent, isWaitingChoice, debugState, otoDuraklat, otoDurum } from './engine/dialog.js';
 import { WORLDS } from './stories/index.js';
 import { profil, profilVar } from './avatar/profil.js';
 import { openProfil, initCreator } from './avatar/creator.js';
-import { init3d, resize, loadSet, setMood, buildMe, renderFrame, visibleCast, rebuildChars, setKalite, avatarDondur, avatarBirak } from './scene/stage.js';
+import { init3d, resize, loadSet, setMood, buildMe, renderFrame, visibleCast, rebuildChars, setKalite, avatarDondur, avatarBirak, cihazGucu, ilkMekan, kaliteAdi, cizimSayaci } from './scene/stage.js';
 import { modelleriYukle, modelKalitesi } from './avatar/model.js';
 import { ayar, putAyar } from './engine/progress.js';
 import { els, $, yukleniyorken } from './ui/dom.js';
@@ -28,10 +28,13 @@ els.play.addEventListener('click', e => { if (!e.target.closest('#dlg')) advance
 els.toMenu.addEventListener('click', showMenu); els.endMenu.addEventListener('click', showMenu);
 els.again.addEventListener('click', restartCurrent);
 $('restart').addEventListener('click', restartCurrent);
+// Otomatik akış düğmesi: duraklat / sürdür (Ayarlar'da kapalıysa açar).
+$('otoBtn').addEventListener('click', e => { e.stopPropagation(); if (ayar.oto === false) { ayar.oto = true; putAyar(); otoDuraklat(false); } else otoDuraklat(); });
 window.addEventListener('keydown', e => {
   if (!S.playing) return;
   if (isWaitingChoice() && (e.key === '1' || e.key === '2' || e.key === '3')) { const b = els.choices.querySelectorAll('button:not(#ipucu)')[+e.key - 1]; if (b) b.click(); }
   else if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); advance(); }
+  else if (e.code === 'KeyP' && !e.repeat) otoDuraklat();
 });
 window.addEventListener('resize', resize);
 // Ses: tarayıcılar sesi ancak bir kullanıcı etkileşiminden sonra başlatır. Her dokunuşta askıdaysa sürdürülür
@@ -39,11 +42,15 @@ window.addEventListener('resize', resize);
 for (const ev of ['pointerdown', 'keydown', 'touchend', 'click']) window.addEventListener(ev, sesBaslat, { capture: true, passive: true });
 
 const has3d = init3d();
-if (has3d) { loadSet('yali'); setMood(); } else $('stage').style.background = 'linear-gradient(#23335a, #0b0a0f)';
+if (!has3d) $('stage').style.background = 'linear-gradient(#23335a, #0b0a0f)';
 buildMe(); renderWorlds();
+// Menünün arkasındaki mekân, menü ekrana çizildikten sonra yüklenir (açılışı geciktirmesin; bu arada başka bir
+// mekân istenirse hiç yüklenmez).
+if (has3d) requestAnimationFrame(() => setTimeout(() => { if (!S.playing) ilkMekan('yali'); }, 120));
 
 // Gerçekçi modeller: kaliteye göre yüklenir; yüklenene kadar (ya da yüklenemezse) basit karakterler görünür.
-export const istenenKalite = () => (ayar.kalite === 'yuksek' || ayar.kalite === 'dusuk') ? ayar.kalite : (ayar.otoSonuc === 'dusuk' ? 'dusuk' : 'yuksek');
+// Otomatik: cihazın gücüne göre (stage.js cihazGucu); çalışırken yavaşlık ölçülürse hafife iner (otoSonuc).
+export const istenenKalite = () => (ayar.kalite === 'yuksek' || ayar.kalite === 'dusuk') ? ayar.kalite : (ayar.otoSonuc === 'dusuk' || !has3d ? 'dusuk' : cihazGucu());
 export function kaliteUygula() {
   if (!has3d) return Promise.resolve(false);
   const k = istenenKalite(); setKalite(k);
@@ -59,31 +66,34 @@ $('gl').addEventListener('pointerdown', e => { if (S.creating && !k2Aktif()) { s
 $('gl').addEventListener('pointermove', e => { if (surukX !== null) { avatarDondur(e.clientX - surukX); surukX = e.clientX; } });
 for (const ev of ['pointerup', 'pointercancel']) $('gl').addEventListener(ev, () => { surukX = null; avatarBirak(); });
 
-// Otomatik kalite: kare hızı 3 saniyelik iki ölçümde üst üste 30'un altındaysa hafif modellere geçer.
-let fpsN = 0, fpsT = 0, yavas = 0;
-function fpsOlc(dt) {
-  if (ayar.kalite !== 'otomatik' || modelKalitesi() !== 'yuksek' || document.hidden) return;
-  fpsN++; fpsT += dt; if (fpsT < 3) return;
-  const fps = fpsN / fpsT; fpsN = 0; fpsT = 0;
+// Otomatik kalite: sahnenin çizildiği 3 saniyelik iki ölçümde üst üste kare hızı 30'un altındaysa hafif kaliteye
+// (2D ya da 3D karakterlerde aynı) geçer. Sahne çizilmeyen (duran) anlar ölçülmez.
+let fpsN = 0, fpsT = 0, fpsCiz = 0, yavas = 0;
+function fpsOlc(dt, cizdi) {
+  if (ayar.kalite !== 'otomatik' || kaliteAdi() !== 'yuksek' || document.hidden) return;
+  fpsN++; fpsT += dt; if (cizdi) fpsCiz++; if (fpsT < 3) return;
+  const fps = fpsN / fpsT, olcum = fpsCiz >= 20; fpsN = 0; fpsT = 0; fpsCiz = 0;
+  if (!olcum) return;
   yavas = fps < 30 ? yavas + 1 : 0;
-  if (yavas >= 2) { ayar.otoSonuc = 'dusuk'; putAyar(); kaliteUygula(); }
+  if (yavas >= 2) { yavas = 0; ayar.otoSonuc = 'dusuk'; putAyar(); kaliteUygula(); }
 }
+void modelKalitesi;
 if (profilVar()) showMenu(); else openProfil();
 try { performance.mark('menu-hazir'); } catch (e) {}
 
 let t0 = 0;
 function frame(now) {
   requestAnimationFrame(frame);
-  const t = now / 1000, dt = Math.min(0.05, t - t0); t0 = t;
-  tickText(dt);
-  renderFrame(t, dt);
+  const t = now / 1000, dt = Math.min(0.05, t - t0), gercekDt = Math.min(0.5, Math.max(0, t - t0)); t0 = t;
+  tickText(gercekDt);   // altyazı süresi gerçek zamanla akar (kare hızından bağımsız)
+  const cizdi = renderFrame(t, dt);
   kadro2dKare(t, dt);
-  if (dt > 0 && dt < 0.5) fpsOlc(dt);
+  if (dt > 0 && dt < 0.5) fpsOlc(dt, cizdi);
 }
 requestAnimationFrame(frame);
 
 // Testler ve hata ayıklama için.
-window.__senaryo = { S, loadSet, setMood, get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, guven, state: debugState, visibleCast, modellerHazir, rebuildChars, kaliteUygula, sesDurum, sesOrnekle };
+window.__senaryo = { S, loadSet, otoDurum, otoDuraklat, kaliteAdi, cizimSayaci, setMood, get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, guven, state: debugState, visibleCast, modellerHazir, rebuildChars, kaliteUygula, sesDurum, sesOrnekle };
 
 // ---------------------------------------------------------------- telefon ve yayın
 

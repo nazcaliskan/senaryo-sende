@@ -45,10 +45,11 @@ export function openBolumler(w) {
 
 // ---------------------------------------------------------------- bölüm açılışı
 
-// Sinematik açılış kartı: siyah ekrandan dizi adı, "Bölüm N", bölüm adı; altında "Önceki bölümde…"
-// (önceki bölümün en etkili 2-3 kararı) ya da bölümün ilk anlatı cümlesi. Dokununca ekran yavaşça açılır.
+// Kısa açılış kartı: siyah ekranda dizi adı, "Bölüm N", bölüm adı (en çok ~1,2 sn; dokununca geçer).
+// Özet alanı (önceki bölümün kararları) doldurulur ama kısa kartta gösterilmez (style.css: .ac-ozet).
 // Dönen söz, oyuncu başlatınca (ya da kart iptal edilince) çözülür.
 let acilisBitir = null, acilisT = null;
+export const ACILIS_SURE = 1200;
 export function showAcilis(w, ep, oncekiKararlar) {
   acilisKapat();
   const box = $('acilis'), sezonlu = isSeason(w), eps = episodesOf(w);
@@ -69,11 +70,13 @@ export function showAcilis(w, ep, oncekiKararlar) {
   box.classList.remove('kapan'); box.classList.add('on');
   return new Promise(r => {
     let bitti = false;
+    // Kart en çok ACILIS_SURE kadar kalır; dokunmak, Enter ya da boşluk hemen geçer.
+    const kendiliginden = setTimeout(() => acilisBaslat(), ACILIS_SURE);
     acilisBitir = (iptal) => {
-      if (bitti) return; bitti = true; acilisBitir = null;
+      if (bitti) return; bitti = true; acilisBitir = null; clearTimeout(kendiliginden);
       if (iptal) { box.classList.remove('on', 'kapan'); r(); return; }
       box.classList.add('kapan'); r();
-      acilisT = setTimeout(() => { box.classList.remove('on', 'kapan'); acilisT = null; }, azHareket() ? 350 : 1300);
+      acilisT = setTimeout(() => { box.classList.remove('on', 'kapan'); acilisT = null; }, azHareket() ? 200 : 380);
     };
   });
 }

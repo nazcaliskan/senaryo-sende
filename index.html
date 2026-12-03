@@ -29,7 +29,7 @@
 <div id="cevrimdisi" role="status">Çevrimdışısın: oynadığın bölümler çalışmaya devam eder.</div>
 <div id="top">
   <div class="t"><span id="topTur">Etkileşimli dizi</span><b class="f-dizi" id="topAd">Senaryo Sende</b></div>
-  <span><button id="defterBtn" style="display:none">Defter</button> <button id="restart" style="display:none">Baştan</button> <button id="toMenu" style="display:none">Dünyalar</button></span>
+  <span><button id="otoBtn" style="display:none" aria-label="Otomatik akışı duraklat" aria-pressed="false" title="Otomatik akışı duraklat"><i></i></button> <button id="defterBtn" style="display:none">Defter</button> <button id="restart" style="display:none">Baştan</button> <button id="toMenu" style="display:none">Dünyalar</button></span>
 </div>
 
 <div id="play">
@@ -39,12 +39,13 @@
     <div class="tel-akis" id="telAkis"></div>
     <div class="tel-alt"><span class="tel-kutu">Mesaj</span><span class="tel-mik" aria-hidden="true"></span></div>
   </div>
-  <div class="dlg" id="dlg">
+  <div class="dlg" id="dlg" aria-live="polite">
     <span id="who" class="narr">Anlatıcı</span>
     <div id="text"></div>
-    <div id="hint">devam etmek için dokun</div>
-    <div id="choices"></div>
+    <div id="hint"></div>
+    <i id="otoCubuk" aria-hidden="true"></i>
   </div>
+  <div id="choices" role="group" aria-label="Seçimler"></div>
 </div>
 
 <div class="overlay" id="menu">
@@ -72,7 +73,7 @@
   <div class="kolin">
     <h2 class="f-baslik">Kurallar ve ipuçları</h2>
     <ol>
-      <li>Metne ya da sahneye dokununca hikâye ilerler. Karar anında iki ya da üç seçenek çıkar.</li>
+      <li>Hikâye altyazı gibi kendiliğinden akar; dokunmak (ya da boşluk) hızlandırır, sağ üstteki düğme duraklatır. Karar anında iki ya da üç seçenek çıkar.</li>
       <li>Kararlar geri alınmaz. Bazıları hemen sonuç verir, bazıları hatırlanır ve bölümler sonra karşına çıkar.</li>
       <li>Takılırsan karar ekranındaki “İpucu göster”e dokun. İpucu yolu söylemez, yalnızca neyin değişeceğini sezdirir.</li>
       <li>Her hikâyenin birden çok sonu var. Her son koleksiyonuna ayrı bir ödül bırakır; bazı ödüller avatarına takılır.</li>
@@ -160,7 +161,10 @@
   <div class="kolin">
     <h2 class="f-baslik">Ayarlar</h2>
     <div class="ayar"><span><b>Günde bir bölüm</b><small>Açıksa bir bölümü bitirince sonraki bölüm ertesi gün açılır.</small></span><button class="anahtar" id="ayGunluk" role="switch" aria-checked="false" aria-label="Günde bir bölüm"></button></div>
-    <div class="ayar"><span><b>Görüntü kalitesi</b><small>Otomatik: telefon yavaşlarsa (saniyede 30 karenin altı) hafif modellere geçer.</small></span></div>
+    <div class="ayar"><span><b>Otomatik oynat</b><small>Altyazılar okunma süresi kadar ekranda kalır ve kendiliğinden ilerler; dokunmak hızlandırır. Seçim anında hikâye seni bekler.</small></span><button class="anahtar" id="ayOto" role="switch" aria-checked="true" aria-label="Otomatik oynat"></button></div>
+    <div class="ayar"><span><b>Altyazı hızı</b><small>Satırların ekranda kalma süresi.</small></span></div>
+    <div class="chips" id="ayHiz"></div>
+    <div class="ayar"><span><b>Görüntü kalitesi</b><small>Otomatik: cihazın gücüne göre seçilir, yavaşlarsa hafife geçer. Yüksek: ortam gölgeleri, alan derinliği, yansımalar.</small></span></div>
     <div class="chips" id="ayKalite"></div>
     <div class="ayar"><span><b>Karakterler</b><small>Çizim (2D) karakterler ya da gerçekçi 3D modeller. Değişiklik sayfayı yeniden yükler.</small></span></div>
     <div class="chips" id="ayKarakter"></div>
