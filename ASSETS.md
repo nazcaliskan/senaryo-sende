@@ -44,6 +44,24 @@ Television_01, tea_set_01, vintage_suitcase (https://polyhaven.com/a/<kimlik>, C
 Aynı turda kodla üretilenler (`src/scene/sets/_gece.js`, projeye ait): gece gök kubbesi, ışık havuzları ve haleler, yakın kıyı
 siluetleri (ışıklı pencereli yapılar, cami, ağaçlar), balıkçı teknesi gövdeleri, tabela ve afiş dokuları.
 
+### v3 gerçekçilik turu (Poly Haven, CC0 1.0)
+
+Hepsi https://polyhaven.com/a/<kimlik> adresinden, `scripts/build-sahne.mjs` ile indirilip küçültüldü (dokular 512 px WebP;
+küçük eşyaların model dokuları 256 px; modeller en çok 8 bin köşe, meshopt; HDRI'lar `scripts/hdr-kucult.mjs` ile 512x256).
+Toplam ek boyut yaklaşık 6,8 MB; her mekân yalnızca kendi kullandıklarını ilk açıldığında yükler (en büyük ek: sokak, ~1,4 MB).
+
+| Tür | Poly Haven kimlikleri (public/sahne/...) |
+|---|---|
+| PBR dokular (`doku/`) | asphalt_02, pavement_02, worn_plaster_wall, painted_worn_brick, concrete_wall_004, painted_metal_shutter, old_wood_floor, marble_tiles, interior_tiles, wood_floor_deck, rusty_painted_metal, concrete_floor_worn_001, beige_wall_001, rectangular_parquet |
+| HDRI (`hdri/`) | comfy_cafe (kafe), warm_bar (gazino), school_hall (okul), old_room (apartman) |
+| Modeller (`model/`) | covered_car, metal_trash_can, trashbag, exterior_aircon_unit, utility_box_01, water_manhole_cover, rollershutter_door, industrial_wall_lamp, hanging_industrial_lamp, CashRegister_01, classic_laptop, binder_notebook, drawer_cabinet, SchoolChair_01, standing_chalkboard_01, medical_box, cardboard_box_01, potted_plant_01, ornate_mirror_01, vintage_grandfather_clock_01, ocean_buoy, life_jacket, alarm_clock_01, standing_picture_frame_01 |
+
+Aynı turda kodla üretilenler (`src/scene/sets/_sinema.js` ve `src/scene/post.js`, projeye ait): ışık hüzmeleri (lamba konileri,
+pencereden giren ışık kütleleri), toz zerreleri, ıslak zemin ve su birikintisi maskeleri (düzlemsel yansıma gölgelendiricisi),
+neon tabela dokuları, kir/aşınma çıkartmaları (duvar dibi, yağmur akıntısı, leke, is), dükkân vitrini içleri, polis
+minibüsü gövdesi; görüntü hattında AgX ton eşleme (Blender/Filament'teki açık kaynak AgX sabitleri, three.js'teki uygulamanın
+aynısı), renk derecelendirme, alan derinliği, kromatik sapma ve film greni gölgelendiricileri.
+
 Kodla üretilenler (`src/scene/sets/_prosedur.js`, projeye ait): kilim/halı desenleri, kumaş dokusu, soyut ve manzara tablolar,
 pencere dışı İstanbul manzarası (gündüz/gece), ekran içerikleri (kod, hesap tablosu, grafik, haber, mesajlaşma), dışarıdan görülen
 yanık/karanlık pencereler, kartlı ağaç taçları, çiçek tarhları, çarşaf örtülü eşyalar, kitap sıraları, fincan/bardak, kablolar.
@@ -52,11 +70,63 @@ yıldızlar, ay, ahşap fıçılar, piyano, sandık, demir kapı, sandal, ağaç
 
 ## Sesler
 
-Oyundaki bütün sesler Web Audio API ile **kodla üretilir**: ses dosyası yoktur, hepsi projeye aittir, lisans sorunu yoktur.
+### Müzik ve ortam kayıtları (public/muzik/)
+
+Müzik temaları artık **gerçek, profesyonel kaydedilmiş** parçalarla çalar; liste ve meta veriler `src/audio/kayitlar.js`,
+çalma mantığı `src/audio/kayit.js` (tembel yükleme, parçalar arası çapraz geçiş, ducking ve kaydırıcılar aynı karıştırıcıdan).
+Dosya indirilemez / çözülemezse (ya da tarayıcı Opus/WebM desteklemiyorsa) eski sentez temaya / sentez ortama düşülür.
+Hazırlık: `node scripts/build-muzik.mjs` (ffmpeg): sondaki sessizlik kesildi, uzun parçalar 120 sn'de 4 sn fade ile kesildi,
+iki geçişli loudnorm ile **-18 LUFS** (tepe -1,5 dBTP), uçlarda kısa fade, **96 kbps stereo Opus/WebM**. Toplam müzik 23,4 MiB
+(24,5 MB), ortam 1,7 MiB. Hiçbiri ilk yüklemede indirilmez; service worker çalındıkça önbelleğe alır.
+
+FreePD.com 2025'te kapandı; parçalar sitenin Wayback Machine kopyasından (`web.archive.org/web/2024id_/https://freepd.com/music/<ad>.mp3`)
+indirildi. FreePD'nin lisans beyanı (arşivlenmiş ana sayfa): "This music is all licensed CC0 1.0 Universal Public Domain Dedication",
+yazılımda kullanım açıkça serbest. Sanatçı adları FreePD kategori sayfalarındaki "Written by" satırlarından alındı.
+
+| Dosya (`public/muzik/`) | Tema | Parça | Sanatçı | Kaynak | Lisans |
+|---|---|---|---|---|---|
+| `menu_shining_stars.webm` | menü | Shining Stars | Rafael Krux | https://freepd.com/romantic.php | CC0 1.0 |
+| `romantik_romantic_inspiration.webm` | romantik | Romantic Inspiration | Rafael Krux | https://freepd.com/romantic.php | CC0 1.0 |
+| `romantik_lovely_piano_song.webm` | romantik | Lovely Piano Song | Rafael Krux | https://freepd.com/romantic.php | CC0 1.0 |
+| `dram_nostalgic_piano.webm` | dram | Nostalgic Piano | Rafael Krux | https://freepd.com/romantic.php | CC0 1.0 |
+| `dram_hidden_truth.webm` | dram | Hidden Truth | Rafael Krux | https://freepd.com/horror.php | CC0 1.0 |
+| `safak_motions.webm` | şafak | Motions | Rafael Krux | https://freepd.com/upbeat.php | CC0 1.0 |
+| `gizem_ice_and_snow.webm` | gizem | Ice and Snow | Rafael Krux | https://freepd.com/scoring.php | CC0 1.0 |
+| `fantastik_magic_in_the_garden.webm` | fantastik | Magic in the Garden | Rafael Krux | https://freepd.com/scoring.php | CC0 1.0 |
+| `polisiye_satin_danger.webm` | polisiye | Satin Danger | Kevin MacLeod | https://freepd.com/horror.php | CC0 1.0 |
+| `polisiye_night_on_the_docks_sax.webm` | polisiye | Night on the Docks - Sax | Kevin MacLeod | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100137 | **CC BY 4.0** |
+| `mafya_tango_de_manzana.webm` | mafya (tango) | Tango de Manzana | Kevin MacLeod | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100404 | **CC BY 4.0** |
+| `komedi_hopeful.webm` | komedi | Hopeful | Rafael Krux | https://freepd.com/comedy.php | CC0 1.0 |
+| `komedi_vintage_party.webm` | komedi | Vintage Party | Rafael Krux | https://freepd.com/comedy.php | CC0 1.0 |
+| `lofi_study_and_relax.webm` | lo-fi | Study and Relax | Kevin MacLeod | https://freepd.com/misc.php | CC0 1.0 |
+| `lofi_sakin_wisdom_in_the_sun.webm` | davulsuz lo-fi | Wisdom in the Sun | Kevin MacLeod | https://freepd.com/misc.php | CC0 1.0 |
+| `gerilim_horror_suspense.webm` | gerilim | Horror Suspense | Rafael Krux | https://freepd.com/horror.php | CC0 1.0 |
+| `gerilim_horror_mystery.webm` | gerilim | Horror Mytery (sic) | Rafael Krux | https://freepd.com/horror.php | CC0 1.0 |
+
+CC BY 4.0 atfı (oyunda Ayarlar ekranının altında "Müzik" başlığıyla gösterilir):
+"Night on the Docks - Sax" ve "Tango de Manzana" Kevin MacLeod (incompetech.com),
+Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/ (dosyalar ses düzeyi
+eşitleme, kesme ve fade ile değiştirildi).
+
+Ortam kayıtları (Freesound, yalnızca **CC0 1.0**; HQ önizleme dosyalarından bir bölüm alınıp sonu başına çapraz geçişle
+eklenerek dikişsiz döngü yapıldı):
+
+| Dosya | Kullanım | Kayıt | Kaydeden | Kaynak | Lisans |
+|---|---|---|---|---|---|
+| `ortam_deniz.webm` | deniz kıyısı (iskele, sahil) | Seawash (calm) | craiggroshek | https://freesound.org/people/craiggroshek/sounds/176617/ | CC0 1.0 |
+| `ortam_sokak.webm` | sokak | citystreet3.wav | moxobna | https://freesound.org/people/moxobna/sounds/36734/ | CC0 1.0 |
+| `ortam_kafe.webm` | kafe | Bustling Cafe Ambience | Talitha5 | https://freesound.org/people/Talitha5/sounds/509950/ | CC0 1.0 |
+| `ortam_yagmur.webm` | yağmur (içeride boğuk) | rain_near_smooth.aif | loopbasedmusic | https://freesound.org/people/loopbasedmusic/sounds/157487/ | CC0 1.0 |
+
+Ağdan erişilemeyen kaynaklar (proxy 403): pixabay.com, filmmusic.io, chosic.com, musopen.org. freepd.com kapalı (Wayback kullanıldı).
+
+### Kodla üretilen sesler
+
+Aşağıdakiler Web Audio API ile **kodla üretilir** (projeye ait); müzik temalarının sentez sürümü kayıt yüklenemezse yedektir.
 
 | Ses | Kaynak | Lisans |
 |---|---|---|
-| Müzik temaları: menü, dram, polisiye, fantastik, mafya (tango), romantik komedi, gerilim | Kodla üretildi, `src/audio/muzik.js` (çalgılar `src/audio/sentez.js`) | Projeye ait |
+| Müzik temaları (yedek): menü, dram, polisiye, fantastik, mafya (tango), romantik komedi, gerilim | Kodla üretildi, `src/audio/muzik.js` (çalgılar `src/audio/sentez.js`) | Projeye ait |
 | Gerilim katmanı (drone + kalp atışı; `gergin` ve `gece` ruh hâllerinde açılır) | Kodla üretildi, `src/audio/muzik.js` (`gerilimKur`) | Projeye ait |
 | Mekân sesleri: dalga ve martı, su damlası + oda yankısı, monitör bip'i + floresan vızıltısı, şehir uğultusu + uzak araba, kuş + esinti, saat tıkırtısı, kalabalık uğultusu + bardak, oda tonu | Kodla üretildi, `src/audio/ortam.js` | Projeye ait |
 | Arayüz sesleri: satır tıkı, karar tonu, ödül melodisi, bölüm sonu kapanışı | Kodla üretildi, `src/audio/arayuz.js` | Projeye ait |
