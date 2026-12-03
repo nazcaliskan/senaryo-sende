@@ -41,3 +41,16 @@ kurallarını hem de veri biçimini anlatır. Örnek dosyalar: `src/stories/yali
 - `npm test`: her düğümün ve karar dizisinin bölüm sonuna/bir sona ulaştığını, karakter, mekân, ruh hâli ve delil adlarının tanımlı olduğunu denetler.
 - `node scripts/bolum-ozet.mjs <hikâye id> <bölüm no>`: kelime, karar, mekân, önceki bölüm bayraklarına bağlı satır sayısı, eksik ipucu, etkisiz karar.
 - Yazılmakta olan bir hikâyeyi ana listeye eklemeden test etmek için: `EK_HIKAYE=src/stories/<klasör>/index.js npm test` ve `EK_HIKAYE=src/stories/<klasör>/index.js node scripts/bolum-ozet.mjs <id> <no>`.
+
+## Görsel anlatım (ekranda beliren nesneler)
+Anlatıcı bir nesneyi ya da olayı anlattığında (mesaj, mektup, zarf, gazete manşeti, anahtar, kapı zili, maaş, fotoğraf, yağmur…)
+ekranın üst köşesinde kısa süre küçük bir illüstrasyon ("insert") belirir. Çoğunu metinden kendisi bulur (`src/gorsel/kurallar.js`);
+yazarın bir şey eklemesi gerekmez. Mesaj alıntısını insert'in içine yazar: `Selim’den bir mesaj geliyor: “Neredesin?”`
+(gönderen + tırnak içindeki metin). "…bankadan bir mesaj:" diye biten satırda mesaj bir sonraki satırdan alınır. Düğümde `tel`
+varsa telefon türleri gösterilmez (telefon ekranı zaten açık). Dakikada en çok üç insert; aynı tür art arda tekrarlanmaz.
+- İsteğe bağlı açık işaretleme: satırın 4. öğesi `[N, 'metin', '', 'mektup']` ya da `[N, 'metin', '', { tur: 'gazete', t: 'YALI SATILDI' }]`
+  (koşul yoksa 3. öğe `''`); düğümde `gorsel: 'zarf'` (ilk satırda) ya da `gorsel: { tur, t?, kim?, baslik?, satir?: sıra }`.
+  `false` (satırda ya da düğümde) otomatik eşlemeyi kapatır. Türler: `TURLER` (`src/gorsel/kurallar.js`).
+- Metindeki "ışıklar sönüyor", "elektrik kesildi", "yağmur başlıyor", "şimşek çakıyor", "hava kararıyor", "sabah oluyor" sahnenin
+  ışığını o düğüm boyunca geçici olarak değiştirir.
+- Kapsam: `node scripts/gorsel-kapsam.mjs [hikâye id] [--ornek tur]` (kaç satır tetikliyor, bölüm başına kaç insert, en yoğun dakika).
