@@ -75,6 +75,14 @@ Yeni bitiş (c6): şafakta iskelede herkes ifade için karakola. Cesedi indirirk
 cuma imzalanacak vasiyetle her şey "Rıza Erk Vakfı"na kalacaktı, başkanı Nazlı Erk; bir de "vapurdaki gazeteciye"
 yazılmış mühürlü bir zarf var. Nazlı'nın yüzü ilk kez kıpırdar; defteri elinden kalasa düşer. Komiser oyuncuyu
 arabasına alır.
+Uzatma (5.309 kelime, 9 karar): c3d Fehime Teyze mandalinalarını sayar, biri eksik, gözü köşkün merdiveninde ve
+Kaptanın sandalyedeki ceketinde (mandalina Hayri'nin cebinde; 7. bölüm) — mandalina_aradin (şafakta oyuncuya bir
+mandalina verir: "Aradın ya") / fehime_sordun3 ("Uyuyordum, evladım"). c4c yanaşmadan önce Ece polisten korkar —
+ece_cesaret (ece +1; kalasta "Ben kaçtım. Korktum. Yazın.") / ece_az_konus (yalnızca kimliğini uzatır). c5b Komiser
+"kapıyı kim açtı?" diye sorar — kapiyi_ustlendin (metin +1; "kilit eskiydi"; Komiser inanmaz ama yazmaz; Hayri omzuna
+el koyar) / kapiyi_soyledin (Hayri: "Doğru. Ben açtırdım. Yazın."). c5e büfede on dakika — saatleri_anlattin (nazli
++1; ad verilmez, Nazlı'nın omuzları gevşer) / nazliya_dik_baktin (nazli -1) / metin_konustu3 (metin +1; Metin motorun
+23.38'de durduğunu Komisere kendisi söyler). Bu bayraklar sonraki bölümlerde kullanılmaz.
 
 ## 4. Bölüm · Manşetteki Şüpheli (bolum4.js) · cuma
 Özet: Kadıköy Emniyeti'nde sorgu (telefonda Cemal'in, Sevim'in ve dokunduysa oyuncunun izi; teslim_ettin ise oyuncunun

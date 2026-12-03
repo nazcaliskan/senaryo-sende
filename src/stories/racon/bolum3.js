@@ -15,6 +15,8 @@ import { N } from '../_ortak.js';
 //   sozlesme_sende / sozlesme_leylada / sozlesme_yerinde, leyla_sarki / leyla_biliyor / leyla_geri, makas_acik / makas_leyla,
 //   nejat_acti / nejat_blof / nejat_korundu, saniye_para; deliller: vestiyer_defteri, puro_makasi, ambar_sozlesmesi, nejat_borc.
 // Ölçerler: kadir, sahin, leyla ('sahin>=3', 'leyla>=4', 'leyla>=3').
+// Uzatma (bölüm içi bayraklar, sonraki bölümler kullanmaz): saniye_korudu / saniye_masaya (c3s, vestiyerde Saniye’nin
+//   defteri), rustem_kendisi / rustem_sustu (c5m, merdivende Rüstem). Etkileri c4, c6 ve c7’de.
 
 export const cast = {
   saniye: { ad: 'Vestiyerci Saniye', renk: 0x5a2a36, sac: 0xa8a29a, ek: ['topuz'] }
@@ -145,9 +147,36 @@ export const bolum3 = {
       [N, 'Kâğıt artık cebinde. Mahzenden çıkarken Nejat arkandan bakıyor ve ellerini önlüğüne siler gibi pantolonuna siliyor; bu gece ilk kez elleri boş.', 'not_alindi'],
       [N, 'Nejat kâğıdı göğsüne bastırıp başını sallıyor. “Tanık” diyor, “kırk yıldır bu salonda tanık olmayan bir şey kalmadı. Bir ben kalmıştım.”', 'nejat_tanik'],
       [N, 'Nejat sana bir an bakıyor, sonra levyeyi bırakıp arka kapıdan çıkıyor. Ayak sesleri yokuşta kayboluyor ve kâğıt da onunla birlikte gidiyor.', 'nejat_kacti']],
-      next: 'c4' },
+      next: 'c3s' },
+
+    // ---------- Vestiyer: Saniye ----------
+    c3s: { set: 'gazino', mood: 'gergin', on: ['saniye'], lines: [
+      [N, 'Merdivenin başı vestiyerin önüne çıkıyor ve Saniye Hanım tam orada, tezgâhın arkasında, sanki mahzenden kimin çıkacağını kırk bir yıldır biliyormuş gibi bekliyor.'],
+      [N, 'Topuzu bu saatte bile tek tel kaçırmamış, hırkasının düğmeleri boğazına kadar ilikli. Bu gece bu salonda dağılmayan tek şey Saniye Hanım’ın kendisi; bir de belki, kırk bir yıllık alışkanlıkları.'],
+      [N, 'Askılar sıra sıra, numaralar pirinçten; her birinde bu gecenin bir paltosu, bir şapkası, bir yalanı asılı. En dipte, on bir numarada, naftalin kokan bembeyaz bir kürkün yakası karanlıkta hafifçe parlıyor.'],
+      [N, 'Saniye Hanım tezgâhın altından bir bardak su çıkarıp önüne koyuyor. Bardağın altına bir peçete de sıkıştırıyor; bu salonda kimse bir bardağın iz bırakmasına izin vermez, cinayet gecesi bile.'],
+      ['saniye', 'İç evladım. Mahzenin tozu boğazda kalır. Yarım saattir aşağıdasın, Nejat’ın korkusu da toz gibidir, yapışır.'],
+      [N, 'Yarım saat değil, on beş dakika oldu; ama Saniye Hanım’ın saati kimsenin saatine uymaz. Onun saati askılarla işler: kim ne zaman girdi, kim neyi bıraktı, kim neyi almadan gitti.'],
+      [N, 'Suyu içiyorsun ve gerçekten boğazına yapışmış bir şey aşağı iniyor. Saniye Hanım bu arada kareli defterini tezgâhın üstüne koyup iki elini kapağına bastırıyor; bir kitabı değil, bir kapıyı tutar gibi.'],
+      ['saniye', 'Bu defter bu gece bir kere açıldı. Kırk bir yılda bir kere. Senin için açıldı, çünkü seni hırsız diye çıkarmak istediler ve ben askılarımın karışmasına dayanamam.'],
+      ['saniye', 'Bu tezgâhın arkasından her şey görünür evladım. Kim kimin paltosuna bakıp iç çekti, kim kimin şapkasını yanlışlıkla aldı da yanlışlıkla geri getirmedi. Ben hepsini yazdım. Hiçbirini söylemedim.'],
+      [N, 'Kırk bir yıllık bir arşiv, kareli bir defterde ve bir kadının sessizliğinde. Bu salonda bir tek o, herkesin sırrını bilip kimseye borçlu olmamayı becermiş; gazetecilerin bile beceremediği bir şey.'],
+      ['saniye', 'Şimdi sorayım: ezanda bu defteri masada isteyecek misin? Herkesin önünde, iki reisin önünde?'],
+      [N, 'Sesi hiç titremiyor, ama parmaklarının ucu defterin kenarında, köşeyi düzeltip düzeltip bırakıyor. Kırk bir yıldır bir tezgâhın arkasında görünmez durmuş bir kadın için masanın ortası, bir sahnenin ortası kadar parlak.'],
+      [N, 'Cevdet’in kafesi buradan görünüyor. Kuş, Saniye Hanım’ın sesini duyunca başını yana yatırıyor ve “Hoş geldin” demiyor; sanki bu kadının sesini kırk yıldır tanıyor ve ona yalnızca susmakla selam veriyor.'],
+      [N, 'Salondan sandalye sesleri, bardak şıngırtıları, birinin boğazını temizleyişi geliyor. Masa kuruluyor; ve bir masanın kurulduğu her yerde, birinin adının da ortaya konacağı bir yer açılıyor.'],
+      [N, 'Ezana yarım saat var ve bu yarım saatte bir tanığa söz vermek, bir sağ kolun on iki yılda verdiği bütün sözlerden daha ağır. Saniye Hanım cevabını yazacak; defterine değil, aklına.'],
+      [N, 'Defter onun namusu, demişti; bir vestiyerin namusu. Şimdi bu namusu masaya mı koyacaksın, tezgâhın arkasında mı bırakacaksın?']],
+      ipucu: 'Bir tanığı korumak da onu kullanmak da bir bedel ister. Ona verdiğin söz, ezanda bakışlarının sana nasıl döneceğini belirler.',
+      choices: [
+        { t: '“Defteriniz sizde kalsın. Adınızı masada ben söylemem.”', to: 'c4', set: 'saniye_korudu', guven: { kadir: +1 } },
+        { t: '“Masada defter lazım. Siz de yanında olun.”', to: 'c4', set: 'saniye_masaya', guven: { sahin: +1 } }] },
 
     c4: { set: 'gazino', on: ['leyla'], lines: [
+      [N, 'Saniye Hanım bir şey demiyor; yalnızca defteri tezgâhın altındaki çekmeceye koyup çekmeceyi kilitliyor ve anahtarı göğsündeki zincire takıyor. Kırk bir yıllık bir sır ilk kez birinin sözüne emanet edildi.', 'saniye_korudu'],
+      [N, 'Sonra bardağı alıyor, peçeteyi katlıyor ve tezgâhı bir kere siliyor; sanki orada hiç kimse durmamış, hiçbir söz verilmemiş gibi. Vestiyerciler iz bırakmaz, yalnızca hatırlar.', 'saniye_korudu'],
+      [N, 'Saniye Hanım defteri göğsüne bastırıyor, yüzünde ne itiraz ne onay var; “Peki evladım” diyor, “ama defter konuşursa ben susarım. İkimiz birden konuşmayız.”', 'saniye_masaya'],
+      [N, 'Bunu söyledikten sonra on bir numaralı askıya dönüp kürkün yakasını düzeltiyor; kimse sormadan, kimseye açıklamadan. Belki o da bir tanık, ve kırk bir yıldır sırasını bekliyor.', 'saniye_masaya'],
       [N, 'Merdivenin başında bir an duruyorsun; yukarıda salonun ışığı, aşağıda mahzenin karanlığı. Bu gece bu iki kat arasında kaç kere gidip geldin bilmiyorsun, ama her seferinde bir kapı biraz daha açıldı.'],
       [N, 'Salonun kapısında Kadir Baba’nın adamlarından biri bekliyor ve seni görünce kenara çekiliyor; Şahin Reis’in adamlarından biri de öbür kanatta. İkisi aynı anda başlarıyla selam veriyor; sana mı, birbirlerine mi, belli değil.'],
       [N, 'Salona çıkıyorsun ve masa yeniden kurulmuş: beyaz örtü, iki sürahi, yarım K harfli senet. Lacivert mendil Şahin Reis’in önünde katlı duruyor, içinde imame ve bir tane.'],
@@ -221,9 +250,35 @@ export const bolum3 = {
       [N, 'Zarfı cebine koyuyorsun ve Tahsin’in yüzüne bir rahatlama yayılıyor. Sonra tespihi vermeden kapıya yürüdüğünü görünce o rahatlama donuyor; “Evladım” diyor ve sen kapıyı arkandan kapatıyorsun.', 'tahsin_oyun'],
       [N, 'Tespih lambanın altında, avucunun içinde sallanıyor. Tahsin ona bakıyor ama uzanmıyor, uzanmayacağını da biliyorsun, çünkü ellerini kirletmeyi sevmez; “Peki” diyor, “ezanda.”', 'tespih_gosterdi'],
       [N, 'Kapıdan çıkarken arkana bakıyorsun. Tahsin iskambil destesini topluyor, kartları tek tek, köşelerini hizalayarak diziyor ve son kâğıdı koyarken eli bir an duruyor.']],
-      next: 'c6' },
+      next: 'c5m' },
+
+    // ---------- Merdiven: Rüstem ----------
+    c5m: { set: 'gazino_ust', mood: 'gergin', on: ['rustem'], lines: [
+      [N, 'Merdivenin dönemecinde, alt kattan gelen ışığın yarıya kadar yetiştiği yerde Rüstem bekliyor. Dayısının adamlarından sıyrılmış olmalı; bu konuda hep yetenekliydi, çocukken saklambaçta bile en son o bulunurdu.'],
+      [N, 'Bileğindeki saat yok, cebinde. Yüzü iskeledeki kadar beyaz değil ama gözlerinin altı çökmüş; bir gecede on yaş yaşlanan bir adam, ve bu on yılın hepsi borç.'],
+      [N, 'Ceketinin omzunda iskeleden kalma bir tuz lekesi var, kravatı bir yana kaymış. Kadir Baba’nın yanında her zaman iki adım önde yürüyen adam, şimdi bir merdivenin dönemecinde, kimsenin göremeyeceği bir yerde duruyor.'],
+      ['rustem', 'Kuzum. Bir dakika. Tahsin ne dedi, ne verdi, sormuyorum. Bir şey soracağım.'],
+      [N, 'Ceketinin cebinden bir nane şekeri çıkarıyor, kâğıdını açmadan avucunda evirip çeviriyor. Elleri bir şeyle meşgul olmazsa titreyecek, bunu ikiniz de biliyorsunuz.'],
+      ['rustem', 'Masada adımı söyleyecek misin? Dayımın önünde? Kırk adamın önünde?'],
+      ['rustem', 'Söyleyeceksen söyle. Ama bil ki dayım beni yedi yaşında eşiğinde buldu. Şimdi eşiğinden kovarsa gidecek bir eşiğim yok.'],
+      [N, 'Bunu söylerken sesini alçaltmıyor, ama gözünü de kaldırmıyor; basamağın kenarındaki aşınmış bir çiviye bakıyor. Bir adamın kendine acıması ile gerçekten korkması arasındaki fark, bazen yalnızca bakılan çivinin ne kadar paslı olduğudur.'],
+      ['rustem', 'Yokuşta ben sana top atardım, hatırlıyor musun? Hep ben kaybederdim, sonra kuralı değiştirirdim, sen de bana kızmazdın. Bir kere daha kızma.'],
+      [N, 'Yokuşun tozlu yazları gözünün önüne geliyor: yamuk bir kale, iki taş, bir de oyun her kaybedişte kuralları yeniden yazan bir çocuk. O çocuk şimdi bir tabancayı kaybetmiş, kuralları değiştirmek için de bir dakikası kalmış.'],
+      [N, 'O yazlarda bir kere dizini kanatmıştın ve Rüstem seni sırtında eve kadar taşımıştı; sonra herkese senin onu taşıdığını anlatmıştı. Rüstem hep böyleydi: iyiliği bile tersinden anlatırdı.'],
+      [N, 'Aşağıdan Kadir Baba’nın cevizlerinin sesi geliyor; tık, tık. Bir adamın sabrı ölçülebilseydi, bu ses tam onun sesi olurdu.'],
+      [N, 'Rüstem’e inanmak için bir sebebin yok; iskelede bir namluyu sana doğrulttu. Ama ona inanmamak için de yeterince sebebin yok, çünkü namlu son anda denize döndü, ve bunu ne dayısı yaptı ne Şahin Reis.'],
+      [N, 'Rüstem’e ne söyleyeceksin? Bir dakikan var, onun da bir dakikası; ezanın ise hiç acelesi yok.']],
+      ipucu: 'Köşeye sıkışmış bir adama ya bir kapı gösterirsin ya bir ayna. Hangisini gösterdiğin, masada onun ağzından ne çıkacağını değiştirir.',
+      choices: [
+        { t: '“Adını ben söylemem. Masada sen söyleyeceksin, dayına.”', to: 'c6', set: 'rustem_kendisi', guven: { kadir: +1 } },
+        { t: 'Nane şekerini avucundan al: “Ezana kadar sus. Gerisini masa bilir.”', to: 'c6', set: 'rustem_sustu', guven: { sahin: +1, kadir: -1 } }] },
 
     c6: { set: 'gazino', mood: 'safak', on: ['leyla'], lines: [
+      [N, 'Rüstem yutkunuyor ve başını sallıyor; bir şey söylemiyor, ama nane şekerini yeniden cebine koyuyor. Kâğıdını açmadı; bu gece ilk kez bir şeyi saklamak için değil, sonraya bırakmak için sakladı.', 'rustem_kendisi'],
+      [N, 'Nane şekeri artık senin avucunda. Rüstem boş eline bakıyor, sonra sana; bir kere daha kural değiştirdi, ama bu sefer kuralı değiştiren sen oldun.', 'rustem_sustu'],
+      [N, 'Şekeri cebine atıyorsun. Ezana kadar bir yalanın sessizliğini satın aldın, karşılığında bir nane şekeri; bu semtte bundan ucuz pazarlık yapılmamıştır.', 'rustem_sustu'],
+      [N, 'Rüstem arkasını dönüp merdivenden iniyor ve dayısının adamlarının arasına, sanki hiç ayrılmamış gibi karışıyor. Kimse onu sormuyor; bu semtte kaybolan adamı değil, kaybolan tespihi ararlar.', 'rustem_sustu'],
+      [N, 'Rüstem merdivenden senden önce iniyor ve inerken bir kere, yalnızca bir kere, dönüp sana bakıyor. Yüzünde ne teşekkür ne tehdit var; sırasını bekleyen bir adamın sabırsızlığı var.', 'rustem_kendisi'],
       [N, 'Merdivenin ortasında duruyorsun ve avucundaki tespih ılık. Kehribar insan elinde ısınır, derdi Kadir Baba; bu tespih bu gece kaç elde ısındı, kim bilir?'],
       [N, 'Merdivenden iniyorsun. Salonun büyük penceresinin perdesi aralanmış ve deniz tarafında gökyüzü morarmaya başlamış; gece bitmiyor, yalnızca rengini değiştiriyor.'],
       [N, 'Salonda herkes kendi yerine çekilmiş, kimse kimseyle konuşmuyor. Garsonlardan biri masaya taze su getiriyor ve Şahin Reis kadehini kendisi dolduruyor.'],
@@ -278,6 +333,11 @@ export const bolum3 = {
       [N, 'Leyla’nın dudaklarından ne kelime ne nefes olan bir ses çıkıyor. Tespih otuz üç taneydi: burada yirmi dokuz, mendilde bir, masanın altında üç kalmıştı; hepsi bu salonda ve hiçbiri bu salondan çıkmadı.'],
       ['sahin', 'Tespih masada. Ama tespihi masaya koyan, onu almış olabilir. Şimdi söyle: kim aldı? Kanıtınla söyle. Kanıtın yoksa sus. Susarsan seni alırım.'],
       ['kadir', 'Söyle {evlat}. Kim olursa olsun.'],
+      [N, 'Saniye Hanım defterini vestiyerin tezgâhına bırakmış, çekmecenin anahtarı göğsündeki zincirde. Sözünü tuttun mu, tutmayacak mısın, onu ezan söyleyecek.', 'saniye_korudu'],
+      [N, 'Saniye Hanım vestiyerden çıkıp masanın üç adım gerisine gelmiş; defteri iki elinde, kırk bir yıl sonra ilk kez tezgâhın önünde duruyor.', 'saniye_masaya'],
+      [N, 'Şahin Reis onu görünce başını hafifçe eğiyor, Kadir Baba ise cevizini durduruyor. İki reis, kırk bir yıldır paltolarını bu kadına bırakıp hiç yüzüne bakmamış; bu sabah bakıyorlar.', 'saniye_masaya'],
+      [N, 'Rüstem dayısının arkasından bir adım öne çıkıyor; merdivende verdiğin sözü hatırlıyor, ve yüzünde, kaybettiği bir oyunu ilk kez kuralını değiştirmeden bitirmek isteyen bir çocuğun yüzü var.', 'rustem_kendisi'],
+      [N, 'Rüstem dayısının arkasında kıpırdamadan duruyor. Nane şekeri senin cebinde, susması senin sözünde; ikisinin de ağırlığını hissediyorsun.', 'rustem_sustu'],
       [N, 'Masadaki herkes sana bakıyor. Rüstem’in çenesi kıpırdıyor ama bu sefer nane şekeri yok; Tahsin’in parmağı makasın zincirinde. Ağzını açıyorsun.'],
       [N, 'Ve Cevdet bağırıyor.'],
       [N, 'Hoş geldin demiyor, Barış demiyor; kırk yıldır bu salonda kimsenin ondan duymadığı bir kelime çıkıyor gagasından: “Yangın! Yangın!”'],

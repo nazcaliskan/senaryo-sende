@@ -29,6 +29,14 @@ Bitiş: Ceren'in gösterisinde peçete perdeye yansır; herkes sözleşmeyi öğ
 ## 3. Bölüm · Madde Dört (bolum3.js)
 Bayraklar: ozur / koz / ezgi_gunu; ayakkabi_deniz / ayakkabi_toprak / ayakkabi_yalniz; foto_cuzdan / foto_geri / deniz_sordu; acik_soz / saka / sonra; madde4_ceren / madde4_bekle / ceren_masa; sahit / ceren_sahit.
 Uzatmada: eski final kararı (iskele / teras / Nermin / kapı) ve d5a-d5c 10. bölüme taşındı. Yeni bitiş d6 (son): martı kutuyu alıp sahil yoluna doğru uçar; nikâh yüzüksüz kıyılır ("Kanunen evet"). Deniz "Madde 4'ü yüzükler bulununca okuyacağım" der. Nermin mikrofonda iki plan açıklar: yüzükler bulununca aynı gazinoda yüzük töreni; ve pazartesi sabahı herkese Büyükada balayı bileti (gelin, damat, sağdıç, şahit, fotoğrafçı, kendisi). Aile grubuna bilinmeyen numaradan (profil fotoğrafı martı) nikân masasının bir fotoğrafı düşer: gizli fotoğrafçı gizemi başlar.
+Uzatma (5.277 kelime, 9 karar): d2b Saadet Hanım oyuncunun yamuk kuğusunu (yüz on ikinci, "fazla olan") verir; Deniz'in
+babası da bir düğünde onun ilk kuğusunu alıp saklamıştı — kugu_deniz (deniz +1; Deniz göğüs cebinde saklar, gece ıslak
+kuğuyu masaya koyar) / kugu_toprak (toprak +1; makine çantasında yedek filmlerin yanında) / kugu_teyze (nermin +1;
+yüzük ararken çantadan düşer, Nermin sormadan saklar). d3c nikâhtan önce Toprak'ın ışık testi; nikâh memuru (Hilmi
+Bey, adı anılmaz) erken gelir, Nermin'e uzun uzun bakar — isik_poz (toprak +1) / toprak_kadraj (Toprak kadrajdan kaçar:
+"Üç yüz düğün, hiçbirinde yokum") / isik_deniz (deniz +1, toprak -1). d3d bahçede Bora cebinde antetli bir mektupla
+(işten çıkarılma; içeriği söylenmez) — bora_pazartesi ("Pazartesi") / bora_ezgiye (kulis kapısında Nermin onu geri
+çeker; "Adada. Kendim."). Bu bayraklar sonraki bölümlerde kullanılmaz.
 
 ## Sezon planı (4-10)
 - Gizem: "Martı Hesabı" adlı bilinmeyen numaradan aile grubuna düşen gizli fotoğraflar. Çözüm (10. bölüm): Saadet Hanım. Nermin'le baştan beri anlaşmalı; eski telefonunun kamerası çatlak ve bantlı. Kırmızı ringa: Toprak (fotoğrafçı), Şükran Hanım (gözlüğü de zincirli), Bora.

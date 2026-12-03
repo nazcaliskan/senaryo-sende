@@ -6,6 +6,12 @@ Klasör: `src/stories/racon/`. Sezon: 10 bölüm. Ölçerler: `kadir`, `sahin` (
 - **1 · Yirmi Yıl Sonra** (gece yarısı, Yakamoz Gazinosu): Kadir Baba (yokuşun reisi, iki ceviz çevirir, K harfinin içine nokta koyar) ile Şahin Reis (iskelenin reisi, masada içki içmez, yüzüğünü çevirir) yirmi yıl sonra barış masasında. Hüsnü Reis'in (Şahin'in rahmetli babası) kehribar tespihi (33 tane, lale imame) masada şahit. Senedin 7-8. maddesi: Eski Ambar ortak olacak, kâğıtları ertesi sabah açılacak. Işıklar söner (Nejat şalteri Tahsin'in isteğiyle indirdi, "sürpriz plak"), tespih kaybolur; ip makasla kesilmiş. Oyuncunun ceketinden tane düşer.
 - **2 · Ezana Kadar**: Racon: ezana kadar hırsızı bul, yoksa hırsız sensin. Nejat'ın senetleri (Tahsin'e borçlu, gazino rehin). Saniye'nin defteri: 00.20 Rüstem ceketini aldı. Rüstem sokakta ortaklık teklif eder. Tahsin'in puro makasında ipek lifi. Kadir'in ambar anahtarı kayıp. Ambarda Mavi Körfez'e sahte imzalı satış sözleşmesi (şahitler Tahsin, Rüstem; K'de nokta yok). İskelede iki farın arasında.
 - **3 · Kırk Dakika**: Rüstem silah çeker, kurşun denize; Kadir tabancayı alır. Mahzende Mavi Körfez sandıkları taş dolu ("ambar dolu görünsün"). Nejat'ın elinde Tahsin'in notu ("iki öksürük, on bir saniye"). Tespih Cevdet'in perde karnişindeki yuvasında, Leyla'nın annesinin küpesiyle. Tahsin zarf teklif eder. Leyla pencerede. Ezan: tespih masaya konur; Şahin "kim aldı?" der. **Yeni bölüm sonu:** Cevdet "Yangın!" diye bağırır; Eski Ambar yanıyor. Tahsin fısıldar: "Ben yakmadım." Tarifede olmayan beyaz bir vapur iskeleden ayrılır. Hesap ertelenir.
+  Uzatma (5.283 kelime, 9 karar): mahzenden çıkışta vestiyer (c3s): Saniye su verir, on bir numarada Mualla'nın kakım
+  kürkü; "defterimi ezanda masada isteyecek misin?" — saniye_korudu (kadir +1; defteri çekmeceye kilitler, anahtar
+  göğsündeki zincirde) / saniye_masaya (sahin +1; ezanda defterle masanın üç adım gerisinde durur). Tahsin'den sonra
+  merdivende Rüstem (c5m): "masada adımı söyleyecek misin?", çocukluk (yokuşta top, kuralı değiştiren çocuk) —
+  rustem_kendisi (kadir +1; "dayına sen söyleyeceksin") / rustem_sustu (sahin +1, kadir -1; nane şekeri oyuncuda).
+  Bu bayraklar sonraki bölümlerde kullanılmaz.
 
 ## Sezonun gizemi ve gerçeği (yazarın bilgisi)
 - Tespih: Tahsin ipi makasla kesti, Rüstem'e verdi; Rüstem yem kabına gömdü, taneyi ceketine koydu; Cevdet karnişe taşıdı.

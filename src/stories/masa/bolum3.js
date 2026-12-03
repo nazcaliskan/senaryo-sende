@@ -13,6 +13,9 @@ import { N } from '../_ortak.js';
 //   ceren_dost, necdet.
 // Bu bölümün bayrakları: ozur / koz / ezgi_gunu, ayakkabi_deniz / ayakkabi_toprak / ayakkabi_yalniz, foto_cuzdan / foto_geri / deniz_sordu, acik_soz / saka / sonra,
 //   madde4_ceren / madde4_bekle / ceren_masa, sahit / ceren_sahit.
+// Uzatma (bölüm içi bayraklar, sonraki bölümler kullanmaz): kugu_deniz / kugu_toprak / kugu_teyze (d2b, yüz on ikinci
+//   kuğu), isik_poz / toprak_kadraj / isik_deniz (d3c, nikâh masasında ışık testi), bora_pazartesi / bora_ezgiye (d3d,
+//   bahçede damadın antetli mektubu). Etkileri d3, d3d, d4, d4b ve d6’da.
 
 export const cast = {};
 
@@ -138,12 +141,25 @@ export const bolum3 = {
       [N, 'Elini senin elinin üstüne koyuyor ve peçetenin son katını birlikte yapıyorsunuz. Kuğunun boynu kalkıyor; biraz kalın, biraz yamuk, ama kuğu.'],
       [N, '“Sıkı tutma demiştim” diyor Saadet Hanım, “peçeteyi. Sıkı tutarsan buruşur, gevşek tutarsan uçar. İkisinin arası var; onu bulana kadar katlarsın.”'],
       [N, 'Mutfaktan bir garson başını uzatıp kuğuları sayıyor: “Yüz on iki. Bir tane fazla.” Saadet Hanım sana bakıp gülümsüyor: “Fazla olan iyi. Bir masa daha kurulur.”'],
-      [N, 'Kuğuyu kuğuların arasına bırakıyor ve hangisinin seninki olduğunu artık bilmiyorsun; Saadet Hanım biliyor. Salondan orkestranın ilk notaları geliyor; akşam mı oldu?']],
-      next: 'd3' },
+      [N, 'Saadet Hanım senin yamuk kuğunu sürünün arasına koymuyor; avucunda tutup boynunu bir kez daha, iki parmağıyla, bir terzi titizliğiyle düzeltiyor.'],
+      [N, '“Bu fazla olan” diyor, “yüz on ikincisi. Masalara yetmez, kimseye ayrılmadı. Böyle kuğular en kıymetlisidir; kime verirsen onun olur.” Kuğuyu sana uzatıyor ve gözlüğünü zincirinden alıp takıyor, sanki vereceğin cevabı okuyacakmış gibi.'],
+      [N, 'Gözlüğün camında akşamın ilk ışığı kayıyor. Bu kadın bütün gün peçete katlamış, ama sana bakışından anlaşılıyor ki asıl katladığı şey peçeteler değil; gözü her şeyin köşesinde, her şeyin kıvrımında.'],
+      [N, '“Deniz’in babası da bir düğünde ilk katladığım kuğuyu masadan alıp cebine koymuştu” diyor, peçeteleri hizalarken. “Yamuktu. Sormadı, sakladı.” Gülüyor; anlatılmamış bir hikâyenin ucunu gösterip hemen geri çeken bir gülüş.'],
+      [N, 'Elinde yamuk boyunlu, kalın kanatlı, biraz da martıya benzeyen bir kuğu var ve bu düğünde herkesin bir masası var; bir tek bu kuğunun yok. Salondan orkestranın ilk notaları geliyor; akşam mı oldu?']],
+      ipucu: 'Fazladan bir kuğu küçük bir hediyedir. Ama bu ailede küçük hediyeler büyük not alınır; kime gittiği, bu gece kimin cebinde senin bir parçanı taşıyacağını belirler.',
+      choices: [
+        { t: 'Kuğuyu Deniz’in tabağına bıraktır.', to: 'd3', set: 'kugu_deniz', guven: { deniz: +1 } },
+        { t: 'Kuğuyu Toprak’ın makine çantasına sıkıştır.', to: 'd3', set: 'kugu_toprak', guven: { toprak: +1 } },
+        { t: 'Kuğuyu teyzenin rugan çantasına gizlice koy.', to: 'd3', set: 'kugu_teyze', guven: { nermin: +1 } }] },
 
     d3: { set: 'gazino', on: ['ceren'], lines: [
       [N, 'Akşam iniyor ve salon dolmaya başlıyor. Avizenin ampulleri yanıyor, kristaller şimdi turuncu; orkestra sahnede saz akort ediyor, garsonlar tepsilerle dans pistinin çevresinde dolanıyor.'],
-      [N, 'Her masada bir peçete kuğu var; Saadet Hanım’ın yüz on iki kuğusu avizenin ışığında beyaz bir sürü gibi duruyor. Hangisinin seninki olduğunu arıyorsun, bulamıyorsun; belki de bulmamak daha iyi.'],
+      [N, 'Her masada bir peçete kuğu var; Saadet Hanım’ın kuğuları avizenin ışığında beyaz bir sürü gibi duruyor. Seninki, yüz on ikincisi, sürüde yok; o başka bir yolculukta.'],
+      [N, 'Şahitlerin masasında Deniz tabağındaki yamuk kuğuyu eline alıp uzun uzun inceliyor, salona bakınıyor, sonra kimse görmesin diye göğüs cebine, peçetenin yanına sokuyor. Haritacı, kayıp bir parçanın kimden geldiğini çözmüş gibi; yüzünde bastırılmış bir gülümseme.', 'kugu_deniz'],
+      [N, 'Kaybetmeye bu kadar yetenekli bir adamın bir şeyi bu kadar dikkatle saklaması; bunu bir ilan gibi okumamak için insanın kendine epey çaba göstermesi gerekiyor.', 'kugu_deniz'],
+      [N, 'Toprak makine çantasını açınca yamuk kuğuyla burun buruna geliyor. Bir objektif gibi iki eliyle çıkarıp ışığa tutuyor, sonra salonun öbür ucundan sana bakıp fötrüne dokunuyor; bu adam kuğuyu da mutlaka bir yere çekmiştir.', 'kugu_toprak'],
+      [N, 'Nermin Teyze çantası kolunda, garsonlara masa numarası söylüyor ve çantasının içinde onu bekleyen yamuk kuğudan habersiz. Bir çöpçatanın çantasına izinsiz giren ilk şey, büyük ihtimalle, bu kuğu.', 'kugu_teyze'],
+      [N, 'Kırk yıldır başkalarının cebine, çantasına, kalbine bir şeyler sokuşturan kadın; ilk kez biri ona aynısını yaptı. Bu, sanırım, adalet denen şeyin peçeteden hâli.', 'kugu_teyze'],
       [N, 'Masa 7’ye oturuyorsun. Mimar seni görünce gülümsüyor, bu sefer telefonunda bina yok; dişçi elini sıkıyor, dişleri ışıl ışıl; bebek mama sandalyesinde bir ekmek kabuğunu kemiriyor.'],
       [N, 'Masanın ortasında yine kalp biçimli bir aranjman var; nişandakinin aynısı, çiçekçi aynı, kalp aynı, kurdele aynı. Teyzen bir şeyi beğendiyse ikinci kez sipariş eder; beğenmediyse de.'],
       [N, 'Dişçi peçetesini açarken içinden bir kuğu çıkıyor. Kuğuyu bir süre inceleyip sana dönüyor ve ciddiyetle soruyor: “Bu kuğunun dişleri olsaydı, sizce nasıl olurdu?” Cevap vermene gerek kalmıyor; mimar söze giriyor.'],
@@ -181,9 +197,56 @@ export const bolum3 = {
       [N, 'Saadet Hanım ön masada mendilini gözüne bastırıyor. Ezgi kulisin kapısının aralığından bakıyor, duvağı kapının kenarından taşmış; Toprak bu konuşmayı çekmiyor, makinesi göğsünde, kolları kavuşuk.'],
       [N, 'Salon alkışlıyor ve teyzen sahneden inerken topuğu basamağa takılıyor. Onu tutan ilk el Deniz’in, ikincisi Toprak’ın; teyzen ikisine birden bakıp başını sallıyor, sanki bir şeyi kendi kendine onaylıyor.'],
       [N, 'Masa 7’ye dönerken teyzen yanından geçip fısıldıyor: “Bir saat dedim. Bir saat sonra yine başlarım.” Gülüyor musun?']],
-      next: 'd4' },
+      next: 'd3c' },
+
+    // ---------- Nikâh masası: ışık testi ----------
+    d3c: { set: 'gazino', on: ['toprak'], lines: [
+      [N, 'Gülüyorsun, ama uzun sürmüyor, çünkü Toprak salonun öbür ucundan sana el sallıyor; bir eliyle değil, iki makinesiyle birden, ki bu fotoğrafçı dilinde “acil” demek.'],
+      [N, 'Nikâh masasının önünde duruyor; fötrü geriye itilmiş, ışık ölçeri avizeye doğru kalkık. Avize de elli yıllık bir divanın bütün kaprisleriyle bir yanı turuncu, bir yanı mavi yanıyor.'],
+      ['toprak', 'Nikâha on beş dakika var ve bu avize benden nefret ediyor. Işığı denemem lazım. Masanın arkasında birinin durması lazım. Bir yüz.'],
+      ['toprak', 'Gelin olmaz, damat görmeden görünmesi uğursuzluk. Damat olmaz, terliyor. Teyzen olmaz, poz verir. Geriye sen kalıyorsun.'],
+      [N, 'Bunu tam bir teknik gereklilik ciddiyetiyle söylüyor; ama gözünün kenarında, sınavda kopya veren bir öğrencinin o tanıdık pırıltısı var.'],
+      [N, 'Üç yüz düğün çekmiş bir adamın on beş dakika içinde ışığı ölçecek başka hiçbir yüz bulamaması; istatistiksel olarak zor, romantik olarak çok kolay.'],
+      [N, 'Masanın üstünde kadife yastık, kalın bir defter, iki kalem. Masanın arkasında sırtı yüksek, oymalı iki sandalye; bir saat sonra biri gelinin, biri damadın olacak, şimdilik ikisi de boş ve ikisi de sana bakıyor.'],
+      [N, 'Kapının yanında gri ceketli, beyaz bıyıklı, elinde kahverengi bir evrak çantası olan yaşlı bir adam salona erkenden girmiş; nikâh memuru. Gözlüğünü takıp önce masaya, sonra sahnenin yanında garsonlara talimat yağdıran Nermin Teyze’ye bakıyor ve bir süre öyle kalıyor.'],
+      [N, 'Bir masanın değil, bir insanın ışığını ölçer gibi bir bakış bu. Şimdilik yalnızca sen görüyorsun ve görmezden geliyorsun, çünkü Toprak bekliyor ve bu düğünde bir aşk hikâyesi daha kaldıracak yer yok; en azından öyle sanıyorsun.'],
+      [N, 'Teyzen bir an dönüp memura bakıyor, kaşlarını çatıyor, sonra bir garsona “Masa 9’a iki sandalye daha” diye sesleniyor. Memur gözlüğünü çıkarıp siliyor, gerek yokken; kırk yıllık bir meslek, demek ki her şeyi öğretmiyor.'],
+      ['toprak', 'Hadi. Masanın arkasına geç. Gülümseme. Gülümsersen ışığı değil seni ölçerim.'],
+      [N, 'Masa 7’den dişçinin sesi geliyor: “Gülümsemeyin, dişlerinizi saklayın, ben buradan puanlıyorum.” Mimar ise masanın arkasındaki sandalyelerin oranlarını yüksek sesle övüyor. Kadrajın etrafında, her zamanki gibi, bir seyirci kitlesi var.'],
+      [N, 'Bebek bile mama sandalyesinde dönmüş, ağzında ekmek kabuğu, sana bakıyor. Bir ışık testi için fazla kalabalık, bir itiraf için fazla aydınlık; tam bu ailenin seveceği bir an.']],
+      ipucu: 'Bir ışık testi yalnızca ışığı ölçmez. Kadrajın neresinde durduğun, kimin sana nasıl bakacağını belirler.',
+      choices: [
+        { t: 'Masanın arkasına geç, ışığa poz ver.', to: 'd3d', set: 'isik_poz', guven: { toprak: +1 } },
+        { t: 'Makineyi elinden al: “Bu sefer sen gir kadraja.”', to: 'd3d', set: 'toprak_kadraj' },
+        { t: '“Deniz’i çağırayım. Işık iki kişiyle daha iyi ölçülür.”', to: 'd3d', set: 'isik_deniz', guven: { deniz: +1, toprak: -1 } }] },
+
+    // ---------- Bahçe: damadın sırrı ----------
+    d3d: { set: 'bahce', on: ['bora'], lines: [
+      [N, 'Masanın arkasına geçiyorsun ve Toprak deklanşöre basıyor; bir, iki, üç. Sonra makineyi indirip ekrana bakıyor ve uzun süre bir şey demiyor. “Işık iyi” diyor sonunda, “ışık çok iyi.” Ekranı sana göstermiyor.', 'isik_poz'],
+      [N, 'Makineyi elinden alıyorsun ve Toprak bir saniyede iki adım geri, bir adım yana kaçıyor; kadrajda yalnızca fötrünün kenarı kalıyor. “Üç yüz düğün” diyor gülerek, “hiçbirinde yokum. Bugün bozacak değilim.” Yine de makineyi senden hemen geri almıyor.', 'toprak_kadraj'],
+      [N, 'Deniz’i çağırıyorsun ve Deniz kravatını düzelterek koşa koşa geliyor. Toprak ikinizi masanın arkasına diziyor, ışık ölçerine bakıp “Mükemmel” diyor; sesinde mükemmel hiçbir şey yok. Bir kare çekiyor, yalnızca bir tane.', 'isik_deniz'],
+      [N, 'Nikâha on dakika var ve bir nefes almak için bahçeye çıkıyorsun. Zakkumların arasında, damatlık takımıyla, kendi kendine konuşan bir adamla karşılaşıyorsun.'],
+      [N, 'Bora. Kravatı yerinde, saçı jöleli, ayakkabıları ayna gibi; ama iki eli de ceplerinde ve sağ cebinin içinde bir şeyi buruşturup duruyor.'],
+      [N, 'Bir zakkum dalı yakasına takılmış, haberi yok. Bir damadın düğününden on dakika önce bir ağaçla bu kadar yakın ilişkiye girmesi, durumun ciddiyetini özetliyor.'],
+      ['bora', 'Evet. Evet. Evet! Yok, çok bağırdım. Evet. Bu da fısıltı oldu. Nikâhta kaç desibel evet denir?'],
+      [N, 'Seni görünce irkiliyor, sonra rahatlıyor, sonra yeniden irkiliyor; bir damadın on dakikada yaşayabileceği bütün duygular sırayla yüzünden geçiyor, hiçbiri sırasını kaçırmadan.'],
+      [N, 'Zakkum dalını yakasından alıp ona uzatıyorsun. Bora dala bakıyor, teşekkür ediyor ve dalı, hiçbir mantığı olmayan bir saygıyla, göğüs cebine koyuyor.'],
+      ['bora', 'Sen. İyi. Bir şey soracağım. Bir insan düğününden önce karısına bir şey söylemeli mi? Yani karısı olmadan önce. Yani on dakika sonra karısı olacak birine.'],
+      ['bora', 'Kötü bir şey değil. Yani iyi de değil. Yani... bir mektup. Resmi bir mektup. Antetli.'],
+      ['bora', 'Ezgi her şeyi aynadan söyler, biliyorsun. Ben aynaya bakınca hiçbir şey söyleyemiyorum. Kendimi görüyorum, susuyorum. Belki de ayna bana göre değil.'],
+      [N, 'Cebindeki buruşuk şeyi biraz çıkarıp hemen geri itiyor; beyaz bir kâğıdın köşesi, üstünde bir şirket logosunun yarısı. Görmemiş gibi yapıyorsun, çünkü bu düğünde zaten yeterince kâğıt herkesin önünde okundu.'],
+      [N, 'Kulisin penceresi buradan görünüyor; aralık, ve aralığından bir dantel eteğin ucu. Bora oraya bakıp yutkunuyor; harita okuyamayan ama eve yolu hep bulan adam, ilk kez yolunu kaybetmiş gibi.'],
+      ['bora', 'Deniz’e sordum, harita çizdi. Mimara sordum, statik hesabı yaptı. Dişçi gülümsememi puanladı, yedi verdi. Sen söyle. Sen kuzenisin.'],
+      [N, 'Bir ay boyunca sahte bir sevgili olmuş birinin, başkasına dürüstlük öğüdü vermesi; hayat bazen ironiyi tepside sunar, üstüne de bir kuğu koyar.'],
+      [N, 'Salondan orkestranın gelin marşına hazırlandığını haber veren o uzun, titrek ilk nota geliyor. Bora’nın yüzü bembeyaz oluyor; cevap vermek için bir dakikan var, belki daha az.']],
+      ipucu: 'Bir damadın sırrı on dakika da bekleyebilir, bir ömür de. Ona vereceğin öğüt, kendi sözünün de aynası olacak.',
+      choices: [
+        { t: '“Bugün yalnızca evet de. Gerisini pazartesi konuşursunuz.”', to: 'd4', set: 'bora_pazartesi' },
+        { t: '“Ne söyleyeceksen Ezgi’ye söyle. Bana değil, ona.”', to: 'd4', set: 'bora_ezgiye' }] },
 
     d4: { set: 'gazino', on: ['ezgi', 'deniz', 'nermin'], lines: [
+      [N, 'Bora başını sallıyor, derin bir nefes alıp kravatını sıkıyor. “Pazartesi” diyor, “pazartesi iyi gün. Herkesin her şeyi pazartesiye kalıyor zaten.” Sana bakıp gülüyor ve senin de bir pazartesin olduğunu ancak o zaman hatırlıyorsun.', 'bora_pazartesi'],
+      [N, 'Bora kulisin kapısına yürüyüp bir kez tıklatıyor. İçeriden Ezgi’nin sesi geliyor: “Bora, gelinliği görürsen uğursuzluk!” Tam o sırada Nermin Teyze bir kartal gibi süzülüp damadı kolundan yakalıyor ve salona geri götürüyor; mektup cebinde, söz boğazında kalıyor.', 'bora_ezgiye'],
       [N, 'Orkestra susuyor, ışıklar kısılıyor ve kapı açılıyor. Ezgi, Bora’nın koluna girmiş, salona giriyor ve salon ayağa kalkıyor.'],
       [N, 'Ezgi’nin gelinliğinin eteği pistin parkesinde hışırdıyor. Bora’nın eli titriyor, Ezgi onu sıkıca tutuyor, sanki düşecek olan damatmış gibi; avizenin bütün kristalleri aynı anda parlıyor.'],
       [N, 'Masa 7’nin yanından geçerken Ezgi bir an durup sana göz kırpıyor, ayakkabısının altındaki isimleri hatırlatır gibi. Sonra yürümeye devam ediyor.'],
@@ -218,6 +281,7 @@ export const bolum3 = {
       [N, 'Deniz’in ağzından tek kelime çıkmıyor. Bu, bir ay önceki martı mı? Bütün martılar birbirine benzer, ama bu, kutuyu tutuşundan tanınıyor; profesyonel bir tutuş.', '!necdet'],
       ['nermin', 'Bu sefer ben değilim! Yemin ederim! Çantama bakın!'],
       [N, 'Teyzen rugan çantasını ters çeviriyor: bir defter, bir ruj, bir mendil, iki lokum ve dişçinin kartviziti düşüyor. Yüzük yok; teyzen ilk kez masum ve bunu kanıtlayabildiği için neredeyse mutlu.'],
+      [N, 'En son, yavaşça, yamuk boyunlu bir peçete kuğu süzülüp parkeye konuyor. Teyzen ona bakıyor, sonra salona, sonra sana; sorgu bekleyen bir ifade var yüzünde, ama yüz on ikinci kuğuyu yerden alıp çantasına geri koyuyor. Sormuyor. Saklıyor.', 'kugu_teyze'],
       [N, 'Memur gözlüğünü çıkarıp siliyor, tekrar takıyor. “Kırk yıldır nikâh kıyıyorum” diyor, “yüzük kayboldu, damat bayıldı, gelin kaçtı. Martı ilk.” Salonun bir köşesinden bastırılmış bir kahkaha yükseliyor.'],
       [N, 'Martı kanatlarını açıyor. Deniz nikâh masasının üstünden atlıyor; kalem, defter ve memurun gözlüğü havalanıyor. Martı terastan aşağı süzülüyor, Deniz de merdivenlere, iskeleye doğru koşuyor.'],
       [N, 'Toprak makinesini kaldırmış terasa koşuyor, Nermin Teyze defterini yerden kapıp göğsüne bastırıyor. Salonun çıkış kapısı ise açık ve kimse ona bakmıyor.'],
@@ -237,6 +301,8 @@ export const bolum3 = {
       [N, 'Şahit imzasını sen atıyorsun ve kalem titremiyor. Deniz’in imzası defterde seninkinin hemen altında; ıslak bir parmak izi bırakmış.', 'sahit'],
       [N, 'Şahit imzasını Ceren atıyor ve kalemi bırakırken sana bakıp çok hafif gülümsüyor. Deniz’in imzası defterde onunkinin altında; ıslak bir parmak izi bırakmış.', 'ceren_sahit'],
       [N, 'Ezgi’yle Bora yüzüksüz evleniyor. Bora, Ezgi’nin parmağına bir masadan kapılmış peçeteden bir halka geçiriyor; Saadet Hanım’ın kuğularından biri, açılmış ve yeniden katlanmış.'],
+      [N, 'Halkayı geçirirken Bora başını kaldırıp sana bakıyor ve dudaklarıyla tek bir kelime söylüyor: “Pazartesi.” Sonra karısına dönüyor; cebindeki kâğıt hâlâ orada, ama bu gece, en azından bu gece, bir peçeteden hafif.', 'bora_pazartesi'],
+      [N, 'Halkayı geçirirken Bora’nın eli bir an cebine, buruşuk kâğıdın üstüne gidiyor ve orada duruyor. Sana bakıp başını sallıyor: “Adada” diyor sessizce, “kendim.” Sözü bir sonraki vapura kalıyor.', 'bora_ezgiye'],
       [N, 'Gece uzuyor, orkestra çalıyor. Kimse martıyı unutmuyor ama herkes unutmuş gibi oynuyor; düğünlerin kuralı bu.'],
       [N, 'Gecenin ortasında Deniz Masa 7’ye geliyor; pantolonunun paçaları hâlâ ıslak, ayakkabılarından birinin içinde su şıpırdıyor. Yanındaki boş sandalyeyi çekmeden önce sana bakıyor.'],
       ['deniz', 'Madde 4’ü bu gece okuyacaktım. Yüksek sesle. Okumayacağım.', 'acik_soz'],
@@ -244,8 +310,13 @@ export const bolum3 = {
       ['deniz', 'Sonra konuşuruz demiştin. Sonra geldi. Ama ben hazır değilim.', 'sonra'],
       ['deniz', 'Yüzükleri ben kaybettim. İki kez. Onları bulmadan sana o maddeyi okumam. Okursam bir şeyi daha kaybedeceğim gibi geliyor. Bu bir söz. Haritacı sözü.'],
       [N, 'Göğüs cebine dokunuyor; peçete orada. Islanmamış, çünkü Deniz suya girmeden önce onu cebinden çıkarıp ağzına almış; köşesinde dişlerinin izi duruyor.'],
+      [N, 'Yanından da yamuk boyunlu bir kuğu çıkıyor; ıslanmış, boynu iyice eğilmiş, artık bir kuğudan çok soru işaretine benziyor. Deniz onu masaya, ikinizin arasına koyuyor ve hiçbir şey söylemiyor; söylemesine gerek yok.', 'kugu_deniz'],
       [N, 'Masanın öbür ucunda makinesi dizinde Toprak oturuyor ve ekranı sana çeviriyor: gün batımı, suyun üstünde siyah bir martı, gagasında bir kutu ve kutunun aralığından küçük, altın bir parıltı.'],
       ['toprak', 'Üç yüz düğünün en kötü zamanlaması. Ve en iyi karesi. Bak, sahil yoluna dönüyor. Yuvası o tarafta bir yerde.'],
+      [N, 'Parmağı ekranın kenarında bir kare geri kayıyor ve ışık testindeki sen beliriyor: masanın arkasında, gülümsememeye çalışırken gülümseyen bir yüz. Toprak hemen ileri alıyor, ama yeterince hızlı değil.', 'isik_poz'],
+      [N, 'Makinenin kayışında senin tuttuğun yer hâlâ bükük duruyor. Toprak onu düzeltmiyor; bir fotoğrafçının kayışını düzeltmemesi, bir başkasının çiçeği kitabın arasında saklaması gibi bir şey.', 'toprak_kadraj'],
+      [N, 'Ekranı geri kaydırmıyor. Işık testindeki tek kare, sen ve Deniz nikâh masasının arkasında, orada bir yerde duruyor ve Toprak o kareye bir daha bakmamaya kararlı görünüyor.', 'isik_deniz'],
+      [N, 'Makine çantasının cebinden yamuk bir kuğunun kanadı görünüyor. Toprak onu çantanın en güvenli gözüne, yedek filmlerin yanına koymuş; bir fotoğrafçı için bundan büyük iltifat olmaz.', 'kugu_toprak'],
       [N, 'Gece yarısına yakın bir mikrofon cızırtısı daha geliyor; salon artık irkilmiyor, alıştı. Nermin Teyze sahnede, topuzu yerinde, tokaları yerinde, elinde bir zarf.'],
       ['nermin', 'Bir saat doldu. Söz verdiğim gibi. Şimdi beni dinleyin.'],
       ['nermin', 'Yüzüksüz nikâh kanunen nikâhtır ama bence yarım nikâhtır. Yüzükler bulununca bu salonda yüzük töreni yapacağız. Salonu bir ay sonrasına tuttum. Kaporası verildi.'],

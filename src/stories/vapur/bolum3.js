@@ -22,6 +22,9 @@ import { N } from '../_ortak.js';
 //   kapiyi_caldin / mesaj_attin, sayfalara_baktin. Deliller: zamanli, noktali_virgul, ilk_cumle (kilit) ve diğerleri.
 // Bu bölümün bayrakları: kaptana_gittin / sessiz_ciktin, canta / lavaboya_baktin / ece_konustun, sevim_sordun / nazli_yazdi /
 //   bora_sordun, nazliyla_ciktin / reddettin, komisere_gittin / sahne_senin / teslim_oldun.
+//   Uzatma (bölüm içi, sonraki bölümler kullanmaz): mandalina_aradin / fehime_sordun3 (c3d, Fehime Teyze’nin filesi),
+//   ece_cesaret / ece_az_konus (c4c, yanaşmadan önce Ece), kapiyi_ustlendin / kapiyi_soyledin (c5b, kapıyı kim açtı),
+//   saatleri_anlattin / nazliya_dik_baktin / metin_konustu3 (c5e, büfede on dakika). Etkileri c4, c5, c5e ve c6’da.
 // Bu bölümde ek olarak bulunabilen deliller (önceki bölümlerde kaçırıldıysa): ilk_cumle ve sahne41 (Cemal’in çantası),
 //   lavabo, bergamot (Ece’ye güvenin 3 ve üstüyse), noktali_virgul (Sevim), bora_kapi (Bora), zamanli (Komiser).
 
@@ -234,7 +237,7 @@ export const bolum3 = {
       [N, 'Telefonu çantasına koyuyor ve bu sefer çantayı kapatmıyor.'],
       [N, 'Çantanın ağzı açık kalıyor; Sevim de ağzı açık bir çanta gibi, içindeki her şey dökülmüş, oturuyor.'],
       [N, 'Sonra alçak sesle, sana değil, kendine söylüyor: “Kim yazardı böyle? Kim bu kadar düzgün yazar?” Gözü bir an sobanın yanına kayıyor ve hemen geri çekiliyor.']],
-      next: 'c4' },
+      next: 'c3d' },
 
     c3b: { set: 'vapur', on: ['nazli'], lines: [
       [N, 'Nazlı bir an sana bakıp defterinin arkasından bir sayfa koparıyor ve kalemini açıyor.'],
@@ -251,7 +254,7 @@ export const bolum3 = {
       [N, 'Nazlı bunu görüyor, defterini kapatıyor, kalemini kapatıyor.'],
       [N, 'Tık. Bu sesi bu gece daha önce de duydun, mürettebat odasının kapısının dışında.'],
       [N, 'Gülümsüyor ve bu sefer gözleri de gülümsüyor; bir şeyi anladığını anladığı için.']],
-      next: 'c4' },
+      next: 'c3d' },
 
     c3c: { set: 'vapur', on: ['bora'], lines: [
       [N, 'Bora sana bakıyor; matarası yok artık, boş elleri dizlerinin üstünde.'],
@@ -266,10 +269,32 @@ export const bolum3 = {
       [N, 'Mesajın noktalı virgülle yazıldığını Bora bilmiyor, sen biliyorsun; bilmek seni ondan bir adım öne, bir adım daha yalnız bir yere koyuyor.', 'delil_noktali_virgul'],
       ['bora', 'Şimdi soruyorum: ben o kapıyı açsaydım? Kırsaydım? Belki hâlâ...'],
       [N, 'Cevap vermiyorsun, ama cevabı biliyorsun: o kapının ardında on biri kırkta çoktan kimse kalmamıştı. Bunu ona şimdi söylemiyorsun.']],
-      next: 'c4' },
+      next: 'c3d' },
+
+    // ---------- Fehime Teyze’nin filesi ----------
+    c3d: { set: 'vapur', mood: 'gece', on: ['kemal'], lines: [
+      [N, 'Konuşma bittiğinde Kadıköy’e on dakika kalmış ve tam o sırada salonun öbür ucundan, bir kese kâğıdı kadar hışırtılı bir ses seni çağırıyor: “Bak hele, buraya gel.”'],
+      [N, 'Sesin sahibi Fehime Teyze. Filesini kucağına almış, mandalinaları bir kuyumcu titizliğiyle yeniden sayıyor ve her birini sayarken dudakları sessizce kıpırdıyor.'],
+      [N, 'On bir. Bir daha sayıyor ve yine on bir çıkıyor; yüzünde, akşam on iki olduklarına bütün vapurun önünde yemin edecek birinin kararlılığı var.'],
+      [N, '“Bir tanesi yok” diyor, sesini hiç alçaltmadan, sanki bu salonda bir adam değil de bir mandalina ölmüş gibi. “Ben bu fileyi Eminönü’nde saydım, bağladım. Biri bir tane almış.”'],
+      [N, 'Kemal Usta tezgâhın arkasından başını kaldırıp sana bir bakış atıyor. O bakışın Türkçesi şu: bu gece her şeyi soruşturdun, bir bunu soruşturmadın.'],
+      ['kemal', 'Teyzenin mandalinası benim bardaklarımdan daha önemli. Bunu ilk seferde öğrendim, üç yıl önce, bir mandalina kabuğunu çöpe attığım gün.'],
+      [N, 'Kemal Usta bunu söylerken bezini katlıyor ve gülmüyor; bazı dersler insanın yüzünde iz bırakmadan kalbine yerleşir.'],
+      [N, 'Fehime Teyze’nin gözleri bir an köşke çıkan merdivene kayıyor, sonra sana dönüyor; bütün gece uyuduğunu söyleyen biri için bu gözler fazla uyanık.'],
+      [N, 'Merdivenin başında köşkün kapısı aralık; içeride Kaptanın lacivert ceketi sandalyeye asılı, cebi hafifçe şişkin. Fehime Teyze oraya bir daha bakmıyor, ama bakmamak için kendini zorladığı belli.'],
+      [N, 'Yetmişini geçmiş, mandalina kokan, ve bu salonda saatleri senden başka sayan tek kişi o olabilir.'],
+      [N, 'Bütün gece sobanın en yakınındaki sırada oturdu, bütün gece başını filesine yasladı ve bütün gece, her çayda, Kemal Usta’ya teşekkür etti. Uyuyan biri çaya teşekkür etmez; en azından bu kadar düzenli etmez.'],
+      [N, 'Fehime Teyze fileyi dizine koyup ellerini üstüne kavuşturuyor; bir mandalina için değil, bir prensip için bekliyor. Eminönü’nde saydığı şey Kadıköy’de eksik çıkmamalı, dünya bu kadar düzensiz olamaz.'],
+      [N, 'On dakikanın bir kısmını bir mandalinaya ayırmak bu gecenin en tuhaf yatırımı olur; ama tuhaf yatırımlar bazen en iyi faizi getirir.']],
+      ipucu: 'Yaşlı bir kadının filesi küçük bir dert gibi görünür. Ona ne kadar yer açtığın, kalası inerken sana nasıl bakacağını belirler.',
+      choices: [
+        { t: 'Sıraların altına eğil, mandalinayı ara.', to: 'c4', set: 'mandalina_aradin' },
+        { t: '“Teyze, siz bu gece bir şey gördünüz mü?”', to: 'c4', set: 'fehime_sordun3' }] },
 
     // ---------- Nazlı’nın daveti ----------
     c4: { set: 'vapur_guverte', mood: 'gece', on: ['nazli', 'metin'], lines: [
+      [N, 'Yarım dakikayı sıraların altında, dizlerinin üstünde geçiriyorsun. Bulduğun tek şey eski bir vapur jetonu, bir şeker kâğıdı ve itibarının kırıntıları; Fehime Teyze yine de başını onaylar gibi sallıyor, çünkü bu filede aramak bulmaktan daha çok sayılıyor.', 'mandalina_aradin'],
+      [N, '“Uyuyordum, evladım” diyor Fehime Teyze ve bunu söylerken gözünü bir kez bile kırpmıyor. Bu kadar uyanık bir uyku hiç görmemiştin; o da bunu biliyor, ve filesinin ipini bir düğüm daha sıkıyor.', 'fehime_sordun3'],
       [N, 'Nazlı paltosunu omzuna alıp kalkıyor ve arka kapıya yürürken yanından geçiyor; durmuyor, yalnızca sesini alçaltıyor.'],
       ['nazli', 'Güverteye çık benimle. Beş dakika. Kadıköy’ü görmek istiyorum.'],
       ['nazli', 'Babam bu iskeleye yüz bin kere yanaştı. Bir kere de ben yanaşırken göreyim.'],
@@ -309,7 +334,7 @@ export const bolum3 = {
       [N, 'Ne olduğunu bilmiyorsun; olmayan şeyin ne olabileceğini ise çok iyi biliyorsun.'],
       [N, 'Metin fenerin ışığını Nazlı’nın sırtından ayırmadan yanına geliyor ve elini korkuluktan çözüyor.', 'metin>=3'],
       [N, '“Bir daha” diyor, sesi çatlak, “bir daha tek başına çıkma.”', 'metin>=3']],
-      next: 'c5' },
+      next: 'c4c' },
 
     c4b: { set: 'vapur_guverte', mood: 'gece', on: ['metin'], lines: [
       [N, 'Makine dairesinin kapısında Metin merdivenin ilk basamağında duruyor.'],
@@ -326,10 +351,33 @@ export const bolum3 = {
       ['metin', 'Bitir şu işi. Ben vapuru yanaştırıyorum. Sen gerisini.'],
       [N, 'Kapıyı kapatıyor; sen yanaklarının neden ısındığını düşünmemeye çalışarak salonun arka kapısından güverteye bakıyorsun.'],
       [N, 'Nazlı korkulukta, tek başına Kadıköy’e bakıyor; senin gelmediğini fark etmiş, ama dönmüyor.']],
-      next: 'c5' },
+      next: 'c4c' },
+
+    // ---------- Yanaşmadan önce: Ece ----------
+    c4c: { set: 'vapur', mood: 'gece', on: ['ece'], lines: [
+      [N, 'Salona dönüyorsun. Vapur iskeleye son dönüşünü yaparken herkes ayağa kalkmış ama kimse nereye gideceğini bilmiyor; müziği birden kesilmiş bir düğün salonu gibi.'],
+      [N, 'Ece arka kapının yanında, kazağının kollarını yine ellerinin üstüne çekmiş. Yanından geçerken kolundan tutuyor; parmakları buz gibi.'],
+      ['ece', 'Kalas iner inmez beni soracaklar, değil mi? Kaçan kız. Sandala saklanan kız.'],
+      ['ece', 'Haber sitelerini bilirim, ben de oradan geldim. Sabaha başlık hazır: genç oyuncu cinayet gecesi kayboldu.'],
+      [N, 'Sesi titremiyor, ama cümlelerinin arasında nefes alıyor; sette repliği unutmamak için alınan o küçük, hesaplı nefes.'],
+      [N, 'Brandanın altında seni gördüğü andaki yüzü hâlâ aklında; korkunun bir oyuncuya bile rol yaptıramadığı o yüz.', 'ece_sakladin'],
+      [N, 'Onu Kaptana teslim ettiğin anı da hatırlıyor. Bunu sana söylemiyor; söylemesine gerek yok, kolundaki parmaklar biraz gevşiyor.', 'ece_teslim'],
+      ['ece', 'Polise ne diyeyim? Sen gazetecisin, hikâye nasıl anlatılır bilirsin.'],
+      ['ece', 'Platform beni kovar. Annem televizyonda görür. Bir de beni zaten sevmeyen o yorumcular var; onlar bayram eder.'],
+      [N, 'Sayarken parmaklarını büküyor: platform, anne, yorumcular. Bir cinayet gecesinin sonunda bir insanın korkuları bile bir kast listesi gibi sıralanıyor.'],
+      [N, 'Listede olmayan tek bir şey var, ve en çok o: bu salonda, sobanın yanında, battaniyesini bütün gece düzelten biri. Ece onun adını söylemiyor; söylememek için dilini ısırdığını görüyorsun.'],
+      [N, 'İşin tuhafı şu: bu gece herkes sana bir şeyin nasıl anlatılacağını soruyor, kimse ne olduğunu sormuyor.'],
+      [N, 'Belki de olan şey artık önemli değil; gece bitmek üzere ve sabah herkes kendi versiyonuyla uyanacak. Senin işin, versiyonlar arasında kaybolan o tek gerçeği bulmak, ve Ece’nin işi, bugün, yalnızca ayakta kalmak.'],
+      [N, 'Lombozun dışında Kadıköy’ün ışıkları büyüyor. Ece’nin gözü kapıda, kapının dışındaki mavi ışıklarda; bir oyuncunun en çok korktuğu şey seyircidir, ve iskelede çok seyirci var.']],
+      ipucu: 'Korkmuş biri ya cesaret ister ya da sığınak. Ona hangisini verdiğin, kalasta nasıl yürüyeceğini değiştirir.',
+      choices: [
+        { t: '“Doğruyu anlat: korktun, saklandın. Korkmak suç değil.”', to: 'c5', set: 'ece_cesaret', guven: { ece: +1 } },
+        { t: '“Yalnızca sorulana cevap ver, fazlasını değil.”', to: 'c5', set: 'ece_az_konus' }] },
 
     // ---------- Kadıköy iskelesi ----------
     c5: { set: 'vapur_guverte', mood: 'gergin', on: ['komiser', 'hayri'], lines: [
+      [N, 'Ece başını kaldırıp derin bir nefes alıyor ve kazağının kollarını bileklerine kadar sıyırıyor; sahneye çıkmadan önce hep bunu yapıyor olmalı.', 'ece_cesaret'],
+      [N, 'Ece başını sallıyor ve dudaklarını birbirine bastırıyor. Bu gece kimseye fazladan tek kelime vermeyecek; sana bile.', 'ece_az_konus'],
       [N, 'Kadıköy iskelesinde vapur yan yana geliyor ve lastik usturmaçalar iskeleye sürtünüp gıcırdıyor.'],
       [N, 'Metin halatı atıyor, iskeledeki görevli babaya sarıyor ve kalas iniyor.'],
       [N, 'Kalasın başında, mavi ışıkların önünde kısa saçlı, uzun paltolu bir kadın duruyor; şapkasının siperliğinden yağmur damlıyor. Elinde şemsiye yok, olmasına da gerek görmemiş.'],
@@ -391,21 +439,69 @@ export const bolum3 = {
       ['komiser', 'İsimsiz bir davet, bir yapımcının kapısı, bir de sizin cebinizden çıkan bir telefon. Ya çok şanssızsınız ya da biri sizi çok iyi tanıyor.'],
       [N, 'Bunu söylerken yüzü hiç oynamıyor, ama kalemini bir an düşünür gibi dudaklarına dayıyor. Sonra ödülün kaidesindeki levhayı okuyor.'],
       [N, 'Yalnızca bir isim; başka isim yok.'],
-      ['komiser', 'Peki. Büfeye. Sizin on dakikanız şimdi başlıyor.']],
-      next: 'c6' },
+      [N, 'Komiser defterini kapatacakken duruyor ve kaleminin ucuyla önce koridoru, sonra mürettebat odasının yönünü, en son seni gösteriyor.'],
+      ['komiser', 'Bir şey daha. Kalasta bir soru sordum, cevap vermediniz. Sizi kilitledikleri kapıyı kim açtı?'],
+      [N, 'Kaptan Hayri kapının eşiğinde duruyor. Kasketinin siperliği gözlerini örtüyor ve hiç kımıldamıyor, ama kulağının sende olduğunu sırtından bile görebiliyorsun.'],
+      [N, 'Metin’in parmaklarının avucunda bıraktığı gres hâlâ orada, kuruyup bir harita gibi çatlamış.', 'metin>=3'],
+      [N, 'Metin’i söylersen bir makinist kaptanın cebine el atmış olur; Kaptanı söylersen bir kaptan kendi kuralını çiğnemiş olur. Bu gece her doğru birinin cebinden çıkıyor.', 'metin>=3'],
+      [N, 'Kemal Usta’nın getirdiği çayın tadı hâlâ damağında; tuzsuz, iki şekerli ve borçlu.', 'metin<3'],
+      [N, 'Kemal Usta anahtarı kapıda unutacağını söylemişti; yaşlıyım, unuturum. Bu kadar iyi unutan birini polis defterine yazdırmak, bu gecenin en kötü teşekkürü olur.', 'metin<3'],
+      [N, 'Doğruyu söylersen kırk yıllık bir kaptanın adı bir polis defterine girer; yalan söylersen seninki, bir kez daha. Komiserin kalemi ikisini de aynı sabırla bekliyor.'],
+      [N, 'Kaptan bir kere, hiç bakmadan, sana yirmi dakika verdi. Şimdi o yirmi dakikanın faturası masada ve kimin ödeyeceğine sen karar vereceksin.']],
+      ipucu: 'Bir kapıyı kimin açtığı küçük bir ayrıntı gibi durur. Kimi koruduğun ise bu gecenin en büyük ayrıntısı olabilir.',
+      choices: [
+        { t: '“Kimse açmadı. Kilit eskiydi, ben zorladım.”', to: 'c5e', set: 'kapiyi_ustlendin', guven: { metin: +1 } },
+        { t: '“Kaptan açtırdı. Yirmi dakika verdi; ben istedim.”', to: 'c5e', set: 'kapiyi_soyledin' }] },
+
+    // ---------- Büfe: on dakika ----------
+    c5e: { set: 'vapur', mood: 'gergin', on: ['komiser', 'nazli', 'sevim', 'bora', 'ece', 'kemal', 'metin'], lines: [
+      [N, 'Komiser eğilip kilide bakıyor: pirinç, yağlanmış ve senin zorlayamayacağın kadar sağlam. “Kilit eski, siz gençsiniz” diyor, “ve ikiniz de yalan söylemeyi beceremiyorsunuz.” Yine de defterine tek kelime yazmıyor.', 'kapiyi_ustlendin'],
+      [N, 'Kaptan Hayri köşke dönerken yanından geçiyor ve bir an elini omzuna koyuyor, tıpkı Rıza Kaptan’ın bir zamanlar onun omzuna koyduğu gibi. Ağırlığı bir teşekkürden fazla.', 'kapiyi_ustlendin'],
+      [N, 'Kaptan Hayri kasketini çıkarıp Komisere dönüyor: “Doğru. Ben açtırdım. Yazın.” Komiser yazıyor; kırk yıllık bir kaptanın adı, bir defterin kenarına, küçük harflerle.', 'kapiyi_soyledin'],
+      [N, 'Kaptan sana bakmıyor, ama yanından geçerken başını bir kez sallıyor; doğru söyleyene kızamayan, ama doğrunun bedelini herkesten iyi bilen bir adamın selamı.', 'kapiyi_soyledin'],
+      [N, 'Büfe, yani yolcu salonunun çay ocağına bakan ucu, birkaç dakika içinde bir mahkeme salonuna dönüşüyor. Jüri sıralarda, savcı ayakta, ve konuşmacı, ne yazık ki, şüphelilerden biri.'],
+      [N, 'Kemal Usta tezgâhın arkasında bardakları diziyor, çünkü elleri başka ne yapacağını bilmiyor. Sevim pencerenin önünde, Bora annesinin iki adım gerisinde, Ece sobanın yanında; Nazlı en arkada, defteri dizlerinin üstünde.'],
+      [N, 'Metin makine dairesinin kapısına yaslanmış. İs içindeki yüzünde temiz kalan tek şey gözleri, ve onlar da sende.'],
+      [N, 'Bora bir sandalyeyi ters çevirip oturuyor, sonra bunun bir cenaze gecesine yakışmadığını anlayıp düz çeviriyor. Sevim ona bakmıyor, ama sandalyenin gıcırtısında gözlerini bir an kapatıyor.'],
+      [N, 'Fehime Teyze filesini kucağına almış, mandalinaların üstünde bir tavuk gibi oturuyor; bu salonda olacak her şeye tanık olacak, ama hiçbirini gördüğünü söylemeyecek.'],
+      [N, 'Kapıda iki üniformalı polis, ellerini arkalarında birleştirmiş, bir tiyatronun en arka sırasındaki biletsiz seyirciler gibi duruyor. Biri esniyor, öbürü onu dirseğiyle dürtüyor.'],
+      [N, 'Salonun saati tıkırdıyor, soba çıtırdıyor, dışarıda usturmaçalar gıcırdıyor; bu vapurda sessizlik bile üç ayrı sesten yapılıyor.'],
+      ['komiser', 'On dakika. Kimseyi suçlamayın, suçlamak benim işim. Gördüğünüzü anlatın.'],
+      [N, 'Defterini açıyorsun: saatler, oklar, yarım cümleler. Bir gazeteci için on dakika bir ömürdür; bir şüpheli için ise bir öksürük kadar kısa.'],
+      [N, 'Elin titremiyor, buna sen de şaşırıyorsun. Belki yorgunluk, belki Metin’in kazağı, belki de bu salondaki birinin seni dinlerken senden daha çok korkacak olması.'],
+      [N, 'Nereden başlayacağını seçmen gerekiyor, çünkü ilk cümlen salondaki herkesin geri kalan dokuz dakikayı nasıl dinleyeceğini belirleyecek.']],
+      ipucu: 'İlk cümlen birine kalkan, birine ayna olabilir. Kime baktığın, kimin sana nasıl bakacağını değiştirir.',
+      choices: [
+        { t: 'Ad verme; yalnızca saatleri sırayla anlat.', to: 'c6', set: 'saatleri_anlattin', guven: { nazli: +1 } },
+        { t: 'Anlatırken gözünü Nazlı’dan ayırma.', to: 'c6', set: 'nazliya_dik_baktin', guven: { nazli: -1 } },
+        { t: 'Motorun durduğu saati Metin anlatsın.', to: 'c6', set: 'metin_konustu3', guven: { metin: +1 } }] },
 
     // ---------- Şafak: bölüm sonu (final 10. bölüme taşındı) ----------
     c6: { set: 'iskele', mood: 'safak', on: ['komiser', 'sevim', 'nazli', 'bora', 'ece'], son: true, lines: [
-      [N, 'Büfede, herkesin önünde on dakika konuşuyorsun: saatler, koku, işaretler. On dakika bitince Komiser Feride defterini kapatıp kalemi sırtına geçiriyor ve kapağı iki kez tıklatıyor.'],
+      [N, 'On dakika konuşuyorsun: saatler, koku, işaretler. Süre bitince Komiser Feride defterini kapatıp kalemi sırtına geçiriyor ve kapağı iki kez tıklatıyor.'],
+      [N, 'Hiç ad vermiyorsun; yalnızca saatler, bir tren tarifesi kadar kuru ve kesin. Anlatırken Nazlı’nın omuzlarının çok hafifçe gevşediğini görüyorsun ve bunu, nedenini bilmeden, defterine not ediyorsun.', 'saatleri_anlattin'],
+      [N, 'On dakika boyunca gözün Nazlı’da. O da sana bakıyor, kalemini hiç kapatmadan; iki kişinin göz kırpmamaya yemin ettiği bir yarışma gibi, ve kimse kazanmıyor.', 'nazliya_dik_baktin'],
+      [N, 'Sözü Metin’e verdiğinde bütün salon dönüp ona bakıyor. Kızarıyor ama sesi titremiyor: “Motor on biri otuz sekizde durdu. Saate baktım; makinist motor durunca önce saate bakar, sonra dua eder.” Komiser bunu senin on dakikandan daha dikkatli yazıyor.', 'metin_konustu3'],
       ['komiser', 'Bir hikâye anlattınız. Saatleri olan, kokusu olan, iyi bir hikâye.'],
       ['komiser', 'Ben hikâyeyle değil, kanıtla çalışırım. Herkes karakola. İfadeler orada alınacak.'],
       [N, 'Zamanlanmış mesajı ona sen göstermiştin. “Bir mesajı zamanlamak kolay” diyor, “zamanlayan eli bulmak zor. Bulana kadar herkes şüpheli; siz de.”', 'komisere_gittin'],
       [N, 'Bileklerini uzatmıştın ve Komiser şimdi kelepçeye değil, o bileklere bakıyor: “Kendini teslim eden ya çok masumdur ya çok akıllı. Hangisi olduğunuza karakolda karar veririm.”', 'teslim_oldun'],
       [N, 'Herkesi büfede toplamak istemiştin ve Komiser bunu hatırlıyor: “Sahneyi kuran siz oldunuz. Sahne bitmedi, ama perde iniyor.”', 'sahne_senin'],
+      [N, 'Kalkarken Komiser kilit meselesini unutmadığını gösteriyor: “Zorladığınız kilidi de karakolda konuşuruz. Ben kilitlere değil, kilitleri zorladığını söyleyen insanlara meraklıyım.”', 'kapiyi_ustlendin'],
+      [N, 'Kalkarken Komiser defterindeki bir satırın altını çiziyor; Kaptanın adı, senin cümlenle. “Doğruyu söylediniz” diyor, “bu iyi. Doğrunun kime pahalıya patladığını da göreceğiz.”', 'kapiyi_soyledin'],
+      [N, 'Dışarıda kalasın başında polisler yolcuları sıraya diziyor, ve sıra, bu gece ilk kez, kimin önce ineceğini değil, kimin kiminle konuşmayacağını belirliyor.'],
       [N, 'Kadıköy’ün üstünde gökyüzü önce griye, sonra soluk bir pembeye dönerek ağarıyor. Yağmur dinmiş, kalasın tahtaları gümüş gibi parlıyor.'],
-      [N, 'Yolcular kalası teker teker iniyor; Fehime Teyze filesini göğsüne bastırarak kimseye bakmadan, Kemal Usta önlüğünü katlayıp koltuğunun altına alarak.'],
+      [N, 'Yolcular kalası teker teker iniyor; Fehime Teyze filesini göğsüne bastırarak, Kemal Usta önlüğünü katlayıp koltuğunun altına alarak.'],
+      [N, 'Fehime Teyze kalasın ortasında durup filesinden bir mandalina çıkarıyor ve avucuna bırakıyor. “Aradın ya” diyor, “aramayana mandalina yok.” Kanıt değil, ama bu gece aldığın en dürüst ödeme.', 'mandalina_aradin'],
+      [N, 'Fehime Teyze yanından geçerken başını sana çeviriyor ve kimse sormadığı hâlde bir kez daha “Uyuyordum” diyor. İnsan yalnızca uyumadığı geceler için bu kadar ısrar eder.', 'fehime_sordun3'],
+      [N, 'Sonra kalasın ucunda, kimseye bakmadan, köşkün merdivenine son bir kez bakıyor. Uyuyan birinin bakışı değil bu; bir şeyi kafasında yerine koymaya çalışan birinin.', 'fehime_sordun3'],
+      [N, 'Ece kalasın başındaki polise adını kendisi söylüyor ve ekliyor: “Ben kaçtım. Korktum. Yazın.” Polis şaşkın şaşkın yazıyor; demek doğruyu söylemek de bir sahne girişi olabiliyor.', 'ece_cesaret'],
+      [N, 'Ece kalasın başındaki polise yalnızca kimliğini uzatıyor; adı kartın üstünde yazıyor, gerisi dudaklarının arasında kalıyor.', 'ece_az_konus'],
+      [N, 'Polis bir şey daha soruyor, Ece omuz silkiyor; bir oyuncunun en zor rolü, hiçbir şey söylemeyen birini oynamaktır, ve bu sabah onu kusursuz oynuyor.', 'ece_az_konus'],
+      [N, 'Kalasın ucunda bir an dönüp sana bakıyor; çenesi hâlâ yukarıda, gözleri hâlâ ıslak. Bu bakışın anlamı basit: bunu senin için değil, kendim için yaptım, ama sen olmasan yapamazdım.', 'ece_cesaret'],
       [N, 'Sonra iki görevli üstünde gri bir örtü olan bir sedye taşıyor; örtünün altından cilalı, siyah, ıslak bir ayakkabının burnu görünüyor.'],
       [N, 'Bora sedyeye bakmıyor; Sevim bakıyor, sedye iskelenin ucundaki ambulansa girene kadar gözünü bir saniye bile ayırmadan.'],
+      [N, 'Otuz iki yılın vedası bu kadar kısa sürüyor: bir sedye, bir ambulans kapısı ve kapanırken çıkan o tok, metalik ses. Sevim’in eldivenli eli yanında bir kez açılıp kapanıyor, tutacak bir şey arar gibi.'],
       [N, 'Tam o sırada Sevim’in çantasında telefon çalıyor; saat altıya yedi var ve bu saatte kimse aramaz.'],
       ['sevim', 'Suat Bey. Evet. Evet, biliyorum. Buradayım.'],
       [N, 'Dinliyor ve yüzündeki çizgiler kımıldamıyor. Sonra eldivenli eli yavaşça boğazına gidip yakasını kapatıyor.'],
@@ -429,6 +525,7 @@ export const bolum3 = {
       ['komiser', 'O zarfı kimse açmayacak. Ben gelmeden hiç kimse.'],
       ['komiser', 'Siz de benimle geliyorsunuz. Arabaya. Önden.'],
       [N, 'Kalası iniyorsun. Arkanda vapurun düdüğü bir kez, kısa ve boğuk çalıyor; Metin mi çaldı, rüzgâr mı, bilmiyorsun.'],
+      [N, 'Ama tahmin edebiliyorsun: bu gece onun sözünü bir polise yazdırdın ve bir makinist bunu kolay kolay unutmaz.', 'metin_konustu3'],
       [N, 'Polis arabasının kapısı açılıyor; binmeden önce dönüp vapura bakıyorsun.'],
       [N, 'Köşkün korkuluğunda Fikret, altında, kalasın ucunda Nazlı hâlâ kımıldamadan duruyor; elinde Ece’nin uzattığı defter.'],
       [N, 'Ölen adam, onu en çok soyduğu kadına her şeyini bırakmak üzereymiş. Neden? Ve sana, hiç cevap vermediği gazeteciye ne yazmış?'],
