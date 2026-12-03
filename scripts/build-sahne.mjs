@@ -13,8 +13,14 @@ export const DOKULAR = ['herringbone_parquet', 'painted_plaster_wall', 'marble_0
   'castle_brick_07', 'stone_tiles', 'leafy_grass', 'gravel_floor', 'white_plaster_02', 'old_linoleum_flooring_01', 'cobblestone_01', 'red_brick',
   'yellow_plaster', 'wood_floor_worn', 'velour_velvet', 'plastered_wall', 'wood_floor', 'clay_roof_tiles',
   // gündelik mekânlar (ev, ofis)
-  'laminate_floor_02', 'floor_tiles_06', 'kitchen_wood', 'dirty_carpet', 'terrazzo_tiles'];
-export const HDRILER = ['lythwood_room', 'moonlit_golf', 'castle_zavelstein_cellar', 'qwantani_morning_puresky', 'hospital_room', 'cobblestone_street_night', 'billiard_hall', 'hotel_room', 'unfinished_office'];
+  'laminate_floor_02', 'floor_tiles_06', 'kitchen_wood', 'dirty_carpet', 'terrazzo_tiles',
+  // v3 gerçekçilik turu: ıslak asfalt, kaldırım, yıpranmış sıva/tuğla, kepenk, güverte, mermer karo, fayans, parke
+  'asphalt_02', 'pavement_02', 'worn_plaster_wall', 'painted_worn_brick', 'concrete_wall_004', 'painted_metal_shutter',
+  'old_wood_floor', 'marble_tiles', 'interior_tiles', 'wood_floor_deck', 'rusty_painted_metal', 'concrete_floor_worn_001',
+  'beige_wall_001', 'rectangular_parquet'];
+export const HDRILER = ['lythwood_room', 'moonlit_golf', 'castle_zavelstein_cellar', 'qwantani_morning_puresky', 'hospital_room', 'cobblestone_street_night', 'billiard_hall', 'hotel_room', 'unfinished_office',
+  // v3: mekâna uygun ortam ışığı
+  'comfy_cafe', 'warm_bar', 'school_hall', 'old_room'];
 export const MODELLER = ['Chandelier_01', 'ArmChair_01', 'Sofa_01', 'coffee_table_round_01', 'fancy_picture_frame_01', 'mantel_clock_01',
   'Lantern_01', 'old_military_crate', 'street_lamp_01', 'street_lamp_02', 'outdoor_table_chair_set_01',
   'potted_plant_02', 'painted_wooden_bench', 'round_wooden_table_01', 'Chandelier_02', 'SchoolDesk_01', 'desk_lamp_arm_01',
@@ -24,8 +30,19 @@ export const MODELLER = ['Chandelier_01', 'ArmChair_01', 'Sofa_01', 'coffee_tabl
   'office_notepads', 'wall_clock', 'ceramic_vase_01', 'Ottoman_01',
   // zayıf mekânların ikinci elden geçirilişi (sahil, barınak, hastane, mahzen, resmî daire, vapur...)
   'lifebuoy', 'wine_bottles_01', 'wooden_crate_01', 'plastic_crate_01', 'wheelchair_01', 'WetFloorSign_01',
-  'korean_fire_extinguisher_01', 'old_tyre', 'caged_hanging_light', 'Television_01', 'tea_set_01', 'vintage_suitcase'];
-const AZAMI = { Chandelier_01: 12000, Chandelier_02: 12000 };   // diğerleri en çok 8000 köşe
+  'korean_fire_extinguisher_01', 'old_tyre', 'caged_hanging_light', 'Television_01', 'tea_set_01', 'vintage_suitcase',
+  // v3 gerçekçilik turu: sokak objeleri ve araba, kafe/ofis/okul/hastane/ev eşyaları, iskele
+  'covered_car', 'metal_trash_can', 'trashbag', 'exterior_aircon_unit', 'utility_box_01', 'water_manhole_cover', 'rollershutter_door',
+  'industrial_wall_lamp', 'hanging_industrial_lamp', 'CashRegister_01',
+  'classic_laptop', 'binder_notebook', 'drawer_cabinet', 'SchoolChair_01', 'standing_chalkboard_01', 'medical_box', 'cardboard_box_01',
+  'potted_plant_01', 'ornate_mirror_01', 'vintage_grandfather_clock_01', 'ocean_buoy', 'life_jacket',
+  'alarm_clock_01', 'standing_picture_frame_01'];
+// küçük eşyaların dokuları 256 px (indirme boyutu için)
+const KUCUK = new Set(['trashbag', 'water_manhole_cover', 'classic_laptop', 'binder_notebook', 'medical_box', 'cardboard_box_01', 'alarm_clock_01',
+  'brass_candleholders', 'standing_picture_frame_01', 'life_jacket', 'book_encyclopedia_set_01', 'industrial_wall_lamp', 'CashRegister_01',
+  'exterior_aircon_unit', 'metal_trash_can', 'potted_plant_01', 'bar_chair_round_01', 'utility_box_01', 'rollershutter_door']);
+const HATA = { bar_chair_round_01: 0.05, book_encyclopedia_set_01: 0.05 };   // sadeleştirme hata payı (varsayılan 0.01)
+const AZAMI = { Chandelier_01: 12000, Chandelier_02: 12000, covered_car: 14000 };   // diğerleri en çok 8000 köşe
 
 const OUT = 'public/sahne', TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'sahne-'));
 const api = async u => (await fetch('https://api.polyhaven.com/' + u)).json();
@@ -59,8 +76,8 @@ if (!sadece || sadece === 'model') {
     let kose = 0; for (const m of doc.getRoot().listMeshes()) for (const p of m.listPrimitives()) kose += p.getAttribute('POSITION').getCount();
     const adim = [dedup(), prune()];
     const azami = AZAMI[id] || 8000;
-    if (kose > azami) adim.push(weld(), simplify({ simplifier: MeshoptSimplifier, ratio: azami / kose, error: 0.01 }));
-    adim.push(textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [512, 512], quality: 80 }), prune(), reorder({ encoder: MeshoptEncoder }), quantize());
+    if (kose > azami) adim.push(weld(), simplify({ simplifier: MeshoptSimplifier, ratio: azami / kose, error: HATA[id] || 0.01 }));
+    adim.push(textureCompress({ encoder: sharp, targetFormat: 'webp', resize: KUCUK.has(id) ? [256, 256] : [512, 512], quality: 80 }), prune(), reorder({ encoder: MeshoptEncoder }), quantize());
     await doc.transform(...adim);
     doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
     fs.mkdirSync(path.dirname(dst), { recursive: true }); await io.write(dst, doc);

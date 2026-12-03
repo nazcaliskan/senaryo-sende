@@ -1,14 +1,16 @@
 import * as THREE from 'three';
 import { mat, kutu, silindir, kure, isik, isikli } from './_ortak.js';
 import { kilim, kumasMat, sehir, levha, cerceve, kitaplar, kablo, saksi, kagitlar, fincan, ortu } from './_prosedur.js';
+import { pencereHuzmesi, toz, huzmeAnim, kir } from './_sinema.js';
 
 // Genç odası: ahşap zemin, leylak duvarlar, pencere ve gece göğü, yatak, çalışma masası ve lamba,
-// posterler, ip ışıklar, halı, sehpada bakır cezve (ısınınca parlar).
+// posterler, ip ışıklar, halı, sehpada bakır cezve (ısınınca parlar). Pencereden sokak lambasının soğuk-turuncu
+// ışığı içeri hüzme olarak düşer; masada çalar saat ve çerçeveli fotoğraf; zeminde ve duvar diplerinde hafif kir.
 export default {
   hdri: 'lythwood_room',
   bilgi: { sis: [10, 30] },
   async kur(g, { doku, model }) {
-    const [zemin, duvar] = await Promise.all([doku('wood_floor', 0.5, 0.5), doku('plastered_wall', 0.5, 0.5, { color: 0xcbb8e6 })]);
+    const [zemin, duvar] = await Promise.all([doku('wood_floor', 0.5, 0.5, { roughness: 0.85 }), doku('plastered_wall', 0.5, 0.5, { color: 0xcbb8e6 })]);
     kutu(g, 12, 0.1, 12, zemin, 0, -0.05, -1);
     kutu(g, 12, 5, 0.2, duvar, 0, 2.5, -4); for (const x of [-5.2, 5.2]) kutu(g, 0.2, 5, 12, duvar, x, 2.5, -1);
     // yuvarlak, halka desenli, tüylü görünümlü halı (tuval dokusu)
@@ -49,6 +51,12 @@ export default {
     const cezve = silindir(g, 0.1, 0.13, 0.2, new THREE.MeshStandardMaterial({ color: 0xc8783a, metalness: 1, roughness: 0.3, emissive: 0x301000 }), 0, 0.63, -1.6, 24);
     kutu(g, 0.3, 0.03, 0.03, mat(0x5a3a22, 0.6), 0.24, 0.71, -1.6);
     silindir(g, 0.07, 0.05, 0.08, mat(0xffffff, 0.3), -0.25, 0.56, -1.5); silindir(g, 0.11, 0.11, 0.015, mat(0xffffff, 0.3), -0.25, 0.53, -1.5);
-    return t => { cezve.material.emissive.setRGB(0.25 + 0.2 * Math.sin(t * 3), 0.08, 0); ampuller.forEach((a, i) => { a.material.emissiveIntensity = 2.5 + Math.sin(t * 2 + i) * 0.8; }); };
+    const huz = pencereHuzmesi(g, [0.3, 2.6, -3.86], 2.1, 1.9, new THREE.Vector3(-0.15, -0.6, 1).normalize().toArray(), { uzunluk: 4.5, renk: 0xb8c4ff, guc: 0.11 }); void huz;
+    const tozAnim = toz(g, [0.2, 1.6, -2.2], [3, 2.4, 3], { sayi: 120, renk: 0xd8dcff, boy: 0.011, guc: 0.6, tohum: 29 });
+    const [saat, foto] = await Promise.all([model('alarm_clock_01', { boy: 0.14, eksen: 'y' }).catch(() => null), model('standing_picture_frame_01', { boy: 0.22, eksen: 'y' }).catch(() => null)]);
+    if (saat) { saat.position.set(3.95, mb.max.y, -3.0); saat.rotation.y = -0.5; g.add(saat); }
+    if (foto) { foto.position.set(2.75, mb.max.y, -3.25); foto.rotation.y = 0.35; g.add(foto); }
+    for (const [x, z, ry, w] of [[0, -3.89, 0, 12], [-5.09, -1, Math.PI / 2, 12], [5.09, -1, -Math.PI / 2, 12]]) kir(g, 'dip', w, 0.35, x, 0.2, z, { ry, renk: 0x3a2a40, guc: 0.25, tohum: 40 });
+    return t => { tozAnim(t); huzmeAnim(t); cezve.material.emissive.setRGB(0.25 + 0.2 * Math.sin(t * 3), 0.08, 0); ampuller.forEach((a, i) => { a.material.emissiveIntensity = 2.5 + Math.sin(t * 2 + i) * 0.8; }); };
   }
 };

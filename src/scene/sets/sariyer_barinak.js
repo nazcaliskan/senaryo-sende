@@ -4,6 +4,8 @@ import { su, karsiKiyi, yildizlar, ay } from '../dis.js';
 import { kablo } from './_prosedur.js';
 import { gokKubbe, isikHavuzu, hale, siluet, tekne, tabela, agDoku } from './_gece.js';
 import { rnd } from '../prims.js';
+import { pencereHuzmesi, huzme, toz, huzmeAnim } from './_sinema.js';
+
 
 // Sarıyer balıkçı barınağı (gece): beton rıhtım ve taş kenar, babalar, demir halkalar, rıhtıma kıçtan bağlı balıkçı
 // tekneleri (biri Yaşar'ın "Ümit"i, kamarası yanık), rıhtımda ağ yığınları ve kurumaya asılmış ağ, istif balık kasaları,
@@ -101,9 +103,10 @@ export default {
     if (kafes) { kafes.position.set(-0.75, 3.48, -2.6); kafes.scale.setScalar(0.6); g.add(kafes); }
     golgesiz(kure(g, 0.05, isikli(0xffd090, 5), -0.75, 3.15, -2.6)); hale(g, -0.75, 3.15, -2.6, 1.4, 0xffb060, 0.4);
     const kafesIsik = isik(g, 0xffc080, 6, -0.75, 3.0, -2.4, 9); isikHavuzu(g, -0.7, -1.9, 2.4, 0xffb060, 0.22);
+    huzme(g, [-0.75, 3.15, -2.6], [-0.7, 0, -2.0], { r0: 0.1, r1: 2.0, renk: 0xffc890, guc: dusuk ? 0.1 : 0.15 });
 
     return t => {
-      suAnim(t); kiyi(t);
+      suAnim(t); kiyi(t); huzmeAnim(t);
       tekneler.forEach((b, i) => { b.position.y = (i === tekneler.length - 1 ? SU - 0.4 : SU - 0.32) + Math.sin(t * 1.0 + i * 1.7) * 0.06; b.rotation.z = Math.sin(t * 0.8 + i) * 0.025; });
       amp.intensity = 9 * (Math.sin(t * 31) > -0.97 ? 1 : 0.3);
       kafesIsik.intensity = 6 * (0.95 + 0.05 * Math.sin(t * 2.1));

@@ -1,14 +1,18 @@
 import * as THREE from 'three';
 import { mat, kutu, silindir, kure, duzlem, isik, isikli } from './_ortak.js';
 import { kilim, kumasMat, pencereMat, levha, cerceve, kitaplar, kablo, saksi, fincan, bardak } from './_prosedur.js';
+import { pencereHuzmesi, toz, huzmeAnim, kir } from './_sinema.js';
 
 // Eski apartman dairesi (Moda/Cihangir): yüksek tavan, kartonpiyer, eski parke, koliler (yeni taşınılmış),
 // büyük pencere ve tam karşıda öbür apartmanın ışıklı penceresi (içinde piyano ve bir silüet), saksılar, ip ışıklar.
+// Pencereden içeri sokağın ışığı hüzme olarak düşer; gerçek karton koliler, duvara dayalı yaldızlı ayna; eski parke
+// cilasıyla yerel ortamı yansıtır; duvar diplerinde ve tavan köşelerinde eski evin izleri.
 export default {
-  hdri: 'lythwood_room',
+  hdri: 'old_room',
   bilgi: { sis: [10, 40] },
   async kur(g, { doku, model }) {
-    const [zemin, duvar, karsi] = await Promise.all([doku('herringbone_parquet', 0.5, 0.5, { color: 0xc8a888 }), doku('plastered_wall', 0.5, 0.5, { color: 0xe8dccc }), doku('yellow_plaster', 0.5, 0.5, { color: 0xc8b898 })]);
+    const [zemin, duvar, karsi] = await Promise.all([doku('herringbone_parquet', 0.5, 0.5, { color: 0xc8a888, roughness: 1 }), doku('plastered_wall', 0.5, 0.5, { color: 0xe8dccc }), doku('yellow_plaster', 0.5, 0.5, { color: 0xc8b898 })]);
+    zemin.roughnessMap = null; zemin.roughness = 0.62;   // dokunun aşınmış cila lekeleri ortam ışığında ıslak su birikintisi gibi parlıyordu
     kutu(g, 10, 0.1, 10, zemin, 0, -0.05, -1.5);
     for (const x of [-5, 5]) kutu(g, 0.2, 3.6, 10, duvar, x, 1.8, -1.5);
     // pencereli arka duvar
@@ -25,7 +29,8 @@ export default {
     duzlem(g, 14, 6, mat(0x1a1e24, 0.9), 0, -2, -8, -Math.PI / 2);
     // eşyalar: koliler, kanepe, sehpa, saksı
     const koli = mat(0xb8905a, 0.9);
-    for (const [x, z, h] of [[3.4, -3.6, 0.5], [3.9, -3.2, 0.4], [3.6, -3.4, 0.9]]) kutu(g, 0.55, 0.42, 0.45, koli, x, h - 0.2, z);
+    const koliM = await model('cardboard_box_01', { boy: 0.55, eksen: 'x' }).catch(() => null);
+    for (const [x, z, h, r] of [[3.4, -3.6, 0.5, 0.1], [3.95, -3.1, 0.4, -0.3], [3.6, -3.4, 0.9, 0.5]]) { if (koliM) { const k = koliM.clone(); k.position.set(x, h - 0.42, z); k.rotation.y = r; g.add(k); } else kutu(g, 0.55, 0.42, 0.45, koli, x, h - 0.2, z); }
     const [kanepe, bitki] = await Promise.all([model('Sofa_01', { boy: 2.0, eksen: 'x' }).catch(() => null), model('potted_plant_04', { boy: 0.7, eksen: 'y' }).catch(() => null)]);
     if (kanepe) { kanepe.position.set(-3.6, 0, -1.6); kanepe.rotation.y = Math.PI / 2; g.add(kanepe); }
     if (bitki) { bitki.position.set(1.4, 0.86, -4.8); g.add(bitki); }
@@ -48,6 +53,11 @@ export default {
     // ip ışıklar
     const amp = []; for (let i = 0; i < 12; i++) { const a = kure(g, 0.035, isikli(0xffd080, 3), -2 + i * 0.35, 3.0 - Math.sin(i / 11 * Math.PI) * 0.25, -4.85); a.userData.golgesiz = true; amp.push(a); }
     isik(g, 0xffc080, 5, 0, 2.6, -3.8, 0); isik(g, 0xffd8a0, 3, -1.3, 1.6, -9.5, 0);
-    return t => { amp.forEach((a, i) => { a.material.emissiveIntensity = 2.5 + Math.sin(t * 1.5 + i) * 0.6; }); silu.position.x = -1.3 + Math.sin(t * 0.4) * 0.08; };
+    pencereHuzmesi(g, [0, 2.0, -4.9], 3.4, 2.3, new THREE.Vector3(0.2, -0.45, 1).normalize().toArray(), { uzunluk: 4.5, renk: 0xffc890, guc: 0.1 });
+    const tozAnim = toz(g, [0, 1.5, -2.8], [3.6, 2.4, 3], { sayi: 140, renk: 0xffe0c0, boy: 0.012, guc: 0.6, tohum: 33 });
+    const ayna = await model('ornate_mirror_01', { boy: 1.2, eksen: 'y' }).catch(() => null);
+    if (ayna) { ayna.position.set(-4.8, 0.02, 0.3); ayna.rotation.y = Math.PI / 2; g.add(ayna); }
+    for (const s of [-1, 1]) { kir(g, 'dip', 10, 0.5, s * 4.89, 0.25, -1.5, { ry: -s * Math.PI / 2, renk: 0x3a2e22, guc: 0.3, tohum: 50 + s }); kir(g, 'is', 10, 1.0, s * 4.89, 3.0, -1.5, { ry: -s * Math.PI / 2, renk: 0x2a2018, guc: 0.25, tohum: 52 + s }); }
+    return t => { tozAnim(t); huzmeAnim(t); amp.forEach((a, i) => { a.material.emissiveIntensity = 2.5 + Math.sin(t * 1.5 + i) * 0.6; }); silu.position.x = -1.3 + Math.sin(t * 0.4) * 0.08; };
   }
 };

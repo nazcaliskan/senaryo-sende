@@ -2,12 +2,14 @@ import * as THREE from 'three';
 import { mat, kutu, silindir, kure, duzlem, isik, isikli, cam } from './_ortak.js';
 import { manzaraMat, sehir, ekranMat, kitaplar, fincan, bardak, kablo, cerceve, kagitlar, saksi, kumasMat, levha } from './_prosedur.js';
 import { rnd } from '../prims.js';
+import { pencereHuzmesi, toz, huzmeAnim, kir } from './_sinema.js';
 
 // Açık ofis (Levent/Maslak'ta bir plaza katı): cilalı beton zemin, açık tavan (havalandırma kanalları, sarkıt LED
 // lineer armatürler), boydan boya cam cephe ve şehir manzarası. Solda dörtlü çalışma masası adaları (monitörler,
 // klavyeler, kupalar, kablolar, yapışkan notlar), sağda cam duvarlı toplantı odası (buzlu bant, masa, ekranda grafik),
 // sağ önde kahve köşesi (tezgâh, kahve makinesi, su sebili, kupalar), beyaz tahta, saksı bitkileri.
-// Gece ruh hâlinde manzara gece sürümüne döner.
+// Cam cepheden giren güneş havada hüzme ve toz olarak görünür; cilalı zemin yansıma probuyla ortamı yansıtır;
+// masa altlarında ve duvar diplerinde hafif aşınma. Gece ruh hâlinde manzara gece sürümüne döner, hüzme söner.
 
 const siyah = mat(0x1a1b1e, 0.4, 0.3), krom = mat(0xb8bcc2, 0.25, 0.9);
 function sandalye(g, x, z, ry = 0, renk = 0x2a2c30) {
@@ -34,7 +36,7 @@ export default {
   bilgi: { sis: [18, 80], isikYon: [-7, 6.5, -15] },
   async kur(g, { doku, model }) {
     const [zemin, duvar, hali] = await Promise.all([
-      doku('terrazzo_tiles', 0.7, 0.7, { roughness: 0.6, color: 0xb4c0cc }), doku('white_plaster_02', 0.4, 0.4, { color: 0xf0f0ee }),
+      doku('terrazzo_tiles', 0.7, 0.7, { roughness: 0.38, color: 0xb4c0cc }), doku('white_plaster_02', 0.4, 0.4, { color: 0xf0f0ee }),
       doku('dirty_carpet', 0.5, 0.5, { color: 0xd0d8e4 })]);
     const r = rnd(41), W = 12, H = 3.1, ARKA = -5, golgesiz = m => { m.userData.golgesiz = true; return m; };
     const beyazMasa = mat(0xf2f2f0, 0.35), alu = mat(0x2a2c30, 0.35, 0.7);
@@ -163,10 +165,20 @@ export default {
     kutu(g, 0.5, 0.65, 0.5, mat(0x3a3c40, 0.5), -5.5, 0.325, 1.4); kutu(g, 0.55, 0.35, 0.5, mat(0xe8e8e6, 0.4), -5.5, 0.82, 1.4); kagitlar(g, -5.5, 1.0, 1.42, 2, 31);
 
     const pencereIsik = isik(g, 0xe8f0ff, 7, -3, 2.2, ARKA + 0.8, 10);
+    // cam cepheden giren güneş (bilgi.isikYon'un tersi), havada toz; dosya dolabı, klasörler; duvar dibi aşınması
+    const gy = new THREE.Vector3(7, -6.5, 15).normalize();
+    const huz = pencereHuzmesi(g, [(CX0 + CX1) / 2, (H + 0.75) / 2, ARKA - 0.05], CX1 - CX0, H + 0.4, gy.toArray(), { uzunluk: 6.5, renk: 0xfff0d8, guc: 0.13 });
+    const tozAnim = toz(g, [-3, 1.4, -2.2], [5.5, 2.4, 4], { sayi: 240, renk: 0xfff2e0, boy: 0.013, guc: 0.8, tohum: 9 });
+    const [dolap, klasor] = await Promise.all([model('drawer_cabinet', { boy: 1.25, eksen: 'y' }).catch(() => null), model('binder_notebook', { boy: 0.34, eksen: 'x' }).catch(() => null)]);
+    if (dolap) { dolap.position.set(W / 2 - 0.35, 0, 1.6); dolap.rotation.y = -Math.PI / 2; g.add(dolap); }
+    if (klasor) { klasor.position.set(-5.5, 1.0, 1.1); klasor.rotation.y = 0.3; g.add(klasor); }
+    for (const [x, z, ry, w] of [[(CX1 + W / 2) / 2, ARKA + 0.012, 0, W / 2 - CX1], [-W / 2 + 0.012, -0.5, Math.PI / 2, 11], [W / 2 - 0.012, -0.5, -Math.PI / 2, 11]]) kir(g, 'dip', w, 0.3, x, 0.2, z, { ry, renk: 0x3a3a3a, guc: 0.22, tohum: 4 });
+    for (const [x, z] of [[-4, -1.9], [-1, -0.8], [-2.5, 0.6]]) kir(g, 'leke', 1.6, 1.4, x, 0.003, z, { rx: -Math.PI / 2, renk: 0x2a2a30, guc: 0.14, tohum: Math.round(x * 3 + 20) });
     let geceMi = null;
     return (t, m) => {
       const c = new THREE.Color(m.bg), l = c.r * 0.3 + c.g * 0.59 + c.b * 0.11, karanlik = l < 0.12;
-      if (karanlik !== geceMi) { geceMi = karanlik; manzara.material.map = karanlik ? (gece = gece || sehir({ gece: true, tohum: 23 })) : gunduz; manzara.material.needsUpdate = true; pencereIsik.intensity = karanlik ? 0.3 : 7; }
+      if (karanlik !== geceMi) { geceMi = karanlik; manzara.material.map = karanlik ? (gece = gece || sehir({ gece: true, tohum: 23 })) : gunduz; manzara.material.needsUpdate = true; pencereIsik.intensity = karanlik ? 0.3 : 7; huz.visible = !karanlik; }
+      if (!geceMi) tozAnim(t); huzmeAnim(t);
       armatur.forEach((a, i) => { a.material.emissiveIntensity = 2.2 + (i === 3 && Math.sin(t * 31) > 0.97 ? -1.4 : 0); });
     };
   }

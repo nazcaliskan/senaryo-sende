@@ -11,11 +11,12 @@ import { kadro2dYukle, kadro2dSahne, kadro2dGizle, kadro2dGorunen, kadro2dSatir,
 import { oyuncu2d } from '../karakter2d/profil2d.js';
 
 // three.js sahnesi: ışıklar, mekân, karakterler, kamera.
-// Gerçekçi boru hattı: renk yönetimi açık, ACES ton eşleme, HDRI ortam ışığı (mekâna göre), yumuşak (VSM)
-// gölgeler, bloom + vinyet + renk düzeltme. Mekânlar ayrı dosyalardadır ve ilk kullanıldıklarında yüklenir.
+// Gerçekçi boru hattı: renk yönetimi açık, HDRI ortam ışığı (mekâna göre), yumuşak (VSM) gölgeler,
+// mekâna yerleştirilen tek seferlik yansıma probu (CubeCamera; parlak zemin, cam, metal, ıslak asfalt yerel ortamı yansıtır),
+// post.js: AgX ton eşleme + renk derecelendirme, bloom, alan derinliği, AO. Mekânlar ayrı dosyalardadır ve ilk kullanıldıklarında yüklenir.
 
 let renderer = null, scene, camera, amb, key, pt, parts, post = null, kalite = 'yuksek';
-let setGroup = null, setName = null, setAnim = null, setBilgi = {};
+let setGroup = null, setName = null, setAnim = null, setBilgi = {}, setKayit = null;
 const chars = {};                // key -> {g, x, show, s}
 let curMood = MOODS.yali, curSet = 'yali', me = null;
 const cv = document.getElementById('gl'), stage = document.getElementById('stage');
@@ -41,7 +42,7 @@ export function init3d() {
     const n = 220, arr = new Float32Array(n * 3); for (let i = 0; i < n; i++) { arr[i * 3] = (Math.random() - 0.5) * 11; arr[i * 3 + 1] = Math.random() * 4.5; arr[i * 3 + 2] = -6 + Math.random() * 8; }
     const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(arr, 3));
     parts = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffd86a, size: 0.05, transparent: true, opacity: 0, depthWrite: false })); scene.add(parts);
-    post = postKur(renderer, scene, camera);
+    post = postKur(renderer, scene, camera); post.kalite(kalite);
     resize(); return true;
   } catch (e) { console.warn(e); renderer = null; return false; }
 }
@@ -86,12 +87,32 @@ export function loadSet(name) {
   return setHazirla(name).then(k => {
     if (!k || istek !== setIstek) return;
     if (setGroup) scene.remove(setGroup);
-    setGroup = k.grup; setAnim = k.anim; setBilgi = k.bilgi; scene.add(setGroup); setName = name;
+    setGroup = k.grup; setAnim = k.anim; setBilgi = k.bilgi; scene.add(setGroup); setName = name; setKayit = k;
     scene.environment = k.bilgi.env || null;
+    if (!k.prob) k.probZaman = performance.now() + 600;          // ışıklar yeni ruh hâline otursun, sonra prob çekilir (bkz. renderFrame)
     scene.background = k.bilgi.gok ? null : new THREE.Color(curMood.bg);
     const sis = k.bilgi.sis || [18, 60]; scene.fog.near = sis[0]; scene.fog.far = sis[1];
     key.position.fromArray(k.bilgi.isikYon || [4, 8, 6]);
   });
+}
+
+// Yansıma probu: mekânın ortasından bir kez küp harita çekilir (PMREM ile pürüzlülüğe göre bulanıklaşır) ve parlak
+// malzemelere (roughness < 0.45, metal ya da userData.prob) yerel ortam haritası olarak verilir. Model malzemeleri
+// mekânlar arasında paylaşıldığı için kopyalanır; mekânın kendi malzemeleri yerinde değiştirilir.
+function probCek(k) {
+  const boy = kalite === 'dusuk' ? 128 : 256;
+  const rt = new THREE.WebGLCubeRenderTarget(boy, { type: THREE.HalfFloatType });
+  const cc = new THREE.CubeCamera(0.05, 300, rt); cc.position.fromArray(k.bilgi.prob || [0, 1.5, -1.5]); cc.updateMatrixWorld(true);
+  const pg = parts.visible; parts.visible = false; cc.update(renderer, scene); parts.visible = pg;
+  const kopya = new Map();
+  k.grup.traverse(o => {
+    const m = o.material; if (!o.isMesh || !m || Array.isArray(m) || !m.isMeshStandardMaterial || m.envMap || m.userData.probYok) return;
+    if (!(m.userData.prob || m.roughness < 0.45 || m.metalness > 0.6)) return;
+    if (!m.userData.model) { m.envMap = rt.texture; m.envMapIntensity = m.userData.probGuc || 1; m.needsUpdate = true; return; }   // mekânın kendi malzemesi: yerinde
+    let c = kopya.get(m); if (!c) { c = m.clone(); c.envMap = rt.texture; c.envMapIntensity = 1; kopya.set(m, c); }          // paylaşılan model malzemesi: kopya
+    o.material = c;
+  });
+  k.prob = rt;
 }
 
 // ---------------------------------------------------------------- karakterler
@@ -124,7 +145,7 @@ export function avatarYakin(v) { yakin = v === undefined ? !yakin : v; return ya
 // Kalite: piksel yoğunluğu, gölge çözünürlüğü, post-processing.
 export function setKalite(k) {
   kalite = k; if (!renderer) return;
-  renderer.setPixelRatio(k === 'dusuk' ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(k === 'dusuk' ? 1 : Math.min(window.devicePixelRatio || 1, 2)); if (post) post.kalite(k);
   const sz = k === 'dusuk' ? 1024 : 2048; key.shadow.mapSize.set(sz, sz); if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; }
   resize();
 }
@@ -225,6 +246,10 @@ export function renderFrame(t, dt) {
   camera.position.copy(camP); camera.lookAt(camL);
   if (S.debugCam) { camera.position.fromArray(S.debugCam[0]); camera.lookAt(...S.debugCam[1]); }   // testler için
 
-  if (post && kalite !== 'dusuk') post.ciz(m, k); else renderer.render(scene, camera);
+  // prob: ruh hâli geçişi (arka plan, ortam ve ana ışık) oturunca ya da en geç 5 sn sonra bir kez çekilir
+  if (setKayit && !setKayit.prob && setKayit.probZaman && performance.now() > setKayit.probZaman && (performance.now() > setKayit.probZaman + 4400 ||
+      (Math.abs(amb.intensity - m.amb[1] * 1.6) + Math.abs(key.intensity - m.key[1]) + Math.abs(scene.environmentIntensity - (m.env !== undefined ? m.env : 0.6)) < 0.03 &&
+       (!scene.background || Math.abs(scene.background.r - tmpC.setHex(m.bg).r) + Math.abs(scene.background.g - tmpC.g) + Math.abs(scene.background.b - tmpC.b) < 0.01)))) { try { probCek(setKayit); } catch (e) { setKayit.prob = true; console.warn(e); } }
+  if (post) { post.odak(camera.position.distanceTo(camL) + 0.6); post.ciz(m, k, renderer.toneMappingExposure); } else renderer.render(scene, camera);
 }
 void tmpV;

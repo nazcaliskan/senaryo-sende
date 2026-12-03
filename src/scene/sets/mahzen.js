@@ -3,6 +3,8 @@ import { mat, kutu, silindir, kure, isik, mum, titret } from './_ortak.js';
 import { ortu, kablo } from './_prosedur.js';
 import { orumcekAgi, hale, isikHavuzu, dumanDoku } from './_gece.js';
 import { rnd } from '../prims.js';
+import { pencereHuzmesi, huzme, toz, huzmeAnim } from './_sinema.js';
+
 
 // Mahzen: kesme taş beşik tonoz ve kemer kuşakları, taş döşeme, iki yanda kızaklar üstünde istif fıçılar,
 // duvar boyunca petek şarap rafları (tozlu şişeler), arkada derinliğe uzanan kemerli geçit ve ucunda soluk fener,
@@ -114,8 +116,9 @@ export default {
     const damla = golgesiz(new THREE.Mesh(new THREE.SphereGeometry(0.015, 8, 6), mat(0x9ab0c0, 0.05, 0, { transparent: true, opacity: 0.7 }))); g.add(damla);
     const halka = golgesiz(new THREE.Mesh(new THREE.RingGeometry(0.02, 0.03, 20), new THREE.MeshBasicMaterial({ color: 0x9ab0c0, transparent: true, opacity: 0.5, depthWrite: false }))); halka.rotation.x = -Math.PI / 2; halka.position.set(2.0, 0.008, -0.6); g.add(halka);
     const yTavan = DUZ + Math.sqrt(W * W - 4) - 0.1;
+    const tozAnim = toz(g, [0, 1.2, 0], [4, 2.2, 8], { sayi: 160, renk: 0xffc890, boy: 0.012, guc: 0.6, tohum: 47 });
     return t => {
-      titret(alevler, isiklar, t, taban);
+      titret(alevler, isiklar, t, taban); tozAnim(t);
       const d = (t % 3.1) / 3.1; damla.position.set(2.0, yTavan - d * d * yTavan, -0.6); damla.visible = d < 0.98;
       const h = ((t % 3.1) / 3.1 + 0.02) % 1; halka.scale.setScalar(1 + h * 8); halka.material.opacity = 0.22 * (1 - h);
       toz.forEach((p, i) => { p.position.x = -0.5 + i * 0.6 + Math.sin(t * 0.1 + i) * 0.3; p.material.opacity = 0.35; });

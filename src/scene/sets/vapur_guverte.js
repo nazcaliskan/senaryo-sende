@@ -2,14 +2,16 @@ import * as THREE from 'three';
 import { mat, kutu, silindir, kure, duzlem, isik, isikli } from './_ortak.js';
 import { pencereMat, levha, kablo } from './_prosedur.js';
 import { su, karsiKiyi } from '../dis.js';
+import { huzme, huzmeAnim, islakZemin, kir } from './_sinema.js';
 
 // Vapurun güvertesi (gece, fırtına): ıslak tahta güverte, korkuluklar, cankurtaran simidi, baca, kaptan köşkünün
-// ışıklı camı, rüzgârda sallanan lamba, yağmur, dalgalı su ve uzakta Haydarpaşa'ya doğru silik ışıklar.
+// ışıklı camı, rüzgârda sallanan lamba (havadaki ışık konisiyle birlikte sallanır), yağmur, dalgalı su ve uzakta
+// Haydarpaşa'ya doğru silik ışıklar. Islak güverte birikintileri yansıma probunu yansıtır; baca ve babalarda pas, duvarda can yelekleri.
 export default {
   hdri: 'moonlit_golf',
   bilgi: { sis: [12, 120] },
-  async kur(g, { doku, kalite }) {
-    const [tahta] = await Promise.all([doku('weathered_planks', 0.6, 0.6, { color: 0x6a5a4a, roughness: 0.35 })]);
+  async kur(g, { doku, model, kalite }) {
+    const [tahta, pas] = await Promise.all([doku('wood_floor_deck', 0.5, 0.5, { color: 0x9a8a7a, roughness: 0.45 }), doku('rusty_painted_metal', 0.8, 0.8, { metalness: 0.4 })]);
     const suAnim = kalite === 'dusuk' ? (() => { duzlem(g, 400, 400, mat(0x0a1420, 0.1, 0.3), 0, -2, -80, -Math.PI / 2); return () => {}; })()
       : su(g, { y: -2.0, z: -60, boyut: 300, renk: 0x081420, gunes: new THREE.Vector3(0.2, 0.1, -1), gunesRenk: 0x303848, bozulma: 6 });
     const kiyi = karsiKiyi(g, { z: -140, genislik: 260, sayi: 140, renk: 0x060a12 });
@@ -29,6 +31,13 @@ export default {
     const lamba = new THREE.Group(); lamba.position.set(1.5, 2.6, -2); g.add(lamba);
     silindir(lamba, 0.005, 0.005, 0.5, mat(0x222222), 0, -0.25, 0); kure(lamba, 0.09, isikli(0xffd090, 4), 0, -0.55, 0).userData.golgesiz = true;
     const lIsik = isik(lamba, 0xffc880, 8, 0, -0.6, 0, 0);
+    huzme(lamba, [0, -0.55, 0], [0, -2.6, 0], { r0: 0.1, r1: 1.5, renk: 0xffd09a, guc: 0.16 });
+    islakZemin(g, 7.6, 15, 0, 0.002, -3, { kalite: 'dusuk', oran: 0.6, islaklik: 0.45, koyu: 0.45, tohum: 21, olcek: 3 });
+    for (const s of [-1, 1]) { silindir(g, 0.12, 0.15, 0.4, pas, s * 3.3, 0.2, 1.5, 14); silindir(g, 0.12, 0.15, 0.4, pas, s * 3.3, 0.2, 1.1, 14); }
+    kutu(g, 1.5, 0.5, 1.5, pas, 0, 0.25, -8);                                                         // baca dibi
+    kir(g, 'akinti', 4, 1.6, 0, 1.6, -3.935, { renk: 0x5a3a24, guc: 0.45, tohum: 70 });                    // kamara duvarında pas akıntısı
+    const yelek = await model('life_jacket', { boy: 0.55, eksen: 'y' }).catch(() => null);
+    if (yelek) for (const x of [-1.9, -1.4]) { const y = yelek.clone(); y.position.set(x, 1.0, -3.9); g.add(y); }
     // yağmur
     const N = 1500, p = new Float32Array(N * 3); for (let i = 0; i < N; i++) { p[i * 3] = (Math.random() - 0.5) * 16; p[i * 3 + 1] = Math.random() * 8; p[i * 3 + 2] = -10 + Math.random() * 14; }
     const yg = new THREE.BufferGeometry(); yg.setAttribute('position', new THREE.BufferAttribute(p, 3));
@@ -39,7 +48,7 @@ export default {
       lamba.rotation.z = Math.sin(t * 1.3) * 0.25; lamba.rotation.x = Math.sin(t * 0.9) * 0.12;
       const a = yg.attributes.position; for (let i = 0; i < N; i++) { let y = a.getY(i) - dt * 9; if (y < 0) y = 8; a.setY(i, y); a.setX(i, a.getX(i) + dt * 1.5); if (a.getX(i) > 8) a.setX(i, -8); } a.needsUpdate = true;
       sonraki -= dt; if (sonraki < 0) { sonraki = 4 + Math.random() * 7; c = 0.4; } simsek.intensity = c > 0 ? (Math.sin(c * 50) > 0 ? 6 : 1.5) : 0; c = Math.max(0, c - dt);
-      lIsik.intensity = 8 * (0.9 + 0.1 * Math.sin(t * 20));
+      lIsik.intensity = 8 * (0.9 + 0.1 * Math.sin(t * 20)); huzmeAnim(t);
     };
   }
 };

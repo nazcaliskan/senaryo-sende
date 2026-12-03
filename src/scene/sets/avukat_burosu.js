@@ -3,6 +3,8 @@ import { mat, kutu, silindir, kure, duzlem, isik, isikli } from './_ortak.js';
 import { kitaplar, kagitlar, kilim, cerceve, bardak, fincan, saksi, kablo, manzaraMat, sehir, kumasMat } from './_prosedur.js';
 import { tabela, isikHavuzu, hale } from './_gece.js';
 import { rnd } from '../prims.js';
+import { pencereHuzmesi, huzme, toz, huzmeAnim } from './_sinema.js';
+
 
 // Avukat bürosu (Nişantaşı, eski bir apartmanın üçüncü katı): balıksırtı parke ve kilim, yüksek tavan, kartonpiyer
 // ve tavan göbeği (avize), lambri çerçeveli duvarlar, tavana kadar ceviz kitaplık (kanun külliyatı, klasörler),
@@ -120,6 +122,9 @@ export default {
     const avize = await model('Chandelier_02', { boy: 0.8, eksen: 'x' }).catch(() => null);
     if (avize) { const b = new THREE.Box3().setFromObject(avize); avize.position.set(0.3, H - 0.06 - b.max.y, -1.4); g.add(avize); }
     isik(g, 0xffe0b8, 5, 0.3, H - 0.8, -1.4, 8); hale(g, 0.3, H - 0.7, -1.4, 1.3, 0xffd8a0, 0.2);
-    return () => {};
+    const gy = new THREE.Vector3(-1.5 - W + 1.5, -3.4, -0.6).normalize();
+    for (const z of PZ) pencereHuzmesi(g, [W - 0.05, (PY0 + PY1) / 2, z], PW, PY1 - PY0, gy.toArray(), { sag: [0, 0, 1], uzunluk: 4.5, renk: 0xfff0d8, guc: 0.14 });
+    const tozAnim = toz(g, [W - 2, 1.6, (PZ[0] + PZ[1]) / 2], [3, 2.4, 3.6], { sayi: 160, renk: 0xfff0d8, boy: 0.012, guc: 0.8, tohum: 43 });
+    return t => { tozAnim(t); huzmeAnim(t); };
   }
 };

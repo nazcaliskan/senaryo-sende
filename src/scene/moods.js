@@ -6,7 +6,7 @@
 //   hiz: geçiş hızı (küçükse yavaş; şafak gibi uzun geçişler için)
 export const MOODS = {
   yali:    { bg: 0x0b1322, amb: [0xffe6c8, 0.15], key: [0xaebfe6, 0.8],  pt: [0xffb878, 7],  env: 0.6,  poz: 1.05, bloom: 0.4, vinyet: 0.4,  sicaklik: 0.35 },
-  sokak:   { bg: 0x0a1020, amb: [0x8fa6d8, 0.12], key: [0x9db4ff, 0.6],  pt: [0xffc890, 5],  env: 0.6,  poz: 1.05, bloom: 0.7,  vinyet: 0.45, sicaklik: -0.1 },
+  sokak:   { bg: 0x0a1020, amb: [0x8fa6d8, 0.08], key: [0x9db4ff, 0.5],  pt: [0xffc890, 1.5],  env: 0.4,  poz: 1.05, bloom: 0.7,  vinyet: 0.45, sicaklik: -0.1 },
   oda:     { bg: 0x241a3a, amb: [0xf2dcff, 0.2],  key: [0xffe0c0, 0.9],  pt: [0xffc890, 6],  env: 0.6,  poz: 1.0,  bloom: 0.6,  vinyet: 0.3,  sicaklik: 0.2 },
   gazino:  { bg: 0x16070d, amb: [0xffc8b0, 0.12], key: [0xff9a70, 0.7],  pt: [0xffb070, 7],  env: 0.45, poz: 1.0,  bloom: 0.75, vinyet: 0.5,  sicaklik: 0.4, doygunluk: 1.1 },
   iskele:  { bg: 0x081224, amb: [0x8fa8e0, 0.12], key: [0xa8bcff, 0.9],  pt: [0xffc070, 5],  env: 0.5,  poz: 1.05, bloom: 0.7,  vinyet: 0.45, sicaklik: -0.25 },

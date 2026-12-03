@@ -1,15 +1,18 @@
 import * as THREE from 'three';
 import { mat, kutu, silindir, duzlem, isik, mum, titret, cam, isikli } from './_ortak.js';
 import { su, karsiKiyi, yildizlar, ay } from '../dis.js';
+import { pencereHuzmesi, toz, huzmeAnim, kir } from './_sinema.js';
 
 // Yalı salonu (gece): balıksırtı parke, sıvalı duvarlar, mermer sütunlar, Boğaz'a bakan yüksek pencereler,
 // uzun yemek masası, avize, şamdanlar, piyano, koltuklar, dedenin portresi. Pencereden su ve karşı kıyı ışıkları.
+// Ay ışığı yüksek pencerelerden içeri soğuk hüzmeler hâlinde düşer (toz zerreleriyle); cilalı parke, lake piyano ve
+// mermer yerel yansıma probunu yansıtır; köşede duvar saati, duvarda yaldızlı ayna, köşelerde is ve yaş izleri.
 export default {
   hdri: 'lythwood_room',
   bilgi: { sis: [30, 160] },
   async kur(g, { doku, model, kalite }) {
     const [parke, siva, mermer, hali, kadife, ahsap] = await Promise.all([
-      doku('herringbone_parquet', 0.5, 0.5), doku('painted_plaster_wall', 1, 1, { color: 0xf3ead8 }), doku('marble_01', 1, 1, { roughness: 0.4 }),
+      doku('herringbone_parquet', 0.5, 0.5, { roughness: 0.8 }), doku('painted_plaster_wall', 1, 1, { color: 0xf3ead8 }), doku('marble_01', 1, 1, { roughness: 0.4 }),
       doku('fabric_pattern_05', 0.6, 0.6, { color: 0xc06070 }), doku('velour_velvet', 1, 1, { color: 0x6a1622 }), doku('dark_wooden_planks', 1, 1)]);
     const W = 14, D = 10, H = 4.3, arka = -5;
     // zemin, duvarlar, tavan
@@ -53,7 +56,7 @@ export default {
     const avizeIsik = isik(g, 0xffd7a0, 14, 0, H - 1.0, -2.6, 12);
     for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; const k = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), isikli(0xffd090, 5)); k.position.set(Math.cos(a) * 0.38, H - 1.25 + 0.15, -2.6 + Math.sin(a) * 0.38); k.userData.golgesiz = true; g.add(k); }
     // piyano (dik): parlak siyah lake
-    const lake = new THREE.MeshPhysicalMaterial({ color: 0x0a0a0c, roughness: 0.15, clearcoat: 1, clearcoatRoughness: 0.05 });
+    const lake = new THREE.MeshPhysicalMaterial({ color: 0x0a0a0c, roughness: 0.15, clearcoat: 1, clearcoatRoughness: 0.05 }); lake.userData.probGuc = 0.22;
     const piyano = new THREE.Group(); piyano.position.set(4.9, 0, -3.9); piyano.rotation.y = -0.35; g.add(piyano);
     kutu(piyano, 1.55, 1.3, 0.62, lake, 0, 0.65, 0); kutu(piyano, 1.45, 0.05, 0.3, lake, 0, 0.78, 0.42); kutu(piyano, 1.4, 0.03, 0.18, mat(0xf6f3ea, 0.3), 0, 0.81, 0.4);
     for (let i = 0; i < 20; i++) kutu(piyano, 0.03, 0.018, 0.1, lake, -0.65 + i * 0.07, 0.83, 0.37);
@@ -70,7 +73,15 @@ export default {
     bitki.position.set(-6.2, 0, -4.4); g.add(bitki); const b2 = bitki.clone(); b2.position.set(6.2, 0, -4.4); g.add(b2);
     // duvar apliği ışığı
     for (const s of [-1, 1]) { kutu(g, 0.1, 0.25, 0.1, mat(0xc9a24a, 0.3, 1), s * 6.8, 2.6, 0.4); const l = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 8), isikli(0xffcc88, 3)); l.position.set(s * 6.68, 2.8, 0.4); l.userData.golgesiz = true; g.add(l); mumIsik.push(isik(g, 0xffc080, 1.6, s * 6.4, 2.8, 0.4, 7)); }
+    // ay ışığı hüzmeleri (pencerelerden içeri, aşağı doğru), toz, ayna ve duvar saati, eski evin yaşanmışlığı
+    const ayYon = new THREE.Vector3(0.35, -0.55, 1).normalize();
+    for (const x of pencereler) pencereHuzmesi(g, [x, 2.2, arka + 0.05], 2.0, 2.7, ayYon.toArray(), { uzunluk: 6, renk: 0x9ab4ff, guc: 0.1 });
+    const tozAnim = toz(g, [0, 1.6, -2.6], [10, 2.6, 4], { sayi: 200, renk: 0xc8d8ff, boy: 0.012, guc: 0.6, tohum: 23 });
+    const [ayna, buyukSaat] = await Promise.all([model('ornate_mirror_01', { boy: 1.3, eksen: 'y' }).catch(() => null), model('vintage_grandfather_clock_01', { boy: 2.1, eksen: 'y' }).catch(() => null)]);
+    if (ayna) { ayna.position.set(6.84, 1.55, -3.2); ayna.rotation.y = -Math.PI / 2; g.add(ayna); }
+    if (buyukSaat) { buyukSaat.position.set(-6.45, 0, 0.9); buyukSaat.rotation.y = Math.PI / 2; g.add(buyukSaat); }
+    for (const s of [-1, 1]) { kir(g, 'dip', D + 4, 0.7, s * (W / 2 - 0.16), 0.35, -1, { ry: -s * Math.PI / 2, renk: 0x3a2e20, guc: 0.35, tohum: 30 + s }); kir(g, 'is', D + 4, 1.4, s * (W / 2 - 0.16), H - 0.8, -1, { ry: -s * Math.PI / 2, renk: 0x2a2018, guc: 0.3, tohum: 32 + s }); }
     const taban = mumIsik.map(l => l.intensity);
-    return (t, m, dt) => { suAnim(t); kiyi(t); titret(alevler, mumIsik, t, taban); avizeIsik.intensity = 14 * (0.97 + 0.03 * Math.sin(t * 3)); void dt; };
+    return (t, m, dt) => { suAnim(t); kiyi(t); titret(alevler, mumIsik, t, taban); avizeIsik.intensity = 14 * (0.97 + 0.03 * Math.sin(t * 3)); tozAnim(t); huzmeAnim(t); void dt; };
   }
 };

@@ -3,18 +3,20 @@ import { mat, kutu, silindir, kure, duzlem, isik, isikli, cam } from './_ortak.j
 import { sehir, kagitlar, kablo, bardak } from './_prosedur.js';
 import { tabela, tavanKaro, isikHavuzu, hale } from './_gece.js';
 import { rnd } from '../prims.js';
+import { huzme, huzmeAnim, kir } from './_sinema.js';
 
 // Hastane: gece yoğun bakım koridoru. Linolyum zemin ve yön şeridi, asma tavan ve floresan paneller (biri titrer),
 // iki yanda tutunma barları ve çarpma bantları, küçük camlı hasta odası kapıları (içeride monitörlerin mavi ışığı),
 // mavi bekleme sandalyeleri, hemşire bankosu (monitörler, dosyalar, telefon, sandalye), yanık içecek otomatı,
 // sedye, tekerlekli sandalye, serum askısı, el dezenfektanları, yangın dolabı, ıslak zemin uyarısı,
 // ucunda otomatik cam kapı, solda büyük pencere ve gece şehir. Pencere camının ışığı ruh hâlinin `win` rengine döner
-// (şafakta soğuk maviden sıcak sarıya).
+// (şafakta soğuk maviden sıcak sarıya). Cilalı linolyum floresanları ve otomatı yerel yansıma probuyla yansıtır;
+// panellerin altında hafif ışık hacmi, duvar diplerinde tekerlek izleri ve kir, bankoda ilk yardım çantası.
 export default {
   hdri: 'hospital_room',
   bilgi: { sis: [16, 44] },
   async kur(g, { doku, model }) {
-    const [lino, duvar] = await Promise.all([doku('old_linoleum_flooring_01', 0.5, 0.5, { color: 0xcfd8d2, roughness: 0.4 }), doku('white_plaster_02', 0.5, 0.5, { color: 0xeef0ea })]);
+    const [lino, duvar] = await Promise.all([doku('old_linoleum_flooring_01', 0.5, 0.5, { color: 0xcfd8d2, roughness: 0.3 }), doku('white_plaster_02', 0.5, 0.5, { color: 0xeef0ea })]);
     const r = rnd(83), golgesiz = m => { m.userData.golgesiz = true; return m; };
     const W = 3.5, H = 3.0, Z0 = 6, UC = -15.5, L = Z0 - UC, ZM = (Z0 + UC) / 2;
     const krom = mat(0xb8bec4, 0.25, 1), plastik = mat(0x2f5f8a, 0.45), koyu = mat(0x2a2e33, 0.5), yesil = mat(0x8fb0a8, 0.55);
@@ -34,6 +36,9 @@ export default {
     const paneller = [], panelIsik = [];
     for (let z = Z0 - 1.2; z > UC + 1; z -= 2.4) { kutu(g, 0.66, 0.02, 1.26, mat(0xd8dcd8, 0.4, 0.4), 0, H - 0.005, z); paneller.push(golgesiz(kutu(g, 0.6, 0.012, 1.2, isikli(0xeaf4ff, 1.2), 0, H - 0.012, z))); }
     for (const z of [3.5, -1.5, -6.5, -11.5]) panelIsik.push(isik(g, 0xe0eeff, 4.5, 0, H - 0.3, z, 8));
+    for (let z = Z0 - 1.2; z > UC + 1; z -= 4.8) huzme(g, [0, H - 0.02, z], [0, 0, z], { r0: 0.45, r1: 1.4, renk: 0xe8f2ff, guc: 0.07, kenar: 1.2 });
+    for (const sx of [-1, 1]) { kir(g, 'dip', L, 0.5, sx * (W - 0.045), 0.3, ZM, { ry: -sx * Math.PI / 2, renk: 0x2a3030, guc: 0.3, tohum: 8 }); kir(g, 'leke', 0.9, L, sx * (W - 0.6), 0.003, ZM, { rx: -Math.PI / 2, renk: 0x1a1e1e, guc: 0.25, tohum: 9 }); }
+    for (let i = 0; i < 4; i++) kir(g, 'leke', 1.4, 1.2, (r() - 0.5) * 3, 0.0035, Z0 - 3 - i * 5, { rx: -Math.PI / 2, renk: 0x2a2a24, guc: 0.15, tohum: 10 + i });
     // havalandırma ızgaraları ve duman dedektörleri
     for (const z of [0.6, -8.4]) { kutu(g, 0.5, 0.01, 0.5, mat(0xd0d4d0, 0.5, 0.3), -1.6, H - 0.006, z); for (let i = 0; i < 6; i++) golgesiz(kutu(g, 0.46, 0.012, 0.02, koyu, -1.6, H - 0.012, z - 0.2 + i * 0.08)); }
     for (const z of [-3.6, -10.8]) silindir(g, 0.07, 0.07, 0.03, mat(0xf2f2f2, 0.5), 1.6, H - 0.015, z, 16);
@@ -121,6 +126,8 @@ export default {
     tabela(g, 'ZİYARET SAATLERİ\n13:00 - 14:00 · 19:00 - 20:00', 1.2, 0.36, 2.3, 1.6, UC + 0.12, { yazi: '#2f5f8a', zemin: '#f4f4f0', isik: 0.3 });
     const saat = await model('wall_clock', { boy: 0.34, eksen: 'y' }).catch(() => null);
     if (saat) { saat.position.set(-1.9, 2.5, UC + 0.02); g.add(saat); }
+    const canta = await model('medical_box', { boy: 0.4, eksen: 'x' }).catch(() => null);
+    if (canta) { canta.position.set(W - 0.45, 0.8, 1.9); canta.rotation.y = -0.4; g.add(canta); }
 
     const tmp = new THREE.Color(), sonuk = isikli(0x506070, 0.6);
     let rT = 0;
@@ -135,7 +142,7 @@ export default {
       otoIsik.intensity = 3.5 * (0.97 + 0.03 * Math.sin(t * 50));
       if (t - rT > 0.1) { rT = t; ritim(t); }
       const a = Math.max(0, Math.sin(t * 0.35)) ** 3 * 0.55;
-      kapilar[0].position.x = -0.6 - a; kapilar[1].position.x = 0.6 + a;
+      kapilar[0].position.x = -0.6 - a; kapilar[1].position.x = 0.6 + a; huzmeAnim(t);
     };
   }
 };

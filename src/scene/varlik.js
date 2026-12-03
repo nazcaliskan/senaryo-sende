@@ -31,12 +31,19 @@ export async function doku(id, rx = 1, ry = rx, ek = {}) {
   return m;
 }
 
-// Model: her çağrıda yeni bir kopya döner. hedefBoy verilirse en büyük boyutu ona ölçeklenir.
+// Model: her çağrıda yeni bir kopya döner. boy verilirse en büyük boyutu (ya da eksen boyutu) ona ölçeklenir.
 export async function model(id, ayar = {}) {
   const g = await bir('m:' + id, () => gltfLoader.loadAsync(KOK + 'model/' + id + '.glb'));
   if (!g) return new THREE.Group();
   const o = g.scene.clone(true);
-  o.traverse(m => { if (m.isMesh) { m.castShadow = ayar.golge !== false; m.receiveShadow = true; } });
+  // sec: bazı dosyalarda birden çok varyant yan yana durur (ör. paslı/temiz); yalnızca adı eşleşen üst düğümler kalır
+  // ve kalanlar yatayda ortalanır.
+  if (ayar.sec) {
+    for (const c of [...o.children]) if (!ayar.sec.test(c.name)) o.remove(c);
+    const b = new THREE.Box3().setFromObject(o), m = b.getCenter(new THREE.Vector3());
+    for (const c of o.children) { c.position.x -= m.x; c.position.z -= m.z; }
+  }
+  o.traverse(m => { if (m.isMesh) { m.castShadow = ayar.golge !== false; m.receiveShadow = true; if (m.material && m.material.userData) m.material.userData.model = true; } });
   if (ayar.boy) { const b = new THREE.Box3().setFromObject(o), s = b.getSize(new THREE.Vector3()); o.scale.setScalar(ayar.boy / (ayar.eksen ? s[ayar.eksen] : Math.max(s.x, s.y, s.z))); }
   return o;
 }

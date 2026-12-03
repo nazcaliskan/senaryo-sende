@@ -1,23 +1,32 @@
 import * as THREE from 'three';
 import { mat, kutu, silindir, kure, isik, isikli } from './_ortak.js';
 import { ortu, kumasMat, bardak, cerceve } from './_prosedur.js';
+import { duvarKagidi } from './_gece.js';
+import { huzme, huzmeAnim, toz, neon as neonTabela, kir } from './_sinema.js';
 
 // Eski gazino: eskimiş ahşap zemin, kadife sahne perdeleri, sahne ve mikrofon, örtülü yuvarlak masalar,
-// avize, bar ve şişeler, pembe neon, papağan kafesi. Işıklar sıcak ve loş.
+// avize, bar ve şişeler, pembe neon, papağan kafesi. Işıklar sıcak ve loş. Damask duvar kâğıdı ve ahşap lambri,
+// cilalı dans pisti (yerel yansıma probu), sahne spotlarının dumanlı havadaki konileri ve süzülen toz, neon tabela.
 function golgesiz2(m) { m.userData.golgesiz = true; return m; }
 
 export default {
-  hdri: 'billiard_hall',
+  hdri: 'warm_bar',
   bilgi: { sis: [12, 40] },
   async kur(g, { doku, model }) {
-    const [zemin, kadife, duvar] = await Promise.all([doku('wood_floor_worn', 0.5, 0.5), doku('velour_velvet', 0.8, 0.8, { color: 0x9a1828 }), doku('plastered_wall', 0.5, 0.5, { color: 0x6a2a2a })]);
+    const [zemin, kadife, duvar] = await Promise.all([doku('wood_floor_worn', 0.5, 0.5, { roughness: 0.55 }), doku('velour_velvet', 0.8, 0.8, { color: 0x9a1828 }), doku('plastered_wall', 0.5, 0.5, { color: 0x6a2a2a })]);
     kutu(g, 30, 0.1, 30, zemin, 0, -0.05, -5);
-    for (const x of [-9, 9]) kutu(g, 0.3, 6, 20, duvar, x, 3, -5);
+    const dk = duvarKagidi('#4a1a1c', '#6a2a26', 3).clone(); dk.repeat.set(0.9, 0.9); dk.needsUpdate = true;
+    const kagit = new THREE.MeshStandardMaterial({ map: dk, roughness: 0.85 }), lambri = mat(0x3a1e12, 0.45);
+    for (const x of [-9, 9]) { kutu(g, 0.3, 6, 20, kagit, x, 3, -5); const s = Math.sign(x); kutu(g, 0.06, 1.2, 20, lambri, x - s * 0.18, 0.6, -5); kutu(g, 0.1, 0.06, 20, mat(0xc9a24a, 0.35, 0.8), x - s * 0.2, 1.22, -5);
+      kir(g, 'dip', 20, 0.8, x - s * 0.22, 0.4, -5, { ry: -s * Math.PI / 2, renk: 0x100806, guc: 0.4, tohum: 5 }); kir(g, 'is', 20, 1.6, x - s * 0.16, 5.2, -5, { ry: -s * Math.PI / 2, renk: 0x0a0604, guc: 0.5, tohum: 6 }); }
+    void duvar;
     kutu(g, 9, 0.5, 3, mat(0x2a1810, 0.6), 0, 0.25, -7.5);                                            // sahne
     for (let i = 0; i < 15; i++) kutu(g, 0.75, 6, 0.3 + (i % 2) * 0.15, kadife, -5.3 + i * 0.75, 3, -9);
     kutu(g, 12, 0.8, 0.6, kadife, 0, 5.8, -8.6);
     const sahneIsik = [];
-    for (const x of [-2.2, 0, 2.2]) { kure(g, 0.12, isikli(0xfff0c0, 4), x, 5.2, -7.2).userData.golgesiz = true; sahneIsik.push(isik(g, 0xffd8a0, 6, x, 4.6, -6.8, 8)); }
+    for (const x of [-2.2, 0, 2.2]) { kure(g, 0.12, isikli(0xfff0c0, 4), x, 5.2, -7.2).userData.golgesiz = true; sahneIsik.push(isik(g, 0xffd8a0, 6, x, 4.6, -6.8, 8));
+      huzme(g, [x, 5.2, -7.2], [x * 0.6, 0.5, -7.4], { r0: 0.1, r1: 1.1, renk: 0xffe2b8, guc: 0.2, kenar: 1.3 }); }
+    const tozAnim = toz(g, [0, 3, -7.2], [6, 5, 2], { sayi: 200, renk: 0xffe0b0, boy: 0.016, guc: 0.9, tohum: 14 });
     silindir(g, 0.02, 0.02, 1.4, mat(0xc0c0c0, 0.2, 1), 0, 1.2, -7.2); kure(g, 0.07, mat(0x222222, 0.5, 0.5), 0, 1.95, -7.2);
     // masalar
     const [masa, avize, sandalye] = await Promise.all([model('round_wooden_table_01', { boy: 1.3, eksen: 'x' }), model('Chandelier_02', { boy: 1.2 }), model('dining_chair_02', { boy: 0.95, eksen: 'y' }).catch(() => null)]);
@@ -45,8 +54,8 @@ export default {
     for (let i = 0; i < 12; i++) silindir(g, 0.05, 0.06, 0.32, sise[i % 3], 8.6, 1.85 + (i % 2) * 0.7, -6.2 + i * 0.4, 10);
     isik(g, 0xffb070, 3, 7.6, 2.2, -4, 6);
     // neon
-    const neon = kutu(g, 3.2, 0.12, 0.06, new THREE.MeshStandardMaterial({ color: 0x200010, emissive: 0xff3a9a, emissiveIntensity: 4 }), -6.5, 3.6, -8.7); neon.userData.golgesiz = true;
-    isik(g, 0xff3a9a, 3, -6.5, 3.4, -8.2, 6);
+    const neon = kutu(g, 3.2, 0.06, 0.04, new THREE.MeshStandardMaterial({ color: 0x200010, emissive: 0xff3a9a, emissiveIntensity: 4 }), -6.5, 3.05, -8.7); neon.userData.golgesiz = true;
+    const tabelaN = neonTabela(g, 'Gazino', -6.5, 3.7, -8.68, { en: 2.6, boy: 0.85, renk: 0xff3a9a, guc: 2.6, isik: 3, menzil: 7, titreme: true, cerceve: false });
     // papağan kafesi
     const kf = new THREE.Group(); g.add(kf); kf.position.set(3.6, 0.5, -6.9);
     silindir(kf, 0.03, 0.03, 1.5, mat(0xc9a84a, 0.3, 1), 0, 0.75, 0);
@@ -54,6 +63,6 @@ export default {
     const kus = kure(kf, 0.15, mat(0x2fb050, 0.6), 0, 1.75, 0); kure(kf, 0.1, mat(0x3fc060, 0.6), 0.02, 1.95, 0.05);
     const gaga = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.12, 8), mat(0xffb020, 0.5)); gaga.position.set(0.02, 1.94, 0.17); gaga.rotation.x = Math.PI / 2; kf.add(gaga);
     const taban = mumlar.map(l => l.intensity);
-    return t => { kus.position.y = 1.75 + Math.abs(Math.sin(t * 2.2)) * 0.04; mumlar.forEach((l, i) => { l.intensity = taban[i] * (0.85 + 0.15 * Math.sin(t * 10 + i * 2)); }); neon.material.emissiveIntensity = 4 * (Math.sin(t * 37) > -0.95 ? 1 : 0.3); void sahneIsik; };
+    return t => { kus.position.y = 1.75 + Math.abs(Math.sin(t * 2.2)) * 0.04; mumlar.forEach((l, i) => { l.intensity = taban[i] * (0.85 + 0.15 * Math.sin(t * 10 + i * 2)); }); neon.material.emissiveIntensity = 4 * (Math.sin(t * 37) > -0.95 ? 1 : 0.3); tabelaN.anim(t); tozAnim(t); huzmeAnim(t); void sahneIsik; };
   }
 };

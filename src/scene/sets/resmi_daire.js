@@ -3,6 +3,8 @@ import { mat, kutu, silindir, kure, duzlem, isik, isikli } from './_ortak.js';
 import { sehir, kagitlar, saksi, kablo, bardak } from './_prosedur.js';
 import { tabela, tabelaDoku, tavanKaro, isikHavuzu } from './_gece.js';
 import { rnd } from '../prims.js';
+import { pencereHuzmesi, huzme, toz, huzmeAnim } from './_sinema.js';
+
 
 // Resmî daire (icra dairesi / tapu müdürlüğü): uzun bekleme holü. Granit karo zemin, yarıya kadar yağlı boya
 // (açık yeşil) duvarlar ve ahşap süpürgelik, asma tavan karoları ve gömme floresanlar (biri titrer), sağda camlı
@@ -38,6 +40,8 @@ export default {
     for (let i = 0; i < 22; i++) golgesiz(kutu(g, 3.6, 0.045, 0.02, mat(0xe8e8e2, 0.5), 0, 0.95 + i * 0.077, UC + 0.04)).rotation.x = 0.6;
     for (const x of [-1.85, 0, 1.85]) kutu(g, 0.08, 1.8, 0.1, mat(0xd8d8d4, 0.4, 0.4), x, 1.75, UC + 0.05); for (const y of [0.85, 2.65]) kutu(g, 3.8, 0.08, 0.14, mat(0xd8d8d4, 0.4, 0.4), 0, y, UC + 0.06);
     isik(g, 0xf4f8ff, 8, 0, 1.8, UC + 1.2, 8); isikHavuzu(g, 0, UC + 2, 3, 0xf4f8ff, 0.12);
+    pencereHuzmesi(g, [0, 1.75, UC + 0.08], 3.6, 1.7, new THREE.Vector3(0.15, -0.4, 1).normalize().toArray(), { uzunluk: 5, renk: 0xf4f6ff, guc: 0.12 });
+    const tozAnim = toz(g, [0, 1.4, UC + 2.5], [3.6, 2.2, 4], { sayi: 140, renk: 0xf4f6ff, boy: 0.012, guc: 0.7, tohum: 41 });
     // pencere önünde bayrak direği ve saksı
     silindir(g, 0.02, 0.02, 2.4, mat(0xd8d0b0, 0.3, 0.8), -2.6, 1.2, UC + 0.5, 8); kure(g, 0.05, mat(0xd8b040, 0.3, 1), -2.6, 2.43, UC + 0.5);
     const bayrak = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.6, 10, 2), mat(0xd01818, 0.8, 0, { side: THREE.DoubleSide })); bayrak.position.set(-2.12, 2.0, UC + 0.5); g.add(bayrak);
@@ -125,6 +129,7 @@ export default {
 
     let sira = 47;
     return t => {
+      tozAnim(t); huzmeAnim(t);
       const yeni = 47 + Math.floor(t / 9) % 30; if (yeni !== sira) { sira = yeni; noCiz(sira, 1 + sira % 3); noT.needsUpdate = true; }
       pano.material.emissiveIntensity = (t % 9) < 0.6 && Math.sin(t * 20) > 0 ? 0.4 : 1.8;
       paneller[5].material = Math.sin(t * 19) + Math.sin(t * 7) > -1.6 ? paneller[0].material : (paneller[5].userData.sonuk = paneller[5].userData.sonuk || isikli(0x50606a, 0.5));

@@ -1,12 +1,14 @@
 import * as THREE from 'three';
 import { mat, kutu, silindir, kure, duzlem, isik, isikli, cam } from './_ortak.js';
 import { kilim, kumasMat, manzaraMat, sehir, ekranMat, kitaplar, fincan, bardak, kablo, cerceve, kagitlar, saksi, levha } from './_prosedur.js';
+import { pencereHuzmesi, toz, huzmeAnim, kir } from './_sinema.js';
 
 // Modern İstanbul apartman dairesi: salon + açık mutfak. Laminat parke, kırık beyaz duvarlar, balkon kapısı ve
 // tül perdeler, dışarıda balkon korkuluğu ve şehir/Boğaz manzarası. Mutfakta ahşap dolaplar, terrazzo tezgâh,
 // seramik fayans, buzdolabı, ocakta çaydanlık; ada tezgâhı ve bar tabureleri. Salonda kanepe, sehpa, kilim,
 // duvara asılı televizyon, kitaplık, çerçeveler, ayaklı lamba, büyük saksı bitkisi, klima.
-// Ruh hâli kararınca (gece) manzara gece sürümüne döner ve lambalar yanar.
+// Balkon kapısından giren öğleden sonra güneşi havada görünür (ışık kütlesi + toz zerreleri); süpürgelik dibinde ve
+// mutfakta hafif kir/is. Ruh hâli kararınca (gece) manzara gece sürümüne döner, güneş hüzmesi söner ve lambalar yanar.
 export default {
   hdri: 'hotel_room',
   bilgi: { sis: [16, 70], isikYon: [-3.2, 6.2, -15] },
@@ -181,6 +183,14 @@ export default {
     for (let i = 0; i < 12; i++) kutu(petek, 0.06, 0.55, 0.08, mat(0xf2f2f0, 0.45), -0.36 + i * 0.065, 0.28, 0);
     void kagitlar;
 
+    // ---- güneş hüzmesi ve toz (ışık yönü: bilgi.isikYon'un tersi), hafif yaşanmışlık izleri
+    const gy = new THREE.Vector3(3.2, -6.2, 15).normalize();
+    const huz = pencereHuzmesi(g, [(AX0 + AX1) / 2, AY / 2 + 0.05, ARKA - 0.05], AX1 - AX0 - 0.1, AY - 0.1, gy.toArray(), { uzunluk: 5.5, renk: 0xffe2b0, guc: 0.16 });
+    const tozAnim = toz(g, [-0.4, 1.0, -2.6], [3.2, 1.9, 3.2], { sayi: 220, renk: 0xffe8c0, boy: 0.014, guc: 0.9 });
+    for (const [x, z, ry, w] of [[0, ARKA + 0.012, 0, W], [-W / 2 + 0.012, -0.4, Math.PI / 2, 9.5], [W / 2 - 0.012, -0.4, -Math.PI / 2, 9.5]]) kir(g, 'dip', w, 0.35, x, 0.25, z, { ry, renk: 0x3a3028, guc: 0.25, tohum: 3 });
+    kir(g, 'is', 0.9, 0.7, MX + 0.012, 2.4, OCAK, { ry: Math.PI / 2, renk: 0x2a2420, guc: 0.3, tohum: 5 });                            // davlumbaz arkası
+    kir(g, 'leke', 1.2, 1.0, -2.0, 0.003, -1.6, { rx: -Math.PI / 2, renk: 0x3a2a1a, guc: 0.18, tohum: 7 });                            // yürüme izi
+
     // ---- ışıklar
     const pencereIsik = isik(g, 0xe4ecff, 5, (AX0 + AX1) / 2, 1.8, ARKA + 0.6, 9);                // gökyüzünden dolan ışık
     const tavan = isik(g, 0xfff0dc, 0.6, 1.5, H - 0.6, -1.5, 7);
@@ -192,8 +202,9 @@ export default {
         geceMi = karanlik; manzara.material.map = karanlik ? (gece = gece || sehir({ gece: true })) : gunduz; manzara.material.color.setScalar(karanlik ? 1.2 : 1); manzara.material.needsUpdate = true;
         pencereIsik.intensity = karanlik ? 0.4 : 5; lambaIsik.intensity = karanlik ? 4 : 1.2; tavan.intensity = karanlik ? 2.5 : 0.6; ledIsik.intensity = karanlik ? 2 : 1.2;
         sarkitIsik.forEach(s => { s.intensity = karanlik ? 3 : 1.2; }); spotlar.forEach(s => { s.material.emissiveIntensity = karanlik ? 2.4 : 1.0; });
-        tul.emissive.setHex(karanlik ? 0x0a0c12 : 0x3a3630);
+        tul.emissive.setHex(karanlik ? 0x0a0c12 : 0x3a3630); huz.visible = !karanlik;
       }
+      if (!geceMi) tozAnim(t); huzmeAnim(t);
       perdeler.forEach((p, i) => { p.rotation.y = Math.sin(t * 0.6 + i) * 0.03; });
       tvEkran.material.emissiveIntensity = 0.95 + Math.sin(t * 2.3) * 0.05 + Math.sin(t * 7.1) * 0.03;
     };

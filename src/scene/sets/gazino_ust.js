@@ -4,6 +4,8 @@ import { karsiKiyi, yildizlar, ay } from '../dis.js';
 import { kilim, cerceve, bardak, kumasMat, kablo } from './_prosedur.js';
 import { gokKubbe, hale, isikHavuzu, duvarKagidi, dumanDoku, tabela, kopru } from './_gece.js';
 import { rnd } from '../prims.js';
+import { pencereHuzmesi, huzme, toz, huzmeAnim } from './_sinema.js';
+
 
 // 1984 · Tarabya'da bir gazinonun üst katı (kumar odası): bordo damask duvar kâğıdı, koyu ahşap lambri ve
 // kartonpiyer, yeşil çuhalı oyun masası ve üstünde sarkıt lamba (sigara dumanı katmanları), kâğıtlar ve fişler,
@@ -120,8 +122,9 @@ export default {
     kablo(g, [[-0.2, H, -1.9], [-0.2, H - 0.05, -1.9]], 0x111111, 0.004);
 
     const taban = aplikler.map(l => l.intensity);
+    pencereHuzmesi(g, [(PX0 + PX1) / 2, (PY0 + PY1) / 2, ARKA + 0.12], PX1 - PX0, PY1 - PY0, new THREE.Vector3(-0.3, -0.5, 1).normalize().toArray(), { uzunluk: 4.5, renk: 0x9ab0ff, guc: 0.08 });
     return t => {
-      kiyi(t); kopruAnim(t);
+      kiyi(t); kopruAnim(t); huzmeAnim(t);
       lamba.intensity = 40 * (0.98 + 0.02 * Math.sin(t * 40));
       dumanlar.forEach((d, i) => { d.rotation.y = i * 0.8 + t * 0.04 * (i % 2 ? 1 : -1); d.position.y = 1.7 + i * 0.18 + Math.sin(t * 0.3 + i) * 0.05; });
       aplikler.forEach((l, i) => { l.intensity = taban[i] * (0.96 + 0.04 * Math.sin(t * 3 + i)); });

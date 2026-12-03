@@ -1,14 +1,16 @@
 import * as THREE from 'three';
 import { mat, kutu, silindir, kure, isik, isikli } from './_ortak.js';
 import { sehir, levha, cerceve, kitaplar, fincan, bardak, saksi, kagitlar, kablo } from './_prosedur.js';
+import { huzme, huzmeAnim, neon, kir, toz } from './_sinema.js';
 
 // Mahalle kafesi: tuğla duvar, ahşap tezgâh ve espresso makinesi, tebeşir tahtası menü, küçük yuvarlak masalar,
-// sarkıt ampuller, raflarda kavanozlar, vitrinde yağmurlu sokak.
+// sarkıt ampuller, raflarda kavanozlar, vitrinde yağmurlu sokak. Endüstriyel sarkıt lambaların altında ışık konileri,
+// tuğla duvarda sıcak neon, tezgâhta yazar kasa, eskimiş cilalı ahşap zemin (yerel yansıma), duvar diplerinde kir.
 export default {
-  hdri: 'lythwood_room',
+  hdri: 'comfy_cafe',
   bilgi: { sis: [10, 30] },
   async kur(g, { doku, model }) {
-    const [zemin, tugla, ahsap] = await Promise.all([doku('wood_floor', 0.5, 0.5), doku('red_brick', 0.6, 0.6, { color: 0xc8a090 }), doku('dark_wooden_planks', 0.8, 0.8, { color: 0xa07a5a })]);
+    const [zemin, tugla, ahsap] = await Promise.all([doku('old_wood_floor', 0.45, 0.45, { color: 0xc89a70, roughness: 0.6 }), doku('red_brick', 0.6, 0.6, { color: 0xc8a090 }), doku('dark_wooden_planks', 0.8, 0.8, { color: 0xa07a5a })]);
     kutu(g, 11, 0.1, 10, zemin, 0, -0.05, -1.5);
     kutu(g, 11, 3.4, 0.2, tugla, 0, 1.7, -5); for (const x of [-5.5, 5.5]) kutu(g, 0.2, 3.4, 10, tugla, x, 1.7, -1.5);
     kutu(g, 11, 0.12, 10, mat(0x3a3430, 0.9), 0, 3.4, -1.5).userData.golgesiz = true;
@@ -48,6 +50,24 @@ export default {
     const amp = [];
     for (let i = 0; i < 6; i++) { const x = -3.5 + i * 1.4; silindir(g, 0.004, 0.004, 0.9, mat(0x111111), x, 2.95, -1.4); amp.push(kure(g, 0.06, isikli(0xffc870, 4), x, 2.5, -1.4)); amp[i].userData.golgesiz = true; }
     isik(g, 0xffc070, 8, -1.5, 2.3, -1.4, 0); isik(g, 0xffc070, 8, 2.5, 2.3, -1.4, 0);
-    return t => { amp.forEach((a, i) => { a.material.emissiveIntensity = 4 * (0.95 + 0.05 * Math.sin(t * 3 + i)); }); };
+    // masaların üstünde endüstriyel sarkıt lambalar ve havadaki ışık konileri, tezgâhta yazar kasa, duvarda neon
+    const [sarkit, kasa] = await Promise.all([model('hanging_industrial_lamp', { boy: 0.42, eksen: 'x' }).catch(() => null), model('CashRegister_01', { boy: 0.42, eksen: 'x' }).catch(() => null)]);
+    for (const [x, z] of [[-3.2, -1.5], [-3.2, 0.8], [3.6, -0.6]]) {
+      if (sarkit) { const s = sarkit.clone(); const b = new THREE.Box3().setFromObject(s); s.position.set(x, 1.98 - b.min.y, z); s.traverse(m => { if (m.isMesh) m.castShadow = false; }); g.add(s); const ust = 1.98 + b.max.y - b.min.y; if (ust < 3.34) silindir(g, 0.004, 0.004, 3.34 - ust, mat(0x111111), x, (3.34 + ust) / 2, z, 4); }
+      kure(g, 0.045, isikli(0xffd090, 6), x, 2.02, z).userData.golgesiz = true;
+      isik(g, 0xffc880, 3.5, x, 1.9, z, 4.5);
+      huzme(g, [x, 2.05, z], [x, 0.76, z], { r0: 0.17, r1: 0.75, renk: 0xffd8a8, guc: 0.14 });
+    }
+    if (kasa) { kasa.position.set(3.3, 1.11, -3.75); kasa.rotation.y = -0.35; g.add(kasa); }
+    const [bitkiM, dizustu] = await Promise.all([model('potted_plant_01', { boy: 1.1, eksen: 'y' }).catch(() => null), model('classic_laptop', { boy: 0.34, eksen: 'x' }).catch(() => null)]);
+    if (bitkiM) { bitkiM.position.set(-4.75, 0, -4.3); g.add(bitkiM); }
+    if (dizustu) { dizustu.position.set(3.4, 0.755, -0.32); dizustu.rotation.y = -2.2; g.add(dizustu); }
+    const n = neon(g, 'kahve', 0.6, 2.75, -4.88, { en: 1.3, boy: 0.42, renk: 0xffa040, guc: 1.6, isik: 1.6, menzil: 4, cerceve: false });
+    kir(g, 'dip', 11, 0.6, 0, 0.3, -4.89, { renk: 0x2a1a10, guc: 0.4, tohum: 3 });
+    for (const x of [-5.39, 5.39]) kir(g, 'dip', 10, 0.6, x, 0.3, -1.5, { ry: -Math.sign(x) * Math.PI / 2, renk: 0x2a1a10, guc: 0.4, tohum: 4 });
+    kir(g, 'akinti', 3.3, 1.9, -5.37, 1.5, -1.4, { ry: Math.PI / 2, renk: 0xb8c8d8, guc: 0.18, tohum: 12 });          // camda yağmur izleri
+    const tozAnim = toz(g, [0, 1.6, -1.4], [9, 1.8, 4], { sayi: 140, renk: 0xffe0b0, boy: 0.012, guc: 0.7, tohum: 21 });
+    void n;
+    return t => { amp.forEach((a, i) => { a.material.emissiveIntensity = 4 * (0.95 + 0.05 * Math.sin(t * 3 + i)); }); tozAnim(t); huzmeAnim(t); };
   }
 };
