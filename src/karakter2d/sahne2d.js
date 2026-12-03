@@ -12,7 +12,7 @@ import { S } from '../engine/state.js';
 const kok = document.getElementById('kadro2d');
 let params = {}, adlar = {}, dunya = '';
 const kutular = {};            // anahtar -> { el, ic, ifade, yon, anahtar, setler: { 'ifade|yon': set }, durum, kirpT, agizT, x, gor }
-let sahnede = [], konusan = null, oyuncuP = null, sonKonusan = null, isik = null;
+let sahnede = [], konusan = null, oyuncuP = null, oyuncuImza = '', sonKonusan = null, isik = null, sonMood = null;
 let konusMetin = '', konusBasladi = false;
 const SET_SINIRI = 4;          // karakter başına bellekte tutulan görüntü seti (en son kullanılanlar)
 
@@ -48,10 +48,11 @@ function kutuOlustur(k) {
   return { el, ic, ifade: null, yon: 0, anahtar: null, setler: {}, durum: 0, kirpT: 1 + Math.random() * 3, kirpBit: 0, agizT: 0, agiz: 0, hece: -1, x: 0, gor: false, _bekle: 0 };
 }
 const pOf = k => (k === '__oyuncu' ? oyuncuP : params[k]);
-// Çizim çözünürlüğü: kutunun ekrandaki boyu × cihaz piksel oranı (en çok 2; çok büyük ekranda sınırlı)
+// Çizim çözünürlüğü: kutunun ekrandaki boyu × cihaz piksel oranı (yüksek kalitede en çok 2, hafifte 1,5; çok büyük ekranda sınırlı).
+// Rasterleme ana iş parçacığında yapıldığı için hafif kalitede (telefon) daha küçük tuval, satır geçişlerinde takılmayı azaltır.
 function pikselBoyu() {
   const W = innerWidth, H = innerHeight, dikey = W / H < 0.8, Hb = H * (dikey ? 0.86 : 0.97);
-  const ph = Math.min(1800, Math.round(Hb * Math.min(2, devicePixelRatio || 1)));
+  const ph = Math.min(S.kalite === 'dusuk' ? 1400 : 1800, Math.round(Hb * Math.min(S.kalite === 'dusuk' ? 1.5 : 2, devicePixelRatio || 1)));
   return { ph, pw: Math.round(ph * 500 / 1030) };
 }
 // Bir ifadenin görüntülerini hazırlar (önbellekli): taban canvas + yüz bölgesi katmanları
@@ -117,7 +118,7 @@ export function kadro2dYukle(cast, dunyaId) {
   params = bolumEsle(S.world && S.world.id === dunya ? S.world : null, cast || {}, dunya);
   adlar = {};
   for (const k in cast || {}) adlar[k] = cast[k].ad || k;
-  sahnede = []; konusan = null; sonKonusan = null;
+  sahnede = []; konusan = null; sonKonusan = null; sonMood = null;
 }
 // Sahnede görünecek karakterler (sıra korunur)
 export function kadro2dSahne(on) {
@@ -131,6 +132,7 @@ export const kadro2dParam = k => params[k];
 
 // Satır gösterilince: konuşanın (ya da anlatıcının sözünü ettiği karakterlerin) ifadesi
 export function kadro2dSatir(k, metin, mood) {
+  sonMood = mood || null;
   // sahnede olmayan biri konuşuyorsa (ses dışarıdan) kimse karartılmaz
   konusan = k && params[k] && sahnede.includes(k) ? k : null;
   // ağız: yalnızca konuşan karakterin satırı; anlatıcı satırında ve telefon mesajında (k = null) kimsenin ağzı oynamaz
@@ -187,17 +189,22 @@ export function kadro2dTon(mood) {
   yerlestir();
 }
 
-// Oyuncunun avatarı (menüde arka planda)
+// Oyuncunun avatarı: menüde arka planda (gülümser) ve hikâyede karar anlarında solda ("sen").
+// p, profildeki kayıtlı 2D görünümün kendisidir (profil.k2; profil2d.js nesneyi değiştirmeden yerinde doğrular):
+// düzenleyicideki her değişiklik, görünür olduğunda imza karşılaştırmasıyla yeniden çizilir. Oyuncuya mekân ışığı ve
+// ruh hâli tonu uygulanmaz; düzenleyicideki önizlemeyle birebir aynı çizimdir, yalnızca ifade ve yer değişir.
 export function kadro2dOyuncu(p) {
-  oyuncuP = p;
+  oyuncuP = p; oyuncuImza = p ? JSON.stringify(p) : '';
   if (kutular.__oyuncu) { temizle(kutular.__oyuncu); delete kutular.__oyuncu; }
-  if (p) { kutular.__oyuncu = kutuOlustur('__oyuncu'); uygula('__oyuncu', 'gulumse', +p.aci || 0); }
+  if (p) { const o = kutular.__oyuncu = kutuOlustur('__oyuncu'); o.ic.style.filter = 'none'; uygula('__oyuncu', 'gulumse', +p.aci || 0); }
   yerlestir();
 }
+// Oyuncunun o anki çizim parametreleri (testler ve hata ayıklama için)
+export const kadro2dOyuncuParam = () => oyuncuP;
 
 // ---------------------------------------------------------------- yerleşim
 
-let oyuncuGor = false;
+let oyuncuMod = null;   // null: gizli, 'menu': menüde ortada, 'karar': hikâyede karar anında solda
 // Yerleşim planı: her karakter için yatay ofset (ekran merkezine göre, px), ölçek ve katman sırası.
 // Dikey ekranda (telefon) 3+ karakterde konuşan ortaya ve öne alınır; diğerleri küçülüp iki kenara, yarı görünür dizilir.
 function plan(W, Hb, dikey) {
@@ -258,7 +265,21 @@ function yerlestir() {
     el.classList.toggle('gizli', !gor); kutu.gor = gor;
   }
   const o = kutular.__oyuncu;
-  if (o) { o.el.style.transform = `translateX(${(W / 2 - Wb / 2).toFixed(1)}px)`; o.el.classList.toggle('gizli', !oyuncuGor); o.gor = oyuncuGor; }
+  if (o) {
+    const gor = !!oyuncuMod && !!oyuncuP, el = o.el;
+    if (gor) {
+      // düzenleyicide değişen görünüm: eski görüntü yenisi hazır olana kadar durur
+      const imza = JSON.stringify(oyuncuP), set = o.anahtar && o.setler[o.anahtar];
+      if (imza !== oyuncuImza || (set && Math.abs(set.ph - ph) / set.ph > 0.3)) { oyuncuImza = imza; o.setler = {}; o.anahtar = null; }
+      const karar = oyuncuMod === 'karar', x = karar ? -W / 2 + Wb * (dikey ? 0.16 : 0.34) : 0, s = karar && dikey ? 0.8 : 1;
+      const tf = `translateX(${(W / 2 + x - Wb / 2).toFixed(1)}px) scale(${s})`;
+      if (!o.gor) { el.classList.add('anlik'); el.style.setProperty('--k2gx', (karar ? -9 : 0) + 'vw'); el.style.transform = tf; void el.offsetWidth; el.classList.remove('anlik'); }
+      else el.style.transform = tf;
+      el.style.zIndex = karar ? 20 : '';
+      uygula('__oyuncu', karar ? varsayilan(sonMood) : 'gulumse', +oyuncuP.aci || 0);
+    }
+    el.classList.toggle('gizli', !gor); o.gor = gor;
+  }
 }
 window.addEventListener('resize', yerlestir);
 
@@ -279,8 +300,8 @@ function agizKonumu() {
 
 export function kadro2dKare(t, dt) {
   if (!kok) return;
-  const og = !S.playing && !S.creating && !!oyuncuP;
-  if (og !== oyuncuGor) { oyuncuGor = og; yerlestir(); }
+  const om = !oyuncuP || S.creating ? null : !S.playing ? 'menu' : S.kararAni ? 'karar' : null;
+  if (om !== oyuncuMod) { oyuncuMod = om; yerlestir(); }
   if (S.playing !== kok.classList.contains('oyun')) kok.classList.toggle('oyun', S.playing);
   kok.classList.toggle('karar', !!S.kararAni);
   for (const [k, kutu] of Object.entries(kutular)) {
