@@ -8,41 +8,39 @@ export const SAPKALAR = { kasket: 'Kasket', polis: 'Polis şapkası', kaptan: 'K
 
 export function gozluk(c, g, tip, renk) {
   if (!tip) return '';
-  const { cx, ey, ex, ew, hw } = g, r = renk || (tip === 'ince' ? '#b8a070' : '#2a1e1a');
-  const w = tip === 'ince' ? 1.6 : 3;
-  let s = '', camlar = '';
+  const { cx, ey, ex, ew, hw, sc } = g, mp = g.mp || (d => d), r = renk || (tip === 'ince' ? '#b8a070' : '#16100e');
+  const w = (tip === 'ince' ? 1.6 : 3.2) * (sc || 1), E = ew * 1.12, H = ew * 0.62;
+  let s = '';
   for (const k of [-1, 1]) {
     const x = cx + k * ex;
     let d;
-    if (tip === 'yuvarlak') d = `M${P(x - ew - 3, ey + 1)} A${ew + 3} ${ew + 1} 0 1 0 ${P(x + ew + 3, ey + 1)} A${ew + 3} ${ew + 1} 0 1 0 ${P(x - ew - 3, ey + 1)} Z`;
-    else if (tip === 'kedi') d = `M${P(x - k * (ew + 2), ey - 4)} C${P(x - k * ew * 0.3, ey - 12)} ${P(x + k * ew, ey - 14)} ${P(x + k * (ew + 7), ey - 12)} C${P(x + k * (ew + 5), ey + 6)} ${P(x + k * ew * 0.6, ey + 13)} ${P(x, ey + 13)} C${P(x - k * ew * 0.7, ey + 13)} ${P(x - k * (ew + 3), ey + 6)} ${P(x - k * (ew + 2), ey - 4)} Z`;
-    else d = `M${P(x - ew - 4, ey - 9)} L${P(x + ew + 4, ey - 9)} Q${P(x + ew + 5, ey + 12)} ${P(x + ew - 2, ey + 13)} L${P(x - ew + 2, ey + 13)} Q${P(x - ew - 5, ey + 12)} ${P(x - ew - 4, ey - 9)} Z`;
-    camlar += yol(d, lg(c, 'cam' + k, 0, ey - 12, 0, ey + 14, [[0, '#dfe8f0', 0.28], [1, '#dfe8f0', 0.05]]), `stroke="${r}" stroke-width="${w}"`);
-    camlar += cizgi(`M${P(x - ew * 0.6, ey - 5)} l${P(ew * 0.5, -2)}`, '#fff', 2, 0.5);
-    // sap
-    camlar += cizgi(`M${P(x + k * (ew + 4), ey - 4)} L${P(cx + k * (hw + 2), ey - 1)}`, r, w);
+    if (tip === 'yuvarlak') { const pts = []; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; pts.push([x + Math.cos(a) * E, ey + 1 + Math.sin(a) * E * 0.92]); } d = egri(pts, true); }
+    else if (tip === 'kedi') d = `M${P(x - k * E, ey - H * 0.5)} C${P(x - k * E * 0.3, ey - H * 1.1)} ${P(x + k * E, ey - H * 1.3)} ${P(x + k * (E + 6), ey - H * 1.2)} C${P(x + k * (E + 4), ey + H * 0.5)} ${P(x + k * E * 0.6, ey + H * 1.15)} ${P(x, ey + H * 1.15)} C${P(x - k * E * 0.7, ey + H * 1.15)} ${P(x - k * (E + 1), ey + H * 0.5)} ${P(x - k * E, ey - H * 0.5)} Z`;
+    else d = `M${P(x - E - 2, ey - H)} L${P(x + E + 2, ey - H)} Q${P(x + E + 3, ey + H * 1.2)} ${P(x + E - 3, ey + H * 1.25)} L${P(x - E + 3, ey + H * 1.25)} Q${P(x - E - 3, ey + H * 1.2)} ${P(x - E - 2, ey - H)} Z`;
+    s += yol(mp(d), lg(c, 'cam' + k, 0, ey - H, 0, ey + H, [[0, '#cfe0f0', 0.32], [0.5, '#cfe0f0', 0.08], [0.51, '#ffffff', 0.18], [1, '#cfe0f0', 0.04]]), `stroke="${r}" stroke-width="${w.toFixed(1)}"`);
+    s += cizgi(mp(`M${P(x - E * 0.6, ey - H * 0.5)} L${P(x - E * 0.1, ey - H * 0.75)}`), '#fff', 2, 0.55);
+    s += cizgi(mp(`M${P(x + k * (E + 2), ey - H * 0.5)} L${P(cx + k * (hw + 1), ey - H * 0.2)}`), r, w);
   }
-  s += camlar;
-  s += cizgi(`M${P(cx - ex + ew + 2, ey - 2)} Q${P(cx, ey - 7)} ${P(cx + ex - ew - 2, ey - 2)}`, r, w);
+  s += cizgi(mp(`M${P(cx - ex + E, ey - H * 0.25)} Q${P(cx, ey - H * 0.9)} ${P(cx + ex - E, ey - H * 0.25)}`), r, w);
   return s;
 }
 
 export function kupe(c, g, tip) {
   if (!tip) return '';
-  const { cx, ey, hw } = g; let s = '';
+  let s = '';
   for (const k of [-1, 1]) {
-    const x = cx + k * (hw + 3), y = ey + 34;
-    if (tip === 'halka') s += `<circle cx="${P(x, y + 9).split(' ')[0]}" cy="${y + 9}" r="9" fill="none" stroke="#e0be5a" stroke-width="2.6"/>` + cizgi(`M${P(x - 6, y + 4)} A9 9 0 0 1 ${P(x + 3, y + 1)}`, '#fff6c8', 1.2, 0.7);
-    else if (tip === 'damla') s += `<circle cx="${x}" cy="${y + 1}" r="2.4" fill="#e0be5a"/>` + yol(`M${P(x, y + 4)} C${P(x - 6, y + 14)} ${P(x - 5, y + 20)} ${P(x, y + 20)} C${P(x + 5, y + 20)} ${P(x + 6, y + 14)} ${P(x, y + 4)} Z`, '#3a8ac0', 'stroke="#1a4a70" stroke-width="1"') + elips(x - 1.5, y + 14, 1.5, 2.4, '#fff', 0.7);
-    else if (tip === 'cubuk') s += cizgi(`M${P(x, y)} L${P(x, y + 24)}`, '#e0be5a', 2) + `<circle cx="${x}" cy="${y + 26}" r="3.4" fill="#e0be5a"/>`;
-    else s += `<circle cx="${x}" cy="${y + 3}" r="4.4" fill="#f4f0ea" stroke="#c8beb0" stroke-width="1"/>` + elips(x - 1.4, y + 1.6, 1.5, 1.2, '#fff', 0.9);
+    const [x, y] = g.kulak ? g.kulak(k) : [g.cx + k * (g.hw + 3), g.ey + 30];
+    if (tip === 'halka') s += `<circle cx="${x.toFixed(1)}" cy="${(y + 8).toFixed(1)}" r="8" fill="none" stroke="#e8c45a" stroke-width="2.4"/>` + cizgi(`M${P(x - 6, y + 4)} Q${P(x - 4, y)} ${P(x + 2, y)}`, '#fff6c8', 1.2, 0.8);
+    else if (tip === 'damla') s += `<circle cx="${x.toFixed(1)}" cy="${(y + 1).toFixed(1)}" r="2.2" fill="#e0be5a"/>` + yol(`M${P(x, y + 3)} C${P(x - 5, y + 12)} ${P(x - 4, y + 17)} ${P(x, y + 17)} C${P(x + 4, y + 17)} ${P(x + 5, y + 12)} ${P(x, y + 3)} Z`, '#3a8ac0', 'stroke="#0a2a40" stroke-width="1.2"') + elips(x - 1.3, y + 12, 1.3, 2.2, '#fff', 0.75);
+    else if (tip === 'cubuk') s += cizgi(`M${P(x, y)} L${P(x, y + 22)}`, '#e0be5a', 2) + `<circle cx="${x.toFixed(1)}" cy="${(y + 24).toFixed(1)}" r="3.2" fill="#e0be5a"/>`;
+    else s += `<circle cx="${x.toFixed(1)}" cy="${(y + 2).toFixed(1)}" r="3.8" fill="#f4f0ea" stroke="#8a7e70" stroke-width="1"/>` + elips(x - 1.2, y + 0.8, 1.3, 1, '#fff', 0.95);
   }
   return s;
 }
 
 export function sapka(c, g, tip, renk) {
   if (!tip) return '';
-  const { cx, y0, Hh, hw } = g, U = (u, v) => [cx + u * hw, y0 + v * Hh];
+  const { cx, y0, Hh, hw } = g, U = g.U || ((u, v) => [cx + u * hw, y0 + v * Hh]);
   let s = '';
   if (tip === 'polis' || tip === 'kaptan') {
     const ana = tip === 'kaptan' ? '#f4f2ee' : (renk || '#1e2a48'), k = koyu(ana, 0.5);

@@ -1,306 +1,374 @@
-// Baş ve yüz: kulaklar, yüz biçimi, ten gölgelendirmesi, gözler, kaşlar, burun, dudaklar, yaş çizgileri, sakal.
-import { P, pt, lg, rg, klip, yol, cizgi, elips, bz, serit, simetrik, egri } from './temel.js';
-import { mix, acik, koyu, lum } from './renk.js';
+// Baş ve yüz, kapak illüstrasyonu tarzında: gerçekçi oranlar, iki-üç tonlu sert gölge (cel), belirgin kontur.
+// Bütün yüz öğeleri ÖNDEN görünüş koordinatlarında tanımlanır; 3/4 dönüşte baş bir silindir/elipsoit gibi döndürülüp
+// izdüşürülür (g.F nokta, g.mp yol, g.U saç/şapka). Dönüş yoksa izdüşüm birim dönüşümdür.
+// Yollarda yalnızca mutlak komutlar (M L C Q Z) kullanılır ki izdüşüm her noktaya uygulanabilsin.
+import { P, pt, lg, rg, klip, yol, cizgi, bz, serit, egri } from './temel.js';
+import { mix, lum } from './renk.js';
 
-// Yüz biçimleri: w genişlik, jw çene köşesi genişliği, jy çene köşesinin yüksekliği (göz-çene arası oran), cw çene ucu, uz uzunluk
+// Yüz biçimleri: w genişlik, jw çene köşesi genişliği, jy çene köşesinin yüksekliği (göz-çene arası oran), cw çene ucu (60 birimlik yüze göre), uz uzunluk
 export const YUZ_BICIM = {
-  oval: { ad: 'Oval', w: 1, jw: 0.74, jy: 0.6, cw: 12, uz: 1 },
-  yuvarlak: { ad: 'Yuvarlak', w: 1.06, jw: 0.86, jy: 0.56, cw: 17, uz: 0.96 },
-  kare: { ad: 'Kare', w: 1.04, jw: 0.9, jy: 0.7, cw: 21, uz: 1 },
-  kalp: { ad: 'Kalp', w: 1.03, jw: 0.62, jy: 0.56, cw: 8, uz: 0.98 },
-  uzun: { ad: 'Uzun', w: 0.95, jw: 0.76, jy: 0.64, cw: 13, uz: 1.06 },
-  elmas: { ad: 'Elmas', w: 1.02, jw: 0.66, jy: 0.62, cw: 9, uz: 1.02 }
+  oval: { ad: 'Oval', w: 1, jw: 0.76, jy: 0.6, cw: 12, uz: 1 },
+  yuvarlak: { ad: 'Yuvarlak', w: 1.06, jw: 0.86, jy: 0.56, cw: 16, uz: 0.96 },
+  kare: { ad: 'Kare', w: 1.04, jw: 0.9, jy: 0.68, cw: 20, uz: 1 },
+  kalp: { ad: 'Kalp', w: 1.03, jw: 0.64, jy: 0.56, cw: 8, uz: 0.98 },
+  uzun: { ad: 'Uzun', w: 0.95, jw: 0.78, jy: 0.64, cw: 13, uz: 1.06 },
+  elmas: { ad: 'Elmas', w: 1.02, jw: 0.68, jy: 0.62, cw: 9, uz: 1.02 }
 };
 export const GOZ_BICIM = { badem: 'Badem', yuvarlak: 'Yuvarlak', cekik: 'Çekik', dusuk: 'Düşük uçlu', iri: 'İri' };
 export const BURUN_BICIM = { kucuk: 'Küçük', duz: 'Düz', kemerli: 'Kemerli', genis: 'Geniş', kalkik: 'Kalkık' };
 export const DUDAK_BICIM = { ince: 'İnce', orta: 'Orta', dolgun: 'Dolgun' };
 export const KAS_BICIM = { ince: 'İnce', orta: 'Orta', kalin: 'Kalın', duz: 'Düz', kavisli: 'Kavisli' };
 
-// Yüz dış çizgisi (alın dahil). g: geometri
-export function yuzYolu(g) {
-  const { cx, y0, cy, ey, hw, jw, jy, cw } = g;
-  const tY = ey - 44;
-  return simetrik(cx, [cx, y0], [
-    [[cx - hw * 0.62, y0], [cx - hw * 0.99, y0 + 26], [cx - hw * 0.99, tY]],
-    [[cx - hw * 1.0, ey - 24], [cx - hw * 1.03, ey - 4], [cx - hw * 1.0, ey + 12]],
-    [[cx - hw * 0.97, ey + 32], [cx - hw * jw - 7, jy - 16], [cx - hw * jw, jy]],
-    [[cx - hw * jw + 8, jy + 15], [cx - cw - 16, cy - 3], [cx - cw, cy - 0.5]],
-    [[cx - cw * 0.55, cy + 1.6], [cx - cw * 0.2, cy + 2], [cx, cy + 2]]
-  ], false);
+// ---------------------------------------------------------------- 3/4 dönüş izdüşümü
+
+export function yuzDonusum(g) {
+  const th = g.don || 0, s = Math.sin(th), co = Math.cos(th), { cx, hw, y0, Hh } = g;
+  // yüz yüzeyinin derinliği (u: -1..1 yüz genişliği, v: 0 tepe..1 çene); burun ve ağız öne çıkar
+  const zf = (u, v) => {
+    let z = 0.92 * Math.sqrt(Math.max(0, 1 - u * u));
+    const a = Math.abs(u);
+    if (v > 0.36 && v < 0.76) { const t = Math.min(1, (v - 0.36) / 0.34), w = 0.15 + t * 0.08; if (a < w) z += (1 - a / w) * (0.05 + 0.3 * t * t); }
+    else if (v >= 0.76 && v < 0.92 && a < 0.4) z += (1 - a / 0.4) * 0.06;
+    return z;
+  };
+  g.F = th ? (x, y, ez = 0) => { const u = (x - cx) / hw; return [cx + hw * (u * co + (zf(u, (y - y0) / Hh) + ez) * s), y]; } : (x, y) => [x, y];
+  g.mp = th ? d => d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (m, a, b) => { const q = g.F(+a, +b); return P(q[0], q[1]); }) : d => d;
+  g.Fs = th ? (x, y) => (g.F(x + 1, y)[0] - g.F(x - 1, y)[0]) / 2 : () => 1;
+  // saç ve şapka: kafatası üzerinde (yanlar yerinde kalır, ön/orta kısım dönüş yönüne kayar)
+  g.U = (u, v, k) => {
+    let x = cx + u * hw;
+    if (th) { const vv = Math.max(0, Math.min(1, (v + 0.2) / 0.45)); x = cx + hw * (u * (1 - (1 - co) * 0.6) + 0.8 * Math.sqrt(Math.max(0, 1 - u * u)) * vv * s); }
+    const q = [x, y0 + v * Hh]; if (k) q.push(true); return q;
+  };
+  g.sc = hw / 60;
 }
-// Çene altı (boyna düşen gölge için)
-function ceneAlti(g, dy) {
-  const { cx, cy, ey, hw, jw, jy, cw } = g;
-  return simetrik(cx, [cx, cy + 2 + dy], [
-    [[cx - cw * 0.4, cy + 2 + dy], [cx - cw - 10, cy - 1 + dy], [cx - cw - 4, cy + dy]],
-    [[cx - cw - 16, cy - 3 + dy * 0.8], [cx - hw * jw + 8, jy + 15 + dy * 0.6], [cx - hw * jw, jy + dy * 0.3]],
-    [[cx - hw * jw - 2, jy - 8], [cx - hw * 0.8, jy - 20], [cx - hw * 0.7, jy - 24]]
-  ], true);
+
+// ---------------------------------------------------------------- yüz dış hattı
+
+// Dış hat noktaları (önden): [x, y, uzak yandaki derinlik, yakın yandaki derinlik, köşe]
+function hatNoktalari(g) {
+  const { cx, y0, Hh, hw, jw, jy, cw, k } = g;
+  const X = u => cx + u * hw, Y = v => y0 + v * Hh, jv = (jy - y0) / Hh, cu = cw / hw;
+  const yari = [ // sol yarı, tepeden çeneye
+    [X(-0.6), Y(0.025), 0.1, 0.1], [X(-0.92), Y(0.18), 0, 0], [X(-1.0), Y(0.37), 0, 0], [X(-0.99), Y(0.5), 0.12, -0.05],
+    [X(-0.95), Y(0.62), 0.2, -0.12], [X(-jw - (k ? 0.02 : 0)), Y(jv), 0.18, -0.3, !k], [X(-cu - 0.2), Y(0.93), 0.62, 0.15], [X(-cu), Y(0.99), 0.8, 0.5, !k]
+  ];
+  return { yari, alt: [cx, Y(1.005), 0.86, 0.86] };
+}
+export function yuzYolu(g) {
+  const { cx, hw } = g, th = g.don || 0, s = Math.sin(th), co = Math.cos(th), { yari, alt } = hatNoktalari(g);
+  const esle = (q, sag) => {
+    const u = (q[0] - cx) / hw, uzak = th && (sag ? th > 0 : th < 0);
+    const z = uzak ? q[2] : q[3];
+    return [cx + hw * (u * (th ? co : 1) + (th ? z * s : 0)), q[1], q[4]];
+  };
+  const sol = yari.map(q => esle(q, false)), sag = yari.map(q => esle([2 * cx - q[0], q[1], q[2], q[3], q[4]], true)).reverse();
+  const tepe = [cx + (th ? 0.1 * s * hw : 0), g.y0];
+  return egri([tepe, ...sol, esle(alt, th > 0), ...sag], true);
 }
 
 export function kulaklar(c, g, t) {
-  const { cx, ey, hw } = g; let s = '';
+  const { cx, ey, hw, Hh } = g, th = g.don || 0, s = Math.sin(th), co = Math.cos(th);
+  const h = Hh * 0.27, ust = ey - Hh * 0.075;
+  let out = '';
   for (const k of [-1, 1]) {
-    const x = v => cx + k * v;
-    const d = `M${P(x(hw - 7), ey - 6)} C${P(x(hw + 6), ey - 16)} ${P(x(hw + 12), ey - 2)} ${P(x(hw + 10), ey + 12)} C${P(x(hw + 9), ey + 26)} ${P(x(hw + 3), ey + 35)} ${P(x(hw - 5), ey + 31)} Z`;
-    s += yol(d, k < 0 ? t.ana : mix(t.ana, t.golge, 0.35), `stroke="${t.cizgi}" stroke-width="1.5" stroke-opacity=".7"`);
-    s += cizgi(`M${P(x(hw - 1), ey - 4)} C${P(x(hw + 7), ey - 8)} ${P(x(hw + 8), ey + 8)} ${P(x(hw + 4), ey + 16)} C${P(x(hw + 2), ey + 20)} ${P(x(hw + 3), ey + 24)} ${P(x(hw + 1), ey + 27)}`, t.derin, 1.6, 0.55);
-    s += elips(x(hw + 2), ey + 10, 3, 7, t.golge, 0.5);
+    const uzak = th && Math.sign(th) === k;
+    const ax = cx + hw * (k * co - 0.22 * s), sx = uzak ? 0.55 : th ? 1.15 : 1;
+    const x = v => k * v * sx;
+    const d = `M${P(x(-5), ust + 2)} C${P(x(5), ust - 6)} ${P(x(12), ust + 2)} ${P(x(11), ust + h * 0.35)} C${P(x(10), ust + h * 0.7)} ${P(x(5), ust + h * 1.02)} ${P(x(-3), ust + h * 0.98)} Z`;
+    let e = yol(d, k < 0 ? t.ana : t.golge, `stroke="${t.cizgi}" stroke-width="1.8"`);
+    e += yol(`M${P(x(-1), ust + 5)} C${P(x(6), ust + 2)} ${P(x(8), ust + h * 0.3)} ${P(x(5), ust + h * 0.5)} C${P(x(3), ust + h * 0.62)} ${P(x(5), ust + h * 0.75)} ${P(x(2), ust + h * 0.82)} L${P(x(-2), ust + h * 0.6)} Z`, t.derin, 'opacity=".55"');
+    e += cizgi(`M${P(x(1), ust + 4)} C${P(x(8), ust + 1)} ${P(x(9.5), ust + h * 0.35)} ${P(x(7), ust + h * 0.6)}`, t.isik, 1.4, k < 0 ? 0.5 : 0.2);
+    out += `<g transform="translate(${r(ax)} 0)">${e}</g>`;
   }
-  return s;
+  g.kulak = k => [cx + hw * (k * co - 0.22 * s) + k * 4 * (Math.sign(th) === k ? 0.55 : 1), ust + h * 0.95];
+  return out;
 }
 
-// Baş: yüz derisi + gölgeler. Özellikler (göz, ağız) ayrı.
+// ---------------------------------------------------------------- baş: deri ve gölgeler
+
+const r = n => Math.round(n * 10) / 10;
 export function bas(c, g, p, t, e) {
-  const { cx, y0, cy, ey, hw, Hh } = g;
+  const { cx, y0, cy, ey, hw, Hh, mp } = g;
+  const X = u => cx + u * hw, Y = v => y0 + v * Hh, Q = (u, v, k) => { const q = [X(u), Y(v)]; if (k) q.push(true); return q; };
   const d = yuzYolu(g); g.yuzD = d;
   const yk = klip(c, 'yk', d);
+  const jv = (g.jy - y0) / Hh, jw = g.jw;
   let s = '';
-  // boyna düşen çene gölgesi (yüzün arkasında)
-  s += yol(ceneAlti(g, 15), t.derin, 'opacity=".5"');
-  // yüz tabanı: sol üstten ışık
-  const taban = rg(c, 'yt', cx - hw * 0.28, ey - 18, hw * 1.55, [[0, t.isik], [0.42, t.ana], [0.86, mix(t.ana, t.golge, 0.45)], [1, t.golge]], cx - hw * 0.32, ey - 24);
-  s += yol(d, taban, `stroke="${t.cizgi}" stroke-width="1.8"`);
+  // boyna düşen sert çene gölgesi (yüzün arkasında, boynun üstünde)
+  const cg = egri([Q(-jw - 0.04, jv - 0.04), Q(-jw + 0.02, jv + 0.14), Q(-0.42, 1.12), Q(0, 1.2), Q(0.5, 1.15), Q(jw + 0.06, jv + 0.2), Q(jw + 0.06, jv - 0.04)], true);
+  const nk = g.nk || hw * 0.4, bk = klip(c, 'bnk', `M${P(cx - nk - 1, g.jy - 10)} L${P(cx + nk + 1, g.jy - 10)} L${P(cx + nk + 1, g.sy + 30)} L${P(cx - nk - 1, g.sy + 30)} Z`);
+  s += `<g clip-path="${bk}">${yol(mp(cg), t.derin, 'opacity=".75"')}</g>`;
+  s += yol(d, lg(c, 'yt', X(-1), 0, X(1), 0, [[0, mix(t.ana, t.isik, 0.35)], [0.45, t.ana], [1, mix(t.ana, t.golge, 0.25)]]));
   let ic = '';
-  // yan gölge (sağ) ve kenar
-  ic += `<rect x="${cx - hw - 4}" y="${y0}" width="${hw * 2 + 8}" height="${Hh + 6}" fill="${lg(c, 'yy', cx - hw, 0, cx + hw, 0, [[0, t.golge, 0.32], [0.16, t.golge, 0], [0.6, t.golge, 0], [1, t.derin, 0.42]])}"/>`;
-  // saç çizgisi altında alın gölgesi
-  ic += `<rect x="${cx - hw - 4}" y="${y0}" width="${hw * 2 + 8}" height="${Hh * 0.42}" fill="${lg(c, 'ya', 0, y0, 0, y0 + Hh * 0.42, [[0, t.derin, 0.45], [0.55, t.golge, 0.18], [1, t.golge, 0]])}"/>`;
-  // göz çukurları
-  for (const k of [-1, 1]) ic += elips(cx + k * g.ex + k * 1, ey - 6, g.ew * 1.25, 10, rg(c, 'gc' + (k < 0 ? 'l' : 'r'), cx + k * g.ex, ey - 6, g.ew * 1.3, [[0, t.golge, 0.32], [1, t.golge, 0]]));
-  // elmacık ışığı, allık
-  const tenL = lum(p.ten || '#c08a62'), allik = ((p.allik !== undefined && p.allik !== null ? p.allik : (g.k ? 0.3 : 0.07)) + (e.allik || 0) * (g.k ? 1 : 0.8)) * (tenL < 0.3 ? 0.5 : tenL < 0.45 ? 0.75 : 1);
+  // ana gölge (sağ yan): şakaktan elmacık altına, ağız kenarından çeneye; sert kenarlı
+  const ana = egri([Q(0.4, -0.05), Q(0.52, 0.16), Q(0.6, 0.3), Q(0.63, 0.42), Q(0.74, 0.53), Q(0.63, 0.63), Q(0.47, 0.75), Q(0.4, 0.86), Q(0.3, 0.95), Q(0.12, 1.04), Q(1.4, 1.1, 1), Q(1.4, -0.1, 1)], true);
+  ic += yol(mp(ana), t.golge);
+  // ikinci ton: çene ve elmacık altında koyu çekirdek gölge
+  ic += yol(mp(egri([Q(0.86, 0.62), Q(0.66, 0.66), Q(0.5, 0.79), Q(0.36, 0.95), Q(0.18, 1.06), Q(1.3, 1.1, 1), Q(1.2, 0.6, 1)], true)), t.derin, 'opacity=".45"');
+  // elmacık altı çukuru (her iki yanda)
+  for (const k of [-1, 1]) ic += yol(mp(egri([Q(k * 0.94, 0.61), Q(k * 0.74, 0.66), Q(k * 0.56, 0.72), Q(k * 0.66, 0.71), Q(k * 0.86, 0.68)], true)), k < 0 ? t.golge : t.derin, `opacity="${k < 0 ? (g.k ? 0.22 : 0.35) : 0.4}"`);
+  // çene hattı: alt kenar boyunca ince koyu bant (sol yanda da)
+  ic += yol(mp(egri([Q(-jw - 0.05, jv - 0.02), Q(-0.5, 0.9), Q(-0.18, 0.99), Q(0, 1.02), Q(0, 1.1, 1), Q(-1.2, 1.1, 1)], true)), t.golge, 'opacity=".55"');
+  // alın gölgesi (saç dibinde) ve göz çukurları: kaş kemiğinin altı
+  ic += `<rect x="${X(-1.3)}" y="${Y(-0.05)}" width="${hw * 2.6}" height="${Hh * 0.3}" fill="${lg(c, 'ya', 0, Y(0.02), 0, Y(0.28), [[0, t.derin, 0.5], [0.5, t.golge, 0.18], [1, t.golge, 0]])}"/>`;
   for (const k of [-1, 1]) {
-    if (allik > 0.01) ic += elips(cx + k * hw * 0.56, ey + 27, hw * 0.33, 15, rg(c, 'al' + k, cx + k * hw * 0.56, ey + 27, hw * 0.33, [[0, t.allik, Math.min(0.85, allik)], [0.6, t.allik, Math.min(0.85, allik) * 0.45], [1, t.allik, 0]]));
+    const o = k * g.ex;
+    ic += yol(mp(egri([[cx + k * 0.09 * hw, ey - Hh * 0.07], [cx + o - k * g.ew * 0.4, ey - Hh * 0.075], [cx + o + k * g.ew * 1.05, ey - Hh * 0.05], [cx + o + k * g.ew * 1.2, ey - Hh * 0.005], [cx + o + k * g.ew * 0.6, ey - Hh * 0.04], [cx + o - k * g.ew * 0.5, ey - Hh * 0.035], [cx + k * 0.13 * hw, ey + Hh * 0.02], [cx + k * 0.12 * hw, ey + Hh * 0.08]], true)), k < 0 ? t.golge : t.derin, `opacity="${k < 0 ? 0.75 : 0.55}"`);
+    // göz altı torbası: ince sert gölge
+    ic += yol(mp(egri([[cx + o - k * g.ew * 0.9, ey + g.eh * 1.3], [cx + o, ey + g.eh * 2.3], [cx + o + k * g.ew * 0.95, ey + g.eh * 1.1], [cx + o + k * g.ew * 0.2, ey + g.eh * 1.75]], true)), t.golge, `opacity="${p.yas === 'yasli' ? 0.7 : 0.4}"`);
   }
-  // gülerken elmacıklar kalkar: yuvarlak ışık
-  if (e.yanak) for (const k of [-1, 1]) ic += elips(cx + k * hw * 0.5, ey + 22, hw * 0.24, 10, rg(c, 'ym' + k, cx + k * hw * 0.5 - 3, ey + 18, hw * 0.26, [[0, '#fff6ee', 0.3 * e.yanak], [1, '#fff6ee', 0]]));
-  // çene ışığı, alt dudak gölgesi
-  ic += elips(cx - 2, cy - 12, 12, 7, rg(c, 'ci', cx - 2, cy - 12, 12, [[0, '#fff6ee', 0.14], [1, '#fff6ee', 0]]));
-  ic += elips(cx + 1, g.my + 15, 13, 5, rg(c, 'dg', cx + 1, g.my + 15, 13, [[0, t.golge, 0.4], [1, t.golge, 0]]));
-  // yaş
+  // ışıklar (sert kenarlı): alın, sol elmacık, çene ucu
+  ic += yol(mp(egri([Q(-0.5, 0.16), Q(-0.1, 0.1), Q(0.18, 0.16), Q(-0.05, 0.27), Q(-0.42, 0.28)], true)), t.isik, 'opacity=".3"');
+  ic += yol(mp(egri([Q(-0.78, 0.54), Q(-0.56, 0.52), Q(-0.4, 0.58), Q(-0.6, 0.61), Q(-0.8, 0.6)], true)), t.isik, 'opacity=".38"');
+  ic += yol(mp(egri([Q(-0.2, 0.93), Q(-0.02, 0.92), Q(0.06, 0.96), Q(-0.12, 0.98)], true)), t.isik, 'opacity=".45"');
+  // allık
+  const tenL = lum(p.ten || '#c08a62'), allik = ((p.allik !== undefined && p.allik !== null ? p.allik : (g.k ? 0.22 : 0.04)) + (e.allik || 0) * (g.k ? 0.8 : 0.6)) * (tenL < 0.3 ? 0.5 : tenL < 0.45 ? 0.75 : 1);
+  if (allik > 0.01) for (const k of [-1, 1]) { const q = g.F(X(k * 0.55), Y(0.63)); ic += `<ellipse cx="${r(q[0])}" cy="${r(q[1])}" rx="${r(hw * 0.3 * g.Fs(X(k * 0.55), Y(0.63)))}" ry="${r(Hh * 0.06)}" fill="${rg(c, 'al' + k, q[0], q[1], hw * 0.3, [[0, t.allik, Math.min(0.7, allik)], [1, t.allik, 0]])}"/>`; }
+  // gülerken elmacıklar kalkar: sert ışık lekesi
+  if (e.yanak) for (const k of [-1, 1]) ic += yol(mp(egri([Q(k * 0.72, 0.6), Q(k * 0.5, 0.56), Q(k * 0.36, 0.63), Q(k * 0.55, 0.66)], true)), k < 0 ? t.isik : t.ana, `opacity="${0.45 * e.yanak}"`);
   ic += yasCizgileri(g, p, t, e);
   s += `<g clip-path="${yk}">${ic}</g>`;
+  s += yol(d, 'none', `stroke="${t.cizgi}" stroke-width="2.4" stroke-linejoin="round"`);
   return s;
 }
 
 function yasCizgileri(g, p, t, e) {
-  const { cx, ey, hw, ny, my, mw, y0, Hh } = g; let s = '';
+  const { cx, ey, hw, ny, my, mw, y0, Hh, mp, sc } = g; let s = '';
   const yas = p.yas === 'yasli' ? 2 : p.yas === 'orta' ? 1 : 0;
-  const c = e.agiz.c || 0;
-  // gülerken her yaşta hafif yanak çizgisi
-  const naz = yas === 2 ? 0.5 : yas === 1 ? 0.32 : c > 6.3 ? 0.14 : 0;
+  const c = (e.agiz.c || 0) * sc;
+  // burun-dudak çizgisi (gülerken her yaşta)
+  const naz = yas === 2 ? 0.7 : yas === 1 ? 0.5 : c > 5 * sc ? 0.35 : g.k ? 0.12 : 0.28;
   for (const k of [-1, 1]) {
-    if (naz) s += cizgi(`M${P(cx + k * (g.nw + 5), ny - 3)} C${P(cx + k * (g.nw + 13), ny + 6)} ${P(cx + k * (mw + 9), my - 6 - c * 0.5)} ${P(cx + k * (mw + 6 + c * 0.3), my + 3 - c * 0.6)}`, t.derin, 1.6, naz);
-    if (yas >= 1) s += cizgi(`M${P(cx + k * (g.ex - g.ew * 0.6), ey + 11)} Q${P(cx + k * g.ex, ey + 15)} ${P(cx + k * (g.ex + g.ew * 0.75), ey + 9)}`, t.derin, 1.1, yas === 2 ? 0.45 : 0.25);
+    if (naz) s += yol(mp(serit([cx + k * (g.nw + 4 * sc), ny - 6 * sc], [cx + k * (g.nw + 12 * sc), ny + 2 * sc], [cx + k * (mw + 8 * sc), my - 6 * sc - c * 0.4], [cx + k * (mw + 5 * sc + c * 0.3), my + 4 * sc - c * 0.5], tt => (1.8 - tt * 1.5) * sc * (k > 0 ? 1.3 : 1), 8)), k > 0 ? t.derin : t.golge, `opacity="${naz}"`);
+    if (yas >= 1) s += cizgi(mp(`M${P(cx + k * (g.ex - g.ew * 0.7), ey + g.eh * 2.2)} Q${P(cx + k * g.ex, ey + g.eh * 3.2)} ${P(cx + k * (g.ex + g.ew * 0.9), ey + g.eh * 2)}`), t.derin, 1.1, yas === 2 ? 0.5 : 0.3);
     if (yas === 2) {
-      for (let i = 0; i < 3; i++) s += cizgi(`M${P(cx + k * (g.ex + g.ew + 3), ey - 3 + i * 5)} l${P(k * (8 - i), -2 + i * 3)}`, t.derin, 1, 0.4);
-      s += cizgi(`M${P(cx + k * (mw + 3), my + 4)} q${P(k * 3, 8)} ${P(k * 2, 16)}`, t.derin, 1.3, 0.35);
-      s += cizgi(`M${P(cx + k * (g.ex - g.ew * 0.4), ey + 19)} Q${P(cx + k * g.ex, ey + 24)} ${P(cx + k * (g.ex + g.ew * 0.6), ey + 18)}`, t.derin, 1, 0.3);
+      for (let i = 0; i < 3; i++) s += cizgi(mp(`M${P(cx + k * (g.ex + g.ew + 2), ey - 2 + i * 3.5)} L${P(cx + k * (g.ex + g.ew + 8 - i), ey - 4 + i * 5.5)}`), t.derin, 1, 0.45);
+      s += cizgi(mp(`M${P(cx + k * (mw + 2), my + 4)} Q${P(cx + k * (mw + 5), my + 11)} ${P(cx + k * (mw + 4), my + 17)}`), t.derin, 1.3, 0.45);
     }
   }
-  if (yas === 2) for (let i = 0; i < 2; i++) s += cizgi(`M${P(cx - hw * 0.4, y0 + Hh * 0.25 + i * 7)} Q${P(cx, y0 + Hh * 0.23 + i * 7 - 3)} ${P(cx + hw * 0.4, y0 + Hh * 0.25 + i * 7)}`, t.derin, 1, 0.18);
+  if (yas >= 1) for (let i = 0; i < yas + 1; i++) s += cizgi(mp(`M${P(cx - hw * 0.38, y0 + Hh * (0.2 + i * 0.045))} Q${P(cx, y0 + Hh * (0.185 + i * 0.045))} ${P(cx + hw * 0.38, y0 + Hh * (0.2 + i * 0.045))}`), t.derin, 1, yas === 2 ? 0.3 : 0.16);
   return s;
 }
 
 // ---------------------------------------------------------------- gözler
 
 function gozNoktalari(g, k, p, e, acik) {
-  const { cx, ey, ex, ew, eh } = g;
+  const { cx, ey, ex, ew, eh, sc } = g;
   const tip = p.gozTip || 'badem';
-  const tilt = tip === 'cekik' ? 3.6 : tip === 'dusuk' ? -2.2 : tip === 'yuvarlak' ? 0.3 : 1.3;
-  const tepe = tip === 'yuvarlak' || tip === 'iri' ? 0 : tip === 'cekik' ? 0.18 : 0.1;
-  const h = eh * (tip === 'iri' ? 1.15 : tip === 'yuvarlak' ? 1.1 : tip === 'cekik' ? 0.88 : 1);
-  const ecx = cx + k * ex, I = [ecx - k * ew, ey + 1.6], O = [ecx + k * ew, ey - tilt];
-  const kiz = (e.kizgin || 0) * 4.5, uz = (e.uzgun || 0) * 3.2;
-  const u1 = [ecx - k * ew * (0.5 - tepe), ey - h * 1.5 * acik + kiz - uz * 0.6], u2 = [ecx + k * ew * (0.42 + tepe), ey - h * 1.52 * acik - tilt * 0.5 + uz * 0.9 + kiz * 0.2];
+  const tilt = (tip === 'cekik' ? 3.4 : tip === 'dusuk' ? -2 : tip === 'yuvarlak' ? 0.3 : 1.4) * sc;
+  const h = eh * (tip === 'iri' ? 1.18 : tip === 'yuvarlak' ? 1.12 : tip === 'cekik' ? 0.86 : 1);
+  const ecx = cx + k * ex, I = [ecx - k * ew, ey + h * 0.35], O = [ecx + k * ew * 1.02, ey - tilt];
+  const kiz = (e.kizgin || 0) * 3.4 * sc, uz = (e.uzgun || 0) * 2.6 * sc;
+  const u1 = [ecx - k * ew * 0.42, ey - h * 1.62 * acik + kiz - uz * 0.5], u2 = [ecx + k * ew * 0.5, ey - h * 1.5 * acik - tilt * 0.6 + uz * 0.9 + kiz * 0.25];
   const alt = e.alt || 0;
-  const l1 = [ecx + k * ew * 0.4, ey + h * 1.02 * (1 - alt * 0.75) - tilt * 0.4], l2 = [ecx - k * ew * 0.42, ey + h * 1.0 * (1 - alt * 0.6)];
+  const l1 = [ecx + k * ew * 0.45, ey + h * 1.15 * (1 - alt * 0.75) - tilt * 0.3], l2 = [ecx - k * ew * 0.42, ey + h * 1.12 * (1 - alt * 0.6)];
   return { ecx, I, O, u1, u2, l1, l2, h };
 }
 
 export function gozler(c, g, p, t, e) {
-  const { ey, ew } = g;
-  const iris = p.gozRenk || '#5a3a22', lash = mix(p.sacRenk && lum(p.sacRenk) < 0.35 ? p.sacRenk : '#2a1a14', '#140c0a', 0.5);
+  const { ey, ew, mp, sc } = g;
+  const iris = p.gozRenk || '#5a3a22', lash = mix(p.sacRenk && lum(p.sacRenk) < 0.3 ? p.sacRenk : '#1a1210', '#0a0606', 0.6);
   const kirpik = p.kirpik !== undefined ? p.kirpik : (g.k ? 1 : 0);
   let acikG = '', kapali = '';
   for (const k of [-1, 1]) {
     const n = gozNoktalari(g, k, p, e, e.mutlu ? 0.2 : (e.goz !== undefined ? e.goz : 1));
-    const { ecx, I, O, u1, u2, l1, l2 } = n;
-    const sekil = `M${pt(I)} C${pt(u1)} ${pt(u2)} ${pt(O)} C${pt(l1)} ${pt(l2)} ${pt(I)} Z`;
+    const { ecx, I, O, u1, u2, l1, l2, h } = n;
+    const sekil = mp(`M${pt(I)} C${pt(u1)} ${pt(u2)} ${pt(O)} C${pt(l1)} ${pt(l2)} ${pt(I)} Z`);
     const kid = klip(c, 'gk' + k, sekil);
     let s = '';
-    // göz kapağı/far: kapağın üstünde makyaj
-    if (p.far) s += yol(`M${P(I[0] - k * 1, I[1] - 1)} C${P(u1[0], u1[1] - 9)} ${P(u2[0], u2[1] - 10)} ${P(O[0] + k * 4, O[1] - 2)} C${pt(u2)} ${pt(u1)} ${pt(I)} Z`, p.far, 'opacity=".4"');
-    // akı
-    s += yol(sekil, rg(c, 'gs' + k, ecx, ey + 2, ew * 1.05, [[0, '#fbf7f4'], [0.6, '#efe7e4'], [1, '#c9b8b4']]));
-    const bx = (e.bak ? e.bak[0] : 0) * 2.6 * (k === 1 ? 1 : 1), by = (e.bak ? e.bak[1] : 0) * 2.2;
-    const ix = ecx + bx + k * 0.4, iy = ey + 1.4 + by, ir = g.ir;
+    // göz kapağı derisi: kıvrım ile kirpik hattı arası (açık), kıvrımın üstü gölgede
+    const kh = (p.yas === 'yasli' ? 1.6 : 2.1) * h, kv = e.kizgin ? h * 0.9 : 0;
+    const kivrim = [[I[0] + k * 1.5 * sc, I[1] - h * 0.9], [u1[0], u1[1] - kh + kv], [u2[0], u2[1] - kh * 0.85 + kv * 0.3], [O[0] + k * 2 * sc, O[1] - h * 0.6]];
+    s += yol(mp(`M${pt(kivrim[0])} C${pt(kivrim[1])} ${pt(kivrim[2])} ${pt(kivrim[3])} C${P(u2[0], u2[1] - 1)} ${P(u1[0], u1[1] - 1)} ${pt(I)} Z`), k < 0 ? mix(t.ana, t.isik, 0.3) : t.ana);
+    if (p.far) s += yol(mp(`M${pt(kivrim[0])} C${pt(kivrim[1])} ${pt(kivrim[2])} ${P(O[0] + k * 6 * sc, O[1] - h * 1.2)} C${P(u2[0], u2[1] - 1)} ${P(u1[0], u1[1] - 1)} ${pt(I)} Z`), p.far, 'opacity=".55"');
+    // akı: kirli beyaz, üst kapağın düşürdüğü sert gölge bandı
+    const ak = mix('#efe6e0', t.ana, 0.12);
+    s += yol(sekil, ak);
+    const bx = (e.bak ? e.bak[0] : 0) * ew * 0.22, by = (e.bak ? e.bak[1] : 0) * h * 0.5;
+    const ix0 = ecx + bx + k * 0.3 * sc, iy0 = ey - h * 0.05 + by, ir0 = g.ir;
+    const [ix, iy] = g.F(ix0, iy0), irx = ir0 * g.Fs(ix0, iy0);
     let gi = '';
-    gi += `<circle cx="${ix}" cy="${iy}" r="${ir}" fill="${rg(c, 'ir' + k, ix, iy + 1.5, ir, [[0, mix(iris, '#000', 0.55)], [0.32, iris], [0.7, mix(iris, '#fff', 0.32)], [0.86, mix(iris, '#000', 0.3)], [1, mix(iris, '#000', 0.75)]], ix - 1, iy + 4)}"/>`;
-    // iris dokusu (ince ışınsal çizgiler)
-    for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; gi += cizgi(`M${P(ix + Math.cos(a) * ir * 0.45, iy + Math.sin(a) * ir * 0.45)} L${P(ix + Math.cos(a) * ir * 0.85, iy + Math.sin(a) * ir * 0.85)}`, mix(iris, '#000', 0.4), 0.6, 0.35); }
-    gi += `<circle cx="${ix}" cy="${iy}" r="${ir * 0.43}" fill="#0c0808"/>`;
+    gi += `<ellipse cx="${r(ix)}" cy="${r(iy)}" rx="${r(irx)}" ry="${r(ir0)}" fill="${rg(c, 'ir' + k, ix, iy, ir0, [[0, mix(iris, '#000', 0.5)], [0.35, iris], [0.72, mix(iris, '#fff', 0.18)], [0.88, mix(iris, '#000', 0.35)], [1, mix(iris, '#000', 0.7)]], ix - ir0 * 0.15, iy + ir0 * 0.35)}" stroke="${mix(iris, '#000', 0.75)}" stroke-width="${r(0.9 * sc)}"/>`;
+    // irisin alt yarısında ışık hilali (sert)
+    gi += yol(`M${P(ix - irx * 0.7, iy + ir0 * 0.15)} C${P(ix - irx * 0.5, iy + ir0 * 0.8)} ${P(ix + irx * 0.5, iy + ir0 * 0.8)} ${P(ix + irx * 0.72, iy + ir0 * 0.12)} C${P(ix + irx * 0.4, iy + ir0 * 0.5)} ${P(ix - irx * 0.4, iy + ir0 * 0.5)} ${P(ix - irx * 0.7, iy + ir0 * 0.15)} Z`, mix(iris, '#fff', 0.4), 'opacity=".55"');
+    gi += `<ellipse cx="${r(ix)}" cy="${r(iy)}" rx="${r(irx * 0.42)}" ry="${r(ir0 * 0.42)}" fill="#070405"/>`;
     // üst kapağın gölgesi
-    gi += yol(`M${P(I[0], I[1] - 14)} L${P(O[0], O[1] - 14)} L${P(O[0], O[1] - 0.5)} C${P(u2[0], u2[1] + 5)} ${P(u1[0], u1[1] + 5)} ${P(I[0], I[1] + 0.5)} Z`, '#3a1e1a', 'opacity=".28"');
-    // ışık parlamaları
-    gi += elips(ix - ir * 0.36, iy - ir * 0.4, ir * 0.34, ir * 0.3, '#fff', 0.97);
-    gi += elips(ix + ir * 0.42, iy + ir * 0.38, ir * 0.15, ir * 0.15, '#fff', 0.8);
-    if (e.islak) gi += elips(ix + ir * 0.1, iy + ir * 0.62, ir * 0.7, ir * 0.16, '#fff', 0.55);
+    gi += yol(mp(`M${P(I[0], I[1] - 20)} L${P(O[0], O[1] - 20)} L${P(O[0], O[1] + h * 0.2)} C${P(u2[0], u2[1] + h * 1.05)} ${P(u1[0], u1[1] + h * 1.1)} ${P(I[0], I[1] + h * 0.15)} Z`), '#2a1214', 'opacity=".42"');
+    // ışık parlaması (tek, keskin)
+    gi += `<ellipse cx="${r(ix - irx * 0.42)}" cy="${r(iy - ir0 * 0.38)}" rx="${r(ir0 * 0.26)}" ry="${r(ir0 * 0.22)}" fill="#fff" opacity=".95"/>`;
+    if (e.islak) gi += `<ellipse cx="${r(ix + irx * 0.1)}" cy="${r(iy + ir0 * 0.62)}" rx="${r(irx * 0.75)}" ry="${r(ir0 * 0.16)}" fill="#fff" opacity=".6"/>`;
+    // iç köşe (gözyaşı kesesi)
+    gi += `<ellipse cx="${r(g.F(I[0] + k * 2.2 * sc, I[1])[0])}" cy="${r(I[1] - 0.4)}" rx="${r(2.4 * sc)}" ry="${r(1.6 * sc)}" fill="${mix(t.dudak, '#fff', 0.2)}" opacity=".8"/>`;
     s += `<g clip-path="${kid}">${gi}</g>`;
-    // alt kapak: ince açık ten çıkıntısı ve soluk kirpik hattı
-    s += cizgi(`M${P(O[0] - k * 2, O[1] + 1.5)} C${P(l1[0], l1[1] + 1.2)} ${P(l2[0], l2[1] + 1.2)} ${P(I[0] + k * 2.5, I[1] + 1.2)}`, t.isik, 1.6, 0.6);
-    s += cizgi(`M${P(O[0] - k * 1.5, O[1] + 0.8)} C${pt(l1)} ${pt(l2)} ${P(I[0] + k * 3, I[1] + 0.4)}`, t.cizgi, 1.1, 0.5);
-    // göz kapağı: kıvrım ile kirpik hattı arası hafif gölge, sonra kıvrım çizgisi
-    const kv = e.kizgin ? 2.5 : 0, kh = p.yas === 'yasli' ? 6.5 : 8;
-    const kivrimD = `M${P(I[0] + k * 2, I[1] - 4)} C${P(u1[0], u1[1] - kh + kv)} ${P(u2[0], u2[1] - kh + 1)} ${P(O[0] + k * 1, O[1] - 3.5)}`;
-    s += yol(`${kivrimD} C${P(u2[0], u2[1] - 1)} ${P(u1[0], u1[1] - 1)} ${P(I[0] + k * 1, I[1] - 1)} Z`, t.golge, 'opacity=".45"');
-    s += cizgi(kivrimD, t.cizgi, 1.3, p.yas === 'yasli' ? 0.65 : 0.5);
+    // alt kapak: ışıklı kenar ve ince kirpik hattı (dış yarıda belirgin)
+    s += cizgi(mp(`M${P(O[0] - k * 1.5 * sc, O[1] + h * 0.4)} C${P(l1[0], l1[1] + h * 0.35)} ${P(l2[0], l2[1] + h * 0.35)} ${P(I[0] + k * 2 * sc, I[1] + h * 0.3)}`), t.isik, 1.5 * sc, 0.55);
+    s += yol(mp(serit([O[0], O[1] + 0.3], [l1[0], l1[1]], [l2[0], l2[1]], [I[0] + k * 1.5 * sc, I[1]], tt => (1 - tt * 0.8) * 1.5 * sc, 10)), t.cizgi, 'opacity=".75"');
+    // kapak kıvrımı çizgisi ve kıvrımın üstünde sert gölge
+    s += cizgi(mp(`M${pt(kivrim[0])} C${pt(kivrim[1])} ${pt(kivrim[2])} ${pt(kivrim[3])}`), t.cizgi, 1.3 * sc, 0.75);
     // üst kapak çizgisi (kirpik hattı): kalın, dış köşeye doğru kalınlaşır
-    const w = g.k ? 3.6 : 2.8;
-    s += yol(serit([I[0] + k * 0.5, I[1] - 0.5], u1, u2, [O[0] + k * 1.2, O[1] + 0.3], tt => (0.3 + Math.min(1, tt * 1.6) * 0.85 - Math.max(0, tt - 0.9) * 2.5) * w, 16), lash);
-    // eyeliner kuyruğu
-    if (e.islak) s += cizgi(`M${P(O[0] - k * 3, O[1] + 2.6)} C${P(l1[0], l1[1] + 2)} ${P(l2[0], l2[1] + 2)} ${P(I[0] + k * 3, I[1] + 2)}`, '#e8f4ff', 1.4, 0.6);
-    if (p.liner) s += yol(serit(O, [O[0] + k * 3, O[1] - 1], [O[0] + k * 6, O[1] - 3], [O[0] + k * 9, O[1] - 5.5], tt => 3 * (1 - tt), 6), lash);
-    // kirpikler: dış yarıda kısa, kıvrık
+    const w = (g.k ? 3.4 : 2.6) * sc;
+    s += yol(mp(serit([I[0] + k * 0.3, I[1] - 0.2], u1, u2, [O[0] + k * 1.6 * sc, O[1] + 0.4], tt => (0.35 + Math.min(1, tt * 1.4) * 0.85 - Math.max(0, tt - 0.88) * 3) * w, 16)), lash);
+    // kadınlarda dışa uzanan kirpik kanadı, eyeliner
+    if (g.k || p.liner) {
+      const L = (p.liner ? 9 : 5) * sc;
+      s += yol(mp(serit([O[0] - k * 3 * sc, O[1] - 0.6 * sc], [O[0] + k * L * 0.3, O[1] - L * 0.12], [O[0] + k * L * 0.7, O[1] - L * 0.32], [O[0] + k * L, O[1] - L * 0.55], tt => (1 - tt) * (p.liner ? 3 : 2.2) * sc, 6)), lash);
+    }
     if (kirpik) {
-      const sayi = kirpik >= 2 ? 6 : 4;
+      const sayi = kirpik >= 2 ? 5 : 3;
       for (let i = 0; i < sayi; i++) {
-        const tt = 0.62 + i * (0.38 / (sayi - 1)), a = bz(I, u1, u2, O, tt), L = (2.4 + tt * 4.4) * (kirpik >= 2 ? 1.3 : 1);
-        const ax = k * (0.35 + tt * 1.0);
-        s += yol(serit([a[0], a[1] + 0.5], [a[0] + ax * L * 0.15, a[1] - L * 0.5], [a[0] + ax * L * 0.55, a[1] - L * 0.85], [a[0] + ax * L * 1.05, a[1] - L * 0.8], tt2 => 1.25 * (1 - tt2 * 0.92), 6), lash);
+        const tt = 0.6 + i * (0.36 / (sayi - 1)), a = bz(I, u1, u2, O, tt), L = (2.6 + tt * 3.6) * sc * (kirpik >= 2 ? 1.3 : 1);
+        const ax = k * (0.45 + tt * 0.9);
+        s += yol(mp(serit([a[0], a[1] + 0.5], [a[0] + ax * L * 0.2, a[1] - L * 0.5], [a[0] + ax * L * 0.6, a[1] - L * 0.8], [a[0] + ax * L * 1.05, a[1] - L * 0.75], tt2 => 1.2 * sc * (1 - tt2 * 0.9), 5)), lash);
       }
-    } else s += cizgi(`M${P(O[0] - k * 3, O[1] - 1.5)} l${P(k * 4, -1.2)}`, lash, 1.6, 0.8);
+    }
+    if (e.islak) s += cizgi(mp(`M${P(O[0] - k * 3, O[1] + h * 0.6)} C${P(l1[0], l1[1] + 1)} ${P(l2[0], l2[1] + 1)} ${P(I[0] + k * 3, I[1] + 1)}`), '#e8f4ff', 1.3, 0.6);
     acikG += s;
-    // kapalı göz
-    const kp = e.mutlu
-      ? `M${pt(I)} C${P(I[0] + k * ew * 0.4, ey - 7.5)} ${P(O[0] - k * ew * 0.4, ey - 8)} ${P(O[0], O[1] + 1)}`
-      : `M${pt(I)} C${P(I[0] + k * ew * 0.5, ey + 5.5)} ${P(O[0] - k * ew * 0.45, ey + 5)} ${pt(O)}`;
-    let ks = cizgi(kp, lash, g.k ? 2.6 : 2.2);
-    ks += cizgi(`M${P(I[0] + k * 3, I[1] - 5)} C${P(u1[0], ey - 9)} ${P(u2[0], ey - 9)} ${P(O[0] - k * 0.5, O[1] - 4)}`, t.cizgi, 1.2, 0.35);
-    if (kirpik && !e.mutlu) for (let i = 0; i < 3; i++) { const tt = 0.55 + i * 0.17, a = bz(I, [I[0] + k * ew * 0.5, ey + 5.5], [O[0] - k * ew * 0.45, ey + 5], O, tt); ks += cizgi(`M${pt(a)} l${P(k * (1.5 + i), 3 + i * 0.6)}`, lash, 1.2); }
+    // kapalı göz: kapak derisi + kirpik hattı
+    const alt = e.mutlu ? -h * 1.3 : h * 0.55;
+    const kp = `M${pt(I)} C${P(I[0] + k * ew * 0.5, ey + alt)} ${P(O[0] - k * ew * 0.45, ey + alt - 0.5)} ${pt(O)}`;
+    let ks = yol(mp(`M${pt(kivrim[0])} C${pt(kivrim[1])} ${pt(kivrim[2])} ${pt(kivrim[3])} L${pt(O)} C${P(O[0] - k * ew * 0.45, ey + alt - 0.5)} ${P(I[0] + k * ew * 0.5, ey + alt)} ${pt(I)} Z`), k < 0 ? t.ana : mix(t.ana, t.golge, 0.5));
+    ks += cizgi(mp(kp), lash, (g.k ? 2.8 : 2.2) * sc);
+    ks += cizgi(mp(`M${pt(kivrim[0])} C${pt(kivrim[1])} ${pt(kivrim[2])} ${pt(kivrim[3])}`), t.cizgi, 1.2 * sc, 0.5);
+    if (kirpik && !e.mutlu) for (let i = 0; i < 3; i++) { const tt = 0.55 + i * 0.17, a = bz(I, [I[0] + k * ew * 0.5, ey + alt], [O[0] - k * ew * 0.45, ey + alt], O, tt); ks += cizgi(mp(`M${pt(a)} L${P(a[0] + k * (1.5 + i) * sc, a[1] + (3 + i * 0.6) * sc)}`), lash, 1.1 * sc); }
     kapali += ks;
   }
   return `<g class="k2-goz-acik">${acikG}</g><g class="k2-goz-kapali">${kapali}</g>`;
 }
 
 export function kaslar(c, g, p, t, e) {
-  const { cx, ey, ex, ew } = g;
+  const { cx, ey, ex, ew, Hh, mp, sc } = g;
   const tip = p.kasTip || 'orta';
-  const kalin = (tip === 'kalin' ? 5.6 : tip === 'ince' ? 2.6 : 3.9) + (g.k ? 0 : 1.3);
-  const kavis = tip === 'kavisli' ? 3.2 : tip === 'duz' ? -2.2 : 0;
-  const renk = p.kasRenk || mix(p.sacRenk || '#2a1a14', '#140c08', lum(p.sacRenk || '#000') > 0.6 ? 0.15 : 0.35);
-  const [ki, kd, ku] = e.kas || [0, 0, 0];
+  const kalin = ((tip === 'kalin' ? 5.4 : tip === 'ince' ? 2.6 : 3.9) + (g.k ? 0 : 1.6)) * sc;
+  const kavis = (tip === 'kavisli' ? 3 : tip === 'duz' ? -1.8 : 0.6) * sc;
+  const renk = p.kasRenk || mix(p.sacRenk || '#2a1a14', '#0c0806', lum(p.sacRenk || '#000') > 0.6 ? 0.2 : 0.45);
+  const [ki, kd, ku] = (e.kas || [0, 0, 0]).map(v => v * sc);
+  const by = ey - Hh * (g.k ? 0.112 : 0.098);
   let s = '';
   for (const k of [-1, 1]) {
     const ecx = cx + k * ex;
-    const Bi = [ecx - k * ew * 0.98, ey - 20 - ki - ku], Bo = [ecx + k * ew * 1.28, ey - 20.5 - kd - ku * 0.7];
-    const c1 = [ecx - k * ew * 0.35, ey - 27.5 - kavis - ku - ki * 0.5], c2 = [ecx + k * ew * 0.55, ey - 29 - kavis - ku - kd * 0.6];
-    const d = serit(Bi, c1, c2, Bo, tt => kalin * (tt < 0.15 ? 0.7 + tt * 2 : 1 - Math.pow((tt - 0.15) / 0.85, 1.6) * 0.78), 14);
-    s += yol(d, lg(c, 'kb' + k, Bi[0], 0, Bo[0], 0, [[0, mix(renk, p.ten || '#c08a62', 0.25)], [0.3, renk], [1, renk]]), 'opacity=".95"');
-    // kaş çatılınca burun kökünde dikey kırışıklar
-    if (e.catik) s += cizgi(`M${P(cx + k * 4.5, ey - 24)} q${P(k * 1.5, 6)} ${P(k * 0.5, 12)}`, t.derin, 1.4, 0.5);
-    // kaşlar kalkınca alında ince çizgiler
-    if (e.alin && ki > 4) s += cizgi(`M${P(cx + k * 2, ey - 42 - ku)} q${P(k * ew * 0.6, -3)} ${P(k * ew * 1.2, 0)}`, t.derin, 1.1, 0.22 * e.alin);
+    const Bi = [ecx - k * ew * 1.12, by + 1.5 * sc - ki - ku], Bo = [ecx + k * ew * 1.32, by + 1 * sc - kd - ku * 0.7];
+    const c1 = [ecx - k * ew * 0.4, by - 5.5 * sc - kavis - ku - ki * 0.5], c2 = [ecx + k * ew * 0.6, by - 7 * sc - kavis - ku - kd * 0.6];
+    const d = mp(serit(Bi, c1, c2, Bo, tt => kalin * (tt < 0.12 ? 0.75 + tt * 2 : 1 - Math.pow((tt - 0.12) / 0.88, 1.5) * 0.8), 14));
+    s += yol(d, lg(c, 'kb' + k, g.F(Bi[0], 0)[0], 0, g.F(Bo[0], 0)[0], 0, [[0, mix(renk, p.ten || '#c08a62', 0.35)], [0.25, renk], [1, renk]]));
+    // kıl dokusu: iç uçta dikey, sonra yatıklaşan kısa çizgiler
+    let tel = '';
+    for (let i = 0; i < 6; i++) { const tt = 0.05 + i * 0.13, a = bz(Bi, c1, c2, Bo, tt); tel += `M${P(...g.F(a[0] - k * 1 * sc, a[1] + kalin * 0.45))} L${P(...g.F(a[0] + k * (1.5 + tt * 3) * sc, a[1] - kalin * 0.5))} `; }
+    s += cizgi(tel, mix(renk, '#000', 0.4), 0.9 * sc, 0.5);
+    if (e.catik) s += cizgi(mp(`M${P(cx + k * 3.5 * sc, by - 2 * sc)} Q${P(cx + k * 5 * sc, by + 4 * sc)} ${P(cx + k * 4 * sc, by + 9 * sc)}`), t.derin, 1.4 * sc, 0.6);
+    if (e.alin && ki > 4 * sc) s += cizgi(mp(`M${P(cx + k * 2, by - 14 * sc - ku)} Q${P(cx + k * ew * 0.6, by - 17 * sc - ku)} ${P(cx + k * ew * 1.2, by - 14 * sc - ku)}`), t.derin, 1.1, 0.3 * e.alin);
   }
   return s;
 }
 
 export function burun(c, g, p, t) {
-  const { cx, ey, ny } = g;
+  const { cx, ey, ny, Hh, mp, sc } = g;
   const tip = p.burunTip || 'duz';
-  const nw = g.nw + (tip === 'genis' ? 2.6 : tip === 'kucuk' ? -1.4 : 0), uy = ny + (tip === 'kalkik' ? -2 : tip === 'kucuk' ? -1.5 : 0);
+  const nw = g.nw + (tip === 'genis' ? 2.6 : tip === 'kucuk' ? -1.4 : 0) * sc, uy = ny + (tip === 'kalkik' ? -2 : tip === 'kucuk' ? -1.5 : 0) * sc;
+  const kok = ey - Hh * 0.04, bw = nw * 0.42;
   let s = '';
-  // sağ yan yüzey: yumuşak gölge şeridi
-  s += yol(`M${P(cx + 3, ey + 14)} C${P(cx + 6.5, ey + 22)} ${P(cx + 8.5, uy - 14)} ${P(cx + nw + 1.5, uy - 3)} L${P(cx + nw - 3, uy - 1)} C${P(cx + 4, uy - 12)} ${P(cx + 2.5, ey + 22)} ${P(cx + 1, ey + 14)} Z`,
-    lg(c, 'bk', 0, ey + 12, 0, uy, [[0, t.golge, 0], [0.5, t.golge, 0.25], [1, t.golge, 0.5]]));
-  if (tip === 'kemerli') s += cizgi(`M${P(cx + 4, ey + 12)} Q${P(cx + 8.5, ey + 21)} ${P(cx + 6, uy - 9)}`, t.cizgi, 1.2, 0.4);
-  // köprü ışığı
-  s += cizgi(`M${P(cx - 1.2, ey + 20)} L${P(cx - 1.2, uy - 11)}`, '#fff6ee', 2.4, 0.16);
-  // uç altı gölgesi (gülümseyen yay)
-  s += cizgi(`M${P(cx - nw * 0.75, uy + 1)} Q${P(cx, uy + 6)} ${P(cx + nw * 0.85, uy + 0.5)}`, t.golge, 3.4, 0.5);
-  s += elips(cx + 1.5, uy + 7, nw * 0.9, 2.6, rg(c, 'ba', cx + 1.5, uy + 7, nw, [[0, t.golge, 0.5], [1, t.golge, 0]]));
-  // kanatlar: kısa yaylar
-  for (const k of [-1, 1]) s += cizgi(`M${P(cx + k * (nw - 0.5), uy - 5.5)} C${P(cx + k * (nw + 2), uy - 2.5)} ${P(cx + k * (nw + 0.6), uy + 1.8)} ${P(cx + k * (nw - 2.6), uy + 2.2)}`, t.cizgi, 1.4, k < 0 ? 0.45 : 0.6);
-  // delikler
-  for (const k of [-1, 1]) s += elips(cx + k * nw * 0.42, uy + 1.6, 2.1, 1.1, t.derin, 0.55, `transform="rotate(${k * 14} ${r(cx + k * nw * 0.42)} ${r(uy + 1.6)})"`);
+  // sağ yan yüzey: kökten kanada sert gölge
+  s += yol(mp(egri([[cx + bw * 0.4, kok], [cx + bw * 0.9, ey + Hh * 0.05], [cx + bw * 1.1, uy - Hh * 0.08], [cx + nw * 0.95, uy - Hh * 0.025], [cx + nw * 1.05, uy + 1], [cx + nw * 0.4, uy - 1], [cx + bw * 0.4, uy - Hh * 0.05], [cx + bw * 0.25, ey + Hh * 0.04]], true)), t.golge);
+  if (tip === 'kemerli') s += cizgi(mp(`M${P(cx + bw * 0.6, ey + Hh * 0.02)} Q${P(cx + bw * 1.4, ey + Hh * 0.08)} ${P(cx + bw * 0.8, uy - Hh * 0.07)}`), t.cizgi, 1.2 * sc, 0.5);
+  // sol yan: ince çizgi
+  s += cizgi(mp(`M${P(cx - bw * 0.6, ey + Hh * 0.03)} C${P(cx - bw * 1.0, ey + Hh * 0.1)} ${P(cx - bw * 1.2, uy - Hh * 0.06)} ${P(cx - nw * 0.85, uy - Hh * 0.03)}`), t.golge, 1.2 * sc, 0.6);
+  // köprü ışığı (sert, ince)
+  s += yol(mp(serit([cx - bw * 0.2, ey + Hh * 0.02], [cx - bw * 0.3, ey + Hh * 0.08], [cx - bw * 0.3, uy - Hh * 0.08], [cx - bw * 0.1, uy - Hh * 0.04], tt => (0.6 + Math.sin(tt * Math.PI) * 1.4) * sc, 8)), t.isik, 'opacity=".7"');
+  // uç altı: koyu taban, delikler
+  s += yol(mp(`M${P(cx - nw * 0.9, uy - 1.5 * sc)} C${P(cx - nw * 0.5, uy + 2.5 * sc)} ${P(cx + nw * 0.5, uy + 2.5 * sc)} ${P(cx + nw * 0.95, uy - 1.5 * sc)} C${P(cx + nw * 0.5, uy + 0.5 * sc)} ${P(cx - nw * 0.5, uy + 0.5 * sc)} ${P(cx - nw * 0.9, uy - 1.5 * sc)} Z`), t.derin, 'opacity=".8"');
+  for (const k of [-1, 1]) s += yol(mp(`M${P(cx + k * nw * 0.2, uy + 0.2 * sc)} C${P(cx + k * nw * 0.35, uy - 1.6 * sc)} ${P(cx + k * nw * 0.7, uy - 1.4 * sc)} ${P(cx + k * nw * 0.72, uy + 0.4 * sc)} C${P(cx + k * nw * 0.55, uy + 1.2 * sc)} ${P(cx + k * nw * 0.3, uy + 1.2 * sc)} ${P(cx + k * nw * 0.2, uy + 0.2 * sc)} Z`), '#1a0a0c', `opacity="${k < 0 ? 0.6 : 0.8}"`);
+  // kanatlar
+  for (const k of [-1, 1]) s += cizgi(mp(`M${P(cx + k * nw * 0.7, uy - Hh * 0.045)} C${P(cx + k * (nw + 2 * sc), uy - Hh * 0.03)} ${P(cx + k * (nw + 1.6 * sc), uy + 1.5 * sc)} ${P(cx + k * nw * 0.62, uy + 0.8 * sc)}`), t.cizgi, 1.6 * sc, k < 0 ? 0.6 : 0.85);
   // uç ışığı
-  s += elips(cx - 1, uy - 4.5, 3, 2.2, '#fff6ee', 0.4);
+  const q = g.F(cx - nw * 0.15, uy - Hh * 0.03, 0.08);
+  s += `<ellipse cx="${r(q[0])}" cy="${r(q[1])}" rx="${r(nw * 0.32)}" ry="${r(nw * 0.24)}" fill="${t.isik}" opacity=".75"/>`;
+  // dudak üstüne düşen gölge
+  s += yol(mp(`M${P(cx - nw * 0.3, uy + 1.6 * sc)} C${P(cx + nw * 0.3, uy + 3.5 * sc)} ${P(cx + nw * 1.2, uy + 3 * sc)} ${P(cx + nw * 1.4, uy + 1 * sc)} C${P(cx + nw * 1.0, uy + 6 * sc)} ${P(cx + nw * 0.2, uy + 7 * sc)} ${P(cx - nw * 0.3, uy + 1.6 * sc)} Z`), t.golge, 'opacity=".55"');
   return s;
 }
-const r = n => Math.round(n * 10) / 10;
 
-// Ağız. a: açıklık (0 kapalı), c: köşe kalkması. Dudak rengi ten + ruj.
+// Ağız. ac: açıklık (0 kapalı), A.c: köşe kalkması. Dudak rengi ten + ruj. Üst dudak gölgede, alt dudak ışıkta.
 export function agiz(c, g, p, t, e, ac, ad) {
-  const { cx, my } = g, A = e.agiz || {};
+  const { cx, my, ny, mp, sc } = g, A = e.agiz || {};
   const dolgun = p.dudakTip === 'dolgun' ? 1.3 : p.dudakTip === 'ince' ? 0.72 : 1;
-  const yasli = p.yas === 'yasli' ? 0.8 : 1;
-  const mw = g.mw * (A.g || 1) * (ac > 0 && A.o ? 1.05 : 1) + (ac > 0 && !A.o ? 1 : 0);
-  const cc = A.c || 0;
-  const ust = (g.k ? 6.6 : 4.6) * dolgun * yasli, alt = (g.k ? 9 : 6.8) * dolgun * yasli;
-  const renk = p.ruj || (g.k ? mix(t.dudak, '#d0566a', 0.35) : t.dudak), renkU = mix(renk, '#2a0a10', 0.22), renkA = mix(renk, '#fff', 0.06);
-  const a = ac;
-  // köşeler ve iç çizgiler
+  const yasli = p.yas === 'yasli' ? 0.78 : 1;
+  const mw = g.mw * (A.g || 1) * (ac > 0 && A.o ? 1.0 : 1) + (ac > 0 && !A.o ? 1 : 0);
+  const cc = (A.c || 0) * sc;
+  const ust = (g.k ? 4.6 : 3.4) * dolgun * yasli * sc, alt = (g.k ? 6.6 : 5.2) * dolgun * yasli * sc;
+  const renk = p.ruj || (g.k ? mix(t.dudak, '#c8505e', 0.3) : mix(t.dudak, t.golge, 0.3)), renkU = mix(renk, '#2a0a10', 0.3), renkA = renk;
+  const a = ac * sc;
   const L = [cx - mw, my - cc], R = [cx + mw, my - cc + (A.dalga ? 0.8 : 0)];
-  const ortaU = my + cc * 0.32 - (A.o ? a * 0.45 : a * 0.18), ortaA = my + cc * 0.32 + a * (A.o ? 0.55 : 0.82);
+  const ortaU = my + cc * 0.3 - (A.o ? a * 0.45 : a * 0.18), ortaA = my + cc * 0.3 + a * (A.o ? 0.55 : 0.82);
   const ic1 = `M${pt(L)} C${P(cx - mw * 0.55, ortaU + 0.4)} ${P(cx - mw * 0.2, ortaU)} ${P(cx, ortaU)} C${P(cx + mw * 0.2, ortaU)} ${P(cx + mw * 0.55, ortaU + (A.dalga ? -1.2 : 0.4))} ${pt(R)}`;
   const ic2 = `C${P(cx + mw * 0.6, ortaA + (A.o ? -a * 0.1 : 0))} ${P(cx + mw * 0.25, ortaA)} ${P(cx, ortaA)} C${P(cx - mw * 0.25, ortaA)} ${P(cx - mw * 0.6, ortaA + (A.o ? -a * 0.1 : 0))} ${pt(L)}`;
   let s = '';
-  // üst dudak (cupid yayı)
-  const yU = ortaU - ust;
-  s += yol(`M${pt(L)} C${P(cx - mw * 0.7, yU + ust * 0.55 - cc * 0.2)} ${P(cx - mw * 0.42, yU - 0.4)} ${P(cx - mw * 0.2, yU - 0.6)} Q${P(cx, yU + 1.6)} ${P(cx + mw * 0.2, yU - 0.6)} C${P(cx + mw * 0.42, yU - 0.4)} ${P(cx + mw * 0.7, yU + ust * 0.55 - cc * 0.2)} ${pt(R)} ` +
-    `C${P(cx + mw * 0.55, ortaU + 0.4)} ${P(cx + mw * 0.2, ortaU)} ${P(cx, ortaU)} C${P(cx - mw * 0.2, ortaU)} ${P(cx - mw * 0.55, ortaU + 0.4)} ${pt(L)} Z`, lg(c, 'du' + ad, 0, yU, 0, ortaU, [[0, renkU], [1, mix(renkU, '#2a0a10', 0.2)]]), g.k || p.ruj ? '' : 'opacity=".75"');
-  // alt dudak
+  // filtrum: iki ince sırt, solu ışıkta
+  const fy = ny + 2.5 * sc, yU = ortaU - ust;
+  s += yol(mp(`M${P(cx - 3.2 * sc, fy)} C${P(cx - 3.6 * sc, fy + 4 * sc)} ${P(cx - 4.2 * sc, yU - 2 * sc)} ${P(cx - 4.4 * sc, yU)} L${P(cx - 2.4 * sc, yU + 0.3)} C${P(cx - 2.4 * sc, yU - 3 * sc)} ${P(cx - 2 * sc, fy + 3 * sc)} ${P(cx - 1.8 * sc, fy)} Z`), t.isik, 'opacity=".55"');
+  s += cizgi(mp(`M${P(cx + 3 * sc, fy + 1)} C${P(cx + 3.4 * sc, fy + 4 * sc)} ${P(cx + 4 * sc, yU - 2 * sc)} ${P(cx + 4.4 * sc, yU)}`), t.golge, 1.3 * sc, 0.7);
+  // üst dudak (gölgede)
+  s += yol(mp(`M${pt(L)} C${P(cx - mw * 0.7, yU + ust * 0.55 - cc * 0.2)} ${P(cx - mw * 0.42, yU - 0.4)} ${P(cx - mw * 0.18, yU - 0.5)} Q${P(cx, yU + 1.6 * sc)} ${P(cx + mw * 0.18, yU - 0.5)} C${P(cx + mw * 0.42, yU - 0.4)} ${P(cx + mw * 0.7, yU + ust * 0.55 - cc * 0.2)} ${pt(R)} ` +
+    `C${P(cx + mw * 0.55, ortaU + 0.4)} ${P(cx + mw * 0.2, ortaU)} ${P(cx, ortaU)} C${P(cx - mw * 0.2, ortaU)} ${P(cx - mw * 0.55, ortaU + 0.4)} ${pt(L)} Z`), renkU, g.k || p.ruj ? '' : 'opacity=".8"');
+  // alt dudak: taban, sağ yarısı gölgede, sert parlama
   const yA = ortaA + alt;
-  const altYol = `M${pt(R)} C${P(cx + mw * 0.6, ortaA)} ${P(cx + mw * 0.25, ortaA)} ${P(cx, ortaA)} C${P(cx - mw * 0.25, ortaA)} ${P(cx - mw * 0.6, ortaA)} ${pt(L)} C${P(cx - mw * 0.72, yA - alt * 0.15 - cc * 0.25)} ${P(cx - mw * 0.4, yA)} ${P(cx, yA)} C${P(cx + mw * 0.4, yA)} ${P(cx + mw * 0.72, yA - alt * 0.15 - cc * 0.25)} ${pt(R)} Z`;
-  s += yol(altYol, lg(c, 'da' + ad, 0, ortaA, 0, yA, [[0, mix(renkA, '#2a0a10', 0.15)], [0.5, renkA], [1, mix(renkA, t.ana, 0.25)]]), g.k || p.ruj ? '' : 'opacity=".72"');
-  // alt dudak parlaması
-  s += elips(cx - mw * 0.12, ortaA + alt * 0.42, mw * 0.3, alt * 0.16, '#fff', g.k ? 0.22 : 0.12);
+  const altYol = mp(`M${pt(R)} C${P(cx + mw * 0.6, ortaA)} ${P(cx + mw * 0.25, ortaA)} ${P(cx, ortaA)} C${P(cx - mw * 0.25, ortaA)} ${P(cx - mw * 0.6, ortaA)} ${pt(L)} C${P(cx - mw * 0.72, yA - alt * 0.2 - cc * 0.25)} ${P(cx - mw * 0.4, yA)} ${P(cx, yA)} C${P(cx + mw * 0.4, yA)} ${P(cx + mw * 0.72, yA - alt * 0.2 - cc * 0.25)} ${pt(R)} Z`);
+  s += yol(altYol, renkA, g.k || p.ruj ? '' : 'opacity=".72"');
+  s += yol(mp(`M${P(cx + mw * 0.15, ortaA + 0.5)} C${P(cx + mw * 0.5, ortaA + 0.5)} ${P(cx + mw * 0.75, ortaA + alt * 0.3)} ${pt(R)} C${P(cx + mw * 0.7, yA - alt * 0.15)} ${P(cx + mw * 0.4, yA)} ${P(cx + mw * 0.05, yA)} C${P(cx + mw * 0.3, yA - alt * 0.4)} ${P(cx + mw * 0.3, ortaA + alt * 0.4)} ${P(cx + mw * 0.15, ortaA + 0.5)} Z`), mix(renkA, '#2a0a10', 0.3), 'opacity=".6"');
+  s += yol(mp(`M${P(cx - mw * 0.42, ortaA + alt * 0.3)} C${P(cx - mw * 0.25, ortaA + alt * 0.2)} ${P(cx - mw * 0.02, ortaA + alt * 0.22)} ${P(cx + mw * 0.06, ortaA + alt * 0.35)} C${P(cx - mw * 0.1, ortaA + alt * 0.58)} ${P(cx - mw * 0.32, ortaA + alt * 0.56)} ${P(cx - mw * 0.42, ortaA + alt * 0.3)} Z`), '#fff', `opacity="${g.k || p.ruj ? 0.4 : 0.2}"`);
+  // alt dudağın altındaki sert gölge (çene çukuru)
+  s += yol(mp(`M${P(cx - mw * 0.55, yA + 0.8 * sc)} C${P(cx - mw * 0.2, yA + 2.6 * sc)} ${P(cx + mw * 0.3, yA + 2.6 * sc)} ${P(cx + mw * 0.65, yA + 0.4 * sc)} C${P(cx + mw * 0.4, yA + 5.5 * sc)} ${P(cx - mw * 0.3, yA + 5.5 * sc)} ${P(cx - mw * 0.55, yA + 0.8 * sc)} Z`), t.golge, 'opacity=".55"');
   // ağız içi
   if (a > 0.9) {
-    const icD = ic1 + ' ' + ic2 + ' Z';
+    const icD = mp(ic1 + ' ' + ic2 + ' Z');
     const kid = klip(c, 'ai' + ad, icD);
-    let ic = yol(icD, '#4a1218');
-    const disH = A.o ? 0 : Math.min(a * 0.42, 5.2);
-    ic += `<rect x="${cx - mw}" y="${ortaU - 3}" width="${mw * 2}" height="${disH + 3}" fill="#f6f0ec"/>`;
-    ic += cizgi(`M${P(cx - mw, ortaU + disH)} Q${P(cx, ortaU + disH + 1.6)} ${P(cx + mw, ortaU + disH)}`, '#cbbab6', 1, 0.8);
-    if (a > 7) ic += elips(cx + 1, ortaA + 1, mw * 0.55, a * 0.32, '#c0505a');
+    let ic = yol(icD, '#2a080c');
+    const disH = A.o ? 0 : Math.min(a * 0.4, 4.6 * sc);
+    ic += yol(mp(`M${P(cx - mw, ortaU - 3)} L${P(cx + mw, ortaU - 3)} L${P(cx + mw, ortaU + disH)} L${P(cx - mw, ortaU + disH)} Z`), '#ece4de');
+    ic += yol(mp(`M${P(cx + mw * 0.1, ortaU - 3)} L${P(cx + mw, ortaU - 3)} L${P(cx + mw, ortaU + disH)} L${P(cx + mw * 0.1, ortaU + disH)} Z`), '#b8a8a4', 'opacity=".55"');
+    if (a > 7 * sc) ic += yol(mp(`M${P(cx - mw * 0.55, ortaA + 1)} C${P(cx - mw * 0.4, ortaA - a * 0.45)} ${P(cx + mw * 0.4, ortaA - a * 0.45)} ${P(cx + mw * 0.55, ortaA + 1)} Z`), '#a03a48');
     s += `<g clip-path="${kid}">${ic}</g>`;
-    s += cizgi(ic1, mix(renk, '#1a0408', 0.6), 1.1, 0.7);
+    s += cizgi(mp(ic1), '#1a0408', 1.2 * sc, 0.8);
   } else {
-    // kapalı ağız çizgisi
-    s += cizgi(ic1, mix(renk, '#1a0408', 0.62), A.sik ? 1.8 : 1.4, 0.85);
+    s += cizgi(mp(ic1), mix(renk, '#120206', 0.75), (A.sik ? 1.9 : 1.5) * sc, 0.95);
   }
-  // köşe gamzeleri
-  if (cc > 2) for (const k of [-1, 1]) s += cizgi(`M${P(cx + k * (mw + 0.5), my - cc + 0.5)} q${P(k * 2.5, -1)} ${P(k * 2.8, -4)}`, t.cizgi, 1.1, 0.45);
-  if (cc < -1.5) for (const k of [-1, 1]) s += cizgi(`M${P(cx + k * (mw - 0.5), my - cc - 1)} q${P(k * 2, 1)} ${P(k * 2.5, 3.5)}`, t.cizgi, 1, 0.35);
+  // köşeler
+  for (const k of [-1, 1]) {
+    const q = k < 0 ? L : R;
+    if (cc > 2 * sc) s += cizgi(mp(`M${P(q[0] + k * 0.5, q[1] + 0.5)} Q${P(q[0] + k * 2.5 * sc, q[1] - 0.5 * sc)} ${P(q[0] + k * 2.8 * sc, q[1] - 3.5 * sc)}`), t.cizgi, 1.1 * sc, 0.6);
+    else if (cc < -1.5 * sc) s += cizgi(mp(`M${P(q[0] - k * 0.5, q[1] - 1)} Q${P(q[0] + k * 2 * sc, q[1] + 1 * sc)} ${P(q[0] + k * 2.5 * sc, q[1] + 3.5 * sc)}`), t.cizgi, 1, 0.45);
+    else s += cizgi(mp(`M${P(q[0] - k * 1.5 * sc, q[1] - 0.3)} L${P(q[0] + k * 1.2 * sc, q[1] - 0.6 * sc)}`), t.cizgi, 1.3 * sc, 0.6);
+  }
   return s;
 }
 
-// Sakal ve bıyık (yüzün üstünde, saçın altında)
+// Sakal ve bıyık (yüzün üstünde, saçın altında). Kirli sakal: ten üstüne soğuk koyu ton + ince benek dokusu.
 export function sakal(c, g, p, t) {
   const tip = p.sakal; if (!tip) return '';
-  const { cx, cy, ey, hw, jw, jy, my, mw, ny } = g;
-  const renk = p.sakalRenk || p.sacRenk || '#2a1a14', ko = mix(renk, '#000', 0.3), ac = mix(renk, '#fff', 0.2);
+  const { cx, cy, ey, hw, jw, jy, my, mw, ny, Hh, mp, sc } = g;
+  const renk = p.sakalRenk || p.sacRenk || '#2a1a14', ko = mix(renk, '#000', 0.35), ac = mix(renk, '#fff', 0.18);
+  const pid = c.id + 'skd';
+  c.defs.push(`<pattern id="${pid}" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(17)"><circle cx="1" cy="1" r=".5" fill="${ko}"/><circle cx="1.8" cy="1.7" r=".4" fill="${ko}"/></pattern>`);
   let s = '';
-  const golgeli = (d, op) => yol(d, lg(c, 'sak' + s.length, 0, ey, 0, cy + 10, [[0, ac, 0.25], [0.35, mix(renk, p.ten || '#c08a62', 0.12), 0.8], [0.6, renk, 0.95], [1, ko, 1]]), `opacity="${op}"`);
-  if (tip === 'kirli' || tip === 'sakal' || tip === 'keci' || tip === 'biyiksakal') {
-    const op = tip === 'kirli' ? 0.2 : 1;
-    if (tip === 'keci') {
-      s += golgeli(`M${P(cx - mw - 2, my + 6)} C${P(cx - mw, cy - 4)} ${P(cx - 10, cy + 6)} ${P(cx, cy + 7)} C${P(cx + 10, cy + 6)} ${P(cx + mw, cy - 4)} ${P(cx + mw + 2, my + 6)} C${P(cx + 8, my + 12)} ${P(cx - 8, my + 12)} ${P(cx - mw - 2, my + 6)} Z`, 0.95);
-    } else {
-      const k = tip === 'kirli' ? 0 : 6;
-      const d = `M${P(cx - hw * 0.99, ey + 6)} C${P(cx - hw * 0.97, ey + 34)} ${P(cx - hw * jw - 8, jy - 14)} ${P(cx - hw * jw - 2, jy + 2)} C${P(cx - hw * jw + 6, jy + 20 + k)} ${P(cx - 22, cy + 4 + k)} ${P(cx, cy + 6 + k)} C${P(cx + 22, cy + 4 + k)} ${P(cx + hw * jw - 6, jy + 20 + k)} ${P(cx + hw * jw + 2, jy + 2)} C${P(cx + hw * jw + 8, jy - 14)} ${P(cx + hw * 0.97, ey + 34)} ${P(cx + hw * 0.99, ey + 6)} ` +
-        `C${P(cx + hw * 0.9, ey + 26)} ${P(cx + hw * 0.72, ey + 40)} ${P(cx + mw + 9, my - 2)} C${P(cx + mw + 4, my + 12)} ${P(cx - mw - 4, my + 12)} ${P(cx - mw - 9, my - 2)} C${P(cx - hw * 0.72, ey + 40)} ${P(cx - hw * 0.9, ey + 26)} ${P(cx - hw * 0.99, ey + 6)} Z`;
-      s += golgeli(d, op);
-      if (tip !== 'kirli') for (let i = 0; i < 16; i++) { const x = cx - hw * 0.8 + i * hw * 0.107, y = (Math.abs(x - cx) < mw + 6 ? cy - 4 : jy + 6 - Math.abs(x - cx) * 0.15); s += cizgi(`M${P(x, y)} l${P((x - cx) * 0.03, 7)}`, ko, 1.2, 0.5); }
-    }
+  const alan = k2 => mp(`M${P(cx - hw * 0.97, ey + Hh * 0.04)} C${P(cx - hw * 0.96, ey + Hh * 0.2)} ${P(cx - hw * jw - 5, jy - 10)} ${P(cx - hw * jw - 1, jy + 2)} C${P(cx - hw * jw + 6, jy + 18 + k2)} ${P(cx - 20 * sc, cy + 3 + k2)} ${P(cx, cy + 5 + k2)} C${P(cx + 20 * sc, cy + 3 + k2)} ${P(cx + hw * jw - 6, jy + 18 + k2)} ${P(cx + hw * jw + 1, jy + 2)} C${P(cx + hw * jw + 5, jy - 10)} ${P(cx + hw * 0.96, ey + Hh * 0.2)} ${P(cx + hw * 0.97, ey + Hh * 0.04)} ` +
+    `C${P(cx + hw * 0.86, ey + Hh * 0.16)} ${P(cx + hw * 0.66, ey + Hh * 0.24)} ${P(cx + mw + 7 * sc, my - 2 * sc)} C${P(cx + mw + 3 * sc, my + 9 * sc)} ${P(cx - mw - 3 * sc, my + 9 * sc)} ${P(cx - mw - 7 * sc, my - 2 * sc)} C${P(cx - hw * 0.66, ey + Hh * 0.24)} ${P(cx - hw * 0.86, ey + Hh * 0.16)} ${P(cx - hw * 0.97, ey + Hh * 0.04)} Z`);
+  const biyikD = mp(`M${P(cx, ny + 3.5 * sc)} C${P(cx - 6 * sc, ny + 2.5 * sc)} ${P(cx - mw - 3 * sc, ny + 5 * sc)} ${P(cx - mw - 5 * sc, my + 2 * sc)} C${P(cx - mw - 5 * sc, my + 4 * sc)} ${P(cx - mw - 2 * sc, my + 3 * sc)} ${P(cx - mw + 1, my - 2 * sc)} C${P(cx - 8 * sc, my - 4.5 * sc)} ${P(cx - 3 * sc, my - 4.5 * sc)} ${P(cx, my - 5 * sc)} C${P(cx + 3 * sc, my - 4.5 * sc)} ${P(cx + 8 * sc, my - 4.5 * sc)} ${P(cx + mw - 1, my - 2 * sc)} C${P(cx + mw + 2 * sc, my + 3 * sc)} ${P(cx + mw + 5 * sc, my + 4 * sc)} ${P(cx + mw + 5 * sc, my + 2 * sc)} C${P(cx + mw + 3 * sc, ny + 5 * sc)} ${P(cx + 6 * sc, ny + 2.5 * sc)} ${P(cx, ny + 3.5 * sc)} Z`);
+  if (tip === 'kirli') {
+    const d = alan(0) + ' ' + biyikD;
+    s += yol(d, mix(renk, '#2a3444', 0.4), 'opacity=".26"');
+    s += yol(d, `url(#${pid})`, 'opacity=".3"');
+    return s;
   }
-  if (tip === 'biyik' || tip === 'sakal' || tip === 'keci' || tip === 'biyiksakal' || tip === 'kirli') {
-    const op = tip === 'kirli' ? 0.22 : 1;
-    const d = `M${P(cx, ny + 4.5)} C${P(cx - 6, ny + 3)} ${P(cx - mw - 4, ny + 6)} ${P(cx - mw - 6, my + 2)} C${P(cx - mw - 7, my + 5)} ${P(cx - mw - 3, my + 4)} ${P(cx - mw + 1, my - 2)} C${P(cx - 8, my - 5)} ${P(cx - 3, my - 5)} ${P(cx, my - 6)} C${P(cx + 3, my - 5)} ${P(cx + 8, my - 5)} ${P(cx + mw - 1, my - 2)} C${P(cx + mw + 3, my + 4)} ${P(cx + mw + 7, my + 5)} ${P(cx + mw + 6, my + 2)} C${P(cx + mw + 4, ny + 6)} ${P(cx + 6, ny + 3)} ${P(cx, ny + 4.5)} Z`;
-    s += yol(d, lg(c, 'by', 0, ny + 3, 0, my + 3, [[0, ac], [1, ko]]), `opacity="${op}" stroke="${ko}" stroke-width="${op < 1 ? 0 : 1}"`);
-    if (op === 1) for (let i = -3; i <= 3; i++) if (i) s += cizgi(`M${P(cx + i * 4.5, ny + 6)} l${P(i * 0.6, 5)}`, ko, 0.9, 0.5);
+  const golgeli = d => yol(d, lg(c, 'sak' + s.length, 0, ey, 0, cy + 10, [[0, ac], [0.4, renk], [1, ko]]), `stroke="${ko}" stroke-width="${r(1.4 * sc)}"`);
+  if (tip === 'keci') s += golgeli(mp(`M${P(cx - mw - 1, my + 5 * sc)} C${P(cx - mw, cy - 4)} ${P(cx - 9 * sc, cy + 6 * sc)} ${P(cx, cy + 7 * sc)} C${P(cx + 9 * sc, cy + 6 * sc)} ${P(cx + mw, cy - 4)} ${P(cx + mw + 1, my + 5 * sc)} C${P(cx + 7 * sc, my + 10 * sc)} ${P(cx - 7 * sc, my + 10 * sc)} ${P(cx - mw - 1, my + 5 * sc)} Z`));
+  else if (tip === 'sakal' || tip === 'biyiksakal') {
+    const d = alan(5 * sc);
+    s += golgeli(d);
+    // sert ışık/gölge bantları ve kıl uçları
+    s += `<g clip-path="${klip(c, 'skk', d)}">${yol(mp(egri([[cx + hw * 0.2, ey], [cx + hw * 0.5, jy], [cx + hw * 0.1, cy + 10], [cx + hw * 1.5, cy + 10, 1], [cx + hw * 1.5, ey, 1]], true)), ko, 'opacity=".55"')}${yol(d, `url(#${pid})`, 'opacity=".5"')}</g>`;
+    let tel = ''; for (let i = 0; i < 14; i++) { const x = cx - hw * 0.75 + i * hw * 0.115, y = Math.abs(x - cx) < mw + 5 ? cy - 2 : jy + 4 - Math.abs(x - cx) * 0.12; tel += `M${P(...g.F(x, y))} L${P(...g.F(x + (x - cx) * 0.03, y + 6 * sc))} `; }
+    s += cizgi(tel, ko, 1.1, 0.55);
   }
+  s += yol(biyikD, lg(c, 'by', 0, ny + 3, 0, my + 3, [[0, ac], [1, ko]]), `stroke="${ko}" stroke-width="${r(1.2 * sc)}"`);
+  s += yol(biyikD, `url(#${pid})`, 'opacity=".4"');
   return s;
 }

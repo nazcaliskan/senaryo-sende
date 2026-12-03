@@ -82,6 +82,18 @@ export function tanimdan2d(def, anahtar, dunya) {
   else if (k) p.kiyafet = yas === 'yasli' ? sec(R, ['hirka', 'elbise', 'hirka', 'balikci']) : sec(R, ['bluz', 'elbise', 'kazak', 'tisort', 'gomlek', 'balikci', 'bluz']);
   else p.kiyafet = yas === 'yasli' ? sec(R, ['yelek', 'hirka', 'kazak', 'gomlek']) : sec(R, ['gomlek', 'kazak', 'tisort', 'mont', 'balikci', 'gomlek']);
   if (itfaiye) { p.kiyafet = 'mont'; }
+  // Modern kıyafetler ve karizmatik duruşlar, baş açısı: ayrı tohumdan (yukarıdaki seçimlerin sırasını bozmaz)
+  const R2 = tohum((dunya || '') + ':' + (anahtar || def.ad || '?') + ':stil');
+  if (yas === 'genc' && !polis && !doktor && !onluk && !kravat) {
+    if (p.kiyafet === 'mont' && !itfaiye && R2() < 0.7) p.kiyafet = 'deri';
+    else if (['tisort', 'kazak'].includes(p.kiyafet) && R2() < 0.45) p.kiyafet = 'kapusonlu';
+    else if (p.kiyafet === 'elbise' && R2() < 0.5) p.kiyafet = 'yazlik';
+    else if (ceket && R2() < 0.35) p.kiyafet = 'deri';
+  }
+  const pz = R2();
+  if (p.poz === 'serbest' || p.poz === 'onde') p.poz = pz < 0.25 ? 'kavus' : pz < 0.45 ? 'cep' : pz < 0.55 ? 'telefon' : p.poz;
+  if (yas === 'yasli' && p.poz === 'telefon') p.poz = 'onde';
+  p.aci = sec(R2, [1, -1, 0, 1, -1]);
   // renkler
   const L = lum(p.ustRenk);
   p.altRenk = sec(R, ['#24242c', '#2c3446', '#3a3430', '#1c1c22', '#4a4038', '#2a3a52']);

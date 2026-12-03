@@ -6,7 +6,7 @@ import { profil, saveProfil } from '../avatar/profil.js';
 import { buildMe } from '../scene/stage.js';
 import { els, $ } from '../ui/dom.js';
 import { showMenu } from '../ui/menu.js';
-import { karakterSVG, VUCUTLAR } from './ciz.js';
+import { karakterSVG, VUCUTLAR, ACILAR } from './ciz.js';
 import { oyuncu2d } from './profil2d.js';
 import { YUZ_BICIM, GOZ_BICIM, BURUN_BICIM, DUDAK_BICIM, KAS_BICIM } from './yuz.js';
 import { SAC_KADIN, SAC_ERKEK } from './sac.js';
@@ -82,7 +82,7 @@ const TABS = [
     chips('Saç modeli', liste(P().cins === 'k' ? SAC_KADIN : SAC_ERKEK), 'sac'); renk('Saç rengi', SAC_RENK, 'sacRenk');
     if (P().cins === 'e') chips('Sakal ve bıyık', [[null, 'Yok'], ['kirli', 'Kirli sakal'], ['biyik', 'Bıyık'], ['keci', 'Keçi sakalı'], ['sakal', 'Sakal']], 'sakal');
   }],
-  ['Vücut', () => { chips('Görünüm', [['k', 'Kadın'], ['e', 'Erkek']], 'cins'); chips('Vücut tipi', liste(VUCUTLAR), 'vucut'); chips('Duruş', liste(DURUSLAR), 'poz'); kaydirici('Boy', 'boy', -1, 1, 0.1); }],
+  ['Vücut', () => { chips('Görünüm', [['k', 'Kadın'], ['e', 'Erkek']], 'cins'); chips('Vücut tipi', liste(VUCUTLAR), 'vucut'); chips('Duruş', liste(DURUSLAR), 'poz'); chips('Baş açısı', [[0, ACILAR[0]], [1, ACILAR[1]], [-1, ACILAR[-1]]], 'aci'); kaydirici('Boy', 'boy', -1, 1, 0.1); }],
   ['Kıyafet', () => {
     chips('Kıyafet', liste(KIYAFETLER).filter(([k]) => P().cins === 'k' || !KIYAFETLER[k].kadin), 'kiyafet');
     const t = KIYAFETLER[P().kiyafet];
@@ -124,7 +124,8 @@ function rastgele() {
     dudakTip: s(Object.keys(DUDAK_BICIM)), sac: s(Object.keys(k ? SAC_KADIN : SAC_ERKEK)), sacRenk: s(SAC_RENK.slice(0, 10)), vucut: s(Object.keys(VUCUTLAR)), boy: Math.round((R() - 0.5) * 12) / 10,
     kiyafet: s(Object.keys(KIYAFETLER).filter(x => !['polis', 'kaptan', 'hasta', 'doktor'].includes(x) && (k || !KIYAFETLER[x].kadin))), ustRenk: s(KIYAFET_RENK), altRenk: s(ALT_RENK.slice(0, 7)),
     gozluk: R() < 0.25 ? s(Object.keys(GOZLUKLER)) : null, kupe: k && R() < 0.6 ? s(Object.keys(KUPELER)) : null, sakal: !k && R() < 0.45 ? s(['kirli', 'biyik', 'keci', 'sakal']) : null,
-    ruj: k && R() < 0.5 ? s(RUJ_RENK.slice(1)) : null, liner: k && R() < 0.4, alt: k ? s(['pantolon', 'etek']) : 'pantolon', yas: R() < 0.8 ? 'genc' : 'orta', sapka: null
+    ruj: k && R() < 0.5 ? s(RUJ_RENK.slice(1)) : null, liner: k && R() < 0.4, alt: k ? s(['pantolon', 'etek']) : 'pantolon', yas: R() < 0.8 ? 'genc' : 'orta', sapka: null,
+    poz: s(Object.keys(DURUSLAR)), aci: s([0, 1, -1])
   });
   ciz(); drawTab();
 }

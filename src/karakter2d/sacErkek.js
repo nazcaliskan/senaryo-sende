@@ -4,6 +4,7 @@
 // kırıklı bir saç çizgisi ve gerçek saç dokusu çıkar.
 import { P, pt, lg, klip, yol, cizgi, egri, serit, tohum } from './temel.js';
 import { mix } from './renk.js';
+import { isikBandi, sacGolge } from './sac.js';
 
 // Tutam tanımı: { k: kök [x,y], u: uç [x,y], w: kök genişliği, b: birinci kıvrım (px, sol normal yönünde), s: ikinci kıvrım, z: uç sivriliği }
 function tutamYol(t) {
@@ -182,7 +183,8 @@ function bukleCiz(c, g, U, kv, r, grad, R) {
 // Ana çizim. katman: 'arka' | 'on'. r: saç renk seti (sac.js).
 export function erkekSacCiz(c, g, p, katman, anahtar, r, U0) {
   // kafa tepesinin üstündeki hacim bastırılır (saç kafaya oturur, kask/topuz gibi yükselmez)
-  const U = (u, v, k) => U0(u, v < 0 ? v * 0.68 : v, k);
+  const bas = anahtar === 'kazinmis' ? 0.3 : anahtar === 'yukari' || anahtar === 'kivircik_e' ? 0.62 : 0.52;
+  const U = (u, v, k) => U0(u, v < 0 ? v * bas : v, k);
   const R = tohum('sac:' + anahtar + ':' + (p.sacRenk || ''));
   const m = M[anahtar](U, R, g.cx);
   const H = g.Hh, cx = g.cx;
@@ -224,7 +226,7 @@ export function erkekSacCiz(c, g, p, katman, anahtar, r, U0) {
     ic += yol(egri(m.kutle, true), lg(c, 'kzg', 0, g.y0 - H * 0.1, 0, g.y0 + H * 0.4, [[0, '#fff', 0.14], [0.4, '#fff', 0], [1, r.cizgi, 0.25]]));
     // saç çizgisi: hafif tırtıklı
     ic += cizgi(egri(m.kutle.slice(9)), r.cizgi, 1.4, 0.35);
-    return s + ic;
+    return s + kubbe(c, g, U0, 0.03, ic);
   }
   if (m.kel) {
     ic += `<ellipse cx="${U(-0.25, 0.06)[0].toFixed(1)}" cy="${U(-0.25, 0.06)[1].toFixed(1)}" rx="${(g.hw * 0.36).toFixed(1)}" ry="${(H * 0.05).toFixed(1)}" fill="#fff" opacity=".3"/>`;
@@ -260,11 +262,20 @@ export function erkekSacCiz(c, g, p, katman, anahtar, r, U0) {
   // parlaklık bandı (kütlenin içine)
   if (m.parla && m.kutle) {
     let pl = '';
-    for (const t of m.parla) { pl += cizgi(egri(t), r.parla, 14, 0.1); pl += cizgi(egri(t), r.parla, 5, 0.16); }
+    for (const t of m.parla) pl += isikBandi(t, r, g.hw * 0.13);
+    pl += sacGolge(g, U, r);
     ic += `<g clip-path="${klip(c, 'egp', egri(m.kutle, true) + ' ' + m.katman.flat().map(t => tutamYol(t).d).join(' '))}">${pl}</g>`;
   }
   if (m.tarak) for (let i = 0; i < 7; i++) { const t = i / 6; ic += cizgi(egri([U(-0.62 + t * 1.24, 0.12), U(-0.55 + t * 1.12, -0.04), U(-0.45 + t * 0.92, -0.2)]), r.cizgi, 1, 0.4); }
   if (m.ayrik) ic += cizgi(egri(m.ayrik), mix(r.cizgi, p._ten || '#c08a62', 0.3), 2, 0.75);
+  // kısa modeller kafatasını sarar: kütle, başın biraz genişletilmiş kubbesine kırpılır (köşeli kask görüntüsü olmaz)
+  const ek = { kisa_e: 0.1, fade: 0.12, yana: 0.11, geri: 0.1, yukari: 0.24, kivircik_e: 0.2 }[anahtar];
+  if (ek !== undefined) ic = kubbe(c, g, U0, ek, ic);
   return s + `<g${sapkaKlip}>${ic}</g>`;
+}
+function kubbe(c, g, U0, ek, ic) {
+  const m0 = U0(0, 0.46), pts = [];
+  for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2, ux = Math.cos(a), uy = Math.sin(a); pts.push([m0[0] + ux * g.hw * (1.1 + ek * 0.3), m0[1] + uy * (uy < 0 ? g.Hh * (0.46 + ek) : g.Hh * 0.8)]); }
+  return `<g clip-path="${klip(c, 'ekb', egri(pts, true))}">${ic}</g>`;
 }
 export const ERKEK_KULAK_KAPALI = new Set(['dalgali_e', 'uzun_e']);

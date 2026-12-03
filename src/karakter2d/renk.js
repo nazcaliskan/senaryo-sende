@@ -27,11 +27,11 @@ export function tenSeti(ten) {
   const L = lum(ten);
   return {
     ana: ten,
-    isik: mix(ten, '#fff6ee', 0.32),
-    golge: mix(mul(ten, [0.8, 0.66, 0.62]), '#5a2030', 0.1),
-    derin: mix(mul(ten, [0.62, 0.46, 0.42]), '#3a1020', 0.12),
-    cizgi: mix(mul(ten, [0.5, 0.34, 0.3]), '#2a0e10', L > 0.5 ? 0.2 : 0.35),
-    allik: L > 0.55 ? '#ff7a7a' : L > 0.35 ? '#d8605a' : '#a8443e',
-    dudak: mix(ten, L > 0.5 ? '#c4505a' : '#7a2a32', L > 0.5 ? 0.5 : 0.42)
+    isik: mix(ten, '#fff3e4', L > 0.6 ? 0.34 : 0.26),
+    golge: mix(mul(ten, [0.8, 0.62, 0.58]), '#6a2038', L > 0.5 ? 0.1 : 0.14),
+    derin: mix(mul(ten, [0.58, 0.4, 0.38]), '#2a0818', 0.22),
+    cizgi: mix(mul(ten, [0.36, 0.22, 0.2]), '#12040a', L > 0.5 ? 0.35 : 0.5),
+    allik: L > 0.55 ? '#f0707a' : L > 0.35 ? '#d0585a' : '#a0403e',
+    dudak: mix(ten, L > 0.5 ? '#b8505a' : '#6a2430', L > 0.5 ? 0.5 : 0.45)
   };
 }

@@ -4,7 +4,7 @@
 //      ruj, far, allik, kirpik, liner, rozet }
 // opt: { ifade: 'notr'|..., kadraj: 'govde'|'portre'|'tam' }
 import { tenSeti, mix, lum, TENLER } from './renk.js';
-import { YUZ_BICIM, kulaklar, bas, gozler, kaslar, burun, agiz, sakal } from './yuz.js';
+import { YUZ_BICIM, kulaklar, bas, gozler, kaslar, burun, agiz, sakal, yuzDonusum } from './yuz.js';
 import { boyunGogus, alt, ust, yakaArka, KIYAFETLER } from './govde.js';
 import { sacCiz, KULAK_ACIK } from './sac.js';
 import { gozluk, kupe, sapka, rozet } from './aksesuar.js';
@@ -16,27 +16,35 @@ export const VUCUTLAR = {
   atletik: { ad: 'Atletik', o: 1.08, g: 1.06, bel: 0.96, kal: 0.97, n: 1.08, kol: 1.12 },
   dolgun: { ad: 'Dolgun', o: 1.05, g: 1.15, bel: 1.32, kal: 1.17, n: 1.12, kol: 1.22 }
 };
+// Baş açısı: önden ya da 3/4 (hafif yana dönük). -1 izleyicinin soluna, 1 sağına bakar.
+export const ACILAR = { 0: 'Önden', 1: '3/4 sağa', '-1': '3/4 sola' };
 export const VARSAYILAN = {
   cins: 'k', vucut: 'orta', boy: 0, ten: TENLER[3], yuz: 'oval', gozTip: 'badem', gozRenk: '#5a3a22', kasTip: 'orta', burunTip: 'duz', dudakTip: 'orta', yas: 'genc',
   sac: 'uzun', sacRenk: '#3e2517', sakal: null, gozluk: null, kupe: null, sapka: null, sapkaRenk: null, kiyafet: 'tisort', ustRenk: '#2f5fa8', altRenk: '#2a2a32', icRenk: '#f2efe8', vurgu: '#8a2030',
-  alt: 'pantolon', poz: 'serbest', ruj: null, far: null, allik: undefined, kirpik: undefined, liner: false, rozet: null
+  alt: 'pantolon', poz: 'serbest', aci: 0, ruj: null, far: null, allik: undefined, kirpik: undefined, liner: false, rozet: null
 };
 
 let sayac = 0;
 
-export function geometri(p) {
+export function geometri(p, yon) {
   const k = p.cins !== 'e', yz = YUZ_BICIM[p.yuz] || YUZ_BICIM.oval, v = VUCUTLAR[p.vucut] || VUCUTLAR.orta;
-  const cx = 250, y0 = 74, Hh = (k ? 176 : 184) * yz.uz, cy = y0 + Hh, ey = y0 + Hh * 0.515;
-  const hw = (k ? 60 : 66) * yz.w * (p.vucut === 'dolgun' ? 1.04 : 1);
-  const ny = ey + Hh * 0.215, my = ny + Hh * 0.118;
-  const sy = cy + (k ? 48 : 50);
-  return {
-    k, cx, y0, Hh, cy, ey, hw, jw: yz.jw * (k ? 0.95 : 1.02), jy: ey + (cy - ey) * yz.jy, cw: yz.cw * (k ? 1 : 1.3) * (p.vucut === 'dolgun' ? 1.2 : 1),
-    ex: hw * 0.44, ew: k ? 17.6 : 16.2, eh: k ? 7.8 : 6.8, ir: k ? 9.9 : 9.1, ny, my, mw: k ? 18.5 : 19.5, nw: k ? 7.6 : 9.2,
-    sy, sw: (k ? 116 : 140) * v.o, nk: (k ? 21 : 28) * v.n, bw: (k ? 100 : 124) * v.g, ww: (k ? 74 : 100) * v.bel, kal: (k ? 116 : 106) * v.kal,
-    belY: 590, dirsekY: 585, bilekY: 772, elBoy: k ? 80 : 88,
-    kol: { u: (k ? 17 : 21) * v.kol, e: (k ? 12.5 : 15.5) * v.kol, f: (k ? 13.5 : 17) * v.kol, w: (k ? 9.2 : 11.2) * v.kol }
+  // Gerçekçi oranlar: baş boyu ~1/6.5 boy, göz hattı başın ortasında, uzun boyun.
+  const cx = 250, sy = k ? 296 : 306, Hh = (k ? 150 : 160) * yz.uz, cy = sy - (k ? 50 : 54), y0 = cy - Hh, ey = y0 + Hh * 0.5;
+  const hw = (k ? 50 : 55) * yz.w * (p.vucut === 'dolgun' ? 1.05 : 1);
+  const ny = ey + Hh * 0.212, my = ny + Hh * 0.098;
+  const sc = hw / 60;
+  const g = {
+    k, cx, y0, Hh, cy, ey, hw, jw: yz.jw * (k ? 0.95 : 1.02), jy: ey + (cy - ey) * yz.jy, cw: yz.cw * sc * (k ? 1 : 1.3) * (p.vucut === 'dolgun' ? 1.2 : 1),
+    ex: hw * 0.42, ew: hw * (k ? 0.235 : 0.22), eh: hw * (k ? 0.092 : 0.082), ir: hw * (k ? 0.122 : 0.112), ny, my, mw: hw * (k ? 0.33 : 0.35), nw: hw * (k ? 0.15 : 0.18),
+    sy, sw: (k ? 116 : 148) * v.o, nk: (k ? 19 : 27) * v.n, bw: (k ? 100 : 128) * v.g, ww: (k ? 74 : 102) * v.bel, kal: (k ? 116 : 106) * v.kal,
+    belY: 590, dirsekY: 585, bilekY: 772, elBoy: k ? 78 : 88,
+    kol: { u: (k ? 17 : 22) * v.kol, e: (k ? 12.5 : 16) * v.kol, f: (k ? 13.5 : 17.5) * v.kol, w: (k ? 9 : 11.2) * v.kol }
   };
+  const a = yon !== undefined ? yon : (+p.aci || 0);
+  g.yon = Math.max(-1, Math.min(1, a));
+  g.don = g.yon * 0.34;
+  yuzDonusum(g);
+  return g;
 }
 
 export function normalize(p0) {
@@ -57,15 +65,42 @@ function konusmaIfadesi(e, i) {
   return Object.assign({}, e, { agiz: Object.assign({}, A, { a, sik: 0, o: 0, g: i === 2 ? Math.max(1.02, A.g * 1.04) : Math.max(0.9, A.g * 0.95), c: A.c * (A.a > 6 ? 1 : 0.7) }) });
 }
 
+// Işık filtresi: koyu dış kontur (siluet), mekân renginde güçlü kenar ışığı (rim, sağ/üst) ve isteğe bağlı ikinci
+// renk (sol kenar, neon/gün batımı karşı ışığı). Kenar ışığı kaynak alfanın kaydırılmış kopyasından farkla bulunur;
+// saç, yüz ve kıyafet aynı ışığı alır. Siluetin dışına hafif ışık taşması (bloom) eklenir.
+function isikFiltresi(c, rim, rimG, rim2, rim2G) {
+  const kenar = (renk, dx, dy, guc, ad) => `<feOffset in="SourceAlpha" dx="${dx}" dy="${dy}" result="o${ad}"/><feComposite in="SourceAlpha" in2="o${ad}" operator="out" result="k${ad}"/>` +
+    `<feGaussianBlur in="k${ad}" stdDeviation="1" result="b${ad}"/><feFlood flood-color="${renk}" flood-opacity="${guc}"/><feComposite in2="b${ad}" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="r${ad}"/>` +
+    `<feGaussianBlur in="k${ad}" stdDeviation="3" result="g${ad}"/><feFlood flood-color="${renk}" flood-opacity="${(guc * 0.28).toFixed(2)}"/><feComposite in2="g${ad}" operator="in"/><feComposite in2="SourceAlpha" operator="out" result="y${ad}"/>`;
+  let f = `<filter id="${c.id}ik" x="-8%" y="-5%" width="116%" height="110%" color-interpolation-filters="sRGB">` +
+    `<feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feFlood flood-color="#0a0610"/><feComposite in2="d" operator="in" result="kt"/>`;
+  const dugum = ['kt'];
+  if (rim) { f += kenar(rim, -5, 2.2, rimG, 1); dugum.push('y1'); }
+  dugum.push('SourceGraphic');
+  if (rim) dugum.push('r1');
+  if (rim2) { f += kenar(rim2, 5, 1.5, rim2G, 2); dugum.splice(1, 0, 'y2'); dugum.push('r2'); }
+  f += `<feMerge>${dugum.map(d => `<feMergeNode in="${d}"/>`).join('')}</feMerge></filter>`;
+  c.defs.push(f);
+}
+
+// Konuşma/göz kırpma görüntülerinin değiştiği yüz bölgesi (dış viewBox koordinatlarında: x, y, w, h).
+// sahne2d yalnızca bu bölgeyi ayrı katman olarak canlı tutar.
+export function yuzKutusu(p0, opt = {}) {
+  const p = normalize(p0), g = geometri(p, opt.yon);
+  const sc = 1 + Math.max(-1, Math.min(1, +p.boy || 0)) * 0.05, X = x => 250 + (x - 250) * sc, Y = y => 1000 + (y - 1000) * sc;
+  const x0 = X(g.cx - g.hw * 1.05), x1 = X(g.cx + g.hw * 1.05), y0 = Y(g.ey - g.Hh * 0.2), y1 = Y(g.cy + 6);
+  return { x: Math.floor(x0), y: Math.floor(y0), w: Math.ceil(x1 - x0) + 1, h: Math.ceil(y1 - y0) + 1 };
+}
+
 export function karakterSVG(p0, opt = {}) {
   const p = normalize(p0);
   const c = { id: 'k' + (++sayac).toString(36) + '_', defs: [] };
-  const g = geometri(p), t = tenSeti(p.ten); g.id = c.id;
-  c.defs.push(`<filter id="${c.id}blr" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>`);
-  // Kenar ışığı (rim light): siluetin sağ ve üst kenarında, mekân ışığının renginde ince parlak şerit.
-  // Kaynak alfanın kaydırılmış kopyasından farkla bulunur; tüm katmanlar (saç, yüz, kıyafet) aynı ışığı alır.
-  const rim = opt.rim === null ? null : (opt.rim || '#fff0dc'), rimG = opt.rimGuc !== undefined ? opt.rimGuc : 0.4;
-  if (rim) c.defs.push(`<filter id="${c.id}rim" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feOffset in="SourceAlpha" dx="-4.5" dy="2" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="k"/><feGaussianBlur in="k" stdDeviation="0.9" result="kb"/><feFlood flood-color="${rim}" flood-opacity="${rimG}"/><feComposite in2="kb" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="r"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="r"/></feMerge></filter>`);
+  if (p.poz === 'omuz' && !(opt.yon !== undefined ? opt.yon : +p.aci)) opt = Object.assign({}, opt, { yon: 1 });
+  const g = geometri(p, opt.yon), t = tenSeti(p.ten); g.id = c.id;
+  // yumuşak gölgeler bulanıklık filtresi yerine radyal gradyanla (rasterleme çok daha hızlı)
+  c.defs.push(`<radialGradient id="${c.id}yg"><stop offset="0" stop-color="#05030a"/><stop offset=".55" stop-color="#05030a" stop-opacity=".7"/><stop offset="1" stop-color="#05030a" stop-opacity="0"/></radialGradient>`);
+  const rim = opt.rim === null ? null : (opt.rim || '#ffd9a8'), rimG = opt.rimGuc !== undefined ? opt.rimGuc : 0.85;
+  isikFiltresi(c, rim, rimG, opt.rim2 || null, opt.rim2Guc !== undefined ? opt.rim2Guc : 0.55);
   const e = IFADELER[opt.ifade] || IFADELER.notr;
   const tanim = KIYAFETLER[p.kiyafet];
   const ustRenk = tanim.sabitRenk && !p._renkSerbest ? tanim.sabitRenk : p.ustRenk;
@@ -95,7 +130,11 @@ export function karakterSVG(p0, opt = {}) {
   on += gozluk(c, g, p.gozluk);
   on += sapka(c, g, p.sapka, p.sapkaRenk);
 
-  const vb = opt.kadraj === 'omuz' ? '60 200 380 320' : opt.kadraj === 'el' ? '300 700 120 200' : opt.kadraj === 'ust' ? '30 200 440 560' : opt.kadraj === 'onizle' ? '50 -14 400 800' : opt.kadraj === 'portre' ? '100 -12 300 352' : opt.kadraj === 'yuz' ? '150 40 200 250' : '0 -30 500 1030';
+  // gövde açısı: 3/4 başta gövde de biraz döner; omuz üstünden bakışta gövde ters yöne döner
+  const gy = p.poz === 'omuz' ? -Math.sign(g.yon || 1) : g.yon * 0.55;
+  const govdeTf = gy ? ` transform="translate(${(250 + gy * 5).toFixed(1)} 0) scale(${(1 - Math.abs(gy) * 0.08).toFixed(3)} 1) translate(-250 0)"` : '';
+  const zemin = `<ellipse cx="${250 + g.yon * 6}" cy="998" rx="${(g.kal + 90).toFixed(0)}" ry="26" fill="url(#${c.id}yg)" opacity=".75"/>`;
+  const vb = opt.kadraj === 'omuz' ? '60 200 380 320' : opt.kadraj === 'el' ? '300 700 120 200' : opt.kadraj === 'ust' ? '40 50 420 560' : opt.kadraj === 'onizle' ? '50 -14 400 800' : opt.kadraj === 'portre' ? '100 -12 300 352' : opt.kadraj === 'yuz' ? '150 40 200 250' : '0 -30 500 1030';
   return `<svg class="k2" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet"><defs>${c.defs.join('')}</defs>` +
-    `<g transform="translate(250 1000) scale(${(1 + Math.max(-1, Math.min(1, +p.boy || 0)) * 0.05).toFixed(3)}) translate(-250 -1000)"><g class="k2-nefes"${rim ? ` filter="url(#${c.id}rim)"` : ''}><g class="k2-bas">${arka}</g><g class="k2-govde">${govde}</g><g class="k2-bas">${yuz}${on}</g></g></g></svg>`;
+    `<g transform="translate(250 1000) scale(${(1 + Math.max(-1, Math.min(1, +p.boy || 0)) * 0.05).toFixed(3)}) translate(-250 -1000)">${zemin}<g class="k2-nefes" filter="url(#${c.id}ik)"><g class="k2-bas">${arka}</g><g class="k2-govde"${govdeTf}>${govde}</g><g class="k2-bas">${yuz}${on}</g></g></g></svg>`;
 }

@@ -1,6 +1,6 @@
 // Saç modelleri. Her model, başa göre normalize koordinatlarla (U(u, v): u yüz yarı genişliği, v baş boyu; v=0 kafa tepesi, v=1 çene)
 // arka katman (vücudun arkasında), ön katman (yüzün üstünde), tel çizgileri ve parlaklık eğrileri döndürür.
-import { P, pt, lg, rg, klip, yol, cizgi, elips, egri } from './temel.js';
+import { P, pt, lg, rg, klip, yol, cizgi, elips, egri, serit } from './temel.js';
 import { mix, koyu, lum, acik } from './renk.js';
 import { erkekSacCiz, ERKEK_MODELLER } from './sacErkek.js';
 
@@ -165,7 +165,7 @@ function modelAl(g, ad) {
 
 export function sacCiz(c, g, p, katman) {
   const ad = p.sac || (g.k ? 'uzun' : 'kisa');
-  const U = (u, v, k) => { const q = [g.cx + u * g.hw * 1.0, g.y0 + v * g.Hh]; if (k) q.push(true); return q; };
+  const U = g.U || ((u, v, k) => { const q = [g.cx + u * g.hw * 1.0, g.y0 + v * g.Hh]; if (k) q.push(true); return q; });
   const r = sacRenkSeti(p.sacRenk || '#2a1b13');
   if (!g.k) { const an = ERKEK_ESLE[ad] || ad; if (ERKEK_MODELLER[an]) return erkekSacCiz(c, g, p, katman, an, r, U); }
   const m = modelAl(g, ad)(U);
@@ -176,7 +176,7 @@ export function sacCiz(c, g, p, katman) {
     if (!m.arka) return '';
     m.arka.forEach((pts, i) => { s += yol(egri(pts, true), dolgu('sa' + i), `stroke="${r.cizgi}" stroke-width="2"`); });
     // arka katmanın iç gölgesi (başın arkası daha koyu)
-    m.arka.forEach((pts, i) => { s += yol(egri(pts, true), lg(c, 'sag' + i, g.cx - g.hw * 1.5, 0, g.cx + g.hw * 1.5, 0, [[0, r.golge, 0.2], [0.35, r.cizgi, 0.55], [0.65, r.cizgi, 0.55], [1, r.golge, 0.3]])); });
+    m.arka.forEach((pts, i) => { s += yol(egri(pts, true), lg(c, 'sag' + i, g.cx - g.hw * 1.5, 0, g.cx + g.hw * 1.5, 0, [[0, r.golge, 0.25], [0.3, r.cizgi, 0.75], [0.7, r.cizgi, 0.75], [0.72, r.cizgi, 0.9], [1, r.cizgi, 0.9]])); });
     if (m.bukle) s += `<g clip-path="${klip(c, 'sab', egri(m.arka[0], true))}">${bukleler(c, g, m.arka[0], r, 'a')}</g>`;
     if (m.arkaTel) {
       let ic = '';
@@ -210,9 +210,10 @@ export function sacCiz(c, g, p, katman) {
   const kid = klip(c, 'sk', m.on.map(pts => egri(pts, true)).join(' '));
   let ic = '';
   // üst kısım ışıklı, alt uçlar koyu
-  ic += `<rect x="${g.cx - g.hw * 2}" y="${g.y0 - H * 0.4}" width="${g.hw * 4}" height="${H * 2.8}" fill="${lg(c, 'sgg', g.cx - g.hw * 1.3, 0, g.cx + g.hw * 1.3, 0, [[0, r.golge, 0.15], [0.3, r.golge, 0], [0.7, r.golge, 0], [1, r.cizgi, 0.45]])}"/>`;
-  for (const t of m.parla) { ic += cizgi(egri(t), r.parla, 16, 0.14); ic += cizgi(egri(t), r.parla, 7, 0.2); ic += cizgi(egri(t.map(q => [q[0], q[1] + 2])), r.parla, 2, 0.45); ic += cizgi(egri(t.map(q => [q[0] + 4, q[1] - 5])), r.parla, 1.2, 0.35); }
-  for (const t of m.tel) { ic += cizgi(egri(t), r.cizgi, 1.8, 0.5); ic += cizgi(egri(t.map(q => [q[0] + 4, q[1] + 1.5])), r.golge, 1.1, 0.45); ic += cizgi(egri(t.map(q => [q[0] - 3, q[1] - 1])), r.isik, 1, 0.3); }
+  // sert gölge (sağ yarı) ve parlak ışık bantları (keskin kenarlı, sivrilen)
+  ic += sacGolge(g, U, r);
+  for (const t of m.tel) { ic += cizgi(egri(t), r.cizgi, 1.6, 0.55); ic += cizgi(egri(t.map(q => [q[0] + 4, q[1] + 1.5])), r.golge, 1.4, 0.5); }
+  for (const t of m.parla) ic += isikBandi(t, r, g.hw * 0.16);
   if (m.ayrik) ic += cizgi(egri(m.ayrik), r.cizgi, 2.2, 0.7);
   if (m.bukle) ic += bukleler(c, g, m.on[0], r, 'o');
   s += `<g clip-path="${kid}">${ic}</g>`;
@@ -220,6 +221,20 @@ export function sacCiz(c, g, p, katman) {
   if (m.orgu) s += orgu(c, g, U, r);
   if (m.ek) s += m.ek(U);
   return s;
+}
+
+// Saç kütlesinin sağ yanında sert kenarlı gölge (ışık soldan)
+export function sacGolge(g, U, r) {
+  return yol(egri([U(0.22, -0.3), U(0.42, -0.1), U(0.62, 0.15), U(0.75, 0.5), U(0.82, 1.0), U(0.9, 2.4, 1), U(2.2, 2.4, 1), U(2.2, -0.4, 1)], true), r.golge, 'opacity=".72"') +
+    yol(egri([U(0.75, 0.1), U(0.95, 0.45), U(1.08, 1.0), U(1.15, 2.4, 1), U(2.2, 2.4, 1), U(2.2, 0.0, 1)], true), r.cizgi, 'opacity=".45"');
+}
+// Işık bandı: eğri boyunca ortası kalın, uçları sivri; keskin kenarlı parlak şerit + ince beyazımsı çekirdek
+export function isikBandi(t, r, w) {
+  const n = t.length; if (n < 2) return '';
+  const a = t[0], d = t[n - 1], b = t[Math.floor((n - 1) / 3)] || a, c2 = t[Math.ceil((n - 1) * 2 / 3)] || d;
+  const B = n > 2 ? [b, c2] : [[a[0] + (d[0] - a[0]) / 3, a[1] + (d[1] - a[1]) / 3], [a[0] + (d[0] - a[0]) * 2 / 3, a[1] + (d[1] - a[1]) * 2 / 3]];
+  return yol(serit(a, B[0], B[1], d, tt => Math.sin(Math.PI * tt) * w, 14), r.parla, 'opacity=".62"') +
+    yol(serit([a[0], a[1] + 1], [B[0][0], B[0][1] + 1], [B[1][0], B[1][1] + 1], [d[0], d[1] + 1], tt => Math.pow(Math.sin(Math.PI * tt), 2) * w * 0.32, 12), mix(r.parla, '#ffffff', 0.45), 'opacity=".7"');
 }
 
 function bukleler(c, g, pts, r, k) {
