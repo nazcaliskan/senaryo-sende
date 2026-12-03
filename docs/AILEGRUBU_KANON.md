@@ -30,7 +30,8 @@ ege, alaz (iliskiler, kalp), selin (iliskiler, kalp: ablanla bağın). 0-5, baş
   kızı Defne ile sevgili. Kalorifer borusuna üç kez vurmak = "balkona çık". Telefonda Defne "Defter" diye kayıtlı.
 - Anneanne (Saniye Hanım): Kuzguncuk'ta yokuşun üstündeki mavi ahşap evde tek başına. Okeyde hile yapar, sesli mesaj
   atar, hiç yazı yazmaz. Sır: okuması zayıf; gizlice halk eğitim merkezinde okuma kursuna gidiyor (açılış 8. bölüm).
-  Evin alt katı çarşaflı, kapalı. Gözü merdivenleri iyi görmüyor (katarakt; 6. bölümde ameliyat konuşulur).
+  Kocası (annenin babası, oyuncunun anneanne tarafından dedesi) HİKMET; kırk yıl önce öldü, alt kat onun odasıydı,
+  gitar ve kolonya onun. (Zafer Karaca babanın babasıdır; ikisi karıştırılmaz.) Evin alt katı çarşaflı, kapalı. Gözü merdivenleri iyi görmüyor (katarakt; 6. bölümde ameliyat konuşulur).
 - Turgut Dayı (annenin kardeşi): müteahhitlere yakın, evi satmak istiyor; "Paylaşmayan kalmasın" mesajları atar.
 - Kayalar (üst kat): Kemal Bey ve ailesi; on iki yıldır Karacalarla küs (balkon saksılarının suyu babanın çamaşırına
   damlıyor, otopark yeri). Kemal Bey'in toptan un dükkânı var (fırının ununu o veriyor: iki baba birbirinden saklıyor).
@@ -139,7 +140,7 @@ dayının kendi evi gidecek ("Annem bilirse kendi evini satar, bana verir"). Ön
 süresince, yaklaşık iki yıl, kendi konutunu kendisi temin eder." Bir hafta süre. Anneannenin sırrı açıldı: okuma
 yazması yok denecek kadar az; dede okurdu; bir yıldır çarşamba akşamları Kuzguncuk ilkokulunda halk eğitim kursu
 (on iki kişi; emekli balıkçı, iki kardeş, eski postacı; anneanne "sondan ikinci"); bastonunu sınıfın kapısında
-bırakır. Mavi defter: A harfleri, ANNE, ZAFER, son sayfada yarım cümle "BEN BU EVİ." Hedefi: Selin'in nikâh
+bırakır. Mavi defter: A harfleri, ANNE, HİKMET, son sayfada yarım cümle "BEN BU EVİ." Hedefi: Selin'in nikâh
 defterine adını kendi yazıp şahit olmak. Alaz kovayı çekti, anlık fotoğrafını oyuncuya verdi; avukat da 14. maddeye
 güldü; Alaz'ın iç cebinde sakladığı fotoğrafların köşesi. Selin: bekârlığa vedanın organizatörü sensin; şart: kimse
 telefona dokunmayacak, "özellikle ben". Gece Sevim Hanım iki aile grubuna yazdı: Almanya'dan gelen zarfı açmış, Ege
@@ -282,7 +283,7 @@ Ege'nin uçağı 23.20 (Berlin: stüdyo + albüm), Alaz'ın 23.40 (Kapadokya kap
 şarkı listesi bıraktı ("Görüldü. Sona.") ve gitti; berlin_kal: albümü alt katta kaydedecek; berlin_sen: iskelede
 karar. kapak_git: Alaz ışıldağı Fethi Bey'e bıraktı, direğe anlık fotoğraf ("Yarın altıyı on iki geçe. Benim yerime
 bak."); kapak_kal; kapak_sen. Alaz'ın sekizinci fotoğrafı (arkasında kısa bir kelime). Anneannenin kurs belgesi
-takvimin yanında. Anneannenin konuşması mavi defterde ("BU YOKUŞU ZAFER İLE ÇIKTIM. ELLİ İKİ YIL ÖNCE. BİR GELİNLİKLE.
+takvimin yanında. Anneannenin konuşması mavi defterde ("BU YOKUŞU HİKMET İLE ÇIKTIM. ELLİ İKİ YIL ÖNCE. BİR GELİNLİKLE.
 AYAĞIMDA TERLİK VARDI... SELİN DE BU YOKUŞU İNECEK. AYAĞINDA SPOR AYAKKABI VAR"); taslağı "TORUNUM DÜZELT" notuyla
 Karacalar Resmi'ye yanlışlıkla attı (okumadim: otuz dört "Okumadım"). Turgut Dayı kırk mum getirdi (dede bahçede kırk
 yıl mum yakarmış); özür: turgut_konus (yarın mikrofonda) / turgut_sus (bu gece annesine) / turgut_yaz (mavi deftere).
@@ -309,3 +310,24 @@ j5 route > j6e iskele (ege>=4 > e_ege) / j6a ışıldak (alaz>=4 > e_alaz) / j6b
 Sonlar (sonlar.js): e_ege "Taraf C" (klasik), e_alaz "Dokuzuncu Kare" (klasik), e_firin "Sabah Dörtte" (sapma),
 e_grup "Grup Yöneticisi" (komik), e_gorudu "Görüldü" (buruk), e_sessiz "Sessize Alındı" (karanlik).
 Mekân notu: koordinatörün eklediği 'ev' mekânı aile evinin salon/mutfak sahnelerinde kullanılıyor (1, 3, 4, 7, 8. bölüm).
+
+## Mantık denetimi (mantık ve sokak dili turu)
+Bulunan ve düzeltilenler:
+- Anneannenin kocası "Zafer" diye anılıyordu (4, 5, 9, 10. bölüm); oysa Zafer Karaca babanın babası, fırının sahibi. Anne ile
+  baba kardeş gibi görünüyordu. Anneannenin kocasının adı HİKMET yapıldı (mavi defter, gitar, konuşma, mum); "Zafer'in fırını",
+  önlük ve Kemal Bey'in veresiye unu babanın babası olarak kaldı. 2. bölüm açılışında "annenin babası, Hikmet dede" diye tanıtıldı.
+- Fethi Bey annenle babanın düğününü "kırk yıl önce" çekmiş diyordu (10. bölüm, üç yer); kanon otuz iki yıl. Düzeltildi.
+- Anneannenin nikâhı 8. bölümde "kırk dokuz yıl önce", 9-10. bölümde "elli iki yıl önce"; elli ikiye eşitlendi.
+- Turgut Dayı "Babam bu bahçede kırk yıl mum yaktı" diyordu ama babası kırk yıl önce, Turgut on yaşındayken ölmüştü.
+  "Her bayram kırk mum yakardı; o öldü, mumlar bitti" yapıldı.
+- Selin'in, kardeşinin lise sevgilisinin ağabeyiyle evlenmesi hiç açıklanmıyordu ve Onur "galiba aynı lisedeydiniz" diyordu.
+  1. bölüme (a5) bir satır eklendi: Selin Onur'la iki yıl önce veteriner kliniğinde tanıştı; evde kimse "Ege" demedi.
+- 1. bölümün ilk satırlarında oyuncunun kim olduğu, nerede yaşadığı ve ne istediği yoktu; a0'a eklendi. Her bölümün açılışı
+  (a0, b0, c0 ... j0) kısaltıldı: ilk 1-3 satırda olay, ardından bir cümlelik "olay şu / hatırlatayım" özeti (ör. 5. bölümde
+  Ege'nin istifası, 6. bölümde kutunun neden açıldığı, 8. bölümde nikâhın ve okuma kursunun ne olduğu, 9. bölümde düğünün neden
+  yokuşta olduğu). Yeni ya da uzun süre görünmeyen kişiler (Kemal Bey, Melahat Hanım, Rıza Usta, Sevim Hanım, Gizem, Muhtar
+  Şükrü) açılışlarda tek cümleyle tanıtıldı.
+- Dil: açılışlar ve sonlar.js kısa, gündelik İstanbul Türkçesiyle yeniden yazıldı (bir satır bir fikir). Kelime alt sınırı 4.000.
+  İkinci tur: 10 bölümün tamamında uzun satırlar cümle sınırından bölündü (bir satır en çok 2 kısa cümle, ~130 harf),
+  noktalı virgüller noktaya çevrildi; "yalnızca"→"sadece", "kez"→"kere", "bu kez"→"bu sefer", karar soruları "Napıyosun?";
+  genç karakterlerin diyaloğunda "Sağ ol", "di mi?", "Bi dakka". Kelime sayıları korunarak 4.000 üstünde kaldı.

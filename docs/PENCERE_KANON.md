@@ -11,7 +11,7 @@ aras, deniz, ege (iliskiler: kalp), nermin (güven). 0-5, başlangıç 2. Koşul
   (babaannesi Saniye Hanım'ın eski dairesi; 11 yaşında son yazını burada geçirdi). İşi, evi, bir ilişkiyi bırakıp geldi.
   Annesi Eskişehir'de (dört saatlik yol). Annenin sesli mesajı 3. bölüm sonuna kadar dinlenmedi.
 - Aras Yalın: karşı bina 3. kat, reklam müzikleri yazar, gece hep aynı yarım şarkıyı ("Karşı") çalar. Lacivert, dirsekleri
-  yamalı hırka. Sağ bileğinde ameliyat izi (11 yaşında bacağı kırıldı, bütün yaz alçıda). O yazın "Karşıdan" imzalı notlarının
+  yamalı hırka. Sağ ayak bileğinde ameliyat izi (11 yaşında bacağı kırıldı, bütün yaz alçıda). O yazın "Karşıdan" imzalı notlarının
   öbür ucu. Buzdolabında oyuncunun çocukken katladığı kâğıt kuş; rafında sarı mandallarla dolu kavanoz. Dedesi Muammer'i
   bakımevinde tutmak için dairesine Ege'nin şirketiyle satış vaadi imzaladı, Telve'nin dükkânının vekili olarak "evet" dedi.
   Üç kere yanıp sönen lamba: iyi geceler (ya da "gel").
@@ -64,7 +64,7 @@ Mevsimler: 4 Ekim (lodos) · 5 Kasım (ilk soğuk) · 6 Aralık (yılbaşı) · 
 
 Gizem: riskli yapı başvurusunu kim yaptı? Çözüm: Kaptan Bayram Bey. Fırtına gecesi (2. bölüm) bodrum su aldı; kolondaki
 çatlağı gördü; ikizler ve herkes için, kimseye söylemeden belediyeye başvurdu (karısı 1999 depreminde Gölcük'te öldü, o
-denizdeydi). Kırmızı ringa: Ege/Defne (şirket), Nermin (Kâmil Bey'in vekili; 6. bölüm sonunda Bayram'ı korumak için
+denizdeydi). Kırmızı ringa: Ege/Defne (şirket), Nermin (Kâmil Bey'in vekili, altı yıldır: Kâmil daireyi aldığı ay vekâlet verdi; 6. bölüm sonunda Bayram'ı korumak için
 yalandan üstlenir), Aras (paraya ihtiyacı var). Kilit deliller (hikâyenin `deliller`i): dilekce (4), catlak (5),
 vekalet (6, ringa), defne_listesi (7, Defne'yi aklar), basvuru_no (8), seyir_defteri (9). 10. bölümde doğru suçlama
 seyir_defteri ya da catlak+basvuru_no ile açılır.
@@ -116,7 +116,7 @@ Aralık. Reklam her yerde çalıyor (Remzi sesini kısar, Hüsnü reklamı sayar
 iki adım, "Nermin'e söyleyin"; ameliyatı bankanın parası ödedi; yeni işaret: lamba bir, bir, bir = özür. Lale'nin Cihangir
 stüdyosu (oda; piyanonun tozunda A ve L): Lale ile Aras on yıl önce bir otobüs durağında öpüşmüştü, Aras ona hiç şarkı
 yazmadı. Banka devam filmini Leylak'ta, gerçek ipte çekmek istiyor; para bilirkişiye. Telve'de Kerem (Deniz'e "ortak" der,
-kırmızı el örgüsü şal verdi). Ege: Kâmil Bey 14 yıl önce Nermin'e vekâlet vermiş (delil vekalet, mavi dosya). Yapay kar çekimi;
+kırmızı el örgüsü şal verdi). Ege: Kâmil Bey altı yıl önce, daireyi aldığı ay Nermin'e vekâlet vermiş (delil vekalet, mavi dosya). Yapay kar çekimi;
 kapıdaki mühür plastik çelengin arkasında. Defne gece yedi numaraya sütlü kahveyle gelir: fırtına sabahı 7.40'ta Lizbon-İstanbul
 uçağındaydı (iniş 8.15; uçuş kartı), fiyat listesini mühürden iki gün sonra hazırladı; "hesap makineleri daha az incinir".
 Annen ve Nermin ayva tatlısı yapar (Nermin annene Nuran der; düğün gecesi lokum, Paşa'nın ninesi). "Saniye'nin vasiyeti"
@@ -203,3 +203,22 @@ aynı sakinler; Telve bir yıl Karaköy'de). Hüsnü kalır. Toplantıdan sonra 
 piyanosu, Nermin'in dantel tacı dugun_plan ise), dilek (iki_not / tek_not / not_yok), son karar (sec_*) ve sonlar.
 Sonlar sonlar.js'de sezona göre yeniden yazıldı (kimlik, ad, ödül, end aynı); p_copcatan ve p_nermin mekânı 'bahce'
 (gül ağacı) oldu; çöpçatan sonunun koşulu iki_not (3. bölümdeki iki_davet artık kullanılmıyor).
+
+## Mantık denetimi (mantık ve sokak dili turu)
+Bulunan ve düzeltilenler:
+- Vekâlet çelişkisi: Kâmil Bey Nermin'e "on dört yıl önce" vekâlet vermiş görünüyordu (6. ve 10. bölüm, yedi yer); oysa 8. bölümde
+  annen daireyi Kâmil Bey'e altı yıl önce satmıştı. Kâmil daireyi almadan vekâlet veremez. Hepsi "altı yıl, daireyi aldığı ay"
+  yapıldı (delil metni zaten "yıllar önce" diyordu).
+- Bodrumun üçüncü anahtarı: Hüsnü "eski yöneticideydi, öleli yirmi yıl oldu" diyordu; ama Nermin kırk bir yıldır yönetici.
+  "Nermin Hanım'dan önceki yöneticideydi, kırk yıl önce; anahtarı dairede bırakmış. Dairesi... bir numara" yapıldı. İpucu
+  (bir numara = Bayram) adil kalıyor; çözüm 1-2 cümlede: fırtına gecesi bodrumu gören Bayram, şafakta herkes için başvurdu.
+- 8. bölümde annen "Saniye Hanım'ın çekmecesinden babaannenin tespihini" getiriyordu (Saniye zaten babaanne); sadeleştirildi.
+- 1. bölümün ilk satırlarında oyuncunun kim olduğu ve neden geldiği yoktu; a1'e eklendi (28 yaş, işi, evi, ilişkiyi bıraktı,
+  babaannenin eski dairesine kiracı). Deniz ve Telve ilk görünüşte tek cümleyle tanıtıldı.
+- 4. bölüm açılışı: annenin üç haftalık mesajındaki "yarın sabah oradayım" ile gece gelişi bağlandı; mühür (riskli yapı, 60 gün)
+  açılışta yeniden söylendi. 5-10. bölüm açılışlarına "hatırlatayım" satırları kondu: Ege kim ve neden iki numarada, şarkı neden
+  reklamda, Nermin neden kapısını açmıyor, defter neden sende, gizem ve Hıdrellez oylaması ne.
+- Dil: bütün bölüm açılışları (a1, b1 ... j1) ve sonlar.js kısa, gündelik dille yeniden yazıldı; dram sahnelerinde argo yok.
+  İkinci tur: 10 bölümün tamamında uzun satırlar cümle sınırından bölündü (bir satır en çok 2 kısa cümle, ~130 harf),
+  noktalı virgüller noktaya çevrildi; "yalnızca"→"sadece", "kez"→"kere", "bu kez"→"bu sefer", karar soruları "Napıyosun?";
+  genç karakterlerin diyaloğunda "Sağ ol", "di mi?", "Bi dakka". Kelime sayıları korunarak 4.000 üstünde kaldı.
