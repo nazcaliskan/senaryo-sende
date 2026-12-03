@@ -1,3 +1,4 @@
+// Not: tema için public/muzik/ altında gerçek kayıt varsa ses.js (kayit.js) onu çalar; buradaki sentez temalar yedektir.
 // Müzik: her tür / ruh hâli için kodla üretilen, katmanlı ve döngüsü fark edilmeyen temalar.
 // Bir tema: tempo, gam, bölümler (A/B akor dizileri, her akor bir ölçü), plan (bölüm sırası) ve her adımda
 // çağrılan cal(c). Motor şunları sağlar:

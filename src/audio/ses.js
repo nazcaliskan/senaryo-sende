@@ -9,6 +9,8 @@ import { MEKANLAR, HAVALAR, SET_ORTAM, disMi, martilar } from './ortam.js';
 import { satirSesi, kararSesi, delilSesi, guvenSesi, mesajGeldiSesi, mesajGittiSesi, odulSesi, bolumSonuSesi } from './arayuz.js';
 import { yankiTepki } from './sentez.js';
 import { anlaticiKonusuyor } from './anlatici.js';
+import { muzikKaydiVar, ortamKaydiVar, muzikKayitKur, ortamKayitKur, kayitDurum, kayitYukle, MUZIK_KAZANC, ORTAM_KAZANC } from './kayit.js';
+import { MUZIK_KAYITLARI, ORTAM_KAYITLARI } from './kayitlar.js';
 
 // Hikâyelerin `tur` alanı -> müzik teması. Listede yoksa anahtar sözcükle tahmin edilir (turTema).
 export const TUR_TEMA = {
@@ -93,14 +95,31 @@ function katmanKapat(kat, sure) {
   if (p.cancelAndHoldAtTime) p.cancelAndHoldAtTime(t); else { const v = p.value; p.cancelScheduledValues(t); p.setValueAtTime(v, t); }
   p.setTargetAtTime(0.0001, t, sure / 4);
   sonenler.add(kat);
+  if (kat.k.kapat) kat.k.kapat();
   setTimeout(() => {
     for (const s of kat.k.kaynaklar || []) { try { s.stop(); } catch (e) { /* zaten durmuş */ } }
     kat.g.disconnect(); sonenler.delete(kat);
   }, sure * 1000 + 800);
 }
-const temaKatmani = (c, m, ad, sure) => katmanAc(c, m, ad, temaKur(ad), m.muzik, sure, temaYanki(ad));
-const mekanKatmani = (c, m, anahtar, sure) => { const [ad, gece] = anahtar.split(':'); return katmanAc(c, m, anahtar, (x, o) => MEKANLAR[ad](x, o, { gece: gece === 'gece' }), m.ortam, sure); };
-const havaKatmani = (c, m, anahtar, sure) => { const [ad, dis] = anahtar.split(':'); return katmanAc(c, m, anahtar, (x, o) => HAVALAR[ad](x, o, { dis: dis === 'dis' }), m.ortam, sure); };
+// Tema: kayıtlı parça varsa onu çalar (yüklenemezse sentez temaya düşer); sentez yolu offline ölçüm (sesOrnekle) için de kullanılır.
+const sentezTemaKatmani = (c, m, ad, sure) => katmanAc(c, m, ad, temaKur(ad), m.muzik, sure, temaYanki(ad));
+const temaKatmani = (c, m, ad, sure) => (muzikKaydiVar(ad)
+  ? katmanAc(c, m, ad, muzikKayitKur(ad, temaKur(ad), { hedef: m.yankiM, miktar: temaYanki(ad) }), m.muzik, sure)
+  : sentezTemaKatmani(c, m, ad, sure));
+// Ortam: deniz, sokak, kafe ve yağmur için gerçek kayıt (yüklenemezse sentez); içeride yağmur boğuk duyulur.
+const mekanKatmani = (c, m, anahtar, sure, sentez = false) => {
+  const [ad, gece] = anahtar.split(':'), yedek = (x, o) => MEKANLAR[ad](x, o, { gece: gece === 'gece' });
+  return katmanAc(c, m, anahtar, !sentez && ortamKaydiVar(ad) ? ortamKayitKur(ad, yedek) : yedek, m.ortam, sure);
+};
+const havaKatmani = (c, m, anahtar, sure, sentez = false) => {
+  const [ad, dis] = anahtar.split(':'), yedek = (x, o) => HAVALAR[ad](x, o, { dis: dis === 'dis' });
+  if (sentez || !ortamKaydiVar(ad)) return katmanAc(c, m, anahtar, yedek, m.ortam, sure);
+  return katmanAc(c, m, anahtar, (x, o) => {
+    if (dis === 'dis') return ortamKayitKur(ad, yedek)(x, o);
+    const lp = x.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400; lp.connect(o);
+    return ortamKayitKur(ad, (y, h) => HAVALAR[ad](y, h, { dis: false }))(x, lp);
+  }, m.ortam, sure);
+};
 
 // İstekten çalınması gereken tema / ortam / hava.
 function istenenTema() {
@@ -233,7 +252,7 @@ export function sesDurum() {
     durum: ctx ? ctx.state : 'yok', istek: { ...istek, istenen: istenenTema(), ...istenenOrtam() },
     katmanlar: [aktif.tema && 'tema:' + aktif.tema.ad, aktif.mekan && 'mekan:' + aktif.mekan.ad, aktif.hava && 'hava:' + aktif.hava.ad,
       ...[...sonenler].map(k => 'kapaniyor:' + k.ad)].filter(Boolean),
-    martiKayit: martilar.length, muzik: mix ? mix.muzik.gain.value : null, efekt: mix ? mix.efekt.gain.value : null,
+    martiKayit: martilar.length, kayit: { ...kayitDurum }, muzik: mix ? mix.muzik.gain.value : null, efekt: mix ? mix.efekt.gain.value : null,
     duck: mix ? mix.duck.gain.value : null, renk: mix ? mix.renk.frequency.value : null, zaman: ctx ? ctx.currentTime : 0
   };
 }
@@ -247,13 +266,18 @@ export async function sesOrnekle(tip, ad, sure = 4, sr = 22050, ops = {}) {
     guvenAz: (x, o, t) => guvenSesi(x, o, t, -1), mesajGeldi: mesajGeldiSesi, mesajGitti: mesajGittiSesi, odul: odulSesi, bolumSonu: bolumSonuSesi };
   const kur = (t, a) => {
     let kat = null;
-    if (t === 'tema' || t === 'gerilim') kat = temaKatmani(c, m, t === 'gerilim' ? 'gerilim' : a, 0.01);
-    else if (t === 'mekan') kat = mekanKatmani(c, m, SET_ORTAM[a] && !MEKANLAR[a] ? SET_ORTAM[a] : a, 0.01);
-    else if (t === 'hava') kat = havaKatmani(c, m, a, 0.01);
+    if (t === 'tema' || t === 'gerilim') kat = sentezTemaKatmani(c, m, t === 'gerilim' ? 'gerilim' : a, 0.01);
+    else if (t === 'mekan') kat = mekanKatmani(c, m, SET_ORTAM[a] && !MEKANLAR[a] ? SET_ORTAM[a] : a, 0.01, true);
+    else if (t === 'hava') kat = havaKatmani(c, m, a, 0.01, true);
     else if (t === 'arayuz') ARAYUZ[a](c, m.arayuz, 0.05);
     if (kat) { kat.g.gain.cancelScheduledValues(0); kat.g.gain.value = 1; kat.k.tick(0, sure); }
   };
-  if (tip === 'karisim') { kur('tema', ad[0]); if (ad[1]) kur('mekan', ad[1]); kur('arayuz', ad[2] || 'odul'); } else kur(tip, ad);
+  if (tip === 'kayit') {   // kayıt, aynı karıştırıcıdan: ad = tema adı (ilk parça) ya da 'ortam:deniz' gibi
+    const [o, oad] = ad.split(':'), ort = o === 'ortam' && ORTAM_KAYITLARI[oad];
+    const b = await kayitYukle(c, ort ? ort.dosya : MUZIK_KAYITLARI[ad][0].dosya), s = c.createBufferSource(), g = c.createGain();
+    g.gain.value = ort ? ORTAM_KAZANC * (ort.kazanc || 1) : MUZIK_KAZANC; s.buffer = b; s.connect(g); g.connect(ort ? m.ortam : m.muzik);
+    s.start(0, ort ? 0 : Math.min(20, b.duration / 4));
+  } else if (tip === 'karisim') { kur('tema', ad[0]); if (ad[1]) kur('mekan', ad[1]); kur('arayuz', ad[2] || 'odul'); } else kur(tip, ad);
   const b = await c.startRendering();
   let top = 0, n = 0, tepe = 0, klip = 0;
   for (let ch = 0; ch < b.numberOfChannels; ch++) { const d = b.getChannelData(ch); for (let i = 0; i < d.length; i++) { const v = d[i]; top += v * v; n++; const a = Math.abs(v); if (a > tepe) tepe = a; if (a >= 0.999) klip++; } }

@@ -3,6 +3,7 @@ import { $ } from './dom.js';
 import { renderWorlds } from './menu.js';
 import { sesDuzey, sesSatir } from '../audio/ses.js';
 import { anlaticiDuzey } from '../audio/anlatici.js';
+import { muzikAtiflari } from '../audio/kayitlar.js';
 
 let kaliteDegisti = () => {};
 export const onKalite = f => { kaliteDegisti = f; };
@@ -23,7 +24,18 @@ function draw() {
     for (const [v, t] of [['2d', 'Çizim (2D)'], ['3d', '3D model']]) { const b = document.createElement('button'); b.textContent = t; if ((ayar.karakter || '2d') === v) b.className = 'sel';
       b.addEventListener('click', () => { if ((ayar.karakter || '2d') === v) return; ayar.karakter = v; putAyar(); location.reload(); }); kb.appendChild(b); } }
 }
+// Müzik atıfları (CC-BY parçalar zorunlu; CC0 parçalar teşekkür olarak), Kapat düğmesinin üstünde.
+function atifEkle() {
+  const kapat = $('ayKapat'); if (!kapat || $('ayAtif')) return;
+  const a = muzikAtiflari(), d = document.createElement('div');
+  d.id = 'ayAtif'; d.className = 'ayar';
+  const sp = document.createElement('span'), b = document.createElement('b'), sm = document.createElement('small');
+  b.textContent = 'Müzik atıfları';
+  sm.textContent = a.ccby.join(' · ') + '. Diğer parçalar (CC0, FreePD.com): ' + a.cc0.join(', ') + '.';
+  sp.append(b, sm); d.appendChild(sp); kapat.before(d);
+}
 export function initAyarlar() {
+  atifEkle();
   $('openAyar').addEventListener('click', () => { draw(); $('ayarlar').classList.add('on'); });
   $('ayGunluk').addEventListener('click', () => { ayar.gunluk = !ayar.gunluk; putAyar(); draw(); });
   for (const [k, id, vid] of DUZEY) $(id).addEventListener('input', e => {

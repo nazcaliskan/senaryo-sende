@@ -1,6 +1,7 @@
 // Ortam sesleri: her mekân için sürekli bir taban (uğultu, dalga, oda tonu, klima) ve rastgele aralıklı olaylar
 // (martı, damla, monitör, araba, kuş, saat, bardak, klavye...). Ayrıca ruh hâline bağlı bir "hava" katmanı
-// (yağmur, ateş, gece cırcır böcekleri). Hepsi kodla üretilir; kayıt yok. Düzeyler bilerek düşük.
+// (yağmur, ateş, gece cırcır böcekleri). Hepsi kodla üretilir. Deniz, sokak, kafe ve yağmur için ses.js önce
+// gerçek kayıt (src/audio/kayit.js, CC0) dener; buradaki reçeteler onların yedeğidir. Düzeyler bilerek düşük.
 // Kurucu: (ctx, out, ops) => { kaynaklar, tick(t0, t1) }. ops: { gece }
 import { rnd, osc, filtre, kazanc, zincir, gurultu, gurultuAn, pembe, vurus, surdur, yanki, panla } from './sentez.js';
 
