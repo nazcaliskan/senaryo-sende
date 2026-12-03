@@ -48,7 +48,7 @@ e_sarp (klasik), e_ilgaz (klasik), e_bos_yatak (buruk), e_firin (sapma), e_fisil
 ## Bölümler
 
 ### 1. Yurtta İlk Gece (bolum1.js) — apartman, oda, bahce, kafe
-Varış, Nurten Abla (pestil), 214, Ekin ve "214 Anayasası" (1: gece dörtte uyanma, 2: Profesör'ü üç günde bir sula, 3: mavi deftere
+Varış, Nurten Abla (pestil), 214, Ekin ve "214 Anayasası" (1: gece yarısı kalkarsam uyanma, 2: Profesör'ü üç günde bir sula, 3: mavi deftere
 dokunma; 4. madde oyuncunun: kendi_kural ise "Kimse kimseye yalan söylemeyecek"). Annenin kuru köftesi ("214 için"). Oryantasyonda
 Su ("gerçekten çok kritik"), Barış ("herkez", sarı kılıf), Ilgaz (kaşında ince yara izi, iki simit), Sarp (Radyo Kuzey 98.4; 214'ü
 duyunca donar). Fısıltı Kutusu ilk gönderi ("Herkez bir şey saklıyor"). Nurten: Ekin hep 23:55 çıkar 06:20 döner, ekmek kokar.
@@ -130,7 +130,7 @@ Fısıltı Kutusu oyuncuya asıl ihbarı yollar (delil dm_dil): "anonim_1903", E
 Kantinde Barış nohutlu pilavla döner, kutunun fotoğrafını kendisinin çektiğini itiraf eder (Fısıltı'yı değil). Akşam Ilgaz ile Sarp tanışır
 ("Sarp. Radyo. Elli beş." / "Ilgaz. Bilgisayar. Sekiz yıl."), peçeteye 03:17. Gece Ekin bir geceliğine 214'te (anahtarı hiç kaybolmamıştı).
 Sabah: dilekçe tamam (vakfa ödeme planı + dekontlar), "Cuma 10:00. Dekanlık. Babamla. Sen de gel." Mavi defter oyuncuda kalır.
-Fısıltı'dan DM: "Yarın gece 03:17'de son gönderim... herkezin sırrı... Durdurmak istersen beni bul."
+Fısıltı'dan DM (salı sabahı): "Perşembe gecesi 03:17'de son gönderim... herkezin sırrı... Durdurmak istersen beni bul."
 Not (test süresi): sonraki bölümlerde önceki bayraklara gönderme az ve tekrar eden bayraklarla yapılmalı (durum uzayı büyüyor).
 
 ### 9. Üçü On Yedi Geçe (bolum9.js) — oda, kafe, bahce, apartman
@@ -154,3 +154,13 @@ yatak (yatak_tut/birak/nurten). Sabah Fırını: "Babama" mektubu ve Haydar Bey'
 Kantinde grup; Barış "Güzel Fısıltılar"ı önerir; Su hesabının adını "su.esenyurt" yapar. Gece 214'te Ekin, Saniye Hanım'ın yorganı,
 Profesör'ün yavrusu "Asistan". Son karar j6 (yalnızca ölçer kapıları): e_sarp (sarp>=4), e_ilgaz (ilgaz>=4), e_firin (ekin>=4),
 e_fisilti (baris>=3), e_bos_yatak ve e_herkes her zaman açık.
+
+## Mantık denetimi
+- Ekin'in 1. kuralı "gece dörtte kalkarım" diyordu ama Nurten Abla her gece 23:55'te çıkıp 06:20'de döndüğünü söylüyor; ikisi çelişiyordu. Kural "gece yarısı kalkarsam uyanma" oldu (bolum1, sonlar e_bos_yatak); Nurten'in sözünden sonra oyuncuya "kütüphaneden ekmek kokusuyla mı dönülür" ipucu satırı eklendi; vize gecesi Ekin'in "bu gece çıkmadığı" açıkça söyleniyor.
+- Su'nun ihbarında "kaydı yok, bahardan beri" yazıyordu ama Su'nun bunu nereden bildiği hiç söylenmemişti. 10. bölümde Su anlatıyor: biyoloji sekreterliğine "Ekin'e not bırakacağım" diye gitti, sekreter kaydın dondurulduğunu söyledi.
+- 5. bölümdeki "vakfa ulaşan ihbar" hiç kapanmıyordu, Su'nun pansiyonu nasıl bildiği de belirsizdi. 10. bölümde Su vakfa aynı sabah mail attığını ve Haydar Bey'i her sabah işe giderken pansiyondan çıkıp iskelede martılara simit atarken gördüğünü söylüyor.
+- Zaman çizelgesi: parti cuma, vapur cumartesi, hastane pazar; ama 8. bölümün sonundaki "yarın gece 03:17" 9. bölümü (perşembe) ertesi güne koyuyordu. Son gönderi mesajı "Perşembe gecesi 03:17" oldu; 9. bölüm "Perşembe, 05:20; pazartesiden beri..." diye açılıyor; Su'nun yarım mesajı "bana birkaç gün ver" diyor. Sıra: 5 pazartesi-salı, 6 çarşamba-cuma, 7 cumartesi, 8 pazar-salı sabahı, 9 perşembe, 10 cuma.
+- 1. bölümün ilk satırlarında oyuncunun kim olduğu (Sivas'tan, İktisat 1), neden orada olduğu (okumaya, yurda yerleşmeye) ve ne istediği (sakin bir ilk yıl) açıkça söyleniyor; Ilgaz "çocukluk arkadaşın" diye tanıtılıyor.
+- Dil turu: anlatıcı kısa, gündelik ("olay şu", "valla", "bi dakka", "ne alaka"); her bölüm ilk üç satırda olayla açılıyor. Kelime alt sınırı 4.000.
+- Ara düzeltmeler: 2. bölümde turnike saati "dörde on üç kala" (03:47) yazıyordu, 04:12'ye ( "dördü on iki geçe") düzeltildi; 4. bölümde Haydar Bey'in "hastane nöbeti" mesajı oyuncu ona doğruyu söylediğinde de çıkıyordu, nötr yapıldı; 8. bölümde Saniye Hanım "kırk yıldır" değil "on yıldır" evden çıkmıyor (7. bölümle uyum).
+- Dil/hız turu 10 bölümün tamamına uygulandı: uzun anlatıcı satırları kısaltıldı ve noktalı virgüller cümleye bölündü, dolgu satırlar atıldı, diyaloglar gündelikleştirildi (bölüm başına ~4.300-4.750 kelime; 1. bölüm 4.026).
