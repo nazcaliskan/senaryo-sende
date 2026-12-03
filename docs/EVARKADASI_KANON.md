@@ -111,7 +111,7 @@ dogru_kayit/ece_konus/kaan_secsin · selim_ort/ece_yuzles/kaan_iceri · telefon_
 salon_kal/cati_kal/umut_sor (Kaan nerede kalıyor) · saniye_sir/kuzen_yalan/pasa_arkadas · balkon_umut/ege_ara/aile_masa.
 Ölçer kaan (güven) eklendi.
 
-### 5. Kırmızı Damga (bolum5.js, 5.010 kelime, 9 karar; oda, avukat_burosu, apartman, kafe)
+### 5. Kırmızı Damga (cuma; bolum5.js, 5.010 kelime, 9 karar; oda, avukat_burosu, apartman, kafe)
 Kaan'ın kayıp ilanı mahalle gruplarında ("Bu çocuk iskelede simit alıyordu"). Noter ihtarnamesi: ihtiyaç nedeniyle 31 Aralık'ta tahliye,
 "kiralananın 4. maddeye aykırı üçüncü kişiye kullandırılması". Tolga'nın kendi evi Fenerbahçe'de havuzlu sitede. Av. Leyla Aksoy (Umut'un
 kuzeni, Moda, turuncu kedi, "Dünyanın en iyi teyzesi" kupası): TÜFE sınırı, ihtiyaç samimi olmalı, kira uyuşmazlığında arabuluculuk dava
@@ -199,3 +199,14 @@ kendini suçlamak), jb2 (İzmir'e valiz), ji (imza).
 Bayraklar: sirala/soru/uzlas_oku · suc_makosen/suc_tanik/suc_kayit/suc_kaan/suc_kendim/imza_kart/imza_not ·
 ozur/anahtar_nevzat/sardunya_madde · kaan_kal/kaan_don/kaan_secer · umut_cay2/ege_kahve/saniye_yardim ·
 izmir_kabul/izmir_ret/anne_gel · son_umut/son_ege/son_toplanti/son_izmir · bavul_topla/bavul_bekle · imza_at/imza_bakma.
+
+## Mantık denetimi (mantık ve sokak dili turu)
+Bulunan sorunlar ve düzeltmeler (bölüm dosyalarına işlendi; düğüm/bayrak/son kimlikleri değişmedi):
+- **Oyuncu kim, ne istiyor (1. bölüm):** açılış atmosferle başlıyordu; oyuncunun kim olduğu, neden orada olduğu yoktu. a00'ın ilk satırları artık: İzmirli, iletişim tasarımı son sınıf, Moda'da kafede yarı zamanlı; kira yarı yarıya Ece'yle; hedef "bir yıl sorunsuz yaşamak", annenin "dön gel" baskısından uzak durmak.
+- **Kavanoz delili adil değildi (1-4):** "kapı dışarıdan bir kez kilitli" ipucu verilip açıklanmıyordu; mutfaktaki kişinin nasıl kaybolduğu belirsizdi. 1. bölümde tek bir kilit kliği duyuluyor (kapi_ac/kayit/umut_cagir yollarında); 4. bölümde Ece açıklıyor: Kaan'a anahtarının kopyasını yaptırdı, Kaan bir kez kilitliyor, Ece iki kez.
+- **Zaman çizelgesi kırıktı (4-6):** 4. bölüm (hastane) perşembe, 5. bölüm ertesi sabah olduğu halde Ege "Perşembe" diyordu; 6. bölüm ise "salı". 5. bölüm artık **cuma**; Ece'nin perşembe şarkısı hastane yüzünden cumaya alındı (bar sahibi). Annenin mesajı "pazartesi gece otobüsü, salı sabah sekizde Harem" oldu; hafta sonu ekran dışında geçiyor, 6. bölüm salı.
+- **5. bölümdeki "salı sabahı" fotoğrafları imkânsızdı:** Tolga'nın gönderdiği iç fotoğraflarda Kaan'ın yeni yatağı/kablosu/ilaç saatleri görünüyordu ama bunlar salıdan sonra oluşmuştu. Fotoğraflar artık "bugün öğlen, siz Leyla'dayken" çekilmiş; kırmızı ipteki kayıp anahtarın burada kullanıldığı açıkça söyleniyor (anahtar delilini bağlıyor).
+- **2. bölümde Saniye'nin saati çelişiyordu:** kayıt 11.12'de, Saniye ise "bir saat önce" (öğleden sonra üç) diyordu. Saniye artık "sabah on bir gibi" diyor ve defterine 11.05 yazıyor; Umut'un mikrofonunun yan dairedeki sesi nasıl aldığı (ortak priz kutusu) açıklandı.
+- **6. bölüm:** Saniye'nin notu hem "Ece uyuyor" hem "ev boştu" diyordu; "ev boş sayılır" oldu. Aynı sahnede yinelenen bir satır silindi; Kaan'ın "yukarı ya da yan kapı ya da salon" gibi belirsiz yerleri sadeleşti.
+- **Küçük çelişkiler:** 7. bölümde "bir hafta önce annenle buluştun" (dündü) düzeltildi; 8. bölümde Kaan'ın "bir ay kanepede" uyuduğu (bir hafta kanepe, üç hafta çatı) ve "kasım sonu" (aralık) düzeltildi; 9. bölümde jüri "yarın" değil pazartesi (arabuluculuktan dört saat sonra), Hülya Hanım "üç gündür" değil "dünden beri"; 9. bölüm sonu "son gece" değil, pazartesiye iki gün var. Nevzat Bey'in kızı Şule 8. bölümün telefonunda adıyla tanıtılıyor.
+- **Dil ve hız:** bütün bölümlerde anlatıcı satırları kısa, gündelik, altyazı gibi yazıldı ("abi", "valla", "olay şu", "napıyosun" ölçüsünde); edebî benzetmeler ve dolgu atıldı; her bölüm ilk üç satırda olayla açılıyor; bölümler 4.000-4.030 kelime.

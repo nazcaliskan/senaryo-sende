@@ -163,7 +163,7 @@ Bora: Hayri'nin 23.40 tanıklığı için tersaneye gidecek; arabası gri, eski 
 "On bir, tersanenin kapısında". Kemal: Hayri'nin karısı dört yıl önce öldü; her akşam Kemal ona bir bardak koyar, içmez;
 Hayri şekersiz içer; Fikret'e utana utana simit ufalar. nazliyi_aradin6: Nazlı akşam "Evdeyim. Yazıyorum." dedi.
 Metin akşam dokuzda vapuru bağlayıp çıktı; Hayri "Ben köşkte kalacağım. Biriyle konuşacağım" dedi.
-Gece: oyuncu 23.40'tan itibaren Karaköy'de bomboş iskelede bekler (bankta çakıyla çizilmiş vapur). 00.20 Metin arar.
+Gece: oyuncu 23.40'tan itibaren Karaköy'de bomboş iskelede bekler (bankta çakıyla çizilmiş vapur). 00.20 Metin taksiden arar (00.17'de Moda'da, oyuncunun kapısındayken tersane bekçisi onu aramıştı; vapuru akşam o bağladığı için numarası bekçide).
 Hasköy tersanesi: Hayri kalasla vapur arasındaki suda bulundu, Metin atlayıp çıkardı (avucu kesildi). Komiser: "Yine
 siz." 23.40'ta Hayri'nin telefonundan 112, bir kadın sesi. 23.05'te giden arama: rehberde "Rıza'nın kızı". Hayri'nin sol
 göğüs cebinin düğmesi açık, cep boş. bilege_baktin: bilekte dört küçük oval ve bir büyük morluk (bilek_izi). koske_baktin:
@@ -318,3 +318,11 @@ Sonlar (sonlar.js, metinler sezona göre yeniden yazıldı; kimlik/ad/ödül/tü
 basar, Sevim vakfı kurar, Kaptan Hayri aklanır, sabah altıda çay bahçesinde iki ve bir şeker), v_kanitsiz Islak İskele,
 v_yanlis Yanlış Manşet, v_kendin Mavi Işıklar, v_sapma Sahne 41 (on bölümlük gerçeklik programı; Hayri de canlı),
 v_komik Fikret Davası.
+
+## Mantık denetimi (mantık ve sokak dili turu)
+Bulunan sorunlar ve düzeltmeler (düğüm, bayrak, delil ve son kimlikleri değişmedi):
+- **Metin aynı anda iki yerde (6-7):** 7. bölümdeki kapıcı kaydına göre Metin pazar gecesi 23.10-00.17 Moda'da, oyuncunun kapısındaydı; ama 6. bölümde 00.20'de Hasköy'den "Ben buradayım" diye arıyor ve Hayri'yi sudan kendisi çıkarıyordu (Moda-Hasköy en az yarım saat). Düzeltme: 00.17'de Metin'i arayan tersane bekçisi (vapuru akşam Metin bağladı, numarası bekçide); Metin 00.20'de oyuncuyu **taksiden** arıyor, Hasköy'e oyuncudan birkaç dakika önce varıyor, polis dalgıç beklerken atlayıp cesedi çıkarıyor. Komiser: ekip 00.00'da karanlıkta kimseyi görememiş, bekçi 00.15'te suda bir şey seçmiş.
+- **Oyuncu kim, neden orada (1. bölüm):** açılışta oyuncunun Kıyı Haber muhabiri olduğu ve isimsiz e-posta yüzünden geldiği ilk satırlarda söylenmiyordu; a1'in 2. satırı artık bunu açıkça söylüyor, Cemal'in kim olduğu tek cümleyle veriliyor.
+- **Bozuk/yanıltıcı cümleler:** 1. bölüm sorgu merkezinde "Dört yüz, dört ayrı sessizlik" → "Dört şüpheli, dört ayrı sessizlik"; 8. bölümde perşembe gecesi "bir hafta önce" değil "beş gün önce".
+- **Hız ve dil:** bütün bölümlerde dolgu atmosfer satırları silindi (bölümler 4.640-5.230 kelime); anlatıcı satırlarındaki edebî noktalı virgüller kısa cümlelere bölündü (ipucu olan alıntılardaki noktalı virgüller, “Son vapur kimseyi beklemez; ...” ve “Kapıyı kilitledim; ...”, olduğu gibi korundu). Gerilim bozulmasın diye argo hafif tutuldu.
+- Kontrol edilip sağlam bulunanlar: zamanlanmış mesaj (23.31/23.50), noktalı virgül ve ilk cümle delillerinin 4-9. bölümlerde önceden verilmesi; 2004 sözleşmesi ve kalem izi zinciri; Kaptan Hayri'nin 23.29 gözlemi ile 23.38'de köşkte görülmesi.
