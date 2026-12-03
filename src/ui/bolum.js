@@ -63,7 +63,7 @@ export function showAcilis(w, ep, oncekiKararlar) {
   } else {
     const t = ilkAnlati(ep, flags, guven);
     $('acEt').style.display = 'none';
-    if (t) { const q = document.createElement('p'); q.className = 'alinti serif'; q.textContent = fmt(t); list.appendChild(q); }
+    if (t) { const q = document.createElement('p'); q.className = 'alinti'; q.textContent = fmt(t); list.appendChild(q); }
   }
   $('acBasla').textContent = sezonlu ? 'Bölümü başlat' : 'Hikâyeyi başlat';
   box.classList.remove('kapan'); box.classList.add('on');

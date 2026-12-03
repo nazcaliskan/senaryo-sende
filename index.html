@@ -12,19 +12,23 @@
 <link rel="icon" type="image/svg+xml" href="./ikon/ikon.svg">
 <link rel="apple-touch-icon" href="./ikon/ikon-180.png">
 <title>Senaryo Sende</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<!-- Yazı tipleri yerel (public/fonts, OFL). Türkçe metin hem latin hem latin-ext dilimini kullanır; ilk ekranın fontları önceden yüklenir. -->
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/anton-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
 <div id="stage"><canvas id="gl"></canvas></div>
 <div id="kadro2d" aria-hidden="true"></div>
 <div id="k2onizle" aria-hidden="true"></div>
 <div class="vignette"></div>
-<div id="fade"><div id="card" class="serif"></div></div>
+<div id="fade"><div id="card" class="f-baslik"></div></div>
 <div id="toast"></div>
 <div id="yukleniyor" role="status" aria-live="polite"><i></i><span>Yükleniyor</span></div>
 <div id="cevrimdisi" role="status">Çevrimdışısın: oynadığın bölümler çalışmaya devam eder.</div>
 <div id="top">
-  <div class="t"><span id="topTur">Etkileşimli dizi</span><b class="serif" id="topAd">Senaryo Sende</b></div>
+  <div class="t"><span id="topTur">Etkileşimli dizi</span><b class="f-dizi" id="topAd">Senaryo Sende</b></div>
   <span><button id="defterBtn" style="display:none">Defter</button> <button id="restart" style="display:none">Baştan</button> <button id="toMenu" style="display:none">Dünyalar</button></span>
 </div>
 
@@ -45,7 +49,7 @@
 
 <div class="overlay" id="menu">
   <div class="menuin">
-    <h1 class="serif">SENARYO <span>SENDE</span></h1>
+    <h1 class="f-baslik">SENARYO <span>SENDE</span></h1>
     <p>Bir dünya seç, başrole geç. Kararlarını sen verirsin; hikâye bildiğin dizi gibi de bitebilir, raydan çıkıp bambaşka bir şeye de dönüşebilir.</p>
     <div class="who"><span>Başrol: <b id="whoAd"></b></span><button id="editProfil">Avatarı düzenle</button><button id="openKol">Koleksiyon</button><button id="openKur">Kurallar</button><button id="openAyar">Ayarlar</button></div>
     <div id="worlds"></div>
@@ -55,7 +59,7 @@
 
 <div class="overlay" id="profil">
   <div class="pcard">
-    <h2 class="serif">Başrol kim?</h2>
+    <h2 class="f-baslik">Başrol kim?</h2>
     <p>Kendini yarat. Hikâyelerde karakterler sana bu adla seslenecek. Modeli parmağınla döndürebilirsin.</p>
     <div class="pust"><button id="pYakin" class="yakinb">Yüze yaklaş</button><button id="pOnizle" class="yakinb">Önizle</button></div>
     <div class="tabs" id="pTabs"></div>
@@ -66,7 +70,7 @@
 
 <div class="overlay" id="kurallar">
   <div class="kolin">
-    <h2 class="serif">Kurallar ve ipuçları</h2>
+    <h2 class="f-baslik">Kurallar ve ipuçları</h2>
     <ol>
       <li>Metne ya da sahneye dokununca hikâye ilerler. Karar anında iki ya da üç seçenek çıkar.</li>
       <li>Kararlar geri alınmaz. Bazıları hemen sonuç verir, bazıları hatırlanır ve bölümler sonra karşına çıkar.</li>
@@ -74,16 +78,16 @@
       <li>Her hikâyenin birden çok sonu var. Her son koleksiyonuna ayrı bir ödül bırakır; bazı ödüller avatarına takılır.</li>
       <li>Hikâye kendiliğinden kaydedilir. Çıkıp sonra geldiğinde kaldığın yerden devam edersin; “Baştan” ile sıfırlarsın.</li>
     </ol>
-    <button id="kurKapat" style="width:100%;margin-top:10px;border:0;border-radius:14px;background:var(--gold);color:#1a1405;font-weight:800;font-size:15px;padding:12px">Anladım</button>
+    <button class="kbtn" id="kurKapat">Anladım</button>
   </div>
 </div>
 
 <div class="overlay" id="kol">
   <div class="kolin">
-    <h2 class="serif">Koleksiyon</h2>
+    <h2 class="f-baslik">Koleksiyon</h2>
     <p id="kolNote"></p>
     <div id="kolList"></div>
-    <button class="ghostb" id="kolKapat" style="width:100%;margin-top:12px;border:0;border-radius:14px;background:var(--gold);color:#1a1405;font-weight:800;font-size:15px;padding:12px">Kapat</button>
+    <button class="kbtn" id="kolKapat">Kapat</button>
   </div>
 </div>
 
@@ -91,7 +95,7 @@
   <div class="endcard sonkart">
     <span class="son-dizi" id="endDizi"></span>
     <span id="endTip">Klasik son</span>
-    <h2 class="serif" id="endAd"></h2>
+    <h2 class="f-baslik" id="endAd"></h2>
     <i class="ac-cizgi" aria-hidden="true"></i>
     <p id="endText"></p>
     <button class="devam-oku" id="endDevam">Devamını oku</button>
@@ -105,7 +109,7 @@
 
 <div class="overlay" id="bolumler">
   <div class="kolin">
-    <h2 class="serif" id="blAd"></h2>
+    <h2 class="f-dizi" id="blAd"></h2>
     <p id="blNot"></p>
     <div class="blist" id="blList"></div>
     <button class="kbtn" id="blKapat">Kapat</button>
@@ -116,7 +120,7 @@
   <div class="ac-ic">
     <span class="ac-dizi" id="acDizi"></span>
     <span class="ac-no" id="acNo"></span>
-    <h2 class="serif ac-ad" id="acAd"></h2>
+    <h2 class="f-baslik ac-ad" id="acAd"></h2>
     <i class="ac-cizgi" aria-hidden="true"></i>
     <div class="ac-ozet"><span class="ac-et" id="acEt">Önceki bölümde…</span><div class="ozet" id="acList"></div></div>
     <button class="ac-basla" id="acBasla">Bölümü başlat</button>
@@ -128,12 +132,12 @@
   <div class="bs-cliff" id="bsCliff" role="button" tabindex="0" aria-label="Bölüm özetine geç">
     <span class="bs-son" id="bsSon"></span>
     <span class="bs-gelet" id="bsGelEt">Gelecek bölümde</span>
-    <p class="serif bs-gel" id="bsGelecek"></p>
+    <p class="f-dizi bs-gel" id="bsGelecek"></p>
     <span class="bs-devam">Bölüm özeti için dokun</span>
   </div>
   <div class="endcard bs-ozet">
     <span class="etiket" id="bsEtiket"></span>
-    <h2 class="serif" id="bsAd"></h2>
+    <h2 class="f-baslik" id="bsAd"></h2>
     <h3>Verdiğin kararlar</h3>
     <div class="ozet" id="bsList"></div>
     <div id="bsIliski"></div>
@@ -145,7 +149,7 @@
 
 <div class="overlay" id="defter">
   <div class="kolin">
-    <h2 class="serif" id="dfAd">Defter</h2>
+    <h2 class="f-baslik" id="dfAd">Defter</h2>
     <div id="dfIliski"></div>
     <div id="dfDelil"></div>
     <button class="kbtn" id="dfKapat">Kapat</button>
@@ -154,7 +158,7 @@
 
 <div class="overlay" id="ayarlar">
   <div class="kolin">
-    <h2 class="serif">Ayarlar</h2>
+    <h2 class="f-baslik">Ayarlar</h2>
     <div class="ayar"><span><b>Günde bir bölüm</b><small>Açıksa bir bölümü bitirince sonraki bölüm ertesi gün açılır.</small></span><button class="anahtar" id="ayGunluk" role="switch" aria-checked="false" aria-label="Günde bir bölüm"></button></div>
     <div class="ayar"><span><b>Görüntü kalitesi</b><small>Otomatik: telefon yavaşlarsa (saniyede 30 karenin altı) hafif modellere geçer.</small></span></div>
     <div class="chips" id="ayKalite"></div>

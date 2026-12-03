@@ -45,7 +45,7 @@ function kart(w, kucuk) {
   for (const k of kp.kisiler) { const im = el('img', 'kk k' + k.i + ' n' + k.n); im.src = k.src; im.alt = ''; im.draggable = false; im.decoding = 'async'; cv.appendChild(im); }
   cv.appendChild(el('span', 'etk tur', kategorisi(w)[0]));
   if (isSeason(w)) cv.appendChild(el('span', 'etk bl', episodesOf(w).length + ' bölüm'));
-  const bs = el('div', 'baslik'); bs.append(el('small', '', w.tur), el('b', 'serif', w.ad)); cv.appendChild(bs);
+  const bs = el('div', 'baslik'); bs.append(el('small', '', w.tur), el('b', 'f-dizi', w.ad)); cv.appendChild(bs);
   const pr = ilerleme(w), alt = el('div', 'alt');
   if (!kucuk) alt.appendChild(el('span', 'd', w.ozet));
   const bar = el('div', 'ilerle'), dol = el('i'); dol.style.width = Math.round(pr.oran * 100) + '%'; bar.appendChild(dol);
@@ -84,6 +84,6 @@ export function renderWorlds() {
   els.worlds.append(el('div', 'raf', 'Hikâyeler'), fl, grid); doldur();
   els.worlds.appendChild(el('div', 'raf', 'Yakında'));
   const yk = el('div', 'grid yakin');
-  for (const t of ['Dönem dizisi', 'Hastane', 'Bilim kurgu', 'Ağa konağı']) { const b = el('div', 'world soon'); b.append(el('b', 'serif', t), el('span', 'd', 'Bu türün hikâyesi yazılıyor.')); yk.appendChild(b); }
+  for (const t of ['Dönem dizisi', 'Hastane', 'Bilim kurgu', 'Ağa konağı']) { const b = el('div', 'world soon'); b.append(el('b', 'f-baslik', t), el('span', 'd', 'Bu türün hikâyesi yazılıyor.')); yk.appendChild(b); }
   els.worlds.appendChild(yk);
 }

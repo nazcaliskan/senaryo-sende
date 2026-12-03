@@ -70,3 +70,18 @@ kestiği anlaşıldığı için (lisans zinciri belirsiz) kullanılmadı. Gerçe
 Dış varlık kullanılmadı. Bütün karakter görselleri (yüz, gözler, saç modelleri, kıyafetler, aksesuarlar, ifadeler)
 `src/karakter2d/` içindeki kodla, parametrik ve katmanlı SVG olarak çalışma anında üretilir; bu kod projenin kendi
 kodudur. Hazır vektör parça, yazı tipi ya da görsel üretim servisi kullanılmadı, dolayısıyla ek lisans yükümlülüğü yoktur.
+
+## Yazı tipleri
+
+Hepsi Google Fonts'tan indirilen, değiştirilmemiş woff2 dilimleri (latin + latin-ext); `public/fonts/` altında yerelden yüklenir
+(çevrimdışı/PWA). Lisans: **SIL Open Font License 1.1** (https://openfontlicense.org). Türkçe glifler (ç ğ ı İ ö ş ü â î û) her birinde
+fontTools ile ve tarayıcıda (Chrome CDP `getPlatformFontsForNode`: yedek fonta düşüş yok) doğrulandı.
+
+| Dosyalar (public/fonts/) | Font | Kaynak | Kullanım (`--font-*` değişkeni) |
+|---|---|---|---|
+| `anton-latin*.woff2` | Anton (Vernon Adams, The Anton Project Authors) | https://fonts.google.com/specimen/Anton | `--font-baslik`: logo, bölüm/son başlıkları, bölüm başlıkları, mekân kartı |
+| `manrope-latin*.woff2` | Manrope, değişken 200-800 (The Manrope Project Authors) | https://fonts.google.com/specimen/Manrope | `--font-metin`: diyalog, anlatı, seçimler, bütün arayüz |
+| `fraunces-latin*.woff2` | Fraunces, değişken (The Fraunces Project Authors) | https://fonts.google.com/specimen/Fraunces | `--font-dizi`: kapaklardaki ve açılıştaki dizi adları |
+
+Telefon (mesajlaşma) ekranı `--font-ui` ile cihazın sistem fontunu kullanır. Elenen adaylar: Bebas Neue (yalnızca büyük harf;
+küçük i ile ı aynı I glifine düştüğü için Türkçe ayrımı kayboluyor), Playfair Display (önceki başlık fontu, okunabilirlik).
