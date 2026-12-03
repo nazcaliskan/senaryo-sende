@@ -23,9 +23,20 @@ const TETIK = /mesaj|yazıyor|yazdı|titriyor|bildirim|grup|sesli|özelden|ekran
 const IPUCU = /mesaj|yazıyor|yazdı(?!ğ)|bildirim|özelden|gönderen|grupta|gruba|grubun|sesli|önizleme|mavi tik|gri tik|titriyor/i;
 const ATLA = /(Gönderen|Adı|adı|yazılmış|yazan|etiketi|başlığı|kayıtlı|Madde \d+|Kural \d+):\s*$/;
 const OYUNCU = /yazıyorsun|yazdın|cevap yazıyorsun|gönderiyorsun|^\s*gönder/i;
-const DURAK = new Set(['Adı', 'Altında', 'Ardından', 'Sonra', 'Mesaj', 'Mesajı', 'Not', 'Gönderen', 'Konu', 'Gündem', 'Madde', 'Kural', 'Yalnızca', 'Bir', 'Ve', 'Ama', 'Önizleme', 'Başlık', 'Dosya', 'Saat', 'Biri', 'Birisi', 'Kimse', 'Herkes', 'Hepsi', 'Yorumlar', 'Grupta', 'Grubun', 'Telefonunda', 'Ekranda', 'Ekranında']);
+const DURAK = new Set(['Adı', 'Altında', 'Ardından', 'Sonra', 'Mesaj', 'Mesajı', 'Not', 'Gönderen', 'Konu', 'Gündem', 'Madde', 'Kural', 'Yalnızca', 'Bir', 'Ve', 'Ama', 'Önizleme', 'Telefon', 'Telefonun', 'Altına', 'Bildirim', 'Başlık', 'Dosya', 'Saat', 'Biri', 'Birisi', 'Kimse', 'Herkes', 'Hepsi', 'Yorumlar', 'Grupta', 'Grubun', 'Telefonunda', 'Ekranda', 'Ekranında']);
 const BUYUK = 'A-ZÇĞİÖŞÜ', KUCUK = 'a-zçğıöşüâîû';
-const AD_SON = new RegExp(`((?:[${BUYUK}][${KUCUK}]+ ){0,1}[${BUYUK}][${KUCUK}]+)(?:’(?:[${KUCUK}]+)(?: yazısı)?| yazıyor| yazdı|, özelden| özelden)?:\\s*$`);
+// "Ad:", "Ad yazıyor:", "Ad’ın mesajı:", "Ad 04:40’ta:" — yönelme ekli ("Ece’ye:") alıcıdır, gönderen değil.
+const AD_SON = new RegExp(`((?:[${BUYUK}][${KUCUK}]+ ){0,1}[${BUYUK}][${KUCUK}]+)(?:’(?!y?[ae]\\b|y?[ae]:)(?:[${KUCUK}]+)(?: (?:yazısı|mesajı|notu))?| yazıyor| yazdı| yazmış| bildirimi|, özelden| özelden| \\d{1,2}[.:]\\d{2}’?[dt][ae])?:\\s*$`);
+// Yüz yüze konuşma işaretleri (tırnak dışı): böyle satırlarda telefon ipucu yoksa "Ad: “…”" balon olmaz.
+const YUZ = new RegExp(`(sesi:|konuşuyor(?:sun)?|diyor(?!sun)|diyebiliyor|gülüş|gülümsüyor|eşikten|anlatıyor|sarılıyor|fısıldıyor|bağırıyor|sesini alçalt|başını (sallıyor|kaldırıp)|saçını)(?![${KUCUK}])`);
+// Telefon dışı yazılar: kâğıt not, ilan, yorum, tabela ... (bunlardaki tırnaklar mesaj değil).
+const YAZI = /yorum|gönderisi|post-it|tabela|ilan|manşet|kâğıd|kalemle|krema|panoya|tabloya|tahtaya|gri yazı/i;
+// Oyuncunun birine yazdığı/attığı satır: "Ekin’e fotoğrafı atıyorsun." — ardından gelen cevaplar o kişiden.
+const ALICI = new RegExp(`([${BUYUK}][${KUCUK}]+(?: [${BUYUK}][${KUCUK}]+)?)’y?[ae] [^.!?]*?(atıyorsun|yazıyorsun|gönderiyorsun|yolluyorsun|soruyorsun)`);
+const CEVAP = /(cevap|yanıt|sonra)[^:“”]{0,20}:\s*$/i;
+// Tırnağın içi "Ad: mesaj" biçimindeyse (bildirim önizlemesi): "Nurten: Gülten sen biliyor muydun?"
+const IC_AD = new RegExp(`^((?:[${BUYUK}][${KUCUK}]+ )?[${BUYUK}][${KUCUK}]+): (.+)$`);
+const SATIR_DUS = /(satır|mesaj|bildirim)[^.:]{0,20}(düşüyor|geliyor|beliriyor)/i;
 const hx = c => '#' + (typeof c === 'number' ? c.toString(16).padStart(6, '0') : String(c || '888').replace('#', ''));
 // Koyu karakter renklerini koyu balon üstünde okunur yapar.
 function okunur(c) {
@@ -52,8 +63,20 @@ function adlar() {
 const kisi = (k, ad) => ({ k, ad, renk: hx(kadro[k].renk) });
 function kimdir(ad) {
   if (!ad) return null;
-  for (const a of adlar()) if (a.ad.toLocaleLowerCase('tr') === ad.toLocaleLowerCase('tr')) return kisi(a.k, a.ad0);
+  const bul = x => { for (const a of adlar()) if (a.ad.toLocaleLowerCase('tr') === x.toLocaleLowerCase('tr')) return kisi(a.k, a.ad0); return null; };
+  const b = bul(ad); if (b) return b;
+  // "Annenden", "Babanın": ekli akraba adı
+  const kok = ad.replace(/(d|t)(a|e)n$|n?(ı|i|u|ü)n$/, ''); if (kok !== ad && kok.length > 2) { const k = bul(kok); if (k) return k; }
+  // grupta daha önce yazan "Nurten Teyze" → "Nurten"
+  const u = uyeler.find(x => x.split(' ')[0] === ad); if (u) return { k: null, ad: u, renk: hashRenk(u) };
   return { k: null, ad, renk: hashRenk(ad) };
+}
+// Gönderen çıkarılamıyorsa: DM'de sohbetin kişisi, grupta grubun adı, genel listede 'Bilinmeyen'.
+function yedek() {
+  if (!aktif) return null;
+  if (aktif.ad === 'Mesajlar') return sonKisi || { k: null, ad: 'Bilinmeyen', renk: hashRenk('Bilinmeyen') };
+  if (aktif.tur === 'dm') return kimdir(aktif.ad);
+  return { k: null, ad: aktif.ad, renk: hashRenk(aktif.ad) };
 }
 const kacis = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Metinde geçen son kadro adı; yönelme eki (’a, ’e, ’ya, ’ye: alıcı) olanlar sayılmaz.
@@ -72,38 +95,84 @@ function metindekiAd(m) {
   }
   return en;
 }
-const YAZAN = new RegExp(`^\\s*([${BUYUK}][${KUCUK}]+(?: [${BUYUK}][${KUCUK}]+)?)(?:’[${KUCUK}]+)? (?:bir mesaj|mesaj|hemen yazıyor|yazıyor|cevap yazıyor)`);
+const YAZAN = new RegExp(`^\\s*([${BUYUK}][${KUCUK}]+(?: [${BUYUK}][${KUCUK}]+)?)(?:’[${KUCUK}]+)?(?: bir mesaj| mesaj|(?: [${KUCUK}][${KUCUK} ,]{0,30}?)? (?:yazıyor|yazmış|yazdı)(?![${KUCUK}]))`);
+// Küçük harfli akraba: "Sonra teyzen sana yazıyor"
+const AKRABA_K = new RegExp(`(?:^|[^${KUCUK}])(teyzen|dayın|halan|amcan|annen|baban|ablan|abin|kardeşin|yengen|eniştem|anneannen)(?: [${KUCUK} ,]{0,30}?)? (?:yazıyor|yazmış|yazdı)(?![${KUCUK}])`);
+// "Ozan’ın mesajında", "Ege’nin son mesajı"
+const SAHIP = new RegExp(`((?:[${BUYUK}][${KUCUK}]+ )?[${BUYUK}][${KUCUK}]+)’n?[ıiuü]n (?:son |ilk |sesli )?(?:mesaj|bildirim)`);
+// Grup sistem satırı: “Burcu Tezel, Deniz adlı kişiyi gruptan çıkardı.”
+const SISTEM = /(ekledi|çıkardı|ayrıldı|katıldı|değiştirdi|oluşturdu)\.?$/;
 const UNVAN = /\s(Teyze|Dayı|Hanım|Bey|Abla|Abi|Amca|Usta|Efendi|Hoca|Yenge|Enişte)$/;
 const FIIL = /(yor|sun|sın|sün|sun|dı|di|du|dü|tı|ti|tu|tü|mış|miş|muş|müş|ken|ca|ce)$/;
 
 // Anlatıcı satırındaki mesaj alıntıları: [{ kim: {ad, renk} | 'ben', t, saat? }]
 export function alintilar(metin, onceki = '') {
-  const out = []; const re = /“([^”]+)”/g; let r, son = 0, sonKim = null, konusma = false;
+  const out = []; const re = /“([^”]+)”/g; let r, son = 0, sonKim = null, konusma = false, yaziMod = false;
+  const disari = metin.replace(/“[^”]*”/g, ' ');
+  const yuz = YUZ.test(disari);
+  const aliciM = disari.match(ALICI), alici = aliciM && kimdir(aliciM[1]);
+  const telIpucu = IPUCU.test(disari) || SATIR_DUS.test(disari);
+  const dmKisi = aktif && aktif.tur === 'dm' && aktif.ad !== 'Mesajlar' ? kimdir(aktif.ad) : null;
   while ((r = re.exec(metin))) {
     const once = metin.slice(son, r.index), sonra = metin.slice(r.index + r[0].length, r.index + r[0].length + 14);
     son = r.index + r[0].length;
-    const t = r[1].trim();
-    if (/^\s*(diyor|diye|der\b|dedi|demişti|deyip|deyince|yazan|yazıyor\.|sorusu|cümlesi|sözü)/i.test(sonra)) { konusma = true; sonKim = null; continue; }
-    if (ATLA.test(once) || /^(\S+ )?yazıyor[.…]*$/i.test(t) || (aktif && t.replace(/[.!]$/, '') === aktif.ad.replace(/[^\p{L}\p{N} ]/gu, '').trim())) { sonKim = null; continue; }
+    let t = r[1].trim();
     const cumle = once.split(/[.!?…]\s+/).pop();
-    const basta = once.trim().length < 3;          // satır alıntıyla başlıyor
-    const ipucu = IPUCU.test(once) || (basta && !out.length && IPUCU.test(onceki));
+    const basta = once.trim().length < 3;          // satır (ya da önceki alıntının hemen ardı) alıntıyla başlıyor
+    // Kâğıt not, ilan, yorum, tabela: telefon mesajı değil (art arda gelen tırnaklar da aynı yazının parçası).
+    if (YAZI.test(once.split(/[.!?…]\s+/).filter(x => x.trim()).pop() || '') || (yaziMod && basta)) { yaziMod = true; sonKim = null; continue; }
+    yaziMod = false;
+    // “Ortak” yazıyor. — satırda telefon ipucu varsa bu bir mesajdır (tabloya/kâğıda yazılan değil).
+    if (/^\s*yazıyor\./i.test(sonra) && telIpucu && !konusma) {
+      const kim = (() => { const a = metindekiAd(cumle); return a && a.k && !a.cikma ? a : null; })();   // "Defne … “Ortak” yazıyor." (sayfada “…” yazıyor değil)
+      if (kim) { sonKim = kim; sonKisi = kim; out.push({ kim, t, saat: null, silindi: false }); }
+      continue;
+    }
+    if (/^\s*(diyor|diye|der\b|dedi|demişti|deyip|deyince|yazan|yazıyor\.|sorusu|cümlesi|sözü)/i.test(sonra)) { konusma = true; sonKim = null; continue; }
+    if (new RegExp(`^[’${KUCUK}]`).test(sonra)) { continue; }   // “her şeyi”si: cümle içi alıntı sözcük
+    if (ATLA.test(once) || /^(\S+ )?yazıyor[.…]*$/i.test(t) || (aktif && t.replace(/[^\p{L}\p{N} ]/gu, '').trim() === aktif.ad.replace(/[^\p{L}\p{N} ]/gu, '').trim()) || SISTEM.test(t)) { sonKim = null; continue; }
+    const yerelIpucu = IPUCU.test(once) || SATIR_DUS.test(once);
+    // Yüz yüze konuşma (gülüş, eşikten, anlatıyor ...) ve telefon ipucu yok: balon değil.
+    if (yuz && !yerelIpucu) { sonKim = null; continue; }
+    // "Normal, sakin, tablo gibi: “…”" — önceki satır mesajı haber verdiyse (fiilsiz giriş: "Arda yanına oturuyor:" değil)
+    const ikiNokta = /:\s*$/.test(once) && !new RegExp(`yor(?![${KUCUK}])`).test(once);
+    const haber = /(yazıyor|yazdı|yazmış|mesaj[^\s.]*|bildirim[^\s.]*|düşüyor|geliyor)[.…:]?\s*$/.test(onceki);
+    const ipucu = yerelIpucu || (!out.length && (basta ? (IPUCU.test(onceki) || SATIR_DUS.test(onceki)) : ikiNokta && haber));
     const saatM = once.match(/(\d{2})[.:](\d{2})/);
     let kim = null;
     const m = once.match(AD_SON);
     if (m) {
       let ad = m[1]; const p = ad.split(' '); if (p.length === 2 && DURAK.has(p[0])) ad = p[1];
+      // "Doğan Bey Antalya’dan:", "Ablan Ankara’dan:" — ’dan eki çoğu zaman yer: ad ondan önce
+      if (/’(d|t)(a|e)n/.test(m[0]) && !kimdir(ad).k) {
+        const onc = once.slice(0, m.index + (p.length === 2 ? p[0].length + 1 : 0)).trim().split(/[.!?…]\s+/).pop();
+        const o = onc && onc.match(new RegExp(`((?:[${BUYUK}][${KUCUK}]+ )?[${BUYUK}][${KUCUK}]+)$`));
+        if (o) ad = o[1].split(' ').filter((w, i) => i || !DURAK.has(w)).join(' ');
+        else if (p.length === 2 && !UNVAN.test(' ' + p[0])) ad = p[0];
+      }
       const bilinen = kimdir(ad);
       if (!DURAK.has(ad) && (bilinen.k || UNVAN.test(' ' + ad) || (ipucu && !FIIL.test(ad)))) kim = bilinen;
     }
+    // Cevap: "Ekin’e fotoğrafı atıyorsun. Bir dakika sonra: “Ne?!”", "Cevap hemen: “Hayır, işteyim.”"
+    if (!kim && CEVAP.test(once) && (alici || (sonKim === 'ben' && dmKisi))) kim = alici || dmKisi;
     if (!kim && (OYUNCU.test(cumle) || /^\s*(gönderiyorsun|yazıyorsun|yazdın|diye yazıyorsun)/i.test(sonra))) kim = 'ben';
-    if (!kim) { const y = cumle.match(YAZAN); if (y && !DURAK.has(y[1])) kim = kimdir(y[1]); }
+    if (!kim) { const y = cumle.match(YAZAN); if (y) { const ad = y[1].split(' ').filter((w, i) => i || !DURAK.has(w)).join(' '); if (ad && !DURAK.has(ad)) kim = kimdir(ad); } }
+    if (!kim) { const y = cumle.match(SAHIP); if (y) { const ad = y[1].split(' ').filter((w, i) => i || !DURAK.has(w)).join(' '); if (ad && !DURAK.has(ad)) kim = kimdir(ad); } }
+    if (!kim) { const y = cumle.match(AKRABA_K); if (y) kim = kimdir(y[1][0].toLocaleUpperCase('tr') + y[1].slice(1)); }
     if (!kim && !konusma) { const a = metindekiAd(once); if (a && a.cikma) kim = a; }
-    if (!kim && basta && t.split(/\s+/).length < 2) continue;
+    // Bildirim önizlemesi: “Nurten: Gülten sen biliyor muydun?”
+    if (!kim && SATIR_DUS.test(once)) {
+      const ic = t.match(IC_AD);
+      if (ic && !DURAK.has(ic[1].split(' ')[0]) && !FIIL.test(ic[1])) { kim = kimdir(ic[1]); t = ic[2].trim(); }
+    }
+    if (!kim && basta && !out.length && t.split(/\s+/).length < 2) continue;
     if (!kim && ipucu && !konusma) {
-      const varsayilan = aktif && aktif.tur === 'dm' ? (aktif.ad === 'Mesajlar' ? sonKisi : kimdir(aktif.ad)) : sonKisi;
+      const varsayilan = dmKisi || sonKisi;
       const sonraAd = sonra.match(new RegExp(`^\\s*([${BUYUK}][${KUCUK}]+)\\.`)), sk = sonraAd && kimdir(sonraAd[1]);
-      kim = (sk && sk.k ? sk : null) || (basta ? ((/yazıyor|yazmaya|basıyor|’(d|t)(a|e)n/.test(onceki) && metindekiAd(onceki)) || (aktif && aktif.tur === 'dm' && aktif.ad !== 'Mesajlar' ? varsayilan : (IPUCU.test(onceki) && metindekiAd(onceki)) || varsayilan)) : (metindekiAd(once) || varsayilan));
+      const gonderdin = /gönder tuşu|mavi tik/.test(onceki) && !/:\s*$/.test(onceki);   // "Sonra basıyor. İki mavi tik." → “…” senin gönderdiğin
+      kim = (sk && sk.k ? sk : null) || (basta && !out.length
+        ? (gonderdin ? 'ben' : (/yazıyor|yazmaya|basıyor|’(d|t)(a|e)n/.test(onceki) && metindekiAd(onceki)) || (dmKisi ? varsayilan : (IPUCU.test(onceki) && metindekiAd(onceki)) || varsayilan))
+        : (metindekiAd(once) || dmKisi || (ikiNokta && !out.length && metindekiAd(onceki)) || sonKisi)) || yedek();
     }
     if (!kim && sonKim && once.trim().length < 40) kim = sonKim;
     if (!kim) continue;
