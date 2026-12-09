@@ -11,10 +11,11 @@ export function fadeThrough(card, mid, hold, done, bekle) {
   let bitti = false; const yaz = setTimeout(() => { if (!bitti) els.fade.classList.add('yukle'); }, 600);
   Promise.resolve(bekle).finally(() => { bitti = true; clearTimeout(yaz); els.fade.classList.remove('yukle'); }).catch(() => {});
   Promise.all([new Promise(r => setTimeout(r, card ? 260 : KARAR)), Promise.resolve(bekle).catch(() => {})]).then(() => {
-    const r = mid();
+    // mid() hata verirse (ör. mekân kurulamadı) karartma yine kalkar: ekran siyah örtü altında kalmaz.
+    let r; try { r = mid(); } catch (e) { console.warn('Geçiş:', e); r = undefined; }
     if (r === null) return;                                    // yerini daha yeni bir geçiş aldı: karartmaya dokunma
     if (r === false) { els.fade.classList.remove('on'); done(false); return; }
-    setTimeout(() => { els.fade.classList.remove('on'); done(true); }, hold);
+    setTimeout(() => { els.fade.classList.remove('on'); try { done(true); } catch (e) { console.warn('Geçiş:', e); } }, hold);
   });
 }
 export function clearFade() { els.fade.classList.remove('on'); }

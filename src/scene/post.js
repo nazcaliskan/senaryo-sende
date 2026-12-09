@@ -5,6 +5,7 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
 import { CopyShader } from 'three/examples/jsm/shaders/CopyShader.js';
+import { hedefAyari, floatCizilir } from './guvenlik.js';
 
 // Görüntü hattı (sinematik): sahne MSAA'lı, derinlik dokulu bir HDR hedefe çizilir; sonra
 //   yüksek kalite: GTAO (ortam kapatma) -> alan derinliği (bokeh, arka plan hafif flu) -> bloom -> son geçiş
@@ -141,8 +142,31 @@ export function postKur(renderer, scene, camera) {
   const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.5, 0.45, 1.0);
   composer.addPass(bloom);
   const son = new ShaderPass(SonGecis); composer.addPass(son);
-  let aoAcik = true, mod = 'yuksek', W = 1, H = 1, PR = 1;
+  let aoAcik = true, mod = 'yuksek', W = 1, H = 1, PR = 1, basamak = 0;
   const ayar = Object.assign({}, VARSAYILAN);
+
+  // Cihazın hedef desteği (bkz. guvenlik.js): kayan noktalı hedefe çizebiliyor mu, RGBA16F için hangi MSAA örnek
+  // sayıları destekleniyor. Desteklenmeyen biçim/örnek sayısı çerçeve tamponunu "incomplete" bırakır: ekran simsiyah olur.
+  const gl = renderer.getContext();
+  const floatRT = floatCizilir(renderer);
+  let ornekDestek = null;
+  try { const v = gl.getInternalformatParameter(gl.RENDERBUFFER, floatRT ? gl.RGBA16F : gl.RGBA8, gl.SAMPLES); if (v && v.length !== undefined) ornekDestek = Array.from(v); } catch (e) { /* bilinmiyor: sınama yakalar */ }
+  // Zincirdeki bütün ara hedefler (sahne, composer, bloom, AO): biçimleri birlikte değişir.
+  function hedefler() {
+    const l = [];
+    for (const o of [sahne, composer, ao, bloom]) for (const k in o) { const v = o[k];
+      if (v && v.isRenderTarget) l.push(v); else if (Array.isArray(v)) for (const x of v) if (x && x.isRenderTarget) l.push(x); }
+    return [...new Set(l)];
+  }
+  let secim = null;
+  function uygula() {
+    secim = hedefAyari({ floatRT, ornekDestek, istenen: mod === 'dusuk' ? 2 : 4, basamak });
+    const tur = secim.tur === 'half' ? THREE.HalfFloatType : THREE.UnsignedByteType;
+    for (const rt of hedefler()) { let d = false;
+      for (const t of rt.textures || [rt.texture]) if (t.type !== tur) { t.type = tur; d = true; }
+      if (rt === sahne.rt && rt.samples !== secim.ornek) { rt.samples = secim.ornek; d = true; }
+      if (d) rt.dispose(); }
+  }
   // UnrealBloomPass kendi içinde yarıya indirir: düşük kalitede çeyrek çözünürlük için yarım boyut verilir
   function bloomBoyut() { const b = mod === 'dusuk' ? 2 : 1; bloom.setSize(Math.max(2, Math.round(W * PR / b)), Math.max(2, Math.round(H * PR / b))); }
   return {
@@ -153,7 +177,16 @@ export function postKur(renderer, scene, camera) {
       dof.uniforms.piksel.value.set(1 / (w * pr), 1 / (h * pr));
     },
     // kalite: 'yuksek' (AO, alan derinliği, kromatik sapma, yarım çözünürlük bloom) | 'dusuk' (yalnızca çeyrek bloom + son geçiş)
-    kalite(k) { mod = k === 'dusuk' ? 'dusuk' : 'yuksek'; sahne.rt.samples = mod === 'dusuk' ? 2 : 4; sahne.rt.dispose(); bloomBoyut(); },
+    kalite(k) { mod = k === 'dusuk' ? 'dusuk' : 'yuksek'; uygula(); bloomBoyut(); },
+    // güvenlik basamağı (guvenlik.js BASAMAKLAR): sınama başarısızsa stage.js bir basamak iner
+    basamak(b) { if (b !== undefined && b !== basamak) { basamak = b; uygula(); } return basamak; },
+    durum() { return Object.assign({ basamak, floatRT, ornekDestek }, secim); },
+    // sahne hedefi gerçekten kurulabiliyor mu (çerçeve tamponu tamam mı)
+    tamamMi() {
+      const onceki = renderer.getRenderTarget();
+      try { renderer.setRenderTarget(sahne.rt); return gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE; }
+      catch (e) { return false; } finally { renderer.setRenderTarget(onceki); }
+    },
     // AO aç/kapat (telefonda kapalı)
     ao(v) { aoAcik = !!v; ao.enabled = aoAcik; },
     // odak uzaklığı (metre): karakterlerin durduğu düzlem

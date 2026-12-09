@@ -5,7 +5,7 @@ import { tickText, advance, goNode, startWorld, startEpisode, restartCurrent, is
 import { WORLDS } from './stories/index.js';
 import { profil, profilVar } from './avatar/profil.js';
 import { openProfil, initCreator } from './avatar/creator.js';
-import { init3d, resize, loadSet, setMood, buildMe, renderFrame, visibleCast, rebuildChars, setKalite, avatarDondur, avatarBirak, cihazGucu, ilkMekan, kaliteAdi, cizimSayaci } from './scene/stage.js';
+import { init3d, resize, loadSet, setMood, buildMe, renderFrame, visibleCast, rebuildChars, setKalite, avatarDondur, avatarBirak, cihazGucu, ilkMekan, kaliteAdi, cizimSayaci, hatDurumu } from './scene/stage.js';
 import { modelleriYukle, modelKalitesi } from './avatar/model.js';
 import { ayar, putAyar } from './engine/progress.js';
 import { els, $, yukleniyorken } from './ui/dom.js';
@@ -93,7 +93,7 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 // Testler ve hata ayıklama için.
-window.__senaryo = { S, loadSet, otoDurum, otoDuraklat, kaliteAdi, cizimSayaci, setMood, get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, guven, state: debugState, visibleCast, modellerHazir, rebuildChars, kaliteUygula, sesDurum, sesOrnekle };
+window.__senaryo = { S, hatDurumu, loadSet, otoDurum, otoDuraklat, kaliteAdi, cizimSayaci, setMood, get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, guven, state: debugState, visibleCast, modellerHazir, rebuildChars, kaliteUygula, sesDurum, sesOrnekle };
 
 // ---------------------------------------------------------------- telefon ve yayın
 
@@ -112,7 +112,7 @@ window.addEventListener('online', cevrim); window.addEventListener('offline', ce
 
 // Çevrimdışı çalışma için service worker (yalnızca derlenmiş sürümde)
 if (import.meta.env.PROD && 'serviceWorker' in navigator) window.addEventListener('load', () => {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(r => r.update && r.update().catch(() => {})).catch(() => {});   // sw.js HTTP önbelleğinden okunmaz: yeni sürüm hemen fark edilir
   const bildir = () => navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({ onbellek: performance.getEntriesByType('resource').map(e => e.name).filter(u => u.startsWith(location.origin)) }));
   bildir(); modellerHazir.then(bildir);
 });

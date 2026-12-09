@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { onbellekliYukleyici, floatCizilir } from './guvenlik.js';
 
 // Mekân varlıkları (Poly Haven, CC0; bkz. ASSETS.md): PBR dokular, HDRI ortam ışığı, modeller.
 // Hepsi önbelleğe alınır; yüklenemeyen varlık mekânı bozmaz, yerine düz renk/boş grup kullanılır.
@@ -11,16 +12,20 @@ const texLoader = new THREE.TextureLoader();
 // Dokular mümkünse ana iş parçacığının dışında çözülür (createImageBitmap): yükleme sırasında takılma olmaz.
 // Safari'nin eski sürümleri ve Firefox seçenekleri tam desteklemez: onlarda klasik yükleyici.
 const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
-const bitmapVar = typeof createImageBitmap !== 'undefined' && !/^((?!chrome|android).)*safari/i.test(ua) && !/firefox/i.test(ua);
-const bmpLoader = bitmapVar ? new THREE.ImageBitmapLoader().setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }) : null;
+const bitmapVar = typeof createImageBitmap === 'function' && !/^((?!chrome|android).)*safari/i.test(ua) && !/firefox/i.test(ua);
+let bmpLoader = bitmapVar ? new THREE.ImageBitmapLoader().setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }) : null;
+// createImageBitmap seçenekleri reddederse (eski motorlar) o dosya ve sonrakiler klasik yükleyiciyle alınır.
 function resimYukle(url) {
   if (!bmpLoader) return texLoader.loadAsync(url);
-  return bmpLoader.loadAsync(url).then(b => { const t = new THREE.Texture(b); t.flipY = false; t.needsUpdate = true; return t; });
+  return bmpLoader.loadAsync(url).then(b => { const t = new THREE.Texture(b); t.flipY = false; t.needsUpdate = true; return t; },
+    () => { bmpLoader = null; return texLoader.loadAsync(url); });
 }
 const gltfLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const hdrLoader = new HDRLoader();
-const cache = new Map();
-const bir = (key, f) => { if (!cache.has(key)) cache.set(key, f().catch(e => { console.warn('Yüklenemedi:', key, e && e.message); return null; })); return cache.get(key); };
+// Her yükleme bitince (başarısız olsa da) dinleyicilere haber verilir: sahne yalnızca değişince çizildiği için stage.js
+// burada yeniden çizim ister (varlikDinle). Böylece geç gelen doku/model/HDRI ekrana mutlaka yansır.
+const bir = onbellekliYukleyici((key, e) => console.warn('Yüklenemedi:', key, e && e.message));
+export const varlikDinle = fn => bir.dinle(fn);
 
 function resim(id, ad, srgb) {
   return bir('t:' + id + ad, () => resimYukle(KOK + 'doku/' + id + '_' + ad + '.webp').then(t => {
@@ -59,7 +64,9 @@ export async function model(id, ayar = {}) {
 
 // HDRI: PMREM ortam haritası.
 let pmrem = null;
+// PMREM kayan noktalı hedeflere çizer: cihaz bunu desteklemiyorsa ortam haritası kullanılmaz (sahne ışıklarla aydınlanır).
 export function hdri(id, renderer) {
+  if (!floatCizilir(renderer)) return Promise.resolve(null);
   if (!pmrem) { pmrem = new THREE.PMREMGenerator(renderer); }
   return bir('h:' + id, () => hdrLoader.loadAsync(KOK + 'hdri/' + id + '.hdr').then(t => { t.mapping = THREE.EquirectangularReflectionMapping; const env = pmrem.fromEquirectangular(t).texture; t.dispose(); return env; }));
 }

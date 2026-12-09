@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { MOODS } from './moods.js';
 import { setModulu } from './sets/index.js';
 import { makeChar } from './character.js';
-import { doku, model, hdri } from './varlik.js';
+import { doku, model, hdri, varlikDinle } from './varlik.js';
+import { CizimBayragi, BASAMAKLAR, sonrakiBasamak, siyahMi, sinamaGecti, zamanAsimi, floatCizilir } from './guvenlik.js';
 import { postKur } from './post.js';
 import { profil } from '../avatar/profil.js';
 import { S, azHareket } from '../engine/state.js';
@@ -23,7 +24,12 @@ import { oyuncu2d } from '../karakter2d/profil2d.js';
 let renderer = null, scene, camera, amb, key, pt, parts, post = null, kalite = 'yuksek';
 const ORTAM_FPS = { yuksek: 30, dusuk: 15 };
 const PIKSEL_SINIRI = { yuksek: 4.2e6, dusuk: 1.0e6 };   // çizilen piksel sayısının üst sınırı (devicePixelRatio buna göre kısılır)
-let kirli = 3, sonCizim = -1, birikenDt = 0, cizimSayisi = 0;
+let sonCizim = -1, birikenDt = 0, cizimSayisi = 0;
+// Yeniden çizim bayrağı (guvenlik.js): yükleme, ruh hâli, kalite ve boyut değişimi kaldırır; çizilen her kare azaltır.
+// Güvenlik ağı devreye girerse (bayrak.surekli) sahne her kare çizilir.
+const bayrak = new CizimBayragi(3);
+let dogrudan = false;          // güvenlik basamağı 'dogrudan': post-processing yok, sahne doğrudan ekrana
+let siyahIzle = 0, siyahSon = 0, hatAdi = 'normal';   // ilk saniyelerde ekranın gerçekten çizildiğini denetleme
 let setGroup = null, setName = null, setAnim = null, setBilgi = {}, setKayit = null;
 const chars = {};                // key -> {g, x, show, s}
 let curMood = MOODS.yali, curSet = 'yali', me = null;
@@ -54,17 +60,80 @@ export function init3d() {
     const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(arr, 3));
     parts = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffd86a, size: 0.05, transparent: true, opacity: 0, depthWrite: false })); scene.add(parts);
     post = postKur(renderer, scene, camera); post.kalite(kalite);
-    resize(); setMood(); return true;
+    resize(); hattiDogrula(); setMood();
+    varlikDinle(() => yenidenCiz(2));                       // geç gelen doku/model/HDRI mutlaka ekrana yansısın
+    cv.addEventListener('webglcontextrestored', () => { if (post) post.kalite(kalite); resize(); hattiDogrula(); yenidenCiz(5); });
+    return true;
   } catch (e) { console.warn(e); renderer = null; return false; }
 }
 
 export function resize() {
-  if (!renderer) return; const w = window.innerWidth, h = window.innerHeight;
+  if (!renderer) return;
+  // iOS ana ekran uygulaması açılırken innerWidth/innerHeight bir an 0 olabilir: 0 boyutlu hedef "incomplete" kalır.
+  const w = Math.max(1, window.innerWidth || cv.clientWidth || screen.width || 1), h = Math.max(1, window.innerHeight || cv.clientHeight || screen.height || 1);
+  sonBoyut = w + 'x' + h;
   renderer.setPixelRatio(pikselOrani());
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 0.8 ? 60 : 44; camera.updateProjectionMatrix();
   if (post) { post.boyut(w, h, renderer.getPixelRatio()); post.ao(kalite !== 'dusuk' && Math.min(w, h) >= 560); }   // telefonda AO kapalı
-  yenidenCiz();
+  yenidenCiz(3);
 }
+let sonBoyut = '';
+
+// ---------------------------------------------------------------- siyah ekran güvenlik ağı (bkz. guvenlik.js)
+
+// Sahneyi o anki hatla çizer: post-processing zinciri ya da (güvenli basamakta) doğrudan ekrana.
+function cizSahne(poz) {
+  if (post && !dogrudan) post.ciz(poz); else renderer.render(scene, camera);
+}
+// Ekran tamponundan (çizimden hemen sonra, aynı görevde) ortadaki bölgeden 3x3 piksel okur.
+function pikselOku() {
+  const gl = renderer.getContext(), w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, px = new Uint8Array(4 * 9), p = new Uint8Array(4);
+  renderer.setRenderTarget(null);
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+    gl.readPixels(Math.floor(w * (0.25 + i * 0.25)), Math.floor(h * (0.25 + j * 0.25)), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, p); px.set(p, (i * 3 + j) * 4);
+  }
+  return px;
+}
+// Hat sınaması: sahne boş ve gri arka planla çizilir, ekranın ortası aydınlık mı bakılır. Hemen ardından gerçek sahne
+// yeniden çizilir (tarayıcı yalnızca görevin son karesini gösterir; gri kare görünmez).
+const SINAMA = new THREE.Color(0.5, 0.5, 0.5);
+function hatSina() {
+  const gizli = []; for (const o of scene.children) if (o.visible) { o.visible = false; gizli.push(o); }
+  const bg = scene.background, env = scene.environment; let px = null;
+  try { scene.background = SINAMA; scene.environment = null; cizSahne(1); px = pikselOku(); }
+  catch (e) { console.warn('Hat sınaması:', e); }
+  finally { scene.background = bg; scene.environment = env; for (const o of gizli) o.visible = true; }
+  try { cizSahne(renderer.toneMappingExposure); } catch (e) { /* bir sonraki karede yeniden denenir */ }
+  return sinamaGecti(px);
+}
+// Hat çalışmıyorsa (ör. RGBA16F/MSAA hedefi desteklenmiyor) çalışana kadar bir basamak iner.
+function hattiDogrula() {
+  if (!renderer) return true;
+  if (!post) { dogrudan = true; return hatSina(); }
+  for (let i = 0; i < BASAMAKLAR.length; i++) {
+    dogrudan = post.durum().dogrudan;
+    if ((dogrudan || post.tamamMi()) && hatSina()) { hatAdi = BASAMAKLAR[post.basamak()]; return true; }
+    const b = post.basamak(); if (b >= BASAMAKLAR.length - 1) break;
+    console.warn('Çizim hattı çalışmıyor (' + BASAMAKLAR[b] + '), daha güvenli hatta geçiliyor:', BASAMAKLAR[sonrakiBasamak(b)], post.durum());
+    post.basamak(sonrakiBasamak(b));
+  }
+  dogrudan = post.durum().dogrudan; hatAdi = BASAMAKLAR[post.basamak()]; yenidenCiz(3);
+  return false;
+}
+// Son çare: yeni mekân gösterildikten 3 sn sonra ekran hâlâ simsiyahsa hat yeniden sınanır (bozuksa çalışana kadar
+// inilir), hafif kaliteye geçilir ve sahne her kare çizilir.
+function siyahaKarsi(px) {
+  siyahIzle = 0;
+  if (!siyahMi(px)) return;
+  console.warn('Ekran 3 sn sonra hâlâ siyah: güvenli kalite ve sürekli çizim.', post && post.durum());
+  hattiDogrula();
+  if (kalite !== 'dusuk') setKalite('dusuk');
+  bayrak.surekli = true; yenidenCiz(5);
+}
+// Yeni mekân ekrana gelince 3 sn sonra bir kez okunur.
+function siyahIzlemeBaslat() { siyahIzle = performance.now(); siyahSon = siyahIzle + 3000; }
+// Testler ve hata ayıklama için: çizim hattının durumu.
+export const hatDurumu = () => Object.assign({ hat: hatAdi, dogrudan, surekli: bayrak.surekli }, post ? post.durum() : {});
 
 // Piksel yoğunluğu: kaliteye göre üst sınır (yüksek 2, hafif 1,25) ve toplam piksel sınırı (4K ekranlarda da akıcı).
 function pikselOrani() {
@@ -94,7 +163,7 @@ function golgeAyarla() {
   const sz = dusuk ? 1024 : 2048; key.shadow.mapSize.set(sz, sz); if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; }
 }
 // Sahnenin yeniden çizilmesini ister (n kare).
-export function yenidenCiz(n = 2) { kirli = Math.max(kirli, n); if (renderer && !renderer.shadowMap.autoUpdate) renderer.shadowMap.needsUpdate = true; }
+export function yenidenCiz(n = 2) { bayrak.iste(n); if (renderer && !renderer.shadowMap.autoUpdate) renderer.shadowMap.needsUpdate = true; }
 export const cizimSayaci = () => cizimSayisi;
 
 // Oyuncunun kendi avatarı (menüde ve avatar ekranında görünür).
@@ -137,10 +206,10 @@ async function derle(grup, env) {
   if (!renderer.compileAsync || !post) return;
   const oncekiEnv = scene.environment, onceki = renderer.getRenderTarget();
   try {
-    scene.environment = env || null; renderer.setRenderTarget(post.hedef());
+    scene.environment = env || null; renderer.setRenderTarget(dogrudan ? null : post.hedef());
     const p = renderer.compileAsync(grup, camera, scene);
     renderer.setRenderTarget(onceki); scene.environment = oncekiEnv;
-    await Promise.race([p, bekle(2500)]);
+    await zamanAsimi(p, 2500);                 // bazı sürücülerde söz hiç çözülmez: mekân yine de gösterilir
   } catch (e) { renderer.setRenderTarget(onceki); scene.environment = oncekiEnv; }
 }
 
@@ -150,12 +219,16 @@ let setIstek = 0;
 export function ilkMekan(name) { if (renderer && !setIstek && !setName) loadSet(name); }
 export function loadSet(name) {
   const same = setName === name; curSet = name;
-  if (!renderer || same) return Promise.resolve();
+  if (!renderer) return Promise.resolve();
+  // Ekrandaki mekân yeniden istendi: bekleyen başka bir yükleme iptal edilir, tuval gizli kalmaz.
+  if (same) { if (cv.classList.contains('bekliyor')) { setIstek++; cv.classList.remove('bekliyor'); goster = false; } yenidenCiz(); return Promise.resolve(); }
   const istek = ++setIstek;
   // Mekân hazır değilse tuval gizlenir (arkada ruh hâlinin rengi görünür); hazır olunca yumuşakça belirir.
-  if (!hazirlar.has(name)) cv.classList.add('bekliyor');
+  // Yükleme takılsa ya da başarısız olsa da tuval en geç 4 sn sonra yeniden görünür.
+  if (!hazirlar.has(name)) { cv.classList.add('bekliyor'); setTimeout(() => { if (istek === setIstek) { cv.classList.remove('bekliyor'); yenidenCiz(); } }, 4000); }
   return setHazirla(name).then(k => {
-    if (!k || istek !== setIstek) return;
+    if (istek !== setIstek) return;
+    if (!k) { cv.classList.remove('bekliyor'); yenidenCiz(); return; }
     if (setGroup) scene.remove(setGroup);
     setGroup = k.grup; setAnim = k.anim; setBilgi = k.bilgi; scene.add(setGroup); setName = name; setKayit = k;
     scene.environment = k.bilgi.env || null;
@@ -163,8 +236,8 @@ export function loadSet(name) {
     scene.background = k.bilgi.gok ? null : new THREE.Color(curMood.bg);
     const sis = k.bilgi.sis || [18, 60]; scene.fog.near = sis[0]; scene.fog.far = sis[1];
     key.position.fromArray(k.bilgi.isikYon || [4, 8, 6]);
-    yenidenCiz(3); goster = true;
-  });
+    yenidenCiz(3); goster = true; siyahIzlemeBaslat();
+  }, e => { console.warn(e); if (istek === setIstek) { cv.classList.remove('bekliyor'); yenidenCiz(); } });
 }
 let goster = false;   // yeni mekânın ilk karesi çizilince tuval görünür olur
 
@@ -172,7 +245,7 @@ let goster = false;   // yeni mekânın ilk karesi çizilince tuval görünür o
 // malzemelere (roughness < 0.45, metal ya da userData.prob) yerel ortam haritası olarak verilir. Model malzemeleri
 // mekânlar arasında paylaşıldığı için kopyalanır; mekânın kendi malzemeleri yerinde değiştirilir.
 function probCek(k) {
-  if (kalite === 'dusuk') { k.prob = true; return; }        // hafif kalitede prob yok: parlak yüzeyler HDRI'ı yansıtır
+  if (kalite === 'dusuk' || dogrudan || !floatCizilir(renderer)) { k.prob = true; return; }   // hafif kalitede (ya da güvenli hatta) prob yok
   const boy = 256;
   const rt = new THREE.WebGLCubeRenderTarget(boy, { type: THREE.HalfFloatType });
   const cc = new THREE.CubeCamera(0.05, 300, rt); cc.position.fromArray(k.bilgi.prob || [0, 1.5, -1.5]); cc.updateMatrixWorld(true);
@@ -219,7 +292,7 @@ export function avatarYakin(v) { yakin = v === undefined ? !yakin : v; return ya
 export function setKalite(k) {
   const degisti = k !== kalite; kalite = k; S.kalite = k; document.documentElement.classList.toggle('hafif', k === 'dusuk'); if (!renderer) return;
   if (post) post.kalite(k);
-  golgeAyarla(); resize();
+  golgeAyarla(); resize(); if (degisti) hattiDogrula();
   // Kurulmuş mekânlar eski kaliteyle (yansıma, su) kurulmuştur: önbellek boşaltılır, ekrandaki mekân yeniden kurulur.
   if (degisti && kurulu.size) {
     kurulu.clear(); hazirlar.clear();
@@ -247,7 +320,7 @@ export function setMood(name) {
   if (k2Aktif()) kadro2dTon(name && name !== 'normal' ? name : null);
   // Tuvalin arkası: mekân yüklenirken (ya da WebGL yoksa) ruh hâlinin rengi görünür.
   stage.style.background = 'linear-gradient(#' + curMood.bg.toString(16).padStart(6, '0') + ', #0b0a0f)';
-  yenidenCiz();
+  yenidenCiz(3);
 }
 
 // ---------------------------------------------------------------- kare
@@ -278,6 +351,7 @@ const yak = (a, b) => Math.abs(a - b);
 // Her karede çağrılır; sahne yalnızca gerektiğinde çizilir. Çizildiyse true döner (kare hızı ölçümü için).
 export function renderFrame(t, dt) {
   if (!renderer) return false;
+  if (window.innerWidth + 'x' + window.innerHeight !== sonBoyut && window.innerWidth > 0 && window.innerHeight > 0) resize();   // kaçırılan boyut değişimi
   const m = curMood, k = Math.min(1, dt * (m.hiz || 2.5));   // hiz: ruh hâli geçişinin hızı
   // ruh hâli geçişi: hedefe yaklaşırken değişim ölçülür (oturunca çizim durur)
   let fark = 0;
@@ -359,7 +433,8 @@ export function renderFrame(t, dt) {
 
   // Çizim kararı: geçiş/kamera hareketi/3D karakter varsa her kare; yalnızca mekânın küçük animasyonları varsa ORTAM_FPS ile.
   birikenDt += dt;
-  const hareket = kirli > 0 || fark > 0.002 || kamFark > 0.0015 || dollyT >= 0 || canli || S.creating || !!S.debugCam;
+  const siyahSirasi = !!siyahIzle && performance.now() >= siyahSon;   // 3 sn doldu: denetim için bir kare çizilsin
+  const hareket = bayrak.gerekli || siyahSirasi || fark > 0.002 || kamFark > 0.0015 || dollyT >= 0 || canli || S.creating || !!S.debugCam;
   // hafif kalitede mekân animasyonu (su, perde, lamba titremesi) için çizilmez: sahne oturunca tamamen durur; yalnızca
   // ruh hâlinin parçası olan yağmur/toz, alev ve disko ışığı düşük kare hızıyla sürer.
   const ortam = (!!setAnim && kalite !== 'dusuk') || parts.material.opacity > 0.02 || !!m.disko || !!m.alev;
@@ -370,8 +445,12 @@ export function renderFrame(t, dt) {
   if (parts.material.opacity > 0.02) { const p = parts.geometry.attributes.position; for (let i = 0; i < p.count; i++) { let y = m.yagis ? p.getY(i) - adt * (5 + (i % 5)) : p.getY(i) + adt * (0.25 + (i % 5) * 0.08); if (y > 4.6) y = 0; if (y < 0) y = 4.6; p.setY(i, y); p.setX(i, p.getX(i) + (m.yagis ? adt * 0.4 : Math.sin(t + i) * adt * 0.1)); if (p.getX(i) > 5.5) p.setX(i, -5.5); } p.needsUpdate = true; }
   if (setAnim) setAnim(t, m, adt);
   if (!renderer.shadowMap.autoUpdate && (hareket && (fark > 0.002 || canli))) renderer.shadowMap.needsUpdate = true;
-  if (post) { post.odak(camera.position.distanceTo(camL) + 0.6); post.ciz(renderer.toneMappingExposure); } else renderer.render(scene, camera);
-  if (kirli > 0) kirli--;
+  if (post) post.odak(camera.position.distanceTo(camL) + 0.6);
+  try { cizSahne(renderer.toneMappingExposure); }
+  catch (e) { console.warn('Çizim hatası:', e); if (post && post.basamak() < BASAMAKLAR.length - 1) { post.basamak(sonrakiBasamak(post.basamak())); dogrudan = post.durum().dogrudan; } yenidenCiz(3); }
+  // yeni mekân gösterildikten 3 sn sonra: ekran gerçekten çiziliyor mu (9 piksel, bir kez)
+  if (siyahSirasi && setKayit && !goster) { try { siyahaKarsi(pikselOku()); } catch (e) { siyahIzle = 0; } }
+  bayrak.cizildi();
   cizimSayisi++;
   if (goster && setName === curSet) { goster = false; cv.classList.remove('bekliyor'); }
   return true;
