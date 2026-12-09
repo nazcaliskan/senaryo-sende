@@ -19,6 +19,7 @@ let ornekT = 0;
 function draw() {
   $('ayGunluk').setAttribute('aria-checked', ayar.gunluk ? 'true' : 'false');
   $('ayOto').setAttribute('aria-checked', ayar.oto !== false ? 'true' : 'false');
+  const sb = $('aySeslendirme'); if (sb) sb.setAttribute('aria-checked', ayar.seslendirme !== false ? 'true' : 'false');
   const hb = $('ayHiz'); hb.textContent = '';
   for (const [v, t] of HIZLAR) { const b = document.createElement('button'); b.textContent = t; if ((ayar.hiz || 'normal') === v) b.className = 'sel';
     b.addEventListener('click', () => { ayar.hiz = v; putAyar(); draw(); }); hb.appendChild(b); }
@@ -27,8 +28,8 @@ function draw() {
   for (const [v, t] of KALITE) { const b = document.createElement('button'); b.textContent = t; if (ayar.kalite === v) b.className = 'sel';
     b.addEventListener('click', () => { ayar.kalite = v; if (v !== 'otomatik') ayar.otoSonuc = null; putAyar(); draw(); kaliteDegisti(); }); box.appendChild(b); }
   const kb = $('ayKarakter'); if (kb) { kb.textContent = '';
-    for (const [v, t] of [['2d', 'Çizim (2D)'], ['3d', '3D model']]) { const b = document.createElement('button'); b.textContent = t; if ((ayar.karakter || '2d') === v) b.className = 'sel';
-      b.addEventListener('click', () => { if ((ayar.karakter || '2d') === v) return; ayar.karakter = v; putAyar(); location.reload(); }); kb.appendChild(b); } }
+    for (const [v, t] of [['2d', 'Çizim (2D)'], ['3d', '3D model']]) { const b = document.createElement('button'); b.textContent = t; const simdi = ayar.karakter === '2d' && ayar.karakterSecim ? '2d' : '3d'; if (simdi === v) b.className = 'sel';
+      b.addEventListener('click', () => { if (simdi === v) return; ayar.karakter = v; ayar.karakterSecim = true; putAyar(); location.reload(); }); kb.appendChild(b); } }
 }
 // Müzik atıfları (CC-BY parçalar zorunlu; CC0 parçalar teşekkür olarak), Kapat düğmesinin üstünde.
 function atifEkle() {
@@ -45,6 +46,7 @@ export function initAyarlar() {
   $('openAyar').addEventListener('click', () => { draw(); $('ayarlar').classList.add('on'); });
   $('ayGunluk').addEventListener('click', () => { ayar.gunluk = !ayar.gunluk; putAyar(); draw(); });
   $('ayOto').addEventListener('click', () => { ayar.oto = ayar.oto === false; putAyar(); otoDuraklat(false); draw(); });
+  const sb = $('aySeslendirme'); if (sb) sb.addEventListener('click', () => { ayar.seslendirme = ayar.seslendirme === false; putAyar(); anlaticiDuzey(); draw(); });
   for (const [k, id, vid] of DUZEY) $(id).addEventListener('input', e => {
     ayar[k] = +e.target.value / 100; $(vid).textContent = '%' + yuzde(ayar[k]); putAyar(); sesDuzey(); anlaticiDuzey();
     // Efekt düzeyi değişince kısa bir örnek tık (çok sık değil).

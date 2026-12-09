@@ -1,22 +1,28 @@
 // Anlatıcı ses profilleri: hikâyenin türüne göre anlatıcı kimin sesiyle konuşur.
 // Hem oyun (tarayıcı TTS yedeği) hem scripts/seslendir.mjs (ElevenLabs üretimi) bu dosyayı kullanır.
-//  - elevenlabs: hazır ses dosyası üretilirken kullanılan voice_id (eleven_multilingual_v2 ile Türkçe okur)
+//  - elevenlabs: hazır ses dosyası üretilirken kullanılan voice_id (ana dili Türkçe kütüphane sesleri; eleven_turbo_v2_5 ile)
+//    Gündelik Hayat hikâyeleri 'kadin' profiliyle (samimi, esprili GÖZDE) okunur.
 //  - tts: tarayıcı Web Speech API yedeği için cinsiyet tercihi, perde (pitch) ve hız (rate)
 export const PROFILLER = {
   korku: {
     ad: 'Ürkütücü anlatıcı',
-    elevenlabs: { id: 'N2lVS1w4EtoT3dr4eOWO', ad: 'Callum - Husky Trickster', ayar: { stability: 0.4, similarity_boost: 0.8, style: 0.45 } },
+    elevenlabs: { id: 'kT7YLXxZkjXcLtsg0v8i', ad: 'Kartal - Deep Documentary & Audiobook', ayar: { stability: 0.35, similarity_boost: 0.8, style: 0.55, speed: 0.92 } },
     tts: { cinsiyet: 'erkek', pitch: 0.55, rate: 0.82 }
   },
   erkek: {
     ad: 'Olgun erkek anlatıcı',
-    elevenlabs: { id: 'onwK4e9ZLuTAKqWW03F9', ad: 'Daniel - Steady Broadcaster', ayar: { stability: 0.6, similarity_boost: 0.75, style: 0.2 } },
+    elevenlabs: { id: 'BoQveRHoFOxNaNj86bBs', ad: 'Kaan - Deep, Warm Storyteller & Narrator', ayar: { stability: 0.55, similarity_boost: 0.78, style: 0.25 } },
     tts: { cinsiyet: 'erkek', pitch: 0.9, rate: 0.95 }
   },
   kadin: {
     ad: 'Genç kadın anlatıcı',
-    elevenlabs: { id: 'aEJD8mYP0nuof1XHShVY', ad: 'GÖZDE ARIKAN', ayar: { stability: 0.5, similarity_boost: 0.75, style: 0.3 } },
+    elevenlabs: { id: 'aEJD8mYP0nuof1XHShVY', ad: 'GÖZDE ARIKAN', ayar: { stability: 0.4, similarity_boost: 0.75, style: 0.45 } },
     tts: { cinsiyet: 'kadin', pitch: 1.2, rate: 1.0 }
+  },
+  dram: {
+    ad: 'Zarif kadın anlatıcı',
+    elevenlabs: { id: 'MDhOyM8U7ErtyXmtPY5N', ad: 'MELTEM - Calm, Warm Turkish Narrator', ayar: { stability: 0.5, similarity_boost: 0.78, style: 0.35 } },
+    tts: { cinsiyet: 'kadin', pitch: 1.05, rate: 0.96 }
   }
 };
 
@@ -26,8 +32,8 @@ export const HIKAYE_PROFIL = {
   vapur: 'korku',   // Cinayet: fırtınada mahsur kalmış gemide katil
   ekip: 'erkek',    // Polisiye
   racon: 'erkek',   // Mafya draması
-  yali: 'kadin',    // Yalı draması
-  pencere: 'kadin', // Romantik dram
+  yali: 'dram',     // Yalı draması
+  pencere: 'dram',  // Romantik dram
   masa: 'kadin',    // Romantik komedi
   fal: 'kadin'      // Fantastik gençlik
 };

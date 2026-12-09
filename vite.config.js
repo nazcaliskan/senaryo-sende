@@ -34,7 +34,7 @@ function hikayeJson() {
   };
 }
 
-// Modeller (public/models) ve geç yüklenen mekânlar ayrı dosyalardır; dist/ bir web sunucusundan açılmalıdır
+// 3D insanlar (public/insan) ve geç yüklenen mekânlar ayrı dosyalardır; dist/ bir web sunucusundan açılmalıdır
 // (npm run preview ya da GitHub Pages). base './' sayesinde alt klasörde de çalışır.
 // Parçalar: three.js ve hikâye verisi ayrı dosyalardır (paralel iner, uygulama kodu değişince önbellekte kalır).
 export default defineConfig({

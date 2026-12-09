@@ -1,0 +1,255 @@
+{
+ "aciklama": "ElevenLabs Character-Cost toplamı (scripts/seslendir.mjs ve efekt üretimi)",
+ "toplam": 96748,
+ "tts": 96415,
+ "efekt": 333,
+ "hikaye": {
+  "maslak": 5385,
+  "kurye": 5790,
+  "donusum": 5554,
+  "evarkadasi": 5397,
+  "ailegrubu": 7795,
+  "ilkmaas": 6055,
+  "oda214": 5728,
+  "yali": 8233,
+  "vapur": 6845,
+  "pencere": 8380,
+  "ekip": 7350,
+  "fal": 7594,
+  "racon": 6233,
+  "masa": 7208,
+  "gece": 2701
+ },
+ "kayitlar": [
+  {
+   "tarih": "2026-12-09T00:00:00Z",
+   "tur": "deneme",
+   "aciklama": "model maliyet denemeleri: multilingual_v2 44, turbo_v2_5 22+25, flash_v2_5 22, v3 44 (109 harf), kütüphane sesi 5+5",
+   "kredi": 167
+  },
+  {
+   "tarih": "2026-12-09T22:51:13.699Z",
+   "tur": "tts",
+   "hikaye": "maslak",
+   "bolum": 1,
+   "dosya": 191,
+   "kredi": 5385,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T22:51:50.913Z",
+   "tur": "tts",
+   "hikaye": "maslak",
+   "bolum": 1,
+   "dosya": 0,
+   "kredi": 0,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T22:52:20.218Z",
+   "tur": "tts",
+   "hikaye": "kurye",
+   "bolum": 1,
+   "dosya": 186,
+   "kredi": 5762,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T22:52:49.640Z",
+   "tur": "tts",
+   "hikaye": "donusum",
+   "bolum": 1,
+   "dosya": 208,
+   "kredi": 5554,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T22:53:10.280Z",
+   "tur": "tts",
+   "hikaye": "evarkadasi",
+   "bolum": 1,
+   "dosya": 243,
+   "kredi": 5397,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T22:53:45.934Z",
+   "tur": "tts",
+   "hikaye": "ailegrubu",
+   "bolum": 1,
+   "dosya": 490,
+   "kredi": 7776,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T22:54:01.722Z",
+   "tur": "tts",
+   "hikaye": "ilkmaas",
+   "bolum": 1,
+   "dosya": 236,
+   "kredi": 6055,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T22:54:26.308Z",
+   "tur": "tts",
+   "hikaye": "oda214",
+   "bolum": 1,
+   "dosya": 210,
+   "kredi": 5728,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T22:54:32.941Z",
+   "tur": "tts",
+   "hikaye": "yali",
+   "bolum": 1,
+   "dosya": 2,
+   "kredi": 55,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T22:58:11.769Z",
+   "tur": "tts",
+   "hikaye": "maslak",
+   "bolum": 1,
+   "dosya": 0,
+   "kredi": 0,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T22:58:12.380Z",
+   "tur": "tts",
+   "hikaye": "kurye",
+   "bolum": 1,
+   "dosya": 1,
+   "kredi": 28,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T22:58:12.386Z",
+   "tur": "tts",
+   "hikaye": "donusum",
+   "bolum": 1,
+   "dosya": 0,
+   "kredi": 0,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T22:58:12.391Z",
+   "tur": "tts",
+   "hikaye": "evarkadasi",
+   "bolum": 1,
+   "dosya": 0,
+   "kredi": 0,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T22:58:12.755Z",
+   "tur": "tts",
+   "hikaye": "ailegrubu",
+   "bolum": 1,
+   "dosya": 2,
+   "kredi": 19,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T22:58:12.761Z",
+   "tur": "tts",
+   "hikaye": "ilkmaas",
+   "bolum": 1,
+   "dosya": 0,
+   "kredi": 0,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T22:58:12.766Z",
+   "tur": "tts",
+   "hikaye": "oda214",
+   "bolum": 1,
+   "dosya": 0,
+   "kredi": 0,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T22:58:49.277Z",
+   "tur": "tts",
+   "hikaye": "yali",
+   "bolum": 1,
+   "dosya": 345,
+   "kredi": 8178,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T22:59:34.152Z",
+   "tur": "tts",
+   "hikaye": "vapur",
+   "bolum": 1,
+   "dosya": 442,
+   "kredi": 6845,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T23:00:27.294Z",
+   "tur": "tts",
+   "hikaye": "pencere",
+   "bolum": 1,
+   "dosya": 577,
+   "kredi": 8380,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T23:01:23.741Z",
+   "tur": "tts",
+   "hikaye": "ekip",
+   "bolum": 1,
+   "dosya": 399,
+   "kredi": 7350,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T23:01:48.911Z",
+   "tur": "tts",
+   "hikaye": "fal",
+   "bolum": 1,
+   "dosya": 272,
+   "kredi": 7594,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T23:02:26.288Z",
+   "tur": "tts",
+   "hikaye": "racon",
+   "bolum": 1,
+   "dosya": 276,
+   "kredi": 6233,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T23:03:01.749Z",
+   "tur": "tts",
+   "hikaye": "masa",
+   "bolum": 1,
+   "dosya": 259,
+   "kredi": 7208,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T23:03:15.976Z",
+   "tur": "tts",
+   "hikaye": "gece",
+   "bolum": 1,
+   "dosya": 137,
+   "kredi": 2701,
+   "model": "eleven_turbo_v2_5"
+  },
+  {
+   "tarih": "2026-12-09T22:53:00Z",
+   "tur": "efekt",
+   "model": "eleven_text_to_sound_v3",
+   "adet": 20,
+   "kredi": 333,
+   "aciklama": "20 ses efekti × 16.665 kredi (MCP creative_generate_in_flow, sfx); public/efekt/"
+  }
+ ]
+}

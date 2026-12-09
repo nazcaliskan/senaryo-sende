@@ -4,7 +4,7 @@
 // Güncelleme: sayfa (HTML), manifest ve sw.js her zaman önce ağdan alınır; adları derlemede değişen kod/stil dosyaları
 // önbellekten gelir. Böylece yeni sürüm yayımlanınca kullanıcı eski HTML ile yeni (ya da yeni HTML ile eski) kod
 // karışımında kalmaz. Yeni sürüm etkinleşince eski önbellekler silinir.
-const SURUM = 'senaryo-v5';
+const SURUM = 'senaryo-v6';
 const KABUK = ['./', './index.html', './manifest.webmanifest', './ikon/ikon-192.png', './ikon/ikon-512.png'];
 
 // Kurulumda kabuk (ağdan, tarayıcı önbelleğini atlayarak), index.html'in yüklediği JS/CSS dosyaları ve önceden yüklenen
@@ -20,15 +20,16 @@ self.addEventListener('install', e => {
 // Sayfa, service worker etkinleşmeden önce yüklediği dosyaların listesini gönderir; onlar da saklanır.
 self.addEventListener('message', e => {
   if (e.data === 'skipWaiting') { self.skipWaiting(); return; }
-  const liste = (e.data && e.data.onbellek) || [];
+  const liste = ((e.data && e.data.onbellek) || []).filter(u => !SESLENDIRME.test(u));
   e.waitUntil(caches.open(SURUM).then(c => Promise.all(liste.map(u => c.match(u, { ignoreVary: true }).then(h => h || c.add(u).catch(() => {}))))));
 });
-// Etkinleşince eski sürüm önbellekleri (senaryo-v1 … v4) silinir; uygulamanın kendi önbellekleri (ör. kapaklar) kalır.
+// Etkinleşince eski sürüm önbellekleri (senaryo-v1 … v5) silinir; uygulamanın kendi önbellekleri (ör. kapaklar) kalır.
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => /^senaryo-v\d+$/.test(k) && k !== SURUM).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 // Önce ağdan alınacaklar: sayfa gezintisi, HTML, manifest ve service worker'ın kendisi.
+const SESLENDIRME = /\/ses\/[^/]+\/[^/]+\.(?:mp3|json)(?:$|\?)/;
 const agdanOnce = (r, url) => r.mode === 'navigate' || r.destination === 'document' ||
   /(\/|\.html|\.webmanifest|\/sw\.js)$/.test(url.pathname) || (r.headers.get('accept') || '').includes('text/html');
 
@@ -36,6 +37,9 @@ self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const url = new URL(r.url), ayniKaynak = url.origin === self.location.origin, yaziTipi = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!ayniKaynak && !yaziTipi) return;
+  // Seslendirme dosyaları (ses/<hikâye>/*.mp3, manifest.json) önbelleğe alınmaz: çok sayıda ve büyük; tarayıcının
+  // kendi HTTP önbelleği yeter. Kayıtlı efektler (efekt/*.webm, ~320 KB) ve müzik önbelleğe girer.
+  if (ayniKaynak && SESLENDIRME.test(url.pathname)) return;
   if (ayniKaynak && agdanOnce(r, url)) {
     const sayfa = r.mode === 'navigate' || r.destination === 'document';
     e.respondWith(fetch(sayfa ? r : new Request(r, { cache: 'no-cache' })).then(res => {   // gezinti isteğine RequestInit verilemez

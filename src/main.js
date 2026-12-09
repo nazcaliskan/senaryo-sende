@@ -5,8 +5,8 @@ import { tickText, advance, goNode, startWorld, startEpisode, restartCurrent, is
 import { WORLDS } from './stories/index.js';
 import { profil, profilVar } from './avatar/profil.js';
 import { openProfil, initCreator } from './avatar/creator.js';
-import { init3d, resize, loadSet, setMood, buildMe, renderFrame, visibleCast, rebuildChars, setKalite, avatarDondur, avatarBirak, cihazGucu, ilkMekan, kaliteAdi, cizimSayaci, hatDurumu } from './scene/stage.js';
-import { modelleriYukle, modelKalitesi } from './avatar/model.js';
+import { init3d, resize, loadSet, setMood, buildMe, renderFrame, visibleCast, rebuildChars, setKalite, avatarDondur, avatarBirak, cihazGucu, ilkMekan, kaliteAdi, cizimSayaci, hatDurumu, insanlar } from './scene/stage.js';
+import { bildirimYukle, anizotropiAyarla } from './insan/yukle.js';
 import { ayar, putAyar } from './engine/progress.js';
 import { els, $, yukleniyorken } from './ui/dom.js';
 import { showMenu, renderWorlds } from './ui/menu.js';
@@ -48,23 +48,29 @@ buildMe(); renderWorlds();
 // mekân istenirse hiç yüklenmez).
 if (has3d) requestAnimationFrame(() => setTimeout(() => { if (!S.playing) ilkMekan('yali'); }, 120));
 
-// Gerçekçi modeller: kaliteye göre yüklenir; yüklenene kadar (ya da yüklenemezse) basit karakterler görünür.
+// 3D insanlar (scripts/insan/ ile MakeHuman CC0 varlıklarından üretilir): bildirim yüklenince karakterler kurulur;
+// her karakterin ağları ve dokuları yalnızca gerektiğinde iner (ilk açılışta yalnızca oyuncunun avatarı).
 // Otomatik: cihazın gücüne göre (stage.js cihazGucu); çalışırken yavaşlık ölçülürse hafife iner (otoSonuc).
 export const istenenKalite = () => (ayar.kalite === 'yuksek' || ayar.kalite === 'dusuk') ? ayar.kalite : (ayar.otoSonuc === 'dusuk' || !has3d ? 'dusuk' : cihazGucu());
 export function kaliteUygula() {
   if (!has3d) return Promise.resolve(false);
   const k = istenenKalite(); setKalite(k);
   if (k2Aktif()) return Promise.resolve(false);   // 2D karakterlerde insan modelleri yüklenmez
-  return yukleniyorken(modelleriYukle(k).then(ok => { if (ok) { rebuildChars(); if (S.creating) document.querySelector('#pTabs .sel')?.click(); } return ok; }));
+  anizotropiAyarla(k === 'yuksek' ? 8 : 2);
+  return yukleniyorken(bildirimYukle().then(() => { rebuildChars(); return true; }, () => false));
 }
 const modellerHazir = kaliteUygula();
 onKalite(kaliteUygula);
 
 // Avatar ekranında modeli parmakla döndürme.
 let surukX = null;
-$('gl').addEventListener('pointerdown', e => { if (S.creating && !k2Aktif()) { surukX = e.clientX; $('gl').setPointerCapture(e.pointerId); } });
-$('gl').addEventListener('pointermove', e => { if (surukX !== null) { avatarDondur(e.clientX - surukX); surukX = e.clientX; } });
-for (const ev of ['pointerup', 'pointercancel']) $('gl').addEventListener(ev, () => { surukX = null; avatarBirak(); });
+// Düzenleyici açıkken ekranın panel dışındaki boş kısmı (#profil katmanı) ya da tuval sürüklenebilir.
+for (const id of ['gl', 'profil']) {
+  const el = $(id);
+  el.addEventListener('pointerdown', e => { if (S.creating && !k2Aktif() && (e.target === el)) { surukX = e.clientX; el.setPointerCapture(e.pointerId); } });
+  el.addEventListener('pointermove', e => { if (surukX !== null) { avatarDondur(e.clientX - surukX); surukX = e.clientX; } });
+  for (const ev of ['pointerup', 'pointercancel']) el.addEventListener(ev, () => { surukX = null; avatarBirak(); });
+}
 
 // Otomatik kalite: sahnenin çizildiği 3 saniyelik iki ölçümde üst üste kare hızı 30'un altındaysa hafif kaliteye
 // (2D ya da 3D karakterlerde aynı) geçer. Sahne çizilmeyen (duran) anlar ölçülmez.
@@ -77,7 +83,6 @@ function fpsOlc(dt, cizdi) {
   yavas = fps < 30 ? yavas + 1 : 0;
   if (yavas >= 2) { yavas = 0; ayar.otoSonuc = 'dusuk'; putAyar(); kaliteUygula(); }
 }
-void modelKalitesi;
 if (profilVar()) showMenu(); else openProfil();
 try { performance.mark('menu-hazir'); } catch (e) {}
 
@@ -93,7 +98,7 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 // Testler ve hata ayıklama için.
-window.__senaryo = { S, hatDurumu, loadSet, otoDurum, otoDuraklat, kaliteAdi, cizimSayaci, setMood, get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, guven, state: debugState, visibleCast, modellerHazir, rebuildChars, kaliteUygula, sesDurum, sesOrnekle };
+window.__senaryo = { S, hatDurumu, loadSet, otoDurum, otoDuraklat, kaliteAdi, cizimSayaci, setMood, get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, guven, state: debugState, visibleCast, insanlar, modellerHazir, rebuildChars, kaliteUygula, sesDurum, sesOrnekle };
 
 // ---------------------------------------------------------------- telefon ve yayın
 

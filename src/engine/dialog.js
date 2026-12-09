@@ -15,9 +15,10 @@ import { showEnd } from '../ui/end.js';
 import { showAcilis, acilisKapat, showBolumSonu } from '../ui/bolum.js';
 import { defterGoster } from '../ui/defter.js';
 import { telDugum, telAnlati, telSatir, telBitir, telMesgul, telKapat, mesajSecimi, telGonder } from '../ui/telefon.js';
-import { anlaticiHazirla, anlaticiOku, anlaticiDur, anlaticiKonusuyor } from '../audio/anlatici.js';
+import { anlaticiHazirla, anlaticiOku, anlaticiDur, anlaticiKonusuyor, karakterOku, seslendirmeOnYukle } from '../audio/anlatici.js';
+import { olayEfekti } from '../audio/efekt.js';
 import { gorselSatir } from '../gorsel/index.js';   // GÖRSEL ANLATIM KANCASI (src/gorsel/) — tek çağrı showLine'da
-import { sesTur, sesMekan, sesSatir, sesKarar, sesDelil, sesGuven } from '../audio/ses.js';
+import { sesTur, sesMekan, sesSatir, sesKarar, sesDelil, sesGuven, sesOlay, sesAcilis } from '../audio/ses.js';
 
 // Diyalog motoru: düğümler arasında gezinir, satırları daktilo efektiyle yazar, kararları gösterir.
 // S.world oynanan hikâye, S.ep oynanan bölüm (kısa hikâyelerde tek bölüm), S.k bu bölümdeki kararlar.
@@ -40,6 +41,8 @@ let lines = [], lineI = 0, full = '', shown = 0, typing = false, waitingChoice =
 // Dokunmak/boşluk hızlandırır (yazıyı tamamla -> sonraki satır). Anlatıcı sesi açıksa okuma bitene kadar beklenir;
 // telefon ekranında mesajlar düşene kadar beklenir. Ayarlar > Otomatik oynat kapalıysa ya da duraklatılmışsa dokunuşla ilerler.
 let kalan = 0, satirSure = 1, agiz = 0, agizHiz = 14, agizVar = false, sesSus = 0, duraklat = false, cubukV = -1;
+// sesli: satırın ses dosyası çalınıyor; sesDuyuldu: konuşma başladı (bitince satır kısa bir nefes payıyla ilerler)
+let sesli = false, sesDuyuldu = false;
 const otoAcik = () => ayar.oto !== false && !duraklat;
 const ORTU = '#defter.on, #ayarlar.on, #kurallar.on, #acilis.on, #bolumSonu.on, #end.on, #menu.on';
 const cubuk = typeof document !== 'undefined' ? document.getElementById('otoCubuk') : null;
@@ -76,7 +79,9 @@ function otoIlerle(dt) {
   if (document.hidden || document.querySelector(ORTU) || els.fade.classList.contains('on')) return;
   kalan -= dt;
   // anlatıcı sesi: okuma bitince kısa bir nefes payı
-  if (anlaticiKonusuyor()) sesSus = 0.35; else if (sesSus > 0) sesSus -= dt;
+  if (anlaticiKonusuyor()) { sesSus = 0.35; sesDuyuldu = true; } else if (sesSus > 0) sesSus -= dt;
+  // Seslendirilmiş satır: okuma süresini beklemeden ses bitince ilerle (kısa nefes payı sesSus'ta).
+  if (sesli && sesDuyuldu && !anlaticiKonusuyor()) kalan = Math.min(kalan, 0.6);
   cubukYaz(Math.min(1, Math.max(0, 1 - kalan / satirSure)));
   if (!typing && kalan <= 0 && sesSus <= 0) advance();
 }
@@ -86,7 +91,8 @@ const oncekiAnlati = () => lines.slice(Math.max(0, lineI - 2), lineI).filter(l =
 function showLine() {
   const [k, t] = lines[lineI];
   gorselSatir(lines[lineI], fmt(t), S.node);   // GÖRSEL ANLATIM KANCASI: anlatılan nesne/olay ekranda insert olarak belirir (src/gorsel/)
-  satirSure = kalan = okumaSuresi(fmt(t), ayar.hiz); sesSus = 0; agizVar = false; agiz = 0; cubukV = -1; cubukYaz(0);
+  satirSure = kalan = okumaSuresi(fmt(t), ayar.hiz); sesSus = 0; agizVar = false; agiz = 0; cubukV = -1; cubukYaz(0); sesli = false; sesDuyuldu = false;
+  seslendirmeOnYukle(S.world, lines[lineI + 1]);   // sonraki satırın sesi önceden indirilsin
   // Telefon açıkken karakter satırı mesaj balonu olur; altyazı şeridi yalnızca ilerleme çubuğunu gösterir.
   if (k !== N && telSatir(k, fmt(t), oncekiAnlati())) {
     anlaticiDur(); els.dlg.classList.add('telk'); S.speaker = null;
@@ -95,13 +101,14 @@ function showLine() {
   }
   els.dlg.classList.remove('telk');
   if (k === N) telAnlati(fmt(t), oncekiAnlati());
-  if (k === N) { els.who.textContent = 'Anlatıcı'; els.who.className = 'narr'; els.who.style.background = ''; els.who.style.color = ''; els.who.style.removeProperty('--kc'); S.speaker = null; anlaticiOku(S.world, t, fmt(t)); }
-  else anlaticiDur();
+  if (k === N) { els.who.textContent = 'Anlatıcı'; els.who.className = 'narr'; els.who.style.background = ''; els.who.style.color = ''; els.who.style.removeProperty('--kc'); S.speaker = null; sesli = anlaticiOku(S.world, t, fmt(t)); sesOlay(olayEfekti(t)); }
+  else sesli = karakterOku(S.world, k, t, fmt(t));
   if (k !== N) {
     const c = S.ep.cast[k], renk = '#' + c.renk.toString(16).padStart(6, '0');
     els.who.textContent = c.ad; els.who.className = ''; els.who.style.background = ''; els.who.style.color = ''; els.who.style.setProperty('--kc', lum(c.renk) > 60 ? renk : '#c9c1b4'); S.speaker = k; }
   full = fmt(t); shown = 0; typing = true; els.text.textContent = ''; ipucuYaz();
-  if (k !== N) { agizVar = true; agizHiz = konusmaHizi(full, ayar.hiz); }
+  // Ağız: ses dosyası çalıyorsa sesin süresi/genliğiyle (anlatici.js okumaKonumu), yoksa daktilo hızıyla.
+  if (k !== N && !sesli) { agizVar = true; agizHiz = konusmaHizi(full, ayar.hiz); }
   els.dlg.classList.toggle('anlati', k === N);
   satirGoster(k === N ? null : k, full, S.node && S.node.mood);
 }
@@ -198,7 +205,7 @@ export function startEpisode(w, ei, mode) {
   const ep = enterPlay(w, ei), b = beginEpisode(w, ei, mode);
   resetState(b.f, b.g); S.k = b.k.slice();
   if (b.n && ep.nodes[b.n]) goNode(b.n);
-  else goNode(ep.start, showAcilis(w, ep, b.oncekiTum));
+  else { sesAcilis(); goNode(ep.start, showAcilis(w, ep, b.oncekiTum)); }
 }
 
 // Kısa hikâyeyi başlatır (sezonlu hikâyede sıradaki bölümü).
@@ -207,7 +214,7 @@ export function startWorld(w, fresh) {
   const ep = enterPlay(w, 0); S.k = [];
   const sv = !fresh && saves[w.id];
   resetState();
-  if (sv && ep.nodes[sv.n] && !ep.nodes[sv.n].end) { resetState(sv.f || []); goNode(sv.n); } else goNode(ep.start, showAcilis(w, ep, null));
+  if (sv && ep.nodes[sv.n] && !ep.nodes[sv.n].end) { resetState(sv.f || []); goNode(sv.n); } else { sesAcilis(); goNode(ep.start, showAcilis(w, ep, null)); }
 }
 
 // Oynanan bölümü baştan başlatır ("Baştan" ve "Başka bir yol dene").

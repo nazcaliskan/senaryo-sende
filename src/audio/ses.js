@@ -11,6 +11,7 @@ import { yankiTepki } from './sentez.js';
 import { anlaticiKonusuyor } from './anlatici.js';
 import { muzikKaydiVar, ortamKaydiVar, muzikKayitKur, ortamKayitKur, kayitDurum, kayitYukle, MUZIK_KAZANC, ORTAM_KAZANC } from './kayit.js';
 import { MUZIK_KAYITLARI, ORTAM_KAYITLARI } from './kayitlar.js';
+import { efektleriYukle, efektCal } from './efekt.js';
 
 // Hikâyelerin `tur` alanı -> müzik teması. Listede yoksa anahtar sözcükle tahmin edilir (turTema).
 export const TUR_TEMA = {
@@ -218,6 +219,7 @@ export function sesBaslat() {
     document.addEventListener('visibilitychange', gorunurluk);
     setInterval(zamanla, 100);
     uygula();
+    efektleriYukle(ctx);   // kayıtlı efektler (public/efekt/) arka planda
   }
   if (ctx.state !== 'running' && !document.hidden) ctx.resume().catch(() => {});
 }
@@ -236,13 +238,28 @@ const tekSes = (ad, ara, f, ...a) => {
   const t = ctx.currentTime; if (sonCalma[ad] && t - sonCalma[ad] < ara) return; sonCalma[ad] = t;
   f(ctx, mix.arayuz, t + 0.01, ...a);
 };
+// Kayıtlı efekt (public/efekt/, efekt.js) hazırsa onu çalar, değilse sentez yedeğini (arayuz.js).
+const kayitliSes = (ad, ara, efekt, yedek, ...a) => tekSes(ad, ara, (c, out, t, ...b) => {
+  if (!efektCal(c, mix.efekt, t, efekt)) yedek && yedek(c, out, t, ...b);
+}, ...a);
 export const sesSatir = () => tekSes('satir', 0.05, satirSesi);
-export const sesKarar = (onemli = false) => tekSes('karar', 0.1, kararSesi, !!onemli);
-export const sesDelil = () => tekSes('delil', 0.4, delilSesi);
+export const sesKarar = (onemli = false) => (onemli ? kayitliSes('karar', 0.1, 'karar', kararSesi, true) : tekSes('karar', 0.1, kararSesi, false));
+export const sesDelil = () => kayitliSes('delil', 0.4, 'delil', delilSesi);
 export const sesGuven = (yon = 1) => tekSes('guven', 0.4, guvenSesi, yon);
-export const sesMesaj = (ben = false) => (ben ? tekSes('mesajGit', 0.2, mesajGittiSesi) : tekSes('mesajGel', 0.25, mesajGeldiSesi));
+export const sesMesaj = (ben = false) => (ben ? kayitliSes('mesajGit', 0.2, 'mesaj_giden', mesajGittiSesi) : kayitliSes('mesajGel', 0.25, 'mesaj_sohbet', mesajGeldiSesi));
 export const sesOdul = (buyuk = false) => tekSes('odul', 0.5, odulSesi, buyuk);
-export const sesBolumSonu = () => tekSes('bolumSonu', 1, bolumSonuSesi);
+export const sesBolumSonu = () => kayitliSes('bolumSonu', 1, 'cliffhanger', bolumSonuSesi);
+// Bölüm açılış kartı: whoosh (kayıt yoksa sessiz).
+export const sesAcilis = () => kayitliSes('acilis', 2, 'whoosh', null);
+// Metindeki olayın sesi (kapı çaldı, telefon titredi...): efekt.js olayEfekti ile seçilir. Aynı efekt en az 12 sn,
+// iki olay sesi arası en az 3 sn; kayıt yoksa sessiz (bu olayların sentez yedeği yok).
+let sonOlay = -1e9;
+export function sesOlay(efekt) {
+  if (!efekt || !hazir() || ctx.currentTime - sonOlay < 3) return false;
+  const t = ctx.currentTime; if (sonCalma['olay_' + efekt] && t - sonCalma['olay_' + efekt] < 12) return false;
+  if (!efektCal(ctx, mix.efekt, t + 0.25, efekt, 0.8)) return false;
+  sonCalma['olay_' + efekt] = t; sonOlay = t; return true;
+}
 
 // ---- Hata ayıklama ve ölçüm ----
 

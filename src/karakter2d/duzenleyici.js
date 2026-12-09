@@ -3,7 +3,8 @@ import { WORLDS } from '../stories/index.js';
 import { realEnds, endNode } from '../engine/progress.js';
 import { S } from '../engine/state.js';
 import { profil, saveProfil } from '../avatar/profil.js';
-import { buildMe } from '../scene/stage.js';
+import { buildMe, oyuncuIfade, avatarYakin } from '../scene/stage.js';
+import { k2Aktif } from './ayar2d.js';
 import { els, $ } from '../ui/dom.js';
 import { showMenu } from '../ui/menu.js';
 import { karakterSVG, VUCUTLAR, ACILAR } from './ciz.js';
@@ -25,7 +26,9 @@ const liste = o => Object.entries(o).map(([k, v]) => [k, typeof v === 'string' ?
 const KILITLI = new Set(['kaptan', 'polis', 'tac', 'fotr']);
 const kazanilan = () => { const s = new Set(); for (const w of WORLDS) for (const key of realEnds(w)) { const od = endNode(w, key).odul; if (od && od.aks) s.add(od.aks); } return s; };
 
+// Önizleme: 2D'de SVG çizimi; 3D'de sahnedeki 3D avatar (aynı parametrelerden, ekranın panelle örtülmeyen kısmında)
 function ciz() {
+  if (!k2Aktif()) { buildMe(); oyuncuIfade(ifade); avatarYakin(yakin); return; }
   const svg = karakterSVG(P(), { ifade, kadraj: yakin ? 'portre' : 'onizle' });
   on.innerHTML = svg;
 }
@@ -135,12 +138,12 @@ function rastgele() {
 let kirpT = null;
 export function ac() {
   els.menu.classList.remove('on'); S.creating = true; tabI = 0; oyuncu2d(); ifade = 'gulumse'; yakin = false;
-  pf.o.classList.add('on', 'k2'); pf.o.classList.remove('kucuk'); on.classList.add('on');
+  pf.o.classList.add('on', 'k2'); pf.o.classList.remove('kucuk'); if (k2Aktif()) on.classList.add('on');
   $('pYakin').textContent = 'Yüze yaklaş'; $('pOnizle').textContent = 'Önizle';
   drawTab(); ciz(); yerlestir();
-  clearInterval(kirpT); kirpT = setInterval(() => { on.classList.add('kirp'); setTimeout(() => on.classList.remove('kirp'), 130); }, 3200);
+  clearInterval(kirpT); if (k2Aktif()) kirpT = setInterval(() => { on.classList.add('kirp'); setTimeout(() => on.classList.remove('kirp'), 130); }, 3200);
 }
-function kapat() { clearTimeout(kayitT); saveProfil(); S.creating = false; clearInterval(kirpT); pf.o.classList.remove('on', 'k2'); on.classList.remove('on'); buildMe(); showMenu(); }
+function kapat() { clearTimeout(kayitT); saveProfil(); S.creating = false; clearInterval(kirpT); pf.o.classList.remove('on', 'k2'); on.classList.remove('on'); if (!k2Aktif()) { oyuncuIfade('gulumse'); avatarYakin(false); } buildMe(); showMenu(); }
 
 export function kur() {
   pf.ok.addEventListener('click', kapat);

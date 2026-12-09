@@ -1,15 +1,21 @@
 import * as THREE from 'three';
 import { MOODS } from './moods.js';
 import { setModulu } from './sets/index.js';
-import { makeChar } from './character.js';
 import { doku, model, hdri, varlikDinle } from './varlik.js';
 import { CizimBayragi, BASAMAKLAR, sonrakiBasamak, siyahMi, sinamaGecti, zamanAsimi, floatCizilir } from './guvenlik.js';
 import { postKur } from './post.js';
-import { profil } from '../avatar/profil.js';
 import { S, azHareket } from '../engine/state.js';
 import { k2Aktif } from '../karakter2d/ayar2d.js';
 import { kadro2dYukle, kadro2dSahne, kadro2dGizle, kadro2dGorunen, kadro2dSatir, kadro2dTon, kadro2dOyuncu } from '../karakter2d/sahne2d.js';
 import { oyuncu2d } from '../karakter2d/profil2d.js';
+import { bolumEsle } from '../karakter2d/eslem.js';
+import { ifadeTahmin, anlaticiIfade } from '../karakter2d/ifade.js';
+import { agizBilgi, ara as agizAra } from '../karakter2d/konusma.js';
+import { okumaKonumu } from '../audio/anlatici.js';
+import { insan3d, canliAyarla, insanBirak, parcaImzasi } from '../insan/insan3d.js';
+import { gorunum3d } from '../insan/esle3d.js';
+import { RIM } from '../insan/malzeme.js';
+import { yuklemeDinle } from '../insan/yukle.js';
 
 // three.js sahnesi: ışıklar, mekân, karakterler, kamera.
 // Gerçekçi boru hattı: renk yönetimi açık, HDRI ortam ışığı (mekâna göre), yumuşak (VSM) gölgeler,
@@ -35,6 +41,7 @@ const chars = {};                // key -> {g, x, show, s}
 let curMood = MOODS.yali, curSet = 'yali', me = null;
 const cv = document.getElementById('gl'), stage = document.getElementById('stage');
 const tmpC = new THREE.Color(), tmpV = new THREE.Vector3();
+const konusIsik = { anahtar: null, kenar: null, hedef: new THREE.Vector3(), guc: 0 };
 
 export const has3d = () => !!renderer;
 
@@ -51,6 +58,14 @@ export function init3d() {
     camera = new THREE.PerspectiveCamera(46, 1, 0.1, 5000);
     // ortam ışığı: yarımküre (üstten gök rengi, alttan koyu zemin yansıması) düz ambient'ten daha doğal gölgelenir
     amb = new THREE.HemisphereLight(0xffffff, 0x2a2420, 0.2); scene.add(amb);
+    // Konuşan 3D karaktere üç nokta ışık: yumuşak anahtar (kamera tarafından, yandan-üstten; gözde parlama verir) ve
+    // arkadan kenar ışığı; dolgu ışığını ortam (yarımküre + HDRI) sağlar. Işık sayısı sabit kalsın diye baştan eklenir
+    // (gölgesiz, yalnızca konuşan varken yanar).
+    if (!k2Aktif()) {
+      konusIsik.anahtar = new THREE.SpotLight(0xfff1e2, 0, 5, 0.42, 0.85, 1.6);
+      konusIsik.kenar = new THREE.SpotLight(0xffffff, 0, 5, 0.5, 0.8, 1.6);
+      for (const l of [konusIsik.anahtar, konusIsik.kenar]) { l.castShadow = false; scene.add(l, l.target); }
+    }
     key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(4, 8, 6); scene.add(key); key.target.position.set(0, 0, -3); scene.add(key.target);
     key.castShadow = true; key.shadow.bias = -0.0005; key.shadow.normalBias = 0.02; key.shadow.radius = 6; key.shadow.blurSamples = 12;
     golgeAyarla();
@@ -62,6 +77,7 @@ export function init3d() {
     post = postKur(renderer, scene, camera); post.kalite(kalite);
     resize(); hattiDogrula(); setMood();
     varlikDinle(() => yenidenCiz(2));                       // geç gelen doku/model/HDRI mutlaka ekrana yansısın
+    yuklemeDinle(() => yenidenCiz(3));                      // 3D insanlar hazır olunca
     cv.addEventListener('webglcontextrestored', () => { if (post) post.kalite(kalite); resize(); hattiDogrula(); yenidenCiz(5); });
     return true;
   } catch (e) { console.warn(e); renderer = null; return false; }
@@ -166,14 +182,34 @@ function golgeAyarla() {
 export function yenidenCiz(n = 2) { bayrak.iste(n); if (renderer && !renderer.shadowMap.autoUpdate) renderer.shadowMap.needsUpdate = true; }
 export const cizimSayaci = () => cizimSayisi;
 
-// Oyuncunun kendi avatarı (menüde ve avatar ekranında görünür).
+// Oyuncunun kendi avatarı (menüde ve avatar ekranında görünür). 3D'de görünüş 2D düzenleyicinin parametrelerinden
+// (profil.k2) eşlenir: düzenleyicideki önizleme ile oyundaki avatar aynı fonksiyondan (gorunum3d) gelir.
+// Yalnızca renk/şekil değiştiyse model yeniden kurulmaz; parça (saç, kıyafet) değiştiyse yenisi hazır olunca değiştirilir.
+let meIfade = 'gulumse', meBekleyen = null;
 export function buildMe() {
   if (k2Aktif()) { kadro2dOyuncu(oyuncu2d()); return; }
-  if (!renderer) return; const keep = me ? me.userData.s : 0.001; if (me) scene.remove(me);
-  me = makeChar({ anahtar: 'oyuncu', renk: profil.renk, sac: profil.sac, fem: profil.hitap === 'h', ten: profil.ten, goz: profil.goz, sacModel: profil.sacModel, kas: profil.kas, kirpik: profil.kirpik, ruj: profil.ruj, far: profil.far, allik: profil.allik, liner: profil.liner, aks: profil.aks, yasli: false,
-    yuz: profil.yuz, vucut: profil.vucut, yas: profil.yas, sakal: profil.sakal, ek: profil.hitap === 'b' ? ['ceket'] : [] });
-  me.position.set(0, 0, 0.2); scene.add(me); me.userData.s = keep; me.scale.setScalar(keep); me.visible = keep > 0.02;
+  if (!renderer) return;
+  const gor = gorunum3d(oyuncu2d(), 'oyuncu'); gor.deri.yakin = true;
+  const imza = parcaImzasi(gor);
+  if (me && me.userData.imza === imza && canliAyarla(me, gor)) { me.userData.ifade(meIfade); return; }
+  if (meBekleyen && meBekleyen.userData.imza === imza) { canliAyarla(meBekleyen, gor); return; }
+  if (meBekleyen) { scene.remove(meBekleyen); insanBirak(meBekleyen); }
+  const yeni = insan3d(gor, { kalite }); yeni.userData.imza = imza; yeni.position.set(0, 0, 0.2); yeni.visible = false; yeni.userData.s = 0.001;
+  meBekleyen = yeni; scene.add(yeni);
+  yeni.userData.hazir.then(ok => {
+    if (meBekleyen !== yeni) return;
+    meBekleyen = null; if (!ok) return;
+    const keep = me ? me.userData.s : 0.001;
+    if (me) { scene.remove(me); insanBirak(me); }
+    me = yeni; me.userData.s = keep; me.scale.setScalar(keep); me.visible = keep > 0.02; me.userData.ifade(meIfade);
+    canliAyarla(me, gorunum3d(Object.assign({}, oyuncu2d()), 'oyuncu'));   // yüklenirken yapılan değişiklikler
+    yenidenCiz(3);
+  });
 }
+// Testler ve hata ayıklama: oyuncunun 3D modeli ve sahnedeki karakterler
+export const insanlar = () => ({ me, chars, camera, yakinlik });
+// Düzenleyicide denenen ifade
+export function oyuncuIfade(ad) { meIfade = ad || 'gulumse'; if (me && me.userData.ifade) me.userData.ifade(meIfade); }
 
 // ---------------------------------------------------------------- mekânlar (geç yükleme)
 
@@ -263,22 +299,34 @@ function probCek(k) {
 
 // ---------------------------------------------------------------- karakterler
 
-let curCast = {};
-// cast: { anahtar: karakter tanımı } (bölümün karakterleri)
+let curCast = {}, castAdlar = {};
+// cast: { anahtar: karakter tanımı } (bölümün karakterleri). 3D'de görünüş hikâye düzeyindeki 2D eşlemesinden
+// (karakter2d/eslem.js: cinsiyet, yaş, saç, meslek kıyafeti; aynı karakter bütün bölümlerde aynı) 3D'ye çevrilir.
 export function loadCast(cast) {
   curCast = cast || {};
   if (k2Aktif()) { kadro2dYukle(curCast, S.world && S.world.id); return; }
   if (!renderer) return;
-  for (const k in chars) { scene.remove(chars[k].g); delete chars[k]; }
-  for (const k in cast) { const g = makeChar(Object.assign({ anahtar: k }, cast[k])); scene.add(g); chars[k] = { g, x: 0, show: false, s: 0.001 }; }
+  const wid = (S.world && S.world.id) || '';
+  const esle = bolumEsle(S.world && S.world.id === wid ? S.world : null, curCast, wid);
+  const eski = {}; for (const k in chars) { eski[k] = chars[k]; delete chars[k]; }
+  castAdlar = {};
+  for (const k in curCast) {
+    castAdlar[k] = (curCast[k] && curCast[k].ad) || k;
+    const gor = gorunum3d(esle[k], wid + '.' + k), imza = parcaImzasi(gor) + JSON.stringify(gor.morf) + gor.deri.renk;
+    // aynı karakter önceki bölümde de varsa (ve görünüşü aynıysa) yeniden kurulmaz
+    if (eski[k] && eski[k].imza === imza) { chars[k] = eski[k]; delete eski[k]; chars[k].show = false; continue; }
+    const g = insan3d(gor, { kalite }); g.visible = false; g.scale.setScalar(0.001); scene.add(g);
+    chars[k] = { g, x: 0, z: -0.6, show: false, s: 0.001, imza, ifade: 'notr', bekle: 0 };
+  }
+  for (const k in eski) { scene.remove(eski[k].g); insanBirak(eski[k].g); }
 }
 
 // Modeller (ya da kalite) değişince bütün karakterleri yeniden kurar; sahnedeki yerleri korunur.
 export function rebuildChars() {
   if (!renderer || k2Aktif()) return;
-  const eski = {}; for (const k in chars) eski[k] = chars[k];
+  const eski = {}; for (const k in chars) { eski[k] = chars[k]; chars[k].imza = null; }
   loadCast(curCast);
-  for (const k in chars) if (eski[k]) { const e = eski[k], c = chars[k]; Object.assign(c, { x: e.x, show: e.show, s: e.s }); c.g.position.copy(e.g.position); c.g.scale.setScalar(e.s); c.g.visible = e.g.visible; }
+  for (const k in chars) if (eski[k]) { const e = eski[k], c = chars[k]; Object.assign(c, { x: e.x, z: e.z, show: e.show, s: e.s }); c.g.position.copy(e.g.position); c.g.scale.setScalar(e.s); c.g.visible = e.g.visible; }
   buildMe();
 }
 
@@ -307,17 +355,56 @@ export function stageCast(on) {
   if (k2Aktif()) { kadro2dSahne(on); return; }
   if (!renderer) return; const n = on.length, portrait = camera.aspect < 0.8, gap = portrait ? 0.85 : 1.25;
   for (const k in chars) chars[k].show = false;
-  on.forEach((k, i) => { const c = chars[k]; if (!c) return; c.show = true; c.x = (i - (n - 1) / 2) * gap; c.g.position.z = -0.6 - Math.abs(i - (n - 1) / 2) * 0.25; if (c.s < 0.01) c.g.position.x = c.x; });
+  on.forEach((k, i) => { const c = chars[k]; if (!c) return; c.show = true; c.x = (i - (n - 1) / 2) * gap; c.z = -0.6 - Math.abs(i - (n - 1) / 2) * 0.25; if (c.s < 0.01) { c.g.position.x = c.x; c.g.position.z = c.z; } });
 }
 // Testler için: sahnede görünen karakterler.
 export const visibleCast = () => k2Aktif() ? kadro2dGorunen() : Object.keys(chars).filter(k => chars[k].show);
 export function hideCast() { kadro2dGizle(); for (const k in chars) chars[k].show = false; }
 // Satır gösterilince (2D karakterlerin ifadesi ve ağız hareketi için)
-export function satirGoster(k, metin, mood) { if (k2Aktif()) kadro2dSatir(k, metin, mood); }
+let konusMetin = '', konusBasladi = false;
+export function satirGoster(k, metin, mood) {
+  if (k2Aktif()) { kadro2dSatir(k, metin, mood); return; }
+  const konusan = k && chars[k] && chars[k].show ? k : null;
+  konusMetin = konusan ? String(metin || '') : ''; konusBasladi = false;
+  const vars = (mood === 'gergin' || mood === 'yangin' || mood === 'hastane') ? 'endiseli' : 'notr';
+  if (konusan) {
+    const c = chars[konusan]; c.ifade = ifadeTahmin(metin, mood, c.ifade); c.bekle = 1;
+    for (const d in chars) if (d !== konusan && chars[d].bekle-- <= 0) chars[d].ifade = vars;
+  } else {
+    const anl = anlaticiIfade(metin, castAdlar);
+    for (const d in chars) if (anl[d]) { chars[d].ifade = anl[d]; chars[d].bekle = 1; }
+  }
+  for (const d in chars) if (chars[d].g.userData.ifade) chars[d].g.userData.ifade(chars[d].ifade);
+}
+// Konuşanın satırda nerede olduğu (daktilo ya da sesli okuma); karakter2d/sahne2d.js ile aynı kural
+const AGIZ_SURE = 0.085;
+function agizKonumu() {
+  if (!konusMetin) return null;
+  if (S.yaziyor && typeof S.yaziKonum === 'number') { konusBasladi = true; return S.yaziKonum < konusMetin.length ? S.yaziKonum : null; }
+  const o = okumaKonumu();
+  if (o && o.metin === konusMetin) return o.oran < 1 ? o.oran * konusMetin.length : null;
+  return konusBasladi ? null : 0;
+}
+const agiz = { sekil: 0, t: 0, hece: -1 };
+function agizGuncelle(dt) {
+  const konum = agizKonumu();
+  if (konum === null) { agiz.sekil = 0; agiz.t = 0; agiz.hece = -1; return null; }
+  agiz.t -= dt;
+  if (agiz.t <= 0) {
+    const b = agizBilgi(konusMetin, konum);
+    if (b.sekil !== agiz.sekil) { agiz.sekil = b.sekil; agiz.t = AGIZ_SURE; agiz.hece = b.hece; }
+    else if (b.hece !== agiz.hece) { agiz.sekil = agizAra(b.sekil); agiz.t = AGIZ_SURE * 0.7; agiz.hece = b.hece; }
+  }
+  return agiz.sekil;
+}
+// Ruh hâline göre kenar ışığı (rim) rengi: 3D insanların mekân ışığıyla uyumu
+const RIM_RENK = { gece: [0x52c8ff, 0.36], yagmur: [0x8cc4ff, 0.34], gergin: [0xff9248, 0.36], yangin: [0xff7a28, 0.45], safak: [0xffa040, 0.4], sokak: [0xff9a4a, 0.34],
+  hastane: [0xd8f2ff, 0.26], sihir: [0xc58aff, 0.4], disko: [0xff4fc8, 0.45], gazino: [0xff5a5a, 0.36], mahzen: [0xffae5a, 0.32], sualti: [0x6cf0ff, 0.4], bahce: [0xfff0a8, 0.26] };
 
 export function setMood(name) {
   curMood = (name && name !== 'normal' && MOODS[name]) || MOODS[curSet] || MOODS.yali;
   if (k2Aktif()) kadro2dTon(name && name !== 'normal' ? name : null);
+  else { const r = RIM_RENK[name] || RIM_RENK[curSet] || [0xffc27a, 0.3]; RIM.renk.value.setHex(r[0]); RIM.guc.value = r[1]; }
   // Tuvalin arkası: mekân yüklenirken (ya da WebGL yoksa) ruh hâlinin rengi görünür.
   stage.style.background = 'linear-gradient(#' + curMood.bg.toString(16).padStart(6, '0') + ', #0b0a0f)';
   yenidenCiz(3);
@@ -376,24 +463,30 @@ export function renderFrame(t, dt) {
   if (post) fark += post.guncelle(m, k);
 
   let sx = 0, konusan = false, canli = false;
+  const sekil = S.speaker && chars[S.speaker] ? agizGuncelle(dt) : null;
+  const konusanG = S.speaker && chars[S.speaker] && chars[S.speaker].show ? chars[S.speaker].g : null;
   for (const id in chars) { const c = chars[id], target = c.show ? 1 : 0.001; c.s += (target - c.s) * Math.min(1, dt * 7); c.g.visible = c.s > 0.02; c.g.scale.setScalar(c.s);
-    c.g.position.x += (c.x - c.g.position.x) * Math.min(1, dt * 5);
-    if (c.g.visible) canli = true;
     const talk = S.speaker === id; if (talk) { sx = c.x; konusan = true; }
-    if (c.g.userData.insan) {               // gerçekçi model: nefes, göz kırpma, konuşma
-      if (c.g.visible) c.g.userData.update(t, dt, talk);
-      c.g.rotation.y = Math.sin(t * 0.3 + c.x * 2) * 0.04 - c.x * 0.12;
-    } else {
-      c.g.position.y = talk ? Math.abs(Math.sin(t * 7)) * 0.05 : Math.sin(t * 1.4 + c.x) * 0.012;
-      c.g.rotation.y = Math.sin(t * 0.7 + c.x * 2) * 0.06 - c.x * 0.1;
-      c.g.userData.head.rotation.x = talk ? Math.sin(t * 9) * 0.05 : 0; c.g.userData.head.rotation.z = Math.sin(t * 0.9 + c.x) * 0.03;
+    // konuşan bir adım öne gelir, diğerleri yerinde kalır
+    c.g.position.x += (c.x - c.g.position.x) * Math.min(1, dt * 5);
+    c.g.position.z += ((c.z !== undefined ? c.z : -0.6) + (talk ? 0.28 : 0) - c.g.position.z) * Math.min(1, dt * 3);
+    if (c.g.visible) canli = true;
+    if (c.g.userData.insan3d) {
+      const d = c.g.userData.insan3d;
+      d.agizSekil = talk ? (sekil === null ? 0 : sekil) : undefined;
+      // bakış: konuşan kameraya, dinleyenler konuşana
+      if (!talk && konusanG && konusanG !== c.g) c.g.userData.bak(tmpV.set(konusanG.position.x, (konusanG.userData.yuzY || 1.55) * konusanG.scale.x, konusanG.position.z));
+      else c.g.userData.bak(camera.position);
+      if (c.g.visible) c.g.userData.update(t, dt, talk && sekil !== null);
+      c.g.rotation.y = Math.sin(t * 0.3 + c.x * 2) * 0.04 - c.x * 0.14;
     } }
   if (me) { const tg = S.playing ? 0.001 : 1; me.userData.s += (tg - me.userData.s) * Math.min(1, dt * 6); me.visible = me.userData.s > 0.02; me.scale.setScalar(me.userData.s);
     if (me.visible) canli = true;
     if (!S.creating) { meRot *= Math.max(0, 1 - dt * 2); yakin = false; }
     me.rotation.y = meRot + (surukleniyor ? 0 : Math.sin(t * 0.6) * (S.creating ? (yakin ? 0.12 : 0.3) : 0.25));
-    if (me.userData.insan) { if (me.visible) me.userData.update(t, dt, false); } else me.position.y = Math.sin(t * 1.4) * 0.012; }
-  S.lookX += (sx * 0.55 - S.lookX) * Math.min(1, dt * 2);
+    if (me.userData.insan) { me.userData.bak && me.userData.bak(camera.position); if (me.visible) me.userData.update(t, dt, false); } }
+  S.lookX += (sx * (k2Aktif() ? 0.55 : 0.8) - S.lookX) * Math.min(1, dt * 2);
+  konusIsikGuncelle(konusanG, dt);
 
   // Kamera: konuşana yumuşak dönüş, konuşurken ve karar anında hafif yaklaşma. 2D karakterlerde (DOM katmanı sabit)
   // kamera salınımı yoktur: arka plan karakterlerin altında kaymasın ve sahne oturunca çizim dursun.
@@ -415,9 +508,13 @@ export function renderFrame(t, dt) {
   } else if (!S.playing) {
     hp.set(Math.sin(t * 0.25) * 1.4 * salin, (portrait ? 1.7 : 1.6) + Math.sin(t * 0.6) * sway, portrait ? 5.6 : 5.0); hl.set(0, portrait ? 0.95 : 1.12, -1.2);
   } else {
-    const yaklas = (konusan ? 0.35 : 0) + (S.kararAni ? 0.7 : 0);
-    hp.set(Math.sin(t * 0.25) * 0.2 * salin + lookX * 0.3, (portrait ? 1.7 : 1.58) + Math.sin(t * 0.6) * sway - (S.kararAni ? 0.08 : 0), (portrait ? 4.4 : 3.8) - yaklas);
-    hl.set(lookX, portrait ? 1.05 : 1.22, -1.2);
+    // 3D'de konuşan varsa kamera orta plandan omuz plana yaklaşır ve konuşanın yüzüne doğru bakar (sinematik)
+    const omuz = konusanG && !k2Aktif() ? 1 : 0;
+    yakinlik += (omuz - yakinlik) * Math.min(1, dt * 1.6);
+    const yY = konusanG ? (konusanG.userData.yuzY || 1.55) * konusanG.scale.x : 1.55;
+    const yaklas = (konusan ? 0.35 : 0) + (S.kararAni ? 0.7 : 0) + yakinlik * (portrait ? 1.3 : 1.85);
+    hp.set(Math.sin(t * 0.25) * 0.2 * salin + lookX * (0.3 + yakinlik * 0.6), (portrait ? 1.7 : 1.58) + Math.sin(t * 0.6) * sway - (S.kararAni ? 0.08 : 0) + yakinlik * (yY - 1.5) * 0.6, (portrait ? 4.4 : 3.8) - yaklas);
+    hl.set(lookX, (portrait ? 1.05 : 1.22) + yakinlik * ((yY - 0.18) - (portrait ? 1.05 : 1.22)) * 0.8, -1.2);
     const z = dollyZarf(dt);
     if (z > 0) { hp.x += dollyYon * 0.32 * z; hp.z -= 0.38 * z; hl.x += dollyYon * 0.12 * z; }
   }
@@ -456,4 +553,25 @@ export function renderFrame(t, dt) {
   return true;
 }
 const tmpHp = new THREE.Vector3(), tmpHl = new THREE.Vector3();
+let yakinlik = 0;
+// Konuşan karakterin anahtar ve kenar ışığı: yüzün kamera tarafında, 35° yandan ve yukarıdan; kenar ışığı arkadan, ruh
+// hâlinin kenar rengiyle. Konuşan yoksa söner. Hafif kalitede kenar ışığı kullanılmaz.
+const _kd = new THREE.Vector3(), _ky = new THREE.Vector3();
+function konusIsikGuncelle(g, dt) {
+  const A = konusIsik.anahtar, K = konusIsik.kenar; if (!A) return;
+  const hedef = g ? 1 : 0;
+  konusIsik.guc += (hedef - konusIsik.guc) * Math.min(1, dt * 2.5);
+  if (g) {
+    konusIsik.hedef.set(g.position.x, (g.userData.yuzY || 1.55) * g.scale.x - 0.05, g.position.z);
+    _kd.copy(camera.position).sub(konusIsik.hedef).setY(0).normalize();
+    _ky.set(-_kd.z, 0, _kd.x);
+    A.position.copy(konusIsik.hedef).addScaledVector(_kd, 1.3).addScaledVector(_ky, 0.75).add(_kv.set(0, 0.55, 0));
+    K.position.copy(konusIsik.hedef).addScaledVector(_kd, -1.2).addScaledVector(_ky, -0.6).add(_kv.set(0, 0.7, 0));
+    A.target.position.copy(konusIsik.hedef); K.target.position.copy(konusIsik.hedef);
+  }
+  A.intensity = konusIsik.guc * (kalite === 'dusuk' ? 7 : 9);
+  K.intensity = kalite === 'dusuk' ? 0 : konusIsik.guc * 14 * (0.6 + RIM.guc.value);
+  K.color.copy(RIM.renk.value).lerp(tmpC.setHex(0xffffff), 0.35);
+}
+const _kv = new THREE.Vector3();
 void tmpV;

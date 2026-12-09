@@ -42,15 +42,16 @@ Menüdeki **Ayarlar**: günde bir bölüm (sonraki bölüm ertesi gün açılır
 | `src/engine/` | Diyalog motoru (`dialog.js`), bayraklar ve kayıt (`progress.js`), ekran geçişi (`transition.js`), paylaşılan durum (`state.js`), grafik yardımcıları (`graph.js`) |
 | `src/scene/` | three.js sahnesi (`stage.js`: ışık, kamera, geç yükleme), ruh hâlleri (`moods.js`: ışık ve post-processing değerleri), varlık yükleyici (`varlik.js`), post-processing (`post.js`), dış mekân parçaları (`dis.js`: gökyüzü, su, karşı kıyı), karakter üretimi (`character.js`), mekânlar (`sets/`, her mekân ayrı dosya ve ilk kullanıldığında yüklenir) |
 | `public/sahne/` | Mekân dokuları, HDRI'lar ve modelleri (Poly Haven, CC0). Yeniden üretmek için `scripts/build-sahne.mjs` |
-| `src/avatar/` | Profil verisi (`profil.js`), gerçekçi insan modeli (`model.js`: morph'lar, makyaj katmanları, kıyafet, animasyon), avatar yaratma ekranı (`creator.js`), basit figürün yüz dokusu (`faceTex.js`) |
-| `public/models/` | İnsan modelleri (GLB), yüksek ve hafif kalite. Kaynak ve lisans: `ASSETS.md`. Yeniden üretmek için `scripts/build-models.mjs` |
+| `src/avatar/` | Profil verisi (`profil.js`), avatar yaratma ekranının girişi (`creator.js`; düzenleyici `src/karakter2d/duzenleyici.js`, 3D'de önizleme sahnedeki 3D avatardır) |
+| `src/insan/` | 3D insanlar (varsayılan): 2D parametrelerden 3D görünüş eşlemesi (`esle3d.js`), kurma ve prosedürel canlandırma (`insan3d.js`: nefes, bakış, göz kırpma, hece hece ağız, ifadeler, el hareketleri), PBR deri/kumaş/saç malzemeleri (`malzeme.js`), yükleme (`yukle.js`), geliştirme galerisi (`galeri.js`, `galeri.html`) |
+| `public/insan/` | 3D insan varlıkları (MakeHuman CC0; GLB + WebP + `insan.json`). Kaynak ve lisans: `ASSETS.md`. Yeniden üretmek için `scripts/insan/hepsi.sh` (Blender 4.5 + MPFB2) |
 | `src/stories/` | Her hikâye ayrı dosya; sıralama `index.js` içinde. Sırr-ı Sahil `yali/` klasöründe: her bölüm ayrı dosya, sezon finali sonları `sonlar.js` |
 | `src/ui/` | Menü, koleksiyon, kurallar, son ekranı |
 | `legacy/` | Projenin tek dosyalık ilk hâli (karşılaştırma için) |
 
 | `src/audio/` | Web Audio ile kodla üretilen müzik temaları, gerilim katmanı, mekân ve arayüz sesleri |
-| `public/` | `models/` (insan modelleri), `sahne/` (mekân varlıkları), `ikon/`, `manifest.webmanifest`, `sw.js` |
-| `scripts/` | Varlık üretim betikleri (`build-models.mjs`, `build-sahne.mjs`, `hdr-kucult.mjs`) ve bölüm ölçümü (`bolum-ozet.mjs`) |
+| `public/` | `insan/` (3D insanlar), `sahne/` (mekân varlıkları), `ikon/`, `manifest.webmanifest`, `sw.js` |
+| `scripts/` | Varlık üretim betikleri (`insan/`: 3D insan hattı; `build-sahne.mjs`, `hdr-kucult.mjs`) ve bölüm ölçümü (`bolum-ozet.mjs`) |
 | `docs/YALI_KANON.md` | Sırr-ı Sahil'in yazılmış bölümleri, bütün bayraklar ve kanon ayrıntıları |
 
 localStorage anahtarları: `senaryo_profil`, `senaryo_sonlar`, `senaryo_kayit`, `senaryo_kural`, `senaryo_ayar`.

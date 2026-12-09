@@ -1,8 +1,18 @@
-// 2D/3D karakter seçimi. Varsayılan 2D; Ayarlar'dan ya da adres satırından (?k3d / ?k2d) değiştirilir.
+// 2D/3D karakter seçimi. Varsayılan 3D (gerçekçi insanlar, src/insan/); Ayarlar'dan ya da adres satırından (?k3d / ?k2d)
+// değiştirilir. WebGL yoksa 2D çizim karakterler kullanılır.
 import { ayar } from '../engine/progress.js';
 let sabit = null;
 export function k2Aktif() {
   if (sabit !== null) return sabit;
   try { const q = new URLSearchParams(location.search); if (q.has('k3d')) return (sabit = false); if (q.has('k2d')) return (sabit = true); } catch (e) {}
-  return (sabit = ayar.karakter !== '3d');
+  if (ayar.karakter === '2d' && ayar.karakterSecim) return (sabit = true);
+  return (sabit = !webglVar());
+}
+
+function webglVar() {
+  try {
+    const c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl');
+    if (gl) { const e = gl.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); }   // yalnızca sınama: bağlam hemen bırakılır
+    return !!gl;
+  } catch (e) { return false; }
 }

@@ -2,39 +2,147 @@ import { ayar } from '../engine/progress.js';
 import { ttsAyari } from './anlatici_sesleri.js';
 import { fmt } from '../avatar/profil.js';
 
-// Anlatıcı seslendirmesi: anlatıcı satırının önceden üretilmiş ses dosyası varsa çalınır.
+// Seslendirme: anlatıcı ve karakter satırlarının önceden üretilmiş (ElevenLabs) ses dosyaları çalınır.
 // Dosyalar public/ses/<hikâye id>/ altında; manifest.json { satır kimliği: dosya adı } (scripts/seslendir.mjs üretir).
-// Dosya yoksa tarayıcının konuşma sentezi (Web Speech API, tr-TR) hikâyenin ses profiliyle okur.
-// Anlatıcı düzeyi (ayarlar) 0 ise ikisi de susar.
+// Kimlik: anlatıcı satırında satirKimligi(metin), karakter satırında satirKimligi(anahtar + '|' + metin).
+// Anlatıcı satırının dosyası yoksa tarayıcının konuşma sentezi (Web Speech API, tr-TR) hikâyenin ses profiliyle okur;
+// karakter satırının dosyası yoksa satır sessiz kalır (altyazı + ağız hareketi, eskisi gibi).
+// Ayarlar: ayar.seslendirme === false ya da ayar.anlatici (düzey) 0 ise hepsi susar.
+// Çalma Web Audio ile yapılır (tek AudioContext, ilk dokunuşta açılır; mobilde kilit böyle açılır): dosya indirilip
+// çözülür, AnalyserNode'dan konuşma genliği okunur (konusmaGenligi; 2D/3D ağız animasyonu için). Sonraki satırın
+// dosyası önceden indirilir (seslendirmeOnYukle). Web Audio yoksa <audio> öğesine düşülür.
 const manifestler = {}, hazir = {};
-let calan = null, calanMetin = '';
 
 // Satır kimliği: metnin FNV-1a özeti (betik de aynısını kullanır).
 export function satirKimligi(t) { let h = 2166136261; for (const ch of t) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16).padStart(8, '0'); }
+export const satirAnahtari = (k, metin) => (k === '*' ? satirKimligi(metin) : satirKimligi(k + '|' + metin));
 const idOf = w => (typeof w === 'string' ? w : w && w.id);
-const duzey = () => (typeof ayar.anlatici === 'number' ? ayar.anlatici : 0.9);
+const duzey = () => (ayar.seslendirme === false ? 0 : typeof ayar.anlatici === 'number' ? ayar.anlatici : 0.9);
 
 export function anlaticiHazirla(w) {
-  const id = idOf(w); ttsHazirla();
+  const id = idOf(w); ttsHazirla(); kilitHazirla();
   if (!manifestler[id]) manifestler[id] = fetch('./ses/' + id + '/manifest.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(m => (hazir[id] = m));
   return manifestler[id];
 }
-// Okuma kesilince (oyuncu ilerledi) ses dosyası tıkırtısız, kısa bir kısılmayla susar.
-function sondur(a) {
-  const v0 = a.volume; let i = 0;
-  const t = setInterval(() => { i++; try { a.volume = Math.max(0, v0 * (1 - i / 5)); } catch (e) { /* iOS: ses düzeyi salt okunur */ } if (i >= 5) { clearInterval(t); a.pause(); } }, 24);
+// Satırın ses dosyasının adresi (yoksa null). k: konuşan ('*' anlatıcı), metin: ham satır metni.
+export function satirSesi(w, k, metin) {
+  const id = idOf(w), m = hazir[id], dosya = m && metin && m[satirAnahtari(k, metin)];
+  return dosya ? './ses/' + id + '/' + dosya : null;
 }
-export function anlaticiDur() { if (calan) { sondur(calan); calan = null; calanMetin = ''; } ttsDur(); }
-// w: hikâye nesnesi (ya da id); metin: ham satır (dosya kimliği için); okunacak: oyuncuya göre doldurulmuş metin (TTS için).
+
+// ---- Web Audio çalıcı ----
+const webAudio = typeof window !== 'undefined' && !!(window.AudioContext || window.webkitAudioContext);
+let sctx = null, sCikis = null, sAnaliz = null, analizVeri = null, genlik = 0, genlikT = 0;
+function baglam() {
+  if (sctx || !webAudio) return sctx;
+  try { sctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return (sctx = null); }
+  sCikis = sctx.createGain(); sAnaliz = sctx.createAnalyser(); sAnaliz.fftSize = 512; sAnaliz.smoothingTimeConstant = 0.2;
+  sCikis.connect(sAnaliz); sAnaliz.connect(sctx.destination);
+  analizVeri = new Uint8Array(sAnaliz.fftSize);
+  // Sekme gizlenince konuşma da durur (otomatik akış zaten bekler), dönünce kaldığı yerden sürer.
+  document.addEventListener('visibilitychange', () => { if (!sctx) return; if (document.hidden) sctx.suspend().catch(() => {}); else sctx.resume().catch(() => {}); });
+  return sctx;
+}
+// Mobil tarayıcılar sesi ancak bir kullanıcı hareketinden sonra açar: ilk dokunuşta bağlamı kur ve sessiz bir kare çal.
+let kilitKuruldu = false;
+function kilitHazirla() {
+  if (kilitKuruldu || typeof window === 'undefined') return; kilitKuruldu = true;
+  const ac = () => {
+    const c = baglam();
+    if (c) { try { if (c.state !== 'running') c.resume().catch(() => {}); const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (e) { /* yok say */ } }
+    if (c && c.state === 'running') for (const t of ['pointerdown', 'keydown', 'touchend']) window.removeEventListener(t, ac, true);
+  };
+  for (const t of ['pointerdown', 'keydown', 'touchend']) window.addEventListener(t, ac, true);
+}
+kilitHazirla();
+
+// İndirilmiş + çözülmüş tamponlar (en son kullanılan birkaç tanesi).
+const tamponlar = new Map(), EN_COK = 8;
+function yukle(url) {
+  const v = tamponlar.get(url); if (v) { v.t = performance.now(); return v.p; }
+  const c = baglam(); if (!c) return Promise.reject(new Error('web audio yok'));
+  const p = fetch(url).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+    .then(ab => new Promise((ok, red) => { const q = c.decodeAudioData(ab, ok, red); if (q && q.then) q.then(ok, red); }));
+  p.catch(() => tamponlar.delete(url));
+  tamponlar.set(url, { p, t: performance.now() });
+  if (tamponlar.size > EN_COK) { const eski = [...tamponlar.entries()].sort((a, b) => a[1].t - b[1].t)[0]; if (eski[0] !== url) tamponlar.delete(eski[0]); }
+  return p;
+}
+// Sonraki satırın sesini önceden indir (satır: [konuşan, metin]).
+export function seslendirmeOnYukle(w, satir) {
+  if (!satir || !duzey() || !sctx) return;
+  const url = satirSesi(w, satir[0], satir[1]); if (url) yukle(url).catch(() => {});
+}
+
+// Çalan dosya: { no, metin, k, bas (bağlam saati, null = yükleniyor), sure, kaynak, g, el (yedek <audio>) }
+let calan = null, calmaNo = 0;
+const YUKLE_SINIR = 6000;   // dosya bu kadar ms'de gelmezse vazgeçilir (anlatıcıda TTS'e düşülür)
+function dosyaCal(url, metin, k, yedek) {
+  const no = ++calmaNo, v = Math.min(1, duzey());
+  calan = { no, metin, k, bas: null, sure: 0, istek: performance.now() };
+  const bitti = () => { if (calan && calan.no === no) calan = null; };
+  const vazgec = () => { if (!calan || calan.no !== no) return; calan = null; if (yedek) yedek(); };
+  const c = baglam();
+  if (!c) {   // Web Audio yok: <audio>
+    const el = new Audio(url); el.volume = v; calan.el = el; calan.bas = 0;
+    el.onended = bitti; el.onerror = vazgec; el.play().catch(vazgec); return true;
+  }
+  if (c.state !== 'running' && !document.hidden) c.resume().catch(() => {});
+  const zaman = setTimeout(() => { if (calan && calan.no === no && calan.bas === null) vazgec(); }, YUKLE_SINIR);
+  // Bağlam açılamazsa (kullanıcı hareketi yok) saat ilerlemez ve ses hiç bitmez: kısa bekleyip vazgeç.
+  const acik = () => (c.state === 'running' ? Promise.resolve(true) : Promise.race([c.resume().then(() => c.state === 'running', () => false), new Promise(r => setTimeout(() => r(c.state === 'running'), 400))]));
+  yukle(url).then(b => acik().then(ok => { if (!ok) throw new Error('bağlam kapalı'); return b; })).then(b => {
+    clearTimeout(zaman);
+    if (!calan || calan.no !== no) return;
+    const s = c.createBufferSource(), g = c.createGain(), t = c.currentTime + 0.02;
+    g.gain.value = v; s.buffer = b; s.connect(g); g.connect(sCikis); s.start(t);
+    Object.assign(calan, { kaynak: s, g, bas: t, sure: b.duration });
+    s.onended = bitti;
+  }, () => { clearTimeout(zaman); vazgec(); });
+  return true;
+}
+function calaniDurdur() {
+  const x = calan; calan = null; calmaNo++;
+  if (!x) return;
+  if (x.el) { const a = x.el, v0 = a.volume; let i = 0; const t = setInterval(() => { i++; try { a.volume = Math.max(0, v0 * (1 - i / 5)); } catch (e) { /* iOS */ } if (i >= 5) { clearInterval(t); a.pause(); } }, 24); return; }
+  if (x.kaynak && sctx) { const t = sctx.currentTime; try { x.g.gain.setTargetAtTime(0, t, 0.03); x.kaynak.stop(t + 0.15); } catch (e) { /* durmuş */ } }
+}
+
+export function anlaticiDur() { calaniDurdur(); ttsDur(); }
+// Anlatıcı satırı. w: hikâye nesnesi (ya da id); metin: ham satır (dosya kimliği için); okunacak: oyuncuya göre doldurulmuş metin.
 export function anlaticiOku(w, metin, okunacak) {
   anlaticiDur();
-  const v = duzey(), id = idOf(w), m = hazir[id];
+  const v = duzey();
   if (!v) return false;
-  const dosya = m && m[satirKimligi(metin)];
-  if (dosya) { calan = new Audio('./ses/' + id + '/' + dosya); calanMetin = okunacak || metin; calan.volume = Math.min(1, v); calan.play().catch(() => {}); return true; }
-  return ttsOku(w, okunacak || fmt(String(metin || '')), v);
+  const oku = okunacak || fmt(String(metin || ''));
+  const url = satirSesi(w, '*', metin);
+  if (url) return dosyaCal(url, oku, '*', () => ttsOku(w, oku, v));
+  return ttsOku(w, oku, v);
 }
-export function anlaticiDuzey() { if (calan) calan.volume = Math.min(1, duzey()); if (!duzey()) ttsDur(); }
+// Karakter satırı: dosyası varsa çalar ve true döner (ağız sesle oynar); yoksa false (sessiz satır).
+export function karakterOku(w, k, metin, okunacak) {
+  anlaticiDur();
+  if (!duzey()) return false;
+  const url = satirSesi(w, k, metin);
+  return url ? dosyaCal(url, okunacak || fmt(String(metin || '')), k, null) : false;
+}
+export function anlaticiDuzey() {
+  const v = Math.min(1, duzey());
+  if (calan) { if (calan.el) calan.el.volume = v; else if (calan.g && sctx) calan.g.gain.setTargetAtTime(v, sctx.currentTime, 0.05); }
+  if (!v) { calaniDurdur(); ttsDur(); }
+}
+// Konuşma genliği (0..1, yumuşatılmış): çalan ses dosyasının anlık düzeyi. Ses yoksa 0. 2D/3D ağız için.
+export function konusmaGenligi() {
+  if (!calan || !sAnaliz || calan.bas === null || !calan.kaynak) return 0;
+  const simdi = performance.now(); if (simdi - genlikT < 12) return genlik; genlikT = simdi;
+  sAnaliz.getByteTimeDomainData(analizVeri);
+  let top = 0; for (let i = 0; i < analizVeri.length; i++) { const x = (analizVeri[i] - 128) / 128; top += x * x; }
+  const rms = Math.min(1, Math.sqrt(top / analizVeri.length) * 4);
+  genlik = genlik * 0.5 + rms * 0.5;
+  return genlik;
+}
+// Kim konuşuyor (ses dosyası): '*' anlatıcı, karakter anahtarı ya da null.
+export const seslendirenKim = () => (calan ? calan.k : null);
 
 // ---- Tarayıcı TTS yedeği ----
 const synth = typeof window !== 'undefined' && window.speechSynthesis ? window.speechSynthesis : null;
@@ -169,8 +277,15 @@ function ttsDur() { okumaNo++; bitir(); if (synth && (synth.speaking || synth.pe
 
 // Şu an okunan metin ve okumanın neresinde olunduğu (0..1); ağız eşzamanlaması için (karakter2d/sahne2d.js).
 // speechSynthesis `boundary` olayı varsa ondan, yoksa okuma hızından tahmin edilir. Okuma yoksa null.
+// Ses dosyası çalarken: süreye göre oran; konuşmadaki kısa sessizliklerde (genlik çok düşük) ve dosya yüklenirken
+// oran 1 döner ki ağız kapansın (karakter2d/sahne2d.js ve scene/stage.js oran < 1 iken ağzı oynatır). genlik de verilir.
 export function okumaKonumu() {
-  if (calan && calanMetin && !calan.paused && !calan.ended && calan.duration > 0) return { metin: calanMetin, oran: Math.min(1, calan.currentTime / calan.duration) };
+  if (calan) {
+    if (calan.el) { const a = calan.el; return { metin: calan.metin, oran: a.duration > 0 ? Math.min(1, a.currentTime / a.duration) : 1, genlik: 0 }; }
+    if (calan.bas === null || !sctx) return { metin: calan.metin, oran: 1, genlik: 0 };
+    const g = konusmaGenligi(), oran = Math.min(1, Math.max(0, (sctx.currentTime - calan.bas) / (calan.sure || 1)));
+    return { metin: calan.metin, oran: g < 0.03 ? 1 : oran, genlik: g };
+  }
   if (!okuma || okuma.i < 0) return null;
   const parca = okuma.parcalar[okuma.i];
   let konum;
@@ -182,5 +297,6 @@ export function okumaKonumu() {
   }
   return { metin: okuma.metin, oran: okuma.uz ? Math.min(0.999, konum / okuma.uz) : 1 };
 }
-// Ducking için (ses.js): anlatıcı şu an konuşuyor mu (ses dosyası ya da TTS).
-export function anlaticiKonusuyor() { return !!(calan && !calan.paused && !calan.ended) || !!okuma || !!(synth && synth.speaking); }
+// Ducking ve otomatik akış için (ses.js, dialog.js): biri (anlatıcı ya da karakter) şu an konuşuyor mu (dosya ya da TTS).
+// Dosya yüklenirken de true (satır sesi bekler; YUKLE_SINIR'da vazgeçilir).
+export function anlaticiKonusuyor() { return !!calan || !!okuma || !!(synth && synth.speaking); }
