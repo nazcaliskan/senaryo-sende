@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Demli Mesai · Sezonluk dizi · Bölüm 2: "Üçüncü Fikir"
+// Annem Hâlâ KPSS Diyor · Sezonluk dizi · Bölüm 2: "Üçüncü Fikir"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Ofis sahneleri 'ofis' mekânında, ev sahneleri 'ev' mekânında.
 // Mekânlar: ofis (ofis; gece 'gece' ışığı), kafe (Köşe Kahve), ev (ev), iskele (Karaköy iskelesi, gece).

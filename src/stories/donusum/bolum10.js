@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { sonlar } from './sonlar.js';
 
-// Arsa Payı · Bölüm 10: "Temel Atma" (sezon finali)
+// Biz de Riskliyiz · Bölüm 10: "Temel Atma" (sezon finali)
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/DONUSUM_KANON.md
 // Bu bölümde `son: true` düğümü YOK; bölüm sezonun sonlarıyla (`end`) biter. Sonlar sonlar.js'te; hikâyenin `sonlar`
 // sözlüğünde de aynı kimlikle duruyor.

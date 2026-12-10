@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Yirmi Bir Vuruş · Bölüm 1: "Basma Sakın"
+// Üçüncü Basamağa Basma · Bölüm 1: "Basma Sakın"
 // Eski kısa hikâyenin (src/stories/gece.js) tohumundan: bir haftalık bekçilik, Salih'in kuralı, gece yarısı
 // yirmi bir vuruş, kendi kendine çalan nota, komşu Feride. Yeni: emlakçı Kerem, tapu/satış takvimi (yedinci günün sabahı imza).
 // Bitiş: üçüncü basamağın altındaki teneke kutu ve taze not: "Yeni gelen basmadı. İyi. Adı ne?" (`son: true`).

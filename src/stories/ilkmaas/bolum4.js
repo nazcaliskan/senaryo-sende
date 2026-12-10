@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Demli Mesai · Sezonluk dizi · Bölüm 4: "Yazıcıdaki İz"
+// Annem Hâlâ KPSS Diyor · Sezonluk dizi · Bölüm 4: "Yazıcıdaki İz"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Ofis sahneleri 'ofis' mekânında, ev sahneleri 'ev' mekânında.
 // Mekânlar: sokak (Karaköy, cumartesi sabahı), ofis (boş ofis, cumartesi; pazartesi-salı), ev (pazar), resmi_daire (tapu müdürlüğü, pazartesi sabahı).

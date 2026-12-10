@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sihr-i Fincan · 1. sezon · Bölüm 6: "Elli Yıllık Sayfa"
+// Telve Yalan Söylemez · 1. sezon · Bölüm 6: "Elli Yıllık Sayfa"
 // Biçim: src/stories/yali/bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: salı sabahı yokuşun dibinde Ece'nin annesi ve Mert gider -> okulun arka merdiveni, Kaan'ın bütün itirafı
 // (provada ışıkları söndüren oydu) -> Köpük'te ekip: Defne, Kaan, Arda, Ece -> çarşamba Nurhan Hoca'nın Ocak defteri

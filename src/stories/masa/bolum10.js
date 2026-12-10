@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { sonlar } from './sonlar.js';
 
-// Oturma Planı · Sezon uzatması · Bölüm 10 (final): "Herkesin Bir Yeri"
+// Yüzüğü Martı Kaptı · Sezon uzatması · Bölüm 10 (final): "Herkesin Bir Yeri"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Bu bölümde `son: true` düğümü YOK; bölüm sezonun sonlarıyla (`end`) biter. Sonlar sonlar.js'te; hikâyenin `sonlar`
 // sözlüğünde de aynı kimlikle durur. 3. bölümün eski final kararı (d4b'nin "Sen nereye koşacaksın?" sorusu) ve d5a-d5c

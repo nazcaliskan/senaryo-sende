@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Siparişin Yolda · Bölüm 7: "Kırmızı Ceket"
+// Dört Dakikada Kapındayım · Bölüm 7: "Kırmızı Ceket"
 // Mekânlar: ev (merdiven, oda), apartman (Saadet Hanım), kafe (Lezzet Durağı), resmi_daire (karakol, Hülya Komiser).
 // Kanon: docs/KURYE_KANON.md
 // Bu bölümün bayrakları:

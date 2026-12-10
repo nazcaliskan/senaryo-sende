@@ -10,7 +10,7 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-// Hesab-ı Kehribar · sezonluk dizi (10 bölüm). Eski kısa hikâye src/stories/racon.js'ten büyüdü; sonlar (e1-e6) aynı
+// Tespih Kimde? · sezonluk dizi (10 bölüm). Eski kısa hikâye src/stories/racon.js'ten büyüdü; sonlar (e1-e6) aynı
 // anahtarla korunur, e7 yeni. Sonlar sonlar.js'te; 10. bölümde ("Tespih Masada") kullanılır. Kanon ve bölüm notları: docs/RACON_KANON.md.
 //
 // Gizem 1 (tespih): Tahsin (Şahin Reis'in kardeşi, kâtip) ışıklar söndüğünde ipi gümüş puro makasıyla kesti, lavabo
@@ -31,8 +31,8 @@ import { sonlar } from './sonlar.js';
 //   anlatıcı ağzından.
 // YENİ MEKÂN YOK: gazino, gazino_ust, mahzen, sokak, iskele (Eski Ambar'ın içi dahil), vapur, vapur_guverte, hastane,
 //   resmi_daire (karakol), bahce ve oda (Kumru Ada'daki köşk), gazino_bahce.
-export default { id: 'racon', ad: 'Hesab-ı Kehribar', tur: 'Mafya draması', sure: 'sezonluk dizi · 10 bölüm', renk: '#e0584f', set: 'gazino',
-  ozet: 'Eski bir gazino, yirmi yıllık kavgayı bitirecek bir masa ve ışıklar söndüğünde kaybolan kehribar bir tespih. Sen Kadir Baba’nın sağ kolusun. Sabah ezanına kadar hırsızı bulamazsan, hırsız sen olacaksın.',
+export default { id: 'racon', ad: 'Tespih Kimde?', tur: 'Mafya draması', sure: 'sezonluk dizi · 10 bölüm', renk: '#e0584f', set: 'gazino',
+  ozet: 'Yirmi yıllık barış masasında ışıklar sönüyor, kehribar tespih kayboluyor ve sabah ezanına kadar hırsızı bulamazsan hırsız sen oluyorsun.',
   cast: {
     kadir: { ad: 'Kadir Baba', renk: 0x16161c, sac: 0xb9b6b0, ek: ['biyik', 'kravat'] },
     sahin: { ad: 'Şahin Reis', renk: 0x6e1f2c, sac: 0x1c1410, ek: ['biyik'] },

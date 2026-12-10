@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { komiser, yusuf } from './kadro.js';
 
-// Birinci Mevki · 1. Sezon · Bölüm 7: "Telefondaki Ses"
+// Yedi Bindi, Altı İndi · 1. Sezon · Bölüm 7: "Telefondaki Ses"
 // Biçim: src/stories/yali/bolum2.js başındaki açıklamayla aynı. Kanon ve sezon planı: docs/VAPUR_KANON.md.
 // Yapı: Kadıköy Emniyeti, pazartesi sabahı (ifade, Nazlı’nın mesajı, 112 kaydı) -> Adli Tıp (Kaptanın otopsisi) ->
 // Adli Tıp’ın önü (Bora) -> Cihangir merdivenleri (Ece) -> Emniyet, akşam (Metin gözaltında) -> Moda sahili, gece (Nazlı)

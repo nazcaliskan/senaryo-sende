@@ -10,8 +10,8 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-export default { id: 'evarkadasi', ad: 'Çifte Kilit', tur: 'Gündelik dram', sure: 'sezonluk dizi · 10 bölüm', renk: '#e0a33c', set: 'ev',
-  ozet: 'Kadıköy’de eski bir daireye, gece çalışan ve kapısını iki kez kilitleyen Ece’nin yanına taşındın. Duvar ince, kira artacak, dolaptan bir şeyler kayboluyor.',
+export default { id: 'evarkadasi', ad: 'Duvar İnce, Kira Kalın', tur: 'Gündelik dram', sure: 'sezonluk dizi · 10 bölüm', renk: '#e0a33c', set: 'ev',
+  ozet: 'Kadıköy’de kapısını iki kez kilitleyen bir yabancıyla ev paylaşıyorsun: duvar ince, kira artıyor, dolaptakiler her gece biraz daha azalıyor.',
   cast: {
     ece: { ad: 'Ece', renk: 0xd9a441, sac: 0x2a1a10, ek: ['uzun'] },
     umut: { ad: 'Umut', renk: 0x3a5a7a, sac: 0x1c1410, ek: ['ceket'] },

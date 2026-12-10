@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sırr-ı Sahil · 1. Sezon · Bölüm 8: "Kırk Yıllık İtiraf"
+// Yalı mı Yâr mı? · 1. Sezon · Bölüm 8: "Kırk Yıllık İtiraf"
 // Biçim: bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: bugün, hastane odası (soğuk açılış: 7. bölümün son cümlesi "Size bir şey itiraf edeceğim."; ev ve Kenan soruluyor)
 // -> 1984, babaannenin gözünden: yalı (Rıfat'a not, Cevdet kasanın önünde, "Geç kalma", mutfakta anahtar) -> gazinonun

@@ -1,4 +1,4 @@
-# Birinci Mevki · yazılmış bölümler, bayraklar ve kanon
+# Yedi Bindi, Altı İndi (eski adı Birinci Mevki) · yazılmış bölümler, bayraklar ve kanon
 
 Yeni bölüm yazan herkes önce bunu, sonra önceki bölüm dosyalarını okur. Her bölüm bitince özetini, bayraklarını ve
 kanona eklediği ayrıntıları buraya ekler. Hikâye klasörü: src/stories/vapur/ (id 'vapur'). Sezon: 10 bölüm.

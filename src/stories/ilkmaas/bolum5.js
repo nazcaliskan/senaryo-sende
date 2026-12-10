@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Demli Mesai · Sezonluk dizi · Bölüm 5: "Turnikedeki Saat"
+// Annem Hâlâ KPSS Diyor · Sezonluk dizi · Bölüm 5: "Turnikedeki Saat"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Ofis sahneleri 'ofis' mekânında, ev sahneleri 'ev' mekânında.
 // Mekânlar: ofis (ofis), sokak (Eminönü, Mısır Çarşısı arkası), kafe (Köşe Kahve), ev (ev).

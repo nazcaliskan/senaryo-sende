@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Yaka Kartı · Sezonluk dizi · Bölüm 9: "Kapanış Gecesi"
+// İK Seni Çağırıyor · Sezonluk dizi · Bölüm 9: "Kapanış Gecesi"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/MASLAK_KANON.md
 // Mekânlar: kafe (Sıfırıncı Kat, gece), sokak (Kristal Kule lobisi, turnike, gece), ofis (Netra 23. kat, gece), ev (gece yarısından sonra).
 // KARAKTERLER: yusuf, hakan, sarp, eda, deniz, nermin (telefonda).

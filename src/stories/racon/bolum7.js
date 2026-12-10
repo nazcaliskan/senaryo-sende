@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Hesab-ı Kehribar · Bölüm 7: "İki Kilit, İki Anahtar"
+// Tespih Kimde? · Bölüm 7: "İki Kilit, İki Anahtar"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: yanmış ambarın iskelesi, gece (iki reise vapurda gördüklerini anlatırsın) -> yirmi yıl önceki gece: Şahin'in ve
 //   Kadir'in anlattığı (kupa ikilisi, iki kilit, Hüsnü'nün vasiyeti; Kadir kartı Mualla'yı kurtarmak için işaretledi) ->

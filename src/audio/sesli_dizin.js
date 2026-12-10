@@ -1,0 +1,2 @@
+// scripts/sesli-dizin.mjs üretir; elle düzenlenmez. { hikâye id: { bölüm sırası: seslendirme kapsamı } }
+export const SESLI = {"yali":{"0":0.92},"maslak":{"0":0.923},"kurye":{"0":0.979},"donusum":{"0":0.963},"evarkadasi":{"0":0.976},"ailegrubu":{"0":0.994},"ilkmaas":{"0":0.987},"oda214":{"0":1},"vapur":{"0":0.998},"pencere":{"0":0.991},"ekip":{"0":0.985},"fal":{"0":0.993},"racon":{"0":0.975},"masa":{"0":1}};

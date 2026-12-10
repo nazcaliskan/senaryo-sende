@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Yaka Kartı · Sezonluk dizi · Bölüm 7: "Noterden Gelen Zarf"
+// İK Seni Çağırıyor · Sezonluk dizi · Bölüm 7: "Noterden Gelen Zarf"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/MASLAK_KANON.md
 // Mekânlar: apartman (kapı önü, Cevdet Bey), avukat_burosu (Nermin Tok), resmi_daire (Çağlayan, Arabuluculuk Bürosu), ev.
 // KARAKTERLER: cevdet, deniz, nermin, kerem, burcu, levent, eda (telefonda).

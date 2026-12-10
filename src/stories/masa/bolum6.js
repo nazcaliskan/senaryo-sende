@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Oturma Planı · Sezon uzatması · Bölüm 6: "Kuruluş Yemeği"
+// Yüzüğü Martı Kaptı · Sezon uzatması · Bölüm 6: "Kuruluş Yemeği"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Adadan dönüşün üçüncü günü. Ezgi annesinin evinde, çocukluk odasında. Telefonunun ekranı çatlak ama kamerası sağlam.
 // Nermin Teyze rakibini yenmek için evinde "Masa 7 Kulübü" kuruyor: bütün bekârlar bir akşam yemeğinde. Toprak'la

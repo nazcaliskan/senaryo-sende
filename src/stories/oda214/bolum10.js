@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { sonlar } from './sonlar.js';
 
-// Fısıltı Kutusu · Bölüm 10 (final): "Herkesin Önünde"
+// Oda 214’te Biri Eksik · Bölüm 10 (final): "Herkesin Önünde"
 // Cuma. Fen fakültesinin dekanlık koridoru: Ekin, taburcu olmuş Haydar Bey, Gülay Hoca'nın kapısı. Su gelir ve anonim_1903'ün
 // kendisi olduğunu söyler (oyuncu delil_su_firin ve delil_dm_dil ile ismi kendisi koyabilir). Komisyonda Ekin'in dilekçesi.
 // Öğleden sonra Sabah Fırını'nda "Babama" zarfı ve üç metre. Akşamüstü çimlerde Ilgaz ve Sarp. Gece kantinde grup ve hesabın

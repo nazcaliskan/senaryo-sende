@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Fısıltı Kutusu · Bölüm 2: "Saksıdaki Not"
+// Oda 214’te Biri Eksik · Bölüm 2: "Saksıdaki Not"
 // Ekin'in gittiği sabah. Saksıdaki not, Gülay Hoca'nın vizesi, grubun dedikodusu, Nurten Abla'nın turnike kaydı (04:12),
 // yurt müdürü Cengiz Bey ("on gün içinde dönmezse yatak başkasına"), Sarp'ın Ekin'in laptopundaki "dosyası", laptopa düşen
 // babanın mesajı (cumartesi geliyor), gece Ilgaz pencerenin altında. 03:17'de Fısıltı Kutusu oyuncuyu yazar ve ona DM atar.

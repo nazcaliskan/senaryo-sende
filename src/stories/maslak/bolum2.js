@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Yaka Kartı · Sezonluk dizi · Bölüm 2: "Takım Elbiseyle Kahvaltı"
+// İK Seni Çağırıyor · Sezonluk dizi · Bölüm 2: "Takım Elbiseyle Kahvaltı"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/MASLAK_KANON.md
 // Mekânlar: ev (Hasanpaşa), apartman (merdiven, Cevdet Bey), sokak (metrobüs, Maslak), kafe (Sıfırıncı Kat).
 // KARAKTERLER: deniz, cevdet, yusuf, eda, sarp, burcu.

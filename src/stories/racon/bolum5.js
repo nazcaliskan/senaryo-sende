@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Hesab-ı Kehribar · Bölüm 5: "Kırk Bir Yıl Önce"
+// Tespih Kimde? · Bölüm 5: "Kırk Bir Yıl Önce"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: üst kat, gece yarısı (Kadir Baba kırk bir yıl önceki kâğıt oyununu anlatmaya başlar, yarıda keser; Rüstem'i
 //   aramak) -> arka sokak, sabah (nane şekeri kâğıtlarının izi, Körfez Vapurları bileti) -> vestiyer (Saniye'nin defterinde

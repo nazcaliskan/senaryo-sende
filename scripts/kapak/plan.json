@@ -1,0 +1,2822 @@
+{
+ "_aciklama": "Kapak planı (scripts/kapak/hazirla.mjs ve kapak.py okur). kisiler: hikâye kadrosundan kapaktaki karakterler (görünüş oyundaki eşlemeden gelir), ifade (insan3d IFADE3D), poz (serbest | cep | kalca | kavus | telefon | kulak | tutar | hedef; ayar.kol_l / kol_r ile kol başına), konum (m, Blender: z yukarı, kamera -Y tarafında), don (derece, + karakteri ekranın sağına çevirir), ayar.bak (kamera | [x,y,z]), ayar.govde / ayar.bas ([öne eğim, dönüş, yana yatış] derece). kamera: dikey (2:3) ve genis (16:9) için konum, hedef, lens, fstop, odak (gözlerine odaklanılan karakter), kaydir (lens kaydırma). sahne: hdri (Poly Haven CC0, 4K), hdriDon, ortam (ışık gücü), arka (görünen arka plan gücü), isiklar (aci: 0 kameradan, +90 ekranın sağından, 180 arkadan; yukseklik derece; uzak m; guc W), sis (derinlik pası), bokeh, yagmur, zemin, vinc, panolar, hacim, derece (renk: offset/power/slope, doygun).",
+ "yali": {
+  "kisiler": [
+   {
+    "k": "muzeyyen",
+    "ifade": "notr",
+    "poz": "kavus",
+    "konum": [
+     0,
+     0,
+     0
+    ],
+    "don": 14,
+    "ayar": {
+     "bak": "kamera",
+     "bas": [
+      4,
+      0,
+      3
+     ]
+    }
+   },
+   {
+    "k": "kenan",
+    "ifade": "endiseli",
+    "ifadeGuc": 0.7,
+    "poz": "cep",
+    "konum": [
+     0.36,
+     0.75,
+     0
+    ],
+    "don": -16,
+    "ayar": {
+     "bak": [
+      -1.2,
+      -3,
+      1.45
+     ],
+     "govde": [
+      0,
+      -6,
+      0
+     ]
+    }
+   }
+  ],
+  "kamera": {
+   "dikey": {
+    "lens": 85,
+    "cerceve": 1.0,
+    "gozOran": 0.3,
+    "yatay": 0.4,
+    "egim": 3,
+    "fstop": 2.0,
+    "odak": "muzeyyen"
+   },
+   "genis": {
+    "lens": 50,
+    "cerceve": 0.86,
+    "gozOran": 0.32,
+    "yatay": 0.62,
+    "egim": 3,
+    "aci": -6,
+    "fstop": 1.8,
+    "odak": "muzeyyen"
+   }
+  },
+  "sahne": {
+   "hdri": "golden_bay",
+   "hdriDon": 160,
+   "ortam": 0.12,
+   "arka": 0.24,
+   "isiklar": [
+    {
+     "aci": -60,
+     "yukseklik": 30,
+     "uzak": 2.0,
+     "guc": 126,
+     "renk": [
+      1.0,
+      0.76,
+      0.52
+     ],
+     "boyut": 1.0
+    },
+    {
+     "aci": 145,
+     "yukseklik": 20,
+     "uzak": 2.5,
+     "guc": 192,
+     "renk": [
+      0.45,
+      0.65,
+      1.0
+     ],
+     "boyut": 0.6
+    },
+    {
+     "aci": -145,
+     "yukseklik": 10,
+     "uzak": 2.5,
+     "guc": 96,
+     "renk": [
+      1.0,
+      0.68,
+      0.42
+     ],
+     "boyut": 0.6
+    },
+    {
+     "aci": 20,
+     "yukseklik": -10,
+     "uzak": 3.0,
+     "guc": 12,
+     "renk": [
+      0.5,
+      0.6,
+      0.9
+     ],
+     "boyut": 1.5
+    }
+   ],
+   "bokeh": {
+    "sayi": 24,
+    "renkler": [
+     [
+      1.0,
+      0.7,
+      0.35
+     ],
+     [
+      1.0,
+      0.85,
+      0.6
+     ],
+     [
+      0.6,
+      0.75,
+      1.0
+     ]
+    ],
+    "x": [
+     -9,
+     9
+    ],
+    "y": [
+     10,
+     30
+    ],
+    "z": [
+     0.5,
+     6
+    ],
+    "guc": [
+     20,
+     60
+    ]
+   },
+   "sis": {
+    "bas": 3,
+    "derin": 25,
+    "guc": 0.2,
+    "renk": [
+     0.05,
+     0.08,
+     0.13
+    ]
+   },
+   "derece": {
+    "offset": [
+     -0.004,
+     -0.002,
+     0.006
+    ],
+    "power": [
+     1.04,
+     1.0,
+     0.96
+    ],
+    "slope": [
+     1.04,
+     1.0,
+     0.97
+    ],
+    "doygun": 0.95
+   }
+  }
+ },
+ "maslak": {
+  "kisiler": [
+   {
+    "k": "deniz",
+    "ifade": "endiseli",
+    "ifadeGuc": 0.6,
+    "poz": "cep",
+    "kart": true,
+    "konum": [
+     0,
+     0,
+     0
+    ],
+    "don": 10,
+    "ayar": {
+     "bak": "kamera",
+     "bas": [
+      3,
+      0,
+      -3
+     ]
+    }
+   },
+   {
+    "k": "eda",
+    "ifade": "notr",
+    "poz": "telefon",
+    "konum": [
+     -0.4,
+     0.8,
+     0
+    ],
+    "don": 22,
+    "ayar": {
+     "kol_l": "serbest",
+     "kol_r": "telefon"
+    }
+   },
+   {
+    "k": "hakan",
+    "ifade": "kizgin",
+    "ifadeGuc": 0.5,
+    "poz": "kavus",
+    "konum": [
+     0.42,
+     1.5,
+     0
+    ],
+    "don": -20,
+    "ayar": {
+     "bak": [
+      0,
+      0,
+      1.6
+     ]
+    }
+   }
+  ],
+  "kamera": {
+   "dikey": {
+    "lens": 85,
+    "cerceve": 1.12,
+    "gozOran": 0.3,
+    "yatay": 0.5,
+    "egim": 3,
+    "fstop": 2.0,
+    "odak": "deniz"
+   },
+   "genis": {
+    "lens": 50,
+    "cerceve": 0.95,
+    "gozOran": 0.32,
+    "yatay": 0.6,
+    "egim": 3,
+    "aci": -6,
+    "fstop": 1.8,
+    "odak": "deniz"
+   }
+  },
+  "sahne": {
+   "hdri": "shanghai_bund",
+   "hdriDon": 200,
+   "ortam": 0.12,
+   "arka": 0.256,
+   "hdriDoygun": 0.8,
+   "hdriRenk": [
+    0.75,
+    0.9,
+    1.1
+   ],
+   "pencere": {
+    "y": 3.2,
+    "aralik": 1.5,
+    "yatay": [
+     3.0
+    ],
+    "kalin": 0.07,
+    "renk": [
+     0.015,
+     0.018,
+     0.022
+    ],
+    "cam": true,
+    "camRenk": [
+     0.7,
+     0.85,
+     0.95
+    ]
+   },
+   "isiklar": [
+    {
+     "aci": -55,
+     "yukseklik": 25,
+     "uzak": 2.0,
+     "guc": 98,
+     "renk": [
+      0.85,
+      0.92,
+      1.0
+     ],
+     "boyut": 1.0
+    },
+    {
+     "aci": 150,
+     "yukseklik": 25,
+     "uzak": 2.5,
+     "guc": 228,
+     "renk": [
+      0.35,
+      0.65,
+      1.0
+     ],
+     "boyut": 0.6
+    },
+    {
+     "aci": -150,
+     "yukseklik": 15,
+     "uzak": 2.5,
+     "guc": 96,
+     "renk": [
+      1.0,
+      0.75,
+      0.5
+     ],
+     "boyut": 0.6
+    }
+   ],
+   "bokeh": {
+    "sayi": 40,
+    "renkler": [
+     [
+      0.6,
+      0.8,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.3,
+      0.55,
+      1.0
+     ],
+     [
+      1.0,
+      0.8,
+      0.5
+     ]
+    ],
+    "x": [
+     -10,
+     10
+    ],
+    "y": [
+     8,
+     28
+    ],
+    "z": [
+     0.5,
+     9
+    ],
+    "guc": [
+     20,
+     70
+    ]
+   },
+   "sis": {
+    "bas": 3,
+    "derin": 22,
+    "guc": 0.22,
+    "renk": [
+     0.04,
+     0.08,
+     0.14
+    ]
+   },
+   "derece": {
+    "offset": [
+     -0.008,
+     0.0,
+     0.01
+    ],
+    "power": [
+     1.06,
+     1.0,
+     0.94
+    ],
+    "slope": [
+     0.98,
+     1.0,
+     1.05
+    ],
+    "doygun": 0.9
+   }
+  }
+ },
+ "kurye": {
+  "kisiler": [
+   {
+    "k": "volkan",
+    "ifade": "notr",
+    "poz": "telefon",
+    "konum": [
+     0,
+     0,
+     0
+    ],
+    "don": 16,
+    "ayar": {
+     "kol_r": "telefon",
+     "kol_l": "cep",
+     "bas": [
+      6,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "k": "cemo",
+    "ifade": "gulumse",
+    "ifadeGuc": 0.5,
+    "poz": "cep",
+    "konum": [
+     0.38,
+     0.8,
+     0
+    ],
+    "don": -24,
+    "ayar": {
+     "bak": "kamera"
+    }
+   }
+  ],
+  "kamera": {
+   "dikey": {
+    "lens": 85,
+    "cerceve": 1.0,
+    "gozOran": 0.3,
+    "yatay": 0.4,
+    "egim": 3,
+    "fstop": 2.0,
+    "odak": "volkan"
+   },
+   "genis": {
+    "lens": 50,
+    "cerceve": 0.86,
+    "gozOran": 0.32,
+    "yatay": 0.62,
+    "egim": 3,
+    "aci": -6,
+    "fstop": 1.8,
+    "odak": "volkan"
+   }
+  },
+  "telefonIsik": 2.5,
+  "sahne": {
+   "hdri": "vignaioli_night",
+   "hdriDon": 90,
+   "ortam": 0.15,
+   "arka": 0.32,
+   "isiklar": [
+    {
+     "aci": -60,
+     "yukseklik": 35,
+     "uzak": 2.2,
+     "guc": 84,
+     "renk": [
+      1.0,
+      0.62,
+      0.32
+     ],
+     "boyut": 1.0
+    },
+    {
+     "aci": 150,
+     "yukseklik": 15,
+     "uzak": 2.4,
+     "guc": 252,
+     "renk": [
+      1.0,
+      0.45,
+      0.15
+     ],
+     "boyut": 0.6
+    },
+    {
+     "aci": -140,
+     "yukseklik": 20,
+     "uzak": 2.6,
+     "guc": 156,
+     "renk": [
+      0.45,
+      0.65,
+      1.0
+     ],
+     "boyut": 0.6
+    }
+   ],
+   "bokeh": {
+    "sayi": 36,
+    "renkler": [
+     [
+      1.0,
+      0.25,
+      0.1
+     ],
+     [
+      1.0,
+      0.55,
+      0.15
+     ],
+     [
+      1.0,
+      0.85,
+      0.6
+     ],
+     [
+      0.4,
+      0.6,
+      1.0
+     ]
+    ],
+    "x": [
+     -8,
+     8
+    ],
+    "y": [
+     6,
+     22
+    ],
+    "z": [
+     0.3,
+     3.5
+    ],
+    "guc": [
+     30,
+     90
+    ]
+   },
+   "yagmur": {
+    "sayi": 700,
+    "x": [
+     -3,
+     3
+    ],
+    "y": [
+     0.9,
+     7
+    ],
+    "z": [
+     0,
+     3.5
+    ],
+    "egim": 10,
+    "guc": 0.6,
+    "renk": [
+     0.9,
+     0.8,
+     0.7
+    ],
+    "kalin": 0.0005
+   },
+   "zemin": {
+    "renk": [
+     0.02,
+     0.02,
+     0.025
+    ],
+    "islak": true
+   },
+   "panolar": [
+    {
+     "boyut": [
+      1.6,
+      0.05,
+      0.5
+     ],
+     "konum": [
+      -3.2,
+      9,
+      3.0
+     ],
+     "renk": [
+      1.0,
+      0.35,
+      0.08
+     ],
+     "guc": 12
+    }
+   ],
+   "sis": {
+    "bas": 2.5,
+    "derin": 18,
+    "guc": 0.25,
+    "renk": [
+     0.09,
+     0.06,
+     0.05
+    ]
+   },
+   "derece": {
+    "offset": [
+     0.004,
+     -0.002,
+     -0.004
+    ],
+    "power": [
+     0.97,
+     1.0,
+     1.04
+    ],
+    "slope": [
+     1.06,
+     1.0,
+     0.95
+    ],
+    "doygun": 0.95
+   }
+  }
+ },
+ "donusum": {
+  "kisiler": [
+   {
+    "k": "gulsen",
+    "ifade": "kizgin",
+    "ifadeGuc": 0.45,
+    "poz": "kavus",
+    "konum": [
+     0,
+     0,
+     0
+    ],
+    "don": 4,
+    "ayar": {
+     "bak": "kamera"
+    }
+   },
+   {
+    "k": "hayriye",
+    "ifade": "endiseli",
+    "ifadeGuc": 0.8,
+    "poz": "tutar",
+    "konum": [
+     -0.4,
+     0.75,
+     0
+    ],
+    "don": 20,
+    "ayar": {
+     "bak": [
+      0.6,
+      -2.0,
+      2.4
+     ],
+     "kol_l": "serbest"
+    }
+   },
+   {
+    "k": "necati",
+    "ifade": "gulumse",
+    "ifadeGuc": 0.8,
+    "poz": "kalca",
+    "konum": [
+     0.42,
+     0.9,
+     0
+    ],
+    "don": -22,
+    "ayar": {
+     "bak": "kamera",
+     "kol_l": "cep"
+    }
+   }
+  ],
+  "kamera": {
+   "dikey": {
+    "lens": 85,
+    "cerceve": 1.12,
+    "gozOran": 0.3,
+    "yatay": 0.5,
+    "egim": 3,
+    "fstop": 2.0,
+    "odak": "gulsen"
+   },
+   "genis": {
+    "lens": 50,
+    "cerceve": 0.95,
+    "gozOran": 0.32,
+    "yatay": 0.6,
+    "egim": 3,
+    "aci": -6,
+    "fstop": 1.8,
+    "odak": "gulsen"
+   }
+  },
+  "sahne": {
+   "hdri": "construction_yard",
+   "hdriDon": 30,
+   "ortam": 0.35,
+   "arka": 0.44,
+   "hdriRenk": [
+    1.05,
+    0.95,
+    0.85
+   ],
+   "vinc": {
+    "konum": [
+     -7,
+     34
+    ],
+    "boy": 30,
+    "kol": 24,
+    "yon": 1,
+    "renk": [
+     0.55,
+     0.33,
+     0.06
+    ]
+   },
+   "isiklar": [
+    {
+     "aci": -70,
+     "yukseklik": 18,
+     "uzak": 3.0,
+     "guc": 364,
+     "renk": [
+      1.0,
+      0.62,
+      0.3
+     ],
+     "boyut": 1.0
+    },
+    {
+     "aci": 150,
+     "yukseklik": 22,
+     "uzak": 3.0,
+     "guc": 252,
+     "renk": [
+      1.0,
+      0.7,
+      0.4
+     ],
+     "boyut": 0.6
+    },
+    {
+     "aci": 20,
+     "yukseklik": 0,
+     "uzak": 3.5,
+     "guc": 25,
+     "renk": [
+      0.6,
+      0.7,
+      0.95
+     ],
+     "boyut": 2.0
+    }
+   ],
+   "sis": {
+    "bas": 4,
+    "derin": 40,
+    "guc": 0.18,
+    "renk": [
+     0.3,
+     0.2,
+     0.12
+    ]
+   },
+   "derece": {
+    "offset": [
+     0.006,
+     0.0,
+     -0.01
+    ],
+    "power": [
+     0.96,
+     1.0,
+     1.06
+    ],
+    "slope": [
+     1.06,
+     1.0,
+     0.92
+    ],
+    "doygun": 0.92
+   }
+  }
+ },
+ "evarkadasi": {
+  "kisiler": [
+   {
+    "k": "ece",
+    "ifade": "endiseli",
+    "ifadeGuc": 0.6,
+    "poz": "kavus",
+    "konum": [
+     0,
+     0,
+     0
+    ],
+    "don": 18,
+    "ayar": {
+     "bak": "kamera",
+     "bas": [
+      3,
+      0,
+      2
+     ]
+    }
+   },
+   {
+    "k": "umut",
+    "ifade": "gulumse",
+    "ifadeGuc": 0.5,
+    "poz": "cep",
+    "konum": [
+     0.38,
+     0.85,
+     0
+    ],
+    "don": -18,
+    "ayar": {
+     "bak": [
+      -0.1,
+      0,
+      1.55
+     ],
+     "kol_l": "serbest"
+    }
+   }
+  ],
+  "kamera": {
+   "dikey": {
+    "lens": 85,
+    "cerceve": 1.0,
+    "gozOran": 0.3,
+    "yatay": 0.4,
+    "egim": 3,
+    "fstop": 2.0,
+    "odak": "ece"
+   },
+   "genis": {
+    "lens": 50,
+    "cerceve": 0.86,
+    "gozOran": 0.32,
+    "yatay": 0.62,
+    "egim": 3,
+    "aci": -6,
+    "fstop": 1.8,
+    "odak": "ece"
+   }
+  },
+  "sahne": {
+   "hdri": "small_empty_room_2",
+   "hdriDon": 120,
+   "ortam": 0.2,
+   "arka": 0.28,
+   "hdriRenk": [
+    1.0,
+    0.9,
+    0.8
+   ],
+   "isiklar": [
+    {
+     "aci": -65,
+     "yukseklik": 15,
+     "uzak": 1.8,
+     "guc": 98,
+     "renk": [
+      1.0,
+      0.68,
+      0.38
+     ],
+     "boyut": 1.0
+    },
+    {
+     "aci": 145,
+     "yukseklik": 30,
+     "uzak": 2.5,
+     "guc": 180,
+     "renk": [
+      0.5,
+      0.7,
+      1.0
+     ],
+     "boyut": 0.6
+    },
+    {
+     "aci": -150,
+     "yukseklik": 25,
+     "uzak": 2.4,
+     "guc": 84,
+     "renk": [
+      1.0,
+      0.6,
+      0.3
+     ],
+     "boyut": 0.6
+    }
+   ],
+   "panolar": [
+    {
+     "boyut": [
+      0.9,
+      0.05,
+      1.6
+     ],
+     "konum": [
+      -1.7,
+      4.5,
+      1.6
+     ],
+     "renk": [
+      1.0,
+      0.7,
+      0.4
+     ],
+     "guc": 6
+    },
+    {
+     "boyut": [
+      0.06,
+      0.05,
+      2.2
+     ],
+     "konum": [
+      1.9,
+      5.0,
+      1.3
+     ],
+     "renk": [
+      0.6,
+      0.75,
+      1.0
+     ],
+     "guc": 10
+    }
+   ],
+   "sis": {
+    "bas": 2.5,
+    "derin": 12,
+    "guc": 0.18,
+    "renk": [
+     0.08,
+     0.06,
+     0.05
+    ]
+   },
+   "derece": {
+    "offset": [
+     0.0,
+     -0.004,
+     0.0
+    ],
+    "power": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "slope": [
+     1.05,
+     1.0,
+     0.95
+    ],
+    "doygun": 0.92
+   }
+  }
+ },
+ "ailegrubu": {
+  "kisiler": [
+   {
+    "k": "selin",
+    "ifade": "gulumse",
+    "poz": "telefon",
+    "konum": [
+     0,
+     0,
+     0
+    ],
+    "don": 10,
+    "ayar": {
+     "kol_l": "telefon",
+     "kol_r": "serbest",
+     "bak": "kamera",
+     "bas": [
+      2,
+      0,
+      5
+     ]
+    }
+   },
+   {
+    "k": "baba",
+    "ifade": "saskin",
+    "ifadeGuc": 0.7,
+    "poz": "telefon",
+    "konum": [
+     -0.42,
+     0.8,
+     0
+    ],
+    "don": 24,
+    "ayar": {
+     "kol_r": "telefon",
+     "kol_l": "kalca",
+     "bak": "telefon"
+    }
+   },
+   {
+    "k": "alaz",
+    "ifade": "utangac",
+    "ifadeGuc": 0.6,
+    "poz": "cep",
+    "konum": [
+     0.42,
+     0.9,
+     0
+    ],
+    "don": -20,
+    "ayar": {
+     "bak": [
+      -0.1,
+      0,
+      1.45
+     ]
+    }
+   }
+  ],
+  "kamera": {
+   "dikey": {
+    "lens": 85,
+    "cerceve": 1.12,
+    "gozOran": 0.3,
+    "yatay": 0.5,
+    "egim": 3,
+    "fstop": 2.0,
+    "odak": "selin"
+   },
+   "genis": {
+    "lens": 50,
+    "cerceve": 0.95,
+    "gozOran": 0.32,
+    "yatay": 0.6,
+    "egim": 3,
+    "aci": -6,
+    "fstop": 1.8,
+    "odak": "selin"
+   }
+  },
+  "sahne": {
+   "hdri": "brown_photostudio_05",
+   "hdriDon": 60,
+   "ortam": 0.4,
+   "arka": 0.4,
+   "hdriRenk": [
+    1.05,
+    0.95,
+    0.85
+   ],
+   "isiklar": [
+    {
+     "aci": -50,
+     "yukseklik": 30,
+     "uzak": 2.2,
+     "guc": 210,
+     "renk": [
+      1.0,
+      0.82,
+      0.62
+     ],
+     "boyut": 1.0
+    },
+    {
+     "aci": 150,
+     "yukseklik": 30,
+     "uzak": 2.5,
+     "guc": 156,
+     "renk": [
+      1.0,
+      0.8,
+      0.55
+     ],
+     "boyut": 0.6
+    },
+    {
+     "aci": 40,
+     "yukseklik": 10,
+     "uzak": 3.0,
+     "guc": 56,
+     "renk": [
+      0.85,
+      0.9,
+      1.0
+     ],
+     "boyut": 2.0
+    }
+   ],
+   "bokeh": {
+    "sayi": 30,
+    "renkler": [
+     [
+      1.0,
+      0.8,
+      0.45
+     ],
+     [
+      1.0,
+      0.65,
+      0.35
+     ],
+     [
+      1.0,
+      0.92,
+      0.75
+     ]
+    ],
+    "x": [
+     -6,
+     6
+    ],
+    "y": [
+     5,
+     12
+    ],
+    "z": [
+     1.0,
+     3.2
+    ],
+    "r": [
+     0.02,
+     0.05
+    ],
+    "guc": [
+     15,
+     40
+    ]
+   },
+   "sis": {
+    "bas": 3,
+    "derin": 15,
+    "guc": 0.12,
+    "renk": [
+     0.2,
+     0.14,
+     0.1
+    ]
+   },
+   "derece": {
+    "offset": [
+     0.004,
+     0.0,
+     -0.004
+    ],
+    "power": [
+     0.98,
+     1.0,
+     1.02
+    ],
+    "slope": [
+     1.04,
+     1.0,
+     0.95
+    ],
+    "doygun": 1.0
+   }
+  }
+ },
+ "ilkmaas": {
+  "kisiler": [
+   {
+    "k": "defne",
+    "ifade": "utangac",
+    "ifadeGuc": 0.5,
+    "poz": "tutar",
+    "konum": [
+     0,
+     0,
+     0
+    ],
+    "don": 14,
+    "ayar": {
+     "kol_l": "serbest",
+     "bak": [
+      0.8,
+      -1.5,
+      1.6
+     ],
+     "goz": "kamera",
+     "bas": [
+      0,
+      0,
+      3
+     ]
+    },
+    "esya": "cay"
+   },
+   {
+    "k": "kaan",
+    "ifade": "gulumse",
+    "ifadeGuc": 0.6,
+    "poz": "kavus",
+    "konum": [
+     0.38,
+     0.8,
+     0
+    ],
+    "don": -18,
+    "ayar": {
+     "bak": "kamera",
+     "bas": [
+      -3,
+      0,
+      -3
+     ]
+    }
+   }
+  ],
+  "kamera": {
+   "dikey": {
+    "lens": 85,
+    "cerceve": 1.0,
+    "gozOran": 0.3,
+    "yatay": 0.4,
+    "egim": 3,
+    "fstop": 2.0,
+    "odak": "defne"
+   },
+   "genis": {
+    "lens": 50,
+    "cerceve": 0.86,
+    "gozOran": 0.32,
+    "yatay": 0.62,
+    "egim": 3,
+    "aci": -6,
+    "fstop": 1.8,
+    "odak": "defne"
+   }
+  },
+  "sahne": {
+   "hdri": "art_studio",
+   "hdriDon": 250,
+   "ortam": 0.4,
+   "arka": 0.4,
+   "isiklar": [
+    {
+     "aci": -75,
+     "yukseklik": 25,
+     "uzak": 2.4,
+     "guc": 392,
+     "renk": [
+      1.0,
+      0.85,
+      0.65
+     ],
+     "boyut": 1.2
+    },
+    {
+     "aci": 150,
+     "yukseklik": 30,
+     "uzak": 2.5,
+     "guc": 180,
+     "renk": [
+      1.0,
+      0.82,
+      0.6
+     ],
+     "boyut": 0.6
+    },
+    {
+     "aci": 40,
+     "yukseklik": 5,
+     "uzak": 3.0,
+     "guc": 30,
+     "renk": [
+      0.8,
+      0.88,
+      1.0
+     ],
+     "boyut": 2.0
+    }
+   ],
+   "sis": {
+    "bas": 3,
+    "derin": 15,
+    "guc": 0.15,
+    "renk": [
+     0.35,
+     0.3,
+     0.25
+    ]
+   },
+   "derece": {
+    "offset": [
+     0.005,
+     0.0,
+     -0.006
+    ],
+    "power": [
+     0.97,
+     1.0,
+     1.03
+    ],
+    "slope": [
+     1.05,
+     1.0,
+     0.94
+    ],
+    "doygun": 0.95
+   }
+  }
+ },
+ "oda214": {
+  "kisiler": [
+   {
+    "k": "ekin",
+    "ifade": "endiseli",
+    "ifadeGuc": 0.7,
+    "poz": "telefon",
+    "konum": [
+     0,
+     0,
+     0
+    ],
+    "don": 12,
+    "ayar": {
+     "kol_r": "telefon",
+     "kol_l": "serbest"
+    }
+   },
+   {
+    "k": "su",
+    "ifade": "saskin",
+    "ifadeGuc": 0.5,
+    "poz": "kavus",
+    "konum": [
+     -0.4,
+     0.8,
+     0
+    ],
+    "don": 26,
+    "ayar": {
+     "bak": [
+      0.1,
+      0,
+      1.45
+     ]
+    }
+   },
+   {
+    "k": "sarp",
+    "ifade": "notr",
+    "poz": "cep",
+    "konum": [
+     0.42,
+     1.2,
+     0
+    ],
+    "don": -22,
+    "ayar": {
+     "bak": "kamera"
+    }
+   }
+  ],
+  "kamera": {
+   "dikey": {
+    "lens": 85,
+    "cerceve": 1.12,
+    "gozOran": 0.3,
+    "yatay": 0.5,
+    "egim": 3,
+    "fstop": 2.0,
+    "odak": "ekin"
+   },
+   "genis": {
+    "lens": 50,
+    "cerceve": 0.95,
+    "gozOran": 0.32,
+    "yatay": 0.6,
+    "egim": 3,
+    "aci": -6,
+    "fstop": 1.8,
+    "odak": "ekin"
+   }
+  },
+  "telefonIsik": 3.0,
+  "sahne": {
+   "hdri": "unfinished_office_night",
+   "hdriDon": 0,
+   "ortam": 0.08,
+   "arka": 0.12,
+   "hdriRenk": [
+    0.7,
+    0.8,
+    1.1
+   ],
+   "isiklar": [
+    {
+     "aci": 150,
+     "yukseklik": 25,
+     "uzak": 2.5,
+     "guc": 228,
+     "renk": [
+      0.35,
+      0.55,
+      1.0
+     ],
+     "boyut": 0.6
+    },
+    {
+     "aci": -140,
+     "yukseklik": 20,
+     "uzak": 2.6,
+     "guc": 132,
+     "renk": [
+      0.7,
+      0.4,
+      1.0
+     ],
+     "boyut": 0.6
+    },
+    {
+     "aci": -40,
+     "yukseklik": 30,
+     "uzak": 2.5,
+     "guc": 22,
+     "renk": [
+      0.6,
+      0.7,
+      1.0
+     ],
+     "boyut": 0.5
+    }
+   ],
+   "bokeh": {
+    "sayi": 18,
+    "renkler": [
+     [
+      0.5,
+      0.65,
+      1.0
+     ],
+     [
+      0.8,
+      0.5,
+      1.0
+     ],
+     [
+      1.0,
+      0.85,
+      0.6
+     ]
+    ],
+    "x": [
+     -6,
+     6
+    ],
+    "y": [
+     6,
+     16
+    ],
+    "z": [
+     0.5,
+     3
+    ],
+    "guc": [
+     15,
+     45
+    ]
+   },
+   "sis": {
+    "bas": 2.5,
+    "derin": 12,
+    "guc": 0.25,
+    "renk": [
+     0.04,
+     0.05,
+     0.1
+    ]
+   },
+   "derece": {
+    "offset": [
+     -0.006,
+     -0.002,
+     0.012
+    ],
+    "power": [
+     1.05,
+     1.0,
+     0.94
+    ],
+    "slope": [
+     0.96,
+     1.0,
+     1.08
+    ],
+    "doygun": 0.9
+   }
+  }
+ },
+ "vapur": {
+  "kisiler": [
+   {
+    "k": "nazli",
+    "ifade": "endiseli",
+    "ifadeGuc": 0.8,
+    "poz": "kavus",
+    "konum": [
+     0,
+     0,
+     0
+    ],
+    "don": 24,
+    "ayar": {
+     "bak": [
+      2.0,
+      -2.5,
+      1.5
+     ],
+     "goz": "kamera",
+     "bas": [
+      2,
+      0,
+      3
+     ]
+    }
+   },
+   {
+    "k": "metin",
+    "ifade": "kizgin",
+    "ifadeGuc": 0.4,
+    "poz": "cep",
+    "konum": [
+     0.36,
+     0.85,
+     0
+    ],
+    "don": -14,
+    "ayar": {
+     "bak": "kamera"
+    }
+   }
+  ],
+  "kamera": {
+   "dikey": {
+    "lens": 85,
+    "cerceve": 1.0,
+    "gozOran": 0.3,
+    "yatay": 0.4,
+    "egim": 3,
+    "fstop": 2.0,
+    "odak": "nazli"
+   },
+   "genis": {
+    "lens": 50,
+    "cerceve": 0.86,
+    "gozOran": 0.32,
+    "yatay": 0.62,
+    "egim": 3,
+    "aci": -6,
+    "fstop": 1.8,
+    "odak": "nazli"
+   }
+  },
+  "sahne": {
+   "hdri": "blue_lagoon_night",
+   "hdriDon": 30,
+   "ortam": 0.12,
+   "arka": 0.24,
+   "hdriRenk": [
+    0.75,
+    0.9,
+    1.05
+   ],
+   "isiklar": [
+    {
+     "aci": -60,
+     "yukseklik": 30,
+     "uzak": 2.2,
+     "guc": 63,
+     "renk": [
+      0.75,
+      0.85,
+      1.0
+     ],
+     "boyut": 1.0
+    },
+    {
+     "aci": 145,
+     "yukseklik": 30,
+     "uzak": 2.5,
+     "guc": 252,
+     "renk": [
+      0.45,
+      0.75,
+      1.0
+     ],
+     "boyut": 0.6
+    },
+    {
+     "aci": -150,
+     "yukseklik": 15,
+     "uzak": 2.5,
+     "guc": 108,
+     "renk": [
+      1.0,
+      0.75,
+      0.45
+     ],
+     "boyut": 0.6
+    }
+   ],
+   "yagmur": {
+    "sayi": 700,
+    "x": [
+     -3,
+     3
+    ],
+    "y": [
+     0.9,
+     7
+    ],
+    "z": [
+     0,
+     3.5
+    ],
+    "egim": 22,
+    "guc": 0.6,
+    "renk": [
+     0.8,
+     0.9,
+     1.0
+    ],
+    "kalin": 0.0005
+   },
+   "bokeh": {
+    "sayi": 20,
+    "renkler": [
+     [
+      1.0,
+      0.8,
+      0.5
+     ],
+     [
+      0.6,
+      0.8,
+      1.0
+     ]
+    ],
+    "x": [
+     -12,
+     12
+    ],
+    "y": [
+     15,
+     40
+    ],
+    "z": [
+     0.5,
+     4
+    ],
+    "guc": [
+     25,
+     70
+    ]
+   },
+   "sis": {
+    "bas": 2.5,
+    "derin": 16,
+    "guc": 0.35,
+    "renk": [
+     0.05,
+     0.08,
+     0.11
+    ]
+   },
+   "derece": {
+    "offset": [
+     -0.008,
+     0.0,
+     0.006
+    ],
+    "power": [
+     1.06,
+     1.0,
+     0.96
+    ],
+    "slope": [
+     0.95,
+     1.02,
+     1.04
+    ],
+    "doygun": 0.82
+   }
+  }
+ },
+ "pencere": {
+  "kisiler": [
+   {
+    "k": "aras",
+    "ifade": "gulumse",
+    "ifadeGuc": 0.4,
+    "poz": "cep",
+    "konum": [
+     0,
+     0,
+     0
+    ],
+    "don": 20,
+    "ayar": {
+     "bak": [
+      -1.2,
+      -2.0,
+      2.3
+     ],
+     "goz": "kamera",
+     "kol_r": "serbest"
+    }
+   },
+   {
+    "k": "deniz",
+    "ifade": "utangac",
+    "ifadeGuc": 0.7,
+    "poz": "tutar",
+    "konum": [
+     0.38,
+     0.85,
+     0
+    ],
+    "don": -26,
+    "ayar": {
+     "bak": [
+      -0.1,
+      0,
+      1.6
+     ],
+     "kol_l": "serbest"
+    }
+   }
+  ],
+  "kamera": {
+   "dikey": {
+    "lens": 85,
+    "cerceve": 1.0,
+    "gozOran": 0.3,
+    "yatay": 0.4,
+    "egim": 3,
+    "fstop": 2.0,
+    "odak": "aras"
+   },
+   "genis": {
+    "lens": 50,
+    "cerceve": 0.86,
+    "gozOran": 0.32,
+    "yatay": 0.62,
+    "egim": 3,
+    "aci": -6,
+    "fstop": 1.8,
+    "odak": "aras"
+   }
+  },
+  "sahne": {
+   "hdri": "courtyard_night",
+   "hdriDon": 210,
+   "ortam": 0.12,
+   "arka": 0.24,
+   "isiklar": [
+    {
+     "aci": -60,
+     "yukseklik": 35,
+     "uzak": 2.0,
+     "guc": 112,
+     "renk": [
+      1.0,
+      0.72,
+      0.55
+     ],
+     "boyut": 1.0
+    },
+    {
+     "aci": 150,
+     "yukseklik": 30,
+     "uzak": 2.4,
+     "guc": 192,
+     "renk": [
+      1.0,
+      0.45,
+      0.65
+     ],
+     "boyut": 0.6
+    },
+    {
+     "aci": -145,
+     "yukseklik": 25,
+     "uzak": 2.5,
+     "guc": 120,
+     "renk": [
+      1.0,
+      0.75,
+      0.45
+     ],
+     "boyut": 0.6
+    }
+   ],
+   "panolar": [
+    {
+     "boyut": [
+      1.0,
+      0.05,
+      1.3
+     ],
+     "konum": [
+      -2.0,
+      6,
+      3.2
+     ],
+     "renk": [
+      1.0,
+      0.68,
+      0.4
+     ],
+     "guc": 8
+    },
+    {
+     "boyut": [
+      1.0,
+      0.05,
+      1.3
+     ],
+     "konum": [
+      1.6,
+      7,
+      4.5
+     ],
+     "renk": [
+      1.0,
+      0.55,
+      0.6
+     ],
+     "guc": 6
+    }
+   ],
+   "bokeh": {
+    "sayi": 34,
+    "renkler": [
+     [
+      1.0,
+      0.75,
+      0.4
+     ],
+     [
+      1.0,
+      0.55,
+      0.65
+     ],
+     [
+      1.0,
+      0.9,
+      0.7
+     ]
+    ],
+    "x": [
+     -5,
+     5
+    ],
+    "y": [
+     4,
+     12
+    ],
+    "z": [
+     2.0,
+     4.5
+    ],
+    "r": [
+     0.02,
+     0.05
+    ],
+    "guc": [
+     20,
+     50
+    ]
+   },
+   "sis": {
+    "bas": 3,
+    "derin": 15,
+    "guc": 0.18,
+    "renk": [
+     0.1,
+     0.05,
+     0.08
+    ]
+   },
+   "derece": {
+    "offset": [
+     0.004,
+     -0.004,
+     0.004
+    ],
+    "power": [
+     0.98,
+     1.02,
+     1.0
+    ],
+    "slope": [
+     1.06,
+     0.98,
+     1.0
+    ],
+    "doygun": 0.95
+   }
+  }
+ },
+ "ekip": {
+  "kisiler": [
+   {
+    "k": "zeynep",
+    "ifade": "kizgin",
+    "ifadeGuc": 0.45,
+    "poz": "kalca",
+    "konum": [
+     0,
+     0,
+     0
+    ],
+    "don": 14,
+    "ayar": {
+     "kol_r": "kalca",
+     "kol_l": "serbest",
+     "bak": "kamera",
+     "govde": [
+      0,
+      -6,
+      0
+     ]
+    }
+   },
+   {
+    "k": "cemil",
+    "ifade": "notr",
+    "poz": "kavus",
+    "konum": [
+     0.38,
+     0.85,
+     0
+    ],
+    "don": -22,
+    "ayar": {
+     "bak": [
+      -1.5,
+      -2.5,
+      1.6
+     ]
+    }
+   }
+  ],
+  "kamera": {
+   "dikey": {
+    "lens": 85,
+    "cerceve": 1.0,
+    "gozOran": 0.3,
+    "yatay": 0.4,
+    "egim": 3,
+    "fstop": 2.0,
+    "odak": "zeynep"
+   },
+   "genis": {
+    "lens": 50,
+    "cerceve": 0.86,
+    "gozOran": 0.32,
+    "yatay": 0.62,
+    "egim": 3,
+    "aci": -6,
+    "fstop": 1.8,
+    "odak": "zeynep"
+   }
+  },
+  "sahne": {
+   "hdri": "cobblestone_street_night",
+   "hdriDon": 100,
+   "ortam": 0.15,
+   "arka": 0.28,
+   "isiklar": [
+    {
+     "aci": -60,
+     "yukseklik": 35,
+     "uzak": 2.2,
+     "guc": 98,
+     "renk": [
+      1.0,
+      0.8,
+      0.55
+     ],
+     "boyut": 1.0
+    },
+    {
+     "aci": 145,
+     "yukseklik": 20,
+     "uzak": 2.4,
+     "guc": 252,
+     "renk": [
+      0.2,
+      0.4,
+      1.0
+     ],
+     "boyut": 0.6
+    },
+    {
+     "aci": -145,
+     "yukseklik": 20,
+     "uzak": 2.4,
+     "guc": 228,
+     "renk": [
+      1.0,
+      0.12,
+      0.1
+     ],
+     "boyut": 0.6
+    }
+   ],
+   "bokeh": {
+    "sayi": 26,
+    "renkler": [
+     [
+      0.2,
+      0.4,
+      1.0
+     ],
+     [
+      1.0,
+      0.15,
+      0.1
+     ],
+     [
+      1.0,
+      0.8,
+      0.5
+     ]
+    ],
+    "x": [
+     -6,
+     6
+    ],
+    "y": [
+     6,
+     18
+    ],
+    "z": [
+     0.5,
+     3.5
+    ],
+    "guc": [
+     30,
+     90
+    ]
+   },
+   "zemin": {
+    "renk": [
+     0.025,
+     0.025,
+     0.03
+    ],
+    "islak": true
+   },
+   "sis": {
+    "bas": 2.5,
+    "derin": 16,
+    "guc": 0.25,
+    "renk": [
+     0.04,
+     0.05,
+     0.09
+    ]
+   },
+   "derece": {
+    "offset": [
+     -0.006,
+     0.0,
+     0.008
+    ],
+    "power": [
+     1.04,
+     1.0,
+     0.97
+    ],
+    "slope": [
+     1.0,
+     1.0,
+     1.04
+    ],
+    "doygun": 0.9
+   }
+  }
+ },
+ "fal": {
+  "kisiler": [
+   {
+    "k": "ece",
+    "ifade": "saskin",
+    "ifadeGuc": 0.6,
+    "poz": "tutar",
+    "konum": [
+     0,
+     0,
+     0
+    ],
+    "don": 12,
+    "ayar": {
+     "bak": "kamera",
+     "bas": [
+      6,
+      0,
+      4
+     ]
+    },
+    "esya": "fincan"
+   },
+   {
+    "k": "kaan",
+    "ifade": "gulumse",
+    "ifadeGuc": 0.6,
+    "poz": "cep",
+    "konum": [
+     0.4,
+     0.8,
+     0
+    ],
+    "don": -22,
+    "ayar": {
+     "bak": [
+      -0.1,
+      0,
+      1.45
+     ]
+    }
+   },
+   {
+    "k": "anne",
+    "ifade": "notr",
+    "poz": "kavus",
+    "konum": [
+     -0.42,
+     1.3,
+     0
+    ],
+    "don": 20,
+    "ayar": {
+     "bak": "kamera"
+    }
+   }
+  ],
+  "kamera": {
+   "dikey": {
+    "lens": 85,
+    "cerceve": 1.12,
+    "gozOran": 0.3,
+    "yatay": 0.5,
+    "egim": 3,
+    "fstop": 2.0,
+    "odak": "ece"
+   },
+   "genis": {
+    "lens": 50,
+    "cerceve": 0.95,
+    "gozOran": 0.32,
+    "yatay": 0.6,
+    "egim": 3,
+    "aci": -6,
+    "fstop": 1.8,
+    "odak": "ece"
+   }
+  },
+  "sahne": {
+   "hdri": "fireplace",
+   "hdriDon": 0,
+   "ortam": 0.15,
+   "arka": 0.24,
+   "isiklar": [
+    {
+     "aci": -55,
+     "yukseklik": -15,
+     "uzak": 1.6,
+     "guc": 98,
+     "renk": [
+      1.0,
+      0.6,
+      0.3
+     ],
+     "boyut": 1.0
+    },
+    {
+     "aci": 150,
+     "yukseklik": 30,
+     "uzak": 2.4,
+     "guc": 204,
+     "renk": [
+      0.7,
+      0.45,
+      1.0
+     ],
+     "boyut": 0.6
+    },
+    {
+     "aci": -150,
+     "yukseklik": 20,
+     "uzak": 2.4,
+     "guc": 132,
+     "renk": [
+      1.0,
+      0.65,
+      0.3
+     ],
+     "boyut": 0.6
+    }
+   ],
+   "bokeh": {
+    "sayi": 40,
+    "renkler": [
+     [
+      1.0,
+      0.75,
+      0.35
+     ],
+     [
+      0.75,
+      0.5,
+      1.0
+     ],
+     [
+      1.0,
+      0.9,
+      0.6
+     ]
+    ],
+    "x": [
+     -4,
+     4
+    ],
+    "y": [
+     2,
+     10
+    ],
+    "z": [
+     0.6,
+     3.2
+    ],
+    "r": [
+     0.01,
+     0.035
+    ],
+    "guc": [
+     30,
+     90
+    ]
+   },
+   "sis": {
+    "bas": 2.5,
+    "derin": 12,
+    "guc": 0.2,
+    "renk": [
+     0.1,
+     0.05,
+     0.12
+    ]
+   },
+   "derece": {
+    "offset": [
+     0.004,
+     -0.004,
+     0.006
+    ],
+    "power": [
+     0.98,
+     1.02,
+     0.98
+    ],
+    "slope": [
+     1.04,
+     0.98,
+     1.02
+    ],
+    "doygun": 1.0
+   }
+  }
+ },
+ "racon": {
+  "kisiler": [
+   {
+    "k": "kadir",
+    "ifade": "kizgin",
+    "ifadeGuc": 0.6,
+    "poz": "kavus",
+    "konum": [
+     0,
+     0,
+     0
+    ],
+    "don": 6,
+    "ayar": {
+     "bak": "kamera",
+     "bas": [
+      5,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "k": "leyla",
+    "ifade": "notr",
+    "poz": "kalca",
+    "konum": [
+     -0.42,
+     0.8,
+     0
+    ],
+    "don": 26,
+    "ayar": {
+     "kol_l": "kalca",
+     "kol_r": "serbest",
+     "bak": [
+      0.2,
+      0,
+      1.6
+     ],
+     "govde": [
+      0,
+      8,
+      0
+     ]
+    }
+   },
+   {
+    "k": "sahin",
+    "ifade": "kizgin",
+    "ifadeGuc": 0.4,
+    "poz": "cep",
+    "konum": [
+     0.42,
+     0.95,
+     0
+    ],
+    "don": -24,
+    "ayar": {
+     "bak": [
+      0,
+      0,
+      1.6
+     ]
+    }
+   }
+  ],
+  "kamera": {
+   "dikey": {
+    "lens": 85,
+    "cerceve": 1.12,
+    "gozOran": 0.3,
+    "yatay": 0.5,
+    "egim": 3,
+    "fstop": 2.0,
+    "odak": "kadir"
+   },
+   "genis": {
+    "lens": 50,
+    "cerceve": 0.95,
+    "gozOran": 0.32,
+    "yatay": 0.6,
+    "egim": 3,
+    "aci": -6,
+    "fstop": 1.8,
+    "odak": "kadir"
+   }
+  },
+  "sahne": {
+   "hdri": "warm_bar",
+   "hdriDon": 0,
+   "ortam": 0.1,
+   "arka": 0.176,
+   "isiklar": [
+    {
+     "aci": -35,
+     "yukseklik": 50,
+     "uzak": 2.0,
+     "guc": 120,
+     "renk": [
+      1.0,
+      0.72,
+      0.45
+     ],
+     "boyut": 0.7
+    },
+    {
+     "aci": 150,
+     "yukseklik": 20,
+     "uzak": 2.5,
+     "guc": 252,
+     "renk": [
+      1.0,
+      0.18,
+      0.12
+     ],
+     "boyut": 0.6
+    },
+    {
+     "aci": -150,
+     "yukseklik": 25,
+     "uzak": 2.5,
+     "guc": 132,
+     "renk": [
+      1.0,
+      0.6,
+      0.25
+     ],
+     "boyut": 0.6
+    }
+   ],
+   "bokeh": {
+    "sayi": 22,
+    "renkler": [
+     [
+      1.0,
+      0.6,
+      0.25
+     ],
+     [
+      1.0,
+      0.3,
+      0.15
+     ],
+     [
+      1.0,
+      0.85,
+      0.55
+     ]
+    ],
+    "x": [
+     -6,
+     6
+    ],
+    "y": [
+     6,
+     14
+    ],
+    "z": [
+     1.0,
+     3.5
+    ],
+    "guc": [
+     20,
+     60
+    ]
+   },
+   "hacim": {
+    "boyut": [
+     8,
+     8,
+     5
+    ],
+    "konum": [
+     0,
+     2,
+     2.5
+    ],
+    "yogun": 0.018,
+    "renk": [
+     1.0,
+     0.85,
+     0.75
+    ]
+   },
+   "sis": {
+    "bas": 3,
+    "derin": 14,
+    "guc": 0.15,
+    "renk": [
+     0.12,
+     0.05,
+     0.04
+    ]
+   },
+   "derece": {
+    "offset": [
+     0.006,
+     -0.002,
+     -0.006
+    ],
+    "power": [
+     0.97,
+     1.0,
+     1.06
+    ],
+    "slope": [
+     1.08,
+     0.98,
+     0.9
+    ],
+    "doygun": 0.9
+   }
+  }
+ },
+ "masa": {
+  "kisiler": [
+   {
+    "k": "deniz",
+    "ifade": "gulumse",
+    "ifadeGuc": 0.8,
+    "poz": "cep",
+    "konum": [
+     0,
+     0,
+     0
+    ],
+    "don": 14,
+    "ayar": {
+     "kol_l": "serbest",
+     "bak": "kamera",
+     "bas": [
+      0,
+      0,
+      -4
+     ]
+    }
+   },
+   {
+    "k": "toprak",
+    "ifade": "gulumse",
+    "ifadeGuc": 0.4,
+    "poz": "telefon",
+    "konum": [
+     0.4,
+     0.8,
+     0
+    ],
+    "don": -26,
+    "ayar": {
+     "kol_l": "telefon",
+     "kol_r": "serbest",
+     "bak": [
+      -0.1,
+      0,
+      1.6
+     ]
+    }
+   },
+   {
+    "k": "nermin",
+    "ifade": "gulumse",
+    "ifadeGuc": 0.5,
+    "poz": "kalca",
+    "konum": [
+     -0.44,
+     1.1,
+     0
+    ],
+    "don": 24,
+    "ayar": {
+     "bak": [
+      0,
+      0,
+      1.6
+     ],
+     "kol_l": "serbest"
+    }
+   }
+  ],
+  "kamera": {
+   "dikey": {
+    "lens": 85,
+    "cerceve": 1.12,
+    "gozOran": 0.3,
+    "yatay": 0.5,
+    "egim": 3,
+    "fstop": 2.0,
+    "odak": "deniz"
+   },
+   "genis": {
+    "lens": 50,
+    "cerceve": 0.95,
+    "gozOran": 0.32,
+    "yatay": 0.6,
+    "egim": 3,
+    "aci": -6,
+    "fstop": 1.8,
+    "odak": "deniz"
+   }
+  },
+  "sahne": {
+   "hdri": "sundowner_deck",
+   "hdriDon": 150,
+   "ortam": 0.5,
+   "arka": 0.56,
+   "isiklar": [
+    {
+     "aci": -60,
+     "yukseklik": 35,
+     "uzak": 3.0,
+     "guc": 420,
+     "renk": [
+      1.0,
+      0.9,
+      0.78
+     ],
+     "boyut": 1.5
+    },
+    {
+     "aci": 150,
+     "yukseklik": 30,
+     "uzak": 2.5,
+     "guc": 228,
+     "renk": [
+      1.0,
+      0.82,
+      0.6
+     ],
+     "boyut": 0.8
+    }
+   ],
+   "sis": {
+    "bas": 4,
+    "derin": 30,
+    "guc": 0.18,
+    "renk": [
+     0.6,
+     0.62,
+     0.66
+    ]
+   },
+   "derece": {
+    "offset": [
+     0.01,
+     0.006,
+     0.008
+    ],
+    "power": [
+     0.96,
+     0.98,
+     1.0
+    ],
+    "slope": [
+     1.02,
+     1.0,
+     0.98
+    ],
+    "doygun": 0.95
+   }
+  }
+ },
+ "gece": {
+  "kisiler": [
+   {
+    "k": "feride",
+    "ifade": "endiseli",
+    "poz": "kavus",
+    "konum": [
+     0,
+     0,
+     0
+    ],
+    "don": -28,
+    "ayar": {
+     "bak": [
+      1.5,
+      -1.0,
+      1.0
+     ],
+     "goz": "kamera",
+     "bas": [
+      4,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "k": "kerem",
+    "ifade": "saskin",
+    "ifadeGuc": 0.6,
+    "poz": "serbest",
+    "konum": [
+     0.36,
+     1.0,
+     0
+    ],
+    "don": -10,
+    "ayar": {
+     "bak": [
+      1.2,
+      -1.5,
+      1.2
+     ]
+    }
+   }
+  ],
+  "kamera": {
+   "dikey": {
+    "lens": 85,
+    "cerceve": 1.0,
+    "gozOran": 0.3,
+    "yatay": 0.4,
+    "egim": 3,
+    "fstop": 2.0,
+    "odak": "feride"
+   },
+   "genis": {
+    "lens": 50,
+    "cerceve": 0.86,
+    "gozOran": 0.32,
+    "yatay": 0.62,
+    "egim": 3,
+    "aci": -6,
+    "fstop": 1.8,
+    "odak": "feride"
+   }
+  },
+  "sahne": {
+   "hdri": "castle_zavelstein_cellar",
+   "hdriDon": 90,
+   "ortam": 0.06,
+   "arka": 0.128,
+   "hdriRenk": [
+    0.7,
+    0.9,
+    0.95
+   ],
+   "isiklar": [
+    {
+     "aci": 70,
+     "yukseklik": -10,
+     "uzak": 1.4,
+     "guc": 45,
+     "renk": [
+      1.0,
+      0.6,
+      0.28
+     ],
+     "boyut": 0.12,
+     "tur": "POINT"
+    },
+    {
+     "aci": 150,
+     "yukseklik": 35,
+     "uzak": 2.5,
+     "guc": 180,
+     "renk": [
+      0.4,
+      0.85,
+      0.8
+     ],
+     "boyut": 0.6
+    },
+    {
+     "aci": -150,
+     "yukseklik": 25,
+     "uzak": 2.5,
+     "guc": 72,
+     "renk": [
+      0.4,
+      0.6,
+      1.0
+     ],
+     "boyut": 0.6
+    }
+   ],
+   "hacim": {
+    "boyut": [
+     8,
+     8,
+     5
+    ],
+    "konum": [
+     0,
+     2,
+     2.5
+    ],
+    "yogun": 0.022,
+    "renk": [
+     0.75,
+     0.95,
+     0.95
+    ]
+   },
+   "sis": {
+    "bas": 2,
+    "derin": 10,
+    "guc": 0.2,
+    "renk": [
+     0.02,
+     0.05,
+     0.06
+    ]
+   },
+   "derece": {
+    "offset": [
+     -0.01,
+     0.0,
+     0.0
+    ],
+    "power": [
+     1.08,
+     0.98,
+     1.0
+    ],
+    "slope": [
+     0.92,
+     1.02,
+     1.02
+    ],
+    "doygun": 0.8
+   }
+  }
+ }
+}

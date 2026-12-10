@@ -1,8 +1,16 @@
-// Hikâye kapakları: hikâyenin 1-2 baş karakteri 2D karakter çiziciyle, mekâna göre fotoğrafımsı (bokeh) bir
+// Hikâye kapakları. Asıl kapak: Blender Cycles ile oyundaki 3D karakterlerden üretilmiş sinematik görüntü
+// (scripts/kapak/: public/kapak/<id>.webp dikey 2:3 ve <id>_genis.webp yatay 16:9). Başlık görsele gömülmez; HTML
+// üstüne yazar. Görüntü yüklenemezse (dosya yok, ağ yok) aşağıdaki 2D kapak yedek olarak kurulur.
+//
+// Yedek kapak: hikâyenin 1-2 baş karakteri 2D karakter çiziciyle, mekâna göre fotoğrafımsı (bokeh) bir
 // arka planın önünde. Karakter çizimi src/karakter2d'nin dışa açık fonksiyonlarıyla yapılır; her kapak bir kez
 // üretilip önbelleğe alınır (SVG -> blob URL -> <img>).
 import { karakterSVG } from '../karakter2d/ciz.js';
 import { hikayeEsle } from '../karakter2d/eslem.js';
+import './kapak.css';
+
+// Sinematik kapak görüntüsünün adresi (dikey: menü kartı, genis: hikâye ayrıntısı)
+export const kapakResmi = (w, gorunum = 'dikey') => './kapak/' + w.id + (gorunum === 'genis' ? '_genis' : '') + '.webp';
 
 // Kapakta görünecek karakterler (kadro anahtarı, ifade). Tanımlı değilse ilişki listesinden ya da kadrodan ilk ikisi.
 const BAS = {

@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Yirmi Bir Vuruş · Bölüm 2: "Duvarın Ardındaki Ses"
+// Üçüncü Basamağa Basma · Bölüm 2: "Duvarın Ardındaki Ses"
 // İkinci, üçüncü ve dördüncü gün. Basamaktaki nota cevap; Feride 1996 gecesini anlatır (Rüştü Bey'in borçları,
 // imzası istenen Nermin, açık bulunan kayıkhane kapısı, gözaltına alınan Salih, paşa efsanesi); Kerem'in dosyası (tapu,
 // gaiplik kararı, taklit imza); çiydeki yalınayak izler; Salih'in kulübesindeki mektup; tepsiyle yazışma.

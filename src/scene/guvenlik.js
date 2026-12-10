@@ -76,3 +76,6 @@ export const floatCizilir = renderer => !!(renderer && renderer.extensions &&
 export function zamanAsimi(p, ms) {
   let t; return Promise.race([Promise.resolve(p).catch(() => undefined), new Promise(r => { t = setTimeout(r, ms); })]).finally(() => clearTimeout(t));
 }
+
+// iOS / iPadOS (masaüstü kimliğiyle gelen iPad dahil). WebKit'te en güvenli çizim hattı baştan seçilir (stage.js).
+export const iosMu = (ua = '', dokunma = 0) => /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && (dokunma || 0) > 1);

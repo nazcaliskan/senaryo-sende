@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Aşk-ı Nâtamam · 1. Sezon · Bölüm 4: "Açılmamış Mektuplar"
+// Aşk-ı Mandal · 1. Sezon · Bölüm 4: "Açılmamış Mektuplar"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Mevsim: ekim başı, lodos.
 //
 // MEKÂNLAR: 'sokak' (gece yarısı yokuş d1, lodosta sokak d3 ve d8), 'apartman' (yedi numara d2, d6, d9), 'kafe' (Telve d4, d5),

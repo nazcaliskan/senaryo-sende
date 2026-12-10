@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Çifte Kilit · Bölüm 7: "Gecelik Kiralık"
+// Duvar İnce, Kira Kalın · Bölüm 7: "Gecelik Kiralık"
 // EV SAHNESİ: ev içi (salon, mutfak, balkon) yeni 'ev' mekânında; merdiven, sahanlık ve çatı arası 'apartman'.
 // Çarşamba sabahı Nevzat Bey kirayı almaya gelir. Ege'nin bulduğu ilan: "Moda'ya 5 dakika, tarihi Lale Apartmanı", ev sahibi Tolga.
 // Fotoğraflar salı sabahı çekilmiş: tezgâhta annenin folyolu börek tepsisi, köşede beyaz kira zarfı. Nevzat Bey evinin ilanını ilk kez

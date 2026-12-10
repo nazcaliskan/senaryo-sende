@@ -10,8 +10,9 @@ import { loadSet, setMood, hideCast } from '../scene/stage.js';
 import { els, $ } from './dom.js';
 import { openKur, kuralGoruldu } from './kurallar.js';
 import { sesMenu } from '../audio/ses.js';
-import { kapak } from './kapak.js';
+import { kapak, kapakResmi } from './kapak.js';
 import { kategorisi, KATEGORILER } from './kategori.js';
+import { sesliBolumVar, sesliRozet } from '../audio/sesli.js';
 
 // Ana menü: kapaklı hikâye kartları, kategori filtresi ve "Kaldığın yerden" rafı.
 export function showMenu() {
@@ -37,11 +38,19 @@ const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) 
 
 function kart(w, kucuk) {
   const b = el('button', 'world' + (kucuk ? ' mini' : '')); b.style.setProperty('--c', w.renk);
-  const kp = kapak(w), cv = el('div', 'kapak'); cv.style.background = kp.arka;
-  const imgler = kp.kisiler.map(k => { const im = el('img', 'kk k' + k.i + ' n' + k.n); im.alt = ''; im.draggable = false; im.decoding = 'async'; cv.appendChild(im); return im; });
-  kapakIzle(cv, () => kp.yukle().forEach((p, i) => p.then(src => { const im = imgler[i]; if (!src || !im) return; im.onload = () => im.classList.add('hazir'); im.src = src; })));
+  const kp = kapak(w), cv = el('div', 'kapak resimli'); cv.style.background = kp.arka;
+  // Sinematik kapak görüntüsü (Blender); yüklenemezse 2D yedek kapak (karakter çizimleri) kurulur.
+  const resim = el('img', 'kapakResim'); resim.alt = ''; resim.draggable = false; resim.decoding = 'async'; resim.loading = 'lazy';
+  resim.onload = () => cv.classList.add('hazir');
+  resim.onerror = () => {
+    resim.remove(); cv.classList.remove('resimli');
+    const imgler = kp.kisiler.map(k => { const im = el('img', 'kk k' + k.i + ' n' + k.n); im.alt = ''; im.draggable = false; im.decoding = 'async'; cv.insertBefore(im, cv.firstChild); return im; });
+    kapakIzle(cv, () => kp.yukle().forEach((p, i) => p.then(src => { const im = imgler[i]; if (!src || !im) return; im.onload = () => im.classList.add('hazir'); im.src = src; })));
+  };
+  resim.src = kapakResmi(w); cv.appendChild(resim);
   cv.appendChild(el('span', 'etk tur', kategorisi(w)[0]));
   if (isSeason(w)) cv.appendChild(el('span', 'etk bl', episodesOf(w).length + ' bölüm'));
+  if (sesliBolumVar(w)) { const r = sesliRozet(isSeason(w) ? '🎧 1. bölüm sesli' : '🎧 Sesli'); r.classList.add('etk'); cv.appendChild(r); }   // ElevenLabs seslendirmesi
   const bs = el('div', 'baslik'); bs.append(el('small', '', w.tur), el('b', 'f-dizi', w.ad)); cv.appendChild(bs);
   const pr = ilerleme(w), alt = el('div', 'alt');
   if (!kucuk) alt.appendChild(el('span', 'd', w.ozet));

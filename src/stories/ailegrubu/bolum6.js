@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sessize Al · Bölüm 6: "Kayıttaki Ses"
+// Aile Grubundan Çıkılmaz · Bölüm 6: "Kayıttaki Ses"
 // Salonun battığı sabah. Selin'in eski odasında üst raftaki kutu tam inecekken telefon çalar: baban fırında elini
 // yakmıştır. Fırının önü, acil servis, bütün ailenin bekleme sandalyelerinde geçen bir gece. Anneannenin gözleri
 // hastanede ortaya çıkar. Gece yarısı oyuncu birine kaydettiği sesli mesajı yanlışlıkla Karacalar Resmi'ye atar.

@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Yirmi Bir Vuruş · Bölüm 5: "Kayıp Senet"
+// Üçüncü Basamağa Basma · Bölüm 5: "Kayıp Senet"
 // Biçim: src/stories/yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/GECE_KANON.md.
 // Dokuzuncu gün. Şafakta kuru havuz (sarnıcın ağzı), Mimar Orhan'ın gelişi (güverte ayakkabısı, mavi tozlu parmaklar, röleve planında
 // havuzun altında çizili bir oda), Salih'in İsmail anısı, Kapalıçarşı'da Halıcı Hamdi (otuz yılın halıları; 1970-80'lerde "Sevim Hanım"ın

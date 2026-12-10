@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Aşk-ı Nâtamam · 1. Sezon · Bölüm 7: "Piyanodaki Zarf"
+// Aşk-ı Mandal · 1. Sezon · Bölüm 7: "Piyanodaki Zarf"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Mevsim: ocak; İstanbul'a gerçek kar yağıyor.
 //
 // MEKÂNLAR: 'sokak' (karlı yokuş g1, kartopu g5, son g8), 'apartman' (Nermin'in kapısı g2, Aras'ın dairesi ve piyano g4,

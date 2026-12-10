@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Yirmi Bir Vuruş · Bölüm 6: "Havuzun Altında"
+// Üçüncü Basamağa Basma · Bölüm 6: "Havuzun Altında"
 // Biçim: src/stories/yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/GECE_KANON.md.
 // Onuncu gün. Salih babası İsmail'in bahçe defterini bulur (14-21 Kasım 1971: Leman sarnıçta, Necdet'in kilidi, yedinci gece kayıkla
 // Çengelköy). Orhan işçilerle havuzu açtırmaya gelir; Salih ızgaranın üstünde durur ve yığılır. Hastane: kriz değil uyarı; Salih tepsiyi

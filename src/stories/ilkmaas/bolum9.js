@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Demli Mesai · Sezonluk dizi · Bölüm 9: "Kavanozun Dibi"
+// Annem Hâlâ KPSS Diyor · Sezonluk dizi · Bölüm 9: "Kavanozun Dibi"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Ofis sahneleri 'ofis' mekânında, ev sahneleri 'ev' mekânında.
 // Mekânlar: ofis (ofis), kafe (Köşe Kahve ve arkasındaki boş dükkân), ev (ev), iskele (Karaköy, pazar akşamı).

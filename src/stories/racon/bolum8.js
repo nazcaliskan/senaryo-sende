@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Hesab-ı Kehribar · Bölüm 8: "Adaya Giden Motor"
+// Tespih Kimde? · Bölüm 8: "Adaya Giden Motor"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: iskele, sabah onda (Leyla kapıyı kapattığı gecenin sabahı gelir; motor) -> denizde, motorun güvertesi (Leyla'yla
 //   geçmiş) -> Kumru Ada, köşkün bahçesi (ipte kakım kürk; sulama kabıyla şarkı söyleyen yaşlı bir kadın: Mualla Hanım) ->

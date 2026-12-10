@@ -227,14 +227,16 @@ function siradaki() {
   if (!kuyruk.length) { yaziyorBitir(); return; }
   const m = kuyruk[0];
   if (m.kim !== 'ben' && !m._yazdi) { m._yazdi = true; yaziyorGoster(m); kuyrukT = setTimeout(siradaki, Math.min(1100, 380 + m.t.length * 6)); return; }
-  kuyruk.shift(); yaziyorBitir(); balon(m);
+  kuyruk.shift();
+  try { yaziyorBitir(); balon(m); } catch (e) { console.warn('Telefon:', e); }   // hata olsa da kuyruk akmaya devam eder
   kuyrukT = setTimeout(siradaki, 160);
 }
 function ekle(list) { if (!list.length) return; goster(); kuyruk.push(...list); if (!kuyrukT) siradaki(); }
 // Bekleyen bütün mesajları hemen gösterir (oyuncu dokunarak geçince).
 export function telBitir() {
   if (kuyrukT) { clearTimeout(kuyrukT); kuyrukT = null; }
-  yaziyorBitir(); const l = kuyruk; kuyruk = []; for (const m of l) balon(m);
+  const l = kuyruk; kuyruk = [];
+  try { yaziyorBitir(); for (const m of l) balon(m); } catch (e) { console.warn('Telefon:', e); }   // çizim hatası ilerlemeyi kilitlemesin
 }
 export const telMesgul = () => kuyruk.length > 0;
 

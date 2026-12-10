@@ -1,4 +1,4 @@
-# Siparişin Yolda · yazılmış bölümler, bayraklar ve kanon
+# Dört Dakikada Kapındayım (eski adı Siparişin Yolda) · yazılmış bölümler, bayraklar ve kanon
 
 Hikâye: id 'kurye', klasör src/stories/kurye/, kategori 'gundelik'. Gündelik hayat · dram · komedi. Doğaüstü, mafya yok.
 Yeni bölüm yazan önce bunu, sonra docs/YAZIM_REHBERI.md ve docs/MANTIK_VE_SOKAK_DILI.md'yi okur. Her bölümden sonra güncellenir.

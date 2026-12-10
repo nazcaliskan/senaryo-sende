@@ -15,7 +15,7 @@ import { showEnd } from '../ui/end.js';
 import { showAcilis, acilisKapat, showBolumSonu } from '../ui/bolum.js';
 import { defterGoster } from '../ui/defter.js';
 import { telDugum, telAnlati, telSatir, telBitir, telMesgul, telKapat, mesajSecimi, telGonder } from '../ui/telefon.js';
-import { anlaticiHazirla, anlaticiOku, anlaticiDur, anlaticiKonusuyor, karakterOku, seslendirmeOnYukle } from '../audio/anlatici.js';
+import { anlaticiHazirla, anlaticiOku, anlaticiDur, anlaticiKonusuyor, karakterOku, seslendirmeOnYukle, sureTahmini } from '../audio/anlatici.js';
 import { olayEfekti } from '../audio/efekt.js';
 import { gorselSatir } from '../gorsel/index.js';   // GÖRSEL ANLATIM KANCASI (src/gorsel/) — tek çağrı showLine'da
 import { sesTur, sesMekan, sesSatir, sesKarar, sesDelil, sesGuven, sesOlay, sesAcilis } from '../audio/ses.js';
@@ -42,7 +42,7 @@ let lines = [], lineI = 0, full = '', shown = 0, typing = false, waitingChoice =
 // telefon ekranında mesajlar düşene kadar beklenir. Ayarlar > Otomatik oynat kapalıysa ya da duraklatılmışsa dokunuşla ilerler.
 let kalan = 0, satirSure = 1, agiz = 0, agizHiz = 14, agizVar = false, sesSus = 0, duraklat = false, cubukV = -1;
 // sesli: satırın ses dosyası çalınıyor; sesDuyuldu: konuşma başladı (bitince satır kısa bir nefes payıyla ilerler)
-let sesli = false, sesDuyuldu = false;
+let sesli = false, sesDuyuldu = false, satirGecen = 0, telBekle = 0;
 const otoAcik = () => ayar.oto !== false && !duraklat;
 const ORTU = '#defter.on, #ayarlar.on, #kurallar.on, #acilis.on, #bolumSonu.on, #end.on, #menu.on';
 const cubuk = typeof document !== 'undefined' ? document.getElementById('otoCubuk') : null;
@@ -75,13 +75,19 @@ export function tickText(dt) {
 }
 function otoIlerle(dt) {
   if (!S.playing || waitingChoice || busy || !lines.length || !S.node || S.node.end) return;
-  if (!otoAcik() || telMesgul()) return;
+  if (!otoAcik()) return;
+  // Telefonda mesajlar düşerken beklenir; kuyruk 8 sn'de boşalmazsa (zamanlayıcı durduysa) hepsi birden düşer.
+  if (telMesgul()) { telBekle += dt; if (telBekle > 8) { telBekle = 0; telBitir(); } return; }
+  telBekle = 0;
   if (document.hidden || document.querySelector(ORTU) || els.fade.classList.contains('on')) return;
-  kalan -= dt;
+  kalan -= dt; satirGecen += dt;
+  // Ses en çok tahmini süresi + yükleme payı + 1,5 sn beklenir (anlatici.js'in kendi güvenlik zaman aşımına ek ikinci
+  // emniyet): ses bitti olayı hiç gelmese de satır kendiliğinden ilerler.
+  const konusuyor = anlaticiKonusuyor() && satirGecen < Math.max(satirSure, sureTahmini(full) + 6 + 1.5);
   // anlatıcı sesi: okuma bitince kısa bir nefes payı
-  if (anlaticiKonusuyor()) { sesSus = 0.35; sesDuyuldu = true; } else if (sesSus > 0) sesSus -= dt;
+  if (konusuyor) { sesSus = 0.35; sesDuyuldu = true; } else if (sesSus > 0) sesSus -= dt;
   // Seslendirilmiş satır: okuma süresini beklemeden ses bitince ilerle (kısa nefes payı sesSus'ta).
-  if (sesli && sesDuyuldu && !anlaticiKonusuyor()) kalan = Math.min(kalan, 0.6);
+  if (sesli && sesDuyuldu && !konusuyor) kalan = Math.min(kalan, 0.6);
   cubukYaz(Math.min(1, Math.max(0, 1 - kalan / satirSure)));
   if (!typing && kalan <= 0 && sesSus <= 0) advance();
 }
@@ -91,7 +97,7 @@ const oncekiAnlati = () => lines.slice(Math.max(0, lineI - 2), lineI).filter(l =
 function showLine() {
   const [k, t] = lines[lineI];
   gorselSatir(lines[lineI], fmt(t), S.node);   // GÖRSEL ANLATIM KANCASI: anlatılan nesne/olay ekranda insert olarak belirir (src/gorsel/)
-  satirSure = kalan = okumaSuresi(fmt(t), ayar.hiz); sesSus = 0; agizVar = false; agiz = 0; cubukV = -1; cubukYaz(0); sesli = false; sesDuyuldu = false;
+  satirSure = kalan = okumaSuresi(fmt(t), ayar.hiz); satirGecen = 0; sesSus = 0; agizVar = false; agiz = 0; cubukV = -1; cubukYaz(0); sesli = false; sesDuyuldu = false;
   seslendirmeOnYukle(S.world, lines[lineI + 1]);   // sonraki satırın sesi önceden indirilsin
   // Telefon açıkken karakter satırı mesaj balonu olur; altyazı şeridi yalnızca ilerleme çubuğunu gösterir.
   if (k !== N && telSatir(k, fmt(t), oncekiAnlati())) {
@@ -142,12 +148,20 @@ export function goNode(id, acilis) {
     }
     if (n.son) completeEpisode(world, S.ei, flags, guven, S.k); else saveNode(id);
     lines = (n.lines || []).filter(l => cond(l[2])); lineI = 0;
-    if (!lines.length) { els.play.classList.remove('on'); if (n.son) setTimeout(() => showBolumSonu(), 300); return; }
+    if (!lines.length) { satirsiz(n); return; }
     if (!busy) { els.play.classList.add('on'); showLine(); }
   };
   // Aynı mekânda yeni sahne: karartma yok, kamera hafifçe kayar.
   if (!change) { if (onceki && onceki !== n) kameraKay(); enter(); return; }
   busy = true; els.play.classList.remove('on');
+  // Emniyet: geçiş herhangi bir nedenle (yükleme sözü, zamanlayıcı) bitmezse 12 sn sonra karartma kaldırılır ve
+  // hikâye kaldığı yerden sürer; hiçbir geçiş ilerlemeyi kilitleyemez.
+  setTimeout(() => {
+    if (benim !== gecis || !busy || !S.playing || S.ep !== ep0) return;
+    console.warn('Geçiş takıldı, zorla açılıyor:', id);
+    busy = false; clearFade(); acilisKapat();
+    if (S.node !== n) enter(); else if (lines.length) { els.play.classList.add('on'); showLine(); } else satirsiz(n);
+  }, 12000);
   // Mekân en çok ~350 ms beklenir: hazır değilse sahne ruh hâli rengiyle başlar, mekân yüklenince belirir (stage.js).
   const hazir = Promise.race([setHazirla(set), new Promise(r => setTimeout(r, 350))]);
   fadeThrough(acilis ? '' : n.bolum, () => {
@@ -156,22 +170,38 @@ export function goNode(id, acilis) {
     enter();
   }, acilis ? 80 : n.bolum ? 1000 : 40, ok => {
     busy = false;
-    if (ok && S.playing && S.node === n && !n.end && lines.length) { els.play.classList.add('on'); showLine(); }
+    if (ok && S.playing && S.node === n && !n.end) { if (lines.length) { els.play.classList.add('on'); showLine(); } else satirsiz(n); }
   }, acilis ? Promise.all([hazir, acilis]) : hazir);
+}
+
+// Düğümün gösterilecek satırı yok (bütün satırları koşullu ve hiçbiri tutmadı): bölüm sonuysa özet, kararı varsa
+// karar ekranı, yoksa sonraki düğüm. Önceden oyun burada görünmez bir #play ile dururdu.
+function satirsiz(n) {
+  if (n.son) { els.play.classList.remove('on'); setTimeout(() => showBolumSonu(), 300); return; }
+  if (n.choices) { els.play.classList.add('on'); els.text.textContent = ''; els.who.textContent = ''; lineI = 0; kararGoster(n); return; }
+  els.play.classList.remove('on');
+  setTimeout(() => { if (S.playing && S.node === n) goNode(n.next || routeOf(n)); }, 0);
 }
 
 export function advance() {
   const node = S.node;
   if (!S.playing || waitingChoice || busy || !node || node.end) return;
   if (typing) { shown = full.length; telBitir(); return; }
-  if (telMesgul()) { telBitir(); return; }
+  // Telefonda bekleyen mesajlar bir dokunuşla düşer; kuyruk bir nedenle boşalmazsa dokunuş yine de ilerletir.
+  if (telMesgul()) { telBitir(); if (!telMesgul()) return; console.warn('Telefon kuyruğu boşalmadı, ilerleniyor'); }
   if (lineI < lines.length - 1) { lineI++; sesSatir(); showLine(); return; }
   if (node.son) { els.play.classList.remove('on'); S.speaker = null; showBolumSonu(); return; }
   if (!node.choices) { sesSatir(); goNode(node.next || routeOf(node)); return; }
+  kararGoster(node);
+}
+function kararGoster(node) {
   waitingChoice = true; S.kararAni = true; els.hint.textContent = ''; S.speaker = null; agizVar = false; cubukYaz(1);
   els.dlg.classList.remove('telk'); telBitir();
   let secildi = false;
-  node.choices.map(normChoice).filter(c => cond(c.if)).forEach((c, i) => {
+  // Koşulu tutan seçenek yoksa (yazım hatası) ilk seçenek gösterilir: karar ekranı asla boş kalmaz.
+  let secenekler = node.choices.map(normChoice).filter(c => cond(c.if));
+  if (!secenekler.length) { console.warn('Koşulu tutan seçenek yok:', node); secenekler = node.choices.slice(0, 1).map(normChoice); }
+  secenekler.forEach((c, i) => {
     const metin = fmt(c.t), mesaj = mesajSecimi(metin), agirlik = kararAgirligi(S.world, c);
     const b = document.createElement('button'), s = document.createElement('small'); s.textContent = mesaj ? 'Mesaj yaz · ' + (i + 1) : 'Seçim ' + (i + 1); b.append(s, document.createTextNode(metin));
     // Büyük etkili karar: küçük, sessiz bir işaret (yolu ya da ilişkileri belirgin biçimde değiştirir).

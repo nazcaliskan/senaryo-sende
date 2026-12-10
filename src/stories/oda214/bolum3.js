@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Fısıltı Kutusu · Bölüm 3: "Kırk İki Gönderi"
+// Oda 214’te Biri Eksik · Bölüm 3: "Kırk İki Gönderi"
 // Çarşamba sabahı kantinde Ilgaz'la mercimek ("herkez" hatası; delil herkez), Barış ve Su. Akşam beşte kafede Sarp: öğrenci
 // işlerinde yarı zamanlı çalışıyor, baharda Ekin'i bir dilekçe verirken gördü; söylemiyor. Yurt kapısında veda, Ilgaz karşı
 // kaldırımda. Gece Ekin'in lacivert montunun cebinde fırın fişi (delil firin_fis). Cuma kayıt denetimi: Cengiz Bey ve Nurten

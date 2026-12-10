@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Hesab-ı Kehribar · Bölüm 1: "Yirmi Yıl Sonra"
+// Tespih Kimde? · Bölüm 1: "Yirmi Yıl Sonra"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Eski kısa hikâyenin (racon.js) açılışı bu bölümün tohumudur.
 // Yapı: gazino salonu, gece yarısına çeyrek var (Kadir Baba, Rüstem, Nejat, kafesteki papağan Cevdet) -> Şahin Reis'in
 //   ailesi gelir (Şahin, Tahsin, Leyla) -> masa, senet, Eski Ambar maddesi -> ışıklar söner, plak çalar, tespih kaybolur ->

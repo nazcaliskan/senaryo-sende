@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sırr-ı Sahil · 1. Sezon · Bölüm 3: "Dedenin Defteri"
+// Yalı mı Yâr mı? · 1. Sezon · Bölüm 3: "Dedenin Defteri"
 // Biçim: bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: bugünde, hastane sabahında kısa bir çerçeve (dedenin 1984 defteri) -> 1984'e geçiş (yalı, gazino) ->
 // ortada bugüne kısa bir dönüş (bilgi kırılması: hile dedenin lehineydi) -> gazino, gazinonun bahçesi, gazino.

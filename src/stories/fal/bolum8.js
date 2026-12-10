@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sihr-i Fincan · 1. sezon · Bölüm 8: "İki Sandalye"
+// Telve Yalan Söylemez · 1. sezon · Bölüm 8: "İki Sandalye"
 // Biçim: src/stories/yali/bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: cuma şafağı hastane koridoru, anneanne kapıda -> odada iki sandalye, Saniye ile Nermin -> okulda Nurhan Hoca'nın
 // büyüsüz sınavı -> hastane kantininde Ece ve Arda -> akşam Gümüş Fincan'da Lâl Hanım'la yüzleşme -> gece Nermin eve getirilir,

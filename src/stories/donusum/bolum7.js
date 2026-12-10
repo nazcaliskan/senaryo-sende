@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Arsa Payı · Bölüm 7: "Yarım Hisse"
+// Biz de Riskliyiz · Bölüm 7: "Yarım Hisse"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/DONUSUM_KANON.md
 // Doğan Bey Antalya'dan geldi, dairesini satacak. Sabah Hayriye Teyze'nin kapısında elli üç yıllık bir hikâye: 1973'te Doğan
 // teyzeye evlenme teklif etmiş. Bahçede Doğan'ın kararı. Kafede İpek: ikinci teklif, kooperatif ya da versiyon altı.

@@ -1,9 +1,9 @@
-# Arsa Payı · yazılmış bölümler, bayraklar ve kanon
+# Biz de Riskliyiz (eski adı Arsa Payı) · yazılmış bölümler, bayraklar ve kanon
 
 Hikâye id: `donusum`, klasör `src/stories/donusum/`, kategori `gundelik`. Ana listeye (src/stories/index.js) eklenmedi.
 Test: `EK_HIKAYE=src/stories/donusum/index.js SADECE_HIKAYE=donusum npm test`.
 Ölçüm: `EK_HIKAYE=src/stories/donusum/index.js node scripts/bolum-ozet.mjs donusum <no>`.
-Pencere (Aşk-ı Nâtamam) ile çakışmamak için: Moda yok, Nermin/Hüsnü/Aras/Deniz/Ege yok, ipte not/mandal yok,
+Pencere (Aşk-ı Mandal) ile çakışmamak için: Moda yok, Nermin/Hüsnü/Aras/Deniz/Ege yok, ipte not/mandal yok,
 "başvuruyu kim yaptı" gizemi yok. Riskli yapı raporu hikâye başlamadan gelmiş, tartışma konusu değil.
 
 ## Ölçerler

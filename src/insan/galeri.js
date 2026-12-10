@@ -15,15 +15,15 @@ import { KIYAFETLER } from '../karakter2d/govde.js';
 const q = new URLSearchParams(location.search);
 const cv = document.getElementById('c');
 const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
-r.setPixelRatio(1); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
+r.setPixelRatio(1); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.92;   // açık tenler ışıkta solmasın
 r.shadowMap.enabled = true;
 const sc = new THREE.Scene(); sc.background = new THREE.Color(0x2a2a30);
-const pm = new THREE.PMREMGenerator(r); sc.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; sc.environmentIntensity = 0.55;
+const pm = new THREE.PMREMGenerator(r); sc.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; sc.environmentIntensity = 0.42;
 const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-const key = new THREE.DirectionalLight(0xfff2e6, 2.2); key.position.set(3, 5, 6); sc.add(key);
+const key = new THREE.DirectionalLight(0xffe6d2, 1.85); key.position.set(3, 5, 6); sc.add(key);
 const fill = new THREE.DirectionalLight(0xc8d8ff, 0.6); fill.position.set(-5, 2, 3); sc.add(fill);
 const rim = new THREE.DirectionalLight(0xffffff, 1.2); rim.position.set(-2, 4, -5); sc.add(rim);
-sc.add(new THREE.HemisphereLight(0xffffff, 0x404040, 0.4));
+sc.add(new THREE.HemisphereLight(0xfff4ea, 0x3a3430, 0.3));
 const zemin = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x3a3a40, roughness: 0.9 })); zemin.rotation.x = -Math.PI / 2; sc.add(zemin);
 
 await bildirimYukle();
@@ -33,7 +33,7 @@ const temel = (cins, ek) => Object.assign({}, VARSAYILAN, { cins, sac: cins === 
 if (ornek === 'sac') { for (const s of Object.keys(SAC_KADIN)) liste.push(['k.' + s, temel('k', { sac: s })]); for (const s of Object.keys(SAC_ERKEK)) liste.push(['e.' + s, temel('e', { sac: s })]); }
 else if (ornek === 'kiyafet') { for (const c of ['k', 'e']) for (const k of Object.keys(KIYAFETLER)) if (c === 'k' || !KIYAFETLER[k].kadin) liste.push([c + '.' + k, temel(c, { kiyafet: k, ustRenk: '#8a3a3a', altRenk: '#2c3446' })]); }
 else if (ornek === 'ifade') { for (const c of ['k', 'e']) for (const f of ['notr', 'gulumse', 'kahkaha', 'uzgun', 'kizgin', 'saskin', 'endiseli', 'utangac']) liste.push([c + ':' + f, temel(c, { ten: c === 'k' ? '#e8b48f' : '#c98c62', sac: c === 'k' ? 'kakul' : 'kisa', sakal: c === 'e' ? 'kirli' : null, ruj: c === 'k' ? '#b3202e' : null, allik: 0.6 })]); }
-else if (ornek === 'poz') { for (const c of ['k', 'e']) for (const pz of ['serbest', 'onde', 'cep', 'bel']) for (const a of ['a', 'b']) liste.push([c + pz + a, temel(c, { poz: pz, kiyafet: c === 'k' ? 'bluz' : 'gomlek' })]); }
+else if (ornek === 'poz') { for (const c of ['k', 'e']) for (const pz of ['serbest', 'cep', 'bel', 'kavus']) for (const a of ['a']) liste.push([c + pz + a, temel(c, { poz: pz, kiyafet: c === 'k' ? 'bluz' : 'gomlek' })]); }
 else if (ornek === 'ten') { const T = ['#fde7d6', '#f1c7a5', '#dba27a', '#b07650', '#7a4c32', '#47291c']; for (const c of ['k', 'e']) for (const t of T) liste.push([c + t, temel(c, { ten: t })]); }
 else if (ornek === 'yas') { for (const c of ['k', 'e']) for (const y of ['genc', 'orta', 'yasli']) for (const v of ['ince', 'orta', 'dolgun']) liste.push([c + y + v, temel(c, { yas: y, vucut: v, sacRenk: y === 'yasli' ? '#dcd9d4' : y === 'orta' ? '#6e6a68' : '#3e2517' })]); }
 else for (const w of WORLDS) { if (q.get('k') && w.id !== q.get('k')) continue; const m = hikayeEsle(w); for (const [k, p] of Object.entries(m)) liste.push([w.id + '.' + k, p]); }

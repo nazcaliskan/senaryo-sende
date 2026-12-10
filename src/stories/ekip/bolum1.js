@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Çınaraltı Nöbeti · Mini dizi · Bölüm 1: "Yarım Simit"
+// Hırsız Simit Bıraktı · Mini dizi · Bölüm 1: "Yarım Simit"
 // Eski kısa hikâyenin (ekip.js) genişletilmiş hâli: kırık kuyumcu vitrini, yarım simit, Nuri Amca'nın bileziği, tekir kedi.
 // Yapı: sokak (olay yeri, simitçi, çıkmaz, bank) -> karakol -> yokuştaki mavi ev (yangın).
 // Bitiş (yeni olay): Nuri Amca'nın evinin kapısı ateşe verilir; kapıya "Ev de bilezik gibi gider" notu çakılmıştır (`son: true`).

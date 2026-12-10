@@ -1,4 +1,4 @@
-# Sırr-ı Sahil · yazılmış bölümler, bayraklar ve kanon
+# Yalı mı Yâr mı? (eski adı Sırr-ı Sahil) · yazılmış bölümler, bayraklar ve kanon
 
 Yeni bölüm yazan herkes önce bunu, sonra SEZON1_YALIDAKI_SIR.md'yi ve önceki bölüm dosyalarını okur.
 Her bölüm bitince özetini, bayraklarını ve kanona eklediği ayrıntıları buraya ekler.

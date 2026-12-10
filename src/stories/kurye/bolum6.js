@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Siparişin Yolda · Bölüm 6: "Bağımsız İş Ortağı"
+// Dört Dakikada Kapındayım · Bölüm 6: "Bağımsız İş Ortağı"
 // Mekânlar: hastane (acil, vezne), resmi_daire (SGK), ofis (Kapıda plazası), ev.
 // Kanon: docs/KURYE_KANON.md
 // Bu bölümün bayrakları:

@@ -10,8 +10,8 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-export default { id: 'ailegrubu', ad: 'Sessize Al', tur: 'Aile komedisi · romantik', sure: 'sezonluk dizi · 10 bölüm', renk: '#5fb3a1', set: 'ev',
-  ozet: 'Ablanın düğününe üç ay var. Baban aile grubuna yanlış mesaj attı, anneannen evi satıyor, kardeşin bir şey saklıyor ve yedi yıl önce “Görüldü”de bıraktığın kişi düğünün müziğini çalacak.',
+export default { id: 'ailegrubu', ad: 'Aile Grubundan Çıkılmaz', tur: 'Aile komedisi · romantik', sure: 'sezonluk dizi · 10 bölüm', renk: '#5fb3a1', set: 'ev',
+  ozet: 'Ablanın düğününe üç ay kala baban aile grubuna yanlış mesaj atıyor ve yedi yıl önce “Görüldü”de bıraktığın kişi düğünün müziğini çalmaya geliyor.',
   cast: {
     anne: { ad: 'Annen', renk: 0xb04a5a, sac: 0x4a2a1a, ek: ['topuz', 'onluk'] },
     baba: { ad: 'Baban', renk: 0x5c6b4a, sac: 0x9a958c, ek: ['biyik'] },

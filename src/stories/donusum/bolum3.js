@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Arsa Payı · Bölüm 3: "Dört Dakikalık Sesli Mesaj"
+// Biz de Riskliyiz · Bölüm 3: "Dört Dakikalık Sesli Mesaj"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/DONUSUM_KANON.md
 // Gece 02.14'te Hayriye Teyze'nin cebinden gruba düşen kayıt: Necati Bey ile Tuncay Bey, bodrumdaki dükkân.
 // Sabah kayıt ne olacak; Baran'ın poğaçası; grup alev alır ya da alevlenmez; köşedeki kafede Necati Bey'in itirafı;

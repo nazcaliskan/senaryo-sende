@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sessize Al · Bölüm 9: "Kararsız Gece"
+// Aile Grubundan Çıkılmaz · Bölüm 9: "Kararsız Gece"
 // İki ay sonra. Düğünden önceki gün ve gece, Kuzguncuk yokuşu. İki aile, bir apartman, bir mahalle masaları yokuşa
 // diziyor. Ege'nin Berlin teklifi ve Alaz'ın Kapadokya teklifi, ikisi de yarın başlıyor. Anneanne düğün konuşmasını
 // mavi deftere yazar ve taslağı yanlışlıkla aile grubuna atar; bütün aile tek tek "Okumadım" yazar. Kemal Bey ile baban

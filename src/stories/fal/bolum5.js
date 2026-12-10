@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sihr-i Fincan · 1. sezon · Bölüm 5: "Söylenmeyen Kelime"
+// Telve Yalan Söylemez · 1. sezon · Bölüm 5: "Söylenmeyen Kelime"
 // Biçim: src/stories/yali/bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: gazinodan dönüş, sahil yolunda Kaan'ın yarım itirafı -> pazartesi okul, Nurhan Hoca'nın dersi ve döküm ->
 // öğle bahçe: Ece, Defne ve üç kızlı fotoğraf -> Köpük: Arda, Ece'nin falı, söylenmeyen kelime -> Ece'nin evinde akşam yemeği,

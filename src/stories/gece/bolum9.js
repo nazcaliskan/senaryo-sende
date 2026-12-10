@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Yirmi Bir Vuruş · Bölüm 9: "Fırtına Öncesi"
+// Üçüncü Basamağa Basma · Bölüm 9: "Fırtına Öncesi"
 // Biçim: src/stories/yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/GECE_KANON.md.
 // On üçüncü gün, 13 Kasım. Lodos. Duruşma: hâkim vasiyetin aslını görmek ister, on dört kasım akşamına kadar süre verir. Tayfun piyanonun
 // taşınmasını on dört kasım öğlene koyar. Kesik tel ve S.H. levhası; Salih teli onarmanın yolunu bilir (aşağıdan ve yukarıdan aynı anda).

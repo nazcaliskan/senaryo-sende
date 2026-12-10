@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { kadro } from './kadro.js';
 
-// Çınaraltı Nöbeti · Bölüm 6: "Altı Yıllık Küslük"
+// Hırsız Simit Bıraktı · Bölüm 6: "Altı Yıllık Küslük"
 // Yapı: karakol (sabah; Zeynep'in imzasız istifası, ağabeyi Kerem'in hikâyesi; Leyla'nın telefonu) -> Beşinci Noterlik, Karaköy
 //   (Noter Cengiz, lavanta kokan zarflar) -> Karaköy ara sokakları (kovalamaca; noterin çantasındaki gerçek zümrüt ya da Kerem'in
 //   arabası) -> Kıyı Lokantası (Ilgaz'la sevgili rolü; karşı masada Behram, müdür, Kerem) -> lokantanın önü (Leyla'nın telefonu).

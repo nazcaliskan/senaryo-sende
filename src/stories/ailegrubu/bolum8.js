@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sessize Al · Bölüm 8: "Nikâh Defteri"
+// Aile Grubundan Çıkılmaz · Bölüm 8: "Nikâh Defteri"
 // Perşembe. Selin ile Onur'un "gizli" resmi nikâhı. Sabah anneannenin imza provası, belediye önünde iki ailenin konvoyu,
 // evlendirme dairesinde şahit krizi, eksik evrak, numaratör kuyruğu, anneannenin nikâh defterine adını kendi eliyle
 // yazması. Akşam üç yol: Ege'yle alt katta, Alaz'la sahilde ya da Selin'le fırında. Bölüm Sevim Hanım'ın çantasından

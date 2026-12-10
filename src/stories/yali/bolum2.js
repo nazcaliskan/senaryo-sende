@@ -1,4 +1,4 @@
-// Sırr-ı Sahil · 1. Sezon · Bölüm 2: "Söz Verilmişti"
+// Yalı mı Yâr mı? · 1. Sezon · Bölüm 2: "Söz Verilmişti"
 // Biçim: index.html içindeki WORLDS[].nodes ile aynı.
 //   lines:   [konuşan, metin, koşul?]   konuşan '*' = anlatıcı; koşul 'bayrak' ya da '!bayrak'
 //   choices: { t: metin, to: düğüm, set?: bayrak, guven?: { kim: +1/-1 }, toast?: not, if?: koşul }

@@ -1,4 +1,4 @@
-# Fısıltı Kutusu · kanon (id: oda214, klasör src/stories/oda214/)
+# Oda 214’te Biri Eksik (eski adı Fısıltı Kutusu) · kanon (id: oda214, klasör src/stories/oda214/)
 
 Gündelik kampüs gizemi + gençlik draması, 10 bölüm. Doğaüstü yok, mafya yok.
 

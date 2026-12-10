@@ -1,4 +1,4 @@
-// Çınaraltı Nöbeti · sonlar. e1-e4 eski kısa hikâyeden, e5 3 bölümlük mini diziden (koleksiyon anahtarları korunur).
+// Hırsız Simit Bıraktı · sonlar. e1-e4 eski kısa hikâyeden, e5 3 bölümlük mini diziden (koleksiyon anahtarları korunur).
 // Hepsi 10. bölümde ("Parola: Simit") kullanılır; bolum10.js bunları aynı kimlik, ad, ödül ve son türüyle,
 // sezona göre yeniden yazılmış metinlerle genişletir. e6 ve e7 10. bölümde eklendi (metinleri bolum10.js içinde).
 

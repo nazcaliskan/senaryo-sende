@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Oturma Planı · Sezon uzatması · Bölüm 4: "Ada Vapuru"
+// Yüzüğü Martı Kaptı · Sezon uzatması · Bölüm 4: "Ada Vapuru"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Düğünden sonraki ilk pazartesi: Madde 3'ün günü. Nermin Teyze sabah yedide kapıda, valizle. Kabataş iskelesi,
 // Büyükada vapuru, vapurda "Sıra 7" oturma planı, güvertede olgun ve medeni ayrılık, gizli fotoğrafçının ikinci karesi.

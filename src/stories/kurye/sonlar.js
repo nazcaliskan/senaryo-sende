@@ -1,4 +1,4 @@
-// Siparişin Yolda · sezon finalinin sonları (10. bölümde oynanır; bolum10.js bunları nodes'a yayar).
+// Dört Dakikada Kapındayım · sezon finalinin sonları (10. bölümde oynanır; bolum10.js bunları nodes'a yayar).
 //
 // Koşullar (bolum10.js, j6 düğümü):
 //   e_ayni_yagmur  Aynı Yağmurda (klasik)     her zaman: alçı çıkınca Fıstık'la yola, sandık ve dernekle

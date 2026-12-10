@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Çifte Kilit · Bölüm 6: "Otogardan Gelen"
+// Duvar İnce, Kira Kalın · Bölüm 6: "Otogardan Gelen"
 // EV SAHNESİ: ev içi (salon, mutfak, balkon) yeni 'ev' mekânında; merdiven, sahanlık ve çatı arası 'apartman'.
 // Salı. Annen Harem'den Kadıköy iskelesine gelir: dört poşet, bir tepsi börek. Evi denetler; ikinci diş fırçasını, yün kazağı bulur.
 // Kira zarfı (iki kişilik, 18.000 TL, elden; Nevzat Bey çarşamba alacak) hazırlanır. Annenle çarşı; Burak'ın bankasında cuma günü

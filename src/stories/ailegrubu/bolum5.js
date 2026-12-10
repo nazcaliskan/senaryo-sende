@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sessize Al · Bölüm 5: "İskelede Gece Yarısı"
+// Aile Grubundan Çıkılmaz · Bölüm 5: "İskelede Gece Yarısı"
 // Gece yarısı Ege Kuzguncuk iskelesinde bekliyor; annesi istifasını öğrenmiş. Cumartesi Selin'in bekârlığa vedası:
 // karaoke ya da sürprizse eski bir gazinoda, sakinse anneannenin bahçesinde. Telefonlar sepette. Ama sepetten bir telefon
 // eksik: Selin'in. Gece yarısı Selin, en yakın arkadaşı Gizem'e yazdığı mesajı yanlışlıkla sana atar ve sonra herkesten

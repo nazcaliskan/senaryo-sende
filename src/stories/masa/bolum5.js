@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Oturma Planı · Sezon uzatması · Bölüm 5: "İki Kişilik Süit"
+// Yüzüğü Martı Kaptı · Sezon uzatması · Bölüm 5: "İki Kişilik Süit"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Büyükada'da ilk gün ve gece. Balayı süiti oyuncuyla Deniz'in adına; kalbe dizilmiş güller, iki havlu kuğu, yastıkta
 // gizli fotoğrafçıdan bir zarf. Otel bahçesinde iki çöpçatanın bahsi, Şükran Hanım'ın haritacı yeğeni Melis ve bir yıllık

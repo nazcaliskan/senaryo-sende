@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Çifte Kilit · Bölüm 2: "Yabancı El Yazısı"
+// Duvar İnce, Kira Kalın · Bölüm 2: "Yabancı El Yazısı"
 // EV SAHNESİ: ev içi (salon, mutfak, balkon) yeni 'ev' mekânında; merdiven, sahanlık ve çatı arası 'apartman'.
 // Buzdolabında yabancı bir el yazısı, post-it savaşı, balkonlar arası çay, fakültede Ege'yle proje, merdivende tanımadık bir
 // parfüm kokusu, gardıroptan kaybolan gri kapüşonlu. Ece'nin telefonundaki çocuk. Umut'la Ege ilk kez karşılaşır. Bölüm,

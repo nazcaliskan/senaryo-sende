@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Demli Mesai · Sezonluk dizi · Bölüm 7: "Gömülü Fikirler"
+// Annem Hâlâ KPSS Diyor · Sezonluk dizi · Bölüm 7: "Gömülü Fikirler"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Ofis sahneleri 'ofis' mekânında, ev sahneleri 'ev' mekânında.
 // Mekânlar: ofis (ofis, gece ve sabah), kafe (Köşe Kahve), sokak (Moda'da Defne'nin babasının eczanesi önü), ev (ev).

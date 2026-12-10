@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Yaka Kartı · Sezonluk dizi · Bölüm 8: "Kapora"
+// İK Seni Çağırıyor · Sezonluk dizi · Bölüm 8: "Kapora"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/MASLAK_KANON.md
 // Mekânlar: ofis (Fırat Ödeme, genel müdür odası), kafe (Sıfırıncı Kat), iskele (Kadıköy, yağmur), ev.
 // KARAKTERLER: pinar, yusuf, deniz, eda, anne (telefonda), sarp (mesaj).

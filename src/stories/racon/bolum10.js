@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { sonlar } from './sonlar.js';
 
-// Hesab-ı Kehribar · Bölüm 10: "Tespih Masada" (sezon finali)
+// Tespih Kimde? · Bölüm 10: "Tespih Masada" (sezon finali)
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Bu bölümde `son: true` düğümü YOK; bölüm sonlarla (`end`) biter.
 // Yapı: salon, ezana bir saat (herkes masaya gelir; tespihi masaya kim koyacak) -> üst kat (Kadir Baba'yla son söz) ->
 //   salonun penceresi (Leyla) -> masa: Ferit'in suçlaması (maça kızı / kupa ikilisi; hile) -> tanıklar (Saniye, kaptan,

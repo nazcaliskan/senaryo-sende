@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Aşk-ı Nâtamam · 1. Sezon · Bölüm 6: "Susan Pencere"
+// Aşk-ı Mandal · 1. Sezon · Bölüm 6: "Susan Pencere"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Mevsim: aralık; reklam her yerde çalıyor, yılbaşı gecesi Telve'de.
 //
 // MEKÂNLAR: 'apartman' (yedi numara f1, f6), 'oda' (Lale'nin Cihangir'deki stüdyosu f2), 'kafe' (Telve f3, f7, f9),

@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { kadro } from './kadro.js';
 
-// Çınaraltı Nöbeti · Bölüm 7: "Kül Olan Arşiv"
+// Hırsız Simit Bıraktı · Bölüm 7: "Kül Olan Arşiv"
 // Yapı: Aksoy Ekspertiz'in yanan bürosu (gece; Leyla merdivende, itfaiye çavuşu) -> aynı büro sabah (raftaki temiz iz, sekreter
 //   Nesrin Hanım, camlar dışarıda) -> hastane (Leyla'nın sargılı eli, Behram'dan geldiği söylenen tehdit mesajı; Ilgaz'ın yanık
 //   yorumu) -> Tuna Yapı'nın örnek dairesi (Behram; "Hanımefendi" mektubu) -> Çınaraltı, eczane (gece; camda cam taş ve daktilolu

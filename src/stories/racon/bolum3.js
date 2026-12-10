@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Hesab-ı Kehribar · Bölüm 3: "Kırk Dakika"
+// Tespih Kimde? · Bölüm 3: "Kırk Dakika"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Sezon 10 bölüme uzatıldı: bu bölüm artık `son: true` (c7) ile biter.
 // Yapı: iskele, ezana kırk dakika (iki ailenin farları arasında adım) -> Rüstem silah çeker, Kadir Baba alır ->
 //   iskeleden gazinoya dönüş (kimin arabası) -> mahzen (Nejat: Tahsin'in notu) -> salon, sahne: Cevdet'in perde karnişindeki

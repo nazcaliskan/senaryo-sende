@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Arsa Payı · Bölüm 8: "Üçte İki"
+// Biz de Riskliyiz · Bölüm 8: "Üçte İki"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/DONUSUM_KANON.md
 // Hayriye Teyze iki tapusuyla Tuncer Yapı'nın ofisinde. Baran on yıl sonra babasını arar. Sekreter Pınar şirketin sıkıntısını
 // anlatır: Bahçelievler davası, banka, teminat mektubu verilemiyor. Toplantı odasında baba, oğul, terzi. Akşam arka bahçede

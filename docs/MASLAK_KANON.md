@@ -1,4 +1,4 @@
-# Yaka Kartı · yazılmış bölümler, bayraklar ve kanon
+# İK Seni Çağırıyor (eski adı Yaka Kartı) · yazılmış bölümler, bayraklar ve kanon
 
 Hikâye: id 'maslak', klasör src/stories/maslak/, kategori 'gundelik'. Gündelik dram + mizah; doğaüstü/mafya yok.
 Ana listeye (src/stories/index.js) EKLENMEDİ. Test: `EK_HIKAYE=src/stories/maslak/index.js SADECE_HIKAYE=maslak npm test`.

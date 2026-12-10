@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Aşk-ı Nâtamam · 1. Sezon · Bölüm 1: "İpteki Not"
+// Aşk-ı Mandal · 1. Sezon · Bölüm 1: "İpteki Not"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 //
 // MEKÂNLAR: 'apartman' (yedi numara: yüksek tavan, koliler, karşıda piyanolu pencere; a3, a4, a10, a12) ve

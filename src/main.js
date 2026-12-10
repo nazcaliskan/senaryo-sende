@@ -5,7 +5,9 @@ import { tickText, advance, goNode, startWorld, startEpisode, restartCurrent, is
 import { WORLDS } from './stories/index.js';
 import { profil, profilVar } from './avatar/profil.js';
 import { openProfil, initCreator } from './avatar/creator.js';
-import { init3d, resize, loadSet, setMood, buildMe, renderFrame, visibleCast, rebuildChars, setKalite, avatarDondur, avatarBirak, cihazGucu, ilkMekan, kaliteAdi, cizimSayaci, hatDurumu, insanlar } from './scene/stage.js';
+import { init3d, resize, loadSet, setMood, buildMe, renderFrame, visibleCast, rebuildChars, setKalite, avatarDondur, avatarBirak, cihazGucu, ilkMekan, kaliteAdi, cizimSayaci, hatDurumu, insanlar, yedegeGec } from './scene/stage.js';
+import { arkaGoster, yedekDurum } from './scene/arka.js';
+import { sesIstatistik } from './audio/anlatici.js';
 import { bildirimYukle, anizotropiAyarla } from './insan/yukle.js';
 import { ayar, putAyar } from './engine/progress.js';
 import { els, $, yukleniyorken } from './ui/dom.js';
@@ -42,7 +44,8 @@ window.addEventListener('resize', resize);
 for (const ev of ['pointerdown', 'keydown', 'touchend', 'click']) window.addEventListener(ev, sesBaslat, { capture: true, passive: true });
 
 const has3d = init3d();
-if (!has3d) $('stage').style.background = 'linear-gradient(#23335a, #0b0a0f)';
+// WebGL2 yoksa (three.js r163+ WebGL1 desteklemez) güvence katmanı: mekânın önceden alınmış görüntüsü + 2D karakterler.
+if (!has3d) { yedegeGec('WebGL2 kullanılamıyor'); arkaGoster('yali'); }
 buildMe(); renderWorlds();
 // Menünün arkasındaki mekân, menü ekrana çizildikten sonra yüklenir (açılışı geciktirmesin; bu arada başka bir
 // mekân istenirse hiç yüklenmez).
@@ -98,7 +101,7 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 // Testler ve hata ayıklama için.
-window.__senaryo = { S, hatDurumu, loadSet, otoDurum, otoDuraklat, kaliteAdi, cizimSayaci, setMood, get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, guven, state: debugState, visibleCast, insanlar, modellerHazir, rebuildChars, kaliteUygula, sesDurum, sesOrnekle };
+window.__senaryo = { S, hatDurumu, loadSet, otoDurum, otoDuraklat, kaliteAdi, cizimSayaci, setMood, get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, guven, state: debugState, visibleCast, insanlar, modellerHazir, yedekDurum, yedegeGec, sesIstatistik, rebuildChars, kaliteUygula, sesDurum, sesOrnekle };
 
 // ---------------------------------------------------------------- telefon ve yayın
 

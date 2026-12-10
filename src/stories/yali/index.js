@@ -10,10 +10,10 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-// Sırr-ı Sahil · 1. sezon planı: SEZON1_YALIDAKI_SIR.md
+// Yalı mı Yâr mı? · 1. sezon planı: SEZON1_YALIDAKI_SIR.md
 // Düğümü olmayan bölümler menüde "yakında" görünür.
-export default { id: 'yali', ad: 'Sırr-ı Sahil', tur: 'Yalı draması', sure: 'sezonluk dizi', renk: '#e0a04a', set: 'yali',
-  ozet: 'Babaannen yalının kime kalacağını açıklayacağı gece kapı çalar: gelen, üç yıl önce seni düğüne bir hafta kala terk eden adamdır.',
+export default { id: 'yali', ad: 'Yalı mı Yâr mı?', tur: 'Yalı draması', sure: 'sezonluk dizi', renk: '#e0a04a', set: 'yali',
+  ozet: 'Babaannen yalının kime kalacağını açıklayacağı gece kapı çalıyor ve içeri, seni düğüne bir hafta kala terk eden adam giriyor.',
   cast: { muzeyyen: { ad: 'Müzeyyen Hanım', renk: 0x6b3f8f, sac: 0xd9d6d0, ek: ['topuz'] }, kenan: { ad: 'Kenan', renk: 0x22355e, sac: 0x2a1c14, ek: ['kravat'] },
     hatice: { ad: 'Hatice Kalfa', renk: 0x3f7a5a, sac: 0x9a948c, ek: ['topuz', 'onluk'] }, selim: { ad: 'Selim', renk: 0x4a4f5c, sac: 0x1c1410, ek: ['kravat'] } },
   sonlar,

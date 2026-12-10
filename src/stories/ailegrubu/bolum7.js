@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sessize Al · Bölüm 7: "Yedi Yıllık Mektup"
+// Aile Grubundan Çıkılmaz · Bölüm 7: "Yedi Yıllık Mektup"
 // Kutu açılır: Ege'nin yedi yıl önce yazdığı mektup, açılmamış. Selin'in nedeni. Kulaklıktaki kayıt: Selin'in sesi.
 // Ardından kafede düğün kriz masası: salon yok, yer lazım. Anneanne yokuşunu önerir. Kuzguncuk yokuşunda keşif,
 // müteahhide anneannenin kendi okuduğu cevap, Turgut Dayı'nın borcu için bir çözüm. Akşam yokuşta Ege; Alaz'ın daveti;

@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Arsa Payı · Bölüm 5: "Müteahhidin Oğlu"
+// Biz de Riskliyiz · Bölüm 5: "Müteahhidin Oğlu"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/DONUSUM_KANON.md
 // Cumartesi. Gece Tuncay Bey gruba "Oğlum Baran" yazdı; Baran binadan çıktı. Sabah grupta "casus" kavgası, Hayriye Teyze'nin
 // kapalı kapısı ve Baran'ın annesi Nevin'in hikâyesi. Kurtuluş'taki pastanenin arka kapısında Baran. Yenibosna'daki yarım

@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Çifte Kilit · Bölüm 8: "Yarım Kalan Önlük"
+// Duvar İnce, Kira Kalın · Bölüm 8: "Yarım Kalan Önlük"
 // EV SAHNESİ: ev içi (salon, mutfak, balkon) yeni 'ev' mekânında; merdiven, sahanlık ve çatı arası 'apartman'.
 // Hülya Hanım kapıda. Tolga onu dün kefil olarak aramış: "Kızınız kiracı olarak sözleşmeyi ihlal ediyor, evde kaçak bir çocuk
 // var; şu kâğıdı imzalarsanız kefaletten kurtulursunuz." Hülya'nın Kaan'la karşılaşması. Hastane: Ece'nin itirafı, Dr. Selim.

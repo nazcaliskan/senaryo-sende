@@ -10,9 +10,9 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-// Fısıltı Kutusu · sezonluk dizi (10 bölüm). Kanon, bayraklar, çözüm: docs/ODA214_KANON.md.
-export default { id: 'oda214', ad: 'Fısıltı Kutusu', tur: 'Kampüs gizemi', sure: 'sezonluk dizi · 10 bölüm', renk: '#5fb3a8', set: 'oda',
-  ozet: 'İstanbul’daki ilk dönemin. Yurtta 214 numaralı odadasın. Vizelerden önceki gece oda arkadaşın çantasını alıp gidiyor; aynı saatte kampüsün anonim itiraf hesabı herkesin sırlarını yazmaya başlıyor.',
+// Oda 214’te Biri Eksik · sezonluk dizi (10 bölüm). Kanon, bayraklar, çözüm: docs/ODA214_KANON.md.
+export default { id: 'oda214', ad: 'Oda 214’te Biri Eksik', tur: 'Kampüs gizemi', sure: 'sezonluk dizi · 10 bölüm', renk: '#5fb3a8', set: 'oda',
+  ozet: 'Vizelerden önceki gece oda arkadaşın çantasını alıp kayboluyor, aynı saatte kampüsün anonim itiraf hesabı herkesin sırlarını yazmaya başlıyor.',
   cast: {
     ekin: { ad: 'Ekin', renk: 0x6a7686, sac: 0x1a1410, ek: ['ceket', 'pantolon'] },
     sarp: { ad: 'Sarp', renk: 0x1f2f4a, sac: 0x2a1a10, ek: ['ceket'] },

@@ -63,10 +63,12 @@ export async function model(id, ayar = {}) {
 }
 
 // HDRI: PMREM ortam haritası.
-let pmrem = null;
+let pmrem = null, hdriYok = false;
+// iOS'ta (ve güvenli hatta) HDRI/PMREM kullanılmaz: yarım kayan noktalı doku + hedef ister.
+export const hdriKapat = () => { hdriYok = true; };
 // PMREM kayan noktalı hedeflere çizer: cihaz bunu desteklemiyorsa ortam haritası kullanılmaz (sahne ışıklarla aydınlanır).
 export function hdri(id, renderer) {
-  if (!floatCizilir(renderer)) return Promise.resolve(null);
+  if (hdriYok || !floatCizilir(renderer)) return Promise.resolve(null);
   if (!pmrem) { pmrem = new THREE.PMREMGenerator(renderer); }
   return bir('h:' + id, () => hdrLoader.loadAsync(KOK + 'hdri/' + id + '.hdr').then(t => { t.mapping = THREE.EquirectangularReflectionMapping; const env = pmrem.fromEquirectangular(t).texture; t.dispose(); return env; }));
 }

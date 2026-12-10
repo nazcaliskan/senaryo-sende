@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Siparişin Yolda · Bölüm 8: "Uygulamayı Kapat"
+// Dört Dakikada Kapındayım · Bölüm 8: "Uygulamayı Kapat"
 // Mekânlar: resmi_daire (karakol), ofis (Kapıda plazası), sokak (Mecidiyeköy eylemi), kafe (Lezzet Durağı).
 // Kanon: docs/KURYE_KANON.md
 // Bu bölümün bayrakları:

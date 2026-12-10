@@ -1,8 +1,8 @@
-# Sessize Al · kanon, bayraklar ve sezon planı
+# Aile Grubundan Çıkılmaz (eski adı Sessize Al) · kanon, bayraklar ve sezon planı
 
 Yeni bölüm yazan önce bunu, sonra YAZIM_REHBERI.md ve SEZON_UZATMA.md'yi okur. Her bölüm bitince özet, bayraklar ve
 kanona eklenen ayrıntılar buraya yazılır. Klasör: src/stories/ailegrubu/ (id 'ailegrubu'). Gündelik hayat, mizah ve
-sıcaklık; doğaüstü yok, suç yok. Oturma Planı (masa) ile tekrar yok: çöpçatan teyze, martı, peçete sözleşmesi,
+sıcaklık; doğaüstü yok, suç yok. Yüzüğü Martı Kaptı (masa) ile tekrar yok: çöpçatan teyze, martı, peçete sözleşmesi,
 bilinmeyen numara, vapur balayı, kına gecesi KULLANILMAZ.
 
 ## Ölçerler

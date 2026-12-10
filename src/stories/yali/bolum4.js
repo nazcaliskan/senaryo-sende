@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sırr-ı Sahil · 1. Sezon · Bölüm 4: "Vadesi Gelen"
+// Yalı mı Yâr mı? · 1. Sezon · Bölüm 4: "Vadesi Gelen"
 // Biçim: bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: hastane (soğuk açılış: defterin son satırından bugüne dönüş) -> yalının bahçesi (Bekir'in adamı, bahçıvan
 // kulübesi, Kuzguncuk faturaları) -> Kuzguncuk, Rıfat'ın evinin bahçesi (komşu Nadide, içeriden sürgülü kapı) ->

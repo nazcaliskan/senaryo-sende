@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sessize Al · Bölüm 3: "İğne İplik"
+// Aile Grubundan Çıkılmaz · Bölüm 3: "İğne İplik"
 // Bayramın ikinci günü. Moda'da terzi Melahat Hanım'ın evi (atölye), gelinlik provası. Sevim Hanım "Karaca & Aydın Düğün"
 // adlı yeni bir grup kurmuştur; annen Nurten Teyze'ye attığı, dünürü çekiştiren sesli mesajı yanlışlıkla o gruba atar.
 // Prova odasında Selin'in korkusu, öğlen kafede Alaz'ın sorusu, Ege ile Alaz'ın ilk atışması (ilk dans şarkısı),

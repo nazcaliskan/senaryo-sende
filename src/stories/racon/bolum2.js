@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Hesab-ı Kehribar · Bölüm 2: "Ezana Kadar"
+// Tespih Kimde? · Bölüm 2: "Ezana Kadar"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: salon, gece 01.05 (tane ceketinden düştü; racon: hırsız teslim edilir) -> pazarlık: Kadir Baba ezana kadar rehin
 //   kalır, oyuncuya bir kefil verilir -> üst kat, Nejat'ın sorgusu (senetler) -> vestiyer, Saniye'nin defteri ->

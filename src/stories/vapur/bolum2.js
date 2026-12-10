@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Birinci Mevki · 1. Sezon · Bölüm 2: "Ajandadan Bir Sayfa"
+// Yedi Bindi, Altı İndi · 1. Sezon · Bölüm 2: "Ajandadan Bir Sayfa"
 // Biçim: src/stories/yali/bolum2.js başındaki açıklamayla aynı.
 // Yapı: güverte (Ece’yi arama, cankurtaran sandalı) -> büfe salonu (toplanma, Nazlı’nın tuzağı: ajanda sayfası) ->
 // ikinci sorgular (Nazlı büfede, Kaptan köşkte, Kemal Usta makine dairesinde, Bora kıç güvertesinde; dördünden ikisi) ->

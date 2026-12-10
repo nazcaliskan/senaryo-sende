@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sessize Al · Bölüm 4: "Olağanüstü Toplantı"
+// Aile Grubundan Çıkılmaz · Bölüm 4: "Olağanüstü Toplantı"
 // Pazar sabahı Kemal Bey apartman grubuna, karısına yazdığı mesajı atar: babanın fırınına unu yarı fiyatına verdiğini,
 // bunu baştan beri bildiğini. Akşam sekizde giriş katında olağanüstü apartman toplantısı: balkon suyu, gece gürültüsü,
 // yönetici seçimi. Merdiven boşluğunda Ege: Berlin'e dönüş bileti yok. Pazartesi on birde Kuzguncuk'ta müteahhit,

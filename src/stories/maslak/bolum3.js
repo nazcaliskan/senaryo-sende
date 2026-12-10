@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Yaka Kartı · Sezonluk dizi · Bölüm 3: "Ofisinin Altında Öğle Yemeği"
+// İK Seni Çağırıyor · Sezonluk dizi · Bölüm 3: "Ofisinin Altında Öğle Yemeği"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/MASLAK_KANON.md
 // Mekânlar: kafe (Sıfırıncı Kat), sokak (Kristal Kule önü, lobi camı), avukat_burosu (Av. Nermin Tok, Şişli), ev.
 // KARAKTERLER: yusuf, eda, deniz, sarp, nermin, anne, hakan (telefonda).

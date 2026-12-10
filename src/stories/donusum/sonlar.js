@@ -1,4 +1,4 @@
-// Arsa Payı · sezon finalinin sonları (10. bölümde oynanır; bolum10.js bunları nodes'a yayar).
+// Biz de Riskliyiz · sezon finalinin sonları (10. bölümde oynanır; bolum10.js bunları nodes'a yayar).
 //
 // Koşullar (10. bölümde, j6k / j6s):
 //   e_net        Net Metrekare (klasik)        yol_tuncay_sartli ya da yol_ayaz (j6s), baran>=3 iken şartlı sözleşmeyi Baran'la imzala

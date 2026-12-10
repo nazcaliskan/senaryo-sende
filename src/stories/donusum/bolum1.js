@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Arsa Payı · Bölüm 1: "Kat Malikleri Kurulu"
+// Biz de Riskliyiz · Bölüm 1: "Kat Malikleri Kurulu"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/DONUSUM_KANON.md
 // Sabah yediyi kırk geçe apartman grubuna Necati Bey'in "ARKADAŞLAR ÖNEMLİ" mesajı düşer: akşam sekizde toplantı, müteahhit gelecek.
 // Merdivende Hayriye Teyze ve gece vardiyasından dönen Baran, 4 numaradan Gülşen-Haldun kavgası, ablan Tülay'ın telefonu,

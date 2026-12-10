@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Oturma Planı · Mini dizi · Bölüm 1: "Bekârlar Masası"
+// Yüzüğü Martı Kaptı · Mini dizi · Bölüm 1: "Bekârlar Masası"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Tohum: eski kısa hikâye (masa.js). Kuzenin Ezgi'nin nişan kahvaltısı, "Masa 7: Bekârlar", çöpçatan Nermin Teyze,
 // yüzükleri kaybeden sağdıç Deniz, yüzük kutusunu kapan martı. Bölüm, Nermin Teyze'nin mikrofonda "Yeğenimle Deniz

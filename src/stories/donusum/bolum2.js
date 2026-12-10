@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Arsa Payı · Bölüm 2: "Numune Daire"
+// Biz de Riskliyiz · Bölüm 2: "Numune Daire"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/DONUSUM_KANON.md
 // Sabah yedide Gülşen valizle merdivende. Ablan Tülay ile eniştin Hakan habersiz gelir, Hakan lazer metreyle evi ölçer.
 // Öğlen 6 numaradaki numune daire (VR gözlük, parke numunesi, Muhtar), öğleden sonra Mecidiyeköy'de Tuncer Yapı ofisi,

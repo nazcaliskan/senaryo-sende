@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Arsa Payı · Bölüm 6: "Noterde Saat On"
+// Biz de Riskliyiz · Bölüm 6: "Noterde Saat On"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/DONUSUM_KANON.md
 // Pazartesi sabahı Şişli 14. Noterliği: ablan Tülay, eniştin Hakan, Tuncay Bey. Koridorda ablanın sırrı: boşanıyor,
 // avukatı Sezin Hanım; satıştan gelen para ortak hesaba girerse Hakan'ın borcuna gider. Hissenin akıbeti burada belirlenir.

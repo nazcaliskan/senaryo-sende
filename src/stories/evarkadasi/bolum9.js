@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Çifte Kilit · Bölüm 9: "Dolaptaki İmza"
+// Duvar İnce, Kira Kalın · Bölüm 9: "Dolaptaki İmza"
 // EV SAHNESİ: ev içi (salon, mutfak, balkon) yeni 'ev' mekânında; merdiven, sahanlık ve çatı arası 'apartman'.
 // Cuma sabahı İzmir otobüsü ve Burak'ın mülakatı. Hastanede Nevzat Bey: Tolga'ya verdiği vekâletnamenin kopyası ve el yazısı notu
 // ("Bu vekâleti geri alıyorum. Benim evim, benim kiracılarım."); Tolga'nın borçları. Leyla'yla arabuluculuk hazırlığı; deliller.

@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Arsa Payı · Bölüm 9: "Boşaltma Gecesi"
+// Biz de Riskliyiz · Bölüm 9: "Boşaltma Gecesi"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/DONUSUM_KANON.md
 // Tahliyenin son günü. Sabah annenin evini toplarsın; ablan dikiş makinesini almaya gelir. Öğlen 4 numarada Haldun'un sürprizi,
 // Necati Bey'in defteri ve yeni yönetici meselesi. Akşam arka bahçede veda sofrası: dolma, kırk yıllık vişne likörü, konuşmalar,

@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Çifte Kilit · Bölüm 3: "Kapıdaki Yabancı"
+// Duvar İnce, Kira Kalın · Bölüm 3: "Kapıdaki Yabancı"
 // EV SAHNESİ: ev içi (salon, mutfak, balkon) yeni 'ev' mekânında; merdiven, sahanlık ve çatı arası 'apartman'.
 // Tolga, Nevzat Bey ve kombici evde. Duvar_1'deki ses Tolga'nın sesi. Banyodaki ıslak makosen izi. Yeni kira: 38.000 TL.
 // Tolga Ece'ye "doktor hanım" der. Ece'yle para kavgası. İskelede Umut ya da Ege'yle ses kaydı; kalabalıkta gri fakülte

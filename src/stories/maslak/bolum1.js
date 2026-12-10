@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Yaka Kartı · Sezonluk dizi · Bölüm 1: "Takvime Düşen Toplantı"
+// İK Seni Çağırıyor · Sezonluk dizi · Bölüm 1: "Takvime Düşen Toplantı"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/MASLAK_KANON.md
 // Mekânlar: sokak (metrobüs, M2, Maslak, Büyükdere), ofis (Netra, Kristal Kule 23. kat), kafe (Sıfırıncı Kat), ev (Hasanpaşa).
 // KARAKTERLER (index.js cast): eda, sarp, hakan, burcu, yusuf, deniz, anne.

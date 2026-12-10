@@ -10,8 +10,8 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-export default { id: 'pencere', ad: 'Aşk-ı Nâtamam', tur: 'Romantik dram', sure: 'sezonluk dizi · 10 bölüm', renk: '#f08aa8', set: 'apartman',
-  ozet: 'Yeni dairenin karşı penceresinden her gece aynı şarkı çalıyor ve hep aynı notada susuyor; üçüncü gece, iki pencere arasındaki çamaşır ipinde sana yazılmış bir not asılı.',
+export default { id: 'pencere', ad: 'Aşk-ı Mandal', tur: 'Romantik dram', sure: 'sezonluk dizi · 10 bölüm', renk: '#f08aa8', set: 'apartman',
+  ozet: 'Karşı penceredeki komşun her gece aynı şarkıyı aynı notada kesiyor; üçüncü gece aradaki çamaşır ipinde sana yazılmış bir not sallanıyor.',
   cast: {
     aras: { ad: 'Aras', renk: 0x2c3e5a, sac: 0x1c1410, ek: ['ceket'] },
     deniz: { ad: 'Deniz', renk: 0x8a5a3a, sac: 0x5a2d16, ek: ['onluk'] },

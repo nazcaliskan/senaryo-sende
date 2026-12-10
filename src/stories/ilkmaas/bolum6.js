@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Demli Mesai · Sezonluk dizi · Bölüm 6: "Ödünç Bardaklar"
+// Annem Hâlâ KPSS Diyor · Sezonluk dizi · Bölüm 6: "Ödünç Bardaklar"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Ofis sahneleri 'ofis' mekânında, ev sahneleri 'ev' mekânında.
 // Mekânlar: iskele (Karaköy iskelesi, sabah), vapur_guverte (Kadıköy vapuru, gidiş ve dönüş), sokak (Kadıköy çarşısı, Moda), ofis (pazartesi).

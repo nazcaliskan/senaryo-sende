@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Fısıltı Kutusu · Bölüm 4: "Sabaha Karşı"
+// Oda 214’te Biri Eksik · Bölüm 4: "Sabaha Karşı"
 // Cumartesi sabahı Haydar Bey danışmada. Ona ne söylendiği; pansiyonda bir hafta kalacak. Moda'nın ara sokakları, Sabah Fırını,
 // Remzi Usta: Ekin nisandan beri gece vardiyasında, gittiği gece iki gece un çuvallarının arasında uyudu, dün gece dördde ücretini
 // aldı. Arka odada Ekin'in hâlâ ders çalıştığı notlar. Kadıköy iskelesinde martılara simit atan Haydar Bey. Gece danışmada

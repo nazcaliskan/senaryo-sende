@@ -1,0 +1,29 @@
+/* Sinematik kapaklar (kapak.js): Blender görüntüsü kartı doldurur; alttan karartma gradyanı, büyük ve zarif dizi adı,
+   kategori/tür etiketi, ilerleme çubuğu kartın altında. Görüntü yüklenemezse 2D yedek kapak (.kk) görünür. */
+.kapak.resimli { aspect-ratio: 2 / 3; background: #0c0b10 !important; }
+.kapak .kapakResim { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; z-index: 0;
+  opacity: 0; transform: scale(1.04); transition: opacity .45s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); user-select: none; pointer-events: none; }
+.kapak.hazir .kapakResim { opacity: 1; transform: none; }
+.kapaklar .world:hover .kapak.hazir .kapakResim, .sira .world:hover .kapak.hazir .kapakResim { transform: scale(1.035); }
+.kapak.resimli::after { background:
+  linear-gradient(to bottom, rgba(0,0,0,.32), transparent 18%, transparent 52%, rgba(6,5,10,.5) 70%, rgba(6,5,10,.94) 92%, rgba(6,5,10,.98) 100%),
+  radial-gradient(140% 90% at 50% 35%, transparent 60%, rgba(0,0,0,.35) 100%); }
+.kapak.resimli .baslik { padding: 0 14px 14px; gap: 3px; }
+.kapak.resimli .baslik small { font-size: 11px; letter-spacing: .16em; opacity: .95; }
+.kapak.resimli .baslik b { font-size: clamp(24px, 2.5vw, 31px); line-height: 1.02; font-weight: 600; letter-spacing: -.005em;
+  font-variation-settings: "opsz" 72, "SOFT" 50; text-shadow: 0 2px 18px rgba(0,0,0,.75), 0 1px 2px rgba(0,0,0,.6); }
+.kapak.resimli .baslik b::after { content: ''; display: block; width: 34px; height: 2px; margin-top: 7px; border-radius: 2px; background: var(--c); opacity: .9; }
+.sira .world.mini .kapak.resimli .baslik b { font-size: 20px; }
+.sira .world.mini .kapak.resimli .baslik b::after { display: none; }
+@media (max-width: 560px) { .kapak.resimli .baslik b { font-size: 25px; } .kapak.resimli .baslik { padding: 0 11px 11px; } }
+
+/* Hikâye ayrıntısı (bölüm listesi): geniş kapak başlıkta, dizi adı görüntünün altına biner */
+#bolumler .bl-kapak { position: relative; margin: -4px -4px 0; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0c0b10;
+  box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+#bolumler .bl-kapak img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s ease; }
+#bolumler .bl-kapak.hazir img { opacity: 1; }
+#bolumler .bl-kapak::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 45%, rgba(10,9,14,.65) 78%, var(--panel, #14121a) 100%); }
+#bolumler .bl-kapak.yok { display: none; }
+#bolumler .bl-kapak:not(.yok) + h2 { position: relative; z-index: 1; margin-top: -1.55em; font-size: clamp(30px, 5vw, 42px); text-shadow: 0 2px 16px rgba(0,0,0,.8); }
+#bolumler .bl-kapak:not(.yok) + h2 + p { position: relative; z-index: 1; margin-top: 2px; }

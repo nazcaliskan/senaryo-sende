@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Yaka Kartı · Sezonluk dizi · Bölüm 5: "Mülakatta Kırk Dakika"
+// İK Seni Çağırıyor · Sezonluk dizi · Bölüm 5: "Mülakatta Kırk Dakika"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/MASLAK_KANON.md
 // Mekânlar: ev (annen geldi), sokak (metrobüs, Maslak), ofis (Fırat Ödeme, Maslak), kafe (Sıfırıncı Kat; Nermin telefonda).
 // KARAKTERLER: anne, deniz, pinar, yusuf, nermin.

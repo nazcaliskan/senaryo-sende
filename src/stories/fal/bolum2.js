@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sihr-i Fincan · Mini dizi · Bölüm 2: "Bedeli Olan Dilek"
+// Telve Yalan Söylemez · Mini dizi · Bölüm 2: "Bedeli Olan Dilek"
 // Biçim: src/stories/yali/bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: bahçede Kaan'ın isteği ("hayır" diyememe bulmacası) -> eve yürüyüş -> anneannenin yarım itirafı (1974) ->
 // pazartesi okulda "hayır"sız bir gün ve Defne -> seçme sonuçları, Ece'nin dileği -> evde ikinci dilek ve ikiz fincanın

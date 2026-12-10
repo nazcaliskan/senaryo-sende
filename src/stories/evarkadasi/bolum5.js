@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Çifte Kilit · Bölüm 5: "Kırmızı Damga"
+// Duvar İnce, Kira Kalın · Bölüm 5: "Kırmızı Damga"
 // EV SAHNESİ: ev içi (salon, mutfak, balkon) yeni 'ev' mekânında; merdiven, sahanlık ve çatı arası 'apartman'.
 // Mahalle gruplarında Kaan'ın kayıp ilanı; kapının altında noter ihtarnamesi: ihtiyaç nedeniyle tahliye ve "kiralananın üçüncü
 // kişiye kullandırılması". Moda'da Av. Leyla Aksoy: zorunlu arabuluculuk, TÜFE, konut dokunulmazlığı. Nevzat Bey sardunyalara

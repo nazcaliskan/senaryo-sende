@@ -1,4 +1,4 @@
-# Çınaraltı Nöbeti (id `ekip`) · kanon
+# Hırsız Simit Bıraktı (eski adı Çınaraltı Nöbeti) (id `ekip`) · kanon
 
 Polisiye, sezonluk dizi, 10 bölüm. Klasör: `src/stories/ekip/`. Oyuncu: Çınaraltı karakolunda ilk haftasındaki çaylak polis `{ad}`.
 Ton: anlatıcı ikinci tekil, şimdiki zaman, kısa cümle; sesli okunacak. Ölçerler (0-5, başlangıç 2): `zeynep` (güven), `cemil` (güven), `ilgaz` (kalp).

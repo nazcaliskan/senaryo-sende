@@ -2,7 +2,7 @@ import { N } from '../_ortak.js';
 import { komiser, yusuf, fehime } from './kadro.js';
 import { sonlar } from './sonlar.js';
 
-// Birinci Mevki · 1. Sezon · Bölüm 10: "Son Düdük" (sezon finali)
+// Yedi Bindi, Altı İndi · 1. Sezon · Bölüm 10: "Son Düdük" (sezon finali)
 // Biçim: src/stories/yali/bolum2.js başındaki açıklamayla aynı. Kanon ve çözüm: docs/VAPUR_KANON.md.
 // Sonlar sonlar.js’de; burada aynı kimlikle düğüm olarak duruyor (3. bölümden buraya taşındı).
 // Yapı: Karaköy iskelesi, perşembe 23.00 (Nilüfer Hanım’ın son seferi; kalasın başında Nazlı) -> yolcu salonu (son

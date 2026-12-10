@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Fısıltı Kutusu · Bölüm 7: "Şafak Seferi"
+// Oda 214’te Biri Eksik · Bölüm 7: "Şafak Seferi"
 // Sabah altıda Kadıköy iskelesi. Ekin. İlk vapurda Ekin anlatır: annesinin hastalığı, babasının işi, kaydı dondurma, fırın,
 // burs parası, ve ters köşe: gittiği gecenin ikinci gecesi fırından danışmayı aramış; Nurten Abla onu Kuzguncuk'taki kız
 // kardeşi Saniye Hanım'ın evine yerleştirmiş. Güvertede "Babama" zarfı ve "Sen kimi seçtin?". Dönüşte iskelede Haydar Bey.

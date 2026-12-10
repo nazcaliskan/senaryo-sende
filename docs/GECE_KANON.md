@@ -1,4 +1,4 @@
-# Yirmi Bir Vuruş (id: gece) · kanon, bayraklar, sezon planı
+# Üçüncü Basamağa Basma (eski adı Yirmi Bir Vuruş) (id: gece) · kanon, bayraklar, sezon planı
 
 Önce bunu, sonra `docs/YAZIM_REHBERI.md`'yi ve önceki bölüm dosyalarını oku. Her bölüm bitince özetini ve bayraklarını buraya ekle.
 

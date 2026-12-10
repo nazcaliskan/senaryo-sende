@@ -2,7 +2,7 @@ import { N } from '../_ortak.js';
 import { kadro } from './kadro.js';
 import { sonlar } from './sonlar.js';
 
-// Çınaraltı Nöbeti · Bölüm 10: "Parola: Simit" (sezon finali)
+// Hırsız Simit Bıraktı · Bölüm 10: "Parola: Simit" (sezon finali)
 // Bu bölümde `son: true` düğümü YOK; bölüm sezonun gerçek sonlarıyla (`end`) biter.
 // Yapı: Çınaraltı (21.00; ekip Hüsnü'nün tezgâhında, kim aşağı inecek, nereden girilecek) -> eczanenin önü (Ilgaz) -> kuyumcunun
 //   bodrumu (23.00; Leyla, altı gerçek zümrüt, örtülü daktilo, kedi yedinci taşı getirir) -> SUÇLAMA -> bodrumda yangın ->

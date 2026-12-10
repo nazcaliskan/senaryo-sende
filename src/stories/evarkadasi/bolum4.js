@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Çifte Kilit · Bölüm 4: "Çatıdaki Misafir"
+// Duvar İnce, Kira Kalın · Bölüm 4: "Çatıdaki Misafir"
 // EV SAHNESİ: ev içi (salon, mutfak, balkon) yeni 'ev' mekânında; merdiven, sahanlık ve çatı arası 'apartman'.
 // Ece sabah çatıdan Kaan'la iner. İtiraf: tıp fakültesini beşinci sınıfta bıraktı, bir buçuk yıldır Gece Fırını'nda hamurcu;
 // kardeşi Kaan üç hafta önce Bursa'dan kaçtı, çatı arasında yaşıyor; çatı anahtarı Melahat Hanım'ın Ev Defteri'nin arasındaydı,

@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Aşk-ı Nâtamam · 1. Sezon · Bölüm 5: "Kasım Ayazı"
+// Aşk-ı Mandal · 1. Sezon · Bölüm 5: "Kasım Ayazı"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Mevsim: kasım; ilk soğuk, kestane, kombisi bozuk bir bina.
 //
 // MEKÂNLAR: 'apartman' (yedi numara e1, e5, e9), 'mahzen' (Leylak'ın bodrumu: ıslak taş, eski kömürlük, çatlak kolon; e2),

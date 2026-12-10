@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sihr-i Fincan · 1. sezon · Bölüm 3: "Perde Açılırken"
+// Telve Yalan Söylemez · 1. sezon · Bölüm 3: "Perde Açılırken"
 // SEZON UZATMASI: Son karar ve sonlar 10. bölüme taşındı. c8 artık `son: true`: Lâl Hanım gümüş cezvesiyle gelir,
 // termosu soğutur, Gümüş Fincan Gazinosu'nun kartını bırakır; Ece telefonda "Kamyonet gelmeyecek. Ben bir şey yaptım."
 // Sonlar (e1-e6) artık bolum10.js'te ve index.js'teki `sonlar` sözlüğünde.

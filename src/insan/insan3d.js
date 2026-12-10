@@ -68,6 +68,23 @@ function yukseklikHesapla(m, kok) {
   kok.scale.setScalar(s);
 }
 
+// Saç köşelerinin kökten uca konumu (0 kök, 1 uç): dinlenme pozunda başın merkezine uzaklık, ağ içinde normalize.
+// Geometri karakterler arasında paylaşıldığından bir kez hesaplanır.
+function kokHesapla(m, kok) {
+  const s = kok.scale.x; kok.scale.setScalar(1); kok.updateMatrixWorld(true); m.skeleton.update();
+  const bas = kok.getObjectByName('head'), mrk = new THREE.Vector3();
+  if (bas) bas.getWorldPosition(mrk); mrk.y += 0.075;
+  const n = m.geometry.attributes.position.count, u = new Float32Array(n), v = new THREE.Vector3(), inf = m.morphTargetInfluences;
+  const yedek = inf ? inf.slice() : null; if (inf) inf.fill(0);
+  let a = Infinity, b = 0;
+  for (let i = 0; i < n; i++) { m.getVertexPosition(i, v); const d = v.distanceTo(mrk); u[i] = d; if (d < a) a = d; if (d > b) b = d; }
+  if (inf) for (let i = 0; i < inf.length; i++) inf[i] = yedek[i];
+  const ara = Math.max(0.05, b - a);
+  for (let i = 0; i < n; i++) u[i] = Math.min(1, Math.max(0, (u[i] - a) / ara));
+  m.geometry.setAttribute('_kok', new THREE.BufferAttribute(u, 1));
+  kok.scale.setScalar(s);
+}
+
 // ---------------------------------------------------------------- karakter
 // gorunum: esle3d.js gorunum3d() çıktısı. Dönen grup hemen sahneye eklenebilir; ağlar yüklenince görünür.
 export function insan3d(gorunum, ayar = {}) {
@@ -106,7 +123,7 @@ async function kur(g, d) {
     o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
     const ad = o.name;
     if (ad === 'beden' || o.geometry.attributes._mhv) { o.geometry = gizliGeometri(o.geometry, sil, silAd.sort().join(',')); o.material = deriMalzeme(deriTex, gor.deri.renk, deriB.ort, gor.katman, { fiziksel: d.kalite !== 'dusuk', yasli: gor.deri.yasli || 0 }); d.beden = o; d.deriOrt = deriB.ort; }
-    else if (ad === 'goz') { o.material = gozMalzeme(gozTex); o.castShadow = false; o.receiveShadow = false; }
+    else if (ad === 'goz') { o.material = gozMalzeme(gozTex, { islak: d.kalite !== 'dusuk' }); o.castShadow = false; o.receiveShadow = false; }
     else if (ad === 'dis') { o.material = disMalzeme(); o.castShadow = false; o.receiveShadow = false; }
     else if (ad === 'dil') { o.material = dilMalzeme(); o.castShadow = false; o.receiveShadow = false; }
     meshler.push(o);
@@ -124,13 +141,23 @@ async function kur(g, d) {
     m.updateMorphTargets && !m.morphTargetInfluences && m.updateMorphTargets();
     m.bind(new THREE.Skeleton(kemikler, sk.boneInverses), kaynak.bindMatrix);
     if ((p.altZ != null || v.altZ != null) && !m.geometry.attributes._y) yukseklikHesapla(m, kok);
-    const ortak = { tex, normal: nor, alfa: v.alfa, cift: v.cift, a2c, yumusak: v.tur === 'kas' || v.tur === 'kirpik' || (v.tur === 'gozluk' && v.alfa), lif: (v.tur === 'sac' || v.tur === 'sakal') && d.kalite !== 'dusuk' };
+    const sac = v.tur === 'sac' && d.kalite !== 'dusuk';
+    if (sac && !m.geometry.attributes._kok) kokHesapla(m, kok);
+    const ortak = { tex, normal: nor, alfa: v.alfa, cift: v.cift, a2c, yumusak: v.tur === 'kas' || v.tur === 'kirpik' || (v.tur === 'gozluk' && v.alfa), lif: (v.tur === 'sac' || v.tur === 'sakal') && d.kalite !== 'dusuk', sac };
     if (v.renk === 'tint') m.material = boyaliMalzeme(Object.assign(ortak, { maske: mask, renk: p.renk, alt: p.alt, ic: p.ic, vurgu: p.vurgu, altZ: p.altZ != null ? p.altZ : v.altZ, puruz: p.puruz || v.puruz || (v.tur === 'sac' ? 0.7 : v.tur === 'sakal' || v.tur === 'kas' ? 0.8 : 0.82), metal: v.metal || 0 }));
     else m.material = ozgunMalzeme(Object.assign(ortak, { puruz: v.puruz || 0.5, metal: v.metal || 0 }));
     m.castShadow = !['kas', 'kirpik'].includes(v.tur); m.receiveShadow = true; m.frustumCulled = false;
     // çizim sırası: önce beden, sonra kıyafet (iç → dış), en son saç
     m.renderOrder = v.tur === 'sac' ? 3 : v.tur === 'kas' || v.tur === 'kirpik' || v.tur === 'sakal' ? 2 : 1;
     kok.add(m); meshler.push(m); m.userData.parca = p;
+    // yüksek kalitede saç yoğunluğu: aynı saç ağı 3,5 mm şişirilmiş ikinci bir kabuk olarak (seyrek kartların arasından
+    // saç derisi görünmesin, saç hacimli dursun); geometri ve iskelet paylaşılır, yalnızca bir çizim çağrısı eklenir
+    if (sac && d.kalite === 'yuksek' && v.renk === 'tint') {
+      const k2 = new THREE.SkinnedMesh(m.geometry, boyaliMalzeme(Object.assign({}, ortak, { maske: mask, renk: p.renk, puruz: 0.7, kabuk: 0.0035 })));
+      k2.name = p.id + '_kabuk'; k2.morphTargetDictionary = m.morphTargetDictionary; k2.morphTargetInfluences = m.morphTargetInfluences;
+      k2.bind(m.skeleton, m.bindMatrix); k2.castShadow = false; k2.receiveShadow = true; k2.frustumCulled = false; k2.renderOrder = 4;
+      kok.add(k2); meshler.push(k2); k2.userData.parca = p;
+    }
   });
   // şekil anahtarı indeksleri (her ağ için genel anahtar listesine göre)
   const adlar = bl.anahtarlar; d.adlar = adlar; d.adIdx = Object.fromEntries(adlar.map((a, i) => [a, i]));
@@ -295,9 +322,15 @@ function guncelle(g, d, t, dt, talk) {
   // zaten ~35° öne bükük: rahat duruşta dirsek biraz açılır (eksi b). Duruşlar: serbest (kollar gövdeye yakın sarkık),
   // onde (eller önde birleşik), arka (eller arkada birleşik).
   const T_ = d.ayar || {};
+  const ikPoz = KOL_IK_POZ[poz] || null;
+  if (ikPoz) d.kok.updateMatrixWorld(true);
   for (const s of ['l', 'r']) {
     const sg = s === 'l' ? -1 : 1;                                   // sol kol +X'te: aşağı indirmek için Z etrafında eksi
     const j = d.jestKol === s ? d.jest : 0;
+    // IK duruşları (cebinde eller, belde el, kollar kavuşturulmuş): kol hedefe analitik iki kemik IK ile uzanır.
+    // Konuşurken jest yapan kol duruşu bozar; bu duruşlarda jest yalnızca serbest kalan koldadır.
+    const ikKol = ikPoz && ikPoz[s];
+    if (ikKol) { dondur(d, 'clavicle_' + s, 0, 0, sg * (-nefes * 0.004 + 0.02)); kolIK(d, s, ikKol, nefes); continue; }
     const onde = poz === 'onde', arka = poz === 'arka';
     const ag = (s === 'l' ? 1 : -1) * d.agirlikYan;                  // ağırlığın bindiği taraf: o kol biraz daha geride
     let indir = kb[s] - (onde ? 0.2 : arka ? 0.12 : 0.085), salla = onde ? 0.3 : arka ? -0.38 : -0.02 + ag * 0.03;
@@ -335,6 +368,71 @@ function guncelle(g, d, t, dt, talk) {
     const b = d.kemik['eye_' + s]; if (!b) continue;
     dondur(d, 'eye_' + s, gp, gy, 0);
   }
+}
+
+// ---------------------------------------------------------------- IK duruşları
+// Hedefler karakterin kendi çerçevesinde (kök yerel uzayı; +X karakterin solu, +Y yukarı, +Z ön), metre; taban: pelvis
+// ya da göğüs (spine_03) kemiğinin başı. Kapaklardaki (scripts/kapak/kapak.py) duruşlarla aynı değerler.
+// kutup: dirseğin baktığı nokta; burul: ön kolun kendi ekseninde dönüşü (derece); el: elin (orta parmak kökünün)
+// yöneldiği nokta ya da yön; kivrim: parmak kıvrımı (radyan).
+export const KOL_IK = {
+  cep: { taban: 'pelvis', hedef: [0.165, -0.035, 0.065], kutup: [0.55, 0.3, -0.35], burul: 25, el: { taban: 'pelvis', nokta: [0.14, -0.16, 0.09] }, kivrim: 0.45 },
+  kalca: { taban: 'pelvis', hedef: [0.2, 0.07, 0.01], kutup: [0.7, 0.25, -0.25], burul: 70, el: { taban: 'pelvis', nokta: [0.12, 0.02, 0.06] }, kivrim: 0.28 },
+  kavusUst: { taban: 'spine_03', hedef: [-0.1, 0.055, 0.25], kutup: [0.5, -0.2, 0.6], burul: 40, el: { yon: [-0.55, 0.2, -1.0] }, kivrim: 1.0 },
+  kavusAlt: { taban: 'spine_03', hedef: [-0.1, 0.01, 0.22], kutup: [0.5, -0.2, 0.6], burul: 15, el: { yon: [-0.55, -0.05, -1.0] }, kivrim: 1.15 }
+};
+// Duruş -> kol başına IK hazır ayarı (yer almayan kol serbest duruştadır)
+export const KOL_IK_POZ = {
+  cep: { l: 'cep', r: 'cep' },
+  kalca: { r: 'kalca' },
+  kavus: { l: 'kavusAlt', r: 'kavusUst' }
+};
+const _S = new THREE.Vector3(), _E = new THREE.Vector3(), _W = new THREE.Vector3(), _T = new THREE.Vector3(), _P = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3();
+const _qw = new THREE.Quaternion(), _qp = new THREE.Quaternion(), _qd = new THREE.Quaternion();
+// Kemiği dünya uzayındaki q dönüşüyle döndürür (çocuklar izler)
+function dunyaDondur(b, q) {
+  b.parent.getWorldQuaternion(_qp); b.getWorldQuaternion(_qw);
+  b.quaternion.copy(_qp.clone().invert().multiply(q).multiply(_qw));
+  b.updateMatrixWorld(true);
+}
+// Karakter çerçevesindeki noktayı dünyaya çevirir: (x: sol, y: yukarı, z: ön) taban kemiğinden
+function cerceveNokta(d, taban, v, sg, out) {
+  d.kemik[taban].getWorldPosition(out);
+  const m = d.kok.matrixWorld.elements;   // kökün eksenleri dünyada (boy ölçeğiyle)
+  const x = -sg * v[0], y = v[1], z = v[2];
+  out.x += m[0] * x + m[4] * y + m[8] * z; out.y += m[1] * x + m[5] * y + m[9] * z; out.z += m[2] * x + m[6] * y + m[10] * z;
+  return out;
+}
+export function kolIK(d, s, ad, nefes = 0) {
+  const k = d.kemik, A = KOL_IK[ad]; if (!A || !k['upperarm_' + s]) return;
+  const sg = s === 'l' ? -1 : 1;
+  const ust = k['upperarm_' + s], alt = k['lowerarm_' + s], el = k['hand_' + s];
+  // başlangıç: dinlenme pozu
+  ust.quaternion.copy(d.dinlenme['upperarm_' + s]); alt.quaternion.copy(d.dinlenme['lowerarm_' + s]); el.quaternion.copy(d.dinlenme['hand_' + s]);
+  ust.updateMatrixWorld(true);
+  ust.getWorldPosition(_S); alt.getWorldPosition(_E); el.getWorldPosition(_W);
+  cerceveNokta(d, A.taban, [A.hedef[0], A.hedef[1] + nefes * 0.004, A.hedef[2]], sg, _T);
+  cerceveNokta(d, A.taban, A.kutup, sg, _P);
+  const l1 = _E.distanceTo(_S), l2 = _W.distanceTo(_E);
+  const dv = _T.clone().sub(_S), L = Math.min(dv.length(), (l1 + l2) * 0.999), dn = dv.normalize();
+  const pv = _P.clone().sub(_S); pv.addScaledVector(dn, -pv.dot(dn)).normalize();
+  const cosA = THREE.MathUtils.clamp((l1 * l1 + L * L - l2 * l2) / (2 * l1 * L), -1, 1), sinA = Math.sqrt(1 - cosA * cosA);
+  const E2 = _S.clone().addScaledVector(dn, cosA * l1).addScaledVector(pv, sinA * l1);
+  dunyaDondur(ust, _qd.setFromUnitVectors(_a.copy(_E).sub(_S).normalize(), _b.copy(E2).sub(_S).normalize()));
+  alt.getWorldPosition(_E); el.getWorldPosition(_W);
+  const W2 = _S.clone().addScaledVector(dn, L);
+  dunyaDondur(alt, _qd.setFromUnitVectors(_a.copy(_W).sub(_E).normalize(), _b.copy(W2).sub(_E).normalize()));
+  // ön kol burulması (avuç yönü)
+  if (A.burul) { el.getWorldPosition(_W); dunyaDondur(alt, _qd.setFromAxisAngle(_a.copy(_W).sub(_E).normalize(), THREE.MathUtils.degToRad(sg * -A.burul))); }
+  // el yönü: orta parmak kökü hedef noktaya / yöne
+  const orta = k['middle_01_' + s];
+  if (A.el && orta) {
+    el.getWorldPosition(_W); orta.getWorldPosition(_a); _a.sub(_W).normalize();
+    if (A.el.nokta) cerceveNokta(d, A.el.taban, A.el.nokta, sg, _b).sub(_W).normalize();
+    else { cerceveNokta(d, 'spine_03', A.el.yon, sg, _b); k.spine_03.getWorldPosition(_T); _b.sub(_T).normalize(); }
+    dunyaDondur(el, _qd.setFromUnitVectors(_a, _b));
+  }
+  parmak(d, s, A.kivrim, 0.35);
 }
 
 function morfUygula(d) {

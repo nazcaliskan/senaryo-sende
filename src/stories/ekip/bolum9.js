@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { kadro } from './kadro.js';
 
-// Çınaraltı Nöbeti · Bölüm 9: "Rozetsiz"
+// Hırsız Simit Bıraktı · Bölüm 9: "Rozetsiz"
 // Yapı: Liman Kafe'nin arka odası (rozetsiz ekip; bütün deliller masada) -> karakol arşivi (gece; 2004 depo yangını dosyası, Leyla'nın
 //   daktilolu raporu; arşiv kartında müdürün adı) -> Leyla'nın Cihangir'deki evi (akşam yemeği; çekmecede ARKA anahtarı ya da rafta
 //   Zincirli Han fotoğrafı) -> yokuş, taş kuyu (Ilgaz) -> yokuş, gece yarısı (Kerem gelir).

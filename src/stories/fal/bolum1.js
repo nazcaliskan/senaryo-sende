@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sihr-i Fincan · Mini dizi · Bölüm 1: "Bakır Cezve"
+// Telve Yalan Söylemez · Mini dizi · Bölüm 1: "Bakır Cezve"
 // Biçim: src/stories/yali/bolum2.js'in başındaki açıklamayla aynı.
 // Tohum: eski kısa hikâye (src/stories/fal.js). Yaş günü, bakır cezve, ilk dilek, Ece'nin seçmesi, matematik sınavı.
 // Bitiş (son: true): büyünün beklenmedik yan etkisi. İlk dileğin bedeli olarak fincan oyuncunun ağzından

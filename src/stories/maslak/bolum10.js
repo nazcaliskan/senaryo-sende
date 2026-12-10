@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { sonlar } from './sonlar.js';
 
-// Yaka Kartı · Sezonluk dizi · Bölüm 10 (final): "Arabulucu Masası"
+// İK Seni Çağırıyor · Sezonluk dizi · Bölüm 10 (final): "Arabulucu Masası"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Bu bölümde `son: true` yok; bölüm sonlarla (`end`) biter (sonlar.js).
 // Kanon: docs/MASLAK_KANON.md
 // Mekânlar: ev (sabah), resmi_daire (Çağlayan, oda dört), kafe ve iskele (sonlar).

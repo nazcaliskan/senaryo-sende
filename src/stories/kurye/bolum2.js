@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Siparişin Yolda · Bölüm 2: "Kapıya Bırakıldı"
+// Dört Dakikada Kapındayım · Bölüm 2: "Kapıya Bırakıldı"
 // Mekânlar: apartman (Saadet Hanım, Mert), kafe (Lezzet Durağı), sokak, hastane (Selin'in gece veteriner kliniği).
 // Yeni karakter: Selin (veteriner, gece nöbeti). Kanon: docs/KURYE_KANON.md
 // Bu bölümün bayrakları:

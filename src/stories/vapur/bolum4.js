@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { komiser, fehime } from './kadro.js';
 
-// Birinci Mevki · 1. Sezon · Bölüm 4: "Manşetteki Şüpheli"
+// Yedi Bindi, Altı İndi · 1. Sezon · Bölüm 4: "Manşetteki Şüpheli"
 // Biçim: src/stories/yali/bolum2.js başındaki açıklamayla aynı. Kanon ve sezon planı: docs/VAPUR_KANON.md.
 // Yapı: Kadıköy Emniyeti, sorgu odası (sabah) -> koridor (Ece) -> emniyetin önü, sokak (öğle; Metin) -> iskele çay
 // bahçesi (manşet, Tarık’ın telefonu, Bora) -> oyuncunun Moda’daki evi (gece; pano) -> kapıda bergamot (bölüm sonu).

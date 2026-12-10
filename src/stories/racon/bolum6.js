@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Hesab-ı Kehribar · Bölüm 6: "İşaretli Kart"
+// Tespih Kimde? · Bölüm 6: "İşaretli Kart"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: vestiyer, gece yarısını geçe (Saniye kürkün içinde; telefonu sorarsın) -> salon, sabah (Kadir Baba davete gitmeni
 //   istemez; "Cemil'in oğlu babasının masasını kuruyor") -> iskele, akşam (Leyla gelir; motorla vapura) -> Beyaz Körfez'in

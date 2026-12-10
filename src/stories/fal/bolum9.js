@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sihr-i Fincan · 1. sezon · Bölüm 9: "Vedasız Gidilmez"
+// Telve Yalan Söylemez · 1. sezon · Bölüm 9: "Vedasız Gidilmez"
 // Biçim: src/stories/yali/bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: cumartesi şafağı Nermin'in mutfağı, iki kadın ve Nermin'in elli yıllık dileği -> Köpük'te son plan, Ece ve Arda ->
 // Ece'yle sahil yolu, "yeter" ve yedinci kelime -> gazinonun altındaki gümüş mahzeni, şişeler ve yırtık sayfa ->

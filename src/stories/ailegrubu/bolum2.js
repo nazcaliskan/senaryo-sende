@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sessize Al · Bölüm 2: "Eşikte Yedi Yıl"
+// Aile Grubundan Çıkılmaz · Bölüm 2: "Eşikte Yedi Yıl"
 // Bayram öğleden sonrası, Kuzguncuk. Anneannenin evinin bahçe parmaklığında küçük bir "Satılık" levhası. Dünürler geliyor:
 // Sevim Hanım canlı yayında, Onur ve yedi yıl sonra Ege. Alaz bayram aile portresi için gelir. Arda gruba yanlış mesaj atar
 // ("Defterim"). Anneanne alt kattaki çarşaflı odayı gösterir. Okey masasında hile. Akşam Kuzguncuk iskelesinde Ege.

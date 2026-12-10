@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Aşk-ı Nâtamam · 1. Sezon · Bölüm 2: "Yanlış Pencere"
+// Aşk-ı Mandal · 1. Sezon · Bölüm 2: "Yanlış Pencere"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 //
 // MEKÂNLAR: 'apartman' (yedi numara; Aras'ın dairesi b7, b10a; Nermin Hanım'ın dairesi b10c), 'kafe' (Telve; apartman

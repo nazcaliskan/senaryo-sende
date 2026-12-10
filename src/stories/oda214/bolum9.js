@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Fısıltı Kutusu · Bölüm 9: "Üçü On Yedi Geçe"
+// Oda 214’te Biri Eksik · Bölüm 9: "Üçü On Yedi Geçe"
 // Perşembe. Sabah Moda Kahve'de Su yarım itiraf eder: fırın kapısındaki fotoğrafı o çekip hesaba yolladı (Ekin ihbarını
 // söylemez). Öğleden sonra çimlerde Ilgaz ve Sarp'la plan. Akşam 214'te deliller. Gece Nurten Abla kapıyı aralık bırakır.
 // 02:50 D Blok'un mutfağında Barış ve pilav: suçlama (deliller varsa Barış hemen çöker; yoksa yanlış kişi suçlanır ya da Barış

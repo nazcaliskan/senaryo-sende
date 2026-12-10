@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sihr-i Fincan · 1. sezon · Bölüm 7: "İlk Hayır"
+// Telve Yalan Söylemez · 1. sezon · Bölüm 7: "İlk Hayır"
 // Biçim: src/stories/yali/bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: perşembe sabahı okul, adını söyleyemeyen Kaan ("Orta") -> Ece geç gelir, babası kolileri açıyor; Defne'nin bodrum anahtarı ->
 // okulun bodrumundaki arşiv: 1974 asıl programı, Leman Sarraf'ın fotoğrafları ve negatifleri -> Köpük'te Ece ve Arda ->

@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { sonlar } from './sonlar.js';
 
-// Sessize Al · Bölüm 10: "Yokuştan İnen Gelin" (sezon finali)
+// Aile Grubundan Çıkılmaz · Bölüm 10: "Yokuştan İnen Gelin" (sezon finali)
 // Bu bölümde `son: true` düğümü YOK; bölüm sezonun sonlarıyla (`end`) biter. Sonlar sonlar.js'te; hikâyenin `sonlar`
 // sözlüğünde de aynı kimlikle duruyor.
 // Akış: j0 gelin odası (duvak) > j1 yokuşta elektrik kesintisi > j2 gelin yokuşu iner (18.12) > j3 anneannenin

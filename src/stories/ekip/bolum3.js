@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { kadro } from './kadro.js';
 
-// Çınaraltı Nöbeti · Bölüm 3: "İki Rapor"
+// Hırsız Simit Bıraktı · Bölüm 3: "İki Rapor"
 // Yapı: karakol (açığa alınmış çaylak, gece 02.10) -> [gece fotoğrafları] -> yokuş (Nuri Amca, kedi, Ilgaz) -> çıkmazdaki kedi kutusu
 //   ya da Ilgaz'ın kaydı -> karakolun arka odası (Tarık konuşur) -> balıkçı barınağı (06.30, takımın teslimi) -> kuyumcunun önü (09.00).
 //

@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { sonlar } from './sonlar.js';
 
-// Demli Mesai · Sezonluk dizi · Bölüm 10 (sezon finali): "Kim Önce Söylerse"
+// Annem Hâlâ KPSS Diyor · Sezonluk dizi · Bölüm 10 (sezon finali): "Kim Önce Söylerse"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Bu bölümde `son: true` yok; bölüm sonlarla (`end`) biter (sonlar.js).
 // Ofis sahneleri 'ofis' mekânında, ev sahneleri 'ev' mekânında.
 // Mekânlar: ev (sabah), resmi_daire (tapu müdürlüğü, 10.00), ofis (Demlik, 11.00), iskele (sonlar).

@@ -10,7 +10,7 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-// Çınaraltı Nöbeti · sezonluk dizi (10 bölüm). Eski kısa hikâye (../ekip.js) 1. bölümün tohumu.
+// Hırsız Simit Bıraktı · sezonluk dizi (10 bölüm). Eski kısa hikâye (../ekip.js) 1. bölümün tohumu.
 // Kanon ve sezonun sırrı: docs/EKIP_KANON.md. Yan kadro: kadro.js.
 // Sonlar (sonlar.js; hepsi 10. bölümde): e1-e4 eski kısa hikâyeden (koleksiyon anahtarları korunur), e5 mini diziden (tam çözüm),
 //   e6 Yanlış Taş ve e7 İki Kişilik Nöbet sezonla eklendi.
@@ -21,8 +21,8 @@ import { sonlar } from './sonlar.js';
 //   Saffet'in yeğeni). Bölüm cast'larında: gani (Hurdacı Gani), leyla (sigorta eksperi), sukran (tapu memuru).
 // YENİ MEKÂN GEREKİYOR (isteğe bağlı): karakol. Şimdilik 'resmi_daire' kullanılıyor.
 
-export default { id: 'ekip', ad: 'Çınaraltı Nöbeti', tur: 'Polisiye', sure: 'sezonluk dizi · 10 bölüm', renk: '#5aa0e6', set: 'sokak',
-  ozet: 'Ekipteki ilk gecen. Dar bir sokak, içeriden kırılmış bir kuyumcu vitrini, hırsızın bıraktığı yarım bir simit. Sabaha kadar bütün mahalle bir şey saklıyor.',
+export default { id: 'ekip', ad: 'Hırsız Simit Bıraktı', tur: 'Polisiye', sure: 'sezonluk dizi · 10 bölüm', renk: '#5aa0e6', set: 'sokak',
+  ozet: 'Çaylak polis olarak ilk gecende seni kırık bir kuyumcu vitrini, hırsızın bıraktığı yarım bir simit ve bir şey saklayan koca bir mahalle bekliyor.',
   cast: {
     cemil: { ad: 'Cemil Amir', renk: 0x1f2f55, sac: 0x3a3a3a, ek: ['sapka', 'biyik'] },
     zeynep: { ad: 'Komiser Zeynep', renk: 0x23232a, sac: 0x5a2d16, ek: ['uzun'] },

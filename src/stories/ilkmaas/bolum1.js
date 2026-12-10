@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Demli Mesai · Sezonluk dizi · Bölüm 1: "Seksen Altı Basamak"
+// Annem Hâlâ KPSS Diyor · Sezonluk dizi · Bölüm 1: "Seksen Altı Basamak"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Ofis sahneleri 'ofis' mekânında, ev sahneleri 'ev' mekânında.
 // Mekânlar: ev (Kurtuluş'taki ev; gece odan da burada), sokak (Karaköy, gündüz), ofis (ofis), kafe (Köşe Kahve).

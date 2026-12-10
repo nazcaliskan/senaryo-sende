@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { komiser, suat } from './kadro.js';
 
-// Birinci Mevki · 1. Sezon · Bölüm 5: "Noktasız Mektup"
+// Yedi Bindi, Altı İndi · 1. Sezon · Bölüm 5: "Noktasız Mektup"
 // Biçim: src/stories/yali/bolum2.js başındaki açıklamayla aynı. Kanon ve sezon planı: docs/VAPUR_KANON.md.
 // Yapı: oyuncunun evi, şafak (romanın ilk bölümü) -> Nişantaşı, büronun önü (muhabirler) -> Av. Suat Demirel’in bürosu
 // (mühürlü zarf açılır: Cemal’in mektubu; vasiyet taslağı) -> büronun koridoru (Sevim, Bora) -> Teşvikiye sokakları

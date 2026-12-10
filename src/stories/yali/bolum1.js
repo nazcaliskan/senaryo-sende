@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sırr-ı Sahil · 1. Sezon · Bölüm 1: "Boş Sandalye"
+// Yalı mı Yâr mı? · 1. Sezon · Bölüm 1: "Boş Sandalye"
 // Yemek, Selim'in gelişi, ipotek itirafı, zarf, iskele, mahzen.
 // Bitiş: sandık açılır, mektup okunur, Kenan merdivende belirir (`son: true`).
 // Bayraklar: acik (zarf herkesin önünde), yuzles (Selim'le sofrada yüzleşme), selim (Selim'e inanıldı),

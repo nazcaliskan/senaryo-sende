@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Demli Mesai · Sezonluk dizi · Bölüm 3: "Yedinci Sayfa"
+// Annem Hâlâ KPSS Diyor · Sezonluk dizi · Bölüm 3: "Yedinci Sayfa"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Ofis sahneleri 'ofis' mekânında, ev sahneleri 'ev' mekânında.
 // Mekânlar: ofis (ofis, Demlik), sokak (Galata Köprüsü, öğlen), kafe (Köşe Kahve), ev (akşam yemeği).

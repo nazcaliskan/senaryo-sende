@@ -10,8 +10,8 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-export default { id: 'masa', ad: 'Oturma Planı', tur: 'Romantik komedi', sure: 'sezonluk dizi · 10 bölüm', renk: '#f07aa0', set: 'bahce',
-  ozet: 'Kuzeninin nişan kahvaltısında seni “Bekârlar” masasına oturttular. Sağdıç seni organizatör sanıyor, yüzükleri bir martı kaptı ve düğüne bir ay var.',
+export default { id: 'masa', ad: 'Yüzüğü Martı Kaptı', tur: 'Romantik komedi', sure: 'sezonluk dizi · 10 bölüm', renk: '#f07aa0', set: 'bahce',
+  ozet: 'Kuzeninin nişanında seni Bekârlar masasına oturtuyorlar, sağdıç seni organizatör sanıyor, yüzükleri de bir martı kapıp gidiyor.',
   cast: {
     deniz: { ad: 'Deniz', renk: 0x2f5fa8, sac: 0x2a1c14, ek: ['kravat'] },
     nermin: { ad: 'Nermin Teyze', renk: 0xb0567a, sac: 0x8a2a2a, ek: ['topuz'], ruj: 2, far: 2 },

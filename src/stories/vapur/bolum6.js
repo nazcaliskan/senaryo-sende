@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { komiser, yusuf } from './kadro.js';
 
-// Birinci Mevki · 1. Sezon · Bölüm 6: "İskele Kahvesi"
+// Yedi Bindi, Altı İndi · 1. Sezon · Bölüm 6: "İskele Kahvesi"
 // Biçim: src/stories/yali/bolum2.js başındaki açıklamayla aynı. Kanon ve sezon planı: docs/VAPUR_KANON.md.
 // Yapı: oyuncunun evi, gece yarısı (Nazlı’nın sorusuna cevap) -> Kuzguncuk, pazar sabahı: Yusuf Reis’in kahvesi
 // (Rıza Kaptan’ın son seferi, 2003) -> Kuzguncuk yokuşu (Metin) -> Karaköy iskelesi, öğleden sonra (Kemal’deki zarf,

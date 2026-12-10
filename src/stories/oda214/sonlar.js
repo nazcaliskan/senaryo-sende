@@ -1,4 +1,4 @@
-// Fısıltı Kutusu · sezon finalinin sonları (10. bölümde oynanır; bolum10.js bunları nodes'a yayar).
+// Oda 214’te Biri Eksik · sezon finalinin sonları (10. bölümde oynanır; bolum10.js bunları nodes'a yayar).
 // Hepsi 10. bölümün son düğümündeki (j6) karardan açılır; kapılar 10. bölümde de değişebilen ölçerlere bağlıdır:
 //   e_sarp      Gece Yarısı Dersi (klasik)    sarp>=4    Radyo Kuzey'in canlı yayınına git
 //   e_ilgaz     Sekizinci Yılın Mektubu (klasik)  ilgaz>=4   Ilgaz'ın kutusunu aç

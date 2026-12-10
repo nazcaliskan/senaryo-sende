@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Birinci Mevki · 1. Sezon · Bölüm 1: "Telsiz Sustu"
+// Yedi Bindi, Altı İndi · 1. Sezon · Bölüm 1: "Telsiz Sustu"
 // Biçim: src/stories/yali/bolum2.js başındaki açıklamayla aynı.
 // Oyuncu: küçük bir haber sitesinde (Kıyı Haber) çalışan genç bir gazeteci. Ulubay Yapım’ın parası ödenmeyen set işçileri
 // üzerine dosya hazırlıyor; bu akşam 21.12’de isimsiz bir e-posta alıyor ve son vapura biniyor.

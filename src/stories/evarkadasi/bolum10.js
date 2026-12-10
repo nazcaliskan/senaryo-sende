@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { sonlar } from './sonlar.js';
 
-// Çifte Kilit · Bölüm 10 (sezon finali): "Masanın İki Ucu"
+// Duvar İnce, Kira Kalın · Bölüm 10 (sezon finali): "Masanın İki Ucu"
 // EV SAHNESİ: ev içi (salon, mutfak, balkon) yeni 'ev' mekânında; merdiven, sahanlık ve çatı arası 'apartman'.
 // Pazartesi sabah onda Arabuluculuk Bürosu, oda 4. Arabulucu Gülten Hanım; Tolga ve avukatı; Leyla; kiracılar ve kefil. Nevzat Bey
 // tekerlekli sandalyeyle, ya da noterde iptal ettirdiği vekâletle, ya da yalnızca el yazısı notuyla. Deliller sırayla masaya.

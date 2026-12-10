@@ -119,6 +119,22 @@ ve `system_eye_materials03` (CC-BY). Quaternius tabanlı eski 3D avatar (public/
 | `ayk_bot_e` | Ayakkabı | toigo_ankle_boots_male | shoes01 | MargaretToigo | CC0 |
 | `ayk_topuklu` | Ayakkabı | toigo_stiletto_booties | shoes01 | MargaretToigo | CC0 |
 
+## Hikâye kapakları (public/kapak/)
+
+`public/kapak/<id>.webp` (dikey 1000x1500, menü kartı) ve `<id>_genis.webp` (yatay 1920x1080, hikâye ayrıntısı) bu
+projede **Blender 4.5 Cycles** ile üretildi (`scripts/kapak/hepsi.sh`: `hazirla.mjs` -> `kapak.py` -> `son.py`; plan:
+`scripts/kapak/plan.json`). Ücretli servis ya da yapay zekâ görsel üreticisi kullanılmadı. İçerik:
+
+| Öğe | Kaynak | Lisans |
+| --- | --- | --- |
+| Karakterler | Oyundaki 3D insanlarla aynı ağlar, şekil anahtarları ve dokular (`public/insan/`, MakeHuman/MPFB2 CC0 varlıkları; yukarıdaki tablo). Kadro eşlemesi oyundakiyle aynı (`src/insan/esle3d.js`), duruşlar kemik döndürme + iki kemikli IK ile | CC0 1.0 |
+| Arka plan ve ortam ışığı | Poly Haven HDRI'ları (4K, kapak üretiminde indirilir, depoya girmez): golden_bay, shanghai_bund, vignaioli_night, construction_yard, small_empty_room_2, brown_photostudio_05, art_studio, unfinished_office_night, blue_lagoon_night, courtyard_night, cobblestone_street_night, fireplace, warm_bar, sundowner_deck, castle_zavelstein_cellar (https://polyhaven.com) | CC0 1.0 |
+| Küçük sahne öğeleri | Kodla üretildi (yağmur çizgileri, bokeh ışıkları, vinç siluetti, pencere kasaları, telefon, yaka kartı, fincan, çay bardağı) | Proje |
+| Yazı | Görsele gömülmez; başlık HTML'de Fraunces/Anton ile yazılır (Türkçe karakterler net kalır) | OFL (yazı tipleri bölümü) |
+
+Görüntülerin kendisi bu projenin üretimidir ve projeyle aynı koşullarla kullanılır; içindeki bütün üçüncü taraf
+varlıklar CC0 olduğundan atıf zorunluluğu yoktur (yine de kaynaklar yukarıda listelenmiştir).
+
 ## Mekânlar (5. prompt)
 
 Bütün mekân varlıkları **Poly Haven**'dan (https://polyhaven.com), lisansları **CC0 1.0**.
@@ -241,7 +257,9 @@ kütüphanesinden (ana dili Türkçe olan sesler) seçildi; kullanım ElevenLabs
 plan çıktısı).
 Kapsam: hikâyelerin 1. bölümleri (bütçe sınırında sondaki hikâyede kısmi; ayrıntı `scripts/ses_harcama.json`).
 `{ad}` gibi oyuncuya göre değişen yer tutuculu satırlar ve telefon ekranındaki yazışmalar seslendirilmez
-(anlatıcıda tarayıcı TTS'i okur). Oyuncunun kendi repliği yoktur (seçimler metin), seslendirilmez.
+(sessiz altyazı olarak akar; tarayıcının robotik konuşma sentezi kullanılmaz). Oyuncunun kendi repliği yoktur
+(seçimler metin), seslendirilmez. Seslendirilmiş bölümler menüde ve bölüm listesinde "🎧 Sesli" rozetiyle
+gösterilir (`src/audio/sesli_dizin.js`, `node scripts/sesli-dizin.mjs` üretir).
 
 | Rol | ElevenLabs sesi |
 |---|---|
@@ -280,3 +298,11 @@ fontTools ile ve tarayıcıda (Chrome CDP `getPlatformFontsForNode`: yedek fonta
 
 Telefon (mesajlaşma) ekranı `--font-ui` ile cihazın sistem fontunu kullanır. Elenen adaylar: Bebas Neue (yalnızca büyük harf;
 küçük i ile ı aynı I glifine düştüğü için Türkçe ayrımı kayboluyor), Playfair Display (önceki başlık fontu, okunabilirlik).
+
+## Güvence katmanı görüntüleri
+
+`public/arka/<mekân>_y.webp` (1600×900, masaüstü kadrajı) ve `<mekân>_d.webp` (860×1864, dikey telefon kadrajı):
+oyunun kendi 3D mekânlarının (yukarıdaki CC0 dokular, modeller ve HDRI'larla) karakterler olmadan, yüksek kalitede
+alınmış görüntüleri; `node scripts/arka-cek.mjs` (Playwright + headless chromium) üretir. Tuvalin arkasında CSS arka
+planı olarak durur; WebGL çizemediğinde (WebGL2 yok, bağlam kaybı, siyah ekran, mekân yüklenemedi) mekân yine görünür
+(`src/scene/arka.js`). Mekân değişirse görüntüler yeniden çekilmelidir.

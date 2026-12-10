@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Siparişin Yolda · Bölüm 9: "Kontrollü Teslimat"
+// Dört Dakikada Kapındayım · Bölüm 9: "Kontrollü Teslimat"
 // Mekânlar: apartman (Saadet Hanım, karşı balkon), sokak (Feriköy, takip), resmi_daire (karakol), hastane (doğum).
 // Yeni yan karakter: Kerem ("K"), 19, yeşil çantalı kurye (4. bölümde otobüs durağında naneli şeker alıp yağmura çıkan genç). Anlatıcı anlatır.
 // Kanon: docs/KURYE_KANON.md

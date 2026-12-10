@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sihr-i Fincan · 1. sezon · Bölüm 10: "Telve Kurumadan" (sezon finali)
+// Telve Yalan Söylemez · 1. sezon · Bölüm 10: "Telve Kurumadan" (sezon finali)
 // Biçim: src/stories/yali/bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: Ocak yokuşta açılır; anneannenin yeri -> Defne kendi dileğini anlatır -> elli yıllık gizem: kalbi kim çizdi, sayfayı
 // kim yırttı -> Ece'nin yedinci kelimesi ve "yeter" -> Kaan -> Lâl Hanım'ın son teklifi -> Nermin'in mutfağında son cezve ->

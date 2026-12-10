@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Aşk-ı Nâtamam · 1. Sezon · Bölüm 8: "Üç Davet"
+// Aşk-ı Mandal · 1. Sezon · Bölüm 8: "Üç Davet"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Mevsim: şubat; hastane koridorları, Sevgililer Günü.
 //
 // MEKÂNLAR: 'hastane' (Kadıköy'de bir devlet hastanesi: yoğun bakım koridoru, göğüs servisi h1, h2, h3, h8),

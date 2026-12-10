@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Arsa Payı · Bölüm 4: "Küçük Puntolar"
+// Biz de Riskliyiz · Bölüm 4: "Küçük Puntolar"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/DONUSUM_KANON.md
 // Sabah sekizde Tuncay Bey kapı kapı dolaşır (Hayriye Teyze'ye kedi maması). Dokuzda İpek'in bürosunda sözleşme:
 // brüt-net, ruhsattan başlayan süre, on sekiz ay, eksik yirmi üçüncü sayfa. Haldun boşandıklarını herkesin önünde söyler.

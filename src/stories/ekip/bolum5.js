@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { kadro } from './kadro.js';
 
-// Çınaraltı Nöbeti · Bölüm 5: "Yanık Evler"
+// Hırsız Simit Bıraktı · Bölüm 5: "Yanık Evler"
 // Yapı: barınak (şafak, dalgıçlar, müdür Sermet'i "kaçak" ilan eder) -> vapur (Ilgaz'la Sarıyer'e) -> Sarıyer, Yalıboyu 14
 //   (Melahat Teyze'nin yanmış evi; kızı Gazeteci Selin, duvarındaki "Yedi Taş" panosu) -> tapu müdürlüğü (Şükran, yedi satış vaadi,
 //   noter mührü, kayık ş) -> yokuş, gece (Selin'in fotoğrafı).

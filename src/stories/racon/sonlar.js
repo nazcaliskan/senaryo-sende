@@ -1,4 +1,4 @@
-// Hesab-ı Kehribar'ın sonları. Eskiden 3. bölümün (Kırk Dakika) sonundaydılar; artık 10. bölümde ("Tespih Masada") kullanılır.
+// Tespih Kimde? sonları. Eskiden 3. bölümün (Kırk Dakika) sonundaydılar; artık 10. bölümde ("Tespih Masada") kullanılır.
 // Kimlik, ad, ödül ve tür korunur (eski kayıtlar aynı anahtarla eşleşir); metinler sezona göre yeniden yazıldı.
 // e1 Yeni Reis (klasik), e2 Sabaha Kadar (karanlık), e3 Papağan (sapma), e4 Kumarbaz (klasik), e5 Ezan Vakti (buruk),
 // e6 Sol Kol (karanlık), e7 Yarım Hesap (YENİ, buruk: Tahsin ile Rüstem düşer, Ferit vapuruyla gider).

@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sırr-ı Sahil · 1. Sezon · Bölüm 5: "Kumdaki İzler"
+// Yalı mı Yâr mı? · 1. Sezon · Bölüm 5: "Kumdaki İzler"
 // Biçim: bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: Sarıyer sahili (soğuk açılış: 4. bölümün son cümlesinden devam; Kenan'ın arabası, kumdaki iki iz, komiser,
 // ıslak kartvizit) -> yalı (şafak; tespit mesajı: tahliyeye yedi gün) -> Av. Perihan Sayar'ın bürosu (Kenan'ın sesli

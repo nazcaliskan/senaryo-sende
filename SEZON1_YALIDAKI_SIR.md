@@ -1,4 +1,4 @@
-# Sırr-ı Sahil (eski adıyla Yalıdaki Sır) · 1. Sezon planı
+# Yalı mı Yâr mı? (eski adlarıyla Sırr-ı Sahil, Yalıdaki Sır) · 1. Sezon planı
 
 Tür: yalı draması. 10 bölüm. Hedef: bölüm başına 35-40 dakika (yaklaşık 6.000-7.000 kelime, 8-10 karar).
 Oyuncu ailenin küçük torunudur; adı ve hitabı profilden gelir (`{ad}`, `{evlat}`, `{kh}`).

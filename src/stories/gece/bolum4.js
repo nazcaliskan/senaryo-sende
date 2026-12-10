@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Yirmi Bir Vuruş · Bölüm 4: "Yabancının İzi"
+// Üçüncü Basamağa Basma · Bölüm 4: "Yabancının İzi"
 // Biçim: src/stories/yali/bolum2.js'in başındaki açıklamayla aynı. Kanon ve sezon planı: docs/GECE_KANON.md.
 // Bir hafta bitti; ikinci hafta başlıyor. Şafakta basamaktaki yabancı iz, Tayfun Sabuncuzade'nin gelişi, tapu dairesinde 1951 şerhi
 // (satış durur, imza on beş kasıma kalır), Tayfun'un teklifi (bir hafta daha bekçilik), Nermin'in "bir hafta daha" ricası, kutunun çift

@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Yirmi Bir Vuruş · Bölüm 7: "Kilitli Oda"
+// Üçüncü Basamağa Basma · Bölüm 7: "Kilitli Oda"
 // Biçim: src/stories/yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/GECE_KANON.md.
 // On birinci gün. Feride annesinin anahtarıyla sarnıçtaki küçük kapıyı açar: 1971'in odası (demir karyola, küçük tezgâh, yarım halı,
 // muşambaya sarılı defter). Leman'ın defteri: Necdet'in yedi gecesi, yirmi bir vuruşun başlangıcı, İsmail'in ekmeği, seneti saklayışı;

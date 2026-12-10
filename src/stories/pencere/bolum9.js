@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Aşk-ı Nâtamam · 1. Sezon · Bölüm 9: "Erguvanlar Açarken"
+// Aşk-ı Mandal · 1. Sezon · Bölüm 9: "Erguvanlar Açarken"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Mevsim: mart sonu - nisan; erguvanlar, Hıdrellez'e geri sayım.
 //
 // MEKÂNLAR: 'apartman' (yedi numara i1, i6, i6b, i8), 'kafe' (Telve, sözleşme sabahı i2), 'sokak' (yokuşta toplantı i3,

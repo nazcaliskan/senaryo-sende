@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { komiser, yusuf, fehime } from './kadro.js';
 
-// Birinci Mevki · 1. Sezon · Bölüm 9: "Cenaze Vapuru"
+// Yedi Bindi, Altı İndi · 1. Sezon · Bölüm 9: "Cenaze Vapuru"
 // Biçim: src/stories/yali/bolum2.js başındaki açıklamayla aynı. Kanon ve sezon planı: docs/VAPUR_KANON.md.
 // Yapı: Bebek, Ulubay köşkü, gece (Cemal’in odası: Rıza Kaptan’ın defteri, yirmi iki mektup; Bora gelir) ->
 // çarşamba öğle: Kaptan Hayri’nin cenaze vapuru, salon -> güverte (karanfiller; Yusuf Reis ve Nazlı) -> kıç güvertesi

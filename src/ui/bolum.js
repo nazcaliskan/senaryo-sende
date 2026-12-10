@@ -7,7 +7,9 @@ import { startEpisode } from '../engine/dialog.js';
 import { fmt } from '../avatar/profil.js';
 import { $ } from './dom.js';
 import { showMenu } from './menu.js';
+import { kapakResmi } from './kapak.js';
 import { sesBolumSonu } from '../audio/ses.js';
+import { sesliMi, sesliRozet } from '../audio/sesli.js';
 
 // Sezonlu hikâyelerin ekranları: bölüm listesi, sinematik bölüm açılışı, cliffhanger ve bölüm sonu özeti.
 
@@ -19,8 +21,21 @@ function kilitNotu(st, ep, eps) {
   return once ? 'Önce ' + once.no + '. bölümü bitir' : '';
 }
 
+// Hikâye ayrıntısının başında geniş sinematik kapak (yüklenemezse gizlenir; dizi adı yine görünür)
+function blKapak(w) {
+  const kolon = $('bolumler').querySelector('.kolin'); if (!kolon) return;
+  let k = kolon.querySelector('.bl-kapak');
+  if (!k) { k = document.createElement('div'); k.className = 'bl-kapak'; k.appendChild(document.createElement('img')); kolon.insertBefore(k, $('blAd')); }
+  const im = k.querySelector('img'), src = kapakResmi(w, 'genis');
+  k.classList.remove('hazir', 'yok'); k.style.setProperty('--c', w.renk || '#f0b54a');
+  im.alt = ''; im.decoding = 'async';
+  im.onload = () => k.classList.add('hazir'); im.onerror = () => k.classList.add('yok');
+  if (im.getAttribute('src') !== src) im.src = src; else if (im.complete && im.naturalWidth) k.classList.add('hazir');
+}
+
 export function openBolumler(w) {
   const eps = episodesOf(w), list = $('blList'); list.textContent = '';
+  blKapak(w);
   $('blAd').textContent = w.ad; $('blNot').textContent = w.tur + ' · ' + eps.length + ' bölüm';
   let lastS = -1;
   for (const ep of eps) {
@@ -30,6 +45,7 @@ export function openBolumler(w) {
     const ad = document.createElement('span'); ad.className = 'ad'; ad.textContent = ep.no + '. Bölüm · ' + ep.ad;
     const alt = st.tip === 'oynandi' ? 'Yeniden oyna' : st.tip === 'kilitli' ? kilitNotu(st, ep, eps) : st.tip === 'yakinda' ? 'Yazılıyor' : '';
     if (alt) { const sm = document.createElement('small'); sm.textContent = alt; ad.appendChild(sm); }
+    if (sesliMi(w, ep.ei)) ad.appendChild(sesliRozet());
     const dr = document.createElement('span'); dr.className = 'dr'; dr.textContent = DURUM[st.tip];
     b.append(no, ad, dr);
     if (st.tip === 'kilitli' || st.tip === 'yakinda') b.disabled = true;

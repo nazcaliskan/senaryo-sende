@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sırr-ı Sahil · 1. Sezon · Bölüm 9: "Eşikteki Misafir"
+// Yalı mı Yâr mı? · 1. Sezon · Bölüm 9: "Eşikteki Misafir"
 // Biçim: bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: yanmış yalı, gece (soğuk açılış: 8. bölümün son cümlesi; Nevzat eşikte, kâğıt elinde; neden şimdi; senedin
 // satırını kimin eli yazdı: Vahap) -> bahçe kapısı (yokuşta ayak sesi: Kenan döner; Nevzat'la yüz yüze) -> yalının

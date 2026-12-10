@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Birinci Mevki · 1. Sezon · Bölüm 3: "Tek Suçlama" (sezon finali)
+// Yedi Bindi, Altı İndi · 1. Sezon · Bölüm 3: "Tek Suçlama" (sezon finali)
 // Biçim: src/stories/yali/bolum2.js başındaki açıklamayla aynı.
 // SEZON UZATMASI: suçlama ve sonlar 10. bölüme (bolum10.js) taşındı. Bu bölüm artık c6 (son: true) ile biter:
 //   şafakta iskele, Rıza Erk Vakfı haberi, gazeteciye bırakılan mühürlü zarf. Kanon: docs/VAPUR_KANON.md.

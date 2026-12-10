@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Fısıltı Kutusu · Bölüm 5: "Adressiz Zarf"
+// Oda 214’te Biri Eksik · Bölüm 5: "Adressiz Zarf"
 // Pazartesi. Öğrenci işlerinde Haydar Bey ve bankonun arkasında Sarp. Arka koridorda Sarp ekranı gösterir: Ekin'in kaydı baharda
 // donduruldu (düğüm delil: kayit_dondurma); geçen hafta Yıldız Vakfı öğrenci belgesi istemiş. Kantinde Haydar Bey "Sen biliyorsun"
 // der. Çimlerde Su'nun pembe kılıfı. Gece radyo stüdyosunda Sarp'la İstatistik. 03:17'de Fısıltı Kutusu Ilgaz'ı yazar: sekiz

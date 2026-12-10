@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Yirmi Bir Vuruş · Bölüm 8: "Piyanonun İçi"
+// Üçüncü Basamağa Basma · Bölüm 8: "Piyanonun İçi"
 // Biçim: src/stories/yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/GECE_KANON.md.
 // On ikinci gün. Hırsızlığın sabahı. Avukat Zeynep'in bürosunda Teras Mimarlık kaydı (Orhan %40, Tayfun %60, adres Tayfun'un bürosu; TERAS
 // teknesi şirketin), şerh davası 13 Kasım, kız evlat ve gaiplik. Kerem'in annesi Nazan Hanım: Tayfun'un "hediye" kaporası; Nazan 1979'da

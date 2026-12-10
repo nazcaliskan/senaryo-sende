@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Demli Mesai · Sezonluk dizi · Bölüm 8: "Kanarya Susunca"
+// Annem Hâlâ KPSS Diyor · Sezonluk dizi · Bölüm 8: "Kanarya Susunca"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Ofis sahneleri 'ofis' mekânında, ev sahneleri 'ev' mekânında.
 // Mekânlar: ofis (ofis), sokak (Karaköy akşamı), ev (ev), gazino (Kavanoz'un yirmi beşinci yıl gecesi; 'disko' ışığı).

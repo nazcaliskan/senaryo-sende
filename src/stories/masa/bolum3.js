@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Oturma Planı · Mini dizi · Bölüm 3: "Madde Dört"
+// Yüzüğü Martı Kaptı · Mini dizi · Bölüm 3: "Madde Dört"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Sezon uzatmasında (10 bölüm) bu bölüm artık d6 `son: true` düğümüyle biter: martı yüzükleri kaçırır, nikâh yüzüksüz
 // kıyılır, Nermin Teyze yüzük törenini ve Büyükada balayını açıklar, aile grubuna gizli bir fotoğraf düşer.

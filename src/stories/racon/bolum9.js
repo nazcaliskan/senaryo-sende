@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Hesab-ı Kehribar · Bölüm 9: "Oyma Sandalye"
+// Tespih Kimde? · Bölüm 9: "Oyma Sandalye"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: gazinonun kapısı, sabah (Ferit'in yeni kilidi; nasıl gireceksin) -> vestiyer, dokuz (Saniye; kaptan; defter) ->
 //   üst kat (Tahsin vapurdan döndü; kâtibin itirafı: tespih, makas, satış; Ferit'e suretleri Rüstem'in canı için verdi) ->

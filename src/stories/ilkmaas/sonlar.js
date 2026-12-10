@@ -1,4 +1,4 @@
-// Demli Mesai · sezon finalinin sonları (10. bölümde oynanır; bolum10.js bunları nodes'a yayar).
+// Annem Hâlâ KPSS Diyor · sezon finalinin sonları (10. bölümde oynanır; bolum10.js bunları nodes'a yayar).
 // Ofis sahneleri 'ofis' mekânında, ev sahneleri 'ev' mekânında.
 //
 // Koşullar:

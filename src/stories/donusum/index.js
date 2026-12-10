@@ -10,10 +10,10 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-// Arsa Payı · Gündelik hayat dizisi. Kanon: docs/DONUSUM_KANON.md
+// Biz de Riskliyiz · Gündelik hayat dizisi. Kanon: docs/DONUSUM_KANON.md
 // Feriköy'de 1971 yapımı Nilüfer Apartmanı'na kentsel dönüşüm kararı çıkar. Oyuncu annesinden kalan 5 numarada oturur.
-export default { id: 'donusum', ad: 'Arsa Payı', kategori: 'gundelik', tur: 'Gündelik dram · komedi', sure: 'sezonluk dizi · 10 bölüm', renk: '#d9a441', set: 'apartman',
-  ozet: 'Annenden kalan daireye riskli yapı kararı geldi. Yönetici imza topluyor, müteahhit baklava dağıtıyor, ablan payını satmak istiyor, apartman grubu her gece alev alıyor. Bir de çatı katındaki kiracı var; her sabah kapına poğaça bırakıyor.',
+export default { id: 'donusum', ad: 'Biz de Riskliyiz', kategori: 'gundelik', tur: 'Gündelik dram · komedi', sure: 'sezonluk dizi · 10 bölüm', renk: '#d9a441', set: 'apartman',
+  ozet: 'Annenden kalan daireye riskli yapı kararı geliyor: yönetici imza topluyor, müteahhit baklava dağıtıyor, çatı katındaki kiracı her sabah kapına poğaça bırakıyor.',
   cast: {
     baran: { ad: 'Baran', renk: 0x3a6e5a, sac: 0x2a1a10, ek: ['onluk'] },
     hayriye: { ad: 'Hayriye Teyze', renk: 0x8a4a6a, sac: 0xe0dcd4, ek: ['topuz'] },

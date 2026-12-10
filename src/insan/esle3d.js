@@ -46,6 +46,8 @@ const KIYAFET3D = {
   kapusonlu: { e: [['ust_kazak', 'set_e_uzunkol'], 'alt', 0.98], k: [['ust_kazak', 'set_k_spor'], 'alt', 0.98] },
   yazlik: { e: [['set_e_tisort', 'set_e_beyaz'], null, 0.98], k: [['elbise_yazlik', 'elbise_korse'], null] }
 };
+// 2D duruş -> 3D duruş (insan3d.js: serbest, onde, arka; IK ile cep, kalca, kavus)
+export const POZ3D = { serbest: 'serbest', onde: 'onde', telefon: 'onde', kavus: 'kavus', cep: 'cep', omuz: 'cep', bel: 'kalca' };
 const RESMI = new Set(['takim', 'ceket', 'yelek', 'kaptan', 'doktor', 'polis']);
 // İrisin renk dokuları (scripts/insan/dokular.py: insan.json goz.*.iris)
 const GOZ_IRIS = { brown: '#470e02', brownlight: '#705225', green: '#3a5e35', blue: '#2d5862', lightblue: '#64a1b1', grey: '#87968b', bluegreen: '#73b2a0', deepblue: '#39395b' };
@@ -152,5 +154,5 @@ export function gorunum3d(p, anahtar = '') {
   let goz = gozDokusu(p.gozRenk || '#4a2c18');
   if (!oyuncu) { const r = tohum('goz:' + anahtar)(); goz = r < 0.5 ? 'brown' : r < 0.76 ? 'brownlight' : r < 0.87 ? 'green' : r < 0.92 ? 'grey' : r < 0.96 ? 'bluegreen' : 'blue'; }
   deri.yasli = yas === 'yasli' ? 1 : yas === 'orta' ? 0.5 : 0;
-  return { cins, olcek, morf, deri, katman, goz, parcalar, poz: p.poz === 'onde' || p.poz === 'telefon' || p.poz === 'kavus' ? 'onde' : 'serbest', tohum: anahtar || 'oyuncu', yas };
+  return { cins, olcek, morf, deri, katman, goz, parcalar, poz: POZ3D[p.poz] || 'serbest', tohum: anahtar || 'oyuncu', yas };
 }

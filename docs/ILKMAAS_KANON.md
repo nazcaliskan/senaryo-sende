@@ -1,4 +1,4 @@
-# Demli Mesai · yazılmış bölümler, bayraklar ve kanon
+# Annem Hâlâ KPSS Diyor (eski adı Demli Mesai) · yazılmış bölümler, bayraklar ve kanon
 
 Yeni bölüm yazan herkes önce bunu, sonra YAZIM_REHBERI.md'yi ve önceki bölüm dosyalarını okur.
 Her bölüm bitince özetini, bayraklarını ve kanona eklediği ayrıntıları buraya ekler.

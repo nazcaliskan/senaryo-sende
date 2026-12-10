@@ -10,10 +10,10 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-// Demli Mesai · sezonluk dizi. Kanon: docs/ILKMAAS_KANON.md
+// Annem Hâlâ KPSS Diyor · sezonluk dizi. Kanon: docs/ILKMAAS_KANON.md
 // Ofis sahneleri 'ofis' mekânında, ev sahneleri 'ev' mekânında.
-export default { id: 'ilkmaas', ad: 'Demli Mesai', tur: 'Ofis dramı · romantik komedi', sure: 'sezonluk dizi · 10 bölüm', renk: '#e8a23a', set: 'ofis',
-  ozet: 'Karaköy’de bir reklam ajansında ilk günün. Kendini beğenmiş bir takım lideri, seninle aynı kadroyu isteyen bir stajyer, her şeyi bilen muhasebe, aşağıdaki kafede eski sevgilin ve annenin çantana koyduğu KPSS kitabı. Bir de ofisten biri, fikirleri rakip ajansa sızdırıyor.',
+export default { id: 'ilkmaas', ad: 'Annem Hâlâ KPSS Diyor', tur: 'Ofis dramı · romantik komedi', sure: 'sezonluk dizi · 10 bölüm', renk: '#e8a23a', set: 'ofis',
+  ozet: 'Reklam ajansındaki ilk gününde çantanda annenin koyduğu KPSS kitabı, karşında aynı kadroyu isteyen bir stajyer, aşağıdaki kafede de eski sevgilin var.',
   cast: {
     kaan: { ad: 'Kaan', renk: 0x1e1e24, sac: 0x1a1410, ek: ['ceket'] },
     defne: { ad: 'Defne', renk: 0x3a7a8a, sac: 0x6a3a1c, ek: ['uzun'], ruj: 1 },

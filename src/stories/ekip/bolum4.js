@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { kadro } from './kadro.js';
 
-// Çınaraltı Nöbeti · Bölüm 4: "Sahte Parıltı"
+// Hırsız Simit Bıraktı · Bölüm 4: "Sahte Parıltı"
 // Yapı: karakol (müdür, basın, Sermet'in ifadesi, Avukat Kerem, Tarık) -> yokuş (Nuri Amca'nın taşçılığı, yeni kapı) ->
 //   Liman Kafe (Ilgaz'la çay borcu; Leyla'nın ortaklık teklifi) -> balıkçı barınağı (Deniz Yıldızı, seyir defteri, Vedat) ->
 //   barınak gece (Sermet'in çağrısı).

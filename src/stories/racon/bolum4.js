@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Hesab-ı Kehribar · Bölüm 4: "Beyaz Vapur"
+// Tespih Kimde? · Bölüm 4: "Beyaz Vapur"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: iskele, ambar yanıyor (kova zinciri, Leyla'nın lambası) -> sabah: Komiser Halit, beyaz vapur yanaşır, Ferit
 //   (Mavi Körfez'in sahibi) -> Şahin Reis'in mühleti: yedi gün, tespih kimde durur -> yokuş, Leyla (fitil, Ferit'le geçmiş)

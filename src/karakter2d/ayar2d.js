@@ -9,9 +9,13 @@ export function k2Aktif() {
   return (sabit = !webglVar());
 }
 
+// Çalışırken 3D karakterler çizilemez olursa (yedek mod: bağlam kaybı, siyah ekran) 2D'ye geçilir.
+export function k2Zorla() { sabit = true; }
+
+// three.js (r163+) yalnızca WebGL2 ile çalışır: WebGL1 olan cihaz (eski iOS, kapalı WebGL2) 3D'yi çizemez.
 function webglVar() {
   try {
-    const c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl');
+    const c = document.createElement('canvas'), gl = c.getContext('webgl2');
     if (gl) { const e = gl.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); }   // yalnızca sınama: bağlam hemen bırakılır
     return !!gl;
   } catch (e) { return false; }

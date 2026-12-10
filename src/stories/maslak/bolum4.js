@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Yaka Kartı · Sezonluk dizi · Bölüm 4: "Eski Patronla Vapur"
+// İK Seni Çağırıyor · Sezonluk dizi · Bölüm 4: "Eski Patronla Vapur"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/MASLAK_KANON.md
 // Mekânlar: iskele (Beşiktaş, sonra Kadıköy), vapur (Beşiktaş-Kadıköy), apartman (Cevdet Bey), ev.
 // KARAKTERLER: hakan, nermin (telefonda), eda (telefonda), cevdet, deniz.

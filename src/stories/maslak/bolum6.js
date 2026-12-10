@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Yaka Kartı · Sezonluk dizi · Bölüm 6: "Sarp'ın İtirafı"
+// İK Seni Çağırıyor · Sezonluk dizi · Bölüm 6: "Sarp'ın İtirafı"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/MASLAK_KANON.md
 // Mekânlar: kafe (Sıfırıncı Kat), sokak (Büyükdere, yaya geçidi), vapur (Kadıköy-Karaköy, akşam), ev.
 // KARAKTERLER: sarp, yusuf, eda (telefonda), deniz, cevdet.

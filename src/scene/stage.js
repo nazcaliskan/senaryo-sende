@@ -1,11 +1,14 @@
 import * as THREE from 'three';
 import { MOODS } from './moods.js';
 import { setModulu } from './sets/index.js';
-import { doku, model, hdri, varlikDinle } from './varlik.js';
-import { CizimBayragi, BASAMAKLAR, sonrakiBasamak, siyahMi, sinamaGecti, zamanAsimi, floatCizilir } from './guvenlik.js';
+import { doku, model, hdri, varlikDinle, hdriKapat } from './varlik.js';
+import { CizimBayragi, BASAMAKLAR, sonrakiBasamak, siyahMi, sinamaGecti, zamanAsimi, floatCizilir, iosMu } from './guvenlik.js';
 import { postKur } from './post.js';
+import { kadrajHesapla } from './kadraj.js';
 import { S, azHareket } from '../engine/state.js';
-import { k2Aktif } from '../karakter2d/ayar2d.js';
+import { k2Aktif, k2Zorla } from '../karakter2d/ayar2d.js';
+import { arkaGoster, ruhRengi, yedekModu, yedekte } from './arka.js';
+import { ayar, putAyar } from '../engine/progress.js';
 import { kadro2dYukle, kadro2dSahne, kadro2dGizle, kadro2dGorunen, kadro2dSatir, kadro2dTon, kadro2dOyuncu } from '../karakter2d/sahne2d.js';
 import { oyuncu2d } from '../karakter2d/profil2d.js';
 import { bolumEsle } from '../karakter2d/eslem.js';
@@ -75,9 +78,17 @@ export function init3d() {
     const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(arr, 3));
     parts = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffd86a, size: 0.05, transparent: true, opacity: 0, depthWrite: false })); scene.add(parts);
     post = postKur(renderer, scene, camera); post.kalite(kalite);
+    // iOS (WebKit): en güvenli hat baştan seçilir. Post-processing yok (RGBA16F/MSAA hedefi, EXT_color_buffer_float ve
+    // OES_texture_float_linear desteği cihazdan cihaza değişir; bozuk hedef ekrana siyah basar), sahne 8 bit ekran
+    // tamponuna doğrudan çizilir; HDRI/PMREM (kayan noktalı hedef ister) kullanılmaz; piksel oranı en çok 2.
+    if (iosHat) { post.basamak(BASAMAKLAR.length - 1); hdriKapat(); }
     resize(); hattiDogrula(); setMood();
+    cv.classList.add('bekliyor');                          // ilk mekân çizilene kadar arkadaki mekân görüntüsü görünür
     varlikDinle(() => yenidenCiz(2));                       // geç gelen doku/model/HDRI mutlaka ekrana yansısın
     yuklemeDinle(() => yenidenCiz(3));                      // 3D insanlar hazır olunca
+    // Bağlam kaybı (iOS bellek sınırı, arka plana alınma, sürücü sıfırlanması): tuval siyah/boş kalır. Güvence katmanına
+    // geçilir (mekân görüntüsü + 2D karakterler) ve sonraki açılışlar hafif kaliteyle başlar.
+    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); ayar.otoSonuc = 'dusuk'; putAyar(); yedegeGec('WebGL bağlamı kayboldu'); });
     cv.addEventListener('webglcontextrestored', () => { if (post) post.kalite(kalite); resize(); hattiDogrula(); yenidenCiz(5); });
     return true;
   } catch (e) { console.warn(e); renderer = null; return false; }
@@ -94,6 +105,23 @@ export function resize() {
   yenidenCiz(3);
 }
 let sonBoyut = '';
+const iosHat = iosMu(typeof navigator !== 'undefined' ? navigator.userAgent : '', typeof navigator !== 'undefined' ? navigator.maxTouchPoints : 0);
+
+// ---------------------------------------------------------------- güvence katmanı (bkz. arka.js)
+
+// Yedek moda geçiş: tuval gizlenir (CSS html.yedek), çizim durur, karakterler 2D katmana taşınır.
+let sonOn = [];
+export function yedegeGec(neden) {
+  if (!yedekModu(neden)) return;
+  if (!k2Aktif()) {
+    k2Zorla();
+    for (const k in chars) { chars[k].show = false; chars[k].g.visible = false; }
+    if (me) me.visible = false;
+    kadro2dYukle(curCast, S.world && S.world.id);
+    if (S.playing) kadro2dSahne(sonOn);
+    kadro2dOyuncu(oyuncu2d());
+  }
+}
 
 // ---------------------------------------------------------------- siyah ekran güvenlik ağı (bkz. guvenlik.js)
 
@@ -138,9 +166,13 @@ function hattiDogrula() {
 }
 // Son çare: yeni mekân gösterildikten 3 sn sonra ekran hâlâ simsiyahsa hat yeniden sınanır (bozuksa çalışana kadar
 // inilir), hafif kaliteye geçilir ve sahne her kare çizilir.
+let siyahSayisi = 0;
 function siyahaKarsi(px) {
   siyahIzle = 0;
-  if (!siyahMi(px)) return;
+  if (!siyahMi(px)) { siyahSayisi = 0; return; }
+  // İkinci kez (güvenli hatta inildikten sonra da) siyahsa: güvence katmanı.
+  if (++siyahSayisi >= 2) { yedegeGec('ekran kurtarmadan sonra da siyah'); return; }
+  setTimeout(() => { if (!yedekte()) siyahIzlemeBaslat(); }, 1500);
   console.warn('Ekran 3 sn sonra hâlâ siyah: güvenli kalite ve sürekli çizim.', post && post.durum());
   hattiDogrula();
   if (kalite !== 'dusuk') setKalite('dusuk');
@@ -154,7 +186,7 @@ export const hatDurumu = () => Object.assign({ hat: hatAdi, dogrudan, surekli: b
 // Piksel yoğunluğu: kaliteye göre üst sınır (yüksek 2, hafif 1,25) ve toplam piksel sınırı (4K ekranlarda da akıcı).
 function pikselOrani() {
   const dpr = window.devicePixelRatio || 1, w = window.innerWidth, h = window.innerHeight;
-  const ust = Math.min(dpr, kalite === 'dusuk' ? 1.25 : 2), sinir = Math.sqrt(PIKSEL_SINIRI[kalite] / Math.max(1, w * h));
+  const ust = Math.min(dpr, kalite === 'dusuk' ? 1.25 : 2, iosHat ? 2 : 3), sinir = Math.sqrt(PIKSEL_SINIRI[kalite] / Math.max(1, w * h));
   return Math.max(0.6, Math.min(ust, sinir));
 }
 
@@ -255,16 +287,17 @@ let setIstek = 0;
 export function ilkMekan(name) { if (renderer && !setIstek && !setName) loadSet(name); }
 export function loadSet(name) {
   const same = setName === name; curSet = name;
-  if (!renderer) return Promise.resolve();
+  arkaGoster(name);
+  if (!renderer || yedekte()) return Promise.resolve();
   // Ekrandaki mekân yeniden istendi: bekleyen başka bir yükleme iptal edilir, tuval gizli kalmaz.
   if (same) { if (cv.classList.contains('bekliyor')) { setIstek++; cv.classList.remove('bekliyor'); goster = false; } yenidenCiz(); return Promise.resolve(); }
   const istek = ++setIstek;
-  // Mekân hazır değilse tuval gizlenir (arkada ruh hâlinin rengi görünür); hazır olunca yumuşakça belirir.
-  // Yükleme takılsa ya da başarısız olsa da tuval en geç 4 sn sonra yeniden görünür.
-  if (!hazirlar.has(name)) { cv.classList.add('bekliyor'); setTimeout(() => { if (istek === setIstek) { cv.classList.remove('bekliyor'); yenidenCiz(); } }, 4000); }
+  // Mekân hazır değilse tuval gizlenir (arkada mekânın önceden alınmış görüntüsü görünür); hazır olunca yumuşakça belirir.
+  // 8 sn'de hâlâ hazır değilse (yavaş ağ/cihaz) ya da yüklenemezse güvence katmanına geçilir: görüntü + 2D karakterler.
+  if (!hazirlar.has(name)) { cv.classList.add('bekliyor'); setTimeout(() => { if (istek === setIstek && !hazirlar.has(name) && !S.yedekYok) yedegeGec('mekân 8 sn içinde hazır olmadı: ' + name); }, 8000); }
   return setHazirla(name).then(k => {
     if (istek !== setIstek) return;
-    if (!k) { cv.classList.remove('bekliyor'); yenidenCiz(); return; }
+    if (!k) { yedegeGec('mekân yüklenemedi: ' + name); return; }
     if (setGroup) scene.remove(setGroup);
     setGroup = k.grup; setAnim = k.anim; setBilgi = k.bilgi; scene.add(setGroup); setName = name; setKayit = k;
     scene.environment = k.bilgi.env || null;
@@ -352,6 +385,7 @@ export const kaliteAdi = () => kalite;
 
 // Sahnede görünecek karakterleri dizer.
 export function stageCast(on) {
+  sonOn = on.slice();
   if (k2Aktif()) { kadro2dSahne(on); return; }
   if (!renderer) return; const n = on.length, portrait = camera.aspect < 0.8, gap = portrait ? 0.85 : 1.25;
   for (const k in chars) chars[k].show = false;
@@ -406,7 +440,7 @@ export function setMood(name) {
   if (k2Aktif()) kadro2dTon(name && name !== 'normal' ? name : null);
   else { const r = RIM_RENK[name] || RIM_RENK[curSet] || [0xffc27a, 0.3]; RIM.renk.value.setHex(r[0]); RIM.guc.value = r[1]; }
   // Tuvalin arkası: mekân yüklenirken (ya da WebGL yoksa) ruh hâlinin rengi görünür.
-  stage.style.background = 'linear-gradient(#' + curMood.bg.toString(16).padStart(6, '0') + ', #0b0a0f)';
+  ruhRengi('linear-gradient(#' + curMood.bg.toString(16).padStart(6, '0') + ', #0b0a0f)');
   yenidenCiz(3);
 }
 
@@ -437,7 +471,7 @@ const yak = (a, b) => Math.abs(a - b);
 
 // Her karede çağrılır; sahne yalnızca gerektiğinde çizilir. Çizildiyse true döner (kare hızı ölçümü için).
 export function renderFrame(t, dt) {
-  if (!renderer) return false;
+  if (!renderer || yedekte()) return false;
   if (window.innerWidth + 'x' + window.innerHeight !== sonBoyut && window.innerWidth > 0 && window.innerHeight > 0) resize();   // kaçırılan boyut değişimi
   const m = curMood, k = Math.min(1, dt * (m.hiz || 2.5));   // hiz: ruh hâli geçişinin hızı
   // ruh hâli geçişi: hedefe yaklaşırken değişim ölçülür (oturunca çizim durur)
@@ -517,6 +551,7 @@ export function renderFrame(t, dt) {
     hl.set(lookX, (portrait ? 1.05 : 1.22) + yakinlik * ((yY - 0.18) - (portrait ? 1.05 : 1.22)) * 0.8, -1.2);
     const z = dollyZarf(dt);
     if (z > 0) { hp.x += dollyYon * 0.32 * z; hp.z -= 0.38 * z; hl.x += dollyYon * 0.12 * z; }
+    if (!k2Aktif()) kadrajaSigdir(hp, hl);
   }
   if (camIlk) { camP.copy(hp); camL.copy(hl); camIlk = false; }
   const kamFark = camP.distanceTo(hp) + camL.distanceTo(hl);
@@ -554,6 +589,13 @@ export function renderFrame(t, dt) {
 }
 const tmpHp = new THREE.Vector3(), tmpHl = new THREE.Vector3();
 let yakinlik = 0;
+// Kadraj: kamera konuşana yaklaşınca öbür karakterler kadrajdan çıkmasın (bkz. kadraj.js)
+function kadrajaSigdir(hp, hl) {
+  const kisiler = [];
+  for (const id in chars) { const c = chars[id]; if (c.show) kisiler.push({ x: c.x, z: (c.z !== undefined ? c.z : -0.6) + (S.speaker === id ? 0.28 : 0) }); }
+  kadrajHesapla(hp, hl, kisiler, camera.fov, camera.aspect);
+}
+
 // Konuşan karakterin anahtar ve kenar ışığı: yüzün kamera tarafında, 35° yandan ve yukarıdan; kenar ışığı arkadan, ruh
 // hâlinin kenar rengiyle. Konuşan yoksa söner. Hafif kalitede kenar ışığı kullanılmaz.
 const _kd = new THREE.Vector3(), _ky = new THREE.Vector3();

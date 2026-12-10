@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Çınaraltı Nöbeti · Mini dizi · Bölüm 2: "Zümrüt Takım"
+// Hırsız Simit Bıraktı · Mini dizi · Bölüm 2: "Zümrüt Takım"
 // Yapı: yanmış mavi ev (sabah, mahalle, Hurdacı Gani) -> karakol (Saffet'in yeni ifadesi, Tarık) -> sigorta eksperinin bürosu ->
 //   tapu müdürlüğü -> mavi ev (akşam, Sermet, Ilgaz) -> kuyumcunun bodrumu (tuzak).
 // Kırmızı ringa: Hurdacı Gani (kırmızı motor, sabıka, gece üçte arka sokakta). Boyası solmuş; duvardaki boya yeni.

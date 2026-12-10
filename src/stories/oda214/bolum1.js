@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Fısıltı Kutusu · Bölüm 1: "Yurtta İlk Gece"
+// Oda 214’te Biri Eksik · Bölüm 1: "Yurtta İlk Gece"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/ODA214_KANON.md.
 // Eylül. Oyuncu Sivas'tan Kuzey Kampüs'e gelir, C Blok 214'e yerleşir, oda arkadaşı Ekin'le tanışır. Oryantasyonda Su, Barış,
 // çocukluk arkadaşı Ilgaz ve Radyo Kuzey'in sesi Sarp. Fısıltı Kutusu ilk gönderisini atar. Haftalar geçer; vizelerden önceki

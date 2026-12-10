@@ -10,15 +10,15 @@ import { bolum8 } from './bolum8.js';
 import { bolum9 } from './bolum9.js';
 import { bolum10 } from './bolum10.js';
 
-// Yirmi Bir Vuruş · sezonluk dizi (10 bölüm; 4-10. bölümler ikinci hafta). Kanon: docs/GECE_KANON.md.
+// Üçüncü Basamağa Basma · sezonluk dizi (10 bölüm; 4-10. bölümler ikinci hafta). Kanon: docs/GECE_KANON.md.
 // SEZON: yeni karakterler tayfun, orhan, hamdi, nazan, zeynep ve 4-10. bölümler için nermin (ortak cast'ta).
 // Yeni gizli sayaçlar: sir (yabancının izi, 0'dan), cozum (yalnızca 10. bölüm, 0'dan). Sonlar 10. bölümde (sonlar.js).
 // Eski not: Eski kısa hikâye: src/stories/gece.js (kayıt uyumu için duruyor).
 // YENİ KARAKTERLER: kerem (Emlakçı Kerem, bütün bölümler), ses (2. bölüm: duvarın ardındaki ses), nermin (3. bölüm).
 // Gizli ölçer `iz`: kilit delillerin sayacı (0'dan başlar). Kilit deliller: piyano_teli, hali, tapu, mektup, surgu, dugum_defteri.
 // Tam çözüm sonu (e_gunisigi) iz>=4 ile açılır.
-export default { id: 'gece', ad: 'Yirmi Bir Vuruş', tur: 'Gerilim', sure: 'sezonluk dizi · 10 bölüm', renk: '#7ad0c0', set: 'yali',
-  ozet: 'Bir haftalığına boş bir yalıya göz kulak olacaksın. Bekçinin tek kuralı var: mahzene inme, inersen üçüncü basamağa basma. Her gece yarısı aşağıdan yirmi bir vuruş geliyor.',
+export default { id: 'gece', ad: 'Üçüncü Basamağa Basma', tur: 'Gerilim', sure: 'sezonluk dizi · 10 bölüm', renk: '#7ad0c0', set: 'yali',
+  ozet: 'Boş bir yalıya bir hafta göz kulak olacaksın; tek kural mahzene inmemek, ama her gece yarısı aşağıdan yirmi bir vuruş geliyor.',
   cast: { salih: { ad: 'Bekçi Salih', renk: 0x4a4032, sac: 0x9a948c, ek: ['biyik', 'sapka'] }, feride: { ad: 'Komşu Feride', renk: 0x3a5a7a, sac: 0x5a2d16, ek: ['uzun'] },
     kerem: { ad: 'Emlakçı Kerem', renk: 0x2f4a3a, sac: 0x2a1c14, ek: ['ceket', 'pantolon'] },
     nermin: { ad: 'Nermin', renk: 0x5a4a5e, sac: 0xdcd8d2, ek: ['uzun'] },

@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Oturma Planı · Sezon uzatması · Bölüm 9: "Boş Çerçeve"
+// Yüzüğü Martı Kaptı · Sezon uzatması · Bölüm 9: "Boş Çerçeve"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Törenden bir gün önce. Sabah Kuzguncuk'ta boş duvar ve son otoportre denemesi; Toprak'ın İzmir uçağı tören sabahı.
 // Öğleden sonra Nermin Teyze'nin evinde defter, tören masa planı ve Hilmi Bey'in sorusu. Akşam sahil yolundaki kafe-galeride

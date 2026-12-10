@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Oturma Planı · Mini dizi · Bölüm 2: "Kına Tepsisi"
+// Yüzüğü Martı Kaptı · Mini dizi · Bölüm 2: "Kına Tepsisi"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Nişandan bir ay sonra. Sahte sevgililik sürüyor. Kına gecesi köşkün bahçesinde: çiftler yarışması, Toprak'ın sorusu,
 // Nermin Teyze'nin defteri, bakkal yolu, iskelede kınalı bir peçete kayık, Ceren'le yüzleşme, kına yakma.

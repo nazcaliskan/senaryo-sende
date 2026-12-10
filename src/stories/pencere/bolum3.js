@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Aşk-ı Nâtamam · 1. Sezon · Bölüm 3: "Şarkının Sonu"
+// Aşk-ı Mandal · 1. Sezon · Bölüm 3: "Şarkının Sonu"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Sezon 10 bölüme uzatıldı: final kararı ve sonlar 10. bölüme taşındı;
 // bu bölüm gece yarısı kararıyla (c8) ve c9'daki `son: true` düğümüyle biter.
 //

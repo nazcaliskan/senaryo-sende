@@ -10,7 +10,7 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-// Birinci Mevki · cinayet çözme dizisi, 1. sezon (10 bölüm). Sezon kanonu ve bölüm özetleri: docs/VAPUR_KANON.md.
+// Yedi Bindi, Altı İndi · cinayet çözme dizisi, 1. sezon (10 bölüm). Sezon kanonu ve bölüm özetleri: docs/VAPUR_KANON.md.
 //
 // ÇÖZÜM (yazarlar için; oyunda açık edilmez):
 //   Katil: Nazlı Erk, Ulubay Yapım’ın yirmi yıllık senaristi. Babası Rıza Erk bu vapurun kaptanıydı; 2003’te bir kasım
@@ -46,8 +46,8 @@ import { sonlar } from './sonlar.js';
 //   vapur_salon (yolcu salonu ve büfe; şimdilik 'gazino'), vapur_guverte (açık güverte, fırtına; şimdilik 'iskele'),
 //   vapur_kapali_salon (eski birinci mevki salonu, cinayet yeri; şimdilik 'oda'), vapur_murettebat (mürettebat odası;
 //   şimdilik 'oda'), vapur_makine (makine dairesi; şimdilik 'mahzen'), kadikoy_iskele (şimdilik 'iskele' ve 'sokak').
-export default { id: 'vapur', ad: 'Birinci Mevki', tur: 'Cinayet', sure: 'sezonluk dizi · 10 bölüm', renk: '#7aa6e0', set: 'iskele',
-  ozet: 'Kasım gecesi, son vapur fırtınada denizin ortasında duruyor; kapalı salonda bir yapımcı ölü, telsiz bozuk ve katil hâlâ gemide.',
+export default { id: 'vapur', ad: 'Yedi Bindi, Altı İndi', tur: 'Cinayet', sure: 'sezonluk dizi · 10 bölüm', renk: '#7aa6e0', set: 'iskele',
+  ozet: 'Fırtına son vapuru denizin ortasında durduruyor, kapalı salonda ünlü bir yapımcı ölü yatıyor ve katil hâlâ yolcuların arasında.',
   cast: {
     metin: { ad: 'Metin', renk: 0x2a3a52, sac: 0x1c1410, ek: ['ceket', 'pantolon'] },
     nazli: { ad: 'Nazlı Erk', renk: 0x4a3a52, sac: 0x3a2418, ek: ['uzun'] },

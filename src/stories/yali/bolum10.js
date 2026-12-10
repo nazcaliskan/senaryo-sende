@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { sonlar } from './sonlar.js';
 
-// Sırr-ı Sahil · 1. Sezon · Bölüm 10: "Mühür Kalkınca" (sezon finali)
+// Yalı mı Yâr mı? · 1. Sezon · Bölüm 10: "Mühür Kalkınca" (sezon finali)
 // Biçim: bolum2.js'in başındaki açıklamayla aynı. Sonlar: { end, ad, t, odul, set?, mood?, on? } (son düğümünde `lines` yok).
 // Bu bölümde `son: true` düğümü YOK; bölüm sezonun gerçek sonlarıyla (`end`) biter.
 //

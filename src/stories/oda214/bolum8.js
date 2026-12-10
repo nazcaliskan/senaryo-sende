@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Fısıltı Kutusu · Bölüm 8: "Yüze Söylenmeyen"
+// Oda 214’te Biri Eksik · Bölüm 8: "Yüze Söylenmeyen"
 // Hastanede Haydar Bey (hipertansif kriz, gözlem). Ekin hastaneye gelir, kapıda durur, uyuyan babasının elini tutar. Bekleme
 // salonunda Su: telefonunun arşivinde "Moda 05:02 #sabahrutini" (delil su_firin). Kütüphanede Sarp: babasıyla toplantı. Fısıltı
 // Kutusu oyuncuya Ekin ihbarının asıl metnini yollar: "Gerçekten çok kritik, herkes bilmeli." (düğüm delil: dm_dil). Kantinde

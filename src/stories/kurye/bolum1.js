@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Siparişin Yolda · Bölüm 1: "Dört Virgül Sekiz Yedi"
+// Dört Dakikada Kapındayım · Bölüm 1: "Dört Virgül Sekiz Yedi"
 // Kanon: docs/KURYE_KANON.md. Lokanta mutfağı 'kafe', müşteri kapıları 'apartman', ev 'ev', yollar 'sokak'.
 // Bu bölümün bayrakları:
 //   kaldirim / isik_bekle / cemo_sesli          ilk kırmızı ışık

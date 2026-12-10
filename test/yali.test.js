@@ -1,4 +1,4 @@
-// Sırr-ı Sahil: 1. bölümden 2. bölüme geçiş ve 2. bölümdeki karar birleşimleri.
+// Yalı mı Yâr mı? (yali): 1. bölümden 2. bölüme geçiş ve 2. bölümdeki karar birleşimleri.
 import { test as asil } from 'node:test';
 const test = (ad, f) => asil(ad, { skip: !!process.env.SADECE_HIKAYE && process.env.SADECE_HIKAYE !== 'yali' }, f);
 import assert from 'node:assert/strict';

@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Oturma Planı · Sezon uzatması · Bölüm 7: "Kırmızı Işık"
+// Yüzüğü Martı Kaptı · Sezon uzatması · Bölüm 7: "Kırmızı Işık"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Çatı gecesinden bir hafta sonra; törene on üç gün. Deniz Madde 4'ü hatırlamıyor, kırk taslak yazmış. Nermin Teyze
 // bahaneyle evlendirme dairesine gider; oyuncu bu sefer teyzesinin çöpçatanı olur. Kuzguncuk'ta Toprak'ın ahşap evdeki

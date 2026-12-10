@@ -10,12 +10,12 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-// Yaka Kartı · sezonluk dizi (Gündelik Hayat). Kanon: docs/MASLAK_KANON.md
+// İK Seni Çağırıyor · sezonluk dizi (Gündelik Hayat). Kanon: docs/MASLAK_KANON.md
 // Mekânlar: ofis (Netra, Kristal Kule 23. kat; Fırat Ödeme), ev (Hasanpaşa'daki ev), kafe (Sıfırıncı Kat),
 // sokak (Maslak, metrobüs, metro), apartman (merdiven, Cevdet Bey), avukat_burosu (Av. Nermin Tok, Şişli),
 // resmi_daire (Arabuluculuk Bürosu, Çağlayan), iskele / vapur (Beşiktaş, Kadıköy).
-export default { id: 'maslak', ad: 'Yaka Kartı', kategori: 'gundelik', tur: 'Gündelik dram · komedi', sure: 'sezonluk dizi · 10 bölüm', renk: '#3a8fd8', set: 'ofis',
-  ozet: 'Maslak’ta bir plazanın yirmi üçüncü katında altı yıl. Pazartesi sabahı takvimine on beş dakikalık bir toplantı düşüyor, akşam yaka kartın turnikede kırmızı yanıyor. Kart borcu, kira, düğün kaporası, evde hiçbir şeyden haberi olmayan bir nişanlı. Bir de eylülde patrona attığın tek bir mail.',
+export default { id: 'maslak', ad: 'İK Seni Çağırıyor', kategori: 'gundelik', tur: 'Gündelik dram · komedi', sure: 'sezonluk dizi · 10 bölüm', renk: '#3a8fd8', set: 'ofis',
+  ozet: 'Pazartesi sabahı takvimine İK’dan on beş dakikalık bir toplantı düşüyor, akşam yaka kartın turnikede kırmızı yanıyor ve düğün kaporası çoktan senin karttan çekilmiş.',
   cast: {
     deniz: { ad: 'Deniz', renk: 0x3a5a7a, sac: 0x2a1a10, ek: ['pantolon'] },
     eda: { ad: 'Eda', renk: 0xb04a5a, sac: 0x5a2a14, ek: ['uzun'], ruj: 2 },

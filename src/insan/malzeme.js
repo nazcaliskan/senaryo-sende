@@ -14,6 +14,31 @@ const CILT_ISIK = THREE.ShaderChunk.lights_physical_pars_fragment.replace('refle
   vec3 irrC = mix(irradiance, sar * sar * directLight.color, gCilt);
   reflectedLight.directDiffuse += irrC * diffuseBRDF * ( 1.0 - F );`);
 
+// Saç: Kajiya-Kay anizotropik parlama (iki lob: birincil beyazımsı ve kökte, ikincil saç renginde ve uca kayık).
+// Tel doğrultusu, ekran türevlerinden UV'nin v yönü olarak bulunur (saç kartlarında teller dokuda dikey); ek öznitelik
+// gerekmez. Kök -> uç renk gradyanı köşe özniteliğiyle (_kok: 0 kök, 1 uç; insan3d.js yüklerken hesaplar).
+const SAC_ISIK = THREE.ShaderChunk.lights_physical_pars_fragment.replace(
+  'reflectedLight.directSpecular += irradiance * specularBRDF * material.multiScatteringCompensation;', `
+  {
+    vec3 H = normalize( directLight.direction + geometryViewDir );
+    vec3 T1 = normalize( gSacT + geometryNormal * uSacKay.x ), T2 = normalize( gSacT + geometryNormal * uSacKay.y );
+    float c1 = dot( T1, H ), c2 = dot( T2, H );
+    float s1 = pow( sqrt( max( 0.0, 1.0 - c1 * c1 ) ), uSacUs.x ), s2 = pow( sqrt( max( 0.0, 1.0 - c2 * c2 ) ), uSacUs.y );
+    float sar = saturate( ( dot( geometryNormal, directLight.direction ) + 0.35 ) / 1.35 );
+    reflectedLight.directSpecular += directLight.color * sar * ( uSacGuc.x * s1 * mix( vec3( 1.0 ), gSacRenk, 0.35 ) + uSacGuc.y * s2 * gSacRenk ) * gSacMaske;
+  }`);
+const SAC_T = `
+  #ifdef USE_MAP
+  {
+    vec3 dp1 = dFdx( - vViewPosition ), dp2 = dFdy( - vViewPosition );
+    vec2 du1 = dFdx( vMapUv ), du2 = dFdy( vMapUv );
+    float det = du1.x * du2.y - du1.y * du2.x;
+    vec3 tv = ( dp2 * du1.x - dp1 * du2.x ) * sign( det );
+    tv -= normal * dot( normal, tv );
+    gSacT = length( tv ) > 1e-6 ? normalize( tv ) : normalize( cross( normal, vec3( 0.0, 1.0, 0.0 ) ) );
+  }
+  #endif`;
+
 const RIM_GLSL = `
   {
     float rimNV = 1.0 - saturate(dot(normalize(normal), normalize(vViewPosition)));
@@ -40,7 +65,7 @@ const DERI_KATMAN = `
     diffuseColor.rgb = mix(diffuseColor.rgb, uFar.rgb, vMaske2.y * uFar.a);
   }`;
 
-function ekle(m, U, { cilt = false, tint = false, maske = false, altZ = false, gri = false, yumusak = false } = {}) {
+function ekle(m, U, { cilt = false, tint = false, maske = false, altZ = false, gri = false, yumusak = false, sac = false, kabuk = 0 } = {}) {
   m.userData.U = U;
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U, { uRimRenk: RIM.renk, uRimGuc: RIM.guc });
@@ -51,13 +76,21 @@ function ekle(m, U, { cilt = false, tint = false, maske = false, altZ = false, g
       fs = fs.replace('#include <lights_physical_pars_fragment>', CILT_ISIK);
       vs = vs.replace('#include <common>', '#include <common>\nattribute vec3 _maske;\nattribute vec2 _maske2;\nvarying vec3 vMaske;\nvarying vec2 vMaske2;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvMaske = _maske; vMaske2 = _maske2;');
     }
+    if (sac) {
+      tanim.push('uniform vec2 uSacKay;', 'uniform vec2 uSacUs;', 'uniform vec2 uSacGuc;', 'uniform vec2 uSacKok;', 'varying float vKok;', 'vec3 gSacT = vec3( 0.0, 1.0, 0.0 );', 'vec3 gSacRenk = vec3( 0.5 );', 'float gSacMaske = 1.0;');
+      fs = fs.replace('#include <lights_physical_pars_fragment>', SAC_ISIK).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + SAC_T);
+      vs = vs.replace('#include <common>', '#include <common>\nattribute float _kok;\nvarying float vKok;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvKok = _kok;');
+    }
+    // saç yoğunluğu kabuğu: aynı ağ normal boyunca birkaç milimetre şişirilmiş ikinci katman olarak çizilir
+    if (kabuk) vs = vs.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += objectNormal * ' + kabuk.toFixed(4) + ';');
     if (tint) tanim.push('uniform vec3 uRenk;', 'uniform vec3 uAlt;', 'uniform vec3 uIc;', 'uniform vec3 uVurgu;', 'uniform float uAltZ;');
     if (maske) tanim.push('uniform sampler2D uMaske;');
     // dinlenme pozundaki köşe yüksekliği (m): insan3d.js yüklerken hesaplar (_y özniteliği; konumlar nicemli olduğundan)
     if (altZ) { tanim.push('varying float vYukseklik;'); vs = vs.replace('#include <common>', '#include <common>\nattribute float _y;\nvarying float vYukseklik;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvYukseklik = _y;'); }
     fs = fs.replace('#include <common>', '#include <common>\n' + tanim.join('\n'));
     let renk = '';
-    if (cilt) renk = 'diffuseColor.rgb *= uTen;' + DERI_KATMAN;
+    // deri: ten çarpanı; açık tenlerde ışıkta solmasın diye doygunluk biraz korunur
+    if (cilt) renk = 'diffuseColor.rgb *= uTen; { float l = dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) ); diffuseColor.rgb = max( vec3( 0.0 ), mix( vec3( l ), diffuseColor.rgb, 1.0 + 0.22 * smoothstep( 0.25, 0.6, l ) ) ); }' + DERI_KATMAN;
     if (tint) {
       // gri ayrıntı (ortalama 0,5) × 2 × renk; maske: R = iç giysi (gömlek), G = vurgu (kravat), B = özgün renk korunur
       renk = `
@@ -66,13 +99,19 @@ function ekle(m, U, { cilt = false, tint = false, maske = false, altZ = false, g
         ${altZ ? 'ana = mix(uAlt, uRenk, smoothstep(uAltZ - 0.012, uAltZ + 0.012, vYukseklik));' : ''}
         ${maske ? 'vec3 mk = texture2D(uMaske, vMapUv).rgb; ana = mix(ana, uIc, mk.r); ana = mix(ana, uVurgu, mk.g);' : ''}
         diffuseColor.rgb = ayr * ana;
-        ${yumusak ? 'diffuseColor.a = min(1.0, diffuseColor.a * 1.4);' : ''}`;
+        ${yumusak ? 'diffuseColor.a = min(1.0, diffuseColor.a * 1.4);' : ''}
+        ${sac ? `
+        // kök koyu, uçlar hafif açık ve sıcak; parlamanın rengi saçın kendi rengi
+        float kk = smoothstep( 0.0, 1.0, vKok );
+        diffuseColor.rgb *= mix( uSacKok.x, uSacKok.y, kk );
+        gSacRenk = diffuseColor.rgb / max( max( diffuseColor.r, diffuseColor.g ), max( diffuseColor.b, 0.02 ) );
+        gSacMaske = clamp( ayr.r, 0.0, 1.0 ) * 0.85 + 0.15;` : ''}`;
     } else if (gri) renk = 'diffuseColor.rgb *= 2.0;';
     fs = fs.replace('#include <map_fragment>', '#include <map_fragment>\n' + renk);
     fs = fs.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + RIM_GLSL);
     sh.fragmentShader = fs; sh.vertexShader = vs;
   };
-  m.customProgramCacheKey = () => 'insan' + (m.isMeshPhysicalMaterial ? 'P' : '') + (cilt ? 'C' : '') + (tint ? 'T' : '') + (maske ? 'M' : '') + (altZ ? 'Z' : '') + (gri ? 'G' : '') + (yumusak ? 'Y' : '');
+  m.customProgramCacheKey = () => 'insan' + (m.isMeshPhysicalMaterial ? 'P' : '') + (cilt ? 'C' : '') + (tint ? 'T' : '') + (maske ? 'M' : '') + (altZ ? 'Z' : '') + (gri ? 'G' : '') + (yumusak ? 'Y' : '') + (sac ? 'S' : '') + (kabuk ? 'K' + kabuk : '');
   return m;
 }
 
@@ -99,7 +138,7 @@ export function deriMalzeme(tex, ten, ort, katman = {}, { fiziksel = true, yasli
 // Kumaş, saç, kaş, sakal: gri ayrıntı × renk
 // yumusak: kaş ve kirpik gibi ince kartlar alfa harmanlamasıyla (yumuşak kenar) çizilir
 // lif: saç ve sakal için kumaş parlaklığı (sheen) olan fiziksel malzeme: tellerde yumuşak, renkli kenar parlaması
-export function boyaliMalzeme({ tex, normal, maske, renk, alt, ic, vurgu, altZ, alfa, cift, puruz = 0.8, metal = 0, a2c = false, yumusak = false, lif = false }) {
+export function boyaliMalzeme({ tex, normal, maske, renk, alt, ic, vurgu, altZ, alfa, cift, puruz = 0.8, metal = 0, a2c = false, yumusak = false, lif = false, sac = false, kabuk = 0 }) {
   const Sinif = lif ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;
   const m = new Sinif({ map: tex || null, normalMap: normal || null, roughness: puruz, metalness: metal,
     side: cift ? THREE.DoubleSide : THREE.FrontSide, alphaTest: alfa ? (yumusak ? 0.02 : a2c ? 0.22 : 0.38) : 0, transparent: !!(alfa && yumusak), depthWrite: !(alfa && yumusak),
@@ -109,7 +148,15 @@ export function boyaliMalzeme({ tex, normal, maske, renk, alt, ic, vurgu, altZ, 
   const U = { uRenk: { value: lin(renk || '#888888') }, uAlt: { value: lin(alt || renk || '#888888') }, uIc: { value: lin(ic || '#f2efe8') },
     uVurgu: { value: lin(vurgu || '#8a2030') }, uAltZ: { value: altZ || -10 } };
   if (maske) U.uMaske = { value: maske };
-  return ekle(m, U, { tint: !!tex, maske: !!(tex && maske), altZ: !!(tex && altZ), yumusak: !!(alfa && yumusak) });
+  const sacAcik = !!(sac && tex && m.isMeshPhysicalMaterial);
+  if (sacAcik) {
+    // Kajiya-Kay: lob kaymaları (normal yönünde), keskinlik üsleri, güçler; kök/uç parlaklık çarpanı
+    Object.assign(U, { uSacKay: { value: new THREE.Vector2(0.08, -0.12) }, uSacUs: { value: new THREE.Vector2(90, 24) },
+      uSacGuc: { value: new THREE.Vector2(0.07, 0.12) }, uSacKok: { value: new THREE.Vector2(0.72, 1.1) } });
+    m.sheen = 0.12; m.sheenColor = lin(renk || '#888888'); m.specularIntensity = 0.08;   // mikro yüzey parlaklığı yerine anizotropik lob
+    if (kabuk) m.alphaTest = Math.min(0.6, (m.alphaTest || 0.3) + 0.18);   // kabukta teller daha ince
+  }
+  return ekle(m, U, { tint: !!tex, maske: !!(tex && maske), altZ: !!(tex && altZ), yumusak: !!(alfa && yumusak), sac: sacAcik, kabuk: sacAcik ? kabuk : 0 });
 }
 
 // Özgün renkli (ayakkabı, gözlük)
@@ -121,9 +168,11 @@ export function ozgunMalzeme({ tex, normal, alfa, cift, puruz = 0.6, metal = 0, 
   return ekle(m, {}, {});
 }
 
-export function gozMalzeme(tex) {
-  const m = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.1, metalness: 0, alphaTest: 0.5 });
-  m.envMapIntensity = 1.3;
+// Göz: yüksek kalitede kornea ıslaklığı (ince, çok parlak vernik katmanı: ışık noktası ve ortam yansıması)
+export function gozMalzeme(tex, { islak = true } = {}) {
+  const m = islak ? new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.32, metalness: 0, alphaTest: 0.5, clearcoat: 1, clearcoatRoughness: 0.025, ior: 1.376 })
+    : new THREE.MeshStandardMaterial({ map: tex, roughness: 0.1, metalness: 0, alphaTest: 0.5 });
+  m.envMapIntensity = islak ? 1.6 : 1.3;
   return ekle(m, {}, {});
 }
 export const disMalzeme = () => ekle(new THREE.MeshStandardMaterial({ color: 0xd8ccb4, roughness: 0.42 }), {}, {});   // doğal kirli beyaz

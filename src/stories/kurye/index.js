@@ -10,11 +10,11 @@ import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
-// Siparişin Yolda · sezonluk dizi. Kanon: docs/KURYE_KANON.md
+// Dört Dakikada Kapındayım · sezonluk dizi. Kanon: docs/KURYE_KANON.md
 // Lokanta mutfağı 'kafe', müşteri kapıları ve merdivenler 'apartman', ev 'ev', yollar 'sokak', Kapıda ofisi 'ofis',
 // hastane 'hastane', SGK ve karakol 'resmi_daire', Karaköy buluşmaları 'iskele', karşıya geçiş 'vapur'.
-export default { id: 'kurye', ad: 'Siparişin Yolda', kategori: 'gundelik', tur: 'Gündelik hayat · dram · komedi', sure: 'sezonluk dizi · 10 bölüm', renk: '#f07a2a', set: 'sokak',
-  ozet: 'İstanbul’da motokuryesin. Kaydını dondurduğunu annen bilmiyor, puanını bir algoritma tutuyor, primine kırk iki teslimat var. Lokanta mutfağında bir usta, benzinlik arkasında hak arayan bir abi, yedinci katta biri, gece nöbetinde biri. Ve her gün mercimek söyleyen yaşlı bir öğretmenin telefonunu bir “savcı” arıyor.',
+export default { id: 'kurye', ad: 'Dört Dakikada Kapındayım', kategori: 'gundelik', tur: 'Gündelik hayat · dram · komedi', sure: 'sezonluk dizi · 10 bölüm', renk: '#f07a2a', set: 'sokak',
+  ozet: 'Motokuryesin, kaydını dondurduğunu annen bilmiyor, puanını bir algoritma tutuyor ve uygulama her imkânsız siparişte “Hadi şampiyon!” diye bağırıyor.',
   cast: {
     anne: { ad: 'Annen', renk: 0x6a5a7a, sac: 0x3a2a1c, ek: ['topuz'] },
     cemo: { ad: 'Cemo', renk: 0x2a3a5a, sac: 0x1a1410, ek: ['biyik', 'ceket'] },

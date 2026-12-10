@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Fısıltı Kutusu · Bölüm 6: "Işıklar Sönmeden"
+// Oda 214’te Biri Eksik · Bölüm 6: "Işıklar Sönmeden"
 // Gece dörtte fırında Haydar Bey ve "214" yazılı zarf: Ekin'in oda arkadaşına mektubu ve içinde mühürlü "Babama" zarfı. Moda'da
 // şafak. 214'te mavi defter (düğüm delil: burs_defteri): vakıf bursu kuruşu kuruşuna, hiç harcanmamış, "Geri ödenecek". Grup Barış'ı
 // arar. Cuma gecesi kulüpte "Kuzey Gecesi" partisi, Sarp DJ kabininde. Fısıltı Kutusu ilk kez canlı yazar: Sarp'ın İstatistik sırrı.

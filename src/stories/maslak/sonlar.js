@@ -1,4 +1,4 @@
-// Yaka Kartı · sezon finalinin sonları (10. bölümde oynanır; bolum10.js bunları nodes'a yayar).
+// İK Seni Çağırıyor · sezon finalinin sonları (10. bölümde oynanır; bolum10.js bunları nodes'a yayar).
 // Mekânlar: resmi_daire, iskele, kafe, ev.
 //
 // Koşullar:

@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sihr-i Fincan · 1. sezon · Bölüm 4: "Raftaki Şişeler"
+// Telve Yalan Söylemez · 1. sezon · Bölüm 4: "Raftaki Şişeler"
 // Biçim: src/stories/yali/bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: pazar sabahı anneannenin anlattıkları (Ocak, gümüş) -> Ece'nin apartmanı, gelmeyen kamyonet, Ece'nin itirafı (pirinç dileği) ->
 // Köpük kafe, Arda ve pirinç cezvenin kuralı -> Kaan kafeye gelir, kart -> akşam Defne kapıda, fincanı istiyor ->

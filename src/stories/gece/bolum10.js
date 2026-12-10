@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { sonlar } from './sonlar.js';
 
-// Yirmi Bir Vuruş · Bölüm 10 (final): "On Dört Kasım"
+// Üçüncü Basamağa Basma · Bölüm 10 (final): "On Dört Kasım"
 // Biçim: src/stories/yali/bolum2.js'in başındaki açıklamayla aynı. Kanon ve çözüm: docs/GECE_KANON.md.
 // 14 Kasım. Telin iki ucu bağlanır; Nermin aşağıdan çeker, levha kayar, Kızlar Senedi çıkar (ya da levha kilitlenir). Gece dokuzda Tayfun,
 // noter, taşıyıcılar ve Orhan yalıda; Zeynep ve Nazan Hanım da gelir. Suçlama: doğru deliller (sir>=3) varsa Orhan ve onu gönderen Tayfun

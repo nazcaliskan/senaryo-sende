@@ -1,4 +1,4 @@
-# Çifte Kilit · kanon (id `evarkadasi`, klasör `src/stories/evarkadasi/`)
+# Duvar İnce, Kira Kalın (eski adı Çifte Kilit) · kanon (id `evarkadasi`, klasör `src/stories/evarkadasi/`)
 
 Gündelik dram, 10 bölümlük sezon. Doğaüstü ya da suç örgütü yok. Ton: Wattpad; mesajlar, post-it'ler, kira, aile baskısı, flört.
 

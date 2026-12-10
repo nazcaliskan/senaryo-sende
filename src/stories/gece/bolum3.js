@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Yirmi Bir Vuruş · Bölüm 3: "Bir Haftanın Sonu"
+// Üçüncü Basamağa Basma · Bölüm 3: "Bir Haftanın Sonu"
 // Beşinci, altıncı ve yedinci gün. Kerem'in kırmızı ringası (Salih'in banka cüzdanı: "kızı esir tutup halılarını satıyor"),
 // Feride'nin son hatırası, mahzenin arka duvarındaki taş kaplı kapı (sürgü içeriden), yedinci gece Nermin, şafakta yeni bir kanca.
 //

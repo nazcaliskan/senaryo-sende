@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sessize Al · Bölüm 1: "Arife Mesajı"
+// Aile Grubundan Çıkılmaz · Bölüm 1: "Arife Mesajı"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Arife sabahı, düğüne doksan bir gün. Baban aile grubuna, fırının ustasına yazdığı mesajı atar: ikramiye, fırın, "Gülten duymasın".
 // Kahvaltı, Arda'nın odası, öğlen kafede fotoğrafçı görüşmesi (Alaz), gece fırının önü, gece yarısı anneannenin yanlış sesli mesajı.

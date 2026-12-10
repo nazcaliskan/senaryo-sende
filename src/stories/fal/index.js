@@ -9,11 +9,11 @@ import { bolum8, cast as cast8 } from './bolum8.js';
 import { bolum9, cast as cast9 } from './bolum9.js';
 import { bolum10, cast as cast10, sonlar } from './bolum10.js';
 
-// Sihr-i Fincan · sezonluk dizi (10 bölüm). Kanon ve bayraklar: docs/FAL_KANON.md.
+// Telve Yalan Söylemez · sezonluk dizi (10 bölüm). Kanon ve bayraklar: docs/FAL_KANON.md.
 // Eski kısa hikâye src/stories/fal.js'te duruyor; sonları (e1-e6) aynı kimlik, ad, ödül ve türle 10. bölümde ve `sonlar`
 // sözlüğünde. e7 (Kelimeye Kelime, buruk) sezonla gelen yeni son.
-export default { id: 'fal', ad: 'Sihr-i Fincan', tur: 'Fantastik gençlik', sure: 'sezonluk dizi · 10 bölüm', renk: '#b98cf0', set: 'oda',
-  ozet: 'On altıncı yaş günün. Anneannenden kalan bakır cezvede pişen kahvenin falı çıkmıyor, gerçek oluyor. Kelimesi kelimesine.',
+export default { id: 'fal', ad: 'Telve Yalan Söylemez', tur: 'Fantastik gençlik', sure: 'sezonluk dizi · 10 bölüm', renk: '#b98cf0', set: 'oda',
+  ozet: 'On altıncı yaş gününde anneannenden kalan bakır cezvede pişen kahvenin falı çıkmıyor, kelimesi kelimesine gerçek oluyor.',
   cast: {
     anne: { ad: 'Anneannen', renk: 0xb0567a, sac: 0xdcd8d2, ek: ['topuz'] },
     ece: { ad: 'Ece', renk: 0xe2b33c, sac: 0x3a2416, ek: ['uzun'] },

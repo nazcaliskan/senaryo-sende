@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sırr-ı Sahil · 1. Sezon · Bölüm 6: "Tanıdık İmza"
+// Yalı mı Yâr mı? · 1. Sezon · Bölüm 6: "Tanıdık İmza"
 // Biçim: bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: yalı (soğuk açılış: 5. bölümün son cümlesinden devam; tespit tutanağını oyuncu da imzalayacak) -> yalı
 // (misafirler gider; kapıda kime yürünür) -> AYRIM: 'selim>=3' ise Selim'in yolu, değilse Kenan'ı arama yolu.

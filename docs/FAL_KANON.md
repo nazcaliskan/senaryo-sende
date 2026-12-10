@@ -1,4 +1,4 @@
-# Sihr-i Fincan · yazılmış bölümler, bayraklar ve kanon
+# Telve Yalan Söylemez (eski adı Sihr-i Fincan) · yazılmış bölümler, bayraklar ve kanon
 
 Yeni bölüm yazan önce bunu, sonra `docs/YAZIM_REHBERI.md`'yi ve önceki bölüm dosyalarını (`src/stories/fal/`) okur.
 Her bölüm bitince özetini, bayraklarını ve kanona eklediği ayrıntıları buraya ekler.

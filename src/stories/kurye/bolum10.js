@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { sonlar } from './sonlar.js';
 
-// Siparişin Yolda · Bölüm 10 (sezon finali): "Son Teslimat"
+// Dört Dakikada Kapındayım · Bölüm 10 (sezon finali): "Son Teslimat"
 // Mekânlar: ev, ofis (Kapıda plazası), kafe (Lezzet Durağı), sokak. Sonlar sonlar.js'te (bu dosya nodes'a yayar).
 // Kanon: docs/KURYE_KANON.md
 // Bu bölümün bayrakları:

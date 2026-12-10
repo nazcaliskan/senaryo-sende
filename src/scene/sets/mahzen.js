@@ -111,7 +111,7 @@ export default {
     for (const [x, y, z, ry, rz] of [[-W + 0.05, DUZ + 0.4, ARKA + 0.1, Math.PI / 2, 0], [W - 0.05, DUZ + 0.4, ARKA + 0.1, -Math.PI / 2, 0], [-1.2, 0.6, ARKA + 0.5, 0, 0], [2.6, 2.1, ARKA + 0.32, 0, Math.PI / 2]]) { const a = golgesiz(new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.9), agM)); a.position.set(x, y, z); a.rotation.set(0, ry, rz); g.add(a); }
     // toz katmanı (ışık hüzmesinde) ve su birikintisi
     const tozM = new THREE.MeshBasicMaterial({ map: dumanDoku(), color: 0x8a6a4a, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending });
-    const toz = []; for (let i = 0; i < 3; i++) { const d = golgesiz(new THREE.Mesh(new THREE.PlaneGeometry(3, 1.6), tozM)); d.position.set(-0.5 + i * 0.6, 1.6 + i * 0.4, -2.5 - i * 0.6); g.add(d); toz.push(d); }
+    const tozlar = []; for (let i = 0; i < 3; i++) { const d = golgesiz(new THREE.Mesh(new THREE.PlaneGeometry(3, 1.6), tozM)); d.position.set(-0.5 + i * 0.6, 1.6 + i * 0.4, -2.5 - i * 0.6); g.add(d); tozlar.push(d); }
     const birikinti = golgesiz(new THREE.Mesh(new THREE.CircleGeometry(0.5, 24), mat(0x1a1612, 0.03, 0, { transparent: true, opacity: 0.6, depthWrite: false }))); birikinti.rotation.x = -Math.PI / 2; birikinti.scale.set(1.4, 0.8, 1); birikinti.position.set(2.0, 0.004, -0.6); g.add(birikinti);
     const damla = golgesiz(new THREE.Mesh(new THREE.SphereGeometry(0.015, 8, 6), mat(0x9ab0c0, 0.05, 0, { transparent: true, opacity: 0.7 }))); g.add(damla);
     const halka = golgesiz(new THREE.Mesh(new THREE.RingGeometry(0.02, 0.03, 20), new THREE.MeshBasicMaterial({ color: 0x9ab0c0, transparent: true, opacity: 0.5, depthWrite: false }))); halka.rotation.x = -Math.PI / 2; halka.position.set(2.0, 0.008, -0.6); g.add(halka);
@@ -121,7 +121,7 @@ export default {
       titret(alevler, isiklar, t, taban); tozAnim(t);
       const d = (t % 3.1) / 3.1; damla.position.set(2.0, yTavan - d * d * yTavan, -0.6); damla.visible = d < 0.98;
       const h = ((t % 3.1) / 3.1 + 0.02) % 1; halka.scale.setScalar(1 + h * 8); halka.material.opacity = 0.22 * (1 - h);
-      toz.forEach((p, i) => { p.position.x = -0.5 + i * 0.6 + Math.sin(t * 0.1 + i) * 0.3; p.material.opacity = 0.35; });
+      tozlar.forEach((p, i) => { p.position.x = -0.5 + i * 0.6 + Math.sin(t * 0.1 + i) * 0.3; p.material.opacity = 0.35; });
       uzakIsik.intensity = 4 * (0.85 + 0.15 * Math.sin(t * 8) * Math.sin(t * 2.9));
     };
   }

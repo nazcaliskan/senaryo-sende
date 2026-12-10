@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Çifte Kilit · Bölüm 1: "Yeni Anahtar"
+// Duvar İnce, Kira Kalın · Bölüm 1: "Yeni Anahtar"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // EV SAHNESİ: ev içi (salon, mutfak, balkon) yeni 'ev' mekânında; merdiven, sahanlık ve çatı arası 'apartman'.
 // {ad} Kadıköy Yeldeğirmeni'nde Lale Apartmanı'nın üçüncü katına, Ece'nin yanına taşınır. Yan dairede Umut, ev sahibi Nevzat Bey,

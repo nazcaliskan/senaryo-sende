@@ -1,4 +1,4 @@
-# Hesab-ı Kehribar (racon) · kanon
+# Tespih Kimde? (eski adı Hesab-ı Kehribar) (racon) · kanon
 
 Klasör: `src/stories/racon/`. Sezon: 10 bölüm. Ölçerler: `kadir`, `sahin` (güven), `leyla` (kalp). Başlangıç 2.
 

@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Siparişin Yolda · Bölüm 3: "Bir Yıldız"
+// Dört Dakikada Kapındayım · Bölüm 3: "Bir Yıldız"
 // Mekânlar: ofis (Kapıda, Maslak), sokak, apartman (Saadet Hanım), kafe (Lezzet Durağı), ev.
 // Kanon: docs/KURYE_KANON.md
 // Bu bölümün bayrakları:

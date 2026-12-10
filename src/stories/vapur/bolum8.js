@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { komiser, lale, fehime } from './kadro.js';
 
-// Birinci Mevki · 1. Sezon · Bölüm 8: "Kalem İzi"
+// Yedi Bindi, Altı İndi · 1. Sezon · Bölüm 8: "Kalem İzi"
 // Biçim: src/stories/yali/bolum2.js başındaki açıklamayla aynı. Kanon ve sezon planı: docs/VAPUR_KANON.md.
 // Yapı: oyuncunun evi, salı şafağı (Metin kapıda) -> Tarık Abi’nin telefonu (şehir Kaptanı katil ilan etti) ->
 // Karaköy iskelesi (Kemal Usta, Kaptanın zarfı) -> Cihangir, Lodos Sahaf (Lale Sonay; 2004) -> Kadıköy çarşısı, balık

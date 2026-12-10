@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Sırr-ı Sahil · 1. Sezon · Bölüm 7: "Alev Gecesi"
+// Yalı mı Yâr mı? · 1. Sezon · Bölüm 7: "Alev Gecesi"
 // Biçim: bolum2.js'in başındaki açıklamayla aynı.
 // Yapı: su (soğuk açılış: 6. bölümün son cümlesinden devam; Selim'le Tarabya iskelesinde ya da Yaşar'ın teknesinde;
 // ilk kimi aradığın) -> yalının bahçesi (hangi kapıdan girildiği) -> yanan yalı (hol: Kenan'ın yedek anahtarı askıya

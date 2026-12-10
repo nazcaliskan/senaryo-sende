@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { sonlar } from './sonlar.js';
 
-// Aşk-ı Nâtamam · 1. Sezon · Bölüm 10: "Gül Ağacına Dilek" (sezon finali)
+// Aşk-ı Mandal · 1. Sezon · Bölüm 10: "Gül Ağacına Dilek" (sezon finali)
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Bu bölümde `son: true` yok; bölüm sezonun sonlarıyla (`end`) biter.
 // Mevsim: 5 Mayıs, Hıdrellez.
 //

@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Siparişin Yolda · Bölüm 4: "Yağmur Primi"
+// Dört Dakikada Kapındayım · Bölüm 4: "Yağmur Primi"
 // Mekânlar: sokak (yağmur, banka önü), kafe (Lezzet Durağı), apartman (Saadet Hanım, Mert), iskele (Karaköy toplantısı).
 // Kanon: docs/KURYE_KANON.md
 // Bu bölümün bayrakları:

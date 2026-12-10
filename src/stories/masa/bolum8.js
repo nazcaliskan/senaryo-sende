@@ -1,6 +1,6 @@
 import { N } from '../_ortak.js';
 
-// Oturma Planı · Sezon uzatması · Bölüm 8: "Martının Yuvası"
+// Yüzüğü Martı Kaptı · Sezon uzatması · Bölüm 8: "Martının Yuvası"
 // Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
 // Martı Hesabı'nın davet ettiği akşam. Sabah Deniz'in haritalarla dolu evinde gemi sözleşmesinin son günü; Saadet Hanım
 // kahvaltı getirir, örgü çantası zarftaki kokuyu taşır (delil zarf_koku). Sahil yolundaki kafede Ezgi yüzük törenini

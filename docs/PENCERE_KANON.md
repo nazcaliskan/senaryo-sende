@@ -1,4 +1,4 @@
-# Aşk-ı Nâtamam · yazılmış bölümler, bayraklar ve kanon
+# Aşk-ı Mandal (eski adı Aşk-ı Nâtamam) · yazılmış bölümler, bayraklar ve kanon
 
 Yeni bölüm yazan önce bunu, sonra `docs/YAZIM_REHBERI.md`'yi ve önceki bölüm dosyalarını okur.
 Her bölüm bitince özetini, bayraklarını ve kanona eklediği ayrıntıları buraya ekler.

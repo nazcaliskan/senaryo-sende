@@ -1,7 +1,7 @@
 import { N } from '../_ortak.js';
 import { kadro } from './kadro.js';
 
-// Çınaraltı Nöbeti · Bölüm 8: "Hanın Bodrumu"
+// Hırsız Simit Bıraktı · Bölüm 8: "Hanın Bodrumu"
 // Yapı: yokuş (şafak; Nuri Amca Kirkor'u bulmaya karar verir) -> Zincirli Han'ın altındaki atölye (ölmüş sanılan Taşçı Kirkor; yedi cam
 //   taşın siparişi) -> Rumelikavağı, İskele Arkası 3 (gece; yanık ev, Sermet, teneke kutuda mektuplar, Vedat ve benzin) ->
 //   hastane (gece 04.00; Sermet uyanır, müdür ile Avukat Kerem gelir; çaylak görevden uzaklaştırılır).
