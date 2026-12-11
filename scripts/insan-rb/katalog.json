@@ -1,0 +1,835 @@
+[
+ {
+  "id": "k01",
+  "kaynak": "Adults/Female_Adult_01",
+  "cins": "k",
+  "yaslar": [
+   "genc"
+  ],
+  "giysi": [
+   "gomlek",
+   "bluz",
+   "tisort"
+  ],
+  "etiket": "Pembe gömlekli, at kuyruklu"
+ },
+ {
+  "id": "k02",
+  "kaynak": "Adults/Female_Adult_02",
+  "cins": "k",
+  "yaslar": [
+   "orta",
+   "yasli"
+  ],
+  "giysi": [
+   "kazak",
+   "balikci",
+   "hirka",
+   "bluz"
+  ],
+  "etiket": "Beyaz kazaklı, kot etekli",
+  "alt": "etek"
+ },
+ {
+  "id": "k04",
+  "kaynak": "Adults/Female_Adult_04",
+  "cins": "k",
+  "yaslar": [
+   "genc"
+  ],
+  "giysi": [
+   "deri",
+   "mont"
+  ],
+  "etiket": "Deri ceketli, kısa sarı saçlı"
+ },
+ {
+  "id": "k05",
+  "kaynak": "Adults/Female_Adult_05",
+  "cins": "k",
+  "yaslar": [
+   "orta",
+   "genc"
+  ],
+  "giysi": [
+   "ceket",
+   "bluz",
+   "gomlek"
+  ],
+  "etiket": "Pembe blazerli, küt saçlı"
+ },
+ {
+  "id": "k06",
+  "kaynak": "Adults/Female_Adult_06",
+  "cins": "k",
+  "yaslar": [
+   "yasli",
+   "orta"
+  ],
+  "giysi": [
+   "hirka",
+   "elbise",
+   "onluk",
+   "balikci"
+  ],
+  "etiket": "Başörtülü, uzun elbiseli",
+  "ustZ": 0.1
+ },
+ {
+  "id": "k07",
+  "kaynak": "Adults/Female_Adult_07",
+  "cins": "k",
+  "yaslar": [
+   "genc",
+   "orta"
+  ],
+  "giysi": [
+   "mont",
+   "ceket",
+   "deri"
+  ],
+  "etiket": "Kahverengi ceketli"
+ },
+ {
+  "id": "k08",
+  "kaynak": "Adults/Female_Adult_08",
+  "cins": "k",
+  "yaslar": [
+   "genc"
+  ],
+  "giysi": [
+   "tisort",
+   "kapusonlu",
+   "yazlik"
+  ],
+  "etiket": "Gri tişörtlü, uzun saçlı"
+ },
+ {
+  "id": "k09",
+  "kaynak": "Adults/Female_Adult_09",
+  "cins": "k",
+  "yaslar": [
+   "orta",
+   "yasli"
+  ],
+  "giysi": [
+   "hirka",
+   "kazak",
+   "balikci"
+  ],
+  "etiket": "Uzun hırkalı",
+  "ustZ": 0.62
+ },
+ {
+  "id": "k11",
+  "kaynak": "Adults/Female_Adult_11",
+  "cins": "k",
+  "yaslar": [
+   "genc",
+   "orta"
+  ],
+  "giysi": [
+   "elbise",
+   "kazak"
+  ],
+  "etiket": "Örgü elbiseli, topuzlu",
+  "ustZ": 0.1
+ },
+ {
+  "id": "k12",
+  "kaynak": "Adults/Female_Adult_12",
+  "cins": "k",
+  "yaslar": [
+   "genc"
+  ],
+  "giysi": [
+   "kapusonlu",
+   "tisort"
+  ],
+  "etiket": "Kapüşonlu, kakülllü"
+ },
+ {
+  "id": "k13",
+  "kaynak": "Adults/Female_Adult_13",
+  "cins": "k",
+  "yaslar": [
+   "genc"
+  ],
+  "giysi": [
+   "yelek",
+   "gomlek",
+   "bluz"
+  ],
+  "etiket": "Yelekli, kısa saçlı"
+ },
+ {
+  "id": "k14",
+  "kaynak": "Adults/Female_Adult_14",
+  "cins": "k",
+  "yaslar": [
+   "orta",
+   "yasli"
+  ],
+  "giysi": [
+   "hirka",
+   "kazak",
+   "balikci"
+  ],
+  "etiket": "Bağlamalı hırkalı"
+ },
+ {
+  "id": "k15",
+  "kaynak": "Adults/Female_Adult_15",
+  "cins": "k",
+  "yaslar": [
+   "genc",
+   "orta"
+  ],
+  "giysi": [
+   "bluz",
+   "gomlek",
+   "ceket"
+  ],
+  "etiket": "Mavi gömlekli, etekli",
+  "alt": "etek"
+ },
+ {
+  "id": "k17",
+  "kaynak": "Adults/Female_Adult_17",
+  "cins": "k",
+  "yaslar": [
+   "genc"
+  ],
+  "giysi": [
+   "tisort",
+   "bluz"
+  ],
+  "etiket": "Yeşil tişörtlü, topuzlu"
+ },
+ {
+  "id": "k18",
+  "kaynak": "Adults/Female_Party_01",
+  "cins": "k",
+  "yaslar": [
+   "genc"
+  ],
+  "giysi": [
+   "yazlik",
+   "tisort"
+  ],
+  "etiket": "Yazlık, kıvırcık sarı saçlı"
+ },
+ {
+  "id": "k19",
+  "kaynak": "Adults/Female_Party_02",
+  "cins": "k",
+  "yaslar": [
+   "genc"
+  ],
+  "giysi": [
+   "yazlik",
+   "elbise",
+   "bluz"
+  ],
+  "etiket": "Kısa elbiseli, kıvırcık saçlı",
+  "ustZ": 0.1
+ },
+ {
+  "id": "k21",
+  "kaynak": "Professions/Business_Female_01",
+  "cins": "k",
+  "yaslar": [
+   "orta",
+   "genc"
+  ],
+  "giysi": [
+   "takim",
+   "ceket"
+  ],
+  "etiket": "Siyah takım elbiseli"
+ },
+ {
+  "id": "k22",
+  "kaynak": "Professions/Business_Female_02",
+  "cins": "k",
+  "yaslar": [
+   "yasli",
+   "orta"
+  ],
+  "giysi": [
+   "ceket",
+   "takim",
+   "hirka"
+  ],
+  "etiket": "Gözlüklü, bordo ceketli"
+ },
+ {
+  "id": "k23",
+  "kaynak": "Professions/Business_Female_03",
+  "cins": "k",
+  "yaslar": [
+   "orta",
+   "yasli"
+  ],
+  "giysi": [
+   "ceket",
+   "takim",
+   "yelek"
+  ],
+  "etiket": "Etekli takım, kısa koyu saçlı",
+  "alt": "etek"
+ },
+ {
+  "id": "k24",
+  "kaynak": "Professions/Business_Female_04",
+  "cins": "k",
+  "yaslar": [
+   "genc",
+   "orta"
+  ],
+  "giysi": [
+   "takim",
+   "ceket",
+   "yelek"
+  ],
+  "etiket": "Çizgili takım, uzun saçlı"
+ },
+ {
+  "id": "k25",
+  "kaynak": "Professions/Chef_Female_01",
+  "cins": "k",
+  "yaslar": [
+   "genc",
+   "orta"
+  ],
+  "giysi": [
+   "onluk"
+  ],
+  "etiket": "Aşçı önlüklü"
+ },
+ {
+  "id": "k26",
+  "kaynak": "Professions/Medical_Female_01",
+  "cins": "k",
+  "yaslar": [
+   "genc",
+   "orta"
+  ],
+  "giysi": [
+   "hasta"
+  ],
+  "etiket": "Hemşire"
+ },
+ {
+  "id": "k27",
+  "kaynak": "Professions/Medical_Female_02",
+  "cins": "k",
+  "yaslar": [
+   "genc",
+   "orta"
+  ],
+  "giysi": [
+   "doktor"
+  ],
+  "etiket": "Doktor önlüklü"
+ },
+ {
+  "id": "k28",
+  "kaynak": "Professions/Security_Female_01",
+  "cins": "k",
+  "yaslar": [
+   "orta",
+   "genc"
+  ],
+  "giysi": [
+   "polis"
+  ],
+  "etiket": "Güvenlik üniformalı"
+ },
+ {
+  "id": "k29",
+  "kaynak": "Professions/Sports_Female_02",
+  "cins": "k",
+  "yaslar": [
+   "genc"
+  ],
+  "giysi": [
+   "yazlik",
+   "tisort"
+  ],
+  "etiket": "Atletli"
+ },
+ {
+  "id": "e01",
+  "kaynak": "Adults/Male_Adult_01",
+  "cins": "e",
+  "yaslar": [
+   "genc"
+  ],
+  "giysi": [
+   "tisort",
+   "yazlik"
+  ],
+  "etiket": "Çizgili polo, şortlu"
+ },
+ {
+  "id": "e02",
+  "kaynak": "Adults/Male_Adult_02",
+  "cins": "e",
+  "yaslar": [
+   "genc",
+   "orta"
+  ],
+  "giysi": [
+   "kazak",
+   "balikci",
+   "hirka"
+  ],
+  "etiket": "Bej kazaklı"
+ },
+ {
+  "id": "e03",
+  "kaynak": "Adults/Male_Adult_03",
+  "cins": "e",
+  "yaslar": [
+   "yasli"
+  ],
+  "giysi": [
+   "ceket",
+   "takim",
+   "yelek"
+  ],
+  "etiket": "Kır saçlı, tüvit ceketli"
+ },
+ {
+  "id": "e04",
+  "kaynak": "Adults/Male_Adult_04",
+  "cins": "e",
+  "yaslar": [
+   "genc"
+  ],
+  "giysi": [
+   "deri",
+   "mont"
+  ],
+  "etiket": "Deri ceketli, kıvırcık saçlı"
+ },
+ {
+  "id": "e05",
+  "kaynak": "Adults/Male_Adult_05",
+  "cins": "e",
+  "yaslar": [
+   "yasli",
+   "orta"
+  ],
+  "giysi": [
+   "yelek",
+   "mont",
+   "onluk"
+  ],
+  "etiket": "Kır sakallı, yelekli"
+ },
+ {
+  "id": "e06",
+  "kaynak": "Adults/Male_Adult_06",
+  "cins": "e",
+  "yaslar": [
+   "genc"
+  ],
+  "giysi": [
+   "kazak",
+   "tisort",
+   "balikci"
+  ],
+  "etiket": "Kırmızı uzun kollulu"
+ },
+ {
+  "id": "e07",
+  "kaynak": "Adults/Male_Adult_07",
+  "cins": "e",
+  "yaslar": [
+   "orta",
+   "genc"
+  ],
+  "giysi": [
+   "ceket",
+   "mont"
+  ],
+  "etiket": "Gri ceketli, kot pantolonlu"
+ },
+ {
+  "id": "e08",
+  "kaynak": "Adults/Male_Adult_08",
+  "cins": "e",
+  "yaslar": [
+   "genc",
+   "orta"
+  ],
+  "giysi": [
+   "gomlek"
+  ],
+  "etiket": "Açık mavi gömlekli"
+ },
+ {
+  "id": "e10",
+  "kaynak": "Adults/Male_Adult_10",
+  "cins": "e",
+  "yaslar": [
+   "genc"
+  ],
+  "giysi": [
+   "kapusonlu",
+   "mont"
+  ],
+  "etiket": "Eşofman ceketli"
+ },
+ {
+  "id": "e11",
+  "kaynak": "Adults/Male_Adult_11",
+  "cins": "e",
+  "yaslar": [
+   "genc"
+  ],
+  "giysi": [
+   "gomlek",
+   "tisort"
+  ],
+  "etiket": "Koyu gömlekli"
+ },
+ {
+  "id": "e12",
+  "kaynak": "Adults/Male_Adult_12",
+  "cins": "e",
+  "yaslar": [
+   "genc"
+  ],
+  "giysi": [
+   "mont",
+   "deri"
+  ],
+  "etiket": "Kot ceketli"
+ },
+ {
+  "id": "e13",
+  "kaynak": "Adults/Male_Adult_13",
+  "cins": "e",
+  "yaslar": [
+   "orta",
+   "yasli"
+  ],
+  "giysi": [
+   "kazak",
+   "hirka",
+   "yelek"
+  ],
+  "etiket": "Ekoseli süveterli"
+ },
+ {
+  "id": "e14",
+  "kaynak": "Adults/Male_Adult_14",
+  "cins": "e",
+  "yaslar": [
+   "orta",
+   "yasli"
+  ],
+  "giysi": [
+   "gomlek"
+  ],
+  "etiket": "Gri gömlekli, bej pantolonlu"
+ },
+ {
+  "id": "e16",
+  "kaynak": "Adults/Male_Adult_16",
+  "cins": "e",
+  "yaslar": [
+   "genc"
+  ],
+  "giysi": [
+   "tisort"
+  ],
+  "etiket": "Mavi tişörtlü"
+ },
+ {
+  "id": "e17",
+  "kaynak": "Adults/Male_Adult_17",
+  "cins": "e",
+  "yaslar": [
+   "genc"
+  ],
+  "giysi": [
+   "kapusonlu",
+   "mont"
+  ],
+  "etiket": "Şapkalı, sakallı"
+ },
+ {
+  "id": "e18",
+  "kaynak": "Adults/Male_Adult_18",
+  "cins": "e",
+  "yaslar": [
+   "genc"
+  ],
+  "giysi": [
+   "kapusonlu"
+  ],
+  "etiket": "Kapüşonlu"
+ },
+ {
+  "id": "e20",
+  "kaynak": "Adults/Male_Adult_20",
+  "cins": "e",
+  "yaslar": [
+   "genc",
+   "orta"
+  ],
+  "giysi": [
+   "kapusonlu",
+   "kazak"
+  ],
+  "etiket": "Kahverengi kapüşonlu"
+ },
+ {
+  "id": "e21",
+  "kaynak": "Professions/Business_Male_01",
+  "cins": "e",
+  "yaslar": [
+   "genc",
+   "orta"
+  ],
+  "giysi": [
+   "takim"
+  ],
+  "etiket": "Siyah takım, kırmızı kravatlı"
+ },
+ {
+  "id": "e22",
+  "kaynak": "Professions/Business_Male_02",
+  "cins": "e",
+  "yaslar": [
+   "genc",
+   "orta"
+  ],
+  "giysi": [
+   "takim",
+   "ceket"
+  ],
+  "etiket": "Lacivert takım elbiseli"
+ },
+ {
+  "id": "e23",
+  "kaynak": "Professions/Business_Male_03",
+  "cins": "e",
+  "yaslar": [
+   "orta",
+   "genc"
+  ],
+  "giysi": [
+   "takim",
+   "ceket"
+  ],
+  "etiket": "Siyah takım, yeşil kravatlı"
+ },
+ {
+  "id": "e24",
+  "kaynak": "Professions/Business_Male_04",
+  "cins": "e",
+  "yaslar": [
+   "orta",
+   "yasli"
+  ],
+  "giysi": [
+   "yelek",
+   "takim"
+  ],
+  "etiket": "Kel, yelekli"
+ },
+ {
+  "id": "e25",
+  "kaynak": "Professions/Business_Male_05",
+  "cins": "e",
+  "yaslar": [
+   "genc",
+   "orta"
+  ],
+  "giysi": [
+   "takim",
+   "ceket"
+  ],
+  "etiket": "Ekose takım elbiseli"
+ },
+ {
+  "id": "e26",
+  "kaynak": "Professions/Business_Male_06",
+  "cins": "e",
+  "yaslar": [
+   "orta",
+   "genc"
+  ],
+  "giysi": [
+   "gomlek",
+   "takim"
+  ],
+  "etiket": "Beyaz gömlekli"
+ },
+ {
+  "id": "e27",
+  "kaynak": "Professions/Business_Male_07",
+  "cins": "e",
+  "yaslar": [
+   "yasli",
+   "orta"
+  ],
+  "giysi": [
+   "takim",
+   "gomlek"
+  ],
+  "etiket": "Kel, kravatlı"
+ },
+ {
+  "id": "e28",
+  "kaynak": "Professions/Delivery_Male_01",
+  "cins": "e",
+  "yaslar": [
+   "genc",
+   "orta"
+  ],
+  "giysi": [
+   "mont",
+   "onluk",
+   "gomlek"
+  ],
+  "etiket": "Bereli, oduncu gömlekli"
+ },
+ {
+  "id": "e29",
+  "kaynak": "Professions/Gardener_Male_01",
+  "cins": "e",
+  "yaslar": [
+   "yasli",
+   "orta"
+  ],
+  "giysi": [
+   "onluk",
+   "mont"
+  ],
+  "etiket": "İş tulumlu, kır sakallı",
+  "ustZ": 0.0
+ },
+ {
+  "id": "e30",
+  "kaynak": "Professions/Medical_Male_01",
+  "cins": "e",
+  "yaslar": [
+   "genc",
+   "orta"
+  ],
+  "giysi": [
+   "doktor"
+  ],
+  "etiket": "Doktor önlüklü"
+ },
+ {
+  "id": "e31",
+  "kaynak": "Professions/Medical_Male_03",
+  "cins": "e",
+  "yaslar": [
+   "yasli",
+   "orta"
+  ],
+  "giysi": [
+   "doktor"
+  ],
+  "etiket": "Kır bıyıklı doktor"
+ },
+ {
+  "id": "e32",
+  "kaynak": "Professions/Pilot_Male_02",
+  "cins": "e",
+  "yaslar": [
+   "yasli",
+   "orta"
+  ],
+  "giysi": [
+   "kaptan"
+  ],
+  "etiket": "Kaptan üniformalı, bıyıklı"
+ },
+ {
+  "id": "e33",
+  "kaynak": "Professions/Pilot_Male_03",
+  "cins": "e",
+  "yaslar": [
+   "orta",
+   "genc"
+  ],
+  "giysi": [
+   "kaptan"
+  ],
+  "etiket": "Beyaz gömlekli kaptan"
+ },
+ {
+  "id": "e34",
+  "kaynak": "Professions/Police_Male_01",
+  "cins": "e",
+  "yaslar": [
+   "orta",
+   "yasli"
+  ],
+  "giysi": [
+   "polis"
+  ],
+  "etiket": "Polis üniformalı, bıyıklı"
+ },
+ {
+  "id": "e35",
+  "kaynak": "Professions/Police_Male_03",
+  "cins": "e",
+  "yaslar": [
+   "genc",
+   "orta"
+  ],
+  "giysi": [
+   "polis"
+  ],
+  "etiket": "Lacivert polis üniformalı"
+ },
+ {
+  "id": "e36",
+  "kaynak": "Professions/Security_Male_01",
+  "cins": "e",
+  "yaslar": [
+   "yasli"
+  ],
+  "giysi": [
+   "polis"
+  ],
+  "etiket": "Bekçi üniformalı"
+ },
+ {
+  "id": "e37",
+  "kaynak": "Professions/Wood_Male_01",
+  "cins": "e",
+  "yaslar": [
+   "genc",
+   "orta"
+  ],
+  "giysi": [
+   "onluk",
+   "gomlek"
+  ],
+  "etiket": "Kasketli, kot gömlekli"
+ },
+ {
+  "id": "e38",
+  "kaynak": "Professions/Sports_Male_04",
+  "cins": "e",
+  "yaslar": [
+   "genc"
+  ],
+  "giysi": [
+   "yazlik",
+   "tisort"
+  ],
+  "etiket": "Atletli, şortlu"
+ }
+]

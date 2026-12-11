@@ -33,11 +33,14 @@ export function kilim(renkler = [0x8a2a24, 0xe8d8b8, 0x2a3a5a, 0x3a1a14], tohum 
     // kenar motifleri
     k.fillStyle = hex(renkler[2]);
     for (let x = 40; x < w - 40; x += 18) { k.fillRect(x, 48, 8, 8); k.fillRect(x, h - 56, 8, 8); }
-    // dokuma çizgileri ve yıpranma
+    // dokuma çizgileri, yıpranma, el boyası iplik partilerinin yatay renk kuşakları (abraş) ve solmuş/aşınmış lekeler
     const img = k.getImageData(0, 0, w, h), d = img.data;
+    const kusak = new Float32Array(w); for (let x = 0, v = 1; x < w; x++) { if (r() < 0.04) v = 0.88 + r() * 0.17; kusak[x] = v; }
+    const leke = Array.from({ length: 5 }, () => [r() * w, r() * h, 40 + r() * 90, 0.08 + r() * 0.1]);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const i = (y * w + x) * 4, n = ((x % 3 === 0) ? -10 : 0) + ((y % 2) ? -6 : 4) + (r() - 0.5) * 22;
-      d[i] += n; d[i + 1] += n; d[i + 2] += n;
+      let f = kusak[x]; for (const [lx, ly, lr, lg] of leke) { const q = ((x - lx) ** 2 + (y - ly) ** 2) / (lr * lr); if (q < 1) f += lg * (1 - q); }
+      for (let c = 0; c < 3; c++) d[i + c] = Math.min(255, (d[i + c] + n) * f + (f > 1 ? (f - 1) * 120 : 0));
     }
     k.putImageData(img, 0, 0);
   });

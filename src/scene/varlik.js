@@ -27,7 +27,11 @@ const hdrLoader = new HDRLoader();
 const bir = onbellekliYukleyici((key, e) => console.warn('Yüklenemedi:', key, e && e.message));
 export const varlikDinle = fn => bir.dinle(fn);
 
+// Yüksek kalitede (masaüstü) renk ve normal haritaları 1024 px; telefonda (hafif) 512 px. Bkz. stage.js setKalite.
+let dokuBuyuk = false;
+export const dokuKalite = k => { dokuBuyuk = k === 'yuksek'; };
 function resim(id, ad, srgb) {
+  if (dokuBuyuk && (ad === 'renk' || ad === 'normal')) ad += '_1k';
   return bir('t:' + id + ad, () => resimYukle(KOK + 'doku/' + id + '_' + ad + '.webp').then(t => {
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4; return t; }));
 }
@@ -68,7 +72,35 @@ let pmrem = null, hdriYok = false;
 export const hdriKapat = () => { hdriYok = true; };
 // PMREM kayan noktalı hedeflere çizer: cihaz bunu desteklemiyorsa ortam haritası kullanılmaz (sahne ışıklarla aydınlanır).
 export function hdri(id, renderer) {
-  if (hdriYok || !floatCizilir(renderer)) return Promise.resolve(null);
+  if (hdriYok || !floatCizilir(renderer)) return kup(id);
   if (!pmrem) { pmrem = new THREE.PMREMGenerator(renderer); }
   return bir('h:' + id, () => hdrLoader.loadAsync(KOK + 'hdri/' + id + '.hdr').then(t => { t.mapping = THREE.EquirectangularReflectionMapping; const env = pmrem.fromEquirectangular(t).texture; t.dispose(); return env; }));
+}
+
+// iPhone (güvenli hat) ve kayan noktalı hedefi olmayan cihazlar: HDRI'nın çevrimdışı süzülmüş 8 bit küp haritası
+// (scripts/firin/pmrem.py). Kayan noktalı hedef ya da PMREM üreticisi gerekmez; three.js bunu hazır PMREM olarak örnekler
+// (isPMREMTexture). Atlas: satır başına bir pürüz düzeyi, her satırda 6 yüz. Değerler ölçekli: userData.olcek ile geri çevrilir.
+let kupOlcek = null;
+function kup(id) {
+  return bir('k:' + id, async () => {
+    if (!kupOlcek) kupOlcek = fetch(KOK + 'hdri/kup.json').then(r => r.json());
+    const olcek = (await kupOlcek)[id]; if (!olcek) return null;
+    const img = await new THREE.ImageLoader().loadAsync(KOK + 'hdri/' + id + '_kup.webp');
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    const k = c.getContext('2d', { willReadFrequently: true }); k.drawImage(img, 0, 0);
+    const boylar = [128, 64, 32, 16, 8, 4]; let y = 0;
+    const duzeyler = boylar.map(N => { const yuzler = []; for (let f = 0; f < 6; f++) {
+      const d = new THREE.DataTexture(new Uint8Array(k.getImageData(f * N, y, N, N).data.buffer), N, N); yuzler.push(d); } y += N; return yuzler; });
+    const t = new THREE.CubeTexture(duzeyler[0]);
+    t.mipmaps = duzeyler.slice(1).map(yz => ({ image: yz }));
+    t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.colorSpace = THREE.SRGBColorSpace;
+    t.generateMipmaps = false; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
+    t.isPMREMTexture = true; t.userData.olcek = 1 / olcek; t.needsUpdate = true;
+    return t;
+  });
+}
+
+// Pencere manzarası: gerçek fotoğraf (HDRI'dan düz perspektif kırpım, bkz. scripts/firin/manzara.py, ASSETS.md).
+export function manzara(id) {
+  return bir('z:' + id, () => resimYukle(KOK + 'manzara/' + id + '.jpg').then(t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }));
 }

@@ -36,15 +36,23 @@ export const MODELLER = ['Chandelier_01', 'ArmChair_01', 'Sofa_01', 'coffee_tabl
   'industrial_wall_lamp', 'hanging_industrial_lamp', 'CashRegister_01',
   'classic_laptop', 'binder_notebook', 'drawer_cabinet', 'SchoolChair_01', 'standing_chalkboard_01', 'medical_box', 'cardboard_box_01',
   'potted_plant_01', 'ornate_mirror_01', 'vintage_grandfather_clock_01', 'ocean_buoy', 'life_jacket',
-  'alarm_clock_01', 'standing_picture_frame_01'];
+  'alarm_clock_01', 'standing_picture_frame_01',
+  // v4 fotogerçekçilik turu: kafe (bar tabureleri, pastalar, vitrin rafı), apartman (kitaplık, koltuk, sehpa, bitkiler)
+  'bar_chair_round_01', 'carrot_cake', 'croissant', 'strawberry_chocolate_cake', 'jug_01',
+  'calathea_orbifolia_01', 'hanging_picture_frame_02', 'side_table_01', 'modern_arm_chair_01',
+  'wooden_bookshelf_worn', 'anthurium_botany_01', 'hanging_picture_frame_01',
+  // yalı: uzun yemek masası, konsol
+  'dining_table', 'ClassicConsole_01',
+  // bahçe: gerçek çalı ve çiçekler (yuvarlak öbeklerin yerine)
+  'shrub_sorrel_01', 'flower_empodium', 'fern_02'];
 // küçük eşyaların dokuları 256 px (indirme boyutu için)
-const KUCUK = new Set(['trashbag', 'water_manhole_cover', 'classic_laptop', 'binder_notebook', 'medical_box', 'cardboard_box_01', 'alarm_clock_01',
-  'brass_candleholders', 'standing_picture_frame_01', 'life_jacket', 'book_encyclopedia_set_01', 'industrial_wall_lamp', 'CashRegister_01',
+const KUCUK = new Set(['carrot_cake', 'croissant', 'strawberry_chocolate_cake', 'jug_01', 'hanging_picture_frame_01', 'hanging_picture_frame_02', 'trashbag', 'water_manhole_cover', 'classic_laptop', 'binder_notebook', 'medical_box', 'cardboard_box_01', 'alarm_clock_01',
+  'brass_candleholders', 'standing_picture_frame_01', 'life_jacket', 'industrial_wall_lamp', 'CashRegister_01',
   'exterior_aircon_unit', 'metal_trash_can', 'potted_plant_01', 'bar_chair_round_01', 'utility_box_01', 'rollershutter_door']);
-const HATA = { bar_chair_round_01: 0.05, book_encyclopedia_set_01: 0.05 };   // sadeleştirme hata payı (varsayılan 0.01)
+const HATA = { bar_chair_round_01: 0.05, book_encyclopedia_set_01: 0.05, calathea_orbifolia_01: 0.03, anthurium_botany_01: 0.03 };   // sadeleştirme hata payı (varsayılan 0.01)
 const AZAMI = { Chandelier_01: 12000, Chandelier_02: 12000, covered_car: 14000 };   // diğerleri en çok 8000 köşe
 
-const OUT = 'public/sahne', TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'sahne-'));
+const OUT = 'public/sahne', TMP = fs.mkdtempSync(path.join(process.env.SAHNE_GECICI || os.tmpdir(), 'sahne-'));   // indirilen ham dosyalar (güvenilmeyen veri)
 const api = async u => (await fetch('https://api.polyhaven.com/' + u)).json();
 const indir = async (u, dst) => { if (fs.existsSync(dst)) return; const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); fs.mkdirSync(path.dirname(dst), { recursive: true }); fs.writeFileSync(dst, Buffer.from(await r.arrayBuffer())); };
 const kb = f => Math.round(fs.statSync(f).size / 1024) + ' KB';
@@ -59,6 +67,17 @@ if (!sadece || sadece === 'doku') for (const id of DOKULAR) {
     await sharp(ham).resize(512, 512).webp({ quality: ad === 'renk' ? 82 : 78 }).toFile(dst);
   }
   console.log('doku', id);
+}
+// masaüstü (yüksek kalite) için renk ve normal haritalarının 1024 px sürümleri: <id>_{renk,normal}_1k.webp
+if (sadece === 'doku1k') for (const id of DOKULAR) {
+  const f = await api('files/' + id);
+  for (const [ad, kaynak] of [['renk', f.Diffuse || f.col_01 || f.diff], ['normal', f.nor_gl]]) {
+    const u = kaynak && kaynak['1k'] && (kaynak['1k'].jpg || kaynak['1k'].png); if (!u) continue;
+    const dst = path.join(OUT, 'doku', `${id}_${ad}_1k.webp`); if (fs.existsSync(dst)) continue;
+    const ham = path.join(TMP, id + ad + '1k'); await indir(u.url, ham);
+    await sharp(ham).resize(1024, 1024).webp({ quality: ad === 'renk' ? 80 : 76 }).toFile(dst);
+  }
+  console.log('doku1k', id);
 }
 if (!sadece || sadece === 'hdri') for (const id of HDRILER) {
   const f = await api('files/' + id); const dst = path.join(OUT, 'hdri', id + '.hdr');

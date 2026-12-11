@@ -16,6 +16,8 @@ import { GOZLUKLER, KUPELER, SAPKALAR } from './aksesuar.js';
 import { IFADELER } from './ifade.js';
 import { TENLER, SAC_RENK, GOZ_RENK, KIYAFET_RENK, RUJ_RENK } from './renk.js';
 import { tohum } from './temel.js';
+import { AVATARLAR } from '../insan/katalog3d.js';
+import { gorunum3d } from '../insan/esle3d.js';
 
 const pf = { o: $('profil'), tabs: $('pTabs'), body: $('pBody'), ok: $('pOk') };
 const on = $('k2onizle');
@@ -36,7 +38,7 @@ function ciz() {
 // menüdeki ve hikâyedeki avatar aynı nesneyi (profil.k2) çizer, görünür olunca değişikliği algılar.
 let kayitT = null;
 function kaydet() { clearTimeout(kayitT); kayitT = setTimeout(saveProfil, 250); }
-function degis(k, v) { P()[k] = v; if (k === 'cins') { const l = v === 'k' ? SAC_KADIN : SAC_ERKEK; if (!l[P().sac]) P().sac = v === 'k' ? 'uzun' : 'kisa'; if (v === 'k') P().sakal = null; } ciz(); drawTab(); kaydet(); }
+function degis(k, v) { P()[k] = v; if (k === 'cins' || k === 'yas') delete P().av3; if (k === 'cins') { const l = v === 'k' ? SAC_KADIN : SAC_ERKEK; if (!l[P().sac]) P().sac = v === 'k' ? 'uzun' : 'kisa'; if (v === 'k') P().sakal = null; } ciz(); drawTab(); kaydet(); }
 
 function field(t) { const l = document.createElement('label'); l.textContent = t; pf.body.appendChild(l); }
 function chips(label, list, key, kilit) {
@@ -68,6 +70,51 @@ function kaydirici(label, key, min, max, step) {
   i.addEventListener('input', () => { P()[key] = +i.value; ciz(); }); i.addEventListener('change', kaydet); pf.body.appendChild(i);
 }
 
+// Gerçekçi 3D avatarlar (WebGL): hazır, gerçek insan modellerinden biri seçilir; ten, saç ve giysi rengi, boy, kilo ve
+// duruş ayarlanır. Seçim profil.k2.av3'te (renkler ten3/sac3/ust3/alt3; null = özgün renk) saklanır. Önizleme sahnedeki
+// 3D avatardır: oyundaki avatarla aynı fonksiyondan (insan/esle3d.js gorunum3d) gelir.
+function avatarGalerisi() {
+  const p = P(), secili = gorunum3d(p, 'oyuncu').avatar;
+  field('Kişi (' + (p.cins === 'k' ? 'kadın' : 'erkek') + ', ' + { genc: 'genç', orta: 'orta yaş', yasli: 'yaşlı' }[p.yas || 'genc'] + ')');
+  const box = document.createElement('div'); box.className = 'avgaleri';
+  const yas = p.yas || 'genc';
+  const ids = Object.keys(AVATARLAR).filter(id => AVATARLAR[id].cins === p.cins).sort((a, b) => (AVATARLAR[a].yaslar.includes(yas) ? 0 : 1) - (AVATARLAR[b].yaslar.includes(yas) ? 0 : 1));
+  for (const id of ids) {
+    const A = AVATARLAR[id], b = document.createElement('button');
+    b.dataset.av = id; b.title = A.etiket; b.setAttribute('aria-label', A.etiket);
+    if (id === secili) b.className = 'sel';
+    if (!A.yaslar.includes(yas)) b.classList.add('soluk');
+    const img = document.createElement('img'); img.src = './insan/' + id + '/onizleme.webp'; img.alt = ''; img.loading = 'lazy'; img.width = 72; img.height = 96;
+    b.appendChild(img);
+    b.addEventListener('click', () => { P().av3 = id; ciz(); drawTab(); kaydet(); }); box.appendChild(b);
+  }
+  pf.body.appendChild(box);
+}
+// Renk değiştirme: "Doğal" (özgün renk) + örnekler + serbest renk
+function renk3(label, list, key) {
+  field(label); const box = document.createElement('div'); box.className = 'k2renk';
+  const d = document.createElement('button'); d.textContent = 'Doğal'; d.className = 'dogal' + (P()[key] ? '' : ' sel'); d.setAttribute('aria-label', label + ' doğal');
+  d.addEventListener('click', () => degis(key, null)); box.appendChild(d);
+  for (const c of list) {
+    const b = document.createElement('button'); b.setAttribute('aria-label', label + ' ' + c); b.style.background = c;
+    if (P()[key] === c) b.className = 'sel';
+    b.addEventListener('click', () => degis(key, c)); box.appendChild(b);
+  }
+  const i = document.createElement('input'); i.type = 'color'; i.value = P()[key] || '#888888'; i.setAttribute('aria-label', label + ' (serbest renk)');
+  i.addEventListener('input', () => { P()[key] = i.value; ciz(); }); i.addEventListener('change', () => { drawTab(); kaydet(); }); box.appendChild(i);
+  pf.body.appendChild(box);
+}
+const TABS3D = [
+  ['Ad', null],
+  ['Kişi', () => {
+    chips('Görünüm', [['k', 'Kadın'], ['e', 'Erkek']], 'cins');
+    chips('Yaş', [['genc', 'Genç'], ['orta', 'Orta yaş'], ['yasli', 'Yaşlı']], 'yas');
+    avatarGalerisi();
+  }],
+  ['Ten ve saç', () => { renk3('Ten tonu', TENLER, 'ten3'); renk3('Saç rengi', SAC_RENK.slice(0, 14), 'sac3'); renk('Göz rengi', GOZ_RENK, 'gozRenk'); }],
+  ['Kıyafet', () => { renk3('Üst giysi rengi', KIYAFET_RENK, 'ust3'); renk3('Alt giysi rengi', ALT_RENK, 'alt3'); }],
+  ['Vücut', () => { chips('Vücut tipi', liste(VUCUTLAR), 'vucut'); kaydirici('Boy', 'boy', -1, 1, 0.1); chips('Duruş', liste(DURUSLAR), 'poz'); }]
+];
 const TABS = [
   ['Ad', () => {
     field('Adın'); const i = document.createElement('input'); i.id = 'pAd'; i.type = 'text'; i.maxLength = 14; i.autocomplete = 'off'; i.placeholder = 'Adını yaz'; i.value = profil.ad;
@@ -106,10 +153,13 @@ const TABS = [
   }]
 ];
 
+// 2D çizimde bütün seçenekler; gerçekçi 3D avatarlarda kişi galerisi ve renk/ölçek ayarları
+const sekmeler = () => (k2Aktif() ? TABS : TABS3D.map(([t, f]) => [t, f || TABS[0][1]]));
 function drawTab() {
   pf.tabs.textContent = '';
-  TABS.forEach(([t], i) => { const b = document.createElement('button'); b.textContent = t; if (i === tabI) b.className = 'sel'; b.addEventListener('click', () => { tabI = i; drawTab(); }); pf.tabs.appendChild(b); });
-  pf.body.textContent = ''; TABS[tabI][1](); yerlestir();
+  const TABS_ = sekmeler(); if (tabI >= TABS_.length) tabI = 0;
+  TABS_.forEach(([t], i) => { const b = document.createElement('button'); b.textContent = t; if (i === tabI) b.className = 'sel'; b.addEventListener('click', () => { tabI = i; drawTab(); }); pf.tabs.appendChild(b); });
+  pf.body.textContent = ''; TABS_[tabI][1](); yerlestir();
 }
 
 // Önizleme alanı: dikey ekranda panelin üstü, yatayda solu
@@ -132,6 +182,9 @@ function rastgele() {
     ruj: k && R() < 0.5 ? s(RUJ_RENK.slice(1)) : null, liner: k && R() < 0.4, alt: k ? s(['pantolon', 'etek']) : 'pantolon', yas: R() < 0.8 ? 'genc' : 'orta', sapka: null,
     poz: s(Object.keys(DURUSLAR)), aci: s([0, 1, -1])
   });
+  // gerçekçi 3D: rastgele bir kişi (seçilen yaşa uygun), özgün renkleriyle
+  const adaylar = Object.keys(AVATARLAR).filter(id => AVATARLAR[id].cins === p.cins && AVATARLAR[id].yaslar.includes(p.yas));
+  Object.assign(p, { av3: s(adaylar.length ? adaylar : Object.keys(AVATARLAR).filter(id => AVATARLAR[id].cins === p.cins)), ten3: null, sac3: null, ust3: null, alt3: null });
   ciz(); drawTab(); kaydet();
 }
 

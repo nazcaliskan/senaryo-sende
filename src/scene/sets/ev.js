@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { manzara as manzaraFoto } from '../varlik.js';
 import { mat, kutu, silindir, kure, duzlem, isik, isikli, cam } from './_ortak.js';
 import { kilim, kumasMat, manzaraMat, sehir, ekranMat, kitaplar, fincan, bardak, kablo, cerceve, kagitlar, saksi, levha } from './_prosedur.js';
 import { pencereHuzmesi, toz, huzmeAnim, kir } from './_sinema.js';
@@ -56,8 +57,14 @@ export default {
     kutu(dis, 6, 0.06, 0.06, siyahAl, (AX0 + AX1) / 2, 1.0, ARKA - 1.7);
     for (let i = 0; i < 25; i++) kutu(dis, 0.025, 1.0, 0.025, siyahAl, (AX0 + AX1) / 2 - 3 + i * 0.25, 0.5, ARKA - 1.7);
     saksi(dis, -1.9, 0, ARKA - 1.35, { boy: 0.45, tohum: 2 }); saksi(dis, 0.3, 0, ARKA - 1.4, { boy: 0.3, renk: 0x9a5a3a, tohum: 5 });
-    const gunduz = sehir({ gece: false }); let gece = null;   // gece manzarası gerekince üretilir
-    const manzara = new THREE.Mesh(new THREE.PlaneGeometry(48, 24), manzaraMat({ gece: false })); manzara.position.set(-1, 2.6, -22); manzara.userData.golgesiz = true; dis.add(manzara);
+    // karşı apartmanlar: gerçek fotoğraflar (Poly Haven 'urban_courtyard_02' gündüz, 'hansaplatz' gece; CC0). Fotoğraf
+    // gelmezse kodla üretilen şehir manzarası.
+    const [fGunduz, fGece] = await Promise.all([manzaraFoto('ev_gunduz'), manzaraFoto('ev_gece')]);
+    const gunduz = fGunduz || sehir({ gece: false }); let gece = fGece;   // gece manzarası gerekince üretilir
+    const manzara = fGunduz ? new THREE.Mesh(new THREE.PlaneGeometry(16, 8), new THREE.MeshBasicMaterial({ map: gunduz, fog: false }))
+      : new THREE.Mesh(new THREE.PlaneGeometry(48, 24), manzaraMat({ gece: false }));
+    if (fGunduz) manzara.position.set(-3.4, 3.6, -14); else manzara.position.set(-1, 2.6, -22);
+    manzara.userData.golgesiz = true; dis.add(manzara);
 
     // ---- mutfak (sol duvar boyunca)
     const MX = -W / 2 + 0.1;
@@ -199,7 +206,7 @@ export default {
     return (t, m) => {
       const c = new THREE.Color(m.bg), l = c.r * 0.3 + c.g * 0.59 + c.b * 0.11, karanlik = l < 0.12;
       if (karanlik !== geceMi) {
-        geceMi = karanlik; manzara.material.map = karanlik ? (gece = gece || sehir({ gece: true })) : gunduz; manzara.material.color.setScalar(karanlik ? 1.2 : 1); manzara.material.needsUpdate = true;
+        geceMi = karanlik; manzara.material.map = karanlik ? (gece = gece || sehir({ gece: true })) : gunduz; manzara.material.color.setScalar(fGunduz ? (karanlik ? 0.9 : 0.78) : (karanlik ? 1.2 : 1)); manzara.material.needsUpdate = true;
         pencereIsik.intensity = karanlik ? 0.4 : 5; lambaIsik.intensity = karanlik ? 4 : 1.2; tavan.intensity = karanlik ? 2.5 : 0.6; ledIsik.intensity = karanlik ? 2 : 1.2;
         sarkitIsik.forEach(s => { s.intensity = karanlik ? 3 : 1.2; }); spotlar.forEach(s => { s.material.emissiveIntensity = karanlik ? 2.4 : 1.0; });
         tul.emissive.setHex(karanlik ? 0x0a0c12 : 0x3a3630); huz.visible = !karanlik;

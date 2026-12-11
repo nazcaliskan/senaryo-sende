@@ -6,6 +6,7 @@ import { YUZ_BICIM, GOZ_BICIM, BURUN_BICIM, DUDAK_BICIM, KAS_BICIM, CENE_BICIM }
 import { SAC_KADIN, SAC_ERKEK } from './sac.js';
 import { KIYAFETLER, DURUSLAR } from './govde.js';
 import { GOZLUKLER, KUPELER, SAPKALAR } from './aksesuar.js';
+import { AVATARLAR } from '../insan/katalog3d.js';
 
 const renkMi = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
 const IZIN = {
@@ -13,7 +14,8 @@ const IZIN = {
   kasTip: Object.keys(KAS_BICIM), ceneTip: Object.keys(CENE_BICIM), poz: Object.keys(DURUSLAR), yas: ['genc', 'orta', 'yasli'], kiyafet: Object.keys(KIYAFETLER), alt: ['pantolon', 'etek'],
   sakal: [null, 'biyik', 'kirli', 'sakal', 'keci'], gozluk: [null, ...Object.keys(GOZLUKLER)], kupe: [null, ...Object.keys(KUPELER)], sapka: [null, ...Object.keys(SAPKALAR)], liner: [true, false], kirpik: [0, 1, 2], aci: [0, 1, -1]
 };
-const RENKLER = ['ten', 'gozRenk', 'sacRenk', 'ustRenk', 'altRenk', 'icRenk', 'vurgu'], BOS_RENK = ['ruj', 'far', 'sapkaRenk'];
+const RENKLER = ['ten', 'gozRenk', 'sacRenk', 'ustRenk', 'altRenk', 'icRenk', 'vurgu'], BOS_RENK = ['ruj', 'far', 'sapkaRenk', 'ten3', 'sac3', 'ust3', 'alt3'];
+// Gerçekçi 3D avatar seçimi (düzenleyicinin 3D sekmeleri): av3 avatar kimliği; ten3/sac3/ust3/alt3 renk değiştirme (null: özgün)
 // Yüz ince ayarları (-1..1): kayıtta korunur (düzenleyici ya da eski kayıt koymuşsa çizim değişmesin)
 const INCE = ['burunBoy', 'gozAra', 'gozBoy', 'kasYuk', 'kasAci', 'agizEn', 'yuzEn'];
 // Düzenleyicinin renk örnekleri (karakter2d/duzenleyici.js; testler de bunları dener)
@@ -35,6 +37,8 @@ export function dogrula(ham, yedek) {
     if (+ham.allik >= 0 && +ham.allik <= 1) p.allik = +ham.allik;
     for (const k of INCE) if (typeof ham[k] === 'number' && ham[k] >= -1 && ham[k] <= 1) p[k] = ham[k];
   }
+  if (ham && typeof ham.av3 === 'string' && AVATARLAR[ham.av3]) p.av3 = ham.av3;
+  if (p.av3 && (!AVATARLAR[p.av3] || AVATARLAR[p.av3].cins !== p.cins)) delete p.av3;
   // cinsiyete uymayan saç modeli
   const liste = p.cins === 'k' ? SAC_KADIN : SAC_ERKEK;
   if (!liste[p.sac]) p.sac = p.cins === 'k' ? 'uzun' : 'kisa';

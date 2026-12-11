@@ -1,6 +1,6 @@
 // Geliştirme için 3D karakter galerisi (galeri.html): eşlenmiş hikâye karakterleri ızgarada, stüdyo ışığında.
 // ?k=dunya (yalnızca bir hikâyenin kadrosu), ?n=24&bas=0 (aralık), ?yakin (bel üstü), ?yuz (yüz), ?el (el), ?ifade=gulumse,
-// ?ornek=sac|kiyafet|ten|yas|ifade (düzenleyici seçeneklerinin örnekleri). Her karakter kendi hücresinde ve kamerasıyla çizilir.
+// ?konus=2 (konuşan ağız), ?kalite=dusuk, ?ornek=avatar|ifade|poz|boya (&av=k05,e07). Her karakter kendi hücresinde ve kamerasıyla çizilir.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { insan3d } from './insan3d.js';
@@ -9,8 +9,7 @@ import { bildirimYukle } from './yukle.js';
 import { WORLDS } from '../stories/index.js';
 import { hikayeEsle } from '../karakter2d/eslem.js';
 import { VARSAYILAN } from '../karakter2d/ciz.js';
-import { SAC_KADIN, SAC_ERKEK } from '../karakter2d/sac.js';
-import { KIYAFETLER } from '../karakter2d/govde.js';
+import { AVATARLAR } from './katalog3d.js';
 
 const q = new URLSearchParams(location.search);
 const cv = document.getElementById('c');
@@ -29,28 +28,31 @@ const zemin = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshSt
 await bildirimYukle();
 let liste = [];
 const ornek = q.get('ornek');
-const temel = (cins, ek) => Object.assign({}, VARSAYILAN, { cins, sac: cins === 'k' ? 'uzun' : 'kisa', sacRenk: '#3e2517', ten: '#dba27a' }, ek);
-if (ornek === 'sac') { for (const s of Object.keys(SAC_KADIN)) liste.push(['k.' + s, temel('k', { sac: s })]); for (const s of Object.keys(SAC_ERKEK)) liste.push(['e.' + s, temel('e', { sac: s })]); }
-else if (ornek === 'kiyafet') { for (const c of ['k', 'e']) for (const k of Object.keys(KIYAFETLER)) if (c === 'k' || !KIYAFETLER[k].kadin) liste.push([c + '.' + k, temel(c, { kiyafet: k, ustRenk: '#8a3a3a', altRenk: '#2c3446' })]); }
-else if (ornek === 'ifade') { for (const c of ['k', 'e']) for (const f of ['notr', 'gulumse', 'kahkaha', 'uzgun', 'kizgin', 'saskin', 'endiseli', 'utangac']) liste.push([c + ':' + f, temel(c, { ten: c === 'k' ? '#e8b48f' : '#c98c62', sac: c === 'k' ? 'kakul' : 'kisa', sakal: c === 'e' ? 'kirli' : null, ruj: c === 'k' ? '#b3202e' : null, allik: 0.6 })]); }
-else if (ornek === 'poz') { for (const c of ['k', 'e']) for (const pz of ['serbest', 'cep', 'bel', 'kavus']) for (const a of ['a']) liste.push([c + pz + a, temel(c, { poz: pz, kiyafet: c === 'k' ? 'bluz' : 'gomlek' })]); }
-else if (ornek === 'ten') { const T = ['#fde7d6', '#f1c7a5', '#dba27a', '#b07650', '#7a4c32', '#47291c']; for (const c of ['k', 'e']) for (const t of T) liste.push([c + t, temel(c, { ten: t })]); }
-else if (ornek === 'yas') { for (const c of ['k', 'e']) for (const y of ['genc', 'orta', 'yasli']) for (const v of ['ince', 'orta', 'dolgun']) liste.push([c + y + v, temel(c, { yas: y, vucut: v, sacRenk: y === 'yasli' ? '#dcd9d4' : y === 'orta' ? '#6e6a68' : '#3e2517' })]); }
+// ?ornek=avatar: bütün avatarlar; ?ornek=ifade: ifadeler; ?ornek=poz: duruşlar; ?ornek=boya: renk değiştirme örnekleri
+const av = id => Object.assign({}, VARSAYILAN, { cins: AVATARLAR[id].cins, av3: id, yas: AVATARLAR[id].yaslar[0] });
+if (ornek === 'avatar') for (const id of Object.keys(AVATARLAR)) liste.push([id, av(id)]);
+else if (ornek === 'ifade') { const ids = (q.get('av') || 'k05,e07').split(','); for (const id of ids) for (const f of ['notr', 'gulumse', 'kahkaha', 'uzgun', 'kizgin', 'saskin']) liste.push([id + ':' + f, av(id)]); }
+else if (ornek === 'poz') { for (const id of (q.get('av') || 'k15,e08').split(',')) for (const pz of ['serbest', 'onde', 'cep', 'bel', 'kavus']) liste.push([id + pz, Object.assign(av(id), { poz: pz })]); }
+else if (ornek === 'morf') { const id = q.get('av') || 'k08'; for (const m of (q.get('m') || 'jawOpen,lowerDown,stretch,upperUp,mouthClose,press').split(',')) liste.push([id + '~' + m, av(id)]); }
+else if (ornek === 'liste') { for (const id of (q.get('av') || 'k05').split(',')) liste.push([id, Object.assign(av(id), { gozRenk: q.get('goz') ? '#' + q.get('goz') : '#4a2c18' })]); }
+else if (ornek === 'boya') { const id = q.get('av') || 'k08'; for (const [t, s3, u, a] of [[null, null, null, null], ['#8d5a3a', null, null, null], [null, '#d9d6d0', null, null], [null, '#1c1410', '#2f5fa8', '#3a3430'], ['#f1c9a5', '#8a2a2a', '#3f7a5a', null]]) liste.push([id + (t || '') + (s3 || ''), Object.assign(av(id), { ten3: t, sac3: s3, ust3: u, alt3: a })]); }
 else for (const w of WORLDS) { if (q.get('k') && w.id !== q.get('k')) continue; const m = hikayeEsle(w); for (const [k, p] of Object.entries(m)) liste.push([w.id + '.' + k, p]); }
 const n = +(q.get('n') || (ornek ? 99 : 24)); const bas = +(q.get('bas') || 0);
 liste = liste.slice(bas, bas + n);
 // Her karakter kendi hücresinde, kendi kamerasıyla (makas/görüş alanı) çizilir.
 const yakin = q.has('yakin'), yuz = q.has('yuz');
 const karakterler = [];
-liste.forEach(([ad, p]) => { const g = insan3d(gorunum3d(p, ad), { kalite: 'yuksek' }); g.visible = false; sc.add(g); karakterler.push(g); });
+liste.forEach(([ad, p]) => { const g = insan3d(gorunum3d(p, ornek ? 'oyuncu' : ad), { kalite: q.get('kalite') || 'yuksek' }); g.visible = false; sc.add(g); karakterler.push(g); });
 const oran = yuz ? 0.85 : yakin ? 0.8 : 0.42;           // hücre en/boy
 let kol = 1, satir = 1;
-function izgara() { const N = karakterler.length; let en = 1; for (let c = 1; c <= N; c++) { const r = Math.ceil(N / c); const w = innerWidth / c, h = innerHeight / r; const sigan = Math.min(w, h * oran); if (sigan > en) { en = sigan; kol = c; satir = r; } } }
+function izgara() { const N = karakterler.length; if (q.get('kol')) { kol = +q.get('kol'); satir = Math.ceil(N / kol); return; } let en = 1; for (let c = 1; c <= N; c++) { const r = Math.ceil(N / c); const w = innerWidth / c, h = innerHeight / r; const sigan = Math.min(w, h * oran); if (sigan > en) { en = sigan; kol = c; satir = r; } } }
 function boyut() { r.setSize(innerWidth, innerHeight, false); izgara(); }
 boyut(); addEventListener('resize', boyut);
 await Promise.all(karakterler.map(g => g.userData.hazir));
 if (q.get('ifade')) for (const g of karakterler) g.userData.ifade(q.get('ifade'));
 if (ornek === 'ifade') karakterler.forEach((g, i) => g.userData.ifade(liste[i][0].split(':')[1]));
+if (ornek === 'morf') karakterler.forEach((g, i) => { const d = g.userData.insan3d, a = liste[i][0].split('~')[1]; if (a in d.adIdx) d.statik[d.adIdx[a]] = 1; });
+if (q.get('konus')) karakterler.forEach(g => { g.userData.insan3d.agizSekil = +q.get('konus'); g.userData.insan3d.agizGenlik = 0.5; });
 document.getElementById('bilgi').textContent = liste.length + ' karakter';
 r.setScissorTest(true); r.autoClear = false;
 function ciz(t, dt) {
@@ -67,11 +69,11 @@ function ciz(t, dt) {
     else { cam.fov = 22; const boy = yy + 0.2; const d = (boy * 0.47) / Math.tan(THREE.MathUtils.degToRad(11)) / Math.min(1, cam.aspect / 0.45); cam.position.set(0, boy * 0.55, d); cam.lookAt(0, boy * 0.5, 0); }
     cam.updateProjectionMatrix();
     if (q.has('yan')) g.rotation.y = Math.PI / 2.2;
-    g.visible = true; g.userData.bak(cam.position); g.userData.update(t, dt, false);
+    g.visible = true; g.userData.bak(cam.position); g.userData.update(t, dt, !!q.get('konus'));
     r.render(sc, cam); g.visible = false;
   });
 }
-window.__galeriHazir = true; window.__karakterler = karakterler;
+window.__galeriHazir = true; window.__izgara = () => ({ kol, satir, adlar: liste.map(l => l[0]) }); window.__karakterler = karakterler;
 let t0 = performance.now();
 function kare(now) { requestAnimationFrame(kare); const t = now / 1000, dt = Math.min(0.05, (now - t0) / 1000); t0 = now; ciz(t, dt); }
 requestAnimationFrame(kare);

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mat, kutu, silindir, kure, isik, isikli } from './_ortak.js';
 import { kilim, kumasMat, sehir, levha, cerceve, kitaplar, kablo, saksi, kagitlar, fincan, ortu } from './_prosedur.js';
 import { pencereHuzmesi, toz, huzmeAnim, kir } from './_sinema.js';
+import { manzara } from '../varlik.js';
 
 // Genç odası: ahşap zemin, leylak duvarlar, pencere ve gece göğü, yatak, çalışma masası ve lamba,
 // posterler, ip ışıklar, halı, sehpada bakır cezve (ısınınca parlar). Pencereden sokak lambasının soğuk-turuncu
@@ -13,16 +14,16 @@ export default {
     const [zemin, duvar] = await Promise.all([doku('wood_floor', 0.5, 0.5, { roughness: 0.85 }), doku('plastered_wall', 0.5, 0.5, { color: 0xcbb8e6 })]);
     kutu(g, 12, 0.1, 12, zemin, 0, -0.05, -1);
     kutu(g, 12, 5, 0.2, duvar, 0, 2.5, -4); for (const x of [-5.2, 5.2]) kutu(g, 0.2, 5, 12, duvar, x, 2.5, -1);
-    // yuvarlak, halka desenli, tüylü görünümlü halı (tuval dokusu)
-    const hc = document.createElement('canvas'); hc.width = hc.height = 512; const hk = hc.getContext('2d');
-    [[256, '#d8708a'], [236, '#f0a8b8'], [214, '#e0809a'], [150, '#f6d0d8'], [130, '#e0809a'], [70, '#f0a8b8']].forEach(([r, c]) => { hk.fillStyle = c; hk.beginPath(); hk.arc(256, 256, r, 0, 7); hk.fill(); });
-    const hd = hk.getImageData(0, 0, 512, 512); for (let i = 0; i < hd.data.length; i += 4) { const n = (Math.random() - 0.5) * 40; hd.data[i] += n; hd.data[i + 1] += n; hd.data[i + 2] += n; } hk.putImageData(hd, 0, 0);
-    const ht = new THREE.CanvasTexture(hc); ht.colorSpace = THREE.SRGBColorSpace;
-    const hali = new THREE.Mesh(new THREE.CircleGeometry(1.9, 64), mat(0xffffff, 1, 0, { map: ht })); hali.rotation.x = -Math.PI / 2; hali.position.set(0, 0.012, -0.9); hali.userData.golgesiz = true; g.add(hali);
+    // yuvarlak, kısa tüylü halı (Poly Haven halı dokusu)
+    const haliM = await doku('dirty_carpet', 1.4, 1.4, { roughness: 1 }); haliM.color.setRGB(5.0, 4.3, 3.9);   // koyu halı dokusu açık bej-gül yün halıya açılır
+    const hali = new THREE.Mesh(new THREE.CircleGeometry(1.9, 64), haliM); hali.rotation.x = -Math.PI / 2; hali.position.set(0, 0.012, -0.9); hali.userData.golgesiz = true; g.add(hali);
     // süpürgelik
     kutu(g, 12, 0.1, 0.03, mat(0xf5f0e6, 0.6), 0, 0.05, -3.88); for (const x of [-5.09, 5.09]) kutu(g, 0.03, 0.1, 12, mat(0xf5f0e6, 0.6), x, 0.05, -1);
     // pencere ve gökyüzü
-    const gm = new THREE.MeshBasicMaterial({ map: sehir({ gece: true, tohum: 5, bogaz: false }), color: 0xb0b0c0 }); gm.map = gm.map.clone(); gm.map.repeat.set(0.3, 0.5); gm.map.offset.set(0.35, 0.3); gm.map.needsUpdate = true;
+    // pencereden karşı apartmanlar: gerçek gece fotoğrafı (Poly Haven 'hansaplatz', CC0); gelmezse kodla üretilen şehir
+    const geceF = await manzara('ev_gece');
+    const gm = new THREE.MeshBasicMaterial({ map: (geceF || sehir({ gece: true, tohum: 5, bogaz: false })).clone(), color: geceF ? 0x9a98a8 : 0xb0b0c0 });
+    if (geceF) { gm.map.repeat.set(0.3, 0.55); gm.map.offset.set(0.66, 0.3); } else { gm.map.repeat.set(0.3, 0.5); gm.map.offset.set(0.35, 0.3); } gm.map.needsUpdate = true;
     levha(g, 2.2, 2.0, gm, 0.3, 2.6, -3.88).userData.golgesiz = true;
     for (const sx of [-1, 1]) { const pr = kutu(g, 0.45, 2.5, 0.06, kumasMat(0x6a5a9a), 0.3 + sx * 1.35, 2.5, -3.8); pr.userData.golgesiz = true; }
     kutu(g, 3.4, 0.04, 0.04, mat(0x2a2a2a, 0.4, 0.6), 0.3, 3.78, -3.78).userData.golgesiz = true;

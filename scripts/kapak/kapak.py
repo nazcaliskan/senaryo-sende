@@ -1,5 +1,5 @@
 # Hikâye kapakları (Blender Cycles, başsız). Tarif: scripts/kapak/hazirla.mjs çıktısı (<çıkış>/<id>.json): kapaktaki
-# karakterler oyundaki 3D eşlemenin aynısıdır (aynı ağlar, şekil anahtarları, dokular, renkler); burada yalnızca duruş
+# karakterler oyundaki 3D eşlemenin aynısıdır (aynı gerçekçi Rocketbox avatarları, yüz şekil anahtarları, dokular, renkler); burada yalnızca duruş
 # (kemik döndürme + iki kemikli analitik IK), ışık, kamera, mekân (Poly Haven CC0 HDRI ve küçük sahne öğeleri), sis,
 # alan derinliği ve renk derecelendirmesi eklenir. Başlık görsele gömülmez: oyun HTML'de üzerine yazar.
 #
@@ -80,77 +80,80 @@ def matf(t, op, a, b=None, c=None, clamp=False):
     return m.outputs[0]
 
 # ---------------------------------------------------------------- malzemeler (oyundaki malzeme.js'in Cycles karşılığı)
-def deri_malzeme(kisi):
-    d = kisi['deri']; k = kisi.get('katman', {})
-    mat = bpy.data.materials.new('deri_' + kisi['k']); t = Agac(mat)
-    tex = t('ShaderNodeTexImage', image=resim(d['doku']))
-    uv0 = t('ShaderNodeUVMap', uv_map='UVMap')
-    t.bag(uv0.outputs[0], tex.inputs[0])
-    carpan = rgb(t, d['carpan'])
-    renk = mixc(t, tex.outputs[0], carpan.outputs[0], 1.0, 'MULTIPLY')
-    # deri üstü katmanlar: köşe maskesi (R saç derisi, G sakal, B dudak, A allık), ikinci UV x = üst göz kapağı
-    ca = t('ShaderNodeVertexColor', layer_name='Color')
-    sep = t('ShaderNodeSeparateColor'); t.bag(ca.outputs[0], sep.inputs[0])
-    uv1 = t('ShaderNodeUVMap', uv_map='UVMap.001'); sepuv = t('ShaderNodeSeparateXYZ'); t.bag(uv1.outputs[0], sepuv.inputs[0])
-    # taneli gürültü (oyundaki gibi UV ızgarasından)
-    vm = t('ShaderNodeVectorMath', operation='MULTIPLY'); vm.inputs[1].default_value = (2600, 2600, 2600); t.bag(uv0.outputs[0], vm.inputs[0])
-    fl = t('ShaderNodeVectorMath', operation='FLOOR'); t.bag(vm.outputs[0], fl.inputs[0])
-    wn = t('ShaderNodeTexWhiteNoise', noise_dimensions='3D'); t.bag(fl.outputs[0], wn.inputs[0])
-    tane = wn.outputs[0]
-    sd = k.get('sacDerisi')
-    if sd and sd[1] >= 1.5:   # kel: dokudaki saç dibi tene döner
-        renk = mixc(t, renk, tuple(d['ten']), matf(t, 'MULTIPLY', sep.outputs[0], 0.85))
-    elif sd and sd[1] >= 0.5:  # kazınmış saç
-        f = matf(t, 'MULTIPLY', sep.outputs[0], matf(t, 'MULTIPLY_ADD', tane, 0.45, 0.55))
-        renk = mixc(t, renk, tuple(sd[0]), matf(t, 'MULTIPLY', f, 0.8))
-    sk = k.get('sakal')
-    if sk:
-        st = matf(t, 'MULTIPLY', sep.outputs[1], sk[1])
-        st = matf(t, 'MULTIPLY', st, matf(t, 'MULTIPLY_ADD', matf(t, 'GREATER_THAN', tane, 0.55), 0.65, 0.35))
-        m = t('ShaderNodeMix', data_type='RGBA'); t.bag(matf(t, 'MINIMUM', st, 0.8), m.inputs[0]); t.bag(renk, m.inputs[6])
-        # deri * 0.45 + sakal * 0.35
-        k45 = mixc(t, renk, (0.45, 0.45, 0.45), 1.0, 'MULTIPLY'); kk = mixc(t, k45, tuple(x * 0.35 for x in sk[0]), 1.0, 'ADD')
-        t.bag(kk, m.inputs[7]); renk = m.outputs[2]
-    for ad, kanal in (('ruj', sep.outputs[2]), ('allik', ca.outputs[1]), ('far', sepuv.outputs[0])):
-        if ad in k and k[ad][1] > 0:
-            renk = mixc(t, renk, tuple(k[ad][0]), matf(t, 'MULTIPLY', kanal, k[ad][1] * (1.0 if ad != 'allik' else 0.8)))
-    b = t('ShaderNodeBsdfPrincipled')
-    t.bag(renk, b.inputs['Base Color'])
-    b.inputs['Roughness'].default_value = 0.47 - 0.05 * (1 - d.get('yasli', 0))
-    b.inputs['Subsurface Weight'].default_value = 0.55
+# Rocketbox dokuları + boyama maskeleri (public/insan/<avatar>/): deri yalnızca maskenin deri olduğu yerde alt yüzey
+# saçılımı ve düşük pürüzlülük alır; ten / saç / giysi rengi değiştirmesi oyundakiyle aynı formülle.
+def boya_uygula(t, renk, maske_kanal, b, yumusak):
+    """renk -> hedef × (parlaklık / özgün parlaklık) [saçta oran yumuşatılır], maske kanalı ağırlığıyla."""
+    if not b: return renk
+    hedef, refL = b
+    bw = t('ShaderNodeRGBToBW'); t.bag(renk, bw.inputs[0])
+    o = matf(t, 'DIVIDE', bw.outputs[0], max(refL, 0.002))
+    if yumusak: o = matf(t, 'MULTIPLY_ADD', o, 0.45, 0.55)
+    o = matf(t, 'MINIMUM', o, 2.6)
+    vm = t('ShaderNodeVectorMath', operation='SCALE'); vm.inputs[0].default_value = tuple(hedef); t.bag(o, vm.inputs['Scale'])
+    return mixc(t, renk, vm.outputs[0], maske_kanal)
+
+def deri_malzeme(kisi, bas):
+    D, Bo = kisi['doku'], kisi['boya']
+    mat = bpy.data.materials.new(('bas_' if bas else 'govde_') + kisi['k']); t = Agac(mat)
+    uv = t('ShaderNodeUVMap', uv_map='UVMap')
+    tex = t('ShaderNodeTexImage', image=resim(D['bas' if bas else 'govde'])); t.bag(uv.outputs[0], tex.inputs[0])
+    mk = t('ShaderNodeTexImage', image=resim(D['maske_bas' if bas else 'maske_govde'], False)); t.bag(uv.outputs[0], mk.inputs[0])
+    sm = t('ShaderNodeSeparateColor'); t.bag(mk.outputs[0], sm.inputs[0])
+    renk = tex.outputs[0]
+    if Bo.get('ten'): renk = mixc(t, renk, mixc(t, renk, tuple(Bo['ten']), 1.0, 'MULTIPLY'), sm.outputs[0])
+    if bas: renk = boya_uygula(t, renk, sm.outputs[1], Bo.get('sacBas'), True)
+    else:
+        renk = boya_uygula(t, renk, sm.outputs[1], Bo.get('ust'), False)
+        renk = boya_uygula(t, renk, sm.outputs[2], Bo.get('alt'), False)
+    b = t('ShaderNodeBsdfPrincipled'); t.bag(renk, b.inputs['Base Color'])
+    rr = t('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.82; rr.inputs['To Max'].default_value = 0.46
+    t.bag(sm.outputs[0], rr.inputs['Value']); t.bag(rr.outputs[0], b.inputs['Roughness'])
+    t.bag(matf(t, 'MULTIPLY', sm.outputs[0], 0.5), b.inputs['Subsurface Weight'])
     b.inputs['Subsurface Radius'].default_value = (1.0, 0.38, 0.22)
     b.inputs['Subsurface Scale'].default_value = 0.006
     b.subsurface_method = 'RANDOM_WALK_SKIN'
-    b.inputs['Specular IOR Level'].default_value = 0.5
-    # kabartma: renk dokusunun parlaklığından gözenek ve kırışıklık
-    bw = t('ShaderNodeRGBToBW'); t.bag(tex.outputs[0], bw.inputs[0])
-    bump = t('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.18 + 0.2 * d.get('yasli', 0); bump.inputs['Distance'].default_value = 0.0015
-    t.bag(bw.outputs[0], bump.inputs['Height'])
-    # gözenek: nesne uzayında çok ince gürültü (yakın çekimde deri dokusu), ayrıca pürüzlülükte hafif dalgalanma
-    tc = t('ShaderNodeTexCoord')
-    nz = t('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 900; nz.inputs['Detail'].default_value = 2; nz.inputs['Roughness'].default_value = 0.6
-    t.bag(tc.outputs['Object'], nz.inputs['Vector'])
-    bump2 = t('ShaderNodeBump'); bump2.inputs['Strength'].default_value = 0.12; bump2.inputs['Distance'].default_value = 0.0004
-    t.bag(nz.outputs[0], bump2.inputs['Height']); t.bag(bump.outputs[0], bump2.inputs['Normal'])
-    t.bag(bump2.outputs[0], b.inputs['Normal'])
-    rr = t('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.38; rr.inputs['To Max'].default_value = 0.55
-    nz2 = t('ShaderNodeTexNoise'); nz2.inputs['Scale'].default_value = 60; t.bag(tc.outputs['Object'], nz2.inputs['Vector'])
-    t.bag(nz2.outputs[0], rr.inputs['Value']); t.bag(rr.outputs[0], b.inputs['Roughness'])
+    b.inputs['Specular IOR Level'].default_value = 0.45
+    sh = t('ShaderNodeMapRange'); sh.inputs['To Min'].default_value = 0.3; sh.inputs['To Max'].default_value = 0.0
+    t.bag(sm.outputs[0], sh.inputs['Value']); t.bag(sh.outputs[0], b.inputs['Sheen Weight'])   # kumaşta sheen
+    n = D.get('bas_n' if bas else 'govde_n')
+    if n and os.path.exists(n):
+        nt = t('ShaderNodeTexImage', image=resim(n, False)); t.bag(uv.outputs[0], nt.inputs[0])
+        nm = t('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = 0.9; t.bag(nt.outputs[0], nm.inputs['Color']); t.bag(nm.outputs[0], b.inputs['Normal'])
+    t.bag(b.outputs[0], t.out.inputs[0])
+    return mat
+
+def sac_malzeme(kisi):
+    D, Bo = kisi['doku'], kisi['boya']
+    mat = bpy.data.materials.new('sac_' + kisi['k']); t = Agac(mat)
+    tex = t('ShaderNodeTexImage', image=resim(D['sac']))
+    renk = boya_uygula(t, tex.outputs[0], 1.0, Bo.get('sac'), True)
+    b = t('ShaderNodeBsdfPrincipled'); t.bag(renk, b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = 0.45; b.inputs['Specular IOR Level'].default_value = 0.2
+    b.inputs['Anisotropic'].default_value = 0.6
+    # alfa neredeyse ikili (oyundaki alfa sınaması gibi): yarı saydam kartlar köşeli gri lekeler yapıyordu
+    a = t('ShaderNodeMapRange', interpolation_type='SMOOTHSTEP'); a.inputs['From Min'].default_value = 0.35; a.inputs['From Max'].default_value = 0.6
+    t.bag(tex.outputs[1], a.inputs['Value']); t.bag(a.outputs[0], b.inputs['Alpha'])
     t.bag(b.outputs[0], t.out.inputs[0])
     return mat
 
 def goz_malzeme(kisi):
-    mat = bpy.data.materials.new('goz'); t = Agac(mat)
-    tex = t('ShaderNodeTexImage', image=resim(kisi['goz']))
-    b = t('ShaderNodeBsdfPrincipled'); t.bag(tex.outputs[0], b.inputs['Base Color'])
-    b.inputs['Roughness'].default_value = 0.18; b.inputs['Specular IOR Level'].default_value = 0.35
-    # kornea: dokunun saydam kısmı ince, hafif yansıtan bir kabuk (ıslaklık ve küçük ışık noktası; kenarda parlamasın)
-    cam = t('ShaderNodeBsdfGlossy', distribution='GGX'); cam.inputs['Roughness'].default_value = 0.04
-    tr = t('ShaderNodeBsdfTransparent')
-    km = t('ShaderNodeMixShader'); km.inputs[0].default_value = 0.06; t.bag(tr.outputs[0], km.inputs[1]); t.bag(cam.outputs[0], km.inputs[2])
-    a = matf(t, 'GREATER_THAN', tex.outputs[1], 0.5)
-    m = t('ShaderNodeMixShader'); t.bag(a, m.inputs[0]); t.bag(km.outputs[0], m.inputs[1]); t.bag(b.outputs[0], m.inputs[2])
-    t.bag(m.outputs[0], t.out.inputs[0])
+    D, Bo = kisi['doku'], kisi['boya']
+    mat = bpy.data.materials.new('goz_' + kisi['k']); t = Agac(mat)
+    tex = t('ShaderNodeTexImage', image=resim(D['bas']))
+    renk = tex.outputs[0]
+    if Bo.get('goz'):
+        # iris: orta parlaklıktaki pikseller hedef renge (oyundaki gibi)
+        bw = t('ShaderNodeRGBToBW'); t.bag(renk, bw.inputs[0])
+        a = t('ShaderNodeMapRange', interpolation_type='SMOOTHSTEP'); a.inputs['From Min'].default_value = 0.015; a.inputs['From Max'].default_value = 0.06; t.bag(bw.outputs[0], a.inputs['Value'])
+        c = t('ShaderNodeMapRange', interpolation_type='SMOOTHSTEP'); c.inputs['From Min'].default_value = 0.3; c.inputs['From Max'].default_value = 0.5
+        c.inputs['To Min'].default_value = 1; c.inputs['To Max'].default_value = 0; t.bag(bw.outputs[0], c.inputs['Value'])
+        w = matf(t, 'MULTIPLY', a.outputs[0], c.outputs[0])
+        vm = t('ShaderNodeVectorMath', operation='SCALE'); vm.inputs[0].default_value = tuple(Bo['goz']); t.bag(matf(t, 'DIVIDE', bw.outputs[0], 0.16), vm.inputs['Scale'])
+        renk = mixc(t, renk, vm.outputs[0], w)
+    b = t('ShaderNodeBsdfPrincipled'); t.bag(renk, b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = 0.3; b.inputs['Coat Weight'].default_value = 1.0; b.inputs['Coat Roughness'].default_value = 0.03
+    t.bag(b.outputs[0], t.out.inputs[0])
     return mat
 
 def duz_malzeme(ad, renk, puruz=0.4, sss=0.0):
@@ -159,92 +162,17 @@ def duz_malzeme(ad, renk, puruz=0.4, sss=0.0):
     if sss: b.inputs['Subsurface Weight'].default_value = sss; b.inputs['Subsurface Scale'].default_value = 0.003
     t.bag(b.outputs[0], t.out.inputs[0]); return mat
 
-def kil_malzeme(p):
-    """Kaş ve kirpik: ince kartlar kenardan bakınca Fresnel parlaması yapmasın diye yalnızca yaygın + saydam."""
-    mat = bpy.data.materials.new(p['id']); t = Agac(mat)
-    tex = t('ShaderNodeTexImage', image=resim(p['doku']))
-    renk = mixc(t, mixc(t, tex.outputs[0], (2, 2, 2), 1.0, 'MULTIPLY'), tuple(p['renk']), 1.0, 'MULTIPLY')
-    d = t('ShaderNodeBsdfDiffuse'); t.bag(renk, d.inputs['Color'])
-    tr = t('ShaderNodeBsdfTransparent'); m = t('ShaderNodeMixShader')
-    t.bag(tex.outputs[1], m.inputs[0]); t.bag(tr.outputs[0], m.inputs[1]); t.bag(d.outputs[0], m.inputs[2]); t.bag(m.outputs[0], t.out.inputs[0])
-    return mat
-
-def parca_malzeme(p):
-    if p['tur'] in ('kas', 'kirpik') and p.get('doku'): return kil_malzeme(p)
-    mat = bpy.data.materials.new(p['id']); t = Agac(mat)
-    b = t('ShaderNodeBsdfPrincipled')
-    tex = None
-    if p.get('doku'):
-        tex = t('ShaderNodeTexImage', image=resim(p['doku']))
-        uv = t('ShaderNodeUVMap', uv_map='UVMap'); t.bag(uv.outputs[0], tex.inputs[0])
-    tur = p['tur']
-    if p['mod'] == 'tint' and tex:
-        ana = rgb(t, p['renk']).outputs[0]
-        if p.get('altZ') is not None:
-            uv1 = t('ShaderNodeUVMap', uv_map='UVMap.001'); s = t('ShaderNodeSeparateXYZ'); t.bag(uv1.outputs[0], s.inputs[0])
-            mr = t('ShaderNodeMapRange', interpolation_type='SMOOTHSTEP'); mr.inputs['From Min'].default_value = p['altZ'] - 0.012; mr.inputs['From Max'].default_value = p['altZ'] + 0.012
-            t.bag(s.outputs[0], mr.inputs['Value'])
-            ana = mixc(t, tuple(p['alt']), ana, mr.outputs[0])
-        if p.get('maske'):
-            mk = t('ShaderNodeTexImage', image=resim(p['maske'], False)); t.bag(uv.outputs[0], mk.inputs[0])
-            sm = t('ShaderNodeSeparateColor'); t.bag(mk.outputs[0], sm.inputs[0])
-            ana = mixc(t, ana, tuple(p['ic']), sm.outputs[0]); ana = mixc(t, ana, tuple(p['vurgu']), sm.outputs[1])
-        iki = mixc(t, tex.outputs[0], (2, 2, 2), 1.0, 'MULTIPLY')
-        renk = mixc(t, iki, ana, 1.0, 'MULTIPLY')
-        t.bag(renk, b.inputs['Base Color'])
-    elif tex:
-        t.bag(tex.outputs[0], b.inputs['Base Color'])
-    b.inputs['Roughness'].default_value = p.get('puruz') or 0.6
-    b.inputs['Metallic'].default_value = p.get('metal') or 0
-    if tur in ('sac', 'sakal'):
-        # saç: ölçülü, saç renginde parlama; ince kart kenarlarında Fresnel parlaması olmasın diye yansıma düşük
-        b.inputs['Roughness'].default_value = 0.5
-        b.inputs['Specular IOR Level'].default_value = 0.18
-        b.inputs['Specular Tint'].default_value = (*[min(1, 0.3 + x * 3) for x in p['renk']], 1)
-    elif tur in ('kas', 'kirpik'):
-        b.inputs['Roughness'].default_value = 0.7; b.inputs['Specular IOR Level'].default_value = 0.15
-    elif tur in ('ust', 'alt', 'set', 'elbise'):
-        b.inputs['Sheen Weight'].default_value = 0.35; b.inputs['Sheen Roughness'].default_value = 0.5
-        b.inputs['Specular IOR Level'].default_value = 0.35
-    if p.get('alfa') and tex:
-        if tur in ('sac', 'kas', 'kirpik', 'sakal'):
-            # alfa kenarı yumuşatma: alfanın gücü ince kartlarda hafif artırılır
-            t.bag(matf(t, 'POWER', tex.outputs[1], 0.8), b.inputs['Alpha'])
-        else:
-            t.bag(tex.outputs[1], b.inputs['Alpha'])
-    if tur == 'gozluk':
-        # gözlük: oyunda tek yüzlü çizilir (camın arka yüzü görünmez); Cycles'ta da arka yüzler saydam
-        gm = t('ShaderNodeNewGeometry'); tr = t('ShaderNodeBsdfTransparent'); mx = t('ShaderNodeMixShader')
-        t.bag(gm.outputs['Backfacing'], mx.inputs[0]); t.bag(b.outputs[0], mx.inputs[1]); t.bag(tr.outputs[0], mx.inputs[2])
-        t.bag(mx.outputs[0], t.out.inputs[0])
-        return mat
-    if p.get('normal') and tur not in ('sac', 'sakal') and not os.environ.get('KAPAK_NORMALSIZ'):
-        nt = t('ShaderNodeTexImage', image=resim(p['normal'], False)); t.bag(uv.outputs[0], nt.inputs[0])
-        nm = t('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = 0.8; t.bag(nt.outputs[0], nm.inputs['Color']); t.bag(nm.outputs[0], b.inputs['Normal'])
+def ek_malzeme(kisi, ad):
+    renk_y, nor_y = kisi['doku']['ek'].get(ad, [None, None])
+    mat = bpy.data.materials.new(ad + '_' + kisi['k']); t = Agac(mat)
+    b = t('ShaderNodeBsdfPrincipled'); b.inputs['Roughness'].default_value = 0.5
+    if renk_y and os.path.exists(renk_y):
+        tex = t('ShaderNodeTexImage', image=resim(renk_y)); t.bag(tex.outputs[0], b.inputs['Base Color'])
+        if 'glass' in ad or 'gozluk' in ad: t.bag(tex.outputs[1], b.inputs['Alpha'])
+    if nor_y and os.path.exists(nor_y):
+        nt = t('ShaderNodeTexImage', image=resim(nor_y, False)); nm = t('ShaderNodeNormalMap'); t.bag(nt.outputs[0], nm.inputs['Color']); t.bag(nm.outputs[0], b.inputs['Normal'])
     t.bag(b.outputs[0], t.out.inputs[0])
     return mat
-
-def gozluk_cami(o, kisi):
-    """Gözlük camı: çerçevenin içinde, göz önündeki yüzler ayrı (saydam, hafif yansıtan) malzeme alır. Oyunda cam yüzleri
-    arkadan görülmez; kapakta gözler camın ardında net görünsün diye cam saydam çizilir."""
-    import numpy as np
-    P = np.array([v.co[:] for v in o.data.vertices])
-    if not len(P): return
-    cam = bpy.data.materials.new('gozluk_cami'); t = Agac(cam)
-    g = t('ShaderNodeBsdfGlossy'); g.inputs['Roughness'].default_value = 0.04
-    tr = t('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (0.95, 0.95, 0.97, 1)
-    m = t('ShaderNodeMixShader'); m.inputs[0].default_value = 0.07; t.bag(tr.outputs[0], m.inputs[1]); t.bag(g.outputs[0], m.inputs[2]); t.bag(m.outputs[0], t.out.inputs[0])
-    o.data.materials.append(cam)
-    sec = np.zeros(len(P), bool)
-    for s_ in (1, -1):
-        yan = P[:, 0] * s_ > 0.004
-        if yan.sum() < 8: continue
-        ex = np.median(P[yan, 0]); ez = np.median(P[yan, 2])
-        d = np.hypot(P[:, 0] - ex, P[:, 2] - ez)
-        R = np.percentile(d[yan], 92)
-        sec |= yan & (d < 0.8 * R)
-    for poly in o.data.polygons:
-        if all(sec[i] for i in poly.vertices): poly.material_index = 1
 
 # ---------------------------------------------------------------- karakter kurulumu
 def kisi_kur(kisi):
@@ -255,40 +183,28 @@ def kisi_kur(kisi):
     rig.name = 'rig_' + kisi['k']
     meshler = []
     for o in yeni:
-        if o.type == 'MESH' and o.parent is None and o.name.startswith('Icosphere'):
-            bpy.data.objects.remove(o); continue
         if o.type != 'MESH': continue
+        if o.parent is None and o.name.startswith('Icosphere'):
+            bpy.data.objects.remove(o); continue
         o.name = kisi['k'] + '_' + o.name
-        if any(g and g in o.name for g in os.environ.get('KAPAK_GIZLE', '').split(',')):
-            o.hide_render = True
         meshler.append(o)
         if o.data.shape_keys:
             kb = o.data.shape_keys.key_blocks
             for a, v in kisi['morf'].items():
-                if a in kb: kb[a].value = v
-    # malzemeler
-    parca = {p['id']: p for p in kisi['parcalar']}
-    for o in meshler:
-        ad = o.name[len(kisi['k']) + 1:]
-        o.data.materials.clear()
-        if ad == 'beden': m = deri_malzeme(kisi)
-        elif ad == 'goz': m = goz_malzeme(kisi)
-        elif ad == 'dis': m = duz_malzeme('dis', (0.62, 0.56, 0.45), 0.35, 0.3)
-        elif ad == 'dil': m = duz_malzeme('dil', (0.4, 0.09, 0.1), 0.4, 0.4)
-        elif ad in parca: m = parca_malzeme(parca[ad])
-        else: continue
-        o.data.materials.append(m)
-        tur = parca[ad]['tur'] if ad in parca else ad
-        if tur == 'gozluk': gozluk_cami(o, kisi)
+                if a in kb: kb[a].value = min(1.0, v)
+        for i, slot in enumerate(o.material_slots):
+            ad = slot.material.name.split('.')[0] if slot.material else ''
+            if ad == 'bas': m = deri_malzeme(kisi, True)
+            elif ad == 'govde': m = deri_malzeme(kisi, False)
+            elif ad == 'sac' and kisi['doku'].get('sac'): m = sac_malzeme(kisi)
+            elif ad == 'goz': m = goz_malzeme(kisi)
+            elif ad.startswith('ek_'): m = ek_malzeme(kisi, ad)
+            else: continue
+            o.material_slots[i].material = m
         for poly in o.data.polygons: poly.use_smooth = True
-        # özel normaller alt bölmeyle birlikte çok bellek ister (karakter başına GB'larca): silinir, yumuşak gölgeleme yeter
         if 'custom_normal' in o.data.attributes: o.data.attributes.remove(o.data.attributes['custom_normal'])
-        # pürüzsüz yüzey: beden ve kıyafette bir kademe bölme (kartlarda değil)
-        if tur in os.environ.get('KAPAK_ALTBOL', 'ust,alt,set,elbise,ayakkabi,sapka').split(','):   # beden alt bölmesi karakter başına GB'larca bellek ister
-            s = o.modifiers.new('yumusat', 'SUBSURF'); s.levels = 0; s.render_levels = 1
-        if ad == 'goz':
-            o.visible_shadow = False
-    rig.scale = (kisi['olcek'],) * 3
+    o_, en = kisi.get('olcek', 1), kisi.get('en', 1)
+    rig.scale = (o_ * en, o_ * en, o_)
     kisi['_rig'] = rig; kisi['_mesh'] = meshler
     bellek('kur ' + kisi['k'])
     return rig
@@ -353,7 +269,8 @@ def parmaklar(rig, s, kivrim, bas=0.3):
             if ad not in rig.pose.bones: continue
             boy = (P('middle_02') - P('middle_01')).normalized(); en = (P('index_01') - P('pinky_01')).normalized()
             avuc = boy.cross(en).normalized() * (1 if s == 'l' else -1)
-            yon = (uc_noktasi(rig, ad) - bas_noktasi(rig, ad)).normalized()
+            sonraki = f + '_0' + str(int(n) + 1) + '_' + s
+            yon = ((bas_noktasi(rig, sonraki) if sonraki in rig.pose.bones else uc_noktasi(rig, ad)) - bas_noktasi(rig, ad)).normalized()
             eksen = yon.cross(avuc).normalized()
             eksen_don(rig, ad, eksen, (kivrim * (1 + ek)) * c)
     for n, c in (('01', 0.4), ('02', 0.6), ('03', 0.5)):
@@ -439,7 +356,7 @@ def poz_uygula(kisi, kam_konum):
             parmaklar(rig, s, 15, 0.1)
         elif k == 'kavus':   # kollar kavuşturulmuş: ön kollar göğüs altında üst üste, eller karşı kolun üstünde
             ust = s == 'r'   # sağ ön kol üstte
-            iki_kemik_ik(rig, s, nok(gog, -sg * 0.1, 0.22 + (0.03 if ust else 0), 0.02 + (0.035 if ust else -0.01)), nok(gog, sg * 0.5, 0.6, -0.2))
+            iki_kemik_ik(rig, s, nok(gog, -sg * 0.1, 0.17 + (0.03 if ust else 0), -0.02 + (0.035 if ust else -0.01)), nok(gog, sg * 0.5, 0.6, -0.2))
             kol_burul(rig, s, sg * (40 if ust else 15))
             yonelt(rig, 'hand_' + s, (-sol * sg) * 0.55 + ileri * -1.0 + yuk * (0.2 if ust else -0.05), 'middle_01_' + s)
             parmaklar(rig, s, 60 if ust else 70, 0.3)
@@ -682,42 +599,8 @@ for kisi in TARIF['kisiler']:
     if kisi.get('kart'): kart_ekle(kisi)
 kamera_kur()   # duruştan sonra gözler biraz yer değiştirir: kadraj yeniden oturtulur
 
-# kıyafetin içinden beden taşmasın: pozdan sonra kıyafetin hemen altında kalan beden köşeleri 'ice' şekil anahtarıyla
-# normal boyunca içeri çekilir (oyundaki gizleme ile aynı amaç; burada kenarlara yakın, gizlenmemiş köşeler için)
-from mathutils.kdtree import KDTree
-def ice_cek(kisi):
-    dg = bpy.context.evaluated_depsgraph_get()
-    beden = next(o for o in kisi['_mesh'] if o.name.endswith('_beden'))
-    giysiler = [o for o in kisi['_mesh'] if any(o.name.endswith('_' + p['id']) for p in kisi['parcalar'] if p['tur'] in ('ust', 'alt', 'set', 'elbise'))]
-    if not giysiler: return
-    noktalar = []
-    for g in giysiler:
-        e = g.evaluated_get(dg); m = e.to_mesh()
-        noktalar += [(g.matrix_world @ v.co, (g.matrix_world.to_3x3() @ v.normal).normalized()) for v in m.vertices]
-        e.to_mesh_clear()
-    kd = KDTree(len(noktalar))
-    for i, (p, n) in enumerate(noktalar): kd.insert(p, i)
-    kd.balance()
-    e = beden.evaluated_get(dg); m = e.to_mesh()
-    secili = {}
-    for v in m.vertices:
-        p = beden.matrix_world @ v.co; n = (beden.matrix_world.to_3x3() @ v.normal).normalized()
-        c, i, d = kd.find(p)
-        if d > 0.03: continue
-        # giysi bu köşenin dışında ya da çok yakınındaysa içeri çek
-        if (c - p).dot(n) > -0.004: secili[v.index] = max(0.0, 0.016 - max(0.0, (c - p).dot(n)))
-    e.to_mesh_clear()
-    if not secili: return
-    sk = beden.shape_key_add(name='ice', from_mix=False)
-    for i, k in secili.items():
-        sk.data[i].co = sk.data[i].co - beden.data.vertices[i].normal * (0.008 + k)
-    sk.value = 1.0
-    up()
-
 bellek('poz')
 for kisi in TARIF['kisiler']:
-    ice_cek(kisi)
-    bellek('ice ' + kisi['k'])
     # bellek: kullanılmayan (sıfır) şekil anahtarları silinir
     for o in kisi['_mesh']:
         if o.data.shape_keys:

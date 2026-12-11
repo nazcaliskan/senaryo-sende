@@ -29,7 +29,20 @@ export default {
     // ağaçlar (kartlı, ışığı süzen taçlar) ve çiçek tarhları
     const R = (() => { let s = 9; return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; })(); void R;
     [[-6.5, -5, 1.3], [6.2, -7, 1.5], [-9, -10, 1.8], [-4.8, -10, 1.0], [12, -16, 2]].forEach(([x, z, s], i) => agac(g, x, z, s, i + 1));
-    for (const sx of [-1, 1]) cicekTarhi(g, sx * 2.05, -4.5, 0.9, 12, { tohum: sx > 0 ? 3 : 4 });
+    // çiçek tarhları: gerçek çalı, eğrelti ve çiçek modelleri (Poly Haven, CC0); gelmezse kodla üretilen öbekler
+    const [calı, egrelti, cicek] = await Promise.all([model('shrub_sorrel_01', { boy: 0.55, eksen: 'y' }), model('fern_02', { boy: 0.6, eksen: 'y' }), model('flower_empodium', { boy: 0.32, eksen: 'y' })].map(p => p.catch(() => null)));
+    if (calı && egrelti && cicek) {
+      const r = (() => { let t = 7; return () => ((t = (t * 16807) % 2147483647) - 1) / 2147483646; })();
+      const toprak = await doku('gravel_floor', 0.8, 0.8, { color: 0x5a4636 });
+      for (const sx of [-1, 1]) {
+        duzlem(g, 0.9, 12, toprak, sx * 2.05, 0.012, -4.5, -Math.PI / 2).userData.golgesiz = true;
+        for (let i = 0; i < 16; i++) {
+          const z = 1.2 - i * 0.75, kaynak = i % 3 === 1 ? egrelti : calı, o = kaynak.clone();
+          o.position.set(sx * (2.15 + (r() - 0.5) * 0.15), 0.01, z + (r() - 0.5) * 0.2); o.rotation.y = r() * 6.28; o.scale.multiplyScalar(0.65 + r() * 0.3); g.add(o);
+          const c = cicek.clone(); c.position.set(sx * (2.1 + (r() - 0.5) * 0.25), 0.01, z - 0.37); c.rotation.y = r() * 6.28; c.scale.multiplyScalar(0.7 + r() * 0.3); g.add(c);
+        }
+      }
+    } else for (const sx of [-1, 1]) cicekTarhi(g, sx * 2.05, -4.5, 0.9, 12, { tohum: sx > 0 ? 3 : 4 });
     // yol kenarı taş bordür
     for (const sx of [-1, 1]) kutu(g, 0.12, 0.08, 24, mat(0xb8b0a0, 0.85), sx * 1.36, 0.04, -5);
     // kahvaltı masası ve bank

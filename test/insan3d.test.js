@@ -1,55 +1,62 @@
-// 3D insanlar (src/insan/): hikâye kadrolarının 3D eşlemesi tutarlı ve geçerli; düzenleyicide yapılan her seçim
-// oyundaki 3D avatarla birebir aynı; varlıklar diskte, lisansları CC0, indirme bütçesi içinde.
+// Gerçekçi 3D insanlar (src/insan/, Microsoft Rocketbox avatarları, MIT): hikâye kadrolarının avatar eşlemesi tutarlı ve
+// geçerli; bir kadroda aynı avatar iki kez kullanılmaz; düzenleyicide yapılan her seçim oyundaki 3D avatarla birebir
+// aynı; eski kayıtlar geçerli bir avatara eşlenir; varlıklar diskte, lisans MIT, indirme bütçesi içinde.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { WORLDS } from '../src/stories/index.js';
 import { episodesOf } from '../src/engine/episodes.js';
-import { hikayeEsle, bolumEsle } from '../src/karakter2d/eslem.js';
-import { gorunum3d, SAC3D, KAS3D, SAKAL3D, GOZLUK3D } from '../src/insan/esle3d.js';
-import { profil } from '../src/avatar/profil.js';
-import { oyuncu2d, ALANLAR, FAR_RENK, ALT_RENK, IC_RENK, KRAVAT_RENK } from '../src/karakter2d/profil2d.js';
+import { hikayeEsle, bolumEsle, profildenEski } from '../src/karakter2d/eslem.js';
+import { gorunum3d, avatarSec, avatarListesi } from '../src/insan/esle3d.js';
+import { AVATARLAR } from '../src/insan/katalog3d.js';
+import { profil, VARS } from '../src/avatar/profil.js';
+import { oyuncu2d, ALANLAR, ALT_RENK } from '../src/karakter2d/profil2d.js';
 import { VARSAYILAN } from '../src/karakter2d/ciz.js';
-import { SAC_KADIN, SAC_ERKEK } from '../src/karakter2d/sac.js';
 import { KIYAFETLER } from '../src/karakter2d/govde.js';
-import { TENLER, SAC_RENK, GOZ_RENK, KIYAFET_RENK, RUJ_RENK } from '../src/karakter2d/renk.js';
+import { TENLER, SAC_RENK, KIYAFET_RENK, GOZ_RENK } from '../src/karakter2d/renk.js';
 
 const KOK = new URL('../public/insan/', import.meta.url);
 const B = JSON.parse(fs.readFileSync(new URL('insan.json', KOK)));
-const boyut = f => fs.statSync(new URL(f, KOK)).size;
 const var_ = f => fs.existsSync(new URL(f, KOK));
+const renk = /^#[0-9a-f]{6}$/i;
 
-// Bir 3D görünüşün geçerliliği: her parça, doku ve şekil anahtarı bildirimde ve diskte var
+// Bir 3D görünüşün geçerliliği: avatar katalogda ve diskte (model + dokular + maskeler), cinsiyet uyumlu, renkler geçerli
 function gecerli(g, ad) {
   assert.ok(g.cins === 'k' || g.cins === 'e', ad + ' cins');
-  assert.ok(B.deri[g.deri.doku], ad + ' deri ' + g.deri.doku);
-  assert.match(g.deri.renk, /^#[0-9a-f]{6}$/i, ad + ' ten');
-  assert.ok(B.goz[g.goz], ad + ' göz ' + g.goz);
-  assert.ok(g.olcek > 0.9 && g.olcek < 1.1, ad + ' ölçek');
-  for (const [a, w] of Object.entries(g.morf)) {
-    assert.ok(B.anahtarlar.includes(a), ad + ' bilinmeyen şekil anahtarı ' + a);
-    assert.ok(w >= 0 && w <= 1.5, ad + ' ' + a + '=' + w);
-  }
-  const turler = new Set();
-  for (const p of g.parcalar) {
-    const v = B.varliklar[p.id];
-    assert.ok(v, ad + ' bilinmeyen parça ' + p.id);
-    assert.ok(v.cins.includes(g.cins), ad + ' ' + p.id + ' bu cinsiyete uymuyor');
-    assert.ok(var_(g.cins + '/' + p.id + '.glb'), p.id + ' GLB yok');
-    for (const k of ['doku', 'normal', 'maske']) if (v[k]) assert.ok(var_('doku/' + v[k]), p.id + ' ' + k);
-    if (p.renk) assert.match(p.renk, /^#[0-9a-f]{6}$/i, ad + ' ' + p.id + ' renk');
-    turler.add(v.tur);
-  }
-  // her karakterin kaşı, kirpiği, ayakkabısı ve bir üst giysisi var; tek parçalı giysi yoksa alt giysisi de
-  for (const t of ['kas', 'kirpik', 'ayakkabi']) assert.ok(turler.has(t), ad + ' ' + t + ' yok');
-  assert.ok(turler.has('set') || turler.has('elbise') || (turler.has('ust') && turler.has('alt')), ad + ' kıyafet eksik: ' + [...turler]);
+  const A = AVATARLAR[g.avatar]; assert.ok(A, ad + ' bilinmeyen avatar ' + g.avatar);
+  assert.equal(A.cins, g.cins, ad + ' avatarın cinsiyeti');
+  for (const f of ['model.glb', 'bas.webp', 'govde.webp', 'bas_d.webp', 'govde_d.webp', 'maske_bas.webp', 'maske_govde.webp', 'onizleme.webp', ...(A.malz.includes('sac') ? ['sac.webp', 'sac_d.webp'] : [])])
+    assert.ok(var_(g.avatar + '/' + f), g.avatar + '/' + f + ' yok');
+  for (const n of A.normal) assert.ok(var_(g.avatar + '/' + n + '_n.webp') && var_(g.avatar + '/' + n + '_n_d.webp'), g.avatar + ' normal ' + n);
+  for (const e of A.ek) assert.ok(var_(g.avatar + '/' + e + '.webp'), g.avatar + ' ' + e);
+  for (const k of ['ten', 'sac', 'ust', 'alt']) assert.ok(g[k] === null || renk.test(g[k]), ad + ' ' + k + '=' + g[k]);
+  assert.match(g.goz, renk, ad + ' göz rengi');
+  assert.ok(g.olcek > 0.94 && g.olcek < 1.06, ad + ' ölçek'); assert.ok(g.en >= 0.9 && g.en <= 1.1, ad + ' en');
 }
 
-test('her hikâye karakteri geçerli bir 3D görünüşe eşlenir (40+ farklı karakter)', () => {
+test('katalog: 40-60 avatar, iki cinsiyet ve üç yaş bandı, her birinin yüz şekil anahtarları ve referans renkleri var', () => {
+  const ids = Object.keys(AVATARLAR);
+  assert.ok(ids.length >= 40 && ids.length <= 64, 'avatar sayısı ' + ids.length);
+  for (const c of ['k', 'e']) for (const y of ['genc', 'orta', 'yasli']) assert.ok(avatarListesi(c, y).length >= 4, c + ' ' + y + ' az');
+  for (const id of ids) {
+    const v = B.avatarlar[id]; assert.ok(v, id + ' bildirimde yok');
+    for (const a of ['blink', 'smile', 'jawOpen', 'frown', 'browInnerUp', 'browDown', 'eyeWide', 'mouthFunnel', 'press']) assert.ok(v.anahtarlar.includes(a), id + ' ' + a);
+    assert.match(AVATARLAR[id].ref.ten, renk); assert.ok(AVATARLAR[id].gozY > 1.4 && AVATARLAR[id].gozY < 1.8, id + ' göz yüksekliği');
+  }
+});
+
+test('her hikâye karakteri geçerli bir avatara eşlenir; bir kadroda her karakter ayrı avatar (40+ farklı görünüş)', () => {
   const imzalar = new Set(); let n = 0;
-  for (const w of WORLDS) for (const [k, p] of Object.entries(hikayeEsle(w))) {
-    const g = gorunum3d(p, w.id + '.' + k); gecerli(g, w.id + '.' + k); n++;
-    imzalar.add(JSON.stringify([g.cins, g.parcalar.map(x => x.id + x.renk), g.deri, g.morf]));
+  for (const w of WORLDS) {
+    const kadro = new Map();
+    for (const [k, p] of Object.entries(hikayeEsle(w))) {
+      const g = gorunum3d(p, w.id + '.' + k); gecerli(g, w.id + '.' + k); n++;
+      imzalar.add(JSON.stringify([g.avatar, g.sac, g.ten]));
+      const ayni = [...kadro.entries()].find(([, a]) => a === g.avatar);
+      // kadroda o cinsiyetten avatardan çok karakter yoksa tekrar olmamalı
+      if (avatarListesi(g.cins).length >= Object.values(hikayeEsle(w)).filter(q => q.cins === g.cins).length) assert.ok(!ayni, `${w.id}: ${k} ve ${ayni && ayni[0]} aynı avatar (${g.avatar})`);
+      kadro.set(k, g.avatar);
+    }
   }
   assert.ok(n >= 40, 'karakter sayısı ' + n);
   assert.ok(imzalar.size >= 40, 'farklı 3D görünüş sayısı ' + imzalar.size);
@@ -62,34 +69,35 @@ test('aynı karakter bütün bölümlerde aynı 3D görünüşe sahip (determini
       const m = bolumEsle(w, ep.cast || {}, w.id);
       for (const k of Object.keys(ep.cast || {})) assert.deepEqual(gorunum3d(m[k], w.id + '.' + k), gorunum3d(h[k], w.id + '.' + k), `${w.id}.${k} bölüm ${ep.no}`);
     }
-    // yeniden hesaplama aynı sonucu verir
     for (const [k, p] of Object.entries(h)) assert.deepEqual(gorunum3d(JSON.parse(JSON.stringify(p)), w.id + '.' + k), gorunum3d(p, w.id + '.' + k));
   }
 });
 
-test('bir kadroda kadınlar kadın, erkekler erkek bedeniyle; yaşlılar yaşlı derisiyle; meslek kıyafetleri doğru', () => {
+test('kadroda kadınlar kadın, erkekler erkek avatarla; yaşlılar yaşlıya uygun avatarla; meslek kıyafetleri doğru', () => {
+  let yasliUygun = 0, yasliN = 0;
   for (const w of WORLDS) for (const [k, p] of Object.entries(hikayeEsle(w))) {
-    const g = gorunum3d(p, w.id + '.' + k);
-    assert.equal(g.cins, p.cins, w.id + '.' + k);
-    assert.ok(g.deri.doku.includes('_' + (p.yas || 'genc') + '_'), w.id + '.' + k + ' yaş derisi');
-    if (p.kiyafet === 'doktor') assert.ok(g.parcalar.some(x => x.id === 'takim_e_smokin' && x.renk === '#f4f4f2'), w.id + '.' + k + ' doktor önlüğü');
-    if (p.kiyafet === 'hasta') assert.ok(g.parcalar.some(x => x.id === 'elbise_tunik'), w.id + '.' + k + ' hastane önlüğü');
-    if (p.cins === 'e' && p.sakal && SAKAL3D[p.sakal]) assert.ok(g.parcalar.some(x => x.id === SAKAL3D[p.sakal]), w.id + '.' + k + ' sakal');
+    const g = gorunum3d(p, w.id + '.' + k), A = AVATARLAR[g.avatar], ad = w.id + '.' + k;
+    assert.equal(g.cins, p.cins, ad);
+    if (p.yas === 'yasli') { yasliN++; if (A.yaslar.includes('yasli')) yasliUygun++; else assert.ok(A.yaslar.includes('orta'), ad + ' yaşlı karakter genç avatarda (' + g.avatar + ')'); }
+    if (p.yas === 'genc') assert.ok(!A.yaslar.every(y => y === 'yasli'), ad + ' genç karakter yaşlı avatarda');
+    for (const m of ['doktor', 'polis', 'kaptan']) if (p.kiyafet === m && avatarListesi(p.cins).some(id => AVATARLAR[id].giysi.includes(m))) assert.ok(A.giysi.includes(m), ad + ' ' + m + ' kıyafeti (' + g.avatar + ')');
+    if (!['doktor', 'polis', 'kaptan', 'hasta'].includes(p.kiyafet)) assert.ok(!A.giysi.some(x => ['doktor', 'polis', 'kaptan', 'hasta'].includes(x)), ad + ' sivil karakter üniformalı (' + g.avatar + ')');
   }
+  assert.ok(yasliUygun / yasliN > 0.6, 'yaşlı karakterlerin çoğu yaşlı avatarda: ' + yasliUygun + '/' + yasliN);
 });
 
-// Düzenleyicinin sunduğu bütün seçenekler (karakter2d/duzenleyici.js ile aynı kaynaklar; test/oyuncu2d.test.js gibi)
+// Düzenleyicinin 3D sekmelerinin sunduğu seçenekler (karakter2d/duzenleyici.js TABS3D) ve 2D alanlar
 function secenekler(cins) {
-  const I = ALANLAR.IZIN, out = [];
-  const ekle = (k, liste) => { for (const v of liste) out.push([k, v]); };
-  for (const k of ['vucut', 'yuz', 'gozTip', 'burunTip', 'dudakTip', 'kasTip', 'ceneTip', 'poz', 'yas', 'gozluk', 'kupe', 'sapka', 'liner', 'kirpik', 'aci']) ekle(k, I[k]);
-  ekle('sac', Object.keys(cins === 'k' ? SAC_KADIN : SAC_ERKEK));
-  ekle('kiyafet', Object.keys(KIYAFETLER).filter(k => cins === 'k' || !KIYAFETLER[k].kadin));
-  if (cins === 'k') ekle('alt', ['pantolon', 'etek']); else ekle('sakal', I.sakal);
-  ekle('ten', TENLER); ekle('gozRenk', GOZ_RENK); ekle('sacRenk', SAC_RENK); ekle('ustRenk', KIYAFET_RENK); ekle('altRenk', ALT_RENK);
-  ekle('icRenk', IC_RENK); ekle('vurgu', KRAVAT_RENK); ekle('ruj', RUJ_RENK); ekle('far', FAR_RENK); ekle('boy', [-1, -0.3, 0, 0.6, 1]);
-  for (const k of ['burunBoy', 'gozAra', 'gozBoy', 'kasYuk', 'kasAci', 'agizEn', 'yuzEn']) ekle(k, [-1, 0.5, 1]);
-  for (const k of ALANLAR.RENKLER) out.push([k, '#1f9e77']);
+  const out = [];
+  for (const id of avatarListesi(cins)) out.push(['av3', id]);
+  for (const c of [null, ...TENLER]) out.push(['ten3', c]);
+  for (const c of [null, ...SAC_RENK]) out.push(['sac3', c]);
+  for (const c of [null, ...KIYAFET_RENK]) out.push(['ust3', c]);
+  for (const c of [null, ...ALT_RENK]) out.push(['alt3', c]);
+  for (const c of GOZ_RENK) out.push(['gozRenk', c]);
+  for (const k of ['vucut', 'poz', 'yas']) for (const v of ALANLAR.IZIN[k]) out.push([k, v]);
+  for (const v of [-1, -0.3, 0, 0.6, 1]) out.push(['boy', v]);
+  for (const k of Object.keys(KIYAFETLER).filter(k => cins === 'k' || !KIYAFETLER[k].kadin)) out.push(['kiyafet', k]);
   return out;
 }
 const temel = cins => Object.assign({}, VARSAYILAN, { cins, sac: cins === 'k' ? 'uzun' : 'kisa', _v: 1 });
@@ -101,39 +109,55 @@ function kaydetYukle(p) {
 test('düzenleyicideki her seçim kaydedilip yeniden yüklenince oyundaki 3D avatar önizlemeyle birebir aynı', () => {
   for (const cins of ['k', 'e']) for (const [k, v] of secenekler(cins)) {
     const p = Object.assign(temel(cins), { [k]: v });
-    const onizleme = gorunum3d(p, 'oyuncu');               // düzenleyicinin önizlemesi (stage.js buildMe)
+    const onizleme = gorunum3d(p, 'oyuncu');
     gecerli(onizleme, cins + ' ' + k + '=' + v);
-    const oyun = gorunum3d(kaydetYukle(JSON.parse(JSON.stringify(p))), 'oyuncu');   // yeniden yüklemeden sonra oyunda
+    const oyun = gorunum3d(kaydetYukle(JSON.parse(JSON.stringify(p))), 'oyuncu');
     assert.deepEqual(oyun, onizleme, `${cins} ${k}=${v} oyunda farklı`);
   }
 });
 
 test('düzenleyicideki görünür seçimler 3D avatarda gerçekten değişiklik yaratır', () => {
-  const fark = (cins, k, a, b) => JSON.stringify(gorunum3d(Object.assign(temel(cins), { [k]: a }), 'oyuncu')) !== JSON.stringify(gorunum3d(Object.assign(temel(cins), { [k]: b }), 'oyuncu'));
+  const g = (cins, ek) => gorunum3d(Object.assign(temel(cins), ek), 'oyuncu');
   for (const cins of ['k', 'e']) {
-    const sac = Object.keys(cins === 'k' ? SAC_KADIN : SAC_ERKEK);
-    for (let i = 1; i < sac.length; i++) assert.ok(fark(cins, 'sac', sac[0], sac[i]), cins + ' saç ' + sac[i]);
-    for (const k of ['yuz', 'gozTip', 'burunTip', 'dudakTip', 'ceneTip', 'vucut', 'yas']) { const l = ALANLAR.IZIN[k]; for (let i = 1; i < l.length; i++) assert.ok(fark(cins, k, l[0], l[i]), cins + ' ' + k + '=' + l[i]); }
-    for (let i = 1; i < TENLER.length; i++) assert.ok(fark(cins, 'ten', TENLER[0], TENLER[i]), 'ten');
-    for (const g of Object.keys(GOZLUK3D)) assert.ok(fark(cins, 'gozluk', null, g), 'gözlük ' + g);
-    for (const kt of Object.keys(KAS3D)) if (kt !== 'orta') assert.ok(fark(cins, 'kasTip', 'orta', kt), 'kaş ' + kt);
+    for (const id of avatarListesi(cins)) assert.equal(g(cins, { av3: id }).avatar, id, 'avatar seçimi ' + id);
+    for (const [k, alan] of [['ten3', 'ten'], ['sac3', 'sac'], ['ust3', 'ust'], ['alt3', 'alt']]) { assert.equal(g(cins, { [k]: '#1f9e77' })[alan], '#1f9e77', k); assert.equal(g(cins, { [k]: null })[alan === 'sac' ? 'ten' : alan], null); }
+    assert.ok(g(cins, { boy: 1 }).olcek > g(cins, { boy: -1 }).olcek, 'boy');
+    assert.ok(g(cins, { vucut: 'dolgun' }).en > g(cins, { vucut: 'ince' }).en, 'kilo');
+    assert.equal(g(cins, { poz: 'kavus' }).poz, 'kavus');
   }
-  for (const s of ['kirli', 'biyik', 'keci', 'sakal']) assert.ok(fark('e', 'sakal', null, s), 'sakal ' + s);
-  assert.ok(fark('k', 'ruj', null, RUJ_RENK[1]), 'ruj');
-  assert.equal(Object.keys(SAC3D.k).length, Object.keys(SAC_KADIN).length);
-  assert.equal(Object.keys(SAC3D.e).length, Object.keys(SAC_ERKEK).length);
+  assert.notEqual(g('k', {}).avatar, g('e', {}).avatar, 'cinsiyet');
+  // başka cinsiyetin avatarı seçili kalmışsa (cinsiyet değişti) uygun cinsiyetten biri seçilir
+  assert.equal(AVATARLAR[g('e', { av3: avatarListesi('k')[0] }).avatar].cins, 'e');
 });
 
-test('bütün 3D varlıklar CC0 ve her karakterin indirmesi 1,5 MB altında', () => {
-  for (const [id, v] of Object.entries(B.varliklar)) assert.equal(v.kaynak && v.kaynak.lisans, 'CC0', id);
-  for (const d of Object.values(B.deri)) assert.equal(d.lisans, 'CC0');
-  for (const d of Object.values(B.goz)) assert.equal(d.lisans, 'CC0');
-  const kar = g => boyut(g.cins + '/govde.glb') + boyut('doku/' + B.deri[g.deri.doku].doku) + boyut('doku/' + B.goz[g.goz].doku) +
-    g.parcalar.reduce((t, p) => { const v = B.varliklar[p.id]; return t + boyut(g.cins + '/' + p.id + '.glb') + ['doku', 'normal', 'maske'].reduce((s, k) => s + (v[k] ? boyut('doku/' + v[k]) : 0), 0); }, 0);
-  let enBuyuk = 0, ad = '';
-  for (const w of WORLDS) for (const [k, p] of Object.entries(hikayeEsle(w))) { const b = kar(gorunum3d(p, w.id + '.' + k)); if (b > enBuyuk) { enBuyuk = b; ad = w.id + '.' + k; } }
-  for (const cins of ['k', 'e']) for (const kiyafet of Object.keys(KIYAFETLER)) { const b = kar(gorunum3d(Object.assign(temel(cins), { kiyafet }), 'oyuncu')); if (b > enBuyuk) { enBuyuk = b; ad = cins + ' ' + kiyafet; } }
+test('eski kayıtlar (av3 olmayan 2D ya da en eski 3D profil) çökmeden uygun bir gerçekçi avatara eşlenir', () => {
+  const eskiler = [
+    Object.assign({}, VARS, { hitap: 'b', sacModel: 'kisa', sakal: true, yas: 0.8 }),
+    Object.assign({}, VARS, { hitap: 'h', sacModel: 'topuz', yas: 0.1 }),
+    Object.assign({}, VARS, { hitap: 'h', ten: 0x5c3a26, yas: 0.5 })
+  ];
+  for (const e of eskiler) {
+    const p = profildenEski(e), g = gorunum3d(p, 'oyuncu'); gecerli(g, 'eski');
+    assert.equal(g.cins, e.hitap === 'b' ? 'e' : 'k');
+    assert.ok(AVATARLAR[g.avatar].yaslar.includes(p.yas) || p.yas === 'orta', 'eski kaydın yaşı ' + p.yas + ' -> ' + g.avatar);
+  }
+  // bozuk kayıt
+  profil.k2 = { cins: 'k', av3: 'yok_boyle', ten3: 'kirmizi' };
+  const g = gorunum3d(oyuncu2d(), 'oyuncu'); gecerli(g, 'bozuk'); assert.equal(g.ten, null);
+  assert.equal(avatarSec({ cins: 'e', yas: 'yasli', kiyafet: 'kaptan' }, 'x') in AVATARLAR, true);
+});
+
+test('bütün 3D varlıklar Rocketbox (MIT, lisans metni yanında) ve her karakterin indirmesi bütçe içinde', () => {
+  assert.equal(B.lisans, 'MIT'); assert.match(B.kaynak, /Rocketbox/);
+  assert.match(fs.readFileSync(new URL('LICENSE-Rocketbox.txt', KOK), 'utf8'), /MIT License[\s\S]*Copyright \(c\) 2020 Microsoft/);
+  let enBuyuk = 0, ad = '', top = 0;
+  for (const [id, v] of Object.entries(B.avatarlar)) {
+    // yüksek kalite (masaüstü): model + 1024 px renk/normal dokuları + maskeler; hafif (telefon): yüz 1024, geri kalanı 512 px
+    assert.ok(v.indirme.hafif < 0.8 * 1024 * 1024, `${id} hafif kalite ${Math.round(v.indirme.hafif / 1024)} KB`);
+    top += v.indirme.yuksek; if (v.indirme.yuksek > enBuyuk) { enBuyuk = v.indirme.yuksek; ad = id; }
+  }
   assert.ok(enBuyuk < 1.5 * 1024 * 1024, `en büyük karakter ${ad}: ${Math.round(enBuyuk / 1024)} KB`);
+  assert.ok(top < 70 * 1024 * 1024, 'toplam ' + Math.round(top / 1048576) + ' MB');
 });
 
 // ---------------------------------------------------------------- duruşlar, kadraj, saç gölgelendirmesi, kapaklar
@@ -176,13 +200,12 @@ test('kamera omuz plana yaklaşınca üç kişilik sahnede kenardaki karakter ka
   assert.deepEqual([hp.z, hl.x], [1, 0.5]);
 });
 
-test('saç gölgelendirmesi: Kajiya-Kay parlaması, kökten uca renk ve yoğunluk kabuğu yalnızca yüksek/orta kalitede', async () => {
+test('malzemeler: deri sheen + sarmalayan ışık + maskeli pürüzlülük, saçta Kajiya-Kay ve alfa sınaması, ıslak göz, doğru renk uzayı', async () => {
   const src = fs.readFileSync(new URL('../src/insan/malzeme.js', import.meta.url), 'utf8');
-  const ins = fs.readFileSync(new URL('../src/insan/insan3d.js', import.meta.url), 'utf8');
-  assert.match(src, /uSacKay/); assert.match(src, /dFdx\( vMapUv \)/); assert.match(src, /attribute float _kok/);
-  assert.match(ins, /const sac = v\.tur === 'sac' && d\.kalite !== 'dusuk'/, 'hafif kalitede saç shader eki yok');
-  assert.match(ins, /sac && d\.kalite === 'yuksek'/, 'kabuk yalnızca yüksek kalitede');
-  assert.match(src, /clearcoat: 1/, 'göz ıslaklığı');
+  const yk = fs.readFileSync(new URL('../src/insan/yukle.js', import.meta.url), 'utf8');
+  assert.match(src, /sarW/); assert.match(src, /roughnessFactor = mix\( 0\.84, 0\.54, gCilt \)/); assert.match(src, /m\.sheen = /);
+  assert.match(src, /gSacT = /, 'Kajiya-Kay tel doğrultusu'); assert.match(src, /alphaToCoverage: a2c/); assert.match(src, /clearcoat: 1/, 'göz ıslaklığı');
+  assert.match(yk, /SRGBColorSpace : THREE\.NoColorSpace/, 'renk dokuları sRGB, normal/maske doğrusal');
 });
 
 test('her hikâyenin sinematik kapağı var: dikey 2:3 ve yatay 16:9 WebP, boyut bütçesi içinde', async () => {

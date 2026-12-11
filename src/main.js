@@ -51,7 +51,7 @@ buildMe(); renderWorlds();
 // mekân istenirse hiç yüklenmez).
 if (has3d) requestAnimationFrame(() => setTimeout(() => { if (!S.playing) ilkMekan('yali'); }, 120));
 
-// 3D insanlar (scripts/insan/ ile MakeHuman CC0 varlıklarından üretilir): bildirim yüklenince karakterler kurulur;
+// 3D insanlar (scripts/insan-rb/ ile Microsoft Rocketbox avatarlarından, MIT, üretilir): katalog koda gömülüdür; karakterler kurulur;
 // her karakterin ağları ve dokuları yalnızca gerektiğinde iner (ilk açılışta yalnızca oyuncunun avatarı).
 // Otomatik: cihazın gücüne göre (stage.js cihazGucu); çalışırken yavaşlık ölçülürse hafife iner (otoSonuc).
 export const istenenKalite = () => (ayar.kalite === 'yuksek' || ayar.kalite === 'dusuk') ? ayar.kalite : (ayar.otoSonuc === 'dusuk' || !has3d ? 'dusuk' : cihazGucu());

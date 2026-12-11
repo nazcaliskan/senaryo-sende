@@ -4,120 +4,36 @@ Oyundaki bütün dış kaynaklı varlıklar burada listelenir. Hepsi ticari kull
 
 ## 3D insanlar (src/insan/, public/insan/)
 
-Oyunun varsayılan karakterleri. **Bütün kaynaklar CC0 1.0** (MakeHuman topluluğu, https://static.makehumancommunity.org/assets/assetpacks/index.html);
-MakeHuman / MPFB2 ile üretilen insan modelleri de CC0'dır. Ücretli ya da kayıt isteyen bir servis kullanılmadı.
+Oyunun varsayılan karakterleri: **Microsoft Rocketbox Avatar Library** (https://github.com/microsoft/Microsoft-Rocketbox),
+**MIT lisansı**. Lisans metni (telif: "Copyright (c) 2020 Microsoft", izin metni) varlıklarla birlikte dağıtılır:
+`public/insan/LICENSE-Rocketbox.txt`. Ücretli ya da kayıt isteyen bir servis kullanılmadı.
 
-| Kullanılan | Kaynak paket(ler) | Lisans |
+> MIT License — Copyright (c) 2020 Microsoft. Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal in the Software without restriction,
+> including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies...
+
+Atıf (kaynak makale): M. Gonzalez-Franco ve ark., "The Rocketbox library and the utility of freely available rigged avatars",
+Frontiers in Virtual Reality, 2020 (DOI 10.3389/frvir.2020.561558). ARKit uyumlu yüz şekil anahtarları: Fang Ma, Matias Volonte.
+
+| Kullanılan | Rocketbox dosyası | Lisans |
 |---|---|---|
-| Taban ağı (hm08), hedefler (kilo, kas, yaş, etnik köken, yüz biçimleri), oyun motoru iskeleti (`game_engine`) | MPFB2 2.0.18 ile gelen sistem verisi (extensions.blender.org) | CC0 (veri); eklenti GPL, yalnızca üretimde araç olarak kullanıldı, oyuna girmez |
-| Yüz ifadeleri (ARKit yüz birimleri: göz kırpma, çene, gülümseme, kaş...) | `faceunits01` (işlevsel paket) | CC0 |
-| Deri dokuları: young/middleage/old × caucasian/african × female/male (12 doku) | `makehuman_system_assets` | CC0 |
-| Göz (yüksek çözünürlüklü göz ağı, 8 iris dokusu), diş, dil | `makehuman_system_assets`, `system_eye_materials01` | CC0 |
-| Saç, kaş, kirpik, sakal, kıyafet, ayakkabı, gözlük, şapka (aşağıdaki tablo) | `makehuman_system_assets`, `hair01`, `eyebrows01`, `eyelashes01`, `bodyparts05`, `shirts01`, `pants01`, `skirts01`, `suits01`, `dress01`, `shoes01`, `glasses01`, `hats01` | CC0 (her varlığın lisansı paket bildiriminden okunur; CC0 olmayan varlık üretimi durdurur) |
+| 60 avatar (25 kadın, 35 erkek; günlük, iş, meslek kıyafetli; genç, orta yaş, yaşlı): ağ, 80 kemikli Biped iskeleti, yüz şekil anahtarları | `Assets/Avatars/<grup>/<ad>/Export/<ad>_facial.fbx` | MIT |
+| Renk ve normal dokuları (2048 px TGA; oyuna 1024/512 px WebP olarak küçültülür) | `Assets/Avatars/<grup>/<ad>/Textures/*_color.tga`, `*_normal.tga` | MIT |
 
-Elenenler: `shoes01` paketindeki `culturalibre_heroine_boots_4` (CC-BY), CC-BY paketlerinin tamamı (hair02/03, shirts02/03, ...),
-ve `system_eye_materials03` (CC-BY). Quaternius tabanlı eski 3D avatar (public/models) kaldırıldı.
+Kullanılan avatarlar ve oyundaki kimlikleri: `scripts/insan-rb/katalog.json` (ör. `k05` = `Adults/Female_Adult_05`,
+`e34` = `Professions/Police_Male_01`). Seçim ölçütü: Türkiye'deki hikâye kadrosuna uyan görünüş (koyu saç/göz, buğday-esmer
+ten ağırlıklı), meslekler (doktor, polis, kaptan, aşçı, işçi, kurye) ve yaş dağılımı. Etnik/dinî kıyafetli, kasklı, silahlı ya da
+çocuk avatarlar alınmadı; polis avatarlarındaki tabanca ağları dönüştürmede silinir.
 
-**Üretim hattı** (`scripts/insan/`, Blender ve ham varlıklar depoya girmez): `hepsi.sh` →
-`uret.py` (Blender 4.5 LTS + MPFB2, başsız: beden, şekil anahtarları, iskelet, varlıkların uydurulması, GLB) →
-`paketle.mjs` (gltf-transform: 12 bit nicemleme, seyrek şekil anahtarları, meshopt) →
-`dokular.py` (WebP dokular: deri 1K + masaüstü yakın çekim için 2K, kıyafet/saç gri ayrıntı + renk sınıfı maskesi, `insan.json` bildirimi).
-`galeri_render.py`: kalite karşılaştırması için Blender EEVEE galeri görüntüsü (docs/ekran/3d/).
+**Üretim hattı** (`scripts/insan-rb/`, Blender ve ham varlıklar depoya girmez): `hepsi.sh` →
+seyrek git klonu (yalnızca katalogdaki avatarların FBX ve dokuları) →
+`donustur.py` (Blender 4.5 LTS, başsız: Biped kemik adları oyunun adlarına çevrilir, 176 yüz şekil anahtarından ARKit
+sol/sağ çiftleri birleştirilerek 21'i kalır, göz küreleri ayrı malzeme, tabancalar silinir, UV taraması) →
+`dokular.py` (WebP dokular 1024 + 512 px, deri/saç/üst giysi/alt giysi boyama maskeleri, referans renkler) →
+`paketle.mjs` (gltf-transform: 14 bit nicemleme, meshopt; `public/insan/insan.json`, `src/insan/katalog3d.js`) →
+`onizleme.mjs` (düzenleyicinin kişi galerisi için önizlemeler).
 
-| Kimlik (public/insan/<cins>/) | Tür | MakeHuman varlığı | Paket | Yazar | Lisans |
-|---|---|---|---|---|---|
-| `kirpik1` | Kirpik | eyelashes01 | makehuman_system_assets | makehuman_system | CC0 |
-| `kirpik2` | Kirpik | eyelashes02 | makehuman_system_assets | makehuman_system | CC0 |
-| `kirpik3` | Kirpik | eyelashes03 | makehuman_system_assets | makehuman_system | CC0 |
-| `kas01` | Kaş | eyebrow001 | makehuman_system_assets | makehuman_system | CC0 |
-| `kas02` | Kaş | eyebrow002 | makehuman_system_assets | makehuman_system | CC0 |
-| `kas03` | Kaş | eyebrow003 | makehuman_system_assets | makehuman_system | CC0 |
-| `kas04` | Kaş | eyebrow004 | makehuman_system_assets | makehuman_system | CC0 |
-| `kas05` | Kaş | eyebrow005 | makehuman_system_assets | makehuman_system | CC0 |
-| `kas06` | Kaş | eyebrow006 | makehuman_system_assets | makehuman_system | CC0 |
-| `kas07` | Kaş | eyebrow007 | makehuman_system_assets | makehuman_system | CC0 |
-| `kas08` | Kaş | eyebrow008 | makehuman_system_assets | makehuman_system | CC0 |
-| `kas09` | Kaş | eyebrow009 | makehuman_system_assets | makehuman_system | CC0 |
-| `kas10` | Kaş | eyebrow010 | makehuman_system_assets | makehuman_system | CC0 |
-| `kas11` | Kaş | eyebrow011 | makehuman_system_assets | makehuman_system | CC0 |
-| `kas12` | Kaş | eyebrow012 | makehuman_system_assets | makehuman_system | CC0 |
-| `sac_long01` | Saç | long01 | makehuman_system_assets | makehuman_system | CC0 |
-| `sac_cl01` | Saç | culturalibre_hair_01 | hair01 | culturalibre | CC0 |
-| `sac_bob02` | Saç | bob02 | makehuman_system_assets | makehuman_system | CC0 |
-| `sac_kakul` | Saç | toigo_blunt_bob_with_bangs | hair01 | MargaretToigo | CC0 |
-| `sac_kivrik` | Saç | toigo_curled_under_bob | hair01 | MargaretToigo | CC0 |
-| `sac_topuz` | Saç | rehmanpolanski_hair_bun_brown | hair01 | RehmanPolanski | CC0 |
-| `sac_yantopuz` | Saç | elvs_reverse_french_braid_bun | hair01 | Elvaerwyn | CC0 |
-| `sac_atkuyrugu` | Saç | ponytail01 | makehuman_system_assets | makehuman_system | CC0 |
-| `sac_bobcut` | Saç | littleright_bobcut_hair | hair01 | littleright | CC0 |
-| `sac_orgu` | Saç | braid01 | makehuman_system_assets | makehuman_system | CC0 |
-| `sac_bulut` | Saç | cortu_strawberry_cloud_hair | hair01 | Cortu | CC0 |
-| `sac_kut` | Saç | toigo_blunt_bob | hair01 | MargaretToigo | CC0 |
-| `sac_kut2` | Saç | toigo_inverted_bob | hair01 | MargaretToigo | CC0 |
-| `sac_short01` | Saç | short01 | makehuman_system_assets | makehuman_system | CC0 |
-| `sac_short02` | Saç | short02 | makehuman_system_assets | makehuman_system | CC0 |
-| `sac_short03` | Saç | short03 | makehuman_system_assets | makehuman_system | CC0 |
-| `sac_short04` | Saç | short04 | makehuman_system_assets | makehuman_system | CC0 |
-| `sac_cl02` | Saç | culturalibre_hair_02 | hair01 | culturalibre | CC0 |
-| `sac_cl05` | Saç | culturalibre_hair_05 | hair01 | culturalibre | CC0 |
-| `sakal_scruffy` | Sakal/bıyık | wdg_scruffy_beard | bodyparts05 | WDG | CC0 |
-| `sakal_biyik` | Sakal/bıyık | rehmanpolanski_moustache_viking | bodyparts05 | RehmanPolanski | CC0 |
-| `sakal_keci` | Sakal/bıyık | culturalibre_faun_beard | bodyparts05 | culturalibre | CC0 |
-| `gozluk_kare` | Gözlük | spamrakuen_tbm_glasses_frames_01 | glasses01 | spamrakuen | CC0 |
-| `gozluk_ince` | Gözlük | kwnet_at_optical_glasses | glasses01 | kwnet_at | CC0 |
-| `gozluk_yuvarlak` | Gözlük | toigo_round_glasses_leopard | glasses01 | MargaretToigo | CC0 |
-| `gozluk_kedi` | Gözlük | spamrakuen_sagerfrogs_glasses_01 | glasses01 | spamrakuen | CC0 |
-| `sapka_kasket` | Şapka | jujube_newsboy_cap | hats01 | jujube | CC0 |
-| `sapka_fotr` | Şapka | fedora01 | makehuman_system_assets | makehuman_system | CC0 |
-| `ust_tisort_e` | Üst giysi | elvs_crude_t-shirt_male | shirts01 | Elvaerwyn | CC0 |
-| `ust_tisort_k` | Üst giysi | joepal_crude_t-shirt_female | shirts01 | Joel Palmius | CC0 |
-| `ust_tisort` | Üst giysi | toigo_basic_tucked_t-shirt | shirts01 | MargaretToigo | CC0 |
-| `ust_polo` | Üst giysi | namuhekam_male_polo_shirt | shirts01 | namuhekam | CC0 |
-| `ust_kazak` | Üst giysi | toigo_fisherman_sweater | shirts01 | MargaretToigo | CC0 |
-| `ust_askili` | Üst giysi | toigo_camisole_top | shirts01 | MargaretToigo | CC0 |
-| `ust_atlet` | Üst giysi | toigo_keyhole_tank_top | shirts01 | MargaretToigo | CC0 |
-| `ust_korse` | Üst giysi | toigo_bodice-style_top | shirts01 | MargaretToigo | CC0 |
-| `set_e_gomlek` | Takım (üst+alt) | male_casualsuit01 | makehuman_system_assets | makehuman_system | CC0 |
-| `set_e_uzunkol` | Takım (üst+alt) | male_casualsuit02 | makehuman_system_assets | makehuman_system | CC0 |
-| `set_e_cizgili` | Takım (üst+alt) | male_casualsuit03 | makehuman_system_assets | makehuman_system | CC0 |
-| `set_e_tisort` | Takım (üst+alt) | male_casualsuit04 | makehuman_system_assets | makehuman_system | CC0 |
-| `set_e_mont` | Takım (üst+alt) | male_casualsuit05 | makehuman_system_assets | makehuman_system | CC0 |
-| `set_e_beyaz` | Takım (üst+alt) | male_casualsuit06 | makehuman_system_assets | makehuman_system | CC0 |
-| `set_e_takim` | Takım (üst+alt) | male_elegantsuit01 | makehuman_system_assets | makehuman_system | CC0 |
-| `set_e_tulum` | Takım (üst+alt) | male_worksuit01 | makehuman_system_assets | makehuman_system | CC0 |
-| `set_k_kot` | Takım (üst+alt) | female_casualsuit01 | makehuman_system_assets | makehuman_system | CC0 |
-| `set_k_sort` | Takım (üst+alt) | female_casualsuit02 | makehuman_system_assets | makehuman_system | CC0 |
-| `set_k_bluz` | Takım (üst+alt) | female_elegantsuit01 | makehuman_system_assets | makehuman_system | CC0 |
-| `set_k_spor` | Takım (üst+alt) | female_sportsuit01 | makehuman_system_assets | makehuman_system | CC0 |
-| `takim_k` | Takım (üst+alt) | toigo_female_suit | suits01 | MargaretToigo | CC0 |
-| `takim_k2` | Takım (üst+alt) | toigo_female_suit_2 | suits01 | MargaretToigo | CC0 |
-| `takim_k_kruvaze` | Takım (üst+alt) | toigo_female_double-breasted_suit | suits01 | MargaretToigo | CC0 |
-| `takim_e` | Takım (üst+alt) | toigo_male_suit_3 | suits01 | MargaretToigo | CC0 |
-| `takim_e_kravat` | Takım (üst+alt) | toigo_male_suit_tie_and_jacket | suits01 | MargaretToigo | CC0 |
-| `takim_e_kruvaze` | Takım (üst+alt) | toigo_male_double-breasted_suit | suits01 | MargaretToigo | CC0 |
-| `takim_e_smokin` | Takım (üst+alt) | toigo_suit_with_dinner_jacket | suits01 | MargaretToigo | CC0 |
-| `elbise_duz` | Elbise/tunik | toigo_shift_dress | dress01 | MargaretToigo | CC0 |
-| `elbise_halter` | Elbise/tunik | toigo_halter_dress_knee_length | dress01 | MargaretToigo | CC0 |
-| `elbise_yaka` | Elbise/tunik | toigo_keyhole_neck_dress | dress01 | MargaretToigo | CC0 |
-| `elbise_yazlik` | Elbise/tunik | toigo_camisole_dress_with_full_skirt | dress01 | MargaretToigo | CC0 |
-| `elbise_korse` | Elbise/tunik | toigo_bodice_dress_with_lace_ruffle_skirt | dress01 | MargaretToigo | CC0 |
-| `elbise_tunik` | Elbise/tunik | wdg_mycenaean_tunic | dress01 | WDG | CC0 |
-| `elbise_kimono` | Elbise/tunik | mindfront_kimono | dress01 | Mindfront | CC0 |
-| `alt_pantolon` | Alt giysi | toigo_wool_pants | pants01 | MargaretToigo | CC0 |
-| `alt_kargo` | Alt giysi | cortu_cargo_pants | pants01 | Cortu | CC0 |
-| `alt_etek_uzun` | Alt giysi | toigo_long_full_skirt | skirts01 | MargaretToigo | CC0 |
-| `alt_etek_kat` | Alt giysi | toigo_tiered_skirt | skirts01 | MargaretToigo | CC0 |
-| `ayk_klasik` | Ayakkabı | shoes01 | makehuman_system_assets | makehuman_system | CC0 |
-| `ayk_spor` | Ayakkabı | shoes02 | makehuman_system_assets | makehuman_system | CC0 |
-| `ayk_bot` | Ayakkabı | shoes03 | makehuman_system_assets | makehuman_system | CC0 |
-| `ayk_siyah` | Ayakkabı | shoes04 | makehuman_system_assets | makehuman_system | CC0 |
-| `ayk_beyaz` | Ayakkabı | shoes05 | makehuman_system_assets | makehuman_system | CC0 |
-| `ayk_lacivert` | Ayakkabı | shoes06 | makehuman_system_assets | makehuman_system | CC0 |
-| `ayk_babet` | Ayakkabı | toigo_flats | shoes01 | MargaretToigo | CC0 |
-| `ayk_balerin` | Ayakkabı | toigo_ballet_flats | shoes01 | MargaretToigo | CC0 |
-| `ayk_bot_k` | Ayakkabı | toigo_ankle_boots_female | shoes01 | MargaretToigo | CC0 |
-| `ayk_bot_e` | Ayakkabı | toigo_ankle_boots_male | shoes01 | MargaretToigo | CC0 |
-| `ayk_topuklu` | Ayakkabı | toigo_stiletto_booties | shoes01 | MargaretToigo | CC0 |
+Eski MakeHuman/MPFB2 (CC0) hattı (`scripts/insan/`) ve varlıkları (`public/insan/{e,k,doku}`) kaldırıldı.
 
 ## Hikâye kapakları (public/kapak/)
 
@@ -127,13 +43,13 @@ projede **Blender 4.5 Cycles** ile üretildi (`scripts/kapak/hepsi.sh`: `hazirla
 
 | Öğe | Kaynak | Lisans |
 | --- | --- | --- |
-| Karakterler | Oyundaki 3D insanlarla aynı ağlar, şekil anahtarları ve dokular (`public/insan/`, MakeHuman/MPFB2 CC0 varlıkları; yukarıdaki tablo). Kadro eşlemesi oyundakiyle aynı (`src/insan/esle3d.js`), duruşlar kemik döndürme + iki kemikli IK ile | CC0 1.0 |
+| Karakterler | Oyundaki 3D insanlarla aynı avatarlar, yüz şekil anahtarları, dokular ve renk değiştirmeleri (`public/insan/`, Microsoft Rocketbox; yukarıdaki bölüm). Kadro eşlemesi oyundakiyle aynı (`src/insan/esle3d.js`), duruşlar kemik döndürme + iki kemikli IK ile | MIT (Rocketbox) |
 | Arka plan ve ortam ışığı | Poly Haven HDRI'ları (4K, kapak üretiminde indirilir, depoya girmez): golden_bay, shanghai_bund, vignaioli_night, construction_yard, small_empty_room_2, brown_photostudio_05, art_studio, unfinished_office_night, blue_lagoon_night, courtyard_night, cobblestone_street_night, fireplace, warm_bar, sundowner_deck, castle_zavelstein_cellar (https://polyhaven.com) | CC0 1.0 |
 | Küçük sahne öğeleri | Kodla üretildi (yağmur çizgileri, bokeh ışıkları, vinç siluetti, pencere kasaları, telefon, yaka kartı, fincan, çay bardağı) | Proje |
 | Yazı | Görsele gömülmez; başlık HTML'de Fraunces/Anton ile yazılır (Türkçe karakterler net kalır) | OFL (yazı tipleri bölümü) |
 
-Görüntülerin kendisi bu projenin üretimidir ve projeyle aynı koşullarla kullanılır; içindeki bütün üçüncü taraf
-varlıklar CC0 olduğundan atıf zorunluluğu yoktur (yine de kaynaklar yukarıda listelenmiştir).
+Görüntülerin kendisi bu projenin üretimidir ve projeyle aynı koşullarla kullanılır; içindeki karakterler Microsoft Rocketbox
+(MIT, lisans metni `public/insan/LICENSE-Rocketbox.txt`), ortam görüntüleri Poly Haven (CC0) kaynaklıdır.
 
 ## Mekânlar (5. prompt)
 
@@ -180,6 +96,23 @@ pencere dışı İstanbul manzarası (gündüz/gece), ekran içerikleri (kod, he
 yanık/karanlık pencereler, kartlı ağaç taçları, çiçek tarhları, çarşaf örtülü eşyalar, kitap sıraları, fincan/bardak, kablolar.
 Ayrıca: su yüzeyinin dalga normal haritası, gökyüzü (three.js Sky), karşı kıyı silueti ve ışıkları,
 yıldızlar, ay, ahşap fıçılar, piyano, sandık, demir kapı, sandal, ağaçlar, çiçekler ve mekânların duvar/zemin geometrisi.
+
+### v4 fotogerçekçilik turu: fırınlanmış ışık, iPhone ortam haritası, gerçek pencere manzaraları
+
+Hepsi Poly Haven'dan (https://polyhaven.com/a/<kimlik>), lisansları **CC0 1.0**. Ham indirmeler depoya girmez (oturumun geçici
+dizininde tutuldu); depoya yalnızca küçültülmüş sürümler girer.
+
+| Tür | Dosyalar | Kaynak (Poly Haven kimliği) | Lisans |
+|---|---|---|---|
+| Modeller (`public/sahne/model/`, `scripts/build-sahne.mjs`: en çok 8 bin köşe, meshopt, 512/256 px WebP) | bar_chair_round_01, carrot_cake, croissant, strawberry_chocolate_cake, jug_01, calathea_orbifolia_01, hanging_picture_frame_01, hanging_picture_frame_02, side_table_01, modern_arm_chair_01, wooden_bookshelf_worn, anthurium_botany_01, dining_table, ClassicConsole_01, shrub_sorrel_01, flower_empodium, fern_02 | aynı adlar | CC0 1.0 |
+| Pencere manzaraları (`public/sahne/manzara/`) | `kafe_dis.jpg` (kafe vitrini: ıslak taş meydan), `apartman_dis.jpg` (karşı apartmanın cephesi) | `vignaioli_night`, `hansaplatz` HDRI'ları (4K .hdr); `scripts/firin/manzara.py` ile Blender'da düz perspektif kırpım + ACES ton eşleme, 1280x800 JPEG | CC0 1.0 |
+| iPhone ortam haritaları (`public/sahne/hdri/*_kup.webp`, `kup.json`) | mevcut 13 HDRI'nın (yukarıdaki tablo) çevrimdışı süzülmüş 8 bit küp atlası | aynı HDRI'lar; `scripts/firin/pmrem.py` (Blender + numpy) | CC0 1.0 (türev) |
+| Fırınlanmış ışık/gölge atlasları (`public/sahne/firin/<mekân>.{webp,json}`) | her mekânın sabit mimarisi için gölge + dolaylı ışık (GI) çarpanı | projenin kendi geometrisinden Blender 4.5 Cycles ile fırınlandı (`scripts/firin/firinla.mjs`) | Proje |
+
+**Fırınlama hattı** (`scripts/firin/`): `sayfa.js` mekânı tarayıcıda kurar, kutu/düzlem mimariye atlas UV'si yerleştirir ve
+sahneyi (ışıklarıyla) GLB olarak verir -> `firinla.py` Blender Cycles'ta (a) gölgeli, sekmeli ışınımı ve (b) aynı ışıkların gölgesiz
+doğrudan ışınımını hesaplar; oranı (ışığın renginden/gücünden bağımsız gölge+GI çarpanı) 8 bit atlasa yazar. Oyun bu çarpanı
+ruh hâline göre değişen kendi ışığına uygular (`src/scene/firin.js`), bu yüzden gece/gergin/şafak ruh hâllerinde de doğrudur.
 
 ## Sesler
 

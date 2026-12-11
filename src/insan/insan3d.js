@@ -1,31 +1,33 @@
-// 3D insan: görünüş tanımından (esle3d.js) karakteri kurar ve canlandırır.
-// Yapı: cinsiyete göre temel beden (oyun motoru iskeleti + şekil anahtarları) + aynı iskelete bağlanan saç, kaş, kirpik,
-// sakal, kıyafet, ayakkabı, gözlük ağları. Bütün ağlar aynı şekil anahtarlarını taşır: beden kilo/kas/yaş ya da yüz
-// biçimi değişince kıyafet de uyar. Kıyafetin örttüğü beden üçgenleri gizlenir (içinden beden çıkmaz).
-// Canlandırma (prosedürel): rahat duruş, nefes, ağırlık aktarma, baş ve göz bakışı, göz kırpma, konuşurken hece hece
-// ağız (karakter2d/konusma.js eşlemesi), el hareketleri, ifadeler (şekil anahtarlarıyla).
+// 3D insan: görünüş tanımından (esle3d.js) gerçekçi bir avatarı (Microsoft Rocketbox, MIT; scripts/insan-rb/) kurar
+// ve canlandırır. Her avatar tek parça, sabit kıyafetli, iskeletli bir insandır; ten, saç ve giysi rengi maskeli boyamayla
+// (malzeme.js), boy ve kilo ölçekle değişir.
+// Canlandırma (prosedürel): rahat duruş (kollar yanda, avuçlar uyluğa dönük), nefes, ağırlık aktarma, baş ve göz bakışı
+// (konuşana), göz kırpma, konuşurken hece hece ağız (karakter2d/konusma.js eşlemesi) + ses genliğiyle çene,
+// el hareketleri, ifadeler (ARKit yüz şekil anahtarlarıyla), IK duruşları (cep, belde el, kollar kavuşturulmuş).
 import * as THREE from 'three';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
-import { glb, doku, B, bildirimYukle, haberVer } from './yukle.js';
-import { deriMalzeme, deriAyarla, boyaliMalzeme, ozgunMalzeme, gozMalzeme, disMalzeme, dilMalzeme, renkAyarla } from './malzeme.js';
+import { glb, doku, bildirimYukle, haberVer } from './yukle.js';
+import { AVATARLAR } from './katalog3d.js';
+import { deriMalzeme, sacMalzeme, gozMalzeme, ekMalzeme, tintAyarla } from './malzeme.js';
 import { AGIZ } from '../karakter2d/konusma.js';
 
 // ---------------------------------------------------------------- ifadeler ve ağız şekilleri (şekil anahtarı ağırlıkları)
+// Adlar scripts/insan-rb/donustur.py'nin birleştirdiği ARKit anahtarlarıdır (smile = MouthSmileLeft + Right ...).
 export const IFADE3D = {
   notr: {},
-  gulumse: { smile: 0.8, cheekSquint: 0.45, eyeSquint: 0.18 },
-  kahkaha: { smile: 1, jawOpen: 0.38, cheekSquint: 0.8, eyeSquint: 0.55, browOuterUp: 0.2, upperUp: 0.25 },
-  uzgun: { frown: 0.85, browInnerUp: 1, eyeLookDown: 0.3, press: 0.25, blink: 0.15 },
-  kizgin: { browDown: 1, noseSneer: 0.6, press: 0.55, eyeSquint: 0.45, frown: 0.35 },
-  saskin: { browInnerUp: 0.85, browOuterUp: 1, eyeWide: 1, jawOpen: 0.3, mouthFunnel: 0.3 },
-  endiseli: { browInnerUp: 1, stretch: 0.45, eyeWide: 0.4, frown: 0.3 },
-  utangac: { smileL: 0.55, smile: 0.2, eyeLookDown: 0.5, press: 0.2 }
+  gulumse: { smile: 0.85, cheekSquint: 0.45, eyeSquint: 0.15 },
+  kahkaha: { smile: 1, jawOpen: 0.3, cheekSquint: 0.6, eyeSquint: 0.4, browOuterUp: 0.15, upperUp: 0.15 },
+  uzgun: { frown: 0.7, browInnerUp: 0.8, eyeLookDown: 0.25, press: 0.2, blink: 0.12 },
+  kizgin: { browDown: 0.85, noseSneer: 0.45, press: 0.45, eyeSquint: 0.35, frown: 0.3 },
+  saskin: { browInnerUp: 0.7, browOuterUp: 0.85, eyeWide: 0.7, jawOpen: 0.22, mouthFunnel: 0.2 },
+  endiseli: { browInnerUp: 0.85, stretch: 0.35, eyeWide: 0.3, frown: 0.25 },
+  utangac: { smileL: 0.45, smile: 0.15, eyeLookDown: 0.4, press: 0.15 }
 };
-// Baş duruşu (eğim, dönüş, yan yatış) ve göz yönü ifadeye göre
+// Baş duruşu (eğim, dönüş, yan yatış) ifadeye göre
 const IFADE_BAS = { uzgun: [0.12, 0, 0.03], utangac: [0.14, -0.18, 0.08], kizgin: [0.05, 0, 0], saskin: [-0.05, 0, 0], endiseli: [0.03, 0, -0.04], kahkaha: [-0.08, 0, 0.04] };
 const AGIZ3D = {
-  [AGIZ.DINLEN]: {}, [AGIZ.YARI]: { jawOpen: 0.2, stretch: 0.12 }, [AGIZ.GENIS]: { jawOpen: 0.4, stretch: 0.25, upperUp: 0.12 },
-  [AGIZ.YUVARLAK]: { jawOpen: 0.24, mouthFunnel: 0.6, mouthPucker: 0.35 }, [AGIZ.KAPALI]: { press: 0.4 }
+  [AGIZ.DINLEN]: {}, [AGIZ.YARI]: { jawOpen: 0.16, lowerDown: 0.15, stretch: 0.08 }, [AGIZ.GENIS]: { jawOpen: 0.3, lowerDown: 0.25, stretch: 0.18, upperUp: 0.1 },
+  [AGIZ.YUVARLAK]: { jawOpen: 0.18, mouthFunnel: 0.5, mouthPucker: 0.35 }, [AGIZ.KAPALI]: { press: 0.35, mouthClose: 0.1 }
 };
 
 // ---------------------------------------------------------------- yardımcılar
@@ -34,55 +36,15 @@ const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new TH
 function hash(s) { let h = 2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 function rastgele(tohum) { let s = tohum >>> 0 || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
-// Kıyafetin örttüğü beden üçgenleri gizlenmiş beden geometrisi (öznitelikler paylaşılır, yalnızca indeks yeni)
-const gizliOnbellek = new Map();
-function gizliGeometri(geo, sil, anahtar) {
-  if (!sil || !sil.size) return geo;
-  const k = geo.uuid + '|' + anahtar;
-  if (gizliOnbellek.has(k)) return gizliOnbellek.get(k);
-  const mhv = geo.attributes._mhv, idx = geo.index.array, yeni = [];
-  for (let i = 0; i < idx.length; i += 3) {
-    const a = mhv.getX(idx[i]), b = mhv.getX(idx[i + 1]), c = mhv.getX(idx[i + 2]);
-    if (sil.has(a) && sil.has(b) && sil.has(c)) continue;
-    yeni.push(idx[i], idx[i + 1], idx[i + 2]);
-  }
-  const g = new THREE.BufferGeometry();
-  for (const n in geo.attributes) g.setAttribute(n, geo.attributes[n]);
-  g.morphAttributes = geo.morphAttributes; g.morphTargetsRelative = geo.morphTargetsRelative;
-  g.setIndex(yeni.length > 65535 * 3 || geo.index.array instanceof Uint32Array ? new THREE.Uint32BufferAttribute(yeni, 1) : new THREE.Uint16BufferAttribute(yeni, 1));
-  g.boundingBox = geo.boundingBox; g.boundingSphere = geo.boundingSphere;
-  if (!g.boundingSphere) { geo.computeBoundingSphere(); g.boundingSphere = geo.boundingSphere; }
-  gizliOnbellek.set(k, g);
-  return g;
-}
-
-// Dinlenme pozunda her köşenin yüksekliği (beden ölçeği 1): birleşik takımlarda bel çizgisinin altını ayrı boyamak için.
-// Geometri karakterler arasında paylaşıldığından bir kez hesaplanır.
-function yukseklikHesapla(m, kok) {
-  const s = kok.scale.x; kok.scale.setScalar(1); kok.updateMatrixWorld(true); m.skeleton.update();
-  const n = m.geometry.attributes.position.count, y = new Float32Array(n), v = new THREE.Vector3(), inf = m.morphTargetInfluences;
-  const yedek = inf ? inf.slice() : null; if (inf) inf.fill(0);
-  for (let i = 0; i < n; i++) { m.getVertexPosition(i, v); y[i] = v.y; }
-  if (inf) for (let i = 0; i < inf.length; i++) inf[i] = yedek[i];
-  m.geometry.setAttribute('_y', new THREE.BufferAttribute(y, 1));
-  kok.scale.setScalar(s);
-}
-
-// Saç köşelerinin kökten uca konumu (0 kök, 1 uç): dinlenme pozunda başın merkezine uzaklık, ağ içinde normalize.
-// Geometri karakterler arasında paylaşıldığından bir kez hesaplanır.
-function kokHesapla(m, kok) {
-  const s = kok.scale.x; kok.scale.setScalar(1); kok.updateMatrixWorld(true); m.skeleton.update();
-  const bas = kok.getObjectByName('head'), mrk = new THREE.Vector3();
-  if (bas) bas.getWorldPosition(mrk); mrk.y += 0.075;
-  const n = m.geometry.attributes.position.count, u = new Float32Array(n), v = new THREE.Vector3(), inf = m.morphTargetInfluences;
-  const yedek = inf ? inf.slice() : null; if (inf) inf.fill(0);
-  let a = Infinity, b = 0;
-  for (let i = 0; i < n; i++) { m.getVertexPosition(i, v); const d = v.distanceTo(mrk); u[i] = d; if (d < a) a = d; if (d > b) b = d; }
-  if (inf) for (let i = 0; i < inf.length; i++) inf[i] = yedek[i];
-  const ara = Math.max(0.05, b - a);
-  for (let i = 0; i < n; i++) u[i] = Math.min(1, Math.max(0, (u[i] - a) / ara));
-  m.geometry.setAttribute('_kok', new THREE.BufferAttribute(u, 1));
-  kok.scale.setScalar(s);
+// Görünüşün renk değiştirmeleri malzeme başına (null: özgün renk)
+export function boyalar(gor) {
+  const A = AVATARLAR[gor.avatar] || {}, ref = A.ref || {};
+  return {
+    bas: { ten: gor.ten, tenRef: ref.ten, b1: gor.sac, b1Ref: ref.sacBas || ref.sac },
+    govde: { ten: gor.ten, tenRef: ref.ten, b1: gor.ust, b1Ref: ref.ust, b2: gor.alt, b2Ref: ref.alt },
+    sac: { b1: gor.sac, b1Ref: ref.sac },
+    goz: { b1: gor.goz }
+  };
 }
 
 // ---------------------------------------------------------------- karakter
@@ -90,7 +52,8 @@ function kokHesapla(m, kok) {
 export function insan3d(gorunum, ayar = {}) {
   const g = new THREE.Group(); g.name = 'insan3d';
   const d = { gorunum, kuruldu: false, ifade: 'notr', ifadeW: {}, agiz: 0, agizW: {}, konusMetin: '', bak: new THREE.Vector3(0, 1.6, 4), kalite: ayar.kalite || 'yuksek' };
-  g.userData.insan = true; g.userData.insan3d = d; g.userData.yuzY = 1.55; g.userData.head = new THREE.Object3D();
+  const A = AVATARLAR[gorunum.avatar];
+  g.userData.insan = true; g.userData.insan3d = d; g.userData.yuzY = (A ? A.gozY : 1.6) * (gorunum.olcek || 1); g.userData.head = new THREE.Object3D();
   g.userData.update = (t, dt, talk) => { if (d.kuruldu) guncelle(g, d, t, dt, talk); };
   g.userData.ifade = ad => { d.ifade = IFADE3D[ad] ? ad : 'notr'; };
   g.userData.bak = v => d.bak.copy(v);
@@ -101,85 +64,62 @@ export function insan3d(gorunum, ayar = {}) {
 
 async function kur(g, d) {
   await bildirimYukle();
-  const bl = B(), gor = d.gorunum, cins = gor.cins;
-  const govdeGltf = await glb(cins, 'govde');
-  const kok = SkeletonUtils.clone(govdeGltf.scene);
-  const kemik = {}; kok.traverse(o => { if (o.isBone) kemik[o.name] = o; });
-  const parcalar = (gor.parcalar || []).filter(p => bl.varliklar[p.id] && bl.varliklar[p.id].cins.includes(cins));
-  // dokular ve GLB'ler paralel
-  const deriB = bl.deri[gor.deri.doku] || Object.values(bl.deri)[0];
-  const ikiK = d.kalite === 'yuksek' && gor.deri.yakin;
-  const gozB = bl.goz[gor.goz] || bl.goz.brown;
-  const [deriTex, gozTex, ...parcaVeri] = await Promise.all([
-    doku(ikiK ? deriB.doku2k : deriB.doku), doku(gozB.doku),
-    ...parcalar.map(p => { const v = bl.varliklar[p.id]; return Promise.all([glb(cins, p.id), doku(v.doku, true), v.normal ? doku(v.normal, false) : null, v.maske ? doku(v.maske, false) : null]); })
+  const gor = d.gorunum, id = AVATARLAR[gor.avatar] ? gor.avatar : Object.keys(AVATARLAR)[0], A = AVATARLAR[id];
+  const yuksek = d.kalite === 'yuksek', fiz = d.kalite !== 'dusuk';
+  // hafif kalitede gövde/saç/normal dokuları 512 px; yüz her zaman 1024 px (yakın planda yüz bulanık olmasın)
+  const r = ad => (yuksek ? ad : ad + '_d');
+  const nor = ad => (A.normal.includes(ad) ? doku(id, yuksek || ad === 'bas' ? ad + '_n' : ad + '_n_d', false) : Promise.resolve(null));
+  const [gltf, basT, basN, govT, govN, sacT, mBas, mGov, ...ekT] = await Promise.all([
+    glb(id), doku(id, 'bas'), nor('bas'), doku(id, r('govde')), nor('govde'), (A.malz.includes('sac') ? doku(id, r('sac')) : Promise.resolve(null)), doku(id, 'maske_bas', false), doku(id, 'maske_govde', false),
+    ...A.ek.map(e => Promise.all([doku(id, r(e)), nor(e)]))
   ]);
-  // kıyafetin gizlediği beden köşeleri
-  const sil = new Set(); const silAd = [];
-  parcalar.forEach(p => { const v = bl.varliklar[p.id]; const l = v.sil && v.sil[cins]; if (l && l.length) { for (const i of l) sil.add(i); silAd.push(p.id); } });
+  const kok = SkeletonUtils.clone(gltf.scene);
+  const kemik = {}; kok.traverse(o => { if (o.isBone) kemik[o.name] = o; });
+  const B = boyalar(gor);
   const meshler = [];
   kok.traverse(o => {
     if (!o.isSkinnedMesh) return;
     o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
-    const ad = o.name;
-    if (ad === 'beden' || o.geometry.attributes._mhv) { o.geometry = gizliGeometri(o.geometry, sil, silAd.sort().join(',')); o.material = deriMalzeme(deriTex, gor.deri.renk, deriB.ort, gor.katman, { fiziksel: d.kalite !== 'dusuk', yasli: gor.deri.yasli || 0 }); d.beden = o; d.deriOrt = deriB.ort; }
-    else if (ad === 'goz') { o.material = gozMalzeme(gozTex, { islak: d.kalite !== 'dusuk' }); o.castShadow = false; o.receiveShadow = false; }
-    else if (ad === 'dis') { o.material = disMalzeme(); o.castShadow = false; o.receiveShadow = false; }
-    else if (ad === 'dil') { o.material = dilMalzeme(); o.castShadow = false; o.receiveShadow = false; }
+    const ad = (o.material && o.material.name) || '';
+    if (ad === 'bas') o.material = deriMalzeme({ map: basT, normalMap: basN, maske: mBas, bas: true, fiziksel: fiz, tint: B.bas });
+    else if (ad === 'govde') o.material = deriMalzeme({ map: govT, normalMap: govN, maske: mGov, fiziksel: fiz, tint: B.govde });
+    else if (ad === 'sac') { o.material = sacMalzeme({ map: sacT, fiziksel: fiz, a2c: yuksek, tint: B.sac }); o.renderOrder = 2; }
+    else if (ad === 'goz') { o.material = gozMalzeme(basT, { islak: fiz, renk: gor.goz }); o.castShadow = false; }
+    else if (ad.startsWith('ek_')) { const i = A.ek.indexOf(ad); o.material = ekMalzeme({ map: ekT[i] && ekT[i][0], normalMap: ekT[i] && ekT[i][1], alfa: /glass|gozluk/.test(ad) }); }
+    o.material.name = ad;
     meshler.push(o);
   });
-  // parçaları karakterin iskeletine bağla
-  const a2c = d.kalite === 'yuksek';
-  parcalar.forEach((p, i) => {
-    const v = bl.varliklar[p.id], [gl, tex, nor, mask] = parcaVeri[i];
-    let kaynak = null; gl.scene.traverse(o => { if (o.isSkinnedMesh && !kaynak) kaynak = o; });
-    if (!kaynak) return;
-    const sk = kaynak.skeleton;
-    const kemikler = sk.bones.map(b => kemik[b.name] || kemik.head);
-    const m = new THREE.SkinnedMesh(kaynak.geometry, null);
-    m.name = p.id; m.morphTargetDictionary = kaynak.morphTargetDictionary; m.morphTargetInfluences = kaynak.morphTargetInfluences ? kaynak.morphTargetInfluences.slice() : undefined;
-    m.updateMorphTargets && !m.morphTargetInfluences && m.updateMorphTargets();
-    m.bind(new THREE.Skeleton(kemikler, sk.boneInverses), kaynak.bindMatrix);
-    if ((p.altZ != null || v.altZ != null) && !m.geometry.attributes._y) yukseklikHesapla(m, kok);
-    const sac = v.tur === 'sac' && d.kalite !== 'dusuk';
-    if (sac && !m.geometry.attributes._kok) kokHesapla(m, kok);
-    const ortak = { tex, normal: nor, alfa: v.alfa, cift: v.cift, a2c, yumusak: v.tur === 'kas' || v.tur === 'kirpik' || (v.tur === 'gozluk' && v.alfa), lif: (v.tur === 'sac' || v.tur === 'sakal') && d.kalite !== 'dusuk', sac };
-    if (v.renk === 'tint') m.material = boyaliMalzeme(Object.assign(ortak, { maske: mask, renk: p.renk, alt: p.alt, ic: p.ic, vurgu: p.vurgu, altZ: p.altZ != null ? p.altZ : v.altZ, puruz: p.puruz || v.puruz || (v.tur === 'sac' ? 0.7 : v.tur === 'sakal' || v.tur === 'kas' ? 0.8 : 0.82), metal: v.metal || 0 }));
-    else m.material = ozgunMalzeme(Object.assign(ortak, { puruz: v.puruz || 0.5, metal: v.metal || 0 }));
-    m.castShadow = !['kas', 'kirpik'].includes(v.tur); m.receiveShadow = true; m.frustumCulled = false;
-    // çizim sırası: önce beden, sonra kıyafet (iç → dış), en son saç
-    m.renderOrder = v.tur === 'sac' ? 3 : v.tur === 'kas' || v.tur === 'kirpik' || v.tur === 'sakal' ? 2 : 1;
-    kok.add(m); meshler.push(m); m.userData.parca = p;
-    // yüksek kalitede saç yoğunluğu: aynı saç ağı 3,5 mm şişirilmiş ikinci bir kabuk olarak (seyrek kartların arasından
-    // saç derisi görünmesin, saç hacimli dursun); geometri ve iskelet paylaşılır, yalnızca bir çizim çağrısı eklenir
-    if (sac && d.kalite === 'yuksek' && v.renk === 'tint') {
-      const k2 = new THREE.SkinnedMesh(m.geometry, boyaliMalzeme(Object.assign({}, ortak, { maske: mask, renk: p.renk, puruz: 0.7, kabuk: 0.0035 })));
-      k2.name = p.id + '_kabuk'; k2.morphTargetDictionary = m.morphTargetDictionary; k2.morphTargetInfluences = m.morphTargetInfluences;
-      k2.bind(m.skeleton, m.bindMatrix); k2.castShadow = false; k2.receiveShadow = true; k2.frustumCulled = false; k2.renderOrder = 4;
-      kok.add(k2); meshler.push(k2); k2.userData.parca = p;
-    }
-  });
   // şekil anahtarı indeksleri (her ağ için genel anahtar listesine göre)
-  const adlar = bl.anahtarlar; d.adlar = adlar; d.adIdx = Object.fromEntries(adlar.map((a, i) => [a, i]));
+  const adlar = [...new Set(meshler.flatMap(m => Object.keys(m.morphTargetDictionary || {})))];
+  d.adlar = adlar; d.adIdx = Object.fromEntries(adlar.map((a, i) => [a, i]));
   d.meshIdx = meshler.filter(m => m.morphTargetDictionary).map(m => ({ m, idx: Int16Array.from(adlar, a => (a in m.morphTargetDictionary ? m.morphTargetDictionary[a] : -1)) }));
   d.statik = new Float32Array(adlar.length); d.w = new Float32Array(adlar.length);
-  for (const [a, v] of Object.entries(gor.morf || {})) if (a in d.adIdx) d.statik[d.adIdx[a]] = v;
   d.kemik = kemik; d.meshler = meshler; d.kok = kok;
-  // boy
-  kok.scale.setScalar(gor.olcek || 1);
   g.add(kok);
   poseHazirla(d, gor);
-  // yüz yüksekliği (kamera): baş kemiği + göz hizası
-  kok.updateMatrixWorld(true);
-  const bas = kemik.head.getWorldPosition(new THREE.Vector3());
-  const gm = bl.beden[cins].gozMerkez; g.userData.yuzY = (gm ? (gm.l[2]) : bas.y + 0.08) * (gor.olcek || 1);
+  olcekUygula(d, gor);
+  g.userData.yuzY = A.gozY * (gor.olcek || 1);
   g.userData.head = kemik.head;
   d.R = rastgele(hash(gor.tohum || 'x'));
   d.faz = d.R() * 100; d.kirpT = 1 + d.R() * 3; d.sakT = 0.5; d.gozHedef = new THREE.Vector2(); d.gozSimdi = new THREE.Vector2();
   d.agirlikYan = d.R() < 0.5 ? 1 : -1;
   d.ayar = (typeof window !== 'undefined' && window.__pozAyar) || null;   // geliştirme: duruş ayarı denemesi
   d.jestT = 2 + d.R() * 3; d.jest = 0; d.jestHedef = 0; d.jestKol = d.R() < 0.5 ? 'l' : 'r';
+  d.genlik = 0;
   morfUygula(d);
+}
+
+// Boy (olcek) ve kilo (en: yatay ölçek). Baş, yatay ölçeğin tersiyle düzeltilir (kilolu karakterin yüzü genişlemesin).
+function olcekUygula(d, gor) {
+  const o = gor.olcek || 1, en = gor.en || 1;
+  d.kok.scale.set(o * en, o, o * en);
+  const h = d.kemik.head; if (!h) return;
+  if (!d.basEksen) {
+    // baş kemiğinin dünya Y'sine (yukarı) en yakın yerel ekseni
+    const q = h.getWorldQuaternion(new THREE.Quaternion()).invert(), yy = Y.clone().applyQuaternion(q);
+    const a = [Math.abs(yy.x), Math.abs(yy.y), Math.abs(yy.z)]; d.basEksen = a.indexOf(Math.max(...a));
+  }
+  const s = [1 / en, 1 / en, 1 / en]; s[d.basEksen] = 1; h.scale.set(...s);
 }
 
 // ---------------------------------------------------------------- duruş (rest pozundaki eksenlere göre)
@@ -293,6 +233,10 @@ function guncelle(g, d, t, dt, talk) {
   const w = d.w; w.set(d.statik);
   const ekle = (o, c = 1) => { for (const a in o) { const i = d.adIdx[a]; if (i !== undefined) w[i] += o[a] * c; } };
   ekle(d.ifadeW); ekle(d.agizW);
+  // ses genliği (stage.js d.agizGenlik: anlatici.js konusmaGenligi): hece şekline ek olarak çene ve alt dudak sesle açılır
+  const gh = talk && typeof d.agizGenlik === 'number' ? Math.min(1, d.agizGenlik * 1.6) : 0;
+  d.genlik = yumusa(d.genlik, gh, Math.min(1, dt * (gh > d.genlik ? 30 : 14)));
+  if (d.genlik > 0.005) ekle({ jawOpen: 0.22, lowerDown: 0.18 }, d.genlik);
   if (d.adIdx.blink !== undefined) w[d.adIdx.blink] = Math.min(1, w[d.adIdx.blink] + kirp);
   // nefes: göğüs
   morfUygula(d);
@@ -439,21 +383,20 @@ function morfUygula(d) {
   const w = d.w;
   for (const { m, idx } of d.meshIdx) {
     const inf = m.morphTargetInfluences;
-    for (let i = 0; i < idx.length; i++) { const j = idx[i]; if (j >= 0) inf[j] = w[i]; }
+    for (let i = 0; i < idx.length; i++) { const j = idx[i]; if (j >= 0) inf[j] = Math.min(1, w[i]); }
   }
 }
 
-// Yeniden kurmayı gerektiren seçimlerin imzası (parçalar, deri dokusu, göz dokusu, cinsiyet)
-export const parcaImzasi = gor => [gor.cins, gor.deri.doku, gor.deri.yakin ? 1 : 0, gor.goz, ...(gor.parcalar || []).map(p => p.id)].join('|');
+// Yeniden kurmayı gerektiren seçimlerin imzası (avatar). Renk, boy, kilo ve duruş canlıAyarla ile değişir.
+export const parcaImzasi = gor => String(gor.avatar);
 
-// Düzenleyicide yeniden kurmadan şekil ve renk değişimi
+// Düzenleyicide yeniden kurmadan renk, ölçek ve duruş değişimi
 export function canliAyarla(g, gor) {
-  const d = g.userData.insan3d; if (!d || !d.kuruldu) return false;
-  if (d.beden && d.deriOrt) deriAyarla(d.beden.material, gor.deri.renk, d.deriOrt, gor.katman);
-  d.statik.fill(0);
-  for (const [a, v] of Object.entries(gor.morf || {})) if (a in d.adIdx) d.statik[d.adIdx[a]] = v;
-  d.kok.scale.setScalar(gor.olcek || 1);
-  for (const m of d.meshler) { const p = m.userData.parca; if (!p) continue; const yeni = (gor.parcalar || []).find(q => q.id === p.id); if (yeni) renkAyarla(m.material, yeni); }
+  const d = g.userData.insan3d; if (!d || !d.kuruldu || d.gorunum.avatar !== gor.avatar) return false;
+  const B = boyalar(gor);
+  for (const m of d.meshler) { const ad = m.material.name; if (B[ad]) tintAyarla(m.material, B[ad]); }
+  olcekUygula(d, gor);
+  const A = AVATARLAR[gor.avatar]; if (A) g.userData.yuzY = A.gozY * (gor.olcek || 1);
   d.gorunum = gor; d.poz = gor.poz || 'serbest';
   return true;
 }

@@ -5,7 +5,7 @@ ve başrole geçersin: yalı draması, polisiye, fantastik gençlik, mafya drama
 hikâyeyi değiştirir; her son koleksiyonuna bir ödül bırakır. *Sırr-ı Sahil* on bölümlük bir sezondur (her bölüm 6.000-7.000 kelime, 9-10 karar): kararların
 ve karakterlerin sana duyduğu güven bölümden bölüme taşınır, final altı sondan birine, sezon boyunca kime güvendiğine göre açılır.
 
-Three.js ile gerçek zamanlı 3B sahneler: gerçekçi insan modelleri (yüz biçimi, makyaj, kıyafet, göz kırpma,
+Three.js ile gerçek zamanlı 3B sahneler: gerçekçi, iskeletli insan modelleri (Microsoft Rocketbox; yüz ifadeleri, göz kırpma, bakış,
 konuşma), PBR dokulu mekânlar, HDRI ışık, bloom ve renk düzeltme, kodla üretilen müzik ve ortam sesleri.
 Telefonda ana ekrana eklenebilir ve internet koparsa oynanmış bölümler çalışmaya devam eder.
 
@@ -43,15 +43,15 @@ Menüdeki **Ayarlar**: günde bir bölüm (sonraki bölüm ertesi gün açılır
 | `src/scene/` | three.js sahnesi (`stage.js`: ışık, kamera, geç yükleme), ruh hâlleri (`moods.js`: ışık ve post-processing değerleri), varlık yükleyici (`varlik.js`), post-processing (`post.js`), dış mekân parçaları (`dis.js`: gökyüzü, su, karşı kıyı), karakter üretimi (`character.js`), mekânlar (`sets/`, her mekân ayrı dosya ve ilk kullanıldığında yüklenir) |
 | `public/sahne/` | Mekân dokuları, HDRI'lar ve modelleri (Poly Haven, CC0). Yeniden üretmek için `scripts/build-sahne.mjs` |
 | `src/avatar/` | Profil verisi (`profil.js`), avatar yaratma ekranının girişi (`creator.js`; düzenleyici `src/karakter2d/duzenleyici.js`, 3D'de önizleme sahnedeki 3D avatardır) |
-| `src/insan/` | 3D insanlar (varsayılan): 2D parametrelerden 3D görünüş eşlemesi (`esle3d.js`), kurma ve prosedürel canlandırma (`insan3d.js`: nefes, bakış, göz kırpma, hece hece ağız, ifadeler, el hareketleri), PBR deri/kumaş/saç malzemeleri (`malzeme.js`), yükleme (`yukle.js`), geliştirme galerisi (`galeri.js`, `galeri.html`) |
-| `public/insan/` | 3D insan varlıkları (MakeHuman CC0; GLB + WebP + `insan.json`). Kaynak ve lisans: `ASSETS.md`. Yeniden üretmek için `scripts/insan/hepsi.sh` (Blender 4.5 + MPFB2) |
+| `src/insan/` | Gerçekçi 3D insanlar (varsayılan; Microsoft Rocketbox avatarları, MIT): 2D parametrelerden avatar seçimi ve renk değiştirme (`esle3d.js`, katalog `katalog3d.js`), kurma ve prosedürel canlandırma (`insan3d.js`: nefes, bakış, göz kırpma, hece hece ve ses genliğiyle ağız, ARKit yüz ifadeleri, el hareketleri, IK duruşları), PBR deri/saç/göz malzemeleri (`malzeme.js`), yükleme (`yukle.js`), geliştirme galerisi (`galeri.js`, `galeri.html`) |
+| `public/insan/` | 3D insan varlıkları (Microsoft Rocketbox, MIT; avatar başına `model.glb` + WebP dokular ve maskeler, `insan.json`, lisans metni). Kaynak ve lisans: `ASSETS.md`. Yeniden üretmek için `scripts/insan-rb/hepsi.sh` (Blender 4.5) |
 | `src/stories/` | Her hikâye ayrı dosya; sıralama `index.js` içinde. Sırr-ı Sahil `yali/` klasöründe: her bölüm ayrı dosya, sezon finali sonları `sonlar.js` |
 | `src/ui/` | Menü, koleksiyon, kurallar, son ekranı |
 | `legacy/` | Projenin tek dosyalık ilk hâli (karşılaştırma için) |
 
 | `src/audio/` | Web Audio ile kodla üretilen müzik temaları, gerilim katmanı, mekân ve arayüz sesleri |
 | `public/` | `insan/` (3D insanlar), `sahne/` (mekân varlıkları), `ikon/`, `manifest.webmanifest`, `sw.js` |
-| `scripts/` | Varlık üretim betikleri (`insan/`: 3D insan hattı; `build-sahne.mjs`, `hdr-kucult.mjs`) ve bölüm ölçümü (`bolum-ozet.mjs`) |
+| `scripts/` | Varlık üretim betikleri (`insan-rb/`: 3D insan hattı; `build-sahne.mjs`, `hdr-kucult.mjs`) ve bölüm ölçümü (`bolum-ozet.mjs`) |
 | `docs/YALI_KANON.md` | Sırr-ı Sahil'in yazılmış bölümleri, bütün bayraklar ve kanon ayrıntıları |
 
 localStorage anahtarları: `senaryo_profil`, `senaryo_sonlar`, `senaryo_kayit`, `senaryo_kural`, `senaryo_ayar`.

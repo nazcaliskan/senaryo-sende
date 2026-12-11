@@ -4,7 +4,7 @@
 // Güncelleme: sayfa (HTML), manifest ve sw.js her zaman önce ağdan alınır; adları derlemede değişen kod/stil dosyaları
 // önbellekten gelir. Böylece yeni sürüm yayımlanınca kullanıcı eski HTML ile yeni (ya da yeni HTML ile eski) kod
 // karışımında kalmaz. Yeni sürüm etkinleşince eski önbellekler silinir.
-const SURUM = 'senaryo-v7';
+const SURUM = 'senaryo-v8';
 const KABUK = ['./', './index.html', './manifest.webmanifest', './ikon/ikon-192.png', './ikon/ikon-512.png'];
 
 // Kurulumda kabuk (ağdan, tarayıcı önbelleğini atlayarak), index.html'in yüklediği JS/CSS dosyaları ve önceden yüklenen

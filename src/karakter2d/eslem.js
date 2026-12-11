@@ -5,6 +5,7 @@ import { hx, rgb, lum, mix, TENLER, GOZ_RENK, RUJ_RENK } from './renk.js';
 import { tohum } from './temel.js';
 import { OZEL } from './kadro2d.js';
 import { episodesOf } from '../engine/episodes.js';
+import { avatarSec } from '../insan/esle3d.js';
 
 const KADIN_AD = new Set(('müzeyyen hatice aylin nadide perihan nurten ece saniye hülya selin sevim defne selma feride sevgi su gülay nazlı fehime lale nermin zeynep leyla ' +
   'şükran melahat nurhan lâl lal mualla ceren ezgi saadet nazan aslı elif ayşe fatma emine zehra merve büşra esra özge pınar gizem ilknur sibel neslihan meltem tuğba ' +
@@ -130,7 +131,7 @@ export function tanimdan2d(def, anahtar, dunya) {
 const KADIN_SAC = ['uzun', 'dalgali', 'kakul', 'kut', 'atkuyrugu', 'kisa', 'orgu', 'kivircik'], ERKEK_SAC = ['kisa', 'fade', 'yana', 'dalgali', 'geri', 'yukari', 'kivircik', 'kazinmis', 'uzun'];
 const renkFark = (a, b) => { const A = rgb(a), B = rgb(b); return Math.abs(A[0] - B[0]) + Math.abs(A[1] - B[1]) + Math.abs(A[2] - B[2]); };
 export function kadroEsle(cast, dunya) {
-  const out = {}, kullanilan = [];
+  const out = {}, kullanilan = [], avlar = new Set();
   for (const [k, def] of Object.entries(cast || {})) {
     let p = tanimdan2d(def, k, dunya);
     // çakışma: aynı cins + aynı saç modeli + benzer saç rengi + benzer ten
@@ -144,6 +145,9 @@ export function kadroEsle(cast, dunya) {
     }
     const oz = OZEL[dunya + '.' + k] || OZEL['*.' + k + ':' + kucuk(def && def.ad)];
     if (oz) p = Object.assign(p, oz);
+    // gerçekçi 3D avatar: kadroda her karaktere ayrı bir avatar (insan/esle3d.js avatarSec)
+    if (!p.av3) p.av3 = avatarSec(p, dunya + '.' + k, avlar);
+    avlar.add(p.av3);
     out[k] = p; kullanilan.push(p);
   }
   return out;

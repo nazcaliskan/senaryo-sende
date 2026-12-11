@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import { MOODS } from './moods.js';
 import { setModulu } from './sets/index.js';
-import { doku, model, hdri, varlikDinle, hdriKapat } from './varlik.js';
+import { doku, model, hdri, varlikDinle, hdriKapat, dokuKalite } from './varlik.js';
 import { CizimBayragi, BASAMAKLAR, sonrakiBasamak, siyahMi, sinamaGecti, zamanAsimi, floatCizilir, iosMu } from './guvenlik.js';
 import { postKur } from './post.js';
+import { firinUygula, FIRIN } from './firin.js';
 import { kadrajHesapla } from './kadraj.js';
 import { S, azHareket } from '../engine/state.js';
 import { k2Aktif, k2Zorla } from '../karakter2d/ayar2d.js';
@@ -14,7 +15,7 @@ import { oyuncu2d } from '../karakter2d/profil2d.js';
 import { bolumEsle } from '../karakter2d/eslem.js';
 import { ifadeTahmin, anlaticiIfade } from '../karakter2d/ifade.js';
 import { agizBilgi, ara as agizAra } from '../karakter2d/konusma.js';
-import { okumaKonumu } from '../audio/anlatici.js';
+import { okumaKonumu, konusmaGenligi } from '../audio/anlatici.js';
 import { insan3d, canliAyarla, insanBirak, parcaImzasi } from '../insan/insan3d.js';
 import { gorunum3d } from '../insan/esle3d.js';
 import { RIM } from '../insan/malzeme.js';
@@ -56,7 +57,7 @@ export function init3d() {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
     renderer.shadowMap.enabled = true;
-    kalite = cihazGucu(); S.kalite = kalite;
+    kalite = cihazGucu(); S.kalite = kalite; firinGuc();
     scene = new THREE.Scene(); scene.background = new THREE.Color(MOODS.yali.bg); scene.fog = new THREE.Fog(MOODS.yali.bg, 18, 60);
     camera = new THREE.PerspectiveCamera(46, 1, 0.1, 5000);
     // ortam ışığı: yarımküre (üstten gök rengi, alttan koyu zemin yansıması) düz ambient'ten daha doğal gölgelenir
@@ -221,7 +222,7 @@ let meIfade = 'gulumse', meBekleyen = null;
 export function buildMe() {
   if (k2Aktif()) { kadro2dOyuncu(oyuncu2d()); return; }
   if (!renderer) return;
-  const gor = gorunum3d(oyuncu2d(), 'oyuncu'); gor.deri.yakin = true;
+  const gor = gorunum3d(oyuncu2d(), 'oyuncu');
   const imza = parcaImzasi(gor);
   if (me && me.userData.imza === imza && canliAyarla(me, gor)) { me.userData.ifade(meIfade); return; }
   if (meBekleyen && meBekleyen.userData.imza === imza) { canliAyarla(meBekleyen, gor); return; }
@@ -258,6 +259,7 @@ export function setHazirla(name) {
     const ctx = { doku, model, kalite, renderer, scene };
     const envP = mod.hdri ? hdri(mod.hdri, renderer) : Promise.resolve(null);
     const anim = await mod.kur(grup, ctx);
+    await zamanAsimi(firinUygula(name, grup), 4000);      // fırınlanmış ortam kapatma (bkz. firin.js); gelmezse mekân yine kurulur
     grup.traverse(m => { if (m.isMesh) { m.receiveShadow = true; if (m.castShadow === undefined || m.castShadow === false) { const e = m.material && m.material.emissive; m.castShadow = !m.userData.golgesiz && !(e && e.r + e.g + e.b > 0.6); } if (m.userData.golgesiz) m.castShadow = false; } });
     const k = { grup, anim: typeof anim === 'function' ? anim : null, bilgi: Object.assign({ env: null }, mod.bilgi || {}), kalite: k0 };
     const env = await Promise.race([envP, bekle(250).then(() => undefined)]);
@@ -345,7 +347,7 @@ export function loadCast(cast) {
   castAdlar = {};
   for (const k in curCast) {
     castAdlar[k] = (curCast[k] && curCast[k].ad) || k;
-    const gor = gorunum3d(esle[k], wid + '.' + k), imza = parcaImzasi(gor) + JSON.stringify(gor.morf) + gor.deri.renk;
+    const gor = gorunum3d(esle[k], wid + '.' + k), imza = parcaImzasi(gor) + JSON.stringify([gor.ten, gor.sac, gor.ust, gor.alt, gor.goz, gor.olcek, gor.en, gor.poz]);
     // aynı karakter önceki bölümde de varsa (ve görünüşü aynıysa) yeniden kurulmaz
     if (eski[k] && eski[k].imza === imza) { chars[k] = eski[k]; delete eski[k]; chars[k].show = false; continue; }
     const g = insan3d(gor, { kalite }); g.visible = false; g.scale.setScalar(0.001); scene.add(g);
@@ -371,7 +373,7 @@ export function avatarYakin(v) { yakin = v === undefined ? !yakin : v; return ya
 
 // Kalite: piksel yoğunluğu, gölge çözünürlüğü, post-processing.
 export function setKalite(k) {
-  const degisti = k !== kalite; kalite = k; S.kalite = k; document.documentElement.classList.toggle('hafif', k === 'dusuk'); if (!renderer) return;
+  const degisti = k !== kalite; kalite = k; S.kalite = k; firinGuc(); document.documentElement.classList.toggle('hafif', k === 'dusuk'); if (!renderer) return;
   if (post) post.kalite(k);
   golgeAyarla(); resize(); if (degisti) hattiDogrula();
   // Kurulmuş mekânlar eski kaliteyle (yansıma, su) kurulmuştur: önbellek boşaltılır, ekrandaki mekân yeniden kurulur.
@@ -382,6 +384,8 @@ export function setKalite(k) {
   }
 }
 export const kaliteAdi = () => kalite;
+// Fırınlanmış ortam kapatmanın doğrudan ışığa katkısı: yüksek kalitede ekran-uzayı AO (GTAO) da çalıştığı için daha az.
+function firinGuc() { dokuKalite(kalite); FIRIN.direkt.value = kalite === 'dusuk' ? 0.6 : 0.4; FIRIN.dolayli.value = kalite === 'dusuk' ? 1 : 0.85; }
 
 // Sahnede görünecek karakterleri dizer.
 export function stageCast(on) {
@@ -488,7 +492,7 @@ export function renderFrame(t, dt) {
   const ptHedef = m.pt[1] * (m.alev ? 0.75 + 0.25 * Math.sin(t * 9) * Math.sin(t * 23 + 1) : 1);
   if (!m.alev) fark += yak(pt.intensity, ptHedef);
   pt.intensity += (ptHedef - pt.intensity) * Math.max(k, m.alev ? 0.5 : 0);
-  const envHedef = m.env !== undefined ? m.env : 0.6;
+  const envHedef = (m.env !== undefined ? m.env : 0.6) * ((scene.environment && scene.environment.userData.olcek) || 1);   // 8 bit küp haritası ölçeklidir (varlik.js)
   fark += yak(scene.environmentIntensity, envHedef);
   scene.environmentIntensity += (envHedef - scene.environmentIntensity) * k;
   renderer.toneMappingExposure += ((m.poz || 1) - renderer.toneMappingExposure) * k;
@@ -508,6 +512,7 @@ export function renderFrame(t, dt) {
     if (c.g.userData.insan3d) {
       const d = c.g.userData.insan3d;
       d.agizSekil = talk ? (sekil === null ? 0 : sekil) : undefined;
+      d.agizGenlik = talk ? konusmaGenligi() : 0;
       // bakış: konuşan kameraya, dinleyenler konuşana
       if (!talk && konusanG && konusanG !== c.g) c.g.userData.bak(tmpV.set(konusanG.position.x, (konusanG.userData.yuzY || 1.55) * konusanG.scale.x, konusanG.position.z));
       else c.g.userData.bak(camera.position);

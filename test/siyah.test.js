@@ -73,7 +73,7 @@ test('kaynak: sahne her yükleme/ruh hâli değişiminde yeniden çizilir, tuval
   const pst = readFileSync(new URL('../src/scene/post.js', import.meta.url), 'utf8');
   assert.doesNotMatch(pst, /sahne\.rt\.samples = mod === 'dusuk' \? 2 : 4/, 'örnek sayısı cihaz desteğine bakılmadan verilmemeli');
   const sw = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
-  assert.match(sw, /const SURUM = 'senaryo-v7'/);   // v7: güvence katmanı görüntüleri (public/arka), seslendirme sağlamlaştırıldı
+  assert.match(sw, /const SURUM = 'senaryo-v8'/);   // v8: mekân varlıkları yenilendi (fırınlanmış ışık, 1K dokular, manzaralar)
   assert.match(sw, /k !== SURUM\)\.map\(k => caches\.delete\(k\)\)/, 'eski önbellekler silinir');
   assert.match(sw, /agdanOnce\(r, url\)/, 'HTML önce ağdan');
   const tr = readFileSync(new URL('../src/engine/transition.js', import.meta.url), 'utf8');
