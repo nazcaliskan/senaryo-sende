@@ -132,8 +132,12 @@ def sac_malzeme(kisi):
     b.inputs['Roughness'].default_value = 0.45; b.inputs['Specular IOR Level'].default_value = 0.2
     b.inputs['Anisotropic'].default_value = 0.6
     # alfa neredeyse ikili (oyundaki alfa sınaması gibi): yarı saydam kartlar köşeli gri lekeler yapıyordu
-    a = t('ShaderNodeMapRange', interpolation_type='SMOOTHSTEP'); a.inputs['From Min'].default_value = 0.35; a.inputs['From Max'].default_value = 0.6
-    t.bag(tex.outputs[1], a.inputs['Value']); t.bag(a.outputs[0], b.inputs['Alpha'])
+    a = t('ShaderNodeMapRange', interpolation_type='SMOOTHSTEP'); a.inputs['From Min'].default_value = 0.2; a.inputs['From Max'].default_value = 0.65
+    t.bag(tex.outputs[1], a.inputs['Value'])
+    # gölge ışınlarında kartlar yarı saydam: üst üste binen kartların birbirine düşürdüğü koyu gölge saçı lekeli, tepeyi
+    # kararmış gösteriyordu (scripts/foto/insan_bl.py ile aynı düzeltme)
+    lp = t('ShaderNodeLightPath')
+    t.bag(matf(t, 'MULTIPLY', a.outputs[0], matf(t, 'MULTIPLY_ADD', lp.outputs['Is Shadow Ray'], -0.6, 1.0)), b.inputs['Alpha'])
     t.bag(b.outputs[0], t.out.inputs[0])
     return mat
 
@@ -556,6 +560,7 @@ def pencere_ekle(p):
 for kisi in TARIF['kisiler']:
     rig = kisi_kur(kisi)
     rig.location = Vector(kisi.get('konum', (0, 0, 0)))
+    rig.rotation_mode = 'XYZ'   # glTF içe aktarımı dörtlü kipte bırakır: Euler dönüşü yoksayılırdı
     rig.rotation_euler = (0, 0, math.radians(kisi.get('don', 0)))
 up()
 

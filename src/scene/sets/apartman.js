@@ -71,6 +71,13 @@ export default {
     for (const sx of [-1, 1]) { const pr = kutu(g, 0.35, 2.8, 0.05, kumasMat(0xe8dcc4), sx * 2.1, 2.05, -4.82); pr.userData.golgesiz = true; }
     kutu(g, 4.6, 0.03, 0.03, mat(0x2a2a2a, 0.4, 0.6), 0, 3.45, -4.82).userData.golgesiz = true;
     for (const x of [-5, 5]) kutu(g, 0.03, 0.1, 10, mat(0xf2ede4, 0.6), x * 0.978, 0.05, -1.5);
+    // arka duvar: pencerenin iki yanında çerçeveli resimler, pencere altında dökme demir kalorifer peteği
+    cerceve(g, 0.8, 1.0, -3.0, 1.75, -4.89, { tohum: 21, renk: 0x5a3e24 }); cerceve(g, 0.5, 0.65, -3.9, 1.55, -4.89, { tohum: 22, renk: 0x2a2a2a });
+    cerceve(g, 1.1, 0.75, 3.2, 1.8, -4.89, { tohum: 23, tur: 'manzara', renk: 0x6a4a2a });
+    const petek = mat(0xe8e4dc, 0.45, 0.3);
+    for (let i = 0; i < 16; i++) kutu(g, 0.07, 0.6, 0.12, petek, -0.84 + i * 0.112, 0.42, -4.83);
+    kutu(g, 1.85, 0.04, 0.1, petek, 0, 0.12, -4.83); kutu(g, 1.85, 0.04, 0.1, petek, 0, 0.72, -4.83);
+    silindir(g, 0.015, 0.015, 0.4, mat(0xb8b0a0, 0.3, 0.8), 0.98, 0.2, -4.85, 8);
     // kartonpiyer
     kutu(g, 10, 0.12, 0.12, mat(0xf2ede4, 0.6), 0, 3.52, -4.86).userData.golgesiz = true;
     // ip ışıklar

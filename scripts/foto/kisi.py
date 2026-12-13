@@ -1,0 +1,313 @@
+# Fotogerçekçi karakter görüntüsü (Blender Cycles, başsız). Tarif: scripts/foto/kisi-hazirla.mjs çıktısı.
+#
+#   blender -b --factory-startup -P scripts/foto/kisi.py -- <tarif.json> <çıkış klasörü> [ölçek=1] [örnek=128] [ifadeler=hepsi]
+#
+# Sabit kamera: her karakter aynı kamerayla (65 mm, göz hizası 1,6 m) ve saydam arka planla (film_transparent), tam boy
+# (ayak altından 2 m'ye) çizilir; görüntüler yan yana dizildiğinde boyları tutarlıdır. Karakter ekranın sağına ~25°
+# döner, başı ve gözleri kameranın biraz sağına bakar (oyunda sağdaki karakterler aynalanır ve ortaya bakar).
+#
+# Işık aileleri: ışıklar Cycles "light group"larına ayrılır (anahtar, tepe, dolgu, sol/sağ kenar, ortam) ve tek bir
+# çizimden, ışık doğrusal toplandığı için, her ışık ailesinin görüntüsü ayrı ayrı (her grup OIDN ile gürültüsüz)
+# birleştirilir: sicak (akşam iç mekân: sıcak anahtar ve tepe ışığı), soguk (gece/yağmur: loş mavi anahtar, güçlü soğuk
+# kenar ışığı), gun (gün ışığı: nötr güçlü anahtar, gök dolgusu). Oyun plakanın ailesine göre seçer.
+# İki duruş: A (karakterin kendi duruşu) ve B (başka bir duruş); baş kareleri iki duruşta ortaktır (baş ve boyun aynı).
+#
+# Çıktı (<çıkış>/<kimlik>/<aile>/): govde.png (duruş A), govdeB.png (duruş B), <ifade>_<d>.png (baş bölgesi kareleri;
+# d: 0 ifade, k göz kırpma, y yarım ağız, a açık ağız); <kimlik>/bilgi.json dikdörtgenler ve çıpalar; oyuncu
+# avatarlarında <kimlik>/maske.png. Yarıda kalırsa yeniden çalıştırınca bitmiş kareler atlanır.
+import bpy, sys, os, json, math, time
+from mathutils import Vector, Matrix, Quaternion
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from insan_bl import *
+
+ARG = sys.argv[sys.argv.index('--') + 1:]
+K = json.load(open(ARG[0]))
+CIK = os.path.join(ARG[1], K['kimlik'])
+OLCEK = float(ARG[2]) if len(ARG) > 2 else 1.0
+ORNEK = int(ARG[3]) if len(ARG) > 3 else 128
+SADECE = ARG[4].split(',') if len(ARG) > 4 and ARG[4] else None
+HDRI = os.environ.get('FOTO_HDRI', '')
+os.makedirs(CIK, exist_ok=True)
+T0 = time.time()
+
+# İfadeler (oyundaki src/insan/insan3d.js IFADE3D ile aynı şekil anahtarı karışımları; ağız durumları AGIZ3D'den)
+IFADE = {
+    'notr': {},
+    'gulumse': {'smile': 0.8, 'cheekSquint': 0.45, 'eyeSquint': 0.15},
+    'kahkaha': {'smile': 1, 'jawOpen': 0.28, 'cheekSquint': 0.6, 'eyeSquint': 0.4, 'browOuterUp': 0.15, 'upperUp': 0.15},
+    'uzgun': {'frown': 0.7, 'browInnerUp': 0.85, 'eyeLookDown': 0.25, 'press': 0.2, 'blink': 0.12},
+    'kizgin': {'browDown': 0.85, 'noseSneer': 0.45, 'press': 0.45, 'eyeSquint': 0.35, 'frown': 0.3},
+    'saskin': {'browInnerUp': 0.7, 'browOuterUp': 0.85, 'eyeWide': 0.7, 'jawOpen': 0.2, 'mouthFunnel': 0.2},
+    'endiseli': {'browInnerUp': 0.85, 'stretch': 0.35, 'eyeWide': 0.3, 'frown': 0.25},
+    'utangac': {'smileL': 0.45, 'smile': 0.15, 'eyeLookDown': 0.4, 'press': 0.15},
+}
+DURUM = {'0': {}, 'k': {'blink': 1.0}, 'y': {'jawOpen': 0.14, 'lowerDown': 0.18, 'stretch': 0.06}, 'a': {'jawOpen': 0.3, 'lowerDown': 0.3, 'stretch': 0.12, 'upperUp': 0.12}}
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc = bpy.context.scene
+
+rig, meshler = kisi_kur(K)
+rig.location = (0, 0, 0)
+DON = 25
+rig.rotation_mode = 'XYZ'   # glTF içe aktarımı dörtlü (quaternion) kipte bırakır: Euler dönüşü yoksayılırdı
+rig.rotation_euler = (0, 0, math.radians(DON))   # karakterin önü -Y; +Z dönüş: ekranın sağına bakar (3/4)
+up()
+
+# ---------------------------------------------------------------- kamera (bütün karakterlerde aynı)
+W0, H0 = 960, 1600
+Z0, Z1 = -0.06, 2.0                          # kadrajın alt/üst kenarı (m, karakterin durduğu düzlemde): tam boy
+LENS = 65.0
+cam = bpy.data.objects.new('kamera', bpy.data.cameras.new('kamera')); sc.collection.objects.link(cam); sc.camera = cam
+cam.data.lens = LENS; cam.data.sensor_fit = 'VERTICAL'; cam.data.sensor_height = 24.0
+vfov = 2 * math.atan(12.0 / LENS)
+UZ = (Z1 - Z0) / 2 / math.tan(vfov / 2)
+KY = 1.6                                      # kamera yüksekliği: göz hizası (plakalarla aynı; ufuk gözlerden geçer)
+cam.location = (0, -UZ, KY)
+cam.rotation_euler = (math.radians(90), 0, 0)
+cam.data.shift_y = ((Z0 + Z1) / 2 - KY) / (Z1 - Z0)
+cam.data.dof.use_dof = False
+up()
+
+# ---------------------------------------------------------------- duruş
+# B duruşu: karakterin kendi duruşundan farklı, onunla uyumlu ikinci bir duruş (oyunda sahneden sahneye değişir)
+IKINCI = {'serbest': ('cep', 'serbest'), 'onde': ('serbest', 'serbest'), 'cep': ('kavus', 'kavus'), 'kalca': ('serbest', 'cep'), 'kavus': ('onde', 'onde')}
+def kollar_ab(b):
+    kl, kr = K.get('kol_l', 'serbest'), K.get('kol_r', 'serbest')
+    if not b: return {'l': kl, 'r': kr}
+    x = IKINCI.get(K.get('poz'), ('cep', 'serbest')); return {'l': x[0], 'r': x[1]}
+def poz_kur(b=False):
+    for pbn in rig.pose.bones: pbn.matrix_basis.identity()
+    up()
+    kontrapost(rig, 1.4)
+    kollar_uygula(rig, kollar_ab(b))
+    bak(rig, Vector(cam.location) + Vector((0.35, 0, 0.0)), 0.8, True, Vector(cam.location) + Vector((0.4, 0, 0.0)))
+    up()
+poz_kur(False)
+# saçın küresel normal merkezi: gözlerin biraz arkası ve üstü (kafatasının ortası)
+_g = (bas_noktasi(rig, 'eye_l') + bas_noktasi(rig, 'eye_r')) / 2
+sac_merkez(meshler, tuple(_g - kemik_ileri(rig, 'head') * 0.075 * rig.scale[2] + Vector((0, 0, 0.03 * rig.scale[2]))))
+
+if os.environ.get('FOTO_EK'): exec(open(os.environ['FOTO_EK']).read())   # geliştirme: ek betik
+SK = sekil_anahtarlari(meshler)
+def karisim(d):
+    for blks in SK.values():
+        for kb in blks: kb.value = 0
+    for a, v in d.items():
+        for kb in SK.get(a, []): kb.value = max(kb.slider_min, min(1.0, kb.value + v))
+    up()
+eksik = sorted({a for d in list(IFADE.values()) + list(DURUM.values()) for a in d} - set(SK))
+if eksik: print('UYARI şekil anahtarı yok:', eksik)
+
+# ---------------------------------------------------------------- ışık grupları
+vl = sc.view_layers[0]
+GRUPLAR = ['anahtar', 'tepe', 'dolgu', 'kenar_sol', 'kenar_sag', 'ortam']
+for g in GRUPLAR: vl.lightgroups.add(name=g)
+def isik(ad, grup, aci, yuk_, uzak, guc, boyut, hedef_z=1.45, boyY=None, yansima=False):
+    l = bpy.data.lights.new(ad, 'AREA'); l.energy = guc; l.color = (1, 1, 1); l.shape = 'RECTANGLE'; l.size = boyut; l.size_y = boyY or boyut
+    o = bpy.data.objects.new(ad, l); sc.collection.objects.link(o)
+    a, e = math.radians(aci), math.radians(yuk_)
+    h = Vector((0, 0, hedef_z))
+    o.location = h + Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))) * uzak
+    o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = (h - o.location).to_track_quat('-Z', 'Y')
+    o.visible_camera = False; o.lightgroup = grup
+    if yansima: o.visible_diffuse = False; o.visible_transmission = False   # yalnızca yansıma: gözde parıltı
+    try: l.spread = math.radians(110)
+    except Exception: pass
+    return o
+# açı: 0 kameradan, artı: ekranın sağı. Anahtar ışık karakterin baktığı yandan (ekranın sağı, yukarıdan): yüzün görünen
+# yarısı aydınlık, öbür yarısı ve gövdenin arkası gölgede (dolgu zayıf).
+isik('anahtar', 'anahtar', 42, 32, 2.6, 160, 1.0, 1.6, 1.3)
+isik('parilti', 'anahtar', 25, 18, 2.0, 18, 0.25, 1.62, yansima=True)            # gözlerde parıltı (catchlight)
+isik('tepe', 'tepe', 10, 72, 2.4, 140, 1.6, 1.4, 1.6)
+isik('dolgu', 'dolgu', -50, 10, 3.2, 60, 2.4, 1.2)
+isik('kenar_sol', 'kenar_sol', -140, 30, 2.4, 90, 0.5, 1.4, 1.9)
+isik('kenar_sag', 'kenar_sag', 140, 30, 2.4, 90, 0.5, 1.4, 1.9)
+
+w = bpy.data.worlds.new('dunya'); sc.world = w; w.use_nodes = True; w.lightgroup = 'ortam'
+wn = w.node_tree.nodes; wl = w.node_tree.links; wn.clear()
+wo = wn.new('ShaderNodeOutputWorld'); bg = wn.new('ShaderNodeBackground'); bg.inputs[1].default_value = 0.25
+if HDRI and os.path.exists(HDRI):
+    env = wn.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(HDRI)
+    tc = wn.new('ShaderNodeTexCoord'); mp = wn.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (0, 0, math.radians(180))
+    wl.new(tc.outputs['Generated'], mp.inputs[0]); wl.new(mp.outputs[0], env.inputs[0])
+    hs = wn.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 0.0; wl.new(env.outputs[0], hs.inputs['Color'])
+    wl.new(hs.outputs[0], bg.inputs[0])
+else:
+    bg.inputs[0].default_value = (0.5, 0.5, 0.5, 1)
+wl.new(bg.outputs[0], wo.inputs[0])
+
+# Işık aileleri: grup -> (güç, renk). Renkler doğrusal; güçler grupların çizimdeki gücüne çarpan.
+AILE = {
+    'sicak': {'anahtar': (1.0, (1.0, 0.80, 0.58)), 'tepe': (0.5, (1.0, 0.86, 0.66)), 'dolgu': (0.25, (1.0, 0.9, 0.8)),
+              'kenar_sol': (0.6, (1.0, 0.72, 0.42)), 'kenar_sag': (0.35, (1.0, 0.8, 0.6)), 'ortam': (0.5, (1.0, 0.85, 0.7))},
+    'soguk': {'anahtar': (0.28, (0.62, 0.75, 1.0)), 'tepe': (0.08, (0.8, 0.85, 1.0)), 'dolgu': (0.06, (0.6, 0.7, 1.0)),
+              'kenar_sol': (1.6, (0.5, 0.7, 1.0)), 'kenar_sag': (0.9, (1.0, 0.7, 0.42)), 'ortam': (0.18, (0.55, 0.68, 1.0))},
+    'gun':   {'anahtar': (1.05, (1.0, 0.97, 0.92)), 'tepe': (0.35, (0.95, 0.97, 1.0)), 'dolgu': (0.45, (0.85, 0.9, 1.0)),
+              'kenar_sol': (0.45, (1.0, 0.98, 0.95)), 'kenar_sag': (0.45, (1.0, 0.98, 0.95)), 'ortam': (0.65, (0.85, 0.9, 1.0))},
+}
+AILELER = list(AILE)
+# ---------------------------------------------------------------- çizim ayarları
+r = sc.render
+r.resolution_x = int(W0 * OLCEK); r.resolution_y = int(H0 * OLCEK); r.resolution_percentage = 100
+r.engine = 'CYCLES'; sc.cycles.device = 'CPU'
+sc.cycles.samples = ORNEK; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.015
+sc.cycles.seed = 7; sc.cycles.use_animated_seed = False
+sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
+try: sc.cycles.denoising_prefilter = 'ACCURATE'; sc.cycles.denoising_quality = 'HIGH'
+except Exception: pass
+sc.cycles.max_bounces = 10; sc.cycles.transparent_max_bounces = 48; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3
+sc.cycles.transmission_bounces = 6; sc.cycles.volume_bounces = 0
+sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
+sc.cycles.sample_clamp_indirect = 8.0
+r.film_transparent = True
+r.use_persistent_data = True
+vl.cycles.denoising_store_passes = True
+sc.cycles.use_denoising = False          # gruplar birleştirmede ayrı ayrı gürültüden arındırılır
+sc.view_settings.view_transform = 'Standard'
+r.image_settings.file_format = 'OPEN_EXR_MULTILAYER'; r.image_settings.color_depth = '16'; r.image_settings.exr_codec = 'ZIP'
+r.use_compositing = False; r.use_sequencer = False
+
+# Birleştirme sahnesi (yalnızca compositor; nesnesiz, kamera gerekmez): EXR'deki ışık gruplarını OIDN'den geçirir,
+# her aile için ağırlıklı toplar, alfayı koyar ve AgX ile PNG yazar.
+BS = bpy.data.scenes.new('birlestir'); BS.use_nodes = True
+BS.view_settings.view_transform = 'AgX'; BS.view_settings.look = 'AgX - Medium High Contrast'
+BS.view_settings.exposure = float(os.environ.get('FOTO_POZ', '0.25'))
+BS.render.image_settings.file_format = 'PNG'
+def birlestir(exr, ad):
+    img = bpy.data.images.load(exr); w, h = img.size
+    BS.render.resolution_x, BS.render.resolution_y, BS.render.resolution_percentage = w, h, 100
+    nt = BS.node_tree; nt.nodes.clear(); L = nt.links.new
+    im = nt.nodes.new('CompositorNodeImage'); im.image = img
+    dn = {}
+    for g in GRUPLAR:
+        d = nt.nodes.new('CompositorNodeDenoise'); d.prefilter = 'ACCURATE'
+        L(im.outputs['Combined_' + g], d.inputs['Image']); L(im.outputs['Denoising Normal'], d.inputs['Normal']); L(im.outputs['Denoising Albedo'], d.inputs['Albedo'])
+        dn[g] = d.outputs[0]
+    cikis = []
+    for aile, A in AILE.items():
+        top = None
+        for g in GRUPLAR:
+            k, c = A[g]
+            m = nt.nodes.new('CompositorNodeMixRGB'); m.blend_type = 'MULTIPLY'; m.inputs[0].default_value = 1.0
+            L(dn[g], m.inputs[1]); m.inputs[2].default_value = (c[0] * k, c[1] * k, c[2] * k, 1)
+            if top is None: top = m.outputs[0]
+            else:
+                a = nt.nodes.new('CompositorNodeMixRGB'); a.blend_type = 'ADD'; a.inputs[0].default_value = 1.0
+                L(top, a.inputs[1]); L(m.outputs[0], a.inputs[2]); top = a.outputs[0]
+        sa = nt.nodes.new('CompositorNodeSetAlpha'); sa.mode = 'REPLACE_ALPHA'; L(top, sa.inputs['Image']); L(im.outputs['Alpha'], sa.inputs['Alpha'])
+        fo = nt.nodes.new('CompositorNodeOutputFile'); fo.base_path = os.path.join(CIK, aile); fo.format.file_format = 'PNG'; fo.format.color_mode = 'RGBA'; fo.format.color_depth = '8'
+        fo.file_slots[0].path = ad + '#'; L(sa.outputs[0], fo.inputs[0]); cikis.append(os.path.join(CIK, aile))
+    co = nt.nodes.new('CompositorNodeComposite'); L(sa.outputs[0], co.inputs[0])
+    bpy.ops.render.render(scene=BS.name, write_still=False)
+    bpy.data.images.remove(img)
+    # Dosya çıkışı kare numarasını ekler (ad1.png): asıl ada çevrilir
+    for d in cikis:
+        for f in os.listdir(d):
+            if f.startswith(ad) and f[len(ad):] in ('1.png', '0001.png', '01.png', '001.png'): os.replace(os.path.join(d, f), os.path.join(d, ad + '.png'))
+
+# ---------------------------------------------------------------- çıpalar (piksel)
+def piksel(p):
+    from bpy_extras.object_utils import world_to_camera_view
+    c = world_to_camera_view(sc, cam, Vector(p))
+    return (c.x * r.resolution_x, (1 - c.y) * r.resolution_y)
+goz = (bas_noktasi(rig, 'eye_l') + bas_noktasi(rig, 'eye_r')) / 2
+bas_ = bas_noktasi(rig, 'head')
+# baş dikdörtgeni: gözlerin çevresinde, kafatası ve çeneyi kapsar (ifade şekil anahtarları yalnızca bunun içinde değişir)
+oz = rig.scale[2]
+def dikdortgen(dxs, dzs, dy=0.12):
+    """Gözlerin çevresinde (karakter ölçeğinde metre) bir kutunun ekrandaki tam piksel dikdörtgeni (4'ün katı)."""
+    ileri_, sol_, yuk_ = govde_cercevesi(rig)
+    pp = [piksel(goz + (sol_ * dx + ileri_ * dyy + yuk_ * dz) * oz) for dx in dxs for dyy in (-dy, dy) for dz in dzs]
+    x0 = max(0, int(min(p[0] for p in pp)) - 2); x1 = min(r.resolution_x, int(max(p[0] for p in pp)) + 3)
+    y0 = max(0, int(min(p[1] for p in pp)) - 2); y1 = min(r.resolution_y, int(max(p[1] for p in pp)) + 3)
+    x0 -= x0 % 4; y0 -= y0 % 4; x1 += (-x1) % 4; y1 += (-y1) % 4
+    return [x0, y0, x1 - x0, y1 - y0]
+# baş (bütün ifade), göz (kırpma) ve ağız (konuşma) dikdörtgenleri; ifadeler yalnızca bunların içinde değişir
+BAS = dikdortgen((-0.13, 0.13), (-0.17, 0.1))
+GOZ = dikdortgen((-0.08, 0.08), (-0.035, 0.035), 0.05)
+AGIZ = dikdortgen((-0.065, 0.065), (-0.165, -0.045), 0.1)
+x0, y0, _w, _h = BAS; x1, y1 = x0 + _w, y0 + _h
+bilgi = {'kimlik': K['kimlik'], 'avatar': K['avatar'], 'cins': K['cins'], 'yas': K.get('yas'), 'w': r.resolution_x, 'h': r.resolution_y,
+         'bas': [x0, y0, x1 - x0, y1 - y0], 'gozD': GOZ, 'agizD': AGIZ, 'goz': [round(v, 1) for v in piksel(goz)], 'kalca': [round(v, 1) for v in piksel(bas_noktasi(rig, 'pelvis'))],
+         'tepe': [round(v, 1) for v in piksel(goz + Vector((0, 0, 0.12 * oz)))], 'ayak': [round(v, 1) for v in piksel(Vector((0, 0, 0)))], 'aileler': AILELER, 'don': DON, 'lens': LENS, 'kameraY': KY, 'uzak': UZ, 'kadraj': [Z0, Z1]}
+json.dump(bilgi, open(os.path.join(CIK, 'bilgi.json'), 'w'))
+
+def sinir_ayarla(sinir):
+    if sinir:
+        x0, y0, w_, h_ = sinir
+        r.use_border = True; r.use_crop_to_border = True
+        r.border_min_x = x0 / r.resolution_x; r.border_max_x = (x0 + w_) / r.resolution_x
+        r.border_max_y = 1 - y0 / r.resolution_y; r.border_min_y = 1 - (y0 + h_) / r.resolution_y
+    else:
+        r.use_border = False
+
+def ciz(ad, sinir=None):
+    """Işık gruplarıyla EXR çizer, her ışık ailesinin PNG'sini yazar (bitmişse atlar), EXR'yi siler."""
+    if all(os.path.exists(os.path.join(CIK, a, ad + '.png')) for a in AILELER) and not os.environ.get('FOTO_YENIDEN'): return
+    sinir_ayarla(sinir)
+    os.makedirs(os.path.join(CIK, '_exr'), exist_ok=True)
+    exr = os.path.join(CIK, '_exr', ad + '.exr'); r.filepath = exr
+    t = time.time()
+    bpy.ops.render.render(write_still=True)
+    birlestir(exr, ad); os.remove(exr)
+    print('CIZILDI', ad, round(time.time() - t, 1), 's', flush=True)
+
+karisim(IFADE['notr'])
+if not os.environ.get('FOTO_SADECE_BAS'): ciz('govde')
+ifadeler = SADECE or list(IFADE)
+ORNEK_BAS = int(os.environ.get('FOTO_BAS_ORNEK', 64))
+for ifd in ifadeler:
+    for dk, dd in DURUM.items():
+        m = dict(IFADE[ifd])
+        for a, v in dd.items(): m[a] = m.get(a, 0) + v
+        karisim(m)
+        sc.cycles.samples = ORNEK_BAS
+        ciz('%s_%s' % (ifd, dk), BAS if dk == '0' else GOZ if dk == 'k' else AGIZ)
+# ikinci duruş (yalnızca gövde; baş kareleri ortak). Oyuncu avatarlarında tek duruş.
+if not K['kimlik'].startswith('oyuncu.') and not os.environ.get('FOTO_SADECE_BAS'):
+    karisim(IFADE['notr']); sc.cycles.samples = ORNEK
+    poz_kur(True); ciz('govdeB')
+    poz_kur(False)
+# Oyuncu avatarları: boyama maskesi (düzenleyicide ten/saç/giysi rengi tarayıcıda değiştirilebilsin). R = deri, G = saç,
+# B = giysi (üst 1.0, alt 0.5). Işıksız yayım malzemeleriyle, nötr ifadede, gövde görüntüsüyle aynı kadraj.
+if K['kimlik'].startswith('oyuncu.') or os.environ.get('FOTO_MASKE'):
+    karisim(IFADE['notr'])
+    def maske_mat(eski, tur):
+        m = bpy.data.materials.new('maske_' + eski.name); t = Agac(m)
+        e = t('ShaderNodeEmission'); e.inputs['Strength'].default_value = 1.0
+        tr = t('ShaderNodeBsdfTransparent'); mx = t('ShaderNodeMixShader')
+        uv = t('ShaderNodeUVMap', uv_map='UVMap')
+        if tur in ('bas', 'govde'):
+            mk = t('ShaderNodeTexImage', image=resim(K['doku']['maske_' + tur], False), interpolation='Closest'); t.bag(uv.outputs[0], mk.inputs[0])
+            sm = t('ShaderNodeSeparateColor'); t.bag(mk.outputs[0], sm.inputs[0])
+            cm = t('ShaderNodeCombineColor')
+            t.bag(sm.outputs[0], cm.inputs[0])
+            if tur == 'bas': t.bag(sm.outputs[1], cm.inputs[1])
+            else: t.bag(matf(t, 'MAXIMUM', sm.outputs[1], matf(t, 'MULTIPLY', sm.outputs[2], 0.5)), cm.inputs[2])
+            t.bag(cm.outputs[0], e.inputs['Color'])
+            mx.inputs[0].default_value = 1.0
+        elif tur == 'sac':
+            e.inputs['Color'].default_value = (0, 1, 0, 1)
+            tex = t('ShaderNodeTexImage', image=resim(K['doku']['sac'])); t.bag(uv.outputs[0], tex.inputs[0])
+            t.bag(maprange(t, tex.outputs[1], 0.1, 0.75, 0.0, 1.0, 'SMOOTHSTEP'), mx.inputs[0])
+        else:
+            e.inputs['Color'].default_value = (0, 0, 0, 1); mx.inputs[0].default_value = 1.0
+        t.bag(tr.outputs[0], mx.inputs[1]); t.bag(e.outputs[0], mx.inputs[2]); t.bag(mx.outputs[0], t.out.inputs[0])
+        return m
+    for o in meshler:
+        for sl in o.material_slots:
+            if not sl.material: continue
+            ad = sl.material.name
+            tur = 'bas' if ad.startswith('bas_') else 'govde' if ad.startswith('govde_') else 'sac' if ad.startswith('sac_') else 'diger'
+            sl.material = maske_mat(sl.material, tur)
+    for ob in sc.objects:
+        if ob.type == 'LIGHT': ob.hide_render = True
+    sc.world = None
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = 0
+    sc.cycles.samples = 16; sc.cycles.use_denoising = False; sc.cycles.use_adaptive_sampling = False
+    for g in list(vl.lightgroups): vl.lightgroups.remove(g)
+    vl.cycles.denoising_store_passes = False
+    r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGBA'; r.image_settings.color_depth = '8'
+    sinir_ayarla(None); r.filepath = os.path.join(CIK, 'maske.png')
+    if not os.path.exists(r.filepath): bpy.ops.render.render(write_still=True)
+print('TAMAM', K['kimlik'], round(time.time() - T0), 's')

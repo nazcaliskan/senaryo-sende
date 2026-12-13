@@ -5,6 +5,7 @@ import { S } from '../engine/state.js';
 import { profil, saveProfil } from '../avatar/profil.js';
 import { buildMe, oyuncuIfade, avatarYakin } from '../scene/stage.js';
 import { k2Aktif } from './ayar2d.js';
+import { fotoAktif } from '../scene/fotograf/ayar.js';
 import { els, $ } from '../ui/dom.js';
 import { showMenu } from '../ui/menu.js';
 import { karakterSVG, VUCUTLAR, ACILAR } from './ciz.js';
@@ -84,8 +85,13 @@ function avatarGalerisi() {
     b.dataset.av = id; b.title = A.etiket; b.setAttribute('aria-label', A.etiket);
     if (id === secili) b.className = 'sel';
     if (!A.yaslar.includes(yas)) b.classList.add('soluk');
-    const img = document.createElement('img'); img.src = './insan/' + id + '/onizleme.webp'; img.alt = ''; img.loading = 'lazy'; img.width = 72; img.height = 96;
-    b.appendChild(img);
+    if (fotoAktif()) {
+      // fotogerçekçi biçimde galeri, oyundaki görüntünün kendisinden (baş ve omuzlar)
+      const r = document.createElement('i'); r.className = 'avfoto'; r.style.backgroundImage = 'url("./foto/kisi/oyuncu.' + id + '/gun/g1000.webp")'; b.appendChild(r);
+    } else {
+      const img = document.createElement('img'); img.src = './insan/' + id + '/onizleme.webp'; img.alt = ''; img.loading = 'lazy'; img.width = 72; img.height = 96;
+      b.appendChild(img);
+    }
     b.addEventListener('click', () => { P().av3 = id; ciz(); drawTab(); kaydet(); }); box.appendChild(b);
   }
   pf.body.appendChild(box);
@@ -111,9 +117,10 @@ const TABS3D = [
     chips('Yaş', [['genc', 'Genç'], ['orta', 'Orta yaş'], ['yasli', 'Yaşlı']], 'yas');
     avatarGalerisi();
   }],
-  ['Ten ve saç', () => { renk3('Ten tonu', TENLER, 'ten3'); renk3('Saç rengi', SAC_RENK.slice(0, 14), 'sac3'); renk('Göz rengi', GOZ_RENK, 'gozRenk'); }],
+  ['Ten ve saç', () => { renk3('Ten tonu', TENLER, 'ten3'); renk3('Saç rengi', SAC_RENK.slice(0, 14), 'sac3'); if (!fotoAktif()) renk('Göz rengi', GOZ_RENK, 'gozRenk'); }],
   ['Kıyafet', () => { renk3('Üst giysi rengi', KIYAFET_RENK, 'ust3'); renk3('Alt giysi rengi', ALT_RENK, 'alt3'); }],
-  ['Vücut', () => { chips('Vücut tipi', liste(VUCUTLAR), 'vucut'); kaydirici('Boy', 'boy', -1, 1, 0.1); chips('Duruş', liste(DURUSLAR), 'poz'); }]
+  // fotogerçekçi görüntüler önceden çizildiği için duruş seçilemez (boy ve kilo görüntüye ölçekle uygulanır)
+  ['Vücut', () => { chips('Vücut tipi', liste(VUCUTLAR), 'vucut'); kaydirici('Boy', 'boy', -1, 1, 0.1); if (!fotoAktif()) chips('Duruş', liste(DURUSLAR), 'poz'); }]
 ];
 const TABS = [
   ['Ad', () => {

@@ -3,9 +3,9 @@
 // değişmezse) ya da seçim düğmesi ekran dışında kalırsa test başarısız olur. Ayrıca bir bölüm hiç dokunmadan (otomatik
 // akış + seslendirme) 4 dakika oynatılır: hiçbir satırda 20 sn'den uzun beklenmemeli (ses bitti olayı gelmese de).
 // Playwright/chromium yoksa atlanır. TAKILMA=0 ile kapatılır; TAKILMA_ESZ eşzamanlı sayfa sayısı (varsayılan 2; tek tarayıcı, her bölüm kendi sayfasında, iş bitince kapanır).
-// Tarayıcı WebGL'siz açılır: oyun güvence katmanında (mekân görüntüsü + 2D karakterler) oynar. Takılmalar motor/arayüz
-// katmanındadır; headless yazılım GPU'su (SwiftShader) birden çok sayfada 3D çizerken kare hızı ~1'e düşer ve sınama
-// anlamını yitirir. 3D hattın kendisi test/arka.test.js'te sınanır.
+// Tarayıcı WebGL'siz açılır: oyun varsayılan fotogerçekçi biçimde (src/scene/fotograf/: plaka + karakter görüntüleri,
+// WebGL kullanmaz) oynar. Takılmalar motor/arayüz katmanındadır; headless yazılım GPU'su (SwiftShader) birden çok
+// sayfada 3D çizerken kare hızı ~1'e düşer ve sınama anlamını yitirir. 3D hattın kendisi test/arka.test.js'te sınanır.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, appendFileSync } from 'node:fs';

@@ -163,7 +163,7 @@ export function goNode(id, acilis) {
     if (S.node !== n) enter(); else if (lines.length) { els.play.classList.add('on'); showLine(); } else satirsiz(n);
   }, 12000);
   // Mekân en çok ~350 ms beklenir: hazır değilse sahne ruh hâli rengiyle başlar, mekân yüklenince belirir (stage.js).
-  const hazir = Promise.race([setHazirla(set), new Promise(r => setTimeout(r, 350))]);
+  const hazir = Promise.race([setHazirla(set, n.mood), new Promise(r => setTimeout(r, 350))]);
   fadeThrough(acilis ? '' : n.bolum, () => {
     if (benim !== gecis) return null;
     if (!S.playing || S.ep !== ep0) return false;

@@ -54,6 +54,12 @@ const kesisim = (a, b) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) *
 const dikdortgen = el => { if (!el) return null; const r = el.getBoundingClientRect(); return r.width && r.height ? { l: r.left, r: r.right, t: r.top, b: r.bottom } : null; };
 function engeller() {
   const out = [];
+  // fotogerçekçi karakterler (src/scene/fotograf/): baş, görüntünün üstten %12-%32'si
+  for (const e of document.querySelectorAll('#foto .fk:not(.gizli)')) {
+    const r = e.getBoundingClientRect(); if (!r.width) continue;
+    const cx = r.left + r.width / 2;
+    out.push({ l: cx - r.width * 0.22, r: cx + r.width * 0.22, t: r.top + r.height * 0.1, b: r.top + r.height * 0.34, w: 3 });
+  }
   for (const e of document.querySelectorAll('#kadro2d .k2kutu:not(.gizli)')) {
     const r = e.getBoundingClientRect(); if (!r.width) continue;
     const cx = r.left + r.width / 2;   // baş: kutunun üst dörtte biri, ortada

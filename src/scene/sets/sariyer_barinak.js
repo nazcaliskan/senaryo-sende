@@ -78,8 +78,33 @@ export default {
     const asili = golgesiz(new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.8, 12, 8), ag)); asili.position.set(-3.1, 1.25, -1.4); g.add(asili);
     const pa = asili.geometry.attributes.position; for (let i = 0; i < pa.count; i++) pa.setZ(i, Math.sin(pa.getX(i) * 4) * 0.06 + Math.sin(pa.getY(i) * 3) * 0.04); asili.geometry.computeVertexNormals();
     for (let i = 0; i < 7; i++) golgesiz(kure(g, 0.05, mat([0xe8501a, 0xf2c41a][i % 2], 0.5), -4.0 + i * 0.3, 2.08, -1.36));
-    const agYigin = new THREE.MeshStandardMaterial({ color: 0x1e4a3e, roughness: 1, map: agDoku('rgba(120,190,160,0.9)') }); agYigin.map.repeat.set(3, 3);
-    for (const [x, z, s, c] of [[-4.6, -1.9, 0.7, 0x2a6a5a], [-1.4, -2.3, 0.5, 0x3a5a7a], [5.0, -1.9, 0.6, 0x2a6a5a]]) { void c; for (let j = 0; j < 4; j++) { const a = new THREE.Mesh(new THREE.IcosahedronGeometry(s * (0.55 + r() * 0.3), 2), agYigin); a.scale.set(1.3, 0.42, 1.0); a.rotation.y = r() * 3; a.position.set(x + (r() - 0.5) * s, s * 0.18 + j * 0.03, z + (r() - 0.5) * s * 0.6); g.add(a); } for (let i = 0; i < 6; i++) golgesiz(kure(g, 0.07, mat(0xe8501a, 0.5), x - s + r() * s * 2, s * 0.38, z - s * 0.5 + r() * s)); }
+    // yığın dokusu: üst üste binmiş ağ katmanları (koyu boşluklar, açık yeşil iplik, yer yer düğüm)
+    const yc = document.createElement('canvas'); yc.width = yc.height = 256; const yk = yc.getContext('2d');
+    yk.fillStyle = '#16302a'; yk.fillRect(0, 0, 256, 256);
+    for (let L = 0; L < 4; L++) { const o = r() * 16, a = (r() - 0.5) * 0.5, v = 0.55 + L * 0.15; yk.strokeStyle = `rgba(${Math.round(110 * v)},${Math.round(185 * v)},${Math.round(150 * v)},0.85)`; yk.lineWidth = 1.3;
+      yk.save(); yk.translate(128, 128); yk.rotate(a); yk.translate(-180, -180);
+      for (let i = 0; i <= 360; i += 14) { yk.beginPath(); yk.moveTo(i + o, 0); yk.bezierCurveTo(i + o + 6, 120, i + o - 6, 240, i + o + 4, 360); yk.stroke(); yk.beginPath(); yk.moveTo(0, i + o); yk.bezierCurveTo(120, i + o + 5, 240, i + o - 5, 360, i + o + 3); yk.stroke(); }
+      yk.restore(); }
+    const ydt = new THREE.CanvasTexture(yc); ydt.colorSpace = THREE.SRGBColorSpace; ydt.wrapS = ydt.wrapT = THREE.RepeatWrapping; ydt.repeat.set(2.5, 2.5);
+    const agYigin = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, side: THREE.DoubleSide, map: ydt });
+    // ağ yığını: yere bırakılmış kumaş gibi kıvrımlı, katmanlı örtüler (yumru değil); üstünde mantar şamandıra dizisi ve halat
+    const yigin = (x, z, s, ry) => {
+      for (let k = 0; k < 3; k++) {
+        const geo = new THREE.PlaneGeometry(s * 2.6, s * 2.0, 48, 36); geo.rotateX(-Math.PI / 2); const pa = geo.attributes.position, f1 = r() * 6, f2 = r() * 6;
+        for (let i = 0; i < pa.count; i++) {
+          const px = pa.getX(i), pz = pa.getZ(i), d = Math.hypot(px / (s * 1.15), pz / (s * 0.85));
+          const kubbe = Math.max(0, 1 - d * d) ** 1.4, kivrim = Math.sin(px * 7 / s + f1 + Math.sin(pz * 5 / s) * 1.5) * 0.5 + Math.sin(pz * 9 / s + f2) * 0.3 + Math.sin((px + pz) * 13 / s) * 0.12;
+          pa.setY(i, Math.max(0.005, s * (0.42 - k * 0.1) * kubbe * (1 + 0.28 * kivrim) + (d > 1 ? 0 : 0.01 * kivrim)));
+          if (d > 1) { pa.setX(i, px / d * (1 + (d - 1) * 0.25)); pa.setZ(i, pz / d * (1 + (d - 1) * 0.25)); }
+        }
+        geo.computeVertexNormals();
+        const m = new THREE.Mesh(geo, agYigin); m.rotation.y = ry + k * 0.7; m.position.set(x + (r() - 0.5) * s * 0.3 * k, k * 0.008, z + (r() - 0.5) * s * 0.2 * k); m.scale.setScalar(1 - k * 0.22); m.castShadow = true; g.add(m);
+      }
+      for (let i = 0; i < 9; i++) { const a = r() * 6.28, q = r() * 0.8; golgesiz(kure(g, 0.055, mat(i % 3 ? 0xe8501a : 0xf2c41a, 0.5), x + Math.cos(a) * q * s, s * 0.42 * (1 - q * q) ** 1.4 + 0.04, z + Math.sin(a) * q * s * 0.75)); }
+      const pts = []; for (let i = 0; i <= 10; i++) { const t = i / 10, xx = (t - 0.5) * s * 2.2, zz = Math.sin(t * 5) * s * 0.3, d = Math.hypot(xx / (s * 1.15), zz / (s * 0.85)); pts.push([x + xx, Math.max(0.02, s * 0.42 * Math.max(0, 1 - d * d) ** 1.4) + 0.02, z + zz]); }
+      kablo(g, pts, 0xc8b088, 0.014);
+    };
+    yigin(-4.6, -1.9, 0.75, 0.2); yigin(-1.4, -2.3, 0.5, 1.4); yigin(5.0, -1.9, 0.6, -0.6);
     // balık kasaları (istif) ve kalas
     const kasa = await model('plastic_crate_01').catch(() => null);
     if (kasa) for (const [x, z, n, ry] of [[4.2, -1.0, 3, 0.1], [4.6, -0.4, 2, -0.2], [3.7, -0.5, 1, 0.5], [-1.8, 0.9, 2, 0.3]]) for (let i = 0; i < n; i++) { const k = kasa.clone(); k.position.set(x, i * 0.255, z); k.rotation.y = ry + (r() - 0.5) * 0.2; g.add(k); }

@@ -277,6 +277,7 @@ const yaprakMatlar = {};
 // Ağaç: konik gövde + birkaç dal + kartlardan oluşan, ışığı süzen taç. s: ölçek
 export function agac(g, x, z, s = 1, tohum = 1) {
   const r = rnd(tohum * 17 + 5), grp = new THREE.Group(); grp.position.set(x, 0, z); g.add(grp);
+  grp.userData.agac = { x, z, s, tohum };   // fotogerçekçi plakada (scripts/foto) gerçek ağaç modeliyle değiştirilir
   const kabuk = mt(0x4a3a2c, 0.95);
   const govde = new THREE.Mesh(new THREE.CylinderGeometry(0.1 * s, 0.2 * s, 2.8 * s, 9), kabuk); govde.position.y = 1.4 * s; govde.rotation.z = (r() - 0.5) * 0.08; grp.add(govde);
   for (let i = 0; i < 4; i++) { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.03 * s, 0.07 * s, 1.3 * s, 6), kabuk); const a = i / 4 * Math.PI * 2 + r(); d.position.set(Math.cos(a) * 0.35 * s, (2.3 + r() * 0.6) * s, Math.sin(a) * 0.35 * s); d.rotation.set(Math.sin(a) * 0.8, 0, -Math.cos(a) * 0.8); grp.add(d); }

@@ -1,0 +1,158 @@
+# Karakter görüntülerinin son işlemi (sistem Python'u: numpy + Pillow): kisi.py'nin PNG çıktılarından oyunun WebP'leri.
+#
+#   python3 scripts/foto/kisi-son.py <çizim klasörü> <public/foto/kisi> [kimlik ...]
+#
+# Her karakter için <hedef>/<kimlik>/:
+#   g<boy>.webp                gövde (nötr ifade), boy = 900 (telefon) ve 1400 (geniş ekran)
+#   <ifade><boy>.webp          baş bölgesi şeridi: 4 kare yan yana [ağız kapalı, göz kırpma, yarım ağız, açık ağız]
+# Baş kareleri gövdenin üstüne konur. Her karenin alfası "fark maskesi"dir: yalnızca gövde görüntüsünden farklı olan
+# (ifadeyle değişen) pikseller, yumuşak kenarlı; kalan yerler saydam. Böylece aynı sahnenin iki ayrı çiziminin gürültü
+# farkı dikdörtgen bir ek yeri olarak görünmez. Ölçekleme önce tam kareye yapıştırılıp sonra küçültülerek yapılır
+# (küçük görüntüdeki dikdörtgen tam piksele oturur, alt piksel kayması olmaz).
+# Ayrıca <hedef>/../kisi.json bildirimine karakterin çıpaları yazılır (bkz. src/scene/fotograf/bildirim.js).
+import sys, os, json, glob
+import numpy as np
+from PIL import Image, ImageFilter
+
+KAYNAK, HEDEF = sys.argv[1], sys.argv[2]
+SADECE = set(sys.argv[3:])
+BOYLAR = (1000, 1600)
+DURUMLAR = ('0', 'k', 'y', 'a')
+IFADELER = ('notr', 'gulumse', 'kahkaha', 'uzgun', 'kizgin', 'saskin', 'endiseli', 'utangac')
+BILDIRIM = os.path.join(os.path.dirname(HEDEF.rstrip('/')), 'kisi.json')
+Q_GOVDE, Q_BAS = 84, 88
+
+
+def fark_maskesi(a, b, alfa):
+    """a, b: (h, w, 4) uint8. Ağırlık: değişen pikseller (eşik üstü fark), genişletilmiş ve yumuşatılmış."""
+    d = np.abs(a.astype(np.int16) - b.astype(np.int16)).max(-1)
+    m = Image.fromarray(((d > 6) * 255).astype(np.uint8))
+    m = m.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(4))
+    m = np.asarray(m).astype(np.float32) / 255
+    m = np.clip(m * 1.6, 0, 1)
+    # dikdörtgenin kenarına doğru sıfıra iner (OIDN kenar etkileri hiç görünmesin)
+    h, w = m.shape; k = 6
+    yx = np.minimum(np.minimum(np.arange(h)[:, None], h - 1 - np.arange(h)[:, None]), np.minimum(np.arange(w)[None, :], w - 1 - np.arange(w)[None, :]))
+    m *= np.clip((yx - 1) / k, 0, 1)
+    return m * (alfa.astype(np.float32) / 255)
+
+
+def netlik(rgb, alfa):
+    """Yerel kontrast ("clarity", geniş yarıçaplı keskinleştirme) ve hafif S eğrisi: düz stüdyo ışığında yumuşak kalan
+    hacimleri (kumaş kıvrımı, yüz) fotoğraftaki gibi belirginleştirir. Bulanıklaştırma alfa ağırlıklı (kenarda arka
+    planın siyahı içeri sızmasın)."""
+    a = alfa[..., None].astype(np.float32) / 255
+    x = rgb.astype(np.float32)
+    def bul(d, r):
+        return np.asarray(Image.fromarray(np.clip(d, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r))).astype(np.float32)
+    pa = bul(x * a, 18); aa = bul(np.repeat(a * 255, 3, -1), 18)[..., :1] / 255
+    yumusak = pa / np.maximum(aa, 1e-3)
+    y = x + 0.15 * (x - yumusak)
+    t = np.clip(y / 255, 0, 1)
+    t = t + 0.06 * (t - 0.5) * (1 - np.abs(2 * t - 1))          # hafif S eğrisi
+    return np.clip(t * 255, 0, 255)
+
+
+def kaydet(im, yol, q):
+    im.save(yol, 'WEBP', quality=q, alpha_quality=90, method=6)
+    return os.path.getsize(yol)
+
+
+def aile_isle(kl, out, B, ifadeler):
+    os.makedirs(out, exist_ok=True)
+    govde = Image.open(os.path.join(kl, 'govde.png')).convert('RGBA'); G0 = np.asarray(govde)
+    G = G0.copy(); G[..., :3] = netlik(G0[..., :3], G0[..., 3]).astype(np.uint8); govde = Image.fromarray(G, 'RGBA')
+    W, H = govde.size
+    toplam = {b: 0 for b in BOYLAR}
+    for boy in BOYLAR:
+        s = boy / H; ww = round(W * s)
+        toplam[boy] += kaydet(govde.resize((ww, boy), Image.LANCZOS) if boy != H else govde, os.path.join(out, 'g%d.webp' % boy), Q_GOVDE)
+    # kareler: 0 baş (ifade), k göz bölgesi, y/a ağız bölgesi; küçük görüntüdeki dikdörtgenler dışa yuvarlanır
+    RECT = {'0': B['bas'], 'k': B.get('gozD', B['bas']), 'y': B.get('agizD', B['bas']), 'a': B.get('agizD', B['bas'])}
+    def kucuk(rc, boy):
+        s = boy / H; a0, b0 = int(np.floor(rc[0] * s)), int(np.floor(rc[1] * s)); a1, b1 = int(np.ceil((rc[0] + rc[2]) * s)), int(np.ceil((rc[1] + rc[3]) * s))
+        return [a0, b0, a1 - a0, b1 - b0]
+    dik = {boy: {d: kucuk(RECT[d], boy) for d in DURUMLAR} for boy in BOYLAR}
+    def kucult(dizi, boy):
+        if boy == H: return dizi
+        ww = round(W * boy / H)
+        if dizi.ndim == 2: return np.asarray(Image.fromarray(np.clip(dizi * 255, 0, 255).astype(np.uint8)).resize((ww, boy), Image.LANCZOS)).astype(np.float32) / 255
+        return np.asarray(Image.fromarray(np.clip(dizi, 0, 255).astype(np.uint8)).resize((ww, boy), Image.LANCZOS)).astype(np.float32)
+    for ifd in ifadeler:
+        kareler = {b: [] for b in BOYLAR}
+        c0 = None; tam0 = None
+        for d in DURUMLAR:
+            x0, y0, w, h = RECT[d]
+            c = np.asarray(Image.open(os.path.join(kl, '%s_%s.png' % (ifd, d))).convert('RGBA'))
+            # Cycles'ın sınır kırpımı dikdörtgenden 1 piksel farklı olabilir: dikdörtgene oturtulur
+            c = c[:h, :w]
+            if c.shape[0] < h or c.shape[1] < w: c = np.pad(c, ((0, h - c.shape[0]), (0, w - c.shape[1]), (0, 0)), mode='edge')
+            if d == '0':
+                taban = G0[y0:y0 + h, x0:x0 + w]; c0 = c
+                tam = G0[..., :3].astype(np.float32).copy()
+            else:
+                # alt kare, ifadenin kendi karesinin (0) üstüne konur: fark ona göre
+                bx, by = x0 - B['bas'][0], y0 - B['bas'][1]
+                taban = c0[by:by + h, bx:bx + w]
+                tam = tam0.copy()
+            m = fark_maskesi(c, taban, c[..., 3])
+            tam[y0:y0 + h, x0:x0 + w] = c[..., :3] * m[..., None] + tam[y0:y0 + h, x0:x0 + w] * (1 - m[..., None])
+            if d == '0':
+                tam0 = tam.copy(); tam0[y0:y0 + h, x0:x0 + w] = c[..., :3]   # alt karelerin zemini: ifadenin ham karesi
+            maske = np.zeros((H, W), np.float32); maske[y0:y0 + h, x0:x0 + w] = m
+            tamN = netlik(tam, G0[..., 3])
+            for boy in BOYLAR:
+                a0, b0, aw, ah = dik[boy][d]
+                rgb = kucult(tamN, boy)[b0:b0 + ah, a0:a0 + aw]; mm = kucult(maske, boy)[b0:b0 + ah, a0:a0 + aw]
+                kareler[boy].append(np.dstack([np.clip(rgb, 0, 255), np.clip(mm * 255, 0, 255)]).astype(np.uint8))
+        for boy in BOYLAR:
+            hh = max(k.shape[0] for k in kareler[boy])
+            serit = np.concatenate([np.pad(k, ((0, hh - k.shape[0]), (0, 0), (0, 0))) for k in kareler[boy]], 1)
+            toplam[boy] += kaydet(Image.fromarray(serit, 'RGBA'), os.path.join(out, '%s%d.webp' % (ifd, boy)), Q_BAS)
+    # ikinci duruş: yalnızca gövde (baş kareleri A ile ortak)
+    if os.path.exists(os.path.join(kl, 'govdeB.png')):
+        gB = Image.open(os.path.join(kl, 'govdeB.png')).convert('RGBA'); GB = np.asarray(gB).copy()
+        GB[..., :3] = netlik(GB[..., :3], GB[..., 3]).astype(np.uint8); gB = Image.fromarray(GB, 'RGBA')
+        for boy in BOYLAR:
+            toplam[boy] += kaydet(gB.resize((round(W * boy / H), boy), Image.LANCZOS) if boy != H else gB, os.path.join(out, 'gB%d.webp' % boy), Q_GOVDE)
+    return W, H, toplam, dik
+
+
+try: bildirim = json.load(open(BILDIRIM))
+except Exception: bildirim = {}
+klasorler = sorted(glob.glob(os.path.join(KAYNAK, '*', 'bilgi.json')))
+for bj in klasorler:
+    kl = os.path.dirname(bj); B = json.load(open(bj)); kim = B['kimlik']
+    if SADECE and kim not in SADECE and not any(kim.startswith(s) for s in SADECE): continue
+    aileler = [a for a in B.get('aileler', ['']) if os.path.exists(os.path.join(kl, a, 'govde.png'))]
+    if not aileler: continue
+    ka = os.path.join(kl, aileler[0])
+    ifadeler = [i for i in IFADELER if all(os.path.exists(os.path.join(ka, '%s_%s.png' % (i, d))) for d in DURUMLAR)]
+    if not ifadeler: continue
+    out = os.path.join(HEDEF, kim); os.makedirs(out, exist_ok=True)
+    enb = {b: 0 for b in BOYLAR}
+    for aile in aileler:
+        W, H, toplam, dik = aile_isle(os.path.join(kl, aile), os.path.join(out, aile), B, ifadeler)
+        for b in BOYLAR: enb[b] = max(enb[b], toplam[b])
+    toplam = enb
+    pozlar = ['A'] + (['B'] if os.path.exists(os.path.join(ka, 'govdeB.png')) else [])
+    # oyuncu avatarı: boyama maskesi (kayıpsız) ve bildirimde işaret
+    maske = os.path.exists(os.path.join(kl, 'maske.png'))
+    if maske:
+        mk = Image.open(os.path.join(kl, 'maske.png')).convert('RGB'); W, H = mk.size
+        for boy in BOYLAR:
+            mm = mk if boy == H else mk.resize((round(W * boy / H), boy), Image.LANCZOS)
+            mm.save(os.path.join(out, 'm%d.webp' % boy), 'WEBP', lossless=True, method=6)
+    import zlib
+    v = 0
+    for kok_, _, fs in sorted(os.walk(out)):
+        for f in sorted(fs): v = zlib.crc32(open(os.path.join(kok_, f), 'rb').read(), v)
+    bildirim[kim] = {'v': '%08x' % v, 'w': W, 'h': H, 'bas': B['bas'], 'goz': B['goz'], 'tepe': B['tepe'], 'kalca': B['kalca'], 'ifade': ifadeler, 'aileler': aileler, 'pozlar': pozlar, 'ayak': B.get('ayak'),
+                     'kb': {str(b): round(toplam[b] / 1024) for b in BOYLAR}, **({'maske': 1} if maske else {}), 'dik': {str(b): [dik[b][d] for d in DURUMLAR] for b in BOYLAR}}
+    print(kim, {b: '%d KB' % (toplam[b] / 1024) for b in BOYLAR}, flush=True)
+kamera = None
+for bj in klasorler[:1]:
+    B = json.load(open(bj)); kamera = {'kameraY': B['kameraY'], 'kadraj': B['kadraj'], 'lens': B['lens'], 'uzak': B['uzak'], 'don': B['don']}
+bildirim['_kamera'] = kamera or bildirim.get('_kamera')
+json.dump(dict(sorted(bildirim.items())), open(BILDIRIM, 'w'), separators=(',', ':'))
+print('bildirim', BILDIRIM, len(bildirim) - 1)

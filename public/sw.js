@@ -4,7 +4,10 @@
 // Güncelleme: sayfa (HTML), manifest ve sw.js her zaman önce ağdan alınır; adları derlemede değişen kod/stil dosyaları
 // önbellekten gelir. Böylece yeni sürüm yayımlanınca kullanıcı eski HTML ile yeni (ya da yeni HTML ile eski) kod
 // karışımında kalmaz. Yeni sürüm etkinleşince eski önbellekler silinir.
-const SURUM = 'senaryo-v8';
+const SURUM = 'senaryo-v9';
+// Fotogerçekçi görüntüler (foto/plaka, foto/kisi): önceden saklanmaz; görüldükçe ayrı bir önbelleğe girer ve en çok
+// FOTO_SINIR dosya tutulur (en eskiler silinir). Bildirimler (foto/*.json) her zaman önce ağdan alınır.
+const FOTO = 'senaryo-foto', FOTO_SINIR = 160, FOTO_RE = /\/foto\/(plaka|kisi)\//;
 const KABUK = ['./', './index.html', './manifest.webmanifest', './ikon/ikon-192.png', './ikon/ikon-512.png'];
 
 // Kurulumda kabuk (ağdan, tarayıcı önbelleğini atlayarak), index.html'in yüklediği JS/CSS dosyaları ve önceden yüklenen
@@ -20,7 +23,7 @@ self.addEventListener('install', e => {
 // Sayfa, service worker etkinleşmeden önce yüklediği dosyaların listesini gönderir; onlar da saklanır.
 self.addEventListener('message', e => {
   if (e.data === 'skipWaiting') { self.skipWaiting(); return; }
-  const liste = ((e.data && e.data.onbellek) || []).filter(u => !SESLENDIRME.test(u));
+  const liste = ((e.data && e.data.onbellek) || []).filter(u => !SESLENDIRME.test(u) && !FOTO_RE.test(u));
   e.waitUntil(caches.open(SURUM).then(c => Promise.all(liste.map(u => c.match(u, { ignoreVary: true }).then(h => h || c.add(u).catch(() => {}))))));
 });
 // Etkinleşince eski sürüm önbellekleri (senaryo-v1 … v5) silinir; uygulamanın kendi önbellekleri (ör. kapaklar) kalır.
@@ -31,7 +34,7 @@ self.addEventListener('activate', e => {
 // Önce ağdan alınacaklar: sayfa gezintisi, HTML, manifest ve service worker'ın kendisi.
 const SESLENDIRME = /\/ses\/[^/]+\/[^/]+\.(?:mp3|json)(?:$|\?)/;
 const agdanOnce = (r, url) => r.mode === 'navigate' || r.destination === 'document' ||
-  /(\/|\.html|\.webmanifest|\/sw\.js)$/.test(url.pathname) || (r.headers.get('accept') || '').includes('text/html');
+  /(\/|\.html|\.webmanifest|\/sw\.js|\/foto\/[a-z]+\.json)$/.test(url.pathname) || (r.headers.get('accept') || '').includes('text/html');
 
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
@@ -46,6 +49,14 @@ self.addEventListener('fetch', e => {
       if (res.ok) { const k = res.clone(); caches.open(SURUM).then(c => c.put(sayfa ? './index.html' : r, k)); }
       return res;
     }).catch(() => caches.match(sayfa ? './index.html' : r, { ignoreVary: true }).then(h => h || Response.error())));
+    return;
+  }
+  // fotogerçekçi görüntüler: önce kendi önbelleği, yoksa ağdan alınıp saklanır (sınırlı sayıda)
+  if (ayniKaynak && FOTO_RE.test(url.pathname)) {
+    e.respondWith(caches.open(FOTO).then(c => c.match(r, { ignoreVary: true }).then(h => h || fetch(r).then(res => {
+      if (res.ok) { const k = res.clone(); c.put(r, k).then(() => c.keys()).then(ks => Promise.all(ks.slice(0, Math.max(0, ks.length - FOTO_SINIR)).map(x => c.delete(x)))).catch(() => {}); }
+      return res;
+    }))));
     return;
   }
   // diğer her şey: önce önbellek, yoksa ağdan alıp sakla

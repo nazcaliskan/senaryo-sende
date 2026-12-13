@@ -48,7 +48,7 @@ test('iPhone: WebGL2 yok / float uzantısı yok / bağlam kaybı -> mekân gör�
   try {
     // 1) WebGL2 hiç yok (three.js çizemez): baştan güvence katmanı
     let s = await sayfaAc(tarayici, 'telefon', { initScript: WEBGL2_YOK, ayar: { muzik: 0, efekt: 0 } });
-    await s.goto(sv.adres); await bolumBaslat(s, 'yali', 0);
+    await s.goto(sv.adres + '?k3d'); await bolumBaslat(s, 'yali', 0);
     let d = await bekleDurum(s, d => d.k2 > 0 && d.arka);
     assert.equal(d.yedek, true); assert.match(d.arka, /arka\/yali_d\.webp/, 'dikey kadraj görüntüsü');
     assert.deepEqual(s.hatalar, []);
@@ -73,7 +73,7 @@ test('iPhone: WebGL2 yok / float uzantısı yok / bağlam kaybı -> mekân gör�
 
     // 3) Bağlam kaybı (iOS bellek sınırı) 3D karakterlerle oynarken: güvence katmanına geçilir, karakterler 2D çizilir
     s = await sayfaAc(tarayici, 'telefon', { ayar: { muzik: 0, efekt: 0 } });
-    await s.goto(sv.adres); await bolumBaslat(s, 'yali', 0);
+    await s.goto(sv.adres + '?k3d'); await bolumBaslat(s, 'yali', 0);
     await bekleDurum(s, d => d.tuvalGorunur, 120000);
     await s.evaluate(() => { const gl = document.getElementById('gl').getContext('webgl2'); gl.getExtension('WEBGL_lose_context').loseContext(); });
     d = await bekleDurum(s, d => d.yedek);

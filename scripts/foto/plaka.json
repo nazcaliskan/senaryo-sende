@@ -1,0 +1,453 @@
+{
+ "_aciklama": "Plaka ayarları (plaka.py). _ruh: ruh hâli başına ışık/gök/pozlama; <mekân>._hepsi: o mekânın bütün ruh hâllerinde; <mekân>.<ruh hâli>: yalnızca o ikili. Konumlar three.js koordinatıdır (y yukarı, kamera +z'den -z'ye bakar). hedefParlaklik: otomatik pozlamanın orta parlaklık hedefi (doğrusal).",
+ "_ruh": {
+  "_varsayilan": {
+   "hdri": "qwantani_dusk_2_puresky",
+   "hdriGuc": 0.6,
+   "gunes": {
+    "guc": 0
+   },
+   "hedefParlaklik": 0.13,
+   "isikBirim": 0.6,
+   "pratikCarpan": 1.0,
+   "pus": 0,
+   "derece": {
+    "doygun": 1.0
+   },
+   "yayimCarpan": 0.6
+  },
+  "gun": {
+   "hdri": "kloofendal_48d_partly_cloudy_puresky",
+   "hdriGuc": 1.0,
+   "gunes": {
+    "guc": 3.5,
+    "renk": [
+     1.0,
+     0.92,
+     0.82
+    ],
+    "aci": 1.0
+   },
+   "hedefParlaklik": 0.18,
+   "pratikCarpan": 0.5
+  },
+  "bahce": {
+   "hdri": "kloofendal_48d_partly_cloudy_puresky",
+   "hdriGuc": 1.0,
+   "gunes": {
+    "guc": 3.5,
+    "renk": [
+     1.0,
+     0.92,
+     0.82
+    ],
+    "aci": 1.0
+   },
+   "hedefParlaklik": 0.18,
+   "pratikCarpan": 0.4
+  },
+  "gece": {
+   "hdri": "qwantani_night_puresky",
+   "hdriGuc": 0.5,
+   "hdriRenk": [
+    0.7,
+    0.8,
+    1.0
+   ],
+   "gunes": {
+    "guc": 0.06,
+    "renk": [
+     0.6,
+     0.72,
+     1.0
+    ],
+    "aci": 0.6
+   },
+   "hedefParlaklik": 0.06,
+   "pratikCarpan": 1.0,
+   "derece": {
+    "doygun": 0.9,
+    "slope": [
+     0.97,
+     0.99,
+     1.05
+    ]
+   },
+   "fotoCarpan": 0.15
+  },
+  "safak": {
+   "hdri": "kiara_1_dawn",
+   "hdriGuc": 0.8,
+   "gunes": {
+    "guc": 1.6,
+    "renk": [
+     1.0,
+     0.62,
+     0.36
+    ],
+    "aci": 1.5
+   },
+   "hedefParlaklik": 0.12,
+   "pratikCarpan": 0.6,
+   "derece": {
+    "slope": [
+     1.04,
+     0.99,
+     0.93
+    ]
+   }
+  },
+  "gergin": {
+   "hdri": "qwantani_night_puresky",
+   "hdriGuc": 0.35,
+   "gunes": {
+    "guc": 0
+   },
+   "hedefParlaklik": 0.07,
+   "pratikCarpan": 1.0,
+   "pratikRenkCarp": [
+    1.0,
+    0.7,
+    0.55
+   ],
+   "pus": 0.012,
+   "pusRenk": [
+    0.9,
+    0.85,
+    0.8
+   ],
+   "derece": {
+    "doygun": 0.88,
+    "slope": [
+     1.05,
+     0.97,
+     0.93
+    ],
+    "power": [
+     1.05,
+     1.05,
+     1.05
+    ]
+   }
+  },
+  "yagmur": {
+   "hdri": "kloofendal_overcast_puresky",
+   "hdriGuc": 0.35,
+   "hdriRenk": [
+    0.75,
+    0.82,
+    0.95
+   ],
+   "gunes": {
+    "guc": 0
+   },
+   "hedefParlaklik": 0.08,
+   "pratikCarpan": 0.9,
+   "derece": {
+    "doygun": 0.8,
+    "slope": [
+     0.96,
+     0.99,
+     1.06
+    ]
+   }
+  },
+  "yangin": {
+   "hdri": "qwantani_night_puresky",
+   "hdriGuc": 0.3,
+   "gunes": {
+    "guc": 0
+   },
+   "hedefParlaklik": 0.1,
+   "pratikCarpan": 0.6,
+   "pus": 0.03,
+   "pusRenk": [
+    0.55,
+    0.5,
+    0.48
+   ],
+   "ekIsik": [
+    {
+     "p": [
+      2.5,
+      0.6,
+      -3.5
+     ],
+     "guc": 900,
+     "renk": [
+      1.0,
+      0.42,
+      0.12
+     ],
+     "boyut": 0.8
+    },
+    {
+     "p": [
+      -3,
+      0.4,
+      -4.5
+     ],
+     "guc": 600,
+     "renk": [
+      1.0,
+      0.35,
+      0.08
+     ],
+     "boyut": 0.8
+    }
+   ],
+   "derece": {
+    "doygun": 1.08,
+    "slope": [
+     1.08,
+     0.97,
+     0.88
+    ]
+   }
+  },
+  "hastane": {
+   "hdri": "qwantani_night_puresky",
+   "hdriGuc": 0.4,
+   "gunes": {
+    "guc": 0
+   },
+   "hedefParlaklik": 0.12,
+   "pratikCarpan": 1.0,
+   "pratikRenk": [
+    0.86,
+    0.95,
+    1.0
+   ],
+   "derece": {
+    "doygun": 0.82,
+    "slope": [
+     0.97,
+     1.0,
+     1.04
+    ]
+   }
+  },
+  "sihir": {
+   "hdri": "qwantani_night_puresky",
+   "hdriGuc": 0.4,
+   "gunes": {
+    "guc": 0
+   },
+   "hedefParlaklik": 0.09,
+   "pratikCarpan": 0.7,
+   "pus": 0.02,
+   "pusRenk": [
+    0.85,
+    0.75,
+    1.0
+   ],
+   "ekIsik": [
+    {
+     "p": [
+      0,
+      2.6,
+      -1.5
+     ],
+     "guc": 260,
+     "renk": [
+      0.7,
+      0.45,
+      1.0
+     ],
+     "boyut": 0.4
+    },
+    {
+     "p": [
+      -2.5,
+      1.2,
+      -3
+     ],
+     "guc": 120,
+     "renk": [
+      1.0,
+      0.8,
+      0.35
+     ],
+     "boyut": 0.2
+    }
+   ],
+   "derece": {
+    "doygun": 1.1,
+    "slope": [
+     1.02,
+     0.96,
+     1.06
+    ]
+   }
+  },
+  "disko": {
+   "hdri": "qwantani_night_puresky",
+   "hdriGuc": 0.3,
+   "gunes": {
+    "guc": 0
+   },
+   "hedefParlaklik": 0.09,
+   "pratikCarpan": 0.5,
+   "pus": 0.02,
+   "pusRenk": [
+    0.9,
+    0.85,
+    1.0
+   ],
+   "ekIsik": [
+    {
+     "tur": "SPOT",
+     "p": [
+      -2.5,
+      3.2,
+      0
+     ],
+     "hedef": [
+      0,
+      0,
+      -2
+     ],
+     "guc": 1500,
+     "renk": [
+      1.0,
+      0.25,
+      0.8
+     ],
+     "koni": 40
+    },
+    {
+     "tur": "SPOT",
+     "p": [
+      2.5,
+      3.2,
+      0
+     ],
+     "hedef": [
+      -0.5,
+      0,
+      -2.5
+     ],
+     "guc": 1500,
+     "renk": [
+      0.25,
+      0.85,
+      1.0
+     ],
+     "koni": 40
+    }
+   ],
+   "derece": {
+    "doygun": 1.15
+   }
+  },
+  "gece_kendi": {
+   "hedefParlaklik": 0.085,
+   "fotoCarpan": 1.0
+  }
+ },
+ "_zaman": {
+  "gun": [
+   "bahce",
+   "kuzguncuk",
+   "okul",
+   "ev",
+   "ofis"
+  ],
+  "gece": [
+   "iskele",
+   "sokak",
+   "sariyer_sahil",
+   "vapur_guverte",
+   "gazino_bahce",
+   "sariyer_barinak",
+   "gazino_bugun",
+   "yali"
+  ],
+  "dis": [
+   "sokak",
+   "iskele",
+   "kuzguncuk",
+   "sariyer_sahil",
+   "vapur_guverte",
+   "bahce",
+   "gazino_bahce",
+   "sariyer_barinak"
+  ]
+ },
+ "kafe": {
+  "_hepsi": {
+   "kamera": {
+    "lens": 28,
+    "konum": [
+     0,
+     1.6,
+     3.6
+    ]
+   }
+  }
+ },
+ "apartman": {
+  "_hepsi": {}
+ },
+ "sokak": {
+  "_hepsi": {
+   "hdri": "cobblestone_street_night",
+   "hdriGuc": 0.4,
+   "gizle": [
+    "ekip_minibusu"
+   ]
+  }
+ },
+ "mahzen": {
+  "_hepsi": {
+   "pus": 0.015,
+   "pusRenk": [
+    0.95,
+    0.85,
+    0.7
+   ],
+   "pusBoyut": [
+    14,
+    14,
+    5
+   ]
+  }
+ },
+ "gazino_ust": {
+  "_hepsi": {
+   "pus": 0.012,
+   "pusRenk": [
+    0.95,
+    0.9,
+    0.8
+   ],
+   "pusBoyut": [
+    14,
+    14,
+    5
+   ]
+  }
+ },
+ "gazino": {
+  "_hepsi": {
+   "pus": 0.008,
+   "pusRenk": [
+    1.0,
+    0.9,
+    0.85
+   ],
+   "pusBoyut": [
+    16,
+    16,
+    6
+   ]
+  }
+ },
+ "bahce": {
+  "_hepsi": {
+   "gizleMalzeme": [
+    "clay_roof_tiles"
+   ]
+  }
+ }
+}

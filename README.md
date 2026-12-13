@@ -32,7 +32,8 @@ Service worker (`public/sw.js`) kabuğu ve oynanırken yüklenen her dosyayı sa
 
 ## Ayarlar
 
-Menüdeki **Ayarlar**: günde bir bölüm (sonraki bölüm ertesi gün açılır), görüntü kalitesi (otomatik: telefon saniyede
+Menüdeki **Ayarlar**: **Görüntü** (Fotogerçekçi — varsayılan, önerilen: Blender Cycles ile önceden çizilmiş mekân
+plakaları ve karakter görüntüleri, WebGL kullanmaz; Gerçek zamanlı 3D; Çizim), günde bir bölüm (sonraki bölüm ertesi gün açılır), görüntü kalitesi (otomatik: telefon saniyede
 30 karenin altına düşerse hafif modellere ve post-processing'siz çizime geçer), müzik ve efekt ses düzeyi.
 
 ## Klasörler
@@ -42,6 +43,8 @@ Menüdeki **Ayarlar**: günde bir bölüm (sonraki bölüm ertesi gün açılır
 | `src/engine/` | Diyalog motoru (`dialog.js`), bayraklar ve kayıt (`progress.js`), ekran geçişi (`transition.js`), paylaşılan durum (`state.js`), grafik yardımcıları (`graph.js`) |
 | `src/scene/` | three.js sahnesi (`stage.js`: ışık, kamera, geç yükleme), ruh hâlleri (`moods.js`: ışık ve post-processing değerleri), varlık yükleyici (`varlik.js`), post-processing (`post.js`), dış mekân parçaları (`dis.js`: gökyüzü, su, karşı kıyı), karakter üretimi (`character.js`), mekânlar (`sets/`, her mekân ayrı dosya ve ilk kullanıldığında yüklenir) |
 | `public/sahne/` | Mekân dokuları, HDRI'lar ve modelleri (Poly Haven, CC0). Yeniden üretmek için `scripts/build-sahne.mjs` |
+| `src/scene/fotograf/` | Fotogerçekçi biçim (varsayılan): plaka + karakter görüntüsü birleştirici (`sahne.js`: ufuk çizgisi hizalı yerleşim, nefes, göz kırpma, ses/hece ile ağız, ifade, Ken Burns, plakaya göre ton), bildirimler (`bildirim.js`), oyuncu rengi boyama (`boya.js`), biçim seçimi (`ayar.js`) |
+| `public/foto/` | Fotogerçekçi görüntüler: `plaka/<mekân>/<ruh>_{y,d}.webp` (yatay / telefon), `kisi/<dünya.karakter>/` (gövde + ifade şeritleri, 900 ve 1400 px), bildirimler `plaka.json`, `kisi.json`. Üretim: `scripts/foto/` (`kisi-hepsi.sh`, `plaka-hepsi.sh`; Blender 4.5) |
 | `src/avatar/` | Profil verisi (`profil.js`), avatar yaratma ekranının girişi (`creator.js`; düzenleyici `src/karakter2d/duzenleyici.js`, 3D'de önizleme sahnedeki 3D avatardır) |
 | `src/insan/` | Gerçekçi 3D insanlar (varsayılan; Microsoft Rocketbox avatarları, MIT): 2D parametrelerden avatar seçimi ve renk değiştirme (`esle3d.js`, katalog `katalog3d.js`), kurma ve prosedürel canlandırma (`insan3d.js`: nefes, bakış, göz kırpma, hece hece ve ses genliğiyle ağız, ARKit yüz ifadeleri, el hareketleri, IK duruşları), PBR deri/saç/göz malzemeleri (`malzeme.js`), yükleme (`yukle.js`), geliştirme galerisi (`galeri.js`, `galeri.html`) |
 | `public/insan/` | 3D insan varlıkları (Microsoft Rocketbox, MIT; avatar başına `model.glb` + WebP dokular ve maskeler, `insan.json`, lisans metni). Kaynak ve lisans: `ASSETS.md`. Yeniden üretmek için `scripts/insan-rb/hepsi.sh` (Blender 4.5) |

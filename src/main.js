@@ -5,7 +5,7 @@ import { tickText, advance, goNode, startWorld, startEpisode, restartCurrent, is
 import { WORLDS } from './stories/index.js';
 import { profil, profilVar } from './avatar/profil.js';
 import { openProfil, initCreator } from './avatar/creator.js';
-import { init3d, resize, loadSet, setMood, buildMe, renderFrame, visibleCast, rebuildChars, setKalite, avatarDondur, avatarBirak, cihazGucu, ilkMekan, kaliteAdi, cizimSayaci, hatDurumu, insanlar, yedegeGec } from './scene/stage.js';
+import { init3d, resize, loadSet, setMood, stageCast, satirGoster, buildMe, renderFrame, visibleCast, rebuildChars, setKalite, avatarDondur, avatarBirak, cihazGucu, ilkMekan, kaliteAdi, cizimSayaci, hatDurumu, insanlar, yedegeGec } from './scene/stage.js';
 import { arkaGoster, yedekDurum } from './scene/arka.js';
 import { sesIstatistik } from './audio/anlatici.js';
 import { bildirimYukle, anizotropiAyarla } from './insan/yukle.js';
@@ -21,6 +21,8 @@ import { initEnd } from './ui/end.js';
 import { sesBaslat, sesDurum, sesOrnekle } from './audio/ses.js';
 import { k2Aktif } from './karakter2d/ayar2d.js';
 import { kadro2dKare } from './karakter2d/sahne2d.js';
+import { fotoAktif } from './scene/fotograf/ayar.js';
+import { fotoBaslat, fotoKare, fotoDurum } from './scene/fotograf/sahne.js';
 
 // Giriş noktası: olayları bağlar, sahneyi kurar, döngüyü başlatır.
 initCreator(); initKurallar(); initKoleksiyon(); initBolum(); initAyarlar(); initDefter(); initEnd();
@@ -43,13 +45,16 @@ window.addEventListener('resize', resize);
 // (eski iOS Safari pointerdown'ı etkileşim saymadığı için touchend ve click de dinlenir).
 for (const ev of ['pointerdown', 'keydown', 'touchend', 'click']) window.addEventListener(ev, sesBaslat, { capture: true, passive: true });
 
-const has3d = init3d();
+// Fotogerçekçi biçim (varsayılan; src/scene/fotograf/): önceden çizilmiş plakalar ve karakter görüntüleri, WebGL kurulmaz.
+const FOTO = fotoAktif();
+const has3d = FOTO ? false : init3d();
+if (FOTO) fotoBaslat();
 // WebGL2 yoksa (three.js r163+ WebGL1 desteklemez) güvence katmanı: mekânın önceden alınmış görüntüsü + 2D karakterler.
-if (!has3d) { yedegeGec('WebGL2 kullanılamıyor'); arkaGoster('yali'); }
+else if (!has3d) { yedegeGec('WebGL2 kullanılamıyor'); arkaGoster('yali'); }
 buildMe(); renderWorlds();
 // Menünün arkasındaki mekân, menü ekrana çizildikten sonra yüklenir (açılışı geciktirmesin; bu arada başka bir
 // mekân istenirse hiç yüklenmez).
-if (has3d) requestAnimationFrame(() => setTimeout(() => { if (!S.playing) ilkMekan('yali'); }, 120));
+if (has3d || FOTO) requestAnimationFrame(() => setTimeout(() => { if (!S.playing) ilkMekan('yali'); }, 120));
 
 // 3D insanlar (scripts/insan-rb/ ile Microsoft Rocketbox avatarlarından, MIT, üretilir): katalog koda gömülüdür; karakterler kurulur;
 // her karakterin ağları ve dokuları yalnızca gerektiğinde iner (ilk açılışta yalnızca oyuncunun avatarı).
@@ -96,12 +101,13 @@ function frame(now) {
   tickText(gercekDt);   // altyazı süresi gerçek zamanla akar (kare hızından bağımsız)
   const cizdi = renderFrame(t, dt);
   kadro2dKare(t, dt);
+  if (FOTO) fotoKare(t, dt);
   if (dt > 0 && dt < 0.5) fpsOlc(dt, cizdi);
 }
 requestAnimationFrame(frame);
 
 // Testler ve hata ayıklama için.
-window.__senaryo = { S, hatDurumu, loadSet, otoDurum, otoDuraklat, kaliteAdi, cizimSayaci, setMood, get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, guven, state: debugState, visibleCast, insanlar, modellerHazir, yedekDurum, yedegeGec, sesIstatistik, rebuildChars, kaliteUygula, sesDurum, sesOrnekle };
+window.__senaryo = { S, fotoDurum, stageCast, satirGoster, hatDurumu, loadSet, otoDurum, otoDuraklat, kaliteAdi, cizimSayaci, setMood, get profil() { return profil; }, openProfil, buildMe, WORLDS, startWorld, startEpisode, openBolumler, goNode, advance, showMenu, flags, guven, state: debugState, visibleCast, insanlar, modellerHazir, yedekDurum, yedegeGec, sesIstatistik, rebuildChars, kaliteUygula, sesDurum, sesOrnekle };
 
 // ---------------------------------------------------------------- telefon ve yayın
 

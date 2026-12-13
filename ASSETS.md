@@ -239,3 +239,22 @@ oyunun kendi 3D mekânlarının (yukarıdaki CC0 dokular, modeller ve HDRI'larla
 alınmış görüntüleri; `node scripts/arka-cek.mjs` (Playwright + headless chromium) üretir. Tuvalin arkasında CSS arka
 planı olarak durur; WebGL çizemediğinde (WebGL2 yok, bağlam kaybı, siyah ekran, mekân yüklenemedi) mekân yine görünür
 (`src/scene/arka.js`). Mekân değişirse görüntüler yeniden çekilmelidir.
+
+## Fotogerçekçi görüntüler (public/foto/)
+
+Varsayılan görüntü biçimi (`src/scene/fotograf/`): mekân plakaları ve karakter görüntüleri Blender 4.5 Cycles ile
+(CPU, OpenImageDenoise) önceden çizilir. Üretim hattı `scripts/foto/` (ara çıktılar depoya girmez):
+
+- **Karakterler** (`kisi-hazirla.mjs` → `kisi.py` → `kisi-son.py`): oyundaki aynı Microsoft Rocketbox avatarları (MIT,
+  yukarıda) ve aynı renk eşlemesi; saydam arka plan, 8 ifade (ARKit şekil anahtarları) × göz kırpma ve iki konuşma ağzı.
+  Stüdyo ışığı için **Poly Haven `studio_small_09`** HDRI'sı (CC0 1.0), düşük güçte (yalnızca göz ve cilt yansımaları).
+- **Plakalar** (`plaka-cek.mjs` → `plaka.py` → `plaka-son.py`): oyundaki mekânın geometrisi ve modelleri (yukarıdaki Poly
+  Haven modelleri), dokularının **Poly Haven 2K özgünleri** (CC0 1.0; mekânların kullandığı aynı dokular: ör.
+  `red_brick`, `old_wood_floor`, `herringbone_parquet`, `asphalt_02`, `cobblestone_01` ...), açıklıklardan görünen gök için
+  Poly Haven HDRI'ları (CC0 1.0): `qwantani_dusk_2_puresky` (akşam), `kloofendal_48d_partly_cloudy_puresky` (gündüz),
+  `qwantani_night_puresky` (gece), `kiara_1_dawn` (şafak), `kloofendal_overcast_puresky` (yağmur),
+  `cobblestone_street_night` (sokak, gece).
+- **Gerçek ağaçlar**: mekânlardaki kartlı ağaçların yerine Poly Haven modelleri (CC0 1.0): `island_tree_01`,
+  `island_tree_02`, `jacaranda_tree`, `tree_small_02` (1K dokular).
+
+Bütün Poly Haven varlıkları CC0 1.0'dır (https://polyhaven.com/license): atıf gerekmez, burada kaynak olarak listelenir.

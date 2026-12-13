@@ -6,6 +6,7 @@ import { anlaticiDuzey } from '../audio/anlatici.js';
 import { muzikAtiflari } from '../audio/kayitlar.js';
 import { HIZLAR } from '../engine/altyazi.js';
 import { otoDuraklat } from '../engine/dialog.js';
+import { gorunum } from '../scene/fotograf/ayar.js';
 
 let kaliteDegisti = () => {};
 export const onKalite = f => { kaliteDegisti = f; };
@@ -28,8 +29,11 @@ function draw() {
   for (const [v, t] of KALITE) { const b = document.createElement('button'); b.textContent = t; if (ayar.kalite === v) b.className = 'sel';
     b.addEventListener('click', () => { ayar.kalite = v; if (v !== 'otomatik') ayar.otoSonuc = null; putAyar(); draw(); kaliteDegisti(); }); box.appendChild(b); }
   const kb = $('ayKarakter'); if (kb) { kb.textContent = '';
-    for (const [v, t] of [['2d', 'Çizim (2D)'], ['3d', '3D model']]) { const b = document.createElement('button'); b.textContent = t; const simdi = ayar.karakter === '2d' && ayar.karakterSecim ? '2d' : '3d'; if (simdi === v) b.className = 'sel';
-      b.addEventListener('click', () => { if (simdi === v) return; ayar.karakter = v; ayar.karakterSecim = true; putAyar(); location.reload(); }); kb.appendChild(b); } }
+    const simdi = gorunum();
+    for (const [v, t] of [['foto', 'Fotogerçekçi (önerilen)'], ['3d', 'Gerçek zamanlı 3D'], ['2d', 'Çizim']]) { const b = document.createElement('button'); b.textContent = t; if (simdi === v) b.className = 'sel';
+      b.addEventListener('click', () => { if (simdi === v) return; ayar.gorunum = v; ayar.karakter = v === '2d' ? '2d' : '3d'; ayar.karakterSecim = true; putAyar();
+        // adres satırındaki zorlama (?foto, ?k3d, ?k2d) seçimi gölgelemesin
+        const u = new URL(location.href); for (const q of ['foto', 'k3d', 'k2d']) u.searchParams.delete(q); location.replace(u.toString()); }); kb.appendChild(b); } }
 }
 // Müzik atıfları (CC-BY parçalar zorunlu; CC0 parçalar teşekkür olarak), Kapat düğmesinin üstünde.
 function atifEkle() {

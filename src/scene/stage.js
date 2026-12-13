@@ -20,6 +20,11 @@ import { insan3d, canliAyarla, insanBirak, parcaImzasi } from '../insan/insan3d.
 import { gorunum3d } from '../insan/esle3d.js';
 import { RIM } from '../insan/malzeme.js';
 import { yuklemeDinle } from '../insan/yukle.js';
+import { fotoAktif } from './fotograf/ayar.js';
+import * as F from './fotograf/sahne.js';
+
+// Fotogerçekçi biçim (varsayılan; src/scene/fotograf/): WebGL hiç kurulmaz, aşağıdaki işlevler foto katmanına yönlendirilir.
+const FOTO = fotoAktif();
 
 // three.js sahnesi: ışıklar, mekân, karakterler, kamera.
 // Gerçekçi boru hattı: renk yönetimi açık, HDRI ortam ışığı (mekâna göre), yumuşak (VSM) gölgeler,
@@ -220,6 +225,7 @@ export const cizimSayaci = () => cizimSayisi;
 // Yalnızca renk/şekil değiştiyse model yeniden kurulmaz; parça (saç, kıyafet) değiştiyse yenisi hazır olunca değiştirilir.
 let meIfade = 'gulumse', meBekleyen = null;
 export function buildMe() {
+  if (FOTO) { F.fotoOyuncu(oyuncu2d()); return; }
   if (k2Aktif()) { kadro2dOyuncu(oyuncu2d()); return; }
   if (!renderer) return;
   const gor = gorunum3d(oyuncu2d(), 'oyuncu');
@@ -242,7 +248,7 @@ export function buildMe() {
 // Testler ve hata ayıklama: oyuncunun 3D modeli ve sahnedeki karakterler
 export const insanlar = () => ({ me, chars, camera, yakinlik });
 // Düzenleyicide denenen ifade
-export function oyuncuIfade(ad) { meIfade = ad || 'gulumse'; if (me && me.userData.ifade) me.userData.ifade(meIfade); }
+export function oyuncuIfade(ad) { meIfade = ad || 'gulumse'; if (FOTO) F.fotoOyuncuIfade(meIfade); if (me && me.userData.ifade) me.userData.ifade(meIfade); }
 
 // ---------------------------------------------------------------- mekânlar (geç yükleme)
 
@@ -252,7 +258,8 @@ const bekle = ms => new Promise(r => setTimeout(r, ms));
 // Mekânı arka planda kurar (sahneye eklemeden). Aynı mekân ikinci kez kurulmaz.
 // HDRI ortam ışığı beklenmez (en çok 250 ms): geç gelirse mekân ekrandayken eklenir. Gölgelendiriciler, sahne çizilmeden
 // önce paralel derlenir (compileAsync; KHR_parallel_shader_compile) ki mekân ilk göründüğünde takılma olmasın.
-export function setHazirla(name) {
+export function setHazirla(name, mood) {
+  if (FOTO) return F.fotoSetHazirla(name, mood);
   if (!renderer) return Promise.resolve(null);
   if (!kurulu.has(name)) kurulu.set(name, (async () => {
     const mod = (await setModulu(name)).default, grup = new THREE.Group(), k0 = kalite;
@@ -286,8 +293,9 @@ async function derle(grup, env) {
 export const currentSet = () => curSet;
 let setIstek = 0;
 // İlk açılışta menünün arkasındaki mekân: menü çizildikten sonra, başka bir mekân istenmemişse yüklenir.
-export function ilkMekan(name) { if (renderer && !setIstek && !setName) loadSet(name); }
+export function ilkMekan(name) { if (FOTO) { if (!setIstek) loadSet(name); return; } if (renderer && !setIstek && !setName) loadSet(name); }
 export function loadSet(name) {
+  if (FOTO) { curSet = name; setIstek++; F.fotoMekan(name); return Promise.resolve(); }
   const same = setName === name; curSet = name;
   arkaGoster(name);
   if (!renderer || yedekte()) return Promise.resolve();
@@ -339,6 +347,7 @@ let curCast = {}, castAdlar = {};
 // (karakter2d/eslem.js: cinsiyet, yaş, saç, meslek kıyafeti; aynı karakter bütün bölümlerde aynı) 3D'ye çevrilir.
 export function loadCast(cast) {
   curCast = cast || {};
+  if (FOTO) { F.fotoKadro(curCast, S.world && S.world.id); return; }
   if (k2Aktif()) { kadro2dYukle(curCast, S.world && S.world.id); return; }
   if (!renderer) return;
   const wid = (S.world && S.world.id) || '';
@@ -390,17 +399,19 @@ function firinGuc() { dokuKalite(kalite); FIRIN.direkt.value = kalite === 'dusuk
 // Sahnede görünecek karakterleri dizer.
 export function stageCast(on) {
   sonOn = on.slice();
+  if (FOTO) { F.fotoSahne(on); return; }
   if (k2Aktif()) { kadro2dSahne(on); return; }
   if (!renderer) return; const n = on.length, portrait = camera.aspect < 0.8, gap = portrait ? 0.85 : 1.25;
   for (const k in chars) chars[k].show = false;
   on.forEach((k, i) => { const c = chars[k]; if (!c) return; c.show = true; c.x = (i - (n - 1) / 2) * gap; c.z = -0.6 - Math.abs(i - (n - 1) / 2) * 0.25; if (c.s < 0.01) { c.g.position.x = c.x; c.g.position.z = c.z; } });
 }
 // Testler için: sahnede görünen karakterler.
-export const visibleCast = () => k2Aktif() ? kadro2dGorunen() : Object.keys(chars).filter(k => chars[k].show);
-export function hideCast() { kadro2dGizle(); for (const k in chars) chars[k].show = false; }
+export const visibleCast = () => FOTO ? F.fotoGorunen() : k2Aktif() ? kadro2dGorunen() : Object.keys(chars).filter(k => chars[k].show);
+export function hideCast() { if (FOTO) { F.fotoGizle(); return; } kadro2dGizle(); for (const k in chars) chars[k].show = false; }
 // Satır gösterilince (2D karakterlerin ifadesi ve ağız hareketi için)
 let konusMetin = '', konusBasladi = false;
 export function satirGoster(k, metin, mood) {
+  if (FOTO) { F.fotoSatir(k, metin, mood); return; }
   if (k2Aktif()) { kadro2dSatir(k, metin, mood); return; }
   const konusan = k && chars[k] && chars[k].show ? k : null;
   konusMetin = konusan ? String(metin || '') : ''; konusBasladi = false;
@@ -440,6 +451,7 @@ const RIM_RENK = { gece: [0x52c8ff, 0.36], yagmur: [0x8cc4ff, 0.34], gergin: [0x
   hastane: [0xd8f2ff, 0.26], sihir: [0xc58aff, 0.4], disko: [0xff4fc8, 0.45], gazino: [0xff5a5a, 0.36], mahzen: [0xffae5a, 0.32], sualti: [0x6cf0ff, 0.4], bahce: [0xfff0a8, 0.26] };
 
 export function setMood(name) {
+  if (FOTO) { curMood = (name && name !== 'normal' && MOODS[name]) || MOODS[curSet] || MOODS.yali; F.fotoRuh(name); ruhRengi('linear-gradient(#' + curMood.bg.toString(16).padStart(6, '0') + ', #0b0a0f)'); return; }
   curMood = (name && name !== 'normal' && MOODS[name]) || MOODS[curSet] || MOODS.yali;
   if (k2Aktif()) kadro2dTon(name && name !== 'normal' ? name : null);
   else { const r = RIM_RENK[name] || RIM_RENK[curSet] || [0xffc27a, 0.3]; RIM.renk.value.setHex(r[0]); RIM.guc.value = r[1]; }
@@ -455,7 +467,7 @@ const camP = new THREE.Vector3(0, 1.6, 4), camL = new THREE.Vector3(0, 1.2, -1);
 // Aynı mekânda yeni sahne: kamera hafifçe yana kayıp yaklaşır, sonra yerine süzülür (kesme ya da sıçrama yok).
 const DOLLY_SURE = 3.2;
 let dollyT = -1, dollyYon = 1;
-export function kameraKay() { if (!renderer || azHareket()) return; dollyYon = -dollyYon; dollyT = 0; }
+export function kameraKay() { if (FOTO) { F.fotoKameraKay(); return; } if (!renderer || azHareket()) return; dollyYon = -dollyYon; dollyT = 0; }
 const yumusak = x => x * x * (3 - 2 * x);
 function dollyZarf(dt) {
   if (dollyT < 0) return 0;

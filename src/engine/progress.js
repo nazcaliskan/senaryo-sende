@@ -22,7 +22,8 @@ export const putSaves = () => { try { localStorage.setItem('senaryo_kayit', JSON
 
 // gunluk: sonraki bölüm ertesi gün açılır; kalite: 'otomatik' | 'yuksek' | 'dusuk'; otoSonuc: otomatik kalitenin vardığı yer
 // muzik, efekt: ses düzeyleri (0-1)
-// karakter: '3d' (gerçekçi 3D insanlar, varsayılan) | '2d' (çizim karakterler); karakterSecim: oyuncu Ayarlar'dan bilerek
+// gorunum: 'foto' (fotogerçekçi, varsayılan) | '3d' (gerçek zamanlı 3D) | '2d' (3D mekân + çizim karakterler); bkz. scene/fotograf/ayar.js
+// karakter: '3d' | '2d' (eski ayar); karakterSecim: oyuncu Ayarlar'dan bilerek
 // seçti (eski kayıtlardaki '2d' o zamanki varsayılandı: bilerek seçilmediyse 3D kullanılır)
 // oto: altyazı satırları kendiliğinden ilerler; hiz: altyazı hızı 'yavas' | 'normal' | 'hizli'
 export const ayar = { gunluk: false, kalite: 'otomatik', otoSonuc: null, muzik: 0.6, efekt: 0.8 , anlatici: 0.9, karakter: '3d', karakterSecim: false, oto: true, hiz: 'normal' };

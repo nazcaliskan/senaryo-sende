@@ -565,3 +565,40 @@ html.hafif .k2ic { animation: none; }
 .sesli { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #14121a; background: #9fd8c4; border-radius: 99px; padding: 2px 8px; margin-top: 4px; }
 .kapak .etk.sesli { right: 9px; left: auto; top: 38px; margin: 0; text-transform: none; letter-spacing: .02em; background: rgba(159,216,196,.92); color: #14121a; }
 @media (max-width: 560px) { .kapak .etk.sesli { right: 7px; top: 32px; } }
+
+/* Fotogerçekçi sahne (src/scene/fotograf/): mekân plakası + karakter görüntüleri (canvas). Plaka ve karakterler JS ile
+   konumlanır (ufuk çizgileri aynı satırda); burada geçişler, nefes, konuşan/dinleyen ışığı. */
+html.foto #gl { display: none; }
+#foto { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#foto .fplakalar, #foto .fkadro { position: absolute; inset: 0; }
+.fplaka { position: absolute; inset: 0; transition: opacity 1.1s ease; }
+.fplaka.yeni { opacity: 0; transition: none; }
+.fplaka.giden { opacity: 0; }
+.fplaka img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform; user-select: none; -webkit-user-select: none; }
+.fk { position: absolute; left: 0; top: 0; width: var(--fw, 300px); height: var(--fh, 600px); transform-origin: 50% var(--fu, 43%);
+  transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .45s ease, translate .5s ease; }
+.fk.gizli { opacity: 0; translate: var(--fgx, 0) 1.2%; }
+/* ayak altında yumuşak temas gölgesi ve ortam kapatması (karakter zemine basar) */
+.fgolge { position: absolute; left: 22%; width: 56%; top: calc(var(--fayak, 97%) - 2.2%); height: 4%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(0,0,0,.7), rgba(0,0,0,.4) 40%, transparent 100%); }
+/* geniş ortam kapatması: ayakların çevresinde %30 */
+.fgolge::after { content: ''; position: absolute; left: -15%; right: -15%; top: -60%; bottom: -60%; background: radial-gradient(closest-side, rgba(0,0,0,.32), rgba(0,0,0,.12) 60%, transparent); }
+/* film greni: plaka ve karakterler aynı greni paylaşır */
+.fgren { position: absolute; inset: -40px; pointer-events: none; opacity: .09; mix-blend-mode: overlay; background-size: 160px 160px;
+  animation: fgren .5s steps(4) infinite; }
+@keyframes fgren { 0% { transform: translate(0, 0); } 25% { transform: translate(-37px, 21px); } 50% { transform: translate(23px, -31px); } 75% { transform: translate(-11px, -17px); } }
+@media (prefers-reduced-motion: reduce) { .fgren { animation: none; } }
+.fk.anlik { transition: none !important; }
+.fic { position: absolute; inset: 0; transform-origin: 50% 100%; transform: scale(var(--fen, 1), var(--fboy, 1)); }
+.fic.ayna { transform: scale(calc(-1 * var(--fen, 1)), var(--fboy, 1)); }
+.fcv { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 100%;
+  animation: fnefes var(--fnefes, 4.4s) ease-in-out var(--fgecik, 0s) infinite;
+  filter: brightness(var(--fparlak, 1)) saturate(1.1); transition: filter .6s ease; }
+.fk.konusan .fcv { filter: brightness(var(--fparlak, 1)) brightness(1.04) saturate(1.1); }
+.fk.sessiz .fcv { filter: brightness(var(--fparlak, 1)) brightness(.88) saturate(1.02); }
+#foto.karar .fk:not([data-k="__oyuncu"]) .fcv { filter: brightness(var(--fparlak, 1)) brightness(.86); }
+.fk[data-k="__oyuncu"] .fcv { filter: none; }
+@keyframes fnefes { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.004, 1.012); } }
+@media (prefers-reduced-motion: reduce) { .fcv { animation: none; } .fk { transition: opacity .3s; } .fk.gizli { translate: 0 0; } }
+/* avatar galerisi (fotogerçekçi biçim): oyuncu görüntüsünün baş ve omuzları */
+.avgaleri .avfoto { display: block; width: 100%; height: 100%; background-size: 330% auto; background-position: 50% 5%; background-repeat: no-repeat; }

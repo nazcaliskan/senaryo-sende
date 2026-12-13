@@ -1,11 +1,12 @@
 // 2D/3D karakter seçimi. Varsayılan 3D (gerçekçi insanlar, src/insan/); Ayarlar'dan ya da adres satırından (?k3d / ?k2d)
 // değiştirilir. WebGL yoksa 2D çizim karakterler kullanılır.
-import { ayar } from '../engine/progress.js';
+import { gorunum } from '../scene/fotograf/ayar.js';
 let sabit = null;
 export function k2Aktif() {
   if (sabit !== null) return sabit;
-  try { const q = new URLSearchParams(location.search); if (q.has('k3d')) return (sabit = false); if (q.has('k2d')) return (sabit = true); } catch (e) {}
-  if (ayar.karakter === '2d' && ayar.karakterSecim) return (sabit = true);
+  const g = gorunum();
+  if (g === 'foto') return (sabit = false);           // fotogerçekçi biçim: karakterler foto katmanında
+  if (g === '2d') return (sabit = true);
   return (sabit = !webglVar());
 }
 

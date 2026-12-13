@@ -112,7 +112,7 @@ export default {
     }
 
     // ekip minibüsü: yuvarlatılmış gövde, camlar, şerit ve yazı, farlar, tepe lambaları
-    const v = new THREE.Group(); g.add(v); v.position.set(-1.75, 0, -5.2); v.rotation.y = 0.12;
+    const v = new THREE.Group(); v.name = 'ekip_minibusu'; g.add(v); v.position.set(-1.75, 0, -5.2); v.rotation.y = 0.12;
     const boya = new THREE.MeshPhysicalMaterial({ color: 0xf2f2ee, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.08 }); boya.userData.prob = true;
     const camK = new THREE.MeshPhysicalMaterial({ color: 0x0a0e14, roughness: 0.05, metalness: 0.2, clearcoat: 1 }); camK.userData.prob = true;
     // yan profil (z, y) yuvarlatılmış kenarlarla x boyunca uzatılır: eğik ön cam, kısa kaput
