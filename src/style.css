@@ -575,8 +575,11 @@ html.foto #gl { display: none; }
 .fplaka.yeni { opacity: 0; transition: none; }
 .fplaka.giden { opacity: 0; }
 .fplaka img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform; user-select: none; -webkit-user-select: none; }
-.fk { position: absolute; left: 0; top: 0; width: var(--fw, 300px); height: var(--fh, 600px); transform-origin: 50% var(--fu, 43%);
-  transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .45s ease, translate .5s ease; }
+.fk { position: absolute; left: 0; top: 0; width: 300px; height: 600px; transform-origin: 50% var(--fu, 43%);
+  transition: transform .8s cubic-bezier(.25, .8, .25, 1), opacity .45s ease, translate .5s ease; }
+.fk.ayaksiz .fgolge { display: none; }
+/* uyluktan kesilen (2. tur) görüntülerin alt kenarı yumuşakça solar */
+.fk.ayaksiz .fic { -webkit-mask-image: linear-gradient(#000 84%, transparent 99%); mask-image: linear-gradient(#000 84%, transparent 99%); }
 .fk.gizli { opacity: 0; translate: var(--fgx, 0) 1.2%; }
 /* ayak altında yumuşak temas gölgesi ve ortam kapatması (karakter zemine basar) */
 .fgolge { position: absolute; left: 22%; width: 56%; top: calc(var(--fayak, 97%) - 2.2%); height: 4%; pointer-events: none;
@@ -593,12 +596,13 @@ html.foto #gl { display: none; }
 .fic.ayna { transform: scale(calc(-1 * var(--fen, 1)), var(--fboy, 1)); }
 .fcv { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 100%;
   animation: fnefes var(--fnefes, 4.4s) ease-in-out var(--fgecik, 0s) infinite;
-  filter: brightness(var(--fparlak, 1)) saturate(1.1); transition: filter .6s ease; }
-.fk.konusan .fcv { filter: brightness(var(--fparlak, 1)) brightness(1.04) saturate(1.1); }
-.fk.sessiz .fcv { filter: brightness(var(--fparlak, 1)) brightness(.88) saturate(1.02); }
+  filter: brightness(var(--fparlak, 1)); transition: filter .7s ease; }
+.fk.konusan .fcv { filter: brightness(var(--fparlak, 1)) brightness(1.03); }
+/* dinleyen: biraz karanlık ve odak dışı (konuşan yakın planda, dinleyenler arkada: alan derinliği) */
+.fk.sessiz .fcv { filter: brightness(var(--fparlak, 1)) brightness(.8) blur(1.6px); }
 #foto.karar .fk:not([data-k="__oyuncu"]) .fcv { filter: brightness(var(--fparlak, 1)) brightness(.86); }
 .fk[data-k="__oyuncu"] .fcv { filter: none; }
 @keyframes fnefes { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.004, 1.012); } }
 @media (prefers-reduced-motion: reduce) { .fcv { animation: none; } .fk { transition: opacity .3s; } .fk.gizli { translate: 0 0; } }
 /* avatar galerisi (fotogerçekçi biçim): oyuncu görüntüsünün baş ve omuzları */
-.avgaleri .avfoto { display: block; width: 100%; height: 100%; background-size: 330% auto; background-position: 50% 5%; background-repeat: no-repeat; }
+.avgaleri .avfoto { display: block; width: 100%; height: 100%; background-size: cover; background-position: 50% 30%; background-repeat: no-repeat; }

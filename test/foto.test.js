@@ -17,6 +17,8 @@ const PUB = join(KOK, 'public');
 const oku = y => JSON.parse(readFileSync(join(PUB, 'foto', y), 'utf8'));
 const KISI = oku('kisi.json'), PLAKA = oku('plaka.json');
 const dosya = url => join(PUB, url.replace(/^\.\//, '').replace(/\?.*$/, ''));
+// 2. tur görüntülerinde boylar karakterin bildiriminde (yüksek çözünürlüklü tek boy); eskilerde BOYLAR
+const boylar = b => b.boylar || BOYLAR;
 
 test('plaka anahtarı: ruh hâli yoksa, normal ya da mekânın adıysa mekânın kendi ışığı', () => {
   assert.equal(plakaRuh('kafe', undefined), '_');
@@ -56,7 +58,7 @@ test('hikâyelerdeki her karakterin fotogerçekçi görüntüsü var (bütün if
     for (const i of beklenen) assert.ok(b.ifade.includes(i), kim + ' ifadesi yok: ' + i);
     assert.deepEqual([...b.aileler].sort(), ['gun', 'sicak', 'soguk'], kim + ' ışık aileleri');
     if (!kim.startsWith('oyuncu.')) assert.deepEqual(b.pozlar, ['A', 'B'], kim + ' iki duruş');
-    for (const boy of BOYLAR) {
+    for (const boy of boylar(b)) {
       assert.equal(b.dik[boy].length, DURUMLAR.length, kim + ' dikdörtgenleri');
       for (const aile of b.aileler) for (const ad of dosyalar(b)) assert.ok(existsSync(dosya(kisiAdresi(kim, aile, ad, boy))), kim + ' dosyası yok: ' + aile + '/' + ad + boy);
     }
@@ -64,13 +66,13 @@ test('hikâyelerdeki her karakterin fotogerçekçi görüntüsü var (bütün if
 });
 
 const dosyalar = b => ['g', ...(b.pozlar && b.pozlar.includes('B') ? ['gB'] : []), ...b.ifade];
-test('karakter görüntüleri telefona uygun boyutta (karakter ve ışık ailesi başına, telefon boyunda en çok 600 KB)', () => {
+test('karakter görüntüleri telefona uygun boyutta (karakter ve ışık ailesi başına, en küçük boyda en çok 850 KB)', () => {
   const buyuk = [];
   for (const [kim, b] of Object.entries(KISI)) {
     if (kim.startsWith('_')) continue;
     for (const aile of b.aileler) {
-      let t = 0; for (const ad of dosyalar(b)) t += statSync(dosya(kisiAdresi(kim, aile, ad, BOYLAR[0]))).size;
-      if (t > 600 * 1024) buyuk.push(kim + '/' + aile + ' ' + Math.round(t / 1024) + ' KB');
+      let t = 0; for (const ad of dosyalar(b)) t += statSync(dosya(kisiAdresi(kim, aile, ad, Math.min(...boylar(b))))).size;
+      if (t > 850 * 1024) buyuk.push(kim + '/' + aile + ' ' + Math.round(t / 1024) + ' KB');
     }
   }
   assert.deepEqual(buyuk, []);
@@ -104,7 +106,7 @@ test('hikâyelerdeki her mekân + ruh hâli ikilisinin plakası var (ya da eşle
 
 test('fotogerçekçi görüntülerin toplam boyutu sitenin sınırları içinde (< 520 MB; site < 800 MB)', () => {
   let t = 0;
-  for (const [kim, b] of Object.entries(KISI)) if (!kim.startsWith('_')) for (const aile of b.aileler) for (const boy of BOYLAR) for (const ad of dosyalar(b)) t += statSync(dosya(kisiAdresi(kim, aile, ad, boy))).size;
+  for (const [kim, b] of Object.entries(KISI)) if (!kim.startsWith('_')) for (const aile of b.aileler) for (const boy of boylar(b)) for (const ad of dosyalar(b)) t += statSync(dosya(kisiAdresi(kim, aile, ad, boy))).size;
   for (const a of Object.keys(PLAKA)) if (!a.startsWith('_')) for (const yon of ['y', 'd']) t += statSync(dosya(plakaAdresi(a, yon))).size;
   assert.ok(t < 520 * 1024 * 1024, Math.round(t / 1024 / 1024) + ' MB');
 });

@@ -378,7 +378,7 @@ export function rebuildChars() {
 let meRot = 0, yakin = false, surukleniyor = false;
 export function avatarDondur(dx) { meRot += dx * 0.012; surukleniyor = true; }
 export function avatarBirak() { surukleniyor = false; }
-export function avatarYakin(v) { yakin = v === undefined ? !yakin : v; return yakin; }
+export function avatarYakin(v) { yakin = v === undefined ? !yakin : v; F.fotoYakin(yakin); return yakin; }
 
 // Kalite: piksel yoğunluğu, gölge çözünürlüğü, post-processing.
 export function setKalite(k) {

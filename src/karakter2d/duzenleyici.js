@@ -87,7 +87,7 @@ function avatarGalerisi() {
     if (!A.yaslar.includes(yas)) b.classList.add('soluk');
     if (fotoAktif()) {
       // fotogerçekçi biçimde galeri, oyundaki görüntünün kendisinden (baş ve omuzlar)
-      const r = document.createElement('i'); r.className = 'avfoto'; r.style.backgroundImage = 'url("./foto/kisi/oyuncu.' + id + '/gun/g1000.webp")'; b.appendChild(r);
+      const r = document.createElement('i'); r.className = 'avfoto'; r.style.backgroundImage = 'url("./foto/kisi/oyuncu.' + id + '/kart.webp")'; b.appendChild(r);
     } else {
       const img = document.createElement('img'); img.src = './insan/' + id + '/onizleme.webp'; img.alt = ''; img.loading = 'lazy'; img.width = 72; img.height = 96;
       b.appendChild(img);

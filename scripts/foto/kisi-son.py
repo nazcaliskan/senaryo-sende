@@ -16,11 +16,12 @@ from PIL import Image, ImageFilter
 
 KAYNAK, HEDEF = sys.argv[1], sys.argv[2]
 SADECE = set(sys.argv[3:])
-BOYLAR = (1000, 1600)
+BOYLAR0 = (1000, 1600)   # eski tam boy görüntüler (1. tur)
+YENI_BOY = tuple(int(x) for x in os.environ.get('SON_BOYLAR', '2048').split(','))   # 2. tur: uyluktan yukarı kadraj
 DURUMLAR = ('0', 'k', 'y', 'a')
 IFADELER = ('notr', 'gulumse', 'kahkaha', 'uzgun', 'kizgin', 'saskin', 'endiseli', 'utangac')
 BILDIRIM = os.path.join(os.path.dirname(HEDEF.rstrip('/')), 'kisi.json')
-Q_GOVDE, Q_BAS = 84, 88
+Q_GOVDE, Q_BAS = 80, 80
 
 
 def fark_maskesi(a, b, alfa):
@@ -58,7 +59,7 @@ def kaydet(im, yol, q):
     return os.path.getsize(yol)
 
 
-def aile_isle(kl, out, B, ifadeler):
+def aile_isle(kl, out, B, ifadeler, BOYLAR):
     os.makedirs(out, exist_ok=True)
     govde = Image.open(os.path.join(kl, 'govde.png')).convert('RGBA'); G0 = np.asarray(govde)
     G = G0.copy(); G[..., :3] = netlik(G0[..., :3], G0[..., 3]).astype(np.uint8); govde = Image.fromarray(G, 'RGBA')
@@ -120,7 +121,24 @@ def aile_isle(kl, out, B, ifadeler):
 
 try: bildirim = json.load(open(BILDIRIM))
 except Exception: bildirim = {}
+def kart(kl, out, B):
+    """Avatar galerisi için baş ve omuzlar (3:4, 180×240): gün ışığı gövdesinden, gözlerin çevresinde."""
+    yol = os.path.join(kl, 'gun', 'govde.png')
+    if not os.path.exists(yol): return
+    im = Image.open(yol).convert('RGBA'); ppm = B['h'] / (B['kadraj'][1] - B['kadraj'][0])
+    gx, gy = B['goz']; w = 0.42 * ppm; h = w * 4 / 3; y0 = gy - 0.2 * ppm
+    k = im.crop((round(gx - w / 2), round(y0), round(gx + w / 2), round(y0 + h))).resize((180, 240), Image.LANCZOS)
+    zemin = Image.new('RGBA', k.size, (46, 42, 50, 255)); zemin.alpha_composite(k)
+    zemin.convert('RGB').save(os.path.join(out, 'kart.webp'), 'WEBP', quality=82, method=6)
+
+
 klasorler = sorted(glob.glob(os.path.join(KAYNAK, '*', 'bilgi.json')))
+if os.environ.get('SON_KART'):   # yalnızca galeri kartları (eski ya da yeni çizimlerden)
+    for bj in klasorler:
+        kl = os.path.dirname(bj); B = json.load(open(bj)); kim = B['kimlik']
+        if kim.startswith('oyuncu.') and (not SADECE or kim in SADECE or any(kim.startswith(x) for x in SADECE)):
+            os.makedirs(os.path.join(HEDEF, kim), exist_ok=True); kart(kl, os.path.join(HEDEF, kim), B)
+    sys.exit(0)
 for bj in klasorler:
     kl = os.path.dirname(bj); B = json.load(open(bj)); kim = B['kimlik']
     if SADECE and kim not in SADECE and not any(kim.startswith(s) for s in SADECE): continue
@@ -130,29 +148,35 @@ for bj in klasorler:
     ifadeler = [i for i in IFADELER if all(os.path.exists(os.path.join(ka, '%s_%s.png' % (i, d))) for d in DURUMLAR)]
     if not ifadeler: continue
     out = os.path.join(HEDEF, kim); os.makedirs(out, exist_ok=True)
+    yeni = B['kadraj'][0] > 0.2
+    BOYLAR = tuple(b for b in YENI_BOY if b <= B['h']) if yeni else BOYLAR0
     enb = {b: 0 for b in BOYLAR}
     for aile in aileler:
-        W, H, toplam, dik = aile_isle(os.path.join(kl, aile), os.path.join(out, aile), B, ifadeler)
+        W, H, toplam, dik = aile_isle(os.path.join(kl, aile), os.path.join(out, aile), B, ifadeler, BOYLAR)
         for b in BOYLAR: enb[b] = max(enb[b], toplam[b])
     toplam = enb
     pozlar = ['A'] + (['B'] if os.path.exists(os.path.join(ka, 'govdeB.png')) else [])
     # oyuncu avatarı: boyama maskesi (kayıpsız) ve bildirimde işaret
     maske = os.path.exists(os.path.join(kl, 'maske.png'))
+    if kim.startswith('oyuncu.'): kart(kl, out, B)
     if maske:
         mk = Image.open(os.path.join(kl, 'maske.png')).convert('RGB'); W, H = mk.size
         for boy in BOYLAR:
             mm = mk if boy == H else mk.resize((round(W * boy / H), boy), Image.LANCZOS)
             mm.save(os.path.join(out, 'm%d.webp' % boy), 'WEBP', lossless=True, method=6)
+    # eski dosyalar (başka boyda) silinir (yenileri yazıldıktan sonra)
+    for kok_, _, fs in os.walk(out):
+        for f in fs:
+            if f.endswith('.webp') and f != 'kart.webp' and not any(f.endswith('%d.webp' % b) for b in BOYLAR): os.remove(os.path.join(kok_, f))
     import zlib
     v = 0
     for kok_, _, fs in sorted(os.walk(out)):
         for f in sorted(fs): v = zlib.crc32(open(os.path.join(kok_, f), 'rb').read(), v)
     bildirim[kim] = {'v': '%08x' % v, 'w': W, 'h': H, 'bas': B['bas'], 'goz': B['goz'], 'tepe': B['tepe'], 'kalca': B['kalca'], 'ifade': ifadeler, 'aileler': aileler, 'pozlar': pozlar, 'ayak': B.get('ayak'),
+                     'boylar': list(BOYLAR), 'kadraj': B['kadraj'], 'kameraY': B['kameraY'],
                      'kb': {str(b): round(toplam[b] / 1024) for b in BOYLAR}, **({'maske': 1} if maske else {}), 'dik': {str(b): [dik[b][d] for d in DURUMLAR] for b in BOYLAR}}
     print(kim, {b: '%d KB' % (toplam[b] / 1024) for b in BOYLAR}, flush=True)
-kamera = None
-for bj in klasorler[:1]:
-    B = json.load(open(bj)); kamera = {'kameraY': B['kameraY'], 'kadraj': B['kadraj'], 'lens': B['lens'], 'uzak': B['uzak'], 'don': B['don']}
-bildirim['_kamera'] = kamera or bildirim.get('_kamera')
+# _kamera: kadrajı bildirilmemiş (eski) görüntülerin ortak kamerası; değişmez
+bildirim['_kamera'] = bildirim.get('_kamera') or {'kameraY': 1.6, 'kadraj': [-0.06, 2.0], 'lens': 65.0, 'uzak': 5.58, 'don': 25}
 json.dump(dict(sorted(bildirim.items())), open(BILDIRIM, 'w'), separators=(',', ':'))
 print('bildirim', BILDIRIM, len(bildirim) - 1)

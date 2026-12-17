@@ -15,7 +15,7 @@ import { agizBilgi, ara as agizAra, AGIZ } from '../../karakter2d/konusma.js';
 import { okumaKonumu, konusmaGenligi } from '../../audio/anlatici.js';
 import { bolumEsle } from '../../karakter2d/eslem.js';
 import { gorunum3d } from '../../insan/esle3d.js';
-import { bildirimler, kisiBildirim, plakaBildirim, plakaBul, plakaAdresi, kisiBul, kisiKimligi, kisiAdresi, plakaAilesi, DURUMLAR, IFADELER } from './bildirim.js';
+import { bildirimler, kisiBildirim, plakaBildirim, plakaBul, plakaAdresi, kisiBul, kisiKimligi, kisiAdresi, plakaAilesi, DURUMLAR, IFADELER, BOYLAR } from './bildirim.js';
 import { sonrakiMekanlar } from './sonraki.js';
 import { boyaTarifi, boya, maskeIstatistik } from './boya.js';
 import { AVATARLAR } from '../../insan/katalog3d.js';
@@ -117,9 +117,6 @@ function plakaKonum(t, hemen) {
 // Ruh hâlinin karakterlere ek etkisi: [parlaklık çarpanı, ton rengi, ton karışımı] (gece/yağmur soğuk ve karanlık)
 const RUH_TON = { gece: [0.9, '#c4d2ff', 0.18], yagmur: [0.88, '#c8d6f0', 0.18], gergin: [0.92, '#ffc8b4', 0.18], yangin: [0.95, '#ffb070', 0.3],
   hastane: [0.95, '#dceeff', 0.25], sihir: [0.92, '#e0c8ff', 0.3], disko: [0.95, '#ffc8f0', 0.25], safak: [1, '#ffd8b0', 0.25] };
-// sıçrayan ışığın rengi: plakanın baskın tonu neredeyse beyaz; beyazla 'screen' yalnızca sis gibi soldurur, bu yüzden
-// tonun beyazdan sapması büyütülür (sıcak plaka -> doygun sıcak yansıma)
-const doygun = a => '#' + [1, 3, 5].map(i => Math.max(0, Math.round(255 - (255 - parseInt(a.slice(i, i + 2), 16)) * 4)).toString(16).padStart(2, '0')).join('');
 const karis = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
 function tonUygula() {
   if (!kok || !plaka) return;
@@ -159,19 +156,27 @@ function kimlikBul(k) {
   const g = gorunum3d(p, dunya + '.' + k);
   return { kimlik: kisiKimligi(dunya, k), avatar: g.avatar };
 }
-// Görüntü boyu: ekrandaki boy × piksel oranı 1000'i geçerse 1400'lük, yoksa 900'lük
-const boySec = hs => (hs * Math.min(3, devicePixelRatio || 1) > 1150 ? 1600 : 1000);
+// Görüntü boyu: karakterin bildirimindeki boylardan, yakın planda ekranda gereken piksel boyunu (piksel oranı en çok 2)
+// karşılayan en küçüğü; yoksa en büyüğü
+function boySec(bil) {
+  const L = (bil.boylar || BOYLAR).slice().sort((a, b) => a - b), kk = kadrajOf(bil);
+  const gerek = Pyakin() * (kk.Z1 - kk.Z0) * Math.min(2, devicePixelRatio || 1) * 0.85;
+  return L.find(b => b >= gerek) || L[L.length - 1];
+}
 function kutuKimlik(kutu) {
   const B = kisiBildirim(); if (!B) return;
   const kb = kimlikBul(kutu.k); if (!kb) return;
   const kim = kisiBul(B, kb.kimlik, kb.avatar);
   if (!kim) { kutu.kimlik = null; return; }
-  const boy = boySec(Hs()), bil = B[kim];
+  const bil = B[kim], boy = boySec(bil);
   const aileler = bil.aileler || [''], aile = aileler.includes(simdikiAile()) ? simdikiAile() : aileler[0];
   const poz = (bil.pozlar || ['A']).includes(kutu.poz) ? kutu.poz : 'A';
   if (kutu.kimlik === kim && kutu.boy === boy && kutu.aile === aile && kutu.pozY === poz) return;
   const ayniKisi = kutu.kimlik === kim && kutu.boy === boy;
-  if (bil.ayak) kutu.el.style.setProperty('--fayak', (bil.ayak[1] / bil.h * 100).toFixed(2) + '%');
+  // ayak görüntünün içindeyse (eski tam boy görüntüler) temas gölgesi; yeni kadrajda ayak ekranın altında
+  const ayakIc = bil.ayak && bil.ayak[1] < bil.h * 0.99;
+  kutu.el.classList.toggle('ayaksiz', !ayakIc);
+  if (ayakIc) kutu.el.style.setProperty('--fayak', (bil.ayak[1] / bil.h * 100).toFixed(2) + '%');
   kutu.kimlik = kim; kutu.bilgi = bil; kutu.boy = boy; kutu.aile = aile; kutu.pozY = poz; kutu.seritler = {}; kutu.cizDurum = '';
   if (!ayniKisi) kutu.hazir = false;   // aynı kişinin ışık/duruş değişiminde eski görüntü yenisi gelene kadar kalır
   const s = boy / kutu.bilgi.h;
@@ -249,13 +254,12 @@ function ciz(kutu) {
     // mekân ışığı yukarıdan gelir: baştan dizlere doğru hafifçe kararan bir çarpan (stüdyo ışığının düzlüğünü kırar)
     if (!kutu.tonG || kutu.tonG.ton !== ton || kutu.tonG.h !== ch) {
       // açık bir ton (beyazlar %85-90 parlaklıkta kalsın), aşağıya doğru en çok %12 kararma
-      const acik = karis(ton, '#ffffff', 0.45), g = c.createLinearGradient(0, 0, 0, ch), k = koyu(acik, 0.88);
-      g.addColorStop(0, acik); g.addColorStop(0.35, acik); g.addColorStop(1, k);
+      const acik = karis(ton, '#ffffff', 0.55), g = c.createLinearGradient(0, 0, 0, ch), k = koyu(acik, 0.9);
+      g.addColorStop(0, acik); g.addColorStop(0.3, acik); g.addColorStop(1, k);
       kutu.tonG = { ton, h: ch, g };
     }
     c.globalCompositeOperation = 'multiply'; c.fillStyle = kutu.tonG.g; c.fillRect(rx, ry, rw, rh);
-    // plakanın baskın renginden hafif yansıyan ışık (zemin ve duvarlardan sıçrayan): 'screen' ile %8
-    c.globalCompositeOperation = 'screen'; c.globalAlpha = 0.06; c.fillStyle = doygun(plaka.ton0 || ton); c.fillRect(rx, ry, rw, rh); c.globalAlpha = 1;
+    // (2. tur) plakanın renginden 'screen' ile eklenen yansıma kaldırıldı: siyahları griye açıyordu
     c.globalCompositeOperation = 'destination-in'; c.drawImage(kutu.govde, 0, 0, cw, ch);
     c.restore(); c.globalCompositeOperation = 'source-over';
   }
@@ -265,65 +269,79 @@ function ciz(kutu) {
 
 const koyu = (hex, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
 
-// ---------------------------------------------------------------- yerleşim
+// ---------------------------------------------------------------- yerleşim (2. tur: sinematik kadraj)
+// Fiziksel kural: plaka ve karakter aynı göz hizası kamerasıyla (kameraY) çizildi; karakterin göz hizası satırı her
+// zaman plakanın ufkuna oturur. Karakter kameraya yaklaştıkça yalnızca ölçeği büyür (ufuk satırının çevresinde):
+// P = ekranda metre başına piksel. Konuşan orta-yakın planda (bel üstü, yüz büyük), dinleyenler daha geniş planda
+// yanlarda, biraz karanlık ve odak dışı (alan derinliği). Görüntünün alt kenarı (uyluk) hep ekranın altında kalır.
 const kamera = () => (kisiBildirim() && kisiBildirim()._kamera) || { kameraY: 1.6, kadraj: [-0.06, 2.0] };
-const ufukOran = () => { const k = kamera(); return (k.kadraj[1] - k.kameraY) / (k.kadraj[1] - k.kadraj[0]); };
-const ufukY = () => (plaka && plaka.ufukY !== undefined ? plaka.ufukY : H * 0.34);
-// Karakter görüntüsünün ekrandaki boyu: ufuk çizgisi plakanınkiyle aynı satırda; görüntünün alt kenarı (diz hizası,
-// yumuşakça solar) dikey ekranda altyazı şeridinin arkasında (%84), yatayda ekranın altında kalır.
-// Uzun bir kişinin başı (görüntünün üstten %15'i) ekranın üstünden en az %6 aşağıda kalacak kadar küçültülebilir.
-// Karakter görüntüsünün ekrandaki boyu ve yeri: ekran kadrajına göre (görsel roman düzeni) — başın üstü ekranın
-// %20'sinde, ayak tabanı %86'sında (altyazının hemen üstü). Karakter ve plaka aynı göz hizası kamerasıyla çizildiği
-// için perspektif uyumludur; boy karakterin yakınlığını belirler.
-const BAS_ORAN = 0.07;   // görüntüde başın üstü (2 m'lik kadrajda ~1,85 m)
-const ayakOran = () => { const k = kamera(); return k.kadraj[1] / (k.kadraj[1] - k.kadraj[0]); };
-function Hs() { return H * ((dikey ? 0.86 : 0.87) - (dikey ? 0.2 : 0.17)) / (ayakOran() - BAS_ORAN); }
-const ustY = () => H * (dikey ? 0.2 : 0.17) - BAS_ORAN * Hs();
+function kadrajOf(b) {
+  const k = kamera();
+  const kd = (b && b.kadraj) || k.kadraj, ky = (b && b.kameraY) || k.kameraY;
+  return { Z0: kd[0], Z1: kd[1], KY: ky, fu: (kd[1] - ky) / (kd[1] - kd[0]), oran: b && b.w && b.h ? b.w / b.h : 0.6 };
+}
+const ufukY = () => (plaka && plaka.ufukY !== undefined ? plaka.ufukY : H * 0.4);
+// ölçekler (px/m): geniş plan, konuşanın yakın planı
+const Pgenis = () => (dikey ? H * 0.56 : H * 0.6);
+const Pyakin = () => (dikey ? Math.min(H * 0.86, W * 1.95) : H * 0.9);
+const P0 = () => Pgenis();   // kutunun CSS boyu bu ölçekte; diğer ölçekler transform ile
+// görüntünün alt kenarı (yumuşakça solar, style.css .ayaksiz) en az ekranın %93'ünde: altyazı karartmasının içinde
+const Penaz = kk => (H * 0.93 - ufukY()) / Math.max(0.3, kk.KY - kk.Z0);
 
-// Yerleşim planı (karakter2d/sahne2d.js ile aynı mantık): yatay ofset (px), ölçek, katman sırası
 function plan() {
   const n = sahnede.length, out = {};
   if (!n) return out;
   const odak = konusan || (sonKonusan && sahnede.includes(sonKonusan) ? sonKonusan : null);
-  const bw = Hs() * 0.36;   // bir insanın omuz genişliği kadar (görüntü genişliğinin ~%60'ı)
-  if (dikey && n >= 3) {
-    if (odak) {
-      const digerleri = sahnede.filter(k => k !== odak), m = digerleri.length, solN = Math.ceil(m / 2);
-      const sol = digerleri.slice(0, solN).reverse(), sag = digerleri.slice(solN);
-      out[odak] = { x: 0, s: konusan ? 1.02 : 0.99, z: 10 };
-      for (const [liste, yon] of [[sol, -1], [sag, 1]]) liste.forEach((k, j) => { out[k] = { x: yon * W * (0.4 + j * 0.14), s: 0.95 - j * 0.02, z: 6 - j }; });
-    } else {
-      const ara = W * 0.8 / (n - 1);
-      sahnede.forEach((k, i) => { out[k] = { x: (i - (n - 1) / 2) * ara, s: 0.96, z: 5 - Math.abs(i - (n - 1) / 2) }; });
-    }
+  const yan = i => (n === 1 ? 0 : i < (n - 1) / 2 ? -1 : i > (n - 1) / 2 ? 1 : 0);
+  if (odak) {
+    const oi = sahnede.indexOf(odak), oy = yan(oi) || (n > 1 ? -1 : 0);
+    const P = konusan ? Pyakin() : Pyakin() * 0.9;
+    out[odak] = { x: oy * W * (dikey ? 0.1 : 0.12), P, z: 10, rol: konusan ? 'konusan' : '' };
+    const sol = [], sag = [];
+    sahnede.forEach((k, i) => { if (k === odak) return; (yan(i) < 0 || (yan(i) === 0 && oy > 0) ? sol : sag).push(k); });
+    if (oy < 0 && !sag.length && sol.length) sag.push(sol.pop());
+    if (oy > 0 && !sol.length && sag.length) sol.push(sag.shift());
+    sol.reverse();
+    for (const [liste, y] of [[sol, -1], [sag, 1]]) liste.forEach((k, j) => {
+      out[k] = { x: y * W * (dikey ? 0.4 + j * 0.13 : 0.3 + j * 0.14), P: Pgenis() * (1 - j * 0.04), z: 6 - j, rol: konusan ? 'sessiz' : '' };
+    });
     return out;
   }
-  const ara = dikey ? W * (n <= 2 ? 0.6 : 0.36) : Math.min(bw * (n <= 2 ? 1.6 : 1.2), W * 0.82 / Math.max(1, n));
-  sahnede.forEach((k, i) => {
-    const ben = konusan === k;
-    out[k] = { x: (i - (n - 1) / 2) * ara, s: ben ? 1.03 : konusan ? 0.97 : 1, z: ben ? 10 : 5 - Math.abs(i - (n - 1) / 2) };
-  });
+  const ara = n === 1 ? 0 : dikey ? (n === 2 ? W * 0.5 : W * 0.72 / (n - 1)) : Math.min(W * 0.26, W * 0.8 / (n - 1));
+  const Pk = Pgenis() * (n === 1 ? 1.25 : n === 2 ? 1.02 : dikey ? 0.9 - Math.min(0.12, (n - 3) * 0.04) : 0.98);
+  sahnede.forEach((k, i) => { out[k] = { x: (i - (n - 1) / 2) * ara, P: Pk * (1 - Math.abs(i - (n - 1) / 2) * (dikey && n >= 3 ? 0.04 : 0)), z: 5 - Math.abs(i - (n - 1) / 2), rol: '' }; });
   return out;
+}
+// Kutunun boyutu (CSS px, P0 ölçeğinde) ve dönüşümü: göz hizası satırı ufukta, ölçek P/P0
+function kutuBoyut(kutu) {
+  const kk = kadrajOf(kutu.bilgi), h = (kk.Z1 - kk.Z0) * P0(), w = h * kk.oran;
+  if (kutu._bh !== h || kutu._bw !== w) {
+    kutu._bh = h; kutu._bw = w;
+    kutu.el.style.width = w.toFixed(1) + 'px'; kutu.el.style.height = h.toFixed(1) + 'px';
+    kutu.el.style.setProperty('--fu', (kk.fu * 100).toFixed(2) + '%');
+  }
+  return { kk, h, w };
+}
+function donusum(kutu, x, P) {
+  const { kk, h, w } = kutuBoyut(kutu);
+  P = Math.max(P, Penaz(kk));
+  return `translate3d(${(W / 2 + x - w / 2).toFixed(1)}px,${(ufukY() - kk.fu * h).toFixed(1)}px,0) scale(${(P / P0()).toFixed(4)})`;
 }
 function yerlestir(boyutDegisti) {
   if (!kok) return;
-  const hs = Hs(), ws = hs * 0.6, u = ufukOran(), uy = ufukY();
-  kadroK.style.setProperty('--fh', hs.toFixed(1) + 'px'); kadroK.style.setProperty('--fw', ws.toFixed(1) + 'px');
-  kadroK.style.setProperty('--fu', (u * 100).toFixed(2) + '%');
   const yer = plan();
   for (const [k, kutu] of Object.entries(kutular)) {
     if (k === '__oyuncu') continue;
     if (boyutDegisti) kutuKimlik(kutu);
-    const y = yer[k], gor = !!y && !!kutu.kimlik, el = kutu.el;
+    const y = yer[k], gor = !!y && !!kutu.kimlik && !!kutu.bilgi, el = kutu.el;
     if (gor) {
-      const ben = konusan === k;
-      const tf = `translate3d(${(W / 2 + y.x - ws / 2).toFixed(1)}px,${ustY().toFixed(1)}px,0) scale(${y.s.toFixed(3)})`;
-      girCik(kutu, tf, y.x, true);
+      el.style.transformOrigin = '';
+      girCik(kutu, donusum(kutu, y.x, y.P), y.x, true);
       el.style.zIndex = y.z;
       // kenardakiler ortaya bakar: görüntü sağa bakar; sağda duran aynalanır
       const ayna = y.x > W * 0.04;
       if (ayna !== kutu.ayna) { kutu.ayna = ayna; kutu.ic.classList.toggle('ayna', ayna); }
-      el.classList.toggle('konusan', ben); el.classList.toggle('sessiz', !!konusan && !ben);
+      el.classList.toggle('konusan', y.rol === 'konusan'); el.classList.toggle('sessiz', y.rol === 'sessiz');
       kutu.x = y.x;
     } else if (kutu.gor) { girCik(kutu, null, kutu.x, false); el.classList.remove('konusan', 'sessiz'); }
     el.classList.toggle('gizli', !gor); kutu.gor = gor;
@@ -331,19 +349,26 @@ function yerlestir(boyutDegisti) {
   const o = kutular.__oyuncu;
   if (o) {
     if (boyutDegisti) kutuKimlik(o);
-    const gor = !!oyuncuMod && !!o.kimlik;
+    const gor = !!oyuncuMod && !!o.kimlik && !!o.bilgi;
     if (gor && oyuncuMod === 'duzenle') {
-      // avatar düzenleyicisi: kişi, panelin kapatmadığı alana (dikeyde üstü, yatayda solu) baştan dize sığdırılır
+      // avatar düzenleyicisi: kişi, panelin kapatmadığı alana (dikeyde üstü, yatayda solu) baştan uyluğa sığdırılır
       const kart = doc.querySelector('#profil .pcard'), r = kart ? kart.getBoundingClientRect() : null;
       const alan = r && r.width ? (dikey || W <= 820 ? { x: 0, y: 54, w: W, h: Math.max(H * 0.28, r.top - 58) } : { x: 0, y: 56, w: Math.max(W * 0.4, r.left - 10), h: H - 60 }) : { x: 0, y: 0, w: W, h: H };
-      const he = alan.h / 0.96, we = he * 0.6, sc = he / hs;
+      const { kk, h, w } = kutuBoyut(o);
+      // başın üstü (kadrajın üstünden ~6 cm aşağı) alanın üstüne, alt kenar alanın altına; "Yüze yaklaş": baş ve
+      // omuzlar (göz hizasının 22 cm üstünden 30 cm altına) alana sığar
+      const B = o.bilgi, ppm = B.h / (kk.Z1 - kk.Z0), gy = B.goz ? B.goz[1] / B.h : kk.fu;
+      const ust = oyuncuYakin ? Math.max(0, gy - 0.24 * ppm / B.h) : Math.max(0, kk.Z1 - 1.92) / (kk.Z1 - kk.Z0);
+      const alt = oyuncuYakin ? Math.min(1, gy + 0.3 * ppm / B.h) : 1;
+      const sc = Math.min(alan.h / (h * (alt - ust)), oyuncuYakin ? 99 : alan.w * 0.98 / w);
+      const gx = oyuncuYakin && B.goz ? B.goz[0] / B.w : 0.5;
       o.el.style.transformOrigin = '0 0';
-      girCik(o, `translate3d(${(alan.x + alan.w / 2 - we / 2).toFixed(1)}px,${(alan.y - 0.03 * he).toFixed(1)}px,0) scale(${sc.toFixed(4)})`, 0, true);
+      girCik(o, `translate3d(${(alan.x + alan.w / 2 - w * sc * gx).toFixed(1)}px,${(alan.y - ust * h * sc).toFixed(1)}px,0) scale(${sc.toFixed(4)})`, 0, true);
       o.el.style.zIndex = 30;
     } else if (gor) {
       o.el.style.transformOrigin = '';
-      const karar = oyuncuMod === 'karar', x = karar ? -W / 2 + ws * (dikey ? 0.2 : 0.42) : 0, s = karar ? 0.97 : 1;
-      girCik(o, `translate3d(${(W / 2 + x - ws / 2).toFixed(1)}px,${ustY().toFixed(1)}px,0) scale(${s})`, karar ? -1 : 0, true);
+      const karar = oyuncuMod === 'karar', x = karar ? -W * (dikey ? 0.3 : 0.3) : 0;
+      girCik(o, donusum(o, x, karar ? Pgenis() * 1.02 : Pgenis() * 1.2), karar ? -1 : 0, true);
       o.el.style.zIndex = karar ? 20 : '';
       o.istek = karar ? varsayilan(curMood) : oyuncuIfadeAd;
     } else if (o.gor) girCik(o, null, -1, false);
@@ -415,6 +440,8 @@ export function fotoOyuncu(p) {
   o_.style.setProperty('--fboy', oyuncuGor ? String(oyuncuGor.olcek || 1) : '1'); o_.style.setProperty('--fen', oyuncuGor ? String(oyuncuGor.en || 1) : '1');
   kutuKimlik(kutular.__oyuncu); yerlestir();
 }
+let oyuncuYakin = false;
+export function fotoYakin(v) { oyuncuYakin = !!v; yerlestir(); }
 export function fotoOyuncuIfade(ad) { oyuncuIfadeAd = ad || 'gulumse'; if (kutular.__oyuncu && oyuncuMod !== 'karar') kutular.__oyuncu.istek = oyuncuIfadeAd; }
 // Aynı mekânda yeni sahne: plaka hafifçe yana kayar (kamera kayması yerine)
 export function fotoKameraKay() { if (plaka && !azHareket()) { plaka.yonX = -plaka.yonX; plaka.t0 = performance.now() / 1000 - 6; } }

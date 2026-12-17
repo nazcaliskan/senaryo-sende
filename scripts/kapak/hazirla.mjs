@@ -52,9 +52,12 @@ for (const w of WORLDS) {
     for (const [a, x] of Object.entries(kp.morf || {})) morf[a] = (morf[a] || 0) + x;
     // renk değiştirme (oyundaki malzeme.js ile aynı): [hedef doğrusal RGB, özgün ortalama parlaklık] ya da null
     const boya = (h, r) => (h ? [lin(h), luma(lin(r || '#808080'))] : null);
-    const tenCarp = g.ten ? lin(g.ten).map((x, i) => x / Math.max(lin(ref.ten)[i], 0.01)) : null;
+    // ten: oyundaki fotogerçekçi karakterlerle aynı (scripts/foto/kisi-hazirla.mjs tenCarpan): 2D ten, avatarın özgün
+    // tenine yarı yarıya, açığa doğru neredeyse hiç; buğday/zeytin için hafif sıcak
+    const tenCarp = g.ten ? lin(g.ten).map((x, i) => x / Math.max(lin(ref.ten)[i], 0.01))
+      : /^#[0-9a-f]{6}$/i.test(p.ten || '') ? lin(p.ten).map((x, i) => Math.min(1.03, Math.max(0.6, Math.sqrt(x / Math.max(lin(ref.ten)[i], 0.01)) * 0.94)) * [1.0, 0.965, 0.9][i]) : null;
     kisiler.push({
-      ...kp, ad: (w.cast && w.cast[kp.k] && w.cast[kp.k].ad) || kp.k, cins: g.cins, avatar: g.avatar, olcek: g.olcek, en: g.en, morf,
+      ...kp, kimlik: w.id + '.' + kp.k, yas: g.yas, ad: (w.cast && w.cast[kp.k] && w.cast[kp.k].ad) || kp.k, cins: g.cins, avatar: g.avatar, olcek: g.olcek, en: g.en, morf,
       glb: await avatarGlb(g.avatar),
       doku: { bas: d('bas'), bas_n: d('bas_n'), govde: d('govde'), govde_n: A.normal.includes('govde') ? d('govde_n') : null, sac: A.malz.includes('sac') ? d('sac') : null,
         maske_bas: d('maske_bas'), maske_govde: d('maske_govde'), ek: Object.fromEntries(A.ek.map(e => [e, [d(e), A.normal.includes(e) ? d(e + '_n') : null]])) },

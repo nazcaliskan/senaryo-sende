@@ -54,8 +54,12 @@ rig.rotation_euler = (0, 0, math.radians(DON))   # karakterin önü -Y; +Z dön�
 up()
 
 # ---------------------------------------------------------------- kamera (bütün karakterlerde aynı)
-W0, H0 = 960, 1600
-Z0, Z1 = -0.06, 2.0                          # kadrajın alt/üst kenarı (m, karakterin durduğu düzlemde): tam boy
+# Kadraj (2. tur): uyluk ortasından başın üstüne (sinematik orta plan; oyun konuşanı yakın planda büyütür). Piksel/metre
+# yüksek: yüz ~300 px. Eski tam boy kadraj: FOTO_KADRAJ=-0.06,2.0 FOTO_PPM=777
+Z0, Z1 = [float(x) for x in os.environ.get('FOTO_KADRAJ', '0.5,1.96').split(',')]
+PPM = float(os.environ.get('FOTO_PPM', '1400'))
+GEN = float(os.environ.get('FOTO_GEN', '1.05'))   # kadraj genişliği (m)
+H0 = int(round((Z1 - Z0) * PPM / 8) * 8); W0 = int(round(GEN * PPM / 8) * 8)
 LENS = 65.0
 cam = bpy.data.objects.new('kamera', bpy.data.cameras.new('kamera')); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.lens = LENS; cam.data.sensor_fit = 'VERTICAL'; cam.data.sensor_height = 24.0
@@ -75,17 +79,32 @@ def kollar_ab(b):
     kl, kr = K.get('kol_l', 'serbest'), K.get('kol_r', 'serbest')
     if not b: return {'l': kl, 'r': kr}
     x = IKINCI.get(K.get('poz'), ('cep', 'serbest')); return {'l': x[0], 'r': x[1]}
+# Gençlerde ikinci duruş kimi zaman elde telefon (kimliğin özetiyle, sabit)
+def _ozet(x):
+    h = 2166136261
+    for ch in x: h = ((h ^ ord(ch)) * 16777619) & 0xffffffff
+    return h
+if K.get('yas') == 'genc' and K.get('poz') in ('serbest', 'onde', 'kalca') and _ozet(K['kimlik']) % 2 == 0 or os.environ.get('FOTO_TELEFON'):
+    IKINCI[K.get('poz')] = ('serbest', 'telefon') if K.get('poz') != 'kalca' else ('kalca', 'telefon')
+TELEFON = [None]
 def poz_kur(b=False):
+    if TELEFON[0]: bpy.data.objects.remove(TELEFON[0]); TELEFON[0] = None
     for pbn in rig.pose.bones: pbn.matrix_basis.identity()
     up()
     kontrapost(rig, 1.4)
-    kollar_uygula(rig, kollar_ab(b))
+    kol = kollar_ab(b)
+    kollar_uygula(rig, kol)
+    for s_ in ('l', 'r'):
+        if kol[s_] == 'telefon': TELEFON[0] = telefon_kur(rig, s_)
     bak(rig, Vector(cam.location) + Vector((0.35, 0, 0.0)), 0.8, True, Vector(cam.location) + Vector((0.4, 0, 0.0)))
     up()
 poz_kur(False)
 # saçın küresel normal merkezi: gözlerin biraz arkası ve üstü (kafatasının ortası)
 _g = (bas_noktasi(rig, 'eye_l') + bas_noktasi(rig, 'eye_r')) / 2
 sac_merkez(meshler, tuple(_g - kemik_ileri(rig, 'head') * 0.075 * rig.scale[2] + Vector((0, 0, 0.03 * rig.scale[2]))))
+if os.environ.get('FOTO_SAC2', '1') == '1':
+    sac_kenar_yaz(meshler)
+    if os.environ.get('FOTO_TELLER', '1') == '1': sac_telleri(meshler, K)
 
 if os.environ.get('FOTO_EK'): exec(open(os.environ['FOTO_EK']).read())   # geliştirme: ek betik
 SK = sekil_anahtarlari(meshler)
@@ -116,7 +135,7 @@ def isik(ad, grup, aci, yuk_, uzak, guc, boyut, hedef_z=1.45, boyY=None, yansima
     return o
 # açı: 0 kameradan, artı: ekranın sağı. Anahtar ışık karakterin baktığı yandan (ekranın sağı, yukarıdan): yüzün görünen
 # yarısı aydınlık, öbür yarısı ve gövdenin arkası gölgede (dolgu zayıf).
-isik('anahtar', 'anahtar', 42, 32, 2.6, 160, 1.0, 1.6, 1.3)
+isik('anahtar', 'anahtar', float(os.environ.get('FOTO_ANAHTAR', '60')), 34, 2.6, 160, 1.0, 1.6, 1.3)
 isik('parilti', 'anahtar', 25, 18, 2.0, 18, 0.25, 1.62, yansima=True)            # gözlerde parıltı (catchlight)
 isik('tepe', 'tepe', 10, 72, 2.4, 140, 1.6, 1.4, 1.6)
 isik('dolgu', 'dolgu', -50, 10, 3.2, 60, 2.4, 1.2)
@@ -138,12 +157,13 @@ wl.new(bg.outputs[0], wo.inputs[0])
 
 # Işık aileleri: grup -> (güç, renk). Renkler doğrusal; güçler grupların çizimdeki gücüne çarpan.
 AILE = {
-    'sicak': {'anahtar': (1.0, (1.0, 0.80, 0.58)), 'tepe': (0.5, (1.0, 0.86, 0.66)), 'dolgu': (0.25, (1.0, 0.9, 0.8)),
+    'sicak': {'anahtar': (1.0, (1.0, 0.85, 0.68)), 'tepe': (0.5, (1.0, 0.88, 0.72)), 'dolgu': (0.25, (1.0, 0.92, 0.84)),
               'kenar_sol': (0.6, (1.0, 0.72, 0.42)), 'kenar_sag': (0.35, (1.0, 0.8, 0.6)), 'ortam': (0.5, (1.0, 0.85, 0.7))},
     'soguk': {'anahtar': (0.28, (0.62, 0.75, 1.0)), 'tepe': (0.08, (0.8, 0.85, 1.0)), 'dolgu': (0.06, (0.6, 0.7, 1.0)),
               'kenar_sol': (1.6, (0.5, 0.7, 1.0)), 'kenar_sag': (0.9, (1.0, 0.7, 0.42)), 'ortam': (0.18, (0.55, 0.68, 1.0))},
-    'gun':   {'anahtar': (1.05, (1.0, 0.97, 0.92)), 'tepe': (0.35, (0.95, 0.97, 1.0)), 'dolgu': (0.45, (0.85, 0.9, 1.0)),
-              'kenar_sol': (0.45, (1.0, 0.98, 0.95)), 'kenar_sag': (0.45, (1.0, 0.98, 0.95)), 'ortam': (0.65, (0.85, 0.9, 1.0))},
+    # 2. tur: gün ailesi biraz kısık ve ılık (yüzler beyaza kaçıyordu), dolgu daha zayıf (hacim)
+    'gun':   {'anahtar': (0.9, (1.0, 0.95, 0.88)), 'tepe': (0.3, (0.97, 0.97, 1.0)), 'dolgu': (0.32, (0.9, 0.93, 1.0)),
+              'kenar_sol': (0.4, (1.0, 0.98, 0.95)), 'kenar_sag': (0.4, (1.0, 0.98, 0.95)), 'ortam': (0.5, (0.9, 0.93, 1.0))},
 }
 AILELER = list(AILE)
 # ---------------------------------------------------------------- çizim ayarları
@@ -170,8 +190,9 @@ r.use_compositing = False; r.use_sequencer = False
 # Birleştirme sahnesi (yalnızca compositor; nesnesiz, kamera gerekmez): EXR'deki ışık gruplarını OIDN'den geçirir,
 # her aile için ağırlıklı toplar, alfayı koyar ve AgX ile PNG yazar.
 BS = bpy.data.scenes.new('birlestir'); BS.use_nodes = True
-BS.view_settings.view_transform = 'AgX'; BS.view_settings.look = 'AgX - Medium High Contrast'
-BS.view_settings.exposure = float(os.environ.get('FOTO_POZ', '0.25'))
+BS.view_settings.view_transform = os.environ.get('FOTO_VT', 'Khronos PBR Neutral')
+BS.view_settings.look = os.environ.get('FOTO_LOOK', 'None')
+BS.view_settings.exposure = float(os.environ.get('FOTO_POZ', '-1.45'))
 BS.render.image_settings.file_format = 'PNG'
 def birlestir(exr, ad):
     img = bpy.data.images.load(exr); w, h = img.size
@@ -253,9 +274,14 @@ def ciz(ad, sinir=None):
     print('CIZILDI', ad, round(time.time() - t, 1), 's', flush=True)
 
 karisim(IFADE['notr'])
+if os.environ.get('FOTO_TEST') == 'B':
+    poz_kur(True); ciz('govdeB'); sys.exit(0)
+if os.environ.get('FOTO_TEST') == 'bas':   # geliştirme: yalnızca baş ve omuzlar
+    ciz('portre', dikdortgen((-0.3, 0.3), (-0.45, 0.2))); sys.exit(0)
 if not os.environ.get('FOTO_SADECE_BAS'): ciz('govde')
 ifadeler = SADECE or list(IFADE)
-ORNEK_BAS = int(os.environ.get('FOTO_BAS_ORNEK', 64))
+if os.environ.get('FOTO_TEST'): ifadeler = []
+ORNEK_BAS = int(os.environ.get('FOTO_BAS_ORNEK', 56))
 for ifd in ifadeler:
     for dk, dd in DURUM.items():
         m = dict(IFADE[ifd])
@@ -264,13 +290,13 @@ for ifd in ifadeler:
         sc.cycles.samples = ORNEK_BAS
         ciz('%s_%s' % (ifd, dk), BAS if dk == '0' else GOZ if dk == 'k' else AGIZ)
 # ikinci duruş (yalnızca gövde; baş kareleri ortak). Oyuncu avatarlarında tek duruş.
-if not K['kimlik'].startswith('oyuncu.') and not os.environ.get('FOTO_SADECE_BAS'):
+if not K['kimlik'].startswith('oyuncu.') and not os.environ.get('FOTO_SADECE_BAS') and not os.environ.get('FOTO_TEST'):
     karisim(IFADE['notr']); sc.cycles.samples = ORNEK
     poz_kur(True); ciz('govdeB')
     poz_kur(False)
 # Oyuncu avatarları: boyama maskesi (düzenleyicide ten/saç/giysi rengi tarayıcıda değiştirilebilsin). R = deri, G = saç,
 # B = giysi (üst 1.0, alt 0.5). Işıksız yayım malzemeleriyle, nötr ifadede, gövde görüntüsüyle aynı kadraj.
-if K['kimlik'].startswith('oyuncu.') or os.environ.get('FOTO_MASKE'):
+if (K['kimlik'].startswith('oyuncu.') or os.environ.get('FOTO_MASKE')) and not os.environ.get('FOTO_TEST'):
     karisim(IFADE['notr'])
     def maske_mat(eski, tur):
         m = bpy.data.materials.new('maske_' + eski.name); t = Agac(m)

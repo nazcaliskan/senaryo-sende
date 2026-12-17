@@ -39,11 +39,22 @@ async function avatarGlb(id) {
 // 3D duruş -> görüntüdeki kol duruşu (kapak.py ile aynı adlar): [sol kol, sağ kol]
 const KOLLAR = { serbest: ['serbest', 'serbest'], onde: ['onde', 'onde'], cep: ['cep', 'serbest'], kalca: ['kalca', 'serbest'], kavus: ['kavus', 'kavus'] };
 
-async function tarif(kimlik, g, ad) {
+// Ten çeşitliliği (2. tur): hikâye karakterinin 2D teni (Türkiye yelpazesi: buğday, esmer, koyu) avatarın özgün tenine
+// yarı yarıya yaklaştırılır (doğrusal ışıkta kanal başına çarpan, kök alınarak yumuşatılır, sınırlı). Renk değiştirmesi
+// açıkça verilmiş (oyuncu) ya da 2D teni olmayan karakterlerde özgün ten kalır.
+const tenCarpan = (ten2d, refTen) => {
+  if (!ten2d || !/^#[0-9a-f]{6}$/i.test(ten2d)) return null;
+  const a = lin(ten2d), b = lin(refTen);
+  // açığa doğru neredeyse hiç (soluk balmumu görünümü olmasın), koyuya doğru serbest; Rocketbox derileri pembeye
+  // çalar: buğday/zeytin tonu için hafif sıcak (yeşil ve mavi biraz az)
+  const SICAK = [1.0, 0.965, 0.9];
+  return a.map((x, i) => Math.min(1.03, Math.max(0.6, Math.sqrt(x / Math.max(b[i], 0.01)) * 0.94)) * SICAK[i]);
+};
+async function tarif(kimlik, g, ad, ten2d) {
   const A = AVATARLAR[g.avatar], ref = A.ref;
   const d = a => path.join(KOK, 'public/insan', g.avatar, a + '.webp');
   const boya = (h, r) => (h ? [lin(h), luma(lin(r || '#808080'))] : null);
-  const tenCarp = g.ten ? lin(g.ten).map((x, i) => x / Math.max(lin(ref.ten)[i], 0.01)) : null;
+  const tenCarp = g.ten ? lin(g.ten).map((x, i) => x / Math.max(lin(ref.ten)[i], 0.01)) : tenCarpan(ten2d, ref.ten);
   const [kl, kr] = KOLLAR[g.poz] || KOLLAR.serbest;
   return {
     kimlik, ad, cins: g.cins, yas: g.yas, avatar: g.avatar, olcek: g.olcek, en: g.en, poz: g.poz, kol_l: kl, kol_r: kr,
@@ -55,14 +66,14 @@ async function tarif(kimlik, g, ad) {
 }
 
 const liste = [];
-const yaz = async (kimlik, g, ad) => {
+const yaz = async (kimlik, g, ad, ten2d) => {
   if (SUZ.length && !SUZ.some(s => kimlik.startsWith(s))) return;
-  fs.writeFileSync(path.join(OUT, 'tarif', kimlik + '.json'), JSON.stringify(await tarif(kimlik, g, ad), null, 1));
+  fs.writeFileSync(path.join(OUT, 'tarif', kimlik + '.json'), JSON.stringify(await tarif(kimlik, g, ad, ten2d), null, 1));
   liste.push(kimlik);
 };
 for (const w of WORLDS) {
   const esle = hikayeEsle(w);
-  for (const k of Object.keys(esle)) await yaz(w.id + '.' + k, gorunum3d(esle[k], w.id + '.' + k), (w.cast && w.cast[k] && w.cast[k].ad) || k);
+  for (const k of Object.keys(esle)) await yaz(w.id + '.' + k, gorunum3d(esle[k], w.id + '.' + k), (w.cast && w.cast[k] && w.cast[k].ad) || k, esle[k].ten);
 }
 for (const av of Object.keys(AVATARLAR).sort()) await yaz('oyuncu.' + av, gorunum3d({ cins: AVATARLAR[av].cins, av3: av, poz: 'serbest' }, 'oyuncu'), av);
 fs.writeFileSync(path.join(OUT, 'liste.json'), JSON.stringify(liste));

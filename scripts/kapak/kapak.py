@@ -11,6 +11,8 @@
 # KAPAK_ALTBOL (alt bölme uygulanacak parça türleri), KAPAK_AZAMI_ORNEK, KAPAK_BLEND (.blend kaydet), KAPAK_DEBUG.
 import bpy, sys, os, json, math, random
 from mathutils import Vector, Matrix, Quaternion, Euler
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'foto'))
+import insan_bl as IB
 
 ARG = sys.argv[sys.argv.index('--') + 1:]
 TARIF = json.load(open(ARG[0]))
@@ -198,10 +200,13 @@ def kisi_kur(kisi):
                 if a in kb: kb[a].value = min(1.0, v)
         for i, slot in enumerate(o.material_slots):
             ad = slot.material.name.split('.')[0] if slot.material else ''
-            if ad == 'bas': m = deri_malzeme(kisi, True)
-            elif ad == 'govde': m = deri_malzeme(kisi, False)
-            elif ad == 'sac' and kisi['doku'].get('sac'): m = sac_malzeme(kisi)
-            elif ad == 'goz': m = goz_malzeme(kisi)
+            # 2. tur: oyundaki fotogerçekçi karakterlerle aynı malzemeler (scripts/foto/insan_bl.py: kumaşta hafif sheen,
+            # tel tel saç, gözenekli deri); KAPAK_ESKI_MALZEME=1 eskileri
+            yeni = not os.environ.get('KAPAK_ESKI_MALZEME')
+            if ad == 'bas': m = (IB.deri_malzeme if yeni else deri_malzeme)(kisi, True)
+            elif ad == 'govde': m = (IB.deri_malzeme if yeni else deri_malzeme)(kisi, False)
+            elif ad == 'sac' and kisi['doku'].get('sac'): m = (IB.sac_malzeme if yeni else sac_malzeme)(kisi)
+            elif ad == 'goz': m = (IB.goz_malzeme if yeni else goz_malzeme)(kisi)
             elif ad.startswith('ek_'): m = ek_malzeme(kisi, ad)
             else: continue
             o.material_slots[i].material = m
@@ -602,6 +607,11 @@ for kisi in TARIF['kisiler']:
         if k in ('telefon', 'kulak'): telefon_ekle(kisi, s, k == 'telefon')
         if k == 'tutar' and kisi.get('esya'): esya_ekle(kisi, s, kisi['esya'])
     if kisi.get('kart'): kart_ekle(kisi)
+    # saçın küresel normal merkezi (insan_bl.sac_malzeme): gözlerin biraz arkası ve üstü
+    _r = kisi['_rig']; _g = (bas_noktasi(_r, 'eye_l') + bas_noktasi(_r, 'eye_r')) / 2
+    IB.sac_merkez(kisi['_mesh'], tuple(_g - IB.kemik_ileri(_r, 'head') * 0.075 * _r.scale[2] + Vector((0, 0, 0.03 * _r.scale[2]))))
+    if os.environ.get('FOTO_SAC2', '1') == '1':   # tel tel kart kenarları ve uçuşan teller (insan_bl 2b)
+        IB.sac_kenar_yaz(kisi['_mesh']); IB.sac_telleri(kisi['_mesh'], kisi)
 kamera_kur()   # duruştan sonra gözler biraz yer değiştirir: kadraj yeniden oturtulur
 
 bellek('poz')
@@ -693,8 +703,8 @@ sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False; sc
 sc.cycles.sample_clamp_indirect = 6.0
 sc.render.threads_mode = 'AUTO'
 sc.view_settings.view_transform = 'AgX'
-sc.view_settings.look = SAHNE.get('bakis', 'AgX - Medium High Contrast')
-sc.view_settings.exposure = SAHNE.get('pozlama', 0.0)
+sc.view_settings.look = os.environ.get('KAPAK_LOOK') or SAHNE.get('bakis', 'AgX - Punchy')
+sc.view_settings.exposure = SAHNE.get('pozlama', 0.0) + float(os.environ.get('KAPAK_POZ', '0'))
 sc.render.film_transparent = False
 
 # sis (derinlik pası) + parlama + renk derecelendirmesi + kenar karartma (compositor)

@@ -27,7 +27,7 @@ try {
     S.S.speaker = konusan || null; S.satirGoster(konusan || null, metin, mood === '-' ? null : mood);
     if (metin) { const w = document.getElementById('who'), x = document.getElementById('text'); if (konusan) { w.textContent = konusan[0].toLocaleUpperCase('tr-TR') + konusan.slice(1); w.className = ''; } x.textContent = metin; }
   }, [set, mood, kadro, konusan, metin]);
-  await s.addStyleTag({ content: '#gorsel{display:none!important}' });   // önceki satırın görsel kartı kurguya ait değil
+  await s.addStyleTag({ content: '#gorsel{display:none!important} #play.tel.telgor #tel{display:none!important}' });   // önceki satırın görsel kartı kurguya ait değil
   await s.waitForTimeout(gor === 'k3d' ? 15000 : 4500);
   await s.screenshot({ path: cikis });
   console.log(cikis);

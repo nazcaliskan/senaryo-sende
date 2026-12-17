@@ -54,6 +54,12 @@ def matf(t, op, a, b=None, c=None, clamp=False):
     return m.outputs[0]
 
 
+def matf_vec(t, renk, k):
+    """renk × k (k: tek değerli çıkış)"""
+    vm = t('ShaderNodeVectorMath', operation='SCALE'); t.bag(renk, vm.inputs[0]); t.bag(k, vm.inputs['Scale'])
+    return vm.outputs[0]
+
+
 def maprange(t, deger, a0, a1, b0, b1, tur='LINEAR'):
     m = t('ShaderNodeMapRange', interpolation_type=tur)
     m.inputs['From Min'].default_value = a0; m.inputs['From Max'].default_value = a1
@@ -87,7 +93,7 @@ def deri_malzeme(kisi, bas):
     deri = sm.outputs[0]
     renk = tex.outputs[0]
     # deride doku hafifçe doygunluktan arındırılır (Rocketbox derisi turuncu/pembe; göz kapakları kızıl görünüyordu)
-    hsd = t('ShaderNodeHueSaturation'); hsd.inputs['Saturation'].default_value = 0.82; t.bag(renk, hsd.inputs['Color'])
+    hsd = t('ShaderNodeHueSaturation'); hsd.inputs['Saturation'].default_value = float(os.environ.get('FOTO_TEN_DOY', '0.95')); t.bag(renk, hsd.inputs['Color'])
     renk = mixc(t, renk, hsd.outputs[0], deri)
     if bas:
         # göz kapağı / göz altı kızarıklığı: dokuda pişmiş, çok doygun kırmızı-turuncu bölgeler kırpılır (doygunluk
@@ -123,12 +129,17 @@ def deri_malzeme(kisi, bas):
     t.bag(matf(t, 'MULTIPLY', deri, 0.6), b.inputs['Subsurface Weight'])
     b.inputs['Subsurface Radius'].default_value = (0.85, 0.42, 0.3)
     b.inputs['Subsurface Scale'].default_value = 0.003
-    b.subsurface_method = 'RANDOM_WALK_SKIN'
+    b.subsurface_method = os.environ.get('FOTO_SSS', 'RANDOM_WALK_SKIN')
     b.inputs['Subsurface IOR'].default_value = 1.4
     b.inputs['Subsurface Anisotropy'].default_value = 0.8
     t.bag(maprange(t, deri, 0, 1, 0.5, 0.35), b.inputs['Specular IOR Level'])
     # kumaşta sheen; başta yok (boyalı saç derisi kumaş tüyü gibi beyazımsı parlıyordu)
-    if not bas: t.bag(maprange(t, deri, 0, 1, 0.5, 0.0), b.inputs['Sheen Weight'])
+    # Sheen: beyaz renkli ve güçlü (0.5) iken koyu kumaşı (siyah takım, koyu gömlek) gri/bej bir tül gibi açıyordu.
+    # Gerçek yün/pamukta hafif ve kumaşın kendi renginde.
+    SH = float(os.environ.get('FOTO_SHEEN', '0.15'))
+    if not bas:
+        t.bag(maprange(t, deri, 0, 1, SH, 0.0), b.inputs['Sheen Weight'])
+        t.bag(mixc(t, renk, (1, 1, 1), float(os.environ.get('FOTO_SHEEN_TINT', '0.3'))), b.inputs['Sheen Tint'])
     b.inputs['Sheen Roughness'].default_value = 0.45
     # deride ince bir yağ tabakası: çok düşük ağırlıklı, keskin bir kaplama yansıması (balmumu görünümünü kırar)
     t.bag(maprange(t, deri, 0, 1, 0.0, 0.12 if bas else 0.06), b.inputs['Coat Weight'])
@@ -164,11 +175,25 @@ def sac_malzeme(kisi):
         renk = vm.outputs[0]
     else:
         renk = boya_uygula(t, tex.outputs[0], 1.0, Bo.get('sac'), True)
-    # saç teli ayrıntısı: dokunun parlaklığından hafif kontrast
+    # 2. tur: tel tel ayrışma (kartlar miğfer gibi düz görünmesin). Teller dokuda U doğrultusunda akar: V boyunca çok
+    # sık, U boyunca seyrek bir gürültü her teli biraz açık/koyu yapar (renk ±%15, hafif kabartma, uçlarda alfa eşiği).
+    # Katmanların arası ortam kapatmasıyla koyulaşır (kökler ve iç katmanlar koyu, dış teller parlak: derinlik).
+    uvm = t('ShaderNodeMapping'); uvm.inputs['Scale'].default_value = (3.0, 420.0, 1.0); t.bag(uv.outputs[0], uvm.inputs[0])
+    tel = t('ShaderNodeTexNoise'); tel.inputs['Scale'].default_value = 1.0; tel.inputs['Detail'].default_value = 3.0; tel.inputs['Roughness'].default_value = 0.6
+    t.bag(uvm.outputs[0], tel.inputs['Vector'])
+    telk = maprange(t, tel.outputs[0], 0.3, 0.7, 0.0, 1.0)
+    renk = mixc(t, renk, matf_vec(t, renk, matf(t, 'MULTIPLY_ADD', telk, 0.32, 0.84)), 1.0)
+    if os.environ.get('FOTO_SAC_AO', '1') == '1':
+        ao = t('ShaderNodeAmbientOcclusion', only_local=True, samples=int(os.environ.get('FOTO_SAC_AO_N', '4'))); ao.inputs['Distance'].default_value = 0.035
+        renk = mixc(t, renk, matf_vec(t, renk, matf(t, 'MULTIPLY_ADD', ao.outputs['AO'], 0.6, 0.4)), 1.0)
     b = t('ShaderNodeBsdfPrincipled'); t.bag(renk, b.inputs['Base Color'])
     bw = t('ShaderNodeRGBToBW'); t.bag(tex.outputs[0], bw.inputs[0])
     t.bag(maprange(t, bw.outputs[0], 0.0, 0.2, 0.5, 0.36), b.inputs['Roughness'])
     b.inputs['Specular IOR Level'].default_value = 0.3
+    if os.environ.get('FOTO_SAC2', '1') == '1':
+        # tepe: yukarı bakan yerlerde parlama daha az (ışık tepeden geldiğinde kask gibi parlıyordu)
+        gn = t('ShaderNodeNewGeometry'); gz = t('ShaderNodeSeparateXYZ'); t.bag(gn.outputs['Normal'], gz.inputs[0])
+        t.bag(maprange(t, gz.outputs['Z'], 0.2, 0.9, 0.3, 0.14), b.inputs['Specular IOR Level'])
     b.inputs['Anisotropic'].default_value = 0.85
     b.inputs['Anisotropic Rotation'].default_value = 0.25
     # saç kartlarında doku "U" doğrultusunda akar: teğet UV'den
@@ -183,12 +208,31 @@ def sac_malzeme(kisi):
     nk = t('ShaderNodeMix', data_type='VECTOR'); nk.inputs[0].default_value = 0.65
     t.bag(gm.outputs['Normal'], nk.inputs[4]); t.bag(kn.outputs[0], nk.inputs[5])
     nn = t('ShaderNodeVectorMath', operation='NORMALIZE'); t.bag(nk.outputs[1], nn.inputs[0])
-    t.bag(nn.outputs[0], b.inputs['Normal'])
+    bp = t('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.35; bp.inputs['Distance'].default_value = 0.0004
+    t.bag(telk, bp.inputs['Height']); t.bag(nn.outputs[0], bp.inputs['Normal'])
+    t.bag(bp.outputs[0], b.inputs['Normal'])
     tr = t('ShaderNodeBsdfTranslucent'); t.bag(renk, tr.inputs['Color'])
     mx = t('ShaderNodeMixShader'); mx.inputs[0].default_value = 0.1
     t.bag(b.outputs[0], mx.inputs[1]); t.bag(tr.outputs[0], mx.inputs[2])
     # alfa: 0.12-0.75 arası yumuşak (tel uçları incelir); düz alfa kart kenarlarını kesmez
     a = maprange(t, tex.outputs[1], 0.1, 0.75, 0.0, 1.0, 'SMOOTHSTEP')
+    if os.environ.get('FOTO_SAC2', '1') == '1':
+        # 2b: kask görünümünü kırmak için kart kenarları (alın çizgisi, tepe silueti dahil) ve kameraya yan bakan yerler
+        # tel tel aşınır: 'sac_kenar' (kartın kenarına 2 cm içinde 1→0, sac_kenar_yaz) ile yüzeyin bakış açısı, ince bir
+        # tel gürültüsüyle eşiklenir. Kenarda tellerin ~%30'u kalır, iç bölge aynen.
+        uvm2 = t('ShaderNodeMapping'); uvm2.inputs['Scale'].default_value = (5.0, 900.0, 1.0); uvm2.inputs['Location'].default_value = (0.37, 0.11, 0.5)
+        t.bag(uv.outputs[0], uvm2.inputs[0])
+        tel2 = t('ShaderNodeTexNoise'); tel2.inputs['Scale'].default_value = 1.0; tel2.inputs['Detail'].default_value = 2.0
+        t.bag(uvm2.outputs[0], tel2.inputs['Vector'])
+        n2 = maprange(t, tel2.outputs[0], 0.35, 0.65, 0.0, 1.0)
+        ka = t('ShaderNodeAttribute', attribute_name='sac_kenar')
+        lw = t('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.5
+        sil = maprange(t, lw.outputs['Facing'], 0.3, 0.85, 0.0, float(os.environ.get('FOTO_SAC_SIL', '1.0')), 'SMOOTHSTEP')
+        e = matf(t, 'MAXIMUM', ka.outputs['Fac'], sil)
+        keep = maprange(t, matf(t, 'ADD', n2, matf(t, 'SUBTRACT', 1.0, e)), 0.7, 0.86, 0.0, 1.0)
+        a = matf(t, 'MULTIPLY', a, keep)
+    # tel uçları: alfa eşiği tel tel değişir (kart kenarı düz bir çizgi gibi kesilmez, uçlar lif lif incelir)
+    a = matf(t, 'MULTIPLY', a, maprange(t, matf(t, 'SUBTRACT', tex.outputs[1], matf(t, 'MULTIPLY', telk, 0.35)), 0.05, 0.3, 0.0, 1.0))
     # gölge ışınları için kartlar yarı saydam: üst üste binen katmanların birbirine düşürdüğü koyu gölge tepeyi
     # lekeli/kararmış gösteriyordu (gerçek saçta ışık tellerin arasından süzülür)
     lp = t('ShaderNodeLightPath')
@@ -389,6 +433,11 @@ def kollar_uygula(rig, kollar):
             iki_kemik_ik(rig, s, nok(pel, sg * 0.2, 0.01, 0.07), nok(pel, sg * 0.7, -0.25, 0.25)); kol_burul(rig, s, sg * 70)
             yonelt(rig, 'hand_' + s, nok(pel, sg * 0.12, 0.06, 0.02) - bas_noktasi(rig, 'hand_' + s), 'middle_01_' + s)
             parmaklar(rig, s, 15, 0.1)
+        elif k == 'telefon':   # telefon elde, karın önünde (ekranı yukarı-öne dönük), dirsek gövdeye yakın
+            iki_kemik_ik(rig, s, nok(pel, sg * 0.1, 0.24, 0.19), nok(pel, sg * 0.45, -0.3, -0.1))
+            yonelt(rig, 'hand_' + s, (-sol * sg) * 0.35 + ileri * 0.9 + yuk * 0.12, 'middle_01_' + s)
+            kol_burul(rig, s, sg * float(os.environ.get('FOTO_TEL_BURUL', '-70')))
+            parmaklar(rig, s, 38, 0.35)
         elif k == 'kavus':
             ust = s == 'r'
             iki_kemik_ik(rig, s, nok(gog, -sg * 0.1, 0.17 + (0.03 if ust else 0), -0.02 + (0.035 if ust else -0.01)), nok(gog, sg * 0.5, 0.6, -0.2))
@@ -416,3 +465,110 @@ def sac_merkez(meshler, merkez):
             if m and m.node_tree and 'SAC_MERKEZ' in m.node_tree.nodes:
                 n = m.node_tree.nodes['SAC_MERKEZ']
                 n.inputs[0].default_value, n.inputs[1].default_value, n.inputs[2].default_value = merkez
+
+
+def avuc_normali(rig, s):
+    def P(n): return bas_noktasi(rig, n + '_' + s)
+    boy = (P('middle_02') - P('middle_01')).normalized(); en = (P('index_01') - P('pinky_01')).normalized()
+    return boy.cross(en).normalized() * (1 if s == 'l' else -1)
+
+
+def telefon_kur(rig, s):
+    """Elde telefon: köşeleri yuvarlatılmış ince kutu (koyu cam/metal), avucun üstünde, parmak doğrultusunda."""
+    oz = rig.scale[2]
+    el = bas_noktasi(rig, 'hand_' + s); mo = bas_noktasi(rig, 'middle_01_' + s)
+    ileri_ = (mo - el).normalized(); n = avuc_normali(rig, s) * float(os.environ.get('FOTO_TEL_YON', '1'))
+    yan = ileri_.cross(n).normalized(); ileri_ = n.cross(yan).normalized()
+    bpy.ops.mesh.primitive_cube_add(size=1)
+    o = bpy.context.active_object; o.name = 'telefon'
+    o.data.transform(Matrix.Diagonal((0.072 * oz, 0.148 * oz, 0.0085 * oz, 1)))
+    bv = o.modifiers.new('pah', 'BEVEL'); bv.width = 0.0035 * oz; bv.segments = 4; bv.limit_method = 'NONE'
+    M = Matrix((yan, ileri_, n)).transposed()
+    o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = M.to_quaternion()
+    o.location = el + ileri_ * 0.06 * oz + n * 0.012 * oz
+    m = bpy.data.materials.new('telefon'); t = Agac(m)
+    b = t('ShaderNodeBsdfPrincipled'); b.inputs['Base Color'].default_value = (0.012, 0.012, 0.014, 1)
+    b.inputs['Roughness'].default_value = 0.18; b.inputs['Coat Weight'].default_value = 1.0; b.inputs['Coat Roughness'].default_value = 0.03
+    t.bag(b.outputs[0], t.out.inputs[0])
+    o.data.materials.append(m)
+    for p_ in o.data.polygons: p_.use_smooth = False
+    return o
+
+
+def sac_kenar_yaz(meshler, mesafe=0.02):
+    """Saç malzemeli yüzlerin her köşesine 'sac_kenar' (nokta) özniteliği: saç bölgesinin sınırında (kart kenarı, alın
+    çizgisi) 1, sınırdan 'mesafe' içeride 0 (kenarlar boyunca en kısa yol). Saç olmayan köşelerde 0."""
+    import bmesh
+    for o in meshler:
+        idx = [i for i, sl in enumerate(o.material_slots) if sl.material and sl.material.name.startswith('sac_')]
+        if not idx: continue
+        bm = bmesh.new(); bm.from_mesh(o.data); bm.verts.ensure_lookup_table()
+        sac_v = set(); sinir = set()
+        for f in bm.faces:
+            if f.material_index in idx:
+                for v in f.verts: sac_v.add(v.index)
+        for e in bm.edges:
+            n = sum(1 for f in e.link_faces if f.material_index in idx)
+            if n == 1:
+                for v in e.verts: sinir.add(v.index)
+        import heapq
+        d = {i: 0.0 for i in sinir}; q = [(0.0, i) for i in sinir]
+        while q:
+            dd, i = heapq.heappop(q)
+            if dd > d.get(i, 9) or dd > mesafe: continue
+            v = bm.verts[i]
+            for e in v.link_edges:
+                w = e.other_vert(v)
+                if w.index not in sac_v: continue
+                nd = dd + e.calc_length()
+                if nd < d.get(w.index, 9): d[w.index] = nd; heapq.heappush(q, (nd, w.index))
+        bm.free()
+        at = o.data.attributes.get('sac_kenar') or o.data.attributes.new('sac_kenar', 'FLOAT', 'POINT')
+        vals = [0.0] * len(o.data.vertices)
+        for i, dd in d.items():
+            if i in sac_v: vals[i] = max(0.0, 1.0 - dd / mesafe)
+        at.data.foreach_set('value', vals)
+
+
+def sac_telleri(meshler, kisi, adet=70, boy=0.012):
+    """Uçuşan teller: saç yüzlerinden çıkan kısa, ince eğri teller (Cycles saç BSDF'i, saçın ortalama renginde)."""
+    import bmesh
+    for o in meshler:
+        idx = [i for i, sl in enumerate(o.material_slots) if sl.material and sl.material.name.startswith('sac_')]
+        if not idx: continue
+        vg = o.vertex_groups.get('sac_vg') or o.vertex_groups.new(name='sac_vg')
+        vs = sorted({v for p in o.data.polygons if p.material_index in idx for v in p.vertices})
+        if not vs: continue
+        # yalnızca başın üst yarısı (tepe ve yanlar; kuyruk/omuzdaki saçtan iğne gibi teller çıkmasın)
+        Mw = o.matrix_world; zs = [(Mw @ o.data.vertices[v].co).z for v in vs]; zmax = max(zs)
+        for v, z in zip(vs, zs):
+            w = max(0.0, min(1.0, 1 - (zmax - z) / 0.09))
+            if w > 0: vg.add([v], w, 'REPLACE')
+        # renk: dokunun opak piksellerinin ortalaması (boyanmışsa hedef renk)
+        Bo = kisi['boya']
+        if Bo.get('sac'): renk = tuple(Bo['sac'][0])
+        else:
+            im = resim(kisi['doku']['sac']); px = list(im.pixels[:])
+            r = g = b = n = 0.0
+            for k in range(0, len(px), 4 * 97):
+                if px[k + 3] > 0.7: r += px[k]; g += px[k + 1]; b += px[k + 2]; n += 1
+            renk = tuple((c / max(n, 1)) ** 2.2 for c in (r, g, b))   # sRGB -> doğrusal
+        m = bpy.data.materials.new('teller_' + kisi['kimlik']); t = Agac(m)
+        h = t('ShaderNodeBsdfHairPrincipled'); h.parametrization = 'COLOR'
+        h.inputs['Color'].default_value = (*[max(0.004, c * 0.7) for c in renk], 1)
+        h.inputs['Roughness'].default_value = 0.35; h.inputs['Radial Roughness'].default_value = 0.4
+        t.bag(h.outputs[0], t.out.inputs[0])
+        o.data.materials.append(m)
+        ps = o.modifiers.new('teller', 'PARTICLE_SYSTEM').particle_system
+        st = ps.settings; st.type = 'HAIR'; st.count = adet; ol = o.matrix_world.to_scale()[2]   # ağ nesnesinin dünya ölçeği (Rocketbox: cm)
+        st.hair_length = boy / ol
+        st.emit_from = 'FACE'; st.use_emit_random = True; st.use_modifier_stack = True
+        st.use_advanced_hair = True; st.normal_factor = boy * 0.35 / ol; st.factor_random = boy * 0.35 / ol; st.tangent_factor = boy / ol; st.tangent_phase = 0.25
+        st.material_slot = m.name
+        st.root_radius = 1.0; st.tip_radius = 0.0; st.radius_scale = 0.00035 / ol
+        st.display_step = 3; st.render_step = 4; st.use_hair_bspline = True
+        st.child_type = 'NONE'
+        ps.vertex_group_density = 'sac_vg'
+        ps.seed = 3
+        # kıvrım: rastgele bükülme (brownian) teli düz iğne gibi göstermez
+        st.brownian_factor = 0.004 / ol

@@ -285,7 +285,8 @@ cam.data.shift_y = -(0.5 - KM.get('ufuk', 0.40)) * H0 / W0   # eksi: ufuk kareni
 cam.data.shift_x = KM.get('kaydir', 0)
 cam.data.clip_start = 0.05; cam.data.clip_end = 2000
 cam.data.dof.use_dof = KM.get('dof', True)
-cam.data.dof.focus_distance = KM.get('odak', 2.0); cam.data.dof.aperture_fstop = KM.get('fstop', 1.6)
+# 2. tur: alan derinliği daha az (arka plan bulanık ve sahte görünüyordu): f/3,2, odak 3 m (karakterlerin durduğu yer)
+cam.data.dof.focus_distance = KM.get('odak', float(os.environ.get('PLAKA_ODAK', '3.0'))); cam.data.dof.aperture_fstop = KM.get('fstop', float(os.environ.get('PLAKA_FSTOP', '3.2')))
 cam.data.dof.aperture_blades = 7
 if A.get('yagmurDamla'): up_ = bpy.context.view_layer.update(); yagmur_ekle(A['yagmurDamla'], tuple(cam.location))
 
