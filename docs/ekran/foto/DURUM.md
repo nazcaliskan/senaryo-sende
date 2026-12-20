@@ -99,3 +99,49 @@ ortalama renginde). maslak.eda ve maslak.pinar'da denendi (`$F/../test/sac_cmp.j
 süresi aynı. 20:40'tan sonra çizilen her karakterde açık (`FOTO_SAC2=0` kapatır). Daha önce bitmiş 26 kadın karakter
 (`$F/sac_yeniden.txt`) bütün karakterler bittikten sonra yeniden çizilir, ardından 15 kapak yeni saçla, sonra plakalar
 (`$F/sira3.sh`). Bilinen sınır: Rocketbox saç kartlarının biçimi değişmiyor; tepe hâlâ düzgün bir kubbe.
+
+## 3. tur (19 Aralık) — "uncanny valley": yerel yapay zekâ yüz geçişi, kenar ışığı, netlik
+
+**Teşhis (iPhone 15, Playwright `devices['iPhone 15']`, dikey 393×659 @3x ve yatay; `scripts/foto/ekran3.mjs`):**
+dikeyde konuşan karakterin tuvali 1472×2048 ve ekranda ~596×831 CSS px, yani cihaz pikseli / görüntü pikseli = 1,22
+(görüntü hafifçe büyütülüyor; yatayda 0,66, küçültülüyor). Netlikten çok **yüz** sorunu: Rocketbox baş dokusu ve
+OIDN gürültü gidermesi teni mum/plastik gibi düz bırakıyor; gözler cam bilye gibi (ıslaklık ve gerçek parıltı yok),
+kaş/kirpik/dudak sınırları yumuşak, saç "kask"; yüz bir video oyunu NPC'si gibi okunuyor. Ayrıca: (1) sağda duran
+karakter aynalandığı için giysi yazıları ters ("YTIRUCES"); (2) karakterler arkalarındaki parlak pencere/lambadan hiç
+kenar ışığı almıyor, mekâna "yapıştırılmış" görünüyor; (3) WebP kalitesi 80'de ten ayrıntısı siliniyordu.
+
+**Yerel AI yüz geçişi (`scripts/foto/kisi-ai.py`, toplu: `scripts/foto/kisi-ai-hepsi.sh`):** Stable Diffusion 1.5
+tabanlı **Realistic Vision V5.1** (SG161222/Realistic_Vision_V5.1_noVAE, lisans **CreativeML OpenRAIL-M**: çıktıların
+ticari kullanımı serbest, kullanım kısıtları modelin kötüye kullanımıyla ilgili) + **LCM-LoRA SD1.5**
+(latent-consistency/lcm-lora-sdv1-5, **openrail++**) + **sd-vae-ft-mse** (stabilityai, **MIT**). Hugging Face'ten
+indirildi, ücretli servis yok. CPU'da bfloat16 (Xeon AMX): baş kesiti (32 cm, ~450 px → 544 px) img2img, güç 0,10,
+2 adım, sabit tohum, CFG yok → **~3,2 sn/kesit**; karakter + ışık ailesi başına ~70 sn, hikâye karakteri ~3,6 dk,
+avatar (3 ifade) ~1,5 dk; 241 karakter ~12 saat. Güç 0,2–0,4 çok daha "fotoğraf" ama kimliği ve ifadeyi siliyor
+(göz kırpma yarım, açık ağız kapanıyor; `deneme` kıyasları) — 0,10 ifadeyi, kırpmayı ve ağız şekillerini koruyor.
+**Tutarlılık:** gövde başı bir kez işlenir (B duruşu ve nötr ifade aynı sonucu kullanır); her ifadenin 0 karesi aynı
+tohumla işlenip yalnızca ifadenin değiştirdiği yer (geniş, gürültüsü temizlenmiş fark maskesi) alınır, düşük frekanslı
+ton farkı değişmeyen bölgeye göre hizalanır; göz kırpma/ağız kareleri işlenmiş 0 karesinin üstüne kurulup küçük bir
+kesitte işlenir ve yalnızca değişen bölge alınır — çevresi piksel piksel aynı, kare değişiminde titreme yok.
+kisi-son.py `SON_AI` ile pikselleri buradan, fark maskelerini özgün çizimden alır; WebP kalitesi 80 → 88.
+Bilinen sınırlar: bazı aksesuarlar (dudak piercingi) kayboluyor, kızıl saç biraz kahveye kayıyor, gövde/eller
+(Cycles) yüze göre hâlâ daha "CG".
+
+**Oyunda (src/scene/fotograf/):** mekânın en parlak bölgesinden (plakanın 48×27 örneği) yön, renk ve güç ölçülür;
+karakterin ışığa bakan kenarına yumuşak bir **kenar ışığı** (çeyrek çözünürlükte siluet farkı, büyütülerek yumuşar,
+'screen', en çok %30) eklenir; hafif **vinyet** (`.fvinyet`); yazılı giysili avatarlar (`YAZILI_AVATAR`: e35 POLICE,
+e36/k28 SECURITY) aynalanmaz.
+
+**20 Aralık 05:20 — 241 karakterin hepsi (723 karakter+aile) işlendi**, hata yok; kisi.json sürümleri dosyalarla
+uyumlu; `public/foto/kisi` 390 → 343 MB (ifade şeritlerinde gürültü lekeleri artık maskeye girmiyor), en büyük
+karakter+aile 705 KB (sınır 850). Gerçek süre ~15 saat (ilk tahmin 12; WebP kodlaması ve tek çekirdekli kısımlar).
+Önce/sonra (iPhone 15 emülasyonu, dikey/yatay, yüz yakın kesitleri, 4 karakterin ifade dizileri): `docs/ekran/foto/tur3/`.
+
+**Yeniden çalıştırma** (model ~4,3 GB, scratchpad'deki `tur3/modeller`; yoksa `huggingface_hub.snapshot_download` ile
+SG161222/Realistic_Vision_V5.1_noVAE [model_index, scheduler, text_encoder, tokenizer, unet, vae], stabilityai/sd-vae-ft-mse,
+latent-consistency/lcm-lora-sdv1-5; venv: torch (CPU) + diffusers + transformers + peft + opencv-python-headless):
+
+    T=/tmp/claude-0/-home-user/1ffa15e7-d686-55cf-8d35-1b676a9ec45f/scratchpad/tur3
+    AI_SURE=6600 FOTO=$T/../foto AI_VENV=$T/ai AI_MODEL=$T/modeller scripts/foto/kisi-ai-hepsi.sh >> $T/hepsi.log 2>&1
+
+Bitmiş aileler (`.tamam`) ve karakterler (`.son`) atlanır; `AI_SURE` saniye sonra karakter sınırında, `$FOTO/cizim_ai/DUR`
+ile hemen sonraki karakterde güvenle durur. Yeni çizilen bir karakterde önce `cizim_ai/<kimlik>` silinmeli.

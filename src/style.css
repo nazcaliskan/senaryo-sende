@@ -586,6 +586,8 @@ html.foto #gl { display: none; }
   background: radial-gradient(closest-side, rgba(0,0,0,.7), rgba(0,0,0,.4) 40%, transparent 100%); }
 /* geniş ortam kapatması: ayakların çevresinde %30 */
 .fgolge::after { content: ''; position: absolute; left: -15%; right: -15%; top: -60%; bottom: -60%; background: radial-gradient(closest-side, rgba(0,0,0,.32), rgba(0,0,0,.12) 60%, transparent); }
+/* (3. tur) hafif objektif vinyeti: köşeler biraz kararır, göz ortadaki yüze gider */
+.fvinyet { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 75% at 50% 42%, transparent 55%, rgba(0,0,0,.28) 100%); }
 /* film greni: plaka ve karakterler aynı greni paylaşır */
 .fgren { position: absolute; inset: -40px; pointer-events: none; opacity: .09; mix-blend-mode: overlay; background-size: 160px 160px;
   animation: fgren .5s steps(4) infinite; }

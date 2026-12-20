@@ -21,18 +21,31 @@ YENI_BOY = tuple(int(x) for x in os.environ.get('SON_BOYLAR', '2048').split(',')
 DURUMLAR = ('0', 'k', 'y', 'a')
 IFADELER = ('notr', 'gulumse', 'kahkaha', 'uzgun', 'kizgin', 'saskin', 'endiseli', 'utangac')
 BILDIRIM = os.path.join(os.path.dirname(HEDEF.rstrip('/')), 'kisi.json')
-Q_GOVDE, Q_BAS = 80, 80
+Q_GOVDE, Q_BAS = 88, 88   # 3. tur: 80 -> 88 (yapay zekâ ile gelen ten ve göz ayrıntısı sıkıştırmada silinmesin)
+# 3. tur: SON_AI=<klasör> (scripts/foto/kisi-ai.py çıktısı) varsa pikseller oradan (yapay zekâ ile iyileştirilmiş baş),
+# fark maskeleri yine özgün çizimden
+SON_AI = os.environ.get('SON_AI')
 
 
-def fark_maskesi(a, b, alfa):
-    """a, b: (h, w, 4) uint8. Ağırlık: değişen pikseller (eşik üstü fark), genişletilmiş ve yumuşatılmış."""
+def piksel(kl, ad):
+    """Çizim dosyasının piksel kaynağı: aile klasörünün AI karşılığı bitmişse (.tamam) oradan, yoksa özgün."""
+    if SON_AI:
+        kim, aile = os.path.basename(os.path.dirname(kl.rstrip('/'))), os.path.basename(kl.rstrip('/'))
+        a = os.path.join(SON_AI, kim, aile)
+        if os.path.exists(os.path.join(a, '.tamam')) and os.path.exists(os.path.join(a, ad)): return os.path.join(a, ad)
+    return os.path.join(kl, ad)
+
+
+def fark_maskesi(a, b, alfa, genis=False):
+    """a, b: (h, w, 4) uint8. Ağırlık: değişen pikseller (eşik üstü fark), genişletilmiş ve yumuşatılmış. genis: yapay
+    zekâ ile işlenmiş pikseller (SON_AI; kisi-ai.py ile aynı maske): geçiş özelliklerden uzakta, düz tende."""
     d = np.abs(a.astype(np.int16) - b.astype(np.int16)).max(-1)
     m = Image.fromarray(((d > 6) * 255).astype(np.uint8))
-    m = m.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(4))
+    m = m.filter(ImageFilter.MinFilter(3 if genis else 1)).filter(ImageFilter.MaxFilter(25 if genis else 9)).filter(ImageFilter.GaussianBlur(8 if genis else 4))
     m = np.asarray(m).astype(np.float32) / 255
     m = np.clip(m * 1.6, 0, 1)
     # dikdörtgenin kenarına doğru sıfıra iner (OIDN kenar etkileri hiç görünmesin)
-    h, w = m.shape; k = 6
+    h, w = m.shape; k = 12 if genis else 6
     yx = np.minimum(np.minimum(np.arange(h)[:, None], h - 1 - np.arange(h)[:, None]), np.minimum(np.arange(w)[None, :], w - 1 - np.arange(w)[None, :]))
     m *= np.clip((yx - 1) / k, 0, 1)
     return m * (alfa.astype(np.float32) / 255)
@@ -61,8 +74,10 @@ def kaydet(im, yol, q):
 
 def aile_isle(kl, out, B, ifadeler, BOYLAR):
     os.makedirs(out, exist_ok=True)
-    govde = Image.open(os.path.join(kl, 'govde.png')).convert('RGBA'); G0 = np.asarray(govde)
-    G = G0.copy(); G[..., :3] = netlik(G0[..., :3], G0[..., 3]).astype(np.uint8); govde = Image.fromarray(G, 'RGBA')
+    G0 = np.asarray(Image.open(os.path.join(kl, 'govde.png')).convert('RGBA'))          # maskeler için (özgün)
+    AI = piksel(kl, 'govde.png') != os.path.join(kl, 'govde.png')
+    GP = np.asarray(Image.open(piksel(kl, 'govde.png')).convert('RGBA'))                 # pikseller
+    G = GP.copy(); G[..., :3] = netlik(GP[..., :3], GP[..., 3]).astype(np.uint8); govde = Image.fromarray(G, 'RGBA')
     W, H = govde.size
     toplam = {b: 0 for b in BOYLAR}
     for boy in BOYLAR:
@@ -84,22 +99,26 @@ def aile_isle(kl, out, B, ifadeler, BOYLAR):
         c0 = None; tam0 = None
         for d in DURUMLAR:
             x0, y0, w, h = RECT[d]
-            c = np.asarray(Image.open(os.path.join(kl, '%s_%s.png' % (ifd, d))).convert('RGBA'))
-            # Cycles'ın sınır kırpımı dikdörtgenden 1 piksel farklı olabilir: dikdörtgene oturtulur
-            c = c[:h, :w]
-            if c.shape[0] < h or c.shape[1] < w: c = np.pad(c, ((0, h - c.shape[0]), (0, w - c.shape[1]), (0, 0)), mode='edge')
+            def kare_oku(yol):
+                c = np.asarray(Image.open(yol).convert('RGBA'))
+                # Cycles'ın sınır kırpımı dikdörtgenden 1 piksel farklı olabilir: dikdörtgene oturtulur
+                c = c[:h, :w]
+                if c.shape[0] < h or c.shape[1] < w: c = np.pad(c, ((0, h - c.shape[0]), (0, w - c.shape[1]), (0, 0)), mode='edge')
+                return c
+            c = kare_oku(os.path.join(kl, '%s_%s.png' % (ifd, d)))
+            cp = kare_oku(piksel(kl, '%s_%s.png' % (ifd, d)))
             if d == '0':
                 taban = G0[y0:y0 + h, x0:x0 + w]; c0 = c
-                tam = G0[..., :3].astype(np.float32).copy()
+                tam = GP[..., :3].astype(np.float32).copy()
             else:
                 # alt kare, ifadenin kendi karesinin (0) üstüne konur: fark ona göre
                 bx, by = x0 - B['bas'][0], y0 - B['bas'][1]
                 taban = c0[by:by + h, bx:bx + w]
                 tam = tam0.copy()
-            m = fark_maskesi(c, taban, c[..., 3])
-            tam[y0:y0 + h, x0:x0 + w] = c[..., :3] * m[..., None] + tam[y0:y0 + h, x0:x0 + w] * (1 - m[..., None])
+            m = fark_maskesi(c, taban, c[..., 3], AI)
+            tam[y0:y0 + h, x0:x0 + w] = cp[..., :3] * m[..., None] + tam[y0:y0 + h, x0:x0 + w] * (1 - m[..., None])
             if d == '0':
-                tam0 = tam.copy(); tam0[y0:y0 + h, x0:x0 + w] = c[..., :3]   # alt karelerin zemini: ifadenin ham karesi
+                tam0 = tam.copy(); tam0[y0:y0 + h, x0:x0 + w] = cp[..., :3]   # alt karelerin zemini: ifadenin ham karesi
             maske = np.zeros((H, W), np.float32); maske[y0:y0 + h, x0:x0 + w] = m
             tamN = netlik(tam, G0[..., 3])
             for boy in BOYLAR:
@@ -112,7 +131,7 @@ def aile_isle(kl, out, B, ifadeler, BOYLAR):
             toplam[boy] += kaydet(Image.fromarray(serit, 'RGBA'), os.path.join(out, '%s%d.webp' % (ifd, boy)), Q_BAS)
     # ikinci duruş: yalnızca gövde (baş kareleri A ile ortak)
     if os.path.exists(os.path.join(kl, 'govdeB.png')):
-        gB = Image.open(os.path.join(kl, 'govdeB.png')).convert('RGBA'); GB = np.asarray(gB).copy()
+        gB = Image.open(piksel(kl, 'govdeB.png')).convert('RGBA'); GB = np.asarray(gB).copy()
         GB[..., :3] = netlik(GB[..., :3], GB[..., 3]).astype(np.uint8); gB = Image.fromarray(GB, 'RGBA')
         for boy in BOYLAR:
             toplam[boy] += kaydet(gB.resize((round(W * boy / H), boy), Image.LANCZOS) if boy != H else gB, os.path.join(out, 'gB%d.webp' % boy), Q_GOVDE)
@@ -123,7 +142,7 @@ try: bildirim = json.load(open(BILDIRIM))
 except Exception: bildirim = {}
 def kart(kl, out, B):
     """Avatar galerisi için baş ve omuzlar (3:4, 180×240): gün ışığı gövdesinden, gözlerin çevresinde."""
-    yol = os.path.join(kl, 'gun', 'govde.png')
+    yol = piksel(os.path.join(kl, 'gun'), 'govde.png')
     if not os.path.exists(yol): return
     im = Image.open(yol).convert('RGBA'); ppm = B['h'] / (B['kadraj'][1] - B['kadraj'][0])
     gx, gy = B['goz']; w = 0.42 * ppm; h = w * 4 / 3; y0 = gy - 0.2 * ppm

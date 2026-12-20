@@ -6,6 +6,8 @@
 import { MOODS } from '../moods.js';
 
 export const KOK = './foto/';
+// Giysisinde okunur yazı olan avatarlar (POLICE, SECURITY): sağda dursalar da aynalanmazlar (ters yazı)
+export const YAZILI_AVATAR = ['e35', 'e36', 'k28'];
 export const BOYLAR = [1000, 1600];
 export const DURUMLAR = ['0', 'k', 'y', 'a'];   // ifade karesi, göz kırpma, yarım ağız, açık ağız
 export const IFADELER = ['notr', 'gulumse', 'kahkaha', 'uzgun', 'kizgin', 'saskin', 'endiseli', 'utangac'];

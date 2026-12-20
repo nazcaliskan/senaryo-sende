@@ -15,7 +15,7 @@ import { agizBilgi, ara as agizAra, AGIZ } from '../../karakter2d/konusma.js';
 import { okumaKonumu, konusmaGenligi } from '../../audio/anlatici.js';
 import { bolumEsle } from '../../karakter2d/eslem.js';
 import { gorunum3d } from '../../insan/esle3d.js';
-import { bildirimler, kisiBildirim, plakaBildirim, plakaBul, plakaAdresi, kisiBul, kisiKimligi, kisiAdresi, plakaAilesi, DURUMLAR, IFADELER, BOYLAR } from './bildirim.js';
+import { YAZILI_AVATAR, bildirimler, kisiBildirim, plakaBildirim, plakaBul, plakaAdresi, kisiBul, kisiKimligi, kisiAdresi, plakaAilesi, DURUMLAR, IFADELER, BOYLAR } from './bildirim.js';
 import { sonrakiMekanlar } from './sonraki.js';
 import { boyaTarifi, boya, maskeIstatistik } from './boya.js';
 import { AVATARLAR } from '../../insan/katalog3d.js';
@@ -36,7 +36,8 @@ export function fotoBaslat() {
   plakaK = doc.createElement('div'); plakaK.className = 'fplakalar';
   kadroK = doc.createElement('div'); kadroK.className = 'fkadro';
   const gren = doc.createElement('div'); gren.className = 'fgren';
-  kok.append(plakaK, kadroK, gren);
+  const vinyet = doc.createElement('div'); vinyet.className = 'fvinyet';   // hafif objektif vinyeti (plaka + karakterler)
+  kok.append(plakaK, kadroK, vinyet, gren);
   // film greni: plaka ve karakterlerin üstünde aynı gren (ikisi aynı fotoğrafın parçası gibi görünsün)
   try {
     const c = doc.createElement('canvas'); c.width = c.height = 160; const x = c.getContext('2d'), d = x.createImageData(160, 160);
@@ -87,13 +88,32 @@ function plakaYenile() {
     const img = im.cloneNode(); img.alt = ''; img.draggable = false; el.appendChild(img);
     plakaK.appendChild(el);
     const eski = plaka;
-    plaka = Object.assign(p, { el, img, t0: performance.now() / 1000, yonX: Math.random() < 0.5 ? -1 : 1 });
+    plaka = Object.assign(p, { el, img, t0: performance.now() / 1000, yonX: Math.random() < 0.5 ? -1 : 1, isikK: plakaIsik(im) });
     tonUygula();
     plakaKonum(performance.now() / 1000, true);
     yerlestir(true);
     void el.offsetWidth; el.classList.remove('yeni');
     if (eski) { eski.el.classList.add('giden'); setTimeout(() => eski.el.remove(), 1200); }
   }, () => {});
+}
+// (3. tur) Plakanın ışığı: karakterin kenar ışığı (rim) için en parlak bölgenin yanı, rengi ve gücü. Küçük bir
+// örnekten (48x27) ölçülür: göz hizasının üstündeki en parlak %8 pikselin ortalaması ve yatay ağırlık merkezi.
+const isikOnbellek = new Map();
+function plakaIsik(im) {
+  if (isikOnbellek.has(im.src)) return isikOnbellek.get(im.src);
+  let o = null;
+  try {
+    const c = doc.createElement('canvas'); c.width = 48; c.height = 27; const x = c.getContext('2d', { willReadFrequently: true });
+    x.drawImage(im, 0, 0, 48, 27); const d = x.getImageData(0, 0, 48, 18).data, L = [];
+    for (let i = 0; i < d.length; i += 4) L.push([0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2], (i / 4) % 48, d[i], d[i + 1], d[i + 2]]);
+    const ort = L.reduce((a, v) => a + v[0], 0) / L.length;
+    L.sort((a, b) => b[0] - a[0]); const ust = L.slice(0, Math.max(1, Math.round(L.length * 0.08)));
+    const n = ust.length, lu = ust.reduce((a, v) => a + v[0], 0) / n, cx = ust.reduce((a, v) => a + v[1], 0) / n / 47;
+    const rgb = [2, 3, 4].map(k => Math.round(ust.reduce((a, v) => a + v[k], 0) / n));
+    // güç: ışık kaynağı ortamdan ne kadar parlaksa (pencere önü, lamba) o kadar belirgin; yanı: -1 sol, +1 sağ
+    o = { yan: cx < 0.5 ? -1 : 1, merkez: Math.abs(cx - 0.5) * 2, renk: rgb, guc: Math.max(0, Math.min(1, (lu - ort) / 120)) };
+  } catch (e) { o = null; }
+  isikOnbellek.set(im.src, o); return o;
 }
 // Ken Burns: plaka 40 sn'de %4'ten %9'a yaklaşır ve hafifçe kayar; konuşan varsa ona doğru biraz itilir (paralaks)
 let itme = 0, itmeX = 0;
@@ -166,6 +186,7 @@ function boySec(bil) {
 function kutuKimlik(kutu) {
   const B = kisiBildirim(); if (!B) return;
   const kb = kimlikBul(kutu.k); if (!kb) return;
+  kutu.yazili = YAZILI_AVATAR.includes(kb.avatar);
   const kim = kisiBul(B, kb.kimlik, kb.avatar);
   if (!kim) { kutu.kimlik = null; return; }
   const bil = B[kim], boy = boySec(bil);
@@ -259,6 +280,9 @@ function ciz(kutu) {
       kutu.tonG = { ton, h: ch, g };
     }
     c.globalCompositeOperation = 'multiply'; c.fillStyle = kutu.tonG.g; c.fillRect(rx, ry, rw, rh);
+    // kenar ışığı: mekânın parlak yanından gelen ince, yumuşak ışık şeridi (karakteri mekâna oturtur)
+    const rim = rimAl(kutu);
+    if (rim) { c.globalCompositeOperation = 'screen'; c.globalAlpha = rim.a; c.drawImage(rim.cv, 0, 0, rim.cv.width, rim.cv.height, 0, 0, cw, ch); c.globalAlpha = 1; }
     // (2. tur) plakanın renginden 'screen' ile eklenen yansıma kaldırıldı: siyahları griye açıyordu
     c.globalCompositeOperation = 'destination-in'; c.drawImage(kutu.govde, 0, 0, cw, ch);
     c.restore(); c.globalCompositeOperation = 'source-over';
@@ -267,6 +291,24 @@ function ciz(kutu) {
   kutu.cizDurum = imza.replace('K', '');
 }
 
+// Kenar ışığı katmanı (kutu başına, gövde ve ışık değişince yeniden): siluetin ışığa bakan kenarında içe doğru ince
+// bir şerit; çeyrek çözünürlükte çizilip büyütülerek yumuşar, sonra karakterin alfasıyla kırpılır (ciz: destination-in).
+function rimAl(kutu) {
+  const I = plaka && plaka.isikK;
+  if (!I || I.guc < 0.08 || !kutu.govde || kutu.k === '__oyuncu') return null;
+  const yan = (kutu.ayna ? -1 : 1) * I.yan, imza = kutu.kimlik + kutu.aile + kutu.pozY + yan + I.renk.join(',') + kutu.boy;
+  if (kutu.rim && kutu.rim.imza === imza) return kutu.rim;
+  const w = Math.max(8, Math.round(kutu.cv.width / 4)), h = Math.max(8, Math.round(kutu.cv.height / 4));
+  const r = kutu.rim && kutu.rim.cv ? kutu.rim.cv : doc.createElement('canvas'); r.width = w; r.height = h;
+  const x = r.getContext('2d'), d = Math.max(1.5, w * 0.007);
+  x.clearRect(0, 0, w, h); x.globalCompositeOperation = 'source-over'; x.drawImage(kutu.govde, 0, 0, w, h);
+  // ışığın tersine kaydırılmış siluet çıkarılır: ışığa bakan kenar şeridi kalır (biraz da yukarıdan)
+  x.globalCompositeOperation = 'destination-out'; x.drawImage(kutu.govde, -yan * d, d * 0.6, w, h);
+  x.globalCompositeOperation = 'source-in'; x.fillStyle = 'rgb(' + I.renk.map(v => Math.round(v * 0.5 + 128 * 0.5 + 40)).join(',') + ')'; x.fillRect(0, 0, w, h);
+  x.globalCompositeOperation = 'source-over';
+  kutu.rim = { cv: r, imza, a: Math.min(0.3, 0.08 + I.guc * 0.25) };
+  return kutu.rim;
+}
 const koyu = (hex, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
 
 // ---------------------------------------------------------------- yerleşim (2. tur: sinematik kadraj)
@@ -339,8 +381,9 @@ function yerlestir(boyutDegisti) {
       girCik(kutu, donusum(kutu, y.x, y.P), y.x, true);
       el.style.zIndex = y.z;
       // kenardakiler ortaya bakar: görüntü sağa bakar; sağda duran aynalanır
-      const ayna = y.x > W * 0.04;
-      if (ayna !== kutu.ayna) { kutu.ayna = ayna; kutu.ic.classList.toggle('ayna', ayna); }
+      // (3. tur) üstünde yazı olan giysiler (POLICE, SECURITY) aynalanmaz: ters yazı gerçeklik duygusunu bozar
+      const ayna = y.x > W * 0.04 && !kutu.yazili;
+      if (ayna !== kutu.ayna) { kutu.ayna = ayna; kutu.ic.classList.toggle('ayna', ayna); kutu.kirli = true; }
       el.classList.toggle('konusan', y.rol === 'konusan'); el.classList.toggle('sessiz', y.rol === 'sessiz');
       kutu.x = y.x;
     } else if (kutu.gor) { girCik(kutu, null, kutu.x, false); el.classList.remove('konusan', 'sessiz'); }
