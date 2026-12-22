@@ -11,6 +11,9 @@ import { N } from '../_ortak.js';
 //   kar_ceren / kar_arda / kar_ucu               kar fırtınası gecesi nerede
 //   defter_cesaret / defter_dost / defter_itiraf  Ceren babasının defterinden bahsedince
 //   nota_sen / nota_sus / nota_ceren             merdiven boşluğunda Arda'nın yarım parçası
+//   selin_kar_ara / selin_kar_sessiz             sabah merdivende Selin'in mesajına (6. bölümde kafede geri döner)
+// Akış: apartman/safak (Bülent Abi, tuz, grup mesajları) → sokak (minibüsü itmek) → kafe (salep, bildirim) → ev (Arda'nın dairesi)
+//   → apartman/gece (mumlar, konser, kayıp kedi) → ev/safak (menemen) → sokak/safak (kardan adam, Yiğit) → ev (tweet).
 
 export const cast = {};
 
@@ -41,8 +44,34 @@ export const bolum5 = {
       [N, 'Sabah. Pencereden bakıyorsun. İstanbul bembeyaz. Bir metre kar. Yokuşta arabalar gömülmüş. Belediye uyarı yayınlamış: “Zorunlu olmadıkça dışarı çıkmayın.” Okullar tatil. Köprüler kapalı. Süreyya Operası’nın sitesinde bir duyuru: “Bu akşamki oda müziği konseri ertelenmiştir.”'],
       [N, 'Arda’nın konseri. İlk solosu. Ertelendi. Tavandan çello sesi gelmiyor bu sabah.'],
       [N, 'Ve yokuşun aşağısında, karın içinde, yarısı gömülmüş eski, beyaz bir minibüs. Kapısında kırmızı harfler. Kapısı açık. Biri içinde, motoru çalıştırmaya çalışıyor. Motor öksürüyor, ölüyor.']],
-      next: 'e1' },
+      next: 'e0c' },
 
+    e0c: { set: 'apartman', mood: 'safak', on: ['bulent'], tepki: [{ satir: 3, secenekler: [{ t: 'Kim yağdırdı abi?', y: 1, ifade: 'saskin', cevap: 'Bilen bilir. Sen sorma.' }, { t: '(tuzu al)', y: 0 }, { t: 'Abi, sabah sabah...', y: -1, cevap: 'Uyuyun siz. Uyuyun.' }] }], lines: [
+      [N, 'Sabah dokuz. Merdiven boşluğu buz gibi. Nefesin buhar oluyor.'],
+      [N, 'Sahanlıkta Bülent Abi. Üst üste iki bere. Elinde bir çuval tuz. Her kapının önüne bir avuç serpiyor.'],
+      ['bulent', 'Tuz! Bir avuç herkese! Belediye vermez, ben veririm.'],
+      ['bulent', 'Bu kar doğal değil. Bir metre kar mı yağar İstanbul’a? Yağdırdılar. Kombiler gece gündüz çalışsın diye. Faturalara bakın, görürsünüz.'],
+      [N, 'Bülent Abi bir avuç tuzu senin paspasına serpiyor. Sonra bir avuç daha. “Sana iki” diyor. “Sen yalnız yaşıyorsun.”'],
+      [N, 'Telefonun titriyor. Apartmanın grubu. “Tavşan Apartmanı Sakinleri.” Sabahtan kırk mesaj.'],
+      [N, 'İki numaradaki teyze yazıyor: “Kombim bip bip diyor, usta numarası olan var mı?”'],
+      [N, 'Bülent Abi yazıyor, iki adım ötende, sesli okuyarak: “Ceren Usta’nın numarasını gruba yazmayın. Dinliyorlar.”'],
+      [N, 'Sonra başka bir mesaj. Grup değil. Selin’den bir mesaj: “Uyandın mı? IsıPlus öğlene kadar cevap istiyor. Bir kere ara. Bir kere.”'],
+      [N, 'Ekranın üstünde Selin’in adı. Altında üç nokta. Yazıyor. Siliyor. Yine yazıyor.']],
+      ipucu: 'Selin bir cevap bekliyor ve sen karın içinde bir minibüs görüyorsun. Şimdi aramak bir şeyi durdurabilir de, hızlandırabilir de.',
+      choices: [
+        { t: 'Selin’i ara. Şimdi, merdivende.', to: 'e0d', set: 'selin_kar_ara', guven: { selin: +1 } },
+        { t: '“Karda kaldık, sonra konuşalım” yaz. Telefonu cebe at.', to: 'e0d', set: 'selin_kar_sessiz', guven: { selin: -1 } }] },
+
+    e0d: { set: 'apartman', mood: 'safak', on: ['bulent'], lines: [
+      [N, 'Selin ilk çalışta açıyor. Arkada bir ofis sesi. Klavyeler. Bir kahve makinesi.', 'selin_kar_ara'],
+      [N, '“Anlaşmayı istemiyorum” diyorsun. “Metni değiştirmedikçe hiç istemiyorum.” Selin bir süre susuyor. Sonra çok sakin bir sesle: “Tamam. Sen düşün. Ben hallederim.” Telefon kapanıyor.', 'selin_kar_ara'],
+      [N, '“Ben hallederim.” Selin bu cümleyi iki yılda üç kere kurdu. Üçünde de bir şeyi gerçekten halletti.', 'selin_kar_ara'],
+      [N, 'Mesajı yazıyorsun: “Karda kaldık, sonra konuşalım.” Gönderiyorsun. İki mavi tik. Hemen.', 'selin_kar_sessiz'],
+      [N, 'Selin’in cevabı bir saniyede geliyor. Tek kelime: “Peki.” Selin hiç tek kelime yazmaz. Selin üç paragraf yazar, iki emoji koyar.', 'selin_kar_sessiz'],
+      [N, 'Bülent Abi pencereden yokuşa bakıyor. Çuvalı bırakıyor.'],
+      ['bulent', 'Bak bak. Ceren Usta’nın minibüsü. Gömülmüş. Kıza bir kürek lazım, bir de bir akıl. Bende ikisi de var ama dizim yok.'],
+      [N, 'Bülent Abi sana bir avuç tuz daha veriyor. Cebine. “Yolda lazım olur” diyor. Ne işe yarayacağını söylemiyor.']],
+      next: 'e1' },
     e1: { set: 'sokak', mood: 'gece', on: ['ceren', 'arda'], lines: [
       [N, 'Montunu, bereni giyip yokuşu iniyorsun. Diz boyu kar. Her adımda bir kere düşüyorsun. Minibüse vardığında Ceren direksiyona alnını dayamış. Seni görünce doğruluyor.'],
       ['ceren', 'Sabah altıda çıktım. Bir müşteri aradı, Tophane’de, yaşlı bir teyze, kombisi durmuş, ısıtıcısı yok. Yarı yolda motor öldü. Telefonum bitti. Şarj aleti dükkânda. Bir saattir burada oturuyorum.'],
@@ -53,10 +82,34 @@ export const bolum5 = {
       [N, 'Arda sana bakıyor. Ceren de sana bakıyor. Bir kar fırtınası, bir gece, iki daire.']],
       ipucu: 'Bir kar gecesi. Ceren’in nerede kalacağı, bu gecenin kimin gecesi olacağını belirler.',
       choices: [
-        { t: '“Ceren bende kalsın. Kombim onun eseri, bari ısınsın.”', to: 'e1b', set: 'kar_ceren', guven: { ceren: +1 } },
-        { t: '“Arda’nın piyanosunun yanı daha rahat. Ben de gelirim çorbaya.”', to: 'e1b', set: 'kar_arda', guven: { arda: +1 } },
-        { t: '“Üçümüz Arda’da. Piyano, çello, bir usta. Kar tatili.”', to: 'e1b', set: 'kar_ucu', guven: { ceren: +1, arda: +1 } }] },
+        { t: '“Ceren bende kalsın. Kombim onun eseri, bari ısınsın.”', to: 'e1a', set: 'kar_ceren', guven: { ceren: +1 } },
+        { t: '“Arda’nın piyanosunun yanı daha rahat. Ben de gelirim çorbaya.”', to: 'e1a', set: 'kar_arda', guven: { arda: +1 } },
+        { t: '“Üçümüz Arda’da. Piyano, çello, bir usta. Kar tatili.”', to: 'e1a', set: 'kar_ucu', guven: { ceren: +1, arda: +1 } }] },
 
+    e1a: { set: 'sokak', mood: 'safak', on: ['ceren', 'arda'], tepki: [{ satir: 4, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme! Sen de it!' }, { t: '(küreği tut)', y: 0 }, { t: 'İtelim artık.', y: -1, cevap: 'İtiyorum zaten!' }] }], lines: [
+      [N, 'Önce minibüsü kurtarmak lazım. Yolun ortasında. Bir belediye otobüsü gelse geçemez.'],
+      [N, 'Arda kürekle tekerleklerin önünü açıyor. Sen bagaja omuz veriyorsun. Ceren direksiyonda, kapı açık, bir ayağı karda.'],
+      [N, 'Bülent Abi’nin tuzu. Cebinden çıkarıp tekerleklerin önüne serpiyorsun. Ceren aynadan görüyor. Kaşları kalkıyor.'],
+      [N, 'Üç deyince. Bir, iki, üç. Motor bağırıyor. Tekerlek dönüyor. Minibüs bir karış gidiyor. Arda yüzüstü kara kapaklanıyor.'],
+      ['ceren', 'Çellist düştü! Elleri, elleri iyi mi? Konserin var senin!'],
+      [N, 'Arda kardan kalkıyor. Yüzü bembeyaz. Kaşlarında kar. Ellerini havaya kaldırıyor, on parmak. “Sağlam” diyor. Ceren gülüyor. Bu sabah ilk defa.'],
+      [N, 'Yokuştan üç çocuk iniyor. Altlarında birer fırın tepsisi. Kızak yapmışlar. Minibüsün yanından vınlayarak geçiyorlar.'],
+      [N, 'Minibüs kaldırımın kenarına yanaşıyor. Motor ölüyor. Ama yol açıldı. Ceren direksiyona bir kere vuruyor. Sevgiyle. “Babamın” diyor. “Benden yaşlı.”']],
+      next: 'e1d' },
+
+    e1d: { set: 'kafe', mood: 'safak', on: ['ceren', 'arda'], lines: [
+      [N, 'Köşedeki kahveci açık. Elektrik var ama makine soğuk. Kahveci tüpün üstünde süt kaynatıyor. Bir tencere salep.'],
+      [N, 'Camlar buğulu. Bir çocuk buğuya parmağıyla bir kardan adam çizmiş. Kardan adamın elinde bir kombi var. Nedense.'],
+      [N, 'Üç salep geliyor. Tarçın, bol. Ceren iki eliyle bardağa sarılıyor. Parmakları yavaş yavaş pembeleşiyor.'],
+      ['ceren', 'Telefonun ver. Yiğit’i arayayım. Benimki ölü. Çocuk beni ölü sanar, ağlar.'],
+      [N, 'Telefonunu uzatıyorsun. Ceren numarayı tuşluyor. Tam o anda ekranın üstüne bir bildirim düşüyor.'],
+      [N, 'Uygulamanın bildirimi: “@KiraciGunlugu · Bu gece 3.124 yeni takipçi.” Ceren’in başparmağının iki santim üstünde.'],
+      [N, 'Ceren bildirime bakmıyor. Yiğit’e bakıyor sanki, ekrandaki adına. “Alo, benim. Ölmedim. Minibüs öldü.” Bildirim kendiliğinden kayboluyor.'],
+      [N, 'Arda sana bakıyor. Bir saniye. Senin yüzüne. Salebini karıştırıyor, ağır ağır. Bir şey sormuyor.'],
+      [N, 'Ceren telefonu geri veriyor. Kapatırken ekrana bir an bakıyor. “Duvar kâğıdın kombi mi?” diyor. “Hasta mısın sen?” Değil. Bir martı. Rahatlıyorsun.'],
+      [N, 'Kahveci tepsiyle geliyor. Bir tabak kurabiye bırakıyor. “İkram” diyor. “Kar günü para alınmaz. Babam da almazdı.” Ceren kahveciye bakıyor. “Babalar” diyor. “Hepsi aynı lafı etmiş.”'],
+      [N, 'Kahveci televizyonu açıyor. Haber: “Kar bu gece de sürecek. Elektrik kesintileri bekleniyor.” Arda salebini bitiriyor. “Bende mum var” diyor. “Bir kutu. Nedenini sormayın.”']],
+      next: 'e1b' },
     e1b: { set: 'ev', mood: 'gece', on: ['ceren', 'arda'], lines: [
       [N, 'Ceren sana bakıyor. Bir an. Sonra alet çantasını alıyor. “Kombine bakarım bu arada” diyor. “Boşuna kalmayayım.” Arda bir an duraksıyor. Sonra küreğini omzuna alıyor. “Çorba yaparım” diyor. “Akşam getiririm. İkinize.”', 'kar_ceren'],
       [N, 'Ceren Arda’nın dairesine çıkıyor. Sen de. Arda’nın salonu notalarla, kitaplarla, bir piyanoyla dolu. Ceren piyanonun yanındaki kanepeye çöküyor. Battaniyeye sarılıyor. Arda çorba ısıtıyor. Sen pencerede, karı izliyorsun.', 'kar_arda'],
@@ -81,8 +134,18 @@ export const bolum5 = {
       [N, 'Elektrik kesildi. Bütün Cihangir karanlık. Kar ışığı pencerelerden, mavi, soluk. Kombiler durdu. Elektrikle çalışıyorlar, gaz olsa da. Ev yavaş yavaş soğuyacak.', '!defter_itiraf'],
       [N, 'Merdiven boşluğundan sesler. Kapılar açılıyor. Komşular, fenerler. Bülent Abi’nin sesi: “Elektrik şirketi! Doğalgaz şirketiyle işbirliği yaptılar!” Biri gülüyor. Birileri merdivene çıkmış, karanlıkta, birbirini arıyor.'],
       [N, 'Arda mumlarla geliyor. Bir kutu mum, nereden bulduysa. Bir de çello. “Merdiven boşluğunda çalayım mı?” diyor. “Konser iptal oldu ya. Bütün apartman dinlesin. Akustik iyi. Mermer.”']],
-      next: 'e2' },
+      next: 'e1e' },
 
+    e1e: { set: 'apartman', mood: 'gece', on: ['ceren', 'arda'], lines: [
+      [N, 'Mumları sen dağıtıyorsun. Her sahanlığa bir tane. Ceren arkandan geliyor, bir çakmakla.'],
+      [N, 'Birinci kat. İki numaranın teyzesi kapıda, takma dişleri bir bardakta. “Oğlum, kızım, kim olursan” diyor. “Bir mum da bana.”'],
+      [N, 'İkinci kat. Bir çocuk kapı aralığından bakıyor. Elinde bir tablet, şarjı yüzde dört. Mumu görünce tableti unutuyor.'],
+      [N, 'Ceren her kapının önünde bir saniye duruyor. Dinliyor. Kombileri. Hepsi sessiz.'],
+      ['ceren', 'Bu binada on iki kombi var. Dördünü babam taktı. Şu kapıdaki, şu, bir de en üstteki. Bir de seninki. Seninki en inatçısı.'],
+      [N, 'Arda yukarıdan çelloyu indiriyor. Merdivende, iki eliyle, bir çocuğu taşır gibi. Bir basamak. Bir nefes. Bir basamak.'],
+      ['arda', 'Kimse itiraz etmesin. Bir kere çalacağım. Bitirebilirsem bitiririm.'],
+      [N, 'Merdiven boşluğunda kapılar birer birer açılıyor. Battaniyeler, termoslar, bir tabak kurabiye. Bir apartman, ilk defa, aynı yere bakıyor.']],
+      next: 'e2' },
     e2: { set: 'apartman', mood: 'gece', on: ['arda', 'ceren', 'bulent'], lines: [
       [N, 'Merdiven boşluğu. Her sahanlıkta bir mum. On iki daire, kapılar açık, komşular basamaklarda, battaniyelere sarılmış. İki numaradaki teyze, dişleri yerinde. Bülent Abi kedisiyle. Çocuklar. Kar ışığı pencerelerden.'],
       [N, 'Arda üçüncü katın sahanlığında, senin kapının önünde, bir sandalyede. Çello dizlerinin arasında. Mumun ışığı yüzünde. Bir an gözlerini kapatıyor. Sonra yayı tellere koyuyor.'],
@@ -102,10 +165,25 @@ export const bolum5 = {
       [N, 'Susuyorsun. Herkes susuyor. Bir dakika. İki. Arda yayı indiriyor. Gözlerini açıyor. Sessizliğe bakıyor. Sonra gülümsüyor. “Belki sonu bu” diyor. “Sessizlik.” Merdiven boşluğu bir an daha sessiz kalıyor. Sonra alkış. Yavaş, sonra hızlı.', 'nota_sus'],
       [N, 'Fısıldıyorsun. Ceren bir an anlamıyor. Sonra anlıyor. Anahtarı merdivenin demir korkuluğuna vuruyor. Tın. Bir kere. İki kere. Bir ritim. Arda gözlerini açıyor. Yay hareket ediyor. Bir anahtarın ritmine bir çello. Parça başka bir yere gidiyor. Bir usta ve bir çellist.', 'nota_ceren'],
       [N, 'Bitiyor. Alkış. Ceren kızarıyor, anahtarı cebine sokuyor. Arda kahkahayı basıyor. “Bir kombi anahtarı!” diyor. “Bunu bir besteye koyacağım. ‘Ustaya Süit.’” Ceren gülüyor. Sen gülüyorsun.', 'nota_ceren'],
-      [N, 'Gece. Elektrik gelmiyor. Komşular dairelerine dönüyor, mumlarla. Ceren senin dairende ya da Arda’nın. Kanepede, battaniyeyle, babasının kazağıyla. Uyuyor.'],
-      [N, 'Sabah. Elektrik gelmiş. Kombi çalışıyor. Kar durmuş. Güneş. Ceren mutfakta, senin mutfağında ya da Arda’nın, ama sonra seninkine inmiş. Çay demliyor. Telefonu şarjda, senin şarj aletinde. Telefon açılıyor, bir sürü bildirim düşüyor.']],
-      next: 'e2c' },
+      [N, 'Arda yayı kutusuna koyarken sana bir kâğıt uzatıyor. Nota kâğıdı. Son ölçünün yanına kurşunkalemle yazılmış tek kelime: “Sonrası?”']],
+      next: 'e2d' },
 
+    e2d: { set: 'apartman', mood: 'gece', on: ['bulent', 'ceren'], lines: [
+      [N, 'Alkış dinince bir çığlık. Bülent Abi. “Paşa! Paşa nerede?” Kedisi. Karanlıkta kaçmış.'],
+      [N, 'On iki daire, on iki fener. Herkes Paşa’yı arıyor. Çatı kapısı. Kömürlük. İki numaranın ayakkabılığı.'],
+      ['bulent', 'Kaçırdılar! Biliyordum! Önce elektrik, sonra kedi!'],
+      [N, 'Ceren bir şey duyuyor. Bir mırıltı. Arda’nın sandalyesinin dibinde, çellonun açık kutusu. İçinde, kadifenin üstünde, kıvrılmış, Paşa.'],
+      [N, 'Paşa gözlerini açıyor. Bütün apartmana bakıyor. Esniyor. Kutunun içinde dönüp yeniden yatıyor.'],
+      ['ceren', 'Kombi dolabı, çello kutusu. Bu kedi sıcak olan her yere girer. Benim gibi.'],
+      [N, 'Herkes gülüyor. Bülent Abi Paşa’yı kucaklıyor, öpüyor. Arda kutuya bakıyor, kadifede kedi tüyleri. Bir şey demiyor. Kutuyu kapatıyor, tüyleriyle.'],
+      [N, 'Komşular dairelerine dönüyor, mumlarla. Merdiven boşluğunda bir sen kalıyorsun, bir de Ceren. Bir basamak, bir mum.'],
+      [N, 'Ceren mumu iki basamak arasına koyuyor. Ellerini alevin üstüne tutuyor. Uzun kollu kazak, babasının.'],
+      ['ceren', 'Babam da elektrik kesilince merdivene çıkardı. Herkesin kombisini tek tek dinlerdi, kapıların önünden. Çalışmayanı sesinden bilirdi.'],
+      [N, 'Ceren kulağını bir kapıya yaslıyor. Sonra bir başkasına. “Bu susuyor” diyor. “Bu da. Hepsi susuyor. Elektrik gelince ilk hangisi konuşacak, merak ediyorum.”'],
+      [N, 'Mum titriyor. Bir yerlerde Arda yukarıda, mutfakta tencere yıkıyor. Su sesi. Sonra o da susuyor.'],
+      [N, 'Gece. Ceren kanepede, battaniyeyle, babasının kazağıyla. Uyuyor. Ağzı biraz açık. Bir eli hâlâ kombi anahtarını tutuyor.'],
+      [N, 'Sabah. Elektrik gelmiş. Kombi ilk öten oluyor, bütün apartmanda. Senin kombin. Ceren uykusunda gülümsüyor.']],
+      next: 'e2c' },
     e2c: { set: 'ev', mood: 'safak', on: ['ceren'], lines: [
       [N, 'Sabah yedi. Elektrik gelmiş. Kombi çalışıyor. Mutfakta Ceren, senin mutfağında. Babasının kazağıyla, kolları uzun. Tavada yumurta. Senin buzdolabında ne bulduysa: iki yumurta, bir domates, yarım bir peynir, bir de bir kavanoz bal, annenin İzmir’den gönderdiği.'],
       ['ceren', 'Buzdolabın bir kiracı buzdolabı. Üç şey var ve biri annenden. Sen ne yiyorsun bu evde?'],
@@ -114,9 +192,23 @@ export const bolum5 = {
       ['ceren', 'Biliyor musun, babam öldüğünden beri ilk defa birinin mutfağında kahvaltı ediyorum. Hep dükkânda, ayakta, bir simit. Bu güzel. Bunu söylediğimi unut.'],
       [N, 'Telefonu çalıyor. Yiğit. Ceren hoparlöre alıyor. Yiğit’in sesi uykulu, heyecanlı: “Ustam, minibüsü kardan çıkardık! Bülent Abi ile Arda abi kürekle! Bülent Abi doğalgaz şirketinin karı buraya yığdığını söylüyor!” Ceren gülmekten çay bardağını deviriyor.'],
       [N, 'Masada çay akıyor. Ceren bir peçeteyle siliyor, gülmeye devam ederek. Telefonunu şarjdan çekiyor. Ekran açılıyor. Bir sürü bildirim. Ceren bakmıyor henüz. Menemenin son lokmasını sana uzatıyor. “Ye” diyor. “Bu kış sana iyi bakmadılar. Kombi bile.”']],
+      next: 'e2e' },
+
+    e2e: { set: 'sokak', mood: 'safak', on: ['yigit', 'arda', 'bulent'], tepki: [{ satir: 3, secenekler: [{ t: 'Kardan adam usta!', y: 1, ifade: 'kahkaha', cevap: 'Ustama benziyor değil mi?' }, { t: '(fotoğraf çek)', y: 0 }, { t: 'Minibüse bak sen.', y: -1, cevap: 'Bakıyorum ya!' }] }], lines: [
+      [N, 'Ekmek yok. Ceren “ekmeksiz menemen olmaz” diyor. Fırına iniyorsun. Yokuş güneşte parlıyor. Gözlerin kamaşıyor.'],
+      [N, 'Minibüs kardan çıkmış. Başında üç kişi, nefes nefese. Yiğit, Arda, Bülent Abi. Bir kürek, bir faraş, bir de Bülent Abi’nin balkon süpürgesi.'],
+      [N, 'Minibüsün yanında bir kardan adam. Başında bir bere, boynunda bir kombi hortumu. Elinde bir boru anahtarı.'],
+      ['yigit', 'Ustamı yaptık! Anahtar gerçek. Ustam görmesin, kızar. Alet yerde durmaz der.'],
+      [N, 'Yiğit seni görünce susuyor. Bir saniye. Dün geceki boyoz poşeti aklına geliyor. Senin de.'],
+      [N, 'Yiğit küreği bırakıp yanına geliyor. Kısık sesle: “Ustana söyledin mi?” Söylemedin. Yiğit başını sallıyor. “Bugün söyle” diyor. “Kar erimeden.”', 'yigit_itiraf'],
+      [N, 'Yiğit sana bakmıyor. Kar küremeye devam ediyor. Her küreği biraz daha sert atıyor. Bir küreklik kar ayağının dibine düşüyor. Kazara mı, bilmiyorsun.', 'yigit_inkar'],
+      [N, 'Yiğit serçe parmağını kaldırıyor, kimse görmeden. Sen de kaldırıyorsun. Yiğit parmaklarıyla sayıyor: altı. Altı gün kaldı.', 'yigit_sir'],
+      [N, 'Arda süpürgeyle tekerleklerin önünü temizliyor. Seni görünce gülümsüyor. Yanaklarında soğuktan iki kırmızı leke.'],
+      ['arda', 'Sabah kalkınca o notayı düşündüm. Bütün gece aklımdaydı. Bu yokuşta bile çalıyor kafamda.'],
+      ['bulent', 'Doğalgaz şirketi bu karı buraya yığdı. Bakın, bizim bina önü bir metre, karşı bina yarım metre. Tesadüf mü?'],
+      [N, 'Karşı binanın önünü apartman görevlisi sabah altıda küremiş. Kimse Bülent Abi’ye söylemiyor.'],
+      [N, 'Fırından sıcak bir ekmek alıyorsun. Bir de üç poğaça, küreklere. Yokuşu çıkarken arkandan Yiğit’in sesi geliyor: “Ustama selam söyle! Kardan adamı söyleme!”']],
       next: 'e3' },
-
-
     e3: { set: 'ev', mood: 'safak', on: ['ceren'], son: true, lines: [
       [N, 'Sabah sekiz. Mutfak. Ceren çayı demliyor. Telefonu tezgâhta, ekranı yukarı. Bildirimler birer birer düşüyor. Bir mesaj. Bir arama. Bir bildirim daha. Ceren bakmıyor. Çay.'],
       [N, 'Senin telefonun da titriyor. Bir kere. Beş kere. Yirmi kere. @KiraciGunlugu. Bildirimler. Etiketlenmeler. Yanıtlar. Bir şey oldu.'],
@@ -125,8 +217,13 @@ export const bolum5 = {
       [N, 'Selin. Şifre onda. İki yıldır. Selin attı. Ya anlaşmayı kurtarmak için. Ya sana kızgınlıkla. Ya da sen “bir hafta” dediğin için ve hafta dolmadan.', 'selin_zaman'],
       [N, 'Selin. Şifre onda. İki yıldır. Selin attı. Metni değiştirmeyi istemiştin. Selin değiştirmemiş. Belki marka ısrar etti. Belki Selin bir karar verdi.', 'selin_metin'],
       [N, 'Selin. Şifre onda. İki yıldır. Selin attı. Sen “hayır” demiştin. Selin yine de attı. Ya da IsıPlus’tan biri Selin’in bilgisayarından. Bilmiyorsun.', 'selin_hayir'],
+      [N, 'Sabah merdivende telefonda “ben hallederim” demişti. Halletmiş.', 'selin_kar_ara'],
+      [N, 'Sabah Selin’e “sonra konuşalım” yazmıştın. Selin sonrayı beklememiş.', 'selin_kar_sessiz'],
       [N, '“Geçen hafta bir binada gaz kaçtı, sebep yetkisiz müdahale.” Bu bina. Bu gece. Bu usta. Kaan Bey’in karda kurduğu yalan, senin hesabından, dört yüz bin kişiye.'],
       [N, 'Tweet bir saatte iki yüz bin görüntülenmiş. Yorumlar: “Merdiven altı ustalar tehlikeli, haklı.” “Hangi bina?” “Cihangir’deki bina, Usta Kemal Isı’nın minibüsü vardı orada, gördüm.”'],
+      [N, 'Apartmanın grubu da uyanıyor. İki numaranın teyzesi yazıyor: “Bizim bina mı bu? Ceren kızı mı yazıyorlar?” Bülent Abi yazıyor: “Söylemiştim. Dinliyorlar.”'],
+      [N, 'Selin’i arıyorsun. Kapalı. Bir daha. Kapalı. Mesajın tek tik. Selin’in telefonu ilk defa kapalı.'],
+      [N, 'Tavandan ses yok. Arda da okuyor olmalı. Yukarıda bir sandalye gıcırdıyor, sonra hiçbir şey.'],
       [N, 'Ceren çayı iki bardağa dolduruyor. Birini sana uzatıyor. Sonra kendi telefonunu alıyor. Ekran açık. Yiğit’ten bir mesaj, en üstte: “Ustam bak. O hesap. Bu sabah. Bizi yazmışlar.”'],
       [N, 'Ceren tweet’i açıyor. Okuyor. Yüzü değişmiyor ilk anda. Sonra değişiyor. Çay bardağı elinde, havada.'],
       [N, 'Mutfağında, senin evinde, senin kombinin yanında, senin hesabının tweet’ini okuyor.']],

@@ -6,6 +6,8 @@ import { N } from '../_ortak.js';
 // KARAKTERLER: ceren, kaan, yigit, arda, selin, nadir, bulent.
 // Okunan önceki bayraklar: maske_cikar / maske_avukat / maske_kapat, kitap_evet, ara_kulis / ara_ceren / ara_cik, anne_soyle,
 //   delil_defter, delil_kayit, delil_sikayet, delil_fatura, hatice_cek, dukkan_ozur, sabah_itiraf, defter_once.
+// Akış: resmi_daire (koridor, kapı) → resmi_daire (Bülent Abi’nin tanıklığı, kanıt zinciri) → koridor (Kaan’ın fotokopileri)
+//   → sokak (İstiklal) → kafe (köşedeki kahveci, zafer çayı) → apartman/gece (Nadir Bey, Arda’nın zarfı).
 // Bu bölümün bayrakları:
 //   heyet_isim / heyet_tanik / heyet_disari        heyetin kapısında
 //   kanit_kayit / kanit_sikayet / kanit_defter / kanit_hatice / kanit_soz   ilk sunulan kanıt
@@ -21,6 +23,8 @@ export const bolum9 = {
       [N, 'Saat ona on var. Beyoğlu. Eski bir hanın üçüncü katı. Tüketici Hakem Heyeti. Bir koridor, plastik sandalyeler, bir kapı, kapının üstünde bir kâğıt: “Başvuru No: 2026/1147. Davacı: IsıPlus Isıtma Sistemleri A.Ş. Davalı: Usta Kemal Isı, Ceren K.”'],
       [N, 'Koridorda Ceren. İlk defa tulumsuz görüyorsun onu. Lacivert bir pantolon, beyaz bir gömlek, babasının ceketi, büyük, kolları uzun. Saçları taranmış. Elinde deri kapaklı bir defter. Yanında Avukat Nur Hanım, dosyalarla. Yiğit bir köşede, bereli, telefonuyla, ama ekrana bakmıyor.'],
       [N, 'Koridorun öbür ucunda Kaan Bey. Takım elbise, turuncu kravat, beyaz dişler. Yanında iki avukat, deri çantalarla. Kaan Bey Ceren’i görünce gülümsüyor. Sonra seni görüyor. Gülümsemesi bir derece değişiyor. Seni tanıyor. Gaz gecesinden. Karın içinden.'],
+      [N, 'Koridorun duvarında bir pano. “Sırada bekleyen dosyalar.” Bir çamaşır makinesi, bir buzdolabı, bir düğün salonu, bir de sizinki. Kombiler yalnız değil.'],
+      [N, 'Telefonun titriyor. Annen’den bir mesaj: “Bugün o kızın günü değil mi? Dua ettim. Kombiye de ettim.” Altında bir fesleğen fotoğrafı.'],
       [N, 'Kapı açılıyor. Bir görevli. “2026/1147. Taraflar içeri.” Ceren içeri giriyor, Nur Hanım’la. Yiğit arkasından. Kaan Bey ve avukatları. Kapı aralık kalıyor. Görevli sana bakıyor.'],
       [N, 'Görevli soruyor: tanık mısınız? İzleyici mi? İçeri adınla girebilirsin. KiraciGunlugu olarak. Ya da sadece gaz gecesinin tanığı olarak, kendi adınla, hesaptan hiç bahsetmeden. Ya da koridorda kalırsın, kapı aralık, her şeyi duyarak.', 'maske_cikar'],
       [N, 'Görevli soruyor: tanık mısınız? İzleyici mi? Dün gece bir metin yazdın ya da yazmadın. Maskeyi kaldırmayacaktın. Ama içeride Ceren var. İçeri girersen bir tanık olarak adın kayda geçer. Ya da koridorda kalırsın.', 'maske_avukat'],
@@ -50,9 +54,18 @@ export const bolum9 = {
       ['kaan', 'Size bir teklif. Bu dosyadan çekilin. Tanıklığınızı geri alın. Ben de hesabınıza açtığımız davayı geri çekerim. Adınız hiçbir yerde çıkmaz. Kimse bilmez. Herkes kazanır.'],
       [N, 'Kaan Bey sana bakıyor. Beyaz dişler değil bu sefer. Yorgun bir yüz. Kırk beş yaşında bir adam, yirmi yaşındaki bir çırağın gölgesinde.'],
       [N, 'Bir şey söylemiyorsun. Kaan Bey başını sallıyor. “Biliyordum” diyor. “Ustam da hep susardı. Susan insanlardan korkarım ben. Bir şey söylemezler, sonra bir defter çıkar.” Heyetin kapısı açılıyor. Görevli “2026/1147” diye sesleniyor. Kaan Bey içeri yürüyor. Kapıda bir an duruyor, dönmeden: “Ustanın kızı çok benziyor ona. Ellerine baktım. Aynı eller.”']],
+      next: 'i0d' },
+
+    i0d: { set: 'resmi_daire', on: ['bulent', 'ceren', 'kaan'], tepki: [{ satir: 3, secenekler: [{ t: 'Anlat Bülent Abi!', y: 1, ifade: 'kahkaha', cevap: 'Anlatıyorum işte!' }, { t: '(yüzünü kapat)', y: 0 }, { t: 'Abi, konuya dön.', y: -1, cevap: 'Konu bu zaten!' }] }], lines: [
+      [N, 'Heyet yeniden toplanıyor. Başkan dosyaya bakıyor. “Davalı tarafın bir tanığı daha var. Bülent Bey. Apartman yöneticisi.”'],
+      [N, 'Kapı açılıyor. Bülent Abi. Ceketi var, kravatı yok. Kravatın yerine boynunda bir atkı. Elinde bir naylon poşet. Poşetin içinde bir anakart.'],
+      [N, 'Bülent Abi tanık sandalyesine oturuyor. Poşeti masaya koyuyor. Mikrofona çok yakın eğiliyor. Mikrofon cızırdıyor.'],
+      ['bulent', 'Sayın başkan. O gece gaz kokusunu ilk ben aldım. Bunu da yazın. Kokuyu hep ilk ben alırım. Doğalgaz şirketi...'],
+      [N, 'Başkan gözlüğünün üstünden bakıyor. “Bülent Bey, o gece ne gördünüz?”'],
+      ['bulent', 'Benim mutfağım. Turuncu tulumlular yeni kombiyi taktı. Ben başlarında durdum. Rakoru yarım tur sıktılar, “tamam” dediler. Contayı unuttular. Gece Ceren Usta geldi, iki tur sıktı, conta taktı. Koku durdu. Ben gördüm. Bir de bu anakart. Eski kombimin. On dört bin dediler, söktüler. Sağlam.'],
+      [N, 'Odada bir sessizlik. Kaan Bey’in avukatı not alıyor. Kaan Bey poşete bakıyor. Anakarta.'],
+      [N, 'Bülent Abi kalkarken bir şey daha söylüyor, mikrofona, alçak sesle. “Doğalgaz şirketini yazmayın. Onu ayrı bir dosyada anlatırım.” Başkan gülümsemesini dosyanın arkasına saklıyor.']],
       next: 'i1' },
-
-
     i1: { set: 'resmi_daire', on: ['ceren', 'kaan'], lines: [
       [N, 'Masada her şey olabilir. Ya da bir kısmı. Bir haftada ne topladıysan.'],
       [N, 'Bir ses kaydı. Kar gecesi. Kaan Bey telefonda: “Raporda müşteri müdahalesi yaz.”', 'delil_kayit'],
@@ -108,8 +121,19 @@ export const bolum9 = {
       [N, 'Heyet çekiliyor. On beş dakika. Sonra dönüyor. Başkan kararı okuyor: IsıPlus’ın başvurusu reddedildi. Usta Kemal Isı’nın faaliyeti devam edecek. Dosya, sahte şikâyetler ve montaj hatası nedeniyle savcılığa bildirilecek. Ayrıca, IsıPlus’ın son beş yılda “değişmeli” raporu verdiği kombiler için inceleme başlatılacak.'],
       [N, 'Ceren masada. Kıpırdamıyor. Nur Hanım koluna dokunuyor. Ceren gözlerini açıyor. Babasının defterine bakıyor. Sonra kalkıyor. Kapıya yürüyor. Sana. Durup bakıyor.'],
       ['ceren', 'Kazandık. Babam kazandı. On beş yıl sonra.']],
-      next: 'i2y' },
+      next: 'i2w' },
 
+    i2w: { set: 'resmi_daire', on: ['ceren', 'kaan', 'yigit'], lines: [
+      [N, 'Koridor. Plastik sandalyeler boşalmış. Pencereden Beyoğlu’nun çatıları, kar artığı bacalar.'],
+      [N, 'Kaan Bey avukatlarından ayrılıyor. Çantasını açıyor. İçinden sararmış bir tomar kâğıt çıkarıyor. Bir lastikle bağlı.', 'kaan_yuz'],
+      [N, 'Kaan Bey avukatlarından ayrılıyor. Çantasını açıyor. İçinden sararmış bir tomar kâğıt çıkarıyor. Bir lastikle bağlı.', 'kaan_affet'],
+      [N, 'Kemal Usta’nın müşteri defterinin fotokopisi. On beş yıl önce aldığı. Kenarları kıvrılmış, bazı sayfalarda kahve lekesi.', '!kaan_birak'],
+      [N, 'Kaan Bey tomarı Ceren’e uzatıyor. “Hiç kullanmadım bunu” diyor. “Yalan. Kullandım. İlk iki yıl. Sonra çekmeceye koydum. Atamadım.”', '!kaan_birak'],
+      [N, 'Ceren tomarı alıyor. Lastiği çıkarmıyor. Yiğit’e veriyor. “Dükkâna” diyor. “Babamın defterinin yanına. İkizi gibi dursun.”', '!kaan_birak'],
+      [N, 'Kaan Bey asansöre biniyor. Kapı kapanmadan önce turuncu kravatını gevşetiyor. Bir parmak. Sonra iki. Kapı kapanıyor.', '!kaan_birak'],
+      [N, 'Kaan Bey asansörün kapısında dönüp bir şey söyleyecek gibi oluyor. Avukatı koluna giriyor. Kapı kapanıyor. Söylenmeyen cümle asansörle iniyor.', 'kaan_birak'],
+      [N, 'Yiğit asansörün kapalı kapısına bakıyor. “Ustam” diyor. “Ben bir gün yetkili servise gidersem beni döv.” Ceren Yiğit’in berenini indiriyor gözlerine kadar. “Gitmezsin” diyor. “Maaşın düşük ama çayın bol.”']],
+      next: 'i2y' },
     i2z: { set: 'resmi_daire', on: ['ceren', 'kaan'], lines: [
       [N, 'Kaan Bey’in avukatı ayağa kalkıyor. Sakin. Bir tanığın sözü. Bir defter, bir ölünün tanıklığı. Bir teyzenin hatırası. Bir hesap ki bu süreçte iki kere bir şey paylaşıp silmiş. Hiçbiri bir eylemi göstermiyor.'],
       [N, 'Heyet çekiliyor. Yirmi dakika. Dönüyor. Başkan okuyor: IsıPlus’ın faaliyet durdurma talebi reddedildi. Ancak gaz kaçağının sebebi konusunda bilirkişi incelemesi yapılacak. Usta Kemal Isı hakkındaki şikâyetler ayrıca değerlendirilecek. Dosya üç ay sonra yeniden görüşülecek.'],
@@ -125,11 +149,28 @@ export const bolum9 = {
       [N, 'Yiğit önden koşuyor. İstiklal’in yan sokağı. Turuncu bir tabela. IsıPlus Beyoğlu Bayisi. Camında misafir Wi-Fi’nin şifresi yazılı bir kâğıt.'],
       [N, 'Yiğit kâğıdın fotoğrafını çekiyor. “Hatıra” diyor.'],
       [N, 'Ceren tabelaya bakmıyor. Yürüyor. Bir simitçi. İki simit alıyor. Birini sana uzatıyor. Konuşmadan.'],
+      [N, 'İstiklal’de bir sokak müzisyeni. Akordeon. Yiğit durup dinliyor, cebinden bir bozuk para atıyor. Müzisyen Ceren’in tulumsuz hâline bakıyor, sonra defterine. “Kazandınız mı?” diyor. Nereden bildiğini kimse sormuyor.'],
       [N, 'Tünel. Karaköy. Bir minibüs. Kırmızı harfler. Ceren anahtarı çeviriyor. Motor bir öksürüyor, bir vınlıyor, çalışıyor.'],
       ['ceren', 'Babam gibi gülüyor.'],
-      [N, 'Cihangir’in yokuşuna çıkıyorsunuz. Apartmanın önünde Ceren seni indiriyor. Gidiyor. Sen kapının önünde kalıyorsun.']],
-      next: 'i3' },
+      [N, 'Cihangir’in yokuşuna çıkıyorsunuz. Ceren minibüsü köşedeki kahvecinin önünde durduruyor. “Bir çay” diyor. “Babam kazanınca çay içerdi. Kaybedince de.”']],
+      next: 'i2x' },
 
+    i2x: { set: 'kafe', on: ['selin', 'yigit', 'arda', 'ceren'], tepki: [{ satir: 3, secenekler: [{ t: 'Yaşa Yiğit!', y: 1, ifade: 'kahkaha', cevap: 'Ustam öder ama!' }, { t: '(çayını kaldır)', y: 0 }, { t: 'Kim ödüyor şimdi?', y: -1, cevap: 'Ustam! Kazandı ya!' }] }], lines: [
+      [N, 'Köşedeki kahveci. Kar gününün, salebin, kurabiyenin kahvecisi. Kahveci sizi görünce iki masayı birleştiriyor. Haberi biliyor. Mahallede haber kombiden hızlı.'],
+      [N, 'Selin kapıdan giriyor, nefes nefese, telefonu elinde. Arkasından Arda, çello kutusu yok, eli boş, ilk defa.'],
+      [N, 'Selin telefonu masanın ortasına koyuyor. Bir haber sitesi. Manşet: “Kombi devine hakem heyetinden ret. Savcılık incelemesi başlıyor.”'],
+      ['yigit', 'Herkese salep! Ustamdan! Ustam kazandı!'],
+      [N, 'Ceren Yiğit’e bakıyor. “Benden mi?” diyor. Yiğit başını sallıyor, gururla. Ceren cüzdanını çıkarıyor. İçinde iki yüz lira, bir de bir kombi contası. İkisini de masaya koyuyor.'],
+      [N, 'Selin ekranı kaydırıyor. Haberin altında bir satır daha. “Davaya konu anonim hesabın sahibi duruşmada kimliğini açıkladı.” Selin sana bakıyor. Gülmeye başlıyor. Ağlayarak.', 'heyet_isim'],
+      [N, 'Selin hesabın sayfasını açıyor. Takipçi sayısı. Dört yüz bin. Dört yüz on iki bin. Selin ekranı yeniliyor. Dört yüz on yedi. “Yüzünü gösterince artıyormuş” diyor. “İki yıl boşuna saklamışız.”', 'heyet_isim'],
+      [N, 'Selin bir şey soracak, sormuyor. Haberde “tanık” yazıyor. Adın küçük harflerle, dosya numarasının yanında. Selin parmağıyla adına dokunuyor. “Bir tanık” diyor. “O da bir şey.”', 'heyet_tanik'],
+      [N, 'Selin bir şey soracak, sormuyor. Haberde tanıkların adı var. Seninki yok. Selin ekranı kapatıyor. Ceren masanın öbür ucunda, çayını karıştırıyor. Sana bakmıyor.', 'heyet_disari'],
+      [N, 'Arda masanın altında bir zarfı dizinde tutuyor. Beyaz, uzun, yabancı pullu. Bir şey söyleyecek gibi oluyor. Söylemiyor. Zarfı montunun cebine sokuyor. “Sonra” diyor. “Bugün sizin gününüz.”'],
+      [N, 'Ceren çay bardağını kaldırıyor. Bir an kimse anlamıyor. Sonra herkes kaldırıyor. Salep, çay, bir de kahvecinin kendi bardağı.'],
+      ['ceren', 'Babama. On beş yıl bekledi. Bir de... bekleten herkese.'],
+      [N, 'Bardaklar tıklıyor. Kahveci radyoyu açıyor. Klasik. Arda kulağını kabartıyor. “Bu bizim orkestra” diyor. “Konseri yayınlıyorlar. Tekrar.”'],
+      [N, 'Ceren seni apartmanın önünde bırakıyor. Minibüs öksürüyor, gidiyor. Sen kapının önünde kalıyorsun. Apartmanın kapısı aralık. Merdivenden bir bavulun tekerlek sesi geliyor, bir de bir atasözü.']],
+      next: 'i3' },
     i3: { set: 'apartman', mood: 'gece', on: ['nadir', 'bulent'], lines: [
       [N, 'Akşam. Apartmana dönüyorsun. Merdivenin başında biri. Yetmişlerinde, güneş yanığı, beyaz bıyık, hasır şapka, ocakta. Bir bavul. Bir de bir Antalya güneşinin hâlâ yüzünde duran kızıllığı.'],
       [N, 'Nadir Bey. Ev sahibin. Antalya’dan gelmiş. Bülent Abi yanında, heyecanlı, elini ovuşturarak. “Nadir Bey geldi!” diyor. “Antalya’dan! Uçakla!”'],
@@ -138,6 +179,9 @@ export const bolum9 = {
       [N, 'Nadir Bey bir an duruyor. Sana bakıyor. Gözleri kısılıyor. Sesli mesajlarında “dört yüz bin kişi” dediğin günü hatırlıyor.', 'nadir_tehdit'],
       ['nadir', 'Neyse. Ben bir karar verdim. Atalarımız ne demiş? “Kombi kiracıya ait değilmiş.” Avukat oğlumun kızı öyle dedi. Yeni kombi alıyorum. Bu daireye. Ama bir şartla. O usta kız takacak. Yetkili servis değil. O kız.'],
       [N, 'Nadir Bey bir de bir şey soruyor, gözlerini kısarak. “Bir de şunu söyle. Bülent dedi ki o hesap... o hesap senmişsin. Doğru mu? Gazeteci misin sen?”', 'heyet_isim'],
+      [N, 'Nadir Bey bavulunun ön cebinden bir broşür çıkarıyor. Bir kombi kataloğu. Sayfaların köşesi kıvrılmış, fiyatların altı çizilmiş. En ucuzunun yanına kurşun kalemle bir not: “Bu yeter.”'],
+      ['bulent', 'Nadir Bey, ben söyleyeyim, en pahalısını alın. Ucuz kombiyi doğalgaz şirketi uzaktan kapatabiliyor.'],
+      [N, 'Nadir Bey Bülent Abi’ye bakıyor. Uzun uzun. Sonra broşürü kapatıyor. “Bülent” diyor. “Otuz yıldır bu binanın yöneticisisin. Otuz yıldır aynı lafı ediyorsun. Ben de otuz yıldır aynı cevabı veriyorum. Damlaya damlaya göl olur.” Bülent Abi bunun cevap olup olmadığını düşünüyor.'],
       [N, 'Nadir Bey bekliyor. Hasır şapkası elinde. Bülent Abi yanında, kedisi kucağında.']],
       ipucu: 'Ev sahibin Antalya’dan geldi. Ona nasıl karşılık verdiğin, bu dairenin ve bu kışın son sahnesinin tonunu belirler.',
       choices: [
