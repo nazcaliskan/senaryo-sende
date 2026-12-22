@@ -18,6 +18,15 @@ export const bolum10 = {
       [N, 'Sokak sessiz. Afişler hâlâ duvarlarda. Babanın yüzü. Bir milim bile eğri değil.'],
       [N, 'Fırıncı Hamdi kapıda. Bir simit uzatıyor babana. Bir şey demiyor. Yasak. Ama simidi uzatıyor.'],
       [N, 'Hayriye Teyze penceresinde. Bülbül kucağında. Babana el sallıyor. Yasak. Ama el sallıyor.']],
+      next: 'j0x' },
+
+    j0x: { set: 'okul', mood: 'bahce', on: ['hayriye'], tepki: [{ satir: 2, secenekler: [{ t: 'Bülbül de oy mu verecek?', y: 1, ifade: 'kahkaha', cevap: 'Verse Tahsin’e verirdi.' }, { t: '(arabayı it)', y: 0 }, { t: 'Kedi yasak teyze.', y: -1, cevap: 'Kanunda yazmıyor.' }] }], lines: [
+      [N, 'Okulun bahçesi. Sabah sekiz. Bir polis, iki sandık başkanı, bir masa, bir liste. Kuyruk kapıya kadar.'],
+      [N, 'Hayriye Teyze geliyor. Bir pazar arabası. İçinde Bülbül. Battaniyeye sarılı. Bastonu arabanın sapında.'],
+      ['hayriye', 'Bülbül evde kalmadı. Kırk yıldır her seçimde kocamla gelirdim. Kocam yok. Bülbül var.'],
+      [N, 'Polis arabaya bakıyor. Bir kedi. Kanunda bir şey var mı? Yok. Polis başını sallıyor. Hayriye Teyze geçiyor.'],
+      [N, 'Kuyrukta fırıncı Hamdi, un kokulu. Kahveci Rıza, kravatlı. Berber Nihat, kolonya kokulu. Kuzguncuk bir okul bahçesinde, bir sabah, kuyrukta.'],
+      [N, 'Doksan yaşındaki Beylerbeyi adayı da kuyrukta. Kuzguncuk’ta değil, kendi mahallesinde oy verecek, ama yanlış okula gelmiş. Ayşen Hanım ona yol tarif ediyor. Amca babana el sallıyor: “Unutma, aza!”']],
       next: 'j1' },
 
     j1: { set: 'okul', on: ['aysen', 'tahsin', 'cevdet'], lines: [
@@ -37,6 +46,14 @@ export const bolum10 = {
       [N, 'Oğuz bahçenin duvarında oturuyor. Elleri toprak. Sabah bostandaydı. İncirin dibine bir kâğıt gömmüş. Ne yazdığını söylemiyor.'],
       [N, 'Bahçede bir televizyon. Okulun hademesinin. Bir haber: “Kuzguncuk’ta hayalet seçmen iddiası savcılıkta.”', 'yayin_hepsi'],
       [N, 'Uzakta, Beylerbeyi yönünden, bir orkestranın provası. Gazino. Zafer kutlamasının provası. Rüzgâr bir arabesk getiriyor.']],
+      next: 'j2x' },
+
+    j2x: { set: 'sokak', on: ['aysen', 'cevdet'], lines: [
+      [N, 'Öğleden sonra. Okulun önünden bir minibüs geçiyor. Kapısında Cevdet’in afişi. İçinde davul. Zurna. Bir hoparlör: “Cevdet yine Cevdet!”'],
+      [N, 'Yasak. Seçim günü propaganda yasak. Ayşen Hanım okulun kapısından çıkıyor. Ellerini beline koyuyor. Minibüsün önüne geçiyor. Minibüs duruyor.'],
+      [N, 'Ayşen Hanım şoförün camına eğiliyor. Bir şey söylüyor. Duyulmuyor. Şoför Selçuk. Yüzü kızarıyor. Davul susuyor. Zurna susuyor. Hoparlör bir “Cev...” deyip susuyor.'],
+      [N, 'Minibüs geri geri gidiyor. Yokuştan aşağı. Dönmeden. Ayşen Hanım kapıya dönüyor. Sana bakıyor. Gözlüğünü düzeltiyor. “Kolay gelsin” diyor. Bir göz kırpar gibi. Belki.'],
+      [N, 'Okulun bahçesinde alkış. Kısa. Sonra herkes kendi işine dönüyor. Yasak.']],
       next: 'j3' },
 
     j3: { set: 'okul', mood: 'gece', on: ['aysen', 'tahsin', 'cevdet', 'hayriye'], lines: [

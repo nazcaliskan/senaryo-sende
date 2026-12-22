@@ -41,6 +41,15 @@ export const bolum1 = {
       ['begum', 'Bakıcı! Sultan’ı göster. Hayır, öyle değil. Sol profilinden. Sol profili daha iyi. Mamasını yedi mi? Japon olanı? Ton balıklı?'],
       [N, 'Sultan’ı tablete tutuyorsun. Sultan tablete bakıyor. Begüm Hanım’ı görüyor. Ekrana bir pati vuruyor. Arama kapanıyor.'],
       [N, 'Tablet tekrar çalıyor. Begüm Hanım: “Görüyor musun? Beni özlemiş.”']],
+      next: 'a1c' },
+
+    a1c: { set: 'yali', on: ['nihat'], tepki: [{ satir: 3, secenekler: [{ t: 'Kedi asansörü mü?!', y: 1, ifade: 'saskin', cevap: 'Elbette. Sultan Bey merdiven sevmez.' }, { t: '(avizeye bak)', y: 0 }, { t: 'Bu delilik.', y: -1, cevap: 'Bu zenginlik efendim.' }] }], lines: [
+      [N, 'Nihat Bey yalıyı gezdiriyor. Kırk oda. Üç kat. Bir kütüphane, bir balo salonu, bir mutfak ki senin Kadıköy’deki dairenden büyük.'],
+      [N, 'İkinci kat. Bir kapı. Üstünde pirinç bir levha: “Sultan Mahmut.” İçeride bir avize. Kadife bir yatak. Bir tırmanma kulesi, ceviz. Pencerede Boğaz.'],
+      [N, 'Duvarda küçük, camlı bir kutu. Bir düğme. Nihat Bey basıyor. Kutu iniyor. Bir asansör. Kedi boyutunda.'],
+      ['nihat', 'Kedi asansörü. Mutfaktan Sultan Bey’in odasına. Begüm Hanım İtalya’dan getirtti.'],
+      [N, 'Asansör mutfağa iniyor. Boş. Gıcırdıyor. Yukarıdan Sultan bakıyor. Asansöre hiç binmemiş. Merdiveni kullanıyor. Her seferinde.'],
+      [N, 'Nihat Bey asansörün düğmesine bir kere daha basıyor. Alışkanlıkla. “Bir gün binecek” diyor. Yedi yıldır diyor.']],
       next: 'a2' },
 
     a2: { set: 'yali', mood: 'gece', on: ['nihat'], lines: [
@@ -71,6 +80,14 @@ export const bolum1 = {
       [N, 'Can bir an duruyor. Gülümsemesi yerinde ama gözleri değil. “Tehlike benim göbek adım” diyor. “Can Tehlike.” Gülüyor. Kendi şakasına. Yalıya giriyor. Arka kapıdan. Anahtarı var.', 'can_supheli'],
       [N, 'Rüzgâr çıkıyor. Birden. Boğaz’ın üstünde bir şimşek. Uzakta, Karadeniz tarafında. Sonra bir tane daha. Yakın.'],
       [N, 'İlk damla. İkinci. Sonra sağanak.']],
+      next: 'a3c' },
+
+    a3c: { set: 'yali', mood: 'gece', on: ['nihat'], lines: [
+      [N, 'Fırtına geliyor. Nihat Bey bütün kepenkleri tek tek kapatıyor. Kırk oda. Yüz pencere. Sen yardım ediyorsun. Kırk dakika.'],
+      [N, 'Bir pencere sıkışıyor. Sultan’ın odasınınki. Nihat Bey uğraşıyor. Menteşe paslı. Kapanmıyor. Nihat Bey bir havlu sıkıştırıyor. “Sabaha dayanır” diyor.'],
+      [N, 'Elektrik bir gidip geliyor. Nihat Bey bir çekmeceden mumlar çıkarıyor. Gümüş şamdanlar. Her odaya bir mum. Yalı bir kilise gibi.'],
+      [N, 'Sultan mumlara bakıyor. Bir mumun alevine pati uzatıyor. Nihat Bey mumu yükseğe kaldırıyor. Sultan vazgeçiyor.'],
+      [N, 'Can’ın odasının kapısı kapalı. İçeriden bir telefon sesi. Fısıltı. “Yarın... bot... fırtına iyi...” Kapının önünden geçerken duyuyorsun. Ya da rüzgâr.']],
       next: 'a4' },
 
     a4: { set: 'yali', mood: 'yagmur', on: ['nihat'], lines: [

@@ -34,6 +34,14 @@ export const bolum6 = {
       ['begum', 'Yetmiş iki saat. Fidye notu da yetmiş iki saat diyordu.'],
       [N, 'Müdür kızarıyor. “Hanımefendi, bu bizim için de... alışılmadık. Bir kedi için beş milyon. Ama prim ödenmiş. Peşin. Can Bey’in kartıyla.”'],
       [N, 'Begüm Hanım ayağa kalkıyor. Kar’ı müdürün masasına koyuyor. Kar müdürün kravatını kokluyor. “Bu Sultan değil” diyor Begüm Hanım. “Ama Sultan bulunursa sizin beş milyonunuz cebinizde kalır. Bulun.”']],
+      next: 'f0x' },
+
+    f0x: { set: 'sokak', on: ['begum'], lines: [
+      [N, 'Levent’ten çıkıyorsunuz. Begüm Hanım yürümek istiyor. Nişantaşı’na kadar. Topuklularıyla. Kırk dakika.'],
+      [N, 'Bir pet shop. Begüm Hanım duruyor. Vitrinde tasmalar. Begüm Hanım içeri giriyor. Bir tasma alıyor. Basit, kırmızı, deri. Sultan’ınki altın.'],
+      ['begum', 'Bu Kar için. Ya da Sultan için. Bilmiyorum. Döndüğünde basit bir tasma takacağım. Altın tasma ağır gelmiştir ona. Yedi yıl.'],
+      [N, 'Kasada bir kız Begüm Hanım’ı tanıyor. “Sultan’ın annesi!” Begüm Hanım bir an kaskatı. Sonra gülümsüyor. “Evet” diyor. Sesi titriyor. “Annesiyim.”'],
+      [N, 'Dükkândan çıkarken Begüm Hanım ilk defa kolunu sana uzatıyor. Topukluları yoruldu. Koluna giriyor. Nişantaşı’nda iki kişi, bir tasma.']],
       next: 'f1' },
 
     f1: { set: 'kafe', on: ['lara'], lines: [
@@ -69,6 +77,13 @@ export const bolum6 = {
       [N, 'Dr. Ali bir harita açıyor. Telefonunda. Bir nokta. “Gulf Pets”in kayıtlı adresi. Anadolu Feneri. Eski karantina binası.', 'delil_cip'],
       [N, 'Barınağın kapısında kollarında yara bandıyla bir kedi. Senin ameliyatta tuttuğun kedi. Topallıyor ama yürüyor. Sana doğru. Ayaklarına sürünüyor.'],
       ['ali', 'Seni tanıyor. Kedi unutmaz. Seni hep hatırlayacak. Bunu bil.']],
+      next: 'f2x' },
+
+    f2x: { set: 'vapur', mood: 'gece', on: [], lines: [
+      [N, 'Barınaktan Sarıyer’e. Sonra Sarıyer’den yalıya vapurla. Son sefer. Güvertede beş kişi.'],
+      [N, 'Bir balıkçı oltasıyla. Bir çift, el ele. Bir kadın, kucağında bir taşıma çantası. Kedi. Gri. Uyuyor.'],
+      [N, 'Kadın seni görüyor. Telefonunu çıkarıyor. “Sultan’ın bakıcısı değil misiniz?” Fikriye Teyze’nin grubunda. “Benim kedim de bir kere kaçtı” diyor. “Üç gün. Bir çatıda buldum. Kediler döner. İnanın.”'],
+      [N, 'Vapur yalının iskelesinin önünden geçiyor. Yalının ışıkları yanık. Bir pencerede Begüm Hanım. Pencereden Boğaz’a bakıyor. Bir pencere, bir kadın, bir gece.']],
       next: 'f3' },
 
     f3: { set: 'yali', mood: 'gece', on: ['begum', 'nihat'], lines: [

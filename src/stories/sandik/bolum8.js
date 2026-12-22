@@ -29,6 +29,15 @@ export const bolum8 = {
       [N, 'Annen sandalyeye çöküyor. Kırk iki yıllık evlilik. Elleri dizlerinde. Önlüğü hâlâ üstünde. Unlu.'],
       ['nuran', 'Benim suçum. Zarfı ben açtım. Ya da ben ısrar ettim. Otuz sekiz yıl bir zarf açmayan adama zarf açtırdım.'],
       [N, 'Otomatın önüne gidiyorsun. Boş. Bozuk paran var. Otomat yine de bir şey düşürmüyor. Bir tekme. Bir paket bisküvi düşüyor. Annene uzatıyorsun. Annen bisküviye bakıyor. Sonra gülüyor. Ağlarken.']],
+      next: 'h1x' },
+
+    h1x: { set: 'hastane', mood: 'gece', on: ['nuran'], lines: [
+      [N, 'Gece üç. Acil servisin koridoru. Yanınızda bir düğün. Gerçekten. Gelinlikli bir kadın sedyede. Bileği burkulmuş. Halay çekerken.'],
+      [N, 'Gelinin akrabaları koridoru doldurmuş. Takım elbiseler, pullu elbiseler, bir davul. Davulcu davulunu kucağında tutuyor, çalmıyor. Hemşire bakıyor.'],
+      [N, 'Damadın annesi annene bir lokum uzatıyor. “Düğün lokumu” diyor. “Hastanede de düğün düğündür.” Annen alıyor. Yiyor. İlk defa gece boyunca bir şey yiyor.'],
+      ['nuran', 'Kırk iki yıl önce bizim düğünde de biri bayıldı. Babanın annesi. Gelinliğimin eteğine bastı, düştü. Tahsin onu taşıdı, hastaneye. Düğün gecesi hastanedeydik. Böyle bir koridorda.'],
+      [N, 'Gelinin annesi duyuyor. Gülüyor. “Hayırlı bir başlangıç” diyor. “Hastanede başlayan evlilik uzun sürer.”'],
+      [N, 'Doktor çıkıyor. Gelinin bileği sarılmış. Gelin topallayarak çıkıyor. Akrabalar alkışlıyor. Davulcu bir kere vuruyor. Hemşire bakıyor. Davulcu duruyor. Düğün koridordan çıkıyor. Annen arkalarından bakıyor. Gülümsüyor.']],
       next: 'h2' },
 
     h2: { set: 'hastane', mood: 'safak', on: ['tahsin'], lines: [
@@ -50,6 +59,15 @@ export const bolum8 = {
       [N, 'Annen kapıda. Bir termos çay. Kaçak. Doktor çay yasakladı. Baban termosa bakıyor. Annen bakıyor. İkisi gülüyor.'],
       ['nuran', 'Kampanya ne olacak Tahsin? Bir hafta kaldı. Sen burada.'],
       ['tahsin', 'Kampanya devam edecek. Ben yokum ama kapı kapı biri gidecek. Defterimle.']],
+      next: 'h2x' },
+
+    h2x: { set: 'kuzguncuk_oda', on: ['nuran'], tepki: [{ satir: 1, secenekler: [{ t: 'Ben de açarım!', y: 1, ifade: 'kahkaha', cevap: 'Sen yırtarsın, ben açarım.' }, { t: '(un serp)', y: 0 }, { t: 'Anne, uyu biraz.', y: -1, cevap: 'Uyuyamam. Açarım.' }] }], lines: [
+      [N, 'Sabah dört. Eve dönüyorsun. Mutfakta ışık. Annen. Önünde bir dağ hamur. Yüz gözleme. Kimse istemedi.'],
+      ['nuran', 'Gerildiğimde hamur açarım biliyorsun. Bu gece çok gerildim.'],
+      [N, 'Yanına geçiyorsun. Bir oklava. Hamur. Açıyorsun. Yırtılıyor. Annen yırtığı kapatıyor, bir parmakla. Kırk yıllık hareket.'],
+      [N, 'Un her yerde. Saçında, kaşında, telefonunda. Annen gülüyor. “Proje yöneticisi” diyor. “Undan proje.”'],
+      [N, 'Saat beş. Elli gözleme. Saat altı. Yüz. Mutfak bir fırın. Pencereden ezan. Annen son gözlemeyi tepsiye koyuyor.'],
+      ['nuran', 'Bunları hastaneye götüreceğim. Hemşirelere. Doktora. Düğün ailesine. Babanın oda arkadaşına. Bir gözleme bir hastaneyi iyileştirmez ama bir sabahı iyileştirir.']],
       next: 'h3' },
 
     h3: { set: 'kuzguncuk', on: ['nuran', 'semih', 'hayriye'], lines: [

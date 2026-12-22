@@ -33,6 +33,14 @@ export const bolum4 = {
       [N, 'Dr. Ali bir alet çıkarıyor. Küçük, el büyüklüğünde. Çip okuyucu. Kedinin ensesine tutuyor. Bip. Ekranda: “Çip bulunamadı.”'],
       ['ali', 'Sultan’ın çipi var mı? Begüm Hanım gibi biri kesin taktırmıştır. Bu kızın çipi yok. Bu kız. Sultan erkek değil mi?'],
       [N, 'Kedi sana bakıyor. Sultan değil. Ama aynı. Bir ikiz. Bir sokak ikizi.']],
+      next: 'd1x' },
+
+    d1x: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], tepki: [{ satir: 2, secenekler: [{ t: 'Kaptan çok yakışıklı!', y: 1, ifade: 'gulumse', cevap: 'Duydun mu Kaptan? İltifat.' }, { t: '(Kaptan’ı sev)', y: 1 }, { t: 'Üç bacaklı mı?', y: -1, cevap: 'Üç bacak, bin kalp.' }] }], lines: [
+      [N, 'Dr. Ali seni barınakta gezdiriyor. Köpek bölmesi. Elli köpek. Kedi bölmesi. Kırk kedi. Bir de bir kaplumbağa. Kimse almadı.'],
+      [N, 'Bir köpek üç bacaklı. Siyah, iri, bir gözü yok. Kuyruğu durmadan sallanıyor. Dr. Ali eğilip başını okşuyor.'],
+      ['ali', 'Bu Kaptan. Bir tekne pervanesi. Rumelifeneri’nde. Üç yıl önce. Kimse almıyor. Ben de vermiyorum.'],
+      [N, 'Bir grup çocuk geliyor. Okul gezisi. Öğretmenleri önde. Çocuklar kafeslere koşuyor. Bir kız kaplumbağayı görüyor. “Bunun adı ne?” Dr. Ali “yok” diyor. Kız “Şimşek” diyor. Kaplumbağanın adı oldu.'],
+      [N, 'Kaptan çocukların arasında. Üç bacakla koşuyor. Bir çocuk onu kucaklıyor. Kaptan çocuğun yüzünü yalıyor. Öğretmen fotoğraf çekiyor. Dr. Ali gülümsüyor. Gözleri ıslak.']],
       next: 'd1b' },
 
     d1b: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], lines: [
@@ -83,6 +91,14 @@ export const bolum4 = {
       [N, 'Dr. Ali başını sallıyor. Kafesi kapatıyor. Kar’ın başını okşuyor parmaklıkların arasından. “Haklısın” diyor. “Yorgunluktan saçmaladım.” Sana bakıyor. “Ama iyi ki saçmaladım. Hayır dediğin için.”', 'kar_hayir'],
       [N, 'Telefonun titriyor. Nihat Bey. Hiç aramaz. Arıyor. Sesi titrek.'],
       ['nihat', 'Begüm Hanım geldi. Paris’ten. Habersiz. Salonda. Sizi bekliyor. Bir de... Can Bey’i soruyor.']],
+      next: 'd3x' },
+
+    d3x: { set: 'sokak', mood: 'gece', on: ['ali'], lines: [
+      [N, 'Barınağın minibüsü. Eski, beyaz, kapısında bir pati izi. Dr. Ali direksiyonda. Seni yalıya bırakıyor. Orman yolu. Karanlık.'],
+      [N, 'Radyo. Tek bir kanal çekiyor. Eski şarkılar. Dr. Ali eşlik ediyor. Kötü. Çok kötü. Kendisi de biliyor. Gülüyor.'],
+      ['ali', 'Barınaktaki köpekler şarkı söylediğimde susar. Ya beğeniyorlar ya korkuyorlar.'],
+      [N, 'Bir viraj. Farlarda bir tilki. Dr. Ali frene basıyor. Tilki bakıyor. Gidiyor. Dr. Ali bir şey diyor, kendi kendine: “Sağlıklı. Kuyruğu dolgun.” Veteriner gözü.'],
+      [N, 'Yalının kapısı. Dr. Ali motoru kapatmıyor. Bir an. Sana bakıyor. “Yarın da gel” diyor. “Sultan için değil. Kaptan seni sevdi.” Kaptan arka koltukta değil. Barınakta. Ama Dr. Ali öyle diyor.']],
       next: 'd4' },
 
     d4: { set: 'yali', mood: 'gece', on: ['begum', 'nihat'], lines: [

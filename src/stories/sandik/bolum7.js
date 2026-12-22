@@ -66,6 +66,15 @@ export const bolum7 = {
       [N, 'Murat Bey tekrar ediyor. Yavaş, net, bir satışçı gibi. Kelimesi kelimesine. “Babanı sakinleştir. Seçimden sonra bostan bizim. Cevdet kaşeyi basacak.” Cebindeki telefon kaydediyor. Her kelimeyi.', 'rusvet_kayit'],
       [N, 'Kutuyu alıyorsun. Ağır. Murat Bey gülümsüyor. Elini sıkıyor. “Akıllısın” diyor. Gidiyor. Kutu kucağında. Zarf baklavaların altında. Yukarıdan babanın sesi geliyor, rüzgâra karşı.', 'rusvet_al'],
       [N, 'Vapur iskeleye yanaşıyor. Murat Bey ilk iniyor. Siyah bir araba bekliyor. Kapısını Cevdet’in yeğeni Selçuk açıyor.']],
+      next: 'g2x' },
+
+    g2x: { set: 'iskele', on: ['semih'], lines: [
+      [N, 'Kuzguncuk iskelesi. Vapur yanaşıyor. Murat Bey önden iniyor. Siyah araba. Selçuk kapıyı açıyor.'],
+      [N, 'Semih yanında. Telefonu kaldırmış. Çekiyor. “Selçuk müteahhidin şoförü mü oldu?” diyor. “Bakkal yeğeni, şoför. Kariyer.”'],
+      [N, 'Araba gidiyor. İskelede yüz kişi iniyor. Hepsi gözlemeyle, hepsi gülerek. Bir miting vapurdan iniyor, bir mahalleye dağılıyor.'],
+      [N, 'Hayriye Teyze bastonuyla en son iniyor. Bülbül kucağında, deniz tutmuş. “Bir daha vapura binmem” diyor. Sonra: “Gelecek hafta yine var mı?”'],
+      [N, 'Annen boş tepsileri topluyor. Üç tepsi, yüz yirmi gözleme. Bir Japon turistin bıraktığı bir kartpostal tepsinin üstünde. Japonca. Altına İngilizce: “Thank you, mother of the candidate.”'],
+      ['semih', 'Deniz abla iskelenin ucunda. Seni bekliyor galiba. Ya da martıları.']],
       next: 'g3' },
 
     g3: { set: 'iskele', mood: 'gece', on: ['deniz'], lines: [

@@ -37,6 +37,13 @@ export const bolum3 = {
       [N, 'Emirgan. Balkon. Bulut. Bulut’un sahibi seni içeri çağırıyor. Bir çay. Bulut’un albümü. Bulut bebekken. Bulut ilk doğum gününde. Kırk dakika.'],
       [N, 'Rumelikavağı. Kaniş. Kanişin sahibi “kedi değil ama Sultan’ı sever” diyor. “Bir kere Instagram’da beğendi. Kanişim. Benim hesabımdan.”'],
       [N, 'Öğlen. Bir dolmuş. Sarıyer’e. Dolmuşta bir teyze telefonuna bakıyor. Gruptaki. Seni tanıyor. “Bakıcı! Bulut’u gördün mü? Benim fotoğrafımdı o!” Dolmuş şoförü dönüp bakıyor. “Kedi mi arıyorsunuz? Benim de kedim kayıp. Üç yıl oldu.”']],
+      next: 'c1x' },
+
+    c1x: { set: 'sariyer_sahil', on: [], lines: [
+      [N, 'Öğlen. Sarıyer sahili. Bir balık-ekmek. Bir bank. Bir mola. Sabahtan beri üç sahte ihbar.'],
+      [N, 'Bir martı bankın arkasında. Bekliyor. Balığın yarısını yerken martı iniyor. Ekmeğin öbür yarısını kapıyor. Uçuyor.'],
+      [N, 'Yanındaki banktaki amca gülüyor. “Sarıyer martısı” diyor. “Sultan’dan bile şımarık.” Amca da Sultan’ı biliyor.'],
+      [N, 'Amca bir şey daha söylüyor. Cuma gecesi fırtınada iskelede biri vardı. Rıfat Usta’nın teknesinin orada. Bir ışık. Bir kamera ışığı. Kırmızı. “Rıfat’ın kamerası” diyor. “Teknesini kimse çalmasın diye takmış. Bütün gece kaydeder.”']],
       next: 'c2' },
 
     c2: { set: 'sariyer_sahil', on: ['tolga'], lines: [
@@ -75,6 +82,13 @@ export const bolum3 = {
       [N, 'Emre ekran görüntüsünü sana gönderiyor. “Begüm Hanım’ın uşağı değil mi bu?” diyor. “Bazen onunla gelir. Hiç konuşmaz. Bir kere bana bir lokum verdi. Altın kaplı kutuda.”', 'mama_fis'],
       [N, 'Bir kutu alıyorsun. Yüz yirmi lira. Emre poşetliyor. “Sultan dönünce ilk bunu yesin” diyor. “İkinci kâseden. O birinciyi hep yere atar.” Herkes Sultan’ın protokolünü biliyor.', 'mama_gec'],
       [N, 'Nişantaşı’ndan dolmuşla Sarıyer’e. Akşam olmuş. Boğaz’ın ışıkları. Telefonda Sultan’ın hesabı. Yeni bir paylaşım yok. Ama bir hikâye. Siyah. Üstünde bir yazı: “Gün 2.”']],
+      next: 'c3x' },
+
+    c3x: { set: 'sokak', mood: 'gece', on: [], lines: [
+      [N, 'Nişantaşı’ndan dönüş. Akşam trafiği. Bir otobüs, bir metro, bir dolmuş. Üç vasıta. Bir saat kırk dakika.'],
+      [N, 'Dolmuşta telefonunu açıyorsun. Sultan’ın hesabı. Bir hikâye daha. Siyah ekran. Bir yazı: “Gün 2. Mama güzel.” Mama güzel.'],
+      [N, 'Kaçıranlar Sultan’ın mamasını biliyor. Japon. Nişantaşı’ndan. Yaşlı bir bey. Eldivenli.'],
+      [N, 'Dolmuş Emirgan’da duruyor. Camdan bir balkon. Bulut. İran kedisi. Sabahki. Seni görüyor. Mavi gözleriyle. Bulut’un sahibi balkonda el sallıyor. Sen de sallıyorsun. Bir şehir, bir kedi ağı, bir gece.']],
       next: 'c4' },
 
     c4: { set: 'yali', mood: 'gece', on: ['nihat'], lines: [

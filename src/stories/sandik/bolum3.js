@@ -34,6 +34,16 @@ export const bolum3 = {
       [N, 'Afişler bir çuvala giriyor. Semih çuvalı omzuna alıyor. Baban kapıda dönüyor. Duvardaki yirmi yılın afişlerine bakıyor.'],
       ['tahsin', 'Benimki de buraya asılır mı?'],
       [N, 'Doğan Bey bir afişi alıp duvara bantlıyor. En üste. Kazananların yanına. “Şimdilik” diyor. “Kazanırsan kalır.”']],
+      next: 'c0c' },
+
+    c0c: { set: 'vapur', on: ['semih', 'tahsin'], lines: [
+      [N, 'Vapur. Bir çuval afiş. Güvertede yağmur başlıyor. Çuval ıslanıyor.'],
+      [N, 'Semih çuvalı kucaklıyor. Montunu üstüne atıyor. Baban şemsiyesini açıyor, çuvalın üstüne tutuyor. Kendisi ıslanıyor.'],
+      ['tahsin', 'Kırk yıl mektupları böyle taşıdım. Kendim ıslanırım, mektup ıslanmaz.'],
+      [N, 'Bir yolcu çuvala bakıyor. Bir afiş ucu görünüyor. Babanın yüzü. Yolcu babana bakıyor. Sonra afişe. “Siz misiniz?” diyor. Baban başını sallıyor. Islak.'],
+      [N, 'Yolcu bir afiş istiyor. Evine asacakmış. Baban bir tane veriyor. Sonra bir kadın. Sonra bir öğrenci. Kuzguncuk iskelesine varmadan on afiş gidiyor. Üsküdar’a, Beşiktaş’a, Kadıköy’e.'],
+      ['semih', 'Amca, bunlar Kuzguncuk’ta oy veremez.'],
+      ['tahsin', 'Olsun. Duvarlarına assınlar. Belki bir gün buraya taşınırlar. Kira inerse.']],
       next: 'c1' },
 
     c1: { set: 'kuzguncuk', mood: 'gece', on: ['tahsin', 'nuran', 'semih'], lines: [
@@ -44,6 +54,15 @@ export const bolum3 = {
       [N, 'Kilisenin panosu. Papaz kapıda. Baban selam veriyor. Papaz gülümsüyor. “1998” diyor sadece. Pano açılıyor.'],
       [N, 'Semih bir duvara tırmanıyor. Afişi en yükseğe yapıştırıyor. İniyor. Telefonla çekiyor. “Drone çekimi gibi oldu” diyor. Drone yok.'],
       [N, 'Baban her afişten sonra geri çekiliyor. Bakıyor. Düzeltiyor. Bir milim sağa. Bir milim sola. Otuz sekiz yıl zarfların pulunu da böyle düz yapıştırdı.']],
+      next: 'c1b' },
+
+    c1b: { set: 'kuzguncuk', mood: 'gece', on: ['semih'], tepki: [{ satir: 3, secenekler: [{ t: 'Bant hırsızı!', y: 1, ifade: 'kahkaha', cevap: 'Bülbül! Geri ver!' }, { t: '(Bülbül’ü kovala)', y: 0 }, { t: 'Bırak, kedi bu.', y: -1, cevap: 'Kampanya bandı ama!' }] }], lines: [
+      [N, 'Gece yarısına doğru. Sokağın köşesinde bir gölge. Bir genç. Telefonu kulağında. Sizi izliyor. Cevdet’in yeğeni Selçuk.'],
+      [N, 'Selçuk telefonda fısıldıyor. Her afişten sonra. “Bir tane daha. Fırının camı.”'],
+      [N, 'Bülbül bir duvarın üstünde. Bandın rulosunu görüyor. Atlıyor. Rulo ağzında. Kaçıyor.'],
+      ['semih', 'Bülbül bandı kaptı! Son ruloydu!'],
+      [N, 'Kovalamaca. Bülbül çatıya. Semih duvara. Bant çatıdan sokağa yuvarlanıyor, açılarak. Bir şerit. Elli metre. Sokak bir hediye paketi gibi.'],
+      [N, 'Selçuk köşede gülüyor. Sonra kendini tutuyor. Telefona: “Bir kedi... boş ver.” Kayboluyor.']],
       next: 'c2' },
 
     c2: { set: 'iskele', mood: 'gece', on: ['deniz'], lines: [
@@ -94,6 +113,15 @@ export const bolum3 = {
       [N, 'Annen seni yardıma çağırıyor. Hamuru açıyorsun. Yırtılıyor. Annen gülüyor. “Proje yöneticisi” diyor. “Bir hamuru yönetemiyorsun.”'],
       [N, 'Pencereden baban görünüyor. Bahçede. Elinde yırtık afişler. Birini bir masaya koymuş, bantla yapıştırıyor. Yüzünün iki yarısını birleştiriyor. Dikkatle.'],
       [N, 'Annen pencereden bakıyor. Hamurdan elini çekmeden. “Kırk iki yıl” diyor. “Hiçbir şeyi atmaz bu adam. Yırtık bir zarfı bile.”']],
+      next: 'c3d' },
+
+    c3d: { tel: { ad: 'Kuzguncuk Dayanışma 🌳', tur: 'grup' }, set: 'kuzguncuk', mood: 'safak', on: ['hayriye', 'cevdet'], lines: [
+      [N, 'Sabah yedi. Grup. Fırıncı Hamdi bir fotoğraf atıyor. Yerde yırtık afişler. “Bu ne ayıp?”'],
+      ['hayriye', 'Gece kapüşonlular vardı. Gördüm. Biri Selçuk’tu. Yürüyüşünden tanırım.'],
+      ['cevdet', 'Komşular, yeğenim bütün gece evdeydi. Ben de evdeydim. Kınıyorum.'],
+      [N, 'Kahveci Rıza: “Cevdet abi, Selçuk sabaha karşı kahveye geldi, elinde maket bıçağı vardı, çay içti.” Grup susuyor.'],
+      ['cevdet', 'Maket bıçağı... ekmek kesmek için.'],
+      [N, 'Hayriye Teyze bir gülen yüz atıyor. Sonra bir tane daha. Sonra bir ekmek. Sonra bir bıçak. Hayriye Teyze emojiyi yeni öğrendi.']],
       next: 'c4' },
 
     c4: { set: 'kuzguncuk', mood: 'safak', on: ['nuran', 'hayriye', 'cevdet'], lines: [
@@ -104,6 +132,15 @@ export const bolum3 = {
       [N, 'Bakkalın kapısında Cevdet. Camdaki afişine bakıyor.', 'intikam_var'],
       [N, 'Cevdet camdaki yırtık afişe bakıyor. Sonra iskeleye. Sonra sana. Gülümsüyor. Telefonunu çıkarıyor. Bir fotoğraf çekiyor. Afişin.', 'intikam_var'],
       [N, 'Bakkalın kapısında Cevdet. Duvarlarda babanın afişleri. Yeniden asılmış. Düz. Bir milim bile eğri değil. Cevdet bir afişe yaklaşıyor. Bakıyor. Elini kaldırıyor. İndiriyor. Bakkala giriyor.', 'intikam_yok']],
+      next: 'c4b' },
+
+    c4b: { set: 'iskele', on: ['nuran', 'deniz'], tepki: [{ satir: 2, secenekler: [{ t: 'Afiyet olsun!', y: 1, ifade: 'gulumse', cevap: 'Annen bir dahi.' }, { t: '(peynir ekle)', y: 0 }, { t: 'Rakibe gözleme mi?', y: -1, cevap: 'Gözlemenin rakibi olmaz.' }] }], lines: [
+      [N, 'Sabah dokuz. Tezgâhın önünde bir turist grubu. Japon. Rehberin elinde bir bayrak. Hepsi gözleme istiyor. Annen kırk gözleme açıyor.'],
+      [N, 'Kuyrukta Deniz. Spor kıyafetli. Koşudan dönmüş. Bir gözleme istiyor. Annen bir an duruyor. Rakip aday. Sonra en iyisini veriyor. Bol peynirli.'],
+      ['deniz', 'Bu gözleme... bu benim kafemdeki her şeyden iyi. Nuran Hanım, tarifi satar mısınız?'],
+      ['nuran', 'Satmam kızım. Ama öğretirim. Salı günleri. Bedava. Oy yok.'],
+      [N, 'İmam kuyruğa giriyor. Arkasından papaz. İkisi bir gözlemeyi bölüşüyor. Japon turistler fotoğraf çekiyor. Rehber bir şey anlatıyor. “Kuzguncuk’ta dinler bir gözlemeyi paylaşır.” Turistler alkışlıyor.'],
+      [N, 'Kuyruğun sonunda Selçuk. Başı önde. Bir gözleme istiyor. Annen bakıyor. Bir şey demiyor. Gözlemeyi uzatıyor. Selçuk alıyor. Parasını vermek istiyor. Annen almıyor. Selçuk gidiyor. Kızarmış.']],
       next: 'c5' },
 
     c5: { set: 'kafe', on: ['semih', 'tahsin'], son: true, lines: [

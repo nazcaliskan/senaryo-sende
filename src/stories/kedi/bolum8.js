@@ -19,6 +19,13 @@ export const bolum8 = {
       [N, 'Necmi yolun kenarında bekliyor. Kasketi elinde. “Ben attım mesajı” diyor. “Sabah balığa çıktım. Kayalarda bir adam. Takım elbiseli. Eldivenin teki taşta. Öbürü elinde.”'],
       [N, 'Necmi önden yürüyor. Kayalar. Dalgalar. Islak taşlar. Barınağın arkası. Eski kırmızı teknenin yanı.'],
       [N, 'Teknenin gölgesinde biri oturuyor. Sırtını tekneye vermiş. Siyah takım, ıslak. Bir ayakkabısı yok. Ayak bileği şiş. Saçları dağınık. Nihat Bey. İlk defa saçları dağınık.']],
+      next: 'h0x' },
+
+    h0x: { set: 'sariyer_sahil', on: ['necmi'], lines: [
+      [N, 'Kayalara inen yol. Kaygan. Necmi önde. Kasketini tutuyor, rüzgâr. “Buradan dikkat” diyor. “Geçen yıl bir gelin düştü. Fotoğraf çekiliyordu. Benim kedilerimle.”'],
+      [N, 'Bir kaya. Bir yengeç. Bir martı. Bir terlik, tek. Necmi terliği alıyor. Bakıyor. Atıyor. “Bu değil” diyor. “Yaşlı beyin ayakkabısı siyahtı. Rugan.”'],
+      [N, 'Dalgalar kayalara vuruyor. Köpük. Necmi bir kayanın üstüne çıkıyor. Bakıyor. Eliyle gösteriyor. Aşağıda, teknenin gölgesinde, siyah bir şey. Bir ayakkabı. Rugan.'],
+      [N, 'Necmi aşağı iniyor. Bir genç gibi. Elli yaşında. Kedi hırsızlığı çevik tutuyor insanı.']],
       next: 'h1' },
 
     h1: { set: 'iskele', on: ['nihat', 'necmi'], lines: [

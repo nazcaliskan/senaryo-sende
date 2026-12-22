@@ -25,6 +25,14 @@ export const bolum9 = {
       [N, 'Şükrü Bey anlatıyor: Propaganda yasağı akşam altıda başlıyor. Ondan sonra paylaşılan her şey suç duyurusuna dönebilir. Resmi yol yavaş: savcılık, seçim kurulu, haftalar. Hızlı yol tehlikeli. Hiçbir şey yapmamak... o da bir yol.'],
       ['nuran', 'Şükrü Bey, sen olsan ne yapardın?'],
       [N, 'Şükrü Bey gülümsüyor. “Ben kırk yıl avukatlık yaptım Nuran Hanım. Hiçbir zaman hiçbir şeyi müvekkilim yerine yapmadım. Ama annenin gözlemesini yerdim.”']],
+      next: 'i0x' },
+
+    i0x: { set: 'sokak', on: ['nuran'], lines: [
+      [N, 'Şükrü Bey’in bürosundan çıkıyorsunuz. Üsküdar çarşısı. Cumartesi. Kalabalık. Bir balıkçı, bir kasap, bir pazarcı. Herkes bağırıyor.'],
+      [N, 'Annen bir domates tezgâhında duruyor. Domateslere bakıyor. Elleriyle tartıyor. Kırk yıllık pazar alışkanlığı. “Kuzguncuk domatesi değil bunlar” diyor. “Bostanınki gibi değil.”'],
+      [N, 'Pazarcı annenin yüzüne bakıyor. “Siz gözlemeci teyze değil misiniz?” diyor. “Videoda gördüm.” Bir kilo domates uzatıyor. Para almıyor.'],
+      ['nuran', 'Ben aday değilim oğlum. Kocam aday.'],
+      [N, 'Pazarcı: “Ben size oy verirdim. Kocanıza da veririm ama. Gözleme için.” Annen kızarıyor. Domatesleri alıyor. Yürüyor. Arkasından pazarcı bağırıyor: “Muhtar hanım! Domatesler!” Annen dönmüyor. Ama gülüyor.']],
       next: 'i1' },
 
     i1: { set: 'gazino', on: ['cevdet', 'murat'], lines: [

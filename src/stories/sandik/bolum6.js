@@ -63,7 +63,7 @@ export const bolum6 = {
       ['tahsin', 'Otuz sekiz yıl postacıydım hanımefendi. Hepsinin mektubunu ben taşıdım. Ölenlerinkini de.'],
       [N, 'Ayşen Hanım gözlüğünü çıkarıyor. Babana bakıyor. Sonra listeye. Bir mühür. Tak. “İtiraz kayda alındı. Üç gün içinde inceleme.”'],
       [N, 'Baban mührün sesini duyunca gözlerini kapatıyor. İkinci kez bu ay.']],
-      next: 'f4' },
+      next: 'f3x' },
 
     f3b: { set: 'kuzguncuk', on: ['semih', 'cevdet'], lines: [
       [N, 'Semih paylaşıyor. Bir video. Kapı kapı. Ölüler, Almanya’dakiler, kedi. Başlık: “Kuzguncuk’un 41 Hayaleti 👻”'],
@@ -72,6 +72,17 @@ export const bolum6 = {
       ['cevdet', 'Bu bir karalama kampanyası! Listeyi ben yapmadım! Nüfus müdürlüğü yaptı!'],
       [N, 'Biri bağırıyor: “Kedin de mi nüfus müdürlüğünden?” Kahkaha. Cevdet kepengi tamamen indiriyor.'],
       [N, 'Ama resmi bir itiraz yok. Süre saat beşte doldu. Liste aynen kalıyor. Kırk bir hayalet, viral ama sandıkta.']],
+      next: 'f4' },
+
+    f3x: { set: 'iskele', on: ['tahsin'], tepki: [{ satir: 2, secenekler: [{ t: 'Afiyet olsun baba!', y: 1, ifade: 'gulumse', cevap: 'Sağ ol. Bu zafer balığı.' }, { t: '(limon sık)', y: 0 }, { t: 'Tansiyonun baba!', y: -1, cevap: 'Bir balık bir şey yapmaz.' }] }], lines: [
+      [N, 'Üsküdar iskelesi. Akşamüstü. Balık-ekmek teknesi sallanıyor. Baban iki tane söylüyor. Bol soğan.'],
+      [N, 'Bir bank. Baban balığı ısırıyor. Ekmek dağılıyor. Bıyığına soğan.'],
+      ['tahsin', 'Mühür. Duydun mu sesini? İkinci kez bu ay. Postacıyken her gün mühür sesi duyardım. Hiç böyle gelmemişti.'],
+      [N, 'Bir martı bankın arkasında bekliyor. Baban ekmeğin ucunu atıyor. Martı yakalıyor. Bir başka martı geliyor. Baban bir parça daha.'],
+      [N, 'Baban balığını bitiriyor. Sonra bir şey yapıyor, hiç yapmadığı bir şey. Telefonunu çıkarıyor. Semih’in hesabına bakıyor. Kendi videosuna. Yorumları okuyor. Yavaşça. Gözlüğünü takarak.'],
+      [N, '“Kırk bir hayalet, bir postacı. Film gibi.” “Tahsin amcaya oy yoksa ben de yokum.” “Benim dedem de postacıydı.”'],
+      ['tahsin', 'Bunlar kim? Tanımıyorum. Beni tanıyorlar mı?'],
+      [N, 'Telefonu cebine koyuyor. Denize bakıyor. Bir vapur geçiyor. Baban el sallıyor. Vapurdan biri el sallıyor. Tanımıyorlar birbirlerini. Sallıyorlar.']],
       next: 'f4' },
 
     f4: { set: 'kuzguncuk', mood: 'gece', on: ['cevdet', 'tahsin'], lines: [

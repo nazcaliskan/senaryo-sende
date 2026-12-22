@@ -47,6 +47,13 @@ export const bolum9 = {
       [N, 'Poyrazköy. Garipçe tabelası. Sonra karanlık bir yol. Orman. Sonra deniz. Sonra bir bina. Taş, iki katlı, pencereleri demirli. Tabelası paslı: “Eski Karantina · Giriş Yasak.”'],
       [N, 'Arka taraf. Bir iskele. Çürük tahta. Bir kapı. Üstünde boyayla bir rakam: 3.'],
       [N, 'Anahtar cebinde. Demir, soğuk. Kilit paslı. Anahtar dönüyor. Gıcırtı. Kapı açılıyor.']],
+      next: 'i1kx' },
+
+    i1kx: { set: 'sokak', mood: 'gece', on: ['ali', 'lara'], lines: [
+      [N, 'Karantinanın arka yolu. Arabayı uzağa park ediyorsunuz. Yürüyerek. Orman. Bir baykuş. Uzakta köpekler.'],
+      [N, 'Lara topuklularını çıkarmış, elinde tutuyor. Çorapla yürüyor. Dikenler. Bir şey demiyor. Lady Fıstık arabada kaldı. “Bu iş ona göre değil” dedi.'],
+      [N, 'Dr. Ali fenerini kısıyor. Bir duvar. Eski, taş, yer yer yıkık. Duvarın üstünde cam kırıkları. Dr. Ali çantasından bir battaniye çıkarıyor. Camların üstüne seriyor. “Bunu köpek yakalamak için taşırım” diyor. “İlk defa insan için.”'],
+      [N, 'Duvarın öbür tarafında bir bekçi kulübesi. Işık yanık. İçinde bir bekçi. Uyuyor. Kucağında bir köpek. O da uyuyor. Lara fısıldıyor: “İkisi de horluyor.”']],
       next: 'i1kb' },
 
     i1kb: { set: 'mahzen', mood: 'gergin', on: ['ali', 'lara'], lines: [

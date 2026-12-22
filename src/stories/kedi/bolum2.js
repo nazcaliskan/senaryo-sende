@@ -22,6 +22,14 @@ export const bolum2 = {
       [N, 'Nihat Bey omzunun üstünden bakıyor. Gözlüğünü takmış. Ekrana dokunmadan okuyor. Bir şey demiyor. Dudakları bir an sıkılıyor.'],
       ['nihat', 'Can Bey dün gece burada değildi. Begüm Hanım’a öyle söyleyeceğim. Burada değildi.'],
       [N, 'Nihat Bey bunu bir emir gibi söylüyor. Ya da bir rica gibi. Ya da bir yalan gibi.']],
+      next: 'b0x' },
+
+    b0x: { set: 'yali', mood: 'safak', on: [], lines: [
+      [N, 'Telefonun durmuyor. Sultan’ın hesabına yorumlar. Beş yüz. Bin. Biri bir haber sitesinden: “Sultan Mahmut’un hesabında gizemli paylaşım.”'],
+      [N, 'Bir mail. Begüm Hanım’ın PR ajansından. Konu satırı büyük harf: “ACİL. SULTAN’IN İMAJI.” İçinde bir plan: bugün bir “sanat fotoğrafı” açıklaması, yarın bir mama reklamı.'],
+      [N, 'Bir mail daha. Bir mama markası. Sözleşme. Sultan’ın bu ay üç fotoğraf borcu var. Gecikirse ceza.'],
+      [N, 'Bir mail daha. Bir televizyon programı. Sabah kuşağı. “Sultan’ı stüdyoya getirebilir misiniz? Salı.” Salı. Sultan nerede, kimse bilmiyor.'],
+      [N, 'Mutfaktan Nihat Bey’in sesi. Kahvaltı hazır. Tek kişilik. Ama iki kâse var tezgâhta. Biri yerde. Boş.']],
       next: 'b1' },
 
     b1: { set: 'sokak', on: ['tolga', 'nihat'], tepki: [{ satir: 2, secenekler: [{ t: 'Çok yaşa!', y: 1, ifade: 'gulumse', cevap: 'Sağ olun. Hapşu! Bir daha söylemeyin, yine hapşırırım.' }, { t: '(mendil uzat)', y: 1 }, { t: 'Kedi yok burada.', y: -1, ifade: 'saskin', cevap: 'Burnum yalan söylemez.' }] }], lines: [
@@ -96,6 +104,13 @@ export const bolum2 = {
       [N, 'Lara telefonunu kapatıyor. Ters çeviriyor. Dinliyor. Gözleri kocaman. Sonra Lady Fıstık’ı göğsüne bastırıyor. “Biri bir kediyi kaçırdı mı?” diyor. “Bir kedi annesinin en büyük kâbusu. Ne lazım? Takipçi mi? Para mı? Lady Fıstık’ın da bir stilisti var, kedi kokusunu bilir.”', 'lara_ortak'],
       [N, 'Lara gözlerini kısıyor. “Sanat” diyor. “Tamam.” Telefonunu alıyor. Bir şey yazıyor. Paylaşmıyor. Henüz. “Sultan iyi olsun” diyor. Gülümsüyor. Bir rakip gülümsemesi.', 'lara_sus'],
       [N, 'Lady Fıstık Lara’nın kucağından atlıyor. Masanın altına. Ayakkabını kokluyor. Uzun uzun. Sultan’ın kokusu. Sonra tıslıyor.']],
+      next: 'b4x' },
+
+    b4x: { set: 'sokak', on: [], lines: [
+      [N, 'Kafeden yalıya dolmuş. Şoförün aynasından bir kedi biblosu sallanıyor. Beyaz. Bir gözü mavi.'],
+      [N, 'Telefonun titriyor. Fikriye Teyze’nin numarası. Bir sesli mesaj. Bir dakika. Rüzgâr sesi, martılar, bir teyzenin sesi: “Kızlar uyandı. Rumelikavağı’ndan biri yazdı. Beyaz bir şey gördüm diyor. Ama poşet olabilir. Bakacağız.”'],
+      [N, 'Dolmuş Tarabya’da duruyor. Bir teyze biniyor. Elinde bir kedi maması poşeti. Seni görüyor. “Bakıcı!” diyor. “Gruptayım! Sultan bulunacak, merak etme.” Yanına oturuyor. Bir kurabiye uzatıyor.'],
+      [N, 'İki durak sonra bir teyze daha. Yine gruptan. Sonra bir tane daha. Dolmuş Sarıyer’e varınca içinde dört teyze, bir sen, dört kurabiye. Şoför “bu ne toplantı?” diyor. Teyzeler “gizli” diyor.']],
       next: 'b5' },
 
     b5: { set: 'yali', mood: 'gece', on: ['nihat', 'begum'], son: true, lines: [

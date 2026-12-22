@@ -21,6 +21,25 @@ export const bolum1 = {
       [N, 'Lale emojisi. Kira üç katı, bir de lale.'],
       [N, 'Otuz bir yaşındasın. Bir yazılım şirketinde proje yöneticisisin. Proje yönetiyorsun. Kendi hayatını yönetemedin.'],
       [N, 'Kapının önünde bir korna. Bir kez. İki kez. Üçüncüsü uzun. Bu kornayı tanıyorsun.']],
+      next: 'a0b' },
+
+    a0b: { set: 'ev', mood: 'safak', on: [], lines: [
+      [N, 'Kapı çalıyor. Korna değil. Zil. Ev sahibi Ferhat Bey. Elinde bir dosya, bir metre, bir el feneri.'],
+      [N, 'Ferhat Bey selam vermeden içeri giriyor. Duvarlara feneri tutuyor. Bir çivi deliği buluyor. Küçük. Bir takvim asmıştın.'],
+      [N, 'Ferhat Bey deliği ölçüyor. Metreyle. İki milimetre. Dosyasına bir şey yazıyor.'],
+      [N, 'Sonra banyo. Fayansın kenarında bir leke. Sonra mutfak. Ocağın altında bir yanık. On yıllık. Sen taşınmadan önce de vardı.'],
+      [N, 'Ferhat Bey dosyayı kapatıyor. Gülümsüyor. “Depozitodan düşeriz” diyor. “İki ay kira. Bir de delik.”'],
+      [N, 'Dışarıda korna. Üçüncü kez. Uzun. Baban sabırsız.']],
+      ipucu: 'Bir ev sahibi, bir delik, bir depozito. Tartışmak bir sabah, bırakmak bir ders.',
+      choices: [
+        { t: '“O yanık benden önce vardı. Fotoğrafı bende.”', to: 'a0c', set: 'depozito_tartis', guven: { anne: +1 } },
+        { t: 'Anahtarları uzat. “Hayırlı olsun Ferhat Bey.”', to: 'a0c', set: 'depozito_birak', guven: { baba: +1 } }] },
+
+    a0c: { set: 'ev', mood: 'safak', on: [], lines: [
+      [N, 'Telefonunu çıkarıyorsun. Üç yıl önceki fotoğraf. Taşındığın gün. Ocağın altında aynı yanık. Tarihli. Ferhat Bey bakıyor. Gözlüğünü indiriyor. Dosyasından bir satır siliyor. “Delik kalsın” diyor. “Delik gerçek.”', 'depozito_tartis'],
+      [N, 'Anahtarları uzatıyorsun. Ferhat Bey alıyor. Saymıyor bile. “Hayırlı olsun” diyor. Kime? Kendine. Yeni kiracı kırk beşten girecek.', 'depozito_birak'],
+      [N, 'Son bir kez boş eve bakıyorsun. Üç yıl. Bir kanepe izi, bir halı izi, duvarda delik. Bir hayat iki milimetre.'],
+      [N, 'Merdivenden iniyorsun. Apartmanın kapısında komşu teyze. “Gidiyor musun?” diyor. “Kira” diyorsun. Teyze başını sallıyor. Bilir. Herkes bilir.']],
       next: 'a1' },
 
     a1: { set: 'sokak', mood: 'safak', on: ['tahsin', 'nuran'], lines: [
@@ -74,6 +93,16 @@ export const bolum1 = {
       [N, 'Baban afişe uzun uzun bakıyor. Bir postacı bakışı. Bir zarfın adresini okur gibi.'],
       ['tahsin', 'On sekiz yıl. Hizmet süreklidir. Süreklidir de, hizmet nerede?'],
       [N, 'Cevdet duymuyor. Ya da duyup duymazdan geliyor. Tespih şıkırdıyor.']],
+      next: 'a2c' },
+
+    a2c: { set: 'kuzguncuk', on: ['hayriye'], tepki: [{ satir: 4, secenekler: [{ t: 'Evlendim teyze!', y: 1, ifade: 'kahkaha', cevap: 'Yalancı! Yüzük yok!' }, { t: '(koliyi kaldır)', y: 0 }, { t: 'Sırası değil teyze.', y: -1, cevap: 'Her zaman sırası.' }] }], lines: [
+      [N, 'Kolileri taşımak. Kuzguncuk’un sokakları merdivenli. Kamyonet aşağıda, ev yukarıda. Kırk koli. Altmış basamak.'],
+      [N, 'Üç çocuk geliyor. On yaşlarında. “Biz taşırız” diyorlar. “Karşılığında Wi-Fi şifresi.” Pazarlık. İki koli bir şifre.'],
+      [N, 'Bir koli açılıyor merdivende. “Kitaplar.” Kitaplar basamaklardan yuvarlanıyor. Bir çocuk birini yakalıyor. “Proje Yönetimi 101” okuyor. “Sıkıcı” diyor.'],
+      [N, 'Hayriye Teyze’nin kedisi Bülbül bir kolinin üstüne oturuyor. Kalkmıyor. Koli artık Bülbül’ün.'],
+      ['hayriye', 'Bülbül seçti o koliyi. Orada kalsın. Sen de söyle bakalım, evlendin mi?'],
+      [N, 'Bülbül’ü kolisiyle beraber kaldırıyorsun. Bülbül itiraz etmiyor. Bir taht gibi taşınıyor. Hayriye Teyze alkışlıyor.'],
+      [N, 'Altmışıncı basamak. Evin kapısı. Annen kapıda. Elinde bir bardak ayran. “İlk taşınma ayranı” diyor. “Gelenek.” Hiç böyle bir gelenek yoktu.']],
       next: 'a3' },
 
     a3: { set: 'kuzguncuk_oda', on: ['nuran'], lines: [
@@ -94,6 +123,15 @@ export const bolum1 = {
       [N, 'Her kapıda baban duruyor. Kapıya bakıyor. Posta kutusuna. Boş. Elini kaldırıyor, kutuya dokunuyor. İndiriyor.'],
       ['tahsin', 'Otuz sekiz yıl. Bu kutuların hepsine bir şey koydum. Şimdi kimse mektup yazmıyor. Faturalar bile telefona geliyor.'],
       [N, 'Bakkalın önünden geçiyorsunuz. Cevdet içeride, tezgâhta. Önünde kalın bir defter: “Veresiye.” Bir kadın bir şey alıyor. Cevdet deftere bir şey yazıyor. Kadın gülümsüyor. Cevdet gülümsüyor. Baban bakıyor.']],
+      next: 'a3c' },
+
+    a3c: { set: 'iskele', on: ['tahsin'], lines: [
+      [N, 'İskele. Baban bir simit alıyor. Yarısını martılara. Otuz sekiz yıl, her sabah.'],
+      ['tahsin', 'Son günüm buradaydı. Kırk gün önce. Son mektup. Bir adres. Bulamadım. Bir ev yıkılmış, yerinde otopark.'],
+      [N, 'Baban simidinin kalanını da martıya atıyor. Martı yakalıyor.'],
+      ['tahsin', 'Otuz sekiz yıl. İlk defa bir mektubu teslim edemedim. Son günümde. Mektup hâlâ çantamda.'],
+      [N, 'Bir vapur yanaşıyor. Baban vapura bakıyor. Yolcular iniyor. Hepsi telefonuna bakıyor. Kimse mektup taşımıyor.'],
+      [N, 'Baban sana dönüyor. “Hadi” diyor. “Kahvehaneye. Seni göstereyim.”']],
       next: 'a4' },
 
     a4: { set: 'kafe', on: ['tahsin', 'semih'], lines: [
@@ -105,6 +143,16 @@ export const bolum1 = {
       ['tahsin', 'Ne düşünüyorum? Söyleyeyim. Bu mahallenin her kapısını bilirim. Kim kime mektup yazar, kim borçlu, kimin oğlu askerde. On sekiz yıldır muhtar kim? Bir kere kapımı çalmadı.'],
       [N, 'Kahvehane susuyor. Okey taşları havada. Kahveci tezgâhın arkasında bardağı kurulamayı bırakıyor.'],
       [N, 'Semih kaydı durduruyor. Gözleri parlıyor. “Amca” diyor. “Bu iyiydi.”']],
+      next: 'a4b' },
+
+    a4b: { tel: { ad: 'Kuzguncuk Dayanışma 🌳', tur: 'grup' }, set: 'kuzguncuk', on: ['hayriye', 'semih'], lines: [
+      ['semih', 'Video yükledim. Tahsin amca konuşuyor. Bakın.'],
+      ['hayriye', 'Tahsin! Kahvede ne bağırdın? Kedim korktu.'],
+      [N, 'Fırıncı Hamdi: “Doğru söylüyor. Cevdet bir kere kapımı çalmadı. Bir kere. Bayramda bile.”'],
+      [N, 'Kahveci Rıza: “Kahvemde siyaset yok arkadaşlar.” Bir dakika sonra: “Ama Tahsin haklı.”'],
+      [N, 'Bilinmeyen bir numara: “Gruba katılan yeni üye: CevdetMarket.” Grup susuyor. Üç saniye. Sonra Hayriye Teyze bir kedi çıkartması atıyor.'],
+      ['hayriye', 'Cevdet, sen de mi buradaydın? On sekiz yıldır mı?'],
+      [N, 'CevdetMarket yazıyor: “Hayırlı akşamlar komşular. Bakkal dokuza kadar açık. Taze ekmek var. 🙂” Grup susuyor yine. Sonra biri: “Ekmek kaç?” Cevdet: “Kampanya. 5 lira.” Kampanya. Bir gece önce 8 liraydı.']],
       next: 'a5' },
 
     a5: { set: 'bahce', on: ['oguz'], lines: [

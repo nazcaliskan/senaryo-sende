@@ -33,6 +33,14 @@ export const bolum5 = {
       [N, 'Vapur. Kuzguncuk’tan Kadıköy’e, oradan bir otobüs, Ataşehir. Deniz’in kartvizitindeki adres.'],
       [N, 'Güvertede martılar. Bir simitçi. Bir çay. Telefonunda iş e-postaları. Kırk tane. Proje yöneticisisin hâlâ. Bir haftadır izinde. Müdürün yazıyor: “Ne zaman dönüyorsun?”'],
       [N, 'Cevap yazmıyorsun. Telefonu cebine koyuyorsun. Boğaz. Kız Kulesi. Bir martı simidini kapıyor.']],
+      next: 'e0x' },
+
+    e0x: { set: 'ofis', on: [], lines: [
+      [N, 'Ataşehir. Plaza. Turnike. Bir güvenlik görevlisi. “Kime geldiniz?” Murat Bey diyorsun. “Randevu?” Yok. “Ne iş?” Uygulama.'],
+      [N, 'Güvenlik bir listeye bakıyor. Bir telefon. Bekliyorsun. Lobi beyaz, mermer, bir şelale. Kuzguncuk’taki bostanın suyu bu şelalede mi akıyor diye düşünüyorsun. Saçma. Ama düşünüyorsun.'],
+      [N, 'Yanında bir kurye. Elinde bir pizza. Güvenlik ona da aynı soruları soruyor. Kurye “pizza” diyor. Güvenlik “ne pizza?” diyor. Kurye “uygulama” diyor. İkiniz göz göze geliyorsunuz.'],
+      [N, 'Güvenlik telefonu kapatıyor. Size bir kart veriyor. “Misafir.” Kuryeye de. Asansöre aynı anda biniyorsunuz. Kurye otuz ikiye basıyor. Sen de. Kurye sana bakıyor. “Murat Bey mi?” diyor. “Her gün pizza söyler. Bahşiş vermez.”'],
+      [N, 'Asansör çıkıyor. Bir müzik. Bossa nova. Otuz ikinci kat. Kapı açılıyor. Turuncu bir koridor. Kurye önden çıkıyor. “Kolay gelsin” diyor. “Bahşiş vermezse bana da söyle.”']],
       next: 'e1' },
 
     e1: { set: 'ofis', on: ['murat'], lines: [
@@ -95,6 +103,15 @@ export const bolum5 = {
       [N, 'Kazıkları bir çuvala dolduruyorsun. Oğuz gülüyor. “Muhtarlığa mı?” diyor. “Cevdet’in masasına mı? İyi fikir. Kazık kazığa.”', 'gece_dost'],
       [N, 'Telefonun titriyor. Deniz. “Ofise gittin mi? Bir şey buldun mu? Bu gece uyuyamıyorum.”'],
       [N, 'Oğuz ekrana bakıyor. Deniz’in adını görüyor. Bir şey demiyor. Kazmasını alıyor.']],
+      next: 'e2x' },
+
+    e2x: { set: 'sokak', mood: 'gece', on: [], lines: [
+      [N, 'Gece iki. Bostandan eve yürüyorsun. Ellerin toprak. Montun yırtık. Bir çuval kazık sırtında.', 'gece_dost'],
+      [N, 'Gece iki. Bostandan eve yürüyorsun. Ellerin toprak. Avucunda bir incir yaprağı.', 'gece_yakin'],
+      [N, 'Köşede bir polis aracı. Yavaşlıyor. Cam iniyor. İki polis. Biri genç, biri değil. Ellerine bakıyorlar. Sonra yüzüne.'],
+      [N, 'Yaşlı polis soruyor: “Bu saatte toprak ellerle nereden geliyorsunuz?” Bostan diyorsun. “Bostan yasak” diyor polis. “Tel örgü var.”'],
+      [N, 'Genç polis telefonuna bakıyor. Bir video. Balkon, kepçe. “Kepçe amcanın çocuğu değil mi bu?” diyor. Yaşlı polis bakıyor. Gülümsüyor. “Babana söyle” diyor. “Ben de oy veriyorum ona. Kırk yıl önce bana bir kartpostal getirmişti. Annemden. Askerdeydim.”'],
+      [N, 'Polis aracı gidiyor. Yaşlı polis camdan sesleniyor: “Ellerini yıka! Seçim zamanı toprak kötü görünür!”']],
       next: 'e3' },
 
     e3: { set: 'kuzguncuk_oda', mood: 'gece', on: ['tahsin'], lines: [

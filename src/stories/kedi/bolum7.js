@@ -21,6 +21,14 @@ export const bolum7 = {
       ['begum', 'Nihat kırk yıldır bir sabah bile kahvaltımı geciktirmedi. Kırk yıl. Saat yedi. Tepsi. Çay. Bir gül. Bugün yok.'],
       [N, 'Begüm Hanım mutfakta. Hayatında ilk defa. Çay demlemeye çalışıyor. Demliği bulamıyor. Bir tencereye su koyuyor. Kar tezgâhta, izliyor.'],
       [N, 'Telefonun titriyor. Lara. “Bugün Hilton’da uluslararası kedi şovu var. Lady Fıstık yarışıyor. Katılımcı listesinde bir isim var: ‘Gulf Pets · Gözlemci.’ Bir de bir başka isim: ‘C. B.’ Gel.”']],
+      next: 'g0x' },
+
+    g0x: { set: 'yali', on: ['begum'], tepki: [{ satir: 2, secenekler: [{ t: 'Peruk çok güzel!', y: 1, ifade: 'kahkaha', cevap: 'Değil mi? Bir opera prensesi.' }, { t: '(aynaya bak)', y: 0 }, { t: 'Beni tanırlar ama.', y: -1, cevap: 'Kimse bakıcılara bakmaz.' }] }], lines: [
+      [N, 'Begüm Hanım’ın giyinme odası. Bir oda kadar dolap. Şapkalar, şallar, eldivenler. Bir çekmece dolusu peruk.'],
+      [N, 'Begüm Hanım bir peruk çıkarıyor. Kızıl, kıvırcık. Sana uzatıyor. “Kedi şovuna gidiyorsan tanınmamalısın” diyor. “Can seni Kilyos’ta gördü.”'],
+      ['begum', 'Bu peruğu 1989’da Viyana’da taktım. Bir operada. Kocam beni tanımadı, yanıma oturdu, flört etti. Sonra evlendik. Yani yine.'],
+      [N, 'Peruğu takıyorsun. Aynada bir yabancı. Kızıl, kıvırcık, biraz dramatik. Begüm Hanım bir gözlük ekliyor. Mor çerçeve. “Mükemmel” diyor. “Bir kedi jürisi gibi.”'],
+      [N, 'Nihat Bey kapıda. Sandalyesinde. Turuncu sargı yok henüz. Peruğa bakıyor. Bir şey demiyor. Kaşı bir milim kalkıyor. Kırk yılda en büyük tepkisi.']],
       next: 'g1' },
 
     g1: { set: 'sokak', on: ['lara'], lines: [

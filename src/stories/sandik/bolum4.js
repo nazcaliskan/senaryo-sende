@@ -48,6 +48,16 @@ export const bolum4 = {
       [N, 'Baban yanlış taşı oynuyor. Bilerek. Hayriye Teyze bakıyor. Gözlerini kısıyor. “Sen de mi?” diyor. “Sen de mi bilerek?” Baban kızarıyor. Hayriye Teyze iç çekiyor. “Bu mahallede bir kişi de beni gerçekten yenmeyecek mi?”', 'tavla_yenil'],
       [N, 'Hayriye Teyze tahtayı kapatıyor. Bir şey söylüyor, bakmadan.'],
       ['hayriye', 'Bu akşam bir soru soracağım. Üçünüze de. Hazırlıklı gel. Ama cevabı kâğıttan okuma. Kâğıttan okuyana oy vermem. Kırk yıl kocamın mektuplarını okudum, yalanı kâğıttan tanırım.']],
+      next: 'd1x' },
+
+    d1x: { set: 'sokak', on: ['tahsin'], tepki: [{ satir: 2, secenekler: [{ t: 'Çok yakışıklısın!', y: 1, ifade: 'kahkaha', cevap: 'Biliyorum. Otuz sekiz yıldır.' }, { t: '(fotoğraf çek)', y: 0 }, { t: 'Bıyık kalsın baba!', y: -1, ifade: 'saskin', cevap: 'Bıyığa dokunan olmaz!' }] }], lines: [
+      [N, 'Öğleden sonra. Berber Nihat’ın dükkânı. Kuzguncuk’un tek berberi. Bir koltuk, bir ayna, bir radyo, kırk yıllık bir kolonya şişesi.'],
+      [N, 'Baban koltukta. Berber makası şaklatıyor. “Münazara mı?” diyor. “O zaman kısa. Kısa saç dürüst görünür. Uzun saç vaat eder.”'],
+      ['tahsin', 'Nihat, sadece ensem. Bir de kulak. Bıyığa dokunma. Annen bıyığı sever.'],
+      [N, 'Berber radyonun sesini kısıyor. Fısıldıyor. Sabah Cevdet gelmiş. Saçını boyatmış. Siyaha. On yaş genç görünmek için. Boya biraz fazla kaçmış. Alnında bir leke.'],
+      [N, 'Kapıdan bir müşteri giriyor. Sakal tıraşı. Babanı aynada görüyor. “Kepçe amca!” Baban aynadan el sallıyor. Berber makası bırakıyor. “Kıpırdama” diyor. “Kulağını keserim.”'],
+      [N, 'Berber kolonyayı babanın ensesine döküyor. Limon. Baban yanıyor. Bağırmıyor. Gözleri yaşarıyor. “Münazara gözyaşı” diyor berber. “İyi gelir. Samimi görünürsün.”'],
+      [N, 'Baban aynada kendine bakıyor. Ensesi kısa, kulakları açık, bıyık yerinde. Altmış dört yaşında bir aday. “Fena değil” diyor. Berber para almıyor. “Kazanırsan” diyor. “Bir afişini camıma as.”']],
       next: 'd1c' },
 
     d1c: { set: 'sokak', mood: 'gece', on: ['tahsin', 'semih'], lines: [
@@ -92,6 +102,16 @@ export const bolum4 = {
       ['tahsin', 'O incirin arkasında bu mahallenin bütün çocukları saklandı. Bizimki de. Hep bulurduk. İncir çok ince. Şimdi incirin arkasına bir rezidans saklanıyorsa onu da buluruz.', 'mun_espri'],
       [N, 'Kahkaha, sonra sessizlik. Rezidans kelimesi kahvehanede dolaşıyor. Kimse söylememişti. Baban da bilmeden söyledi. Cevdet’in tespihi düşüyor. Yere. Eğilip alıyor.', 'mun_espri'],
       [N, 'Oğuz kapıda. Sana bakıyor. Bir başparmak kaldırıyor. Sonra kayboluyor.']],
+      next: 'd3x' },
+
+    d3x: { set: 'kafe', mood: 'gece', on: ['semih', 'hayriye'], lines: [
+      [N, 'Münazara bitiyor. Ama kahvehane bitmiyor. Herkes ayağa kalkmış. Herkes konuşuyor. Bir okey masası devriliyor. Taşlar yere saçılıyor.'],
+      [N, 'İki amca taşları topluyor. Kavga ediyorlar. “Bu benim on üçüm!” “Senin on üçün dün bitti!”'],
+      [N, 'Semih telefonunu kaldırıyor. Yorumlar akıyor. “QR kodlu çöp kutusu” şimdiden bir çıkartma olmuş. Biri çizmiş: bir çöp kutusu, gözlüklü, telefonla kendini okutuyor.'],
+      ['semih', 'Beş bin kişi izledi. Cevdet abinin cevap vermediği yerde yorumlar ikiye katlandı. İnsanlar susanı fark eder.'],
+      [N, 'Hayriye Teyze çantasından bir kutu çıkarıyor. Kurabiye. Kedi şeklinde. Bülbül şeklinde aslında. Kahvehanede dağıtıyor. Herkese. Cevdet’e de.'],
+      ['hayriye', 'Münazaradan sonra kurabiye yenir. Kocam öyle derdi. Kavga eden şekerle barışır.'],
+      [N, 'Cevdet kurabiyeyi alıyor. Bakıyor. Bir kedi. Isırıyor. Bir şey demiyor. Kahvehaneden çıkıyor. Kapıda tespihi elinden düşüyor. Kimse görmüyor. Sen görüyorsun. Tespihi alıp masaya koyuyorsun. Bekliyor. Sahibini.']],
       next: 'd4' },
 
     d4: { set: 'kuzguncuk', mood: 'gece', on: ['deniz'], lines: [
@@ -101,6 +121,15 @@ export const bolum4 = {
       ['deniz', 'Bir şey söyleyeyim mi? Benim kafemin sahibi... Rota Coffee’nin yatırımcısı... bir inşaat şirketi. Kuzguncuk Yapı. Kampanyamı onlar desteklemek istedi. Reddettim. Belki de reddetmemeliydim. Belki içeriden bilseydim.'],
       [N, 'Kuzguncuk Yapı. Babanın defterinden düşen zarf. Tapu Müdürlüğü. Bir şirket adı yoktu üstünde. Ama aklında bir şey kıpırdıyor.'],
       [N, 'Deniz bir kartvizit uzatıyor. Arkasına bir adres yazmış. “Murat Bey’in ofisi. Kuzguncuk Yapı. Ben gidemem, tanırlar. Sen gidebilirsin. Belki.”']],
+      next: 'd4x' },
+
+    d4x: { set: 'sokak', mood: 'gece', on: ['deniz'], lines: [
+      [N, 'Deniz’le bir büfe. Gece on bir. Kokoreç kokusu. Bir tezgâh, iki tabure, bir televizyon, sesi kapalı, bir maç tekrarı.'],
+      [N, 'Deniz yarım kokoreç söylüyor. Vegan değil mi? “Kampanyada veganım” diyor. “Gece yarısı kokoreççiyim.”'],
+      [N, 'Deniz çantasından bir dosya çıkarıyor. İnce. Kafesinin kira sözleşmesi. Kiracı: Rota Coffee Ltd. Kefil: Kuzguncuk Yapı A.Ş. İmza: Murat K.'],
+      ['deniz', 'Bunu kimseye göstermedim. Ben sloganımı yazarken onlar sloganımın altına rezidans çiziyormuş.'],
+      [N, 'Büfeci televizyonun sesini açıyor. Bir reklam. “Kuzguncuk Rezidans · Boğaz’ın kalbinde yeni bir yaşam.” Maket. Palmiye. Deniz kokoreçini bırakıyor.'],
+      [N, 'Büfeci televizyona bakıyor. “Bu nerede?” diyor. “Kuzguncuk’ta rezidans mı yapılır? Benim babaannem orada doğdu.” Kanalı değiştiriyor. Bir dizi. Biri ağlıyor. Büfeci de iç çekiyor.']],
       next: 'd5' },
 
     d5: { set: 'kuzguncuk', mood: 'gece', on: ['tahsin', 'nuran'], son: true, lines: [

@@ -21,6 +21,14 @@ export const bolum5 = {
       [N, 'Fikriye Teyze’nin gruptan bir teyzesi adresi atmış. Taş bir ev. Mavi kapılı. “Kedi sesi gelir, gece gündüz.” Tek başına gidiyorsun. Dolmuş, yürüyüş, rüzgâr.', '!tolga_anlat'],
       [N, 'Taş ev. Mavi kapı. Kapının önünde bir tabela, el yazısı: “Necmi’nin Kedileri · Kiralık Kedi · Düğün, Fotoğraf, Kedi Kafe.”'],
       [N, 'Kapıyı çalıyorsun. İçeriden yüz kedi sesi. Miyav, miyav, miyav. Bir koro.']],
+      next: 'e0x' },
+
+    e0x: { set: 'kafe', mood: 'safak', on: [], lines: [
+      [N, 'Rumelifeneri’nin kahvesi. Sabah altı buçuk. Balıkçılar. Çay. Bir soba, ağustosta, yanmıyor ama orada.'],
+      [N, 'Bir balıkçı seni süzüyor. “Kedi mi arıyorsun?” Herkes biliyor. Fikriye Teyze’nin grubu buraya da ulaşmış.'],
+      [N, 'Balıkçı anlatıyor. Bir taş ev. Mavi kapılı. Necmi. Kedi kiralayan adam. Her düğün sezonunda buraya bir minibüs dolusu kedi gelir, gider.'],
+      [N, 'Bir başka balıkçı ekliyor: dün gece mavi kapının önünde bir bot yanaşmış. Bir genç inmiş. Sarışın. Bir çanta almış, gitmiş. Bot hızlıymış.'],
+      [N, 'Kahveci çay koyuyor. Para almıyor. “Kedi bulunsun” diyor. “Bu köyün kedisiydi o. Herkes bilir. Bir yaşlı bey getirdi, bir yaşlı bey götürdü.”']],
       next: 'e1' },
 
     e1: { set: 'mahzen', on: ['necmi'], lines: [
@@ -50,6 +58,14 @@ export const bolum5 = {
       [N, 'Teknenin altında bir kâse. Porselen. Altın şeritli. Dolu. Taze mama. Japon. Bir saat önce konmuş.'],
       [N, 'Necmi kâseye bakıyor. Sonra sana. “Yaşlı bey” diyor. “Her sabah buraya bir kâse bırakıyor. Üç gündür. Sultan Bey kaçarsa buraya gelir diye. Kediler doğdukları yere döner.”'],
       [N, 'Bir martı kâseye iniyor. Necmi kovalıyor. Martı gidiyor. Necmi kâseyi teknenin altına, daha derine itiyor. Martı göremesin.']],
+      next: 'e2x' },
+
+    e2x: { set: 'sokak', on: ['necmi'], lines: [
+      [N, 'Necmi’nin eski arabası. Bir kamyonet. Kasasında boş kafesler. Kilyos yolu. Necmi direksiyonda, kasketi geride.'],
+      [N, 'Necmi anlatıyor. Kedi kiralamak bir sanatmış. Bir düğüne beyaz kedi, bir boşanmaya siyah kedi, bir kafe açılışına sarman. “Sarman bereket getirir.”'],
+      [N, 'Telefonun titriyor. Fikriye Teyze’nin gruptan bir teyze: “CAN 1 plakalı araba Kilyos plajının otoparkında. Beyaz. Üstü açık. Ben şezlongdayım, gözüm onda.”'],
+      [N, 'Necmi gülüyor. “Teyzeler” diyor. “MİT’ten iyi.” Kamyoneti Kilyos’a çeviriyor. Bir viraj. Kafesler kasada tıngırdıyor.'],
+      [N, 'Otoparkın girişinde bir teyze. Mayolu, şapkalı, elinde bir kedi maması. Sana el sallıyor. Gizlice. Bir casus gibi.']],
       next: 'e3' },
 
     e3: { set: 'sokak', on: ['can'], lines: [

@@ -29,6 +29,14 @@ export const bolum10 = {
       [N, 'Telefonun titriyor. Fikriye Teyze’nin grubu. İki yüz teyze. Gece yarısı.'],
       [N, 'Fikriye Teyze: “Kızlar. Rumelifeneri’nden Kilyos’a kadar bütün kıyı. Her teyze bir fener. Görenler yazsın.” Bir dakika sonra fotoğraflar. Fenerler. Kıyı boyunca. Bir, beş, yirmi. Teyzeler. Gece yarısı. Sabahlıkla.'],
       [N, 'Rumelifeneri iskelesine yanaşıyorsunuz. Kayalar. Ve kıyıda, kayaların üstünde, yüzlerce küçük ışık. Teyzelerin fenerleri. Bir ışık zinciri. Karanlığın içinde.']],
+      next: 'j1x' },
+
+    j1x: { set: 'iskele', mood: 'gece', on: ['fikriye'], lines: [
+      [N, 'Rumelifeneri iskelesi. Teknenin yanaşması. Kıyıda teyzeler. Fenerleriyle. Biri bir termos uzatıyor, biri bir battaniye, biri bir kurabiye.'],
+      [N, 'Fikriye Teyze en önde. Rıfat Usta’nın feneri elinde. Seni görünce feneri kaldırıyor. Bir selam.'],
+      ['fikriye', 'Kızlar bütün kıyıyı taradı. Kilyos’tan buraya. Bir kedi bulduk. Üç tane aslında. Hiçbiri Sultan değil. Ama üçü de aç. Onları da besledik.'],
+      [N, 'Bir teyze arkadan bağırıyor: “Fikriye! Benim fenerim bitti!” Bir başkası: “Benimki de!” Teyzeler fenerlerini birbirine uzatıyor. Pil alışverişi. Gece yarısı. Rumelifeneri’nde.'],
+      [N, 'Rıfat Usta da gelmiş. Teknesiyle. Adı “Fikriye.” Fikriye Teyze tekneye bakıyor. Bir şey demiyor. Rıfat Usta da demiyor. İkisi de feneri tutuyor. Aynı feneri.']],
       next: 'j2' },
 
     j2: { set: 'iskele', mood: 'gece', on: ['nihat', 'necmi', 'fikriye'], lines: [
