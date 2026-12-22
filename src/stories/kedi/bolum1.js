@@ -20,6 +20,14 @@ export const bolum1 = {
       [N, 'Yeni iş. Hafta sonu. Ücret: normalin on katı. Müşteri: “B.H.” Not: “Gizlilik sözleşmesi imzalanacaktır.”'],
       [N, 'Yokuşun sonunda bir kapı. Demir, yeşil, yüksek. Arkasında bir yalı. Beyaz, ahşap, üç katlı. Boğaz’a bakan yüz pencere.'],
       [N, 'Zile basıyorsun. Kapı açılıyor. Kendiliğinden. Bir hoparlörden bir ses: “Ayakkabılarınızı çıkarınız. Sultan Bey toz sevmez.”']],
+      next: 'a0b' },
+
+    a0b: { set: 'sokak', on: [], lines: [
+      [N, 'Kapının önünde bir kurye. Motoru yokuşun ortasında kalmış. Sırtında koli, elinde koli, motorun sepetinde koli. Hepsinin üstünde aynı etiket: “Sultan Mahmut Bey’e. Kırılacak. Soğuk zincir.”'],
+      [N, 'Kurye seni görüyor. Bakıcı olduğunu anlıyor. Sırt çantandan, yüzündeki merak ifadesinden. Kolilerden birini kucağına bırakıyor. Tartışma yok.'],
+      [N, 'Kurye “Japon ton balığı” diyor. “Ayda kırk kilo. Ben Sarıyer’in her kapısına bir şey taşıdım. Bu kapıya en çok. Kedi benim en iyi müşterim.”'],
+      [N, 'Koli soğuk. Üstünde Japonca bir yazı ve küçük bir kedi çizimi. Çizimdeki kedi gülümsüyor. Seni bekleyen kedi gülümseyecek mi, bilmiyorsun.'],
+      [N, 'Kurye motoruna dönüyor. “Bir şey söyleyeyim mi?” diyor. “Bu evde bakıcı bir hafta durmaz. Sonuncusu iki gün durdu. Kedi ayakkabısına tırmalamış. Kendi ayakkabısına değil. Bakıcının.”']],
       next: 'a1' },
 
     a1: { set: 'yali', on: ['nihat'], lines: [
@@ -50,6 +58,25 @@ export const bolum1 = {
       ['nihat', 'Kedi asansörü. Mutfaktan Sultan Bey’in odasına. Begüm Hanım İtalya’dan getirtti.'],
       [N, 'Asansör mutfağa iniyor. Boş. Gıcırdıyor. Yukarıdan Sultan bakıyor. Asansöre hiç binmemiş. Merdiveni kullanıyor. Her seferinde.'],
       [N, 'Nihat Bey asansörün düğmesine bir kere daha basıyor. Alışkanlıkla. “Bir gün binecek” diyor. Yedi yıldır diyor.']],
+      next: 'a1d' },
+
+    a1d: { set: 'yali', on: ['nihat'], lines: [
+      [N, 'Öğleden sonra dört. Madde 23. Günün ilk fotoğrafı. Işık doğal olacak. Salonun büyük penceresi. Boğaz arkada. Sultan koltukta.'],
+      [N, 'Telefonu kaldırıyorsun. Sultan başını çeviriyor. Diğer tarafa geçiyorsun. Sultan başını çeviriyor. Kırk iki fotoğraf. Kırk iki ense.'],
+      [N, 'Nihat Bey sessizce yanına geliyor. Elinde gümüş bir tepsi. Tepsiyi pencereye doğru tutuyor. Güneş tepsiden yansıyor. Sultan’ın yüzü aydınlanıyor. Bir reflektör. Kırk yıllık uşaklık.'],
+      ['nihat', 'Begüm Hanım’ın fotoğrafçısı da böyle yapardı. Ben izledim. Yedi yıl. Tepsiyi on beş derece eğin.'],
+      [N, 'Sultan ışığa dönüyor. Gözlerini kısıyor. Sonra tam objektife bakıyor. Bir saniye. Mükemmel. Sonra dilini çıkarıyor. Ucunu. Pembe. Deklanşör ikisini de yakalıyor.']],
+      ipucu: 'Bir milyon iki yüz bin kişi bekliyor. Kusursuz Sultan mı, dili dışarıda Sultan mı? Biri Begüm Hanım’ı, biri takipçileri mutlu eder.',
+      choices: [
+        { t: 'Kusursuz olanı paylaş. Soylu, ışıklı, dimdik.', to: 'a1e', set: 'foto_resmi', guven: { begum: +1 } },
+        { t: 'Dili dışarıda olanı paylaş. “Pazartesi sendromu.”', to: 'a1e', set: 'foto_komik', guven: { takip: +1 } }] },
+
+    a1e: { set: 'yali', on: ['nihat', 'begum'], lines: [
+      [N, 'Paylaşım. Beş dakikada yirmi bin beğeni. Yorumlar: “Asalet.” “Sultan’ım.” “Bu ışık nedir?” Bir mama markası yorum yapıyor: “Bir efsane.”', 'foto_resmi'],
+      [N, 'Tablet çalıyor. Paris. Begüm Hanım. Gözlüğü burnunun ucunda. “Bu ışık!” diyor. “Bu ışığı kim yaptı? Bakıcı, sen bir sanatçısın!” Nihat Bey tepsiyi arkasına saklıyor.', 'foto_resmi'],
+      [N, 'Paylaşım. Beş dakikada yüz bin beğeni. Yorumlar: “AHAHAHA.” “Ben pazartesi.” “Sultan da insanmış.” Bir haber sitesi alıyor: “Ünlü kedi dil çıkardı.”', 'foto_komik'],
+      [N, 'Tablet çalıyor. Paris. Begüm Hanım. Kaşları çatık. “Bu ne?” diyor. “Sultan dil çıkarmaz!” Sonra telefonuna bakıyor. Beğeni sayısına. Kaşları yavaşça iniyor. “Bir kere” diyor. “Bir kere olur.”', 'foto_komik'],
+      [N, 'Sultan koltuktan iniyor. Telefona bakmıyor. Bir şöhretin yorgunluğuyla merdivene yürüyor. Nihat Bey tepsiyi siliyor. Mendiliyle. Yansıyan güneş duvarda bir an titriyor.']],
       next: 'a2' },
 
     a2: { set: 'yali', mood: 'gece', on: ['nihat'], lines: [
@@ -60,6 +87,24 @@ export const bolum1 = {
       [N, 'Nihat Bey kâseyi yıkarken bir şey anlatıyor. Bakmadan. Sultan’ı bir sokakta bulmuş. Yedi yıl önce. Rumelifeneri’nde, bir balıkçı teknesinin altında. Islak, aç, bir gözü enfeksiyonlu. Begüm Hanım’a getirmiş.'],
       ['nihat', 'Begüm Hanım “sokak kedisi mi?” dedi. Sonra veteriner “saf Van” dedi. Ondan sonra Sultan oldu. Ondan önce adı yoktu. Ben “Balıkçı” derdim.'],
       [N, 'Sultan mutfağın kapısında. Nihat Bey’e bakıyor. Nihat Bey ona bakıyor. Bir şey geçiyor aralarında. Sonra Sultan merdivene yürüyor.']],
+      next: 'a2b' },
+
+    a2b: { set: 'yali', mood: 'gece', on: ['nihat'], lines: [
+      [N, 'Mutfak. Nihat Bey bir dolabı açıyor. Anahtarla. İçinde mama kutuları. Japon, ton balıklı, sıra sıra. Bir de en altta bir kavanoz. Etiketsiz.'],
+      [N, 'Nihat Bey kavanozu açıyor. Kurutulmuş hamsi. Rumelifeneri’nden. Bir balıkçıdan alıyor her hafta. “Madde kırk birde yok bu” diyor. “Liste kırk madde.”'],
+      [N, 'Bir hamsi çıkarıyor. Tezgâha koyuyor. Bir dakika geçmeden Sultan mutfakta. Merdivenden indiği duyulmadı bile. Hamsiyi alıyor. Yiyor. Japon mamasını yediği gibi değil. İştahla.'],
+      ['nihat', 'Begüm Hanım bilmez. Bilse “sokak yemeği” der. Ama Sultan sokakta doğdu. İnsan nereden geldiğini unutmamalı. Kedi de.'],
+      [N, 'Nihat Bey kavanozu yerine koyuyor. Dolabı kilitliyor. Anahtarı yeleğinin cebine koyuyor. Cebin üstünü bir kere sıvazlıyor. Orada olduğundan emin olmak için.']],
+      next: 'a2c' },
+
+    a2c: { set: 'yali', mood: 'gece', on: ['begum'], tepki: [{ satir: 3, secenekler: [{ t: 'Elbise efsane!', y: 1, ifade: 'gulumse', cevap: 'Değil mi? Tüyleri bile var.' }, { t: '(tableti Sultan’a çevir)', y: 0 }, { t: 'Kedi elbise mi giyer?', y: -1, ifade: 'kizgin', cevap: 'Elbiseyi ben giyiyorum!' }] }], lines: [
+      [N, 'Saat on. Tablet çalıyor. Paris. Begüm Hanım bir prova odasında. Arkasında askılar, iğneler, bir terzi. Begüm Hanım beyaz bir elbise giymiş. Tüylü.'],
+      [N, 'Elbisenin bir kolu mavi, bir kolu kehribar sarısı. Begüm Hanım dönüyor. Etek dönüyor. Terzi bir iğneyi ağzından düşürüyor.'],
+      [N, 'Begüm Hanım “Sultan koleksiyonu” diyor. “Yarın defilede. Bütün Paris Sultan’ı giyecek. O nerede? Göster.”'],
+      ['begum', 'Göster onu bana. Ama mutlu mu? Yemeğini yedi mi? Yere itti mi önce? İtmediyse hasta demektir.'],
+      [N, 'Tableti Sultan’a çeviriyorsun. Sultan tabletteki elbiseye bakıyor. Uzun uzun. Sonra arkasını dönüp yalanmaya başlıyor. Begüm Hanım gülüyor. “Beğendi” diyor.'],
+      ['begum', 'Bir şey soracağım. Can aradı mı? Yeğenim. Aramaz. Para lazım olunca arar. Aramadıysa iyi. Aradıysa bana söyle.'],
+      [N, 'Arama kapanıyor. Ekranda son kare: Begüm Hanım, tüylü elbisesiyle, bir otel aynasının önünde yalnız.']],
       next: 'a3' },
 
     a3: { set: 'iskele', mood: 'gece', on: ['can'], lines: [
@@ -78,8 +123,28 @@ export const bolum1 = {
     a3b: { set: 'iskele', mood: 'gece', on: ['can'], lines: [
       [N, 'Can sigarayı Boğaz’a fırlatıyor. “Sen iyi birisin” diyor. Omzuna vuruyor. Yalıya giriyor. Arka kapıdan. Anahtarı var.', 'can_selam'],
       [N, 'Can bir an duruyor. Gülümsemesi yerinde ama gözleri değil. “Tehlike benim göbek adım” diyor. “Can Tehlike.” Gülüyor. Kendi şakasına. Yalıya giriyor. Arka kapıdan. Anahtarı var.', 'can_supheli'],
+      [N, 'Bot iskelede sallanıyor. Arkasında bir branda. Rüzgâr brandanın ucunu kaldırıyor. Altında bir köşe. Plastik, delikli. Bir kafes gibi. Bir taşıma çantası gibi. Branda tekrar iniyor.'],
       [N, 'Rüzgâr çıkıyor. Birden. Boğaz’ın üstünde bir şimşek. Uzakta, Karadeniz tarafında. Sonra bir tane daha. Yakın.'],
       [N, 'İlk damla. İkinci. Sonra sağanak.']],
+      next: 'a3f' },
+
+    a3f: { set: 'yali', mood: 'gece', on: ['can'], lines: [
+      [N, 'Mutfak. Gece yarısına çeyrek var. Buzdolabının kapağı açık. Işığın içinde Can. Bir kutu Japon ton balığı açmış. Krakerle yiyor.'],
+      ['can', 'Kedinin maması. En iyi ton balığı bu şehirde. Ben de ondan yiyorum. Yeğen hakkı.'],
+      [N, 'Can bir kraker daha batırıyor. Ağzı dolu konuşuyor. Bakıcılığın kaça olduğunu soruyor. Söylüyorsun. Islık çalıyor. “Bana ayda o kadar vermiyor teyzem” diyor.'],
+      [N, 'Sonra sesi değişiyor. Gelişigüzel. Fazla gelişigüzel. “Bu kedi gece nerede yatıyor? Kapısı kilitli mi? Fırtınada ne yapıyor? Teyzem hep merak eder, ben hiç bilmem.”'],
+      [N, 'Can saatine bakıyor. Gülümsüyor. Bir kraker daha. Cevap bekliyor.']],
+      ipucu: 'Bir yeğen gece yarısı kedi mamasını yiyor ve sorular soruyor. Ne söylersen, gece boyunca biri bunu biliyor olacak.',
+      choices: [
+        { t: 'Anlat. “Fırtınada dolaba girer. Kapıyı aralık bırakıyoruz.”', to: 'a3g', set: 'can_bilgi', guven: { begum: -1 } },
+        { t: '“Madde 40. Gizlilik sözleşmesi. Söyleyemem.”', to: 'a3g', set: 'can_yalan', guven: { begum: +1, takip: +1 } }] },
+
+    a3g: { set: 'yali', mood: 'gece', on: ['can'], lines: [
+      [N, 'Can başını sallıyor. Dikkatle dinliyor. Hiç dikkatli dinlemeyecek biri gibi görünüp dikkatle dinliyor. “Dolap” diyor. “Tatlı.”', 'can_bilgi'],
+      [N, 'Can bir an sana bakıyor. Sonra gülüyor. “Madde kırk!” diyor. “Teyzemin kırk maddesi. Ben on dokuz yaşında altmış madde aldım. Kaçtım.” Krakeri bırakıyor.', 'can_yalan'],
+      [N, 'Can kutuyu çöpe atıyor. Yarısı dolu. Buzdolabını kapatıyor. Işık sönüyor. Karanlıkta bir telefon ekranı aydınlanıyor. Can’ın yüzü mavi.'],
+      ['can', 'İyi geceler bakıcı. Kediye benden selam söyle. O beni sevmez. Kimse sevmez. Kedi bunu bilir.'],
+      [N, 'Can merdivenlere yürüyor. Sultan merdivenin başında. Can’ı görünce sırtını kabartıyor. Tıslıyor. Can geçerken bir adım geri çekilmiyor. Sultan çekiliyor.']],
       next: 'a3c' },
 
     a3c: { set: 'yali', mood: 'gece', on: ['nihat'], lines: [
@@ -88,6 +153,15 @@ export const bolum1 = {
       [N, 'Elektrik bir gidip geliyor. Nihat Bey bir çekmeceden mumlar çıkarıyor. Gümüş şamdanlar. Her odaya bir mum. Yalı bir kilise gibi.'],
       [N, 'Sultan mumlara bakıyor. Bir mumun alevine pati uzatıyor. Nihat Bey mumu yükseğe kaldırıyor. Sultan vazgeçiyor.'],
       [N, 'Can’ın odasının kapısı kapalı. İçeriden bir telefon sesi. Fısıltı. “Yarın... bot... fırtına iyi...” Kapının önünden geçerken duyuyorsun. Ya da rüzgâr.']],
+      next: 'a3d' },
+
+    a3d: { set: 'yali', mood: 'gece', on: [], lines: [
+      [N, 'Gece yarısı. Kütüphanenin önünden geçiyorsun. Mum ışığı. Kapı aralık. İçeride bir ışık daha. Yeşil, küçük. Bir yazıcının ışığı. Açık.'],
+      [N, 'Yazıcının yanında bir kâğıt destesi. Kalın, krem rengi. En üstteki kâğıdın köşesinde altın bir kabartma. Bir taç, bir kedi silueti. Begüm Hanım’ın armalı kâğıdı.'],
+      [N, 'Yazıcı sıcak. Elini üstüne koyuyorsun. Az önce çalışmış. Fırtına gecesi, kim ne basar bir kedi yalısında?'],
+      [N, 'Koridordan bir ayak sesi. Yavaş. Terlik sesi. Kütüphanenin kapısından uzaklaşıyorsun. Yazıcının ışığı arkanda yanıp sönüyor. Bekleme modunda.'],
+      [N, 'Yatak odası. Dolabın kapısı aralık. İki göz. Mavi ve kehribar. Sana bakıyor. Sonra bir şey oluyor. Sultan dolaptan çıkıyor. Yatağına, senin yatağına geliyor. Ayaklarının dibine kıvrılıyor.'],
+      [N, 'Bir dakika. İki. Sultan mırlıyor. Fırtınanın sesinin altında, çok alçak. Sonra kalkıyor. Dolabına dönüyor. Bir ziyaret. Bir kabul. Belki bir veda.']],
       next: 'a4' },
 
     a4: { set: 'yali', mood: 'yagmur', on: ['nihat'], lines: [
@@ -112,8 +186,16 @@ export const bolum1 = {
       [N, '“SULTAN BİZDE. İKİ MİLYON. YETMİŞ İKİ SAAT. POLİS YOK. BEKLEYİN.”']],
       ipucu: 'Yetmiş iki saat başladı. İlk adımın, bu üç günün kimin elinde geçeceğini belirler.',
       choices: [
-        { t: 'Begüm Hanım’ı ara. Paris. Şimdi.', to: 'a5b', set: 'sabah_ara', guven: { begum: +1 } },
-        { t: 'Önce sahile koş. Belki pencereden atladı. Belki yakındadır.', to: 'a5b', set: 'sabah_kendin', guven: { takip: +1 } }] },
+        { t: 'Begüm Hanım’ı ara. Paris. Şimdi.', to: 'a5c', set: 'sabah_ara', guven: { begum: +1 } },
+        { t: 'Önce sahile koş. Belki pencereden atladı. Belki yakındadır.', to: 'a5c', set: 'sabah_kendin', guven: { takip: +1 } }] },
+
+    a5c: { set: 'yali', mood: 'safak', on: ['nihat'], lines: [
+      [N, 'Elinde zarf. Nihat Bey zarfı senden alıyor. Eldivenli elle. Tepsiye geri koyuyor. Bir delil gibi. Ya da bir mektup gibi.'],
+      ['nihat', 'Polis yok yazıyor. Begüm Hanım polis sevmez. On yıl önce bir kolye çalındı. Polis geldi. Gazeteler geldi. Kolye gelmedi.'],
+      [N, 'Nihat Bey pencereye bakıyor. Açık pencereye. Pervazdaki tüye. Eğilip tüyü almıyor. Bakıyor sadece. Bir süre fazla.'],
+      [N, 'Merdivenin dibinde bir şey parlıyor. Küçük, metal. Bir tasma tokası. Sultan’ın kırmızı kadife tasmasının tokası. Kopmuş. Tasma yok.'],
+      [N, 'Tokayı alıyorsun. Kenarı keskin. Biri tasmayı çekmiş. Kuvvetle. Ya da bir kedi kendini kurtarmış. Kuvvetle.']],
+      next: 'a5b' },
 
     a5b: { set: 'sariyer_sahil', on: ['nihat', 'begum'], son: true, lines: [
       [N, 'Tablet. Paris. Saat altı. Begüm Hanım uyuyor. Üçüncü çalışta açıyor. Uyku maskesi alnında. “Ne oldu? Sultan mı?” Söylüyorsun. Bir saniye sessizlik. Sonra bir çığlık. Paris’teki otelin bütün koridoru duyuyor.', 'sabah_ara'],
@@ -124,6 +206,7 @@ export const bolum1 = {
       [N, 'Nihat Bey salonda. Sultan’ın portresinin önünde. Eldivenlerini çıkarmış. Elleri titriyor. Yetmiş yaşında bir uşak, bir kedi portresinin önünde.'],
       ['nihat', 'Yedi yıl. Bir gece bile bu yalıdan çıkmadı. Bir gece bile.'],
       [N, 'Telefonun titriyor. Bir bildirim. Sultan’ın Instagram hesabı. Bir paylaşım. Bir dakika önce. Siyah bir fotoğraf. Altında tek kelime: “Özledim? 🐾”'],
+      [N, 'Gece mutfakta Can’a söylediğin her şey aklına geliyor. Dolap. Aralık kapı. Fırtına. Tek tek. Midende bir şey düğümleniyor.', 'can_bilgi'],
       [N, 'Hesabın şifresi sende. Madde 23. Sen paylaşmadın.']],
       gelecek: 'Polis yok: bir hapşıran komiser yardımcısı, Paris’ten gelen bir kriz, kendi kâğıdına basılmış bir fidye notu ve Sarıyer’in bütün sokak kedilerini tanıyan bir teyze.' }
   }
