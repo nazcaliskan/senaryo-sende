@@ -65,6 +65,18 @@ export const bolum8 = {
       ['tuncay', 'Elektrik mi keseceklermiş? Benim bir jeneratörüm var. Doksan dokuzda aldım, deprem için. Hiç kullanmadım. Yağlarım, getiririm. Kesilirse kesilsin.'],
       [N, 'Kerem’e de yazıyorsun. Cevap çabuk: “Yarın akşam etkinlik izni benim adıma. Kesinti olursa ben de oradayım. Resmi olarak. Bir de sivil olarak.”', 'kerem_gec'],
       [N, 'Kerem’e de yazıyorsun. Cevap çabuk: “Yarın akşam etkinlik izni benim adıma. Kesinti olursa belediye adına tutanak tutarım. Oradayım.”', '!kerem_gec']],
+      next: 'h1c' },
+
+    h1c: { set: 'kafe', on: ['melis', 'emre'], lines: [
+      [N, 'Ertesi sabah. Gece Tostu Festivali’ne on iki saat. Dükkânda bir operasyon merkezi. Melis laptopuyla tezgâhta. Emre telefonuyla kasada. Annen kapıda, bir liste. Albay sokakta, bir tebeşirle.'],
+      ['melis', 'Elektrik. Geçen sefer elektrik kesildi. Bu sefer jeneratör kiraladım. Annenin parasıyla. Annen sordu, “ne kadar?” Söyledim. Annen bayıldı neredeyse. Sonra “kirala” dedi.'],
+      [N, 'Jeneratör öğlen geliyor. Bir kamyonla. Sarı, kocaman, gürültülü. Kamyoncu “nereye?” diyor. Herkes bir yer gösteriyor. Sevgül Teyze taburesinin arkasını. Albay köşeyi. Tuncay kendi kaldırımını. Kamyoncu jeneratörü yolun ortasına bırakıyor. Kerem geliyor. Bakıyor. Bir şey demiyor. Makbuz koçanını cebine geri koyuyor.'],
+      ['emre', 'Gece için bir şey daha düşündüm. Işıklar. Tuncay abinin dükkânından benim dükkâna, yani bizim dükkâna. Bir ip. Ampuller. Düğün gibi.'],
+      [N, 'Emre ampulleri kendisi asıyor. Bir merdiven, bir ip, yüz ampul. Merdivenin üstünde, telefonu ağzında, yayında. Sevgül Teyze aşağıdan bağırıyor: “Düşeceksin! Telefonu bırak!” Emre telefonu bırakıyor. Telefon düşüyor. Albay havada yakalıyor. Askerî refleks.'],
+      [N, 'Öğleden sonra Melis bir mola veriyor. Kaldırımın kenarında, bir çay. Yanına oturuyorsun. Melis bir şey söylüyor, sokağa bakarak.'],
+      ['melis', 'Pazartesi plazaya gitmedim. İzin aldım. Hasta dedim. Hasta değilim. İlk defa altı yılda yalan söyledim. Müdürüm “geçmiş olsun” dedi. Ben de “sağ ol” dedim. Bir de... çok iyi hissettim.'],
+      ['melis', 'Bir şey düşünüyorum. Söylemeyeceğim. Henüz. Bu festival bitsin. Sonra söyleyeceğim. Sana. Belki.'],
+      [N, 'Melis çayını bitiriyor. Laptopuna dönüyor. Ama bir an elini senin omzuna koyuyor, kalkarken. Bir saniye. Sonra gidiyor. Omzunda bir sıcaklık kalıyor. Emre merdivenden bakıyor. Bir şey görmüş. Bir şey demiyor. Ama ampulleri asmaya devam ederken gülümsüyor.']],
       next: 'h2' },
 
     h2: { set: 'sokak', mood: 'gece', on: ['sevgul', 'tuncay', 'emre'], lines: [
@@ -94,6 +106,29 @@ export const bolum8 = {
       ['kerem', 'Bir talimat. Biri birine saati yazmış. Bunu tutanağa geçiriyorum. Bu artık bir sabotaj değil. Bu bir suç.', 'karanlik_kerem'],
       [N, 'Festival devam ediyor. Gece yarısına kadar. Sayaç dört milyon, dört buçuk, beş. Melis tahtaya yazıyor, tebeşir kırılıyor, yenisini alıyor. Beş milyon iki yüz bin.'],
       [N, 'Gece yarısı. Kalabalık dağılıyor. Sen, Tuncay, Sevgül Teyze, Melis, Emre, Kerem. Kaldırımın kenarına oturuyorsunuz. Yorgun. Mutlu. Beş milyon iki yüz bin. Yarı yol.']],
+      next: 'h2c' },
+
+    h2c: { set: 'sokak', mood: 'gece', on: ['tuncay', 'riza'], lines: [
+      [N, 'Gece yarısı. Festivalin sonu. Ampuller hâlâ yanıyor. Jeneratör homurdanıyor. Tuncay hoparlörünü açmış, eski bir şarkı. Herkes yorgun, kimse gitmiyor.'],
+      [N, 'Ve bir taksi duruyor. Kapısı açılıyor. Bir baston. Bir terlik. Bir hastane önlüğünün üstüne bir yelek. Rıza Dayı. Hastaneden kaçmış. Gece yarısı.'],
+      ['riza', 'Bana bakmayın öyle. Bir saat. Bir saatliğine geldim. Hemşire uyuyordu. Ben de uyuyormuş gibi yaptım. Sonra kalktım. Taksiciye “Feriköy” dedim. Taksici beni tanıdı. Para almadı.'],
+      [N, 'Herkes donup kalıyor. Sonra Sevgül Teyze taburesinden kalkıyor, Rıza Dayı’ya koşuyor. Yetmiş iki yaşında. Koşuyor. “Deli misin sen?” diye bağırıyor. Rıza Dayı gülüyor. “Deli değilim” diyor. “Tostçuyum.”'],
+      [N, 'Rıza Dayı taburesine oturuyor. Kendi taburesine. Ampullere bakıyor. Elli metrelik masaya. Kalabalığa. Tuncay’ın hoparlörüne. Gözleri doluyor.'],
+      ['riza', 'Kırk yıl bu dükkânı açtım. Bir kere bile bu kadar insan görmedim. Bir kere bile bu kadar ışık. Ben yoğun bakımda yatarken siz burada... siz burada benim dükkânımı...'],
+      [N, 'Rıza Dayı cümleyi bitiremiyor. Tuncay yanına geliyor. Bir tost uzatıyor. Kaşarlı. Kekikli. Rıza Dayı tosta bakıyor. Doktor “kaşar yok” dedi. Rıza Dayı tostu alıyor. Bir ısırık. Gözlerini kapatıyor.'],
+      ['riza', 'Kekik. Tuncay’ın kekiği. Kırk yıl kekiksiz yaptım. Meğer kekik lazımmış.'],
+      [N, 'Bir saat sonra bir ambulans geliyor. Hemşire içinde. Kızgın. Rıza Dayı’yı alıyorlar. Rıza Dayı itiraz etmiyor. Ambulansa binerken dönüyor, herkese el sallıyor. Bir kral gibi. Bir tostçu gibi. Ambulans gidiyor. Kalabalık alkışlıyor. Sevgül Teyze ağlıyor. Tuncay da.']],
+      next: 'h2d' },
+
+    h2d: { set: 'ev', mood: 'gece', on: ['anne'], lines: [
+      [N, 'Gece iki. Annenin evi. Annen kasayı sayıyor. Festivalin kasası. Mutfak masasında. Bozukluklar, onluklar, yüzlükler, bir de sayaçtaki rakam, laptopta. Annen hesap makinesiyle. Bankacı titizliği.'],
+      ['anne', 'Beş milyon iki yüz bin. Yarı yol. On beş günde. Kırk yıl bankada çalıştım, böyle bir kampanya görmedim. Mahalle bir bankadan daha çok güveniyor birbirine.'],
+      [N, 'Annen hesap makinesini bırakıyor. Gözlüğünü çıkarıyor. Gözlerini ovuşturuyor. Sana bakıyor.'],
+      ['anne', 'Biliyor musun, sen istifa ettiğinde çok kızdım. Gece uyuyamadım. Babana söylendim, mezarına. “Bu çocuk aklını kaçırdı” dedim. “Altı yıllık maaşı, tost için bıraktı.”'],
+      ['anne', 'Şimdi bakıyorum. Bir dükkân. Bir mahalle. Bir festival. Beş milyon. Senin plazadaki maaşınla otuz yılda biriktiremezdin bunu. Bir ayda bir mahalle biriktirdi. Senin için. Rıza abim için.'],
+      [N, 'Annen bir şey daha söyleyecek. Söylemiyor. Kalkıyor. Mutfağa gidiyor. Çay koyuyor. Gece ikide. İki bardak. Birini sana uzatıyor.'],
+      ['anne', 'Baban olsa ne derdi biliyor musun? “Esnaf kendi patronudur.” Baban da esnaftı. Bir kırtasiye. Sen küçükken. Batırdı. Ben bankaya girdim. Sen hatırlamazsın. Ben o yüzden kızdım galiba. Esnaflıktan korkuyorum.'],
+      [N, 'Bunu ilk defa duyuyorsun. Babanın kırtasiyesi. Batırdığı. Annen çayını karıştırıyor. Şekersiz içer ama karıştırır. “Ama sen batırmayacaksın” diyor. “Ben kasadayım. Kırk yıl bankada çalıştım. Bir kasayı batırtmam.”']],
       next: 'h3' },
 
     h3: { set: 'kafe', mood: 'safak', on: ['tuncay'], lines: [

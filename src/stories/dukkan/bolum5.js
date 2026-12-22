@@ -73,6 +73,37 @@ export const bolum5 = {
       [N, 'Rıza Dayı’ya anlatıyorsun. Fare, kutu, fiş, anahtar. Rıza Dayı dinliyor. Dün ona ne istediğini sordun. “Bu taburede oturmak” dedi. Şimdi taburesi bir fareyle tehdit ediliyor. Rıza Dayı’nın yüzü kızarıyor.', 'riza_sor'],
       [N, 'Saat sekiz. Emekliler geliyor. Kuyruk dünkünden az ama yine de var. Yeni ikinci el makine çalışıyor. Ya da Tuncay’ın ızgarası hâlâ dükkânda. Ya da tava tostlar ocakta. Kaşar eriyor.'],
       [N, 'Saat dokuz. Beyaz araba geliyor. Arkasında bir araba daha. Kapısında “İlçe Tarım ve Orman Müdürlüğü” yazıyor. İki kişi iniyor, önlüklü, ellerinde dosyalar. Önden Kerem. Bu sefer üniformalı. Yüzü ciddi.']],
+      next: 'e1c' },
+
+    e1c: { set: 'kafe', mood: 'safak', on: ['emre', 'sevgul'], lines: [
+      [N, 'Sabah altı. Hiç uyumadın. Kepengi kaldırıyorsun. Dükkânı temizliyorsun. Her köşeyi. Buzdolabının arkasını, tezgâhın altını, kara tahtanın arkasını. Bir denetimden önce bir dükkân ameliyat masası gibi temizlenir.'],
+      [N, 'Emre yedide geliyor. Seni görüyor. Yüzüne bakıyor. “Abi” diyor. “Sen uyumadın.” Söylüyorsun. Fare, kapüşonlu, arka kapı, Maçka Parkı. Emre ağzı açık dinliyor.'],
+      ['emre', 'Fareyi parka mı bıraktın? Gece dörtte? Bunu yayınlamam lazım. Yani yayınlamam. Ama lazım.'],
+      [N, 'Sevgül Teyze sekizde. Taburesine oturuyor. Sana bakıyor. Emre’ye bakıyor. Bir şey olduğunu anlıyor. Sevgül Teyze her şeyi anlar. Sonra bir şey söylüyor, kendiliğinden.'],
+      ['sevgul', 'Dün gece saat on bir buçukta biri arka sokaktan geçti. Kapüşonlu. Ben balkondaydım, uyuyamadım, dizim ağrıyordu. Elinde bir kutu vardı. Ayakkabı kutusu gibi. Delikli.'],
+      ['sevgul', 'Ben de dedim ki, bu saatte kim ayakkabı alır? Sonra unuttum. Şimdi hatırladım. Neden hatırladım bilmiyorum.'],
+      [N, 'Sevgül Teyze kapüşonlunun yüzünü görmemiş. Ama yürüyüşünü görmüş. “Spor ayakkabılı” diyor. “Beyaz-turuncu. Bir de yürürken telefona bakıyordu. Bu zamanın gençleri hep telefona bakar.”'],
+      [N, 'Beyaz-turuncu spor ayakkabı. Turuncu. Emre sana bakıyor. Sen Emre’ye. Sevgül Teyze ikinize. “Ne?” diyor. “Bir şey mi dedim?”'],
+      ['emre', 'Teyze, bunu Kerem abiye de söyler misin? Denetim gelince?'],
+      ['sevgul', 'Zabıtaya mı? Ben zabıtaya kırk yıldır bir şey söylemem. Ama Kerem iyi çocuk. Babasını da tanırdım. Söylerim. Ama önce çayım.']],
+      next: 'e1d' },
+
+    e1d: { set: 'kafe', mood: 'safak', on: ['riza', 'emre'], lines: [
+      [N, 'Sekiz buçuk. Rıza Dayı geliyor. Bastonuyla. Doktor “gelme” dedi. Geldi. Taburesine oturuyor. Sana bakıyor. Uykusuz gözlerine. Sonra Emre’ye. Sonra temizlenmiş, parlayan dükkânına.'],
+      ['riza', 'Bu ne temizlik? Kırk yılda bu dükkân bu kadar temiz olmadı. Bir şey mi var?'],
+      [N, 'Rıza Dayı’ya söylemek lazım mı? Bir fare, bir tuzak, dokuzda bir denetim. Kalbi yorgun. Doktor “stres yok” dedi. Ama bu onun dükkânı. Kırk yılı.']],
+      ipucu: 'Rıza Dayı’nın kalbi yorgun ama dükkânı onun. Söylemek bir saygı; saklamak bir koruma.',
+      choices: [
+        { t: 'Söyle. Hepsini. Fareyi, kapüşonluyu, denetimi.', to: 'e1e', set: 'riza_bilsin', guven: { riza: +1 } },
+        { t: '“Bir şey yok dayı. Emre temizlik videosu çekecek.”', to: 'e1e', set: 'riza_bilmesin' }] },
+
+    e1e: { set: 'kafe', mood: 'safak', on: ['riza', 'emre'], lines: [
+      [N, 'Anlatıyorsun. Rıza Dayı dinliyor. Bastonunu iki eliyle tutmuş. Yüzü değişmiyor. Bitince bir süre bir şey söylemiyor. Sonra kalkıyor. Tezgâhın arkasına geçiyor. Yanık makinenin yanına.', 'riza_bilsin'],
+      ['riza', 'Kırk yıl. Kırk yılda bir kere bile bu dükkânda fare görülmedi. Bir kere bile. Şimdi biri bir fare getiriyor, benim dükkânıma. Bir kutuyla. Gece. Kalbim mi? Kalbim iyi. Kalbim kızgın. Kızgın kalp durmaz.', 'riza_bilsin'],
+      [N, 'Rıza Dayı bir sandalye çekip tezgâhın önüne oturuyor. Kapıya dönük. “Dokuzda gelecekler değil mi?” diyor. “Ben karşılarım. Kırk yıl bu kapıyı ben açtım. Bugün de ben açarım.”', 'riza_bilsin'],
+      [N, 'Rıza Dayı Emre’ye bakıyor. Emre telefonunu çıkarıyor, temizlik videosu çeker gibi yapıyor. Rıza Dayı izliyor. Kaşları çatık. “Temizlik videosu mu?” diyor. “Kim izler bunu?” Emre “yüz bin kişi” diyor. Rıza Dayı başını sallıyor, inanmayarak.', 'riza_bilmesin'],
+      [N, 'Ama Rıza Dayı bir şey fark ediyor. Senin elinin titrediğini. Emre’nin sana bakışını. Sevgül Teyze’nin taburesinde fazla sessiz oturduğunu. Kırk yıllık esnaf. Bir dükkânın havasını kokusundan anlar. Bir şey demiyor. Ama taburesini kapının önüne çekiyor. Bekçi gibi.', 'riza_bilmesin'],
+      [N, 'Saat dokuza beş var. Kapının önünde bir araç duruyor. Beyaz. Kapısında bir logo.']],
       next: 'e2' },
 
     e2: { set: 'kafe', on: ['kerem', 'riza', 'sevgul'], lines: [
@@ -100,6 +131,18 @@ export const bolum5 = {
       [N, 'Denetçiler gidiyor. Kerem kapıda kalıyor. Kaskeyi çıkarıyor. Sana bakıyor. “Bunu bir daha yapma” diyor. Ya da “iyi yaptın” diyor. Ya da hiçbir şey demiyor, sadece başını sallıyor. Senin yaptığına göre.'],
       [N, 'Telefonun çalıyor. Bilinmeyen numara. Bir erkek sesi. Altmışlarında, kibar, yumuşak. Bir para hesabının yumuşaklığı.'],
       ['hikmet', 'Merhaba. Hikmet. Ev sahibiniz. Rıza’nın yeğeni değil mi? Bugün dükkânda bir denetim olmuş, duydum. Üzüldüm. Konuşalım mı? Belki bir orta yol buluruz.']],
+      next: 'e2c' },
+
+    e2c: { set: 'kafe', on: ['sevgul', 'emre'], lines: [
+      [N, 'Denetçiler gidiyor. Kerem en son çıkıyor. Kapıda duruyor, sana bakıyor, bir şey demeden başını sallıyor. Bir zabıta selamı. Sonra arabaya biniyor.'],
+      [N, 'Dükkânda sessizlik. Sonra Sevgül Teyze taburesinden kalkıyor. Bir şey yapıyor, kırk yılda yapmadığı. Tezgâhın arkasına geçiyor. Bir önlük alıyor. Takıyor. “Öğle kalabalığı geliyor” diyor. “Sen otur. Ben tost yaparım.”'],
+      [N, 'Sevgül Teyze tost yapamıyor. Hiç yapmamış. Kırk yıl yemiş, hiç yapmamış. Kaşarı fazla koyuyor, ekmek taşıyor, makine cızırdıyor. İlk tost yanıyor. İkincisi çiğ. Üçüncüsü bir mucize. Kusursuz.'],
+      ['sevgul', 'Gördün mü? Üçüncüde öğrendim. Kırk yıl izledim, üçüncüde öğrendim.'],
+      [N, 'Emre kasaya geçiyor. Albay geliyor, ikinci aday, emekli albay, kimse çağırmadan. Önlük takıyor. Çay demliyor. Askerî düzende. Bardaklar sıra sıra, çaylar aynı renk.'],
+      [N, 'Öğle kalabalığı geliyor. Sevgül Teyze tost yapıyor, Albay çay, Emre kasa. Sen bir köşede oturuyorsun. Rıza Dayı taburesinde. İkiniz bir dükkânın sizsiz nasıl döndüğünü izliyorsunuz.'],
+      ['riza', 'Kırk yıl bu dükkânı ben tek başıma çevirdim sanıyordum. Meğer mahalle çeviriyormuş. Ben sadece kepengi açıyormuşum.'],
+      [N, 'Müşterilerden biri, bir genç kadın, Sevgül Teyze’nin tostunu yiyor. “Bu tost farklı” diyor. Sevgül Teyze geriliyor. “Kötü mü?” Kadın gülüyor. “Daha iyi. İçinde bir şey var. Kekik mi?” Sevgül Teyze yanlışlıkla kekik koymuş. Tuncay’ın kekiği, sabah ödünç almış.'],
+      [N, 'Sevgül Teyze bunu kimseye söylemiyor. Ama bir sonraki tosta da kekik koyuyor. Ve bir sonrakine. Sonra karşıdan Tuncay bağırıyor: “Kekiğimi kim aldı?!” Sevgül Teyze tost yapmaya devam ediyor. Duymamış gibi. Kırk yıllık mahalle tecrübesi.']],
       next: 'e3' },
 
     e3: { set: 'sokak', on: ['hikmet', 'riza'], lines: [

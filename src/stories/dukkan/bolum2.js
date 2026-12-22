@@ -42,6 +42,30 @@ export const bolum2 = {
       [N, 'Asansörle iniyorsun. Müzik çalıyor, hafif bir caz. Aynada kendine bakıyorsun. Saat yedi buçuk. Dükkân sekizde açılacak. Rıza Dayı taburesinde seni bekliyor. Emekliler kuyrukta.'],
       [N, 'Telefonun titriyor. Bir mesaj. Bilinmeyen numara. “Merhaba! Barista ilanınızı gördüm. Ben Emre. Latte art yapabiliyorum. TikTok’ta yirmi bin takipçim var. Bugün gelebilir miyim? 🙏”'],
       [N, 'Barista ilanı. Dün gece Melis’in tablosundaki üçüncü öneri: kahve. Kahve satarsan tost zararını kapatırsın. Ama kahve makinesi yok. Barista yok. Sadece bir semaver.']],
+      next: 'b0c' },
+
+    b0c: { set: 'sokak', on: ['riza'], lines: [
+      [N, 'Bomonti’den dönerken Rıza Dayı’yı arıyorsun. Hastaneden çıkalı iki hafta oldu, ama her sabah dükkânda. Doktor “dinlen” dedi. Rıza Dayı “dükkân benim dinlenme yerim” dedi.'],
+      ['riza', 'Ozan’ı mı gördün? Hikmet’in yeğenini? O çocuk küçükken buraya gelirdi. Tost yerdi, parasını Hikmet öderdi. Ayda bir. Hikmet öderdi ama Ozan her seferinde bir de çikolata isterdi. Bedava.'],
+      ['riza', 'Şimdi plaza adamı olmuş. TostLab mı ne. Gurme tost. Tostun gurmesi mi olur? Tost tosttur. Ya iyi tost ya kötü tost.'],
+      [N, 'Rıza Dayı telefonda öksürüyor. Uzun. Sonra devam ediyor, sesi biraz kısık.'],
+      ['riza', 'Bir de doktora gittim bugün. Gizlice. Teyzene söyleme. Kalp yine yorgunmuş. “Tuz yok, kaşar yok, stres yok” dedi. Kaşar yok! Kırk yıl kaşar sattım, şimdi yiyemeyeceğim. Hayatın cilvesi.'],
+      [N, 'Dükkâna varıyorsun. Rıza Dayı taburesinde. Elinde bir tost. Kaşarlı. Seni görünce tostu arkasına saklıyor. Yetmiş yaşında bir adam, bir tostu arkasına saklıyor, yakalanmış bir çocuk gibi.'],
+      ['riza', 'Bu benim değil. Sevgül’ün. Tutuyorum ona.'],
+      [N, 'Sevgül Teyze taburesinden: “Benim değil Rıza! Yalan söyleme!” Rıza Dayı tostu sana uzatıyor. “Al” diyor. “Sen ye. Ben kokusunu alayım. Doktor koku yasak demedi.”'],
+      [N, 'Tostu yiyorsun. Rıza Dayı kokluyor. Gözlerini kapatarak. Kırk yıllık kaşarın kokusu. Sonra gözlerini açıyor. “Avokado yapacaksın değil mi?” diyor. “Biliyorum. Gençler avokado ister. Yap. Ama benim makinemde yapma. Makine küser.”']],
+      next: 'b0d' },
+
+    b0d: { set: 'kafe', on: ['riza', 'sevgul'], lines: [
+      [N, 'Dükkânın camına bir kâğıt yapıştırıyorsun. Kalın keçeli kalemle: “ELEMAN ARANIYOR. Tost bilen, çay demleyen, mahalleyi seven.” Rıza Dayı okuyor. “Mahalleyi seven kısmını sil” diyor. “Kimse sevmez. Herkes alışır.”'],
+      [N, 'Birinci aday sekiz buçukta geliyor. Otuz beş yaşında, takım elbiseli, elinde bir dosya. CV’sini uzatıyor. Altı sayfa. “Kurumsal deneyim. Proje yönetimi. Paydaş iletişimi.” Bir plazadan kaçmış. Senin gibi.'],
+      [N, 'Ona bir tost yapmasını söylüyorsun. Adam tost makinesine bakıyor. Uzun. Sonra soruyor: “Bunun bir kullanım kılavuzu var mı? Bir süreç dokümanı?” Rıza Dayı taburesinden kahkahayı basıyor. Adam dosyasını alıp gidiyor. Kapıda dönüyor. “Başarılar” diyor. “Gerçekten. Ben yapamadım.”'],
+      [N, 'İkinci aday dokuzda. Yetmişlerinde bir amca. Emekli albay. Dimdik. “Tost bilirim” diyor. “Kırk yıl orduda. Sabah altıda bin kişiye tost yaptırdım.” Makinenin başına geçiyor. Bir tost yapıyor. Kusursuz. Askerî düzende kesilmiş, köşeleri doksan derece.'],
+      ['sevgul', 'Albayım, tostunuz çok güzel ama maaş az. Emekli maaşınızdan az.'],
+      [N, 'Albay maaşı soruyor. Söylüyorsun. Albay bir süre düşünüyor. “Maaş istemem” diyor. “Bir tabure isterim. Sabahları. Bir de bir çay. Kırk yıl emir verdim. Artık emir almak istiyorum. Siz bana emir verin, ben tost yapayım.”'],
+      [N, 'Rıza Dayı albaya bakıyor. Albay Rıza Dayı’ya. İki yetmişlik adam. Rıza Dayı bir tabure gösteriyor. Sevgül Teyze’nin yanındaki. “Otur” diyor. “Tost yapma. Otur. Konuşuruz. Bizim burada eleman değil, meclis üyesi lazım.” Albay oturuyor. Çay geliyor. Albay meclise katıldı.'],
+      [N, 'Üçüncü aday dokuz buçukta. On altı yaşında bir çocuk, kaykay kolunun altında. “TikTok için mi eleman arıyorsunuz?” diyor. Hayır diyorsun. Çocuk omuz silkiyor. “O zaman size göre değilim” diyor ve gidiyor.'],
+      [N, 'Saat dokuz elli. Kâğıt camda. Albay taburede. Rıza Dayı gazete okuyor. Kimse gelmiyor. Sonra kapının önünde bir gölge. Uzun. Çok uzun.']],
       next: 'b1' },
 
     b1: { set: 'kafe', on: ['emre', 'riza', 'sevgul'], lines: [
@@ -147,7 +171,44 @@ export const bolum2 = {
       [N, 'Kerem bir tost istiyor. Tam fiyat. Ayakta yiyor. Rıza Dayı kapıdan bakıp gülüyor. “Babası da öyleydi” diyor. “Tam fiyat. Kırk yıl bir kere indirim istemedi. Bir kere de ceza yazmayı unutmadı.”', 'kerem_saka'],
       [N, 'Kerem gidiyor. Arabasına binerken bir an duruyor, camdan sana bakıyor. Bir şey söyleyecek gibi. Söylemiyor. Gidiyor. Yarın yine gelecek.'],
       [N, 'Akşam. Kepenk yarıda. Kasa. Bugün biraz daha iyi. Ya da biraz daha kötü. Kararlarına göre. Ama bir şey değişiyor, hissediyorsun. Mahalle sana bakmaya başladı.']],
+      next: 'b4e' },
+
+    b4c: { set: 'kafe', on: ['emre', 'riza', 'sevgul'], lines: [
+      [N, 'Öğleden sonra. Emre’nin ilk latte art denemesi. Rıza Dayı’nın semaverinin yanında, ikinci el bir espresso makinesi. Melis’in eski şirketinin mutfağından, atılacakmış, Melis kurtarmış.'],
+      ['emre', 'Atatürk silueti yapacağım. TikTok’ta biri yapmış, bir milyon izlenme. Bende üç yüz bin takipçi var, yarım milyon yaparım.'],
+      [N, 'Emre sütü köpürtüyor. Makine bir kükreme çıkarıyor, bir uçak kalkışı gibi. Sevgül Teyze taburesinden sıçrıyor. Rıza Dayı taburesinden düşüyor neredeyse. Necmettin Bey “deprem mi” diyor.'],
+      [N, 'Emre sütü kahveye döküyor. Yavaşça. Dili dışarıda, konsantre. Bir şekil çıkıyor. Emre fincanı kaldırıyor. Herkese gösteriyor. Bir silüet. Ama Atatürk değil. Bir şey. Bir kedi mi, bir bulut mu.'],
+      ['sevgul', 'Bu Atatürk mü? Bu bir koyun.'],
+      ['emre', 'Teyze, bu Atatürk’ün kalpağı. Profilden. Biraz köpürdü.'],
+      ['riza', 'Bu Tuncay. Tuncay’ın bıyığı. Bak, şurası bıyık.'],
+      [N, 'Emre fincana bakıyor. Gerçekten Tuncay’a benziyor. Altın zincir bile var, bir köpük ipliği. Emre bir fotoğraf çekiyor. TikTok’a atıyor. Başlık: “Atatürk yapmaya çalıştım, Tuncay çıktı.”'],
+      [N, 'İki saat sonra yüz bin izlenme. Tuncay karşıdan bağırıyor: “Beni kahveye mi koydunuz? Telif isterim!” Sonra kendisi geliyor, fincana bakıyor, bir fotoğrafını çekiyor, kendi duvarına asmak için. “Yakışıklı çıkmışım” diyor.'],
+      [N, 'Emre o gün on iki latte yapıyor. On iki deneme. Biri bir kalp, biri bir yaprak, biri bir kedi. Hiçbiri Atatürk değil. Rıza Dayı hepsinin parasını kasaya koyuyor. “Kahve satıyoruz” diyor. “Kırk yılda ilk defa. Babam görse.”']],
+      next: 'b4d' },
+
+    b4d: { set: 'kafe', on: ['melis'], lines: [
+      [N, 'Akşam. Melis geliyor. İşten çıkmış, yaka kartı hâlâ boynunda. Çantasından laptopunu çıkarıyor. “Bir dakikan var mı?” diyor. “Sana bir şey hazırladım. Bir Excel.”'],
+      [N, 'Melis ekranı çeviriyor. Bir tablo. Renkli. Sütunlar: Kaşar, ekmek, tereyağı, çay, şeker, elektrik, kira, Emre’nin maaşı, sigorta, vergi, Tuncay’ın vantilatörü yüzünden kaybedilen müşteriler, tahmini.'],
+      ['melis', 'Bir tost sana kaça mal oluyor biliyor musun? Otuz iki lira kırk kuruş. Emekli tostunu otuz liradan satıyorsun. Her emekli tostunda iki lira kırk kuruş zarar.'],
+      [N, 'Melis bir hücreye tıklıyor. Bir grafik açılıyor. Kırmızı bir çizgi, aşağı doğru. “Bu senin kasan” diyor. “Bu gidişle üç ayda kepenk iner.”'],
+      ['melis', 'Ama bak. Şunu yaparsan...'],
+      [N, 'Melis başka bir hücreye tıklıyor. Yeşil bir çizgi. Yukarı. Kahve. Emre’nin latte’leri. Bir kahve sana yedi liraya mal oluyor, kırk beşe satıyorsun. “Kahve tostu sübvanse eder” diyor. “Gençler emeklileri besler. Bu bir sosyal devlet modeli.”'],
+      [N, 'Kahkahayı basıyorsun. Melis de. Plazada aynı masada altı yıl oturdunuz. Aynı sunumları yaptınız. Bir kere bile böyle gülmediniz.'],
+      ['melis', 'Biliyor musun, bunu yaparken çok eğlendim. Altı yıldır Excel yapıyorum. Hep başkasının parası için. İlk defa birinin hayatı için yaptım. Tuhaf bir his.'],
+      [N, 'Melis laptopunu kapatıyor. Saatine bakıyor. Gece dokuz. “Bir tost yer miyim?” diyor. “Emekli tostu. Zararına.” Tostu yapıyorsun. Melis yiyor. Gözlerini kapatıyor. “Bu iki lira kırk kuruşa değer” diyor. “Her kuruşuna.”']],
       next: 'b5' },
+
+    b4e: { set: 'sokak', mood: 'gece', on: ['tuncay'], lines: [
+      [N, 'Gece on. Kepengi indirirken karşıdan bir ses. Tuncay. Önlüğünü çıkarmış, altın zinciri parlıyor. Elinde iki bardak çay. Karşıya geçiyor. Birini sana uzatıyor. Savaşın ortasında bir ateşkes çayı.'],
+      ['tuncay', 'Dün Rıza abiye bir şey sordum. Kaşar meselesini. Bana “yeğene sor” dedi. Sordum işte. Bayram Usta’nın kaşarı. Kars’tan. Kilosu dört yüz. İkimiz alırsak üç yüz elliye bırakır. Toptan.'],
+      [N, 'Tuncay kaldırımın kenarına oturuyor. Sen de. İki esnaf, iki bardak çay, kepenkler yarıda. Feriköy’ün gecesi. Bir kedi geçiyor, ikinize de bakıyor, Tuncay’ın tarafına gidiyor. Tuncay gururlanıyor.'],
+      ['tuncay', 'Kaşarlı kokoreç yapacağım. Yeni ürün. Rıza abi kırk yıl kaşarı sattı, ben kırk yıl kokoreç. Kaşarlı kokoreç ikisinin çocuğu. Melez. Ama sen kızarsın diye sormadım. Şimdi soruyorum.'],
+      [N, 'Tuncay ciddi. Altın zincirini parmaklarıyla çeviriyor. Gözleri sokakta. Bir esnaf bir başka esnafa bir şey soruyor. Belki yirmi beş yılda ilk defa.'],
+      ['tuncay', 'Rıza abiyle yirmi beş yıl konuşmadık biliyor musun? Bir vantilatör yüzünden. 1999. Ben dumanı onun kapısına üfledim, o bana zabıta çağırdı. Sonra ben ona zabıta çağırdım. Sonra her şey.'],
+      ['tuncay', 'Ama hastaneye kaldırıldığında ilk ben gittim. Ambulansı ben çağırdım. Kimse bilmiyor. Rıza abi de bilmiyor. Söyleme.'],
+      [N, 'Çayını içiyorsun. Tuncay da. Bir süre konuşmuyorsunuz. Sonra Tuncay kalkıyor, bardakları alıyor. “Kaşar işini düşün” diyor. “Bir de vantilatörü yarın çevirmeyeceğim. Bir gün. Deneme. Sen de hoparlörüme şikâyet etme.”'],
+      [N, 'Tuncay karşıya geçiyor. Kepengini indiriyor. Hoparlöründen son bir şarkı, kısık: “Seni kimler aldı.” Sonra susuyor. Feriköy uyuyor. Sen kepengin önünde, bir kaşar teklifiyle.']],
+      next: 'b4c' },
 
     b5: { set: 'kafe', mood: 'gece', on: ['emre', 'riza'], son: true, lines: [
       [N, 'Gece on bir. Evdesin, yatakta, ayakların ağrıyor. On iki saat ayakta. Plazada on iki saat oturuyordun. Hangisi daha yorucu, karar veremiyorsun.'],

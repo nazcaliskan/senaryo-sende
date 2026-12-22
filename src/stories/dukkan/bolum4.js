@@ -46,6 +46,18 @@ export const bolum4 = {
       [N, 'Saat on. Telefonun titriyor. Bir mesaj. Bilinmeyen numara. Cansu: “Günaydın! Kartımı yırttığınızı biliyorum. Ama makinenizi duydum. Çok üzüldüm. Bugün saat on birde Maslak’tayız. Sadece bir kahve. Belki fikriniz değişir.”', 'kart_yirt'],
       [N, 'Saat on. Telefonun titriyor. Bir mesaj. Rıza Dayı’nın telefonuna değil, seninkine. Cansu: “Günaydın! Rıza Amca kartımı size vermiş, kendisi aradı. ‘Çocuk gitsin dinlesin, karar onun’ dedi. Saat on birde Maslak’tayız.”', 'kart_riza'],
       [N, 'Makinenin yandığını nereden biliyor? Kimseye söylemedin. Emre’nin yayınından mı? Yoksa başka bir yerden?']],
+      next: 'd0c' },
+
+    d0c: { set: 'kafe', mood: 'gece', on: ['riza', 'emre'], lines: [
+      [N, 'Akşam. Yanık makinenin başında Rıza Dayı. Elini makinenin soğumuş kapağına koymuş. Bir hastanın alnına koyar gibi. Emre yanında, telefonu cebinde, ilk defa kapalı.'],
+      ['riza', 'Bu makineyi 1984’te Almanya’dan getirdim. Bir arkadaşım gurbetçiydi. Getir dedim, getirdi. Gümrükte üç gün bekledi. Gümrük memuru sordu, “Bu ne?” Dedim “tost makinesi.” “Türkiye’de tost makinesi mi yok?” dedi. Dedim “bu Alman. Kırk yıl çalışır.”'],
+      ['riza', 'Kırk yıl çalıştı. Kırk bir yıl oldu. Bir gün fazla. Alman malı da kırk yıldan fazlasını garanti etmiyormuş demek.'],
+      ['emre', 'Rıza dede, tamir edilemez mi? İnternette bir usta var, eski makine tamir ediyor, Kocamustafapaşa’da.'],
+      [N, 'Rıza Dayı başını sallıyor. “Rezistans yandı” diyor. “Parçası yok. Almanya’da da yok. Fabrika kapandı. 1998’de. Ben öğrendim. Ağladım. Bir fabrika için ağlanır mı? Ağladım.”'],
+      [N, 'Emre telefonunu çıkarıyor. Bir şey arıyor. Bir dakika. İki. Sonra ekranı Rıza Dayı’ya gösteriyor. Bir forum. Almanca. Bir fotoğraf. Aynı makine. Aynı model. Bir koleksiyoncu. Münih’te. Yedek rezistans satıyor. Üç yüz euro.'],
+      ['riza', 'Üç yüz euro mu? Kırk yıl önce makinenin kendisi iki yüz marktı.'],
+      ['emre', 'Dede, bu artık antika. Antikalar pahalı olur. Siz de antikasınız. Yani... değerlisiniz.'],
+      [N, 'Rıza Dayı Emre’ye bakıyor. Sonra gülüyor. Emre de gülüyor, kızararak. Rıza Dayı sana dönüyor. “Yarın Maslak’a gidiyorsun değil mi?” diyor. “O turuncu kıza. Git. Dinle. Ama imza atma. Bir esnaf ilk teklife imza atmaz. İlk teklif bir selamdır.”']],
       next: 'd1' },
 
     d1: { set: 'ofis', on: ['cansu', 'melis'], lines: [
@@ -101,6 +113,20 @@ export const bolum4 = {
       [N, 'Dükkânın önüne geldiğinde Sevgül Teyze taburesinde değil, ayakta. Bastonunu sallıyor. Mahallenin dört kadını yanında. Hepsi sana bakıyor.'],
       ['sevgul', 'Doğru mu? Doğru mu duyduklarım? Rıza’nın Yeri satılıyormuş! Turuncu bir zincire! Kırk yıllık dükkân! Komşunun torunu internette okumuş!'],
       [N, 'Komşunun torunu internette okumuş. Ne okumuş? Kim yazmış? Telefonunu açıyorsun. Bir haber sitesi. Başlık: “Viral tostçu milyonluk teklife ‘evet’ diyor: Rıza’nın Yeri, TostLab oluyor.” Kaynak: “Şirket yetkilileri.” Daha sen bir şey demeden.']],
+      next: 'd2c' },
+
+    d2c: { tel: { ad: 'Feriköy Esnaf Dayanışma 🥙', tur: 'grup' }, set: 'sokak', on: ['tuncay', 'sevgul'], lines: [
+      ['tuncay', 'ARKADAŞLAR HABERİ GÖRDÜNÜZ MÜ??? RIZA ABİNİN YERİ SATILIYORMUŞ 😱😱'],
+      ['sevgul', 'Yalan. Ben dün oradaydım. Kimse bir şey satmıyor.'],
+      ['tuncay', 'Haber sitesinde yazıyor teyze. “Şirket yetkilileri.”'],
+      ['sevgul', 'Şirket yetkilisi kim? Benim yeğenimin kızı da şirket yetkilisi. Bir kozmetik firmasında. Ruj satıyor.'],
+      [N, 'Grupta bir mesaj daha. Manav Hilmi: “Rıza abi satarsa ben de satarım. Kırk yıl yan yana durduk.” Kasap Necati: “Turuncu tost mu? Tost turuncu olur mu?” Eczacı Nermin Hanım: “Herkes sakin olsun. Tansiyonlarınız.”'],
+      ['tuncay', 'Ben yeğene sordum. Cevap vermedi. Görüldü attı. Bu iyi bir işaret değil arkadaşlar.'],
+      ['sevgul', 'Tuncay sen neden bu kadar meraklısın? Satılsın istiyorsun değil mi? Karşın boşalsın?'],
+      ['tuncay', 'TEYZE ASLA. Rıza abi gitsin, karşıma turuncu bir şey gelsin, ben ne yaparım? Kiminle kavga ederim? Turuncuyla mı?'],
+      [N, 'Grup bir dakika susuyor. Sonra fırıncı Kemal: “Tuncay haklı. Rıza abi gitmesin. Kavgasız mahalle olmaz.” Sonra on iki kalp. Sonra bir sticker: bir tost, ağlıyor.'],
+      [N, 'Telefonunun ekranında grup. Kırk yedi esnaf. Kimse seni eklememiş. Rıza Dayı’nın telefonunda okuyorsun. Rıza Dayı yanında, omzunun üstünden bakıyor. Gözlüğünü takmış. Bir şey yazmak istiyor. Parmakları büyük, ekran küçük. Yazıyor. Yanlış harfler. Gönderiyor: “Satmyrz. Rza.”'],
+      [N, 'Bir saniye sessizlik. Sonra grup patlıyor. Kalpler. Alkışlar. Tuncay: “RIZA ABİ YAZDI 😭😭😭 YİRMİ BEŞ YILDA İLK MESAJ.” Rıza Dayı telefonu bırakıyor. “Bu ne?” diyor. “Neden ağlıyor bu Tuncay?”']],
       next: 'd3' },
 
     d3: { set: 'sokak', on: ['riza', 'sevgul'], lines: [
@@ -150,6 +176,19 @@ export const bolum4 = {
       [N, 'Rıza Dayı makineye bakıyor. Eğiliyor, kokluyor. Fişe takıyor. Makine ısınıyor. Rıza Dayı kaşar koyuyor, ekmek koyuyor, kapatıyor. Dört dakika. Açıyor. Tost. Bir ısırık alıyor.'],
       ['riza', 'Kaşarı tanımıyor. Ama öğrenir. Makineler de insanlar gibi. Öğrenir.'],
       [N, 'Gece. Dükkânı temizliyorsun. Yarın sabah dokuzda denetim. Her köşeyi, her rafı, buzdolabının arkasını, tezgâhın altını. Fare yok. Hiçbir yerde yok. Sabaha karşı ikide kepengi indiriyorsun.']],
+      next: 'd4c' },
+
+    d4c: { set: 'sokak', mood: 'gece', on: ['kerem'], lines: [
+      [N, 'Gece iki. Kepengi indiriyorsun. Kaldırımda biri. Kerem. Üniforması yok. Kot pantolon, bir hırka. Elinde iki bardak çay, gece açık olan tek çay ocağından. Bir sivil zabıta.'],
+      ['kerem', 'Fare bulamadın değil mi? Ben de bulamadım. Sabaha kadar aradım dedim kendime, sen de aramışsındır.'],
+      [N, 'Kaldırımın kenarına oturuyorsunuz. Feriköy’ün gecesi. Bir kedi. Bir taksi. Kerem çayını içiyor. Sıcak. Ağustos ama gece serin.'],
+      ['kerem', 'Bir şey itiraf edeyim mi? Bu fotoğraf bana da geldi. İhbar hattından. Anonim. Ama fotoğrafın meta verisine baktım. Fotoğraf bu akşam saat yedide çekilmiş. Dükkân kapalıydı yedide. Sen yediye kadar açıktın, Sevgül Teyze söyledi. Yani biri kapattıktan sonra içeride.'],
+      [N, 'Kerem bunu söyledikten sonra susuyor. Bir zabıta. Kurallara âşık. Bir kuralı esnetiyor gibi bir yüz ifadesi.'],
+      ['kerem', 'Bunu sana söylemem lazım değildi. İhbar gizli. Ama... babam derdi ki “kural insanı korumak için var. İnsan kuralı korumak için değil.” Babam zabıtaydı. Otuz yıl. Bu sokakta.'],
+      ['kerem', 'Rıza amcanın dükkânına her gün ceza yazdı. Masa, tabela, fiyat listesi. Her gün. Sonra her gün bir tost yedi. Parasını ödedi. Tam. Rıza amca indirim yapmak istedi, babam “zabıta indirim almaz” dedi.'],
+      [N, 'Kerem çayını bitiriyor. Bardağı kaldırımın kenarına koyuyor. Sana bakıyor. Gece ikide, sokak lambasının altında. Bir zabıta değil. Otuz bir yaşında bir adam. Babasının sokağında.'],
+      ['kerem', 'Yarın sabah denetim gelirse ben de geleceğim. Üniformayla. Ama bu geceyi bilmeni istedim. Seni korumak için değil. Doğru olanı bilesin diye.'],
+      [N, 'Kerem kalkıyor. Bardakları alıyor. Gidiyor. Köşede dönüyor. El sallıyor. Sonra kayboluyor. Sen kaldırımda, kepengin önünde. Bir fotoğraf, bir saat, bir zabıtanın babası.']],
       next: 'd5' },
 
     d5: { set: 'sokak', mood: 'gece', on: ['kerem'], son: true, lines: [

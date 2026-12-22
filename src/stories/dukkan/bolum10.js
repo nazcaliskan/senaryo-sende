@@ -13,9 +13,34 @@ import { sonlar } from './sonlar.js';
 export const cast = {};
 
 export const bolum10 = {
-  start: 'j0',
+  start: 'j_a',
   nodes: {
-    j0: { set: 'resmi_daire', mood: 'safak', bolum: 'Bölüm 10 · Kepenk İner mi?', on: ['hikmet', 'riza'], lines: [
+    j_a: { set: 'sokak', mood: 'safak', bolum: 'Bölüm 10 · Kepenk İner mi?', on: ['sevgul', 'tuncay', 'emre'], lines: [
+      [N, 'Sabah beş. Feriköy. Hiç uyumadın. Kepengi kaldırıyorsun. Bugün dükkân açılmayacak, ama kepengi kaldırıyorsun. Alışkanlık. Rıza Dayı’nın alışkanlığı. Artık senin.'],
+      [N, 'Kaldırımda biri. Sevgül Teyze. Taburesinde. Sabahın beşinde. Bir termos, iki bardak. “Uyumadım” diyor. “Kim uyur bu gece? Yetmiş iki yaşındayım, kaç gecem kaldı uykusuz geçirecek? Bunu geçirdim.”'],
+      [N, 'Sevgül Teyze çay dolduruyor. Termostan. Kendi demlediği. Rıza Dayı’nın semaverinden daha koyu. Bir yudum. İkiniz bir kaldırımda, şafakta. Karşıda Tuncay’ın kepengi kalkıyor. Tuncay da uyumamış.'],
+      ['tuncay', 'Bugün dükkân kapalı. Kapıya bir kâğıt yazdım: “Kokoreç Bugün Yok. Komşumuz Mahkemede.” Kırk yıllık esnaf bir gün kapatmaz. Ama bugün kapattım.'],
+      [N, 'Altıda Emre geliyor. Takım elbise giymiş. Babasından kalma, omuzları geniş, kolları uzun. Saçını taramış, topuzu yok. Seni görünce utanarak gülüyor. “Mahkemeye takım elbiseyle gidilir” diyor. “Annem söyledi. Babamınkini verdi. İlk defa giydim.”'],
+      [N, 'Yedide bir minibüs duruyor. Tuncay’ın kuzeninin servis minibüsü. Kapısında “Feriköy Turizm” yazıyor. Tuncay ayarlamış. “Herkes bir araçta” diyor. “Çağlayan’a. Hep beraber. Kimse taksiye para vermesin.”'],
+      [N, 'Minibüs doluyor. Sevgül Teyze ön koltukta, taburesini de almış, katlanır. Albay. Necmettin Bey, Cemal Abi gazetesiyle. Manav Hilmi, kasap Necati, fırıncı Kemal. Eczacı Nermin Hanım, tansiyon aleti çantasında. Örgülü kız, annesiyle, okula gitmemiş.'],
+      ['emre', 'Yayın açayım mı? Mahkemeye gidiyoruz diye?'],
+      ['sevgul', 'Aç oğlum. Bütün Türkiye görsün. Bir mahalle mahkemeye gidiyor. Bir tost için.'],
+      [N, 'Minibüs kalkıyor. Feriköy’ün sokaklarından. Pencerelerden insanlar el sallıyor. Bir teyze balkondan bağırıyor: “Rıza’ya selam! Kazanın!” Tuncay hoparlörünü minibüse bağlamış. Bir şarkı. Kendi şarkısı. “Feriköy’de Bir Tabure.” Kafiyesi bozuk. Herkes eşlik ediyor.']],
+      next: 'j_b' },
+
+    j_b: { set: 'sokak', mood: 'safak', on: ['riza', 'anne'], lines: [
+      [N, 'Minibüs Şişli’de bir durak veriyor. Annenin evi. Annen kapıda. Yanında Rıza Dayı. Tekerlekli sandalyede. Doktor yürümesine izin vermemiş. Ama mahkemeye gitmesine de vermemiş. Rıza Dayı doktoru dinlememiş.'],
+      ['riza', 'Bu sandalye ne? Ben yürürüm. Baston var.'],
+      ['anne', 'Abi. Otur. Bugün sen otur, biz yürüyelim. Kırk yıl sen yürüdün.'],
+      [N, 'Rıza Dayı itiraz ediyor ama oturuyor. Annen sandalyeyi itiyor. Minibüsün kapısına. Tuncay ve Albay sandalyeyi kaldırıyor, içeri. Rıza Dayı bir taht gibi minibüsün ortasında.'],
+      [N, 'Rıza Dayı minibüse bakıyor. Bütün mahalle. Sevgül, Necmettin, Cemal, Hilmi, Necati, Kemal, Nermin, Albay, örgülü kız, Emre takım elbiseli, Tuncay gömlekli. Rıza Dayı bir şey söyleyecek. Söyleyemiyor.'],
+      ['riza', 'Kırk yıl... kırk yıl... ben bunu...'],
+      ['sevgul', 'Rıza. Sus. Ağlama. Tansiyonun çıkar. Nermin, ölç şunun tansiyonunu.'],
+      [N, 'Eczacı Nermin Hanım tansiyon aletini çıkarıyor. Minibüs hareket halinde. Rıza Dayı’nın koluna sarıyor. Pompalıyor. Bütün minibüs susuyor. Nermin Hanım bakıyor. “On üç beş” diyor. “Normal. Bir mahkemeye giden adam için çok normal.” Bütün minibüs alkışlıyor.'],
+      [N, 'Annen yanına oturuyor. Elini tutuyor. Kırk yıllık bankacı eli. Sıkıyor. “Kasada her şey tamam” diyor, fısıltıyla. “Ben kontrol ettim. Üç kere. Bugün ne olursa olsun, kasa tamam.” Sonra durup ekliyor: “Babana söyledim dün gece. Mezarına. ‘Bizimki esnaf oldu’ dedim.”']],
+      next: 'j0' },
+
+    j0: { set: 'resmi_daire', mood: 'safak', on: ['hikmet', 'riza'], lines: [
       [N, 'Sabah sekiz kırk beş. Çağlayan Adliyesi. Turnikeler, kalabalık, cübbeler, dosyalar. Asliye Ticaret Mahkemesi, dördüncü kat. Bir koridor, bir bank, bir kapı.'],
       [N, 'Bankta Rıza Dayı. Bastonuyla. Ütülü yelek. Yanında Hikmet Bey. Yelekli, gözlüklü. İki ortak yan yana. Kırk yıl sonra bir adliye bankında.'],
       [N, 'Avukat bey dosyayla geliyor. Kalın dosya. İçinde ne varsa: Kerem’in tutanağı, gaz şirketinin tutanağı ya da senin fotoğrafların, pet shop fişi, yorumların analizi, Cansu’nun telefonundaki mesajların fotoğrafları.'],
@@ -38,7 +63,7 @@ export const bolum10 = {
       [N, 'Hâkim kararını yazıyor. Uzun sürmüyor. On dakika. Okuyor: “İhtiyati tedbir talebinin reddine. Davacının sunduğu belgelerle, ön satış sözleşmesinin feshine ilişkin itirazının ciddi olmadığı, davacı aleyhine suç duyurusunda bulunulmasını gerektirir nitelikte deliller bulunduğu anlaşılmakla...”'],
       [N, 'Reddedildi. Rıza Dayı bastonunu yere vuruyor, bir kere. Hikmet Bey gözlüğünü çıkarıyor. TostLab’in avukatları dosyalarını topluyor, sessizce. Biri telefonla konuşmaya başlıyor, koridora çıkarken.'],
       [N, 'Saat dokuz otuz. Noter Şişli’de. Saat onda. Yarım saat. Taksi. Çağlayan’dan Şişli’ye, sabah trafiğinde, yarım saat.']],
-      route: [['son_kampanya_yok', 'j_buruk'], ['mahalle<=1', 'j_buruk'], ['', 'j1']] },
+      route: [['son_kampanya_yok', 'j_buruk'], ['mahalle<=1', 'j_buruk'], ['', 'j0c']] },
 
     j_buruk: { set: 'resmi_daire', on: ['hikmet', 'riza'], lines: [
       [N, 'Noterin önü. Saat on. Hikmet Bey, avukat, sen, Rıza Dayı. Melis telefonda, tabloya bakıyor. Yüzü bembeyaz.'],
@@ -48,6 +73,17 @@ export const bolum10 = {
       ipucu: 'Bazı hikâyeler bir imzayla bitmez. Ama bir kepenk inerken bile bir şey açık kalabilir.',
       choices: [
         { t: 'Hikmet Bey’in elini sık. “Torununuz iyileşsin.” Sonra Rıza Dayı’nın koluna gir.', to: 'e_kamyon', set: 'son_kamyon' }] },
+
+    j0c: { set: 'sokak', on: ['tuncay', 'cansu'], lines: [
+      [N, 'Adliyenin önü. Saat dokuz kırk. Noter saat onda. Şişli. Çağlayan’dan Şişli yirmi dakika. Trafik varsa kırk. İstanbul’da her zaman trafik var.'],
+      [N, 'Minibüs. Herkes biniyor. Rıza Dayı’nın sandalyesi kaldırılıyor. Tuncay şoförün yanında, harita uygulamasıyla. Uygulama “kırk iki dakika” diyor. Tuncay telefona bağırıyor. “Kırk iki dakika olmaz!”'],
+      [N, 'Şoför Tuncay’ın kuzeni. Bir şey söylemeden ara sokaklara giriyor. Kağıthane’nin arka sokakları. Bir pazar yerinin ortasından. Bir düğün salonunun otoparkından. Bir okulun önünden, çocuklar el sallıyor.'],
+      ['cansu', 'Bu... bu yol haritada yok.'],
+      ['tuncay', 'Kuzenim yirmi yıl servis şoförlüğü yaptı. İstanbul onun haritası. Uygulamalar onu kopyalıyor.'],
+      [N, 'Bir yokuş. Minibüs inliyor. Rıza Dayı sandalyesinde sallanıyor. Sevgül Teyze taburesini tutuyor. Albay herkesi “tutunun” diye uyarıyor, askerî tonla. Necmettin Bey gazetesini kaybediyor, Cemal Abi yakalıyor.'],
+      [N, 'Saat dokuz elli beş. Şişli. Noterin önü. Bir apartman. Minibüs kaldırıma çıkıyor. Bir trafik polisi düdük çalıyor. Kerem minibüsten iniyor, üniformalı. Polise bir şey söylüyor. Polis düdüğünü indiriyor. “Beş dakika” diyor.'],
+      [N, 'Herkes iniyor. Rıza Dayı sandalyeyi reddediyor. “Noterin merdivenini kendim çıkarım” diyor. Tuncay koluna giriyor. Hikmet Bey önden koşuyor, nefes nefese, kendi minibüse binmişti, kimse sormadı neden. Saat dokuz elli yedi.']],
+      next: 'j1' },
 
     j1: { set: 'resmi_daire', on: ['hikmet', 'riza', 'melis'], lines: [
       [N, 'Saat ona iki var. Şişli. Bir noter. Bir apartmanın ikinci katı. Merdivenlerden koşarak çıkıyorsun. Rıza Dayı arkada, Tuncay koluna girmiş, yavaş yavaş. Hikmet Bey önde, nefes nefese.'],

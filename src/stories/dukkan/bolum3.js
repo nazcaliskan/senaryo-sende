@@ -99,6 +99,31 @@ export const bolum3 = {
       [N, 'Bin iki yüz yorum. Bir günde. Çoğu beş yıldız. “Efsane amca.” “Kaşar muhteşem.” “Avokado ne lan!” Ama bir kısmı bir yıldız. “Soğuktu.” “Üç saat bekledim.” “Plastik kaşar.”', 'kasar_ucuz'],
       [N, 'Bin iki yüz yorum. Bir günde. Çoğu beş yıldız. “Efsane amca.” “Kaşar muhteşem.” “Avokado ne lan!” Ama bir kısmı bir yıldız. “Soğuktu.” “Üç saat bekledim.” “Kaşar bitti, gittim.”', '!kasar_ucuz'],
       [N, 'Ve bir kısmı, kırk tanesi, gece yarısından sonra gelmiş. Hepsi bir yıldız. Hepsi aynı cümle. “Tostda saç çıktı. Mide bulantısı. Hijyen yok.” Tostda. De ayrı yazılmamış. Kırk kere aynı hata.']],
+      next: 'c2c' },
+
+    c2c: { set: 'ev', mood: 'gece', on: ['anne'], lines: [
+      [N, 'Gece. Evde. Yatağın kenarında, telefonun ışığında yorumları okuyorsun. Kırk sahte yorum. Bir yıldız. “Tostda saç çıktı.” Kırk kere. Her birini okuyorsun. Okudukça midene bir şey oturuyor.'],
+      [N, 'Ama başka yorumlar da var. Gerçek olanlar. Mahallenin. Biri Necmettin Bey: “Kırk yıldır buradan tost yerim. Tostta saç çıkmaz. Rıza’nın saçı yok zaten. Beş yıldız.” Kahkahayı basıyorsun, gece yarısı.'],
+      [N, 'Cemal Abi: “Gazetemi okurken tost yerim. Dolar uçtu, tost aynı fiyat. Beş yıldız.” Bir başkası, örgülü kızın annesi: “Kızım her gün buradan kaşar alıyor. Hijyen yok diyenler gelip görsün. Beş yıldız.”'],
+      [N, 'Sevgül Teyze de yazmış. Yeğeninin kızına yazdırmış belli, emojiler var: “Ben 72 yaşındayım her sabah buradayım ölmedim 🙏🙏 beş yıldız ⭐⭐⭐⭐⭐ Rıza’ya selam yeni çocuk da iyi çocuk 👍”'],
+      [N, 'Telefon çalıyor. Annen. Gece yarısı. Annen gece yarısı aramaz.'],
+      ['anne', 'Yorumları okudum. Komşunun kızı gösterdi. “Tostda saç çıktı.” Kim yazıyor bunları? Ben şimdi bir şey yazdım. Yayında mı?'],
+      [N, 'Annenin yorumunu buluyorsun. En üstte. İki dakika önce: “Ben bu dükkânın sahibinin annesiyim. Oğlum/kızım plazadaki işini bıraktı, ben de çok kızdım. Ama tostu yedim. Plazadaki maaştan daha iyi. Beş yıldız. Saç çıkmadı. Ben baktım.”'],
+      ['anne', 'Yanlış bir şey mi yazdım? Silsem mi?'],
+      [N, 'Silmesin diyorsun. Annen bir süre susuyor. Sonra: “Ben de yarın gelirim” diyor. “Kasaya bakarım. Kırk yıl bankada çalıştım. Bir tost dükkânının kasası benden kaçmaz.”'],
+      [N, 'Telefonu kapatıyorsun. Yorumlara bakıyorsun. Kırk sahte, yirmi gerçek. Gerçekler daha uzun. Daha kötü yazılmış. Daha güzel.']],
+      next: 'c2d' },
+
+    c2d: { set: 'sokak', on: ['emre', 'sevgul'], lines: [
+      [N, 'Ertesi sabah kuyruk daha uzun. Sahte yorumlar bir haber sitesine düşmüş: “Viral tostçuya yorum saldırısı.” Haberden sonra insanlar merak etmiş. Saç çıkan tostu yemeye gelmişler.'],
+      [N, 'Kuyrukta bir yemek blogcusu. Defteri, kalemi, profesyonel kamerası. Tostu alıyor, ışığa tutuyor, kokluyor, bir ısırık. Gözlerini kapatıyor. Not alıyor. Yüksek sesle.'],
+      [N, 'Blogcu: “Nostalji notaları. Kırk yıllık makinenin karamelize ettiği kaşarın umami derinliği. Ekmeğin çıtırlığında bir Feriköy sabahının melankolisi.” Sevgül Teyze taburesinden: “Kaşarlı tost bu oğlum. Melankoli ne?”'],
+      ['emre', 'Abi, bu adam yüz bin takipçili yemek eleştirmeni. Bir yazarsa bütün İstanbul gelir.'],
+      [N, 'Blogcu ikinci ısırığı alıyor. Duruyor. Ağzından bir şey çıkarıyor. Herkes donuyor. Bir saç mı? Kuyruk nefesini tutuyor. Blogcu bakıyor. Bir şey değil. Bir parça kızarmış kaşar. Kenarı yanık. Necmettin Bey’in sevdiği türden.'],
+      [N, 'Blogcu gülüyor. “Bu saç değil” diyor, kameraya. “Bu bir mucize. Yanık kaşar. Gurme mutfaklarda bunun adı ‘crispy cheese tuile.’ Burada bedava.” Kuyruk alkışlıyor. Necmettin Bey “benim tostumdan aldı” diye homurdanıyor.'],
+      [N, 'Sevgül Teyze bu arada kuyruktaki herkese yeni bir haber veriyor. Sahte yorumları kimin yazdığını o biliyormuş. Kimse sormadan. “Karşının işi değil” diyor. “Tuncay yazmayı bilmez. Okuma yazma var ama klavye yok. Ben biliyorum, telefonunu ben kurdum.”'],
+      [N, 'Tuncay karşıdan bağırıyor: “Sevgül Teyze, klavyem var! Sesli yazıyorum!” Sevgül Teyze: “Sesli yazıyorsun ama hep küfür çıkıyor! Telefon küfür yazıyor!” Kuyruk kahkahaya boğuluyor.'],
+      [N, 'Blogcu son ısırığı alıyor. Kâğıt peçeteyle ağzını siliyor. Defterine bir şey yazıyor, büyük harflerle, sen göremiyorsun. Gidiyor. Akşam yazısı yayında. Başlık: “Feriköy’de bir tost: Saç değil, ruh çıkıyor.”']],
       next: 'c3' },
 
     c3: { set: 'kafe', on: ['melis'], lines: [
@@ -150,6 +175,33 @@ export const bolum3 = {
       [N, 'Gece. Kasayı sayıyorsun. Bugün rekor. Altı yüz tost. Kırk bin lira ciro. Ama kaşar, ekmek, fırıncının borcu, ceza ya da ceza yok, Tuncay’ın kaşar payı ya da Tuncay’ın küskünlüğü. Hepsini düşünce yine de iyi bir gün. Bir haftanın kirası.'],
       [N, 'Rıza Dayı kepengin altından eğilip içeri giriyor. Tost makinesinin yanına geliyor. Elini üstüne koyuyor. Bütün gün çalıştı. Altı yüz tost. Kırk yıllık makine.'],
       ['riza', 'Seksen dörtten beri hiç bu kadar çalışmadı. Bir günde altı yüz. Ben bile yorulurdum. O yorulmadı. Almanya malı.']],
+      next: 'c4c' },
+
+    c4c: { set: 'kafe', mood: 'gece', on: ['anne', 'emre'], lines: [
+      [N, 'Kasada annen. Bankacı gözlüğü, bankacı titizliği. Gelir gelmez Rıza Dayı’nın kasasını açtı, bozuklukları cinslerine göre ayırdı, onlukları bir lastikle bağladı, yirmilikleri yüzlere çevirdi. Rıza Dayı kırk yıl kasasını bir ayakkabı kutusunda tuttu. Annen ayakkabı kutusunu attı.'],
+      ['anne', 'Bu ne? Fiş yok. Defter yok. Kırk yıl nasıl vergi verdiniz?'],
+      [N, 'Rıza Dayı taburesinden bir şey mırıldanıyor. Duyulmuyor. Annen duyuyor. “Ne demek gönlümden?” diyor. “Vergi gönülden verilmez Rıza Abi. Tablodan verilir.”'],
+      [N, 'Emre tezgâhta. Latte’ler. Kuyruk kapıya kadar. Emre bir yandan kahve yapıyor, bir yandan telefonuyla yayın. Annen Emre’ye bakıyor. “Çocuk” diyor. “Telefonu bırak. Ya kahve ya telefon. İkisi bir olmaz.”'],
+      ['emre', 'Teyze, telefon kahveyi satıyor. Yayında iki bin kişi var. Yarısı buraya geliyor.'],
+      [N, 'Annen kuyruğa bakıyor. Gerçekten de kuyruğun yarısı telefonlarını kaldırmış, Emre’yi çekiyor. Annen bir an düşünüyor. Sonra gözlüğünü düzeltiyor. “Peki” diyor. “Ama yayında kasayı gösterme. Kasa mahremdir.”'],
+      [N, 'Akşam dokuz. Kepenk iniyor. Annen kasayı sayıyor. İki kere. Üçüncüde sana dönüyor. Gözleri kocaman.'],
+      ['anne', 'Bugün altı yüz tost. İki yüz kahve. Bu dükkân bugün senin plazadaki bir haftalık maaşını kazandı. Bir günde.'],
+      [N, 'Annen sandalyeye çöküyor. Bir süre bir şey demiyor. Sonra kasadan bir onluk çıkarıyor. Emre’ye uzatıyor. “Bahşiş” diyor. “Telefonun için. Haklıymışsın.” Emre onluğu alıyor, alnına koyuyor, öpüyor.'],
+      [N, 'Rıza Dayı taburesinden kalkıyor. Annenin omzuna vuruyor. “Kız kardeşim” diyor. “Kırk yıl bankada çalıştı, ilk defa kasada güldüğünü görüyorum.” Annen gülüyor. Gerçekten. Bankacı gözlüğünün arkasından.']],
+      next: 'c4d' },
+
+    c4d: { set: 'sokak', mood: 'gece', on: ['tuncay', 'riza'], lines: [
+      [N, 'Gece. Kepenk inmiş. Annen gitmiş. Emre gitmiş. Kaldırımda Rıza Dayı’nın taburesi, Rıza Dayı üstünde. Ve karşıdan biri geliyor. Tuncay. Bu sefer çaysız. Elleri cebinde.'],
+      [N, 'Tuncay Sevgül Teyze’nin boş taburesine oturuyor. Rıza Dayı’nın yanına. Yirmi beş yıldır ilk defa. Rıza Dayı başını çeviriyor. Bakıyor. Bir şey demiyor.'],
+      ['tuncay', 'Rıza abi. Bugün dört porsiyon sattım. Dört. Bütün gün. Senin kuyruğun benim dükkânın önüne kadar uzandı. Kimse benim dükkâna girmedi. Kuyruktan çıkıp kokoreç alan olmadı.'],
+      [N, 'Rıza Dayı bir şey demiyor. Tuncay altın zincirini çekiştiriyor.'],
+      ['tuncay', 'Kızmıyorum. Yemin ederim kızmıyorum. Sadece... ben de bir şey yapmalıyım. Ben de viral olmalıyım. Ama bir video çeksem kimse izlemez. Kokoreç viral olmaz. Bağırsak abi. Kim bağırsak paylaşır?'],
+      ['riza', 'Tuncay. Bağırsak değil. Kokoreç. Kendi malını kötüleme. Bir esnaf kendi malını kötülerse müşteri inanır.'],
+      [N, 'Tuncay Rıza Dayı’ya bakıyor. Rıza Dayı Tuncay’a. Yirmi beş yıllık düşman, bir tavsiye verdi. Tuncay bir şey diyemiyor. Sonra gülüyor. Rıza Dayı da gülüyor, burnundan, kalbine dikkat ederek.'],
+      ['riza', 'Bir de şu. Yarın Emre sana gelsin. Bir video çeksin. Senin ızgaranın başında. Sen de türkü söyle. Arabesk. Sesin iyi, biliyorum. Yirmi beş yıldır dinliyorum hoparlöründen.'],
+      ['tuncay', 'Sesim iyi mi?'],
+      ['riza', 'Kötü. Ama içten. İnternet içten olanı sever. Bunu yeğen bana öğretti. Bir haftada.'],
+      [N, 'Tuncay kalkıyor. Rıza Dayı’nın omzuna vuruyor. Hafifçe. Kalbine dikkat ederek. Karşıya geçiyor. Kendi kepenginin önünde duruyor, dönüyor. “Rıza abi” diyor. “Ambulansı ben çağırmıştım.” Rıza Dayı başını sallıyor. “Biliyorum” diyor. “Sevgül söyledi.” Tuncay gülüyor. “Sevgül her şeyi söyler.”']],
       next: 'c5' },
 
     c5: { set: 'kafe', mood: 'gece', on: ['riza'], son: true, lines: [

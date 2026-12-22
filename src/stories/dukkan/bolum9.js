@@ -45,6 +45,18 @@ export const bolum9 = {
       [N, 'Hikmet Bey dosyayı masaya bırakıyor. Rıza Dayı’ya bakıyor. Sonra sana.'],
       ['hikmet', 'Ben bu dükkânı bir zincire satmak istemedim aslında. Para lazımdı. Kızım Amerika’da, torunum hasta, ameliyat. Dolar. Ozan dedi ki TostLab en iyi fiyatı verir. Ben de inandım. Yeğenim.'],
       ['hikmet', 'Sekiz milyon. Gerçek değeri. Ekspertizini ben yaptırırım, bağımsız. Sekiz milyon olursa sekiz milyon. Bir de... torunumun ameliyatı için beş milyon peşin lazım. Kalanını taksitle alırım. Rıza’ya güveniyorum. Rıza’nın yeğenine de.']],
+      next: 'i0c' },
+
+    i0c: { set: 'sokak', on: ['riza'], lines: [
+      [N, 'Rıza Dayı hastaneden taburcu oldu. Sabah. Doktor “evde dinlenecek” dedi. Rıza Dayı taksiyle önce dükkâna geldi. Sonra eve. Önce dükkân. Hep önce dükkân.'],
+      [N, 'Taburesinde oturuyor. Bir battaniye dizinde, ağustosta. Elinde bir bardak ılık su, doktor çay yasakladı. Rıza Dayı suya bakıyor. Bir bardak suya kırk yıllık bir esnaf tiksintisiyle.'],
+      ['riza', 'Su. Kırk yıl bu dükkânda çay içtim. Şimdi su. Bir tostçu su içer mi? İçer. Ölmemek için içer.'],
+      [N, 'Hikmet Bey’in teklifini anlatıyorsun. Torununun ameliyatı. Beş milyon peşin. Rıza Dayı dinliyor. Suyunu içmeden.'],
+      ['riza', 'Hikmet’in torunu. Küçükken buraya gelirdi. Annesiyle. Hikmet’in kızıyla. Tost yemezdi, kaşara alerjisi vardı. Ben ona ayrıca peynirsiz bir şey yapardım. Domatesli. Kimse bilmezdi.'],
+      ['riza', 'Şimdi hasta mı? Kalbi mi? Benim gibi mi?'],
+      [N, 'Rıza Dayı bir süre bir şey demiyor. Sonra bardağı yere koyuyor. Battaniyeyi dizinden atıyor. Sana bakıyor.'],
+      ['riza', 'Hikmet bir pislik. Kırk yıl kirayı geç topladı, ben her ay zamanında ödedim. Bir kere teşekkür etmedi. Yeğenine fare getirtti. Ama torunu hasta. Bir çocuğun kalbi hasta. Bunu pazarlık yapma. Beş milyon peşin istiyorsa, beş milyon peşin. Kalanı Allah’a kalmış.'],
+      [N, 'Rıza Dayı bunu söyledikten sonra yorgun düşüyor. Gözlerini kapatıyor. Taburede. Sevgül Teyze battaniyeyi tekrar dizine örtüyor. Rıza Dayı gözlerini açmadan: “Bir de Cansu’yu çağır” diyor. “O kız bir şey biliyor. Gözlerinden belli. İstifa eden insanın gözleri öyle olur. Senin gözlerin de öyleydi.”']],
       next: 'i1' },
 
     i1: { set: 'sokak', on: ['cansu', 'melis'], lines: [
@@ -73,6 +85,18 @@ export const bolum9 = {
       [N, 'Akşam. Melis tahtayı güncelliyor. Yeni hedef: sekiz milyon. Hikmet Bey’in bağımsız ekspertizi. Beşi peşin, torununun ameliyatı için. Üçü taksitle.'],
       [N, 'Sayaç: beş milyon iki yüz bin. Peşin için iki yüz bin eksik. Ama taksit planı için bir de kefil, bir de güvence lazım. Avukat dedi ki noterde, imza anında, beş milyon nakit ya da teminat mektubu.'],
       [N, 'Ve noter randevusu yarından sonra. Saat on.']],
+      next: 'i1c' },
+
+    i1c: { set: 'kafe', on: ['cansu', 'emre'], lines: [
+      [N, 'Cansu dükkânda kalıyor. Öğleden sonra. Kot, tişört, sırt çantası. Bir büyüme müdürü değil artık. Bir tezgâhın önünde, bir tost bekleyen biri. Emre yapıyor. Cansu izliyor.'],
+      ['cansu', 'Altı yıl TostLab’de çalıştım. Bir kere bile tost yapmadım. Biliyor musun? Yapmadım. Sunum yaptım. “Tost deneyimi.” “Tost yolculuğu.” Bir kere bile bir tost makinesinin kapağını kaldırmadım.'],
+      ['emre', 'Gel, yap. Ben öğretirim. Üç dakika.'],
+      [N, 'Cansu tezgâhın arkasına geçiyor. Emre bir önlük veriyor. Cansu takıyor. Emre gösteriyor: ekmek, tereyağı, kaşar, bir tutam kekik, Sevgül Teyze’nin icadı. Kapak. Bekle. Cansu bekliyor. Makineye bakıyor. Gözleri dolu.'],
+      ['cansu', 'Bu çok... bu çok basit. Biz bunu on iki adımlık bir süreçle yapıyoruz. Bir tabletten. Her adım kronometreli. Personel kaşarı tartıyor. Yirmi iki gram. Bir gram fazla olursa uyarı.'],
+      [N, 'Tost hazır. Cansu çıkarıyor. Kenarı biraz yanık. Necmettin Bey’in sevdiği gibi. Cansu tostu ikiye kesiyor. Bir yarısını sana, bir yarısını Emre’ye uzatıyor. Kendisi yemiyor.'],
+      ['cansu', 'Siz yiyin. Ben yapmak istedim sadece. Bir kere. Bir şey yapmak. Elimle.'],
+      [N, 'Tostu yiyorsun. Emre de. Fena değil. Biraz fazla kekik. Ama iyi. Emre “ilk tostun mu bu?” diyor. Cansu başını sallıyor. Emre telefonunu çıkarıyor. Bir fotoğraf. Cansu, önlüklü, tezgâhın arkasında. “TostLab’in eski büyüme müdürü ilk tostunu yaptı” diye paylaşmıyor. Cansu’ya gönderiyor sadece. “Hatıra” diyor.'],
+      [N, 'Cansu fotoğrafa bakıyor. Uzun. Sonra önlüğü çıkarıyor. Katlıyor. Tezgâha bırakıyor. “Yarın gelirim” diyor. “Bir tane daha yapmak için. Ücretsiz çalışırım. Altı yıl sunum yaptım, biraz tost yapayım.”']],
       next: 'i2' },
 
     i2: { set: 'sokak', mood: 'gece', on: ['tuncay', 'anne', 'sevgul'], lines: [
@@ -103,6 +127,18 @@ export const bolum9 = {
       [N, 'Ve sabah altıda bir araba duruyor dükkânın önünde. Beyaz. Belediyenin logosu. Kerem iniyor. Tek başına. Elinde bir zarf. Zabıta ekibi bir şey toplamış, ama zarfı sana uzatırken gözlerini kaçırıyor. Kimse ondan istememiş. Kendisi getirmiş.', 'son_kampanya_yok'],
       ['kerem', 'Zabıta müdürlüğü. Bütün ekip. Kimse emir vermedi. Kendiliğinden toplandı. Kırk iki hisse. Her biri bin lira. Bir de bir not, müdürümüzden: “Rıza’nın tostunu yemeyen zabıta yoktur.”'],
       [N, 'Kırk iki bin. Melis tahtaya yazıyor. Tebeşir kırılıyor. Yenisini almıyor. Parmağıyla yazıyor.']],
+      next: 'i2c' },
+
+    i2c: { set: 'sokak', on: ['sevgul', 'tuncay'], lines: [
+      [N, 'Ertesi gün. Noterden önceki gün. Dükkânda bir hareket. Melis’in tablosu kara tahtada. Rakamlar. Sayaç. Kavanoz. Zabıta zarfı. Mahalle zarfı. Annenin birikimi. Bir rakam eksik hâlâ. Her saat biraz azalıyor.'],
+      [N, 'Öğlen manav Hilmi geliyor. Bir zarf. “Dün akşam düşündüm” diyor. “Kırk yıl yan yana durduk Rıza’yla. Ben de bir hisse alayım. Ama bir şartım var. Tostta benim domatesim olacak. Başkasınınki değil.” Melis tahtaya yazıyor. Bir rakam daha.'],
+      [N, 'İkindi kasap Necati. Bir zarf. Bir şart: “Sucuklu tost menüde kalacak. Benim sucuğumla.” Fırıncı Kemal. Bir zarf. Bir şart: “Ekmek benden.” Herkesin bir şartı var. Hepsi aynı şart: “Ben de burada olayım.”'],
+      [N, 'Sevgül Teyze taburesinde bir liste tutuyor. Kimin ne verdiği değil. Kimin ne şart koyduğu. “Bu bir kooperatif değil” diyor. “Bu bir mahalle sözleşmesi. Kırk yıl sonra torunlar okusun. Kim ne istemiş.”'],
+      ['sevgul', 'Benim şartım ne biliyor musun? Taburem. Bir de çayım. Bedava değil. Ben her gün ödeyeceğim. Kırk yıl bedava içtim. Rıza vermedi parayı almaya. Artık hissedarım. Hissedar çayını öder.'],
+      [N, 'Tuncay karşıdan geliyor. Elinde bir şey yok. Kavanozu zaten verdi ya da vermedi. Ama elinde bir kâğıt. Bir müzik kâğıdı. Bir şarkı sözü. Kendi yazmış.'],
+      ['tuncay', 'Yarın noterden sonra söyleyeceğim. Ne olursa olsun. Kazansak da kaybetsek de. Adı “Feriköy’de Bir Tabure.” Arabesk. Gözyaşı garantili.'],
+      [N, 'Tuncay kâğıdı Sevgül Teyze’ye uzatıyor. Sevgül Teyze okuyor. Dudakları kıpırdıyor. Gözleri doluyor. Sonra kâğıdı geri veriyor. “Kafiye bozuk” diyor. “Ama güzel. Söyle.”'],
+      [N, 'Akşamüstü bir rakam hâlâ eksik. Melis tahtaya bakıyor. Sonra sana. “Sabaha kadar” diyor. “Sabaha kadar bir şey olur. Bu mahallede her zaman sabaha kadar bir şey olur.”']],
       next: 'i3' },
 
     i3: { set: 'sokak', mood: 'gece', on: ['melis', 'kerem', 'riza'], lines: [

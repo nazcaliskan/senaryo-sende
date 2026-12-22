@@ -41,6 +41,17 @@ export const bolum7 = {
       [N, 'Kapı kapanıyor. Altı saat. Annen plastik sandalyeye çöküyor. Sen de yanına.'],
       [N, 'Telefonun titriyor. Tuncay: “Dükkânın önüne gel. Bir şey göstereceğim. Rıza abi ameliyattayken. Annen orada kalsın. Altı saat. Gel.”'],
       [N, 'Annen sana bakıyor. “Git” diyor. “Ben buradayım. Rıza uyanınca ilk beni görsün. Sonra seni. Sonra tostu.”']],
+      next: 'g0c' },
+
+    g0c: { set: 'sokak', mood: 'safak', on: ['emre'], lines: [
+      [N, 'Sabah yedi. Hastaneden Feriköy’e yürüyorsun. Taksiye para vermek istemedin. Her kuruş lazım. Bir saat yürüyüş. Şişli, Kurtuluş, Feriköy. Uyanan bir şehir. Simitçiler, servis otobüsleri, köpekler.'],
+      [N, 'Kurtuluş’ta bir fırının önünde duruyorsun. Kuyruk. Herkes bir şey alıyor. Fırıncı seni tanıyor. “Rıza’nın yeğeni değil misin?” diyor. “Rıza nasıl?” Söylüyorsun. Fırıncı iki simit veriyor, para almıyor. “Rıza’ya selam” diyor. “Bir de bu.” Bir zarf. İçinde iki yüz lira. “Hisse” diyor. “Esnaf grubunda gördüm.”'],
+      [N, 'Feriköy’ün girişinde bir eczane. Eczacı Nermin Hanım kapıyı açıyor. Seni görüyor. İçeri çağırıyor. Bir tansiyon aleti. “Otur” diyor. “Senin de tansiyonuna bakayım. Rıza’nın yeğenisin, genetik.” Bakıyor. On dört. “Yüksek” diyor. “Tost ye. Az tuzlu.” Bir zarf da o veriyor.'],
+      [N, 'Dükkâna vardığında Emre kaldırımda. Erken gelmiş. Telefonunda bir şey. Seni görünce ekranı çeviriyor. Bir web sitesi. Kendisi yapmış, gece. Turuncu değil. Kırmızı. Rıza’nın Yeri’nin tabelasının rengi.'],
+      ['emre', 'Bütün gece yaptım. Kodlamayı YouTube’dan öğrendim. Üç saat. Bir sayaç koydum. İnsanlar bir tost ısmarlayabiliyor. Otuz lira. Para dükkânın hesabına gidiyor. Annenin hesabına yani. Annen kontrol ediyor.'],
+      [N, 'Sitenin altında bir fotoğraf. Rıza Dayı taburesinde, bir tost elinde, gülerek. Emre’nin çektiği. Altında bir yazı: “Kırk yıllık tabure. Kırk yıllık tost. Bir dükkân satılık değil.”'],
+      ['emre', 'Sayaç şu an sekiz yüz lira. Gece yarısından beri. Kim olduğunu bilmediğim insanlar. Biri Almanya’dan. Biri Ankara’dan. Biri “küçükken buradan tost yerdim” yazmış. 1992.'],
+      [N, 'Emre’nin gözleri kırmızı. Uykusuzluktan. Ya da başka bir şeyden. On dört yaşında babasını kaybetmiş bir çocuk. Rıza Dayı ona “oğlum” demişti, ilk hafta. Emre bunu kimseye söylemedi. Sana bile.']],
       next: 'g1' },
 
     g1: { set: 'sokak', on: ['tuncay', 'sevgul'], lines: [
@@ -67,6 +78,17 @@ export const bolum7 = {
       [N, 'Sitenin adı: “Rıza’nın Yeri · Destek.” Altında bir sayaç. Hedef: yedek fon. Bir buton: “Bir tost ısmarla.” Bir tost bin lira. Kredi başvurusu bankada, ama teminat için bir yedek lazım.', 'plan_kredi'],
       [N, 'Sitenin adı: “Rıza’nın Yeri · Destek.” Altında bir sayaç. Cansu’yla pazarlıkta elini güçlendirmek için. “Mahalle arkamda” diyebilmek için. Bir buton: “Bir tost ısmarla.”', 'plan_cansu'],
       ['emre', 'Abi/abla, bugün Emekli Tostu Günü yapıyoruz. Sevgül Teyze’nin fikri. Bütün emekliler davetli. Ben yayın yapacağım. Bütün gün. Sayaç canlı. Herkes izlesin.']],
+      next: 'g1c' },
+
+    g1c: { set: 'sokak', on: ['sevgul', 'tuncay'], lines: [
+      [N, 'Sabah on. Emekli Tostu Günü hazırlığı. Sevgül Teyze bir komutan. Taburesinden emir veriyor. “Masaları buraya. Sandalyeleri şuraya. Necmettin’in masası gölgeye, güneşte terler. Cemal’in masası kapıya yakın, gazetesini rüzgâr uçurmasın.”'],
+      [N, 'Albay geliyor. Emekli albay. Bir tahta, bir tebeşir, bir plan. Dükkânın önünü bir askerî harekât gibi bölüyor. “Tost hattı. Çay hattı. Kasa hattı. Lojistik.” Sevgül Teyze albaya bakıyor. “Albayım, bir tost günü bu. Savaş değil.” Albay: “Her tost günü bir savaştır hanımefendi.”'],
+      [N, 'Tuncay kendi kaldırımını boşaltıyor. Izgarasını kenara çekiyor. Masalarını senin tarafa taşıyor. Yirmi beş yılda ilk defa iki kaldırım birleşiyor. Feriköy’ün en uzun masası oluyor. Elli metre.'],
+      ['tuncay', 'Bugün kokoreç yok. Bugün tost günü. Ama kokoreççi de tost yer. Ben de oturacağım. Masaya. Müşteri gibi.'],
+      [N, 'Manav Hilmi bir kasa domates getiriyor. Kasap Necati bir kilo sucuk. “Sucuklu tost” diyor. “Bugün özel.” Fırıncı Kemal elli ekmek. Eczacı Nermin Hanım bir kutu tansiyon ölçer, masanın ucuna. “Her emekli tostunu yemeden önce tansiyonunu ölçtürecek” diyor. “Rıza’dan sonra bir kriz daha istemem.”'],
+      [N, 'Örgülü kız okul çantasıyla geliyor. Okul tatil. Elinde bir kâğıt, kocaman, renkli kalemlerle: “RIZA DEDE ÇABUK İYİLEŞ.” Altında on iki imza, okul arkadaşları. Bir de bir çizim. Bir tost. Gülen bir tost.'],
+      ['sevgul', 'O pankartı tabelanın altına asın. Rıza görsün. Görüntülü arayacağız onu. Hastaneden izlesin.'],
+      [N, 'Kerem geliyor. Üniformalı. Elinde bir kâğıt. Etkinlik izni. Kendisi almış, belediyeden, kendi adına. “Kaldırım masası cezası bugün yok” diyor. “Bugün kaldırım bir şenlik alanı. Yönetmelik madde otuz iki. Ben buldum.”']],
       next: 'g2' },
 
     g2: { set: 'sokak', on: ['sevgul', 'kerem', 'emre'], lines: [
@@ -114,6 +136,18 @@ export const bolum7 = {
       [N, 'Akşam altı. Annen arıyor. Hastaneden. Sesi titriyor ama bu sefer başka türlü. “Çıktı” diyor. “Ameliyattan çıktı. Doktor başarılı dedi. Uyuyor. Gece uyanacakmış. Seni soruyor. Daha uyanmadan seni soruyor. Bir de tostu.”'],
       [N, 'Sokakta bir alkış kopuyor. Biri duymuş, biri söylemiş, Sevgül Teyze megafonu almış. “Rıza ameliyattan çıktı!” Bütün sokak alkışlıyor. Tuncay hoparlörden bir şarkı çalıyor. Arabesk değil. Bir düğün şarkısı. Rıza Dayı’nın düğün şarkısı. Seksen dört.'],
       [N, 'Sayaç: iki milyon dört yüz bin. Bir günde.']],
+      next: 'g3c' },
+
+    g3c: { set: 'sokak', mood: 'gece', on: ['tuncay', 'kerem'], lines: [
+      [N, 'Gece on. Festival bitiyor. Elli metrelik masa dağınık. Peçeteler, bardaklar, bir unutulmuş baston, Necmettin Bey’in. Sevgül Teyze taburesinde uyuyakalmış. Biri üstüne bir battaniye örtmüş.'],
+      [N, 'Tuncay masaları topluyor. Kendi masalarını kendi kaldırımına. Senin masalarını senin kaldırımına. Yirmi beş yıllık sınır tekrar çiziliyor. Ama Tuncay bir masayı ortada bırakıyor. Tam yolun ortasında değil, kaldırımın kenarında. “Bu ortak masa” diyor. “Kalsın. Yarın da kalsın.”'],
+      ['kerem', 'O masa kaldırım işgali. Yönetmelik madde on dört.'],
+      ['tuncay', 'Kerem kardeşim. O masa yirmi beş yıllık bir barışın masası. Ceza yazarsan barış bozulur.'],
+      [N, 'Kerem masaya bakıyor. Tuncay’a. Sana. Kalemini çıkarıyor. Makbuz koçanını açıyor. Bir şey yazıyor. Uzatıyor. Tuncay alıyor, okuyor. Makbuz değil. Bir not. “Ortak masa. Belediye bilgisi dahilinde. Z. Kerem.”'],
+      [N, 'Tuncay notu okuyor. Sonra Kerem’e sarılıyor. Kerem kaskatı. Bir zabıta, bir kokoreççinin kollarında. Tuncay bırakmıyor. Kerem sonunda Tuncay’ın sırtına bir kere vuruyor. Resmi bir vuruş. Ama vuruyor.'],
+      [N, 'Sonra Kerem sana dönüyor. Kasketini çıkarıyor. Saçı terden yapışmış. Bütün gün buradaydı. Nöbeti sabah bitmişti. “Bir tost kaldı mı?” diyor. “Bütün gün yemedim. Zabıta görev başında yemez.”'],
+      [N, 'Son tostu yapıyorsun. Son kaşar, son ekmek. Kerem yiyor. Ayakta, ortak masanın başında. Tuncay çay getiriyor. Üçünüz bir masada. Sevgül Teyze horluyor. Bir kedi Necmettin Bey’in bastonunun yanında uyuyor.'],
+      ['kerem', 'Babam görse inanmazdı. Rıza amca ile Tuncay abi bir masada. Zabıta da yanında. Babam yirmi yıl ikisine ceza yazdı. Bir kere bile aynı gün değil. Sırayla.']],
       next: 'g4' },
 
     g4: { set: 'hastane', mood: 'gece', on: ['riza', 'melis', 'kerem'], lines: [

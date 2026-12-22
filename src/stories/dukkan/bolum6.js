@@ -71,6 +71,30 @@ export const bolum6 = {
       [N, 'Öğlene doğru dükkânın önü dolmaya başlıyor. Kuyruk değil. Başka bir şey. Mahalle. Biri bir tencere sarma getiriyor. Biri bir tepsi börek. Fırıncı ekmek bırakıyor, para almıyor. Bayram Usta Kars’tan arıyor, “kaşar benden bu hafta” diyor.'],
       [N, 'Kerem geliyor. Güzergâhında. Ama makbuz koçanı yok elinde. Bir buket çiçek var. Plastik ambalajlı, köşedeki çiçekçiden. “Rıza Amca için” diyor. “Babam da onun için hastaneye giderdi.”'],
       [N, 'Ve dükkânın camında bir kâğıt beliriyor, kimin yazdığı belli değil: “Rıza’nın Yeri Satılık Değildir. Feriköy.” Altında imzalar. Bir sayfa. İki sayfa. Üç.']],
+      next: 'f1c' },
+
+    f1c: { set: 'hastane', mood: 'safak', on: ['riza'], lines: [
+      [N, 'Sabah. Yoğun bakımın camından Rıza Dayı’yı görüyorsun. Uyanmış. Hemşire başında. Rıza Dayı hemşireye bir şey söylüyor. Hemşire gülüyor. Rıza Dayı yoğun bakımda bile tavsiye veriyor.'],
+      [N, 'Beş dakika izin veriyorlar. Giriyorsun. Önlük, maske, galoş. Rıza Dayı seni görünce gülümsüyor. Kabloların arasından. “Geldin mi?” diyor. “Dükkânı kim açtı?”'],
+      ['riza', 'Tuncay mı açtı? Tuncay mı? Benim dükkânımı Tuncay mı açtı? Yirmi beş yıl...'],
+      [N, 'Monitör bir an hızlanıyor. Hemşire bakıyor. Rıza Dayı nefes alıyor. Yavaş. Monitör yavaşlıyor. Rıza Dayı gözlerini kapatıyor. Açıyor. Gülüyor.'],
+      ['riza', 'İyi. İyi yaptı. Tuncay’ın kepenk açması güzeldir. Hızlı kaldırır. Benim kollarım artık kaldırmıyor. Söyleme ona. Şımarır.'],
+      ['riza', 'Bak sana bir şey söyleyeceğim. Doktor “bir daha dükkâna gitme” dedi. Ben de “tamam” dedim. Yalan söyledim. Gideceğim. Ama artık taburede oturacağım sadece. Kasaya dokunmayacağım. Tost yapmayacağım. Dükkân senin.'],
+      [N, 'Rıza Dayı elini uzatıyor. Kablolu, morarmış, iğne izli. Tutuyorsun. Sıkıyor. Zayıf ama sıkıyor.'],
+      ['riza', 'Kontrat. Yeleğimin cebinde. Yedinci madde. Okudun mu? Oku. 1998’de avukat yeğenim yazdı. Ben anlamadım. Ama “Rıza dayı, bir gün lazım olur” dedi. Lazım oldu galiba.'],
+      [N, 'Hemşire “süre doldu” diyor. Rıza Dayı elini bırakıyor. Sen kapıya yürüyorsun. Arkandan sesleniyor: “Emekli tostunu sakın kaldırma! Necmettin’e yanık tost! Sevgül’ün taburesi!” Hemşire gülüyor. Sen de. Ağlarken.']],
+      next: 'f1d' },
+
+    f1d: { set: 'sokak', on: ['sevgul', 'tuncay'], lines: [
+      [N, 'Hastanenin önünde Sevgül Teyze ve Tuncay. İkisi de gece burada kalmış. Bankta. Sevgül Teyze’nin dizinde bir battaniye, Tuncay’ın önlüğü üstünde, altın zinciri bile yorgun görünüyor.'],
+      ['sevgul', 'Nasıl? Konuştu mu? Ne dedi?'],
+      [N, 'Anlatıyorsun. Tuncay’ın kepenk açması kısmını. Tuncay bunu duyunca başını öne eğiyor. Gözlerini siliyor. Önlüğünün ucuyla. Kokoreç kokan bir önlük.'],
+      ['tuncay', 'Hızlı kaldırırmışım. Yirmi beş yıl. İlk iltifat. Yoğun bakımda.'],
+      [N, 'Sevgül Teyze Tuncay’ın sırtını sıvazlıyor. Sonra sana dönüyor. Çantasından bir şey çıkarıyor. Bir zarf. Kalın. Üstünde kendi el yazısıyla: “Rıza’nın Yeri İçin.”'],
+      ['sevgul', 'Mahalle topladı. Gece. Esnaf grubunda. Ben başlattım. Manav, kasap, fırıncı, eczacı. Necmettin emekli maaşının yarısını verdi. Cemal taksi plakasını satacakmış, ben “dur” dedim.'],
+      [N, 'Zarfın içinde paralar. Onluklar, yirmilikler, yüzlükler. Bir de bir not, örgülü kızın yazısıyla: “Rıza dedeye. Kumbaramdan. 43 lira 50 kuruş.” Bozukluklar bir poşette.'],
+      ['tuncay', 'Ben de koydum. Söyleme kimseye. Rıza abi duyarsa ikinci krizi geçirir.'],
+      [N, 'Zarfı tutuyorsun. Ağır. Bozuklukların ağırlığı. Bir mahallenin. Sevgül Teyze “sayma” diyor. “Mahalle parası sayılmaz. Hissedilir.” Sonra iç çekiyor. “Ama ben saydım. On iki bin dört yüz. Kumbara dahil.”']],
       next: 'f2' },
 
     f2: { set: 'sokak', on: ['sevgul', 'tuncay', 'kerem'], lines: [
@@ -98,6 +122,17 @@ export const bolum6 = {
       ['melis', 'Önalım hakkı. Bu bir koz. Hikmet Bey TostLab’e satarsa, sen aynı fiyata alabilirsin. Ama aynı fiyat. Feriköy’de köşe dükkân, iki cephe. Kaç eder biliyor musun? Ben baktım. Sekiz, dokuz milyon.'],
       ['melis', 'Dokuz milyon. Senin birikimin ne kadar? Üç yüz bin mi? Kalan sekiz milyon yedi yüz bin.'],
       [N, 'Sekiz milyon yedi yüz bin. Bir tost dükkânı. Kırk yıllık bir tabure. Bir madde, bir kâğıt, bir yelek cebi.']],
+      next: 'f2c' },
+
+    f2c: { set: 'kafe', mood: 'gece', on: ['melis'], lines: [
+      [N, 'Gece. Dükkân kapalı. Melis tezgâhın önünde, laptopu açık. Sekiz milyon yedi yüz bin. Bir rakam. Ekranda büyük, kırmızı. Melis rakama bakıyor. Sen Melis’e bakıyorsun.'],
+      ['melis', 'Biliyor musun, plazada bir proje yaptım geçen yıl. Bir fabrikanın satın alması. Yüz milyon. Hiçbir şey hissetmedim. Bir rakamdı. Şimdi sekiz milyon yedi yüz bin bakıyorum. Midem bulanıyor.'],
+      [N, 'Melis laptopu kapatıyor. Tezgâha dayanıyor. Rıza Dayı’nın kırk yıllık tezgâhı. Ahşap, çizik, yağ izli. Melis parmağıyla bir çiziği takip ediyor.'],
+      ['melis', 'Ben bu hafta istifa etmeyi düşündüm. Senin gibi. Bir sabah toplantıda “bu iş benim değil” deyip çıkmayı. Ama yapamadım. Korktum. Maaş. Kredi. Annem.'],
+      ['melis', 'Sonra her akşam buraya geldim. Excel yaptım. Senin için. Ve fark ettim ki... burada yaptığım Excel’ler plazada yaptıklarımdan daha anlamlı. Bir tost dükkânının kasası bir holdingin bilançosundan daha anlamlı.'],
+      [N, 'Melis sana bakıyor. Gözleri yorgun ama parlak. Bir şey söyleyecek. Bir şey söylemiyor. Sonra söylüyor, kısa.'],
+      ['melis', 'Üç plan yaptım. Üç sütun. Biri banka, biri mahalle, biri... biri benim bile sevmediğim bir plan. Yarın avukata götüreceğim. Annenin avukatına. Hangisi olacağına sen karar vereceksin. Sen de gel.'],
+      [N, 'Melis laptopu çantasına koyuyor. Kapıya yürüyor. Kapıda dönüyor. “Bir tost yapar mısın?” diyor. “Emekli tostu. Zararına. İki lira kırk kuruş.” Gülüyor. Yapıyorsun. Melis yiyor, kapının eşiğinde. Gece yarısı.']],
       next: 'f3' },
 
     f3: { set: 'resmi_daire', on: ['melis', 'anne'], lines: [
@@ -155,6 +190,18 @@ export const bolum6 = {
       [N, 'Akşam Ozan hastanenin önüne geliyor. Bir buket çiçekle. Yoğun bakıma girmiyor, giremiyor. Çiçeği hemşireye bırakıyor. Kartında: “Rıza Amca, özür dilerim. Ozan.” Hemşire kartı annene veriyor. Annen okuyor, bir şey demiyor, çiçeği Rıza Dayı’nın kapısının önüne koyuyor.', 'ozan_af'],
       [N, 'Siteden çıkıyorsun. Bomonti. Akşam. Telefonun titriyor. Cansu.'],
       [N, 'Cansu yazıyor: “Hikmet Bey’den haber aldık. Satış bildirimi yapılacakmış, önalım hakkınız varmış. Çok akıllıca. Tebrikler. Teklifimiz şu an dokuz milyon iki yüz bin. Otuz gün. Bol şans. 🧡”']],
+      next: 'f4c' },
+
+    f4c: { set: 'sokak', on: ['melis', 'anne'], lines: [
+      [N, 'Bomonti’den çıkıyorsunuz. Asansörde annen konuşmuyor. Melis telefonuna bakıyor. Sen asansörün aynasına. On dördüncü kattan zemine. Müzik çalıyor. Bossa nova. Bir dolandırıcının binasında bossa nova.'],
+      [N, 'Sitenin önünde annen duruyor. Şelaleye bakıyor. Lobideki yapay şelale. Annen başını iki yana sallıyor.'],
+      ['anne', 'Kırk yıl bankada çalıştım. Bu tür adamları bilirim. Kibar konuşur, hesabı iyi tutar, yeğenini sever. Ama bir kâğıda imza atarken eli titremez. Hikmet’in eli titremedi.'],
+      ['melis', 'Ozan’ın eli titredi ama. Polis lafını duyunca.'],
+      ['anne', 'Ozan genç. Genç olanın eli titrer. Sonra yaşlanır, eli titremez. Hikmet de bir zaman Ozan’dı.'],
+      [N, 'Bir taksi. Annen ön koltuğa oturuyor. Taksici radyoda bir maç dinliyor. Annen kapatmasını istiyor. Taksici kapatıyor. Annen kırk yıllık bankacı sesiyle bir adres veriyor: Şişli, kendi evi.'],
+      ['anne', 'Bu akşam bizde toplanıyoruz. Üçümüz. Bir tablo yapacağız. Melis tablo yapar, ben rakamları kontrol ederim, sen... sen ne yaparsın?'],
+      [N, 'Ne yapacağını söylüyorsun. Ya da söylemiyorsun. Annen sana dikiz aynasından bakıyor. Taksicinin aynasından. Gülümsüyor. İlk defa bu ay.'],
+      ['anne', 'Sen tost yaparsın. Biz tablo yaparken. Kırk yıl Rıza abim tost yaptı, ben tablo. Şimdi sırası sende. Plazada sunum yapardın. Şimdi tost yap. Daha dürüst.']],
       next: 'f5' },
 
     f5: { set: 'ev', mood: 'gece', on: ['anne', 'melis'], son: true, lines: [
