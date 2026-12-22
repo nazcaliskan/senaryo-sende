@@ -17,6 +17,14 @@ export const bolum9 = {
     i0: { set: 'vapur', mood: 'gece', bolum: 'Bölüm 9 · Son Vapur', on: [], lines: [
       [N, 'Saat 19.40. Sarıyer iskelesi. Son vapur. Motor homurdanıyor. Martılar uyumuş.'],
       [N, 'Rüzgâr kuzeyden. Karadeniz’den. Soğuk. Boğaz kara ve parlak. Karşıda Anadolu Kavağı’nın ışıkları. Daha ötede, karanlıkta, bir fener. Kırmızı. Beyaz. Kırmızı.']],
+      next: 'i0b' },
+
+    i0b: { set: 'iskele', mood: 'gece', on: ['fikriye'], lines: [
+      [N, 'İskelenin bankları. Her bankta bir teyze. Her birinin kucağında bir fener. Kapalı. Biri örgü örüyor. Biri simit yiyor. Biri bir kedi taşıma çantası tutuyor. Boş. Hazır.'],
+      [N, 'Fikriye Teyze en uçta. Bastonu, bir de Rıfat’ın feneri senin elinde. Seni görünce başını sallıyor. Bir şey söylemiyor. Yanından geçerken fısıldıyor.'],
+      ['fikriye', 'Rıfat da çıktı. Teknesiyle. Boğaz’ın ağzında bekleyecek. Motorunu kapatacak. Feneri yakacak. Kırk iki yıl sonra benim için bir şey yapıyor. Kedi için diyor ama.'],
+      [N, 'Bir teyze örgüsünü bırakıyor. Telefonuna bakıyor. Grubun son mesajı: “Kilyos hazır. Garipçe hazır. Rumelifeneri hazır. Poyrazköy’de iki kişiyiz ama sayılırız.”'],
+      [N, 'Vapurun düdüğü. Bir kere. Uzun. Teyzeler aynı anda başını kaldırıyor. Bir sürü gibi. Fikriye Teyze bastonunu yere vuruyor. “Hadi” diyor. Kime söylediği belli değil.']],
       route: [['gorev_vapur', 'i1v'], ['', 'i1k']] },
 
     i1v: { set: 'vapur_guverte', mood: 'gece', on: ['tolga'], lines: [
@@ -54,6 +62,14 @@ export const bolum9 = {
       [N, 'Lara topuklularını çıkarmış, elinde tutuyor. Çorapla yürüyor. Dikenler. Bir şey demiyor. Lady Fıstık arabada kaldı. “Bu iş ona göre değil” dedi.'],
       [N, 'Dr. Ali fenerini kısıyor. Bir duvar. Eski, taş, yer yer yıkık. Duvarın üstünde cam kırıkları. Dr. Ali çantasından bir battaniye çıkarıyor. Camların üstüne seriyor. “Bunu köpek yakalamak için taşırım” diyor. “İlk defa insan için.”'],
       [N, 'Duvarın öbür tarafında bir bekçi kulübesi. Işık yanık. İçinde bir bekçi. Uyuyor. Kucağında bir köpek. O da uyuyor. Lara fısıldıyor: “İkisi de horluyor.”']],
+      next: 'i1ky' },
+
+    i1ky: { set: 'sokak', mood: 'gece', on: ['ali', 'lara'], tepki: [{ satir: 3, secenekler: [{ t: 'Kurabiye diplomasisi!', y: 1, ifade: 'kahkaha', cevap: 'Teyzelerin silahı bu.' }, { t: '(nefesini tut)', y: 0 }, { t: 'Lara, dikkat et!', y: -1, ifade: 'endiseli', cevap: 'Dikkat ediyorum. Köpek de.' }] }], lines: [
+      [N, 'Duvarın üstündesiniz. Battaniye camları örtüyor. Bekçinin köpeği bir gözünü açıyor. Sonra öbürünü. Kulakları kalkıyor. Hırlamaya hazırlanıyor.'],
+      [N, 'Lara cebinden bir paket çıkarıyor. Teyzelerin kurabiyesi. Bir tane atıyor. Köpek kurabiyeye bakıyor. Sonra Lara’ya. Kurabiyeyi alıyor. Yiyor.'],
+      [N, 'Bir kurabiye daha. Köpek kuyruğunu sallıyor. Üçüncüde köpek duvarın dibine geliyor. Başını kaldırıyor. Bekliyor. Bekçi horlamaya devam ediyor.'],
+      ['lara', 'Gördün mü? Gruptaki teyzeler “kurabiyesiz operasyon olmaz” dedi. Haklıymışlar. Ben bunu hikâyeme koyacağım. Sonra. Çok sonra.'],
+      [N, 'Dr. Ali duvardan iniyor. Köpek onu kokluyor. Barınak kokusunu tanıyor. Kuyruğunu daha hızlı sallıyor. Dr. Ali köpeğin kulağının arkasını kaşıyor. Köpek yere yatıyor. Teslim.']],
       next: 'i1kb' },
 
     i1kb: { set: 'mahzen', mood: 'gergin', on: ['ali', 'lara'], lines: [
@@ -65,8 +81,8 @@ export const bolum9 = {
       [N, 'Dışarıdan bir motor sesi. İskeleden. Bir tekne.']],
       ipucu: 'Bir boş kafes ve bir motor sesi. Burada kalırsan bu hayvanlar kurtulur. Çıkarsan Sultan’a bir adım daha yaklaşırsın.',
       choices: [
-        { t: 'Lara’ya: “Bu hayvanları fotoğrafla, Tolga’ya gönder.” Sen dışarı koş.', to: 'i2', set: 'kafes_bos_cik', guven: { takip: +1 } },
-        { t: 'Kafesleri açmaya başla. Dr. Ali’yle. Bir kafes, bir kafes daha.', to: 'i2', set: 'kafes_bos_ara', guven: { ali: +2 } }] },
+        { t: 'Lara’ya: “Bu hayvanları fotoğrafla, Tolga’ya gönder.” Sen dışarı koş.', to: 'i1z', set: 'kafes_bos_cik', guven: { takip: +1 } },
+        { t: 'Kafesleri açmaya başla. Dr. Ali’yle. Bir kafes, bir kafes daha.', to: 'i1z', set: 'kafes_bos_ara', guven: { ali: +2 } }] },
 
     i1x: { set: 'sokak', mood: 'gece', on: ['lara', 'tolga'], lines: [
       [N, 'Poyrazköy yolu. Karanlık. Farlar ağaçları yalıyor. Bir tilki yolun ortasında. Fren. Tilki bakıyor. Geçiyor.'],
@@ -75,6 +91,15 @@ export const bolum9 = {
       [N, 'Telefonda Fikriye Teyze’nin grubu. Fotoğraflar. Fenerler. Kıyı boyunca. Teyzeler sabahlıkla. Biri bir şemsiye tutuyor, yağmur yok ama tutuyor. Biri torununu getirmiş. Biri köpeğini.'],
       [N, 'İki yüz teyze. Gece dokuzda. Bir kedi için.'],
       [N, 'Yolun sonunda deniz. Bir iskele. Bir tekne. Motoru çalışıyor.']],
+      next: 'i1z' },
+
+    i1z: { set: 'iskele', mood: 'gece', on: [], lines: [
+      [N, 'Karantinanın arkasındaki yol. Denize iniyor. Kayalar. Rüzgâr. Feneri yakıyorsun. Rıfat Usta’nın fenerini. Ağır, sarı bir ışık.'],
+      [N, 'Kafesler açılıyor. Bir papağan uçmuyor, Dr. Ali’nin omzuna konuyor. Tilkiler kaçmıyor, köşeye büzülüyor. Dr. Ali “Yavaş” diyor. “Hepsi yavaş.” Lara her kafesin fotoğrafını çekiyor. Tolga’ya gönderiyor.', 'kafes_bos_ara'],
+      [N, 'Boğaz’ın ağzında, denizin ortasında, bir ışık yanıyor. Küçük, sarı. Bir tekne. Motoru kapalı. Bir adam ayakta, elinde bir fener. Senin fenerine cevap veriyor. Bir kere, iki kere.'],
+      [N, 'Rıfat Usta. “Fikriye” adlı tekne. Boğaz’ın ağzında. Kırk iki yıl sonra.'],
+      [N, 'Karşı kıyıda, Rumelifeneri’nde, bir ışık daha yanıyor. Sonra bir tane daha. Sonra on tane. Teyzeler. Kıyı boyunca. Bir zincir. Bir ışık yolu. Denizin üstünden bakan biri için bir harita.'],
+      [N, 'Aşağıda, iskelede, bir motor sesi. Bir tekne. Hızlı, beyaz. Birinin sesi. Kızgın. Can.']],
       next: 'i2' },
 
     i2: { set: 'sariyer_sahil', mood: 'gergin', on: ['can'], lines: [
