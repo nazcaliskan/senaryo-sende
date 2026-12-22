@@ -8,6 +8,7 @@ import { N } from '../_ortak.js';
 //   para_iade / para_sakla               (rusvet_al) baklava kutusundaki zarf
 //   yayin_hepsi / yayin_resmi / yayin_yok   delilleri ne yapacaksın
 //   son_gece_oguz / son_gece_deniz / son_gece_aile
+// Ek (Aralık 2026): babanın bisikletli son turu (Ayten Hanım'ın fesleğeni), yasakta mavi çamaşırlar, Hayriye'nin nöbet sepeti, kepçeyi getiren tırın şoförü Selçuk.
 
 export const cast = {};
 
@@ -42,6 +43,14 @@ export const bolum9 = {
       [N, 'Pazarcı annenin yüzüne bakıyor. “Siz gözlemeci teyze değil misiniz?” diyor. “Videoda gördüm.” Bir kilo domates uzatıyor. Para almıyor.'],
       ['nuran', 'Ben aday değilim oğlum. Kocam aday.'],
       [N, 'Pazarcı: “Ben size oy verirdim. Kocanıza da veririm ama. Gözleme için.” Annen kızarıyor. Domatesleri alıyor. Yürüyor. Arkasından pazarcı bağırıyor: “Muhtar hanım! Domatesler!” Annen dönmüyor. Ama gülüyor.']],
+      next: 'i0y' },
+
+    i0y: { set: 'vapur', on: ['nuran'], tepki: [{ satir: 3, secenekler: [{ t: 'Babam efsane!', y: 1, ifade: 'kahkaha', cevap: 'Efsane değil, inatçı.' }, { t: '(telefonu tut)', y: 0 }, { t: 'Bisiklet mi şimdi?', y: -1, ifade: 'kizgin', cevap: 'Otuz sekiz yıl onunla gitti.' }] }], lines: [
+      [N, 'Üsküdar’dan Beylerbeyi’ne bir motor. Annen domates poşetini kucağına almış, bir bebek gibi. Martılar poşete göz koymuş. Annen martılara bir bakış atıyor. Martılar vazgeçiyor.'],
+      [N, 'Telefonun çalıyor. Baban. Hoparlörde rüzgâr sesi, bir zil sesi. Bisiklet zili. “Neredesiniz?” diyor. “Ben Kuzguncuk’u son bir kere dolaşıyorum. Yasaktan önce. Kapı kapı.”'],
+      [N, '“Bisikletle mi?” diyor annen. “Postacı bisikletiyle” diyor baban. “Otuz sekiz yıl bu sokaklara mektup getirdim. Bugün de kendimi getiriyorum. Herkese tek cümle. Oy isteyen bir cümle değil. Günaydın.”'],
+      ['nuran', 'Tahsin, saat on iki. Günaydın denmez öğlen. Bari iyi günler de. İnsanlar seni bunak sanacak.'],
+      [N, 'Hattın öbür ucunda bir kahkaha. Bir zil daha. Arkadan bir ses: “Tahsin Abi, mektup var mı?” Baban: “Bugün yok Ayten Hanım! Yarın sandık var!” Annen telefonu kapatıyor. Gözleri motorun camında. Gülümsüyor, kimse görmesin diye.']],
       next: 'i1d' },
 
     i1d: { set: 'gazino', on: [], lines: [
@@ -60,6 +69,7 @@ export const bolum9 = {
       ['murat', 'Yarın akşam bitti. Pazartesi kaşe. Salı iş makineleri. Çarşamba incir yok.'],
       ['cevdet', 'Murat Bey, bir şey söyleyeyim mi? O incirin altında ilk sigaramı içtim. On iki yaşında. Babam yakaladı, dövdü.'],
       ['murat', 'Duygusallaşma Cevdet abi. Kırk sekiz daire. Bir tanesi senin. Deniz manzaralı. İncirden daha iyi.'],
+      [N, 'Murat Bey telefonunu masaya koyuyor. Ekranda bir 3D görsel. Cam, beton, havuz. Bostanın yerinde. Cevdet ekrana bakmıyor. Ekranın yansımasında incir ağacının olmadığı bir Kuzguncuk görüyor.'],
       [N, 'Cevdet tespihini sallamıyor. Kadehine bakıyor. Bir şey diyecek. Diyemiyor. Murat kadehini kaldırıyor. Cevdet kaldırıyor. Tın.'],
       [N, 'Tepsin elinde. Bir bardak düşüyor. Kırılıyor. Cevdet dönüyor. Seni görüyor. Bir saniye. İki. Sonra gözlerini kaçırıyor. Murat’a bir şey söylemiyor. Tespihini cebine koyuyor.']],
       next: 'i1b' },
@@ -108,6 +118,14 @@ export const bolum9 = {
       [N, 'Müdür çocuk raporu katlıyor. Sana uzatıyor. “Beş gigabaytı aldık” diyor. “Kale direği kaldı. Kazanırsanız. Kaybederseniz de bir direk yeter.”'],
       [N, 'Raporun en altında kurşun kalemle bir satır: “Bülbül: hâlâ şüpheli. Gece bostana gidiyor. Tasması kayıtta.”'],
       [N, 'Çocuklar merdivenden koşarak çıkıyor. Biri dönüp bağırıyor: “Yasak başlamadan bir şey diyelim mi? Kepçe amca!” Sonra kaçıyorlar. Saat beş yirmi beş. Daha yasak yok.']],
+      next: 'i1h' },
+
+    i1h: { set: 'kuzguncuk', mood: 'gece', on: ['tahsin'], tepki: [{ satir: 2, secenekler: [{ t: 'Sen kazandın bile baba.', y: 1, ifade: 'utangac', cevap: 'Daha sandık açılmadı.' }, { t: '(bisikleti tut)', y: 0 }, { t: 'Yorulmuşsun ama.', y: -1, ifade: 'kizgin', cevap: 'Postacı yorulmaz.' }] }], lines: [
+      [N, 'Bakkalın köşesinde bir zil sesi. Baban. Postacı bisikletinin üstünde, ter içinde. Kravatı gevşek. Sepette bir sürü şey: bir kavanoz reçel, iki paket kurabiye, bir saksı fesleğen. “Kapı kapı dolaştım” diyor. “Oy istemedim. Bunları verdiler.”'],
+      [N, 'Baban bisikletten iniyor. Dizleri çatırdıyor. Sepetteki fesleğeni sana uzatıyor. “Bunu Ayten Hanım verdi. Kocası yirmi yıl önce öldü. Mektuplarını ben getirirdim. Bir tanesini getirmedim. Kötü haberdi. Ertesi gün getirdim. Bir gün fazla mutlu olsun diye.”'],
+      ['tahsin', 'Bugün bana o günü hatırlattı. “Bir gün fazla mutlu ettin beni Tahsin” dedi. Oy verecek mi bilmiyorum. Sormadım. Fesleğeni verdi. Bu da bir oy sayılır.'],
+      [N, 'Saat beş kırk. Baban saatine bakıyor. Eski, kayışı yıpranmış bir saat. PTT’nin otuzuncu yıl hediyesi. “Yirmi dakika” diyor. “Bir kapı daha var.” Bakkalın kapısına bakıyor. Cevdet’in kapısına.'],
+      [N, 'Baban bisikletini duvara yaslıyor. Bakkala yürümüyor. Duruyor. Bir süre kapıya bakıyor. Sonra geri dönüyor. “Yarın” diyor. “Mektupla. Usulüyle.” Bisikleti alıp yokuşu yürüyerek çıkıyor.']],
       next: 'i2' },
 
     i2: { set: 'kuzguncuk', mood: 'gece', on: ['semih'], lines: [
@@ -131,6 +149,8 @@ export const bolum9 = {
       route: [['rusvet_al', 'i2c'], ['', 'i2e']] },
 
     i2c: { set: 'kuzguncuk_oda', mood: 'gece', on: [], lines: [
+      [N, 'Kutudan fıstık ve şerbet kokusu yükseliyor. Bir arı pencereden giriyor. Kutunun üstünde dönüyor. Sana bakıyor. Sonra zarfa. Bir arı bile rüşvetin farkında.'],
+      [N, 'Annenin sesi aşağıdan geliyor. “Baklava mı var? Kimden?” Cevap vermiyorsun. Annen merdivenleri çıkmıyor. Ama sesini kesiyor. Annen bir şey sezince susar.'],
       [N, 'Odanda. Baklava kutusu masada. Kapağı açık. Fıstıklar. Zarfın köşesi baklavaların arasından görünüyor.'],
       [N, 'Bir iş teklifi. Üç kat maaş. Bir zarf. Babanın kampanyası yarın. Bu kutu bu evde kaldıkça bir şey değişiyor. Senin içinde.']],
       ipucu: 'Bir kutu, bir zarf, bir gece. Yarın sandık. Bu kutu evde kalırsa sen de bir parça değişirsin.',
@@ -148,6 +168,14 @@ export const bolum9 = {
       [N, 'Sokağın sonunda, bostanın tel örgüsünün yanında, karanlıkta bir şey. Büyük. Örtülü. Örtünün altından sarı bir metal. Bir paletli tekerlek. Bir iş makinesi. Bir kepçe.'],
       ['semih', 'Kepçe amcaya karşı kepçe. Salı demişlerdi. Cumartesiden getirmişler. Park etmiş, bekliyor.'],
       [N, 'Hayriye Teyze de görüyor. Pencerede duruyor. Bülbül kucağında. Bir şey demiyor. Bu sefer hiçbir şey demiyor. Pencereyi kapatıyor.']],
+      next: 'i2g' },
+
+    i2g: { set: 'kuzguncuk', mood: 'gece', on: ['semih', 'hayriye'], lines: [
+      [N, 'Yasağın ilk saati. Kuzguncuk sessiz. Ama sessizliğin içinde bir şey var. Balkonlarda çamaşır ipleri. Hepsinde aynı renk. Mavi. Babanın afişlerinin rengi. Kimse bir şey söylemiyor. Çamaşırlar söylüyor.'],
+      [N, 'Semih bir balkona bakıyor, sonra bir tane daha. “Abi bu propaganda mı?” diyor. “Çamaşır” diyorsun. “Mavi çamaşır.” Semih telefonunu çıkarıyor, fotoğraf çekiyor, sonra vazgeçiyor. “Bunu bile paylaşamam” diyor. “Yasak.”'],
+      [N, 'Hayriye Teyze penceresini yeniden açıyor. Elinde bir sepet. Bir iple aşağı sarkıtıyor. Sepetin içinde bir termos, iki bardak, bir de not: “Nöbetçilere. Kepçe gitmeden kimse yatmasın.”'],
+      ['hayriye', 'Ben kırk yıldır bu pencereden her şeyi gördüm. Düğün, cenaze, kavga, bir de bir hırsız. Kepçe görmedim. Kepçe görmek istemiyorum. Siz de uyumayın.'],
+      [N, 'Sokağın başından bir zabıta aracı geçiyor. Yavaş. Mavi çamaşırlara bakıyor. Zabıta camı indiriyor, bir şey diyecek gibi oluyor. Sonra kendi balkonuna bakıyor. Onun da ipinde mavi bir gömlek. Camı kapatıp gidiyor.']],
       next: 'i2f' },
 
     i2f: { set: 'kuzguncuk_oda', mood: 'gece', on: ['tahsin', 'nuran'], lines: [
@@ -166,6 +194,8 @@ export const bolum9 = {
       [N, 'İncirin dibinde Oğuz. Bir fener. Yatmıyor. Nöbet tutuyor. “Salı iş makineleri gelirse önce beni ezsinler” diyor.'],
       [N, 'Tel örgünün dışında Deniz. Bir termos. İki bardak. “Ben de nöbete geldim” diyor. “Kafeyi kapattım. Yatırımcı Murat’mış zaten. Kirayı ödemem. Bırakıyorum.”'],
       [N, 'Oğuz Deniz’e bakıyor. Deniz Oğuz’a. Sonra ikisi de sana. Bir bostan, bir incir, bir son gece.'],
+      [N, 'Deniz termosu tel örgünün bir deliğinden içeri uzatıyor. Oğuz bir an bakıyor. Sonra alıyor. Bir yudum. “Ihlamur” diyor. “Annenin mi?” Deniz başını sallıyor. “Annem sana selam söyledi. Bostan kalırsa domates istiyor.” Oğuz ilk defa gülüyor.'],
+      [N, 'Bostanın içinde bir şey kıpırdıyor. Bir kirpi. Domates sırasının arasından çıkıyor, fenerin ışığına bakıyor, geri dönüyor. “Bostanın en eski sakini” diyor Oğuz. “Kepçe gelirse ilk o gider. Nereye gideceğini bilmez.”'],
       [N, 'Evde baban kravatını ütülüyor. Seçimden önceki son gece. Annen yanında.']],
       ipucu: 'Son gece. Kimin yanında olduğun, yarın sandıktan sonra kimin yanında duracağını belirleyebilir.',
       choices: [
@@ -186,6 +216,8 @@ export const bolum9 = {
       [N, 'İncirin dibi. Oğuz’un yanı. Toprak soğuk. Oğuz fenerini kapatıyor. Yıldızlar. Kuzguncuk’ta yıldız görünmez. Bu gece görünüyor. Oğuz bir şey söylemiyor. Elini toprağa koyuyor. Senin elinin yanına.', 'son_gece_oguz'],
       [N, 'Bank. Deniz’in termosu. Ihlamur. Deniz omzunu omzuna yaslıyor. “Yarın ne olursa” diyor. “Ben bu mahalleye geç geldim ama erken gitmeyeceğim.”', 'son_gece_deniz'],
       [N, 'Eve dönüyorsun. Mutfak. Baban ütünün başında. Kravat. 1994. Annen yanında, bir bardak çay. Kaçak.', 'son_gece_aile'],
+      [N, 'Telefonun titriyor. Mahalle grubu. Hayriye Teyze bir fotoğraf atmış. Sokağın sonundaki örtülü kepçe. Örtünün üstüne biri bir çamaşır mandalı ile bir kâğıt tutturmuş. Mavi kâğıt. Üstünde tek kelime: “Salı?” Altına kırk bir soru işareti.'],
+      [N, 'Semih’ten bir mesaj: “Abi kepçeyi buraya getiren tırın şoförü Selçuk’muş. Bakkalın üstündeki. Ben gördüm, örtüyü o çekti. Sonra bir sigara yaktı, ağladı. Kimseye söyleme.”'],
       [N, 'Gece yarısı. Baban kravatını sandalyenin üstüne asmış. Yanına defterini koymuş. Lastikli. Yarın sandığa defterle gidecek. Neden, bilmiyor.'],
       ['tahsin', 'Otuz sekiz yıl her sabah altıda kalktım. Yarın da kalkacağım. Ama bu sefer bir mektup götürmeyeceğim. Bir mektup bırakacağım. Bir sandığa.'],
       ['nuran', 'Uyu Tahsin. Tansiyonun.'],
