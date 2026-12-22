@@ -25,7 +25,8 @@ const BAS = {
   fal: [['ece', 'saskin'], ['kaan', 'gulumse']],
   racon: [['leyla', 'notr'], ['kadir', 'kizgin']],
   masa: [['deniz', 'gulumse'], ['toprak', 'utangac']],
-  gece: [['feride', 'endiseli'], ['kerem', 'notr']]
+  gece: [['feride', 'endiseli'], ['kerem', 'notr']],
+  firar: [['nebahat', 'gulumse'], ['husnu', 'gulumse']]
 };
 
 // Mekân ışıkları: [üst, orta, alt, bokeh renkleri]

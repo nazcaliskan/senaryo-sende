@@ -14,5 +14,6 @@ import evarkadasi from './evarkadasi/index.js';
 import ailegrubu from './ailegrubu/index.js';
 import ilkmaas from './ilkmaas/index.js';
 import oda214 from './oda214/index.js';
+import firar from './firar/index.js';
 
-export const WORLDS = [yali, maslak, kurye, donusum, evarkadasi, ailegrubu, ilkmaas, oda214, vapur, pencere, ekip, fal, racon, masa, gece];
+export const WORLDS = [yali, firar, maslak, kurye, donusum, evarkadasi, ailegrubu, ilkmaas, oda214, vapur, pencere, ekip, fal, racon, masa, gece];

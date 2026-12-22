@@ -110,6 +110,20 @@ export const ESLEME = {
     krupiye: 'c5tto6xUVjDFIgUHBmVF',       // Mert - Calm and Articulate
     hatice_kucuk: 'Nrelr6S9zIOMdQDRRk7Z'  // Miren - Engaging & Friendly & Charming
   },
+  firar: {
+    nebahat: '5Sv4oz4UmgctrUXTqWne',       // Ayla - Warm & Reassuring Storyteller
+    baba: 'XBmP9E1ehBTJtTcc3NUL',          // Aslan - Natural Turkish Male Narrator
+    gonul: 'xyqF3vGMQlPk3e7yA4DI',         // Ahu - Cheerful, Encouraging and Inviting
+    nehir: 'KoM2EFiEu596V7Ox5ddt',         // Elif E. - Clear & Warm Turkish
+    baris: 'RJsYZtf4IKkIJdJJ1QR4',         // Boğaçhan
+    turan: 'mF7tIc9VLrznhGooGjaT',         // Seyfullah Kartal
+    haluk: 'WjjxxySL0rCvplS16w8S',         // Ufuk C.
+    efe: 'L098oQztnLnKS7veod0C',           // EmirGasim Emiqa - Energetic Turkish Male
+    husnu: '0DihkedLJYKoWg7H1u4d',         // Ergun Kalbak
+    anne: 'NWc9YnQGIYYS3jEBQKN5',          // Zeynep - Graceful and Warm
+    doktor: 'nhdKQlPtAiGaPMemdVVb',        // Efe - Energetic and Friendly
+    memur: 'MuOq11XzQTthwLhmGZ2V'         // Nihat - The Timeless Voice
+  },
   maslak: {
     nermin: 'qLdPxFtPuffoxx5gieBJ',        // Sibel Malkoc
     eda: 'NKmxBPYT73SlbIHxGqRK',           // Tuğçe

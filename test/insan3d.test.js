@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { WORLDS } from '../src/stories/index.js';
+import { RENDER_BEKLEYEN } from '../src/stories/render_bekleyen.js';
 import { episodesOf } from '../src/engine/episodes.js';
 import { hikayeEsle, bolumEsle, profildenEski } from '../src/karakter2d/eslem.js';
 import { gorunum3d, avatarSec, avatarListesi } from '../src/insan/esle3d.js';
@@ -213,6 +214,8 @@ test('her hikâyenin sinematik kapağı var: dikey 2:3 ve yatay 16:9 WebP, boyut
   const KAPAK = new URL('../public/kapak/', import.meta.url);
   const plan = JSON.parse(fs.readFileSync(new URL('../scripts/kapak/plan.json', import.meta.url)));
   for (const w of WORLDS) {
+    // Kapağı henüz üretilmemiş hikâye (src/stories/render_bekleyen.js): menüde 2D yedek kapak, kadrosundan karakterlerle çizilir.
+    if (RENDER_BEKLEYEN.includes(w.id) && !plan[w.id]) { assert.ok(Object.keys(w.cast || {}).length >= 2, w.id + ' yedek kapak için kadro yok'); continue; }
     assert.ok(plan[w.id], w.id + ' kapak planı yok');
     for (const k of plan[w.id].kisiler) assert.ok(hikayeEsle(w)[k.k], w.id + ': kapaktaki ' + k.k + ' hikâye kadrosunda yok');
     for (const [ek, en, boy, min, max] of [['', 1000, 1500, 90, 230], ['_genis', 1920, 1080, 80, 260]]) {

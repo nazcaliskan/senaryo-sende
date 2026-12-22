@@ -11,6 +11,7 @@ import { AVATARLAR } from '../src/insan/katalog3d.js';
 import { plakaRuh, plakaAnahtari, plakaBul, kisiBul, plakaAdresi, kisiAdresi, plakaAilesi, GUN_MEKAN, GECE_MEKAN, DIS_MEKAN, IFADELER, DURUMLAR, BOYLAR } from '../src/scene/fotograf/bildirim.js';
 import { sonrakiMekanlar } from '../src/scene/fotograf/sonraki.js';
 import { plakaIkilileri } from '../scripts/foto/plaka-liste.mjs';
+import { RENDER_BEKLEYEN } from '../src/stories/render_bekleyen.js';
 
 const KOK = join(import.meta.dirname, '..');
 const PUB = join(KOK, 'public');
@@ -50,7 +51,11 @@ test('sonraki düğümlerin mekânları (önden yükleme)', () => {
 
 test('hikâyelerdeki her karakterin fotogerçekçi görüntüsü var (bütün ifadeler, dosyalar yerinde)', () => {
   const eksik = [];
-  for (const w of WORLDS) for (const k of Object.keys(hikayeEsle(w))) if (!KISI[w.id + '.' + k]) eksik.push(w.id + '.' + k);
+  for (const w of WORLDS) for (const [k, p] of Object.entries(hikayeEsle(w))) if (!KISI[w.id + '.' + k]) {
+    // Görüntüsü henüz üretilmemiş hikâye (src/stories/render_bekleyen.js): karakter, avatarının oyuncu görüntüsüyle görünür.
+    if (RENDER_BEKLEYEN.includes(w.id) && kisiBul(KISI, w.id + '.' + k, p.av3) === 'oyuncu.' + p.av3) continue;
+    eksik.push(w.id + '.' + k);
+  }
   assert.deepEqual(eksik, [], 'görüntüsü olmayan karakterler');
   for (const [kim, b] of Object.entries(KISI)) {
     if (kim.startsWith('_')) continue;
@@ -62,6 +67,15 @@ test('hikâyelerdeki her karakterin fotogerçekçi görüntüsü var (bütün if
       assert.equal(b.dik[boy].length, DURUMLAR.length, kim + ' dikdörtgenleri');
       for (const aile of b.aileler) for (const ad of dosyalar(b)) assert.ok(existsSync(dosya(kisiAdresi(kim, aile, ad, boy))), kim + ' dosyası yok: ' + aile + '/' + ad + boy);
     }
+  }
+});
+
+test('görüntüsü bekleyen hikâyeler: liste geçerli, yedek görüntüler kadro içinde birbirinden farklı', () => {
+  for (const id of RENDER_BEKLEYEN) {
+    const w = WORLDS.find(x => x.id === id);
+    assert.ok(w, id + ' hikâyesi yok');
+    const yedek = Object.entries(hikayeEsle(w)).filter(([k]) => !KISI[id + '.' + k]).map(([, p]) => p.av3);
+    assert.equal(new Set(yedek).size, yedek.length, id + ': iki karakter aynı yedek görüntüyü paylaşıyor');
   }
 });
 

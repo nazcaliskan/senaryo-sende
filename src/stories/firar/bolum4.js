@@ -1,0 +1,263 @@
+import { N } from '../_ortak.js';
+
+// Babaanne Firarda · Sezonluk dizi · Bölüm 4: "Cunda'da Kimse Yok"
+// Kanon: docs/FIRAR_KANON.md
+// Mekânlar: sokak (Cunda, mavi panjurlu ev), kafe (iskeledeki Kaptan Kahvesi, balıkçı), iskele (gün batımı), ev (Hüsnü'nün evi, gece).
+// KARAKTERLER: haluk, gonul, baris, baba, anne, efe, nehir (telefonda), turan (telefonda).
+// Okunan önceki bayraklar: tavla_yen, mektup_okuma, delil_mektup, gece_baba, sabah_itiraf / sabah_yalan / sabah_efe, vasi_uyar / vasi_karsi,
+//   soz_imza, pazarlik_saat, haluk_ara, sikayet_et / sikayet_etme, baris_on.
+// Bu bölümün bayrakları:
+//   kavga_gonul / kavga_ara / kavga_kac          kapı önündeki kavga
+//   haluk_anla / haluk_kars / haluk_turan        Haluk Bey'le iskelede
+//   nehir_evet / nehir_hayir / nehir_pazarlik     muhtarın ricası (kimliği getir)
+//   turan_engel / turan_birak / turan_once        Gönül, Turan'ı arıyor
+//   gunbatimi_flort / gunbatimi_dost / gunbatimi_yalniz   iskelede gün batımı
+//   yorum_sil / yorum_kalsin                     Efe'nin yayınındaki "Kozluca" yorumu (yorum_kalsin: sizinti)
+
+export const cast = {};
+
+export const bolum4 = {
+  start: 'd0',
+  nodes: {
+    d0: { set: 'sokak', bolum: 'Bölüm 4 · Cunda’da Kimse Yok', on: ['haluk', 'gonul', 'baris'], lines: [
+      [N, 'Kırk saniye. Haluk Bey ile Gönül Hala’nın birbirine bağırmaya başlaması tam kırk saniye sürüyor. Efe kronometre tutuyor, yayında.'],
+      [N, 'Haluk Bey takım elbiseli, kravatlı, ağustosun sonunda, Cunda’da. Elli yedi yaşında, saçları jöleli, saatini sık sık kontrol eden bir adam. Bir sigorta şirketinde bölge müdürüymüş. Belli.'],
+      ['haluk', 'Babam bunadı. Seksen bir yaşında. Geçen ay hastanede adımı unuttu. Şimdi de bir kadının peşine takılmış, ortadan kaybolmuş. Sizin anneniz kim, ne istiyor babamdan?'],
+      ['gonul', 'Ne istiyor mu? Benim annem kimseden bir şey istemez! Senin baban benim annemi kaçırdı. Bagajdan bavul çaldı. Kamerada var!'],
+      ['haluk', 'Babam kimseyi kaçıramaz hanımefendi. Babam merdiven çıkamıyor.'],
+      ['gonul', 'Merdiven çıkamayan adam benim annemi tesisin arka kapısından nasıl kaçırdı o zaman?'],
+      [N, 'Bu soru Haluk Bey’i bir an susturuyor. Sonra kravatını düzeltip yeniden başlıyor. Komşular pencerelerden bakıyor. Bir balıkçı kayığından iki adam dönüp seyrediyor. Bir kedi bile duvarın üstünde oturmuş, izliyor.'],
+      [N, 'Baban araya girmeye çalışıyor, “Beyler, hanımlar” diye başlıyor, kimse dinlemiyor. Annen Bozkurt’tan bir tabak sarma çıkarıyor, kimseye ikram edemiyor. Barış dedesinin kapısının önünde, iki tarafın ortasında, ellerini havaya kaldırmış duruyor.'],
+      ['baris', 'Baba lütfen. Gönül Hanım lütfen. Komşular...'],
+      ['haluk', 'Sen karışma. Sen arabanı bile koruyamadın.'],
+      [N, 'Barış susuyor. Yüzü kızarıyor. Otuz bir yaşında bir adam, babasının karşısında yine on iki yaşında.'],
+      [N, 'Telefonun cebinde bir şey hatırlatıyor: babaannenin mesajı. “Hüsnü, evin anahtarını aldığı yerde bir şey unuttu.” Ve evin yan tarafında, begonvillerin arasından, iskeleye inen dar bir sokak.']],
+      ipucu: 'Bu kavgayı durdurmak, seçmek ya da fırsat bilmek. Hangisini yaparsan yap, iki ailenin seni nasıl göreceği değişecek.',
+      choices: [
+        { t: 'Gönül Hala’nın yanında dur: “Babaanneme ‘o kadın’ deme Haluk Bey.”', to: 'd0b', set: 'kavga_gonul', guven: { baris: -1 } },
+        { t: '“Bir dakika! İkiniz de aynı şeyi istiyorsunuz. Düğün olmasın. Neden kavga ediyorsunuz?”', to: 'd0b', set: 'kavga_ara', guven: { baba: +1, baris: +1 } },
+        { t: 'Barış’ın kolundan tut, sessizce sokaktan aşağı süzül. Anahtarın yerini bul.', to: 'd0b', set: 'kavga_kac', guven: { baris: +1 } }] },
+
+    d0b: { set: 'sokak', on: ['haluk', 'gonul', 'baris'], lines: [
+      [N, 'Gönül Hala’nın yanına geçiyorsun. Haluk Bey’e dönüp söylüyorsun. Sesin titremiyor. Gönül Hala sana bakıyor. Gözleri dolu. İlk defa bu ailede biri onun yanında durdu.', 'kavga_gonul'],
+      ['gonul', 'Duydun mu? Benim yeğenim söylüyor. Bizim ailede saygı vardır.', 'kavga_gonul'],
+      [N, 'Haluk Bey bir an duraksıyor. Sonra Barış’a dönüyor, “Bu insanlarla mı geziyorsun?” diyor. Barış sana bakıyor. Gözlerinde bir şey var. Kırgınlık değil tam. Ama yakın.', 'kavga_gonul'],
+      [N, 'Herkes susuyor. Haluk Bey ağzını açıyor, kapatıyor. Gönül Hala ağzını açıyor, kapatıyor. İkisi birbirine bakıyor. Haklısın ve bunu ikisi de biliyor. Bu en kötüsü.', 'kavga_ara'],
+      ['haluk', 'Peki. Evet. Ben bu evliliği istemiyorum.', 'kavga_ara'],
+      ['gonul', 'Ben de istemiyorum.', 'kavga_ara'],
+      [N, 'Ve böylece, Cunda’da, mavi panjurlu bir evin önünde, iki düşman ortaklık kuruyor. Komşular hayal kırıklığıyla pencerelerini kapatıyor. Efe yayına yazıyor: “Kötü adamlar birleşti. Sezon ikiye giriyoruz.”', 'kavga_ara'],
+      [N, 'Barış’ın koluna giriyorsun, gözünle sokağı gösteriyorsun. Barış bir saniyede anlıyor. İkiniz geri geri yürüyorsunuz, begonvillerin arasına dalıyorsunuz. Kimse fark etmiyor. Haluk Bey ile Gönül Hala şu an kimseyi fark edecek durumda değil.', 'kavga_kac'],
+      ['baris', 'Hayatımda hiç babamdan kaçmamıştım. Otuz bir yıl. İlk defa.', 'kavga_kac'],
+      [N, 'Barış gülüyor. Sokağın sonunda deniz parlıyor. Ve sen Barış’ın kolunu hâlâ bırakmadın.', 'kavga_kac'],
+      [N, 'Barış sana fısıldıyor: dedesinin yedek anahtarı hep aynı yerde durur. İskeledeki kahvede, Rıfat Ağabey’in tezgâhının altında, eski bir vapur zilinin içinde. Kırk yıldır.'],
+      ['baris', 'Dedem anahtarı oradan almıştır. Kendi anahtarını yanında taşımaz, kaybeder. Rıfat Ağabey her şeyi bilir. Kırk yıldır o kahveyi işletiyor.']],
+      next: 'd1' },
+
+    d1: { set: 'kafe', on: ['baris'], lines: [
+      [N, 'Kaptan Kahvesi. İskelenin tam ucunda, denize sıfır. Mavi boyalı tahta sandalyeler, duvarlarda eski vapur fotoğrafları, tavanda bir balık ağı, içinde deniz kabukları.'],
+      [N, 'Tezgâhın arkasında Rıfat Ağabey. Yetmişinde var. Göbekli, gözlüklü, tespihli. Barış’ı görünce kollarını açıyor, sonra seni görüyor, kollarını kapatıyor, bir kaşını kaldırıyor.'],
+      [N, 'Rıfat Ağabey bütün sabahı anlatıyor, sormadan. Hüsnü Kaptan sabah sekizde gelmiş. Yanında lila hırkalı bir kadın. İkisi de çay içmiş. Kadın kahvenin bütün fotoğraflarına bakmış, tek tek.'],
+      [N, 'Hüsnü Kaptan vapur zilinin içinden yedek anahtarı almış. Sonra gitmişler. Rıfat Ağabey sadece bir şey söylüyor, gözlerini kısarak: “Hüsnü otuz yıldır bu kadar gülmedi.”'],
+      [N, 'Duvarda bir fotoğraf. Siyah beyaz. Bir vapurun güvertesi. Genç tayfalar sıra olmuş, poz veriyor. En sağda, halat elinde, gülen bir çocuk. Barış parmağıyla gösteriyor: dedesi.'],
+      [N, 'Fotoğrafın camının köşesinde küçük bir yansıma. Fotoğrafa değil, camına bir şey sıkıştırılmış. Bir kâğıt. Katlanmış.'],
+      [N, 'Barış kâğıdı çıkarıyor. Bir zeytinyağı etiketi. Kozluca Zeytincilik Kooperatifi. Arkasında, kurşun kalemle, Hüsnü’nün kalın yazısı: “Nehir Hanım. İkinci gün, on bir. Kocazeytin. Sandalyeler bizden.”'],
+      ['baris', 'Kozluca. Bu sizin köyünüz değil mi? Babaannenin köyü?'],
+      [N, 'Kozluca. Kocazeytin. Köyün meydanındaki dev zeytin ağacı. Altı yüz yaşında diyorlar. Çocukken altında saklambaç oynardın, gövdesinin kovuğuna girerdin. Babaannen nikâhını oraya kuruyor.'],
+      [N, 'Ve Turan Amca o meydana bakan evde oturuyor. Babaannen Turan’ın burnunun dibinde evleniyor. Ya delilik ya dahilik. Babaannen için bu ikisi hep aynı şey oldu.'],
+      [N, 'Kahvenin kapısından bir gölge giriyor. Haluk Bey. Tek başına. Gönül Hala yok. Kravatını gevşetmiş, ceketi kolunda. Terlemiş. Sana ve Barış’a bakıyor, sonra Rıfat Ağabey’e.'],
+      [N, 'Barış kâğıdı hızla cebine sokuyor. Haluk Bey görmüyor. Ya da görüp sesini çıkarmıyor. Tezgâha yaslanıyor, bir çay istiyor. Rıfat Ağabey çayı koyarken Haluk Bey’e uzun uzun bakıyor. Bir şey biliyormuş gibi.']],
+      next: 'd2' },
+
+    d2: { set: 'kafe', on: ['haluk', 'baris'], lines: [
+      [N, 'Haluk Bey çayını iki şekerle içiyor. Kaşığı uzun uzun karıştırıyor. Sonra bakmadan konuşmaya başlıyor. Barış’a değil, sana.'],
+      ['haluk', 'Ben babamı severim. Bunu bilin. Annem öldüğünde ben babamın yanındaydım. Bir yıl onun evinde kaldım. İşi bıraktım, İstanbul’u bıraktım. Kimse bilmez bunu.'],
+      ['baris', 'Ben biliyorum baba.'],
+      ['haluk', 'Sen o sırada Dubai uçuşlarındaydın. Bilmezsin.'],
+      [N, 'Barış susuyor. Haluk Bey çayına bakıyor.'],
+      ['haluk', 'İki yıl önce bir yatırıma girdim. Batırdım. Bankaya borcum var. Babamın bu evi... bu evi satsak, borç kapanır. Babam razı değil. Şimdi bir kadınla evlenirse, ev yarı yarıya onun olur. Satamam. Batarım.'],
+      [N, 'Kahvede bir sessizlik. Rıfat Ağabey bardakları yıkıyor, çok sessiz. Denizden bir vapur düdüğü geliyor, uzaktan. Barış babasına bakıyor, ilk defa duyuyor bu hikâyeyi.'],
+      ['baris', 'Neden söylemedin baba?'],
+      ['haluk', 'Söylesem ne olacaktı? Uçakta bir maaşla benim borcumu mu ödeyecektin?'],
+      [N, 'Haluk Bey gerçek bir kötü adam değil. Sadece batmış, korkmuş, babasını evinden etmek üzere olan bir adam. Ve bunun farkında. Ve bundan utanıyor. Ama yine de yapacak.'],
+      [N, 'Aklına Turan Amca geliyor. Feribottaki telefon. “Tapu işlerini konuşalım.” Bir adam daha, bir anne daha, bir mülk daha.']],
+      ipucu: 'Haluk Bey’in sırrı bir silah olabilir, bir köprü olabilir ya da bir ayna. Ona nasıl karşılık verdiğin, Barış’la aranı da belirleyecek.',
+      choices: [
+        { t: '“Anlıyorum. Ama dedeye söyleseydin, belki bir yolunu bulurdu.”', to: 'd2b', set: 'haluk_anla', guven: { baris: +1 } },
+        { t: '“Yani babanın mutluluğunu bir banka borcuna mı satıyorsun?”', to: 'd2b', set: 'haluk_kars', guven: { baris: -1, nebahat: +1 } },
+        { t: '“Benim de bir amcam var. O da tapuları çok seviyor. Sizi tanıştırayım mı?”', to: 'd2b', set: 'haluk_turan' }] },
+
+    d2b: { set: 'kafe', on: ['haluk', 'baris'], lines: [
+      [N, 'Haluk Bey sana bakıyor. Uzun uzun. Gözleri bir an yumuşuyor, sonra yine sertleşiyor. Ama artık tam sert değil.', 'haluk_anla'],
+      ['haluk', 'Babam yol bulur. Hep bulurdu. Fırtınada vapuru limana sokardı, kimse sokamazken. Ama ben ona “battım baba” diyemedim. Elli yedi yaşında bir adam babasına “battım” der mi?', 'haluk_anla'],
+      ['baris', 'Der baba. Der. Ben derim. Dün dedim. “Arabamı çaldı” dedim ya, o da bir “battım”dı.', 'haluk_anla'],
+      [N, 'Haluk Bey çay bardağını bırakıyor. Cam masaya çarpıyor, ses çıkarıyor. Ayağa kalkıyor.', 'haluk_kars'],
+      ['haluk', 'Sen kimsin de bana ahlak dersi veriyorsun? Kendi babaannen kendi oğlunun arabasından kaçmış, sen bana mı...', 'haluk_kars'],
+      [N, 'Barış babasının koluna dokunuyor. Haluk Bey kolunu çekiyor. Dışarı çıkıyor. Barış arkasından bakıyor, sonra sana. “Haklıydın” diyor. “Ama keşke söylemeseydin.” Bu iki cümle aynı anda doğru.', 'haluk_kars'],
+      [N, 'Haluk Bey kaşlarını kaldırıyor. “Tapuları seven bir amca mı?” diyor. Yüzünde bir merak. Bir adam, başka bir adamın da aynı şeyi yaptığını duyunca hep merak eder.', 'haluk_turan'],
+      ['haluk', 'Turan mı? Turan Bey mi? Kozluca’daki zeytinyağcı? Turanoil? Ben onu tanıyorum. Sigortasını bizim şirket yaptı. Geçen yıl deposu su bastı, tazminat istedi. Biz ödemedik. Depo hiç su basmamıştı.', 'haluk_turan'],
+      [N, 'Barış ile göz göze geliyorsunuz. Turanoil. Turan Amca’nın marka adı bu. Köyde herkes bilir, etiketinde Turan Amca’nın kendi fotoğrafı var, bıyıklı, gülümseyen.', 'haluk_turan'],
+      ['haluk', 'Neyse. Bana ne. Ben kendi derdimdeyim. Ama o adama dikkat edin. Sigortacılar insanları tanır. O adam her şeyi “hallederim” der ama hallettiği şey hep kendi cebidir.', 'haluk_turan'],
+      [N, 'Tam o sırada telefonun çalıyor. Bilinmeyen bir numara. Alan kodu 266. Balıkesir.'],
+      [N, 'Açıyorsun. Bir kadın sesi. Genç, net, biraz nefes nefese. Arkada bir traktör motoru gürüldüyor.']],
+      next: 'd3' },
+
+    d3: { set: 'kafe', on: ['nehir'], lines: [
+      ['nehir', 'Alo? {ad} mi? Nebahat Hanım’ın torunu? Ben Nehir. Kozluca muhtarı. Numaranızı Nebahat Hanım verdi. Bir saniye, traktörü durduruyorum.'],
+      [N, 'Traktör sesi kesiliyor. Bir kuş cıvıldıyor. Sonra Nehir tekrar konuşuyor, bu sefer daha sakin.'],
+      ['nehir', 'Kısa keseyim. Nebahat Hanım bayramın ikinci günü Kocazeytin’in altında nikâh kıyacak. Edremit’ten nikâh memurunu ben ayarladım. Köyün sandalyelerini, masasını, hepsini ben ayarladım. Ama bir sorun var.'],
+      ['nehir', 'Nüfus cüzdanı. Nebahat Hanım’ın kimliği yok yanında. Babanız almış. Her yolculukta ailenin bütün kimliklerini torpidoya koyuyormuş, kontrol olursa diye. Gümrük alışkanlığı herhalde.'],
+      [N, 'Bu doğru. Baban her yolculukta herkesin kimliğini toplar, bir plastik dosyaya koyar, torpidoya kilitler. “Jandarma çevirirse beş saniyede veririm” der. Kırk yıldır bir kere bile çevirilmedi.'],
+      ['nehir', 'Kimlik olmadan nikâh yok. Yarın akşama kadar o kimliği bana getirmeniz lazım. Kimseye söylemeden. Özellikle Turan Bey’e.'],
+      [N, 'Sesi Turan Amca’nın adını söylerken değişiyor. Bir sertlik giriyor. Köyün muhtarı, köyün en zengin adamından bahsediyor ve hiç de sevgiyle bahsetmiyor.'],
+      ['nehir', 'Bir de şunu bilin. Ben bu işi sadece Nebahat Hanım için yapmıyorum. Turan Bey üç yıldır köyde kooperatife bir şeyler yapıyor. Ben ziraat mühendisiyim, rakamları okurum. Rakamlar tutmuyor. Nebahat Hanım’ın zeytinliği de o rakamların içinde.'],
+      ['nehir', 'Neyse. Bunları sonra konuşuruz. Kimliği getirecek misiniz?'],
+      [N, 'Karşı tarafta bir saniye sessizlik. Bir de bir horoz. Köyde horozlar öğlen de öter.']],
+      ipucu: 'Nehir’e verdiğin cevap, babanın torpidosunu ve bir sonraki gün kimin kime güveneceğini belirler.',
+      choices: [
+        { t: '“Getireceğim. Bir yolunu bulurum.”', to: 'd3b', set: 'nehir_evet', guven: { nehir: +1, nebahat: +1 } },
+        { t: '“Babamın torpidosunu karıştıramam. Bu bizim aile meselemiz.”', to: 'd3b', set: 'nehir_hayir', guven: { nehir: -1, baba: +1 } },
+        { t: '“Getiririm. Ama önce bana Turan Amca’nın rakamlarını anlatacaksınız.”', to: 'd3b', set: 'nehir_pazarlik', guven: { nehir: +1 } }] },
+
+    d3b: { set: 'kafe', on: ['nehir', 'baris'], lines: [
+      ['nehir', 'Biliyordum. Nebahat Hanım “o getirir” dedi. “Tavlada bile hile yapmaz ama kimlik çalar.” Bilmem ne demek istedi.', 'nehir_evet'],
+      [N, 'Nehir gülüyor. Kısa, net bir gülüş. Traktör yeniden çalışıyor. “Yarın akşam görüşürüz” diyor ve kapatıyor. Barış sana bakıyor. “Kimdi?” “Muhtar.” “Muhtar mı?” Barış’ın yüzünde bir ifade. Tanıdık. Kıskançlığın uzaktan akrabası.', 'nehir_evet'],
+      ['nehir', 'Anlıyorum. Gerçekten anlıyorum. Ben de babamın cüzdanını karıştıramazdım. Ama o zaman nikâh olmaz. Nebahat Hanım’a ne diyeyim?', 'nehir_hayir'],
+      [N, 'Bir cevap veremiyorsun. Nehir bekliyor, sonra iç çekiyor. “Bir yolunu bulurum” diyor. “Ben muhtarım. Muhtarlar her zaman bir yolunu bulur.” Kapatıyor. Sesinde kırgınlık yok ama sıcaklık da yok artık.', 'nehir_hayir'],
+      [N, 'Nehir bir an susuyor. Sonra gülüyor. “Nebahat Hanım haklıymış” diyor. “Pazarlıkçıymışsın.”', 'nehir_pazarlik'],
+      ['nehir', 'Kısaca: üç yıldır Nebahat Hanım’ın zeytinliğinden gelen zeytin kooperatife Turan Bey’in adıyla teslim ediliyor. Parası onun hesabına yatıyor. Nebahat Hanım’ın haberi yok. Defterde yazıyor. Gelince gösteririm.', 'nehir_pazarlik'],
+      [N, 'Telefon kapanıyor. Defter. Kooperatif. Turan Amca’nın adı. Elindeki zeytinyağı etiketine bakıyorsun. Kozluca Zeytincilik Kooperatifi. Etiketin köşesinde küçük bir logo: bir zeytin dalı ve bıyıklı bir yüz. Turanoil.', 'nehir_pazarlik'],
+      [N, 'Barış seni izliyor. Telefonu kapattığında yüzündeki ifadeye bakıyor. Bir şey soracak. Sormuyor. Sadece çayını bitiriyor.'],
+      [N, 'Haluk Bey çoktan çıkmış. Kahvenin önünde, iskelenin taşlarına oturmuş, telefonla konuşuyor. Kiminle konuştuğunu duyamıyorsun. Ama bir kelime rüzgârla geliyor: “Kozluca.”'],
+      [N, 'Barış da duyuyor. İkiniz birbirinize bakıyorsunuz. Haluk Bey kâğıdı gördü mü? Yoksa başka bir yerden mi biliyor?']],
+      next: 'd4' },
+
+    d4: { set: 'sokak', on: ['gonul', 'haluk', 'baba', 'efe'], lines: [
+      [N, 'Mavi panjurlu evin önüne döndüğünüzde manzara değişmiş. Gönül Hala ile Haluk Bey artık bağırmıyor. Yan yana, evin basamaklarına oturmuşlar. Gönül Hala Haluk Bey’e sarma ikram ediyor. Haluk Bey yiyor.'],
+      [N, 'Annen kenarda, elinde boş tabak, yüzünde zafer. Sarmalar savaşı bitirmiş. Bu ailede her savaş bir sarmayla biter.'],
+      ['gonul', 'Haluk Bey çok mantıklı bir adammış. Biz konuştuk. Aynı şeyi düşünüyoruz. Bu nikâh olmamalı. En azından bayramda değil. Önce bir aile toplantısı.'],
+      ['haluk', 'Gönül Hanım’ın abisi Turan Bey köyde oturuyormuş. Mantıklı biriymiş. Onu arayalım. Babam ve anneniz eninde sonunda köye gidecek. Bayramda herkes köye gider.'],
+      [N, 'Gönül Hala telefonunu çıkarıyor. Ekranda “Turan Abim” yazıyor. Parmağı aramaya basmak üzere.'],
+      [N, 'Baban bir şey diyecek gibi oluyor. Dün akşam motelde Turan’a “kimseye söylemiyoruz” diyen oydu. Ama bugün mektubu okudu ya da okumadı, annesini gördü ya da görmedi. Baban da bilmiyor ne diyeceğini.'],
+      [N, 'Turan Amca bilirse babaannenin köye geleceğini kesin bilir. Kocazeytin’in altında bir nikâh masası kurulduğunu da birkaç saatte öğrenir. Köy küçük. Haber çabuk yayılır.'],
+      [N, 'Gönül Hala’nın parmağı ekranın üstünde, havada. Efe yayında, Haluk Bey sarma çiğniyor, annen bekliyor. Sen de bir adım uzaktasın.']],
+      ipucu: 'Bu telefon açılırsa Turan Amca oyuna erken girer. Açılmazsa sen de bir şey saklamış olursun.',
+      choices: [
+        { t: 'Telefonu nazikçe elinden al: “Hala, şimdi değil. Önce babaannemle konuşalım.”', to: 'd4b', set: 'turan_engel', guven: { nebahat: +1 } },
+        { t: 'Bırak arasın. Turan Amca sonuçta babaannenin oğlu.', to: 'd4b', set: 'turan_birak', guven: { baba: +1 } },
+        { t: 'Önce sen ara Turan Amca’yı: “Amca, biz Ayvalık’ta tatil yapıyoruz, köye yarın akşam geliriz.”', to: 'd4b', set: 'turan_once' }] },
+
+    d4b: { set: 'sokak', on: ['gonul', 'haluk', 'efe'], lines: [
+      [N, 'Telefonu yavaşça Gönül Hala’nın elinden alıyorsun. Gönül Hala bir an şaşırıyor, sonra kızıyor, sonra bir şey görüyor gözlerinde. Ne görüyor, bilmiyorsun. Ama telefonu geri istemiyor.', 'turan_engel'],
+      ['gonul', 'Peki. Ama akşama kadar. Akşama kadar annem aramazsa, ben ararım. Kimse beni durduramaz.', 'turan_engel'],
+      [N, 'Haluk Bey bir şey söylemiyor. Ama bir an seni süzüyor. Bir sigortacının bakışı: risk hesaplıyor.', 'turan_engel'],
+      [N, 'Gönül Hala arıyor. Turan Amca ilk çalışta açıyor. Gönül Hala her şeyi anlatıyor, sıra sıra, motel dahil, tavla dahil, “annem evleniyor” dahil. Telefonun öbür ucunda uzun bir sessizlik.', 'turan_birak'],
+      [N, 'Sonra Turan Amca’nın sesi geliyor, her zamankinden daha yumuşak, daha tatlı. “Merak etmeyin. Annemi bulurum. Köye gelirse ben ilgilenirim. Siz yavaş yavaş gelin.” Yavaş yavaş. Neden yavaş?', 'turan_birak'],
+      [N, 'Turan Amca’yı arıyorsun. İkinci çalışta açıyor. Sesi neşeli. “Yeğenim! Yoldasınız değil mi? Annem nasıl?” Ayvalık’tasınız, diyorsun, biraz deniz, biraz balık, yarın akşam köydesiniz. Babaannen de iyi. Arkada uyuyor.', 'turan_once'],
+      [N, 'Turan Amca bir an susuyor. Sonra gülüyor. “Annem arkada uyuyor mu? Gönül dün de öyle demişti. Annem hep uyuyor bu yolculukta.” Gülüşü biraz uzun sürüyor. Bir şey sezmiş ama bilmiyor neyi.', 'turan_once'],
+      ['gonul', 'Sen ne yaptın şimdi? Abime yalan mı söyledin? Hem de benim önümde?', 'turan_once'],
+      [N, 'Gönül Hala telefonunu cebine koyuyor. Ama sana bakışı değişmiş. Bir ortak bulamadığı için kızgın, bir rakip bulduğu için heyecanlı.', 'turan_once'],
+      [N, 'Efe yayında, kameranın önünde. Sesini kısıp fısıldıyor: “Durum raporu. Kötü adamlar telefonla birleşmeye çalıştı. Sonuç belirsiz. Bu akşam balık yiyoruz. Herkes aç.”'],
+      [N, 'Barış yanına geliyor. Akşam olmak üzere. Güneş adaların arkasına doğru iniyor, deniz turuncuya dönüyor. Barış iskeleyi gösteriyor.'],
+      ['baris', 'Dedem her akşam buraya inerdi. Son vapuru izlemeye. Gelir misin? Beş dakika. Kafamı toplamam lazım.'],
+      [N, 'Tam yürüyecekken biri kolundan çekiyor. Efe. Kapüşonu inik, telefonu kapalı. Telefonu kapalı Efe. Bu bir ilk.']],
+      next: 'd4c' },
+
+    d4c: { set: 'sokak', on: ['efe'], lines: [
+      [N, 'Efe seni evin yan sokağına çekiyor, begonvillerin altına. Etrafına bakıyor, kimse yok. Sonra telefonunu açıp sana bir ekran gösteriyor.'],
+      ['efe', 'Babam. Yayına yorum yazıyor. Her gün. Bak.'],
+      [N, 'Ekranda bir kullanıcı adı: “Hakan_1979”. Eniştenin doğum yılı. Yorumları kısa: “Aferin oğlum.” “Annene iyi bak.” “Bozkurt’un radyatörüne çay koymayın, bozulur.” Bir de bu sabahki: “Babaanneni bulursanız benden de selam söyleyin. Bana hep iyi davrandı.”'],
+      ['efe', 'Annem bilmiyor. Bilse yayını kapattırır. Babam bir yıldır beni aramıyor. Ama yayına yazıyor. Her gün. Ben de bu yüzden yayını kapatmıyorum.'],
+      [N, 'Efe bunu söylerken sana bakmıyor. Begonvillere bakıyor. On yedi yaşında, kapüşonlu, her şeyi kameraya çeken bir çocuk. Meğer kameranın öbür tarafında tek bir kişiyi bekliyormuş.'],
+      ['efe', 'Sana söyledim çünkü... bilmiyorum. Babaanne sana söylemiş, sen de kimseye söylememişsin. Sen sır tutuyorsun.'],
+      [N, 'Uzaktan Gönül Hala’nın sesi: “Efe! Neredesin? Sarma soğuyor!” Efe irkiliyor, telefonu kapatıyor. Sana bakıyor, bir cevap bekliyor.']],
+      ipucu: 'Efe sana ilk defa bir sır verdi. Onu nasıl tutacağın, Efe’nin bu bayram kime güveneceğini belirler.',
+      choices: [
+        { t: '“Kimseye söylemem. Ama babana bir gün sen yaz. Sadece bir kelime.”', to: 'd4d', set: 'efe_baba_yaz', guven: { efe: +2 } },
+        { t: '“Annene söylemelisin Efe. Bunu tek başına taşıma.”', to: 'd4d', set: 'efe_anneye', guven: { efe: -1 } },
+        { t: 'Bir şey deme. Omzuna kolunu at, birlikte sarmaya yürü.', to: 'd4d', set: 'efe_sessiz', guven: { efe: +1 } }] },
+
+    d4d: { set: 'sokak', on: ['efe', 'baris'], lines: [
+      [N, 'Efe bir an duruyor. Sonra telefonu açıyor. Babasının son yorumunun altına bir şey yazıyor, siliyor, yazıyor. Sonunda tek kelime gönderiyor: “Tamam.”', 'efe_baba_yaz'],
+      [N, 'Dört saniye sonra cevap geliyor. Bir kalp. Kırmızı. Efe telefonu cebine koyuyor, kapüşonunu çekiyor. Ama kapüşonun altında gülüyor.', 'efe_baba_yaz'],
+      [N, 'Efe yüzünü buruşturuyor. “Söylerim” diyor. “Bir gün.” Ama bu “bir gün” bu ailede kırk yıl demek. Kapüşonunu çekiyor, önden yürüyor. Sana sır verdiğine pişman, belli.', 'efe_anneye'],
+      [N, 'Kolunu Efe’nin omzuna atıyorsun. Efe bir an kasılıyor, sonra bırakıyor. On yedi yaşındaki biri için büyük bir şey bu. İkiniz yan yana, hiç konuşmadan, sarma sesine doğru yürüyorsunuz.', 'efe_sessiz'],
+      [N, 'Barış iskelenin başında bekliyor. Sizi görünce el sallıyor. Efe sana dönüp kaşlarını kaldırıyor, “Git hadi, bekletme” der gibi. Sonra Gönül Hala’nın sesine doğru koşuyor.'],
+      [N, 'Barış’ın yanına yürürken yolda iskele kahvesinin önünden geçiyorsun. Rıfat Ağabey kapının önünde oturmuş, tespih çekiyor. Seni görünce eliyle çağırıyor.'],
+      [N, 'Rıfat Ağabey anlatıyor, sesini alçaltarak. On yaşındaymış, babasının çırağı. Bir mart sabahı genç bir asker gelmiş iskeleye, elinde bir demet papatya. Akşama kadar oturmuş. Son vapur gelmiş, gitmiş. Asker papatyaları denize atmış.'],
+      [N, 'Ertesi yıl yine gelmiş. Bu sefer asker değil, tayfa. Sonra kaptan. Sonra evli bir kaptan. Sonra dede bir kaptan. Her on dört Mart. Papatyalar her yıl denize.'],
+      [N, 'Rıfat Ağabey tespihi bir kere daha çekiyor. “Bu sabah papatya yoktu elinde” diyor. “Ama yanında kadın vardı. Elli dokuz yıl, evlat. Bir mektup yüzünden. Mektupların suçu yok ama. Mektubu saklayanların suçu var.”']],
+      next: 'd5' },
+
+    d5: { set: 'iskele', mood: 'safak', on: ['baris'], lines: [
+      [N, 'Cunda iskelesi. Taşlar güneşten hâlâ sıcak. Balıkçı kayıkları sallanıyor, ipleri gıcırdıyor. Uzakta bir vapur, Midilli’ye gidiyor ya da dönüyor.'],
+      [N, 'Barış iskelenin ucuna oturuyor, ayaklarını sallandırıyor. Ütülü pantolonu, temiz ayakkabıları, denizin üstünde sallanıyor. Bir an kabin memuru değil. Sadece bir torun.'],
+      ['baris', 'Ben her hafta başka bir şehirdeyim. Dubai, Londra, Tokyo. Bir otel odası, bir kahvaltı büfesi, bir uçak. Hiçbir yerde iki geceden fazla kalmam. Dedem buna gülerdi. “Kaptanın torunu ama limanı yok” derdi.'],
+      ['baris', 'Ama dedem elli dokuz yıl bir iskeleye bağlı kaldı. Bir mektup için. Ben elli dokuz saat bir yerde kalamıyorum.'],
+      [N, 'Deniz turuncu, sonra pembe, sonra mor oluyor. Bir martı iskelenin direğine konuyor, Barış’a bakıyor, sonra sana. Martılar her şeyi bilir.'],
+      ['baris', 'Neyse. Sen? Senin limanın nerede?'],
+      [N, 'Barış sana bakıyor. Güneş yüzünün yarısında, öbür yarısı gölgede. Soruyu sorduğuna pişman gibi değil. Cevabı merak ediyor.'],
+      [N, 'Telefonun cebinde bir kere titriyor. Muhtar Nehir’den bir mesaj olabilir. Babaanneden olabilir. Bakmıyorsun. Ya da bakıyorsun.']],
+      ipucu: 'Gün batımında söylenen sözler unutulmaz. Barış’la aranda ne kuracağına sen karar veriyorsun.',
+      choices: [
+        { t: '“Limanım şu an bu iskele galiba. Yanında.”', to: 'd5b', set: 'gunbatimi_flort', guven: { baris: +2 } },
+        { t: '“Benim limanım bir minibüs. Adı Bozkurt. Halısı bile var.”', to: 'd5b', set: 'gunbatimi_dost', guven: { baris: +1 } },
+        { t: 'Telefona bak. Mesaj Nehir’den: “Yarın akşam. Kooperatifin önünde bekliyorum.” Barış’a “Pardon, iş” de.', to: 'd5b', set: 'gunbatimi_yalniz', guven: { baris: -1, nehir: +1 } }] },
+
+    d5b: { set: 'iskele', mood: 'safak', on: ['baris'], lines: [
+      [N, 'Barış bir an sana bakıyor. Sonra başını çeviriyor, denize. Ama yüzünün güneşli yarısı kızarmış. Güneşten değil.', 'gunbatimi_flort'],
+      ['baris', 'Bunu bir kabin memuruna söyleme. Bir dahaki uçuşa kadar kafasında döner.', 'gunbatimi_flort'],
+      [N, 'Elini iskelenin taşına koyuyor. Seninkinin yanına. Değmiyor. Bir parmak arası. Martı havalanıyor. Bir parmak arası uzun bir mesafe ama martı bile anlıyor neler olduğunu.', 'gunbatimi_flort'],
+      [N, 'Barış kahkahayı basıyor. Gerçek bir kahkaha, iskelede yankılanıyor. Balıkçı kayığındaki bir adam dönüp bakıyor.', 'gunbatimi_dost'],
+      ['baris', 'Bozkurt. Halılı liman. Bunu dedeme anlatacağım. Bayılır. Kendi teknesine de bir isim koymuştu: Nebo. Hiç kimse ne demek olduğunu bilmiyordu. Şimdi biliyorum.', 'gunbatimi_dost'],
+      [N, 'Telefonuna bakıyorsun. Mesaj Nehir’den. Kısa, net. Barış göz ucuyla ekranı görüyor. İsmi görüyor. Bir şey demiyor. Ayağa kalkıyor, pantolonunu silkeliyor.', 'gunbatimi_yalniz'],
+      ['baris', 'Tabii. İş. Muhtar işi. Ben gidip babamın kravatını gevşeteyim. Biri yapmalı.', 'gunbatimi_yalniz'],
+      [N, 'Barış uzaklaşıyor. Sen iskelede yalnız kalıyorsun, telefonla. Nehir’in mesajının altında yeni bir satır beliriyor: “Bu arada sesiniz telefonda iyiydi. Muhtarlık işi değil bu, söyleyeyim dedim.”', 'gunbatimi_yalniz'],
+      [N, 'Uzaktan Gönül Hala’nın sesi geliyor: “Balık! Herkes balıkçıya!” Annen de arkasından: “Kimse sarmaları unutmasın, balıkçıya da götürüyoruz!” Balıkçıya sarma götürmek. Bu aile her yere sarma götürür.']],
+      next: 'd6' },
+
+    d6: { set: 'kafe', mood: 'gece', on: ['haluk', 'baba', 'gonul', 'efe'], lines: [
+      [N, 'Balıkçı. İskelenin üstünde, denize sıfır. Masada rakı, meze, ızgara levrek, bir de annenin getirdiği sarmalar. Garson sarmalara bakıp bir şey demiyor. Ayvalık’ta her şeyi görmüşler.'],
+      [N, 'İki aile tek masada. Haluk Bey babanın karşısında. İkisi de elli yaşın üstünde, ikisi de bıyıklı ya da bıyıksız ama aynı kaşlarla, ikisi de annesi ya da babası tarafından terk edilmiş.'],
+      ['haluk', 'Benim babam hiç kural tanımazdı. Fırtınada vapuru çıkarırdı. Annem ağlardı. Ben ağlardım. O gülerdi.'],
+      ['baba', 'Benim annem tam tersi. Her şey kuralla. Saat yedide yemek, dokuzda yatak. Bir kere bile geç kalmazdı. Şimdi yetmiş dokuz yaşında, bir motelin arka kapısından kaçıyor.'],
+      [N, 'İkisi birbirine bakıyor. Sonra gülüyorlar. Aynı anda. Rakı kadehlerini kaldırıyorlar. “Kaçan anne babalara” diyor Haluk Bey. Baban “Kaçan anne babalara” diye tekrarlıyor. Kadehler çınlıyor.'],
+      [N, 'Gönül Hala bunu görünce yüzünü buruşturuyor. Kötü adamlar ittifakının üyeleri birbirine ısınıyor. Bu iyiye işaret değil, en azından Gönül Hala için.'],
+      [N, 'Efe masanın ucunda yayında. Yorumlar akıyor. Ama bir yorum dikkatini çekiyor, çünkü Efe donup kalıyor ve telefonu sana uzatıyor.'],
+      ['efe', 'Abi bak. Biri yazmış: “Ben Kozluca’danım. Muhtar bugün köy meydanına sandalye diziyordu. Kocazeytin’in altına. Düğün mü var dedim, söylemedi. Teyzeniz orada mı evlenecek yoksa?”'],
+      [N, 'Yorumun altında üç beğeni. Dört. Beş. Yayında on iki bin kişi var. Gönül Hala masanın öbür ucunda, kendi telefonuyla oynuyor. Efe’nin yayınını izliyor mu? Bilmiyorsun. İzliyorsa bu yorumu görmek üzere.'],
+      [N, 'Efe sana bakıyor, parmağı ekranın üstünde. Yorumu silebilir, kullanıcıyı engelleyebilir. Ya da bırakır, yorum diğerlerinin arasında kaybolur. Belki.']],
+      ipucu: 'Bir yorum, bir köyün adı. Silinirse sır biraz daha yaşar. Kalırsa birileri onu okur.',
+      choices: [
+        { t: '“Sil Efe. Hemen. Kimse görmeden.”', to: 'd6b', set: 'yorum_sil', guven: { efe: +1, nebahat: +1 } },
+        { t: '“Bırak. On iki bin yorumun arasında kimse görmez.”', to: 'd6b', set: 'yorum_kalsin' }] },
+
+    d6b: { set: 'kafe', mood: 'gece', on: ['efe', 'gonul', 'haluk'], lines: [
+      [N, 'Efe yorumu siliyor. Kullanıcıyı engelliyor. Sonra yayına yazıyor: “Konum tahmini yapanlar engellenecek. Babaannemin mahremiyetini koruyoruz.” Takipçiler alkış emojisi yağdırıyor.', 'yorum_sil'],
+      ['efe', 'Abi biliyor musun, ben bu işten para kazanacağım. Ama babaannemi satarak değil. Bunu sen bana öğrettin.', 'yorum_sil'],
+      [N, 'Yorum orada kalıyor. Altındaki beğeni sayısı artıyor. Yedi. On. On beş. Gönül Hala masanın öbür ucunda telefonunu indiriyor. Gözleri bir an parlıyor. Bir şey okudu.', 'yorum_kalsin'],
+      [N, 'Gönül Hala bir şey söylemiyor. Ama tuvalete gitmek için kalkıyor ve telefonunu yanında götürüyor. Gönül Hala telefonunu hiç tuvalete götürmez, saçına su sıçrar diye.', 'yorum_kalsin'],
+      [N, 'Hesap geliyor. Haluk Bey ile baban aynı anda uzanıyor. Bir çekişme. “Ben ödeyeceğim.” “Hayır, ben.” “Siz misafirsiniz.” “Siz ev sahibisiniz ama evinize kilit vurdunuz.”'],
+      [N, 'Sonunda annen hesabı kapıyor, ikisinin elinden. “Kırk yıl önce biri ödemedi, şimdi ben ödüyorum” diyor. Susurluk’taki tostçunun hikâyesini nereden biliyor? Barış anlatmış olmalı.'],
+      [N, 'Haluk Bey saatine bakıyor. Gece yarısına yaklaşıyor. Sizi süzüyor, ailenin yorgun yüzlerini, Efe’nin uykusuz gözlerini, Bozkurt’un kapısında asılı duran halıyı.'],
+      ['haluk', 'Gece yolu yapmayın. Babamın evinde kalın. Kilidi ben taktım, anahtarı da bende. Babam yoksa da ev ev. Misafir kapıda kalmaz. Annem öyle derdi.'],
+      [N, 'Gönül Hala şaşırıyor. Annen şaşırıyor. Baban şaşırıyor. Barış en çok şaşırıyor. Babası, otuz bir yıl sonra ilk defa, bir şeyi kurala değil kalbe göre yapıyor.']],
+      next: 'd7' },
+
+    d7: { set: 'ev', mood: 'gece', on: ['baba'], son: true, lines: [
+      [N, 'Mavi panjurlu ev. İçerisi serin, taş duvarlar, ahşap tavan. Her yerde vapur maketleri. Duvarlarda haritalar, pusulalar, bir dümen. Bir kaptanın evi.'],
+      [N, 'Sana dedenin çalışma odası düşüyor. Dar bir divan, bir masa, masanın üstünde bir lamba. Duvarda fotoğraflar. Bir düğün fotoğrafı: Hüsnü Kaptan ve rahmetli eşi, genç, mutlu. Hüsnü onu da sevmiş. Bunu fotoğraftan anlıyorsun.'],
+      [N, 'Ama masanın çekmecesi yarım açık. İçinde bir defter. Bir takvim defteri. Her yılın on dört Mart’ı işaretlenmiş. Kırmızı kalemle. Elli dokuz yıl. Elli dokuz kırmızı daire.'],
+      [N, 'En son sayfada, bu yılın on dört Mart’ında, dairenin yanına bir not düşülmüş: “Facebook. Bir torun. Nebahat yazdı. Bu sefer gidiyorum.”'],
+      [N, 'Kapı çalıyor. Baban. Pijamalı, bu sefer ceketsiz. Elinde iki bardak çay. Haluk Bey’in mutfağından.'],
+      ['baba', 'Uyuyamadım. Sen de uyuyamazsın diye düşündüm.'],
+      [N, 'Divanın kenarına oturuyor. Bir süre konuşmuyor. Çayını üflüyor. Sonra cebinden telefonunu çıkarıyor, sana gösteriyor.'],
+      ['baba', 'Abim aradı. Bir saat önce. Açmadım. Sonra mesaj attı.'],
+      [N, 'Ekranda Turan Amca’nın mesajı: “Necati, annemin kimliği sende mi? Bayramda bir noter işlemi yapacağız, zeytinlik için. Kimliği yanında getir. Kimseye verme. Önemli.”'],
+      [N, 'Baban telefonu kapatıyor. Sana bakıyor. Gözleri yorgun, ama bir şey soruyor.'],
+      ['baba', 'Kimlik torpidoda. Annemin kimliği. Ben bayramda abime mi vereyim, sence? Kırk yıl abimin her dediğini yaptım.'],
+      [N, 'Bir yanda Nehir: “Kimlik olmadan nikâh yok. Yarın akşama kadar.” Bir yanda Turan Amca: “Kimseye verme. Önemli.” Ortada babanın torpidosu. İçinde plastik bir dosya. Dosyanın içinde babaannenin kimliği. Fotoğrafında gülümsemiyor, çünkü vesikalıkta gülümsemek yasaktı o zamanlar.'],
+      [N, 'Ve torpidonun anahtarı babanın anahtarlığında. Şu an babanın pijamasının cebinde.'],
+      [N, 'Yarın bayram arifesi. Yarın Kozluca. Yarın akşama kadar bir kimlik, iki talip ve senin vermen gereken bir karar.']],
+      gelecek: 'Kozluca yolunda babanla baş başa kalıyorsun; torpido kilitli, anahtar onun cebinde ve sana kırk yıldır sormadığı bir şeyi soruyor.' }
+  }
+};
