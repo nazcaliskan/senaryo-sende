@@ -46,7 +46,7 @@ export const bolum5 = {
       [N, 'Cevap yazmıyorsun. Telefonu cebine koyuyorsun. Boğaz. Kız Kulesi. Bir martı simidini kapıyor.']],
       next: 'e0d' },
 
-    e0d: { set: 'vapur', on: ['aysen'], tepki: [{ satir: 4, secenekler: [{ t: 'Şifreyi değiştirdi!', y: 1, ifade: 'kahkaha', cevap: 'Ben de onu soracaktım.' }, { t: '(çayını uzat)', y: 0 }, { t: 'Mesai dışı soru yok.', y: -1, cevap: 'Haklısınız. Ben de yorgunum.' }] }], lines: [
+    e0d: { set: 'vapur', on: ['aysen'], lines: [
       [N, 'Vapurun iç salonu. Pencere kenarında tanıdık bir gözlük. Bir dosya, bir termos. Ayşen Hanım. Seçim kurulunun Ayşen Hanım’ı. İşe gidiyor.'],
       [N, 'Ayşen Hanım seni tanıyor. Bir an. Gözlüğünü indiriyor. Yanındaki boş koltuğu gösteriyor. “Oturun” diyor. “Mesai dokuzda başlıyor. Şimdi insanım.”', 'aysen_sabir'],
       [N, 'Ayşen Hanım seni tanıyor. Bir an. Kaşları kalkıyor. Sonra dosyasına dönüyor. Ama yanındaki çantasını kaldırıp koltuğu boşaltıyor. Sessiz bir davet.', 'aysen_israr'],

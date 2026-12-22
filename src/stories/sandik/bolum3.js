@@ -98,7 +98,7 @@ export const bolum3 = {
       [N, 'Selçuk köşede gülüyor. Sonra kendini tutuyor. Telefona: “Bir kedi... boş ver.” Kayboluyor.']],
       next: 'c1d' },
 
-    c1d: { set: 'sokak', mood: 'gece', on: ['semih'], tepki: [{ satir: 4, secenekler: [{ t: 'Pazarlık yapalım.', y: 1, ifade: 'gulumse', cevap: 'Seçimde pazarlık olmaz abi, sandıkta olur.' }, { t: '(parayı say)', y: 0 }, { t: 'Bu soygun!', y: -1, ifade: 'kizgin', cevap: 'Soygun değil, arz talep.' }] }], lines: [
+    c1d: { set: 'sokak', mood: 'gece', on: ['semih'], tepki: [{ satir: 3, secenekler: [{ t: 'Kira bile ucuz kalır!', y: 1, ifade: 'kahkaha', cevap: 'Kira da bant da seçimde uçar.' }, { t: '(parayı say)', y: 0 }, { t: 'Sus, adam duyacak.', y: -1, ifade: 'utangac', cevap: 'Duysun. Utansın.' }] }], lines: [
       [N, 'Bant bitti. Elli metresi sokakta, hediye paketi. Gece yarısı. Bakkal kapalı. Mahallede açık tek yer: yokuşun dibindeki büfe.'],
       [N, 'Büfe. Bir buzdolabı, bir ayçekirdeği askısı, bir televizyon. Büfeci on dokuz yaşında. Kulaklıklı. Deniz’in turuncu afişi buzdolabının üstünde.'],
       [N, 'Semih bant istiyor. Büfeci rafı gösteriyor. Bir rulo. Etiketinde fiyat yok. Büfeci fiyatı söylüyor. Üç katı.'],

@@ -79,7 +79,7 @@ export const bolum8 = {
       ['tahsin', 'Kampanya devam edecek. Ben yokum ama kapı kapı biri gidecek. Defterimle.']],
       next: 'h2c' },
 
-    h2c: { set: 'hastane', mood: 'safak', on: ['tahsin'], tepki: [{ satir: 4, secenekler: [{ t: 'Amca, sekizinci kez mi?', y: 1, ifade: 'kahkaha', cevap: 'Sekiz uğurludur!' }, { t: '(perdeyi aç)', y: 0 }, { t: 'Babam dinlenmeli amca.', y: -1, cevap: 'Dinlenen kaybeder.' }] }], lines: [
+    h2c: { set: 'hastane', mood: 'safak', on: ['tahsin'], tepki: [{ satir: 3, secenekler: [{ t: 'İyi soru baba.', y: 1, ifade: 'gulumse', cevap: 'Ben de merak ediyorum.' }, { t: '(amcaya bak)', y: 0 }, { t: 'Baba, ayıp oluyor!', y: -1, ifade: 'utangac', cevap: 'Ayıp değil, merak.' }] }], lines: [
       [N, 'Yan yatakta biri öksürüyor. Perde aralanıyor. Doksan yaşında bir amca. Beylerbeyi’nden. Seçim kurulunun koridorundaki amca. Yedinci adaylığı.'],
       [N, 'Amca babanı tanıyor. Doğruluyor. Serum hortumu gerildiği kadar. “Postacı!” diyor. “Sen de mi? Tansiyon mu? Ben şeker. Kampanya şekeri. Her kapıda lokum.”'],
       [N, 'Amca bir sır verir gibi eğiliyor. “Rakibim öldü demiştim ya. Yeğeni aday olmuş. Daha genç. Daha kötü. Ben yine kaybedeceğim.” Gülüyor. Keyifli.'],
@@ -99,7 +99,7 @@ export const bolum8 = {
       route: [['zarf_kullan', 'h2y'], ['', 'h2z']] },
 
     h2y: { set: 'avukat_burosu', on: [], lines: [
-      [N, 'Sabah dokuz. Üsküdar. Bir hanın üçüncü katı. Kapıda pirinç bir tabela, kararmış: “Av. Şükrü Erdem.” Fırıncı Hamdi’nin kayınbiraderi. Hamdi “en dürüstü” dedi. “En yavaşı da.”'],
+      [N, 'Sabah dokuz. Üsküdar. Bir hanın üçüncü katı. Kapıda pirinç bir tabela, kararmış: “Av. Şükrü Erdem.” Annenin kırk yıllık gözleme müşterisi. Annen “en dürüstü” dedi. “En yavaşı da.”'],
       [N, 'Büro. Tavana kadar dosya. Bir daktilo, bir bilgisayar, ikisi de kapalı. Masanın üstünde bir kedi, bir dosyanın üstünde uyuyor. Şükrü Bey yetmişlerinde. Hırkalı.'],
       [N, 'Zarfı masaya koyuyorsun. Kâğıdı. Şükrü Bey gözlüğünü takıyor. Okuyor. Bir kere. İki kere. Kedinin altından bir kanun kitabı çekiyor. Kedi uyanmıyor.'],
       [N, 'Şükrü Bey kitabı açıyor. Bir sayfa. Parmağıyla bir satır. “Hazine arazisi” diyor. “Muhtarlık görüşü. Kamu yararı. Bu görüş bir dilekçeyle itiraz edilir. Seçim kuruluna da bildiririz. Usulüyle.”'],

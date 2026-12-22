@@ -23,14 +23,14 @@ export const bolum7 = {
       [N, 'Vapur düdük çalıyor. Kalkıyor.']],
       next: 'g0b' },
 
-    g0b: { set: 'iskele', mood: 'safak', on: ['tahsin', 'hayriye', 'semih'], tepki: [{ satir: 5, secenekler: [{ t: 'Paşa da seçmen!', y: 1, ifade: 'kahkaha', cevap: 'Paşa kayıtlı değil ama gönüllü.' }, { t: '(köpeğe yer aç)', y: 0 }, { t: 'Köpek vapura binmez!', y: -1, cevap: 'Bu köpek her yere biner.' }] }], lines: [
+    g0b: { set: 'iskele', mood: 'safak', on: ['tahsin', 'hayriye', 'semih'], tepki: [{ satir: 4, secenekler: [{ t: 'Paşa da seçmen!', y: 1, ifade: 'kahkaha', cevap: 'Paşa kayıtlı değil ama gönüllü.' }, { t: '(köpeğe yer aç)', y: 0 }, { t: 'Köpek vapura binmez!', y: -1, cevap: 'Bu köpek her yere biner.' }] }], lines: [
       [N, 'Baban vapura binmeden önce montunu çıkarıyor. Altında bir yelek. Lacivert, eskimiş, cebinde bir kuş amblemi. Postacı yeleği. Annen gece ütülemiş.'],
       [N, 'İskelede bir uğultu. Kalabalığın arasından bir kangal yürüyor. Paşa. Kimse tutmuyor. Paşa doğrudan babanın yanına geliyor. Oturuyor. Binmeye hazır.'],
       [N, 'Paşa’nın sahibi koşarak geliyor. Atletle. “Sabahtan beri kapıda bekliyordu” diyor. “Postacının sesini duydu herhalde.”'],
-      [N, 'Necati amca kalabalığın arasında. Elinde bir pankart. Kocaman harflerle: “YAZILAR BÜYÜSÜN.” Harfler o kadar büyük ki pankartta iki kelime ancak sığmış.', 'telefon_tamir'],
       [N, 'Kaptan köprüden bakıyor. Bir köpek, bir kedi, yüz seksen kişi, üç tepsi gözleme. Telsizine bir şey söylüyor. Sonra omuz silkiyor.'],
       ['hayriye', 'Köpek binerse ben de binerim. Bülbül köpeği sevmez ama vapuru da sevmez. İkisini birden sevmezse belki birini sever.'],
-      [N, 'Paşa vapura biniyor. Herkesten önce. Güvertenin ortasına uzanıyor. Kimse oraya basmıyor. Bir sahne doğuyor. Paşa’nın etrafında.']],
+      [N, 'Paşa vapura biniyor. Herkesten önce. Güvertenin ortasına uzanıyor. Kimse oraya basmıyor. Bir sahne doğuyor. Paşa’nın etrafında.'],
+      [N, 'Necati amca kalabalığın arasında. Elinde bir pankart. Kocaman harflerle: “YAZILAR BÜYÜSÜN.” Harfler o kadar büyük ki pankartta iki kelime ancak sığmış.', 'telefon_tamir']],
       next: 'g1' },
 
     g1: { set: 'vapur_guverte', on: ['deniz', 'tahsin'], lines: [
@@ -67,7 +67,7 @@ export const bolum7 = {
       [N, 'Kaptan köprüden düdük çalıyor. Bir kere. Kısa. Destek mi, uyarı mı belli değil. Güverte gülüyor. Paşa havlıyor. Bir kere.']],
       next: 'g1f' },
 
-    g1f: { set: 'vapur_guverte', on: ['deniz'], tepki: [{ satir: 4, secenekler: [{ t: 'Martı da muhalefet!', y: 1, ifade: 'kahkaha', cevap: 'Martı Cevdet’çi. Kesin.' }, { t: '(simidini böl)', y: 0 }, { t: 'Dikkat etseydin.', y: -1, ifade: 'kizgin', cevap: 'Bir simitten ders mi çıkaracağız?' }] }], lines: [
+    g1f: { set: 'vapur_guverte', on: ['deniz'], tepki: [{ satir: 3, secenekler: [{ t: 'Martı da muhalefet!', y: 1, ifade: 'kahkaha', cevap: 'Martı Cevdet’çi. Kesin.' }, { t: '(simidini böl)', y: 0 }, { t: 'Dikkat etseydin.', y: -1, ifade: 'kizgin', cevap: 'Bir simitten ders mi çıkaracağız?' }] }], lines: [
       [N, 'Arka güverte. Rüzgâr daha sakin. Deniz korkuluğa yaslanmış. Bir simit, bir çay. Konuşmadan beri ilk nefesi.'],
       [N, 'Yanına geçiyorsun. Boğaz akıyor. Bir yalı, bir yalı daha, bir balıkçı teknesi. Deniz simidini sana uzatıyor. Yarısını.'],
       [N, 'Bir martı iniyor. Hiç tereddüt etmeden. Deniz’in elindeki yarım simidi kapıyor. Deniz bağırıyor. Martı bir bankın üstüne konuyor. Simidi yiyor. Deniz’e bakarak.'],

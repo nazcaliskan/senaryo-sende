@@ -8,3 +8,8 @@ kaşesini basacak. Tahsin'in defterinde üç yıl önce teslim edilemeyen bir Ta
 Bölümler: 1 Kirayla Gelen Felaket · 2 Bir Vesikalık, İki İmza · 3 Afiş Gecesi · 4 Kahvehane Münazarası · 5 Bostan · 6 Kırk Bir Hayalet
 · 7 Vapurda Miting · 8 Tansiyon · 9 Yasak Başladı · 10 Sandık.
 Sonlar: e_muhtar, e_aza (sapma), e_deniz, e_oguz (klasik), e_kura (komik), e_bostan (buruk), e_rezidans (karanlık).
+Derinleştirme (Aralık 2026): yan iplikler: Cevdet'in tespihinden bostanda düşen kehribar tane (2. bölümde bulunur; tane_ver/tane_sakla, 9. bölümde tespih_tamam/tespih_al/tespih_birak),
+Selçuk bakkalın üstündeki depoda yaşayan tek gerçek kişi (selcuk_konus/selcuk_birak), Cevdet'in Murat'a borcu (Selçuk şoförlükle ödüyor), lacivert takımlı Murat adamı (kurul, kafe),
+Avukat Şükrü Erdem (annenin kırk yıllık müşterisi; kedisi Mahkeme), Paşa (kangal), Necati amca (telefon_tamir/telefon_ret), afiş ekibi üç çocuk (Wi-Fi şifresi “Postacı Tahsin 1986”),
+doksanlık Beylerbeyi adayı, babanın Cevdet'e elden mektubu (9-10). Yeni küçük bayraklar: depozito_*, telefon_*, vapur_prova/otur, masa_yardim/yarin, zabita_dir/kapi, minibus_it/cek,
+kafe_saklan/goster, yuh_espri/sus. Hiçbiri sonların route'unu değiştirmez.

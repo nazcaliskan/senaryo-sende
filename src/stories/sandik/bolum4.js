@@ -31,7 +31,7 @@ export const bolum4 = {
       [N, 'Telefonun titriyor. Hayriye Teyze. “Babanı bana gönder. Konuşmadan önce benimle tavla oynasın. Bütün adaylar oynar. On sekiz yıldır.”']],
       next: 'd0c' },
 
-    d0c: { set: 'kuzguncuk_oda', on: ['tahsin', 'semih', 'nuran'], tepki: [{ satir: 3, secenekler: [{ t: 'Semih, Cevdet’in ta kendisi!', y: 1, ifade: 'kahkaha', cevap: 'Hizmet süreklidir kardeşim!' }, { t: '(süreyi tut)', y: 0 }, { t: 'Abartma Semih.', y: -1, cevap: 'Abartmıyorum, gözlemliyorum.' }] }], lines: [
+    d0c: { set: 'kuzguncuk_oda', on: ['tahsin', 'semih', 'nuran'], tepki: [{ satir: 3, secenekler: [{ t: 'Aynı Cevdet, Semih!', y: 1, ifade: 'kahkaha', cevap: 'Hizmet süreklidir kardeşim!' }, { t: '(süreyi tut)', y: 0 }, { t: 'Abartma Semih.', y: -1, cevap: 'Abartmıyorum, gözlemliyorum.' }] }], lines: [
       [N, 'Semih pencereden giriyor. Kapı varken. Elinde bir tespih. Plastik. Pazardan. Bir de bir kâğıt bıyık.'],
       [N, 'Semih bıyığı yapıştırıyor. Tespihi sallıyor. Koltuğa oturuyor. Bacak bacak üstüne. Gülümsüyor. On sekiz yıllık gülüş. Kusursuz bir taklit.'],
       [N, 'Annen örgüyü bırakıyor. Bir tablet yerine bir tepsi alıyor. Saçını omzuna atıyor. “QR kod!” diyor. “Uygulama! Yulaf!” Annen Deniz oldu.'],
@@ -89,7 +89,7 @@ export const bolum4 = {
       [N, 'Baban aynada kendine bakıyor. Ensesi kısa, kulakları açık, bıyık yerinde. Altmış dört yaşında bir aday. “Fena değil” diyor. Berber para almıyor. “Kazanırsan” diyor. “Bir afişini camıma as.”']],
       next: 'd1y' },
 
-    d1y: { set: 'kuzguncuk_oda', on: ['tahsin', 'nuran'], tepki: [{ satir: 4, secenekler: [{ t: 'Gözlük olmadan da yakışıklısın.', y: 1, ifade: 'utangac', cevap: 'Yakışıklılık okumaya yetmiyor.' }, { t: '(çekmeceye bak)', y: 0 }, { t: 'Baba, her gün kaybediyorsun!', y: -1, ifade: 'kizgin', cevap: 'Her gün bulurum ama!' }] }], lines: [
+    d1y: { set: 'kuzguncuk_oda', on: ['tahsin', 'nuran'], tepki: [{ satir: 4, secenekler: [{ t: 'Yakışıklısın yine de.', y: 1, ifade: 'utangac', cevap: 'Yakışıklılık okumaya yetmiyor.' }, { t: '(çekmeceye bak)', y: 0 }, { t: 'Her gün kaybediyorsun!', y: -1, ifade: 'kizgin', cevap: 'Her gün bulurum ama!' }] }], lines: [
       [N, 'Akşam altı. Annen ütü masasında. 1994’ün kravatı. Bir karış. Annen buharı basıyor. Kravat bir karış yarım oluyor.'],
       [N, 'Baban odadan odaya yürüyor. Bir çekmece. Bir çekmece daha. Koltuğun minderini kaldırıyor. Altında üç kumanda, bir tarak, bir eski bayram harçlığı.'],
       [N, 'Baban gözlüğünü arıyor. Okuma gözlüğünü. Her akşam arar. Her akşam bulur. Genelde alnında.'],
@@ -118,7 +118,7 @@ export const bolum4 = {
       [N, 'Sıra babanda. Baban ayağa kalkıyor. Ağzını açıyor. Kahvehane bekliyor.']],
       next: 'd2b' },
 
-    d2b: { set: 'kafe', mood: 'gece', on: ['cevdet', 'deniz', 'tahsin'], tepki: [{ satir: 4, secenekler: [{ t: 'Necati amca kral!', y: 1, ifade: 'kahkaha', cevap: 'Büyük harfle yaz bunu!' }, { t: '(not al)', y: 0 }, { t: 'Konu dışı amca.', y: -1, cevap: 'Benim konum bu!' }] }], lines: [
+    d2b: { set: 'kafe', mood: 'gece', on: ['cevdet', 'deniz', 'tahsin'], lines: [
       [N, 'Rıza Abi kaşığı bardağa vuruyor. Tın tın. “Babanın konuşmasından önce halk soruları” diyor. “Kısa. Okey masası başına bir soru.”'],
       [N, 'Birinci masa. Bir kadın. “Kedilerin mama kabı her gece kayboluyor. Kim alıyor?” Cevdet: “Belediyeyle görüşeceğim.” Deniz: “Uygulamada kedi haritası olacak.” Kadın oturuyor. Memnun değil.'],
       [N, 'İkinci masa. Necati amca ayağa kalkıyor. Gözlüğü alnında. Telefonunu havaya kaldırıyor. Yazılar kocaman.', 'telefon_tamir'],
