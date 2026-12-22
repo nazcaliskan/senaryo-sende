@@ -49,9 +49,17 @@ export const bolum8 = {
       ['nihat', 'Ben yaşlı bir aptalım. Begüm Hanım’a söyleyin. Ya da söylemeyin. Sizin kararınız. Ben artık hiçbir şeye karar veremem.']],
       ipucu: 'Kırk yıllık bir sadakat bir hatayla kırıldı. Nihat Bey’i ne yapacağın, bu evin bundan sonra nasıl bir ev olacağını belirler.',
       choices: [
-        { t: 'Yanına otur. “Sultan’ı birlikte geri getireceğiz. Sonra Begüm Hanım’a sen söyleyeceksin.”', to: 'h2', set: 'nihat_affet', guven: { begum: +1 } },
-        { t: 'Tolga’yı ara. “Bir ifade var. Fidye notunun yazarı.”', to: 'h2', set: 'nihat_tolga', guven: { tolga: +2 } },
-        { t: '“Kalkın Nihat Bey. Yalıya gidiyoruz. Begüm Hanım’a şimdi söyleyeceksiniz.”', to: 'h2', set: 'nihat_begum', guven: { begum: +2 } }] },
+        { t: 'Yanına otur. “Sultan’ı birlikte geri getireceğiz. Sonra Begüm Hanım’a sen söyleyeceksin.”', to: 'h1c', set: 'nihat_affet', guven: { begum: +1 } },
+        { t: 'Tolga’yı ara. “Bir ifade var. Fidye notunun yazarı.”', to: 'h1c', set: 'nihat_tolga', guven: { tolga: +2 } },
+        { t: '“Kalkın Nihat Bey. Yalıya gidiyoruz. Begüm Hanım’a şimdi söyleyeceksiniz.”', to: 'h1c', set: 'nihat_begum', guven: { begum: +2 } }] },
+
+    h1c: { set: 'iskele', on: ['nihat', 'necmi'], lines: [
+      [N, 'Ağ kulübesinin kapısı açılıyor. Hasan Reis. Elinde bir demlik, üç bardak. Kimse çağırmadı. Gelmiş. Kıyıda her şey duyulur.'],
+      [N, 'Hasan Reis bir bardağı Nihat Bey’e uzatıyor. Sonra eğiliyor. Nihat Bey’in tek kalan ayakkabısının bağcığını bağlıyor. Çözülmüş. Nihat Bey itiraz etmek istiyor. Edemiyor.'],
+      [N, 'Hasan Reis “Yedi yıl önce de böyleydin” diyor. “Çamurun içinde, takım elbiseyle. Bir kedi için. Ben o gün sana çay verdim. Bugün de veriyorum.”'],
+      [N, 'Nihat Bey çayı içiyor. Bir yudum. İki. Sonra kırmızı teknenin altına bakıyor. Kâse orada. Sabah koyduğu. Dolu. Dokunulmamış.'],
+      [N, 'Necmi kasketini yerden alıyor. Silkeliyor. Takıyor. Bir şey söylemiyor. Ama kâseyi teknenin altına, biraz daha derine itiyor. Martılar görmesin. Sultan görsün.']],
+      next: 'h2' },
 
     h2: { set: 'hastane', on: ['nihat', 'ali'], lines: [
       [N, 'Köyün sağlık ocağı. Kapalı. Pazar. Dr. Ali’yi arıyorsun. Kırk dakikada geliyor. Barınağın arabasıyla. Bir veteriner çantası.'],
@@ -61,6 +69,14 @@ export const bolum8 = {
       [N, 'Dr. Ali bileği sarıyor. Turuncu bir sargı, at sargısı. Nihat Bey turuncuya bakıyor. Yüzünü buruşturuyor. Siyah takımla turuncu sargı. Ama bir şey demiyor.'],
       [N, 'Tolga kapıda. Burnunda mendil. Defterini çıkarıyor. Nihat Bey’e bakıyor. Nihat Bey başını kaldırıyor. “Ben hazırım” diyor. “Ama önce kedi. Sonra ifade. Bir uşak işini bitirmeden gitmez.”', 'nihat_tolga'],
       ['ali', 'Nihat Bey yürüyemez. Bu gece bir yere gidemez. Kim gidecek?']],
+      next: 'h2b' },
+
+    h2b: { set: 'hastane', on: ['nihat', 'ali'], tepki: [{ satir: 2, secenekler: [{ t: 'Bu çok önemli bilgi!', y: 1, ifade: 'saskin', cevap: 'Yedi yıllık bilgi.' }, { t: '(not al)', y: 0 }, { t: 'Şimdi bunun sırası mı?', y: -1, ifade: 'kizgin', cevap: 'Tam sırası. Bu gece lazım.' }] }], lines: [
+      [N, 'Dr. Ali sargının ucunu bir çengelli iğneyle tutturuyor. Nihat Bey turuncu sargıya bakıyor. Sonra Dr. Ali’ye. “Teşekkür ederim doktor bey” diyor. “At olarak muamele gördüğüm için de.”'],
+      [N, 'Dr. Ali gülüyor. Nihat Bey gülmüyor. Ama gözlerinin kenarı kıpırdıyor. Sonra ciddileşiyor. Sana dönüyor.'],
+      ['nihat', 'Bir şey bilmeniz lazım. Sultan Bey korkunca sağ kulağının arkası kaşınır. Oraya iki parmakla dokunursanız sakinleşir. Kimse bilmez. Begüm Hanım bile.'],
+      [N, 'Dr. Ali çantasından bir kalem çıkarıyor. Eline yazıyor. Avucuna. “Sağ kulak, iki parmak.” Gösteriyor. “Unutmam artık” diyor.'],
+      ['nihat', 'Bir de. Japon mamasını sevmez. Hamsiyi sever. Dolapta kavanoz. Anahtarı yeleğimin cebinde. Alın.']],
       next: 'h3' },
 
     h3: { set: 'yali', on: ['begum', 'nihat'], lines: [
@@ -89,6 +105,16 @@ export const bolum8 = {
       [N, 'Feneri sana uzatıyor. Ağır. Pilleri yeni. “Bu gece sen yak” diyor. “Kedi de ışığa gelir. Yorgun kedi ışığa gelir.”'],
       [N, 'Kırk kedi kâselerinin başında. Tek kulaklı başını kaldırıyor. Sana bakıyor. Sonra yemeğine dönüyor.'],
       ['fikriye', 'Ben de çıkacağım bu gece. Bütün teyzeler. Kıyı boyunca. Her birinin elinde bir fener. Kilyos’tan Rumelifeneri’ne. Bir zincir. Kediler bizi bilir.']],
+      next: 'h3d' },
+
+    h3d: { set: 'yali', mood: 'gece', on: ['lara'], lines: [
+      [N, 'Yalının önünde bir korna. Pembe. Lara’nın arabası. Lara iniyor. Pembe ceket yok. Siyah bir eşofman. Saçlarını toplamış. Bir görev kılığı.'],
+      [N, 'Lady Fıstık arka koltukta. Sırtında küçük bir yelek. Üstünde yazıyor: “K9.” Lara “köpek yeleği” diyor. “Kedi yeleği bulamadım. Fıstık umursamıyor.”'],
+      ['lara', 'Ben gelmesem olmazdı. Vapur ile fener arasında bir araba lazım. Ben de araba kullanıyorum. Fıstık da burnunu.', 'lara_baris'],
+      ['lara', 'Kavgalıyız biliyorum. Bu gece değil. Bu gece bir kedi var. Yarın kavga ederiz. Söz.', 'lara_kavga'],
+      [N, 'Lara bagajı açıyor. İçinde iki fener, bir battaniye, bir kutu kedi maması, bir de bir paket kurabiye. “Teyzelerden” diyor. “Gruptan. Her birimize bir paket. Kurabiyesiz operasyon olmaz dediler.”'],
+      [N, 'Lady Fıstık camdan yalıya bakıyor. Kar pencerede. İki kedi birbirine bakıyor. Hiçbiri tıslamıyor. Bir şey değişiyor.', 'kar_yem'],
+      [N, 'Lady Fıstık camdan yalıya bakıyor. Boş pencerelere. Kulaklarını dikiyor. Bir kedi kokusu arıyor. Bulamıyor.', '!kar_yem']],
       next: 'h4' },
 
     h4: { set: 'yali', mood: 'gece', on: ['tolga', 'ali', 'nihat'], lines: [
