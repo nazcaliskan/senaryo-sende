@@ -92,6 +92,7 @@ export const bolum6 = {
       [N, 'Begüm Hanım’a “Güzel” diyorsun. “Mutlu görünüyor.” Begüm Hanım başını sallıyor. Telefonu alıyor. Ama bir şey biliyor. Senin yüzünden. Yüzünü bir avukattan iyi okuyor.', 'kilyos_tolga'],
       [N, 'Gözlüğü veriyorsun. Begüm Hanım takıyor. Ekrana bakıyor. Uzun. Parmağıyla tabelayı büyütüyor. Kendi kendine. Hiç bilmediği bir hareketi ilk denemede yapıyor.', 'kilyos_begum'],
       [N, 'Begüm Hanım gözlüğü çıkarıyor. Katlıyor. “Kilyos” diyor. “Ben onu Kilyos’a götürürdüm. Yedi yaşında. Kumdan kale yapardı. Hep yıkılırdı. Ağlamazdı. Yenisini yapardı.” Bir şey daha demiyor.', 'kilyos_begum'],
+      [N, 'Telefonun titriyor. Kilyos’taki büfeci. “Abla, Can Bey yine burada. Şezlongda. Telefonla kendini çekiyor, İzmir yazıyor. Benim tabelam arkasında görünüyor, haberi yok. Kokteyl on beş oldu.”', 'bufe_numara'],
       [N, 'Pastaneden bir garson çıkıyor. Elinde bir tepsi. İki tane kedi dili bisküvi. “Müessesenin ikramı” diyor. “Sultan için dua ediyoruz.” Begüm Hanım bisküviyi alıyor. Yemiyor. Çantasına koyuyor. Sultan’a.']],
       next: 'f1' },
 

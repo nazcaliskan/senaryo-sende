@@ -192,6 +192,7 @@ export const bolum8 = {
       [N, 'Tolga kargo formunun fotoğrafını büyütüyor. “Uçak yok” diyor. “Can henüz bilmiyor. Bilince kediyi karadan taşıyamaz. Tekneyle taşır. Bu gece. Ağızdan çıkacak.”', 'alici_foto'],
       [N, 'Tolga defterine bakıyor. “Kilyos’taki büfe, Hilton’daki kahvaltı, Kilyos 3 şamandırası. Can bu üç gün Boğaz’ın ağzından hiç ayrılmamış. İzmir yalan. Bunu mahkemede söyletirim.”', 'kilyos_tolga'],
       [N, 'Begüm Hanım bir köşede. Elinde Can’ın Instagram hikâyesi, ekran görüntüsü, kendi çekmiş. “Kilyos” diyor. “Benim götürdüğüm yer. Oradan saklanıyor benden. Oradan.”', 'kilyos_begum'],
+      [N, 'Kilyos’taki büfecinin sözünü anlatıyorsun. Şans adlı bir tekne. Gece yarısı, Anadolu tarafına. Tolga haritaya bir ok çiziyor. Kilyos’tan Anadolu Feneri’ne. “Kedi karadan değil, denizden gidip geliyor” diyor. “Bu gece de denizden gidecek.”', 'bufe_ode'],
       [N, 'Dr. Ali çantasını kontrol ediyor. Bir sakinleştirici. Bir taşıma çantası. Bir battaniye. Bir de bir kutu Japon maması.'],
       [N, 'Herkes sana bakıyor. Sen nerede olacaksın? Vapurda, çantayla, Can’ın karşısında? Yoksa karantinada, kapı 3’ün önünde, Sultan’ın kafesinin karşısında?']],
       ipucu: 'Bu gece iki yer var. Seçtiğin yer, Sultan’ı ilk kimin göreceğini belirler.',
