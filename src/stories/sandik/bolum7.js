@@ -8,6 +8,7 @@ import { N } from '../_ortak.js';
 //   konusma_baba / konusma_deniz         güvertede kim konuşacak
 //   rusvet_red / rusvet_kayit / rusvet_al   Murat'ın baklava kutusu (kayit: delil ses)
 //   ittifak_evet / ittifak_hayir         Deniz'in teklifi
+// Ek (Aralık 2026): vapur büfecisi ve pul biber, Semih'in iskele direği, Paşa'nın turu (iki tarafın sucuğu), afiş çocuklarının kareli defter anketi.
 
 export const cast = {};
 
@@ -20,6 +21,7 @@ export const bolum7 = {
       [N, 'Baban vapura bakıyor. Gözleri parlıyor. Kırk yıl vapurla işe gitti. Hiç güverteye çıkmadı. Hep salonda, mektupları ayırırdı.'],
       [N, 'Annen bir tepsi gözlemeyle. Üç tepsi. Bir de bir tencere ayran. “Vapurda aç kalınmaz” diyor.'],
       [N, 'Yüz kişi biniyor. İki yüz. Hayriye Teyze bastonuyla. Kahveci Rıza Abi. Papaz. İmam. Fırıncı Hamdi. Semih, telefonu bir sopaya bağlı.'],
+      [N, 'Semih iskelenin direğine tırmanmış, telefonunu tutuyor. “Abi geniş açı lazım” diye bağırıyor. Bir iskele memuru aşağıdan bağırıyor: “İn oradan!” Semih iniyor. Ama geniş açıyı almış.'],
       [N, 'Vapur düdük çalıyor. Kalkıyor.']],
       next: 'g0b' },
 
@@ -31,6 +33,15 @@ export const bolum7 = {
       ['hayriye', 'Köpek binerse ben de binerim. Bülbül köpeği sevmez ama vapuru da sevmez. İkisini birden sevmezse belki birini sever.'],
       [N, 'Paşa vapura biniyor. Herkesten önce. Güvertenin ortasına uzanıyor. Kimse oraya basmıyor. Bir sahne doğuyor. Paşa’nın etrafında.'],
       [N, 'Necati amca kalabalığın arasında. Elinde bir pankart. Kocaman harflerle: “YAZILAR BÜYÜSÜN.” Harfler o kadar büyük ki pankartta iki kelime ancak sığmış.', 'telefon_tamir']],
+      next: 'g0c' },
+
+    g0c: { set: 'vapur', on: ['nuran'], tepki: [{ satir: 3, secenekler: [{ t: 'Anne, sen bir efsanesin!', y: 1, ifade: 'kahkaha', cevap: 'Efsane değil, gözlemeci.' }, { t: '(tepsiyi taşı)', y: 0 }, { t: 'Adamın işi ama bu.', y: -1, ifade: 'kizgin', cevap: 'Gözleme herkesin işi.' }] }], lines: [
+      [N, 'Vapurun alt salonu. Çay ocağı. Büfeci bir adam, beyaz önlüklü, bıyıklı. Tezgâhında tost, simit, kek. Annen üç tepsi gözlemeyle salona giriyor. Büfecinin bıyığı bir milim kalkıyor.'],
+      [N, '“Hanımefendi” diyor büfeci. “Burada yiyecek satışı benim.” Annen gülümsüyor. “Satmıyorum” diyor. “Dağıtıyorum. Bedava.” Büfecinin bıyığı bir milim daha kalkıyor. Tostları bir kenara itiyor.'],
+      [N, 'Yolcular gözlemeye dalıyor. Tostlara kimse bakmıyor. Büfeci tezgâhın arkasında kollarını kavuşturmuş. Annen bir gözlemeyi kâğıda sarıp ona uzatıyor. Büfeci bir süre bakıyor. Sonra alıyor. Bir ısırık.'],
+      ['nuran', 'Peynirli. Maydanozlu. Bir de biraz pul biber. Tostuna koy, yarın satışın iki katı olur. Bunu kimseye söylemedim. Sana söylüyorum. Rakip değiliz.'],
+      [N, 'Büfeci çiğnemeyi bırakıyor. Annene bakıyor. Sonra tostlarına. Sonra bir kalem çıkarıyor, peçeteye yazıyor: “Pul biber.” Peçeteyi göğüs cebine koyuyor. Bir tarif gibi değil. Bir hazine gibi.'],
+      [N, 'Vapur iskeleden ayrılıyor. Büfeci çayları dağıtmaya başlıyor. Bedava. Tabelasında “Çay 15 TL” yazıyor. Kimse sormuyor. Annen tepsiyi kaldırıp güverteye çıkıyor. Arkasında bir çaycı, bir tepsi çay.']],
       next: 'g1' },
 
     g1: { set: 'vapur_guverte', on: ['deniz', 'tahsin'], lines: [
@@ -132,6 +143,14 @@ export const bolum7 = {
       [N, 'Hayriye Teyze bastonuyla en son iniyor. Bülbül kucağında, deniz tutmuş. “Bir daha vapura binmem” diyor. Sonra: “Gelecek hafta yine var mı?”'],
       [N, 'Annen boş tepsileri topluyor. Üç tepsi, yüz yirmi gözleme. Bir Japon turistin bıraktığı bir kartpostal tepsinin üstünde. Japonca. Altına İngilizce: “Thank you, mother of the candidate.”'],
       ['semih', 'Deniz abla iskelenin ucunda. Seni bekliyor galiba. Ya da martıları.']],
+      next: 'g2v' },
+
+    g2v: { set: 'sokak', on: ['semih'], tepki: [{ satir: 2, secenekler: [{ t: 'Paşa da seçmen!', y: 1, ifade: 'kahkaha', cevap: 'Kırk ikinci hayalet!' }, { t: '(Paşa’yı sev)', y: 0 }, { t: 'Köpek oy vermez.', y: -1, ifade: 'saskin', cevap: 'Ama oy toplar abi.' }] }], lines: [
+      [N, 'İskeleden eve yürüyüş. Paşa önde. Kangal, iri, vakur. Vapurdan inince eve gitmemiş. Sizin peşinize takılmış. Her köşede durup bekliyor. Bir koruma gibi.'],
+      [N, 'Bir kapı açılıyor. Bir teyze Paşa’yı görüyor. “Paşa, sen de mi Tahsinci oldun?” Paşa kuyruğunu bir kere sallıyor. Teyze kapıyı kapatıyor. Sonra yeniden açıyor. “Ben de” diyor. Kapatıyor.'],
+      ['semih', 'Abi bu köpek yürüdüğü her sokakta oy topluyor. Ben bunu çekiyorum. Bir dakikalık video. Adı “Paşa’nın Turu.” Siyaset bilimine katkı.'],
+      [N, 'Paşa bakkalın önünde duruyor. Cevdet’in kapısında. Oturuyor. Kımıldamıyor. İçeriden Cevdet’in sesi geliyor: “Paşa! Yine mi sen? Al, sucuk.” Bir parça sucuk kapıdan uzanıyor. Paşa alıyor. Sonra kalkıp yine sizin peşinize takılıyor.'],
+      [N, 'Semih kamerayı indiriyor. “Abi” diyor, “bu köpek iki tarafla da çalışıyor.” “Köpek bu” diyorsun. “Sucuk verenle.” Semih ciddi ciddi not alıyor.']],
       next: 'g2y' },
 
     g2y: { set: 'kuzguncuk', on: ['tahsin', 'nuran'], tepki: [{ satir: 3, secenekler: [{ t: 'Baba, efsaneydin!', y: 1, ifade: 'kahkaha', cevap: 'Efsane değil. Ses kısıldı ama.' }, { t: '(gözleme uzat)', y: 0 }, { t: 'Biraz abarttın baba.', y: -1, cevap: 'Rüzgâr abarttı.' }] }], lines: [
@@ -141,7 +160,9 @@ export const bolum7 = {
       ['tahsin', 'Kırk yıl o vapura bindim. Hep alt salonda oturdum. Bugün güverteye çıktım. Boğaz bu kadar büyük müymüş?'],
       [N, 'Annen kapının yanında duruyor. Montuna bakıyor. Montunun altından bir kutu köşesi. Baklava kutusu. Annen bir şey demiyor. Ama bakışı kutuda kalıyor.', 'rusvet_al'],
       [N, 'Annen telefonuna bakıyor. Bir sesli mesaj. Senden. Açmıyor. Hiç açmaz. Telefonu önlüğünün cebine koyuyor. “Sonra” diyor. Sonra hiç gelmez.', 'rusvet_kayit'],
-      ['nuran', 'Deniz iskelede. Seni soruyor. Git. Ama yemeğe gel. Bu evde yemeğe gelmeyen küser.']],
+      ['nuran', 'Deniz iskelede. Seni soruyor. Git. Ama yemeğe gel. Bu evde yemeğe gelmeyen küser.'],
+      [N, 'Balkonun altından bir ses. Komşu çocuğu. “Tahsin Amca! Vapurdaki sen miydin?” Baban kısık sesiyle “Bendim” diyor. Çocuk bağırıyor: “Annem sana oy verecek! Babam vermeyecek! Ama annem kazanır, hep kazanır!”'],
+      [N, 'Baban gülüyor. Sesi çıkmıyor, sadece omuzları sallanıyor. Annen ayranın son yudumunu ona uzatıyor. “İç” diyor. “Yarın da konuşacaksın. Sesini benden ödünç alamazsın.”']],
       next: 'g2w' },
 
     g2w: { set: 'iskele', on: [], lines: [
@@ -170,6 +191,14 @@ export const bolum7 = {
       ['deniz', 'Gözleme. Yarın sabah. Annene de söyleyeceğim. Annen beni sever mi sence?', 'ittifak_evet'],
       [N, 'Deniz başını sallıyor. “Haklısın” diyor. “Babanın kendi zaferi olsun. Ben kendi yarışımı koşarım.” Ayakkabılarını giyiyor. Gidiyor. Bir kere dönüp bakıyor.', 'ittifak_hayir'],
       [N, 'Çekiç sesi devam ediyor. Bostana yürüyorsun.']],
+      next: 'g3d' },
+
+    g3d: { set: 'sokak', mood: 'gece', on: [], lines: [
+      [N, 'Merdivenli sokak. Bir basamakta üç çocuk. Afiş ekibi. Müdür çocuk telefonuna bakıyor, yüzü mavi ışıkta. “Vapur videosu” diyor. “Yüz bin izlenme. Ama yorumların yarısı yunus hakkında.”'],
+      [N, 'İkinci çocuk bir defter açıyor. Kareli, okul defteri. “Anket yaptık” diyor. “Bütün sokak. Kapı kapı. Bir sınıf ödevi gibi.” Defterde çetele. Tahsin, Cevdet, Deniz. Çeteleler birbirine yakın. Çok yakın.'],
+      [N, 'Müdür çocuk defterin bir sütununu gösteriyor. Başlığı: “Deniz + Tahsin.” Altında çetele yok. Boş. “Bunu sormadık” diyor. “Böyle bir şey var mı?” Sana bakıyor. Üç çocuk sana bakıyor.', 'ittifak_evet'],
+      [N, 'Müdür çocuk defteri kapatıyor. “Abi, Deniz abla iskelede ağlıyor muydu?” diyor. “Hayır” diyorsun. “Rüzgâr” diyor çocuk. “Rüzgâr herkesi ağlatır. Öğretmenimiz öyle diyor.”', 'ittifak_hayir'],
+      [N, 'Üçüncü çocuk, en küçüğü, cebinden bir şey çıkarıyor. Bir kehribar tane değil. Bir şeker. Naneli. Sana uzatıyor. “Seçimden önce boğaz açılsın diye” diyor. “Babana ver. Sesi kısılmış. Videoda duydum.”']],
       next: 'g3c' },
 
     g3c: { set: 'sokak', mood: 'gece', on: ['cevdet'], lines: [
