@@ -184,8 +184,16 @@ export const bolum7 = {
       [N, 'Füsun Hanım bir menekşenin yaprağını siliyor. Parmağıyla. Yavaşça. Sonra sana bakıyor.'],
       ['fusun', 'Kızım Almanya’ya döndü. Giderken bana bir şey dedi. “Anne, bir daha bir şey olursa önce bana söyle.” Ben de ona dedim ki “Önce Sabahat’a söylerim.” Dokuz yıl rakip olduk. Bir haftada.'],
       [N, 'Füsun Hanım cümlesini bitirmiyor. Sabahat Teyze de bitirmiyor. İkisi birden kurabiyeye uzanıyor. Aynı kurabiyeye. İkisi de çekiyor. Kurabiye ikiye bölünüyor.']],
-      next: 'g6' },
+      next: 'g5b' },
 
+    g5b: { set: 'apartman', mood: 'gece', on: ['kuzey'], tepki: [{ satir: 2, secenekler: [{ t: 'Tek kol yeter.', y: 1, ifade: 'gulumse', cevap: 'Yeter. Öbürü de sende.' }, { t: '(basamağa otur)', y: 0 }, { t: 'Dinlen biraz Kuzey.', y: -1, cevap: 'Perşembeden sonra.' }] }], lines: [
+      [N, 'Gece on bir. Huzur Apartmanı’nın merdiveni. Otomatik ışık her otuz saniyede bir sönüyor. Kuzey her seferinde sağlam koluyla düğmeye uzanıyor.'],
+      [N, 'İkinci katla üçüncü katın arası. Bir basamak. Kuzey oturuyor. Sen de yanına. Işık sönüyor. Bu sefer kimse uzanmıyor.'],
+      ['kuzey', 'Perşembe sen bir yerde olacaksın, ben bir yerde. Babaannem bir salonda. Füsun Hanım bir mutfakta. Hepimiz bir yerde. Sette buna “tek çekim” derler. Kesmeden, bir kerede. Hata yaparsan baştan.'],
+      [N, 'Karanlıkta Kuzey’in nefesi. Sardunya kokusu. Bir kapının arkasında bir televizyon, bir dizi, birileri birbirine bağırıyor.'],
+      ['kuzey', 'Bu bir haftada bir şey fark ettim. Gölgeleri kovalamaktan yoruldum. Bazen bir gölgenin yanında durmak lazım. Söndürmeden. Sadece yanında.'],
+      [N, 'Işık yanıyor. Üst kattan biri düğmeye basmış. Sabahat Teyze merdivenin başında, mor hırkasıyla, elinde iki bardak ıhlamur. “Uyumadan için” diyor. “Perşembe uzun bir gün.” Kapısını kapatıyor. Kapalı kapının arkasında bir gülüş.']],
+      next: 'g6' },
     g6: { set: 'ev', mood: 'gece', on: [], son: true, lines: [
       [N, 'Gece yarısı. Evin. Mutfak masasında bir zarf. Bir sözleşme taslağı. Bölge takım lideri. İki kat maaş. Senin adın kalın harflerle.', 'serkan_kabul'],
       [N, 'Gece yarısı. Evin. Mutfak masasında bir pırasa. Metrobüsteki teyzenin pırasası. Çorba yapmadın. Yorgunsun.', '!serkan_kabul'],

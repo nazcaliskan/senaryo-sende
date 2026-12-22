@@ -174,8 +174,15 @@ export const bolum9 = {
       [N, 'Tayfun duvara yaslanmış, çantayı hâlâ iki eliyle tutuyor. Bir polis çantayı nazikçe alıyor. Tayfun bırakıyor. Sonra yere oturuyor. Dizini tutuyor. Gülüyor, ağlarken.', 'tayfun_rustem'],
       [N, 'Tayfun duvara yaslanmış. Bir polis çantayı nazikçe alıyor. Tayfun bırakıyor. Cebinden mavi kartı çıkarıp bakıyor. Kendi fotoğrafına. Sonra cebine geri koyuyor.', 'tayfun_kart'],
       [N, 'Tayfun duvara yaslanmış. Bir polis çantayı nazikçe alıyor. Tayfun yerdeki poğaça poşetini topluyor. Poğaçalar ezilmiş. “Annem kızacak” diyor. Kızmayacak.', 'tayfun_anne']],
-      next: 'i5' },
+      next: 'i4b' },
 
+    i4b: { set: 'mahzen', mood: 'gergin', on: ['cuneyt', 'rustem'], lines: [
+      [N, 'Merdivenin başında Cüneyt Bey bir an duruyor. Kelepçeli. İki polisin arasında. Dönüp sana bakıyor.'],
+      ['cuneyt', 'Bir şey soracağım. Kayıt dışı. Bekleme müziğinden mi anladınız? Dört nota? Hıçkırık? Ben o hıçkırığı hiç duymadım. Yıllarca dinledim, duymadım.'],
+      [N, 'Ona cevap vermiyorsun. Ama Rüstem veriyor. Bıyığının altından, yorgun.'],
+      ['rustem', 'Bir mandalinadan anladılar. Bir çantadan. Bir teyzenin defterinden. Bir kanaryadan. Bir kaktüsten. Bir hıçkırıktan da. Hepsinden. Sen tek bir şeye bakıyordun, onlar her şeye.'],
+      [N, 'Cüneyt Bey bir an düşünüyor. Sonra gülümsüyor. Kibar. “Annem de öyleydi” diyor. “Her şeye bakardı. Bir tek sesin sahibine bakmadı.” Merdivenden çıkıyor. Yukarıdan bir oyun havası. Sesi davulun altında kayboluyor.']],
+      next: 'i5' },
     i5: { set: 'gazino', on: ['kuzey', 'duru', 'sabahat', 'fusun'], lines: [
       [N, 'Saat on. Altın Saray. Yukarıda düğün sürüyor. Orkestra bir oyun havası çalıyor. Kimse bodrumda ne olduğunu bilmiyor. Ya da biliyor ve oynamaya devam ediyor.'],
       [N, 'Salonun kapısı açılıyor. Mor bir hırka. Bembeyaz bir topuz. Sabahat Teyze. Arkasında lacivert bir elbise. Füsun Hanım. Arkalarında on kadın. Nermin, Saadet, Neriman, Nesrin. Bir taksi konvoyuyla gelmişler.'],

@@ -156,8 +156,16 @@ export const bolum8 = {
       [N, 'Sahnenin yanında bir pano. Bu akşamın düğünü. İki isim, bir kalp, bir tarih. Bugün. Saat yedi. Yüz yirmi davetli. Bir gelin, bir damat. Bir de altın takılacak. Takı töreni saat dokuz.'],
       [N, 'Takı töreni. Bir düğün salonunda herkes altın taşır. Bir dolandırıcı için bundan güzel bir saklanma yeri olmaz. Bir kese daha, bir zarf daha, kimse sormaz.'],
       [N, 'Mutfak kapısının yanında aşağı inen bir merdiven. Merdivenin başında bir zincir, zincirde bir levha: “Personel.” Kuzey’in dediği kör nokta. Işık düşmüyor.']],
-      next: 'h5' },
+      next: 'h4c' },
 
+    h4c: { set: 'apartman', on: ['tayfun'], lines: [
+      [N, 'Karşıdaki apartmanın kapısı aralık. Tayfun bir an duruyor. Sonra içeri giriyor. Merdivenleri çıkıyor. Sen aşağıda, girişte, kapının yanında bekliyorsun.'],
+      [N, 'Üçüncü kat. Bir kapı açılıyor. Bir kadın sesi. Yükselmiyor. Alçalıyor. Bir şey soruyor. Tayfun bir şey söylüyor. Kısa.'],
+      [N, 'Bir sessizlik. Uzun. Sonra kadının sesi: “Yemek yedin mi?” Tayfun’un cevabı duyulmuyor. Bir kapı kapanıyor. Yavaşça.'],
+      [N, 'Beş dakika sonra Tayfun iniyor. Elinde bir sefer tası. Üç katlı, alüminyum, kapağı bir lastikle bağlı. Yüzü ıslak. Gülüyor.'],
+      ['tayfun', 'Annem dolma koymuş. Bodruma ineceğim, bir dolandırıcıyı tutacağım, annem dolma koymuş. Bir de kâğıt. “Akşama gel.” Akşama geleceğim. Bodrumdan sonra.'],
+      [N, 'Tayfun sefer tasını Kuzey’in poşetine koyuyor, takım elbiselerin yanına. Kuzey bakıyor. Bir şey demiyor. Poşetin ağzını kapatıyor, dikkatle. Dolma dökülmesin.']],
+      next: 'h5' },
     h5: { set: 'sokak', on: ['kuzey', 'duru'], tepki: [{ satir: 3, secenekler: [{ t: 'İkiniz de haklısınız.', y: 1, ifade: 'gulumse', cevap: 'Diplomasi! Plazadan kalma!' }, { t: '(askılara bak)', y: 0 }, { t: 'Ben kendim seçerim.', y: -1, cevap: 'Tabii. Tabii ki.' }] }], lines: [
       [N, 'Akşam altı. Salonun arka sokağında Rüstem’in gri arabası. Yanında bir minibüs, beyaz, üstünde bir çiçekçi logosu. Çiçekçi değil.'],
       [N, 'Duru bir taksiden iniyor. Kulaklığı hâlâ boynunda. Sabahat Teyze’nin salonundan geliyor. “Yüz yirmi bir çağrı” diyor. “Hepsi oyalandı. Hiç kimse para vermedi. Hiç kimse. Yüz yirmi bir.”'],

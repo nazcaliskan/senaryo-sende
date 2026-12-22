@@ -106,6 +106,14 @@ export const bolum10 = {
       [N, 'Simitçi aynı simitçi. Midyeci aynı midyeci. Saksafoncu aynı saksafoncu, aynı kötülükte. Kuzey saksafoncunun şapkasına bir yirmilik atıyor. “Gerçek bir saksafoncu” diyor. “Kötü ama gerçek.”'],
       [N, 'Yeldeğirmeni’ne yürüyorsunuz. Duvarlarda grafitiler. Balina, kedi, dev göz. Göz bu sefer seni izlemiyor gibi. Sadece bakıyor.'],
       [N, 'Huzur Apartmanı. Kapının üstünde mermer bir levha: “Huzur Apartmanı · 1968.” Altındaki sprey yazının üstüne biri bir kâğıt yapıştırmış. Sabahat Teyze’nin el yazısıyla: “Huzur var. Ama zile üç kısa, bir uzun.”']],
+      next: 'j5a' },
+
+    j5a: { set: 'apartman', on: ['fusun'], lines: [
+      [N, 'Huzur Apartmanı’nın merdiveni. Sardunya kokusu. İkinci kat. Füsun Hanım’ın kapısı açık. Kapının önünde yirmi saksı menekşe, merdivene dizilmiş. “Güneş alsınlar” diyor. “Bugün bayram.”'],
+      ['fusun', 'Üç kısa, bir uzun. Şifreyi öğrendim. Sabahat söyledi. Dokuz yılda ilk defa. Şimdi ben de kullanıyorum. Kendi kapıma bile.'],
+      [N, 'Füsun Hanım Kuzey’in koluna bakıyor. Sonra Duru’nun saçına. Sonra senin atkına. Atkının ucundaki mavi boncuğa. Bir an duruyor. Bir şey biliyor.'],
+      [N, '“Gizli dikiş” diyor. “Sabahat bana hiç dikmedi.” Sonra gülüyor. “Diksin. Bel seksen iki.” Kapısını kapatmadan merdiveni çıkıyor, önünüzden.'],
+      [N, 'Üçüncü kat. Kapının üstünde pirinç bir zil. Yanındaki kâğıt değişmiş. “Dikiş alınmaz” yok. “Kimseye açmıyorum” yok. Yeni bir kâğıt: “Altın günü. İçeri gel.”']],
       next: 'j5' },
     j5: { set: 'ev', on: ['sabahat', 'fusun', 'kuzey', 'duru'], lines: [
       [N, 'Akşam yedi. Huzur Apartmanı, üçüncü kat. Gerçek altın günü. On iki kadın, on iki fincan, otuz altı börek. Bir de Kuzey, Duru ve sen.'],
