@@ -34,3 +34,9 @@ anahtar (arka kapının yedek anahtarı yalnızca Hikmet'te), madde7 (kontrattak
 ## Sonlar
 e_esnaf (klasik: dükkânı mahalle hisseleriyle satın alırsın) · e_melis · e_kerem (klasik, kalp) · e_tuncay (komik: Tuncay'la birleşme)
 · e_franchise (karanlık: TostLab'e satarsın) · e_plaza (sapma: plazaya dönersin, dükkân Emre'nin) · e_kamyon (buruk: dükkân gider, tost kamyonu)
+
+## Genişletme notu (7-10. bölümler)
+7. bölümde festivalde Sevgül Teyze yayında, elektrik panosunun fotoğrafını çeken turuncu askılı yabancı (8. bölümde Ozan'ın “benim yerime gelen”i),
+dolmuşla hastaneye tost. 8. bölümde Şükrü Hoca'nın dört aylık veresiyesi, avlu kilidi takılamıyor (ozan_dinle) ve jeneratör denemesi. 9. bölümde
+Bomonti asansörü ve lobi, noterde randevu ve “ıslak imza” (Melis'in dolma kalemi 10. bölümde masaya konur). 10. bölümde adliye girişinde tabure ve
+emanet dolapları (sucuk yedi, hoparlör sekiz), kestirme yolda TostLab kuryesinin başparmağı, noterin kapısında Hikmet Bey'in torunuyla görüntülü arama.

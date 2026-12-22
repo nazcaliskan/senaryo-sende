@@ -44,3 +44,13 @@ Yiğit hesabın sahibini bulur) · 5 Kar Tatili (kar fırtınası, merdiven boş
 · 10 Sıcak Su (defterin son sayfası: “Kombiler susunca dinle”; son seçim).
 Son koşulları: e_ceren ceren>=4 · e_arda arda>=4 · e_kanal ceren>=3 · e_kalem kitap_evet · e_selin selin>=4 · e_soguk yalnız heyet_disari
 yolunda · e_sicak her zaman açık.
+
+## Genişletme notu (5-10. bölümler)
+Yeni ara sahneler ve geri dönen kararlar: 5. bölümde `selin_kar_ara` / `selin_kar_sessiz` (sabah merdivende Selin'in mesajı; 5. bölüm sonunda ve
+6. bölümde kafede geri döner), kahvecide @KiraciGunlugu bildirimi, kayıp kedi Paşa çello kutusunda, kardan adam usta. 6. bölümde IsıPlus bayisinin
+“IsiPlus_Misafir · şifre yok” çıkartması (sahte şikâyetlerin IP'sine ipucu), sağlam anakartlı amca, Nadir Bey'in sesli mesajı ve annenin dantel
+örtülü kombisi. 7. bölümde `neden_gercek` / `neden_espri` (Ceren biliyorsa) ve `bul_soz` / `bul_kac` (bilmiyorsa) kahvecide; Hatice Teyze'nin
+albümü ve terliği; Kemal Usta'nın defterinde Bülent'in babası ve Nadir Bey (2003). 8. bölümde bakkalın gazetesi, Bülent Abi'nin panosu, Arda'nın
+iki siyah gömleği, dükkânda tanık listesi ve ütü, Maçka'da Yiğit'in kravatı. 9. bölümde Bülent Abi'nin tanıklığı, Kaan'ın on beş yıllık fotokopileri
+(yalnız kaan_yuz / kaan_affet), köşedeki kahvecide zafer çayı. 10. bölümde yeni kombinin kutusu, kuyruk ve Hatice Teyze'nin terliği, yeni defterin
+ilk satırı, Yiğit'in “Daire 3” contalı anahtarlığı; heyet_disari yolunda Ceren yeni defteri sensiz açar (j1 → j2s).
