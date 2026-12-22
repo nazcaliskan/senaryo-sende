@@ -28,7 +28,8 @@ const BAS = {
   gece: [['feride', 'endiseli'], ['kerem', 'notr']],
   firar: [['nebahat', 'gulumse'], ['husnu', 'gulumse']],
   aidat: [['gulseren', 'saskin'], ['ferruh', 'notr']],
-  dukkan: [['riza', 'gulumse'], ['tuncay', 'kahkaha']]
+  dukkan: [['riza', 'gulumse'], ['tuncay', 'kahkaha']],
+  kombi: [['ceren', 'gulumse'], ['arda', 'saskin']]
 };
 
 // Mekân ışıkları: [üst, orta, alt, bokeh renkleri]

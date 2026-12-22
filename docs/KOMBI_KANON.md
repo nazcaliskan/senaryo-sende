@@ -1,0 +1,46 @@
+# Aşk-ı Kombi · kanon (id: kombi)
+
+Romantik komedi · kış. 10 bölüm. Mekânlar: ev (Cihangir'deki kiralık dairen), apartman (merdiven boşluğu, kazan dairesi yok; her dairede
+kombi), sokak (Cihangir yokuşları, kar/yağmur, gece), kafe (köşedeki kahveci), ofis (IsıPlus bayisi, kombi fuarı), resmi_daire (tüketici
+hakem heyeti).
+
+## Olay
+Ocak, İstanbul'un en soğuk gecesi. Serbest metin yazarısın; bir de kimsenin bilmediği, 400 bin takipçili anonim bir hesabın var:
+@KiraciGunlugu. Ev sahiplerini, ustaları, apartman hayatını tiye alıyorsun. Sekiz ay önce bir video paylaştın: kombi tamirine gelen kadın
+bir usta kombiyle tartışıyor, başlık “Babasının dükkânını kızı batırıyor.” Video patladı. Usta Kemal Isı'nın müşterileri yarıya düştü.
+O usta Ceren. Şimdi senin kombin öldü ve yetkili servis dokuz gün sonraya randevu veriyor. Kapına gelen bağımsız usta: Ceren.
+Ceren'in çırağı Yiğit, hesabın en büyük hayranı. Arkadaşın Selin hesabın şifresini biliyor, ona marka anlaşması getiriyor: yetkili
+servis zinciri IsıPlus, “bağımsız ustalara güvenmeyin” paylaşımı için 200 bin lira.
+Üst kattaki komşu Arda çellist; peteği sızdırıp tavanını ıslatıyor, geceleri hep aynı parçayı çalıyor.
+Ev sahibi Nadir Bey Antalya'da; yalnızca sesli mesajla konuşur, “kombi kiracıya aittir” der (değildir).
+IsıPlus'ın satış müdürü Kaan Bey: gereksiz kombi değişimleri satıyor; Usta Kemal (Ceren'in babası) bunu yıllar önce defterine yazmış.
+
+## Karakterler
+- ceren: Ceren Usta, 31, bağımsız kombi ustası. Kısa saç, iş tulumu, alet çantası; hazırcevap, gururlu, babasının dükkânını yaşatıyor. Kalp.
+- arda: Arda, 33, üst kat komşusu, çellist; dağınık, nazik, sakar; geceleri tek bir parçayı yarıda keser. Kalp.
+- selin: Selin, 30, en yakın arkadaşın, fenomen menajeri; hırslı, sevgi dolu, sınır tanımaz. Güven.
+- yigit: Çırak Yiğit, 19, Ceren'in çırağı; @KiraciGunlugu hayranı, meraklı, saf. Güven.
+- nadir: Nadir Bey, 70, ev sahibi, Antalya'da; sesli mesajlar, atasözleri, cimri.
+- bulent: Yönetici Bülent Abi, 55; komplo teorileri, her şeyi “doğalgaz şirketi”ne bağlar.
+- kaan: Kaan Bey, 45, IsıPlus satış müdürü; parlak takım, beyaz dişler, “yetkili” kelimesini çok sever.
+- anne: Annen, 58, İzmir'den görüntülü arar; kombi konusunda uzmandır (değildir).
+
+## Ölçerler
+ceren, arda (kalp); selin, yigit, hesap (güven; hesap = “Takipçilerin”).
+
+## Deliller
+defter (Usta Kemal'in defteri), fatura (IsıPlus'ın gereksiz parça faturası), kayit (Kaan'ın ses kaydı), sikayet (sahte şikâyetler tek IP'den).
+
+## Sonlar
+e_ceren · e_arda (klasik, kalp) · e_kalem (sapma: hesabı kapatıp kendi adınla yazarsın) · e_kanal (komik: Ceren'le “Kombi & Kalem”)
+· e_soguk (karanlık: herkes gider, hesap kalır) · e_selin (buruk: Selin'le ajans, hesap büyür, ilişkiler küser) · e_sicak (klasik: herkes barışır, apartman ısınır)
+
+## Bölümler
+1 Kombi Öldü · 2 Ev Sahibi Antalya’da · 3 Petek Temizliği · 4 Gaz Kokusu (Kaan'ın servisi rakoru gevşek bırakır; Ceren binayı kurtarır,
+Yiğit hesabın sahibini bulur) · 5 Kar Tatili (kar fırtınası, merdiven boşluğunda mum ışığında konser; Selin şifreyle IsıPlus reklamını atar)
+· 6 Merdiven Altı (itiraf fırsatı, Selin'le hesaplaşma, otuz sahte şikâyet → IsıPlus bayisinin misafir Wi-Fi'si) · 7 Usta Kemal’in Defteri
+(yirmi üç kırmızı adres, Kaan'ın çıraklık fotoğrafı, Hatice Teyze tanık) · 8 Maske (ihtarname, kitap teklifi, Arda'nın konseri, annen)
+· 9 Hakem Heyeti (adınla mı gireceksin; delil zinciri; Kaan “Usta, yanlış yaptım”; Nadir Bey Antalya'dan gelir; Viyana teklifi)
+· 10 Sıcak Su (defterin son sayfası: “Kombiler susunca dinle”; son seçim).
+Son koşulları: e_ceren ceren>=4 · e_arda arda>=4 · e_kanal ceren>=3 · e_kalem kitap_evet · e_selin selin>=4 · e_soguk yalnız heyet_disari
+yolunda · e_sicak her zaman açık.
