@@ -8,6 +8,8 @@ import { N } from '../_ortak.js';
 //   nihat_affet / nihat_tolga / nihat_begum     uşağın itirafından sonra
 //   para_gercek / para_sahte                    fidye çantası
 //   gorev_vapur / gorev_karantina               bu gece sen nerede olacaksın
+//   reis_lamba / reis_motor                     Hasan Reis: kırmızı teknenin pruvasına gaz lambası mı, gece Boğaz'ın ağzında motor mu (9-10'da döner)
+// Okunan (yeni): necmi_anlas / necmi_polis, alici_iz / alici_foto, kilyos_tolga / kilyos_begum, kar_yem. Yan: Necmi'nin kiralık kedi defteri, Hasan Reis'in yün kazağı (Sultan yavruyken), Nihat'ın zarfı ('Döndüm, yırtarım').
 
 export const cast = {};
 
@@ -19,13 +21,24 @@ export const bolum8 = {
       [N, 'Necmi yolun kenarında bekliyor. Kasketi elinde. “Ben attım mesajı” diyor. “Sabah balığa çıktım. Kayalarda bir adam. Takım elbiseli. Eldivenin teki taşta. Öbürü elinde.”'],
       [N, 'Necmi önden yürüyor. Kayalar. Dalgalar. Islak taşlar. Barınağın arkası. Eski kırmızı teknenin yanı.'],
       [N, 'Teknenin gölgesinde biri oturuyor. Sırtını tekneye vermiş. Siyah takım, ıslak. Bir ayakkabısı yok. Ayak bileği şiş. Saçları dağınık. Nihat Bey. İlk defa saçları dağınık.']],
+      next: 'h0a' },
+
+    h0a: { set: 'sokak', on: ['necmi'], tepki: [{ satir: 3, secenekler: [{ t: 'Kiralık kedi ne ya!', y: 1, ifade: 'kahkaha', cevap: 'Sektör bu, sektör!' }, { t: '(telefona bak)', y: 0 }, { t: 'Utanmıyor musun?', y: -1, ifade: 'utangac', cevap: 'Utanıyorum. Ama kira var.' }] }], lines: [
+      [N, 'Necmi’nin telefonu çalıyor. Zil sesi bir miyav. Necmi açmadan önce kasketini düzeltiyor. “İş” diyor. “Kusura bakma.” Hoparlörü açık kalıyor.'],
+      [N, 'Telefondaki ses heyecanlı. “Necmi Abi, yarın klip çekimi var. Bir siyah kedi lazım. Ama uğursuz görünmesin. Bir de rap yapan bir kedi lazım. Var mı?”'],
+      [N, 'Necmi bir defter çıkarıyor. Cebinden. Kenarları kıvrık. Kediler, adlar, fiyatlar. “Siyah var” diyor. “Adı Hayri. Uğurludur. Rap yapan yok. Rap yapan kedi bu ülkede yok kardeşim. Bir tane vardı, o da Almanya’ya gitti.”'],
+      ['necmi', 'Kiralık kedi işi de bitti zaten. Herkes kendi kedisini çekiyor artık. Telefonla. Ben bu işe başladığımda bir kedinin fotoğrafı için ajans tutarlardı. Şimdi kedi kendi ajansı.'],
+      [N, 'Necmi telefonu kapatıyor. Defteri cebine koyuyor. Sonra bir an duruyor. Defteri yine çıkarıyor. Bir sayfayı yırtıyor. Sana uzatıyor. “Sultan” yazıyor üstünde. Altında: “Kiralama değil. Satış. Ben almadım.”', 'necmi_anlas'],
+      [N, 'Necmi telefonu kapatıyor. Sana bakıyor. “Polise ifade verdim ya” diyor. “Artık her kiralamada fatura kesiyorum. Kediler de vergi veriyor. Rumelifeneri’nde ilk.”', 'necmi_polis']],
       next: 'h0x' },
 
     h0x: { set: 'sariyer_sahil', on: ['necmi'], lines: [
       [N, 'Kayalara inen yol. Kaygan. Necmi önde. Kasketini tutuyor, rüzgâr. “Buradan dikkat” diyor. “Geçen yıl bir gelin düştü. Fotoğraf çekiliyordu. Benim kedilerimle.”'],
       [N, 'Bir kaya. Bir yengeç. Bir martı. Bir terlik, tek. Necmi terliği alıyor. Bakıyor. Atıyor. “Bu değil” diyor. “Yaşlı beyin ayakkabısı siyahtı. Rugan.”'],
       [N, 'Dalgalar kayalara vuruyor. Köpük. Necmi bir kayanın üstüne çıkıyor. Bakıyor. Eliyle gösteriyor. Aşağıda, teknenin gölgesinde, siyah bir şey. Bir ayakkabı. Rugan.'],
-      [N, 'Necmi aşağı iniyor. Bir genç gibi. Elli yaşında. Kedi hırsızlığı çevik tutuyor insanı.']],
+      [N, 'Necmi aşağı iniyor. Bir genç gibi. Elli yaşında. Kedi hırsızlığı çevik tutuyor insanı.'],
+      [N, 'Necmi’nin arkasından iniyorsun. Bir taş kayıyor. Necmi elini uzatıyor, seni tutuyor. Kedi hırsızının eli sıcak, kuru. “Düşme” diyor. “Bu hikâyede bir kişi düştü zaten. Yaşlı bey. Yetmiş yaşında. Ben olsam düşmezdim. Ama ben de yetmiş değilim.”'],
+      [N, 'Aşağıdan bir ses. Zayıf, ama dimdik. “Necmi Bey, lütfen bağırmayın. Ayağım kırık değil. Gururum kırık.” Necmi duruyor. Sana bakıyor. “Bu adam düşmüş de yine böyle konuşuyor” diyor. “Ben bu adama hayranım.”']],
       next: 'h1' },
 
     h1: { set: 'iskele', on: ['nihat', 'necmi'], lines: [
@@ -59,6 +72,24 @@ export const bolum8 = {
       [N, 'Hasan Reis “Yedi yıl önce de böyleydin” diyor. “Çamurun içinde, takım elbiseyle. Bir kedi için. Ben o gün sana çay verdim. Bugün de veriyorum.”'],
       [N, 'Nihat Bey çayı içiyor. Bir yudum. İki. Sonra kırmızı teknenin altına bakıyor. Kâse orada. Sabah koyduğu. Dolu. Dokunulmamış.'],
       [N, 'Necmi kasketini yerden alıyor. Silkeliyor. Takıyor. Bir şey söylemiyor. Ama kâseyi teknenin altına, biraz daha derine itiyor. Martılar görmesin. Sultan görsün.']],
+      next: 'h1d' },
+
+    h1d: { set: 'iskele', on: ['nihat', 'necmi'], lines: [
+      [N, 'Hasan Reis ağ kulübesinin kapısını sonuna kadar açıyor. İçeride ağlar, şamandıralar, bir soba. Sobanın yanında bir kutu. Karton, eski. İçinde bir yün kazak, kedi tüyüyle kaplı. Beyaz.'],
+      [N, '“Yedi yıl önce” diyor Hasan Reis. “Bir fırtına sabahı. Kırmızı teknenin altında bir yavru. Sırılsıklam. Bir gözü mavi, bir gözü sarı. Annesi yoktu. Ben bu kazağa sardım. Bu adam geldi, aldı götürdü.” Nihat Bey’i gösteriyor.'],
+      [N, 'Nihat Bey kazağa bakıyor. “O gün Hanımefendi’nin doğum günüydü” diyor. “Bir hediye arıyordum. Bir kolye bakıyordum Rumelifeneri’nde. Kolye yoktu. Kedi vardı.”'],
+      [N, 'Hasan Reis gülüyor. “Bu kedi her gece teknenin altına giderdi” diyor. “Korkunca oraya. Dalga sesi onu uyuturdu. Kedi büyür, huy büyümez.” Sonra Boğaz’a bakıyor. Kuzeye. “Bu gece fırtına yok. Ama dalga var.”'],
+      [N, 'Hasan Reis sana dönüyor. “Bir şey isteyeceksen iste evlat” diyor. “Benim bir motorum var. Bir de bu kulübenin bir lambası. İkisi aynı anda yanmaz. Akü bir tane.”']],
+      ipucu: 'Bir motor denizde bir kediyi arar; bir lamba bir kediyi eve çağırır. Akü bir tane.',
+      choices: [
+        { t: '“Lambayı yak Reis. Teknenin üstüne as. Bütün gece.”', to: 'h1e', set: 'reis_lamba', guven: { begum: +1 } },
+        { t: '“Motoru hazırla. Gece Boğaz’ın ağzında bekle.”', to: 'h1e', set: 'reis_motor', guven: { tolga: +1 } }] },
+
+    h1e: { set: 'iskele', on: ['nihat', 'necmi'], lines: [
+      [N, 'Hasan Reis bir şey demiyor. Kulübeden eski bir gaz lambası çıkarıyor. Akülü bir projektör değil, eski, camlı. “Akü de sağlam kalsın” diyor. “Bu lambayı yedi yıl önce de yakmıştım. Yavru bu ışığa gelmişti.”', 'reis_lamba'],
+      [N, 'Lambayı kırmızı teknenin pruvasına asıyor. Henüz yakmıyor. “Karanlık basınca” diyor. Nihat Bey lambaya bakıyor. Uzun. Bir şey yutkunuyor.', 'reis_lamba'],
+      [N, 'Hasan Reis motorun kapağını açıyor. Yağ. Mazot. Bir anahtar. Motor bir öksürüyor, bir öksürüyor, sonra çalışıyor. Martılar havalanıyor. “Dokuzda Boğaz’ın ağzındayım” diyor. “Fikriye’nin Rıfat’ı da orada olacak. İki yaşlı, iki tekne. Yetmez mi?”', 'reis_motor'],
+      [N, 'Necmi kasketini çıkarıyor. Hasan Reis’e bakıyor. “Reis” diyor, “ben de gelebilir miyim?” Hasan Reis bir süre ona bakıyor. Yukarıdan aşağıya. “Kedi kaçırmazsan” diyor. Necmi başını sallıyor. Ciddi. “Bu gece kaçırmam.”']],
       next: 'h2' },
 
     h2: { set: 'hastane', on: ['nihat', 'ali'], lines: [
@@ -77,6 +108,15 @@ export const bolum8 = {
       ['nihat', 'Bir şey bilmeniz lazım. Sultan Bey korkunca sağ kulağının arkası kaşınır. Oraya iki parmakla dokunursanız sakinleşir. Kimse bilmez. Begüm Hanım bile.'],
       [N, 'Dr. Ali çantasından bir kalem çıkarıyor. Eline yazıyor. Avucuna. “Sağ kulak, iki parmak.” Gösteriyor. “Unutmam artık” diyor.'],
       ['nihat', 'Bir de. Japon mamasını sevmez. Hamsiyi sever. Dolapta kavanoz. Anahtarı yeleğimin cebinde. Alın.']],
+      next: 'h2c' },
+
+    h2c: { set: 'sokak', on: ['nihat', 'ali'], tepki: [{ satir: 2, secenekler: [{ t: 'Gazla Ali, gazla!', y: 1, ifade: 'kahkaha', cevap: 'Bu araba gazı bilmez.' }, { t: '(Nihat Bey’e bak)', y: 0 }, { t: 'Yavaş sür biraz.', y: -1, ifade: 'endiseli', cevap: 'Zaten yavaş.' }] }], lines: [
+      [N, 'Barınağın minibüsü. Arkada kafes askıları, ön koltukta sen, arka koltukta Nihat Bey, ayağı bir mama çuvalının üstünde. Dr. Ali direksiyonda. Minibüs her virajda bir ses çıkarıyor. Bir inilti.'],
+      [N, 'Nihat Bey pencereden bakıyor. Bahçeköy. Orman. Sonra Sarıyer’e iniş. Elleri dizinde. Hâlâ eldivensiz. “Hanımefendi zarfı buldu mu?” diyor birden.'],
+      ['ali', 'Hangi zarf? Kimse bana zarf söylemedi. Bu hikâyede herkes bir şey biliyor, bir tek ben kedilerin ateşini biliyorum.'],
+      [N, '“Buldu” diyorsun. “Açmadı. Çantasında. Bütün gün omzunda taşıdı.” Nihat Bey bir şey söylemiyor. Gözlerini kapatıyor. Bir süre.'],
+      [N, '“Açmasın” diyor sonra. “Ben dönünce yırtarım. Dönmezsem diye yazmıştım. Döndüm.” Dr. Ali aynadan Nihat Bey’e bakıyor. Sonra sana. Minibüs bir çukura giriyor. Kafes askıları zil gibi çalıyor.'],
+      [N, 'Yalının kapısında bir kalabalık. Üç teyze, bir muhabir, bir de pizza kuryesi. Kimse pizza istememiş. Kurye yine de bekliyor. “Sultan’a dua ettim” diyor. “Pizzayı da bırakayım mı?”']],
       next: 'h3' },
 
     h3: { set: 'yali', on: ['begum', 'nihat'], lines: [
@@ -97,6 +137,15 @@ export const bolum8 = {
       [N, 'Begüm Hanım bir telefon açıyor. Bir bankanın genel müdürü. Pazar akşamı. “Kerim Bey, kızınızın düğününe ben geldim, hatırlar mısınız? Bir şube açtırmanız lazım. Şimdi.” Kırk dakika sonra Sarıyer şubesi açılıyor. Bir müdür, pijama üstüne ceket. İki milyon. Desteler. Bir spor çantası.', 'para_gercek'],
       [N, 'Begüm Hanım çekmecesinden bir deste çıkarıyor. Gerçek. Bir tane daha. Sonra Nihat Bey yazıcıdan A4 kâğıtları getiriyor, aynı boyda kesilmiş. Bir saat. Salonda, halının üstünde, üçünüz para boyunda kâğıt kesiyorsunuz. Kar kâğıtların üstünde yuvarlanıyor.', 'para_sahte'],
       [N, 'Spor çantası hazır. Ağır. Begüm Hanım fermuarı çekiyor. Sonra açıyor. İçine bir şey koyuyor. Sultan’ın tasması. Altın, taşlı. “Kaçıranlar alırsa” diyor, “Sultan’ın kokusunu taşısınlar. Utansınlar.”']],
+      next: 'h3g' },
+
+    h3g: { set: 'resmi_daire', on: ['begum'], tepki: [{ satir: 0, secenekler: [{ t: 'Spor çantası şık ama.', y: 1, ifade: 'kahkaha', cevap: 'Şık değil. Spor.' }, { t: '(fermuarı çek)', y: 0 }, { t: 'Valiz daha iyiydi.', y: -1, ifade: 'kizgin', cevap: 'Talimat spor çantası!' }] }], lines: [
+      ['begum', 'Hayatımda ilk defa bir spor çantası alıyorum. Mor. Başka renk yoktu. Kasiyer kız “Sizde mor olur” dedi. Bu cümle bir hakaret mi bilmiyorum.'],
+      [N, 'Çantanın etiketi sallanıyor. “Spor Dünyası · Sarıyer.” Begüm Hanım etiketi koparmıyor. “Kaçıranlar baksın” diyor. “Mor bir çanta. Sarıyer’den. Bir teyzeden.”'],
+      [N, 'Şubenin müdürü pijamasının paçalarını çorabının içine sokmuş. Kimse fark etmesin diye. Herkes fark ediyor. Bir kasiyer çağrılmış, o da terlikle gelmiş. Gece yarısı açılan bir banka şubesi, pazar günü, bir kedi için.', 'para_gercek'],
+      [N, 'Para sayma makinesi dönüyor. Tırr. Tırr. Begüm Hanım makineye bakıyor. “Nihat bu makineden daha hızlı sayardı” diyor. “Bozuk parayı bile. Kırk yıl hiç bir kuruş eksik çıkmadı.”', 'para_gercek'],
+      [N, 'Halının üstünde son kâğıt destesi. Kenarları biraz yamuk. Nihat Bey turuncu sargılı ayağını uzatmış, makası tutuyor. Elleri titremiyor artık. “Kırk yıl gümüş parlattım” diyor. “Kâğıt kesmek bunun yanında hiç.”', 'para_sahte'],
+      [N, 'Begüm Hanım bir desteyi kaldırıyor. Işığa tutuyor. Gerçek paranın filigranı. Sahte kâğıdın hiçbir şeyi. “Fidye notunu da böyle ışığa tutmuştuk” diyor. Sonra Nihat Bey’e bakıyor. Uzun. Nihat Bey makası bırakıyor.', 'para_sahte']],
       next: 'h3c' },
 
     h3c: { set: 'sariyer_sahil', on: ['fikriye'], lines: [
@@ -105,6 +154,13 @@ export const bolum8 = {
       [N, 'Feneri sana uzatıyor. Ağır. Pilleri yeni. “Bu gece sen yak” diyor. “Kedi de ışığa gelir. Yorgun kedi ışığa gelir.”'],
       [N, 'Kırk kedi kâselerinin başında. Tek kulaklı başını kaldırıyor. Sana bakıyor. Sonra yemeğine dönüyor.'],
       ['fikriye', 'Ben de çıkacağım bu gece. Bütün teyzeler. Kıyı boyunca. Her birinin elinde bir fener. Kilyos’tan Rumelifeneri’ne. Bir zincir. Kediler bizi bilir.']],
+      next: 'h3e' },
+
+    h3e: { set: 'sariyer_sahil', on: ['fikriye'], lines: [
+      [N, 'Fikriye Teyze telefonunu çıkarıyor. Grup. “Sarıyer Kedi Gönüllüleri.” Dört yüz on iki üye. Sesli mesaj basıyor. Telefonu ağzına çok yakın tutuyor. Bağırıyor.'],
+      [N, '“Yoklama! Kilyos!” Cevaplar yağıyor. “Saadet burada, gözlüğüm takılı!” “Garipçe, Nermin, iki fener, bir termos.” “Rumelifeneri, Hasan Reis’in kulübesinin önü, ben ve kızım ve kızımın kaynanası.”'],
+      [N, 'Bir mesaj daha. Bir erkek sesi. “Teyze ben Emre. Neko Kafe. Fenerim yok. Ama kafenin bütün mumlarını getiriyorum. Yetmiş iki tane.” Fikriye Teyze başını sallıyor. “Yetmiş iki” diyor. “Hesabı tuttu.”'],
+      [N, 'Fikriye Teyze telefonu cebine koyuyor. Tek kulaklı kedi ayaklarının dibinde. Fikriye Teyze ona bakıyor. “Sen de gelir misin?” Tek kulaklı yürüyüp gidiyor. “Gelmez” diyor Fikriye Teyze. “Ama nöbet tutar. Benim kediler böyledir.”']],
       next: 'h3d' },
 
     h3d: { set: 'yali', mood: 'gece', on: ['lara'], lines: [
@@ -115,6 +171,15 @@ export const bolum8 = {
       [N, 'Lara bagajı açıyor. İçinde iki fener, bir battaniye, bir kutu kedi maması, bir de bir paket kurabiye. “Teyzelerden” diyor. “Gruptan. Her birimize bir paket. Kurabiyesiz operasyon olmaz dediler.”'],
       [N, 'Lady Fıstık camdan yalıya bakıyor. Kar pencerede. İki kedi birbirine bakıyor. Hiçbiri tıslamıyor. Bir şey değişiyor.', 'kar_yem'],
       [N, 'Lady Fıstık camdan yalıya bakıyor. Boş pencerelere. Kulaklarını dikiyor. Bir kedi kokusu arıyor. Bulamıyor.', '!kar_yem']],
+      next: 'h3h' },
+
+    h3h: { set: 'yali', mood: 'gece', on: ['begum', 'nihat'], lines: [
+      [N, 'Mutfak. Begüm Hanım ocağın başında. Bir demlik. Bu sabah Fikriye Teyze’den öğrendiği gibi. Su, çay, bekleme. Nihat Bey kapıda, sandalyesinde. Kendisi istemiş buraya getirilmeyi.'],
+      [N, 'Begüm Hanım iki bardak dolduruyor. İnce belli. Üst raf, sol. Birini Nihat Bey’e uzatıyor. Nihat Bey bardağa bakıyor. Kırk yılda bir kere bile ona çay uzatılmamış.'],
+      [N, 'Begüm Hanım bir zeytin tabağı koyuyor. Üç zeytin. “Üçüncüyü hep istedim” diyor. “Hiç söylemedim. Sen de hiç sormadın. Kırk yıl. İki zeytin.”'],
+      [N, 'Nihat Bey üçüncü zeytine bakıyor. Sonra Begüm Hanım’a. “Hanımefendi defteri okumuş” diyor. Begüm Hanım çayından bir yudum alıyor. “Kürek yazıyordu” diyor. “Bir de affedin yazıyordu. Çizmişsin. Okunuyor.”'],
+      [N, 'Kimse bir şey demiyor. Kar mutfağa giriyor. Nihat Bey’in turuncu sargısını kokluyor. Sonra sargının üstüne kıvrılıyor. Nihat Bey kımıldamıyor. Bir kedi uyuyor. Bir uşak çayını içiyor. Bir hanımefendi bekliyor.', 'kar_yem'],
+      [N, 'Kimse bir şey demiyor. Dışarıda Lara’nın arabasının kornası. Bir kere, kısa. Begüm Hanım bardağını bırakıyor. “Git” diyor sana. “Ben burada beklerim. Nihat’la. Kırk yıldır beklemeyi bilmiyordum. Şimdi öğreniyorum.”']],
       next: 'h4' },
 
     h4: { set: 'yali', mood: 'gece', on: ['tolga', 'ali', 'nihat'], lines: [
@@ -123,6 +188,10 @@ export const bolum8 = {
       ['tolga', 'Resmi ekip çağırırsam Can kaçar. Necmi söyledi, Can’ın polislerde tanıdığı var. Ben, Ali, sen. Bir de Lara arabasıyla. Dört kişi. İki yer.', 'nihat_tolga'],
       ['tolga', 'Resmi ekip yok. Kaçıranlar izliyor. Ben, Ali, sen. Bir de Lara arabasıyla. Dört kişi. İki yer.', '!nihat_tolga'],
       [N, 'Nihat Bey sandalyede. Turuncu sargı. Bir şey söylüyor. “Karantina binasının arka kapısı denize açılıyor. Bir iskele var. Sabah oradan sandalla yaklaştım. Kapı 3. Anahtar...” Can’ın düşürdüğü anahtar cebinde. Kapı 3.'],
+      [N, 'Lara telefonunu masaya koyuyor. Haritada pembe nokta. Anadolu Feneri. Kıpırdamıyor. “Alıcı orada” diyor. “İki saattir. Ya uyuyor ya bekliyor. Ben uyumuyor diyorum.”', 'alici_iz'],
+      [N, 'Tolga kargo formunun fotoğrafını büyütüyor. “Uçak yok” diyor. “Can henüz bilmiyor. Bilince kediyi karadan taşıyamaz. Tekneyle taşır. Bu gece. Ağızdan çıkacak.”', 'alici_foto'],
+      [N, 'Tolga defterine bakıyor. “Kilyos’taki büfe, Hilton’daki kahvaltı, Kilyos 3 şamandırası. Can bu üç gün Boğaz’ın ağzından hiç ayrılmamış. İzmir yalan. Bunu mahkemede söyletirim.”', 'kilyos_tolga'],
+      [N, 'Begüm Hanım bir köşede. Elinde Can’ın Instagram hikâyesi, ekran görüntüsü, kendi çekmiş. “Kilyos” diyor. “Benim götürdüğüm yer. Oradan saklanıyor benden. Oradan.”', 'kilyos_begum'],
       [N, 'Dr. Ali çantasını kontrol ediyor. Bir sakinleştirici. Bir taşıma çantası. Bir battaniye. Bir de bir kutu Japon maması.'],
       [N, 'Herkes sana bakıyor. Sen nerede olacaksın? Vapurda, çantayla, Can’ın karşısında? Yoksa karantinada, kapı 3’ün önünde, Sultan’ın kafesinin karşısında?']],
       ipucu: 'Bu gece iki yer var. Seçtiğin yer, Sultan’ı ilk kimin göreceğini belirler.',
@@ -135,6 +204,10 @@ export const bolum8 = {
       [N, 'Anahtarı cebine koyuyorsun. Demir, soğuk. Kapı 3. Dr. Ali yanında, çantasıyla. Tolga vapurda olacak, çantayla. Lara arabada, iki yer arasında.', 'gorev_karantina'],
       [N, 'İskelede Nihat Bey. Sandalyesinde. Buraya taşıtmış. Boğaz’a bakıyor. Kuzey. Anadolu Feneri’nin ışığı yanıp sönüyor. Kırmızı beyaz.'],
       ['nihat', 'Yedi yıl önce bu ışığı görerek bir yavru getirdim bu eve. Bu gece aynı ışık. Getirin onu. Lütfen.'],
+      [N, 'Nihat Bey’in telefonu titriyor. Hasan Reis’ten. Bir fotoğraf. Kırmızı tekne, pruvasında bir gaz lambası. Henüz yanmamış. Altında: “Hazır.”', 'reis_lamba'],
+      [N, 'Uzakta, Boğaz’ın ağzında, bir motor sesi. Küçük. Öksürerek. Hasan Reis. Erkenden çıkmış. Nihat Bey kafasını sesin geldiği yöne çeviriyor.', 'reis_motor'],
+      [N, 'Lara arabanın camını indiriyor. “Kim nereye?” diyor. Kimse cevap vermeden Lady Fıstık camdan başını çıkarıyor. K9 yeleğiyle. Bir kere miyavlıyor. Uzun. Bir sefer düdüğü gibi. Tolga hapşırıyor. Plan başlıyor.'],
+      [N, 'Telefonunda Fikriye Teyze’nin grubu. Bir fotoğraf. İskelenin bankları, bir sıra teyze, kucaklarında fenerler. Altında tek kelime: “Hazırız.” Dört yüz on iki kişi aynı mesajı beğenmiş.'],
       [N, 'Saat yedi on beş. Sarıyer iskelesi. Son vapur yanaşıyor. Beyaz, eski, adı “Kavak.” Güvertede yirmi yolcu. Arka bank boş.']],
       gelecek: 'Son vapur: 19.45, bir spor çantası, bir arka bank, Boğaz’ın en kuzeyinde bir karantina binası, bir kapı numarası ve aynı anda iki yerde olmak zorunda kalan dört kişi.' }
   }
