@@ -63,6 +63,9 @@ export const bolum10 = {
       ['nihat', 'Yedi yıl önce bu teknenin altında buldum onu. Bir yavru. Islak. Burası onun evi. Gelirse buraya gelir.'],
       [N, 'Saat bir. İki. Üç. Kimse konuşmuyor. Dalgalar. Teyzelerin fenerleri birer birer sönüyor. Pilleri bitiyor. Fikriye Teyze bir şarkı mırıldanıyor. Eski bir şarkı. Rıfat Usta’nın teknesinin adını taşıyan kadın.'],
       [N, 'Saat dört. Şafak yaklaşıyor. Nihat Bey uyuklamış. Necmi kasketini yüzüne kapatmış. Tolga arabada, Can arka koltukta, kemerle bağlı.'],
+      [N, 'Teknenin pruvasında Hasan Reis’in gaz lambası. Bütün gece yanıyor. Necmi iki kere fitilini düzeltiyor. Kimse ona söylemeden. Lamba sönmüyor.', 'reis_lamba'],
+      [N, 'Boğaz’ın ağzında Hasan Reis’in projektörü. Bütün gece suyu tarıyor. Bir sağa, bir sola. Akü sabaha karşı bitiyor. Işık sararıyor, sönüyor. Hasan Reis karanlıkta küreğe geçiyor.', 'reis_motor'],
+      [N, 'Cebinde Begüm Hanım’ın verdiği kırmızı tasma. Elinle yokluyorsun. Deri, basit. Boynunda onun şalı. Rüzgâr dinmiş. Deniz düzleşiyor.'],
       [N, 'Kâseler dolu. Kimse gelmedi.']],
       ipucu: 'Şafak geliyor ve kâseler dolu. Beklemek bir umut, gitmek bir kabul.',
       choices: [
@@ -87,7 +90,8 @@ export const bolum10 = {
       [N, 'Yavaşça eğiliyorsun. İki parmak. Sağ kulağın arkası. Nihat Bey’in hastanede söylediği yer. Dokunuyorsun. Sultan gözlerini kapatıyor. Mırlıyor. Dalgaların sesinin altında.'],
       [N, 'Ensesinde iki dikiş. Küçük, kötü atılmış. Çipin çıkarıldığı yer. Tuzlu suya rağmen temiz. Deniz yarayı yıkamış.'],
       [N, 'Necmi kasketini göğsüne bastırıyor. “Bu limanın kedisi” diyor. “Hep söyledim.” Sesi titriyor. Bir kedi hırsızı ağlıyor. Kimse ona bakmıyor. Herkes kediye bakıyor.'],
-      [N, 'Nihat Bey ellerini uzatıyor. Eldivensiz. Sultan’ı kaldırmıyor. Sadece ellerini Sultan’ın iki yanına koyuyor. Isıtıyor. Bir kedi bir uşağın ellerinin arasında, şafakta, kendi doğduğu kıyıda.']],
+      [N, 'Nihat Bey ellerini uzatıyor. Eldivensiz. Sultan’ı kaldırmıyor. Sadece ellerini Sultan’ın iki yanına koyuyor. Isıtıyor. Bir kedi bir uşağın ellerinin arasında, şafakta, kendi doğduğu kıyıda.'],
+      [N, 'Cebinden kırmızı tasmayı çıkarıyorsun. Begüm Hanım’ın. Basit, deri. Sultan’ın boynuna takıyorsun. Sultan bir kere başını sallıyor. Sonra unutuyor. Altın tasmayı hiç unutmamıştı.']],
       next: 'j4' },
 
     j4: { set: 'sariyer_sahil', on: ['begum', 'tolga', 'ali'], lines: [
