@@ -34,6 +34,15 @@ export const bolum6 = {
       ['begum', 'Yetmiş iki saat. Fidye notu da yetmiş iki saat diyordu.'],
       [N, 'Müdür kızarıyor. “Hanımefendi, bu bizim için de... alışılmadık. Bir kedi için beş milyon. Ama prim ödenmiş. Peşin. Can Bey’in kartıyla.”'],
       [N, 'Begüm Hanım ayağa kalkıyor. Kar’ı müdürün masasına koyuyor. Kar müdürün kravatını kokluyor. “Bu Sultan değil” diyor Begüm Hanım. “Ama Sultan bulunursa sizin beş milyonunuz cebinizde kalır. Bulun.”']],
+      next: 'f0c' },
+
+    f0c: { set: 'ofis', on: ['begum'], tepki: [{ satir: 4, secenekler: [{ t: 'Haklısınız Begüm Hanım!', y: 1, ifade: 'kizgin', cevap: 'Tabii haklıyım! Paha biçilmez!' }, { t: '(eksperi kapıya götür)', y: 0 }, { t: 'Adam işini yapıyor.', y: -1, ifade: 'saskin', cevap: 'Kedimi tartarak mı?' }] }], lines: [
+      [N, 'Müdürün odasına biri giriyor. Kısa boylu, gözlüklü, elinde bir şerit metre. Eksper. Hasar uzmanı. “Kediyi görmem lazım” diyor. “Prosedür.”'],
+      [N, 'Eksper Kar’ı görüyor. Masada. Metresini açıyor. Kar’ın kuyruğunu ölçüyor. Kar izin veriyor. Kulaklarını ölçüyor. Kar izin vermiyor. Metre yere düşüyor.'],
+      [N, 'Eksper not alıyor. “Bu kedi Sultan değil” diyor. “Biliyoruz” diyorsun. Eksper başını sallıyor. “Yine de piyasa değeri lazım. Karşılaştırma için.”'],
+      [N, 'Eksper hesap makinesine bir şey yazıyor. “Benzer bir Van, sertifikasız, iki bin lira. Sertifikalı, kırk bin. Instagram’lı... bilmiyorum. Bizim tabloda Instagram yok.”'],
+      ['begum', 'Sultan paha biçilmez! Tablonuza ekleyin! Paha biçilmez diye bir sütun açın!'],
+      [N, 'Eksper Begüm Hanım’a bakıyor. Sonra tablosuna. Bir sütun açıyor gerçekten. Başlığı: “Paha biçilmez.” Altına bir şey yazamıyor. Kalem havada kalıyor.']],
       next: 'f0x' },
 
     f0x: { set: 'sokak', on: ['begum'], lines: [
@@ -77,6 +86,14 @@ export const bolum6 = {
       [N, 'Dr. Ali bir harita açıyor. Telefonunda. Bir nokta. “Gulf Pets”in kayıtlı adresi. Anadolu Feneri. Eski karantina binası.', 'delil_cip'],
       [N, 'Barınağın kapısında kollarında yara bandıyla bir kedi. Senin ameliyatta tuttuğun kedi. Topallıyor ama yürüyor. Sana doğru. Ayaklarına sürünüyor.'],
       ['ali', 'Seni tanıyor. Kedi unutmaz. Seni hep hatırlayacak. Bunu bil.']],
+      next: 'f2y' },
+
+    f2y: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], lines: [
+      [N, 'Dr. Ali haritayı kapatıyor. Önlüğünün cebine bir çip okuyucu koyuyor. Bir de bir kedi maması. Bir de bir havlu. “Kedi kurtarma çantası” diyor. “Her zaman hazır.”'],
+      [N, 'Dr. Ali sana dönüyor. “Bir şey daha” diyor. “Begüm Hanım bugün aradı. Kar için. Sahiplenmek istiyor. Gerçekten. Evrakları sordu. Kırk madde sormadı.”', 'kar_yem'],
+      [N, 'Dr. Ali Kar’ın boş kafesine bakıyor. Gülümsüyor. “Benim şartım tuttu” diyor. “Bir sokak kedisi bir yalıda. Sen bunu yaptın. Bir tuzak olarak başladı. Bir ev olarak bitiyor.”', 'kar_yem'],
+      [N, 'Dr. Ali Kar’ın kafesinin önünde duruyor. Kar uyuyor. “Hayır dediğin için hâlâ burada” diyor. “Bazen bir kediyi korumak onu hiçbir yere götürmemektir.”', 'kar_hayir'],
+      [N, 'Kaptan avludan koşarak geliyor. Üç bacakla. Ağzında bir terlik. Dr. Ali’nin terliği. Bırakıyor ayağına. Dr. Ali “Görev” diyor. “Kaptan her akşam terliğimi getirir. Benden başka kimse için yapmaz.” Kaptan terliği alıp sana getiriyor.']],
       next: 'f2x' },
 
     f2x: { set: 'vapur', mood: 'gece', on: [], lines: [
@@ -84,6 +101,16 @@ export const bolum6 = {
       [N, 'Bir balıkçı oltasıyla. Bir çift, el ele. Bir kadın, kucağında bir taşıma çantası. Kedi. Gri. Uyuyor.'],
       [N, 'Kadın seni görüyor. Telefonunu çıkarıyor. “Sultan’ın bakıcısı değil misiniz?” Fikriye Teyze’nin grubunda. “Benim kedim de bir kere kaçtı” diyor. “Üç gün. Bir çatıda buldum. Kediler döner. İnanın.”'],
       [N, 'Vapur yalının iskelesinin önünden geçiyor. Yalının ışıkları yanık. Bir pencerede Begüm Hanım. Pencereden Boğaz’a bakıyor. Bir pencere, bir kadın, bir gece.']],
+      next: 'f2z' },
+
+    f2z: { set: 'yali', mood: 'gece', on: ['begum'], lines: [
+      [N, 'Yalının salonu. Begüm Hanım’ın telefonu çalıyor. Ekranda bir ad. “Canım.” Kalp emojili. Begüm Hanım telefona bakıyor. Üç çalış. Dört. Hoparlöre alıyor.'],
+      [N, 'Can’ın sesi. Neşeli. Bir dalga sesi arkada. “Teyzeciğim! Döndüğünü duydum! İzmir’deyim. Deniz harika. Sultan’ı duydum, çok üzüldüm. Bir şey lazım mı?”'],
+      [N, 'Begüm Hanım bir şey demiyor. Telefona bakıyor. Elleri dizinde. Yüzüklerinden biri, büyük bir yakut, ışığı yakalıyor.'],
+      [N, 'Can devam ediyor. “Teyzeciğim, bir de şey. Vekâletname. Bir iki işlem var. Sigorta gibi şeyler. Sıkıcı. Ben hallederim. Sen hiç yorulma.”'],
+      ['begum', 'Can. İzmir’de deniz hangi taraftan vuruyor?'],
+      [N, 'Bir saniye sessizlik. Sonra Can gülüyor. “Batıdan teyzeciğim. Her yerde batıdan.” Begüm Hanım telefonu kapatıyor. Bir şey söylemeden.'],
+      [N, 'Begüm Hanım telefonu masaya ters çeviriyor. “Kilyos’ta deniz kuzeyden vurur” diyor. Kimseye değil. “Çocukken onu Kilyos’a ben götürürdüm. Hatırlamıyor.”']],
       next: 'f3' },
 
     f3: { set: 'yali', mood: 'gece', on: ['begum', 'nihat'], lines: [
