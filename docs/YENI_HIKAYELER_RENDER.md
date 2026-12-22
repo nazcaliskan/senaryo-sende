@@ -31,3 +31,20 @@ babaanne (Nebahat) gülüyor; önde kaptan kasketli Hüsnü direksiyonda. Işık
 | haluk | Haluk Bey | 57 · erkek | jöleli koyu-gri saç | takım elbise, kravat | sigorta bölge müdürü, sert ama kırılgan | e24 |
 | doktor | Dr. Sinan | 40 · erkek | koyu saç, gözlük | beyaz önlük | köy sağlık ocağı doktoru, vicdanıyla Turan arasında | e30 |
 | memur | Nikâh Memuru Fikret Bey | 60 · erkek | gri saç, gözlük | gri takım elbise | resmî ama gülümser | e27 |
+
+## Aidat Ödenmeden Ölünmez (`aidat`) · Gizem · apartman polisiyesi
+Kapak önerisi: gece, Moda'da eski bir apartmanın mermer merdiven boşluğu; otomatik ışık yarı yanık. Ön planda Gülseren Hanım (kucağında sarı
+kedi, şaşkın), merdivenin üst sahanlığında pirinç uçlu bastonuyla Ferruh Bey'in silueti. Plan karakterleri: `gulseren` (saskin), `ferruh` (notr).
+
+| anahtar | ad | yaş / cinsiyet | görünüş | kıyafet | kişilik | şimdiki yedek avatar |
+|---|---|---|---|---|---|---|
+| necdet | Necdet Bey | 68 · erkek | ince, uzun, gri jöleli saç, gözlük burun ucunda | gri ceket, cebinde üç kalem | titiz yönetici, emekli bankacı | e03 |
+| nalan | Komiser Nalan | 45 · kadın | koyu saç sıkı topuz | koyu renk ceket, gömlek | kuru espri, sakız çiğner | k23 |
+| remzi | Remzi Efendi | 64 · erkek | kırlaşmış bıyık, kasket | yelek, gömlek | kapıcı, Sivaslı, titiz | e02 |
+| gulseren | Gülseren Hanım | 71 · kadın | beyaz saç topuz, kedi madalyonu | lacivert hırka, terlik | 14 kedi, pencereden her şeyi görür | k02 |
+| ferruh | Ferruh Bey | 75 · erkek | beyaz saç, düzgün tıraş | takım elbise, papyon; pirinç uçlu baston, pipo | emekli hâkim | e27 |
+| burak | Burak | 34 · erkek | dağınık koyu saç, uykusuz | eşofman | kripto borcu, korkak ama dürüst | e06 |
+| ezgi | Ezgi | 31 · kadın | kumral uzun saç | takım elbise | hukuk bürosu kâtibi, kararlı | k04 |
+| kaya | Kaya | 29 · erkek | dağınık siyah saç, çapkın gülüş | tişört, bir sahnede yamuk kravat | kaçak Airbnb'ci, sevimli düzenbaz | e11 |
+| lal | Lal | 28 · kadın | koyu uzun saç | veteriner önlüğü / siyah elbise | Necdet'in torunu, yaslı ama inatçı | k15 |
+| hulusi | Emlakçı Hulusi | 55 · erkek | kalın bıyık, parlak ceket | ceket | her şeyden komisyon ister | e07 |

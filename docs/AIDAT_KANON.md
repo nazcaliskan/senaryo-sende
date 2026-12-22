@@ -1,0 +1,58 @@
+# Aidat Ödenmeden Ölünmez · kanon (id: aidat)
+
+Gizem · apartman polisiyesi · komedi. 10 bölüm. Mekânlar: apartman (Lale Apartmanı merdiven, lobi, kat sahanlığı), ev (senin dairen,
+öteki daireler), mahzen (sığınak/kalorifer dairesi), resmi_daire (karakol), kafe (köşedeki Moda kahvecisi), sokak (Moda).
+
+## Olay
+Moda'da 1974 yapımı, 6 katlı, 12 daireli Lale Apartmanı. İki gün önce 7 numaraya taşındın (3. kat). Mesleğin: podcast ve reklam sesi
+kurgucusu (ses mühendisi); kulağın herkesin duymadığını duyar. Salı 21.00'de lobide olağanüstü kat malikleri toplantısı: asansör
+yenileme (180 bin TL), kediler, 4 numaradaki Airbnb, yükselen elektrik faturası. Yönetici Necdet Bey yedek akçeden 400 bin TL'nin
+eksik olduğunu, “yarın sabah her şeyi açıklayacağım, denetim kurulu da dahil kimin imzası varsa” dediğini söyler.
+23.38'de sana sesli mesaj atar: “Komşu, yarın sekizde lobiye gel, yeni gelen sensin, kimseyle bağın yok, şahit ol. İkinci anahtarın
+kimde olduğunu kimse bilmiyor sanıyor.” Arkada metal uçlu bir bastonun mermerde tıkırtısı.
+Çarşamba 07.10: kapıcı Remzi Efendi'nin çığlığı. Necdet Bey sığınağa inen merdivenin dibinde ölü. Ampul “yanmış”.
+
+## Gerçek (çözüm)
+Katil Ferruh Bey (emekli hâkim, 11 numara, 6 yıldır denetim kurulu başkanı). Damadı Selim'in şirketi “Yükselen Asansör Ltd.”
+2019-2024 arası hiç yapılmamış bakımlar için fatura kesti; Ferruh hepsini “denetlendi” diye imzaladı. 400 bin oradan.
+Gece 23.45'te Necdet faturaların durduğu “Asansör Bakım 2019-2024” klasörünü almak için sığınağa indi. Ferruh ikinci anahtarla
+(denetim kurulu anahtarı) peşinden indi, tartıştılar, Ferruh klasörle Necdet'in başına vurdu, Necdet merdivenden düştü.
+Ferruh ampulü gevşetti (kaza süsü), klasörü aldı, merdivenden yukarı çıktı (23.52, Kaya'nın kapı zili kamerası: yüz yok, koltuk altında
+klasör, metal uçlu baston sesi). Klasörü üç gün sonra kalorifer kazanında yakmaya çalıştı; bir fatura yarım yandı.
+
+## Deliller (adil çözüm)
+- ampul: Ampul yanmamış, gevşetilmiş. Vidalayınca yanıyor; camında taze parmak izi lekesi, tozu silinmiş.
+- klasor: Sığınak dolabında “Asansör Bakım 2019-2024” sırtlıklı klasörün yeri boş; tozda dikdörtgen iz.
+- sesli_mesaj: Necdet'in 23.38 sesli mesajı; arkada metal uçlu baston tıkırtısı ve “ikinci anahtar” cümlesi.
+- kamera: Kaya'nın kapı zili kaydı 23.52: merdivenden çıkan biri, koltuk altında klasör, bastonlu. Yüz yok. Ses var.
+- baston_ses: Ses analizi: kayıttaki tık sesi metal uç + mermer. Gülseren'in bastonunun ucu kauçuk (ses yok); Ferruh'unki pirinç.
+- tutanak: Toplantı tutanağı: denetim kurulu başkanı Ferruh; Necdet “denetim kurulu da dahil” dedi.
+- fatura: Yükselen Asansör Ltd.'nin sahibi Selim A. (Ticaret Sicil Gazetesi). Ferruh'un damadı.
+- yanik_fatura: Kalorifer kazanının küllüğünde yarım yanmış fatura; altında Ferruh'un “Denetlendi. F.” imzası.
+- anahtar: İkinci sığınak anahtarı denetim kurulunda; zimmet defterinde Ferruh'un imzası.
+Kırmızı ringalar: Remzi'nin zarfındaki aidat parası (meşru, korktuğu için sakladı), Burak'ın sığınaktaki kripto madencilik makinesi
+(elektrik faturası buradan), Kaya'nın sildiği kayıt parçası (Airbnb misafirlerinin partisi), Gülseren'in saat yalanı (gece kedi besliyordu).
+
+## Karakterler (cast anahtarı)
+- necdet: Necdet Bey, 68, yönetici, emekli bankacı. Yeşil aidat defteri, kuruşu kuruşuna. (yalnızca 1. bölüm)
+- nalan: Komiser Nalan, 45, kuru espri, sakız çiğner, sigarayı bırakmış.
+- remzi: Remzi Efendi, 64, kapıcı, Sivaslı, bodrum katta oturur. Ölüyü bulan.
+- gulseren: Gülseren Hanım, 71, 2 numara, dul, 14 kedi. Pencereden her şeyi görür. Kauçuk uçlu baston.
+- ferruh: Ferruh Bey, 75, 11 numara, emekli hâkim, denetim kurulu başkanı. Pirinç uçlu baston, vişneli pipo.
+- burak: Burak, 34, 9 numara, kripto borcu, tadilat gürültüsü.
+- ezgi: Ezgi, 31, 9 numara, Burak'ın karısı, hukuk bürosunda kâtip. Ticaret sicilini o bulur.
+- kaya: Kaya, 29, 4 numara (teyzesinin dairesi), kaçak Airbnb işletir, çapkın, akıllı telefon kapı zili. Kalp ölçeri.
+- lal: Lal, 28, Necdet'in torunu, veteriner. Cenaze için gelir, dedesinin defterini getirir. Kalp ölçeri.
+- hulusi: Emlakçı Hulusi, 55, dairenin anahtarını veren, her şeyden komisyon ister. Komik.
+
+## Ölçerler
+nalan (güven), gulseren (güven), remzi (güven), lal (kalp), kaya (kalp).
+
+## Bölümler
+1. Olağanüstü Toplantı (apartman, ev, mahzen) · 2. Kaza Süsü (mahzen, apartman, resmi_daire) · 3. Kediler Ne Gördü (ev, apartman, sokak)
+4. Sığınaktaki Dolap (mahzen) · 5. Yeşil Defter (ev, kafe) · 6. İkinci Toplantı (apartman) · 7. Vişneli Tütün (apartman, ev, resmi_daire)
+8. Metal Uç (ev, apartman) · 9. Kazandaki Kül (mahzen, resmi_daire) · 10. Kim Ödemedi? (apartman, sonlar)
+
+## Sonlar
+e_hukum (klasik: doğru suçlama, delillerle) · e_lal (Lal, klasik) · e_kaya (Kaya, klasik) · e_yonetici (komik: yönetici seçilirsin)
+· e_yanlis (karanlık: yanlış suçlama, Remzi tutuklanır) · e_kacti (buruk: delil eksik, Ferruh taşınır, dava düşer) · e_bilirkisi (sapma: Nalan seni ses bilirkişisi yapar)

@@ -124,6 +124,18 @@ export const ESLEME = {
     doktor: 'nhdKQlPtAiGaPMemdVVb',        // Efe - Energetic and Friendly
     memur: 'MuOq11XzQTthwLhmGZ2V'         // Nihat - The Timeless Voice
   },
+  aidat: {
+    nalan: 'EaGhLW8G52a4yYz9ESds',         // Saadet - Warm & Sophisticated
+    ferruh: 'R33QX39HljtS2BtCyIMA',        // SABİR RASİM
+    gulseren: '5Sv4oz4UmgctrUXTqWne',      // Ayla - Warm & Reassuring Storyteller
+    kaya: 'IrRn6Ceg2caNToORiB2q',          // Gökhan - Warm Turkish Narrator
+    lal: 'NKmxBPYT73SlbIHxGqRK',           // Tuğçe
+    burak: 'PVSdP0LUUCfZ4NzOELnn',         // Eray.voice
+    necdet: 'mF7tIc9VLrznhGooGjaT',        // Seyfullah Kartal
+    remzi: 'cPlDLyczZI3DeWQCtdoq',         // Emir Berat - Dynamic Podcast Host
+    hulusi: 'XBmP9E1ehBTJtTcc3NUL',        // Aslan - Natural Turkish Male Narrator
+    ezgi: 'MzfWWOj9g3sIKex1YFMV'          // Duygu Eris - Warm, Encouraging and Soft
+  },
   maslak: {
     nermin: 'qLdPxFtPuffoxx5gieBJ',        // Sibel Malkoc
     eda: 'NKmxBPYT73SlbIHxGqRK',           // Tuğçe
