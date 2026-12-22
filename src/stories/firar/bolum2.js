@@ -102,6 +102,24 @@ export const bolum2 = {
       ['anne', 'Kaçtı diyorum Saniye. Evet. Bir kaptanla. Hayır, korsan değil. Emekli. Bilmiyorum, yakışıklı mı. Fotoğrafını görmedim. Görsem söylerim.'],
       [N, 'Barış dikiz aynasında sana bakıyor. Dudakları kıpırdıyor, ses çıkmadan: “Yakışıklı.” Sonra hafifçe gülüyor. Dedesiyle gurur duyuyor. Biraz.'],
       [N, 'Bozkurt bir kamyonu geçiyor. Kamyonun arkasında yazı: “Sevdan bir yük oldu omzumda.” Kimse yorum yapmıyor. Ama herkes okuyor.']],
+      next: 'b1d' },
+
+    b1d: { set: 'sokak', on: ['gonul', 'baris', 'efe'], lines: [
+      [N, 'Gönül Hala sorgu başlatıyor. Gönül Hala’nın sorguları bir polis dizisinden çok bir düğün öncesi aile görüşmesine benzer. Önce isim, sonra iş, sonra maaş, sonra anne baba ne iş yapar.'],
+      ['gonul', 'Kabin memuru dedin. Yani hostes. Erkek hostes.'],
+      ['baris', 'Kabin memuru. Hostes de diyebilirsiniz, alınmam. Yirmi bin fit yükseklikte insanlara kahve veriyorum.'],
+      ['gonul', 'Evli misin?'],
+      ['baris', 'Değilim.'],
+      ['gonul', 'Neden?'],
+      [N, 'Barış bir saniye düşünüyor. Bu soruya bir cevap hazırlamamış. Kimse hazırlamaz. Bu soruyu sadece Türk halaları sorar ve cevap ne olursa olsun yanlıştır.'],
+      ['baris', 'Hep uçuştayım. Bir de son ilişkim beni Frankfurt’ta havaalanında bıraktı. Bavulum da onda kaldı. Hâlâ geri vermedi.'],
+      ['efe', 'Abi bavul ne oldu? Bunu yayında anlatsana. Takipçiler bayılır.'],
+      [N, 'Barış Efe’ye bakıyor. Sonra yayının ekranına. Bin iki yüz kişi. “Kabin memuru abi bavulu anlatsın” yorumları birikiyor. Barış derin bir nefes alıyor. Uçuş anonsu sesiyle.'],
+      ['baris', 'Sayın yolcularımız. Bavul hâlâ Frankfurt’ta. İçinde en sevdiğim kazak var. Kazağı istiyorum, ilişkiyi istemiyorum. Teşekkür ederiz.'],
+      [N, 'Yorumlar patlıyor. Gönül Hala bile gülüyor, kendini tutamadan, burnundan. Sonra ciddileşiyor. Ama yüzünde bir şey yumuşamış. Bu adam terk edilmiş. Gönül Hala terk edilenleri anlar.'],
+      [N, 'Barış önde, torpidonun kapağını kapatırken sana yan gözle bakıyor. “Halan iyi bir sorgucu” diyor alçak sesle. “Pilotlara bile böyle soru sormadım.”', 'baris_on'],
+      [N, 'Gönül Hala Barış’ın koluna dokunuyor, iki kere, teyzevari. “Bulursun bir kız” diyor. “Bavulunu çalmayan bir kız.” Barış teşekkür ediyor. Kime, neye, belli değil.', 'baris_gonul'],
+      [N, 'Barış arkada Efe’yle halının üstünde. Efe ona telefonda yayın ayarlarını gösteriyor. Barış hiç anlamıyor ama başını sallıyor. Kabin memurları anlamadıklarına başını sallamayı iyi bilir.', 'baris_arka']],
       next: 'b2' },
 
     b2: { set: 'sokak', on: ['baris', 'gonul'], lines: [
@@ -128,6 +146,18 @@ export const bolum2 = {
       [N, 'Susurluk tabelası görünüyor. Tostçular yan yana dizilmiş, hepsinin önünde arabalar. Hangi tostçu? Fotoğrafta peçetelik vardı. Yeşil peçetelik.', '!bilmece_sakla'],
       [N, 'Susurluk tabelası görünüyor. Anlık bir şey yapıyorsun, kendine bile şaşırarak: sinyali veriyorsun. Annen “mola mı veriyoruz?” diyor. “Ayran” diyorsun. Sadece ayran.', 'bilmece_sakla'],
       ['anne', 'İyi olur. Annen de severdi buranın ayranını. Kim bilir nerede şimdi.', 'bilmece_sakla']],
+      next: 'b2c' },
+
+    b2c: { set: 'sokak', on: ['efe', 'baris', 'gonul'], lines: [
+      [N, 'Efe bir fikir buluyor. Fotoğraftaki tost. Yeşil peçetelik. Ayran köpüğü. Takipçilerine soruyor: “Bu tost nerede? Bilen yazsın.” Bir dakikada yüz cevap.'],
+      [N, 'Cevaplar: Susurluk. Susurluk. Susurluk. Bir tane Kayseri, bir tane Hamburg. Biri “bu benim annemin mutfağı” yazmış. Biri tost yerine ayranın köpüğünü yorumlamış: “Bu ayran yayık ayranı, fabrika değil, kesin Susurluk.”'],
+      ['efe', 'Türkiye’nin bütün ayran uzmanları burada. İnanılmaz.'],
+      [N, 'Sonra fotoğraflar gelmeye başlıyor. Takipçiler kendi tostlarını gönderiyor. Yüz tost. İki yüz tost. Yeşil peçetelikli, mavi peçetelikli, peçeteliksiz. Bir takipçi tostunun içini açmış, kaşarı göstermiş: “Bu kaşar mı?”'],
+      ['baris', 'Bu bir istihbarat ağı. Uçakta kayıp bavul için böyle bir sistem olsa Frankfurt’taki kazağım bende olurdu.'],
+      ['gonul', 'Efe, babanın da tost fotoğrafı var mı aralarında?'],
+      [N, 'Araba susuyor. Efe telefonuna bakıyor. Kaydırıyor. Bir fotoğrafta duruyor. Bir tost, bir ayran, bir masa. Kullanıcı adı: Kenan_1975. Altında bir yazı: “Ben de arıyorum.”'],
+      [N, 'Efe bir şey söylemiyor. Fotoğrafı geçiyor. Gönül Hala ekranı görmüyor. Ama Efe’nin yüzünü görüyor. Bir şey soracak, sormuyor. Camdan bakıyor.'],
+      [N, 'Sonunda bir takipçi bir konum atıyor. “Susurluk, Yeşil Tostçu. Yarım saat önce iki yaşlı oturuyordu, adam kasketliydi, kadın lila hırkalı. Kadın garsona dikiş tavsiyesi verdi, önlüğünün cebi sökükmüş.” Babaannen. Kesin babaannen.']],
       next: 'b3' },
 
     b3: { set: 'kafe', on: ['baris', 'efe', 'gonul'], lines: [
@@ -174,6 +204,20 @@ export const bolum2 = {
       ['baris', 'On dördü. Her yıl on dört mart.'],
       [N, 'Baban bir şey diyecek oluyor. Sonra vazgeçiyor. Ama yüzünde bir şey kayıyor, bir kapı aralanır gibi. On dört mart. Bu tarih babana bir şey söylüyor. Sana da bir gün söyleyecek.'],
       [N, 'Güneş alçalıyor. Önünde uzun, düz bir yol. Bozkurt’un ön panelindeki ışık artık yanıp sönmüyor. Sürekli yanıyor. Kırmızı. Bozkurt da bir şey söylemek istiyor.']],
+      next: 'b3d' },
+
+    b3d: { set: 'sokak', on: ['baba', 'efe', 'anne'], lines: [
+      [N, 'Benzin uyarısı yanıyor. Bozkurt ışık yakmayı sever. Bir benzinliğe giriyorsun. Pompacı çocuk on beş yaşında, Efe’yi görünce gözleri açılıyor.'],
+      [N, 'Pompacı soruyor: “Abi sen o yayındaki misin? Babaanne kaçan?” Efe başını sallıyor, biraz utanarak, biraz gururla. Pompacı telefonunu çıkarıp selfie istiyor. Sonra baban inince bir selfie daha. Baban anlamıyor ama gülümsüyor.'],
+      ['baba', 'Bu çocuk beni nereden tanıyor?'],
+      ['efe', 'Dayı sen yayında “jandarmayı arıyorum” diye bağırdın. Otuz bin izlenme aldı o kısım. Kesip ayrı attılar.'],
+      [N, 'Baban yüzünü ovuşturuyor. Kırk yıl gümrükte çalıştı, bir kere gazeteye çıkmadı. Şimdi bir benzinlikte selfie veriyor, sebebi annesi.'],
+      [N, 'Annen marketten çıkıyor. Elinde bir poşet, poşette altı paket bisküvi. Sarma var, börek var, köfte var, ama annen benzinlikte bisküvi alır. Bu bir alışkanlık değil, bir inanç.'],
+      ['anne', 'Necati, bak. Annen Facebook’ta bir şey paylaşmış. Saniye attı.'],
+      [N, 'Annenin telefonunda babaannenin profili. Yeni bir paylaşım, yirmi dakika önce. Bir fotoğraf yok. Sadece yazı: “Hayat yetmiş dokuzda başlarmış. Bilen bilir.” Altında kırk iki yorum.'],
+      [N, 'Yorumlar Bakırköy’ün yarısı. Komşu Melahat Hanım: “Nebahatçığım nerdesin, çay içecektik!” Kuran kursundan Zehra Hanım: “Maşallah, nazar değmesin.” Bir de Kapalıçarşı’dan eski bir terzi: “Nebo, yine mi kaçtın? 1972’yi unutmadık.”'],
+      ['baba', '1972 ne? Annem 1972’de ne yaptı?'],
+      [N, 'Kimse bilmiyor. Annen bilmiyor. Efe bilmiyor. Sen bilmiyorsun. Babaannen bir kere daha mı kaçmıştı? Baban telefonu kapatıyor. Pompacı çocuk deponun kapağını kapatıyor, “Yolunuz açık olsun, teyzeyi bulun!” diye el sallıyor.']],
       next: 'b4' },
 
     b4: { set: 'sokak', mood: 'gergin', on: ['baba', 'baris', 'anne'], lines: [
@@ -222,6 +266,21 @@ export const bolum2 = {
       ['anne', 'Danışırken annen nikâh masasına oturur, Gönül. Bayramdan sonra her şey olmuş biter.'],
       [N, 'Gönül Hala bunu düşünüyor. Gözleri kısılıyor. Bir plan yapıyor, belli. Bu ailede herkes bu gece bir plan yapıyor. Babaannen de bir yerlerde, büyük ihtimalle, bir plan yapıyor.'],
       [N, 'Baban sonunda kırmızı kutuyu çıkarıyor, bir hap alıyor, sudan bir yudum içiyor. Sonra kutuya bakıp kalıyor. Kutunun üstüne annesinin el yazısıyla “Akşam. Unutma.” yazılmış. Babaannen kaçarken bile ilacını düşünmüş.']],
+      next: 'b4d' },
+
+    b4d: { set: 'kafe', mood: 'gece', on: ['baba', 'baris'], lines: [
+      [N, 'Yemekten sonra lokantada iki kişi kalıyor. Baban ve Barış. Sen kapının yanında, çay ocağının önünde. İkisi de seni görmüyor. Ya da görüyor ama aldırmıyor.'],
+      [N, 'Baban bir çay daha söylüyor. Barış da. Garson iki çayı getirirken “bunlar son” diyor. Bayram yolunda motel garsonları da yorgundur.'],
+      ['baba', 'Deden. Hüsnü Bey. Nasıl biri?'],
+      ['baris', 'Fıkra anlatır. Hep aynı on fıkrayı. Bir de akşam ezanında balkona çıkar, denize bakar. Ne bakıyorsun diye sorarım, “vapur geçecek” der. Vapur yirmi yıldır geçmiyor o hattan.'],
+      ['baba', 'Babaannenden... yani senin babaannenden sonra mı başladı bu?'],
+      ['baris', 'Babaannem üç yıl önce öldü. Dedem bir yıl konuşmadı. Sonra torunlar ona tablet aldık. Mahalleden biri Facebook’u açtı. Bir gün baktım, akşam ezanında balkonda değil. Odasında, tablete gülüyor.'],
+      [N, 'Baban çayını karıştırıyor. Şekersiz içer ama karıştırır. Kırk yıllık bir alışkanlık. Rahmetli dedenden kalma.'],
+      ['baba', 'Babam öldüğünde on yaşındaydım. Annem bir kere ağladı. Cenazede. Sonra hiç. Dikiş makinesinin başına oturdu, kırk yıl kalkmadı. Ben onu hep makinenin başında hatırlıyorum.'],
+      ['baris', 'Belki artık kalkmak istiyordur.'],
+      [N, 'Baban bir şey demiyor. Çayını içiyor. Bardağı tabağa koyuyor, ses çıkarmadan. Sonra Barış’a bakıyor, ilk defa bir şüpheli gibi değil.'],
+      ['baba', 'Senin arabanı buluruz evlat. Söz. Annem dedeni gezdirmeye götürdüyse, arabanı da yıkatır getirir. Terzidir, düzensizliğe dayanamaz.'],
+      [N, 'Barış gülüyor. Baban da gülüyor, bıyığının altından. İki adam, bir motel lokantasında, yetmiş dokuz ve seksen bir yaşında iki kaçağın arkasından. Garson ışıkları söndürmeye başlıyor.']],
       next: 'b5' },
 
     b5: { set: 'oda', mood: 'gece', on: ['baris', 'efe'], lines: [

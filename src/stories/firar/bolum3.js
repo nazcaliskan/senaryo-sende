@@ -84,6 +84,20 @@ export const bolum3 = {
       [N, 'Babaannen çantasını dizlerine alıyor. Kocaman siyah el çantası. Açıyor. İçinden teneke bir kutu çıkarıyor. Eski bir lokum kutusu. Kapağında soluk bir gül resmi.'],
       [N, 'Baban kutuyu görünce bir adım geri atıyor. Yedi yaşındaki çocuk, gece yarısı, mutfak kapısında. Aynı kutu. Kırk sekiz yıl sonra.', 'gece_baba'],
       [N, 'Babanın arabada anlattığı kutu bu. Yedi yaşındayken gece yarısı mutfakta gördüğü kutu. Aynı gül, aynı paslı kenarlar.', '!gece_baba']],
+      next: 'c1c' },
+
+    c1c: { set: 'bahce', mood: 'gece', on: ['husnu', 'nebahat'], lines: [
+      [N, 'Motelin sahibi uyanmış. Pijamasının üstüne bir yelek, elinde bir tepsi. Tepside üç çay, bir tabak kurabiye. Gece ikide bahçede tavla oynayan iki yaşlıyı görünce yatamamış. “Misafirim uyumuyorsa ben de uyumam” diyor. Sonra bir sandalye çekip oturuyor. O da uyumayacak.'],
+      ['husnu', 'Bir fıkra anlatayım. Vapurun biri bir gün martıya sormuş...'],
+      ['nebahat', 'Hüsnü, bu fıkrayı bana üç kere anlattın. Telefonda iki, mektupta bir.'],
+      ['husnu', 'Torun dinlemedi ama.'],
+      [N, 'Fıkra şöyle: vapur martıya “neden hep peşimdesin” diye sormuş. Martı “simit atıyorsun” demiş. Vapur “ben atmıyorum, yolcular atıyor” demiş. Martı “olsun, sen getiriyorsun” demiş. Fıkra bu kadar. Hüsnü kahkahayı basıyor. Motel sahibi kibarlıktan gülüyor. Babaannen gözlerini deviriyor ama dudağının kenarı kıpırdıyor.'],
+      ['husnu', 'Anladın mı? Sen getiriyorsun. Ben vapurum. Nebahat martı.'],
+      ['nebahat', 'Ben martı mıyım? Elli dokuz yıl sonra beni martıya mı benzetiyorsun?'],
+      ['husnu', 'En güzel martı. Simitsiz de gelir.'],
+      [N, 'Babaannen pulları topluyor, sinirli gibi yapıyor. Ama pulları tahtaya dizerken birini Hüsnü’nün tarafına koyuyor, bir hediye gibi. Hüsnü fark ediyor. Bir şey demiyor. Bıyığının altından gülüyor.'],
+      [N, 'Motel sahibi sana eğiliyor. Fısıldıyor: “Bunlar evli mi? Kırk yıllık gibi kavga ediyorlar.” Cevap vermiyorsun. Ne diyeceksin? Elli dokuz yıllık, ama evli değiller. Henüz.'],
+      [N, 'Uzaktan bir köpek havlıyor. Babaannen saatine bakıyor. Sonra çantasına uzanıyor, içinden sararmış bir zarf çıkarıyor. Köşeleri yumuşamış, kat yerleri yırtılmak üzere. Elli dokuz yıllık bir zarf.']],
       next: 'c2' },
 
     c2: { set: 'bahce', mood: 'gece', on: ['nebahat', 'husnu'], lines: [
@@ -122,6 +136,21 @@ export const bolum3 = {
       ['husnu', 'Ben anneannenizle elli yıl evli kaldım, evlat. İyi bir kadındı, iyi bir eşti. Ona ihanet etmedim. Ama her yıl on dört Mart’ta iskeleye indim. Kimseye söylemedim neden. Kendime bile.'],
       ['husnu', 'Şimdi seksen bir yaşındayım. Doktor kalbim için “bir yıl, belki beş” diyor. Ben beşe güvenmiyorum. Bir yıl yeter. Bir yıl, bir bayram, bir nikâh. Fazlasını istemiyorum.'],
       [N, 'Babaannen Hüsnü’nün elini tutuyor. Masanın üstünde, tavla pullarının arasında. İki buruşuk el. Biri iğne tutmuş elli yıl, öteki halat.']],
+      next: 'c2c' },
+
+    c2c: { set: 'bahce', mood: 'gece', on: ['husnu', 'nebahat'], lines: [
+      [N, 'Hüsnü Kaptan zarfı katlayıp ceketinin iç cebine koyuyor. Kalbinin olduğu tarafa. Bunu yaparken bile yavaş. Seksen bir yaşında bir adam her şeyi yavaş yapar, ama bunu kasten daha da yavaş yapıyor.'],
+      ['husnu', 'Neden gelmedim diye sorarsın. Herkes sorar. Ben de kendime sordum, elli dokuz yıl.'],
+      ['husnu', 'Askerdeydim. Kurşunlu’da. Mektup yazdım. On dört mektup. Bir tanesi ulaştı. Bu. Gerisini kim aldı, bilmiyordum.'],
+      ['nebahat', 'Babam aldı. Postacıyla anlaşmıştı. Postacı bizim kahvenin müdavimiydi. Babam ona her ay bir okka tütün verirdi.'],
+      [N, 'Babaannen bunu sakin söylüyor. Ama tavla pulunu elinde evirip çevirmesi sakin değil. Bir pul düşüyor. Hüsnü eğilip alıyor, iki dakika sürüyor, kimse yardım etmiyor, çünkü kaptan yardım istemez.'],
+      ['husnu', 'On üç mektup. Bir okka tütün. Senin baban beni bir okka tütüne sattı.'],
+      ['nebahat', 'Ayda bir okka. On dört ay. On dört okka. Ucuz değil.'],
+      [N, 'İkisi gülüyor. Ama gülüşleri bir yerde kırılıyor, aynı anda, sanki aynı yerden. Hüsnü bıyığını sıvazlıyor. Babaannen pulu tahtaya koyuyor, kendi kapısına.'],
+      ['husnu', 'Askerden döndüm. Ayvalık’a gittim. Teyzen dedi ki Nebahat evlendi. İstanbul’a, bir memura. Ben de vapura döndüm. Kırk yıl Midilli hattı. Her sabah o iskeleye yanaştım. Her sabah baktım.'],
+      ['nebahat', 'Ben de her yaz Ayvalık’a geldim. Çocuklarla. İskeleye inmedim. Bir kere bile. Korktum. Görürsem ne yapacağımı bilmiyordum.'],
+      [N, 'Hüsnü sana dönüyor. “Bak evlat” diyor. “Korkmak kötü bir şey değil. Ama elli dokuz yıl korkmak, o fazla. Biz fazla korktuk.”'],
+      [N, 'Yüz kırk metre ötede motelin tabelası cızırdıyor. Bir harfi sönük. “Zeytin Dal Motel.” Babaannen tabelaya bakıp gülüyor. “Dikişi kaçmış” diyor.']],
       next: 'c3' },
 
     c3: { set: 'bahce', mood: 'gece', on: ['nebahat', 'husnu'], lines: [
@@ -263,6 +292,35 @@ export const bolum3 = {
       [N, 'Ayvalık görünüyor. Tepeden, zeytinliklerin arasından. Körfez, adalar, Cunda’ya giden köprü. Deniz masmavi, insanın gözünü acıtacak kadar mavi.'],
       [N, 'Barış öne eğiliyor. Parmağıyla gösteriyor: köprünün ötesinde, adanın sırtında, taş evler. Bir tanesi deniz kenarında, mavi panjurlu.'],
       ['baris', 'Şu ev. Mavi panjurlu. Dedemin evi. Ben orada büyüdüm. Yazları. Dedem her sabah beni iskeleye götürürdü, vapurları sayardık.']],
+      next: 'c6b2' },
+
+    c6b2: { set: 'sokak', on: ['baris', 'efe'], lines: [
+      [N, 'Arka koltukta bir ders başlıyor. Efe, Barış’a canlı yayın öğretiyor. Barış, Efe’ye kabin anonsu öğretiyor. Takas.'],
+      ['baris', 'Önce mikrofonu ağzından bir karış uzak tut. Sonra gülümse. Görünmüyor ama sesten anlaşılır. Sonra: “Sayın yolcularımız.”'],
+      ['efe', 'Sayın yolcularımız. Babaannem kaçtı. Kemerlerinizi bağlayın.'],
+      ['baris', 'Fena değil. Ama “kaçtı” deme. “Planlanmamış bir rota değişikliği yaptı” de.'],
+      ['efe', 'Sayın yolcularımız, babaannem planlanmamış bir rota değişikliği yaptı. Yanında bir kaptan var. Türbülans bekliyoruz.'],
+      [N, 'Barış kahkahayı basıyor. Kabin memurlarının kahkahası bile düzenlidir, üç saniye, sonra ciddiyet. Ama bu dört saniye sürüyor. Efe kaydediyor. Yayına koymuyor. Taslaklara.'],
+      ['efe', 'Şimdi sen. Yayın açıyorsun. İlk cümle önemli. Takipçiyi ilk üç saniyede yakalayacaksın.'],
+      ['baris', 'Merhaba. Ben Barış. Dedem bir terziyle kaçtı.'],
+      ['efe', 'Abi bu çok iyi. Bu çok iyi. Bunu başlık yapıyorum.'],
+      [N, 'Ön koltukta baban homurdanıyor: “Bu araba bir yayın stüdyosu oldu.” Ama dikiz aynasından bakıyorsun, babanın bıyığı kıpırdıyor. Gülüyor. Gizlice. Gönül Hala telefonunu kapatmış, arka koltuğa dönmüş, ikisini izliyor.'],
+      ['gonul', 'Barış, sen evlenmeyi düşünüyor musun? Bir kız var mı?'],
+      ['baris', 'Sayın yolcularımız. Bu soru için türbülans bekliyoruz.']],
+      next: 'c6c' },
+
+    c6c: { set: 'sokak', on: ['baris', 'efe', 'gonul'], lines: [
+      [N, 'Ayvalık girişinde bir zeytinyağı dükkânı. Camında kocaman bir yazı: “İFLAS NEDENİYLE TÜM TURANOIL ÜRÜNLERİ YÜZDE ALTMIŞ İNDİRİMDE.” Gönül Hala camı indirip bağırıyor: “Dur! Dur dur dur!”'],
+      [N, 'Duruyorsun. Gönül Hala arabadan fırlıyor, dükkâna giriyor, beş dakika sonra çıkıyor. Elinde iki şişe yağ ve bir fatura. Bir de dükkân sahibinin anlattıkları, hepsi bir nefeste.'],
+      ['gonul', 'Turanoil batmış! Batmış diyorum! Dükkâncı söyledi. Bankaya borcu varmış. Kooperatife de. Bütün bayiler malı geri göndermiş. Bu adam da “bari indirimde satayım” demiş.'],
+      ['efe', 'Anne, sen bunu almak için mi durdurdun arabayı?'],
+      ['gonul', 'Yüzde altmış Efe! Yüzde altmış! Bir de delil bu. Bakın, etiketin arkasında yazıyor, “Üretici: Turan Zeytincilik, Kozluca”. Annemin köyü. Annemin zeytinliği.'],
+      [N, 'Barış şişeyi alıp çeviriyor. Etiketin arkasında küçük harflerle bir adres. Bir de bir logo: bir zeytin dalı, bir taç. Taçlı zeytin. Kral zeytin. Turan Amca kendini kral sanmış.'],
+      ['baris', 'Bir markanın batması bir zeytinliği neden ilgilendirir?'],
+      [N, 'Herkes susuyor. Gönül Hala’nın cevabı var ama söylemek istemiyor gibi. Çünkü söylerse gerçek olacak. Sonra söylüyor, alçak sesle, Gönül Hala için çok alçak.'],
+      ['gonul', 'Teminat. Bankaya bir şey gösterdiyse... Turan’ın kendi malı yok ki. Evi bile annemin.'],
+      [N, 'Yağ şişeleri arka koltukta tıngırdıyor. Gümüş yapraklı zeytinlikler pencereden akıyor. Her ağacın altında bir gölge. Hangi gölge babaannenin, hangisi bankanın, bilmiyorsun artık.'],
+      [N, 'Efe yayını kapatıyor. Kendiliğinden. Bunu takipçilere anlatmak istemiyor. On yedi yaşında, ilk defa, bir şeyi saklamaya karar veriyor.']],
       next: 'c7' },
 
     c7: { set: 'sokak', on: ['baris', 'baba', 'efe'], son: true, lines: [

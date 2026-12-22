@@ -101,6 +101,18 @@ export const bolum7 = {
       ['gonul', 'Bunu bana kimse söylemedi bugüne kadar. Herkes “Gönül böyledir” dedi, geçti. Sen söyledin. Belki iyi oldu.', 'gonul_kizgin'],
       [N, 'Zeytinlikten köye dönerken uzaktan bir gürültü geliyor. Bağırışlar, köpek havlamaları, bir de bir melemek. Uzun, öfkeli, panik içinde bir meleme.'],
       [N, 'Köye giren yolun başında bir koç koşuyor. Boynunda kırmızı kurdele. Paşa. Turan Amca’nın kurbanlığı. Arkasında üç adam, bir bıçakçı, bir köpek ve canlı yayında koşan Efe.']],
+      next: 'g2b2' },
+
+    g2b2: { set: 'sokak', on: ['gonul'], lines: [
+      [N, 'Gönül Hala bir saniye bile düşünmüyor. Zeytinlikten koşarak iniyor. Sen arkasından. Elli iki yaşında, kızıl saçlı, ağlamaktan rimeli akmış bir kadın, bayram sabahı, bir koçun peşinde.'],
+      ['gonul', 'Paşa! Dur! Paşa!'],
+      [N, 'Paşa durmuyor. Paşa kimseyi dinlemiyor. Gönül Hala’nın bir ayakkabısı çıkıyor, toprak yolda kalıyor. Durmuyor. Tek ayakkabıyla koşuyor. Sen ayakkabıyı alıyorsun, arkasından koşuyorsun.'],
+      ['gonul', 'Neden koşuyorum bilmiyorum! Koçu sevmem bile!'],
+      [N, 'Gönül Hala duruyor. Nefes nefese. Bir zeytin ağacına yaslanıyor. Sana bakıyor. Gülmeye başlıyor. Ağlarken başlamış bir gülüş, gülerken ağlamaya dönüyor, sonra yine gülüş.'],
+      ['gonul', 'Paşa’ya özendim galiba. O da kaçıyor. Herkes kaçıyor bu bayram. Annem kaçtı. Paşa kaçtı. Bir ben kaçamadım. On dokuz yıl evli kaldım, kaçamadım.'],
+      [N, 'Ayakkabısını uzatıyorsun. Gönül Hala alıyor. Giymiyor. Elinde tutuyor. Toprağa bakıyor.'],
+      ['gonul', 'Kenan bir sabah çıktı gitti. Bir not bile bırakmadı. Annem bir not bıraktı. “Dolmalar soğuk çantada.” Bilmiyorum, annemin notu daha kibar geldi bana.'],
+      [N, 'Uzaktan yine meleme. Ve bağırışlar. Paşa köye girmiş. Gönül Hala ayakkabısını giyiyor. Rimelini parmağıyla siliyor, daha kötü yapıyor. “Hadi” diyor. “Bari koçu yakalayalım. Bir şeyi yakalayalım bu bayram.”']],
       next: 'g3' },
 
     g3: { set: 'sokak', on: ['efe', 'husnu', 'turan'], lines: [
@@ -129,6 +141,60 @@ export const bolum7 = {
       ['nehir', 'Şifreyi buldun mu? E-Devlet şifresi. Tapuya bakmamız lazım. Bayramda tapu kapalı ama sistem açık. Bir de başka bir şey aklıma geldi. E-Nabız. Hastane kayıtları da orada.'],
       ['nehir', 'Nebahat Hanım katarakt ameliyatı olmuştu, hatırlıyor musun? Hangi gün? Eğer o vekâletname o gün imzalandıysa... Gözü bantlı bir kadın neyi imzaladığını bilemez.'],
       [N, 'Nehir’in gözlerinde bir parıltı. Ziraat mühendisi, muhtar, şimdi de dedektif. Ama şifre lazım. Babaannenin şifresi.']],
+      next: 'g3c' },
+
+    g3c: { set: 'sokak', on: ['husnu', 'efe', 'nehir'], lines: [
+      [N, 'Paşa’nın macerası bitince köy bir hesap kesiyor. Kahveci Hamdi Efendi devrilen okey masası için tazminat istiyor: kırılan iki taş, dökülen dört çay, bir de “manevi.” Manevi ne, kimse bilmiyor. Hamdi Efendi de bilmiyor ama listeye yazmış.'],
+      [N, 'Sonra Rıfat Dede çıkıyor ortaya. Bastonuyla. Paşa kaçarken onun bahçesine de girmiş. Gülleri yemiş. On iki gül. Rıfat Dede bunları elli yıldır büyütüyormuş. Her biri bir yıl.'],
+      ['husnu', 'Ben öderim. Paşa’nın borcunu. Damadın borcu sayılır.'],
+      ['nehir', 'Kaptan, Paşa sizin değil. Turan’ın.'],
+      ['husnu', 'Olsun. Bayramda kimse kimseye borçlu kalmasın.'],
+      [N, 'Hüsnü cüzdanını açıyor. İçinden paralar çıkıyor, bir de bir avuç eski, delikli, yabancı bozuk para. Drahmi. Yunan parası. Euro’dan önceki. Kırk yıl Midilli seferinin artığı.'],
+      ['efe', 'Kaptan, bu ne para? Geçiyor mu?'],
+      ['husnu', 'Midilli’de geçerdi. Bayram harçlığı. Kaptan harçlığı. Al bakalım.'],
+      [N, 'Hüsnü köyün çocuklarına birer drahmi dağıtıyor. Çocuklar paraları güneşe tutuyor, deliğinden bakıyor. Efe iki tane alıyor, biri yayın için. Yorumlar: “Kaptan dede efsane”, “ben de drahmi istiyorum”, “kaptan beni evlat edin.”'],
+      [N, 'Rıfat Dede’ye de bir drahmi uzatıyor. Rıfat Dede bakıyor. Uzun. Sonra alıyor. Cebine koyuyor. “Gülleri ödemez” diyor. “Ama olsun.” Hamdi Efendi’ye de bir tane düşüyor. Hamdi Efendi manevi tazminatı listeden siliyor.'],
+      [N, 'Nehir sana dönüyor, gülerek. “Bu adam köyü bir günde satın aldı” diyor. “Hem de geçmeyen parayla. Turan’ın kırk yılda yapamadığını.”']],
+      next: 'g3d' },
+
+    g3d: { set: 'ev', on: ['nebahat', 'husnu', 'efe'], lines: [
+      [N, 'Öğle. Bayramlaşma. Babaannenin evine bir kuyruk kuruluyor. Köyün bütün çocukları, bütün gençleri, bütün komşuları. El öpülecek, harçlık verilecek, şeker dağıtılacak.'],
+      [N, 'Babaannen sedirde, bir yanında Hüsnü, bir yanında bir kâse şeker. Her öpülen el için bir şeker, bir de çocuklara para. Babaannen parayı katlıyor, avuca sıkıştırıyor, gizli gibi, ama herkes görüyor. Kırk yıllık terzi elleri, kırk yıllık bayram usulü.'],
+      [N, 'Bir çocuk Hüsnü’nün de elini öpüyor. Sonra bir tane daha. Sonra bütün kuyruk. Hüsnü şaşkın. Kaptanlığında kimse elini öpmemiş. Yolcular selam verir, el öpmez.'],
+      ['husnu', 'Nebahat. Bunlar benim elimi neden öpüyor?'],
+      ['nebahat', 'Damatsın. Köyün damadı. Alış.'],
+      [N, 'Efe de geliyor. Kuyruğun sonunda. Babaannenin elini öpüyor, alnına koyuyor. Babaannen avucuna bir şey sıkıştırıyor. Efe bakıyor. Para değil. Bir kâğıt. Katlanmış. Üstünde bir telefon numarası.'],
+      ['efe', 'Bu ne babaanne?'],
+      ['nebahat', 'Babanın yeni numarası. Gönül vermez. Ben verdim. Ara. Bayramda ara. Bayramda aranmazsa ne zaman aranır?'],
+      [N, 'Efe kâğıda bakıyor. Bir şey söylemiyor. Katlayıp telefon kılıfının içine sokuyor. Sonra Hüsnü’nün elini öpüyor, kendiliğinden. Hüsnü ona da bir drahmi veriyor. Efe’nin üçüncü drahmisi.'],
+      [N, 'Kuyruk bitince sıra sana geliyor. Babaannenin elini öpüyorsun. Babaannen yanağını sıkıyor. Avucuna bir şey koymuyor. “Seninki sonra” diyor. “Seninki büyük. Daha bitmedi.”']],
+      next: 'g3e' },
+
+    g3e: { set: 'ev', on: ['turan', 'efe'], lines: [
+      [N, 'Öğleden sonra. Efe’nin telefonu durmadan çalıyor. Paşa videosu dört milyon izlenmiş. Bir televizyon kanalı arıyor. Bir sabah programı. Bir de bir reklam ajansı. Bir peynir markası, Paşa’yı reklam yüzü yapmak istiyor.'],
+      [N, 'Turan Amca bunu duyuyor. Avlunun kapısından giriyor, yüzünde kocaman bir gülümseme. Efe’nin omzuna vuruyor, iki kere, amcavari.'],
+      ['turan', 'Efe’ciğim, aslan yeğenim. Bu Paşa benim koçum. Reklama çıkacaksa Turanoil’in adı da geçsin. Bir şişe yağ koyarız yanına. Komisyon da veririm sana. Yüzde on.'],
+      ['efe', 'Amca, Turanoil batmadı mı?'],
+      [N, 'Turan Amca’nın gülümsemesi bir an donuyor. Sonra daha da genişliyor. “Batmadı” diyor. “Yeniden yapılanma. Bu reklam bir kurtuluş olur. Herkes için.”'],
+      [N, 'Efe sana bakıyor. Sen Efe’ye. Turan Amca ikinize de bakıyor. Bir sessizlik. Sonra Efe telefonunu kaldırıyor. Kamerayı Turan Amca’ya çeviriyor.'],
+      ['efe', 'Amca, yayındayız. Üç yüz bin kişi. Turanoil hakkında bir şey söylemek ister misin?'],
+      [N, 'Turan Amca kameraya bakıyor. Bir saniye. Yorumlar akıyor: “Amca konuşsun”, “Turanoil ne”, “Amcanın gözleri yine gülmüyor.” Turan Amca kameraya el sallıyor. “Bayramınız mübarek” diyor. Sonra arkasını dönüp gidiyor. Hızlı.'],
+      ['efe', 'Gitti. Kamera görünce gitti. Biri yazdı: “Kameradan kaçan amcadan kork.”'],
+      [N, 'Efe yayını kapatıyor. Sana dönüyor. “Peynir reklamını kabul edeyim mi?” diyor. “Paşa için. Paşa kesilmezse reklam yüzü olur. Kesilirse olmaz. Bence Paşa’yı kurtarmanın yolu bu.”'],
+      [N, 'On yedi yaşında bir çocuk, bir koçu bir peynir reklamıyla kurtarmayı düşünüyor. Bu bayramın en mantıklı planı bu olabilir.']],
+      next: 'g3f' },
+
+    g3f: { set: 'ev', on: ['efe', 'haluk'], lines: [
+      [N, 'Efe peynir ajansını arıyor. Hoparlörde. Ajans heyecanlı. Paşa’yı istiyorlar. Bir reklam filmi. Bir koç, bir köy, bir peynir. Slogan hazır bile: “Kaçmaya değer bir lezzet.”'],
+      [N, 'Ajans bir rakam söylüyor. Efe’nin ağzı açık kalıyor. Kekeliyor. Telefonu sana uzatıyor. Sen ne diyeceğini bilmiyorsun. Telefonu birisi alıyor. Haluk Bey. Mali müşavir.'],
+      ['haluk', 'Merhaba. Ben koçun mali müşaviriyim. Rakamı tekrar eder misiniz?'],
+      [N, 'Ajans tekrar ediyor. Haluk Bey gözlüğünü düzeltiyor. “Bu rakam brüt mü net mi?” diyor. Ajans duraklıyor. “Stopaj kimde? Kullanım süresi? Koçun yaşam hakkı sözleşmeye ekleniyor mu?”'],
+      [N, 'Ajans yaşam hakkını anlamıyor. Haluk Bey açıklıyor: koç kesilmeyecek. Sözleşmede yazacak. Reklam yüzü olan koç kurban edilmez. Ajans bunu hiç düşünmemiş. Bir peynir markası, bir koçun yaşam hakkını.'],
+      [N, 'On dakika pazarlık. Haluk Bey her cümlede bir madde ekliyor. Koçun bakım masrafı. Veteriner. Bir de bir madde: “Gelirin yüzde yirmisi Kozluca muhtarlığına, köyün su deposuna.” Ajans kabul ediyor. Başka çaresi yok. Paşa dört milyon izlenmiş.'],
+      ['efe', 'Haluk Bey... siz bunu neden yaptınız?'],
+      ['haluk', 'Ben bir koçun kesilmesini istemem. Bir de annen sabahtan beri bana bakıyor. Bir şey yapmam lazımdı.'],
+      [N, 'Efe gülüyor. Haluk Bey gülmüyor ama kulakları kızarıyor. Telefonu kapatıyor. Paşa’nın sözleşmesi bir mali müşavir tarafından, bir bayram sabahı, bir köy evinin mutfağında yapıldı.'],
+      [N, 'Sadece bir sorun var. Paşa Turan Amca’nın. Turan Amca imzalamazsa sözleşme geçersiz. Haluk Bey bunu biliyor. “Turan imzalar” diyor. “Para var. Turan para gördüğü her şeyi imzalar. Annesinin gözleri bantlıyken bile.”']],
       next: 'g4' },
 
     g4: { set: 'ev', on: ['nehir', 'efe'], lines: [
@@ -179,6 +245,45 @@ export const bolum7 = {
       ['nehir', 'Nebahat Hanım haklıymış. “Torunum gelince her şey çözülür” demişti. Ben inanmamıştım. Şehirliler köyde bir şey çözemez sanıyordum.', 'nehir_yakin'],
       ['nehir', 'İyi iş çıkardınız. Muhtarlık adına teşekkür ederim.', 'nehir_resmi'],
       [N, 'Muhtarlığın penceresinden Turan Amca’nın evi görünüyor. Turan Amca bahçede, telefonla konuşuyor. Paşa’sız. Bıçakçı eli boş dönmüş. Ya da Paşa yakalanmış, bağlanmış, bekliyor. Sen ne yaptıysan.']],
+      next: 'g5c' },
+
+    g5c: { set: 'ev', on: ['nehir'], lines: [
+      [N, 'Muhtarlık. Bilgisayarın ekranı hâlâ açık. Nehir sandalyesinde geriye yaslanıyor. Bir süre konuşmuyor. Sonra çekmeceden bir dosya çıkarıyor. Eski, kenarları kıvrılmış.'],
+      ['nehir', 'Babamın dosyası. 2016. Bizim de bir zeytinliğimiz vardı. Yetmiş ağaç. Babam bir kooperatif kredisine kefil oldu. Bir arkadaşı için. Arkadaş kaçtı. Banka zeytinliği aldı.'],
+      [N, 'Nehir dosyayı açmıyor. Sadece üstüne elini koyuyor. Ekrandaki tapu kaydına bakıyor. Babaannenin zeytinliği. Şerh. Ya da ameliyat günü. Ne gördüyseniz.'],
+      ['nehir', 'Babam iki yıl konuşmadı. Sonra öldü. Ben ziraat okudum. Muhtar oldum. Herkes neden diye sordu. Yirmi dokuz yaşında bir kız, bir köyde. İşte bu yüzden. Kimse bir daha zeytinliğini böyle kaybetmesin diye.'],
+      [N, 'Pencereden meydan görünüyor. Kocazeytin. Altında birileri bayram şerbeti dağıtıyor. Nehir ağaca bakıyor.'],
+      ['nehir', 'Nebahat Hanım bana Mart’ta geldi. “Kızım” dedi, “ben evleneceğim, ama önce bir şey öğrenmem lazım. Zeytinliğim hâlâ benim mi?” Ben de baktım. Şifresi yoktu. Bakamadım. O zaman bir plan yaptık.'],
+      ['nehir', 'Nikâh köyde olacaktı. Herkes gelecekti. Turan da. Herkesin önünde tapu konuşulacaktı. Turan bir şey saklıyorsa herkesin önünde saklayamazdı.'],
+      [N, 'Nehir sana bakıyor. Gözleri ıslak değil. Kuru, kararlı, bir traktör sürücüsünün gözleri. “Babaannen ne zaman öğrendi biliyor musun?” diyor. “Bilmiyordu. Sadece şüpheleniyordu. Bir terzi kumaşın içindeki yanlış dikişi hisseder, görmeden.”'],
+      [N, 'Nehir dosyayı çekmeceye geri koyuyor. Kilitliyor. Anahtarı boynuna asıyor. “Bu akşam sofra var” diyor. “Bu sefer ışıklar sönmeyecek. Jeneratör aldım.”']],
+      next: 'g5d' },
+
+    g5d: { set: 'bahce', on: ['nebahat', 'husnu'], lines: [
+      [N, 'İkindi. Zeytinlik. Babaannen ve Hüsnü ağaçların arasında yürüyor. Yavaş. Babaannenin koluna girmiş Hüsnü, ya da Hüsnü’nün koluna girmiş babaannen. İkisi de birbirine dayanıyor. Sen arkalarından, uzaktan.'],
+      [N, 'Babaannen bir ağacın önünde duruyor. Gövdesi kalın, kıvrık, ortası oyuk. Dedenin dikip büyüttüğü ağaç. 1968. Babaannen gövdeye elini koyuyor.'],
+      ['nebahat', 'Bu Necmi’nin ağacı. Necati doğunca dikti. Her sene ilk zeytini bundan toplardık.'],
+      [N, 'Hüsnü kasketini çıkarıyor. Ağacın önünde, bir mezarın önünde durur gibi. Bir süre bir şey söylemiyor. Sonra konuşuyor, ağaca.'],
+      ['husnu', 'Necmi Bey. Tanışmadık. Ama karını kırk yıl sen korudun. Ben şimdi biraz devralacağım. İzin verirsen.'],
+      [N, 'Rüzgâr esiyor. Gümüş yapraklar dönüyor, bir an beyaz, bir an yeşil. Babaannen gülüyor, gözleri dolu. “İzin verdi” diyor. “Yaprakları çevirdi. Necmi hep böyle yapardı. Bir şeye razı olunca omuz silkerdi.”'],
+      ['husnu', 'Ya razı değilse?'],
+      ['nebahat', 'O zaman zeytin düşürürdü. Kafana.'],
+      [N, 'Hüsnü yukarı bakıyor, temkinle. Zeytin düşmüyor. Henüz yeşil, ağustos. Hüsnü rahatlıyor. Kasketini başına geçiriyor.'],
+      [N, 'Babaannen sana dönüyor. El ediyor. Yanlarına yürüyorsun. Babaannen gövdedeki oyuğu gösteriyor. İçinde bir şey var. Bir naylon poşet. Babaannen çıkarıyor. İçinde bir kâğıt. Bir tapu fotokopisi. 1998.'],
+      ['nebahat', 'Necmi’nin ağacına koymuştum. Kimse bilmez. Bu akşam lazım olabilir. Sende dursun.']],
+      next: 'g5e' },
+
+    g5e: { set: 'sokak', on: ['baris', 'nehir'], lines: [
+      [N, 'Akşama doğru kurban eti dağıtılıyor. Köyün başka evlerinin kurbanları. Paşa hâlâ yaşıyor. Nehir’in elinde bir liste: kırk iki ev. Sen ve Barış poşetleri taşıyorsunuz. Barış eti tutmamaya çalışıyor, poşeti iki parmağıyla.'],
+      [N, 'Birinci ev: bir teyze. Poşeti alıyor, karşılığında bir tabak kurabiye. “Nebahat’ın torunu musun? Maşallah. Kaptan yakışıklı mı? Fotoğrafta yakışıklı.”'],
+      [N, 'Beşinci ev: bir amca. Poşeti alıyor, sizi içeri çağırıyor, bir çay. Çayın arasında bir şey söylüyor. Turan iki yıldır babaannenin zeytinlerini “Turanoil” diye satıyormuş. Ama kooperatife babaannenin adıyla teslim etmemiş. Kendi adıyla.'],
+      ['nehir', 'Biliyorum Hasan Amca. Kayıtlar bende.'],
+      [N, 'On ikinci ev: bir genç kadın, kucağında bir bebek. Poşeti alıyor, Barış’a bakıyor. “Siz kaptanın torunu musunuz?” Barış başını sallıyor. Kadın gülümsüyor. “Kaptan dün bebeğime bir drahmi verdi. Uğur getirsin diye. Bebek gece hiç ağlamadı.”'],
+      ['baris', 'Dedem bu köyde bir efsane oldu. İki günde.'],
+      [N, 'Yirminci ev: Rıfat Dede. Kapıyı açıyor, poşeti alıyor, bir şey demiyor. Kapıyı kapatacakken duruyor. Barış’a bakıyor. Bir şey söylüyor. Bu sefer net: “Dedene söyle. Yarın tıraşını ben yapacağım.” Kapıyı kapatıyor.'],
+      ['baris', 'Bu tehdit mi?'],
+      ['nehir', 'Köyde bu bir şeref. Rıfat Dede kimsenin tıraşını yapmaz. Son yaptığı 1984.'],
+      [N, 'Otuzuncu evde Barış poşeti bırakıp duruyor. Elleri yağlı, kurabiye tabakları kolunda. Nehir’e bakıyor. Sana bakıyor. “Ben bir yıldır bir yerde iki geceden fazla kalmadım” diyor. “Bu köyde üç gün oldu. Herkes adımı biliyor.” Nehir bir şey demiyor. Ama listeye bir isim ekliyor: “Barış.” Neden, sormuyorsun.']],
       next: 'g6' },
 
     g6: { set: 'bahce', mood: 'gece', on: ['nebahat', 'turan', 'gonul', 'husnu'], son: true, lines: [

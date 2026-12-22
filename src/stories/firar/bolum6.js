@@ -46,6 +46,20 @@ export const bolum6 = {
       [N, 'Anons biter bitmez köyde bir hareketlilik başlıyor. Kapılar açılıyor. Kadınlar başörtülerini bağlayarak sokağa çıkıyor. Çocuklar koşuyor. Bir dede bastonuyla meydana doğru yürümeye başlıyor, saat daha dokuz olmasına rağmen.'],
       [N, 'Pencereden Turan Amca’nın evi görünüyor. Kapısı açılıyor. Turan Amca pijamalı, elinde telefon, bahçeye çıkıyor. Hoparlöre bakıyor. Sonra telefonuna. Birini arıyor.'],
       [N, 'Meydandaki iki adam, Turan Amca’nın adamları, birbirlerine bakıyor. Biri termostaki çayı içmeyi bırakıyor. Kırk kişi geliyor. Belki yüz. Belki bütün köy.']],
+      next: 'f0c' },
+
+    f0c: { set: 'sokak', on: ['nehir', 'efe'], lines: [
+      [N, 'Anonstan sonra köy kaynıyor. Kadınlar meydanda sacı kuruyor, gözleme açıyor. Çocuklar ağaçlara kâğıt bayraklar asıyor. Birisi bir pankart yazmış, bir çarşafa, boyayla: “HOŞGELDİN NEBAHAT ABLA.” “Abla” kelimesi çarşafa sığmamış, son iki harfi kenara kıvrılmış.'],
+      ['efe', 'Yayında altı bin kişi. Biri soruyor, “Köyün adı ne, gelmek istiyorum.” Söylemem değil mi?'],
+      ['nehir', 'Söyleme. Köy altı bin kişiyi kaldırmaz. Bir tuvalet var, o da camide.'],
+      [N, 'Nehir’in traktörü meydanın kenarında. Kırmızı, eski, römorklu. Römorka çiçek takılmış. Nehir sabah beşte kalkıp kendisi süslemiş. Nedenini sorunca “babaanneniz böyle istedi” diyor. Başka bir şey demiyor.'],
+      [N, 'Bir teyze Nehir’e yaklaşıyor, kulağına bir şey söylüyor. Nehir’in yüzü değişiyor. Teyze uzaklaşınca sana dönüyor.'],
+      ['nehir', 'Turan sabah Edremit’ten bir doktor çağırmış. Dr. Sinan. Arkadaşı. Bayramın ikinci günü köye gelecekmiş. “Annemin sağlık kontrolü” diye.'],
+      ['efe', 'Neden bayramda? Hastane yok mu?'],
+      ['nehir', 'Nikâh bayramın ikinci günü. Doktor da bayramın ikinci günü. Tesadüf mü sence?'],
+      [N, 'Efe telefonu indiriyor. Bunu yayına koymuyor. Dün akşamdan beri ikinci kez bir şeyi saklıyor. Nehir fark ediyor, Efe’nin omzuna vuruyor. “Aferin” diyor. “Gazeteci olacaksın. İyi gazeteciler her şeyi yayınlamaz.”'],
+      [N, 'Meydanın köşesinde Rıfat Dede bastonuyla duruyor. Takım elbisesini giymiş, 1966’dan kalma gibi. Yakasında bir karanfil. Nehir gözlerini deviriyor. “Rıfat Dede” diyor. “Elli dokuz yıl sonra yarışmaya hazırlanmış.”'],
+      [N, 'Uzaktan bir korna. Bir değil. Bir sürü. Bir araba köy yoluna sapmış, beyaz, tozlu. Arkasında kurdeleler. Ön camda bir yazı, ruju ile yazılmış: “Kozluca ya da ölüm.”']],
       next: 'f1' },
 
     f1: { set: 'sokak', on: ['nebahat', 'husnu', 'turan'], lines: [
@@ -84,6 +98,33 @@ export const bolum6 = {
       ['turan', 'Bende anne. Emanet. Bayramdan sonra noterde lazım. Sonra veririm.', 'kimlik_birak'],
       [N, 'Babaannen bir an Turan Amca’ya bakıyor. Uzun uzun. Sonra gülümsüyor. “Peki” diyor. Sadece “peki”. Ama Kapalıçarşı’da kırk yıl “peki” diyen bir kadının “peki”si, “bekle sen” demektir.', 'kimlik_babada'],
       [N, 'Babaannen bir an Turan Amca’ya bakıyor. Uzun uzun. Sonra gülümsüyor. “Peki” diyor. Sadece “peki”. Ama Kapalıçarşı’da kırk yıl “peki” diyen bir kadının “peki”si, “bekle sen” demektir.', 'kimlik_birak']],
+      next: 'f1c' },
+
+    f1c: { set: 'sokak', on: ['husnu', 'nebahat'], lines: [
+      [N, 'Hüsnü Kaptan kahvenin önüne götürülüyor. Köyün ihtiyarları sırada. Bir el sıkışma töreni. Biri “hoş geldin kaptan”, biri “denizden mi geldin”, biri “bizim Nebahat’ı mı alıyorsun?”'],
+      [N, 'Sonra Rıfat Dede. Takım elbiseli, karanfilli. Bastonunu yere vuruyor. Hüsnü’yü tepeden tırnağa süzüyor. İkisi de seksenlerinde. İkisi de bıyıklı. İkisi de bir zamanlar aynı kıza âşık.'],
+      ['husnu', 'Selamünaleyküm. Hüsnü. Kaptan. Emekli.'],
+      [N, 'Rıfat Dede elini uzatmıyor. Bir tavla tahtasını gösteriyor. Bir meydan okuma. Bütün köy etrafına toplanıyor. Efe’nin telefonu havada. Nehir başını iki yana sallıyor.'],
+      ['nebahat', 'Rıfat! Utan biraz! Elli dokuz yıl oldu!'],
+      [N, 'Rıfat Dede utanmıyor. Hüsnü oturuyor. Oyun başlıyor. Hüsnü her hamleden önce bir fıkra anlatıyor. Rıfat Dede gülmüyor. Hiçbir fıkraya. Martı fıkrasına bile. Hüsnü şaşırıyor. Martı fıkrası herkesi güldürür.'],
+      [N, 'Rıfat Dede kazanıyor. İlk oyunu. Köy alkışlıyor. Hüsnü bıyığını sıvazlıyor. İkinci oyun. Hüsnü kazanıyor. Üçüncü oyun: kalabalık nefesini tutmuş. Hüsnü bir dü-şeş atıyor. Bitti.'],
+      [N, 'Rıfat Dede bir süre tahtaya bakıyor. Sonra karanfili yakasından çıkarıyor. Hüsnü’nün ceketine takıyor. Kimse bir şey demiyor.'],
+      ['husnu', 'Bu ne?'],
+      [N, 'Rıfat Dede sonunda konuşuyor. Takma dişleri net bir şekilde yerinde: “1966’da bunu ona verecektim. Vermedim. Sen ver. Sen kazandın.” Sonra bastonunu alıp gidiyor. Kahvenin içine. Kimse arkasından bakamıyor.'],
+      [N, 'Babaannen gözlerini siliyor. Lila hırkasının koluyla. “Rıfat” diyor. “Hep böyleydi. Çok konuşmaz, bir şey yapar.” Hüsnü karanfile bakıyor. Sonra babaannene uzatıyor. Babaannen alıyor. Saçının topuzuna takıyor.']],
+      next: 'f1d' },
+
+    f1d: { set: 'kafe', on: ['efe', 'nehir'], lines: [
+      [N, 'Kahvehanenin televizyonu açık. Bir haber kanalı. Alt bantta: “#BabaanneFirarda: Kozluca köyüne traktörle giriş.” Ekranda, on dakika önceki görüntü. Bu meydan. Bu traktör. Bu insanlar.'],
+      [N, 'Kahvehanedeki amcalar televizyona bakıyor. Sonra kapıdan meydana bakıyor. Sonra yine televizyona. Bir amca kendini ekranda görüyor, okey taşını havada tutarken. “Bu benim!” diye bağırıyor. “Ben televizyondayım!”'],
+      ['efe', 'Bunu ben çektim. Kanal benden almış. İzin de sormadan. Altına “sosyal medya” yazmışlar.'],
+      ['nehir', 'Köy televizyona çıktı. İlk defa. Son çıktığımızda 1999 depremiydi. Cami minaresi yıkılmıştı.'],
+      [N, 'Muhabir stüdyoda konuşuyor: “Yetmiş dokuz yaşındaki Nebahat Hanım ve seksen bir yaşındaki Hüsnü Bey’in aşk hikâyesi Türkiye’yi sardı. Uzmanlar ‘geç yaşta aşk’ konusunu tartışıyor.” Ekranda bir psikolog. Bir yaşlılık uzmanı. Bir de bir astrolog.'],
+      [N, 'Astrolog konuşuyor: Nebahat Hanım akrep burcuymuş, Hüsnü Bey balık. “Su grupları. Kader. Elli dokuz yıl Satürn’ün geri hareketi.” Kahvehane kahkahaya boğuluyor. Rıfat Dede bile.'],
+      ['nehir', 'Nebahat Hanım akrep değil. Kooperatif kaydında doğum tarihi var. Yay.'],
+      ['efe', 'Ben bunu yazayım mı? “Astrolog yanıldı, babaanne yay.” Bir milyon izlenir.'],
+      [N, 'Kahveci Hamdi Efendi televizyonun sesini açıyor. Haberin sonunda bir cümle: “Ailenin bayram sonrası düğün yapacağı konuşuluyor. Nebahat Hanım’ın büyük oğlu Turan Bey ise kameralarımıza ‘annemin sağlığı her şeyden önemli’ dedi.” Ekranda Turan Amca. Takım elbiseli. Gülümseyerek. Dün çekilmiş.'],
+      [N, 'Kahvehane susuyor. Nehir kollarını kavuşturuyor. “Kameraya konuşmuş” diyor. “Bizden önce. Sağlık. Doktor çağırdığı gün.” Efe telefonunu indiriyor. Yayını kapatıyor. Üçüncü kez.']],
       next: 'f2' },
 
     f2: { set: 'ev', on: ['nebahat', 'baba'], lines: [
@@ -115,6 +156,24 @@ export const bolum6 = {
       [N, 'Akşama doğru babaannen avluya çıkıyor. Elinde dikiş makinesinden yeni çıkmış bir şey. Bir yaka. Küçük, işlemeli, papatyalı. Elli dokuz yıl önceki elbisenin yakasının aynısı.'],
       ['nebahat', 'Gelinliğe takacağım. Eskisi gibi. Bir de sana bir şey söyleyeceğim. Turan bu akşam bir şey yapacak. Bilmiyorum ne. Ama yapacak. Gözünü dört aç.'],
       [N, 'Kahvehanenin önünden bir kahkaha sesi geliyor. Turan Amca’nın kahkahası. Bütün köyü dolduran, gür, sahte bir kahkaha.']],
+      next: 'f2c' },
+
+    f2c: { set: 'ev', on: ['nebahat', 'anne', 'gonul'], lines: [
+      [N, 'Öğleden sonra. Babaannenin evinin arka odası. Kırmızı bavul açık. İçinden çıkan şey: bir gelinlik. Fildişi rengi, dantel yakalı, uzun kollu. Babaannen kendi dikmiş. Üç ayda. Gece gece.'],
+      ['anne', 'Anne... Bunu ne zaman diktin?'],
+      ['nebahat', 'Mart’ta başladım. Facebook’tan iki hafta sonra. Hüsnü “evlen benimle” demeden başladım. Bir terzi önce kumaşı keser, sonra soru sorar.'],
+      [N, 'Gönül Hala gelinliğin eteğine dokunuyor. Dantele. Gözleri doluyor. Gönül Hala ağlamaz, kızar. Ama şimdi ağlıyor, kızmadan.'],
+      ['gonul', 'Benim gelinliğimi de sen dikmiştin. Hatırlıyor musun? Ben bu kolları beğenmemiştim. Söküp yeniden diktin. Üç kere.'],
+      ['nebahat', 'Dört kere. Biri gece yarısı. Sen uyuyordun.'],
+      [N, 'Babaannen gelinliği giymeye çalışıyor. Bel biraz dar. Üç ayda iki kilo almış. Hüsnü’yle yedikleri boyozlar. Annen arkasından fermuarı çekiyor. Fermuar takılıyor.'],
+      ['nebahat', 'Toplu iğne. Çantamda. Sevda, ver şunu.'],
+      [N, 'Babaannen ayakta, gelinlikle, ağzında toplu iğneler, kendi belini daraltıyor. Annen bir yandan, Gönül Hala öbür yandan tutuyor. Yetmiş dokuz yaşında bir terzi, kendi gelinliğinin son provası.'],
+      ['gonul', 'Anne, bir şey sorayım mı? Kızma.'],
+      ['nebahat', 'Ağzımda iğne var Gönül. Kızamam.'],
+      ['gonul', 'Mutlu musun?'],
+      [N, 'Babaannen iğneleri ağzından tek tek çıkarıyor. Bir, iki, üç. Sonra aynaya bakıyor. Odanın köşesindeki eski, lekeli, çerçevesi oyulmuş ayna. Kendine bakıyor. Uzun.'],
+      ['nebahat', 'Kırk yıl makinenin başında oturdum. Ne diktiğimi biliyordum, ne yaşadığımı bilmiyordum. Şimdi biliyorum. Mutlu muyum? Korkuyorum. Mutluluk böyle bir şeymiş galiba.'],
+      [N, 'Annen ağlıyor. Gönül Hala ağlıyor. Sen kapının eşiğinde, ağlamamaya çalışıyorsun. Babaannen size bakıp kahkahayı basıyor. “Ne bu, cenaze mi?” diyor. “Düğün bu. Gülün biraz.”']],
       next: 'f3' },
 
     f3: { set: 'kafe', on: ['turan', 'husnu', 'haluk'], lines: [
@@ -146,6 +205,34 @@ export const bolum6 = {
       [N, 'Barış masanın başında seni bekliyor. Yüzünü görünce bir şey anlıyor. “Ne oldu?” diye fısıldıyor. Sen başını sallıyorsun. Sonra. Şimdi değil.'],
       [N, 'Hüsnü Kaptan okeyde dördüncü eli de kazanıyor. Amcalar artık ona hayran. Biri “Kaptan, bir el daha” diyor. Hüsnü kalkıyor, kasketini takıyor. “Yarın akşam” diyor. “Bu akşam arife sofrası var. Gelinin evinde.”'],
       [N, 'Gelin. Köyde artık babaannene gelin diyorlar. Yetmiş dokuz yaşında, gelin.']],
+      next: 'f3c' },
+
+    f3c: { set: 'bahce', on: ['baris', 'nehir', 'anne'], lines: [
+      [N, 'Avluda sofra kuruluyor. Üç masa birleştiriliyor. Barış masaları taşıyor, Nehir sandalyeleri. İkisi aynı masanın iki ucunu tutuyor, aynı anda kaldırıyorlar, aynı anda indiriyorlar. Bir ritim tutturmuşlar.'],
+      ['baris', 'Muhtar olmak zor mu?'],
+      ['nehir', 'Kabin memuru olmaktan kolay. En azından burada insanlar kemer takmayınca düşmüyor.'],
+      ['baris', 'Düşüyorlar ama. Traktörden.'],
+      [N, 'Nehir gülüyor. Barış da. Sen bir sandalye taşırken ikisinin arasından geçiyorsun. İkisi de sana bakıyor. Aynı anda. Bir an, bir sandalye, üç kişi.'],
+      [N, 'Mutfakta bir kriz. Annen ile köyün kadınları arasında bir savaş. Annen sarma diyor. Köy kadınları dolma diyor. Aynı şey. Ama değil. Annen asma yaprağını ince kıyar, köyde kalın. Annen limon koyar, köyde koymazlar. Bir teyze annenin sarmasından bir tane ağzına atıyor. Çiğniyor. Herkes bekliyor.'],
+      [N, 'Teyze yutuyor. “İstanbul sarması” diyor, küçümseyerek. Sonra bir tane daha alıyor. Sonra bir tane daha. Annen kollarını kavuşturuyor, zafer kazanmış.'],
+      ['anne', 'Saniye’ye söyleyeceğim. Kozluca’yı sarmayla fethettim.'],
+      [N, 'Avluda Barış sana yaklaşıyor. Elinde iki bardak ayran. Birini uzatıyor. “Muhtar ilginç biri” diyor. Kayıtsız gibi. Ama göz ucuyla senin yüzüne bakıyor, ne diyeceğini bekliyor.'],
+      [N, 'Nehir de yaklaşıyor. Elinde bir tepsi gözleme. “Kabin memuru ilginç biri” diyor, sana. Kayıtsız gibi. Göz ucuyla senin yüzüne bakıyor. Sen iki tepsinin, iki bakışın arasında, bir bardak ayranla.'],
+      [N, 'Kurtaran annen oluyor. Mutfaktan bağırıyor: “Bu masaları kim dizdi? Hepsi eğri!” Barış ve Nehir aynı anda dönüyor. “O” diyorlar, birbirlerini göstererek. Annen ikisine de bir tepsi tutuşturuyor.']],
+      next: 'f3d' },
+
+    f3d: { set: 'bahce', on: ['gonul', 'efe'], lines: [
+      [N, 'Sofradan önce bir kriz daha. Efe’nin yayınında bir yorum. Bir kullanıcı adı: “Kenan_1975.” Yorum: “Annene söyle, gelinliği çok yakışmış.” Efe yorumu görünce donup kalıyor. Gönül Hala omzunun üstünden görüyor.'],
+      ['gonul', 'Bu... bu Kenan mı? Baban mı?'],
+      ['efe', 'Bilmiyorum. Kenan_1975. Babam yetmiş beş doğumlu.'],
+      [N, 'Gönül Hala telefonu Efe’nin elinden alıyor. Yoruma bakıyor. Uzun. Sonra profil fotoğrafına tıklıyor. Bir balık. Bir adam bir balık tutmuş, yüzü görünmüyor, sadece balık. Kenan balık tutmayı severdi.'],
+      ['gonul', 'Bir yıl. Bir yıldır bir mesaj atmadı. Çocuğun doğum gününü bile. Şimdi gelinliğe yorum yazıyor. Benim annemin gelinliğine.'],
+      [N, 'Gönül Hala kızgın. Ama kızgınlığın altında başka bir şey var. Telefonu Efe’ye geri veriyor. Elleri titriyor.'],
+      ['efe', 'Anne, silmemi ister misin?'],
+      [N, 'Gönül Hala bir süre bir şey demiyor. Sonra “hayır” diyor. Sonra “evet” diyor. Sonra “bilmiyorum” diyor. Üç cevap, üç saniye. Gönül Hala hayatında ilk defa bir şeyi bilmiyor.'],
+      ['gonul', 'Bırak. Kalsın. Gelinlik gerçekten yakışmış. Doğru bir şey söylemiş. Ömründe bir kere.'],
+      [N, 'Efe yorumu bırakıyor. Kalbe basmıyor. Cevap da yazmıyor. Ama telefonunu cebine koyarken bir şey kıpırdıyor yüzünde. On yedi yaşında, bir yıldır babasız, bir yorumla.'],
+      [N, 'Gönül Hala avlunun öbür ucuna bakıyor. Haluk Bey masaları düzeltiyor, cetvelle ölçer gibi. Gönül Hala bir an ona bakıyor. Sonra saçını düzeltiyor. Sonra bir sandalye kapıp Haluk Bey’in yanına gidiyor. “Bu masa eğri” diyor. Haluk Bey “biliyorum” diyor. “Bir buçuk santim.”']],
       next: 'f4' },
 
     f4: { set: 'bahce', mood: 'gece', on: ['nebahat', 'turan', 'gonul', 'baba'], lines: [
@@ -180,6 +267,21 @@ export const bolum6 = {
       [N, 'Masada önce sessizlik, sonra Efe alkışlamaya başlıyor. Sonra Barış. Sonra annen. Sonra, en son, gözleri yaşlı, baban. Gönül Hala alkışlamıyor ama ağlıyor. Haluk Bey çayına bakıyor.'],
       [N, 'Turan Amca da alkışlıyor. Yavaş, düzenli, gülümseyerek. Bir saniye sonra elini cebine sokuyor. Telefonunu çıkarıyor. Bir mesaj yazıyor. Kısa. Gönderiyor.'],
       [N, 'Ve tam o anda, köyün bütün ışıkları sönüyor.']],
+      next: 'f4c' },
+
+    f4c: { set: 'bahce', mood: 'gece', on: ['husnu', 'turan', 'efe'], lines: [
+      [N, 'Sofra. Otuz kişi. Asmanın altında lambalar, bir uzatma kablosuyla komşudan çekilmiş. Masada her şey var: annenin sarması, köyün dolması, Yenge Hacer’in kuzusu, Hüsnü’nün Cunda’dan getirdiği lokum.'],
+      [N, 'Efe telefonu masanın ucuna dikmiş. Yayında on bin kişi. Bir yorum: “Kaptan konuşsun!” Bir yorum daha: “Kaptan konuşsun!” Yüz yorum: “KAPTAN KONUŞSUN.”'],
+      [N, 'Hüsnü ayağa kalkıyor. Yavaş. Çatalla bardağına vuruyor. Tın tın. Sofra susuyor.'],
+      ['husnu', 'Ben konuşmayı bilmem. Fıkra bilirim. Ama bu akşam fıkra yok.'],
+      ['husnu', 'Elli dokuz yıl bekledim. Siz de iki gündür beni kovaladınız. Kusura bakmayın. Bir vapur bir kere kaçarsa, ikincisinde kaptan dümeni bırakmaz.'],
+      [N, 'Sofra alkışlıyor. Rıfat Dede bile, kahvenin kapısından, iki kere alkışlıyor, sonra içeri giriyor. Babaannen yüzünü elleriyle kapatıyor, utangaç, on dokuz yaşında.'],
+      [N, 'Sonra Turan Amca kalkıyor. Şalgam kadehiyle. Gülümseyerek.'],
+      ['turan', 'Anneme sağlık. Anneme mutluluk. Anneme uzun ömür. Annemin her şeyi bizim için bir emanettir. Biz o emanete göz kulak oluruz.'],
+      [N, 'Emanet kelimesinde bir şey var. Masada birkaç kişi kıpırdıyor. Baban. Gönül Hala. Nehir. Babaannen kadehini kaldırmıyor. Turan Amca’ya bakıyor. Gülümsemiyor.'],
+      ['efe', 'Yayında biri yazdı: “Amcanın gözleri gülmüyor.” Bir başkası: “Amca bir şey saklıyor.” Altı yüz beğeni.'],
+      [N, 'Turan Amca oturuyor. Kadehini masaya bırakıyor. Tam o anda asmadaki lambalar titriyor. Bir kere. İki kere. Uzatma kablosu cızırdıyor. Komşunun köpeği havlıyor.'],
+      [N, 'Ve her şey sönüyor.']],
       next: 'f5' },
 
     f5: { set: 'bahce', mood: 'gece', on: ['nebahat', 'baris'], lines: [

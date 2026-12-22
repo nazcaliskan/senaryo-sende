@@ -47,6 +47,19 @@ export const bolum8 = {
       [N, 'Üç kelime söyleyeceğim, tekrar edin: elma, masa, kalem. Babaannen tekrar ediyor. Sonra ekliyor: “Elma Amasya, masa ceviz, kalem kurşun. Sonra soracaksın, biliyorum. Hazırım.”'],
       [N, 'Yüzden geriye yedişer sayın. Doksan üç, seksen altı, yetmiş dokuz. Babaannen duruyor. “Yetmiş dokuz” diyor. “Benim yaşım. Devam edeyim mi, yoksa yaşımla mı ilgileniyorsunuz?”'],
       [N, 'Bekleme salonunda biri kıkırdıyor. Efe. Yayında. Sesi kapalı ama ekranda altyazı yazıyor: “Babaanne doktoru yeniyor.”']],
+      next: 'h0c' },
+
+    h0c: { set: 'hastane', on: ['gonul', 'husnu', 'efe'], lines: [
+      [N, 'Bekleme salonu. Sekiz sandalye, on iki kişi. Bayramın ikinci günü sağlık ocağı köyün en kalabalık yeri. Kurban bıçağıyla parmağını kesen bir amca, bayram şekerinin yanında bozuk para yutan bir çocuk, bir de “Nebahat’ın muayenesini görmeye geldim” diyen dört teyze.'],
+      [N, 'Teyzeler sırayla tahmin yürütüyor. Biri “Saati çizer, kesin çizer” diyor. Biri “Doktor Turan’ın arkadaşı, ne yazsa o yazar” diyor. Biri “Ben geçen sene çizemedim, beni de sordular” diyor. Herkes ona dönüyor. “Ne çizdin?” “Bir güneş çizdim. Saat gibi değil miydi?”'],
+      [N, 'Rıfat Dede de gelmiş. Bastonuyla, takımıyla. Hemşireye gidip bir şey söylüyor. Hemşire bir kâğıt ve kalem veriyor. Rıfat Dede bir köşeye oturuyor, kâğıda eğiliyor.'],
+      ['efe', 'Rıfat Dede, ne yapıyorsun?'],
+      [N, 'Rıfat Dede cevap vermiyor. Beş dakika çiziyor. Sonra kâğıdı havaya kaldırıyor. Bir saat. Kusursuz. Rakamlar yerli yerinde, akrep ikide, yelkovan on birde. Altına yazmış: “84 yaşında. Gözlüksüz.”'],
+      ['husnu', 'Bu ne demek?'],
+      [N, 'Rıfat Dede kâğıdı Hüsnü’ye veriyor. Takma dişlerinin arasından: “Bunu doktora göster. Seksen dört yaşında ben çizerim, Nebahat çizmez mi?” Bekleme salonu alkışlıyor. Parmağı kesik amca bile.'],
+      ['gonul', 'Rıfat Dede, siz bu evliliğe karşı değil miydiniz?'],
+      [N, 'Rıfat Dede omuz silkiyor. Bastonunu yere vuruyor. Bir şey diyor. Efe tercüme ediyor, artık Rıfat Dede’nin dişlerine alışmış: “Ben kaptana karşıyım. Nebahat’ın aklına değil.”'],
+      [N, 'Bozuk para yutan çocuk o anda parayı öksürüyor. Bir drahmi. Hüsnü’nün dünkü harçlığı. Bütün salon bir saniye susuyor. Sonra kahkaha. Muayene odasının kapısının arkasından doktorun sesi geliyor: “Şimdi en önemli soru, Nebahat Hanım.” Bekleme salonu nefesini tutuyor.']],
       next: 'h1' },
 
     h1: { set: 'hastane', on: ['nebahat', 'doktor'], lines: [
@@ -103,6 +116,46 @@ export const bolum8 = {
       [N, 'Kim yazdı o dilekçeyi? Herkes Turan Amca’ya bakıyor. Turan Amca omuz silkiyor. “Ben değilim” diyor. “Köyde herkes bir şey yazar.” Sonra Gönül Hala’ya bakıyor. Gönül Hala kızarıyor. Ama başını iki yana sallıyor. Yazmamış. Ya da yazdığını şimdi pişmanlıkla inkâr ediyor.'],
       [N, 'Nehir kapıdan giriyor. Nefes nefese, elinde arabanın anahtarı. Muhtarlığın arabası değil, kendi arabası, eski bir pikap.'],
       ['nehir', 'Nöbetçi noter Edremit’te, saat on ikiye kadar açık. Şimdi gidersek yetişiriz. Kim geliyor?']],
+      next: 'h2c' },
+
+    h2c: { set: 'sokak', on: ['nebahat', 'turan'], lines: [
+      [N, 'Sağlık ocağının önü. Babaannen merdivenden iniyor. Yavaş, bilerek yavaş. Bekleyen teyzeler etrafını sarıyor. “Ne oldu Nebahat? Çizdin mi?” Babaannen bir şey demiyor. Çantasını açıyor, içinden kendi çizdiği saatin fotokopisini çıkarıyor. Doktordan istemiş.'],
+      [N, 'Saatin akrebi ikide, yelkovanı on birde. Rakamlar yerinde. Ama bir fazlası var: saatin ortasına küçük bir çapa çizmiş. Kaptan için. Bir de altına yazmış: “On biri on geçe. Nikâh saati.”'],
+      [N, 'Teyzeler kahkahayı basıyor. Rıfat Dede kendi saatini babaannenin saatinin yanına tutuyor. İki saat. İkisi de on biri on geçe. Rıfat Dede bir şey demiyor. Kâğıdını katlayıp cebine koyuyor.'],
+      [N, 'Turan Amca kapıda. Telefonu kulağında, sesini alçaltmış. Ama sağlık ocağının önü dar, ses taşıyor. “Hayır. Rapor istediğim gibi değil. Pazartesi. Pazartesi bakarız. Bayram, kimse çalışmıyor.”'],
+      ['turan', 'Anneciğim, geçmiş olsun. Yorulmadın değil mi? Seni eve götüreyim.'],
+      ['nebahat', 'Yorulmadım Turan. Saat çizdim. Yorulacak bir şey değil. Sen yoruldun mu? Bayramda doktor bulmak zor iştir.'],
+      [N, 'Turan Amca gülümsüyor. Gülümseme yarım kalıyor. Babaannen arabasına binmiyor. Hüsnü’nün koluna giriyor. İki ihtiyar, köye doğru, yürüyerek. Bir kilometre. Babaannen dönmeden sesleniyor:'],
+      ['nebahat', 'Edremit’e git. Notere. Ben bilmiyorum orada ne var. Ama Nehir biliyor. Sen bul.'],
+      [N, 'Turan Amca bunu duyuyor. Babaannen bunu duymasını istedi. Yüzü değişiyor. Telefonunu cebine koyuyor, arabasına biniyor. Motoru çalıştırıyor. Ama gitmiyor. Arabanın içinde oturuyor. Bekliyor. Neyi beklediğini bilmiyorsun.']],
+      next: 'h2c2' },
+
+    h2c2: { set: 'bahce', on: ['gonul', 'haluk'], lines: [
+      [N, 'Sağlık ocağının bahçesinde bir bank. Gönül Hala oturuyor. Haluk Bey ayakta, telefonuyla. Gönül Hala bankın öbür ucunu gösteriyor. Haluk Bey bakıyor. Oturuyor. Bankın en ucuna.'],
+      ['gonul', 'Haluk Bey. Siz bu evliliğe hâlâ karşı mısınız?'],
+      ['haluk', 'Ben dün gece babama söyledim. Cunda’daki evi. Bankayı. Hepsini.'],
+      ['gonul', 'Ne dedi?'],
+      ['haluk', 'Bir fıkra anlattı. Martı fıkrası. Sonra “oğlum, ev senin olsun, ben Kozluca’da bir terzinin yanında yaşayacağım” dedi. Sonra uyudu.'],
+      [N, 'Gönül Hala gülüyor. Haluk Bey de gülüyor. Bankın ortasına doğru bir karış kayıyor. Fark etmeden. Gönül Hala fark ediyor. Bir karış o da kayıyor.'],
+      ['gonul', 'Ben kızgın bir kadınım Haluk Bey. Bilin bunu. Boşandım, kızdım. Annem kaçtı, kızdım. Abim ihanet etti, kızdım. Bir tek size kızamadım. Neden bilmiyorum.'],
+      ['haluk', 'Çünkü ben de kızgınım. İki kızgın insan birbirine kızamaz. Matematik.'],
+      ['gonul', 'Mali müşavir matematiği mi bu?'],
+      ['haluk', 'Evet. Eksi çarpı eksi.'],
+      [N, 'Gönül Hala bir şey diyecek, diyemiyor. Haluk Bey cebinden bir kart çıkarıyor. Kartvizit. “Haluk Kaptanoğlu, Mali Müşavir.” Arkasına bir şey yazmış, kalemle: “Bayramdan sonra bir kahve? İzmir’de.”'],
+      [N, 'Gönül Hala kartı alıyor. Okuyor. Çantasına koyuyor. Bir şey demiyor. Sonra bir şey diyor: “Kahveyi ben ödeyeceğim.” Haluk Bey “olmaz” diyor. Gönül Hala “o zaman yarı yarıya” diyor. Haluk Bey “hukuken müşterek fiil” diyor. İkisi de gülüyor. Uzaktan Efe çekiyor. Yayında değil. Kendi için.']],
+      next: 'h2d' },
+
+    h2d: { set: 'sokak', on: ['nehir', 'baris', 'efe'], lines: [
+      [N, 'Muhtarlığın önünde Nehir’in pikabı. Eski, mavi, kasasında bir saman balyası, bir köpek. Köpeğin adı Tapu. Nehir koymuş. Babasının zeytinliği gittikten sonra almış. “Bir tapum olsun” diye.'],
+      ['efe', 'Köpeğin adı Tapu mu? Ciddi misin?'],
+      ['nehir', 'Ciddiyim. En sadık tapu bu. Bankaya ipotek edilemez.'],
+      [N, 'Tapu Efe’ye havlıyor, sonra elini yalıyor. Efe yayına alıyor. “Muhtarın köpeği Tapu” başlığıyla. İki dakikada on bin beğeni. Tapu meşhur oluyor.'],
+      [N, 'Barış pikabın yanına geliyor. Elinde bir dosya. Haluk Bey’den almış. Hüsnü’nün kimlik fotokopisi, nüfus kayıt örneği. “Nikâh için lazım olur” diyor. “Babam sonunda verdi. Söylene söylene.”'],
+      ['baris', 'Edremit kırk dakika. Noter bayramda açık mı?'],
+      ['nehir', 'Nöbetçi noter var. Kâtibi tanırım. Annemin okul arkadaşı. Bulmaca sever.'],
+      [N, 'Nehir pikabın kapısını açıyor. Ön koltuk iki kişilik. Üç kişisiniz. Bir de Tapu. Barış ön koltuğa bakıyor, sonra sana, sonra Nehir’e. Nehir sana bakıyor, sonra Barış’a. İkisi de bir şey söylemiyor.'],
+      ['efe', 'Ben gelmiyorum. Ben babaannemi yayınlayacağım. Siz üçünüz... hayır, ikiniz... ya da üçünüz... neyse. Karar verin. Ben kaçtım.'],
+      [N, 'Efe gidiyor, gülerek. Tapu kasada kuyruğunu sallıyor. Pikabın motoru homurdanarak çalışıyor. Bir karar vermen lazım.']],
       next: 'h3' },
 
     h3: { set: 'sokak', on: ['nehir', 'baris'], lines: [
@@ -131,6 +184,35 @@ export const bolum8 = {
       ['nehir', 'Kabin Bey, siz hep böyle çok mu soru sorarsınız?', 'noter_ikisi'],
       [N, 'Edremit. Bayram öğleni. Sokaklar boş, dükkânlar kapalı, bir tek fırınlar ve eczaneler açık. Bir apartmanın ikinci katında, camında: “Nöbetçi Noter. Bayram boyunca 09.00-12.00.”'],
       [N, 'Saat on bir buçuk. Yarım saat var.']],
+      next: 'h3c' },
+
+    h3c: { set: 'sokak', on: ['nehir', 'baris'], lines: [
+      [N, 'Edremit yolu. Pikabın radyosu tek bir kanal çekiyor: bir yerel radyo, bayram özel programı, türküler ve istek. Spiker bir isteği okuyor: “Kozluca’dan Rıfat Dede, Nebahat Hanım’a ‘Yüksek yüksek tepelere’yi istiyor.”'],
+      ['nehir', 'Rıfat Dede radyoyu aramış. Seksen dört yaşında. Bu adam bu hafta hayatının en hareketli haftasını yaşıyor.'],
+      ['baris', 'Bu türkü ne anlatıyor?'],
+      ['nehir', 'Kızı uzağa verirler. Kız ağlar. “Ev ev üstüne yapmayın.”'],
+      ['baris', 'Rıfat Dede kızı uzağa verdiklerini mi söylüyor?'],
+      ['nehir', 'Rıfat Dede elli dokuz yıldır aynı türküyü istiyor. Her bayram. Radyo onu tanıyor. Ama ilk defa Nebahat Hanım’ın adını söyledi.'],
+      [N, 'Yol kıvrılıyor. Kaz Dağları sağda. Bir traktör önünüzde, saatte yirmi kilometre. Nehir sollamıyor. “Muhtar sollamaz” diyor. “Bütün köy duyar.” Barış saatine bakıyor. Nehir saatine bakmıyor. Sen ikisinin arasında, bir türkünün içinde.'],
+      [N, 'Traktör sonunda sağa çekiyor. Şoför el sallıyor. Nehir’i tanıyor. Herkes Nehir’i tanıyor. Nehir kornaya iki kere basıyor, selam. Pikap hızlanıyor. Tapu kasada havlıyor, rüzgâra.'],
+      ['baris', 'Bir şey soracağım. Bu nikâh olursa... dedem ve babaannen nerede yaşayacak?'],
+      ['nehir', 'Kozluca’da. Babaannen öyle istiyor. Bir zeytinlik, bir ev, bir deniz yok ama dağ var.'],
+      ['baris', 'Dedem denizsiz yaşayamaz.'],
+      ['nehir', 'Dedeniz elli dokuz yıl Nebahat Hanım’sız yaşadı. Denizsiz de yaşar. Hem buradan deniz kırk dakika. Pikapla.'],
+      [N, 'Barış bir şey demiyor. Pencereden bakıyor. Sonra gülüyor. “Kırk dakika” diyor. “Benim uçuşlarım kırk dakikada kalkar.” Edremit’in tabelası görünüyor.']],
+      next: 'h3d' },
+
+    h3d: { set: 'sokak', on: ['nehir', 'baris'], lines: [
+      [N, 'Edremit. Bayramın ikinci günü, öğle. Sokaklar boş, dükkânlar kapalı. Nöbetçi noterlik bir apartmanın birinci katında. Kapıda bir kâğıt: “Öğle arası. 13.30’da döneceğiz.” Saat on iki kırk.'],
+      ['baris', 'Elli dakika. Uçuş rötarı gibi.'],
+      [N, 'Apartmanın önünde bir simitçi. Bayramda simit satan tek adam. Nehir üç simit alıyor. Tapu kasadan atlıyor, simitçinin tezgâhının önünde oturuyor, bakıyor. Simitçi Tapu’ya bir simit atıyor. Tapu havada yakalıyor.'],
+      ['nehir', 'Tapu simit sever. Babam her sabah ona yarım simit verirdi.'],
+      [N, 'Karşıdan bir polis arabası geçiyor. Yavaşlıyor. Camdan bir polis bakıyor, Tapu’ya. Sonra Nehir’e. “Muhtarım!” diyor. “Bayramınız mübarek! Bu köpek dün televizyondaydı!”'],
+      ['baris', 'Köpek de mi meşhur?'],
+      ['nehir', 'Efe yayınladı. Tapu meşhur. Bir peynir firması Tapu’yu da istemiş.'],
+      [N, 'Polis arabası gidiyor. Barış simidini ikiye bölüyor. Yarısını sana uzatıyor. Nehir de kendi simidini ikiye bölüyor. Yarısını sana uzatıyor. İki yarım simit, iki elde. Sen ikisini de alıyorsun. Ne yapacaksın? Simitçi gülüyor.'],
+      [N, 'Kırk dakika apartmanın merdiveninde oturuyorsunuz. Barış uçuş hikâyeleri anlatıyor: bir yolcu pilot kabinine girmek istemiş, çünkü pilotun annesiymiş. Nehir köy hikâyeleri anlatıyor: bir teyze muhtarlık seçiminde oy pusulasına “Nehir kızım” yazmış, geçersiz sayılmış, teyze bir hafta küsmüş.'],
+      [N, 'Saat bir buçuk. Merdivenden ayak sesleri. Gözlüklü, hırkalı bir kadın, elinde bir bulmaca dergisi. Kâtip. Nehir ayağa kalkıyor. “Melek Abla!” Kâtip Nehir’i görünce gözlüğünü indiriyor. “Nehir! Bayramda noterde ne arıyorsun?”']],
       next: 'h4' },
 
     h4: { set: 'resmi_daire', on: ['nehir'], lines: [
@@ -164,6 +246,30 @@ export const bolum8 = {
       [N, 'Kâtip o günü hatırlıyor. Bir kadın gelmiş, koyu gözlüklü, başörtülü, hiç konuşmamış. Oğlu her şeyi anlatmış. “Annem ameliyattan çıktı, gözleri hassas” demiş. Kimlik vermiş. Fotoğraf eski, kırk yaşında bir kadın. Kâtip yüze bakmış, bir şey dememiş.'],
       [N, 'Babaannenin kimliği. Turan Amca’nın elinde olan kimlik. O gün de onun elindeymiş. Kırk yıllık bir vesikalık, koyu bir gözlük ve bir başörtüsü. Babaannen o masaya hiç oturmamış. Başka biri oturmuş.'],
       [N, 'Saat on ikiye beş var. Kâtip dosyayı kapatıyor. “Bunu söylemedim” diyor. “Ama bir gün bir savcı sorarsa, hatırlarım.”']],
+      next: 'h4c' },
+
+    h4c: { set: 'resmi_daire', on: ['nehir'], lines: [
+      [N, 'Kâtip dosyayı kapatırken bir şey hatırlıyor. Gözlüğünü çıkarıyor. 14 Mart 2021. O gün. Hatırlıyor. Çünkü tuhaf bir gündü.'],
+      [N, 'Bir adam gelmiş, güler yüzlü, sırtı sıvazlayan. Yanında bir hanım. Koyu güneş gözlüğü takmış, mart ayında. Hiç konuşmamış. Adam her şeyi okumuş, hanım her şeye başını sallamış. Kâtip imza yerini göstermiş, hanım parmağıyla yoklamış, bulmuş.'],
+      ['nehir', 'Parmağıyla mı yokladı? Göremiyor muydu?'],
+      [N, 'Kâtip başını sallıyor. O zaman bir şey düşünmemiş. Yaşlı, yorgun, belki migren. Ama şimdi düşünüyor. Gözlüğünü takıyor, sana bakıyor.'],
+      [N, 'Kâtip anlatıyor: Hanım çıkarken bir şey demiş. Tek cümle. “Turan, bu kâğıt hastane kâğıdı mı?” Adam “evet anne” demiş. Kâtip bunu unutmamış, çünkü noterde kimse “hastane kâğıdı” demez.'],
+      ['nehir', 'Bunu yazılı verir misiniz? Bir tutanak. Bir beyan.'],
+      [N, 'Kâtip duraklıyor. Bayram. Nöbet. Patronu yok. Bir beyan riskli. Sonra bulmacaya bakıyor. Yarım kalmış bir kelime. “Sekiz harf, adalet.” Kâtip kalemi alıyor, yazıyor: “HAKKANİYET.” Dokuz harf. Siliyor. Sonra boş bir kâğıt çekiyor.'],
+      [N, 'Kâtip beyanı yazıyor. El yazısıyla, yavaş. Hatırladığı kadar. İmzalıyor. Mühür vuramıyor, yetkisi yok. Ama imzası, adı, sicil numarası. Kâğıdı sana uzatıyor.'],
+      [N, 'Sonra bulmacaya dönüyor. “Sekiz harf, adalet.” Nehir eğiliyor, kâtibin kulağına fısıldıyor. Kâtip yazıyor. “HAKSEVER.” Tutmuyor. İkisi gülüyor. Bulmaca yarım kalıyor.']],
+      next: 'h4d' },
+
+    h4d: { set: 'kafe', on: ['nehir', 'baris'], lines: [
+      [N, 'Noterliğin karşısında bir büfe. Tost, ayran, çay. Bayramda açık olan tek yer. Büfeci tostları kesiyor, ortadan, çapraz. Nehir tostunu ikiye bölüp yarısını Tapu’ya veriyor. Tapu kasadan atlayıp gelmiş, büfenin önünde oturuyor.'],
+      [N, 'Masada üç kâğıt. Vekâletname kopyası. Epikriz ya da hastane kaydı, telefonda. Kâtibin beyanı. Üç kâğıt, bir terzinin hayatı, bir zeytinliğin yüz kırk ağacı.'],
+      ['baris', 'Bunlar yeter mi? Bir mahkemede?'],
+      ['nehir', 'Mahkemede bilmiyorum. Ama bir sofrada yeter. Babaannen mahkeme istemiyor. Babaannen Turan’ın yüzüne bakıp “sen bunu yaptın” demek istiyor. Herkesin önünde.'],
+      [N, 'Barış tostunu yemeden bırakıyor. Kâğıtlara bakıyor. Sonra sana. “Benim babam da aynısını yaptı” diyor. “Cunda’daki ev. Dedeme sormadan teminat gösterdi. Fark ne biliyor musun? Benim babam dün gece itiraf etti. Dedeye. Sizin amcanız etmeyecek.”'],
+      ['nehir', 'Etmez. Turan’ı tanırım. Turan kooperatifte bir kere yanlış tartı yaptı, iki yüz gram. Yakaladık. “Tartı bozuk” dedi. Tartıyı değiştirdik. Yine iki yüz gram. “Bu tartı da bozuk” dedi.'],
+      [N, 'Barış gülüyor. Nehir gülüyor. Sen de gülüyorsun, ama bir yerde kırılıyor. Bu senin amcan. Çocukken seni omzunda taşıyan, zeytin ağacına tırmandıran amca. İki yüz gram.'],
+      [N, 'Büfeci radyoyu açıyor. Yine o yerel kanal. Spiker: “Kozluca’dan bir istek daha. Nebahat Hanım, Rıfat Dede’ye bir türkü istiyor. ‘Dere boyu kavaklar.’” Nehir kahkahayı basıyor. “Babaannen cevap verdi!”'],
+      [N, 'Kâğıtları toplayıp kalkıyorsunuz. Noterliğin önüne yürüyorsunuz, pikaba. Ve noterliğin önünde, gölgede, bir adam duruyor. Siyah cipinin yanında. Güler yüzlü. Sizi bekliyor.']],
       next: 'h5' },
 
     h5: { set: 'sokak', mood: 'gergin', on: ['turan'], lines: [

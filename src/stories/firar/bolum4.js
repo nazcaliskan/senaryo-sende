@@ -66,6 +66,20 @@ export const bolum4 = {
       [N, 'Ve Turan Amca o meydana bakan evde oturuyor. Babaannen Turan’ın burnunun dibinde evleniyor. Ya delilik ya dahilik. Babaannen için bu ikisi hep aynı şey oldu.'],
       [N, 'Kahvenin kapısından bir gölge giriyor. Haluk Bey. Tek başına. Gönül Hala yok. Kravatını gevşetmiş, ceketi kolunda. Terlemiş. Sana ve Barış’a bakıyor, sonra Rıfat Ağabey’e.'],
       [N, 'Barış kâğıdı hızla cebine sokuyor. Haluk Bey görmüyor. Ya da görüp sesini çıkarmıyor. Tezgâha yaslanıyor, bir çay istiyor. Rıfat Ağabey çayı koyarken Haluk Bey’e uzun uzun bakıyor. Bir şey biliyormuş gibi.']],
+      next: 'd1c' },
+
+    d1c: { set: 'kafe', on: ['baris'], lines: [
+      [N, 'Kahvenin sahibi Yaşar Reis. Yetmişlerinde, kollarında solmuş çapa dövmeleri, ağzında söndürülmüş bir sigara, yakmıyor, sadece tutuyor. Barış’ı görünce masanın arkasından çıkıyor.'],
+      [N, 'Yaşar Reis Barış’ın yanaklarını sıkıyor, otuz bir yaşındaki adamın. “Küçük kaptan!” diye bağırıyor. Bütün kahve dönüp bakıyor. Barış’ın kulakları kızarıyor.'],
+      ['baris', 'Yaşar Amca, lütfen. İnsanlar var.'],
+      [N, 'Yaşar Reis sana dönüyor. Anlatıyor, sormadan: Bu çocuk sekiz yaşında dedesinin vapuruna binmiş, Midilli’ye. Yarım saatte üç kere kusmuş. Dedesi onu köprüüstüne almış, dümeni tutturmuş, kusmak geçmiş. “Kaptan olacak” demişler. Kabin memuru olmuş. Yine de havada.'],
+      ['baris', 'Yükseklikte mide bulantısı olmuyor. Dalga yok. Bilimsel.'],
+      [N, 'Yaşar Reis kahkahayı basıyor. Sonra ciddileşiyor, sesini alçaltıyor. Dün akşam Hüsnü buradaymış. Yanında beyaz saçlı, lila hırkalı bir hanım. İki çay, bir boyoz. Hanım boyozu ortadan bölmüş, büyük yarısını Hüsnü’ye vermiş.'],
+      [N, 'Hüsnü bir de bir şey sormuş: Kozluca’ya en kestirme yol hangisi? Yaşar Reis Kaz Dağları’nın arkasından, orman yolunu tarif etmiş. Hanım bir kâğıda not almış. Terzi titizliğiyle, kenarına çizgi çekerek.'],
+      ['baris', 'Kozluca. Senin babaannenin köyü değil mi?'],
+      [N, 'Başını sallıyorsun. Barış bir an düşünüyor. Sonra Yaşar Reis’e dönüyor: “Başka bir şey dediler mi?” Yaşar Reis sigarasını ağzının öbür köşesine alıyor.'],
+      [N, 'Demişler. Hanım gülmüş, “Bu sefer vapuru kaçırmıyoruz” demiş. Hüsnü de “Vapur değil, traktör” demiş. İkisi de gülmüş. Yaşar Reis anlamamış. Sen de anlamıyorsun. Traktör mü?'],
+      [N, 'Barış kahvesini bitiriyor, fincanı ters çeviriyor. Yaşar Reis falına bakmıyor. “Senin falın belli” diyor ona. “Yine havada.” Sonra sana göz kırpıyor. Ne demek istediği belli değil. Ya da çok belli.']],
       next: 'd2' },
 
     d2: { set: 'kafe', on: ['haluk', 'baris'], lines: [
@@ -129,6 +143,19 @@ export const bolum4 = {
       [N, 'Barış seni izliyor. Telefonu kapattığında yüzündeki ifadeye bakıyor. Bir şey soracak. Sormuyor. Sadece çayını bitiriyor.'],
       [N, 'Haluk Bey çoktan çıkmış. Kahvenin önünde, iskelenin taşlarına oturmuş, telefonla konuşuyor. Kiminle konuştuğunu duyamıyorsun. Ama bir kelime rüzgârla geliyor: “Kozluca.”'],
       [N, 'Barış da duyuyor. İkiniz birbirinize bakıyorsunuz. Haluk Bey kâğıdı gördü mü? Yoksa başka bir yerden mi biliyor?']],
+      next: 'd3c' },
+
+    d3c: { set: 'sokak', on: ['baris'], lines: [
+      [N, 'Telefonu kapatıyorsun. Barış yanında, Cunda’nın taş sokaklarında yürüyorsunuz. Bir dondurmacı. Maraş usulü, uzun sopalı. Dondurmacı Barış’ı görünce külahı uzatıyor, Barış uzanıyor, külah kaçıyor. Üç kere.'],
+      ['baris', 'Bu oyun beni her sene yener. Otuz bir yıldır.'],
+      [N, 'Dördüncüde külahı yakalıyor. Dondurmacı alkışlıyor. Barış külahı sana uzatıyor. “Senin” diyor. “Ben kazandım, sen ye.” Bu bir jest mi, yoksa sakızlı dondurmayı sevmediği için mi, anlamıyorsun.'],
+      ['baris', 'Telefondaki kimdi? Yüzün değişti.'],
+      [N, 'Anlatıyorsun. Ya hepsini ya bir kısmını. Muhtar Nehir. Nikâh köyde. Bayramın ikinci günü. Kimlik babanın torpidosunda. Barış dinliyor. Dondurma eriyor, parmaklarına akıyor.'],
+      ['baris', 'Yani bir muhtar, bir yetmiş dokuz yaşında terzi ve bir seksen bir yaşında kaptan, bir köyde gizli bir nikâh planlıyor. Bizim aileler de Cunda’da birbirini yiyor.'],
+      ['baris', 'Ben uçakta acil durum anonsu yaparken bu kadar heyecanlanmadım.'],
+      [N, 'Bir kedi ayağına sürünüyor. Barış eğilip okşuyor. Kedi tıslıyor, kaçıyor. Barış omuz silkiyor: “Cunda kedileri de dedem gibi. Kendi bildiklerini okurlar.”'],
+      [N, 'Sokağın ucunda Efe görünüyor, telefonu havada, bir çatıdan çekim yapmaya çalışıyor. Bir teyze pencereden bağırıyor: “Oğlum o benim çatım!” Efe özür diliyor, inmiyor.'],
+      [N, 'Barış sana bakıyor. “Babana ne diyeceksin?” diyor. “Torpido.” Bilmiyorsun. Henüz. Mavi panjurlu eve doğru yürüyorsunuz. İçeriden bağırış sesleri geliyor. İki aile hâlâ ısınıyor.']],
       next: 'd4' },
 
     d4: { set: 'sokak', on: ['gonul', 'haluk', 'baba', 'efe'], lines: [
@@ -186,6 +213,19 @@ export const bolum4 = {
       [N, 'Rıfat Ağabey anlatıyor, sesini alçaltarak. On yaşındaymış, babasının çırağı. Bir mart sabahı genç bir asker gelmiş iskeleye, elinde bir demet papatya. Akşama kadar oturmuş. Son vapur gelmiş, gitmiş. Asker papatyaları denize atmış.'],
       [N, 'Ertesi yıl yine gelmiş. Bu sefer asker değil, tayfa. Sonra kaptan. Sonra evli bir kaptan. Sonra dede bir kaptan. Her on dört Mart. Papatyalar her yıl denize.'],
       [N, 'Rıfat Ağabey tespihi bir kere daha çekiyor. “Bu sabah papatya yoktu elinde” diyor. “Ama yanında kadın vardı. Elli dokuz yıl, evlat. Bir mektup yüzünden. Mektupların suçu yok ama. Mektubu saklayanların suçu var.”']],
+      next: 'd4e' },
+
+    d4e: { set: 'ev', on: ['anne', 'gonul'], lines: [
+      [N, 'Kaptan evinin mutfağı. Annen buraya on dakikada yerleşmiş. Haluk Bey’in buzdolabında üç yumurta, bir kavanoz turşu ve bir şişe rakı var. Annen bunu bir hakaret olarak algılamış. Markete gidip dönmüş. Şimdi tencere kaynıyor.'],
+      [N, 'Mutfak duvarı vapur maketleriyle dolu. Ve bir dolabın üstünde bir defter. Kareli, kenarları yıpranmış. Annen tozunu almak için kaldırıyor. Defter açılıyor. İlk sayfada büyük harflerle: “NEBAHAT’A SÖYLENECEKLER.”'],
+      ['anne', 'Gönül. Gel. Bak.'],
+      [N, 'Gönül Hala geliyor. İkisi defterin başına eğiliyor. Okumamaları lazım. Okuyorlar. Annen her satırda “ayıp ayıp” diyor. Sonraki satırı okuyor.'],
+      [N, 'Birinci madde: “İskeleye neden inmedin?” Üstü çizili. Altına: “Sorma. Kendin de inmedin.” İkinci madde: “Mektupları kim aldı?” Üstü çizili. Altına: “Fark etmez artık.”'],
+      [N, 'Üçüncü madde: “Seni hâlâ...” Yarım. Dördüncü madde: “Midilli’ye gidelim mi? Bir kere. Vapurla. Ben kullanmam, yolcu oluruz.” Beşinci madde: “Börek mi seversin, poğaça mı? Öğren.”'],
+      ['gonul', 'Börek. Annem börek sever. Poğaçadan nefret eder. Yazsana bunu adama.'],
+      [N, 'Altıncı madde, en son, mürekkebi taze: “Torununa teşekkür et. Facebook’u o açtı.” Annen sana bakıyor. Kapı eşiğinde duruyorsun. Gönül Hala defteri kapatıyor, hızlıca, suçüstü yakalanmış iki kız gibi.'],
+      ['anne', 'Biz bir şey görmedik. Tencere taşıyor.'],
+      [N, 'Tencere taşmıyor. Annen yine de koşuyor. Gönül Hala defteri dolabın üstüne geri koyuyor, tam aynı açıyla, tozun izine göre. Terzinin kızı. Sonra sana dönüyor, fısıldıyor, Gönül Hala fısıltısıyla: “Bu adam annemi gerçekten seviyor galiba. Altı madde. Kenan bana bir madde bile yazmadı on dokuz yılda.”']],
       next: 'd5' },
 
     d5: { set: 'iskele', mood: 'safak', on: ['baris'], lines: [
@@ -213,6 +253,21 @@ export const bolum4 = {
       ['baris', 'Tabii. İş. Muhtar işi. Ben gidip babamın kravatını gevşeteyim. Biri yapmalı.', 'gunbatimi_yalniz'],
       [N, 'Barış uzaklaşıyor. Sen iskelede yalnız kalıyorsun, telefonla. Nehir’in mesajının altında yeni bir satır beliriyor: “Bu arada sesiniz telefonda iyiydi. Muhtarlık işi değil bu, söyleyeyim dedim.”', 'gunbatimi_yalniz'],
       [N, 'Uzaktan Gönül Hala’nın sesi geliyor: “Balık! Herkes balıkçıya!” Annen de arkasından: “Kimse sarmaları unutmasın, balıkçıya da götürüyoruz!” Balıkçıya sarma götürmek. Bu aile her yere sarma götürür.']],
+      next: 'd5c' },
+
+    d5c: { set: 'sokak', mood: 'gece', on: ['gonul', 'haluk', 'baba'], lines: [
+      [N, 'Akşam. Balıkçının önünde bir kriz. Masa kimin adına ayrılacak? Gönül Hala “Yılmazlar” diyor. Haluk Bey “Kaptanoğulları” diyor. Garson ikisine de bakıyor, sonra defterine “Kalabalık Masa” yazıyor.'],
+      ['haluk', 'Hesabı ben ödeyeceğim. Cunda benim memleketim. Misafirsiniz.'],
+      ['gonul', 'Hiç olur mu Haluk Bey? Annemizi babanız kaçırdı, hesap bizden. Kaçıranın ailesi yedirmez.'],
+      ['haluk', 'Kaçırmadı. Birlikte kaçtılar. Hukuken müşterek fiil.'],
+      ['gonul', 'Avukat mısınız siz?'],
+      ['haluk', 'Mali müşavirim. Daha kötüsü.'],
+      [N, 'Baban araya giriyor. “Yarı yarıya” diyor, bir gümrük memurunun adaletiyle. İkisi de “olmaz” diyor. Aynı anda. Aynı tonda. Sonra birbirlerine bakıyorlar, aynı tonda konuştukları için rahatsız.'],
+      [N, 'Garson araya giriyor: Levrek mi, çipura mı? Gönül Hala levrek diyor. Haluk Bey çipura. Garson ikisini de yazıyor. Rakı? Haluk Bey “Bir büyük” diyor. Gönül Hala “Bir büyük daha” diyor. Garson iki büyük yazıyor ve bu akşamın uzun olacağını anlıyor.'],
+      ['baba', 'Annem olsa ne derdi biliyor musunuz? “Paranızı bana verin, ben dikerim.”'],
+      [N, 'Gönül Hala gülüyor. Haluk Bey gülmüyor ama ağzının kenarı titriyor. Sonra Haluk Bey cebinden telefonunu çıkarıyor, babasının bir fotoğrafını gösteriyor: Hüsnü Kaptan, kırk yaşında, vapurun köprüüstünde.'],
+      ['haluk', 'Babam da derdi ki “Hesabı ödeyen, sofrada en son kalkandır.” Ben hep en son kalkarım. Hesabı ben öderim.'],
+      [N, 'Gönül Hala fotoğrafa bakıyor. Uzun. Sonra kendi telefonunu çıkarıyor, babaannenin bir fotoğrafını gösteriyor: Nebahat, kırk yaşında, dikiş makinesinin başında, ağzında toplu iğneler. İki fotoğraf, iki telefon, bir masa. Garson rakıları getiriyor.']],
       next: 'd6' },
 
     d6: { set: 'kafe', mood: 'gece', on: ['haluk', 'baba', 'gonul', 'efe'], lines: [
@@ -241,6 +296,20 @@ export const bolum4 = {
       [N, 'Haluk Bey saatine bakıyor. Gece yarısına yaklaşıyor. Sizi süzüyor, ailenin yorgun yüzlerini, Efe’nin uykusuz gözlerini, Bozkurt’un kapısında asılı duran halıyı.'],
       ['haluk', 'Gece yolu yapmayın. Babamın evinde kalın. Kilidi ben taktım, anahtarı da bende. Babam yoksa da ev ev. Misafir kapıda kalmaz. Annem öyle derdi.'],
       [N, 'Gönül Hala şaşırıyor. Annen şaşırıyor. Baban şaşırıyor. Barış en çok şaşırıyor. Babası, otuz bir yıl sonra ilk defa, bir şeyi kurala değil kalbe göre yapıyor.']],
+      next: 'd6c' },
+
+    d6c: { set: 'kafe', mood: 'gece', on: ['baba', 'haluk'], lines: [
+      [N, 'Gece on bir. Masada iki kişi kalıyor. Baban ve Haluk Bey. Rakı şişesinin dibinde bir parmak. Gönül Hala Efe’yi götürdü, annen sarmaları paketledi, Barış kayıkçılarla konuşuyor. Sen yan masada, telefonunla, ama kulağın onlarda.'],
+      ['haluk', 'Annen zeki kadın. Babamı ikna etti. Babam kimseye ikna olmaz.'],
+      ['baba', 'Annem kimseyi ikna etmez. Annem karar verir, siz ikna olduğunuzu sanırsınız.'],
+      [N, 'Haluk Bey gülüyor. İlk defa sesli. Bir mali müşavirin gülüşü, kısa, hesaplı, ama gerçek. Kadehleri tokuşturuyorlar. Su katılmamış, buz yok. İki emekli değil ama emekliye yakın adam.'],
+      ['haluk', 'Ben bu evliliğe neden karşıyım biliyor musun? Cunda’daki ev. Babamın evi. Bir bankaya teminat gösterdim. Babam bilmiyor. Evlenirse miras konuşulur. Konuşulursa...'],
+      [N, 'Haluk Bey cümleyi bitirmiyor. Bitirmesine gerek yok. Baban kadehini bırakıyor. Yüzünde bir şey kıpırdıyor. Bir benzerlik. Bir tanıdıklık. Feribotta Turan Amca’nın sesi. “Tapu işlerini konuşalım.”'],
+      ['baba', 'Bizim de bir abimiz var. O da tapuları çok seviyor.'],
+      ['haluk', 'Herkesin bir abisi vardır. Ya da kendisi abidir.'],
+      [N, 'Baban bir süre denize bakıyor. Kayıkların ışıkları suda titriyor. Sonra Haluk Bey’e dönüyor, gümrük memuru sesiyle, bir kaçakçıya bakar gibi.'],
+      ['baba', 'Babana söyle. Bayramdan önce. Kendisi bir bankadan duymasın. Annem bir bankadan duyarsa... ben bilmem ne olur.'],
+      [N, 'Haluk Bey başını sallıyor. Kadehini kaldırıyor, boş. Baban da kaldırıyor, boş. İki boş kadeh tokuşuyor. Garson ışıkları söndürmeye başlıyor. Yan masada sen, bu konuşmayı duymamış gibi yapıyorsun. Ama duydun.']],
       next: 'd7' },
 
     d7: { set: 'ev', mood: 'gece', on: ['baba'], son: true, lines: [

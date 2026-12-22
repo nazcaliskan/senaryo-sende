@@ -187,6 +187,21 @@ export const bolum1 = {
       ['baba', 'Gönül, saçmalama. Abim o. Kırk yıldır köyde annemin işlerine o bakıyor.'],
       ['gonul', 'Bakıyor tabii. Bakmak başka, almak başka.'],
       [N, 'Babaannen kalkıyor. “Güverteye çıkıyorum, hava alacağım” diyor. Sana başıyla işaret ediyor. Gel demek bu.']],
+      next: 'a4c' },
+
+    a4c: { set: 'vapur', on: ['nebahat', 'anne', 'efe'], lines: [
+      [N, 'Yan masada bir amca var. Yetmişlerinde, jöleli beyaz saç, kravatlı. Bayram yoluna kravatla çıkan adam ya damattır ya emekli müdür. Bu emekli müdür. Sarmaların kokusunu alınca sandalyesini iki karış yaklaştırıyor.'],
+      ['anne', 'Buyurun amca, siz de alın. Zeytinyağlı.'],
+      [N, 'Amca bir sarma alıyor. Ama babaannene bakarak yiyor. Sarmayı çiğnerken kaşlarını oynatıyor. Yetmiş dört yaşında bir adamın kaş oynatması tehlikeli bir şey. Bir kaş fazla kalkarsa geri inmeyebilir.'],
+      [N, 'Amca soruyor: hanımefendi yalnız mı seyahat ediyor? Bu sarmaları kendisi mi sardı? Eşi rahmetli mi oldu? Üç soru, bir nefeste. Emekli müdürler soru sormayı emekliliğe ayırmıştır.'],
+      ['nebahat', 'Sarmayı gelinim sardı. Ben terziyim, ben dikerim. Eşim rahmetli. Ama ben nişanlıyım.'],
+      [N, 'Masada çay kaşıkları ikinci kez duruyor. Bu sefer daha uzun. Annen sarma tenceresinin kapağını havada tutuyor. Gönül Hala telefonunu indiriyor. Efe’nin kamerası kendiliğinden babaannene dönüyor.'],
+      ['efe', 'Nişanlı mı? Babaanne? Yayında beş yüz kişi var şu an. Biri “TEYZE NİŞANLIYMIŞ” diye büyük harfle yazdı.'],
+      ['nebahat', 'Lafın gelişi. Adam rahatsız ediyor, kurtulmak için söyledim. Siz de hemen inanıyorsunuz. Bu aile bir şaka bile kaldırmıyor.'],
+      [N, 'Amca sandalyesini iki karış geri çekiyor. Kravatını düzeltiyor. “Tebrik ederim” diyor, kimseye bakmadan. Babaannen çayını yudumluyor. Elleri titremiyor. Sadece sol eli, yüzük parmağı, bir kere kıpırdıyor.'],
+      [N, 'Sen o parmağa bakıyorsun. Yüzük yok. Ama parmakta ince, beyaz bir iz var. Kırk yıl önce bir yüzük çıkarılmış ya da yeni bir yüzük denenmiş. Terzinin parmağı ölçüyü unutmaz.'],
+      ['anne', 'Anne, şaka mıydı gerçekten? Ben kalbimden gidiyordum.'],
+      ['nebahat', 'Şaka Sevda. Ye sarmanı. Soğuk soğuk güzel.']],
       next: 'a5' },
 
     a5: { set: 'vapur', on: ['nebahat'], lines: [
@@ -244,6 +259,21 @@ export const bolum1 = {
       ['nebahat', 'Bir mola verelim. Lavaboya gideceğim. Yetmiş dokuz yaşındayım, mesanem otoyol beklemiyor.'],
       ['anne', 'Bereket Tesisleri var ileride. Orada pidesi iyiymiş. Saniye söyledi.'],
       ['baba', 'Pide yok! Afyon Olayı’nı unuttun mu?']],
+      next: 'a6c' },
+
+    a6c: { set: 'sokak', on: ['gonul', 'anne', 'efe'], lines: [
+      [N, 'Gönül Hala’nın telefonu yine çalıyor. Saniye Teyze. Annenin kardeşi, ama Gönül Hala’yla annenden daha çok konuşur. Bayram yolunda bu iki kadının hattı açık kalır, bir haber ajansı gibi.'],
+      ['gonul', 'Saniye, hoparlöre alıyorum, herkes duysun. Söyle bakalım, sizin taraf ne âlemde?'],
+      [N, 'Saniye Teyze anlatıyor: kendi kocası İzmit’te bir benzinlikte üç kilo lokum almış, ikisini yolda yemiş. Komşunun kızı nişanlanmış, damat “bilgisayarcı”, kimse ne iş yaptığını bilmiyor. Bir de Kozluca’dan haber: Turan Amca köyde herkese “annemin işlerini bu bayram çözeceğiz” demiş.'],
+      ['anne', 'Ne işi Saniye? Ne çözecekmiş?'],
+      [N, 'Saniye Teyze bilmiyor. Ama bilmediği bir şeyi on dakika anlatabiliyor. Kooperatifte bir şey konuşulmuş. Turan’ın zeytinyağı markası batmış diyorlar. Batmamış diyorlar. Bir kamyon şişe geri gelmiş diyorlar. Kamyon değil minibüsmüş.'],
+      ['efe', 'Teyze, Turanoil batmış mı? Okulda bir çocuk o yağın reklamını yapıyordu, sponsorluk almış. Üç gün sonra sponsor kaçtı dedi.'],
+      [N, 'Arabada bir an sessizlik. Babaannen arka koltukta telefonunu kucağına bırakıyor. Dinliyor. Gözleri kapalı ama dudakları kıpırdıyor. Hesap yapıyor. Terziler kumaşı da parayı da kafadan ölçer.'],
+      ['gonul', 'Bakın, dedim size. Feribotta da dedim. Bu adam annemin zeytinliğinde bir şey çeviriyor.'],
+      ['anne', 'Gönül, abinin abisi o. Bayram bayram kavga çıkarma.'],
+      [N, 'Kestirmeden geldiyseniz baban önde, bıyığının altında hâlâ köprü zaferinin gülümsemesi var. Ama Turanoil lafını duyunca gülümseme yarım kalıyor.', 'kisa_yol'],
+      [N, 'Otoyoldan geldiyseniz baban arkada, haritasını katlıyor, açıyor, katlıyor. Turanoil lafını duyunca haritayı bir daha açmıyor.', 'ana_yol'],
+      [N, 'Saniye Teyze “Bir de pide yemeyin sakın, Afyon’u unutmayın” diyerek kapatıyor. Bütün araba aynı anda “unutmadık” diye cevap veriyor.']],
       next: 'a7' },
 
     a7: { set: 'kafe', on: ['baris'], lines: [

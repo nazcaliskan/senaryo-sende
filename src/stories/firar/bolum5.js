@@ -46,6 +46,22 @@ export const bolum5 = {
       [N, 'Bozkurt ve sen ve baban. Kozluca’ya iki saat. Baban ön koltukta. Kemerini takıyor, iki kere çekip kontrol ediyor. Haritayı çıkarmıyor. Cebinde duruyor. Navigasyonu da açmıyorsun. Bu yolu ikiniz de biliyorsunuz.'],
       [N, 'Köprüden çıkarken baban arkasına dönüp Cunda’ya bakıyor. Mavi panjurlu ev küçülüyor. “Güzel ev” diyor. “Annem burada yaşamak ister mi acaba?”'],
       [N, 'Bunu kendine soruyor. Cevap beklemiyor. Ama soru havada kalıyor ve Bozkurt’un içi bir an daha geniş geliyor.']],
+      next: 'e0c' },
+
+    e0c: { set: 'sokak', on: ['gonul', 'efe', 'anne'], lines: [
+      [N, 'Kaptan evinin önü. Arabalar yükleniyor. Ve bir sürpriz: Gönül Hala bavulunu Haluk Bey’in arabasına koyuyor.'],
+      ['gonul', 'Ben Haluk Bey’le gidiyorum. Göz kulak olacağım. Bu adam yolda babasını arar, bir şey çevirir.'],
+      ['efe', 'Anne. Bu randevu mu?'],
+      ['gonul', 'Efe! Ağzından yel alsın. Randevu ne? Haluk Bey dul, ben boşanmış, ne alakası var?'],
+      [N, 'Efe sana bakıyor. Sen Efe’ye bakıyorsun. Gönül Hala bunu söylerken saçlarını düzeltiyor. Sabah yedide ruj sürmüş. Kızıl saçına bir toka takmış, bir deniz kabuğu tokası, dün Cunda’da aldığı.'],
+      ['efe', 'Tamam. Ben de geliyorum o zaman. Şaperon.'],
+      ['gonul', 'Ne şaperonu? Nereden öğreniyorsun bu kelimeleri?'],
+      ['efe', 'Yayında bir teyze yazdı. “Annesini yalnız bırakma, şaperon ol” dedi.'],
+      [N, 'Annen de bir karar veriyor. Sarma tenceresini Haluk Bey’in bagajına koyuyor. “Ben de onlarla gidiyorum” diyor. “Haluk Bey’in arabası klimalı. Bozkurt’ta ter içinde kaldım iki gündür. Hem sarmalar bozulmasın.”'],
+      ['anne', 'Siz baba oğul... yani baba evlat gidin. Konuşacaklarınız vardır. Necati, ilaçlarını içtin mi?'],
+      [N, 'Baban “içtim” diyor. İçmedi. Annen biliyor. Bir kutu ilacı babanın gömlek cebine sıkıştırıyor, bir öpücükle. Kırk yıllık evlilikte öpücükler ilaç kutusuyla gelir.'],
+      [N, 'Haluk Bey’in arabası önden çıkıyor. Arka camda Efe, telefonunu cama dayamış, size el sallıyor. Ön koltukta Gönül Hala ile Haluk Bey, aralarında bir harita, ikisi de haritanın farklı yerini gösteriyor. Bozkurt’ta sen ve baban kalıyorsunuz. Bir de halı.'],
+      [N, 'Bir de Barış, arka koltukta, halının üstünde. Kulaklıklarını takmış, gözlerini kapatmış. “Ben yokum” diyor. “Baba evlat konuşması. Kabin memurları duymaz, sadece servis yapar.”', 'baris_bozkurt']],
       next: 'e1' },
 
     e1: { set: 'sokak', on: ['baba'], lines: [
@@ -76,6 +92,33 @@ export const bolum5 = {
       [N, 'Bir benzinlik görünüyor. Baban “Bir mola. Tuvalet” diyor. Sonra kırmızı kutudan ilacını çıkarıyor. “Sabah içmeyi unuttum” diyor. “Annem yokken unutuyorum.”'],
       [N, 'Benzinlikte duruyorsun. Baban ilacını içip tuvalete gidiyor. Dönünce ön koltuğa oturuyor, ceketini çıkarıp arka koltuğa atıyor. Gözleri kapanıyor. İlaç uykusu. Beş dakikada horlamaya başlıyor.'],
       [N, 'Ceketi arka koltukta. Cebinden anahtarlık sarkıyor. Torpidonun küçük, pirinç anahtarı, ötekilerin arasında parlıyor.']],
+      next: 'e1c' },
+
+    e1c: { set: 'sokak', on: ['baba'], lines: [
+      [N, 'Yol kenarında bir tezgâh. Bir kadın, bir şemsiye, kasalarda kiraz, şeftali, bir de soğuk ayran bidonu. Baban “dur” diyor. Duruyorsun. Kirazın kilosunu soruyor, pazarlık yapıyor, kazanıyor. Gümrükçüler pazarlıkta yenilmez.'],
+      [N, 'Bozkurt’un tamponuna oturuyorsunuz, kiraz yiyerek. Çekirdekleri tarlaya tükürüyorsunuz. Baban bir yarışma başlatıyor: kim daha uzağa. Kazanıyor. Elli sekiz yaşında, ama çekirdek tükürmede rakipsiz.'],
+      ['baba', 'Babam öğretti. Dediğim yolda, karpuz satarken. Bir de... 1972.'],
+      [N, 'Baban duruyor. Benzinlikteki Facebook yorumu. “Nebo, yine mi kaçtın? 1972’yi unutmadık.” Baban hatırlıyor. Yüzünden belli.'],
+      ['baba', 'Altı yaşındaydım. Bir sabah annem beni giydirdi, bir bavul, otobüse bindik. Babama bir şey demedi. Ayvalık’a gittik. Teyzesinin evine. Bir hafta kaldık.'],
+      ['baba', 'Her sabah iskeleye yürüdük. Annem iskelenin başında dururdu. Aşağı inmezdi. Bir vapur gelirdi, yanaşırdı, giderdi. Annem bakardı. Sonra eve dönerdik.'],
+      [N, 'Baban bir kiraz daha alıyor. Yemiyor. Elinde çeviriyor. Sapından tutup sallıyor, bir sarkaç gibi.'],
+      ['baba', 'Bir hafta sonra döndük. Babam bir şey sormadı. Annem bir şey anlatmadı. Ben de unuttum. Unuttum sandım.'],
+      ['baba', 'O vapuru kim kullanıyordu dersin?'],
+      [N, 'Cevap vermiyorsun. Vermene gerek yok. Baban kirazı ağzına atıyor. Çekirdeği tükürüyor. Bu sefer uzağa değil. Ayağının dibine.'],
+      ['baba', 'Annem elli dokuz yıl beklemiş. Bir kere bile şikâyet etmedi. Biz ne yaptık? Bayramda sarma yedik.'],
+      [N, 'Tezgâhtaki kadın yaklaşıyor, bir poşet daha kiraz uzatıyor, para almadan. “Bayram” diyor. “Gelinine götür.” Baban teşekkür ediyor. Poşeti alıyor. Bozkurt’a biniyorsunuz. Baban kemerini takıyor. Bu sefer bir kere.']],
+      next: 'e1d' },
+
+    e1d: { set: 'sokak', on: ['baba'], lines: [
+      [N, 'Yola devam. Baban radyoyu açıyor. Bozkurt’un radyosu bir kanal çeker, o da bozuk. Cızırtı. Baban düğmeyi çeviriyor. Cızırtı. Sonra bir şarkı. Altmışlardan. Feribottaki şarkı. Babaannenin flaş belleği hâlâ takılı.'],
+      ['baba', 'Bu annemin belleği. Unutmuş.'],
+      [N, 'Baban kapatmak için uzanıyor. Kapatmıyor. Şarkı devam ediyor. Bir kadın sesi, bir aşk, bir iskele. Baban dinliyor. Pencereden zeytinlikler akıyor.'],
+      [N, 'Sonra baban bir şey yapıyor. Hiç yapmadığı bir şey. Şarkıya eşlik ediyor. Önce mırıldanarak. Sonra sözlerle. Biliyor. Bütün sözleri biliyor.'],
+      ['baba', 'Annem bunu dikiş dikerken söylerdi. Ben masanın altında oyuncak arabayla oynardım. Bin kere duydum. Unuttum sanıyordum.'],
+      [N, 'İkinci şarkı başlıyor. Baban onu da biliyor. Üçüncüyü de. Elli sekiz yaşında bir gümrük memuru, bir minibüsün ön koltuğunda, yetmişlerin aşk şarkılarını söylüyor, falsolu ama emin.'],
+      [N, 'Sen de katılıyorsun. Sözleri bilmiyorsun. Uyduruyorsun. Baban gülüyor. “Öyle değil” diyor. “‘Gönlüm seni arar’ diyor, ‘gönlüm seni sarar’ değil.” Sonra kendisi de yanlış söylüyor. İkiniz de gülüyorsunuz.'],
+      [N, 'Bir kamyon sollarken korna çalıyor. Kamyoncu camdan bakıyor, iki kişinin bağıra bağıra şarkı söylediğini görüyor. Başparmağını kaldırıyor. Baban da kaldırıyor. Gümrükte kırk yıl kamyoncuları aradı. Şimdi bir kamyoncuyla selamlaşıyor.'],
+      [N, 'Bellek bitiyor. Son şarkı. Sonra sessizlik. Baban radyoyu kapatıyor. “Belleği annem nikâhta ister mi dersin?” diyor. “Bu şarkılarla evlensin.”']],
       next: 'e2' },
 
     e2: { set: 'sokak', on: ['baba'], lines: [
@@ -118,6 +161,20 @@ export const bolum5 = {
       [N, 'Nehir’e bir mesaj atıyorsun: “Kimlik şimdilik yok. Bir yolunu arıyorum.” Cevap çabuk geliyor: “Ben de arıyorum. Akşam kooperatifte görüşelim.”', 'kimlik_birak'],
       [N, 'Kozluca tabelası görünüyor. Beyaz üstüne siyah: “Kozluca. Nüfus 412.” Altına biri sprey boyayla eklemiş: “413. Nebahat Teyze dönüyor.”'],
       [N, 'Baban tabelaya bakıyor, bir şey söylemiyor. Ama bıyığının altında bir şey kıpırdıyor.']],
+      next: 'e2c' },
+
+    e2c: { set: 'sokak', on: ['baba'], lines: [
+      [N, 'Kozluca’ya on kilometre. Dar bir köy yolu, iki yanı zeytinlik. Bir virajı dönüyorsun ve fren. Yolun ortasında bir düğün konvoyu. On iki araba, kurdeleli, kornalı. En önde bir traktör, traktörün üstünde davulcu.'],
+      [N, 'Konvoy duruyor. Çünkü yolun ortasında halay çekiliyor. Elli kişi. Mendiller havada. Davul zurna. Gelin arabası kenarda, gelin camdan bakıyor, sıkılmış.'],
+      [N, 'Bir amca Bozkurt’un camına geliyor. Kırmızı yüzlü, yeleği ilikli. “İnin!” diyor. “İnin, bir halay! Düğünümüz var! Geçemezsiniz zaten!”'],
+      ['baba', 'Biz acele ediyoruz. Annem... annem evleniyor.'],
+      [N, 'Amca duruyor. Sonra kahkahayı basıyor. “Annen mi evleniyor? Daha iyi! İn, prova yap!” Kolundan tutup çekiyor. Baban direniyor. Amca daha güçlü. Baban yolun ortasında, halayın içinde.'],
+      [N, 'Bir dakika sonra baban halayın başında. Mendil elinde. Gümrük memuru ciddiyetiyle, adım adım, sağ-sol-sağ. Halay başı amca alkışlıyor. Davulcu tempoyu artırıyor. Babanın bıyığı terliyor.'],
+      [N, 'Sen de çekiliyorsun. Bir teyze kolundan tutuyor, bırakmıyor. Halayın ortasında, yabancı bir düğünde, Kozluca’ya on kilometre kala.'],
+      ['baba', 'Bunu Efe’ye söyleme. Yayına koyar.'],
+      [N, 'Ama gelin arabasındaki gelin telefonunu kaldırmış, çekiyor. Gülüyor. Belki bu düğünde güldüğü ilk an.'],
+      [N, 'Halay bitiyor. Amca babanın sırtına vuruyor. “Annene söyle” diyor, “Kozluca yolunda bir halay çektin, uğur getirir.” Konvoy yol açıyor. Gelin arabası geçerken gelin camdan bir şey atıyor. Bir mendil. Babanın kucağına düşüyor.'],
+      [N, 'Baban mendile bakıyor. Pembe, işlemeli, kenarı oyalı. “Annem bunu dikerdi” diyor. “Bu oyayı.” Mendili katlayıp cebine koyuyor, ilaç kutusunun yanına.']],
       next: 'e3' },
 
     e3: { set: 'sokak', on: ['nehir'], lines: [
@@ -134,6 +191,19 @@ export const bolum5 = {
       [N, 'Baban Bozkurt’tan iniyor, meydana bakıyor, Kocazeytin’e bakıyor, sonra Nehir’e. Nehir elini uzatıyor, babanın elini sıkıyor. Kısa, sert.'],
       ['nehir', 'Necati Bey. Hoş geldiniz. Nebahat Hanım sizi çok anlatır. “Necati’m kuralcıdır ama iyidir” der.'],
       [N, 'Baban bir şey diyemiyor. Annesinin onu bir yabancıya anlattığını, “iyidir” dediğini duymak yetmiş yaşında bir madalya almak gibi. Gözlüğünü düzeltiyor, öksürüyor.']],
+      next: 'e3a' },
+
+    e3a: { set: 'kafe', on: ['nehir'], lines: [
+      [N, 'Kooperatife giderken Nehir seni köy kahvesinin önünden geçiriyor. Kahvenin önünde dört ihtiyar, dört tabure, bir tavla. Nehir’i görünce dördü de ayağa kalkıyor. Muhtara saygı. Ya da Nehir’in traktörüne.'],
+      [N, 'İhtiyarlardan biri, en yaşlısı, Rıfat Dede, seni süzüyor. “Kimin nesisin?” Nebahat’ın torunu olduğunu söylüyorsun. Dört ihtiyar birbirine bakıyor. Sonra hepsi birden konuşmaya başlıyor.'],
+      [N, 'Birincisi: Nebahat bu köyün ilk terzisiymiş. On beş yaşında, bir Singer makinesiyle. Bütün köyün düğün elbisesini dikmiş. İkincisi: Nebahat bir kere bir jandarma komutanının pantolonunu daraltmış, komutan gelip teşekkür etmiş, ama pantolon bir hafta sonra yırtılmış, çünkü komutan şişmanlamış.'],
+      [N, 'Üçüncüsü: Nebahat köyden İstanbul’a gelin giderken bütün köy ağlamış. Dördüncüsü, Rıfat Dede: “Ben de ağladım. Ben ona talip olmuştum. 1966. Beni beğenmedi.”'],
+      [N, 'Rıfat Dede bunu söylerken bastonunu yere vuruyor. Elli dokuz yıl sonra bile. Diğer üçü gülüyor. Rıfat Dede gülmüyor. Tavla zarını atıyor, sert.'],
+      ['nehir', 'Rıfat Dede, yarın Nebahat Hanım geliyor. Yanında bir kaptan var. Kavga yok, değil mi?'],
+      [N, 'Rıfat Dede bir şey diyor, anlaşılmıyor, takma dişlerinin arasından. Nehir tercüme ediyor: “Kaptanı bir göreyim, sonra karar veririm.”'],
+      ['nehir', 'Bu köyde herkes herkesi tanır. Herkes herkesin ilk aşkını bilir. Nebahat Hanım bunu bildiği için gizli yapıyor. Köyde gizli bir şey bir gün sürer. Yarın herkes bilecek.'],
+      [N, 'Kahvenin içinden bir ses: “Turan geliyor!” Dört ihtiyar aynı anda tavlaya eğiliyor, konuşmuyormuş gibi. Meydanın öbür ucundan yeni, siyah, büyük bir cip geçiyor. Camları filmli. Kozluca’da bu cipin parasıyla on traktör alınır.'],
+      ['nehir', 'Borç batağındaki adamın cipi. Banka daha almadı. Kooperatife gidelim. Sana bir şey göstereceğim.']],
       next: 'e3b' },
 
     e3b: { set: 'kafe', on: ['nehir'], lines: [
@@ -205,6 +275,38 @@ export const bolum5 = {
       ['baba', 'Torpidoda abi. Getiririm. Ama önce bana söyle, ne imzası?', 'kimlik_birak'],
       [N, 'Turan Amca anlatıyor, evrak işi, miras, düzen. Baban dinliyor, sonra kalkıyor, Bozkurt’a gidiyor. Dönünce elinde bir kimlik var. Turan Amca kimliği alıyor, gömleğinin cebine koyuyor.', 'kimlik_birak'],
       [N, 'Babaannenin kimliği şimdi Turan Amca’nın gömlek cebinde. Kalbinin üstünde. Ya da kalbinin olması gereken yerin üstünde.', 'kimlik_birak']],
+      next: 'e4c' },
+
+    e4c: { set: 'ev', mood: 'gece', on: ['turan', 'baba', 'gonul'], lines: [
+      [N, 'Turan Amca’nın sofrası. Yenge Hacer bütün gün mutfakta kalmış: kuzu, pilav, dolma, üç çeşit tatlı. Duvarda kocaman bir televizyon, sesi kısık, bir haber kanalı. Masanın başında Turan Amca, bir kadeh şalgamla.'],
+      ['turan', 'Kardeşlerim geldi. Bayramım bayram. Annemiz de yarın gelir inşallah. Ne güzel, hep beraber.'],
+      [N, 'Turan Amca’nın telefonu masada, ters çevrili. Titriyor. Turan Amca bakmadan çeviriyor, reddediyor. İki dakika sonra yine titriyor. Yine reddediyor. Üçüncüde telefonu cebine sokuyor.'],
+      ['gonul', 'Kim arıyor abi? Bayram akşamı bu kadar ısrar.'],
+      ['turan', 'Kooperatiften. Fiyat işleri. Bayramdan sonra.'],
+      [N, 'Ama telefonu cebine sokarken ekran bir an yanıyor. Sen görüyorsun. Arayan: “Ziraat Şube Müd.” Kooperatif değil. Banka.'],
+      [N, 'Yenge Hacer tabakları değiştirirken arkandan geçiyor. Eğiliyor, tatlı tabağını önüne koyarken bir şey fısıldıyor. Çok alçak. “Annenizin imzasını sorun.” Sonra doğruluyor, “Afiyet olsun” diyor, yüksek sesle. Mutfağa gidiyor.'],
+      [N, 'Kimse duymadı. Ya da herkes duydu ve duymamış gibi yapıyor. Baban kuzusunu kesiyor. Gönül Hala dolmasına bakıyor. Turan Amca şalgamını içiyor.'],
+      ['turan', 'Necati, yarın bir notere uğrarız. Annemin vekâletini yenilemek lazım. Eskisi bitiyor. Formalite.'],
+      ['baba', 'Annemin vekâletini neden yeniliyoruz abi? Annem burada değil ki.'],
+      ['turan', 'Gelince imzalar. Beş dakika. Ben hallederim. Sen yorulma.'],
+      [N, 'Baban bir şey demiyor. Kuzusunu çiğniyor. Ama çatalı tabağa değdiğinde bir ses çıkıyor, ince ve keskin. Feribottaki çay bardağı gibi. Babaannenin sesi gibi.'],
+      [N, 'Televizyonda haber değişiyor. Bir sosyal medya haberi: “Bayram yolunda aşk firarı: #BabaanneFirarda iki milyon izlenmeye ulaştı.” Turan Amca kumandayı alıp kanalı değiştiriyor. Bir yemek programı. Kimse bir şey söylemiyor.']],
+      next: 'e4d' },
+
+    e4d: { set: 'sokak', mood: 'gece', on: ['baris'], lines: [
+      [N, 'Sofradan sonra bahçeye çıkıyorsun. Hava serin. Kozluca’nın gecesi İstanbul’un gecesinden daha karanlık, daha kalabalık: ağustos böcekleri, köpekler, bir yerde bir radyo, bir yerde bir bebek.'],
+      [N, 'Bahçenin köşesinde bir koç. Bembeyaz, kocaman boynuzlu, boynunda kırmızı bir kurdele. Bir kazığa bağlı, ot yiyor. Turan Amca’nın kurbanlığı. Adı Paşa. Adını Turan Amca koymuş. Kendi koçuna Paşa diyen adam.'],
+      [N, 'Barış Paşa’nın yanında, bir taşın üstünde oturuyor. Paşa onun kolunu kokluyor. Barış kıpırdamıyor. “Bunu yarın kesecekler” diyor. “Bilmiyor. Ot yiyor.”'],
+      ['baris', 'Ben et yemem. Kimseye söylemedim. Bu ailede söylenmez gibi geldi.'],
+      [N, 'Yanına oturuyorsun. Paşa ikinize de bakıyor, ağzında bir tutam ot. Çiğniyor. Ciddi ciddi. Bir koçun ciddiyeti.'],
+      ['baris', 'Bugün yolda babamla konuştum. İki saat. Cunda’daki evi anlattı. Bankayı. Dedeme söyleyecekmiş. Bayramdan sonra.', 'baris_babasi'],
+      ['baris', 'Bugün Bozkurt’ta senin babanla aynı arabadaydım. Kulaklık takılıydı ama müzik açık değildi. Her şeyi duydum. Kiraz. 1972. Özür dilerim. Babana söyleme.', 'baris_bozkurt'],
+      [N, 'Barış gökyüzüne bakıyor. Yıldızlar. İstanbul’da görünmeyen kadar çok. Barış bir tanesini gösteriyor.'],
+      ['baris', 'Şu Vega. Uçakta pilotlar gösterir. Gece uçuşlarında kabin karanlıkken kokpite giderim, kahve götürürüm. Pilot “bak, Vega” der. Hep aynı yıldızı gösterir. Kırk yıllık pilot, bir tane yıldız biliyor.'],
+      ['baris', 'Dedem de bir tane kadın biliyor galiba. Elli dokuz yıl.'],
+      [N, 'Paşa ipini çekiştiriyor, otun daha yeşil olduğu yere uzanmaya çalışıyor. Yetişemiyor. Barış uzanıp bir tutam koparıyor, Paşa’ya veriyor. Paşa yiyor. Barış başını okşuyor.'],
+      ['baris', 'Ben bu koçu kaçırırım. Gerçekten. Yarın sabah. Sen de yardım eder misin?'],
+      [N, 'Şaka mı ciddi mi anlamıyorsun. Barış da bilmiyor galiba. Gülüyor. Paşa da bir şey yapıyor, meleme ile hapşırma arası. Evin içinden Turan Amca’nın sesi: “Kim var orada?” İkiniz de susuyorsunuz. Paşa da.']],
       next: 'e5' },
 
     e5: { set: 'ev', mood: 'gece', on: ['baris'], son: true, lines: [
