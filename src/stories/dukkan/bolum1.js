@@ -1,0 +1,207 @@
+import { N } from '../_ortak.js';
+
+// Bu Dükkân Batmaz Abi · Sezonluk dizi · Bölüm 1: "Kepenk Açılış"
+// Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Kanon: docs/DUKKAN_KANON.md
+// Mekânlar: sokak (Feriköy, sabah), kafe (dükkân), ev (annenin evi, akşam).
+// KARAKTERLER: riza, sevgul, tuncay, kerem, melis, anne, hikmet.
+// Ölçerler: kasa, riza, mahalle (güven), melis, kerem (kalp).
+// Bu bölümün bayrakları (sonraki bölümler kullanır):
+//   tabela_eski / tabela_yeni / tabela_ikisi       dükkânın adı
+//   emekli_soz / emekli_zam / emekli_saka          emekli tostu sözü
+//   tuncay_ayran / tuncay_ziyaret / tuncay_yok     karşıdaki bedava ayran savaşı
+//   kerem_ceza / kerem_tost / kerem_tartis         zabıtanın ilk cezası
+//   melis_bedava / melis_para / melis_fikir        Melis öğle yemeğinde
+//   anne_gercek / anne_tatli / anne_kapat          annene ilk akşam
+
+export const cast = {};
+
+export const bolum1 = {
+  start: 'a0',
+  nodes: {
+    a0: { set: 'sokak', mood: 'safak', bolum: 'Bölüm 1 · Kepenk Açılış', on: ['riza'], lines: [
+      [N, 'Altı yıl Maslak’ta bir plazanın yirmi ikinci katında “sinerji” dedin. Bugün sabahın altısında Feriköy’de bir kepengin önündesin ve elinde sinerji yok, bir levye var.'],
+      [N, 'Kepenk paslı. Kırk yıllık. Üstündeki tabela daha da eski: kırmızı zemin, beyaz harfler, bir harfi düşmüş. “Rıza’nın Yer.” “i” yıllar önce bir lodosta gitmiş, kimse takmamış.'],
+      [N, 'Olay şu: üç hafta önce sabah toplantısında, müdürün “bu çeyrekte daha çok sinerji” dediği anda ayağa kalktın, “bu iş benim değil” dedin ve çıktın. Herkes alkışladı. Sonra herkes LinkedIn’e döndü. Sen de bir hafta tavana baktın.'],
+      [N, 'Sonra Rıza Dayın kalp krizi geçirdi. Atlattı. Ama doktor “dükkân yok” dedi. Rıza Dayı da seni aradı: “Gel, kepengi sen aç. Kırk yıl açtım, kapanmasın.” Sen de birikimini aldın, geldin.'],
+      [N, 'Rıza Dayı yanında, kepengin önündeki tahta taburede oturuyor. Yetmiş yaşında, beyaz bıyık, yün yelek, ağustosta. Doktor “dükkâna gitme” dedi diye her sabah dükkânın önüne geliyor. İçeri girmiyor. Önünde oturuyor. Teknik olarak dükkânda değil.'],
+      ['riza', 'Levye öyle tutulmaz. Kepenk kızdır, okşayarak açılır. Kırk yıl okşadım ben onu.'],
+      [N, 'Levyeyi kepengin altına sokuyorsun. Kepenk bir inliyor, bir gıcırdıyor, sonra bütün Feriköy’ü uyandıran bir gürültüyle yukarı kalkıyor. Karşı apartmandan bir pencere açılıyor, bir kadın “Hayırlı olsun!” diye bağırıyor.'],
+      [N, 'İçerisi: bir tezgâh, bir tost makinesi, iki semaver, dört masa, bir buzdolabı, duvarda kırk yıllık bir Galatasaray takvimi. Ve bir koku. Kaşar, sucuk, çay, kırk yılın yağı. Mahallenin kokusu.'],
+      ['riza', 'Bak şimdi. İlk iş tabela. Herkes sorar: adını değiştirecek misin? Ben bir şey demem. Ama değiştirirsen bu mahalle seni üç ay tanımaz.'],
+      [N, 'Telefonunda bir logo var. Gece yarısı tasarladın. Siyah zemin, beyaz ince harfler: “TOST & ÇAY · Feriköy · est. 1984.” Maslak’ta olsa herkes beğenirdi. Burada? Rıza Dayı telefona bakıyor, gözlüğünü takıyor, bir daha bakıyor.'],
+      ['riza', 'Est ne? Estağfurullah mı?']],
+      ipucu: 'Bir dükkânın adı mahallenin hafızasıdır. Neyi değiştirip neyi koruyacağın, buranın sana ne kadar çabuk ısınacağını belirler.',
+      choices: [
+        { t: '“Tabela kalıyor dayı. Sadece düşen i’yi takacağız.”', to: 'a0b', set: 'tabela_eski', guven: { riza: +1, mahalle: +1 } },
+        { t: '“Yeni logo. Siyah, beyaz, sade. Bu mahalle de değişiyor dayı.”', to: 'a0b', set: 'tabela_yeni', guven: { riza: -1, kasa: +1 } },
+        { t: '“İkisi birden. Eski tabela üstte, küçük bir ‘est. 1984’ altta.”', to: 'a0b', set: 'tabela_ikisi' }] },
+
+    a0b: { set: 'sokak', mood: 'safak', on: ['riza', 'sevgul'], lines: [
+      [N, 'Bir merdiven getiriyorsun. Rıza Dayı aşağıdan yönetiyor: “Sağa, sola, dur, düz değil, şimdi düz.” Plastik bir “i” harfini yapıştırıyorsun. Tabela tamam: “Rıza’nın Yeri.” Kırk yıl sonra ilk defa.', 'tabela_eski'],
+      [N, 'Rıza Dayı aşağıda gözlerini siliyor. “Toz” diyor. Ağustosta. Toz.', 'tabela_eski'],
+      [N, 'Eski tabelayı indiriyorsun. Rıza Dayı bir şey söylemiyor. Tabelayı kucaklıyor, taburesinin yanına, duvara yaslıyor. Yeni tabela gelene kadar dükkânın adı yok. Sadece bir A4 kâğıdı, camda: “Tost & Çay.”', 'tabela_yeni'],
+      ['riza', 'İyi. Şık. Maslak gibi. Ben bir şey demem. Mahalle der.', 'tabela_yeni'],
+      [N, 'Eski tabelanın i’sini yapıştırıyorsun. Altına, cama, küçük bir şerit: “est. 1984.” Rıza Dayı bakıyor, bıyığını sıvazlıyor. “Est” diyor. “Bu sefer sen haklısın. Kurulduğu yıl. Ben kurdum. Seksen dört.”', 'tabela_ikisi'],
+      [N, 'Saat yedi. Bir kadın sokağın köşesinden geliyor. Yetmişlerinde, çiçekli elbise, elinde fileli bir çanta. Doğruca köşedeki tahta tabureye yürüyor, oturuyor. Sana bakıyor. Bekliyor.'],
+      ['sevgul', 'Çay. Açık. İki şeker. Rıza bilir. Sen yeni misin? Rıza’nın yeğeni? Hıh. Annenin kızı mı, babanın oğlu mu? Sesinden belli olmuyor. Neyse. Çay.'],
+      [N, 'Sevgül Teyze. Rıza Dayı söylemişti: köşedeki tabure onun. Kırk yıldır. Her sabah yedide çay, öğlen tost, akşam yine çay. Para ödemez. Rıza Dayı bir kere istemiş, Sevgül Teyze bir hafta mahalleye Rıza’nın tostlarında saç çıktığını anlatmış.'],
+      ['sevgul', 'Şunu bil. Bu mahallede bir dükkân üç kişiyle yaşar. Rıza’yla, benimle, bir de karşıdakiyle. Karşıdakiyle kavga edersen benimle de edersin. Benimle kavga edersen bütün Feriköy’le edersin.'],
+      [N, 'Karşı kaldırımda bir kepenk açılıyor. Gürültüyle, sanki seninkine cevap verircesine. Tabelada kocaman, sarı harfler: “TUNCAY KOKOREÇ · 1999’dan beri · Mahallenin Tek Kokorecisi.” Ve bir hoparlörden, sabahın yedisinde, arabesk.']],
+      next: 'a1' },
+
+    a1: { set: 'kafe', on: ['riza', 'sevgul'], lines: [
+      [N, 'İlk müşteri sekizde geliyor. Yaşlı bir amca, kasketli, bastonlu. Tezgâha yaslanıyor, Rıza Dayı’ya kapıdan el sallıyor. Sonra sana. “Emekli tostu” diyor. Sadece bu.'],
+      [N, 'Emekli tostu. Rıza Dayı’nın şartı. Kaşarlı, iki dilim, tereyağlı, otuz lira. Kırk yıldır mahallenin emeklileri her sabah bunu yer. Rıza Dayı otuz liraya satar. Maliyeti? Ekmek, kaşar, tereyağ, gaz. Dün gece hesapladın. Kırk iki lira.'],
+      [N, 'Her emekli tostunda on iki lira zarar. Günde kırk emekli. Ayda on dört bin lira. Birikimin üç ay yeter. Bu tost seni batırabilir.'],
+      [N, 'Amca bekliyor. Rıza Dayı kapıdan bakıyor. Sevgül Teyze taburesinden bakıyor. Bütün sokak bakıyor. Bir tost bir sözdür bu mahallede. İlk sabah, ilk müşteri.'],
+      ['riza', 'Otuz lira. Kırk yıl otuz lira değildi, tabii. Seksen dörtte iki yüz elli liraydı, o zamanın parası. Ama hep “emekli fiyatı”ydı. Mahalle bilir. Bozma.'],
+      [N, 'Amca cebinden üç tane on lira çıkarıyor. Buruşuk. Dikkatle düzeltiyor. Tezgâhın üstüne koyuyor. Bir de bir lokum. “Hayırlı olsun” diyor. “Rıza’nın tostunu yaşat.”']],
+      ipucu: 'Emekli tostu bir söz. Sözü tutmak pahalı, bozmak daha pahalı olabilir. Kasan ile mahalle arasında bir yerde duruyorsun.',
+      choices: [
+        { t: 'Otuz lira. Söz söz. Tostu yap, lokumu al.', to: 'a1b', set: 'emekli_soz', guven: { riza: +1, mahalle: +1, kasa: -1 } },
+        { t: '“Amca, kusura bakma, bu tost artık kırk beş. Kaşar çok pahalandı.”', to: 'a1b', set: 'emekli_zam', guven: { mahalle: -2, kasa: +1 } },
+        { t: '“Otuz lira amca. Ama ekmeği dün akşamdan, tazesi kırk beş.” Göz kırp.', to: 'a1b', set: 'emekli_saka', guven: { mahalle: +1 } }] },
+
+    a1b: { set: 'kafe', on: ['riza', 'sevgul'], lines: [
+      [N, 'Tostu yapıyorsun. Kaşarı bol koyuyorsun, Rıza Dayı’nın tarifi. Makine cızırdıyor. Amca tostunu alıyor, ilk ısırığı tezgâhın başında alıyor, gözlerini kapatıyor. “Aynı” diyor. “Aynısı.” Rıza Dayı kapıda gülümsüyor.', 'emekli_soz'],
+      [N, 'Kasa açık. On iki lira zarar. Ama Sevgül Teyze taburesinden başını sallıyor, bir kere. Onay. Mahallenin onayı.', 'emekli_soz'],
+      [N, 'Amca paraları tezgâhtan geri alıyor. Bir tane on lira daha ekliyor, sonra bir beş. Yavaş yavaş. Sonra tostunu alıp bir şey demeden çıkıyor. Kapıda Rıza Dayı’nın yanından geçerken başını eğiyor.', 'emekli_zam'],
+      ['sevgul', 'Kırk beş. Hıh. Kırk yılda ilk defa. Akşama bütün emekliler bilir. Yarın kaç kişi gelir, göreceğiz.', 'emekli_zam'],
+      [N, 'Rıza Dayı taburesinden kalkıyor. Bir şey söylemiyor. Sırtını dönüp sokağa bakıyor. Uzun uzun.', 'emekli_zam'],
+      [N, 'Amca kahkahayı basıyor. “Dünküsü olsun!” diyor. “Benim dişim de dünkü!” Sevgül Teyze gülüyor, Rıza Dayı gülüyor. Bayat ekmekle tost yapıyorsun, aslında dünkü değil, sabahki. Amca bilmiyor. Mutlu.', 'emekli_saka'],
+      [N, 'Sabah boyunca emekliler geliyor. Biri, ikisi, onu. Hepsi Rıza Dayı’ya el sallıyor, sonra sana bakıyor, sonra tostu yiyor, sonra bir yorum yapıyor. “Kaşar az.” “Kaşar çok.” “Rıza daha ince keserdi.” “Rıza daha kalın keserdi.”'],
+      [N, 'Ve saat dokuzda karşı kaldırımdan bir ses. Hoparlör. Arabesk kesiliyor, bir adamın sesi geliyor, mikrofonla, bütün sokağa.'],
+      ['tuncay', 'Feriköy halkı! Bugün Tuncay Kokoreç’ten her tostun yanında ayran bedava! Bedava! Yeni açılanlara hoş geldin hediyesi! Ayran benden, kalite benden!'],
+      [N, 'Tuncay. Karşıdaki kokoreççi. Kırk beş yaşında, göbekli, bıyıklı, altın zincirli, önlüklü. Kepenginin önünde, elinde mikrofon. Sana el sallıyor. Gülümsüyor. Savaş ilan ediyor.']],
+      next: 'a2' },
+
+    a2: { set: 'sokak', on: ['tuncay', 'riza'], lines: [
+      [N, 'Tuncay Kokoreç’in önünde bir kuyruk oluşuyor. Bedava ayran. Senin emeklilerinden ikisi tostlarını yarıda bırakıp karşıya geçiyor, ayran alıp geri geliyor. Tostunu senden, ayranını Tuncay’dan.'],
+      ['riza', 'Tuncay her yeni açılana bunu yapar. Doksan dokuzda bana da yaptı. Ben bir ay kokoreç yapmaya kalktım, beceremedim, sonra barıştık. Yirmi beş yıl barıştık. Şimdi sen geldin, Tuncay yeniden başladı.'],
+      [N, 'Tuncay kaldırımın ortasında, kollarını kavuşturmuş, sana bakıyor. Bir şey bekliyor. Bir cevap. Bir hamle. Bu mahallede savaşlar böyle başlar, kaldırımın ortasında.'],
+      [N, 'Ayran. Senin buzdolabında otuz şişe ayran var. Bedava dağıtırsan kasa ağlar. Dağıtmazsan Tuncay kazanır. Karşıya gidip konuşursan... Tuncay ne yapar, bilmiyorsun.'],
+      ['sevgul', 'Ben bir şey demem. Ama Rıza doksan dokuzda karşıya gitmemişti. Gitseydi bir ay kokoreç yapmazdı.']],
+      ipucu: 'Tuncay bir hamle yaptı. Senin cevabın, bu sokakta kiminle yan yana ve kiminle karşı karşıya duracağını belirler.',
+      choices: [
+        { t: 'Sen de mikrofonsuz bağır: “Rıza’nın Yeri’nden her tosta çay bedava!”', to: 'a2b', set: 'tuncay_ayran', guven: { kasa: -1, mahalle: +1 } },
+        { t: 'Bir tepsiye iki tost koy, karşıya geç. “Komşu, hoş bulduk. Tost benden, ayran senden.”', to: 'a2b', set: 'tuncay_ziyaret', guven: { mahalle: +1, riza: +1 } },
+        { t: 'Hiçbir şey yapma. Tuncay bağırsın, sen tost yap.', to: 'a2b', set: 'tuncay_yok', guven: { kasa: +1 } }] },
+
+    a2b: { set: 'sokak', on: ['tuncay', 'riza'], lines: [
+      [N, 'Kapıya çıkıp bağırıyorsun. Mikrofonun yok ama sesin var, plazada toplantılarda öğrendiğin “arka sıra da duysun” sesi. “Her tosta çay bedava!” Emekliler alkışlıyor. Tuncay’ın kaşları kalkıyor.', 'tuncay_ayran'],
+      ['tuncay', 'Çay mı? Çay mı bedava? O zaman bende kokoreçin yanında turşu suyu bedava!', 'tuncay_ayran'],
+      [N, 'Öğlene kadar sokak bir pazar yerine dönüyor. Bedava çay, bedava ayran, bedava turşu suyu, bedava bir şey daha, Tuncay limon dağıtıyor artık. Kasan ağlıyor. Ama mahalle eğleniyor. Sevgül Teyze üç bardak çay içiyor.', 'tuncay_ayran'],
+      [N, 'Tepsiyle karşıya geçiyorsun. Tuncay seni görünce mikrofonu indiriyor. Tepsideki tostlara bakıyor. Sonra sana. Bir şey diyecek. Demiyor. Bir tostu alıyor, ısırıyor, çiğniyor. Uzun uzun.', 'tuncay_ziyaret'],
+      ['tuncay', 'Kaşar az. Rıza daha bol koyardı. Ama ekmek iyi. Fırını değiştirmişsin. Hangi fırın?', 'tuncay_ziyaret'],
+      [N, 'Tuncay bir ayran açıyor, sana uzatıyor. “Bedava değil” diyor. “Komşuya bedava olmaz. Komşuya hediye olur.” Mikrofonu kapatıyor. Arabesk yeniden başlıyor. Savaş ertelendi. Bitmedi, ertelendi.', 'tuncay_ziyaret'],
+      [N, 'İçeride kalıyorsun. Tost yapıyorsun. Tuncay bağırıyor, bir saat, iki saat. Sonra sesi kısılıyor. Öğlene doğru mikrofonu bırakıyor. Senin emekliler geri geliyor, ayransız. Kasa sağlam. Ama Tuncay’ın kepenginin önünde, kollarını kavuşturmuş, sana bakıyor. Bir şey not etti.', 'tuncay_yok'],
+      [N, 'Rıza Dayı taburesinden “Tuncay iyi adamdır” diyor. “Gürültücü ama iyi. Bir gün ona ihtiyacın olacak. Kokoreççiyle kavga eden tostçu, kışın kömürsüz kalır.” Ne demek olduğunu kimse bilmiyor. Rıza Dayı’nın atasözleri çoğu kendi uydurması.'],
+      [N, 'Saat on bir. Dükkânın önüne bir beyaz araba yanaşıyor. Kapısında belediyenin logosu. İçinden biri iniyor. Lacivert üniforma, kasket, elinde bir makbuz koçanı. Genç. Otuzlarında. Ciddi. Çok ciddi.']],
+      next: 'a3' },
+
+    a3: { set: 'sokak', on: ['kerem', 'riza'], lines: [
+      [N, 'Zabıta. Kaldırıma koyduğun iki masaya bakıyor. Sonra kaldırımın genişliğine. Sonra bir metre çıkarıp ölçüyor. Gerçekten bir metre. Sarı, şeritli.'],
+      ['kerem', 'Merhaba. Zabıta Kerem. Bu masalar kaldırımın yüzde altmışını kapatıyor. Yönetmelik yüzde otuz der. Yaya geçişi engelleniyor. Ayrıca işgaliye ruhsatınız yok. Ceza yazmam gerekiyor.'],
+      [N, 'Kerem bunu bir şiir okur gibi söylüyor. Ezberlemiş. Her kelimeyi yerine koyarak. Bir de kalemi var, makbuz koçanının üstünde, havada bekliyor.'],
+      ['riza', 'Kerem oğlum! Rıza Amca’n! Kırk yıldır bu masalar burada. Kırk yıl. Senin baban da bu masada tost yerdi.'],
+      ['kerem', 'Rıza Amca, babam da ceza yerdi. Hatırlıyorum. Kurallar kurallar.'],
+      [N, 'Ama Kerem’in gözleri bir an tezgâha kayıyor. Tost makinesine. Cızırdayan kaşara. Sonra hemen makbuza dönüyor. Burnu kıpırdıyor. Bir zabıta, bir tost kokusu.'],
+      [N, 'Ceza: bin iki yüz lira. Bir günlük ciron. Belki fazlası. Kerem kalemi indirmek üzere.']],
+      ipucu: 'Bir zabıta bir kuralın insanıdır. Ama her kuralın bir boşluğu, her zabıtanın bir zaafı vardır. Ona nasıl yaklaştığın, bu dükkânın kaldırımda ne kadar yaşayacağını belirler.',
+      choices: [
+        { t: '“Haklısınız. Yazın. Masaları şimdi içeri alıyorum.”', to: 'a3b', set: 'kerem_ceza', guven: { kerem: +1, kasa: -1 } },
+        { t: '“Kerem Bey, cezayı yazmadan bir tost yer misiniz? Sıcakken. Rüşvet değil, ikram.”', to: 'a3b', set: 'kerem_tost', guven: { kerem: +1 } },
+        { t: '“Kırk yıllık masa bu. Yönetmelik kırk yaşında mı? Ben itiraz ederim.”', to: 'a3b', set: 'kerem_tartis', guven: { kerem: -1, mahalle: +1 } }] },
+
+    a3b: { set: 'sokak', on: ['kerem', 'riza'], lines: [
+      [N, 'Kerem bir an duraksıyor. Kimse ona “haklısınız” demez, belli. Kalemi kâğıda bastırıyor, sonra kaldırıyor. “Bu sefer uyarı yazıyorum” diyor. “Masaları içeri alırsanız. Yazılı uyarı. Ceza yok.”', 'kerem_ceza'],
+      [N, 'Masaları içeri alıyorsun. Kerem yardım ediyor. Bir zabıta, bir masayı taşıyor. Rıza Dayı gözlerini kırpıştırıyor. Kırk yılda ilk defa bir zabıta masa taşıyor.', 'kerem_ceza'],
+      [N, 'Kerem bir an tezgâha bakıyor. Sonra sana. Sonra makbuza. “Rüşvet değil, ikram” diye tekrarlıyor, kelimeleri tartarak. Hukuki bir analiz yapıyor. Sonra sesini alçaltıyor.', 'kerem_tost'],
+      ['kerem', 'Ben ikramı parasını ödeyerek kabul ederim. Otuz lira mı? Emekli tostu otuz lira diye duydum. Ben emekli değilim. Normal fiyat ne?', 'kerem_tost'],
+      [N, 'Kerem tostu ayakta yiyor, kaldırımda, makbuz koçanı koltuğunun altında. İkinci ısırıkta gözlerini kapatıyor. Üçüncüde makbuzu yazıyor. Ama ceza değil. Uyarı. “Masalar yüzde otuza” diyor. Ağzı dolu.', 'kerem_tost'],
+      [N, 'Kerem kalemi indiriyor. Cezayı yazıyor. Bin iki yüz lira. Sonra makbuzu sana uzatıyor, kibarca. “İtiraz hakkınız var” diyor. “On beş gün. Sulh ceza hâkimliği. Ama kaybedersiniz. Ben hiç kaybetmedim.”', 'kerem_tartis'],
+      [N, 'Sevgül Teyze taburesinden bağırıyor: “Ayıp! Kırk yıllık masa!” Karşıdan Tuncay bağırıyor: “Zabıta, benim masalarım da yüzde altmış, gel bana da yaz!” Kerem gidip Tuncay’a da yazıyor. Tuncay ağzı açık kalıyor. Mahalle gülüyor. Sana değil, Tuncay’a.', 'kerem_tartis'],
+      [N, 'Kerem arabasına binerken bir an duruyor. Dükkâna bakıyor. Tabelaya. Rıza Dayı’ya. Sana. “Yarın yine geçeceğim” diyor. “Bu sokak benim güzergâhımda. Her gün.” Sonra gidiyor.'],
+      [N, 'Rıza Dayı bıyığının altından gülüyor. “Kerem’in babası da öyleydi” diyor. “Her gün geçerdi. Her gün ceza. Her gün tost. Otuz yıl. Cenazesinde ilk ben ağladım.”']],
+      next: 'a4' },
+
+    a4: { set: 'kafe', on: ['melis'], lines: [
+      [N, 'Öğlen bir. Dükkânın kapısında biri. Topuklu, takım elbiseli, yaka kartı boynunda, mavi kordon. Yaka kartında senin eski şirketinin logosu. Melis.'],
+      [N, 'Melis. Altı yıl yan masandaydı. Excel’de senden hızlı, sunumda senden yavaş. İstifa ettiğin gün masanın altından sana bir mesaj atmıştı: “Delisin. Ama kıskandım.”'],
+      ['melis', 'Maslak’tan buraya kırk dakika. Metroyla. Bir tost için. Ya bu tost çok iyi olacak ya da ben senin dükkânını batmadan bir kere görmek istedim.'],
+      [N, 'Melis tezgâha oturuyor, yaka kartını çıkarıp çantasına koyuyor. Bir an. Yaka kartı çıkınca omuzları düşüyor. Plaza omuzları. Sonra etrafına bakıyor. Galatasaray takvimi, semaverler, Sevgül Teyze, Rıza Dayı kapıda.'],
+      ['melis', 'Burası çok... gerçek. Bizim katta her şey gri. Burası sarı. Yağlı ama sarı.'],
+      [N, 'Melis menüye bakıyor. Sonra çantasından laptopunu çıkarıyor. Bir şey açıyor. Bir tablo. Excel. Başlığı: “Rıza’nın Yeri · Maliyet Analizi · Taslak.” Dün gece yapmış.'],
+      ['melis', 'Senin mesajlarından yaptım. Kaşar fiyatı, ekmek, gaz, kira. Bir de emekli tostu. Bu tost seni batırıyor, biliyorsun değil mi? Bunu senin yerine kimse söylemez. Ben söylüyorum.'],
+      [N, 'Melis tablonun bir satırını gösteriyor. Kırmızı. Ayda on dört bin lira zarar. Sonra bir başka sayfa. Yeşil. Üç öneri: fiyat artışı, menü genişletme, kahve.'],
+      [N, 'Tostunu yapıyorsun. Melis yiyor. Bir ısırık. Gözlerini kapatıyor. “Tamam” diyor. “Bu tost için Maslak’tan kırk dakika gelinir.” Sonra cüzdanını çıkarıyor.']],
+      ipucu: 'Melis bir yandan müşteri, bir yandan danışman, bir yandan eski bir dost. Ona nasıl davrandığın, bu üçünden hangisinin kalacağını belirler.',
+      choices: [
+        { t: '“Bugün benden. İlk gün, ilk eski dost.” Parasını alma.', to: 'a4b', set: 'melis_bedava', guven: { melis: +1, kasa: -1 } },
+        { t: 'Parasını al. “Normal fiyat. Esnafız artık, Melis.”', to: 'a4b', set: 'melis_para', guven: { kasa: +1 } },
+        { t: '“Para yok. Ama tabloyu bana gönder. Danışmanım ol, her gün bir tost.”', to: 'a4b', set: 'melis_fikir', guven: { melis: +2 } }] },
+
+    a4b: { set: 'kafe', on: ['melis', 'sevgul'], lines: [
+      [N, 'Melis itiraz ediyor, sen ısrar ediyorsun. Melis cüzdanını kapatıyor, gülümsüyor. “Bir dahaki sefere” diyor. Ama bir dahaki sefere kadar burada kalmak istiyor gibi. Çayını yavaş yavaş içiyor.', 'melis_bedava'],
+      [N, 'Melis parayı uzatıyor. Sen alıyorsun. Kasaya koyuyorsun. Melis bir an bakıyor, sonra gülüyor. “Esnaf” diyor. “Bu kelime sana yakıştı. Altı yıl ‘uzman’dın. Hiç yakışmamıştı.”', 'melis_para'],
+      [N, 'Melis gözlerini büyütüyor. Sonra kahkahayı basıyor. “Danışman mı? Her gün bir tost karşılığında?” Laptopu kapatıyor, sonra açıyor. “Tamam. Ama bir şartım var. Danışmanlık ücretim tost değil. Emekli tostu.” Elini uzatıyor. Sıkışıyorsunuz.', 'melis_fikir'],
+      ['melis', 'Bak, bir şey daha söyleyeceğim. Kimseye söyleme. Ben de istifa mektubu yazdım. Taslaklarda. Senin gittiğin gün yazdım. Göndermedim. Cesaretim yok. Ama her gün açıp bakıyorum.'],
+      [N, 'Melis bunu söylerken tezgâhın tahtasını parmağıyla çiziyor. Kırk yıllık çizikler, bıçak izleri, yanık izleri. Bir çizik daha ekleniyor.'],
+      [N, 'Sevgül Teyze taburesinden Melis’i süzüyor. Tepeden tırnağa. Sonra sana dönüp göz kırpıyor. Bir şey anladı. Ya da anladığını sanıyor. Akşama bütün mahalle anlamış olur.'],
+      [N, 'Melis saatine bakıyor. Öğle arası bitti. Yaka kartını çantasından çıkarıyor, boynuna takıyor. Omuzları yeniden yukarı kalkıyor. Plaza omuzları. “Yarın yine gelirim” diyor. “Ya da gelmem. Bilmiyorum. Bir şey olursa yaz.”'],
+      [N, 'Melis gidiyor. Kapıda Rıza Dayı’ya “Kolay gelsin amca” diyor. Rıza Dayı başını sallıyor, sonra sana dönüyor. “Bu kız geri gelir” diyor. “Gözü tezgâhta kaldı.”']],
+      next: 'a5' },
+
+    a5: { set: 'kafe', mood: 'gece', on: ['riza', 'sevgul'], lines: [
+      [N, 'Akşam sekiz. Kepengi yarıya indiriyorsun. Kasayı sayıyorsun. Bozukluklar, onluklar, yirmilikler, bir tane yüzlük, Sevgül Teyze’nin ödemediği çaylar defterde.'],
+      [N, 'Rakam: bin dokuz yüz lira. Masraflar düşülünce? Melis’in tablosuna bakıyorsun. Ekmek, kaşar, gaz, elektrik, Rıza Dayı’nın kepengin önünde içtiği on iki çay. Kâr: yüz yirmi lira. Bütün gün. Yüz yirmi lira.', '!emekli_zam'],
+      [N, 'Rakam: iki bin üç yüz lira. Masraflar düşülünce, emekli tostunun yeni fiyatıyla: dört yüz lira. Ama öğleden sonra emekliler gelmedi. Sabah gelen kırk kişi öğleden sonra dörde düştü.', 'emekli_zam'],
+      [N, 'Rıza Dayı kepengin altından eğilip içeri giriyor. Bütün gün dışarıda oturdu. Şimdi, kepenk yarı kapalıyken, içeri giriyor. Teknik olarak dükkân kapalı. Doktorun kuralını çiğnemiyor.'],
+      [N, 'Tezgâha yaslanıyor. Tost makinesine bakıyor. Kırk yıllık makine. Elini üstüne koyuyor. Hâlâ sıcak.'],
+      ['riza', 'Seksen dörtte bu makineyi Almanya’dan getirdim. Dayın orada işçiydi. Bavulunda getirdi. Gümrükte açtırdılar, “bu ne” dediler. “Tost makinesi” dedim. Güldüler. Türkiye’de tost makinesi yoktu o zaman. Ben ilkiydim Feriköy’de.'],
+      ['riza', 'İlk gün yüz lira kazandım. O zamanın yüz lirası. Annene bir bilezik aldım. Senin annene. Kız kardeşime. Evlenecekti. Bilezik hâlâ onda. Hiç takmaz. Saklar.'],
+      [N, 'Rıza Dayı gülümsüyor. Sonra öksürüyor. Uzun, derin bir öksürük. Göğsüne bastırıyor. Sonra geçiyor. “Bir şey yok” diyor. “Toz.”'],
+      [N, 'Sevgül Teyze taburesinden kalkıyor. Fileli çantasını alıyor. Kapıda duruyor. “İyi gündü” diyor. “Rıza’nın ilk günü kadar değil. Ama iyiydi.” Sonra gidiyor.'],
+      [N, 'Telefonun titriyor. Annen. Üçüncü arayışı. Açmazsan dördüncü, beşinci gelecek. Annen “o maaşı bırakıp tost mu satacaksın” dediğinden beri her akşam arıyor.']],
+      next: 'a6' },
+
+    a6: { set: 'ev', mood: 'gece', on: ['anne'], lines: [
+      [N, 'Annenin evi. Şişli’de, üçüncü kat. Akşam yemeği. Annen her akşam seni yemeğe çağırıyor bu ay. Kontrol için. Masada dolma, pilav, cacık. Bir de annen.'],
+      ['anne', 'Anlat. Kaç para kazandın? Kimse gelmedi değil mi? Rıza da ilk yıl kimse gelmedi derdi. Ben bilirim. Ben o dükkânın önünde on beş yaşındayken çay dağıttım.'],
+      [N, 'Annen elli altı yaşında. Bir bankada otuz yıl gişe memurluğu yaptı, emekli oldu. Hayatında hiç işten ayrılmadı. Sen ayrıldığın gün iki gün konuşmadı. Üçüncü gün bir tencere dolma getirdi. Dördüncü gün “o maaş” dedi. O gün bugündür her akşam “o maaş.”'],
+      ['anne', 'O maaşı bırakıp tost mu satacaksın, dedim. Dedim mi? Dedim. Ama sen dinlemezsin. Babana çekmişsin. O da dinlemezdi.'],
+      [N, 'Annen dolma tabağını önüne itiyor. Sonra elini koluna koyuyor. Bilekte bir şey parlıyor. Bir bilezik. Eski, altın, ince. Rıza Dayı’nın seksen dörtte aldığı bilezik. Annen onu hiç takmazdı. Bugün takmış.'],
+      [N, 'Annen sana bakıyor. Bir cevap bekliyor. Bugün nasıl geçti? Yüz yirmi lira. Bir zabıta. Bir kokoreççi. Bir emekli tostu. Bir eski dost. Bir öksürük.']],
+      ipucu: 'Annen bir soru soruyor ama bileğindeki bilezik başka bir şey söylüyor. Ona ne kadar dürüst olduğun, zor günlerde kimin kapısını çalacağını belirler.',
+      choices: [
+        { t: '“Yüz yirmi lira anne. Batabilirim. Ama ilk defa sabah kalkmak istedim.”', to: 'a6b', set: 'anne_gercek', guven: { kasa: +1 } },
+        { t: '“Çok iyi geçti anne. Herkes geldi. Rıza Dayı gurur duydu.”', to: 'a6b', set: 'anne_tatli' },
+        { t: '“Anne, bu bilezik?” Konuyu değiştir.', to: 'a6b', set: 'anne_kapat', guven: { riza: +1 } }] },
+
+    a6b: { set: 'ev', mood: 'gece', on: ['anne'], lines: [
+      [N, 'Annen bir süre bir şey söylemiyor. Dolmayı çatalıyla ikiye bölüyor. Sonra dörde. Sonra çatalı bırakıyor.', 'anne_gercek'],
+      ['anne', 'Batabilirsin. Evet. Rıza da batacaktı seksen altıda. Ben ona bu bileziği geri vermek istedim, “sat” dedim. Almadı. “Batarsam batarım, senin bileziğin satılmaz” dedi. Batmadı.', 'anne_gercek'],
+      ['anne', 'Sen de batarsan, bu bilezik satılır. Duydun mu? Ben satarım. Rıza almaz ama sen alırsın. Çünkü sen annene benzersin, babana değil. Dinlersin.', 'anne_gercek'],
+      [N, 'Annen gülümsüyor. Sonra “herkes geldi” diye tekrarlıyor. Sesinde bir şey var. İnanmıyor. Ama inanmak istiyor.', 'anne_tatli'],
+      ['anne', 'Herkes geldi. İyi. Sevgül de geldi mi? Sevgül gelmişse iyi. Sevgül gelmediyse kimse gelmemiştir. Neyse. Ye dolmanı. Zayıflamışsın.', 'anne_tatli'],
+      [N, 'Annen bileziğe bakıyor. Elini çekiyor, bileziği kolunda çeviriyor. Bir an genç bir kız gibi. On beş yaşında, bir dükkânın önünde çay dağıtan.', 'anne_kapat'],
+      ['anne', 'Rıza seksen dörtte aldı. İlk gününün parasıyla. Ben düğünde bile takmadım. “Rıza batarsa satarım” diye sakladım. Bugün taktım. Sen dükkânı açtın diye. Bugün takmak istedim.', 'anne_kapat'],
+      [N, 'Telefonun titriyor. Bir mesaj. Bilinmeyen numara değil. Rıza Dayı: “Dükkânın kapısında bir zarf var. Ev sahibi Hikmet bırakmış. Ben açmadım. Sen aç. Kızma ama.”'],
+      [N, 'Zarf. Annenle göz göze geliyorsunuz. Annen dolma tabağını kenara itiyor. “Git” diyor. “Git bak. Ben de geliyorum.”']],
+      next: 'a7' },
+
+    a7: { set: 'sokak', mood: 'gece', on: ['riza', 'anne'], son: true, lines: [
+      [N, 'Gece on. Feriköy. Sokak boş. Tuncay Kokoreç’in kepengi kapalı, hoparlörü sessiz. Bir kedi çöp konteynerinin üstünde. Ve senin kepenginde, yarıya kadar inmiş kepengin altında, bir zarf.'],
+      [N, 'Rıza Dayı taburesinde. Gece onda. Evine gitmemiş. Zarfı beklemiş. Annen yanında, kardeşinin yanına oturuyor, koluna giriyor. Bilezik parlıyor, sokak lambasının altında.'],
+      [N, 'Zarf beyaz, kalın. Üstünde: “Rıza’nın Yeri, kiracıya.” Açıyorsun. Bir mektup. İmzalı. Hikmet Bey. Ev sahibi.'],
+      [N, 'Mektupta yazıyor: “Sayın kiracı. 1998 tarihli kira sözleşmesi, kiracı değişikliği nedeniyle tarafımdan yeniden değerlendirilmiştir. Yeni kira bedeli aylık kırk beş bin liradır. Kabul edilmemesi halinde üç ay içinde tahliye talep edilecektir. Saygılarımla. Hikmet.”'],
+      [N, 'Kırk beş bin. Şu anki kira on beş bin. Üç katı. Bugün yüz yirmi lira kazandın.', '!emekli_zam'],
+      [N, 'Kırk beş bin. Şu anki kira on beş bin. Üç katı. Bugün dört yüz lira kazandın. Emekli tostuna zam yaparak.', 'emekli_zam'],
+      ['riza', 'Hikmet. Yirmi beş yıl bir kere zam istemedi benden. Bir kere. Bayramda baklava getirirdim, “Rıza, sen kalırsan ben rahat ederim” derdi.'],
+      ['anne', 'Rıza, bu adam neden şimdi böyle yapıyor? Senin sözleşmen yok mu? Yirmi beş yıllık?'],
+      ['riza', 'Var. Bir yerde. Bir avukat yeğenim yazmıştı doksan sekizde. Bir sürü madde. Okumadım hiç. Kim okur? Hikmet’e güvendim.'],
+      [N, 'Telefonda Hikmet Bey’in numarası mektubun altında yazılı. Gece onda bir ev sahibini aramak. Ya da yarına kadar beklemek. Kırk beş bin lira. Üç ay.'],
+      [N, 'Ve karşı kaldırımda, Tuncay Kokoreç’in kepenginin önünde, bir araba duruyor. Siyah, parlak, yeni. Camında bir logo. Turuncu bir tost dilimi, üstünde beyaz harflerle: “TostLab.” Arabanın içinde biri, karanlıkta, telefonuyla senin dükkânının fotoğrafını çekiyor.']],
+      gelecek: 'Hikmet Bey’in kapısını çalıyorsun ama kapıyı başka biri açıyor; dükkânda menü krizi başlıyor ve işe aldığın barista ilk günden bir video çekiyor.' }
+  }
+};

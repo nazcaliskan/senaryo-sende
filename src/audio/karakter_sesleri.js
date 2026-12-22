@@ -136,6 +136,18 @@ export const ESLEME = {
     hulusi: 'XBmP9E1ehBTJtTcc3NUL',        // Aslan - Natural Turkish Male Narrator
     ezgi: 'MzfWWOj9g3sIKex1YFMV'          // Duygu Eris - Warm, Encouraging and Soft
   },
+  dukkan: {
+    riza: 'mF7tIc9VLrznhGooGjaT',          // Seyfullah Kartal
+    melis: '9PGcPEh9s69tuqMoqRUn',         // Gamze - Excited, friendly, serious
+    cansu: '3svfamWEHSN9U9bBYWGK',         // Ece - Soft and Soulful
+    hikmet: '0DihkedLJYKoWg7H1u4d',        // Ergun Kalbak
+    kerem: 'fyvkhIY9OHTjyWG2hoTK',         // Zeki - Calm & Friendly
+    tuncay: 'c5tto6xUVjDFIgUHBmVF',        // Mert - Calm and Articulate
+    anne: '5NSKPdyhYtKjejoW8FWP',          // Birgül
+    sevgul: '5Sv4oz4UmgctrUXTqWne',        // Ayla - Warm & Reassuring Storyteller
+    ozan: '0ihNFH9CLA2jdpJLovFF',          // Bahadır - Podcast Host
+    emre: 'YrlrmEiliSdbYAzQjOWi'          // Aras
+  },
   maslak: {
     nermin: 'qLdPxFtPuffoxx5gieBJ',        // Sibel Malkoc
     eda: 'NKmxBPYT73SlbIHxGqRK',           // Tuğçe

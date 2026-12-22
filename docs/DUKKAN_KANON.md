@@ -1,0 +1,36 @@
+# Bu Dükkân Batmaz Abi · kanon (id: dukkan)
+
+Gündelik hayat · esnaf komedisi. 10 bölüm. Mekânlar: kafe (dükkân: "Rıza'nın Yeri", tost-çay büfesi), sokak (Feriköy, dükkân önü),
+ev (senin evin, annenin evi), ofis (TostLab genel merkezi, Maslak'taki eski şirketin), hastane, resmi_daire (noter, belediye), apartman.
+
+## Olay
+Maslak'ta bir holdingde kurumsal iletişim uzmanıydın; altı yıl, sunum, e-posta, “sinerji”. Bir sabah toplantıda “bu iş benim değil”
+deyip istifa ettin, tazminatsız ama birikimle. Dayın Rıza, Feriköy'deki kırk yıllık tost-çay büfesi “Rıza'nın Yeri”ni kalp krizi
+geçirince devretti. Şartları: emekli tostu (kaşarlı, 30 lira) kalacak; köşedeki tahta tabure Sevgül Teyze'nin; Tuncay'la kavga yok
+(olacak). Kira kontratı Rıza'nın 1998 kontratı; ev sahibi Hikmet Bey ilk bölüm sonunda %200 zam ya da üç ayda tahliye ister.
+Asıl sebep: TostLab adlı “gurme tost” zinciri dükkânın köşe konumunu istiyor, Hikmet'e üç kat kira ve satın alma teklifi verdi.
+Hikmet'in yeğeni Ozan TostLab'in bölge “saha geliştirme” elemanı; sabotajları (sahte yorumlar, fare, gaz vanası, elektrik) o yapar.
+Kontratın 7. maddesi: mülk satılırsa kiracının aynı bedelle önalım hakkı var (Rıza 1998'de avukat yeğenine yazdırmış).
+
+## Karakterler
+- riza: Rıza Dayı, 70, eski sahibi; her sabah taburesinde “denetim”; korkunç tavsiyeler, harika sözler. Kalp hastası.
+- sevgul: Sevgül Teyze, 72, komşu; köşe taburesi onun; mahallenin radyosu, resmî tadımcı.
+- tuncay: Tuncay, 45, karşıdaki “Tuncay Kokoreç”in sahibi; arabesk, rekabetçi, kalbi temiz.
+- melis: Melis, 29, Maslak'tan eski iş arkadaşın; Excel dâhisi, öğle yemeğine gelir; kalp ölçeri.
+- kerem: Zabıta Kerem, 31, belediye zabıtası; kaldırım masası cezası yazar, kurallara âşık, yemeğe zaafı var; kalp ölçeri.
+- emre: Emre, 24, işe aldığın barista/TikTok'çu; latte art'ta Atatürk silueti yapmaya çalışır.
+- hikmet: Hikmet Bey, 63, ev sahibi; kibar, para hesabında acımasız.
+- cansu: Cansu, 34, TostLab büyüme müdürü; “disruptif”, her cümlede bir İngilizce kelime.
+- ozan: Ozan, 27, Hikmet'in yeğeni, TostLab saha elemanı; sabotajcı.
+- anne: Annen, 56; “o maaşı bırakıp tost mu satacaksın” diye başlar, en büyük destekçin olur.
+
+## Ölçerler
+kasa (güven, “Kasan”: dükkânın para durumu), riza (güven), mahalle (güven, “Mahalle”), melis (kalp), kerem (kalp).
+
+## Deliller (hafif)
+yorum (sahte yorumlar tek cihazdan), vana (gaz vanası sabah kapalı; mühür kesik), fare (pet shop fişi: “yem fare, 1 adet”),
+anahtar (arka kapının yedek anahtarı yalnızca Hikmet'te), madde7 (kontrattaki önalım hakkı).
+
+## Sonlar
+e_esnaf (klasik: dükkânı mahalle hisseleriyle satın alırsın) · e_melis · e_kerem (klasik, kalp) · e_tuncay (komik: Tuncay'la birleşme)
+· e_franchise (karanlık: TostLab'e satarsın) · e_plaza (sapma: plazaya dönersin, dükkân Emre'nin) · e_kamyon (buruk: dükkân gider, tost kamyonu)

@@ -48,3 +48,20 @@ kedi, şaşkın), merdivenin üst sahanlığında pirinç uçlu bastonuyla Ferru
 | kaya | Kaya | 29 · erkek | dağınık siyah saç, çapkın gülüş | tişört, bir sahnede yamuk kravat | kaçak Airbnb'ci, sevimli düzenbaz | e11 |
 | lal | Lal | 28 · kadın | koyu uzun saç | veteriner önlüğü / siyah elbise | Necdet'in torunu, yaslı ama inatçı | k15 |
 | hulusi | Emlakçı Hulusi | 55 · erkek | kalın bıyık, parlak ceket | ceket | her şeyden komisyon ister | e07 |
+
+## Bu Dükkân Batmaz Abi (`dukkan`) · Gündelik hayat · esnaf komedisi
+Kapak önerisi: sabah, Feriköy'de kırmızı tabelalı küçük bir tost büfesi (“Rıza'nın Yeri”); kepengin önünde tahta taburesinde bıyıklı, yelekli
+Rıza Dayı gülüyor, karşı kaldırımda önlüklü, altın zincirli Tuncay kahkahayla bir kaşar kalıbı kaldırıyor. Plan karakterleri: `riza` (gulumse), `tuncay` (kahkaha).
+
+| anahtar | ad | yaş / cinsiyet | görünüş | kıyafet | kişilik | şimdiki yedek avatar |
+|---|---|---|---|---|---|---|
+| riza | Rıza Dayı | 70 · erkek | beyaz gür bıyık, beyaz saç | yün yelek, gömlek; sonra baston | kırk yıllık tostçu, kalp hastası, kendi atasözlerini uydurur | e03 |
+| sevgul | Sevgül Teyze | 72 · kadın | gri saç topuz | çiçekli elbise, fileli çanta, baston | mahallenin radyosu, çay ödemez | k22 |
+| tuncay | Tuncay | 45 · erkek | göbekli, siyah bıyık, altın zincir | beyaz önlük | karşıdaki kokoreççi, arabesk sever, kalbi temiz | e29 |
+| melis | Melis | 29 · kadın | koyu kumral uzun saç | takım elbise, mavi kordonlu yaka kartı | plazadan eski iş arkadaşı, Excel dâhisi | k07 |
+| kerem | Zabıta Kerem | 31 · erkek | kısa koyu saç | lacivert zabıta üniforması, kasket; sivilde kot ceket | kurallara âşık, tam fiyat öder | e08 |
+| emre | Emre | 24 · erkek | topuz saç, üç küpe | “Coffee Is My Love Language” tişört | barista, TikTok'çu | e20 |
+| hikmet | Hikmet Bey | 63 · erkek | gri saç, gözlük | yelek | ev sahibi, Rıza'nın eski ortağı | e27 |
+| cansu | Cansu | 34 · kadın | sıkı at kuyruğu | siyah takım elbise, beyaz spor ayakkabı | TostLab büyüme müdürü, sonra istifa eder | k04 |
+| ozan | Ozan | 27 · erkek | yanları kazınmış jöleli saç | eşofman, beyaz-turuncu spor ayakkabı | Hikmet'in yeğeni, sabotajcı, pişman | e06 |
+| anne | Annen | 56 · kadın | koyu saç topuz, altın bilezik | bluz | emekli bankacı, “o maaş” | k05 |
