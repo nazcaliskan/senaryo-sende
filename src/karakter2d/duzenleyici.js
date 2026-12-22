@@ -5,6 +5,7 @@ import { S } from '../engine/state.js';
 import { profil, saveProfil } from '../avatar/profil.js';
 import { buildMe, oyuncuIfade, avatarYakin } from '../scene/stage.js';
 import { k2Aktif } from './ayar2d.js';
+import { KIYAFET3D, KIYAFET3D_AD } from '../insan/kiyafet3d.js';
 import { fotoAktif } from '../scene/fotograf/ayar.js';
 import { els, $ } from '../ui/dom.js';
 import { showMenu } from '../ui/menu.js';
@@ -39,7 +40,7 @@ function ciz() {
 // menüdeki ve hikâyedeki avatar aynı nesneyi (profil.k2) çizer, görünür olunca değişikliği algılar.
 let kayitT = null;
 function kaydet() { clearTimeout(kayitT); kayitT = setTimeout(saveProfil, 250); }
-function degis(k, v) { P()[k] = v; if (k === 'cins' || k === 'yas') delete P().av3; if (k === 'cins') { const l = v === 'k' ? SAC_KADIN : SAC_ERKEK; if (!l[P().sac]) P().sac = v === 'k' ? 'uzun' : 'kisa'; if (v === 'k') P().sakal = null; } ciz(); drawTab(); kaydet(); }
+function degis(k, v) { if (v === undefined) delete P()[k]; else P()[k] = v; if (k === 'cins' || k === 'yas') delete P().av3; if (k === 'cins') delete P().kiy3; if (k === 'cins') { const l = v === 'k' ? SAC_KADIN : SAC_ERKEK; if (!l[P().sac]) P().sac = v === 'k' ? 'uzun' : 'kisa'; if (v === 'k') P().sakal = null; } ciz(); drawTab(); kaydet(); }
 
 function field(t) { const l = document.createElement('label'); l.textContent = t; pf.body.appendChild(l); }
 function chips(label, list, key, kilit) {
@@ -118,7 +119,11 @@ const TABS3D = [
     avatarGalerisi();
   }],
   ['Ten ve saç', () => { renk3('Ten tonu', TENLER, 'ten3'); renk3('Saç rengi', SAC_RENK.slice(0, 14), 'sac3'); if (!fotoAktif()) renk('Göz rengi', GOZ_RENK, 'gozRenk'); }],
-  ['Kıyafet', () => { renk3('Üst giysi rengi', KIYAFET_RENK, 'ust3'); renk3('Alt giysi rengi', ALT_RENK, 'alt3'); }],
+  ['Kıyafet', () => {
+    // fotogerçekçi biçimde kıyafet: başka bir avatarın gövdesi (önceden çizilmiş; src/insan/kiyafet3d.js)
+    if (fotoAktif()) chips('Kıyafet', [[undefined, 'Kendi'], ...Object.keys(KIYAFET3D[P().cins] || {}).map(k => [k, KIYAFET3D_AD[k]])], 'kiy3');
+    renk3('Üst giysi rengi', KIYAFET_RENK, 'ust3'); renk3('Alt giysi rengi', ALT_RENK, 'alt3');
+  }],
   // fotogerçekçi görüntüler önceden çizildiği için duruş seçilemez (boy ve kilo görüntüye ölçekle uygulanır)
   ['Vücut', () => { chips('Vücut tipi', liste(VUCUTLAR), 'vucut'); kaydirici('Boy', 'boy', -1, 1, 0.1); if (!fotoAktif()) chips('Duruş', liste(DURUSLAR), 'poz'); }]
 ];

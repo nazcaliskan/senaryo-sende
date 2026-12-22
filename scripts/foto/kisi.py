@@ -47,7 +47,9 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 
 rig, meshler = kisi_kur(K)
-rig.location = (0, 0, 0)
+# bazı avatarların (k17) iskelet kökü glTF'te yukarıda (z 0,92): dinlenme yüksekliği korunur (yoksa karakter batıyor,
+# görüntüde yalnızca baş kalıyordu)
+rig.location = (0, 0, rig.location[2])
 DON = 25
 rig.rotation_mode = 'XYZ'   # glTF içe aktarımı dörtlü (quaternion) kipte bırakır: Euler dönüşü yoksayılırdı
 rig.rotation_euler = (0, 0, math.radians(DON))   # karakterin önü -Y; +Z dönüş: ekranın sağına bakar (3/4)
@@ -280,7 +282,7 @@ if os.environ.get('FOTO_TEST') == 'bas':   # geliştirme: yalnızca baş ve omuz
     ciz('portre', dikdortgen((-0.3, 0.3), (-0.45, 0.2))); sys.exit(0)
 if not os.environ.get('FOTO_SADECE_BAS'): ciz('govde')
 ifadeler = SADECE or list(IFADE)
-if os.environ.get('FOTO_TEST'): ifadeler = []
+if os.environ.get('FOTO_TEST') or os.environ.get('FOTO_SADECE_GOVDE'): ifadeler = []
 ORNEK_BAS = int(os.environ.get('FOTO_BAS_ORNEK', 56))
 for ifd in ifadeler:
     for dk, dd in DURUM.items():
@@ -304,7 +306,8 @@ if (K['kimlik'].startswith('oyuncu.') or os.environ.get('FOTO_MASKE')) and not o
         tr = t('ShaderNodeBsdfTransparent'); mx = t('ShaderNodeMixShader')
         uv = t('ShaderNodeUVMap', uv_map='UVMap')
         if tur in ('bas', 'govde'):
-            mk = t('ShaderNodeTexImage', image=resim(K['doku']['maske_' + tur], False), interpolation='Closest'); t.bag(uv.outputs[0], mk.inputs[0])
+            kd = K['govde_kaynak']['doku'] if (tur == 'govde' and K.get('govde_kaynak') and eski.name.split('.')[0].endswith('_k') or tur == 'govde' and K.get('govde_kaynak') and eski.name.endswith('_k')) else K['doku']
+            mk = t('ShaderNodeTexImage', image=resim(kd['maske_' + tur], False), interpolation='Closest'); t.bag(uv.outputs[0], mk.inputs[0])
             sm = t('ShaderNodeSeparateColor'); t.bag(mk.outputs[0], sm.inputs[0])
             cm = t('ShaderNodeCombineColor')
             t.bag(sm.outputs[0], cm.inputs[0])

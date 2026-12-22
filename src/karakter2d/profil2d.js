@@ -1,4 +1,5 @@
 // Oyuncunun 2D avatarı: profil.k2 içinde saklanır. Yoksa (ya da bozuksa) eski 3D seçimlerinden türetilir.
+import { KIYAFET3D } from '../insan/kiyafet3d.js';
 import { profil, profilVar, saveProfil } from '../avatar/profil.js';
 import { VARSAYILAN, VUCUTLAR } from './ciz.js';
 import { profildenEski } from './eslem.js';
@@ -39,6 +40,8 @@ export function dogrula(ham, yedek) {
   }
   if (ham && typeof ham.av3 === 'string' && AVATARLAR[ham.av3]) p.av3 = ham.av3;
   if (p.av3 && (!AVATARLAR[p.av3] || AVATARLAR[p.av3].cins !== p.cins)) delete p.av3;
+  // kıyafet (fotogerçekçi biçim, src/insan/kiyafet3d.js); yoksa avatarın kendi kıyafeti
+  if (ham && typeof ham.kiy3 === 'string' && KIYAFET3D[p.cins] && KIYAFET3D[p.cins][ham.kiy3]) p.kiy3 = ham.kiy3;
   // cinsiyete uymayan saç modeli
   const liste = p.cins === 'k' ? SAC_KADIN : SAC_ERKEK;
   if (!liste[p.sac]) p.sac = p.cins === 'k' ? 'uzun' : 'kisa';

@@ -307,9 +307,54 @@ def kisi_kur(kisi):
         if not os.environ.get('FOTO_ALTBOLME_YOK') and len(o.data.polygons) > 500:
             sd = o.modifiers.new('altbolme', 'SUBSURF'); sd.levels = 0; sd.render_levels = 1; sd.uv_smooth = 'PRESERVE_BOUNDARIES'
         if 'custom_normal' in o.data.attributes: o.data.attributes.remove(o.data.attributes['custom_normal'])
+    if kisi.get('govde_kaynak'): kiyafet_tak(kisi, rig, meshler)
     o_, en = kisi.get('olcek', 1), kisi.get('en', 1)
     rig.scale = (o_ * en, o_ * en, o_)
     return rig, meshler
+
+
+def _yuz_sil(o, sil):
+    """o ağından malzeme adı sil(ad) doğru olan yüzleri (ve boşta kalan köşeleri) siler; şekil anahtarları korunur."""
+    import bmesh
+    adlar = [sl.material.name.split('.')[0] if sl.material else '' for sl in o.material_slots]
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    yuzler = [f for f in bm.faces if sil(adlar[f.material_index] if f.material_index < len(adlar) else '')]
+    bmesh.ops.delete(bm, geom=yuzler, context='FACES')
+    bm.to_mesh(o.data); bm.free(); o.data.update()
+
+
+def kiyafet_tak(kisi, rig, meshler):
+    """4. tur kıyafet seçimi: Rocketbox avatarlarının iskeleti cinsiyet içinde birebir aynı (kemik dinlenme konumları
+    özdeş); bir avatarın başı (bas, saç, göz, gözlük) başka bir avatarın gövdesiyle (govde: giysi, eller) birleştirilir.
+    Kaynak gövde, kendi dokuları ve boyama maskesiyle, bu karakterin iskeletine bağlanır; gövde derisi (eller, boyun,
+    göğüs) bu karakterin tenine çekilir (kisi['govde_kaynak']['boya']['ten'] çarpanı, kisi-hazirla.mjs)."""
+    gk = kisi['govde_kaynak']
+    k2 = dict(kisi); k2['doku'] = {**kisi['doku'], **gk['doku']}; k2['boya'] = {**kisi['boya'], **gk.get('boya', {})}
+    k2['kimlik'] = kisi['kimlik'] + '_k'
+    once = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=gk['glb'])
+    yeni = [o for o in bpy.data.objects if o not in once]
+    rig2 = next(o for o in yeni if o.type == 'ARMATURE')
+    for o in list(yeni):
+        if o.type != 'MESH': continue
+        if o.name.startswith('Icosphere') or not any(sl.material and sl.material.name.split('.')[0] == 'govde' for sl in o.material_slots):
+            bpy.data.objects.remove(o); continue
+        _yuz_sil(o, lambda ad: ad != 'govde')
+        for i, slot in enumerate(o.material_slots):
+            if slot.material and slot.material.name.split('.')[0] == 'govde': o.material_slots[i].material = deri_malzeme(k2, False)
+        for poly in o.data.polygons: poly.use_smooth = True
+        mw = o.matrix_world.copy(); o.parent = rig; o.matrix_world = mw
+        for md in o.modifiers:
+            if md.type == 'ARMATURE': md.object = rig
+        if not os.environ.get('FOTO_ALTBOLME_YOK') and len(o.data.polygons) > 500:
+            sd = o.modifiers.new('altbolme', 'SUBSURF'); sd.levels = 0; sd.render_levels = 1; sd.uv_smooth = 'PRESERVE_BOUNDARIES'
+        if 'custom_normal' in o.data.attributes: o.data.attributes.remove(o.data.attributes['custom_normal'])
+        o['kiyafet'] = 1
+        meshler.append(o)
+    bpy.data.objects.remove(rig2)
+    # kendi gövdesi (giysi ve eller) silinir
+    for o in meshler:
+        if not o.get('kiyafet'): _yuz_sil(o, lambda ad: ad.startswith('govde_'))
 
 
 def sekil_anahtarlari(meshler):

@@ -15,6 +15,7 @@ import { agizBilgi, ara as agizAra, AGIZ } from '../../karakter2d/konusma.js';
 import { okumaKonumu, konusmaGenligi } from '../../audio/anlatici.js';
 import { bolumEsle } from '../../karakter2d/eslem.js';
 import { gorunum3d } from '../../insan/esle3d.js';
+import { kiyafetKimlik } from '../../insan/kiyafet3d.js';
 import { YAZILI_AVATAR, bildirimler, kisiBildirim, plakaBildirim, plakaBul, plakaAdresi, kisiBul, kisiKimligi, kisiAdresi, plakaAilesi, DURUMLAR, IFADELER, BOYLAR } from './bildirim.js';
 import { sonrakiMekanlar } from './sonraki.js';
 import { boyaTarifi, boya, maskeIstatistik } from './boya.js';
@@ -173,7 +174,7 @@ function kutuOlustur(k) {
   return kutu;
 }
 function kimlikBul(k) {
-  if (k === '__oyuncu') return oyuncuGor ? { kimlik: 'oyuncu.' + oyuncuGor.avatar, avatar: oyuncuGor.avatar } : null;
+  if (k === '__oyuncu') return oyuncuGor ? { kimlik: kiyafetKimlik(oyuncuGor.avatar, oyuncuGor.cins, oyuncuGor.kiyafet), avatar: oyuncuGor.avatar } : null;
   const p = kadro[k]; if (!p) return null;
   const g = gorunum3d(p, dunya + '.' + k);
   return { kimlik: kisiKimligi(dunya, k), avatar: g.avatar };
@@ -231,7 +232,9 @@ function seritAl(kutu, ifade) {
   if (!kutu.bilgi.ifade.includes(ifade)) ifade = 'notr';
   const v = kutu.seritler[ifade];
   if (v) return v instanceof Image ? v : null;
-  const im = new Image(); im.decoding = 'async'; im.src = kisiAdresi(kutu.kimlik, kutu.aile, ifade, kutu.boy, kutu.bilgi.v);
+  // kıyafet görüntüleri ifade şeritlerini avatarın kendisiyle paylaşır (bildirimde 'serit')
+  const sk = kutu.bilgi.serit, sb = sk && kisiBildirim() && kisiBildirim()[sk];
+  const im = new Image(); im.decoding = 'async'; im.src = sb ? kisiAdresi(sk, kutu.aile, ifade, kutu.boy, sb.v) : kisiAdresi(kutu.kimlik, kutu.aile, ifade, kutu.boy, kutu.bilgi.v);
   const kim = kutu.kimlik, aile = kutu.aile, liste = kutu.seritler;
   liste[ifade] = (im.decode ? im.decode() : new Promise((ok, no) => { im.onload = ok; im.onerror = no; }))
     .then(() => { if (kutu.kimlik === kim && kutu.aile === aile && kutu.seritler === liste) { liste[ifade] = im; kutu.kirli = true; } }, () => { delete liste[ifade]; });
@@ -474,7 +477,10 @@ export function fotoSatir(k, metin, mood) {
 let oyuncuBoya = null;
 function oyuncuBoyaGuncelle() {
   const o = kutular.__oyuncu;
-  const yeni = oyuncuGor && o && o.ist && o.kimlik === 'oyuncu.' + oyuncuGor.avatar ? boyaTarifi(oyuncuGor, (AVATARLAR[oyuncuGor.avatar] || {}).ref, o.ist) : null;
+  // kıyafet görüntüsünde giysi renklerinin özgün değeri gövdesi alınan avatarınki (bildirim: govdeAvatar)
+  const ga = o && o.bilgi && o.bilgi.govdeAvatar, A = AVATARLAR[oyuncuGor && oyuncuGor.avatar] || {};
+  const ref = ga && AVATARLAR[ga] && A.ref ? { ...A.ref, ust: AVATARLAR[ga].ref.ust, alt: AVATARLAR[ga].ref.alt } : A.ref;
+  const yeni = oyuncuGor && o && o.ist && o.kimlik && o.kimlik.startsWith('oyuncu.' + oyuncuGor.avatar) ? boyaTarifi(oyuncuGor, ref, o.ist) : null;
   if ((yeni && yeni.imza) !== (oyuncuBoya && oyuncuBoya.imza) && o) o.kirli = true;
   oyuncuBoya = yeni;
 }

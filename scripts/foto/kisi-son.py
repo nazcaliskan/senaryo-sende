@@ -29,11 +29,25 @@ SON_AI = os.environ.get('SON_AI')
 
 def piksel(kl, ad):
     """Çizim dosyasının piksel kaynağı: aile klasörünün AI karşılığı bitmişse (.tamam) oradan, yoksa özgün."""
-    if SON_AI:
+    # SON_AI4 (4. tur) varsa önce o, yoksa SON_AI (3. tur)
+    for d in (os.environ.get('SON_AI4'), SON_AI):
+        if not d: continue
         kim, aile = os.path.basename(os.path.dirname(kl.rstrip('/'))), os.path.basename(kl.rstrip('/'))
-        a = os.path.join(SON_AI, kim, aile)
+        a = os.path.join(d, kim, aile)
         if os.path.exists(os.path.join(a, '.tamam')) and os.path.exists(os.path.join(a, ad)): return os.path.join(a, ad)
     return os.path.join(kl, ad)
+
+
+def piksel_maskesi(a, b, alfa):
+    """4. tur (.tur4): kareler gövdeyle (alt kareler ifadenin 0 karesiyle) değişmeyen yerde piksel piksel aynı; maske
+    doğrudan piksel farkından (gürültü yok), geniş ve yumuşak."""
+    d = np.abs(a.astype(np.int16) - b.astype(np.int16)).max(-1)
+    m = Image.fromarray(((d > 1) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(3))
+    m = np.clip(np.asarray(m).astype(np.float32) / 255 * 2, 0, 1)
+    h, w = m.shape; k = 4
+    yx = np.minimum(np.minimum(np.arange(h)[:, None], h - 1 - np.arange(h)[:, None]), np.minimum(np.arange(w)[None, :], w - 1 - np.arange(w)[None, :]))
+    m *= np.clip((yx - 1) / k, 0, 1)
+    return m * (alfa.astype(np.float32) / 255)
 
 
 def fark_maskesi(a, b, alfa, genis=False):
@@ -76,6 +90,7 @@ def aile_isle(kl, out, B, ifadeler, BOYLAR):
     os.makedirs(out, exist_ok=True)
     G0 = np.asarray(Image.open(os.path.join(kl, 'govde.png')).convert('RGBA'))          # maskeler için (özgün)
     AI = piksel(kl, 'govde.png') != os.path.join(kl, 'govde.png')
+    T4 = AI and os.path.exists(os.path.join(os.path.dirname(piksel(kl, 'govde.png')), '.tur4'))
     GP = np.asarray(Image.open(piksel(kl, 'govde.png')).convert('RGBA'))                 # pikseller
     G = GP.copy(); G[..., :3] = netlik(GP[..., :3], GP[..., 3]).astype(np.uint8); govde = Image.fromarray(G, 'RGBA')
     W, H = govde.size
@@ -115,7 +130,11 @@ def aile_isle(kl, out, B, ifadeler, BOYLAR):
                 bx, by = x0 - B['bas'][0], y0 - B['bas'][1]
                 taban = c0[by:by + h, bx:bx + w]
                 tam = tam0.copy()
-            m = fark_maskesi(c, taban, c[..., 3], AI)
+            if T4:
+                tp = GP[y0:y0 + h, x0:x0 + w] if d == '0' else cp0[by:by + h, bx:bx + w]
+                m = piksel_maskesi(cp, tp, cp[..., 3])
+            else: m = fark_maskesi(c, taban, c[..., 3], AI)
+            if d == '0': cp0 = cp
             tam[y0:y0 + h, x0:x0 + w] = cp[..., :3] * m[..., None] + tam[y0:y0 + h, x0:x0 + w] * (1 - m[..., None])
             if d == '0':
                 tam0 = tam.copy(); tam0[y0:y0 + h, x0:x0 + w] = cp[..., :3]   # alt karelerin zemini: ifadenin ham karesi
@@ -152,6 +171,7 @@ def kart(kl, out, B):
 
 
 klasorler = sorted(glob.glob(os.path.join(KAYNAK, '*', 'bilgi.json')))
+ISLENEN = []
 if os.environ.get('SON_KART'):   # yalnızca galeri kartları (eski ya da yeni çizimlerden)
     for bj in klasorler:
         kl = os.path.dirname(bj); B = json.load(open(bj)); kim = B['kimlik']
@@ -180,8 +200,14 @@ for bj in klasorler:
     if kim.startswith('oyuncu.'): kart(kl, out, B)
     if maske:
         mk = Image.open(os.path.join(kl, 'maske.png')).convert('RGB'); W, H = mk.size
+        # 4. tur: kirpik, ince gürültü ve eklenen saç telleri (scripts/foto/maske_duzelt.py); son pikseller gün ışığı gövdesi
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import maske_duzelt
+        gp = piksel(os.path.join(kl, 'gun' if 'gun' in aileler else aileler[0]), 'govde.png')
+        mk = Image.fromarray(maske_duzelt.duzelt(np.asarray(mk), np.asarray(Image.open(gp).convert('RGBA')), B))
         for boy in BOYLAR:
-            mm = mk if boy == H else mk.resize((round(W * boy / H), boy), Image.LANCZOS)
+            # maske yumuşak bölgelerden oluşur: oyun tuvale ölçekleyerek çizer; en çok 1024 px (4. tur: 530 -> ~85 KB)
+            mb = min(boy, 1024)
+            mm = mk if mb == H else mk.resize((round(W * mb / H), mb), Image.LANCZOS)
             mm.save(os.path.join(out, 'm%d.webp' % boy), 'WEBP', lossless=True, method=6)
     # eski dosyalar (başka boyda) silinir (yenileri yazıldıktan sonra)
     for kok_, _, fs in os.walk(out):
@@ -191,11 +217,21 @@ for bj in klasorler:
     v = 0
     for kok_, _, fs in sorted(os.walk(out)):
         for f in sorted(fs): v = zlib.crc32(open(os.path.join(kok_, f), 'rb').read(), v)
+    ISLENEN.append(kim)
     bildirim[kim] = {'v': '%08x' % v, 'w': W, 'h': H, 'bas': B['bas'], 'goz': B['goz'], 'tepe': B['tepe'], 'kalca': B['kalca'], 'ifade': ifadeler, 'aileler': aileler, 'pozlar': pozlar, 'ayak': B.get('ayak'),
                      'boylar': list(BOYLAR), 'kadraj': B['kadraj'], 'kameraY': B['kameraY'],
                      'kb': {str(b): round(toplam[b] / 1024) for b in BOYLAR}, **({'maske': 1} if maske else {}), 'dik': {str(b): [dik[b][d] for d in DURUMLAR] for b in BOYLAR}}
     print(kim, {b: '%d KB' % (toplam[b] / 1024) for b in BOYLAR}, flush=True)
 # _kamera: kadrajı bildirilmemiş (eski) görüntülerin ortak kamerası; değişmez
 bildirim['_kamera'] = bildirim.get('_kamera') or {'kameraY': 1.6, 'kadraj': [-0.06, 2.0], 'lens': 65.0, 'uzak': 5.58, 'don': 25}
-json.dump(dict(sorted(bildirim.items())), open(BILDIRIM, 'w'), separators=(',', ':'))
+# aynı anda çalışan başka kisi-son/kiyafet-son süreçlerinin yazdıklarını silmemek için: kilitle, yeniden oku, yalnızca
+# bu süreçte işlenenleri güncelle
+import fcntl
+with open('/tmp/kisi_json.kilit', 'w') as kl_:
+    fcntl.flock(kl_, fcntl.LOCK_EX)
+    try: guncel = json.load(open(BILDIRIM))
+    except Exception: guncel = {}
+    for k_ in ISLENEN: guncel[k_] = bildirim[k_]
+    guncel['_kamera'] = bildirim['_kamera']
+    json.dump(dict(sorted(guncel.items())), open(BILDIRIM + '.tmp', 'w'), separators=(',', ':')); os.replace(BILDIRIM + '.tmp', BILDIRIM)
 print('bildirim', BILDIRIM, len(bildirim) - 1)

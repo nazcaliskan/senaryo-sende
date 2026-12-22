@@ -564,7 +564,8 @@ def pencere_ekle(p):
 # ---------------------------------------------------------------- kurulum
 for kisi in TARIF['kisiler']:
     rig = kisi_kur(kisi)
-    rig.location = Vector(kisi.get('konum', (0, 0, 0)))
+    # bazı avatarların (k17) iskelet kökü glTF'te yukarıda (z 0,92) durur: dinlenme konumu korunur, yoksa karakter batar
+    rig.location = rig.location + Vector(kisi.get('konum', (0, 0, 0)))
     rig.rotation_mode = 'XYZ'   # glTF içe aktarımı dörtlü kipte bırakır: Euler dönüşü yoksayılırdı
     rig.rotation_euler = (0, 0, math.radians(kisi.get('don', 0)))
 up()
@@ -737,6 +738,20 @@ son = hs.outputs['Image']
 co = N.new('CompositorNodeComposite'); Lk.new(son, co.inputs['Image'])
 
 if os.environ.get('KAPAK_HAM'): sc.use_nodes = False
+if os.environ.get('KAPAK_BASLAR'):
+    # 4. tur: yapay zekâ yüz geçişi (kapak-ai.py) için karakterlerin baş konumları (piksel) ve ölçeği; çizim yapılmaz
+    from bpy_extras.object_utils import world_to_camera_view
+    bpy.context.view_layer.update()
+    def px(v):
+        c = world_to_camera_view(sc, cam, v); return [c.x * sc.render.resolution_x, (1 - c.y) * sc.render.resolution_y, c.z]
+    baslar = []
+    for kisi in TARIF['kisiler']:
+        r = kisi['_rig']; g = goz_orta(kisi); bas = bas_noktasi(r, 'head')
+        a, b = px(g), px(g + Vector((0, 0, 0.1 * r.scale[2])))
+        baslar.append({'k': kisi['k'], 'avatar': kisi.get('avatar'), 'cins': kisi.get('cins'), 'yas': kisi.get('yas'), 'goz': a[:2], 'derinlik': a[2], 'ppm': math.hypot(b[0] - a[0], b[1] - a[1]) / (0.1 * r.scale[2]),
+                       'odak': kisi is k_odak})
+    json.dump({'w': sc.render.resolution_x, 'h': sc.render.resolution_y, 'baslar': baslar}, open(os.environ['KAPAK_BASLAR'], 'w'))
+    print('BASLAR', os.environ['KAPAK_BASLAR']); sys.exit(0)
 sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_depth = '8'
 bellek('render oncesi')
 sc.render.filepath = CIKTI

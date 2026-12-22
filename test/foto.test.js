@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { WORLDS } from '../src/stories/index.js';
+import { KIYAFET3D, kiyafetKimlik } from '../src/insan/kiyafet3d.js';
 import { hikayeEsle } from '../src/karakter2d/eslem.js';
 import { AVATARLAR } from '../src/insan/katalog3d.js';
 import { plakaRuh, plakaAnahtari, plakaBul, kisiBul, plakaAdresi, kisiAdresi, plakaAilesi, GUN_MEKAN, GECE_MEKAN, DIS_MEKAN, IFADELER, DURUMLAR, BOYLAR } from '../src/scene/fotograf/bildirim.js';
@@ -79,7 +80,8 @@ test('görüntüsü bekleyen hikâyeler: liste geçerli, yedek görüntüler kad
   }
 });
 
-const dosyalar = b => ['g', ...(b.pozlar && b.pozlar.includes('B') ? ['gB'] : []), ...b.ifade];
+// kıyafet görüntüleri (oyuncu.<avatar>_<kıyafet>) ifade şeritlerini avatarınkiyle paylaşır (b.serit): yalnızca gövde
+const dosyalar = b => ['g', ...(b.pozlar && b.pozlar.includes('B') ? ['gB'] : []), ...(b.serit ? [] : b.ifade)];
 test('karakter görüntüleri telefona uygun boyutta (karakter ve ışık ailesi başına, en küçük boyda en çok 850 KB)', () => {
   const buyuk = [];
   for (const [kim, b] of Object.entries(KISI)) {
@@ -94,6 +96,21 @@ test('karakter görüntüleri telefona uygun boyutta (karakter ve ışık ailesi
 
 test('oyuncunun seçebileceği her avatarın görüntüsü var', () => {
   const eksik = Object.keys(AVATARLAR).filter(a => !KISI['oyuncu.' + a]);
+  assert.deepEqual(eksik, []);
+});
+
+test('oyuncunun seçebileceği her avatar × kıyafetin görüntüsü var; ifade şeritleri avatarın kendisinden', () => {
+  const eksik = [];
+  for (const [a, A] of Object.entries(AVATARLAR)) for (const kiy of Object.keys(KIYAFET3D[A.cins])) {
+    const kim = kiyafetKimlik(a, A.cins, kiy), b = KISI[kim];
+    if (!b) { eksik.push(kim); continue; }
+    if (kim === 'oyuncu.' + a) continue;
+    assert.equal(b.serit, 'oyuncu.' + a, kim + ' şerit kaynağı');
+    assert.ok(b.maske, kim + ' boyama maskesi');
+    assert.ok(existsSync(dosya(kisiAdresi(kim, '', 'm', b.boylar[0]))), kim + ' maske dosyası');
+    for (const aile of b.aileler) assert.ok(existsSync(dosya(kisiAdresi(kim, aile, 'g', b.boylar[0]))), kim + ' gövde ' + aile);
+    assert.deepEqual(b.dik, KISI['oyuncu.' + a].dik, kim + ' baş dikdörtgenleri avatarla aynı');
+  }
   assert.deepEqual(eksik, []);
 });
 

@@ -145,3 +145,46 @@ latent-consistency/lcm-lora-sdv1-5; venv: torch (CPU) + diffusers + transformers
 
 Bitmiş aileler (`.tamam`) ve karakterler (`.son`) atlanır; `AI_SURE` saniye sonra karakter sınırında, `$FOTO/cizim_ai/DUR`
 ile hemen sonraki karakterde güvenle durur. Yeni çizilen bir karakterde önce `cizim_ai/<kimlik>` silinmeli.
+
+## 4. tur (22 Aralık–) — gövde/el/saç yapay zekâ geçişi, göz kırpma, saç rengi, kıyafet seçimi, kapaklar
+
+**Gövde, eller, saç (`scripts/foto/kisi-ai4.py`, kuyruk `scripts/foto/tur4-hepsi.sh`):** 3. turun çıktısı (yüzler
+işlenmiş) girdi. Bütün görüntü, karakterin kapladığı alana yerleşen örtüşen 512 px karolarla img2img (aynı model,
+güç 0,3, 2 adım, sabit tohum): kumaş gerçek dokuma, kıvrımlar doğal, eller ve saç telleri fotoğraf gibi. Yüz (ifadelerin
+değiştirdiği her yer + yüz elipsi) 3. turdaki gibi kalır; gövdedeki değişiklik (fark) her ifade karesine eklenir —
+değişmeyen yerde kareler gövdeyle piksel piksel aynı, kisi-son.py maskeleri artık doğrudan piksel farkından (`.tur4`).
+Karo sonucu ışık (L, geniş yarıçap) ve renkte (a,b; tende yarım) girdiye hizalanır: sahne ışığı ve logolar değişmez.
+Eller 2 kat büyütülmüş kesitte ayrıca işlenir (güç 0,35). Kaybolan küçük keskin ayrıntılar (kolye ucu, düğme, giysi
+yazısı) girdiden geri konur.
+**Saç:** 2. turun başın üstünde "anten" gibi duran uzun düz uçuşan telleri silinir; saçın akışında (baş çevresi
+boyunca, hafif kalkık) ince, yarı saydam teller eklenir (şapka/başörtüsü/kel avatarlar hariç, `TELLI`); saç rengi
+3. turun kaydırdığı yerde (ten olmayan, düşük frekans) özgüne çekilir (kızıl kahveye kaymaz).
+**Göz kırpma:** özgün çizimde kapalı kapak Rocketbox dokusu yüzünden koyu/lekeli, 3. turda da açık gözün izi
+kalıyordu; kapak, ifadenin yeni 0 karesinde göz açıklığı çevresindeki deriyle doldurularak kurulur, özgün kapaktan
+yalnızca ince ayrıntı (kirpik çizgisi) eklenir. **Aksesuar:** Eda'nın (k12) dudak halkası özgünden geri konur.
+**Kapaklar (`scripts/kapak/kapak-ai.py`, `kapak-ai-hepsi.sh`):** Blender çiziminin bütünü karolarla (0,3), odaktaki
+başlar büyütülmüş kesitte (0,25; gözlüklü k22'de 0,12 — gözlük silinmesin); yazılı giysiler (SECURITY) korunur.
+Baş konumları `kapak.py KAPAK_BASLAR=<json>` ile çizimsiz çıkarılır. Ayrıca k17 iskelet kökü düzeltildi (kapakta ve
+karakter çiziminde k17'li karakterler batıyor, görüntüde yalnızca baş kalıyordu: oyuncu.k17, ilkmaas.sevgi, masa.ezgi,
+vapur.sevim yeniden çizildi).
+
+**Saç rengi (kullanıcı notu "saç renkleri tam olmuyor"):** kök neden boyama maskesi: Rocketbox baş dokusunun maskesinde
+(maske_bas) başa boyanmış saçın bir kısmı (kâkül, alın, şakak, ense; bazı sarışın avatarlarda saç adaları "deri")
+sınıfsızdı; düzenleyicide renk değişince kâkül eski renginde kalıyordu, hikâye karakterlerinin Blender'daki saç
+boyamasında da aynı. `scripts/foto/maske-bas-duzelt.py` maskeyi doku uzayında renk + tel dokusu ile düzeltir (60
+avatar, `$F/maske_bas/<avatar>.png`, tariflerde kullanılır); oyuncu maskeleri yeniden çizildi (avatar başına ~10 sn).
+`scripts/foto/maske_duzelt.py`: kirpikler saç sınıfından çıkarılır (açık saçta gözler parlıyordu), ince gürültü
+temizlenir, eklenen teller saç olur. Tarayıcıda (`src/scene/fotograf/boya.js`): maskenin %12'nin altındaki saç
+değeri yok sayılır (açık renk seçilince yüz boyanıyordu), koyudan açığa boyarken tel kontrastı yumuşatılır, parlak uçlar
+sınırlanır. Maskeler en çok 1024 px (530 → ~85 KB). Hikâye kadrosunda boyalı saçlar (kızıl/bakır, sarı: Gönül Hala,
+Gülşen, Defne, Sevim, Ece, Lale, Nermin, Ceren) artık istenen renkte (`esle3d.js boyaliSac`; 7 karakter yeniden çizildi).
+
+**Kıyafet seçimi (kullanıcı notu "kıyafet seçemiyorum"):** Rocketbox oyuncu avatarlarının iskeleti cinsiyet içinde
+birebir aynı ve hepsi aynı ölçek/duruş/kamera/ışıkla çizildiği için pikseller hizalı: avatarın başı (yüz, saç, boyun)
+başka bir avatarın gövdesiyle görüntü uzayında birleştirilir (`scripts/foto/kiyafet_birlestir.py`, `kiyafet-son.py`;
+Blender'da birleştirmeyle — `insan_bl.kiyafet_tak` — karşılaştırıldı, fark yok denecek kadar az). Katmanlar gerçekteki
+gibi: giysi boynu örter, saç giysinin üstüne düşer, gövdenin derisi avatarın tenine çekilir. Kıyafetler
+(`src/insan/kiyafet3d.js`): kadın günlük k13, ofis k21, spor k12, şık k22, mont k04; erkek günlük e01, ofis e21, spor
+e10, şık e25, mont e04. 290 görüntü (`public/foto/kisi/oyuncu.<avatar>_<kıyafet>/`, yalnızca gövde + maske; ifade
+şeritleri avatarınki, bildirimde `serit`). Düzenleyicide "Kıyafet" sekmesinde seçilir (profil alanı `kiy3`; eski
+kayıtlar avatarın kendi kıyafetiyle açılır); üst/alt giysi rengi seçimi kıyafetin üstüne çalışır.

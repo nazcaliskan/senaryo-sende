@@ -8,6 +8,7 @@
 // yakınlığı, saç (kel, gri), sakal/bıyık ve deterministik bir tohumla puanlanır. Hikâye kadrosu içinde aynı avatar iki
 // karaktere verilmez (eslem.js kadroEsle, `av3` alanı). Oyuncu düzenleyicide avatarı kendisi seçer (`av3`); eski
 // kayıtlarda seçim yoksa aynı puanlamayla en uygun avatar bulunur.
+import { KIYAFET3D } from './kiyafet3d.js';
 import { AVATARLAR } from './katalog3d.js';
 
 // ---------------------------------------------------------------- yardımcılar
@@ -18,6 +19,12 @@ const doygunluk = h => { const c = hexRgb(h); return Math.max(...c) - Math.min(.
 const renkMi = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
 function tohum(s) { let h = 2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } let x = h >>> 0 || 1; return () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }; }
 const griSac = c => renkMi(c) && doygunluk(c) < 0.14 && parlaklik(c) > 0.33;
+// boyalı / belirgin saç rengi (4. tur): kızıl-bakır (doygun, kırmızı-turuncu) ya da sarı, avatarın saçından belirgin farklıysa
+// istenen renk verilir (Gönül Hala'nın kızılı, Sevim'in sarısı); kahvenin tonları doğal saçta kalır
+const tonu = c => { const [r, g, b] = hexRgb(c), mx = Math.max(r, g, b), mn = Math.min(r, g, b); if (mx === mn) return 0; const h = mx === r ? ((g - b) / (mx - mn) + 6) % 6 : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4; return h * 60; };
+const boyaliSac = (c, oz) => renkMi(c) && (
+  (doygunluk(c) > 0.35 && (tonu(c) < 30 || tonu(c) > 340) && Math.abs(tonu(c) - tonu(oz)) + Math.abs(doygunluk(c) - doygunluk(oz)) * 60 > 25) ||
+  (doygunluk(c) > 0.3 && parlaklik(c) > 0.45 && parlaklik(c) - parlaklik(oz) > 0.18));
 
 // Avatarların görünüş özellikleri (katalogda olmayan, önizlemelere bakılarak işaretlenmiş)
 export const KEL = new Set(['e13', 'e14', 'e24', 'e27', 'e31']);
@@ -88,7 +95,7 @@ export function gorunum3d(p, anahtar = '') {
   // Yalnızca hikâye kadrosunda: oyuncunun saçı düzenleyicide seçmedikçe özgün rengindedir.
   const ozSac = A.ref.sac || A.ref.sacBas;
   if (!oyuncu && renkMi(p.sacRenk) && ozSac) {
-    if ((griSac(p.sacRenk) && yas !== 'genc') || (parlaklik(ozSac) > 0.25 && parlaklik(p.sacRenk) < 0.15)) sac = p.sacRenk;
+    if ((griSac(p.sacRenk) && yas !== 'genc') || (parlaklik(ozSac) > 0.25 && parlaklik(p.sacRenk) < 0.15) || boyaliSac(p.sacRenk, ozSac)) sac = p.sacRenk;
   }
   // göz (iris) rengi: hikâye kadrosunda Türkiye dağılımı (çoğunluk koyu/açık kahve, bir kısmı ela; Rocketbox irisleri
   // çoğunlukla açık mavi/gri olduğundan kalanlar da kahveye boyanır); oyuncu düzenleyicide seçtiği göz rengini alır
@@ -98,5 +105,7 @@ export function gorunum3d(p, anahtar = '') {
   // boy: 2D boy -1..1 -> ±%4 (avatarın kendi boyu üzerine); kilo: vücut tipine göre yatay ölçek
   const olcek = Math.round((1 + (+p.boy || 0) * 0.04) * 1000) / 1000;
   const en = EN3D[p.vucut] || 1;
-  return { cins, avatar: av, olcek, en, ten, sac, ust, alt, goz, poz: POZ3D[p.poz] || 'serbest', tohum: anahtar || 'oyuncu', yas };
+  // kıyafet (yalnızca oyuncu, fotogerçekçi biçim; src/insan/kiyafet3d.js): başka bir avatarın gövdesi
+  const kiyafet = oyuncu && KIYAFET3D[cins] && KIYAFET3D[cins][p.kiy3] ? p.kiy3 : null;
+  return { cins, avatar: av, olcek, en, ten, sac, ust, alt, goz, poz: POZ3D[p.poz] || 'serbest', tohum: anahtar || 'oyuncu', yas, kiyafet };
 }
