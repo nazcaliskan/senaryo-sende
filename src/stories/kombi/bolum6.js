@@ -103,8 +103,18 @@ export const bolum6 = {
       [N, 'Yiğit bir taşa tekme atıyor. Taş yokuştan aşağı yuvarlanıyor, bir arabanın tekerine çarpıyor, duruyor.'],
       ['yigit', 'Sen de birini tutuyorsun galiba. Hesabını. Dört yüz bin kişi. Ama hesap seni tutmuyor. Fark ettin mi? Sen düşsen hesap kimseye söylemez. Ama ustam düşerse ben söylerim. Herkese.'],
       [N, 'Yiğit bunu söylediğine kendisi de şaşırıyor. Kızarıyor. “Neyse” diyor. “Ben gideyim. Ustam tek başına kepengi indiremez. İnatçı ama kepenk ağır.” Yokuştan aşağı koşuyor. Bir kere düşüyor. Kalkıyor. Koşmaya devam ediyor.']],
-      next: 'f3' },
+      next: 'f2d' },
 
+
+    f2d: { set: 'vapur', mood: 'gece', on: [], lines: [
+      [N, 'Eve dönmüyorsun. Karaköy. Son vapur. Kadıköy’e. Hiçbir işin yok Kadıköy’de.'],
+      [N, 'Güverte boş. Soğuk. Bir simitçi, bir martı, bir sen.'],
+      [N, 'Telefonun açık. Taslaklar. Bir taslak var, sekiz aydır orada. Başlığı yok. Tek cümle: “Bir videoyu sildim ama ...”'],
+      [N, 'Cümle yarım. Sekiz aydır yarım.'],
+      [N, 'Bir martı simidini kapıyor. Elinden. Gidiyor. Simitçi gülüyor. “Martı da bir şey kapmak ister” diyor. “Herkes gibi.”'],
+      [N, 'Kadıköy’de inmiyorsun. Aynı vapurla geri dönüyorsun. Kaptan seni görüyor. Bir şey demiyor. Bir çay getiriyor.'],
+      [N, 'Taslağı silmiyorsun. Ama kaydediyorsun. Bir kelime ekleyerek: “...Ceren”.']],
+      next: 'f3' },
 
     f3: { set: 'apartman', mood: 'gece', on: ['arda'], lines: [
       [N, 'Gece. Apartman. Merdivende Arda oturuyor, senin kapının önünde, basamakta. Bir şişe şarap, iki bardak. Çello yok. Seni bekliyor.'],

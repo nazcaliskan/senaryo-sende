@@ -37,6 +37,16 @@ export const bolum3 = {
       [N, 'Sabah dokuz. Kapı çalıyor. Ceren. Bugün yalnız. Yiğit öğleden sonra gelecekmiş. Elinde alet çantası değil, bir kova, bir hortum, bir de bir şişe kimyasal. “Petek temizliği” diyor. “Ev sahibin ödüyor. Bütün gün sürer. Hazır mısın?”', '!nadir_tehdit'],
       [N, 'Sabah dokuz. Kapı çalıyor. Ceren. Bugün yalnız. Elinde bir kova, bir hortum, bir de bir şişe kimyasal. “Petek temizliği” diyor. “Ev sahibin ödemiyormuş. Bülent Abi söyledi, Nadir Bey seni ‘gazeteci’ sanmış. Ben indirim yaparım. Bütün gün sürer.”', 'nadir_tehdit'],
       [N, 'Bütün gün. Ceren, senin dairende, bütün gün. Peteklerin altında, kova kova kahverengi su. Ve senin telefonunda dört yüz bin takipçili bir sır.']],
+      next: 'c0c' },
+
+    c0c: { set: 'sokak', on: ['yigit'], lines: [
+      [N, 'Sabah on. Hırdavatçı. Yiğit önde, sen arkada. Liste Ceren’den: iki kova, beş metre hortum, bir paket conta.'],
+      ['yigit', 'Ustam “pazarlık yap” dedi. Ben pazarlık bilmem.'],
+      [N, 'Hırdavatçı yetmiş yaşında. Yiğit’i görünce gülüyor. “Kemal’in çırağının çırağı” diyor. İndirim yapıyor. Pazarlıksız.'],
+      [N, 'Dönüşte Yiğit kovaları taşıyor, sen hortumu. Hortum yokuşta açılıyor, bir yılan gibi kayıyor.'],
+      [N, 'Bir taksi duruyor. Şoför hortumu topluyor, sana uzatıyor. “Kombi mi?” diyor. “Benimki de öldü. Kolay gelsin.”'],
+      ['yigit', 'Bütün İstanbul’un kombisi ölmüş bu hafta. KiraciGunlugu bunu yazsa ya.'],
+      [N, 'Hortumu omzuna atıyorsun. Bir şey demiyorsun.']],
       next: 'c1' },
 
     c1: { set: 'ev', on: ['ceren'], lines: [

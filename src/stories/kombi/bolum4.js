@@ -100,8 +100,17 @@ export const bolum4 = {
       [N, 'Salon gülüyor. Bülent Abi de gülüyor, sonunda. Ceren oturuyor. Kapının yanındaki sandalyeye. Alet çantasını ayaklarının dibine koyuyor. Bir bardak çay alıyor. İki şeker.'],
       [N, 'Arda gözlerini açıyor. Ceren’e bakıyor. Sonra sana. “Konser cuma” diyor, kimseye. “Bu geceden sonra sahne korkusu biraz komik geliyor.” Ceren burnundan gülüyor. “Gaz kaçağı mı sahne korkusu mu?” diyor. “Gaz kaçağında en azından ne yapacağını bilirsin.”'],
       [N, 'Sabah dörtte herkes dairesine dönüyor. Ceren minibüsüne yürüyor, karın içinde. Kapıda bir an duruyor, apartmana bakıyor. Senin pencerene. Elini kaldırıyor bu sefer. Bir kere.']],
-      next: 'd3' },
+      next: 'd2d' },
 
+
+    d2d: { set: 'sokak', mood: 'safak', on: [], lines: [
+      [N, 'Şafak. Bir saat uyudun ya da uyumadın. Pencereden bakıyorsun.'],
+      [N, 'Yokuşta çocuklar. Kızakları yok. IsıPlus’ın dün kapı kapı dağıttığı plastik broşürlerin üstüne oturmuşlar. Turuncu, kaygan.'],
+      [N, 'Bir çocuk aşağı kayıyor. Broşür uçuyor. Üstünde yazı: “Gönül Rahatlığı.” Çocuk kar yığınına gömülüyor. Gülüyor.'],
+      [N, 'Kaldırımda bir kardan adam. Başında bir bere. Senin berene benziyor. Elinde bir kombi borusu. Bülent Abi’nin işi, belli.'],
+      [N, 'Kardan adamın göğsüne biri bir kâğıt iğnelemiş: “Rakoru sıkılmış. Teşekkürler Ceren Usta.”'],
+      [N, 'Kâğıdın fotoğrafını çekiyorsun. Elin titriyor. Soğuktan. Ya da başka bir şeyden.']],
+      next: 'd3' },
 
     d3: { set: 'kafe', mood: 'safak', on: ['selin'], lines: [
       [N, 'Sabah sekiz. Köşedeki kahveci. Uyumadın. Gözlerin kum. Önünde bir kahve, soğumuş. Telefonun önünde, açık. @KiraciGunlugu. Boş bir tweet kutusu.'],

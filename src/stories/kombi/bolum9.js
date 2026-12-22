@@ -108,7 +108,7 @@ export const bolum9 = {
       [N, 'Heyet çekiliyor. On beş dakika. Sonra dönüyor. Başkan kararı okuyor: IsıPlus’ın başvurusu reddedildi. Usta Kemal Isı’nın faaliyeti devam edecek. Dosya, sahte şikâyetler ve montaj hatası nedeniyle savcılığa bildirilecek. Ayrıca, IsıPlus’ın son beş yılda “değişmeli” raporu verdiği kombiler için inceleme başlatılacak.'],
       [N, 'Ceren masada. Kıpırdamıyor. Nur Hanım koluna dokunuyor. Ceren gözlerini açıyor. Babasının defterine bakıyor. Sonra kalkıyor. Kapıya yürüyor. Sana. Durup bakıyor.'],
       ['ceren', 'Kazandık. Babam kazandı. On beş yıl sonra.']],
-      next: 'i3' },
+      next: 'i2y' },
 
     i2z: { set: 'resmi_daire', on: ['ceren', 'kaan'], lines: [
       [N, 'Kaan Bey’in avukatı ayağa kalkıyor. Sakin. Bir tanığın sözü. Bir defter, bir ölünün tanıklığı. Bir teyzenin hatırası. Bir hesap ki bu süreçte iki kere bir şey paylaşıp silmiş. Hiçbiri bir eylemi göstermiyor.'],
@@ -118,6 +118,16 @@ export const bolum9 = {
       ['ceren', 'Üç ay. Babam on beş yıl bekledi. Ben üç ay beklerim. Dükkân açık kalıyor. Bu da bir şey.', '!heyet_disari'],
       ['ceren', 'Üç ay. Dükkân açık kalıyor. Sen içeri girmedin. Bunu da bekleyeceğim, kapının önünde kalan birinin bir gün içeri girmesini. Babamdan öğrendim. Beklemeyi.', 'heyet_disari'],
       [N, 'Kapıdan çıkıyor. Yiğit arkasından. Yiğit kapıda dönüp sana bakıyor. Bir şey söylemiyor.']],
+      next: 'i2y' },
+
+    i2y: { set: 'sokak', on: ['ceren', 'yigit'], lines: [
+      [N, 'Heyetin önü. İstiklal. Akşamüstü kalabalığı. Ceren babasının defterini çantasına koyuyor, fermuarını çekiyor.'],
+      [N, 'Yiğit önden koşuyor. İstiklal’in yan sokağı. Turuncu bir tabela. IsıPlus Beyoğlu Bayisi. Camında misafir Wi-Fi’nin şifresi yazılı bir kâğıt.'],
+      [N, 'Yiğit kâğıdın fotoğrafını çekiyor. “Hatıra” diyor.'],
+      [N, 'Ceren tabelaya bakmıyor. Yürüyor. Bir simitçi. İki simit alıyor. Birini sana uzatıyor. Konuşmadan.'],
+      [N, 'Tünel. Karaköy. Bir minibüs. Kırmızı harfler. Ceren anahtarı çeviriyor. Motor bir öksürüyor, bir vınlıyor, çalışıyor.'],
+      ['ceren', 'Babam gibi gülüyor.'],
+      [N, 'Cihangir’in yokuşuna çıkıyorsunuz. Apartmanın önünde Ceren seni indiriyor. Gidiyor. Sen kapının önünde kalıyorsun.']],
       next: 'i3' },
 
     i3: { set: 'apartman', mood: 'gece', on: ['nadir', 'bulent'], lines: [

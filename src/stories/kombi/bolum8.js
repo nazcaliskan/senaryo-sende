@@ -54,7 +54,7 @@ export const bolum8 = {
       [N, 'Selin başını kaldırıyor. Gözleri dolu. “Usta Kemal’in Defteri” diye tekrarlıyor. “Güzel. Çok güzel.” Telefonunu alıyor, yayınevine yazıyor. Sonra sana bakıyor. “Menajerin olmak istiyorum” diyor. “Bu sefer sorarak.”', 'kitap_evet'],
       [N, 'Selin bir süre bir şey söylemiyor. Sonra gülümsüyor. Küçük, yorgun. “Bir özür” diyor. “Bunu ben düşünemezdim. İki yıl bu hesabı büyüttüm, bir kere bile özür dilemeyi düşünmedim.” Telefonunu ters çeviriyor. İlk defa kendi isteğiyle.', 'kitap_hayir'],
       [N, 'Selin kalkıyor. Montunu giyiyor. Kapıda duruyor. “Bu akşam Arda’nın konseri var değil mi?” diyor. “Ben de geleceğim. Arka sıra. Bir menajer her konseri izler. Belki bir çellistin de menajere ihtiyacı vardır.”'],
-      [N, 'Akşam altı. Telefonun çalıyor. Annen. Görüntülü. İzmir. Güneş batıyor arkasında.']],
+      [N, 'Selin gidiyor. Kahvecinin camından onu izliyorsun. Bir taksiye biniyor. Telefonuna bakmadan.']],
       next: 'h1c' },
 
     h1c: { set: 'ev', on: ['yigit'], lines: [
@@ -63,7 +63,8 @@ export const bolum8 = {
       [N, 'Yiğit duruyor. Sana bakıyor. “Nasıl?” diyor. Bir şey söylemeden önce devam ediyor. “İkinci versiyon. Sevgili takipçilerim. Ben kimim önemli değil. Ama bir usta var ki önemli.” Yiğit yine duruyor. “Bu daha kötü değil mi?” diyor. “Bu bir şampuan reklamı gibi.”'],
       [N, 'Gülüyorsun. Yiğit de gülüyor. Kanepeye oturuyor. Kâğıdı katlıyor. “Ben yazamam” diyor. “Sen yazarsın. Ama bir şey ekle. Ustamın babasının sözünü. ‘Kombi değişmez, usta değişir.’ Hesaplar da değişmez belki. Sahipleri değişir.”'],
       ['yigit', 'Bir de şunu bil. Ben bu hesabı hâlâ seviyorum. Ötzi’yi hâlâ seviyorum. Ama artık kimin yazdığını biliyorum. Bu daha güzel. Bir sesin bir yüzü olunca daha güzel.'],
-      [N, 'Yiğit kâğıdı masaya bırakıyor. Kapıda duruyor. “Akşam konsere geliyorum” diyor. “Ustam zorla götürüyor. Kravat taktırmak istedi. Bende kravat yok. Arda abiden ödünç alacağım. Arda abinin her şeyi iki tane, biri hep kayıp.”']],
+      [N, 'Yiğit kâğıdı masaya bırakıyor. Kapıda duruyor. “Akşam konsere geliyorum” diyor. “Ustam zorla götürüyor. Kravat taktırmak istedi. Bende kravat yok. Arda abiden ödünç alacağım. Arda abinin her şeyi iki tane, biri hep kayıp.”'],
+      [N, 'Akşam altı. Telefonun çalıyor. Annen. Görüntülü. İzmir. Güneş batıyor arkasında.']],
       next: 'h2' },
 
 

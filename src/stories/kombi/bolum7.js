@@ -82,6 +82,14 @@ export const bolum7 = {
       [N, 'Ceren defteri göğsüne bastırıyor. Sana bakıyor. Gözlerinde bir şey yumuşuyor. “Belki sadece okumak istedim” diyor. “Babamın sesini. Bir kere. Davasız, avukatsız.” Defteri çantasına koyuyor. “Ama bir şey var.”', 'defter_ozel'],
       [N, 'Ceren defterin ilk sayfasını açıyor bir daha. 1987. İlk müşteri. “Hatice Hanım, Cihangir, Sıraselviler.” Sonra 2009’un kırmızı sayfası. “Sıraselviler 42, Hatice Hanım. Kombi sağlam. ‘Anakart bitti’ dediler.”'],
       ['ceren', 'Hatice Teyze. Babamın ilk müşterisi. Sonra IsıPlus’ın ilk kurbanı. Babam ikisini de yazmış. Hâlâ yaşıyor mu acaba? Sıraselviler kırk iki. Sizin apartmana beş dakika.']],
+      next: 'g1c' },
+
+    g1c: { set: 'sokak', on: ['ceren', 'yigit'], lines: [
+      [N, 'Tophane’den Cihangir’e. Merdivenli sokaklar. Ceren önde, defter göğsünde. Yiğit arkada, alet çantasıyla.'],
+      [N, 'Bir çay ocağı. Kapıda bir amca. Ceren’i görünce ayağa kalkıyor. “Kemal’in kızı!” Bir çay uzatıyor. Ceren durmuyor. Amca çayı Yiğit’e veriyor.'],
+      [N, 'Bir merdivenin ortasında Ceren duruyor. Duvarda eski bir kombi bacası. Paslı. Ceren elini koyuyor. “Babam taktı bunu” diyor. “1991.” Yürümeye devam ediyor.'],
+      [N, 'Üç kedi peşinize takılıyor. Yiğit kovalıyor. Kediler kovalanmıyor.'],
+      [N, 'Sıraselviler. Bir apartman. Dördüncü kat. Ceren zile basmadan önce saçını düzeltiyor. Bir kere. Babasının müşterisi.']],
       next: 'g2' },
 
     g2: { set: 'ev', on: ['ceren', 'yigit'], lines: [

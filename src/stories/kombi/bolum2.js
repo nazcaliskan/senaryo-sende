@@ -115,6 +115,16 @@ export const bolum2 = {
       [N, 'Broşür elinde. Turuncu. IsıPlus logosu. Selin’in dün gece bahsettiği marka. İki yüz bin liralık tweet’in markası.', 'kaan_brosur'],
       [N, 'Kaan Bey ve teknisyenleri apartmanın içine giriyor. Bülent Abi önde, kapıları gösteriyor. Bir saat sonra grupta bir mesaj: “IsıPlus beyler bütün kombilere baktı. Hepsi değişmeli dediler. Kampanyalı. Ben kendi kombimi değiştiriyorum. Anakartı yanmış.”'],
       [N, 'Bülent Abi’nin kombisi dün E04 veriyordu. Seninki gibi. Ceren seninkini zımparayla tamir etti. IsıPlus Bülent Abi’ninkine “anakart yanmış” dedi.']],
+      next: 'b3c' },
+
+    b3c: { set: 'sokak', mood: 'gece', on: [], lines: [
+      [N, 'Akşam. Cihangir’den Beyoğlu’na yürüyorsun. Yokuş, merdiven, yokuş.'],
+      [N, 'Köşede bir kombi bayisi. Vitrinde turuncu bir afiş: “Bağımsız Ustaya Güvenme. Yetkili Servis, Gönül Rahatlığı.”'],
+      [N, 'Afişin önünde bir kedi uyuyor. Afişe sırtını dönmüş.'],
+      [N, 'Telefonunu çıkarıyorsun. Bir fotoğraf. Hesaba atsan bin beğeni. Atmıyorsun. Henüz.'],
+      [N, 'Bir aşağıda Usta Kemal Isı’nın minibüsü. Park edilmiş, kar lastikleri yok. Camında yağlı bir el izi.'],
+      [N, 'İstiklal. Kalabalık. Bir sokak çalgıcısı. Çello değil, keman. Aynı parça. Yarıda kesiyor. Duruyorsun.'],
+      [N, 'Herkes yarıda bir şeyi kesiyor bu şehirde.']],
       next: 'b4' },
 
     b4: { set: 'kafe', mood: 'gece', on: ['selin'], lines: [
