@@ -176,7 +176,7 @@ export const bolum3 = {
 
     c3z: { set: 'yali', mood: 'gece', on: ['nihat'], tepki: [{ satir: 3, secenekler: [{ t: 'Madde 17 efsane.', y: 1, ifade: 'gulumse', cevap: 'Sultan Bey de öyle düşünür.' }, { t: '(listeyi oku)', y: 0 }, { t: 'Bu liste çok fazla.', y: -1, ifade: 'kizgin', cevap: 'Kırk madde azdır.' }] }], lines: [
       [N, 'Sultan’ın odası. Yalının en güzel odası. Boğaz’a bakan iki pencere. Bir kedi yatağı, kadife, bir kraliçe yatağı kadar. Duvarda çerçeveli bir kâğıt. Kırk madde.'],
-      [N, 'Okuyorsun. “Madde 12: Sultan Bey’in önünde başka bir kedinin adı anılmaz.” “Madde 17: Sultan Bey cuma akşamları klasik müzik dinler. Mozart. Bach değil.” “Madde 23: Sultan Bey’e bakıcı bakar, bakıcı Sultan Bey’e bakmaz. Göz teması Sultan Bey’in tercihidir.”'],
+      [N, 'Okuyorsun. “Madde 14: Sultan Bey’in önünde başka bir kedinin adı anılmaz.” “Madde 17: Sultan Bey cuma akşamları klasik müzik dinler. Mozart. Bach değil.” “Madde 27: Sultan Bey’e bakıcı bakar, bakıcı Sultan Bey’e bakmaz. Göz teması Sultan Bey’in tercihidir.”'],
       [N, 'Nihat Bey kapıda. Elinde bir fırça. Kadife yatağı fırçalıyor. Boş yatağı. Her akşam olduğu gibi. Kırk madde arasında yazmayan bir madde.'],
       ['nihat', 'Madde 17’yi ben ekledim. Hanımefendi bilmez. Sultan Bey Bach dinleyince huzursuzlanıyordu. Ben fark ettim. Hanımefendi Bach sever. Ama Sultan Bey için Mozart.'],
       [N, 'Nihat Bey fırçayı bırakıyor. Yatağın üstünde beyaz bir tüy. Alıyor. Bir mendile koyuyor. Mendili göğüs cebine. Kalbin üstüne. Bir şey demeden.']],

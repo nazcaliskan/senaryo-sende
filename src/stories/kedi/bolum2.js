@@ -30,6 +30,15 @@ export const bolum2 = {
       [N, 'Bir mail daha. Bir mama markası. Sözleşme. Sultan’ın bu ay üç fotoğraf borcu var. Gecikirse ceza.'],
       [N, 'Bir mail daha. Bir televizyon programı. Sabah kuşağı. “Sultan’ı stüdyoya getirebilir misiniz? Salı.” Salı. Sultan nerede, kimse bilmiyor.'],
       [N, 'Mutfaktan Nihat Bey’in sesi. Kahvaltı hazır. Tek kişilik. Ama iki kâse var tezgâhta. Biri yerde. Boş.']],
+      next: 'b0y' },
+
+    b0y: { set: 'yali', mood: 'safak', on: ['nihat'], tepki: [{ satir: 3, secenekler: [{ t: 'Taht mı? Hahaha!', y: 1, ifade: 'gulumse', cevap: 'Kadife. El işi.' }, { t: '(kutuyu kapat)', y: 0 }, { t: 'Bu biraz fazla.', y: -1, ifade: 'kizgin', cevap: 'Sultan Bey için az bile.' }] }], lines: [
+      [N, 'Kapı zili. Bir kurye. Elinde kocaman bir kutu. Kurdeleli. Üstünde altın harflerle: “Sultan Mahmut Bey’e. Sevgilerle, bir hayranı.” Kurye kutuyu uzatıyor, imza istiyor.'],
+      [N, '“Sultan Bey imza atamaz” diyor Nihat Bey. Kurye bir an düşünüyor. “Pati izi de olur” diyor. Nihat Bey bir stampa çıkarıyor. Mürekkepli. Kutunun içinde bir pati şeklinde kaşe. Sultan’ın patisi. Yedi yıldır kaşe olarak kullanılıyor.'],
+      [N, 'Kutu açılıyor. İçinde küçük bir taht. Kadife, mor, altın kenarlı. Bir kedi boyunda. Bir kart: “Kral tahtına layık.” Arkasında bir mama markasının logosu.'],
+      ['nihat', 'Bu ay üçüncü taht. Birini Sultan Bey tırmaladı, birini kustu. Üçüncüsünü bodruma koyarım. Sultan Bey tahta oturmaz. Sultan Bey pencereye oturur.'],
+      [N, 'Kurye gitmiyor. Kapıda duruyor. “Bir fotoğraf çekebilir miyim?” diyor. “Sultan’la. Kızım bayılır.” Nihat Bey kapıyı yavaşça kapatıyor. Kurye kapanan kapının önünde, telefonu havada.'],
+      [N, 'Nihat Bey kapıya sırtını veriyor. Bir an gözlerini kapatıyor. Sonra açıyor. “Kahvaltı soğuyor” diyor. Ses tonu her sabahki gibi. Elleri değil.']],
       next: 'b0c' },
 
     b0c: { set: 'yali', mood: 'safak', on: ['nihat'], lines: [
@@ -48,7 +57,8 @@ export const bolum2 = {
       [N, 'Tolga kapının eşiğinde hapşırıyor. Bir kere. İki kere. Üçüncüde gözleri yaşarıyor.'],
       ['tolga', 'Pardon. Kedi alerjim var. Bu evde kedi mi var? Hapşu! Çok kedi mi var?'],
       [N, 'Nihat Bey arkanda. Bir şey söylemiyor. Ama sana bakıyor. Fidye notunda üç kelime: “Polis yok.”'],
-      [N, 'Tolga defterine bir şey yazıyor. Sonra sana bakıyor. Gözleri kızarmış ama keskin. “Bir şey mi var?” diyor. “Yüzünüz bir şey söylüyor.”']],
+      [N, 'Tolga defterine bir şey yazıyor. Sonra sana bakıyor. Gözleri kızarmış ama keskin. “Bir şey mi var?” diyor. “Yüzünüz bir şey söylüyor.”'],
+      [N, 'Tolga’nın gözü salondaki portreye kayıyor. Sultan. Yağlıboya, altın çerçeveli, insan boyunda. Tolga portreye bakıp bir daha hapşırıyor. “Resme de mi?” diyorsun. “Psikolojik” diyor Tolga. “Sekiz yıldır.”']],
       ipucu: 'Not “polis yok” diyor. Ama polis kapıda, hapşırıyor. Söylemek bir risk, saklamak başka bir risk.',
       choices: [
         { t: 'Tolga’yı içeri al. Kapıyı kapat. Fısılda: “Bir kedi kaçırıldı.”', to: 'b1b', set: 'tolga_anlat', guven: { tolga: +2, begum: -1 } },
@@ -97,6 +107,14 @@ export const bolum2 = {
       [N, 'Beşi elli iki geçe biri bu yazıcıdan bir sayfa bastı. Altıda kapının altında bir zarf vardı. Sekiz dakika. Bir yalının içinden kapısına sekiz dakika.'],
       ['nihat', 'Ben altıda kapıyı açtım. Gazeteyi almak için. Zarf oradaydı. Beşte uyanırım ama altıya kadar mutfaktan çıkmam.'],
       [N, 'Nihat Bey bunu sormadan söylüyor. Sen bir şey sormadın. Nihat Bey anahtarı çekmeceden alıyor. Cebine koyuyor. Kilitliyor. “Bundan sonra kilitli” diyor.']],
+      next: 'b2d' },
+
+    b2d: { set: 'iskele', mood: 'safak', on: [], lines: [
+      [N, 'Yalının iskelesinin yanında bir kayıkhane. Ahşap, eski, kapısı aralık. İçeride bir sandal, ters çevrilmiş. Kürekler duvarda. Bir de bir merdiven. Alüminyum, katlanır.'],
+      [N, 'Merdiven duvara yaslı. Ama yanlış duruyor. Ters. Ayakları yukarıda. Ayaklarında çamur, kurumamış. Bir de yeşil bir şey. Yosun. İskelenin taşlarındaki yosun.'],
+      [N, 'Merdivenin boyunu ölçüyorsun gözünle. Yatak odasının penceresine kadar. Tam. Saçağın ucundaki iki yuvarlak iz. Bu merdivenin ayakları.'],
+      [N, 'Kapının yanında bir askı. Bir yağmurluk. Siyah, eski, Nihat Bey’in. Kuru. Dün gece fırtınada kimse giymemiş. Yanındaki askı boş. Bir yağmurluk eksik. Kimin?'],
+      [N, 'Kayıkhanenin kapısı rüzgârla çarpıyor. Bir martı içeri bakıyor. Sana. Sonra merdivene. Martılar her şeyi görür. Ama kimseye söylemez.']],
       next: 'b3' },
 
     b3: { set: 'sariyer_sahil', on: ['fikriye'], lines: [
@@ -142,13 +160,32 @@ export const bolum2 = {
       [N, 'Lara telefonunu kapatıyor. Ters çeviriyor. Dinliyor. Gözleri kocaman. Sonra Lady Fıstık’ı göğsüne bastırıyor. “Biri bir kediyi kaçırdı mı?” diyor. “Bir kedi annesinin en büyük kâbusu. Ne lazım? Takipçi mi? Para mı? Lady Fıstık’ın da bir stilisti var, kedi kokusunu bilir.”', 'lara_ortak'],
       [N, 'Lara gözlerini kısıyor. “Sanat” diyor. “Tamam.” Telefonunu alıyor. Bir şey yazıyor. Paylaşmıyor. Henüz. “Sultan iyi olsun” diyor. Gülümsüyor. Bir rakip gülümsemesi.', 'lara_sus'],
       [N, 'Lady Fıstık Lara’nın kucağından atlıyor. Masanın altına. Ayakkabını kokluyor. Uzun uzun. Sultan’ın kokusu. Sonra tıslıyor.']],
+      next: 'b4c' },
+
+    b4c: { set: 'kafe', on: ['lara'], tepki: [{ satir: 2, secenekler: [{ t: 'Fıstık bir yıldız!', y: 1, ifade: 'kahkaha', cevap: 'Bunu bilmeyen kalmadı.' }, { t: '(Fıstık’ı sev)', y: 0 }, { t: 'Kedi bıkmış ama.', y: -1, ifade: 'kizgin', cevap: 'Bıkmadı. Odaklandı.' }] }], lines: [
+      [N, 'Kafenin garsonu bir tabak getiriyor. Pembe bir pasta. Üstünde şekerden bir kedi. Lady Fıstık. “Müessesenin ikramı” diyor garson. “Lara Hanım her gelişinde biz pasta yapıyoruz. Kendisi yemiyor. Fotoğrafını çekiyor.”'],
+      [N, 'Lara pastanın fotoğrafını çekiyor. Dokuz kere. Farklı açılardan. Sonra pastayı sana itiyor. “Sen ye” diyor. “Ben üç yıldır şeker yemiyorum. Fıstık da yemiyor. Ama ikimiz de şeker gibiyiz. Marka bu.”'],
+      ['lara', 'Fıstık’ın günde dört çekimi var. Sabah ışığı, öğle ışığı, altın saat, bir de yatmadan. Yatmadan çekimde pijama giyiyor. Pijamayı sevmiyor. Ama takipçiler seviyor.'],
+      [N, 'Lady Fıstık masanın altından çıkıyor. Ayakkabına geri dönüyor. Bir kere daha kokluyor. Bu sefer tıslamıyor. Oturuyor. Ayakkabına bakıyor. Bir dedektif gibi.'],
+      [N, 'Lara bunu görüyor. Telefonunu kaldırıyor. Bir video. “Fıstık bir ipucu buldu” diye mırıldanıyor. Sonra sana bakıyor. Telefonu indiriyor. Paylaşmıyor. Şimdilik.', 'lara_ortak'],
+      [N, 'Lara bunu görüyor. Telefonunu kaldırıyor. Bir video. “Fıstık rakibinin kokusunu aldı” diye yazıyor. Paylaşıyor. Gülümsüyor. Sana değil. Kameraya.', 'lara_sus']],
       next: 'b4x' },
 
     b4x: { set: 'sokak', on: [], lines: [
       [N, 'Kafeden yalıya dolmuş. Şoförün aynasından bir kedi biblosu sallanıyor. Beyaz. Bir gözü mavi.'],
       [N, 'Telefonun titriyor. Fikriye Teyze’nin numarası. Bir sesli mesaj. Bir dakika. Rüzgâr sesi, martılar, bir teyzenin sesi: “Kızlar uyandı. Rumelikavağı’ndan biri yazdı. Beyaz bir şey gördüm diyor. Ama poşet olabilir. Bakacağız.”'],
       [N, 'Dolmuş Tarabya’da duruyor. Bir teyze biniyor. Elinde bir kedi maması poşeti. Seni görüyor. “Bakıcı!” diyor. “Gruptayım! Sultan bulunacak, merak etme.” Yanına oturuyor. Bir kurabiye uzatıyor.'],
-      [N, 'İki durak sonra bir teyze daha. Yine gruptan. Sonra bir tane daha. Dolmuş Sarıyer’e varınca içinde dört teyze, bir sen, dört kurabiye. Şoför “bu ne toplantı?” diyor. Teyzeler “gizli” diyor.']],
+      [N, 'İki durak sonra bir teyze daha. Yine gruptan. Sonra bir tane daha. Dolmuş Sarıyer’e varınca içinde dört teyze, bir sen, dört kurabiye. Şoför “bu ne toplantı?” diyor. Teyzeler “gizli” diyor.'],
+      [N, 'Teyzelerden biri telefonunu uzatıyor. Grupta senin bir fotoğrafın. Sahilde, Fikriye Teyze’nin bankında, kırk kedinin ortasında. Altında: “Bakıcı. Yakışıklı mı güzel mi, karar veremedik. Kedileri sevdi.” Altına yüz kalp.'],
+      [N, 'Şoför aynadan bakıyor. “Siz o bakıcı mısınız?” diyor. Teyzeler aynı anda “Gizli!” diye bağırıyor. Şoför radyonun sesini açıyor. Bir şey duymamış gibi. Dolmuş yokuşu tırmanıyor.']],
+      next: 'b4v' },
+
+    b4v: { set: 'yali', on: ['nihat'], tepki: [{ satir: 2, secenekler: [{ t: 'Geri geri mi? Ciddi mi?', y: 1, ifade: 'kahkaha', cevap: 'Madde 9. Çok ciddi.' }, { t: '(geri geri yürü)', y: 0 }, { t: 'Kedi bunu anlamaz.', y: -1, ifade: 'kizgin', cevap: 'Sultan Bey her şeyi anlar.' }] }], lines: [
+      [N, 'Yalının girişi. Nihat Bey seni bekliyor. Elinde kırk maddelik liste. “Begüm Hanım bu akşam bağlanacak” diyor. “Bazı maddeleri bilmeniz lazım. Sultan Bey yokken bile.”'],
+      [N, '“Madde 9: Sultan Bey’e sırt dönülmez. Odadan çıkarken geri geri çıkılır.” Nihat Bey gösteriyor. Salondan geri geri çıkıyor. Bir sandalyeye çarpmadan. Kırk yılın ustalığıyla.'],
+      ['nihat', 'Siz de deneyin lütfen. Sultan Bey döndüğünde hazırlıklı olmalısınız. Begüm Hanım ilk gün bunu fark eder. Ben ilk yıl üç vazo kırdım.'],
+      [N, 'Geri geri yürüyorsun. Bir halı. Bir sehpa. Bir kedi oyuncağı. Ayağın oyuncağa basıyor. Oyuncak ötüyor. Gık. Nihat Bey gözlerini kapatıyor. “Madde 22” diyor. “Sultan Bey’in oyuncaklarına basılmaz.”'],
+      [N, 'Nihat Bey oyuncağı yerden alıyor. Bir fare. Tüylü. Yarısı kopmuş. Bir an elinde tutuyor. Sonra yerine koyuyor. Tam aynı yere. Aynı açıyla. Sultan dönünce bulsun diye.']],
       next: 'b4y' },
 
     b4y: { set: 'yali', on: ['nihat', 'begum'], lines: [
@@ -180,6 +217,8 @@ export const bolum2 = {
       [N, 'Nihat Bey ekrandan başını kaldırıyor. Bir şey söyleyecek. Begüm Hanım’a bakıyor. Söylemiyor. “İyi geceler hanımefendi” diyor. Salondan çıkıyor.'],
       [N, 'Telefonuna bir mesaj. Tolga: “Antihistaminik aldım. Yarın sabah sivil geliyorum. Videoyu gördüm mü? Hayır. Ama görmem lazım. Hapşu.” Mesajda gerçekten hapşu yazıyor.', 'tolga_anlat'],
       [N, 'Telefonuna bir mesaj. Lara: “Videoyu gördüm. Fıstık’ın stilisti o çantayı tanıdı. Lüks marka değil. Pet shop malı. Ucuz. Kaçıran zengin değil.”', 'lara_ortak'],
+      [N, 'Tablet kararıyor. Begüm Hanım bağlantıyı kesmiş. Son karede yüzü. Paris’te bir otel odası. Arkasında bir pencere. Pencerede Eyfel değil, bir duvar. Lüks bir otelin arka odası. Sultan’ın annesi ağlamak için arka odayı seçmiş.'],
+      [N, 'Kayıkhanedeki merdiveni düşünüyorsun. Ters duran ayakları. Yeşil yosun. Eksik yağmurluk. Bir de 05.52. Gece birileri gelmiş, birileri gitmiş. Ve biri de içeride kalmış.'],
       [N, 'Mutfaktan bir ses. Bir dolap. Açılıyor, kapanıyor. Gidip bakıyorsun. Mutfak boş. Kâse dolabı açık. Bir raf. Beyaz porselen kâseler. Kenarlarında altın şerit. On iki tane olmalı. On bir tane var.']],
       gelecek: 'Mama teyzeler: iki yüz kadının Sarıyer’den Beşiktaş’a uzanan WhatsApp ağı, bir balıkçının kamerası, Nişantaşı’nda bir mama dükkânı ve eksik bir kâse.' }
   }
