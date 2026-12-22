@@ -608,3 +608,41 @@ html.foto #gl { display: none; }
 @media (prefers-reduced-motion: reduce) { .fcv { animation: none; } .fk { transition: opacity .3s; } .fk.gizli { translate: 0 0; } }
 /* avatar galerisi (fotogerçekçi biçim): oyuncu görüntüsünün baş ve omuzları */
 .avgaleri .avfoto { display: block; width: 100%; height: 100%; background-size: cover; background-position: 50% 30%; background-repeat: no-repeat; }
+/* Araya girme çipleri (src/ui/tepki.js): altyazının üstünde birkaç saniyelik kısa tepkiler; akış durmaz */
+#tepki { display: none; position: relative; width: min(560px, 100%); margin: 0 auto 8px; text-align: center; pointer-events: auto; }
+#tepki.on, #tepki.cik { display: block; }
+#tepki.cik { opacity: 0; transition: opacity .25s ease; }
+.tp-ust { font-size: 10.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,250,241,.62); margin-bottom: 7px; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+.tp-sira { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; transition: opacity .2s ease; }
+.tp { font: inherit; font-size: 15px; font-weight: 650; line-height: 1.1; padding: 10px 15px; min-height: 42px; border-radius: 99px; cursor: pointer;
+  border: 1px solid rgba(255,250,241,.3); background: rgba(14,13,18,.66); color: #fffaf1; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.35); animation: tpGel .38s cubic-bezier(.2,.9,.25,1.2) backwards; animation-delay: calc(var(--i, 0) * 70ms); }
+.tp.sicak { border-color: rgba(240,181,74,.7); }
+.tp.soguk { border-color: rgba(160,180,220,.5); }
+.tp:active { transform: scale(.96); }
+#tepki.secildi .tp-sira { opacity: 0; pointer-events: none; }
+.tp-sen { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); white-space: nowrap; font-size: 16px; font-weight: 650; color: #14121a; background: var(--gold, #f0b54a);
+  border-radius: 99px; padding: 9px 16px; box-shadow: 0 8px 22px rgba(0,0,0,.4); animation: tpSen .32s cubic-bezier(.2,.9,.25,1.25) both; }
+.tp-sen b { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin-right: 4px; }
+.tp-cubuk { display: block; height: 2px; width: 110px; margin: 9px auto 0; border-radius: 2px; background: rgba(255,250,241,.5); transform-origin: 0 50%; animation: tpCubuk var(--tsure, 4s) linear forwards; }
+#tepki.secildi .tp-cubuk { visibility: hidden; }
+@keyframes tpGel { from { opacity: 0; transform: translateY(10px) scale(.92); } }
+@keyframes tpSen { from { opacity: 0; transform: translate(-50%, 8px) scale(.9); } }
+@keyframes tpCubuk { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+#play.karar #tepki, #play.tel #tepki { display: none; }
+@media (max-height: 500px) { .tp { min-height: 36px; padding: 7px 12px; font-size: 14px; } .tp-ust { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tp, .tp-sen { animation: none; } }
+
+/* Sinema (src/scene/fotograf/sahne.js): kuruluş planı ve ara plan için mekânda gezinen ikinci plaka + alt yazı */
+.fgezi { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .55s ease; z-index: 2; }
+.fgezi.on { opacity: 1; }
+.fgezi.hemen { transition: none; }
+.fgezi img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform; user-select: none; -webkit-user-select: none; }
+#foto .fkadro { z-index: 1; }   /* karakterlerin z sırası kendi içinde kalır (gezinti plakası üstlerine çıkabilsin) */
+#foto .fvinyet, #foto .fgren { z-index: 3; }
+.fbaslik { position: absolute; left: max(22px, env(safe-area-inset-left)); bottom: 21%; z-index: 4; color: #fffaf1; opacity: 0; transform: translateY(8px);
+  transition: opacity .6s ease, transform .8s cubic-bezier(.2,.8,.2,1); text-shadow: 0 2px 14px rgba(0,0,0,.85); pointer-events: none; }
+.fbaslik.on { opacity: 1; transform: none; }
+.fbaslik i { display: block; width: 34px; height: 2px; background: var(--gold, #f0b54a); margin-bottom: 9px; }
+.fbaslik span { font-size: 13px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+@media (min-aspect-ratio: 1/1) { .fbaslik { bottom: 26%; left: max(40px, env(safe-area-inset-left)); } .fbaslik span { font-size: 15px; } }

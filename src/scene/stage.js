@@ -467,6 +467,12 @@ const camP = new THREE.Vector3(0, 1.6, 4), camL = new THREE.Vector3(0, 1.2, -1);
 // Aynı mekânda yeni sahne: kamera hafifçe yana kayıp yaklaşır, sonra yerine süzülür (kesme ya da sıçrama yok).
 const DOLLY_SURE = 3.2;
 let dollyT = -1, dollyYon = 1;
+// Sinema (yalnızca fotogerçekçi biçimde; diğerlerinde etkisiz): çekim, kuruluş planı, tepki ifadesi.
+export function cekim(c) { if (FOTO) F.fotoCekim(c); }
+export function kurulus(set, mood, baslik) { return FOTO ? F.fotoGezinti(set, mood, { tur: 'kurulus', baslik }) : 0; }
+export function kurulusHazirla(set, mood) { return FOTO ? F.fotoGeziHazirla(set, mood) : Promise.resolve(null); }
+export function sinemaBitir() { if (FOTO) F.fotoGeziBitir(); }
+export function tepkiIfade(k, ifade) { if (FOTO) F.fotoTepkiIfade(k, ifade); }
 export function kameraKay() { if (FOTO) { F.fotoKameraKay(); return; } if (!renderer || azHareket()) return; dollyYon = -dollyYon; dollyT = 0; }
 const yumusak = x => x * x * (3 - 2 * x);
 function dollyZarf(dt) {

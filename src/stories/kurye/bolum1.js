@@ -48,7 +48,10 @@ export const bolum1 = {
       [N, 'Telefon yine titriyor. Yeni sipariş. Lezzet Durağı. Kurtuluş Caddesi. Hiç değilse bu sefer gideceğin yerde biri seni adınla çağıracak.']],
       next: 'a1' },
 
-    a1: { set: 'kafe', on: ['nazmi', 'tuba'], lines: [
+    // araya girme (src/engine/tepki.js): satır = koşulu tutan satırlar içindeki sıra
+    a1: { set: 'kafe', on: ['nazmi', 'tuba'], tepki: [
+      { satir: 5, secenekler: [{ t: '(kaskı sıkıca tak)', y: 1, ifade: 'kahkaha', cevap: 'Aferin! Yıldızları dinleyen kurye uzun yaşar.' }, { t: '(çorbana dön)', y: 0 }, { t: 'Ben Boğa değilim ki.', y: -1, ifade: 'saskin', cevap: 'Olsun. Yükselenin Boğa’dır o zaman.' }] }],
+      lines: [
       [N, 'Lezzet Durağı’nın önüne Fıstık’ı park ediyorsun. Esnaf lokantası, Kurtuluş’un göbeği. Kapının yanında üç tabure, üçü de kuryeler için.'],
       [N, 'Mutfağa arka kapıdan girersin, kural bu. Buhar, kimyon, kızgın yağ. Nazmi Usta kepçeyi tencereye üç kere vuruyor; bu onun “geldin mi” demesi.'],
       ['nazmi', 'Geldin mi aslanım? Otur bi dakka. Kurye çorbası hazır.'],

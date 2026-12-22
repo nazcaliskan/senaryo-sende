@@ -91,7 +91,11 @@ export const bolum1 = { ad: 'Boş Sandalye', start: 'b1', nodes: {
     [N, 'Bu evde sorular böyledir: sorulur, cevaplanır gibi olur, sonra masa örtüsünün altına süpürülür. Bu gece öyle olmayacak mı?'],
     [N, 'Babaannen bir süre kimseye bakmadan elini masa örtüsünün üstünde gezdirip bir kırışığı düzeltiyor ve cevabın bittiğini böyle anlıyorsun.']], next: 'b1j' },
 
-  b1j: { on: ['muzeyyen', 'kenan', 'hatice'], lines: [
+  // araya girme (src/engine/tepki.js): satır = koşulu tutan satırlar içindeki sıra
+  b1j: { on: ['muzeyyen', 'kenan', 'hatice'], tepki: [
+    { satir: 2, secenekler: [{ t: 'Hep gelir, değil mi?', y: 1, ifade: 'gulumse', cevap: 'Hep. Bir kere bile gelmeden kalmadı.' }, { t: '(cama bak)', y: 0 }, { t: 'Geç kalmak huydur.', y: -1, ifade: 'saskin', cevap: 'Huyunu benden almadı, orası kesin.' }] },
+    { satir: 10, secenekler: [{ t: '(omzuna dokun)', y: 1, ifade: 'utangac' }, { t: '(kaşını kaldır)', y: 0 }, { t: 'Islanmışsın ama.', y: -1, ifade: 'kizgin', cevap: 'Yağmur yağıyor. Ne yapayım?' }] }],
+    lines: [
     [N, 'Kenan’ın telefonu yine titriyor. Bu sefer özür bile yok; balkonun cam kapısından çıkıp kapıyı çekiyor.'],
     [N, 'Camın ardında, yağmurun altında, sırtı size dönük duruyor. Telefon kulağında, bir eli korkulukta; konuşmuyor, yalnızca dinliyor.'],
     ['muzeyyen', 'Bırak. Gelir. Kenan hep gelir. Geç gelir ama gelir.'],

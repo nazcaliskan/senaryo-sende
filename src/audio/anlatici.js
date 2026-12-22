@@ -30,6 +30,11 @@ const duzey = () => (ayar.seslendirme === false ? 0 : typeof ayar.anlatici === '
 export const iosMu = () => typeof navigator !== 'undefined' && (/iPhone|iPad|iPod/i.test(navigator.userAgent || '') ||
   (/Macintosh/i.test(navigator.userAgent || '') && (navigator.maxTouchPoints || 0) > 1));
 const elTercih = () => iosMu() || !webAudio;
+// Akıcı anlatımda <audio> yolunda (iPhone/iPad) seslendirme biraz hızlı çalınır; perde korunur (preservesPitch).
+// Ölçüm (Aralık 2026): ElevenLabs okuması altyazı okumasından ~1,5 kat yavaştı; "çok konuşuyor, basıyorsun"
+// bildiriminin baş nedeni. Web Audio yolunda (masaüstü) hız 1 kalır: AudioBufferSource hızlanınca perde de yükselir.
+export const SES_HIZI = 1.25;
+export const sesHizi = () => (ayar.anlatim === 'tam' ? 1 : SES_HIZI);
 
 // Testler ve tanı için: hangi yolla kaç satır çalındı.
 export const sesIstatistik = { webaudio: 0, html: 0, hata: 0, sessiz: 0, zamanAsimi: 0, son: null, sonYol: null };
@@ -148,8 +153,11 @@ function elCal(no, url, v, vazgec) {
   const bitti = () => { if (calan && calan.no === no) { clearTimeout(calan.gT); calan = null; } };
   try {
     el.onended = bitti; el.onerror = () => { if (calan && calan.no === no) vazgec(); };
-    el.onloadedmetadata = () => { if (calan && calan.no === no && isFinite(el.duration) && el.duration > 0) { calan.sure = el.duration; guvenlikKur(no, el.duration); } };
+    const hiz = sesHizi();
+    el.onloadedmetadata = () => { if (calan && calan.no === no && isFinite(el.duration) && el.duration > 0) { calan.sure = el.duration / hiz; guvenlikKur(no, el.duration / hiz); } };
+    try { el.preservesPitch = true; el.webkitPreservesPitch = true; el.defaultPlaybackRate = hiz; } catch (e) { /* eski tarayıcı */ }
     el.muted = false; el.volume = v; el.src = url; el.currentTime = 0;
+    try { el.playbackRate = hiz; } catch (e) { /* eski tarayıcı */ }
     calan.el = el; calan.bas = 0; calan.yol = 'html';
     guvenlikKur(no, sureTahmini(calan.metin) + YUKLE_SINIR / 1000);
     const p = el.play();
@@ -326,6 +334,14 @@ export function okumaKonumu() {
 }
 // Ducking ve otomatik akış için (ses.js, dialog.js): biri (anlatıcı ya da karakter) şu an konuşuyor mu.
 // Dosya yüklenirken de true (satır sesi bekler); güvenlik zaman aşımı en geç süre + 1,5 sn'de bitirir.
-export function anlaticiKonusuyor() { return !!calan; }
+// Akıcı anlatımda dosyanın sonundaki ~0,35 sn sessizlik beklenmez (ElevenLabs dosyaları sessizlikle biter).
+export function anlaticiKonusuyor() {
+  if (!calan) return false;
+  const a = calan.el;
+  if (ayar.anlatim === 'tam') return true;
+  if (a) { if (a.duration > 0 && !a.paused && a.currentTime >= a.duration - 0.32) return false; }
+  else if (calan.kaynak && sctx && calan.bas !== null && calan.sure > 0.5 && sctx.currentTime >= calan.bas + calan.sure - 0.32) return false;
+  return true;
+}
 // Çalanın kalan güvenlik süresi (sn; çalan yoksa 0): otomatik akışın ikinci emniyeti (dialog.js).
 export const konusmaKalan = () => (calan && calan.sinir ? Math.max(0, (calan.sinir - performance.now()) / 1000) : 0);

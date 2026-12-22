@@ -62,8 +62,8 @@ function plakaYukle(url) {
     const p = new Promise((ok, no) => { im.onload = () => ok(im); im.onerror = no; });
     im.src = url;
     hazirPlakalar.set(url, p.then(() => (im.decode ? im.decode().catch(() => {}) : null)).then(() => im).catch(e => { hazirPlakalar.delete(url); throw e; }));
-    // bellek: en çok 5 plaka tutulur (iPhone: çözülmüş görüntü başına ~7 MB) (en eskiler bırakılır)
-    if (hazirPlakalar.size > 5) hazirPlakalar.delete(hazirPlakalar.keys().next().value);
+    // bellek: en çok 6 plaka tutulur (iPhone: çözülmüş görüntü başına ~7 MB) (en eskiler bırakılır)
+    if (hazirPlakalar.size > 6) hazirPlakalar.delete(hazirPlakalar.keys().next().value);
   }
   return hazirPlakalar.get(url);
 }
@@ -117,6 +117,8 @@ function plakaIsik(im) {
 }
 // Ken Burns: plaka 40 sn'de %4'ten %9'a yaklaşır ve hafifçe kayar; konuşan varsa ona doğru biraz itilir (paralaks)
 let itme = 0, itmeX = 0;
+// açı: sert kesmede plaka biraz yakınlaşır ve yana kayar (aynı mekânda başka kamera açısı duygusu); yavaşça söner
+const aci = { s: 0, x: 0, hs: 0, hx: 0 };
 function plakaKonum(t, hemen) {
   if (!plaka) return;
   const az = azHareket(), g = az ? 0 : Math.min(1, (t - plaka.t0) / 40), e = g * g * (3 - 2 * g);
@@ -124,9 +126,9 @@ function plakaKonum(t, hemen) {
   // ufku alçak (tavanı geniş) plakalar yakınlaştırılıp alta yaslanır: ufuk ekranın en çok %47'sine iner (tavan dar,
   // karakterlerin durduğu zemin geniş görünür)
   const ek = plaka.ufuk > 0.47 ? Math.min(1.22, Math.max(1, (0.53 * H / ((1 - plaka.ufuk) * plaka.ph)) / s0)) : 1, alta = ek > 1 ? 0.9 : 0.5;
-  const s = s0 * ek * (1.04 + 0.05 * e + itme * 0.025);
+  const s = s0 * ek * (1.04 + 0.05 * e + itme * 0.025) * (1 + aci.s);
   const fazlaX = plaka.pw * s - W, fazlaY = plaka.ph * s - H;
-  const x = -fazlaX / 2 + fazlaX * 0.25 * e * plaka.yonX - itmeX * fazlaX * 0.35;
+  const x = -fazlaX / 2 + fazlaX * 0.25 * e * plaka.yonX - itmeX * fazlaX * 0.35 + aci.x * fazlaX * 0.4;
   const y = -fazlaY * alta - fazlaY * 0.08 * e * (1 - alta);
   plaka.img.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${(s).toFixed(5)})`;
   plaka.img.style.width = plaka.pw + 'px'; plaka.img.style.height = plaka.ph + 'px';
@@ -333,11 +335,12 @@ const Penaz = kk => (H * 0.93 - ufukY()) / Math.max(0.3, kk.KY - kk.Z0);
 function plan() {
   const n = sahnede.length, out = {};
   if (!n) return out;
-  const odak = konusan || (sonKonusan && sahnede.includes(sonKonusan) ? sonKonusan : null);
+  const odak = konusan || (tepkiOdak && sahnede.includes(tepkiOdak) ? tepkiOdak : null) ||
+    (cekimTur !== 'genis' && sonKonusan && sahnede.includes(sonKonusan) ? sonKonusan : null);
   const yan = i => (n === 1 ? 0 : i < (n - 1) / 2 ? -1 : i > (n - 1) / 2 ? 1 : 0);
   if (odak) {
     const oi = sahnede.indexOf(odak), oy = yan(oi) || (n > 1 ? -1 : 0);
-    const P = konusan ? Pyakin() : Pyakin() * 0.9;
+    const P = (konusan ? Pyakin() : Pyakin() * 0.9) * (konusan || tepkiOdak ? planBoy : 1);
     out[odak] = { x: oy * W * (dikey ? 0.1 : 0.12), P, z: 10, rol: konusan ? 'konusan' : '' };
     const sol = [], sag = [];
     sahnede.forEach((k, i) => { if (k === odak) return; (yan(i) < 0 || (yan(i) === 0 && oy > 0) ? sol : sag).push(k); });
@@ -369,9 +372,11 @@ function donusum(kutu, x, P) {
   P = Math.max(P, Penaz(kk));
   return `translate3d(${(W / 2 + x - w / 2).toFixed(1)}px,${(ufukY() - kk.fu * h).toFixed(1)}px,0) scale(${(P / P0()).toFixed(4)})`;
 }
+let kesmeAn = false;
 function yerlestir(boyutDegisti) {
   if (!kok) return;
   const yer = plan();
+  kesmeAn = kesmeBekle; kesmeBekle = false;
   for (const [k, kutu] of Object.entries(kutular)) {
     if (k === '__oyuncu') continue;
     if (boyutDegisti) kutuKimlik(kutu);
@@ -422,7 +427,7 @@ function girCik(kutu, tf, x, gir) {
   const el = kutu.el;
   el.style.setProperty('--fgx', (x < -4 ? -7 : x > 4 ? 7 : 0) + 'vw');
   if (!gir) return;
-  if (!kutu.gor) { el.classList.add('anlik'); el.style.transform = tf; void el.offsetWidth; el.classList.remove('anlik'); }
+  if (!kutu.gor || kesmeAn) { el.classList.add('anlik'); el.style.transform = tf; void el.offsetWidth; el.classList.remove('anlik'); }
   else el.style.transform = tf;
 }
 
@@ -440,7 +445,7 @@ export function fotoKadro(cast, dunyaId) {
   dunya = dunyaId || '';
   kadro = bolumEsle(S.world && S.world.id === dunya ? S.world : null, cast || {}, dunya);
   adlar = {}; for (const k in cast || {}) adlar[k] = cast[k].ad || k;
-  sahnede = []; konusan = null; sonKonusan = null;
+  sahnede = []; konusan = null; sonKonusan = null; tepkiOdak = null; cekimTur = 'yakin'; aci.s = aci.x = aci.hs = aci.hx = 0;
 }
 export function fotoSahne(on) {
   if (!kok) return;
@@ -493,11 +498,117 @@ export function fotoKameraKay() { if (plaka && !azHareket()) { plaka.yonX = -pla
 function onYukle() {
   const sonraki = sonrakiMekanlar(S.node, S.ep);
   let gecikme = 600;
+  // dikey ekranda bu mekânın geniş plakası (ara plan) ve mekân değiştiren sonraki düğümlerinki (kuruluş planı)
+  const genis = (set, mood) => { if (!dikey) return; const p = plakaBilgiYon(set, mood, 'y'); if (p) plakaYukle(p.url).catch(() => {}); };
+  setTimeout(() => genis(curSet, curMood), 1500);
   for (const [set, mood] of sonraki) {
     if (set === curSet && (mood || null) === curMood) continue;
-    setTimeout(() => { const p = plakaBilgi(set, mood); if (p) plakaYukle(p.url).catch(() => {}); }, gecikme); gecikme += 400;
+    setTimeout(() => { const p = plakaBilgi(set, mood); if (p) plakaYukle(p.url).catch(() => {}); if (set !== curSet) genis(set, mood); }, gecikme); gecikme += 400;
   }
 }
+
+
+// ---------------------------------------------------------------- sinema: çekimler, kuruluş planı, ara plan
+// Yönetmen (src/engine/yonetmen.js) her altyazı satırı için bir çekim seçer, burada uygulanır:
+//   yakin / tepki  odaktaki karakter yakın planda (tepki: ağzı oynamaz; boy: 'orta' biraz daha geniş)
+//   genis          kimse öne çıkmaz, herkes görünür
+//   kesme          geçiş animasyonu olmadan (sert kesme); plaka yakınlaşıp yana kayar: aynı mekânda başka açı
+//   ara / kurulus  mekânın geniş (yatay) plakası karakterlerin üstünde belirir ve kamera mekânda yavaşça gezinir
+//                  (dikey ekranda yatay plaka ekrandan ~4 kat geniştir: gerçek bir kaydırma). Kuruluş planı mekâna
+//                  girişte birkaç saniye, alt yazıyla ("Sabah sekiz"); ara plan bir anlatıcı satırı boyunca.
+let cekimTur = 'yakin', tepkiOdak = null, planBoy = 1, kesmeBekle = false, kesmeItme = false, aciSira = 0;
+let gezi = null, geziIstek = 0, baslikEl = null, baslikT = null;
+
+export function fotoCekim(c) {
+  if (!kok || !c) return;
+  if (c.tur === 'ara') { if (!gezi || gezi.tur !== 'ara') fotoGezinti(curSet, curMood, { tur: 'ara' }); }
+  else if (gezi && gezi.tur === 'ara') geziBitir();
+  cekimTur = c.tur === 'ara' ? 'genis' : c.tur;
+  tepkiOdak = c.tur === 'tepki' ? c.odak : null;
+  planBoy = c.boy === 'orta' ? 0.84 : 1;
+  if (c.kesme && !azHareket()) {
+    kesmeBekle = true; kesmeItme = true;
+    // sıradaki açı: sağa/sola kayık, biraz yakın; sıra dönerek tekrarlanır
+    const A = [[0.07, 0.6], [0.03, -0.55], [0.1, -0.2], [0.05, 0.35]], a = A[aciSira++ % A.length];
+    aci.s = aci.hs = a[0]; aci.x = aci.hx = a[1];
+    if (plaka) { plaka.yonX = -plaka.yonX; plaka.t0 = performance.now() / 1000 - 3 - (aciSira % 3) * 5; }
+  } else { aci.hs = 0; aci.hx = 0; }
+}
+
+function plakaBilgiYon(set, mood, yon) {
+  const B = plakaBildirim(); if (!B) return null;
+  const a = plakaBul(B, set, mood); if (!a) return null;
+  const b = B[a], y = b[yon] ? yon : (b.y ? 'y' : 'd'), boyut = b[y];
+  return { anahtar: a, yon: y, url: plakaAdresi(a, y, b.v), pw: boyut[0], ph: boyut[1], ufuk: (b.ufuk && b.ufuk[y]) || 0.34 };
+}
+// Mekânın geniş plakası (kuruluş planı için önceden indirilir)
+export function fotoGeziHazirla(set, mood) {
+  return bildirimler().then(() => { const p = plakaBilgiYon(set, mood, 'y'); return p ? plakaYukle(p.url).catch(() => null) : null; });
+}
+let geziSayac = 0;
+// o: { tur: 'kurulus' | 'ara', sure (sn), baslik }. Dönen: süre (sn); plaka yoksa 0.
+export function fotoGezinti(set, mood, o = {}) {
+  if (!kok || !doc) return 0;
+  const p = plakaBilgiYon(set, mood, 'y'); if (!p) return 0;
+  // kuruluş planı ekran açılırken hazır olmalı: plaka 0,7 sn içinde gelmezse plan atlanır (sahnenin ortasında belirmesin)
+  if (o.tur === 'kurulus' && azHareket()) return 0;
+  const istek = ++geziIstek, tur = o.tur || 'ara', sure = o.sure || (tur === 'kurulus' ? 2.8 : 10), no = geziSayac++, bas0 = performance.now();
+  if (gezi) geziBitir();
+  plakaYukle(p.url).then(im => {
+    if (istek !== geziIstek || !S.playing) return;
+    if (tur === 'kurulus' && performance.now() - bas0 > 700) return;
+    // kuruluş planı ekran açılırken hazırsa birden, biraz geç geldiyse yumuşakça belirir
+    const el = doc.createElement('div'); el.className = 'fgezi' + (tur === 'kurulus' && performance.now() - bas0 < 150 ? ' hemen' : '');
+    const img = im.cloneNode(); img.alt = ''; img.draggable = false; el.appendChild(img);
+    kok.insertBefore(el, kadroK.nextSibling);
+    // yön ve başlangıç: dönüşümlü (bir soldan, bir sağdan); ara planda rastgele bir köşe
+    const yon = no % 2 ? -1 : 1, bas = tur === 'kurulus' ? (yon > 0 ? 0.12 : 0.88) : 0.2 + Math.random() * 0.6;
+    gezi = { el, img, pw: p.pw, ph: p.ph, ufuk: p.ufuk, t0: performance.now() / 1000, sure, tur, yon, bas };
+    geziKonum(gezi.t0);
+    void el.offsetWidth; el.classList.add('on');
+  }, () => {});
+  if (o.baslik) baslikGoster(o.baslik, sure);
+  return sure;
+}
+function geziBitir() {
+  geziIstek++;
+  const g = gezi; gezi = null; if (!g) return;
+  g.el.classList.remove('hemen', 'on');
+  setTimeout(() => g.el.remove(), 700);
+}
+export const fotoGeziBitir = () => { geziBitir(); baslikGizle(); };
+const yumusak = g => g * g * (3 - 2 * g);
+function geziKonum(t) {
+  const g = gezi; if (!g) return;
+  const az = azHareket(), oran = Math.min(1, Math.max(0, (t - g.t0) / g.sure)), e = az ? 0 : g.tur === 'kurulus' ? yumusak(oran) : oran;
+  const s0 = Math.max(W / g.pw, H / g.ph);
+  let s, fx;   // fx: yatay konum oranı (0 sol kenar, 1 sağ kenar)
+  if (dikey) {
+    // dikey ekran: geniş plaka boyunca kayma (kuruluşta kenardan ortaya, ara planda yavaş sürüklenme)
+    s = s0 * (g.tur === 'kurulus' ? 1.06 - 0.02 * e : 1.08 + 0.05 * e);
+    fx = g.tur === 'kurulus' ? g.bas + (0.5 - g.bas) * e : g.bas + 0.16 * e * g.yon;
+  } else {
+    // yatay ekran: kuruluşta geriye çekilen kamera (1,24 -> 1,04), ara planda yavaş itme
+    s = s0 * (g.tur === 'kurulus' ? 1.24 - 0.2 * e : 1.1 + 0.08 * e);
+    fx = g.tur === 'kurulus' ? 0.5 + (g.bas - 0.5) * 0.5 * (1 - e) : g.bas + 0.12 * e * g.yon;
+  }
+  fx = Math.min(1, Math.max(0, fx));
+  const fazlaX = g.pw * s - W, fazlaY = g.ph * s - H;
+  // ufuk ekranın ~%42'sinde (göz hizası), plakanın dışına taşmadan
+  const y = Math.min(0, Math.max(-fazlaY, H * 0.42 - g.ufuk * g.ph * s));
+  g.img.style.width = g.pw + 'px'; g.img.style.height = g.ph + 'px';
+  g.img.style.transform = `translate3d(${(-fazlaX * fx).toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(5)})`;
+  if (g.tur === 'kurulus' && oran >= 1) geziBitir();
+}
+function baslikGoster(metin, sure) {
+  if (!baslikEl) { baslikEl = doc.createElement('div'); baslikEl.className = 'fbaslik'; baslikEl.append(doc.createElement('i'), doc.createElement('span')); kok.appendChild(baslikEl); }
+  baslikEl.lastChild.textContent = metin; clearTimeout(baslikT);
+  void baslikEl.offsetWidth; baslikEl.classList.add('on');
+  baslikT = setTimeout(baslikGizle, Math.max(1600, sure * 1000 + 400));
+}
+function baslikGizle() { clearTimeout(baslikT); if (baslikEl) baslikEl.classList.remove('on'); }
+// Araya girme tepkisi: konuşanın yüz ifadesi bir satırlığına değişir
+export function fotoTepkiIfade(k, ifade) { const ku = kutular[k]; if (ku && ifade) { ku.istek = ifade; ku._bekle = 2; } }
 
 // ---------------------------------------------------------------- kare
 function agizKonumu() {
@@ -515,8 +626,12 @@ export function fotoKare(t, dt) {
   if (om !== oyuncuMod) { oyuncuMod = om; if (om && !kutular.__oyuncu) { kutular.__oyuncu = kutuOlustur('__oyuncu'); kutuKimlik(kutular.__oyuncu); } yerlestir(); }
   kok.classList.toggle('oyun', !!S.playing); kok.classList.toggle('karar', !!S.kararAni);
   // plaka: Ken Burns ve konuşana itme
-  const hedefItme = konusan ? 1 : 0, hedefX = konusan && kutular[konusan] ? kutular[konusan].x / W : 0;
+  const odakK = konusan || tepkiOdak, hedefItme = odakK ? (konusan ? 1 : 0.7) : cekimTur === 'genis' ? -0.8 : 0, hedefX = odakK && kutular[odakK] ? kutular[odakK].x / W : 0;
+  if (kesmeItme) { itme = hedefItme; itmeX = hedefX; kesmeItme = false; }
   itme += (hedefItme - itme) * Math.min(1, dt * 0.8); itmeX += (hedefX - itmeX) * Math.min(1, dt * 0.8);
+  aci.s += (aci.hs - aci.s) * Math.min(1, dt * 0.25); aci.x += (aci.hx - aci.x) * Math.min(1, dt * 0.25);
+  if (gezi) { if (!S.playing || S.kararAni) geziBitir(); else geziKonum(t); }
+  if (!S.playing && baslikEl && baslikEl.classList.contains('on')) baslikGizle();
   plakaKonum(t);
   const uy = ufukY();
   if (Math.abs(uy - (yerlestir._uy || 0)) > 0.75 || (oyuncuMod === 'duzenle' && (fotoKare._n = (fotoKare._n || 0) + 1) % 12 === 0)) { yerlestir._uy = uy; yerlestir(); }
@@ -550,5 +665,6 @@ export function fotoKare(t, dt) {
 
 // Testler ve hata ayıklama
 export const fotoDurum = () => ({ plaka: plaka && { anahtar: plaka.anahtar, yon: plaka.yon, ufukY: plaka.ufukY }, sahnede: sahnede.slice(), konusan,
+  cekim: { tur: cekimTur, odak: tepkiOdak, aci: +aci.s.toFixed(3) }, gezi: gezi && { tur: gezi.tur, anahtar: gezi.img && gezi.img.src.split('/plaka/')[1] }, baslik: !!(baslikEl && baslikEl.classList.contains('on')) && baslikEl.textContent,
   kutular: Object.fromEntries(Object.entries(kutular).map(([k, v]) => [k, { kimlik: v.kimlik, ifade: v.ifade, istek: v.istek, durum: v.durum, gor: v.gor, hazir: v.hazir, boy: v.boy, ayna: v.ayna }])) });
 export { IFADELER };

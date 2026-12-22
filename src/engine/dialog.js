@@ -1,6 +1,9 @@
 import { S, azHareket } from './state.js';
 import { flags, guven, cond, saves, putSaves, resetState, ayar } from './progress.js';
-import { okumaSuresi, yazmaHizi, konusmaHizi } from './altyazi.js';
+import { okumaSuresi, yazmaHizi, konusmaHizi, altyaziParcalari, parcaZamanlari } from './altyazi.js';
+import { cekimSec, zamanYazisi, karakterAdlari } from './yonetmen.js';
+import { tepkiSec, yazarTepkisi, tepkiEtkisi, TEPKI_SURE } from './tepki.js';
+import { tepkiGoster, tepkiKapat } from '../ui/tepki.js';
 import { normChoice } from './graph.js';
 import { applyChoice, applyNode } from './rules.js';
 import { episodesOf, isSeason, endKey } from './episodes.js';
@@ -10,12 +13,12 @@ import { kararAgirligi, ONEM_ESIK } from './onem.js';
 import { N } from '../stories/_ortak.js';
 import { fmt } from '../avatar/profil.js';
 import { els, $, toast } from '../ui/dom.js';
-import { loadSet, setMood, stageCast, loadCast, currentSet, setHazirla, satirGoster, kameraKay } from '../scene/stage.js';
+import { loadSet, setMood, stageCast, loadCast, currentSet, setHazirla, satirGoster, kameraKay, visibleCast, cekim, kurulus, kurulusHazirla, sinemaBitir, tepkiIfade } from '../scene/stage.js';
 import { showEnd } from '../ui/end.js';
 import { showAcilis, acilisKapat, showBolumSonu } from '../ui/bolum.js';
 import { defterGoster } from '../ui/defter.js';
 import { telDugum, telAnlati, telSatir, telBitir, telMesgul, telKapat, mesajSecimi, telGonder } from '../ui/telefon.js';
-import { anlaticiHazirla, anlaticiOku, anlaticiDur, anlaticiKonusuyor, karakterOku, seslendirmeOnYukle, sureTahmini } from '../audio/anlatici.js';
+import { anlaticiHazirla, anlaticiOku, anlaticiDur, anlaticiKonusuyor, karakterOku, seslendirmeOnYukle, sureTahmini, okumaKonumu } from '../audio/anlatici.js';
 import { olayEfekti } from '../audio/efekt.js';
 import { gorselSatir } from '../gorsel/index.js';   // GÖRSEL ANLATIM KANCASI (src/gorsel/) — tek çağrı showLine'da
 import { sesTur, sesMekan, sesSatir, sesKarar, sesDelil, sesGuven, sesOlay, sesAcilis } from '../audio/ses.js';
@@ -36,6 +39,12 @@ function iliskiBildir(once) {
     if (b > a) { toast(guvenTuru ? ad + ' sana daha çok güveniyor' : ad + ' bunu beğendi ♥'); sesGuven(1); return; } if (b < a) { toast(ad + ' bunu unutmayacak'); sesGuven(-1); return; } }
 }
 let lines = [], lineI = 0, full = '', shown = 0, typing = false, waitingChoice = false, busy = false;
+// Altyazı parçaları: uzun satır gerçek altyazı gibi parça parça belirir (altyazi.js). parca: ekrandaki parça metni.
+let parcalar = [], pZaman = [], pI = 0, parca = '';
+// Sinema ve araya girme: önceki çekim, art arda anlatıcı satırı sayacı, kuruluş planı beklemesi, tepki sayaçları
+let cekimOnceki = null, anlatiSayac = 0, kurulusOldu = false, kurulusBitir = null, kurT = 0, adlarKucuk = {};
+let tepkiAralik = 99, tepkiDugumde = 0, tepkiPuan = {}, tepkiEtkilenen = new Set();
+const akiciMi = () => ayar.anlatim !== 'tam';
 
 // Altyazı akışı: satır hızla belirir, okunma süresi kadar (altyazi.js) ekranda kalır ve kendiliğinden ilerler.
 // Dokunmak/boşluk hızlandırır (yazıyı tamamla -> sonraki satır). Anlatıcı sesi açıksa okuma bitene kadar beklenir;
@@ -65,8 +74,8 @@ export const otoDurum = () => ({ acik: otoAcik(), duraklat, kalan, satirSure, ot
 export function tickText(dt) {
   if (typing) {
     shown += dt * yazmaHizi(ayar.hiz);
-    if (shown >= full.length) { shown = full.length; typing = false; }
-    els.text.textContent = full.slice(0, Math.floor(shown));
+    if (shown >= parca.length) { shown = parca.length; typing = false; }
+    els.text.textContent = parca.slice(0, Math.floor(shown));
   }
   // 2D karakterlerin ağız hareketi (karakter2d/sahne2d.js) doğal konuşma hızında ilerler
   if (agizVar) { agiz += dt * agizHiz; if (agiz >= full.length) agizVar = false; }
@@ -85,15 +94,27 @@ function otoIlerle(dt) {
   // emniyet): ses bitti olayı hiç gelmese de satır kendiliğinden ilerler.
   const konusuyor = anlaticiKonusuyor() && satirGecen < Math.max(satirSure, sureTahmini(full) + 6 + 1.5);
   // anlatıcı sesi: okuma bitince kısa bir nefes payı
-  if (konusuyor) { sesSus = 0.35; sesDuyuldu = true; } else if (sesSus > 0) sesSus -= dt;
+  if (konusuyor) { sesSus = akiciMi() ? 0.2 : 0.35; sesDuyuldu = true; } else if (sesSus > 0) sesSus -= dt;
   // Seslendirilmiş satır: okuma süresini beklemeden ses bitince ilerle (kısa nefes payı sesSus'ta).
-  if (sesli && sesDuyuldu && !konusuyor) kalan = Math.min(kalan, 0.6);
+  if (sesli && sesDuyuldu && !konusuyor) kalan = Math.min(kalan, akiciMi() ? 0.25 : 0.6);
   cubukYaz(Math.min(1, Math.max(0, 1 - kalan / satirSure)));
-  if (!typing && kalan <= 0 && sesSus <= 0) advance();
+  // sıradaki altyazı parçası: ses çalıyorsa sesin ilerleyişine, yoksa parça zamanlarına göre
+  if (pI < parcalar.length - 1 && !typing) {
+    let hedef = pI;
+    const o = sesli && konusuyor ? okumaKonumu() : null;
+    if (o && o.metin === full && o.oran < 1) { const c = o.oran * full.length; while (hedef < parcalar.length - 1 && c >= parcalar[hedef].son - 2) hedef++; }
+    else if (!sesli || !konusuyor) while (hedef < parcalar.length - 1 && satirGecen >= pZaman[hedef]) hedef++;
+    if (hedef > pI) { parcaYaz(hedef); return; }
+  }
+  if (!typing && kalan <= 0 && sesSus <= 0) { if (pI < parcalar.length - 1) parcaYaz(parcalar.length - 1); else advance(); }
 }
 const lum = c => ((c >> 16) & 255) * 0.3 + ((c >> 8) & 255) * 0.59 + (c & 255) * 0.11;
 // Önceki iki anlatıcı satırı (telefon ekranı için bağlam).
 const oncekiAnlati = () => lines.slice(Math.max(0, lineI - 2), lineI).filter(l => l[0] === N).map(l => fmt(l[1])).join(' ');
+function parcaYaz(i) {
+  pI = i; parca = parcalar[i] ? parcalar[i].t : full; shown = 0; typing = true; els.text.textContent = '';
+  els.dlg.classList.toggle('parcali', parcalar.length > 1);
+}
 function showLine() {
   const [k, t] = lines[lineI];
   gorselSatir(lines[lineI], fmt(t), S.node);   // GÖRSEL ANLATIM KANCASI: anlatılan nesne/olay ekranda insert olarak belirir (src/gorsel/)
@@ -102,7 +123,8 @@ function showLine() {
   // Telefon açıkken karakter satırı mesaj balonu olur; altyazı şeridi yalnızca ilerleme çubuğunu gösterir.
   if (k !== N && telSatir(k, fmt(t), oncekiAnlati())) {
     anlaticiDur(); els.dlg.classList.add('telk'); S.speaker = null;
-    full = fmt(t); shown = full.length; typing = false; els.text.textContent = ''; ipucuYaz();
+    full = fmt(t); parcalar = [{ t: full, bas: 0, son: full.length }]; pZaman = [satirSure]; pI = 0; parca = full;
+    shown = full.length; typing = false; els.text.textContent = ''; ipucuYaz();
     satirGoster(null, full, S.node && S.node.mood); return;
   }
   els.dlg.classList.remove('telk');
@@ -112,11 +134,40 @@ function showLine() {
   if (k !== N) {
     const c = S.ep.cast[k], renk = '#' + c.renk.toString(16).padStart(6, '0');
     els.who.textContent = c.ad; els.who.className = ''; els.who.style.background = ''; els.who.style.color = ''; els.who.style.setProperty('--kc', lum(c.renk) > 60 ? renk : '#c9c1b4'); S.speaker = k; }
-  full = fmt(t); shown = 0; typing = true; els.text.textContent = ''; ipucuYaz();
+  full = fmt(t);
+  // altyazı parçaları (akıcı anlatımda): satırın süresi parçalara bölünür
+  parcalar = akiciMi() ? altyaziParcalari(full) : [{ t: full, bas: 0, son: full.length }];
+  pZaman = parcaZamanlari(parcalar, satirSure); satirSure = kalan = Math.max(satirSure, pZaman[pZaman.length - 1]);
+  parcaYaz(0); ipucuYaz();
   // Ağız: ses dosyası çalıyorsa sesin süresi/genliğiyle (anlatici.js okumaKonumu), yoksa daktilo hızıyla.
   if (k !== N && !sesli) { agizVar = true; agizHiz = konusmaHizi(full, ayar.hiz); }
   els.dlg.classList.toggle('anlati', k === N);
+  // Yönetmen: bu satırın çekimi (yakın, tepki, geniş, ara plan; konuşan değişince çoğu kez sert kesme)
+  const c = cekimSec([k, full], { sahnede: visibleCast(), adlar: adlarKucuk, onceki: cekimOnceki, anlatiSayac, ilk: lineI === 0 && kurulusOldu });
+  cekim(c); cekimOnceki = c; anlatiSayac = k === N ? anlatiSayac + 1 : 0;
   satirGoster(k === N ? null : k, full, S.node && S.node.mood);
+  tepkiBak(k);
+}
+
+// Araya girme: bu satırda tepki çipleri çıksın mı (yazarın koyduğu ya da kurallardan)
+function tepkiBak(k) {
+  tepkiAralik++;
+  if (k === N || ayar.tepki === false) return;
+  const n = S.node, kaynakI = lines.kaynak ? lines.kaynak[lineI] : lineI;
+  const ts = yazarTepkisi(n, kaynakI, k) || (akiciMi() ? tepkiSec(lines[lineI], { aralik: tepkiAralik, dugumde: tepkiDugumde, i: lineI, n: lines.length, sahnede: visibleCast().includes(k), tel: !!(n && n.tel), mood: n && n.mood }) : null);
+  if (!ts) return;
+  tepkiAralik = 0; tepkiDugumde++;
+  const n0 = S.node, i0 = lineI;
+  tepkiGoster(ts, TEPKI_SURE, s => {
+    if (!S.playing || S.node !== n0) return;
+    sesSatir(); tepkiIfade(k, s.ifade);
+    const once = { ...guven };
+    if (s.guven) { for (const g in s.guven) if (g in guven) guven[g] = Math.max(0, Math.min(5, guven[g] + s.guven[g])); iliskiBildir(once); }
+    else if (tepkiEtkisi(k, s.y, tepkiPuan, tepkiEtkilenen, guven)) iliskiBildir(once);
+    S.tepkiler = (S.tepkiler || 0) + 1;
+    // yazarın yazdığı kısa karşılık: hemen sonraki satır olur
+    if (s.cevap && lineI === i0) { lines.splice(lineI + 1, 0, [k, s.cevap]); if (lines.kaynak) lines.kaynak.splice(lineI + 1, 0, -1); }
+  });
 }
 
 const routeOf = n => n.route.find(r => cond(r[0]))[1];
@@ -136,6 +187,8 @@ export function goNode(id, acilis) {
   const set = n.set || ep.set, change = set !== currentSet() || !!n.bolum || !!acilis, ep0 = ep, onceki = S.node;
   const benim = ++gecis;          // daha yeni bir geçiş başlarsa bu iptal olur
   els.choices.classList.remove('on'); els.choices.textContent = ''; els.play.classList.remove('karar'); waitingChoice = false; S.kararAni = false; S.speaker = null;
+  tepkiKapat(true); if (kurulusBitir) { kurulusBitir = null; clearTimeout(kurT); busy = false; }
+  let kurSure = 0;
   const enter = () => {
     S.node = n; loadSet(set); setMood(n.mood); sesMekan(set, n.mood);
     stageCast((n.on || []).map(k => k.split('?')).filter(p => cond(p[1])).map(p => p[0]));
@@ -147,7 +200,10 @@ export function goNode(id, acilis) {
       els.play.classList.remove('on'); setTimeout(() => showEnd(id), 700); return;
     }
     if (n.son) completeEpisode(world, S.ei, flags, guven, S.k); else saveNode(id);
-    lines = (n.lines || []).filter(l => cond(l[2])); lineI = 0;
+    lines = (n.lines || []).filter(l => cond(l[2])); lineI = 0; lines.kaynak = lines.map((_, i) => i);
+    tepkiDugumde = 0; anlatiSayac = 0;
+    // Mekâna giriş: kuruluş planı (kamera mekânda gezinir, alt yazıda zaman), ilk altyazı biraz sonra gelir
+    kurulusOldu = change; kurSure = change && lines.length && akiciMi() ? kurulus(set, n.mood, zamanYazisi(lines)) : 0;
     if (!lines.length) { satirsiz(n); return; }
     if (!busy) { els.play.classList.add('on'); showLine(); }
   };
@@ -163,17 +219,28 @@ export function goNode(id, acilis) {
     if (S.node !== n) enter(); else if (lines.length) { els.play.classList.add('on'); showLine(); } else satirsiz(n);
   }, 12000);
   // Mekân en çok ~350 ms beklenir: hazır değilse sahne ruh hâli rengiyle başlar, mekân yüklenince belirir (stage.js).
-  const hazir = Promise.race([setHazirla(set, n.mood), new Promise(r => setTimeout(r, 350))]);
+  const hazir = Promise.race([Promise.all([setHazirla(set, n.mood), akiciMi() ? kurulusHazirla(set, n.mood) : null]), new Promise(r => setTimeout(r, 350))]);
   fadeThrough(acilis ? '' : n.bolum, () => {
     if (benim !== gecis) return null;
     if (!S.playing || S.ep !== ep0) return false;
     enter();
   }, acilis ? 80 : n.bolum ? 1000 : 40, ok => {
     busy = false;
-    if (ok && S.playing && S.node === n && !n.end) { if (lines.length) { els.play.classList.add('on'); showLine(); } else satirsiz(n); }
+    if (ok && S.playing && S.node === n && !n.end) { if (lines.length) ilkSatir(n, kurSure); else satirsiz(n); }
   }, acilis ? Promise.all([hazir, acilis]) : hazir);
 }
 
+// Kuruluş planı sürerken ilk altyazı bekler (son çeyreğinde gelir); dokunuş planı geçer.
+function ilkSatir(n, sure) {
+  if (!sure) { els.play.classList.add('on'); showLine(); return; }
+  busy = true; const benim = gecis;
+  kurulusBitir = () => {
+    kurulusBitir = null; clearTimeout(kurT); busy = false;
+    if (benim !== gecis || !S.playing || S.node !== n) return;
+    els.play.classList.add('on'); showLine();
+  };
+  kurT = setTimeout(() => { if (kurulusBitir) kurulusBitir(); }, sure * 1000 * 0.72);
+}
 // Düğümün gösterilecek satırı yok (bütün satırları koşullu ve hiçbiri tutmadı): bölüm sonuysa özet, kararı varsa
 // karar ekranı, yoksa sonraki düğüm. Önceden oyun burada görünmez bir #play ile dururdu.
 function satirsiz(n) {
@@ -185,17 +252,21 @@ function satirsiz(n) {
 
 export function advance() {
   const node = S.node;
+  if (kurulusBitir && S.playing) { sinemaBitir(); kurulusBitir(); return; }
   if (!S.playing || waitingChoice || busy || !node || node.end) return;
-  if (typing) { shown = full.length; telBitir(); return; }
+  if (typing) { shown = parca.length; telBitir(); return; }
   // Telefonda bekleyen mesajlar bir dokunuşla düşer; kuyruk bir nedenle boşalmazsa dokunuş yine de ilerletir.
   if (telMesgul()) { telBitir(); if (!telMesgul()) return; console.warn('Telefon kuyruğu boşalmadı, ilerleniyor'); }
+  // sıradaki altyazı parçası (satırın geri kalanı); seslendirilmiş satırda dokunuş eskisi gibi bütün satırı geçer
+  // (ses parçayla birlikte kesilemez: iki dokunuş gerekmesin)
+  if (pI < parcalar.length - 1 && !(sesli && anlaticiKonusuyor())) { const j = pI + 1; satirGecen = Math.max(satirGecen, pZaman[pI]); kalan = Math.max(0.8, satirSure - satirGecen); parcaYaz(j); return; }
   if (lineI < lines.length - 1) { lineI++; sesSatir(); showLine(); return; }
   if (node.son) { els.play.classList.remove('on'); S.speaker = null; showBolumSonu(); return; }
   if (!node.choices) { sesSatir(); goNode(node.next || routeOf(node)); return; }
   kararGoster(node);
 }
 function kararGoster(node) {
-  waitingChoice = true; S.kararAni = true; els.hint.textContent = ''; S.speaker = null; agizVar = false; cubukYaz(1);
+  waitingChoice = true; S.kararAni = true; els.hint.textContent = ''; S.speaker = null; agizVar = false; cubukYaz(1); tepkiKapat(true);
   els.dlg.classList.remove('telk'); telBitir();
   let secildi = false;
   // Koşulu tutan seçenek yoksa (yazım hatası) ilk seçenek gösterilir: karar ekranı asla boş kalmaz.
@@ -223,6 +294,8 @@ function kararGoster(node) {
 function enterPlay(w, ei) {
   const ep = episodesOf(w)[ei];
   S.world = w; S.ep = ep; S.ei = ei; S.playing = true; busy = false; S.node = null; loadCast(ep.cast); S.lookX = 0; telKapat(); acilisKapat();
+  adlarKucuk = {}; for (const k in ep.cast || {}) { const a = karakterAdlari(k, ep.cast[k].ad); if (a.length) adlarKucuk[k] = a; }
+  cekimOnceki = null; tepkiAralik = 99; tepkiPuan = {}; tepkiEtkilenen = new Set(); S.tepkiler = 0; tepkiKapat(true);
   for (const id of ['menu', 'end', 'bolumler', 'bolumSonu']) $(id).classList.remove('on');
   els.toMenu.style.display = ''; $('restart').style.display = ''; $('otoBtn').style.display = ''; otoDuraklat(false); defterGoster(w); anlaticiHazirla(w);
   els.topAd.textContent = w.ad; els.topTur.textContent = isSeason(w) ? w.tur + ' · Bölüm ' + ep.no : w.tur;
@@ -254,8 +327,8 @@ export function restartCurrent() {
 }
 
 // Menüye dönerken motoru durdurur.
-export function stopPlay() { telKapat(); anlaticiDur(); acilisKapat(); S.playing = false; S.speaker = null; S.node = null; busy = false; clearFade(); }
+export function stopPlay() { telKapat(); anlaticiDur(); acilisKapat(); tepkiKapat(true); if (kurulusBitir) { kurulusBitir = null; clearTimeout(kurT); } S.playing = false; S.speaker = null; S.node = null; busy = false; clearFade(); }
 
 export const isWaitingChoice = () => waitingChoice;
 export const currentEndKey = id => endKey(S.ei, id, S.world);
-export const debugState = () => ({ node: S.node, busy, waitingChoice, typing, lineI, n: lines.length, ei: S.ei, flags: [...flags], guven: { ...guven }, k: S.k });
+export const debugState = () => ({ node: S.node, busy, waitingChoice, typing, lineI, n: lines.length, pI, parcaN: parcalar.length, kurulus: !!kurulusBitir, tepkiler: S.tepkiler || 0, ei: S.ei, flags: [...flags], guven: { ...guven }, k: S.k });

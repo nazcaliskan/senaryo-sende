@@ -54,3 +54,15 @@ varsa telefon türleri gösterilmez (telefon ekranı zaten açık). Dakikada en 
 - Metindeki "ışıklar sönüyor", "elektrik kesildi", "yağmur başlıyor", "şimşek çakıyor", "hava kararıyor", "sabah oluyor" sahnenin
   ışığını o düğüm boyunca geçici olarak değiştirir.
 - Kapsam: `node scripts/gorsel-kapsam.mjs [hikâye id] [--ornek tur]` (kaç satır tetikliyor, bölüm başına kaç insert, en yoğun dakika).
+
+## Dizi gibi akış (kamera, altyazı parçaları, araya girme)
+Yazarın bir şey yapması gerekmez; motor kendisi yapar (`src/engine/yonetmen.js`, `src/engine/tepki.js`):
+- **Kuruluş planı:** düğüm yeni bir mekâna geçince kamera birkaç saniye mekânı gezer. Düğümün ilk anlatıcı cümlesi bir zaman
+  bildiriyorsa ("Saat dört yirmi.", "Sabah sekiz.", "Ertesi gün.") alt yazı olarak da görünür: sahneyi böyle açmak iyi olur.
+- **Çekimler:** konuşan yakın planda; anlatıcı sahnedeki bir karakteri adıyla anınca o karakter tepki çekiminde; salt betimle
+  açılan anlatıda kamera mekânda gezinir (ara plan). Karakteri adıyla anmak ("Kenan kravatını gevşetiyor") kamerayı ona çevirir.
+- **Altyazı parçaları:** uzun satır ekranda en çok ~2 satırlık parçalar hâlinde akar; yine de satırlar 1-3 cümle kalsın.
+- **Araya girme:** karakter satırlarında arada bir 2-3 kısa tepki çipi çıkar (tavır: "Hahaha!", "Sakin ol.", "(göz devir)").
+  İstenirse düğüme elle yazılır (satır: düğümün koşulu tutan satırları içindeki sıra; cevap: seçilince konuşanın kısa karşılığı):
+  `tepki: [{ satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme be!' }, { t: '(sus)', y: 0 }, { t: 'Komik değil.', y: -1 }] }]`
+  `y`: 1 sıcak, 0 nötr, -1 soğuk (aynı karaktere iki aynı yönlü tepki ilişkiyi bir puan oynatır); `guven: { kim: +1 }` doğrudan da verilebilir.
