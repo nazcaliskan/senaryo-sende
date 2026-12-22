@@ -20,6 +20,14 @@ export const bolum10 = {
       [N, 'Tolga Can’a bakıyor. Sonra denize. “Çünkü kediler kendi kararını verir” diyor. Hapşırıyor. “Sen hiçbir zaman kendi kararını vermedin.”'],
       [N, 'Dr. Ali karantinadan koşarak geliyor. Kucağında tilki yavrusu hâlâ. Lara arkasında, telefonu havada. Kayıtta.', 'kafes_bos_ara'],
       [N, 'Karşı yaka. Rumelifeneri. Bir kilometre. Bir ışık. Kırmızı. Beyaz.']],
+      next: 'j0b' },
+
+    j0b: { set: 'sariyer_sahil', mood: 'gece', on: ['tolga'], lines: [
+      [N, 'İskele. Tolga cebinden bir mendil çıkarıyor. Temiz olanı. Dizine bastırıyor. “Kedi tırmığından derin değil” diyor. “Ama kedi için tekneye atlayan ilk insansın. Tutanağa yazacağım. Hapşu.”', 'tekne_atla'],
+      [N, 'İskele. Sesin yok. Tolga cebinden bir pastil çıkarıyor. Ballı. “Antihistaminikle beraber alıyorum” diyor. “Sana lazım artık. Bütün Boğaz’a bağırdın.” Pastil dilinin üstünde eriyor.', 'tekne_bagir'],
+      [N, 'Tolga Can’ı arabanın arka koltuğuna oturtuyor. Kemerle. Can camdan denize bakıyor. Hiç konuşmuyor. Kolundaki altın saat duruyor. Dalga ıslatmış. Saat dokuzu on iki geçe durmuş.'],
+      [N, 'Can camı indiriyor. Sana bakıyor. “Kırmızı tekne” diyor. Sesi düz. “Nihat hep anlatırdı. Ben dinlemezdim. Kedi oraya gider. Hep oraya gider.”'],
+      [N, 'Can camı kapatıyor. Bir yeğenin tek doğru cümlesi. Tolga motoru çalıştırmıyor. Bekliyor. Herkes bir tekneye bakıyor. Karşı kıyıya geçecek bir tekneye.']],
       next: 'j1' },
 
     j1: { set: 'vapur_guverte', mood: 'gece', on: ['tolga'], lines: [
@@ -37,6 +45,15 @@ export const bolum10 = {
       ['fikriye', 'Kızlar bütün kıyıyı taradı. Kilyos’tan buraya. Bir kedi bulduk. Üç tane aslında. Hiçbiri Sultan değil. Ama üçü de aç. Onları da besledik.'],
       [N, 'Bir teyze arkadan bağırıyor: “Fikriye! Benim fenerim bitti!” Bir başkası: “Benimki de!” Teyzeler fenerlerini birbirine uzatıyor. Pil alışverişi. Gece yarısı. Rumelifeneri’nde.'],
       [N, 'Rıfat Usta da gelmiş. Teknesiyle. Adı “Fikriye.” Fikriye Teyze tekneye bakıyor. Bir şey demiyor. Rıfat Usta da demiyor. İkisi de feneri tutuyor. Aynı feneri.']],
+      next: 'j1y' },
+
+    j1y: { set: 'iskele', mood: 'gece', on: ['nihat'], lines: [
+      [N, 'Barınağın ucunda Hasan Reis’in ağ kulübesi. Kapı açık. İçeride bir soba yanıyor. Hasan Reis teyzelere çay dağıtıyor. Ağların üstünde oturuyorlar. Sabahlıklarıyla.'],
+      [N, 'Nihat Bey kulübenin önünde, sandalyesinde. Telefonunu çıkarıyor. Bir numara arıyor. Hoparlöre almıyor. Ama rüzgâr sesi taşıyor.', 'nihat_affet'],
+      [N, '“Hanımefendi. Ben Nihat. Size bir şey söyleyeceğim. Söz vermiştim. Fidye notunu ben yazdım.” Sonra susuyor. Telefonun öbür ucunda bir sessizlik. Uzun.', 'nihat_affet'],
+      [N, 'Nihat Bey telefonu kulağında tutuyor. Begüm Hanım’ın sesi çok alçak geliyor. Tek kelime duyuluyor. “Bekle.” Sonra arama kapanıyor. Nihat Bey telefona bakıyor. Neyi bekleyeceğini bilmiyor. Bekliyor.', 'nihat_affet'],
+      [N, 'Nihat Bey sandalyesinde dimdik. Ellerinde eldiven yok. Sargılı ayağı kasanın üstünde. Bir uşak, gece yarısı, bir balıkçı kulübesinin önünde. Kırk yıldır ilk defa çalışmıyor. Bekliyor sadece.', '!nihat_affet'],
+      [N, 'Hasan Reis Nihat Bey’e bir bardak çay uzatıyor. Nihat Bey alıyor. “Teşekkür ederim” diyor. Hasan Reis “Yedi yıl önce de bunu dedin” diyor. “Bu sefer kedi gelince ben de teşekkür edeceğim.”']],
       next: 'j2' },
 
     j2: { set: 'iskele', mood: 'gece', on: ['nihat', 'necmi', 'fikriye'], lines: [
@@ -63,6 +80,14 @@ export const bolum10 = {
       ['nihat', 'Balıkçı.'],
       [N, 'Sultan başını kaldırıyor. Nihat Bey’e bakıyor. Yedi yıl. Bir kâse. Bir tekne. Bir uşak. Sonra bir şey yapıyor, hiç yapmadığı bir şey. Teknenin altından çıkıyor. Nihat Bey’in turuncu sargılı ayağına sürünüyor.'],
       [N, 'Necmi kasketini çıkarıyor. Fikriye Teyze termosunu düşürüyor. Telefonun elinde. Lara yayında. Bir milyon kişi. Hepsi aynı anda susuyor.']],
+      next: 'j3b' },
+
+    j3b: { set: 'iskele', mood: 'safak', on: ['nihat', 'necmi'], lines: [
+      [N, 'Sultan Nihat Bey’in ayağının dibinde. Tüyleri ıslak, tuzlu, kumlu. Bir yerden bir yere bir kilometre yüzmüş bir kedi. Kraliyet değil şimdi. Bir sokak kedisi. Bir balıkçı.'],
+      [N, 'Yavaşça eğiliyorsun. İki parmak. Sağ kulağın arkası. Nihat Bey’in hastanede söylediği yer. Dokunuyorsun. Sultan gözlerini kapatıyor. Mırlıyor. Dalgaların sesinin altında.'],
+      [N, 'Ensesinde iki dikiş. Küçük, kötü atılmış. Çipin çıkarıldığı yer. Tuzlu suya rağmen temiz. Deniz yarayı yıkamış.'],
+      [N, 'Necmi kasketini göğsüne bastırıyor. “Bu limanın kedisi” diyor. “Hep söyledim.” Sesi titriyor. Bir kedi hırsızı ağlıyor. Kimse ona bakmıyor. Herkes kediye bakıyor.'],
+      [N, 'Nihat Bey ellerini uzatıyor. Eldivensiz. Sultan’ı kaldırmıyor. Sadece ellerini Sultan’ın iki yanına koyuyor. Isıtıyor. Bir kedi bir uşağın ellerinin arasında, şafakta, kendi doğduğu kıyıda.']],
       next: 'j4' },
 
     j4: { set: 'sariyer_sahil', on: ['begum', 'tolga', 'ali'], lines: [
