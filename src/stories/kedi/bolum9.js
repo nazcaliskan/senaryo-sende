@@ -105,6 +105,7 @@ export const bolum9 = {
     i1kb: { set: 'mahzen', mood: 'gergin', on: ['ali', 'lara'], lines: [
       [N, 'İçeride karanlık. Feneri açıyorsun. Kafesler. Yirmi. Otuz. Her birinde bir hayvan. Bir papağan. İki tilki. Bir Bengal kedisi. Bir kaplumbağa. Hepsi bir etiketle. “DXB.” “DOH.” “RUH.”'],
       [N, 'Dr. Ali kafeslere bakıyor. Yüzü bembeyaz. “Bunlar kaçak” diyor. “Hepsi. Bir şebeke. Sultan sadece biri.”'],
+      [N, 'Bir kafesin üstünde tanıdık bir etiket. İngilizce, tek kelime: “Gulf.” Beşiktaş’taki bodrumda gördüğün etiketin aynısı. Tolga’nın dosyası bu gece kalınlaşacak.', 'tavsan_ihbar'],
       [N, 'En köşede bir kafes. Büyük. Temiz. Bir ipek yastık. Bir porselen kâse, altın şeritli. Bir etiket: “DXB · VIP.” Kafes boş.'],
       [N, 'Dr. Ali kafesin tabanına elini koyuyor. “Sıcak” diyor. “Beş dakika. Belki on. Buradaydı.”'],
       [N, 'Kafesin tabanında bir şey. Küçük, metal, kanlı bir şey. Bir çip. Bir pirinç tanesi büyüklüğünde. Ensesinden çıkarılmış. Dr. Ali çipi alıyor. Bir cımbızla. Yüzü değişiyor. “Kötü bir veteriner” diyor. “Çok kötü.”'],

@@ -28,7 +28,7 @@ export const bolum7 = {
     g0a: { set: 'iskele', mood: 'safak', on: ['fikriye', 'begum'], tepki: [{ satir: 3, secenekler: [{ t: 'Kontes haklı!', y: 1, ifade: 'gulumse', cevap: 'Kontes hep haklıdır.' }, { t: '(köpeği sev)', y: 0 }, { t: 'Köpek ne bilsin?', y: -1, ifade: 'kizgin', cevap: 'Senden iyi bilir!' }] }], lines: [
       [N, 'İskelenin taşlarında üç köpek. Kontes, Bey, Ufaklık. Arkalarında Fikriye Teyze, bastonuyla, bir poşet ekmekle. Sabahın yedisinde. Kimse çağırmadı. Fikriye Teyze kimse çağırmadan gelir.'],
       [N, 'Kontes sandalın kenarını kokluyor. Uzun uzun. Sonra kâseyi. Sonra başını kaldırıp kuzeye bakıyor. Boğaz’ın ağzına. Bir kere havlıyor. Kısa. Bir rapor gibi.'],
-      [N, 'Fikriye Teyze kâseyi eline alıyor. Kâsenin dibinde ıslak, yeşil bir şey. Yosun. Parmağıyla siliyor. “Bu yosun buranın değil” diyor. “Buranın yosunu kahverengidir. Bu yeşil. Kuzeyin yosunu. Fenerlerin.”'],
+      [N, 'Fikriye Teyze kâseyi eline alıyor. Kâsenin dibinde ıslak, yeşil bir şey. Yosun. Parmağıyla ovuyor. “Bu yosun buranın değil” diyor. “Bizim iskelenin yosunu ince, saç gibi. Bu kalın. Kıvırcık. Dalga yemiş taşın yosunu. Kuzeyin. Fenerlerin.”'],
       ['fikriye', 'Kırk yıl Rıfat’ın teknesini ben temizledim. Yosundan anlarım. Bu sandal gece Boğaz’ın ağzına gitmiş, gelmiş. Kürekle. Yaşlı bir kolla.'],
       [N, 'Begüm Hanım iskelenin başında duruyor. Sabahlığıyla. Fikriye Teyze’ye bakıyor. Fikriye Teyze de ona. İki kadın, kırk yıldır aynı kıyıda, ilk defa göz göze.'],
       [N, '“Çay içer misiniz?” diyor Begüm Hanım. Fikriye Teyze bastonuna yaslanıyor. “Demlemeyi biliyor musun?” Begüm Hanım bir an susuyor. “Hayır.” Fikriye Teyze gülüyor. Dişsiz bir yerden. “Ben demlerim” diyor. “Sen bardakları bul.”'],

@@ -8,6 +8,8 @@ import { N } from '../_ortak.js';
 //   kamera_kopya / kamera_izle         balıkçının kamerası (kopya: delil kamera)
 //   mama_fis / mama_gec                Nişantaşı'ndaki mama dükkânı (fis: delil mama)
 //   nihat_sor / nihat_izle             gece mutfakta Nihat Bey
+//   tavsan_al / tavsan_ihbar           Beşiktaş bodrumundaki 'ikiz' tavşan: al (4'te barınakta) / Tolga'ya ihbar ('Gulf' etiketli kafes; 9'da karantinada döner)
+// İpuçları (yeni): Rumelikavağı'ndaki emekli hemşire cuma 03.30 ışıksız botu kuzeye giderken gördü, iki heceli miyav; Emre: 'sıcak yerde bozulur mu' (soğuk taş ev/mahzen).
 
 export const cast = {};
 
@@ -38,6 +40,14 @@ export const bolum3 = {
       ['fikriye', 'Kedi doğduğu yeri unutmaz. Yolunu kaybederse oraya döner. Bunu Nihat da bilir. Begüm bilmez.', 'fikriye_soz'],
       [N, 'Telefonuna bir sesli mesaj. Gruptan bir teyze. Rumelifeneri’nden. Rüzgârlı. “Bakıcı, Fikriye küs ama ben söyleyeyim. Sultan yedi yıl önce burada bulundu. Kırmızı teknenin altında. Kedi doğduğu yere döner. Aklında olsun.”', 'fikriye_gec'],
       [N, 'Kırmızı bir tekne. Rumelifeneri. Bir kıyı. Aklına not ediyorsun. Bir gün lazım olabilir.']],
+      next: 'c0d' },
+
+    c0d: { set: 'sariyer_sahil', on: ['fikriye?fikriye_soz'], lines: [
+      [N, 'Grup yeniden canlanıyor. Bir teyze grubun kurallarını atıyor. Sabitlenmiş mesaj. Fikriye Teyze yazmış, büyük harflerle.'],
+      [N, '“KURAL 1: KEDİ FOTOĞRAFI DIŞINDA FOTOĞRAF YOK. KURAL 2: GÜNAYDIN ÇİÇEĞİ YOK. KURAL 3: SİYASET YOK. KURAL 4: MAMAYI PAYLAŞ, DEDİKODUYU PAYLAŞMA.” Altında bir satır daha: “Kural 4 hafta sonları geçerli değil.”'],
+      [N, 'Bugün hafta sonu. Grup dakikada kırk mesaj. Biri komşusunun kedisini kıskanıyor. Biri damadının kediyi sevmediğini anlatıyor. Biri bir gül fotoğrafı atıyor. “Kural 2!” diye on teyze aynı anda yazıyor.'],
+      [N, 'Fikriye Teyze telefonunu ters çeviriyor. “Kırk yıl öğretmenlik yaptım” diyor. “Bu grup ilk sınıfımdan zor.” Sonra telefonu yeniden çeviriyor. Gül fotoğrafını atan teyzeyi gruptan çıkarıyor. Sonra geri ekliyor. “Kardeşimdir” diyor. “Mecbur.”', 'fikriye_soz'],
+      [N, 'Grupta bir sesli mesaj. Fikriye Teyze’nin sesi. Kısık ama net. “Bakıcıyı ekledim. Herkes ona yardım edecek. Etmeyeni çıkarırım. Kardeşimi bile.” Altına yirmi tane dua eden el.', 'fikriye_gec']],
       next: 'c1' },
 
     c1: { set: 'sokak', on: [], lines: [
@@ -46,6 +56,14 @@ export const bolum3 = {
       [N, 'Emirgan. Balkon. Bulut. Bulut’un sahibi seni içeri çağırıyor. Bir çay. Bulut’un albümü. Bulut bebekken. Bulut ilk doğum gününde. Kırk dakika.'],
       [N, 'Rumelikavağı. Kaniş. Kanişin sahibi “kedi değil ama Sultan’ı sever” diyor. “Bir kere Instagram’da beğendi. Kanişim. Benim hesabımdan.”'],
       [N, 'Öğlen. Bir dolmuş. Sarıyer’e. Dolmuşta bir teyze telefonuna bakıyor. Gruptaki. Seni tanıyor. “Bakıcı! Bulut’u gördün mü? Benim fotoğrafımdı o!” Dolmuş şoförü dönüp bakıyor. “Kedi mi arıyorsunuz? Benim de kedim kayıp. Üç yıl oldu.”']],
+      next: 'c1a' },
+
+    c1a: { set: 'sokak', on: [], lines: [
+      [N, 'Rumelikavağı. Kanişin sahibi seni bırakmıyor. Bir bahçe kapısı, bir sardunya, bir çay. Kadın emekli bir hemşire. Gece nöbetlerinden kalma bir uykusuzluk. “Otuz yıl uyumadım” diyor. “Şimdi de uyuyamıyorum.”'],
+      [N, 'Kaniş kucağında. Adı Prenses. Prenses bir köpek ama kendini kedi sanıyor. Kadın öyle diyor. Prenses tırmalıyor, mırlamaya çalışıyor, olmuyor. Hırıltı gibi bir ses çıkıyor.'],
+      [N, '“Cuma gecesi” diyor kadın. “Fırtına. Saat üç buçuk gibi. Pencereden baktım. Bir bot geçti. Işıksız. Kuzeye gidiyordu. Bu havada kim ışıksız gider?”'],
+      [N, 'Kadın çayını karıştırıyor. “Bir de bir ses duydum” diyor. “Rüzgârın içinde. Bir miyav. İki heceliydi. Mi, yav. Prenses de duydu. Prenses kalktı, pencereye gitti. Prenses hayatında ilk defa havladı.”'],
+      [N, 'Prenses sana bakıyor. Kuyruğunu sallamıyor. Mırlamaya çalışıyor yine. Kadın onu seviyor. “Kendini kedi sanıyor” diyor yine. “Belki de kedilerin kendini ne sandığını biz bilmiyoruz.”']],
       next: 'c1b' },
 
     c1b: { set: 'sokak', on: [], lines: [
@@ -53,8 +71,20 @@ export const bolum3 = {
       [N, 'İlandaki adresi arıyorsun. Bir adam açıyor. Sesi uykulu. “İkiz duruyor” diyor. “Gel gör. Beşiktaş. Çarşının arkası.”'],
       [N, 'Beşiktaş. Çarşının arkası. Bir apartman. Bodrum katı. Adam kapıyı açıyor. Atletli, terlikli. Kucağında beyaz, uzun tüylü bir şey. Kulakları uzun. Çok uzun.'],
       [N, 'Bir tavşan. Beyaz, Ankara tavşanı. Bir gözü kırmızı, öbürü de kırmızı. Burnu kıpırdıyor. Adam tavşanı sana uzatıyor. “Sultan’ın ikizi” diyor. “Fotoğrafta kedi gibi duruyor.”'],
-      [N, 'Tavşan sana bakıyor. Sen tavşana. Adam bekliyor. “Bin beş yüz” diyor. “Sana özel.” Kapıyı kapatıyorsun. Arkadan sesi geliyor: “Bin!”'],
-      [N, 'Gruba yazıyorsun: “Tavşan.” Grup susuyor. Sonra Fikriye Teyze: “Beşiktaş’ta her şey Sultan’ın ikizi. Geçen sene bir kaz da ikiziydi.”']],
+      [N, 'Gruba yazıyorsun: “Tavşan.” Grup susuyor. Sonra Fikriye Teyze: “Beşiktaş’ta her şey Sultan’ın ikizi. Geçen sene bir kaz da ikiziydi.”'],
+      [N, 'Adamın arkasında, bodrumun içinde, kafesler. Üst üste. Bir kirpi. İki muhabbet kuşu. Bir de üstünde bir etiket olan boş bir kafes. Etiket İngilizce: “Gulf.” Adam kapıyı biraz daha kapatıyor.'],
+      [N, 'Tavşan sana bakıyor. Sen tavşana. Adam bekliyor. “Bin beş yüz” diyor. “Sana özel.” Tavşanın burnu kıpır kıpır. Bir bodrumun nemli havasında, bir kafeste, bir ikiz olmadan.']],
+      ipucu: 'Bir tavşanı kurtarmak bir hayvanı kurtarır; bir bodrumu ihbar etmek belki daha fazlasını. İkisi aynı anda olmuyor.',
+      choices: [
+        { t: 'Pazarlık et. Tavşanı al. Bin liraya.', to: 'c1c', set: 'tavsan_al', guven: { takip: +1 } },
+        { t: 'Kapıyı kapat. Tolga’ya yaz: “Beşiktaş’ta kaçak hayvan bodrumu.”', to: 'c1c', set: 'tavsan_ihbar', guven: { tolga: +1 } }] },
+
+    c1c: { set: 'sokak', on: [], lines: [
+      [N, '“Bin” diyorsun. Adam “Bin iki yüz” diyor. “Bin” diyorsun. Adam iç çekiyor. Tavşan kucağında. Bir karton kutuda. Kutunun üstünde “Muz” yazıyor. Beşiktaş çarşısında herkes kutuya bakıyor.', 'tavsan_al'],
+      [N, 'Dolmuşta tavşan kutudan başını çıkarıyor. Bir teyze görüyor. “Sultan bu mu?” diyor. “Hayır” diyorsun. “Sultan’ın ikizi.” Teyze ikna oluyor. Gruba yazıyor. Grup bir dakikalığına karışıyor.', 'tavsan_al'],
+      [N, 'Tolga’ya mesaj. Konum. Bir fotoğraf, kapının aralığından: kafesler, “Gulf” etiketi. Cevap üç dakikada geliyor: “Dosyayı açtım. Kaçak hayvan. Bir şube arkadaşım bakacak. Sen o bodruma bir daha girme. Hapşu.”', 'tavsan_ihbar'],
+      [N, 'Kapının arkasından adamın sesi geliyor: “Sekiz yüz!” Sonra sessizlik. Sonra bir sürgü sesi. Tavşan bir kafeste kalıyor. Bir günlüğüne. Belki iki.', 'tavsan_ihbar'],
+      [N, 'Beşiktaş iskelesi. Martılar, simitçiler, vapur düdükleri. Telefonda grup yine hareketli. Biri Sarıyer’den yazıyor: “Bakıcı gelsin, iskelede balıkçı amca bir şey anlatıyor.”']],
       next: 'c1x' },
 
     c1x: { set: 'sariyer_sahil', on: [], lines: [
@@ -90,6 +120,14 @@ export const bolum3 = {
       [N, 'Kahvehanedeki balıkçılardan biri tavlayı bırakıyor. “Necmi’nin bir minibüsü var” diyor. “İçinde kafesler. Kedileri sahnelere kiralar. Dizilere, reklamlara, düğünlere. Bir kedi bir gün, bin lira.”'],
       [N, 'Bir başka balıkçı ekliyor: “Necmi kediye kötü bakmaz ama. Kendi yemez, kediye yedirir. Hırsız ama kedi hırsızı. Ayrı bir kategori.”'],
       [N, 'Kartviziti panodan alıyorsun. Arkasında bir telefon numarası. Bir de kurşun kalemle yazılmış bir adres yarısı. “Bahçeköy, barınak yolu...” Gerisi silinmiş.']],
+      next: 'c2d' },
+
+    c2d: { set: 'sokak', on: [], lines: [
+      [N, 'Sarıyer’den Nişantaşı’na otobüs. Arka koltuk. Telefon çalıyor. Lara. Görüntülü. Lara bir kuaförde, başında folyolar. Lady Fıstık kucağında, onun da başında bir fiyonk.'],
+      [N, '“Bir şey öğrendim” diyor Lara. “Sultan’ın hesabının şifresi kimde? Begüm Hanım’da değil. Dün gece hesaba bir yerden giriş yapılmış. Kilyos. Benim bir takipçim bilişimci, söyledi. Şimdi beni bırakmıyor, evlenelim diyor.”', 'lara_ortak'],
+      [N, '“Kapak fotoğrafı ne zaman çıkıyor?” diyor Lara. Gözleri kısık. “Sanat dedin. Sultan iyi dedin. Üç gündür tek paylaşım yok. Ben sanattan anlarım, bu sanat değil.” Kuaför arkadan saçını çekiyor. Lara bağırıyor. Bağlantı kopuyor.', 'lara_sus'],
+      [N, 'Otobüste yanındaki çocuk ekrana bakıyormuş. “Lady Fıstık!” diyor. Annesi çocuğu çekiyor. Sonra kendisi bakıyor. “Gerçekten Lady Fıstık mıydı?” diyor. Bir otobüs dolusu insan Lady Fıstık’ı konuşuyor. Sultan’ı değil.'],
+      [N, 'Otobüs Maslak’tan aşağı iniyor. Gökdelenler, trafik, bir korna orkestrası. Telefonunda kahvehaneden aldığın kartviziti çevirip duruyorsun. Pembe. Kedi silueti. “Pire Necmi · Kiralık Kedi · Her Çekime.” Numarayı arayacak mısın? Daha değil.']],
       next: 'c3' },
 
     c3: { set: 'sokak', on: [], lines: [
@@ -109,13 +147,22 @@ export const bolum3 = {
       [N, 'Emre ekran görüntüsünü sana gönderiyor. “Begüm Hanım’ın uşağı değil mi bu?” diyor. “Bazen onunla gelir. Hiç konuşmaz. Bir kere bana bir lokum verdi. Altın kaplı kutuda.”', 'mama_fis'],
       [N, 'Bir kutu alıyorsun. Yüz yirmi lira. Emre poşetliyor. “Sultan dönünce ilk bunu yesin” diyor. “İkinci kâseden. O birinciyi hep yere atar.” Herkes Sultan’ın protokolünü biliyor.', 'mama_gec'],
       [N, 'Nişantaşı’ndan dolmuşla Sarıyer’e. Akşam olmuş. Boğaz’ın ışıkları. Telefonda Sultan’ın hesabı. Yeni bir paylaşım yok. Ama bir hikâye. Siyah. Üstünde bir yazı: “Gün 2.”']],
+      next: 'c3c' },
+
+    c3c: { set: 'sokak', on: [], lines: [
+      [N, 'Emre seni kapıya kadar geçiriyor. Vitrinde bir menü. Kediler için. “Pazartesi: somon tartar. Salı: ton balığı mus. Çarşamba: tavuk, ama organik.” En altta: “Pazar: anneler günü, mama hediyeli.”'],
+      [N, '“Bunu kim alıyor?” diyorsun. Emre gülüyor. “Herkes” diyor. “Nişantaşı’nda insanlar kendileri simit yer, kedileri somon. Ben de Mardin’den geldim, kedilere somon satıyorum. Annem bilse ağlar.”'],
+      [N, 'Emre bir an duruyor. “Ama o yaşlı bey” diyor, “farklıydı. Kendisi için hiçbir şey almadı. Altı kutu, nakit. Bir de sordu: ‘Bu mama sıcak bir yerde bozulur mu?’ Ben dedim, bozulmaz. Ama soğuk yerde de saklanmaz. Neden sordu bilmiyorum.”'],
+      [N, 'Soğuk bir yer. Bir mahzen. Bir bodrum. Bir taş ev. Aklına not ediyorsun. Emre bir kutu daha uzatıyor. “Hediye” diyor. “Sultan için. Döndüğünde. Bir de bizim dükkânın fotoğrafını paylaşsın. Takipçi lazım.”']],
       next: 'c3x' },
 
     c3x: { set: 'sokak', mood: 'gece', on: [], lines: [
       [N, 'Nişantaşı’ndan dönüş. Akşam trafiği. Bir otobüs, bir metro, bir dolmuş. Üç vasıta. Bir saat kırk dakika.'],
       [N, 'Dolmuşta telefonunu açıyorsun. Sultan’ın hesabı. Bir hikâye daha. Siyah ekran. Bir yazı: “Gün 2. Mama güzel.” Mama güzel.'],
       [N, 'Kaçıranlar Sultan’ın mamasını biliyor. Japon. Nişantaşı’ndan. Yaşlı bir bey. Eldivenli.'],
-      [N, 'Dolmuş Emirgan’da duruyor. Camdan bir balkon. Bulut. İran kedisi. Sabahki. Seni görüyor. Mavi gözleriyle. Bulut’un sahibi balkonda el sallıyor. Sen de sallıyorsun. Bir şehir, bir kedi ağı, bir gece.']],
+      [N, 'Dolmuş Emirgan’da duruyor. Camdan bir balkon. Bulut. İran kedisi. Sabahki. Seni görüyor. Mavi gözleriyle. Bulut’un sahibi balkonda el sallıyor. Sen de sallıyorsun. Bir şehir, bir kedi ağı, bir gece.'],
+      [N, 'Dolmuşun şoförü radyoyu açıyor. Bir dinleyici programı. Bir kadın arıyor: “Kedim üç gündür yemek yemiyor, Sultan için üzülüyor.” Sunucu ciddi ciddi cevap veriyor. Dolmuşta kimse gülmüyor. Herkes Sultan için üzülüyor.'],
+      [N, 'Telefonuna bir bildirim. Takipçi sayısı. Sultan’ın hesabı. Bir günde yüz bin kişi daha. Kayıp bir kedi, bulunmuş bir kediden daha çok takip ediliyor. Bu şehirde.']],
       next: 'c3y' },
 
     c3y: { set: 'yali', mood: 'gece', on: ['nihat', 'begum'], tepki: [{ satir: 3, secenekler: [{ t: 'Gelmeniz iyi olur.', y: 1, ifade: 'gulumse', cevap: 'Değil mi? Ben de öyle düşünüyorum.' }, { t: '(Nihat’a bak)', y: 0 }, { t: 'Defile ne olacak?', y: -1, ifade: 'kizgin', cevap: 'Defile beklesin! Kedim bekleyemez!' }] }], lines: [
@@ -125,6 +172,14 @@ export const bolum3 = {
       ['begum', 'Geliyorum. Defileyi bıraktım. Yarın öğlen İstanbul’dayım. Kimseye söyleme. Basın havalimanında bekler. Basın hep bekler.'],
       [N, 'Nihat Bey arkanda. Bir an duruyor. Sonra “Hanımefendinin odasını hazırlayayım” diyor. Merdivene yürüyor. Merdivenin başında duruyor. Bir eli tırabzanda. Bir süre fazla.'],
       ['begum', 'Nihat. Yedi yıl önce onu sen buldun. Şimdi de bul. Lütfen.']],
+      next: 'c3z' },
+
+    c3z: { set: 'yali', mood: 'gece', on: ['nihat'], tepki: [{ satir: 3, secenekler: [{ t: 'Madde 17 efsane.', y: 1, ifade: 'gulumse', cevap: 'Sultan Bey de öyle düşünür.' }, { t: '(listeyi oku)', y: 0 }, { t: 'Bu liste çok fazla.', y: -1, ifade: 'kizgin', cevap: 'Kırk madde azdır.' }] }], lines: [
+      [N, 'Sultan’ın odası. Yalının en güzel odası. Boğaz’a bakan iki pencere. Bir kedi yatağı, kadife, bir kraliçe yatağı kadar. Duvarda çerçeveli bir kâğıt. Kırk madde.'],
+      [N, 'Okuyorsun. “Madde 12: Sultan Bey’in önünde başka bir kedinin adı anılmaz.” “Madde 17: Sultan Bey cuma akşamları klasik müzik dinler. Mozart. Bach değil.” “Madde 23: Sultan Bey’e bakıcı bakar, bakıcı Sultan Bey’e bakmaz. Göz teması Sultan Bey’in tercihidir.”'],
+      [N, 'Nihat Bey kapıda. Elinde bir fırça. Kadife yatağı fırçalıyor. Boş yatağı. Her akşam olduğu gibi. Kırk madde arasında yazmayan bir madde.'],
+      ['nihat', 'Madde 17’yi ben ekledim. Hanımefendi bilmez. Sultan Bey Bach dinleyince huzursuzlanıyordu. Ben fark ettim. Hanımefendi Bach sever. Ama Sultan Bey için Mozart.'],
+      [N, 'Nihat Bey fırçayı bırakıyor. Yatağın üstünde beyaz bir tüy. Alıyor. Bir mendile koyuyor. Mendili göğüs cebine. Kalbin üstüne. Bir şey demeden.']],
       next: 'c4' },
 
     c4: { set: 'yali', mood: 'gece', on: ['nihat'], lines: [

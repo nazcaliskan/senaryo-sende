@@ -159,7 +159,7 @@ export const bolum8 = {
     h3e: { set: 'sariyer_sahil', on: ['fikriye'], lines: [
       [N, 'Fikriye Teyze telefonunu çıkarıyor. Grup. “Sarıyer Kedi Gönüllüleri.” Dört yüz on iki üye. Sesli mesaj basıyor. Telefonu ağzına çok yakın tutuyor. Bağırıyor.'],
       [N, '“Yoklama! Kilyos!” Cevaplar yağıyor. “Saadet burada, gözlüğüm takılı!” “Garipçe, Nermin, iki fener, bir termos.” “Rumelifeneri, Hasan Reis’in kulübesinin önü, ben ve kızım ve kızımın kaynanası.”'],
-      [N, 'Bir mesaj daha. Bir erkek sesi. “Teyze ben Emre. Neko Kafe. Fenerim yok. Ama kafenin bütün mumlarını getiriyorum. Yetmiş iki tane.” Fikriye Teyze başını sallıyor. “Yetmiş iki” diyor. “Hesabı tuttu.”'],
+      [N, 'Bir mesaj daha. Bir erkek sesi. “Teyze ben Emre. Nişantaşı’ndaki Neko, mama dükkânı. Fenerim yok. Ama dükkânın vitrinindeki bütün mumları getiriyorum. Yetmiş iki tane.” Fikriye Teyze başını sallıyor. “Yetmiş iki” diyor. “Hesabı tuttu.”'],
       [N, 'Fikriye Teyze telefonu cebine koyuyor. Tek kulaklı kedi ayaklarının dibinde. Fikriye Teyze ona bakıyor. “Sen de gelir misin?” Tek kulaklı yürüyüp gidiyor. “Gelmez” diyor Fikriye Teyze. “Ama nöbet tutar. Benim kediler böyledir.”']],
       next: 'h3d' },
 
