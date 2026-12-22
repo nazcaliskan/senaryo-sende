@@ -47,7 +47,7 @@ export const bolum9 = {
       [N, 'Araba kalkıyor. Kuzeye. Anadolu Feneri yoluna. Tolga arkandan yetişiyor, nefes nefese. “Plaka?” Söylüyorsun. Tolga telefonunu çıkarıyor. Bir taksi. İkiniz arkasından.', 'canta_takip'],
       [N, 'Tolga kasketliyi takip ediyor. Sen vapurdasın. Vapur dönüş seferine hazırlanıyor. Lara’yı arıyorsun. Lara “beş dakika” diyor. “Kavak’tayım zaten. Karantinadan dönüyorum. Haberler kötü.” Lara’nın arabası iskeleye geliyor. Pembe. Biniyorsun.', 'canta_birak'],
       [N, 'Telefon. Dr. Ali. Karantinadan. Sesi kısık. “Burada değil. Sultan burada değil. Kafes boş. Ama sıcak. Az önce buradaymış.”', 'canta_birak']],
-      next: 'i1x' },
+      next: 'i1w' },
 
     i1k: { set: 'sokak', mood: 'gece', on: ['lara', 'ali'], lines: [
       [N, 'Lara’nın arabası. Pembe. Köprü. Avrupa’dan Asya’ya. Trafik. Lara kornaya basıyor. Lady Fıstık arka koltukta, taşıma çantasında. Dr. Ali yanında, veteriner çantası kucağında.'],
@@ -83,6 +83,15 @@ export const bolum9 = {
       choices: [
         { t: 'Lara’ya: “Bu hayvanları fotoğrafla, Tolga’ya gönder.” Sen dışarı koş.', to: 'i1z', set: 'kafes_bos_cik', guven: { takip: +1 } },
         { t: 'Kafesleri açmaya başla. Dr. Ali’yle. Bir kafes, bir kafes daha.', to: 'i1z', set: 'kafes_bos_ara', guven: { ali: +2 } }] },
+
+    i1w: { set: 'sokak', mood: 'gece', on: ['tolga?canta_takip', 'lara?canta_birak'], lines: [
+      [N, 'Taksi. Şoför genç. Aynada sana bakıyor. “Siz Sultan’ın bakıcısı değil misiniz?” diyor. “Annem gruptan. Şu an Garipçe’de, elinde fener. Babam kızıyor, annem dinlemiyor.”', 'canta_takip'],
+      [N, 'Tolga öne eğiliyor. “Öndeki arabayı kaybetme” diyor. Şoför gülüyor. “Abi, bu yolda kaybolacak yer yok. Tek yol. Ya denize gidersin ya ormana.” Gaza basıyor.', 'canta_takip'],
+      [N, 'Pembe araba. Lara direksiyonda. Lady Fıstık arka koltukta, K9 yelekli. Telefonundan Tolga’nın konumu bir mavi nokta. Kuzeye kayıyor.', 'canta_birak'],
+      [N, 'Lara bir viraj alıyor. Lastikler bağırıyor. “Ehliyetimi bir kediyi kurtarırken kaybedersem” diyor, “hikâyemde bunu da anlatırım.”', 'canta_birak'],
+      [N, 'Telefonunda Begüm Hanım’ın mesajı. “Çanta alındı mı?” Yazıyorsun: “Alındı.” Üç nokta. Bir dakika. Sonra: “Tasmayı gördü mü?” Ne yazacağını bilmiyorsun. “Gördü” yazıyorsun.'],
+      [N, 'Begüm Hanım’ın son mesajı. Bir kalp değil. Bir kedi değil. Bir kelime: “İyi.”']],
+      next: 'i1x' },
 
     i1x: { set: 'sokak', mood: 'gece', on: ['lara', 'tolga'], lines: [
       [N, 'Poyrazköy yolu. Karanlık. Farlar ağaçları yalıyor. Bir tilki yolun ortasında. Fren. Tilki bakıyor. Geçiyor.'],

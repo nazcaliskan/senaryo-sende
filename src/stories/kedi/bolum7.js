@@ -38,6 +38,14 @@ export const bolum7 = {
       ['begum', 'Bu peruğu 1989’da Viyana’da taktım. Bir operada. Kocam beni tanımadı, yanıma oturdu, flört etti. Sonra evlendik. Yani yine.'],
       [N, 'Peruğu takıyorsun. Aynada bir yabancı. Kızıl, kıvırcık, biraz dramatik. Begüm Hanım bir gözlük ekliyor. Mor çerçeve. “Mükemmel” diyor. “Bir kedi jürisi gibi.”'],
       [N, 'Kapının yanında Nihat Bey’in sandalyesi. Boş. Kırk yıldır her sabah o sandalyede ayakkabılarını bağlardı. Begüm Hanım sandalyeye bakıyor. Peruğu düzeltiyor. Senin değil, kendi saçını.']],
+      next: 'g0y' },
+
+    g0y: { set: 'sokak', on: [], lines: [
+      [N, 'Taksi. Kızıl peruk, mor gözlük. Taksici aynadan bakıyor. Bir kere. İki kere. Üçüncüde soruyor: “Opera mı? Harbiye’de konser mi var?”'],
+      [N, 'Kedi şovu diyorsun. Taksici başını sallıyor. Anlamış gibi. “Benim kayınvalidem de kedi sever” diyor. “Kırk kedisi var. Sarıyer’de. Fikriye Hanım. Tanır mısınız?”'],
+      [N, 'Taksici Fikriye Teyze’nin damadı çıkıyor. Bu şehirde her yol bir teyzeye çıkıyor. Taksimetreyi kapatıyor. “Kayınvalidem duysa beni eve almaz” diyor. “Bakıcıdan para almışım diye.”'],
+      [N, 'Harbiye. Taksi duruyor. Taksici bir şey uzatıyor. Bir kurabiye. Kâğıda sarılı. “Kayınvalidem sabah verdi” diyor. “Bakıcı binerse ver dedi. Nereden bildi, bilmiyorum.”'],
+      [N, 'Kurabiye kedi şeklinde. Bir gözüne kuru üzüm, bir gözüne kayısı. Mavi ve kehribar olmuyor. Ama olmaya çalışmış.']],
       next: 'g1' },
 
     g1: { set: 'sokak', on: ['lara'], lines: [
