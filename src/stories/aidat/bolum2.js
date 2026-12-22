@@ -67,6 +67,31 @@ export const bolum2 = {
       ['nalan', 'Kapıyı kim açtı? Anahtarı kimde var bu kapının?'],
       ['remzi', 'Necdet Bey’de var bir anahtar komiserim. Bir de... bir tane daha vardı, bilmiyorum kimde. Ben sorardım, Necdet Bey “sende değil, merak etme” derdi.'],
       [N, 'Necdet Bey’in anahtarlığı aşağıda, cesedin cebinde. Komiser Nalan bunu not ediyor. İkinci anahtar. Mesajdaki cümle. Defterine yazıyor ya da yazmıyor, sakızı ritmini değiştiriyor.']],
+      next: 'b1c' },
+
+    b1c: { set: 'apartman', on: ['nalan', 'hulusi'], lines: [
+      [N, 'Olay yeri ekibi geliyor. Beyaz tulumlar, çantalar, bir fotoğraf makinesi. Lobi bir anda bir dizi setine dönüyor. Apartmanın sakinleri pijamalarıyla merdivende, basamak basamak dizilmiş, bir tribün gibi.'],
+      [N, 'Gülseren Hanım’ın kedileri olay yeri ekibinin çantalarını kokluyor. Bir tanesi bir çantanın içine giriyor. Polis memuru kediyi çıkarıyor, kedi tıslıyor, memur geri çekiliyor. Gülseren Hanım pencereden “Türkan! Gel buraya!” diye bağırıyor. Türkan gelmiyor.'],
+      [N, 'Kapıdan Emlakçı Hulusi giriyor. Saat sekiz buçuk. Kimse çağırmadı. Haber nasıl ulaştı, bilinmiyor. Hulusi’ye her haber ulaşır. Elinde bir simit, ağzında yarısı.'],
+      ['hulusi', 'Komiserim, kolay gelsin. Ben bu apartmanın emlakçısıyım. Bir sorum var. Bu olay... yani bu vefat... kayıtlara “kaza” diye mi geçecek? Daire değerleri için soruyorum. Cinayet olursa yüzde yirmi düşer.'],
+      ['nalan', 'Siz kimsiniz?'],
+      ['hulusi', 'Hulusi. Emlak. Moda’nın yarısı benden. Diğer yarısı da bir gün benden olacak.'],
+      [N, 'Komiser Nalan sakızını bir kere daha çiğniyor. Yavaşça. Hulusi’yi baştan aşağı süzüyor. “Hulusi Bey” diyor. “Bir adam öldü. Siz yüzde yirmi diyorsunuz.” Hulusi geri adım atıyor. “Başımız sağ olsun” diyor. “Tabii. Ama yüzde yirmi.”'],
+      ['nalan', 'Merdivene çıkın. Ötekilerin yanına. Sizinle de konuşacağım. Dün gece neredeydiniz?'],
+      ['hulusi', 'Ben mi? Ben evdeydim. Karımla. Karım şahit. Karım her şeye şahit. Otuz yıldır.'],
+      [N, 'Hulusi merdivene çıkıyor, ikinci basamağa oturuyor. Simidini bitiriyor. Gülseren Hanım’ın kedisi Türkan yanına geliyor. Hulusi kediye simit veriyor. Türkan yiyor. Hulusi’nin bu apartmanda ilk dostu.']],
+      next: 'b1d' },
+
+    b1d: { set: 'mahzen', on: ['remzi'], lines: [
+      [N, 'Remzi Efendi sığınağın kapısının yanında, bir tabureye oturmuş. Elleri titriyor. Biri ona bir battaniye vermiş, omzunda. Ağustosta, battaniye. Şoktan.'],
+      [N, 'Yanına gidiyorsun. Bir şey diyecek kelime bulamıyorsun. Remzi Efendi sana bakıyor. Sonra kalkıyor. “Çay” diyor. “Çay demleyeyim. Herkes üşüdü.” Komiser Nalan “oturun Remzi Efendi” diyor. Remzi Efendi oturmuyor. Bodrumdaki dairesine iniyor. Çay demlemeye.'],
+      ['remzi', 'Yirmi iki yıldır her sabah kazanı kontrol ederim. Bu sabah merdivenin başına geldim, ışık yanmadı. Düğmeye bastım, bir daha bastım. Yanmadı. Telefonumun fenerini açtım.'],
+      [N, 'Remzi Efendi demliği ocağa koyuyor. Elleri titriyor, su taşıyor. Bir daha deniyor. Yine taşıyor. Üçüncüde tutuyor.'],
+      ['remzi', 'Necdet Bey hep merdivenden inerdi. Asansöre binmezdi. “Asansör tembellerin işi” derdi. Altmış sekiz yaşında, on iki numaradan merdivenle inerdi. Her sabah. Dizleri ağrırdı ama inerdi.'],
+      ['remzi', 'Gece yarısı sığınakta ne işi vardı? Sığınağın anahtarı bende. Bir de... bir de başka birinde. Kimde bilmiyorum. Necdet Bey bilirdi.'],
+      [N, 'Remzi Efendi bunu söylerken bir an duraksıyor. Gözleri yan duvara kayıyor. Duvarda bir askı, askıda bir ceket, ceketin cebinden bir zarfın köşesi görünüyor. Beyaz, kalın. Remzi Efendi fark ettiğini fark ediyor. Ceketi askıdan alıp dolaba koyuyor.'],
+      ['remzi', 'Çay demleniyor. On dakika. Ben yukarı taşırım. Sen git evladım. Komiser seni soruyordu.'],
+      [N, 'Kapıdan çıkarken dönüp bakıyorsun. Remzi Efendi dolabın önünde duruyor. Elini kapağına koymuş. Açmıyor. Sadece duruyor. Yirmi iki yıllık kapıcı, bir dolabın önünde, bir zarfla.']],
       next: 'b2' },
 
     b2: { set: 'apartman', on: ['nalan', 'ferruh', 'gulseren', 'burak'], lines: [
@@ -99,6 +124,45 @@ export const bolum2 = {
       [N, 'Komiser Nalan ifadeleri kapatıyor. Defterini cebine koyuyor. “Şimdilik bu kadar” diyor. “Kimse şehir dışına çıkmasın. Kaza raporu bekliyoruz.” Kaza kelimesini söylerken sana bakıyor.', 'nalan_mesaj'],
       [N, 'Komiser Nalan ifadeleri kapatıyor. Defterini cebine koyuyor. “Şimdilik bu kadar” diyor. “Kimse şehir dışına çıkmasın.” Sonra sana dönüyor: “Sen öğleden sonra karakola gel. İfaden için.”', '!nalan_mesaj'],
       [N, 'Tam o sırada apartmanın kapısı açılıyor. İçeri genç bir kadın giriyor. Koşarak. Saçları dağınık, gözleri kıpkırmızı, elinde bir veteriner çantası. Sırtında bir kedi tüyü yumağı.']],
+      next: 'b2c' },
+
+    b2c: { tel: { ad: 'Lale Apt. Sakinleri 🌷', tur: 'grup' }, set: 'apartman', on: ['gulseren', 'burak', 'kaya'], lines: [
+      ['gulseren', 'Arkadaşlar Necdet Bey için Fatiha okuyalım. Allah rahmet eylesin. 🤲'],
+      ['burak', 'Allah rahmet eylesin. Başımız sağ olsun.'],
+      ['kaya', 'Rahmet olsun. 🙏 Bu arada asansör yine bozuk mu? Misafirlerim var da.'],
+      ['gulseren', 'Kaya oğlum, adam öldü. Asansör mü soruyorsun?'],
+      ['kaya', 'Pardon teyze. Rahmet olsun. Asansörü sonra sorarım.'],
+      ['hulusi', 'Değerli komşular, bu zor günde yanınızdayım. Daire satmak veya kiralamak isteyen olursa özel indirim. 📞 Hulusi Emlak'],
+      ['gulseren', 'Hulusi sen bu grupta ne arıyorsun? Kim ekledi seni?'],
+      ['hulusi', 'Necdet Bey eklemişti. 2019’da. Ben de çıkmadım. Saygıdan.'],
+      ['ezgi', 'Aidat ne olacak? Necdet Bey ölünce aidat kime ödenecek? Ciddi soruyorum, hukuken boşluk var.'],
+      ['burak', 'Ezgi şimdi zamanı mı?'],
+      ['ezgi', 'Burak, aidat ödenmeden ölünmez. Necdet Bey öyle derdi.'],
+      [N, 'Grup bir dakika susuyor. Sonra Gülseren Hanım bir ağlayan yüz atıyor. Sonra Kaya bir kalp. Sonra Hulusi bir ev emojisi. Sonra biri yazıyor. On bir numara. Ferruh Bey. İlk defa gruba yazıyor, Gülseren Hanım’a göre altı yılda ilk defa.'],
+      ['ferruh', 'Değerli komşular. Bu acı günde sükûnetimizi koruyalım. Denetim kurulu olarak yönetimi geçici olarak devralıyorum. Aidatlar bana ödenebilir. Saygılarımla. F.'],
+      [N, 'Grupta beş “görüldü.” Hiç cevap yok. Sonra Gülseren Hanım yazıyor: “👍”. Sonra Remzi Efendi, ilk defa: “Tamam efendim.” Sen telefonuna bakıyorsun. “Aidatlar bana ödenebilir.” Necdet Bey ölünce kasa denetim kuruluna geçiyor. Kırk dakika önce bir ceset vardı merdivende.']],
+      next: 'b2d' },
+
+    b2d: { set: 'apartman', on: ['kaya'], lines: [
+      [N, 'Merdivende Kaya seni yakalıyor. Panik içinde. Arkasında iki Norveçli, bavullarıyla, kapıda. Check-out saati. Ama lobide polis var. Norveçliler polisi görmüş, korkmuş.'],
+      ['kaya', 'Bana yardım et. Lütfen. Bunlar şimdi aşağı inerse polis soracak, “Kimsiniz?” diyecek. “Airbnb” diyecekler. Belediye beni bitirir. Teyzem beni öldürür. İkinci ceset ben olurum.'],
+      [N, 'Norveçliler bir şey soruyor, İngilizce: “Is everything okay? Was there a crime?” Kaya gülümsüyor, kocaman: “No no. Old man. Accident. Very sad. Turkish tradition, many police.” Norveçliler başını sallıyor, anlamadan.'],
+      ['kaya', 'Bunları bahçe kapısından çıkaracağım. Ama bahçede Gülseren Hanım var. Gülseren Hanım her şeyi görür. Sen onu bir dakika oyalar mısın?'],
+      [N, 'Kaya cevap beklemeden Norveçlileri arka merdivene götürüyor. Sen bahçe kapısına iniyorsun. Gülseren Hanım orada, kedi mamasıyla. Sen ona bir şey soruyorsun, ne olursa, kediler hakkında. Gülseren Hanım anlatmaya başlıyor. On dört kedi. Her birinin bir hikâyesi var.'],
+      [N, 'Gözünün ucuyla görüyorsun: iki sarışın Norveçli, bavulları kucaklarında, ses çıkarmamak için tekerlekleri kaldırmışlar, bahçenin öbür kapısından sokağa süzülüyor. Kaya arkalarından el sallıyor. Sonra sana bir başparmak.'],
+      [N, 'Gülseren Hanım anlatmayı kesiyor. Gözlüğünü düzeltiyor. Bahçe kapısına bakıyor. Sonra sana. “Norveçliler gitti mi?” diyor. Donup kalıyorsun. Gülseren Hanım gülüyor. “Evladım, ben yetmiş bir yaşındayım, kör değilim. Kaya’nın kuzenleri yılda kırk tane. Hepsi sarışın.”'],
+      [N, 'Gülseren Hanım bir kedi mamasını kaba boşaltıyor. “Ben bir şey görmedim” diyor. “Ben hiçbir şey görmem bu apartmanda. Herkes öyle sanır.” Sonra gözlerini sana dikiyor. “Ama görürüm.”']],
+      next: 'b2e' },
+
+    b2e: { set: 'apartman', on: ['nalan', 'hulusi'], lines: [
+      [N, 'Komiser Nalan’ın ifade listesi. Lobide bir masa, bir defter, bir sakız. Herkes sırayla oturuyor. Merdivenden dinliyorsun. Bir ses kurgucusu kayıt tuşuna basmadan da kaydeder.'],
+      [N, 'Hulusi: “Dün gece neredeydim? Evdeydim. Karımla. Karım şahit. Bir de kayınvalidem. O da şahit. Bir de komşunun kedisi, balkona geldi, o da şahit.” Komiser: “Kedi ifade vermez Hulusi Bey.” Hulusi: “Bu apartmanda kediler her şeyi bilir.”'],
+      [N, 'Burak: “Uyuyordum. Erken yattım. On buçukta. Hayır, matkap kullanmadım. Hayır, on birde de değil. Ezgi şahit.” Ezgi, yanında: “Ben on bir buçukta yattım. Burak yanımda değildi. Mutfaktaydı sanırım. Matkapla.” Burak: “Ezgi!”'],
+      [N, 'Kaya: “Misafirlerim vardı. Kuzenlerim. Norveç’ten.” Komiser: “Kuzenlerin adı?” Kaya: “Lars. Ve... öbür Lars.” Komiser: “İkisi de mi Lars?” Kaya: “Norveç’te çok Lars var.”'],
+      [N, 'Gülseren Hanım: “On birde yattım.” Komiser: “Emin misiniz?” Gülseren Hanım: “Yetmiş bir yaşındayım kızım. Her gece on birde yatarım.” Bir an duruyor. Merdivendeki sana bakıyor. Gözlerini kaçırıyor.'],
+      [N, 'Ferruh Bey: “Saat on buçukta uyku ilacımı aldım. On bire çeyrek kala yattım. Hiçbir şey duymadım. Ama yaşlıyım, işitme cihazımı çıkarırım gece.” Komiser: “İşitme cihazınız mı var?” Ferruh Bey kulağını gösteriyor. Küçük, ten rengi. “Kırk yıl mahkeme salonu. Kulaklar yorulur.”'],
+      [N, 'İşitme cihazı. Ama asansörde, kabinde, alçak sesle konuştuğunda her kelimeni duymuştu. Ve dün gece sana “bu apartmanda geceler sessizdir” demişti. Sessiz gecelerin sesini nereden biliyordu?'],
+      [N, 'Komiser defterini kapatıyor. Sakızını kâğıda sarıp çöpe atıyor, yenisini açıyor. Sana bakıyor, merdivende. “Sen” diyor. “Merdivende dinleyen. Sıra sende. Ama burada değil. Karakolda. Öğleden sonra.”']],
       next: 'b3' },
 
     b3: { set: 'apartman', on: ['lal', 'nalan'], lines: [
@@ -143,6 +207,19 @@ export const bolum2 = {
       [N, 'Ambulans gidiyor. Polis şeridi kalıyor. Sığınağın kapısına mühür vuruluyor. Kırmızı bir mum, bir ip, bir kâğıt: “Bu kapı adli işlem nedeniyle mühürlenmiştir.”'],
       [N, 'Gülseren Hanım kapısını aralık bırakmış. Bahçeye bakan penceresinde, perdenin arkasında. Yetmiş bir yaşında bir kadın, bir şey görmüş ve kimseye söyleyemiyor.'],
       [N, 'Öğleden sonra karakola gidiyorsun. İfade için. Komiser Nalan seni bekliyor.']],
+      next: 'b4c' },
+
+    b4c: { set: 'ev', on: ['remzi'], lines: [
+      [N, 'Öğle. Remzi Efendi kapını çalıyor. Elinde bir tabak. Sivas usulü bir şey, hamurlu, kıymalı. “Karım yaptı” diyor. “Yenisin, kimse sana yemek getirmez. Bugün kimse kimseye yemek getirmez.” İçeri girmiyor. Kapıda duruyor.'],
+      ['remzi', 'Evladım, sana bir şey soracağım. Necdet Bey sana dün gece bir şey dedi mi? Mesaj falan?'],
+      [N, 'Remzi Efendi’nin gözleri kırmızı. Ağlamış ya da uyumamış. Elleri yeleğinin cebinde, bir şeyi sıkıyor. Bekliyor.'],
+      ['remzi', 'Çünkü bana da bir şey dedi. Akşam. Toplantıdan sonra. “Remzi, yarın sabah her şey ortaya çıkacak, sen de dahil.” Ben de dahil. Ne demek bu? Yirmi iki yıl kapıcılık yaptım, bir kuruş almadım.'],
+      [N, 'Remzi Efendi’nin sesi kırılıyor. Elini cebinden çıkarıyor. Boş. Sıktığı şey bir tespih. Kehribar, eskimiş.'],
+      ['remzi', 'Ben aidatları toplarım. Necdet Bey’e veririm. Makbuz keserim. Ama bazı ay bazı daireler nakit verir, Necdet Bey o gün yoktur, ben saklarım. Bir zarfta. Sonra veririm. Bu ay veremedim. Toplantı oldu, Necdet Bey kızgındı.'],
+      ['remzi', 'Şimdi o zarf bende. Necdet Bey öldü. Biri “Remzi parayı aldı” derse ne yaparım? Kim bana inanır? Ben kapıcıyım. Kapıcıya kimse inanmaz.'],
+      [N, 'Remzi Efendi tabağı eline tutuşturuyor. Sıcak. Kokusu güzel. Remzi Efendi merdivenden iniyor, yavaş. Bir basamakta duruyor. Dönmeden konuşuyor.'],
+      ['remzi', 'Komiser Hanım’a söylemeyeceğim. Henüz. Sen de söyleme. Ben yanlış bir şey yapmadım. Ama doğru bir şey de yapmadım galiba.'],
+      [N, 'Tabağı mutfağa bırakıyorsun. Kolilerin arasında. Hamurun içinde kıyma, soğan, bir de bir şey, tanımadığın bir baharat. Yiyorsun. Ayakta. Güzel. Bir kapıcının karısının elinden, bir ölüm sabahı.']],
       next: 'b5' },
 
     b5: { set: 'resmi_daire', on: ['nalan'], lines: [
@@ -171,6 +248,31 @@ export const bolum2 = {
       [N, 'Eve vardığında saat yedi. Merdivenden çıkıyorsun. İkinci katta Kaya’nın kapı zilindeki kameranın küçük kırmızı ışığı yanıp sönüyor. Seni görüyor. Seni kaydediyor.'],
       [N, 'Üçüncü katta, kendi kapının önünde, bir şey var. Yerde. Bir kedi. Sarı, şişman, huysuz. Sana tıslıyor. Necdet adlı kedi. Gülseren Hanım’ın en huysuzu. Ağzında bir şey var.'],
       [N, 'Kedi ağzındakini kapının önüne bırakıp kaçıyor. Bir kâğıt. Islak, buruşuk. Açıyorsun. Bir makbuz. Remzi Efendi’nin el yazısı, dolmakalemle: “Ağustos aidatı. On bir daire. Teslim alan: ” Ve teslim alanın imza kısmı boş.']],
+      next: 'b5c' },
+
+    b5c: { set: 'ev', on: ['lal'], lines: [
+      [N, 'Makbuzu cebine koyuyorsun. Tam kapını açarken merdivenden ayak sesleri. Lal. Elinde iki poşet. Biri lahmacun, biri bir defter. Yeşil, kalın, köşeleri yıpranmış. Dedesinin aidat defteri.'],
+      ['lal', 'Yalnız kalamadım. Dedemin dairesinde polis var, mühürlemişler. Otelde kalacaktım. Sonra seni düşündüm. Mesajı sana atmış. Yani... sen de bu işin içindesin.'],
+      [N, 'İçeri giriyor. Kolilere bakıyor. Bir koliyi masa yapıyorsunuz, iki koliyi sandalye. Lahmacunları açıyor. Limon yok. Maydanoz var. Lal maydanozu ayıklıyor, sapını koparıyor, veteriner titizliğiyle.'],
+      ['lal', 'Dedem bana para saymayı öğretti. Beş yaşında. Bozuk paraları dizerdik masaya. Bir lira, elli kuruş, yirmi beş. “Kuruşu kuruşuna Lal” derdi. “Bir kuruş eksik olursa bütün defter yanlış olur.”'],
+      [N, 'Lal defteri açıyor. Yeşil sayfalar, düzgün el yazısı, cetvelle çekilmiş çizgiler. Her daire, her ay, her ödeme. Kırmızı kalemle notlar. Bir sayfada duruyor.'],
+      ['lal', 'Bak. Dedem her şeyi yazmış. Kim ne zaman ödedi, kim gecikti, kim tartıştı. Bir de... bu.'],
+      [N, 'Kenar notu, kırmızı kalemle, son sayfada: “Asansör bakım faturaları: 2019’dan beri hiç teknisyen görmedim. Remzi de görmemiş. Kim imzalıyor? Denetim kurulu. Sor.”'],
+      ['lal', 'Dedem bunu bilmiş. Aylarca. Kimseye söylememiş. Bir toplantıyı beklemiş. Herkesin önünde.'],
+      [N, 'Lal lahmacununu bırakıyor. Yemiyor. Gözleri dolu ama ağlamıyor. Bir veteriner. Her gün hayvanlar ölüyor kucağında. Ağlamamayı öğrenmiş. Ama dedesi bir hayvan değil.'],
+      ['lal', 'Biri dedemi susturmak istedi. Bir gece önce. Toplantıdan sonra. Ben bunu biliyorum. Polis “kaza” diyecek. Sen ne diyorsun?']],
+      next: 'b5d' },
+
+    b5d: { set: 'apartman', mood: 'gece', on: ['ferruh', 'lal'], lines: [
+      [N, 'Kapı çalıyor. Saat sekiz buçuk. Kapıyı açıyorsun. Ferruh Bey. Takım elbiseli, kravatlı, elinde bastonu, diğer elinde bir kutu lokum. Arkasında vişneli tütün kokusu.'],
+      ['ferruh', 'Rahatsız ettim. Necdet Bey’in torununun burada olduğunu duydum. Remzi Efendi söyledi. Başsağlığına geldim.'],
+      [N, 'Lal ayağa kalkıyor. Ferruh Bey içeri girmiyor, kapının eşiğinde. Lokumu Lal’e uzatıyor. Lal alıyor. Ferruh Bey Lal’in elini iki eliyle tutuyor.'],
+      ['ferruh', 'Kızım. Deden çok değerli bir insandı. Titiz, dürüst. Bazen fazla titiz. Ama dürüst. Ben altı yıl onunla bu apartmanı yönettim.'],
+      ['ferruh', 'Bir şey lazım olursa, hukuki bir şey, miras, tapu, sigorta, ben buradayım. Kırk yıl hâkimlik yaptım. Senin dedenin işleri benim işlerimdir.'],
+      [N, 'Lal teşekkür ediyor. Sesi titriyor. Ferruh Bey başını sallıyor, babacan. Sonra gözleri masaya kayıyor. Kolilerin üstündeki yeşil deftere. Bir saniye. Belki daha az.'],
+      ['ferruh', 'Necdet Bey’in defteri mi o? Ah. O defteri bilirim. Her şeyi yazardı. Hesapları kapatmak için denetim kuruluna lazım olacak. Sende emanet kalsın şimdilik. Ama kaybetme, kızım.'],
+      [N, 'Ferruh Bey bastonunu yere vuruyor. Bir kere. Sahanlığın mermerinde. Tık. Pirinç. İnce, keskin, uzun. Kulağın bunu tanıyor. Dün gece asansörde. Dün gece... Ferruh Bey “iyi geceler” diyor ve yukarı çıkıyor. Her basamakta bir tık.'],
+      [N, 'Kapıyı kapatıyorsun. İki kere kilitliyorsun. Lal lokum kutusuna bakıyor. “Çok kibar adam” diyor. Sen bir şey demiyorsun. Kulağında hâlâ o ses.']],
       next: 'b6' },
 
     b6: { set: 'ev', mood: 'gece', on: ['lal'], son: true, lines: [

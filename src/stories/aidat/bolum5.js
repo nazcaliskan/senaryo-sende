@@ -44,7 +44,7 @@ export const bolum5 = {
       [N, 'Kasanın üstünde, toz olmayan yüzeyde, bir kedi tüyü. Sarı. Necdet adlı kedi. Dedesi onu gizlice beslerdi, Lal söylemişti. Lal tuşlara basıyor: N-E-C-D-E-T. Altı harf. Telefon tuş takımı gibi rakamlarla. Bip. Bip. Klik. Açılıyor.', 'ev_kasa'],
       [N, 'İçinde bir dosya. Faturaların fotokopileri. Yükselen Asansör, 2019’dan 2024’e, ay ay. Her birinin altında aynı imza: “Denetlendi. F.” Necdet Bey kopyalamış. Klasörün aslı sığınakta, kopyası kasada. Katil aslını aldı. Kopyayı bilmiyordu.', 'ev_kasa'],
       [N, 'Lal dosyayı göğsüne bastırıyor. “Dedem” diyor. “Dedem bankacıydı. Hep bir kopya.”', 'ev_kasa']],
-      route: [['ezgi_yardim', 'e1s'], ['hulusi_sor', 'e1s'], ['', 'e1']] },
+      route: [['ezgi_yardim', 'e1s'], ['hulusi_sor', 'e1s'], ['', 'e0c']] },
 
     e1s: { set: 'ev', on: ['lal'], delil: 'fatura', lines: [
       [N, 'Selim A. Ezgi’nin dün attığı mesaj geliyor aklına: “Yükselen Asansör’ün sahibi Selim A. Tek ortak.”', 'ezgi_yardim'],
@@ -54,6 +54,18 @@ export const bolum5 = {
       ['lal', 'Dedem bu düğüne gitti. Çeyrek altın taktı. Yazmış bile. Altı yıl sonra o damadın faturalarını buldu. Ve o babanın imzasını.'],
       [N, 'Bir şey birleşiyor. Ama tam değil. Bir şirket, bir damat, bir imza. Para nereye gittiyse, Ferruh Bey bunu bilerek imzalamış olmalı. Ama bir cinayet? Bir hâkim? Bir merdiven?'],
       [N, 'Masanın üstünde yarım kalan mektup duruyor. “Denetim kurulu başkanı...” Necdet Bey adını yazamamış.']],
+      next: 'e0c' },
+
+    e0c: { set: 'ev', on: ['lal'], lines: [
+      [N, 'Necdet Bey’in dairesi bir müze gibi. Her şeyin bir yeri var, her yerin bir etiketi. Mutfakta kavanozlar: “Pirinç.” “Bulgur.” “Mercimek (kırmızı).” “Mercimek (yeşil).” Bir kavanoz daha, en üst rafta: “Bozuk Para 2023.” Yanında “2022.” “2021.” Kırk kavanoz. Kırk yıl.'],
+      ['lal', 'Her yılın bozukluklarını biriktirirdi. Yılbaşında sayardı. Bir deftere yazardı. Sonra kavanozu kapatırdı. Hiç harcamazdı. “Bunlar benim kuruşlarım” derdi.'],
+      [N, 'Lal bir kavanozu indiriyor. 2003. Lal’in doğduğu yıl. Kavanozun içinde bozuk paralar ve bir şey daha. Bir kâğıt. Bir çocuk çizimi. Bir ev, bir ağaç, bir kedi, bir adam, adamın elinde yeşil bir defter. Altında, çocuk yazısıyla: “DEDEM VE DEFTERİ.”'],
+      ['lal', 'Bunu ben çizmişim. Beş yaşında. Hiç hatırlamıyorum. Saklamış. Bozuk paraların arasında.'],
+      [N, 'Lal kâğıdı açıyor. Arkasında bir not, Necdet Bey’in yazısıyla, yıllar sonra eklenmiş: “Lal veteriner oldu. 2027. Diplomasını çerçeveletmeyi unutma.” Unutmuş. Ya da fırsat bulamamış.'],
+      [N, 'Salonun duvarında boş bir çerçeve. Yeni alınmış, etiketi üstünde. İçi boş. Bir diploma bekliyor. Lal çerçeveye bakıyor. Bir şey diyemiyor.'],
+      [N, 'Mutfak takviminde, buzdolabının üstünde, Necdet Bey’in son haftası. Pazartesi: “Pazar. Lal’e mercimek al.” Salı: “21.00 Olağanüstü Toplantı. Konuşmayı yaz.” Çarşamba: “08.00 Lobi. Şahit: 7 numara. Komiser? Belki.” Perşembe boş.'],
+      ['lal', '“Komiser? Belki.” Dedem polise gidecekmiş. Toplantıdan sonra. Belki.'],
+      [N, 'Takvimin köşesinde, kırmızı kalemle, küçük harflerle bir not daha: “İkinci anahtar — F. — zimmete bak.” Lal takvimi duvardan indiriyor, katlıyor, cebine koyuyor. Sonra dedesinin koltuğuna bakıyor. Kahverengi, eski. Yürüyor. Oturuyor.']],
       next: 'e1' },
 
     e1: { set: 'ev', on: ['lal'], lines: [
@@ -104,6 +116,18 @@ export const bolum5 = {
       ['ferruh', 'Yarın akşam toplantıya gelin. İkiniz de. Lal kızım, sen artık kat malikisin, dedenin yerine. Senin oyun da önemli.'],
       [N, 'Ferruh Bey kapıdan çıkıyor. Tık, tık. Karşı daireye, kendi kapısına. Anahtarını çıkarıyor. Bir anahtarlık. Birkaç anahtar. Biri diğerlerinden farklı. Eski, uzun, demir. Bir sığınak anahtarı gibi.'],
       [N, 'Kapı kapanıyor. İki kere tıkırdayarak kilitleniyor. Aynı ses. Salı gecesi yarım saat önce duyduğun ses.']],
+      next: 'e2c' },
+
+    e2c: { set: 'ev', on: ['lal'], lines: [
+      [N, 'Lal kapının arkasında duruyor. Elini kapı koluna koymuş. Kıpırdamıyor. Sonra yavaşça çekiyor. Dönüyor. Sırtını kapıya yaslıyor. Kayıyor. Yere oturuyor.'],
+      ['lal', 'O anahtar. Gördün mü? Eski, uzun, demir. Sığınağın anahtarları öyle. Remzi Efendi’ninki de öyle.'],
+      [N, 'Yanına oturuyorsun. Kapının dibinde, yerde, iki kişi. Necdet Bey’in temiz parkesi, cilalı. Bir kavanoz bozuk para devrilmiş, birkaç kuruş parkede.'],
+      ['lal', 'Bana “kızım” dedi. Elimi tuttu. İki eliyle. Dedemin cenazesine o da gelecek. Yarın. Konuşma yapacak belki. Ben dinleyeceğim. Ne yapacağım?'],
+      [N, 'Lal’in sesi titremiyor. Ama elleri titriyor. Bir kuruşu yerden alıyor, parmaklarının arasında çeviriyor. Bir lira. 2003. Doğduğu yıl.'],
+      ['lal', 'Veteriner fakültesinde bir hoca vardı. Derdi ki: “Bir hayvan acı çekiyorsa saklar. Sakladığı için tehlikelidir. Isırır.” Ben şimdi o hayvanım galiba. Saklıyorum. Isırmak istiyorum.'],
+      [N, 'Bir şey diyorsun ya da demiyorsun. Lal kuruşu kavanoza geri atıyor. Tın. Sonra kalkıyor. Elini uzatıyor, seni de kaldırıyor.'],
+      ['lal', 'Ezgi’yi arayalım. Hulusi’yi bulalım. O damat kim, o şirket ne, öğrenelim. Isırmadan önce dişlerimi bileyeyim.'],
+      [N, 'Kapıyı açıyorsunuz. Sahanlık boş. Karşı kapı kapalı. On bir numara. Kapının altından ince bir ışık sızıyor. Ve bir koku. Vişne. Kapının arkasında biri pipo içiyor. Ya da kapının arkasında biri dinliyor.']],
       next: 'e3' },
 
     e3: { set: 'kafe', on: ['hulusi', 'ezgi'], lines: [
@@ -128,6 +152,45 @@ export const bolum5 = {
       [N, 'Ezgi telefonunu kapatıyor. Sana bakıyor. “Burak bir hırsız” diyor. “Elektrik çaldı. Ama bu adam altı yıl, dört yüz bin lira, bir apartmanın çatısından, kazanından, depreminden çaldı.”', 'selim_ezgi'],
       [N, 'Bir şirket, bir damat, bir imza. Para Ferruh Bey’in imzasıyla çıkmış, damadının şirketine gitmiş. Necdet Bey bunu bulmuş. Ve bir gece sonra ölmüş.'],
       [N, 'Ama bir dolandırıcılık bir cinayet değil. Ferruh Bey’i bir faturayla bağlayabilirsin. Bir merdivenle bağlamak için başka bir şey lazım. Bir ses. Bir baston. Bir an.']],
+      next: 'e3c' },
+
+    e3c: { set: 'kafe', on: ['ezgi'], lines: [
+      [N, 'Ezgi telefonunda Ticaret Sicil Gazetesi’nin arşivini açıyor. Hukuk bürosunun aboneliği. Patronu bilmiyor. “Patronum bilse beni kovar” diyor. “Ama patronum geçen ay benim adıma bir müvekkilden kahve parası aldı. Ödeşiriz.”'],
+      [N, 'Arama: “Yükselen Asansör.” Bir sonuç. 2018. Kuruluş ilanı. Ortaklar: Selim Aksoy, yüzde yüz. Sermaye: on bin lira. Adres: Kartal, bir sokak, bir numara. Faaliyet: “Asansör bakım, onarım, montaj.”'],
+      ['ezgi', 'On bin lira sermaye. Bir asansör kabininin kapısı bile on bin lira değil.'],
+      [N, 'İkinci arama: “Selim Aksoy.” Üç sonuç. Biri Kartal’daki şirket. Biri başka bir şirket, 2016, kapanmış: “Aksoy İnşaat.” Biri bir iflas ilanı, 2017. Aksoy İnşaat. Borçlar. Alacaklılar listesi uzun.'],
+      ['ezgi', 'Adam 2017’de iflas etmiş. 2018’de yeni bir şirket kurmuş. Bir yıl sonra Lale Apartmanı’nın asansörüne bakmaya başlamış. 2019. Bir hâkimin onayıyla.'],
+      [N, 'Ezgi telefonu masaya koyuyor. Sana bakıyor. Hulusi bir yanda, çayını üçüncü şekerle karıştırıyor, dinlemiyormuş gibi yapıyor. Dinliyor.'],
+      ['hulusi', 'Kartal’daki adresi bilirim. O sokak. Orada asansörcü yok. Bir çay ocağı var, bir de bir oto yıkama. Ben orada bir dükkân kiraladım geçen yıl, komisyon iyiydi.'],
+      ['ezgi', 'Hulusi Bey, siz İstanbul’un her sokağında mı dükkân kiraladınız?'],
+      ['hulusi', 'Her sokağında değil kızım. Her ikinci sokağında. Gerisi rakiplerin.'],
+      [N, 'Ezgi sana bakıyor. “Gidip bakalım mı?” diyor. “Kartal. Bir saat. Kaya’nın arabası var, Airbnb parasıyla almış. Kaçak kiradan kaçak araba.”']],
+      next: 'e3d' },
+
+    e3d: { set: 'sokak', on: ['kaya', 'ezgi'], lines: [
+      [N, 'Kartal. Bir ara sokak. Kaya’nın arabası, kırmızı, küçük, arka koltuğunda bir yığın Airbnb çarşafı. Kaya park ediyor, iki kere deniyor, üçüncüde kaldırıma çıkıyor. “Teyzemin arabası” diyor. “Ben sürmeyi bilmiyorum aslında.”'],
+      [N, 'Adres: bir numara. Bir dükkân. Kepenk kapalı. Kepengin üstünde bir tabela, yarısı düşmüş, bir telle asılı: “YÜKSELEN ASAN...” Gerisi yerde, bir kedinin altında. Kedi tabelanın üstünde güneşleniyor.'],
+      ['kaya', 'Yükselen asan. Asan ne? Asansör mü, asan mı? Bu şirketin adı bile yarım.'],
+      [N, 'Yan tarafta bir çay ocağı. Bir amca, bir semaver, iki tabure. Ezgi çay istiyor. Amca çay koyuyor. Ezgi soruyor: bu dükkân. Asansörcü. Amca gülüyor.'],
+      [N, 'Amca anlatıyor: Altı yıldır burada. Asansörcü hiç görmedi. Bir adam ayda bir gelir. Jöleli, takım elbiseli, papyonlu. Posta kutusunu boşaltır. Faturaları alır, gider. Bir kere çay içmiş. Parasını vermemiş. “Şirket hesabına yaz” demiş.'],
+      ['ezgi', 'Bir asansör şirketinin hiç asansörcüsü yok mu?'],
+      [N, 'Amca omuz silkiyor. Bir kere bir teknisyen gelmiş, yanlış adres. Başka bir asansör şirketinden. “Yükselen Asansör burada mı?” diye sormuş. “Burası” demişler. Teknisyen kepenge bakmış, gülmüş. “Bu şirket bizim taşeronumuzmuş” demiş. “Biz hiç iş vermedik.”'],
+      [N, 'Kaya telefonuyla tabelanın fotoğrafını çekiyor. Kedinin de. “Kedi de delil” diyor. Ezgi gözlerini deviriyor. Amca bir çay daha koyuyor. Parasını almıyor. “Siz de bir şirket hesabına yazın” diyor, gülerek.'],
+      [N, 'Dönüş yolunda Ezgi arka koltukta not alıyor. Hukuk diliyle. “Muvazaalı şirket. Hayali fatura. Denetim kurulunun ihmali veya iştiraki.” Kaya radyoyu açıyor. Bir şarkı. Kaya eşlik ediyor, yanlış sözlerle. Ezgi ilk defa bu hafta gülüyor.']],
+      next: 'e3e' },
+
+    e3e: { set: 'sokak', on: ['kaya', 'ezgi'], lines: [
+      [N, 'E-5. Akşam trafiği. Kaya’nın teyzesinin arabası Göztepe köprüsünün altında öksürüyor. Bir kere. İki kere. Duruyor. Arkada korna sesleri. Kaya direksiyona alnını dayıyor.'],
+      ['kaya', 'Benzin. Benzin bitti. Teyzem yarım depo bırakmıştı, “yeter” demişti. Kartal’a gidip gelmek yetmiyormuş.'],
+      ['ezgi', 'Kaya, emniyet şeridine çek.'],
+      ['kaya', 'Çekemem. Araba çalışmıyor. Araba çalışmazsa direksiyon da dönmüyor. Bunu bilmiyordum.'],
+      [N, 'Üçünüz iniyorsunuz. Arabayı itiyorsunuz. E-5’te. Akşam altıda. Bir hukuk kâtibi, bir kaçak Airbnb’ci ve bir ses kurgucusu. Arkadan bir minibüs korna çalıyor, sonra şoför iniyor, o da itiyor.'],
+      [N, 'Arka camdan Airbnb çarşafları uçuşuyor. Bir tanesi rüzgârla havalanıyor, E-5’in üstünden süzülüyor, bir otobüsün ön camına yapışıyor. Otobüs şoförü sileceği çalıştırıyor. Çarşaf siliciye dolanıyor.'],
+      ['ezgi', 'Kaya, çarşafların üstünde ne yazıyor?'],
+      ['kaya', '“Kaya’s Moda Loft.” Logolu yaptırdım. Profesyonel görünsün diye.'],
+      [N, 'Otobüs geçiyor. Camında “Kaya’s Moda Loft” yazan bir çarşafla. Yolcular camdan bakıyor. Biri fotoğraf çekiyor. Ezgi gülmekten itemez hale geliyor. Minibüs şoförü de gülüyor. Sen de. Kaya da, sonunda.'],
+      [N, 'Araba emniyet şeridinde. Minibüs şoförü bir bidon benzin veriyor, cebinden. “Her zaman taşırım” diyor. Para almıyor. Kaya ısrar ediyor, şoför kabul etmiyor. Sonra şoför sana bakıyor. “Siz Moda’daki o apartmandan değil misiniz? Haberlerde gördüm. Emlakçı numarasını söylüyordu.”'],
+      [N, 'Ezgi yeniden gülme krizine giriyor. Kaya benzini dolduruyor. Araba çalışıyor. Moda’ya dönerken Ezgi arka koltukta, gülme krizinin sonunda, bir şey söylüyor: “Bu haftanın tek normal anı buydu. E-5’te araba itmek.”']],
       next: 'e4' },
 
     e4: { set: 'apartman', mood: 'gece', on: ['ferruh'], lines: [
@@ -157,6 +220,44 @@ export const bolum5 = {
       ['ferruh', 'Necdet her şeyi bilirdi. Ya da bildiğini sanırdı. Kırk yıl bir defterle yaşadı. Defterler insanı bilge yapmaz, yedi numara. Sadece titiz yapar. Titizlik de bazen insanı... merdivenlerde dikkatsiz yapar.', 'teklif_kayit'],
       [N, 'Ferruh Bey anahtarı cebine geri koyuyor. “Kayıt cihazınızı kapatabilirsiniz” diyor. “Otuz bir yıl. Kayıt cihazını çeketin cebinden tanırım.” Merdivenden çıkıyor. Tık, tık. Kaydı durduruyorsun. Elin titriyor.', 'teklif_kayit'],
       [N, 'Merdivenden yukarıdan bir ses. Kapı. İki kere tıkırdayarak kilitleniyor. Sonra piyano. Aynı eski parça. Ama bu gece yarım kalıyor. Bir yerde duruyor. Bir daha başlamıyor.']],
+      next: 'e4c' },
+
+    e4c: { set: 'apartman', mood: 'gece', on: ['gulseren'], lines: [
+      [N, 'Merdivenden inerken giriş katında bir kapı aralanıyor. İki numara. Gülseren Hanım. Pembe sabahlık, saçlarında bigudiler, kucağında Hâkim. Eliyle gel işareti yapıyor.'],
+      ['gulseren', 'Gördüm. Perdeden. Ferruh Bey seninle konuştu. Lobide. Bir şey verdi mi sana? Bir anahtar mı?'],
+      [N, 'Gülseren Hanım her şeyi görür. Yetmiş bir yaşında, kedili, bigudili, bir komiserin dulu.'],
+      ['gulseren', 'Halit derdi ki: “Kurt kuzuyu yemeden önce besler. Kuzu kurdu çoban sanar.” Ferruh Bey seni besliyor evladım. Dikkat et.'],
+      [N, 'Hâkim kucakta kıpırdıyor. Yukarıdan bir ses. Tık. Beşinci kat. Tık. Hâkim tıslıyor. Tüyleri kabarıyor. Gülseren Hanım’ın kucağından fırlıyor, salonun içine kaçıyor, bir kanepenin altına.'],
+      ['gulseren', 'Gördün mü? Bu kedi yalan söylemez. Ben söylerim, kedi söylemez.'],
+      [N, 'Gülseren Hanım kapıyı biraz daha kapatıyor. Sesini alçaltıyor. Bigudileri titriyor.'],
+      ['gulseren', 'Yarın toplantıda Ferruh Bey aday olacak. Herkes oy verecek. Korkudan. Hâkim o. Ben vermeyeceğim. Ama tek başıma ne olur? Bir kedili kadın.'],
+      ['gulseren', 'Lal’i aday göstersen. Necdet Bey’in torunu. Herkes Necdet Bey’i severdi. Korkudan değil. Sevgiden. Sevgi korkudan güçlüdür. Halit öyle derdi. Sonra bir kuyumcu soygununda öldü. Ama öyle derdi.'],
+      [N, 'Gülseren Hanım kapıyı kapatıyor. Sahanlıkta kalıyorsun. Yukarıda tık sesleri uzaklaşıyor. Kanepenin altından bir tıslama daha. Hâkim hâlâ korkuyor.']],
+      next: 'e4d' },
+
+    e4d: { set: 'ev', mood: 'gece', on: ['burak', 'ezgi'], lines: [
+      [N, 'Dairenin kapısı çalıyor. Burak ve Ezgi. Burak’ın elinde bir tepsi börek. Ezgi’nin elinde Burak’ın telefonu. Burak’ın yüzü bir özür gibi. Ezgi’nin yüzü bir dava dosyası gibi.'],
+      ['burak', 'Börek. Ezgi yaptı. Ben özür diliyorum. Ezgi zorladı. Yani ben de istedim. Ama Ezgi zorladı.'],
+      ['ezgi', 'Burak bütün apartmana özür borçlu. Senden başlıyoruz. Sen yenisin, en az kızgın sensin.'],
+      [N, 'İçeri giriyorlar. Kolilerin üstüne oturuyorlar. Burak börekten bir dilim kesiyor, sana uzatıyor. Sonra Ezgi telefonu masaya koyuyor. Akıllı prizin uygulaması açık.'],
+      ['ezgi', 'Komiser grafiğin fotoğrafını aldı. Ama ben daha dikkatli baktım. Salı gecesi sadece bir düşüş yok. İki tane var.'],
+      [N, 'Grafik. Düz bir çizgi. On biri kırk dört: küçük bir düşüş. Yarım saniye. On biri kırk yedi: büyük düşüş. Bir saniye. Sonra düz. On biri elli: bir kıpırtı, küçücük.'],
+      ['ezgi', 'Kırk dörtte biri ışığı açtı. Merdivenin ışığını. Kırk yedide biri ampulü söktü ya da gevşetti, sigorta titredi. Ellide... ellide biri kazan dairesinin ışığını kapattı belki.'],
+      ['burak', 'Ben bunu üç gündür görüyorum. Anlamadım. Ezgi bir saatte anladı. Ezgi her şeyi bir saatte anlar. Benim kripto borcumu da bir saatte anladı. Keşke daha geç anlasaydı.'],
+      [N, 'Ezgi Burak’a bakıyor. Burak susuyor. Börek yiyor. Ezgi grafiği sana uzatıyor. “Necdet Bey kırk dörtte sığınağa indi” diyor. “Işığı açtı. Biri peşinden indi. Kırk yedide ampulü gevşetti. Elli ikide merdivenden çıktı. Kaya’nın kamerası.”'],
+      [N, 'Bir zaman çizelgesi. Bir elektrik grafiği, bir kapı zili kamerası, bir kedili kadının defteri, bir sesli mesaj. Hepsi aynı sekiz dakikayı gösteriyor. Sadece bir yüz eksik.']],
+      next: 'e4e' },
+
+    e4e: { set: 'ev', mood: 'gece', on: ['lal'], lines: [
+      [N, 'Gece yarısı. Dairende. Duvara bir kâğıt yapıştırıyorsun. Ambalaj kâğıdı, kolilerden çıkan. Bir metre, iki metre. Üstüne bir çizgi çiziyorsun. Salı gecesi. Yirmi bir sıfır sıfırdan yarıma.'],
+      [N, 'Lal kanepede, ayaklarını altına almış, izliyor. Elinde bir makara. Kırmızı iplik. Kliniğinden. Dikiş ipliği. “Dizilerde böyle yapıyorlar” diyor. “Kırmızı iple bağlıyorlar.” Makarayı sana atıyor.'],
+      [N, 'Çizginin üstüne notlar. 21.00 toplantı. 22.40 toplantı biter. 23.20 Gülseren bahçede, kauçuk. 23.38 Necdet’in sesli mesajı, arkada tık. 23.44 ışık açılır, akıllı priz. 23.45 Gülseren sığınak penceresinde ışık görür. 23.47 ampul, priz düşüşü. 23.52 merdivende tık, Kaya’nın kamerası, Norveçlilerin vişnesi.'],
+      [N, 'Kırmızı iplikle bağlıyorsun. Gülseren’in defterini kameraya. Kamerayı Norveçlilere. Prizi ampule. Sesli mesajı bastona. Lal kalkıp yardım ediyor. İpliği raptiyelerle tutturuyor. Bir veteriner sabrıyla. Bir dikiş gibi.'],
+      ['lal', 'Bak. Her şey 23.38 ile 23.52 arasında. On dört dakika. Dedem on dört dakikada öldü. Bir mesaj attı, bir merdivene indi, bir dolabı açtı. Biri peşinden geldi.'],
+      [N, 'Duvara bakıyorsunuz. Bir ağ. Kırmızı. Bütün iplikler bir noktaya doğru gidiyor. Bir kâğıt parçası. Üstünde bir soru işareti. Kimin adını yazacağını biliyorsun. Yazmıyorsun. Henüz.'],
+      ['lal', 'Yazmayacak mısın?'],
+      [N, 'Kalemi alıyorsun. Kâğıda bir şey yazmıyorsun. Bir şey çiziyorsun. Bir baston. Ucunda küçük bir nokta. Pirinç. Lal bakıyor. Bir şey demiyor. Başını omzuna yaslıyor. Bir duvar, bir ağ, iki yorgun insan.'],
+      [N, 'Yukarıdan, en üst kattan, bir piyano sesi. Çok hafif. Eski bir parça. Bir yerde duruyor. Lal başını kaldırıyor. “Ferruh Bey piyano çalar mı?” diyor. Bilmiyorsun. Ses bir daha gelmiyor.']],
       next: 'e5' },
 
     e5: { set: 'ev', mood: 'gece', on: ['lal', 'kaya'], son: true, lines: [
