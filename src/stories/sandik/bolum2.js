@@ -122,7 +122,7 @@ export const bolum2 = {
 
     b2k: { set: 'resmi_daire', on: ['aysen', 'tahsin'], lines: [
       [N, 'Kurulun kapısında çıkarken biriyle çarpışıyorsunuz. Lacivert takım. Parlak ayakkabı. Kulağında kablosuz kulaklık. Elinde bir dosya.'],
-      [N, 'Dosyanın üstünde bir etiket: “Cevdet Yılmaz · Kuzguncuk · Muhtar Adaylığı.” Etiketin köşesinde küçük bir logo. Bir ev, bir vinç.'],
+      [N, 'Dosyanın üstünde bir etiket: “Cevdet · Kuzguncuk · Muhtar Adaylığı.” Etiketin köşesinde küçük bir logo. Bir ev, bir vinç.'],
       [N, 'Adam özür dilemiyor. Doğrudan Ayşen Hanım’ın masasına yürüyor. Sıra almıyor. Numaratöre bakmıyor bile.'],
       [N, 'Ayşen Hanım başını kaldırıyor. “Sıra” diyor. Adam gülümsüyor. Telefonunu çıkarıyor. Birini arıyor. “Abi, sıra var diyorlar.”'],
       [N, 'Ayşen Hanım numaratörü gösteriyor. Parmağıyla. Tek kelime etmeden. Adam telefonu kapatıyor. Numara alıyor. 156.'],

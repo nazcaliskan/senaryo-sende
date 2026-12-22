@@ -20,6 +20,14 @@ export const bolum8 = {
       [N, 'Sedyede baban. Gözleri açık. Bir maske. Eli annenin elinde.'],
       [N, 'Sokağın başında bakkal. Kepenk kapalı. Ama üst katın kartonlu penceresinden bir ışık sızıyor. Bir perde kıpırdıyor.'],
       [N, 'Ambulans kalkıyor. Annen içeride. Sen arkadan, bir taksiyle. Taksici seni tanıyor. “Tahsin amca mı?” diyor. Para almıyor.']],
+      next: 'h0b' },
+
+    h0b: { set: 'sokak', mood: 'gece', on: [], lines: [
+      [N, 'Taksi. Ambulansın ışıklarını izliyor. Taksici direksiyonu iki eliyle tutuyor. Radyo açık. Semih’in rap’i çalıyor. Gerçekten. Bir yerel radyo almış.'],
+      [N, 'Taksici radyoyu kısıyor. “Kusura bakma” diyor. “Kızım bu şarkıyı istiyor her gece. Kapını bilen adam. Bilmiyordum o adamın baban olduğunu.”'],
+      [N, 'Kırmızı ışık. Ambulans geçiyor. Taksi duruyor. Taksici bekliyor. Bir saniye. Sonra kırmızıda geçiyor. “Ceza gelirse” diyor, “Tahsin amcaya yazarım. Muhtar olunca öder.”'],
+      [N, 'Telefonun titriyor. Grup. Hayriye Teyze: “Ambulans Tahsin için mi?” Hamdi: “Evet.” Rıza: “Allah korusun.” Kırk mesaj, bir dakikada. Sonra biri: “Bakkalın ışığı yandı.” Sonra kimse yazmıyor.'],
+      [N, 'Hastanenin tabelası. Acil. Taksici kapıyı açıyor senin için. İnerken cebine bir şey sıkıştırıyor. Bir sakız. “Uyanık kal” diyor. “Hastanede gece uzun olur.”']],
       next: 'h1' },
 
     h1: { set: 'hastane', mood: 'gece', on: ['nuran'], lines: [
@@ -38,6 +46,16 @@ export const bolum8 = {
       ['nuran', 'Kırk iki yıl önce bizim düğünde de biri bayıldı. Babanın annesi. Gelinliğimin eteğine bastı, düştü. Tahsin onu taşıdı, hastaneye. Düğün gecesi hastanedeydik. Böyle bir koridorda.'],
       [N, 'Gelinin annesi duyuyor. Gülüyor. “Hayırlı bir başlangıç” diyor. “Hastanede başlayan evlilik uzun sürer.”'],
       [N, 'Doktor çıkıyor. Gelinin bileği sarılmış. Gelin topallayarak çıkıyor. Akrabalar alkışlıyor. Davulcu bir kere vuruyor. Hemşire bakıyor. Davulcu duruyor. Düğün koridordan çıkıyor. Annen arkalarından bakıyor. Gülümsüyor.']],
+      next: 'h1y' },
+
+    h1y: { set: 'hastane', mood: 'gece', on: ['nuran'], lines: [
+      [N, 'Gece dört. Hastanenin girişi. Güvenlik kulübesinde bir görevli uyukluyor. Cam kapının önünde bir gölge. Bir adam. Elinde bir file. Portakal.'],
+      [N, 'Adam içeri girmiyor. Cam kapının önünde duruyor. İçeriye bakıyor. Bekleme salonuna. Annene. Sana. Sonra fileyi güvenliğe uzatıyor.'],
+      [N, 'Gölge sokak lambasının altına çıkınca tanıyorsun. Takım elbise yok. Bir hırka. Tespih elinde. Cevdet.'],
+      [N, 'Güvenlik görevlisi fileyi getiriyor. “Bir bey bıraktı” diyor. “Tahsin Bey’e. Adını söylemedi.” Filenin arasında bir kâğıt. Kurşun kalem. “Geçmiş olsun. C.”'],
+      [N, 'Annen kâğıda bakıyor. Uzun. Sonra fileden bir portakal alıyor. Soymaya başlıyor. Tırnağıyla. Kabuk tek parça çıkıyor. Kırk yıllık hareket.'],
+      ['nuran', 'Annesi de portakal getirirdi. Sivas’tan. Hasta olan her komşuya. Portakal kokusu hastalığı kaçırır derdi.'],
+      [N, 'Dışarı bakıyorsun. Sokak lambası boş. Cevdet gitmiş. Kaldırımda bir portakal kabuğu. Tek parça.']],
       next: 'h2' },
 
     h2: { set: 'hastane', mood: 'safak', on: ['tahsin'], lines: [
@@ -55,10 +73,20 @@ export const bolum8 = {
 
     h2b: { set: 'hastane', mood: 'safak', on: ['tahsin', 'nuran'], lines: [
       [N, 'Baban başını sallıyor. Gözlerini kapatıyor. “Usulüyle” diyor. “Otuz sekiz yıl usulle yaşadım. Bari usulle kazanalım. Ya da kaybedelim.”', 'zarf_kullan'],
-      [N, 'Baban gözlerini açıyor. Gülümsüyor. “Postacının oğlu/kızı” diyor. “Zarfı sahibine. Ama fotokopisi bizde. Bu bir postacı hilesi değil. Bu bir postacı adaleti.”', 'zarf_iade'],
+      [N, 'Baban gözlerini açıyor. Gülümsüyor. “Postacının çocuğu” diyor. “Zarfı sahibine. Ama fotokopisi bizde. Bu bir postacı hilesi değil. Bu bir postacı adaleti.”', 'zarf_iade'],
       [N, 'Annen kapıda. Bir termos çay. Kaçak. Doktor çay yasakladı. Baban termosa bakıyor. Annen bakıyor. İkisi gülüyor.'],
       ['nuran', 'Kampanya ne olacak Tahsin? Bir hafta kaldı. Sen burada.'],
       ['tahsin', 'Kampanya devam edecek. Ben yokum ama kapı kapı biri gidecek. Defterimle.']],
+      next: 'h2c' },
+
+    h2c: { set: 'hastane', mood: 'safak', on: ['tahsin'], tepki: [{ satir: 4, secenekler: [{ t: 'Amca, sekizinci kez mi?', y: 1, ifade: 'kahkaha', cevap: 'Sekiz uğurludur!' }, { t: '(perdeyi aç)', y: 0 }, { t: 'Babam dinlenmeli amca.', y: -1, cevap: 'Dinlenen kaybeder.' }] }], lines: [
+      [N, 'Yan yatakta biri öksürüyor. Perde aralanıyor. Doksan yaşında bir amca. Beylerbeyi’nden. Seçim kurulunun koridorundaki amca. Yedinci adaylığı.'],
+      [N, 'Amca babanı tanıyor. Doğruluyor. Serum hortumu gerildiği kadar. “Postacı!” diyor. “Sen de mi? Tansiyon mu? Ben şeker. Kampanya şekeri. Her kapıda lokum.”'],
+      [N, 'Amca bir sır verir gibi eğiliyor. “Rakibim öldü demiştim ya. Yeğeni aday olmuş. Daha genç. Daha kötü. Ben yine kaybedeceğim.” Gülüyor. Keyifli.'],
+      ['tahsin', 'Neden aday oluyorsun o zaman abi? Yedi kere.'],
+      [N, 'Amca omuz silkiyor. “Kampanya güzel” diyor. “Kapı çalıyorsun, çay içiyorsun, insanlar seni dinliyor. Seçimden sonra kimse dinlemiyor. Kazansan da.”'],
+      [N, 'Amca yastığına geri yaslanıyor. “Sana bir akıl vereyim” diyor. “Son hafta herkes kapıya gider. Sen pencereye git. Pencerede bekleyen kadınlar oyu evde dağıtır.”'],
+      [N, 'Baban sana bakıyor. Amca gözlerini kapatıyor. Uyuyor. Ya da uyuyor gibi yapıyor. Bir eli havada, bir lokum tutuyor.']],
       next: 'h2x' },
 
     h2x: { set: 'kuzguncuk_oda', on: ['nuran'], tepki: [{ satir: 1, secenekler: [{ t: 'Ben de açarım!', y: 1, ifade: 'kahkaha', cevap: 'Sen yırtarsın, ben açarım.' }, { t: '(un serp)', y: 0 }, { t: 'Anne, uyu biraz.', y: -1, cevap: 'Uyuyamam. Açarım.' }] }], lines: [
@@ -68,6 +96,26 @@ export const bolum8 = {
       [N, 'Un her yerde. Saçında, kaşında, telefonunda. Annen gülüyor. “Proje yöneticisi” diyor. “Undan proje.”'],
       [N, 'Saat beş. Elli gözleme. Saat altı. Yüz. Mutfak bir fırın. Pencereden ezan. Annen son gözlemeyi tepsiye koyuyor.'],
       ['nuran', 'Bunları hastaneye götüreceğim. Hemşirelere. Doktora. Düğün ailesine. Babanın oda arkadaşına. Bir gözleme bir hastaneyi iyileştirmez ama bir sabahı iyileştirir.']],
+      route: [['zarf_kullan', 'h2y'], ['', 'h2z']] },
+
+    h2y: { set: 'avukat_burosu', on: [], lines: [
+      [N, 'Sabah dokuz. Üsküdar. Bir hanın üçüncü katı. Kapıda pirinç bir tabela, kararmış: “Av. Şükrü Erdem.” Fırıncı Hamdi’nin kayınbiraderi. Hamdi “en dürüstü” dedi. “En yavaşı da.”'],
+      [N, 'Büro. Tavana kadar dosya. Bir daktilo, bir bilgisayar, ikisi de kapalı. Masanın üstünde bir kedi, bir dosyanın üstünde uyuyor. Şükrü Bey yetmişlerinde. Hırkalı.'],
+      [N, 'Zarfı masaya koyuyorsun. Kâğıdı. Şükrü Bey gözlüğünü takıyor. Okuyor. Bir kere. İki kere. Kedinin altından bir kanun kitabı çekiyor. Kedi uyanmıyor.'],
+      [N, 'Şükrü Bey kitabı açıyor. Bir sayfa. Parmağıyla bir satır. “Hazine arazisi” diyor. “Muhtarlık görüşü. Kamu yararı. Bu görüş bir dilekçeyle itiraz edilir. Seçim kuruluna da bildiririz. Usulüyle.”'],
+      [N, 'Şükrü Bey dilekçeyi daktiloda yazıyor. Bilgisayar dururken. Tık tık tık. Her harf bir karar. Yirmi dakika. Bir sayfa. İmzalıyor. Mühür. Tak.'],
+      [N, 'Şükrü Bey dilekçeyi sana uzatıyor. “Pazartesi savcılığa da gideriz” diyor. “Seçimden sonra. Seçimden önce bağırma. Bağıran haklı olsa da gürültü olur.”'],
+      [N, 'Kapıdan çıkarken Şükrü Bey sesleniyor. “Ücret yok. Babanız bana yirmi yıl önce bir mektup getirdi. Oğlumun askerden ilk mektubu. Yağmurdaydı. Kuru getirdi.”']],
+      next: 'h3' },
+
+    h2z: { set: 'kuzguncuk', on: ['cevdet'], lines: [
+      [N, 'Sabah sekiz. Bakkal. Kepenk yeni kalkmış. Cevdet tezgâhta. Gözleri kızarık. Uyumamış.'],
+      [N, 'Zarfı tezgâha koyuyorsun. Kapalı. Üç yıllık. Tapu Müdürlüğü. Alıcı: Muhtar Cevdet Bey. Cevdet zarfa bakıyor. Elini uzatmıyor.'],
+      [N, 'Zarfın yanına bir fotokopi koyuyorsun. Açık. Yüzü yukarı. Kendi imzası. Cevdet fotokopiye bakıyor. Sonra sana. Sonra yine zarfa.'],
+      ['cevdet', 'Tahsin açmadı mı bunu? Üç yıl? Bende olsa...'],
+      [N, 'Cümle bitmiyor. Cevdet zarfı alıyor. Açıyor. Okuyor. Kendi imzasını üç yıl sonra okuyor. Kâğıdı katlıyor. Önlüğünün cebine koyuyor. Annesinin mektuplarını koyduğu cebe.'],
+      [N, 'Cevdet tezgâhın arkasındaki takvime bakıyor. Kuzguncuk Yapı. Geleceği Birlikte İnşa Ediyoruz. Takvimi duvardan indirmiyor. Ama yüzünü duvara çeviriyor.'],
+      ['cevdet', 'Babana söyle. Zarf teslim alındı. Postacı işini yaptı. Bundan sonrası benim işim.']],
       next: 'h3' },
 
     h3: { set: 'kuzguncuk', on: ['nuran', 'semih', 'hayriye'], lines: [
@@ -86,6 +134,16 @@ export const bolum8 = {
       [N, 'Akşam annen hastaneden dönüyor. Semih ona söylüyor. Annen bir süre bir şey demiyor. Sonra önlüğünü bağlıyor. Sacın başına geçiyor. Bir gözleme. Sonra kameraya dönüyor. “Ben Nuran” diyor. “Kocam hastanede. Oyunu ona verin. Gözlemesi benden.” Video bir gecede yarım milyon.', 'meydan_anne'],
       [N, 'Babanın defterini alıyorsun. Lastikli. Ağır. İlk sayfa: “1986. Kuzguncuk. Sokak sokak.” Kapı kapı. İlk kapı: fırıncı Hamdi. “Tahsin’in çocuğu” diyor. “Gel. Defter mi? Babanın defteri mi? Ver bakayım.” Kendi sayfasını buluyor. Ağlıyor.', 'meydan_sen'],
       [N, 'Gece. Semih bir video daha atıyor. Boş bir hastane sandalyesi, yanında 1994’ün kravatı. Başlık: “Tahsin amcanın kravatı kampanyada.”']],
+      next: 'h3e' },
+
+    h3e: { set: 'kuzguncuk_oda', mood: 'gece', on: ['nuran'], lines: [
+      [N, 'Gece. Odan. Annen kapıda. Elinde bir kutu. Baklava kutusu. Yatağının altından çıkarmış. Kapağı açık. Baklavalar dokunulmamış. Zarf yerinde.', 'rusvet_al'],
+      ['nuran', 'Toz alıyordum. Yatağın altında kırk dilim fıstıklı. Bir de bir zarf. Saydım. Saymamam gerekirdi. Saydım.', 'rusvet_al'],
+      [N, 'Annen kutuyu masaya koyuyor. Baban hastanede. Kutuyu orada açıklamak zorunda değilsin. Ama annen bekliyor. Bir şey demeden. Kırk iki yıllık bir bekleyiş.', 'rusvet_al'],
+      ['nuran', 'Yarın bunu sahibine götür. Kapalı. Babanın çocuğu bir baklavaya satılmaz. Gözleme bile değil bu.', 'rusvet_al'],
+      [N, 'Gece. Odan. Annen kapıda. Elinde bir tabak. İki gözleme. Bir bardak ayran. Yatağın kenarına oturuyor. Kampanya Excel’i ekranda.', '!rusvet_al'],
+      [N, 'Annen ekrana bakıyor. Sütunlara. “Kim kime küs” sütunu hâlâ en uzunu. Annen birkaç satırı siliyor. “Bunlar barıştı” diyor. “Hastanede. Portakal kokusunda.”', '!rusvet_al'],
+      [N, 'Annen kalkıyor. Kapıda duruyor. “Baban seninle gurur duyuyor” diyor. “Söylemez. Ben söylüyorum. Bir kere söylerim, iki kere söylemem.” Kapı kapanıyor.']],
       next: 'h3c' },
 
     h3c: { set: 'apartman', on: ['nuran'], lines: [
@@ -96,6 +154,15 @@ export const bolum8 = {
       [N, 'Üçüncü kat. Kimse açmıyor. Bir not bırakıyorsun. Babanın el yazısını taklit ederek. “Kapınızı bilen adam geldi. Siz yoktunuz. Yine gelir.”'],
       [N, 'Dördüncü kat. Bir amca. Cevdet’in akrabası. Kapıyı yüzüne kapatıyor. Sonra açıyor. “Tahsin nasıl?” diyor. “Geçmiş olsun.” Kapatıyor.'],
       [N, 'Beşinci kat. Bir kadın. Kucağında bir bebek. “Muhtar kim olursa olsun” diyor, “bostanda çocuğum oynasın.” Bebek elindeki afişi yiyor.']],
+      next: 'h3g' },
+
+    h3g: { set: 'sokak', on: ['nuran'], tepki: [{ satir: 4, secenekler: [{ t: 'Sepet sistemi çalışıyor!', y: 1, ifade: 'kahkaha', cevap: 'Kuzguncuk’un interneti bu.' }, { t: '(yukarı el salla)', y: 0 }, { t: 'Bu çok yavaş anne.', y: -1, cevap: 'Yavaş olan kalıcıdır.' }] }], lines: [
+      [N, 'Ertesi gün. Doksanlık amcanın aklı. Kapı değil pencere. Arka sokak. Balkonlar dip dibe. Pencerelerde perdeler.'],
+      [N, 'Aşağıdan sesleniyorsun. Bir perde aralanıyor. Bir sepet iniyor. İple. Sepette bir not: “Tahsin nasıl?” Notun altına cevap yazıyorsun. Bir gözleme koyuyorsun. Sepet çıkıyor.'],
+      [N, 'İkinci pencere. Bir sepet daha. Sonra üçüncü. Beşinci pencereden sepet değil bir kova iniyor. Kovanın içinde bir kek. Karşılık.'],
+      [N, 'Annen yanında. Elinde tepsi. Her sepete bir gözleme. Pencereler birbirine sesleniyor. “Senin sepete ne geldi?” “Gözleme!” “Bana da!”'],
+      ['nuran', 'Kırk yıl kapı çaldı baban. Bunu hiç düşünmedi. Kadınlar pencerede. Oy pencereden iner.'],
+      [N, 'Son pencereden bir sepet iniyor. İçinde bir kâğıt. Oy pusulası gibi katlanmış. Açıyorsun. El yazısı: “Kocam Cevdet’çi. Ben değilim. Kocama söyleme.”']],
       next: 'h4' },
 
     h4: { set: 'hastane', mood: 'bahce', on: ['oguz', 'deniz'], lines: [
@@ -117,6 +184,15 @@ export const bolum8 = {
       ['deniz', 'Oğuz. Bostanın tabelasını gördüm. 1904. Çok güzel.'],
       ['oguz', 'Senin kafenin menüsünü gördüm. İncirli latte. Benim incirimden mi?'],
       [N, 'Kısa bir sessizlik. Sonra Deniz kahkahayı basıyor. Oğuz da. Baban ikisine bakıyor. Sonra sana. Kaşlarını kaldırıyor. Bir baba bakışı. Her şeyi anlamış bir bakış.']],
+      next: 'h4c' },
+
+    h4c: { set: 'hastane', mood: 'bahce', on: ['hayriye', 'tahsin'], tepki: [{ satir: 3, secenekler: [{ t: 'Bülbül ziyaretçi!', y: 1, ifade: 'kahkaha', cevap: 'Ziyaretçi değil, refakatçi!' }, { t: '(hemşireyi oyala)', y: 0 }, { t: 'Teyze, kedi yasak!', y: -1, ifade: 'kizgin', cevap: 'Kedi değil, sepet!' }] }], lines: [
+      [N, 'Bahçenin kapısında Hayriye Teyze. Bastonu, bir de hasır sepet. Sepetin kapağı kıpırdıyor. Sepetten bir kuyruk sarkıyor.'],
+      [N, 'Bir hemşire koşarak geliyor. “Teyzeciğim, hastaneye hayvan giremez!” Hayriye Teyze sepeti arkasına saklıyor. Kuyruk saklanmıyor.'],
+      [N, 'Bülbül sepetten fırlıyor. Bankın üstüne. Babanın kucağına. Oturuyor. Mırlıyor. Baban kediyi okşuyor. Hemşire duruyor.'],
+      ['hayriye', 'Bu kedi kampanyada çalıştı. Kamera taktı, gece nöbet tuttu. Ziyarete gelmek hakkı.'],
+      [N, 'Hemşire babanın tansiyon cihazına bakıyor. Kedi kucakta, tansiyon düşmüş. On üç. Hemşire bir şey diyemiyor. Defterine not alıyor. “Kedi: olumlu.”'],
+      [N, 'Oğuz ve Deniz aynı anda gülüyor. Sonra birbirlerine bakıp susuyorlar. Bülbül ikisine de bakıyor. Sonra sana. Kediler de anlar.']],
       next: 'h5' },
 
     h5: { set: 'hastane', mood: 'gece', on: ['tahsin', 'nuran'], son: true, lines: [
@@ -126,6 +202,8 @@ export const bolum8 = {
       [N, 'Annen pencerenin önünde. Otoparka bakıyor. Bir şey söylemiyor. Ama elinde babanın defteri. Lastikli.'],
       ['nuran', 'Tahsin. Ben bir şey söyleyeceğim. Kırk iki yıl sen konuştun. Bu sefer ben. Devam et. Ama yavaş. Bir kapı bir gün. Ben yanındayım. Sacımla.'],
       [N, 'Baban kravatı alıyor. 1994. Genişliği bir karış. Boynuna koyuyor. Bağlamıyor. Sadece koyuyor.'],
+      [N, 'Baban dilekçenin fotoğrafına bakıyor. Şükrü Bey’in daktilosu. Mühür. “Usulüyle” diyor. Gözlerini kapatıyor. Bir mektubu teslim etmiş gibi.', 'zarf_kullan'],
+      [N, 'Baban zarfın fotokopisine bakıyor. “Teslim aldı mı?” diye soruyor. Aldı diyorsun. Baban başını yastığa koyuyor. “Otuz sekiz yıl, bir zarf eksik” diyor. “Şimdi tamam.”', 'zarf_iade'],
       [N, 'Telefonun titriyor. Bir haber bildirimi. “Kuzguncuk muhtar adayı Cevdet Sarıkaya seçim gecesi için gazino kiraladı: ‘Zafer kutlaması.’”'],
       [N, 'Zafer kutlaması. Dört gün önceden.']],
       gelecek: 'Yasak başladı: seçimden önceki son gece, propaganda yasağı, bir gazinoda erken bir zafer kutlaması ve elinde mahallenin bütün sırları olan bir telefon.' }
