@@ -65,3 +65,19 @@ Rıza Dayı gülüyor, karşı kaldırımda önlüklü, altın zincirli Tuncay k
 | cansu | Cansu | 34 · kadın | sıkı at kuyruğu | siyah takım elbise, beyaz spor ayakkabı | TostLab büyüme müdürü, sonra istifa eder | k04 |
 | ozan | Ozan | 27 · erkek | yanları kazınmış jöleli saç | eşofman, beyaz-turuncu spor ayakkabı | Hikmet'in yeğeni, sabotajcı, pişman | e06 |
 | anne | Annen | 56 · kadın | koyu saç topuz, altın bilezik | bluz | emekli bankacı, “o maaş” | k05 |
+
+## Aşk-ı Kombi (`kombi`) · Romantik · gündelik hayat
+Kapak önerisi: gece, Cihangir'de eski bir apartman dairesinin buz gibi banyosu; kısa saçlı, iş tulumlu Ceren Usta ağzında fenerle kombinin
+kapağını açmış, kapı eşiğinde bereli, battaniyeye sarılı oyuncu; tavandan su damlıyor, üst kattan çello yayı görünüyor. Plan karakterleri:
+`ceren` (gulumse), `arda` (saskin).
+
+| anahtar | ad | yaş / cinsiyet | görünüş | kıyafet | kişilik | şimdiki yedek avatar |
+|---|---|---|---|---|---|---|
+| ceren | Ceren Usta | 31 · kadın | kısa koyu saç, yağ izli eller | lacivert iş tulumu, babasının kocaman ceketi; finalde beyaz gömlek | hazırcevap, gururlu bağımsız kombi ustası | k17 |
+| arda | Arda | 33 · erkek | dağınık kıvırcık saç, uykusuz gözler | kapüşonlu, eski hırka; sahnede siyah gömlek | sakar, nazik çellist, parçayı hep yarıda keser | e20 |
+| selin | Selin | 30 · kadın | düz uzun saç, kırmızı ruj | balıkçı yaka, blazer | hırslı fenomen menajeri, hesabın şifresi onda | k24 |
+| yigit | Çırak Yiğit | 19 · erkek | ince, bereli, kızaran kulaklar | gömlek üstüne iş yeleği | @KiraciGunlugu hayranı, saf, sadık çırak | e11 |
+| nadir | Nadir Bey | 70 · erkek | güneş yanığı yüz, beyaz bıyık | hasır şapka, yelek | Antalya'daki ev sahibi, sesli mesaj ve uydurma atasözü | e24 |
+| bulent | Bülent Abi | 55 · erkek | göbekli, bıyıklı, kucağında kedi | kazak, terlik | apartman yöneticisi, her şeyi doğalgaz şirketine bağlar | e13 |
+| kaan | Kaan Bey | 45 · erkek | jöleli saç, bembeyaz dişler | lacivert takım, turuncu kravat | IsıPlus satış müdürü, Kemal Usta'nın eski çırağı | e27 |
+| anne | Annen | 58 · kadın | koyu boyalı saç, gözlük | bluz | İzmir'den görüntülü arar, “yetkili servis olsun” | k02 |

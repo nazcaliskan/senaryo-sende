@@ -148,6 +148,16 @@ export const ESLEME = {
     ozan: '0ihNFH9CLA2jdpJLovFF',          // Bahadır - Podcast Host
     emre: 'YrlrmEiliSdbYAzQjOWi'          // Aras
   },
+  kombi: {
+    ceren: 'MzfWWOj9g3sIKex1YFMV',         // Duygu Eris - Warm, Encouraging and Soft
+    yigit: '32QWzFeRNc1We22vaf76',         // Barış - Warm Turkish Narrator
+    kaan: 'JAVZZYOJHsb1P8jIHzsg',          // Serhat Topcu
+    arda: 'fgjjA5EtOKs7MMYyrIQK',          // emir
+    selin: 'Rnbz9MZgX4nkmTzXgezp',         // Duygu C - Clear, Warm
+    nadir: 'MuOq11XzQTthwLhmGZ2V',         // Nihat - The Timeless Voice
+    anne: '5NSKPdyhYtKjejoW8FWP',          // Birgül
+    bulent: 'cPlDLyczZI3DeWQCtdoq'        // Emir Berat - Dynamic Podcast Host
+  },
   maslak: {
     nermin: 'qLdPxFtPuffoxx5gieBJ',        // Sibel Malkoc
     eda: 'NKmxBPYT73SlbIHxGqRK',           // Tuğçe

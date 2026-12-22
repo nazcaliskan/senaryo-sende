@@ -1,0 +1,133 @@
+import { N } from '../_ortak.js';
+
+// Aşk-ı Kombi · Sezonluk dizi · Bölüm 7: "Usta Kemal’in Defteri"
+// Kanon: docs/KOMBI_KANON.md
+// Mekânlar: sokak (Tophane, dükkânın önü), ev (dükkânın içi; Hatice Teyze'nin evi), sokak (minibüs, akşam).
+// KARAKTERLER: ceren, yigit, kaan (fotoğrafta, sonra telefonda), arda.
+// Okunan önceki bayraklar: sabah_itiraf / sabah_sil / sabah_selin, yigit_itiraf / yigit_inkar / yigit_sir, arda_anlat, delil_sikayet,
+//   delil_fatura, delil_kayit, selin_duzelt / selin_kopar / selin_affet, defter_cesaret.
+// Bu bölümün bayrakları:
+//   dukkan_ozur / dukkan_bosluk / dukkan_yigit     (itiraf etmişsen) dükkâna girerken
+//   defter_once / defter_yigit / defter_sus        (etmemişsen) defter açılmadan önce
+//   defter_foto / defter_avukat / defter_ozel      defterle ne yapacaksınız (foto ve avukat: delil defter)
+//   hatice_dinle / hatice_cek                      Hatice Teyze'nin kombisi
+
+export const cast = {};
+
+export const bolum7 = {
+  start: 'g0',
+  nodes: {
+    g0: { set: 'sokak', bolum: 'Bölüm 7 · Usta Kemal’in Defteri', on: ['yigit'], lines: [
+      [N, 'Saat ona beş var. Tophane. Yokuşun dibinde dört metrekarelik dükkân. Kepenk yarıda. Yiğit kepengin önünde, bir sigara yakmış, içmiyor, sadece tutuyor. Ustası sigarayı yasaklamış. Yiğit tutuyor.'],
+      [N, 'Seni görünce sigarayı yere atıyor, ezip söndürüyor. Bir şey söylemiyor. Sadece başıyla kepengi gösteriyor. İçeride.']],
+      route: [['sabah_itiraf', 'g0a'], ['', 'g0b']] },
+
+    g0a: { set: 'ev', on: ['ceren', 'yigit'], lines: [
+      [N, 'Kepengin altından eğilip giriyorsun. Ceren tezgâhın arkasında. Önünde bir defter. Kahverengi, deri kapaklı, köşeleri yıpranmış, kalın. Kapalı. Ceren’in elleri defterin üstünde.'],
+      [N, 'Ceren seni görüyor. Başını kaldırıyor. Yüzünde hiçbir şey yok. Ne öfke, ne kırgınlık. Bir usta yüzü. Bir arızaya bakar gibi.'],
+      ['ceren', 'Geldin. Yiğit seni çağırdı. Ben çağırmadım. Ama geldin.'],
+      ['ceren', 'Bir şey söyleyeceğim. Dün gece uyumadım. Düşündüm. Sekiz ay seni bir hesap sandım. Bir maske. Sonra maskenin arkasında kahve yapan biri çıktı. Fener tutan. Babamın defterini dinleyen. Hangisi gerçek, bilmiyorum.'],
+      [N, 'Ceren defterin kapağına dokunuyor. Açmıyor. Bekliyor. Sen eşikte duruyorsun.']],
+      ipucu: 'Ceren kapıyı aralık bıraktı. İçeri nasıl girdiğin, defterin hangi gözlerle okunacağını belirler.',
+      choices: [
+        { t: 'Bir özür. Gerçek bir özür. Kısa. “Sekiz ay önce bir cenazeyle dalga geçtim. Bilmiyordum ama bu bir mazeret değil. Özür dilerim.”', to: 'g1', set: 'dukkan_ozur', guven: { ceren: +2 } },
+        { t: 'Bir şey söyleme. Tezgâhın karşısına geç, otur. Bekle.', to: 'g1', set: 'dukkan_bosluk', guven: { ceren: +1 } },
+        { t: '“Yiğit de yanımızda olsun. O hepimizden önce biliyordu.”', to: 'g1', set: 'dukkan_yigit', guven: { yigit: +1 } }] },
+
+    g0b: { set: 'ev', on: ['ceren', 'yigit'], lines: [
+      [N, 'Kepengin altından eğilip giriyorsun. Ceren tezgâhın arkasında. Önünde bir defter. Kahverengi, deri kapaklı, köşeleri yıpranmış, kalın. Kapalı.'],
+      [N, 'Ceren seni görünce gülümsüyor. Küçük, yorgun. “Geldin” diyor. “Yiğit seni çağırdı. Ben de çağıracaktım. Cesaretim yoktu.”'],
+      [N, 'Ceren defterin kapağına dokunuyor. “Birlikte” diyor. “Kar gecesi demiştin. Birlikte okuyalım.”', 'defter_cesaret'],
+      [N, 'Yiğit kepengin önünde, içeriye dönük. Sana bakıyor. Gözleri bir şey söylüyor. Defterden önce.', '!yigit_inkar'],
+      [N, 'Yiğit kepengin önünde, içeriye dönük. Sana bakıyor. Bir hafta önce “hayır, ben değilim” dedin ona. Yiğit biliyor ki biliyor. Gözleri bir şey söylüyor. Defterden önce.', 'yigit_inkar'],
+      [N, 'Ceren defteri açmak üzere. Parmakları kapağın kenarında. Bir babanın kırk yılı. Kırmızı kalemle notlar. Ve senin cebinde dört yüz bin takipçili bir sır.']],
+      ipucu: 'Defter açılmak üzere. Bu defterin yanında bir yalan olsun mu, olmasın mı? Kararını şimdi vermelisin, çünkü Yiğit de verecek.',
+      choices: [
+        { t: '“Ceren, dur. Defterden önce bir şey söylemeliyim. O hesap. @KiraciGunlugu. Benim.”', to: 'g0c', set: 'defter_once', guven: { yigit: +2 } },
+        { t: 'Yiğit’e bak. Başınla işaret et: sen söyle.', to: 'g0c', set: 'defter_yigit', guven: { yigit: -1, ceren: -1 } },
+        { t: 'Bir şey söyleme. Defter açılsın. Sonra.', to: 'g0c', set: 'defter_sus', guven: { yigit: -2 } }] },
+
+    g0c: { set: 'ev', on: ['ceren', 'yigit'], lines: [
+      [N, 'Ceren’in parmakları kapaktan kayıyor. Sana bakıyor. Bir saniye. Anlamıyor. Sonra anlıyor. Yüzü bembeyaz.', 'defter_once'],
+      ['ceren', 'Sen. Sen misin? Bir haftadır benim mutfağımda... yani senin mutfağında... sen...', 'defter_once'],
+      [N, 'Ceren bir şey söyleyemiyor. Defteri kapatıyor, iki eliyle bastırıyor üstüne, bir kapak açılırsa bir şey kaçacakmış gibi. Gözleri sende. Uzun. Sonra Yiğit’e. “Sen biliyordun” diyor. Yiğit başını sallıyor. Ceren gülüyor, acı acı. “Herkes biliyordu. Bir ben bilmiyordum. Yine.”', 'defter_once'],
+      [N, 'Ceren kalkmıyor. Gitmiyor. Defterin üstünde elleri. “Defteri açacağım” diyor sonra. “Babam bunu bekledi. Seni değil. Sen kalabilirsin. Ama konuşma.”', 'defter_once'],
+      [N, 'Yiğit’e bakıyorsun. Yiğit anlıyor. Yüzü kızarıyor. Sonra kararıyor. Bir adım atıyor. “Ustam” diyor. “Bir şey söyleyeceğim. Bu kişi. KiraciGunlugu bu kişi. Bir haftadır biliyorum. Söz verdim, söylemeyeceğim diye. Ama sen söyle dedi gözleriyle. Yani o söylemiyor, ben söylüyorum.”', 'defter_yigit'],
+      [N, 'Ceren sana bakıyor. Yavaşça. “Kendin söyleyemedin mi?” diyor. “Çırağıma mı söyletiyorsun?” Sesi yükselmiyor. Daha kötü. Sakin. Defterin üstünde elleri. “Bir haftadır mutfağında çay içtim” diyor. “Babamdan bahsettim.”', 'defter_yigit'],
+      [N, 'Ceren defteri açıyor. Bir şey söylemiyorsun. Yiğit kepengin önünde, sana bakıyor. Bakışında bir şey kopuyor. Serçe parmak sözü, ya da inkâr, ya da itiraf. Ama defter açılıyor ve Yiğit’in sesi çıkmıyor. Şimdilik.', 'defter_sus'],
+      [N, 'İlk sayfa. 1987. Kemal Usta’nın el yazısı. Yatık, düzgün, kurşun kalem. “Usta Kemal Isı. Açılış. İlk müşteri: Hatice Hanım, Cihangir, Sıraselviler. Kombi değil, şofben. Tamir edildi. Para almadım. Komşu.”']],
+      next: 'g1' },
+
+    g1: { set: 'ev', on: ['ceren', 'yigit'], lines: [
+      [N, 'Ceren sayfaları çeviriyor. Yavaş. Her sayfada bir babanın sesi. Adresler, markalar, arızalar. “Termostat.” “Pompa.” “Kireç, çok kireç, Beyoğlu suyu.” Kenarlarda küçük notlar: “Teyze çay ikram etti, iki şeker.” “Çocuk ağlıyordu, kombi sesinden korkuyormuş, oyuncak yaptım.”'],
+      [N, 'Ceren bir yerde gülüyor. Bir yerde ağlıyor. Bir yerde ikisini birden. Yiğit omzunun üstünden okuyor, sessizce.'],
+      [N, '2009. Sayfalar değişiyor. Kırmızı kalem. İlk defa. “IsıPlus. Kaan. Sıraselviler 42, Hatice Hanım. Kombi sağlam. ‘Anakart bitti’ dediler. Değiştirmek istediler, kırk bin. Ben baktım. Sağlam. Teyzeye söyledim. Değiştirmedi.”'],
+      [N, 'Sonraki sayfalar. Kırmızı, kırmızı, kırmızı. 2010. 2012. 2015. 2019. Yirmi üç adres. Her birinin yanında aynı not: “Sağlamdı. Sattılar.” Ya da: “Sağlamdı. Satamadılar, ben yetiştim.”'],
+      [N, 'Ve 2008’de bir sayfa, kırmızı değil, mavi. Bir not: “Kaan gitti. Yetkili servise. Üç yıl yanımda çıraklık yaptı. Elleri iyiydi. Kalbi... bilmiyorum. Gitmeden önce dükkânın müşteri defterini fotokopiledi. Gördüm. Bir şey demedim.”'],
+      [N, 'Sayfanın arasından bir fotoğraf düşüyor. Tezgâhın üstüne. Eski, renkli, köşeleri kıvrık. Bu dükkânın önü. Genç bir Kemal Usta, bıyıklı. Yanında yirmilerinde bir çocuk, iş tulumlu, elinde bir alet çantası. Gülümsüyor. Dişleri bembeyaz.'],
+      [N, 'Kaan. Kaan Bey. IsıPlus’ın Beyoğlu bölge satış müdürü. Kemal Usta’nın çırağı. Yiğit gibi.'],
+      [N, 'Ceren fotoğrafa bakıyor. Bir şey söylemiyor. Uzun bir süre. Sonra fotoğrafı defterin içine geri koyuyor. Defteri kapatıyor. Sana bakıyor.'],
+      ['ceren', 'Babam biliyordu. On beş yıl. Yazdı. Kimseye söylemedi. Neden? Çırağıydı diye mi? Ne yapacağız bununla?']],
+      ipucu: 'Bir babanın on beş yıllık defteri bir delil. Onunla ne yaptığınız, hakem heyetinde ve bir firmanın karşısında nasıl duracağınızı belirler.',
+      choices: [
+        { t: '“Her sayfanın fotoğrafını çekelim. Bir kopya bende, bir kopya Yiğit’te. Asıl defter sende.”', to: 'g1b', set: 'defter_foto', delil: 'defter', guven: { yigit: +1 } },
+        { t: '“Avukat Nur Hanım’a götürelim. Bugün. Hakem heyetinden önce.”', to: 'g1b', set: 'defter_avukat', delil: 'defter', guven: { arda: +1 } },
+        { t: '“Bu babanın defteri. Sen ne istersen o. Belki sadece okumak istedin.”', to: 'g1b', set: 'defter_ozel', guven: { ceren: +2 } }] },
+
+    g1b: { set: 'ev', on: ['ceren', 'yigit'], lines: [
+      [N, 'Telefonla her sayfayı çekiyorsunuz. Sen ve Yiğit. Yüz kırk iki sayfa. Ceren izliyor. Her sayfa çevrildiğinde bir şey söylüyor, kendi kendine. “Bu Hatice Teyze.” “Bu Bülent Abi’nin annesi.” “Bu bizim apartman. Senin apartmanın. 2012.”', 'defter_foto'],
+      [N, 'Senin apartmanın. 2012. Kırmızı. “Tavşan Apartmanı. Daire 3. Kombi sağlam. IsıPlus ‘değişmeli’ dedi. Kiracı yoktu, ev sahibi Antalya’da. Ev sahibi telefonda ‘değiştirin’ dedi. Ben yetiştim. Değişmedi.” Senin kombin. Nadir Bey’in Antalya’dan “kombi kiracıya aittir” dediği kombi. Kemal Usta on iki yıl önce kurtarmış.', 'defter_foto'],
+      [N, 'Avukat Nur Hanım’ın bürosu, Beyoğlu. Arda da gelmiş. Nur Hanım defteri sayfa sayfa okuyor, bir saat. Kırmızı notlarda duruyor, not alıyor. Sonra gözlüğünü çıkarıyor.', 'defter_avukat'],
+      [N, 'Nur Hanım anlatıyor: bu bir dolandırıcılık örüntüsü. Yirmi üç ev. Bir firma, bir müdür. Kemal Usta’nın tanıklığı yazılı. Hakem heyeti bunu bilmeli. Savcılık da. Ama tanıklık bir ölünün defteri. Yaşayan tanık lazım. Yirmi üç adresten biri. Bir müşteri.', 'defter_avukat'],
+      [N, 'Ceren defteri göğsüne bastırıyor. Sana bakıyor. Gözlerinde bir şey yumuşuyor. “Belki sadece okumak istedim” diyor. “Babamın sesini. Bir kere. Davasız, avukatsız.” Defteri çantasına koyuyor. “Ama bir şey var.”', 'defter_ozel'],
+      [N, 'Ceren defterin ilk sayfasını açıyor bir daha. 1987. İlk müşteri. “Hatice Hanım, Cihangir, Sıraselviler.” Sonra 2009’un kırmızı sayfası. “Sıraselviler 42, Hatice Hanım. Kombi sağlam. ‘Anakart bitti’ dediler.”'],
+      ['ceren', 'Hatice Teyze. Babamın ilk müşterisi. Sonra IsıPlus’ın ilk kurbanı. Babam ikisini de yazmış. Hâlâ yaşıyor mu acaba? Sıraselviler kırk iki. Sizin apartmana beş dakika.']],
+      next: 'g2' },
+
+    g2: { set: 'ev', on: ['ceren', 'yigit'], lines: [
+      [N, 'Sıraselviler 42. Eski bir apartman. Dördüncü kat. Kapıyı doksanlarında bir kadın açıyor. Beyaz saç, mor hırka, iki gözlük, biri boynunda biri gözünde. Ceren’i görüyor. Bir an. Sonra gözleri doluyor.'],
+      [N, 'Hatice Teyze, Ceren’i çocukluğundan tanıyor. Kemal Usta’nın kızı, alet çantası taşıyan. “Babanın kızı!” diyor. “Gel, gel. Çay koyayım. Kemal’in kızı gelmiş!” Ceren’i kucaklıyor. Ceren bir an kaskatı. Sonra gevşiyor.'],
+      [N, 'Salon. Eski koltuklar, dantel örtüler, bir duvar saati. Ve duvarda bir kombi. Eski. Çok eski. Bembeyaz değil, sararmış. Çalışıyor. Ses çıkararak, ama çalışıyor.'],
+      [N, 'Hatice Teyze çay getiriyor. İki şeker. Kemal Usta’nın defterinde yazdığı gibi. Anlatıyor. On beş yıl önce bir genç gelmiş, takım elbiseli. “Kombiniz bitti teyzeciğim” demiş. “Kırk bin.” Hatice Teyze Kemal’i aramış. Kemal gelmiş, bakmış, “sağlam” demiş. Bir şey değiştirmiş, küçük. On beş yıl.'],
+      [N, 'Hatice Teyze bir şey daha söylüyor. Geçen ay yine gelmişler. Turuncu tulumlular. “Kombiniz çok eski, devlet yasaklayacak, değiştirmezseniz ceza” demişler. Hatice Teyze korkmuş. İmzalamış. Pazartesi gelecekler. Seksen beş bin.'],
+      ['ceren', 'Pazartesi mi? Teyze, kombiniz sapasağlam. Babam on beş yıl önce baktı. Ben de bakayım mı? Bir dakika.'],
+      [N, 'Ceren kombinin kapağını açıyor. Fenerini dişlerinin arasına alıyor. Babasının kızı. Yiğit alet çantasını tutuyor. Hatice Teyze ellerini kavuşturmuş, izliyor.'],
+      [N, 'Telefonun elinde. Hatice Teyze’nin anlattıkları. Bir imza. Pazartesi. Seksen beş bin. Bir yaşayan tanık. Nur Hanım’ın aradığı şey.']],
+      ipucu: 'Hatice Teyze bir tanık ve bir kurban. Onu dinlemek bir saygı, kaydetmek bir delil. İkisi aynı anda zor.',
+      choices: [
+        { t: 'Telefonu cebine koy. Sadece dinle. Çayını iç.', to: 'g2b', set: 'hatice_dinle', guven: { ceren: +1 } },
+        { t: '“Teyze, izniniz olursa bunu kaydedebilir miyim? Mahkemede lazım olabilir.”', to: 'g2b', set: 'hatice_cek', guven: { hesap: +1 } }] },
+
+    g2b: { set: 'ev', on: ['ceren', 'yigit'], lines: [
+      [N, 'Telefonu cebine koyuyorsun. Çayını içiyorsun. Hatice Teyze anlatmaya devam ediyor. 1987. Kemal’in ilk günü. Şofben. Para almamış. “Komşu” demiş. Hatice Teyze otuz yıl Kemal’e bayramda baklava götürmüş. Kemal öldüğünde cenazesine gitmiş, bastonuyla, dördüncü kattan inerek.', 'hatice_dinle'],
+      [N, 'Hatice Teyze başını sallıyor. “Kaydet evladım” diyor. “Ben doksan bir yaşındayım. Ne kaybedeceğim? Kaydet. Kemal için.” Telefonun kayıtta. Hatice Teyze baştan anlatıyor, daha net, daha yavaş. Bir tanık gibi.', 'hatice_cek'],
+      [N, 'Ceren kombinin kapağını kapatıyor. Elleri siyah. Gülümsüyor. “Sapasağlam” diyor. “Bir conta değiştirdim. Babamın taktığı conta on beş yıl dayanmış. Pazartesi kimse gelmeyecek teyzeciğim. Gelirlerse beni ara.” Bir kart veriyor. Usta Kemal Isı. Kırmızı.'],
+      [N, 'Hatice Teyze kartı alıyor. Sonra Ceren’in elini tutuyor. Siyah, yağlı eli. Bırakmıyor. “Baban burada mı biliyor musun?” diyor. Ceren anlamıyor. Hatice Teyze kombiyi gösteriyor. “Her sabah çalıştığında. Kemal’in sesi gibi. Bir öksürür, bir vınlar. Kemal de öyle gülerdi.”'],
+      [N, 'Ceren ağlıyor. Hatice Teyze’nin salonunda. Siyah elleriyle gözlerini silmeye çalışıyor, yüzüne yağ bulaşıyor. Hatice Teyze bir mendil veriyor. Dantel. Ceren mendile bakıp kahkaha atıyor, ağlarken.']],
+      next: 'g2c' },
+
+    g2c: { set: 'ev', mood: 'gece', on: ['ceren', 'yigit'], lines: [
+      [N, 'Akşam. Dükkân. Ceren defteri bir daha açmış, bu sefer kırmızı sayfaları değil, mavi sayfaları okuyor. Babasının gündelik notları. Okudukça gülüyor. Sana da okuyor.'],
+      ['ceren', '“1994. Kadıköy, bir profesörün evi. Kombi değil, profesör bozuk. Kombi sağlam. Profesör üç saat kombinin felsefesini anlattı. Para almadım. Ben ona borçlandım.”'],
+      ['ceren', '“2001. Beşiktaş. Bir kedi kombinin içine girmiş. Kombi sağlam, kedi korkmuş. Kediyi çıkardım. Kedi beni tırmaladı. Ev sahibi kediye adımı koydu. Kemal. Kedi Kemal hâlâ yaşıyor mu acaba?”'],
+      [N, 'Yiğit rafların arasından kıkırdıyor. Ceren sayfayı çeviriyor. Bir sayfada duruyor. Yüzü değişiyor. Okumuyor. Sana çeviriyor. Bir not, mavi kalem, 1995: “Ceren doğdu. Bugün dükkânı açmadım. Bir kombi bekledi. Bir kere de o beklesin.”'],
+      [N, 'Ceren defteri kapatıyor. Gözlerini siliyor, babasının ceketinin koluyla. “Bir kombi beklesin” diyor. “Hayatında bir kere dükkânı açmamış. Ben doğunca.” Gülüyor, ağlarken.'],
+      [N, 'Yiğit tezgâhın arkasından bir şey çıkarıyor. Bir boru anahtarı. Eski, paslı, sapı bantlı. “Kemal Usta’nın anahtarı” diyor. “Bana vermişti. İlk gün. Ustam, bence senin olmalı.” Ceren anahtarı alıyor. Uzun uzun bakıyor. Sonra Yiğit’e geri veriyor. “Sende kalsın” diyor. “Bir çırak bir anahtarı tutar. Babam öyle derdi.”']],
+      next: 'g3' },
+
+
+    g3: { set: 'sokak', mood: 'gece', on: ['ceren', 'kaan'], son: true, lines: [
+      [N, 'Akşam. Minibüs. Ceren direksiyonda, sen yanında, Yiğit arkada, alet çantasına yaslanmış uyuyor. Cihangir’in yokuşları. Kar erimiş, sokaklar ıslak, ışıklar suda.'],
+      [N, 'Ceren bir şey söylemiyor bir süre. Sonra minibüsü yokuşun kenarına çekiyor. Motoru kapatmıyor. Kaloriferi açık. Sana dönüyor.'],
+      ['ceren', 'Babam Kaan’ı affetmemiş. Ama yazmış. Kimseye göstermemiş. Neden biliyor musun? Ben anladım bugün. Hatice Teyze’nin kombisini açınca anladım. Babam bekliyormuş. Kaan bir gün dönüp “usta, yanlış yaptım” desin diye. Hiç demedi.', 'dukkan_ozur'],
+      ['ceren', 'Sen dedin. Bugün dükkânda. “Özür dilerim.” Kaan on beş yılda demedi. Sen sekiz ayda dedin. Bilmiyorum bu ne demek. Ama bir şey.', 'dukkan_ozur'],
+      ['ceren', 'Babam Kaan’ı affetmemiş. Ama yazmış. Neden biliyor musun? Bekliyormuş. Kaan bir gün dönüp “usta, yanlış yaptım” desin diye. Hiç demedi. Sen de... sen de henüz tam demedin. Ama buradasın. Bir minibüste. Bu da bir şey.', '!dukkan_ozur'],
+      [N, 'Ceren’in telefonu çalıyor. Bilinmeyen numara. Hoparlöre alıyor. Bir ses, kibar, beyaz dişli bir ses.'],
+      ['kaan', 'Ceren Hanım. Kaan. Gelecek hafta hakem heyetinde görüşeceğiz. Ama bir şey söyleyeceğim önce. O hesap. KiraciGunlugu. Dün sizi savundu, düzeltme yaptı, IP’lerden bahsetti. Biz o hesaba dava açıyoruz. Hakaret, iftira, ticari itibar. Hesabın sahibi kimse, bulacağız.'],
+      ['kaan', 'Size bir tavsiye. O hesabın sahibini tanıyorsanız, ona söyleyin. Kendisi çıksın. Yoksa mahkeme çıkaracak. Mahkemenin çıkardığı adın üstüne bir de tazminat yazılır. Bir hesap kapanır. Bir dükkân da. İyi akşamlar.'],
+      [N, 'Telefon kapanıyor. Ceren telefona bakıyor. Sonra sana. Yiğit arkada uyanmış, gözleri kocaman.'],
+      [N, 'Dört yüz bin takipçi. Bir maske. Bir dava. Bir hakem heyeti, gelecek hafta. Kaan Bey bir isim istiyor. Senin ismini.'],
+      [N, 'Ceren minibüsün motorunu kapatıyor. Sessizlik. Yağmur başlıyor. Camda damlalar.']],
+      gelecek: 'Bir dava, bir maske, bir konser: Arda’nın ertelenen solosu, hakem heyetinden bir gün önceye denk geliyor ve sen dört yüz bin kişiye kim olduğunu söylemek zorunda kalabilirsin.' }
+  }
+};
