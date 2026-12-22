@@ -21,6 +21,15 @@ export const bolum7 = {
       ['begum', 'Nihat kırk yıldır bir sabah bile kahvaltımı geciktirmedi. Kırk yıl. Saat yedi. Tepsi. Çay. Bir gül. Bugün yok.'],
       [N, 'Begüm Hanım mutfakta. Hayatında ilk defa. Çay demlemeye çalışıyor. Demliği bulamıyor. Bir tencereye su koyuyor. Kar tezgâhta, izliyor.'],
       [N, 'Telefonun titriyor. Lara. “Bugün Hilton’da uluslararası kedi şovu var. Lady Fıstık yarışıyor. Katılımcı listesinde bir isim var: ‘Gulf Pets · Gözlemci.’ Bir de bir başka isim: ‘C. B.’ Gel.”']],
+      next: 'g0b' },
+
+    g0b: { set: 'yali', mood: 'safak', on: ['begum'], lines: [
+      [N, 'Nihat Bey’in odası. Mutfağın arkasında. Küçük. Bir yatak, bir dolap, bir masa. Duvarda tek bir resim. Bir yavru kedi. Islak. Bir balıkçı teknesinin altında. Albümdeki fotoğrafın aynısı.'],
+      [N, 'Masada her şey düzgün. Bir kalem, bir gözlük kılıfı, bir dua kitabı. Bir de bir zarf. Krem rengi. Kalın. Arma köşede. Üstünde Nihat Bey’in el yazısı: “Hanımefendiye. Dönmezsem açınız.”'],
+      [N, 'Begüm Hanım zarfı alıyor. Elleri titriyor. Zarfı ışığa tutuyor. İçinde bir kâğıt, katlı. Bir şey daha. Sert, küçük. Bir anahtar gibi.'],
+      ['begum', 'Dönmezsem açınız. Dönecek. Açmayacağım. Kırk yıldır bu evden bir gece bile ayrılmadı. Dönecek.'],
+      [N, 'Begüm Hanım zarfı açmadan çantasına koyuyor. Sonra çantayı omzuna asıyor. Bütün gün çantayı bırakmayacak. Bunu biliyorsun.'],
+      [N, 'Dolabın kapağı aralık. İçinde Nihat Bey’in takımları. Beş tane. Hepsi siyah. Bir askı boş. Bir de en altta bir çift lastik çizme. Kuru. Balıkçı çizmesi. Kimse Nihat Bey’i çizmeyle görmedi.']],
       next: 'g0x' },
 
     g0x: { set: 'yali', on: ['begum'], tepki: [{ satir: 2, secenekler: [{ t: 'Peruk çok güzel!', y: 1, ifade: 'kahkaha', cevap: 'Değil mi? Bir opera prensesi.' }, { t: '(aynaya bak)', y: 0 }, { t: 'Beni tanırlar ama.', y: -1, cevap: 'Kimse bakıcılara bakmaz.' }] }], lines: [
@@ -28,7 +37,7 @@ export const bolum7 = {
       [N, 'Begüm Hanım bir peruk çıkarıyor. Kızıl, kıvırcık. Sana uzatıyor. “Kedi şovuna gidiyorsan tanınmamalısın” diyor. “Can seni Kilyos’ta gördü.”'],
       ['begum', 'Bu peruğu 1989’da Viyana’da taktım. Bir operada. Kocam beni tanımadı, yanıma oturdu, flört etti. Sonra evlendik. Yani yine.'],
       [N, 'Peruğu takıyorsun. Aynada bir yabancı. Kızıl, kıvırcık, biraz dramatik. Begüm Hanım bir gözlük ekliyor. Mor çerçeve. “Mükemmel” diyor. “Bir kedi jürisi gibi.”'],
-      [N, 'Nihat Bey kapıda. Sandalyesinde. Turuncu sargı yok henüz. Peruğa bakıyor. Bir şey demiyor. Kaşı bir milim kalkıyor. Kırk yılda en büyük tepkisi.']],
+      [N, 'Kapının yanında Nihat Bey’in sandalyesi. Boş. Kırk yıldır her sabah o sandalyede ayakkabılarını bağlardı. Begüm Hanım sandalyeye bakıyor. Peruğu düzeltiyor. Senin değil, kendi saçını.']],
       next: 'g1' },
 
     g1: { set: 'sokak', on: ['lara'], lines: [
@@ -47,6 +56,16 @@ export const bolum7 = {
       [N, 'Balo salonu. Avizeler. Kırmızı halı. Bir sahne. Sahnede bir masa, masada bir kedi, kedinin etrafında üç jüri. Biri kedinin dişlerine bakıyor. Biri kuyruğunu ölçüyor. Biri bir şey yazıyor.'],
       [N, 'Salonun etrafında stantlar. Mamalar, tasmalar, kedi kumları, bir de kedi falcısı. Bir stant: turuncu, logolu. “Gulf Pets · Global Premium Pets.” Standın başında iki adam. Takım elbiseli. Biri Arapça konuşuyor, telefonda.'],
       [N, 'Ve standın yanında, bir şampanya bardağıyla, sarı saçlı, beyaz keten ceketli biri. Kolunda bir altın saat. Can.']],
+      next: 'g1c' },
+
+    g1c: { set: 'gazino', on: ['lara'], tepki: [{ satir: 4, secenekler: [{ t: 'Kedi falı ne ya!', y: 1, ifade: 'kahkaha', cevap: 'Kediler her şeyi bilir canım.' }, { t: '(falcıyı dinle)', y: 0 }, { t: 'Saçmalık bunlar.', y: -1, ifade: 'kizgin', cevap: 'Saçmalık da bir fal.' }] }], lines: [
+      [N, 'Stantların arasında mor bir çadır. Bir tabela: “Madam Pati · Kedi Falı.” İçeride bir kadın. Türban gibi bağlanmış bir şal, kocaman küpeler. Kucağında siyah bir kedi.'],
+      [N, 'Madam Pati seni çağırıyor. Elini. Kızıl peruğuna bakıyor. “Sen jüri değilsin” diyor. “Sen bir şey arıyorsun.” Lara arkandan iteliyor. “Otur” diyor. “İki dakika. Fıstık yorgun.”'],
+      [N, 'Madam Pati siyah kediyi masaya koyuyor. Kedi bir iskambil destesinin üstüne yatıyor. Madam Pati kedinin altından bir kart çekiyor. Bir deniz feneri resmi. Kırmızı beyaz.'],
+      [N, 'Madam Pati bir kart daha çekiyor. Bir dalga. Bir tane daha. Bir tekne. Kırmızı. Ters çevrilmiş.'],
+      ['lara', 'Madam, bunlar fal kartı mı, Boğaz turu broşürü mü?'],
+      [N, 'Madam Pati Lara’ya bakmıyor. Sana bakıyor. Sesi alçalıyor. “Beyaz bir kedi denize atlayacak” diyor. “Korkma. Kediler suyu sevmez ama evlerini daha çok sever.”'],
+      [N, 'Madam Pati elini uzatıyor. “Yüz lira” diyor. Lara ödüyor. Çadırdan çıkarken siyah kedi arkandan miyavlıyor. Bir kere. Uzun.']],
       next: 'g2' },
 
     g2: { set: 'gazino', on: ['lara', 'can'], lines: [
@@ -72,6 +91,15 @@ export const bolum7 = {
       [N, 'Bir Bengal kedisi kafesinden kaçmış, koridorda koşuyor. Arkasında üç kişi. Biri sana çarpıyor. Lady Fıstık’ın rozeti yere düşüyor. Alıyorsun.'],
       [N, 'Koridorun sonunda Gulf Pets’in adamı. Telefonda. Arapça. Sonra İngilizce, kısa: “Tonight. Nine. Fener.” Telefonu kapatıyor. Seni görüyor. Bir kulis görevlisi sanıyor. Boş kahve bardağını uzatıyor. Alıyorsun.'],
       [N, 'Lara arkandan yetişiyor. Nefes nefese. “Can terasa çıktı” diyor. “Yalnız değil.”']],
+      next: 'g2d' },
+
+    g2d: { set: 'gazino_ust', on: ['lara', 'tolga?gece_tolga'], lines: [
+      [N, 'Kulisin kapısında bir garson. Siyah yelek, papyon, tepside şampanya. Burnu kıpkırmızı. Tolga. Gece nöbetinden beri uyumamış. Gülmemek için tepsiye bakıyorsun.', 'gece_tolga'],
+      ['tolga', 'Garson kılığı. Kedi şovunda polis kılığı olmaz. Hapşu! Bu salonda üç yüz kedi var. Ben ölüyorum. Ama buradayım.', 'gece_tolga'],
+      [N, 'Telefonuna bir mesaj. Dr. Ali: “Gece düşündüm. Biri çipi çıkarırsa ensede bir kesik kalır. Küçük. İki dikiş. Bir veteriner yapmıştır. Ben o dikişi görsem tanırım. Kimin dikişi olduğunu da.”', 'gece_ali'],
+      [N, 'Telefonuna bir mesaj. Begüm Hanım: “Çantam omzumda. Zarf içinde. Açmadım. Sen de açma dersen açmam. Sultan’ı bul.”', 'gece_begum'],
+      [N, 'Lara Lady Fıstık’ı bir fön makinesinin önüne tutuyor. Fıstık’ın tüyleri havalanıyor. Bir aslan gibi. “Sakin ol” diyor Lara. Kime söylediği belli değil. Kediye, sana, kendine.'],
+      [N, 'Terasın kapısı aralık. Dışarıdan bir duman. Bir kahkaha. Can’ın kahkahası. Bir de bir ses. Arapça. Rüzgâr sesleri karıştırıyor.']],
       next: 'g3' },
 
     g3: { set: 'gazino_bahce', mood: 'gece', on: ['can'], lines: [
