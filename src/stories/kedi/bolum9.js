@@ -80,7 +80,8 @@ export const bolum9 = {
       [N, 'Karantinanın arka yolu. Arabayı uzağa park ediyorsunuz. Yürüyerek. Orman. Bir baykuş. Uzakta köpekler.'],
       [N, 'Lara topuklularını çıkarmış, elinde tutuyor. Çorapla yürüyor. Dikenler. Bir şey demiyor. Lady Fıstık arabada kaldı. “Bu iş ona göre değil” dedi.'],
       [N, 'Dr. Ali fenerini kısıyor. Bir duvar. Eski, taş, yer yer yıkık. Duvarın üstünde cam kırıkları. Dr. Ali çantasından bir battaniye çıkarıyor. Camların üstüne seriyor. “Bunu köpek yakalamak için taşırım” diyor. “İlk defa insan için.”'],
-      [N, 'Duvarın öbür tarafında bir bekçi kulübesi. Işık yanık. İçinde bir bekçi. Uyuyor. Kucağında bir köpek. O da uyuyor. Lara fısıldıyor: “İkisi de horluyor.”']],
+      [N, 'Duvarın öbür tarafında bir bekçi kulübesi. Işık yanık. İçinde bir bekçi. Uyuyor. Kucağında bir köpek. O da uyuyor. Lara fısıldıyor: “İkisi de horluyor.”'],
+      [N, 'Lara fısıldıyor. “Bekçi uyuyorsa köpek de uyur” diyor. “Benim teyzem böyle derdi. Teyzem hiç bekçi görmedi ama.” Dr. Ali gülmemek için dudağını ısırıyor. Battaniyeyi duvarın üstüne atıyor.']],
       next: 'i1ky' },
 
     i1ky: { set: 'sokak', mood: 'gece', on: ['ali', 'lara'], tepki: [{ satir: 3, secenekler: [{ t: 'Kurabiye diplomasisi!', y: 1, ifade: 'kahkaha', cevap: 'Teyzelerin silahı bu.' }, { t: '(nefesini tut)', y: 0 }, { t: 'Lara, dikkat et!', y: -1, ifade: 'endiseli', cevap: 'Dikkat ediyorum. Köpek de.' }] }], lines: [

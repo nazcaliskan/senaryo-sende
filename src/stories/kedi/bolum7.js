@@ -94,7 +94,8 @@ export const bolum7 = {
       [N, 'Bir kart, bir dosya, bir kalem. Masadan alıyorsun. Kimse bir şey demiyor. Bir jüri üyesi geçiyor, sana bir bardak su uzatıyor. “Tut” diyor. Tutuyorsun. Artık jüri asistanısın.', 'kilik_juri'],
       [N, 'Balo salonu. Avizeler. Kırmızı halı. Bir sahne. Sahnede bir masa, masada bir kedi, kedinin etrafında üç jüri. Biri kedinin dişlerine bakıyor. Biri kuyruğunu ölçüyor. Biri bir şey yazıyor.'],
       [N, 'Salonun etrafında stantlar. Mamalar, tasmalar, kedi kumları, bir de kedi falcısı. Bir stant: turuncu, logolu. “Gulf Pets · Global Premium Pets.” Standın başında iki adam. Takım elbiseli. Biri Arapça konuşuyor, telefonda.'],
-      [N, 'Ve standın yanında, bir şampanya bardağıyla, sarı saçlı, beyaz keten ceketli biri. Kolunda bir altın saat. Can.']],
+      [N, 'Ve standın yanında, bir şampanya bardağıyla, sarı saçlı, beyaz keten ceketli biri. Kolunda bir altın saat. Can.'],
+      [N, 'Can bir kedi sahibiyle konuşuyor. Gülüyor, kartvizit veriyor. Kedi sahibinin kucağındaki Van kedisini seviyor. Elini çekerken parmaklarını ovuşturuyor. Tüyleri kokluyor. Bir alıcı gibi. Bir kedi sever gibi değil.']],
       next: 'g1c' },
 
     g1c: { set: 'gazino', on: ['lara'], tepki: [{ satir: 4, secenekler: [{ t: 'Kedi falı ne ya!', y: 1, ifade: 'kahkaha', cevap: 'Kediler her şeyi bilir canım.' }, { t: '(falcıyı dinle)', y: 0 }, { t: 'Saçmalık bunlar.', y: -1, ifade: 'kizgin', cevap: 'Saçmalık da bir fal.' }] }], lines: [
@@ -174,7 +175,8 @@ export const bolum7 = {
       [N, 'Telefonuna bir mesaj. Dr. Ali: “Gece düşündüm. Biri çipi çıkarırsa ensede bir kesik kalır. Küçük. İki dikiş. Bir veteriner yapmıştır. Ben o dikişi görsem tanırım. Kimin dikişi olduğunu da.”', 'gece_ali'],
       [N, 'Telefonuna bir mesaj. Begüm Hanım: “Çantam omzumda. Zarf içinde. Açmadım. Sen de açma dersen açmam. Sultan’ı bul.”', 'gece_begum'],
       [N, 'Lara Lady Fıstık’ı bir fön makinesinin önüne tutuyor. Fıstık’ın tüyleri havalanıyor. Bir aslan gibi. “Sakin ol” diyor Lara. Kime söylediği belli değil. Kediye, sana, kendine.'],
-      [N, 'Terasın kapısı aralık. Dışarıdan bir duman. Bir kahkaha. Can’ın kahkahası. Bir de bir ses. Arapça. Rüzgâr sesleri karıştırıyor.']],
+      [N, 'Terasın kapısı aralık. Dışarıdan bir duman. Bir kahkaha. Can’ın kahkahası. Bir de bir ses. Arapça. Rüzgâr sesleri karıştırıyor.'],
+      [N, 'Fön makinesinin sesinin altında Lara fısıldıyor. “Sen kapıya yaklaş” diyor. “Ben burada gürültü yaparım. Gürültü benim uzmanlığım.” Makineyi sonuna kadar açıyor. Lady Fıstık bir bulut oluyor.']],
       next: 'g3' },
 
     g3: { set: 'gazino_bahce', mood: 'gece', on: ['can'], lines: [

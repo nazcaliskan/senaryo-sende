@@ -97,7 +97,8 @@ export const bolum2 = {
       [N, 'Nihat Bey büyüteci bırakıyor. Yüzü beyaz. “Begüm Hanım’ın kâğıdı” diyor. “Kendi armalı. Bu yalıdan başka hiçbir yerde yok. Çekmecesinde. Kilitli.”', 'not_isik'],
       [N, 'Not içeriden yazılmış. Bu yalıdan. Bu yalının kâğıdıyla.', 'not_isik'],
       [N, 'Notu zarfına koyuyorsun. Nihat Bey bakıyor. “Hangi uzman?” diyor. Bilmiyorsun. Nihat Bey başını sallıyor. “Sarıyer’de bir uzman var” diyor. “Kedi uzmanı. Fikriye Hanım. Sahilde. Kırk kedisi var. Polisten iyi.”', 'not_birak'],
-      [N, 'Nihat Bey pencereye yürüyor. Boğaz’a bakıyor. “Sahilde bir kadın var” diyor. “Fikriye Hanım. Sultan’ı bulduğumuz gece o da oradaydı. Sarıyer’deki her kediyi bilir.”']],
+      [N, 'Nihat Bey pencereye yürüyor. Boğaz’a bakıyor. “Sahilde bir kadın var” diyor. “Fikriye Hanım. Sultan’ı bulduğumuz gece o da oradaydı. Sarıyer’deki her kediyi bilir.”'],
+      [N, 'Nihat Bey kütüphanenin kapısında duruyor bir an. “Bakıcı” diyor. Ses tonu değişiyor. “Hanımefendiye notu ışığa tuttuğunuzu söylemeyin. Daha değil. Önce Sultan Bey.” Kapıdan çıkıyor. Ayak sesleri koridorda hızlanıyor.']],
       next: 'b2c' },
 
     b2c: { set: 'yali', on: ['nihat'], tepki: [{ satir: 4, secenekler: [{ t: 'Siz de mi uyanıktınız?', y: -1, ifade: 'saskin', cevap: 'Ben her sabah beşte uyanırım.' }, { t: '(ekrana bak)', y: 0 }, { t: 'Yazıcı bozuktur belki.', y: 1, ifade: 'gulumse', cevap: 'Belki. Makineler de yaşlanır.' }] }], lines: [
@@ -130,6 +131,7 @@ export const bolum2 = {
         { t: '“Teyze, zamanım yok. Yetmiş iki saat. Sadece bir haber verin.”', to: 'b3b', set: 'fikriye_gec', guven: { fikriye: -1 } }] },
 
     b3b: { set: 'sariyer_sahil', on: ['fikriye'], lines: [
+      [N, 'Tek kulaklı kedi Fikriye Teyze’nin ayakkabısının üstüne oturuyor. Fikriye Teyze kımıldamıyor. “Bunun adı Ferdi” diyor. “Kulağını bir kavgada kaybetti. Kavgayı kazandı ama. Bunu unutma. Kaybeden her zaman kaybetmez.”'],
       [N, 'Fikriye Teyze telefonu kulağına götürüyor. “Kızlar” diyor. “Beyaz Van. Bir mavi bir kehribar göz. Görenler yazsın. Bakıcı bizden.” Sonra telefonu kapatıyor. “Bir saat” diyor. “İki yüz teyze bir saatte bir şehri tarar.”', 'fikriye_soz'],
       [N, 'Fikriye Teyze sana bakıyor. Uzun. “Yetmiş iki saat” diyor. “Kediler zamana bakmaz. Teyzeler de.” Bir mama kutusu daha açıyor. Seni görmezden geliyor. Kırk kedi de.', 'fikriye_gec'],
       [N, 'Sahilin ilerisinde bir kafe. Pembe tenteli. Önünde bir kalabalık. Telefonlar havada. Ortada biri, bir kedi taşıma çantasıyla.']],

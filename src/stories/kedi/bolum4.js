@@ -158,6 +158,14 @@ export const bolum4 = {
       [N, 'Dr. Ali başını sallıyor. Kafesi kapatıyor. Kar’ın başını okşuyor parmaklıkların arasından. “Haklısın” diyor. “Yorgunluktan saçmaladım.” Sana bakıyor. “Ama iyi ki saçmaladım. Hayır dediğin için.”', 'kar_hayir'],
       [N, 'Telefonun titriyor. Nihat Bey. Hiç aramaz. Arıyor. Sesi titrek.'],
       ['nihat', 'Begüm Hanım geldi. Paris’ten. Habersiz. Salonda. Sizi bekliyor. Bir de... Can Bey’i soruyor.']],
+      next: 'd3c' },
+
+    d3c: { set: 'sariyer_barinak', mood: 'gece', on: ['ali'], lines: [
+      [N, 'Barınağın kapısında Hatice. Kaz. Karanlıkta beyaz bir gölge. Minibüse doğru yürüyorsun, Hatice arkandan geliyor. Bir adım geride. Bu sefer paçanı çekmiyor. Sadece yürüyor.'],
+      [N, 'Kar’ın taşıma çantası Dr. Ali’nin elinde. Kar içinde, ön kapağın ızgarasından bakıyor. Barınağa. Kafeslere. Kaptan’a. Kaptan çantanın önüne oturuyor. Kuyruğunu sallamıyor. Bir veda gibi.', 'kar_yem'],
+      [N, 'Kar kafesinde. Battaniyesi yeni. Dr. Ali kafesin kapısına küçük bir kâğıt yapıştırıyor. “Kar · ev arıyor · seçici.” Kaptan kafesin önüne yatıyor. Nöbet tutar gibi.', 'kar_hayir'],
+      [N, 'Dr. Ali minibüsün anahtarını çeviriyor. Motor bir öksürüyor. Bir daha. Üçüncüde çalışıyor. “Bu minibüs de barınaktan” diyor. “Kimse sahiplenmedi. Ben sahiplendim.”'],
+      [N, 'Hatice kapıda duruyor. Minibüs uzaklaşırken bir kere bağırıyor. Uzun, kızgın, kaz sesi. Dr. Ali aynadan bakıyor. “Seni sevdi” diyor. “Hatice kimseye bağırmaz. Sadece sevdiklerine.”']],
       next: 'd3x' },
 
     d3x: { set: 'sokak', mood: 'gece', on: ['ali'], lines: [

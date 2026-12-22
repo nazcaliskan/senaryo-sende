@@ -91,7 +91,8 @@ export const bolum3 = {
       [N, 'Öğlen. Sarıyer sahili. Bir balık-ekmek. Bir bank. Bir mola. Sabahtan beri üç sahte ihbar.'],
       [N, 'Bir martı bankın arkasında. Bekliyor. Balığın yarısını yerken martı iniyor. Ekmeğin öbür yarısını kapıyor. Uçuyor.'],
       [N, 'Yanındaki banktaki amca gülüyor. “Sarıyer martısı” diyor. “Sultan’dan bile şımarık.” Amca da Sultan’ı biliyor.'],
-      [N, 'Amca bir şey daha söylüyor. Cuma gecesi fırtınada iskelede biri vardı. Rıfat Usta’nın teknesinin orada. Bir ışık. Bir kamera ışığı. Kırmızı. “Rıfat’ın kamerası” diyor. “Teknesini kimse çalmasın diye takmış. Bütün gece kaydeder.”']],
+      [N, 'Amca bir şey daha söylüyor. Cuma gecesi fırtınada iskelede biri vardı. Rıfat Usta’nın teknesinin orada. Bir ışık. Bir kamera ışığı. Kırmızı. “Rıfat’ın kamerası” diyor. “Teknesini kimse çalmasın diye takmış. Bütün gece kaydeder.”'],
+      [N, 'Amca simidinin yarısını martıya atıyor. Martı yakalıyor havada. “Rıfat’ın kamerası her şeyi çeker” diyor. “Bir keresinde benim karımın kayınvalidesiyle kavgasını çekti. Bütün iskele izledi. Rıfat’a git. Çay iç. Sonra sor. Önce sorarsan söylemez.”']],
       next: 'c2' },
 
     c2: { set: 'sariyer_sahil', on: ['tolga'], lines: [
@@ -119,7 +120,8 @@ export const bolum3 = {
       [N, 'Kahveci kartvizite baktığını görüyor. Gülüyor. “Necmi” diyor. “Önce kediyi bulamazsın. Sonra Necmi bulur. Sonra parasını alır. Bir mucize. Her seferinde.”'],
       [N, 'Kahvehanedeki balıkçılardan biri tavlayı bırakıyor. “Necmi’nin bir minibüsü var” diyor. “İçinde kafesler. Kedileri sahnelere kiralar. Dizilere, reklamlara, düğünlere. Bir kedi bir gün, bin lira.”'],
       [N, 'Bir başka balıkçı ekliyor: “Necmi kediye kötü bakmaz ama. Kendi yemez, kediye yedirir. Hırsız ama kedi hırsızı. Ayrı bir kategori.”'],
-      [N, 'Kartviziti panodan alıyorsun. Arkasında bir telefon numarası. Bir de kurşun kalemle yazılmış bir adres yarısı. “Bahçeköy, barınak yolu...” Gerisi silinmiş.']],
+      [N, 'Kartviziti panodan alıyorsun. Arkasında bir telefon numarası. Bir de kurşun kalemle yazılmış bir adres yarısı. “Bahçeköy, barınak yolu...” Gerisi silinmiş.'],
+      [N, 'Kahveci tezgâhın altından bir şey çıkarıyor. Bir fotoğraf. Eski, köşeleri kıvrık. Genç bir Necmi, kucağında beyaz bir kedi, bir düğün salonunda. Arkada bir gelin, hapşırıyor. “Necmi’nin ilk işi” diyor kahveci. “Gelin kediye alerjikti. Necmi o gün öğrendi. Kiralamadan önce sor.”']],
       next: 'c2d' },
 
     c2d: { set: 'sokak', on: [], lines: [

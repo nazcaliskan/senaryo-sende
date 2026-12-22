@@ -94,7 +94,8 @@ export const bolum5 = {
       [N, 'Hasan Reis kâseyi görüyor. Gülümsüyor. Dişleri eksik. “Takım elbiseli yine gelmiş” diyor. “Her sabah. Balıkçı için.”'],
       [N, 'Balıkçı. Nihat Bey’in Sultan’a verdiği ilk ad. Hasan Reis de biliyor. “Yavru o kulübede uyurdu” diyor. “Ağların üstünde. Sonra o bey aldı götürdü. Ben ‘Balıkçı’ derdim, o da ‘Balıkçı’ dedi. Sonra zengin oldu, adı değişti.”'],
       [N, 'Hasan Reis kulübenin kapısındaki taşı kaldırıyor. İçeride ağların arasında küçük bir oyuk. Tüylerle dolu. Yedi yıllık tüyler. Beyaz.'],
-      [N, 'Hasan Reis “Kedi doğduğu yeri unutmaz” diyor. Fikriye Teyze’nin sözünün aynısı. Bu kıyıda herkes aynı şeyi söylüyor. Sanki herkes bir şeyi bekliyor.']],
+      [N, 'Hasan Reis “Kedi doğduğu yeri unutmaz” diyor. Fikriye Teyze’nin sözünün aynısı. Bu kıyıda herkes aynı şeyi söylüyor. Sanki herkes bir şeyi bekliyor.'],
+      [N, 'Hasan Reis bir de bir şey gösteriyor. Teknenin altında, kumda, minik izler. Taze değil. Eski, rüzgârın silemediği. “Her sabah bakıyorum” diyor. “Bir gün yine olur diye. Kedi bu. Bir gün döner.”']],
       next: 'e2x' },
 
     e2x: { set: 'sokak', on: ['necmi'], lines: [
@@ -146,7 +147,8 @@ export const bolum5 = {
       [N, 'Lara’ya CAN 1 plakalı arabayı gösteriyorsun. Lara Fıstık’ı kucağına alıyor. Arabanın yanına yürüyor. Bir fotoğraf çekiyormuş gibi. Fıstık arabanın kapısını kokluyor. Sonra tıslıyor. Sırtı kabarıyor.', 'lara_ortak'],
       ['lara', 'Fıstık bu kokuyu ayakkabında da aldı. Sultan burada oturmuş. Ben sana dedim. Fıstık yanılmaz.', 'lara_ortak'],
       [N, 'Lara seni süzüyor. “Sultan iyi demiştin” diyor. “Sanat demiştin. Sanat Kilyos otoparkında mı?” Telefonunu kaldırıyor. Bir fotoğraf. Senin. Paylaşmıyor. Saklıyor.', 'lara_sus'],
-      [N, 'Lara çekimine dönüyor. Işık ayarı. Fıstık yine şezlongda. Ama Lara bir kere daha CAN 1’e bakıyor. Bir influencer bir hikâye sezdi. Hikâye kimseyi beklemez.']],
+      [N, 'Lara çekimine dönüyor. Işık ayarı. Fıstık yine şezlongda. Ama Lara bir kere daha CAN 1’e bakıyor. Bir influencer bir hikâye sezdi. Hikâye kimseyi beklemez.'],
+      [N, 'Lady Fıstık şezlongdan inip otoparkın kumuna patisini koyuyor. Hemen geri çekiyor. Sıcak. Lara onu kucağına alıyor. “Prenses” diyor. “Kum sevmez. Ama kumda güzel çıkar.” Fotoğraf. Fıstık yüzünü buruşturuyor. En güzel karesi bu oluyor.']],
       route: [['kar_yem', 'e4k'], ['', 'e4']] },
 
     e4k: { set: 'yali', mood: 'gece', on: ['begum', 'nihat'], lines: [
