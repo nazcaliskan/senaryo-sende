@@ -158,6 +158,27 @@ export const ESLEME = {
     anne: '5NSKPdyhYtKjejoW8FWP',          // Birgül
     bulent: 'cPlDLyczZI3DeWQCtdoq'        // Emir Berat - Dynamic Podcast Host
   },
+  sandik: {
+    tahsin: 'hl7naHI8cIii9UUkxCK4',        // Sadık Açıkgöz
+    deniz: '9PGcPEh9s69tuqMoqRUn',         // Gamze - Excited, friendly, serious
+    nuran: '5NSKPdyhYtKjejoW8FWP',         // Birgül
+    cevdet: 'JAVZZYOJHsb1P8jIHzsg',        // Serhat Topcu
+    hayriye: '5Sv4oz4UmgctrUXTqWne',       // Ayla - Warm & Reassuring Storyteller
+    oguz: '0ihNFH9CLA2jdpJLovFF',          // Bahadır - Podcast Host
+    semih: 'YrlrmEiliSdbYAzQjOWi',         // Aras
+    murat: 'cPlDLyczZI3DeWQCtdoq',         // Emir Berat - Dynamic Podcast Host
+    aysen: 'EaGhLW8G52a4yYz9ESds'         // Saadet - Warm & Sophisticated
+  },
+  kedi: {
+    nihat: '0DihkedLJYKoWg7H1u4d',         // Ergun Kalbak
+    begum: '3RAS6p8aLYWjnDrLwCBG',         // Sinem Ferda
+    ali: 'wUrOaPFTi2R6OmN70H5b',           // Doğucan - Calm Turkish Storyteller
+    necmi: 'WjjxxySL0rCvplS16w8S',         // Ufuk C.
+    lara: 'Nrelr6S9zIOMdQDRRk7Z',          // Miren - Engaging & Friendly & Charming
+    tolga: '32QWzFeRNc1We22vaf76',         // Barış - Warm Turkish Narrator
+    fikriye: 'EVZ9Mv5NEajeG0B2GSD5',       // Perihan - Warm & Calm Mature Narrator
+    can: 'fgjjA5EtOKs7MMYyrIQK'           // emir
+  },
   maslak: {
     nermin: 'qLdPxFtPuffoxx5gieBJ',        // Sibel Malkoc
     eda: 'NKmxBPYT73SlbIHxGqRK',           // Tuğçe

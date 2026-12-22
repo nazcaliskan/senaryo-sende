@@ -81,3 +81,36 @@ kapağını açmış, kapı eşiğinde bereli, battaniyeye sarılı oyuncu; tava
 | bulent | Bülent Abi | 55 · erkek | göbekli, bıyıklı, kucağında kedi | kazak, terlik | apartman yöneticisi, her şeyi doğalgaz şirketine bağlar | e13 |
 | kaan | Kaan Bey | 45 · erkek | jöleli saç, bembeyaz dişler | lacivert takım, turuncu kravat | IsıPlus satış müdürü, Kemal Usta'nın eski çırağı | e27 |
 | anne | Annen | 58 · kadın | koyu boyalı saç, gözlük | bluz | İzmir'den görüntülü arar, “yetkili servis olsun” | k02 |
+
+## Sandıktan Babam Çıktı (`sandik`) · Gündelik hayat · mahalle seçimi komedisi
+Kapak önerisi: akşamüstü, Kuzguncuk'ta ahşap evlerin arasında üçüncü kat balkonu; bıyıklı, 1994 model geniş kravatlı emekli postacı Tahsin
+elinde çorba kepçesiyle mahalleye bağırıyor, arkasında unlu önlüklü Nuran gözleme tepsisiyle gülüyor; duvarlarda mor fonlu seçim afişleri.
+Plan karakterleri: `tahsin` (kahkaha), `nuran` (gulumse).
+
+| anahtar | ad | yaş / cinsiyet | görünüş | kıyafet | kişilik | şimdiki yedek avatar |
+|---|---|---|---|---|---|---|
+| tahsin | Baban Tahsin | 64 · erkek | gri saç, kalın bıyık | gömlek, yelek; kampanyada geniş eski kravatlı takım | emekli postacı, her kapıyı bilir, inatçı, saf | e27 |
+| nuran | Annen Nuran | 60 · kadın | koyu saç topuz | bluz, unlu önlük | gözlemeci, pratik, kampanyanın gizli beyni | k02 |
+| cevdet | Muhtar Cevdet | 58 · erkek | koyu saç, bıyık | lacivert ceket; kehribar tespih | 18 yıllık muhtar ve bakkal, yorgun, kaypak | e13 |
+| deniz | Deniz | 27 · kadın | uzun koyu saç | keten ceket; gece eşofman | influencer aday, sonradan gelme, vicdanlı | k15 |
+| oguz | Oğuz | 32 · erkek | kısa sakal, toprak eller | iş gömleği | marangoz, bostan gönüllüsü, az konuşur | e08 |
+| hayriye | Hayriye Teyze | 75 · kadın | bembeyaz topuz | hırka; kucağında kedi Bülbül | mahallenin en eski seçmeni, tavlacı | k22 |
+| semih | Semih | 16 · erkek | kapüşonlu, kulaklıklı | kapüşonlu sweatshirt | kahvecinin oğlu, kampanyanın rapçi sosyal medya müdürü | e20 |
+| murat | Müteahhit Murat | 50 · erkek | jöleli saç, beyaz dişler | lacivert takım, turuncu kravat | rezidans müteahhidi, baklava rüşvetçisi | e24 |
+| aysen | Ayşen Hanım | 45 · kadın | gözlüklü, topuz | ceket | ilçe seçim kurulu memuru, sabrı az ama adil | k07 |
+
+## Kedi Gitti, Fidye Geldi (`kedi`) · Gizem · polisiye komedi
+Kapak önerisi: gece, Sarıyer'de bembeyaz ahşap bir yalının açık penceresinde rüzgârla uçuşan perde; pervazda uzun beyaz bir tüy; önde
+siyah takımlı, beyaz eldivenli yaşlı uşak Nihat şaşkın, yanında topuzlu, kocaman gözlüklü Begüm Hanım; uzakta kırmızı-beyaz deniz feneri.
+Plan karakterleri: `nihat` (saskin), `begum` (gulumse). (Kedi Sultan Mahmut: beyaz uzun tüylü Van kedisi, bir göz mavi bir göz kehribar.)
+
+| anahtar | ad | yaş / cinsiyet | görünüş | kıyafet | kişilik | şimdiki yedek avatar |
+|---|---|---|---|---|---|---|
+| begum | Begüm Hanım | 58 · kadın | sarı boyalı saç topuz, kocaman gözlük | lila şal, palto | sosyete, kırk maddelik kedi listesi, dramatik | k02 |
+| nihat | Uşak Nihat Bey | 70 · erkek | beyaz saç, dimdik | siyah takım, beyaz eldiven | kırk yıllık uşak, sadık, sırrı var | e27 |
+| ali | Dr. Ali | 35 · erkek | ıslak koyu saç | yeşil veteriner önlüğü, lastik çizme | barınak veterineri, şefkatli, esprili | e30 |
+| tolga | Komiser Yardımcısı Tolga | 33 · erkek | kısa saç, kızarık burun | sivil ceket | kedi alerjili polis, keskin | e07 |
+| fikriye | Fikriye Teyze | 70 · kadın | gri topuz | balıkçı yaka kazak, pazar arabası | sahildeki kırk kedinin annesi, 200 teyzelik ağ | k09 |
+| can | Can | 30 · erkek | sarı saç | beyaz keten gömlek, altın saat | Begüm'ün yeğeni, borçlu, fidyeci | e08 |
+| lara | Lara | 26 · kadın | pembe saç | pembe ceket | rakip kedi influencer'ı, kedisi Lady Fıstık | k15 |
+| necmi | Pire Necmi | 50 · erkek | bıyık, kasket | kedi tüylü hırka | “kiralık kedi” işleten eski kedi hırsızı | e24 |

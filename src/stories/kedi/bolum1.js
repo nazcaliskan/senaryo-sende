@@ -1,0 +1,113 @@
+import { N } from '../_ortak.js';
+
+// Kedi Gitti, Fidye Geldi · Bölüm 1: "Açık Pencere"
+// Kanon: docs/KEDI_KANON.md
+// Mekânlar: sokak (Sarıyer yokuşu), yali (Begüm Hanım'ın yalısı), iskele/gece (yalının iskelesi), yali/yagmur (fırtına), yali/safak, sariyer_sahil/safak.
+// KARAKTERLER: begum (görüntülü), nihat, can, sultan (kedi; konuşmaz).
+// Bu bölümün bayrakları:
+//   kural_harfiyen / kural_esnek        Begüm Hanım'ın kırk maddelik listesi
+//   can_selam / can_supheli             gece iskelede Can
+//   sabah_ara / sabah_kendin            sabah ilk ne yaptın
+
+export const cast = {};
+
+export const bolum1 = {
+  start: 'a0',
+  nodes: {
+    a0: { set: 'sokak', bolum: 'Bölüm 1 · Açık Pencere', on: [], lines: [
+      [N, 'Cuma. Öğleden sonra. Sarıyer’in yokuşu. Bir bisiklet, bir sırt çantası, bir telefon.'],
+      [N, 'Telefonda bir uygulama: “Pati Bakıcı.” Puanın 4,9. Otuz iki köpek, on dokuz kedi, bir kaplumbağa. Kaplumbağa bir yıldız verdi. Kaçmıştı. Bulundu ama kızgındı.'],
+      [N, 'Yeni iş. Hafta sonu. Ücret: normalin on katı. Müşteri: “B.H.” Not: “Gizlilik sözleşmesi imzalanacaktır.”'],
+      [N, 'Yokuşun sonunda bir kapı. Demir, yeşil, yüksek. Arkasında bir yalı. Beyaz, ahşap, üç katlı. Boğaz’a bakan yüz pencere.'],
+      [N, 'Zile basıyorsun. Kapı açılıyor. Kendiliğinden. Bir hoparlörden bir ses: “Ayakkabılarınızı çıkarınız. Sultan Bey toz sevmez.”']],
+      next: 'a1' },
+
+    a1: { set: 'yali', on: ['nihat'], lines: [
+      [N, 'Giriş. Mermer. Avize. Duvarda yağlı boya bir portre. Bir kedi. Beyaz, uzun tüylü, bir gözü mavi, bir gözü kehribar. Taç takmış. Gerçek taç değil. Herhalde.'],
+      [N, 'Portrenin altında bir adam. Yetmişlerinde. Siyah takım, beyaz eldiven, dimdik. Uşak Nihat Bey. Bir gümüş tepside bir kâğıt.'],
+      ['nihat', 'Hoş geldiniz. Sultan Mahmut Bey’in hafta sonu bakıcısı. Begüm Hanım Paris’te. Ben de buradayım. Ama ben kedilere bakmam. Kediler bana bakar.'],
+      [N, 'Kâğıt bir liste. Kırk madde. “Madde 1: Sultan Bey sabah 07.00’de uyanır, uyandırılmaz. Madde 2: Mama Japon, ton balıklı, oda sıcaklığında. Madde 7: Sultan Bey’e ‘pisi’ denmez.”'],
+      [N, '“Madde 23: Sultan Bey’in Instagram hesabı (1,2 milyon takipçi) için günde üç fotoğraf. Işık doğal olacak.” “Madde 40: Sultan Bey yalıdan çıkmaz. Hiçbir koşulda.”'],
+      [N, 'Merdivenden bir şey iniyor. Yavaş. Kraliyet adımlarıyla. Beyaz. Bir gözü mavi, bir gözü kehribar. Sultan Mahmut. Sana bakıyor. Seni değerlendiriyor. Başını çeviriyor. Değerlendirme bitti. Geçemedin.']],
+      ipucu: 'Kırk madde bir kediyi korumak için mi yazılmış, bir kadını sakinleştirmek için mi? Listeye nasıl yaklaştığın, bu evdeki herkesin sana nasıl bakacağını belirler.',
+      choices: [
+        { t: 'Listeyi katla, cebine koy. “Harfiyen uygulanacak.”', to: 'a1b', set: 'kural_harfiyen', guven: { begum: +1 } },
+        { t: 'Sultan’ın önüne çömel. “Biz anlaşırız. Kırk madde olmadan.”', to: 'a1b', set: 'kural_esnek', guven: { takip: +1 } }] },
+
+    a1b: { set: 'yali', on: ['nihat', 'begum'], lines: [
+      [N, 'Nihat Bey başını hafifçe eğiyor. Yirmi derece. Bir onay. “Begüm Hanım sizi sevecek” diyor. “Listeyi okuyan ilk bakıcı.”', 'kural_harfiyen'],
+      [N, 'Sultan bir an duruyor. Sana bakıyor. Sonra kuyruğunu dik tutup yanından geçiyor. Kuyruğu yüzüne değiyor. Bir hakaret mi, bir kabul mü, belli değil. Nihat Bey öksürüyor. Gülmemek için.', 'kural_esnek'],
+      [N, 'Tablet. Görüntülü arama. Paris. Bir otel odası. Bir kadın. Ellilerinde, sarı saçları topuz, kocaman gözlük. Begüm Hanım.'],
+      ['begum', 'Bakıcı! Sultan’ı göster. Hayır, öyle değil. Sol profilinden. Sol profili daha iyi. Mamasını yedi mi? Japon olanı? Ton balıklı?'],
+      [N, 'Sultan’ı tablete tutuyorsun. Sultan tablete bakıyor. Begüm Hanım’ı görüyor. Ekrana bir pati vuruyor. Arama kapanıyor.'],
+      [N, 'Tablet tekrar çalıyor. Begüm Hanım: “Görüyor musun? Beni özlemiş.”']],
+      next: 'a2' },
+
+    a2: { set: 'yali', mood: 'gece', on: ['nihat'], lines: [
+      [N, 'Akşam. Madde 12: “Akşam yemeği 19.00. Sultan Bey yalnız yer. İzlenmez.” İzlemiyorsun. Kapının aralığından izliyorsun.'],
+      [N, 'Sultan mamasına bakıyor. Kokluyor. Yemiyor. Bir dakika. İki. Sonra kâseyi bir patiyle masadan aşağı itiyor.'],
+      [N, 'Nihat Bey mutfakta. Hiç şaşırmadan yerden kâseyi alıyor. Yeni bir kâse koyuyor. Aynı mama. Sultan bu sefer yiyor.'],
+      ['nihat', 'Her akşam. Önce bir kâse yere. Sonra yer. Bir protokol. Begüm Hanım bilmez. Bilse üzülür.'],
+      [N, 'Nihat Bey kâseyi yıkarken bir şey anlatıyor. Bakmadan. Sultan’ı bir sokakta bulmuş. Yedi yıl önce. Rumelifeneri’nde, bir balıkçı teknesinin altında. Islak, aç, bir gözü enfeksiyonlu. Begüm Hanım’a getirmiş.'],
+      ['nihat', 'Begüm Hanım “sokak kedisi mi?” dedi. Sonra veteriner “saf Van” dedi. Ondan sonra Sultan oldu. Ondan önce adı yoktu. Ben “Balıkçı” derdim.'],
+      [N, 'Sultan mutfağın kapısında. Nihat Bey’e bakıyor. Nihat Bey ona bakıyor. Bir şey geçiyor aralarında. Sonra Sultan merdivene yürüyor.']],
+      next: 'a3' },
+
+    a3: { set: 'iskele', mood: 'gece', on: ['can'], lines: [
+      [N, 'Gece on bir. Yalının iskelesi. Boğaz kara. Karşıda Anadolu Kavağı’nın ışıkları. Bir sigara içmeye çıkmışsın. İçmiyorsun. Madde 31: “Yalıda sigara içilmez. Sultan Bey öksürür.”'],
+      [N, 'İskelede bir bot. Küçük, beyaz, hızlı. Motoru durmuş. İçinden biri iniyor. Otuzlarında, sarı saçlı, beyaz keten gömlek. Kolunda pahalı bir saat. Gülümsüyor.'],
+      ['can', 'Ooo, yeni bakıcı! Ben Can. Begüm teyzemin yeğeni. Tek varisi. Şaka şaka. Kedi var ya, kedi varisi.'],
+      [N, 'Can yanına geliyor. Bir sigara uzatıyor. Kendisi yakıyor. Madde 31’i bilmiyor ya da umursamıyor.'],
+      ['can', 'O kedi bir hazine biliyor musun? Instagram’dan ayda yüz bin kazanıyor. Mama reklamı. Benim aylığım yok. Kedinin var.'],
+      [N, 'Can saatine bakıyor. Bir kere. İki kere. Telefonuna bakıyor. Bir mesaj. Yüzü değişiyor bir an. Sonra gülümsüyor yine.'],
+      ['can', 'Ben sadece eşyalarımı almaya geldim. Yarın İzmir’e gidiyorum. Bir iş. Teyzeme söyleme, geldiğimi. Şaşırtacağım.']],
+      ipucu: 'Gece yarısı bir yeğen, bir bot, bir saat. Ona nasıl davrandığın, ileride onun sana ne kadar yaklaşacağını belirler.',
+      choices: [
+        { t: '“Söylemem. İyi yolculuklar.” Sigarayı geri ver.', to: 'a3b', set: 'can_selam' },
+        { t: 'Saatine bak. “Bu saatte bot kullanmak tehlikeli değil mi?”', to: 'a3b', set: 'can_supheli', guven: { takip: +1 } }] },
+
+    a3b: { set: 'iskele', mood: 'gece', on: ['can'], lines: [
+      [N, 'Can sigarayı Boğaz’a fırlatıyor. “Sen iyi birisin” diyor. Omzuna vuruyor. Yalıya giriyor. Arka kapıdan. Anahtarı var.', 'can_selam'],
+      [N, 'Can bir an duruyor. Gülümsemesi yerinde ama gözleri değil. “Tehlike benim göbek adım” diyor. “Can Tehlike.” Gülüyor. Kendi şakasına. Yalıya giriyor. Arka kapıdan. Anahtarı var.', 'can_supheli'],
+      [N, 'Rüzgâr çıkıyor. Birden. Boğaz’ın üstünde bir şimşek. Uzakta, Karadeniz tarafında. Sonra bir tane daha. Yakın.'],
+      [N, 'İlk damla. İkinci. Sonra sağanak.']],
+      next: 'a4' },
+
+    a4: { set: 'yali', mood: 'yagmur', on: ['nihat'], lines: [
+      [N, 'Fırtına. Yalının yüz penceresi titriyor. Elektrik bir gidiyor, geliyor. Avize sallanıyor.'],
+      [N, 'Madde 18: “Fırtınada Sultan Bey yatak odasındaki dolaba saklanır. Dolabın kapısı aralık bırakılır.” Dolabı açık bırakıyorsun. Sultan içeride. İki göz parlıyor karanlıkta. Mavi ve kehribar.'],
+      [N, 'Gece birde bir ses. Aşağıdan. Bir kapı. Rüzgâr mı? İniyorsun. Mutfak boş. Arka kapı kapalı. Can’ın odası kapalı, ışığı yanık.'],
+      [N, 'Gece ikide bir ses daha. Bir motor. İskeleden. Pencereye koşuyorsun. Yağmurun içinden hiçbir şey görünmüyor. Sadece bir ışık. Uzaklaşan.'],
+      [N, 'Gece üçte Nihat Bey koridorda. Sabahlıkla. Elinde bir fener. Seni görünce duruyor.'],
+      ['nihat', 'Uyuyamadınız mı? Ben de. Fırtınalarda hep uyanırım. Kırk yıl. Pencereleri kontrol ederim. Hepsi kapalı.'],
+      [N, 'Nihat Bey yatak odasının kapısına bakıyor. Aralık. Bir şey diyecek. Demiyor. Fenerini söndürüyor. Gidiyor.']],
+      next: 'a5' },
+
+    a5: { set: 'yali', mood: 'safak', on: ['nihat'], lines: [
+      [N, 'Sabah yedi. Madde 1: Sultan Bey uyanır, uyandırılmaz. Yatak odasına giriyorsun. Sessizce.'],
+      [N, 'Dolap açık. Boş.'],
+      [N, 'Yatak boş. Halının altı boş. Perdenin arkası boş.'],
+      [N, 'Ve pencere. Boğaz’a bakan pencere. Açık. Ardına kadar. Perde dışarı uçuşuyor. Pervazda bir tüy. Uzun, beyaz.'],
+      [N, 'Koridora koşuyorsun. Merdiven. Salon. Mutfak. Kütüphane. Bodrum. “Sultan!” Madde 7. Pisi denmez. “Sultan Bey!”'],
+      [N, 'Giriş kapısında Nihat Bey. Elinde gümüş tepsi. Tepside bir zarf. Beyaz. Üstünde bir şey yazmıyor.'],
+      ['nihat', 'Kapının altındaydı. Sabah altıda. Açmadım. Bana yazılmamış.'],
+      [N, 'Zarfı açıyorsun. İçinde bir kâğıt. Bilgisayarda yazılmış. Kısa.'],
+      [N, '“SULTAN BİZDE. İKİ MİLYON. YETMİŞ İKİ SAAT. POLİS YOK. BEKLEYİN.”']],
+      ipucu: 'Yetmiş iki saat başladı. İlk adımın, bu üç günün kimin elinde geçeceğini belirler.',
+      choices: [
+        { t: 'Begüm Hanım’ı ara. Paris. Şimdi.', to: 'a5b', set: 'sabah_ara', guven: { begum: +1 } },
+        { t: 'Önce sahile koş. Belki pencereden atladı. Belki yakındadır.', to: 'a5b', set: 'sabah_kendin', guven: { takip: +1 } }] },
+
+    a5b: { set: 'sariyer_sahil', on: ['nihat', 'begum'], son: true, lines: [
+      [N, 'Tablet. Paris. Saat altı. Begüm Hanım uyuyor. Üçüncü çalışta açıyor. Uyku maskesi alnında. “Ne oldu? Sultan mı?” Söylüyorsun. Bir saniye sessizlik. Sonra bir çığlık. Paris’teki otelin bütün koridoru duyuyor.', 'sabah_ara'],
+      ['begum', 'Polis yok mu? Polis yok! Hiçbir şekilde! Sultan’a bir şey olursa... İlk uçakla geliyorum! Hayır, gelemem, defile var! Geliyorum! Gelmiyorum! Nihat! Nihat nerede?', 'sabah_ara'],
+      [N, 'Sahil. Sarıyer. Balıkçılar ağlarını topluyor. Fırtınadan sonra deniz sakin, gri. Bir köpek, bir martı, bir simitçi. Kedi yok. Beyaz bir kedi yok.', 'sabah_kendin'],
+      [N, 'Bir balıkçıya soruyorsun. Beyaz bir kedi, bir gözü mavi, bir gözü kehribar. Balıkçı gülüyor. “Sultan mı?” diyor. “Herkes bilir onu. Instagram’da. Görmedim. Ama gece bir bot vardı. Fırtınada. Deli işi.”', 'sabah_kendin'],
+      [N, 'Yalıya dönüyorsun. Can’ın odası. Kapı açık. Oda boş. Yatak yapılmamış. Bir bavul yok. Can gitmiş. İzmir’e. Ya da başka bir yere.'],
+      [N, 'Nihat Bey salonda. Sultan’ın portresinin önünde. Eldivenlerini çıkarmış. Elleri titriyor. Yetmiş yaşında bir uşak, bir kedi portresinin önünde.'],
+      ['nihat', 'Yedi yıl. Bir gece bile bu yalıdan çıkmadı. Bir gece bile.'],
+      [N, 'Telefonun titriyor. Bir bildirim. Sultan’ın Instagram hesabı. Bir paylaşım. Bir dakika önce. Siyah bir fotoğraf. Altında tek kelime: “Özledim? 🐾”'],
+      [N, 'Hesabın şifresi sende. Madde 23. Sen paylaşmadın.']],
+      gelecek: 'Polis yok: bir hapşıran komiser yardımcısı, Paris’ten gelen bir kriz, kendi kâğıdına basılmış bir fidye notu ve Sarıyer’in bütün sokak kedilerini tanıyan bir teyze.' }
+  }
+};
