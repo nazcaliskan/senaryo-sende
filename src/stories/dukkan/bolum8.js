@@ -6,6 +6,9 @@ import { N } from '../_ortak.js';
 // KARAKTERLER: sevgul, tuncay, emre, melis, kerem, ozan, cansu, riza.
 // Okunan önceki bayraklar: ozan_af / ozan_polis / ozan_koz, cansu_dinle / cansu_red / cansu_karsi, kavanoz_ortak / kavanoz_borc / kavanoz_red,
 //   plan_hisse / plan_kredi / plan_cansu, koridor_melis / koridor_kerem, festival_*, kerem_gec, delil_fare, delil_anahtar.
+// Okunan (7. bölümden): panodaki yabancı (bayrak yok, sahne) Ozan’ın sözünde geri döner.
+// Akış: sokak (kapı kapı) → apartman (Şükrü Hoca) → sokak/gece (Ozan) → kafe (hazırlık) → sokak (avlu, kilit, jeneratör denemesi)
+//   → sokak/gece (festival, karanlık) → ev/gece (annenin kasası) → kafe/safak (vana) → kafe (Cansu).
 // Bu bölümün bayrakları:
 //   kapi_rezidans / kapi_emekli / kapi_esnaf       ilk kimin kapısını çaldın
 //   ozan_dinle / ozan_kov                          Ozan'ın uyarısı
@@ -39,8 +42,19 @@ export const bolum8 = {
       [N, 'Eczacı beş hisse alıyor. Fırıncı Hasan bir yıllık ekmek veriyor, hisse yerine. Manav bir kasa domates ve iki hisse. Kuyumcu Kirkor bir şey söylemiyor, sadece bir zarf uzatıyor. İçinde yirmi hisse. “Rıza seksen yedide bana borç vermişti” diyor. “Hiç geri istemedi.”', 'kapi_esnaf'],
       [N, 'Akşam. Sayaç: üç milyon iki yüz bin. Melis’in tablosunda günlük hedefin yarısı. Hâlâ kırmızı.'],
       [N, 'Dükkânın önüne döndüğünde biri bekliyor. Kaldırımın kenarında, kapüşonlu, başı önde. Spor ayakkabıları beyaz, turuncu şeritli. Ama biraz kirlenmiş.']],
-      next: 'h1' },
+      next: 'h0c' },
 
+    h0c: { set: 'apartman', on: ['sevgul', 'emre'], tepki: [{ satir: 4, secenekler: [{ t: 'Teyze, yavaş!', y: 1, ifade: 'kahkaha', cevap: 'Yavaş olursa açmaz!' }, { t: '(zile bas)', y: 0 }, { t: 'Gidelim artık.', y: -1, cevap: 'Daha beşinci kat var!' }] }], lines: [
+      [N, 'Akşama doğru son bir apartman. Asansör yok. Beş kat. Sevgül Teyze her sahanlıkta bir mola veriyor, bir lokum yiyor.'],
+      [N, 'Dördüncü kat. Kapıda bir isim: “Şükrü Kaya. Emekli öğretmen.” Kapının altına bir paspas, üstünde “Hoş geldiniz” değil, “Zile basmayın.”'],
+      [N, 'Sevgül Teyze zile basıyor. Uzun uzun. Bir kere daha.'],
+      [N, 'Kapı açılıyor. Pijamalı, gözlüklü, kaşları çatık bir adam. “Ne var?” diyor. “Festival gürültüsünden şikâyet edeceğim zaten. Belediyeye yazdım. İki kere.”'],
+      ['sevgul', 'Şükrü! Elli sekizde Rıza sana tost veresiye vermedi mi? Üç ay! Maaşın yatmamıştı! Unuttun mu?'],
+      [N, 'Şükrü Bey bir süre Sevgül Teyze’ye bakıyor. Kaşları yavaş yavaş iniyor. Gözlüğünü çıkarıyor.'],
+      [N, '“Üç ay değil” diyor. “Dört ay. Ödemedim de. Rıza unuttu sanıyordum.” İçeri giriyor. Bir zarfla dönüyor. “Dört aylık tost” diyor. “Faiziyle. Bir hisse.”'],
+      [N, 'Emre yayında. Yorumlar akıyor: “Şükrü Hoca bizim matematik öğretmenimdi!” “Hocam hâlâ kızgın mı?” Şükrü Bey ekrana bakıyor. “Hâlâ kızgınım” diyor. “Ödev yapmadınız.” Kapıyı kapatıyor.'],
+      [N, 'Kapı bir daha açılıyor. Şükrü Bey başını uzatıyor. “Festivalde müziği kısın ama” diyor. “Saat on bire kadar.” Kapı kapanıyor. Paspas yerinde.']],
+      next: 'h1' },
     h1: { set: 'sokak', mood: 'gece', on: ['ozan'], lines: [
       [N, 'Ozan. Kapüşonunu indiriyor. Saçları dağınık, jöle yok. Bir haftada beş yaş yaşlanmış. Dayısının evinden çıkarılmış ya da hâlâ orada ama dayısı onunla konuşmuyor.'],
       [N, 'Ozan bir hafta önce Rıza Dayı’nın kapısına çiçek bırakmıştı. Kartında “özür dilerim” yazıyordu.', 'ozan_af'],
@@ -50,6 +64,7 @@ export const bolum8 = {
       ['ozan', 'Yarın akşam festival yapacakmışsınız. Gece festivali. Emre’nin yayınında duyurdunuz. TostLab biliyor. Benim yerime biri daha var artık. Saha geliştirme. Yarın akşam elektriği kesecekler. Ana şalter avluda. Avlunun anahtarı...'],
       [N, 'Ozan cebinden bir anahtar çıkarıyor. Eski, demir. Arka avlu kapısının anahtarı. Dayısının yedek anahtarı.'],
       ['ozan', 'Bu bende kalmıştı. Dayıma vermedim. Utandım. Ama onlarda da bir kopyası var. Ben yaptırmıştım, ilk ay. Yarın akşam o kopyayla girecekler.'],
+      ['ozan', 'Festivalde panonun fotoğrafını çeken bir çocuk gördün mü? Turuncu askılı. Benim yerime gelen o. İlk iş, ilk hafta. Ben de öyle başlamıştım.'],
       [N, 'Ozan anahtarı uzatıyor. Elinde titriyor. Bir sabotajcı, bir sabotajı ihbar ediyor. Neden? Prim mi kaybetti, vicdanı mı kıpırdadı, intikam mı? Bilmiyorsun.']],
       ipucu: 'Ozan bir anahtar ve bir uyarı getirdi. Ona inanıp inanmamak, yarın akşam festivalde karanlığa ne kadar hazır olacağını belirler.',
       choices: [
@@ -77,6 +92,17 @@ export const bolum8 = {
       ['melis', 'Pazartesi plazaya gitmedim. İzin aldım. Hasta dedim. Hasta değilim. İlk defa altı yılda yalan söyledim. Müdürüm “geçmiş olsun” dedi. Ben de “sağ ol” dedim. Bir de... çok iyi hissettim.'],
       ['melis', 'Bir şey düşünüyorum. Söylemeyeceğim. Henüz. Bu festival bitsin. Sonra söyleyeceğim. Sana. Belki.'],
       [N, 'Melis çayını bitiriyor. Laptopuna dönüyor. Ama bir an elini senin omzuna koyuyor, kalkarken. Bir saniye. Sonra gidiyor. Omzunda bir sıcaklık kalıyor. Emre merdivenden bakıyor. Bir şey görmüş. Bir şey demiyor. Ama ampulleri asmaya devam ederken gülümsüyor.']],
+      next: 'h1d' },
+
+    h1d: { set: 'sokak', on: ['tuncay', 'kerem'], tepki: [{ satir: 1, secenekler: [{ t: 'Çek abi, çek!', y: 1, ifade: 'kahkaha', cevap: 'Doksan dokuz malı bu!' }, { t: '(kulaklarını kapat)', y: 0 }, { t: 'Bu ses ne abi?', y: -1, cevap: 'Güç sesi bu, güç!' }] }], lines: [
+      [N, 'Öğleden sonra dört. Arka avlu. İki dükkânın arasındaki dar bir avlu. Çamaşır ipleri, bir bisiklet, bir de duvarda gri bir kutu. Ana şalter.'],
+      ['tuncay', 'Bakın, doksan dokuzdan beri bekliyor. Bir kere bile çalıştırmadım. Bugün deneyeceğim. Üç deyince.'],
+      [N, 'Tuncay ipi çekiyor. Bir kere. İki kere. Üçüncüde jeneratör kükrüyor. Avludaki bütün kuşlar havalanıyor. Bir kedi duvardan düşüyor, ayakları üstüne.'],
+      [N, 'Avlu kapısının kilidi eski. Tuncay yenisini getirmiş, hırdavatçıdan. Takmaya çalışıyor. Olmuyor. Kapı altmışlardan, kilit bu yıldan. “Usta lazım” diyor. “Usta pazartesi gelir.” Bugün cuma.', 'ozan_dinle'],
+      [N, 'Avlu kapısının kilidi eski. Ozan’ın sözü aklının bir köşesinde. Tuncay’a söylüyorsun, yarım ağızla. Tuncay omuz silkiyor. “Kilit değiştirmek bedava değil” diyor. “Ama jeneratör bedava. Benim.”', 'ozan_kov'],
+      [N, 'Kerem sivil kıyafetle avlunun kapısında. Elinde bir defter. Jeneratörün etiketine bakıyor, bir şey yazıyor. “Ruhsatı var mı?” diyor. Tuncay jeneratörü kapatıyor. Sessizlik.'],
+      ['kerem', 'Şaka. Ruhsat istemez. Ama yarın akşam arada bir buraya bakarım. Sivil. Bir göz avluda.'],
+      [N, 'Kerem kapının yanına bir tabure koyuyor. Sevgül Teyze’nin taburelerinden biri. Deniyor. Oturuyor. “Yarın burası benim karakolum” diyor. Kimse gülmüyor. Sonra herkes gülüyor. Tabure bir bacağından aksıyor.']],
       next: 'h2' },
 
     h2: { set: 'sokak', mood: 'gece', on: ['sevgul', 'tuncay', 'emre'], lines: [

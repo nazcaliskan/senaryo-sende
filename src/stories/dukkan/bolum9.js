@@ -6,6 +6,8 @@ import { N } from '../_ortak.js';
 // KARAKTERLER: riza, hikmet, cansu, melis, tuncay, sevgul, kerem, emre, anne.
 // Okunan önceki bayraklar: cansu_guven / cansu_guvenme, delil_vana, delil_fare, delil_anahtar, delil_yorum, delil_madde7, ozan_dinle,
 //   kavanoz_ortak / kavanoz_borc / kavanoz_red, plan_hisse / plan_kredi / plan_cansu, koridor_melis / koridor_kerem, karanlik_kerem.
+// Akış: apartman (Hikmet’in salonu) → apartman (asansör, lobi) → sokak (tabure, su) → sokak (Cansu) → kafe (ifşa, Cansu’nun ilk tostu)
+//   → resmi_daire (noter randevusu, ıslak imza) → sokak/gece (son iki yüz bin) → sokak (şartlar) → sokak/gece.
 // Bu bölümün bayrakları:
 //   hikmet_riza / hikmet_delil / hikmet_taksit     Hikmet'in salonunda
 //   ifsa_yayin / ifsa_avukat / ifsa_hikmet         TostLab'in mesajlarını ne yapacaksın
@@ -45,8 +47,16 @@ export const bolum9 = {
       [N, 'Hikmet Bey dosyayı masaya bırakıyor. Rıza Dayı’ya bakıyor. Sonra sana.'],
       ['hikmet', 'Ben bu dükkânı bir zincire satmak istemedim aslında. Para lazımdı. Kızım Amerika’da, torunum hasta, ameliyat. Dolar. Ozan dedi ki TostLab en iyi fiyatı verir. Ben de inandım. Yeğenim.'],
       ['hikmet', 'Sekiz milyon. Gerçek değeri. Ekspertizini ben yaptırırım, bağımsız. Sekiz milyon olursa sekiz milyon. Bir de... torunumun ameliyatı için beş milyon peşin lazım. Kalanını taksitle alırım. Rıza’ya güveniyorum. Rıza’nın yeğenine de.']],
-      next: 'i0c' },
+      next: 'i0d' },
 
+    i0d: { set: 'apartman', on: ['riza'], tepki: [{ satir: 3, secenekler: [{ t: 'Caz güzelmiş dayı.', y: 1, ifade: 'gulumse', cevap: 'Söyleme kimseye.' }, { t: '(asansöre bak)', y: 0 }, { t: 'Arabesk koyalım.', y: -1, cevap: 'Tuncay’a söylerim.' }] }], lines: [
+      [N, 'Asansör. On dört kat aşağı. Aynı caz. Rıza Dayı bu sefer kaşlarını çatmıyor. Gözleri kapalı. Ayağı ritim tutuyor, belli belirsiz.'],
+      [N, 'Dokuzuncu katta bir kadın biniyor, bir köpekle. Köpek Rıza Dayı’nın bastonunu kokluyor. Rıza Dayı köpeğe bakıyor. “Senin de kalbin mi?” diyor. Kadın gülüyor.'],
+      [N, 'Kadın beşte iniyor. Asansör yine sizin. Rıza Dayı gözlerini açıyor. Aynada kendine bakıyor. Bıyığını düzeltiyor.'],
+      ['riza', 'Kırk yıl bu adama küstüm. Bir asansörde barıştık. Doktor duysa ilaç yazar.'],
+      [N, 'Zemin kat. Lobide bir kapıcı değil, bir masa, bir genç adam. “İyi günler efendim” diyor. Rıza Dayı duruyor. “Sen kimin oğlusun?” diyor. Genç şaşırıyor. “Karaköylü” diyor. Rıza Dayı başını sallıyor. “Tost yer misin?” Genç yine şaşırıyor. “Yerim” diyor. “Feriköy” diyor Rıza Dayı. “Rıza’nın Yeri. Söyle, benden.”'],
+      [N, 'Dışarıda Bomonti’nin rüzgârı. Rıza Dayı bastonunu kaldırıp bir taksi çeviriyor. Taksi duruyor. Rıza Dayı binmeden önce dönüp binaya bakıyor. On dördüncü kat. Bir pencerede bir siluet. El sallıyor. Rıza Dayı da sallıyor. Bastonla.']],
+      next: 'i0c' },
     i0c: { set: 'sokak', on: ['riza'], lines: [
       [N, 'Rıza Dayı hastaneden taburcu oldu. Sabah. Doktor “evde dinlenecek” dedi. Rıza Dayı taksiyle önce dükkâna geldi. Sonra eve. Önce dükkân. Hep önce dükkân.'],
       [N, 'Taburesinde oturuyor. Bir battaniye dizinde, ağustosta. Elinde bir bardak ılık su, doktor çay yasakladı. Rıza Dayı suya bakıyor. Bir bardak suya kırk yıllık bir esnaf tiksintisiyle.'],
@@ -97,8 +107,19 @@ export const bolum9 = {
       ['cansu', 'Siz yiyin. Ben yapmak istedim sadece. Bir kere. Bir şey yapmak. Elimle.'],
       [N, 'Tostu yiyorsun. Emre de. Fena değil. Biraz fazla kekik. Ama iyi. Emre “ilk tostun mu bu?” diyor. Cansu başını sallıyor. Emre telefonunu çıkarıyor. Bir fotoğraf. Cansu, önlüklü, tezgâhın arkasında. “TostLab’in eski büyüme müdürü ilk tostunu yaptı” diye paylaşmıyor. Cansu’ya gönderiyor sadece. “Hatıra” diyor.'],
       [N, 'Cansu fotoğrafa bakıyor. Uzun. Sonra önlüğü çıkarıyor. Katlıyor. Tezgâha bırakıyor. “Yarın gelirim” diyor. “Bir tane daha yapmak için. Ücretsiz çalışırım. Altı yıl sunum yaptım, biraz tost yapayım.”']],
-      next: 'i2' },
+      next: 'i1d' },
 
+    i1d: { set: 'resmi_daire', on: ['melis'], tepki: [{ satir: 4, secenekler: [{ t: 'Islak imza, Melis!', y: 1, ifade: 'kahkaha', cevap: 'Kalemi suya mı batırayım?' }, { t: '(listeye bak)', y: 0 }, { t: 'Bunu okudun mu?', y: -1, cevap: 'Üç kere. Sen okumadın.' }] }], lines: [
+      [N, 'Aynı gün, ikindi. Şişli. Noterlik. İkinci kat. Bir sıra numarası makinesi, bir televizyon, kimsenin izlemediği bir yemek programı.'],
+      [N, 'Sıra numarası yüz on yedi. Ekranda yetmiş dört. Melis numaraya bakıyor, sonra ekrana. Laptopunu açıyor. Bir tablo. “Ortalama işlem süresi dört dakika” diyor. “Üç saat yirmi dakika.”'],
+      [N, 'Bir buçuk saat sonra masa. Bir katip, gözlükleri burnunun ucunda. Bir liste uzatıyor. Randevu için gerekenler. On iki madde.'],
+      [N, 'Kimlik aslı. Kimlik fotokopisi. Tapu fotokopisi. Ekspertiz raporu. Kontratın aslı, 1998. Önalım bildirimi. Ödeme belgesi. Bir de “satıcının ıslak imzalı muvafakati.”'],
+      ['melis', 'Islak imza. Plazada altı yıl dijital imza attım. Bir kere bile ıslak bir şey imzalamadım. Kalemin mürekkebi mi ıslak oluyor?'],
+      [N, 'Katip Melis’e bakıyor. Gözlüğünün üstünden. “Mavi kalem” diyor. “Siyah olmaz. Tükenmez olmaz. Dolma kalem olursa iyi olur.” Melis not alıyor. Laptopuna. Katip laptopa bakıyor. Bir şey demiyor.'],
+      [N, 'Kontratın aslı. Rıza Dayı’nın 1998 kontratı. Katip sararmış kâğıdı ışığa tutuyor. Yedinci maddeyi okuyor. Dudakları kıpırdıyor. Sonra sana bakıyor.'],
+      [N, '“Bunu kim yazdırmış?” diyor. Söylüyorsun. Rıza Dayı. Avukat bir yeğen, 1998. Katip kontratı masaya bırakıyor, avucuyla düzeltiyor. “Böyle madde artık kimse yazdırmıyor” diyor. “Yazık.”'],
+      [N, 'Randevu kâğıdı çıkıyor yazıcıdan. Yarından sonra. Saat on. Katip kâğıdı uzatırken bir şey daha söylüyor, alçak sesle. “Feriköy’deki tostçu siz misiniz? Kızım yayından iki hisse aldı. Bana sormadan.”']],
+      next: 'i2' },
     i2: { set: 'sokak', mood: 'gece', on: ['tuncay', 'anne', 'sevgul'], lines: [
       [N, 'Gece. Dükkânın önü. Kaldırımda bir masa. Etrafında sen, annen, Tuncay, Sevgül Teyze, Melis. Rıza Dayı taburesinde. Masada Melis’in laptopu, bir tablo, bir de bir tencere dolma, annenin. Kimse yemiyor.'],
       [N, 'İki yüz bin eksik peşinat. Ve taksitler için bir güvence. Aylık yüz yirmi beş bin, iki yıl. Bir tost dükkânından.'],
@@ -145,6 +166,8 @@ export const bolum9 = {
       [N, 'Ertesi gece. Noterden önceki son gece. Dükkânın önü. Kepenk yarıda. Kaldırım boş. Yorgunluk, sessizlik. Yarın saat on. Noter. Hikmet Bey. İmza. Beş milyon peşin, üç milyon taksit.'],
       [N, 'Rıza Dayı taburesinde. Uyumak için evine gitmesi lazım ama gitmiyor. Doktor “dinlen” dedi. Rıza Dayı “taburede dinlenirim” dedi.'],
       [N, 'Melis kaldırımın kenarında, laptopu kapalı. İlk defa kapalı. Elinde bir çay.'],
+      [N, 'Tezgâhın üstünde bir dolma kalem. Mavi mürekkepli. Melis bugün kırtasiyeden almış, katibin dediği gibi. Kapağında küçük bir etiket: “Islak imza için.”'],
+      [N, 'Tuncay’ın dükkânı kapalı. Ama içeride bir ışık. Camdan bir gölge görünüyor, bir ileri bir geri. Şarkısını çalışıyor. Ara ara bir nota kayıyor, sonra bir öksürük, sonra yine baştan.'],
       [N, 'Kerem sokağın başında, arabasının yanında. Nöbeti bitmiş. Ama gitmemiş. Bekliyor. Kime, neye?'],
       [N, 'Bir hafta, iki hafta, bir ay. Plazadan bir tostçuya. Bir dükkân, bir mahalle, bir dava, bir kavanoz, bir fare, bir zincir. Ve yarın sabah onda bir imza.'],
       [N, 'Bu gece kimin yanında olmak istiyorsun?']],

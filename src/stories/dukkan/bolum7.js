@@ -6,6 +6,8 @@ import { N } from '../_ortak.js';
 // KARAKTERLER: riza, anne, tuncay, sevgul, emre, melis, kerem, cansu.
 // Okunan önceki bayraklar: plan_hisse / plan_kredi / plan_cansu, yardim_kabul / yardim_red / yardim_ode, ozan_koz / ozan_polis / ozan_af,
 //   fenomen_mutfak / fenomen_red, kasar_ortak, makine_tuncay, kerem_yardim, kerem_gec, melis_git, emre_yok.
+// Akış: hastane/safak → sokak/safak (yürüyüş, Emre) → sokak (kavanoz, hazırlık, festival) → sokak (Sevgül Teyze yayında, panodaki yabancı)
+//   → kafe (Cansu) → sokak/gece (ortak masa) → sokak/gece (dolmuş, tost) → hastane/gece.
 // Bu bölümün bayrakları:
 //   soz_dukkan / soz_yaninda / soz_saka            ameliyat öncesi Rıza'ya
 //   kavanoz_ortak / kavanoz_borc / kavanoz_red     Tuncay'ın kavanozu
@@ -114,8 +116,19 @@ export const bolum7 = {
       [N, 'Jüri Sevgül Teyze. Kırk yıllık resmi tadımcı. Bir ısırık senden, bir ısırık Tuncay’dan. Uzun uzun çiğniyor. Kalabalık nefesini tutuyor. Sevgül Teyze megafonu alıyor. “Berabere” diyor. “Çünkü ikisi de Rıza’dan öğrendi.” Kalabalık çıldırıyor. Bir tosta iki hisse alan çıkıyor.', 'festival_yaris'],
       [N, 'Öğleden sonra üç. Emre’nin yayınında elli bin kişi. Sayaç bir milyonu geçiyor. Sonra bir buçuk. Sonra iki. Bir haber kanalı arıyor. Bir sabah programı. Sevgül Teyze telefonu alıp “Rıza ameliyatta, şimdi konuşamayız” diyip kapatıyor.'],
       [N, 'Ve kalabalığın ortasında bir siyah takım elbise, bir beyaz spor ayakkabı, sıkı bir at kuyruğu. Elinde bir tablet. Cansu. Gülümseyerek, kalabalığı yararak tezgâha yaklaşıyor.']],
-      next: 'g3' },
+      next: 'g2c' },
 
+    g2c: { set: 'sokak', on: ['emre', 'sevgul'], tepki: [{ satir: 2, secenekler: [{ t: 'Teyze yayına çıktı!', y: 1, ifade: 'kahkaha', cevap: 'Takipçi bende artık!' }, { t: '(telefonu tut)', y: 0 }, { t: 'Emre, al telefonu.', y: -1, cevap: 'Alamıyorum, bırakmıyor!' }] }], lines: [
+      [N, 'Öğleden sonra iki. Emre’nin yayını. Halka ışık bir sandalyeye bantlı. Emre tost hattıyla çay hattı arasında koşuyor.'],
+      [N, 'Sevgül Teyze telefonu Emre’nin elinden alıyor. Ekrana yaklaşıyor. Burnu kadrajın yarısı.'],
+      ['sevgul', 'Gençler! Emekli tostunun sırrını söylüyorum! Kaşar iki gün bekleyecek! Ekmek dünkü olacak! Taze ekmekle tost olmaz, hamur olur!'],
+      [N, 'Yayına yorumlar yağıyor. “Teyze efsane.” “Teyzeyi başkan yapın.” “Dünkü ekmek mi? Annem de öyle derdi.” Biri kalp gönderiyor. Bin kişi kalp gönderiyor.'],
+      [N, 'Emre telefonu geri almak için uzanıyor. Sevgül Teyze bırakmıyor. “Daha bitmedi” diyor. “Şimdi tereyağı.”'],
+      [N, 'O sırada gözün kalabalığın kenarına kayıyor. Dükkânın yan duvarı. Elektrik panosu. Gri, paslı bir kutu, kapağı yarı açık.'],
+      [N, 'Panonun önünde biri. Kapüşonlu. Telefonuyla panonun içinin fotoğrafını çekiyor. Bir. İki. Sigortaların. Kabloların.'],
+      [N, 'Kapüşon bir an dönüyor. Tanımadığın bir yüz. Yirmilerinde. Boynunda bir kart askısı, turuncu. Kartı ters çevrilmiş. Seni görünce telefonu cebine sokuyor, kalabalığa karışıyor. Bir tost kuyruğunun arkasında kayboluyor.'],
+      [N, 'Panonun kapağını kapatıyorsun. Menteşesi gıcırdıyor. Kapakta eski bir etiket, Rıza Dayı’nın el yazısı: “Dokunma. Rıza.”']],
+      next: 'g3' },
     g3: { set: 'kafe', on: ['cansu', 'melis'], lines: [
       ['cansu', 'Muhteşem. Gerçekten. Bir kampanya ajansına bu festivali yaptırmak bir milyon tutardı. Siz bedavaya yaptınız. Organik. Otantik. Bayıldım.'],
       [N, 'Cansu tezgâhın arkasına, dükkânın içine geçmek istiyor. Melis önüne çıkıyor. Kollarını kavuşturmuş. İki eski plaza çalışanı, bir tezgâhın iki yanında.'],
@@ -148,8 +161,15 @@ export const bolum7 = {
       [N, 'Sonra Kerem sana dönüyor. Kasketini çıkarıyor. Saçı terden yapışmış. Bütün gün buradaydı. Nöbeti sabah bitmişti. “Bir tost kaldı mı?” diyor. “Bütün gün yemedim. Zabıta görev başında yemez.”'],
       [N, 'Son tostu yapıyorsun. Son kaşar, son ekmek. Kerem yiyor. Ayakta, ortak masanın başında. Tuncay çay getiriyor. Üçünüz bir masada. Sevgül Teyze horluyor. Bir kedi Necmettin Bey’in bastonunun yanında uyuyor.'],
       ['kerem', 'Babam görse inanmazdı. Rıza amca ile Tuncay abi bir masada. Zabıta da yanında. Babam yirmi yıl ikisine ceza yazdı. Bir kere bile aynı gün değil. Sırayla.']],
-      next: 'g4' },
+      next: 'g3d' },
 
+    g3d: { set: 'sokak', mood: 'gece', on: [], lines: [
+      [N, 'Gece on buçuk. Feriköy’den hastaneye. Elinde folyoya sarılı bir tost. Ceketinin içinde, göğsünün üstünde, sıcak kalsın diye.'],
+      [N, 'Bir dolmuş. Şoför dikiz aynasından bakıyor. “Rıza’nın Yeri’nden misin?” diyor. “Festivali gördüm. Yayında. Karım yayından tost ısmarladı. Bin lira. Bana sormadan.”'],
+      [N, 'Şoför parayı almıyor. “Rıza’ya götürüyorsun değil mi o tostu?” diyor. “O tostu taşıyandan para alınmaz.”'],
+      [N, 'Dolmuşun radyosunda bir haber. “Feriköy’de bir tostçu için bir günde iki milyon lira toplandı.” Arka koltuktaki iki genç kadın dönüp sana bakıyor. Biri telefonunu kaldırıyor. Fotoğraf çekecek. Vazgeçiyor. Gülümsüyor sadece.'],
+      [N, 'Hastanenin önünde iniyorsun. Tost hâlâ ılık. Göğsünün üstünde, bir kalp gibi atıyor sanki. Kaşar kalbi.']],
+      next: 'g4' },
     g4: { set: 'hastane', mood: 'gece', on: ['riza', 'melis', 'kerem'], lines: [
       [N, 'Gece on bir. Hastane. Yoğun bakımın önündeki koridor. Annen eve gitti, sabah gelecek. Sen kaldın. Elinde bir tost, folyoya sarılı, hâlâ ılık. Kaşarlı. Avokadosuz. Ya da avokadolu, söz verdiysen.'],
       [N, 'Rıza Dayı bir kere uyandı. Seni gördü. Tostu gördü. Gülümsedi. “Yarın” dedi. “Yarın yerim.” Sonra uyudu. Hemşire tostu almadı, “yoğun bakıma yiyecek giremez” dedi. Tost elinde.'],
