@@ -179,6 +179,16 @@ export const ESLEME = {
     fikriye: 'EVZ9Mv5NEajeG0B2GSD5',       // Perihan - Warm & Calm Mature Narrator
     can: 'fgjjA5EtOKs7MMYyrIQK'           // emir
   },
+  canta: {
+    rustem: 'KYsh8S7c7ErpEjskLHAc',        // Erdo - Natural & Excited
+    duru: 'Rnbz9MZgX4nkmTzXgezp',          // Duygu C - Clear, Warm
+    sabahat: '5Sv4oz4UmgctrUXTqWne',       // Ayla - Warm & Reassuring Storyteller
+    kuzey: 'RJsYZtf4IKkIJdJJ1QR4',         // Boğaçhan
+    cuneyt: 'JAVZZYOJHsb1P8jIHzsg',        // Serhat Topcu
+    serkan: 'L098oQztnLnKS7veod0C',        // EmirGasim Emiqa - Energetic Turkish Male
+    fusun: 'EVZ9Mv5NEajeG0B2GSD5',         // Perihan - Warm & Calm Mature Narrator
+    tayfun: 'nhdKQlPtAiGaPMemdVVb'        // Efe - Energetic and Friendly
+  },
   maslak: {
     nermin: 'qLdPxFtPuffoxx5gieBJ',        // Sibel Malkoc
     eda: 'NKmxBPYT73SlbIHxGqRK',           // Tuğçe

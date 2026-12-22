@@ -31,7 +31,8 @@ const BAS = {
   dukkan: [['riza', 'gulumse'], ['tuncay', 'kahkaha']],
   kombi: [['ceren', 'gulumse'], ['arda', 'saskin']],
   sandik: [['tahsin', 'kahkaha'], ['nuran', 'gulumse']],
-  kedi: [['nihat', 'saskin'], ['begum', 'gulumse']]
+  kedi: [['nihat', 'saskin'], ['begum', 'gulumse']],
+  canta: [['kuzey', 'saskin'], ['sabahat', 'gulumse']]
 };
 
 // Mekân ışıkları: [üst, orta, alt, bokeh renkleri]

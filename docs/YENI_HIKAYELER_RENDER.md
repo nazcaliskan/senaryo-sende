@@ -114,3 +114,20 @@ Plan karakterleri: `nihat` (saskin), `begum` (gulumse). (Kedi Sultan Mahmut: bey
 | can | Can | 30 · erkek | sarı saç | beyaz keten gömlek, altın saat | Begüm'ün yeğeni, borçlu, fidyeci | e08 |
 | lara | Lara | 26 · kadın | pembe saç | pembe ceket | rakip kedi influencer'ı, kedisi Lady Fıstık | k15 |
 | necmi | Pire Necmi | 50 · erkek | bıyık, kasket | kedi tüylü hırka | “kiralık kedi” işleten eski kedi hırsızı | e24 |
+
+## Yanlış Çanta, Doğru Durak (`canta`) · Gerilim · romantik komedi
+Kapak önerisi: akşam, yağmurlu Mecidiyeköy metrobüs peronu; kırmızı stop lambalarının önünde kalabalık, yerde devrilmiş bir pazar arabası ve
+yuvarlanan mandalinalar; ön planda koyu yeşil ceketli Kuzey, askısı gri bantlı siyah sırt çantasını tutarak şaşkın bakıyor; yanında bembeyaz
+topuzlu, mor hırkalı Sabahat Teyze elinde eski bir tuşlu telefonla gülümsüyor (telefonun arkasında bantlı bir kâğıt: “SAVCI BEY ARARSA AÇ”).
+Işık: gece, ıslak zeminde kırmızı yansımalar. Plan karakterleri: `kuzey` (saskin), `sabahat` (gulumse).
+
+| anahtar | ad | yaş / cinsiyet | görünüş | kıyafet | kişilik | şimdiki yedek avatar |
+|---|---|---|---|---|---|---|
+| kuzey | Kuzey | 31 · erkek | dağınık koyu saç, uykusuz gözler | koyu yeşil ceket, siyah tişört, belinde gri bant; finalde lacivert gala takımı | dizi setinde ışıkçı, kuru espri, babaannesine düşkün | e25 |
+| duru | Duru | 27 · kadın | kızıl-kahve uzun saç, çoğu zaman toplu | çağrı merkezi kıyafeti, mor hırka ve şal (teyze kostümü), gri sade ceket | çağrı merkezinde yan masa, tiyatro okulu yarım, ses taklitçisi | k11 |
+| sabahat | Sabahat Teyze | 74 · kadın | bembeyaz sıkı topuz, ince gözlük | mor hırka, en üst düğmesi ilikli | emekli terzi, altın günü kasası, dimdik ve gururlu | k02 |
+| fusun | Füsun Hanım | 72 · kadın | sarıya boyalı topuz, kırmızı ruj | lacivert elbise (Sabahat dikti) | menekşe meraklısı rakip, iki yıl önce dolandırılmış | k22 |
+| rustem | Başkomiser Rüstem | 56 · erkek | kırlaşmış saç, kalın bıyık | kolları sıvalı gömlek, sivilde eşofman ve bere | Dolandırıcılık Büro, yorgun, hep acılı dürüm | e24 |
+| serkan | Serkan Bey | 34 · erkek | kısa koyu saç, jöleli | lacivert kravat, beyaz gömlek, elinde tablet | takım lideri, KPI düşkünü, müşteri listesi sızdırıyor | e08 |
+| tayfun | Tayfun | 23 · erkek | ince, kısa siyah saç | eşofman, ucuz mont, mavi atkı, ucu bantlı ayakkabı | borçlu kurye, eski işletme öğrencisi | e11 |
+| cuneyt | Savcı Bey / Cüneyt Bey | 49 · erkek | kenarları kırlaşmış saç, düzgün tıraş | kömür grisi takım, ince kravat, limon kolonyası | “Savcı Bey” sesi, şebekenin başı, aşırı kibar | e23 |

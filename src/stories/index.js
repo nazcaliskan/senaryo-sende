@@ -20,5 +20,6 @@ import dukkan from './dukkan/index.js';
 import kombi from './kombi/index.js';
 import sandik from './sandik/index.js';
 import kedi from './kedi/index.js';
+import canta from './canta/index.js';
 
-export const WORLDS = [yali, firar, aidat, dukkan, kombi, sandik, kedi, maslak, kurye, donusum, evarkadasi, ailegrubu, ilkmaas, oda214, vapur, pencere, ekip, fal, racon, masa, gece];
+export const WORLDS = [yali, firar, aidat, dukkan, kombi, sandik, kedi, canta, maslak, kurye, donusum, evarkadasi, ailegrubu, ilkmaas, oda214, vapur, pencere, ekip, fal, racon, masa, gece];
