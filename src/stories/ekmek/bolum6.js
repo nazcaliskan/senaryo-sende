@@ -1,0 +1,199 @@
+import { N } from '../_ortak.js';
+
+// Ekmek Almaya Çıkmıştım · Sezonluk dizi · Bölüm 6: "Gece Kuşu"
+// Kanon: docs/EKMEK_KANON.md
+// Mekânlar: ev/safak (cumartesi sabahı), kafe (Beşiktaş’ta bir kahveci, Doruk), sokak/gece (stüdyonun önü), gazino_ust/gece (kulis),
+//   gazino/disko (Gece Kuşu canlı yayını), gazino_ust/gergin (yayın sonrası kulis), sokak/gece (stüdyo çıkışı, Sevim Teyze),
+//   vapur/gece (son vapur), iskele/gece (Beşiktaş).
+// KARAKTERLER: anne, doruk, tuna, mujgan (mesajla), gamze (telefonla).
+// Okunan önceki bayraklar: izin_*, doruk_*, sozlesme_*, mujgan_*, itiraz_*, gamze_*, delil_basvuru, anne_*.
+// Bu bölümün bayrakları:
+//   uyar_doruk / uyar_yok                Doruk’a “kurgu” tuzağını anlatmak
+//   canli_dogru / canli_kurgu / canli_doruk   canlı yayındaki cevap (9, 10. bölüm; canli_kurgu karanlık yolun parçası)
+//   halay_yardim / halay_gec             Sevim Teyze (9. bölümde festivalde geri döner)
+//   vapur_el / vapur_dur                 son vapurda Doruk
+
+export const cast = {};
+
+export const bolum6 = {
+  start: 'f0',
+  nodes: {
+    f0: { set: 'ev', mood: 'safak', bolum: 'Bölüm 6 · Gece Kuşu', on: ['anne'], lines: [
+      [N, 'Cumartesi. Sabah sekiz. Altı milyon iki yüz bin. Sayı artık yavaş artıyor. Bir tepeye varmış gibi. Ya da bir uçurumun kenarına.'],
+      [N, 'Annen salonda, ütü masasının başında. Babanın eski lacivert takımını ütülüyor. Ceketin cebinden bir otobüs bileti çıkıyor, bin dokuz yüz doksan sekizden.'],
+      ['anne', 'Gece Kuşu’na çıkıyorsun. Baban bu takımla nikâha gitti. Bir de bir mülakata. İkisinde de kazandı. Biri bendim, biri bir müdürlüktü. Ben daha iyiydim.'],
+      [N, 'Gamze’den bir mesaj: “Gece yarısı internetten başvurduk. Hamdi Fırını, 1979, bizim adımıza. Babam e-devlet şifresini ilk kez kullandı. Üç kere yanlış girdi, bloke oldu, sonra açıldı.”', 'gamze_tescil'],
+      [N, 'Gamze’den bir mesaj: “Babam bugün de fırında. Elinin titremesi geçmedi. Saklıyor. Bir hafta dedin. Altı gün kaldı.”', 'gamze_dayan'],
+      [N, 'Gamze’den bir mesaj: “Pazartesi imzalayacağız. Babam konuşmuyor. Fırına inmiyor. Ucu’yu da yanına almış, salonda oturuyorlar.”', 'gamze_sat'],
+      [N, 'Annen ütüyü bırakıyor. Takımı askıya asıyor. Askıyı sana uzatıyor. “Canlı yayında neye ‘evet’ deyip neye ‘hayır’ diyeceğini önceden bil” diyor. “Canlı yayın bir sınav gibidir. Silgi yoktur.”']],
+      next: 'f1' },
+
+    f1: { set: 'kafe', on: ['doruk'], lines: [
+      [N, 'Öğlen. Beşiktaş’ta küçük bir kahveci. Dört masa, bir kedi, bir kahve makinesi. Makinenin adı Fatma. Barista öyle söylüyor.'],
+      [N, 'Doruk köşede. Önünde üç boş fincan. Pamuk masanın üstünde, tüyleri biraz dağınık. Doruk da biraz dağınık.'],
+      ['doruk', 'Tuna dün gece aradı. Saat ikide. “Kurgu de” dedi. “Kurgu dersen sen dahi olursun. Sokağın kanalı değil, sokağın yönetmeni.” Bir de yüz bin lira. Sadece o cümle için.'],
+      ['doruk', 'Kurgu değil ki. Biliyorsun. Ama kanal… Kanal “şanslı bir adam” kanalı olarak kalırsa altı ayda biter. Dahi olursam biri bana dizi verir belki.'],
+      [N, 'Doruk fincanı çeviriyor. Telveye bakıyor. Fal mı bakıyor, saklanıyor mu, anlamıyorsun.'],
+      [N, 'Kafanın içinde bir ekran. Memur Bey’in ekranı. “Başvuru sahibi: Viral Medya.” Bir de Tuna’nın cümlesi: “Cümleni tescil ettirdik, çünkü sen uyuyordun.”', 'delil_basvuru'],
+      [N, 'Eğer video kurguysa, cümle de bir senaryonun cümlesidir. Senaryonun hakkı da kimdeyse… Kayıt kimdeyse… Berk’in sattığı ham kayıt kimdeyse.', 'delil_basvuru'],
+      [N, 'Doruk başını kaldırıyor. Sana bakıyor. Bir şey söylemeni bekliyor. Ne söyleyeceksin?']],
+      ipucu: 'Bir cümle, yüz bin lira, bir tuzak. Doruk’a ne söylediğin, bu gece kameraların önünde kimin cümlesinin kimin ağzından çıkacağını belirler.',
+      choices: [
+        { t: '“Kurgu dersen cümle onların olur. Tescil, ham kayıt, hepsi. Bu bir tuzak.”', to: 'f1b', set: 'uyar_doruk', guven: { doruk: +1 } },
+        { t: '“Sen bilirsin. Senin kanalın. Ben kendi cevabımı vereceğim.”', to: 'f1b', set: 'uyar_yok' }] },
+
+    f1b: { set: 'kafe', on: ['doruk'], lines: [
+      [N, 'Doruk’un yüzü yavaş yavaş değişiyor. Önce anlamıyor. Sonra anlıyor. Sonra kızarıyor, boynundan başlayarak. “Beni de mi kullanacaktı?” diyor. “Beni yönetmen yapıp seni de dekora mı çevirecekti?”', 'uyar_doruk'],
+      [N, 'Doruk Pamuk’u alıp göğsüne bastırıyor. “Söylemem” diyor. “Kurgu demem. Yüz bin lira da… Yüz bin lira da bir şey değil. Bir şey ama. Bir şey değil.”', 'uyar_doruk'],
+      [N, 'Doruk başını sallıyor. Bir şey söylemiyor. Fincanı ters çeviriyor tabağın üstüne. Fal gibi. “Bakalım ne çıkacak” diyor. Neyin ne çıkacağını söylemiyor.', 'uyar_yok'],
+      [N, 'Barista yanınıza geliyor. Fatma bir kere tıslıyor. “Bu gece sizi izleyeceğim” diyor barista. “Annem de izleyecek. Annem sizi çok seviyor. Ekmek almaya çıkmak ne demek, annem çok iyi biliyor.”'],
+      [N, 'Müjgan Hanım’dan mesaj: “Bu gece izleyeceğim. Bir milyon yüz bin kişi de benimle. Ne derseniz onu paylaşacağım. Kelimesi kelimesine.”']],
+      next: 'f2' },
+
+    f2: { set: 'sokak', mood: 'gece', on: [], lines: [
+      [N, 'Akşam on. Ataşehir. Bir stüdyo binası. Kapıda dev bir afiş: “GECE KUŞU · Canlı.” Afişte sunucunun yüzü, kocaman bir gülümseme, dişleri bir piyano gibi.'],
+      [N, 'Kapının önünde kalabalık. Yüz kişi belki. Ellerinde pankartlar. “UCUNU DA YEDİK.” “UCU’YA ÖZGÜRLÜK.” Bir tane de: “MİGRENİM VAR AMA BURADAYIM.”'],
+      [N, 'Kalabalığın içinde bir kadın kendi ekmeğini getirmiş. Ucunu koparıyor, havaya kaldırıyor. Yüz kişi alkışlıyor. Bir dini tören gibi. Ya da bir maç.'],
+      [N, 'Kapıda Tuna. Bugün takım beyaz, ayakkabılar beyaz. Bir melek gibi giyinmiş. Kolunu açıyor. “Yıldızlarım!” diyor. Seni ve Doruk’u aynı anda kucaklamaya çalışıyor. Kolları yetmiyor.']],
+      next: 'f3' },
+
+    f3: { set: 'gazino_ust', mood: 'gece', on: ['tuna', 'doruk'], lines: [
+      [N, 'Kulis. Dar bir koridor, ışıklı aynalar, makyaj masaları. Duvarda bir saat. Canlı yayına yirmi iki dakika.'],
+      [N, 'Makyöz yüzüne pudra sürüyor. Fazla. “Ekranda soluk görünmeyin” diyor. Aynada bir başka sen. Biraz turuncu.'],
+      [N, 'Yan masada yaşlı bir kadın. Altmış beş, yetmiş. Renkli bir başörtüsü, elinde bir mendil. Mendil halay mendili, ucu püsküllü. Kadın aynaya bakmıyor. Yere bakıyor.'],
+      [N, 'Tanıyorsun. Mezarlık duvarındaki yüz. “Halay Teyze · 11 gün.” Kırmızı çarpı yok onda. Sözleşmesi bitmemiş.'],
+      ['tuna', 'Sevim Teyze! Isınma bölümünde halay çekeceksiniz. Seyirci ısınsın. Sonra yıldızlarımız. Sonra büyük soru. Sonra ikinci dalga.'],
+      [N, 'Sevim Teyze başını kaldırıyor. Gülümsüyor. Bir saniye. Sonra gülümseme yere düşüyor. Mendilini katlıyor. Bir kere. İki kere.'],
+      ['tuna', 'Sunucuya söyledim. İlk soru kolay: “Ekmek nereden?” İkinci soru: “Köpek nerede?” Üçüncü: “Kurgu mu?” Doruk biliyor cevabı. Sen de biliyorsun. Değil mi?'],
+      [N, 'Tuna’nın telefonu çalıyor. Ekrana bakıyor. Yüzü bir an kararıyor. “Marka İtiraz Bildirimi” yazıyor ekranda, görüyorsun. Tuna telefonu cebine sokuyor. Gülümsemesi geri geliyor.', 'itiraz_anne'],
+      [N, 'Bir asistan koşarak geliyor. Kulaklıklı. “Beş dakika!” Herkes aynı anda ayağa kalkıyor. Sevim Teyze en son.']],
+      next: 'f4' },
+
+    f4: { set: 'gazino', mood: 'disko', on: ['doruk'], lines: [
+      [N, 'Stüdyo. Masalarda seyirciler, her masada bir mum, bir sürahi, bir tabak ekmek. Ekmekler yapımcının fikri. Uçları önceden koparılmış.'],
+      [N, 'Sahnede ışıklar dönüyor. Mavi, mor, kırmızı. Bir orkestra bir şey çalıyor, bir düğünle bir haber bülteni arasında bir şey.'],
+      [N, 'Sevim Teyze sahneye çıkıyor. Mendil havada. Davul. Teyze ilk adımı atıyor. Ve bir anda bütün yüzü değişiyor. On bir gün değil, kırk yıl halay çekmiş bir yüz.'],
+      [N, 'Seyirciler kalkıyor. Halay bir masadan bir masaya. Ama yayın yönetmeni el işareti yapıyor. Müzik kesiliyor. Teyze havada, mendil havada, bir adım yarıda. Reklam.'],
+      [N, 'Sonra sunucu. Cem Yalaz. Piyano dişleri. Mikrofon elinde, bir kılıç gibi. “Ve bu gecenin konuğu! Bütün Türkiye’nin ekmeğinin ucunu yiyen kişi!”'],
+      [N, 'Sahneye çıkıyorsun. Babanın takımı. Turuncu pudra. Doruk arkanda, Pamuk elinde. Alkış. Işık gözüne giriyor, salon görünmüyor, sadece sesler.'],
+      [N, 'Sunucu bir tabak uzatıyor. Tabakta bir ekmek, ucu yerinde. “Lütfen” diyor. “Bütün Türkiye için.” Ucunu koparıyorsun. Yiyorsun. Salon çıldırıyor.'],
+      [N, 'Sunucu Doruk’a dönüyor. “Sen de sokağın sesi! Söyle bakalım, bu videoyu nasıl buldun?”'],
+      ['doruk', 'Ben bulmadım. O beni buldu. Sabahın sekizi, iskele. Üç yıl boyunca her sabah. Üç yıl boyunca hiçbir şey. Sonra bir pijama.'],
+      [N, 'Sunucu Doruk’a eğiliyor. “Peki izin aldın mı? Yoksa izinsiz mi yayınladın?”', 'izin_yok'],
+      ['doruk', 'Ben yayınlamadım. Bana “sil” denildi, sildim. O videoyu başka biri yayınladı. İkinci bir kamera. Bunu bu gece ilk defa söylüyorum.', 'izin_yok'],
+      [N, 'Salonda bir uğultu. Kulis kapısının aralığında beyaz bir takım kıpırdıyor.', 'izin_yok']],
+      next: 'f4b' },
+
+    f4b: { set: 'gazino', mood: 'disko', on: ['doruk'], lines: [
+      [N, 'Sunucu kartına bakıyor. Kartta üç soru. Üçüncüsünün altı çizilmiş. İki kere.'],
+      [N, '“Ve şimdi” diyor. Davul. “Bütün Türkiye’nin merak ettiği soru. Bu video bir kurgu muydu? Senaryo var mıydı? Hepsi planlı mıydı?”'],
+      [N, 'Salon susuyor. Mumlar titriyor. Orkestra şefi bagetini havada tutuyor.'],
+      [N, 'Kulis aralığında Tuna. Başparmağını kaldırıyor. Sana değil, Doruk’a.'],
+      [N, 'Telefonun cebinde titriyor. Görmüyorsun ama biliyorsun. Müjgan Hanım. Bir milyon yüz bin kişi. Ve bir de annen, salondaki koltuğunda, gözlüğü burnunda.'],
+      [N, 'Sunucu mikrofonu önce sana uzatıyor. Sonra bir an Doruk’a. Sonra yine sana. Ne diyeceksin?']],
+      ipucu: 'Canlı yayın, silgi yok. Ne söylediğin, cümlenin kime ait olduğunu bütün Türkiye’nin önünde belirler. Bir de Doruk’un kim olduğunu.',
+      choices: [
+        { t: '“Kurgu değil. Ben sadece ekmek almaya çıkmıştım. Hâlâ da öyle.”', to: 'f5', set: 'canli_dogru', guven: { mujgan: +1 } },
+        { t: '“Kurgu. Hepsi planlıydı. Doruk bir dahi.”', to: 'f5', set: 'canli_kurgu', guven: { doruk: -1, anne: -1 } },
+        { t: 'Mikrofonu Doruk’a ver. “Kanal onun. Cevap da onun.”', to: 'f4c', set: 'canli_doruk' }] },
+
+    f4c: { set: 'gazino', mood: 'disko', on: ['doruk'], lines: [
+      [N, 'Doruk mikrofonu alıyor. Elleri terli, mikrofon kayıyor. Pamuk öbür elinde. Kulis aralığına bakıyor. Tuna’ya. Sonra sana.'],
+      [N, 'Bir saniye. İki. Bir milyon yüz bin kişi, bir stüdyo, bir orkestra şefi bagetle havada.']],
+      route: [['uyar_doruk', 'f4d'], ['doruk>=4', 'f4d'], ['', 'f4e']] },
+
+    f4d: { set: 'gazino', mood: 'disko', on: ['doruk'], lines: [
+      ['doruk', 'Kurgu değil. Kurgu olsaydı ben yazardım, ben de bu kadar iyi yazamam. Kimse yazamaz. Köpeği kim yazar? Ördekleri kim yazar?'],
+      [N, 'Salon gülüyor. Sonra alkışlıyor. Doruk mikrofonu sunucuya geri veriyor. Kulis aralığında beyaz takım kayboluyor.'],
+      [N, 'Doruk sana dönüyor. Kameraların dışında, sadece sana. Bir şey söylemiyor. Gözleri söylüyor. Yüz bin lirayı orada, sahnede, bıraktı.']],
+      next: 'f5d' },
+
+    f5d: { set: 'gazino_ust', mood: 'gergin', on: ['tuna'], lines: [
+      [N, 'Yayın bitiyor. Kulis. Işıklar söndükçe herkesin yüzü eski hâline dönüyor. Turuncu pudra yerinde kalıyor.'],
+      [N, 'Tuna kapıda. Doruk’a bakıyor, uzun. İnce bir gülümseme. “Dahi değilmişsin” diyor. “Ama sadıksın. Sadakat pahalıdır. Kimse ödemez.”'],
+      [N, 'Sonra sana dönüyor. “Mikrofonu ona verdin. Akıllıca. Kendi elini kirletmedin.” Telefonunu cebine koyuyor. “Pazartesi reklamın çıkıyor. Salı herkes başka bir şeyi konuşur. Çarşamba bana gelirsin.”'],
+      [N, 'Doruk aynanın önünde, pudrasını siliyor. Elleri hâlâ titriyor. Tuna’nın sesi koridorda uzaklaşıyor.']],
+      ipucu: 'Doruk yüz bin lirayı sahnede bıraktı. Ona ve Tuna’ya ne yaptığın, bu sadakatin karşılığının ne olacağını belirler.',
+      choices: [
+        { t: 'Doruk’un omzuna dokun. “İyi ki sen.”', to: 'f5d2', set: ['doruk_sadik', 'sadik_dokun'], guven: { doruk: +1 } },
+        { t: 'Tuna’nın arkasından seslen: “Çarşamba gelmeyeceğim.”', to: 'f5d2', set: ['doruk_sadik', 'sadik_tuna'] }] },
+
+    f5d2: { set: 'gazino_ust', mood: 'gergin', on: ['doruk'], lines: [
+      [N, 'Doruk elini omzundaki elinin üstüne koyuyor. Bir saniye. “Sen de” diyor. Sonra ikiniz de aynaya bakıyorsunuz, turuncu iki yüz, gülüyorsunuz.', 'sadik_dokun'],
+      [N, 'Tuna koridorun sonunda duruyor. Dönmüyor. “Herkes öyle der” diyor, sırtı dönük. “Çarşamba gelince hatırlatırım.” Doruk aynadan sana bakıp kaşını kaldırıyor.', 'sadik_tuna'],
+      [N, 'Koridorun sonunda Sevim Teyze. Paltosunu giymiş, mendili cebinde. Kimseye veda etmeden çıkıyor. Tuna onu görmüyor bile.']],
+      next: 'f6' },
+
+    f4e: { set: 'gazino', mood: 'disko', on: ['doruk'], lines: [
+      ['doruk', 'Kurgu… Kurgu diyebiliriz. Her şey bir kurgudur aslında. Hayat bir kurgu. Sabah sekizde iskelede olmak bile bir karar. Yani evet. Bir anlamda. Planlıydı.'],
+      [N, 'Salon bir an kararsız. Sonra sunucu alkışlıyor, seyirciler alkışa katılıyor. Kulis aralığında beyaz takım iki başparmağını kaldırıyor.'],
+      [N, 'Doruk sana bakmıyor. Mikrofonu bırakıyor. Pamuk’u da bırakıyor, sandalyenin üstüne. Unutuyor.'],
+      [N, 'Telefonun titriyor. Müjgan Hanım: “Paylaşıyorum. Kelimesi kelimesine. Söz verdim.”']],
+      next: 'f5k' },
+
+    f5k: { set: 'gazino_ust', mood: 'gergin', on: ['tuna', 'doruk'], lines: [
+      [N, 'Yayın bitiyor. Kulis. Tuna Doruk’u kucaklıyor. Doruk kollarını açmıyor. Tuna yine de kucaklıyor. “Dahi!” diyor. “Sokağın yönetmeni! Yarın sabah yüz bin hesabında.”'],
+      ['tuna', 'Kurgu dedi. Bütün Türkiye duydu. Senaryonun bir yazarı olur, bir de sahibi. Yazar Doruk. Sahibi, ham kayıt kimdeyse. Sen de oyuncusun. Oyuncular kira alır.'],
+      [N, 'Doruk duvara yaslanıyor. Pudralı yüzünde iki çizgi. Ter mi, başka bir şey mi. Sana bakmıyor. Tuna sana bakıyor. Bir şey söylemeni bekliyor.']],
+      ipucu: 'Bir yalan canlı yayında söylendi, senin ağzından değil. Şimdi ne söylediğin, o yalanın kimin üstüne kalacağını belirler.',
+      choices: [
+        { t: '“Kurgu değildi. Ben söylüyorum. O cümle benim.”', to: 'f5k2', set: ['doruk_kurgu', 'kurgu_itiraz'], guven: { doruk: +1 } },
+        { t: 'Hiçbir şey söyleme. Pudranı sil, çık.', to: 'f5k2', set: ['doruk_kurgu', 'kurgu_sus'] }] },
+
+    f5k2: { set: 'gazino_ust', mood: 'gergin', on: ['tuna', 'doruk'], lines: [
+      [N, 'Tuna gülüyor. “Kulis canlı değil” diyor. “Burada söylediğin hiçbir yere gitmez.” Ama Doruk başını kaldırıyor. Sana bakıyor. İlk defa yayından beri.', 'kurgu_itiraz'],
+      [N, 'Islak mendil. Turuncu pudra kâğıda geçiyor. Aynada eski yüzün çıkıyor. Doruk aynada senin arkanda, kendi yüzüne bakmıyor.', 'kurgu_sus'],
+      [N, 'Koridorun sonunda Sevim Teyze. Paltosunu giymiş, mendili cebinde. Kimseye veda etmeden çıkıyor. Tuna onu görmüyor bile.']],
+      next: 'f6' },
+
+    f5: { set: 'gazino_ust', mood: 'gergin', on: ['tuna'], lines: [
+      [N, 'Yayın bitiyor. Kulis. Işıklar söndükçe herkesin yüzü eski hâline dönüyor. Turuncu pudra yerinde kalıyor.'],
+      [N, 'Tuna kapıda. Yüzü kıpkırmızı. Ama sesi sakin. “Canlı yayında doğruyu söyleyen ilk insansın” diyor. “Reyting yüzde dört düştü. Tebrikler.”', 'canli_dogru'],
+      [N, '“Bir şey söyleyeyim mi?” diyor. “Doğrular bir gün sürer. Pazartesi reklamın çıkıyor. Salı herkes başka bir şeyi konuşur. Çarşamba bana gelirsin.”', 'canli_dogru'],
+      [N, 'Tuna kollarını açıyor. Sarılıyor. Limon kolonyası değil, çok pahalı bir şey kokuyor. “İkinci dalga!” diyor kulağına. “Kurgu! Senaryo! Yarın herkes senaryoyu konuşacak. Senaryonun sahibini de.”', 'canli_kurgu'],
+      [N, '“Senaryonun sahibi kim biliyor musun?” diye fısıldıyor. “Ham kayıt kimdeyse.” Geri çekiliyor. Sana göz kırpıyor. Ham kayıt kimde, ikiniz de biliyorsunuz.', 'canli_kurgu'],
+      [N, 'Koridorun sonunda Sevim Teyze. Paltosunu giymiş, mendili cebinde. Kimseye veda etmeden çıkıyor. Tuna onu görmüyor bile.']],
+      next: 'f6' },
+
+    f6: { set: 'sokak', mood: 'gece', on: [], lines: [
+      [N, 'Gece yarısı. Stüdyonun arka kapısı. Kalabalık dağılmış. Yerde pankartlar, ekmek kırıntıları, bir tane çiğnenmiş “UCUNU DA YEDİK.”'],
+      [N, 'Sevim Teyze bir otobüs durağında oturuyor. Tek başına. Paltosunun yakası kalkık. Yanına oturuyorsun.'],
+      [N, '“On bir gün” diyor teyze, sana bakmadan. “Torunumun düğünü. Halay çektim, biri çekti, yüklendi. On bir gün herkes beni aradı. Sonra telefon sustu.”'],
+      [N, '“Bir de sözleşme imzaladım. O Tuna. Beyaz ayakkabılı. Üç yıl. Halay benim değil artık. Geçen ay yeğenimin kınasında halay çekemedim. Çekseydim ceza.”'],
+      [N, 'Sevim Teyze cebinden mendili çıkarıyor. Püsküllü ucunu parmaklarıyla düzeltiyor. “Sen genç adamsın, genç kızsın, her neysen. Akıllı ol.”'],
+      [N, 'Otobüs geliyor. Teyze kalkmıyor. Otobüs gidiyor. “Bir sonrakine binerim” diyor. “Acelem yok. On bir günden beri acelem yok.” Ne yapacaksın?']],
+      ipucu: 'Bir mendil, bir sözleşme, on bir gün. Bu kadına ne verdiğin, bir gün bir meydanda kimin yanında duracağını belirler.',
+      choices: [
+        { t: 'Numaranı ver. “Sözleşmenizi bana gönderin. Ben muhasebeciyim, bir bakarım.”', to: 'f6b', set: 'halay_yardim', guven: { anne: +1 } },
+        { t: '“Kusura bakmayın teyze.” Kalk, bir taksi çevir.', to: 'f6b', set: 'halay_gec' }] },
+
+    f6b: { set: 'sokak', mood: 'gece', on: [], lines: [
+      [N, 'Sevim Teyze numaranı telefonuna yazıyor, tek parmakla, yavaş. “Muhasebeci” diye kaydediyor. Sonra bir otobüse biniyor, el sallıyor. Camın arkasından mendilini bir kere sallıyor. Halay gibi.', 'halay_yardim'],
+      [N, 'Taksi duruyor. Biniyorsun. Arka camdan bakıyorsun. Sevim Teyze durakta, tek başına, mendili elinde. Taksici “Ucunu da yedim” diyor dikiz aynasından. Gülmüyorsun.', 'halay_gec'],
+      [N, 'Kadıköy’e iniyorsun. İskelede son vapurun düdüğü. Koşuyorsun. Koşmak bu hafta senin hobin oldu.']],
+      next: 'f7' },
+
+    f7: { set: 'vapur', mood: 'gece', on: ['doruk'], tepki: [{ satir: 2, secenekler: [{ t: 'Pamuk’u unutmuşsun.', y: 1, ifade: 'gulumse', cevap: 'Unutmadım. Bıraktım. Fark var.' }, { t: '(denize bak)', y: 0 }, { t: 'Konuşmasak.', y: -1, cevap: 'Tamam. Konuşmayalım.' }] }], lines: [
+      [N, 'Gece biri. Kadıköy’den son vapur. Kapalı salon neredeyse boş. Bir uyuyan adam, bir öpüşen çift, bir de Doruk. Köşede. Pamuk’suz.'],
+      [N, 'Yanına oturuyorsun. Doruk başını kaldırmıyor. Kucağında Pamuk var. Biri getirmiş. Sen getirmişsin. Sandalyenin üstünden almıştın, fark etmemiştin bile.'],
+      ['doruk', 'Pamuk’u getirdin.'],
+      [N, 'Doruk Pamuk’un tüylerini düzeltiyor. Uzun bir süre. Vapurun motoru konuşuyor. Haydarpaşa’nın ışıkları geride kalıyor.'],
+      ['doruk', 'Bu gece sahnede bir şey anladım. Ben üç yıldır insanlara soru soruyorum. Kimse bana bir soru sormadı. Sen sordun. Kafede. Ne yapacağımı.', 'uyar_doruk'],
+      ['doruk', 'Bu gece sahnede bir şey anladım. Kimse benim cevabımı merak etmiyor. Herkes bir cevap bekliyor. Hangisi olursa.', 'uyar_yok'],
+      [N, 'Doruk’un eli koltuğun kenarında. Seninki de. Aralarında bir parmak boşluk. Vapur bir dalgaya biniyor. Boşluk kısalıyor mu?']],
+      ipucu: 'Bir parmak boşluk, son vapur, uzun bir gece. Ne yaptığın, bu hikâyenin sonunda kimin elinin kimin elinde olacağına bir adım daha.',
+      choices: [
+        { t: 'Elini Doruk’un eline koy. Bir şey söyleme.', to: 'f8', set: 'vapur_el', guven: { doruk: +1 } },
+        { t: 'Elini çek. “Bu gece çok uzun oldu.”', to: 'f8', set: 'vapur_dur' }] },
+
+    f8: { set: 'iskele', mood: 'gece', on: [], son: true, lines: [
+      [N, 'Elin Doruk’un elinin üstünde. Doruk elini çevirmiyor, ama çekmiyor da. Beşiktaş’a kadar öyle kalıyor. Vapur yanaşınca Doruk “Teşekkürler” diyor. Neye, söylemiyor.', 'vapur_el'],
+      [N, 'Elini çekiyorsun. Doruk başını sallıyor. “Uzun oldu” diyor. “Yarın kısa olsun.” Beşiktaş’a kadar ikiniz de denize bakıyorsunuz. Deniz bir şey söylemiyor.', 'vapur_dur'],
+      [N, 'Gece bir buçuk. Beşiktaş iskelesi. Her şeyin başladığı yer. Rıhtımda kimse yok. Sadece balıkçının bıraktığı bir kova.'],
+      [N, 'Telefonun çalıyor. Gamze. Gece bir buçukta Gamze aramaz.'],
+      [N, 'Sesi titriyor. Arkada bir siren. “Babam” diyor. “Fırının başında. Bayıldı. Gece siparişleri için inmiş. Hastaneye gidiyoruz.”'],
+      [N, 'Telefonda bir havlama. “Ucu ambulansın peşinden koşuyor” diyor Gamze. “Durduramıyorum.”', 'ucu_sakla'],
+      [N, 'Telefon kapanıyor. Telefonun ekranında bir bildirim: “Hesap Kitap Mizah yeni bir gönderi paylaştı.” Gönderide bu gecenin bir karesi. Senin yüzün. Altında bir kelime. Okumuyorsun. Koşuyorsun.']],
+      gelecek: 'Bir hastane koridoru sabaha karşı, bir vapurla Kadıköy, kablolu kulaklıklı bir çocuk ve kesilmemiş dokuz saniye; bir de bir barınakta sıra numarası.' }
+  }
+};

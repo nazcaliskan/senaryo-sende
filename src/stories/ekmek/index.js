@@ -3,6 +3,8 @@ import { bolum2, cast as cast2 } from './bolum2.js';
 import { bolum3, cast as cast3 } from './bolum3.js';
 import { bolum4, cast as cast4 } from './bolum4.js';
 import { bolum5, cast as cast5 } from './bolum5.js';
+import { bolum6, cast as cast6 } from './bolum6.js';
+import { bolum7, cast as cast7 } from './bolum7.js';
 
 // Ekmek Almaya Çıkmıştım · sezonluk dizi. Kanon: docs/EKMEK_KANON.md
 // Sonlar 10. bölümde (sonlar.js): e_doruk, e_gamze, e_ekmek (klasik), e_uc (komik), e_ucu (sapma), e_marka (buruk), e_ikinci (karanlık).
@@ -27,12 +29,14 @@ export default { id: 'ekmek', ad: 'Ekmek Almaya Çıkmıştım', kategori: 'gund
     basvuru: { ad: 'Marka başvurusu', t: 'TÜRKPATENT kaydı: “UCUNU DA YEDİM”, giyim, gıda ve eğlence sınıfları. Başvuran Viral Medya İletişim Ltd. Tarih: videonun ertesi sabahı, saat sekiz on iki. Tuna seninle o akşam tanıştı.' },
     adres: { ad: 'Kargo etiketi', t: 'Sahte resmi hesaptan annenin aldığı tişörtün kargo etiketi. Gönderen: “UDY Mağaza.” Adres: Ayazağa, Maslak, Gökdelen Plaza, kat on dört. Viral Medya’nın katı.' },
     dm: { ad: 'Berk’in mesajları', t: 'Berk’le Tuna’nın yazışması, videonun yayınlandığı gece saat yirmi biri on geçe: “Ham dosya ve bütün haklar, yirmi bin.” Tuna: “Anlaştık. Hesabı biz açarız, sen karışma.”' },
-    ham: { ad: 'Ham kayıt', t: 'Berk’in telefonundaki kesilmemiş kayıt. Videonun sonunda, yayınlananlarda olmayan dokuz saniye var: sen “Sakın paylaşma” demesen de Doruk’un “Söz, sana sormadan hiçbir şey yapmam” dediği an.' }
+    ham: { ad: 'Ham kayıt', t: 'Berk’in telefonundaki yirmi bir dakikalık kesilmemiş kayıt. Köşede saat damgası: Pazartesi, sekiz sıfır üç. Cümleyi ilk söyleyen sensin, marka başvurusundan bir gün dokuz dakika önce. Cebe giren telefonun sesinde Berk’in fısıltısı: “Bu para eder.”' }
   },
   sezonlar: [{ ad: '1. Sezon', bolumler: [
     { ad: 'Ucunu da Yedim', ...bolum1, cast: cast1 },
     { ad: 'Dört Milyon Kişi Pijamamı Gördü', ...bolum2, cast: cast2 },
     { ad: 'Kuyruk', ...bolum3, cast: cast3 },
     { ad: 'Uykunu Yeme', ...bolum4, cast: cast4 },
-    { ad: 'Sekiz On İki', ...bolum5, cast: cast5 }
+    { ad: 'Sekiz On İki', ...bolum5, cast: cast5 },
+    { ad: 'Gece Kuşu', ...bolum6, cast: cast6 },
+    { ad: 'Kadraj Dışı', ...bolum7, cast: cast7 }
   ] }] };
