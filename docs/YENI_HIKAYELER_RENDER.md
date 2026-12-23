@@ -1,5 +1,7 @@
 # Yeni hikâyeler · üretilecek görüntüler
 
+**23 Aralık:** aşağıdaki sekiz hikâyenin (firar, aidat, dukkan, kombi, sandik, kedi, canta, ekmek) karakter görüntüleri ve kapakları üretildi (bkz. docs/ekran/foto/DURUM.md, 4. tur); `RENDER_BEKLEYEN` boş.
+
 Bu dosyadaki hikâyelerin fotogerçekçi karakter görüntüleri (`public/foto/kisi/<hikâye>.<anahtar>/`) ve sinematik kapakları
 (`public/kapak/<hikâye>.webp`, `<hikâye>_genis.webp`, `scripts/kapak/plan.json` girdisi) henüz üretilmedi.
 

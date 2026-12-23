@@ -68,8 +68,8 @@ def tek(is_):
         im = Image.fromarray(O, 'RGBA'); H, W = O.shape[:2]
         if boy != H: im = im.resize((round(W * boy / H), boy), Image.LANCZOS)
         os.makedirs(os.path.join(out, aile), exist_ok=True)
-        p = os.path.join(out, aile, 'g%d.webp' % boy); im.save(p, 'WEBP', quality=88, alpha_quality=90, method=6); kbt = max(kbt, os.path.getsize(p))
-    mk = Image.fromarray(M); H, W = M.shape[:2]; mb = min(boy, 1024)
+        p = os.path.join(out, aile, 'g%d.webp' % boy); im.save(p, 'WEBP', quality=int(os.environ.get('KIY_Q', '84')), alpha_quality=88, method=6); kbt = max(kbt, os.path.getsize(p))
+    mk = Image.fromarray(M); H, W = M.shape[:2]; mb = min(boy, 768)   # kıyafet maskesi: 768 px (site boyutu)
     mk.resize((round(W * mb / H), mb), Image.LANCZOS).save(os.path.join(out, 'm%d.webp' % boy), 'WEBP', lossless=True, method=6)
     v = 0
     for kok_, _, fs in sorted(os.walk(out)):

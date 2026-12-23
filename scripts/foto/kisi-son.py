@@ -21,7 +21,7 @@ YENI_BOY = tuple(int(x) for x in os.environ.get('SON_BOYLAR', '2048').split(',')
 DURUMLAR = ('0', 'k', 'y', 'a')
 IFADELER = ('notr', 'gulumse', 'kahkaha', 'uzgun', 'kizgin', 'saskin', 'endiseli', 'utangac')
 BILDIRIM = os.path.join(os.path.dirname(HEDEF.rstrip('/')), 'kisi.json')
-Q_GOVDE, Q_BAS = 88, 88   # 3. tur: 80 -> 88 (yapay zekâ ile gelen ten ve göz ayrıntısı sıkıştırmada silinmesin)
+Q_GOVDE = Q_BAS = int(os.environ.get('SON_Q', '88'))   # 3. tur: 80 -> 88 (yapay zekâ ile gelen ten ve göz ayrıntısı sıkıştırmada silinmesin)
 # 3. tur: SON_AI=<klasör> (scripts/foto/kisi-ai.py çıktısı) varsa pikseller oradan (yapay zekâ ile iyileştirilmiş baş),
 # fark maskeleri yine özgün çizimden
 SON_AI = os.environ.get('SON_AI')
@@ -191,7 +191,14 @@ for bj in klasorler:
     BOYLAR = tuple(b for b in YENI_BOY if b <= B['h']) if yeni else BOYLAR0
     enb = {b: 0 for b in BOYLAR}
     for aile in aileler:
-        W, H, toplam, dik = aile_isle(os.path.join(kl, aile), os.path.join(out, aile), B, ifadeler, BOYLAR)
+        # boyut sınırı (test: karakter + aile başına en çok 850 KB): aşılırsa kalite adım adım düşürülür
+        q0 = (Q_GOVDE, Q_BAS)
+        while True:
+            W, H, toplam, dik = aile_isle(os.path.join(kl, aile), os.path.join(out, aile), B, ifadeler, BOYLAR)
+            if toplam[min(BOYLAR)] <= 820 * 1024 or Q_GOVDE <= 70: break
+            Q_GOVDE -= 4; Q_BAS -= 4
+            print('  boyut', aile, round(toplam[min(BOYLAR)] / 1024), 'KB -> kalite', Q_GOVDE, flush=True)
+        Q_GOVDE, Q_BAS = q0
         for b in BOYLAR: enb[b] = max(enb[b], toplam[b])
     toplam = enb
     pozlar = ['A'] + (['B'] if os.path.exists(os.path.join(ka, 'govdeB.png')) else [])

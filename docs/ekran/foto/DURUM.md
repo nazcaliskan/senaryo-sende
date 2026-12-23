@@ -188,3 +188,11 @@ gibi: giysi boynu örter, saç giysinin üstüne düşer, gövdenin derisi avata
 e10, şık e25, mont e04. 290 görüntü (`public/foto/kisi/oyuncu.<avatar>_<kıyafet>/`, yalnızca gövde + maske; ifade
 şeritleri avatarınki, bildirimde `serit`). Düzenleyicide "Kıyafet" sekmesinde seçilir (profil alanı `kiy3`; eski
 kayıtlar avatarın kendi kıyafetiyle açılır); üst/alt giysi rengi seçimi kıyafetin üstüne çalışır.
+
+**23 Aralık — yeni hikâyeler.** firar, aidat, dukkan, kombi, sandik, kedi, canta, ekmek kadroları (73 karakter)
+düzeltilmiş saç maskesi ve k17 iskeletiyle Blender'da çizildi, 3. tur yüz geçişinden geçti; 8 kapak (`plan.json`
+girdileri) çizildi ve yapay zekâ geçişinden geçti; hikâyeler `RENDER_BEKLEYEN`'den çıkarıldı. Site 800 MB sınırı için
+bu karakterler şimdilik WebP kalite 80 (`SON_Q`), kıyafet maskeleri 768 px, kıyafet gövdeleri kalite 84; 4. tur
+geçişinden sonra (görüntüler daha küçük) 88'e dönülebilir. kisi-son.py boyut koruması: karakter + aile 820 KB'ı aşarsa
+kalite kademeli düşer. Kuyruk (`$S/tur4/sira2.sh`, kaldığı yerden): yeni hikâyeler 4. tur, sonra kalan bütün
+karakterler 4. tur.
