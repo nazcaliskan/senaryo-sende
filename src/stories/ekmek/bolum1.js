@@ -45,7 +45,7 @@ export const bolum1 = {
     a1b: { set: 'ev', mood: 'safak', on: [], lines: [
       [N, 'Gönder. İki gri tik. İki mavi tik. Müjgan Hanım yazıyor… yazmayı bırakıyor… yine yazıyor.'],
       [N, 'Sonunda: “Geçmiş olsun. Bol su için.” Bir saniye sonra bir mesaj daha: “Migrende ışığa çıkmayın.”', 'bahane_migren'],
-      [N, 'Sonunda: “Çok geçmiş olsun. Hangi hastane? Bir çiçek gönderelim.” Parmakların donuyor. Babaannen sen dört yaşındayken öldü.', 'bahane_babaanne'],
+      [N, 'Sonunda: “Çok geçmiş olsun. Hangi hastane? Bir çiçek gönderelim.” Parmakların donuyor. Babaannen sen on bir yaşındayken öldü.', 'bahane_babaanne'],
       [N, 'Hastane adını yazmıyorsun. Telefonu yüzüstü çeviriyorsun. Çiçek sorusu ekranda kalıyor, bir mayın gibi.', 'bahane_babaanne'],
       [N, 'Sonunda tek bir kelime: “Tamam.” Noktası bile var. Gruptaki üç kişi sana özelden “Nasıl yaptın bunu” yazıyor.', 'bahane_durust'],
       [N, 'Telefonu yastığın altına sokuyorsun. Gözlerini kapatıyorsun. Dört saniye. Beş.'],
