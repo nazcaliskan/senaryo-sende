@@ -62,3 +62,7 @@ Pamuk kalabalığa / meydanı fırına taşımak / Tuna’nın metni; protokol y
 e_doruk Sokak Ne Diyor? (klasik, doruk>=4) · e_gamze Sabah Dörtte (klasik, gamze>=4) · e_ekmek Ucunu da Yedik (klasik, varsayılan)
 · e_uc Uççu (komik, uc_fikir) · e_ucu Ucu’nun Menajeri (sapma, ucu_sahiplen) · e_marka Bir Başkasının Ağzında (buruk, sozlesme_imza)
 · e_ikinci Sıradaki Ekmek (karanlık: sozlesme_imza ve uyuyan_paylas; 10. bölümde j3k → j_kara).
+
+## Uzatma (23 Aralık 2026)
+5-8. bölümler ~2800 kelime. Yeni yan karakterler (kadrosuz): Terzi Rıza Usta (Çarşı, merdiven altı; ağzında toplu iğne), Maslak dürümcüsü (“Orijinali burada yedi”), Altın Başak’ın ekmek kostümlü tanıtımcısı, alçılı teyze (hastanede simidin ‘ucu’), kırmızı şapkalı turist ve simit çalan martı, Moda’daki pet şop (balık “Patron”; “UCU Premium” lisanslı mama, marka sahibi Viral Medya), Kadıköy’de simitçi. Şükran Teyze’nin kırk yıllık kareli defteri (“Maslak, kat 14” yazılır), Şevket Amca’nın kedisi tişörtte yatar. Müjgan’ın arşivde “KDV” sırtlı klasörü: 42 kurşun kalem “Yatağa Uzanan Patron” eskizi. Cemal Abi unlu kartı imza gibi üfler. Ufuk prova için uç başına elli lira alır.
+Yeni bayraklar: ufuk_ders/ufuk_kendi (5; 8’de iskele büfesi), takim_kisa/takim_bol (6; sahnede paça), turist_sil/turist_poz (7; martı videosu), mama_al/mama_sade (7; barınakta cep). Sonların route’u değişmedi.

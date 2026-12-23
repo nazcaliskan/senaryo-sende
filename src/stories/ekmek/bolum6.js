@@ -12,6 +12,8 @@ import { N } from '../_ortak.js';
 //   canli_dogru / canli_kurgu / canli_doruk   canlı yayındaki cevap (9, 10. bölüm; canli_kurgu karanlık yolun parçası)
 //   halay_yardim / halay_gec             Sevim Teyze (9. bölümde festivalde geri döner)
 //   vapur_el / vapur_dur                 son vapurda Doruk
+//   takim_kisa / takim_bol               Terzi Rıza Usta’da babanın paçası (sahnede görünür)
+// Ek sahneler (Aralık 2026): terzi (f0b-f0c), sanatçı girişinde sahte ‘sen’ (f2c), mikrofon ve guruldayan karın (f3c), reklam arasında Cem Yalaz (f4r), Kadıköy turnikesi ve simitçi (f6c).
 
 export const cast = {};
 
@@ -26,6 +28,26 @@ export const bolum6 = {
       [N, 'Gamze’den bir mesaj: “Babam bugün de fırında. Elinin titremesi geçmedi. Saklıyor. Bir hafta dedin. Altı gün kaldı.”', 'gamze_dayan'],
       [N, 'Gamze’den bir mesaj: “Pazartesi imzalayacağız. Babam konuşmuyor. Fırına inmiyor. Ucu’yu da yanına almış, salonda oturuyorlar.”', 'gamze_sat'],
       [N, 'Annen ütüyü bırakıyor. Takımı askıya asıyor. Askıyı sana uzatıyor. “Canlı yayında neye ‘evet’ deyip neye ‘hayır’ diyeceğini önceden bil” diyor. “Canlı yayın bir sınav gibidir. Silgi yoktur.”']],
+      next: 'f0b' },
+
+    f0b: { set: 'sokak', on: ['anne'], tepki: [{ satir: 3, secenekler: [{ t: 'İki kere mi bastı?', y: 1, ifade: 'kahkaha', cevap: 'İki. Üçüncüde ben bastım.' }, { t: '(paçaya bak)', y: 0 }, { t: 'Anne, terzi bekliyor.', y: -1, cevap: 'Beklesin. Ben kırk yıl bekledim.' }] }], lines: [
+      [N, 'Saat on bir. Beşiktaş Çarşı. Terzi Rıza Usta’nın dükkânı, bir merdiven altı. Vitrinde soluk bir gelinlik, yanında bir polis üniforması. İkisi de yirmi yıldır sahibini bekliyor.'],
+      [N, 'Babanın takımını giyiyorsun. Ceket omuzdan düşüyor. Paçalar yerde, iki parmak fazla. Aynada babasının elbisesini giymiş bir çocuk var.'],
+      [N, 'Rıza Usta’nın ağzında on iki toplu iğne. Konuşuyor. İğneler de konuşuyor. “Şşu paçça kıssalır” diyor. Bir yılan gibi.'],
+      ['anne', 'Kısaltmasın. O paça kırk yıl önce de yerdeydi. Baban nikâhta iki kere bastı, yine de evlendik.'],
+      [N, 'Rıza Usta iğnelerin arasından gülüyor. Bir iğne düşüyor. Annen eğilip alıyor, iğnedenliğe takıyor. Kırk yıllık öğretmen refleksi. Yerde bir şey bırakılmaz.'],
+      [N, 'Rıza Usta telefonunu gösteriyor. Ekranda sen, pijamayla. İğneleri bir anlığına çıkarıyor. “Bunu torunum gösterdi.” İğneler geri giriyor. “Ammma bu ceket o pijjamadan iyyi.”'],
+      [N, 'Paçalar yerde. Rıza Usta tebeşiri havada bekliyor. Annen kollarını kavuşturmuş. Ne yapacaksın?']],
+      ipucu: 'Babanın paçası, terzinin tebeşiri, annenin bakışı. Seçtiğin, bu gece ışıkların altında nasıl yürüyeceğini değiştirir.',
+      choices: [
+        { t: '“Kısaltın usta. Canlı yayında paçama basmayayım.”', to: 'f0c', set: 'takim_kisa' },
+        { t: '“Kalsın. Babamınki gibi kalsın.”', to: 'f0c', set: 'takim_bol', guven: { anne: +1 } }] },
+
+    f0c: { set: 'sokak', on: ['anne'], lines: [
+      [N, 'Tebeşir paçada bir çizgi. Makine on dakika tıkırdıyor. Rıza Usta paçayı içine kıvırıyor, kesmiyor. “Kesmedim” diyor, iğnesiz. “Babanın paçası kesilmez. Yarın açarsın.”', 'takim_kisa'],
+      [N, 'Rıza Usta tebeşiri kulağına takıyor. Paçaya bir kere vuruyor, toz kalkıyor. “Bol paça cesaret ister” diyor. “Baban da cesurdu. Bana bir pantolon borcuyla gitti ama cesurdu.” Annen gülüyor, sesli.', 'takim_bol'],
+      [N, 'Para almıyor. Ellerini önlüğüne siliyor. “Bu gece bir selam söyle” diyor. “Rıza Usta de. Yirmi yıldır kimse benim adımı televizyonda söylemedi.”'],
+      [N, 'Kapıdan çıkarken annen dönüp bakıyor. Vitrindeki gelinliğe. Bir saniye. Sonra koluna giriyor. “Yürü” diyor. “Doruk bekler. Bekleyen insan soğur. Çay gibi.”']],
       next: 'f1' },
 
     f1: { set: 'kafe', on: ['doruk'], lines: [
@@ -55,6 +77,16 @@ export const bolum6 = {
       [N, 'Kapının önünde kalabalık. Yüz kişi belki. Ellerinde pankartlar. “UCUNU DA YEDİK.” “UCU’YA ÖZGÜRLÜK.” Bir tane de: “MİGRENİM VAR AMA BURADAYIM.”'],
       [N, 'Kalabalığın içinde bir kadın kendi ekmeğini getirmiş. Ucunu koparıyor, havaya kaldırıyor. Yüz kişi alkışlıyor. Bir dini tören gibi. Ya da bir maç.'],
       [N, 'Kapıda Tuna. Bugün takım beyaz, ayakkabılar beyaz. Bir melek gibi giyinmiş. Kolunu açıyor. “Yıldızlarım!” diyor. Seni ve Doruk’u aynı anda kucaklamaya çalışıyor. Kolları yetmiyor.']],
+      next: 'f2c' },
+
+    f2c: { set: 'sokak', mood: 'gece', on: ['doruk'], tepki: [{ satir: 2, secenekler: [{ t: 'Sahtemiz çıktı!', y: 1, ifade: 'kahkaha', cevap: 'Benim Pamuk’um orijinal ama.' }, { t: '(listeye bak)', y: 0 }, { t: 'Bağırma Doruk.', y: -1, cevap: 'Bağırmıyorum, tanıtıyorum.' }] }], lines: [
+      [N, 'Tuna içeri dalıp kayboluyor. Sanatçı girişi. Demir bir kapı, bir güvenlik görevlisi, bir liste. Görevli listeye bakıyor, sana bakıyor, listeye bakıyor.'],
+      [N, '“Ucunu da yedim” diyor. “Bir kişi. Girdi.” Parmağı listede bir satıra vuruyor. Tik atılmış. “Yarım saat önce. Pijamalıydı.”'],
+      ['doruk', 'Abi bu o. Asıl o. Ben de Doruk. Sokak Ne Diyor.'],
+      [N, 'Görevli Doruk’a bakıyor. Pamuk’a bakıyor. “Doruk da girdi” diyor. “Tüylü mikrofonuyla.” Doruk Pamuk’u göğsüne bastırıyor. Kendi sahtesi de varmış.'],
+      [N, 'Kapı açılıyor. İçeriden iki kişi çıkarılıyor. Biri ördekli pijamalı. Öbürünün elinde tüylü bir toz alıcısı. Liseli iki çocuk. Gülmekten yürüyemiyorlar.'],
+      [N, '“Abi sadece makyaj masasını görmek istedik” diyor pijamalı olan. Sana bakıyor. Donuyor. “Ucunu da yedim” diyor, fısıltıyla. Sonra koşuyorlar. Toz alıcısından tüyler uçuşuyor.'],
+      [N, 'Görevli listedeki tiki siliyor. Yeniden atıyor. “Geçin” diyor. “Ama söyleyeyim. Pijamalı olan size sizden çok benziyordu.”']],
       next: 'f3' },
 
     f2b: { set: 'sokak', mood: 'gece', on: ['doruk'], lines: [
@@ -77,6 +109,15 @@ export const bolum6 = {
       ['tuna', 'Sunucuya söyledim. İlk soru kolay: “Ekmek nereden?” İkinci soru: “Köpek nerede?” Üçüncü: “Kurgu mu?” Doruk biliyor cevabı. Sen de biliyorsun. Değil mi?'],
       [N, 'Tuna’nın telefonu çalıyor. Ekrana bakıyor. Yüzü bir an kararıyor. “Marka İtiraz Bildirimi” yazıyor ekranda, görüyorsun. Tuna telefonu cebine sokuyor. Gülümsemesi geri geliyor.', 'itiraz_anne'],
       [N, 'Bir asistan koşarak geliyor. Kulaklıklı. “Beş dakika!” Herkes aynı anda ayağa kalkıyor. Sevim Teyze en son.']],
+      next: 'f3c' },
+
+    f3c: { set: 'gazino_ust', mood: 'gece', on: ['doruk'], tepki: [{ satir: 2, secenekler: [{ t: 'Karnım da sanatçı.', y: 1, ifade: 'kahkaha', cevap: 'Karnın benden doğal.' }, { t: '(karnını tut)', y: 0 }, { t: 'Hiç komik değil.', y: -1, cevap: 'Biraz komik ama.' }] }], lines: [
+      [N, 'Ses teknisyeni yakana bir mikrofon tutturuyor. Küçük, siyah, bir böcek gibi. “Ses verin” diyor. Sen bir şey diyemeden karnın veriyor. Uzun, derin bir guruldama.'],
+      [N, 'Teknisyen irkiliyor. Masadaki ışıklar kırmızıya çıkıyor. “Bu siz miydiniz?” diyor. Sabahtan beri bir poğaça. O da annenin.'],
+      ['doruk', 'Canlı yayında açlık sesi. Bunu kim kurgulayabilir? Kimse. Bu belgesel.'],
+      [N, 'Sevim Teyze çantasını açıyor. Bir mendile sarılı lokum. Gül lokumu. Sana uzatıyor, bir de Doruk’a. Doruk iki tane birden alıyor.'],
+      [N, '“Halaydan önce hep bir lokum” diyor Sevim Teyze. “Ağız tatlı olursa ayak şaşmaz.” Lokumun pudrası babanın ceketine dökülüyor. Makyöz koşarak geliyor. Pudrayı pudrayla siliyor.'],
+      [N, 'Asistan bağırıyor: “Bir dakika!” Teknisyen ses masasına bakıyor. Karnın sustu. Şimdilik.']],
       next: 'f4' },
 
     f4: { set: 'gazino', mood: 'disko', on: ['doruk'], lines: [
@@ -86,12 +127,22 @@ export const bolum6 = {
       [N, 'Seyirciler kalkıyor. Halay bir masadan bir masaya. Ama yayın yönetmeni el işareti yapıyor. Müzik kesiliyor. Teyze havada, mendil havada, bir adım yarıda. Reklam.'],
       [N, 'Sonra sunucu. Cem Yalaz. Piyano dişleri. Mikrofon elinde, bir kılıç gibi. “Ve bu gecenin konuğu! Bütün Türkiye’nin ekmeğinin ucunu yiyen kişi!”'],
       [N, 'Sahneye çıkıyorsun. Babanın takımı. Turuncu pudra. Doruk arkanda, Pamuk elinde. Alkış. Işık gözüne giriyor, salon görünmüyor, sadece sesler.'],
+      [N, 'Paçalar tam. Rıza Usta’nın kıvırdığı yerde unutulmuş bir iğne bileğine batıyor. Yüzünü bozmuyorsun. Canlı yayın. Rıza Usta da izliyor.', 'takim_kisa'],
+      [N, 'Paçalar yerde. Son basamakta birine basıyorsun, sendeliyorsun. Sunucu kolundan tutuyor. Salon seni sarhoş sanıp alkışı ikiye katlıyor.', 'takim_bol'],
       [N, 'Sunucu bir tabak uzatıyor. Tabakta bir ekmek, ucu yerinde. “Lütfen” diyor. “Bütün Türkiye için.” Ucunu koparıyorsun. Yiyorsun. Salon çıldırıyor.'],
       [N, 'Sunucu Doruk’a dönüyor. “Sen de sokağın sesi! Söyle bakalım, bu videoyu nasıl buldun?”'],
       ['doruk', 'Ben bulmadım. O beni buldu. Sabahın sekizi, iskele. Üç yıl boyunca her sabah. Üç yıl boyunca hiçbir şey. Sonra bir pijama.'],
       [N, 'Sunucu Doruk’a eğiliyor. “Peki izin aldın mı? Yoksa izinsiz mi yayınladın?”', 'izin_yok'],
       ['doruk', 'Ben yayınlamadım. Bana “sil” denildi, sildim. O videoyu başka biri yayınladı. İkinci bir kamera. Bunu bu gece ilk defa söylüyorum.', 'izin_yok'],
       [N, 'Salonda bir uğultu. Kulis kapısının aralığında beyaz bir takım kıpırdıyor.', 'izin_yok']],
+      next: 'f4r' },
+
+    f4r: { set: 'gazino', mood: 'disko', on: ['doruk'], lines: [
+      [N, 'Reklam arası. İki dakika. Işıklar yarıya iniyor. Sunucu Cem Yalaz’ın piyano dişleri bir anda kapanıyor. Masadan bir ekmek kapıp ucunu arıyor. Uç yok. Ortasından ısırıyor.'],
+      [N, 'Sonra sana eğiliyor. Sesi bambaşka. Kısık, utangaç. “Annem için bir fotoğraf olur mu? Annem sizi benden çok seviyor. Beni hiç izlemiyor.”'],
+      [N, 'Telefonu çıkarıyor. Arka kapağında bir çıkartma: “Dünyanın En İyi Oğlu.” Annesi yapıştırmış belli. Fotoğrafta sen ve o. O gülmüyor. Sen gülüyorsun.'],
+      [N, 'Doruk yanında Pamuk’u yeniden tarıyor. Parmaklarıyla. Sahne amiri kollarını açıyor, parmaklarını kapatıyor. Beş. Dört. Üç.'],
+      [N, 'Cem Yalaz telefonu cebine atıyor. Dişler geri geliyor. Piyano yeniden açılıyor. “Ve döndük!”']],
       next: 'f4b' },
 
     f4b: { set: 'gazino', mood: 'disko', on: ['doruk'], lines: [
@@ -181,6 +232,13 @@ export const bolum6 = {
       [N, 'Sevim Teyze numaranı telefonuna yazıyor, tek parmakla, yavaş. “Muhasebeci” diye kaydediyor. Sonra bir otobüse biniyor, el sallıyor. Camın arkasından mendilini bir kere sallıyor. Halay gibi.', 'halay_yardim'],
       [N, 'Taksi duruyor. Biniyorsun. Arka camdan bakıyorsun. Sevim Teyze durakta, tek başına, mendili elinde. Taksici “Ucunu da yedim” diyor dikiz aynasından. Gülmüyorsun.', 'halay_gec'],
       [N, 'Kadıköy’e iniyorsun. İskelede son vapurun düdüğü. Koşuyorsun. Koşmak bu hafta senin hobin oldu.']],
+      next: 'f6c' },
+
+    f6c: { set: 'iskele', mood: 'gece', on: [], lines: [
+      [N, 'Kadıköy iskelesi. Turnikeye kartını basıyorsun. Kırmızı. “Bakiye yetersiz.” Bakiye. Gözünün önüne Müjgan Hanım’ın kupası geliyor. Evren de muhasebe yapıyor.'],
+      [N, 'Arkanda bir simitçi, son simitleriyle eve dönüyor. Tablası başında. Kendi kartını uzatıyor, senin yerine basıyor. Yeşil.'],
+      [N, '“Ucunu da yedim’e benden” diyor. Tabladan bir simit uzatıyor. “Son simit. Simidin ucu olmaz. Ama ortası var. Ortası da bir şeydir.”'],
+      [N, 'Düdük ikinci kere çalıyor. Simit ağzında koşuyorsun. Halat çözülürken atlıyorsun. Görevli başını sallıyor. “Her gece biri” diyor. “Bu gece sen.”']],
       next: 'f7' },
 
     f7: { set: 'vapur', mood: 'gece', on: ['doruk'], tepki: [{ satir: 2, secenekler: [{ t: 'Pamuk’u unutmuşsun.', y: 1, ifade: 'gulumse', cevap: 'Unutmadım. Bıraktım. Fark var.' }, { t: '(denize bak)', y: 0 }, { t: 'Konuşmasak.', y: -1, cevap: 'Tamam. Konuşmayalım.' }] }], lines: [

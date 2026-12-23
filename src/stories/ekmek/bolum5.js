@@ -12,7 +12,9 @@ import { N } from '../_ortak.js';
 //   kanit_foto / kanit_tisort / kanit_yok    Viral Medya’da gördüğün (9. bölüm)
 //   itiraz_anne / itiraz_bekle               marka başvurusuna itiraz (9, 10. bölüm)
 //   gamze_dayan / gamze_tescil / gamze_sat   Altın Başak teklifi (8, 9. bölüm)
+//   ufuk_ders / ufuk_kendi                   asansörde dublör Ufuk’a tüyo (8. bölümde iskele büfesinde görünür)
 // Deliller: adres (kargo etiketi), basvuru (marka başvurusu).
+// Ek sahneler (Aralık 2026): merdivende Şükran Teyze’nin defteri (e0c), asansörde Ufuk (e1b-e1c), Maslak dürümcüsü (e4c), iskelede Altın Başak tadım standı (e5f).
 
 export const cast = {};
 
@@ -39,7 +41,19 @@ export const bolum5 = {
       [N, 'Annen poşeti alıyor. Tişörtü çıkarıyor. Ördekler yamuk basılmış. Biri ters. “Bu benim aldığım ördek değil” diyor. “Benim ördeklerim düzdü.”'],
       [N, 'Poşetin üstünde kargo etiketi. Gönderen: “UDY Mağaza.” Adres: “Ayazağa Mah., Gökdelen Plaza, Kat 14, Maslak.”'],
       [N, 'Kat on dört. Maslak. Tuna’nın mesajındaki kat. Aynı bina. Sahte hesap ile siyah kartvizit aynı kapının iki yüzü.']],
-      next: 'e1', delil: 'adres' },
+      next: 'e0c', delil: 'adres' },
+
+    e0c: { set: 'apartman', on: [], lines: [
+      [N, 'Sekiz buçuk. Merdiven. Elinde çöp poşeti, cebinde kargo etiketinin fotoğrafı. İkinci katta bir kapı aralanıyor. Tabii ki aralanıyor.'],
+      [N, 'Şükran Teyze. Üstünde lacivert bir tişört, sarı ördekler. Yamuk. Biri ters. Yeni yıkanmış, hâlâ limon kolonyası kokuyor.'],
+      [N, '“Üç tane aldım” diyor. “Biri bana, biri torunuma, biri Şevket’e. Şevket giymedi. Kedisine yatak yaptı.”'],
+      [N, 'Kapının arkasından bir kedi çıkıyor. Şevket Amca’nın kedisi. Sırtında ikinci tişört, kıvrılmış, ördek yine ters. Kedi sana bakıyor. Yargılıyor.'],
+      [N, 'Şükran Teyze ters ördeği okşuyor. “Para senin cebine gitti, değil mi?” diyor. Gitmedi. Bir kuruş gitmedi. Söylemiyorsun. Yüzün söylüyor.'],
+      [N, 'Şükran Teyze gözlüğünü indiriyor. Kulağının arkasından kurşun kalemi alıyor. Önlüğünün cebinden kareli, kenarı yağlı bir defter çıkıyor.'],
+      [N, '“Kim bunlar? Adres ver” diyor. “O köpeğe ben ad koydum. Bunları da deftere yazarım. Kırk yıllık defter. Kapıcı Recep’i bile bu defter emekli etti.”'],
+      [N, '“Maslak” diyorsun. “Kat on dört.” Şükran Teyze harf harf yazıyor, dilinin ucu dışarıda. Defteri kapatıyor. “Tamam” diyor. “Artık onlar da benim defterimde. Yandılar.”'],
+      [N, 'Kedi tişörtün içine geri giriyor. Kapı kapanıyor. Sen çöple merdivende kalıyorsun. Biraz daha cesur. Biraz daha kolonya kokulu.']],
+      next: 'e1' },
 
     e1: { set: 'sokak', on: ['doruk?doruk_birlikte'], lines: [
       [N, 'Sabah on. Levent. Metro. Merdivenlerden çıkıyorsun, yukarıda Maslak’ın camdan kuleleri. Her biri kendi yansımasına bakıyor.'],
@@ -51,6 +65,26 @@ export const bolum5 = {
       [N, 'Kadın Gayrettepe’de iniyor. Kapı kapanırken el sallıyor. Dört milyon kişiden biri daha. Bir kişi daha. Tam bir kişi.'],
       [N, 'Gökdelen Plaza. Kırk iki kat. Girişte bir güvenlik görevlisi seni tanıyor. “Ucunu da yedim” diyor ve turnikeyi açıyor. Kimliğine bakmıyor.'],
       [N, 'Asansör. On dördüncü kat. Asansörün aynasında kendi yüzün. Takım, kravat. Babanın kravatı. Uğurlu.']],
+      next: 'e1b' },
+
+    e1b: { set: 'avukat_burosu', on: ['doruk?doruk_birlikte'], lines: [
+      [N, 'Kapı kapanırken araya bir el giriyor. Kapı geri açılıyor. İçeri biri giriyor. Lacivert pijama, sarı ördekler. Ördekler düz. Hiçbiri ters değil.'],
+      [N, 'Yirmi beş yaşlarında. Senin boyunda. Saçı senin saçın gibi taranmış, senden iyi. Koltuğunun altında plastik bir ekmek. Aynada ikiniz yan yana. Biri orijinal, biri bakımlı.'],
+      [N, '“Ufuk” diyor, elini uzatıyor. “Sarıyer’deki setteydim. Ceset olan. İki dizide de ceset oldum. Şimdi siz oluyorum. Terfi.”'],
+      [N, 'Asansör üçüncü katta duruyor. Biri binmeye kalkıyor, ikinizi görüyor, binmiyor. Kapı kapanıyor.'],
+      [N, 'Doruk ikinize bakıyor. Sonra aynaya. Sonra yine ikinize. “Ben hangisiyle röportaj yaptım?” diyor. Kimse gülmüyor. Ufuk gülüyor. Fazla.', 'doruk_birlikte'],
+      [N, 'Ufuk plastik ekmeği kaldırıyor. Ucunu koparır gibi yapıyor. Plastik kopmuyor. “Festival provası” diyor. “Tuna Bey her gün bir saat çalıştırıyor. Ucu hangi elle koparılır, bilen yok.”'],
+      [N, '“Ucunu da yedim” diyor aynaya. Sonra tekrar. “Ucunu da yedim.” Her seferinde başka bir kelimeye basıyor. Hiçbiri senin sabahın değil.'],
+      [N, 'Yedinci kat. Sekizinci. Ufuk sana dönüyor. Gözleri bir köpek yavrusu gibi. “Hocam bir tüyo” diyor. “Ruhu nerede bunun?” Ne diyeceksin?']],
+      ipucu: 'Bir dublör, bir plastik ekmek, altı kat. Ona verdiğin cevap, bir gün sahnede senin cümleni kimin nasıl söyleyeceğini değiştirir.',
+      choices: [
+        { t: '“Sabah aç olacaksın. Ekmek sıcak. Elin kendisi koparır.”', to: 'e1c', set: 'ufuk_ders' },
+        { t: '“Bu benim cümlem. Sen kendi cümleni bul.”', to: 'e1c', set: 'ufuk_kendi' }] },
+
+    e1c: { set: 'avukat_burosu', on: ['doruk?doruk_birlikte'], lines: [
+      [N, 'Ufuk gözlerini kapatıyor. Aç olduğunu düşünüyor. Karnı guruldıyor, gerçekten. Plastik ekmeğe bakıyor. “Bu sıcak değil ki” diyor, üzgün. Çok yakın. Bir milim.', 'ufuk_ders'],
+      [N, 'Ufuk bir an bozuluyor. Sonra başını sallıyor. “Haklısınız” diyor. “Bende hiç cümle olmadı. Cesetler konuşmaz.” Plastik ekmeği koltuğunun altına geri sokuyor. Yavaşça.', 'ufuk_kendi'],
+      [N, 'On dördüncü kat. Kapı açılıyor. Ufuk önce çıkıyor. Kapıdaki görevli ona “Hoş geldiniz efendim” diyor. Sana bakmıyor bile.']],
       next: 'e2' },
 
     e2: { set: 'avukat_burosu', on: ['tuna', 'doruk?doruk_birlikte'], lines: [
@@ -100,6 +134,17 @@ export const bolum5 = {
       [N, 'Ellerini cebine sokuyorsun. Asansörün düğmesine dirseğinle basıyorsun. Bazen hiçbir şeye dokunmamak da bir karardır.', 'kanit_yok'],
       [N, 'Çalışan geliyor. Yirmi iki, yirmi üç yaşında. Seni görünce duruyor. Kahvesini masaya bırakıyor. Ekrana bakıyor, sana bakıyor. “Ucunu da yedim” diyor. Fısıltıyla. Gülümsemiyor.'],
       [N, 'Asansör geliyor. Kapılar kapanırken çalışanın ekranı kapattığını görüyorsun. Elleri titriyor. Senin de.']],
+      next: 'e4c' },
+
+    e4c: { set: 'sokak', on: ['doruk?doruk_birlikte'], lines: [
+      [N, 'Öğlen on iki. Maslak. Plazanın arkasında bir dürümcü. Tek masa, iki tabure, bir tüp. Plaza çalışanları ayakta yiyor, yaka kartları soslu.'],
+      [N, 'Menüde el yazısıyla yeni bir satır. “Ucunu Da Yedim Dürüm. Ucu yok. Yüz yirmi lira.” Normal dürüm doksan.'],
+      [N, '“Farkı ne?” diyorsun. Dürümcü bıçağı bilerken omuz silkiyor. “Ucunu ben yiyorum” diyor. “Otuz lira benim ucuma. Moda bu abi.”'],
+      [N, 'Sonra yüzüne bakıyor. Bıçak duruyor. Tüpün sesi duruyor. “Yok artık” diyor. Kalkıyor, menüdeki satırın üstünü bir kalemle çiziyor. Kalın kalın.'],
+      [N, '“Sana bedava” diyor. “Ucuyla. Ama bir şartla. Burada ye. Fotoğraf çekeceğim, duvara asacağım. Altına yazacağım: Orijinali burada yedi.”'],
+      [N, 'Doruk kendi dürümünü yarıya kadar yiyor. Sonra ucunu koparıp sana uzatıyor. “Al” diyor. “Bugün senin günün değil. Bari ucun olsun.”', 'doruk_birlikte'],
+      [N, 'Ağzın dolu. Telefon titriyor. Annen. “Marka ofisi saat ikide. Ben sıra numarası aldım bile. Seksen yedi. Gel. Dürüm yiyorsan çabuk ye, kokunu memura duyurma.”'],
+      [N, 'Annen nereden bildi? Bilmiyorsun. Duvarda flaş patlıyor. Fotoğrafta ağzın dolu, gözlerin kocaman. Orijinal.']],
       next: 'e5' },
 
     e5: { set: 'resmi_daire', on: ['anne'], tepki: [{ satir: 2, secenekler: [{ t: 'Anne, sakin.', y: 0, cevap: 'Sakinim. Öğretmen sakinliği.' }, { t: 'Söyle hocam!', y: 1, ifade: 'kahkaha', cevap: 'Söylerim. Hep söylerim.' }, { t: 'Rezil etme beni.', y: -1, cevap: 'Rezil olan ben değilim.' }] }], lines: [
@@ -131,6 +176,17 @@ export const bolum5 = {
       ['anne', 'Çocuğu çağırdım. Kızmadım. Sordum: “Neden?” Dedi ki: “Hocam, benimki kimsenin umurunda olmaz.” Otuz yıl o cümleyi düşündüm.'],
       [N, 'Annen ayranı açıyor, kapağını yalamıyor, ilk defa. Sana uzatıyor. “Senin cümlen herkesin umurunda oldu” diyor. “Bu yüzden çaldılar. Sen değerli bir şey söyledin. Kendi haberin olmadan.”'],
       ['anne', 'O çocuk sonra kendi şiirini yazdı. Çok kötü bir şiirdi. Ama onundu. Ben ona tam not verdim. Müdür kızdı. Yine verdim.']],
+      next: 'e5f' },
+
+    e5f: { set: 'iskele', on: ['anne'], tepki: [{ satir: 3, secenekler: [{ t: 'Ver hocam ayarını!', y: 1, ifade: 'kahkaha', cevap: 'Veriyorum zaten.' }, { t: '(standa bak)', y: 0 }, { t: 'Anne, yapma.', y: -1, cevap: 'Yaparım. Emekliyim.' }] }], lines: [
+      [N, 'Akşamüstü beş. Beşiktaş iskelesi. Her şeyin başladığı yer. Bugün yerinde bir stant var. Sarı tente, kocaman harfler: “Altın Başak · Ücretsiz Tadım.”'],
+      [N, 'Standın önünde dev bir ekmek kostümü. İçinde biri terliyor. Kostümün tepesinde koparılmış bir uç, süngerden. Kostüm el sallıyor. Kimse el sallamıyor.'],
+      [N, 'Tezgâhta paketli dilimler. Bir kadın tabelayı okuyor: “Yakında: Ucunu Da Yedim Ekmeği.” Annen tabelayı okuyor. Gözlüğünü takıyor. Bir daha okuyor.'],
+      ['anne', 'Yakında mı? Yakında kimin? Bu cümle benim evimden çıktı, menemen için. Menemenin hakkı da mı onlarda?'],
+      [N, 'Ekmek kostümü annene bir dilim uzatıyor. Annen dilimi alıyor. Kokluyor. Esnetiyor. Bırakıyor, dilim geri dönmüyor. “Bu ekmek değil” diyor. “Bu sünger.”'],
+      [N, 'Şevket Amca bankta. Bedava dilimleri toplamış, güvercinlere atıyor. Güvercinler geliyor. Kokluyor. Geri çekiliyorlar. Bir tanesi bile yemiyor.'],
+      [N, '“Bak” diyor Şevket Amca, sana. “Güvercin bile yemiyor. Güvercin her şeyi yer. Geçen hafta benim takma dişimi yemeye çalıştı.”'],
+      [N, 'Kostümün içinden kısık bir ses geliyor. “Hocam ben de yemiyorum” diyor. “Günlüğüm bin iki yüz. Çıkınca Hamdi Fırını’na gideceğim.” Kostüm sana el sallıyor. Bu sefer sen de sallıyorsun.']],
       next: 'e5c' },
 
 

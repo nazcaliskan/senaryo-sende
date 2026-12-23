@@ -12,7 +12,10 @@ import { N } from '../_ortak.js';
 //   mujgan_dur / mujgan_kaldir           Viral Medya’nın son ihtarı (9. bölüm)
 //   berk_affet / berk_tehdit             Berk’in kaydı (ikisinde de ham kayıt; berk_affet’te mesajlar da)
 //   ucu_sahiplen / ucu_firin / ucu_ozgur Ucu’nun sahiplendirilmesi (sapma sonu: ucu_sahiplen)
+//   turist_sil / turist_poz              iskelede simidi kapan martı ve turistin videosu (akşam bildirimde görünür)
+//   mama_al / mama_sade                  Moda’daki pet şopta lisanslı UCU maması ya da mahalle işi mama (barınakta cepte)
 // Deliller: ham (her yolda), dm (berk_affet).
+// Ek sahneler (Aralık 2026): bekleme salonunda alçılı teyzenin simidi (g0c), iskelede martı (g1c-g1d), pet şop (g4c-g4d), Sarıyer sahilinde ilk yürüyüş (g6d).
 
 export const cast = {};
 
@@ -39,6 +42,17 @@ export const bolum7 = {
       [N, 'Hamdi Usta gözlerini kapatıyor. “Not” diyor. “Not yazın. Ama güzel yazın. Gamze yazsın, onun yazısı güzel. ‘Usta dinleniyor. Ekmek de dinleniyor.’”', 'hamur_kapat'],
       [N, 'Gamze bir kâğıt peçeteye yazıyor. Hamdi Usta gözlerini açmadan dikte ediyor. Sonra bir cümle ekliyor: “Ucunu da yemeyin. Ben gelince yiyeceğiz.”', 'hamur_kapat'],
       [N, 'Hamdi Usta uyuyor. Hemşire perdeyi çekiyor. Perdenin altından Hamdi Usta’nın unlu terlikleri görünüyor.']],
+      next: 'g0c' },
+
+    g0c: { set: 'hastane', mood: 'gece', on: ['gamze'], tepki: [{ satir: 4, secenekler: [{ t: 'Hastane yol mu ya?', y: 1, ifade: 'kahkaha', cevap: 'Babama göre her yer yol.' }, { t: '(simidi uzat)', y: 0 }, { t: 'Gülecek hâlim yok.', y: -1, cevap: 'Benim de yok. Yine de ye.' }] }], lines: [
+      [N, 'Sabah beş. Bekleme salonu. Sıra sıra plastik sandalye. Duvarda bir televizyon, sesi kısık. Dün gecenin tekrarı. Gece Kuşu.'],
+      [N, 'Ekranda sen. Turuncu pudra, babanın takımı. Salondaki on bir kişi aynı anda ekrandan sana dönüyor. Sonra yine ekrana. Sonra yine sana. Tenis maçı gibi.'],
+      [N, 'Kolu alçıda bir teyze yanına oturuyor. Sağlam eliyle çantasından bir simit çıkarıyor. “Torunum için” diyor. “Ucunu sen ye, ben çekeyim. Yoksa inanmaz.”'],
+      [N, '“Simidin ucu olmaz teyze” diyorsun. Teyze simidi çeviriyor. Bir yerini parmağıyla gösteriyor. “Burası” diyor. “Bugün burası uç.”'],
+      ['gamze', 'Ye hadi. Babam görse “Ucu yolda yenir” derdi. Hastane de bir yol.'],
+      [N, 'Isırıyorsun. Teyze tek eliyle çekiyor, telefon titriyor, görüntü yamuk. “Olmadı” diyor. “Bir daha.” Simidin yarısı gidiyor. Üçüncüde oluyor.'],
+      [N, 'Hemşire bankodan bakıyor. “Burada çekim yasak” diyor. Sonra sesini alçaltıyor. “Bana da bir tane. Kızım için.”'],
+      [N, 'Gamze bu gece ilk defa gülüyor. Kısa. Kaşındaki un yerinde. Bu sefer sol kaşında.']],
       next: 'g1' },
 
     g1: { set: 'hastane', mood: 'safak', on: ['gamze'], lines: [
@@ -60,6 +74,23 @@ export const bolum7 = {
       [N, 'Gamze cebinden telefonunu çıkarıyor. Bir mesaj. Altın Başak. “Babanızın sağlık durumunu öğrendik. Geçmiş olsun. Teklifimiz hâlâ geçerli. Pazartesi saat on dörtte bekliyoruz.”'],
       ['gamze', 'Babamın sağlık durumunu öğrenmişler. Gece üçte. Kimden? Hastaneye kimse gelmedi. Sadece sen geldin.'],
       [N, 'Gamze telefonu ters çeviriyor. “Kadıköy’e gideceğim demiştin” diyor. “Git. Ben buradayım. Babam uyanınca sana ekmek sorar. Ne diyeyim?” “Yolda yiyor de.”']],
+      next: 'g1c' },
+
+    g1c: { set: 'iskele', mood: 'safak', on: [], lines: [
+      [N, 'Sabah sekiz buçuk. Beşiktaş iskelesi. Bir hafta önce burada bir köpek ekmeğini çaldı. Bugün elinde hastaneden kalan yarım simit var.'],
+      [N, 'Bir martı korkuluğa konuyor. Sana bakıyor. Simide bakıyor. Sana. Simide. Martılar bir şey planlarken böyle bakar.'],
+      [N, 'Bir saniye. Kanat sesi. Simit yok. Martı denizin üstünde, simit gagasında, zafer turu atıyor.'],
+      [N, 'Yanında bir turist. Kırmızı şapka, kocaman bir telefon. Hepsini çekmiş. Gülmekten iki büklüm. “Again!” diyor. Sonra Türkçe deniyor: “Bir daha!”'],
+      [N, 'Turist ekranı gösteriyor. Sen, ağzın açık, elin boş. Martı kadrajın tepesinde. Yeni bir video. Yeni bir sabah. Aynı iskele. Ne yapacaksın?']],
+      ipucu: 'Bir martı, bir simit, kırmızı şapkalı bir telefon. Ne yaptığın, internetin seni ikinci kez nasıl tanıyacağını değiştirir.',
+      choices: [
+        { t: 'Turiste koş. “Sil şunu! Delete, please!”', to: 'g1d', set: 'turist_sil' },
+        { t: 'Boş elini kaldır, poz ver: “Ucunu da yedi!”', to: 'g1d', set: 'turist_poz' }] },
+
+    g1d: { set: 'iskele', mood: 'safak', on: [], lines: [
+      [N, 'Sen “delete” diyorsun, turist “delicious” anlıyor. Simitçiyi gösteriyor. Sonunda anlıyor, siliyor. Çöp kutusundan da. Teselli olarak sana bir sakız veriyor. Naneli.', 'turist_sil'],
+      [N, 'Boş elini kaldırıp martıyı gösteriyorsun. “Ucunu da yedi!” Martı tam o anda kadraja geri dönüyor, simit hâlâ gagasında. Turist kalbini tutuyor. “Perfect.”', 'turist_poz'],
+      [N, 'Vapurun düdüğü. Kadıköy vapuru. Koşuyorsun. Martı da aynı vapura doğru uçuyor. Belki o da Kadıköy’de biriyle buluşacak.']],
       next: 'g2' },
 
     g2: { set: 'vapur_guverte', mood: 'safak', on: [], lines: [
@@ -125,6 +156,23 @@ export const bolum7 = {
       [N, 'Berk’in yüzü sertleşiyor. Sonra çöküyor. Telefonu masaya koyup kaydı sana gönderiyor. Kalkıyor. “Mesajları göndermem” diyor. “Mesajlar benim. Onlar beni hapse sokar.” Kapüşonunu çekip gidiyor.', 'berk_tehdit'],
       [N, 'Kayıt telefonunda. Yirmi bir dakika. Saat damgası: Pazartesi, sekiz sıfır üç. Başvuru: Salı, sekiz on iki. Bir gün, dokuz dakika.'],
       [N, 'Çaycı bardakları topluyor. Berk’in bardağına bakıyor. İçmemiş. “Gençler çay içmiyor artık” diyor. Kimse cevap vermiyor. Deniz cevap veriyor, kayalara bir dalga.']],
+      next: 'g4c' },
+
+    g4c: { set: 'sokak', on: [], lines: [
+      [N, 'Öğlen. Moda’dan çıkan yokuşta bir pet şop. Camında bir akvaryum, içinde tek bir balık. Tabelada adı yazıyor: “Patron.”'],
+      [N, 'Ucu’ya bir tasma lazım. İçeri giriyorsun. Rafın en önünde parlak bir paket. Sarı bir köpek, boynunda ördekli fular. “UCU Premium. Ekmek Kırıntılı Mama. Lisanslı Ürün.”'],
+      [N, 'Paketi çeviriyorsun. Arkada küçücük harfler: “Marka sahibi: Viral Medya İletişim Ltd.” Sınıf otuz bir. Memur Bey’in ekranındaki satır, şimdi bir rafta.'],
+      [N, 'Tezgâhtaki çocuk paketi gösteriyor. “En çok satan bu” diyor. “Köpekler yemiyor ama. Sahipleri alıyor, fotoğrafını çekiyor, geri getiriyor.”'],
+      [N, 'Paket iki yüz kırk lira. Yanında kâğıt bir torba, üstünde tükenmez kalemle: “Köpek maması. Tavuklu. Mahalle işi.” Kırk lira. Ne alacaksın?']],
+      ipucu: 'Parlak bir paket, kâğıt bir torba. Seçtiğin, bu akşam barınakta cebinde ne taşıyacağını belirler.',
+      choices: [
+        { t: 'Lisanslı paketi al. Fişini sakla.', to: 'g4d', set: 'mama_al' },
+        { t: 'Mahalle işi torbayı al.', to: 'g4d', set: 'mama_sade' }] },
+
+    g4d: { set: 'sokak', on: [], lines: [
+      [N, 'Kasadan fiş uzuyor. “UCU Premium. İki yüz kırk lira.” Fişi katlayıp cüzdanına koyuyorsun. Müjgan Hanım görse gurur duyardı. Her fiş bir delildir.', 'mama_al'],
+      [N, 'Çocuk torbanın ağzını düğümlüyor. “Akıllı seçim” diyor. “Patron da bunu yiyor.” Akvaryumdaki balığı gösteriyor. Balık köpek maması yemez. Yine de inanıyorsun.', 'mama_sade'],
+      [N, 'Bir de kırmızı tasma. Doksan lira. Cebine koyuyorsun. Sarıyer’e iki vasıta var. Bir köpek bekliyor. Ya da beklemiyor. Köpekler bunu belli etmez.']],
       next: 'g5' },
 
     g5: { set: 'sariyer_barinak', mood: 'gergin', on: [], lines: [
@@ -142,6 +190,8 @@ export const bolum7 = {
       [N, 'Veteriner Ucu’nun tasmasını çözüyor. “Bir şey deneyelim” diyor. “İkiniz iki uçta durun. Köpek kime giderse, onunla konuşuruz önce. Bilimsel değil. Ama yirmi yıllık.”'],
       [N, 'İrem bir uçta. Somonu çıkarıyor. Kokusu bütün bakımevine yayılıyor. Kırk köpek birden susuyor.'],
       [N, 'Sen öbür uçta. Cebinde ne var? Bir ekmek ucu. Sabah hastanede Hamdi Usta’nın tepsisinden aldığın fotokopi ekmeğin ucu değil. Fırından, Gamze’nin tezgâhından. Gerçek bir uç.'],
+      [N, 'Öbür cebinde UCU Premium’dan bir avuç. Ucu bir an o cebe bakıyor. Hapşırıyor.', 'mama_al'],
+      [N, 'Öbür cebinde mahalle işi mamadan bir avuç. Tavuk kokuyor. Gerçek tavuk.', 'mama_sade'],
       [N, 'Ucu ortada. Somona bakıyor. Sana bakıyor. Bir adım somona. Durmuyor. İkinci adım. İrem gülümsüyor. Sonra Ucu duruyor.'],
       [N, 'Ucu dönüyor. Sana doğru yürüyor. Koşmuyor. Yürüyor. Kibar. Ekmeğin ucunu ağzına alıyor. Ortasından değil, ucundan. Sonra ayağının dibine oturuyor.'],
       [N, 'İrem somonu poşete koyuyor. Yüzünde ne mutluluk ne üzüntü. Bir yorgunluk. “Patronum bunu sevmeyecek” diyor. Sonra kısık sesle: “Ben sevdim ama.”'],
@@ -158,6 +208,16 @@ export const bolum7 = {
       [N, 'Formu dolduruyorsun. Sorumlu: Hamdi Fırını, Gamze adına. Gamze’yi arıyorsun. Gamze bir an susuyor. Sonra gülüyor. “Babam uyandı” diyor. “Söyleyeyim mi? Söylüyorum. Baba, fırının bir köpeği var artık.” Arkadan Hamdi Usta’nın sesi: “Hep vardı!”', 'ucu_firin'],
       [N, 'Veteriner seni dinliyor. Sonra başını sallıyor. “Gönüllü bakıcı” diye yazıyor. “Sokakta yaşar, siz bakarsınız, kayıtta sizin adınız durur. Şirkete verilemez artık.” Ucu’nun küpesine dokunuyor. “Bu küpe kalıyor. Bu onun pasaportu.”', 'ucu_ozgur'],
       [N, 'İrem kapıda duruyor. Gitmeden önce dönüyor. “Bir şey söyleyeyim mi” diyor. “Cumartesi Beşiktaş Meydanı’nda bir festival var. Bizim şirket yapıyor. Köpek de programda. Sahnede. Şimdi programda bir boşluk olacak.” Gidiyor.']],
+      next: 'g6d' },
+
+    g6d: { set: 'sariyer_sahil', on: [], lines: [
+      [N, 'Veteriner kırmızı tasmayı görüyor. Kaşını kaldırıyor. “Hazırlıklıymışsın” diyor. “İlk yürüyüş. Sahile kadar. Beş dakika. Kural bu.”'],
+      [N, 'Sarıyer sahili. Ucu ilk otuz metrede kibar. Yanında yürüyor, burnu havada, bir belediye müfettişi gibi. Sonra suyu görüyor.'],
+      [N, 'Tasma geriliyor. Kolun uzuyor. Ucu kayalardan suya, sen arkasından. Dizine kadar Boğaz. Ayakkabının içinde Boğaz.'],
+      [N, 'Bir balıkçı oltasını kaldırıyor. “Ucunu da yedim değil mi?” diyor. “Bugün ucunu da ıslattın.” Kovasındaki istavritlere gülüyor. İstavritler gülmüyor.'],
+      [N, 'Ucu suyun içinde duruyor. Sana dönüyor. Kuyruğu suyu dövüyor, yüzüne sıçratıyor. Bir şey diyor gibi. Hoş geldin. Ya da: sen de gel.'],
+      [N, 'Ucu sudan çıkıyor. Tam yanında silkiniyor. Kulaklar, sırt, kuyruk, sırayla. Şimdi ikiniz de aynı derecede ıslaksınız. Balıkçı alkışlıyor. Eşitlik.'],
+      [N, 'Uzakta, otoparkta İrem. Poşetteki somonu martılara atıyor. Martılar kavga ediyor. İrem bakıyor. Bu sefer gülüyor.']],
       next: 'g6c' },
 
     g6c: { set: 'sokak', mood: 'gece', on: [], lines: [
@@ -165,7 +225,9 @@ export const bolum7 = {
       [N, 'Telefonda Gamze’den bir ses kaydı. Arkada hastane gürültüsü. Hamdi Usta’nın sesi: “Ekmek yedi mi? Sor ona, ekmek yedi mi?” Gamze: “Baba, köpek de seçti onu.” Hamdi Usta: “Köpek bilir. Köpek her zaman bilir.”'],
       [N, 'Bir mesaj daha. Doruk: “Berk aradı. Bir şey söyleyecekmiş. Yarın. Yüz yüze. Ne oldu? Sen bir şey mi yaptın?”', 'berk_affet'],
       [N, 'Bir mesaj daha. Doruk: “Berk’in kanalımızdaki bütün videolardan adı silinmiş. Kendisi silmiş. Ne oldu?”', 'berk_tehdit'],
-      [N, 'Pencereden İstinye’nin koyu geçiyor. Bir tekne ışıklarını yakıyor. Ellerin hâlâ biraz un, biraz somon, biraz köpek kokuyor.']],
+      [N, 'Bir bildirim. Kırmızı şapkalı turist seni etiketlemiş: “Seagull ate the end!” Yedi yüz bin izlenme. Martıya hayran sayfası açılmış. Martı senden hızlı büyüyor.', 'turist_poz'],
+      [N, 'Martı videosu yok. Sabah iskelede olan iskelede kaldı. Bu hafta ilk defa bir şey sadece senin.', 'turist_sil'],
+      [N, 'Pencereden İstinye’nin koyu geçiyor. Bir tekne ışıklarını yakıyor. Ellerin hâlâ biraz un, biraz somon, biraz köpek kokuyor. Ayakkabıların hâlâ Boğaz.']],
       next: 'g7' },
 
 
@@ -173,6 +235,8 @@ export const bolum7 = {
       [N, 'Gece dokuz. Ev. Annen salonda. Ucu halının ortasında, sırtüstü, dört ayağı havada. Yeni evinde ilk gecesi.', 'ucu_sahiplen'],
       [N, 'Gece dokuz. Ev. Annen salonda. Pencereden aşağı bakıyor. Ucu fırının sokağına gitmiş, kepengin önüne yatmış. Kapıda Gamze’nin notu: “Usta dinleniyor. Köpek nöbette.”', 'ucu_firin'],
       [N, 'Gece dokuz. Ev. Annen salonda. Pencereden aşağı bakıyor. Ucu apartmanın önünde, Şükran Teyze’nin tabağının başında. Sonra kalkıp çarşıya doğru yürüyor. Kendi turunu atıyor.', 'ucu_ozgur'],
+      [N, 'Ayakkabıların kapının önünde. İçlerinden hâlâ Boğaz damlıyor. Annen içlerine gazete dolduruyor. Bugünkü gazete. Üçüncü sayfada sen varsın. Annen o sayfayı buruşturmadan, katlayıp ayrı koyuyor.'],
+      [N, '“Yüzüne basılmasın” diyor annen. “Ayakkabı bile olsa.” Sonra gazetenin kalanını ayakkabılara tıkıyor. Ekonomi sayfası. Ona basılabilir.'],
       [N, 'Annen sana bir tabak uzatıyor. Menemen. Pazartesi sabahından beri ilk menemen. Bu sefer ekmek var.'],
       [N, 'Telefonun titriyor. Necdet Bey: “Yarın akşam yedi elli beş. Ana haberden önce. Reklam yayında. Herkesi topla, izleyin.”'],
       [N, 'Sonra Tuna. Yeni bir görsel. Bir afiş. Beşiktaş Meydanı, kartal heykeli, dev bir sahne. “UCUNU DA YEDİM FESTİVALİ · Cumartesi · Ana sponsor: Altın Başak · Yeni ürün lansmanı: Ucunu Da Yedim Ekmeği.”'],
