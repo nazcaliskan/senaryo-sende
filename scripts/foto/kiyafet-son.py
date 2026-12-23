@@ -50,35 +50,47 @@ def maske(kim, B):
 
 
 bildirim = json.load(open(BILDIRIM)); ISLENEN = []
+
+
+def tek(is_):
+    """Bir avatar × kıyafet: görüntüler ve maske yazılır, bildirim girdisi döner (süreç havuzunda)."""
+    av, kiy, donor = is_
+    taban = 'oyuncu.' + av; A = AVATARLAR[av]; dk = 'oyuncu.' + donor
+    B = json.load(open(os.path.join(KAYNAK, taban, 'bilgi.json')))
+    kim = taban + '_' + kiy; out = os.path.join(HEDEF, kim); os.makedirs(out, exist_ok=True)
+    MA = maske(taban, B); MD = maske(dk, B)
+    ten = np.clip(lin(A['ref']['ten']) / np.maximum(lin(AVATARLAR[donor]['ref']['ten']), 0.01), 0.6, 1.6)
+    b0 = bildirim[taban]; boy = b0['boylar'][0]; kbt = 0; M = None
+    for aile in b0['aileler']:
+        Ai = np.asarray(Image.open(piksel(taban, aile)).convert('RGBA')); Di = np.asarray(Image.open(piksel(dk, aile)).convert('RGBA'))
+        O, M = kb.birlestir(Ai, MA, Di, MD, B, ten)
+        O = O.copy(); O[..., :3] = netlik(O[..., :3], O[..., 3]).astype(np.uint8)
+        im = Image.fromarray(O, 'RGBA'); H, W = O.shape[:2]
+        if boy != H: im = im.resize((round(W * boy / H), boy), Image.LANCZOS)
+        os.makedirs(os.path.join(out, aile), exist_ok=True)
+        p = os.path.join(out, aile, 'g%d.webp' % boy); im.save(p, 'WEBP', quality=88, alpha_quality=90, method=6); kbt = max(kbt, os.path.getsize(p))
+    mk = Image.fromarray(M); H, W = M.shape[:2]; mb = min(boy, 1024)
+    mk.resize((round(W * mb / H), mb), Image.LANCZOS).save(os.path.join(out, 'm%d.webp' % boy), 'WEBP', lossless=True, method=6)
+    v = 0
+    for kok_, _, fs in sorted(os.walk(out)):
+        for f in sorted(fs): v = zlib.crc32(open(os.path.join(kok_, f), 'rb').read(), v)
+    print(kim, '%d KB' % (kbt / 1024), flush=True)
+    return kim, {**b0, 'v': '%08x' % v, 'pozlar': ['A'], 'serit': taban, 'govdeAvatar': donor, 'maske': 1, 'kb': {str(boy): round(kbt / 1024)}}
+
+
+isler = []
 for av in sorted(AVATARLAR):
     if SADECE and av not in SADECE: continue
-    taban = 'oyuncu.' + av; A = AVATARLAR[av]
+    taban = 'oyuncu.' + av
     if taban not in bildirim or not os.path.exists(os.path.join(KAYNAK, taban, 'maske.png')): continue
-    B = json.load(open(os.path.join(KAYNAK, taban, 'bilgi.json'))); MA = None
-    for kiy, donor in KIY[A['cins']].items():
+    for kiy, donor in KIY[AVATARLAR[av]['cins']].items():
         if donor == av: continue
-        dk = 'oyuncu.' + donor
-        if dk not in bildirim: print('gövde avatarı yok', dk); continue
-        kim = taban + '_' + kiy; out = os.path.join(HEDEF, kim); os.makedirs(out, exist_ok=True)
-        if MA is None: MA = maske(taban, B)
-        MD = maske(dk, B)
-        ten = np.clip(lin(A['ref']['ten']) / np.maximum(lin(AVATARLAR[donor]['ref']['ten']), 0.01), 0.6, 1.6)
-        b0 = bildirim[taban]; boy = b0['boylar'][0]; kbt = 0; M = None
-        for aile in b0['aileler']:
-            Ai = np.asarray(Image.open(piksel(taban, aile)).convert('RGBA')); Di = np.asarray(Image.open(piksel(dk, aile)).convert('RGBA'))
-            O, M = kb.birlestir(Ai, MA, Di, MD, B, ten)
-            O = O.copy(); O[..., :3] = netlik(O[..., :3], O[..., 3]).astype(np.uint8)
-            im = Image.fromarray(O, 'RGBA'); H, W = O.shape[:2]
-            if boy != H: im = im.resize((round(W * boy / H), boy), Image.LANCZOS)
-            os.makedirs(os.path.join(out, aile), exist_ok=True)
-            p = os.path.join(out, aile, 'g%d.webp' % boy); im.save(p, 'WEBP', quality=88, alpha_quality=90, method=6); kbt = max(kbt, os.path.getsize(p))
-        mk = Image.fromarray(M); H, W = M.shape[:2]; mb = min(boy, 1024)
-        mk.resize((round(W * mb / H), mb), Image.LANCZOS).save(os.path.join(out, 'm%d.webp' % boy), 'WEBP', lossless=True, method=6)
-        v = 0
-        for kok_, _, fs in sorted(os.walk(out)):
-            for f in sorted(fs): v = zlib.crc32(open(os.path.join(kok_, f), 'rb').read(), v)
-        bildirim[kim] = {**b0, 'v': '%08x' % v, 'pozlar': ['A'], 'serit': taban, 'govdeAvatar': donor, 'maske': 1, 'kb': {str(boy): round(kbt / 1024)}}
-        ISLENEN.append(kim); print(kim, '%d KB' % (kbt / 1024), flush=True)
+        if 'oyuncu.' + donor not in bildirim: print('gövde avatarı yok', donor); continue
+        isler.append((av, kiy, donor))
+from multiprocessing import Pool
+with Pool(int(os.environ.get('KIY_IS', '3'))) as havuz:
+    for kim, g in havuz.imap_unordered(tek, isler):
+        bildirim[kim] = g; ISLENEN.append(kim)
 import fcntl
 with open('/tmp/kisi_json.kilit', 'w') as kl_:
     fcntl.flock(kl_, fcntl.LOCK_EX)

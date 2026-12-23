@@ -73,7 +73,12 @@ def boya_uygula(t, renk, maske_kanal, b, yumusak):
     hedef, refL = b
     bw = t('ShaderNodeRGBToBW'); t.bag(renk, bw.inputs[0])
     o = matf(t, 'DIVIDE', bw.outputs[0], max(refL, 0.002))
-    if yumusak: o = matf(t, 'MULTIPLY_ADD', o, 0.45, 0.55)
+    if yumusak:
+        # 4. tur: saçta tel kontrastı oranın üssüyle (0,75) korunur; eskiden 0,45·oran+0,55 düz bir "bone" gibi
+        # gösteriyordu. Doygun hedef renk (2D paletin canlı kızılı/sarısı) %25 parlaklığına çekilir: boyalı saç gibi.
+        o = matf(t, 'POWER', o, 0.75)
+        L_ = 0.2126 * hedef[0] + 0.7152 * hedef[1] + 0.0722 * hedef[2]
+        hedef = [0.75 * c + 0.25 * L_ for c in hedef]
     o = matf(t, 'MINIMUM', o, 2.6)
     vm = t('ShaderNodeVectorMath', operation='SCALE'); vm.inputs[0].default_value = tuple(hedef); t.bag(o, vm.inputs['Scale'])
     return mixc(t, renk, vm.outputs[0], maske_kanal)
@@ -169,8 +174,10 @@ def sac_malzeme(kisi):
         # açık (kır, sarı) hedef renkte dokunun koyu kökleri kartları lekeli gösterir (boyalı saç derisi düz açık renk):
         # parlaklık oranı büyük ölçüde düzleştirilir, kartlar saç derisiyle aynı tonda biraz daha açık
         hedef, refL = Bo['sac']
+        L_ = 0.2126 * hedef[0] + 0.7152 * hedef[1] + 0.0722 * hedef[2]
+        hedef = [0.75 * c + 0.25 * L_ for c in hedef]     # 4. tur: canlı sarı -> doğal sarışın
         bw = t('ShaderNodeRGBToBW'); t.bag(tex.outputs[0], bw.inputs[0])
-        o = matf(t, 'MINIMUM', matf(t, 'MULTIPLY_ADD', matf(t, 'DIVIDE', bw.outputs[0], max(refL, 0.002)), 0.2, 0.95), 1.6)
+        o = matf(t, 'MINIMUM', matf(t, 'MULTIPLY_ADD', matf(t, 'DIVIDE', bw.outputs[0], max(refL, 0.002)), 0.35, 0.85), 1.6)
         vm = t('ShaderNodeVectorMath', operation='SCALE'); vm.inputs[0].default_value = tuple(hedef); t.bag(o, vm.inputs['Scale'])
         renk = vm.outputs[0]
     else:
