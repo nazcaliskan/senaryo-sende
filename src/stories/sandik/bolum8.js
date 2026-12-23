@@ -8,6 +8,9 @@ import { N } from '../_ortak.js';
 //   zarf_kullan / zarf_iade              tapu zarfı (kullan: delil zarf)
 //   meydan_anne / meydan_sen             babasız kampanyanın yüzü
 //   ziyaret_oguz / ziyaret_deniz         hastane bahçesinde
+//   cicek_dagit / cicek_iade             Murat’ın ‘geçmiş olsun’ lilyumları (h5’te görünür)
+//   tavla_oyna / tavla_ret               kahvehanede Kemal Bey’le oy iddiası
+// Ek sahneler (Aralık 2026): Murat’ın aranjmanı (h2m-h2m2), Hayriye’nin sabahlıkla gözleme turu (h2x), Rıza Abi’nin kahvehanesi ve tavla (h3k-h3k2).
 
 export const cast = {};
 
@@ -87,6 +90,27 @@ export const bolum8 = {
       [N, 'Amca omuz silkiyor. “Kampanya güzel” diyor. “Kapı çalıyorsun, çay içiyorsun, insanlar seni dinliyor. Seçimden sonra kimse dinlemiyor. Kazansan da.”'],
       [N, 'Amca yastığına geri yaslanıyor. “Sana bir akıl vereyim” diyor. “Son hafta herkes kapıya gider. Sen pencereye git. Pencerede bekleyen kadınlar oyu evde dağıtır.”'],
       [N, 'Baban sana bakıyor. Amca gözlerini kapatıyor. Uyuyor. Ya da uyuyor gibi yapıyor. Bir eli havada, bir lokum tutuyor.']],
+      next: 'h2m' },
+
+    h2m: { set: 'hastane', on: ['murat', 'nuran'], tepki: [{ satir: 2, secenekler: [{ t: 'Çiçek mi orman mı?', y: 1, ifade: 'kahkaha', cevap: 'İkisi de bizden, ikisi de hediye.' }, { t: '(polenden hapşır)', y: 0 }, { t: 'Çıkın buradan.', y: -1, ifade: 'kizgin', cevap: 'Geçmiş olsun demeye geldim sadece.' }] }], lines: [
+      [N, 'Öğleden sonra. Koridorda bir hışırtı. Önce çiçek giriyor, sonra adam. Bir aranjman. Beyaz lilyumlar, altın kurdele. Kurdelede: “Kuzguncuk Yapı · Geçmiş Olsun.”'],
+      [N, 'Aranjman kapıdan geçmiyor. Murat Bey bir yandan itiyor, lacivert takımlı adamı öbür yandan çekiyor. Bir lilyum kopuyor. Kapının çerçevesi sarı polene bulanıyor.'],
+      ['murat', 'Tahsin Bey! Geçmiş olsun. Duyar duymaz koştum. Yani biri söyledi, ben duydum. Stres kötü. Kampanya stres. Yaşınız da var. Bir düşünün derim.'],
+      [N, 'Hemşire geliyor. Aranjmana bakıyor. “Gözlem odasına çiçek yasak” diyor. “Polen. Bir de bu çiçek değil. Bu orman.”'],
+      [N, 'Yan yataktaki doksanlık amca hapşırıyor. Bir. İki. Üçüncüde serum askısı sallanıyor. “Rakibimin yeğeni yollamıştır” diyor. “Onlar da hep böyle yapar.”'],
+      ['nuran', 'Murat Bey, çiçek için sağ olun. Sizi görünce Tahsin’in tansiyonu iki çıktı. Onun için de sağ olun.'],
+      [N, 'Murat Bey gülüyor. Kimse gülmüyor. Lacivert takımlı adam aranjmanın arkasında, yüzü lilyumların arasında kaybolmuş. Çiçeklerin kaderi senin elinde. Ne yapacaksın?']],
+      ipucu: 'Altın kurdeleli bir orman, bir hemşire, bir rakip. Çiçeklerle ne yaptığın, mahallenin bu ziyareti nasıl konuşacağını değiştirir.',
+      choices: [
+        { t: 'Kurdeleyi sök. Çiçekleri bütün kata dağıt.', to: 'h2m2', set: 'cicek_dagit', guven: { oy: +1 } },
+        { t: 'Aranjmanı kucakla, arabasına geri taşı.', to: 'h2m2', set: 'cicek_iade', guven: { baba: +1 } }] },
+
+    h2m2: { set: 'hastane', on: ['murat', 'nuran'], lines: [
+      [N, 'Kurdeleyi söküyorsun. Altın yazıyı katlayıp cebine koyuyorsun. Lilyumları tek tek dağıtıyorsun. Amcaya bir, hemşireye bir, kantindeki teyzeye bir, güvenlikteki uykulu görevliye bir.', 'cicek_dagit'],
+      [N, 'Akşama kadar hastanenin her katında bir lilyum. Kimse kimden geldiğini bilmiyor. Hemşire bir dalı kendi masasına koyuyor. “Polen yasak” diyor. “Benim masam hariç.” Murat Bey eli boş, adı yok, asansöre biniyor.', 'cicek_dagit'],
+      [N, 'Aranjmanı kucaklıyorsun. Ağır. Lilyumlar yüzüne giriyor, burnun sarı. Koridor, asansör, lobi. Murat Bey arkanda, “Gerek yok, gerek yok” diyor. Gerek var.', 'cicek_iade'],
+      [N, 'Siyah arabanın kaputuna bırakıyorsun. “Kendi bostanınıza dikin” diyorsun. “Bizimkinde yer yok.” Lacivert takımlı adam bir an gülümsüyor. Çabuk siliyor. Araba kaputunda bir ormanla yola çıkıyor.', 'cicek_iade'],
+      [N, 'Annen pencereden izliyor. Önlüğünün cebinden bir mendil çıkarıp sana uzatıyor. Burnundaki polen için. “Gözleme sacından daha çok iz bıraktı bu adam” diyor.']],
       next: 'h2x' },
 
     h2x: { set: 'kuzguncuk_oda', on: ['nuran'], tepki: [{ satir: 1, secenekler: [{ t: 'Ben de açarım!', y: 1, ifade: 'kahkaha', cevap: 'Sen yırtarsın, ben açarım.' }, { t: '(un serp)', y: 0 }, { t: 'Anne, uyu biraz.', y: -1, cevap: 'Uyuyamam. Açarım.' }] }], lines: [
@@ -95,7 +119,9 @@ export const bolum8 = {
       [N, 'Yanına geçiyorsun. Bir oklava. Hamur. Açıyorsun. Yırtılıyor. Annen yırtığı kapatıyor, bir parmakla. Kırk yıllık hareket.'],
       [N, 'Un her yerde. Saçında, kaşında, telefonunda. Annen gülüyor. “Proje yöneticisi” diyor. “Undan proje.”'],
       [N, 'Saat beş. Elli gözleme. Saat altı. Yüz. Mutfak bir fırın. Pencereden ezan. Annen son gözlemeyi tepsiye koyuyor.'],
-      ['nuran', 'Bunları hastaneye götüreceğim. Hemşirelere. Doktora. Düğün ailesine. Babanın oda arkadaşına. Bir gözleme bir hastaneyi iyileştirmez ama bir sabahı iyileştirir.']],
+      ['nuran', 'Bunları hastaneye götüreceğim. Hemşirelere. Doktora. Düğün ailesine. Babanın oda arkadaşına. Bir gözleme bir hastaneyi iyileştirmez ama bir sabahı iyileştirir.'],
+      [N, 'Saat altı buçuk. Kapı çalıyor. Hayriye Teyze, sabahlıkla, bastonla. “Gözleme kokusu uyandırdı” diyor. “Beni koku uyandırır, Bülbül’ü ses.” Bülbül ayağının dibinde, burnu çoktan tepside.'],
+      [N, 'Hayriye Teyze bir gözlemeyi katlayıp sabahlığının cebine koyuyor. Bir tane daha. “Tahsin’e değil bunlar” diyor. “Hemşirelere. Hemşireyi tok tutarsan hasta iyi bakılır. Kırk yıllık tecrübe.”']],
       route: [['zarf_kullan', 'h2y'], ['', 'h2z']] },
 
     h2y: { set: 'avukat_burosu', on: [], lines: [
@@ -154,6 +180,26 @@ export const bolum8 = {
       [N, 'Üçüncü kat. Kimse açmıyor. Bir not bırakıyorsun. Babanın el yazısını taklit ederek. “Kapınızı bilen adam geldi. Siz yoktunuz. Yine gelir.”'],
       [N, 'Dördüncü kat. Bir amca. Cevdet’in akrabası. Kapıyı yüzüne kapatıyor. Sonra açıyor. “Tahsin nasıl?” diyor. “Geçmiş olsun.” Kapatıyor.'],
       [N, 'Beşinci kat. Bir kadın. Kucağında bir bebek. “Muhtar kim olursa olsun” diyor, “bostanda çocuğum oynasın.” Bebek elindeki afişi yiyor.']],
+      next: 'h3k' },
+
+    h3k: { set: 'kafe', on: ['semih'], tepki: [{ satir: 4, secenekler: [{ t: 'Başlık efsane Semih.', y: 1, ifade: 'kahkaha', cevap: 'Ben başlıkla doğdum abi.' }, { t: '(pullara bak)', y: 0 }, { t: 'Kapat şu telefonu.', y: -1, cevap: 'Kapatırsam tarih kaybolur.' }] }], lines: [
+      [N, 'Akşam. Rıza Abi’nin kahvehanesi. Duvarda bir televizyon, bir takvim, bir tabela: “Siyaset konuşmak yasaktır.” Tabelanın altında altı masa siyaset konuşuyor.'],
+      [N, 'Rıza Abi seni görünce tabelayı gösteriyor. Sonra televizyonu açıyor. Babanın kravatının videosu. Rıza Abi sesi sonuna kadar açıyor. “Bu siyaset değil” diyor. “Bu haber.”'],
+      [N, 'Köşe masada tavla. Bir yanda Cevdet’çi Kemal Bey, kasketli. Öbür yanda emekli vapurcu Selahattin Amca. Pullar şaklıyor. Zarlardan biri tahtadan fırlıyor, senin ayağının dibine.'],
+      [N, 'Kemal Bey zarı elinden alıyor. Gözünün içine bakıyor. “Tahsin’in çocuğu” diyor. “Bir el at benimle. Yenersen oyum Tahsin’e. Yenilirsen herkesin önünde Cevdet’e bir çay ısmarlarsın.”'],
+      ['semih', 'Abi çekiyorum. Bu altın. “Oyu tavlada kazandı.” Başlık hazır bile.'],
+      [N, 'Bütün kahvehane susuyor. Rıza Abi televizyonu kısıyor. Selahattin Amca kalkıp yerini sana veriyor. Pullar dizili. Kemal Bey zarları avucunda sallıyor. Ne yapacaksın?']],
+      ipucu: 'Bir zar, bir oy, bütün kahvehane. Ne yaptığın, mahallenin bu akşamı nasıl anlatacağını belirler.',
+      choices: [
+        { t: 'Otur. “At bakalım Kemal Bey.”', to: 'h3k2', set: 'tavla_oyna' },
+        { t: '“Oy iddiaya girmez. Çaylar benden.”', to: 'h3k2', set: 'tavla_ret', guven: { baba: +1 } }] },
+
+    h3k2: { set: 'kafe', on: ['semih'], lines: [
+      [N, 'Zar atıyorsun. Dü beş. Kemal Bey düşeş. Sen yek iki. Kemal Bey yine düşeş. Kahvehane inliyor. Üç elde mars oluyorsun. Rekor süre.', 'tavla_oyna'],
+      [N, 'Kemal Bey pulları topluyor. Susuyor. Kasketini düzeltiyor. “Çayı Cevdet’e değil, Tahsin’e ısmarla” diyor. “Mars olup kalkmayan adamın babasına oy verilir.” Semih videoyu atıyor: “Mars oldu, oyu aldı.”', 'tavla_oyna'],
+      [N, 'Zarı Kemal Bey’in avucuna bırakıyorsun. “Oy iddiaya girmez” diyorsun. “Babam duysa beni taahhütlü geri yollar.” Rıza Abi tabelayı gösteriyor. Bu sefer gururla.', 'tavla_ret'],
+      [N, 'Bütün masalara çay söylüyorsun. Kırk üç çay. Cüzdan inliyor. Kemal Bey bardağı kaldırıyor. “Oyum Cevdet’e” diyor. “Ama bu çayı unutmam.” Selahattin Amca kulağına eğiliyor: “Kemal’in hanımı bizden. Merak etme.”', 'tavla_ret'],
+      [N, 'Kapıdan çıkarken Rıza Abi arkandan sesleniyor. “Tahsin’e söyle, otuz yıllık tavla borcu hâlâ duruyor. İyileşsin, gelsin ödesin. Muhtar olsa da affetmem.”']],
       next: 'h3g' },
 
     h3g: { set: 'sokak', on: ['nuran'], tepki: [{ satir: 4, secenekler: [{ t: 'Sepet sistemi çalışıyor!', y: 1, ifade: 'kahkaha', cevap: 'Kuzguncuk’un interneti bu.' }, { t: '(yukarı el salla)', y: 0 }, { t: 'Bu çok yavaş anne.', y: -1, cevap: 'Yavaş olan kalıcıdır.' }] }], lines: [
@@ -198,6 +244,8 @@ export const bolum8 = {
     h5: { set: 'hastane', mood: 'gece', on: ['tahsin', 'nuran'], son: true, lines: [
       [N, 'Gece. Taburcu kâğıdı imzalanmış. Yarın sabah. Seçime dört gün.'],
       [N, 'Baban yatağında oturuyor. Kravatı komodinin üstünde. Semih getirmiş. Kravatın fotoğrafı yüz bin kere paylaşılmış.'],
+      [N, 'Kravatın yanında bir lilyum, bir su bardağının içinde. Kurdelesi yok. Baban ona bakıyor. “Kimin bu?” “Hastanenin” diyorsun. Baban gülüyor. Tansiyonu gülmüyor, iyi ki.', 'cicek_dagit'],
+      [N, 'Semih’ten bir mesaj: “Abi kaputunda lilyumlarla giden siyah araba. Biri çekmiş. Yüz bin izlenme. Murat’ın adı geçmiyor. Herkes biliyor.”', 'cicek_iade'],
       ['tahsin', 'Doktor “stres yok” dedi. Nuran “eve” dedi. Sen ne diyorsun?'],
       [N, 'Annen pencerenin önünde. Otoparka bakıyor. Bir şey söylemiyor. Ama elinde babanın defteri. Lastikli.'],
       ['nuran', 'Tahsin. Ben bir şey söyleyeceğim. Kırk iki yıl sen konuştun. Bu sefer ben. Devam et. Ama yavaş. Bir kapı bir gün. Ben yanındayım. Sacımla.'],

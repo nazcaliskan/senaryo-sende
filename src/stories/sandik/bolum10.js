@@ -5,6 +5,8 @@ import { sonlar } from './sonlar.js';
 // Bu bölümde `son: true` yok; bölüm sonlarla (`end`) biter (sonlar.js).
 // Mekânlar: kuzguncuk/safak, okul (Kuzguncuk İlkokulu, sandık), okul/bahce, gazino/gece, okul/gece (sayım).
 // KARAKTERLER: tahsin, nuran, cevdet, hayriye, aysen, semih, deniz, oguz.
+// Yeni bayraklar: canta_al / canta_birak (babanın postacı çantası; j1’de görünür). Sonların route’u değişmedi.
+// Ek sahneler (Aralık 2026): buzdolabındaki kimlik (j0a-j0a2), çocukların ‘sağ el / sol el’ çıkış anketi (j2c), propaganda mı ikram mı tepsisi (j2z).
 // Okunan: itiraz_resmi / itiraz_basin, ittifak_evet, yayin_hepsi / yayin_resmi / yayin_yok, para_sakla, delil_plan, delil_zarf.
 
 export const cast = {};
@@ -18,6 +20,25 @@ export const bolum10 = {
       [N, 'Sokak sessiz. Afişler hâlâ duvarlarda. Babanın yüzü. Bir milim bile eğri değil.'],
       [N, 'Fırıncı Hamdi kapıda. Bir simit uzatıyor babana. Bir şey demiyor. Yasak. Ama simidi uzatıyor.'],
       [N, 'Hayriye Teyze penceresinde. Bülbül kucağında. Babana el sallıyor. Yasak. Ama el sallıyor.']],
+      next: 'j0a' },
+
+    j0a: { set: 'kuzguncuk_oda', on: ['tahsin', 'nuran'], tepki: [{ satir: 2, secenekler: [{ t: 'İşaret değil, buzdolabı!', y: 1, ifade: 'kahkaha', cevap: 'Buzdolabı da bir işaret.' }, { t: '(çekmeceye bak)', y: 0 }, { t: 'Baba, geç kalıyoruz!', y: -1, ifade: 'kizgin', cevap: 'Sandık kaçmaz. Kimlik kaçar.' }] }], lines: [
+      [N, 'Kırk adım. Baban duruyor. Ceketinin cebini yokluyor. Bir daha. Pantolonu. Defterin arası. “Kimliğim yok” diyor. Sakin. Fazla sakin. Kırk adım geri.'],
+      [N, 'Ev ayakta. Annen çekmeceleri açıyor, sen kitaplığı. Baban defterin sayfalarını tek tek çeviriyor. 1986, 1994, 2003. Kimlik hiçbir yılda yok.'],
+      ['tahsin', 'Otuz sekiz yıl kapı kapı “Kimliğinizi görebilir miyim?” dedim. Şimdi kendi kimliğimi kendi evimde bulamıyorum. Bu bir işaret.'],
+      [N, 'Annen buzdolabını açıyor. Peynir. Zeytin. Tereyağının yanında, bir buzdolabı poşetinde, bir kimlik. Annen poşeti iki parmağıyla kaldırıyor. Baban kızarıyor.'],
+      ['nuran', 'Dün gece “bozulmasın” dedin. Uykunda. Sabaha karşı ikide. Ben duydum, ama bu kadarını düşünmedim.'],
+      [N, 'Baban kimliği alıyor. Soğuk. Fotoğraftaki adam bıyıklı, saçları kapkara. Kapının yanında, askıda, postacı çantası. Kahverengi, kenarları aşınmış. Baban çantaya bakıyor. Sonra sana. Ne diyeceksin?']],
+      ipucu: 'Otuz sekiz yıllık bir çanta, bir aday. Babanın sandığa neyle gideceği, mahallenin onu bugün nasıl göreceğini değiştirir.',
+      choices: [
+        { t: '“Çantayı al baba. Bugün de bir şey teslim ediyorsun.”', to: 'j0a2', set: 'canta_al', guven: { baba: +1 } },
+        { t: '“Bırak. Bugün postacı değil, adaysın.”', to: 'j0a2', set: 'canta_birak', guven: { oy: +1 } }] },
+
+    j0a2: { set: 'kuzguncuk_oda', on: ['tahsin', 'nuran'], lines: [
+      [N, 'Baban çantayı omzuna asıyor. Kayışı bir delik kısaltıyor. İçi boş. “Boş çanta hafif olur” diyor. “Ama boş çantayla yürümesini bilmeyen postacı değildir.”', 'canta_al'],
+      [N, 'Baban çantaya dokunuyor. Askıdan almıyor. “Haklısın” diyor. “Bugün ben zarfım. Beni biri taşısın.” Annen koluna giriyor. Taşıyor.', 'canta_birak'],
+      [N, 'Kapıdan ikinci kez çıkıyorsunuz. Hamdi kapısında hâlâ. Yine bir simit uzatıyor. “Az önce verdim ya” diyor baban. “O kimliksiz adamaydı” diyor Hamdi. “Bu kimlikliye.”'],
+      [N, 'Hayriye Teyze penceresinden sesleniyor: “Kimlik buzdolabından mı çıktı?” Bütün sokak duymuş. Daha saat yedi olmadan. Propaganda yasak. Dedikodu serbest.']],
       next: 'j0b' },
 
     j0b: { set: 'kuzguncuk', mood: 'safak', on: ['tahsin', 'nuran'], lines: [
@@ -43,6 +64,8 @@ export const bolum10 = {
       [N, 'Üç sınıf, üç sandık. Kapıda Ayşen Hanım. Seçim kurulundan, denetimde. Babanı görünce başını sallıyor. Bir mühür sesi gibi.'],
       [N, 'Ayşen Hanım bir liste uzatıyor. Seçmen listesi. Güncellenmiş. Bakkalın adresi: üç kişi. Kırk bir değil. Üç. Cevdet, karısı, oğlu.', 'itiraz_resmi'],
       [N, 'Okulun önünde bir otobüs duruyor. Sivas plakalı. İçinden otuz kişi iniyor. Sarıkaya’lar. Hepsi “bakkalın üstünde” oturuyor. Kâğıt üstünde. Bir kısmı yaşıyor gerçekten. Ayşen Hanım listeye bakıyor. Kaşlarını çatıyor. Ama itiraz yok. Kanun kanundur.', 'itiraz_basin'],
+      [N, 'Ayşen Hanım babanın omzundaki çantaya bakıyor. “İçinde ne var?” Baban açıyor. Boş. “Boş çanta propaganda sayılmaz” diyor Ayşen Hanım. Sonra ekliyor: “Dolu olsa da sayılmazdı herhalde.”', 'canta_al'],
+      [N, 'Babanın eli sürekli omzuna gidiyor. Olmayan kayışı arıyor. Bulamıyor. Her seferinde bir an duruyor, sonra eli göğsüne iniyor. Kimliğin üstüne.', 'canta_birak'],
       [N, 'Baban perdenin arkasına giriyor. Bir dakika. İki. Beş. Ayşen Hanım saatine bakıyor. Baban çıkıyor. Yüzü kırmızı. “Mührü nereye basacağımı bilemedim” diyor. “Otuz sekiz yıl mühür bastım, hep başkasının zarfına.”'],
       [N, 'Cevdet arkadan giriyor. Tespihsiz. Babanla göz göze geliyor. İkisi de başını sallıyor. İki eski komşu. Bir sandık.']],
       next: 'j1b' },
@@ -59,6 +82,7 @@ export const bolum10 = {
     j2: { set: 'okul', mood: 'bahce', on: ['deniz', 'oguz', 'semih'], lines: [
       [N, 'Öğle. Okul bahçesi. Oy kullanan herkes bahçede bir süre kalıyor. Kimse eve gitmiyor. Bir mahalle bekleşiyor.'],
       [N, 'Semih telefonuna bakmıyor. İlk defa. Yasak. Ama elinde bir kâğıt, bir kalem. Herkesin yüzünü çiziyor. Kötü çiziyor. Herkes gülüyor.'],
+      [N, 'Babanın portresinde bıyık bir karış, kravat iki karış. Baban kâğıda uzun uzun bakıyor. “Benziyor” diyor. Ciddi. Semih kâğıdı katlayıp babana veriyor. Baban defterin arasına koyuyor, 1994’ün yanına.'],
       [N, 'Deniz bir köşede. Oy kullanmış. Kendine. Ya da babana. Söylemiyor.', 'ittifak_hayir'],
       [N, 'Deniz bir köşede. Oy kullanmış. Babana. Kendi adayı olduğu bir seçimde, rakibine. Kurul başkanı bunu fark etmiş, gülümsemiş.', 'ittifak_evet'],
       [N, 'Oğuz bahçenin duvarında oturuyor. Elleri toprak. Sabah bostandaydı. İncirin dibine bir kâğıt gömmüş. Ne yazdığını söylemiyor.'],
@@ -74,6 +98,15 @@ export const bolum10 = {
       [N, 'Cevdet zarfı açmıyor. Önlüğü yok bugün, takım elbise var. Ceketinin iç cebine koyuyor. Yüreğinin üstüne. Sonra elini cebin üstünde tutuyor.'],
       ['cevdet', 'Otuz sekiz yıl bana mektup getirdin Tahsin. İlk defa sen yazmışsın. Akşam okurum. Sayımdan sonra. Hangi tarafta olursam.'],
       [N, 'İki adam çınarın altında. Biri bakkal, biri postacı. Kuyrukta bekleyenler bakıyor. Yasak. Kimse bir şey demiyor. Ama bakıyorlar.']],
+      next: 'j2c' },
+
+    j2c: { set: 'okul', on: ['semih'], tepki: [{ satir: 3, secenekler: [{ t: 'Çocuklar bizi geçti.', y: 1, ifade: 'kahkaha', cevap: 'Geçmedi abi, solladı.' }, { t: '(şeker al)', y: 0 }, { t: 'Abartma Semih.', y: -1, cevap: 'Abartmıyorum, analiz ediyorum.' }] }], lines: [
+      [N, 'Okulun kapısı. Afiş ekibinin üç çocuğu bir sıra taşımış, kapının yanına koymuş. Sıranın üstünde kareli defter. Kapakta: “Çıkış Anketi. Gizli.” Altında: “Naneli şeker hediye.”'],
+      [N, 'Müdür çocuk oy verip çıkan herkese soruyor. “Kime verdiniz?” Kimse söylemiyor. Yasak. Herkes şekeri alıyor yine de.'],
+      [N, 'En küçük çocuk bir yöntem bulmuş. Şekeri sağ elle alan bir sütun, sol elle alan bir sütun. Neden, kimse bilmiyor. Çocuk biliyor. Bilimsel.'],
+      ['semih', 'Abi bu çocuklar benden iyi analist. Ben üç aydır yorum okuyorum, bunlar el okuyor.'],
+      [N, 'Fırıncı Hamdi sağ elle alıyor. Kahveci Rıza sol. Berber Nihat iki eliyle, iki şeker. Çocuk onu “kararsız” sütununa yazıyor. Nihat itiraz ediyor. Şekerleri geri vermiyor.'],
+      [N, 'Müdür çocuk sütunları topluyor, dili dışarıda. Sonucu kimseye göstermiyor. Defteri kapatıp üstüne oturuyor. “Akşam beşte” diyor. “Resmi sonuçla aynı anda. Saygı.”']],
       next: 'j2x' },
 
     j2x: { set: 'sokak', on: ['aysen', 'cevdet'], lines: [
@@ -82,6 +115,15 @@ export const bolum10 = {
       [N, 'Ayşen Hanım şoförün camına eğiliyor. Bir şey söylüyor. Duyulmuyor. Şoför Selçuk. Yüzü kızarıyor. Davul susuyor. Zurna susuyor. Hoparlör bir “Cev...” deyip susuyor.'],
       [N, 'Minibüs geri geri gidiyor. Yokuştan aşağı. Dönmeden. Ayşen Hanım kapıya dönüyor. Sana bakıyor. Gözlüğünü düzeltiyor. “Kolay gelsin” diyor. Bir göz kırpar gibi. Belki.'],
       [N, 'Okulun bahçesinde alkış. Kısa. Sonra herkes kendi işine dönüyor. Yasak.']],
+      next: 'j2z' },
+
+    j2z: { set: 'okul', mood: 'bahce', on: ['aysen', 'nuran'], tepki: [{ satir: 3, secenekler: [{ t: 'Söyle anne!', y: 1, ifade: 'kahkaha', cevap: 'Söylerim. Kırk yıl sustum.' }, { t: '(sarma uzat)', y: 0 }, { t: 'Anne, sus lütfen.', y: -1, cevap: 'Ben susarım, tepsi susmaz.' }] }], lines: [
+      [N, 'Saat üç. Bahçede bekleyen mahalle acıkıyor. Annenin boş tepsisi bir sıranın üstünde. Önce biri bir kurabiye koyuyor. Sonra biri iki dolma. Sonra bir kap pilav.'],
+      [N, 'Yarım saatte boş tepsi bir sofra oluyor. Börek, sarma, bir tencere kısır, Hamdi’nin simitleri. Kimse “Tahsin’e oy” demiyor. Herkes sadece koyuyor.'],
+      [N, 'Ayşen Hanım kapıdan çıkıyor. Tepsiye bakıyor. Gözlüğünü indiriyor. “Bu propaganda mı?” diyor. Bütün bahçe donuyor. Bir kısır kaşığı havada kalıyor.'],
+      ['nuran', 'Bu ikram Ayşen Hanım. Ben koymadım. Mahalle koydu. Ben sadece tepsiyi unuttum.'],
+      [N, 'Ayşen Hanım bir sarma alıyor. Yiyor. Çiğniyor. Uzun. Gözlerini kapatıyor bir an. Sonra kanun kitabına bakar gibi tepsiye bakıyor.'],
+      [N, '“Tarafsız” diyor. “Ama çok iyi.” Bir sarma daha alıp içeri giriyor. Bahçe alkışlamıyor. Yasak. Ama herkes bir sarma alıyor.']],
       next: 'j2y' },
 
     j2y: { set: 'okul', on: ['aysen', 'tahsin', 'cevdet'], tepki: [{ satir: 3, secenekler: [{ t: 'Sakin ol baba.', y: 1, ifade: 'gulumse', cevap: 'Sakinim. Elim değil.' }, { t: '(kalemi tut)', y: 0 }, { t: 'İmza at artık baba!', y: -1, ifade: 'kizgin', cevap: 'İmza acele etmez.' }] }], lines: [
@@ -97,6 +139,7 @@ export const bolum10 = {
       [N, 'Akşam beş. Sandık kapanıyor. Sayım. Bir sınıf. Bir masa. Ayşen Hanım, iki görevli, üç aday, bir de izleyiciler. Sınıf dolu. Koridor dolu. Bahçe dolu.'],
       [N, 'Zarflar açılıyor. Birer birer. Ayşen Hanım her birini okuyor. Yüksek sesle. “Tahsin.” “Cevdet.” “Deniz.” “Tahsin.” “Geçersiz, üstüne gözleme resmi çizilmiş.”'],
       [N, 'Baban sayıyor. Defterine. Her oy bir çizgi. Cevdet sayıyor. Tespihiyle. Her oy bir boncuk.'],
+      [N, 'Kapının aralığında müdür çocuk, kareli defteri göğsüne bastırmış. Her “Tahsin”de bir sütuna bakıyor, her “Cevdet”te öbürüne. Dudakları kıpırdıyor. Naneli şeker kokuyor.'],
       [N, 'Saat yedi. Sınıf sessiz. Son zarflar. Ayşen Hanım kâğıtları topluyor. Hesap makinesi. Tık tık. Gözlüğünü çıkarıyor. Herkese bakıyor.']],
       route: [['para_sakla', 'j_kaybet'], ['oy<=2', 'j_kaybet'], ['itiraz_resmi', 'j_kazan'], ['ittifak_evet', 'j_kazan'], ['', 'j_berabere']] },
 
