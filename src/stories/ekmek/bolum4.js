@@ -105,7 +105,17 @@ export const bolum4 = {
       ['mujgan', 'Pazarlığı iyi yaptınız. Muhasebeci gibi. Ama şunu bilin: ben de muhasebeciyim. Her şeyin bir karşılığı vardır. Bir gün ben de bir şey isteyeceğim.', 'mujgan_kullan'],
       [N, 'Müjgan Hanım telefonu çeviriyor. Viral Medya’nın mesajı. Altında bir sözleşme örneği. İskele videosunun haklarını “ilk çekenden” satın aldıklarını yazıyorlar. İlk çeken kim, yazmıyor.'],
       ['mujgan', 'İlk çeken. Videoyu çeken kişi bunu bir şirkete satmış. Sizden önce. Benden önce. Bu bir fatura gibi okunuyor. Önce satış, sonra teslim.']],
+      next: 'd4b' },
+
+    d4b: { set: 'sariyer_sahil', on: ['mujgan'], lines: [
+      [N, 'Öğlen. Çekim bitti. Ekip kabloları sarıyor. Necdet Bey arabasında uyuyor, ağzı açık, termos kucağında. Şoför arabanın yanında sigara içiyor, “ilk defa uyuyor” diyor, şaşkın.'],
+      [N, 'Müjgan Hanım kumun üstüne oturmuş. Ayakkabılarını çıkarmış. Siyah çoraplar, kumun içinde. Yanına oturuyorsun. Elinde iki simit. Birini sana uzatıyor. Fişsiz.'],
+      ['mujgan', 'En sevdiğim gönderi neydi biliyor musunuz? Dört yıl önce. Bir fatura. Bir müşteri “Ruhum için bir yatak” diye not düşmüş. Altına yazdım: “KDV dahil mi?” İki yüz bin beğeni.'],
+      ['mujgan', 'Kimseye söyleyemedim. Annem bile bilmiyor. Annem beni hâlâ “ciddi kızım” diye tanıtır. Ciddi kızı bir milyon kişiyi güldürüyor.'],
+      [N, 'Müjgan Hanım simidinin ucunu koparıyor. Bakıyor. Yiyor. “Ucunu da yedim” diyor. Kendi kendine. Sonra gülüyor. Sahilde. Ayakkabısız. On bir yıl sonra.'],
+      [N, 'Paşa uzaktan koşup geliyor. Müjgan Hanım’ın simidinin kalanına bakıyor. Somon yiyen köpek simide bakıyor. Müjgan Hanım simidi uzatıyor. Paşa alıyor. Eğitmeni uzaktan bağırıyor: “Paşa, gluten!”']],
       next: 'd5' },
+
 
     d5: { set: 'sokak', mood: 'gece', on: [], lines: [
       [N, 'Akşam yedi. Sarıyer’den dönüş. Ekibin minibüsü seni Beşiktaş’ta bırakıyor. Saçında hâlâ kum, cebinde hâlâ kum, ayakkabında bir avuç Sarıyer.'],

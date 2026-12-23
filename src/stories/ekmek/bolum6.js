@@ -48,7 +48,7 @@ export const bolum6 = {
       [N, 'Doruk başını sallıyor. Bir şey söylemiyor. Fincanı ters çeviriyor tabağın üstüne. Fal gibi. “Bakalım ne çıkacak” diyor. Neyin ne çıkacağını söylemiyor.', 'uyar_yok'],
       [N, 'Barista yanınıza geliyor. Fatma bir kere tıslıyor. “Bu gece sizi izleyeceğim” diyor barista. “Annem de izleyecek. Annem sizi çok seviyor. Ekmek almaya çıkmak ne demek, annem çok iyi biliyor.”'],
       [N, 'Müjgan Hanım’dan mesaj: “Bu gece izleyeceğim. Bir milyon yüz bin kişi de benimle. Ne derseniz onu paylaşacağım. Kelimesi kelimesine.”']],
-      next: 'f2' },
+      next: 'f2b' },
 
     f2: { set: 'sokak', mood: 'gece', on: [], lines: [
       [N, 'Akşam on. Ataşehir. Bir stüdyo binası. Kapıda dev bir afiş: “GECE KUŞU · Canlı.” Afişte sunucunun yüzü, kocaman bir gülümseme, dişleri bir piyano gibi.'],
@@ -56,6 +56,16 @@ export const bolum6 = {
       [N, 'Kalabalığın içinde bir kadın kendi ekmeğini getirmiş. Ucunu koparıyor, havaya kaldırıyor. Yüz kişi alkışlıyor. Bir dini tören gibi. Ya da bir maç.'],
       [N, 'Kapıda Tuna. Bugün takım beyaz, ayakkabılar beyaz. Bir melek gibi giyinmiş. Kolunu açıyor. “Yıldızlarım!” diyor. Seni ve Doruk’u aynı anda kucaklamaya çalışıyor. Kolları yetmiyor.']],
       next: 'f3' },
+
+    f2b: { set: 'sokak', mood: 'gece', on: ['doruk'], lines: [
+      [N, 'Akşam dokuz buçuk. Beşiktaş’tan Ataşehir’e bir taksi. Arka koltukta sen ve Doruk. Pamuk aranızda, emniyet kemerine takılı.'],
+      [N, 'Taksici dikiz aynasından bakıyor. Bir kere. İki kere. Üçüncüde konuşuyor. “Kırk kere izledim” diyor. “Kırk. Hanım da izledi. Hanım güldü. Hanımın güldüğünü üç yıldır görmemiştim.”'],
+      [N, '“Bir tavsiye vereyim mi?” diyor taksici. Cevap beklemiyor. “Ben yirmi yıl önce bir yarışmaya çıktım. Televizyonda. İlk soruda elendim. Ertesi gün herkes beni tanıyordu. Üç gün sonra kimse.”'],
+      [N, '“Ama o üç gün” diyor. “O üç günde hanımla tanıştım. Kahvede. Elendiğim soruyu o biliyordu.” Ayna. Göz kırpma. “Önemli olan elenmek değil. Elenince kimin kahvede oturduğu.”'],
+      ['doruk', 'Abi o soru neydi?'],
+      [N, '“Türkiye’nin en uzun nehri” diyor taksici. “Hâlâ bilmiyorum. Hanım biliyor. Sorma, kızar.” Köprüde trafik yok, şaşırtıcı. Pamuk’un tüyleri klimadan dalgalanıyor.']],
+      next: 'f2' },
+
 
     f3: { set: 'gazino_ust', mood: 'gece', on: ['tuna', 'doruk'], lines: [
       [N, 'Kulis. Dar bir koridor, ışıklı aynalar, makyaj masaları. Duvarda bir saat. Canlı yayına yirmi iki dakika.'],

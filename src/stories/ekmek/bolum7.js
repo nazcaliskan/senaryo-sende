@@ -89,7 +89,16 @@ export const bolum7 = {
       ['berk', 'Doruk yok değil mi? Söz vermiştin. Yani söz vermedin, ama gelmedi. Tamam.'],
       [N, 'Berk yürümeye başlıyor. Moda’ya doğru. Sahilden. Arkasından yürüyorsun. Konuşmuyor. Kadıköy’ün pazar kalabalığı aranızdan akıyor.'],
       [N, 'Bir çay ocağı. Moda sahilinde, kayalıkların yanında. Dört tabure, bir semaver. Çaycı seni tanıyor, bir şey demiyor. Pazar.']],
+      next: 'g3b' },
+
+    g3b: { set: 'sokak', on: ['berk'], lines: [
+      [N, 'Kadıköy çarşısı. Balıkçılar, turşucular, bir kitapçı. Berk bir kitapçının vitrininde duruyor. Sinema kitapları. Bir tanesinin kapağında bir kamera, eski, makaralı.'],
+      ['berk', 'Film okuluna gittim bir yıl. Bıraktım. Para. Annem Bağcılar’da ütü yapıyor, başkalarının gömleklerini. Ben de başkalarının videolarını çekiyorum. Aynı iş.'],
+      [N, 'Berk vitrinden ayrılmıyor. Camda kendi yansıması, boynunda kablolu kulaklık. “Bu kulaklık babamındı” diyor. “Kablolu. Pili bitmez. Babam da bitmezdi. Sonra bitti.”'],
+      [N, 'Bir turşucu iki bardak turşu suyu uzatıyor. “Ucunu da yedim” diyor, sana. Sonra Berk’e: “Sen de kameraman değil misin? Arkada duran?” Berk donup kalıyor. Biri onu tanıdı. Kadrajın dışından.'],
+      [N, 'Berk turşu suyunu bir dikişte içiyor. Yüzü buruşuyor. Bir şey daha buruşuyor, içinde. Yürümeye devam ediyor. Moda’ya. Sahilde bir çay ocağı.']],
       next: 'g4' },
+
 
     g4: { set: 'kafe', on: ['berk'], tepki: [{ satir: 0, secenekler: [{ t: 'Anlat. Dinliyorum.', y: 1, cevap: 'Kimse dinlemez beni.' }, { t: '(çay koy)', y: 0 }, { t: 'Kısa kes.', y: -1, ifade: 'kizgin', cevap: 'Kısa keserim. Hep kısa kestim.' }] }], lines: [
       ['berk', 'Pazartesi akşamı videoyu Hesap Kitap’a gönderdim. Tamam. Biliyorsun. Saat dokuzu on geçe biri yazdı. Tuna. Nasıl buldu, bilmiyorum. “Ham dosya ve bütün haklar. Yirmi bin.”'],
@@ -149,7 +158,16 @@ export const bolum7 = {
       [N, 'Formu dolduruyorsun. Sorumlu: Hamdi Fırını, Gamze adına. Gamze’yi arıyorsun. Gamze bir an susuyor. Sonra gülüyor. “Babam uyandı” diyor. “Söyleyeyim mi? Söylüyorum. Baba, fırının bir köpeği var artık.” Arkadan Hamdi Usta’nın sesi: “Hep vardı!”', 'ucu_firin'],
       [N, 'Veteriner seni dinliyor. Sonra başını sallıyor. “Gönüllü bakıcı” diye yazıyor. “Sokakta yaşar, siz bakarsınız, kayıtta sizin adınız durur. Şirkete verilemez artık.” Ucu’nun küpesine dokunuyor. “Bu küpe kalıyor. Bu onun pasaportu.”', 'ucu_ozgur'],
       [N, 'İrem kapıda duruyor. Gitmeden önce dönüyor. “Bir şey söyleyeyim mi” diyor. “Cumartesi Beşiktaş Meydanı’nda bir festival var. Bizim şirket yapıyor. Köpek de programda. Sahnede. Şimdi programda bir boşluk olacak.” Gidiyor.']],
+      next: 'g6c' },
+
+    g6c: { set: 'sokak', mood: 'gece', on: [], lines: [
+      [N, 'Sarıyer’den Beşiktaş’a sahil yolu. Akşam. Deniz koyu, karşı kıyı ışıklı. Bir köpek bir kere seçince insanın kafasından çıkmıyor.'],
+      [N, 'Telefonda Gamze’den bir ses kaydı. Arkada hastane gürültüsü. Hamdi Usta’nın sesi: “Ekmek yedi mi? Sor ona, ekmek yedi mi?” Gamze: “Baba, köpek de seçti onu.” Hamdi Usta: “Köpek bilir. Köpek her zaman bilir.”'],
+      [N, 'Bir mesaj daha. Doruk: “Berk aradı. Bir şey söyleyecekmiş. Yarın. Yüz yüze. Ne oldu? Sen bir şey mi yaptın?”', 'berk_affet'],
+      [N, 'Bir mesaj daha. Doruk: “Berk’in kanalımızdaki bütün videolardan adı silinmiş. Kendisi silmiş. Ne oldu?”', 'berk_tehdit'],
+      [N, 'Pencereden İstinye’nin koyu geçiyor. Bir tekne ışıklarını yakıyor. Ellerin hâlâ biraz un, biraz somon, biraz köpek kokuyor.']],
       next: 'g7' },
+
 
     g7: { set: 'ev', mood: 'gece', on: ['anne'], son: true, lines: [
       [N, 'Gece dokuz. Ev. Annen salonda. Ucu halının ortasında, sırtüstü, dört ayağı havada. Yeni evinde ilk gecesi.', 'ucu_sahiplen'],

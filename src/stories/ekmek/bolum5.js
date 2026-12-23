@@ -123,7 +123,16 @@ export const bolum5 = {
       [N, '“Delil sonra eklenebilir” diyor Memur Bey. “Ama dosya açıldı. Karşı taraf bugün bildirim alır.” Bugün. Tuna bugün bilecek.', 'itiraz_anne'],
       [N, 'Formu katlayıp cebine koyuyorsun. Annen sana bakıyor. “Akıllıca” diyor. “Ama yavaş. Yavaş akıllılık bazen akılsızlıktır.” Bunu da bir derste söylemişti, yirmi yıl önce.', 'itiraz_bekle'],
       [N, 'Dışarı çıkıyorsunuz. Annen merdivende duruyor. Ficus’a bakıyor. Sonra sana. “Sekiz on iki” diyor. “Bunu unutma. Saatler yalan söylemez. İnsanlar söyler.”']],
-      next: 'e5c', delil: 'basvuru' },
+      next: 'e5d', delil: 'basvuru' },
+
+    e5d: { set: 'sokak', on: ['anne'], lines: [
+      [N, 'Dairenin önünde bir merdiven. Annen bir basamağa oturuyor. Çantasından bir ayran, bir de kâğıda sarılı iki poğaça çıkarıyor. “Savaş bitti” diyor. “Şimdilik. Yemek vakti.”'],
+      ['anne', 'İlk öğretmenlik yılımda bir öğrencim bir şiir getirdi. Çok güzel bir şiir. Okudum, ağladım. Sonra bir kitapta buldum aynısını. Başka birinin şiiri.'],
+      ['anne', 'Çocuğu çağırdım. Kızmadım. Sordum: “Neden?” Dedi ki: “Hocam, benimki kimsenin umurunda olmaz.” Otuz yıl o cümleyi düşündüm.'],
+      [N, 'Annen ayranı açıyor, kapağını yalamıyor, ilk defa. Sana uzatıyor. “Senin cümlen herkesin umurunda oldu” diyor. “Bu yüzden çaldılar. Sen değerli bir şey söyledin. Kendi haberin olmadan.”'],
+      ['anne', 'O çocuk sonra kendi şiirini yazdı. Çok kötü bir şiirdi. Ama onundu. Ben ona tam not verdim. Müdür kızdı. Yine verdim.']],
+      next: 'e5c' },
+
 
     e5c: { set: 'sokak', mood: 'gece', on: [], lines: [
       [N, 'Akşam yedi. Beşiktaş. Çarşının ışıkları yanmış. Kartal heykelinin önünde bir sokak çalgıcısı “Ucunu da yedim” diye bir şarkı uydurmuş, saz eşliğinde. Üç kişi para atıyor.'],

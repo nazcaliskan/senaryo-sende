@@ -57,7 +57,16 @@ export const bolum9 = {
       [N, 'Tramvaydaki çocuk annesinin omzunda. Seni görüyor. İki parmağını kaldırıyor. Sen de kaldırıyorsun. Beş bin kişinin içinde iki parmak.', 'tram_poz'],
       [N, 'Kalabalığın içinde renkli bir başörtüsü, elinde püsküllü bir mendil. Sevim Teyze. Sana başını sallıyor. Mendilini cebinden çıkarmış.', 'halay_yardim'],
       [N, 'Sahnenin önünde Ufuk. Ördekli pijama, babanın montunun aynısı. Prova ediyor. “Ucunu da yedim.” Artık çok iyi söylüyor. Senden iyi.']],
+      next: 'i2b' },
+
+    i2b: { set: 'sokak', mood: 'safak', on: ['necdet', 'mujgan'], lines: [
+      [N, 'Uyku Köşesi. Necdet Bey yatağından doğruluyor, seni yanına çağırıyor. Yandaki yatakta Müjgan Hanım. Uzanmamış. Oturuyor, dimdik, kahve kupası elinde. Ayakkabıları yatağın altında, yan yana.'],
+      ['necdet', 'Tuna bu meydanı kiraladı. Ben de yarısını kiraladım. Belediye “ikiniz de ödediniz” dedi. Şimdi yarım meydan benim. Elli yatak. Kimse ayakta karar vermeyecek bugün.'],
+      ['mujgan', 'Telefonum şarjda. Powerbank iki tane. Bir de yedek telefon. Ne olursa olsun, kelimesi kelimesine. Muhasebeci yedeksiz çıkmaz.'],
+      [N, 'Ufuk yatakların arasından geçiyor. Ördekli pijamayla. Seni görünce duruyor. “Hocam” diyor. “Bugün sahnede sizin cümlenizi söyleyeceğim. Ama bir şey söyleyeyim mi? Ben hep ceset oynadım. İlk defa konuşan biri oldum. Sizin sayenizde.”'],
+      [N, '“Ama” diyor Ufuk. “Konuşan biri olunca ne diyeceğini de bilmen lazımmış. Bunu bilmiyordum.” Pijamasının ördeklerine bakıyor. Senin ördeklerine. Gidiyor.']],
       next: 'i3' },
+
 
     i3: { set: 'iskele', on: ['tuna'], lines: [
       [N, 'Sahne arkası. İskeleye bakan bir çadır. Kablolar, kasalar, bir jeneratör. Çadırın içinde Tuna. Bugün takım altın rengi. Ayakkabılar yine beyaz.'],

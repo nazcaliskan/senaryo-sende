@@ -26,8 +26,17 @@ export const bolum8 = {
       [N, 'Kepenk kapalı. Gamze’nin notu kepengin üstünde: “Usta dinleniyor. Ekmek de dinleniyor.” Kepengin önünde çiçekler. Karanfil, papatya, bir saksı fesleğen. Kartlar: “Geçmiş olsun usta.”', 'hamur_kapat'],
       [N, 'Bir kart daha. “Ustaya sevgilerle. Altın Başak Ailesi.” Yanında paketli, dilimlenmiş bir ekmek. Biri ekmeği alıp çöpe atmış, kartı bırakmış.', 'hamur_kapat'],
       [N, 'Yan kapı açılıyor. Gamze. Yorgun ama ayakta. “Babam evde” diyor. “Uyuyor. Uyumadığını biliyorum ama gözleri kapalı. Bu da bir şey.”', 'hamur_kapat'],
+      [N, 'Gamze önlüğünü bağlıyor. “Notu yazdık ama ben uyuyamadım” diyor. “Mahalle bekler. Hamuru ben yapacağım, ilk defa tek başıma. Sen fırını yak. Kırk dakika. Taş ağlamasın.”', 'hamur_kapat'],
       [N, 'Merdivenden ayak sesleri. Saat beş. İlk müşteriler kapıda. Sırayla: Şükran Teyze, Şevket Amca, bir de yedi yaşında bir çocuk, annesinin elinde. Tramvaydaki çocuk.']],
+      next: 'h0c' },
+
+    h0c: { set: 'mahzen', mood: 'yangin', on: [], lines: [
+      [N, 'Sabah beşi on geçe. Telefon çalıyor. Hamdi Usta. Evden. Sesi yastıktan geliyor ama uyanık. Hiç uyumamış.'],
+      [N, '“Ekmeği kulağına tut” diyor. Tutuyorsun. Sıcak bir somun, kulağının yanında. “Ne duyuyorsun?” Bir çıtırtı. Kabuk soğurken çatlıyor. Küçük, kuru, sürekli bir ses.'],
+      [N, '“Çıtırdıyor mu?” “Çıtırdıyor.” Telefonda bir sessizlik. Sonra bir nefes. “Tamam” diyor Hamdi Usta. “Ekmek konuşuyorsa iyidir. Ağlamıyorsa iyidir. Ben şimdi uyuyabilirim.”'],
+      [N, 'Telefon kapanıyor. Kulağında hâlâ çıtırtı. Rafta altmış somun, altmışı da konuşuyor. Merdivenin başından kepengin sesi. Mahalle geldi.']],
       next: 'h0b' },
+
 
     h0b: { set: 'kafe', mood: 'safak', on: ['gamze'], lines: [
       [N, 'Kuyruk yok bu sabah. Mahalle var. On iki kişi. Herkesi tanıyorsun artık. Balıkçı, simitçi, kartal heykelinin yanındaki ayakkabı boyacısı.'],
@@ -82,7 +91,15 @@ export const bolum8 = {
       ['necdet', 'Biliyorum! En sevdiğim seri! Bu yüzden hep uzanıyorum zaten!'],
       [N, 'Necdet Bey yatağa uzanıyor. Müjgan Hanım gülüyor. Sen kapıdasın. Kırk iki gönderilik bir seri bir yatağın üstünde tamamlanıyor.', 'mujgan_yaninda'],
       ['necdet', 'Viral Medya beni de aradı. “Çalışanınızın sayfası şirketinizin itibarını zedeliyor” dedi. Tuna denen bir adam. Ben de dedim ki: “Benim itibarım yatağımdır. Yatağımda kimse bir şey zedeleyemez.” Kapattım.']],
+      next: 'h2c' },
+
+    h2c: { set: 'ofis', on: [], lines: [
+      [N, 'Öğle. Yemekhane. Nazmiye Abla kepçeyi kaldırıyor. Bugün nohut. Tepsine bir uç koyuyor, yine. Sonra arkandaki tepsiye bakıyor. Müjgan Hanım. Ona da bir uç koyuyor. Müjgan Hanım itiraz etmiyor.'],
+      [N, 'Kerim Abi masasında. Yirmi yıllık muhasebeci. Hiç gülmez. Müjgan Hanım masaya oturunca kaşığını bırakıyor. Telefonunu çıkarıyor. Eski bir gönderi gösteriyor. “Fatura kesildi, ruhum kesildi.”'],
+      [N, '“Bu benim duvar kâğıdım” diyor Kerim Abi. “Dört yıldır.” Masada kimse bir şey demiyor. Sonra Selçuk gülüyor. Sonra Tülay. Sonra bütün yemekhane, nohut tepsileriyle.'],
+      [N, 'Kerim Abi kaşığını alıyor. Nohuduna dönüyor. “Dosyan kalır demiştim” diyor sana, başını kaldırmadan. “Yanılmışım. Bazen gönderin kalıyor.”']],
       next: 'h3' },
+
 
     h3: { set: 'sokak', on: [], lines: [
       [N, 'Öğleden sonra iki. Mecidiyeköy. Bir plaza. Girişte dev bir afiş: “Altın Başak · Yüz kırk şube · Her sabah taptaze.” Afişteki ekmek plastik gibi parlıyor.'],
