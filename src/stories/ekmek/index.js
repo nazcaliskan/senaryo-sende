@@ -5,6 +5,10 @@ import { bolum4, cast as cast4 } from './bolum4.js';
 import { bolum5, cast as cast5 } from './bolum5.js';
 import { bolum6, cast as cast6 } from './bolum6.js';
 import { bolum7, cast as cast7 } from './bolum7.js';
+import { bolum8, cast as cast8 } from './bolum8.js';
+import { bolum9, cast as cast9 } from './bolum9.js';
+import { bolum10, cast as cast10 } from './bolum10.js';
+import { sonlar } from './sonlar.js';
 
 // Ekmek Almaya Çıkmıştım · sezonluk dizi. Kanon: docs/EKMEK_KANON.md
 // Sonlar 10. bölümde (sonlar.js): e_doruk, e_gamze, e_ekmek (klasik), e_uc (komik), e_ucu (sapma), e_marka (buruk), e_ikinci (karanlık).
@@ -31,6 +35,7 @@ export default { id: 'ekmek', ad: 'Ekmek Almaya Çıkmıştım', kategori: 'gund
     dm: { ad: 'Berk’in mesajları', t: 'Berk’le Tuna’nın yazışması, videonun yayınlandığı gece saat yirmi biri on geçe: “Ham dosya ve bütün haklar, yirmi bin.” Tuna: “Anlaştık. Hesabı biz açarız, sen karışma.”' },
     ham: { ad: 'Ham kayıt', t: 'Berk’in telefonundaki yirmi bir dakikalık kesilmemiş kayıt. Köşede saat damgası: Pazartesi, sekiz sıfır üç. Cümleyi ilk söyleyen sensin, marka başvurusundan bir gün dokuz dakika önce. Cebe giren telefonun sesinde Berk’in fısıltısı: “Bu para eder.”' }
   },
+  sonlar,
   sezonlar: [{ ad: '1. Sezon', bolumler: [
     { ad: 'Ucunu da Yedim', ...bolum1, cast: cast1 },
     { ad: 'Dört Milyon Kişi Pijamamı Gördü', ...bolum2, cast: cast2 },
@@ -38,5 +43,8 @@ export default { id: 'ekmek', ad: 'Ekmek Almaya Çıkmıştım', kategori: 'gund
     { ad: 'Uykunu Yeme', ...bolum4, cast: cast4 },
     { ad: 'Sekiz On İki', ...bolum5, cast: cast5 },
     { ad: 'Gece Kuşu', ...bolum6, cast: cast6 },
-    { ad: 'Kadraj Dışı', ...bolum7, cast: cast7 }
+    { ad: 'Kadraj Dışı', ...bolum7, cast: cast7 },
+    { ad: 'Pazartesi, Yine', ...bolum8, cast: cast8 },
+    { ad: 'Yedi Saniye', ...bolum9, cast: cast9 },
+    { ad: 'Ekmek Almaya Çıkmıştım', ...bolum10, cast: cast10 }
   ] }] };

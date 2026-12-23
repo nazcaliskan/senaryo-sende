@@ -1,0 +1,64 @@
+# Ekmek Almaya Çıkmıştım · kanon (id: ekmek)
+
+Gündelik hayat · viral komedi. 10 bölüm, iki haftalık bir dalga. Mekânlar: ev (Abbasağa’da annenle oturduğun daire), apartman (dört katlı,
+asansörsüz; ikinci katta Şükran Teyze), sokak (Beşiktaş Çarşı, kartal heykeli, Kabataş tramvayı, Merter, Levent, Ataşehir, festival sahnesi
+için sokak/disko), kafe (Hamdi Fırını tezgâhı; Beşiktaş’ta kahveci, Moda’da çay ocağı), mahzen/yangin (fırının bodrumu, taş fırın),
+iskele (Beşiktaş ve Kadıköy iskeleleri; festival sahne arkası), vapur / vapur_guverte, ofis (Uykum Yatak, Merter: muhasebe katı, Necdet
+Bey’in yataklı odası, arşiv, yemekhane), sariyer_sahil (reklam çekimi), kuzguncuk / kuzguncuk_oda (Doruk’un çatı katı), avukat_burosu
+(Viral Medya, Maslak Gökdelen Plaza kat 14; Altın Başak toplantısı), resmi_daire (marka ofisi), gazino_ust / gazino (Gece Kuşu canlı
+yayını), hastane (acil), sariyer_barinak (geçici bakımevi).
+
+## Olay
+Uykum Yatak’ın muhasebe katında çalışıyorsun. Çeyrek kapanışında gece ikiye kadar kalınca pazartesi sabahı işe gelmemek için bir mesaj
+yazıyorsun (migren / ölmüş babaanne / dürüst “tükendim”). Annen menemene ekmek isteyince lacivert, sarı ördekli pijamayla Hamdi
+Fırını’na iniyorsun; dönüşte ekmeğin ucunu yiyorsun. Beşiktaş iskelesinde “Sokak Ne Diyor?” kanalından Doruk “Hayatta en büyük
+pişmanlığınız ne?” diye soruyor: “Abi ben sadece ekmek almaya çıktım. Ucunu da yedim.” O anda sarı, belediye küpeli (3417) bir köpek
+ekmeği koltuğunun altından alıyor. Doruk’un kameramanı Berk aynı anda dik bir telefonla gizlice çekiyor; o akşam videoyu anonim
+“Kadraj Dışı” hesabından Hesap Kitap Mizah’a (1,1 milyon; gizli yöneticisi Müjgan Hanım) gönderiyor, saat 21.10’da da ham dosyayı ve
+“bütün hakları” Viral Medya’nın kurucusu Tuna Ergin’e yirmi bine satıyor (beş bini ödenir). Tuna salı 08.12’de “UCUNU DA YEDİM”i
+kendi şirketi adına marka başvurusuna veriyor (çarşamba “UCU”yu da, mama sınıfında), “@ucunudayedim.resmi” sahte hesabını açıp
+tişört ve “Viral Olma Akademisi” satıyor (kargo etiketi: UDY Mağaza, kat 14), Altın Başak zincirinin iletişim ortağı olarak Hamdi Fırını’nın
+adını ve tarifini “Ucunu Da Yedim Ekmeği” için satın almaya çalışıyor. Ham kayıttaki saat damgası (pazartesi 08.03) cümlenin senin
+olduğunu, başvurudan bir gün dokuz dakika önce, kanıtlıyor.
+
+## Karakterler
+- doruk: Doruk, 29, “Sokak Ne Diyor?”; tüylü mikrofonu Pamuk; babası vapur çaycısıydı; Kuzguncuk’ta çatı katı. Kalp.
+- gamze: Gamze, 28, Hamdi Usta’nın kızı; eski mimar (AVM otoparkı); kaşında hep un (sağ/sol yer değiştirir); kira defterinde kırmızı soru işaretleri. Kalp.
+- hamdi: Hamdi Usta, 67; Hamdi Fırını 1979; “Sıcak ekmeğin ucu yolda yenir”, “Bastırma, okşa”, “Ekmek bölünmez”; rahmetli eşi Saniye. Güven.
+- anne: Annen (Nurhan Hoca), 59, emekli edebiyat öğretmeni; dilbilgisi dersleri hesabı (30 bin → 400 bin); tebeşir ve tripod. Güven.
+- mujgan: Müjgan Hanım, 48, muhasebe müdürü; “Bakiye” kupası; kapısını hiç kapatmaz; altı yıllık gizli sayfa Hesap Kitap Mizah. Güven.
+- necdet: Necdet Bey, 63, Uykum Yatak’ın patronu; toplantıları yatakta, ayakkabılarıyla; otuz yıldır uyuyamıyor.
+- tuna: Tuna Ergin, 36, Viral Medya; beyaz spor ayakkabı, altın kalem, imzaları üfler; “Mezarlık” duvarı (eskiyen viral yüzler).
+- berk: Berk, 22, Doruk’un kameramanı; kablolu kulaklık; “Kamera: Berk” yazılsın istiyor; annesi Bağcılar’da.
+- Adı geçenler: Ucu (köpek, küpe 3417, adını Şükran Teyze kurşun kalemle koydu), Şükran Teyze, Şevket Amca, Selçuk, Tülay, Kerim Abi,
+  Nazmiye Abla (yemekhane), Cemal Abi (turnike), Ufuk (dublör oyuncu), Paşa (film köpeği), Sevim Teyze (Halay Teyze · 11 gün),
+  İrem Ak (Viral Medya stajyeri, istifa eder), sunucu Cem Yalaz, veteriner hekim, Memur Bey, tramvaydaki çocuk.
+
+## Ölçerler
+doruk, gamze (kalp); hamdi, anne, mujgan (güven).
+
+## Deliller
+aci (dik video soldan çekilmiş; gölgede kamera + kablolu kulaklık: Berk; 4. bölüm), adres (tişört kargo etiketi, kat 14; 5),
+basvuru (marka başvurusu salı 08.12; 5), ham (Berk’in 21 dakikalık kaydı, pazartesi 08.03, “Bu para eder” fısıltısı; 7, her yolda),
+dm (Berk–Tuna yazışması “Hesabı biz açarız”; 7, berk_affet).
+
+## Bölümler
+1 Ucunu da Yedim (soğuk açılış 21.40; mesaj; son sıcak ekmek; röportaj; köpek; izin; akşam fırın; dört milyon; paspasta Ucu)
+· 2 Dört Milyon Kişi Pijamamı Gördü (Ucu’ya isim; çiçek; tramvay; Necdet’in yatağı ve reklam; yemekhane; arşivde gülen Müjgan; iskelede
+Tuna’nın kartı; vapurda Doruk; kuyruk ve satın alma teklifi; sahte hesap) · 3 Kuyruk (sabah dört; taş fırın; uç satışı / imzalı torba / kişi
+başı bir; Doruk kuyrukta; belediye aracı, Maslak’tan şikâyet; Altın Başak teklifi; annenin tişörtü; dört saniye) · 4 Uykunu Yeme (Sarıyer
+reklamı, martı çekicisi, Paşa, devrilen yatak; Necdet’in uykusuzluğu; Müjgan’ın sırrı ve Viral Medya ihtarı; annenin dersleri; Kuzguncuk’ta
+ikinci açı; Berk; Doruk’a 250 bin; mutfak videosu tehdidi) · 5 Sekiz On İki (kargo etiketi; metrodaki kadın; Mezarlık duvarı; sözleşme;
+asansör önündeki ekran; marka ofisi ve itiraz; Altın Başak altı milyon; annenin intihal dersi; Gece Kuşu daveti; Kadraj Dışı) · 6 Gece
+Kuşu (babanın takımı; “kurgu de” tuzağı; kulis, Sevim Teyze; canlı yayın; kurgu mu sorusu; Sevim Teyze’nin durağı; son vapur; Hamdi Usta
+bayılır) · 7 Kadraj Dışı (acil, fotokopi ekmek, fırının anahtarı; koridorda Gamze; Müjgan’a son ihtar; Moda’da Berk’in itirafı; bakımevinde
+somon ve uç, Ucu seçer; festival afişi) · 8 Pazartesi, Yine (sabah dörtte fırın; mahalle; Müjgan ifşa / sayfayı kapatır; Necdet de takipçi;
+Altın Başak ön protokolü; un çuvallarında uyuyan usta ve Tuna’nın “çek” mesajı; reklam yayında; İrem’in üç bilgisi, yedi saniye)
+· 9 Yedi Saniye (haftanın özeti; fırında meclis; meydan kurulumu, şişme ördek, Uyku Köşesi; sahne arkasında son teklif; ham kayıt /
+Pamuk kalabalığa / meydanı fırına taşımak / Tuna’nın metni; protokol yırtılır ya da “Hayır”; Ucu ucu geri getirir) · 10 Ekmek Almaya
+Çıkmıştım (iki hafta sonra; döngü kapanır; fırında cumartesi hamuru; Doruk’un belediye işi; Ekmek Günü; rıhtımda cümlenin doğum günü).
+
+## Sonlar
+e_doruk Sokak Ne Diyor? (klasik, doruk>=4) · e_gamze Sabah Dörtte (klasik, gamze>=4) · e_ekmek Ucunu da Yedik (klasik, varsayılan)
+· e_uc Uççu (komik, uc_fikir) · e_ucu Ucu’nun Menajeri (sapma, ucu_sahiplen) · e_marka Bir Başkasının Ağzında (buruk, sozlesme_imza)
+· e_ikinci Sıradaki Ekmek (karanlık: sozlesme_imza ve uyuyan_paylas; 10. bölümde j3k → j_kara).

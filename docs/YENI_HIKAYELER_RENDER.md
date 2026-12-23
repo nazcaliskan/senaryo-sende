@@ -131,3 +131,21 @@ Işık: gece, ıslak zeminde kırmızı yansımalar. Plan karakterleri: `kuzey` 
 | serkan | Serkan Bey | 34 · erkek | kısa koyu saç, jöleli | lacivert kravat, beyaz gömlek, elinde tablet | takım lideri, KPI düşkünü, müşteri listesi sızdırıyor | e08 |
 | tayfun | Tayfun | 23 · erkek | ince, kısa siyah saç | eşofman, ucuz mont, mavi atkı, ucu bantlı ayakkabı | borçlu kurye, eski işletme öğrencisi | e11 |
 | cuneyt | Savcı Bey / Cüneyt Bey | 49 · erkek | kenarları kırlaşmış saç, düzgün tıraş | kömür grisi takım, ince kravat, limon kolonyası | “Savcı Bey” sesi, şebekenin başı, aşırı kibar | e23 |
+
+## Ekmek Almaya Çıkmıştım (`ekmek`) · Gündelik hayat · viral komedi
+Kapak önerisi: sabah, Beşiktaş iskelesi; arkada yanaşan bir vapur ve martılar; ön planda kıvırcık saçlı, haki montlu Doruk elindeki tüylü gri
+mikrofonu (Pamuk) uzatmış, kahkaha atıyor; yanında sol kaşı unlu, bordo kazaklı, beyaz önlüklü Gamze elinde yeşil harfli bir kâğıt torba
+(“Hamdi Fırını · 1979”), gülümsüyor; aralarında yerde sarı, iri, bir kulağı dik bir sokak köpeği ağzında bir somun ekmek (kulağında sarı
+belediye küpesi). Kadrajın kenarında lacivert, sarı ördekli bir pijama kolu ve koltuk altı (oyuncu, yüzü görünmez). Işık: erken sabah,
+soğuk mavi deniz, sıcak fırın ışığı. Plan karakterleri: `doruk` (kahkaha), `gamze` (gulumse).
+
+| anahtar | ad | yaş / cinsiyet | görünüş | kıyafet | kişilik | şimdiki yedek avatar |
+|---|---|---|---|---|---|---|
+| doruk | Doruk | 29 · erkek | uzun boylu, koyu kahve kıvırcık saç | haki mont, kot, cebinden simit sarkar; elinde tüylü gri mikrofon | sokak röportajcısı, meraklı, iyi niyetli, beş parasız | e11 |
+| gamze | Gamze | 28 · kadın | koyu kahve uzun saç, kalemle tutturulmuş topuz; kaşında un | bordo kazak, beyaz fırın önlüğü | fırıncının kızı, eski mimar, hesapçı, sert ama sıcak | k25 |
+| hamdi | Hamdi Usta | 67 · erkek | bembeyaz saç, beyaz bıyık, kolunda yanık izi | unlu beyaz önlük, eski gömlek | kırk beş yıllık fırıncı, inatçı, az ve öz konuşur | e05 |
+| anne | Annen (Nurhan Hoca) | 59 · kadın | koyu kahve topuz, gözlük başının üstünde | mor hırka, ev kıyafeti; elinde tahta kaşık ya da tebeşir | emekli edebiyat öğretmeni, dilbilgisi takıntılı, sonradan fenomen | k11 |
+| mujgan | Müjgan Hanım | 48 · kadın | siyah kısa saç, koyu ruj | siyah ceket, siyah pantolon, “Bakiye” yazılı kupa | muhasebe müdürü, buz gibi; gizlice bir milyonluk mizah sayfası | k23 |
+| necdet | Necdet Bey | 63 · erkek | gümüş saç | kahverengi takım, gevşek kravat, hep yatakta ayakkabılarıyla | yatak şirketinin patronu, uykusuz, çocuksu, esnaf ruhlu | e24 |
+| tuna | Tuna Ergin | 36 · erkek | geriye taranmış siyah saç | renkli takım (bordo/beyaz/altın), altında tişört, altın zincir, beyaz spor ayakkabı | ajans kurucusu, kibar, kaygan, her imzayı üfler | e01 |
+| berk | Berk | 22 · erkek | ince, kısa siyah saç | kapüşonlu, boynunda kablolu kulaklık, omzunda kamera | kameraman, kırgın, kadraj dışında kalmış | e02 |

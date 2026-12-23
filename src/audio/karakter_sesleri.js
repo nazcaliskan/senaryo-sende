@@ -189,6 +189,16 @@ export const ESLEME = {
     fusun: 'EVZ9Mv5NEajeG0B2GSD5',         // Perihan - Warm & Calm Mature Narrator
     tayfun: 'nhdKQlPtAiGaPMemdVVb'        // Efe - Energetic and Friendly
   },
+  ekmek: {
+    doruk: 'YrlrmEiliSdbYAzQjOWi',         // Aras
+    gamze: 'NKmxBPYT73SlbIHxGqRK',         // Tuğçe
+    necdet: 'DiI1HGz0OtLfDH3aM4tZ',        // Ümit - Mature, Reassuring, Confident
+    anne: 'cSgwHdHiwjH5Fxuore77',          // Cansu
+    tuna: 'IrRn6Ceg2caNToORiB2q',          // Gökhan - Warm Turkish Narrator
+    hamdi: '0DihkedLJYKoWg7H1u4d',         // Ergun Kalbak
+    mujgan: 'xyqF3vGMQlPk3e7yA4DI',        // Ahu - Cheerful, Encouraging and Inviting
+    berk: 'PVSdP0LUUCfZ4NzOELnn'          // Eray.voice
+  },
   maslak: {
     nermin: 'qLdPxFtPuffoxx5gieBJ',        // Sibel Malkoc
     eda: 'NKmxBPYT73SlbIHxGqRK',           // Tuğçe
