@@ -1,6 +1,8 @@
 import { bolum1, cast as cast1 } from './bolum1.js';
 import { bolum2, cast as cast2 } from './bolum2.js';
 import { bolum3, cast as cast3 } from './bolum3.js';
+import { bolum4, cast as cast4 } from './bolum4.js';
+import { bolum5, cast as cast5 } from './bolum5.js';
 
 // Ekmek Almaya Çıkmıştım · sezonluk dizi. Kanon: docs/EKMEK_KANON.md
 // Sonlar 10. bölümde (sonlar.js): e_doruk, e_gamze, e_ekmek (klasik), e_uc (komik), e_ucu (sapma), e_marka (buruk), e_ikinci (karanlık).
@@ -30,5 +32,7 @@ export default { id: 'ekmek', ad: 'Ekmek Almaya Çıkmıştım', kategori: 'gund
   sezonlar: [{ ad: '1. Sezon', bolumler: [
     { ad: 'Ucunu da Yedim', ...bolum1, cast: cast1 },
     { ad: 'Dört Milyon Kişi Pijamamı Gördü', ...bolum2, cast: cast2 },
-    { ad: 'Kuyruk', ...bolum3, cast: cast3 }
+    { ad: 'Kuyruk', ...bolum3, cast: cast3 },
+    { ad: 'Uykunu Yeme', ...bolum4, cast: cast4 },
+    { ad: 'Sekiz On İki', ...bolum5, cast: cast5 }
   ] }] };
