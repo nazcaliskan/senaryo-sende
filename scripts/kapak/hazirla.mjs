@@ -60,8 +60,9 @@ for (const w of WORLDS) {
       ...kp, kimlik: w.id + '.' + kp.k, yas: g.yas, ad: (w.cast && w.cast[kp.k] && w.cast[kp.k].ad) || kp.k, cins: g.cins, avatar: g.avatar, olcek: g.olcek, en: g.en, morf,
       glb: await avatarGlb(g.avatar),
       doku: { bas: d('bas'), bas_n: d('bas_n'), govde: d('govde'), govde_n: A.normal.includes('govde') ? d('govde_n') : null, sac: A.malz.includes('sac') ? d('sac') : null,
-        maske_bas: d('maske_bas'), maske_govde: d('maske_govde'), ek: Object.fromEntries(A.ek.map(e => [e, [d(e), A.normal.includes(e) ? d(e + '_n') : null]])) },
-      boya: { ten: tenCarp, sacBas: boya(g.sac, ref.sacBas || ref.sac), sac: boya(g.sac, ref.sac), ust: boya(g.ust, ref.ust), alt: boya(g.alt, ref.alt), goz: g.goz ? lin(g.goz) : null }
+        // 4. tur: düzeltilmiş saç maskesi (scripts/foto/maske-bas-duzelt.py) varsa o
+        maske_bas: process.env.MASKE_BAS && fs.existsSync(path.join(process.env.MASKE_BAS, g.avatar + '.png')) ? path.join(process.env.MASKE_BAS, g.avatar + '.png') : d('maske_bas'), maske_govde: d('maske_govde'), ek: Object.fromEntries(A.ek.map(e => [e, [d(e), A.normal.includes(e) ? d(e + '_n') : null]])) },
+      boya: { ten: tenCarp, sacBas: boya(g.sac, ref.sacBas || ref.sac), sac: boya(g.sac, ref.sac), ust: boya((kp.renk && kp.renk.ust) || g.ust, ref.ust), alt: boya((kp.renk && kp.renk.alt) || g.alt, ref.alt), goz: g.goz ? lin(g.goz) : null }
     });
   }
   const tarif = { id: w.id, ad: w.ad, tur: w.tur, renk: w.renk, ...plan, kisiler };

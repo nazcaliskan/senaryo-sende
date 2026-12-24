@@ -196,3 +196,19 @@ bu karakterler şimdilik WebP kalite 80 (`SON_Q`), kıyafet maskeleri 768 px, k�
 geçişinden sonra (görüntüler daha küçük) 88'e dönülebilir. kisi-son.py boyut koruması: karakter + aile 820 KB'ı aşarsa
 kalite kademeli düşer. Kuyruk (`$S/tur4/sira2.sh`, kaldığı yerden): yeni hikâyeler 4. tur, sonra kalan bütün
 karakterler 4. tur.
+
+**24 Aralık — yeni hikâye kapakları yeniden (inceleme: "jenerik iki kişilik portre, kapak önerisine uymuyor").**
+Her kapak `docs/YENI_HIKAYELER_RENDER.md`'deki kapak önerisinin mekânında: Poly Haven (CC0) mekân HDRI'ları görünür arka
+plan (modern_bathroom, church_stairway, urban_street_03, dresden_station_night, balcony, small_harbor_01,
+dry_hay_field, blue_lagoon_night) ve `plan.json` `sahne.nesneler` ile kurulan eşyalar (`kapak.py nesne_ekle`: kutu,
+silindir, küre, torus, prosedürel fayans/saman/tahta; Poly Haven modelleri `scripts/kapak/model-indir.py` ile
+`$KAPAK_MODEL`'e). Kombi + bakır borular + fayans + kapıdan sızan sıcak ışık (kombi), mermer merdiven + tırabzan + sarı
+kedi + yarı yanık lamba (aidat), kırmızı tabelalı tost büfesi + tabure (dukkan), yağmurlu metrobüs peronu + kırmızı
+stop lambaları + yerde mandalinalar (canta), mor seçim afişleri + şeffaf sandık + kepçe ve gözleme tepsisi (sandik),
+yalı penceresi + perde + pervazda tüy ve beyaz kedi + deniz feneri (kedi), iskele + vapur + simit tezgâhı + tüylü
+mikrofon ve ekmek torbası (ekmek), kırmızı römork + saman balyaları (firar). Elde tutulan yeni eşyalar (`ESYA2`):
+fener, kepçe, ekmek, çanta, mikrofon, kâğıt torba, tepsi. Karakter giysisi kapakta renklendirilebilir (`renk.ust`,
+ör. Ceren'in lacivert iş kıyafeti). `hazirla.mjs MASKE_BAS=` düzeltilmiş saç maskelerini kullanır.
+**Saç:** otomatik eşleme saçı tarif edilmiş 20 yeni-hikâye karakterine kel/kazınmış avatar veriyordu (Necdet, Turan,
+Rıza, Ferruh, Doruk...): `src/karakter2d/kadro2d.js OZEL` ile saçlı avatarlar (e05, e26, e22, e21, e23, e04, e06,
+e25, e28, e37); bu karakterler yeniden çizildi.

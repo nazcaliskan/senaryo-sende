@@ -15,5 +15,14 @@ export const OZEL = {
   'masa.toprak': { sapka: 'fotr' },
   'evarkadasi.kaan': { sac: 'dalgali', sakal: null, kiyafet: 'tisort' },
   'gece.ses': { sac: 'uzun', yas: 'yasli' },
-  'oda214.ekin': { sac: 'dalgali', sakal: null, kiyafet: 'kazak' }
+  'oda214.ekin': { sac: 'dalgali', sakal: null, kiyafet: 'kazak' },
+  // Yeni hikâyeler (4. tur, fotogerçekçi): otomatik eşleme saçı tarif edilmiş karakterlere kel/kazınmış avatar veriyordu
+  'firar.haluk': { av3: 'e22' }, 'firar.memur': { av3: 'e26' }, 'firar.turan': { av3: 'e05' },
+  'aidat.ferruh': { av3: 'e05' }, 'aidat.kaya': { av3: 'e04' }, 'aidat.necdet': { av3: 'e26' },
+  'dukkan.hikmet': { av3: 'e05' }, 'dukkan.riza': { av3: 'e26' },
+  'kombi.kaan': { av3: 'e21' }, 'kombi.yigit': { av3: 'e28' },
+  'sandik.cevdet': { av3: 'e23' }, 'sandik.murat': { av3: 'e22' }, 'sandik.tahsin': { av3: 'e05' },
+  'kedi.necmi': { av3: 'e37' }, 'kedi.nihat': { av3: 'e21' },
+  'canta.rustem': { av3: 'e05' }, 'canta.tayfun': { av3: 'e06' },
+  'ekmek.doruk': { av3: 'e04' }, 'ekmek.necdet': { av3: 'e26' }, 'ekmek.tuna': { av3: 'e25' }
 };

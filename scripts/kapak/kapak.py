@@ -445,12 +445,51 @@ def telefon_ekle(kisi, s, isikli=True):
     lo.matrix_world = Matrix((x, -y, -n)).transposed().to_4x4(); lo.matrix_world.translation = merkez + n * 0.05
     return o
 
+def _p(tip, konum, mat, **kw):
+    if tip == 'cyl': bpy.ops.mesh.primitive_cylinder_add(radius=kw.get('r', 0.02), depth=kw.get('d', 0.1), location=konum, vertices=24)
+    elif tip == 'sph': bpy.ops.mesh.primitive_uv_sphere_add(radius=kw.get('r', 0.05), location=konum, segments=24, ring_count=12)
+    else: bpy.ops.mesh.primitive_cube_add(size=1, location=konum)
+    o = bpy.context.active_object
+    if kw.get('s'): o.scale = kw['s']
+    if kw.get('rot'): o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = kw['rot']
+    o.data.materials.append(mat)
+    for pg in o.data.polygons: pg.use_smooth = tip != 'box'
+    return o
+def _yon(v): return Vector((0, 0, 1)).rotation_difference(v)
+def _kepce(m, ileri, sol, yuk):
+    met = duz_malzeme('kepce', (0.8, 0.8, 0.82), 0.15); met.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 1.0
+    _p('cyl', m + yuk * 0.14, met, r=0.008, d=0.32, rot=_yon(yuk))
+    o = _p('sph', m + yuk * 0.31 + ileri * 0.03, met, r=0.045, s=(1, 1, 0.55))
+def _fener(m, ileri, sol, yuk):
+    _p('cyl', m + ileri * 0.06, duz_malzeme('fener', (0.05, 0.05, 0.06), 0.3), r=0.018, d=0.14, rot=_yon(ileri))
+    l = bpy.data.lights.new('fener', 'SPOT'); l.energy = 6; l.spot_size = math.radians(40); l.color = (1.0, 0.92, 0.75)
+    lo = bpy.data.objects.new('fener', l); sc.collection.objects.link(lo); lo.location = m + ileri * 0.14
+    lo.rotation_mode = 'QUATERNION'; lo.rotation_quaternion = (-ileri).to_track_quat('Z', 'Y')
+def _ekmek(m, ileri, sol, yuk):
+    _p('sph', m + ileri * 0.04, duz_malzeme('ekmek', (0.62, 0.36, 0.14), 0.7), r=0.07, s=(2.0, 1.0, 0.9))
+def _canta(m, ileri, sol, yuk):
+    _p('box', m + ileri * 0.02 - yuk * 0.2 + sol * 0.05, duz_malzeme('canta', (0.03, 0.03, 0.035), 0.75), s=(0.24, 0.11, 0.32))
+    _p('box', m + ileri * 0.08 - yuk * 0.12 + sol * 0.05, duz_malzeme('bant', (0.45, 0.45, 0.47), 0.6), s=(0.04, 0.01, 0.16))
+def _mikrofon(m, ileri, sol, yuk):
+    _p('cyl', m + yuk * 0.08 + ileri * 0.05, duz_malzeme('mik', (0.05, 0.05, 0.05), 0.4), r=0.012, d=0.18, rot=_yon(yuk + ileri))
+    _p('sph', m + yuk * 0.2 + ileri * 0.17, duz_malzeme('pamuk', (0.55, 0.55, 0.57), 0.95), r=0.055, s=(1, 1, 1.3))
+def _torba(m, ileri, sol, yuk):
+    _p('box', m + ileri * 0.05 + yuk * 0.05, duz_malzeme('torba', (0.78, 0.66, 0.48), 0.85), s=(0.16, 0.1, 0.24))
+    _p('sph', m + ileri * 0.05 + yuk * 0.2, duz_malzeme('ekmek2', (0.62, 0.36, 0.14), 0.7), r=0.05, s=(1.0, 1.0, 1.8))
+def _tepsi(m, ileri, sol, yuk):
+    met = duz_malzeme('tepsi', (0.72, 0.6, 0.35), 0.25); met.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 1.0
+    _p('cyl', m + ileri * 0.12 + yuk * 0.03, met, r=0.2, d=0.012)
+    for dx in (-0.08, 0.0, 0.08): _p('sph', m + ileri * (0.12 + dx * 0.5) + sol * dx + yuk * 0.05, duz_malzeme('gozleme', (0.78, 0.55, 0.28), 0.7), r=0.07, s=(1.3, 1.0, 0.18))
+ESYA2 = {'kepce': _kepce, 'fener': _fener, 'ekmek': _ekmek, 'canta': _canta, 'mikrofon': _mikrofon, 'torba': _torba, 'tepsi': _tepsi}
+
 def esya_ekle(kisi, s, tur):
     """Elde tutulan küçük eşya: kahve fincanı (Sihr-i Fincan) ya da ince belli çay bardağı (Demli Mesai)."""
     rig = kisi['_rig']
     el = bas_noktasi(rig, 'hand_' + s); orta = bas_noktasi(rig, 'middle_01_' + s); bas_ = bas_noktasi(rig, 'thumb_02_' + s)
     ileri, sol, yuk = govde_cercevesi(rig)
     m = el + (orta - el) * 0.9 + (bas_ - el) * 0.35 + yuk * 0.03
+    if tur in ESYA2:
+        ESYA2[tur](m, ileri, sol, yuk); return
     if tur == 'cay':
         cam = bpy.data.materials.new('cay'); t = Agac(cam)
         g = t('ShaderNodeBsdfGlass'); g.inputs['Roughness'].default_value = 0.02; g.inputs['IOR'].default_value = 1.45
@@ -521,6 +560,78 @@ def model_ekle(m):
     yeni = [o for o in bpy.data.objects if o not in once and o.parent is None]
     for o in yeni:
         o.location = m.get('konum', (0, 0, 0)); o.rotation_euler = (0, 0, math.radians(m.get('don', 0))); o.scale = (m.get('olcek', 1),) * 3
+
+def nesne_malzeme(n, ad):
+    """nesneler için malzeme: renk, puruz, metal, cam (geçirgen), yayici (ışık), doku (prosedürel: 'karo' fayans, 'saman',
+    'tahta')."""
+    mat = bpy.data.materials.new(ad); t = Agac(mat)
+    if n.get('yayici'):
+        e = t('ShaderNodeEmission'); e.inputs['Color'].default_value = (*n.get('renk', (1, 1, 1)), 1); e.inputs['Strength'].default_value = n['yayici']
+        t.bag(e.outputs[0], t.out.inputs[0]); return mat
+    b = t('ShaderNodeBsdfPrincipled'); renk = n.get('renk', (0.5, 0.5, 0.5))
+    b.inputs['Roughness'].default_value = n.get('puruz', 0.5); b.inputs['Metallic'].default_value = n.get('metal', 0.0)
+    if n.get('cam'):
+        b.inputs['Transmission Weight'].default_value = n['cam']; b.inputs['Roughness'].default_value = n.get('puruz', 0.05)
+    doku = n.get('doku')
+    if doku == 'karo':   # fayans: kare ızgara, derz koyu
+        tc = t('ShaderNodeTexCoord'); br = t('ShaderNodeTexBrick'); br.inputs['Scale'].default_value = n.get('olcekDoku', 8.0)
+        br.offset = 0.0; br.inputs['Mortar Size'].default_value = 0.012; br.inputs['Color1'].default_value = (*renk, 1)
+        br.inputs['Color2'].default_value = (*[c * 0.93 for c in renk], 1); br.inputs['Mortar'].default_value = (*[c * 0.45 for c in renk], 1)
+        br.squash = 1.0; br.squash_frequency = 1
+        t.bag(tc.outputs['Object'], br.inputs['Vector']); t.bag(br.outputs['Color'], b.inputs['Base Color'])
+        b.inputs['Roughness'].default_value = 0.12
+    elif doku in ('saman', 'tahta', 'kumas'):
+        tc = t('ShaderNodeTexCoord'); nz = t('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = {'saman': 60.0, 'tahta': 6.0, 'kumas': 120.0}[doku]
+        nz.inputs['Detail'].default_value = 8.0
+        mp = t('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.0, 12.0) if doku == 'saman' else (1.0, 8.0, 1.0)
+        t.bag(tc.outputs['Object'], mp.inputs[0]); t.bag(mp.outputs[0], nz.inputs['Vector'])
+        cr = t('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (*[c * 0.6 for c in renk], 1); cr.color_ramp.elements[1].color = (*[min(1, c * 1.25) for c in renk], 1)
+        t.bag(nz.outputs['Fac'], cr.inputs['Fac']); t.bag(cr.outputs['Color'], b.inputs['Base Color'])
+    else:
+        b.inputs['Base Color'].default_value = (*renk, 1)
+    t.bag(b.outputs[0], t.out.inputs[0]); return mat
+
+
+def nesne_ekle(n, i=[0]):
+    """Sahnedeki eşya (kapak önerisindeki mekân ve aksesuarlar): tip kutu | silindir | kure | torus | model (public/sahne/model
+    ya da $KAPAK_MODEL/<ad>.glb, Poly Haven CC0). konum, boyut / r / derin, don [x,y,z derece], olcek, malzeme alanları;
+    'tekrar': {sayi, yay: [dx, dy, dz]} rastgele dağıtılmış kopyalar (ör. yerde mandalinalar, tepside simitler)."""
+    i[0] += 1; ad = 'nesne%d' % i[0]
+    tek = n.get('tekrar')
+    sayi = tek['sayi'] if tek else 1
+    mat = None if n['tip'] == 'model' else nesne_malzeme(n, ad)
+    for j in range(sayi):
+        k = Vector(n.get('konum', (0, 0, 0)))
+        if tek: k = k + Vector([R.uniform(-d, d) for d in tek.get('yay', (0.3, 0.3, 0.0))])
+        don = [math.radians(x) for x in n.get('don', (0, 0, 0))]
+        if tek and tek.get('donRastgele'): don[2] += R.uniform(0, 6.28)
+        if n['tip'] == 'kutu':
+            bpy.ops.mesh.primitive_cube_add(size=1, location=k, rotation=don); o = bpy.context.active_object; o.scale = n.get('boyut', (0.3, 0.3, 0.3))
+            if n.get('pah'): bv = o.modifiers.new('pah', 'BEVEL'); bv.width = n['pah']; bv.segments = 3
+        elif n['tip'] == 'silindir':
+            bpy.ops.mesh.primitive_cylinder_add(radius=n.get('r', 0.1), depth=n.get('derin', 0.3), location=k, rotation=don, vertices=n.get('kenar', 32)); o = bpy.context.active_object
+        elif n['tip'] == 'kure':
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=n.get('r', 0.05), location=k, rotation=don, segments=24, ring_count=12); o = bpy.context.active_object
+            if n.get('basik'): o.scale = n['basik']
+        elif n['tip'] == 'torus':
+            bpy.ops.mesh.primitive_torus_add(major_radius=n.get('r', 0.07), minor_radius=n.get('r2', 0.02), location=k, rotation=don); o = bpy.context.active_object
+        elif n['tip'] == 'model':
+            yol = os.path.join(os.environ.get('KAPAK_MODEL', ''), n['ad'], n['ad'] + '_1k.gltf')
+            if not os.path.exists(yol): yol = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'public', 'sahne', 'model', n['ad'] + '.glb')
+            once = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=yol)
+            for o in [o for o in bpy.data.objects if o not in once and o.parent is None]:
+                o.location = k; o.rotation_mode = 'XYZ'; o.rotation_euler = don; o.scale = (n.get('olcek', 1),) * 3
+                if n.get('renk'):
+                    for c in [o] + list(o.children_recursive):
+                        if c.type == 'MESH':
+                            for sl in c.material_slots: sl.material = nesne_malzeme(n, ad + 'm')
+            continue
+        else: continue
+        o.name = ad; o.data.materials.append(mat)
+        if n.get('yumusak', True):
+            for pg in o.data.polygons: pg.use_smooth = n['tip'] in ('kure', 'torus', 'silindir')
+        if n.get('golgesiz'): o.visible_shadow = False
+
 
 def silindir(ad, a, b, r, mat):
     a = Vector(a); b = Vector(b)
@@ -680,6 +791,7 @@ if SAHNE.get('zemin'): zemin_ekle(SAHNE['zemin'])
 if SAHNE.get('vinc'): vinc_ekle(SAHNE['vinc'])
 if SAHNE.get('pencere'): pencere_ekle(SAHNE['pencere'])
 for m in SAHNE.get('modeller', []): model_ekle(m)
+for n in SAHNE.get('nesneler', []): nesne_ekle(n)
 for i, p in enumerate(SAHNE.get('panolar', [])):   # parlak dikdörtgenler (vitrin, pencere ışığı, tabela) — bulanık arka plan
     o = kutu('pano%d' % i, p['boyut'], p['konum'], yayici('pano%d' % i, p['renk'], p.get('guc', 5)), (0, 0, math.radians(p.get('don', 0))))
     o.visible_shadow = False
