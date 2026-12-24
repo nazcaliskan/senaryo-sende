@@ -24,9 +24,90 @@ import { N } from '../_ortak.js';
 
 export const cast = {};
 
+// GÖREVLER VE MİNİ OYUNLAR: g2soguk soğuk açılış (satılık levhası) -> b0 · b4 -> g2sira duvardaki çerçeveler (sıra) -> b5
+//   b5 bölündü: g2ara dedenin çarşaflı odası (ara; kuzguncuk_oda plakası) -> b5b · b6 süreli karar (okey; varsayılan: görmemiş gibi yap)
+//   b7c -> g2arda bahçe kapısında Arda (uzun konuşma) -> b8. Uzun tek kişi konuşmaları anlatıcı satırlarıyla bölündü.
+//   Yeni bayraklar (sonraki bölümler kullanmaz): g2_arda_yaz / g2_arda_bekle / g2_arda_saka
 export const bolum2 = {
-  start: 'b0',
+  start: 'g2soguk',
+  onceki: [
+    ['Baban aile grubuna yanlış mesaj attı: ikramiye, fırın, “Gülten duymasın.”'],
+    ['Şafakta babanı Rıza Usta’nın fırınında, hamurun başında buldun.'],
+    ['Gece yarısı anneannenin sesli mesajı gruba düştü: “Evi bayramdan sonra gösterelim.”'],
+    ['Ege yedi yıl sonra Berlin’den dönüyor. Düğünde müzik onda.'],
+    ['Alaz’ın ilk fotoğrafını cüzdanına koydun.', 'polaroid_al']],
+  gorevler: [
+    { id: 'a2_ev', ad: 'Satılık levhası', alt: 'Anneannenin bahçe kapısında bir “Satılık” levhası. Bayram ziyareti, dünürler, bir eski arkadaş ve bir emlakçı.',
+      adimlar: [{ id: 'tabela', ad: 'Levhayı anneanneye sor' }, { id: 'oda', ad: 'Dedenin odasına bak' }, { id: 'arda', ad: 'Arda’nın arkasında dur' },
+        { id: 'anneanne', ad: 'Anneanneye “satma” de' }, { id: 'cemil', ad: 'Emlakçıyı alt kattan çıkar' }], gerek: 3,
+      odul: { guven: { selin: +1 }, not: 'Selin sana daha çok güveniyor · ipucu: Turgut Dayı emlakçıyı tanıyor.' } }],
   nodes: {
+    g2soguk: { set: 'kuzguncuk', soguk: true, lines: [
+      [N, 'Bir bahçe kapısı, bir mandal, bir levha. Kırmızı harflerle: SATILIK.'],
+      [N, 'Kapının ardında bir sedir, bir dikiş makinesi, beyaz çarşaflar altında kırk yıl.'],
+      [N, 'Birileri o çarşafları kaldırmak istiyor. Bayramdan sonra.'],
+      [N, 'Ama bu kapıdan girmeden önce bütün aile bir arada, bir kare fotoğrafa sığmak zorunda.']],
+      next: 'b0' },
+
+    // Mini oyun (sıra): duvardaki çerçeveler.
+    g2sira: { set: 'kuzguncuk', lines: [
+      [N, 'Anneannen çerçeveleri tek tek siliyor, sonra elini indiriyor. “Hangisi önce, hangisi sonra, karıştırdım” diyor. “Sen dizer misin?”']],
+      ipucu: 'Bu duvar bir aile ağacı gibi. Önce kökler, en son en küçük dal.',
+      oyun: { tur: 'sira', soru: 'Çerçeveleri yıllarına göre diz.', hata: 3, kartlar: [
+        'Anneannenle dedenin düğünü', 'Annenin bebeklik fotoğrafı', 'Annenle babanın nişanı', 'Selin’in ilk bisikleti', 'Arda’nın sünnet düğünü'],
+        sonucMetni: { dogru: 'Anneannen duvara bakıyor. “Hepsi burada” diyor. “Bir tek dedeniz yok. O hep fotoğrafı çekiyordu.”', yanlis: 'Arda’nın sünneti nişandan önce. Anneannen gülüyor: “Bu ailede her şey olur.”' } },
+      choices: [{ t: 'Çerçeveleri dizdin.', to: 'b5' }] },
+
+    // Mini oyun (ara): dedenin çarşaflı odası.
+    g2ara: { set: 'kuzguncuk_oda', lines: [
+      [N, 'Anneannen merdivenin dibinde soluklanıyor. “Bir dakika” diyor, “dizlerim.” Oda bir dakikalığına senin.'],
+      [N, 'Hayalet odası. Çocukken korkardın. Şimdi korktuğun şey başka: bu odanın bir daha hiç açılmayacak olması.']],
+      ipucu: 'Bu odaya kırk yıldır kimse girmedi. Girdiyse bir iz bırakmıştır.',
+      oyun: { tur: 'ara', soru: 'Dedenin odasında kırk yılın izleri. Neye bakıyorsun?', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'sandik', ad: 'Sandık', t: 'Sandığın kilidinin etrafında taze çizikler. Kırk yıl kimse girmediyse, bu çizikleri son günlerde kim attı?' },
+          { yer: 'afis', ad: 'Eski afiş', t: 'Kuzguncuk’ta bir yaz konserinin afişi. Köşesine iki bilet iliştirilmiş. İkisi de kesilmemiş. Gidilmemiş bir konser.' },
+          { yer: 'tablo', ad: 'Küçük tablo', t: 'Boğaz’da bir sandal. Camın tozunda yeni bir parmak izi. Biri bu tabloya yakın zamanda uzun uzun bakmış.' },
+          { yer: 'kilim', ad: 'Kilim', bos: true, t: 'Kilimin desenini ezbere biliyorsun. Çocukken üstünde oyuncak araba sürerdin; her kırmızı kare bir trafik ışığıydı.' },
+          { yer: 'kiris', ad: 'Tavan kirişi', bos: true, t: 'Kirişte bir örümcek ağı. Örümcek de kırk yıldır burada galiba. O da satılık mı?' },
+          { yer: 'zemin', ad: 'Ahşap zemin', bos: true, t: 'Bir tahta gıcırdıyor. Selin seni burada kilitlediğinde de bu tahta gıcırdamıştı.' }],
+        sonucMetni: { tamam: 'Çizikli bir kilit, gidilmemiş bir konser, tozda bir parmak izi. Bu oda uyumuyor. Bekliyor.', eksik: 'Anneannenin terlik sesi. Merdivenden iniyor. Odanın sırları çarşafların altında kalıyor.' } },
+      choices: [
+        { t: 'Odayı kolaçan ettin.', to: 'b5b', sonuc: 'tamam', adim: 'a2_ev.oda' },
+        { t: 'Odaya bir göz attın.', to: 'b5b' }] },
+
+    // Uzun, karşılıklı konuşma: ziyaret biterken bahçe kapısında Arda.
+    g2arda: { set: 'kuzguncuk', on: ['arda'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme! Bütün aile okudu. Anneannem bile okudu, gözlüğünü taktı.' }, { t: '(göz devir)', y: 0 }, { t: 'Hak ettin.', y: -1, ifade: 'kizgin', cevap: 'Kimse hak etmez. Defter bile hak etmez.' }] },
+      { satir: 9, secenekler: [{ t: 'Haklısın.', y: 1, cevap: 'Biliyorum. Haklı olmak da yoruyor.' }, { t: '(gülümse)', y: 0 }, { t: 'Abartma.', y: -1, cevap: 'Abartmıyorum. Anneannem okeyde bile saklıyor.' }] }],
+      lines: [
+      [N, 'Güneş Kuzguncuk’un çatılarına iniyor. Arda bahçe kapısının önünde, telefonuna bakıyor, bakmıyormuş gibi yapıyor.'],
+      ['arda', 'Bana bir iyilik yap. Bu bayramı unut.'],
+      [N, '“Hangi kısmını?” diyorsun. “Gruba attığın mesajı mı?”'],
+      ['arda', '“Bayramın kutlu olsun Defterim.” Aile grubuna. On dokuz yaşında bir adam. Kurtarılamam.'],
+      [N, 'Arda başını kapıya dayıyor. Kapı gıcırdıyor. Levhanın mandalı sallanıyor.'],
+      ['arda', 'Telefonda adı Defter diye kayıtlı. Annem ekrana baksa Defne görmesin diye. Defter masum bir kelime.'],
+      [N, '“Ne zamandır?” diyorsun.'],
+      ['arda', 'Sekiz ay. Kalorifer borusuna üç kere vuruyorum, balkona çıkıyor. Kayalar bilmiyor, bizimkiler bilmiyor.'],
+      [N, 'İkiniz de gülüyorsunuz. Arda gülerken telefonuna bakıyor. Ekranda küçük bir defter resmi.'],
+      ['arda', 'Saklamak yoruyor. Babam saklıyor, anneannem saklıyor, ben saklıyorum. Bu aile bir saklama şirketi.'],
+      [N, 'Ona bu yorgunluğun geçtiğini söylemiyorsun. Söylesen inanmaz.'],
+      ['arda', 'Ne yapayım? Söyleyeyim mi? Söylemezsem de ölmem herhalde. Ölür müyüm?']],
+      ipucu: 'Arda senden bir cevap değil, bir cesaret istiyor. Ne verirsen onunla gider.',
+      choices: [
+        { t: '“Söyle. Ama önce düğün geçsin.”', to: 'g2arda2', set: 'g2_arda_yaz' },
+        { t: '“Defne’yle birlikte karar verin. Tek başına değil.”', to: 'g2arda2', set: 'g2_arda_bekle' },
+        { t: '“Önce adını değiştir. Defter olmaz, Ajanda yap.”', to: 'g2arda2', set: 'g2_arda_saka' }] },
+
+    g2arda2: { set: 'kuzguncuk', on: ['arda'], lines: [
+      ['arda', 'Düğünden sonra. Doksan gün. Doksan gün daha boru çalacağım.', 'g2_arda_yaz'],
+      [N, 'Arda telefonunu cebine koyuyor. Yüzü biraz hafiflemiş. Bir tarih, bir sırrı taşınabilir yapıyor.', 'g2_arda_yaz'],
+      ['arda', 'Birlikte. Haklısın. O benden cesur zaten. Babasına bile kafa tutar.', 'g2_arda_bekle'],
+      [N, 'Arda bunu söylerken gülümsüyor. Bir insanın sevdiğinden bahsederken yüzünün nasıl değiştiğini ilk kez bu kadar yakından görüyorsun.', 'g2_arda_bekle'],
+      ['arda', 'Ajanda mı? Daha kötü. Annem ajandaları açar okur.', 'g2_arda_saka'],
+      [N, 'Arda kahkahayı basıyor. Bu bayramın ilk gerçek kahkahası belki.', 'g2_arda_saka'],
+      [N, 'İçeriden annenin sesi: “Çıkıyoruz! Ayakkabılar!” Arda kapıyı açıp levhanın altından geçiyor.']],
+      next: 'b8' },
     b0: { set: 'kuzguncuk', bolum: 'Bölüm 2 · Eşikte Yedi Yıl', on: ['anne', 'baba', 'selin'], lines: [
       [N, 'Bayramın ilk günü, öğleden sonra üç. Anneannenin bahçe kapısında kırmızı bir levha: Satılık.'],
       [N, 'Hoş geldin.'],
@@ -68,7 +149,7 @@ export const bolum2 = {
       ipucu: 'Bir levhayı sökmek kolaydır; neden asıldığını sormak zordur. Bugün bu evde kimin söz sahibi olduğunu ilk sen belirleyeceksin.',
       choices: [
         { t: 'Levhayı mandalından çıkar, katla ve cebine koy', to: 'b1', set: 'tabela_sok', toast: 'Mandal parmaklıkta kaldı.' },
-        { t: 'Dokunma. İçeride anneanneye sor.', to: 'b1', set: 'tabela_sor', guven: { selin: +1 }, toast: 'Selin başıyla onayladı.' },
+        { t: 'Dokunma. İçeride anneanneye sor.', to: 'b1', set: 'tabela_sor', adim: 'a2_ev.tabela', guven: { selin: +1 }, toast: 'Selin başıyla onayladı.' },
         { t: 'Turgut Dayı gelince ona sor', to: 'b1', set: 'dayi_sor', toast: 'Levha rüzgârda bir kez döndü.' }] },
 
     b1: { set: 'kuzguncuk', on: ['turgut', 'anneanne', 'anne'], lines: [
@@ -96,6 +177,7 @@ export const bolum2 = {
       ['turgut', 'Bayramınız kutlu olsun! Anne, elini öpeyim.'],
       ['turgut', 'Bu Cemil Bey. Arkadaşım.'],
       ['turgut', 'Bayram ziyaretine geldi. Sadece bayram ziyareti.'],
+      [N, 'Turgut bir an susuyor, sonra devam ediyor.'],
       ['turgut', 'Değil mi Cemil?'],
       [N, 'Cemil Bey anneannenin elini öpüyor, sonra başını kaldırıp saçaklara, pervazlara, merdivenlere bakıyor.'],
       [N, 'Bayram ziyaretine gelen biri tavana bakmaz. Tavana ancak metrekare hesaplayan biri bakar.'],
@@ -225,7 +307,7 @@ export const bolum2 = {
       ipucu: 'Kardeşinin sırrını bir yalanla örtebilirsin, kendi ağzından söylemesine izin verebilirsin ya da bütün aileye açabilirsin. Bu evde sırlar kimin elindeyse ona borçlanır.',
       choices: [
         { t: '“O mesajı ben yazdım. Arda’nın telefonundan. Şakaydı.”', to: 'b4', set: 'arda_kurtar', guven: { selin: -1 }, toast: 'Arda nefesini bıraktı.' },
-        { t: 'Arda’nın omzuna dokun: “Söyle. Ben arkandayım.”', to: 'b4', set: 'arda_kendi', guven: { selin: +1 }, toast: 'Arda bir adım öne çıktı.' },
+        { t: 'Arda’nın omzuna dokun: “Söyle. Ben arkandayım.”', to: 'b4', set: 'arda_kendi', adim: 'a2_ev.arda', guven: { selin: +1 }, toast: 'Arda bir adım öne çıktı.' },
         { t: '“Defne. Üst kattaki. Kemal Bey’in kızı.”', to: 'b4', set: 'arda_ifsa', toast: 'Babanın elinden çay bardağı kaydı.' }] },
 
     b4: { set: 'kuzguncuk', on: ['arda', 'baba', 'anne'], lines: [
@@ -269,7 +351,7 @@ export const bolum2 = {
       [N, 'Merdivenin dibindeki duvarda bir sıra fotoğraf asılı: annenin okul fotoğrafları, Turgut Dayı’nın askerliği, Selin’in bebekliği, seninki.'],
       [N, 'Arda’nınki yok, yer kalmamış. En küçük olmanın bedeli.'],
       [N, 'Anneannen her çerçevenin köşesine geçerken bir kere dokunuyor, sayar gibi.']],
-      next: 'b5' },
+      next: 'g2sira' },
 
     b5: { set: 'kuzguncuk_oda', on: ['anneanne'], lines: [
       [N, 'Alt kat. Tavan alçak, kepenkler yarı kapalı, içeri ince ışık çizgileri süzülüyor.'],
@@ -278,7 +360,10 @@ export const bolum2 = {
       [N, 'Bu odanın zamanına dokunmak istemiyorsun.'],
       [N, 'Burayı çocukken “hayalet odası” diye bilirdin.'],
       [N, 'Selin seni bir kere buraya beş dakikalığına kilitlemiş, sonra kapıyı kendisi ağlayarak açmıştı.'],
-      [N, 'O gün ikiniz de anneannenin sedirin altına sakladığı lokumları bulmuş, barışı onlarla imzalamıştınız.'],
+      [N, 'O gün ikiniz de anneannenin sedirin altına sakladığı lokumları bulmuş, barışı onlarla imzalamıştınız.']],
+      next: 'g2ara' },
+
+    b5b: { set: 'kuzguncuk_oda', on: ['anneanne'], lines: [
       ['anneanne', 'Dedenin odası. Kırk yıl önce çarşafları ben örttüm.'],
       ['anneanne', 'Bir kere de açmadım. Turgut açmak istiyor.'],
       ['anneanne', 'Emlakçı adam açmak istiyor. Bayramdan sonra açacaklar.'],
@@ -299,6 +384,7 @@ export const bolum2 = {
       ['anneanne', 'Bu evi deden bana yaptı. Bu merdivenleri de.'],
       ['anneanne', 'Ama merdivenleri yaparken benim yetmiş sekiz yaşına geleceğimi düşünmedi. Kim düşünür?'],
       ['anneanne', 'Şimdi sen söyle. Sen bu evde büyüdün.'],
+      [N, 'Anneanne bir nefes alıyor. Gözü sende.'],
       ['anneanne', 'Satayım mı?'],
       [N, 'Anneannen sedirin çarşafını kaldırıp oturuyor, sedirin yayı inliyor. Sana da yer gösteriyor, oturuyorsun.'],
       [N, 'Çarşafın altından eski bir kumaşın ve eski bir tütünün kokusu yükseliyor. Deden bu sedirde gazete okurmuş.'],
@@ -307,9 +393,9 @@ export const bolum2 = {
       [N, 'Burada, alt katta ise sadece sen ve anneannen varsınız. Ne diyorsun?']],
       ipucu: 'Anneannen bir cevap istiyor ama aslında bir yanında durmanı istiyor. Hangi cevabı verirsen ver, onu kimin yerine verdiğini düşün.',
       choices: [
-        { t: '“Satma anneanne. Merdivenleri biz çözeriz.”', to: 'b6', set: 'satma', guven: { selin: +1 }, toast: 'Anneannen çarşafı makinenin üstüne geri örttü.' },
+        { t: '“Satma anneanne. Merdivenleri biz çözeriz.”', to: 'b6', set: 'satma', adim: 'a2_ev.anneanne', guven: { selin: +1 }, toast: 'Anneannen çarşafı makinenin üstüne geri örttü.' },
         { t: '“Sen bilirsin anneanne. Ev senin.”', to: 'b6', set: 'sen_bilirsin', toast: 'Anneannen başını salladı. Bir şey bekliyordu.' },
-        { t: '“Satma. Gel bizimle yaşa.”', to: 'b6', set: 'bizimle_yasa', toast: 'Anneannen güldü. “Annen beni üç günde yer.”' }] },
+        { t: '“Satma. Gel bizimle yaşa.”', to: 'b6', set: 'bizimle_yasa', adim: 'a2_ev.anneanne', toast: 'Anneannen güldü. “Annen beni üç günde yer.”' }] },
 
     b6: { set: 'kuzguncuk', on: ['anneanne', 'turgut', 'baba'], lines: [
       [N, 'Anneannen çarşafı dikiş makinesinin üstüne geri örtüp kenarını iki kere düzeltiyor. “Biz” diyor.', 'satma'],
@@ -344,11 +430,12 @@ export const bolum2 = {
       [N, 'Turgut Dayı ortadan bir taş çekiyor. Ojeli taşın hemen yanındakini.'],
       [N, 'Anneannenin ayağı ayağına daha da sıkı basıyor. Sıradaki çekiş anneannenin ve ojeli taş, kırmızı yedi, yani okey, ona gelecek.'],
       [N, 'Bu el Turgut Dayı’ya güzel bir ders olabilir. Napıyosun?']],
+      sure: 8,
       ipucu: 'Bir hileye ortak olmak, onu yakalamak ya da görmezden gelmek. Bu masada kaybeden de kazanan da aynı aileden; ama kimin yanında oturduğun unutulmaz.',
       choices: [
         { t: 'Anneannenin kulağına eğil: “Sırada senin taşın var.”', to: 'b7', set: 'hile_ortak', toast: 'Anneannen gülümsemesini ıstakanın arkasına sakladı.' },
         { t: '“Anneanne, o taş işaretli.”', to: 'b7', set: 'hile_yakala', guven: { selin: -1 }, toast: 'Masada bir saniye sessizlik oldu.' },
-        { t: 'Hiçbir şey görmemiş gibi yap, bahçeye çık', to: 'b7', set: 'hile_sus', toast: 'Arkandan bir “Okey!” sesi yükseldi.' }] },
+        { t: 'Hiçbir şey görmemiş gibi yap, bahçeye çık', to: 'b7', set: 'hile_sus', varsayilan: true, toast: 'Arkandan bir “Okey!” sesi yükseldi.' }] },
 
     b7: { set: 'kuzguncuk', on: ['alaz', 'ege'], lines: [
       [N, 'Anneannen taşı çekiyor, ojeyi parmak ucuyla yokluyor, gülümsemesini ıstakanın arkasına saklıyor ve ıstakayı masaya vuruyor: “Okey!”', 'hile_ortak'],
@@ -377,6 +464,7 @@ export const bolum2 = {
       ['alaz', 'Bir de şu var: Selin Hanım’ın on dördüncü maddesi. Aile bireyleriyle duygusal ilişki yok.'],
       ['alaz', 'Ege de artık aile bireyi. Damadın kardeşi.'],
       ['alaz', 'Yani o da yasak. Bu düğünde ikimiz de yasaklıyız.'],
+      [N, 'Alaz sesini alçaltıyor.'],
       ['alaz', 'Güzel bir başlangıç.'],
       [N, 'Ekranda Ege sana bakmaya devam ediyor. Alaz da kadrajın dışından sana bakıyor.'],
       [N, 'İki bakışın arasında kalmak, bayram trafiğinde kalmaktan daha sıkışık. Ne diyorsun?']],
@@ -405,6 +493,7 @@ export const bolum2 = {
       ['turgut', 'Sen burada ne arıyorsun? Yok bir şey.'],
       ['turgut', 'Cemil Bey tuvaleti arıyordu. Değil mi Cemil?'],
       ['turgut', 'Tuvalet. Alt katta.'],
+      [N, 'Kimse araya girmiyor. Turgut sürdürüyor.'],
       ['turgut', 'Kırk yıldır kapalı tuvalet.'],
       [N, 'Cemil Bey telefonunu cebine sokuyor, sonra yeniden çıkarıyor. Fener hâlâ açık ve tavana vuruyor.'],
       [N, 'Köşede eski bir su lekesi beliriyor, bir harita gibi, bir ada gibi.'],
@@ -415,9 +504,9 @@ export const bolum2 = {
       [N, 'Napıyosun?']],
       ipucu: 'Bir evi satmak isteyenle o evde büyüyen aynı odada duruyor. Bu odayı kimin gözüyle göstereceğin, pazartesi sabahını değiştirir.',
       choices: [
-        { t: 'Kapıyı göster: “Tuvalet yukarıda. Buyurun.”', to: 'b8', set: 'cemil_engel', toast: 'Cemil Bey merdiveni tek seferde çıktı.' },
-        { t: 'Yukarı seslen: “Anneanne! Misafirin alt kata inmiş!”', to: 'b8', set: 'cemil_haber', guven: { selin: +1 }, toast: 'Yukarıda bir okey taşı yere düştü.' },
-        { t: 'Gezdir: “Tavan akıyor, fare de var, bir de hayalet. Dedem.”', to: 'b8', set: 'cemil_korkut', toast: 'Cemil Bey not almayı bıraktı.' }] },
+        { t: 'Kapıyı göster: “Tuvalet yukarıda. Buyurun.”', to: 'g2arda', set: 'cemil_engel', toast: 'Cemil Bey merdiveni tek seferde çıktı.' },
+        { t: 'Yukarı seslen: “Anneanne! Misafirin alt kata inmiş!”', to: 'g2arda', set: 'cemil_haber', adim: 'a2_ev.cemil', guven: { selin: +1 }, toast: 'Yukarıda bir okey taşı yere düştü.' },
+        { t: 'Gezdir: “Tavan akıyor, fare de var, bir de hayalet. Dedem.”', to: 'g2arda', set: 'cemil_korkut', adim: 'a2_ev.cemil', toast: 'Cemil Bey not almayı bıraktı.' }] },
 
     b8: { set: 'iskele', mood: 'gece', on: ['ege'], lines: [
       [N, 'Akşam oluyor, ziyaret bitiyor. Sevim Hanım canlı yayını kapatıyor.'],
@@ -457,6 +546,7 @@ export const bolum2 = {
       ['ege', 'O mesajı sana yazmıştım. Uçaktan önce.'],
       ['ege', 'Gitmemi ister misin, diye. Sen gördün.'],
       ['ege', 'Cevap vermedin. Ben de cevabı bu sandım.'],
+      [N, 'Ege elindeki şeyi bırakıp sana dönüyor.'],
       ['ege', 'Neden, hiç sormadım. Şimdi soruyorum.'],
       ['ege', 'Neden Görüldü?'],
       [N, 'O gece telefonunun ekranı gözünün önüne geliyor: mesaj, klavyenin üstünde bekleyen parmağın, yazıp sildiğin üç cümle.'],

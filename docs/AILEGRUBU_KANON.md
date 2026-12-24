@@ -331,3 +331,20 @@ Bulunan ve düzeltilenler:
   İkinci tur: 10 bölümün tamamında uzun satırlar cümle sınırından bölündü (bir satır en çok 2 kısa cümle, ~130 harf),
   noktalı virgüller noktaya çevrildi; "yalnızca"→"sadece", "kez"→"kere", "bu kez"→"bu sefer", karar soruları "Napıyosun?";
   genç karakterlerin diyaloğunda "Sağ ol", "di mi?", "Bi dakka". Kelime sayıları korunarak 4.000 üstünde kaldı.
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrıntı: docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar".
+- 1: soğuk açılış (şafakta fırının camı, babanın unlu kolları). Görev `a1_ari` (baba = babayi_ara / arda = arda_sir ya da koz_arda / salon / grup /
+  firin; ödül selin +1). a0 süreli karar (varsayılan sessize_al). a2c -> g1ara (ev plakası: balkon korkuluğunda un; perdenin arkasında tavla kutusunda
+  fırın anahtarı ve önlük) -> g1grup (aile grubu: bayram menüsü, "FIRIN YOK ARDA", babanın "Ekmek aldım") -> g1selin (kafenin kapısında Selin:
+  on dört maddelik fotoğrafçı listesi, "Herkes saklıyor bu ailede"; g1_selin_liste / _baba / _sus) -> a3. a2c, a3, a5, a7’deki uzun tek kişi
+  konuşmaları birer anlatıcı satırıyla bölündü.
+- 2: soğuk açılış (satılık levhası). Görev `a2_ev` (tabela = tabela_sor / oda / arda = arda_kendi / anneanne = satma ya da bizimle_yasa / cemil =
+  cemil_haber ya da cemil_korkut; ödül selin +1). b4 -> g2sira (duvardaki çerçeveler) -> b5; b5 bölündü: g2ara (kuzguncuk_oda: sandığın kilidinde taze
+  çizikler, gidilmemiş konserin iki bileti, tablonun tozunda parmak izi) -> b5b. b6 süreli karar (varsayılan hile_sus). b7c -> g2arda (bahçe kapısında
+  Arda: "Defterim" mesajı, sekiz aydır Defne, boruya üç vuruş, "bu aile bir saklama şirketi"; g2_arda_yaz / _bekle / _saka) -> b8.
+- 3: soğuk açılış (toplu iğneler, takılan fermuar). Görev `a3_prova` (selin = selin_sor / ozur = anne_ozur / atolye / yanindayim / grup; ödül selin +1).
+  c3b -> g3ara (atölye, apartman plakası: kaloriferin dibinde Selin’in yüzüğü, lambaderde Melahat Hanım’ın gözlüğü, fincan tabağında makas) ->
+  g3sevim (merdivende Sevim Hanım ve canlı yayın; Berlin’den hep izleyen ama yazmayan biri; "Kraliçeler bir kere affeder") -> c4.
+  c6 süreli karar (varsayılan uzak_izle). c8 bölündü: g3grup (düğün grubu, annenin özrü) -> c8b. 2. ve 3. bölümde dörtten uzun tek kişi
+  konuşmaları anlatıcı satırlarıyla bölündü.

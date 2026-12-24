@@ -27,9 +27,94 @@ import { N } from '../_ortak.js';
 
 export const cast = {};
 
+// GÖREVLER VE MİNİ OYUNLAR: g3soguk soğuk açılış (toplu iğneler) -> c0 · c3b -> g3ara atölyede kaybolanlar (ara; apartman plakası)
+//   -> g3sevim merdivende Sevim Hanım (uzun konuşma) -> c4 · c6 süreli karar (varsayılan: uzaktan izle)
+//   c8 bölündü: g3grup düğün grubu (sohbet) -> c8b. Uzun tek kişi konuşmaları anlatıcı satırlarıyla bölündü.
 export const bolum3 = {
-  start: 'c0',
+  start: 'g3soguk',
+  onceki: [
+    ['Anneannenin bahçe kapısında “Satılık” levhası vardı. Bayramdan sonra emlakçı gelecek.'],
+    ['Dedenin çarşaflı odasında sandığın kilidinde taze çizikler gördün.', 'gorev_a2_ev_oda'],
+    ['Anneanneye “Satma” dedin.', 'satma'],
+    ['Ege’yle iskelede konuştunuz. “Korktum” dedin.', 'ege_korktum'],
+    ['Arda sekiz aydır Defne’yle. Telefonda adı “Defter”.']],
+  gorevler: [
+    { id: 'a3_prova', ad: 'İğne iplik', alt: 'Gelinlik provası, dünür hanım, yanlış gruba giden bir sesli mesaj. Bu düğünü dikiş yerinden tutmak lazım.',
+      adimlar: [{ id: 'selin', ad: 'Selin’e ne istediğini sor' }, { id: 'ozur', ad: 'Annene özür diletmeyi dene' }, { id: 'atolye', ad: 'Atölyede kaybolanları bul' },
+        { id: 'yanindayim', ad: 'Selin’in yanında dur' }, { id: 'grup', ad: 'Düğün grubunu yatıştır' }], gerek: 3,
+      odul: { guven: { selin: +1 }, not: 'Selin sana daha çok güveniyor · ipucu: annen gece hamur yoğuruyorsa bir şey biliyordur.' } }],
   nodes: {
+    g3soguk: { set: 'apartman', soguk: true, lines: [
+      [N, 'Bir terzi atölyesi. Bir kadının ağzında on iki toplu iğne, elinde bir mezura.'],
+      [N, 'Beyaz bir gelinliğin fermuarı yarıda takılıyor. Kimse çekmeye cesaret edemiyor.'],
+      [N, 'Kapının dışında bir telefon çubuğu, ucunda canlı yayın. İki yüz on dört izleyici.'],
+      [N, 'Bu prova bir düğünü dikecek ya da söküp atacak. Ve herkes sana bakıyor.']],
+      next: 'c0' },
+
+    // Mini oyun (ara): atölyede kaybolanlar.
+    g3ara: { set: 'apartman', lines: [
+      [N, 'Prova dağılıyor. Melahat Hanım gözlüğünü arıyor, makasını arıyor. Selin parmağına bakıp donuyor: yüzük yok.'],
+      [N, 'Herkes aynı anda konuşuyor, kimse aramıyor. Arama işi sende.']],
+      ipucu: 'Bir terzinin evinde her şey yere düşer. Ama kayıp şeyler hep sıcak yerleri sever.',
+      oyun: { tur: 'ara', soru: 'Yüzük, gözlük, makas. Atölyede ara.', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'kalorifer', ad: 'Kaloriferin dibi', t: 'Kaloriferin dibinde parlayan bir şey. Selin’in yüzüğü. Fermuarla boğuşurken parmağından kaymış.' },
+          { yer: 'lambader', ad: 'Lambader', t: 'Melahat Hanım’ın gözlüğü lambaderin şapkasına asılı. Işığı ayarlarken takmış, sonra unutmuş.' },
+          { yer: 'fincan', ad: 'Yerdeki fincan', t: 'Fincanın tabağında makas. Melahat Hanım kahvesini makasla karıştırmış. Kimse sormasın.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Camdan Moda’nın çatıları. Bir martı sana bakıyor. Martının yüzüğü yok, derdi de yok.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halı toplu iğne dolu. Burada bir şey aramak, iğneyle kuyu kazmak gibi.' },
+          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Pencerenin üstünde ışık zinciri. Melahat Hanım yılbaşından kalma diyor. Hangi yılbaşı, söylemiyor.' }],
+        sonucMetni: { tamam: 'Yüzük Selin’in parmağında, gözlük Melahat Hanım’ın burnunda. Makası kimse istemiyor.', eksik: 'Yüzüğü Ege buluyor, kaloriferin dibinde. Selin teşekkür ediyor, sana bakmıyor.' } },
+      choices: [
+        { t: 'Kaybolanları buldun.', to: 'g3sevim', sonuc: 'tamam', adim: 'a3_prova.atolye' },
+        { t: 'Aramaya yardım ettin.', to: 'g3sevim' }] },
+
+    // Uzun, karşılıklı konuşma: merdivende Sevim Hanım.
+    g3sevim: { set: 'apartman', on: ['sevim'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme canım! İki yüz on dört kişi bekliyor.' }, { t: '(çubuğu tut)', y: 0 }, { t: 'Kapatın artık.', y: -1, ifade: 'kizgin', cevap: 'Kapatırsam ne kalır elimde canım?' }] },
+      { satir: 9, secenekler: [{ t: 'Söyler bir gün.', y: 1, cevap: 'İnşallah. Ben söyletmem ama. Beklerim.' }, { t: '(sus)', y: 0 }, { t: 'Siz de söylemiyorsunuz.', y: -1, cevap: 'Ben mi? Ben her gün canlı yayında söylüyorum. Kimse izlemiyor ama.' }] }],
+      lines: [
+      [N, 'Merdivende Sevim Hanım. Telefon çubuğunun ucunda kendi yüzü, ekranın köşesinde kalpler uçuşuyor.'],
+      ['sevim', 'Canım, şunu bir tutar mısın? Kolum koptu. Annen bana kraliçe dedi ya, kraliçenin de kolu yoruluyor.'],
+      [N, 'Çubuğu tutuyorsun. Ekranda sen de varsın artık. Biri yazıyor: “Bu kim?”'],
+      ['sevim', 'Gelinin kardeşi diyorum. Bak, “yakışıklı” yazdılar. Ya da “güzel”. Ben ikisini de okudum.'],
+      [N, '“Kaç kişi izliyor?” diye soruyorsun.'],
+      ['sevim', 'İki yüz on dört. Yarısı komşu, yarısı benim. Bir de Berlin’den biri. Hep izliyor, hiç yazmıyor.'],
+      [N, 'Berlin. Sevim Hanım bunu söylerken ekrana değil merdivenin başına bakıyor. Ege yukarıda, tepsiyle.'],
+      ['sevim', 'Yedi yıl canım. Yedi yıl her bayram canlı yayın açtım. Biri hep izledi. Bir kere bile yazmadı.'],
+      [N, 'Sesi bir an kırılıyor. Sonra ekrana dönüp gülümsüyor, kırık yerini yayına vermiyor.'],
+      ['sevim', 'Şimdi döndü. Ama hâlâ “anne seni özledim” demedi. Yüzüme bile bakmadan “Merhaba” dedi.'],
+      [N, 'Çubuk elinde ağırlaşıyor. Ekranda biri bir kalp gönderiyor. Berlin’den değil.'],
+      ['sevim', 'Neyse canım. Annene söyle, kraliçe affetti. Ama bir kere. Kraliçeler bir kere affeder.'],
+      [N, 'Sevim Hanım çubuğu geri alıp yayına el sallıyor. Kalpler uçuşuyor. Merdivenin başında Ege bir an duruyor, sonra iniyor. Duydu mu?']],
+      next: 'c4' },
+
+    // Mini oyun (sohbet): gece, düğün grubu.
+    g3grup: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Eve dönerken telefon titremeyi bırakmıyor. “Karaca ve Aydın Düğün” grubu. Sevim Hanım’ın kurduğu, annenin sesli mesajının patladığı grup.']],
+      ipucu: 'Bu grupta herkes birine cevap veriyor. Seninki köprü olabilir, kibrit de.',
+      oyun: { tur: 'sohbet', kim: 'selin', soru: 'Düğün grubu hâlâ yanıyor.', akis: [
+        ['sevim', 'Arkadaşlar bugünkü provanın fotoğraflarını yüklüyorum. Gelinimiz çok güzeldi.'],
+        ['anne', 'Teşekkürler Sevim Hanım. Elbise sizin seçtiğiniz kadar güzeldi.'],
+        ['selin', 'elbiseyi ben seçmedim ama tamam'],
+        { secenek: [
+          { t: 'Elbiseyi Selin seçti, Melahat Hanım dikti. Herkese teşekkürler.', y: 1, cevap: [['sevim', 'Tabii canım. Ben sadece fikir verdim.'], ['onur', 'Doğru efendim.']] },
+          { t: 'Anne, “sizin seçtiğiniz” ne demek?', y: -1, cevap: [['anne', 'kibarlık demek'], ['sevim', 'Anladım canım. Kibarlık.']] },
+          { t: 'Fotoğraflar harika!', y: 0, cevap: [['sevim', 'Canlı yayından aldım hepsini!']] }] },
+        ['onur', 'Efendim, ilk dans şarkısı için oylama açalım mı?'],
+        ['selin', 'onur hayır'],
+        { secenek: [
+          { t: 'Oylamayı sonra yaparız. Önce herkes bir uyusun.', y: 1, cevap: [['selin', 'teşekkür ederim'], ['onur', 'Haklısınız efendim. İyi geceler.']] },
+          { t: 'Açalım! Ben kemençeye oy veriyorum.', y: 0, cevap: [['anne', 'kemençe olmaz'], ['sevim', 'Kemençe çok güzel olur!']] },
+          { t: 'Onur Abi, biraz sessiz ol.', y: -1, cevap: [['onur', 'Peki efendim.']] }] },
+        ['anne', 'Sevim Hanım, sabahki mesaj için kusura bakmayın. Telefonum bozuk.'],
+        { secenek: [
+          { t: 'Annemin telefonu gerçekten bozuk Sevim Hanım.', y: 1, cevap: [['sevim', 'Bizim ailede de herkesin telefonu bozuk canım.'], ['sevim', 'Kraliçe affetti.']] },
+          { t: 'Bu aileyi telefonlar yönetiyor.', y: 0, cevap: [['selin', 'aynen'], ['anne', 'yönetici benim']] }] }],
+        sonucMetni: { iyi: 'Grup susuyor. Sevim Hanım bir taç emojisi gönderiyor. Annen görmezden geliyor. Barış bu.', orta: 'Grup sarma tariflerine dönüyor. Her savaş bir tarifle biter.', kotu: 'Annen çevrimdışı. Sevim Hanım canlı yayın açıyor. Başlık: “Bazı insanlar.”' } },
+      choices: [
+        { t: 'Düğün grubunu yatıştırdın.', to: 'c8b', sonuc: 'iyi', adim: 'a3_prova.grup' },
+        { t: 'Düğün grubunu sustu say.', to: 'c8b' }] },
     c0: { set: 'apartman', bolum: 'Bölüm 3 · İğne İplik', on: ['selin', 'sevim', 'anne'], lines: [
       [N, 'Bayramın ikinci günü, sabah on. Kapıyı açan kadının ağzında on iki toplu iğne var.'],
       [N, 'Hiçbirini düşürmeden “Hoş geldiniz” diyor. Sirk numarası resmen.'],
@@ -65,7 +150,7 @@ export const bolum3 = {
       ipucu: 'Bir gelinliğin kumaşı bir kez kesilir. Kimin sözünü dinleteceğini sen seçersen, bu odadaki herkes o sözü kimin söylediğini unutmaz.',
       choices: [
         { t: '“Sevim Hanım, çok güzel bir elbise. Ama bu Selin’in düğünü.”', to: 'c1', set: 'sevim_karsi', guven: { selin: +1 }, toast: 'Sevim Hanım dergiyi kapattı.' },
-        { t: 'Selin’e dön: “Sen ne istiyorsun abla?”', to: 'c1', set: 'selin_sor', guven: { selin: +1 }, toast: 'Selin aynada sana baktı.' },
+        { t: 'Selin’e dön: “Sen ne istiyorsun abla?”', to: 'c1', set: 'selin_sor', adim: 'a3_prova.selin', guven: { selin: +1 }, toast: 'Selin aynada sana baktı.' },
         { t: '“Sevim Hanım, telefonunuz yayında galiba!” de ve kapattır', to: 'c1', set: 'yayin_kapat', toast: 'Sevim Hanım telefonuna dalıp gitti.' }] },
 
     c1: { tel: { ad: 'Karaca ve Aydın Düğün 💍', tur: 'grup' }, set: 'apartman', on: ['sevim', 'anne', 'selin'], lines: [
@@ -107,7 +192,7 @@ export const bolum3 = {
       ipucu: 'Bir sesli mesaj geri alınamaz; ama nasıl anlaşılacağı değiştirilebilir. Bu krizi kimin üstüne yazdığın, iki ailenin ilk kez nasıl el sıkışacağını belirler.',
       choices: [
         { t: '“O benim sesim değil ama mesajı ben gönderdim. Annemin telefonundan. Yanlışlıkla.”', to: 'c2', set: 'mesaj_ben', toast: 'Annen sana bir kez gözlerini kırptı.' },
-        { t: 'Annene dön: “Anne. Bence özür dilemenin tam sırası.”', to: 'c2', set: 'anne_ozur', guven: { selin: +1 }, toast: 'Annen derin bir nefes aldı.' },
+        { t: 'Annene dön: “Anne. Bence özür dilemenin tam sırası.”', to: 'c2', set: 'anne_ozur', adim: 'a3_prova.ozur', guven: { selin: +1 }, toast: 'Annen derin bir nefes aldı.' },
         { t: '“Sevim Hanım, annem size kraliçe dedi. Bu bizim ailede en büyük iltifattır.”', to: 'c2', set: 'yorum_cevir', toast: 'Sevim Hanım’ın kaşları yukarı kalktı. İnmedi.' }] },
 
     c2: { set: 'apartman', on: ['sevim', 'anne', 'ege', 'alaz'], lines: [
@@ -177,12 +262,14 @@ export const bolum3 = {
       ['selin', 'Bi dakka. Sadece bir dakika.'],
       ['selin', 'Nefes alacağım. Tabloda bir satır var: Gelin nefes alır.'],
       ['selin', 'Saat on bir yirmi. Şu an on bir on sekiz.'],
+      [N, 'Selin sesini alçaltıyor.'],
       ['selin', 'İki dakika erkenim.'],
       [N, 'Yanına oturuyorsun. Yeşil elbise beyaz elbisenin yanında.'],
       [N, 'Melahat Hanım’ın aynasında iki kardeş, iki prova. Selin aynaya bakmıyor.'],
       ['selin', 'Ben Onur’u istiyorum. Onur’la evlenmek istiyorum.'],
       ['selin', 'Ama ben bu düğünü istemiyorum. Üç yüz kişi.'],
       ['selin', 'İki grup. Bir canlı yayın.'],
+      [N, 'Selin bir nefes alıyor. Gözü sende.'],
       ['selin', 'Bir dünür çubuğu. Bir fırın.'],
       ['selin', 'Bir satılık ev. Bir kardeşin sevgilisi.'],
       ['selin', 'Bir de...'],
@@ -196,6 +283,7 @@ export const bolum3 = {
       ['selin', 'Bazen düşünüyorum. Belediyeye gidip on dakikada evlensek.'],
       ['selin', 'İkimiz. İki şahit.'],
       ['selin', 'Sonra herkese bir mesaj atsak: evlendik, kusura bakmayın. Bir de bir pasta resmi.'],
+      [N, 'Selin bir an susuyor, sonra devam ediyor.'],
       ['selin', 'Sonra telefonları kapatsak.'],
       [N, 'Selin gelinliğin eteğini avucunda buruşturuyor. Melahat Hanım görse bayılır.'],
       [N, 'Sonra bırakıp avucuyla düzeltiyor, düzeltiyor.'],
@@ -208,7 +296,7 @@ export const bolum3 = {
       choices: [
         { t: '“Kaçalım mı? Pencereden. Ben arabayı çalıştırırım.”', to: 'c3b', set: 'kacis_saka', guven: { selin: +1 }, toast: 'Selin kahkahayı eline gömdü.' },
         { t: '“Küçült o zaman. Sen istemiyorsan kimse istemesin.”', to: 'c3b', set: 'kucuk_dugun', toast: 'Selin gözlerini açtı. Uzun uzun baktı.' },
-        { t: '“Ben yanındayım. Üç yüz kişinin ortasında da, belediyede de.”', to: 'c3b', set: 'yanindayim', guven: { selin: +1 }, toast: 'Selin başını omzuna koydu.' }] },
+        { t: '“Ben yanındayım. Üç yüz kişinin ortasında da, belediyede de.”', to: 'c3b', set: 'yanindayim', adim: 'a3_prova.yanindayim', guven: { selin: +1 }, toast: 'Selin başını omzuna koydu.' }] },
 
     c3b: { set: 'apartman', on: ['selin', 'anne'], lines: [
       [N, '“Kaçalım mı?” diyorsun. “Pencereden. Ben arabayı çalıştırırım.”', 'kacis_saka'],
@@ -239,9 +327,9 @@ export const bolum3 = {
       [N, 'Elinde annenin bel ölçüsü ve anneannenin parmağı duruyor. Napıyosun?']],
       ipucu: 'Eski bir kalıp üç kuşağın ölçüsünü taşıyor. Onu kime, ne zaman verdiğin, düğün gecesi bir sandığın açılıp açılmayacağını değiştirebilir.',
       choices: [
-        { t: 'Selin’e götür, hemen göster', to: 'c4', set: 'kalip_selin', guven: { selin: +1 }, toast: 'Selin kâğıdı iki eliyle tuttu.' },
-        { t: 'Sakla. Düğün sabahı sürpriz olsun.', to: 'c4', set: 'kalip_surpriz', toast: 'Kalıp çantanın en iç gözüne girdi.' },
-        { t: 'Annene ver: “Bu senin, anne.”', to: 'c4', set: 'kalip_anne', toast: 'Annen ıhlamur bardağını bıraktı.' }] },
+        { t: 'Selin’e götür, hemen göster', to: 'g3ara', set: 'kalip_selin', guven: { selin: +1 }, toast: 'Selin kâğıdı iki eliyle tuttu.' },
+        { t: 'Sakla. Düğün sabahı sürpriz olsun.', to: 'g3ara', set: 'kalip_surpriz', toast: 'Kalıp çantanın en iç gözüne girdi.' },
+        { t: 'Annene ver: “Bu senin, anne.”', to: 'g3ara', set: 'kalip_anne', toast: 'Annen ıhlamur bardağını bıraktı.' }] },
 
     c4: { set: 'kafe', on: ['alaz'], lines: [
       [N, 'Öğle oluyor, prova bitiyor.'],
@@ -312,6 +400,7 @@ export const bolum3 = {
       ['ege', 'Selin’in tablosunda bir satır daha varmış. Annem söyledi.'],
       ['ege', 'İlk dans şarkısı. Yanında senin adın yazıyormuş.'],
       ['ege', '“{ad} seçecek.” Ben de müziği çalacağım.'],
+      [N, 'Ege elindeki şeyi bırakıp sana dönüyor.'],
       ['ege', 'Yani... konuşmamız lazım. İş olarak.'],
       [N, 'Ege sandalyeyi çekip oturuyor ve Alaz’la göz göze geliyor. Alaz elini uzatıyor: “Alaz. Fotoğraf.”'],
       [N, 'Ege sıkıyor: “Ege. Ses.” El sıkışma çok, çok uzun sürüyor.'],
@@ -325,6 +414,7 @@ export const bolum3 = {
       ['alaz', 'Bir düğünün en önemli anı ilk danstır. Ben ışığı ayarlarım.'],
       ['alaz', 'Siz şarkıyı. Benim önerim: yavaş bir şey.'],
       ['alaz', 'Ama Karadeniz’den. Kemençe girsin araya.'],
+      [N, 'Kimse araya girmiyor. Alaz sürdürüyor.'],
       ['alaz', 'Herkes ağlasın, sonra horona kalksın. Duygu yönetimi.'],
       ['ege', 'İlk dans şarkısı bir hikâye anlatır. Kemençe hikâye anlatmaz, bağırır.'],
       ['ege', 'Benim önerim başka. Bir kaset vardı.'],
@@ -379,11 +469,12 @@ export const bolum3 = {
       [N, 'Baban hamuru tezgâha vuruyor ve hamur, bu sefer, kabarıyor. Baban sevinçle ellerini çırpıyor, un havalanıyor.'],
       [N, 'Karşı kaldırımda annen elini ağzına götürüyor. Gülüşünü mü tutuyor, ağlamasını mı, bilinmez.'],
       [N, 'Napıyosun?']],
+      sure: 8,
       ipucu: 'İki kişi otuz iki yıldır aynı evde ve şimdi bir sokağın iki yakasında. Aradaki yolu kim geçecek, sen mi, onlar mı?',
       choices: [
         { t: 'Annenin yanına git, filesini al: “Hadi anne. Un taşıyalım.”', to: 'c7', set: 'anne_yanina', guven: { selin: +1 }, toast: 'Annen önce irkildi. Sonra filenin sapını bıraktı.' },
         { t: 'Fırına gir, babana fısılda: “Karşı kaldırıma bak.”', to: 'c7', set: 'babaya_haber', toast: 'Babanın elleri unlu kaldı.' },
-        { t: 'Uzaktan izle. Bu onların sokağı.', to: 'c7', set: 'uzak_izle', toast: 'Annen bir adım attı. Sonra bir adım geri.' }] },
+        { t: 'Uzaktan izle. Bu onların sokağı.', to: 'c7', set: 'uzak_izle', varsayilan: true, toast: 'Annen bir adım attı. Sonra bir adım geri.' }] },
 
     c7: { set: 'sokak', mood: 'gece', on: ['arda', 'anne', 'baba'], lines: [
       [N, 'Annenin yanına gidiyorsun. Annen irkiliyor, seni görünce bir an yakalanmış bir çocuk gibi bakıyor.', 'anne_yanina'],
@@ -444,7 +535,10 @@ export const bolum3 = {
       [N, 'Kızını görüyor, Arda’yı görüyor, seni görüyor ve duruyor.', 'defne_tanis'],
       [N, 'Kemal Bey bir süre susuyor, sonra Defne’ye sadece “Eve” diyor. Defne gidiyor, ama giderken Arda’ya değil sana el sallıyor.', 'defne_tanis'],
       [N, 'Kemal Bey Arda’ya uzun uzun, sonra sana bakıyor: “Karacalar.” Bir soyadı, ama bir hüküm gibi.', 'defne_tanis'],
-      [N, 'Sonra yürüyüp gidiyor.', 'defne_tanis'],
+      [N, 'Sonra yürüyüp gidiyor.', 'defne_tanis']],
+      next: 'g3grup' },
+
+    c8b: { set: 'ev', mood: 'gece', on: ['arda'], lines: [
       [N, 'Gece, ev. Arda odasında.'],
       [N, 'Kapısındaki levha değişmiş: “Rahatsız etmeyin” silinmiş, altına bir şey yazılmış ve o da silinmiş.'],
       [N, 'Kalorifer borusundan ses gelmiyor. Bu gece boru, yas tutar gibi susuyor.'],

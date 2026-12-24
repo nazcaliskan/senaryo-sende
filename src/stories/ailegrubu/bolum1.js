@@ -22,9 +22,101 @@ import { N } from '../_ortak.js';
 
 export const cast = {};
 
+// GÖREVLER VE MİNİ OYUNLAR: g1soguk soğuk açılış (şafakta fırın) -> a0 · a0 süreli karar (varsayılan: sessize al)
+//   a2c -> g1ara salonda babanın izleri (ara; ev plakası) -> g1grup aile grubu (sohbet) -> g1selin Moda yokuşunda Selin (uzun konuşma) -> a3
+//   a2c, a5 ve a7'deki uzun tek kişi konuşmaları birer anlatıcı satırıyla bölündü.
+//   Yeni bayraklar (sonraki bölümler kullanmaz): g1_selin_liste / g1_selin_baba / g1_selin_sus
 export const bolum1 = {
-  start: 'a0',
+  start: 'g1soguk',
+  gorevler: [
+    { id: 'a1_ari', ad: 'Arife sırrı', alt: 'Baban aile grubuna yanlış mesaj attı: ikramiye, fırın, “Gülten duymasın.” Bayram doksan bir gün sonraki düğünden önce geldi.',
+      adimlar: [{ id: 'baba', ad: 'Önce babanı ara' }, { id: 'arda', ad: 'Arda’yı yanına çek' }, { id: 'salon', ad: 'Salonda babanın izlerini bul' },
+        { id: 'grup', ad: 'Aile grubunu idare et' }, { id: 'firin', ad: 'Fırında hamura gir' }], gerek: 3,
+      odul: { guven: { selin: +1 }, not: 'Selin sana daha çok güveniyor · ipucu: anneannenin mesajı yanlış kişiye gitti.' } }],
   nodes: {
+    g1soguk: { set: 'sokak', mood: 'safak', soguk: true, lines: [
+      [N, 'Şafak. Bir fırının buğulu camı. İçeride iki adam hamur yoğuruyor; biri iri, biri bıyıklı.'],
+      [N, 'Bıyıklı olanın kolları dirseğe kadar un. Bir yandan yoğuruyor, bir yandan gülüyor. Yıllardır böyle gülmedi.'],
+      [N, 'O bıyıklı adam senin baban. Ve evdekilere göre şu an yatağında uyuyor.'],
+      [N, 'Ama bunu öğrenmek için önce bir aile grubunu atlatman gerekecek.']],
+      next: 'a0' },
+
+    // Mini oyun (ara): çıkmadan önce salonda babanın izleri.
+    g1ara: { set: 'ev', lines: [
+      [N, 'Annen mutfakta telefonla meşgul, Arda odasına kapanmış. Kafeye çıkmadan önce salonda bir dakikan var.'],
+      [N, 'Baban “fırın diye bir şey yok” diyen bir evde yaşıyor. Ama bir şeyin olmadığını söylemek, izini silmeye yetmez.']],
+      ipucu: 'Un her şeye yapışır. Bir de saklanan şey hep perdenin arkasındadır.',
+      oyun: { tur: 'ara', soru: 'Babanın sırrı bu salonda nerede iz bırakmış?', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'korkuluk', ad: 'Balkon korkuluğu', t: 'Korkulukta beyaz bir leke. Parmakla değiyorsun: un. Baban sabah balkonda durmuş, ama baban sigara içmez.' },
+          { yer: 'perde', ad: 'Tül perde', t: 'Perdenin arkasında babanın tavla kutusu. İçinde zar yok, pul yok. Bir fırın anahtarı ve bir pamuklu önlük.' },
+          { yer: 'balkon_kapi', ad: 'Balkon kapısı', bos: true, t: 'Kapı gıcırdıyor. Annen bunu yirmi yıldır yağlatmak istiyor, baban yirmi yıldır “hafta sonu” diyor.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının ortasında Arda’nın eski bir lego parçası. Basmamak için bir hayat boyu eğitim aldın.' },
+          { yer: 'gunes', ad: 'Güneşli parke', bos: true, t: 'Güneş parkede bir şerit çiziyor. Annen bu şeride bayram için yeni bir halı istiyor. Bütçe yok.' }],
+        sonucMetni: { tamam: 'Un ve bir anahtar. Fırın diye bir şey yokmuş. Öyle mi?', eksik: 'Annen mutfaktan sesleniyor: “Kafeye geç kalma!” Salon sırrını saklıyor.' } },
+      choices: [
+        { t: 'Babanın izlerini buldun.', to: 'g1grup', sonuc: 'tamam', adim: 'a1_ari.salon' },
+        { t: 'Salona göz attın.', to: 'g1grup' }] },
+
+    // Mini oyun (sohbet): aile grubu. Herkes aynı anda yazıyor.
+    g1grup: { set: 'sokak', lines: [
+      [N, 'Moda yokuşunda telefon titremeyi bırakmıyor. Aile grubu. Bayram sabahı aile grubu bir savaş alanıdır.']],
+      ipucu: 'Grupta herkes birine cevap veriyor. Senin cevabın kime gittiğini herkes görüyor.',
+      oyun: { tur: 'sohbet', kim: 'selin', soru: 'Aile grubu yanıyor. Herkes fırını konuşuyor, kimse fırını konuşmuyor.', akis: [
+        ['anne', 'Arkadaşlar bayram menüsü kesinleşti. Sarma ben, börek Nurten, tatlı Selin.'],
+        ['selin', 'tatlı ben mi? düğün doksan bir gün sonra anne'],
+        ['arda', 'tatlıyı fırından alırız. fırını olan biri vardı galiba'],
+        { secenek: [
+          { t: 'Arda, sus.', y: 1, cevap: [['arda', 'sustum. ama fırın vardı'], ['anne', 'FIRIN YOK ARDA']] },
+          { t: 'Hangi fırın?', y: -1, cevap: [['anne', 'fırın yok'], ['anne', 'kimse fırın demesin artık bu grupta']] },
+          { t: 'Tatlıyı ben yaparım.', y: 0, cevap: [['selin', 'sen? sen en son bulgur pilavı yaktın'], ['anne', 'bulgur yanmaz. sen yaktın']] }] },
+        ['onur', 'Günaydın efendim. Ben de baklava getirebilirim.'],
+        ['selin', 'onur bu grupta efendim deme demiştim'],
+        { secenek: [
+          { t: 'Onur Abi, efendim güzel. Devam.', y: 1, cevap: [['onur', 'Teşekkür ederim efendim.']] },
+          { t: 'Baklavayı babam alsın.', y: -1, cevap: [['anne', 'baban yatıyor'], ['arda', 'yatıyor mu']] },
+          { t: 'Herkes sakin olsun.', y: 0, cevap: [['anne', 'herkes sakin. sen sakin ol']] }] },
+        ['baba', 'Günaydın. Ekmek aldım.'],
+        ['anne', 'nereden aldın nihat'],
+        { secenek: [
+          { t: 'Bakkaldan tabii. Herkes bilir.', y: 1, cevap: [['baba', 'evet. bakkaldan'], ['arda', 'bakkal bayramda kapalı ama']] },
+          { t: 'Baba, nereden aldın?', y: -1, cevap: [['baba', 'yoldan'], ['anne', 'yol ekmek satmaz nihat']] }] }],
+        sonucMetni: { iyi: 'Grup bir dakikalığına susuyor. Bu ailede bir dakika sessizlik bir mucizedir.', orta: 'Grup sarma ve börek konuşmaya dönüyor. Fırın sarmanın altında kayboluyor.', kotu: 'Annen sesli mesaj atıyor. Dört dakika. Dinlemiyorsun. Biliyorsun ne dediğini.' } },
+      choices: [
+        { t: 'Aile grubunu idare ettin.', to: 'g1selin', sonuc: 'iyi', adim: 'a1_ari.grup' },
+        { t: 'Aile grubundan sağ çıktın.', to: 'g1selin' }] },
+
+    // Uzun, karşılıklı konuşma: Moda yokuşunda Selin.
+    g1selin: { set: 'sokak', on: ['selin'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Gerçekten on dört madde.' }, { t: '(göz devir)', y: 0 }, { t: 'Abartma abla.', y: -1, ifade: 'saskin', cevap: 'Abartmıyorum. On dördüncü madde annem.' }] },
+      { satir: 9, secenekler: [{ t: 'Ben de.', y: 1, cevap: 'Bak. Kardeşiz. Belli oluyor.' }, { t: '(sus)', y: 0 }, { t: 'Babam yapmaz öyle şey.', y: -1, cevap: 'Babam ekmek de almaz. Bu sabah aldı.' }] }],
+      lines: [
+      [N, 'Kafenin kapısında Selin bekliyor. Elinde bir dosya, dosyanın içinde bir liste, listenin içinde bir hayat.'],
+      ['selin', 'Gecikmedin. İlk defa. Fırın lafı seni erken kaldırdı herhalde.'],
+      [N, '“Liste mi o?” diyorsun. Dosya kalın.'],
+      ['selin', 'Fotoğrafçı adayları. Ve sorular. On dört madde. Annem üç madde ekledi, ben dördünü sildim, o ikisini geri yazdı.'],
+      [N, 'Selin dosyayı koltuğunun altına sıkıştırıyor. Saçını tepeden toplamış, gözlerinin altında düğün planı var.'],
+      ['selin', 'Gruptaki mesajı gördün mü? Babamın?'],
+      [N, '“Herkes gördü” diyorsun. “Annem hariç herkes görmezden geliyor.”'],
+      ['selin', 'Annem görmezden gelmiyor. Annem basın açıklaması yaptı. Bu ikisi farklı.'],
+      [N, 'İkiniz de gülüyorsunuz. Sonra Selin gülmeyi bırakıyor, kafenin camındaki yansımasına bakıyor.'],
+      ['selin', 'Babam bir şey saklıyor. Ben de saklıyorum. Herkes saklıyor bu ailede. Düğünde hepsi patlayacak.'],
+      [N, '“Sen ne saklıyorsun?” diyorsun.'],
+      ['selin', 'Sorma. Önce fotoğrafçıyı seçelim. İçeri gir, kahveleri Onur alıyor. Yine efendim diyecek, uyarıyorum.']],
+      ipucu: 'Selin’in sırrı bugün çıkmayacak. Ama ona nasıl kapı açtığın, o kapının ne zaman açılacağını belirler.',
+      choices: [
+        { t: '“Listeni ver. Beş maddeyi ben okurum, sen nefes al.”', to: 'g1selin2', set: 'g1_selin_liste', guven: { selin: +1 } },
+        { t: '“Babamı ben hallederim. Sen düğününe bak.”', to: 'g1selin2', set: 'g1_selin_baba' },
+        { t: 'Bir şey deme. Kapıyı onun için aç.', to: 'g1selin2', set: 'g1_selin_sus' }] },
+
+    g1selin2: { set: 'sokak', on: ['selin'], lines: [
+      ['selin', 'Beş madde mi? On dördü de oku. Ben dinlemiyormuş gibi yaparım.', 'g1_selin_liste'],
+      [N, 'Dosyayı sana uzatıyor. İlk madde: “Fotoğrafçı annemle tartışmayacak.” İkinci madde: “Fotoğrafçı annemle hiç tartışmayacak.”', 'g1_selin_liste'],
+      ['selin', 'Sen mi? Sen babamın gözüne bakınca her şeyi söyleyen kişisin. Hallet bakalım.', 'g1_selin_baba'],
+      [N, 'Selin bunu söylerken gülümsüyor ama elini bir an omzuna koyuyor. Bu ailede teşekkür böyle edilir.', 'g1_selin_baba'],
+      [N, 'Kapıyı açıyorsun. Selin geçerken “Kibarlık mı bu, kaçış mı?” diye fısıldıyor. Cevap vermiyorsun. İkisi de.', 'g1_selin_sus'],
+      [N, 'Selin kapıdan giriyor. Arkasından sen. Kafe kahve ve düğün telaşı kokuyor.']],
+      next: 'a3' },
     a0: { tel: { ad: 'Karacalar Resmi 👨‍👩‍👧‍👦', tur: 'grup' }, set: 'ev', bolum: 'Bölüm 1 · Arife Mesajı', on: [], lines: [
       [N, 'Arife sabahı, yediyi on iki geçe. Telefon yastığın altında titriyor.'],
       [N, 'Bir daha, bir daha. Durmuyor abi.'],
@@ -56,10 +148,11 @@ export const bolum1 = {
       [N, 'Mutfaktan annenin sesi: “Kim kalktı? Telefonumu getirin, ellerim unlu!”'],
       [N, 'Telefon elinin altında. Ekran bir daha yanıyor.'],
       [N, 'Napıyosun?']],
+      sure: 10,
       ipucu: 'Bu sabah bir sırrın kimden önce kime ulaşacağını sen belirliyorsun. Kimin elinde olduğu, kahvaltıda kimin susacağını değiştirir.',
       choices: [
-        { t: 'Bildirimleri sessize al, telefonu ekranı aşağı bakacak şekilde bırak', to: 'a1', set: 'sessize_al', toast: 'Ekran karardı. Şimdilik.' },
-        { t: 'Önce babanı ara', to: 'a1', set: 'babayi_ara', toast: 'Baban ikinci çalışta açtı. Arkada bir fırın sesi vardı.' },
+        { t: 'Bildirimleri sessize al, telefonu ekranı aşağı bakacak şekilde bırak', to: 'a1', set: 'sessize_al', varsayilan: true, toast: 'Ekran karardı. Şimdilik.' },
+        { t: 'Önce babanı ara', to: 'a1', set: 'babayi_ara', adim: 'a1_ari.baba', toast: 'Baban ikinci çalışta açtı. Arkada bir fırın sesi vardı.' },
         { t: 'Telefonu mutfağa götür, annene göster', to: 'a1', set: 'anneye_goster', guven: { selin: -1 }, toast: 'Oklava yere düştü.' }] },
 
     a1: { set: 'ev', on: ['anne', 'selin', 'onur'], lines: [
@@ -196,9 +289,9 @@ export const bolum1 = {
       [N, 'Kedinin adı Defter değildi. Napıyosun?']],
       ipucu: 'Kardeşinin sırrını ister ondan duyarsın, ister bilmezden gelirsin, ister bir gün kullanmak üzere cebine koyarsın. Bu evde her sır bir gün birine lazım olur.',
       choices: [
-        { t: '“Söylemem. Defter kim?”', to: 'a2b', set: 'arda_sir', toast: 'Arda kapıyı kilitledi.' },
+        { t: '“Söylemem. Defter kim?”', to: 'a2b', set: 'arda_sir', adim: 'a1_ari.arda', toast: 'Arda kapıyı kilitledi.' },
         { t: 'Sorma. “Ders notların bol olsun” de ve çık.', to: 'a2b', set: 'arda_sus', toast: 'Arda arkandan bir şey söyleyecekti, demedi.' },
-        { t: '“Kahvaltıda seni kurtarmadım ama şimdi kurtarırım. Bir şartla: borçlusun.”', to: 'a2b', set: 'koz_arda', toast: 'Arda telefonu yastığın altına soktu.' }] },
+        { t: '“Kahvaltıda seni kurtarmadım ama şimdi kurtarırım. Bir şartla: borçlusun.”', to: 'a2b', set: 'koz_arda', adim: 'a1_ari.arda', toast: 'Arda telefonu yastığın altına soktu.' }] },
 
     a2b: { set: 'oda', on: ['arda'], lines: [
       [N, 'Arda önce kapıyı kilitliyor, sonra perdeyi çekiyor, sonra da üst kat duvarın içinde oturup dinliyormuş gibi sesini alçaltıyor.', 'arda_sir'],
@@ -230,6 +323,7 @@ export const bolum1 = {
       ['anne', 'Herkese günaydın. Bayramınız şimdiden mübarek olsun.'],
       ['anne', 'Sabahki mesajla ilgili bir açıklama yapmak istiyorum. Nihat’ın telefonu bozuk.'],
       ['anne', 'Kendi kendine yazıyor. Fırın diye bir şey yok.'],
+      [N, 'Grupta Arda’nın adının altında “yazıyor” beliriyor, sonra kayboluyor. Arda bu sefer akıllı davranıyor.'],
       ['anne', 'Ekmeği biz bakkaldan alırız, herkes bilir.'],
       [N, 'Annen kaydı bırakmıyor, dördüncü dakikaya giriyor.'],
       [N, 'Sıra önce bayram menüsüne, sonra Nurten Teyze’nin geçen yılki sarmasının fazla limonlu olduğuna, en sonunda da Selin’in düğününe geliyor.'],
@@ -251,7 +345,7 @@ export const bolum1 = {
       [N, 'Aşağıdan iki kısa, bir uzun korna geliyor. Selin kornayı bile tabloya göre çalar.'],
       [N, 'Annen pencereden el sallayıp mutfağa koşuyor ve yağlı kâğıda sarılmış iki kurabiyeyle dönüyor: “Yolda yersiniz.”'],
       [N, 'Kimse yolda kurabiye yemez, ama herkes alır.']],
-      next: 'a3' },
+      next: 'g1ara' },
 
     a3: { set: 'kafe', on: ['selin', 'onur'], lines: [
       [N, 'Moda’da, bir ara sokakta küçük bir kafe: tuğla duvar, ahşap tezgâh, tavandan sarkan ampuller. Arife olduğu için yarı boş.'],
@@ -293,6 +387,7 @@ export const bolum1 = {
       [N, 'Flaş patlıyor, makine vızıldayıp bir kâğıt tükürüyor ve Alaz kâğıdı sallaya sallaya Selin’e uzatıyor.'],
       ['alaz', 'Bakın. Henüz bir şey yok.'],
       ['alaz', 'Bekleyin. Gelin hanım ortaya çıkıyor.'],
+      [N, 'Fotoğrafta Selin yavaş yavaş beliriyor. Kaşları çatık, dosya kolunun altında.'],
       ['alaz', 'Ve gelin hanım hiç gülmüyor. Ben güldürürüm.'],
       ['alaz', 'Tarifem bu.'],
       [N, 'Kâğıdın üstünde yavaş yavaş Selin beliriyor: kaşları çatık, kalem kapağı ağzında, tam bir denetim raporu gibi.'],
@@ -370,6 +465,7 @@ export const bolum1 = {
       [N, 'Kahveleri dağıtırken, hava durumunu okuyan bir spiker sakinliğiyle, bir cümle söylüyor.'],
       ['onur', 'Bu arada efendim, iyi haber. Kardeşim Ege dönüyor.'],
       ['onur', 'Berlin’den. Yarın sabah iniyor.'],
+      [N, 'Selin’in kaşığı fincanın kenarında duruyor. Bir şey diyecek, demiyor.'],
       ['onur', 'Düğünde müzik onda. Biliyorsunuz değil mi, Ege’yi?'],
       ['onur', 'Sizinle aynı lisedeydi, değil mi? Ege hiç anlatmaz efendim.'],
       ['onur', 'Hiçbir şey anlatmaz.'],
@@ -461,6 +557,7 @@ export const bolum1 = {
       ['anneanne', 'Cemil Bey oğlum. Emlakçı Cemil Bey, sen misin?'],
       ['anneanne', 'Evi bayramdan sonra gösterelim. Pazartesi.'],
       ['anneanne', 'Ama çocuklar bilmesin. Bayramdan sonra söylerim.'],
+      [N, 'Arkada televizyon bir yarışmaya geçiyor. Biri bir milyonu kazanıyor, anneannen sesini alçaltıyor.'],
       ['anneanne', 'Benim gözüm artık o merdivenleri görmüyor oğlum. Bir de Turgut sıkıştırıyor.'],
       ['anneanne', 'Tamam mı? Tamam.'],
       ['anneanne', 'Allaha emanet.'],
@@ -523,7 +620,7 @@ export const bolum1 = {
       [N, 'Sonra fırının ışığı camda parlıyor ve seni görüp görmediğini anlayamıyorsun. Napıyosun?']],
       ipucu: 'Babanın en gizli yerine geldin. Oraya girmek bir şey, oradan bir şey alıp çıkmak başka bir şey. Bu fırın seni hatırlayacak.',
       choices: [
-        { t: 'Kapıyı aç, içeri gir: “Hamuru ben de yoğurayım mı?”', to: 'a8c', set: 'firin', toast: 'Rıza Usta sana bir önlük attı.' },
+        { t: 'Kapıyı aç, içeri gir: “Hamuru ben de yoğurayım mı?”', to: 'a8c', set: 'firin', adim: 'a1_ari.firin', toast: 'Rıza Usta sana bir önlük attı.' },
         { t: 'İçeri gir ama hesap sor: “İkramiye nerede baba?”', to: 'a8c', set: 'baba_kizgin', guven: { selin: +1 }, toast: 'Babanın elinden hamur düştü.' },
         { t: 'Hiçbir şey yapma. Geri dön, sırrı onunla bırak.', to: 'a8c', set: 'firin_sir', toast: 'Fırının ışığı sırtında kaldı.' }] },
 
@@ -564,7 +661,7 @@ export const bolum1 = {
       [N, 'Napıyosun?']],
       ipucu: 'Babanın en gizli yerine seni o getirdi. Hamura el atmak bir şey, hesap sormak başka bir şey. Bu fırın seni hatırlayacak.',
       choices: [
-        { t: 'Kollarını sıva: “Hamuru ben de yoğurayım.”', to: 'a8c', set: 'firin', toast: 'Rıza Usta sana bir önlük attı.' },
+        { t: 'Kollarını sıva: “Hamuru ben de yoğurayım.”', to: 'a8c', set: 'firin', adim: 'a1_ari.firin', toast: 'Rıza Usta sana bir önlük attı.' },
         { t: '“Önce söyle: ikramiye nerede baba?”', to: 'a8c', set: 'baba_kizgin', guven: { selin: +1 }, toast: 'Babanın elinden hamur düştü.' },
         { t: '“Bu senin fırının baba. Ben sadece izleyeyim.”', to: 'a8c', set: 'firin_sir', toast: 'Baban başını salladı. Biraz bozuldu.' }] },
 
