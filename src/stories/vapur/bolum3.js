@@ -32,9 +32,111 @@ export const cast = {
   komiser: { ad: 'Komiser Feride Aksoy', renk: 0x1f2f55, sac: 0x2a1c14, ek: ['sapka', 'topuz'] }
 };
 
+// GÖREVLER VE MİNİ OYUNLAR: v3soguk soğuk açılış (şafakta Kadıköy, mavi ışıklar) -> c1
+//   c1 (son iki satırı v3kapi’ya taşındı) -> v3mesaj kilitli odada Metin’le yazışma (sohbet) -> v3kapi -> c1m / c1k
+//   c2a / c2b / c2c -> v3ara salona dönmeden güvertede son tur (ara; vapur_guverte plakası) -> c2d
+//   c4 süreli karar (varsayılan: gitme) · c4a / c4b -> v3bora büfede Bora’yla son çay (uzun konuşma) -> v3bora2 -> c4c
+//   Yeni bayraklar (sonraki bölümler kullanmaz): v3_bora_yaz / v3_bora_cay / v3_bora_sus
 export const bolum3 = {
-  start: 'c1',
+  start: 'v3soguk',
+  onceki: [
+    ['Ece’yi cankurtaran sandalında buldun. Karanlıkta bergamot kokan birine çarpmış.', 'ece_sakladin'],
+    ['Ece’yi sandalda buldun ve Kaptan’a seslendin.', 'ece_teslim'],
+    ['Nazlı’nın verdiği ajanda sayfasıyla Ece’yi herkesin önünde suçladın.', 'ece_suclandi'],
+    ['Cemal’in telefonu senin montunun cebinden çıktı.'],
+    ['Mesajın ayrıntısında gördün: Planlandı, 23.31.', 'telefona_baktin'],
+    ['Seni mürettebat odasına kilitlediler. Kapının altından bir not: “Sen değilsin; biliyorum.”']],
+  gorevler: [
+    { id: 'v3_kalas', ad: 'Kalas inmeden', alt: 'Yirmi dakika sonra Kadıköy. Polis iskelede. O kalas inince herkes kendi hikâyesini anlatacak.',
+      adimlar: [{ id: 'metin', ad: 'Kilitli odadan Metin’le yazış' }, { id: 'son', ad: 'Son bir delil topla' }, { id: 'guverte', ad: 'Güvertede son tur' },
+        { id: 'soru', ad: 'Salonda doğru soruyu sor' }, { id: 'komiser', ad: 'Komiser’e saatleri anlat' }], gerek: 3,
+      odul: { guven: { metin: +1 }, not: 'Metin sana daha çok güveniyor · ipucu: zamanlanmış bir mesaj, onu zamanlayanı o saatte başka bir yerde gösterir.' } }],
   nodes: {
+    v3soguk: { set: 'iskele', mood: 'safak', soguk: true, lines: [
+      [N, 'Şafak. Kadıköy iskelesinde mavi ışıklar dönüyor. Bir ambulansın kapısı açık, kimseyi beklemiyor artık.'],
+      [N, 'Islak kalasta yedi çift ayak izi. Altısı karaya çıkıyor.'],
+      [N, 'Birisi bir zarftan söz ediyor. Mühürlü, senin için bırakılmış. Elin titriyor mu, soğuktan mı, anlamıyorsun.'],
+      [N, 'Bundan kırk dakika önce bir odaya kilitliydin. Ve o odanın kapısını kimin açacağını bilmiyordun.']],
+      next: 'c1' },
+
+    // Mini oyun (sohbet): kilitli odada telefon çekmeye başlıyor.
+    v3mesaj: { set: 'oda', mood: 'gece', lines: [
+      [N, 'Lombozdan Kadıköy’ün ışıkları görünüyor. Telefonunda bir çentik beliriyor, sonra iki. Sonra bir titreşim.']],
+      ipucu: 'Kilitli bir kapının ardında tek bağlantın bu ekran. Kime ne kadar güvendiğini yazdıkların gösterir.',
+      oyun: { tur: 'sohbet', kim: 'metin', soru: 'Bilinmeyen bir numara yazıyor.', akis: [
+        ['metin', 'motor kalktı. yirmi dk kadıköy'],
+        ['metin', 'ben metin bu arada. numaranı kemal abiden aldım. kartvizitin çay ocağında kalmış'],
+        { secenek: [
+          { t: 'Beni buradan çıkar.', y: 0, cevap: [['metin', 'çalışıyorum. kaptan anahtarı cebinde taşıyor'], ['metin', 'kırk yıldır aynı cepte. ayıp olmasın diye soramıyorum']] },
+          { t: 'Kartvizitim çay ocağında mı? Rezalet.', y: 1, cevap: [['metin', 'kemal abi bardak altlığı yaptı onu'], ['metin', 'kıyı haber. altlık olarak iyi iş görüyor']] },
+          { t: 'Kemal Usta numaramı mı dağıtıyor?', y: -1, cevap: [['metin', 'bir tek bana verdi'], ['metin', 'yani umarım']] }] },
+        ['metin', 'kapının altından bir şey geldi mi sana'],
+        { secenek: [
+          { t: 'Geldi. “Sen değilsin; biliyorum.” Sen mi yazdın?', y: 1, cevap: [['metin', 'ben yazmadım. benim yazım bu kadar düzgün olmaz'], ['metin', 'kemal abi şahit. sipariş defterini okuyamıyor']] },
+          { t: 'Geldi. Kim yazdı bilmiyorum.', y: 0, cevap: [['metin', 'bilmem. ben bütün gece aşağıdaydım'], ['metin', 'ama kim yazdıysa senin kapına kadar gelmiş. bunu düşün']] },
+          { t: 'Sana ne?', y: -1, cevap: [['metin', 'haklısın. bana ne. ben motora bakayım']] }] },
+        ['metin', 'tamam. yirmi dakika. biri gelecek o kapıya'],
+        { secenek: [
+          { t: 'Kalasta görüşürüz. Kaçma.', y: 1, cevap: [['metin', 'makinist kaçmaz. vapur kaçar']] },
+          { t: 'Bekliyorum.', y: 0 }] }],
+        sonucMetni: { iyi: 'Ekranda son mesaj: “makinist kaçmaz.” Gülüyorsun. Kilitli bir odada, bu gece ikinci kez.', orta: 'Ekran kararıyor. Motorun nabzı ayaklarının altında.', kotu: 'Mesaj gelmiyor artık. Lombozdan yalnızca ışıklar.' } },
+      choices: [
+        { t: 'Metin’le yazıştın.', to: 'v3kapi', sonuc: 'iyi', adim: 'v3_kalas.metin' },
+        { t: 'Telefonu cebine koydun.', to: 'v3kapi' }] },
+
+    v3kapi: { set: 'oda', mood: 'gergin', lines: [
+      [N, 'Kilitte bir anahtar dönüyor, bir kez.'],
+      [N, 'İki kez. Kapı açılıyor.']],
+      route: [['metin>=3', 'c1m'], ['', 'c1k']] },
+
+    // Mini oyun (ara): salona dönmeden güvertede son tur.
+    v3ara: { set: 'vapur_guverte', mood: 'gece', lines: [
+      [N, 'Salona dönmeden önce güverte. Rüzgâr dinmiş, yağmur inceliyor. Bu gece olan her şey bu tahtaların üstünden geçti.']],
+      ipucu: 'Yağmur çok şeyi siler ama her şeyi değil. Sürgülü kapıya ve çevresine bak.',
+      oyun: { tur: 'ara', soru: 'Güvertede yağmurun silemediği ne kaldı?', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'guverte', ad: 'Islak güverte', t: 'Tahtalarda ince bir topuğun izleri, sürgülü kapıdan kıç taraftaki sandallara. Biri buradan koşmuş.' },
+          { yer: 'bank', ad: 'Bank', t: 'Bankın altında üç izmarit, üçünde de ruj. Biri iki sigara içtim demişti. Üçüncüyü rüzgâr içmiş.' },
+          { yer: 'sol_pencere', ad: 'Kamara penceresi', t: 'Sürgülü kapının rayında ıslak, beyaz bir kâğıt parçası. Peçete. Hamur olmuş ama hâlâ katlı.' },
+          { yer: 'baca', ad: 'Baca', bos: true, t: 'Bacanın dibinde Fikret, sıcağı bulmuş. Bu gece en akıllı yolcu yine o.' },
+          { yer: 'sag_pencere', ad: 'Sağdaki pencere', bos: true, t: 'Salonun penceresinde herkes birbirine bakıyor. Senin camdaki yansımana kimse bakmıyor.' }],
+        sonucMetni: { tamam: 'Bir topuk izi, üç izmarit, katlı bir peçete. Güverte bu gece kimin geçtiğini unutmamış.', eksik: 'Köşkten Kaptan’ın sesi geliyor. Turu yarıda bırakıyorsun.' } },
+      choices: [
+        { t: 'Güvertede son turu attın.', to: 'c2d', sonuc: 'tamam', adim: 'v3_kalas.guverte' },
+        { t: 'Güverteye şöyle bir baktın.', to: 'c2d' }] },
+
+    // Uzun, karşılıklı konuşma: yanaşmadan önce büfede Bora.
+    v3bora: { set: 'vapur', mood: 'gece', on: ['bora'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Bu sene ilk defa bir şey biliyorum.' }, { t: '(çayı al)', y: 0 }, { t: 'Ciddi misin?', y: -1, ifade: 'saskin', cevap: 'Hayatımda hiç bu kadar ciddi olmadım. Korkutucu.' }] },
+      { satir: 9, secenekler: [{ t: 'Yazmam.', y: 1, cevap: 'Yalancı. Ama tatlı yalancı.' }, { t: '(sus)', y: 0 }, { t: 'Yazarım tabii.', y: -1, cevap: 'Tamam. En azından adımı doğru yaz. İki o, bir a.' }] }],
+      lines: [
+      [N, 'Büfeye dönüyorsun. Bora tezgâha dirseklerini dayamış, önünde iki çay. Birini sana itiyor.'],
+      ['bora', 'Kemal Usta yine duymazdan geldi. Ben de kendim koydum. Hayatımda ilk kez kendi çayımı koydum.'],
+      [N, '“Nasıl oldu?” diyorsun.'],
+      ['bora', 'Kötü. Şeker nerede, bilmiyorum. Bardak nerede, bilmiyorum. Otuz bir yaşındayım.'],
+      [N, 'Çayın rengi açık, neredeyse sarı. Yine de içiyorsun. Bora bunu görüyor, bir şey demiyor ama omuzları biraz iniyor.'],
+      ['bora', 'Kalas inince polis bana soracak. Borcu, vasiyeti, kapıyı. Ben de anlatacağım. Sıkıcı bir adamın sıkıcı borçları.'],
+      [N, '“Sıkıcı mı?” diyorsun. “Bahis sitesinden kırmızı bildirim geliyordu.”'],
+      ['bora', 'Gördün demek. Babam da görmüştü. Bana “büyük harfle” kızdı. Hep büyük harf.'],
+      [N, 'Matarası yok artık. Eli yine de cebine gidiyor, boş dönüyor.'],
+      ['bora', 'Yazının sonunda benim adım geçecek mi? “Bora Ulubay, otuz bir, borçlu, babasız.”'],
+      [N, 'Camın dışında Kadıköy’ün ışıkları büyüyor. Haydarpaşa’nın saat kulesi seçiliyor.'],
+      ['bora', 'Söyle bakalım, gazeteci. Ben bu hikâyede kimim?']],
+      ipucu: 'Bora ilk kez birine bir şey soruyor. Cevabın, polis gelince kimin yanında duracağını değiştirebilir.',
+      choices: [
+        { t: '“Babasının çayını kendisi koymayı öğrenen adam. Yazarım bunu.”', to: 'v3bora2', set: 'v3_bora_yaz' },
+        { t: '“Bilmem. Ama bir çay borçlusun. Bu berbattı.”', to: 'v3bora2', set: 'v3_bora_cay' },
+        { t: 'Bir şey deme. Bardağını onunkine tokuştur.', to: 'v3bora2', set: 'v3_bora_sus' }] },
+
+    v3bora2: { set: 'vapur', mood: 'gece', on: ['bora'], lines: [
+      ['bora', 'Yazarsın, değil mi? Annem okur. Annem her şeyi okur, sonra hiçbir şey demez.', 'v3_bora_yaz'],
+      [N, 'Bora başını eğiyor, çayını bitiriyor. Bardağı tezgâha ters çeviriyor, Kemal Usta’dan görmüş gibi.', 'v3_bora_yaz'],
+      ['bora', 'Berbattı, değil mi? Biliyorum. Bir dahakine şekeri bulurum. Söz.', 'v3_bora_cay'],
+      [N, 'Kemal Usta tezgâhın arkasından bir şeker kutusunu sessizce Bora’nın önüne itiyor. Bora şaşırıyor. Kemal Usta yine bakmıyor.', 'v3_bora_cay'],
+      [N, 'Bardaklar tokuşuyor. Bora gülüyor, sesi bu sefer kuru değil.', 'v3_bora_sus'],
+      ['bora', 'Şerefe. Neye, bilmiyorum. Kadıköy’e.', 'v3_bora_sus'],
+      [N, 'Vapur yavaşlıyor. Salonun öbür ucunda biri ayağa kalkıyor.']],
+      next: 'c4c' },
     // ---------- Mürettebat odası ----------
     c1: { set: 'oda', bolum: 'Bölüm 3 · Tek Suçlama', mood: 'gergin', on: [], lines: [
       [N, 'Yirmi dakika sonra bu vapur Kadıköy’e yanaşacak ve kalası inen herkes bu gecenin hikâyesini kendi bildiği gibi anlatacak. Seninki dışında, çünkü sen kilitli bir odadasın.'],
@@ -57,10 +159,8 @@ export const bolum3 = {
       [N, 'Telefona dokunmadın, ellerini kaldırdın.', 'teslim_ettin'],
       [N, 'Doğru olanı yaptın ve doğru olanı yapmak seni bu odaya kapatmaya yetti. Ahlakın ödülü bazen bir ranza.', 'teslim_ettin'],
       [N, 'Ece’nin yüzü gözünün önünde: “Sen de.” Sana verilen bir kâğıdı herkesin önünde okudun.', 'ece_suclandi'],
-      [N, 'Biri sana bir yön gösterdi ve sen o yöne yürüdün. Bunu bir daha yapmayacaksın.', 'ece_suclandi'],
-      [N, 'Kilitte bir anahtar dönüyor, bir kez.'],
-      [N, 'İki kez. Kapı açılıyor.']],
-      route: [['metin>=3', 'c1m'], ['', 'c1k']] },
+      [N, 'Biri sana bir yön gösterdi ve sen o yöne yürüdün. Bunu bir daha yapmayacaksın.', 'ece_suclandi']],
+      next: 'v3mesaj' },
 
     c1m: { set: 'oda', mood: 'gece', on: ['metin'], lines: [
       [N, 'Metin. Yüzü yine is içinde ve kazağı sende kaldığı için tulumunun altında yalnızca ince bir atlet var.'],
@@ -71,6 +171,7 @@ export const bolum3 = {
       [N, 'Anahtarı avucuna bırakıyor ve parmakları avucunda gereğinden biraz daha uzun kalıyor.'],
       ['metin', 'Motoru ben çalıştırdım. Bu vapuru Kadıköy’e ben götürüyorum.'],
       ['metin', 'Seni de oraya kapalı bir kapının arkasında götürmem. Yakışmaz.'],
+      [N, 'Metin kapının pervazına yaslanıyor. Atleti yağ lekesi içinde, kendisi farkında değil.'],
       [N, 'Bunu söyledikten sonra is altında bile belli olacak kadar kızarıyor. Başını kaşıyor ve saçına yağ bulaşıyor.', 'metinle_gittin'],
       [N, 'Gülüyorsun. Bu gece ilk kez.', 'metinle_gittin'],
       ['metin', 'Yirmi dakikan var. Belki on sekiz.'],
@@ -87,6 +188,7 @@ export const bolum3 = {
       ['kemal', 'Tuz yok, merak etme. Senin çayına tuz atmam.', 'sorgu2_kemal'],
       ['kemal', 'Sen beni o listeye yazmışsın. Işıkçılar. Duydum.'],
       ['kemal', 'Kimse yazmamıştı. Ben de bunu unutmam.'],
+      [N, 'Kemal Usta bardağın altındaki tabağı düzeltiyor. Tabak zaten düz.'],
       [N, 'Metin’in yerine Kemal Usta’nın gelmesi bir şey anlatıyor. Ne anlattığını şimdi düşünmüyorsun. Sonra düşüneceksin.', 'metin<3'],
       ['kemal', 'Yirmi dakika. Belki on sekiz.'],
       ['kemal', 'Ben çay ocağına dönüyorum. Bir şey sorarsan oradayım.'],
@@ -117,8 +219,8 @@ export const bolum3 = {
       [N, 'Bir şeye daha bakmaya vaktin var. Hikâyenin bir köşesini daha aydınlatabilirsin.']],
       ipucu: 'Bir çanta, bir lavabo, bir kız. Biri bir romanı, biri bir yalanı, biri bir kokuyu saklıyor.',
       choices: [
-        { t: 'Köşkteki dolabı aç: Cemal Ulubay’ın deri çantası.', to: 'c2a', set: 'canta', delil: ['ilk_cumle', 'sahne41'] },
-        { t: 'Koridordaki lavaboya git, pencereyi kendin dene.', to: 'c2b', set: 'lavaboya_baktin', delil: 'lavabo' },
+        { t: 'Köşkteki dolabı aç: Cemal Ulubay’ın deri çantası.', to: 'c2a', set: 'canta', delil: ['ilk_cumle', 'sahne41'], adim: 'v3_kalas.son' },
+        { t: 'Koridordaki lavaboya git, pencereyi kendin dene.', to: 'c2b', set: 'lavaboya_baktin', delil: 'lavabo', adim: 'v3_kalas.son' },
         { t: 'Ece’yi bul. Karanlıkta duyduğu kokuyu bir daha sor.', to: 'c2c', if: 'ece>=3', set: 'ece_konustun', delil: 'bergamot', guven: { ece: +1 } }] },
 
     c2a: { set: 'vapur_guverte', mood: 'gece', on: [], lines: [
@@ -138,7 +240,7 @@ export const bolum3 = {
       [N, 'Roman ve dizi, aynı kalemden. Biri yirmi iki yıl önce bir babaya, öbürü bu gece bir yapımcıya yazılmış.'],
       [N, 'Avukat zarfını açmıyorsun, ama üstünde Cemal’in o bağıran harfleri var: “VASİYET YENİ HALİ CUMA İMZA.”'],
       [N, 'Tomarı yeniden bağlayıp dolabı kapatıyorsun. Köşkün camında Kaptanın yansıması seni izliyor ama dönmüyor.', 'kaptana_gittin']],
-      next: 'c2d' },
+      next: 'v3ara' },
 
     c2b: { set: 'vapur', mood: 'gece', on: [], lines: [
       [N, 'Lavabo koridorun ortasında: dar, bembeyaz fayanslı, bir lavabo, bir ayna ve buzlu camlı küçük bir pencere.'],
@@ -151,34 +253,39 @@ export const bolum3 = {
       [N, 'İyi bir sahneydi. Yalnızca bu pencerede çekilemezdi.', 'lavabo_sordun'],
       [N, 'Kemal Usta on biri otuzda kova doldurmaya geldiğinde burasının boş olduğunu söylemişti.', 'sorgu2_kemal'],
       [N, 'Lavabodan çıkarken kapıyı kapatıyorsun. Kemal Usta kızar.']],
-      next: 'c2d' },
+      next: 'v3ara' },
 
     c2c: { set: 'vapur', mood: 'gece', on: ['ece'], lines: [
       [N, 'Ece koridorun ucunda, salonun arka kapısının yanında ayakta duruyor. Battaniye yok, kazağının kollarını ellerinin üstüne çekmiş.'],
       ['ece', 'Çıkardılar demek. İyi.'],
       ['ece', 'Ben de sana bir şey söyleyecektim. Bütün gece kafamda dönüyordu, şimdi buldum.'],
+      [N, 'Ece kazağının kollarını yine ellerinin üstüne çekiyor. Sesini alçaltıyor.'],
       ['ece', 'O koku. Bergamot. Salonda, karanlıkta.'],
       ['ece', 'Ben onu biliyorum. Setlerde, makyaj odasında, prova masasında. Yirmi kişinin arasında bile hangisinin geldiğini anlardım.'],
       [N, 'Salonun içine, sobanın yanına bakmadan, sesini alçaltarak konuşuyor.'],
       ['ece', 'Nazlı Abla’nın parfümü. Yıllardır aynı. Ben bunu sana söyledim mi?'],
       ['ece', 'Söylemedim. Ben bunu kimseye söylemedim.'],
+      [N, 'Koridorun ucundan bir kapı sesi. Ece susup bekliyor, kimse gelmiyor.'],
       [N, 'Sandalın içinde, brandanın altında anlattığı her şeyi hatırlıyorsun: masanın oradan gelen tık sesi.', 'ece_sakladin'],
       [N, 'Ağır bir şey ve koridora çıkan sakin adımlar.', 'ece_sakladin'],
       [N, 'Salonda sana ajanda sayfasını uzatan eli hatırlıyorsun. Aynı koku, kâğıdın kenarında bile.', 'ajanda_cepte'],
       ['ece', 'Ben gidip onun saçını kuruladım. Bütün gece battaniyemi o düzeltti. Bana abla gibi davrandı.'],
+      [N, 'Ece battaniyesiz omzuna dokunuyor, battaniye hâlâ oradaymış gibi.'],
       ['ece', 'Şimdi düşünüyorum da, battaniyeyi her düzeltişinde bana bir şey söyledi. “Polise yalan söyleme.” “Küpeyi saklama.”'],
       ['ece', '“Gazeteciye güvenme.” Hep yardım ediyormuş gibi.'],
       [N, 'Gözleri doluyor ve silmiyor.']],
-      next: 'c2d' },
+      next: 'v3ara' },
 
     c2d: { set: 'vapur_guverte', mood: 'gece', on: ['hayri'], lines: [
       [N, 'Salona dönmeden önce köşkün merdiveninde bir an duruyorsun. Kaptan Hayri camın arkasında, iki eli dümende. Kapıyı aralayıp seni içeri çağırıyor.'],
       ['hayri', 'Kırk yıl önce bu dümeni ilk tuttuğumda Rıza Kaptan arkamda dururdu. Elini omzuma koyardı.'],
       ['hayri', '“Sıkma” derdi. “Dümen sıkılmaz. Vapur hisseder.”'],
+      [N, 'Kaptan’ın parmakları dümenin tahtasında gevşiyor. Kırk yıl sonra hâlâ sıkıyormuş.'],
       [N, 'Rıza Kaptan’ın adını ona sen sormuştun. Şimdi kendisi açıyor, sanki bir kez açılan kapı artık kapanmıyor.', 'riza_sordun'],
       [N, 'Telsizi sorduğunda yalanını itiraf etmişti. Şimdi o yalandan çok daha eski bir şeyi itiraf eder gibi konuşuyor.', 'telsiz_yalan'],
       ['hayri', 'O gece ben de buradaydım. Yanında. Kalbinin tuttuğunu gördüm.'],
       ['hayri', '“Bırakın beni” dedi, “yanaştırayım, sonra.” Yanaştırdı. Sonra oturdu.'],
+      [N, 'Kaptan dümeni bir parmak çeviriyor. Vapur hissediyor, yönünü düzeltiyor.'],
       ['hayri', 'İskelede kızı bekliyordu. Elinde bir defter.'],
       [N, 'Kaptan bir an susuyor. Kadıköy’ün ışıkları köşkün camında büyüyor. Dümeni biraz sola kırıyor ve vapur hissediyor.'],
       ['hayri', 'Yirmi yıldır o kız her perşembe bu vapura biniyor. Ben yirmi yıldır ona bakmıyorum. Çünkü bakarsam o geceyi görürüm.'],
@@ -205,9 +312,9 @@ export const bolum3 = {
       [N, 'Kiminle konuşacaksın? Bu sefer sorgu değil, bir şeyi doğrulamak için.']],
       ipucu: 'Bir kadın yazıyı tanır, bir kadın yazıyı yazar, bir adam bir kapıyı hatırlar. Hangisini dinlediğin, son dakikada elinde ne olacağını belirler.',
       choices: [
-        { t: 'Sevim Hanım’a: “Cemal Bey size nasıl yazardı? Bir kere daha göster.”', to: 'c3a', set: 'sevim_sordun', delil: 'noktali_virgul' },
+        { t: 'Sevim Hanım’a: “Cemal Bey size nasıl yazardı? Bir kere daha göster.”', to: 'c3a', set: 'sevim_sordun', delil: 'noktali_virgul', adim: 'v3_kalas.soru' },
         { t: 'Nazlı’ya: “Polis ifade isteyecek. Gördüklerini şimdi yaz, ben de okuyayım.”', to: 'c3b', set: 'nazli_yazdi', guven: { nazli: -1 } },
-        { t: 'Bora’ya: “Babanın kapısını çaldığın saati bir daha söyle.”', to: 'c3c', set: 'bora_sordun', delil: 'bora_kapi' }] },
+        { t: 'Bora’ya: “Babanın kapısını çaldığın saati bir daha söyle.”', to: 'c3c', set: 'bora_sordun', delil: 'bora_kapi', adim: 'v3_kalas.soru' }] },
 
     c3a: { set: 'vapur', on: ['sevim'], lines: [
       [N, 'Sevim Ulubay sana uzun uzun bakıyor, sonra çantasını açıp telefonu çıkarıyor. Bu sefer itiraz etmiyor.'],
@@ -245,8 +352,10 @@ export const bolum3 = {
       ['bora', 'On biri kırk. Kesin. Saatime baktım, çünkü babam “on ikiye kadar kimse” dedi ve ben ona on iki olmadan gidip “bak, kuralını bozdum” demek istedim.'],
       ['bora', 'Çocukça. Biliyorum.'],
       ['bora', 'Çaldım. Bağırdım. Ses yok.'],
+      [N, 'Bora boş ellerini dizlerinin üstünde açıp kapatıyor.'],
       ['bora', 'Güverteye çıktım. Sürgülü kapının perdesi çekili, ışık yanıyor. Ses yok.'],
       ['bora', 'Telefon da çalmıyor, mesaj sesi de gelmiyor.'],
+      [N, 'Annesine bakıyor. Sevim ona bakmıyor ama çantasının sapını sıkıyor.'],
       ['bora', 'Sonra on ellide annemin telefonuna mesaj geliyor. Kapıyı kilitledim. Ben de sevindim, biliyor musun?'],
       ['bora', 'Sağ demek, dedim. Beni duymazdan gelmiş, ama sağ.'],
       [N, 'On biri kırkta kapısı çalınan, adı bağırılan ve cevap vermeyen bir adam, on dakika sonra noktalı virgüllü bir mesaj yazıyor. İki şeyden biri yanlış.'],
@@ -286,10 +395,11 @@ export const bolum3 = {
       [N, 'Kaşları çatık, başını iki yana sallıyor: gitme.', 'metin>=3'],
       [N, 'Kemal Usta tezgâhın arkasından sana bakıp bezini omzuna atıyor ve hiçbir şey demiyor.', 'metin<3'],
       [N, 'Deniz siyah ve buz gibi. Ve bir kadın seni oraya, beş dakikalığına çağırıyor.']],
+      sure: 8,
       ipucu: 'Bazı itiraflar yalnızca karanlıkta yapılır. Bazı karanlıklar ise yalnızca bir kişiyi geri getirir.',
       choices: [
         { t: 'Peşinden güverteye çık.', to: 'c4a', set: 'nazliyla_ciktin', guven: { nazli: +1 } },
-        { t: 'Gitme. Metin’in yanına, makine dairesinin kapısına yürü.', to: 'c4b', set: 'reddettin', guven: { metin: +1 } }] },
+        { t: 'Gitme. Metin’in yanına, makine dairesinin kapısına yürü.', to: 'c4b', set: 'reddettin', varsayilan: true, guven: { metin: +1 } }] },
 
     c4a: { set: 'vapur_guverte', mood: 'gergin', on: ['nazli'], lines: [
       [N, 'Güvertede Nazlı korkuluğun önünde, sırtı sana dönük duruyor.'],
@@ -297,6 +407,7 @@ export const bolum3 = {
       ['nazli', 'Babam o gece bu korkuluğa tutunarak köşke çıktı. Kalbi tutuyordu, biliyordu. Dümene geçti.'],
       ['nazli', 'Vapuru yanaştırdı. Yolcular indi. Hiçbiri bilmedi.'],
       ['nazli', 'Sonra oturdu.'],
+      [N, 'Nazlı korkuluğu bırakıyor, avuçlarını paltosuna siliyor. Korkuluk buz gibi.'],
       ['nazli', 'Ben yirmi beş yaşındaydım. İskelede bekliyordum. Her perşembe beklerdim.'],
       ['nazli', 'O gece de bekledim. Kalası en son o inecekti. İnmedi.'],
       [N, 'Sana dönüyor. Yüzü sakin, çok sakin.'],
@@ -314,7 +425,7 @@ export const bolum3 = {
       [N, 'Ne olduğunu bilmiyorsun. Olmayan şeyin ne olabileceğini ise çok iyi biliyorsun.'],
       [N, 'Metin fenerin ışığını Nazlı’nın sırtından ayırmadan yanına geliyor ve elini korkuluktan çözüyor.', 'metin>=3'],
       [N, '“Bir daha” diyor, sesi çatlak, “bir daha tek başına çıkma.”', 'metin>=3']],
-      next: 'c4c' },
+      next: 'v3bora' },
 
     c4b: { set: 'vapur_guverte', mood: 'gece', on: ['metin'], lines: [
       [N, 'Makine dairesinin kapısında Metin merdivenin ilk basamağında duruyor.'],
@@ -325,13 +436,14 @@ export const bolum3 = {
       [N, 'Bu sefer vazgeçmiyor. Parmaklarının ucuyla saçından bir tutamı kulağının arkasına itiyor.'],
       ['metin', 'Bir şey söyleyeceğim, sonra makineye döneceğim, sonra bu gece hiç olmamış gibi yapabilirsin. Kadıköy’de, iskelenin karşısında bir çay bahçesi var.'],
       ['metin', 'Sabah altıda açar. Ben her sabah oradayım.'],
+      [N, 'Metin merdivenin demirine bakıyor, sana bakmamak için. Kulakları kızarıyor.'],
       ['metin', 'Bu iş bitince... yani bitince... bir çay. Üç şeker değil.'],
       ['metin', 'İki. Biliyorum.'],
       [N, 'Sen cevap vermeden makine dairesinden bir ıslık yükseliyor. Bir boru. Metin “Of” deyip merdivenden iniyor, yarı yolda durup sana bakıyor.'],
       ['metin', 'Bitir şu işi. Ben vapuru yanaştırıyorum. Sen gerisini.'],
       [N, 'Kapıyı kapatıyor. Sen yanaklarının neden ısındığını düşünmemeye çalışarak salonun arka kapısından güverteye bakıyorsun.'],
       [N, 'Nazlı korkulukta, tek başına Kadıköy’e bakıyor. Senin gelmediğini fark etmiş, ama dönmüyor.']],
-      next: 'c4c' },
+      next: 'v3bora' },
 
     // ---------- Yanaşmadan önce: Ece ----------
     c4c: { set: 'vapur', mood: 'gece', on: ['ece'], lines: [
@@ -445,7 +557,7 @@ export const bolum3 = {
       [N, 'Nereden başlayacağını seçmen gerekiyor, çünkü ilk cümlen salondaki herkesin geri kalan dokuz dakikayı nasıl dinleyeceğini belirleyecek.']],
       ipucu: 'İlk cümlen birine kalkan, birine ayna olabilir. Kime baktığın, kimin sana nasıl bakacağını değiştirir.',
       choices: [
-        { t: 'Ad verme; yalnızca saatleri sırayla anlat.', to: 'c6', set: 'saatleri_anlattin', guven: { nazli: +1 } },
+        { t: 'Ad verme; yalnızca saatleri sırayla anlat.', to: 'c6', set: 'saatleri_anlattin', adim: 'v3_kalas.komiser', guven: { nazli: +1 } },
         { t: 'Anlatırken gözünü Nazlı’dan ayırma.', to: 'c6', set: 'nazliya_dik_baktin', guven: { nazli: -1 } },
         { t: 'Motorun durduğu saati Metin anlatsın.', to: 'c6', set: 'metin_konustu3', guven: { metin: +1 } }] },
 

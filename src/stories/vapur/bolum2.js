@@ -27,9 +27,97 @@ import { N } from '../_ortak.js';
 //   odayi_aradin / metin_kapida                     kilitli odada ne yaptın
 // Güven: metin, ece, nazli.
 
+// GÖREVLER VE MİNİ OYUNLAR: v2soguk soğuk açılış (montundaki telefon) -> b1
+//   b2a / b2b -> v2ara karanlıktan sonra salonda ne değişti (ara; vapur plakası) -> b3
+//   b4a / b4b / b4c -> v2metin salon kapısında Metin (uzun konuşma) -> v2metin2 -> v2kanit Kaptan’a bir delil göster (kanıt) -> hub1
+//   b6 süreli karar (varsayılan: ellerini kaldır). Yeni bayraklar (sonraki bölümler kullanmaz): v2_metin_cay / v2_metin_laf / v2_metin_is
 export const bolum2 = {
-  start: 'b1',
+  start: 'v2soguk',
+  onceki: [
+    ['Son vapurda Cemal Ulubay kilitli salonda ölü bulundu. Polis Kadıköy’de bekliyor.'],
+    ['Cemal ömründe virgül koymamıştı. Son mesajında noktalı virgül vardı.', 'delil_noktali_virgul'],
+    ['Nazlı lavabodan saçları sırılsıklam döndü.', 'delil_islak_sac'],
+    ['Karanlıkta Metin’in peşinden makine dairesine indin.', 'metinle_gittin'],
+    ['Karanlıkta salonda kaldın. Montunun yanından biri geçti.', 'salonda_kaldin'],
+    ['Işıklar geldiğinde Ece yoktu. Cemal’in telefonu da.']],
+  gorevler: [
+    { id: 'v2_yalan', ad: 'Ajandadan bir sayfa', alt: 'Ece kayıp, telefon kayıp. Biri sana bir kâğıt uzatacak. Kâğıdın her söylediğine inanma.',
+      adimlar: [{ id: 'ece', ad: 'Ece’yi dinle' }, { id: 'salon', ad: 'Karanlıktan sonra salona bak' }, { id: 'sayfa', ad: 'Sayfayla kimseyi suçlama' },
+        { id: 'kanit', ad: 'Kaptan’a sağlam bir delil göster' }, { id: 'eller', ad: 'Telefona dokunma' }], gerek: 3,
+      odul: { guven: { ece: +1 }, not: 'Ece sana daha çok güveniyor · ipucu: bir kâğıdın ne zaman düştüğünü, nerede bulunduğu söyler.' } }],
   nodes: {
+    v2soguk: { set: 'vapur', mood: 'gergin', soguk: true, lines: [
+      [N, 'Saat ikiye geliyor. Eldivenli bir el bir montun cebine giriyor. Senin montunun.'],
+      [N, 'Cepten siyah, ince, ekranı çatlak bir telefon çıkıyor. Arkasında bir çıkartma: Ulubay Yapım.'],
+      [N, 'Salondaki herkes sana bakıyor. Sen telefona bakıyorsun.'],
+      [N, 'Bir saat önce o telefon bir ölünün masasındaydı. Kırk dakika önce de sen güvertede birini arıyordun.']],
+      next: 'b1' },
+
+    // Mini oyun (ara): karanlıktan sonra yolcu salonu.
+    v2ara: { set: 'vapur', mood: 'gergin', lines: [
+      [N, 'Salona dönüyorsunuz. Floresanlar yine titriyor. Karanlıktan önceki salonla şimdiki salon aynı değil.'],
+      [N, 'Kaptan herkesi saymakla meşgul. Sen eşyaları say.']],
+      ipucu: 'Beş dakikalık karanlıkta kim nereye gitti? Yerinden oynayan eşyalar söyler.',
+      oyun: { tur: 'ara', soru: 'Karanlıkta salonda ne değişti?', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'sise', ad: 'Büfedeki çivi', t: 'Büfenin arkasındaki pirinç çivi boş. B. Mevki yazan yedek anahtar karanlıkta gitmiş.' },
+          { yer: 'koridor', ad: 'Kırmızı halı', t: 'Halıda güverteye koşan bir iz: bir çizme topuğu, bir çorap, bir çizme, bir çorap. Biri tek çizmeyle kaçmış.' },
+          { yer: 'sol_sira', ad: 'Ahşap sıra', t: 'Sobanın yanındaki kule yerinde: dosya, defter, kalem. Ama sırası değişmiş. Kalem artık en altta.' },
+          { yer: 'can', ad: 'Can simidi', bos: true, t: 'Can simidi yerinde. Bu gece yerinde duran tek şey o. Bir de Fikret.' },
+          { yer: 'sag_sira', ad: 'Sağdaki sıra', bos: true, t: 'Fehime Teyze karanlığı uyuyarak geçirmiş. Kucağında mandalina kabukları, yüzünde huzur.' }],
+        sonucMetni: { tamam: 'Anahtar yok, biri tek çizmeyle kaçmış, biri eşyalarını yeniden dizmiş. Karanlıkta salon boş durmamış.', eksik: 'Sevim Hanım’ın sesi yükseliyor. Turun yarıda kalıyor.' } },
+      choices: [
+        { t: 'Salonda değişenleri gördün.', to: 'b3', sonuc: 'tamam', adim: 'v2_yalan.salon' },
+        { t: 'Salona şöyle bir baktın.', to: 'b3' }] },
+
+    // Uzun, karşılıklı konuşma: salon kapısında Metin.
+    v2metin: { set: 'vapur', mood: 'gece', on: ['metin'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme, ciddiyim. Babamın lafı. Babam da gülerdi ama.' }, { t: '(göz devir)', y: 0 }, { t: 'Felsefe mi bu?', y: -1, ifade: 'saskin', cevap: 'Felsefe değil, makine. Felsefe yukarıda, kapalı salonda.' }] },
+      { satir: 9, secenekler: [{ t: 'Kaydet o zaman.', y: 1, cevap: 'Kaydettim. Defterine de yaz, unutursun sonra.' }, { t: '(gülümse)', y: 0 }, { t: 'Gülmedim.', y: -1, cevap: 'Güldün. Fikret de gördü, tanığım var.' }] }],
+      lines: [
+      [N, 'Makine dairesinin kapısı açılıyor. Metin salona yarım giriyor, yüzü isli, elinde bir İngiliz anahtarı.'],
+      ['metin', 'Yukarısı aşağıdan sıcak olmuş. Ne oldu? Kim kime ne dedi?'],
+      [N, '“Bir ajanda sayfası” diyorsun. “Biri birini gösteriyor.”'],
+      ['metin', 'Kâğıtla adam gösterilmez. Adam gözle gösterilir. Kim kime hiç bakmıyorsa, ona bak.'],
+      [N, 'Anahtarı kemerine sokuyor, eline bulaşan gresi pantolonuna siliyor. Pantolonda temiz yer kalmamış.'],
+      ['metin', 'Motor da öyle. Bir yerden sızdırır, sen öbür yerde ararsın. Saatlerce. Sonra bir bakarsın, conta.'],
+      [N, '“Bu taktiği hangi kitaptan aldın?” diyorsun.'],
+      ['metin', 'Kitap ne arar makine dairesinde? Babamdan. Babam tayfaydı. Ben yanında çay taşırdım, on yaşında.'],
+      [N, 'Fehime Teyze uykusunda bir şey mırıldanıyor: “Kadıköy.” İkiniz birden ona bakıp gülüşüyorsunuz.'],
+      ['metin', 'Bak, güldün. Bu gece ilk. Kaydettim bunu.'],
+      [N, 'Bir dalga vuruyor. Metin bir eliyle seni, öbürüyle kapının pervazını tutuyor. Sonra ikisini de bırakıyor, biraz geç.'],
+      ['metin', 'Yirmi dakika daha. Motor kalkarsa Kadıköy. Kalkmazsa sabaha kadar beraberiz. Hangisi?']],
+      ipucu: 'Metin yarım bir cevap bekliyor. Ne dediğin, bu gecenin kalanında yanında kimin duracağını değiştirir.',
+      choices: [
+        { t: '“Kadıköy. Ama yolda bana bir çay borçlusun.”', to: 'v2metin2', set: 'v2_metin_cay', guven: { metin: +1 } },
+        { t: '“Sabaha kadar mı? Yürü git motorunu yap, usta.”', to: 'v2metin2', set: 'v2_metin_laf' },
+        { t: '“Hiçbiri. Ben bu gece katili istiyorum.”', to: 'v2metin2', set: 'v2_metin_is' }] },
+
+    v2metin2: { set: 'vapur', mood: 'gece', on: ['metin'], lines: [
+      ['metin', 'İki şekerli. Biliyorum. Kemal Abi’ye söylerim, ondan iyisini o koyar.', 'v2_metin_cay'],
+      [N, 'Kapıdan çıkarken dönüp bir daha bakıyor. Gresli eliyle saçını düzeltiyor, saçı daha da kötü oluyor.', 'v2_metin_cay'],
+      ['metin', 'Usta, diyor. Kemal Abi duysa güler. Peki. Gidiyorum. Sen de sorunu yap, gazeteci.', 'v2_metin_laf'],
+      [N, 'Anahtarı havaya atıp tutuyor. Tutamıyor. Yerden alıp hiçbir şey olmamış gibi iniyor.', 'v2_metin_laf'],
+      ['metin', 'O zaman iyi bak. Bu salonda biri çok sakin. Bu gece sakin olmak kolay değil.', 'v2_metin_is'],
+      [N, 'Kimi kastettiğini söylemiyor. Belki o da bilmiyor.', 'v2_metin_is'],
+      [N, 'Metin merdivenden iniyor. Basamakları yine sayıyor, bu sefer kendine.']],
+      next: 'v2kanit' },
+
+    // Mini oyun (kanıt): sorgudan önce Kaptan bir delil istiyor.
+    v2kanit: { set: 'vapur', mood: 'gece', on: ['hayri'], lines: [
+      [N, 'Kaptan Hayri saatine bakıyor, sonra sana. Bıyığının altından konuşuyor.'],
+      ['hayri', 'Gazeteci. Soru soracaksan neye dayanarak soruyorsun? Göster bakalım. Ben de bileyim.']],
+      ipucu: 'Bir kaptan dedikodu değil, kayıt ister. Elindekilerden hangisi tek başına bir şey söylüyor?',
+      oyun: { tur: 'kanit', kim: 'hayri', soru: 'Kaptan Hayri’ye ne gösteriyorsun?', esyalar: [
+        { id: 'virgul', delil: 'noktali_virgul', sonuc: 'dogru', tepki: 'Kaptan bir süre susuyor. “Bana da büyük harfle yazardı. Hiç nokta koymazdı.” Seyir defterini açıp bir şey not ediyor.' },
+        { id: 'sac', delil: 'islak_sac', sonuc: 'dogru', tepki: 'Kaptan lavaboya doğru bakıyor. “O lavabonun penceresi açılmaz” diyecek gibi oluyor, demiyor. Bir şey not ediyor.' },
+        { id: 'cay', delil: 'soguk_cay', sonuc: 'dogru', tepki: '“Kemal Usta’nın çayı soğumaz, içilir” diyor Kaptan. “Soğuduysa, içecek kimse kalmamış demek.”' },
+        { id: 'kupe', delil: 'kupe', sonuc: 'yanlis', tepki: 'Kaptan omuz silkiyor. “Bir kadın küpe düşürür. Bu vapurda her sefer bir küpe bulunur.”' },
+        { id: 'kalem', ad: 'Kendi kalemin', t: 'Mavi, ucu çiğnenmiş, gazeteci kalemi.', sonuc: 'komik', tepki: 'Kaptan kaleme bakıyor, sonra sana. “Bununla mı soracaksın? Peki. Kırk yıldır daha tuhafını gördüm.”' }] },
+      choices: [
+        { t: 'Kaptan’a sağlam bir delil gösterdin.', to: 'hub1', sonuc: 'dogru', adim: 'v2_yalan.kanit' },
+        { t: 'Kaptan ikna olmadı ama yol verdi.', to: 'hub1' }] },
+
     // ---------- Güverte: Ece’yi arama ----------
     b1: { set: 'vapur_guverte', bolum: 'Bölüm 2 · Ajandadan Bir Sayfa', mood: 'gece', on: ['hayri', 'metin'], lines: [
       [N, 'Karanlıkta bir telefon kayboldu, bir kadın kayboldu ve birinin cebi ağırlaştı. Henüz kimse bilmiyor. Sen de.'],
@@ -79,7 +167,7 @@ export const bolum2 = {
       [N, 'Kaptan köşkten “Bir şey var mı?” diye bağırıyor ve ışıldak bir kez yanıp sönüyor. Herkes birazdan bu tarafa bakacak.']],
       ipucu: 'Ece’yi teslim edersen kimse seni suçlayamaz. Saklarsan yalnızca sana anlatacağı bir şey var.',
       choices: [
-        { t: 'Brandayı yarıya kadar indir: “İki dakika. Bana anlat.”', to: 'b2a', set: 'ece_sakladin', guven: { ece: +1 }, toast: 'Ece montuna sarındı ve sustu. Sonra konuştu.' },
+        { t: 'Brandayı yarıya kadar indir: “İki dakika. Bana anlat.”', to: 'b2a', set: 'ece_sakladin', adim: 'v2_yalan.ece', guven: { ece: +1 }, toast: 'Ece montuna sarındı ve sustu. Sonra konuştu.' },
         { t: 'Kaptana seslen: “Burada! Buldum!”', to: 'b2b', set: 'ece_teslim', guven: { ece: -1 }, toast: 'Ece sana ihanete uğramış gibi baktı.' }] },
 
     b2a: { set: 'vapur_guverte', mood: 'gece', on: ['ece'], delil: 'bergamot', lines: [
@@ -88,28 +176,35 @@ export const bolum2 = {
       ['ece', 'On biri yirmide gittim. Güverte kapısından. Yalvarmaya.'],
       ['ece', 'Sözleşmeyi bozmasın diye. O beni içeri aldı, kapıyı açık bıraktı. Ben bağırdım.'],
       ['ece', 'O güldü. Bardağı devirdim. Küpem orada düştü herhalde.'],
+      [N, 'Ece montun yakasını çenesine kadar çekiyor. Dişleri yine birbirine çarpıyor.'],
       ['ece', 'Ben çıkarken telefonu eline aldı, birini arıyordu. Ekranda tek harf gördüm: N.'],
       ['ece', 'Kapıdan çıkarken “yirmi yıl oldu” dediğini duydum. Sonra güverteye çıktım. Sağdı.'],
       ['ece', 'Yemin ederim sağdı.'],
+      [N, 'Ece küpeyi avucunda çeviriyor. Gümüş, karanlıkta bile parlıyor.'],
       [N, 'Koridordan duyduğun telefon konuşmasını hatırlıyorsun: “Güverteden gel dedim. Koridorda Sevim görür.”', 'kapiyi_caldin'],
       ['ece', 'Karanlıkta yedek anahtarı aldım. Küpemi bulmak için. Herkes onu bulunca benim dediğimi anlayacaktı.'],
+      [N, 'Branda rüzgârda bir kez şaklıyor. Ece irkiliyor, sonra devam ediyor, daha alçak sesle.'],
       ['ece', 'İçeri girdim. Yerde, halıda, el yordamıyla arıyorum. Sonra...'],
       [N, 'Duruyor, yumruğunu açıp küpeye bakıyor, sanki gerisini o anlatsın diye.'],
       ['ece', 'İçeride biri daha vardı. Masanın oradaydı. Kâğıt hışırtısı.'],
       ['ece', 'Ben kalktım, o da kalktı. Burun buruna geldik. Hiçbir şey görmedim.'],
+      [N, 'Ece gözlerini kapatıyor, o anı yeniden görmeye çalışır gibi.'],
       ['ece', 'Yalnızca koku.'],
       ['ece', 'Limon gibi. Ama limon değil. Acı, keskin.'],
       ['ece', 'Bergamot. Ben o kokuyu bir yerden biliyorum ama çıkaramıyorum. Kafam çalışmıyor.'],
+      [N, 'Yumruğundaki küpeyi daha sıkı tutuyor. Zincir parmaklarının arasından sallanıyor.'],
       ['ece', 'Bir şey daha. O kişi masanın orada bir şey aldı. Kâğıt değil.'],
       ['ece', 'Daha ağır bir şey. Masaya sürtündü, tık etti. Sonra güverte kapısından çıkmadı.'],
+      [N, 'Sandalın kenarına bir dalga vuruyor. İkiniz birden tutunuyorsunuz.'],
       ['ece', 'Koridora çıktı. Benden sakin. Benden çok sakin.'],
       [N, 'Yolculuğun başında, sobanın yanında, bir dosyanın kapağında kalan kokuyu hatırlıyorsun. Bir şey demiyorsun. Ece yüzüne bakıyor ve sen yüzünü saklamayı beceremiyorsun.', 'nazli_yaninda'],
       [N, 'Karanlıkta, salonda, montunun yanından geçen o kokuyu hatırlıyorsun ve bir şey demiyorsun.', 'salonda_kaldin'],
       [N, 'Metin’in yanındayken merdiven boşluğundan aynı kokunun indiğini hatırlıyorsun ve bir şey demiyorsun.', 'metinle_gittin'],
       ['ece', 'Ben kaçtım. Çizmem düştü, bırakıp kaçtım. Buraya saklandım.'],
+      [N, 'Ece çıplak ayağına bakıyor. Çorabı kopkoyu, ıslak.'],
       ['ece', 'Çünkü kim inanır? Ruj bende, küpe bende, iz bende, motif bende. Ben bile kendime inanmıyorum.'],
       [N, 'Brandanın dışında ayak sesleri ve Bora’nın sesi: “Burada bir şey var!” İki dakikan bitti.']],
-      next: 'b3' },
+      next: 'v2ara' },
 
     b2b: { set: 'vapur_guverte', mood: 'gergin', on: ['ece', 'bora', 'hayri'], lines: [
       [N, 'Sesin rüzgârın üstünden geçiyor ve ışıldak tam üstünüze dönüyor.'],
@@ -125,7 +220,7 @@ export const bolum2 = {
       [N, 'Ayakları çıplak. Tek çizmesi Kaptanın elinde, öbürü belki denizin dibinde. Islak tahtada iki adım atıp kayıyor.'],
       [N, 'Yanından geçerken, rüzgârın içinden yalnızca senin duyabileceğin kadar alçak bir sesle fısıldıyor: “İçeride biri daha vardı.”'],
       [N, 'Bora arkalarından gidiyor. Sen küpeyi tahtadan alıp avucunda tutuyorsun. Buz gibi.']],
-      next: 'b3' },
+      next: 'v2ara' },
 
     // ---------- Büfe salonu: toplanma ve tuzak ----------
     b3: { set: 'vapur', mood: 'gergin', on: ['sevim', 'bora', 'nazli', 'kemal', 'ece'], lines: [
@@ -174,6 +269,7 @@ export const bolum2 = {
       [N, 'Büyük harfler, tek bir noktalama yok. Bir adamın kendi ajandasına bile bağırarak yazması.', 'delil_noktali_virgul'],
       [N, 'Bora’nın telefonunda gördüğün mesaj gibi: aynı bağıran harfler, aynı inatla esirgenmiş virgüller.', 'bora_yaninda'],
       ['nazli', 'Akşam yemeğinde masasından düşmüştü. Aldım, geri vermeyi unuttum. Şimdi anlıyorum.'],
+      [N, 'Nazlı camdaki daireyi parmağıyla büyütüyor. Dışarıda Haydarpaşa’nın ışıkları bir görünüp kayboluyor.'],
       ['nazli', 'Saat on biri yirmi. Ece o saatte güvertedeydi, sigara içiyordu. Öyle dedi değil mi?'],
       [N, 'Masada, cesedin yanında ajandayı açık görmüştün.', 'sayfalara_baktin'],
       [N, 'Hiçbir sayfası eksik değildi. Bu sayfa akşam yemeğinde düşmüş olamaz. Gece yarısı hâlâ yerindeydi.', 'sayfalara_baktin'],
@@ -185,8 +281,8 @@ export const bolum2 = {
       ipucu: 'Bir sayfa bazen bir suçlu değil, bir yön gösterir. Kimin seni hangi yöne çevirdiğine dikkat et.',
       choices: [
         { t: 'Salonun ortasına yürü, sayfayı herkese göster: “Ece, saat on biri yirmi.”', to: 'b4a', set: 'ece_suclandi', guven: { ece: -2, nazli: +1 }, toast: 'Nazlı başını onaylar gibi eğdi.' },
-        { t: 'Sayfayı Nazlı’ya geri uzat: “Bu sayfa sende ne arıyor?”', to: 'b4b', set: 'ajanda_sordun', guven: { nazli: -1 }, toast: 'Nazlı’nın gülümsemesi bir an dondu.' },
-        { t: 'Sayfayı katlayıp cebine koy. Şimdilik kimseye bir şey deme.', to: 'b4c', set: 'ajanda_cepte', guven: { metin: +1 }, toast: 'Metin, salonun öbür ucundan, ne yaptığını gördü.' }] },
+        { t: 'Sayfayı Nazlı’ya geri uzat: “Bu sayfa sende ne arıyor?”', to: 'b4b', set: 'ajanda_sordun', adim: 'v2_yalan.sayfa', guven: { nazli: -1 }, toast: 'Nazlı’nın gülümsemesi bir an dondu.' },
+        { t: 'Sayfayı katlayıp cebine koy. Şimdilik kimseye bir şey deme.', to: 'b4c', set: 'ajanda_cepte', adim: 'v2_yalan.sayfa', guven: { metin: +1 }, toast: 'Metin, salonun öbür ucundan, ne yaptığını gördü.' }] },
 
     b4a: { set: 'vapur', mood: 'gergin', on: ['ece', 'bora', 'sevim', 'nazli'], lines: [
       [N, 'Salonun ortasına yürüyüp kâğıdı açıyorsun ve sesin istediğinden yüksek çıkıyor.'],
@@ -201,7 +297,7 @@ export const bolum2 = {
       [N, '“Sen de” diyor. Yalnızca bu.'],
       [N, 'Kemal Usta tezgâhın arkasında bardağı bırakıyor, Kaptan sandalyesinde doğruluyor.'],
       [N, 'Bunu sana kim verdi, neden sana, neden şimdi? Sorular biraz geç kaldı, abi.']],
-      next: 'hub1' },
+      next: 'v2metin' },
 
     b4b: { set: 'vapur', on: ['nazli'], lines: [
       [N, 'Kâğıdı geri uzatıyorsun ama Nazlı almıyor. Bir an yalnızca kâğıda bakıyor ve kâğıt ikinizin arasında havada asılı kalıyor.'],
@@ -217,7 +313,7 @@ export const bolum2 = {
       ['nazli', 'Çok gençsin. Bu vapurda olman bile...'],
       [N, 'Cümlesini bitirmeden kâğıdı alıp paltosunun cebine koyuyor.'],
       [N, 'Gülümsüyor, ama gülümsemesi artık seni ısıtmıyor.']],
-      next: 'hub1' },
+      next: 'v2metin' },
 
     b4c: { set: 'vapur', on: ['nazli', 'metin'], lines: [
       [N, 'Kâğıdı dört kez katlayıp kenarlarını tırnağınla bastırıyorsun.'],
@@ -229,7 +325,7 @@ export const bolum2 = {
       [N, 'O da başını sallıyor. Bardağı Kemal Usta’nın tezgâhına bırakıp kapıya, Kaptanın yanına gidiyor ve bir şey fısıldıyor.'],
       [N, 'Kaptan sana bakıyor, ama bu sefer başka türlü. Daha az şüpheyle.'],
       [N, 'Cebindeki kâğıdın ağırlığını hissediyorsun: bir sayfa, iki milyon.']],
-      next: 'hub1' },
+      next: 'v2metin' },
 
     // ---------- İkinci sorgular (dördünden ikisi) ----------
     hub1: { set: 'vapur', mood: 'gece', on: ['hayri'], lines: [
@@ -274,6 +370,7 @@ export const bolum2 = {
       [N, 'Bir an hiçbir şey olmuyor, sonra Nazlı gülüyor. Sesli, kısa ve gerçek bir gülüş.'],
       ['nazli', 'Kaç yaşındasın? Yirmi beş? Yirmi yedi?'],
       ['nazli', 'Ben senin yaşındayken de böyle sorardım. Her ayrıntı bir ipucu sanırdım.'],
+      [N, 'Nazlı ellerini kucağından kaldırmıyor. Tırnağıyla parmağının kenarını bastırıyor.'],
       ['nazli', 'Lavabonun penceresi açıktı. Rüzgâr yağmuru içeri doldurmuş. Midem bulanıyordu, pencereye kafamı uzattım, hava aldım.'],
       ['nazli', 'Saçım ıslandı. Bu kadar.'],
       [N, 'Hikâye düzgün ve akıcı, bir sahnenin anlatımı gibi: önce sebep, sonra hareket, sonra sonuç.'],
@@ -285,6 +382,7 @@ export const bolum2 = {
     qn_b: { set: 'vapur', on: ['nazli'], lines: [
       ['nazli', 'Akşam yemeğinde. Karaköy’de, balıkçıda. Bana yeni dizinin jeneriğini gösterdi.'],
       ['nazli', '“Danışman: Nazlı Erk.” Danışman. Yirmi yıl sonra.'],
+      [N, 'Danışman kelimesini söylerken kalemini kaldırıp bir an bekliyor. Elinde kalem yok, yine de bekliyor.'],
       ['nazli', 'Sonra vapura bindik. Ben sobanın yanına oturdum. O salona girdi.'],
       ['nazli', 'Bir daha konuşmadık. Bana mesaj attı, gördün. Kapıyı kilitledim; kimse gelmesin.'],
       [N, 'Bunu söylerken sesi hiç değişmiyor. Yalan söyleyen birinin sesi bazen değişir. Nazlı’nınki değişmiyor, bir sahneyi provada yüzlerce kez okumuş bir oyuncu gibi.'],
@@ -300,9 +398,11 @@ export const bolum2 = {
       [N, 'Nazlı’nın yüzünde bir şey değişiyor, gözlerinin kenarı yumuşuyor. Kırk sekiz yaşında bir kadın bir an on sekiz yaşına dönüyor.'],
       ['nazli', 'Romanım. Evet. Yirmi iki yıl önce yazdım.'],
       ['nazli', 'Daktiloyla. Babamın daktilosuyla. Babam bu hatta kaptandı.'],
+      [N, 'Nazlı tavana bakıyor. Köşkün altındayız, demek istiyor gibi.'],
       ['nazli', 'Bu vapurda. Bu vapurun köşkünde.'],
       ['nazli', 'Cemal o zaman genç bir yapımcıydı. Romanı okudu, “bunu dizi yaparız ama önce bekleyelim” dedi.'],
       ['nazli', 'Yayınevine gönderme, dedi; hakları dağılır. Bekledim.'],
+      [N, 'Nazlı bir peçeteyi dört kez katlıyor, kenarını tırnağıyla bastırıyor. Sonra bir daha.'],
       ['nazli', 'Yirmi yıl bekledim. Bu arada onun on bir dizisini yazdım.'],
       ['nazli', 'Hepsinde adım en sonda. Işıkçıdan sonra.'],
       [N, 'Defterinin kapağını okşuyor. Bir şeyi sevgiyle tutan ve onu birinin elinden almaya hazırlanan bir el.'],
@@ -336,11 +436,13 @@ export const bolum2 = {
       [N, 'Cümle havada kalıyor. Kaptan telsizin sökülmeye çalışılmış ahizesine, sonra sana bakıyor.'],
       ['hayri', 'Metin söyledi, değil mi? Üç hafta. Parça gelmedi.'],
       ['hayri', 'Ben de seferleri iptal etmedim. Etseydim maaşları kim öderdi? Şirket mi?'],
+      [N, 'Kaptan dümenin tahtasını avucuyla siliyor. Siliniyor ama ıslaklık gitmiyor.'],
       ['hayri', 'Cemal Bey ödedi. Salonu her perşembe açtırdı, parasını verdi.'],
       ['hayri', 'Yasak. Biliyorum. Bir yolcu bir salonu kapatamaz.'],
       ['hayri', 'Ama o kapattı. Ben de açtım. Kırk yıllık kaptan, otuz gümüşe.'],
       [N, 'Termosun kapağını kapatıyor ve elleri titriyor. Bu sefer soğuktan değil.'],
       ['hayri', 'Polis gelince bunu da söyleyeceğim. Ehliyetim gider. Bu vapurun son seferi olur benim için.'],
+      [N, 'Köşkün camına yağmur vuruyor. Kaptan cama değil, kendi yansımasına bakıyor.'],
       ['hayri', 'Ama Cemal Bey’i ben öldürmedim. Ben onun parasıyla vapuru yüzdürdüm. Paranın sahibini öldüren aptaldır.'],
       ['hayri', 'Bir şey daha söyleyeyim. Cemal Bey her perşembe bu vapura biner ama ben hiç sormadım neden. Sormadım çünkü cevabını biliyordum.'],
       ['hayri', 'O cevap benim değil. Başkasının.'],
@@ -351,15 +453,18 @@ export const bolum2 = {
       [N, 'Kaptan bir an susup duvardaki çerçeveye bakıyor.'],
       ['hayri', 'Rıza Kaptan yüzünden. Bu vapurun eski kaptanı. Ben onun yanında çırak başladım.'],
       ['hayri', 'Metin de benim yanımda. Böyle gider bu iş, elden ele.'],
+      [N, 'Kaptan duvardaki çerçeveye bir adım yaklaşıyor. Camında kendi bıyığı, arkasında eski bir yüz.'],
       ['hayri', 'Yirmi yıl önce bir kasım gecesi son seferde dümende kalbi tuttu. Elleri dümende, vapuru Kadıköy’e yanaştırdı. Halat atıldı, kalas kondu, yolcular indi.'],
       ['hayri', 'Sonra oturdu. Kalkmadı.'],
       ['hayri', 'Her akşam aynı şeyi söylerdi. Karaköy’de son düdükten önce. Yolcular koşarken.'],
+      [N, 'Sesi düşüyor. Dümene konmuş elleri bir an kımıldamıyor.'],
       ['hayri', '“Son vapur kimseyi beklemez.” Gülerek söylerdi. Sonra hep beklerdi.'],
       ['hayri', 'Herkesi.'],
       [N, 'Telefonun cebinde ağırlaşıyor, içinde o isimsiz e-posta.'],
       [N, 'İlk cümle: Son vapur kimseyi beklemez. Noktalı virgül. Bu gece Cemal Ulubay her şeyi anlatacak.'],
       ['hayri', 'Kızı bir roman yazmış onun hakkında. Nazlı Hanım. Yazar.'],
       ['hayri', 'Adı da Son Vapur’muş. İlk cümlesi de bu söz. Cemal Bey romanın haklarını almış, yıllardır bekletiyormuş.'],
+      [N, 'Kaptan şapkasını çıkarıp dizine koyuyor. Kırk yılın şapkası, kenarı aşınmış.'],
       ['hayri', 'Şimdi dizi yapacakmış.'],
       ['hayri', 'Her perşembe bu vapura binerdi. Hikâyeyi yaşamak için, derdi. Ben de salonu açardım.'],
       ['hayri', 'Rıza Kaptan’ın kızı her perşembe arkasından binerdi. Bir kere bile yüzüme bakmadan.'],
@@ -380,12 +485,15 @@ export const bolum2 = {
       ['kemal', 'Benim. On iki yıl ışıkçıydım. O gece direk devrildi, ben tuttum.'],
       ['kemal', 'Tutmasam bir oyuncunun kafasına düşecekti. Cemal Bey bir hafta sonra beni işten çıkardı. Sigortasız çalıştığım için “sen bizim adamımız değilsin” dedi.'],
       ['kemal', 'Sonra bu vapura çaycı girdim. Bir yıl sonra o da binmeye başladı. Her perşembe.'],
+      [N, 'Metin borudaki bandı bir tur daha sarıyor. Kemal Usta’ya bakmıyor ama elleri yavaşlamış.'],
       ['kemal', 'Beni tanımadı. Bir kere bile.'],
       [N, 'Bir an susuyor, sonra kuru, kısa, utangaç bir kahkaha atıyor.'],
       ['kemal', 'Sana bir şey söyleyeyim, yaz istersen. Üç yıldır çayına tuz atıyordum. Bir tutam.'],
       ['kemal', 'Şekerin yanına. Hiç fark etmedi. Üç şekeri atıp karıştırıyor, içiyordu.'],
+      [N, 'Metin anahtarı elinden düşürüyor. Demir zeminde çın diye bir ses.'],
       ['kemal', 'Benim intikamım buydu. Bir tutam tuz.'],
       ['kemal', 'Bu gece çayına dokunmamış. Ne şeker, ne tuz. Ben gece yarısı gittiğimde bardak buz gibiydi.'],
+      [N, 'Kemal Usta çay bardağını borunun üstüne koyuyor. Bardak titreşimle hafifçe kayıyor.'],
       ['kemal', 'On biri yirmi ikiden beri dokunmamış demek. Mesajı ellide yazmış ama çayını yirmi ikide unutmuş. Bu adam çayını unutmazdı.'],
       [N, 'Lavabo aklına geliyor. Sobanın yanından kalkan bir kadın.'],
       ['kemal', 'Lavabo mu? On biri otuz gibi oraya kova doldurmaya gittim, bardaklar kırılmıştı ya. Kapı açıktı, içeride kimse yoktu.'],
@@ -402,18 +510,23 @@ export const bolum2 = {
       [N, 'Elinde boş matara, rüzgâr kravatını omzunun üstünden geriye atmış.'],
       ['bora', 'Gene mi sen? Sorgu ikinci perde. Peki.'],
       ['bora', 'Bu sefer doğruyu söyleyeceğim çünkü yorgunum. Yalan söylemek yoruyor.'],
+      [N, 'Bora matarayı denize doğru tutuyor, atacak gibi. Atmıyor, cebine koyuyor.'],
       ['bora', 'On biri kırkta kalktım. Koridora gittim. Babamın kapısını çaldım.'],
       ['bora', 'Sesimi duyurmak için bağırdım. “Baba, aç. Konuşalım. Bir kere.” Hiçbir şey.'],
+      [N, 'Rüzgâr Bora’nın sesini alıp götürüyor. Bir an kendi sözünü bir daha duymak ister gibi bekliyor.'],
       ['bora', 'Ses yok. Telefon da çalmıyor içeride.'],
       [N, 'On biri otuz dokuzda koridora yürüdüğünü, sonra bembeyaz döndüğünü hatırlıyorsun.', 'izledin'],
       ['bora', 'Sonra güverteye çıktım. Sürgülü kapının oradan bakayım dedim. Perde çekiliydi, kapı bir parmak aralık.'],
       ['bora', 'İçeride ışık vardı. Babam seslenmedi. Ben de açmadım.'],
+      [N, 'Bora korkuluğu iki eliyle sıkıyor. Parmak boğumları bembeyaz.'],
       ['bora', 'Korktum. Yani... Ona yine hayır demesinden korktum.'],
       [N, 'On biri ellide o mesajı yazan adam, on biri kırkta oğlunun sesine cevap vermemiş. Tek ses çıkarmamış.'],
       ['bora', 'Ne düşündüğünü biliyorum. On biri ellide yazdı, demek sağdı. Ben de öyle düşündüm.'],
       ['bora', 'Bana küsmüş, dedim. Beni duymazdan gelmiş. Hep yaptığı gibi.'],
+      [N, 'Köpüklü bir dalga kıç tarafını yalıyor. Bora geri çekilmiyor.'],
       ['bora', 'Şimdi düşünüyorum. Belki duymazdan gelmedi. Belki ilk kez gerçekten duyamadı.'],
       ['bora', 'Annem polise beni anlatacak. Borcu, vasiyeti. Ben de onu anlatacağım; avukatı, boşanmayı.'],
+      [N, 'Gülüyor. Kuru, kısa, rüzgârın içinde kaybolan bir gülüş.'],
       ['bora', 'Biz böyle bir aileyiz. Birbirimizi polise anlatırız. Babam olsa gurur duyardı.'],
       [N, 'Sesi kırılmıyor, sadece küçülüyor. Otuz bir yaşında bir adam, babasının kapısının önünde kalmış bir çocuk gibi.']],
       route: [['ikinci2', 'b5'], ['', 'hub2']] },
@@ -469,11 +582,12 @@ export const bolum2 = {
       ['sevim', 'Sen.'],
       [N, 'Salondaki bütün gözler senin üstünde. Sevim telefonu sana uzatmıyor ama elinden çekmiyor da. Kalabalık bir an sallanıyor.'],
       [N, 'Kaptan ayağa kalkmak üzere ve telefonun ekranı aydınlanıyor. Şifresiz. Birkaç saniyen var.']],
+      sure: 8,
       ipucu: 'Telefon birkaç saniye elinde. Neye bakarsan onu bileceksin; bakmadığın şeyi başkası anlatacak.',
       choices: [
         { t: 'Telefonu kap, mesajlara gir: 23.50 mesajını aç.', to: 'b6a', set: 'telefona_baktin', delil: 'zamanli', guven: { metin: -1 } },
         { t: 'Telefonu kap, arama kaydına bak.', to: 'b6b', set: 'aramalara_baktin', guven: { metin: -1 } },
-        { t: 'Ellerini kaldır: “Dokunmayacağım. Kaptana verin. Biri cebime koydu.”', to: 'b6c', set: 'teslim_ettin', guven: { metin: +1 } }] },
+        { t: 'Ellerini kaldır: “Dokunmayacağım. Kaptana verin. Biri cebime koydu.”', to: 'b6c', set: 'teslim_ettin', varsayilan: true, adim: 'v2_yalan.eller', guven: { metin: +1 } }] },
 
     b6a: { set: 'vapur', mood: 'gergin', on: ['sevim', 'hayri'], lines: [
       [N, 'Telefonu Sevim’in elinden çekiyorsun: mesajlar, Sevim.'],
@@ -597,6 +711,7 @@ export const bolum2 = {
       [N, 'Sesi kalın tahtanın içinden boğuk geliyor, ama yakın. Tam kulağının dibinde.'],
       ['metin', 'Kemal Abi lavaboyu söyledi bana. Bir de Kaptan bir şey anlattı, Rıza Kaptan’ı. O sözü.'],
       ['metin', 'Senin e-postandaki o sözü. Ben çocukken, babamın yanında, her akşam duyardım.'],
+      [N, 'Kapının öbür tarafında bir şey tahtaya sürtünüyor. Metin oturuyor galiba.'],
       ['metin', 'Motor çalışacak. Bir boru çatlamış, bantladım. Yirmi dakikada Kadıköy.'],
       ['metin', 'İskelede polis. Bu kapıyı onlar açarsa iş zor. Ben açarsam...'],
       [N, 'Cümlenin sonunu getirmiyor, bir şey düşünüyor. Kaptanın göğüs cebindeki anahtarı mı, başka bir şeyi mi?'],

@@ -326,3 +326,21 @@ Bulunan sorunlar ve düzeltmeler (düğüm, bayrak, delil ve son kimlikleri değ
 - **Bozuk/yanıltıcı cümleler:** 1. bölüm sorgu merkezinde "Dört yüz, dört ayrı sessizlik" → "Dört şüpheli, dört ayrı sessizlik"; 8. bölümde perşembe gecesi "bir hafta önce" değil "beş gün önce".
 - **Hız ve dil:** bütün bölümlerde dolgu atmosfer satırları silindi (bölümler 4.640-5.230 kelime); anlatıcı satırlarındaki edebî noktalı virgüller kısa cümlelere bölündü (ipucu olan alıntılardaki noktalı virgüller, “Son vapur kimseyi beklemez; ...” ve “Kapıyı kilitledim; ...”, olduğu gibi korundu). Gerilim bozulmasın diye argo hafif tutuldu.
 - Kontrol edilip sağlam bulunanlar: zamanlanmış mesaj (23.31/23.50), noktalı virgül ve ilk cümle delillerinin 4-9. bölümlerde önceden verilmesi; 2004 sözleşmesi ve kalem izi zinciri; Kaptan Hayri'nin 23.29 gözlemi ile 23.38'de köşkte görülmesi.
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrıntı: docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar".
+- 1: soğuk açılış (gece yarısını beş geçe, ikinci çay, tepsi yere düşer). Görev `v1_iz` (kemal = Kemal Usta’yla konuşma / iz = a9 cesedin
+  yanındaki üç bakış / saat = sıra / salon = ara; ödül metin +1). a3n / a3e / a3b -> v1kemal (büfede Kemal Usta: Fikret ilk müşteri, “iki şeker
+  alan işini yapan”, Cemal’in ince belli bardağı; v1_kemal_dosya / _simit / _sus) -> a4. a10 -> v1sira (geceyi sırala) -> a10b -> v1ara (vapur
+  plakası: Nazlı’nın kulesi ve son nokta, ruj izli izmarit, halıda Bora’nın matara kapağı) -> hub1. a11 süreli karar (varsayılan salonda_kaldin).
+  Monologlar anlatıcı vuruşlarıyla bölündü (a10, a10b, q_ece, q_kemal).
+- 2: soğuk açılış (montundan çıkan telefon). Görev `v2_yalan` (ece = ece_sakladin / salon = ara / sayfa = ajanda_sordun ya da ajanda_cepte /
+  kanit = Kaptan’a delil / eller = teslim_ettin; ödül ece +1). b2a / b2b -> v2ara (karanlıktan sonra salon: boş pirinç çivi, tek çizmeli iz,
+  Nazlı’nın kulesinin sırası değişmiş) -> b3. b4a / b4b / b4c -> v2metin (salon kapısında Metin: “kâğıtla adam gösterilmez”; v2_metin_cay / _laf /
+  _is) -> v2kanit (Kaptan’a noktali_virgul, islak_sac ya da soguk_cay doğru; kupe yanlış; kalem komik) -> hub1. b6 süreli karar (varsayılan
+  teslim_ettin). Monologlar bölündü (b2a, b4, qn_a/b/c, qk_a/b, q2_kemal, q2_bora, b8b).
+- 3: soğuk açılış (şafak, mavi ışıklar, mühürlü zarftan söz edilir). Görev `v3_kalas` (metin = sohbet / son = c2 çanta ya da lavabo /
+  guverte = ara / soru = sevim_sordun ya da bora_sordun / komiser = saatleri_anlattin; ödül metin +1). c1’in son iki satırı v3kapi’ya taşındı:
+  c1 -> v3mesaj (kilitli odada Metin yazıyor; numarayı Kemal’den almış, kartvizit bardak altlığı olmuş) -> v3kapi -> c1m / c1k.
+  c2a / c2b / c2c -> v3ara (vapur_guverte: topuk izi, ruj izli üç izmarit, sürgülü kapının rayında ıslak peçete) -> c2d. c4 süreli karar
+  (varsayılan reddettin). c4a / c4b -> v3bora (büfede Bora ilk kez kendi çayını koyar, “ben bu hikâyede kimim?”; v3_bora_yaz / _cay / _sus) -> c4c.
