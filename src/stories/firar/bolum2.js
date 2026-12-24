@@ -18,8 +18,83 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum2 = {
-  start: 'b0',
+  start: 'g2soguk',
+  onceki: [
+    ['Bayram yolunda babaannen tesiste kayboldu. Cama bir not bıraktı: “Evleniyorum. Aramayın.”'],
+    ['Notu herkese gösterdin. Facebook’taki Hüsnü Bey artık ailenin bir numaralı şüphelisi.', 'not_goster'],
+    ['Notu sakladın. Ailenden önce babaanneni sen bulmak istiyorsun.', 'not_sakla'],
+    ['Babaanneyi hoparlörden aradın. Bütün aile “Hayırlı olsun” cevabını duydu.', 'not_ara'],
+    ['Tesiste Hüsnü Bey’in torunu Barış’la tanıştın. Dedesi onun arabasıyla kaçmış.'],
+    ['Efe’nin yayını patladı: #BabaanneFirarda gündemde.']],
+  gorevler: [
+    { id: 'f2_iz', ad: 'Babaannenin izini sür', alt: 'Babaannen konum atmıyor ama bilmece atıyor. Çöz, aileyi dağıtmadan peşinden git.',
+      adimlar: [{ id: 'ihbar', ad: 'Doğru tost fotoğrafını bul' }, { id: 'hala', ad: 'Gönül Hala’yı yatıştır' }, { id: 'bozkurt', ad: 'Bozkurt’u yolda bırakma' }], gerek: 2,
+      odul: { guven: { efe: +1 }, not: 'Efe sana daha çok güveniyor · sezon ipucu: babaannen her fotoğrafta bir harf saklıyor.' } },
+    { id: 'f2_yan', ad: 'Kenan_1975', yan: true, alt: 'Efe’nin yayınında “Ben de arıyorum” yazan biri var. Efe o fotoğrafı hızlıca geçti.',
+      adimlar: [{ id: 'kenan', ad: 'Fotoğrafı fark et' }],
+      odul: { not: 'Kenan_1975’i fark ettin. Efe de fark ettiğini fark etti.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g2soguk), doğru tost fotoğrafı (g2ihbar, kanıt), Gönül Hala'yla özelden
+    // yazışma (g2hala, sohbet), Bozkurt öksürünce süreli karar (b4), Barış'la karanlıkta uzun konuşma (g2baris).
+    g2soguk: { set: 'oda', mood: 'gece', soguk: true, lines: [
+      [N, 'Bir motel odası. Gece biri on dört geçiyor. Duvarda bir zeytin ağacı tablosu, eğri asılmış.'],
+      [N, 'Bir telefon ekranı karanlıkta yanıyor. Babaannenden iki kelime: “Uyudun mu?”'],
+      [N, 'Yan yatakta biri soruyor: “Cevap verecek misin?” Sesi uykulu değil. Hiç uyumamış.'],
+      [N, 'Bu odaya varmak için önce bir jandarmaya, bir tostçuya ve buharlar içindeki bir minibüse katlanman gerekecek.']],
+      next: 'b0' },
+
+    g2ihbar: { set: 'sokak', on: ['efe', 'baris'], lines: [
+      ['efe', 'Abi bak. Takipçiler tost fotoğrafı yağdırıyor. Hangisi babaannemin masası? Sen söyle, ben yayında okuyacağım.']],
+      ipucu: 'Babaannenin fotoğrafında iki şey vardı: köpüklü ayran ve yarım okunan bir peçetelik.',
+      oyun: { tur: 'kanit', kim: 'efe', soru: 'Hangi fotoğraf babaannenin masası?', esyalar: [
+        { id: 'yesil', ad: 'Yeşil peçetelikli masa', t: 'Köpüklü iki ayran, ortadan kesilmiş iki tost. Peçetelikte: “Susurluk.”', sonuc: 'dogru', tepki: 'Peçetelik aynı, köpük aynı, masa aynı. Efe: “Abi sen dedektif misin?”' },
+        { id: 'mavi', ad: 'Mavi peçetelikli masa', t: 'Tost var, ayran var. Peçetelikte “Kayseri” yazıyor.', sonuc: 'yanlis', tepki: 'Efe: “Abi Kayseri ters yön.” Haklı. Kayseri ters yön.' },
+        { id: 'hamburg', ad: 'Hamburg’dan bir tost', t: 'Almanya’dan bir takipçi: “Bizde de var, gurbetçi tostu.”', sonuc: 'komik', tepki: 'Hamburg’da tost var, ayran var. Babaanne yok.' },
+        { id: 'kenan', ad: 'Kenan_1975’in tostu', t: 'Bir tost, bir ayran. Altında tek cümle: “Ben de arıyorum.”', sonuc: 'kenan', tepki: 'Efe fotoğrafa bakıyor. Bir şey demiyor. Ekranı hızlıca kaydırıyor.' }],
+        sonucMetni: { dogru: 'Yeşil peçetelik. Susurluk. Babaannen tost yiyor ve bunu herkesin bilmesini istiyor.', kenan: 'Kenan_1975. Efe’nin yüzü bir an değişti. Sonra geçti.', komik: 'Hamburg’a gidecek benzin yok.' } },
+      choices: [
+        { t: 'Doğru tost fotoğrafını buldun.', to: 'b2c', sonuc: 'dogru', adim: 'f2_iz.ihbar' },
+        { t: 'Kenan_1975’in fotoğrafını fark ettin.', to: 'b2c', sonuc: 'kenan', adim: 'f2_yan.kenan' },
+        { t: 'Tost fotoğraflarında kayboldun.', to: 'b2c' }] },
+
+    g2hala: { set: 'kafe', mood: 'gece', on: ['gonul'], lines: [
+      [N, 'Gönül Hala masanın öbür ucunda. Sana bakmıyor. Telefonuna bakıyor. Senin telefonun titriyor. Aynı masadan özel mesaj.']],
+      ipucu: 'Gönül Hala kızgın değil, korkuyor. Korkan biriyle tartışılmaz, yanına oturulur.',
+      oyun: { tur: 'sohbet', kim: 'gonul', soru: 'Gönül Hala özelden yazıyor. Aynı masadan.', akis: [
+        ['gonul', 'Bak sana bir şey soracağım. Aramızda kalsın.'],
+        ['gonul', 'Annem bunadı mı sence? Doğru söyle. Yetmiş dokuz yaşında kadın gelinlikle kaçar mı?'],
+        { secenek: [
+          { t: 'Bunamadı hala. Bence hayatında hiç bu kadar aklı başında olmadı.', y: 1, cevap: [['gonul', 'Aklı başında kadın Facebook’tan koca mı bulur?'], ['gonul', 'Gerçi ben de oradan buldum. Neyse.']] },
+          { t: 'Bilmiyorum hala. Ben de şaşkınım.', y: 0, cevap: [['gonul', 'Şaşkın olma. Bu ailede bir kişi aklı başında kalmalı.']] },
+          { t: 'Biraz bunamış olabilir, haklısın.', y: -1, cevap: [['gonul', 'Gördün mü? Turan Abim de öyle diyor. Rapor lazım diyor.']] }] },
+        ['gonul', 'Turan Abim aradı. Köyde herkes konuşuyormuş. “Nebahat Hanım kaçmış” diyorlarmış.'],
+        { secenek: [
+          { t: 'Köy konuşsun. Babaannem bayramda dönecek.', y: 1, cevap: [['gonul', 'Dönsün de. Dolmaları bende kaldı. Kimse benim kadar güzel saramıyor.']] },
+          { t: 'Turan Amca neden bu kadar meraklı?', y: 1, sonuc: 'soru', cevap: [['gonul', 'Abim her şeyi merak eder. Tapuyu, tarlayı, zeytini.'], ['gonul', 'Neden sordun ki?']] },
+          { t: 'Hala, yat uyu. Sabah konuşuruz.', y: 0, cevap: [['gonul', 'Uyuyamam. Saniye Teyze arayacak.']] }] }],
+        sonucMetni: { iyi: 'Gönül Hala telefonu bıraktı. Sana bakıp gülümsedi. Yarım bir gülümseme, ama gülümseme.', orta: 'Gönül Hala bir şey demedi. Dolmalara baktı.', kotu: 'Gönül Hala Turan Amca’ya “Bak, yeğen de öyle diyor” yazıyor.', soru: 'Turan Amca her şeyi merak ediyor. En çok da tapuyu.' } },
+      choices: [
+        { t: 'Gönül Hala’yı yatıştırdın.', to: 'b4d', sonuc: ['iyi', 'soru'], adim: 'f2_iz.hala' },
+        { t: 'Gönül Hala’yla yazıştın.', to: 'b4d' }] },
+
+    g2barisr: { route: [['oda_araba', 'b6'], ['', 'g2baris']] },
+    g2baris: { set: 'oda', mood: 'gece', on: ['baris'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Çok iyi adammış.', y: 1, ifade: 'gulumse', cevap: 'İyi. Ama arabamı çaldı.' }, { t: '(gül)', y: 0, ifade: 'kahkaha' }, { t: 'Kasket şart mı?', y: -1, cevap: 'Şart. Sorma.' }] },
+      { satir: 9, secenekler: [{ t: 'Beklerdim.', y: 1, cevap: 'Ben de bekledim. Uçakta, dört saat.' }, { t: 'Zor soru.', y: 0, ifade: 'saskin' }, { t: 'Asla.', y: -1, ifade: 'uzgun', cevap: 'Dürüstsün. Sevdim.' }] }], lines: [
+      [N, 'Işığı kapatıyorsunuz. Karanlıkta iki tek yatak, arada bir komodin, komodinin üstünde iki telefon, ikisi de ters çevrili.'],
+      ['baris', 'Uyudun mu?'],
+      [N, '“Uyuyan biri cevap vermez Barış” diyorsun. Barış karanlıkta gülüyor.'],
+      ['baris', 'Dedem bana araba sürmeyi öğretti. On yedi yaşında. Kasketini taktırdı, “kaptan kasketsiz dümen tutmaz” dedi.'],
+      [N, '“Babaannem de bana dikiş öğretti” diyorsun. “Düğme diktim, iki gün sonra koptu. Kopan düğmeyi hâlâ saklıyor.”'],
+      ['baris', 'Saklıyor mu? Gerçekten?'],
+      [N, '“Bir kavanozda. Kopan bütün düğmeler orada. Hangisinin kimden koptuğunu da biliyor.”'],
+      ['baris', 'O zaman dedemin düğmesi de oradadır. Bin dokuz yüz altmış beşten.'],
+      [N, 'Bir süre ikiniz de konuşmuyorsunuz. Motelin tabelası cızırdıyor. Barış yatakta dönüyor, yüzünü sana çeviriyor.'],
+      ['baris', 'Bir şey sorayım mı? Sen olsan, elli dokuz yıl bekler miydin?'],
+      [N, '“Bilmem” diyorsun. “Ama birinin beni elli dokuz yıl beklediğini bilmek isterdim.”'],
+      ['baris', 'İyi cevap. Uçakta olsak sana fazladan kraker verirdim.']],
+      next: 'b6' },
+
     b0: { set: 'kafe', mood: 'gergin', bolum: 'Bölüm 2 · Konum Atmam', on: ['baba', 'baris', 'gonul'], lines: [
       [N, 'Jandarma on iki dakikada geliyor. Bayram yolunda on iki dakika, mucize demek. Baban bunu bile şikâyet konusu yapıyor: “Bu kadar çabuk geldiyse demek ki boşlar.”'],
       [N, 'Gelen genç bir astsubay. Bıyığı yeni çıkmış, defteri yepyeni. Babanın anlattıklarını dinliyor, yazıyor, sonra kalemi durduruyor.'],
@@ -146,7 +221,7 @@ export const bolum2 = {
       [N, 'Susurluk tabelası görünüyor. Tostçular yan yana dizilmiş, hepsinin önünde arabalar. Hangi tostçu? Fotoğrafta peçetelik vardı. Yeşil peçetelik.', '!bilmece_sakla'],
       [N, 'Susurluk tabelası görünüyor. Anlık bir şey yapıyorsun, kendine bile şaşırarak: sinyali veriyorsun. Annen “mola mı veriyoruz?” diyor. “Ayran” diyorsun. Sadece ayran.', 'bilmece_sakla'],
       ['anne', 'İyi olur. Annen de severdi buranın ayranını. Kim bilir nerede şimdi.', 'bilmece_sakla']],
-      next: 'b2c' },
+      next: 'g2ihbar' },
 
     b2c: { set: 'sokak', on: ['efe', 'baris', 'gonul'], lines: [
       [N, 'Efe bir fikir buluyor. Fotoğraftaki tost. Yeşil peçetelik. Ayran köpüğü. Takipçilerine soruyor: “Bu tost nerede? Bilen yazsın.” Bir dakikada yüz cevap.'],
@@ -220,7 +295,7 @@ export const bolum2 = {
       [N, 'Kimse bilmiyor. Annen bilmiyor. Efe bilmiyor. Sen bilmiyorsun. Babaannen bir kere daha mı kaçmıştı? Baban telefonu kapatıyor. Pompacı çocuk deponun kapağını kapatıyor, “Yolunuz açık olsun, teyzeyi bulun!” diye el sallıyor.']],
       next: 'b4' },
 
-    b4: { set: 'sokak', mood: 'gergin', on: ['baba', 'baris', 'anne'], lines: [
+    b4: { sure: 10, set: 'sokak', mood: 'gergin', on: ['baba', 'baris', 'anne'], lines: [
       [N, 'Balıkesir’e yirmi kilometre kala Bozkurt öksürüyor. Bir kere. İki kere. Sonra kaputun altından beyaz bir duman çıkıyor ve yükseliyor, bir sinyal ateşi gibi.'],
       [N, 'Emniyet şeridine çekiyorsun. Herkes iniyor. Güneş batıyor, tarlalar turuncu, bir traktör yanınızdan geçerken şoförü korna çalıp gülüyor.'],
       ['baba', 'Hararet. Hararet yaptı. Su lazım. Biraz bekleriz, soğur, suyunu koyarız, gideriz. Ben hallederim.'],
@@ -231,9 +306,9 @@ export const bolum2 = {
       [N, 'Uzaktan bir traktör daha geliyor. Römorkunda saman balyaları. Şoför yaşlı bir amca, kasketi gözüne kadar inik.']],
       ipucu: 'Bozkurt’u kim tamir ederse, o gecenin kahramanı o olacak. Ya da en azından kendini öyle sanacak.',
       choices: [
-        { t: '“Baba, sen bilirsin. Su, soğuma, ne gerekiyorsa. Biz yardım ederiz.”', to: 'b4b', set: 'tamir_baba', guven: { baba: +1 } },
-        { t: 'Yol yardımını bekle. Kimse kahraman olmasın, iki saat sabredin.', to: 'b4b', set: 'tamir_cagir' },
-        { t: 'Yola çık, traktöre el salla. Köylüler her şeyi bilir.', to: 'b4b', set: 'tamir_traktor', guven: { baris: +1 } }] },
+        { t: '“Baba, sen bilirsin. Su, soğuma, ne gerekiyorsa. Biz yardım ederiz.”', to: 'b4b', set: 'tamir_baba', adim: 'f2_iz.bozkurt', guven: { baba: +1 } },
+        { t: 'Yol yardımını bekle. Kimse kahraman olmasın, iki saat sabredin.', to: 'b4b', set: 'tamir_cagir', varsayilan: true },
+        { t: 'Yola çık, traktöre el salla. Köylüler her şeyi bilir.', to: 'b4b', set: 'tamir_traktor', adim: 'f2_iz.bozkurt', guven: { baris: +1 } }] },
 
     b4b: { set: 'sokak', mood: 'gergin', on: ['baba', 'baris', 'efe'], lines: [
       [N, 'Baban gömleğinin kollarını sıvıyor. Yarım saat bekliyor, radyatör kapağını bir bezle açıyor, annenin termosundaki suyu boşaltıyor. Çay soğumuş. Radyatöre çay giriyor.', 'tamir_baba'],
@@ -266,7 +341,7 @@ export const bolum2 = {
       ['anne', 'Danışırken annen nikâh masasına oturur, Gönül. Bayramdan sonra her şey olmuş biter.'],
       [N, 'Gönül Hala bunu düşünüyor. Gözleri kısılıyor. Bir plan yapıyor, belli. Bu ailede herkes bu gece bir plan yapıyor. Babaannen de bir yerlerde, büyük ihtimalle, bir plan yapıyor.'],
       [N, 'Baban sonunda kırmızı kutuyu çıkarıyor, bir hap alıyor, sudan bir yudum içiyor. Sonra kutuya bakıp kalıyor. Kutunun üstüne annesinin el yazısıyla “Akşam. Unutma.” yazılmış. Babaannen kaçarken bile ilacını düşünmüş.']],
-      next: 'b4d' },
+      next: 'g2hala' },
 
     b4d: { set: 'kafe', mood: 'gece', on: ['baba', 'baris'], lines: [
       [N, 'Yemekten sonra lokantada iki kişi kalıyor. Baban ve Barış. Sen kapının yanında, çay ocağının önünde. İkisi de seni görmüyor. Ya da görüyor ama aldırmıyor.'],
@@ -328,7 +403,7 @@ export const bolum2 = {
       [N, 'Barış ya da sen, ikinizden biri, “Bu o” diyor. Hangisi dediği önemli değil. İkiniz de biliyorsunuz.'],
       [N, 'Dışarıda bir köpek havlıyor. Motelin tabelası cızırdıyor. Uzaktan bir otobüs geçiyor, bayram yolcuları, uykulu, yorgun.'],
       [N, 'Tam o sırada telefonun titriyor. Babaannen. Bu sefer fotoğraf değil. Yazı. “Uyudun mu?”']],
-      next: 'b6' },
+      next: 'g2barisr' },
 
     b6: { set: 'oda', mood: 'gece', tel: { ad: 'Babaanne 🧵', tur: 'dm' }, on: ['nebahat'], lines: [
       ['nebahat', 'Uyudun mu?'],

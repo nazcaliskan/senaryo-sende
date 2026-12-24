@@ -17,8 +17,82 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum3 = {
-  start: 'c0',
+  start: 'g3soguk',
+  onceki: [
+    ['Babaannen Susurluk’tan bir tost fotoğrafı attı. Bilmece gibi.'],
+    ['Fotoğrafı bütün aileye gösterdin. Baban gaza bastı, babaannen bozuldu.', 'bilmece_aile'],
+    ['Fotoğrafı sildin. Babaannenin sırrı sende.', 'bilmece_sakla'],
+    ['Fotoğrafı yalnızca Barış’a gösterdin. Artık ikiniz bir ekipsiniz.', 'bilmece_baris'],
+    ['Bozkurt yolda hararet yaptı. Gece Zeytin Dalı Motel’de kaldınız.'],
+    ['Barış dedesinin cüzdanındaki fotoğrafı gösterdi: Ayvalık, Temmuz 1965.'],
+    ['Gece yarısı babaannen yazdı: “Uyudun mu?”']],
+  gorevler: [
+    { id: 'f3_gece', ad: 'Gece yarısı pazarlığı', alt: 'Babaannen yüz kırk metre ötede. Aileyi uyandırmadan onunla anlaş, sabah da yüzüne bakabil.',
+      adimlar: [{ id: 'mektup', ad: 'Mektubun hikâyesini doğru anlat' }, { id: 'pazarlik', ad: 'Babaannenle süre pazarlığı yap' }, { id: 'rapor', ad: 'Sabah babaannene rapor ver' }], gerek: 2,
+      odul: { guven: { nebahat: +1 }, not: 'Babaannen sana daha çok güveniyor · sezon ipucu: mektubu saklayan anne değil, “Verilmeyecek” yazan el.' } },
+    { id: 'f3_yan', ad: 'Kaptanın fıkrası', yan: true, alt: 'Hüsnü Kaptan’ın fıkraları komik değil. Ama bir tanesi doğru.',
+      adimlar: [{ id: 'fikra', ad: 'Kaptanın fıkrasını dinle' }],
+      odul: { not: 'Kaptanın fıkrasını dinledin. Babaannen gizlice güldüğünü duydu.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g3soguk), babaanne kutuyu getirirken Hüsnü Kaptan'la uzun konuşma
+    // (g3kaptan, gece_baba yolunda atlanır), mektubun hikâyesini sırala (g3sira), sabah babaanneyle yazışma (g3sabah).
+    g3soguk: { set: 'bahce', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece üç. Bir motel bahçesi. Bir incir ağacı, altında sarı bir ampul, bir semaver, bir tavla tahtası.'],
+      [N, 'İki el sıkışıyor. Üç kere sallanıyor, Kapalıçarşı usulü. Biri yetmiş dokuz yaşında, öbürü senin.'],
+      [N, 'Uzaktan bir horlama sesi geliyor. Düzenli, bir motor gibi. O horlama bu pazarlıktan habersiz.'],
+      [N, 'Bu el sıkışmaya varmak için önce bir tavla oyununu kaybetmen ya da kazanman gerekecek. Hangisi daha zor, henüz bilmiyorsun.']],
+      next: 'c0' },
+
+    g3kaptanr: { route: [['gece_baba', 'c2'], ['', 'g3kaptan']] },
+    g3kaptan: { set: 'bahce', mood: 'gece', on: ['husnu'], adim: 'f3_yan.fikra', tepki: [
+      { satir: 3, secenekler: [{ t: 'Yelek mi?', y: 0, ifade: 'saskin', cevap: 'Yelek. Lacivert. Sürpriz.' }, { t: 'Ne romantik.', y: 1, ifade: 'gulumse', cevap: 'Romantik değil, pratik.' }, { t: 'Kırk kilo çok.', y: -1, cevap: 'Kırk kilo sevgi, evlat.' }] },
+      { satir: 9, secenekler: [{ t: 'Çok güzelmiş.', y: 1, ifade: 'uzgun', cevap: 'Güzel değil. Doğru.' }, { t: '(sus)', y: 0 }, { t: 'Hiç komik değil.', y: -1, ifade: 'kizgin', cevap: 'Biliyorum. Bekle, sonra gülersin.' }] }], lines: [
+      [N, 'Babaannen “Bir dakika, kutuyu getireyim” deyip odasına yürüyor. Hüsnü Kaptan çayını karıştırıyor. Kaşık bardağa bir kere bile değmiyor.'],
+      ['husnu', 'Sen o bavulu taşıyan torun musun?'],
+      [N, '“Hangi bavul?” diyorsun. Hüsnü Kaptan bıyığının altından gülüyor.'],
+      ['husnu', 'Kırk kilo. İçinde gelinlik, iki takım iğne, bir de benim için ördüğü yelek. Kaptan yükünü bilir.'],
+      [N, '“Yelek mi?” diyorsun. “Bayramda? Temmuz sıcağında?”'],
+      ['husnu', 'Ayvalık’ın rüzgârı mevsim dinlemez evlat. Bir fıkra anlatayım mı?'],
+      [N, 'Cevap vermene fırsat kalmıyor. Hüsnü Kaptan çayından bir yudum alıyor, kasketini düzeltiyor.'],
+      ['husnu', 'Temel vapura binmiş. Kaptana sormuş: “Bu vapur Midilli’ye gider mi?” Kaptan “Gider” demiş.'],
+      [N, '“Sonra?” diyorsun.'],
+      ['husnu', 'Sonra Temel inmiş. “Ben burada kalayım, o bir gün buraya gelir” demiş. Elli dokuz yıl beklemiş.'],
+      [N, 'Gülmüyorsun. Hüsnü Kaptan da gülmüyor. Bu fıkra komik değil. Ama doğru.'],
+      ['husnu', 'Komik olmadı, biliyorum. Benim fıkralarım hep böyle. Nebahat da gülmezdi. Sonra gizlice gülerdi.']],
+      next: 'c2' },
+
+    g3sira: { set: 'bahce', mood: 'gece', on: ['nebahat', 'husnu'], lines: [
+      ['nebahat', 'Babana bir gün sen anlatacaksın. Ben anlatırsam ağlar, sonra soğan der. Sen anlat. Doğru sırayla.']],
+      ipucu: 'Önce iskele, sonra ayrılık. Mektup yazıldı ama gelmedi. Gerisi elli dokuz yıl.',
+      oyun: { tur: 'sira', soru: 'Babaannenle Hüsnü Kaptan’ın hikâyesini sırayla anlat.', hata: 3, kartlar: [
+        'Ayvalık iskelesinde bir halat, bir kız', 'Eylülde İstanbul’a dönüş', 'Kurşunlu’dan üç sayfalık bir mektup',
+        'Mektubun üstüne kırmızı kalem: “Verilmeyecek.”', 'Her on dört Mart’ta iskelede bir saat', 'Facebook’ta bir arkadaşlık isteği'],
+        sonucMetni: { dogru: 'Babaannen başını sallıyor. “Tamam. Sen anlatırsın. Ama soğan deme.”', yanlis: 'Hüsnü Kaptan düzeltiyor: “Önce halat, evlat. Her şey halatla başladı.”' } },
+      choices: [
+        { t: 'Hikâyeyi doğru sırayla anlattın.', to: 'c3', sonuc: 'dogru', adim: 'f3_gece.mektup' },
+        { t: 'Hikâyeyi biraz karıştırdın.', to: 'c3' }] },
+
+    g3sabah: { set: 'kafe', mood: 'safak', on: ['baris'], lines: [
+      [N, 'Kahvaltı masasından kalkarken telefonun titriyor. Babaannen. Sabah yedi buçukta. Uyumamış ya da çok erken kalkmış.']],
+      ipucu: 'Babaannen ne olduğunu biliyor. Senden duymak istiyor. Bir de birinin dolmaları ısıtmamasını.',
+      oyun: { tur: 'sohbet', kim: 'nebahat', soru: 'Babaannen sabah raporunu istiyor.', akis: [
+        ['nebahat', 'Günaydın. Baban ne dedi?'],
+        { secenek: [
+          { t: 'Söyledim babaanne. Bağırmadı. Sadece yumurtasını bıraktı.', y: 1, if: 'sabah_itiraf', cevap: [['nebahat', 'Yumurtasını bırakıyorsa ciddi. Ama bağırmadıysa iyi.']] },
+          { t: 'Babam bahçeye geldi zaten. Mektubu okudu.', y: 1, if: 'gece_baba', cevap: [['nebahat', 'Okudu. Soğan dedi. Ben biliyorum, soğan yoktu.']] },
+          { t: 'Hiçbir şey söylemedim. Kızgınım biraz.', y: -1, cevap: [['nebahat', 'Kız. Kızmak serbest. Senin yerine yüzün söylemiştir. Yüzün hep söyler.']] }] },
+        ['nebahat', 'Gönül’e söyle, dolmaları ısıtmasın. Zeytinyağlı dolma soğuk yenir. Isıtırsa annem değilim.'],
+        ['nebahat', 'Bir de Gönül bir şey kuruyor. Telefonla çok konuşuyor. Yüzünden belli.'],
+        { secenek: [
+          { t: 'Gözüm üstünde babaanne.', y: 1, cevap: [['nebahat', 'Aferin. Ama belli etme. Gönül belli edeni hemen anlar.']] },
+          { t: 'Halam seni seviyor, korkuyor sadece.', y: 1, cevap: [['nebahat', 'Biliyorum. Korkan insan en çok sevdiğini kırar. Sen kırma.']] },
+          { t: 'Bunu kendisine söyle.', y: -1, cevap: [['nebahat', 'Söylersem ağlar. Ağlarsa Saniye’yi arar. Saniye’yi ararsa bayram biter.']] }] },
+        ['nebahat', 'Tamam. Yirmi dört saat. Unutma. Ben unutmam.']],
+        sonucMetni: { iyi: 'Babaannen bir kalp gönderiyor. Kırmızı. Sonra yanlışlıkla bir patlıcan. Sonra bir kalp daha.', orta: 'Babaannen “Görüldü” bırakıyor. Yetmiş dokuz yaşında, görüldü bırakmayı da öğrenmiş.', kotu: 'Babaannen sesli mesaj atıyor. Dört saniye. Sadece bir iç çekiş.' } },
+      choices: [
+        { t: 'Babaannene sabah raporunu verdin.', to: 'c6', sonuc: 'iyi', adim: 'f3_gece.rapor' },
+        { t: 'Babaannenle sabah yazıştın.', to: 'c6' }] },
+
     c0: { set: 'oda', mood: 'gece', bolum: 'Bölüm 3 · Oda Yedide Biri Horluyor', on: ['baris'], lines: [
       [N, 'Saat ikiyi on geçiyor. Babaannen yüz kırk metre ötede. Ve bunu bu motelde bilen iki kişi var: sen ve Barış.'],
       [N, 'Barış yatağın kenarında, ayakkabılarını giymiş bile. Bağcıklarını çift düğüm atmış. Kabin memurları acil durumda hazırlıklıdır.', '!oda_araba'],
@@ -98,7 +172,7 @@ export const bolum3 = {
       [N, 'Babaannen pulları topluyor, sinirli gibi yapıyor. Ama pulları tahtaya dizerken birini Hüsnü’nün tarafına koyuyor, bir hediye gibi. Hüsnü fark ediyor. Bir şey demiyor. Bıyığının altından gülüyor.'],
       [N, 'Motel sahibi sana eğiliyor. Fısıldıyor: “Bunlar evli mi? Kırk yıllık gibi kavga ediyorlar.” Cevap vermiyorsun. Ne diyeceksin? Elli dokuz yıllık, ama evli değiller. Henüz.'],
       [N, 'Uzaktan bir köpek havlıyor. Babaannen saatine bakıyor. Sonra çantasına uzanıyor, içinden sararmış bir zarf çıkarıyor. Köşeleri yumuşamış, kat yerleri yırtılmak üzere. Elli dokuz yıllık bir zarf.']],
-      next: 'c2' },
+      next: 'g3kaptanr' },
 
     c2: { set: 'bahce', mood: 'gece', on: ['nebahat', 'husnu'], lines: [
       ['nebahat', 'Bin dokuz yüz altmış beş. Temmuz. On dokuz yaşındayım. Teyzemin Ayvalık’taki evine gönderdiler beni, terziliği öğreneyim diye. Teyzem terziydi.'],
@@ -151,7 +225,7 @@ export const bolum3 = {
       ['nebahat', 'Ben de her yaz Ayvalık’a geldim. Çocuklarla. İskeleye inmedim. Bir kere bile. Korktum. Görürsem ne yapacağımı bilmiyordum.'],
       [N, 'Hüsnü sana dönüyor. “Bak evlat” diyor. “Korkmak kötü bir şey değil. Ama elli dokuz yıl korkmak, o fazla. Biz fazla korktuk.”'],
       [N, 'Yüz kırk metre ötede motelin tabelası cızırdıyor. Bir harfi sönük. “Zeytin Dal Motel.” Babaannen tabelaya bakıp gülüyor. “Dikişi kaçmış” diyor.']],
-      next: 'c3' },
+      next: 'g3sira' },
 
     c3: { set: 'bahce', mood: 'gece', on: ['nebahat', 'husnu'], lines: [
       ['nebahat', 'Şimdi beni dinle. Bayramda evleneceğim. Yerini söylemiyorum, çünkü söylersem Turan duyar. Turan duyarsa bir şey yapar. Ne yapacağını bilmiyorum ama yapar.'],
@@ -165,7 +239,7 @@ export const bolum3 = {
       [N, 'Bir de aklına Turan Amca’nın feribottaki sesi geliyor. “Tapu işlerini konuşalım. Ben hepsini hallederim.” Babaannen o an çayını tabağa nasıl bıraktıysa, şimdi de aynı sertlikle bakıyor.', '!msj_turan']],
       ipucu: 'Babaannen bir pazarlık açtı. Sen ne istersen iste, o mutlaka bir şey isteyecek. Senin istediğin şey, sonraki bölümlerde seni koruyacak ya da yakacak.',
       choices: [
-        { t: '“Tamam. Yirmi dört saat. Ama her gece bir mesaj atacaksın.”', to: 'c3b', set: 'pazarlik_saat', guven: { nebahat: +1 } },
+        { t: '“Tamam. Yirmi dört saat. Ama her gece bir mesaj atacaksın.”', to: 'c3b', set: 'pazarlik_saat', adim: 'f3_gece.pazarlik', guven: { nebahat: +1 } },
         { t: '“Yirmi dört saat olmaz. Şimdi babamı ara. Sesini duysun.”', to: 'c3b', set: 'pazarlik_ara', guven: { baba: +1, nebahat: -1 } },
         { t: '“Bir şartım var: Turan Amca’nın hiçbir kâğıdına imza atmayacaksın.”', to: 'c3b', set: 'soz_imza' }] },
 
@@ -248,7 +322,7 @@ export const bolum3 = {
       ['gonul', 'O kadın! O kadın dediği benim annem! Bu Haluk Bey kim oluyor da benim anneme o kadın diyor?'],
       ['baris', 'Babam. Haluk Bey benim babam. Ve evet, kaba biri. Özür dilerim.'],
       [N, 'Gönül Hala bir an bocalıyor. Kızgınlığını yöneltecek yeni bir hedef buldu. Haluk Bey. Henüz görmedi ama şimdiden nefret ediyor. Bu da bir tür aile bağı.']],
-      next: 'c6' },
+      next: 'g3sabah' },
 
     c5baba: { set: 'kafe', mood: 'safak', on: ['baba', 'gonul', 'anne'], lines: [
       [N, 'Baban çatalını bırakıyor. Herkese bakıyor. Elli sekiz yıllık hayatında ilk defa bir masada ayağa kalkıyor, konuşma yapacak gibi.'],
@@ -262,7 +336,7 @@ export const bolum3 = {
       ['gonul', 'Ben kabul etmiyorum. Bir bayram, bir adam, bir nikâh. Bu kadar basit mi? Peki ya miras? Peki ya Cunda’daki ev? Peki ya annemin zeytinliği?'],
       [N, 'Barış masaya geliyor, saçları ıslak, gömleği yine ütülü. “Babam aradı” diyor. “Cunda’da. Dedemin evine yeni kilit taktırmış. O kadın girmesin diye.”'],
       [N, 'Gönül Hala kızarıyor. “O kadın” dediği kendi annesi. Kızgınlığını yöneltecek yeni bir hedef buldu: Haluk Bey.']],
-      next: 'c6' },
+      next: 'g3sabah' },
 
     c6: { set: 'sokak', on: ['gonul', 'baris', 'baba'], lines: [
       [N, 'Ayvalık yolu. Zeytinlikler başlıyor. Gümüş yapraklar güneşte parlıyor, rüzgârda dönüyor. Yolun kenarında bir tabela: “Edremit Körfezi. Dünyanın En Temiz Havası.”'],

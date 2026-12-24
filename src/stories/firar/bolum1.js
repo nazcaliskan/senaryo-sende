@@ -20,8 +20,81 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum1 = {
-  start: 'a0',
+  start: 'g1soguk',
+  gorevler: [
+    { id: 'f1_yol', ad: 'Bozkurt yola çıkıyor', alt: 'Direksiyon sende. Aileyi, bavulları ve babaanneni Edremit’e kadar götür. Hepsini.',
+      adimlar: [{ id: 'bavul', ad: 'Babaannenin bavulunu kendin taşı' }, { id: 'grup', ad: 'Aile grubundaki yangını söndür' }, { id: 'iz', ad: 'Tesiste babaannenin izini bul' }], gerek: 2,
+      odul: { guven: { nebahat: +1 }, not: 'Babaannen sana daha çok güveniyor · sezon ipucu: babaannen iz bırakmadan kaçmaz, bilerek bırakır.' } },
+    { id: 'f1_yan', ad: 'Hüsnü kim?', yan: true, alt: 'Babaannenin telefonunda bir isim yanıp sönüyor. Kim bu adam?',
+      adimlar: [{ id: 'husnu', ad: 'Telefondaki adı fark et' }],
+      odul: { not: 'Hüsnü adını aklına yazdın. Babaannen de aklına yazdığını biliyor.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar"): soğuk açılış (g1soguk), feribotta aile
+    // grubu (g1grup, sohbet), güvertede babaanneyle konum dersi (g1konum, uzun konuşma), tesiste iz (g1ara, ara),
+    // köy yolu kararı süreli (a6). Eski düğümler ve bayraklar aynen duruyor.
+    g1soguk: { set: 'kafe', mood: 'gergin', soguk: true, lines: [
+      [N, 'Bir otoyol tesisi. Öğlen bir buçuk. Gri bir minibüsün camına el yazısıyla bir not yapışmış, köşesi rüzgârda titriyor.'],
+      [N, 'Notun altında bir imza: “Nebahat.” Kaputun üstünde alüminyum folyoya sarılmış bir dolma. Kimse dokunmamış.'],
+      [N, 'Altı kişi cama bakıyor. Biri jandarmayı arıyor, biri ağlıyor, biri canlı yayında. Sen telefonuna bakıyorsun.'],
+      [N, 'Bu cama varmak için önce sabahın beşinde kırk kiloluk bir bavulu dört kat aşağı indirmen gerekecek.']],
+      next: 'a0' },
+
+    g1grup: { set: 'vapur', on: ['nebahat'], lines: [
+      [N, 'Cebin titriyor. Bir kere, iki kere, on bir kere. Aile grubu uyandı. Aynı salonda, üç metre arayla oturan altı kişi birbirine yazıyor.']],
+      ipucu: 'Bu grupta herkes aynı anda konuşur, kimse dinlemez. Bir kişiyi sakinleştir, gerisi kendiliğinden susar.',
+      oyun: { tur: 'sohbet', kim: 'gonul', grup: true, baslik: 'Kozluca Yolcuları', soru: 'Aile grubu feribotta alev aldı. Söndür.', akis: [
+        ['gonul', 'ARKADAŞLAR ACİL. Annemin bavulu neden bu kadar ağır?'],
+        ['efe', 'yayındayım hala, bavul konusu çok tuttu, devam edin'],
+        ['anne', 'Sarmaları kim yedi? Saydım, kırk iki tane eksik.'],
+        ['gonul', 'Saniye Teyze diyor ki bavulda altın olabilir. Ya da tapu. Saniye Teyze bilir.'],
+        { secenek: [
+          { t: 'Hala, bavulda kumaş var. Babaannem terzi.', y: 1, cevap: [['gonul', 'Kırk kilo kumaş mı? Kime dikiyor, bütün köye mi?'], ['anne', 'Bırak Gönül, kadın dikiş diker.']] },
+          { t: 'Bavulu ben taşıdım, içi beni ilgilendirmez.', y: 0, cevap: [['gonul', 'Seni ilgilendirmez de beni ilgilendirir. Ben kızıyım.']] },
+          { t: 'Saniye Teyze’yi de gruba ekleyelim mi?', y: -1, cevap: [['efe', 'EKLEYİN. yayın patlar'], ['anne', 'Sakın.']] }] },
+        ['baba', 'Telefonla yazışmayın. Karşı karşıya oturuyoruz.'],
+        ['baba', 'Ayrıca sarmaları ben yedim. Dokuz tane. Kırk ikiyi kim yedi bilmiyorum.'],
+        { secenek: [
+          { t: 'Efe, yayını kapat da grup bir nefes alsın.', y: 1, cevap: [['efe', 'tamam abi. üç dakika. sonra açarım']] },
+          { t: 'Babaanneme soralım, o ne diyor?', y: 0, cevap: [['gonul', 'Annem grupta yok. Ben çıkardım. Çok sesli mesaj atıyordu.']] },
+          { t: 'Herkes çayını içsin, kimse yazmasın.', y: 1, cevap: [['anne', 'Aferin. Çaylar geliyor.'], ['gonul', 'Ben yine de bir şey olacak diyorum.']] }] }],
+        sonucMetni: { iyi: 'Grup sustu. Feribotta altı kişi aynı anda çay içiyor. Tarihî bir an.', orta: 'Grup biraz sustu. Saniye Teyze hâlâ arıyor.', kotu: 'Grup alev aldı. Gönül Hala dört dakikalık sesli mesaj atıyor.' } },
+      choices: [
+        { t: 'Aile grubunu sakinleştirdin.', to: 'a5', sonuc: 'iyi', adim: 'f1_yol.grup' },
+        { t: 'Aile grubu kendi hâlinde kaynadı.', to: 'a5' }] },
+
+    g1konum: { set: 'vapur', on: ['nebahat'], tepki: [
+      { satir: 5, secenekler: [{ t: 'Çok tatlısın.', y: 1, ifade: 'gulumse', cevap: 'Tatlı değilim, terziyim.' }, { t: '(gül)', y: 0, ifade: 'kahkaha' }, { t: 'Konuya gel.', y: -1, cevap: 'Geliyorum, acele etme.' }] },
+      { satir: 9, secenekler: [{ t: 'Olur tabii.', y: 1, cevap: 'Olur. Bak, sen anlıyorsun.' }, { t: 'Ne sürprizi?', y: 0, ifade: 'saskin', cevap: 'Sürprizin adı söylenmez.' }, { t: 'Bu iş kokuyor.', y: -1, cevap: 'Deniz kokuyor. Başka bir şey yok.' }] }], lines: [
+      [N, 'Feribot iskeleye yanaşmadan babaannen telefonunu sana uzatıyor. Ekran parmak izi dolu. Yazı boyutu en büyükte.'],
+      ['nebahat', 'Göster bakayım. Şu konum dedikleri nasıl atılıyor?'],
+      [N, '“Kime atacaksın babaanne?” diyorsun. Babaannen duymazdan geliyor. Denize bakıyor.'],
+      ['nebahat', 'Sen göster. Kime atacağımı ben bilirim.'],
+      [N, 'Ataş simgesine basıyorsun. Konum. Haritada mavi bir nokta beliriyor: feribot, deniz ve ortada babaannen.'],
+      ['nebahat', 'Bu mavi nokta ben miyim? Ay, ne kadar küçüğüm.'],
+      [N, '“Herkes küçük babaanne, harita büyük” diyorsun. Gülüyor. Naftalini cebine koyuyor.'],
+      ['nebahat', 'Peki bunu kapatmak? Kimse beni görmesin istersem?'],
+      [N, 'Elin bir an duruyor. “Neden kapatasın ki?” diyorsun. Sesin istemeden inceliyor.'],
+      ['nebahat', 'Sürpriz yapacaksam diye. Yetmiş dokuzunda insanın sürprizi olmaz mı?'],
+      [N, 'Ayarlara giriyorsun. Konum servisleri. Yeşil bir düğme. Babaannen parmağını düğmenin üstünde tutuyor ama basmıyor.'],
+      ['nebahat', 'Tamam. Öğrendim. Sen bunu unut. Ben unutmam.']],
+      next: 'a6' },
+
+    g1ara: { set: 'kafe', mood: 'gergin', lines: [
+      [N, 'Tesisin kafesi. Bayram kalabalığı, kaşık sesleri, televizyonda maç özeti. Babaannen buradan geçtiyse bir şey bırakmıştır. Hep bırakır.']],
+      ipucu: 'Babaannen terzidir. Terzi gittiği yerde ya bir düğme ya bir iplik unutur.',
+      oyun: { tur: 'ara', soru: 'Babaannen kafeden geçmiş olmalı. İzini bul.', gerek: 2, hak: 3,
+        noktalar: [
+          { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Yerde lila bir düğme. Babaannenin hırkasından. İpliği temiz kesilmiş, kopmamış. Bunu biri bilerek bırakmış.' },
+          { yer: 'raf', ad: 'Kavanoz rafı', t: 'Kavanozların önünde bir naftalin. Yalnız, beyaz, yuvarlak. Bu tesiste naftalin taşıyan bir tek kişi var.' },
+          { yer: 'tablo', ad: 'Küçük tablo', t: 'Tablonun çerçevesine bir peçete sıkıştırılmış. Üstünde titrek bir el yazısı: “Çay 2, kahve 1. Kaptan şekersiz.”' },
+          { yer: 'tabure', ad: 'Bar taburesi', bos: true, t: 'Taburede biri kasketini unutmuş. Kaptan kasketi değil. Bir futbol takımının. Bu başka birinin dramı.' },
+          { yer: 'menu', ad: 'Menü tahtası', bos: true, t: 'Menüde havuçlu kek var. Babaannen havuçlu kek yemez. “Havuç tatlı olmaz” der. Burada değil.' },
+          { yer: 'duvar', ad: 'Tuğla duvar', bos: true, t: 'Duvarın dibinde bir tır şoförü uyuyor. Sana bir göz açıyor: “Teyzeyi görmedim abi.” Sormadın ama sağ olsun.' }],
+        sonucMetni: { tamam: 'Bir düğme, bir naftalin, bir peçete. Babaannen kaybolmamış. Yol göstermiş.', eksik: 'Kafede bir şey bulamadın. Ama arkandan biri “Kaptan şekersiz” diye gülüyor.' } },
+      choices: [
+        { t: 'Babaannenin bıraktığı izleri buldun.', to: 'a9', sonuc: 'tamam', adim: 'f1_yol.iz' },
+        { t: 'Kafede iz bulamadın.', to: 'a9' }] },
+
     a0: { set: 'ev', mood: 'safak', bolum: 'Bölüm 1 · Sabah Beşte Yola Çıkılır', on: ['baba', 'nebahat'], lines: [
       [N, 'Olay şu: babaannen bugün kaçacak. Ama bunu henüz kimse bilmiyor. Sen bile.'],
       [N, 'Saat dördü elli beş geçiyor. Bakırköy’deki evde bütün ışıklar yanık, çünkü baban “trafiğe yakalanmayalım” diye herkesi dörtte kaldırdı.'],
@@ -39,7 +112,7 @@ export const bolum1 = {
       ['nebahat', 'Lazım olur diye koydum. Senin işin değil, Necati.']],
       ipucu: 'Bu bavul bu yolculukta bir kez daha karşına çıkacak. Ona nasıl davrandığın, babaannenin sana ne kadar güveneceğini belirleyecek.',
       choices: [
-        { t: 'Hiçbir şey sormadan bavulu kap, merdivenden indir.', to: 'a0b', set: 'bavul_tasi', guven: { nebahat: +1 } },
+        { t: 'Hiçbir şey sormadan bavulu kap, merdivenden indir.', to: 'a0b', set: 'bavul_tasi', adim: 'f1_yol.bavul', guven: { nebahat: +1 } },
         { t: '“Babaanne, bu bavulda ne var? Ciddi soruyorum.”', to: 'a0b', set: 'bavul_sor' },
         { t: '“Baba, bu bavul ağır, bir bak istersen.”', to: 'a0b', set: 'bavul_baba', guven: { nebahat: -1, baba: +1 } }] },
 
@@ -138,9 +211,9 @@ export const bolum1 = {
       [N, 'Martı bağırıyor. Feribot düdüğü uzaktan ötüyor. Babaannen yüzüne bakıyor ve bekliyor. Ne soracaksın, merak ediyor.']],
       ipucu: 'Bazı sorular sorulunca geri alınmaz. Bazı fotoğraflar da öyle.',
       choices: [
-        { t: '“Hüsnü kim babaanne? Facebook’taki arkadaş mı?”', to: 'a3b', set: 'hus_sor' },
+        { t: '“Hüsnü kim babaanne? Facebook’taki arkadaş mı?”', to: 'a3b', set: 'hus_sor', adim: 'f1_yan.husnu' },
         { t: 'Hiçbir şey görmemiş gibi yap. “Martılar ne kadar büyük, değil mi?”', to: 'a3b', set: 'hus_gormedin', guven: { nebahat: +1 } },
-        { t: 'Babaannen denize dönünce, telefonunla ekranın fotoğrafını çek. Lazım olabilir.', to: 'a3b', set: 'hus_foto', guven: { nebahat: -1 } }] },
+        { t: 'Babaannen denize dönünce, telefonunla ekranın fotoğrafını çek. Lazım olabilir.', to: 'a3b', set: 'hus_foto', adim: 'f1_yan.husnu', guven: { nebahat: -1 } }] },
 
     a3b: { set: 'iskele', mood: 'safak', on: ['nebahat'], lines: [
       [N, 'Babaannen bir an susuyor. Sonra gülüyor. Gülüşünde yirmi yaşında bir kız var.', 'hus_sor'],
@@ -202,7 +275,7 @@ export const bolum1 = {
       [N, 'Sen o parmağa bakıyorsun. Yüzük yok. Ama parmakta ince, beyaz bir iz var. Kırk yıl önce bir yüzük çıkarılmış ya da yeni bir yüzük denenmiş. Terzinin parmağı ölçüyü unutmaz.'],
       ['anne', 'Anne, şaka mıydı gerçekten? Ben kalbimden gidiyordum.'],
       ['nebahat', 'Şaka Sevda. Ye sarmanı. Soğuk soğuk güzel.']],
-      next: 'a5' },
+      next: 'g1grup' },
 
     a5: { set: 'vapur', on: ['nebahat'], lines: [
       [N, 'Güverteye çıkan merdivenin başında, rüzgârın içinde duruyorsunuz. Babaannen hırkasına sarılmış. Denizden tuz kokusu geliyor, motorun mazot kokusuyla karışık.'],
@@ -230,9 +303,9 @@ export const bolum1 = {
       [N, 'Babaannen kahkahayı basıyor. Uzun, yüksek, biraz da sinirli. “İnternet” diyor. “İnsanlar her şeyi uyduruyor.”'],
       [N, 'Sonra merdivenden aşağı iniyor. Hızlı. Yetmiş dokuz yaşında bir kadın için çok hızlı.'],
       [N, 'Efe sana bakıyor. Sen Efe’ye bakıyorsun. Gelinlik. Kırk kilo. Terzinin bavulu. Bir şey birleşiyor ama hâlâ tam değil.']],
-      next: 'a6' },
+      next: 'g1konum' },
 
-    a6: { set: 'sokak', on: ['baba', 'anne', 'gonul'], lines: [
+    a6: { sure: 9, set: 'sokak', on: ['baba', 'anne', 'gonul'], lines: [
       [N, 'Topçular’dan çıkıyorsunuz. Bursa yolu. Otoyol ağır, ama akıyor. Ön panelde o ışık yanıp sönmeye devam ediyor.'],
       [N, 'Yarım saat sonra trafik duruyor. Tamamen. Önünde kilometrelerce kırmızı stop lambası. Bir kamyonun arkasında yazıyor: “Acele eden ecele gider.” Kimse acele edemiyor zaten.'],
       [N, 'Annen sarma dağıtıyor. Gönül Hala Saniye Teyze’yle üçüncü telefon görüşmesinde. Efe yayında, başlığı değiştirmiş: “TRAFİKTE 3. SAAT. TEYZEMİN BAVULUNDA GELİNLİK Mİ VAR?”'],
@@ -244,7 +317,7 @@ export const bolum1 = {
       ipucu: 'Kestirme yollar her zaman kısa değildir. Ama babanla aranda bir şeyi kısaltabilir.',
       choices: [
         { t: 'Babanı dinle, sağa kır. Köy yolu.', to: 'a6b', set: 'kisa_yol', guven: { baba: +1 } },
-        { t: '“Otoyolda kalıyoruz baba. Trafik açılır.”', to: 'a6b', set: 'ana_yol' }] },
+        { t: '“Otoyolda kalıyoruz baba. Trafik açılır.”', to: 'a6b', set: 'ana_yol', varsayilan: true }] },
 
     a6b: { set: 'sokak', on: ['baba', 'anne', 'nebahat'], lines: [
       [N, 'Sağa kırıyorsun. Bozkurt toprak yolda zıplıyor, tencerenin kapağı bir kere havaya kalkıyor. Annen kapağa atlıyor, sarmaları kurtarıyor.', 'kisa_yol'],
@@ -333,7 +406,7 @@ export const bolum1 = {
       [N, 'Barış arkandan yetişiyor. Neler olduğunu anlamaya çalışıyor, sonra bir şey görüyor ve donup kalıyor.'],
       ['baris', 'Bir dakika. Bu benim arabam. Şuradaki beyaz araba. Az önce buradaydı. Şimdi... yok.'],
       [N, 'Ve otoparkın girişinde, tam Bozkurt’un yanında, bir boşluk. Yağ lekesi kalmış asfaltta. Bir araba buradaydı, artık yok.']],
-      next: 'a9' },
+      next: 'g1ara' },
 
     a9: { set: 'kafe', mood: 'gergin', on: ['baba', 'anne', 'gonul', 'efe', 'baris'], lines: [
       [N, 'Bozkurt’un yanında herkes toplanıyor. Bagaj açık. Kırmızı bavul yok. Bir de babaannenin soğuk çantası yok. Hayır, soğuk çanta duruyor, ama üstünde bir not var.'],

@@ -49,3 +49,15 @@ mektup (1965 mektubu), kooperatif (zeytin teslim kaydı Turan adına), banka (ip
 
 ## Sonlar (sonlar.js)
 e_zeytin (klasik) · e_kaptan (Barış, klasik) · e_muhur (Nehir, klasik) · e_midilli (sapma) · e_canli (komik) · e_bayram_bitti (karanlık) · e_bos_sandalye (buruk)
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+- 1: soğuk açılış (tesisteki cam ve not). Görev `f1_yol` (bavul / grup / iz), yan `f1_yan` (husnu). g1grup aile grubu sohbeti
+  (Gönül, Efe, annen, baban; kırk iki sarma), g1konum: babaanne konum atmayı ve kapatmayı öğreniyor (uzun konuşma), g1ara: tesis
+  kafesinde lila düğme, naftalin, “Kaptan şekersiz” peçetesi. a6 süreli (varsayılan otoyolda kal = ana_yol).
+- 2: soğuk açılış (motel, “Uyudun mu?”). Görev `f2_iz` (ihbar / hala / bozkurt), yan `f2_yan` (Kenan_1975, Efe’nin hızlıca geçtiği
+  fotoğraf). g2ihbar doğru tost fotoğrafı (kanıt), g2hala: Gönül “annem bunadı mı?” diye özelden yazıyor, Turan Amca’nın tapu merakı
+  ilk kez sezdiriliyor. b4 süreli (varsayılan yol yardımı = tamir_cagir). g2baris karanlıkta uzun konuşma (düğme kavanozu; oda_araba
+  yolunda atlanır).
+- 3: soğuk açılış (gece üç, Kapalıçarşı usulü el sıkışma). Görev `f3_gece` (mektup / pazarlik / rapor), yan `f3_yan` (fikra).
+  g3kaptan: Hüsnü Kaptan’ın Temel fıkrası, bavuldaki lacivert yelek (gece_baba yolunda atlanır). g3sira mektubun hikâyesi,
+  g3sabah babaannenin sabah raporu (dolmalar soğuk yenir; “Gönül bir şey kuruyor”).
