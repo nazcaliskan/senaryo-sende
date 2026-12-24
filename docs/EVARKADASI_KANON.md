@@ -215,13 +215,12 @@ Bulunan sorunlar ve düzeltmeler (bölüm dosyalarına işlendi; düğüm/bayrak
 Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrıntı: docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar".
 - 1: soğuk açılış (04.07 mutfak). Görev `e1_ev` (anahtar = anahtar_sor / salon / ece / recel = recel_mesaj ya da recel_postit; ödül ece +1). Yan `e1_yan`
   (a3b’de silinmiş "Kural 5"). a3 -> g1ara (ev plakası: sardunyanın toprağı ıslak, pervazda ekmek kırıntısı, balkon camında dışarıdan avuç izi) -> a3b.
-  a4 -> g1ege0 -> g1ege (Ege’nin süt köpürtücüyle "canlı yayını": "Duvar ince, kira kalın" podcast adı oldu; "iki kez kilitliyorsa ya korkuyordur
-  ya hırsızdır") -> a5. a6 -> g1ece (Ece "erken çağırdılar"; "dört kural var") -> a6r. a8 süreli karar (varsayılan kayit).
+  a5 bölündü: kafedeki tepki satırlarından sonra g1ege (Ege’nin süt köpürtücüyle "canlı yayını": "Duvar ince, kira kalın" podcast adı oldu; "iki kez kilitliyorsa ya korkuyordur
+  ya hırsızdır") -> a5b (öğle arası, annenin telefonu). a6 -> g1ece (Ece "erken çağırdılar"; "dört kural var") -> a6r. a8 süreli karar (varsayılan kayit).
 - 2: soğuk açılış (salı 11.12, boş evde ses ve deklanşör). Görev `e2_iz` (yazi / koku = saniye_defter ya da cati_bak / salon / tuzak = sac_teli ya da kamera /
-  sira; ödül umut +1). b1 süreli karar (varsayılan umut_mesafe). b3 -> g2ege0 -> g2ege (Ege derin dondurucuda uyuyakalmış; buzdolabı sesiyle insanları
-  ağlatmak istiyor) -> b4. b5 bölündü: salondaki satırlar g2ara’ya dönüştü (aralanmış perde, kolda kremli iz, kadraja çekilmiş saksı) -> b5b.
-  b5b -> g2sira (reçel, kavanoz, yabancı not, parfüm, kapüşonlu) -> b6.
+  sira; ödül umut +1). b1 süreli karar (varsayılan umut_mesafe). b4 bölündü: kantin tepkisinden sonra g2ege (Ege derin dondurucuda uyuyakalmış; buzdolabı sesiyle insanları
+  ağlatmak istiyor) -> b4b (merdivendeki koku, delil koku). b5 bölündü: salondaki satırlar g2ara’ya dönüştü (aralanmış perde, kolda kremli iz, kadraja çekilmiş saksı) -> g2sira (reçel, kavanoz, yabancı not, parfüm, kapüşonlu) -> b5b.
 - 3: soğuk açılış (çatı kapısı, kese kâğıdı). Görev `e3_kira` (tolga = tolga_yuzles ya da kapi_hakki / salon / iz = iz_foto / anne / kapusonlu = kovala ya da
-  foto_cek; ödül ece +1). c0 -> g3ara (kombi bakımında Tolga’nın dokunduğu perde, saksı, kremli kol) -> c1. c2 -> g3nev (balkonda Nevzat Bey: Melahat
-  akşamüstü sulardı; kapıdaki saksının "Ben de koparmadım" çubuğu; g3_melahat / g3_kira / g3_sus) -> c3. c4 -> g3anne (Burak müdür yardımcısı,
+  foto_cek; ödül ece +1). c1 bölündü: Tolga’ya verilen cevabın tepkisinden sonra g3ara (kombi bakımında Tolga’nın dokunduğu perde, saksı, kremli kol) -> c1b. c4 -> g3nev (iskeleye çıkmadan Nevzat Bey yalnız gelir, balkonda: Melahat
+  akşamüstü sulardı; kapıdaki saksının "Ben de koparmadım" çubuğu; g3_melahat / g3_kira / g3_sus) -> g3anne (Burak müdür yardımcısı,
   "odan duruyor") -> c5. c9 süreli karar (varsayılan cati_dinle).

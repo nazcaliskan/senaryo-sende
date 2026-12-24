@@ -122,10 +122,10 @@ Mekân notları: yeni mekân yok. Bahçe ve sofra 'bahce' ('gergin' / 'bahce'); 
 Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrıntı: docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar".
 test/yali.test.js 1. ve 2. bölümün karar dizilerini sayar (768, 1152): bu iki bölümde yeni düğümler dallanmaz; mini oyunların
 tek sonucu vardır, görev adımları düğüme girince ya da var olan kararlarla gelir.
-- 1: soğuk açılış (mahzen, sandık, merdivende gölge). Görev `y1_sofra` (ekran = ekrani_gordun / kalfa = kalfa_sandalye / salon / hatice / mektup; 4 adım; ödül hatice +1).
+- 1: soğuk açılış (mahzen, sandık, merdivende gölge). Görev `y1_sofra` (ekran = ekrani_gordun / kalfa = kalfa_sandalye / salon / hatice / mektup = acik; 3 adım; ödül hatice +1).
   b1m süreli karar (varsayılan salonda kal). g1ara boş salon (yalı plakası: dosyadan kaymış ipotek sayfası, Kenan’ın imzası; balkon camında avuç izi;
-  piyanoya giden yolda toz). g1hat: Hatice sofrayı toplarken ("Kenan korkunca yemezdi, sen iki tabak yerdin"; anahtar "kapı aramaz, sabır arar";
-  "Piyanonun kapağını kimse kaldırmasın"). g1sira iskeleye çıkmadan geceyi sırala (b1m1/b1m2 -> g1ara; zarf_cebinde, b1f1, b1f2 -> g1sira -> b2).
+  piyanoya giden yolda toz; yalnızca b1m1 yolunda). g1hat: Hatice sofrayı toplarken ("Kenan korkunca yemezdi, sen iki tabak yerdin"; anahtar "kapı aramaz, sabır arar";
+  "Piyanonun kapağını kimse kaldırmasın"). g1sira iskeleye çıkmadan geceyi sırala (b1m1 -> g1ara -> g1hat -> b1d; zarf_cebinde, b1f1, b1f2 -> g1sira -> b2).
 - 2: soğuk açılış (yoğun bakım koridoru, sandalyede pirinç anahtar, bastonlu adam). Görev `y2_gece` (kenan = kenani_cektin / koridor / hatice /
   nevzat = nevzat_red ya da nevzat_sordu; ödül muzeyyen +1). k5m süreli karar (varsayılan yerinde otur). k5h, k5k -> g2ara (hastane plakası:
   refakatçi formunda yakınlık hanesi boş; asansörden çamurlu izler; "İLERİDİR, DÜZELTMEYİN" saat) -> g2kanit (bankoda refakatçi kartı) ->

@@ -18,14 +18,14 @@ import { N } from '../_ortak.js';
 // Mekânlar: yali (sofra, merdiven, babaannenin odası, çalışma odası), iskele, bahce (mahzene inen yol, bahçıvan kulübesi), mahzen.
 // GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar"):
 //   g1soguk soğuk açılış (mahzen) -> b1 · b1m süreli karar (babaannen merdivende; varsayılan: salonda kal)
-//   g1ara salon boşalınca etrafa bak (ara; yalı plakası) · g1hat Hatice Kalfa'yla sofra toplanırken (uzun konuşma, tepki çipleri)
+//   b1m1 (merdivende) -> g1ara salon boşalınca etrafa bak (ara; yalı plakası) · g1hat Hatice Kalfa'yla sofra toplanırken (uzun konuşma, tepki çipleri)
 //   g1sira iskeleye çıkmadan geceyi sırala (sıra). Bu bölümün karar sayısı test/yali.test.js'te sayılır: yeni düğümler
 //   dallanmaz (mini oyunların tek sonucu var, adımlar düğümle ya da var olan kararlarla gelir).
 export const bolum1 = { ad: 'Boş Sandalye', start: 'g1soguk',
   gorevler: [
     { id: 'y1_sofra', ad: 'Sofradaki sırlar', alt: 'Babaannen bu gece vasiyetini açıklayacak. Sofrada herkes bir şey saklıyor.',
       adimlar: [{ id: 'ekran', ad: 'Kenan’ın telefonuna göz at' }, { id: 'kalfa', ad: 'Hatice Kalfa’yı sofraya oturt' }, { id: 'salon', ad: 'Boş salonu kolaçan et' },
-        { id: 'hatice', ad: 'Hatice Kalfa’yla konuş' }, { id: 'mektup', ad: 'Dedenin zarfını al' }], gerek: 4,
+        { id: 'hatice', ad: 'Hatice Kalfa’yla konuş' }, { id: 'mektup', ad: 'Dedenin zarfını herkesin önünde aç' }], gerek: 3,
       odul: { guven: { hatice: +1 }, not: 'Hatice Kalfa sana daha çok güveniyor · sezon ipucu: bu evde her şey sayılır, sırlar hariç.' } }],
   nodes: {
   g1soguk: { set: 'mahzen', mood: 'gece', soguk: true, lines: [
@@ -301,7 +301,7 @@ export const bolum1 = { ad: 'Boş Sandalye', start: 'g1soguk',
     ['selim', 'Bu sofraya geri gelmeyecektim {ad}. Biliyorum. Ama bu gece burada olmasaydım, yarın sabah bunu senden başka biri anlatacaktı. Daha kötü anlatacaktı.'],
     [N, 'Kenan büfeden rakı şişesini alıp kendine bir bardak dolduruyor, su katmadan bir dikişte içiyor. Telefonu cebinde yine titriyor.'],
     [N, 'Ekrana bakmasan da biliyorsun: vade, biz unutmadık.', 'ekrani_gordun'],
-    [N, 'Kenan telefona bakmadan kapatıyor. Selim dosyayı koltuğunun altına sıkıştırıp sana bir adım atıyor; ne söyleyecek?']], next: 'g1ara' },
+    [N, 'Kenan telefona bakmadan kapatıyor. Selim dosyayı koltuğunun altına sıkıştırıp sana bir adım atıyor; ne söyleyecek?']], next: 'b1d' },
 
   b1d: { on: ['kenan', 'selim'], lines: [
     [N, 'Babaannenin fısıltısı kulağında: akordu bozuk, kimse kapağını kaldırmadı. Farkında olmadan köşedeki piyanoya yürüyorsun.', 'merdivende'],
@@ -316,7 +316,7 @@ export const bolum1 = { ad: 'Boş Sandalye', start: 'g1soguk',
     [N, 'Yukarıdan, babaannenin odasından tek bir öksürük sesi geliyor, sonra hiçbir şey. Zarf elinde, iki adam karşında; ne yapacaksın?']],
     ipucu: 'Zarfı herkesin önünde açarsan Kenan da sandığın peşine düşer.',
     choices: [{ t: 'Zarfı ikisinin de önünde aç', to: 'b1e', set: 'acik', adim: 'y1_sofra.mektup' },
-              { t: 'Zarfı kimse görmeden cebine at', to: 'g1sira', set: 'zarf_cebinde', adim: 'y1_sofra.mektup', toast: 'Sır şimdilik yalnızca sende.' }] },
+              { t: 'Zarfı kimse görmeden cebine at', to: 'g1sira', set: 'zarf_cebinde', toast: 'Sır şimdilik yalnızca sende.' }] },
   b1e: { on: ['kenan', 'selim'], mood: 'gergin', toast: 'Kenan artık sandığı biliyor.', lines: [
     [N, 'Yüksek sesle okuyorsun: “Bu yalıyı 1984’te bir gecede, bir kumar masasında kaybettim. Onu bana geri veren, bahçıvanımız Rıfat’tır. Karşılığında tek bir şey istedi: sessizlik. Asıl tapu mahzende, sandıktadır.”'],
     [N, 'Okurken sesin bir yerde inceliyor: kumar masası. Dedenin portresi duvardan bakıyor ve bıyığının altındaki çizgi şimdi bambaşka görünüyor.'],

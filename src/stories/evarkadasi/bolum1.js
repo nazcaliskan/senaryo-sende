@@ -25,7 +25,7 @@ export const cast = {};
 const G = 'bahce'; // gündüz ışığı
 
 // GÖREVLER VE MİNİ OYUNLAR: g1soguk soğuk açılış (gece dört, mutfak) -> a00 · g1ara ilk gece salonda tur (ara; ev plakası)
-//   g1ege kafede kapanış, Ege'nin "canlı yayını" (uzun konuşma, tepki çipleri) · g1ece Ece'yle yazışma (sohbet)
+//   a5 bölündü (a5b): g1ege kafede öğleye doğru, Ege'nin "canlı yayını" (uzun konuşma, tepki çipleri) · g1ece Ece'yle yazışma (sohbet)
 //   a8 süreli karar (varsayılan: kaydı aç, dinle).
 export const bolum1 = {
   start: 'g1soguk',
@@ -63,19 +63,12 @@ export const bolum1 = {
         { t: 'Salona bir göz attın.', to: 'a3b' }] },
 
     // Uzun, karşılıklı konuşma: kafede kapanış, Ege'nin "canlı yayını".
-    g1ege0: { set: 'kafe', mood: 'gece', on: ['ege'], lines: [
-      ['ege', 'Ortağım! Bak, şimdiden kayıt tuşuna bastım. Sesin tarihe geçiyor.', 'ege_ortak'],
-      ['ege', 'Kendi projen olsun. Ben de kendi podcastimi yaparım. Tek kişilik. Konuğum ben.', 'ege_ret'],
-      ['ege', 'Zamanında gelecekmişim. Sekiz elli dokuz. Hatta sekiz elli sekiz. Rekor kıracağım.', 'ege_sart'],
-      [N, 'Ege tezgâhı silmeye başlıyor. Sildiği yer hep aynı yer.']],
-      next: 'g1ege' },
-
-    g1ege: { set: 'kafe', mood: 'gece', on: ['ege'], tepki: [
+    g1ege: { set: 'kafe', on: ['ege'], tepki: [
       { satir: 5, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme, ciddiyim. İlk bölüm bu.' }, { t: '(göz devir)', y: 0 }, { t: 'Telif mi? Benim lafım.', y: -1, ifade: 'saskin', cevap: 'Söyleyen değil, peçeteye yazan sahibidir.' }] },
       { satir: 11, secenekler: [{ t: 'Ece hırsız değil.', y: 1, cevap: 'Tamam tamam. Hırsız değil. Belki kıyafet ödünç alıyordur.' }, { t: '(sus)', y: 0 }, { t: 'Çok komiksin Ege.', y: -1, cevap: 'Biliyorum. Kimse para vermiyor ama.' }] }],
       lines: [
-      [N, 'Kapanışa yarım saat. Ege tezgâhın arkasında süt köpürtücüyü mikrofon gibi tutuyor.'],
-      ['ege', 'Sayın dinleyiciler, kafeden canlı yayındayız. Bu akşamki konuğumuz yeni taşınmış biri.'],
+      [N, 'Öğleye doğru kafe boşalıyor. Ege tezgâhın arkasında süt köpürtücüyü mikrofon gibi tutuyor.'],
+      ['ege', 'Sayın dinleyiciler, kafeden canlı yayındayız. Bu sabahki konuğumuz yeni taşınmış biri.'],
       [N, '“Kapat şunu, müşteri var” diyorsun. Müşteri yok. Bir tek köşede uyuyan bir amca.'],
       ['ege', 'Amca da dinleyici. Uyuyan dinleyici en sadık dinleyicidir. İlk sorum: ev nasıl?'],
       [N, '“Duvar ince, kira kalın” diyorsun.'],
@@ -87,7 +80,7 @@ export const bolum1 = {
       [N, 'Bir an duruyorsun. Ece’nin kilitli kapısı geliyor aklına. Anahtarın iki kez dönüşü.'],
       ['ege', 'Şaka şaka. Ama iki kez kilitliyorsa ya hırsızdan korkuyordur ya hırsızdır. Üçüncüsü yok.'],
       [N, 'Ege kahkahayı basıyor. Köşedeki amca uyanıp “Hesap” diyor, yine uyuyor. Peki Ege’nin şakası neden aklına takıldı?']],
-      next: 'a5' },
+      next: 'a5b' },
 
     // Mini oyun (sohbet): Ece yazıyor.
     g1ece: { set: 'sokak', mood: 'gece', lines: [
@@ -291,16 +284,19 @@ export const bolum1 = {
       [N, 'Ege bekliyor. Poğaçası da bekliyor. Martı da dışarıda bekliyor.']],
       ipucu: 'Dağınık birine ortak olmak, onun dağınıklığına da ortak olmak demek. Şart koymak da bir ortaklık biçimidir.',
       choices: [
-        { t: '“Tamam, ortağız. Ama kayıtları ben saklarım.”', to: 'g1ege0', set: 'ege_ortak', guven: { ege: +1 }, toast: 'Ege poğaçasını sana uzattı. Yarısını.' },
-        { t: '“Kusura bakma. Bu dönem kendi projemi yapacağım.”', to: 'g1ege0', set: 'ege_ret', guven: { ege: -1 } },
-        { t: '“Bir şartla: bir hafta boyunca vardiyaya zamanında gel.”', to: 'g1ege0', set: 'ege_sart' }] },
+        { t: '“Tamam, ortağız. Ama kayıtları ben saklarım.”', to: 'a5', set: 'ege_ortak', guven: { ege: +1 }, toast: 'Ege poğaçasını sana uzattı. Yarısını.' },
+        { t: '“Kusura bakma. Bu dönem kendi projemi yapacağım.”', to: 'a5', set: 'ege_ret', guven: { ege: -1 } },
+        { t: '“Bir şartla: bir hafta boyunca vardiyaya zamanında gel.”', to: 'a5', set: 'ege_sart' }] },
 
-    a5: { set: 'sokak', mood: G, on: ['anne?anne_durust'], lines: [
+    a5: { set: 'kafe', on: ['ege'], lines: [
       [N, 'Ege sevinçten tezgâha bir yumruk vuruyor. Sevim Abla’nın dede makinesi korkup bir buhar salıyor.'],
       ['ege', 'Kayıtlar senin, çizimler benim, kahve Sevim Abla’nın. Anlaştık. Bunu bir peçeteye yazalım mı? Yok, yazmayalım. Peçeteler kaybolur.', 'ege_ortak'],
       ['ege', 'Anlıyorum. Gerçekten. Düzenli insanlar düzenli projeler yapar. Ben Portekiz’e bir kartpostal yazarım. “Bol şans” yazarım.', 'ege_ret'],
       [N, 'Gülüyor ama süt sürahisini biraz sert bırakıyor. Sonraki lattelere kalp bile çizmiyor.', 'ege_ret'],
-      ['ege', 'Bir hafta mı? Bir hafta! Bu bir hapis cezası. Kabul. Yarın sekiz elli dokuzda buradayım. Dokuzda değil. Sekiz elli dokuzda.', 'ege_sart'],
+      ['ege', 'Bir hafta mı? Bir hafta! Bu bir hapis cezası. Kabul. Yarın sekiz elli dokuzda buradayım. Dokuzda değil. Sekiz elli dokuzda.', 'ege_sart']],
+      next: 'g1ege' },
+
+    a5b: { set: 'sokak', mood: G, on: ['anne?anne_durust'], lines: [
       [N, 'Öğle arası, Kadıköy çarşısı. Balıkçı bir kova su döküyor, su kibarca ayakkabına kadar geliyor.'],
       [N, 'Telefon çalıyor: “Annem.” Derin nefes. Annenle konuşmak kutu taşımak gibi, nefesi baştan ayarlaman lazım.'],
       ['anne', 'Yerleştin mi? Ev temiz mi? Kız mı erkek mi o ev arkadaşı, söylemedin. Ne iş yapıyor? Ailesi kim? Annesinin telefonunu al bana.'],
