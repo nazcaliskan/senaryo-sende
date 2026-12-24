@@ -19,11 +19,11 @@ test('iPhone: kuruluş planı, altyazı parçaları, kesme ve araya girme çiple
     const s = await sayfaAc(tarayici, 'telefon', { ayar: { muzik: 0, efekt: 0, seslendirme: false, hiz: 'hizli' } });
     await s.goto(sv.adres); await bolumBaslat(s, 'kurye', 1);
     // 2. bölüm soğuk açılışla (g2soguk) ve "Önceki bölümde" kartıyla başlar; kuruluş planı asıl ilk düğümde (b0) sınanır
-    await s.waitForFunction(() => window.__senaryo.S.playing && !document.querySelector('#acilis.on'), null, { timeout: 30000 });
+    await s.waitForFunction(() => window.__senaryo.S.playing, null, { timeout: 30000 });
     await s.evaluate(() => window.__senaryo.goNode('b0'));
     // 1) kuruluş planı: geniş plaka gezilir, alt yazı "Saat dört yirmi", ilk altyazı biraz bekler
     let d, t0 = Date.now(), kurulusGoruldu = false;
-    while (Date.now() - t0 < 20000) { d = await durum(s); if (d.gezi === 'kurulus') { kurulusGoruldu = true; break; } await s.waitForTimeout(100); }
+    while (Date.now() - t0 < 20000) { d = await durum(s); if (d.gezi === 'kurulus' && d.node === 'b0') { kurulusGoruldu = true; break; } await s.waitForTimeout(100); }
     assert.ok(kurulusGoruldu, 'kuruluş planı görünmedi: ' + JSON.stringify(d));
     assert.equal(d.baslik, 'Saat dört yirmi');
     assert.equal(d.metin, '', 'kuruluş planında altyazı henüz yok');

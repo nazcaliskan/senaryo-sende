@@ -37,7 +37,7 @@ export const bolum2 = {
       adimlar: [{ id: 'usta', ad: 'Nazmi Usta’yı dinle' }],
       odul: { not: 'Nazmi Usta’nın sırrını öğrendin. Sende kalsın.' } }],
   nodes: {
-    g2soguk: { set: 'apartman', soguk: true, lines: [
+    g2soguk: { set: 'ev', mood: 'gece', soguk: true, lines: [
       [N, 'Bir mutfak masası. İki kâse mercimek, biri dokunulmamış. Masanın ortasında bir telefon titriyor. Ekranda: “Gizli numara.”'],
       [N, 'Kibar, sakin, resmî bir erkek sesi: “Yanınızda kimse var mı şu an?”'],
       [N, 'Yetmiş dokuz yaşında bir kadın sana bakıyor. Gözlerini kaçırmadan “Yok” diyor. “Yalnızım.”'],
