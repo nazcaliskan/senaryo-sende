@@ -27,7 +27,14 @@ export function applyChoice(c, flags, guven) {
   if (c.set) for (const f of [].concat(c.set)) flags.add(f);
   if (c.delil) for (const d of [].concat(c.delil)) flags.add('delil_' + d);
   if (c.guven) for (const k in c.guven) guven[k] = clampGuven(guvenOf(guven, k) + c.guven[k]);
+  adimKoy(c, flags);
+}
+
+// Görev adımları (src/engine/gorev.js): adim: 'gorev.adim' ya da liste; bayrak 'gorev_<gorev>_<adim>'.
+function adimKoy(x, flags) {
+  if (x && x.adim) for (const a of [].concat(x.adim)) { const s = String(a), i = s.indexOf('.'); if (i > 0) flags.add('gorev_' + s.slice(0, i) + '_' + s.slice(i + 1)); }
 }
 
 // Düğüme girince kazanılan deliller: { delil: 'kimlik' } ya da ['a', 'b']. Bayrak olarak 'delil_kimlik' konur.
-export function applyNode(n, flags) { if (n && n.delil) for (const d of [].concat(n.delil)) flags.add('delil_' + d); }
+// Düğümün görev adımları (adim) da girince konur.
+export function applyNode(n, flags) { if (n && n.delil) for (const d of [].concat(n.delil)) flags.add('delil_' + d); adimKoy(n, flags); }

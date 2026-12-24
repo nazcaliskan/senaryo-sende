@@ -2,6 +2,7 @@
 // Testler kullanır; motorla aynı kuralları (rules.js) uygular.
 import { evalCond, applyChoice, applyNode } from './rules.js';
 import { normChoice } from './graph.js';
+import { gorevleriIsle } from './gorev.js';
 
 // state: { f: Set, g: {} }. Dönen her sonuç: { tip: 'son'|'end', id, f, g, yol }
 export function playEpisode(ep, state, maxDepth = 300) {
@@ -16,7 +17,7 @@ export function playEpisode(ep, state, maxDepth = 300) {
       id = r[1]; n = ep.nodes[id];
       if (!n) { err.push('düğüm yok: ' + id); return; }
     }
-    if (n.delil) { f = new Set(f); applyNode(n, f); }
+    if (n.delil || n.adim) { f = new Set(f); g = Object.assign({}, g); applyNode(n, f); gorevleriIsle(ep.gorevler, f, g); }
     if (n.end || n.son) { out.push({ tip: n.end ? 'end' : 'son', id, f, g, yol: [...yol, id] }); return; }
     if (!n.choices) {
       let to = n.next;
@@ -26,7 +27,7 @@ export function playEpisode(ep, state, maxDepth = 300) {
     }
     const cs = n.choices.map(normChoice).filter(c => evalCond(c.if, f, g));
     if (!cs.length) { err.push(id + ': gösterilecek karar yok'); return; }
-    for (const c of cs) { const f2 = new Set(f), g2 = Object.assign({}, g); applyChoice(c, f2, g2); walk(c.to, f2, g2, [...yol, id + '#' + n.choices.map(normChoice).indexOf(c)]); }
+    for (const c of cs) { const f2 = new Set(f), g2 = Object.assign({}, g); applyChoice(c, f2, g2); gorevleriIsle(ep.gorevler, f2, g2); walk(c.to, f2, g2, [...yol, id + '#' + n.choices.map(normChoice).indexOf(c)]); }
   };
   walk(ep.start, new Set(state.f), Object.assign({}, state.g), []);
   return { out, err };
@@ -49,7 +50,7 @@ export function exploreEpisode(ep, state, keep) {
     if (!n) continue;
     const key = id + '|' + stateKey(proj({ f, g }));
     if (seen.has(key)) continue; seen.add(key);
-    if (n.delil) { f = new Set(f); applyNode(n, f); }
+    if (n.delil || n.adim) { f = new Set(f); g = Object.assign({}, g); applyNode(n, f); gorevleriIsle(ep.gorevler, f, g); }
     if (n.end || n.son) { const s = proj({ f, g }); exits.set((n.end ? 'end:' : 'son:') + id + '|' + stateKey(s), { tip: n.end ? 'end' : 'son', id, f: s.f, g: s.g }); continue; }
     if (!n.choices) {
       let to = n.next;
@@ -59,7 +60,7 @@ export function exploreEpisode(ep, state, keep) {
     }
     const cs = n.choices.map(normChoice).filter(c => evalCond(c.if, f, g));
     if (!cs.length) { err.push(id + ': gösterilecek karar yok'); continue; }
-    for (const c of cs) { const f2 = new Set(f), g2 = Object.assign({}, g); applyChoice(c, f2, g2); stack.push([c.to, f2, g2]); }
+    for (const c of cs) { const f2 = new Set(f), g2 = Object.assign({}, g); applyChoice(c, f2, g2); gorevleriIsle(ep.gorevler, f2, g2); stack.push([c.to, f2, g2]); }
   }
   return { exits: [...exits.values()], err, ziyaret: seen.size };
 }

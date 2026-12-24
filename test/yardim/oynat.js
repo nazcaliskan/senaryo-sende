@@ -9,7 +9,8 @@ const durumOku = () => {
   const S = s.S, st = s.state(), $ = id => document.getElementById(id);
   const on = id => !!($(id) && $(id).classList.contains('on'));
   const nodeId = S.ep && S.node ? Object.keys(S.ep.nodes).find(k => S.ep.nodes[k] === S.node) : null;
-  const butonlar = [...document.querySelectorAll('#choices.on button:not(#ipucu)')].map(b => { const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, gorunur: r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth }; });
+  // mini oyun açıksa (src/ui/oyun.js) bekçi oyunun [data-bot] düğmelerine dokunur
+  const butonlar = [...document.querySelectorAll('#choices.on button:not(#ipucu), #oyun.on [data-bot]:not(:disabled)')].map(b => { const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, gorunur: r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth }; });
   return {
     hazir: true, playing: S.playing, nodeId, lineI: st.lineI, n: st.n, busy: st.busy, typing: st.typing, waiting: st.waitingChoice,
     acilis: on('acilis') && !$('acilis').classList.contains('kapan'), bolumSonu: on('bolumSonu'), end: on('end'), fade: $('fade').classList.contains('on'),

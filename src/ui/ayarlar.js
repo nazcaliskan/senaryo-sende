@@ -22,6 +22,7 @@ function draw() {
   $('ayOto').setAttribute('aria-checked', ayar.oto !== false ? 'true' : 'false');
   $('ayAkici').setAttribute('aria-checked', ayar.anlatim !== 'tam' ? 'true' : 'false');
   $('ayTepki').setAttribute('aria-checked', ayar.tepki !== false ? 'true' : 'false');
+  const su = $('aySureli'); if (su) su.setAttribute('aria-checked', ayar.sureli !== false ? 'true' : 'false');
   const sb = $('aySeslendirme'); if (sb) sb.setAttribute('aria-checked', ayar.seslendirme !== false ? 'true' : 'false');
   const hb = $('ayHiz'); hb.textContent = '';
   for (const [v, t] of HIZLAR) { const b = document.createElement('button'); b.textContent = t; if ((ayar.hiz || 'normal') === v) b.className = 'sel';
@@ -54,6 +55,7 @@ export function initAyarlar() {
   $('ayOto').addEventListener('click', () => { ayar.oto = ayar.oto === false; putAyar(); otoDuraklat(false); draw(); });
   $('ayAkici').addEventListener('click', () => { ayar.anlatim = ayar.anlatim === 'tam' ? 'akici' : 'tam'; putAyar(); draw(); });
   $('ayTepki').addEventListener('click', () => { ayar.tepki = ayar.tepki === false; putAyar(); draw(); });
+  const su = $('aySureli'); if (su) su.addEventListener('click', () => { ayar.sureli = ayar.sureli === false; putAyar(); draw(); });
   const sb = $('aySeslendirme'); if (sb) sb.addEventListener('click', () => { ayar.seslendirme = ayar.seslendirme === false; putAyar(); anlaticiDuzey(); draw(); });
   for (const [k, id, vid] of DUZEY) $(id).addEventListener('input', e => {
     ayar[k] = +e.target.value / 100; $(vid).textContent = '%' + yuzde(ayar[k]); putAyar(); sesDuzey(); anlaticiDuzey();

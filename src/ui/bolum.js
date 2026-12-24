@@ -10,6 +10,7 @@ import { showMenu } from './menu.js';
 import { kapakResmi } from './kapak.js';
 import { sesBolumSonu } from '../audio/ses.js';
 import { sesliMi, sesliRozet } from '../audio/sesli.js';
+import { gorevOzet } from './gorev.js';
 
 // Sezonlu hikâyelerin ekranları: bölüm listesi, sinematik bölüm açılışı, cliffhanger ve bölüm sonu özeti.
 
@@ -66,15 +67,21 @@ export function openBolumler(w) {
 // Dönen söz, oyuncu başlatınca (ya da kart iptal edilince) çözülür.
 let acilisBitir = null, acilisT = null;
 export const ACILIS_SURE = 1200;
-export function showAcilis(w, ep, oncekiKararlar) {
+// secenek: { sadeceOzet: başlığı gösterme (soğuk açılıştan sonra gelir), onceki: yazarın "Önceki bölümde" satırları }
+// Yazarın özeti varsa kart özeti satır satır gösterir ve okunacak kadar kalır (dokununca geçer).
+export function showAcilis(w, ep, oncekiKararlar, secenek = {}) {
   acilisKapat();
-  const box = $('acilis'), sezonlu = isSeason(w), eps = episodesOf(w);
+  const box = $('acilis'), sezonlu = isSeason(w), eps = episodesOf(w), yazar = (secenek.onceki || []).filter(Boolean);
   $('acDizi').textContent = sezonlu ? w.ad : 'Kısa hikâye';
   $('acNo').textContent = sezonlu ? (w.sezonlar.length > 1 ? ep.sezonAd + ' · ' : '') + 'Bölüm ' + ep.no : w.tur;
   $('acAd').textContent = sezonlu ? ep.ad : w.ad;
   $('acSayac').textContent = sezonlu ? ep.no + ' / ' + eps.length : '';
   const sec = enOnemliler(oncekiKararlar || [], 3), list = $('acList'); list.textContent = '';
-  if (sec.length) {
+  box.classList.toggle('ozetli', yazar.length > 0); box.classList.toggle('sadeceOzet', !!secenek.sadeceOzet && yazar.length > 0);
+  if (yazar.length) {
+    $('acEt').textContent = 'Önceki bölümde…'; $('acEt').style.display = '';
+    yazar.slice(0, 4).forEach((t, i) => { const d = document.createElement('div'); d.className = 'k'; d.textContent = t; d.style.setProperty('--d', (0.35 + i * 1.1).toFixed(2) + 's'); list.appendChild(d); });
+  } else if (sec.length) {
     $('acEt').textContent = 'Önceki bölümde…'; $('acEt').style.display = '';
     for (const k of sec) { const d = document.createElement('div'); d.className = 'k'; d.textContent = k.t; if (k.not) { const i = document.createElement('i'); i.textContent = k.not; d.appendChild(i); } list.appendChild(d); }
   } else {
@@ -87,7 +94,8 @@ export function showAcilis(w, ep, oncekiKararlar) {
   return new Promise(r => {
     let bitti = false;
     // Kart en çok ACILIS_SURE kadar kalır; dokunmak, Enter ya da boşluk hemen geçer.
-    const kendiliginden = setTimeout(() => acilisBaslat(), ACILIS_SURE);
+    const sure = yazar.length ? Math.min(9000, ACILIS_SURE + 600 + yazar.slice(0, 4).reduce((a, t) => a + 900 + t.length * 38, 0)) : ACILIS_SURE;
+    const kendiliginden = setTimeout(() => acilisBaslat(), sure);
     acilisBitir = (iptal) => {
       if (bitti) return; bitti = true; acilisBitir = null; clearTimeout(kendiliginden);
       if (iptal) { box.classList.remove('on', 'kapan'); r(); return; }
@@ -150,6 +158,7 @@ function ozetDoldur(w, ep) {
       const sc = document.createElement('span'); sc.className = 'olcek ' + (r.tur === 'guven' ? 'guven' : 'kalp'); sc.textContent = olcek(r.simdi, r.tur);
       const ok = document.createElement('small'); ok.textContent = (up ? '▲ +' : '▼ −') + Math.abs(r.simdi - r.once);
       ok.setAttribute('aria-label', up ? 'arttı' : 'azaldı'); row.append(b, sc, ok); il.appendChild(row); } }
+  gorevOzet($('bsGorev'), ep, flags);
   const dl = $('bsDelil'); dl.textContent = ''; dl.style.display = fark.deliller.length ? '' : 'none';
   if (fark.deliller.length) { const h = document.createElement('h3'); h.textContent = 'Bulunan deliller'; dl.appendChild(h);
     const c = document.createElement('div'); c.className = 'cipler'; for (const d of fark.deliller) { const s = document.createElement('span'); s.textContent = d.ad; c.appendChild(s); } dl.appendChild(c); }

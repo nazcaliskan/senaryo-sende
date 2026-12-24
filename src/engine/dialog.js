@@ -22,6 +22,10 @@ import { anlaticiHazirla, anlaticiOku, anlaticiDur, anlaticiKonusuyor, karakterO
 import { olayEfekti } from '../audio/efekt.js';
 import { gorselSatir } from '../gorsel/index.js';   // GÖRSEL ANLATIM KANCASI (src/gorsel/) — tek çağrı showLine'da
 import { sesTur, sesMekan, sesSatir, sesKarar, sesDelil, sesGuven, sesOlay, sesAcilis } from '../audio/ses.js';
+import { gorevleriIsle, gorevDurumu } from './gorev.js';
+import { sonucSecimi } from './oyun.js';
+import { oyunGoster, oyunKapat, oyunAcik } from '../ui/oyun.js';
+import { gorevHud, gorevKarti, gorevBildir, gorevGizle, kartKapat } from '../ui/gorev.js';
 
 // Diyalog motoru: düğümler arasında gezinir, satırları daktilo efektiyle yazar, kararları gösterir.
 // S.world oynanan hikâye, S.ep oynanan bölüm (kısa hikâyelerde tek bölüm), S.k bu bölümdeki kararlar.
@@ -38,6 +42,21 @@ function iliskiBildir(once) {
     const ad = w.iliskiler[k].ad || k, guvenTuru = w.iliskiler[k].tur === 'guven';
     if (b > a) { toast(guvenTuru ? ad + ' sana daha çok güveniyor' : ad + ' bunu beğendi ♥'); sesGuven(1); return; } if (b < a) { toast(ad + ' bunu unutmayacak'); sesGuven(-1); return; } }
 }
+// Görevler (src/engine/gorev.js): adım ya da görev bitince bildirim, çip güncellenir. once: gorevAnlik() karar öncesi.
+const gorevAnlik = () => { const o = {}; for (const g of (S.ep && S.ep.gorevler) || []) o[g.id] = gorevDurumu(g, flags).sayi; return o; };
+function gorevKontrol(once) {
+  const ep = S.ep; if (!ep || !ep.gorevler) return;
+  const yeni = gorevleriIsle(ep.gorevler, flags, guven);
+  let bildirildi = false;
+  for (const g of yeni) { gorevBildir('tamam', gorevDurumu(g, flags)); sesGuven(1); bildirildi = true; gorevKaydet(S.world, g.id); }
+  if (!bildirildi && once) for (const g of ep.gorevler) { const d = gorevDurumu(g, flags); if (!d.bitti && d.sayi > (once[g.id] || 0)) { gorevBildir('adim', d); break; } }
+  gorevHud(ep, flags, S.playing);
+}
+// Bitirilen görevlerin kalıcı listesi (koleksiyon için; kayıttan ayrı, yalnızca eklenir): senaryo_gorev { hikâye: { görev: 1 } }
+function gorevKaydet(w, gid) {
+  try { const k = JSON.parse(localStorage.getItem('senaryo_gorev') || '{}') || {}; (k[w.id] = k[w.id] || {})[gid] = 1; localStorage.setItem('senaryo_gorev', JSON.stringify(k)); } catch (e) { /* yok say */ }
+}
+let gorevKartiBekliyor = false;
 let lines = [], lineI = 0, full = '', shown = 0, typing = false, waitingChoice = false, busy = false;
 // Altyazı parçaları: uzun satır gerçek altyazı gibi parça parça belirir (altyazi.js). parca: ekrandaki parça metni.
 let parcalar = [], pZaman = [], pI = 0, parca = '';
@@ -187,14 +206,17 @@ export function goNode(id, acilis) {
   const set = n.set || ep.set, change = set !== currentSet() || !!n.bolum || !!acilis, ep0 = ep, onceki = S.node;
   const benim = ++gecis;          // daha yeni bir geçiş başlarsa bu iptal olur
   els.choices.classList.remove('on'); els.choices.textContent = ''; els.play.classList.remove('karar'); waitingChoice = false; S.kararAni = false; S.speaker = null;
-  tepkiKapat(true); if (kurulusBitir) { kurulusBitir = null; clearTimeout(kurT); busy = false; }
+  tepkiKapat(true); oyunKapat(); sureDur(); if (kurulusBitir) { kurulusBitir = null; clearTimeout(kurT); busy = false; }
   let kurSure = 0;
   const enter = () => {
     S.node = n; loadSet(set); setMood(n.mood); sesMekan(set, n.mood);
     stageCast((n.on || []).map(k => k.split('?')).filter(p => cond(p[1])).map(p => p[0]));
     telDugum(n, ep.cast);
     if (n.toast) toast(n.toast);
-    delilBildir(n.delil); applyNode(n, flags); iliskiBildir(null);
+    const gOnce = gorevAnlik(), gGuven = { ...guven };
+    delilBildir(n.delil); applyNode(n, flags); gorevKontrol(gOnce); iliskiBildir(gGuven);
+    if (typeof document !== 'undefined') document.body.classList.toggle('soguk', !!n.soguk);
+    if (gorevKartiBekliyor && !n.soguk && ep.gorevler) { gorevKartiBekliyor = false; const ep1 = ep; setTimeout(() => { if (S.playing && S.ep === ep1) gorevKarti(ep1, flags); }, n.bolum ? 1300 : 500); }
     if (n.end) {
       if (isSeason(world)) finishSeason(world, S.ei, S.k); else { delete saves[world.id]; putSaves(); }
       els.play.classList.remove('on'); setTimeout(() => showEnd(id), 700); return;
@@ -245,7 +267,7 @@ function ilkSatir(n, sure) {
 // karar ekranı, yoksa sonraki düğüm. Önceden oyun burada görünmez bir #play ile dururdu.
 function satirsiz(n) {
   if (n.son) { els.play.classList.remove('on'); setTimeout(() => showBolumSonu(), 300); return; }
-  if (n.choices) { els.play.classList.add('on'); els.text.textContent = ''; els.who.textContent = ''; lineI = 0; kararGoster(n); return; }
+  if (n.choices) { els.play.classList.add('on'); els.text.textContent = ''; els.who.textContent = ''; lineI = 0; secimAni(n); return; }
   els.play.classList.remove('on');
   setTimeout(() => { if (S.playing && S.node === n) goNode(n.next || routeOf(n)); }, 0);
 }
@@ -263,15 +285,60 @@ export function advance() {
   if (lineI < lines.length - 1) { lineI++; sesSatir(); showLine(); return; }
   if (node.son) { els.play.classList.remove('on'); S.speaker = null; showBolumSonu(); return; }
   if (!node.choices) { sesSatir(); goNode(node.next || routeOf(node)); return; }
-  kararGoster(node);
+  secimAni(node);
 }
+// Karar anı: mini oyun düğümünde oyun (sonucu bir seçeneği seçer), değilse karar ekranı.
+function secimAni(node) { if (node.oyun) oyunBaslat(node); else kararGoster(node); }
+
+// Görünen seçenekler (koşulu tutanlar). Hiçbiri tutmazsa (yazım hatası) ilk seçenek: ekran asla boş kalmaz.
+function gorunenSecenekler(node) {
+  let L = node.choices.map(normChoice).filter(c => cond(c.if));
+  if (!L.length) { console.warn('Koşulu tutan seçenek yok:', node); L = node.choices.slice(0, 1).map(normChoice); }
+  return L;
+}
+// Bir kararın etkisini uygular (karar ekranı, süreli karar ve mini oyun sonucu aynı yoldan geçer).
+function secimUygula(c, metin, agirlik, oyunSonucu) {
+  sesKarar(!!(c.toast || c.delil || c.guven)); const once = { ...guven }, gOnce = gorevAnlik();
+  applyChoice(c, flags, guven); delilBildir(c.delil); gorevKontrol(gOnce); if (c.toast) toast(c.toast); else iliskiBildir(once);
+  S.k.push(oyunSonucu ? { t: metin, not: c.toast || '', o: agirlik, oyun: oyunSonucu } : { t: metin, not: c.toast || '', o: agirlik });
+}
+
+// Mini oyun (src/ui/oyun.js): satırlar bitti, oyun açılır; sonucu düğümün seçeneklerinden birini seçer.
+function oyunBaslat(node) {
+  waitingChoice = true; S.kararAni = true; els.hint.textContent = ''; S.speaker = null; agizVar = false; cubukYaz(1); tepkiKapat(true);
+  els.dlg.classList.remove('telk'); telBitir(); els.play.classList.add('oyunda'); kartKapat();
+  const n0 = S.node, ep0 = S.ep;
+  let bitti = false;
+  const sonuc = r => {
+    if (bitti || !S.playing || S.node !== n0 || S.ep !== ep0) return; bitti = true;
+    els.play.classList.remove('oyunda');
+    const c = sonucSecimi(gorunenSecenekler(node), r); if (!c) return;
+    secimUygula(c, fmt(c.t), kararAgirligi(S.world, c), r);
+    goNode(c.to);
+  };
+  try { oyunGoster(node, { cast: S.ep.cast, world: S.world, cond, fmt, bitti: sonuc }); }
+  catch (e) { console.warn('Mini oyun açılamadı:', e); sonuc('gec'); }
+}
+
+// Süreli karar: düğümde sure (sn); süre dolunca varsayilan seçenek (yoksa sonuncusu) seçilir. Duraklatınca, sekme
+// gizliyken ya da bir ekran (Ayarlar, Defter) açıkken süre durur. Ayarlar'da süreli kararlar kapatılabilir (ayar.sureli).
+let sureT = null;
+function sureDur() { if (sureT) { clearInterval(sureT); sureT = null; } }
 function kararGoster(node) {
   waitingChoice = true; S.kararAni = true; els.hint.textContent = ''; S.speaker = null; agizVar = false; cubukYaz(1); tepkiKapat(true);
-  els.dlg.classList.remove('telk'); telBitir();
+  els.dlg.classList.remove('telk'); telBitir(); sureDur();
   let secildi = false;
-  // Koşulu tutan seçenek yoksa (yazım hatası) ilk seçenek gösterilir: karar ekranı asla boş kalmaz.
-  let secenekler = node.choices.map(normChoice).filter(c => cond(c.if));
-  if (!secenekler.length) { console.warn('Koşulu tutan seçenek yok:', node); secenekler = node.choices.slice(0, 1).map(normChoice); }
+  const secenekler = gorunenSecenekler(node), dugmeler = [];
+  const sec = (c, b, metin, mesaj, agirlik) => {
+    if (secildi) return; secildi = true; sureDur(); els.choices.classList.remove('acil');
+    secimUygula(c, metin, agirlik);
+    const n0 = S.node, ep0 = S.ep, sonra = (ms, f) => setTimeout(() => { if (S.playing && S.node === n0 && S.ep === ep0) f(); }, ms);
+    // Mesaj seçiminde balon telefona düşsün, sonra hikâye ilerlesin (yalnızca görsel gecikme).
+    if (mesaj) { telGonder(mesaj); els.choices.classList.remove('on'); els.play.classList.remove('karar'); sonra(750, () => goNode(c.to)); return; }
+    // Seçilen seçenek kısa bir an vurgulanır, ötekiler söner; sonra hikâye ilerler.
+    b.classList.add('secildi'); els.choices.classList.add('secim');
+    sonra(azHareket() ? 160 : 460, () => goNode(c.to));
+  };
   secenekler.forEach((c, i) => {
     const metin = fmt(c.t), mesaj = mesajSecimi(metin), agirlik = kararAgirligi(S.world, c);
     const b = document.createElement('button'), s = document.createElement('small'); s.textContent = mesaj ? 'Mesaj yaz · ' + (i + 1) : 'Seçim ' + (i + 1); b.append(s, document.createTextNode(metin));
@@ -279,15 +346,30 @@ function kararGoster(node) {
     if (agirlik >= ONEM_ESIK) { const o = document.createElement('i'); o.className = 'onem'; o.title = 'Bu seçim hikâyeyi değiştirecek'; o.setAttribute('aria-label', 'Bu seçim hikâyeyi değiştirecek'); s.appendChild(o); b.classList.add('agir'); }
     if (mesaj) b.classList.add('mesaj');
     b.style.setProperty('--i', i);
-    b.addEventListener('click', e => { e.stopPropagation(); if (secildi) return; secildi = true; sesKarar(!!(c.toast || c.delil || c.guven)); const once = { ...guven }; applyChoice(c, flags, guven); delilBildir(c.delil); if (c.toast) toast(c.toast); else iliskiBildir(once); S.k.push({ t: metin, not: c.toast || '', o: agirlik });
-      const n0 = S.node, ep0 = S.ep, sonra = (ms, f) => setTimeout(() => { if (S.playing && S.node === n0 && S.ep === ep0) f(); }, ms);
-      // Mesaj seçiminde balon telefona düşsün, sonra hikâye ilerlesin (yalnızca görsel gecikme).
-      if (mesaj) { telGonder(mesaj); els.choices.classList.remove('on'); els.play.classList.remove('karar'); sonra(750, () => goNode(c.to)); return; }
-      // Seçilen seçenek kısa bir an vurgulanır, ötekiler söner; sonra hikâye ilerler.
-      b.classList.add('secildi'); els.choices.classList.add('secim');
-      sonra(azHareket() ? 160 : 460, () => goNode(c.to)); }); els.choices.appendChild(b); });
+    b.addEventListener('click', e => { e.stopPropagation(); sec(c, b, metin, mesaj, agirlik); });
+    els.choices.appendChild(b); dugmeler.push({ c, b, metin, mesaj, agirlik });
+  });
   if (node.ipucu) { const hb = document.createElement('button'); hb.id = 'ipucu'; hb.textContent = 'İpucu göster'; const tip = node.ipucu;
     hb.addEventListener('click', e => { e.stopPropagation(); const d = document.createElement('div'); d.id = 'ipucuT'; d.textContent = 'İpucu: ' + tip; hb.replaceWith(d); }); els.choices.appendChild(hb); }
+  // Süreli karar: geri sayım çubuğu; süre dolunca varsayılan seçenek
+  if (node.sure && ayar.sureli !== false && dugmeler.length > 1) {
+    const toplam = node.sure * (ayar.hiz === 'yavas' ? 1.5 : 1);
+    const v = dugmeler.find(x => x.c.varsayilan) || dugmeler[dugmeler.length - 1];
+    const bar = document.createElement('div'); bar.className = 'sure'; bar.setAttribute('role', 'timer');
+    const et = document.createElement('span'); et.textContent = 'Çabuk karar ver'; const cub = document.createElement('i'); const sn = document.createElement('b');
+    bar.append(et, cub, sn); els.choices.insertBefore(bar, els.choices.firstChild);
+    let kalanS = toplam, son = performance.now();
+    const n0 = S.node;
+    const tik = () => {
+      const t = performance.now(), dt = Math.min(0.5, (t - son) / 1000); son = t;
+      if (!S.playing || S.node !== n0 || secildi) { sureDur(); return; }
+      if (!(duraklat || document.hidden || document.querySelector('#defter.on, #ayarlar.on, #kurallar.on'))) kalanS -= dt;
+      cub.style.setProperty('--k', Math.max(0, kalanS / toplam).toFixed(3)); sn.textContent = Math.max(0, Math.ceil(kalanS));
+      els.choices.classList.toggle('acil', kalanS <= 3);
+      if (kalanS <= 0) { sureDur(); toast('Süre doldu: ' + v.metin.replace(/[.!…]+$/, '')); sec(v.c, v.b, v.metin, v.mesaj, v.agirlik); }
+    };
+    tik(); sureT = setInterval(tik, 100);
+  }
   els.choices.classList.remove('secim'); els.choices.classList.add('on'); els.play.classList.add('karar');
 }
 
@@ -298,6 +380,7 @@ function enterPlay(w, ei) {
   cekimOnceki = null; tepkiAralik = 99; tepkiPuan = {}; tepkiEtkilenen = new Set(); S.tepkiler = 0; tepkiKapat(true);
   for (const id of ['menu', 'end', 'bolumler', 'bolumSonu']) $(id).classList.remove('on');
   els.toMenu.style.display = ''; $('restart').style.display = ''; $('otoBtn').style.display = ''; otoDuraklat(false); defterGoster(w); anlaticiHazirla(w);
+  oyunKapat(); sureDur(); gorevGizle(); gorevKartiBekliyor = false; els.play.classList.remove('oyunda');
   els.topAd.textContent = w.ad; els.topTur.textContent = isSeason(w) ? w.tur + ' · Bölüm ' + ep.no : w.tur;
   sesTur(w.tur);
   return ep;
@@ -307,8 +390,16 @@ function enterPlay(w, ei) {
 export function startEpisode(w, ei, mode) {
   const ep = enterPlay(w, ei), b = beginEpisode(w, ei, mode);
   resetState(b.f, b.g); S.k = b.k.slice();
+  gorevHud(ep, flags, true);
   if (b.n && ep.nodes[b.n]) goNode(b.n);
-  else { sesAcilis(); goNode(ep.start, showAcilis(w, ep, b.oncekiTum)); }
+  else { sesAcilis(); gorevKartiBekliyor = !!ep.gorevler; goNode(ep.start, acilisKarti(w, ep, b.oncekiTum)); }
+}
+// Bölüm açılış kartı. Soğuk açılışla başlayan bölümde (start düğümü soguk: true) kart yalnızca "Önceki bölümde"
+// özetini gösterir (başlık soğuk açılıştan sonraki düğümün `bolum` kartında gelir); özet yoksa kart atlanır.
+function acilisKarti(w, ep, onceki) {
+  const st = ep.nodes[ep.start];
+  if (st && st.soguk && !(ep.onceki && ep.onceki.some(x => cond(x[1])))) return undefined;
+  return showAcilis(w, ep, onceki, { sadeceOzet: !!(st && st.soguk), onceki: ep.onceki ? ep.onceki.filter(x => cond(x[1])).map(x => fmt(x[0])) : null });
 }
 
 // Kısa hikâyeyi başlatır (sezonlu hikâyede sıradaki bölümü).
@@ -317,7 +408,8 @@ export function startWorld(w, fresh) {
   const ep = enterPlay(w, 0); S.k = [];
   const sv = !fresh && saves[w.id];
   resetState();
-  if (sv && ep.nodes[sv.n] && !ep.nodes[sv.n].end) { resetState(sv.f || []); goNode(sv.n); } else { sesAcilis(); goNode(ep.start, showAcilis(w, ep, null)); }
+  gorevHud(ep, flags, true);
+  if (sv && ep.nodes[sv.n] && !ep.nodes[sv.n].end) { resetState(sv.f || []); gorevHud(ep, flags, true); goNode(sv.n); } else { sesAcilis(); gorevKartiBekliyor = !!ep.gorevler; goNode(ep.start, acilisKarti(w, ep, null)); }
 }
 
 // Oynanan bölümü baştan başlatır ("Baştan" ve "Başka bir yol dene").
@@ -327,8 +419,8 @@ export function restartCurrent() {
 }
 
 // Menüye dönerken motoru durdurur.
-export function stopPlay() { telKapat(); anlaticiDur(); acilisKapat(); tepkiKapat(true); if (kurulusBitir) { kurulusBitir = null; clearTimeout(kurT); } S.playing = false; S.speaker = null; S.node = null; busy = false; clearFade(); }
+export function stopPlay() { telKapat(); anlaticiDur(); acilisKapat(); tepkiKapat(true); oyunKapat(); sureDur(); gorevGizle(); if (typeof document !== 'undefined') document.body.classList.remove('soguk'); if (kurulusBitir) { kurulusBitir = null; clearTimeout(kurT); } S.playing = false; S.speaker = null; S.node = null; busy = false; clearFade(); }
 
 export const isWaitingChoice = () => waitingChoice;
 export const currentEndKey = id => endKey(S.ei, id, S.world);
-export const debugState = () => ({ node: S.node, busy, waitingChoice, typing, lineI, n: lines.length, pI, parcaN: parcalar.length, kurulus: !!kurulusBitir, tepkiler: S.tepkiler || 0, ei: S.ei, flags: [...flags], guven: { ...guven }, k: S.k });
+export const debugState = () => ({ node: S.node, busy, waitingChoice, typing, lineI, n: lines.length, pI, parcaN: parcalar.length, kurulus: !!kurulusBitir, tepkiler: S.tepkiler || 0, oyun: oyunAcik(), ei: S.ei, flags: [...flags], guven: { ...guven }, k: S.k });
