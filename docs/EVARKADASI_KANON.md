@@ -224,3 +224,20 @@ Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrınt�
   foto_cek; ödül ece +1). c1 bölündü: Tolga’ya verilen cevabın tepkisinden sonra g3ara (kombi bakımında Tolga’nın dokunduğu perde, saksı, kremli kol) -> c1b. c4 -> g3nev (iskeleye çıkmadan Nevzat Bey yalnız gelir, balkonda: Melahat
   akşamüstü sulardı; kapıdaki saksının "Ben de koparmadım" çubuğu; g3_melahat / g3_kira / g3_sus) -> g3anne (Burak müdür yardımcısı,
   "odan duruyor") -> c5. c9 süreli karar (varsayılan cati_dinle).
+
+## Görevler ve mini oyunlar (4-6. bölüm eki)
+Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; o bayrak aynı ya da sonraki bölümde bir satırda anılır.
+- 4: soğuk açılış (acilde triyaj, Ece röntgeni okur). Görev `e4_cati` (ates / cati / kayit / umut, 3 yeter; ödül kaan +1). d5 süreli karar (varsayılan el_tut).
+  d2 bölündü: Ev Defteri’nden ve “Çatı arasına çıkıyorsunuz”dan sonra g4cati (ara; çatının anlatı satırları oyuna döndü: camda “Eve”, kalorifer borusunda
+  “Yediklerim / geri ödenecek”, çatlak telefonda “Kırk İki Basamak”) -> d2b (liste, öksürük, ateş, karar). g4_kirk_iki (d6’da bozuk notanın otuz dokuzuncu basamak
+  olduğu anlaşılır) / g4_cati_gurultu (oyuncu otuz dokuzuncu basamağa basar; d7’de Saniye Teyze: “O basamağa yalnızca acemiler basar”).
+  d6 bölündü: telefon tepkilerinden sonra g4umut_r (umut_yardim ise atlanır) -> g4umut (Umut üç saat on iki dakikalık sessizlik kaydetti) -> d6b.
+  g4_umut_haber / g4_umut_soguk (d8’de mercimek tenceresinde anılır).
+- 5: soğuk açılış (gece karşı kaldırımdaki siyah araba, flaş). Görev `e5_damga` “Kim, ne zaman, hangi anahtar” (kanit / saniye / anahtar / kaan, 3 yeter; ödül nevzat +1).
+  g5sohbet: Moda yokuşunda Kaan yazar (ilan fotoğrafı, sardunyanın altındaki toprak dairesi “ben ilk değilim”) → g5_kaan_yazdi (e10’da “kapıyı kimseye açmadım”) / g5_kaan_kus.
+  g5kanit: merdivende Saniye Teyze’ye makosen / koku (doğru), kavanoz / kapüşonlu (yanlış: “o çocuk pıt pıt yapar”), Paşa’nın fotoğrafı (komik) → g5_saniye_ayakkabi
+  (“sivri burun, topukta demir, salı sabahları tık tık”; e4’te Nevzat Bey’in yün terliği, 6. bölümde defter) / g5_saniye_bos. e9 süreli karar (varsayılan kaan_icer).
+- 6: soğuk açılış (boş çekmece, gümüş sakız kâğıdı). Görev `e6_zarf` “Zarfın peşinde” (defter / iz / sakin / umut, 3 yeter; ödül ece +1). f8 süreli karar (varsayılan kaan_sus).
+  f4’ün kararlarından sonra g6umut: oyuncu anneye “biri var mı” cevabını verirken Umut vapurdan yazar (Kaan martılara nota veriyor) → g6_umut_sicak / g6_umut_soguk (f6b’de Umut kapıda).
+  f6 bölündü: kapı açılınca g6ara (saksı yine sola çekilmiş, halıda nane sakızı kâğıdı; balkon kapısı içeriden kilitli: giren anahtarla girmiş) -> f6b.
+  g6_iz_sen / g6_iz_anne (annen kâğıdı senden önce bulur, saklar); f9’da “Kaan sakız çiğnemez, ritim tutar”. f5’te Saniye Teyze ayakkabı fotoğrafını anar.

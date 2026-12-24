@@ -24,13 +24,35 @@ import { N } from '../_ortak.js';
 //   tolga_gece / tolga_foto / kaan_icer       sokakta Tolga'nın arabası (tolga_foto: 7. bölüm okur)
 // Delil: anahtar (e5).
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g5soguk; görev e5_damga.
+//   g5sohbet (sohbet): avukattan dönerken Kaan evden yazıyor -> g5_kaan_yazdi (e10'da anılır) / g5_kaan_kus
+//   g5kanit (kanıt): merdivende Saniye Teyze’ye ne gösteriyorsun -> g5_saniye_ayakkabi (sivri burun, topukta demir, salı sabahları; e4'te anılır,
+//     6. bölümde defterdeki "T." ile birleşir) / g5_saniye_bos. e9 süreli karar (varsayılan kaan_icer).
 export const cast = {};
 
 const G = 'bahce'; // gündüz ışığı
 
 export const bolum5 = {
-  start: 'e0',
+  start: 'g5soguk',
+  onceki: [
+    ['Kaan ateşler içindeydi. Acilde Ece röntgeni okudu, elleri titremedi.'],
+    ['Saniye Teyze Kaan’ı merdivende yakaladı.'],
+    ['Kaan Umut’un boş odasında kalıyor. Ses süngerleri, eski bir kanepe.', 'umut_sor'],
+    ['Kaan salondaki kanepede yatıyor. Bacakları sarkıyor.', 'salon_kal'],
+    ['Kaan çatıda kalıyor. Yeni bir ısıtıcıyla.', 'cati_kal'],
+    ['Gece Ece’nin annesi sesli mesaj attı: “Kaan kayıp.” Ece cevap verdi: “Bende değil anne.”']],
+  gorevler: [
+    { id: 'e5_damga', ad: 'Kim, ne zaman, hangi anahtar', alt: 'Noterden kırmızı damgalı bir zarf geldi. Avukatın üç sorusu var.',
+      adimlar: [{ id: 'kanit', ad: 'Avukata her şeyi göster' }, { id: 'saniye', ad: 'Saniye Teyze’ye doğru şeyi göster' }, { id: 'anahtar', ad: 'Nevzat Bey’in anahtarlığına bak' }, { id: 'kaan', ad: 'Kaan’ı evde yalnız bırakma' }], gerek: 3,
+      odul: { set: 'e5_damga', guven: { nevzat: +1 }, not: 'Kartvizitin arkasına üç kelime yazdın: kim, ne zaman, hangi anahtar. İkisinin cevabı var artık.' } }],
   nodes: {
+    g5soguk: { set: 'sokak', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece yarısı. Karşı kaldırımda siyah bir araba. Motoru çalışıyor, farları kapalı.'],
+      [N, 'Camın arkasından bir flaş patlıyor. Bir daha. Kapüşonlu bir çocuk başını eğiyor.'],
+      [N, 'Telefonuna bir mesaj düşüyor. Gönderen belli: “Misafiriniz çok yetenekli.”'],
+      [N, 'Bu flaştan önce kapının altından kırmızı damgalı bir zarf girecek. Cuma sabahı.']],
+      next: 'e0' },
+
     e0: { set: 'ev', mood: 'safak', bolum: 'Bölüm 5 · Kırmızı Damga', on: ['ece', 'kaan'], lines: [
       [N, 'Cuma sabahı. Telefonunda Kaan’ın yüzü, bir kayıp ilanında. Tam o anda kapının altından kalın, beyaz bir zarf kayıyor. Bu evde sabahlar artık hiç sakin başlamıyor.'],
       [N, 'Telefonu göğsüne bastırıyorsun, sonra yine bakıyorsun. Bir okul fotoğrafı, bir kayıp ilanı. İki belge, tek çocuk.'],
@@ -108,7 +130,7 @@ export const bolum5 = {
       [N, 'Leyla: “Ne var elinizde? Ne varsa söyleyin. Avukattan saklanan şey mahkemede patlar.”']],
       ipucu: 'Bir avukata kanıtlarını göstermek kozlarını masaya sürmektir; saklamak onları sonraya bırakmak. Kaan’ı sormak ise başka bir dosya açar.',
       choices: [
-        { t: 'Her şeyi göster: kaydı, izi, kokuyu, salı sabahlarını.', to: 'e3', set: 'kanit_goster' },
+        { t: 'Her şeyi göster: kaydı, izi, kokuyu, salı sabahlarını.', to: 'e3', set: 'kanit_goster', adim: 'e5_damga.kanit' },
         { t: '“Henüz kanıtımız yok. Neye ihtiyacımız var?”', to: 'e3', set: 'kanit_sakla' },
         { t: '“Bir de... evde kaçmış bir çocuk var. On yedi yaşında. Bunun hukuku ne?”', to: 'e3', set: 'kaan_hukuk', guven: { ece: -1 } }] },
 
@@ -129,7 +151,7 @@ export const bolum5 = {
       [N, 'Yokuşa çıkar çıkmaz mesaj. Saniye Teyze kısa mesajı yeni öğrenmiş, hep büyük harf: “NEVZAT GELDİ. SİZİN KAPININ ÖNÜNDE BEKLİYOR. ANAHTARI VAR AMA KULLANMIYOR. İYİ ADAM.”'],
       [N, 'Ev sahibinin kendisi kapında. Anahtarı var, kullanmıyor. Yokuştan aşağı koşmaya başlıyorsun.'],
       [N, 'Kartvizit cebinde, kafanda üç kelime: kim, ne zaman, hangi anahtar. Bu sorunun cevabı belki de Nevzat Bey’in cebinde.']],
-      next: 'e3b' },
+      next: 'g5sohbet' },
 
     e3b: { set: 'apartman', mood: G, on: ['saniye'], lines: [
       ['saniye', 'Dur bakayım, {kh}. Nereye böyle koşa koşa?'],
@@ -140,10 +162,60 @@ export const bolum5 = {
       [N, 'Plaka iki kez yazılmış. Fotoğrafını çekiyorsun. Defter bir kez daha delil oldu.'],
       [N, 'Teyze sesini alçaltıyor: “Nevzat’a söyleme, yüreği zayıf. Geçen kış hastanede yattı, Tolga bir kez uğramadı. Ben gittim, çorba götürdüm.”'],
       [N, 'Merdivende Paşa bir basamak arkadan koruma gibi seni izliyor. Üçüncü kattan yaşlı bir öksürük geliyor.']],
+      next: 'g5kanit' },
+
+    // Mini oyun (sohbet): avukattan dönerken Kaan evden yazıyor.
+    g5sohbet: { set: 'sokak', mood: G, lines: [
+      [N, 'Moda’dan yokuş aşağı yürürken telefonun titriyor. Kaan. Kaan hiç yazmaz. Ağzıyla ritim tutar, sesli mesaj atar. Bugün yazıyor.']],
+      ipucu: 'Kaan kendi ilanını gördü. Ona ne yazarsan, bu akşam kapıyı kime açacağını o belirler.',
+      oyun: { tur: 'sohbet', kim: 'kaan', soru: 'Kaan evden yazıyor. Cevap ver.', akis: [
+        ['kaan', 'ilanı gördüm. iskelede simit alıyormuşum. doğru. susamlı'],
+        ['kaan', 'fotoğraf kötü. dershane fotoğrafı. o çocuk ben değilim artık'],
+        { secenek: [
+          { t: 'Değilsin. Daha iyisin. Ateşin düştü mü?', y: 1, cevap: [['kaan', 'otuz yedi sekiz. ablam iki saatte bir ölçüyor. doktor değilim diyor, ölçüyor']] },
+          { t: 'İlana bakma. Kafana takma.', y: 0, cevap: [['kaan', 'bakmıyorum. ilan bana bakıyor']] },
+          { t: 'Annene bir mesaj at artık.', y: -1, cevap: [['kaan', 'atacağım. bugün değil'], ['kaan', 'sen de mi babam gibisin']] }] },
+        ['kaan', 'bi şey diycem. sardunyanın yerini değiştirdim. sulamak için. pardon'],
+        ['kaan', 'saksının altında toprağın dairesi var. biri hep oynatıyormuş. ben ilk değilim'],
+        { secenek: [
+          { t: 'Kapıyı kimseye açma. Ben gelene kadar.', y: 1, cevap: [['kaan', 'açmam. söz. tık tık gelirse hiç açmam']] },
+          { t: 'Sardunyayı bırak, uyu.', y: 0, cevap: [['kaan', 'uyuyamıyorum. buzdolabı fa diyor']] }] }],
+        sonucMetni: { iyi: 'Kaan bir sardunya çiziyor, eğri. Altına: “söz.”', orta: 'Kaan bir başparmak atıyor. Kaan başparmak atmaz.', kotu: 'Kaan çevrimdışı. Sonra çevrimiçi. Sonra yine dışı.' } },
+      choices: [
+        { t: 'Kaan’a evde yalnız olmadığını hissettirdin.', to: 'e3b', sonuc: 'iyi', set: 'g5_kaan_yazdi', guven: { kaan: +1 }, adim: 'e5_damga.kaan' },
+        { t: 'Kaan’a sert yazdın.', to: 'e3b', sonuc: 'kotu', set: 'g5_kaan_kus' },
+        { t: 'Kaan’a kısaca yazdın.', to: 'e3b' }] },
+
+    // Mini oyun (kanıt): merdivende Saniye Teyze elindekini görmek istiyor.
+    g5kanit: { set: 'apartman', mood: G, on: ['saniye'], lines: [
+      ['saniye', 'Elinde ne var öyle sıkı sıkı? Göster bakayım. Kırk yıldır bu merdivende ne geçtiyse bilirim, bir tek ben bilirim.'],
+      [N, 'Saniye Teyze gözlüğünü topuzundan indirip burnuna takıyor. Paşa bir basamak yukarıda, oturmuş, bekliyor.']],
+      ipucu: 'Saniye Teyze yüzleri değil sesleri hatırlar. Ona bir ses gösterecek bir şey ver.',
+      oyun: { tur: 'kanit', kim: 'saniye', soru: 'Saniye Teyze’ye ne gösteriyorsun?',
+        esyalar: [
+          { id: 'makosen', delil: 'makosen', sonuc: 'dogru', tepki: 'Saniye Teyze fotoğrafa uzun bakıyor. “Sivri burun. Topukta demir. Bu ayakkabı salı sabahları bu merdivende tık tık eder.” Defterine bir şey yazıyor, göstermiyor.' },
+          { id: 'koku', delil: 'koku', sonuc: 'dogru', tepki: 'Nane sakızı, biberli parfüm. Saniye Teyze burnunu kırıştırıyor. “Bu koku merdivende kalır. Salı öğlene kadar kalır. Sonra Paşa hapşırır.”' },
+          { id: 'kavanoz', delil: 'kavanoz', sonuc: 'yanlis', tepki: '“Reçel mi? Reçeli ben de çaldım bir kere. Kırk yıl önce, bakkaldan. O başka hikâye.”' },
+          { id: 'kapusonlu', delil: 'kapusonlu', sonuc: 'yanlis', tepki: '“O çocuk mu? O çocuk tık tık yapmaz. O çocuk pıt pıt yapar. Gece dörtte, yumuşak.”' },
+          { id: 'pasa', ad: 'Paşa’nın fotoğrafı', t: 'Geçen hafta çektin. Paşa uyuyor. Bir patisi havada.', sonuc: 'komik', tepki: '“Paşa her şeyi bilir ama konuşmaz” diyor Saniye Teyze. “Benim gibi. Ben de konuşmam. Yazarım.”' }],
+        sonucMetni: { dogru: 'Saniye Teyze defterini göğsüne bastırıyor. Bir şey biliyor. Henüz söylemiyor.', yanlis: 'Saniye Teyze başını sallıyor. “O değil. Sen yanlış merdivende arıyorsun.”', komik: 'Paşa fotoğrafına bakıp esniyor. Görev kabul edilmedi.' } },
+      choices: [
+        { t: 'Saniye Teyze ayakkabıyı tanıdı.', to: 'g5kanit_iyi', sonuc: 'dogru', set: 'g5_saniye_ayakkabi', adim: 'e5_damga.saniye' },
+        { t: 'Saniye Teyze’ye yanlış şeyi gösterdin.', to: 'g5kanit_kotu', set: 'g5_saniye_bos' }] },
+
+    g5kanit_iyi: { set: 'apartman', mood: G, on: ['saniye'], lines: [
+      ['saniye', 'Ben bunu yazarım. Saat saat. Ama sana şimdi okumam. Defter kendi zamanında konuşur.'],
+      [N, 'Saniye Teyze kapısını yarım kapatıyor. Aralıktan bir göz kalıyor. Göz sana, sonra üçüncü kata bakıyor.']],
+      next: 'e4' },
+
+    g5kanit_kotu: { set: 'apartman', mood: G, on: ['saniye'], lines: [
+      ['saniye', 'Koş koş. Üçüncü kat seni bekliyor. Nevzat beklemeyi sever, bekletmeyi sevmez.'],
+      [N, 'Saniye Teyze kapısını kapatıyor. Paşa bir basamak daha yukarı çıkıp sana bakıyor. Sen de ona. Paşa bir şey biliyor gibi. Paşa hep öyle bakar.']],
       next: 'e4' },
 
     e4: { set: 'apartman', mood: G, on: ['nevzat', 'saniye'], lines: [
       [N, 'Merdiveni ikişer ikişer çıkıyorsun. Üçüncü kata vardığında nefes nefesesin.'],
+      [N, 'Saniye Teyze’nin “tık tık”ı kulağında. Kapıyı Nevzat Bey açıyor. Ayağında yün terlik. Yün terlik tık tık yapmaz.', 'g5_saniye_ayakkabi'],
       [N, 'Nevzat Bey kapının önünde, Saniye Teyze’nin verdiği katlanır bir taburede oturuyor. Elinde gübre şişesi, kucağında simit torbası, gözleri kapalı. Uyumuyor, bekliyor.'],
       [N, 'Seni görünce bastonuna dayanıp ayağa kalkmaya çalışıyor, dizleri gıcırdıyor. “Evladım, rahatsız etmek istemedim” diyor, “anahtarım var ama girmedim. Kiracının evine girilmez.”'],
       [N, 'Kapının önündeki saksıda iki dondurma çubuğu var: “Lütfen koparmayın. Bu bir deney.” ve “Ben de koparmadım.” Nevzat Bey okuyup bıyığının altından gülümsüyor.'],
@@ -162,7 +234,7 @@ export const bolum5 = {
       [N, 'Kiranın çoğu “vergi” diye Tolga’ya gidiyor. Bunu da bir kenara yaz. Leyla bunu sevecek.']],
       ipucu: 'Yaşlı bir adamın anahtarlığına bakmak onun hafızasına bakmaktır. Yeğenini söylemek bir yarayı açar. Bir fincan çay ise önce kalbi açar.',
       choices: [
-        { t: '“Nevzat Bey, anahtarlığınıza bakabilir miyim?”', to: 'e5', set: 'anahtar_bak' },
+        { t: '“Nevzat Bey, anahtarlığınıza bakabilir miyim?”', to: 'e5', set: 'anahtar_bak', adim: 'e5_damga.anahtar' },
         { t: '“Tolga evime izinsiz giriyor. Kaydım var.”', to: 'e5', set: 'tolga_ifsa', guven: { nevzat: -1 } },
         { t: '“İçeri gelin. Bir çay demleyeyim. Melahat Hanım’ı anlatın.”', to: 'e5', set: 'melahat_cay', guven: { nevzat: +1 }, toast: 'Nevzat Bey bastonunu kapının yanına yasladı.' }] },
 
@@ -288,14 +360,16 @@ export const bolum5 = {
       ['ece', 'Kim bu? Tolga mı? Bu saatte burada ne arıyor?'],
       ['kaan', 'Abla, beni çekiyor. Beni çekiyor, değil mi?'],
       [N, 'Ece cevap vermiyor. Elini Kaan’ın kapüşonuna koyup başını aşağı bastırıyor.']],
+      sure: 8,
       ipucu: 'Bir arabaya yürümek bir kavgayı başlatır. Bir fotoğraf ona fotoğrafla cevap verir. Kaan’ı içeri sokmak ise yalnızca bir şeyi korur.',
       choices: [
         { t: 'Sokağın karşısına yürü. Arabanın camını tıklat.', to: 'e10', set: 'tolga_gece' },
         { t: 'Telefonunu kaldır. Arabayı, plakayı, içindekini çek.', to: 'e10', set: 'tolga_foto' },
-        { t: '“Kaan, içeri. Hemen.” Kapıyı arkanızdan kapat.', to: 'e10', set: 'kaan_icer', guven: { kaan: +1, ece: +1 } }] },
+        { t: '“Kaan, içeri. Hemen.” Kapıyı arkanızdan kapat.', to: 'e10', set: 'kaan_icer', guven: { kaan: +1, ece: +1 }, varsayilan: true }] },
 
     e10: { set: 'ev', mood: 'gece', son: true, on: ['ece', 'kaan'], lines: [
       [N, 'O an bir karar veriyorsun. Ve sonucunu hemen görüyorsun.'],
+      [N, 'Kaan’ın öğlen attığı mesaj hâlâ ekranında: “kapıyı kimseye açmadım. söz.” Altında kendi çizdiği eğri bir sardunya.', 'g5_kaan_yazdi'],
       [N, 'Karşıya geçiyorsun. Farlar gözünü alıyor. Camı tıklatıyorsun, cam iki parmak iniyor. Tolga gülümsüyor: “Gece yürüyüşü, sağlıklı.” Cam kalkıyor, araba gidiyor.', 'tolga_gece'],
       [N, 'Flaşı açıp çekiyorsun: araba, plaka, ön koltuk. Adam elini yüzüne kaldırıyor ama geç. Lacivert ceket, anahtar kabartmalı gümüş yüzük. Araba hızla gidiyor.', 'tolga_foto'],
       [N, 'Kaan’ı içeri itiyorsun, kapı kilitleniyor. Farlar buzlu camda bir an parlayıp kayboluyor. Kaan merdivene çöküyor.', 'kaan_icer'],

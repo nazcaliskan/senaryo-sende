@@ -22,13 +22,35 @@ import { N } from '../_ortak.js';
 //   kaan_inan / kaan_bilmem / kaan_sus       "Bana inanıyor musun?" (7. bölüm okur)
 // Delil: defter (f5).
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g6soguk; görev e6_zarf.
+//   f4'ün kararlarından sonra g6umut (sohbet: Umut vapurdan Kaan’ın martı sayımını yolluyor) -> f5. g6_umut_sicak / g6_umut_soguk (f6b'de Umut kapıda)
+//   f6 bölündü: kapı açılınca g6ara (ara: evdeki izler; eskiden anlatıcının saydığı saksı ve sakız kâğıdı) -> f6b.
+//     g6_iz_sen (sakız kâğıdını sen buldun) / g6_iz_anne (annen buldu); f9'da anılır. f8 süreli karar (varsayılan kaan_sus).
+//   f5'te Saniye Teyze 5. bölümdeki ayakkabıyı (g5_saniye_ayakkabi) anar.
 export const cast = {};
 
 const G = 'bahce'; // gündüz ışığı
 
 export const bolum6 = {
-  start: 'f0',
+  start: 'g6soguk',
+  onceki: [
+    ['Noterden ihtarname geldi: 31 Aralık’ta tahliye, “Madde 4’e aykırı kullanım.”'],
+    ['Nevzat Bey’in anahtarlığında altı numaranın kırmızı ipi boştu.', 'delil_anahtar'],
+    ['Arka Oda’da Ece şarkı söyledi. Kaan kapıda ağzıyla ritim tuttu.'],
+    ['Gece karşı kaldırımdan bir flaş patladı. Tolga yazdı: “Misafiriniz çok yetenekli.”'],
+    ['Annen otobüste. Salı sabahı İstanbul’da.']],
+  gorevler: [
+    { id: 'e6_zarf', ad: 'Zarfın peşinde', alt: 'Annen geliyor, kira zarfı masada. Akşama kadar her şey yerinde kalsın. Kalmazsa iz kalsın.',
+      adimlar: [{ id: 'defter', ad: 'Saniye Teyze’nin defterini kayda geçir' }, { id: 'iz', ad: 'Evdeki izleri bul' }, { id: 'sakin', ad: 'Kimseyi suçlamadan önce dur' }, { id: 'umut', ad: 'Umut’a sıcak yaz' }], gerek: 3,
+      odul: { set: 'e6_zarf', guven: { ece: +1 }, not: 'Ece buzdolabına küçük bir not yapıştırdı: “Suçlu kim değilse, o burada.”' } }],
   nodes: {
+    g6soguk: { set: 'ev', mood: G, soguk: true, lines: [
+      [N, 'Bir mutfak çekmecesi açılıyor. Eski bir defter, el yazısı tarifler. Yanında bir boşluk.'],
+      [N, 'Boşluğun yerinde on sekiz bin lira olmalıydı. Yok.'],
+      [N, 'Salonda nane sakızı kokusu. Bir annenin avucunda üçgen katlı gümüş bir kâğıt, sıkılmış.'],
+      [N, 'O avuç bu sabah dört poşet taşıyacak. Salı, sabah dokuz.']],
+      next: 'f0' },
+
     f0: { set: 'iskele', mood: G, bolum: 'Bölüm 6 · Otogardan Gelen', on: ['anne'], lines: [
       [N, 'Salı sabahı. Annen dolmuştan dört poşet ve bir börek tepsisiyle iniyor. Folyo rüzgârda bayrak gibi dalgalanıyor. Hafta sonu bitti, sefer başladı.'],
       [N, 'Kadıköy iskelesi, dokuz buçuk. Martılar, vapurlar, simitçi. Annen hiçbirine bakmıyor. Başını radar gibi çevirip seni arıyor.'],
@@ -156,9 +178,30 @@ export const bolum6 = {
       [N, 'Kafanda iki yüz beliriyor. Belki üç. Belki hiçbiri. Annen cevap bekliyor ve annenin beklemesi uzun sürmez.']],
       ipucu: 'Annene bir isim vermek o ismi aileye sokmaktır. “Yok” demek ise bir kapıyı kapatmaz; yalnızca annenin gözünü daha çok açar.',
       choices: [
-        { t: '“Belki. Yan komşum. Umut. Ses işi yapıyor.”', to: 'f5', set: 'anne_umut', guven: { umut: +1 } },
-        { t: '“Belki. Ege. Az önce gördün.”', to: 'f5', set: 'anne_ege', guven: { ege: +1 } },
-        { t: '“Yok anne. Şimdilik yok.”', to: 'f5', set: 'anne_yok' }] },
+        { t: '“Belki. Yan komşum. Umut. Ses işi yapıyor.”', to: 'g6umut', set: 'anne_umut', guven: { umut: +1 } },
+        { t: '“Belki. Ege. Az önce gördün.”', to: 'g6umut', set: 'anne_ege', guven: { ege: +1 } },
+        { t: '“Yok anne. Şimdilik yok.”', to: 'g6umut', set: 'anne_yok' }] },
+
+    // Mini oyun (sohbet): anneye "biri var mı" cevabını verdiğin anda Umut vapurdan yazıyor.
+    g6umut: { set: 'sokak', mood: G, on: ['anne'], lines: [
+      [N, 'Tam o anda telefonun titriyor. Ekranda “Umut.” Annen ekrana bakıyor. Sonra sana. Kaşı bir milim daha kalkıyor.']],
+      ipucu: 'Umut bütün gün Kaan’ı vapurda gezdiriyor. Ona ne yazarsan, akşam kapıda o yüzle duracak.',
+      oyun: { tur: 'sohbet', kim: 'umut', soru: 'Umut vapurdan yazıyor. Annen yanında.', akis: [
+        ['umut', 'yirmi bir martı. kaan sayıyor. her birine nota veriyor'],
+        ['umut', 'biri fa diyesi. biri mi bemol. biri simitimi aldı, ona not vermedi'],
+        { secenek: [
+          { t: 'Haha. Kaan’a söyle, simit hırsızına sıfır.', y: 1, cevap: [['umut', 'söyledim. kaan dedi ki sıfır da bir nota. sessizlik']] },
+          { t: 'Güzel. Annem geldi bu arada.', y: 0, cevap: [['umut', 'annen mi? hoş geldi. börek var mı. şaka. var mı']] },
+          { t: 'Şu an meşgulüm.', y: -1, cevap: [['umut', 'tamam']] }] },
+        ['umut', 'akşam beşte getiririm onu. bir de bişey soracağım ama yüz yüze'],
+        { secenek: [
+          { t: 'Beşte kapıdayım.', y: 1, cevap: [['umut', 'iyi. ben de kapıdayım. hep yan kapıdayım zaten']] },
+          { t: 'Ne soracaksın?', y: 0, cevap: [['umut', 'yüz yüze dedim. duvardan sorulmaz bazı şeyler']] }] }],
+        sonucMetni: { iyi: 'Umut bir martı fotoğrafı atıyor. Martının ağzında bir simit. Annen fotoğrafa bakıp gülümsüyor.', orta: 'Umut bir başparmak atıyor. Annen hiçbir şey sormuyor. Sormaması bir soru.', kotu: 'Umut görüldü bırakıyor. Annen “kim o” diyor. Sen “komşu” diyorsun.' } },
+      choices: [
+        { t: 'Umut’a sıcak yazdın.', to: 'f5', sonuc: 'iyi', set: 'g6_umut_sicak', guven: { umut: +1 }, adim: 'e6_zarf.umut' },
+        { t: 'Umut’a kısa kestin.', to: 'f5', sonuc: 'kotu', set: 'g6_umut_soguk' },
+        { t: 'Umut’a sonra yazarım dedin.', to: 'f5' }] },
 
     f5: { set: 'apartman', mood: G, on: ['anne', 'saniye'], delil: 'defter', lines: [
       [N, 'Annen sorusunun cevabını aldı. Ya da almadı. Ama bir şey öğrendi, yüzünden belli.'],
@@ -170,6 +213,7 @@ export const bolum6 = {
       [N, 'Saniye Teyze’nin yüzü bembeyaz, öfkeden titriyor. “Kapıyı açık bıraktı” diyor, “benim apartmanımın kapısını. Kırk yıldır kimse açık bırakmaz, bir o.”'],
       [N, 'Annen: “Siz terzisiniz.” Teyze: “Siz annesiniz.” Anlaşıyorlar. Kırk yıllık bir dil bu.'],
       ['saniye', 'Gel buraya, {kh}. Bir şey göstereceğim. Annen de gelsin, anneler bilir. Bugün sabah. Salı. Tolga geldi. Yine. Saat on biri beş geçe.'],
+      ['saniye', 'Geçen gün bana bir ayakkabı fotoğrafı göstermiştin. Sivri burun. Bak bakalım defterde ne yazıyor.', 'g5_saniye_ayakkabi'],
       [N, 'Defterde bugünün sayfası: “Salı. 11.05: T. Tık tık. Sakız. Yukarı.” Bir satır boşluk. “11.38: T. aşağı. Hızlı. Çok hızlı. Kapıyı açık bıraktı.”'],
       [N, 'Altında kurşun kalemle: “Ece kız evde ama uyuyor, ses yok. Altı numaranın ötekisi annesiyle çarşıda. Çocuk yan dairenin adamıyla vapurda. Ev boş sayılır.”'],
       [N, 'Salı, on biri beş. Duvar_1’deki cümle: “Salı ve perşembe ev boş.” Biri bunu ders programı gibi uyguluyor.'],
@@ -185,8 +229,8 @@ export const bolum6 = {
       [N, 'Annen ve Saniye Teyze aynı anda başını sallıyor. Sana bakıyorlar. Karar senin.']],
       ipucu: 'Bir sayfa bir delildir; bir tanık ise bir ses. Hepsini şimdi istemek, yaşlı birine ağır gelebilir.',
       choices: [
-        { t: '“Saniye Teyze, bir gün gelir misiniz? Bir masaya. Söylemeniz gerekebilir.”', to: 'f6', set: 'saniye_tanik', toast: 'Saniye Teyze topuzundaki kalemi düzeltti. “Gelirim.”' },
-        { t: 'Sayfanın fotoğrafını çek. Defter onda kalsın.', to: 'f6', set: 'defter_foto' },
+        { t: '“Saniye Teyze, bir gün gelir misiniz? Bir masaya. Söylemeniz gerekebilir.”', to: 'f6', set: 'saniye_tanik', adim: 'e6_zarf.defter', toast: 'Saniye Teyze topuzundaki kalemi düzeltti. “Gelirim.”' },
+        { t: 'Sayfanın fotoğrafını çek. Defter onda kalsın.', to: 'f6', set: 'defter_foto', adim: 'e6_zarf.defter' },
         { t: '“Şimdi değil teyze. Önce eve bakayım.”', to: 'f6', set: 'defter_sonra' }] },
 
     f6: { set: 'ev', mood: G, on: ['anne', 'ece'], lines: [
@@ -195,14 +239,43 @@ export const bolum6 = {
       [N, '“Bak, bak. Bir adam hızlı inerse bir şey olmuştur.” Kapısını açık bırakıp merdiveni gözlüyor.', 'defter_sonra'],
       [N, 'Merdivende annen Saniye Teyze’ye bir şey soruyor, cevap alıyor, ezberliyor. İki kadın bir anda ittifak kurmuş.'],
       [N, 'Üçüncü kat. Saksıda annenin fesleğen tohumları toprağın altında. Dışarıdan bakınca her şey normal. Dışarıdan.'],
-      [N, 'Kapını açıyorsun, kilit iki kez dönüyor. Ece kilitlemiş. İçerisi sessiz, Ece hâlâ kulak tıkaçlarıyla uyuyor. Annen arkandan girip poşetleri mutfağa bırakıyor.'],
+      [N, 'Kapını açıyorsun, kilit iki kez dönüyor. Ece kilitlemiş. İçerisi sessiz, Ece hâlâ kulak tıkaçlarıyla uyuyor. Annen arkandan girip poşetleri mutfağa bırakıyor.']],
+      next: 'g6ara' },
+
+    // Mini oyun (ara): kapı açıldı; ev sessiz ama bir şey değişmiş.
+    g6ara: { set: 'ev', mood: G, on: ['anne'], lines: [
+      [N, 'Ev sessiz. Ama ev sana bakıyor. Altı ayda her köşesini ezberledin. Bir şey yerinde değil.'],
+      ['anne', 'Ne oldu? Neye bakıyorsun öyle? Ben de bakayım.']],
+      ipucu: 'Fotoğraf çeken biri eşyayı ışığa çeker. Aceleyle çıkan biri yere bir şey düşürür.',
+      oyun: { tur: 'ara', soru: 'Evde ne değişmiş? Bul.', gerek: 2, hak: 3,
+        noktalar: [
+          { yer: 'saksi', ad: 'Kırmızı saksı', t: 'Saksı yine bir karış sola çekilmiş. Toprağın dairesi açıkta. Biri yine ışığa çekip fotoğraf çekmiş. Sardunya da bıktı artık.' },
+          { yer: 'hali', ad: 'Halı', t: 'Halının kenarında üçgen katlı gümüş bir kâğıt. Nane sakızı. Bu evde kimse nane sakızı çiğnemez.' },
+          { yer: 'balkon_kapi', ad: 'Balkon kapısı', bos: true, t: 'Balkon kapısı içeriden kilitli. Kimse balkondan girmemiş. Giren kapıdan girmiş. Anahtarla.' },
+          { yer: 'perde', ad: 'Tül perde', bos: true, t: 'Tül perde kımıldıyor. Pencere kapalı. Kalorifer. Bazen bir perde yalnızca bir perdedir.' },
+          { yer: 'gunes', ad: 'Güneşli parke', bos: true, t: 'Parkede bir terlik izi. Senin. Bir tane daha. O da senin. Sabah iki kere mutfağa gitmişsin.' }],
+        sonucMetni: { tamam: 'Gümüş kâğıdı avucuna alıyorsun. Annen arkandan bakıyor, bir şey demiyor. Annen bir şey demeyince çok şey der.', eksik: 'Annen eğiliyor, halının kenarından bir şey alıyor. Senden önce.' } },
+      choices: [
+        { t: 'Evdeki izleri buldun.', to: 'g6ara_iyi', sonuc: 'tamam', set: 'g6_iz_sen', adim: 'e6_zarf.iz' },
+        { t: 'Annen izi senden önce buldu.', to: 'g6ara_kotu', set: 'g6_iz_anne' }] },
+
+    g6ara_iyi: { set: 'ev', mood: G, on: ['anne'], lines: [
+      ['anne', 'O kâğıdı atma. Hastanede öğrendim, yerde ne bulursan sakla. Bazen hikâyeyi o anlatır.'],
+      [N, 'Kâğıdı cüzdanının fotoğraf gözüne koyuyorsun. Ece’nin kapısı hâlâ kapalı.']],
+      next: 'f6b' },
+
+    g6ara_kotu: { set: 'ev', mood: G, on: ['anne'], lines: [
+      [N, 'Annen yerden üçgen katlı gümüş bir kâğıt alıyor. Nane sakızı. Avucunda sıkıyor, sana göstermiyor.'],
+      ['anne', 'Bir şey yok. Çöp. Sen bak, ben bakmadım.']],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Anne, göster.', y: 1, cevap: 'Sonra. Şimdi önce senin yüzüne bakayım.' }, { t: '(bekle)', y: 0 }, { t: 'Peki.', y: -1, cevap: 'Peki deme. Peki diyen çocuk bir şey saklar.' }] }],
+      next: 'f6b' },
+
+    f6b: { set: 'ev', mood: G, on: ['anne', 'ece'], lines: [
       [N, 'Hiçbir şey kırık değil. Ama salonda nane sakızı ve biber kokusu. Annen burnunu kırıştırıyor: “Bu ne koku? Sen bu parfümü sürmezsin.”'],
-      [N, 'Kırmızı saksı yine bir karış sola çekilmiş. Biri yine fotoğraf çekmiş. Sardunya da bıkmıştır artık.'],
       [N, 'Mutfak çekmecesini açıyorsun. Melahat Hanım’ın yazısıyla Ev Defteri orada, ama yanı boş, zarf yok. Defterin altına, çekmecenin arkasına bakıyorsun. Yok.', 'zarf_cekmece'],
       [N, 'Buzdolabının üstüne uzanıyorsun. Mıknatıs yerinde, altında hiçbir şey yok. Arkaya bakıyorsun: toz, eski fatura. Zarf yok.', 'zarf_dolap'],
       [N, 'Kitaplığın arkası: eski telefon, toz, kalem. Zarf yok. Kitapların sırası da değişmiş. Biri hepsini çıkarıp ters dizmiş.', 'zarf_oda'],
       [N, 'Ev Defteri çekmecede ama sayfalar karışmış. Biri bir şey aramış, aceleyle kapatmış. Melahat Hanım’ın tarifleri buruşmuş.'],
-      [N, 'Annen arkanda her şeyi izliyor. Yerden üçgen katlı gümüş bir kâğıt alıyor. Nane sakızı kâğıdı. Avucunda sıkıyor.'],
       [N, 'On sekiz bin: Ece’nin bir buçuk aylık gece vardiyası, senin bankadan çektiğin dokuz bin, tek bir zarf. Yok.'],
       [N, 'Ece’nin kapısını çalıyorsun. Kural 2 artık yok. Ece kulak tıkacını çıkarıyor, yüzüne bakar bakmaz anlıyor: “Zarf mı?”'],
       [N, 'Annen Ece’nin kapı kolundaki yağlı parmak izine bakıyor. Bir şey demiyor ama kendi parmağını oraya değdirmemeye özen gösteriyor.'],
@@ -210,6 +283,8 @@ export const bolum6 = {
       [N, 'Öğleden sonra bekliyorsunuz. Kimse konuşmuyor. Dörtte Ece çekmeceyi bir daha açıyor. Mucize yok.'],
       [N, 'Annen bir ara kalkıp sardunya saksısını, sana bakmadan, toprağın dairesinin içine geri itiyor. Bilmeden Melahat Hanım’ın saksısını yerine koyuyor.'],
       [N, 'Akşam beş. Kapı açılıyor: Umut ve rüzgârdan kızarmış Kaan. “Abla! Yirmi üç martı kaydettim!” Kimse gülmüyor. Kaan’ın gülüşü yavaşça iniyor.'],
+      [N, 'Umut göz ucuyla sana bakıyor. Öğlen yazdığın cevabı hâlâ cebinde taşıyor gibi.', 'g6_umut_sicak'],
+      [N, 'Umut kapıda duruyor, içeri adım atmadan. Öğlen yazdıklarına iki kelimeyle cevap vermiştin.', 'g6_umut_soguk'],
       [N, 'Kaan Ece’nin yüzüne, sana, tanımadığı bir kadına, sonra boş çekmeceye bakıyor. Gözleri hızlı. Ne olacağını anlıyor.'],
       [N, 'Ece Kaan’a bakıyor. Kirişteki liste aklına geliyor: “Yediklerim, geri ödenecek.” Kaan bu evden şeyler aldı. Herkes biliyor. Artık annen de.'],
       [N, 'Umut’un bütün gün vapurda gülmüş yüzü bir saniyede bir montaj masasının yüzüne dönüyor: dikkatli, kesin, bir şeyi kesmeye hazır. Ama neyi?'],
@@ -221,7 +296,7 @@ export const bolum6 = {
       choices: [
         { t: '“Kaan... zarfı gördün mü? Sabah evde miydin?”', to: 'f7', set: 'kaan_suphe', guven: { kaan: -2, ece: -1 } },
         { t: '“Saniye Teyze’nin defterine göre Tolga on biri beş geçe buradaydı.”', to: 'f7', set: 'tolga_suphe', guven: { kaan: +1 } },
-        { t: '“Herkes otursun. Kimse kimseyi suçlamıyor. Önce çay.”', to: 'f7', set: 'sakin', guven: { ece: +1 } }] },
+        { t: '“Herkes otursun. Kimse kimseyi suçlamıyor. Önce çay.”', to: 'f7', set: 'sakin', adim: 'e6_zarf.sakin', guven: { ece: +1 } }] },
 
     f7: { set: 'ev', mood: 'gece', on: ['anne', 'ece', 'kaan', 'umut'], lines: [
       [N, 'Ne dedin, ne demedin, artık önemli değil. Mutfakta beş kişi var ve bir zarf eksik.'],
@@ -276,14 +351,17 @@ export const bolum6 = {
       [N, 'Umut’a göre bütün gün vapurdaydı. Defterde on biri beş geçe bir “tık tık” var. Kaan’ın tutkallı spor ayakkabıları tık tık etmez.'],
       [N, 'Kaan sana bakıyor. Karanlıkta gözleri parlıyor. Bir cümle bekliyor. Belki babasının ona hiç kurmadığı bir cümle.'],
       [N, 'Ne diyeceksin? İnanıyorum mu? Bilmiyorum mu? Yoksa hiçbir şey demeyip yanında mı oturacaksın?']],
+      sure: 10,
       ipucu: 'Birine inandığını söylemek, kanıtlardan önce gelen bir şeydir. “Bilmiyorum” dürüsttür ama soğuktur. Susmak bazen en çok şey söyler, bazen hiçbir şey.',
       choices: [
         { t: '“İnanıyorum. Senin ayakkabıların tık tık etmez.”', to: 'f9', set: 'kaan_inan', guven: { kaan: +2 } },
         { t: '“Bilmiyorum Kaan. Bilmek istiyorum.”', to: 'f9', set: 'kaan_bilmem' },
-        { t: 'Bir şey söyleme. Kolunu onun omzuna koy.', to: 'f9', set: 'kaan_sus', guven: { kaan: +1 } }] },
+        { t: 'Bir şey söyleme. Kolunu onun omzuna koy.', to: 'f9', set: 'kaan_sus', guven: { kaan: +1 }, varsayilan: true }] },
 
     f9: { set: 'ev', mood: 'safak', son: true, on: ['anne', 'ece'], lines: [
       [N, 'Merdiven boşluğu sessiz. Kaan cevabını bekliyor, nefesini tutmuş.'],
+      [N, 'Cebinde o gümüş kâğıdın hışırtısı. Sen buldun. Nane sakızı Kaan’ın değil, Kaan sakız çiğnemez. Kaan ritim tutar.', 'g6_iz_sen'],
+      [N, 'Annenin çantasında o gümüş kâğıt. Senden önce buldu, senden çok sustu. Kaan sakız çiğnemez. Annen bunu bilmiyor. Sen biliyorsun.', 'g6_iz_anne'],
       [N, 'Ne dediysen dedin. Kaan sana bakıyor. Sonra merdiven boşluğuna bakıyor.'],
       [N, 'Kaan ablasının gülüşüyle, burnundan gülüyor: “Tık tık etmez. Gıcırdar.” Ayağını basamağa vuruyor, ayakkabı gerçekten gıcırdıyor. Karanlıkta ikiniz birden gülüyorsunuz.', 'kaan_inan'],
       [N, 'Kaan başını sallıyor: “Dürüst. Babam hiç bilmiyorum demezdi, hep bilirdi.” Kalkıp merdiven ışığını yakıyor ve otuz saniyelik ışık sönmeden yukarı çıkıyor.', 'kaan_bilmem'],
