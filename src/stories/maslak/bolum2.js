@@ -19,9 +19,36 @@ import { N } from '../_ortak.js';
 
 export const cast = {};
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar"):
+//   c0 soğuk açılış (akşam, otopark bariyeri, beyaz araba) -> b0 · b2 süreli karar (metrobüs kapıları; varsayılan: asgari)
+//   g2anne annenle yazışma (sohbet) · g2priz şarj bitiyor, priz ara (ara) · g2yusuf Yusuf'la kasa defteri (uzun konuşma)
+//   g2bonus görev ödülü. Yeni bayraklar (sonraki bölümler kullanmaz): g2_kasa_bak / g2_kasa_tost / g2_kasa_yok
 export const bolum2 = {
-  start: 'b0',
+  start: 'c0',
+  onceki: [
+    ['Pazartesi sabahı İK’dan on beş dakikalık bir davet geldi. On beş dakikada altı yıl bitti.'],
+    ['Eylül mailini ve iptal listesini yanına aldın. Sunucu gördü.', 'dosya_mail'],
+    ['Eylül mailinin ve iptal listesinin fotoğrafını çektin. İz yok, kanıt var.', 'dosya_foto'],
+    ['Maile dokunmadın. Ama rakamlar aklında: kırk bir, otuz sekiz.', 'dosya_yok'],
+    ['Deniz’e her şeyi anlattın. Mercimek soğudu.', 'deniz_bilir'],
+    ['Deniz’e “masa değiştirdik” dedin. Kaktüs pencerede, yalan sofrada.', 'deniz_yalan'],
+    ['Deniz’e yarım bir doğru söyledin. Yarısı yalan.', 'deniz_yarim'],
+    ['Gece yarısı Sarp terfi aldı. Senin pozisyonun kaldırıldı, onunki kuruldu.']],
+  gorevler: [
+    { id: 'm2_gun', ad: 'İşsizliğin ilk günü', alt: 'Kart ekstresi, aile grubu, bir kafe ve bir sürü soru. Günü bir yere bağla.',
+      adimlar: [{ id: 'kart', ad: 'Asgariye kanma' }, { id: 'hak', ad: 'İŞKUR başvurusunu yap' }, { id: 'aile', ad: 'Annene çaktırmadan yazış' }, { id: 'eda', ad: 'Eda’yla anlaş' }], gerek: 3,
+      odul: { guven: { yusuf: +1 }, not: 'Yusuf sana daha çok güveniyor · bonus sahne: bir defter sayfası' } },
+    { id: 'm2_yan', ad: 'Kafeye yerleş', yan: true, alt: 'Sıfırıncı Kat’ta bir masa, bir priz, bir barista.',
+      adimlar: [{ id: 'priz', ad: 'Priz bul' }, { id: 'defter', ad: 'Yusuf’a doğruyu söyle' }],
+      odul: { not: 'Cam kenarındaki masa artık senin masan.' } }],
   nodes: {
+    c0: { set: 'sokak', soguk: true, lines: [
+      [N, 'Saat altı buçuk. Kristal Kule’nin otopark bariyeri kalkıyor, iniyor, kalkıyor.'],
+      [N, 'Bembeyaz, yepyeni bir araba bariyerin önünde yavaşlıyor. Cam iniyor. İçeride biri telefonda kahkaha atıyor.'],
+      [N, 'Sen karşı kaldırımdaki duraktasın, takım elbisenle. Gidecek bir yerin yok ama kıyafetin var.'],
+      [N, 'Bu kareye nasıl geldin? Sabaha dön. Saat altıyı kırk beş geçiyor.']],
+      next: 'b0' },
+
     b0: { set: 'ev', bolum: 'Bölüm 2 · Takım Elbiseyle Kahvaltı', on: ['deniz'], lines: [
       [N, 'Alarm 06.45’te çalıyor. Altı yıldır aynı ses: ding-dong-ding, kapı zili gibi. Gidecek bir kapın yok ama zil çalıyor.'],
       [N, 'Elin alışkanlıkla alarmı susturuyor. Sonra beynin uyanıyor ve hatırlıyor. Dün. Boğaziçi odası. Peçete. Bütçe yağmurda.'],
@@ -93,10 +120,11 @@ export const bolum2 = {
       [N, 'Hesapta ne var? Birikim hesabında yüz on bin. Düğün için biriktirdiğiniz. Kıdem tazminatı on gün içinde yatacak, Burcu Hanım öyle dedi. Ama on gün bu şehirde bir ömür.'],
       [N, 'Metrobüs Zincirlikuyu’ya giriyor. Kapılar açılmadan karar vermen lazım. Bankanın uygulaması açık, parmağın ekranda.']],
       ipucu: 'Kart borcu bekler ama bekledikçe büyür. Birikim beklemez ama bittiğinde de dönmez.',
+      sure: 12,
       choices: [
-        { t: 'Asgariyi öde. Gerisi sonra.', to: 'b3', set: 'asgari' },
-        { t: 'Hepsini birikimden öde. Borçla uyuyamam.', to: 'b3', set: 'tam_ode', guven: { deniz: -1 } },
-        { t: 'Ekstreyi altı taksite böl. Faizi neyse o.', to: 'b3', set: 'taksit' }] },
+        { t: 'Asgariyi öde. Gerisi sonra.', to: 'b3', set: 'asgari', varsayilan: true },
+        { t: 'Hepsini birikimden öde. Borçla uyuyamam.', to: 'b3', set: 'tam_ode', guven: { deniz: -1 }, adim: 'm2_gun.kart' },
+        { t: 'Ekstreyi altı taksite böl. Faizi neyse o.', to: 'b3', set: 'taksit', adim: 'm2_gun.kart' }] },
 
     b3: { set: 'kafe', on: ['yusuf'], lines: [
       [N, 'Asgariyi ödüyorsun. Otuz beş bin gidiyor. Ekranda yeşil bir tik. Tik yeşil ama içinde bir şey kırmızı.', 'asgari'],
@@ -116,7 +144,7 @@ export const bolum2 = {
       ['yusuf', 'Hocam, bir şey soracağım ama kızma. Sen orada mı çalışıyorsun hâlâ? Yoksa... çalışıyordun mu?']],
       ipucu: 'Bu kafede çok hikâye dinlenmiş. Hangisini anlatırsan, Yusuf onu kimseye anlatmaz. Ama ona yalan söylersen fark eder.',
       choices: [
-        { t: '“Çalışıyordum. Dün çıkardılar.”', to: 'b4', set: 'yusuf_bilir', guven: { yusuf: +1 } },
+        { t: '“Çalışıyordum. Dün çıkardılar.”', to: 'b4', set: 'yusuf_bilir', guven: { yusuf: +1 }, adim: 'm2_yan.defter' },
         { t: '“Yok, uzaktan çalışıyorum bugün. Kafede daha iyi odaklanıyorum.”', to: 'b4', set: 'yusuf_yalan', guven: { yusuf: -1 } },
         { t: 'Masaya iki yüz lira koy: “Beni burada görmedin, tamam mı?”', to: 'b4', set: 'yusuf_sus' }] },
 
@@ -158,7 +186,7 @@ export const bolum2 = {
       ['yusuf', 'Hocam, İŞKUR’a başvurdun mu? Benim defterdekilerin yarısı başvurmuyor. Gurur. Sonra üçüncü hafta başvuruyorlar, çünkü kira. Gururla kira ödenmiyor.']],
       ipucu: 'Bir başvuru formu kimseye bir şey söylemez. Ama sen kendine bir şey söylemiş olursun.',
       choices: [
-        { t: 'Başvur. Hakkın. Altı yıldır ödüyorsun.', to: 'b5a', set: 'iskur', guven: { yusuf: +1 } },
+        { t: 'Başvur. Hakkın. Altı yıldır ödüyorsun.', to: 'b5a', set: 'iskur', guven: { yusuf: +1 }, adim: 'm2_gun.hak' },
         { t: '“Bana gerek yok. Bir aya iş bulurum.”', to: 'b5a', set: 'iskur_yok' }] },
 
     b5a: { tel: { ad: 'Aile 🌸', tur: 'grup' }, set: 'kafe', on: ['anne'], lines: [
@@ -173,7 +201,7 @@ export const bolum2 = {
       [N, 'Sonra teyzen sana yazıyor, grupta, herkesin önünde: “{ad} sen ne zaman terfi alıyorsun bakalım? 😊” Gülen yüz. Hakan Bey’in gülen yüzünden daha tehlikeli.'],
       [N, 'Grup sessizleşiyor. On dokuz kişi bekliyor. Ekranın altında “yazıyor...” görünmüyor çünkü sen yazmıyorsun. Bir yazıp siliyorsun. Sonra bir gülen yüz atıyorsun. Gülen yüz, cevap vermemenin en kibar yolu.'],
       [N, 'Annen hemen ardından bir kalp atıyor. Annen her zaman kurtarır. Neyi kurtardığını bilmese de.']],
-      next: 'b5b' },
+      next: 'g2anne' },
 
     b5b: { set: 'kafe', on: ['yusuf'], lines: [
       [N, 'Saat on bir. Kapının çanı. Takım elbiseli biri giriyor. Elli yaşlarında, kır saçlı, gri bir takım. Kravatı biraz gevşek. Elinde bir gazete. Bu devirde gazete.'],
@@ -187,7 +215,7 @@ export const bolum2 = {
       [N, 'Önündeki çay soğumuş. Yusuf yenisini koyuyor. Bir şey demiyor. Bu kafede bazen en iyi cümle hiç söylenmeyen cümle.'],
       [N, 'Öğleye kadar bir ilan sitesinde geziniyorsun. Satış operasyon uzmanı, raporlama uzmanı, iş analisti. Hepsinde aynı cümle: “Dinamik ekibimize katılacak.” Netra da dinamikti. Dün sabah çok dinamikti.'],
       [N, 'Üç ilana başvuruyorsun. Özgeçmişin güncel değil. Son satırı düzeltiyorsun: “2020 - Halen.” Halen’i siliyorsun. Yerine 2026 yazıyorsun. Dört harf silmek bu kadar zor olmamalıydı.']],
-      next: 'b6' },
+      next: 'g2priz' },
 
     b6: { set: 'kafe', on: ['eda', 'yusuf'], lines: [
       [N, 'Öğle. 12.30. Karşı plazadan sel gibi insan akıyor. Yemek kartları, kulaklıklar, sigara içenler köşede. Kafe doluyor. Sen camın dibinde, köşede küçülüyorsun.'],
@@ -207,9 +235,9 @@ export const bolum2 = {
       ['eda', 'Şimdi soracağım. Avukata gidecek misin? Çünkü gidersen benim de bilmem lazım. Bir şey bulursam sana mı getireceğim, ona mı?']],
       ipucu: 'Eda’ya ne dersen, Eda bir sonraki hafta ona göre davranır. Eda yarım cevapları tam cevaplarla doldurmayı sever.',
       choices: [
-        { t: '“Evet. Gideceğim. Bu iş kokuyor.”', to: 'b7', set: 'avukat_niyet', guven: { eda: +1 } },
+        { t: '“Evet. Gideceğim. Bu iş kokuyor.”', to: 'b7', set: 'avukat_niyet', guven: { eda: +1 }, adim: 'm2_gun.eda' },
         { t: '“Bilmiyorum. Belki imzalarım, sessizce. Kavga istemiyorum.”', to: 'b7', set: 'imza_niyet' },
-        { t: '“Sarp nasıl? Gerçekten. Ne biliyor?”', to: 'b7', set: 'sarp_merak' }] },
+        { t: '“Sarp nasıl? Gerçekten. Ne biliyor?”', to: 'b7', set: 'sarp_merak', adim: 'm2_gun.eda' }] },
 
     b7: { set: 'sokak', lines: [
       ['eda', 'Tamam. Bir şey bulursam sana. Sana bulduğum her şeyi. Ama benim adım geçmeyecek, anlaştık mı? Benim de kiram var.', 'avukat_niyet'],
@@ -247,6 +275,95 @@ export const bolum2 = {
       [N, 'Metrobüs yine sardalye. Zincirlikuyu’dan Uzunçayır’a kırk dakika. Bir çocuk annesinin kucağında uyuyor, ağzı açık. Bir adam ayakta uyuyor, ağzı kapalı. Herkes bir yerde uyuyor. Sen uyuyamıyorsun.'],
       [N, 'Telefonda bir bildirim daha: “Kristal Kule Yönetimi: Yarın sabah lobi turnikelerinde bakım çalışması yapılacaktır.” Bina hâlâ sana mesaj atıyor. Bina seni unutmadı. Sadece içeri almıyor.'],
       [N, 'Köprüde telefonuna bakıyorsun. Hakan Bey LinkedIn’de bir şey paylaşmış: “Liderlik, zor kararları kalbinle vermektir.” Üç yüz beğeni. Kalbiyle. Yeni arabasının içinden.']],
+      next: 'g2r' },
+
+    // Mini oyun (sohbet): aile grubundan sonra annen özelden yazıyor. Annen işten çıkarıldığını bilmiyor.
+    g2anne: { set: 'kafe', lines: [
+      [N, 'Grup susmuş. Bir dakika sonra telefon bir daha titriyor. Bu sefer özelden. Annen.']],
+      ipucu: 'Annen satır arasını okur. Ne yazdığın kadar nasıl yazdığın da gider Bursa’ya.',
+      oyun: { tur: 'sohbet', kim: 'anne', soru: 'Annen özelden yazıyor. Çaktırmadan cevap ver.', akis: [
+        ['anne', 'teyzene aldırma sen'],
+        ['anne', 'selin de selin. bütün gün selin. kız müdür olmuş, aya çıkmadı ya'],
+        { secenek: [
+          { t: 'Aldırmıyorum anne.', y: 0, cevap: [['anne', 'aldırıyorsun. nokta koymuşsun. sen kızınca nokta koyarsın']] },
+          { t: 'Selin’i tebrik ettim ben.', y: 1, cevap: [['anne', 'aferin sana. büyüklük sende kalsın']] },
+          { t: 'Terfi de neymiş.', y: -1, cevap: [['anne', 'öyle deme. emek o. herkesin emeği kıymetli']] }] },
+        ['anne', 'dün akşam sesin tuhaftı. iyi misin'],
+        ['anne', 'baban da sordu. “o çocuk yoruluyor” dedi. baban öyle şey demez bilirsin'],
+        { secenek: [
+          { t: 'İyiyim anne. Biraz yorgunum sadece.', y: 0, cevap: [['anne', 'yorgunluk iyi. tembellik kötü. baban hep öyle der']] },
+          { t: 'Anne, bir şey olsa sana söylerim, değil mi?', y: 1, cevap: [['anne', 'söylersin tabii. ben senin annenim'], ['anne', 'bişey mi var?'], ['ben', 'Yok anne. Laf olsun diye.']] },
+          { t: 'Plaza işte anne, bilirsin.', y: -1, cevap: [['anne', 'bilirim. o plaza seni yiyor. yemeğini ye bari']] }] },
+        ['anne', 'bu akşam sekizde ararım'],
+        { secenek: [
+          { t: 'Seni seviyorum anne.', y: 1, cevap: [['anne', 'ben de seni. çok. bak çiçek atıyorum'], ['anne', '🌸🌸🌸']] },
+          { t: 'Akşam yorgun olurum, yazarım.', y: 0, cevap: [['anne', 'peki. yaz ama. unutma']] }] }],
+        sonucMetni: { iyi: 'Annen üç çiçek gönderiyor. Annen üç çiçeği bayramlara saklar.', orta: 'Annen “tamam” yazıyor. Annenin “tamam”ı hiçbir zaman tamam değildir.', kotu: 'Annen yazmayı bırakıyor. Bursa’da bir yerde bir telefon masaya ters konuyor.' } },
+      choices: [
+        { t: 'Annenle yazıştın. Çaktırmadın.', to: 'b5b', sonuc: 'iyi', guven: { anne: +1 }, adim: 'm2_gun.aile' },
+        { t: 'Annenle yazıştın. Annen bir şeyler sezdi.', to: 'b5b', sonuc: ['orta', 'kotu'], adim: 'm2_gun.aile' },
+        { t: 'Annenin mesajlarını sonraya bıraktın.', to: 'b5b' }] },
+
+    // Mini oyun (ara): telefonun şarjı bitiyor. Priz ve kablo bul.
+    g2priz: { set: 'kafe', on: ['yusuf'], lines: [
+      [N, 'Ekranın köşesinde kırmızı bir pil. Yüzde dört. Üç ilan, bir e-Devlet, bir aile grubu. Telefon da senin gibi tükeniyor.'],
+      ['yusuf', 'Hocam, priz mi arıyorsun? Burada prizler biraz utangaçtır. Kendin bulacaksın.']],
+      ipucu: 'Bir priz, bir kablo. Plaza insanı her şeyi unutur, en çok da şarjını.',
+      oyun: { tur: 'ara', soru: 'Şarj yüzde dört. Priz ve kablo bul.', gerek: 2, hak: 3,
+        noktalar: [
+          { x: 24, y: 62, ad: 'Cam kenarı masa', t: 'Masanın altında bir priz. Üstüne bant yapıştırılmış: “Bozuk.” Bandın altında ikinci bir yazı: “Değil.”' },
+          { x: 76, y: 38, ad: 'Kayıp eşya kutusu', t: 'Üç şemsiye, bir eldiven ve dokuz şarj kablosu. Biri seninkine uyuyor. Plaza insanı her şeyi unutur.' },
+          { x: 50, y: 24, ad: 'Duvar saati', bos: true, t: 'Saat yedi dakika geri. Priz yok. Zaman da yok.' },
+          { x: 14, y: 34, ad: 'Askıda çay kavanozu', bos: true, t: 'Kavanozda bozuk para, bir de düğme. Biri askıya düğme bırakmış. Kim olduğunu bilmek istiyorsun.' },
+          { x: 86, y: 70, ad: 'Tezgâhın arkası', bos: true, t: 'Yusuf: “Hocam orası personel.” Sen de personel olmayan herkes gibi geri çekiliyorsun.' },
+          { x: 56, y: 76, ad: 'Kapının yanı', bos: true, t: 'Bir bisiklet pompası. Kimin? Neden? Sıfırıncı Kat’ın sırları bitmiyor.' }],
+        sonucMetni: { tamam: 'Şarj simgesi yeşile dönüyor. Bugün yeşile dönen ilk şey.', eksik: 'Yusuf acıyıp kendi kablosunu uzatıyor. Kablo kısa, sen eğik oturuyorsun.' } },
+      choices: [
+        { t: 'Priz ve kablo buldun. Cam kenarı masa artık senin.', to: 'g2yusuf', sonuc: 'tamam', adim: 'm2_yan.priz' },
+        { t: 'Yusuf’un kablosuyla idare ettin.', to: 'g2yusuf' }] },
+
+    // Yusuf'la uzun, karşılıklı konuşma: kasa defteri.
+    g2yusuf: { set: 'kafe', on: ['yusuf'], lines: [
+      ['yusuf', 'Hocam, sen orada tam olarak ne yapıyordun? Hep merak ederim. Plazadakiler hep “operasyon” der. Neyin operasyonu?'],
+      [N, 'Altı yılı bir cümleye sığdırmaya çalışıyorsun. Satış rakamları, raporlar, bir makro, bir kaktüs.'],
+      ['yusuf', 'Yani Excel. Excel’ci yani. Abartma hocam, Excel’cisin.'],
+      [N, 'Yusuf bunu hakaret gibi değil, unvan gibi söylüyor. Doktor, mühendis, Excel’ci.'],
+      ['yusuf', 'O zaman bak. Benim bir kasa defterim var. Dayım istiyor her akşam. Toplamıyor. Her akşam başka bir sayı çıkıyor.'],
+      [N, 'Tezgâhın altından kareli bir defter çıkıyor. Kenarları süt lekeli. İçinde sütunlar, okların gittiği yer belli değil.'],
+      ['yusuf', 'Pazartesi kırk iki çay, on bir tost. Salı kırk çay, dokuz tost. Ama kasadaki para hep eksik. Kimse çalmıyor, eminim.'],
+      [N, 'Bir satırda gözün takılıyor. “Askıda çay” diye bir sütun var. Askıdan alınan çay da satış sütununa yazılmış. İki kere.'],
+      ['yusuf', 'Ne oldu? Ne gördün? Yüzün değişti. Plazadakiler bir şey bulunca hep böyle yapar.']],
+      tepki: [
+        { satir: 2, secenekler: [{ t: 'Excel’ci, evet.', y: 1, ifade: 'gulumse', cevap: 'Bak, kabul ettin. Rahatladın mı?' }, { t: '(iç çek)', y: 0 }, { t: 'Analist diyelim.', y: -1, ifade: 'saskin', cevap: 'Tamam hocam. Analist. Çay ister misin analist?' }] },
+        { satir: 6, secenekler: [{ t: 'Kimse çalmaz.', y: 1, cevap: 'Değil mi? Burası mahalle kafesi.' }, { t: '(deftere eğil)', y: 0 }, { t: 'Herkes çalar.', y: -1, ifade: 'kizgin', cevap: 'Hocam yapma. Kafamda kurgu kurma.' }] }],
+      ipucu: 'Bir defterin hatasını bulmak kolay. Kime söyleyeceğine karar vermek zor.',
+      choices: [
+        { t: '“Askıdaki çayı iki kere yazıyorsun. Ver kalemi, düzeltelim.”', to: 'g2yusuf2', set: 'g2_kasa_bak', guven: { yusuf: +1 } },
+        { t: '“Danışmanlık ücreti: bir tost. Sonra söylerim.”', to: 'g2yusuf2', set: 'g2_kasa_tost' },
+        { t: '“Excel’i görünce midem bulanıyor Yusuf. Bugün değil.”', to: 'g2yusuf2', set: 'g2_kasa_yok' }] },
+
+    g2yusuf2: { set: 'kafe', on: ['yusuf'], lines: [
+      [N, 'Kalemi alıyorsun. Askıda çay sütununu ayırıyorsun, iki satırı siliyorsun, bir toplam yazıyorsun. Sayı tutuyor. Yusuf’un ağzı açık kalıyor.', 'g2_kasa_bak'],
+      ['yusuf', 'Hocam. Hocam! Dokuz aydır dayımla kavga ediyorum bunun yüzünden. Bir dakikada buldun.', 'g2_kasa_bak'],
+      ['yusuf', 'Bunlar seni nasıl kovdu ya? Gerçekten soruyorum. Ben seni kovmazdım. Maaş veremem ama kovmazdım.', 'g2_kasa_bak'],
+      [N, 'Altı yıldır ilk defa biri yaptığın işe “bir dakikada” diyor. Hakan Bey hiç demedi. Yusuf demek için dokuz ay bekledi.', 'g2_kasa_bak'],
+      ['yusuf', 'Tost mu? Tamam. Kaşarlı mı sucuklu mu? Sucuklu yap, sucuklu danışman daha iyi bulur.', 'g2_kasa_tost'],
+      [N, 'Tost geliyor. Yiyorsun, deftere bakıyorsun, yiyorsun. Son lokmada söylüyorsun: askıda çay iki kere yazılmış. Yusuf alnına vuruyor.', 'g2_kasa_tost'],
+      ['yusuf', 'Bir tosta bunu buldun. İki tosta ne bulursun düşünemiyorum. Yarın da tost var hocam.', 'g2_kasa_tost'],
+      ['yusuf', 'Haklısın hocam. Haklısın. Kusura bakma. Dün kovulmuş adama Excel uzatılır mı? Ben de bir şeyim.', 'g2_kasa_yok'],
+      [N, 'Yusuf defteri kapatıp tezgâhın altına geri koyuyor. Ama bir köşesi dışarıda kalıyor. Sanki seni bekliyor.', 'g2_kasa_yok'],
+      [N, 'Kafenin saati yedi dakika geri. Bu masada zaman sana da yedi dakika fazladan veriyor gibi.']],
+      next: 'b6' },
+
+    g2r: { route: [['gorev_m2_gun', 'g2bonus'], ['', 'b8']] },
+
+    // Görev ödülü (m2_gun): Yusuf'tan bir fotoğraf.
+    g2bonus: { set: 'sokak', lines: [
+      [N, 'Metrobüste telefonuna bir fotoğraf düşüyor. Kayıtlı olmayan bir numara.'],
+      [N, 'Kareli bir defter sayfası. Sekizinci satırda senin adın, yanında Yusuf’un yamuk yazısı: “Takım elbise: lacivert. Durum: inatçı. Kasa defterini bir dakikada çözer.”', 'yusuf_bilir'],
+      [N, 'Askıda çay kavanozunun fotoğrafı. Kavanoza yeni bir kâğıt yapıştırılmış: “Bir çay da yarın sabahki inatçı için.”', '!yusuf_bilir'],
+      [N, 'Altında bir mesaj: “Yusuf. Numaranı Eda verdi. Kızma. Yarın masan hazır.”'],
+      [N, 'Kızmıyorsun. Numarayı kaydediyorsun. Adını yazarken bir an duruyorsun, sonra yazıyorsun: “Yusuf Sıfırıncı Kat.”']],
       next: 'b8' },
 
     b8: { set: 'ev', on: ['deniz'], lines: [

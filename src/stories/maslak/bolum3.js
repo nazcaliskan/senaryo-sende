@@ -20,8 +20,28 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum3 = {
-  start: 'c0',
+  start: 'g3soguk',
+  onceki: [
+    ['İşsizliğin ilk günü takım elbiseyle kafeye gittin. Yusuf’un defterine sekizinci satır yazıldı.', 'yusuf_bilir'],
+    ['İşsizliğin ilk günü takım elbiseyle kafeye gittin. Sıfırıncı Kat’ta cam kenarı senin oldu.', '!yusuf_bilir'],
+    ['Kart ekstresi geldi: seksen yedi bin. Altmışı avize.'],
+    ['Sarp aradı: Hakan Bey “İptaller” sayfasını kaldırtmak istiyor.'],
+    ['Gece Eda yazdı: Netra bir ilan açacakmış. Hangi pozisyon olduğunu tahmin et.']],
+  gorevler: [
+    { id: 'm3_koz', ad: 'Kozlarını topla', alt: 'Avukata eli boş gitme. İlanın kanıtı, olayların sırası ve “neden sen?” sorusunun cevabı.',
+      adimlar: [{ id: 'ilan', ad: 'İlanı kayda geçir' }, { id: 'sira', ad: 'Olanları sırayla anlat' }, { id: 'kanit', ad: 'Nermin Hanım’a sebebi göster' }, { id: 'anlat', ad: 'Hiçbir şey saklama' }], gerek: 3,
+      odul: { set: 'm3_koz', not: 'Sezon finali için ipucu: “Neden sen?” sorusunun cevabı bir listede saklı.' } },
+    { id: 'm3_yan', ad: 'Ofisinin altında öğle yemeği', yan: true, alt: 'Deniz perşembe öğlen Maslak’ta.',
+      adimlar: [{ id: 'deniz', ad: 'Deniz’le kafede otur' }, { id: 'yusuf', ad: 'Deniz’le Yusuf’u tanıştır' }],
+      odul: { not: 'Deniz’in eskiz defterinde yeni bir sayfa açıldı.' } }],
   nodes: {
+    g3soguk: { set: 'avukat_burosu', soguk: true, lines: [
+      [N, 'Bir nane şekeri dişlerin arasında çatırdıyor. Kafesli bir asansör beşinci katta duruyor, kapısı gıcırdıyor.'],
+      [N, 'Zincirli gözlüklü bir kadın kâğıdına bakıyor, sonra sana. Masasında ters çevrilmiş bir fotoğraf çerçevesi var.'],
+      [N, '“Kaç kişi çalışıyor o şirkette?” diye soruyor. Bu soruyu kimse sana altı yıldır sormadı.'],
+      [N, 'Bu odaya gelmeden önce bir ilan görmen gerekecek. Çarşamba sabahı, saat dokuz.']],
+      next: 'c0' },
+
     c0: { set: 'kafe', bolum: 'Bölüm 3 · Ofisinin Altında Öğle Yemeği', on: ['yusuf'], lines: [
       [N, 'Çarşamba, sabah dokuz. LinkedIn’i yeniliyorsun. Bir, iki, üç. Dördüncüde düşüyor: “Netra Ödeme Sistemleri bir iş ilanı yayınladı.”'],
       [N, 'Başlık: “Satış Operasyon Uzmanı.” Senin unvanın. Harfi harfine. Büyük S, büyük O, büyük U.'],
@@ -39,7 +59,7 @@ export const bolum3 = {
       [N, 'Ekranda üç düğme var. Ekran görüntüsü. Kolay başvuru. Kapat. Birinin seni bir yere götüreceğini hissediyorsun.']],
       ipucu: 'Bir ilan bir gün silinir. Ama silinmeden önce kimin elinde kaldığı önemli olabilir.',
       choices: [
-        { t: 'Ekran görüntüsü al. Tarihi, saati, görev tanımını.', to: 'c0b', set: 'ilan_ss', delil: 'ilan' },
+        { t: 'Ekran görüntüsü al. Tarihi, saati, görev tanımını.', to: 'c0b', set: 'ilan_ss', delil: 'ilan', adim: 'm3_koz.ilan' },
         { t: 'Kolay başvur. Kendi işine. Bakalım ne diyecekler.', to: 'c0b', set: 'ilan_basvur', delil: 'ilan' },
         { t: 'Kapat. Bakmak bile acıtıyor.', to: 'c0b', set: 'ilan_kapat' }] },
 
@@ -58,7 +78,7 @@ export const bolum3 = {
       ipucu: 'Herkesin gördüğü bir iğne acıtır ama iz bırakır. Saklanan taş bir gün işe yarar. Bir arkadaşa verilen taş arkadaşı da ağırlaştırır.',
       choices: [
         { t: 'İlanı alıntıla, herkese açık: “Kaldırılan pozisyon dirildi. Hayırlı olsun Netra.”', to: 'c0c', set: 'ilan_alinti' },
-        { t: 'Eda’ya at: “Bunu sakla. Bir gün lazım olacak.”', to: 'c0c', set: 'ilan_eda', guven: { eda: +1 } },
+        { t: 'Eda’ya at: “Bunu sakla. Bir gün lazım olacak.”', to: 'c0c', set: 'ilan_eda', guven: { eda: +1 }, adim: 'm3_koz.ilan' },
         { t: 'Kimseye gösterme. Klasörde sakla, adını “Kira” koy.', to: 'c0c', set: 'ilan_sakla' }] },
 
     c0c: { tel: { ad: 'Ece · İK Danışmanı', tur: 'dm' }, set: 'kafe', on: ['yusuf'], lines: [
@@ -89,7 +109,7 @@ export const bolum3 = {
       [N, 'Deniz’in müşterisi karşı tarafta, iki plaza ötede bir hukuk bürosu. Ofislerini yeniliyorlar. Deniz de projeyi sunacak. Saat on bire kadar orada, sonra seninle öğle yemeği.'],
       [N, 'Saat on bir kırk. Telefonun titriyor. Deniz: “Bitti! Çok iyi geçti! Geliyorum, 15 dk.” Üç ünlem yok ama iki tane var. İki ünlem, iş ünlemi.']] },
 
-    c1b: { set: 'kafe', on: ['deniz', 'yusuf'], lines: [
+    c1b: { set: 'kafe', on: ['deniz', 'yusuf'], adim: 'm3_yan.deniz', lines: [
       [N, 'Deniz kapıdan giriyor. Elinde rulo çizimler, omzunda laptop çantası, saçları rüzgârdan dağılmış. Kafeyi bir kere tarıyor. Gözleri tavana, ışığa, sonra Yusuf’a gidiyor.'],
       ['deniz', 'Demek burası. Ofisin. Hmm.'],
       [N, 'Deniz’in “hmm”u bir iç mimarın en tehlikeli kelimesidir. “Hmm” bir duvarın yıkılacağını, bir lambanın değişeceğini, bir rengin “olmamış” olduğunu söyler.'],
@@ -105,7 +125,7 @@ export const bolum3 = {
       ['deniz', 'Altı yıl orada. Şimdi burada. Hangisi daha çok senin gibi?']],
       ipucu: 'Bir iç mimar bir mekâna bakınca orada kim olabileceğini görür. Bugün Deniz’in neye bakmasına izin vereceksin?',
       choices: [
-        { t: 'Deniz’le Yusuf’u konuştur. “Anlat Yusuf, dayın kaça satıyor?”', to: 'c3', set: 'kafe_fikir', guven: { yusuf: +1 } },
+        { t: 'Deniz’le Yusuf’u konuştur. “Anlat Yusuf, dayın kaça satıyor?”', to: 'c3', set: 'kafe_fikir', guven: { yusuf: +1 }, adim: 'm3_yan.yusuf' },
         { t: 'Deniz’in elini tut: “Burada olmak senin yanında olmak gibi.”', to: 'c3', set: 'deniz_bas', guven: { deniz: +1 } }] },
 
     c1y: { set: 'kafe', on: ['yusuf'], lines: [
@@ -173,7 +193,7 @@ export const bolum3 = {
       [N, 'Deniz bildi. Yarım ama bildi. Kafasında bir duvar yıkıldı ve yerine ne konacağına sen karar vereceksin. Bu akşam.']],
       next: 'c3' },
 
-    c2i: { set: 'kafe', on: ['deniz', 'yusuf'], lines: [
+    c2i: { set: 'kafe', on: ['deniz', 'yusuf'], adim: 'm3_yan.deniz', lines: [
       [N, 'Deniz karşına oturuyor. Yusuf iki çay koyup tezgâhın en uzak köşesine çekiliyor, sırtı size dönük. Yusuf’un sırtı bile kibar.'],
       [N, 'Anlatıyorsun. Pazartesi. Davet. Boğaziçi odası. Peçete. Zarf. Kutu. Kaktüs. Yağmur. Sonra salı. Takım elbise. Bu kafe. Bugün.'],
       [N, 'Deniz dinliyor. Hiç sözünü kesmiyor. Sadece bir yerde, “peçete” dediğinde, gözleri doluyor. Peçete kısmı herkesi vuruyor. İK bunu bilseydi peçete koymazdı.'],
@@ -193,7 +213,69 @@ export const bolum3 = {
       [N, 'Nermin Hanım’ı internette buldun. Yorumlarda biri yazmış: “Sert ama kazandırıyor.” Bir başkası: “Nane şekeri veriyor, çok iyi.” İkinci yorum seni ikna etti.', '!eda_bilir'],
       [N, 'Oda küçük. Dosyalar tavana kadar. Bir masa, iki sandalye, bir de pencerenin kenarında kurumuş bir sardunya. Odada nane kokusu var. Ve eski bir sigara kokusu, duvarlara sinmiş.'],
       [N, 'Nermin Hanım altmış yaşlarında. Kısa gri saç, okuma gözlüğü zincirli, siyah ceket. Önünde bir kâse nane şekeri. Sana uzatıyor. “Sigarayı bıraktım” diyor. “Yedi yıl oldu. Hâlâ şeker yiyorum.”'],
-      ['nermin', 'Anlat bakalım. Kısa. Ben kısa severim. Uzun anlatanlar genelde kaybeder, çünkü hikâyeleri karışır.'],
+      ['nermin', 'Anlat bakalım. Kısa. Ben kısa severim. Uzun anlatanlar genelde kaybeder, çünkü hikâyeleri karışır.']],
+      next: 'g3sira' },
+
+    // Mini oyun (sıra): Nermin Hanım'a olanları sırayla anlat.
+    g3sira: { set: 'avukat_burosu', on: ['nermin'], lines: [
+      [N, 'Kısa anlatmak kolay. Sırayla anlatmak zor. Kafanda her şey aynı pazartesi sabahına yapışmış.']],
+      ipucu: 'Bir mail, bir cevap, kapalı bir kapı, bir peçete, bir terfi, bir ilan. Takvim yalan söylemez.',
+      oyun: { tur: 'sira', soru: 'Nermin Hanım’a olanları sırayla anlat. İlk olandan başla.', hata: 3,
+        kartlar: ['12 Eylül: Hakan Bey’e iptalleri soran mail', '12 Eylül gece: “Yüz yüze konuşalım :)”', 'Pazar akşamı: Hakan ile Burcu kapalı kapıda',
+          'Pazartesi 09.30: Boğaziçi odası, peçete', 'Pazartesi gece: Sarp ekip lideri', 'Çarşamba: aynı unvana acil ilan'],
+        sonucMetni: { dogru: 'Nermin Hanım ilk defa başını kaldırıyor. “Hah” diyor. “Bu sıralama bir tesadüf değil.”', yanlis: 'Nermin Hanım elini kaldırıyor. “Dur. Takvimi ben kurarım. Sen sadece anlat.”' } },
+      choices: [
+        { t: 'Olanları sırayla anlattın. Nermin Hanım’ın kalemi oynadı.', to: 'g3kanit', sonuc: 'dogru', adim: 'm3_koz.sira' },
+        { t: 'Olanları karışık anlattın. Nermin Hanım kendi takvimini kurdu.', to: 'g3kanit' }] },
+
+    // Mini oyun (kanıt): neden sen? Elindekini göster. Eylül maili ya da iptal listesi 1. bölümde alındıysa görünür.
+    g3kanit: { set: 'avukat_burosu', on: ['nermin'], lines: [
+      ['nermin', 'Peki. Elinde ne var? Bana bir sebep göster. Bir kâğıt, bir mesaj, bir fotoğraf. Laf değil.']],
+      ipucu: 'Okunmuş bir kâğıdı ikinci kez göstermek avukatı sıkar. Ona okumadığı bir sebep lazım.',
+      oyun: { tur: 'kanit', kim: 'nermin', soru: 'Nermin Hanım’a ne gösteriyorsun?',
+        esyalar: [
+          { id: 'fesih', delil: 'fesih', sonuc: 'yanlis', tepki: 'Nermin Hanım: “Bunu okudum. Bana okuduğum şeyi gösterme. Okumadığımı göster.”' },
+          { id: 'mail', delil: 'soru_maili', sonuc: 'dogru', tepki: 'Nermin Hanım ekrana eğiliyor. “Yüz yüze konuşalım, gülen yüz. Gece on biri on dört geçe.” Nane şekerini çatırdatmayı bırakıyor. “İşte bu.”' },
+          { id: 'iptal', delil: 'iptal', sonuc: 'dogru', tepki: 'Nermin Hanım listeyi parmağıyla sayıyor. “Kırk bir. Otuz sekiz. Bu bir liste değil, bir sebep.”' },
+          { id: 'ilan', delil: 'ilan', sonuc: 'yanlis', tepki: 'Nermin Hanım: “İlanı gördük, güzel. Pozisyon kalkmamış. Ama neden seni? O başka soru.”' },
+          { id: 'kaktus', ad: 'Bütçe’nin fotoğrafı', t: 'Kaktüs. Altı yıldır masandaydı. Şimdi pencere kenarında.', sonuc: 'komik', tepki: 'Nermin Hanım fotoğrafa uzun uzun bakıyor. “Benim sardunyam da kurudu” diyor. “Bir dahakine kanıt getir.”' }],
+        sonucMetni: { dogru: 'Bu dava bir tazminat davası olmaktan çıkıyor. Nermin Hanım bunu sana söylemiyor ama kalemi söylüyor.', yanlis: 'Nermin Hanım başını sallıyor. “Peki. Sebebi sonra buluruz. Ararsak buluruz.”', komik: 'Nermin Hanım gülmüyor. Ama nane şekeri kâsesini sana doğru itiyor.' } },
+      choices: [
+        { t: 'Nermin Hanım’a sebebi gösterdin.', to: 'g3nermin', sonuc: 'dogru', adim: 'm3_koz.kanit' },
+        { t: 'Nermin Hanım’a kaktüsünün fotoğrafını gösterdin.', to: 'g3nermin', sonuc: 'komik' },
+        { t: 'Nermin Hanım’a elindekini gösterdin. Yetmedi.', to: 'g3nermin' }] },
+
+    // Nermin Hanım'la uzun, karşılıklı konuşma: avukat olarak değil.
+    g3nermin: { set: 'avukat_burosu', on: ['nermin'], lines: [
+      ['nermin', 'Dur. Kâğıtlara geçmeden bir şey soracağım. Avukat olarak değil. Kaç gündür uyumuyorsun?'],
+      [N, 'Sayıyorsun. Pazartesi, salı, çarşamba. Parmakların bir türlü uykuya varmıyor.'],
+      ['nermin', 'Belli. Gözlerinin altı Netra mavisi olmuş. Nane şekeri al. Uyutmaz ama oyalar.'],
+      [N, 'Şeker eski, kâğıdı hışırdıyor. Nermin Hanım kendi şekerini çatırdatıyor. Yedi yıl önce sigarayı bırakmış, yerine bunu koymuş.'],
+      ['nermin', 'Nişanlın var dedin. O ne diyor bu işe?'],
+      ['nermin', 'Biliyor demek. İyi. Davalar evde kazanılır, adliyede sadece imzalanır.', 'deniz_bilir'],
+      [N, 'Bir şey demiyorsun. Nermin Hanım gözlüğünün üstünden bakıyor. Uzun.', '!deniz_bilir'],
+      ['nermin', 'Bilmiyor. Anladım. Bak, karşı taraf her şeyi öğrenecek. Evdeki en son öğrenirse, en çok o kızar.', '!deniz_bilir'],
+      ['nermin', 'Annen, baban? Onlar?'],
+      [N, 'Annen her akşam sekizde arar. Bu akşam da arayacak. Saat şu an dört buçuk.'],
+      ['nermin', 'Bu işin en zor yeri arabulucu değil, mahkeme hiç değil. Pazar kahvaltısı. Hazır ol.']],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Sağ olun.', y: 1, ifade: 'gulumse', cevap: 'Teşekkür etme. Faturaya yazıyorum.' }, { t: '(şekeri al)', y: 0 }, { t: 'Uyurum ben.', y: -1, ifade: 'saskin', cevap: 'Herkes öyle der. Sonra gece üçte bana mesaj atar.' }] }],
+      ipucu: 'Avukatına da bir soru sorabilirsin. Cevabı faturaya yazılmaz.',
+      choices: [
+        { t: '“Siz ilk davanızda kime söylemiştiniz?”', to: 'g3nermin2', set: 'g3_nermin_sor' },
+        { t: '“Hazırım.”', to: 'g3nermin2', set: 'g3_nermin_hazir' },
+        { t: '“Kâğıtlara dönelim.”', to: 'g3nermin2', set: 'g3_nermin_is' }] },
+
+    g3nermin2: { set: 'avukat_burosu', on: ['nermin'], lines: [
+      ['nermin', 'İlk davam kendi davamdı. Kendi patronuma açtım. Otuz bir yaşındaydım. Babam bir ay benimle konuşmadı.', 'g3_nermin_sor'],
+      [N, 'Nermin Hanım şeker kâğıdını katlıyor. Bir kere. İki kere. Sonra cümlenin devamını katlayıp cebine koyuyor gibi susuyor.', 'g3_nermin_sor'],
+      ['nermin', 'Kazandım. Babam da sonra konuştu. Bir ay geç. Ama konuştu. Sen bir ay bekleme.', 'g3_nermin_sor'],
+      ['nermin', 'Hazır olan bunu söylemez. Hazır olan susar ve gelir. Neyse. Gelmişsin.', 'g3_nermin_hazir'],
+      [N, 'Nermin Hanım bunu söylerken ilk defa gülümsüyor. Gülümsemesi kısa ve keskin. Bir imza gibi.', 'g3_nermin_hazir'],
+      ['nermin', 'Haklısın. Saatle çalışmıyorum ama saatim kıymetli. Kâğıtları ver.', 'g3_nermin_is'],
+      [N, 'Nermin Hanım’ın eli uzanıyor. Senin elin de. Kâğıtlar masanın ortasında buluşuyor.']],
+      next: 'c3b' },
+
+    c3b: { set: 'avukat_burosu', on: ['nermin'], lines: [
       [N, 'Anlatıyorsun. Kısa. Nermin Hanım hiç not almıyor. Sadece dinliyor ve nane şekerini dişlerinin arasında çatırdatıyor.'],
       ['nermin', 'Kaç kişi çalışıyor o şirkette? Otuzdan fazla mı?'],
       [N, '“Dört yüz” diyorsun. Nermin Hanım başını sallıyor. “Kaç yıl?” “Altı yıl dört ay.” Başını yine sallıyor. Sanki bir sınav kâğıdında doğru şıkları işaretliyor.'],
@@ -231,7 +313,7 @@ export const bolum3 = {
       [N, 'Hakan Bey’in iptallerini anlatırsan, bu dava bir tazminat davası olmaktan çıkar. Başka bir şey olur. Daha büyük. Daha tehlikeli. Belki daha doğru.']],
       ipucu: 'Avukatın bilmediği şeyi savunamaz. Ama bildiği her şeyi de masaya koymak zorunda kalabilir.',
       choices: [
-        { t: 'Her şeyi anlat. Eylül maili, iptaller, prim, beyaz araba.', to: 'c4r', set: 'nermin_her_sey' },
+        { t: 'Her şeyi anlat. Eylül maili, iptaller, prim, beyaz araba.', to: 'c4r', set: 'nermin_her_sey', adim: 'm3_koz.anlat' },
         { t: 'Sadece fesihi anlat. İptaller konusu “belki”, şimdilik.', to: 'c4r', set: 'nermin_az' }] },
 
     c4r: { set: 'ev', route: [['deniz_bilir', 'c5'], ['', 'c4y']] },
@@ -267,9 +349,10 @@ export const bolum3 = {
       ['anne', 'Nasılsın {evlat}? Bu hafta hiç aramadın. Selin’in terfisini gördün mü? Teyzen dün akşam yine aradı. “Seninki ne zaman müdür olacak” dedi. Ben de “olacak” dedim. Değil mi?'],
       [N, 'Deniz sana bakıyor. Bir şey demiyor. Ama bakışı bir soru. Bu evde artık yalan yok mu? Yoksa sadece Deniz’e mi yok?']],
       ipucu: 'Annene söylenen her şey Bursa’da bir sofraya oturur. Söylenmeyen her şey de oturur. Ama daha geç.',
+      sure: 10,
       choices: [
         { t: '“Anne. Pazartesi işten çıkardılar. Ama iyiyim. Gerçekten.”', to: 'c6', set: 'anne_bilir', guven: { anne: +1 } },
-        { t: '“Olacak anne. Merak etme.” Konuyu Selin’e çevir.', to: 'c6', set: 'anne_bilmez' },
+        { t: '“Olacak anne. Merak etme.” Konuyu Selin’e çevir.', to: 'c6', set: 'anne_bilmez', varsayilan: true },
         { t: '“Şirkette değişiklikler var anne. Belki iş değiştiririm.”', to: 'c6', set: 'anne_yarim' }] },
 
     c6: { set: 'ev', mood: 'gece', on: ['deniz'], lines: [
