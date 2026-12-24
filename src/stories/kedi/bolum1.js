@@ -12,8 +12,63 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum1 = {
-  start: 'a0',
+  start: 'g1soguk',
+  gorevler: [
+    { id: 'k1_liste', ad: 'Kırk maddelik liste', alt: 'Bir hafta sonu, bir yalı, bir ünlü kedi. Kırk madde. Hiçbirini atlama.',
+      adimlar: [{ id: 'program', ad: 'Sultan Bey’in gününü sırayla öğren' }, { id: 'iskele', ad: 'Gece iskeleyi kolaçan et' }, { id: 'sir', ad: 'Sultan’ın sırlarını yabancıya verme' }], gerek: 2,
+      odul: { guven: { begum: +1 }, not: 'Begüm Hanım sana daha çok güveniyor · sezon ipucu: yalıda kimse bot kullanmaz. Ama iskelede taze benzin kokusu var.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g1soguk, boş kedi yatağı), Sultan Bey'in programı (g1sira), Nihat Bey'le
+    // mutfak kapısında uzun konuşma (g1nihat), gece iskele (g1ara; sonraki bölümün eksik yağmurluk ipucunu hazırlar).
+    g1soguk: { set: 'yali', mood: 'safak', soguk: true, lines: [
+      [N, 'Sabah yedi. Kadife bir kedi yatağı. Boş. Üstünde tek bir beyaz tüy.'],
+      [N, 'Pencere açık. Perde rüzgârda içeri doğru dalgalanıyor. Aşağıda Boğaz, gri ve sakin, hiçbir şey olmamış gibi.'],
+      [N, 'Kapının altında armalı bir kâğıt: “İki milyon. Yetmiş iki saat. Polis yok.”'],
+      [N, 'Bu odaya varmak için önce kırk maddelik bir listeyi imzalaman gerekecek.']],
+      next: 'a0' },
+
+    g1sira: { set: 'yali', on: ['nihat'], lines: [
+      ['nihat', 'Kırk maddenin beşi her gün tekrarlanır. Madde bir: uyanır, uyandırılmaz. Madde yedi: sabah somon, oda sıcaklığında. Madde on dört: on birde yüz kere fırça. Madde yirmi üç: dörtte fotoğraf. Madde on iki: yedide akşam yemeği, izlenmez.']],
+      ipucu: 'Nihat Bey maddeleri numarayla değil, saatle sıraladı: sabah, öğle, ikindi, akşam.',
+      oyun: { tur: 'sira', soru: 'Sultan Bey’in gününü saat sırasıyla diz.', hata: 3, kartlar: [
+        'Uyanır, uyandırılmaz', 'Oda sıcaklığında somon', 'On birde yüz kere fırça', 'Dörtte günün fotoğrafı', 'Yedide yalnız akşam yemeği'],
+        sonucMetni: { dogru: 'Nihat Bey başını yirmi derece eğiyor. “Madde kırk bir” diyor. “Bakıcı listeyi ezberler.” Öyle bir madde yok. Şimdi var.', yanlis: 'Nihat Bey listeyi bir daha uzatıyor. Sessizce. Bu sessizlik bir azar.' } },
+      choices: [
+        { t: 'Sultan Bey’in programını sırayla öğrendin.', to: 'a1d', sonuc: 'dogru', adim: 'k1_liste.program' },
+        { t: 'Programı biraz karıştırdın.', to: 'a1d' }] },
+
+    g1nihat: { set: 'yali', mood: 'gece', on: ['nihat'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Çok tatlı.', y: 1, ifade: 'gulumse', cevap: 'Tatlı değil. Usul.' }, { t: '(gül)', y: 0, ifade: 'kahkaha' }, { t: 'Abartı bu.', y: -1, cevap: 'Abartı değil. Madde.' }] },
+      { satir: 9, secenekler: [{ t: 'Siz de onu seviyorsunuz.', y: 1, ifade: 'gulumse', cevap: 'Madde otuz dokuz. Duygu belirtilmez.' }, { t: '(sus)', y: 0 }, { t: 'Bir kedi sonuçta.', y: -1, ifade: 'kizgin', cevap: 'Bir kedi değil. Sultan Bey.' }] }], lines: [
+      [N, 'Yanında bir gölge beliriyor. Nihat Bey. O da kapının aralığından bakıyor. İkiniz aynı aralıktan, aynı kediyi izliyorsunuz.'],
+      ['nihat', 'Madde on iki ihlal ediliyor. İkimiz tarafından. Not alıyorum.'],
+      [N, '“Kendinizi de mi yazacaksınız?” diyorsun.'],
+      ['nihat', 'Yedi yıldır her akşam yazıyorum. Kimse okumuyor. Begüm Hanım da bu listeyi ben yazdım sanır. Kırk maddenin otuz dokuzunu Sultan Bey yazdı.'],
+      [N, '“Kedi madde mi yazdı?” diyorsun.'],
+      ['nihat', 'Kâseyi ittiyse bir madde. Pencereye üç kere baktıysa bir madde. Ben sadece kâğıda geçirdim.'],
+      [N, 'Sultan somonun son lokmasını bırakıyor. Kâseyi bir pati darbesiyle yarım santim itiyor. Nihat Bey cebinden kalemini çıkarıyor.'],
+      ['nihat', 'Kırkıncı madde. “Son lokma bırakılır.” Kimin için bırakıldığını henüz bilmiyorum.'],
+      [N, '“Yedi yıl” diyorsun. “Hiç tatil yaptınız mı?”'],
+      ['nihat', 'Bir kere. Üç gün. Döndüğümde Sultan Bey bana bir hafta küstü. Ben de ona. Barıştık. Bir daha gitmedim.'],
+      [N, 'Sultan başını kaldırıyor, kapının aralığına bakıyor. Mavi göz sana, kehribar göz Nihat Bey’e. Nihat Bey geri çekiliyor.'],
+      ['nihat', 'Gördü. Yarın madde on iki için ikimizi de affetmez. Size iyi geceler. Kepenkleri ben kapatırım.']],
+      next: 'a2b' },
+
+    g1ara: { set: 'iskele', mood: 'gece', lines: [
+      [N, 'Uyumadan önce iskeleye iniyorsun. Rüzgâr dönüyor. Fırtına geliyor diyorlar. Yalının iskelesi karanlık, bir tek kayıkçı kulübesinin lambası yanıyor.']],
+      ipucu: 'Bir iskelede ne eksik, ne fazla? Yalıda kimse bot kullanmaz. Bot kullanılacaksa iz kalır.',
+      oyun: { tur: 'ara', soru: 'Fırtınadan önce iskeleyi kolaçan et.', gerek: 2, hak: 3,
+        noktalar: [
+          { yer: 'gise', ad: 'Kayıkçı kulübesi', t: 'Kulübede bir benzin bidonu. Yeni dolmuş, kapağı ıslak. Nihat Bey “yalıda kimse bot kullanmaz” demişti.' },
+          { yer: 'kova', ad: 'Beyaz kova', t: 'Kovada katlanmış sarı bir yağmurluk. Çok büyük. Kimin? Yarın sabah bir daha bakmayı aklına yazıyorsun.' },
+          { yer: 'tabure', ad: 'Tabure', t: 'Taburenin altında açılmış bir mama kutusu. Sultan’ın markası. Mutfaktaki kilitli dolaptan. Kim getirdi?' },
+          { yer: 'fener', ad: 'Fener direği', bos: true, t: 'Fenerin dibinde bir martı uyuyor. Uyurken bile bir gözü açık. Martılar her şeyi görür, kimseye söylemez.' },
+          { yer: 'paspas', ad: 'İskele tahtaları', bos: true, t: 'Tahtalar ıslak, kaygan. Az kalsın düşüyorsun. Madde yirmi dokuz: bakıcı iskelede koşmaz. Şimdi anlıyorsun.' }],
+        sonucMetni: { tamam: 'Bir benzin bidonu, bir yağmurluk, bir mama kutusu. Bu iskele bu gece bir yolculuk bekliyor.', eksik: 'İlk damla düşüyor. Sonra ikincisi. Yalıya koşuyorsun. Madde yirmi dokuzu çiğneyerek.' } },
+      choices: [
+        { t: 'Gece iskeleyi kolaçan ettin.', to: 'a3', sonuc: 'tamam', adim: 'k1_liste.iskele' },
+        { t: 'İskeleye yarım baktın.', to: 'a3' }] },
+
     a0: { set: 'sokak', bolum: 'Bölüm 1 · Açık Pencere', on: [], lines: [
       [N, 'Cuma. Öğleden sonra. Sarıyer’in yokuşu. Bir bisiklet, bir sırt çantası, bir telefon.'],
       [N, 'Telefonda bir uygulama: “Pati Bakıcı.” Puanın 4,9. Otuz iki köpek, on dokuz kedi, bir kaplumbağa. Kaplumbağa bir yıldız verdi. Kaçmıştı. Bulundu ama kızgındı.'],
@@ -58,7 +113,7 @@ export const bolum1 = {
       ['nihat', 'Kedi asansörü. Mutfaktan Sultan Bey’in odasına. Begüm Hanım İtalya’dan getirtti.'],
       [N, 'Asansör mutfağa iniyor. Boş. Gıcırdıyor. Yukarıdan Sultan bakıyor. Asansöre hiç binmemiş. Merdiveni kullanıyor. Her seferinde.'],
       [N, 'Nihat Bey asansörün düğmesine bir kere daha basıyor. Alışkanlıkla. “Bir gün binecek” diyor. Yedi yıldır diyor.']],
-      next: 'a1d' },
+      next: 'g1sira' },
 
     a1d: { set: 'yali', on: ['nihat'], lines: [
       [N, 'Öğleden sonra dört. Madde 23. Günün ilk fotoğrafı. Işık doğal olacak. Salonun büyük penceresi. Boğaz arkada. Sultan koltukta.'],
@@ -87,7 +142,7 @@ export const bolum1 = {
       [N, 'Nihat Bey kâseyi yıkarken bir şey anlatıyor. Bakmadan. Sultan’ı bir sokakta bulmuş. Yedi yıl önce. Rumelifeneri’nde, bir balıkçı teknesinin altında. Islak, aç, bir gözü enfeksiyonlu. Begüm Hanım’a getirmiş.'],
       ['nihat', 'Begüm Hanım “sokak kedisi mi?” dedi. Sonra veteriner “saf Van” dedi. Ondan sonra Sultan oldu. Ondan önce adı yoktu. Ben “Balıkçı” derdim.'],
       [N, 'Sultan mutfağın kapısında. Nihat Bey’e bakıyor. Nihat Bey ona bakıyor. Bir şey geçiyor aralarında. Sonra Sultan merdivene yürüyor.']],
-      next: 'a2b' },
+      next: 'g1nihat' },
 
     a2b: { set: 'yali', mood: 'gece', on: ['nihat'], lines: [
       [N, 'Mutfak. Nihat Bey bir dolabı açıyor. Anahtarla. İçinde mama kutuları. Japon, ton balıklı, sıra sıra. Bir de en altta bir kavanoz. Etiketsiz.'],
@@ -105,7 +160,7 @@ export const bolum1 = {
       [N, 'Tableti Sultan’a çeviriyorsun. Sultan tabletteki elbiseye bakıyor. Uzun uzun. Sonra arkasını dönüp yalanmaya başlıyor. Begüm Hanım gülüyor. “Beğendi” diyor.'],
       ['begum', 'Bir şey soracağım. Can aradı mı? Yeğenim. Aramaz. Para lazım olunca arar. Aramadıysa iyi. Aradıysa bana söyle.'],
       [N, 'Arama kapanıyor. Ekranda son kare: Begüm Hanım, tüylü elbisesiyle, bir otel aynasının önünde yalnız.']],
-      next: 'a3' },
+      next: 'g1ara' },
 
     a3: { set: 'iskele', mood: 'gece', on: ['can'], lines: [
       [N, 'Gece on bir. Yalının iskelesi. Boğaz kara. Karşıda Anadolu Kavağı’nın ışıkları. Bir sigara içmeye çıkmışsın. İçmiyorsun. Madde 31: “Yalıda sigara içilmez. Sultan Bey öksürür.”'],
@@ -137,7 +192,7 @@ export const bolum1 = {
       ipucu: 'Bir yeğen gece yarısı kedi mamasını yiyor ve sorular soruyor. Ne söylersen, gece boyunca biri bunu biliyor olacak.',
       choices: [
         { t: 'Anlat. “Fırtınada dolaba girer. Kapıyı aralık bırakıyoruz.”', to: 'a3g', set: 'can_bilgi', guven: { begum: -1 } },
-        { t: '“Madde 40. Gizlilik sözleşmesi. Söyleyemem.”', to: 'a3g', set: 'can_yalan', guven: { begum: +1, takip: +1 } }] },
+        { t: '“Madde 40. Gizlilik sözleşmesi. Söyleyemem.”', to: 'a3g', set: 'can_yalan', adim: 'k1_liste.sir', guven: { begum: +1, takip: +1 } }] },
 
     a3g: { set: 'yali', mood: 'gece', on: ['can'], lines: [
       [N, 'Can başını sallıyor. Dikkatle dinliyor. Hiç dikkatli dinlemeyecek biri gibi görünüp dikkatle dinliyor. “Dolap” diyor. “Tatlı.”', 'can_bilgi'],

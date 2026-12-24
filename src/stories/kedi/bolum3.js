@@ -14,8 +14,77 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum3 = {
-  start: 'c0',
+  start: 'g3soguk',
+  onceki: [
+    ['Fidye notu yalının kendi yazıcısından, Begüm Hanım’ın armalı kâğıdına basılmış.'],
+    ['Notu güneşe tuttun: filigranda arma.', 'not_isik'],
+    ['Komiser Yardımcısı Tolga’ya her şeyi fısıldadın.', 'tolga_anlat'],
+    ['Tolga’ya “bot kontrolü” dedin. Hapşırdı, inanmadı.', 'tolga_sakla'],
+    ['Fikriye Teyze seni mama teyzelere çırak aldı. Sabah yedide sahildesin.', 'fikriye_soz'],
+    ['Lara “bunu benden duymadın” dedi: Sultan’ın ajansını Can değiştirmiş.']],
+  gorevler: [
+    { id: 'k3_mama', ad: 'Mama teyzeler', alt: 'Sarıyer’de her kediyi bir teyze tanır. Teyzelerin ağına gir, sahteyle gerçeği ayır.',
+      adimlar: [{ id: 'grup', ad: 'Fikriye Teyze’nin talimatını al' }, { id: 'ihbar', ad: 'Gerçek ihbarı bul' }, { id: 'kamera', ad: 'Balıkçının kamerasından kopya al' }], gerek: 2,
+      odul: { guven: { fikriye: +1 }, not: 'Fikriye Teyze sana daha çok güveniyor · sezon ipucu: cuma gecesi üç buçukta ışıksız bir bot kuzeye gitti.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g3soguk, ışıksız bot), Fikriye Teyze'nin talimatı (g3fikriye, sohbet), üç
+    // ihbardan gerçeği (g3ihbar, kanıt), iskelede Tolga'yla uzun konuşma (g3tolga), Nihat mutfaktayken süreli karar (c4).
+    g3soguk: { set: 'sariyer_sahil', mood: 'gece', soguk: true, lines: [
+      [N, 'Cuma gecesi, üç buçuk. Rumelikavağı. Bir pencerede bir lamba yanıyor. Emekli bir hemşire uyuyamıyor.'],
+      [N, 'Denizde bir bot geçiyor. Işıksız. Kuzeye. Motor sesi kısık, bir kedi gibi.'],
+      [N, 'Hemşire perdeyi kapatıyor. “Kaçakçılar” diyor kendi kendine. Kaçakçı değil. Ama yakın.'],
+      [N, 'Bu pencereye varmak için önce sabah yedide kırk kediyle bir alışveriş arabasının başında durman gerekecek.']],
+      next: 'c0' },
+
+    g3fikriye: { set: 'sariyer_sahil', on: ['fikriye?fikriye_soz'], lines: [
+      [N, 'Grup susuyor. Telefonun titriyor. Fikriye Teyze özelden yazıyor. Yanında duruyor ama özelden yazıyor. Teyzeler böyle çalışır.']],
+      ipucu: 'Fikriye Teyze gereksiz konuşmayı sevmez. Kısa sor, kısa cevap al.',
+      oyun: { tur: 'sohbet', kim: 'fikriye', soru: 'Fikriye Teyze talimat veriyor.', akis: [
+        ['fikriye', 'üç ihbar var. kaniş, tavşan, bir de rumelikavağından sesli mesaj'],
+        ['fikriye', 'ikisi yalan. biri değil. hangisi bilmiyorum. sen bulacaksın'],
+        { secenek: [
+          { t: 'Hangisinden başlayayım teyze?', y: 1, cevap: [['fikriye', 'en saçmasından. saçma olan yalan değilse gerçektir']] },
+          { t: 'Hepsine aynı anda bakarım.', y: 0, cevap: [['fikriye', 'aynı anda üç yere bakan hiçbir şey görmez']] },
+          { t: 'Polise bıraksak?', y: -1, cevap: [['fikriye', 'polis tavşanı arar. kediyi biz ararız']] }] },
+        ['fikriye', 'bir de. sultan’ın annesi rumelifeneri’nden. kardeşi de hâlâ orada. kar diyorlar adına'],
+        { secenek: [
+          { t: 'Sultan’ın kız kardeşi mi var?', y: 1, cevap: [['fikriye', 'olabilir. beyaz. bir gözü mavi. sokakta büyüdü, sultan yalıda. kader']] },
+          { t: 'Bunu kimse bilmiyor mu?', y: 0, cevap: [['fikriye', 'teyzeler biliyor. teyzeler her şeyi bilir']] },
+          { t: 'Şu an bunun önemi yok.', y: -1, cevap: [['fikriye', 'her kedinin önemi var. sonra anlarsın']] }] }],
+        sonucMetni: { iyi: 'Fikriye Teyze bir balık emojisi gönderiyor. Teyzelerin dilinde bu bir madalya.', orta: 'Fikriye Teyze “tamam” yazdı. Tamamın sonunda nokta yok. İyiye işaret.', kotu: 'Fikriye Teyze yazmayı bıraktı. Kedilere mama dağıtıyor. Sana bakmadan.' } },
+      choices: [
+        { t: 'Fikriye Teyze’nin talimatını aldın.', to: 'c1', sonuc: 'iyi', adim: 'k3_mama.grup' },
+        { t: 'Fikriye Teyze’yle yazıştın.', to: 'c1' }] },
+
+    g3ihbar: { set: 'sariyer_sahil', lines: [
+      [N, 'Balık-ekmeğin son lokması. Telefonunda üç ihbar, yan yana. Fikriye Teyze “ikisi yalan” dedi. Hangisini Tolga’ya götüreceksin?']],
+      ipucu: 'Kaniş bir kaniştir. Tavşan bir tavşandır. Uykusuz bir hemşire ise kedi değil, bot görür.',
+      oyun: { tur: 'kanit', kim: 'tolga', soru: 'Hangi ihbar gerçek?', esyalar: [
+        { id: 'hemsire', ad: 'Rumelikavağı sesli mesajı', t: 'Emekli bir hemşire: “Cuma gecesi üç buçukta ışıksız bir bot kuzeye gitti. Kaçakçılar.”', sonuc: 'dogru', tepki: 'Kedi yok, ama bot var. Cuma gecesi, üç buçuk. Fırtınanın dindiği saat. Kuzey: Karadeniz’e çıkış.' },
+        { id: 'kanis', ad: 'Rumelikavağı’ndaki kaniş', t: '“Beyaz, tüylü, kızgın.” Kaniş. Sahibi seni bırakmıyordu.', sonuc: 'yanlis', tepki: 'Kaniş Sultan değil. Kaniş kaniş. Sahibi de hâlâ arıyor seni.' },
+        { id: 'tavsan', ad: 'Beşiktaş’taki tavşan', t: 'İkinci el uygulamasında: “Beyaz Van, acil satılık.” Fotoğrafta bir tavşan.', sonuc: 'komik', tepki: 'Tavşan beyaz. Gözleri kırmızı. Van değil. Kedi değil. Satıcı ısrarcı.' }],
+        sonucMetni: { dogru: 'Uykusuz bir hemşire, ışıksız bir bot. Sultan’ı denizden götürmüşler. Kuzeye.', yanlis: 'Kaniş değil. Kaniş hiç olmadı.', komik: 'Tavşan değil. Ama tavşan da bir yuva arıyor.' } },
+      choices: [
+        { t: 'Gerçek ihbarı buldun.', to: 'c2', sonuc: 'dogru', adim: 'k3_mama.ihbar', guven: { tolga: +1 } },
+        { t: 'İhbarların arasında kayboldun.', to: 'c2' }] },
+
+    g3tolga: { set: 'sariyer_sahil', on: ['tolga'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Geçmiş olsun.', y: 1, ifade: 'gulumse', cevap: 'Sağ ol. Geçmeyecek.' }, { t: '(gül)', y: 0, ifade: 'kahkaha' }, { t: 'Yanlış meslek.', y: -1, cevap: 'Meslek doğru. Kedi yanlış.' }] },
+      { satir: 9, secenekler: [{ t: 'Ben buluruz derim.', y: 1, ifade: 'gulumse', cevap: 'Buluruz. Ama hapşırarak.' }, { t: '(sus)', y: 0 }, { t: 'Sen kediyi sevmiyorsun.', y: -1, cevap: 'Sevmiyorum. Ama kaçırılmasını hiç sevmiyorum.' }] }], lines: [
+      [N, 'Tolga telefonunu cebine koyuyor, sonra mendilini çıkarıyor. Hapşırıyor. İskeledeki bütün martılar havalanıyor.'],
+      ['tolga', 'Kedi alerjim var. Söylemiştim değil mi? Kedi kaçırma davasına kedi alerjisi olan polis veriyorlar. Bu ülke.'],
+      [N, '“Neden sen?” diyorsun.'],
+      ['tolga', 'Çünkü ben gönüllü oldum. Bir kere. On yaşında. Bir kedi kurtardım ağaçtan. Üç gün hastanede yattım. O gün karar verdim.'],
+      [N, '“Kedi kurtarmaya mı?” diyorsun.'],
+      ['tolga', 'Polis olmaya. Kediyi itfaiye kurtarabilirdi. Ama itfaiye gelmedi. Ben geldim. Hapşırarak.'],
+      [N, 'Rıfat Usta’nın teknesi iskeleye sürtünüyor. Tolga ekrana bakıyor, telefonunda kayıttan bir kare: gece, bot, iki gölge.'],
+      ['tolga', 'İki kişi. Biri bot kullanıyor, öbürü bir kutu tutuyor. Kutu kıpırdıyor. Yarın bu kareyi büyüteceğim.'],
+      [N, '“Begüm Hanım polis istemiyor” diyorsun. Tolga mendilini katlıyor.'],
+      ['tolga', 'Ben polis olarak gelmedim. Kedi alerjisi olan bir vatandaş olarak geldim. Gayriresmî hapşırık.'],
+      [N, 'Gülüyorsun. Tolga gülmüyor, sonra gülüyor, sonra yine hapşırıyor. Bir martı tam o sırada yanlarınıza konuyor, bekliyor.'],
+      ['tolga', 'Martıya bir şey verme. Martıya bir şey veren bir daha kurtulamaz. Kediler gibi.']],
+      next: 'c2c' },
+
     c0: { set: 'sariyer_sahil', bolum: 'Bölüm 3 · Mama Teyzeler', on: ['fikriye'], lines: [
       [N, 'Sabah yedi. Sahil. Kırk kedi. Bir alışveriş arabası. Sen.', 'fikriye_soz'],
       [N, 'Kırk kutu mama. Kırk kâse. Kedilerin bir sırası var. Tek kulaklı önce. Kuyruksuz en son. Fikriye Teyze bankta, çayını içiyor, emir veriyor. “Kuyruksuza ikinci kâse. Hamile.”', 'fikriye_soz'],
@@ -48,7 +117,7 @@ export const bolum3 = {
       [N, 'Bugün hafta sonu. Grup dakikada kırk mesaj. Biri komşusunun kedisini kıskanıyor. Biri damadının kediyi sevmediğini anlatıyor. Biri bir gül fotoğrafı atıyor. “Kural 2!” diye on teyze aynı anda yazıyor.'],
       [N, 'Fikriye Teyze telefonunu ters çeviriyor. “Kırk yıl öğretmenlik yaptım” diyor. “Bu grup ilk sınıfımdan zor.” Sonra telefonu yeniden çeviriyor. Gül fotoğrafını atan teyzeyi gruptan çıkarıyor. Sonra geri ekliyor. “Kardeşimdir” diyor. “Mecbur.”', 'fikriye_soz'],
       [N, 'Grupta bir sesli mesaj. Fikriye Teyze’nin sesi. Kısık ama net. “Bakıcıyı ekledim. Herkes ona yardım edecek. Etmeyeni çıkarırım. Kardeşimi bile.” Altına yirmi tane dua eden el.', 'fikriye_gec']],
-      next: 'c1' },
+      next: 'g3fikriye' },
 
     c1: { set: 'sokak', on: [], lines: [
       [N, 'Sabah dokuz. Sahte ihbarların turu. Fikriye Teyze “hepsine bak” dedi. “Teyzeler kırılır.”'],
@@ -93,7 +162,7 @@ export const bolum3 = {
       [N, 'Yanındaki banktaki amca gülüyor. “Sarıyer martısı” diyor. “Sultan’dan bile şımarık.” Amca da Sultan’ı biliyor.'],
       [N, 'Amca bir şey daha söylüyor. Cuma gecesi fırtınada iskelede biri vardı. Rıfat Usta’nın teknesinin orada. Bir ışık. Bir kamera ışığı. Kırmızı. “Rıfat’ın kamerası” diyor. “Teknesini kimse çalmasın diye takmış. Bütün gece kaydeder.”'],
       [N, 'Amca simidinin yarısını martıya atıyor. Martı yakalıyor havada. “Rıfat’ın kamerası her şeyi çeker” diyor. “Bir keresinde benim karımın kayınvalidesiyle kavgasını çekti. Bütün iskele izledi. Rıfat’a git. Çay iç. Sonra sor. Önce sorarsan söylemez.”']],
-      next: 'c2' },
+      next: 'g3ihbar' },
 
     c2: { set: 'sariyer_sahil', on: ['tolga'], lines: [
       [N, 'Sarıyer iskelesi. Bir tekne. Mavi, eski, adı “Fikriye.” Balıkçı Rıfat Usta ağ örüyor. Sana bakmıyor. “Fikriye gönderdi değil mi?” diyor. “Teknemin adı onun. Gençken... neyse.”'],
@@ -104,7 +173,7 @@ export const bolum3 = {
       [N, 'Rıfat Usta durduruyor. “Bu saat” diyor. “Bunu bilirim. Yalının yeğeni. Can. Her yaz bu iskeleden bot kiralar, parasını vermez. Öbürü... kasketi bilirim. Pire Necmi. Kedi hırsızı. Sarıyer’de her balıkçı bilir.”']],
       ipucu: 'Bir fırtına, bir şimşek, bir saat ve bir kasket. Bu görüntü ya bir delil olur ya bir hatıra.',
       choices: [
-        { t: '“Rıfat Usta, bir kopyası lazım. Flaş belleğim var.”', to: 'c2b', set: 'kamera_kopya', delil: 'kamera', guven: { fikriye: +1 } },
+        { t: '“Rıfat Usta, bir kopyası lazım. Flaş belleğim var.”', to: 'c2b', set: 'kamera_kopya', adim: 'k3_mama.kamera', delil: 'kamera', guven: { fikriye: +1 } },
         { t: 'Görüntüyü telefonla ekrandan çek. Hızlıca. Teşekkür et.', to: 'c2b', set: 'kamera_izle' }] },
 
     c2b: { set: 'sariyer_sahil', on: ['tolga'], lines: [
@@ -112,7 +181,7 @@ export const bolum3 = {
       [N, 'Telefonla ekranı çekiyorsun. Görüntü bulanıklaşıyor. Saat bir leke. Kasket bir gölge. Rıfat Usta laptopunu kapatıyor. “Bu kayıt cumartesi silinir” diyor. “Otomatik. Yer yok.”', 'kamera_izle'],
       [N, 'Tolga görüntüye bir daha bakıyor. “Pire Necmi” diyor. “Dosyası var. Sekiz yılda on dört kedi. Hepsi saf kan. Hepsi bir gün geri döndü. Fidyeyle ya da fidyesiz. Necmi kedileri satmaz. Kiralar.”', 'tolga_anlat'],
       [N, 'İskelenin ucunda bir martı. Rıfat Usta ağını bir kenara bırakıyor. Fikriye adlı teknenin direğindeki kamerayı siliyor bir bezle. Yağmur lekesi kalmış.']],
-      next: 'c2c' },
+      next: 'g3tolga' },
 
     c2c: { set: 'kafe', on: [], lines: [
       [N, 'İskelenin karşısında bir kahvehane. Balıkçılar, tavla, bir televizyon. Duvarda bir pano. İlanlar. Kiralık oda, satılık tekne, kayıp köpek.'],
@@ -184,7 +253,7 @@ export const bolum3 = {
       [N, 'Nihat Bey fırçayı bırakıyor. Yatağın üstünde beyaz bir tüy. Alıyor. Bir mendile koyuyor. Mendili göğüs cebine. Kalbin üstüne. Bir şey demeden.']],
       next: 'c4' },
 
-    c4: { set: 'yali', mood: 'gece', on: ['nihat'], lines: [
+    c4: { sure: 10, set: 'yali', mood: 'gece', on: ['nihat'], lines: [
       [N, 'Gece on bir. Yalı. Mutfak ışığı yanık. Kapının aralığından bakıyorsun.'],
       [N, 'Nihat Bey mutfakta. Eldivenleri çıkarılmış. Önünde bir kutu. Japon ton balığı. Açmış. Kokluyor. Bir kâse. Beyaz porselen, altın şeritli. Mamayı kâseye koyuyor. Sonra bir kâse daha. Birini yere koyuyor. Öbürünü tezgâha.'],
       [N, 'Protokol. Önce bir kâse yere. Sonra yer.'],
@@ -194,7 +263,7 @@ export const bolum3 = {
       ipucu: 'Bir uşak, bir boş mutfak, bir protokol. Şimdi sormak bir kapı açar. Beklemek bir yol gösterir.',
       choices: [
         { t: 'Mutfağa gir. “Nihat Bey. O mama kimin için?”', to: 'c4b', set: 'nihat_sor', guven: { begum: -1 } },
-        { t: 'Kapıdan çekil. Bekle. Nereye gideceğini izle.', to: 'c4b', set: 'nihat_izle', guven: { takip: +1 } }] },
+        { t: 'Kapıdan çekil. Bekle. Nereye gideceğini izle.', to: 'c4b', set: 'nihat_izle', varsayilan: true, guven: { takip: +1 } }] },
 
     c4b: { set: 'iskele', mood: 'gece', on: ['nihat'], son: true, lines: [
       [N, 'Nihat Bey irkiliyor. Kâse elinden düşüyor. Kırılmıyor. Porselen sağlam. Nihat Bey yerden kâseyi alıyor. Sana bakmadan.', 'nihat_sor'],
