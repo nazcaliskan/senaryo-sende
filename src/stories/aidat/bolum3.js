@@ -303,10 +303,11 @@ export const bolum3 = {
       [N, 'Ezgi hukuk bürosunda kâtip. Ticaret Sicil Gazetesi’ni okumayı bilir. Yükselen Asansör’ün sahibini bulabilir. Ama şu an tek düşündüğü kocası.', 'defter_fatura'],
       [N, 'Ezgi’nin gözleri yardım istiyor. Ama bir yandan kocasını polise vermekten korkuyor. Bir yandan da onu kaybetmekten.']],
       ipucu: 'Ezgi’ye nasıl yardım ettiğin, Burak’ın sırrının nasıl ortaya çıkacağını belirler. Bir de Ezgi’nin sana hangi kapıyı açacağını.',
+      sure: 10,
       choices: [
         { t: '“Burak’ı bulalım. Önce biz konuşalım onunla. Sonra Komiser.”', to: 'c4b', set: 'ezgi_yardim', guven: { lal: +1 } },
         { t: '“Komiser Nalan’a söylemeliyiz. Şimdi. Burak’ın iyiliği için.”', to: 'c4b', set: 'ezgi_nalan', guven: { nalan: +1 } },
-        { t: '“Ezgi, bu sizin aranızda. Ben karışamam.”', to: 'c4b', set: 'ezgi_uzak' }] },
+        { t: '“Ezgi, bu sizin aranızda. Ben karışamam.”', to: 'c4b', set: 'ezgi_uzak', varsayilan: true }] },
 
     c4b: { set: 'kafe', on: ['ezgi', 'lal'], lines: [
       [N, 'Ezgi derin bir nefes alıyor. Oturuyor. Lal ona kahvesini uzatıyor. Ezgi bir yudum alıyor. “Teşekkürler” diyor. “Bir yer biliyorum. Burak üzülünce oraya gider. Fenerbahçe’de, sahilde, bir bank.”', 'ezgi_yardim'],

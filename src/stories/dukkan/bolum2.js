@@ -96,10 +96,12 @@ export const bolum2 = {
       ['ozan', 'Ah! Feriköy’deki köşe dükkân! Ben Ozan. Hikmet Bey’in yeğeni. Dayım bahsetti. Çok güzel lokasyon orası. Köşe parsel, iki cephe, ayak trafiği yüksek, metroya dört dakika. Çok değerli bir nokta.'],
       [N, 'Ayak trafiği. Lokasyon. Köşe parsel. Bu kelimeleri bir yerden tanıyorsun. Maslak’ta, bir perakende zincirinin sunumunda. Bir emlakçı böyle konuşmaz. Bir zincir böyle konuşur.'],
       ['ozan', 'Kira konusunu dayımla konuşun tabii. Ben karışmam. Ama piyasa değişti, biliyorsunuz. O bölgeye büyük markalar giriyor. Kira da ona göre.'],
-      [N, 'Ozan protein shake’ini çalkalıyor. Kapının arkasında, portmantoda bir ceket asılı. Turuncu bir yaka kartı sarkıyor cebinden. Bir logo. Bir tost dilimi.']],
+      [N, 'Ozan protein shake’ini çalkalıyor. Kapının arkasında, portmantoda bir ceket asılı. Turuncu bir yaka kartı sarkıyor cebinden. Bir logo. Bir tost dilimi.'],
+      [N, 'Ozan’ın eli kapının kolunda. Aralık daralıyor. Bir şey diyeceksen şimdi.']],
       ipucu: 'Bu kapının arkasında biri ya bilgi saklıyor ya da bilgi topluyor. Ona nasıl davrandığın, onun sana nasıl davranacağını belirler.',
+      sure: 9,
       choices: [
-        { t: '“Dayınıza bir not bırakayım.” Kibar ol, git.', to: 'b0b', set: 'ozan_not' },
+        { t: '“Dayınıza bir not bırakayım.” Kibar ol, git.', to: 'b0b', set: 'ozan_not', varsayilan: true },
         { t: '“Ozan Bey, siz nerede çalışıyorsunuz? Ceketinizdeki kart tanıdık geldi.”', to: 'b0b', set: 'ozan_soru' },
         { t: '“Büyük markalar mı? Hangi büyük marka, Ozan Bey?” Kapıya bir adım at.', to: 'b0b', set: 'ozan_kapi', guven: { kasa: -1 } }] },
 
