@@ -18,7 +18,7 @@
 #gorevHud.nabiz { animation: ghNabiz .9s ease; }
 @keyframes ghNabiz { 30% { transform: scale(1.06); border-color: var(--gold); box-shadow: 0 0 0 6px rgba(240,181,74,.18); } }
 #play.tel ~ #gorevHud, body:has(.overlay.on) #gorevHud, body:has(#oyun.on) #gorevHud { display: none; }
-#play.oyunda .dlg, #play.oyunda #choices { visibility: hidden; }
+#play.oyunda .dlg, #play.oyunda #choices, body:has(#oyun.on) #gorsel .gv { visibility: hidden; }
 
 #gorevPanel { position: fixed; z-index: 24; left: max(12px, env(safe-area-inset-left)); top: calc(max(12px, env(safe-area-inset-top)) + 94px); width: min(380px, calc(100vw - 24px));
   max-height: calc(var(--vvh, 100vh) - 140px); overflow: auto; display: none; padding: 14px 16px; border-radius: 18px; background: rgba(12,11,16,.96); border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(0,0,0,.6); }

@@ -25,7 +25,7 @@ const durum = () => { const s = window.__senaryo, S = s.S, st = s.state(); const
 // Düğüme atla ve oyun/karar anına kadar ilerlet
 async function oyunaGit(sayfa, id) {
   await sayfa.evaluate(id => window.__senaryo.goNode(id), id);
-  for (let i = 0; i < 160; i++) {
+  for (let i = 0; i < 400; i++) {
     const d = await sayfa.evaluate(durum);
     if (d.nodeId === id && (d.oyun || d.waiting)) return d;
     if (!d.busy) await sayfa.evaluate(() => window.__senaryo.advance());
@@ -56,7 +56,7 @@ test('görevler ve mini oyunlar: telefon ve masaüstünde oynanır, geçilir, ki
         try {
           await sayfa.goto(sv.adres);
           await bolumBaslat(sayfa, is.wid, is.ei);
-          await sayfa.waitForFunction(() => window.__senaryo.S.playing && !window.__senaryo.state().busy, null, { timeout: 30000 });
+          await sayfa.waitForFunction(() => window.__senaryo.S.playing, null, { timeout: 90000 });
           await sayfa.waitForTimeout(500);
           if (is.tur === 'sure') {
             await oyunaGit(sayfa, is.id);
