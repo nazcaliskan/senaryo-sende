@@ -16,7 +16,73 @@ import { N } from '../_ortak.js';
 //   rifat_soruldu / fener_sende       bahçede, mahzene inerken: Hatice'ye Rıfat'ı sordun / feneri alıp öne geçtin (demir kapıyı ilk gören sensin)
 //   sandik_once                       mahzende önce sandık açıldı (demir_kapi'nin karşılığı)
 // Mekânlar: yali (sofra, merdiven, babaannenin odası, çalışma odası), iskele, bahce (mahzene inen yol, bahçıvan kulübesi), mahzen.
-export const bolum1 = { ad: 'Boş Sandalye', start: 'b1', nodes: {
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar"):
+//   g1soguk soğuk açılış (mahzen) -> b1 · b1m süreli karar (babaannen merdivende; varsayılan: salonda kal)
+//   g1ara salon boşalınca etrafa bak (ara; yalı plakası) · g1hat Hatice Kalfa'yla sofra toplanırken (uzun konuşma, tepki çipleri)
+//   g1sira iskeleye çıkmadan geceyi sırala (sıra). Bu bölümün karar sayısı test/yali.test.js'te sayılır: yeni düğümler
+//   dallanmaz (mini oyunların tek sonucu var, adımlar düğümle ya da var olan kararlarla gelir).
+export const bolum1 = { ad: 'Boş Sandalye', start: 'g1soguk',
+  gorevler: [
+    { id: 'y1_sofra', ad: 'Sofradaki sırlar', alt: 'Babaannen bu gece vasiyetini açıklayacak. Sofrada herkes bir şey saklıyor.',
+      adimlar: [{ id: 'ekran', ad: 'Kenan’ın telefonuna göz at' }, { id: 'kalfa', ad: 'Hatice Kalfa’yı sofraya oturt' }, { id: 'salon', ad: 'Boş salonu kolaçan et' },
+        { id: 'hatice', ad: 'Hatice Kalfa’yla konuş' }, { id: 'mektup', ad: 'Dedenin zarfını al' }], gerek: 4,
+      odul: { guven: { hatice: +1 }, not: 'Hatice Kalfa sana daha çok güveniyor · sezon ipucu: bu evde her şey sayılır, sırlar hariç.' } }],
+  nodes: {
+  g1soguk: { set: 'mahzen', mood: 'gece', soguk: true, lines: [
+    [N, 'Bir mahzen. On dokuz taş basamak, titreyen bir fener, duvara gömülü paslı, kocaman bir demir kapı.'],
+    [N, 'Küçük bir pirinç anahtar kilitte dönüyor. Bir sandığın kapağı, kırk yıllık bir iç çekişle açılıyor.'],
+    [N, 'Merdivenin başında bir gölge. Biri her şeyi duymuş.'],
+    [N, 'Ama o mahzene inmeden önce bir sofraya oturman gerekecek. Üç tabaklı, bir boş sandalyeli bir sofraya.']],
+    next: 'b1' },
+
+  // Mini oyun (ara): salon boşalınca. Tek sonuç; adım düğüme girince gelir.
+  g1ara: { set: 'yali', mood: 'gece', adim: 'y1_sofra.salon', lines: [
+    [N, 'Salon bir anda boşalıyor. Kenan’la Selim balkon kapısının önünde, sırtları sana dönük; sesleri alçak, kelimeleri keskin.'],
+    [N, 'Yukarıda babaannenin kapısı kapanıyor. Masada soğumuş lüferler. Babaannen bu evde her şeyin sayıldığını söylemişti. Say o zaman.']],
+    ipucu: 'Bu salonda kırk yıldır hiçbir şey yerinden oynamaz. Oynayanı bul.',
+    oyun: { tur: 'ara', soru: 'Kimse sana bakmıyor. Salonda bu gece yerinden oynayan ne?', gerek: 2, hak: 4,
+      noktalar: [
+        { yer: 'sandalye', ad: 'Selim’in sandalyesi', t: 'Üç yıl boş duran sandalyenin dibinde dosyadan kaymış bir sayfa. İpotek tarihi on ay önce. Altında Kenan’ın imzası.' },
+        { yer: 'sol_pencere', ad: 'Balkon kapısının camı', t: 'Camda, kolun hemen üstünde ıslak bir avuç izi. Kenan telefonla konuşurken buraya yaslanmıştı. Uzun yaslanmış.' },
+        { yer: 'parke', ad: 'Parke', t: 'Hatice her yeri siler. Ama piyanoya giden yolda parkenin üstünde ince bir toz var. Bu evde kimse piyanoya yaklaşmıyor.' },
+        { yer: 'avize', ad: 'Avize', bos: true, t: 'Kırk sekiz mum. Saymaya başlıyorsun, on yedide şaşırıyorsun. Çocukken de hep on yedide uyurdun.' },
+        { yer: 'hali', ad: 'Bordo halı', bos: true, t: 'Halının saçakları tek tek taranmış. Hatice halıya bile kılçık ayıklıyor.' },
+        { yer: 'sag_pencere', ad: 'Sağdaki cam', bos: true, t: 'Camda kendi yansıman. Saçın dağılmış. Babaannen görse tek kelime ederdi: tarak.' }],
+      sonucMetni: { tamam: 'İmza, avuç izi, toz. Bu salon bu gece bir şey saklıyor ve saklamayı da beceremiyor.', eksik: 'Mumları sayarken Hatice merdivenden iniyor. Sayı yine on yedide kaldı.' } },
+    choices: [{ t: 'Salona bir göz gezdirdin.', to: 'g1hat' }] },
+
+  // Uzun, karşılıklı konuşma: Hatice Kalfa sofrayı toplarken.
+  g1hat: { set: 'yali', mood: 'gece', on: ['hatice'], adim: 'y1_sofra.hatice', tepki: [
+    { satir: 7, secenekler: [{ t: '(gül)', y: 1, ifade: 'kahkaha', cevap: 'Gülme. İki tabak yerdin, sonra karnım ağrıyor diye ağlardın.' }, { t: 'Abartma Kalfa.', y: 0, cevap: 'Abartmam. Tabakları ben yıkardım.' }, { t: 'Kenan korkmaz.', y: -1, ifade: 'saskin', cevap: 'Korkmaz mı? Sen hiç gece onun odasının ışığına baktın mı?' }] },
+    { satir: 11, secenekler: [{ t: 'Merak ettim işte.', y: 1, cevap: 'Merak iyidir. Bu evde az bulunur.' }, { t: '(gözünü kaçır)', y: 0 }, { t: 'Herkes bakıyor.', y: -1, cevap: 'Herkes bakar, kimse sormaz. Sen sordun.' }] }],
+    lines: [
+    [N, 'Hatice Kalfa merdivenden iniyor, önlüğünü düzeltiyor. Sofrada soğumuş lüferler, dokunulmamış ayva tatlısı. Tabakları topluyor; sen de bir tabak alıyorsun.'],
+    ['hatice', 'Bırak {kh}. Misafir tabak taşımaz.'],
+    [N, '“Misafir değilim, babaannem öyle dedi” diyorsun. Tabağı bırakmıyorsun.'],
+    ['hatice', 'Hanımım bu gece çok şey dedi. Hepsini yazsak defter dolar.'],
+    [N, '“Sen hepsini biliyor muydun?” diye soruyorsun.'],
+    ['hatice', 'Ben tabakları bilirim. Kim yemedi, kim tuzu fazla buldu. Gerisi beni ilgilendirmez.'],
+    [N, 'Kenan’ın tabağı dolu. Selim’in önündeki tabak da. Hatice ikisini üst üste koyuyor, çatalları hizalıyor.'],
+    ['hatice', 'Kenan Bey çocukken de böyleydi. Korkunca yemezdi. Sen tersiydin, korkunca iki tabak yerdin.'],
+    [N, '“Hâlâ öyleyim” diyorsun. “Ayva tatlısı kaldı mı?”'],
+    ['hatice', 'Kaldı. Hepsi kaldı. Bu evde bu gece kimsenin boğazından bir lokma geçmedi.'],
+    [N, 'Bir kaşık alıyorsun. Hatice izliyor; yüzünde kırk yıllık bir afiyet olsun var ama söylemiyor.'],
+    ['hatice', 'Boynumdakine bakıyorsun. Sofrada da baktın. Gördüm.'],
+    [N, 'Zincirin ucu yine önlüğün altında. “Ne açıyor o?” diyorsun.'],
+    ['hatice', 'Bilmiyorum {kh}. Kırk yıldır bilmiyorum. Bazı anahtarlar kapı aramaz, sabır arar.'],
+    [N, 'Tepsiyi kaldırıp mutfağa yürüyor. Kapıda duruyor, dönmeden fısıldıyor: “Piyanonun kapağını kimse kaldırmasın, olur mu?” Neden piyano?']],
+    next: 'b1d' },
+
+  // Mini oyun (sıra): iskeleye çıkmadan önce.
+  g1sira: { set: 'yali', mood: 'gece', lines: [
+    [N, 'Cam kapının kolunda elin. Dışarıda Boğaz simsiyah, içeride bir sürü yarım cümle.'],
+    [N, 'Dışarı çıkmadan bu geceyi kafanda bir sıraya koy. Yoksa sabaha kadar o sofrada kalırsın.']],
+    ipucu: 'Önce bir vasiyet sözü, en son bir zarf. Arası kalabalık.',
+    oyun: { tur: 'sira', soru: 'Bu gece olanları sırayla hatırla.', hata: 3, kartlar: [
+      'Babaannen vasiyetini açıklayacağını söyledi', 'Kenan’ın telefonu masada titredi', 'Selim bir dosyayla kapıda belirdi',
+      'Selim yalının ipotekli olduğunu söyledi', 'Babaannen merdivende fenalaştı', 'Piyanodan bir zarf düştü'],
+      sonucMetni: { dogru: 'Bir vasiyet, bir telefon, bir eski nişanlı, bir ipotek, bir zarf. Bir akşam yemeği için fazla.', yanlis: 'Sıra karışıyor. Bu evde her şey aynı anda oldu sanki.' } },
+    choices: [{ t: 'Geceyi kafanda sıraya koydun.', to: 'b2' }] },
   b1: { bolum: 'Bölüm 1 · Boş Sandalye', on: ['muzeyyen', 'kenan'], lines: [
     [N, 'Olay şu: babaannen bu akşam bütün aileyi Boğaz’daki yalıya, yemeğe çağırdı. Nedenini kimseye söylemedi. Sen de torunu olarak geldin, sofradasın.'],
     ['muzeyyen', '{ad}, {evlat}. Doktorum bana fazla vakit vermedi. Bu gece, ben hayattayken, yalının kime kalacağını açıklayacağım.'],
@@ -40,7 +106,7 @@ export const bolum1 = { ad: 'Boş Sandalye', start: 'b1', nodes: {
     [N, 'Babaannen sofrada telefon istemez, Kenan bunu herkesten iyi bilir. Ama bu akşam telefonu cebine koymamış. Bir şey bekliyor. Ne?']],
     ipucu: 'Ağabeyinin telefonu bu gece susmayacak. Ona sorarsan bir cevap alırsın, bakarsan başka bir cevap. İkisi aynı olmayabilir.',
     choices: [{ t: 'Masanın altından Kenan’ın bileğine dokun: “Kim arıyor ağabey?”', to: 'b1t', set: 'kenana_sordun', toast: 'Kenan parmaklarını iki kere sıktı.' },
-              { t: 'Hiçbir şey sorma. Telefon titrerken ekranına göz at.', to: 'b1t', set: 'ekrani_gordun', toast: 'Bir mesajın ilk satırını gördün.' }] },
+              { t: 'Hiçbir şey sorma. Telefon titrerken ekranına göz at.', to: 'b1t', set: 'ekrani_gordun', adim: 'y1_sofra.ekran', toast: 'Bir mesajın ilk satırını gördün.' }] },
 
   b1t: { on: ['muzeyyen', 'kenan', 'hatice'], lines: [
     [N, 'Kenan’ın bileği buz gibi ama elini çekmiyor; tersine, parmaklarını avucuna alıp iki kere sıkıyor.', 'kenana_sordun'],
@@ -67,7 +133,7 @@ export const bolum1 = { ad: 'Boş Sandalye', start: 'b1', nodes: {
     [N, 'Kenan’ın kaşları kalkıyor, Hatice kıpırdamıyor. Senin gözün önce portreye, sonra kapının yanındaki kadına gidiyor.']],
     ipucu: 'Babaannen bu gece cevap vermeye hazır. Kimin hakkında sorarsan, o kişi bu sofrada başka bir yere oturur.',
     choices: [{ t: 'Portreye bak: “Dedem nasıl bir adamdı?”', to: 'b1s', set: 'dede_soruldu', toast: 'Babaannen portreye uzun uzun baktı.' },
-              { t: 'Hatice Kalfa’ya bak: “Kalfa neden hiç bu sofraya oturmadı?”', to: 'b1s', set: 'kalfa_sandalye', toast: 'Hatice Kalfa önlüğünü düzeltti.' }] },
+              { t: 'Hatice Kalfa’ya bak: “Kalfa neden hiç bu sofraya oturmadı?”', to: 'b1s', set: 'kalfa_sandalye', adim: 'y1_sofra.kalfa', toast: 'Hatice Kalfa önlüğünü düzeltti.' }] },
 
   b1s: { on: ['muzeyyen', 'kenan', 'hatice'], lines: [
     [N, 'Babaannen portreye dönüp uzun süre bakıyor, sanki adam birazdan cevap verecekmiş gibi.', 'dede_soruldu'],
@@ -193,8 +259,9 @@ export const bolum1 = { ad: 'Boş Sandalye', start: 'b1', nodes: {
     [N, 'Hatice’nin sesi titriyor; kırk yılda bir kere bile “bilmiyorum” dediğini duymadın. Babaannenin ayağı bir basamak daha arıyor ve bulamıyor.'],
     [N, 'Salonda Kenan bir adım atıp duruyor, Selim olduğu yerde. Sen merdivenle sofranın arasında, iki dünyanın tam ortasında duruyorsun.']],
     ipucu: 'Babaannenin sana söyleyecek bir sözü var. Salondaki iki adamın da birbirine. İkisini birden duyamazsın.',
+    sure: 8,
     choices: [{ t: 'Babaannenin öbür koluna gir, merdiveni onunla çık.', to: 'b1m1', set: 'merdivende', toast: 'Babaannen bileğini bırakmadı.' },
-              { t: 'Salonda kal. Kenan’la Selim’i yalnız bırakma.', to: 'b1m2', set: 'salonda_kaldin', toast: 'İki adam da sustu. Sonra biri konuştu.' }] },
+              { t: 'Salonda kal. Kenan’la Selim’i yalnız bırakma.', to: 'b1m2', set: 'salonda_kaldin', varsayilan: true, toast: 'İki adam da sustu. Sonra biri konuştu.' }] },
 
   b1m1: { on: ['muzeyyen', 'hatice'], lines: [
     [N, 'Babaannenin odası lavanta ve ilaç kokuyor. Komodinde bir bardak su, hap kutuları ve kahverengi deri bir defter.'],
@@ -214,7 +281,7 @@ export const bolum1 = { ad: 'Boş Sandalye', start: 'b1', nodes: {
     [N, 'Kırk sekiz, kırk yedi, kırk altı; avizenin mumlarını sayıyor. Aşağıda bir mumun söndüğünü biliyor mu?'],
     [N, 'Koridorda Hatice kolunu tutup babaannenin kapısına bakarak fısıltıyla konuşuyor.'],
     ['hatice', 'Doktor “heyecan yok” dedi {kh}. Bu gece heyecanın hasını yaşadı. Allah’tan kalbi taştan.'],
-    [N, 'Merdivenden inerken aklında tek bir kelime var: piyano. Neden piyano?']], next: 'b1d' },
+    [N, 'Merdivenden inerken aklında tek bir kelime var: piyano. Neden piyano?']], next: 'g1ara' },
 
   b1m2: { on: ['kenan', 'selim'], mood: 'gergin', lines: [
     [N, 'Hatice babaanneni yukarı çıkarıyor ve ayak sesleri koridorda kayboluyor. Salonda avizenin ince vızıltısından başka ses kalmıyor.'],
@@ -234,7 +301,7 @@ export const bolum1 = { ad: 'Boş Sandalye', start: 'b1', nodes: {
     ['selim', 'Bu sofraya geri gelmeyecektim {ad}. Biliyorum. Ama bu gece burada olmasaydım, yarın sabah bunu senden başka biri anlatacaktı. Daha kötü anlatacaktı.'],
     [N, 'Kenan büfeden rakı şişesini alıp kendine bir bardak dolduruyor, su katmadan bir dikişte içiyor. Telefonu cebinde yine titriyor.'],
     [N, 'Ekrana bakmasan da biliyorsun: vade, biz unutmadık.', 'ekrani_gordun'],
-    [N, 'Kenan telefona bakmadan kapatıyor. Selim dosyayı koltuğunun altına sıkıştırıp sana bir adım atıyor; ne söyleyecek?']], next: 'b1d' },
+    [N, 'Kenan telefona bakmadan kapatıyor. Selim dosyayı koltuğunun altına sıkıştırıp sana bir adım atıyor; ne söyleyecek?']], next: 'g1ara' },
 
   b1d: { on: ['kenan', 'selim'], lines: [
     [N, 'Babaannenin fısıltısı kulağında: akordu bozuk, kimse kapağını kaldırmadı. Farkında olmadan köşedeki piyanoya yürüyorsun.', 'merdivende'],
@@ -248,8 +315,8 @@ export const bolum1 = { ad: 'Boş Sandalye', start: 'b1', nodes: {
     [N, 'Zarfın arkasında soluk bir leke. Biri onu çok uzun zaman önce ıslak bir elle tutmuş. Ya da ağlarken.'],
     [N, 'Yukarıdan, babaannenin odasından tek bir öksürük sesi geliyor, sonra hiçbir şey. Zarf elinde, iki adam karşında; ne yapacaksın?']],
     ipucu: 'Zarfı herkesin önünde açarsan Kenan da sandığın peşine düşer.',
-    choices: [{ t: 'Zarfı ikisinin de önünde aç', to: 'b1e', set: 'acik' },
-              { t: 'Zarfı kimse görmeden cebine at', to: 'b2', set: 'zarf_cebinde', toast: 'Sır şimdilik yalnızca sende.' }] },
+    choices: [{ t: 'Zarfı ikisinin de önünde aç', to: 'b1e', set: 'acik', adim: 'y1_sofra.mektup' },
+              { t: 'Zarfı kimse görmeden cebine at', to: 'g1sira', set: 'zarf_cebinde', adim: 'y1_sofra.mektup', toast: 'Sır şimdilik yalnızca sende.' }] },
   b1e: { on: ['kenan', 'selim'], mood: 'gergin', toast: 'Kenan artık sandığı biliyor.', lines: [
     [N, 'Yüksek sesle okuyorsun: “Bu yalıyı 1984’te bir gecede, bir kumar masasında kaybettim. Onu bana geri veren, bahçıvanımız Rıfat’tır. Karşılığında tek bir şey istedi: sessizlik. Asıl tapu mahzende, sandıktadır.”'],
     [N, 'Okurken sesin bir yerde inceliyor: kumar masası. Dedenin portresi duvardan bakıyor ve bıyığının altındaki çizgi şimdi bambaşka görünüyor.'],
@@ -285,7 +352,7 @@ export const bolum1 = { ad: 'Boş Sandalye', start: 'b1', nodes: {
     [N, 'Levyeyi tartar gibi tutuyor. Kenan’ın ömründe bir çivi çaktığını görmedin. Şimdi elindeki demire yabancı bir alete bakar gibi bakıyor.'],
     [N, 'Kapıdan geri çekiliyorsun. Kenan seni görmeden mutfak tarafına yürüyor; mahzene inen yol o taraftan, bahçeden geçer.'],
     [N, 'Omzu kapıya değiyor, kapı biraz daha açılıyor. Sen gölgede nefesini tutuyorsun. Levyenin ucu halıya sürtünüp ince bir iz bırakıyor.'],
-    [N, 'Salona dönemiyorsun, nefes alamıyorsun. Cam kapıyı açıp kendini dışarıya, iskeleye atıyorsun.']], next: 'b2' },
+    [N, 'Salona dönemiyorsun, nefes alamıyorsun. Cam kapıyı açıp kendini dışarıya, iskeleye atıyorsun.']], next: 'g1sira' },
 
   b1f2: { on: ['selim'], lines: [
     [N, 'Selim yerdeki kâğıtlara eğiliyor, sonra vazgeçip doğruluyor. Sofraya girdiğinden beri yüzünde taşıdığı o düzgün maske artık yok.'],
@@ -296,7 +363,7 @@ export const bolum1 = { ad: 'Boş Sandalye', start: 'b1', nodes: {
     [N, 'Bilmiyorsun. Bildiğin tek şey mektubun son cümlesi: asıl tapu mahzende. Ve Kenan da okudu. Selim’in gözleri yüzünde bir şey arıyor.'],
     [N, 'Bu sefer gelirim, diyor. Üç yıl önce de bir söz vermişti ve düğün davetiyeleri hâlâ dolabının dibinde, açılmamış bir kolide duruyor.'],
     [N, 'Ona cevap vermeden cam kapıyı açıyorsun ve gece havası tuz, yosun ve yağmur kokusuyla yüzüne çarpıyor.'],
-    [N, 'Arkandan Selim’in yerdeki kâğıtları aceleyle topladığını, sonra bir kâğıdın yırtıldığını duyuyorsun. Dönüp bakmıyorsun.']], next: 'b2' },
+    [N, 'Arkandan Selim’in yerdeki kâğıtları aceleyle topladığını, sonra bir kâğıdın yırtıldığını duyuyorsun. Dönüp bakmıyorsun.']], next: 'g1sira' },
 
   b2: { set: 'iskele', bolum: 'Gece · İskele', on: ['selim'], lines: [
     [N, 'Nefes almak için iskeleye çıkıyorsun. Boğaz simsiyah ve arkandan ayak sesleri geliyor.'],

@@ -117,3 +117,20 @@ Mekân notları: yeni mekân yok. Bahçe ve sofra 'bahce' ('gergin' / 'bahce'); 
 - Hatice'nin akrabalığı belirsiz kalıyordu ("Halası."). 2. bölümde açıklandı: mektuba göre dedenin kızı, yani babanızın kız kardeşi, Kenan'la oyuncunun halası.
 - Karakter tanıtımları: Rıfat (yalının eski bahçıvanı), Nevzat (Arslan Otelleri'nin patronu, Selim'in babası), Bekir (Kumkapılı tefeci, Kenan'ın alacaklısı), Nadide (Rıfat'ın eski komşusu), komiser (davaya bakan komiser) tek cümleyle tanıtıldı. 6. bölümdeki muhasebeci "Nermin Hanım" isimsizleştirildi (önemsiz bir karakter; başka hikâyedeki Nermin'le de karışıyordu).
 - Dil: bölüm açılışları ve uzun, edebî anlatıcı satırları kısaltılıp gündelik dile çekildi; dram ve yas sahnelerinde espri eklenmedi.
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrıntı: docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar".
+test/yali.test.js 1. ve 2. bölümün karar dizilerini sayar (768, 1152): bu iki bölümde yeni düğümler dallanmaz; mini oyunların
+tek sonucu vardır, görev adımları düğüme girince ya da var olan kararlarla gelir.
+- 1: soğuk açılış (mahzen, sandık, merdivende gölge). Görev `y1_sofra` (ekran = ekrani_gordun / kalfa = kalfa_sandalye / salon / hatice / mektup; 4 adım; ödül hatice +1).
+  b1m süreli karar (varsayılan salonda kal). g1ara boş salon (yalı plakası: dosyadan kaymış ipotek sayfası, Kenan’ın imzası; balkon camında avuç izi;
+  piyanoya giden yolda toz). g1hat: Hatice sofrayı toplarken ("Kenan korkunca yemezdi, sen iki tabak yerdin"; anahtar "kapı aramaz, sabır arar";
+  "Piyanonun kapağını kimse kaldırmasın"). g1sira iskeleye çıkmadan geceyi sırala (b1m1/b1m2 -> g1ara; zarf_cebinde, b1f1, b1f2 -> g1sira -> b2).
+- 2: soğuk açılış (yoğun bakım koridoru, sandalyede pirinç anahtar, bastonlu adam). Görev `y2_gece` (kenan = kenani_cektin / koridor / hatice /
+  nevzat = nevzat_red ya da nevzat_sordu; ödül muzeyyen +1). k5m süreli karar (varsayılan yerinde otur). k5h, k5k -> g2ara (hastane plakası:
+  refakatçi formunda yakınlık hanesi boş; asansörden çamurlu izler; "İLERİDİR, DÜZELTMEYİN" saat) -> g2kanit (bankoda refakatçi kartı) ->
+  g2hat (çay makinesi, Hatice: "çayın hatırası", yarım kalan masallar) -> k5m.
+- 3: soğuk açılış (1984, yeşil çuha). Görev `y3_masa` (kenan / oda / hile = hile_gordu ya da nevzat_izledi / sandalye / senet = senet_cizdi; ödül hatice +1).
+  c2 -> g3kenan (Kenan yazıyor; "hiç saklanmadım, hep yukarıda seni bekledim") -> y1. g4a -> g3ara (gazino üst kat: perde dibinde açık renk kadın eldiveni,
+  çuhada çentik, yarısında söndürülmüş sigaralar) -> g3nev (pencerede Nevzat: "Masayı başkaları kurar"; g3_iskele / g3_sandalye / g3_sus) -> g4.
+  g6 süreli karar (varsayılan senet_bos). c2 ve b2’deki dört satırlık tek kişi konuşmaları birer anlatıcı satırıyla bölündü.

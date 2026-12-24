@@ -27,9 +27,76 @@ export const cast = {
   doktor: { ad: 'Dr. Aylin', renk: 0xf2f4f6, sac: 0x2a1c14, ek: ['uzun'] }
 };
 
+// GÖREVLER VE MİNİ OYUNLAR: g2soguk soğuk açılış (yoğun bakım koridoru) -> k1 · k5m süreli karar (varsayılan: yerinde otur)
+//   g2ara hastane koridoru (ara) · g2kanit bankoda refakatçi kartı (kanıt) · g2hat çay makinesinin önünde Hatice (uzun konuşma).
+//   test/yali.test.js bu bölümün karar dizilerini sayar: yeni düğümler dallanmaz (oyunların tek sonucu var).
 export const bolum2 = {
-  start: 'k1',
+  start: 'g2soguk',
+  onceki: [
+    ['Babaannen vasiyetini sofrada açacaktı. Selim kapıdan girdi; yalının ipotekli olduğunu söyledi.'],
+    ['Kenan’ın telefonunda bir satır gördün: “Vade yaklaşıyor. Biz unutmadık.”', 'ekrani_gordun'],
+    ['Dedenin zarfını herkesin önünde açtın. Kenan bir levyeyle mahzene indi.', 'acik'],
+    ['Dedenin zarfını kimseye göstermeden cebine attın.', 'zarf_cebinde'],
+    ['Sandık açıldı: “Hatice benim kızımdır.” Merdivende Kenan duruyordu.']],
+  gorevler: [
+    { id: 'y2_gece', ad: 'Sabaha kadar', alt: 'Babaannen yoğun bakımda. Gece uzun, koridor daha uzun.',
+      adimlar: [{ id: 'kenan', ad: 'Kenan’ı mahzende bırakma' }, { id: 'koridor', ad: 'Koridoru kolaçan et' }, { id: 'hatice', ad: 'Hatice Kalfa’yla bir çay iç' },
+        { id: 'nevzat', ad: 'Nevzat Arslan’a boyun eğme' }], gerek: 3,
+      odul: { guven: { muzeyyen: +1 }, not: 'Babaannen gözünü açtığında ilk seni sordu.' } }],
   nodes: {
+    g2soguk: { set: 'hastane', mood: 'gece', soguk: true, lines: [
+      [N, 'Saat dört. Bir yoğun bakım kapısı, buzlu cam, bir sıra plastik sandalye.'],
+      [N, 'Sandalyelerden birinde ince bir zincir duruyor, ucunda küçük bir pirinç anahtar. Kimse almıyor.'],
+      [N, 'Koridorun sonunda asansör çınlıyor. Bastonlu bir adam iniyor. Elinde katlanmış bir kâğıt, yüzünde acelesi olmayan birinin gülümsemesi.'],
+      [N, 'Ama bu koridora gelmeden önce bir mahzenden çıkman gerekecek. Elinde bir tapu, karşında ağabeyin.']],
+      next: 'k1' },
+
+    // Mini oyun (ara): bekleme koridoru. Tek sonuç; adım düğüme girince gelir.
+    g2ara: { set: 'hastane', mood: 'gece', adim: 'y2_gece.koridor', lines: [
+      [N, 'Saat üç buçuk. Koridorda floresanlar vızıldıyor. Oturmak artık acıtıyor; kalkıp yürüyorsun.'],
+      [N, 'Bekleyenlerin koridoru böyledir: herkes bir şey bırakır. Bir bardak, bir iz, bir imza.']],
+      ipucu: 'Duvara, yere, saate bak. Bu koridor bu gece kimin geçtiğini biliyor.',
+      oyun: { tur: 'ara', soru: 'Koridorda yürü. Bu gece buradan kim geçmiş?', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'ilan', ad: 'Panodaki form', t: 'Refakatçi formu panoya iğnelenmiş. Hatice’nin el yazısı. Yakınlık hanesinde kalem iki kere bastırılmış, hiçbir şey yazılmamış.' },
+          { yer: 'zemin', ad: 'Parlak zemin', t: 'Asansörden sandalyelere kadar çamurlu ayakkabı izleri. Bahçenin çamuru. Kenan’ın ayakkabıları mahzenden beri bu renk.' },
+          { yer: 'saat', ad: 'Duvar saati', t: 'Saat üç dakika ileri. Altına bantla bir kâğıt yapıştırılmış: “İLERİDİR, DÜZELTMEYİN.” Bu hastanede bile saatler sır tutuyor.' },
+          { yer: 'islak', ad: 'Islak zemin levhası', bos: true, t: 'Temizlikçi sana bakıp “basma” diyor. Basmıyorsun. Hayatında ilk kez bir levhaya itaat ediyorsun.' },
+          { yer: 'serit', ad: 'Yerdeki şeritler', bos: true, t: 'Mavi şerit radyolojiye, sarı şerit kantine gidiyor. Babaanneye giden şerit yok.' }],
+        sonucMetni: { tamam: 'Boş bir hane, çamurlu izler, ileri bir saat. Bu koridor sizi tanıyor artık.', eksik: 'Temizlikçi seni sandalyene geri yolluyor. “Otur evladım, yürüyerek iyileşmiyor.”' } },
+      choices: [{ t: 'Koridoru bir baştan bir başa yürüdün.', to: 'g2kanit' }] },
+
+    // Mini oyun (kanıt): bankoda refakatçi kartı.
+    g2kanit: { set: 'hastane', mood: 'gece', lines: [
+      [N, 'Bankodaki hemşire başını kaldırmadan sesleniyor: “Refakatçi kartı çıkacak. Hastanın nesi oluyorsunuz? Bir şey gösterin.”']],
+      ipucu: 'Hemşire saat üç buçukta hikâye dinlemez. Ona kısa bir şey göster.',
+      oyun: { tur: 'kanit', soru: 'Hemşire bir belge bekliyor. Ne gösteriyorsun?', esyalar: [
+        { id: 'kimlik', ad: 'Nüfus cüzdanın', sonuc: 'dogru', tepki: 'Soyadı tutuyor. Hemşire karta adını yazıyor, yanına küçük harflerle: torunu.' },
+        { id: 'foto', ad: 'Bayram fotoğrafı', sonuc: 'komik', tepki: 'Hemşire fotoğrafa uzun uzun bakıyor. “Bu kız sen misin? Çok tatlıymışsın.” Sonra yine kimlik istiyor.' },
+        { id: 'mektup', ad: 'Dedenin mektubu', if: 'kagit_sende', sonuc: 'yanlis', tepki: 'Hemşire mektubu açmadan geri uzatıyor. “Bunları burada açmayın. Bu koridorda herkesin bir mektubu var.”' }],
+        sonucMetni: { dogru: 'Kart boynunda. Plastik, soğuk, üstünde adın. Bu gece buraya aitsin.', komik: 'Sonunda kimliği de veriyorsun. Hemşire fotoğrafı da geri vermek istemiyor.', yanlis: 'Mektup cebine, kimlik bankoya. Kart çıkıyor.' } },
+      choices: [{ t: 'Refakatçi kartını aldın.', to: 'g2hat' }] },
+
+    // Uzun, karşılıklı konuşma: çay makinesinin önünde Hatice Kalfa.
+    g2hat: { set: 'hastane', mood: 'gece', on: ['hatice'], adim: 'y2_gece.hatice', tepki: [
+      { satir: 4, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Doğru söylüyorum. Makine çayı insanı hasta eder.' }, { t: '(iç bir yudum)', y: 0 }, { t: 'Gayet güzel.', y: -1, ifade: 'saskin', cevap: 'Güzel mi? Senin damağını ben mi bozdum?' }] },
+      { satir: 10, secenekler: [{ t: 'Sen de öyle.', y: 1, cevap: 'Ben mi? Ben kırk yıldır nöbetteyim zaten.' }, { t: '(sus)', y: 0 }, { t: 'Uyumak istemiyorum.', y: -1, cevap: 'Kimse istemez. Göz kapağı sormaz ama.' }] }],
+      lines: [
+      [N, 'Koridorun sonundaki çay makinesi homurdanıyor. Hatice Kalfa önünde dikilmiş, bozuk paralarını sayıyor. Üç kere saydı. Hâlâ sayıyor.'],
+      ['hatice', 'Bu makine para yiyor {kh}. Bir lira attım, ses yok. Bir daha attım, yine yok.'],
+      [N, 'Makineye bir tekme atıyorsun, hafifçe. Bir bardak düşüyor, sonra iki bardak. “Bedava” diyorsun.'],
+      ['hatice', 'Hırsızlık bu. Hanımım duysa ikimizi de evden atar.'],
+      ['hatice', 'İç bakalım. Rengine bak. Bu çay değil, çayın hatırası.'],
+      [N, 'Bir yudum alıyorsun. Gerçekten de çayın hatırası. Hatice bardağını iki eliyle tutuyor, içmiyor, ısınıyor.'],
+      ['hatice', 'Yalıda şimdi demlik ocakta kaldı. Söndürdüm mü, söndürmedim mi, hatırlamıyorum.'],
+      [N, '“Söndürdün” diyorsun. “Sen kırk yıldır hiçbir ocağı açık bırakmadın.”'],
+      ['hatice', 'Kırk yıl. Bu gece herkes kırk yıl diyor. Kırk yıl da bir gecede eskiyormuş.'],
+      [N, 'Sandalyelerden birine oturuyorsunuz. Hatice zincirle oynuyor, sonra fark edip elini çekiyor.'],
+      ['hatice', 'Senin gözlerin kapanıyor. Biraz yasla başını.'],
+      [N, '“Sen bana masal anlatırken de böyle derdin” diyorsun. “Sonra ilk sen uyurdun.”'],
+      ['hatice', 'Masal uzun, ben yorgun. Prenses hep yarıda kalırdı. Sen sabah sorardın, ben uydururdum.'],
+      [N, 'Hatice gülüyor. Sesi koridorda küçücük kalıyor. Sonra yoğun bakımın kapısına bakıp gülmeyi unutuyor. Bu masal nasıl bitecek?']],
+      next: 'k5m' },
     k1: { set: 'mahzen', bolum: 'Bölüm 2 · Söz Verilmişti', mood: 'gergin', on: ['kenan', 'hatice'], lines: [
       [N, 'Mahzendesin, mektup hâlâ elinde. Kenan merdivenin son basamağında, yüzünde hiçbir ifade yok. En çok da bundan korkuyorsun.'],
       [N, 'Mumun alevi dimdik; kimse nefes almıyor. Sandığın kapağı açık, içinden eski kâğıt ve naftalin kokusu.'],
@@ -109,7 +176,7 @@ export const bolum2 = {
       [N, 'Kenan’a bakıyorsun, o da sana. Kaç yıldır birbirinize böyle, hiçbir şey saklamadan bakmadınız? Mum ayağının dibinde son kez parlıyor.']],
       ipucu: 'Ağabeyin şu an merdivenin dibinde, bir kol boyu ötede. Ona uzanırsan bu gece seninle yürür; uzanmazsan kendi yolunu bulur.',
       choices: [
-        { t: 'Geri dön, Kenan’ın elini tut: “Gel. Birlikte çıkıyoruz.”', to: 'k3', set: 'kenani_cektin', toast: 'Kenan elini sıktı. İki kere.' },
+        { t: 'Geri dön, Kenan’ın elini tut: “Gel. Birlikte çıkıyoruz.”', to: 'k3', set: 'kenani_cektin', adim: 'y2_gece.kenan', toast: 'Kenan elini sıktı. İki kere.' },
         { t: 'Onu orada bırak. Hatice’nin peşinden koş.', to: 'k3', set: 'kenani_biraktin', toast: 'Kenan arkandan bir şey söyledi. Duymadın.' }] },
 
     k3: { set: 'yali', mood: 'gergin', on: ['muzeyyen', 'hatice', 'kenan', 'selim?selim'], lines: [
@@ -293,7 +360,7 @@ export const bolum2 = {
       ['hatice', 'Git otur {kh}. Ben biraz daha bakayım. Bu pencere bana iyi geliyor.'],
       [N, 'Gitmeden önce elini tutup avucuna mahzenden kalan bir kibrit kutusu bırakıyor. “Lazım olur” diyor, ama ne için lazım olacağını söylemiyor.'],
       [N, 'Sandalyene dönüp arkana bakıyorsun; Hatice hâlâ orada, alnını cama dayamış, zincir avucunda. Ne düşünüyor?'],
-      [N, 'Sandalyede gözlerini kapatıyorsun. Kapağının ardında önce Hatice’nin camdaki yansıması, sonra bir kulübe, bir tabure, bir fener, sonra hiçbir şey.']], next: 'k5m' },
+      [N, 'Sandalyede gözlerini kapatıyorsun. Kapağının ardında önce Hatice’nin camdaki yansıması, sonra bir kulübe, bir tabure, bir fener, sonra hiçbir şey.']], next: 'g2ara' },
 
     k5k: { set: 'hastane', mood: 'hastane', on: ['kenan'], lines: [
       [N, 'Merdiven boşluğu soğuk ve eski sigara kokuyor. Kenan seni görünce telefonu kapatıp ekranı göğsüne bastırıyor.'],
@@ -313,7 +380,7 @@ export const bolum2 = {
       [N, 'Söz; bu gece herkes söz veriyor. Kenan kalkıp aşağı iniyor ve ayak sesleri basamaklarda azalıyor. Kaç basamak sonra duracak?'],
       [N, 'Saymaya başlıyorsun: on, on bir, on iki. On üçte ses kesiliyor; bir kapı, sonra hiçbir şey.'],
       [N, 'Merdivenin aşağısında bir kapı açılıp kapanıyor ve soğuk hava yukarı kadar çıkıyor. Bir arabanın kapısı, bir motor, sonra sessizlik.'],
-      [N, 'Yukarı çıkıyorsun. Kenan’ın ceketi sandalyesinin üstünde duruyor; merdivende üşüyordu, yine de ceketini almadan inmiş. Neden?']], next: 'k5m' },
+      [N, 'Yukarı çıkıyorsun. Kenan’ın ceketi sandalyesinin üstünde duruyor; merdivende üşüyordu, yine de ceketini almadan inmiş. Neden?']], next: 'g2ara' },
 
     k5m: { set: 'hastane', mood: 'hastane', on: ['doktor', 'hatice'], lines: [
       [N, 'Saat dördü geçiyor, yoğun bakımın kapısı açılıyor. Dr. Aylin elinde dosya yok; parmaklarında bir kalem çeviriyor.'],
@@ -339,9 +406,10 @@ export const bolum2 = {
       [N, 'Kapı açılıyor ve paspas kovasını iten bir temizlikçi kadın çıkıyor; sana başıyla selam veriyor. Nefesini tuttuğunu ancak şimdi fark ediyorsun.'],
       [N, 'Selim’in uyarısı aklında: çiçekle gelecek, çok kibar konuşacak. Bu gece gelecek; onu nerede bekleyeceksin?']],
       ipucu: 'Gelecek olanı kapıda karşılarsan konuşmayı sen başlatırsın. Beklersen, o seni seçtiği yerde bulur.',
+      sure: 9,
       choices: [
         { t: 'Ayağa kalk, asansörün önünde bekle. Geleni kapıda karşıla.', to: 'k6', set: 'kapida_karsila', toast: 'Asansörün önünde duruyorsun. Gösterge yine kıpırdıyor.' },
-        { t: 'Yerinde otur. Yoğun bakımın kapısına bak, gelene sırtını dön.', to: 'k6', set: 'sirtini_dondun', toast: 'Arkanda koridor. Önünde buzlu bir cam.' }] },
+        { t: 'Yerinde otur. Yoğun bakımın kapısına bak, gelene sırtını dön.', to: 'k6', set: 'sirtini_dondun', varsayilan: true, toast: 'Arkanda koridor. Önünde buzlu bir cam.' }] },
 
     k6: { set: 'hastane', mood: 'gece', on: ['nevzat', 'selim?selim'], lines: [
       [N, 'Asansörün önünde, duvara yaslı bekliyorsun. Gösterge her kıpırdadığında doğruluyorsun. Dördüncüde artık doğrulmuyorsun.', 'kapida_karsila'],
@@ -378,9 +446,9 @@ export const bolum2 = {
       [N, 'Baba ile oğul birbirine bakıyor; aynı çene, aynı kaş çizgisi. Selim’in elleri yumruk, Nevzat’ınkiler bastonun üstünde gevşek ve rahat.', 'selim']],
       ipucu: 'Nevzat’a soru sorarsan cevap verir. Ama onun anlattığı 1984, başkalarınınkiyle aynı olmayacak.',
       choices: [
-        { t: 'Kâğıdı al ve ikiye yırt: “Dedem size bir kere kaybetti. Ben kaybetmeyeceğim.”', to: 'k7', set: 'nevzat_red', toast: 'Nevzat gülümsedi. Bu, kızmasından daha kötüydü.' },
+        { t: 'Kâğıdı al ve ikiye yırt: “Dedem size bir kere kaybetti. Ben kaybetmeyeceğim.”', to: 'k7', set: 'nevzat_red', adim: 'y2_gece.nevzat', toast: 'Nevzat gülümsedi. Bu, kızmasından daha kötüydü.' },
         { t: 'Zaman kazan: “Babaannem gözünü açmadan hiçbir şey imzalamam.”', to: 'k7', set: 'nevzat_oyala', toast: 'Nevzat kâğıdı sandalyeye bıraktı.' },
-        { t: 'Sor: “O masada babaannem ne arıyordu?”', to: 'k6b', set: 'nevzat_sordu' }] },
+        { t: 'Sor: “O masada babaannem ne arıyordu?”', to: 'k6b', set: 'nevzat_sordu', adim: 'y2_gece.nevzat' }] },
 
     k6b: { set: 'hastane', mood: 'gece', on: ['nevzat'], lines: [
       ['nevzat', 'Demek gerçekten söylememişler. Otur evladım.'],

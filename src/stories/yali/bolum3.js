@@ -48,8 +48,107 @@ export const cast = {
 };
 
 export const bolum3 = {
-  start: 'c1',
+  // GÖREVLER VE MİNİ OYUNLAR: g3soguk soğuk açılış (1984, yeşil çuha) -> c1 · g3kenan Kenan'la yazışma (sohbet)
+  //   g3ara 1984'te üst kat odası, ara verilmişken (ara; gazino_ust plakası) · g3nev pencerede Nevzat'la (uzun konuşma)
+  //   g6 süreli karar (varsayılan: bakma, imzala). Yeni bayraklar (sonraki bölümler kullanmaz): g3_iskele / g3_sandalye / g3_sus
+  start: 'g3soguk',
+  onceki: [
+    ['Babaannen yoğun bakımda bir dakika gözlerini açtı: “Sofra kuruldu mu?”'],
+    ['Tapuyu da mektubu da sen tuttun. Kenan’ın bileğini yakaladın.', 'kagit_sende'],
+    ['Kâğıtları Hatice’ye uzattın: “Karar senin.”', 'kagit_haticede'],
+    ['Mektubu yaktın, tapuyu sakladın. Sır gitsin, ev kalsın dedin.', 'kagit_kul'],
+    ['Nevzat Arslan hastanede bir kâğıt uzattı. İkiye yırttın.', 'nevzat_red'],
+    ['Nevzat Arslan hastaneye geldi. 1984’ü ona sen sordun.', 'nevzat_sordu'],
+    ['Sabaha karşı Hatice’nin anahtarını boynuna geçirdin.', 'anahtar']],
+  gorevler: [
+    { id: 'y3_masa', ad: 'Masadaki el', alt: 'Dedenin defteri seni 1984’e götürüyor. O gece masada kim kimi oynattı?',
+      adimlar: [{ id: 'kenan', ad: 'Kenan’a defteri anlat' }, { id: 'oda', ad: 'Üst kattaki odayı kolaçan et' }, { id: 'hile', ad: 'Masadaki tuhaflığı fark et' },
+        { id: 'sandalye', ad: 'Üçüncü sandalyeyi sor' }, { id: 'senet', ad: 'Senedin boşluğunu çiz' }], gerek: 3,
+      odul: { guven: { hatice: +1 }, not: 'Hatice sana daha çok güveniyor · sezon ipucu: o masada üç sandalye vardı, iki oyuncu.' } }],
   nodes: {
+    g3soguk: { set: 'gazino_ust', mood: 'gece', soguk: true, lines: [
+      [N, '21 Eylül 1984. Yeşil bir çuha, tavandan sarkan tek bir lamba, mührü yeni koparılmış bir deste.'],
+      [N, 'Uzun parmaklı bir krupiye kartları dağıtıyor. Başparmağı destenin köşesinde bir an fazla kalıyor.'],
+      [N, 'Masanın etrafında üç sandalye. Biri boş. Biri bir dosta ayrılmış.'],
+      [N, 'Bu masaya oturacak adam senin deden. Ama önce bir hastane koridorunda onun defterini açman gerekecek.']],
+      next: 'c1' },
+
+    // Mini oyun (sohbet): Kenan yazıyor.
+    g3kenan: { set: 'hastane', mood: 'safak', lines: [
+      [N, 'Defterin ilk sayfasını çevirmeden telefon titriyor. Kenan. Bu saatte uyanık olan tek kişi o değil demek.']],
+      ipucu: 'Kenan yazarken de kısa konuşur. Ne kadar uzun cevap verirsen o kadar çok şey anlatır.',
+      oyun: { tur: 'sohbet', kim: 'kenan', soru: 'Kenan yazıyor. Dedenin defterini duymuş.', akis: [
+        ['kenan', 'hatice söyledi. defter sende'],
+        ['kenan', 'geliyorum. kapıda bekle', 'kenan_cagrildi'],
+        ['kenan', 'babaannem nasıl', '!kenan_cagrildi'],
+        { secenek: [
+          { t: 'Uyuyor. Ritmi düzeldi.', y: 1, cevap: [['kenan', 'tamam'], ['kenan', 'tamam tamam tamam']] },
+          { t: 'Sen ne zamandan beri soruyorsun?', y: -1, cevap: [['kenan', 'hak ettim. biliyorum']] },
+          { t: 'Bilmiyorum ağabey.', y: 0, cevap: [['kenan', 'kimse bilmiyor zaten']] }] },
+        ['kenan', 'defterde 1984 var mı'],
+        { secenek: [
+          { t: 'Var. Tarabya. Bir kumar masası.', y: 1, cevap: [['kenan', 'dedem kumar oynamazdı ki'], ['kenan', 'yani biz öyle sanıyorduk']] },
+          { t: 'Önce ben okuyacağım.', y: 0, cevap: [['kenan', 'tamam. ama bana da oku']] },
+          { t: 'Senin işin ne 1984’le?', y: -1, cevap: [['kenan', 'ipotek benim işim. 1984 de onun işi olabilir']] }] },
+        ['kenan', 'bi şey daha. çocukken mahzende saklanırdık ya'],
+        ['kenan', 'sen hep on dokuzuncu basamakta yakalanırdın. ben hiç yakalanmadım. biliyor musun neden'],
+        { secenek: [
+          { t: 'Neden?', y: 1, cevap: [['kenan', 'hiç saklanmadım. hep yukarıda seni bekledim'], ['kenan', 'neyse. oku defteri']] },
+          { t: 'Hile yapıyordun.', y: 0, cevap: [['kenan', 'hile değil strateji'], ['kenan', 'karahanlıların kanında var galiba']] }] }],
+        sonucMetni: { iyi: 'Kenan bir fotoğraf atıyor: iki çocuk, bir mahzen merdiveni, flaşta parlayan gözler.', orta: 'Kenan “sonra konuşuruz” yazıyor. Sonra hiç gelmez bu evde.', kotu: 'Kenan çevrimdışı. Son mesajı okunmamış kalıyor.' } },
+      choices: [
+        { t: 'Kenan’a defteri anlattın.', to: 'y1', sonuc: 'iyi', adim: 'y3_masa.kenan' },
+        { t: 'Kenan’la kısa yazıştın.', to: 'y1' }] },
+
+    // Mini oyun (ara): 1984, ara verilmişken üst kattaki oda.
+    g3ara: { set: 'gazino_ust', mood: 'gece', lines: [
+      [N, 'Vahap yeni deste almaya aşağı iniyor. Nevzat pencereyi açmış, sırtı sana dönük, Boğaz’a bakıyor.'],
+      [N, 'Oda bir dakikalığına senin. Yirmi yıllık kumarbaz gözün masadan önce odayı okur.']],
+      ipucu: 'Masaya değil, masanın etrafına bak. Bu odada biri bu gece senden önce de bulunmuş.',
+      oyun: { tur: 'ara', soru: 'Bir dakikan var. Bu odada masadan başka ne konuşuyor?', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'perde', ad: 'Kadife perdenin dibi', t: 'Perdenin dibinde ince bir kadın eldiveni. Açık renk. Portmantodaki trençkotun teki gibi.' },
+          { yer: 'masa', ad: 'Çuhanın kenarı', t: 'Vahap’ın oturduğu yerde çuhaya tırnakla açılmış ince bir çentik. Kart köşeleri tam buraya sürtünüyor.' },
+          { yer: 'abajur', ad: 'Abajurun altı', t: 'Kül tablası dolmuş. Her kaybedişte bir sigara, hepsi yarısında söndürülmüş. Bu adam sigara içmiyor, sigara yakıyor.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Beykoz’un ışıkları. Bir vapur düdüğünü çalıyor. Seni çağırmıyor.' },
+          { yer: 'sandalye', ad: 'Boş sandalye', bos: true, t: 'Üçüncü sandalye hâlâ boş, hâlâ masaya özenle yanaştırılmış. Bir sandalye bu kadar sabırlı olur mu?' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının desenleri kare kare. Kumarbazın halısı; her karesinde bir el kaybedilmiş.' }],
+        sonucMetni: { tamam: 'Bir eldiven, bir çentik, yarım sigaralar. Bu oda bir oyun için hazırlanmış. Senin oyunun değil.', eksik: 'Merdivende Vahap’ın ayak sesleri. Masaya dönüyorsun, gözün hâlâ perdede.' } },
+      choices: [
+        { t: 'Odayı okudun.', to: 'g3nev', sonuc: 'tamam', adim: 'y3_masa.oda' },
+        { t: 'Masaya döndün.', to: 'g3nev' }] },
+
+    // Uzun, karşılıklı konuşma: pencerede Nevzat.
+    g3nev: { set: 'gazino_ust', mood: 'gece', on: ['nevzat84'], tepki: [
+      { satir: 3, secenekler: [{ t: '(gül)', y: 1, ifade: 'kahkaha', cevap: 'Gülün gülün. Sizin babanız gülmezdi.' }, { t: '(sigarayı reddet)', y: 0 }, { t: 'Simitçiye yalı yok.', y: -1, ifade: 'kizgin', cevap: 'Görürüz Cevdet Bey. Simitçiler sabırlıdır.' }] }],
+      lines: [
+      [N, 'Pencerenin önüne geçiyorsun. Nevzat bir sigara uzatıyor; almıyorsun. O da yakmıyor, parmaklarında çeviriyor.'],
+      ['nevzat84', 'Güzel gece. Boğaz böyle gecelerde kimseye ait değildir. Ertesi sabah yine birinin olur.'],
+      [N, '“Simitçi çocuk hâlâ iskeleye mi bakıyor?” diyorsun.'],
+      ['nevzat84', 'Simitçi çocuk büyüdü. Artık simit almıyor, fırın alıyor.'],
+      [N, '“Bu gece neden kaybediyorsun Nevzat?” diyorsun. “Sen kaybetmeyi sevmezsin.”'],
+      ['nevzat84', 'Kim söyledi kaybettiğimi? Fişler gider gelir. Ben fişlere bakmam, insanlara bakarım.'],
+      [N, '“Ne görüyorsun bana bakınca?”'],
+      ['nevzat84', 'Kazandıkça korkan bir adam. İyi kumarbazlar kazanırken korkar. Siz iyi bir kumarbazsınız Cevdet Bey. Ne yazık.'],
+      [N, 'Aşağıda orkestra susuyor. Bir kadın kahkahası, bir kadeh şıngırtısı, sonra yine tango.'],
+      ['nevzat84', 'Bazı geceler insanı kendi eli kazandırmaz. Başka bir el kazandırır. Hiç düşündünüz mü?'],
+      [N, '“Hangi el?” diyorsun. Sesin istediğinden yüksek çıkıyor.'],
+      ['nevzat84', 'Bilmem. Ben yalnızca masaya otururum. Masayı başkaları kurar.'],
+      [N, 'Nevzat sigarayı pencereden atıyor, yakmadan. Sigara karanlıkta düşüyor, Boğaz’a kadar gidemiyor. Sana dönüyor.']],
+      ipucu: 'Nevzat soruya soruyla cevap verir. Ama sorduğun şey ona bir şey söyler.',
+      choices: [
+        { t: '“O iskeleye bir gün gelirsen, ben seni kovmam. Simit alırım.”', to: 'g3nev2', set: 'g3_iskele' },
+        { t: '“Üçüncü sandalye kimin Nevzat?”', to: 'g3nev2', set: 'g3_sandalye', adim: 'y3_masa.sandalye' },
+        { t: 'Bir şey deme. Masaya dön.', to: 'g3nev2', set: 'g3_sus' }] },
+
+    g3nev2: { set: 'gazino_ust', mood: 'gece', on: ['nevzat84'], lines: [
+      ['nevzat84', 'Simit mi? Siz benden simit mi alacaksınız? Bu gecenin en güzel blöfü bu oldu Cevdet Bey.', 'g3_iskele'],
+      [N, 'Nevzat gülüyor. Bu sefer gerçekten. Sonra gülmeyi bırakıyor; sanki gülmek ona bir şeyi hatırlatmış.', 'g3_iskele'],
+      ['nevzat84', 'Bir dostun. Sözünü tutan birinin. Ya kendisi gelir ya bir şey gönderir. Bu gece bir şey gönderdi.', 'g3_sandalye'],
+      [N, 'Eli göğüs cebine gidiyor, orada bir kâğıdı yokluyor, bırakıyor. Ne gönderildiğini sormana fırsat vermiyor.', 'g3_sandalye'],
+      [N, 'Masaya dönüyorsun. Nevzat pencerede bir süre daha kalıyor; arkasından bakınca omuzları kırk yaşından yaşlı.', 'g3_sus'],
+      [N, 'Merdivende Vahap’ın ayak sesleri. Elinde mühürlü yeni bir deste. Oyun yeniden başlıyor.']],
+      next: 'g4' },
     // ---------- Bugün: hastane sabahı ----------
     c1: { set: 'hastane', bolum: 'Bölüm 3 · Dedenin Defteri', mood: 'safak', on: ['doktor'], lines: [
       [N, 'Doktorun ilk kelimesi koridorda asılı kalıyor: “Maalesef.” Nefesini tuttuğunu fark etmiyorsun bile.'],
@@ -92,6 +191,7 @@ export const bolum3 = {
       [N, 'Nevzat’ın kâğıdını yırttığın elin hâlâ mürekkep lekeli ve o gülümseme gözünün önünden gitmiyor; kızmasından çok daha kötüydü.', 'nevzat_red'],
       ['cevdet', 'Bu defteri kimse okumasın diye yazıyorum. Unutmayayım diye yazıyorum. İkisi birden olmaz, biliyorum.'],
       ['cevdet', '19 Eylül. Kumkapı’dan yine adam geldi. Bahçe kapısında bekledi. Rıfat onu yolladı. Rıfat bir şey sormadı. Rıfat hiç sormaz; ben de bu yüzden ona hiçbir şey anlatmak zorunda kalmam.'],
+      [N, 'Sayfanın kenarında bir kahve halkası. Dedenin el yazısı burada sıklaşıyor, harfler birbirine yaslanıyor.'],
       ['cevdet', '20 Eylül. Nevzat Arslan’dan haber. Yarın gece, Tarabya. Tek masa, iki oyuncu. Kim ayarladı, bilmiyorum. Sormadım. Masa kurulmuşsa oturulur.'],
       ['cevdet', '21 Eylül 1984. Bu gece masaya oturacağım. Bu sefer son. Her sefer son.'],
       [N, 'Dedenin yazısı sıkışık ve sağa yatık; satırlar sayfanın sonuna doğru hızlanıyor, kelimeler birbirine değiyor.'],
@@ -100,7 +200,7 @@ export const bolum3 = {
       [N, 'İlk sayfalar sıradan: hava durumu, vapur tarifesi, bahçeye dikilen manolya, üstü çizilip büyütülen borç rakamları. Sonra boş bir sayfa. Sonra o gece.'],
       [N, 'Okudukça koridorun sesi çekiliyor; hemşire bankosu, floresan, otomatik kapı birbiri ardına siliniyor.'],
       [N, 'Artık torun değilsin. Kırk iki yıl önce, bir eylül akşamı, kırk beş yaşındaki Cevdet Karahanlı’sın, yani deden. Kasanın önündesin, parmakların çarkta.']],
-      next: 'y1' },
+      next: 'g3kenan' },
 
     // ---------- 1984: yalı ----------
     y1: { set: 'yali', bolum: 'Eylül 1984 · Karahanlı Yalısı · Akşam', mood: 'gece', on: [], lines: [
@@ -249,9 +349,9 @@ export const bolum3 = {
       [N, 'Vahap desteyi toplamak için uzanıyor ve uzun parmakları yine aynı yerde, başparmağı yine destenin köşesinde.']],
       ipucu: 'Gördüğünü söylersen masadaki herkes bilir. Susarsan bu gece yalnız sen bilirsin. Bir de bakmadığın biri var.',
       choices: [
-        { t: 'Eli masaya vur: “Desteyi değiştirin. Mühürlüsünü ben açacağım.”', to: 'g3', set: 'hile_gordu', toast: 'Vahap’ın elleri bir an havada kaldı.' },
+        { t: 'Eli masaya vur: “Desteyi değiştirin. Mühürlüsünü ben açacağım.”', to: 'g3', set: 'hile_gordu', adim: 'y3_masa.hile', toast: 'Vahap’ın elleri bir an havada kaldı.' },
         { t: 'Sus ve oyna. Kartlar senden yanaysa sana ne?', to: 'g3', set: 'hile_sustu', toast: 'Fiş yığının büyümeye devam etti.' },
-        { t: 'Kartlara değil, Nevzat’a bak. Kaybeden adam neden gülümsüyor?', to: 'g3', set: 'nevzat_izledi', toast: 'Nevzat’ın gözleri bir kez daha üçüncü sandalyeye kaydı.' }] },
+        { t: 'Kartlara değil, Nevzat’a bak. Kaybeden adam neden gülümsüyor?', to: 'g3', set: 'nevzat_izledi', adim: 'y3_masa.hile', toast: 'Nevzat’ın gözleri bir kez daha üçüncü sandalyeye kaydı.' }] },
 
     g3: { set: 'gazino_ust', on: ['nevzat84', 'krupiye'], lines: [
       [N, 'Oda susuyor; aşağıdaki orkestra bile bir an susmuş gibi. Vahap Nevzat’a bakıyor, Nevzat omuz silkiyor.', 'hile_gordu'],
@@ -320,7 +420,7 @@ export const bolum3 = {
       [N, 'Masayı toplamaya gelen garson seni görünce duruyor, sonra fincanı alıp fazla hızlı bir şekilde mutfağa götürüyor.'],
       [N, 'Geri dönüyorsun. Kapıyı açmadan önce içeriden Nevzat’ın alçak sesle konuştuğunu duyuyorsun; kime, Vahap’a mı? Kapıyı itiyorsun.'],
       [N, 'Nevzat yalnız, Vahap köşede desteleri sayıyor. Nevzat gülümseyerek “Kendi kendime konuşurum Cevdet Bey. Yaşlanıyorum” diyor; kırk yaşında.']],
-      next: 'g4' },
+      next: 'g3ara' },
 
     g4: { set: 'gazino_ust', bolum: 'Tarabya · Gece 02.10', mood: 'gergin', on: ['nevzat84', 'krupiye'], lines: [
       [N, 'Yeniden masadasın, saat ikiyi on geçiyor ve önündeki fişler bütün borçlarını fazlasıyla kapatmaya yetiyor.'],
@@ -392,10 +492,11 @@ export const bolum3 = {
       [N, 'İkinci nüshanın alt kısmı biraz uzun; imza yerinin altında üç parmak boşluk var ve birinci nüshada bu boşluk yoktu.'],
       [N, 'Vahap kalemi uzatmış bekliyor ve ucundan bir damla mürekkep düşmek üzere. Akşam Müzeyyen’in kaleminden halıya düşen damla geliyor aklına.'],
       [N, 'Ya da vardı da sen mi görmedin?']],
+      sure: 8,
       ipucu: 'İmzanın altında kalan boşluk bir gün dolabilir. Kimin elinde dolacağı, şimdi ne yaptığına bağlı.',
       choices: [
-        { t: 'İmzayı at ve boşluğa çapraz bir çizgi çek. Bastırarak.', to: 'g7', set: 'senet_cizdi', toast: 'Vahap çizgiye baktı. Bir şey demedi.' },
-        { t: 'Bakma. İmzala ve kalk. Bu odada bir dakika daha duramazsın.', to: 'g7', set: 'senet_bos', toast: 'İmzanın altındaki boşluk boş kaldı.' }] },
+        { t: 'İmzayı at ve boşluğa çapraz bir çizgi çek. Bastırarak.', to: 'g7', set: 'senet_cizdi', adim: 'y3_masa.senet', toast: 'Vahap çizgiye baktı. Bir şey demedi.' },
+        { t: 'Bakma. İmzala ve kalk. Bu odada bir dakika daha duramazsın.', to: 'g7', set: 'senet_bos', varsayilan: true, toast: 'İmzanın altındaki boşluk boş kaldı.' }] },
 
     g7: { set: 'gazino_ust', mood: 'gergin', on: ['nevzat84', 'krupiye'], lines: [
       [N, 'Çizgiyi kâğıdı yırtacak kadar bastırarak çekiyorsun. Nevzat pencereden dönmüyor ama camdaki yansımasında kaşları kalkıyor.', 'senet_cizdi'],
@@ -462,6 +563,7 @@ export const bolum3 = {
       [N, 'Sordum, ettim; kime, ne zaman? Yalıyı yarım saat önce kaybettin ve Rıfat Nevzat’ın ne isteyeceğini senden önce biliyor.'],
       ['rifat', 'Yalıyı ben geri alırım Beyim. Senedi ben öderim. Ama tapu benim adıma olacak. Siz o evde oturacaksınız. Hanımınız, oğlunuz, hepiniz. Kira yok. Hesap yok.'],
       ['rifat', 'Karşılığında tek bir şey istiyorum. Sessizlik.'],
+      [N, 'Rıfat şapkasını iki eliyle tutuyor. Tekne iskelenin taşına sürtünüyor, halat geriliyor.'],
       ['rifat', 'Hatice hiçbir zaman bilmeyecek. Kimin kızı olduğunu. Benim neyim olduğunu. Hiçbir zaman. Siz söylemeyeceksiniz; ben söylemeyeceğim.'],
       ['rifat', 'Bir de masalar susacak. Bir daha kart tutmayacaksınız. Tutarsanız tapu benim adıma ya, ben de sizi o evden çıkarırım. Allah şahidim olsun.'],
       [N, '“Neden?” diye soruyorsun ve sesin kendi kulağına yabancı geliyor. Rıfat bir süre denize bakıyor.'],
