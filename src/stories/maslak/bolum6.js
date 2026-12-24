@@ -17,11 +17,37 @@ import { N } from '../_ortak.js';
 //   ruya_ortak / secim_firat / secim_kafe      vapurda Deniz'le
 //   murat_kibar / murat_sinir / murat_kart     Cevdet Bey'in oğlu evi görmeye geliyor
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g6soguk; görev m6_duvar, yan m6_yan.
+//   f0'da Sarp 4. bölümdeki üçlü aramayı anar (g4_sarp_kopya / g4_nobet). g6sira (sıra): Kasım planı -> g6_plan_tam / g6_plan_karisik (f6 duvarı)
+//   g6yusuf: Eda kafenin telefonunu arar, Yusuf hoparlörde; oyuncu çoğunlukla susar, tepkiyle katılır.
+//   g6ara (ara): gece sokakta Deniz’in anahtarı -> g6_anahtar (f6 duvarı) / g6_cevdet_gece (Cevdet Bey pijamayla; f5'te anılır)
+//   f5 süreli karar (varsayılan murat_kibar). f6'da 5. bölümün g5_eda_finans’ı anılır.
 export const cast = {};
 
 export const bolum6 = {
-  start: 'f0',
+  start: 'g6soguk',
+  onceki: [
+    ['Fırat’ta kırk dakika. Selim Bey ilk defa konuştu, Pınar Hanım “süreci yürüteceğiz” dedi.'],
+    ['Annen iki burgu bileziği avucuna koydu. Aldın.', 'bilezik_al'],
+    ['Annen iki burgu bileziği uzattı. Geri verdin.', 'bilezik_ret'],
+    ['Annenin bileziklerini borç olarak aldın. Faiziyle.', 'bilezik_borc'],
+    ['Yusuf bir peçeteye yazdı: devir dört yüz elli bin. Altına: “ORTAK?”'],
+    ['Gece Sarp yazdı: “Hakan Bey Kasım kapanışında bir şey istiyor. Yapamam.”']],
+  gorevler: [
+    { id: 'm6_duvar', ad: 'Duvara bir not daha', alt: 'Sarp bir şey biliyor. Onu duvara asılabilecek bir şeye çevir.',
+      adimlar: [{ id: 'tablo', ad: 'Sarp’ın tablosunu al' }, { id: 'plan', ad: 'Kasım planını sırala' }, { id: 'eda', ad: 'Eda’yı kaybetme' }, { id: 'anahtar', ad: 'Gece eve girebil' }], gerek: 3,
+      odul: { set: 'm6_duvar', guven: { deniz: +1 }, not: 'Deniz duvarın ortasındaki boşluğa bir not yapıştırdı: “30 Kasım.”' } },
+    { id: 'm6_yan', ad: 'Kafede son gün', yan: true, alt: 'Nevzat Bey’in zarfı, Rıza Bey’in telefonu.',
+      adimlar: [{ id: 'nevzat', ad: 'Nevzat Bey’in masasına otur' }, { id: 'riza', ad: 'Rıza Bey’den süre al' }],
+      odul: { guven: { yusuf: +1 }, not: 'Askıda çay kavanozuna bir kâğıt daha düştü. Üstünde “N.” yazıyor.' } }],
   nodes: {
+    g6soguk: { set: 'ev', mood: 'gece', soguk: true, lines: [
+      [N, 'Turuncu bir yapışkan not duvara yapışıyor. Üstünde tek kelime: Fesih.'],
+      [N, 'Deniz bir ok çiziyor. Kalem kâğıttan taşıp Cevdet Bey’in duvarına geçiyor. Deniz duraksamıyor bile.'],
+      [N, '“Burada bir boşluk var” diyor, duvarın ortasını gösteriyor. “Bir şey eksik.”'],
+      [N, 'O boşluğu kravatsız bir adam dolduracak. Cuma, sabah yedi otuz iki.']],
+      next: 'f0' },
+
     f0: { set: 'kafe', bolum: 'Bölüm 6 · Sarp’ın İtirafı', on: ['sarp', 'yusuf'], lines: [
       [N, 'Cuma, sabah yedi otuz iki. Yusuf kepenği daha yeni kaldırmış. Kapının çanı çalıyor ve içeri Sarp giriyor. Kravatsız.'],
       [N, 'Sarp kravatsız. İki haftadır her gün kravatla gelen Sarp, bugün yakası açık, gözlerinin altı mor, saçı jöleyle değil, uykusuzlukla dik. Yusuf bir sana, bir ona bakıyor.'],
@@ -32,6 +58,8 @@ export const bolum6 = {
       [N, 'Sarp bardağı iki eliyle tutuyor. Elleri titriyor. LinkedIn’de “stres yönetiminin beş altın kuralı” diye bir yazı paylaşmıştı geçen ay. Altın kurallar bu sabah evde kalmış.'],
       ['sarp', 'Önce bir şey söylemem lazım. Yazdım ama yüz yüze söylemem lazım. Biliyordum. Bir hafta önceden. Hakan Bey bana terfi teklif ettiğinde “{ad} gidiyor” dedi. Sana söyleyebilirdim. Söylemedim.'],
       ['sarp', 'Söylemedim çünkü korktum. Annem öğretmen, babam yok. Bir de KYK borcum var. Kırk bin. Terfiyle iki yılda biter diye hesapladım. Senin işin üstüne bir borç hesabı yaptım. Bu kadar.'],
+      ['sarp', 'Cumartesi kopya al demiştin. Aldım. Bir flaş belleğe. Flaş bellek şu an çorabımın içinde. Eda’nın fikri.', 'g4_sarp_kopya'],
+      [N, 'Eda geçen pazartesiden beri Sarp’ın masasının önünden günde üç kere geçiyormuş. Sarp saymış. Göz kulak böyle oluyor.', 'g4_nobet'],
       [N, 'Sarp’ın kulakları kızarmıyor bu sefer. Kulakları beyaz. Utanç geçmiş, yerine yorgunluk gelmiş.'],
       ['sarp', 'Sonra sen o gün telefonda bana “O sayfayı silme, ne olduğunu sor kendine” dedin. Sordum. İki hafta sordum. Şimdi cevabı biliyorum. Ve keşke bilmeseydim.', 'sarp_uyar'],
       ['sarp', 'Sonra sen bana o sayfayı gizlemeyi öğrettin. Gizledim. Ama ben gizledikçe merak ettim. Gizlenen her şeye bakarsın, değil mi? Baktım.', 'iptal_sayfa_sil'],
@@ -60,7 +88,7 @@ export const bolum6 = {
       [N, 'Sarp’ın telefonu masanın ortasında. Ekranı açık. Bir ekran görüntüsü alsan, bu tablo senin olur. Ama bu tablonun Sarp’ın telefonundan çıktığı da belli olur. Ya da Sarp seni deniyor. Hakan Bey gönderdi. Bilemezsin.']],
       ipucu: 'Bir tablo bir kanıt olabilir, bir tuzak da. Sarp’ın gözlerine bakıp hangisi olduğuna karar vereceksin.',
       choices: [
-        { t: '“Bana gönder. Ekran görüntüsü. Şimdi.”', to: 'f1', set: 'sarp_guven', delil: 'prim' },
+        { t: '“Bana gönder. Ekran görüntüsü. Şimdi.”', to: 'f1', set: 'sarp_guven', delil: 'prim', adim: 'm6_duvar.tablo' },
         { t: '“Telefonunu ters çevir. Kayıtta mıyız Sarp?”', to: 'f1', set: 'sarp_supheli' },
         { t: '“Bunu bana değil, Netra’nın etik hattına gönder. Hollanda’ya.”', to: 'f1', set: 'sarp_etik' }] },
 
@@ -103,8 +131,8 @@ export const bolum6 = {
       [N, 'Eda altı yıl senin en yakın iş arkadaşındı. İki haftadır ofisteki gözün, kulağın, prim bordrosunun bekçisi. Şimdi Sarp geldi ve Eda kendini yedek oyuncu gibi hissediyor.']],
       ipucu: 'Eda’nın kıskançlığı geçer. Ama ona neyi anlattığın, bir gün masada kimin yanında oturacağını belirler.',
       choices: [
-        { t: '“Eda, akşam anlatacağım. Hepsini. Sarp değişti. Sen benim tarafımdasın, o da artık.”', to: 'f2b', set: 'eda_acikla', guven: { eda: +1 } },
-        { t: '“Sarp’a güvenmeli miyim sence? Sen ne biliyorsun?” Eda’yı dinle.', to: 'f2b', set: 'eda_test' },
+        { t: '“Eda, akşam anlatacağım. Hepsini. Sarp değişti. Sen benim tarafımdasın, o da artık.”', to: 'f2b', set: 'eda_acikla', guven: { eda: +1 }, adim: 'm6_duvar.eda' },
+        { t: '“Sarp’a güvenmeli miyim sence? Sen ne biliyorsun?” Eda’yı dinle.', to: 'f2b', set: 'eda_test', adim: 'm6_duvar.eda' },
         { t: '“Eda, şu an konuşamam.” Kapat.', to: 'f2b', set: 'eda_kapat', guven: { eda: -1 } }] },
 
     f2b: { set: 'sokak', lines: [
@@ -123,7 +151,7 @@ export const bolum6 = {
       [N, 'Telefonun titriyor. SMS. İŞKUR. “İşsizlik ödeneğiniz hesabınıza yatırılmıştır.” Bir rakam. Küçük bir rakam. Ama Hakan Bey’in arabasının bir lastiğinden fazla. Bu da bir şey.', 'iskur'],
       [N, 'Telefonun titriyor. SMS. Banka. “Kart borcunuza ait gecikme faizi...” Okumadan siliyorsun. Okumasan da biliyorsun. Asgari ödedin, faiz işliyor. Hakan Bey’in arabası gibi. Durmadan.', 'asgari'],
       [N, 'Kafeye dönüyorsun. Kapının çanı. İçeri girmeden önce bir kere arkana bakıyorsun. Kristal Kule. Yirmi üçüncü kat. Bir pencerede biri el sallıyor. Eda. Kızgın ama el sallıyor.']],
-      next: 'f3' },
+      next: 'g6sira' },
 
     f3: { set: 'kafe', on: ['yusuf'], lines: [
       [N, 'Kafeye dönüyorsun. Nevzat Bey köşede. Ama bugün gazetesi yok. Önünde bir zarf var. Takım elbisesi aynı, gri, ama kravatı yok. Kravatı katlanmış, zarfın yanında.'],
@@ -133,7 +161,7 @@ export const bolum6 = {
       [N, 'Cebinde Tülin Hanım’ın verdiği kartvizit var. Mali müşavir. Netra’dan çıkanlar birbirini bulur. Belki Nevzat Bey’in de birine ihtiyacı var. Ya da belki hiç kimsenin hiçbir şeye karışmaması lazım.']],
       ipucu: 'Bir başkasının sırrına dokunmak, kendi sırrını hatırlamaktır. Yusuf bu kafede neye karışıp neye karışmadığını iyi bilir.',
       choices: [
-        { t: 'Nevzat Bey’in masasına otur. “Söyleyin. Bu akşam. Ben söyledim, iyi geldi.”', to: 'f3b', set: 'nevzat_yardim', guven: { yusuf: +1 } },
+        { t: 'Nevzat Bey’in masasına otur. “Söyleyin. Bu akşam. Ben söyledim, iyi geldi.”', to: 'f3b', set: 'nevzat_yardim', guven: { yusuf: +1 }, adim: 'm6_yan.nevzat' },
         { t: 'Karışma. Yusuf’a bir çay ısmarla Nevzat Bey için. Askıda.', to: 'f3b', set: 'nevzat_karisma' }] },
 
     f3b: { set: 'kafe', on: ['yusuf'], lines: [
@@ -154,8 +182,8 @@ export const bolum6 = {
       [N, '“Alo?” diyor Rıza Bey. “Kimsin sen? Yusuf’un ortağı mısın? Paran var mı? Yoksa sen de Yusuf gibi hayal mi satıyorsun?”']],
       ipucu: 'Bir dayıyla telefonda konuşulan şey bir sözleşme değil. Ama Yusuf’un yüzü sözleşmeden daha ağır.',
       choices: [
-        { t: '“Rıza Bey, bana iki hafta verin. Arabuluculuğum bitsin, konuşalım.”', to: 'f4', set: 'kafe_bekle', guven: { yusuf: +1 } },
-        { t: '“Rakamları konuşalım. Ciro, kira, borç. Excel’e dökeceğim.”', to: 'f4', set: 'kafe_rakam', guven: { yusuf: +1 } },
+        { t: '“Rıza Bey, bana iki hafta verin. Arabuluculuğum bitsin, konuşalım.”', to: 'f4', set: 'kafe_bekle', guven: { yusuf: +1 }, adim: 'm6_yan.riza' },
+        { t: '“Rakamları konuşalım. Ciro, kira, borç. Excel’e dökeceğim.”', to: 'f4', set: 'kafe_rakam', guven: { yusuf: +1 }, adim: 'm6_yan.riza' },
         { t: '“Rıza Bey, ben ortak değilim. Yusuf’a şans verin sadece.”', to: 'f4', set: 'kafe_hayir' }] },
 
     f4: { set: 'vapur', mood: 'gece', on: ['deniz'], lines: [
@@ -194,11 +222,90 @@ export const bolum6 = {
       [N, 'Deniz’in elinde balık ekmeğin yağlı kâğıdı. Kâğıdı katlıyor, katlıyor, küçük bir kare yapıyor. Nermin Hanım’ın nane şekeri kâğıdı gibi. Herkes bu şehirde düşünürken kâğıt katlıyor.'],
       [N, 'Yanınızdan bir sokak müzisyeni geçiyor, akordeonla. Bir şarkı çalıyor. Hangi şarkı olduğunu bilmiyorsun. Deniz biliyor. Mırıldanıyor. Sana da öğretmeye çalışıyor. Yanlış söylüyorsun. Deniz gülüyor.'],
       [N, 'Eve yürüyorsunuz. Bahariye’den. Vitrinlerde yılbaşı süsleri başlamış. Kasımın sonu. Bir dükkânın camında “Yeni yıl, yeni sen!” yazıyor. Yeni sen. Eski sen iki hafta önce bir kutuyla Maslak’tan çıktı.']],
+      next: 'g6ara' },
+
+    // Mini oyun (sıra): Sarp’ın anlattığı Kasım planı, kapının önünde, unutmadan.
+    g6sira: { set: 'kafe', lines: [
+      [N, 'Kapının önünde, çanın altında duruyorsun. Sarp’ın anlattıkları bir saat sonra birbirine karışacak. Telefonun not defterini açıyorsun.'],
+      [N, 'Hakan Bey’in planı bir saat gibi. Dişlilerden biri yerinde değilse hiçbiri dönmez.']],
+      ipucu: 'Önce sisteme girilir, sonra yıl kapanır, sonra prim hesaplanır. İptal ancak prim yazıldıktan sonra gelir.',
+      oyun: { tur: 'sira', soru: 'Sarp’ın anlattığı Kasım planını sırala. İlk adımdan başla.', hata: 2,
+        kartlar: ['27-30 Kasım: altmış sözleşme Sarp’ın adıyla sisteme', '30 Kasım: mali yıl kapanır', 'Yıllık prim brüt rakamdan hesaplanır', 'Aralığın ilk haftası: “müşteri vazgeçti”'],
+        sonucMetni: { dogru: 'Dört satır. Bir saatin dişlileri gibi. Biri ötekini çeviriyor.', yanlis: 'İptaller kapanıştan önceye düştü. Öyle olsa Hakan Bey’in planı çalışmazdı. Ama senin notun da çalışmıyor.' } },
+      choices: [
+        { t: 'Kasım planını sırasıyla yazdın.', to: 'g6sira_iyi', sonuc: 'dogru', set: 'g6_plan_tam', adim: 'm6_duvar.plan' },
+        { t: 'Plan kafanda karıştı.', to: 'g6sira_kotu', set: 'g6_plan_karisik' }] },
+
+    g6sira_iyi: { set: 'kafe', lines: [
+      [N, 'Dört satır. Altına bir satır daha ekliyorsun: “Geçen yıl da aynısı. Elli iki giriş, kırk dokuz iptal.” Not artık bir dosya gibi duruyor.'],
+      [N, 'Notu kimseye göndermiyorsun. Telefonda kalıyor, kilitli. Bazı notlar bir kişide durunca güvende.']],
+      next: 'g6yusuf' },
+
+    g6sira_kotu: { set: 'kafe', lines: [
+      [N, 'Notu okuyorsun: iptal, sonra kapanış, sonra prim. Böyle olsa Hakan Bey zarar ederdi. Hakan Bey hiç zarar etmez.'],
+      [N, 'Düzeltmeye kalkıyorsun, kapı açılıyor, biri çıkıyor, çan çalıyor. Not yarım kalıyor. Sonra bakarsın.']],
+      next: 'g6yusuf' },
+
+    // Eda kafenin telefonunu arar; Yusuf hoparlöre alır. Oyuncu çoğunlukla susar, tepkiyle katılır.
+    g6yusuf: { set: 'kafe', on: ['yusuf'], lines: [
+      [N, 'İçeride Yusuf süt köpürtüyor. Kafenin sabit telefonu çalıyor. Yusuf ahizeyi omzuyla kulağına sıkıştırmaya çalışıyor, sonra vazgeçip hoparlöre basıyor.'],
+      ['eda', 'Sıfırıncı Kat mı? Ben Eda. Vanilyalı. O orada mı?'],
+      ['yusuf', 'Kim? Hocam mı? Burada. Karşımda. Sizi duyuyor.'],
+      ['eda', 'Duymasın. Yani duysun ama cevap vermesin. Yusuf, bana bak. Sarp sabah ne içti?'],
+      ['yusuf', 'Bir şey sipariş etmedi. Ben yine de çay koydum. Bir dikişte yarısını içti, dili yandı, sesini çıkarmadı.'],
+      ['eda', 'Sesini çıkarmadı mı? Sarp ofiste kahvesi ılıksa İK’ya mail atar. Dili yanıp susuyorsa bir şey var.'],
+      [N, 'Yusuf sana bakıp kaşlarını kaldırıyor. Sen omuz silkiyorsun. Hattın öbür ucunda Eda’nın klavyesi tıkırdıyor. Bir yandan yazıyor, bir yandan sorguluyor.'],
+      ['yusuf', 'Eda, bu soruları niye bana soruyorsun? Kendisi burada.'],
+      ['eda', 'Çünkü ona sorarsam doğruyu söyler, ben de kızarım. Sana sorarsam sen de doğruyu söylersin ama sana kızamam.'],
+      ['yusuf', 'Bu mantık nerede öğretiliyor? Ben de öğrenmek istiyorum.'],
+      ['eda', 'Finansta. Altı yıl. Neyse. Vanilya şişesi duruyor mu?'],
+      ['yusuf', 'Duruyor.'],
+      [N, 'Eda bir süre bir şey demiyor. Sonra sesi alçalıyor. Hoparlörden gelen ses yine de bütün kafeye yayılıyor, köşedeki adam bile başını kaldırıyor.'],
+      ['eda', 'Ona söyle. Akşam şarabı ben getiriyorum. O da börek alsın. Yapamaz, alsın.', 'eda_acikla'],
+      ['eda', 'Ona söyle. Kızgınım. Ama gitmiyorum. Bunu da söyle. Önce kızgınlığı söyle.', 'eda_kapat'],
+      ['eda', 'Ona söyle. Sarp’ı izliyorum. Bir şey görürsem yazarım. Sarp’a da söyleme, izlediğimi.', 'eda_test'],
+      [N, 'Hat kapanıyor. Yusuf ahizeyi yerine koyuyor. Köpürttüğü süt sönmüş. “Hocam” diyor, “sizin ofiste herkes böyle mi konuşur?”']],
+      tepki: [
+        { satir: 2, secenekler: [{ t: '(el salla)', y: 1, ifade: 'gulumse', cevap: 'El sallıyor Eda. Görüntülü değil ama.' }, { t: '(sus)', y: 0 }, { t: '(başını salla: yok de)', y: -1, cevap: 'Hocam, yalan söyletme bana.' }] },
+        { satir: 9, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme hocam, ciddiyim.' }, { t: '(omuz silk)', y: 0 }, { t: 'Öğrenme.', y: -1, cevap: 'Geç kaldın hocam, öğrendim bile.' }] }],
+      next: 'f3' },
+
+    // Mini oyun (ara): gece, apartmanın önü; Deniz’in anahtarı yok.
+    g6ara: { set: 'sokak', mood: 'gece', on: ['deniz'], lines: [
+      [N, 'Hasanpaşa. Apartmanın önü. Deniz çantasını karıştırıyor. Sonra ceplerini. Sonra senin ceplerini.'],
+      ['deniz', 'Anahtar yok. Balık ekmekçide peçete ararken çıkardım. Orada mı kaldı? Yok, burada düştü. Eminim burada.'],
+      [N, 'Saat on bir. Sokak lambası titriyor. Cevdet Bey’in ışığı yanıyor. Onu bu saatte aramak, kira pazarlığını baştan kaybetmek demek.']],
+      ipucu: 'Bir anahtar düştüğü yerde değil, yuvarlandığı yerde bulunur. Rögar kapağına bakmak cesaret ister, umut değil.',
+      oyun: { tur: 'ara', soru: 'Deniz’in anahtarı bu sokakta bir yerde. Bul.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'araba', ad: 'Brandalı araba', t: 'Arabanın tekerleğinin dibinde bir anahtarlık. Ucunda minicik plastik bir kaktüs. Bütçe’nin ikizi. Deniz’in.' },
+          { yer: 'golge', ad: 'Duvarın gölgesi', t: 'Gölgede bir kedi. Ağzında Deniz’in eldiveni. Kedi bırakmıyor, sen çekiyorsun, kedi bırakıyor. Kazandın.' },
+          { yer: 'rogar', ad: 'Rögar kapağı', bos: true, t: 'Rögar kapağı. Anahtar buraya düştüyse artık belediyenin anahtarı.' },
+          { yer: 'pencere', ad: 'Karşı pencere', bos: true, t: 'Karşı pencerede bir teyze. “Kaybettiniz mi?” diye fısıldıyor. “Ben de kaybetmiştim. Otuz yıl oldu, bulamadım.” Neyi, söylemiyor.' },
+          { yer: 'kaldirim', ad: 'Kaldırım', bos: true, t: 'Kaldırımda bir şişe kapağı. Anahtar gibi parlıyor. Anahtar değil.' }],
+        sonucMetni: { tamam: 'Deniz anahtarlığı havaya kaldırıyor. Kaktüs sallanıyor. “Bütçe kurtardı” diyor.', eksik: 'Sokak bitti, umut bitti. Cevdet Bey’in ışığı hâlâ yanıyor.' } },
+      choices: [
+        { t: 'Anahtarı buldun.', to: 'g6ara_iyi', sonuc: 'tamam', set: 'g6_anahtar', adim: 'm6_duvar.anahtar' },
+        { t: 'Anahtar yok. Cevdet Bey’in zilini çalıyorsun.', to: 'g6ara_kotu', set: 'g6_cevdet_gece' }] },
+
+    g6ara_iyi: { set: 'sokak', mood: 'gece', on: ['deniz'], lines: [
+      ['deniz', 'Bütçe’nin ikizi kurtardı. Bunu da duvara yazacağım. Delil değil ama moral.'],
+      [N, 'Merdivenleri sessizce çıkıyorsunuz. Cevdet Bey’in kapısının önünden geçerken Deniz parmak uçlarına kalkıyor. Sen de. İki hırsız gibi, kendi evinize.']],
+      next: 'f5' },
+
+    g6ara_kotu: { set: 'apartman', mood: 'gece', on: ['deniz', 'cevdet'], lines: [
+      [N, 'Cevdet Bey kapıyı pijamayla açıyor. Çizgili. Üstünde bir hırka. Elinde yedek anahtar, sanki zilden önce hazırlamış.'],
+      ['cevdet', 'Uyumuyordum zaten. Murat’ın düğün listesine bakıyordum. Yüz seksen kişi. Yüz sekseni ben nereden tanıyorum?'],
+      ['deniz', 'Çok özür dileriz Cevdet Bey. Anahtarı balık ekmekçide...'],
+      ['cevdet', 'Balık ekmek. Turşu suyu da içtiniz. Kokusundan belli. Al. Yarın getirirsin.'],
+      [N, 'Anahtarı alırken Cevdet Bey bir an elini tutuyor. “Yarın sabah bir uğrayacağım” diyor. “Murat’la.” Sonra kapıyı yavaşça kapatıyor.']],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Yarısı Murat’ın kayınpederinin akrabası.' }, { t: '(özür dile)', y: 0 }, { t: 'Geç oldu ama.', y: -1, ifade: 'saskin', cevap: 'Geç oldu. Ama zili çalan sizsiniz.' }] }],
       next: 'f5' },
 
     f5: { set: 'ev', on: ['deniz', 'cevdet'], lines: [
       [N, 'Cumartesi sabahı. Kapı zili. Saat on. Cevdet Bey. Arkasında iki kişi. Bir genç adam, otuz yaşlarında, Cevdet Bey’in genç hâli. Bir de bir genç kadın, elinde bir metre.'],
       ['cevdet', 'Kusura bakma, haber vermeden. Murat ile nişanlısı. Evi görmek istediler. Sadece bakacaklar. Bir şey değil.'],
+      [N, 'Cevdet Bey sana bakıp bir an gözünü kırpıyor. Dün geceki pijamayı, yedek anahtarı Murat’a hiç anlatmamış belli.', 'g6_cevdet_gece'],
       [N, 'Cevdet Bey sulama kabı yerine bu sefer bir paket getirmiş. Pastaneden. Kurabiye. Kötü haberi tatlıyla getirmek öğretmen alışkanlığı. Karne gününde de öyle yapardı herhalde.'],
       [N, 'Murat elini sıkıyor. Nişanlısı metreyi açıyor. Salona giriyor. Duvarı ölçüyor. Senin duvarını. Deniz pijamayla kapıda, kahve bardağı elinde. İkinci kez bir kahve bardağıyla travma yaşıyor.'],
       [N, 'Nişanlı kız ölçüyor ve not alıyor. “Buraya bir konsol” diyor Murat’a. “Şuraya da büyük bir ayna.” Deniz bunu duyuyor. Deniz’in yüzünde bir iç mimarın acısı. Kendi salonunda başkasının konsolu.'],
@@ -209,9 +316,10 @@ export const bolum6 = {
       [N, 'Murat babasına bir şey fısıldıyor. Cevdet Bey başını sallıyor. Kimse ne dediğini duymuyor. Ama Murat’ın yüzü mahcup. Belki “baba, ayıp” dedi. Belki “baba, güzel ev” dedi. İkisi de aynı yüzü yapar.'],
       [N, 'Pencerenin kenarında Bütçe. Nişanlı kız kaktüsü görüyor, “ay ne şirin” diyor, dokunmaya uzanıyor. Bütçe ikinci kez birini savunuyor. Kız elini çekiyor, “ay” diyor.'],
       [N, 'Murat sana bakıyor. Mahcup. Babasının yanında bir şey diyemiyor. Nişanlısı bir şey diyor ama. “Siz ne zaman çıkıyorsunuz?” Doğrudan. Metre hâlâ elinde.']],
+      sure: 9,
       ipucu: 'Bir ev bir sözleşmeden daha fazlasıdır. Ama kibar olmak da bir sözleşme imzalamak değildir.',
       choices: [
-        { t: 'Kibar ol. “Daha konuşmadık. Ama hayırlı olsun. Kahve?”', to: 'f6', set: 'murat_kibar' },
+        { t: 'Kibar ol. “Daha konuşmadık. Ama hayırlı olsun. Kahve?”', to: 'f6', set: 'murat_kibar', varsayilan: true },
         { t: '“Kira sözleşmemiz eylüle kadar. Şimdilik bir yere çıkmıyoruz.”', to: 'f6', set: 'murat_sinir' },
         { t: 'Deniz’i göster: “O iç mimar. Kartını alın, konsolu o çizsin.”', to: 'f6', set: 'murat_kart', guven: { deniz: +1 } }] },
 
@@ -235,6 +343,10 @@ export const bolum6 = {
       [N, 'Dördüncü not: “İptal listesi. 41’in 38’i.” Deniz rakamları büyük yazıyor. “Bu çok iyi” diyor. “Bu rakam kendi kendine konuşuyor.”', 'delil_iptal'],
       [N, 'Beşinci not: “Prim tablosu. Brüt. İptaller düşülmemiş.” Pembe. Deniz pembeyi en önemli şeylere ayırır. Duvarın en üstüne yapıştırıyor.', 'delil_prim'],
       [N, 'Altıncı not: “Vapur. 24 dakika.” Deniz bunu yazarken duruyor. “Dinletmeyecek misin?” diyor. “Nermin Hanım yasakladı” diyorsun. Deniz notu yine de yapıştırıyor. “Yasak olan şey duvarda durabilir.”', 'delil_kayit'],
+      [N, 'Bir not daha: “27-30 Kasım. Altmış sözleşme. Aralıkta iptal.” Cuma sabahı kafenin kapısında yazdığın sıra. Deniz onu duvarın ortasındaki boşluğa yapıştırıyor.', 'g6_plan_tam'],
+      [N, 'Sarp’ın planı için bir not yazmaya kalkıyorsun. Sıra kafanda karışık. Deniz kalemi uzatmış bekliyor. Duvarın ortasındaki boşluk boş kalıyor.', 'g6_plan_karisik'],
+      [N, 'Deniz köşeye yeşil bir not daha yapıştırıyor: “Bütçe’nin ikizi. Anahtar.” Delil değil, moral.', 'g6_anahtar'],
+      [N, 'Telefonun titriyor. Eda’dan bir dosya: “Sıfırıncı Kat finans taslak v1.xlsx.” Peçete büyümüş, Excel olmuş.', 'g5_eda_finans'],
       [N, 'Duvara bakıyorsunuz. Renkli kâğıtlar, oklar, bir gülen yüz. Bir dedektif dizisi gibi. Ama ortada bir ceset yok. Sadece bir kaktüs, bir avize ve bir adamın beyaz arabası.'],
       ['deniz', 'Biliyor musun, bu duvar güzel oldu. Bunu çerçeveletip asalım. Kazanırsak salona, kaybedersek tuvalete.'],
       [N, 'Gece on bir. Deniz uyuyor. Telefonunda Sarp’ın gönderdiği tablo. Prim matrahı. Brüt satış. İptaller düşülmemiş. Hakan Akın, en üstte.', 'delil_prim'],

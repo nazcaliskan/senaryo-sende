@@ -16,12 +16,37 @@ import { N } from '../_ortak.js';
 //   itiraf4 / koruma_bahane                    (Deniz bilmiyorsa) Deniz öğrenir; ikisi de deniz_bilir set eder
 //   hakan_anlat / hakan_gizle                  Deniz'e vapuru anlattın mı
 //   dugun_ertele / dugun_ayni / dugun_kucuk    düğün ve kapora kararı
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g4soguk; görev m4_vapur, yan m4_yan.
+//   g4ara (ara): Hakan Bey büfedeyken montu ve halı -> g4_iki_telefon (d8'de "H." mesajında anılır) / g4_yakalandi (d3'te Hakan anar)
+//   d3 süreli karar (varsayılan hakan_dusun). g4sira (sıra): vapuru not et -> g4_not_tam / g4_not_karisik (5. bölümde Nermin anar)
+//   g4sarp: Sarp ve Eda aynı hatta (üçlü arama) -> g4_sarp_kopya / g4_nobet / g4_kapat (6. bölümde Sarp anar)
 
 export const cast = {};
 
 export const bolum4 = {
-  start: 'd0',
+  start: 'g4soguk',
+  onceki: [
+    ['Avukat Nermin Tok’a her şeyi anlattın. “Sus payı alacaksan bari pahalı sus” dedi.', 'nermin_her_sey'],
+    ['Avukat Nermin Tok’a vekâlet verdin. Yarısını anlattın, yarısı sende kaldı.', 'nermin_az'],
+    ['Netra senin pozisyonunu “kaldırdı”, iki gün sonra aynı unvanla acil ilan açtı.'],
+    ['Deniz her şeyi biliyor. Bu sabah kapıda “kot giy” dedi.', 'deniz_bilir'],
+    ['Deniz hâlâ bilmiyor. Takım elbise dolapta, yalan cebinde.', '!deniz_bilir'],
+    ['Gece yarısı Hakan Bey aradı: “Cumartesi on, Beşiktaş iskelesi. Avukatlarla uğraşma.”']],
+  gorevler: [
+    { id: 'm4_vapur', ad: 'Vapurdan eli boş inme', alt: 'Yirmi dakika, bir eski patron, bir teklif. İnerken elinde bir şey olsun.',
+      adimlar: [{ id: 'kayit', ad: 'Konuşmayı kayda al' }, { id: 'mont', ad: 'Hakan Bey çay alırken etrafa bak' }, { id: 'not', ad: 'Vapuru sırasıyla not et' }, { id: 'deniz', ad: 'Deniz’e tehdidi anlat' }], gerek: 3,
+      odul: { set: 'm4_vapur', not: 'Nermin Hanım’ın dosyasına yeni bir sayfa açıldı. Başlığı tek harf: “H.”' } },
+    { id: 'm4_yan', ad: 'Cumartesi mesaisi', yan: true, alt: 'Sarp cumartesi ofiste. Eda da bir şekilde haberdar.',
+      adimlar: [{ id: 'hat', ad: 'Sarp’la Eda’yı aynı hatta tut' }, { id: 'kopya', ad: 'Sarp’a bir tavsiye ver' }],
+      odul: { guven: { eda: +1 }, not: 'Eda pazartesi Sarp’ın masasının önünden üç kere geçecek. Tesadüfen.' } }],
   nodes: {
+    g4soguk: { set: 'vapur', soguk: true, lines: [
+      [N, 'Kâğıt bir çay bardağı iki parmağın arasında dönüyor. Vapurun motoru ahşap sıraları titretiyor.'],
+      [N, 'Karşındaki adam kot pantolon giymiş. Altı yıldır onu ilk defa kotla görüyorsun. Gülümsemiyor.'],
+      [N, '“Büyütürsen” diyor, “ben de büyütürüm.” Camın önünden bir martı geçiyor, kanadını bile oynatmadan.'],
+      [N, 'Bu cümleyi duymadan önce bir susamlı simit yiyeceksin. Cumartesi, sabah dokuz elli.']],
+      next: 'd0' },
+
     d0: { set: 'iskele', bolum: 'Bölüm 4 · Eski Patronla Vapur', lines: [
       [N, 'Cumartesi, dokuz elli. Beşiktaş iskelesi. Eski patronunla randevun var ve on dakika erken geldin. Altı yıllık refleks: Hakan Bey’e hiç geç kalınmaz.'],
       [N, 'Martılar simitçinin tepesinde tur atıyor. Vapur iskeleye yanaşıyor, halatlar atılıyor, bir görevli “Kadıköy! Kadıköy!” diye bağırıyor. Cumartesi sabahı İstanbul hep biraz tatil kokar.'],
@@ -36,9 +61,9 @@ export const bolum4 = {
       [N, 'İskelenin kalabalığında bir yüz arıyorsun. Gümüş saç, lacivert takım. Yok. Saat dokuz elli dört. Kırmızı yuvarlak ekranda bekliyor.']],
       ipucu: 'Bir kayıt, söylenen şeyi değiştirmez. Ama söylenen şeyin kime ait olduğunu bir gün hatırlatır.',
       choices: [
-        { t: 'Kırmızıya bas. Telefonu göğüs cebine koy.', to: 'd1', set: 'kayit_ac' },
+        { t: 'Kırmızıya bas. Telefonu göğüs cebine koy.', to: 'd1', set: 'kayit_ac', adim: 'm4_vapur.kayit' },
         { t: 'Kaydetme. Hakan Bey’in seviyesine inme.', to: 'd1', set: 'kayit_yok' },
-        { t: 'Önce Nermin Hanım’a yaz: “Hakan’la buluşuyorum. Kaydedeyim mi?”', to: 'd1', set: 'nermin_haber' }] },
+        { t: 'Önce Nermin Hanım’a yaz: “Hakan’la buluşuyorum. Kaydedeyim mi?”', to: 'd1', set: 'nermin_haber', adim: 'm4_vapur.kayit' }] },
 
     d1: { set: 'iskele', on: ['hakan'], lines: [
       [N, 'Kırmızıya basıyorsun. 00:01. 00:02. Telefonu göğüs cebine koyuyorsun, ekran içe dönük. Kalbin telefonun hemen arkasında atıyor. Kayıtta en çok o duyulacak.', 'kayit_ac'],
@@ -77,7 +102,7 @@ export const bolum4 = {
       ['hakan', 'Kızım da böyleydi. Şimdi on yedi. Bana sadece para lazım olunca gülüyor. Öyle işte. Hayat bir satış hunisi. Bebekken bedava, sonra her şeyin fiyatı var.'],
       [N, 'Hayat bir satış hunisi. Hakan Bey bunu bir sunumda da söylemişti, iki yıl önce. Slaytı sen hazırlamıştın. Huni görseli, renk geçişli. Hakan Bey şimdi o slaydı kendi hayatına uyguluyor.'],
       [N, 'Vapurun düdüğü uzun uzun çalıyor. Kalkıyoruz demek. Sen ve eski patronun, bir cumartesi sabahı, Boğaz’ın ortasına doğru.']],
-      next: 'd2' },
+      next: 'g4ara' },
 
     d2: { set: 'vapur', on: ['hakan'], lines: [
       ['hakan', 'Direkt. Bak, bunu severim. Altı yıl bunu sevdim sende. Direkt söyleyeceğim. Ama önce oturalım. Ayakta direkt konuşulmaz.', 'hakan_direkt'],
@@ -115,6 +140,7 @@ export const bolum4 = {
       [N, 'Vapur Haydarpaşa’nın önünden geçiyor. Hakan Bey camdan dışarı bakıyor, sonra sana dönüyor. Gülümseme gitmiş. Yüzünde başka bir şey var. Daha soğuk. Daha gerçek.'],
       ['hakan', 'Bak, sana bir şey söyleyeyim, açık açık. Bu iptal hikâyesini büyütmezsen referansın benden. Büyütürsen ben de büyütürüm.'],
       [N, 'Büyütürsen ben de büyütürüm. Ne büyütecek? Hakan Bey çay bardağını parmaklarıyla çeviriyor.'],
+      ['hakan', 'Az önce montuma bakıyordun. Ben de senin dosyana bakıyorum. Ödeştik, değil mi?', 'g4_yakalandi'],
       ['hakan', 'IT bana bir şey gösterdi. Pazartesi öğlen. Kişisel mail adresine giden bir dosya. Şirket verisi. Bu ne demek biliyor musun? Sadakat yükümlülüğünün ihlali. Haklı fesih. Kod yirmi dokuz.', 'dosya_mail'],
       ['hakan', 'Kod yirmi dokuz olursa ne tazminat kalır, ne işsizlik maaşı, ne referans. Ben bunu istemem. Ama Burcu ister. Hukuk ister. Ben aradayım. Anlıyor musun? Aradayım.', 'dosya_mail'],
       [N, 'Yirmi dokuz. Ahlak ve iyi niyet kurallarına aykırılık. Hırsızlık koduna en yakın kod. Midende bir şey düğümleniyor. O mail. O tek tık. Sunucu söylemişti.', 'dosya_mail'],
@@ -125,11 +151,103 @@ export const bolum4 = {
       [N, 'Vapurun içinde bir çocuk ağlıyor. Annesi susturmaya çalışıyor. Hakan Bey o tarafa bakmıyor bu sefer. Bebeklere bakma vakti geçti. Şimdi kapanış vakti.'],
       ['hakan', 'On altı Kasım. Teklif o güne kadar. Düşün. Benim için değil. Kendin için. Deniz için. Düğün için. Avize falan... Hepsi pahalı.'],
       [N, 'Avize. Deniz’in avizesini biliyor. Nereden? Sen anlatmadın. Deniz anlatmadı. Belki Burcu. Belki LinkedIn. Belki Hakan Bey herkesi Sarp’ın makroyu izlediği gibi izliyor.']],
+      sure: 10,
       ipucu: 'Bir tehdide verilen cevap tehdidin kendisinden daha uzun yaşar. Ne dersen de, Hakan Bey onu bir yere not edecek.',
       choices: [
-        { t: '“Düşüneceğim.” Başka bir şey deme.', to: 'd3r', set: 'hakan_dusun' },
+        { t: '“Düşüneceğim.” Başka bir şey deme.', to: 'd3r', set: 'hakan_dusun', varsayilan: true },
         { t: '“Hayır Hakan Bey. İmzalamayacağım.”', to: 'd3r', set: 'hakan_ret' },
         { t: '“Dört maaş, yazılı referans, kod dört kalacak. Yazılı.”', to: 'd3r', set: 'hakan_pazar' }] },
+
+    // Mini oyun (ara): Hakan Bey büfe kuyruğunda; montu ve çantası sırada.
+    g4ara: { set: 'vapur', on: ['hakan'], lines: [
+      ['hakan', 'Dur, bunlar buz gibi oldu. Ben sıcak alayım. Simit de kalmış mı bakayım, sen otur.'],
+      [N, 'Hakan Bey montunu sıranın üstüne bırakıp büfeye yürüyor. Kuyrukta dört kişi var. Bir direktör için dört kişi bir ömür.'],
+      [N, 'Mont yanında duruyor. Lacivert, cepleri şişkin. Evrak çantası karşı sırada. Büfeye on adım, kuyruk iki dakika.']],
+      ipucu: 'İnsanlar cumartesi giydikleri montun cebinde ne taşıdıklarını unutur. Ama boş yere bakmak da vakit yer.',
+      oyun: { tur: 'ara', soru: 'Hakan Bey kuyrukta. İki dakikan var. Etrafa bak.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'sol_sira', ad: 'Hakan Bey’in montu', t: 'İç cepte ikinci bir telefon. Ucuz, tuşları aşınmış, şirketin değil. Ekranda tek satır: “Mesaj gönderildi.”' },
+          { yer: 'koridor', ad: 'Kırmızı halı', t: 'Halıda montun cebinden düşmüş bir otopark fişi. Kristal Kule, perşembe, 23.12. Seni aradığı saatte ofisteymiş.' },
+          { yer: 'sag_sira', ad: 'Evrak çantası', bos: true, t: 'Çantanın fermuarında minicik bir asma kilit. Cumartesi günü kim çantasına kilit takar?' },
+          { yer: 'saat', ad: 'Duvar saati', bos: true, t: 'Saat on yedi geçiyor. Vapur saatleri hep üç dakika ileridir. Kimse bilmez neden, kimse de düzeltmez.' },
+          { yer: 'can', ad: 'Can simidi', bos: true, t: 'Can simidi. Üstünde “Kadıköy” yazıyor. Sana bakıyor gibi. Yargılıyor gibi.' }],
+        sonucMetni: { tamam: 'Hakan Bey kuyruktan dönerken sen camdan Sarayburnu’na bakıyorsun. Çok doğal. Fazla doğal.', eksik: 'Can simidiyle göz göze geldiğin sırada kuyruk bitiyor.' } },
+      choices: [
+        { t: 'Hakan Bey dönmeden iki şey gördün.', to: 'g4ara_iyi', sonuc: 'tamam', set: 'g4_iki_telefon', adim: 'm4_vapur.mont' },
+        { t: 'Hakan Bey seni montunun başında yakaladı.', to: 'g4ara_kotu', set: 'g4_yakalandi' }] },
+
+    g4ara_iyi: { set: 'vapur', on: ['hakan'], lines: [
+      [N, 'Fişi halıdan alıp montun cebine geri sokuyorsun. Tam yerine. Altı yıl raporları yerli yerine koydun, bir fiş ne ki.'],
+      ['hakan', 'Simit bitmiş. Poğaça aldım. Kaşarlı. Kaşarlıyı da seversin sen.'],
+      [N, 'Sevmezsin. Ama başını sallıyorsun. Perşembe gece yarısı, ofisten, ikinci bir telefonla. Hakan Bey o gece eve gitmemiş.'],
+      ['hakan', 'Ne oldu, yüzün bir tuhaf. Vapur mu tuttu?'],
+      [N, 'Poğaçayı ikiye bölüyorsun. Yarısını martılara atmak için cama bakıyorsun. Cam kapalı.']],
+      tepki: [{ satir: 3, secenekler: [{ t: 'Biraz tuttu.', y: 0, cevap: 'Ufka bak. Ben hep ufka bakarım. İşe de yarar.' }, { t: 'Poğaça tuttu.', y: 1, ifade: 'gulumse', cevap: 'Ha ha! İşte bu. Eski halin.' }, { t: '(cevap verme)', y: -1 }] }],
+      next: 'd2' },
+
+    g4ara_kotu: { set: 'vapur', on: ['hakan'], lines: [
+      [N, 'Elin montun cebine doğru yarı yoldayken üstüne bir gölge düşüyor. İki çay, bir poğaça, bir Hakan Bey.'],
+      ['hakan', 'Montu mu beğendin? Outlet. Yarı fiyatına aldım. İstersen yerini atarım.'],
+      [N, 'Elini geri çekip montun yakasını düzeltiyorsun. Sanki tüy varmış. Hakan Bey çok yavaş oturuyor.'],
+      ['hakan', 'Altı yıl her şeyin üstünü düzelttin zaten. Raporlarımı, sunumlarımı. Şimdi de montumu.'],
+      [N, 'Gülüyor. Sen de gülüyorsun. İkiniz de ötekinin neden güldüğünü çok iyi biliyorsunuz.']],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Güzelmiş.', y: 1, ifade: 'gulumse', cevap: 'Değil mi? Kızım seçti.' }, { t: '(gülümse)', y: 0 }, { t: 'Tüy vardı.', y: -1, ifade: 'saskin', cevap: 'Tüy. Tabii. Vapurda çok tüy olur.' }] }],
+      next: 'd2' },
+
+    // Mini oyun (sıra): Kadıköy'den Hasanpaşa'ya yürürken vapuru Nermin Hanım için not et.
+    g4sira: { set: 'sokak', lines: [
+      [N, 'Hasanpaşa yokuşunun başında bir duvara yaslanıyorsun. Telefonun not defteri açık. Nermin Hanım’ın kuralı: “Ne olduysa aynı gün, sırasıyla yaz.”'],
+      [N, 'Yirmi dakikada her şey birbirine girmiş. Simit tehdidin içinde, avize teklifin içinde.']],
+      ipucu: 'Bir satışçı önce ikram eder, sonra laf arasında bilgi verir, sonra ister, en son korkutur. Tarih en sona kalır.',
+      oyun: { tur: 'sira', soru: 'Vapurda olanları sırayla not et. İlk olandan başla.', hata: 3,
+        kartlar: ['Susamlı simit, şekersiz çay', '“Herkes ilk hafta avukata gider.”', 'Üç maaş ve Fırat’a bir telefon', 'İmza ve “eylül meselesini unut”', '“Büyütürsen ben de büyütürüm.”', 'On altı Kasım ve avize'],
+        sonucMetni: { dogru: 'Altı satır, sırasıyla. Nermin Hanım bunu okuyunca nane şekerini çatırdatacak.', yanlis: 'Notlar birbirine girdi. Otomatik düzeltme “avize”yi “avukat” yaptı, “avukat”ı “avize”.' } },
+      choices: [
+        { t: 'Vapuru sırasıyla not ettin.', to: 'g4sira_iyi', sonuc: 'dogru', set: 'g4_not_tam', adim: 'm4_vapur.not' },
+        { t: 'Notların birbirine girdi.', to: 'g4sira_kotu', set: 'g4_not_karisik' }] },
+
+    g4sira_iyi: { set: 'sokak', lines: [
+      [N, 'Notu Nermin Hanım’a gönderiyorsun. Üç dakika sonra cevap: “Saat saat yazmışsın. Bunu çerçevelet.” Bir mesaj daha: “Şaka. Çerçeveletme. Bana getir.”'],
+      [N, 'Manav önünden geçerken sana bir mandalina uzatıyor. “Tadına bak” diyor. Bugün herkes sana bir şey ikram ediyor. Biri karşılığında imza istedi.']],
+      next: 'g4sarp' },
+
+    g4sira_kotu: { set: 'sokak', lines: [
+      [N, 'Notu baştan okuyorsun: “Avize. Simit. Avukat Fırat’ı arar.” Nermin Hanım bunu okursa Hakan Bey’e değil, sana dava açar.'],
+      [N, 'Düzeltmeye üşeniyorsun. Başına yalnızca “VAPUR?” yazıp olduğu gibi gönderiyorsun. Soru işaretiyle.']],
+      next: 'g4sarp' },
+
+    // Üçlü arama: Sarp cumartesi ofiste, Eda menemen başında; ikisi aynı hatta düşüyor. Oyuncu çoğunlukla dinler.
+    g4sarp: { set: 'sokak', adim: 'm4_yan.hat', lines: [
+      [N, 'Telefonun çalıyor. Sarp. Cumartesi öğlen. Açıyorsun, “alo” demene kalmadan fısıltı başlıyor.'],
+      ['sarp', 'Ofisteyim. Tek başıma. Klima kapalı, lambalar sensörlü. Her beş dakikada bir kollarımı sallıyorum ki kapanmasın.'],
+      [N, 'Tam o sırada ekranda ikinci bir arama beliriyor. Eda. Parmağın yanlışlıkla “birleştir”e basıyor.'],
+      ['eda', 'Vapur nasıldı? Kot giymiş mi? Fotoğraf çektin mi? Çekmediysen arkadaşlığımız biter.'],
+      ['sarp', 'Eda?'],
+      ['eda', 'Sarp? Sen nereden çıktın? Cumartesi günü? Ofiste misin? Kravat da var mı üstünde?'],
+      ['sarp', 'Var. Cebimde. Bir şey olur diye.'],
+      [N, 'Bir süre üçünüz de susuyorsunuz. Hattın bir ucunda ofisin kliması tıkırdıyor, öbür ucunda bir tava cızırdıyor.'],
+      ['eda', 'Menemen yapıyorum, kusura bakma. Sarp, sen Hakan’ın raporunu mu hazırlıyorsun cumartesi cumartesi?'],
+      ['sarp', 'Raporu değil. Sayfayı. Gizli sayfayı. Bana ne yapacağımı söylemiyor, ne yapmayacağımı söylüyor.'],
+      ['eda', 'Ay, klasik Hakan. Yasak listesiyle yönetiyor. Benim annem de öyleydi.'],
+      [N, 'Sensörlü lambalar yine kapanmış olmalı. Hattın öbür ucundan bir sandalye gıcırtısı ve Sarp’ın kollarını sallayışı geliyor. Kol sallamanın bir sesi varmış.'],
+      ['sarp', 'Sen ne dersin? Sana sormak için aradım aslında. Eda olmadan.'],
+      ['eda', 'Eda buradaydı ama. Eda hep burada.']],
+      ipucu: 'Sarp bir şey soruyor ama asıl sorusu başka. Ne dersen pazartesi o sayfanın başında aklına gelecek.',
+      choices: [
+        { t: '“Sarp, o sayfanın bir kopyasını al. Kendine. Kimseye söyleme.”', to: 'g4sarp2', set: 'g4_sarp_kopya', adim: 'm4_yan.kopya' },
+        { t: '“Eda, pazartesi Sarp’a göz kulak ol. Sarp, sen de Eda’ya.”', to: 'g4sarp2', set: 'g4_nobet', guven: { eda: +1 }, adim: 'm4_yan.kopya' },
+        { t: '“Cumartesi bu. İkiniz de kapatın, eve gidin.”', to: 'g4sarp2', set: 'g4_kapat' }] },
+
+    g4sarp2: { set: 'sokak', lines: [
+      ['sarp', 'Kopya. Tamam. Kendime. Masaüstüne değil, değil mi? Tamam, masaüstüne değil.', 'g4_sarp_kopya'],
+      ['eda', 'Kopyayı çorabına koy. Ben bordroları hep çorabımda taşırdım. Şaka. Yarısı şaka.', 'g4_sarp_kopya'],
+      ['eda', 'Olur. Ben ona göz kulak olurum. Ama Sarp, sen bana olamazsın, kusura bakma. Seni camdan görürüm.', 'g4_nobet'],
+      ['sarp', 'Peki. Ben de... bir şekilde. Sana. Olurum.', 'g4_nobet'],
+      ['eda', 'Haklı. Sarp, kapat o bilgisayarı. Menemen soğuyor, hayat geçiyor.', 'g4_kapat'],
+      ['sarp', 'Kapatamam. Ama lambalar kapandı, o doğru.', 'g4_kapat'],
+      [N, 'Arama bitiyor. Ekranda “Üçlü görüşme: 6 dakika 40 saniye.” Altı yıl ikisini aynı masada hiç görmedin. Şimdi bir menemenle bir klimanın arasında bir şey oldu.'],
+      [N, 'Apartmanın kapısı görünüyor. Kapının önünde biri var. Elinde sulama kabı.']],
+      next: 'd5' },
 
     d3r: { set: 'iskele', route: [['kayit_ac', 'd4k'], ['nermin_haber', 'd4k'], ['', 'd4']] },
 
@@ -170,7 +288,7 @@ export const bolum4 = {
       [N, 'Kuşdili’nde bir çiçekçi. Bir demet papatya alıyorsun. Yirmi lira. Deniz papatya sevmez aslında. Ama papatya yirmi lira ve bugün yirmi liralık bir jest yapabilirsin.', 'eve_kos'],
       [N, 'Telefon kapanınca bir süre iskeleye bakıyorsun. Bir vapur geliyor, bir vapur gidiyor. Herkes bir yerden bir yere taşınıyor. Kimse burada kalmıyor. Sen de kalkıyorsun.'],
       [N, 'Hasanpaşa yokuşu. Bir manav, bir eczane, bir de berber. Berber kapıda sigara içiyor. Sana “Abi, abla, saç?” diyor. Sonra kendi kendine gülüyor. Bu şehir herkesi aynı anda iki türlü çağırmayı öğrendi.']],
-      next: 'd5' },
+      next: 'g4sira' },
 
     d5: { set: 'apartman', on: ['cevdet'], lines: [
       [N, 'Apartmanın kapısı. Merdiven. Saksılar. Ve Cevdet Bey. Bu adam merdivende yaşıyor olabilir. Elinde sulama kabı yok bu sefer. Elinde bir kâğıt var.'],
@@ -224,7 +342,7 @@ export const bolum4 = {
       [N, 'Bir de şunu düşünüyorsun: ses kaydı. Nermin Hanım “kimseye dinletme” demişti. Ama Deniz kimse değil.', 'delil_kayit']],
       ipucu: 'Paylaşılan bir korku yarıya iner, derler. Ama bazen ikiye de katlanır.',
       choices: [
-        { t: 'Anlat. Tehdit dahil. “Büyütürsen ben de büyütürüm” dedi.', to: 'd7', set: 'hakan_anlat', guven: { deniz: +1 } },
+        { t: 'Anlat. Tehdit dahil. “Büyütürsen ben de büyütürüm” dedi.', to: 'd7', set: 'hakan_anlat', guven: { deniz: +1 }, adim: 'm4_vapur.deniz' },
         { t: '“Teklifini tekrar etti, o kadar.” Tehdidi kendine sakla.', to: 'd7', set: 'hakan_gizle' }] },
 
     d7: { set: 'ev', on: ['deniz'], lines: [
@@ -276,6 +394,7 @@ export const bolum4 = {
       [N, 'Bir mail daha. Ece. Büyük harflerle ve bir sürü emojiyle: “FIRAT ÖDEME ÇARŞAMBA 10.00 GÖRÜŞME ONAYLANDI 🎉🎉 İK’dan Pınar Hanım ve operasyon direktörü sizi bekliyor!”'],
       [N, 'Çarşamba. Fırat. Pınar Hanım. Ve Hakan Bey’in arkadaşı genel müdür. Hakan Bey o telefonu açtı mı? Açacak mı? Çarşamba sabahı o odaya girdiğinde, odada senden önce kim olacak?'],
       [N, 'Son bir mesaj. WhatsApp. Kayıtlı olmayan bir numara. Fotoğrafı yok. Sadece bir cümle: “Vapurda iyi görünüyordun. Kot pantolon sana da yakışır. H.”'],
+      [N, 'Montun iç cebindeki o ucuz telefon geliyor aklına. Tuşları aşınmış. “Mesaj gönderildi.” Demek bu numaraymış.', 'g4_iki_telefon'],
       [N, 'H. Hakan Bey artık kayıtsız bir numaradan yazıyor. Şirket telefonundan değil. İz bırakmamak için mi? Telefonu kapatıp balkon kapısını kilitliyorsun. Rüzgârdan. Sadece rüzgârdan.']],
       son: true,
       gelecek: 'Gelecek bölüm: Mülakatta Kırk Dakika. Fırat Ödeme’nin ziyaretçi kartı, bir vaka çalışması ve “Neden ayrıldınız?” sorusu. Annen Bursa’dan habersiz geliyor, çantasında bir kavanoz tarhana ve bir çift bilezikle. Ve Yusuf bir peçeteye bir rakam yazıyor.' }

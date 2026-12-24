@@ -18,11 +18,37 @@ import { N } from '../_ortak.js';
 //   para_iste / geri_don / ortaya_cikar        arabulucuya ne istiyorsun
 //   bilezik_al / bilezik_ret / bilezik_borc    annenin bilezikleri
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g5soguk; görev m5_is, yan m5_yan.
+//   g5sohbet (sohbet): asansörde Deniz Pınar Hanım’ı oynuyor -> g5_prova / g5_prova_kotu (e2'de anılır)
+//   g5ara (ara): boş bekleme salonu -> g5_tablo (e3'te vakayı tanırsın) / g5_kurabiye (e2'de Pınar Hanım anar)
+//   e4 süreli karar (varsayılan maas_dusuk). g5masa: Eda telefonunu almaya döner, peçeteyi görür -> g5_eda_finans / g5_pecete_sir / g5_konu
+//   e7'de Nermin 4. bölümün notunu (g4_not_tam / g4_not_karisik) ve "H." sayfasını (m4_vapur) anar.
 export const cast = {};
 
 export const bolum5 = {
-  start: 'e0',
+  start: 'g5soguk',
+  onceki: [
+    ['Vapurda Hakan Bey üç maaş teklif etti. Sonra: “Büyütürsen ben de büyütürüm.”'],
+    ['Yirmi dört dakikalık konuşma telefonunda kayıtlı.', 'delil_kayit'],
+    ['Deniz’e tehdidi de anlattın. Deniz avizesine laf edilmesini affetmedi.', 'hakan_anlat'],
+    ['Deniz’e tehdidi anlatmadın. Gece o cümleyi yalnız taşıdın.', 'hakan_gizle'],
+    ['Annen çarşamba geliyor. Fırat Ödeme’nin mülakatı da çarşamba.'],
+    ['Gece kayıtsız bir numaradan mesaj: “Kot pantolon sana da yakışır. H.”']],
+  gorevler: [
+    { id: 'm5_is', ad: 'Kırk dakikayı kazan', alt: 'Fırat Ödeme, on dokuzuncu kat. Ece’ye göre sorular zor, kurabiyeler güzel.',
+      adimlar: [{ id: 'prova', ad: 'Asansörde prova yap' }, { id: 'salon', ad: 'Bekleme salonunu kolaçan et' }, { id: 'vaka', ad: 'Vakadaki hatayı söyle' }, { id: 'ref', ad: 'Referansı sağlam seç' }], gerek: 3,
+      odul: { set: 'm5_is', not: 'Selim Bey’in defterinde adının yanına küçük bir yıldız düştü.' } },
+    { id: 'm5_yan', ad: 'Peçetedeki ortaklık', yan: true, alt: 'Yusuf bir peçeteye rakam yazdı. Eda da gördü.',
+      adimlar: [{ id: 'pecete', ad: 'Peçeteyi ciddiye al' }, { id: 'eda', ad: 'Eda’yı işin içine kat' }],
+      odul: { guven: { yusuf: +1 }, not: 'Yusuf peçeteyi buzdolabına astı. Deniz’in eskizinin yanına.' } }],
   nodes: {
+    g5soguk: { set: 'ofis', soguk: true, lines: [
+      [N, 'Bin iki yüz satır. Masanın üstünde bir kronometre tıkırdıyor. Kel bir adam ekrana değil, sana bakıyor.'],
+      [N, 'Aynı müşteri numarası üç kez. Üç ayrı tarih. Parmağın farenin üstünde duruyor.'],
+      [N, 'Bunu söylersen bu odada biri olursun. Söylemezsen başka biri.'],
+      [N, 'Bu tabloyu görmeden önce annen bir gömleği iki kere ütüleyecek. Çarşamba, sabah altı buçuk.']],
+      next: 'e0' },
+
     e0: { set: 'ev', bolum: 'Bölüm 5 · Mülakatta Kırk Dakika', on: ['anne', 'deniz'], lines: [
       [N, 'Çarşamba, sabah altı buçuk. Annen mutfakta. Saat altı buçukta, senin mutfağında, ütü masası kurmuş, gömleğini ütülüyor. Mülakat saat onda.'],
       [N, 'Annen dün akşam Harem’de otobüsten indi. Bir valiz, iki poşet, bir de kucağında sarılı bir kavanoz tarhana. Kavanozu otobüs boyunca kucağında taşımış. Bagaja güvenmez.'],
@@ -60,7 +86,7 @@ export const bolum5 = {
       [N, 'Resepsiyon. Kimliğini bırakıyorsun. Görevli bir kart veriyor. Beyaz. ZİYARETÇİ. Bu ay üçüncü ziyaretçi kartın. Bir koleksiyon başlatabilirsin.'],
       [N, 'Asansörde aynaya bakıyorsun. Takım elbise, yaka, saç. Yakanın içinde bir nazar boncuğu var, kimse görmüyor ama sen biliyorsun. Bu yeter.', 'nazar_tak'],
       [N, 'Asansörde aynaya bakıyorsun. Takım elbise, yaka, saç. Dün geceden kalma bir uykusuzluk gözlerinin altında. Kapatıcı yok. Bugün olduğun gibi gideceksin.', '!nazar_tak']],
-      next: 'e1b' },
+      next: 'g5sohbet' },
 
     e1b: { set: 'ofis', lines: [
       [N, 'On dokuzuncu kat. Bekleme salonu. Beyaz koltuklar, bir saksıda plastik bir zeytin ağacı, bir de duvarda Fırat’ın sloganı: “Her işlem bir güven.” Netra’nınki “Geleceği birlikte inşa edelim”di. Hepsi aynı ajanstan.'],
@@ -77,6 +103,7 @@ export const bolum5 = {
     e2: { set: 'ofis', on: ['pinar'], lines: [
       [N, 'Toplantı odasının adı “Fırat.” Duvarında gerçekten bir nehir fotoğrafı var. Netra’nın Boğaziçi’nden daha dürüst bir oda.'],
       [N, 'Pınar Hanım. Kırk yaşlarında, kısa kâküllü, gözlüğü kırmızı çerçeveli. Önünde bir laptop, bir not defteri, bir de su şişesi. Seni görünce kalkıyor, elini sıkıyor. Tek elle. İyi işaret.'],
+      ['pinar', 'Resepsiyondan duydum, kurabiyelerimi koklamışsınız. Fındıklı. Kokusu iyi, değil mi?', 'g5_kurabiye'],
       ['pinar', 'Hoş geldiniz {ad}. Selim Bey biraz gecikecek, operasyon direktörümüz. Ben başlayayım. Kahve? Çay? Su? Bizim kahve kötüdür, söyleyeyim, sonra beni suçlamayın.'],
       [N, 'İK’dan biri kahvenin kötü olduğunu söylüyor. Burcu Hanım altı yıl boyunca Netra kahvesinin “İtalyan çekirdeği” olduğunu söyledi. Pınar Hanım bir puan aldı.'],
       [N, 'Masada bir tabak kurabiye var. Pınar Hanım tabağı sana itiyor. “Bunu ben yaptım” diyor. “Bu ofiste yenebilecek tek şey.” Kurabiye kuru ama bir İK uzmanının ev yapımı kurabiyesi, bir mülakatta umulmadık bir sıcaklık.'],
@@ -85,6 +112,8 @@ export const bolum5 = {
       [N, 'Pınar Hanım bir kere daha özgeçmişine bakıyor. “Excel makroları, VBA” diyor. “Bunu çok az kişi yazıyor artık. Herkes yapay zekâya soruyor. Siz kendiniz mi yazdınız?” “Kendim” diyorsun. “Gece.”'],
       [N, 'Pınar Hanım gülüyor. Gerçekten gülüyor. “Gece yazılan kod iyi koddur” diyor. “Gündüz toplantı var.”'],
       ['pinar', 'Netra’dan neden ayrıldınız?'],
+      [N, 'Asansörde Deniz’e yazdığın cevap dilinin ucunda. Kısa, temiz. Deniz onu iki kere okumuştu.', 'g5_prova'],
+      [N, '“Kriz masasından ayrıldım, kriz benden ayrılmadı.” Asansörde yazdığın cümle kafanda yanıp sönüyor. Sakın.', 'g5_prova_kotu'],
       [N, 'İşte o soru. Ece’nin maymunu gözlerini kapattı. Hakan Bey vapurda “Fırat’ın genel müdürü benim arkadaşım” dedi. Pınar Hanım’ın arkasında, pencerede, Kristal Kule görünüyor. Yirmi üçüncü kat.'],
       [N, 'Hakan Bey’e “hayır” dedin. Şimdi bu odada ne söylersen, belki bir telefonla Hakan Bey’e ulaşır.', 'hakan_ret'],
       [N, 'Hakan Bey’e “düşüneceğim” dedin. Teklif hâlâ masada. Bu odada ne söylersen, o teklifi etkileyebilir.', 'hakan_dusun'],
@@ -108,14 +137,15 @@ export const bolum5 = {
       [N, 'Selim Bey operasyon direktörü. Konuşmaz. Bir Excel açar. Ece demişti: “Selim Bey’in vakası meşhurdur, kimse bitiremez.”'],
       [N, 'Ekranda bir tablo. Üç ayın satış verisi. Bin iki yüz satır. Başlıklar karışık, tarihler bir yerde gün-ay, bir yerde ay-gün. Selim Bey kronometreyi açıyor. On beş dakika.'],
       [N, 'Parmakların klavyeye gidiyor. Altı yıl. Pazartesi.xlsm. Pamuk. Bunlar senin parmaklarında. Pivot tablo, düşey ara, koşullu biçim. Ekran akmaya başlıyor.'],
+      [N, 'Bu tabloyu tanıyorsun. Bekleme salonunda camın arkasında kaydırılan sarı satırlar. Gözün kendiliğinden müşteri numarası sütununa kayıyor.', 'g5_tablo'],
       [N, 'Sekizinci dakikada bir şey görüyorsun. Aynı müşteri numarası üç kez, üç farklı tarihle. Satış olarak sayılmış. Ama aynı esnaf. Aynı POS cihazı. Üç kere satılmış gibi.'],
       [N, 'Kalbin hızlanıyor. Burada da mı? Netra’nın hikâyesi burada da mı? Hayır. Tarihlere bakıyorsun. Bu bir sistem hatası. Kayıt üç kere düşmüş. Bir kopya hatası. Kötü niyet değil. Ama kimse fark etmemiş.'],
       [N, 'Selim Bey ekrana bakmıyor. Sana bakıyor. Neyi gördüğünü görmüş gibi.']],
       ipucu: 'Bir hatayı bulmak beceri ister. Onu nasıl söylediğin ise, seni o odada kim olarak gösterir.',
       choices: [
-        { t: '“Bu tabloda bir mükerrer kayıt sorunu var. Satışlarınız yüzde dört şişik.”', to: 'e4', set: 'vaka_cesur' },
+        { t: '“Bu tabloda bir mükerrer kayıt sorunu var. Satışlarınız yüzde dört şişik.”', to: 'e4', set: 'vaka_cesur', adim: 'm5_is.vaka' },
         { t: 'Hatayı sessizce düzelt, raporun altına küçük bir not düş.', to: 'e4', set: 'vaka_sessiz' },
-        { t: '“Bu kayıtlar sistemden mi geliyor, elle mi giriliyor? Bir şey sormak istiyorum.”', to: 'e4', set: 'vaka_soru' }] },
+        { t: '“Bu kayıtlar sistemden mi geliyor, elle mi giriliyor? Bir şey sormak istiyorum.”', to: 'e4', set: 'vaka_soru', adim: 'm5_is.vaka' }] },
 
     e4: { set: 'ofis', on: ['pinar'], lines: [
       [N, 'Selim Bey kaşlarını kaldırıyor. Laptopu kendine çeviriyor. Bakıyor. Bir dakika. İki. Sonra telefonunu çıkarıp birine mesaj atıyor. Sonra sana dönüyor.', 'vaka_cesur'],
@@ -132,11 +162,12 @@ export const bolum5 = {
       [N, 'Kartın altı taksit. Her ay on beş bin. Bu rakam, o on beş binin ne kadar acıtacağını belirleyecek.', 'taksit'],
       [N, 'Düğün haziranda. Aynı tarih. Ne olursa olsun dedin. Bu rakam o sözün altına imza atacak.', 'dugun_ayni'],
       [N, 'Selim Bey laptopunu kapatıyor ve sana bakıyor. Pınar Hanım kalemini kaldırmış, bekliyor.']],
+      sure: 10,
       ipucu: 'Yüksek söylersen kapı kapanabilir. Düşük söylersen içeride bir yıl yanlış koltukta oturursun.',
       choices: [
         { t: 'Netra’dakinin yüzde yirmi fazlası. Net söyle.', to: 'e5', set: 'maas_yuksek' },
         { t: 'Netra’dakiyle aynı. “Adil olsun yeter.”', to: 'e5', set: 'maas_orta' },
-        { t: '“Siz ne uygun görürseniz. Esneğim.”', to: 'e5', set: 'maas_dusuk' }] },
+        { t: '“Siz ne uygun görürseniz. Esneğim.”', to: 'e5', set: 'maas_dusuk', varsayilan: true }] },
 
     e5: { set: 'ofis', on: ['pinar'], lines: [
       [N, 'Pınar Hanım yazıyor. Kaşları kalkmıyor. “Not ettim” diyor. Selim Bey bir şey demiyor ama bir kere, tek bir kere, gülümsüyor. Vaka çalışmasının fiyatı bu demek.', 'maas_yuksek'],
@@ -153,9 +184,9 @@ export const bolum5 = {
       [N, 'Hakan Bey. Vapur. “Fırat’ın genel müdürü benim arkadaşım.” Ve şimdi Pınar Hanım soruyor. Hakan Bey aradı mı? Aramadı mı? Pınar Hanım’ın yüzünden bir şey okunmuyor. İK yüzü. Burcu Hanım’dan daha iyi bir İK yüzü.']],
       ipucu: 'Bir referans, bir kapının anahtarıdır. Ama bazı anahtarlar kapıyı kilitlemek için de kullanılır.',
       choices: [
-        { t: '“Eda Karaca’yı arayın. Finanstan, altı yıl beraber çalıştık.”', to: 'e6', set: 'ref_eda', guven: { eda: +1 } },
+        { t: '“Eda Karaca’yı arayın. Finanstan, altı yıl beraber çalıştık.”', to: 'e6', set: 'ref_eda', guven: { eda: +1 }, adim: 'm5_is.ref' },
         { t: '“Hakan Bey’i arayın. Ne diyecekse desin.”', to: 'e6', set: 'ref_hakan' },
-        { t: '“Bir dakika. Ekranınızın fotoğrafını alabilir miyim?”', to: 'e6', set: 'ilan_foto5', delil: 'ilan', if: '!delil_ilan' }] },
+        { t: '“Bir dakika. Ekranınızın fotoğrafını alabilir miyim?”', to: 'e6', set: 'ilan_foto5', delil: 'ilan', if: '!delil_ilan', adim: 'm5_is.ref' }] },
 
     e6: { set: 'kafe', on: ['yusuf'], lines: [
       [N, 'Pınar Hanım “Eda Karaca” yazıyor. “Finans mı? İlginç” diyor. “Genelde yöneticiyi verirler. Siz arkadaşınızı veriyorsunuz.” Sonra gülümsüyor. “Bunu da not ettim.”', 'ref_eda'],
@@ -176,9 +207,9 @@ export const bolum5 = {
       [N, 'Kafenin saati yedi dakika geri. Yusuf hiçbir zaman düzeltmedi. “Burada kimse acele etmesin” diye. Şu an sana acele etme diyor gibi.']],
       ipucu: 'Bir peçeteye yazılan rakam bir sözleşme değil. Ama bir hayalin ilk taslağı olabilir.',
       choices: [
-        { t: '“Ciddi misin? Rakamlara bakalım. Gerçekten bakalım.”', to: 'e6b', set: 'kafe_ilgi', guven: { yusuf: +1 } },
+        { t: '“Ciddi misin? Rakamlara bakalım. Gerçekten bakalım.”', to: 'e6b', set: 'kafe_ilgi', guven: { yusuf: +1 }, adim: 'm5_yan.pecete' },
         { t: 'Gül. “Yusuf, ben Excel’ci biriyim, kahveci değil.”', to: 'e6b', set: 'kafe_gec', guven: { yusuf: -1 } },
-        { t: '“Kafe değil. Food truck. Kira yok, tekerlek var.”', to: 'e6b', set: 'foodtruck', guven: { yusuf: +1 } }] },
+        { t: '“Kafe değil. Food truck. Kira yok, tekerlek var.”', to: 'e6b', set: 'foodtruck', guven: { yusuf: +1 }, adim: 'm5_yan.pecete' }] },
 
     e6b: { set: 'kafe', on: ['eda', 'yusuf'], lines: [
       ['yusuf', 'Ciddiyim hocam. Bak, şimdi değil. Ama düşün. Ben bekliyorum. Dayım da bekliyor. İkisi farklı bekleme ama.', 'kafe_ilgi'],
@@ -195,6 +226,93 @@ export const bolum5 = {
       [N, 'Eda Yusuf’a bakıyor, Yusuf Eda’ya. Bir an. İki kahve tutkunu arasında bir şey. Eda “bu çocuk kim” der gibi sana bakıyor. Yusuf da “bu abla kim” der gibi. İkisi de hiçbir şey söylemiyor.'],
       [N, 'Eda on beş dakikasını on iki dakikada bitirip kalkıyor. Kapıda dönüyor. “Bu arada” diyor. “Burcu’nun asistanı diyor ki hukuk senin için bir dosya açmış. Adı da “{ad}” değil, “Risk.” Hakan hiç gülmedi bugün.”'],
       [N, 'Risk. Altı yıl sonra bir dosya adı oldun. Eda gidiyor. Kapının çanı. Eda’nın vanilyası bir süre daha kafede kalıyor.']],
+      next: 'g5masa' },
+
+    // Mini oyun (sohbet): asansörde on dokuz kat; Deniz Pınar Hanım’ı oynuyor.
+    g5sohbet: { set: 'sokak', lines: [
+      [N, 'Asansörün kapısı kapanıyor. On dokuz kat. Telefonun titriyor. Deniz, özelden.']],
+      ipucu: 'Deniz rol yapıyor ama soru gerçek. Asansörde verdiğin cevap, odada ağzından çıkacak olan.',
+      oyun: { tur: 'sohbet', kim: 'deniz', soru: 'Deniz asansörde seni sınıyor. Cevap ver.', akis: [
+        ['deniz', 'asansördesin di mi'],
+        ['deniz', 'son prova. ben pınar hanımım. kırmızı gözlüğüm var'],
+        ['deniz', 'hoş geldiniz. kahvemiz kötü. netra’dan neden ayrıldınız'],
+        { secenek: [
+          { t: 'Çıkarıldım. Yeniden yapılanma dendi. Yorum yapmam.', y: 1, cevap: [['deniz', 'kısa. temiz. pınar hanım olarak etkilendim'], ['deniz', 'nişanlın olarak da']] },
+          { t: 'Yeni bir meydan okuma arıyordum.', y: 0, cevap: [['deniz', 'altı yıl sonra mı? pınar hanım kaşını kaldırdı'], ['deniz', 'ben de kaldırdım']] },
+          { t: 'Kriz masasından ayrıldım, kriz benden ayrılmadı.', y: -1, cevap: [['deniz', 'bu ne ya'], ['deniz', 'bunu linkedin’e yaz. odada söyleme']] }] },
+        ['deniz', 'ikinci soru. maaş beklentiniz nedir'],
+        { secenek: [
+          { t: 'Rakamı biliyorum. Söyleyeceğim.', y: 1, cevap: [['deniz', 'söyle. titreme. rakam titrerse adam düşürür']] },
+          { t: 'Bilmiyorum. Orada karar veririm.', y: 0, cevap: [['deniz', 'orada karar verilmez. orada kalem oynar']] },
+          { t: 'Kaç kat kaldı?', y: -1, cevap: [['deniz', 'kaçamak. pınar hanım bunu da not etti']] }] },
+        ['deniz', 'kapı açılınca önce sağ ayak'],
+        ['deniz', 'annen öyle dedi. ben demedim. ama bas']],
+        sonucMetni: { iyi: 'Asansör on dokuzda duruyor. Cümle hazır, dilinin ucunda.', orta: 'Asansör duruyor. Cevapların yarısı cebinde, yarısı Deniz’in ekranında.', kotu: 'Asansör duruyor. Deniz üç ünlem atıyor. Kapı açılıyor.' } },
+      choices: [
+        { t: 'Deniz’le prova yaptın. Cümle hazır.', to: 'g5ara', sonuc: 'iyi', set: 'g5_prova', guven: { deniz: +1 }, adim: 'm5_is.prova' },
+        { t: 'Prova kötü gitti. O cümle hâlâ kafanda.', to: 'g5ara', sonuc: 'kotu', set: 'g5_prova_kotu' },
+        { t: 'Prova yarım kaldı.', to: 'g5ara' }] },
+
+    // Mini oyun (ara): bekleme salonu boş; kırk dakika erken.
+    g5ara: { set: 'ofis', lines: [
+      [N, 'Asansör duruyor. Kapı açılıyor. Bekleme salonu bomboş. Kırk dakika erkencisin. Annenin “erken giden işi olur” lafı bacaklarına işlemiş.'],
+      [N, 'Resepsiyondaki kız “birazdan” deyip kayboluyor. Beyaz koltuklar, camlı bir oda, saksılar. Kimse yok. Altı yıllık refleks: önce mekânı oku.']],
+      ipucu: 'Bir şirketi broşürü değil, bekleme salonu anlatır. Camın arkasına da bak.',
+      oyun: { tur: 'ara', soru: 'Salon boş. Kimse gelmeden etrafı oku.', gerek: 2, hak: 3,
+        noktalar: [
+          { yer: 'cam_oda', ad: 'Camlı toplantı odası', t: 'Camın arkasında kel bir adam bir tabloyu kaydırıyor. Sarıyla boyanmış satırlar, aynı numara üst üste. Sonra ekranı kapatıyor.' },
+          { yer: 'saksi', ad: 'Pencere önündeki saksı', t: 'Saksının yanında bir tabak kurabiye. Altında el yazısıyla bir not: “Adaylar için. Selim’e verme. P.”' },
+          { yer: 'buyuk_saksi', ad: 'Büyük saksı', bos: true, t: 'Plastik bir zeytin ağacı. Yaprağında toz var. Fırat da Netra kadar sulamıyor.' },
+          { yer: 'kolon', ad: 'Beton kolon', bos: true, t: 'Kolonda bir afiş: “Hata yapmaktan korkma!” Altında küçücük harflerle: “Raporda değil ama.”' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Karşıda Kristal Kule. Yirmi üçüncü kat. Buradan bakınca o kadar da yüksek değilmiş.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda bir kurabiye kırıntısı. Biri tabağa senden önce ulaşmış.' }],
+        sonucMetni: { tamam: 'Koridordan topuk sesleri geliyor. Koltuğa oturup bacak bacak üstüne atıyorsun. Hiçbir şeye bakmamış biri gibi.', eksik: 'Bir kapı açılıyor. Sen saksının başında, eğilmiş, bir şey kokluyorsun.' } },
+      choices: [
+        { t: 'Salonu okudun. Camın arkasındaki tabloyu gördün.', to: 'g5ara_iyi', sonuc: 'tamam', set: 'g5_tablo', adim: 'm5_is.salon' },
+        { t: 'Resepsiyondaki kız seni saksının başında yakaladı.', to: 'g5ara_kotu', set: 'g5_kurabiye' }] },
+
+    g5ara_iyi: { set: 'ofis', lines: [
+      [N, 'Aynı numara üst üste. Sarı satırlar. Kel adamın ekranı aklına takılıyor, bir şarkının nakaratı gibi.'],
+      [N, 'Bir kurabiye alıyorsun. Notu okuduktan sonra bir tane daha. Selim’e kalmasın diye.']],
+      next: 'e1b' },
+
+    g5ara_kotu: { set: 'ofis', lines: [
+      [N, 'Resepsiyondaki kız kapıda duruyor. Sen saksının başında, eğilmiş, bir tabak kurabiyeyi kokluyorsun.'],
+      [N, '“Onlar adaylar için” diyor. “Siz adaysınız. Alın.” Bir tane alıyorsun. Kız gülerek içeri giriyor. Birine anlatacağı belli.']],
+      next: 'e1b' },
+
+    // Eda telefonunu almaya geri döner; tezgâhtaki ikinci peçeteyi görür. Üç kişilik, karışık konuşma.
+    g5masa: { set: 'kafe', on: ['eda', 'yusuf'], lines: [
+      [N, 'Kapının çanı. Yine. Eda geri gelmiş, nefes nefese. “Telefon” diyor. “Mavi kılıflı. İş telefonu. Gerçek hayatım ötekinde.”'],
+      ['yusuf', 'Tezgâhtaydı abla. Al. Bir de vanilya şurubu bitiyordu, size bir şişe ayırdım. Arkada duruyor.'],
+      ['eda', 'Abla mı? Ben otuz bir yaşındayım. Bana mı ayırdın? Bir şişe? Benim için?'],
+      ['yusuf', 'Vanilyalı içen tek müşterisiniz. Başkası içse ayırmazdım.'],
+      [N, 'Eda telefonu alıyor ama gitmiyor. Gözü tezgâhta. Yusuf rakamları ikinci bir peçeteye temize çekmiş, başına kocaman yazmış: “ORTAK?”'],
+      ['eda', 'Bu ne? Ortak mı? Siz ikiniz? Kafe mi açıyorsunuz? Bana söylemeden?'],
+      ['yusuf', 'Daha peçete aşamasındayız abla. Pardon. Eda Hanım.'],
+      ['eda', 'Eda yeter. Peçete aşaması en tehlikeli aşamadır. Kuzenim bir peçeteyle dönerci açtı, iki yılda üç kere battı.'],
+      [N, 'Yusuf’un kulakları kızarıyor. Eda peçeteyi alıp okuyor. Finansçı bakışı. Dudakları kıpırdıyor, kafasından bölme yapıyor.'],
+      ['eda', 'Kira altmış bin? Aylık mı? Aylık. Yusuf, bu kira değil, fidye.'],
+      ['yusuf', 'Dayım öyle yazdı. Dayım her şeyi biraz büyük yazar. Bıyığını da öyle bırakır.'],
+      [N, 'Eda telefonuna bakıyor. On beş dakikası çoktan bitti. Ama ayakları kapıya gitmiyor. Peçeteye gidiyor.']],
+      tepki: [
+        { satir: 2, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Otuz bir yaş genç sayılır.' }, { t: '(kaş kaldır)', y: 0 }, { t: 'Abla işte.', y: -1, ifade: 'kizgin', cevap: 'Sen de mi? Sen de mi?' }] },
+        { satir: 9, secenekler: [{ t: 'Fidye, aynen.', y: 1, ifade: 'gulumse', cevap: 'Bak, o da diyor. Altı yıl rakama baktı bu.' }, { t: '(peçeteye bak)', y: 0 }, { t: 'Abartma.', y: -1, cevap: 'Abartmıyorum. Bölüyorum.' }] }],
+      ipucu: 'Eda’yı bir işin içine katmak onu sana bağlar. Dışında tutmak onu korur. Konuyu değiştirmek ise Eda’da hiç işlemez.',
+      choices: [
+        { t: '“Eda, finans senden. Dört yüz elli bini bir böl bakalım.”', to: 'g5masa2', set: 'g5_eda_finans', guven: { eda: +1 }, adim: 'm5_yan.eda' },
+        { t: '“Daha peçete, Eda. Kimseye söyleme. Ofiste hiç.”', to: 'g5masa2', set: 'g5_pecete_sir' },
+        { t: '“Telefonun çalıyor bu arada.” Çalmıyor.', to: 'g5masa2', set: 'g5_konu' }] },
+
+    g5masa2: { set: 'kafe', on: ['eda', 'yusuf'], lines: [
+      ['eda', 'Bölüyorum. Dört yüz elli bölü üç. Ben de varmışım gibi bölüyorum, yanlış anlama. Yüz elli. Benim kıdemim tutmaz. Ama tutabilir.', 'g5_eda_finans'],
+      ['yusuf', 'Siz de mi? Abla, pardon, Eda. Üç kişi olursak dayım bayılır.', 'g5_eda_finans'],
+      ['eda', 'Söylemem. Ofiste kimseye. Ama Seda’ya söylerim. Seda ofis sayılmaz, Seda bir haber ajansı.', 'g5_pecete_sir'],
+      ['yusuf', 'Seda kim?', 'g5_pecete_sir'],
+      ['eda', 'Çalmıyor. Bana bunu yapma. Altı yıl toplantılarda bunu yaptın.', 'g5_konu'],
+      ['yusuf', 'Hocam, yakalandın.', 'g5_konu'],
+      [N, 'Eda bu sefer gerçekten gidiyor. Kapıda dönüp önce Yusuf’a, sonra sana bakıyor. “Vanilya şişesi” diyor. “Bekliyor, değil mi?” Yusuf başını sallıyor.'],
+      [N, 'Kapının çanı. Yusuf peçeteyi katlayıp önlüğünün cebine koyuyor. Sonra cebinin üstüne bir kere vuruyor. Yerinde mi diye.']],
       next: 'e7' },
 
     e7: { set: 'kafe', on: ['yusuf'], lines: [
@@ -207,6 +325,9 @@ export const bolum5 = {
       ['nermin', 'Elimizde fesih yazısı var. İlan var. Bu ikisi yeter mi? İşe iade için belki. Ama karşı taraf sert gelecek. Daha fazlası lazım. Neden seni? Bunun cevabı lazım.', 'delil_ilan'],
       ['nermin', 'Elimizde fesih yazısı var. Bir de senin sözün. Söz, kâğıdın yanında hafif kalır. İlanı bulmalıyız. Silinmeden.', '!delil_ilan'],
       [N, 'Nermin Hanım bir an susuyor. Telefonda bir çakmak sesi. Sonra bir küfür, yumuşak, kendine. “Yedi yıl” diyor. “Hâlâ çakmak taşıyorum. Yakmıyorum ama taşıyorum.” Avukatlar da bazı şeyleri bırakamaz.'],
+      ['nermin', 'Bir de cumartesi notunu okudum. Saat saat. Arabulucuya onu okuyacağım, kendi ağzımdan.', 'g4_not_tam'],
+      ['nermin', 'Bir de “VAPUR soru işareti” başlıklı notunu okudum. Üç kere. Üçüncüde anladım. Bir daha sırasıyla yaz.', 'g4_not_karisik'],
+      ['nermin', 'Dosyaya “H.” diye bir sayfa açtım. Kayıtsız numara. Kimin olduğunu biliyoruz. Bilmemiz yetmiyor, göstermemiz lazım.', 'm4_vapur'],
       ['nermin', 'Bir de şunu bil. Arabuluculukta karşı taraf genelde önce düşük bir teklif yapar. Sonra yükseltir. Sonra “son teklif” der. Son teklif hiçbir zaman son değildir. Ta ki gerçekten son olana kadar.'],
       ['nermin', 'Şimdi sana bir şey soracağım ve dürüst cevap ver. Arabulucu masasına oturduğumuzda, ne istiyorsun? Ben masada senin ne istediğini bilmezsem, karşı taraf bilir. Onlar sana ne istediğini söyler.'],
       [N, 'Pencerenin kenarındaki sardunya. Geçen hafta kurumuştu. Bugün bir yaprak çıkarmış. Yeşil, minicik. Nermin Hanım sulamış demek.']],

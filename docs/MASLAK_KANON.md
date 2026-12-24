@@ -164,3 +164,21 @@ Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrınt�
   b2 süreli karar (varsayılan asgari). g2anne annenle yazışma; g2priz; g2yusuf: kasa defterinde askıda çay iki kere yazılmış (g2_kasa_bak / g2_kasa_tost / g2_kasa_yok).
 - 3: soğuk açılış (Nermin’in odası). Görev `m3_koz` (ilan / sira / kanit / anlat). Yan `m3_yan`. c5 süreli karar (varsayılan anne_bilmez).
   g3sira, g3kanit (Nermin’e eylül maili ya da iptal listesi), g3nermin: Nermin’in ilk davası kendi patronunaydı, 31 yaşında (g3_nermin_sor / _hazir / _is). c3 ikiye bölündü (c3b).
+
+## Görevler ve mini oyunlar (4-6. bölüm eki)
+Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; o bayrak aynı ya da sonraki bölümde bir satırda anılır.
+- 4: soğuk açılış (vapurda “büyütürsen”). Görev `m4_vapur` “Vapurdan eli boş inme” (kayit / mont / not / deniz, 3 yeter; ödül: Nermin’in dosyasında “H.” sayfası,
+  5. bölümde Nermin anar). Yan `m4_yan` (hat / kopya). g4ara: Hakan Bey büfedeyken montunda ikinci, ucuz bir telefon ve perşembe 23.12 tarihli Kristal Kule otopark fişi
+  (aradığı saatte ofisteymiş) → g4_iki_telefon (d8’deki kayıtsız “H.” mesajında anılır) / g4_yakalandi (d3’te Hakan: “Ben de senin dosyana bakıyorum”).
+  d3 süreli karar (varsayılan hakan_dusun). g4sira: vapuru Nermin için sırayla not et → g4_not_tam / g4_not_karisik (“VAPUR?” notu; 5. bölümde Nermin anar).
+  g4sarp: üçlü arama, Sarp cumartesi ofiste (sensörlü lambalar, kravat cebinde), Eda menemen başında; oyuncu çoğunlukla dinler → g4_sarp_kopya / g4_nobet / g4_kapat
+  (6. bölüm f0’da Sarp: kopya flaş bellekte, çorabında; ya da Eda günde üç kez masasının önünden geçiyor).
+- 5: soğuk açılış (Selim Bey’in tablosu). Görev `m5_is` “Kırk dakikayı kazan” (prova / salon / vaka / ref, 3 yeter). Yan `m5_yan` (pecete / eda).
+  g5sohbet: asansörde Deniz Pınar Hanım’ı oynar → g5_prova / g5_prova_kotu (e2’de “neden ayrıldınız” sorusunda anılır). g5ara: boş bekleme salonu; camın arkasında
+  sarı satırlı tablo, “Adaylar için. Selim’e verme. P.” kurabiyeleri → g5_tablo (e3’te vakayı tanırsın; çözümü değiştirmez) / g5_kurabiye (Pınar Hanım: “kurabiyelerimi koklamışsınız”).
+  e4 süreli karar (varsayılan maas_dusuk). g5masa: Eda ikinci telefonunu almaya döner, Yusuf ona vanilya şişesi ayırmış, “ORTAK?” peçetesi; Eda “kira değil fidye” der
+  → g5_eda_finans (6. bölüm gecesi Eda’dan “Sıfırıncı Kat finans taslak v1.xlsx”) / g5_pecete_sir / g5_konu.
+- 6: soğuk açılış (delil duvarında boşluk). Görev `m6_duvar` “Duvara bir not daha” (tablo / plan / eda / anahtar, 3 yeter; ödül deniz +1). Yan `m6_yan` (nevzat / riza).
+  g6sira: Kasım planı (27-30 Kasım giriş → 30 Kasım kapanış → brüt prim → aralıkta iptal) → g6_plan_tam / g6_plan_karisik (f6 duvarında ortadaki boşluk dolar ya da boş kalır).
+  g6yusuf: Eda kafenin sabit telefonunu arar, Yusuf hoparlöre alır; oyuncu susar, tepkiyle katılır. g6ara: gece apartman önünde Deniz’in anahtarı (kaktüslü anahtarlık)
+  → g6_anahtar (f6 duvarında “Bütçe’nin ikizi”) / g6_cevdet_gece (Cevdet Bey pijamayla yedek anahtar verir; f5’te göz kırpar, Murat’a söylememiştir). f5 süreli karar (varsayılan murat_kibar).
