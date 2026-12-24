@@ -17,9 +17,32 @@ import { N } from '../_ortak.js';
 
 export const cast = {};
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar"):
+//   g2soguk soğuk açılış (gizli numara) -> b0 · g2saadet Saadet Hanım'la büyük harfli yazışma (sohbet)
+//   g2nazmi arka kapıda Nazmi Usta (uzun konuşma) · g2kanit Saadet Hanım'a kanıt göster (kanıt) · b4 süreli karar (varsayılan: dinle)
+//   Yeni bayraklar (sonraki bölümler kullanmaz): g2_usta_soz / g2_usta_limon / g2_usta_sus
 export const bolum2 = {
-  start: 'b0',
+  start: 'g2soguk',
+  onceki: [
+    ['Perşembe gecesi puanın 4,87’den 4,79’a düştü. Sebep: “çorba soğuktu.” Bütün grubun puanı aynı gece düştü.'],
+    ['Saadet Hanım’ın telefonunda sahte bir e-Devlet mesajı gördün.', 'delil_sms'],
+    ['Saadet Hanım telefonunu sana uzattı. Senin acelen vardı.', 'saadet_gec'],
+    ['Volkan Telegram’dan “avukat evrakı” taşıyor. Tanesi bin beş yüz lira.'],
+    ['Gece dört onda Saadet Hanım’dan bir sipariş notu geldi: “SAVCI OLDUĞUNU SÖYLEDİ. KORKTUM.”']],
+  gorevler: [
+    { id: 'k2_hafta', ad: 'Bir haftayı idare et', alt: 'Saadet Hanım “bir hafta idare et” dedi. Bir haftada bir dolandırıcıyı tanıman gerek.',
+      adimlar: [{ id: 'saadet', ad: 'Saadet Hanım’ın güvenini kaybetme' }, { id: 'kanit', ad: 'Ona bir kanıt göster' }, { id: 'numara', ad: 'Arayan numarayı aklına yaz' }, { id: 'anne', ad: 'Annene danış' }], gerek: 3,
+      odul: { guven: { saadet: +1 }, not: 'Saadet Hanım sana daha çok güveniyor · sezon ipucu: dolandırıcılar parayı bir “görevli kurye”yle alır.' } },
+    { id: 'k2_yan', ad: 'Usta’nın limonu', yan: true, alt: 'Nazmi Usta otuz yıldır Saadet Hoca’nın çorbasına limon kaçırıyor. Neden?',
+      adimlar: [{ id: 'usta', ad: 'Nazmi Usta’yı dinle' }],
+      odul: { not: 'Nazmi Usta’nın sırrını öğrendin. Sende kalsın.' } }],
   nodes: {
+    g2soguk: { set: 'apartman', soguk: true, lines: [
+      [N, 'Bir mutfak masası. İki kâse mercimek, biri dokunulmamış. Masanın ortasında bir telefon titriyor. Ekranda: “Gizli numara.”'],
+      [N, 'Kibar, sakin, resmî bir erkek sesi: “Yanınızda kimse var mı şu an?”'],
+      [N, 'Yetmiş dokuz yaşında bir kadın sana bakıyor. Gözlerini kaçırmadan “Yok” diyor. “Yalnızım.”'],
+      [N, 'Bu masaya oturmak için önce sabahın dördünde seksen iki basamak çıkman gerekecek.']],
+      next: 'b0' },
     b0: { set: 'apartman', mood: 'gece', bolum: 'Bölüm 2 · Kapıya Bırakıldı', on: ['saadet'], lines: [
       [N, 'Saat dört yirmi. Saadet Hanım kapıyı zinciri takılıyken açıyor. Sabahlığının üstüne bir hırka almış, elinde o çatlak ekranlı telefon.'],
       ['saadet', 'Geldin mi? Geldin. Allah razı olsun. İçeri gir, sesimiz çıkmasın. Duvarların kulağı var demişti.'],
@@ -53,7 +76,61 @@ export const bolum2 = {
       [N, 'Merdivenleri iniyorsun. Seksen iki basamak. Her basamakta kafanda aynı cümle: kimseye söyleme. Dolandırıcının en sevdiği cümle bu. Bunu biliyorsun.'],
       [N, 'Aşağıda Fıstık’ın üstünde bir kedi uyuyor. Kovmuyorsun. Selenin kenarına oturup sabahın ilk ezanını dinliyorsun. Kurtuluş’ta ezan üç ayrı camiden, üç ayrı hızda okunur.'],
       [N, 'Telefonunda yeni bir bildirim. Kapıda: “Dün gece harika iş çıkardın şampiyon! Bugün de prim günü!” Kapıcık bir yumruk kaldırmış. Kanatlı bir paketin yumruğu olur mu? Bu uygulamada olur.']],
-      next: 'b1' },
+      next: 'g2saadet' },
+
+    // Mini oyun (sohbet): sabah altı, Saadet Hanım büyük harfle yazıyor (gözlüğü yok).
+    g2saadet: { set: 'sokak', lines: [
+      [N, 'Sabah altı. Daha eve varmadan telefon titriyor. Saadet Hanım. Büyük harflerle.']],
+      ipucu: 'Korkmuş biri sana yazıyorsa, cevabın bir kapı. Fazla zorlarsan kapanır.',
+      oyun: { tur: 'sohbet', kim: 'saadet', soru: 'Saadet Hanım uyuyamamış. Yazıyor.', akis: [
+        ['saadet', 'GÜNAYDIN EVLADIM. UYUDUN MU'],
+        ['saadet', 'BEN UYUYAMADIM. PAMUK DA UYUYAMADI. İKİMİZ PENCEREDEYİZ'],
+        { secenek: [
+          { t: 'Uyuyun biraz. Öğlen çorbayla gelirim.', y: 1, cevap: [['saadet', 'PEKİ. MERCİMEK. KÜÇÜK AYRAN'], ['saadet', 'BİR DE BİSKÜVİ. PAMUK İÇİN DEĞİL']] },
+          { t: 'Kimseye söylemedim, merak etmeyin.', y: 0, cevap: [['saadet', 'AFERİN. SEN İYİ ÇOCUKSUN']] },
+          { t: 'Bir daha ararsa açmayın.', y: -1, cevap: [['saadet', 'AÇARIM. SAVCI O. AÇMAZSAM ŞÜPHELİ OLURUM']] }] },
+        ['saadet', 'BÜYÜK HARFLE YAZIYORUM ÇÜNKÜ GÖZLÜĞÜMÜ BULAMADIM. KIZMA'],
+        { secenek: [
+          { t: 'Kızmıyorum. Büyük harf güzel.', y: 1, cevap: [['saadet', 'RAUF DA ÖYLE DERDİ. BÜYÜK HARF NETTİR DERDİ']] },
+          { t: 'Caps lock’u kapatayım mı size?', y: 0, cevap: [['saadet', 'O NE EVLADIM. KAPATMA. KORKARIM']] }] },
+        ['saadet', 'BİR HAFTA. SÖZ VER'],
+        { secenek: [
+          { t: 'Söz.', y: 1, cevap: [['saadet', 'MERCİ']] },
+          { t: 'Söz veremem Saadet Hanım. Ama yanınızdayım.', y: 0, cevap: [['saadet', 'YANIMDA OL YETER'], ['saadet', 'ÖĞLEN GEL']] }] }],
+        sonucMetni: { iyi: 'Saadet Hanım bir kalp gönderiyor. Yanlışlıkla iki tane. Belki yanlışlıkla değil.', orta: 'Saadet Hanım çevrimdışı oluyor. Penceresinde bir ışık hâlâ yanıyor.', kotu: 'Saadet Hanım mesajları siliyor. Ama sende duruyorlar.' } },
+      choices: [
+        { t: 'Saadet Hanım’la yazıştın. Öğlen çorbayla gideceksin.', to: 'b1', sonuc: 'iyi', adim: 'k2_hafta.saadet' },
+        { t: 'Saadet Hanım’la kısaca yazıştın.', to: 'b1' }] },
+
+    // Arka kapıda Nazmi Usta: uzun, karşılıklı konuşma.
+    g2nazmi: { set: 'kafe', on: ['nazmi'], lines: [
+      [N, 'Paketi alıp çıkarken Nazmi Usta seni arka kapıya çağırıyor. Soğuk hava deposunun önü, bir kasa limon, bir de devrik bir tabure.'],
+      ['nazmi', 'Otur bir dakika. Çorba bekler. Ben de bekleyemem ama bekliyorum.'],
+      ['nazmi', 'Hoca ilk geldiğinde, Rauf Hoca öleli bir hafta olmuştu. Şu cam kenarına oturdu. Bir mercimek söyledi. Üç saat içti.'],
+      [N, 'Nazmi Usta bir limonu eline alıp çeviriyor. Bıçağı yok elinde. Sadece çeviriyor.'],
+      ['nazmi', 'Üç saatte bir kâse çorba soğur, ısınır, yine soğur. Ben de her soğuduğunda yenisini koydum. Yanına da limon.'],
+      ['nazmi', 'Hoca hiç sormadı limon nereden geliyor. Ben de hiç söylemedim. Otuz yıl. Bir kere bile.'],
+      ['nazmi', 'Hoca’nın derdi artık benim de derdim. Sen anlattın, ben dinledim. Kepçe şahit.', 'nazmiye_soyle'],
+      [N, 'Nazmi Usta limonu kasaya geri koyuyor. Sana bakıyor. Bakışı kepçe vuruşu gibi: tek, net.'],
+      ['nazmi', 'Şimdi sen söyle. O kapıya her gün sen çıkıyorsun. Hoca iyi mi?']],
+      tepki: [
+        { satir: 2, secenekler: [{ t: 'Üç saat mi?', y: 0, ifade: 'saskin', cevap: 'Üç saat. Ben saydım. Saatime baktım, çorbaya baktım.' }, { t: '(sessizce dinle)', y: 0 }, { t: 'Siz de bekledin.', y: 1, ifade: 'gulumse', cevap: 'Ben ocağın başındaydım zaten. Bekledim sayılmaz.' }] },
+        { satir: 5, secenekler: [{ t: 'Hiç mi?', y: 0, cevap: 'Hiç. Söylersen limon değil, sadaka olur.' }, { t: 'Ben de söylemem.', y: 1, ifade: 'gulumse', cevap: 'Aferin. Bu mutfakta madalya böyle takılır.' }, { t: 'Söylemek lazım.', y: -1, ifade: 'kizgin', cevap: 'Her şeyi söylemek lazım değil evladım.' }] }],
+      ipucu: 'Nazmi Usta’ya ne dersen, Hoca’nın çorbasına bir dilim daha düşer ya da düşmez.',
+      choices: [
+        { t: '“İyi değil Usta. Ama sizin limonunuzu seviyor.”', to: 'g2nazmi2', set: 'g2_usta_soz', adim: 'k2_yan.usta' },
+        { t: '“Limonu da bana verin, ben götürürüm.”', to: 'g2nazmi2', set: 'g2_usta_limon', adim: 'k2_yan.usta' },
+        { t: '“İyi Usta. İyi.” Kalk.', to: 'g2nazmi2', set: 'g2_usta_sus' }] },
+
+    g2nazmi2: { set: 'kafe', on: ['nazmi'], lines: [
+      ['nazmi', 'Seviyor. Otuz yıldır seviyor, bir kere söylemedi. Öyle insanlar vardır. Sevgisini limon gibi kabuğunda saklar.', 'g2_usta_soz'],
+      [N, 'Nazmi Usta önlüğünün ucunu parmaklarında döndürüyor. Gözü yerde. Sonra kalkıp kepçeyi tencereye üç kere vuruyor. Üç vuruş: herkes işine.', 'g2_usta_soz'],
+      ['nazmi', 'Al. İki dilim. Biri Hoca’ya, biri sana. Seninki dolandırıcıya karşı. Vitamin.', 'g2_usta_limon'],
+      [N, 'Limonları cebine koyuyorsun. Cebin limon kokuyor. Kapıda’nın turuncu çantası bile bir an limon kokuyor.', 'g2_usta_limon'],
+      ['nazmi', 'İyi mi? Yüzün öyle demiyor. Neyse. Sen bilirsin. Ama yüzünü Hoca’ya götürme, o yüz okur.', 'g2_usta_sus'],
+      [N, 'Nazmi Usta tabureyi düzeltip mutfağa dönüyor. Kapıda bir an duruyor, dönmeden “Çorba soğumasın” diyor.', 'g2_usta_sus'],
+      [N, 'Arka kapı kapanıyor. Sokakta bir kedi limon kasasının kokusunu alıp burnunu buruşturuyor. Kediler limonu sevmez. Saadet Hoca sever.']],
+      next: 'b3' },
 
     b1: { tel: { ad: 'Annen', tur: 'dm' }, set: 'sokak', on: [], lines: [
       [N, 'Sabah sekiz. Üç saat uyudun. Telefon çalıyor, ekranda “Annem” yazıyor. Nöbetten çıkmış, servis bekliyor.'],
@@ -69,7 +146,7 @@ export const bolum2 = {
       [N, 'Saadet Hanım’ın “kimseye söyleme” sözü bir yanında, annenin “susma” sözü öbür yanında. İkisi de senden bir şey istiyor.']],
       ipucu: 'Annen hastanede her gece bu tür hikâyeler dinliyor. Ona ne kadarını söylersen o da sana o kadarını öğretir.',
       choices: [
-        { t: '“Anne, bir müşterim var. Ona da aynısını yapıyorlar galiba.”', to: 'b2', set: 'anneye_saadet', guven: { anne: +1 } },
+        { t: '“Anne, bir müşterim var. Ona da aynısını yapıyorlar galiba.”', to: 'b2', set: 'anneye_saadet', guven: { anne: +1 }, adim: 'k2_hafta.anne' },
         { t: '“Tamam anne. Görürsem söylerim.” Başka bir şey deme.', to: 'b2', set: 'anneye_sakla' },
         { t: '“Anne, beni ararlarsa para verme, ben kaza yapmam, Fıstık yapar.”', to: 'b2', set: 'anneye_saka', guven: { anne: +1 } }] },
 
@@ -107,7 +184,7 @@ export const bolum2 = {
       [N, 'Market listesi: “İki simit, bir ayran, bir kutu kedi maması, tavuklu, böbrek dostu. Lütfen böbrek dostu. Böbrek dostu olmayanı geri gönderirim.”'],
       ['tuba', 'Böbrek dostu kedi maması. Bu bir veteriner. Ya da kedisine çok düşkün bir terörist.'],
       [N, 'Marketten mamayı alıyorsun. Rafta üç tür var. Birinin üstünde böbrek resmi var. Böbrek mi, fasulye mi, emin değilsin. Onu alıyorsun.']],
-      next: 'b3' },
+      next: 'g2nazmi' },
 
     b3: { set: 'hastane', on: ['selin'], lines: [
       [N, 'Feriköy Gece Veteriner Kliniği. Bir apartmanın zemin katı. Camında bir kedi silueti, altında “Yirmi dört saat açık. Gerçekten.” Gerçekten kelimesi sonradan eklenmiş, başka bir renk kalemle.'],
@@ -146,7 +223,27 @@ export const bolum2 = {
       [N, 'Sabah Cengiz’i aramış mı diye soruyorsun. “Aradım” diyor. “Mesajına cevap verdi. Toplantıdaymış. Akşam ararmış.” Akşam. Hep akşam.', 'savci_cengiz'],
       [N, 'Sabah sakin kafayla konuşacaktınız. Saadet Hanım’ın kafası sakin değil. Gözlerinin altı mor, saçları dün gece nasılsa öyle.', 'savci_uyu'],
       [N, 'Polisi aramak istediğin için sana bir an çekinerek bakıyor. Sonra içeri alıyor. Başka kimi var ki?', 'savci_polis'],
-      [N, 'Mercimeği mutfak masasına koyuyorsun. Saadet Hanım iki kâse çıkarıyor. “Otur” diyor. “Bisküvi de aldım, sen ye.” Pamuk masanın altında senin ayakkabı bağcığınla kavga ediyor.'],
+      [N, 'Mercimeği mutfak masasına koyuyorsun. Saadet Hanım iki kâse çıkarıyor. “Otur” diyor. “Bisküvi de aldım, sen ye.” Pamuk masanın altında senin ayakkabı bağcığınla kavga ediyor.']],
+      next: 'g2kanit' },
+
+    // Mini oyun (kanıt): Saadet Hanım'a "Savcı Bey"in dolandırıcı olduğunu göster. Tam inanmaz (kanon), ama aklına düşer.
+    g2kanit: { set: 'apartman', on: ['saadet'], lines: [
+      ['saadet', 'Savcı Bey sabah yine aradı. Çok kibar. “Hanımefendi” diyor. Dolandırıcı “hanımefendi” der mi, evladım?'],
+      [N, 'Der. Hem de en çok onlar der. Ama bunu söylemek yetmez. Saadet Hanım kırk yıl öğretmenlik yapmış. Kanıt ister.']],
+      ipucu: 'Bir öğretmeni ikna etmek için ders anlatma. Ödevi önüne koy.',
+      oyun: { tur: 'kanit', kim: 'saadet', soru: 'Saadet Hanım’a “Savcı Bey”in kim olduğunu göster.',
+        esyalar: [
+          { id: 'sms', delil: 'sms', sonuc: 'dogru', tepki: 'Saadet Hanım sahte mesaja bir daha bakıyor. “Doğrulama iki türlü yazılmış” diyor. Öğretmen gözü. Sonra telefonu ters çeviriyor. “Ama Savcı Bey başka.” Sesi eskisi kadar emin değil.' },
+          { id: 'acil', ad: 'Annenin anlattığı', t: 'Acile getirilen seksen yaşında teyze. “Oğlunuz kaza yaptı” diye aramışlar, parasını almışlar.', sonuc: 'dogru', tepki: 'Saadet Hanım dinliyor. “Benim oğlum yok ki” diyor, bir an gülüyor. Sonra gülmesi yarım kalıyor. “Ama yeğenim var.”' },
+          { id: 'kapicik', ad: 'Kapıcık bildirimi', t: '“Hadi şampiyon! Prim günü!” Kanatlı bir paket yumruğunu kaldırmış.', sonuc: 'komik', tepki: 'Saadet Hanım ekrana bakıyor. “Bu ne evladım? Kanatlı kutu mu?” Konu bir dakikalığına kanatlı kutuya kayıyor. Bir dakikalığına korkmuyor.' },
+          { id: 'zarf', ad: '“Merci” zarfı', t: 'Dünkü zarf. İçinde beş lira, üstünde Saadet Hanım’ın yazısı.', sonuc: 'yanlis', tepki: 'Saadet Hanım zarfa bakıp gülümsüyor. “Beğendin mi? Yarın da yazarım.” Bunu göstermek istememiştin aslında.' }],
+        sonucMetni: { dogru: 'Saadet Hanım ikna olmadı. Ama kaşığı bıraktı ve pencereye baktı. Bir öğretmen düşünürken pencereye bakar.', yanlis: 'Saadet Hanım konuyu çorbaya getiriyor. “Soğumasın” diyor. Soğuyan çorba değil.', komik: 'Saadet Hanım gülüyor. Bu sabah ilk defa. Kanıt değil ama ilaç.' } },
+      choices: [
+        { t: 'Saadet Hanım’a bir kanıt gösterdin. Aklına düştü.', to: 'b4c', sonuc: 'dogru', adim: 'k2_hafta.kanit' },
+        { t: 'Saadet Hanım’ı güldürdün. Kanatlı kutuyla.', to: 'b4c', sonuc: 'komik' },
+        { t: 'Saadet Hanım’a gösterdiğin şey işe yaramadı.', to: 'b4c' }] },
+
+    b4c: { set: 'apartman', on: ['saadet'], lines: [
       [N, 'Tam ilk kaşığı alacakken Saadet Hanım’ın cep telefonu çalıyor. Ekranda bir numara yok. “Gizli numara” yazıyor.'],
       [N, 'Saadet Hanım donuyor. Sonra telefonu açıp kulağına götürüyor. Ses o kadar yüksek ki sen de duyuyorsun. Yaşlıların telefonu hep son ses.'],
       [N, 'Bir erkek sesi. Kibar, sakin, resmi. “Saadet Hanım, Savcı Kemal. Rahatsız ediyorum. Yanınızda kimse var mı şu an?”'],
@@ -155,9 +252,10 @@ export const bolum2 = {
       [N, 'Saadet Hanım “Peki efendim” diyor. Sonra sana bakıp bir parmağını dudağına götürüyor. Şşş. Telefonun ekranı masanın üstünde, sana dönük.'],
       [N, 'Ekranda konuşma süresi akıyor. Bir dakika on iki saniye. Bir dakika on üç. Ses hâlâ konuşuyor. Senin elin masanın üstünde, telefona bir karış uzakta.']],
       ipucu: 'Bir telefona uzanmak, bir telefonu dinlemek ya da bir kadının gözüne bakmak. Üçü de bir şey öğretir; biri bir kapıyı kapatır.',
+      sure: 9,
       choices: [
         { t: 'Telefonu kap. “Sen kimsin lan? Savcı mısın? Hangi savcılık?”', to: 'b4b', set: 'telefon_al', guven: { saadet: -2, cemo: +1 } },
-        { t: 'Hiç ses çıkarma. Ekrana bak, ne görebiliyorsan aklına yaz.', to: 'b4b', set: ['telefon_dinle', 'numara_gordu'] },
+        { t: 'Hiç ses çıkarma. Ekrana bak, ne görebiliyorsan aklına yaz.', to: 'b4b', set: ['telefon_dinle', 'numara_gordu'], adim: 'k2_hafta.numara', varsayilan: true },
         { t: 'Saadet Hanım’a bir kâğıt uzat: “KAPATIN. BU DOLANDIRICI.”', to: 'b4b', set: 'telefon_isaret', guven: { saadet: +1 } }] },
 
     b4b: { set: 'apartman', on: ['saadet'], lines: [

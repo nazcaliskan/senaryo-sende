@@ -16,9 +16,30 @@ import { N } from '../_ortak.js';
 
 export const cast = {};
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar"):
+//   g3soguk soğuk açılış (buzdolabındaki not) -> c0 · g3ara Burak gelmeden toplantı odasına bak (ara)
+//   g3sira notun planını sırala (sıra) · g3tuba kasada Tuba (uzun konuşma) · c5 süreli karar (varsayılan: lahmacun, sus)
+//   Yeni bayraklar (sonraki bölümler kullanmaz): g3_tuba_goz / g3_tuba_burc / g3_tuba_hayal
 export const bolum3 = {
-  start: 'c0',
+  start: 'g3soguk',
+  onceki: [
+    ['Gece “Savcı Kemal Bey” Saadet Hanım’ı aradı: “Kimseye söylemeyin. Polisin içinde de onlar var.”'],
+    ['Arama geçmişinde bir numara gördün: 0850 ile başlıyor, 4417 ile bitiyor.', 'numara_gordu'],
+    ['Puanın 4,74’e düştü. Burak seni pazartesi Maslak’a çağırdı: “Aile olarak.”'],
+    ['Saadet Hanım büyük harflerle yazdı: “PAZARTESİ BANKAYA GİDECEĞİM. SEN GELME.”']],
+  gorevler: [
+    { id: 'k3_not', ad: 'Perşembeye iki gün', alt: 'Kapıda seni izliyor, “Savcı Bey” Saadet Hanım’ı. Sen de izle: plazayı, notu, planı.',
+      adimlar: [{ id: 'ofis', ad: 'Plazada etrafa bak' }, { id: 'kayit', ad: 'Burak’ın teklifini kaydet' }, { id: 'not', ad: 'Buzdolabındaki notu kaydet' }, { id: 'plan', ad: 'Dolandırıcının planını çöz' }], gerek: 3,
+      odul: { guven: { cemo: +1 }, not: 'Cemo sana daha çok güveniyor · sezon ipucu: “görevli”nin ceketine bak.' } },
+    { id: 'k3_yan', ad: 'Akrep gözlemi', yan: true, alt: 'Tuba her şeyi görür. Ona neye bakacağını söyle.',
+      adimlar: [{ id: 'tuba', ad: 'Tuba’yı gözcü yap' }],
+      odul: { not: 'Lezzet Durağı’nda bir çift göz artık senin için açık.' } }],
   nodes: {
+    g3soguk: { set: 'apartman', soguk: true, lines: [
+      [N, 'Bir buzdolabının kapağı. Mıknatısların arasında titrek bir el yazısı.'],
+      [N, '“Kimseye söyleme.” Altında bir gün, bir saat, bir şifre. Kâğıdın köşesi buzdolabının soğuğundan kıvrılmış.'],
+      [N, 'Bu notu okuyan sen olacaksın. Ama önce Maslak’ta, yirmi ikinci katta, biri sana yulaf sütlü bir aile masalı anlatacak.']],
+      next: 'c0' },
     c0: { set: 'ofis', bolum: 'Bölüm 3 · Bir Yıldız', on: ['burak'], lines: [
       [N, 'Pazartesi, dokuz elli beş. Maslak’ta cam bir plaza. Turnikede güvenlik kaskına bakıp “Kurye girişi arkada” diyor. Sen kurye girişinden değil, randevudan geliyorsun.'],
       [N, 'Asansör yirmi ikinci kata çıkıyor. Kapı açılınca karşında kocaman bir duvar yazısı: “Biz bir aileyiz.” Altında Kapıcık, kanatlarını açmış, sarılmaya hazır.'],
@@ -27,7 +48,27 @@ export const bolum3 = {
       [N, 'Volkan’la iddia da bitti. O iki yüz elli üçte kapattı. Bu hafta her gün ona çay ısmarlayacaksın. Volkan çayı şekersiz içiyor ama iki şeker istiyor. İntikam bu.', 'volkan_yaris'],
       [N, 'Plazanın önüne gelirken aşağıda yedi motor gördün. Cemo, Ali alçılı koluyla, beş kişi daha. Senin mesajınla başlayan yedi kişi. Güvenlik onları içeri almadı. Seni aldı, çünkü randevun var.', 'grup_itiraz'],
       [N, 'Aşağıda kimse yoktu. Sessiz geldin, sessiz çıktın asansöre. Cemo’nun grubunda yedi kişi “beraber gidelim” demişti. Onlar saat on bire randevulu. Sen dokuz elli beşe.', 'grup_sessiz'],
-      [N, 'Koridorda yürürken cam bölmelerin arkasında yüzlerce ekran görüyorsun. Haritalar, grafikler, renkli noktalar. Bir ekranda kocaman bir sayaç: “Bugün teslim edilen sipariş: 48.211.” Sayaç sen bakarken kırk sekiz bin iki yüz on ikiye çıkıyor.'],
+      [N, 'Koridorda yürürken cam bölmelerin arkasında yüzlerce ekran görüyorsun. Haritalar, grafikler, renkli noktalar. Bir ekranda kocaman bir sayaç: “Bugün teslim edilen sipariş: 48.211.” Sayaç sen bakarken kırk sekiz bin iki yüz on ikiye çıkıyor.']],
+      next: 'g3ara' },
+
+    // Mini oyun (ara): Burak gelmeden toplantı odasına bak.
+    g3ara: { set: 'ofis', lines: [
+      [N, 'Seni toplantı odasına alıp “Burak Bey hemen geliyor” diyorlar. Hemen, plazada on dakika demek. Oda cam, masa beyaz, her şey seni izliyor gibi.']],
+      ipucu: 'Bir şirket kimi izlediğini duvara yazmaz. Tahtaya yazar, yazıcıda unutur, takvime not eder.',
+      oyun: { tur: 'ara', soru: 'Burak gelmeden odaya bak. Kapıda seni ne kadar tanıyor?', gerek: 2, hak: 3,
+        noktalar: [
+          { x: 30, y: 30, ad: 'Beyaz tahta', t: 'Yarım silinmiş bir liste: “Bu hafta: Dayanışma grubu, 11 aktif. Lider: C.D.” Altı iki kere çizilmiş.' },
+          { x: 74, y: 44, ad: 'Yazıcı', t: 'Tepside bir çıktı: “Kabul oranı yüzde doksanın altı: 41 kurye. Kaptan Kurye adayları.” Listede senin adın da var. Yanında soru işareti.' },
+          { x: 52, y: 62, ad: 'Masa takvimi', t: 'Cuma kutusuna yeşil kalemle: “Kaptan Kurye lansmanı. Basın.” Cuma, bir şeyin son günü gibi duruyor.' },
+          { x: 14, y: 56, ad: 'Duvar yazısı', bos: true, t: '“Biz bir aileyiz.” Harfler yapışkan. “Aileyiz”in y’si hafifçe düşmüş. Kimse yapıştırmamış.' },
+          { x: 86, y: 70, ad: 'Mini buzdolabı', bos: true, t: 'Yulaf sütü. Kutunun üstünde kâğıt: “Burak’ın, dokunmayın.” Aile ama süt ayrı.' },
+          { x: 40, y: 78, ad: 'Kapıcık peluşu', bos: true, t: 'Turuncu, kanatlı, gülümseyen bir peluş. Kanadının birinin dikişi atmış. Kapıcık da yoruluyor.' }],
+        sonucMetni: { tamam: 'Kapıda seni bir nokta olarak görmüyor. Seni bir liste olarak görüyor. Bu daha da kötü.', eksik: 'Kapı açılıyor. Burak giriyor, elinde iki bardak. Bakacak vaktin bitti.' } },
+      choices: [
+        { t: 'Toplantı odasında gözünü dört açtın.', to: 'c0b', sonuc: 'tamam', adim: 'k3_not.ofis' },
+        { t: 'Toplantı odasında Burak’ı bekledin.', to: 'c0b' }] },
+
+    c0b: { set: 'ofis', on: ['burak'], lines: [
       [N, 'Burak Bey seni toplantı odasında karşılıyor. Otuz dört yaşında. Beyaz spor ayakkabı, lacivert ceket, ceketin altında tişört. Tişörtte “Hustle” yazıyor. Üstüne bir de gülümseme giymiş.'],
       ['burak', 'Hoş geldin! Otur, otur. Kahve? Oat milk var. Yulaf sütü. Bilmiyorsan söyleyeyim, çok sağlıklı.'],
       [N, 'Masada senin ekran görüntülerin. Bir grafik. Kırmızı çizgi aşağı iniyor. Grafiğin adı “Kurye Performans Eğrisi: {ad}.”'],
@@ -60,7 +101,7 @@ export const bolum3 = {
       choices: [
         { t: '“Ben ispiyoncu değilim Burak Bey. Teşekkürler.”', to: 'c1b', set: 'burak_ret', guven: { cemo: +1, puan: -1 } },
         { t: '“Düşüneyim.” Ve gerçekten düşün.', to: 'c1b', set: 'burak_dusun', guven: { puan: +1 } },
-        { t: 'Cebindeki telefonda kaydı başlat. “Biraz daha anlatır mısınız?”', to: 'c1b', set: 'burak_kayit', guven: { cemo: +1 } }] },
+        { t: 'Cebindeki telefonda kaydı başlat. “Biraz daha anlatır mısınız?”', to: 'c1b', set: 'burak_kayit', guven: { cemo: +1 }, adim: 'k3_not.kayit' }] },
 
     c1b: { set: 'ofis', on: ['burak'], lines: [
       [N, 'Burak’ın gülümsemesi yerinde duruyor ama gözleri bir şey kaydediyor. “Saygı duyarım” diyor. “Ama teklif cumaya kadar geçerli. Belki fikrin değişir. Herkesin fikri değişir.”', 'burak_ret'],
@@ -114,8 +155,8 @@ export const bolum3 = {
       [N, 'Saadet Hanım arkanda duruyor. Notu gördüğünü görüyor. Mutfakta sadece buzdolabının vınlaması. Bir de Pamuk, kapının arkasında.']],
       ipucu: 'Bir not, bir mıknatıs ve bir kadının gözleri. Bazı kanıtlar bir telefona girer; bazıları ancak sorulunca anlam kazanır.',
       choices: [
-        { t: 'Saadet Hanım bakmazken notun fotoğrafını çek.', to: 'c4', set: 'not_foto', delil: 'dolap_notu', guven: { saadet: -1 } },
-        { t: '“Görevli kim, Saadet Hanım? Perşembe kim gelecek?”', to: 'c4', set: 'not_sor', delil: 'dolap_notu', guven: { saadet: +1 } },
+        { t: 'Saadet Hanım bakmazken notun fotoğrafını çek.', to: 'c4', set: 'not_foto', delil: 'dolap_notu', guven: { saadet: -1 }, adim: 'k3_not.not' },
+        { t: '“Görevli kim, Saadet Hanım? Perşembe kim gelecek?”', to: 'c4', set: 'not_sor', delil: 'dolap_notu', guven: { saadet: +1 }, adim: 'k3_not.not' },
         { t: 'Hiçbir şey deme. Notu hafızana yaz. Sonra Cengiz’i bul.', to: 'c4', set: 'not_cengiz' }] },
 
     c4: { set: 'apartman', on: ['saadet'], lines: [
@@ -149,7 +190,7 @@ export const bolum3 = {
       [N, 'Pamuk masaya atlıyor, kutuyu kokluyor. Saadet Hanım kutuyu kapatıp göğsüne bastırıyor. “Perşembe” diyor, sana değil, kutuya. “Perşembe sizi koruyacaklar.”', '!banka_polis'],
       [N, 'Kapı arkandan kapanıyor. Zincir. Kilit. Bir kilit daha. Pamuk kapının arkasında bir kere miyavlıyor, sonra susuyor.', 'banka_polis'],
       [N, 'Merdivenlerden iniyorsun. Seksen iki basamak. Üçüncü katta bigudili komşu teyze kapısını aralamış, seni bekliyor. “Hocanın bir derdi var” diyor. “Sen biliyorsun. Ben de bilmek istiyorum.” Kapısını kapatıyor, cevabını beklemeden. Bu mahallede bir sır, bir merdivende bile duramıyor.']],
-      next: 'c5' },
+      next: 'g3sira' },
 
     c5: { set: 'kafe', on: ['nazmi', 'tuba', 'volkan', 'cemo'], lines: [
       [N, 'Akşamüstü beş. Lezzet Durağı’nın arka kapısı. Mutfakta bir kalabalık. Tuba bir tepsi lahmacun taşıyor, Nazmi Usta tezgâhta, Cemo bir köşede, plazadan dönmüş.'],
@@ -163,10 +204,11 @@ export const bolum3 = {
       [N, 'Saadet Hanım’ın buzdolabındaki not gözünün önünde: “Görevli gelecek.” Volkan’ın telefonu masada, ekranı yukarıda. Bir Telegram bildirimi beliriyor. Görmüyorsun ne yazdığını. Ama Volkan hemen ters çeviriyor.'],
       [N, 'Cemo sana bakıyor. Nazmi Usta sana bakıyor. Tuba bir lahmacunu ağzına götürmüş, ısırmadan bekliyor. Herkes bir şey biliyor, ama kimse aynı şeyi bilmiyor.']],
       ipucu: 'Bir masada herkesin önünde sormak bir şeydir, kulağına eğilmek başka. Volkan’ın bu akşam neyi duyacağı, perşembe neyi yapacağını değiştirebilir.',
+      sure: 8,
       choices: [
         { t: 'Herkesin önünde: “Volkan, o evrakı kimden alıp kime veriyorsun?”', to: 'c5b', set: 'volkan_yuz', guven: { cemo: +1 } },
         { t: 'Dışarı çağır. Sigara içmediğin hâlde “bir sigara” de.', to: 'c5b', set: 'volkan_ozel' },
-        { t: 'Bir lahmacun al. Sus. Şimdilik.', to: 'c5b', set: 'volkan_lahmacun', guven: { puan: +1 } }] },
+        { t: 'Bir lahmacun al. Sus. Şimdilik.', to: 'c5b', set: 'volkan_lahmacun', guven: { puan: +1 }, varsayilan: true }] },
 
     c5b: { set: 'kafe', on: ['volkan', 'nazmi', 'tuba'], lines: [
       [N, 'Mutfak donuyor. Volkan’ın elindeki lahmacun havada kalıyor. Sonra yüzü kızarıyor. “Sana ne lan?” diyor. “Ben senin evrakına karışıyor muyum? Sen çorba taşı, ben evrak taşırım.”', 'volkan_yuz'],
@@ -181,7 +223,7 @@ export const bolum3 = {
       [N, 'Nazmi Usta önüne bir kâse çorba koyuyor. Kurye çorbası. Mercimek. Limonlu. Saadet Hoca’nın limonu.'],
       ['nazmi', 'Hocanın derdi ne, bilmiyorum. Sen biliyorsun. Bilen yük taşır. İç bunu. Yük taşıyan aç olmaz.', 'nazmiye_soyle'],
       ['nazmi', 'Hocanın derdi ne, söylemiyorsun. Söyleme. Ama çorbanı iç. Söylemeyen de aç olmaz.', '!nazmiye_soyle']],
-      next: 'c5c' },
+      next: 'g3tuba' },
 
     c5c: { set: 'kafe', on: ['cemo'], lines: [
       [N, 'Dışarıda, kurye taburelerinin birinde Cemo oturuyor. Kaskı dizlerinin üstünde. Çay ocağından getirdiği bardak elinde soğumuş.'],
@@ -195,6 +237,46 @@ export const bolum3 = {
       ['cemo', 'Ben sana yavaş git dedim, sen hiç yavaş gitmedin. Kimse gitmiyor. Uygulama yavaş gidene sipariş vermiyor. İşte mesele bu.'],
       [N, 'Cemo kalkıyor, kaskını takıyor. Gözlerinin içine bakmıyor, çünkü Cemo duygusal anlarda hep motorunun aynasına bakar. “Hadi” diyor. “Annen bekler. Benim annem de bekler. Bütün anneler bekler.”']],
       next: 'c6' },
+
+    // Mini oyun (sıra): merdivenden inerken notun planını kafanda sırala.
+    g3sira: { set: 'apartman', lines: [
+      [N, 'Seksen iki basamak. Her basamakta notun bir kelimesi. Kafanda bir takvim kuruluyor, ama sayfalar karışık.']],
+      ipucu: 'Dolandırıcının planı da bir teslimat rotası. Önce telefon, sonra banka, en son kapı.',
+      oyun: { tur: 'sira', soru: '“Savcı Bey”in planını sırala. İlk adımdan başla.', hata: 3,
+        kartlar: ['Gece telefon: “Ben Savcı Kemal Bey.”', 'Pazartesi bankada: “Torunuma ev alıyorum.”', 'Çarşamba: bankadan büyük para', 'Perşembe saat üç: altınlar da hazır', 'Kapıda “görevli”: “Şifre: Ankara.”'],
+        sonucMetni: { dogru: 'Plan bir teslimat rotası gibi önünde duruyor. Son durak bir kapı. Kapıyı çalacak kişi bir kurye.', yanlis: 'Sayfalar karışıyor. Ama bir şey kesin: perşembe saat üç.' } },
+      choices: [
+        { t: 'Dolandırıcının planını çözdün. Son durak bir kapı.', to: 'c5', sonuc: 'dogru', adim: 'k3_not.plan' },
+        { t: 'Planı kafanda toparlayamadın.', to: 'c5' }] },
+
+    // Kasada Tuba: uzun, karşılıklı konuşma.
+    g3tuba: { set: 'kafe', on: ['tuba'], lines: [
+      [N, 'Lahmacun tepsileri boşalıyor. Kalabalık dağılıyor. Tuba kasanın arkasında, fişleri sayıyormuş gibi yapıp seni bekliyor.'],
+      ['tuba', 'Kanka. Volkan’ın parası yeni. Yeni para kokar. Ben bilirim, bayramda dayım yeni para dağıtır.'],
+      [N, 'Tuba burnunu kırıştırıyor. Bir dedektif gibi değil, bir kedi gibi.'],
+      ['tuba', 'Bir de bugün Hoca sipariş vermedi. Hiç vermez mi? Her gün mercimek, küçük ayran. Bugün yok. Akrep bunu not eder.'],
+      ['tuba', 'Hoca terazi bu arada. Ben sordum doğum gününü. Terazi denge ister. Hoca’nın dengesi bozuk bu hafta, yüzünden belli.'],
+      [N, 'Tuba bunu çok ciddi söylüyor. Gülmek istiyorsun. Ama Tuba haklı. Burç yüzünden değil, gözlerinden.'],
+      ['tuba', 'Sen bir şey biliyorsun. Yüzün öyle diyor. Söylemezsin, biliyorum. Ama ben gözümü nereye dikeyim, onu söyle.']],
+      tepki: [
+        { satir: 1, secenekler: [{ t: 'Yeni para kokar mı?', y: 0, ifade: 'saskin', cevap: 'Kokar! Mürekkep kokusu. Bir de yalan kokusu.' }, { t: '(gül)', y: 1, ifade: 'kahkaha' }, { t: 'Saçmalama Tuba.', y: -1, ifade: 'kizgin', cevap: 'Saçmalamıyorum, gözlem yapıyorum.' }] },
+        { satir: 4, secenekler: [{ t: 'Terazi, demek.', y: 1, ifade: 'gulumse', cevap: 'Terazi. Bak sen de inanmaya başladın.' }, { t: '(başını salla)', y: 0 }, { t: 'Burçla olmaz bu iş.', y: -1, cevap: 'Olur kanka. Her işin bir burcu var.' }] }],
+      ipucu: 'Tuba’nın gözü her yerde. Ona tek bir yer göster, oraya yapışır.',
+      choices: [
+        { t: '“Volkan’ın telefonuna bir mesaj düşerse adresi aklında tut.”', to: 'g3tuba2', set: 'g3_tuba_goz', adim: 'k3_yan.tuba' },
+        { t: '“Perşembe için bir burç yorumu yap. Saat üç.”', to: 'g3tuba2', set: 'g3_tuba_burc' },
+        { t: '“Sen gözlem yapmayı bırakıp ne olmak istiyorsun Tuba?”', to: 'g3tuba2', set: 'g3_tuba_hayal' }] },
+
+    g3tuba2: { set: 'kafe', on: ['tuba'], lines: [
+      ['tuba', 'Tamam. Akrep moduna geçiyorum. Volkan lahmacunu bitirmeden telefonu masaya koyar. Hep koyar. Ben de tepsiyle geçerim.', 'g3_tuba_goz'],
+      [N, 'Tuba boş tepsiyi kaldırıp bir kalkan gibi göğsüne tutuyor. Gizli görev, Lezzet Durağı şubesi.', 'g3_tuba_goz'],
+      ['tuba', 'Perşembe saat üç. Ay oğlakta. Oğlak inatçı. Kapı açılmamalı. Bunu ben söylemiyorum, gökyüzü söylüyor.', 'g3_tuba_burc'],
+      [N, 'Gökyüzü ne derse desin, Tuba’nın cümlesinde doğru bir kelime var: kapı. Perşembe saat üçte o kapı açılmamalı.', 'g3_tuba_burc'],
+      ['tuba', 'Ne olmak mı? Kimse sormaz bunu. Veri bilimci. Gülme. Yıldızlar da veri. Ben sadece eski usul tutuyorum.', 'g3_tuba_hayal'],
+      [N, 'Gülmüyorsun. Bilgisayar mühendisliği üçüncü sınıf, donmuş bir kayıt. Tuba’nın hayaliyle seninki aynı binada, farklı katlarda.', 'g3_tuba_hayal'],
+      ['tuba', 'Sen de bir şey ol ama. Kurye olarak kalma. Bunu dayım değil, ben söylüyorum.', 'g3_tuba_hayal'],
+      [N, 'Nazmi Usta mutfaktan kepçeyi tencereye bir kere vuruyor. Tuba susuyor, ama sana göz kırpıyor. Akrep anlaşması imzalandı.']],
+      next: 'c5c' },
 
     c6: { set: 'ev', on: ['anne'], lines: [
       [N, 'Akşam sekiz. Feriköy. Annen masayı kurmuş. Sana söz verdiği gibi. Kuru fasulye, pilav, turşu. Babanın en sevdiği. Babanın tabağı yok ama sandalyesi masada.'],

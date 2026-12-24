@@ -15,9 +15,26 @@ import { N } from '../_ortak.js';
 
 export const cast = {};
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar"):
+//   g1soguk soğuk açılış (Saadet Hanım'ın ev telefonu) -> a0 · a0 ve a2 süreli karar (kırmızı ışık; varsayılan: bekle / sus)
+//   g1ara Saadet Hanım'ın salonunda etrafa bak (ara) · g1cemo benzinlikte Cemo (uzun konuşma) · g1tuba Tuba'yla yazışma (sohbet)
+//   g1bonus görev ödülü. Yeni bayraklar (sonraki bölümler kullanmaz): g1_ali_mesaj / g1_cemo_neden / g1_cemo_dilekce
 export const bolum1 = {
-  start: 'a0',
+  start: 'g1soguk',
+  gorevler: [
+    { id: 'k1_goz', ad: 'Mahallenin gözü ol', alt: 'Kurtuluş’ta bir şeyler dönüyor: Saadet Hanım’ın telefonu, Volkan’ın VIP işleri, gece düşen puanlar.',
+      adimlar: [{ id: 'saadet', ad: 'Saadet Hanım’ı uyar' }, { id: 'ev', ad: 'Saadet Hanım’ın evinde tuhaflıkları gör' }, { id: 'volkan', ad: 'Volkan’ın işini kulağına küpe et' }, { id: 'grup', ad: 'Puanına itiraz et' }], gerek: 3,
+      odul: { guven: { saadet: +1 }, not: 'Saadet Hanım sana daha çok güveniyor · bonus sahne: gece ocağında bir kâse' } },
+    { id: 'k1_yan', ad: 'Tuba’nın kehaneti', yan: true, alt: 'Tuba bu gece “yedi” rakamının önemli olduğunu söylüyor.',
+      adimlar: [{ id: 'tuba', ad: 'Tuba’yla yazış' }, { id: 'yedi', ad: 'Yediyi bul' }],
+      odul: { not: 'Tuba haklı çıktı. Bunu ona asla söyleme.' } }],
   nodes: {
+    g1soguk: { set: 'apartman', soguk: true, lines: [
+      [N, 'Krem rengi, kablolu bir ev telefonu çalıyor. Bir kere, iki kere, yedi kere.'],
+      [N, 'Beyaz bir kedi ahizeyi kokluyor, sonra kuyruğunu çevirip gidiyor. Kediler bazı şeyleri insanlardan önce bilir.'],
+      [N, 'Telefonun yanında bir kâse akide şekeri, bir de çatlak ekranlı bir akıllı telefon. Ekranda dev harflerle: “Hesabınız askıya alınmıştır.”'],
+      [N, 'Bu eve bugün bir paket gelecek. Paketi getiren sensin. Ama önce bir kırmızı ışık var.']],
+      next: 'a0' },
     a0: { set: 'sokak', bolum: 'Bölüm 1 · Dört Virgül Sekiz Yedi', on: [], lines: [
       [N, 'Telefon gidona bağlı, ekran yanıp sönüyor: “Yeni sipariş. 1,8 kilometre. Tahmini teslim dört dakika.” Dört dakika. Abi bu mesafeyi kuş uçsa beş dakikada uçar.'],
       [N, 'Kurtuluş Caddesi, perşembe, öğlen. Önünde bir minibüs, arkanda korna çalan bir taksi, tepende kırmızı ışık.'],
@@ -29,10 +46,11 @@ export const bolum1 = {
       [N, 'Telefon titriyor. Kapıcık’tan bildirim, uygulamanın turuncu, kanatlı paket maskotu: “Hadi şampiyon! Müşterin seni bekliyor!” Teşekkürler Kapıcık. Çok yardımcı oldun.'],
       [N, 'Sağında kaldırım bomboş. Kurye kardeşlerin yarısı oradan kestirir, yarısı ceza yer. Cebinde de Cemo’dan gelmiş, dinlenmemiş üç dakikalık bir sesli mesaj duruyor.'],
       [N, 'Işık hâlâ kırmızı. Sayaç: üç dakika kırk saniye. Ne yapıyorsun?']],
+      sure: 8,
       ipucu: 'Uygulama hızı sever, sokak ise dikkati. İkisinin arasında seçtiğin şey, bugün kimin gözüne gireceğini belirler.',
       choices: [
         { t: 'Kaldırımdan kestir. Dört dakika dediler.', to: 'a0b', set: 'kaldirim', guven: { puan: +1 } },
-        { t: 'Işıkta bekle. Fıstık’ın kredisi bitmeden ölmeyelim.', to: 'a0b', set: 'isik_bekle', guven: { anne: +1 } },
+        { t: 'Işıkta bekle. Fıstık’ın kredisi bitmeden ölmeyelim.', to: 'a0b', set: 'isik_bekle', guven: { anne: +1 }, varsayilan: true },
         { t: 'Beklerken Cemo’nun sesli mesajını aç.', to: 'a0b', set: 'cemo_sesli', guven: { cemo: +1 } }] },
 
     a0b: { set: 'sokak', on: [], lines: [
@@ -91,11 +109,12 @@ export const bolum1 = {
       [N, 'Mesaj: “Neredesin?” Otuz saniye sonra: “Neredesin??” Bir dakika sonra: “Haritada duruyorsun.” Haritada duruyorsun çünkü kırmızı ışıktasın Burcu Hanım.'],
       [N, 'Dördüncü mesaj sadece bir soru işareti. Beşincisi bir ekran görüntüsü: haritada senin küçük motor ikonun, etrafı kırmızı daireyle çizilmiş.'],
       [N, 'Işık yeşile dönmeden cevap yazacak mısın?']],
+      sure: 7,
       ipucu: 'Bazı müşteriler yıldız verir, bazıları ders. Cevabın da bir yıldız gibi geri dönebilir.',
       choices: [
         { t: 'Yaz: “Yoldayım efendim, iki dakika.”', to: 'a2b', set: 'neredesin_kibar', guven: { puan: +1 } },
         { t: 'Yaz: “Haritada değil, kalbinizdeyim. Geliyorum.”', to: 'a2b', set: 'neredesin_saka' },
-        { t: 'Hiçbir şey yazma. Gaza bas.', to: 'a2b', set: 'neredesin_sus', guven: { puan: -1 } }] },
+        { t: 'Hiçbir şey yazma. Gaza bas.', to: 'a2b', set: 'neredesin_sus', guven: { puan: -1 }, varsayilan: true }] },
 
     a2b: { set: 'apartman', on: [], lines: [
       [N, 'Burcu Hanım kapıyı açıyor, paketi alıyor, “Teşekkürler” bile demiyor ama yüzündeki gerginlik bir derece iniyor. Kibarlığın cevabı bazen tek bir milim.', 'neredesin_kibar'],
@@ -122,15 +141,35 @@ export const bolum1 = {
       ['saadet', 'Tıklayayım mı? Yeğenim Cengiz Ankara’da, ayda bir arar. Ona sormaya utanıyorum, “halam yine telefonu bozmuş” der.']],
       ipucu: 'Bir ekranı okumak iki saniye sürer. Okuduğunu ona nasıl söylediğin, bu kapının sana bir daha açılıp açılmayacağını belirler.',
       choices: [
-        { t: '“Sakın tıklamayın. Bu sahte. Silelim beraber.”', to: 'a3b', set: 'saadet_uyar', guven: { saadet: +1 }, delil: 'sms' },
+        { t: '“Sakın tıklamayın. Bu sahte. Silelim beraber.”', to: 'a3b', set: 'saadet_uyar', guven: { saadet: +1 }, delil: 'sms', adim: 'k1_goz.saadet' },
         { t: '“Bilmiyorum valla Saadet Hanım, acelem var.” Telefonu geri ver.', to: 'a3b', set: 'saadet_gec', guven: { saadet: -1, puan: +1 } },
-        { t: '“Cengiz Bey’i arayalım. Utanılacak bir şey yok.”', to: 'a3b', set: 'saadet_yegen', guven: { saadet: +1 }, delil: 'sms' }] },
+        { t: '“Cengiz Bey’i arayalım. Utanılacak bir şey yok.”', to: 'a3b', set: 'saadet_yegen', guven: { saadet: +1 }, delil: 'sms', adim: 'k1_goz.saadet' }] },
 
     a3b: { set: 'apartman', on: ['saadet'], lines: [
       [N, 'Mesajı birlikte siliyorsun. Saadet Hanım telefonunu göğsüne bastırıp “Sen olmasan” diyor. Cümlenin devamını getirmiyor. Getirmesine gerek yok.', 'saadet_uyar'],
       [N, 'Telefonu geri veriyorsun. Saadet Hanım “Tabii evladım, işin var” diyor, sesi bir ton düşüyor. Telefonu hırkasının cebine koyuyor. Ekran cebin içinde hâlâ yanıyor, kumaşın arasından mavi bir ışık.', 'saadet_gec'],
       [N, 'Cengiz’i arıyorsunuz. Açmıyor. Sesli mesaj bırakıyorsun. Saadet Hanım mesajı silmeye kıyamıyor, “Cengiz gelince baksın” diyor. Telefonu sehpanın üstüne, ters çeviriyor.', 'saadet_yegen'],
-      [N, 'Pamuk bacaklarına sürtünüyor. Saadet Hanım “İçeri gir bir dakika, gözlüğümü bulayım, sana bir şey vereceğim” diyor. Kapıda’da müşterinin evine girmek yasak. Ama Kapıda’da yetmiş dokuz yaşında Fransızca öğretmeni yok.'],
+      [N, 'Pamuk bacaklarına sürtünüyor. Saadet Hanım “İçeri gir bir dakika, gözlüğümü bulayım, sana bir şey vereceğim” diyor. Kapıda’da müşterinin evine girmek yasak. Ama Kapıda’da yetmiş dokuz yaşında Fransızca öğretmeni yok.']],
+      next: 'g1ara' },
+
+    // Mini oyun (ara): Saadet Hanım gözlüğünü ararken sen de salona bak.
+    g1ara: { set: 'apartman', on: ['saadet'], lines: [
+      [N, 'Saadet Hanım odadan odaya gözlük arıyor. “Burada bir yerde” diyor, “her zaman burada bir yerde.” Sen de salonda bekliyorsun. Gözlerin boş durmuyor.']],
+      ipucu: 'Yalnız yaşayan biri korkunca evi de korkar. Kapıya, telefona, takvime bak.',
+      oyun: { tur: 'ara', soru: 'Saadet Hanım gözlüğünü arıyor. Salona bak: bu evde ne değişmiş?', gerek: 2, hak: 3,
+        noktalar: [
+          { x: 22, y: 40, ad: 'Ev telefonu', t: 'Krem rengi telefonun ekranında arayanlar listesi. Aynı numara, üç gün, on dört kere. Hiçbiri Cengiz değil.' },
+          { x: 78, y: 30, ad: 'Kapının zincirleri', t: 'Kapıda üç zincir var. İkisi yepyeni, vidaları parlıyor. Saadet Hanım yakın zamanda bir şeyden korkmuş.' },
+          { x: 50, y: 22, ad: 'Duvar takvimi', t: 'Her ayın bir gününe aynı yazı: “Cengiz arar.” Bu ayın günü geçmiş. Yanına kurşun kalemle bir soru işareti konmuş.' },
+          { x: 36, y: 66, ad: 'Akide kâsesi', bos: true, t: 'Akide şekerleri. Kırmızı, yeşil, sarı. Bir tane daha alıyorsun. Kimse görmüyor. Pamuk görüyor.' },
+          { x: 70, y: 70, ad: 'Pamuk', bos: true, t: 'Pamuk sana bakıyor. Sen Pamuk’a bakıyorsun. Pamuk kazanıyor. Her zaman Pamuk kazanır.' },
+          { x: 12, y: 74, ad: 'Vapur fotoğrafı', bos: true, t: 'Siyah beyaz bir vapur güvertesi. Genç bir kadın, gözlüklü bir adam, rüzgârda bir şal. Bu fotoğrafta herkes mutlu.' }],
+        sonucMetni: { tamam: 'Telefon, zincirler, takvim. Bu ev bir şeyden korkuyor ve korktuğunu kimseye söylemiyor.', eksik: 'Saadet Hanım gözlüğünü buluyor, sen hâlâ akide şekerine bakıyorsun.' } },
+      choices: [
+        { t: 'Saadet Hanım’ın evinde tuhaf şeyler gördün.', to: 'a3c', sonuc: 'tamam', adim: 'k1_goz.ev' },
+        { t: 'Saadet Hanım’ın salonunda oyalandın.', to: 'a3c' }] },
+
+    a3c: { set: 'apartman', on: ['saadet'], lines: [
       [N, 'Salon küçük ve tertemiz. Duvarlarda siyah beyaz fotoğraflar: bıyıklı, gözlüklü bir adam, sınıf fotoğrafları, Boğaz’da bir vapur güvertesi. Her çerçevenin altında küçük bir tarih.'],
       ['saadet', 'Rauf. Eşim. On iki yıl oldu. Matematikçiydi. Ben Fransızca, o matematik. Evde hiçbir şey anlaşılmazdı.'],
       [N, 'Sehpada dantel örtü, örtünün üstünde bir kâse akide şekeri. Saadet Hanım bir tane alıp eline koyuyor. Çocukken bayramlarda yaşlılar böyle yapardı. Bir an kendini on yaşında hissediyorsun.'],
@@ -173,7 +212,77 @@ export const bolum1 = {
       ['volkan', 'Modern avukat. Hadi eyvallah. Benim bebek mama ister.'],
       [N, 'Volkan kırmızı ceketini düzeltip motoruna biniyor ve gidiyor. Cemo arkasından bakıyor, sonra sana. “Bu çocuk iyi çocuk” diyor. “Ama iyi çocukları da kullanırlar.”'],
       [N, 'Çay ocağındaki adam demliği yeniden ocağa koyuyor. Gökyüzü kararıyor. Ergenekon’un ışıkları birer birer yanıyor. Senin de eve uğrama vaktin geldi.']],
+      next: 'g1cemo' },
+
+    // Benzinlikte Cemo: uzun, karşılıklı konuşma.
+    g1cemo: { set: 'sokak', on: ['cemo'], lines: [
+      [N, 'Volkan’ın motorunun sesi Ergenekon’un sonunda kayboluyor. Taburede Cemo’yla ikiniz kalıyorsunuz, bir de soğumuş çaylar.'],
+      ['cemo', 'Kardeşim, sana bir şey sorayım mı? Sen bu işe niye girdin? Yüzünde okul yazıyor senin.'],
+      [N, 'Yüzünde okul mu yazıyor? Kask camındaki yansımana bakıyorsun. Yazmıyor. Ama Cemo okumuş.'],
+      ['cemo', 'Söyleme, söyleme. Herkesin bir hikâyesi var. Benimki Adana’dan buraya otobüsle on altı saat. Bavulda iki gömlek, bir de annemin dolması.'],
+      [N, 'Cemo gülüyor. Gülerken bıyığının ucu titriyor. Altı yıllık kurye, altı yıllık gülüş.'],
+      ['cemo', 'Ali de öyle geldi. Sivas’tan. Şimdi yine Sivas’ta, kolu alçıda. Kapıda ona bir bildirim attı, biliyorsun.'],
+      ['cemo', 'Algoritma da insan yapımı kardeşim. Birisi oturup bunu yazdı. Yazan kişi bir gün bunu okuyacak. Okumazsa biz okuturuz.'],
+      [N, 'Cemo dilekçeyi cebinden çıkarıp dizinin üstünde düzeltiyor. Kâğıt çay lekeli, imzalar yamuk. Ama düz duruyor.'],
+      ['cemo', 'Neyse. Ben çok konuştum. Sen konuş. Ne diyorsun?']],
+      tepki: [
+        { satir: 3, secenekler: [{ t: 'Dolma da geldi mi?', y: 1, ifade: 'kahkaha', cevap: 'Geldi tabii! Otogarda bitti ama. Hatırası kaldı.' }, { t: '(gül)', y: 0 }, { t: 'İki gömlek az.', y: -1, ifade: 'saskin', cevap: 'Az mı? Biri bugün hâlâ üstümde kardeşim.' }] },
+        { satir: 6, secenekler: [{ t: 'Okuturuz.', y: 1, ifade: 'gulumse', cevap: 'İşte bu! Aslanım benim.' }, { t: '(başını salla)', y: 0 }, { t: 'Kimse okumaz.', y: -1, ifade: 'uzgun', cevap: 'Okumaz, bilirim. Ama yazmazsak hiç okumaz.' }] }],
+      ipucu: 'Cemo’ya ne sorarsan sor, cevabı uzun olacak. Ama her cevabı bir yere çıkıyor.',
+      choices: [
+        { t: '“Ali’ye bir sesli mesaj atalım. İkimiz.”', to: 'g1cemo2', set: 'g1_ali_mesaj', guven: { cemo: +1 } },
+        { t: '“Sen niye bırakmıyorsun bu işi Cemo?”', to: 'g1cemo2', set: 'g1_cemo_neden' },
+        { t: '“Bu dilekçeyi gerçekten kim okuyacak?”', to: 'g1cemo2', set: 'g1_cemo_dilekce' }] },
+
+    g1cemo2: { set: 'sokak', on: ['cemo'], lines: [
+      [N, 'Cemo telefonu çıkarıp kaydı başlatıyor. “Kardeşimmm” diye açıyor, sonra telefonu sana uzatıyor. Sen de “Ali, geçmiş olsun” diyorsun. Cemo araya giriyor: “Kapıda’dan daha samimi!”', 'g1_ali_mesaj'],
+      ['cemo', 'Bak şimdi bu mesaj Sivas’a gidecek. Ali annesine dinletecek. Annesi “bunlar kim” diyecek. Ali “ailem” diyecek. Böyle işte.', 'g1_ali_mesaj'],
+      [N, 'İki dakika sonra Ali’den cevap geliyor. Sesli. Arkada bir televizyon, bir de yaşlı bir kadının sesi: “Yemeğini yesin onlar da.”', 'g1_ali_mesaj'],
+      ['cemo', 'Bırakırsam grup kimde kalır? Volkan’da mı? Volkan grubun adını “Prim Avcıları” yapar, vallahi yapar.', 'g1_cemo_neden'],
+      [N, 'Cemo gülüyor ama gözü yolda. Bir motor geçiyor, turuncu çanta. Tanımıyor. Yine de el kaldırıyor.', 'g1_cemo_neden'],
+      ['cemo', 'Bir de şu var kardeşim. Ben bu şehirde motor sürmeyi biliyorum. Başka bir şeyi o kadar iyi bilmiyorum. Bilene kadar buradayım.', 'g1_cemo_neden'],
+      ['cemo', 'Kimse. Plazadaki çocuklar bunu açmaz bile. Ama imza atan okur. Kendi adını görür. Bir daha sustuğunda o imza aklına gelir.', 'g1_cemo_dilekce'],
+      [N, 'Cemo kâğıdı katlıyor, cebine koyuyor, cebinin üstüne iki kere vuruyor. Orada güvende.', 'g1_cemo_dilekce'],
+      ['cemo', 'Kâğıt kimseyi kurtarmaz kardeşim. Kâğıdı imzalayan insanlar kurtarır. Kâğıt sadece hatırlatır.', 'g1_cemo_dilekce'],
+      [N, 'Çay ocağındaki adam iki bardak daha koyuyor, sormadan. Bu tabureler sormadan çay koyulan son yerlerden biri.']],
       next: 'a5' },
+
+    // Mini oyun (sohbet): Tuba'dan gece mesajları. Volkan'ın telefon konuşmasını kulağına küpe et.
+    g1tuba: { set: 'ev', lines: [
+      [N, 'Kaskını takmadan önce telefon bir daha titriyor. Tuba. Tuba bir mesajla yetinmez.']],
+      ipucu: 'Tuba her şeyi bir burca bağlar. Bazen de doğru şeyi yanlış burca.',
+      oyun: { tur: 'sohbet', kim: 'tuba', soru: 'Tuba yazıyor. Kehanet ve dedikodu bir arada.', akis: [
+        ['tuba', 'kanka yediyi gördün mü bugün'],
+        ['tuba', 'gördüysen yaz. büyük yedi. hissediyorum'],
+        { secenek: [
+          { t: 'Yedi lira bahşiş aldım, o mu?', y: 1, cevap: [['tuba', 'yok o küçük yedi. büyük yedi daha gelmedi']] },
+          { t: 'Tuba, burçları uyduruyorsun.', y: -1, cevap: [['tuba', 'akrep burcu uydurmaz. akrep gözlem yapar']] },
+          { t: 'Yedi ne ya?', y: 0, cevap: [['tuba', 'bilmiyorum. o yüzden heyecanlı']] }] },
+        ['tuba', 'bişey daha'],
+        ['tuba', 'volkan bugün yine geldi. telefonda “kurtuluş, arka sokak, yarın” dedi'],
+        ['tuba', 'beni görünce sustu. volkan hiç susmaz. sustuysa bişey var'],
+        { secenek: [
+          { t: 'Bir daha duyarsan bana yaz.', y: 1, cevap: [['tuba', 'yazarım. akrep yazar'], ['tuba', 'dayıma söyleme ama. o “böbreğine karışma” diyor']] },
+          { t: 'Volkan’a karışma Tuba.', y: -1, cevap: [['tuba', 'dayım gibi konuştun. dayım da öyle diyor']] },
+          { t: 'Bin beş yüz liraya ben de taşırım.', y: 0, cevap: [['tuba', 'kanka şaka yapma. gözlerim büyüdü şu an']] }] },
+        ['tuba', 'tamam yat şimdi. ay yay burcunda. yay burcu kuryeleri sever'],
+        { secenek: [
+          { t: 'Yarın çorbayı oturarak içeceğim, söz.', y: 1, cevap: [['tuba', 'dayıma söylüyorum. madalya hazırlasın']] },
+          { t: 'Gece mesaisine çıkıyorum, yatmak yok.', y: 0, cevap: [['tuba', 'dikkat et. yedi önemli. YEDİ']] }] }],
+        sonucMetni: { iyi: 'Tuba bir kurt emojisi atıyor. Neden kurt, bilmiyorsun. Tuba da bilmiyor.', orta: 'Tuba bir ay emojisi atıyor. Yay burcunda bir ay.', kotu: 'Tuba “neyse” yazıyor. Tuba’nın “neyse”si bir akrep iğnesi.' } },
+      choices: [
+        { t: 'Tuba’yla yazıştın. Volkan’ın telefonu aklında.', to: 'a6', sonuc: 'iyi', adim: ['k1_goz.volkan', 'k1_yan.tuba'] },
+        { t: 'Tuba’yla yazıştın.', to: 'a6', sonuc: ['orta', 'kotu'], adim: 'k1_yan.tuba' },
+        { t: 'Tuba’nın mesajlarını sabaha bıraktın.', to: 'a6' }] },
+
+    g1r: { route: [['gorev_k1_goz', 'g1bonus'], ['', 'a9']] },
+
+    // Görev ödülü (k1_goz): gece ocağında bir kâse.
+    g1bonus: { set: 'sokak', mood: 'gece', lines: [
+      [N, 'Sabaha karşı üç buçuk. Lezzet Durağı’nın gece ocağının önünden geçiyorsun. Nazmi Usta’nın oğlu camdan el sallıyor, elinde bir kâse.'],
+      [N, '“Babam bıraktı bunu” diyor. “Kapıcık’ın haberi yok. Babam dedi ki, mahallenin gözüne bir çorba.”'],
+      [N, 'Kâsenin kenarında bir dilim limon. Saadet Hoca’nınki gibi. Kapıda’nın puan sisteminde bunun karşılığı yok. Senin sisteminde var.']],
+      next: 'a9' },
 
     a5: { set: 'ev', on: ['anne'], lines: [
       [N, 'Akşam yedi buçuk. Feriköy, üçüncü kat, iki oda bir salon. Kapıyı açar açmaz kızarmış soğan kokusu.'],
@@ -206,7 +315,7 @@ export const bolum1 = {
       [N, 'Üniversitenin e-postasını tekrar açıyorsun. Bahar dönemi. Yani dört ay sonra. Dört ay sonra ya okula dönersin ya da kaydın silinir. İkisinin ortası yok, ortası bu ev.'],
       [N, 'Kaskını alıyorsun. Kaskın arkasında Cemo’nun yapıştırdığı etiket: “Yavaş, Fıstık.” Cemo ilk haftanda yapıştırmıştı. “Yavaş git ki uzun gidesin” demişti. Hiç yavaş gidemedin.'],
       [N, 'Uygulamayı açıyorsun. “Çevrimiçi” düğmesine basıyorsun. Kapıcık kanatlarını çırpıyor: “Gece mesaisine hoş geldin şampiyon!” Şampiyon olduğun bir şey yok ama Kapıcık’a inanmak istiyorsun.']],
-      next: 'a6' },
+      next: 'g1tuba' },
 
     a6: { set: 'sokak', mood: 'gece', on: [], lines: [
       [N, 'Gece biri elli. Yine motordasın. Prim hedefi için gece vardiyası şart. Şehir boşalınca sipariş başına kazanç artıyor, uyku azalıyor.'],
@@ -224,7 +333,7 @@ export const bolum1 = {
         { t: 'Sakin çık. Her katta bir nefes.', to: 'a7', set: 'merdiven_sakin' },
         { t: 'Çıkarken söylen. Yüksek sesle. Duysunlar.', to: 'a7', set: 'merdiven_soylen' }] },
 
-    a7: { set: 'apartman', mood: 'gece', on: ['mert'], lines: [
+    a7: { set: 'apartman', mood: 'gece', on: ['mert'], adim: 'k1_yan.yedi', lines: [
       [N, 'İkişer ikişer çıkıyorsun. Altıncı katta ciğerlerin istifa ediyor, yedincide geri dönüyorlar. Kapının önüne vardığında nefesin bir lokomotif gibi.', 'merdiven_kos'],
       [N, 'Her katta bir nefes. Dördüncü katta pencereden Boğaz görünüyor, bir vapur ışıkları yanık geçiyor. Gece ikide bile şehir güzel. Sinir bozucu derecede güzel.', 'merdiven_sakin'],
       [N, '“Yedi kat. Gece iki. Mercimek. Ekstra limon.” Her kata bir kelime. Yedinci katta söyleyecek kelimen bitiyor, kapı açılıyor.', 'merdiven_soylen'],
@@ -268,8 +377,8 @@ export const bolum1 = {
       [N, 'Uygulamada “Puana itiraz et” diye küçük, gri bir buton var. Dört aydır hiç basmadın. Basan kimseyi de tanımıyorsun.']],
       ipucu: 'Bir buton, bir grup, bir sessizlik. Algoritma her birini farklı not eder; insanlar da öyle.',
       choices: [
-        { t: 'Gri butona bas. İtiraz et.', to: 'a8b', set: 'itiraz_et', guven: { puan: -1, cemo: +1 } },
-        { t: 'Gruba yaz: “Benim de düştü. Yarın hepimiz itiraz edelim.”', to: 'a8b', set: 'cemoya_yaz', guven: { cemo: +1 } },
+        { t: 'Gri butona bas. İtiraz et.', to: 'a8b', set: 'itiraz_et', guven: { puan: -1, cemo: +1 }, adim: 'k1_goz.grup' },
+        { t: 'Gruba yaz: “Benim de düştü. Yarın hepimiz itiraz edelim.”', to: 'a8b', set: 'cemoya_yaz', guven: { cemo: +1 }, adim: 'k1_goz.grup' },
         { t: 'Telefonu cebine koy. Hedefe kırk iki teslimat var.', to: 'a8b', set: 'sus_devam', guven: { puan: +1 } }] },
 
     a8b: { set: 'sokak', mood: 'gece', on: [], lines: [
@@ -282,7 +391,7 @@ export const bolum1 = {
       [N, 'Sonra Dolapdere’de bir eczane. Sonra Pangaltı’da bir kedi maması. Sonra yine Kurtuluş’ta bir lahmacun. Sayaç yüz altmış sekiz diyor. Hedefe otuz iki.'],
       [N, 'Volkan’dan mesaj: “İki yüz on iki. Yatıyorum. Rüyamda bile teslimat yapıyorum. Sen de yat, çay paran hazır olsun.” Sonunda yine o çaydanlık resmi.'],
       [N, 'Benzin ışığı yanıyor. Fıstık’ın göstergesi bir çizgiyi gösteriyor. Bir çizgi sana eve kadar yeter, ama ancak yokuşları kibar inersen.']],
-      next: 'a9' },
+      next: 'g1r' },
 
     a9: { set: 'ev', mood: 'gece', on: [], lines: [
       [N, 'Sabaha karşı dört. Eve dönüyorsun. Ev karanlık, annen hastanede. Buzdolabında yeni bir not: “Kızarmış soğan ocakta. Ben seni bilirim, yemeden yatarsın.”'],
