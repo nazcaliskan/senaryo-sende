@@ -54,3 +54,15 @@ albümü ve terliği; Kemal Usta'nın defterinde Bülent'in babası ve Nadir Bey
 iki siyah gömleği, dükkânda tanık listesi ve ütü, Maçka'da Yiğit'in kravatı. 9. bölümde Bülent Abi'nin tanıklığı, Kaan'ın on beş yıllık fotokopileri
 (yalnız kaan_yuz / kaan_affet), köşedeki kahvecide zafer çayı. 10. bölümde yeni kombinin kutusu, kuyruk ve Hatice Teyze'nin terliği, yeni defterin
 ilk satırı, Yiğit'in “Daire 3” contalı anahtarlığı; heyet_disari yolunda Ceren yeni defteri sensiz açar (j1 → j2s).
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+Kanonu değiştirmez; yeni bayrak yok (yalnızca görev bayrakları).
+- 1: soğuk açılış (sekiz ay önceki video). Görev `k1_sicak` (vana / usta / alet). g1selin gece üçte (marka iş birliği sezdirilir),
+  g1arda merdivende: parçanın sonunu “birine çalmadan bitirme” sözü, on iki yıl; g1sira Ceren’in sırası (gaz, fiş, kapak, fener,
+  yedilik). a6 süreli (varsayılan perdeyi çek = minibus_sus).
+- 2: soğuk açılış (Antalya’dan sesli mesaj). Görev `k2_ev` (nadir / bulent / arda). g2yigit KiraciGunlugu hayranlığı ve videodan
+  sonra müşterilerin yarıya düşmesi (dramatik ironi); g2arda konser daveti yazıyla; g2kanit Bülent Abi’ye Ceren’in dört yüz liralık
+  fişi (IsıPlus yirmi iki bin). b4 süreli (varsayılan bir hafta düşün = selin_zaman).
+- 3: soğuk açılış (kovada siyah su). Görev `k3_petek` (hirdavat / is / selin). g3hirdavat doğru ilaç, g3ceren babasının defteri
+  (“takım elbiselileri kırmızı kalemle yazardı”; defter delili sonraki bölümlerde), g3selin iki yüz elli bin teklif. c3 süreli
+  (varsayılan bırak = anakart_birak).

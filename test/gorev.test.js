@@ -213,7 +213,7 @@ for (const w of HEPSI) for (const ep of episodesOf(w).filter(playable)) {
       let k = null, say = 0;
       for (const l of L) {
         top++; if (l[0] === '*') anl++;
-        if (l[2]) continue;
+        if (l[2] || n.tel) continue;   // koşullu satırlar seçenektir; telefon ekranındaki mesaj dizisi monolog sayılmaz
         if (l[0] === '*') { k = null; say = 0; continue; }
         say = l[0] === k ? say + 1 : 1; k = l[0];
         assert.ok(say <= 3, `${w.id} ${ep.no} ${id}: ${l[0]} art arda ${say} satır konuşuyor (monolog)`);

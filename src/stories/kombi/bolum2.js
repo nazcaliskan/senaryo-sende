@@ -16,8 +16,77 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum2 = {
-  start: 'b0',
+  start: 'g2soguk',
+  onceki: [
+    ['İstanbul’un en soğuk gecesinde kombin öldü.'],
+    ['Gece üçte kombi şakası attın. Dört yüz bin kişi güldü.', 'tweet_at'],
+    ['Üst kattaki Arda’nın peteği tavanını ıslattı. Vanayı birlikte kapattınız.', 'arda_yardim'],
+    ['Kapına gelen usta Ceren’di. Kombini iki saatte çalıştırdı.'],
+    ['Pencereden minibüse baktın: Usta Kemal Isı. Sekiz ay önce videosunu paylaştığın usta.']],
+  gorevler: [
+    { id: 'k2_ev', ad: 'Kombi kimin?', alt: 'Ev sahibi “kombi kiracıya aittir” diyor. Değildir. Bir de sokakta takım elbiseli biri ustalara laf atıyor.',
+      adimlar: [{ id: 'nadir', ad: 'Nadir Bey’e kanunu hatırlat' }, { id: 'bulent', ad: 'Bülent Abi’ye kimin haklı olduğunu göster' }, { id: 'arda', ad: 'Arda’nın davetine cevap ver' }], gerek: 2,
+      odul: { guven: { hesap: +1 }, not: 'Takipçilerin sana daha çok güveniyor · sezon ipucu: Kaan Bey her binaya aynı broşürü bırakıyor.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g2soguk, Antalya'dan sesli mesaj), Yiğit'le banyoda uzun konuşma (g2yigit,
+    // KiraciGunlugu hayranı), Arda'yla yazışma (g2arda), Bülent Abi'ye göster (g2kanit), Selin'e süreli karar (b4).
+    g2soguk: { set: 'ev', soguk: true, lines: [
+      [N, 'Antalya. Bir balkonda bir hasır koltuk, bir portakal ağacı, yetmiş yaşında bir adam. Elinde telefon, ağzına yakın tutuyor.'],
+      [N, 'Kırk saniyelik bir sesli mesaj kaydediyor. İlk otuz saniyesi bir atasözü: “Kiracı kombiyi sever, ev sahibi kirayı.”'],
+      [N, 'Son on saniyesi bir cümle: “Kombi kiracıya aittir.” Gönder tuşuna basıyor. Portakal ağacından bir yaprak düşüyor.'],
+      [N, 'O mesaj İstanbul’da bir banyoya düşecek. Banyoda o sırada bir usta ve bir çırak olacak.']],
+      next: 'b0' },
+
+    g2yigit: { set: 'ev', on: ['yigit'], tepki: [
+      { satir: 1, secenekler: [{ t: 'Tanımıyorum.', y: 0, cevap: 'Tanımamak olmaz! Açayım mı?' }, { t: 'Duymuştum.', y: 1, cevap: 'Duymuştun! Değil mi, efsane!' }, { t: 'Saçma bir hesap.', y: -1, ifade: 'uzgun', cevap: 'Saçma değil. Bazen haksız ama.' }] },
+      { satir: 9, secenekler: [{ t: 'Bence o da üzülüyordur.', y: 1, ifade: 'uzgun', cevap: 'Umarım. Üzülsün biraz.' }, { t: '(sus)', y: 0 }, { t: 'İnternet işte.', y: -1, cevap: 'İnternet değil. Bir insan yazdı onu.' }] }], lines: [
+      [N, 'Ceren kombinin içinde kayboluyor. Yiğit banyonun kapısında, alet çantasını tutuyor, telefonuna bakıyor, gülüyor, yine bakıyor.'],
+      ['yigit', 'KiraciGunlugu’nu biliyor musun? Ev sahipleriyle dalga geçen hesap. Dört yüz bin takipçi.'],
+      [N, '“Biliyorum” diyorsun. Fazla hızlı diyorsun. Yiğit fark etmiyor.'],
+      ['yigit', 'Dün gece kombi şakası yaptı. Gece üçte! Adamın da kombisi bozulmuş olabilir. Ya da kadının. Kimse bilmiyor kim olduğunu.'],
+      [N, '“Kim olduğu önemli mi?” diyorsun. Sesin ince çıkıyor. Boğazını temizliyorsun.'],
+      ['yigit', 'Önemli! Ben onunla tanışmak istiyorum. Kahve ısmarlarım. Sonra bir şey soracağım.'],
+      [N, '“Ne soracaksın?” diyorsun. Yiğit telefonunu cebine koyuyor. Gülüşü yavaşça gidiyor.'],
+      ['yigit', 'Sekiz ay önce bir video attı. Ustamın videosu. Ustam kombiyle tartışıyordu, ben de oradaydım, kamera arkasında değil, yanında.'],
+      [N, 'Banyodan bir anahtar sesi geliyor. Ceren söylenerek bir somunu sıkıyor. Duymuyor. Ya da duymazdan geliyor.'],
+      ['yigit', 'O videodan sonra müşterilerimiz yarıya düştü. Usta Kemal’in dükkânı. Ustam hiç bahsetmez ama ben biliyorum.'],
+      [N, '“Sence o hesap bunu biliyor mu?” diyorsun. Yiğit omuz silkiyor. On dokuz yaşında, dünyanın en ağır omuz silkişi.'],
+      ['yigit', 'Bilmiyordur. Bilse silerdi. Ben öyle düşünüyorum. Yoksa takip etmezdim.']],
+      next: 'b2' },
+
+    g2arda: { set: 'apartman', on: ['arda'], lines: [
+      [N, 'Merdivenden inerken telefonun titriyor. Arda. Bir kat yukarıdan, kapısının ardından yazıyor. Yüz yüze söyleyemediklerini.']],
+      ipucu: 'Arda bir daveti üç kere yazıp siliyor. Bir cevabı da öyle bekliyor.',
+      oyun: { tur: 'sohbet', kim: 'arda', soru: 'Arda konser davetini yazıyla netleştiriyor.', akis: [
+        ['arda', 'cuma 20.00. küçük bir salon. kırk kişilik'],
+        ['arda', 'ön sıra senin. yani istersen. istemezsen arka sıra da var. arka sıradan daha iyi duyulur aslında'],
+        { secenek: [
+          { t: 'Ön sıra. Kesin.', y: 1, cevap: [['arda', 'tamam. kesin. not aldım'], ['arda', 'bir kalemle. kağıda']] },
+          { t: 'Belki gelirim, söz veremem.', y: 0, cevap: [['arda', 'belki de güzel bir kelime. ben belkiyi severim']] },
+          { t: 'Ceren de gelebilir mi?', y: 0, cevap: [['arda', 'tabii. iki kişilik ön sıra var. üç kişilik de olur. sandalye getiririm']] }] },
+        ['arda', 'bir de tavanın. bir usta tanıdığım var, boyacı. ben öderim'],
+        ['arda', 'yani borcumu ödemek için. yani sadece onun için'],
+        { secenek: [
+          { t: 'Boyacıyı da konsere getir.', y: 1, cevap: [['arda', 'getiririm. o da ön sıra']] },
+          { t: 'Tavan beklesin, önce konser.', y: 1, cevap: [['arda', 'tamam. konser. sonra tavan. sonra belki çay']] },
+          { t: 'Sadece onun için mi?', y: -1, cevap: [['arda', 'yazıyor...'], ['arda', 'evet. sadece onun için. galiba']] }] }],
+        sonucMetni: { iyi: 'Arda bir nota emojisi gönderiyor. Sonra bir tane daha. Sonra sessizlik. Yukarıdan bir çello sesi geliyor. Parça bu sefer biraz daha uzun.', orta: 'Arda “tamam” yazıyor. Sonra “tamam” yazdığına pişman oluyor gibi bir “görüldü”.', kotu: 'Arda yazmayı bırakıyor. Yukarıdan bir şey düşüyor. Muhtemelen bir nota sehpası.' } },
+      choices: [
+        { t: 'Arda’nın davetine cevap verdin.', to: 'b3', sonuc: 'iyi', adim: 'k2_ev.arda' },
+        { t: 'Arda’yla yazıştın.', to: 'b3' }] },
+
+    g2kanit: { set: 'sokak', on: ['bulent', 'ceren'], lines: [
+      ['bulent', 'Şimdi ben kime inanayım? Takım elbiseli diyor ki bağımsız ustalar merdiven altı. Bu kız diyor ki o kombi değişmez. Bana bir şey göster.']],
+      ipucu: 'Bülent Abi her şeyi doğalgaz şirketine bağlar. Ama bir faturaya da bakar, rakamlar onun dili.',
+      oyun: { tur: 'kanit', kim: 'bulent', soru: 'Bülent Abi’ye kimin haklı olduğunu göster.', esyalar: [
+        { id: 'fatura', ad: 'Ceren’in el yazısı fişi', t: 'Elektrot temizliği, işçilik. Toplam: dört yüz lira. Altında: “Parça yarın, fiyat aynı.”', sonuc: 'dogru', tepki: 'Bülent Abi fişi okuyor. “Dört yüz mü?” diyor. “Takım elbiseli yirmi iki bin dedi. Yeni kombi.” Gözlüklerini çıkarıyor.' },
+        { id: 'brosur', ad: 'IsıPlus broşürü', t: '“Kombiniz on yaşını geçtiyse değiştirin. Yetkili servis, güvenli gelecek.”', sonuc: 'yanlis', tepki: 'Bülent Abi broşürü katlıyor. “Benim kombi on dört yaşında” diyor. “Ben de elli beş. Beni de mi değiştirecekler?”' },
+        { id: 'selfie', ad: 'Kombiyle selfie', t: 'Dün gece, berelisin, arkanda ölü kombi.', sonuc: 'komik', tepki: 'Bülent Abi fotoğrafa bakıyor. “Bere yakışmış” diyor. “Kombiye değil, sana.”' }],
+        sonucMetni: { dogru: 'Bülent Abi Kaan Bey’e dönüyor: “Bu kızın fişi dört yüz. Seninki yirmi iki bin. Doğalgaz şirketi senin arkanda galiba.”', yanlis: 'Bülent Abi kararsız. Bülent Abi kararsızken komplo kurar.', komik: 'Bülent Abi güldü. Kaan Bey gülmedi. Ceren hiç gülmedi.' } },
+      choices: [
+        { t: 'Bülent Abi’ye kimin haklı olduğunu gösterdin.', to: 'b3c', sonuc: 'dogru', adim: 'k2_ev.bulent', guven: { ceren: +1 } },
+        { t: 'Bülent Abi kararını vermedi.', to: 'b3c' }] },
+
     b0: { set: 'ev', tel: { ad: 'Nadir Bey (Ev Sahibi) 🏖️', tur: 'dm' }, on: ['nadir'], lines: [
       [N, 'Sabah dokuz. Kombi çalışıyor, ama Ceren’in dediği gibi geçici. Ev sahibine yazdın dün gece. Fotoğraflar, fatura, “kombi on beş yaşında, değişmesi lazım.” Cevap sabah geldi. Dört sesli mesaj. Toplam on bir dakika.'],
       ['nadir', 'Evladım günaydın. Antalya’dan selamlar. Burada hava on sekiz derece. Denize girdim bu sabah. Ocakta. Sen de gel bir gün.'],
@@ -28,7 +97,7 @@ export const bolum2 = {
       [N, 'Parmakların ekranın üstünde. Bir ev sahibi, dört sesli mesaj, bir atasözü ki atalarımız asla söylememiş.']],
       ipucu: 'Ev sahibine nasıl cevap verdiğin, bu kışın kombisini kimin ödeyeceğini değil, ama bu evin sana nasıl bakacağını belirler.',
       choices: [
-        { t: 'Kanunu yaz. Türk Borçlar Kanunu, kiraya verenin ayıptan sorumluluğu. Madde madde. Kibar ama net.', to: 'b0b', set: 'nadir_kanun', guven: { hesap: +1 } },
+        { t: 'Kanunu yaz. Türk Borçlar Kanunu, kiraya verenin ayıptan sorumluluğu. Madde madde. Kibar ama net.', to: 'b0b', set: 'nadir_kanun', adim: 'k2_ev.nadir', guven: { hesap: +1 } },
         { t: 'Tatlı dil. “Nadir Bey, Antalya’dan selamınızı aldım, denize girmenize çok sevindim, kombiye bir el atsanız...”', to: 'b0b', set: 'nadir_tatli' },
         { t: '“Nadir Bey, bu konuşmayı dört yüz bin kişiyle paylaşsam ne derler sizce?” Yaz. Gönder.', to: 'b0b', set: 'nadir_tehdit', guven: { hesap: -1 } }] },
 
@@ -66,7 +135,7 @@ export const bolum2 = {
       [N, 'Yiğit’in gözleri parlıyor. “Sen de mi?” diyor. “Çok komik değil mi? Ötzi tweet’i! Ama o bir tanesi... ustamın videosu. O hariç.” Sonra fısıldıyor: “Bir gün o hesaba bir mesaj atacağım. Silsin diye. Cesaretim yok.”', 'video_takip'],
       [N, 'Ceren banyodan çıkıyor. Elleri siyah, yüzünde bir yağ izi. “Bitti” diyor. “Yeni elektrot, eşanjörü temizledim. Bir ay dayanır. Sonra yeni kombi lazım. Ev sahibine söyle.” Antalya, diyorsun. Ceren burnundan gülüyor.'],
       [N, 'Fatura. Dört yüz lira. Ödüyorsun. Ceren sayıyor, iki kere. Sonra kapıya yürüyor, durup tavana bakıyor. “Üst kattaki” diyor. “Petekçi. Ona da bakacağım şimdi. Benimle gel istersen. Tavanının sahibini tanırsın.”']],
-      next: 'b2' },
+      next: 'g2yigit' },
 
     b2: { set: 'apartman', on: ['arda', 'ceren'], lines: [
       [N, 'Dört numara. Arda kapıyı açıyor. Bugün çorapları aynı renk. Gömlek giymiş. Ütülü. Ceren’i görünce gözlerini kırpıştırıyor. Sonra seni görüyor. Gülümsüyor.'],
@@ -90,7 +159,7 @@ export const bolum2 = {
       [N, 'Merdivenden aşağı inerken apartmanın kapısından bir ses. Bülent Abi’nin sesi. Yüksek, heyecanlı. Biriyle konuşuyor. “Buyurun buyurun! Yetkili! Ben aradım! Bütün apartmanın kombilerine bakacaksınız değil mi?”'],
       [N, 'Kapıda bir adam. Kırklarında. Lacivert takım elbise, beyaz gömlek, turuncu kravat. Dişleri bembeyaz. Elinde bir tablet, yakasında bir rozet: “IsıPlus · Yetkili Servis.” Arkasında iki teknisyen, turuncu tulumlu, yeni.'],
       ['kaan', 'Merhaba! Kaan. IsıPlus Beyoğlu bölge satış müdürü. Bülent Bey’in davetiyle geldik. Ücretsiz kombi check-up. Yetkili servis farkıyla.']],
-      next: 'b3' },
+      next: 'g2arda' },
 
     b3: { set: 'sokak', on: ['kaan', 'ceren', 'bulent'], lines: [
       [N, 'Kaan Bey’in gülümsemesi hiç düşmüyor. Bir diş macunu reklamı gibi. Tabletini açıyor, sana gösteriyor. Bir broşür. “Kış Kampanyası. Eski kombinizi getirin, yenisinde yüzde yirmi indirim. Seksen beş bin lira yerine altmış sekiz.”'],
@@ -115,7 +184,7 @@ export const bolum2 = {
       [N, 'Broşür elinde. Turuncu. IsıPlus logosu. Selin’in dün gece bahsettiği marka. İki yüz bin liralık tweet’in markası.', 'kaan_brosur'],
       [N, 'Kaan Bey ve teknisyenleri apartmanın içine giriyor. Bülent Abi önde, kapıları gösteriyor. Bir saat sonra grupta bir mesaj: “IsıPlus beyler bütün kombilere baktı. Hepsi değişmeli dediler. Kampanyalı. Ben kendi kombimi değiştiriyorum. Anakartı yanmış.”'],
       [N, 'Bülent Abi’nin kombisi dün E04 veriyordu. Seninki gibi. Ceren seninkini zımparayla tamir etti. IsıPlus Bülent Abi’ninkine “anakart yanmış” dedi.']],
-      next: 'b3c' },
+      next: 'g2kanit' },
 
     b3c: { set: 'sokak', mood: 'gece', on: [], lines: [
       [N, 'Akşam. Cihangir’den Beyoğlu’na yürüyorsun. Yokuş, merdiven, yokuş.'],
@@ -127,7 +196,7 @@ export const bolum2 = {
       [N, 'Herkes yarıda bir şeyi kesiyor bu şehirde.']],
       next: 'b4' },
 
-    b4: { set: 'kafe', mood: 'gece', on: ['selin'], lines: [
+    b4: { sure: 12, set: 'kafe', mood: 'gece', on: ['selin'], lines: [
       [N, 'Akşam. Beyoğlu’nda bir bar. Selin seni bekliyor. Kırmızı ruj, kahverengi saçlar, telefonu masada, ekran yukarı. Selin telefonunu asla ters koymaz. Bir fenomen menajeri telefonunu ters koyarsa bir fırsat kaçar.'],
       ['selin', 'Oturdun mu? İçki söyledim. Konuşalım. IsıPlus bugün yine aradı. Teklifi iki yüz elliye çıkardılar. İki yüz elli! Bir tweet!'],
       [N, 'Selin telefonu sana çeviriyor. Ekranda bir taslak. @KiraciGunlugu’nun profil fotoğrafı, senin yazı tarzın, ama senin yazmadığın bir cümle: “Merdiven altı ustaya kombini emanet edersen, kombin de seni emanet eder. 🔥 Yetkili servis, gönül rahatlığı. #IsıPlus #reklam”'],
@@ -137,7 +206,7 @@ export const bolum2 = {
       ipucu: 'Selin bir kapı açtı. Bu kapının öbür tarafında para var. Ama bir de bir usta, bir minibüs, bir video.',
       choices: [
         { t: '“Hayır Selin. Bu tweet’i atmayacağım. Ne iki yüz elliye, ne beş yüze.”', to: 'b4b', set: 'selin_hayir', guven: { selin: -1, hesap: +1 } },
-        { t: '“Bir hafta düşüneyim.” Zaman kazan.', to: 'b4b', set: 'selin_zaman' },
+        { t: '“Bir hafta düşüneyim.” Zaman kazan.', to: 'b4b', set: 'selin_zaman', varsayilan: true },
         { t: '“Metni değiştirelim. ‘Merdiven altı’ kalksın. Ustalara laf yok. Sadece ‘kombinize bakım yaptırın.’”', to: 'b4b', set: 'selin_metin', guven: { selin: +1 } }] },
 
     b4b: { set: 'kafe', mood: 'gece', on: ['selin'], lines: [

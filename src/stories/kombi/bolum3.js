@@ -16,8 +16,78 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum3 = {
-  start: 'c0',
+  start: 'g3soguk',
+  onceki: [
+    ['Nadir Bey Antalya’dan “kombi kiracıya aittir” dedi.'],
+    ['Ona Borçlar Kanunu’nu yazdın. Avukat oğlunun kızı “haklısın” dedi.', 'nadir_kanun'],
+    ['Arda seni cuma konserine çağırdı. Ön sıra.', 'konser_evet'],
+    ['Sokakta IsıPlus’tan Kaan Bey ustalara “merdiven altı” dedi.'],
+    ['Selin bir marka anlaşması getirdi: iki yüz bin lira, tek paylaşım. “Hayır” dedin.', 'selin_hayir'],
+    ['Selin’e bir hafta süre istedin.', 'selin_zaman'],
+    ['Gece Yiğit, KiraciGunlugu hesabına yazdı: “Ustamın videosunu sil.”']],
+  gorevler: [
+    { id: 'k3_petek', ad: 'Petek günü', alt: 'Üç petek yerde, Ceren salonunda, bir sır cebinde. Bugün bir şeyi temizleyeceksin. Belki ikisini.',
+      adimlar: [{ id: 'hirdavat', ad: 'Hırdavatçıda doğru ilacı seç' }, { id: 'is', ad: 'Ceren’e işini söyle' }, { id: 'selin', ad: 'Selin’e sınır çiz' }], gerek: 2,
+      odul: { guven: { ceren: +1 }, not: 'Ceren sana biraz daha yakın · sezon ipucu: Usta Kemal her şeyi bir deftere yazardı. Kaan Bey’i de.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g3soguk, kovada siyah su), hırdavatçıda doğru ilaç (g3hirdavat, kanıt),
+    // petek başında Ceren'le uzun konuşma (g3ceren, babasının defteri), Selin'le yazışma (g3selin), anakart poşetine süreli karar (c3).
+    g3soguk: { set: 'ev', soguk: true, lines: [
+      [N, 'Bir salonun ortasında yere yatırılmış üç petek. Hortumlardan kovaya simsiyah bir su akıyor.'],
+      [N, 'Kova doluyor. Su on beş yılın pasını, kirecini, bir de birkaç sırrı taşıyor.'],
+      [N, 'İş tulumlu bir kadın kovanın başında diz çökmüş. “Bak” diyor, “her şey bir gün dışarı çıkar.”'],
+      [N, 'Bu kovaya varmak için önce gece birde bir videoyu silip silmeyeceğine karar vermen gerekecek.']],
+      next: 'c0' },
+
+    g3hirdavat: { set: 'sokak', on: ['yigit'], lines: [
+      ['yigit', 'Ustamın listesi: iki kova, bir hortum, bir de petek ilacı. Ama hangi ilaç yazmamış. Raf dolu. Ben bilmem. Sen seç.']],
+      ipucu: 'Petek pas ve kireç tutar. Köpüren, kokan ya da internette tavsiye edilen değil, pası söken.',
+      oyun: { tur: 'kanit', kim: 'yigit', soru: 'Yiğit’e hangi ilacı gösteriyorsun?', esyalar: [
+        { id: 'ilac', ad: 'Petek pas sökücü', t: 'Sarı kutu, kırmızı yazı: “Tesisat temizleyici. Kireç ve pas.” Hırdavatçı göz kırpıyor.', sonuc: 'dogru', tepki: 'Yiğit kutuyu çeviriyor, okuyor. “Ustam da bunu alır” diyor. “Sen nereden bildin?” Bilmiyordun. Kutuda yazıyordu.' },
+        { id: 'deterjan', ad: 'Bulaşık deterjanı', t: 'Limon kokulu. Yağ söker. Petekte yağ var mı?', sonuc: 'yanlis', tepki: 'Yiğit: “Ustam bununla bizi petekle birlikte yıkar.”' },
+        { id: 'kola', ad: 'Bir şişe kola', t: 'İnternette yazıyor: “Kola her şeyi açar.”', sonuc: 'komik', tepki: 'Yiğit gülüyor. “Kolayı ben içerim” diyor. İçiyor. Liste değişmiyor.' }],
+        sonucMetni: { dogru: 'İki kova, bir hortum, bir sarı kutu. Liste tamam. Yiğit faturaya “Usta Kemal Isı” yazdırıyor. Gururla.', yanlis: 'Yiğit deterjanı rafa geri koyuyor. Ustasını arıyor. Ceren’in sesi telefondan bile kaşlarını çatıyor.', komik: 'Kola bitti. İlaç hâlâ seçilmedi. Hırdavatçı sabırlı.' } },
+      choices: [
+        { t: 'Hırdavatçıda doğru ilacı seçtin.', to: 'c1', sonuc: 'dogru', adim: 'k3_petek.hirdavat', guven: { yigit: +1 } },
+        { t: 'Hırdavatçıda Yiğit’i oyaladın.', to: 'c1' }] },
+
+    g3ceren: { set: 'ev', on: ['ceren'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Çok güzel bir defter.', y: 1, ifade: 'gulumse', cevap: 'Güzel değil. Yağlı. Ama doğru.' }, { t: 'Herkesi mi yazmış?', y: 0, ifade: 'saskin', cevap: 'Herkesi. Kimseyi atlamamış.' }, { t: 'Eski usul.', y: -1, cevap: 'Eski usul. Yeni usulden sağlam.' }] },
+      { satir: 9, secenekler: [{ t: 'Defter bir şey söyler.', y: 1, cevap: 'Söyler. Bir gün okuyacağım.' }, { t: '(sus)', y: 0 }, { t: 'İnternette yazar.', y: -1, ifade: 'kizgin', cevap: 'İnternet bize çok yazdı zaten.' }] }], lines: [
+      [N, 'Ceren peteğin başına çömeliyor. Hortumu tutuyor. Siyah su kovaya akarken cebinden küçük, yağlı bir defter çıkarıyor, dizine koyuyor.'],
+      ['ceren', 'Babamın defteri. Her eve gidince bir satır yazardı. Adres, kombi, arıza, bir de ev sahibi hakkında bir cümle.'],
+      [N, '“Bu evi de yazmış mı?” diyorsun.'],
+      ['ceren', 'Yazmış. On iki yıl önce. “Nadir Bey. Kombiyi değiştirmez. Antalya’da. Kiracı iyi insan, çay verdi.”'],
+      [N, '“O kiracı ben değilim” diyorsun. “Ama çay veririm.”'],
+      ['ceren', 'Verdin zaten. Dün iki kahve. Babam olsa yazardı: “Kiracı kahve verdi. Orta şekerli.”'],
+      [N, 'Gülüyorsun. Ceren gülmüyor ama hortumu biraz daha sıkı tutuyor. Su duruluyor. Siyahtan kahveye, kahveden griye.'],
+      ['ceren', 'Bir sayfası var ki hiç okumadım. Babam ölmeden bir hafta önce yazmış. Bir isim, bir de bir rakam. Okumaya cesaretim yok.'],
+      [N, '“Kimin adı?” diyorsun. Ceren defteri kapatıyor. Lastik bandını iki kere geçiriyor.'],
+      ['ceren', 'Bilmiyorum. Bir takım elbiseli olabilir. Babam takım elbiselileri hep aynı kalemle yazardı. Kırmızı.'],
+      [N, 'Kovadaki su artık berrak. Ceren hortumu çekiyor. Petek boşaldı. Defter cebine geri giriyor.'],
+      ['ceren', 'Neyse. Bu petek temiz. Sıra ikincide. Hortumu sen tut, bakalım ellerin sadece klavyeye mi alışık.']],
+      next: 'c1c' },
+
+    g3selin: { set: 'ev', on: ['ceren'], lines: [
+      [N, 'Banyodan Ceren’in anahtar sesi geliyor. Telefonun titriyor. Selin. Aynı anda üç mesaj, bir de bir sözleşme dosyası.']],
+      ipucu: 'Selin ne istediğini biliyor. Sen ne istemediğini biliyor musun?',
+      oyun: { tur: 'sohbet', kim: 'selin', soru: 'Selin IsıPlus anlaşması için sıkıştırıyor.', akis: [
+        ['selin', 'iki yüz değil. iki yüz elli. kaan bey artırdı'],
+        ['selin', 'tek paylaşım. “bağımsız ustalara güvenmeyin.” yarım saat sonra silersin, kimse hatırlamaz'],
+        { secenek: [
+          { t: 'Ceren şu an banyomda kombimi tamir ediyor Selin.', y: 1, cevap: [['selin', 'o zaman ondan sonra at'], ['selin', 'şaka. belki şaka']] },
+          { t: 'Metni değiştirsinler, ustalara laf yok.', y: 0, cevap: [['selin', 'sorarım. kaan bey “usta” kelimesini sevmiyor ama']] },
+          { t: 'İki yüz elli mi? Düşünürüm.', y: -1, cevap: [['selin', 'düşün. ama hızlı. bu teklif ısınmadan soğur']] }] },
+        ['selin', 'bir de. yiğit diye bir çocuk hesaba yazmış. sildin mi o videoyu'],
+        { secenek: [
+          { t: 'Sildim. Pişman değilim.', y: 1, if: 'dm_sil_ozur', cevap: [['selin', 'etkileşim düştü ama. neyse. iyi yaptın galiba']] },
+          { t: 'Hesap benim Selin. Kararlar da benim.', y: 1, cevap: [['selin', 'tamam. tamam. sakin'], ['selin', 'ama şifre bende, unutma']] },
+          { t: 'Sen ne dersen.', y: -1, cevap: [['selin', 'işte böyle sev beni']] }] }],
+        sonucMetni: { iyi: 'Selin bir süre yazmıyor. Sonra bir kalp. Kırmızı değil, beyaz. Selin’in sözlüğünde bu ateşkes.', orta: 'Selin “konuşuruz” yazdı. Selin’in konuşuruz’u hiç bitmez.', kotu: 'Selin sözleşmeyi bir daha gönderiyor. Bu sefer imza yeri sarıyla işaretli.' } },
+      choices: [
+        { t: 'Selin’e sınır çizdin.', to: 'c2', sonuc: 'iyi', adim: 'k3_petek.selin' },
+        { t: 'Selin’le yazıştın.', to: 'c2' }] },
+
     c0: { set: 'ev', mood: 'gece', bolum: 'Bölüm 3 · Petek Temizliği', on: [], lines: [
       [N, 'Gece birde Yiğit’in mesajları ekranında. Dört yüz bin takipçili bir hesap ve on dokuz yaşında bir çırak. Aranızda bir video, sekiz ay, bir cenaze.'],
       [N, 'Videoyu açıyorsun. Ceren bir mutfakta, bir kombinin önünde, telefonda. “Parça yok diyorum, parça yok! Babam olsa bulurdu ama babam yok!” Sekiz ay önce bu cümleyi bir şaka sandın. Şimdi bir cenazenin cümlesi.'],
@@ -47,7 +117,7 @@ export const bolum3 = {
       [N, 'Bir taksi duruyor. Şoför hortumu topluyor, sana uzatıyor. “Kombi mi?” diyor. “Benimki de öldü. Kolay gelsin.”'],
       ['yigit', 'Bütün İstanbul’un kombisi ölmüş bu hafta. KiraciGunlugu bunu yazsa ya.'],
       [N, 'Hortumu omzuna atıyorsun. Bir şey demiyorsun.']],
-      next: 'c1' },
+      next: 'g3hirdavat' },
 
     c1: { set: 'ev', on: ['ceren'], lines: [
       [N, 'Öğlen. Salonda üç petek duvardan sökülmüş, yere yatırılmış. Hortumlar, kovalar, kahverengi, çamurlu su. Kırk yıllık bir apartmanın peteklerinden çıkan kir. Ceren ellerini yıkamıyor bile artık. Kollarına kadar siyah.'],
@@ -58,7 +128,7 @@ export const bolum3 = {
       [N, 'Ceren tostunu bitirmiş. Bekliyor. Bir cevap. Basit bir soru. Ama senin için hiç basit değil.']],
       ipucu: 'Ceren basit bir soru sordu. Cevabın ne kadar gerçek olduğu, bir gün gerçek ortaya çıktığında ne kadar sarsılacağını belirler.',
       choices: [
-        { t: '“İnternette bir hesabım var. Kiracılık üstüne. Komik şeyler.” Yarım bir gerçek.', to: 'c1b', set: 'is_hesap', guven: { ceren: +1 } },
+        { t: '“İnternette bir hesabım var. Kiracılık üstüne. Komik şeyler.” Yarım bir gerçek.', to: 'c1b', set: 'is_hesap', adim: 'k3_petek.is', guven: { ceren: +1 } },
         { t: '“Reklam metni. Yoğurt, deterjan. ‘Sabahın en beyaz hali’ benim.”', to: 'c1b', set: 'is_reklam' },
         { t: '“Bir roman yazmaya çalışıyorum. Yıllardır. Kimseye söylemedim.” Başka bir gerçek.', to: 'c1b', set: 'is_roman', guven: { ceren: +2 } }] },
 
@@ -68,7 +138,7 @@ export const bolum3 = {
       [N, 'Ceren bir an duruyor. Sonra elindeki tostu masaya bırakıyor. “Roman mı?” diyor. Sesinde alay yok. “Ne hakkında?” Bilmiyorsun. Ya da biliyorsun ama söylemiyorsun. Ceren başını sallıyor. “Babam da bir defter tutardı” diyor. “Kırk yıl. Her kombiyi yazardı. Bir romandan uzun.”', 'is_roman'],
       ['ceren', 'Babamın defteri. Hâlâ dükkânda. Okuyamıyorum. Her sayfada onun el yazısı. Bir gün okuyacağım. Bir gün.', 'is_roman'],
       [N, 'Öğleden sonra üç. Kapı çalıyor. Yiğit. Nefes nefese, telefonu elinde, gözleri parlıyor. Ustasını görünce telefonu cebine sokmaya çalışıyor, beceremiyor.']],
-      next: 'c1c' },
+      next: 'g3ceren' },
 
     c1c: { set: 'ev', on: ['ceren'], lines: [
       [N, 'Öğleden sonra iki. Telefonun titriyor. Nadir Bey. Sesli mesaj. Bir dakika kırk saniye. Ceren peteğin başında, başını kaldırıyor. “Ev sahibi mi?” diyor. “Aç. Hoparlöre al. Merak ettim bu Antalya’yı.”'],
@@ -78,7 +148,7 @@ export const bolum3 = {
       [N, 'Ceren bir peteği daha söküyor. İçinden kahverengi bir şelale. Kovayı değiştiriyor. Sonra sana dönüyor, kovayı uzatıyor. “Al” diyor. “Banyoya dök. Ama yavaş. Bu kir kırk yıllık. Saygı duy.”'],
       [N, 'Kovayı alıyorsun. Ağır. Kırk yıllık kir, kırk yıllık bir apartman. Banyoya taşırken Ceren arkandan sesleniyor: “Bir de şunu yaz bir gün. Sen yazarsın ya. Bir kiracının kovası. Kimse yazmaz.”'],
       [N, 'Banyoda kovayı boşaltırken kendi kendine gülüyorsun. Bir kiracının kovası. Bu bir tweet olur. Dört yüz bin kişi güler. Sonra gülmen duruyor. Ceren’in sana önerdiği şeyi bir hesapta yazarsan, Ceren o tweet’i okur. Ve bilmez kimin yazdığını.']],
-      next: 'c2' },
+      next: 'g3selin' },
 
 
     c2: { set: 'ev', on: ['yigit', 'ceren'], lines: [
@@ -107,7 +177,7 @@ export const bolum3 = {
       [N, 'Merdivende iki turuncu tulumlu teknisyen yeni bir kombiyi yukarı taşıyor. Bülent Abi’nin dairesine. Beşinci kat. IsıPlus. Kaan Bey arkada, tabletiyle, gülümseyerek.']],
       next: 'c3' },
 
-    c3: { set: 'apartman', on: ['bulent', 'kaan', 'ceren'], lines: [
+    c3: { sure: 10, set: 'apartman', on: ['bulent', 'kaan', 'ceren'], lines: [
       [N, 'Ceren arkandan çıkıyor, alet çantasıyla. Kaan Bey’i görünce duruyor. Kaan Bey de Ceren’i görünce. Gülümsemesi yerinde, ama bir derece soğuk.'],
       ['kaan', 'Ceren Hanım. Yine bu apartmanda mısınız? Bütün kombilere tek tek mi bakıyorsunuz? Bülent Bey yenisini aldı. Kampanyalı. Altmış sekiz bin. Eskisinin anakartı yanmıştı.'],
       [N, 'Bülent Abi beşinci katın sahanlığında, gururla. “Doğalgaz şirketine karşı tek önlem” diyor. “Akıllı kombi. Çipi IsıPlus’ın. Şirket giremez.” Kimse ne demek olduğunu sormuyor.'],
@@ -119,7 +189,7 @@ export const bolum3 = {
       ipucu: 'Bir çöp poşetinde bir yalan duruyor olabilir. Onu almak bir şey başlatır; bırakmak bir şeyi bitirmez.',
       choices: [
         { t: 'Poşeti al. “Test et Ceren. Ben de merak ediyorum.”', to: 'c3b', set: 'anakart_al', delil: 'fatura', guven: { ceren: +1 } },
-        { t: 'Bırak. “Bülent Abi’nin işi. Karışmayalım.”', to: 'c3b', set: 'anakart_birak' }] },
+        { t: 'Bırak. “Bülent Abi’nin işi. Karışmayalım.”', to: 'c3b', set: 'anakart_birak', varsayilan: true }] },
 
     c3b: { set: 'ev', mood: 'gece', on: ['ceren'], lines: [
       [N, 'Poşeti alıyorsun. Ceren bir an şaşırıyor. Sonra dairene geri giriyorsunuz. Ceren alet çantasından bir test cihazı çıkarıyor, küçük, kırmızı, kabloları var. Anakartı mutfak masasına yatırıyor. On dakika.', 'anakart_al'],
