@@ -6,7 +6,7 @@ kurallarını hem de veri biçimini anlatır. Örnek dosyalar: `src/stories/yali
 
 ## Kullanıcının kuralları (aynen uy)
 - Anlatıcı ikinci tekil şahıs ve şimdiki zaman kullansın. Cümleler kısa olsun. Karakterler ne hissettiğini söylemesin; yaptıklarıyla göstersin.
-- **Anlatıcı anlatsın:** satırların çoğu (en az yarısı) anlatıcı satırı olsun. Anlatıcı mekânı, ışığı, sesi, kokuyu, bakışları, elleri, susmaları anlatır; diyaloglar arasında boşluk bırakmaz. Anlatıcı metni ileride sesli okunacak (seslendirme): sesli okununca akıcı olsun, parantez, kısaltma, emoji, ekran yönergesi olmasın; her satır 1-3 cümle.
+- **Anlatıcı sahneyi kursun, konuşmalar uzun ve karşılıklı olsun:** anlatıcı mekânı, ışığı, sesi, kokuyu, bakışları, elleri, susmaları anlatır; sahne açılışı ve geçişler onundur. Konuşma sahnelerinde karakter satırları çoğunlukta olabilir: kısa, karşılıklı, dizi gibi (oyuncunun sözünü anlatıcı aktarır: “Ben mi?” diyorsun.). Yasak olan tek kişilik monologdur: bir karakter art arda en çok üç satır konuşur, sonra ya başkası ya anlatıcı girer. Bölümün bütün satırlarının en az dörtte biri yine anlatıcı satırıdır (görevli bölümlerde test denetler). Anlatıcı metni ileride sesli okunacak (seslendirme): sesli okununca akıcı olsun, parantez, kısaltma, emoji, ekran yönergesi olmasın; her satır 1-3 cümle.
 - Her sahne bir soruyla ya da yarım kalan bir hareketle kesilsin.
 - Her karar düğümüne bir ipucu (`ipucu`) yaz: yolu söylemesin, neyin değişeceğini sezdirsin.
 - Hiçbir ara karar hikâyeyi bitirmesin (sonlar yalnızca son bölümde). Her karar ya bir güven/ilişki değerini ya bir bayrağı değiştirsin; en az bir kararın sonucu aynı bölüm içinde görünsün.
@@ -145,7 +145,8 @@ Anlatıcı tek başına uzun anlatmasın; her bölümde en az bir sahne **karş�
 (ya da oyuncuyla bir kişi), araya bir iki anlatıcı satırı. Oyuncu konuşmaya üç yoldan katılır: `tepki` çipleri (`cevap` ile
 karakter karşılık verir), ortada bir karar (üç kısa cümle, hepsi sokak dilinde) ve kararın ardından o seçeneğe özgü 2-4 satır
 (`'g1_sarp_biliyordun'` gibi yeni bir bayrakla koşullanır). Sahneyi bir soru ya da yarım bir hareketle bitir. Uzun monolog yok:
-bir karakter art arda en çok üç satır konuşur.
+bir karakter art arda en çok üç satır konuşur. Görevli her bölümde en az bir düğüm 8+ koşulsuz satır ve en az 7 konuşmacı
+değişimiyle karşılıklı bir konuşmadır (`test/gorev.test.js` denetler); oyuncunun repliklerini anlatıcı aktarır ya da `tepki` çipleri verir.
 
 ### Doğrulama
 - `node --test test/gorev.test.js`: görev ve mini oyun tanımları, `adim` başvuruları, her olası oyun sonucunun ulaşılan her
