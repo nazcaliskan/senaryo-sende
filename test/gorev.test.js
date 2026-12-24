@@ -7,7 +7,7 @@ import { episodesOf, playable } from '../src/engine/episodes.js';
 import { applyChoice, applyNode, evalCond } from '../src/engine/rules.js';
 import { adimBayragi, tamamBayragi, gorevDurumu, gorevleriIsle, gorevDogrula, adimBasvurulari, adimCoz } from '../src/engine/gorev.js';
 import { olasiSonuclar, sonucSecimi, araBaslat, araDokun, araGerek, sohbetSonucu, kanitEsyalari, siraKaristir, siraBaslat, siraDokun, siraTamam, oyunDogrula, yaziyorSure } from '../src/engine/oyun.js';
-import { exploreEpisode } from '../src/engine/sim.js';
+import { exploreEpisode, usedFlags } from '../src/engine/sim.js';
 import { normChoice } from '../src/engine/graph.js';
 import { beginEpisode, saveAt, completeEpisode, sezonKaydi } from '../src/engine/sezon.js';
 import { saves } from '../src/engine/progress.js';
@@ -159,9 +159,11 @@ test('kilitlenmezlik: ulaşılan her durumda her oyun sonucu bir seçeneğe ve h
           if (n.sure) { const v = gorunen.find(c => c.varsayilan) || gorunen[gorunen.length - 1]; assert.ok(v && ep.nodes[v.to], `${w.id} ${ep.no} ${id}: süre dolunca seçilecek seçenek yok`); denenen++; }
           for (const c of gorunen) { const f2 = new Set(f), g2 = { ...g }; applyChoice(c, f2, g2); gorevleriIsle(ep.gorevler, f2, g2); yigin.push([c.to, f2, g2]); }
         }
-        const { exits, err } = exploreEpisode(ep, gir, null);
+        const { exits, err } = exploreEpisode(ep, gir, usedFlags(eps.filter(e => e.ei > ep.ei)));   // stories.test.js gibi: yalnızca sonraki bölümlerde okunan bayraklar taşınır
         assert.deepEqual(err, [], `${w.id} ${ep.no}`);
-        for (const e of exits) if (e.tip === 'son') sonraki.push({ f: e.f, g: e.g });
+        // bellek: her girişin binlerce çıkışından yalnızca eşit aralıklı 4 örnek tutulur (sonraki bölüme zaten en çok 4 giriş gider)
+        const sonlar = exits.filter(e => e.tip === 'son'), ad = Math.max(1, sonlar.length / 4);
+        for (let i = 0; i < Math.min(4, sonlar.length); i++) { const e = sonlar[Math.floor(i * ad)]; sonraki.push({ f: e.f, g: e.g }); }
       }
       // sonraki bölüme en çok 4 giriş durumu (eşit aralıklı örnek)
       const adim = Math.max(1, sonraki.length / 4);
