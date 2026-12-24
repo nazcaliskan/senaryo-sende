@@ -25,9 +25,100 @@ import { N } from '../_ortak.js';
 
 export const cast = {};
 
+// GÖREVLER VE MİNİ OYUNLAR: m1soguk soğuk açılış (mikrofon, peçete) -> b0
+//   b3c -> m1toprak fotoğrafçı Toprak ve kadrajdaki kanat (uzun konuşma) -> m1toprak2 -> m1ara iskeleye inmeden bahçede iz (ara; bahçe plakası) -> b_oda
+//   b5b -> m1grup gelin odasından Ezgi ve teyzeler yazıyor (sohbet) -> b6 (süreli karar; varsayılan: geri çekil)
+//   Yeni bayraklar (sonraki bölümler kullanmaz): m1_toprak_deniz / m1_toprak_sir / m1_toprak_kos
 export const bolum1 = {
-  start: 'b0',
+  start: 'm1soguk',
+  gorevler: [
+    { id: 'm1_yuzuk', ad: 'Yüzükleri bul', alt: 'Nişana bir saat var. Yüzükler kayıp, sağdıç paniğe kapılmış, teyzen seni bir mimarla evlendirmek üzere.',
+      adimlar: [{ id: 'iz', ad: 'Bahçede yüzüklerin izini sür' }, { id: 'ezgi', ad: 'Geliniyle dürüst ol' }, { id: 'marti', ad: 'Martıyla anlaş' },
+        { id: 'kutu', ad: 'Kutuyu kurtar' }, { id: 'grup', ad: 'Aile grubunu idare et' }, { id: 'cumle', ad: 'Deniz’e bir cümle ver' }], gerek: 4,
+      odul: { guven: { deniz: +1 }, not: 'Deniz bunu beğendi · ipucu: Nermin Teyze bir şeyi kaçırmaz. En çok da kaçırdığını sandıklarını.' } }],
   nodes: {
+    m1soguk: { set: 'bahce', mood: 'normal', soguk: true, lines: [
+      [N, 'Bir mikrofon cızırdıyor. Yüz kişi kahvaltı masasında, çatallar havada.'],
+      [N, 'Teyzen mikrofonu iki eliyle tutuyor ve gözleri dolu dolu, sana bakıyor.'],
+      [N, 'Senin cebinde katlanmış bir peçete. Peçetede iki imza.'],
+      [N, 'Üç saat önce adın bir oturma planında, küçük bir kartta yazıyordu. Masa 7.']],
+      next: 'b0' },
+
+    // Uzun, karşılıklı konuşma: fotoğrafçı Toprak ve kadrajdaki kanat.
+    m1toprak: { set: 'bahce', mood: 'normal', on: ['toprak'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Ciddi misin?', y: 1, ifade: 'saskin', cevap: 'Fotoğrafçı hiç şaka yapmaz. Yalnızca rötuş yapar.' }, { t: '(ekrana bak)', y: 0 }, { t: 'Bakmıyordum.', y: -1, cevap: 'Bakıyordun. Yüz kırk karede kanıtım var.' }] },
+      { satir: 9, secenekler: [{ t: 'Sağ ol, Toprak.', y: 1, cevap: 'Teşekkür etme. Kare benim, keşif senin.' }, { t: '(gülümse)', y: 0 }, { t: 'Masa 3 seni bekliyor.', y: -1, cevap: 'Masa 3 yirmi yıldır aynı pozu bekliyor. Bekleyebilir.' }] }],
+      lines: [
+      [N, 'Toprak yolunu kesiyor. Fötrü başında, makinesi boynunda, gözü yine o ciddi göz.'],
+      ['toprak', 'Bu sabah yüz kırk kare çektim. Yüz otuz dokuzunda biri yanlış yere bakıyor. Hepsinde sen.'],
+      [N, '“Ben mi?” diyorsun. “Nereye bakıyorum?”'],
+      ['toprak', 'Yüzüklerin olmadığı yere. Kutu masadaydı, sonra yoktu. Sen o boşluğa bakıyordun.'],
+      [N, 'Makinenin ekranını sana çeviriyor. Kahvaltı masası, kristal bardaklar, boş bir kadife yuva. Kenarda bulanık, beyaz bir kanat.'],
+      ['toprak', 'Kanat. Bir martı. Kimse fark etmedi. Ben de şimdi fark ettim.'],
+      [N, '“Neden bana gösteriyorsun?” diyorsun.'],
+      ['toprak', 'Çünkü sen bakıyorsun. Bu nişanda herkes poz veriyor. Bir tek sen bakıyorsun.'],
+      [N, 'Arkadan Nermin Teyze’nin sesi: “Toprak Bey! Masa 3 bekliyor!” Toprak kıpırdamıyor.'],
+      ['toprak', 'Masa 3 bekler. Dayılar hep aynı pozu verir. Sen söyle, bu kareyi kime göstereyim?'],
+      [N, 'Ekranın köşesinde bir saat: on biri on iki. Kanat bahçenin dibine, iskeleye doğru uzanıyor.'],
+      ['toprak', 'Ya da hiç göstermeyeyim. Sır tutarım. Ama her sırrın bir fiyatı var.']],
+      ipucu: 'Toprak yüzüklerin peşindeki tek ipucunu tutuyor. Onunla ne yaptığın, bu nişanda yanında kimin duracağını değiştirir.',
+      choices: [
+        { t: '“Deniz’e göster. Sağdıç o. Kaybeden de o.”', to: 'm1toprak2', set: 'm1_toprak_deniz', guven: { deniz: +1 } },
+        { t: '“Göstermeyelim. Fiyatın ne, söyle bakalım?”', to: 'm1toprak2', set: 'm1_toprak_sir', guven: { toprak: +1 } },
+        { t: 'Fotoğrafı bırak, iskeleye koş. Martılar beklemez.', to: 'm1toprak2', set: 'm1_toprak_kos' }] },
+
+    m1toprak2: { set: 'bahce', mood: 'normal', on: ['toprak'], lines: [
+      ['toprak', 'Deniz’e mi? Peki. Ama kareyi ben göstereyim. Onun yüzünü çekmek istiyorum o an.', 'm1_toprak_deniz'],
+      [N, 'Toprak kareyi kilitliyor, silinmesin diye. Sonra başparmağıyla fötrünü biraz geri itiyor.', 'm1_toprak_deniz'],
+      ['toprak', 'Fiyatım mı? Bir kare. Sen, gülerken, poz vermeden. Bugün değil. Bir gün.', 'm1_toprak_sir'],
+      [N, 'Toprak gülmüyor ama gözünün kenarında bir şey kıpırdıyor. Fötrünü düzeltip Masa 3’e yürüyor.', 'm1_toprak_sir'],
+      [N, 'Koşmaya başlıyorsun. Arkandan bir deklanşör sesi. Toprak koşan birini çekmeyi seviyor besbelli.', 'm1_toprak_kos'],
+      [N, 'Bahçenin dibinde, çakıllı yolun ucunda bir şey parlıyor. Yüzük değil. Ama bir iz.']],
+      next: 'm1ara' },
+
+    // Mini oyun (ara): iskeleye inmeden bahçede bir iz.
+    m1ara: { set: 'bahce', mood: 'normal', lines: [
+      [N, 'İskeleye inmeden bahçeye bir kez daha bakıyorsun. Bir martı yüzük kutusunu nereden aldı, nereye götürdü?']],
+      ipucu: 'Kanatlı bir hırsız yerde iz bırakmaz sanılır. Ama tüyü, kırıntısı, sesi vardır.',
+      oyun: { tur: 'ara', soru: 'Martı bahçeden geçerken ne bırakmış?', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'yol', ad: 'Çakıllı yol', t: 'Çakılların arasında beyaz bir tüy. Yanında kırmızı kadifeden minicik bir parça. Kutunun astarından.' },
+          { yer: 'sag_saksi', ad: 'Sağdaki saksı', t: 'Saksının toprağında simit susamları. Biri burada kahvaltı etmiş. Biri ya da bir şey.' },
+          { yer: 'sacak', ad: 'Saçak', t: 'Saçaktan bir martı çığlığı. Görünmüyor ama sesi iskeleye doğru uzaklaşıyor.' },
+          { yer: 'kapi', ad: 'Kapı', bos: true, t: 'Kapının önünde Nermin Teyze’nin rugan çantası. İçinde üç ruj, iki kartvizit, yüzük yok.' },
+          { yer: 'sol_tarh', ad: 'Çiçek tarhı', bos: true, t: 'Tarhta boş bir lokum kutusu. Masa 9’un çocuğu iş başında.' },
+          { yer: 'sol_saksi', ad: 'Soldaki saksı', bos: true, t: 'Saksıda biri bir oturma kartı gömmüş: “Masa 7.” Senin kartın değil. Ama aynı masa.' }],
+        sonucMetni: { tamam: 'Bir tüy, kadife bir parça, susamlar, bir çığlık. Hepsi aynı yönü gösteriyor: iskele.', eksik: 'Nermin Teyze çantasını aramaya geliyor. Uzaklaşıyorsun.' } },
+      choices: [
+        { t: 'Yüzüklerin izini sürdün.', to: 'b_oda', sonuc: 'tamam', adim: 'm1_yuzuk.iz' },
+        { t: 'Bahçeye şöyle bir baktın.', to: 'b_oda' }] },
+
+    // Mini oyun (sohbet): kutu kurtarıldıktan sonra aile grubu.
+    m1grup: { set: 'sokak', mood: 'bahce', lines: [
+      [N, 'Sahil yolunda nefes nefese duruyorsun. Telefonun titriyor. Bir grup: “Ezgi’nin Nişanı · Aile.” Otuz iki okunmamış mesaj.']],
+      ipucu: 'Bu grupta herkes bir şey biliyor ve hiçbiri doğru şeyi bilmiyor. Ne yazdığın, nişan masasında hatırlanacak.',
+      oyun: { tur: 'sohbet', kim: 'ezgi', soru: 'Aile grubu yanıyor.', akis: [
+        ['ezgi', 'yüzük var mı yok mu tek kelime'],
+        ['nermin', 'Ezgiciğim sakin ol. Rimelin akar.'],
+        ['ezgi', 'TEK KELİME'],
+        { secenek: [
+          { t: 'Var.', y: 1, cevap: [['ezgi', 'ağlıyorum'], ['ezgi', 'rimel aktı teyze haklıymış']] },
+          { t: 'Uzun hikâye. Bir martı var.', y: 0, cevap: [['ezgi', 'martı mı'], ['ezgi', 'neyse var mı yok mu']] },
+          { t: 'Deniz’e sor.', y: -1, cevap: [['ezgi', 'DENİZ’E Mİ SORAYIM'], ['ezgi', 'kaybeden o']] }] },
+        ['nermin', 'Yeğenim, mimar seni sordu. Masa 7’de yalnız oturuyor. Çok yakışıklı. Biraz kel ama yakışıklı.'],
+        { secenek: [
+          { t: 'Teyze, yüzükleri ben buldum. Birlikte.', y: 1, cevap: [['nermin', 'Birlikte mi? Kiminle?'], ['nermin', 'Sonra konuşuruz. Çok sonra konuşuruz.']] },
+          { t: 'Kel olsun, yeter ki konuşmasın.', y: 0, cevap: [['nermin', 'Konuşmuyor zaten. Telefonunda bina çiziyor.']] },
+          { t: 'Teyze, lütfen.', y: -1, cevap: [['nermin', 'Lütfen ne? Ben senin iyiliğini istiyorum.'], ['nermin', 'Bir de dişçi var Masa 4’te.']] }] },
+        ['ezgi', 'damat bayılacak gibi. yüzükleri bana getirin hemen. kimse görmesin'],
+        { secenek: [
+          { t: 'Geliyoruz. Arka kapıdan.', y: 1, cevap: [['ezgi', 'arka kapı. tamam. seni seviyorum']] },
+          { t: 'Beş dakika.', y: 0 }] }],
+      sonucMetni: { iyi: 'Ezgi bir kalp atıyor. Nermin Teyze bir yüzük emojisi. Yanlış anlaşılmaya hazır bir aile.', orta: 'Grup akmaya devam ediyor. Hilmi Dayı bir sabah çiçeği resmi atıyor.', kotu: 'Grubu sessize alıyorsun. Telefon yine de titriyor.' } },
+      choices: [
+        { t: 'Aile grubunu idare ettin.', to: 'b6', sonuc: 'iyi', adim: 'm1_yuzuk.grup' },
+        { t: 'Grubu sessize aldın.', to: 'b6' }] },
+
     b0: { set: 'oda', bolum: 'Bölüm 1 · Bekârlar Masası', on: [], lines: [
       [N, 'Olay şu: bugün kuzenin Ezgi nişanlanıyor. Ve teyzen Nermin seni de bu nişanda biriyle eşleştirmeye yemin etmiş.'],
       [N, 'Sabah yediden beri sesli mesaj yağıyor. Sonuncusu tam dört dakika. Son cümle: “Kırmızı giyme yavrum, mimar kırmızıdan korkuyor.”'],
@@ -146,7 +237,7 @@ export const bolum1 = {
       [N, 'Masa 3’te büyük dayın kaşığını durdurup seni Deniz’le görünce kaşlarını kaldırıyor. Halan ona dirsek atıyor. Aile içi haber ajansı faaliyette.'],
       [N, 'Bahçe kapısında öbür teyzen sizi çekiyor. Akşama kadar bu fotoğraf aile grubunda, altında üç kalp ve bir yüzük.'],
       [N, 'Deniz çimende bir parıltı görüp eğiliyor: şişe kapağı. Hayal kırıklığıyla bakıp cebine koyuyor. Neden cebine? Bu adamın cepleri kara delik.']],
-      next: 'b_oda' },
+      next: 'm1toprak' },
 
     b_oda: { set: 'oda', on: ['ezgi'], lines: [
       [N, 'İskeleye giden yol köşkün yan kapısından geçiyor. Kapının önünden geçerken yukarıdan biri adını sesleniyor: Ezgi, pencereden beline kadar sarkmış, bir eli saçında.'],
@@ -164,7 +255,7 @@ export const bolum1 = {
       ['ezgi', 'Bir şey oluyor. Yüzünden okuyorum. Ayakkabılarımın üçünü de giyip bütün bahçeyi dolaşmadan söyle.']],
       ipucu: 'Gelin bir şey bilirse dünya değişir. Bilmezse de değişir, sadece daha geç.',
       choices: [
-        { t: 'Gerçeği söyle: “Yüzükler kayıp. Ama bulacağız.”', to: 'b_merdiven', set: 'ezgi_biliyor', toast: 'Ezgi sürme kalemini düşürdü.' },
+        { t: 'Gerçeği söyle: “Yüzükler kayıp. Ama bulacağız.”', to: 'b_merdiven', set: 'ezgi_biliyor', adim: 'm1_yuzuk.ezgi', toast: 'Ezgi sürme kalemini düşürdü.' },
         { t: 'Onu güldür: “Annen beni dişçiyle evlendirecek. Asıl kriz o.”', to: 'b_merdiven', set: 'ezgi_guldu', guven: { deniz: +1 } }] },
 
     b_merdiven: { set: 'oda', on: ['deniz'], lines: [
@@ -203,8 +294,8 @@ export const bolum1 = {
       [N, 'Rüzgâr bir kez daha esiyor ve martı tüylerini kabartıyor; kutu gagasında bir sağa, bir sola sallanıyor. Ne yapacaksın?']],
       ipucu: 'Martılar pazarlığa açıktır. Ama ad koyduğun bir şeyle pazarlık etmek daha zordur.',
       choices: [
-        { t: 'Martıya simidi uzat, takas teklif et', to: 'b5', set: 'takas', guven: { deniz: +1 } },
-        { t: 'Deniz’e: “Önce ona bir isim koy. İnsan adını bildiği şeyden korkmaz.”', to: 'b5', set: 'necdet', guven: { deniz: +1 } },
+        { t: 'Martıya simidi uzat, takas teklif et', to: 'b5', set: 'takas', adim: 'm1_yuzuk.marti', guven: { deniz: +1 } },
+        { t: 'Deniz’e: “Önce ona bir isim koy. İnsan adını bildiği şeyden korkmaz.”', to: 'b5', set: 'necdet', adim: 'm1_yuzuk.marti', guven: { deniz: +1 } },
         { t: 'Tahtaların üstünde ağır ağır, sessizce martıya yaklaş', to: 'b5', set: 'yaklas', toast: 'Tahtalardan biri gıcırdadı.' }] },
 
     b5: { set: 'sokak', mood: 'bahce', on: ['deniz', 'toprak'], lines: [
@@ -227,9 +318,9 @@ export const bolum1 = {
       [N, 'Lamba yüksek ama ulaşılmaz değil; biri tırmanmalı, biri martının dikkatini dağıtmalı. Kim, nasıl?']],
       ipucu: 'Kimi yanına alırsan, yüzükler onunla birlikte bulunmuş sayılacak. Bu sahne bütün düğün boyunca anlatılacak.',
       choices: [
-        { t: 'Deniz’in omzuna çık: “Eğil. Sağdıçlar bunun için var.”', to: 'b5b', set: 'omuz', guven: { deniz: +1 } },
-        { t: 'Toprak’a dön: “Flaşın var mı? Biraz ışık gösterisi yapalım.”', to: 'b5b', set: 'flas', guven: { toprak: +1 } },
-        { t: 'Simitçinin bütün simitlerini satın al ve kaldırıma diz', to: 'b5b', set: 'ziyafet', toast: 'Sahil yolu birden martıyla doldu.' }] },
+        { t: 'Deniz’in omzuna çık: “Eğil. Sağdıçlar bunun için var.”', to: 'b5b', set: 'omuz', adim: 'm1_yuzuk.kutu', guven: { deniz: +1 } },
+        { t: 'Toprak’a dön: “Flaşın var mı? Biraz ışık gösterisi yapalım.”', to: 'b5b', set: 'flas', adim: 'm1_yuzuk.kutu', guven: { toprak: +1 } },
+        { t: 'Simitçinin bütün simitlerini satın al ve kaldırıma diz', to: 'b5b', set: 'ziyafet', adim: 'm1_yuzuk.kutu', toast: 'Sahil yolu birden martıyla doldu.' }] },
 
     b5b: { set: 'sokak', mood: 'bahce', on: ['deniz', 'toprak'], lines: [
       [N, 'Deniz lambanın dibinde eğiliyor ve sen omzuna çıkıyorsun; ikiniz de sallanıyorsunuz. Deniz dişlerinin arasından “Haritada bu kadar eğim yoktu” diye söyleniyor.', 'omuz'],
@@ -252,7 +343,7 @@ export const bolum1 = {
       ['deniz', 'N. N kim? N... Hayır. Hayır, olamaz.'],
       ['toprak', 'Ben bu el yazısını tanıyorum. Geçen ay bana da böyle bir not gelmişti. Sizinle ilgili değil tabii. Başka biriyle.'],
       [N, 'Toprak bunu söylerken fötrünü başına geri geçirip gözlerini kaçırıyor. Kiminle, ne zaman? Sormaya fırsat kalmıyor; bahçeden tören müziğinin ilk notaları geliyor.']],
-      next: 'b6' },
+      next: 'm1grup' },
 
     b6: { set: 'bahce', on: ['deniz', 'nermin', 'ceren'], lines: [
       [N, 'Bahçeye dönüyorsunuz: önde boş kutu ve kâğıdı mahkeme kararı gibi havada tutan Deniz, arkada sen, en arkada ikinizi çeken Toprak. Mini geçit töreni.'],
@@ -273,11 +364,12 @@ export const bolum1 = {
       ['ceren', 'Sen kimsin? Organizasyondan mı? Deniz’e yardım etmen çok tatlı. Herkes eder. Bir süre.', 'organizator'],
       ['ceren', 'Sen kimsin? Deniz’in yeni bir arkadaşı mı? Çok tatlı. Herkes ona yardım eder. Bir süre.', 'durust'],
       [N, 'Ceren gözlerini Deniz’in elinden sana, sonra parmaklarındaki susamlara kaydırıyor ve bir kaşı yavaşça kalkıyor. Ne diyeceksin?']],
+      sure: 9,
       ipucu: 'Ceren’e verdiğin ilk cevap, onun bütün düğün boyunca sana nasıl bakacağını belirler.',
       choices: [
         { t: 'Deniz’in yanına geç: “Kaybetmedi. Birlikte bulduk.”', to: 'b6b', set: 'biz_bulduk', guven: { deniz: +1 } },
         { t: 'Elini uzat, gülümse: “Ben gelinin kuzeniyim. Memnun oldum.”', to: 'b6b', set: 'ceren_tanis', guven: { nermin: +1 } },
-        { t: 'Hiçbir şey deme. Geri çekil, Toprak’ın yanına git.', to: 'b6b', set: 'kenara', guven: { toprak: +1 } }] },
+        { t: 'Hiçbir şey deme. Geri çekil, Toprak’ın yanına git.', to: 'b6b', set: 'kenara', varsayilan: true, guven: { toprak: +1 } }] },
 
     b6b: { set: 'bahce', on: ['deniz', 'ceren?!kenara', 'toprak?kenara'], lines: [
       [N, 'Ceren’in kaşı bir milim daha kalkıyor. “Birlikte mi?” Kelimeyi ağzında şeker gibi çeviriyor. Sonra dönüp gidiyor, topukları çakıllara öfkeyle basıyor.', 'biz_bulduk'],
@@ -298,8 +390,8 @@ export const bolum1 = {
       [N, 'Köşkün kapısında kıpırtı, gelin her an çıkabilir. Deniz kartları ve kalemi sana uzatmış, gözü kartla senin dudakların arasında.']],
       ipucu: 'Deniz’e vereceğin cümle birazdan bütün bahçenin önünde söylenecek. Kimin cümlesi olduğunu herkes bilmeyecek, ama biri bilecek.',
       choices: [
-        { t: '“Bazen pusulayı kaybedersin. Ama yanındaki kaybolmaz.”', to: 'b7', set: 'cumle_pusula', guven: { deniz: +1 } },
-        { t: '“Kartları bırak. Kartsız konuş.”', to: 'b7', set: 'kartsiz', guven: { deniz: +1 } },
+        { t: '“Bazen pusulayı kaybedersin. Ama yanındaki kaybolmaz.”', to: 'b7', set: 'cumle_pusula', adim: 'm1_yuzuk.cumle', guven: { deniz: +1 } },
+        { t: '“Kartları bırak. Kartsız konuş.”', to: 'b7', set: 'kartsiz', adim: 'm1_yuzuk.cumle', guven: { deniz: +1 } },
         { t: 'Toprak’a dön: “Fotoğrafçı ne derdi? O her düğünü görmüş.”', to: 'b7', set: 'toprak_cumle', guven: { toprak: +1 } }] },
 
     b7: { set: 'bahce', on: ['deniz', 'nermin'], lines: [

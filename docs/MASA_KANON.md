@@ -84,3 +84,21 @@ Sonlar (sonlar.js, aynı kimlik/ad/ödül/tür): e_dans, e_itiraf, e_liste (art�
 - **10. bölüm açılışı:** "tören akşamı" sahnesi "düğünlerin sabahı" diye bitiyordu; akşama çevrildi. Yüzüklerin dün gece teyzede olduğu (9. bölüm sonu) bir cümleyle hatırlatılıyor.
 - **Oyuncu kim (düzeltildi):** 1. bölümün ilk iki satırı: Ezgi'nin kuzenisin, bugün onun nişanı, Nermin Teyze seni biriyle eşleştirmeye yemin etmiş, amacın sağ çıkmak. Nermin Teyze ve Şükran Hanım ilk göründükleri yerde tek cümleyle tanıtılıyor.
 - **Bölüm açılışları:** 2-10. bölümler önceki bölümün sonunu bir cümleyle bağlayıp hemen başlıyor (ör. 3: kınada sözleşmenin perdeye yansıması; 4: martı yüzükleri kaptı, gizli fotoğraf; 6: Bora'nın işten çıkarıldığını sakladığı; 7: Madde 4'ü martı kaptı; 8: gemi sözleşmesinin saat 17.00 sınırı; 9: otoportre yoksa sergi, sergi yoksa stüdyo yok). Bütün bölümlerde uzun anlatıcı satırları (yaklaşık 25 kelimeden uzun olanlar) kısaltılıp gündelik konuşmaya çekildi; kelime sayıları 4.350-5.000 arası. 9. bölümde iki adil ipucu netleştirildi: sergide Deniz'in nişan karesinin iki açıdan çekildiği ("Biri Toprak. Öbürü?") ve Saadet'in "Düğün sabahı" cevabını "biraz fazla hızlı" vermesi. 4. bölümde teyzenin defterindeki notun yüzüklerin nişanda teyzenin planıyla kaybolduğunu söylediği açık yazıldı.
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrıntı: docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar".
+- 1: soğuk açılış (mikrofon, cepte imzalı peçete). Görev `m1_yuzuk` (iz = ara / ezgi = ezgi_biliyor / marti = takas ya da necdet / kutu = b5’in üç
+  yolu / grup = sohbet / cumle = cumle_pusula ya da kartsiz; gerek 4; ödül deniz +1). b3c -> m1toprak (Toprak’ın yüz kırk karesi, kadrajda bulanık
+  bir kanat; m1_toprak_deniz / _sir / _kos) -> m1toprak2 -> m1ara (bahçe plakası: çakılda tüy ve kırmızı kadife, saksıda susam, saçakta çığlık)
+  -> b_oda. b5b -> m1grup (“Ezgi’nin Nişanı · Aile”: Ezgi “TEK KELİME”, Nermin Teyze’nin kel ama yakışıklı mimarı) -> b6 (süreli karar;
+  varsayılan kenara).
+- 2: soğuk açılış (kına tepsisi, sağda biri solda biri). Görev `m2_kina` (hikaye = hikaye_paris ya da hikaye_deniz / renk = dikkat / kese = ara /
+  defter = defter ya da defter_yazdi / deniz = sohbet / ceren = cerene_soyledi; ödül toprak +1). k0b süreli karar (varsayılan ezgi_bilmem).
+  k2 -> m2ara (kayıp kına kesesi, tepsi örtüsü kapı kulpunda, yedek mumlar) -> k2a. k4b -> m2mesaj (Deniz bahçenin öbür ucundan: “damadımız”
+  dediler, Ceren bakıyor, annesinin kuğusu) -> k5. k7b -> m2bora (damat Bora: serçe parmağına kına, masasında kırk kayık; m2_bora_dur /
+  _kina / _deniz) -> k8.
+- 3: soğuk açılış (nikâh masası, boş şahit sandalyesi). Görev `m3_dugun` (ozur / ezgi = m3ezgi / salon = ara / deniz = acik_soz ya da saka /
+  madde = madde4_bekle / sahit; ödül nermin +1). d0 bölündü: d0 -> m3ezgi (aynada Ezgi: Deniz Bora’ya gece üçte “uçak katlıyorum” yazmış,
+  perdedeki dördüncü maddeyi bir başparmak kapatıyordu; m3_ezgi_madde / _gunu / _deniz) -> d0x (Nermin Teyze girer). d1 bölündü: d1 ->
+  m3ara (gazino plakası: mumun dibinde “Bugün” yazan kuğu, sandalyede Nermin’in pirinç kesesi, örtünün altında kanadında “4” yazan peçete
+  uçak) -> d1x (Toprak’ın zarfı). d2 süreli karar (varsayılan sonra).

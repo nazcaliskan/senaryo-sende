@@ -28,8 +28,101 @@ export const cast = {};
 const B = 'yali'; // bahçede gece ışığı
 
 export const bolum2 = {
-  start: 'k0',
+  start: 'm2soguk',
+  onceki: [
+    ['Nermin Teyze mikrofonda bağırdı: “Yeğenimle Deniz birlikteymiş!”'],
+    ['Peçete sözleşmesinin ilk maddesi: kimse kimseye âşık olmayacak.', 'madde_ask'],
+    ['Peçete sözleşmesinin ilk maddesi: el ele tutuşmak serbest. Fazlası ekstra ücret.', 'madde_el'],
+    ['Sahte sevgili olmayı reddettin. Deniz yine de bir taslak yazdı.', 'reddetti'],
+    ['Yüzük kutusunu kapan martıya bir ad koydunuz: Necdet.', 'necdet'],
+    ['Toprak bir kare çekti: sen, poz vermeden gülerken.', 'toprak_poz']],
+  gorevler: [
+    { id: 'm2_kina', ad: 'Kına gecesini atlat', alt: 'Bir aydır sahte sevgilisin. Bu gece kına: teyzeler, bir defter, bir eski sevgili ve kimin avucuna kına yakılacağı.',
+      adimlar: [{ id: 'hikaye', ad: 'Tanışma hikâyesini kurtar' }, { id: 'renk', ad: 'Deniz’in rengini bil' }, { id: 'kese', ad: 'Kına kesesini bul' },
+        { id: 'defter', ad: 'Teyzenin defterine bak' }, { id: 'deniz', ad: 'Deniz’le yazış' }, { id: 'ceren', ad: 'Ceren’e dürüst ol' }], gerek: 3,
+      odul: { guven: { toprak: +1 }, not: 'Toprak bunu beğendi · ipucu: Nermin Teyze’nin defterinde herkesin bir sayfası var. Seninki de.' } }],
   nodes: {
+    m2soguk: { set: 'bahce', mood: 'yali', soguk: true, lines: [
+      [N, 'Gece. Gümüş bir tepside kına, etrafında mumlar. Bir türkü, yüz kişinin ağzında.'],
+      [N, 'Teyzen tepsiyi tutuyor ve sana bakıyor. Avucunu uzatman gerekiyor.'],
+      [N, 'Sağında biri, solunda biri. İkisi de bekliyor.'],
+      [N, 'Bir ay önce bir peçeteye imza attın. Peçete hâlâ Deniz’in cebinde.']],
+      next: 'k0' },
+
+    // Mini oyun (ara): yarışmadan sonra kayıp kına kesesi.
+    m2ara: { set: 'bahce', mood: 'yali', lines: [
+      [N, 'Yarışmadan sonra Nermin Teyze ortalıkta koşturuyor: “Kına kesesi! Kim aldı kına kesesini?” Kına olmadan kına gecesi olmaz.']],
+      ipucu: 'Halaydan önce herkes ellerini bir yere boşalttı. Saksılara, kapıya, kenarlara bak.',
+      oyun: { tur: 'ara', soru: 'Nermin Teyze’nin kına kesesi nerede?', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'sol_saksi', ad: 'Soldaki saksı', t: 'Saksının dibinde yeşil kadife bir kese. İçinde kına. Biri halaya katılmak için ellerini boşaltmış.' },
+          { yer: 'kapi', ad: 'Kapı', t: 'Kapının kulpunda kırmızı bir tül. Kına tepsisinin örtüsü. Rüzgâr mı taşımış, biri mi?' },
+          { yer: 'sag_saksi', ad: 'Sağdaki saksı', t: 'Saksıya yaslanmış bir paket mum. Fenerlerin yedeği. Yarısı eksik, kına için ayrılmış.' },
+          { yer: 'sacak', ad: 'Saçak', bos: true, t: 'Saçakta bir martı. Necdet mi? Değil. Bu daha şişman, daha az kibar.' },
+          { yer: 'yol', ad: 'Çakıllı yol', bos: true, t: 'Çakılların arasında Hilmi Bey’in gözlüğü. Hilmi Bey halayın en başında, gözlüksüz, mutlu.' },
+          { yer: 'sag_tarh', ad: 'Sağdaki tarh', bos: true, t: 'Tarhta bir kravat. Kimin olduğu birazdan belli olur. Belki hiç olmaz.' }],
+        sonucMetni: { tamam: 'Kese, örtü, mumlar. Nermin Teyze hepsini kucaklıyor: “Sen bu ailenin gelinisin!” Kimin gelini, söylemiyor.', eksik: 'Nermin Teyze keseyi kendisi buluyor, kendi çantasında. Kimse şaşırmıyor.' } },
+      choices: [
+        { t: 'Kına kesesini buldun.', to: 'k2a', sonuc: 'tamam', adim: 'm2_kina.kese', guven: { nermin: +1 } },
+        { t: 'Teyzene arama sırasında eşlik ettin.', to: 'k2a' }] },
+
+    // Mini oyun (sohbet): bahçenin öbür ucundan Deniz yazıyor.
+    m2mesaj: { set: 'bahce', mood: 'yali', lines: [
+      [N, 'Merdivenden inerken telefon titriyor. Deniz. Aynı bahçede, yirmi adım ötede. Yine de yazıyor.']],
+      ipucu: 'Deniz bahçenin öbür ucunda, kalabalığın ortasında. Ne yazdığın, gecenin kalanında yanına gelip gelmeyeceğini değiştirir.',
+      oyun: { tur: 'sohbet', kim: 'deniz', soru: 'Bahçenin öbür ucundan Deniz yazıyor.', akis: [
+        ['deniz', 'neredesin'],
+        ['deniz', 'teyzen beni sağ taraftaki teyzelere tanıttı. damadımız dedi. hangi damat dedim. sus dedi'],
+        { secenek: [
+          { t: 'Damadımız mı? Terfi etmişsin.', y: 1, cevap: [['deniz', 'bir ayda. sözleşmede yoktu bu'], ['deniz', 'madde eklememiz lazım']] },
+          { t: 'Geliyorum, dayan.', y: 0, cevap: [['deniz', 'dayanıyorum. bir teyze yanağımı sıktı']] },
+          { t: 'Sen de “hangi damat” deme.', y: -1, cevap: [['deniz', 'haklısın. özür dilerim. rol bu']] }] },
+        ['deniz', 'ceren bakıyor. üç dakikadır. ne yapayım'],
+        { secenek: [
+          { t: 'Hiçbir şey. Kendin ol.', y: 1, cevap: [['deniz', 'kendim olunca kayık katlıyorum'], ['deniz', 'şu an elimde bir peçete var. kayık olmak üzere']] },
+          { t: 'El salla.', y: 0, cevap: [['deniz', 'salladım. o da salladı. şimdi ne olacak']] },
+          { t: 'Bana bak, ona bakma.', y: 1, cevap: [['deniz', 'sen yoksun ki'], ['deniz', 'gel o zaman. bakacak birine ihtiyacım var']] }] },
+        ['deniz', 'bir de annem sana kuğu verdi. o kuğuyu kimseye vermez'],
+        { secenek: [
+          { t: 'Kanadında bir not var: Sıkı tutma.', y: 1, cevap: [['deniz', 'annem'], ['deniz', 'annem böyle. bana da hep onu der']] },
+          { t: 'Güzel bir kuğu.', y: 0 }] }],
+      sonucMetni: { iyi: 'Son mesaj bir kayık resmi. Peçeteden. Eğri ama yüzüyor.', orta: 'Deniz “tamam” yazıyor. Sonra bir kayık emojisi.', kotu: 'Deniz yazmayı bırakıyor. Telefonun karanlık.' } },
+      choices: [
+        { t: 'Deniz’le yazıştın.', to: 'k5', sonuc: 'iyi', adim: 'm2_kina.deniz', guven: { deniz: +1 } },
+        { t: 'Telefonu cebine koydun.', to: 'k5' }] },
+
+    // Uzun, karşılıklı konuşma: kınadan önce damat Bora.
+    m2bora: { set: 'bahce', mood: 'yali', on: ['bora'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Diyecek.', y: 1, cevap: 'Diyecek mi? Söz mü? Sen söz verme ama. Kimse söz vermesin.' }, { t: '(sus)', y: 0 }, { t: 'Belki demez.', y: -1, ifade: 'saskin', cevap: 'Bunu neden söyledin? Neden şimdi?' }] },
+      { satir: 9, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Kırk kayık ciddi bir şeydir.' }, { t: '(kayıkları düşün)', y: 0 }, { t: 'Abartıyorsun.', y: -1, cevap: 'Saydım. Kırk bir. Biri bugün.' }] }],
+      lines: [
+      [N, 'Kına başlamadan Bora yanına geliyor. Kravatı gevşemiş, ceketinin cebinden bir kına kesesi sarkıyor.'],
+      ['bora', 'Bana da yakacaklarmış. Serçe parmağıma. Annem öyle dedi. Ben üç gündür ellerime bakıyorum.'],
+      [N, '“Korkma” diyorsun. “Kına acıtmaz.”'],
+      ['bora', 'Kına değil. Ezgi. Yarın bana evet diyecek. Ya demezse?'],
+      [N, 'Pencereden Ezgi el sallıyor. Bora el sallarken kesesini düşürüyor, yerden alıyor, yine düşürüyor.'],
+      ['bora', 'Deniz sizi anlattı bana. Yani anlatmadı. Ama ben anladım. Kardeşimi tanırım.'],
+      [N, '“Neyi anladın?” diyorsun. Sesin biraz fazla hızlı çıkıyor.'],
+      ['bora', 'Bir şeyi kaybetmekten korktuğunu. O korkunca kayık katlar. Bir aydır masamda kırk kayık var.'],
+      [N, 'Darbuka bir an susuyor, sonra yeniden başlıyor. Bora derin bir nefes alıyor, bırakamıyor.'],
+      ['bora', 'Kırk kayık. Hepsi masamda. Ezgi “bunları ne yapacağız” diyor. Ben de bilmiyorum.'],
+      [N, 'Nermin Teyze gümüş tepsiyi kaldırıyor. Mumlar yanıyor, herkes dönüyor.'],
+      ['bora', 'Çabuk. Bir cümle. Ezgi yarın evet desin diye bu gece ne yapayım?']],
+      ipucu: 'Bora senden bir tavsiye istiyor ama aslında Deniz’i soruyor. Cevabın, kardeşine ne anlatacağını değiştirebilir.',
+      choices: [
+        { t: '“Sorma. Yanında dur. Evet kendiliğinden gelir.”', to: 'm2bora2', set: 'm2_bora_dur' },
+        { t: '“Kınayı bütün avucuna yak. Serçe parmağı az gelir.”', to: 'm2bora2', set: 'm2_bora_kina' },
+        { t: '“Deniz’e sor. Kayıkları yüzdürmeyi o bilir.”', to: 'm2bora2', set: 'm2_bora_deniz', guven: { deniz: +1 } }] },
+
+    m2bora2: { set: 'bahce', mood: 'yali', on: ['bora'], lines: [
+      ['bora', 'Yanında dur. Tamam. Durabilirim. Durmak kolay. Değil mi? Kolay.', 'm2_bora_dur'],
+      [N, 'Bora başını sallıyor ve pencereye bir adım atıyor. Ezgi bu sefer gülüyor.', 'm2_bora_dur'],
+      ['bora', 'Bütün avucuma mı? Annem bayılır. Ezgi bayılır. Ben bayılırım. Yapıyorum.', 'm2_bora_kina'],
+      [N, 'Bora keseyi açıp avucuna bakıyor, cesaret toplar gibi. Kesenin ağzından biraz kına yere dökülüyor.', 'm2_bora_kina'],
+      ['bora', 'Deniz’e mi? O kendine soramıyor ki. Ama tamam. Sorarım. Sen de yanında ol ama.', 'm2_bora_deniz'],
+      [N, 'Bora omzuna vurup kalabalığa dalıyor. Ceketinin cebinden kına kesesi yine sarkıyor.']],
+      next: 'k8' },
+
     k0: { set: 'oda', bolum: 'Bölüm 2 · Kına Tepsisi', on: ['ezgi'], lines: [
       [N, 'Bu gece kına. Ve sen bir aydır Deniz’in sahte sevgilisisin; bütün aile de buna inanıyor.'],
       [N, 'Hatırlatayım: nişanda teyzenin mikrofonuna yakalandınız, Deniz’le bir peçeteye sözleşme yazdınız. Düğüne kadar sevgili rolü, sonra olgun ve medeni bir ayrılık.'],
@@ -53,8 +146,8 @@ export const bolum2 = {
       ipucu: 'Bu gece anlatacağın hikâye Deniz’in anlatacağıyla aynı olmayabilir. Kına gecesinde her söz bir mikrofona ulaşır.',
       choices: [
         { t: '“Bir martı yüzünden tanıştık. Gerçek bu, teyze.”', to: 'k0b', set: 'hikaye_marti', guven: { nermin: -1 }, toast: 'Nermin Teyze gözlerini tavana dikti.' },
-        { t: '“Paris’te. Yağmur altında. Aynı şemsiyenin altında.”', to: 'k0b', set: 'hikaye_paris', guven: { nermin: +1 }, toast: 'Nermin Teyze ellerini çırptı.' },
-        { t: '“Bunu Deniz anlatsın. Onun anlatışı daha güzel.”', to: 'k0b', set: 'hikaye_deniz', guven: { deniz: +1 } }] },
+        { t: '“Paris’te. Yağmur altında. Aynı şemsiyenin altında.”', to: 'k0b', set: 'hikaye_paris', adim: 'm2_kina.hikaye', guven: { nermin: +1 }, toast: 'Nermin Teyze ellerini çırptı.' },
+        { t: '“Bunu Deniz anlatsın. Onun anlatışı daha güzel.”', to: 'k0b', set: 'hikaye_deniz', adim: 'm2_kina.hikaye', guven: { deniz: +1 } }] },
 
     k0b: { set: 'oda', on: ['ezgi'], lines: [
       [N, 'Nermin Teyze tepsiyi alıp çıkıyor. Kapı kapanınca odada yalnızca ikiniz ve aynanın içindeki ikiniz kalıyorsunuz; dört kişilik bir sessizlik.'],
@@ -68,9 +161,10 @@ export const bolum2 = {
       [N, 'Pencereden gelen rüzgâr duvağının ucunu kaldırıyor. Ezgi duvağı bir eliyle tutup öbür eliyle senin bileğini yakalıyor ve bırakmıyor.'],
       ['ezgi', 'Bir şey soracağım ve bana yalan söylemeyeceksin. Annemin yalanlarından birine ortak olabilirsin, umurumda değil. Ama bana söyleme. Onu seviyor musun?'],
       [N, 'Düğme yerinde; ipliği dişinle koparıyorsun. Aşağıdan darbukanın ilk vuruşları geliyor ve Ezgi aynadan, kıpırdamadan bekliyor.']],
+      sure: 10,
       ipucu: 'Ezgi bu gece senin tek gerçek tanığın. Ona söylediğin, yarın düğünde onun kimin yanında duracağını belirler.',
       choices: [
-        { t: '“Bilmiyorum, Ezgi. Gerçekten bilmiyorum.”', to: 'k1', set: 'ezgi_bilmem', toast: 'Ezgi elini omzuna koydu.' },
+        { t: '“Bilmiyorum, Ezgi. Gerçekten bilmiyorum.”', to: 'k1', set: 'ezgi_bilmem', varsayilan: true, toast: 'Ezgi elini omzuna koydu.' },
         { t: '“Evet. Galiba. Ama bu sözleşmede yazmıyor.”', to: 'k1', set: 'ezgi_evet', guven: { deniz: +1 } },
         { t: '“Hayır. Sadece annenden kurtulmak için.”', to: 'k1', set: 'ezgi_hayir', toast: 'Ezgi aynada kaşını kaldırdı. İnanmadı.' }] },
 
@@ -97,7 +191,7 @@ export const bolum2 = {
       [N, 'Deniz’in sırtı seninkine değiyor ve hızlı nefes alışını hissediyorsun. Bahçenin kenarında Toprak makinesinin arkasından sana bakıyor, dudakları tek bir kelime söylüyor; tebeşir elinde, ne yazacaksın?']],
       ipucu: 'Ne kadar dikkat ettiğin ortaya çıkacak. Ya da kimin sana yardım ettiği.',
       choices: [
-        { t: 'Yaz: “Lacivert.” Bütün ceketleri, bütün kravatları.', to: 'k2', set: 'dikkat', guven: { deniz: +1 } },
+        { t: 'Yaz: “Lacivert.” Bütün ceketleri, bütün kravatları.', to: 'k2', set: 'dikkat', adim: 'm2_kina.renk', guven: { deniz: +1 } },
         { t: 'Yaz: “Martı grisi.” Bahçe gülsün, Ceren düşünsün.', to: 'k2', set: 'sakaci', toast: 'Akordeoncu bir nota bastı.' },
         { t: 'Toprak’ın dudaklarını oku ve onun söylediğini yaz', to: 'k2', set: 'toprak_yardim', guven: { toprak: +1 } }] },
 
@@ -121,7 +215,7 @@ export const bolum2 = {
       [N, 'Ceren her cevaptan sonra tahtaları toplayıp bir kenara diziyor; sanki bir mahkemede delil topluyor.'],
       ['ceren', 'Son soruyu kına yakılırken soracağım. Merak edin. Şimdilik çiftimizi alkışlayalım!'],
       [N, 'Alkışlar arasında Ceren mikrofonu indirip doğrudan sana bakıyor. Sonra bahçenin kenarında bir dizüstü bilgisayarın başında oturan Toprak’a dönüyor; neden Toprak’a?']],
-      next: 'k2a' },
+      next: 'm2ara' },
 
     k2a: { set: 'bahce', mood: B, on: ['deniz'], lines: [
       [N, 'Yarışma biter bitmez kalabalığın arasından ufak tefek, gümüş saçlı bir kadın çıkıyor; elindeki peçeteyi yürürken katlıyor. Kimin annesi olduğunu sormana gerek yok.'],
@@ -195,8 +289,8 @@ export const bolum2 = {
       [N, 'Merdivenlerde ağır, kararlı, topuklu ayak sesleri; Nermin Teyze’nin ayak sesleri. Kapıya beş basamak var. Dört.']],
       ipucu: 'Teyzenin defteri bir haritadır. Okursan nereye gittiğini bilirsin; ama haritayı okuyan bir daha eskisi gibi yürüyemez.',
       choices: [
-        { t: 'Sayfayı çevir ve kendi sayfanı oku', to: 'k4b', set: 'defter', guven: { nermin: -1 }, toast: 'Merdivendeki ayak sesleri hızlandı.' },
-        { t: 'Sayfanı oku ve teyzenin kalemiyle bir satır ekle: “Plan B: Gerek yok.”', to: 'k4b', set: ['defter', 'defter_yazdi'], guven: { deniz: +1 } },
+        { t: 'Sayfayı çevir ve kendi sayfanı oku', to: 'k4b', set: 'defter', adim: 'm2_kina.defter', guven: { nermin: -1 }, toast: 'Merdivendeki ayak sesleri hızlandı.' },
+        { t: 'Sayfanı oku ve teyzenin kalemiyle bir satır ekle: “Plan B: Gerek yok.”', to: 'k4b', set: ['defter', 'defter_yazdi'], adim: 'm2_kina.defter', guven: { deniz: +1 } },
         { t: 'Defteri okumadan kapat, çantaya koy. Teyzen girince ona sarıl.', to: 'k4b', set: 'defter_kapali', guven: { nermin: +1 } }] },
 
     k4b: { set: 'oda', on: ['nermin'], lines: [
@@ -216,7 +310,7 @@ export const bolum2 = {
       ['nermin', 'Mumları buldun mu? Aferin. Şimdi bir iş daha var. Kına bitti, bakkala gidilecek. Deniz’in eli kınalı, damat tarafı gidemez. Toprak oğlum gider. Sen de yanında git, yolu göster.'],
       [N, 'Bunu söylerken gözlerinin içi gülüyor. Plan B’nin sahaya sürüldüğünü anlamak için defteri okumuş olmak gerekmiyor.'],
       [N, 'Ayakkabısını giyip topuzunu düzeltiyor, sana asker selamı ciddiyetinde bir göz kırpıyor. Bakkal yokuşu seni bekliyor. Teyzen de ne haberle döneceğini.']],
-      next: 'k5' },
+      next: 'm2mesaj' },
 
     k5: { set: 'sokak', on: ['toprak'], lines: [
       [N, 'Gece, yokuş aşağı dar bir sokak. Sarı lambalar, kapı önünde uyuyan iki kedi. Köşedeki bakkal kına gecesi diye açık.'],
@@ -282,7 +376,7 @@ export const bolum2 = {
       ['ceren', 'Ben onu iki yıl sevdim. Sen bir ay sahte sevdin. Bana neden yaptığını söyle. Ya da söyleme. Ama bu gösteri yirmi dakika sonra başlıyor.']],
       ipucu: 'Ceren’e ne söylersen söyle, perde yine açılacak. Ama perdenin önünde kimin duracağını sen belirleyeceksin.',
       choices: [
-        { t: 'Gerçeği söyle: “Evet, sahte. Ama artık neyin sahte olduğunu bilmiyorum.”', to: 'k7b', set: 'cerene_soyledi', guven: { deniz: +1 } },
+        { t: 'Gerçeği söyle: “Evet, sahte. Ama artık neyin sahte olduğunu bilmiyorum.”', to: 'k7b', set: 'cerene_soyledi', adim: 'm2_kina.ceren', guven: { deniz: +1 } },
         { t: 'İnkâr et: “O peçete bir şakaydı. Biz gerçekten birlikteyiz.”', to: 'k7b', set: 'inkar', toast: 'Ceren’in çenesi kasıldı.' },
         { t: 'Ona sor: “Sen onu hâlâ seviyor musun?”', to: 'k7b', set: 'ceren_dost', toast: 'Ceren cevap vermeden önce gözlerini kapadı.' }] },
 
@@ -300,7 +394,7 @@ export const bolum2 = {
       [N, 'Mumların çevresinde dönen kadınların arasından geçerken Toprak’ın yanından geçiyorsun. Toprak ışık tutuyor ama gözü bilgisayarda; bir şey hatırlamış gibi kaşları çatılıyor.'],
       ['toprak', 'Ceren’e bütün dosyaları verdim. Filmden taradıklarım da içindeydi. Bir dakika. Bir dakika...'],
       [N, 'Cümlesini bitiremiyor; türkü yükseliyor ve kalabalık onu yansıtıcısıyla birlikte gelinin yanına itiyor. Ne hatırladı?']],
-      next: 'k8' },
+      next: 'm2bora' },
 
     k8: { set: 'bahce', mood: B, on: ['nermin', 'deniz', 'toprak', 'ezgi'], lines: [
       [N, 'Türkü yükseliyor, kadınlar gelinin etrafında mum tutarak dönüyor. Nermin Teyze gümüş tepsiyi taşıyor; tepside senin ve Deniz’in adı altın simle parlıyor.'],

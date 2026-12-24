@@ -20,8 +20,76 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum3 = {
-  start: 'd0',
+  start: 'm3soguk',
+  onceki: [
+    ['Kına gecesi avucunu Deniz’e uzattın.', 'kina_deniz'],
+    ['Kına gecesi avucunu Toprak’a uzattın.', 'kina_toprak'],
+    ['Kına gecesi kınayı kendi avucuna kendin sürdün.', 'kina_kendin'],
+    ['Ceren’e gerçeği söyledin: sözleşme sahte.', 'cerene_soyledi'],
+    ['Teyzenin defterine yazdın: “Plan B: Gerek yok.”', 'defter_yazdi'],
+    ['Toprak’a bir kahve sözü verdin.', 'kahve_sozu'],
+    ['Kınada peçete sözleşmesi perdeye yansıdı. Bütün aile öğrendi.']],
+  gorevler: [
+    { id: 'm3_dugun', ad: 'Düğün günü', alt: 'Peçete perdede, aile her şeyi biliyor, Deniz iki gündür sessiz. Bu akşam düğün. Bir de dördüncü madde.',
+      adimlar: [{ id: 'ozur', ad: 'Teyzenle barış' }, { id: 'ezgi', ad: 'Gelinin sırrını dinle' }, { id: 'salon', ad: 'Nikâhtan önce salona bak' },
+        { id: 'deniz', ad: 'Deniz’e açık konuş' }, { id: 'madde', ad: 'Dördüncü maddeyi ondan duymayı bekle' }, { id: 'sahit', ad: 'Gelinin şahidi ol' }], gerek: 3,
+      odul: { guven: { nermin: +1 }, not: 'Nermin Teyze bunu beğendi · ipucu: perdedeki peçetede bir başparmak bir maddeyi kapatıyordu.' } }],
   nodes: {
+    m3soguk: { set: 'gazino', mood: 'gece', soguk: true, lines: [
+      [N, 'Nikâh masası. Kadife bir yastık, kalın bir defter, iki kalem.'],
+      [N, 'Şahit sandalyesi boş. Salonda yüz kişi, hepsi aynı yere bakıyor: sana.'],
+      [N, 'Masanın öbür ucunda biri ceketinin iç cebine dokunuyor. Orada bir peçete var.'],
+      [N, 'Bu sabah, iki gündür ilk kez, aynada Ezgi’yle göz göze gelmiştin.']],
+      next: 'd0' },
+
+    // Uzun, karşılıklı konuşma: gelin odasında Ezgi.
+    m3ezgi: { set: 'oda', mood: 'normal', on: ['ezgi'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Uçak mı?', y: 1, ifade: 'saskin', cevap: 'Uçak. Kayık değil, uçak. Bence bir yere gidiyor. Ya da birini götürüyor.' }, { t: '(sus)', y: 0 }, { t: 'Bana ne.', y: -1, cevap: 'Sana ne mi? Sana çok şey. Yüzüne bak.' }] },
+      { satir: 9, secenekler: [{ t: 'Gerçekten mi?', y: 1, cevap: 'Gerçekten. Ben gelinim. Gelinler her şeyi görür, bugün.' }, { t: '(aynaya bak)', y: 0 }, { t: 'Önemli değil.', y: -1, cevap: 'Önemli değilse neden kapattı?' }] }],
+      lines: [
+      [N, 'Ezgi aynada sana bakıyor, kendine değil. Tacını bir milim sağa itiyor, sonra geri alıyor.'],
+      ['ezgi', 'Kısa konuşacağız demiştim. Kısa. Deniz sana yazdı mı?'],
+      [N, '“Yazmadı” diyorsun. “İki gündür tek peçete yok.”'],
+      ['ezgi', 'Bora’ya yazmış ama. Gece üçte. “Kayık katlamayı bıraktım, uçak katlıyorum.” Ne demek bu?'],
+      [N, 'Aynanın ampullerinden biri cızırdıyor. Ezgi ampule bakıp “Sen de mi?” diyor.'],
+      ['ezgi', 'Annem kına gecesinden beri kimseyi kimseyle eşleştirmedi. İki gün. Rekor. Korkuyorum.'],
+      [N, '“Belki emekli oldu” diyorsun.'],
+      ['ezgi', 'Annem emekli olmaz. Annem mola verir. Mola bitince de iki kat çalışır.'],
+      [N, 'Ezgi dantel eldiveninin parmağını çekiştiriyor. Kına izi turuncu bir yıldız gibi duruyor.'],
+      ['ezgi', 'Bir şey söyleyeyim mi? Perdedeki peçetede dördüncü bir madde vardı. Bir başparmak kapatıyordu. Kimse okuyamadı.'],
+      [N, 'Kapının ardından topuk sesleri. Tanıdık, kararlı, rugan.'],
+      ['ezgi', 'Annem geliyor. Çabuk. Bugün ne istiyorsun? Ondan önce bana söyle.']],
+      ipucu: 'Ezgi bugün herkesin sırrını taşıyor. Ona ne istediğini söylersen, gün boyunca senin için bir kapı aralık tutar.',
+      choices: [
+        { t: '“O dördüncü maddeyi okumak istiyorum.”', to: 'm3ezgi2', set: 'm3_ezgi_madde', adim: 'm3_dugun.ezgi' },
+        { t: '“Bugün senin günün. Ben bir şey istemiyorum.”', to: 'm3ezgi2', set: 'm3_ezgi_gunu' },
+        { t: '“Deniz’in gelmesini. Kayıkla, uçakla, nasıl olursa.”', to: 'm3ezgi2', set: 'm3_ezgi_deniz', adim: 'm3_dugun.ezgi', guven: { deniz: +1 } }] },
+
+    m3ezgi2: { set: 'oda', mood: 'normal', on: ['ezgi'], lines: [
+      ['ezgi', 'Okursun. Bu gece. Ama onun ağzından. Perdeden değil.', 'm3_ezgi_madde'],
+      ['ezgi', 'Yalancı. Ama bugün yalanına izin veriyorum. Düğün hediyem bu.', 'm3_ezgi_gunu'],
+      [N, 'Ezgi aynada sana dil çıkarıyor. Gelinler de dil çıkarır.', 'm3_ezgi_gunu'],
+      ['ezgi', 'Gelecek. Bora’ya söyledim. Bora da ona söyleyecek. Bu ailede her şey üç kişiden geçer.', 'm3_ezgi_deniz'],
+      [N, 'Topuk sesleri kapının önünde duruyor. Ezgi aynadan kapıya bakıyor, sonra sana: “Hazır mısın?”']],
+      next: 'd0x' },
+
+    // Mini oyun (ara): nikâhtan önce boş salon.
+    m3ara: { set: 'gazino', mood: 'normal', lines: [
+      [N, 'Salon daha boş. Garsonlar mutfakta. Nikâha saatler var. Bir tur at; bu salonda bu akşam her şey olabilir.']],
+      ipucu: 'Teyzen hiçbir şeyi şansa bırakmaz. Saadet Hanım da öyle. Masalara, sandalyelere, mumlara bak.',
+      oyun: { tur: 'ara', soru: 'Nikâhtan önce salonda neler hazırlanmış?', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'mum', ad: 'Masadaki mum', t: 'Mumun dibinde bir peçete kuğu. Saadet Hanım’ın. Kanadının içinde kurşun kalemle tek kelime: “Bugün.”' },
+          { yer: 'sandalye', ad: 'Sandalye', t: 'Oymalı sandalyenin oturağında bir kese pirinç ve bir not: “Gelin geçerken. Nermin.” Teyzen her şeyi düşünmüş.' },
+          { yer: 'ortu', ad: 'Masa örtüsü', t: 'Örtünün altında katlanmış bir uçak. Peçeteden. Kanadında küçük, dümdüz, haritacı harfleriyle: “4.”' },
+          { yer: 'duvar', ad: 'Kadife duvar', bos: true, t: 'Kadife duvarda avizenin gölgesi. Elli yıllık bir gazino, elli yıldır aynı gölge.' },
+          { yer: 'ayak', ad: 'Masanın ayağı', bos: true, t: 'Masanın ayağının dibinde bir lokum. Masa 9’un çocuğu düğüne de gelmiş, bir saat erken.' },
+          { yer: 'zemin', ad: 'Parke', bos: true, t: 'Parke yeni cilalanmış. Kayarsan nikâh masasına kadar gidersin. Teyzen buna da plan yapmıştır.' }],
+        sonucMetni: { tamam: 'Bir kuğu, bir kese pirinç, bir uçak. Uçağın kanadında bir rakam. Deniz buradaydı.', eksik: 'Arkandan tanıdık bir deklanşör sesi. Tur yarım kalıyor.' } },
+      choices: [
+        { t: 'Salona baktın.', to: 'd1x', sonuc: 'tamam', adim: 'm3_dugun.salon' },
+        { t: 'Salona şöyle bir göz attın.', to: 'd1x' }] },
+
     d0: { set: 'oda', bolum: 'Bölüm 3 · Madde Dört', on: ['ezgi'], lines: [
       [N, 'Düğün sabahı. Ve kına gecesinden beri Deniz’den tek bir peçete gelmedi.'],
       [N, 'Çünkü kınada Ceren peçete sözleşmesini perdeye yansıttı ve bütün aile her şeyi öğrendi. Sahte sevgili meselesi patladı.'],
@@ -37,7 +105,10 @@ export const bolum3 = {
       ['ezgi', 'Kınada bana “evet” dedin. Perdede “pazartesi” yazıyordu. Ben sana inanıyorum. Perdeye değil.', 'ezgi_evet'],
       ['ezgi', 'Kınada bana “bilmiyorum” dedin. Perdeden sonra ben de bilmiyorum. Ama bilmediğini bildiğin için seviyorum seni.', 'ezgi_bilmem'],
       ['ezgi', 'Kınada annemden kurtulmak için yaptığını söyledin. İnanmadım. Yüzün o gece başka bir şey söylüyordu.', 'ezgi_hayir'],
-      [N, 'Elini tutuyorsun. Avucundaki kına Ezgi’nin dantel eldiveninde turuncu bir gölge bırakıyor. Ezgi gülümsüyor, silmiyor.'],
+      [N, 'Elini tutuyorsun. Avucundaki kına Ezgi’nin dantel eldiveninde turuncu bir gölge bırakıyor. Ezgi gülümsüyor, silmiyor.']],
+      next: 'm3ezgi' },
+
+    d0x: { set: 'oda', on: ['ezgi', 'nermin'], lines: [
       [N, 'Kapı aralanıyor. Teyzen kapı çalmaz, açar. Nermin Teyze giriyor; topuzu alçak, rugan çanta kolunda değil elinde.'],
       [N, 'İki gündür ilk kez seninle aynı odada. Ve bir şey söylemiyor. Nermin Teyze’nin susması, Boğaz’ın akmaması gibi bir şey. Ezgi bile aynadan dönüp bakıyor.'],
       [N, 'Teyzen bordo kapaklı defterini çıkarıyor. Senin sayfan kıvrılmış. En altta senin el yazınla: “Plan B: Gerek yok.”', 'defter_yazdi'],
@@ -47,7 +118,7 @@ export const bolum3 = {
       [N, 'Sesi kızgın değil, kırgın da değil. Oyunu kaybedip kuralları yeniden okuyan birinin sesi. Ne diyorsun?']],
       ipucu: 'Teyzen ilk kez senden bir şey bekliyor. Ona ne verirsen, bu gece sana aynısıyla dönecek.',
       choices: [
-        { t: '“Özür dilerim teyze. Seni kandırdık.”', to: 'd0b', set: 'ozur', guven: { nermin: +1 } },
+        { t: '“Özür dilerim teyze. Seni kandırdık.”', to: 'd0b', set: 'ozur', adim: 'm3_dugun.ozur', guven: { nermin: +1 } },
         { t: '“Sen de yüzükleri sakladın teyze. Martıyı hesaba katmadan.”', to: 'd0b', set: 'koz', toast: 'Ezgi kahkahayı bastı.' },
         { t: 'Ezgi’nin duvağını düzelt: “Bugün Ezgi’nin günü. Biz sonra konuşuruz.”', to: 'd0b', set: 'ezgi_gunu', toast: 'Ezgi elini sıktı.' }] },
 
@@ -77,7 +148,10 @@ export const bolum3 = {
       [N, 'Masa 7’nin listesi uzun: mimar, dişçi, dayı oğlu, mama sandalyesindeki bebek. Seninki ve Deniz’inki yan yana, en sonda da üçüncü bir isim var: Ceren.'],
       [N, 'Teyzen planı değiştirmemiş; ya da değiştirmiş, sonra geri almış. Hangisi daha kötü, bilemiyorsun.'],
       [N, 'Nişandaki börek garsonu seni tanıyor: “Siz organizasyondan değil miydiniz? Bu akşam kim yönetiyor?” Cevap vermeden kendini Masa 7’nin peçetelerini düzeltirken buluyorsun. Refleks.', 'organizator'],
-      [N, 'Nikâh masasında kadife bir yastık. Yüzükler henüz yok. Bu sefer kimin cebinde olduğunu herkes biliyor ve herkes dua ediyor.'],
+      [N, 'Nikâh masasında kadife bir yastık. Yüzükler henüz yok. Bu sefer kimin cebinde olduğunu herkes biliyor ve herkes dua ediyor.']],
+      next: 'm3ara' },
+
+    d1x: { set: 'gazino', on: ['toprak'], lines: [
       [N, 'Arkandan tanıdık bir deklanşör sesi geliyor ve döndüğünde Toprak’ı görüyorsun: fötr, iki makine ve elinde kahverengi bir zarf.'],
       ['toprak', 'Kınadan sonra uyumadım. Karanlık odada sabahladım. Sana bir şey getirdim. Bir de bir özür.'],
       ['toprak', 'Ceren’e bütün dosyaları ben verdim. Filmden taradıklarımı ayırmadım. Peçeteyi o gece perdede görünce midem düştü. Objektif yalan söylemez ama fotoğrafçı dikkatsiz olabilir.'],
@@ -119,11 +193,12 @@ export const bolum3 = {
       ['deniz', 'Kına gecesinde ekrana bakarken herkes Madde 1’i okudu. Ben kendi başparmağıma baktım. Bir ay boyunca cebimde taşıdığım şeyin üstünde benim parmağım vardı. Ne komik, değil mi?'],
       ['deniz', 'Perdede gördüğün o satır. Madde 4. Onu sana pazartesiden önce söyleyecektim. Bugün pazar. Ama önce sen bir şey söyle. Bu sözleşme senin için ne?'],
       [N, 'Sonunda dönüyor; gözleri kızarmış, uykusuzluktan mı başka bir şeyden mi, bilemiyorsun. Kartlardan biri elinden kayıp çakılların üstüne düşüyor ve üstünde tek kelime yazıyor: “Söyle.” Ne söyleyeceksin?']],
+      sure: 10,
       ipucu: 'Deniz’in kapısı ilk kez ardına kadar açık. Ne kadar içeri girersen, o da o kadar dışarı çıkacak.',
       choices: [
-        { t: '“Sözleşme bitti, Deniz. Ama ben bitmedim.”', to: 'd2b', set: 'acik_soz', guven: { deniz: +2 } },
-        { t: '“Sözleşmenin cezai şartı vardı, unuttun mu? Bir dans.”', to: 'd2b', set: 'saka', guven: { deniz: +1 } },
-        { t: '“Düğün bitsin. Sonra konuşuruz.”', to: 'd2b', set: 'sonra', guven: { deniz: -1 }, toast: 'Deniz kartı yerden almadı.' }] },
+        { t: '“Sözleşme bitti, Deniz. Ama ben bitmedim.”', to: 'd2b', set: 'acik_soz', adim: 'm3_dugun.deniz', guven: { deniz: +2 } },
+        { t: '“Sözleşmenin cezai şartı vardı, unuttun mu? Bir dans.”', to: 'd2b', set: 'saka', adim: 'm3_dugun.deniz', guven: { deniz: +1 } },
+        { t: '“Düğün bitsin. Sonra konuşuruz.”', to: 'd2b', set: 'sonra', varsayilan: true, guven: { deniz: -1 }, toast: 'Deniz kartı yerden almadı.' }] },
 
     d2b: { set: 'bahce', on: [], lines: [
       [N, 'Deniz bir an hiçbir şey söylemiyor, sonra kuğuyu cebinden çıkarıp senin cebine, simidin yanına koyuyor. “Madde 4’ü bu gece duyacaksın” diyor, “ben okuyacağım. Yüksek sesle.”', 'acik_soz'],
@@ -176,7 +251,7 @@ export const bolum3 = {
       ipucu: 'Bir sırrı başkasından öğrenmek de bir yoldur. Ama sırrın sahibi bunu bilirse yol değişir.',
       choices: [
         { t: '“Söyle.”', to: 'd3b', set: 'madde4_ceren', toast: 'Ceren telefonun ekranını açtı.' },
-        { t: '“Hayır. Onun ağzından duymak istiyorum.”', to: 'd3b', set: 'madde4_bekle', guven: { deniz: +1 } },
+        { t: '“Hayır. Onun ağzından duymak istiyorum.”', to: 'd3b', set: 'madde4_bekle', adim: 'm3_dugun.madde', guven: { deniz: +1 } },
         { t: 'Telefonu nazikçe kapat: “Gel, Masa 7’ye dönelim. İkimiz de bu düğünde fazlayız.”', to: 'd3b', set: 'ceren_masa', guven: { nermin: +1 } }] },
 
     d3b: { set: 'gazino', on: ['nermin', 'ceren?ceren_masa'], lines: [
@@ -258,7 +333,7 @@ export const bolum3 = {
       [N, 'Kulisin kapısı aralık; Ceren her an çıkabilir, ya da kalemi sen alırsın. Ne yapacaksın?']],
       ipucu: 'Nikâh masasının bir ucunda Deniz var. Öbür ucuna kim oturursa, bu gecenin geri kalanında onun yanında olacak.',
       choices: [
-        { t: 'Masaya yürü ve gelinin şahidi ol', to: 'd4b', set: 'sahit', guven: { deniz: +1, nermin: +1 } },
+        { t: 'Masaya yürü ve gelinin şahidi ol', to: 'd4b', set: 'sahit', adim: 'm3_dugun.sahit', guven: { deniz: +1, nermin: +1 } },
         { t: '“Ceren gelsin. Bu onun yeri.”', to: 'd4b', set: 'ceren_sahit', toast: 'Ezgi başını salladı. Gururla.' }] },
 
     d4b: { set: 'gazino', on: ['deniz', 'nermin', 'toprak'], lines: [
