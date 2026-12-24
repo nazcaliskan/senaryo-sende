@@ -27,9 +27,91 @@ export const cast = {
   husnu: { ad: 'Kapıcı Hüsnü', renk: 0x5a4a32, sac: 0x3a3a3a, ek: ['biyik'] }
 };
 
+// GÖREVLER VE MİNİ OYUNLAR: p1soguk soğuk açılış (gece üç, ipteki not) -> a1
+//   a3 bölündü: a3 -> p1ara babaannenin dairesinde ne kalmış (ara; apartman plakası) -> a3b (süreli karar; varsayılan: perdeyi çek)
+//   a7b -> p1nermin kapı önünde Nermin Hanım ve Paşa (uzun konuşma) -> p1nermin2 -> a8
+//   a9c -> p1sira uzun bir günü sırala (sıra) -> a10. Yeni bayraklar (sonraki bölümler kullanmaz): p1_nermin_pasa / p1_nermin_kural / p1_nermin_mandal
 export const bolum1 = {
-  start: 'a1',
+  start: 'p1soguk',
+  gorevler: [
+    { id: 'p1_ev', ad: 'Leylak Apartmanı’na yerleş', alt: 'Yeni ev, eski sokak. Bir kafe, bir kapıcı, bir yönetici, bir de karşı pencerede yarım kalan bir şarkı.',
+      adimlar: [{ id: 'daire', ad: 'Babaannenin dairesini tanı' }, { id: 'kafe', ad: 'Taşan suyun hesabını ver' }, { id: 'kural', ad: 'Nermin Hanım’ın kurallarını öğren' },
+        { id: 'gun', ad: 'Uzun bir günü sırala' }, { id: 'not', ad: 'İpe bir not tak' }], gerek: 3,
+      odul: { guven: { aras: +1 }, not: 'Aras bunu beğendi · ipucu: yıllarca aynı yarım şarkıyı çalan biri, bir cevap bekliyordur.' } }],
   nodes: {
+    p1soguk: { set: 'sokak', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece üç. İki pencerenin arasında gerilmiş bir çamaşır ipi. İpin ortasında sarı bir mandal.'],
+      [N, 'Mandalda katlanmış bir kâğıt, rüzgârda bir sağa bir sola.'],
+      [N, 'Karşı pencerede bir metronom tıklıyor. Sonra duruyor.'],
+      [N, 'Bu sabah daha taşınma kamyonu bu sokağa girmemişti. Kimseyi tanımıyordun. Ya da öyle sanıyordun.']],
+      next: 'a1' },
+
+    // Mini oyun (ara): babaannenin dairesi, ilk gün.
+    p1ara: { set: 'apartman', mood: 'apartman', lines: [
+      [N, 'Koliler daha kapıda. Önce daireye bir bak. On yedi yıl önce burada bir yaz geçirdin. Ne kalmış o yazdan?']],
+      ipucu: 'Boş bir ev bile bir şey anlatır. Duvarlara, ışığa, pervaza bak.',
+      oyun: { tur: 'ara', soru: 'Babaannenin dairesinden geriye ne kalmış?', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'kalorifer', ad: 'Kalorifer', t: 'Kaloriferin arkasında, duvarda kurşun kalemle çizgiler ve tarihler. Birinin boyu ölçülmüş. En üstteki: on bir yaş.' },
+          { yer: 'vazo', ad: 'Pervazdaki vazo', t: 'Vazoda kurumuş bir fesleğen dalı. Babaannen her yaz pervaza fesleğen koyardı. Kimse atmaya kıyamamış.' },
+          { yer: 'isik', ad: 'Işık zinciri', t: 'Tavandan sarkan zincirin ucuna sarı bir mandal takılmış. Anahtarlığındaki mandalın ikizi.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Karşı pencerenin yeşil perdesi kıpırdıyor gibi. Rüzgârdır. Kesin rüzgârdır.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halı senin değil. Kimin olduğunu kimse bilmiyor. Hüsnü Efendi’ye göre apartmanın halısı.' },
+          { yer: 'telefon', ad: 'Yerdeki telefon', bos: true, t: 'Annenden bir sesli mesaj. Hâlâ dinlemedin. Bugün de dinlemeyeceksin.' }],
+        sonucMetni: { tamam: 'Boy çizgileri, kuru fesleğen, sarı bir mandal. Babaannen hiçbir şeyi atmamış. Seni de.', eksik: 'Hüsnü Efendi kapıda bir koliyle soluyor. Tur sonra.' } },
+      choices: [
+        { t: 'Daireyi tanıdın.', to: 'a3b', sonuc: 'tamam', adim: 'p1_ev.daire' },
+        { t: 'Daireye şöyle bir baktın.', to: 'a3b' }] },
+
+    // Uzun, karşılıklı konuşma: kapı önünde Nermin Hanım ve Paşa.
+    p1nermin: { set: 'sokak', mood: 'safak', on: ['nermin'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Paşa her şeyi anlar, sonra küser.' }, { t: '(kediye bak)', y: 0 }, { t: 'Kedi diyet mi yapar?', y: -1, ifade: 'saskin', cevap: 'Bu kedi yapar. Başka çaresi yok.' }] },
+      { satir: 9, secenekler: [{ t: 'Peki efendim.', y: 1, cevap: 'Efendim de demeyin. Nermin Hanım yeter.' }, { t: '(başını salla)', y: 0 }, { t: 'Kural çok.', y: -1, cevap: 'Üç tane. Üç kural çok değil. Kırk bir yılda üç kural.' }] }],
+      lines: [
+      [N, 'Apartmanın kapısında Nermin Hanım. Kucağında hasır bir sepet, sepetin içinde Paşa. Paşa sana sepetin içinden, bir paşa gibi bakıyor.'],
+      ['nermin', 'Günaydın, yedi numara. Simit kokuyorsunuz. Paşa da duydu, bakın.'],
+      [N, '“Bir parça versem?” diyorsun. Paşa’nın kulakları dikiliyor.'],
+      ['nermin', 'Sakın. İkinci kural. Paşa diyette. Dün gece bir tavuk butu yedi, kimden bulduysa.'],
+      [N, 'Paşa gözlerini kısıyor. Bu kedi tavuk butunu kimden bulduğunu çok iyi biliyor.'],
+      ['nermin', 'Birinci kural neydi, söyleyin bakalım. Dün söyledim.'],
+      [N, '“Çöp dokuzdan önce çıkmaz” diyorsun. “Kediler dağıtır.”'],
+      ['nermin', 'Aferin. Hüsnü Efendi on yıldır ezberleyemedi. Siz bir günde.'],
+      [N, 'Gözü bir an ipe, ortadaki sarı mandala kayıyor. Sonra sana dönüyor, yönetici yüzüyle.'],
+      ['nermin', 'Üçüncüyü de biliyorsunuz. Gece on birden sonra ipe dokunulmaz. Ve karşıya bakılmaz.'],
+      [N, 'Karşı binanın kapısı kapanıyor. Nermin Hanım duymamış gibi yapıyor ama sepetin sapını sıkıyor.'],
+      ['nermin', 'Ben kırk bir yıldır bu apartmanın yöneticisiyim. Her kiracıya aynı şeyi sorarım. Siz kuralları neden soruyorsunuz?']],
+      ipucu: 'Nermin Hanım bu apartmandaki her şeyi bilir. Ona ne gösterdiğin, sana ne kadarını anlatacağını değiştirir.',
+      choices: [
+        { t: 'Simitten bir parçayı arkandan Paşa’ya uzat. Kural kural ama.', to: 'p1nermin2', set: 'p1_nermin_pasa' },
+        { t: '“Çöp, Paşa, ip. Üçünü de ezberledim, efendim.”', to: 'p1nermin2', set: 'p1_nermin_kural', adim: 'p1_ev.kural', guven: { nermin: +1 } },
+        { t: '“Kuralları bırakın. O mandalı ipe kim taktı?”', to: 'p1nermin2', set: 'p1_nermin_mandal', adim: 'p1_ev.kural' }] },
+
+    p1nermin2: { set: 'sokak', mood: 'safak', on: ['nermin'], lines: [
+      [N, 'Paşa simidi bir lokmada yutuyor. Nermin Hanım görmüyor. Ya da görüyor ve bu sefer kayda geçirmiyor.', 'p1_nermin_pasa'],
+      ['nermin', 'Bir şey mi dediniz? Yok. Paşa da bir şey demedi. Paşa çok sessizdir bu sabah.', 'p1_nermin_pasa'],
+      ['nermin', 'Efendim mi? Ne kibar. Bu sokakta kimse bana efendim demez. Hüsnü Efendi “abla” der, ben de duymam.', 'p1_nermin_kural'],
+      [N, 'Nermin Hanım gülümsüyor. Gözlüğünün arkasında küçük, kurnaz bir onay.', 'p1_nermin_kural'],
+      [N, 'Nermin Hanım’ın yüzü bir an kapanıyor, kadife bir perde gibi.', 'p1_nermin_mandal'],
+      ['nermin', 'Mandal mandaldır. Çamaşır asmak için. Siz kahvenizi için, soğuyacak.', 'p1_nermin_mandal'],
+      [N, 'Sepeti öbür koluna alıp merdivene dönüyor. Paşa sepetin içinden son bir kez sana bakıyor.']],
+      next: 'a8' },
+
+    // Mini oyun (sıra): gece, yorgansız bir yatakta uzun bir günü düşün.
+    p1sira: { set: 'apartman', mood: 'gece', lines: [
+      [N, 'Gece. Yorgan hâlâ yok. Yatağın kenarına oturup bu iki günü düşünüyorsun. Bir sokak, bu kadar kısa sürede bu kadar çok şey yapar mı?']],
+      ipucu: 'İki gün, bir sürü olay. Neyin neyden önce geldiğini hatırla. Kimin seninle ne zaman tanıştığını da.',
+      oyun: { tur: 'sira', soru: 'İki gün, sırayla. Ne zaman ne oldu?', hata: 3, kartlar: [
+        'Kamyon geldi, Deniz’in tahtası silindi',
+        'Karşı pencerede yarım bir şarkı başladı',
+        'Küvet taştı, Telve’nin tavanı aktı',
+        'Gece yarısı Telve’de Deniz’le kahve',
+        'Sabah yokuşta uçan notaları topladın',
+        'Sepet ipin ortasında asılı kaldı'],
+        sonucMetni: { dogru: 'İki gün, altı olay, üç komşu. Bu sokakta zaman başka akıyor.', yanlis: 'Günler birbirine karışıyor. Taşınmanın ilk iki günü hep böyledir.' } },
+      choices: [
+        { t: 'Günü sıraladın.', to: 'a10', sonuc: 'dogru', adim: 'p1_ev.gun' },
+        { t: 'Günü kabaca hatırladın.', to: 'a10' }] },
+
     a1: { set: 'sokak', bolum: 'Bölüm 1 · İpteki Not', mood: 'sokak', on: ['husnu', 'deniz'], lines: [
       [N, 'Taşınma kamyonu Leylak Apartmanı’nın önünde duruyor. Karşı binanın üçüncü katında bir perde kıpırdıyor.'],
       [N, 'Biri seni gördü ve hemen geri çekildi.'],
@@ -47,6 +129,7 @@ export const bolum1 = {
       [N, 'Yokuşun başında bir fırın, karşısında Remzi’nin bakkalı. Kaldırımda bir sıra kedi, jüri gibi seni süzüyor.'],
       ['husnu', 'Hoş geldiniz! Ben Hüsnü, apartmanın kapıcısı.'],
       ['husnu', 'Üçüncü kat, yedi numara, değil mi?'],
+      [N, 'Hüsnü Efendi bıyığını sıvazlıyor, sonra bir koliyi omzuna alıyor. Koli ondan büyük.'],
       ['husnu', 'Asansör yok, merdiven çok. Ama manzara güzeldir.'],
       ['husnu', 'Karşı pencere hariç.'],
       [N, 'Neden hariç? Sormaya kalmadan Hüsnü Efendi koliyi kapıyor.'],
@@ -58,6 +141,7 @@ export const bolum1 = {
       [N, 'Önlüğünde telve lekesi, kaşları çatık.'],
       ['deniz', 'Günaydın. Bu tahtayı ben her sabah altıda yazıyorum.'],
       ['deniz', 'Elle.'],
+      [N, 'Deniz tebeşir tozlu parmağını havaya kaldırıyor. Delil gibi.'],
       ['deniz', 'Tebeşirle. Bugün de “Sabır” yazmıştım.'],
       ['deniz', 'Ne güzel denk geldi, di mi?'],
       ['husnu', 'Deniz, kusura bakma, ayağım kaydı. Yeni komşumuz bu.'],
@@ -94,8 +178,10 @@ export const bolum1 = {
       [N, 'İçinde bir anahtar, bir kutu lokum ve katlanmış bir kâğıt var. Bu apartmanın kendi kargo şirketi varmış.'],
       ['nermin', 'Anahtarın orada. Lokum hoş geldin için.'],
       ['nermin', 'Kâğıtta da apartmanın kuralları yazıyor.'],
+      [N, 'Nermin Hanım ipi bir çekiyor, sepet yukarıda bir sallanıyor. Paşa kucağında esniyor.'],
       ['nermin', 'Üç tane. Okumazsan dert etme, ben ezberden söylerim.'],
       ['nermin', 'Bir: çöpü dokuzdan önce çıkarma, kediler dağıtır. İki: Paşa’ya yemek verme, diyetteyiz.'],
+      [N, 'Paşa “diyet” kelimesini duyunca kulaklarını geriye yatırıyor.'],
       ['nermin', 'Üç...'],
       [N, 'Kucağındaki tekir kedi esniyor. Nermin Hanım’ın sesi bir an alçalıyor ve gözleri senin başının üstünden karşı binaya kayıyor.'],
       ['nermin', 'Üç: o ipe gece on birden sonra dokunma. Ve karşı pencereye bakma.'],
@@ -116,9 +202,11 @@ export const bolum1 = {
       ['husnu', 'Bir numara Bayram Bey. Emekli vapur kaptanı.'],
       ['husnu', 'Sabah beşte kalkar, düdük çalar.'],
       ['husnu', 'Gerçek düdük. Alışırsınız.'],
+      [N, 'Hüsnü Efendi bir basamakta durup soluklanıyor. Kolinin köşesi duvarı sıyırıyor.'],
       ['husnu', 'İki numara boş. Üç numarada ikizler var, üniversiteli.'],
       ['husnu', 'Dört numara Nermin Hanım.'],
       ['husnu', 'Ona hiçbir şey söylemeyin. Daha doğrusu, ne söylerseniz söyleyin, o zaten biliyordur.'],
+      [N, 'İkinci katta bir kapı aralığı kıpırdıyor. Hüsnü Efendi sesini alçaltıyor.'],
       [N, 'Dört numaranın kapısında bir paspas var ve üstüne işlemeyle tek bir kelime yazılmış: Sil.'],
       [N, 'Hoş geldin değil, güle güle değil. Sil.'],
       [N, 'Bu paspas, bir yönetmeliğin özeti gibi.'],
@@ -138,6 +226,7 @@ export const bolum1 = {
       [N, 'Kolileri kapının önüne bırakıp alnını siliyor.'],
       ['husnu', 'Siz kaç ay kalırsınız acaba? Tahmin oyunu oynuyoruz da apartmanda.'],
       ['husnu', 'Nermin Hanım üç dedi.'],
+      [N, 'Kırmızı kapaklı defterini çıkarıp bir sayfayı açıyor. Sayfada isimler ve rakamlar.'],
       ['husnu', 'Ben altı dedim. Deniz hiçbir şey demedi.'],
       ['husnu', 'Deniz hiç demez.'],
       [N, 'Anahtar kilitte iki tur dönüyor ve kapı, içeriden gelen bir rüzgârla kendiliğinden açılıyor.'],
@@ -153,7 +242,10 @@ export const bolum1 = {
       [N, 'Pervazda bir saksı fesleğen ve tahta bir metronom duruyor.'],
       [N, 'Senin pencere açık ve kanadı rüzgârda hafifçe vuruyor.'],
       [N, 'Kapatmak için uzandığında pervazın tozunda yeni çizilmiş gibi ince bir iz görüyorsun.'],
-      [N, 'Biri buraya çok yakın zamanda bir şey koymuş ve almış.'],
+      [N, 'Biri buraya çok yakın zamanda bir şey koymuş ve almış.']],
+      next: 'p1ara' },
+
+    a3b: { set: 'apartman', mood: 'apartman', on: [], lines: [
       [N, 'Gün kolilerle geçiyor.'],
       [N, 'Hüsnü Efendi altıncı seferde merdivene oturup soluklanıyor ve tahmin oyununda bahsini yükseltmeyi düşündüğü belli.'],
       [N, 'KIRILIR yazan koliyi en sona bırakıyorsun. Açmaya cesaretin yok, çünkü içinde neyin kırıldığını biliyorsun.'],
@@ -175,11 +267,12 @@ export const bolum1 = {
       [N, 'Ezgi yükseliyor, yükseliyor ve tam en güzel yerinde, bir notanın üstünde asılı kalıyor. Sonra baştan başlıyor.'],
       [N, 'Üçüncü kere başa dönüyor ve üçüncü kere aynı yerde susuyor. Bu yarım kalan yerde neden bu kadar tanıdık bir şey var?'],
       [N, 'Nermin Hanım’ın sözü aklında: çalarken bakılmasını sevmez. Perdenin kenarı parmaklarının arasında, karar bekliyor.']],
+      sure: 10,
       ipucu: 'Karşıdaki kişi seni görecek ya da görmeyecek. İkisinin de bir anlamı olacak.',
       choices: [
         { t: 'Pencereyi aç ve şarkı susunca alkışla', to: 'a4', set: 'alkis', guven: { aras: +1, nermin: -1 } },
         { t: 'Işığı söndür, karanlıkta pervaza otur ve dinle', to: 'a4', set: 'karanlikta', guven: { aras: +1 } },
-        { t: 'Perdeyi çek. Kuralı bozmayacaksın, en azından ilk gece.', to: 'a4', set: 'perde', guven: { nermin: +1 } }] },
+        { t: 'Perdeyi çek. Kuralı bozmayacaksın, en azından ilk gece.', to: 'a4', set: 'perde', varsayilan: true, guven: { nermin: +1 } }] },
 
     a4: { set: 'apartman', mood: 'gece', on: [], lines: [
       [N, 'Pencereyi açıyorsun. Gece havası serin, yosun ve kızarmış ekmek kokuyor.', 'alkis'],
@@ -212,8 +305,8 @@ export const bolum1 = {
       [N, 'Taşınmanın ilk gecesi için harika bir tanışma.']],
       ipucu: 'Bu gece bir şeyi batırdın. Onu nasıl toplayacağın, aşağıdaki kapının sana nasıl açılacağını belirleyecek.',
       choices: [
-        { t: 'Musluğu kapat, paçalarını sıva, doğruca kafeye koş', to: 'a5', set: 'kendi_indi', guven: { deniz: +1 } },
-        { t: 'Hüsnü Efendi’nin zilini çal, ana vanayı kapattır', to: 'a5', set: 'husnu_cagirdi', guven: { nermin: +1 } },
+        { t: 'Musluğu kapat, paçalarını sıva, doğruca kafeye koş', to: 'a5', set: 'kendi_indi', adim: 'p1_ev.kafe', guven: { deniz: +1 } },
+        { t: 'Hüsnü Efendi’nin zilini çal, ana vanayı kapattır', to: 'a5', set: 'husnu_cagirdi', adim: 'p1_ev.kafe', guven: { nermin: +1 } },
         { t: 'Saç tokanla taşma deliğini tıkamayı dene, sonra in', to: 'a5', set: 'boru_tamir', guven: { deniz: -1 } }] },
 
     a5: { set: 'kafe', mood: 'gece', bolum: 'Telve · Gece yarısı', on: ['deniz', 'husnu?husnu_cagirdi'], lines: [
@@ -251,6 +344,7 @@ export const bolum1 = {
       [N, 'Sonra sana dönüyor ve yüzündeki yumuşaklık bir anda kayboluyor.'],
       ['deniz', 'Ne? Herkesin bir Bülent’i vardır.'],
       ['deniz', 'Seninki neymiş, merak ettim şimdi.'],
+      [N, 'Deniz rafın en üstünden çentikli, kulpu eğri bir bakır cezve indiriyor. Tozunu üflüyor.'],
       ['deniz', 'Bu babaannemin cezvesi. Kimseye yapmam bununla.'],
       ['deniz', 'Ama sabaha kadar uyanık kalacağız. İkimize de lazım.'],
       [N, 'Ocağın mavi alevi Deniz’in yüzünü aşağıdan aydınlatıyor. Kaşlarının arasında çok düşünen, az uyuyan birinin çizgisi var.'],
@@ -303,6 +397,7 @@ export const bolum1 = {
       [N, 'Deniz bu ismi söylerken sesini ne yükseltiyor ne alçaltıyor. Çok iyi tanıdığın birinin adını böyle söylersin.'],
       ['deniz', 'Çocukluğumuz bu sokakta geçti. O karşıda, ben burada, babaannemin dükkânında.'],
       ['deniz', 'Bir yaz bacağını kırdı, bütün yaz pencereden çıkamadı. O yazdan beri biraz tuhaftır.'],
+      [N, 'Deniz fincanının dibine bakıyor. Telve orada bir şey yazmış gibi.'],
       ['deniz', 'Bir tavsiye vereyim mi? Bu apartmana taşınan herkes önce o pencereye âşık olur.'],
       ['deniz', 'Sonra taşınır gider. Ben de giderken kahvelerini yaparım.'],
       [N, 'Deniz bunu söylerken sana bakmıyor. Bakır cezveyi yıkıyor, çok uzun süre ve çok dikkatle.'],
@@ -390,7 +485,7 @@ export const bolum1 = {
       [N, 'Sonra üçüncü katta bir pencere açılıyor ve pervazdaki fesleğen saksısı çevriliyor. Güneşe mi, sana mı?'],
       [N, 'Kapı kapanıyor. Simit kokusu, martılar ve cebindeki anahtarlıkta ahşap bir sarı mandal.'],
       [N, 'Neden bu sokakta herkes bu mandal hakkında bir şey biliyor da sen bilmiyorsun?']],
-      next: 'a8' },
+      next: 'p1nermin' },
 
     a8: { set: 'kafe', mood: 'kafe', bolum: 'Telve · Sabah', on: ['deniz', 'nermin'], lines: [
       [N, 'Telve sabahları bambaşka bir yer. Güneş camdaki altın harfleri masalara yansıtıyor.'],
@@ -523,7 +618,7 @@ export const bolum1 = {
       [N, 'Bu da bir şey anlatıyor olmalı. Ama ne?'],
       [N, 'Akşama kadar kolileri açıyorsun, ama bir koli var ki hâlâ açmadın.'],
       [N, 'KIRILIR yazan, Hüsnü Efendi’nin düşürdüğü koli. Salladığında içinden hâlâ o şıngırtı geliyor.']],
-      next: 'a10' },
+      next: 'p1sira' },
 
     a10: { set: 'apartman', mood: 'apartman', bolum: 'Gece 23.20', on: [], lines: [
       [N, 'Koliyi açıyorsun. Kırılan şey babaannenin ince belli, yaldızlı çay bardaklarından biriymiş.'],
@@ -564,8 +659,8 @@ export const bolum1 = {
       [N, 'Teneke kutu kucağında, eski not elinde. Sarı mandal ipin ortasında, sokak lambasının altında bekliyor.']],
       ipucu: 'İp iki pencereyi birbirine bağlıyor. Ne gönderirsen karşı taraf okuyacak. Ama o pencereden sana hangi geçmiş dönecek?',
       choices: [
-        { t: 'Eski notu mandala tak ve ipi karşıya it', to: 'a11', set: 'eski_not', guven: { aras: +1 } },
-        { t: 'Yeni bir not yaz: “Şarkının sonunu ben biliyorum galiba.” İpi it.', to: 'a11', set: 'yeni_not', guven: { aras: +1, nermin: -1 } },
+        { t: 'Eski notu mandala tak ve ipi karşıya it', to: 'a11', set: 'eski_not', adim: 'p1_ev.not', guven: { aras: +1 } },
+        { t: 'Yeni bir not yaz: “Şarkının sonunu ben biliyorum galiba.” İpi it.', to: 'a11', set: 'yeni_not', adim: 'p1_ev.not', guven: { aras: +1, nermin: -1 } },
         { t: 'Kutuyu kapat ve Deniz’e mesaj at: “Tavanın faturası benden.”', to: 'a11', set: 'deniz_mesaj', guven: { deniz: +1 } },
         { t: 'Kutuyu dolaba kaldır. Bazı yazlar kutuda kalmalı.', to: 'a11', set: 'kutu_kapali' }] },
 
@@ -604,6 +699,7 @@ export const bolum1 = {
       [N, 'Bu apartmanda bardaklar bile birbirini tanıyor olmalı.'],
       ['nermin', 'Saniye’nin bardaklarıydı bunlar, bilir misin? Her yılbaşı bir tane alırdı.'],
       ['nermin', 'Hepsi aynı desen, hepsi başka yıl.'],
+      [N, 'Nermin Hanım bardağı ışığa tutuyor. Yaldızın bir köşesi aşınmış.'],
       ['nermin', 'Ben hep söylerdim, takım alsana kızım. Almazdı.'],
       ['nermin', '“Her birinin bir yılı var,” derdi.'],
       [N, 'Nermin Hanım bunu sana bakmadan söylüyor. Kim olduğunu biliyor.'],

@@ -25,9 +25,95 @@ export const cast = {
   muammer: { ad: 'Muammer Bey', renk: 0x4a4f5c, sac: 0xe8e6e0, ek: ['biyik', 'baston', 'ceket'] }
 };
 
+// GÖREVLER VE MİNİ OYUNLAR: p3soguk soğuk açılış (eski sinemada yarım şarkı, herkes sana bakıyor) -> c1
+//   c4b -> p3husnu minibüsün önünde Hüsnü Efendi ve kırk sandalye (uzun konuşma) -> p3husnu2 -> c5
+//   c4 bölündü: c4 -> p3sira dört nota (sıra) -> c4c · c6 bölündü: c6 -> p3ara konserden önce Hüsnü Efendi’nin kayıpları
+//   (ara; gazino plakası) -> c6c (süreli karar; varsayılan: not yazma)
+//   Yeni bayraklar (sonraki bölümler kullanmaz): p3_husnu_kal / p3_husnu_sandalye / p3_husnu_bilmem
 export const bolum3 = {
-  start: 'c1',
+  start: 'p3soguk',
+  onceki: [
+    ['Apartman toplantısında “hayır” dedin. Dört dört. Bina kaldı.', 'oy_hayir'],
+    ['Apartman toplantısında “evet” dedin. Beş evet. Ön protokol imzalanacak.', 'oy_evet'],
+    ['Apartman toplantısında bir ay süre istedin.', 'oy_erteledi'],
+    ['Fırtına gecesi lambayı üç kere yakıp karşıya geçtin.', 'gece_aras'],
+    ['Fırtına gecesi kapını Deniz’e açtın. Elektriksiz kahve.', 'gece_deniz'],
+    ['Fırtına gecesi Nermin Hanım sana altmış yıllık bir mektup gösterdi.', 'gece_nermin'],
+    ['Fırtına gecesi Ege’nin arabasına bindin.', 'gece_ege'],
+    ['Sabah ipte Aras’ın notu: festival gecesi son şarkı. Sonra taşınıyor.']],
+  gorevler: [
+    { id: 'p3_festival', ad: 'Festival günü', alt: 'Aras taşınıyor, Telve satılık, akşam eski sinemada son şarkı. Sokağın bir günü var.',
+      adimlar: [{ id: 'kavanoz', ad: 'Deniz’in kavanozunu büyüt' }, { id: 'mektup', ad: 'Nermin Hanım’ın mektubunu yola çıkar' }, { id: 'nota', ad: 'Dört notayı hatırla' },
+        { id: 'husnu', ad: 'Hüsnü Efendi’ye yardım et' }, { id: 'salon', ad: 'Konserden önce salonu topla' }], gerek: 3,
+      odul: { guven: { deniz: +1 }, not: 'Deniz bunu beğendi · ipucu: bir şarkının sonu bazen iki ayrı elde, yarım yarım durur.' } }],
   nodes: {
+    p3soguk: { set: 'gazino', mood: 'gece', soguk: true, lines: [
+      [N, 'Saat dokuz. Kırk yıldır kapalı bir sinema salonu. Tavandan sarkan ışıklar, kadife bir perde, bir piyano.'],
+      [N, 'Şarkı yine aynı yerde susuyor. Salonda yüz kişi nefesini tutuyor.'],
+      [N, 'Bu sefer kimse bir sonraki notayı piyanodan beklemiyor. Herkes sana bakıyor.'],
+      [N, 'Üç gün önce karşı pencereden yalnızca koli bandı sesi geliyordu.']],
+      next: 'c1' },
+
+    // Uzun, karşılıklı konuşma: minibüsün önünde Hüsnü Efendi.
+    p3husnu: { set: 'sokak', mood: 'sokak', on: ['husnu'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülmeyin. Kafada taşımak da yorar.' }, { t: '(sandalyeye bak)', y: 0 }, { t: 'Bu hile.', y: -1, ifade: 'saskin', cevap: 'Hile değil, planlama. Belediye de böyle yapıyor.' }] },
+      { satir: 9, secenekler: [{ t: 'Bulunur hepsi.', y: 1, cevap: 'İnşallah. Paşa’nın tasması bulunmazsa Nermin Hanım beni bulur.' }, { t: '(omuz silk)', y: 0 }, { t: 'Siz de kaybolmayın.', y: -1, cevap: 'Ben kaybolmam. Ben bu sokağın haritasıyım.' }] }],
+      lines: [
+      [N, 'Apartmanın önünde Hüsnü Efendi’nin eski minibüsü. Arkası festival sandalyeleriyle dolu, kapısı bir iple bağlı.'],
+      ['husnu', 'Yedi numara! Tam zamanında. Sinemaya kırk sandalye gidecek. Ben otuz dokuzunu taşıdım, biri sizin.'],
+      [N, '“Otuz dokuz mu?” diyorsun. “Hepsi hâlâ minibüste.”'],
+      ['husnu', 'Taşıdım dediysem kafamda taşıdım. İş önce kafada biter, sonra sırtta.'],
+      [N, 'Kırmızı kapaklı defterini cebinden çıkarıyor. Kalemin ucunu diline değdiriyor.'],
+      ['husnu', 'Tahmin oyunu. Nermin Hanım üç ay dedi, ben altı. Bayram Bey “gemiden en son o iner” dedi, kimse anlamadı.'],
+      [N, '“Ya Deniz?” diyorsun.'],
+      ['husnu', 'Deniz bu sabah ilk defa bir rakam söyledi. Defterime yazdırdı ama okumamı yasakladı.'],
+      [N, 'Defteri göğsüne bastırıyor. Sayfanın köşesi yine de dışarıda: bir rakam, bir de kalp mi sıfır mı, belli değil.'],
+      ['husnu', 'Bugün her şeyi kaybediyorum. Bayram Bey’in düdüğü, Paşa’nın tasması, defterimin kalemi. Kalem kulağımdaymış, neyse.'],
+      [N, 'Minibüsün kapısındaki ip çözülüyor. Bir sandalye yokuştan aşağı kaymaya başlıyor. İkiniz birden atlıyorsunuz.'],
+      ['husnu', 'Tuttuk. Şimdi söyleyin. Siz kalacak mısınız, yedi numara? Bilirsem bu defteri kapatırım.']],
+      ipucu: 'Hüsnü Efendi bu sokağın defterini tutuyor. Ona verdiğin cevap, sokağın sana nasıl baktığını değiştirebilir.',
+      choices: [
+        { t: '“Yazın, Hüsnü Ağabey: kalıyorum. Ay değil, yıl.”', to: 'p3husnu2', set: 'p3_husnu_kal', adim: 'p3_festival.husnu', guven: { nermin: +1 } },
+        { t: '“Önce sandalye. Kırkıncıyı ben taşırım, defter sonra.”', to: 'p3husnu2', set: 'p3_husnu_sandalye', adim: 'p3_festival.husnu' },
+        { t: '“Bilmiyorum. Kalem sizde, siz yazın.”', to: 'p3husnu2', set: 'p3_husnu_bilmem' }] },
+
+    p3husnu2: { set: 'sokak', mood: 'sokak', on: ['husnu'], lines: [
+      ['husnu', 'Yıl mı? Bu defterde yıl sütunu yok. Yeni sütun açarım. İlk defa.', 'p3_husnu_kal'],
+      [N, 'Hüsnü Efendi bir çizgi çekiyor, başına “yıl” yazıyor. Altına senin numaranı. Kalemi bastırarak.', 'p3_husnu_kal'],
+      [N, 'Sandalyeyi sırtına alıyorsun. Yokuş, sandalye ve sen. Hüsnü Efendi arkandan alkışlıyor ama taşımıyor.', 'p3_husnu_sandalye'],
+      ['husnu', 'Kırk tamam. Defter sonra. Siz iyi bir kiracısınız, yedi numara. Belediyeye yazmayacağım bunu.', 'p3_husnu_sandalye'],
+      ['husnu', 'Ben de bilmiyorum. Kırk yıldır kimin kalacağını bilmiyorum. O yüzden oynuyoruz zaten.', 'p3_husnu_bilmem'],
+      [N, 'Defterini kapatıyor. Köşesi yine dışarıda.', 'p3_husnu_bilmem'],
+      [N, 'Minibüs öksürerek çalışıyor. Hüsnü Efendi camdan kolunu çıkarıp el sallıyor, yokuşun aşağısına doğru.']],
+      next: 'c5' },
+
+    // Mini oyun (sıra): kutudaki iki not ve bir şarkının sonu.
+    p3sira: { set: 'apartman', mood: 'apartman', lines: [
+      [N, 'İki not yan yana. Biri dokuzda bir kapıyı bekliyor, öbürü dokuzda bir şarkının sonunu. On bir yaşındaki sen o sonu bulmuşsun.']],
+      ipucu: 'Notada yazıyor. Çocuk harfleriyle, ama yazıyor.',
+      oyun: { tur: 'sira', soru: 'Şarkının sonu. Dört notayı sırayla mırıldan.', hata: 2, kartlar: ['Mi', 'Re', 'Do', 'Sonra yine mi'],
+        sonucMetni: { dogru: 'Mi, re, do, mi. Sesin titriyor ama notalar yerinde. On yedi yıl sonra.', yanlis: 'Notalar dilinde karışıyor. Kâğıda bir daha bakıyorsun.' } },
+      choices: [
+        { t: 'Dört notayı hatırladın.', to: 'c4c', sonuc: 'dogru', adim: 'p3_festival.nota' },
+        { t: 'Notaları kâğıttan okudun.', to: 'c4c' }] },
+
+    // Mini oyun (ara): konserden önce Hüsnü Efendi’nin kayıpları.
+    p3ara: { set: 'gazino', mood: 'gazino', lines: [
+      [N, 'Hüsnü Efendi yanına koşuyor. “Konsere yarım saat var. Bugün kaybettiklerimi bulun, size bedava limonata.”']],
+      ipucu: 'Hüsnü Efendi bugün ne kaybettiğini sana minibüsün önünde saydı. Bir kaptan, bir kedi, bir kapıcı.',
+      oyun: { tur: 'ara', soru: 'Konserden önce Hüsnü Efendi’nin kayıplarını bul.', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'sandalye', ad: 'Sandalye', t: 'Sandalyenin altında bir kalem. Hüsnü Efendi’nin. Kulağında da bir tane var. Demek iki kalemi varmış.' },
+          { yer: 'ortu', ad: 'Masa örtüsü', t: 'Örtünün altında Bayram Bey’in düdüğü. Masaya bırakmış, unutmuş. Kaptanlar da unutur.' },
+          { yer: 'mum', ad: 'Masadaki mum', t: 'Mumun dibinde Paşa’nın tasması. Paşa festivale gelmiş, tasması da gelmiş, ikisi ayrı yerde.' },
+          { yer: 'duvar', ad: 'Kadife duvar', bos: true, t: 'Kadife duvarda eski bir film afişi. Kırk yıl önceki bir aşk filmi. Sonunu kimse hatırlamıyor.' },
+          { yer: 'ayak', ad: 'Masanın ayağı', bos: true, t: 'Masanın ayağına bir sakız yapışmış. Kırk yıllık. Sinemanın kendi sakızı.' },
+          { yer: 'zemin', ad: 'Parke', bos: true, t: 'Parkede limonata lekesi. Remzi Efendi’nin limonatası salona yayılıyor, bağış gibi.' }],
+        sonucMetni: { tamam: 'Kalem, düdük, tasma. Hüsnü Efendi sana bir limonata uzatıyor. Yarısı kavanoza gidiyor.', eksik: 'Işıklar bir kez sönüp yanıyor. Konser başlamak üzere.' } },
+      choices: [
+        { t: 'Salonu topladın.', to: 'c6c', sonuc: 'tamam', adim: 'p3_festival.salon' },
+        { t: 'Salonda biraz dolaştın.', to: 'c6c' }] },
+
     c1: { set: 'apartman', bolum: 'Bölüm 3 · Şarkının Sonu', mood: 'apartman', on: [], lines: [
       [N, 'Karşı pencereden üç gündür koli bandı sesi geliyor. Sabah, öğle, gece.'],
       [N, 'Aras taşınıyor.'],
@@ -99,6 +185,7 @@ export const bolum3 = {
       [N, 'Aynı marka, aynı renk kâğıt.', 'cocukluk_anlatti'],
       ['deniz', 'Gel. Otur.'],
       ['deniz', 'Sana anlatmadığım bir şey var.'],
+      [N, 'Deniz cezveyi ocaktan alıyor. Köpüğü taşmadan, son saniyede.'],
       ['deniz', 'Daha doğrusu Aras’ın sana anlatamadığı. Bu sokakta herkes birinin yerine konuşuyor, biliyorum.'],
       ['deniz', 'Ama birinin konuşması lazım.'],
       [N, 'Deniz önüne bir fincan koyuyor. Bugün çift shot değil, bakır cezveden sade bir Türk kahvesi.'],
@@ -110,13 +197,17 @@ export const bolum3 = {
       [N, 'Daha küçük ve daha genç görünüyor. Tezgâh meğer onun zırhıymış.'],
       ['deniz', 'Muammer Bey. Aras’ın dedesi.'],
       ['deniz', 'Kadıköy’de bir bakımevinde.'],
+      [N, '“Bakımevi mi?” diyorsun. Deniz başını sallıyor.'],
       ['deniz', 'Aras’ı o büyüttü. Annesi babası yoktu, sadece bir dede, bir piyano ve bir pencere.'],
       ['deniz', 'Bakımevi her ay bir servet. Aras’ın reklam müzikleri yetmiyor.'],
+      [N, 'Deniz bir fincanı tezgâha bırakıyor, sonra bir daha alıyor. Elleri boş durmuyor.'],
       ['deniz', 'Muammer Bey bana piyano öğretmeye çalıştı bir zamanlar. Yetenek yok dedi, eline çay bardağı ver dedi.'],
       ['deniz', 'O gün bu kafe fikri doğdu.'],
       ['deniz', 'Telve’nin adını da o koydu. “Her şey dibinde bir şey bırakır,” dedi.'],
+      [N, 'Fincanın dibindeki telveye bakıyorsun. Bir şey yazıyor mu, okuyamıyorsun.'],
       ['deniz', 'Daireyi bu yüzden sattı. Dükkân için evet de bu yüzden.'],
       ['deniz', 'Zarfımı bu yüzden almadı.'],
+      [N, '“Hangi zarf?” diyorsun. Deniz tezgâhın altından bir kavanoz çıkarıyor.'],
       ['deniz', 'Kimseden bir şey almaz. Ben de bu yüzden bu kavanozu koydum.'],
       ['deniz', 'Bütün sokak birer kahve parası verirse belki satmak zorunda kalmaz.'],
       [N, 'Deniz kavanozu tezgâha koyuyor ve bozuk paralar şıngırdıyor.'],
@@ -141,7 +232,7 @@ export const bolum3 = {
       ['deniz', 'Dedesinin piyanosunu. Bunu da bilmen gerekiyordu.']],
       ipucu: 'Deniz bir kavanoz koydu, bir kalp açtı. İkisine de ne kadar koyacağını sen seçeceksin.',
       choices: [
-        { t: '“Kavanozu büyütelim. Tahtayı ben yazarım, sokağı ben dolaşırım.”', to: 'c3', set: 'kafe_kampanya', guven: { deniz: +1, aras: +1 } },
+        { t: '“Kavanozu büyütelim. Tahtayı ben yazarım, sokağı ben dolaşırım.”', to: 'c3', set: 'kafe_kampanya', adim: 'p3_festival.kavanoz', guven: { deniz: +1, aras: +1 } },
         { t: 'Takıl: “Kafe kapanırsa sabah altıda bana kim kızacak? Ben bu riski alamam.”', to: 'c3', set: 'deniz_flort', guven: { deniz: +2 } },
         { t: 'Sor: “Deniz. Sen Aras’a âşık mısın?”', to: 'c3', set: 'deniz_ask_sordu', guven: { deniz: +1 } },
         { t: 'Mesafeli ol: “Bu benim meselem değil, Deniz.”', to: 'c3', set: 'kafe_bos', guven: { deniz: -2, aras: -1 } }] },
@@ -184,14 +275,18 @@ export const bolum3 = {
       ['nermin', 'Altmış dört yazında her gece bir mektup. Ben yedi numaradaydım.'],
       ['nermin', 'Senin pervazında oturur, ipi kendime çekerdim.'],
       ['nermin', 'Annem görmesin diye mandalı ağzımla tutardım. Kahkahamı bastırmak için.'],
+      [N, 'Nermin Hanım gülüyor. Altmış yıl önceki kahkahası bir an odada dolaşıyor.'],
       ['nermin', 'Bir gece bir şarkı çaldı. Bu şarkı.'],
       ['nermin', 'Notaya “Nermin’e, yarım” yazmıştı.'],
       ['nermin', '“Sonunu birlikte yazarız” dedi. Ertesi hafta babam kamyonu kapının önüne çekti.'],
+      [N, 'Paşa pencerenin önüne atlıyor. Nermin Hanım onu indirmiyor, ilk defa.'],
       ['nermin', 'Muammer bir yıl sonra evlendi, öyle duydum. Ben de evlendim.'],
       ['nermin', 'Hayat böyle.'],
       ['nermin', 'Ama bu sabah bakımevini aradım. Muammer’in hemşiresiyle konuştum.'],
+      [N, '“Ne dedi?” diyorsun. Nermin Hanım cevap vermiyor, başka bir şey anlatıyor.'],
       ['nermin', 'Kocam iyi bir adamdı. Kırk yıl bana çay demledi.'],
       ['nermin', 'Ben de ona.'],
+      [N, 'Duvardaki saatlerden biri çalıyor. Hepsi başka saati gösteriyor, Nermin Hanım hiçbirine bakmıyor.'],
       ['nermin', 'Ölünce bu binaya döndüm. Yedi numara satılıktı ama Saniye almıştı, ben de dört numarayı aldım.'],
       ['nermin', 'Pencereme hep sırtımı döndüm.'],
       [N, 'Duvardaki saatlerden biri çalmaya başlıyor, sonra bir başkası. Yedi saat, yedi ayrı zamanda, birbiri ardına çalıyor.'],
@@ -203,13 +298,14 @@ export const bolum3 = {
       [N, 'Ona inanma. Şimdi kime inanacağını soruyor.', 'gece_nermin'],
       ['nermin', 'Ben gidemem. Yaşım değil.'],
       ['nermin', 'Gururum.'],
+      [N, '“Gurur altmış yıl sürer mi?” diyorsun. Nermin Hanım gözlüğünü düzeltiyor.'],
       ['nermin', 'Ama sen... Sen bir şey yapabilirsin, {evlat}.'],
       ['nermin', 'Ya da yapmayabilirsin.'],
       ['nermin', 'Saniye olsa ne yapardı, bilmiyorum. Sen ne yaparsın?']],
       ipucu: 'Altmış yıllık bir mektup hâlâ yolda. Onu nereye götürürsen, bu gecenin sonunu da oraya götürmüş olacaksın.',
       choices: [
-        { t: '“Muammer Bey’i bu akşam festivale getireceğim. Siz de mektubunuzu getirin.”', to: 'c4', set: 'muammer_davet', guven: { nermin: +1, aras: +1 } },
-        { t: '“Mektubu postaya veriyorum. Altmış yıl gecikmeli ama pullu.”', to: 'c4', set: 'mektup_posta', guven: { nermin: +1 } },
+        { t: '“Muammer Bey’i bu akşam festivale getireceğim. Siz de mektubunuzu getirin.”', to: 'c4', set: 'muammer_davet', adim: 'p3_festival.mektup', guven: { nermin: +1, aras: +1 } },
+        { t: '“Mektubu postaya veriyorum. Altmış yıl gecikmeli ama pullu.”', to: 'c4', set: 'mektup_posta', adim: 'p3_festival.mektup', guven: { nermin: +1 } },
         { t: '“Bazı mektuplar çekmecede kalmalı, Nermin Hanım. Sizi yormayalım.”', to: 'c4', set: 'mektup_cekmece', guven: { nermin: -1 } }] },
 
     c4: { set: 'apartman', mood: 'apartman', bolum: 'Yedi numara · İkindi', on: [], lines: [
@@ -246,7 +342,10 @@ export const bolum3 = {
       [N, 'Teneke kutunun kapağının iç yüzünde, babaannenin el yazısıyla, kurşun kalemle sonradan eklenmiş küçük bir not daha var: “Bir gün geri dönersen, karşıya bak. Hâlâ bekliyor. S.”'],
       [N, 'Babaannen biliyordu. Her şeyi biliyordu.'],
       [N, '“Saniye her şeyi bilirdi” demişti Nermin Hanım.'],
-      [N, 'Gözlerin yanıyor ve kutunun kapağını göğsüne bastırıyorsun.'],
+      [N, 'Gözlerin yanıyor ve kutunun kapağını göğsüne bastırıyorsun.']],
+      next: 'p3sira' },
+
+    c4c: { set: 'apartman', mood: 'apartman', on: [], lines: [
       [N, 'Dört nota: mi, re, do, mi. Kendi kendine mırıldanıyorsun.'],
       [N, 'Karşıdan gelen o yarım şarkının tam bittiği yerden devam ediyor. Kusursuz, sanki hep oradaymış.'],
       [N, 'Karşıda bir koli daha kapanıyor. Pencereye gidiyorsun.'],
@@ -289,12 +388,13 @@ export const bolum3 = {
       ['aras', 'Duymadın, di mi? Yönetmelikte yazıyor.'],
       ['aras', 'Önemli şeyler bando geçerken söylenmez.'],
       ['aras', 'Bu akşam dokuzda. Sinemada.'],
+      [N, 'Aras pencereden sarkıp ipi bir çekiyor. Mandal sallanıyor, düşmüyor.'],
       ['aras', 'Tekrar söylerim.'],
       ['aras', 'Bu sefer piyanoyla. Belki o zaman duyarsın.'],
       [N, 'Aras pencereden çekilmeden önce mandalı parmağıyla bir kere iteliyor.'],
       [N, 'Mandal ipin üstünde yavaş yavaş sana doğru kayıyor ve tam ortada duruyor. Ne onun, ne senin.'],
       [N, 'Tam ortada. Bu ne demek?']],
-      next: 'c5' },
+      next: 'p3husnu' },
 
     c5: { set: 'iskele', mood: 'safak', bolum: 'Moda iskelesi · Akşamüstü', on: ['ege'], lines: [
       [N, 'Akşamüstü iskelede Ege bekliyor. “Son kere. Söz” diye yazmış.'],
@@ -314,15 +414,19 @@ export const bolum3 = {
       ['ege', 'Uçak yarın sabah altıda. İskeleden ilk motor dörtte.'],
       ['ege', 'Ben burada olacağım.'],
       ['ege', 'Gelmezsen anlarım. Bu sefer gerçekten anlarım.'],
+      [N, 'Ege çakıl taşını avucunda sıkıyor. Bir vapur düdüğü, iskele titriyor.'],
       ['ege', 'Bir şey daha. Annenle konuştum.'],
       ['ege', 'Dün.'],
+      [N, '“Annemle mi?” diyorsun. Sesin denize karışıyor.'],
       ['ege', 'Telefon numaranı Hüsnü Efendi’den aldım, annenin numarasını da senin eski bir arkadaşından. Mektupları sordum.'],
       [N, 'Kahve elinde soğuyor. Ege denize bakıyor.'],
       [N, 'Akşamüstü güneşi suyun üstüne adalara kadar uzanan bir yol çiziyor.'],
       ['ege', 'Uzun süre sustu. Sonra “O zaman doğru olanı yaptığımı düşündüm” dedi.'],
       ['ege', 'Kapattı.'],
+      [N, 'Ege gözlüğünü çıkarıp siliyor. Kötü haberlerde hep böyle yapardı.'],
       ['ege', 'Bilmiyorum ne demek istedi. Sen bilirsin.'],
       ['ege', 'Ama mektupları atan ben değilim.'],
+      [N, 'Bir martı iskelenin direğine konuyor. Ege ona bakıyor, sana değil.'],
       ['ege', 'Bilmeni istedim.'],
       [N, 'Annenin sesli mesajı hâlâ telefonunda. Dinlemediğin mesaj.'],
       [N, 'Belki bunu anlatıyordu.'],
@@ -330,6 +434,7 @@ export const bolum3 = {
       ['ege', 'Biliyor musun, Lizbon’da en çok neyi özledim? Kavgalarımızı değil.'],
       ['ege', 'Sabahları.'],
       ['ege', 'Sen kahveyi hep yanlış yaptın. Ben hiç söylemedim.'],
+      [N, '“Yanlış mı?” diyorsun. “Dört yıl sonra mı söylüyorsun bunu?”'],
       ['ege', 'Her sabah içtim.'],
       [N, 'İstemeden gülüyorsun. Ege de gülüyor.'],
       [N, 'Bir an, sadece bir an, yirmi bir yaşındasınız ve önünüzde yıkılacak hiçbir bina yok.'],
@@ -378,7 +483,10 @@ export const bolum3 = {
       [N, 'Kapıda sokağın çocukları kocaman, renkli harflerle bir pankart açmış: Karşı Pencere Konseri.'],
       [N, 'Altında bir piyano, bir ip ve bir sarı mandal çizilmiş. Köşeye de biri Bülent’i eklemiş, bıyığıyla.'],
       [N, 'Hüsnü Efendi sahnenin kenarında bir müzik setinin başında eski plaklar çalıyor. Kimse dans etmiyor, o yine de çalıyor.'],
-      [N, 'Bayram Bey her şarkının sonunda düdüğünü öttürüyor. Bu gece bir konser değil, bir liman.'],
+      [N, 'Bayram Bey her şarkının sonunda düdüğünü öttürüyor. Bu gece bir konser değil, bir liman.']],
+      next: 'p3ara' },
+
+    c6c: { set: 'gazino', mood: 'gazino', on: ['deniz', 'husnu', 'bayram', 'nermin?muammer_davet', 'muammer?muammer_davet'], lines: [
       [N, 'Saat yedi buçukta kapıdan bir tekerlekli sandalye giriyor.', 'muammer_davet'],
       [N, 'İçinde kolalı bir gömlek ve fötr şapka giymiş, bembeyaz bıyıklı, çok yaşlı bir adam.', 'muammer_davet'],
       [N, 'Muammer Bey. Bakımevinden kaçırdığın dede.', 'muammer_davet'],
@@ -401,12 +509,13 @@ export const bolum3 = {
       [N, 'Gecenin sonunda kimi nerede bulacaksın? Ya da seni kim bulacak?'],
       [N, 'Hüsnü Efendi yanına gelip plağı çevirirken fısıldıyor: “Not götürmek istersen ben götürürüm. Bu salonda herkes bir yere not götürüyor. Gece yarısı, balkon, en çok tercih edilen.”'],
       [N, 'Hüsnü Efendi bu gece aynı zamanda aşk postacısı.']],
+      sure: 12,
       ipucu: 'Bu gece bir not her şeyi değiştirebilir. İki not ise belki her şeyi karıştırır.',
       choices: [
         { t: 'İki not yaz. Biri Aras’a, biri Deniz’e: “Gece yarısı, balkonda.” İkisini de Hüsnü Efendi’ye ver.', to: 'c6b', set: 'iki_davet', guven: { nermin: -1 } },
         { t: 'Tek not: Aras’a. “Gece yarısı, balkonda. Karşıdan.”', to: 'c6b', set: 'davet_aras', guven: { aras: +1 } },
         { t: 'Tek not: Deniz’e. “Gece yarısı, balkonda. Kahveler benden.”', to: 'c6b', set: 'davet_deniz', guven: { deniz: +1 } },
-        { t: 'Not yazma. Gece yarısı kalbin seni nereye götürürse.', to: 'c6b', set: 'davet_yok', guven: { nermin: +1 } }] },
+        { t: 'Not yazma. Gece yarısı kalbin seni nereye götürürse.', to: 'c6b', set: 'davet_yok', varsayilan: true, guven: { nermin: +1 } }] },
 
     c6b: { set: 'gazino', mood: 'gazino', bolum: 'Sahne arkası · 20.40', on: ['aras'], lines: [
       [N, 'Hüsnü Efendi iki notu alıp gömleğinin iki ayrı cebine koyuyor.', 'iki_davet'],
@@ -463,6 +572,7 @@ export const bolum3 = {
       ['aras', 'Bu şarkıyı dedem yazdı. Bin dokuz yüz altmış dörtte, bir pencere için.'],
       ['aras', 'Sonunu hiç yazamadı.'],
       ['aras', 'Ben de on yedi yıldır yazamıyorum. Bu gece son kere çalacağım.'],
+      [N, 'Salonda biri öksürüyor. Aras bekliyor, öksürük geçsin diye.'],
       ['aras', 'Sonu gelmezse, bir daha çalmayacağım.'],
       [N, 'Salonun ortasında Muammer Bey sandalyesinde dikleşiyor.', 'muammer_davet'],
       [N, 'Elleri dizlerinin üstünde, parmakları görünmez bir klavyede kendi kendine kıpırdıyor.', 'muammer_davet'],
@@ -595,6 +705,7 @@ export const bolum3 = {
       ['husnu', 'Ben sinemadaydım. Bir saat önce yoktu bu.'],
       ['husnu', 'Ben kapıyı kilitledim, kâğıt yoktu.'],
       ['husnu', 'Belediyeden adam gece yarısı mı gelir? Gelmez.'],
+      [N, 'Hüsnü Efendi kâğıdın mührünü tırnağıyla kazıyor. Mühür kalkmıyor.'],
       ['husnu', 'Biri getirdi. Biri astı.'],
       [N, 'Kâğıdı okuyorsun. Satırlar kısa, kelimeler uzun: “Riskli yapı tespiti. Bina, deprem yönetmeliğine göre riskli bulunmuştur.”'],
       [N, '“Malikler ve kiracılar, tebliğden itibaren altmış gün içinde binayı tahliye etmekle yükümlüdür.”'],

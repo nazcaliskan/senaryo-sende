@@ -222,3 +222,22 @@ Bulunan ve düzeltilenler:
   İkinci tur: 10 bölümün tamamında uzun satırlar cümle sınırından bölündü (bir satır en çok 2 kısa cümle, ~130 harf),
   noktalı virgüller noktaya çevrildi; "yalnızca"→"sadece", "kez"→"kere", "bu kez"→"bu sefer", karar soruları "Napıyosun?";
   genç karakterlerin diyaloğunda "Sağ ol", "di mi?", "Bi dakka". Kelime sayıları korunarak 4.000 üstünde kaldı.
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrıntı: docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar".
+- 1: soğuk açılış (gece üç, ipte not, metronom). Görev `p1_ev` (daire = ara / kafe = kendi_indi ya da husnu_cagirdi / kural = Nermin’le
+  konuşma / gun = sıra / not = eski_not ya da yeni_not; ödül aras +1). a3 bölündü: a3 -> p1ara (apartman plakası: kaloriferin arkasında
+  on bir yaşına kadar boy çizgileri, vazoda kuru fesleğen, ışık zincirinde sarı mandal) -> a3b (süreli karar; varsayılan perde).
+  a7b -> p1nermin (kapı önünde Nermin Hanım ve sepetteki Paşa, kurallar yoklaması; p1_nermin_pasa / _kural / _mandal) -> a8.
+  a9c -> p1sira (iki günü sırala) -> a10.
+- 2: soğuk açılış (fırtına gecesi, dört kapı). Görev `p2_oy` (cevap = b1’de karşıya cevap / grup = sohbet / bayram = Kaptan’la konuşma /
+  karanlik = ara; ödül nermin +1). b5 bölündü: b5 (sahilin tepkileri, artık iskele) -> p2grup (“Leylak Apt. Yönetim” grubu: Nermin, Hüsnü,
+  Bayram, Deniz; grubun fotoğrafı Paşa) -> b5b (toplantı kartı burada). b6 -> p2bayram (Bayram Bey: “üç kısa ışık yaklaş demektir”;
+  p2_bayram_duduk / _isik / _oy) -> b6b. b8 süreli karar (varsayılan perde_cekti). b9 bölündü: b9 -> p2ara (karanlıkta yarım mum, üç
+  kibrit, battaniye; kibritler nemli) -> b9b.
+- 3: soğuk açılış (eski sinemada şarkı yine durur, herkes sana bakar). Görev `p3_festival` (kavanoz = kafe_kampanya / mektup = muammer_davet
+  ya da mektup_posta / nota = sıra / husnu = minibüste yardım / salon = ara; ödül deniz +1). c4b -> p3husnu (Hüsnü Efendi, kırk sandalye,
+  tahmin defteri, Deniz’in gizli rakamı; p3_husnu_kal / _sandalye / _bilmem) -> c5. c4 bölündü: c4 -> p3sira (mi, re, do, sonra yine mi)
+  -> c4c. c6 bölündü: c6 -> p3ara (gazino plakası: ikinci kalem, Bayram Bey’in düdüğü, Paşa’nın tasması) -> c6c (süreli karar; varsayılan
+  davet_yok).
+- Üç bölümde de monologlar anlatıcı vuruşlarıyla ve oyuncunun aktarılan kısa sözleriyle bölündü.
