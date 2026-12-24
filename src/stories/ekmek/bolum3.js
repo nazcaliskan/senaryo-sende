@@ -15,9 +15,31 @@ import { N } from '../_ortak.js';
 
 export const cast = {};
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar"):
+//   g3soguk soğuk açılış (taş fırın, kuyruk, beyaz araç) -> c0 · g3ara bodrumda maya ve elek bul (ara)
+//   g3kanit görevlilere Ucu'nun ısırmadığını göster (kanıt) · c4c süreli karar (varsayılan: götürsünler)
+//   g3doruk köşede Doruk (uzun konuşma). Yeni bayraklar (sonraki bölümler kullanmaz): g3_doruk_video / g3_doruk_pamuk / g3_doruk_cay
 export const bolum3 = {
-  start: 'c0',
+  start: 'g3soguk',
+  onceki: [
+    ['Tramvayda yedi yaşında bir çocuk seni tanıdı. Kırk telefon kalktı.'],
+    ['Necdet Bey yatağının üstünden bir reklam teklif etti: “Ucunu da yedin mi? Uykunu yeme.”'],
+    ['İskelede Tuna Ergin diye biri siyah bir kartvizit uzattı. Arkasında: Maslak, kat on dört.'],
+    ['Gece Gamze yazdı: fırının önünde kuyruk var. Biri fırını adıyla birlikte satın almak istiyor.']],
+  gorevler: [
+    { id: 'e3_firin', ad: 'Fırını ayakta tut', alt: 'Sabah dörtte bir kuyruk, bir taş fırın, bir belediye aracı. Fırın bugün batmasın.',
+      adimlar: [{ id: 'maya', ad: 'Usta’nın mayasını bul' }, { id: 'ekmek', ad: 'Ekmeği bölme' }, { id: 'ucu', ad: 'Ucu’yu savun' }, { id: 'gamze', ad: 'Gamze’nin yanında ol' }], gerek: 3,
+      odul: { guven: { gamze: +1 }, not: 'Gamze sana daha çok yakın · sezon ipucu: şikâyet Maslak’tan gelmiş. Kat on dört kimin?' } },
+    { id: 'e3_yan', ad: 'Köşede bir çay', yan: true, alt: 'Doruk kuyruğu bırakıp sana geldi.',
+      adimlar: [{ id: 'cay', ad: 'Doruk’a çay sözü ver' }],
+      odul: { not: 'Bir çay sözü verdin. Doruk sözleri not alır.' } }],
   nodes: {
+    g3soguk: { set: 'mahzen', mood: 'yangin', soguk: true, lines: [
+      [N, 'Kızıl ağızlı bir taş fırın. Uzun bir kürek altı somunu birden içeri sürüyor. Bir kıvılcım uçuyor, tonozlu tavana kadar.'],
+      [N, 'Yukarıda, kepengin ardında yetmiş kişi bir ağızdan bağırıyor. Ne bağırdıklarını biliyorsun. Senin cümlen.'],
+      [N, 'Sokağın köşesinde beyaz bir araç bekliyor. Yanında belediye arması. Arkasındaki kafes boş. Henüz.'],
+      [N, 'Saat dört buçuk. Alarm çalıyor.']],
+      next: 'c0' },
     c0: { set: 'apartman', mood: 'gece', bolum: 'Bölüm 3 · Kuyruk', on: [], lines: [
       [N, 'Sabah dört buçuk. Merdiven boşluğu karanlık. Otomatik ışık seni beklemiyor, hep geç yanar.'],
       [N, 'Ayakkabılarını elinde taşıyorsun. Annenin notu hâlâ kapıda: “Sessiz kalk.” Sessiz kalkıyorsun. Kapı gıcırdıyor. Her zaman gıcırdar.'],
@@ -41,7 +63,27 @@ export const bolum3 = {
       [N, 'Merdiven aşağı iniyor. Taş basamaklar, ortaları çukurlaşmış. Kırk beş yıllık ayak. Aşağıda sıcak bir hava yüzüne çarpıyor.'],
       ['hamdi', 'Geldin demek. Ekmeğin ucunu yiyen geldi. Ben de sabah dörtten beri ucunu yiyecek ekmek yapıyorum.'],
       [N, 'Bodrum. Tonozlu tavan, kireçli duvarlar. Ortada taş fırın. Ağzı kızıl, içi beyaz bir ateş. Duvarda kürekler. Uzun, tahta, uçları yanık.'],
-      [N, 'Bir hamur makinesi dönüyor. Eski, yeşile boyanmış, bir köşesinde “Made in Italy 1981” yazıyor. Her dönüşte bir kere öksürüyor.'],
+      [N, 'Bir hamur makinesi dönüyor. Eski, yeşile boyanmış, bir köşesinde “Made in Italy 1981” yazıyor. Her dönüşte bir kere öksürüyor.']],
+      next: 'g3ara' },
+
+    // Mini oyun (ara): Hamdi Usta bir şey istiyor. Bodrumda maya ve elek bul.
+    g3ara: { set: 'mahzen', mood: 'yangin', on: ['hamdi'], lines: [
+      ['hamdi', 'Madem geldin, boş durma. Bana ekşi mayayı getir. Bir de eleği. İkisi de burada. Bulamazsan bulmamışsındır.']],
+      ipucu: 'Kırk beş yıllık bir bodrumda her şeyin bir yeri var. En kıymetlisi en yükseğe konur.',
+      oyun: { tur: 'ara', soru: 'Hamdi Usta ekşi mayayla eleği istiyor. Bodrumda bul.', gerek: 2, hak: 3,
+        noktalar: [
+          { x: 24, y: 26, ad: 'Üst raf', t: 'En üst rafta bir cam kavanoz. Kırk beş yıllık ekşi maya. Etiketinde silik bir el yazısı: “Dokunma. Saniye.”' },
+          { x: 72, y: 50, ad: 'Çivi', t: 'Duvardaki çivide bir elek. Kenarı tel tel tamir edilmiş. Kırk beş yıl elemiş, hâlâ eliyor.' },
+          { x: 48, y: 40, ad: 'Eski fotoğraf', t: 'Solmuş bir fotoğraf: genç Hamdi Usta, yanında başörtülü bir kadın, fırının kapısında. Arkasında: “Saniye’yle, 1979.”' },
+          { x: 16, y: 64, ad: 'Hamur makinesi', bos: true, t: 'Dönüyor, öksürüyor. “Made in Italy 1981.” Sana bir şey demiyor. Hamdi Usta’ya da demez.' },
+          { x: 86, y: 70, ad: 'Kürekler', bos: true, t: 'Uzun, ağır kürekler. Birine dokunuyorsun. Hamdi Usta arkandan: “O benim.” Hepsi onun.' },
+          { x: 50, y: 74, ad: 'Fırının ağzı', bos: true, t: 'Sıcaklık yüzüne çarpıyor. Kaşların yanacak gibi. Geri çekiliyorsun. Hamdi Usta gülüyor, ilk defa.' }],
+        sonucMetni: { tamam: 'Hamdi Usta kavanozu iki eliyle alıyor. Etikete bakmıyor. Bakmasına gerek yok.', eksik: 'Hamdi Usta kendisi alıyor. “Bulamazsan bulmamışsındır” diyor. Kızmıyor. Not alıyor.' } },
+      choices: [
+        { t: 'Usta’nın mayasını ve eleğini buldun.', to: 'c2c', sonuc: 'tamam', adim: 'e3_firin.maya' },
+        { t: 'Bodrumda kayboldun. Usta kendisi aldı.', to: 'c2c' }] },
+
+    c2c: { set: 'mahzen', mood: 'yangin', on: ['hamdi', 'gamze'], lines: [
       ['hamdi', 'Ben günde altı yüz ekmek yaparım. Altı yüz. Kırk beş yıl. Mahalleye yeter. Dün öğleden sonra bin dört yüz sattık. Akşam üstü un bitti.'],
       ['gamze', 'Bugün üç bin istiyorlar. Telefonla bile sipariş veren var. Biri Ankara’dan aradı. Ankara’ya ekmek mi göndereyim?'],
       ['hamdi', 'Ekmek gönderilmez. Ekmek alınır. Gelen alır.'],
@@ -78,8 +120,8 @@ export const bolum3 = {
       ipucu: 'Bir kuyruk, bir ilke, bir kira. Ne sattığınız, bu fırının adının bir gün neye dönüşeceğini belirler.',
       choices: [
         { t: '“Uçları ayrı satalım. Kalanını ekmek kadayıfı yaparız, hiçbir şey çöpe gitmez.”', to: 'c3b', set: 'uc_fikir', guven: { gamze: +1, hamdi: -1 } },
-        { t: '“Torbaları imzalarım. Ekmek bütün kalır, torba benden.”', to: 'c3b', set: 'imza_torba' },
-        { t: '“Herkes bir ekmek. Bütün. Kişi başı bir. Usta haklı.”', to: 'c3b', set: 'kural_bir', guven: { hamdi: +1 } }] },
+        { t: '“Torbaları imzalarım. Ekmek bütün kalır, torba benden.”', to: 'c3b', set: 'imza_torba', adim: 'e3_firin.ekmek' },
+        { t: '“Herkes bir ekmek. Bütün. Kişi başı bir. Usta haklı.”', to: 'c3b', set: 'kural_bir', guven: { hamdi: +1 }, adim: 'e3_firin.ekmek' }] },
 
     c3b: { set: 'kafe', mood: 'safak', on: ['gamze', 'hamdi'], lines: [
       [N, 'Gamze bıçağı alıyor. Ekmeğin ucunu kesiyor, kâğıda sarıyor, bir kurdeleyle bağlıyor. “Uç: on beş lira” yazıyor bir kartona. Kuyruk çığlık atıyor.', 'uc_fikir'],
@@ -110,12 +152,32 @@ export const bolum3 = {
       [N, 'Ucu fırının önünde, kuyruğun ortasında, bir çocuğun elinden simit yiyor. Çocuk gülüyor. Kimse ısırılmamış. Ucu dün bile kimseyi ısırmamış, bir ekmeği almış, o kadar.'],
       ['gamze', 'Isırmış mı? Kimi? Bu köpek dört yıldır bu kapıda yatıyor. Babam ona her sabah bir sıcak verir, kenardan. Isırsaydı babamı ısırırdı.'],
       [N, 'Görevli kâğıda bakıyor. “Şikâyetçi adını vermemiş. Telefonla gelmiş. Numara Sarıyer santralinden… yok, Maslak. Ayazağa.”'],
-      [N, '“Kurallar böyle” diyor öbürü. “Şikâyet varsa alırız, gözlem yaparız, bir hafta barınakta kalır. Sonra yerine bırakırız. Ya da sahiplenen olursa veririz.”'],
+      [N, '“Kurallar böyle” diyor öbürü. “Şikâyet varsa alırız, gözlem yaparız, bir hafta barınakta kalır. Sonra yerine bırakırız. Ya da sahiplenen olursa veririz.”']],
+      next: 'g3kanit' },
+
+    // Mini oyun (kanıt): görevlilere Ucu'nun kimseyi ısırmadığını göster. (Kafese girip girmeyeceğine sonra sen karar verirsin.)
+    g3kanit: { set: 'sokak', mood: 'safak', on: ['gamze'], lines: [
+      [N, 'Görevlilerden biri kâğıdı katlıyor. “Bir kanıtınız varsa” diyor, yorgun. “Sabahın beşi. Ben de bir şey görmek isterim.”']],
+      ipucu: 'Görevli bir köpeğin iyi olduğunu kendi gözüyle görmek ister. Ona göster.',
+      oyun: { tur: 'kanit', soru: 'Görevliye Ucu’nun kimseyi ısırmadığını göster.',
+        esyalar: [
+          { id: 'cocuk', ad: 'Simit yiyen çocuk', t: 'Kuyruğun ortasında, bir çocuğun elinden simit yiyor. Çocuk gülüyor.', sonuc: 'dogru', tepki: 'Görevli çocuğa bakıyor. Çocuk simidin ikinci yarısını Ucu’ya veriyor. Ucu kibarca alıyor. Görevli kâğıdına yazıyor: “Isırma gözlenmedi.”' },
+          { id: 'video', ad: 'İskele videosu', t: 'Dört milyon izlenme. Köpek ekmeği alıyor. Kimseyi ısırmıyor.', sonuc: 'dogru', tepki: 'Görevli videoyu izliyor, sonra bir daha. Gülmemeye çalışıyor, başaramıyor. Arkadaşına dönüyor: “Bu köpek mi ısırmış?”' },
+          { id: 'kupe', ad: 'Sarı küpe: 3417', t: 'Belediyenin küpesi. Aşıları yapılmış demek.', sonuc: 'yanlis', tepki: 'Görevli: “Küpe zaten bizim. Bizim küpe bizim kâğıdı yenemez.”' },
+          { id: 'kagit', ad: 'Boynundaki kâğıt', t: 'Kurşun kalemle: “Adı Ucu.” Şükran Teyze’nin yazısı.', sonuc: 'komik', tepki: 'Görevli kâğıdı okuyor. “Ucu” diyor. “Şu ucunu da yedim’deki mi?” Kuyruk bir ağızdan: “EVEEET!”' }],
+        sonucMetni: { dogru: 'Görevli kâğıdına bir satır ekliyor. Kural yine kural. Ama kâğıtta artık bir yalan eksik.', yanlis: 'Görevli omuz silkiyor. “Kural böyle.” Ucu kafese bakmaya devam ediyor.', komik: 'Kuyruk gülüyor, görevli gülüyor, Ucu kuyruğunu sallıyor. Kafes hâlâ orada ama kimse ona bakmıyor.' } },
+      choices: [
+        { t: 'Görevliye Ucu’nun kimseyi ısırmadığını gösterdin.', to: 'c4c', sonuc: 'dogru', adim: 'e3_firin.ucu' },
+        { t: 'Kuyruğu güldürdün. Kafes hâlâ orada.', to: 'c4c', sonuc: 'komik' },
+        { t: 'Gösterdiğin şey işe yaramadı.', to: 'c4c' }] },
+
+    c4c: { set: 'sokak', mood: 'safak', on: ['gamze'], lines: [
       [N, 'Ucu başını kaldırıyor. Kafese bakıyor. Sana bakıyor. Kulağındaki sarı küpe sallanıyor. Üç bin dört yüz on yedi. Ne yapacaksın?']],
       ipucu: 'Bir kafes, bir isimsiz şikâyet, bir sarı küpe. Ne yaptığın, bu köpeğin bir hafta sonra kimin elinde olacağını belirler.',
+      sure: 10,
       choices: [
         { t: 'Ucu’yu yan kapıdan fırının bodrumuna sok. “Burada köpek yok.”', to: 'c4b', set: 'ucu_sakla', guven: { hamdi: +1 } },
-        { t: 'Bırak götürsünler. Kurallar kurallar. Barınağın adresini al.', to: 'c4b', set: 'ucu_git' },
+        { t: 'Bırak götürsünler. Kurallar kurallar. Barınağın adresini al.', to: 'c4b', set: 'ucu_git', varsayilan: true },
         { t: '“O benim köpeğim. Bende yatıyor. Sahibiyim.”', to: 'c4b', set: 'ucu_sahip', guven: { anne: -1 } }] },
 
     c4b: { set: 'sokak', mood: 'safak', on: ['gamze'], lines: [
@@ -128,6 +190,35 @@ export const bolum3 = {
       [N, 'Formun üstünde bir not, görevlinin kurşun kalemi: “Aynı köpeğe ikinci başvuru.” İlki kimin? Görevli omuz silkiyor. “Bir şirket. Maslak’tan.”', 'ucu_sahip'],
       [N, 'Araç gidiyor. Kuyruk sakinleşiyor. Gamze kolunu bir an koluna değdiriyor. Sonra çekiyor. Tezgâh bekliyor.'],
       [N, 'Maslak. Ayazağa. Bu kelimeyi bir yerde gördün. Siyah bir kartvizitin arkasında. Kat on dört.']],
+      next: 'g3doruk' },
+
+    // Köşede Doruk: uzun, karşılıklı konuşma.
+    g3doruk: { set: 'sokak', mood: 'safak', on: ['doruk'], lines: [
+      [N, 'Araç köşeyi dönüp kayboluyor. Doruk yanına geliyor, Pamuk koltuğunun altında, kapalı. Bugün mikrofon dinleniyor.'],
+      ['doruk', 'Bunu çekmedim. Görevlileri. Ucu’yu. Çekebilirdim. Yorumlar “Doruk nerede” diye yanıyor. Doruk burada. Ama çekmiyor.'],
+      ['doruk', 'Babam vapurda çaycıydı, otuz yıl. Bir gün dedi ki, oğlum, herkes denize bakar, sen insanlara bak. Ben de mikrofon aldım.'],
+      [N, 'Doruk Pamuk’u okşuyor. Mikrofon bir kedi yavrusu gibi duruyor koltuğunun altında. Tüyleri sabah nemiyle kabarmış.'],
+      ['doruk', 'Ama bu dik video beni yiyor. Benim videom değil. Benim kadrajım değil. Biri bizim sabahımızı çalmış ve kimse sormuyor kim.'],
+      ['doruk', 'Bir de... şey. Yüzünde un var. Burnunda. Söyleyeyim dedim. Gamze söylemez, onun kaşında da var.'],
+      [N, 'Burnunu siliyorsun. Un burnundan yanağına geçiyor. Doruk gülüyor. Sabahın beşinde, kuyruğun dibinde, ilk defa rahat gülüyor.'],
+      ['doruk', 'Neyse. Ben kuyruğa döneyim. Annemler kuyruktaymış bu arada. Annem değil yani. Bütün anneler.']],
+      tepki: [
+        { satir: 2, secenekler: [{ t: 'Baban haklıymış.', y: 1, ifade: 'gulumse', cevap: 'Haklıydı. Haklı olduğunu hiç bilmedi. Çay koymaktan vakti olmadı.' }, { t: '(sessizce dinle)', y: 0 }, { t: 'Denize de bak ama.', y: 0, ifade: 'saskin', cevap: 'Bakıyorum. Deniz de bana bakıyor. Ama mikrofon tutmuyor.' }] },
+        { satir: 5, secenekler: [{ t: 'Neden söylemez?', y: 1, ifade: 'utangac', cevap: 'Çünkü un ona yakışıyor. Bunu da söylemem.' }, { t: '(burnunu sil)', y: 0 }, { t: 'Söylemeseydin.', y: -1, ifade: 'kizgin', cevap: 'Söyleyecektim. Kurgusuz yayın.' }] }],
+      ipucu: 'Doruk sana bir şey sormadı. Ama bir şey bekliyor. Belki bir soru, belki bir çay.',
+      choices: [
+        { t: '“Dik videoyu sen çekmedin. Biliyorum.”', to: 'g3doruk2', set: 'g3_doruk_video', guven: { doruk: +1 } },
+        { t: '“Pamuk’u bir kere de ben tutayım.”', to: 'g3doruk2', set: 'g3_doruk_pamuk' },
+        { t: '“Kuyruk dağılınca bir çay? Vapurda değil. Kara üstünde.”', to: 'g3doruk2', set: 'g3_doruk_cay', adim: 'e3_yan.cay' }] },
+
+    g3doruk2: { set: 'sokak', mood: 'safak', on: ['doruk'], lines: [
+      ['doruk', 'Biliyor musun? Bunu bana kimse demedi. Herkes “sen mi yükledin” diyor. Sen ilk “sen yüklemedin” diyensin.', 'g3_doruk_video'],
+      [N, 'Doruk bir şey daha diyecek gibi oluyor, demiyor. Pamuk’u öbür koltuğunun altına geçiriyor. Elleri bir şey yapmak istiyor.', 'g3_doruk_video'],
+      ['doruk', 'Pamuk’u kimseye vermem. Berk’e bile vermem. Al. Ama tüylerini okşa, sıkma. Mikrofon da hamur gibidir. Hamdi Usta’dan öğrendim, beş dakika önce.', 'g3_doruk_pamuk'],
+      [N, 'Pamuk elinde. Hafif, sıcak, tüylü. Ağzına götürüp “Hayatta en büyük pişmanlığınız?” diye soruyorsun. Doruk “sus, uğursuzluk” diyor ama gülüyor.', 'g3_doruk_pamuk'],
+      ['doruk', 'Kara üstünde. Tamam. Vapurda kimse kimseyi tanımaz demiştim, yalan çıktı. Karada belki tutar.', 'g3_doruk_cay'],
+      [N, 'Doruk telefonuna bir şey yazıyor. Görmek istemiyorsun ama görüyorsun: “Çay. Kara. Ekmek.”', 'g3_doruk_cay'],
+      [N, 'Kuyruktan biri Doruk’a sesleniyor. Doruk koşarken bir kere dönüyor, el sallıyor. Pamuk havada bir an daha görünüyor.']],
       next: 'c5' },
 
     c5: { set: 'kafe', on: ['gamze', 'hamdi'], lines: [
@@ -142,8 +233,8 @@ export const bolum3 = {
       [N, 'Gamze’ye dönüyorsun. Sağ kaşında un. Bugün hiç silinmedi. Ne yapacaksın?']],
       ipucu: 'Bir kaşta un, bir elde dört milyonluk bir kâğıt. Ne yaptığın, bu kızın sana bir daha ne zaman bir şey anlatacağını belirler.',
       choices: [
-        { t: 'Elini uzat. Kaşındaki unu yavaşça sil. Hiçbir şey söyleme.', to: 'c5b', set: 'gamze_un', guven: { gamze: +1 } },
-        { t: '“Kaşında un var. Üç gündür. Artık marka oldu, silme.”', to: 'c5b', set: 'gamze_saka' }] },
+        { t: 'Elini uzat. Kaşındaki unu yavaşça sil. Hiçbir şey söyleme.', to: 'c5b', set: 'gamze_un', guven: { gamze: +1 }, adim: 'e3_firin.gamze' },
+        { t: '“Kaşında un var. Üç gündür. Artık marka oldu, silme.”', to: 'c5b', set: 'gamze_saka', adim: 'e3_firin.gamze' }] },
 
     c5b: { set: 'kafe', on: ['gamze', 'hamdi'], lines: [
       [N, 'Parmağın kaşına değiyor. Un kalkıyor. Gamze kıpırdamıyor. Bir saniye. İki. Sonra gözlerini kırpıyor, yüzünü çeviriyor. “Ellerin de unlu” diyor. “Daha çok sürdün.”', 'gamze_un'],

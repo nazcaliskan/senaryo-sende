@@ -15,9 +15,33 @@ import { N } from '../_ortak.js';
 
 export const cast = {};
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar"):
+//   g2soguk soğuk açılış (yataklı patron odası) -> b0 · b2 süreli karar (tramvay; varsayılan: poz ver)
+//   g2gamze Gamze'yle yazışma (sohbet) · g2ara dik video soldan çekilmiş: iskeleye bak (ara) · g2berk iskelede Berk (uzun konuşma)
+//   Yeni bayraklar (sonraki bölümler kullanmaz): g2_berk_satamam / g2_berk_anne / g2_berk_kim
 export const bolum2 = {
-  start: 'b0',
+  start: 'g2soguk',
+  onceki: [
+    ['Pazartesi sabahı annen menemene ekmek istedi. Pijamayla, sarı ördeklerle çıktın.'],
+    ['İskelede bir mikrofon sordu: “En büyük pişmanlığınız?” Sen “Ucunu da yedim” dedin. Sarı bir köpek ekmeği aldı.'],
+    ['Doruk’a izin verdin. Video yüklendi.', 'izin_ver'],
+    ['Doruk’a “yüzümü bulanıklaştır” dedin. Torba net çıktı.', 'yuz_bulanik'],
+    ['Doruk’a “sil” dedin. Ama dik bir video yine de yayıldı.', 'izin_yok'],
+    ['Gece yarısı dört milyon kişi pijamanı gördü.']],
+  gorevler: [
+    { id: 'e2_dalga', ad: 'Dalganın ilk günü', alt: 'Dört milyon kişi seni tanıyor. İşe git, dalgada boğulma.',
+      adimlar: [{ id: 'tram', ad: 'Tramvaydan sağ çık' }, { id: 'torba', ad: 'Fırının torbasını unutma' }, { id: 'gamze', ad: 'Gamze’ye moral ver' }, { id: 'aci', ad: 'Dik videonun açısını çöz' }], gerek: 3,
+      odul: { guven: { doruk: +1 }, not: 'Doruk sana biraz daha yakın · sezon ipucu: dik video soldan çekilmiş. Solda kim vardı?' } },
+    { id: 'e2_yan', ad: 'Arşivdeki kahkaha', yan: true, alt: 'On bir yıldır gülmeyen biri arşivde gülüyor.',
+      adimlar: [{ id: 'sor', ad: 'Müjgan Hanım’a neye güldüğünü sor' }],
+      odul: { not: 'Müjgan Hanım bir gün sana bir şey gösterecek. Ne olduğunu sezon bilir.' } }],
   nodes: {
+    g2soguk: { set: 'ofis', soguk: true, lines: [
+      [N, 'Bir patron odası. Masa yok. Odanın ortasında iki kişilik bir yatak, yatağın üstünde ayakkabılı bir adam.'],
+      [N, 'Elindeki tablette senin yüzün. Ördekler, köpek, ekmek. Adam tavana bakıp gülümsüyor, otuz yıldır uyumamış biri gibi.'],
+      [N, 'Bir sloganı iki eliyle havaya yazıyor. Harfleri yalnız o görüyor.'],
+      [N, 'Bu yatağın kenarına oturmak için önce bir tramvaydan sağ çıkman gerek.']],
+      next: 'b0' },
     b0: { set: 'apartman', mood: 'safak', bolum: 'Bölüm 2 · Dört Milyon Kişi Pijamamı Gördü', on: [], lines: [
       [N, 'Sabah yedi. Dört milyon altı yüz bin. Gece yatarken dört milyondu. Uyurken altı yüz bin kişi daha seni izlemiş.'],
       [N, 'Kapıyı açıyorsun. Köpek hâlâ paspasta. Başını kaldırıyor, bir kere esniyor, kuyruğunu iki kere vuruyor. Günaydın der gibi.'],
@@ -49,10 +73,11 @@ export const bolum2 = {
       [N, 'Çocuk annesinin koluna dokunuyor. Fısıltıyla değil, bütün vagonun duyacağı sesle: “Anne! Ucunu da yedim! Ucunu da yedim bu!”'],
       [N, 'Vagon dönüyor. Kırk kişi. Kırk telefon kalkıyor. Tramvay Beyazıt’ta duruyor, kapılar açılmıyor. Ne yapacaksın?']],
       ipucu: 'Kırk kamera ve yedi yaşında bir çocuk. Ne yaptığın, internetin ikinci gününde seni nasıl hatırlayacağını belirler.',
+      sure: 9,
       choices: [
-        { t: 'Çocuğun yanına eğil. Bir fotoğraf. Gülümse.', to: 'b2b', set: 'tram_poz' },
+        { t: 'Çocuğun yanına eğil. Bir fotoğraf. Gülümse.', to: 'b2b', set: 'tram_poz', adim: 'e2_dalga.tram', varsayilan: true },
         { t: 'Gözlüğü indir, dönüp kapıya yürü. Kaç.', to: 'b2b', set: 'tram_kac' },
-        { t: 'Çocuğa dön. Ciddi bir yüzle: “Ucunu da yedim.”', to: 'b2b', set: 'tram_soyle' }] },
+        { t: 'Çocuğa dön. Ciddi bir yüzle: “Ucunu da yedim.”', to: 'b2b', set: 'tram_soyle', adim: 'e2_dalga.tram' }] },
 
     b2b: { set: 'sokak', on: [], lines: [
       [N, 'Çocuğun yanına eğiliyorsun. Annesi çekiyor. Çocuk iki parmağını kaldırıyor, sen de kaldırıyorsun. Kırk telefon da çekiyor.', 'tram_poz'],
@@ -62,7 +87,34 @@ export const bolum2 = {
       [N, 'Çocuğa dönüyorsun. Gözlüğü indiriyorsun. Bir duraklama. “Ucunu da yedim.” Çocuk çığlık atıyor. Vagon alkışlıyor.', 'tram_soyle'],
       [N, 'Kırk telefonun on biri bu anı yüklüyor. Akşama “Tramvayda canlı performans” diye bir video dolaşacak. Şimdi bilmiyorsun.', 'tram_soyle'],
       [N, 'Merter Tekstil Merkezi. İniyorsun. Telefonunda dört milyon dokuz yüz bin. Bir de Gamze’den bir mesaj, saat altı otuzda: “Kapıda kuyruk var. Sabah altı buçuk. Kuyruk.”']],
-      next: 'b3' },
+      next: 'g2gamze' },
+
+    // Mini oyun (sohbet): Gamze kuyruktan yazıyor.
+    g2gamze: { set: 'sokak', lines: [
+      [N, 'Merter’in kaldırımında duruyorsun. Gamze yazmaya devam ediyor. Gamze’nin mesajları un gibi: küçük, beyaz, her yere yapışıyor.']],
+      ipucu: 'Gamze moral istemez. Ama bir cümle bekler.',
+      oyun: { tur: 'sohbet', kim: 'gamze', soru: 'Gamze fırından yazıyor.', akis: [
+        ['gamze', 'babam kuyruğa çay dağıtıyor. kimseden para almadan'],
+        ['gamze', 'bir kadın “ucu nerede” diye sordu. hangi ucu? ekmeğin ucu mu köpeğin adı mı'],
+        { secenek: [
+          { t: 'İkisi de bence.', y: 1, cevap: [['gamze', 'şükran teyze köpeğe ucu demiş. bütün mahalle duymuş. adı kaldı']] },
+          { t: 'Kuyruk bitince yaz bana.', y: 0, cevap: [['gamze', 'bitmiyor ki. biri gidiyor iki kişi geliyor']] },
+          { t: 'Kusura bakma. Başınıza iş açtım.', y: 0, cevap: [['gamze', 'iş açtın. ama iki yüz somun sattık. öğlene kadar']] }] },
+        ['gamze', 'babam bir şey diyor, aynen yazıyorum'],
+        ['gamze', '“o çocuğa söyle, ucu yolda yenir ama kuyruk yolda beklenmez”'],
+        ['gamze', 'ne demek bilmiyorum. babam da bilmiyor bence'],
+        { secenek: [
+          { t: 'Hamdi Usta’ya selam söyle. Akşam uğrarım.', y: 1, cevap: [['gamze', 'söylerim. o selam söylemez ama gülümser. aynı şey']] },
+          { t: 'Takım giydim, kimse tanımıyor.', y: 0, cevap: [['gamze', 'takımla mı? fotoğraf at'], ['gamze', 'yok atma'], ['gamze', 'at']] },
+          { t: 'Usta’ya söyle, felsefeyi bıraksın.', y: -1, cevap: [['gamze', 'söyledim. “felsefe değil gözlem” dedi. kırk beş yıllık']] }] },
+        ['gamze', 'kaşımda un var di mi. herkes bakıyor'],
+        { secenek: [
+          { t: 'Var. Sol kaşında. Silme.', y: 1, cevap: [['gamze', 'sağ kaşımdaymış. sen de bilmiyosun'], ['gamze', 'ama silmedim']] },
+          { t: 'Bilmiyorum, görmedim ki.', y: 0, cevap: [['gamze', 'iyi. bilmemek de bir cevap']] }] }],
+        sonucMetni: { iyi: 'Gamze bir ekmek fotoğrafı atıyor. Ucu kopuk. Altında: “Senin için ayırdım.”', orta: 'Gamze “kuyruk” yazıp çevrimdışı oluyor. Kuyruk da çevrimdışı olmuyor.', kotu: 'Gamze “tamam” yazıyor. Fırında “tamam” tepsiyi fırından çıkarmak demek. Konuşmayı da.' } },
+      choices: [
+        { t: 'Gamze’yle yazıştın. Bir ekmek senin için ayrıldı.', to: 'b3', sonuc: 'iyi', guven: { gamze: +1 }, adim: 'e2_dalga.gamze' },
+        { t: 'Gamze’yle kısaca yazıştın.', to: 'b3' }] },
 
     b3: { set: 'ofis', on: ['mujgan'], lines: [
       [N, 'Uykum Yatak. Merter. Beş katlı bir bina. Girişte bir yatak vitrini, yatağın üstünde bir manken uyuyor. Mankenin yüzünde huzur var, senin yok.'],
@@ -99,7 +151,7 @@ export const bolum2 = {
       ipucu: 'Bir patron, bir yatak, bir slogan. Ne cevap verdiğin, iş yerinde kim olacağını ve kimin sana bundan sonra nasıl bakacağını belirler.',
       choices: [
         { t: '“Tamam. Çekelim.”', to: 'b5', set: 'reklam_evet', guven: { mujgan: -1 } },
-        { t: '“Bir şartla: fırının yeşil torbası da reklamda olsun. Hamdi Usta’ya da ücret.”', to: 'b5', set: ['reklam_evet', 'reklam_pazarlik'], guven: { hamdi: +1 } },
+        { t: '“Bir şartla: fırının yeşil torbası da reklamda olsun. Hamdi Usta’ya da ücret.”', to: 'b5', set: ['reklam_evet', 'reklam_pazarlik'], guven: { hamdi: +1 }, adim: 'e2_dalga.torba' },
         { t: '“Hayır. Ben muhasebeciyim. Yüzüm satılık değil.”', to: 'b5', set: 'reklam_hayir', guven: { mujgan: +1 } }] },
 
     b5: { set: 'ofis', mood: 'gergin', on: ['necdet'], lines: [
@@ -132,7 +184,7 @@ export const bolum2 = {
       [N, 'Rafların arasında ikiniz kalıyorsunuz. Toz havada asılı. Müjgan Hanım çıkmak için senin önünden geçmek zorunda. Geçmiyor. Bekliyor.']],
       ipucu: 'On bir yıldır gülmeyen birini gülerken gördün. Ne yaptığın, o kişinin bir gün sana ne göstereceğini belirler.',
       choices: [
-        { t: '“Neye güldünüz, Müjgan Hanım?”', to: 'b6b', set: 'mujgan_sor' },
+        { t: '“Neye güldünüz, Müjgan Hanım?”', to: 'b6b', set: 'mujgan_sor', adim: 'e2_yan.sor' },
         { t: 'Hiçbir şey sorma. Kenara çekil, geçmesine izin ver.', to: 'b6b', set: 'mujgan_gec', guven: { mujgan: +1 } }] },
 
     b6b: { set: 'ofis', on: ['mujgan'], lines: [
@@ -168,6 +220,54 @@ export const bolum2 = {
       ['doruk', 'Sabahın sekizinde iskele dolu ama kimse durup bizi çekmiyordu. Biz kimiz ki?'],
       ['berk', 'Artık biriz işte.'],
       [N, 'Berk kalkıp çay almaya gidiyor. Üç çay. Sana da. Ama kendi bardağını uzakta içiyor.']],
+      next: 'g2ara' },
+
+    // Mini oyun (ara): Berk çay almaya gitmişken iskeleye bak. Dik video soldan çekilmiş: solda ne var?
+    g2ara: { set: 'iskele', on: ['doruk'], lines: [
+      ['doruk', 'Bak. Videoyu durdurdum. Sen, köpek, ben. Soldan çekilmiş. Tam bu açıdan. Sabah sekizde burada kim vardı?'],
+      [N, 'Doruk telefonunu sana tutuyor. Kadraj soldan, alçaktan. Dönüp sola bakıyorsun. İskelenin sol tarafı akşamın ışığında.']],
+      ipucu: 'Bir video bir yerden çekilir. O yere bakan, çekeni görür.',
+      oyun: { tur: 'ara', soru: 'Dik video soldan, alçaktan çekilmiş. İskelenin soluna bak.', gerek: 2, hak: 3,
+        noktalar: [
+          { x: 22, y: 58, ad: 'Bank', t: 'Alçak bir bank. Buradan bakınca kadraj tutuyor: sen, köpek, Doruk. Videodaki açı bu. Sabah bu bankta kim oturuyordu?' },
+          { x: 46, y: 34, ad: 'Çay ocağı', t: 'Çaycı: “Sabah sekizde burada sizin ekipten başka kimse yoktu. Bir de iki kedi.” Kediler telefon tutmaz.' },
+          { x: 70, y: 66, ad: 'Rıhtım babası', t: 'Paslı bir halat babası. Üstünde kablolu bir kulaklığın plastik ucu takılı kalmış, kopmuş. Kim kopardı bunu?' },
+          { x: 84, y: 30, ad: 'Simit büfesi', bos: true, t: 'Büfeden iskele görünmüyor. Büfeci de görmüyor, sadece simit görüyor.' },
+          { x: 12, y: 30, ad: 'Vapur turnikesi', bos: true, t: 'Turnikeden geçen herkes telefona bakıyor. Kimse kimseyi çekmiyor. Herkes kendini çekiyor.' },
+          { x: 58, y: 76, ad: 'Martılar', bos: true, t: 'Bir martı sana bakıyor. Martılar her şeyi görür. Ama ifade vermez.' }],
+        sonucMetni: { tamam: 'Alçak bir bank, kimsenin olmadığı bir sabah, kopmuş bir kulaklık ucu. Bir şey birleşiyor ama henüz adı yok.', eksik: 'Berk çaylarla dönüyor. Açıya bakmayı bırakıyorsun. Berk de bir an bankaya bakıyor.' } },
+      choices: [
+        { t: 'Videonun açısını buldun: alçak bir bank.', to: 'g2berk', sonuc: 'tamam', adim: 'e2_dalga.aci' },
+        { t: 'Açıyı bulamadın.', to: 'g2berk' }] },
+
+    // İskelede Berk: uzun, karşılıklı konuşma. Berk bir şey saklıyor (kanon: 4. ve 7. bölüm).
+    g2berk: { set: 'iskele', on: ['berk'], lines: [
+      [N, 'Berk üç çayla dönüyor. Birini sana uzatıyor. Doruk telefonla bir markayla konuşmaya uzaklaşıyor, Pamuk’u sallayarak.'],
+      ['berk', 'Abi, abla, şey. Sen bu videodan para kazanacak mısın?'],
+      [N, 'Berk soruyu çay bardağına sormuş gibi. Gözü bardakta.'],
+      ['berk', 'Yani herkes kazanıyor gibi. Çiğ köfteci, deterjan, belediye. Sen yüzsün. Yüz kazanır.'],
+      [N, 'Kablolu kulaklığı boynunda. Kablo cebine, telefona gidiyor. Telefonun ekranı aşağı dönük.'],
+      ['berk', 'Benim annem Bağcılar’da. Dikiş atölyesinde. Gözleri bozuldu. Ben üç yıldır Doruk’la geziyorum, adım bir kere yazılmadı.'],
+      ['berk', '“Kamera: Berk.” İki kelime. Doruk “yazarım” diyor. Üç yıldır yazıyor yani. Kafasında.'],
+      [N, 'Berk gülüyor ama gülüşü kısa kesiliyor. Bir vapur düdüğü onun yerine uzatıyor.'],
+      ['berk', 'Bir şey sorayım. Biri sana çok para teklif etse. Senin olmayan bir şey için. Alır mısın?']],
+      tepki: [
+        { satir: 3, secenekler: [{ t: 'Kazanmayacağım.', y: 0, cevap: 'Kazan. Kazanmazsan başkası kazanır. Hep öyle.' }, { t: '(çayını iç)', y: 0 }, { t: 'Sana ne?', y: -1, ifade: 'utangac', cevap: 'Haklısın. Bana ne. Pardon.' }] },
+        { satir: 6, secenekler: [{ t: 'Yazmalı.', y: 1, ifade: 'gulumse', cevap: 'Değil mi? İki kelime. Üç yıl.' }, { t: '(başını salla)', y: 0 }, { t: 'Sen de yaz kendin.', y: -1, ifade: 'saskin', cevap: 'Kanal onun. Ben yazarsam hırsızlık olur.' }] }],
+      ipucu: 'Berk’in sorusu bir varsayım gibi duruyor. Varsayımlar bazen itiraf provasıdır.',
+      choices: [
+        { t: '“Benim olmayan bir şeyi satamam ki.”', to: 'g2berk2', set: 'g2_berk_satamam' },
+        { t: '“Annen için mi soruyorsun?”', to: 'g2berk2', set: 'g2_berk_anne' },
+        { t: '“Kim teklif etti Berk?”', to: 'g2berk2', set: 'g2_berk_kim' }] },
+
+    g2berk2: { set: 'iskele', on: ['berk'], lines: [
+      ['berk', 'Doğru. Doğru. Ben de öyle düşünüyorum. Yani düşünürdüm.', 'g2_berk_satamam'],
+      [N, 'Berk çayını bir dikişte bitiriyor. Sıcak. Yüzünü buruşturmuyor bile.', 'g2_berk_satamam'],
+      ['berk', 'Herkes annesi için yapar. Ama herkes de “annem için” der. Ben demiyorum. Ben sadece soruyorum.', 'g2_berk_anne'],
+      [N, 'Sadece soruyor. Elleri sadece cebinde. Gözü sadece suda.', 'g2_berk_anne'],
+      ['berk', 'Kimse. Kimse! Varsayım. Doruk varsayım yapar ya hep, ondan bulaştı.', 'g2_berk_kim'],
+      [N, 'Kimse. Berk “kimse”yi iki kere söylüyor. Bir kere söylenen kimse kimsedir. İki kere söylenen biridir.', 'g2_berk_kim'],
+      [N, 'Doruk telefonu kapatıp geri geliyor. “Kargo şirketi” diyor, “kargoyu köpek getirsin istiyorlar.” Berk gülüyor. Bu sefer gülüşü yetişiyor.']],
       next: 'b8' },
 
     b8: { set: 'iskele', mood: 'gece', on: ['doruk', 'tuna'], lines: [

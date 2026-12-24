@@ -14,10 +14,22 @@ import { N } from '../_ortak.js';
 
 export const cast = {};
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar"):
+//   a0 soğuk açılış oldu (soguk: true; bölüm kartı a1'e taşındı) · g1ara pijamayla çarşıda saklan (ara)
+//   a5 ve a8b süreli karar (varsayılan: ekmeği ver / köpeği bırak) · g1gamze kapıda Gamze (uzun konuşma)
+//   g1mujgan Müjgan Hanım'la yazışma (sohbet) · g1sira annene sabahı sırayla anlat (sıra) · g1bonus görev ödülü
+//   Yeni bayraklar (sonraki bölümler kullanmaz): g1_gamze_kira / g1_gamze_mimar / g1_gamze_yesil
 export const bolum1 = {
   start: 'a0',
+  gorevler: [
+    { id: 'e1_ekmek', ad: 'Sadece ekmek al', alt: 'Annen iki sıcak ekmek istedi. Basit bir iş. Değil mi?',
+      adimlar: [{ id: 'gizli', ad: 'Pijamayla çarşıda görünme' }, { id: 'iyilik', ad: 'Son sıcak ekmeği paylaş' }, { id: 'mujgan', ad: 'Müjgan Hanım’ı yatıştır' }, { id: 'anne', ad: 'Annene sabahı sırayla anlat' }], gerek: 3,
+      odul: { guven: { hamdi: +1 }, not: 'Hamdi Usta sana daha çok güveniyor · bonus sahne: gece yarısı mutfak' } },
+    { id: 'e1_yan', ad: 'Sarı köpek', yan: true, alt: 'Fırının önünde yatan sarı köpek seni gözüne kestirdi.',
+      adimlar: [{ id: 'birak', ad: 'Köpeğe ekmeği bırak' }],
+      odul: { not: 'Bir köpek seni unutmayacak. Köpekler unutmaz.' } }],
   nodes: {
-    a0: { set: 'ev', mood: 'gece', bolum: 'Bölüm 1 · Ucunu da Yedim', on: ['anne'], lines: [
+    a0: { set: 'ev', mood: 'gece', soguk: true, on: ['anne'], lines: [
       [N, 'Saat dokuz kırk. Gece. Telefonun durmadan titriyor. Komodinin üstünde kendi kendine yürüyor.'],
       [N, 'Ekranda kendi yüzün var. Lacivert pijama, üstünde küçük sarı ördekler. Koltuğunun altında bir ekmek.'],
       [N, 'Videonun altında bir sayı: bir milyon iki yüz bin. Sen bakarken bir milyon üç yüz bin oluyor.'],
@@ -26,7 +38,7 @@ export const bolum1 = {
       [N, 'Bu sabah sadece ekmek almaya çıkmıştın. On dört saat önce.']],
       next: 'a1' },
 
-    a1: { set: 'ev', mood: 'safak', on: [], lines: [
+    a1: { set: 'ev', mood: 'safak', bolum: 'Bölüm 1 · Ucunu da Yedim', on: [], lines: [
       [N, 'Sabah yedi on iki. Alarm üçüncü kez çalıyor. Üçüncü kez erteliyorsun.'],
       [N, 'Dün gece ikiye kadar ofistesin. Uykum Yatak, Merter, muhasebe katı. Çeyrek kapanışı. Dört yüz on iki fatura, bir tane kayıp kuruş.'],
       [N, 'Kuruşu gece bir elli sekizde buldun. Bir kahve makinesinin faturasındaydı. Kimse alkışlamadı. Işıkları sen kapattın.'],
@@ -67,7 +79,25 @@ export const bolum1 = {
       [N, 'İkinci katta Şükran Teyze’nin kapısı aralanıyor. Gözü önce terliğine iniyor, sonra ördeklere.'],
       [N, '“Hayırdır?” diyor. Sadece bu kadar. Kapı kapanıyor. İçeriden bir telefon sesi: “Nermin, bizim üst kattaki pijamayla çıktı.”'],
       [N, 'Apartmanın kapısı gıcırdıyor. Dışarıda kasım. Hava taze, yüzüne bir martı çığlığı çarpıyor.']],
-      next: 'a4' },
+      next: 'g1ara' },
+
+    // Mini oyun (ara): pijamayla çarşı. Saklanacak yer bul.
+    g1ara: { set: 'sokak', mood: 'safak', lines: [
+      [N, 'Çarşının girişinde duruyorsun. Lacivert pijama, sarı ördekler, babanın montu, banyo terliği. Annen haklıydı. Herkes görür.'],
+      [N, 'Fırına kadar iki yüz metre. Kimseye görünmeden gidebilir misin?']],
+      ipucu: 'Çarşıda herkes birbirine bakar. Kimsenin bakmadığı yer, en çok iş yapanın gölgesidir.',
+      oyun: { tur: 'ara', soru: 'Pijamayla çarşıdasın. Kimse görmeden fırına git: saklanacak yer bul.', gerek: 2, hak: 3,
+        noktalar: [
+          { x: 30, y: 46, ad: 'Simitçi şemsiyesi', t: 'Simitçinin şemsiyesinin altı. Ördekler gölgede kalıyor. Simitçi bir şey demiyor. Simitçiler her şeyi görür, hiçbir şey demez.' },
+          { x: 72, y: 36, ad: 'Gazete bayii', t: 'Bayinin gazete standının arkası. Manşetlerin arasında kayboluyorsun. Bayi: “Abi, abla, gazete alacak mısın?” Almıyorsun. Saklanıyorsun.' },
+          { x: 54, y: 68, ad: 'Arka sokak', t: 'Fırının arka sokağı. Kimse yok. Bir tek sarı, iri bir köpek. Köpek sana bakıyor. Kimseye söylemeyecek gibi bakıyor.' },
+          { x: 16, y: 28, ad: 'Kartal heykeli', bos: true, t: 'Kartalın arkasına saklanıyorsun. Bütün çarşı kartala bakar. Yani sana.' },
+          { x: 86, y: 62, ad: 'Balıkçı tezgâhı', bos: true, t: 'Balıkçı hortumu sana çeviriyor. Yanlışlıkla. Herhalde yanlışlıkla. Bir ördeğin ıslandı.' },
+          { x: 40, y: 22, ad: 'Çay bahçesi', bos: true, t: 'İki emekli seni süzüyor. Biri öbürüne fısıldıyor. Öbürü başını sallıyor: “Gençler artık böyle.”' }],
+        sonucMetni: { tamam: 'Gölgeden gölgeye, fırının kapısına vardın. Kimse görmedi. Bir köpek hariç. Bir de bir simitçi.', eksik: 'Bütün çarşı seni gördü. Bir martı bile gördü. Fırına yine de varıyorsun.' } },
+      choices: [
+        { t: 'Pijamayla çarşıdan görünmeden geçtin.', to: 'a4', sonuc: 'tamam', adim: 'e1_ekmek.gizli' },
+        { t: 'Pijamayla çarşıdan herkesin gözü önünde geçtin.', to: 'a4' }] },
 
     a4: { set: 'sokak', mood: 'safak', on: [], lines: [
       [N, 'Sabah yedi elli. Beşiktaş Çarşı. Balıkçılar tezgâhlara hortumla su sıkıyor. Kartal heykelinin başında iki güvercin tartışıyor.'],
@@ -90,9 +120,10 @@ export const bolum1 = {
       [N, '“Kızım bir sıcak” diyor. “Hanım hastalandı, sıcak ister. Dünkü yemez o.” Sonra seni görüyor. Önce sen gelmişsin.'],
       [N, 'Gamze ikinize bakıyor. Ekmek tezgâhın ortasında, buğusu kâğıda vuruyor. Ne yapacaksın?']],
       ipucu: 'Tek bir sıcak ekmek. Kimin elinde gideceği, bu fırının seni nasıl hatırlayacağını belirler.',
+      sure: 8,
       choices: [
         { t: 'Sıcağı al. Ben önce geldim. Annem de bekliyor.', to: 'a6', set: 'ekmek_al', guven: { gamze: -1 } },
-        { t: '“Amca, siz alın.” Sen dünküyü al.', to: 'a6', set: 'ekmek_ver', guven: { gamze: +1, hamdi: +1 } }] },
+        { t: '“Amca, siz alın.” Sen dünküyü al.', to: 'a6', set: 'ekmek_ver', guven: { gamze: +1, hamdi: +1 }, adim: 'e1_ekmek.iyilik', varsayilan: true }] },
 
     a6: { set: 'kafe', mood: 'safak', on: ['gamze', 'hamdi'], lines: [
       [N, 'Sıcak ekmeği alıyorsun. Amca bir şey demiyor. Dünküyü fileye koyuyor, yavaşça çıkıyor. Kapının zili bir kere çalıyor.', 'ekmek_al'],
@@ -139,9 +170,10 @@ export const bolum1 = {
       [N, 'Kameraman eğilip gülmekten titriyor. Kamera titriyor. Dik tuttuğu telefon titremiyor.'],
       [N, 'Köpek bir adım daha atıyor. Sonra bir daha. İskelenin rıhtımına doğru.']],
       ipucu: 'Ekmeğin gitti. Köpeğe nasıl baktığın, onun sana nasıl bakacağını belirler. Köpekler unutmaz.',
+      sure: 7,
       choices: [
         { t: 'Peşinden koş! “Ver onu! O menemenin ekmeği!”', to: 'a9', set: 'ucu_kos', guven: { doruk: +1 } },
-        { t: 'Bırak. “Afiyet olsun oğlum. Senin de pişmanlığın olmasın.”', to: 'a9', set: 'ucu_birak' }] },
+        { t: 'Bırak. “Afiyet olsun oğlum. Senin de pişmanlığın olmasın.”', to: 'a9', set: 'ucu_birak', adim: 'e1_yan.birak', varsayilan: true }] },
 
     a9: { set: 'iskele', mood: 'safak', on: ['doruk', 'berk'], lines: [
       [N, 'Koşuyorsun. Köpek de koşuyor, sevinçle. Oyun sanıyor. Sağ terliğin uçuyor, havada bir tur atıp bir martının yanına düşüyor.', 'ucu_kos'],
@@ -228,7 +260,86 @@ export const bolum1 = {
       ['gamze', 'Baba, bu iyi bir şey mi kötü bir şey mi bilmiyoruz daha.'],
       ['hamdi', 'Ekmeğin ucu yendiyse iyidir. Bu kadar.'],
       [N, 'Gamze iki somun sarıyor, para almıyor. “Reklam ücreti” diyor. Kaşında hâlâ un var. Bu sefer söylüyorsun. Elinin tersiyle siliyor, daha çok yayıyor.']],
-      next: 'a13' },
+      next: 'g1gamze' },
+
+    // Kapıda Gamze: uzun, karşılıklı konuşma.
+    g1gamze: { set: 'kafe', on: ['gamze'], lines: [
+      [N, 'Torbayı alıp çıkarken Gamze tezgâhın arkasından dolaşıp kapıya kadar geliyor. Kapının zili onun için de bir kere çalıyor.'],
+      ['gamze', 'Dört milyon kişi babamın torbasını gördü. Babam bunu bütün gün kırk kere söyledi. Kırk birinciyi sen duymadın, şanslısın.'],
+      [N, 'Gamze kaşındaki unu kolunun tersiyle siliyor. Un sol kaştan sağ kaşa geçiyor. Söylemiyorsun. Bir kere söyledin, yeter.'],
+      ['gamze', 'Bu fırın on dokuz yetmiş dokuzdan beri burada. Annem buraya gelin geldi, ben bu tezgâhın altında büyüdüm.'],
+      ['gamze', 'Sonra okudum, mimar oldum. AVM otoparkı çizdim. Dört kat, bin iki yüz araç. Bir tane ağaç koymama izin vermediler.'],
+      [N, 'Gamze bunu gülerek söylüyor. Ama gülüşün altında bir otopark kadar beton var.'],
+      ['gamze', 'Şimdi buradayım. Babam sabah dörtte kalkıyor, ben sekizde kasaya geçiyorum. Defter tutuyorum. Defter tutmayı otoparkta öğrendim.'],
+      ['gamze', 'Neyse. Sana niye anlatıyorum bilmiyorum. Pijamalı insanlara güvenilir herhalde.']],
+      tepki: [
+        { satir: 1, secenekler: [{ t: 'Kırk kere mi?', y: 1, ifade: 'kahkaha', cevap: 'Kırk. Saydım. Defter tutuyorum çünkü.' }, { t: '(gül)', y: 0 }, { t: 'Torba mı önemli?', y: -1, ifade: 'saskin', cevap: 'Babam için evet. Kırk beş yıllık yeşil.' }] },
+        { satir: 4, secenekler: [{ t: 'Bir ağaç bile mi?', y: 1, ifade: 'uzgun', cevap: 'Bir saksı bile. Saksı “yangın riski” dediler.' }, { t: '(sessizce dinle)', y: 0 }, { t: 'Otopark da lazım.', y: -1, ifade: 'kizgin', cevap: 'Lazım. Ben de lazımdım. Kimse saksı koymadı bana.' }] }],
+      ipucu: 'Gamze’nin defterinde kırmızı soru işaretleri var. Sorarsan anlatır mı, bilinmez. Sormazsan hiç bilinmez.',
+      choices: [
+        { t: '“Defterdeki kırmızı soru işaretleri ne Gamze?”', to: 'g1gamze2', set: 'g1_gamze_kira', guven: { gamze: +1 } },
+        { t: '“Bu raflar mimar işi. Belli oluyor.”', to: 'g1gamze2', set: 'g1_gamze_mimar' },
+        { t: '“Babanın yeşili dört milyon kişiye gitti. Bu iyi bir şey.”', to: 'g1gamze2', set: 'g1_gamze_yesil', guven: { hamdi: +1 } }] },
+
+    g1gamze2: { set: 'kafe', on: ['gamze'], lines: [
+      ['gamze', 'Kira. Bina satıldı. Yeni sahibi “artış olacak” dedi. Ne kadar, söylemedi. Soru işareti o yüzden. Rakamı bilinmeyen borç.', 'g1_gamze_kira'],
+      [N, 'Gamze bunu söyledikten sonra kapının camına bakıyor. Camda yeşil harfler ters görünüyor: “9791 · ınırıF idmaH.”', 'g1_gamze_kira'],
+      ['gamze', 'Babama söyleme. Babam kirayı hamura sorsa hamur bile söylemez. Ben söylemiyorum, sen de söyleme.', 'g1_gamze_kira'],
+      ['gamze', 'Belli mi oluyor? Rafları ben çizdim. Babam “raf raftır” dedi, sonra her sabah ekmekleri dizerken gülümsedi. Hiç söylemedi.', 'g1_gamze_mimar'],
+      [N, 'Raflara bakıyorsun. Hafifçe eğimli. Ekmekler kayıyor gibi ama kaymıyor. Bir otoparka bin iki yüz araç sığdıran biri, bir rafa sıcaklık sığdırmış.', 'g1_gamze_mimar'],
+      ['gamze', 'İyi bir şey mi? Bilmiyorum. Babam iyi diyor. Ama babam her şeye iyi diyor. Fırın yansa “ekmek pişti” der.', 'g1_gamze_yesil'],
+      [N, 'Merdivenin dibinden Hamdi Usta’nın sesi geliyor: “Ekmek pişti!” Gamze gözlerini kapatıp gülüyor. Sen de gülüyorsun.', 'g1_gamze_yesil'],
+      [N, 'Kapının zili bir kere daha çalıyor. Gamze tezgâhına dönüyor. Kaşında un. Yine.']],
+      next: 'g1mujgan' },
+
+    // Mini oyun (sohbet): Müjgan Hanım özelden yazıyor. Resmî, kuru ve beklenmedik.
+    g1mujgan: { set: 'sokak', mood: 'gece', lines: [
+      [N, 'Eve yürürken telefon titriyor. Grup değil. Özel. Müjgan Hanım. Müjgan Hanım kimseye özelden yazmaz.']],
+      ipucu: 'Müjgan Hanım kısa yazar. Kısa yazana uzun cevap verme, ama boş da verme.',
+      oyun: { tur: 'sohbet', kim: 'mujgan', soru: 'Müjgan Hanım özelden yazıyor. Dikkatli ol.', akis: [
+        ['mujgan', 'İyi akşamlar.'],
+        ['mujgan', 'Migreniniz geçti mi?', 'bahane_migren'],
+        ['mujgan', 'Babaanneniz nasıl? Çiçek gönderecektik. Adres bulamadık.', 'bahane_babaanne'],
+        ['mujgan', 'Bir günlük izniniz nasıl geçti?', 'bahane_durust'],
+        { secenek: [
+          { t: 'Geçti Müjgan Hanım. Sayılır.', y: 0, cevap: [['mujgan', 'Sayılır. Muhasebede “sayılır” diye bir kalem yok.']] },
+          { t: 'Videoyu gördünüz, değil mi?', y: 1, cevap: [['mujgan', 'Hangi video?'], ['mujgan', 'Ördekler güzelmiş.']] },
+          { t: 'Özür dilerim. Yarın anlatırım.', y: 0, cevap: [['mujgan', 'Anlatmanıza gerek yok. Dört milyon kişi anlattı.']] }] },
+        ['mujgan', 'Yarın sekiz buçukta masanızda olun. Kapanışın üçüncü günü.'],
+        ['mujgan', 'Bir de. Kahve makinesi faturasındaki kuruşu siz bulmuşsunuz. Teşekkür ederim.'],
+        { secenek: [
+          { t: 'Rica ederim. Gece bir elli sekizdi.', y: 1, cevap: [['mujgan', 'Biliyorum. Kayıtlara baktım.']] },
+          { t: 'Kimse alkışlamadı ama.', y: 0, cevap: [['mujgan', 'Muhasebede alkış olmaz. Mutabakat olur.']] },
+          { t: 'Beni kovacak mısınız?', y: -1, cevap: [['mujgan', 'Kuruşu bulan insanı kovmam. Yarın gelmezseniz kuruş da sizi bulmaz.']] }] },
+        ['mujgan', 'İyi geceler.'],
+        { secenek: [
+          { t: 'İyi geceler Müjgan Hanım.', y: 1 },
+          { t: 'Ördekleri annem seçti bu arada.', y: 1, cevap: [['mujgan', 'Anneniz iyi seçmiş.'], ['mujgan', 'Bunu kimseye söylemeyin.']] }] }],
+        sonucMetni: { iyi: 'Müjgan Hanım “görüldü” bırakıyor. Müjgan Hanım için bu, sarılmak demek.', orta: 'Müjgan Hanım çevrimdışı. Yarın sekiz buçuk. Hesap kapandı.', kotu: 'Müjgan Hanım bir nokta gönderiyor. Sadece bir nokta. Muhasebede nokta, cümlenin değil, konunun sonudur.' } },
+      choices: [
+        { t: 'Müjgan Hanım’la yazıştın. Kuruşun hatırı kaldı.', to: 'a13', sonuc: 'iyi', guven: { mujgan: +1 }, adim: 'e1_ekmek.mujgan' },
+        { t: 'Müjgan Hanım’la kısaca yazıştın.', to: 'a13' }] },
+
+    // Mini oyun (sıra): annen yatmadan önce kapıda. "Şimdi baştan anlat. Sırayla."
+    g1sira: { set: 'ev', mood: 'gece', on: ['anne'], lines: [
+      ['anne', 'Dur. Yatmadan önce. Şimdi baştan anlat. Sırayla. Edebiyat öğretmeni sırasız hikâye dinlemez.'],
+      [N, 'Annen kapının pervazına yaslanıyor, gözlüğünü başının üstüne kaldırıyor. Kompozisyon notu verecek gibi.']],
+      ipucu: 'Giriş, gelişme, sonuç. Annen bir sırayla anlatılan her şeyi affeder.',
+      oyun: { tur: 'sira', soru: 'Annene sabahı sırayla anlat. İlk olandan başla.', hata: 3,
+        kartlar: ['Müjgan Hanım’a bahane mesajı', 'Annenden ekmek siparişi', 'Hamdi Fırını’nda son sıcak ekmek', 'Yolda ekmeğin ucunu yemek', 'İskelede mikrofon: “En büyük pişmanlığınız?”', 'Sarı köpek ekmeği alıyor'],
+        sonucMetni: { dogru: 'Annen başını sallıyor. “Giriş, gelişme, köpek” diyor. “Tam not. Yalnız sonuç bölümü eksik. Ekmek nerede?”', yanlis: 'Annen elini kaldırıyor. “Köpek girişte olmaz” diyor. “Köpek doruk noktasıdır.” Kendi kendine güldüğünü fark etmiyor.' } },
+      choices: [
+        { t: 'Annene sabahı sırayla anlattın. Tam not.', to: 'g1r', sonuc: 'dogru', guven: { anne: +1 }, adim: 'e1_ekmek.anne' },
+        { t: 'Annene sabahı karışık anlattın.', to: 'g1r' }] },
+
+    g1r: { route: [['gorev_e1_ekmek', 'g1bonus'], ['', 'a15']] },
+
+    // Görev ödülü (e1_ekmek): gece yarısı mutfak.
+    g1bonus: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Gece yarısı. Su içmeye kalkıyorsun. Mutfakta ışık yanıyor. Annen masada, gözlüğü burnunun ucunda, telefonundan videoyu bir daha izliyor. Sesi kısık.'],
+      [N, 'Köpek ekmeği aldığı anda annen elini ağzına kapatıyor. Gülüyor. Kimse görmüyor sanıyor. Sen kapının arkasından görüyorsun.'],
+      [N, 'Annen telefonuna bir şey yazıyor, siliyor, yine yazıyor. Sonunda on beş yıl önceki öğrencisine gönderiyor: “Evet, bizimki. Cümle eksik ama etkili.”']],
+      next: 'a15' },
 
     a13: { set: 'ev', mood: 'gece', on: ['anne'], lines: [
       [N, 'Saat dokuz kırk. Bir milyon üç yüz bin. Annen kapıda, elinde kendi telefonu, yüzü kırmızı.'],
@@ -259,7 +370,7 @@ export const bolum1 = {
       [N, 'Müjgan Hanım’dan mesaj: “Migreniniz geçmiş. Sevindim.”', 'bahane_migren'],
       [N, 'Müjgan Hanım’dan mesaj: “Babaanneniz iskelede çok iyi görünüyordu. Çiçeği yine de gönderdim.”', 'bahane_babaanne'],
       [N, 'Müjgan Hanım’dan mesaj: “Dinlendiniz mi bari?”', 'bahane_durust']],
-      next: 'a15' },
+      next: 'g1sira' },
 
     a15: { set: 'apartman', mood: 'gece', on: [], son: true, lines: [
       [N, 'Gece yarısı. Çöpü atmak için kapıyı açıyorsun.'],
