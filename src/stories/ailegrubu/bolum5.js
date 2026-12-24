@@ -21,11 +21,37 @@ import { N } from '../_ortak.js';
 //   mektup_sor / mektup_sus / mektup_ege         Selin'in yanlış mesajı (6-7. bölüm okur)
 //   sabah_firin / sabah_selin / sabah_yalniz     gecenin sonu
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g5soguk; görev a5_veda, yan a5_yan. e7 süreli karar (varsayılan mektup_sus).
+//   g5ara (ara): iskelede Ege annesiyle konuşurken çantası -> g5_ege_liste / g5_ege_canta (e6’da anılır)
+//   e2r artık g5arama’ya gider: cumartesi öğleden sonra mutfakta hoparlörde Selin, annen ve Turgut’un telefonundan anneanne (üçlü arama)
+//   g5sohbet (sohbet): Sevim Hanım’ı çubuksuz getir -> g5_sevim_yayinsiz / g5_sevim_cubuk (e3g ve e3k’de anılır); sonra eski e2r yolu
 export const cast = {};
 
 export const bolum5 = {
-  start: 'e0',
+  start: 'g5soguk',
+  onceki: [
+    ['Ege merdivende sana bir zarf gösterdi: istifa mektubu. Kimseye söylememişti.'],
+    ['Babana oy verdin. Baban yönetici oldu, Kemal Bey’in elini sıktı.', 'oy_baba'],
+    ['Kemal Bey’e oy verdin. Baban onu sabah dörtte fırına çaya çağırdı.', 'oy_kemal'],
+    ['Defne’yi aday gösterdin. Apartmanın en genç yöneticisi o oldu.', 'oy_defne'],
+    ['Anneannenin sırrı artık sende de: okuma kursuna gidiyor.', 'okuma_sir'],
+    ['Çarşamba akşamları anneannenle kursa gitmeye söz verdin.', 'okuma_ders'],
+    ['Gece on birde Sevim Hanım iki aile grubuna yazdı: Ege istifa etmiş.']],
+  gorevler: [
+    { id: 'a5_veda', ad: 'Telefonsuz bir veda', alt: 'Ege iskelede bekliyor. Cumartesi Selin’in vedası var. Kural tek: yanlış mesaj yok.',
+      adimlar: [{ id: 'ege', ad: 'Ege’yi gece yarısı yalnız bırakma' }, { id: 'canta', ad: 'Ege’nin çantasındakini gör' }, { id: 'sevim', ad: 'Sevim Hanım’ı çubuksuz getir' }, { id: 'sepet', ad: 'Sepete kendi telefonunu da koy' }], gerek: 3,
+      odul: { set: 'a5_veda', guven: { selin: +1 }, not: 'Gizem yarın sana yazacak: “En güzel veda buydu. Telefonsuz.”' } },
+    { id: 'a5_yan', ad: 'Ege’ye bir yer bul', yan: true, alt: 'Üç haftadır bavulla yaşıyor. Bu gece bir sedir, bir şarkı yeter.',
+      adimlar: [{ id: 'yer', ad: 'Ege’ye bu gece bir yer bul' }, { id: 'sarki', ad: 'Şarkıda yanında ol' }], gerek: 1,
+      odul: { not: 'Ege bir gün bu geceyi bir şarkıya koyacak. Adını henüz koymadı.' } }],
   nodes: {
+    g5soguk: { set: 'iskele', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece yarısı, Kuzguncuk iskelesi. Bir gitarın son akoru suya düşüyor.'],
+      [N, 'Ablan yalınayak. Ayakkabılarından biri elinde, öbürü tahtaların üstünde.'],
+      [N, 'Kimse ayakkabıyı almıyor. Kimse telefonuna bakmıyor, çünkü telefonlar bir sepette.'],
+      [N, 'Bu ayakkabıdan önce bir son otobüs kaçacak. Gece on biri yirmi geçe.']],
+      next: 'e0' },
+
     e0: { tel: { ad: 'Karaca ve Aydın Düğün 💍', tur: 'grup' }, set: 'sokak', mood: 'gece', bolum: 'Bölüm 5 · İskelede Gece Yarısı', on: [], lines: [
       [N, 'Gece on biri yirmi geçe. Apartmanın basamağındasın.'],
       [N, 'Telefonda iki mesaj yan yana: biri bir annenin yalvarışı, öbürü bir iskelenin adresi.'],
@@ -49,8 +75,8 @@ export const bolum5 = {
       [N, 'Napıyosun?']],
       ipucu: 'Bir anne oğlunu arıyor, oğul seni çağırıyor. Hangisine cevap verirsen, bu gece iki ailenin arasında bir köprü ya da bir duvar olacaksın.',
       choices: [
-        { t: 'Kalk. Son otobüse koş. Kuzguncuk’a git.', to: 'e1', set: 'iskele_git', guven: { ege: +1 }, toast: 'Otobüsün kapısı arkandan kapandı.' },
-        { t: 'Sevim Hanım’a yaz: “Kuzguncuk iskelesinde. Ben de geliyorum.”', to: 'e1b', set: 'sevime_yaz', guven: { selin: +1 }, toast: 'Sevim Hanım üç saniyede “Seni alıyorum” yazdı.' },
+        { t: 'Kalk. Son otobüse koş. Kuzguncuk’a git.', to: 'e1', set: 'iskele_git', guven: { ege: +1 }, toast: 'Otobüsün kapısı arkandan kapandı.', adim: 'a5_veda.ege' },
+        { t: 'Sevim Hanım’a yaz: “Kuzguncuk iskelesinde. Ben de geliyorum.”', to: 'e1b', set: 'sevime_yaz', guven: { selin: +1 }, toast: 'Sevim Hanım üç saniyede “Seni alıyorum” yazdı.', adim: 'a5_veda.ege' },
         { t: 'Ege’ye yaz: “Gelemem. Ama annene sen söyle. Bu gece.”', to: 'e1c', set: 'ege_yaz', guven: { ege: -1 }, toast: 'Mesajın yanında iki mavi tik. Sonra hiçbir şey.' }] },
 
     e1: { set: 'iskele', mood: 'gece', on: ['ege'], lines: [
@@ -65,7 +91,7 @@ export const bolum5 = {
       [N, 'Simit soğuk, susamları dökülmüş. Anneannenin yokuşundaki bakkaldan almış.'],
       [N, 'Bakkal kapatırken son simidi bedava vermiş. “Yüzümden anlamış” diyor Ege.'],
       [N, 'Bakkallar her şeyi anlar.']],
-      next: 'e1d' },
+      next: 'g5ara' },
 
     e1d: { set: 'iskele', mood: 'gece', on: ['ege'], lines: [
       [N, 'Ege arabadaki annesine bir kere bakıyor. Sevim Hanım direksiyonun arkasında, elleri dizinde, kıpırdamadan bekliyor.', 'sevime_yaz'],
@@ -94,10 +120,36 @@ export const bolum5 = {
       [N, 'Üç haftadır bavulla yaşayan birinin titremesi bu. Onu nereye götüreceksin?']],
       ipucu: 'Bir gecelik bir yer bir ömürlük bir hatıradır. Onu annesine, anneanneye ya da abisine teslim etmek; her biri Ege’nin bu ailede nerede duracağını değiştirir.',
       choices: [
-        { t: '“Annene. Birlikte gideceğiz. Ben kapıda olacağım.”', to: 'e2', set: 'ege_anne', guven: { selin: +1 }, toast: 'Ege ayakkabısının bağcığını bağladı.' },
-        { t: '“Anneanneme. Yukarıda. Sedir boş.”', to: 'e2', set: 'ege_anneanne', guven: { ege: +1 }, toast: 'Yokuşun yukarısında bir perde aralandı.' },
+        { t: '“Annene. Birlikte gideceğiz. Ben kapıda olacağım.”', to: 'e2', set: 'ege_anne', guven: { selin: +1 }, toast: 'Ege ayakkabısının bağcığını bağladı.', adim: 'a5_yan.yer' },
+        { t: '“Anneanneme. Yukarıda. Sedir boş.”', to: 'e2', set: 'ege_anneanne', guven: { ege: +1 }, toast: 'Yokuşun yukarısında bir perde aralandı.', adim: 'a5_yan.yer' },
         { t: 'Onur’u ara: “Kardeşin burada. Gel al.”', to: 'e2', set: 'ege_onur_ara', toast: 'Onur ilk çalışta açtı. Aksırarak.' }] },
 
+    // Mini oyun (ara): Ege annesiyle konuşurken iskelede çantası.
+    g5ara: { set: 'iskele', mood: 'gece', on: ['ege'], lines: [
+      [N, 'Ege’nin telefonu yine yanıyor: “Anne arıyor.” Bu sefer açıyor. “Bir dakika” deyip iskelenin ucuna yürüyor.'],
+      [N, 'Sırt çantası tabureye yaslanmış, ağzı açık. Kulaklığının kablosu fener direğine dolanmış. Bakmamalısın. Bakıyorsun.']],
+      ipucu: 'Üç haftadır bavulla yaşayan biri en değerlisini sırtında taşır. Kablo ise hep bir yere takılır.',
+      oyun: { tur: 'ara', soru: 'Ege annesiyle konuşurken iskeleye bak.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'tabure', ad: 'Taburedeki çanta', t: 'Çantanın ön cebinde bir defter. Son sayfa: “Selin’in vedası. Şarkılar, doğru sırayla.” En altta senin adın.' },
+          { yer: 'fener', ad: 'Fener direği', t: 'Kulaklığın kablosu direğe dolanmış. Ucunda bir uçak bileti koçanı: Berlin, İstanbul. Tek yön.' },
+          { yer: 'gise', ad: 'İskele gişesi', bos: true, t: 'Gişe kapalı. Camda bir not: “Son vapur gitti. Siz de gidin.” Gidemiyorsun.' },
+          { yer: 'kova', ad: 'Beyaz kova', bos: true, t: 'Kovada bir yengeç. Sana yan yan bakıyor. Bu gece herkes birine yan yan bakıyor.' },
+          { yer: 'paspas', ad: 'İskele tahtaları', bos: true, t: 'Tahtalarda bir sıra simit susamı. Ege buraya kadar yiyerek yürümüş. İz bırakmış, kendi bilmeden.' }],
+        sonucMetni: { tamam: 'Defteri kapatıp çantaya, tam yerine koyuyorsun. Ege dönüyor.', eksik: 'Ege dönüyor ve çantasının ağzını açık buluyor. Bir şey demiyor.' } },
+      choices: [
+        { t: 'Ege’nin defterini ve biletini gördün.', to: 'g5ara_iyi', sonuc: 'tamam', set: 'g5_ege_liste', adim: 'a5_veda.canta' },
+        { t: 'Ege çantasının açık olduğunu gördü.', to: 'g5ara_kotu', set: 'g5_ege_canta' }] },
+
+    g5ara_iyi: { set: 'iskele', mood: 'gece', on: ['ege'], lines: [
+      ['ege', 'Annem ağlıyor. Ben ağlamıyorum. Biri ağlamasa olmuyor bu ailede.'],
+      [N, 'Ege kablosunu direkten çözüyor. Bilet koçanı avucuna düşüyor. Bakmadan cebine koyuyor.']],
+      next: 'e1d' },
+
+    g5ara_kotu: { set: 'iskele', mood: 'gece', on: ['ege'], lines: [
+      ['ege', 'Baktın, di mi? Sorun değil. Ben de lisede senin çekmecene bakmıştım. Kaseti oradan bildim.'],
+      [N, 'Ege çantanın fermuarını çekiyor. Fermuar yarıda takılıyor. Bırakıyor.']],
+      next: 'e1d' },
     e1b: { set: 'sokak', mood: 'gece', on: ['sevim'], lines: [
       [N, 'Yedi dakika sonra apartmanın önüne beyaz, küçük, bir yanı ezik bir araba yanaşıyor.'],
       [N, 'Direksiyonda Sevim Hanım var: makyajsız, saçı dağınık. Telefonu çubuğunda değil, torpidoda, ekranı aşağı bakıyor.'],
@@ -187,11 +239,63 @@ export const bolum5 = {
       [N, 'Sepeti ne yapacaksın?']],
       ipucu: 'Bir sepet dolusu telefon bir sepet dolusu sırdır. Onu kimin koruyacağı, bu gece kimin hangi sırrını kaybedeceğini değiştirebilir.',
       choices: [
-        { t: 'Kendi telefonunu da koyacaksın. Sepeti gece boyunca saklayacaksın.', to: 'e2r', set: 'sepet_ben', guven: { selin: +1 }, toast: 'Selin sana parmağıyla bir kalp yaptı.' },
+        { t: 'Kendi telefonunu da koyacaksın. Sepeti gece boyunca saklayacaksın.', to: 'e2r', set: 'sepet_ben', guven: { selin: +1 }, toast: 'Selin sana parmağıyla bir kalp yaptı.', adim: 'a5_veda.sepet' },
         { t: 'Herkesinkini toplayacaksın. Kendininkini cebinde tutacaksın.', to: 'e2r', set: 'sepet_gizli', toast: 'Cebindeki telefon bir kez titredi. Duymadın gibi yaptın.' },
-        { t: 'Sepeti anneanneye vereceksin: “Bu gece bekçi sensin.”', to: 'e2r', set: 'sepet_anneanne', toast: 'Anneannen sepeti dizine koydu, üstüne kolunu.' }] },
+        { t: 'Sepeti anneanneye vereceksin: “Bu gece bekçi sensin.”', to: 'e2r', set: 'sepet_anneanne', toast: 'Anneannen sepeti dizine koydu, üstüne kolunu.', adim: 'a5_veda.sepet' }] },
 
-    e2r: { set: 'iskele', route: [['veda_sakin', 'e3k'], ['', 'e3g']] },
+    e2r: { set: 'iskele', route: [['', 'g5arama']] },
+
+    // Cumartesi öğleden sonra: mutfakta hoparlörde Selin, annen dolma sarıyor, anneannen Turgut’un telefonundan arıyor.
+    g5arama: { set: 'ev', on: ['anne'], lines: [
+      [N, 'Cumartesi, öğleden sonra üç. Mutfakta annen dolma sarıyor. Telefon hoparlörde, tezgâhın üstünde. Hatta Selin var.'],
+      ['selin', 'Anne, bu akşam için son kontrol. Yirmi üç kişi, yirmi üç telefon, bir sepet.'],
+      ['anne', 'Yirmi üç değil, yirmi dört. Anneanneni de ekledim.'],
+      ['selin', 'Anneannemin telefonu yok ki.'],
+      ['anne', 'Turgut’unkini getirecek. Turgut’un telefonu da dinlensin dedi.'],
+      [N, 'Koridordaki telefon çalıyor. Annen eli dolmalı koşup açıyor, onu da hoparlöre veriyor. Anneannen, Turgut Dayı’nın telefonundan.'],
+      ['anneanne', 'Gülten! Selin vedalaşıyormuş, doğru mu? Nikâhtan mı caydı?'],
+      ['selin', 'Anneanne, bekârlığa veda! Bekârlığa!'],
+      ['anneanne', 'Bekârlık mı gidiyor, sen mi gidiyorsun?'],
+      ['anne', 'Bekârlık gidiyor anne. Selin kalıyor.'],
+      ['anneanne', 'Hah. İyi. Bekârlık gitsin. Ben de elli iki yıl önce uğurladım, bir daha görmedim.'],
+      [N, 'Selin hatta bir şey demiyor. Kalem kapağının çatırdadığı duyuluyor. Annen sana bakıp göz deviriyor, gülüyor.'],
+      ['selin', 'Bir de Sevim Hanım. Biri ona çubuğu getirmemesini söylesin. Ben söyleyemem, gelinim.'],
+      ['anne', 'Ben söyleyemem, dünürüm.'],
+      ['anneanne', 'Ben söylerim. Sesli mesajla. Dört dakika.'],
+      [N, 'Üçü birden susuyor. Sonra üç ses aynı anda aynı şeyi söylüyor: “{ad} söylesin.”']],
+      tepki: [{ satir: 9, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Anneannen duyar.' }, { t: '(hoparlörü kıs)', y: 0 }, { t: 'Anne, yeter.', y: -1, cevap: 'Yetmez. Daha dolma var.' }] }],
+      next: 'g5sohbet' },
+
+    // Mini oyun (sohbet): Sevim Hanım’ı çubuksuz getir.
+    g5sohbet: { set: 'ev', lines: [
+      [N, 'Sevim Hanım’a yazıyorsun. Üç saniye sonra çevrimiçi. Sevim Hanım hep çevrimiçi.']],
+      ipucu: 'Sevim Hanım’ı yasakla durduramazsın. Ama ona yayında değil, masada bir yer gösterirsen çubuğu kendisi bırakır.',
+      oyun: { tur: 'sohbet', kim: 'sevim', soru: 'Sevim Hanım’a bu akşamı anlat.', akis: [
+        ['sevim', 'canım bu akşam için çok heyecanlıyım'],
+        ['sevim', 'çubuğu şarj ettim. bir de halka ışık aldım'],
+        ['sevim', 'ege dün eve geldi. bu akşam bir şey çalacakmış. yayınlamazsam ölürüm', 'ege_anne'],
+        { secenek: [
+          { t: 'Sevim Hanım, bu gece telefonlar sepette.', y: 1, cevap: [['sevim', 'sepet mi? benim telefonum sepete sığmaz. kılıfı büyük']] },
+          { t: 'Işık güzel. Ama ablam utanır.', y: 0, cevap: [['sevim', 'selin utanmaz. selinin tablosu utanır']] },
+          { t: 'Siz bilirsiniz.', y: -1, cevap: [['sevim', 'bilirim. otuz yıldır çekiyorum. önce video kaset, sonra telefon']] }] },
+        ['sevim', 'peki bir tek şarkı? bir tek gelinin yüzü? yüz on dört kişi bekliyor'],
+        { secenek: [
+          { t: 'Bu gece yüz on dört kişi yok. Yirmi üç kişi var. Siz de varsınız.', y: 1, sonuc: 'yayinsiz', cevap: [['sevim', 'ben de varım. hep çeken bendim. bu gece çekilen olayım bari']] },
+          { t: 'Bir şarkı. Sadece bir.', y: -1, sonuc: 'cubuk', cevap: [['sevim', 'bir şarkı. söz. belki iki']] }] }],
+        sonucMetni: { yayinsiz: 'Sevim Hanım bir fotoğraf atıyor: çubuk dolabın üstünde, ışığı sönük.', cubuk: 'Sevim Hanım bir halka ışık fotoğrafı atıyor. Işık yanıyor.' } },
+      choices: [
+        { t: 'Sevim Hanım çubuğu evde bırakacak.', to: 'g5sohbet_iyi', sonuc: 'yayinsiz', set: 'g5_sevim_yayinsiz', adim: 'a5_veda.sevim' },
+        { t: 'Sevim Hanım bir şarkı çekecek.', to: 'g5sohbet_kotu', set: 'g5_sevim_cubuk' }] },
+
+    g5sohbet_iyi: { set: 'ev', on: ['anne'], lines: [
+      [N, 'Mesajı annene gösteriyorsun. Annen dolmayı bırakıp telefonu iki eliyle tutuyor.'],
+      ['anne', 'Çubuksuz mu? Sevim mi? Sen bu kadını ikna ettin, ben otuz iki yıldır babanı edemedim.']],
+      route: [['veda_sakin', 'e3k'], ['', 'e3g']] },
+
+    g5sohbet_kotu: { set: 'ev', on: ['anne'], lines: [
+      [N, 'Annen mesajı okuyunca cam bezini alıp zaten temiz olan pencereye gidiyor.'],
+      ['anne', 'Bir şarkı dedi, değil mi? Sevim’in bir şarkısı üç saat sürer.']],
+      route: [['veda_sakin', 'e3k'], ['', 'e3g']] },
 
     e3g: { set: 'gazino', mood: 'disko', on: ['selin', 'anne', 'sevim'], lines: [
       [N, 'Cumartesi akşamı sekiz. Moda sahilinde eski bir gazino: kadife perdeler, pembe neon, sahnede bir mikrofon ve bir karaoke ekranı.'],
@@ -208,8 +312,12 @@ export const bolum5 = {
       [N, 'Ve gülüyor.', 'veda_surpriz'],
       [N, 'Kapının yanında, bir taburenin üstünde sabahki hasır sepet duruyor: Selin’in şartı. Herkes telefonunu buraya koyacak.'],
       [N, 'Üstündeki kâğıtta Selin’in el yazısı: “Burası telefonsuz bölge. Yanlış mesaj yok. İhlal eden şarkı söyler.”'],
+      [N, 'Kâğıdın altında programın sırası, senin dediğin gibi. Selin bir maddesini bile değiştirmemiş.', 'g4_selin_plan'],
+      [N, 'Kâğıdın altında programın sırası. Senin sıranın üstü ince bir çizgiyle çizilmiş, yanına Selin’inki yazılmış.', 'g4_selin_karisik'],
       [N, 'Kadınlar sırayla telefonlarını bırakıyor. Annen bırakmadan önce gruba son bir kere, veda eder gibi bakıyor.'],
       [N, 'Sevim Hanım telefonuyla birlikte çubuğunu da bırakıyor. Selin’in en yakın arkadaşı Gizem telefonunu iki kere öpüp bırakıyor.'],
+      [N, 'Çubuğun ucunda ışık yok. Sevim Hanım onu evden boş getirmiş, alışkanlıktan. Sana göz kırpıyor.', 'g5_sevim_yayinsiz'],
+      [N, 'Çubuğun ucundaki halka ışık hâlâ yanıyor. Sevim Hanım sepete bakarken bir eli çubukta.', 'g5_sevim_cubuk'],
       [N, 'Defne de bırakıyor. Dün toplantıdan sonra annen davet etmiş.'],
       [N, 'Selin telefonunu en son koyuyor, sepetin kapağını kapatıp sana uzatıyor: “Organizatör.”'],
       [N, 'Sepet senin elinde: yirmi üç telefon, sabahki planını bekliyor.']],
@@ -305,9 +413,13 @@ export const bolum5 = {
       [N, 'Uzun uzun.', 'veda_sakin'],
       [N, 'Bahçe kapısının yanındaki taburede sabahki hasır sepet duruyor: Selin’in şartı.'],
       [N, 'Üstündeki kâğıtta “Burası telefonsuz bölge. Yanlış mesaj yok. İhlal eden erik toplar.” yazıyor.'],
+      [N, 'Kâğıdın altında programın sırası, senin dediğin gibi. Selin bir maddesini bile değiştirmemiş.', 'g4_selin_plan'],
+      [N, 'Kâğıdın altında programın sırası. Senin sıranın üstü ince bir çizgiyle çizilmiş, yanına Selin’inki yazılmış.', 'g4_selin_karisik'],
       [N, 'Ağaçta erik yok, daha çiçekten yeni çıkmış. Ceza, tam bir Selin cezası.'],
       [N, 'Kadınlar sırayla telefonlarını bırakıyor. Annen bırakıyor.'],
       [N, 'Sevim Hanım bırakıyor ve çubuğunu kapının yanına bir şemsiye gibi dayıyor. Gizem telefonunu iki kere öpüp bırakıyor.'],
+      [N, 'Çubuğun ucunda ışık yok. Sevim Hanım onu evden boş getirmiş, alışkanlıktan. Sana göz kırpıyor.', 'g5_sevim_yayinsiz'],
+      [N, 'Çubuğun ucundaki halka ışık hâlâ yanıyor. Sevim Hanım sepete bakarken bir eli çubukta.', 'g5_sevim_cubuk'],
       [N, 'Defne de bırakıyor. Annen davet etmiş.'],
       [N, 'Anneannenin telefonu yok, ama Turgut Dayı’dan ödünç aldığı telefonu sepete koyuyor: “Turgut’unki. Bu gece onun da telefonu dinlensin.”'],
       [N, 'Avukat aramaları da dinlensin.'],
@@ -423,16 +535,18 @@ export const bolum5 = {
       [N, 'Ege bir şarkı çalmaya başlıyor: Bir Bahar Akşamı, annenle babanın şarkısı, ilk dans için seçtiğin şarkı.', 'sarki_aile'],
       [N, 'Selin ilk notada donup kalıyor: “Bu annemlerin şarkısı. Bunu nereden biliyorsun?” Ege sana bakıyor.', 'sarki_aile'],
       [N, 'Ege çalarken gözlerini kapatmıyor, Selin’e bakıyor. Şarkının içinden, notaların arasından bir şey soruyor gibi.'],
+      [N, 'Çantadaki defterin listesi bu. Doğru sırayla. Ege listenin sonuna senin adını yazmıştı, üstünü çizmeden.', 'g5_ege_liste'],
+      [N, 'Ege’nin sırt çantası ayaklarının dibinde. Fermuarı hâlâ yarıda takılı.', 'g5_ege_canta'],
       [N, 'Selin başını sallamıyor, iki yana da sallamıyor. Sadece dinliyor.'],
       [N, 'Selin Ege’ye, Ege Selin’e bakıyor ve şarkı devam ediyor. Selin’in elindeki ayakkabılardan biri iskelenin tahtasına düşüyor.'],
       [N, 'Selin almıyor. Napıyosun?']],
       ipucu: 'Bir şarkı iki kişiyi aynı anda bir yere götürüyor; ama aynı yere değil. Ona katılmak, aradaki bakışı izlemek ya da uzaklaşmak: her biri, bu gecenin son mesajını nasıl okuyacağını değiştirir.',
       choices: [
-        { t: 'Ege’nin yanına otur, şarkıya eşlik et', to: 'e7', set: 'v_ege_sarki', guven: { ege: +1 }, toast: 'Ege bir an çalmayı unuttu.' },
-        { t: 'Selin’in düşen ayakkabısını al, yanına git', to: 'e7', set: 'v_ege_selin', guven: { selin: +1 }, toast: 'Selin ayakkabıyı almadı. Elini tuttu.' },
+        { t: 'Ege’nin yanına otur, şarkıya eşlik et', to: 'e7', set: 'v_ege_sarki', guven: { ege: +1 }, toast: 'Ege bir an çalmayı unuttu.', adim: 'a5_yan.sarki' },
+        { t: 'Selin’in düşen ayakkabısını al, yanına git', to: 'e7', set: 'v_ege_selin', guven: { selin: +1 }, toast: 'Selin ayakkabıyı almadı. Elini tuttu.', adim: 'a5_yan.sarki' },
         { t: 'İkisini bırak, iskelenin öbür ucuna yürü', to: 'e7', set: 'v_ege_disari', toast: 'Şarkı arkanda devam etti.' }] },
 
-    e7: { tel: { ad: 'Selin', tur: 'dm' }, set: 'iskele', mood: 'gece', on: ['selin'], lines: [
+    e7: { tel: { ad: 'Selin', tur: 'dm' }, set: 'iskele', mood: 'gece', on: ['selin'], sure: 10, lines: [
       [N, 'Ege’nin yanına oturup şarkıya eşlik ediyorsun.', 'v_ege_sarki'],
       [N, 'Sözleri yedi yıl önceki gibi biliyorsun, yanlış yerde nefes alıyorsun ve Ege bir an çalmayı unutuyor, sonra devam ediyor.', 'v_ege_sarki'],
       [N, 'Bir kıta boyunca ikiniz birlikte söylüyorsunuz. Selin iskelenin ucunda, sırtı size dönük, dinliyor.', 'v_ege_sarki'],
@@ -475,7 +589,7 @@ export const bolum5 = {
       ipucu: 'Bir sır silinmeye çalışıldı ama sana ulaştı. Onu ablanın kendisine götürebilir, şimdilik içinde tutabilir ya da asıl sahibine taşıyabilirsin. Hangisi olursa, gelecek haftalarda bir kutu açılacak.',
       choices: [
         { t: 'Selin’e yaz: “Gördüm. Önizlemede. Konuşalım.”', to: 'e8', set: 'mektup_sor', guven: { selin: +1 }, toast: 'Selin çevrimiçi oldu. Yazmadı.' },
-        { t: 'Hiçbir şey yazma. Bir kalp at. Bekle.', to: 'e8', set: 'mektup_sus', toast: 'Kalbin yanında iki mavi tik.' },
+        { t: 'Hiçbir şey yazma. Bir kalp at. Bekle.', to: 'e8', set: 'mektup_sus', toast: 'Kalbin yanında iki mavi tik.', varsayilan: true },
         { t: 'Ege’ye yaz: “Yedi yıl önce o mektubu kime verdin?”', to: 'e8', set: 'mektup_ege', guven: { ege: +1, selin: -1 }, toast: 'Ege “yazıyor”. Uzun süre.' }] },
 
     e8: { set: 'sokak', mood: 'safak', on: ['baba'], lines: [

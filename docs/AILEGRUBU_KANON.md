@@ -348,3 +348,29 @@ Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrınt�
   g3sevim (merdivende Sevim Hanım ve canlı yayın; Berlin’den hep izleyen ama yazmayan biri; "Kraliçeler bir kere affeder") -> c4.
   c6 süreli karar (varsayılan uzak_izle). c8 bölündü: g3grup (düğün grubu, annenin özrü) -> c8b. 2. ve 3. bölümde dörtten uzun tek kişi
   konuşmaları anlatıcı satırlarıyla bölündü.
+
+## Görevler ve mini oyunlar (4-6. bölüm eki)
+Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; o bayrak aynı ya da sonraki bölümde bir satırda anılır.
+- 4: soğuk açılış (yoklama, dört ayrı tonda “Burada”). Görev `a4_toplanti` “İki babayı barıştır” (tesekkur = kemal_babaya / kemal_defne, telefon = g4ara,
+  su = su_altlik / su_defne, oy = oy_kemal / oy_defne; 3 yeter; ödül selin +1). Yan `a4_yan` (oku = oku_dogru / sen_oku, kurs = okuma_anne / okuma_ders,
+  arda = g4sohbet; 2 yeter). d5 süreli karar (varsayılan tdayi_birak). d1 bölündü: sabah d1’de, toplantı d1b’de.
+  g4kavga: akşamüstü altı, baban ile Kemal Bey aynı kırmızı sandalyeye uzanır (“Banka şefiydim, vadeyi bilirim”); Hasan Efendi araya Paşa’lı beşinci
+  sandalyeyi koyar. g4ara (apartman): Arda’nın telefonu (kilit ekranında “Defter: üç kere vurursan çıkarım”) ve Kemal Bey’in gündem kâğıdı →
+  g4_arda_telefon (telefon Defne’de; d2’de Defne’nin cebinde titrer) / g4_kemal_telefon (Kemal Bey toplantıda “Defter” yazan telefonu çıkarır).
+  g4sohbet: Kuzguncuk’tayken Arda yazar, Kemal Bey sabah boruya üç kere vurmuş, balkonda iki çaylı tepsi → g4_arda_cay (d10’da Arda’nın elinde Kemal
+  Bey’in boş bardağı) / g4_arda_perde. g4sira: Selin’in veda programı (sepet, iki anne aynı masa, yemek, doğruluk mu cesaret mi, on bir) →
+  g4_selin_plan / g4_selin_karisik (5. bölümde sepetin kâğıdının altında). d1, d2, d4, d7, d8, d9’daki dörtten uzun konuşmalar bölündü.
+- 5: soğuk açılış (iskelede yalınayak Selin). Görev `a5_veda` “Telefonsuz bir veda” (ege = iskele_git / sevime_yaz, canta = g5ara, sevim = g5sohbet,
+  sepet = sepet_ben / sepet_anneanne; 3 yeter; ödül selin +1). Yan `a5_yan` (yer = ege_anne / ege_anneanne, sarki = v_ege_sarki / v_ege_selin).
+  e7 süreli karar (varsayılan mektup_sus). e1 -> g5ara (iskele: Ege’nin defterinde “Selin’in vedası. Şarkılar, doğru sırayla.” ve en altta oyuncunun
+  adı; fener direğinde Berlin-İstanbul tek yön bilet koçanı) → g5_ege_liste / g5_ege_canta (e6’da Ege çalarken anılır). e2r artık g5arama’ya gider:
+  cumartesi üçte mutfakta hoparlör; anneanne Turgut’un telefonundan arar, “bekârlığa veda”yı nikâhtan caymak sanar (“Ben de elli iki yıl önce
+  uğurladım”). g5sohbet: Sevim Hanım’a çubuk → g5_sevim_yayinsiz (çubuğun ucunda ışık yok) / g5_sevim_cubuk (halka ışık yanıyor); ikisi de eski
+  e2r yolundan e3g / e3k’ye gider.
+- 6: soğuk açılış (koridorda kırmızı kayıt noktası). Görev `a6_bekleme` (araba = araba_ben / araba_anne, firin = firin_ac / firin_arda, yuzuk = g6ara,
+  anneanne = ameliyat_simdi / ameliyat_sonra; 3 yeter). Yan `a6_yan` (arda = g6sohbet, sahiplen = ses_sahiplen). f8 süreli karar (varsayılan yuz_bekle).
+  f4b -> g6kavga: gece onda çay makinesinin önü; Selin’in nöbet tablosu, annen “Otuz iki yıldır kalıyorum”, Kemal Bey termosla mercimek ve karısının
+  çiçekli yastığı (“On iki yıllık çorba borcum var. Faiziyle.”). Acilde babanın alyansı el şişmeden çıkarıldı (içinde N ve G). g6ara: ilan panosunda
+  boş “Karaca N. Kişisel eşya” zarfı, ıslak zemin levhasının dibinde yüzük → g6_yuzuk (annen yüzüğü kendi yüzüğünün üstüne takar; f7’de anılır) /
+  g6_yuzuk_yok. g6sohbet: Arda evden, kırk dolmanın on ikisi, “babam iyi mi” → g6_arda_dogru (f10’da sabah altıda Defne’nin mercimeğiyle fırına ilk o
+  gelir) / g6_arda_iyi_dedi. f2, f3, f4, f4b, f7, f9’daki dörtten uzun konuşmalar bölündü.

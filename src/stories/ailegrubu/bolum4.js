@@ -27,11 +27,36 @@ import { N } from '../_ortak.js';
 //   alaz_firin_davet / alaz_madde / alaz_uzak    bahçede Alaz
 //   veda_karaoke / veda_sakin / veda_surpriz     Selin'in bekârlığa vedası (5. bölüm okur)
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g4soguk; görev a4_toplanti, yan a4_yan. d5 süreli karar (varsayılan tdayi_birak).
+//   d1 bölündü (d1b toplantı). g4kavga: akşamüstü giriş katında kırmızı sandalye kavgası (baba, Kemal Bey, annen, Defne).
+//   g4ara (ara): toplantıdan önce Arda’nın telefonu -> g4_arda_telefon / g4_kemal_telefon (d2’de ve g4sohbet’te anılır)
+//   g4sohbet (sohbet): Kuzguncuk’tayken Arda yazıyor, Kemal Bey boruya üç kere vurdu -> g4_arda_cay / g4_arda_perde (d10’da anılır)
+//   g4sira (sıra): Selin’in veda programı -> g4_selin_plan / g4_selin_karisik (5. bölüm e3g ve e3k’de anılır)
 export const cast = {};
 
 export const bolum4 = {
-  start: 'd0',
+  start: 'g4soguk',
+  onceki: [
+    ['Kemal Bey’i fırının önünde oyaladın. “Fırının sahibini tanımıyorum” dedi.', 'kemal_oyala'],
+    ['Defne’yle Arda’yı fırına sakladın. İkisi birlikte hamur yoğurdu.', 'firina_sakla'],
+    ['Ege’nin kulaklığı sende kaldı. İçinde Selin’e ait bir kayıt var.', 'son_vapur'],
+    ['Annenin dünüre “kraliçe” dediği sesli mesaj düğün grubuna düştü.'],
+    ['Apartman grubunda ilan: pazar akşamı sekizde olağanüstü toplantı. Baban yönetici adayı.']],
+  gorevler: [
+    { id: 'a4_toplanti', ad: 'İki babayı barıştır', alt: 'Kemal Bey’in yanlış mesajı herkesin elinde. Akşam sekizde olağanüstü toplantı var.',
+      adimlar: [{ id: 'tesekkur', ad: 'Kemal Bey’e teşekkürü ulaştır' }, { id: 'telefon', ad: 'Arda’nın telefonunu Kemal Bey’den önce bul' }, { id: 'su', ad: 'Balkon suyuna bir çözüm bul' }, { id: 'oy', ad: 'Oylamada iki babayı da kazandır' }], gerek: 3,
+      odul: { set: 'a4_toplanti', guven: { selin: +1 }, not: 'Nebahat Hanım tutanağın en altına “Toplantı kazasız bitti” yazdı. Altını iki kere çizdi.' } },
+    { id: 'a4_yan', ad: 'Kuzguncuk’ta kimse yalnız kalmasın', yan: true, alt: 'Pazartesi on bir. Bir müteahhit, bir dosya, bir de okuyamayan bir anneanne.',
+      adimlar: [{ id: 'oku', ad: 'Sözleşmeyi anneannenle oku' }, { id: 'kurs', ad: 'Anneannenin sırrına ortak ol' }, { id: 'arda', ad: 'Arda’ya cesaret ver' }], gerek: 2,
+      odul: { not: 'Anneannen çarşamba kursunda tahtaya ilk kelimesini yazacak: “Ev.”' } }],
   nodes: {
+    g4soguk: { set: 'apartman', mood: 'gece', soguk: true, lines: [
+      [N, 'Akşam sekiz. On iki plastik sandalye, dördü kırmızı. Ortadaki sandalyede bir kedi oturuyor.'],
+      [N, 'Emekli bir öğretmen kalemini açıyor. İki baba birbirine bakmamak için tavana bakıyor.'],
+      [N, '“Üçüncü kat” diyor öğretmen. Dört kişi aynı anda “Burada” diyor, dört ayrı tonda.'],
+      [N, 'Bu yoklamadan önce bir mesaj silinecek. Pazar sabahı, dokuzu yirmi geçe.']],
+      next: 'd0' },
+
     d0: { set: 'ev', bolum: 'Bölüm 4 · Olağanüstü Toplantı', on: ['baba', 'anne', 'arda'], lines: [
       [N, 'Pazar sabahı, dokuzu yirmi geçe. Bu sefer yanlış mesaj üst kattan geliyor: Kemal Bey yazmış.'],
       [N, 'Kemal Bey üst kat komşunuz. Babanla on iki yıldır küsler.'],
@@ -68,9 +93,9 @@ export const bolum4 = {
       [N, 'Napıyosun?']],
       ipucu: 'İki baba aynı sırrın iki ucunu tutuyor. Hangi ucu çekersen, akşamki toplantıda iki adamın birbirine nasıl bakacağı değişir.',
       choices: [
-        { t: 'Balkona çık, babanın yanında dur: “Baba, ona teşekkür etmen lazım.”', to: 'd1', set: 'kemal_babaya', toast: 'Baban ıslak bıyığını sıvazladı.' },
+        { t: 'Balkona çık, babanın yanında dur: “Baba, ona teşekkür etmen lazım.”', to: 'd1', set: 'kemal_babaya', toast: 'Baban ıslak bıyığını sıvazladı.', adim: 'a4_toplanti.tesekkur' },
         { t: 'Üst kata çık, Kemal Bey’in kapısını çal', to: 'd1', set: 'kemal_kapi', toast: 'Kapıyı Defne açtı.' },
-        { t: 'Defne’ye yaz: “Babana söyle, mesajı biz de gördük. Teşekkürler.”', to: 'd1', set: 'kemal_defne', guven: { selin: +1 }, toast: 'Arda telefonunu göğsüne bastırdı.' }] },
+        { t: 'Defne’ye yaz: “Babana söyle, mesajı biz de gördük. Teşekkürler.”', to: 'd1', set: 'kemal_defne', guven: { selin: +1 }, toast: 'Arda telefonunu göğsüne bastırdı.', adim: 'a4_toplanti.tesekkur' }] },
 
     d1: { set: 'apartman', on: ['baba', 'kemal', 'defne'], lines: [
       [N, 'Balkona çıkıyorsun. Üst kattan damlayan su ikinizin arasına düşüyor.', 'kemal_babaya'],
@@ -83,6 +108,62 @@ export const bolum4 = {
       [N, 'Defne omuz silkiyor: “Akşam toplantıda görüşürsünüz. Babam sizin oy vereceğinizi umuyor. Bunu ben söylemedim.”', 'kemal_kapi'],
       [N, 'Defne’ye yazıyorsun. Üç nokta beliriyor, kayboluyor, yine beliriyor.', 'kemal_defne'],
       [N, 'Sonra cevap: “Babam mesajı silmeye çalışırken telefonu çorbaya düşürdü. Şu an pirinç dolu bir kâsenin içinde. Ama teşekkürü ilettim. Ağzını açtı, kapattı. Bu evet demek.”', 'kemal_defne'],
+      ], next: 'g4kavga' },
+
+    // Akşamüstü, toplantıdan iki saat önce: ortasından başlayan bir sandalye kavgası.
+    g4kavga: { set: 'apartman', on: ['baba', 'kemal', 'anne', 'defne'], lines: [
+      [N, 'Pazar, akşamüstü altı. Toplantıya iki saat var. Hasan Efendi giriş katına plastik sandalyeleri diziyor.'],
+      [N, 'Merdivenden iki ayak sesi aynı anda iniyor. Baban üçüncü kattan, Kemal Bey dördüncüden. İkisi de aynı kırmızı sandalyeye uzanıyor.'],
+      ['kemal', 'Bu sandalye boş mu?'],
+      ['baba', 'Boş değil. Ben oturacağım.'],
+      ['kemal', 'Şu an oturmuyorsunuz ama.'],
+      ['baba', 'Oturacağım dedim. Gelecek zaman. Banka şefiydim, vadeyi bilirim.'],
+      [N, 'Annen elinde cam beziyle iniyor. Arkasında Defne, koltuğunun altında bir plak kabı. İçinde plak yok, toplantı notları var.'],
+      ['anne', 'Nihat, bırak o sandalyeyi. İki saat sandalye mi bekleyeceksin?'],
+      [N, '“Baba, sen de bırak” diyor Defne. “Dün kırmızı sandalyede belim tuttu diyordun.”'],
+      ['kemal', 'Belim tutar. Gururum tutmaz.'],
+      ['baba', 'Benimki de. Gururum bankadan emekli olmadı.'],
+      [N, 'Hasan Efendi beşinci kırmızı sandalyeyi getirip ikisinin arasına koyuyor. Üstüne Paşa’yı oturtuyor. Kedi hemen yatıyor.'],
+      ['anne', 'Bakın. Kedi bile uzlaştı.'],
+      [N, '“Paşa aday olsun” diyor Defne. “Bence kazanır.”'],
+      [N, 'Kemal Bey bir an gülecek gibi oluyor, sonra hatırlayıp öksürüyor. Baban da öksürüyor. Aynı öksürük, iki ayrı kat.'],
+      ['kemal', 'Toplantıda görüşürüz, Karaca.'],
+      ['baba', 'Görüşürüz, Kaya.'],
+      [N, 'İkisi aynı anda merdivene yönelip aynı basamakta omuz omuza sıkışıyor. Defne sana dönüp dudaklarıyla soruyor: “Arda nerede?”']],
+      tepki: [{ satir: 5, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Vade ciddi iştir.' }, { t: '(sandalyeyi tut)', y: 0 }, { t: 'Baba, ayıp.', y: -1, ifade: 'kizgin', cevap: 'Ayıp olan on iki yıl.' }] }],
+      next: 'g4ara' },
+
+    // Mini oyun (ara): toplantıdan önce giriş katı; Arda’nın telefonu Kemal Bey’den önce bulunmalı.
+    g4ara: { set: 'apartman', lines: [
+      [N, 'Arda yarım saat önce buradaydı, Defne’yle sandalye taşıdı. Sonra Arda gitti, telefonu kaldı.'],
+      [N, 'Kemal Bey merdivenden geri iniyor, gözlüğünü unutmuş. Telefonun ekranında “Defter” yazıyor.']],
+      ipucu: 'Bir telefon düştüğü yerde kalır. Bir kâğıt ise ılık bir yere bırakılır. Kemal Bey gözlüğünü bulmadan bak.',
+      oyun: { tur: 'ara', soru: 'Kemal Bey gözlüğünü bulmadan Arda’nın telefonunu bul.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'telefon', ad: 'Yerdeki telefon', t: 'Sandalyenin dibinde Arda’nın telefonu. Kilit ekranında: “Defter: üç kere vurursan çıkarım.” Cebine atıyorsun.' },
+          { yer: 'kalorifer', ad: 'Kalorifer', t: 'Kaloriferin üstünde Kemal Bey’in gündem kâğıdı. Üçüncü madde: “Gece gürültüleri. Üçüncü kat. Sabah dörtte kapı.”' },
+          { yer: 'vazo', ad: 'Pervazdaki vazo', bos: true, t: 'Vazoda plastik bir gül. Tozunda biri parmağıyla kalp çizmiş. Beşinci katın yeni evlileri, kesin.' },
+          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Zincirdeki ampullerden biri yanıp sönüyor. Bu apartman on iki yıldır bu ampulü konuşuyor.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Sokakta Arda yok. Karşı apartmanda bir teyze, sizin giriş katınızı dizi izler gibi izliyor.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının altında on iki yıllık bir aidat makbuzu. Kimin olduğunu sormuyorsun. Biliyorsun.' }],
+        sonucMetni: { tamam: 'Telefon cebinde, gündem aklında. Kemal Bey gözlüğünü lambaderin dibinde buluyor.', eksik: 'Kemal Bey gözlüğünü takıyor. Sandalyenin dibine eğiliyor. Telefonu o buluyor.' } },
+      choices: [
+        { t: 'Arda’nın telefonunu Kemal Bey’den önce buldun.', to: 'g4ara_iyi', sonuc: 'tamam', set: 'g4_arda_telefon', adim: 'a4_toplanti.telefon' },
+        { t: 'Telefonu Kemal Bey buldu.', to: 'g4ara_kotu', set: 'g4_kemal_telefon' }] },
+
+    g4ara_iyi: { set: 'apartman', on: ['defne'], lines: [
+      [N, 'Telefonu Defne’ye uzatıyorsun. Defne ekrana bakıyor, kızarıyor, telefonu iki eliyle göğsüne bastırıyor.'],
+      [N, '“Arda bunu kaybettiğini bilse bayılır” diyor Defne. “Ben veririm. Bayılmasın.”'],
+      [N, 'Merdivende Kemal Bey gözlüğünü takıp gündem kâğıdına bakıyor. Üçüncü maddenin altını bir kere daha çiziyor.']],
+      next: 'd1b' },
+
+    g4ara_kotu: { set: 'apartman', on: ['kemal', 'defne'], lines: [
+      [N, 'Kemal Bey telefonu yerden alıp ekranına bakıyor. “Defter” diye okuyor. “Kimin defteri bu?”'],
+      ['kemal', 'Toplantıda sahibine veririm. Herkesin önünde. Kayıp eşya gündem dışıdır ama ben sorarım.'],
+      [N, 'Telefonu ceketinin iç cebine koyuyor. Defne merdivenin başında donup kalıyor.']],
+      next: 'd1b' },
+
+    d1b: { set: 'apartman', on: ['baba', 'kemal', 'defne'], lines: [
       [N, 'Akşam sekiz, apartmanın giriş katı.'],
       [N, 'Kapıcı Hasan Efendi’nin dairesinin önündeki küçük boşluğa on iki plastik sandalye dizilmiş: dördü kırmızı, sekizi beyaz.'],
       [N, 'Kırmızılar, tecrübeyle sabit, önce dolacak.'],
@@ -110,6 +191,7 @@ export const bolum4 = {
       ['kemal', 'Sayın komşular. Gündem bir: balkon suyu.'],
       ['kemal', 'Benim saksılarımın suyunun aşağı kata damladığı söyleniyor. On iki yıldır söyleniyor.'],
       ['kemal', 'Ben de on iki yıldır sulamaya devam ediyorum. Çünkü saksı sulanır.'],
+      [N, 'Kemal Bey durup bardağından bir yudum su içiyor. Yeni evliler bunu da komik buluyor.'],
       ['kemal', 'Bu bir doğa kanunudur.'],
       ['baba', 'Gömleklerim de yıkanır. Bu da bir doğa kanunu.'],
       ['baba', 'On iki yıldır gömleklerim iki kere yıkanıyor. Bir kere makinede, bir kere sardunyanızla.'],
@@ -119,9 +201,9 @@ export const bolum4 = {
       [N, 'Nebahat Hanım kalemini kaldırıp “Bir öneri var mı?” diye soruyor ve sınıfın en arka sırasına bakar gibi sana bakıyor. Ne diyorsun?']],
       ipucu: 'Bazen bir kavganın çözümü bir saksı altlığı kadar küçüktür. Ama kimin tarafından önerildiği, iki adamın gururunu nasıl kurtaracağını belirler.',
       choices: [
-        { t: '“Saksı altlığı. İkisini ben alırım. Fırından ekmek karşılığı.”', to: 'd2', set: 'su_altlik', toast: 'Nebahat Hanım tutanağa “altlık” yazdı. Altını çizdi.' },
+        { t: '“Saksı altlığı. İkisini ben alırım. Fırından ekmek karşılığı.”', to: 'd2', set: 'su_altlik', toast: 'Nebahat Hanım tutanağa “altlık” yazdı. Altını çizdi.', adim: 'a4_toplanti.su' },
         { t: '“Babam haklı. On iki yıl yeter.”', to: 'd2', set: 'su_baba', toast: 'Baban dikleşti. Kemal Bey şapkasını sıktı.' },
-        { t: '“Defne’nin bir önerisi vardı galiba?”', to: 'd2', set: 'su_defne', toast: 'Defne sana bir an şaşkın baktı. Sonra ayağa kalktı.' }] },
+        { t: '“Defne’nin bir önerisi vardı galiba?”', to: 'd2', set: 'su_defne', toast: 'Defne sana bir an şaşkın baktı. Sonra ayağa kalktı.', adim: 'a4_toplanti.su' }] },
 
     d2: { set: 'apartman', on: ['kemal', 'baba', 'defne', 'arda'], lines: [
       [N, '“Saksı altlığı” diyorsun. “İkisini ben alırım. Fırından ekmek karşılığı.”', 'su_altlik'],
@@ -143,6 +225,7 @@ export const bolum4 = {
       ['kemal', 'Gündem üç. Gece gürültüleri.'],
       ['kemal', 'Apartmanımızın üçüncü katından, gece yarısı ve sabaha karşı, kalorifer borusuna vurma sesleri geliyor. Üç kere.'],
       ['kemal', 'Bazen iki kere. Ayrıca sabah dörtte bir kapı kapanıyor.'],
+      [N, 'Kemal Bey gözlüğünün üstünden babana bakıyor. Baban kravatının ucundaki una bakıyor.'],
       ['kemal', 'Her sabah. Dörtte.'],
       [N, 'Herkes üçüncü kata, yani size bakıyor. Baban öksürüyor, çünkü sabah dörtteki kapı onun kapısı.'],
       [N, 'Annen babanın kravatına bakıyor. Arda duvarda donup kalıyor, borunun öbür ucu tam karşısında oturuyor.'],
@@ -156,6 +239,8 @@ export const bolum4 = {
       [N, 'Nebahat Hanım kalemi havada bekliyor, Kemal Bey bekliyor, baban bekliyor.'],
       [N, 'Kimse borunun kim tarafından çalındığını sormuyor, ama herkes birinin cevap vereceğini biliyor.'],
       [N, 'Paşa Hasan Efendi’nin kucağından inip Arda’nın ayaklarının dibine yatıyor. Kediler her zaman suçluyu bulur.'],
+      [N, 'Defne’nin cebinde Arda’nın telefonu titriyor. Defne kıpırdamıyor. Arda telefonunu kaybettiğini hâlâ bilmiyor.', 'g4_arda_telefon'],
+      [N, 'Kemal Bey ceketinin iç cebinden bir telefon çıkarıyor: “Bir de bu bulundu. Ekranında Defter yazıyor.” Arda duvarın rengine dönüyor.', 'g4_kemal_telefon'],
       [N, 'Napıyosun?']],
       ipucu: 'Bir borunun sesi bir aşk mektubudur, ama bir apartman toplantısında yalnızca gürültüdür. Kimin adına cevap vereceğin, kardeşinin bu apartmanda nasıl yaşayacağını değiştirir.',
       choices: [
@@ -198,8 +283,8 @@ export const bolum4 = {
       ipucu: 'Bir apartmanın yöneticisini seçmek küçük bir iştir. Ama bir oy, bazen iki adamın on iki yıllık kavgasının nasıl biteceğini söyler.',
       choices: [
         { t: 'Babana oy ver', to: 'd4', set: 'oy_baba', toast: 'Baban kravatını düzeltti.' },
-        { t: 'Kemal Bey’e oy ver: “Kırk yıllık bir borcu ödeyen adam yönetici olur.”', to: 'd4', set: 'oy_kemal', guven: { selin: +1 }, toast: 'Kemal Bey şapkasını yerden aldı. Yavaşça.' },
-        { t: '“Defne’yi aday gösteriyorum. Damlama sulamayı o hesapladı.”', to: 'd4', set: 'oy_defne', toast: 'Nebahat Hanım üçüncü bir kâğıt kesti.' }] },
+        { t: 'Kemal Bey’e oy ver: “Kırk yıllık bir borcu ödeyen adam yönetici olur.”', to: 'd4', set: 'oy_kemal', guven: { selin: +1 }, toast: 'Kemal Bey şapkasını yerden aldı. Yavaşça.', adim: 'a4_toplanti.oy' },
+        { t: '“Defne’yi aday gösteriyorum. Damlama sulamayı o hesapladı.”', to: 'd4', set: 'oy_defne', toast: 'Nebahat Hanım üçüncü bir kâğıt kesti.', adim: 'a4_toplanti.oy' }] },
 
     d4: { set: 'apartman', mood: 'gece', on: ['ege'], lines: [
       [N, 'Babana oy veriyorsun: dört üç, baban yönetici. Baban kravatını düzeltip ayağa kalkıyor ve ne diyeceğini bilemiyor.', 'oy_baba'],
@@ -227,6 +312,7 @@ export const bolum4 = {
       ['ege', 'Bu bir istifa mektubunun kopyası. Berlin’deki stüdyoya.'],
       ['ege', 'Üç hafta önce verdim. Evimi kapattım.'],
       ['ege', 'Eşyalarımı bir arkadaşın bodrumuna koydum. Dönüş biletim yok.'],
+      [N, 'Ege zarfı dizine koyuyor. Paşa zarfın köşesini kokluyor.'],
       ['ege', 'Kimse bilmiyor. Annem bilmiyor.'],
       ['ege', 'Onur bilmiyor.'],
       [N, 'Zarfın üstünde Ege’nin el yazısıyla Almanca bir adres var. Lisede bütün ödevlerinin kenarına aynı yazıyla şarkı sözleri yazardı.'],
@@ -250,7 +336,7 @@ export const bolum4 = {
         { t: '“Neden bana söylüyorsun, Ege? Annene söyle.”', to: 'd5', set: 'ege_neden', toast: 'Ege bir süre sustu.' },
         { t: '“Onur’a söyle. Abin. Düğünden önce.”', to: 'd5', set: 'ege_onur', guven: { selin: +1 }, toast: 'Ege başını salladı. “Haklısın.”' }] },
 
-    d5: { set: 'kuzguncuk', on: ['anneanne', 'turgut', 'selin', 'arda'], lines: [
+    d5: { set: 'kuzguncuk', on: ['anneanne', 'turgut', 'selin', 'arda'], sure: 10, lines: [
       [N, '“Kal o zaman” diyorsun. Ege zarfı cebine koyup gülümsüyor ve tek kelime etmiyor.', 'ege_kal'],
       [N, 'Kalkarken elini bir saniyeliğine omzuna koyup çekiyor. Sokağın sonunda dönüp el sallıyor.', 'ege_kal'],
       [N, 'Gülümsemesi hâlâ orada, bir cümlenin sonu gibi havada.', 'ege_kal'],
@@ -306,7 +392,7 @@ export const bolum4 = {
       choices: [
         { t: '“Dayı, kefalet ne? Annene söyle. Herkesin önünde.”', to: 'd6', set: 'tdayi_borc', toast: 'Turgut Dayı kalemi masaya bıraktı.' },
         { t: 'Dayını bahçenin köşesine çek: “Dayı, gel bir dakika.”', to: 'd6', set: 'tdayi_sor', guven: { selin: +1 }, toast: 'Turgut Dayı erik ağacının arkasına yürüdü.' },
-        { t: 'Hiçbir şey söyleme. Anneanneye bırak.', to: 'd6', set: 'tdayi_birak', toast: 'Anneannen kalemi aldı. Tuttu. Bıraktı.' }] },
+        { t: 'Hiçbir şey söyleme. Anneanneye bırak.', to: 'd6', set: 'tdayi_birak', toast: 'Anneannen kalemi aldı. Tuttu. Bıraktı.', varsayilan: true }] },
 
     d6: { set: 'kuzguncuk', on: ['turgut', 'anneanne'], lines: [
       [N, '“Dayı, kefalet ne?” Turgut Dayı kalemi bırakıyor, Bülent Bey güneş gözlüğünü çıkarıyor.', 'tdayi_borc'],
@@ -337,9 +423,9 @@ export const bolum4 = {
       [N, 'Senin sesini bekliyor. Ne okuyacaksın?']],
       ipucu: 'Bir kâğıdı okuyan, onu dinleyenin ne öğreneceğini seçer. Doğruyu okumak, bir maddeyi atlamak ya da kâğıdı geri vermek; her biri bir sırra dokunur.',
       choices: [
-        { t: 'Olduğu gibi oku. Üçüncü sayfadaki maddeyi de.', to: 'd7', set: 'oku_dogru', guven: { selin: +1 }, toast: 'Bülent Bey güneş gözlüğünü yeniden taktı.' },
+        { t: 'Olduğu gibi oku. Üçüncü sayfadaki maddeyi de.', to: 'd7', set: 'oku_dogru', guven: { selin: +1 }, toast: 'Bülent Bey güneş gözlüğünü yeniden taktı.', adim: 'a4_yan.oku' },
         { t: 'O maddeyi atla. Anneannen üzülmesin.', to: 'd7', set: 'oku_atla', toast: 'Selin sana kaşlarını kaldırdı. Gördü.' },
-        { t: 'Kâğıdı nazikçe geri ver: “Anneanne, sen oku. Ben yanındayım.”', to: 'd7', set: 'sen_oku', toast: 'Anneannenin elleri bir an durdu.' }] },
+        { t: 'Kâğıdı nazikçe geri ver: “Anneanne, sen oku. Ben yanındayım.”', to: 'd7', set: 'sen_oku', toast: 'Anneannenin elleri bir an durdu.', adim: 'a4_yan.oku' }] },
 
     d7: { set: 'kuzguncuk_oda', on: ['anneanne'], lines: [
       [N, 'Olduğu gibi okuyorsun. Üçüncü sayfada sesin bir an takılıyor, sonra devam ediyor: “İki yıl, kendi konutunu kendisi temin eder.”', 'oku_dogru'],
@@ -366,6 +452,7 @@ export const bolum4 = {
       ['anneanne', 'Bunu kimse bilmez. Annen bilmez, Turgut bilmez.'],
       ['anneanne', 'Deden bilirdi. O okurdu bana.'],
       ['anneanne', 'Gazeteyi, mektupları, faturaları. Öldükten sonra kimse okumadı.'],
+      [N, 'Anneannen sedirdeki mavi defteri dizine çekiyor. Kapağını açmıyor.'],
       ['anneanne', 'Ben de kimseye söylemedim. Sesli mesaj atarım.'],
       ['anneanne', 'Sesli mesaj okunmaz.'],
       [N, 'Anneannen yetmiş sekiz yaşında, Kuzguncuk’taki ilkokulun bir sınıfında, çarşamba akşamları bir okuma yazma kursuna gidiyor.'],
@@ -375,6 +462,7 @@ export const bolum4 = {
       ['anneanne', 'Sözleşmeyi okuyamadım. İki kelime okudum: satıcı, ve ev.'],
       ['anneanne', 'Gerisi karınca gibi. Ama okuyacağım.'],
       ['anneanne', 'Selin’in düğününe kadar okuyacağım. Selin’in nikâh defterine adımı kendim yazacağım.'],
+      [N, 'Anneannen başparmağına bakıyor. Kırk yıldır her kâğıda o parmağı bastı.'],
       ['anneanne', 'Şahit olacağım. Parmak basmadan.'],
       [N, 'Anneannen mavi defteri sana uzatıyor: “Bunu bir kere sen gör. Bir kişi görsün. Herkes değil, bir kişi.”'],
       [N, 'Son sayfadaki yarım cümle duruyor: Ben bu evi. Kalemi alıp devamını yazmak ister gibi bakıyor, ama yazmıyor.'],
@@ -386,9 +474,9 @@ export const bolum4 = {
       ['anneanne', 'Ben kırk yıl taşıdım. Ne yapacaksın onunla?']],
       ipucu: 'Anneannen sana yetmiş sekiz yıllık bir sırrı verdi. Onu saklamak, paylaşmak ya da onunla birlikte bir şey yapmak; her biri düğün günü bir nikâh defterinde görünecek.',
       choices: [
-        { t: '“Kimseye söylemem. Senin sırrın.”', to: 'd8', set: 'okuma_sir', toast: 'Anneannen başını salladı. Bir kez.' },
-        { t: '“Anneme söyle anneanne. O da bilmek ister.”', to: 'd8', set: 'okuma_anne', guven: { selin: +1 }, toast: 'Anneannen “Sonra” dedi. Ama düşündü.' },
-        { t: '“Çarşamba akşamları seninle kursa geleyim. Ödevlerine bakarım.”', to: 'd8', set: 'okuma_ders', toast: 'Anneannen güldü. “Sen benim öğretmenim mi olacaksın?”' }] },
+        { t: '“Kimseye söylemem. Senin sırrın.”', to: 'g4sohbet', set: 'okuma_sir', toast: 'Anneannen başını salladı. Bir kez.' },
+        { t: '“Anneme söyle anneanne. O da bilmek ister.”', to: 'g4sohbet', set: 'okuma_anne', guven: { selin: +1 }, toast: 'Anneannen “Sonra” dedi. Ama düşündü.', adim: 'a4_yan.kurs' },
+        { t: '“Çarşamba akşamları seninle kursa geleyim. Ödevlerine bakarım.”', to: 'g4sohbet', set: 'okuma_ders', toast: 'Anneannen güldü. “Sen benim öğretmenim mi olacaksın?”', adim: 'a4_yan.kurs' }] },
 
     d8: { set: 'kuzguncuk', on: ['alaz'], lines: [
       [N, 'Bahçeye çıktığında Alaz erik ağacının dibinde diz çökmüş, makinesini kovaya doğrultmuş.'],
@@ -420,6 +508,7 @@ export const bolum4 = {
       ['alaz', 'Bu arada. On dördüncü maddeyi bir avukata sordum.'],
       ['alaz', 'Avukat güldü. Dedi ki, nedime aile bireyi değildir, görevlidir.'],
       ['alaz', 'Görevliyle görevli arasında duygusal ilişki... sözleşmede yazmıyor. Yani hukuken... bilmiyorum.'],
+      [N, 'Alaz makinesini kovadan sana çeviriyor. Deklanşöre basmıyor.'],
       ['alaz', 'Avukat da bilmiyor. Avukat da güldü sadece.'],
       [N, 'Alaz bunu söylerken kayışı parmağına dolamıyor. Elleri boş ve nereye koyacağını bilmiyor.'],
       [N, 'Cebine koyuyor, çıkarıyor, makinenin kapağına koyuyor. Sonra sana dosdoğru bakıyor.'],
@@ -428,6 +517,7 @@ export const bolum4 = {
       ['alaz', 'Bir şey soracağım. Fotoğrafçı olarak değil.'],
       ['alaz', 'Sen sabahları napıyorsun? Yani çok sabah.'],
       ['alaz', 'Beşte, altıda. Ben o saatte ışık çekerim.'],
+      [N, 'Alaz bir an susuyor. Kovadaki kuş yuvaya bir dal daha taşıyor.'],
       ['alaz', 'Ama tek başıma. Işık tek başına çekilince... fazla ışık oluyor.'],
       [N, 'Sabah dört, babanın fırını, Rıza Usta, sıcak ekmeğin ilk kokusu. Alaz’ın sorusu havada asılı duruyor.'],
       [N, 'Kovadan bir kuş çıkıp uçuyor, sanki cevabı beklemeye dayanamamış. Ne diyorsun?']],
@@ -465,6 +555,7 @@ export const bolum4 = {
       ['selin', 'Bu hafta sonu bekârlığa veda. Benim.'],
       ['selin', 'Tabloda var. Sevim Hanım istedi, annem istedi, kuzenler istedi.'],
       ['selin', 'Ben istemiyorum. Ama tabloda var.'],
+      [N, 'Selin kalem kapağını dişliyor, sonra kapağı sana doğrultuyor.'],
       ['selin', 'Ve organizatör sensin. Tabloda o da var.'],
       [N, 'Selin bunu söylerken gülmüyor, ama gülümsememek için büyük çaba harcıyor.'],
       [N, 'Tablonun on ikinci satırı: “Bekârlığa veda. Organizasyon: {ad}.” Yanında küçük bir not: “Bütçe: yok.”'],
@@ -472,6 +563,7 @@ export const bolum4 = {
       ['selin', 'Bir şart. Yanlış mesaj yok.'],
       ['selin', 'Bu ailede herkes bu ay bir gruba yanlış mesaj attı. Babam, Arda, annem, Kemal Bey.'],
       ['selin', 'Bekârlığa vedamda kimse telefonuna dokunmayacak. Ben de dahil.'],
+      [N, 'Selin kendi telefonuna bakıyor. Ekranı ters çeviriyor.'],
       ['selin', 'Özellikle ben.'],
       [N, 'Selin kapının kenarına yaslanıp dizüstünü göğsüne bastırıyor. Arkasında erik ağacı, kova, mandal.'],
       [N, '“Anneannem bugün kâğıdı sana uzattı” diyor. “Bana değil. Bana hiç uzatmaz. Ben hep tablo tutarım, o yüzden. Sen hep okursun.”'],
@@ -482,10 +574,71 @@ export const bolum4 = {
       [N, 'Satırın yanında bir boşluk seni bekliyor: Tema. Ne yazacaksın?']],
       ipucu: 'Ablanın bekârlığa vedasının biçimini sen seçiyorsun. Ama bir eğlence, bir sessizlik ya da bir sürpriz; her biri Selin’in o gece neyi söyleyip neyi saklayacağını değiştirebilir.',
       choices: [
-        { t: '“Karaoke. Eski bir gazinoda. Herkes şarkı söyler, kimse telefona bakmaz.”', to: 'd10', set: 'veda_karaoke', toast: 'Selin tabloya “karaoke” yazdı. Sonra sildi. Sonra yine yazdı.' },
-        { t: '“Sakin bir şey. Sadece kadınlar, anneannenin bahçesi, gece.”', to: 'd10', set: 'veda_sakin', guven: { selin: +1 }, toast: 'Selin başını omzuna yasladı. Bir saniye.' },
-        { t: '“Sürpriz. Sana hiçbir şey söylemeyeceğim.”', to: 'd10', set: 'veda_surpriz', toast: 'Selin bir kalem kapağını ikiye ısırdı.' }] },
+        { t: '“Karaoke. Eski bir gazinoda. Herkes şarkı söyler, kimse telefona bakmaz.”', to: 'g4sira', set: 'veda_karaoke', toast: 'Selin tabloya “karaoke” yazdı. Sonra sildi. Sonra yine yazdı.' },
+        { t: '“Sakin bir şey. Sadece kadınlar, anneannenin bahçesi, gece.”', to: 'g4sira', set: 'veda_sakin', guven: { selin: +1 }, toast: 'Selin başını omzuna yasladı. Bir saniye.' },
+        { t: '“Sürpriz. Sana hiçbir şey söylemeyeceğim.”', to: 'g4sira', set: 'veda_surpriz', toast: 'Selin bir kalem kapağını ikiye ısırdı.' }] },
 
+    // Mini oyun (sohbet): Kuzguncuk’tayken Arda Moda’dan yazıyor. Kemal Bey sabah boruya üç kere vurmuş.
+    g4sohbet: { set: 'kuzguncuk', lines: [
+      [N, 'Telefonun titriyor. Arda. Arda yazmaz, sesli mesaj da atmaz. Arda boruya vurur. Bugün yazıyor.']],
+      ipucu: 'Arda yıllardır borudan konuşuyor. Ona bir kapı göstermek, borudan daha çok ses çıkarır.',
+      oyun: { tur: 'sohbet', kim: 'arda', soru: 'Arda Moda’dan yazıyor. Cevap ver.', akis: [
+        ['arda', 'acil'],
+        ['arda', 'kemal bey bu sabah boruya vurdu. üç kere'],
+        ['arda', 'telefonumu defne getirdi. sen bulmuşsun. borcum var', 'g4_arda_telefon'],
+        ['arda', 'dün telefonumu herkesin önünde verdi. bugün boruya vuruyor. adam oyun oynuyor', 'g4_kemal_telefon'],
+        { secenek: [
+          { t: 'Üç kere ne demek, biliyorsun. Balkona çık.', y: 1, cevap: [['arda', 'BİLİYORUM ne demek. o yüzden acil']] },
+          { t: 'Tesisattır. Kalorifer genleşiyor.', y: 0, cevap: [['arda', 'tesisat ritimle mi genleşir']] },
+          { t: 'Bana ne Arda, ben Kuzguncuk’tayım.', y: -1, cevap: [['arda', 'tamam. ölürsem tutanağa geçer']] }] },
+        ['arda', 'balkona çıktım. kemal bey de balkonda. elinde tepsi'],
+        ['arda', 'tepside iki çay. biri bana mı'],
+        { secenek: [
+          { t: 'Çayı al. Teşekkür et. Gözüne bak.', y: 1, sonuc: 'cesaret', cevap: [['arda', 'aldım. şeker sordu. iki dedim. defne üç attığımı söylemiş']] },
+          { t: 'İçeri gir, perdeyi çek.', y: -1, sonuc: 'saklan', cevap: [['arda', 'çektim. çay balkonda soğuyor. adam hâlâ bekliyor']] }] }],
+        sonucMetni: { cesaret: 'Arda bir fotoğraf atıyor: balkon demirinin üstünde iki çay bardağı. Biri boş.', saklan: 'Arda çevrimdışı. Moda’da bir balkonda bir çay soğuyor.' } },
+      choices: [
+        { t: 'Arda Kemal Bey’in çayını aldı.', to: 'g4sohbet_iyi', sonuc: 'cesaret', set: 'g4_arda_cay', adim: 'a4_yan.arda' },
+        { t: 'Arda perdeyi çekti.', to: 'g4sohbet_kotu', set: 'g4_arda_perde' }] },
+
+    g4sohbet_iyi: { set: 'kuzguncuk', on: ['anneanne'], lines: [
+      [N, 'Fotoğrafı anneannene gösteriyorsun. Anneannen gözlerini kısıp ekrana yaklaşıyor.'],
+      ['anneanne', 'İki bardak. Biri boş. Bu iyi. Boş bardak barıştır.'],
+      [N, 'Telefonu geri veriyor. Okuyamadığı ne varsa, bardakları okuyor.']],
+      next: 'd8' },
+
+    g4sohbet_kotu: { set: 'kuzguncuk', lines: [
+      [N, 'Moda’da bir balkonda bir çay soğuyor. Kuzguncuk’ta, erik ağacının altında, sen ekrana bakıyorsun.'],
+      [N, 'Arda bir şey daha yazıyor, siliyor. Kalorifer borusu gibi: bir vuruş, sonra sessizlik.']],
+      next: 'd8' },
+
+    // Mini oyun (sıra): Selin’in veda programı.
+    g4sira: { set: 'kuzguncuk', on: ['selin'], lines: [
+      ['selin', 'Tamam. Tema tamam. Şimdi program. Sırayla, saatiyle.'],
+      [N, 'Selin tablonun yeni sekmesini açıyor. Sekmenin adı “Veda_SON”. Henüz “son2” olmamış.'],
+      ['selin', 'İki kuralım var. Telefonlar kapıda gider. On birde herkes evinde. Arası senin.'],
+      ['selin', 'Bir de oyun tok karnına. Aç insan cesaret seçer, sonra pişman olur.'],
+      [N, 'Annenle Sevim Hanım’ı yemekte ayrı masalara oturtursan, yemek bitmeden biri kalkar. Bunu sen de biliyorsun.']],
+      ipucu: 'Selin’in iki kuralı başı ve sonu söylüyor. Arası mideye ve iki annenin gururuna kalmış.',
+      oyun: { tur: 'sira', soru: 'Selin’in veda programını sırala.', hata: 2, kartlar: [
+        'Kapıda herkes telefonunu sepete bırakır.',
+        'Annemle Sevim Hanım aynı masaya oturur.',
+        'Yemek gelir. Kimse diyet konuşmaz.',
+        'Doğruluk mu cesaret mi.',
+        'Saat on bir. Herkes evine.'] },
+      choices: [
+        { t: 'Program Selin’in tablosuna oturdu.', to: 'g4sira_iyi', sonuc: 'dogru', set: 'g4_selin_plan', guven: { selin: +1 } },
+        { t: 'Program karıştı.', to: 'g4sira_kotu', set: 'g4_selin_karisik' }] },
+
+    g4sira_iyi: { set: 'kuzguncuk', on: ['selin'], lines: [
+      ['selin', 'Bu oldu. Bunu basıp kapıya asacağım.'],
+      [N, 'Selin kaydet tuşuna iki kere basıyor. Bir kere de emin olmak için.']],
+      next: 'd10' },
+
+    g4sira_kotu: { set: 'kuzguncuk', on: ['selin'], lines: [
+      ['selin', 'Yemekten önce oyun mu? Aç karnına doğruluk mu? Biri ağlar.'],
+      [N, 'Selin programı baştan yazıyor. Senin sıranın üstüne ince bir çizgi çekiyor. Selin tablodan hiçbir satırı silmez, üstünü çizer.']],
+      next: 'd10' },
     d10: { tel: { ad: 'Karaca ve Aydın Düğün 💍', tur: 'grup' }, set: 'apartman', mood: 'gece', on: [], son: true, lines: [
       [N, 'Selin tabloya “karaoke” yazıyor, siliyor, yine yazıyor. “Ben şarkı söylemem” diyor.', 'veda_karaoke'],
       [N, '“Biliyorum” diyorsun. “O yüzden.”', 'veda_karaoke'],
@@ -514,6 +667,8 @@ export const bolum4 = {
       [N, 'Sonra “Onur yazıyor,” o da kayboluyor.'],
       [N, 'Sonra özelden Ege yazıyor, tek satır: “Annem zarfı açmış. Ben Kuzguncuk’ta, iskeledeyim. Sen bilen tek kişisin. Gelir misin? Gelmezsen anlarım. Görüldü atarsan da anlarım.”'],
       [N, 'Merdivenden ayak sesi geliyor: Arda, elinde telefonu. Bir kat yukarıda da Defne’nin terlikleri.'],
+      [N, 'Arda’nın öbür elinde boş bir çay bardağı. Kemal Bey’in bardağı. Geri götürmeyi unutmuş, ya da unutmak istemiş.', 'g4_arda_cay'],
+      [N, 'Arda bugün balkona hiç çıkmadı. Defne’nin terlikleri yine de merdivende.', 'g4_arda_perde'],
       [N, 'Arda sana bakıyor ve gözleri soruyor: gidecek misin? Bir de Alaz’dan yeni bir bildirim geliyor.'],
       [N, 'Açmıyorsun. Henüz.'],
       [N, 'Arda basamağa, yanına oturuyor: “Kuzguncuk’a son otobüs on bir buçukta. Bilmen için.”'],

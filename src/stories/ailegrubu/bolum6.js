@@ -25,11 +25,37 @@ import { N } from '../_ortak.js';
 //   yuz_acik / yuz_saka / yuz_bekle              mesajın sahibiyle yüz yüze
 //   kutu_bugece / kutu_yarin / kutu_ege          kutu ne zaman açılacak (7. bölüm okur)
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g6soguk; görev a6_bekleme, yan a6_yan. f8 süreli karar (varsayılan yuz_bekle).
+//   f4b -> g6kavga: gece onda çay makinesinin önünde kim kalacak kavgası (annen, Selin, Arda, termosla Kemal Bey)
+//   g6ara (ara): bekleme salonunda babanın alyansı -> g6_yuzuk / g6_yuzuk_yok (f7’de anılır)
+//   g6sohbet (sohbet): Arda evden yazıyor, kırk dolma, "babam iyi mi" -> g6_arda_dogru / g6_arda_iyi_dedi (f10’da anılır) -> f5
+//   2-9. düğümlerdeki dörtten uzun tek kişi konuşmaları anlatıcı satırlarıyla bölündü.
 export const cast = {};
 
 export const bolum6 = {
-  start: 'f0',
+  start: 'g6soguk',
+  onceki: [
+    ['Selin’in silinmiş mesajı kilit ekranında kaldı: Ege’nin mektubu yedi yıldır onda.'],
+    ['Selin’e “Konuşalım” yazdın. “Yarın. Lütfen” dedi.', 'mektup_sor'],
+    ['Selin’e sadece bir kalp attın. Bekledin.', 'mektup_sus'],
+    ['Ege’ye mektubu kime verdiğini sordun.', 'mektup_ege'],
+    ['Sabah dörtte babanın fırınında hamura girdin.', 'sabah_firin'],
+    ['Salon battı, kapora gitti. Düğüne yetmiş altı gün kaldı.']],
+  gorevler: [
+    { id: 'a6_bekleme', ad: 'Bekleme salonunda kimse yalnız kalmasın', alt: 'Baban fırında elini yaktı. Bütün aile aynı salonda, aynı çay makinesinin önünde.',
+      adimlar: [{ id: 'araba', ad: 'Babanı yolda yalnız bırakma' }, { id: 'firin', ad: 'Fırını kapatma' }, { id: 'yuzuk', ad: 'Babanın yüzüğünü bul' }, { id: 'anneanne', ad: 'Anneannenin gözüne bir tarih koy' }], gerek: 3,
+      odul: { set: 'a6_bekleme', not: 'Rıza Usta yarın sabah tezgâha bir ekmek ayıracak. Üstüne parmağıyla bir harf çizecek: K.' } },
+    { id: 'a6_yan', ad: 'Arda’yı da say', yan: true, alt: 'Arda eve gitti. Bu ailede en az soru soran o, en çok merak eden de o.',
+      adimlar: [{ id: 'arda', ad: 'Arda’ya doğruyu yaz' }, { id: 'sahiplen', ad: 'Yanlış mesajını sahiplen' }], gerek: 1,
+      odul: { not: 'Arda gruba yıllardır ilk kez yazı yazacak. Tek kelime: “Doğru.”' } }],
   nodes: {
+    g6soguk: { set: 'hastane', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece yarısı. Bir hastane koridoru. Kırmızı bir nokta, bir saniye sayacı.'],
+      [N, 'Fısıldıyorsun. Sesin koridorun sonuna kadar gidip geri geliyor.'],
+      [N, 'Parmağını kaldırdığında mesaj gidiyor. Yanlış yere.'],
+      [N, 'Bu sesten önce bir kutu raftan inecek. Pazar sabahı, onu çeyrek geçe.']],
+      next: 'f0' },
+
     f0: { set: 'oda', bolum: 'Bölüm 6 · Kayıttaki Ses', on: ['selin'], lines: [
       [N, 'Pazar sabahı, onu çeyrek geçe. Merdivenin üçüncü basamağındasın, elin üst raftaki kutuda.'],
       [N, 'Üstünde Selin’in yazısı: “Üniversite. Notlar. Dokunma.”'],
@@ -114,8 +140,8 @@ export const bolum6 = {
       [N, 'Kim binecek?']],
       ipucu: 'Bir arabada iki eski düşman, bir yanık el ve bir boş koltuk. O koltukta kim oturursa, yolda o konuşma yapılacak.',
       choices: [
-        { t: 'Sen bin. Babanın elini tut.', to: 'f2', set: 'araba_ben', toast: 'Baban sağlam eliyle elini sıktı.' },
-        { t: 'Annene yer aç: “Anne, sen bin.”', to: 'f2', set: 'araba_anne', guven: { selin: +1 }, toast: 'Annen arabaya bindi. Kapıyı sen kapattın.' },
+        { t: 'Sen bin. Babanın elini tut.', to: 'f2', set: 'araba_ben', toast: 'Baban sağlam eliyle elini sıktı.', adim: 'a6_bekleme.araba' },
+        { t: 'Annene yer aç: “Anne, sen bin.”', to: 'f2', set: 'araba_anne', guven: { selin: +1 }, toast: 'Annen arabaya bindi. Kapıyı sen kapattın.', adim: 'a6_bekleme.araba' },
         { t: 'Kemal Bey’e başını salla. Babanla baş başa gitsinler.', to: 'f2', set: 'araba_kemal', toast: 'Kemal Bey arabayı yavaşça çekti.' }] },
 
     f2: { set: 'hastane', on: ['baba', 'anne', 'arda'], lines: [
@@ -159,6 +185,7 @@ export const bolum6 = {
       ['baba', 'Bir ay fırın yok. Rıza Usta tek başına açamaz.'],
       ['baba', 'Yetmiş iki yaşında. Fırın bir ay kapanırsa, müşteri gider.'],
       ['baba', 'Kemal’in unu çürür. Fırın bir daha açılmaz.'],
+      [N, 'Baban sargılı elini dizine koyuyor. Bandajın ucunda un var. Hemşire silememiş.'],
       ['baba', 'Babamın fırını iki kere kapanmış olur.'],
       [N, 'Kemal Bey yerinde kıpırdanıyor: “Un çürümez Nihat. Ben çürütmem.” Baban ona bakıyor, Kemal Bey şapkasını dizinde çeviriyor.'],
       [N, 'Bekleme salonunda iki adam, bir ay ve bir fırın.'],
@@ -171,8 +198,8 @@ export const bolum6 = {
       [N, 'Ne diyorsun?']],
       ipucu: 'Bir babanın fırını bir ay boyunca birinin elinde olacak. O eller sana mı, kardeşine mi ait olacak, yoksa fırın bir ay uyuyacak mı? Bu karar, düğün sabahı bile hatırlanacak.',
       choices: [
-        { t: '“Ben açarım baba. Sabah dörtte.”', to: 'f3', set: 'firin_ac', toast: 'Baban sargılı elini kaldırdı, indirdi.' },
-        { t: '“Arda açsın. Defne de yardım eder.”', to: 'f3', set: 'firin_arda', toast: 'Arda ağzını açtı, kapattı. Defne başını salladı.' },
+        { t: '“Ben açarım baba. Sabah dörtte.”', to: 'f3', set: 'firin_ac', toast: 'Baban sargılı elini kaldırdı, indirdi.', adim: 'a6_bekleme.firin' },
+        { t: '“Arda açsın. Defne de yardım eder.”', to: 'f3', set: 'firin_arda', toast: 'Arda ağzını açtı, kapattı. Defne başını salladı.', adim: 'a6_bekleme.firin' },
         { t: '“Baba, bir ay kapansın. Sen iyileş. Fırın bekler.”', to: 'f3', set: 'firin_kapat', guven: { selin: +1 }, toast: 'Annen elini babanın dizine koydu.' }] },
 
     f3: { set: 'hastane', on: ['ege', 'alaz', 'selin'], lines: [
@@ -196,6 +223,7 @@ export const bolum6 = {
       ['alaz', 'Babanız için. Ben hiçbir şey getiremedim.'],
       ['alaz', 'Sonra hatırladım. Fırının önünde bir sabah çektiğim kare.'],
       ['alaz', 'Babanızın elleri. Hamurun içinde.'],
+      [N, 'Fotoğrafı uzatıyor. Karede iki el, hamura gömülü, unlu.'],
       ['alaz', 'Sağlam.'],
       [N, 'Paketin içinde bir anlık fotoğraf var: babanın elleri, hamurun içinde, un bulutunun ortasında, turuncu ışıkta.', 'alaz_firin_davet'],
       [N, 'Baban fotoğrafı sağlam eline alıp uzun süre bakıyor. “Bu benim elim mi?” diyor.', 'alaz_firin_davet'],
@@ -268,13 +296,14 @@ export const bolum6 = {
       ['anneanne', 'Ameliyat olmam. Selin’in düğünü var.'],
       ['anneanne', 'Ben düğüne göz bandıyla gidemem. Ne derler?'],
       ['anneanne', 'Gelinin anneannesi korsan. Düğünden sonra.'],
+      [N, 'Anneannen gülüyor. Kimse gülmüyor. Doktor Nesrin kalemini cebine koyuyor.'],
       ['anneanne', 'Belki.'],
       [N, 'Annen sana bakıyor, Doktor Nesrin sana bakıyor. Anneannen kimseye bakamıyor.'],
       [N, 'Ama eli senin koluna uzanıp onu buluyor. Ne diyorsun?']],
       ipucu: 'Anneannen görmeden bir düğüne gitmek istiyor; okumayı öğrenmeden bir defter imzalamak. Onu şimdi ameliyata ikna etmek, düğünü beklemek ya da kararı ona bırakmak: üçü de düğün gününü değiştirir.',
       choices: [
-        { t: '“Şimdi ol anneanne. Düğünü görmek için. Selin’i görmek için.”', to: 'f4b', set: 'ameliyat_simdi', guven: { selin: +1 }, toast: 'Anneannen elini sıktı. Uzun.' },
-        { t: '“Düğünden sonra. Söz ver. Ben götüreceğim.”', to: 'f4b', set: 'ameliyat_sonra', toast: 'Anneannen “Söz” dedi. Turgut Dayı gözlerini sildi.' },
+        { t: '“Şimdi ol anneanne. Düğünü görmek için. Selin’i görmek için.”', to: 'f4b', set: 'ameliyat_simdi', guven: { selin: +1 }, toast: 'Anneannen elini sıktı. Uzun.', adim: 'a6_bekleme.anneanne' },
+        { t: '“Düğünden sonra. Söz ver. Ben götüreceğim.”', to: 'f4b', set: 'ameliyat_sonra', toast: 'Anneannen “Söz” dedi. Turgut Dayı gözlerini sildi.', adim: 'a6_bekleme.anneanne' },
         { t: '“Sen bilirsin anneanne. Ama ben yanındayım.”', to: 'f4b', set: 'ameliyat_kendi', toast: 'Anneannen bir süre düşündü.' }] },
 
     f4b: { set: 'hastane', mood: 'gece', on: ['baba'], lines: [
@@ -296,6 +325,7 @@ export const bolum6 = {
       ['baba', 'Babam bu fırında öldü. Sana söylemiştim.'],
       ['baba', 'Ama nasıl öldüğünü söylemedim. Sabah dörtte.'],
       ['baba', 'Hamurun başında. Kalbi.'],
+      [N, 'Baban sağlam eliyle sargılı elini tutuyor. Koridordan bir sedye geçiyor.'],
       ['baba', 'Ben on iki yaşındaydım. Fırın o gün kapandı.'],
       ['baba', 'Annem bir daha açtırmadı. Ben bankacı oldum.'],
       ['baba', 'Hamura hiç dokunmadım. Kırk yıl.'],
@@ -303,6 +333,7 @@ export const bolum6 = {
       ['baba', 'Emekli olduğum gün bankadan çıktım, fırının önünden geçtim. Kepenk paslı.'],
       ['baba', 'Camında bir “Kiralık” yazısı. İkramiye cebimde.'],
       ['baba', 'Annene sormadım. Size sormadım.'],
+      [N, 'Baban bir an gülüyor. Kendi kendine, kısa.'],
       ['baba', 'Kendime bile sormadım. Kiraladım.'],
       ['baba', 'Şimdi elim yandı. Annen bir şey demiyor.'],
       ['baba', 'Annen bir şey demeyince ben her şeyi duyuyorum.'],
@@ -311,6 +342,7 @@ export const bolum6 = {
       [N, 'Şimdi aynı adam bir hastane yatağında, bir sargıya bakıyor.', 'firin'],
       [N, 'O sabah ona “İkramiye nerede?” diye sormuştun, o da “Hesap soran yoğurur” demişti. Şimdi kendi kendine hesap soruyor.', 'baba_kizgin'],
       [N, 'Ama yoğuracak eli yok.', 'baba_kizgin'],
+      [N, 'Baban yastığa yaslanıyor. Gözünü senden ayırmıyor.'],
       ['baba', 'Hata mı yaptım? Söyle.'],
       ['baba', 'Sen dürüstsün. Bu evde en dürüst sensin.'],
       ['baba', 'Ya da en az yalan söyleyen. Bir babanın sorabileceği en zor şeyi soruyorum: hata mı yaptım?'],
@@ -319,10 +351,87 @@ export const bolum6 = {
       [N, 'Ne diyorsun?']],
       ipucu: 'Bir baba sana hayatının kararını soruyor. Ona bir aklama, bir tebessüm ya da bir yön verebilirsin. Hangisini verirsen, fırının kepengi o cevapla açılıp kapanacak.',
       choices: [
-        { t: '“Hayır baba. Hata değil. Dedem de öyle derdi bence.”', to: 'f5', set: 'baba_hata_yok', toast: 'Baban sağlam eliyle yüzünü sildi.' },
-        { t: '“Belki. Ama hayatımda gördüğüm en güzel hata.”', to: 'f5', set: 'baba_guzel_hata', guven: { selin: +1 }, toast: 'Baban güldü. Acıdan yüzünü buruşturarak.' },
-        { t: '“Bunu bana değil, anneme sor baba.”', to: 'f5', set: 'baba_anneyle', toast: 'Baban kapıya baktı. Annen eşikte duruyordu.' }] },
+        { t: '“Hayır baba. Hata değil. Dedem de öyle derdi bence.”', to: 'g6kavga', set: 'baba_hata_yok', toast: 'Baban sağlam eliyle yüzünü sildi.' },
+        { t: '“Belki. Ama hayatımda gördüğüm en güzel hata.”', to: 'g6kavga', set: 'baba_guzel_hata', guven: { selin: +1 }, toast: 'Baban güldü. Acıdan yüzünü buruşturarak.' },
+        { t: '“Bunu bana değil, anneme sor baba.”', to: 'g6kavga', set: 'baba_anneyle', toast: 'Baban kapıya baktı. Annen eşikte duruyordu.' }] },
 
+    // Gece on, çay makinesinin önü: kim kalacak? Ortasından başlayan dörtlü bir kavga.
+    g6kavga: { set: 'hastane', mood: 'gece', on: ['anne', 'selin', 'arda', 'kemal'], lines: [
+      [N, 'Gece onu çeyrek geçe. Bekleme salonunun çay makinesinde “arızalı” yazıyor. Yine de çay veriyor. Aile makinenin önünde.'],
+      ['selin', 'Tablo yaptım. Gece nöbeti, ikişer saat. Ben ikiden dörde.'],
+      ['anne', 'Tablo mablo yok. Ben kalırım. Otuz iki yıldır kalıyorum.'],
+      ['arda', 'Ben de kalabilirim. Gece zaten uyumuyorum.'],
+      ['selin', 'Sen gece oyun oynuyorsun Arda. Hasta başında turnuva olmaz.'],
+      ['arda', 'Turnuva bitti. Kaybettim. Herkes biliyor zaten.'],
+      [N, 'Koridorun ucundan Kemal Bey çıkıyor. Elinde bir termos, koltuğunun altında çiçekli bir yastık. Karısının yastığı.'],
+      ['kemal', 'Mercimek çorbası. Hanım yaptı. Ben taşıdım, o kadar.'],
+      ['anne', 'Kemal Bey, zahmet ettiniz.'],
+      ['kemal', 'Zahmet değil. On iki yıllık çorba borcum var. Faiziyle.'],
+      [N, 'Selin tablosuna “Kemal Bey: çorba” diye bir satır ekliyor. Arda yastığı kucaklıyor, sonra fark edip bırakıyor.'],
+      ['anne', 'Tamam. Ben kalırım, Kemal Bey çorbayı bırakır, siz eve gidersiniz. Konu kapandı.'],
+      ['selin', 'Anne, tablo...'],
+      ['anne', 'Babanın yüzüğü nerede Selin? Onu tablona yazdın mı?'],
+      [N, 'Herkes birbirine bakıyor. Acilde, el şişmeden yüzüğü çıkarmışlardı. Sonra kimse görmedi.']],
+      tepki: [{ satir: 9, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Bankacıyla komşu olunca faiz öğreniyorsun.' }, { t: '(termosu al)', y: 0 }, { t: 'Geç kaldınız.', y: -1, cevap: 'On iki yıl geç. Biliyorum.' }] }],
+      next: 'g6ara' },
+
+    // Mini oyun (ara): boşalan bekleme salonunda babanın alyansı.
+    g6ara: { set: 'hastane', mood: 'gece', lines: [
+      [N, 'Arda’yla Selin eve gidiyor. Kemal Bey de. Annen cam beziyle çay makinesini siliyor, gözü yerde.'],
+      [N, 'Selin giderken tablosunda yeni bir sekme açmış: “Kayıp eşya.” Tek satır: “Yüzük.”']],
+      ipucu: 'Bir yüzük yuvarlanır ve ayağa takılan ilk şeyin dibinde durur. Kişisel eşya ise bir zarfa konur, zarf da bir duvara.',
+      oyun: { tur: 'ara', soru: 'Bekleme salonunda babanın yüzüğünü ara.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'ilan', ad: 'Duvardaki ilan', t: 'İlanın köşesine bir zarf iliştirilmiş: “Karaca N. Kişisel eşya.” Köşesi yırtık. İçi boş.' },
+          { yer: 'islak', ad: 'Islak zemin levhası', t: 'Levhanın ayağının dibinde bir halka parlıyor. Babanın alyansı. İçinde iki harf: N ve G. Bir de biraz un.' },
+          { yer: 'saat', ad: 'Duvar saati', bos: true, t: 'Saat iki saattir onu on geçeyi gösteriyor. Bu salonda zaman da bekliyor.' },
+          { yer: 'serit', ad: 'Yerdeki şeritler', bos: true, t: 'Yeşil şerit kafeteryaya gidiyor. Kafeterya kapalı. Şerit bunu bilmiyor.' },
+          { yer: 'zemin', ad: 'Parlak zemin', bos: true, t: 'Zeminde kendi yüzün. Yorgun. Bir de bir çorba damlası: Kemal Bey’in termosu sızdırıyor.' }],
+        sonucMetni: { tamam: 'Yüzüğü avucunda ısıtıyorsun. Zarfa değil, cebine koyuyorsun.', eksik: 'Temizlikçi levhayı alıp götürüyor. Arkasında bir şey parladı mı? Bilmiyorsun.' } },
+      choices: [
+        { t: 'Babanın yüzüğünü buldun.', to: 'g6ara_iyi', sonuc: 'tamam', set: 'g6_yuzuk', adim: 'a6_bekleme.yuzuk' },
+        { t: 'Yüzük bulunmadı.', to: 'g6ara_kotu', set: 'g6_yuzuk_yok' }] },
+
+    g6ara_iyi: { set: 'hastane', mood: 'gece', on: ['anne'], lines: [
+      [N, 'Yüzüğü annene uzatıyorsun. Annen önce almıyor. Sonra alıp kendi parmağına, kendi yüzüğünün üstüne takıyor.'],
+      ['anne', 'Babana ben veririm. Sabah. El açılınca.']],
+      next: 'g6sohbet' },
+
+    g6ara_kotu: { set: 'hastane', mood: 'gece', on: ['anne'], lines: [
+      [N, 'Annen boş zarfı kapatıp çantasına, cam bezinin yanına koyuyor.'],
+      ['anne', 'Bulunur. Bu evde kaybolan her şey bulunur. Bir tek uyku bulunmaz.']],
+      next: 'g6sohbet' },
+
+    // Mini oyun (sohbet): Arda evden yazıyor.
+    g6sohbet: { set: 'hastane', mood: 'gece', lines: [
+      [N, 'Yirmi dakika sonra telefonun titriyor. Arda, evden. Defne de yanında olmalı, yazım hataları ikiye katlanmış.']],
+      ipucu: 'Bu ailede “iyi” kelimesi bir şifre. Arda şifreyi biliyor. Ona açık konuşan tek kişi sen olabilirsin.',
+      oyun: { tur: 'sohbet', kim: 'arda', soru: 'Arda evden yazıyor. Cevap ver.', akis: [
+        ['arda', 'evdeyiz. annem buzdolabına kırk dolma bırakmış'],
+        ['arda', 'on iki tane yedim. sayıyor mu sence'],
+        { secenek: [
+          { t: 'Ye. Yarın yine sarar. Sinirlenince sarıyor.', y: 1, cevap: [['arda', 'o zaman yarın yüz tane sarar']] },
+          { t: 'Sayıyor. Kırk dediyse kırk.', y: 0, cevap: [['arda', 'defne de iki yedi. yirmi altı kaldı. hesap tutmuyor']] },
+          { t: 'Arda, gece yarısı dolma mı yazıyorsun?', y: -1, cevap: [['arda', 'başka ne yazayım']] }] },
+        ['arda', 'babam iyi mi. doğru söyle'],
+        ['arda', 'gruba bakmıyorum. orda herkes iyi diyor. bu ailede iyi demek kötü demek'],
+        { secenek: [
+          { t: 'İyi değil ama iyi olacak. Bugün elini kendi tuttu.', y: 1, sonuc: 'gercek', cevap: [['arda', 'tamam. sabah ilk ben geliyorum. defne mercimek yapıyor']] },
+          { t: 'İyi. Herkes iyi.', y: -1, sonuc: 'yalan', cevap: [['arda', 'tamam. iyi. sen de mi']] }] }],
+        sonucMetni: { gercek: 'Arda bir fotoğraf atıyor: buzdolabında annenin listesi. Altına Arda eklemiş: “Babam iyi olacak.”', yalan: 'Arda “görüldü”. Yazıyor, siliyor. Sonra hiçbir şey.' } },
+      choices: [
+        { t: 'Arda’ya doğruyu yazdın.', to: 'g6sohbet_iyi', sonuc: 'gercek', set: 'g6_arda_dogru', adim: 'a6_yan.arda' },
+        { t: 'Arda’ya iyi dedin.', to: 'g6sohbet_kotu', set: 'g6_arda_iyi_dedi' }] },
+
+    g6sohbet_iyi: { set: 'hastane', mood: 'gece', lines: [
+      [N, 'Telefonu cebine koyuyorsun. Koridorun ucunda Kemal Bey’in termosu bir sandalyenin üstünde. Hâlâ sıcak.'],
+      [N, 'Ekranda Arda’nın son mesajı kalıyor: “Sabah ilk ben geliyorum.”']],
+      next: 'f5' },
+
+    g6sohbet_kotu: { set: 'hastane', mood: 'gece', lines: [
+      [N, 'Telefonu cebine koyuyorsun. Ekranda Arda’nın sorusu duruyor: “sen de mi.” Cevapsız.'],
+      [N, 'Bu ailede herkes iyi. Herkes iyi olduğu için kimse uyumuyor.']],
+      next: 'f5' },
     f5: { set: 'hastane', mood: 'gece', on: [], lines: [
       [N, 'Gece on bir. Hastane koridoru boşalmış.'],
       [N, 'Annen babanın odasında, sandalyede uyukluyor. Selin ile Onur eve gitti.'],
@@ -378,7 +487,7 @@ export const bolum6 = {
       choices: [
         { t: '“Herkesten sil.” Hızlı.', to: 'f7', set: 'ses_sil', toast: 'Bu mesaj silindi. On dokuz kişi dinledikten sonra.' },
         { t: 'Gruptan çık', to: 'f7', set: 'ses_cik', toast: '“{ad} gruptan ayrıldı.” Yazısı otuz dört ekranda.' },
-        { t: 'Gruba yaz: “Evet. Benim. Yanlış gruba. Ama doğru.”', to: 'f7', set: 'ses_sahiplen', guven: { selin: +1 }, toast: 'Annen grupta bir kalp attı. Sonra baban.' }] },
+        { t: 'Gruba yaz: “Evet. Benim. Yanlış gruba. Ama doğru.”', to: 'f7', set: 'ses_sahiplen', guven: { selin: +1 }, toast: 'Annen grupta bir kalp attı. Sonra baban.', adim: 'a6_yan.sahiplen' }] },
 
     f7: { set: 'hastane', mood: 'gece', on: ['anne'], lines: [
       [N, '“Herkesten sil.” Mesajın yerinde gri, eğik bir satır beliriyor: Bu mesaj silindi.', 'ses_sil'],
@@ -395,12 +504,14 @@ export const bolum6 = {
       ['anne', 'Ben de babana bir kere yanlış mesaj attım. Otuz iki yıl önce.'],
       ['anne', 'Mektup. O zaman telefon yoktu.'],
       ['anne', 'Mektubu kendi annesine verdim, ona vereceğime. Annesi okudu.'],
+      [N, 'Annen gülümsüyor. Cam bezini katlıyor, açıyor, yine katlıyor.'],
       ['anne', 'Düğünümüz o mektup yüzünden oldu. Annesi dedi ki: bu kızı bırakma.'],
       [N, 'Annen bunu hiç anlatmamıştı. Pencerenin camında annenin yüzü ve seninki yan yana.'],
       [N, 'Annen gülüyor, camdaki yansıması da gülüyor.'],
       ['anne', 'Bak. Bu aile yanlış mesajlarla kuruldu.'],
       ['anne', 'Bizim aile. Babanın fırını bir yanlış mesajla ortaya çıktı.'],
       ['anne', 'Arda’nın sevgilisi. Benim dünüre kraliçe demem.'],
+      [N, 'Annen parmaklarıyla sayıyor. Dört parmak kalkıyor.'],
       ['anne', 'Şimdi sen. Hepsi yanlış gruba gitti ama hepsi doğru kişiye ulaştı.'],
       ['anne', 'Bunu düşün. Ben gidip babana bakayım.'],
       [N, 'Mesajın Ege’ye gidecekti ve Ege bu grupta değil.', 'ses_ege'],
@@ -413,10 +524,12 @@ export const bolum6 = {
       [N, 'Selin’in sırrı şimdi otuz dört kişinin önünde yarı açık: bir kutu, yedi yıl, bir “Ege de bilsin.”', 'ses_selin'],
       [N, 'Selin’in adının altında “yazıyor” beliriyor ve kayboluyor.', 'ses_selin'],
       [N, 'Telefonun titriyor, tek satırlık bir mesaj: “Aşağıdayım. Hastanenin bahçesinde. Bankta.” Gönderen, mesajın gitmesi gereken kişi.'],
-      [N, 'Annen telefonuna bakıp başını sallıyor: “Git. Babana ben bakarım. Otuz iki yıldır bakıyorum.” Sonra ekliyor: “Görüldü atma ama.”']],
+      [N, 'Annen telefonuna bakıp başını sallıyor: “Git. Babana ben bakarım. Otuz iki yıldır bakıyorum.” Sonra ekliyor: “Görüldü atma ama.”'],
+      [N, 'Annen konuşurken babanın alyansını kendi parmağında, kendi yüzüğünün üstünde çeviriyor.', 'g6_yuzuk'],
+      [N, 'Annen konuşurken çantasından boş zarfı çıkarıp yine koyuyor. Babanın yüzüğü hâlâ yok.', 'g6_yuzuk_yok']],
       next: 'f8' },
 
-    f8: { set: 'hastane', mood: 'gece', on: ['ege?ses_ege', 'alaz?ses_alaz', 'selin?ses_selin'], lines: [
+    f8: { set: 'hastane', mood: 'gece', on: ['ege?ses_ege', 'alaz?ses_alaz', 'selin?ses_selin'], sure: 10, lines: [
       [N, 'Hastanenin bahçesi: bir bank, bir lamba, bir çöp kutusu, kurumuş bir çiçek tarhı. Lambanın ışığında, bankta Ege oturuyor.', 'ses_ege'],
       [N, 'Kulaklığı boynunda, telefonu elinde, ekranı kapalı. Seni görünce kalkmıyor.', 'ses_ege'],
       ['ege', 'Yanlış gruba yolladın. Otuz dört kişi.', 'ses_ege'],
@@ -456,7 +569,7 @@ export const bolum6 = {
         { t: 'Boşluğu kapat. “Mesajdaki her kelime doğru.”', to: 'f9', if: 'ses_alaz', set: 'yuz_acik', guven: { alaz: +1 }, toast: 'Bankın tahtası gıcırdadı.' },
         { t: 'Boşluğu kapat. “Mesajdaki her kelime doğru.”', to: 'f9', if: 'ses_selin', set: 'yuz_acik', guven: { selin: +1 }, toast: 'Bankın tahtası gıcırdadı.' },
         { t: '“Bir dahaki sefere mektup yazacağım. Daha güvenli.”', to: 'f9', set: 'yuz_saka', toast: 'Bir kahkaha, bahçenin öbür ucuna kadar.' },
-        { t: 'Bir şey söyleme. Yanında otur. Sabahı bekle.', to: 'f9', set: 'yuz_bekle', guven: { selin: +1 }, toast: 'Pervane lambanın etrafında üç tur attı.' }] },
+        { t: 'Bir şey söyleme. Yanında otur. Sabahı bekle.', to: 'f9', set: 'yuz_bekle', guven: { selin: +1 }, toast: 'Pervane lambanın etrafında üç tur attı.', varsayilan: true }] },
 
     f9: { set: 'hastane', mood: 'safak', on: ['selin'], lines: [
       [N, 'Boşluğu kapatıyorsun: “Mesajdaki her kelime doğru.” Bankın tahtası gıcırdıyor, omuzlarınız değiyor.', 'yuz_acik'],
@@ -485,6 +598,7 @@ export const bolum6 = {
       ['selin', 'Kutuyu açalım. Ama nasıl?'],
       ['selin', 'Bu gece mi, eve gidince, ikimiz? Yarın mı, uyuduktan sonra, kafamız yerindeyken?'],
       ['selin', 'Yoksa Ege de olsun mu? Mektup onun.'],
+      [N, 'Selin bir an susuyor. Hastanenin bahçesinde ilk kuş ötüyor.'],
       ['selin', 'Sesi onun. Ben sadece yedi yıl taşıdım.'],
       [N, 'Selin ilk kere senden bir tablo istemiyor. Bir cevap istiyor.'],
       [N, 'Ne diyorsun?']],
@@ -515,6 +629,8 @@ export const bolum6 = {
       [N, 'Rıza Usta onu alıp öpüyor: “İlk ekmek böyle olur.”', 'firin_arda'],
       [N, 'Kepengin üstünde annenin el yazısıyla bir kâğıt asılı: “Bir ay kapalıyız. Ustamız iyileşiyor. Karaca Fırını.”', 'firin_kapat'],
       [N, 'Rıza Usta içeride sadece tek bir ekmek pişiriyor, baban için. Altın kenarlı.', 'firin_kapat'],
+      [N, 'Fırının kapısından Arda giriyor, elinde bir termos. Defne’nin mercimeği. Saat altı. Dediği gibi, ilk o gelmiş.', 'g6_arda_dogru'],
+      [N, 'Arda’dan gece boyu tek mesaj gelmedi. Sabah altıda gruba bir kalp atıyor, o kadar.', 'g6_arda_iyi_dedi'],
       [N, 'Telefonun titriyor: Karacalar Resmi, gönderen Anneanne. Bu bir sesli mesaj değil.'],
       [N, 'Bir yazı. Anneannenin gruba attığı ilk yazılı mesaj.'],
       [N, 'Mesaj tek satır, büyük harflerle. Harflerin arasındaki boşluklar yanlış, bir harf ters dönmüş, ama okunuyor: “İYİ Kİ VARSINIZ.”'],
