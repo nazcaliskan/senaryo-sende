@@ -56,3 +56,17 @@ nalan (güven), gulseren (güven), remzi (güven), lal (kalp), kaya (kalp).
 ## Sonlar
 e_hukum (klasik: doğru suçlama, delillerle) · e_lal (Lal, klasik) · e_kaya (Kaya, klasik) · e_yonetici (komik: yönetici seçilirsin)
 · e_yanlis (karanlık: yanlış suçlama, Remzi tutuklanır) · e_kacti (buruk: delil eksik, Ferruh taşınır, dava düşer) · e_bilirkisi (sapma: Nalan seni ses bilirkişisi yapar)
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+Kanonu değiştirmez; deliller verilmez, yalnızca sezdirilir (adil çözüm aynen duruyor).
+- 1: soğuk açılış (23.52 kapı zili kaydı, yüz yok, tık tık). Görev `a1_toplanti` (lobi / kayit / grup / mesaj, 3’ü yeter).
+  g1remzi: Remzi Efendi iki bastonu anlatıyor (Ferruh’unki tık tık, Gülseren’inki kauçuk), Necdet’in otuz yedi kuruşu. g1ara lobi
+  (aidat çizelgesinde “Denetlendi. F.”, Remzi’nin telefonunda “ikinci anahtar kimde?”, yanan ampuller). g1grup apartman grubu
+  (Ferruh mesajlarını “F.” diye imzalar; Burak “uğultu benim değil”). a5b süreli (varsayılan kulaklığı tak = kapi_kulaklik).
+- 2: soğuk açılış (ses dalgası). Görev `a2_kaza` (ampul / siginak / komiser), yan `a2_yan` (lal). g2ara sığınak (boş raf izi,
+  zeminde metal uç çiziği, “İkinci anahtar: Denetim” etiketli boş çivi; Burak’ın makinesi ve turşular boş nokta). b3 süreli
+  (varsayılan yanına otur = lal_teselli). g2kanit karakolda Nalan’a ses dalgası / ses haritası notu. g2lal: “iki baston var” der,
+  ama kimseyi suçlamaz.
+- 3: soğuk açılış (belediye arabası, kauçuk baston). Görev `a3_kedi` (fatura / kahveci / nalan), yan `a3_yan` (Remzi’nin zarfı,
+  kırmızı ringa). g3remzi zarf yalanı (“elektrik, doğalgaz, su tek zarfta”), g3ara kahvecide Ticaret Sicil Gazetesi ve papyonlu
+  adam, g3nalan noktasız virgülsüz komiser mesajları.

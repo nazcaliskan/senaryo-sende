@@ -17,8 +17,78 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum2 = {
-  start: 'b0',
+  start: 'g2soguk',
+  onceki: [
+    ['Lale Apartmanı’na taşındın. İlk toplantıda Necdet Bey yedek akçeden dört yüz bin liranın eksik olduğunu söyledi.'],
+    ['Toplantıyı telefonuna kaydettin.', 'toplanti_kayit'],
+    ['Gece Necdet Bey sana sesli mesaj attı: “Sekizde lobiye gel, şahit ol.”'],
+    ['Mesajın son iki saniyesini büyüttün: mermerde bir tıkırtı.', 'mesaj_dinle'],
+    ['Gece merdivende biri vardı. Kapıyı açtın, ışık yandı, kimse yoktu.', 'kapi_ac'],
+    ['Sabah yedi on. Remzi Efendi, Necdet Bey’i sığınak merdiveninin dibinde buldu.']],
+  gorevler: [
+    { id: 'a2_kaza', ad: 'Kaza değil', alt: 'Polis “kaza” diyecek. Sen bir ses duydun. Duyduğunu kanıtla.',
+      adimlar: [{ id: 'ampul', ad: 'Ampulün sırrını çöz' }, { id: 'siginak', ad: 'Sığınağa bir dakika bak' }, { id: 'komiser', ad: 'Komiser’e işe yarar bir şey göster' }], gerek: 2,
+      odul: { guven: { nalan: +1 }, not: 'Komiser Nalan sana daha çok güveniyor · sezon ipucu: sığınağın ikinci anahtarı “Denetim” etiketli çivide durur.' } },
+    { id: 'a2_yan', ad: 'Lal yalnız', yan: true, alt: 'Necdet Bey’in torunu bu şehirde bir tek dedesini tanıyordu.',
+      adimlar: [{ id: 'lal', ad: 'Lal’in yanında ol' }],
+      odul: { not: 'Lal sana güveniyor. Lahmacunun maydanozunu bile sana ayıkladı.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g2soguk, ses dalgası), olay yeri ekibinden önce sığınak (g2ara), Lal'e süreli
+    // karar (b3), karakolda Komiser'e kanıt (g2kanit), Lal'le lahmacun başında uzun konuşma (g2lal).
+    g2soguk: { set: 'ev', mood: 'gece', soguk: true, lines: [
+      [N, 'Bir ekran. Yeşil bir ses dalgası. Saat yirmi üç otuz sekiz. Bir adamın sesi: “Komşu, yarın sekizde lobiye gel.”'],
+      [N, 'Dalganın son iki saniyesi büyütülüyor. Üç keskin tepe. Mermerde bir şey. Tık. Tık. Tık.'],
+      [N, 'Sesi gönderen adam artık cevap vermeyecek. Ama ses hâlâ konuşuyor.'],
+      [N, 'Bu ekrana geri dönmek için önce bir sığınak merdiveninin başında herkesin önünde elini kaldırman gerekecek.']],
+      next: 'b0' },
+
+    g2ara: { set: 'mahzen', mood: 'gergin', lines: [
+      [N, 'Komiser Nalan telefonda, merdivenin başında. Olay yeri ekibi yolda. Sığınakta tek başınasın. Bir dakikan var, belki daha az.']],
+      ipucu: 'Bir şey alınmışsa yerinde iz kalır. Biri gelmişse zeminde. Biri girmişse anahtarın yerinde.',
+      oyun: { tur: 'ara', soru: 'Olay yeri ekibi gelmeden sığınağa bak.', gerek: 2, hak: 3,
+        noktalar: [
+          { yer: 'sag_raf', ad: 'Dolabın rafı', t: 'Rafta klasörler dizili. Biri eksik. Tozda dikdörtgen bir iz. Yeni. Dün gece alınmış gibi.' },
+          { yer: 'zemin', ad: 'Merdivenin dibi', t: 'Taşta küçük, yuvarlak, parlak bir çizik. Bir bastonun metal ucu böyle iz bırakır. Kauçuk bırakmaz.' },
+          { yer: 'kemer_yani', ad: 'Anahtar çivisi', t: 'Kemerin yanındaki çivi boş. Altında silik bir etiket: “Sığınak. İkinci anahtar: Denetim.”' },
+          { yer: 'sandik', ad: 'Sandık', bos: true, t: 'Sandığın arkasından kablolar, bir vınlama. Bir makine çalışıyor. Ne olduğunu bilmiyorsun ama elektrik faturasını sevmiyor.' },
+          { yer: 'sol_raf', ad: 'Sol raf', bos: true, t: 'Remzi Efendi’nin turşu kavanozları. Etiketler: “Lahana 2023.” “Biber 2024.” “Dokunma.”' },
+          { yer: 'mum', ad: 'Mum', bos: true, t: 'Elektrik kesilince yakılsın diye bir mum. Necdet Bey kenarına yazmış: “Mum da masraf.”' }],
+        sonucMetni: { tamam: 'Boş bir raf, bir metal izi, boş bir çivi. Komiser dönmeden yukarı çıkıyorsun. Kalbin merdivenden hızlı.', eksik: 'Komiser Nalan aşağı sesleniyor: “Kim var orada?” Bakacak vaktin bitti.' } },
+      choices: [
+        { t: 'Sığınakta izleri gördün.', to: 'b1c', sonuc: 'tamam', adim: 'a2_kaza.siginak' },
+        { t: 'Sığınağa yarım baktın.', to: 'b1c' }] },
+
+    g2kanit: { set: 'resmi_daire', on: ['nalan'], lines: [
+      ['nalan', 'Elin boş gelmedin herhalde. Göster bakalım. Ama bana podcast anlatma.']],
+      ipucu: 'Komiser sesi duymadı. Ona sesi gösterecek bir şey lazım. Ya da sesi duyanın notunu.',
+      oyun: { tur: 'kanit', kim: 'nalan', soru: 'Komiser Nalan’a ne gösteriyorsun?', esyalar: [
+        { id: 'mesaj', delil: 'sesli_mesaj', sonuc: 'dogru', tepki: 'Nalan mesajı iki kere dinliyor. Sakızını bırakıyor. “Son iki saniye” diyor. “Bir daha.”' },
+        { id: 'dalga', ad: 'Ses dalgası ekranı', t: 'Sesli mesajın son iki saniyesi, büyütülmüş: üç keskin tepe.', sonuc: 'dogru', tepki: 'Nalan ekrana eğiliyor. “Bu tıkırtı ne?” “Metal uç” diyorsun. “Mermerde.” Nalan bir şey yazıyor.' },
+        { id: 'not', ad: 'Ses haritası notu', t: '“23.20. 2 bahçeye çıktı, kauçuk. Bodrumda motor?”', sonuc: 'dogru', tepki: 'Nalan notu okuyor. “Kauçuk ne?” “Gülseren Hanım’ın bastonu” diyorsun. “Ses etmez.” Nalan kaşını kaldırıyor.' },
+        { id: 'kurabiye', ad: 'Annenin kurabiyesi', t: 'Son iki tane. Biri kırık.', sonuc: 'komik', tepki: 'Nalan kırık olanı alıyor. “Rüşvet kabul etmem” diyor. Yiyor.' },
+        { id: 'kartvizit', ad: 'Hulusi’nin kartviziti', t: '“Hulusi Emlak. Olaysız evler.”', sonuc: 'yanlis', tepki: 'Nalan kartı çöpe atıyor. “Bu adamı bugün üç kere gördüm. Üçünde de kartvizit verdi.”' }],
+        sonucMetni: { dogru: 'Komiser Nalan defterine bir kelime yazıyor: “Baston.” Altını iki kere çiziyor.', komik: 'Kurabiye bitti. Komiser bir şey yazmadı ama bir kurabiye yedi.', yanlis: 'Hulusi’nin kartviziti çöpte. Komiser seni süzüyor.' } },
+      choices: [
+        { t: 'Komiser’e işe yarar bir şey gösterdin.', to: 'b5c', sonuc: 'dogru', adim: 'a2_kaza.komiser' },
+        { t: 'Komiser’e gösterecek bir şey bulamadın.', to: 'b5c' }] },
+
+    g2lal: { set: 'ev', on: ['lal'], adim: 'a2_yan.lal', tepki: [
+      { satir: 3, secenekler: [{ t: 'Çok titizmiş.', y: 1, ifade: 'gulumse', cevap: 'Titiz değil. Dedem.' }, { t: '(başını salla)', y: 0 }, { t: 'Ampul işte.', y: -1, ifade: 'kizgin', cevap: 'Ampul değil. Dedemin ampulü.' }] },
+      { satir: 9, secenekler: [{ t: 'Anlaştık.', y: 1, ifade: 'gulumse', cevap: 'Anlaştık. Kuruşu kuruşuna.' }, { t: 'Bakarız.', y: 0 }, { t: 'Bu iş tehlikeli.', y: -1, ifade: 'endiseli', cevap: 'Dedem için tehlikeliydi. Artık değil.' }] }], lines: [
+      [N, '“Kaza değil” diyorsun. Lal başını kaldırıyor. Gözleri hâlâ dolu ama içinde başka bir şey de var artık.'],
+      ['lal', 'Emin misin? Polis emin değil. Komiser bile emin değil.'],
+      [N, '“Ampul yanmamıştı” diyorsun. “Gevşetilmişti. Ben sıkınca yandı.”'],
+      ['lal', 'Dedem ampulleri hep kendisi takardı. Remzi Efendi’ye bile bırakmazdı. Sıkı takardı, bir daha sökülmesin diye.'],
+      [N, '“Bir de mesaj var” diyorsun. “Son iki saniyede bir ses. Tık. Tık.”'],
+      ['lal', 'Baston mu? Bu apartmanda iki baston var. Gülseren Teyze’ninki, bir de...'],
+      [N, 'Lal cümlesini bitirmiyor. Bitirmek istemiyor. Bu apartmanda herkes ona bayramda harçlık vermiş.'],
+      ['lal', 'Hayır. Bu apartmanda herkes beni büyüttü. Birinin dedemi... Hayır.'],
+      [N, '“Kimseyi suçlamıyorum” diyorsun. “Sadece duyduğumu söylüyorum.”'],
+      ['lal', 'Peki. O zaman birlikte duyalım. Sen sesi dinle, ben defteri okurum.'],
+      [N, 'Lal lahmacunundan ilk lokmayı alıyor. Soğumuş. Yine de yiyor. Sonra ayıkladığı maydanozu sana uzatıyor, sebepsiz.'],
+      ['lal', 'Dedem derdi ki, bir kuruş eksikse bütün defter yanlıştır. Bu apartmanda dört yüz bin eksik. Bütün apartman yanlış.']],
+      next: 'b5d' },
+
     b0: { set: 'mahzen', mood: 'gergin', bolum: 'Bölüm 2 · Kaza Süsü', on: ['nalan', 'remzi'], lines: [
       [N, 'Saat sekiz. Necdet Bey’in seni beklediği saat. Lobide değil, sığınağın merdiveninde, bir polis şeridinin arkasındasın.'],
       [N, 'Komiser Nalan merdivenin tepesinde duruyor. Kırk beşlerinde, koyu renk ceket, saçları sımsıkı topuz. Sakız çiğniyor. Ritmik, düzenli, bir metronom gibi. Sigarayı bırakmış, belli. Sakız yerini almış.'],
@@ -50,8 +120,8 @@ export const bolum2 = {
       [N, 'Remzi Efendi yedek ampulle dönüyor. Sandalyeyi getiriyor. Eski ampulü sökecek. Sökerse, ampulün yanmış mı, gevşek mi olduğunu kimse bilmeyecek.']],
       ipucu: 'Bir ampul ya yanmıştır ya da biri onu karanlık istemiştir. Bunu anlamanın tek bir anı var.',
       choices: [
-        { t: '“Bir saniye Remzi Efendi.” Sandalyeye çık, eski ampulü sökmeden önce bir tur sıkıştır.', to: 'b1', set: 'ampul_vida', delil: 'ampul' },
-        { t: 'Komiser’in kulağına eğil: “Komiserim, ampulü sökmeden önce bir sıkıştırsınlar. Camında iz var.”', to: 'b1', set: 'ampul_nalan', delil: 'ampul', guven: { nalan: +1 } },
+        { t: '“Bir saniye Remzi Efendi.” Sandalyeye çık, eski ampulü sökmeden önce bir tur sıkıştır.', to: 'b1', set: 'ampul_vida', adim: 'a2_kaza.ampul', delil: 'ampul' },
+        { t: 'Komiser’in kulağına eğil: “Komiserim, ampulü sökmeden önce bir sıkıştırsınlar. Camında iz var.”', to: 'b1', set: 'ampul_nalan', adim: 'a2_kaza.ampul', delil: 'ampul', guven: { nalan: +1 } },
         { t: 'Karışma. Remzi Efendi değiştirsin.', to: 'b1', set: 'ampul_birak' }] },
 
     b1: { set: 'mahzen', mood: 'gergin', on: ['nalan', 'remzi'], lines: [
@@ -67,7 +137,7 @@ export const bolum2 = {
       ['nalan', 'Kapıyı kim açtı? Anahtarı kimde var bu kapının?'],
       ['remzi', 'Necdet Bey’de var bir anahtar komiserim. Bir de... bir tane daha vardı, bilmiyorum kimde. Ben sorardım, Necdet Bey “sende değil, merak etme” derdi.'],
       [N, 'Necdet Bey’in anahtarlığı aşağıda, cesedin cebinde. Komiser Nalan bunu not ediyor. İkinci anahtar. Mesajdaki cümle. Defterine yazıyor ya da yazmıyor, sakızı ritmini değiştiriyor.']],
-      next: 'b1c' },
+      next: 'g2ara' },
 
     b1c: { set: 'apartman', on: ['nalan', 'hulusi'], lines: [
       [N, 'Olay yeri ekibi geliyor. Beyaz tulumlar, çantalar, bir fotoğraf makinesi. Lobi bir anda bir dizi setine dönüyor. Apartmanın sakinleri pijamalarıyla merdivende, basamak basamak dizilmiş, bir tribün gibi.'],
@@ -165,7 +235,7 @@ export const bolum2 = {
       [N, 'Komiser defterini kapatıyor. Sakızını kâğıda sarıp çöpe atıyor, yenisini açıyor. Sana bakıyor, merdivende. “Sen” diyor. “Merdivende dinleyen. Sıra sende. Ama burada değil. Karakolda. Öğleden sonra.”']],
       next: 'b3' },
 
-    b3: { set: 'apartman', on: ['lal', 'nalan'], lines: [
+    b3: { sure: 12, set: 'apartman', on: ['lal', 'nalan'], lines: [
       ['lal', 'Dedem nerede? Dedem nerede?!'],
       [N, 'Lal. Necdet Bey’in torunu. Yirmi sekiz yaşında, veteriner. Kurtuluş’ta bir klinik. Sabah haberi alınca hasta bir köpeği bırakıp koşmuş, önlüğü bile üstünde.'],
       [N, 'Komiser Nalan onu kolundan tutuyor, merdivenin başında durduruyor. Aşağı inmesine izin vermiyor. Lal yine de bakıyor, polis şeridinin arkasından. Örtünün altından çıkan gri saçları görüyor.'],
@@ -176,7 +246,7 @@ export const bolum2 = {
       [N, 'Lal’in gözleri seni tarıyor. Bir şey arıyor. Bir bağ. Dedesinin son gününde ona söz ettiği bir yabancı. Bir cevap bekliyor.']],
       ipucu: 'Lal dedesini kaybetti ve sen onun son konuştuğu kişilerden birisin. Ona ne vereceğin, yanında mı yoksa karşısında mı duracağını belirler.',
       choices: [
-        { t: 'Yanına otur. Bir şey söyleme. Sadece otur.', to: 'b3b', set: 'lal_teselli', guven: { lal: +1 } },
+        { t: 'Yanına otur. Bir şey söyleme. Sadece otur.', to: 'b3b', set: 'lal_teselli', varsayilan: true, guven: { lal: +1 } },
         { t: '“Benim. Dün gece bana bir mesaj attı. Dinlemek ister misin?”', to: 'b3b', set: 'lal_anlat', guven: { lal: +2, nalan: -1 } },
         { t: '“Başın sağ olsun.” Sonra merdivenden yukarı çık. Bırak yas tutsun.', to: 'b3b', set: 'lal_bosluk' }] },
 
@@ -248,7 +318,7 @@ export const bolum2 = {
       [N, 'Eve vardığında saat yedi. Merdivenden çıkıyorsun. İkinci katta Kaya’nın kapı zilindeki kameranın küçük kırmızı ışığı yanıp sönüyor. Seni görüyor. Seni kaydediyor.'],
       [N, 'Üçüncü katta, kendi kapının önünde, bir şey var. Yerde. Bir kedi. Sarı, şişman, huysuz. Sana tıslıyor. Necdet adlı kedi. Gülseren Hanım’ın en huysuzu. Ağzında bir şey var.'],
       [N, 'Kedi ağzındakini kapının önüne bırakıp kaçıyor. Bir kâğıt. Islak, buruşuk. Açıyorsun. Bir makbuz. Remzi Efendi’nin el yazısı, dolmakalemle: “Ağustos aidatı. On bir daire. Teslim alan: ” Ve teslim alanın imza kısmı boş.']],
-      next: 'b5c' },
+      next: 'g2kanit' },
 
     b5c: { set: 'ev', on: ['lal'], lines: [
       [N, 'Makbuzu cebine koyuyorsun. Tam kapını açarken merdivenden ayak sesleri. Lal. Elinde iki poşet. Biri lahmacun, biri bir defter. Yeşil, kalın, köşeleri yıpranmış. Dedesinin aidat defteri.'],
@@ -261,7 +331,7 @@ export const bolum2 = {
       ['lal', 'Dedem bunu bilmiş. Aylarca. Kimseye söylememiş. Bir toplantıyı beklemiş. Herkesin önünde.'],
       [N, 'Lal lahmacununu bırakıyor. Yemiyor. Gözleri dolu ama ağlamıyor. Bir veteriner. Her gün hayvanlar ölüyor kucağında. Ağlamamayı öğrenmiş. Ama dedesi bir hayvan değil.'],
       ['lal', 'Biri dedemi susturmak istedi. Bir gece önce. Toplantıdan sonra. Ben bunu biliyorum. Polis “kaza” diyecek. Sen ne diyorsun?']],
-      next: 'b5d' },
+      next: 'g2lal' },
 
     b5d: { set: 'apartman', mood: 'gece', on: ['ferruh', 'lal'], lines: [
       [N, 'Kapı çalıyor. Saat sekiz buçuk. Kapıyı açıyorsun. Ferruh Bey. Takım elbiseli, kravatlı, elinde bastonu, diğer elinde bir kutu lokum. Arkasında vişneli tütün kokusu.'],

@@ -16,8 +16,84 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum3 = {
-  start: 'c0',
+  start: 'g3soguk',
+  onceki: [
+    ['Necdet Bey öldü. Polis kaza diyor.'],
+    ['Sığınak merdiveninin ampulünü sıktın. Yandı. Yanmamış, gevşetilmişti.', 'ampul_vida'],
+    ['Komiser Nalan seni gayriresmî kulağı yaptı.', 'ifade_yardim'],
+    ['Lal dedesinin yeşil defterini getirdi: “Asansör bakım faturaları: 2019’dan beri hiç teknisyen görmedim.”'],
+    ['Gece Ferruh Bey kapını çaldı.']],
+  gorevler: [
+    { id: 'a3_kedi', ad: 'Kediler ne gördü?', alt: 'Bu apartmanda herkes bir şey biliyor, herkes bir şey satıyor. Birini konuştur.',
+      adimlar: [{ id: 'fatura', ad: 'Yükselen Asansör’ün peşine düş' }, { id: 'kahveci', ad: 'Kahvecide seni izleyeni fark et' }, { id: 'nalan', ad: 'Komiser’e kısa bir rapor ver' }], gerek: 2,
+      odul: { guven: { gulseren: +1 }, not: 'Gülseren Hanım sana daha çok güveniyor · sezon ipucu: kauçuk uç iz bırakır ama ses bırakmaz.' } },
+    { id: 'a3_yan', ad: 'Remzi’nin zarfı', yan: true, alt: 'Remzi Efendi bir zarfı ceketinin iç cebinde taşıyor. Seni görünce eli duruyor.',
+      adimlar: [{ id: 'zarf', ad: 'Zarfı fark et' }],
+      odul: { not: 'Remzi Efendi’nin zarfını fark ettin. Ne olduğunu henüz bilmiyorsun.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g3soguk, bahçede belediye arabası), lobide Remzi Efendi'yle uzun konuşma
+    // (g3remzi, zarf), kahvecide izleyen (g3ara), Komiser'le yazışma (g3nalan, sohbet).
+    g3soguk: { set: 'apartman', mood: 'bahce', soguk: true, lines: [
+      [N, 'Sabah yedi. Bir bahçe, iki çam, bir konteyner, on üç kedi. Kediler bir şeyi bekliyor.'],
+      [N, 'Köşeyi bir belediye arabası dönüyor. Arkasında kafesler. Bir kafes, iki kafes, on üç kafes.'],
+      [N, 'Yetmiş bir yaşında bir kadın bahçe kapısının önüne geçiyor. Bastonunu kaldırıyor. Ucu kauçuk. Ses etmiyor. Ama kimse geçemiyor.'],
+      [N, 'Bu bahçeye inmeden önce bir ölünün defterinde kırmızı kalemle yazılmış bir soruyu okuman gerekecek.']],
+      next: 'c0' },
+
+    g3remzi: { set: 'apartman', on: ['remzi'], adim: 'a3_yan.zarf', tepki: [
+      { satir: 3, secenekler: [{ t: 'Tek zarf mı?', y: 0, ifade: 'saskin', cevap: 'Tek zarf. Moda usulü.' }, { t: 'Hadi ya.', y: -1, cevap: 'Hadi ya değil, tasarruf.' }, { t: 'Tamam Remzi Efendi.', y: 1, cevap: 'Sağ ol evladım.' }] },
+      { satir: 9, secenekler: [{ t: 'Haklısın.', y: 1, ifade: 'uzgun', cevap: 'Haklıyım ama içim rahat değil.' }, { t: '(sus)', y: 0 }, { t: 'Bu bir tehdit mi?', y: -1, ifade: 'kizgin', cevap: 'Tehdit değil. Tavsiye. Kapıcı tavsiyesi.' }] }], lines: [
+      [N, 'Lobiden geçerken Remzi Efendi’yi görüyorsun. Posta kutularının önünde. Bir zarfı ceketinin iç cebine sokuyor. Seni görünce eli duruyor.'],
+      ['remzi', 'Yedi numara! Erken kalkmışsın. Çay? Demledim. Demlemedim. Demleyeyim.'],
+      [N, '“O zarf ne Remzi Efendi?” diyorsun. Remzi Efendi ceketini düzeltiyor.'],
+      ['remzi', 'Zarf mı? Hangi zarf? Fatura. Elektrik, doğalgaz, su. Hepsi bir arada, tek zarf. Tasarruf.'],
+      [N, '“Elektrik, doğalgaz ve su tek zarfta mı geliyor?” diyorsun.'],
+      ['remzi', 'Bu apartmanda geliyor. Moda’dayız evladım. Burada her şey başka.'],
+      [N, 'Remzi Efendi gülmeye çalışıyor. Bıyığı gülüyor, gözleri gülmüyor. Sol eli hâlâ cebinin üstünde.'],
+      ['remzi', 'Bak. Sen iyi birisin. Kurabiye getirdin. Ama bazı şeyleri sorma. Ben yirmi iki yıldır sormuyorum, hâlâ buradayım.'],
+      [N, '“Necdet Bey sorardı ama” diyorsun. Sesin istemeden sertleşiyor.'],
+      ['remzi', 'Sorardı. Kuruşu kuruşuna sorardı. Bak şimdi nerede.'],
+      [N, 'Bir an ikiniz de susuyorsunuz. Yukarıda bir kapı kapanıyor. Remzi Efendi irkiliyor, elindeki bardağı tepsiye bırakıyor.'],
+      ['remzi', 'Çayını koyayım. Şekerli mi? Necdet Bey şekersiz içerdi. Ben hep iki şeker koyardım, fark etmezdi. Ederdi aslında.']],
+      next: 'c1' },
+
+    g3ara: { set: 'kafe', lines: [
+      [N, 'Moda. Köşedeki kahveci. Lal’den on dakika önce varıyorsun. Kulağın her zamanki gibi önden giriyor: fincanlar, kaşıklar, bir gazete hışırtısı.']],
+      ipucu: 'Biri seni izliyorsa ya camda görünür ya geride bir şey bırakır. Gazeteler de konuşur.',
+      oyun: { tur: 'ara', soru: 'Kahvecide biri seni izliyor gibi. Etrafa bak.', gerek: 2, hak: 3,
+        noktalar: [
+          { yer: 'tabure', ad: 'Bar taburesi', t: 'Taburede unutulmuş bir gazete. Ticaret Sicil Gazetesi. Bir ilan daire içine alınmış: “Yükselen Asansör Ltd.”' },
+          { yer: 'tablo', ad: 'Küçük tablo', t: 'Tablonun camında bir yansıma: arkandaki masada papyonlu bir adam. Gazetesi ters. Sen dönünce o da dönüyor.' },
+          { yer: 'raf', ad: 'Kavanoz rafı', t: 'Kavanozların arasında, kasanın yanında bir kartvizit: “Hulusi Emlak. Olaysız evler.” Hulusi burada da.' },
+          { yer: 'menu', ad: 'Menü tahtası', bos: true, t: 'Menüde “Moda usulü kahve” var. Ne olduğunu kimse bilmiyor. Garson da bilmiyor.' },
+          { yer: 'duvar', ad: 'Tuğla duvar', bos: true, t: 'Duvarda bir afiş: “Kayıp kedi.” Gülseren Hanım’ın kedilerinden biri değil. Onun kedileri kaybolmaz, kaybettirir.' },
+          { yer: 'tezgah', ad: 'Tezgâhın altı', bos: true, t: 'Tezgâhın altında bir köpek uyuyor. Sana bir göz açıyor. Bir şey görmedi. Görse de söylemez.' }],
+        sonucMetni: { tamam: 'Bir gazete ilanı, camda bir papyon. Biri bu dosyayı senden önce okumuş.', eksik: 'Lal kapıdan giriyor, el sallıyor. Papyonlu masa boş.' } },
+      choices: [
+        { t: 'Kahvecide seni izleyeni fark ettin.', to: 'c4', sonuc: 'tamam', adim: 'a3_kedi.kahveci' },
+        { t: 'Kahvecide kahveni içtin.', to: 'c4' }] },
+
+    g3nalan: { set: 'sokak', on: ['lal'], lines: [
+      [N, 'Sahilden dönerken telefonun titriyor. Komiser Nalan. Mesajlarında nokta yok, virgül yok, selam yok.']],
+      ipucu: 'Komiser uzun mesaj okumaz. Ona yalnızca yeni olanı yaz.',
+      oyun: { tur: 'sohbet', kim: 'nalan', soru: 'Komiser Nalan rapor istiyor. Kısa.', akis: [
+        ['nalan', 'ne buldun'],
+        ['nalan', 'kısa yaz podcast değil'],
+        { secenek: [
+          { t: 'Yükselen Asansör. Sahibi Selim A. diye biri.', y: 1, if: 'defter_fatura', cevap: [['nalan', 'selim a kim'], ['nalan', 'tamam ben bakarım sen bakma']] },
+          { t: 'Gülseren Hanım gece bahçedeymiş. Kedi besliyormuş.', y: 1, cevap: [['nalan', 'ifadede yalan söylemiş yani'], ['nalan', 'kedileri almam merak etme']] },
+          { t: 'Kahvecide papyonlu biri beni izledi.', y: 0, cevap: [['nalan', 'papyon mu'], ['nalan', 'modada herkes papyonlu']] }] },
+        ['nalan', 'bir şey daha'],
+        ['nalan', 'apartmanda kimseye güvenme. kediler dahil'],
+        { secenek: [
+          { t: 'Size güvenebilir miyim?', y: 1, cevap: [['nalan', 'bana da güvenme'], ['nalan', 'ama bana söyle']] },
+          { t: 'Tamam komiserim.', y: 0, cevap: [['nalan', 'aferin']] },
+          { t: 'Siz de bir şey bulun artık.', y: -1, cevap: [['nalan', 'buluyorum'], ['nalan', 'sen bana söyledikçe buluyorum']] }] }],
+        sonucMetni: { iyi: 'Komiser Nalan bir başparmak gönderiyor. Nalan’dan alınabilecek en sıcak cevap bu.', orta: 'Nalan “görüldü” bıraktı. Bir komiserden beklenen.', kotu: 'Nalan yazmayı bıraktı. Sakızını çiğniyordur.' } },
+      choices: [
+        { t: 'Komiser’e kısa bir rapor verdin.', to: 'c4d', sonuc: 'iyi', adim: 'a3_kedi.nalan' },
+        { t: 'Komiser’le yazıştın.', to: 'c4d' }] },
+
     c0: { set: 'ev', mood: 'safak', bolum: 'Bölüm 3 · Kediler Ne Gördü', on: ['lal'], lines: [
       [N, 'Sabah altı. Lal gece burada kaldı. Koltukta, kolilerin arasında, yeşil defter kucağında uyuyakalmış. Sen hiç uyumadın. Defterin sayfaları masanın üstünde, telefonla tek tek fotoğrafladın.'],
       [N, 'Necdet Bey’in defteri bir apartmanın yirmi iki yıllık hafızası. Her aidat, her makbuz, her ampul. Kim hangi ay geç ödedi, kim hangi bayram çikolata getirdi. Bir sayfada “Gülseren Hanım: Kedi tüyü şikâyeti, 14. kez” yazıyor.'],
@@ -30,7 +106,7 @@ export const bolum3 = {
       [N, 'Lal kahve istiyor. Mutfağa gidiyorsun. Döndüğünde Lal sayfaları dizmiş, üç kümeye ayırmış. Hangisinden başlayacağınızı bekliyor.']],
       ipucu: 'Defter üç kapı açıyor. Birinden geçersen, ötekiler daha sonra açılır ama bu sabah bir yön seçmelisin.',
       choices: [
-        { t: 'Faturalar. Yükselen Asansör kim, bunu bulmak lazım.', to: 'c0b', set: 'defter_fatura' },
+        { t: 'Faturalar. Yükselen Asansör kim, bunu bulmak lazım.', to: 'c0b', set: 'defter_fatura', adim: 'a3_kedi.fatura' },
         { t: 'Anahtarlar. Zimmet defteri sığınakta. İkinci anahtar kimde, oradan anlaşılır.', to: 'c0b', set: 'defter_anahtar', guven: { nalan: +1 } },
         { t: 'Kenar notları. Her komşunun bir sırrı var, dedenin kırmızı kalemi biliyor.', to: 'c0b', set: 'defter_kiraci', guven: { lal: +1 } }] },
 
@@ -60,7 +136,7 @@ export const bolum3 = {
       ['lal', 'Dedem seni seçmiş. Şahit olarak. Taşındığın gün. Bunu bilmiyordun değil mi?'],
       [N, 'Bilmiyordun. Lal son sayfayı açıyor. “On bir numara. Ferruh Bey.” Altında hiçbir şey yok. Boş. Sadece bir soru işareti. Kırmızı. Kalın. Üç kere üstünden geçilmiş.'],
       [N, 'Dışarıdan bir korna sesi. Belediye. Lal defteri kapatıyor. “Kediler” diyor. “Önce kediler.”']],
-      next: 'c1' },
+      next: 'g3remzi' },
 
     c1: { set: 'apartman', mood: 'bahce', on: ['gulseren', 'lal'], lines: [
       [N, 'Bahçe. İki çam, bir konteyner, on üç kedi. Kediler bir şey sezmiş, çamların altında, konteynerin arkasında, çalıların içinde saklanıyorlar. Bir tek Necdet adlı sarı kedi ortada oturuyor, görevlilere tıslıyor.'],
@@ -215,7 +291,7 @@ export const bolum3 = {
       [N, 'Asansör şirketi. Hulusi bunu bir dedikodu olarak söylüyor. Önemini bilmiyor. Ya da biliyor ve satmaya çalışıyor. Hulusi her şeyi satar.'],
       ['hulusi', 'Bunu kimseye söyleme. Ferruh Bey hâkimdi. Hâkimler emlakçılara dava açar. Ben bir daha dava istemem. Geçen yıl bir tane yedim, bir kiracı bir balkonun deniz görmediğini ispatladı.'],
       [N, 'Hulusi merdivenden iniyor. Bir basamakta dönüyor. “Fenerbahçe’deki daire” diyor. “Düşün. Komisyon yarım. Olaysız.” Gidiyor. Bu apartmanda herkes bir şey biliyor. Herkes bir şey satıyor. Kimse bir şey söylemiyor.']],
-      next: 'c4' },
+      next: 'g3ara' },
 
     c4: { set: 'kafe', on: ['ezgi', 'lal'], lines: [
       [N, 'Moda. Köşedeki kahveci. Öğlen. Lal ile bir masaya oturuyorsunuz. İkiniz de yorgunsunuz. Lal kahvesine dokunmuyor, fincanını iki eliyle tutuyor, ısınmak için. Ağustosta.'],
@@ -253,7 +329,7 @@ export const bolum3 = {
       ['lal', 'Dedem her pazar buraya gelirdi. Bu banka. Simit alırdı, yarısını martılara verirdi. Kuruşu kuruşuna hesap yapan adam, simidin yarısını martıya verirdi. Bunu hiç anlamadım.'],
       ['lal', 'Belki hesap yapmayı sevmiyordu. Belki hesap yapmak zorundaydı. Martılar onun hesap dışı tek şeyiydi.'],
       [N, 'Lal başını omzuna yaslıyor. Bir an. Sonra kaldırıyor. “Pardon” diyor. “Yoruldum.” Sen bir şey demiyorsun. Deniz bir şey demiyor. Martı bir şey bekliyor.']],
-      next: 'c4d' },
+      next: 'g3nalan' },
 
     c4d: { set: 'apartman', on: ['burak'], lines: [
       [N, 'Apartmana dönüyorsun. Lobide Burak. Elinde bir çuval, içinde moloz. Üstü başı toz. Seni görünce duruyor. Gülümsüyor. Gergin.'],

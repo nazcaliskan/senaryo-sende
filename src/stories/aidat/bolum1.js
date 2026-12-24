@@ -17,8 +17,78 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum1 = {
-  start: 'a0',
+  start: 'g1soguk',
+  gorevler: [
+    { id: 'a1_toplanti', ad: 'Yeni komşu, ilk toplantı', alt: 'İki gün önce taşındın. Bu gece on iki daire bir lobide. Kulağını açık tut.',
+      adimlar: [{ id: 'lobi', ad: 'Toplantıdan önce lobiyi kolaçan et' }, { id: 'kayit', ad: 'Toplantıyı kaydet' }, { id: 'grup', ad: 'Apartman grubunda kendini tanıt' }, { id: 'mesaj', ad: 'Gece gelen sesli mesajı dinle' }], gerek: 3,
+      odul: { guven: { remzi: +1 }, not: 'Remzi Efendi sana daha çok güveniyor · sezon ipucu: bu apartmanda iki baston var, biri ses etmez.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g1soguk, 23.52 kamera kaydı), merdivende Remzi Efendi'yle uzun konuşma
+    // (g1remzi; iki bastonun sesi), lobiyi kolaçan et (g1ara), apartman grubu (g1grup, sohbet), gece sesine süreli karar (a5b).
+    g1soguk: { set: 'apartman', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece on bir elli iki. Bir kapı zili kamerasının siyah beyaz görüntüsü. Karanlık bir merdiven.'],
+      [N, 'Biri yukarı çıkıyor. Yüzü görünmüyor. Koltuğunun altında kalın bir şey var. Her adımda bir ses: tık. Tık. Tık.'],
+      [N, 'Görüntü titriyor, sonra kararıyor. Geriye yalnızca ses kalıyor. Mermer, metal ve acele etmeyen biri.'],
+      [N, 'Bu sesi tanımak için önce bu apartmana taşınman ve ilk toplantına kurabiyeyle gitmen gerekecek.']],
+      next: 'a0' },
+
+    g1remzi: { set: 'apartman', mood: 'gece', on: ['remzi'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Not aldım.', y: 1, ifade: 'gulumse', cevap: 'Aferin. Not alan kazanır.' }, { t: '(gül)', y: 0, ifade: 'kahkaha' }, { t: 'Ben her yere otururum.', y: -1, cevap: 'Otur. Sonra görürsün.' }] },
+      { satir: 9, secenekler: [{ t: 'Otuz yedi kuruş!', y: 1, ifade: 'kahkaha', cevap: 'Otuz yedi! Çay bile olmaz!' }, { t: 'Düzenli adammış.', y: 0 }, { t: 'Cimrilik bu.', y: -1, cevap: 'Cimri değil, bankacı. Fark var.' }] }], lines: [
+      [N, 'Remzi Efendi seni merdivenin başında durduruyor. Elinde bir çay tepsisi, tepside on dört bardak. Yirmi iki yıldır sayıyı hiç şaşırmamış.'],
+      ['remzi', 'Dur bakalım yedi numara. Toplantıya girmeden bu apartmanı bir öğren. Yoksa yanlış yere oturursun.'],
+      [N, '“Yanlış yer mi var?” diyorsun.'],
+      ['remzi', 'Var tabii. Gülseren Hanım’ın sandalyesi kedi tüyü. Ferruh Bey’in sandalyesine kimse oturmaz. Hâkimdi. Hâlâ hâkim.'],
+      [N, '“Ferruh Bey kim?” diyorsun. Remzi Efendi sesini alçaltıyor. Tepsideki bardaklar bile susuyor gibi.'],
+      ['remzi', 'On bir numara. Denetim kurulu. Sabah beşte kalkar, bastonla iner, ekmeğini alır. Tık, tık, tık. Saat gibi. Ben onunla uyanırım.'],
+      [N, '“Gülseren Hanım da bastonlu değil mi?” diyorsun. Kulağın her şeyi not alıyor, sen istemesen de.'],
+      ['remzi', 'Onunki ses etmez. Kauçuk. Kediler ürkmesin diye taktırdı. Gülseren Hanım gelir, anlamazsın. Ferruh Bey gelir, bütün apartman anlar.'],
+      [N, '“Peki Necdet Bey?” diyorsun.'],
+      ['remzi', 'Necdet Bey kuruşu kuruşuna. Benim maaşı bile kuruşlu yatırır. Dokuz bin dört yüz on iki lira otuz yedi kuruş. Otuz yedi kuruşu ne yapayım?'],
+      [N, 'Gülüyorsun. Remzi Efendi de gülüyor. Sonra bir an duruyor, yukarı bakıyor. En üst kata.'],
+      ['remzi', 'Bu gece toplantı uzun sürer. Sen kurabiyeni ye. Bir şey duyarsan da duymamış ol. Bu apartmanda öyle yaşanır.']],
+      next: 'a0c' },
+
+    g1ara: { set: 'apartman', mood: 'gece', lines: [
+      [N, 'Lobide henüz kimse yok. Sandalyeler dizili, bir masa, bir lambader. Toplantıya on dakika var. Bir ses kurgucusu boş odayı da dinler.']],
+      ipucu: 'Bir apartmanın bütün hikâyesi aidat çizelgesinde, kapıcının telefonunda ve elektrik faturasındadır.',
+      oyun: { tur: 'ara', soru: 'Toplantıdan önce lobiyi kolaçan et.', gerek: 2, hak: 3,
+        noktalar: [
+          { yer: 'kalorifer', ad: 'Aidat çizelgesi', t: 'Kaloriferin üstünde aidat çizelgesi. Her ay, her daire. On bir numaranın karşısında hep aynı not: “Denetlendi. F.”' },
+          { yer: 'telefon', ad: 'Yerdeki telefon', t: 'Şarja takılı bir telefon, Remzi Efendi’nin. Ekranda yarım bir mesaj: “Necdet Bey: Sığınağın ikinci anahtarı kimde?”' },
+          { yer: 'isik', ad: 'Işık zinciri', t: 'Pencerenin üstünde minik ampuller, gece gündüz yanıyor. Necdet Bey toplantıda elektrik faturasını soracak. Belli.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencereden bahçe görünüyor. On dört çift kedi gözü sana bakıyor. Biri esniyor. Toplantıyı önemsemiyor.' },
+          { yer: 'lambader', ad: 'Lambader', bos: true, t: 'Lambaderin ampulü yanık. Remzi Efendi: “Yarın değiştiririm.” Yirmi iki yıldır yarın.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının altında bir kabarıklık. Kaldırıyorsun. Bir terlik. Hayır, bir kedi. Kedi sana küsüyor.' }],
+        sonucMetni: { tamam: 'Bir imza, bir anahtar sorusu, yanan ampuller. Toplantı başlamadan not dosyan doldu.', eksik: 'Kapı açılıyor, Gülseren Hanım giriyor. Kolaçan bitti, kediler kazandı.' } },
+      choices: [
+        { t: 'Lobiyi kolaçan ettin.', to: 'a1', sonuc: 'tamam', adim: 'a1_toplanti.lobi' },
+        { t: 'Lobide oyalandın.', to: 'a1' }] },
+
+    g1grup: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Telefonun titriyor. Biri seni bir gruba eklemiş: “Lale Apt. Sakinleri.” On iki daire, on dokuz kişi, bir de bir kedinin profil fotoğrafı.']],
+      ipucu: 'Bir apartman grubunda en çok yazan değil, en kısa yazan dikkat çeker. İmzasına bak.',
+      oyun: { tur: 'sohbet', kim: 'necdet', grup: true, baslik: 'Lale Apt. Sakinleri', soru: 'Apartman grubuna eklendin. Kendini tanıt.', akis: [
+        ['gulseren', 'Kedilerim adına teşekkür ederim komşular. Yeni komşumuza da hoş geldin.'],
+        ['kaya', 'Norveçli misafirlerim sessiz olacaklarına söz verdi. Ama Norveççe söz verdiler.'],
+        ['burak', 'Asansöre yüz seksen bin mi? Ben bir videoyla tamir ederim.'],
+        ['necdet', 'Arkadaşlar, yarın sabah yedek akçe hesabını gruba atacağım. Kuruşu kuruşuna.'],
+        ['ferruh', 'Grup yazışmalarında usule uyalım. Bu konular toplantıda konuşulur. F.'],
+        { secenek: [
+          { t: 'Necdet Bey, ben de görmek isterim hesabı.', y: 1, cevap: [['necdet', 'Yedi numara meraklıymış. İyi. Yarın sabah sekizde lobide ol.']] },
+          { t: 'Merhaba! Yedi numara. Ses kurgucusuyum.', y: 0, cevap: [['gulseren', 'Hoş geldin yavrum. Kurabiyeler çok güzeldi.'], ['kaya', 'Ses mi? Bizim partiler o zaman sana dert.']] },
+          { t: 'Ferruh Bey haklı, grup sakin olsun.', y: -1, cevap: [['ferruh', 'Teşekkür ederim. Yeni komşu usul biliyor.'], ['gulseren', 'Yavrum, sen de mi?']] }] },
+        ['burak', 'Bu arada bodrumdaki uğultu benim değil. Söyleyeyim de.'],
+        ['kaya', 'Kimse sormadı Burak.'],
+        { secenek: [
+          { t: 'Uğultu ne o zaman?', y: 1, sonuc: 'ugultu', cevap: [['burak', 'Kazan. Eski kazan. Kesin kazan.'], ['remzi', 'Kazan ağustosta yanmaz Burak Bey.']] },
+          { t: 'Ben uyuyorum, iyi geceler.', y: 0, cevap: [['gulseren', 'İyi geceler yavrum. Kapını kilitle.']] },
+          { t: 'Bodruma yarın birlikte bakalım.', y: 1, cevap: [['necdet', 'Bodruma ben bakacağım. Kimse inmesin.']] }] }],
+        sonucMetni: { iyi: 'Grup seni sevdi. Gülseren Hanım bir kedi fotoğrafı gönderdi. Sonra bir tane daha. Sonra on iki tane.', orta: 'Grup seni fark etti. Bir kişi “Hoş geldin” yazdı, iki kişi “Kim bu?”', kotu: 'Ferruh Bey’in mesajının altında senin onayın duruyor. Gülseren Hanım çevrimdışı oldu.', ugultu: 'Kazan ağustosta yanmaz. Peki bodrumda ne uğulduyor?' } },
+      choices: [
+        { t: 'Apartman grubunda kendini tanıttın.', to: 'a5', sonuc: ['iyi', 'ugultu'], adim: 'a1_toplanti.grup' },
+        { t: 'Apartman grubunu okudun.', to: 'a5' }] },
+
     a0: { set: 'ev', mood: 'gece', bolum: 'Bölüm 1 · Olağanüstü Toplantı', on: [], lines: [
       [N, 'Bu apartmanda bu gece biri ölecek. Ama senin şu an tek derdin koliler.'],
       [N, 'Moda, Lale Apartmanı, yedi numara. İki gün önce taşındın. Salonda on dört koli, bir yatak, bir mikrofon standı ve duvara yaslanmış, henüz kurulmamış bir ses kabini.'],
@@ -47,7 +117,7 @@ export const bolum1 = {
       [N, 'Remzi Efendi kulaklığına bakıp gülüyor. “Benim oğlan da takar” diyor. “Askerde.” Sonra çayını uzatıyor.', 'gelis_kulaklik'],
       [N, 'Remzi Efendi sana bir çay uzatıyor, bir şey demeden. Sen en arka sandalyeye oturuyorsun. Remzi Efendi göz ucuyla bakıyor. Yeni gelenler hep arkaya oturur. Hep de sonra öne geçerler. Kapıcılar bilir.', 'gelis_sessiz'],
       [N, 'Komşular birer birer geliyor. Hepsini ilk defa görüyorsun. Ve hepsi, ilk defa, seni süzüyor.']],
-      next: 'a0c' },
+      next: 'g1remzi' },
 
     a0c: { set: 'apartman', mood: 'gece', on: ['hulusi', 'remzi'], lines: [
       [N, 'Lobide ilk karşılaştığın kişi Emlakçı Hulusi. Toplantıya davetli değil. Ama burada. Elinde bir dosya, yüzünde bir gülümseme. Hulusi her toplantıda bulunur, çünkü her toplantıda bir daire satılır, bir daire kiralanır, bir kiracı kızar.'],
@@ -61,7 +131,7 @@ export const bolum1 = {
       ['remzi', 'Hulusi Bey, sen her şeyden komisyon alırsın. Asansör de mi?'],
       ['hulusi', 'Asansör de bir taşıttır Remzi Efendi. Taşıtın da komisyonu olur.'],
       [N, 'Remzi Efendi bir şey diyecek, demiyor. Tepsiyle uzaklaşıyor. Hulusi sana göz kırpıyor. “Bu akşam bir şey olacak” diyor. “Necdet Bey’in yüzüne baktım, kırmızıydı. Bankacılar kırmızı olunca biri batar.”']],
-      next: 'a1' },
+      next: 'g1ara' },
 
     a1: { set: 'apartman', mood: 'gece', on: ['gulseren', 'ferruh', 'kaya'], lines: [
       [N, 'İlk gelen Gülseren Hanım. İki numara, giriş katı. Yetmiş bir yaşında, lacivert bir hırka, boynunda bir kedi madalyonu. Bastonunun ucu kauçuk, yere bastıkça ses çıkarmıyor. Hırkasında kedi tüyleri.'],
@@ -152,7 +222,7 @@ export const bolum1 = {
       [N, 'Telefonun elinde. Kayıt uygulaması açık. Kırmızı tuş parmağının altında. Necdet Bey defterini toplarken herkes bir şey fısıldıyor.']],
       ipucu: 'Bu toplantının ne söylediği yarın çok önemli olacak. Ama sen bir yabancısın; ne yaparsan yap, herkes görecek.',
       choices: [
-        { t: 'Kırmızı tuşa bas. Necdet Bey’e son soruyu sorarken kaydet: “Denetim kurulu kim?”', to: 'a3b', set: 'toplanti_kayit', delil: 'tutanak' },
+        { t: 'Kırmızı tuşa bas. Necdet Bey’e son soruyu sorarken kaydet: “Denetim kurulu kim?”', to: 'a3b', set: 'toplanti_kayit', adim: 'a1_toplanti.kayit', delil: 'tutanak' },
         { t: 'Elini kaldır: “Necdet Bey, faturalar şu an nerede?”', to: 'a3b', set: 'toplanti_soru' },
         { t: 'Hiçbir şey sorma. Bu senin kavgan değil. Henüz.', to: 'a3b', set: 'toplanti_sus' }] },
 
@@ -219,7 +289,7 @@ export const bolum1 = {
       [N, 'Yukarıda, en üst katta, iki kapı. Biri açılıyor, kapanıyor. Biri hiç açılmıyor. Asansör bir kere çalışıyor, iniyor, duruyor. Kimse binmemiş gibi. Ya da biri binmiş, inmemiş.'],
       [N, 'Ve bodrumdan, çok uzaktan, kalorifer dairesinden bir uğultu. Eski bir kazan. Ağustosta yanmaz. Ama bir şey uğulduyor. Bir fan belki. Bir motor. Bir makine.'],
       [N, 'Telefonuna not alıyorsun, alışkanlık: “23.20. 9’da matkap. 4’te parti. 2 bahçeye çıktı, kauçuk. Asansör boş. Bodrumda motor?” Not dosyasının adı: “Lale Apt. Ses Haritası.” Neden yaptığını bilmiyorsun. Yaptın.']],
-      next: 'a5' },
+      next: 'g1grup' },
 
     a5: { set: 'ev', mood: 'gece', on: [], lines: [
       [N, 'Daire. Saat on biri otuz sekiz geçiyor. Kolilerin arasında, yatağın kenarında, kulaklığın kulağında. Bir reklam kurgusunu bitirmeye çalışıyorsun. Bir deterjan reklamı. Kadın üçüncü saniyede çok derin nefes alıyor. Siliyorsun.'],
@@ -230,11 +300,11 @@ export const bolum1 = {
       [N, 'Kulaklık kulağında. Ses programı açık. Bu mesajı programa atıp dalga formuna bakabilirsin. Mesleğin bu. Ya da Necdet Bey’e cevap yazarsın, “Tamam, gelirim” diye. Ya da telefonu kapatırsın, yarın sabah nasıl olsa görüşeceksin.']],
       ipucu: 'Bir mesajın arkasında başka bir mesaj olabilir. Kulağın bunu duyabilir, ama dinlemeye karar vermen lazım.',
       choices: [
-        { t: 'Mesajı programa at. Son iki saniyeyi büyüt, temizle, tekrar dinle.', to: 'a5b', set: 'mesaj_dinle', delil: 'sesli_mesaj' },
+        { t: 'Mesajı programa at. Son iki saniyeyi büyüt, temizle, tekrar dinle.', to: 'a5b', set: 'mesaj_dinle', adim: 'a1_toplanti.mesaj', delil: 'sesli_mesaj' },
         { t: 'Cevap yaz: “Tamam Necdet Bey, yedi buçukta lobideyim.”', to: 'a5b', set: 'mesaj_cevap', guven: { nalan: +1 } },
         { t: 'Telefonu kapat. Deterjan reklamına dön. Yarın konuşursunuz.', to: 'a5b', set: 'mesaj_birak' }] },
 
-    a5b: { set: 'ev', mood: 'gece', on: [], lines: [
+    a5b: { sure: 10, set: 'ev', mood: 'gece', on: [], lines: [
       [N, 'Mesajı ses programına atıyorsun. Dalga formu ekranda. Necdet Bey’in sesi kalın yeşil bir şerit. Sonunda iki küçük diken. Büyütüyorsun. Gürültüyü temizliyorsun. Tekrar dinliyorsun.', 'mesaj_dinle'],
       [N, 'Tık. Tık. Metalik, keskin, yankılı. Mermerin üstünde bir şey. Bir topuk değil, topuk daha boğuk olur. Bir anahtar da değil, anahtar şıngırdar. Bu tek bir noktadan çıkan, sert, ritmik bir ses. Bir bastonun ucu gibi.', 'mesaj_dinle'],
       [N, 'Sesi bir dosyaya kaydediyorsun. Adını “Necdet_2338_tik” koyuyorsun. Alışkanlık. Henüz neden kaydettiğini bilmiyorsun.', 'mesaj_dinle'],
@@ -248,7 +318,7 @@ export const bolum1 = {
       choices: [
         { t: 'Kapıyı aç, ışık düğmesine bas.', to: 'a6', set: 'kapi_ac' },
         { t: 'Kapı deliğinden bak. Nefesini tut.', to: 'a6', set: 'kapi_delik' },
-        { t: 'Kulaklığı geri tak. Gece yarısı merdiven kimseyi ilgilendirmez.', to: 'a6', set: 'kapi_kulaklik' }] },
+        { t: 'Kulaklığı geri tak. Gece yarısı merdiven kimseyi ilgilendirmez.', to: 'a6', set: 'kapi_kulaklik', varsayilan: true }] },
 
     a6: { set: 'apartman', mood: 'gece', on: [], lines: [
       [N, 'Kapıyı açıyorsun. Işık düğmesine basıyorsun. Merdiven aydınlanıyor, sarı, zayıf. Kimse yok. Ama yukarıdan ses geliyor. Tık. Tık. Biri bir kat yukarıda, sonra iki. Işık onu da aydınlatmış olmalı ama sen göremiyorsun, merdiven boşluğu dar.', 'kapi_ac'],
