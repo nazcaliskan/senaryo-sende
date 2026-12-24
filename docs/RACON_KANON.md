@@ -68,3 +68,21 @@ Sonlar sonlar.js'te: e1 Yeni Reis, e2 Sabaha Kadar, e3 Papağan, e4 Kumarbaz, e5
 - **e5 Ezan Vakti:** Leyla'nın "senin çakmağını" yakması cakmak_leylada seçilmemiş oyuncuda anlamsızdı; satır çıkarıldı.
 - **Oyuncu kim (düzeltildi):** 1. bölümün ilk satırları artık doğrudan söylüyor: sen Kadir Baba'nın sağ kolusun, gece barış imzalanacak, işin masayı korumak. Yeni çıkan herkes tek cümleyle tanıtılıyor (Rüstem yeğen, Nejat gazinocu, Tahsin ailenin kâtibi, Leyla Şahin Reis'in kızı).
 - **Bölüm açılışları:** her bölümün ilk iki-üç satırı önceki bölümün sonunu tek cümleyle hatırlatıp olayın içine giriyor (ör. 2: "Tane senin cebinden düştü", 9: "Kapıya yabancı kilit vuruldu"). Bütün bölümlerde (ortalar dahil) anlatıcı satırları kısa, altyazı gibi satırlara bölündü, edebî süs ve dolgu atıldı, gündelik İstanbul Türkçesine çekildi; sonlar (sonlar.js) kısaltıldı. Kelime sayıları 4.000-4.450 arası. Gerekli yerlere oyuncunun delilleri toparladığı kısa ara satırlar eklendi (3. bölüm c1, c3, c4; 5. f3, f4; 9. j3), böylece çözüm 10. bölümden önce okurun gözü önünde.
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrıntı: docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar".
+- 1: soğuk açılış (gece yarısını yirmi geçe, ceketten düşen tane). Görev `t1_masa` (kafes = cevdet_dost / senet = senet_okudu / salon = ara /
+  salter = nejat_sikisti ya da nejat_yumusak / karanlik = sıra / cevdet = kafese_bakti; ödül kadir +1). a6b -> t1ara (gazino plakası: karşı
+  masanın sandalyesi altında makasla kesilmiş puro kırpığı, karniş hizasında yeşil tüy, yan yatmış mum) -> a7. a7r -> t1nejat (mahzende
+  Nejat: halası sahneyi bırakınca gazino ona kaldı, Cevdet’in ilk kelimesi “Mualla”, “ne duyarsa söyler, parlak her şeyi alır”;
+  t1_nejat_cevdet / _yukari / _plak) -> a8. a8b -> t1sira (on bir saniye: öksürük, karanlık, metal, plak, çıt, ışık) -> a9 (süreli karar;
+  varsayılan supheli_yok).
+- 2: soğuk açılış (iskelede iki far). Görev `t2_ezan` (mehil / senet = nejat_acti ya da nejat_blof / defter = saniye_nazik ya da saniye_dert /
+  makas = makas_acik ya da makas_leyla / nejat = sohbet / leyla = kanıt; ödül leyla +1). b2b -> t2sahin (tezgâhta su; Hüsnü Reis’in otuz üç
+  tanesinin adı vardı, cebinden düşen yirmi ikinci “Sabır”; t2_sahin_kadir / _tane / _su) -> b3. b4r -> t2mesaj (Nejat: Hamdi’nin barış
+  böreği, senetler “çok puro içen birinin”, Rüstem yarımda vestiyerin oralarda) -> b5. b8b bölündü: b8b -> t2kanit (Leyla’ya nejat_borc,
+  vestiyer_defteri ya da puro_makasi doğru; sigorta yanlış; leblebi komik) -> b8c -> b9 (süreli karar; varsayılan sozlesme_yerinde).
+- 3: soğuk açılış (ezan, mendilde tespih). Görev `t3_kirk` (rustem / nejat / mahzen = ara / tespih = c4’ün üç yolu / zarf = tahsin_ret /
+  anlat = sıra; gerek 4; ödül sahin +1). c1 süreli karar (varsayılan ortada_kaldi). c3r -> t3ara (mahzen: raftan alınmış yağ şişesinin izi,
+  sandıkta “dolu görünsün” notu, iki çift ayak izi) -> t3kadir (merdivende Kadir Baba: yarım K, “ezanda o noktayı koyacağım”;
+  t3_kadir_dogru / _ceviz / _sus) -> c3s. c5r -> t3sira (masada anlatılacak hikâye: satış, karanlık, makas, kuş, ceket, tane) -> c5m.

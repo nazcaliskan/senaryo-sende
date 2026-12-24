@@ -22,9 +22,91 @@ import { N } from '../_ortak.js';
 //   kafese_bakti / rustem_sordu / masaya_dondu   Cevdet "Sus kuzum" deyince
 // Ölçerler: kadir, sahin, leyla.
 
+// GÖREVLER VE MİNİ OYUNLAR: t1soguk soğuk açılış (ceketinden düşen kehribar tane) -> a1
+//   a6b -> t1ara mahzene inmeden karanlıktan sonra salon (ara; gazino plakası) -> a7
+//   a7r -> t1nejat mahzende Nejat, Mualla’nın plağı ve Cevdet’in huyu (uzun konuşma) -> t1nejat2 -> a8
+//   a8b -> t1sira Kadir Baba’ya çıkmadan on bir saniyeyi sırala (sıra) -> a9 (süreli karar; varsayılan: daha bilmiyorum)
+//   Yeni bayraklar (sonraki bölümler kullanmaz): t1_nejat_cevdet / t1_nejat_yukari / t1_nejat_plak
 export const bolum1 = {
-  start: 'a1',
+  start: 't1soguk',
+  gorevler: [
+    { id: 't1_masa', ad: 'Barış masası', alt: 'Yirmi yıl sonra iki aile bir masada. Ortada bir tespih. Işıklar sönerse ilk sana bakacaklar.',
+      adimlar: [{ id: 'kafes', ad: 'Cevdet’le dost ol' }, { id: 'senet', ad: 'Senedi satır satır oku' }, { id: 'salon', ad: 'Karanlıktan sonra salona bak' },
+        { id: 'salter', ad: 'Şalteri kimin indirdiğini öğren' }, { id: 'karanlik', ad: 'On bir saniyeyi sırala' }, { id: 'cevdet', ad: 'Cevdet’in sözünün peşine düş' }], gerek: 3,
+      odul: { guven: { kadir: +1 }, not: 'Kadir Baba sana daha çok güveniyor · ipucu: ışığı söndüren, tespihi alan olmak zorunda değil.' } }],
   nodes: {
+    t1soguk: { set: 'gazino', mood: 'gergin', soguk: true, lines: [
+      [N, 'Gece yarısını yirmi geçiyor. Biri bir ceketi kaldırıp silkeliyor.'],
+      [N, 'Cepten kehribar bir tane düşüyor. Parkede bir kez sekiyor, iki kez, sonra duruyor.'],
+      [N, 'Bütün salon o taneye bakıyor. Sonra sana. Ceket senin.'],
+      [N, 'Kırk dakika önce bu salonda yirmi yıllık bir barış imzalanacaktı.']],
+      next: 'a1' },
+
+    // Mini oyun (ara): mahzene inmeden karanlıktan sonra salon.
+    t1ara: { set: 'gazino', mood: 'gergin', lines: [
+      [N, 'Mahzene inmeden salona bir daha bakıyorsun. On bir saniyelik karanlıkta biri bir şey yaptı. Masalar susuyor, eşyalar konuşur.']],
+      ipucu: 'Karanlıkta kim ne yaptıysa arkasında bir şey bıraktı. Masaya, duvara, sandalyelere bak.',
+      oyun: { tur: 'ara', soru: 'On bir saniyelik karanlıktan geriye ne kaldı?', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'sandalye', ad: 'Sandalye', t: 'Karşı masanın sandalyesinin altında taze bir puro kırpığı. Ucu dümdüz. Çakıyla değil, makasla kesilmiş.' },
+          { yer: 'duvar', ad: 'Kadife duvar', t: 'Kadife duvarda, perde karnişinin hizasında yeni kopmuş yeşil bir tüy. Karanlıkta biri kanat çırpmış.' },
+          { yer: 'mum', ad: 'Masadaki mum', t: 'Masadaki mumun alevi yan yatmış, mum bir yana akmış. Karanlıkta biri masaya çok yakından geçmiş.' },
+          { yer: 'ortu', ad: 'Masa örtüsü', bos: true, t: 'Örtüde senedin mürekkep lekesi. Barış daha imzalanmadan leke bırakmış.' },
+          { yer: 'ayak', ad: 'Masanın ayağı', bos: true, t: 'Masanın ayağının dibinde bir leblebi kabuğu. Cevdet beyefendi gibi tükürmüş.' },
+          { yer: 'zemin', ad: 'Parke', bos: true, t: 'Parkede çakıl tozu. Bu gece herkes pahalı ayakkabıyla geldi, hepsi aynı tozu getirdi.' }],
+        sonucMetni: { tamam: 'Makasla kesilmiş bir puro, karnişte bir tüy, yan yatmış bir mum. Karanlıkta bu salon boş durmamış.', eksik: 'Şahin Reis’in adamı omzuna dokunuyor. Tur bitti.' } },
+      choices: [
+        { t: 'Salona baktın.', to: 'a7', sonuc: 'tamam', adim: 't1_masa.salon' },
+        { t: 'Salona şöyle bir göz attın.', to: 'a7' }] },
+
+    // Uzun, karşılıklı konuşma: mahzende Nejat.
+    t1nejat: { set: 'mahzen', mood: 'gergin', on: ['nejat'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Neden bıraktı?', y: 1, cevap: 'Sorma dedim ya. Ben de sormadım. Bu ailede kimse sormaz.' }, { t: '(sus)', y: 0 }, { t: 'İyi tutamamışsın.', y: -1, ifade: 'kizgin', cevap: 'Biliyorum! Bir de sen söyleme.' }] },
+      { satir: 9, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Kuş beni sevmiyor. Ben onu seviyorum. Hayat bu.' }, { t: '(fenere bak)', y: 0 }, { t: 'Saçmalama.', y: -1, cevap: 'Saçmalamıyorum. Kuş benden akıllı.' }] }],
+      lines: [
+      [N, 'Nejat sigarayı söndürüp bir fıçının üstüne oturuyor. Plak kabını dizinde düzeltiyor, kadının yüzü yukarı baksın diye.'],
+      ['nejat', 'Halam cumartesileri sahneye çıkardı. Salon dolardı. Kadir Bey de Şahin Bey de aynı gece gelirdi, ayrı masalara otururlardı.'],
+      [N, '“Sonra?” diyorsun.'],
+      ['nejat', 'Sonra halam sahneyi bıraktı. Gazino bana kaldı. Neden bıraktı, sorma. Ben de sormadım.'],
+      [N, 'Yukarıdan bir sandalye sürünüyor. Nejat başını tavana kaldırıp sesi dinliyor, sonra omuzlarını indiriyor.'],
+      ['nejat', 'Cevdet’i de halam aldı, yavruyken. Konuşmayı ona o öğretti. İlk kelimesi “Mualla” oldu. Sonra ne duyduysa.'],
+      [N, 'Fenerin ışığı kırık kontrbasın teline vuruyor. Tel bir an parlıyor, sonra sönüyor.'],
+      ['nejat', 'O kuş ne duyarsa söyler. Ne görürse alır. Parlak her şeyi. Ben ona hırsız demem ama. Koleksiyoncu derim.'],
+      [N, '“Bu gece bir şey duydu mu?” diyorsun.'],
+      ['nejat', 'Bilmem. Ona sor. Bana söylemez. Bana yirmi yıldır yalnızca “Nejat, yem” der.'],
+      [N, 'Şahin Reis’in sesi tavandan bir daha iniyor: “Otuz beş dakika.” Nejat ayağa fırlıyor, plak kabı neredeyse elinden düşüyor.'],
+      ['nejat', 'Ben yukarı çıkmam. Sen çık. Ama söyle bana, bu gece bu gazinoyu kim kurtaracak?']],
+      ipucu: 'Nejat korkuyor ama bir şey biliyor. Ona verdiğin cevap, bu gece kime yaslanacağını değiştirir.',
+      choices: [
+        { t: '“Cevdet. Yukarı çıkınca ona soracağım.”', to: 't1nejat2', set: 't1_nejat_cevdet' },
+        { t: '“Ben. Ama sen de benimle yukarı geleceksin.”', to: 't1nejat2', set: 't1_nejat_yukari', guven: { kadir: +1 } },
+        { t: '“Plak kabını ver. Mualla Hanım bu gece de sahnede olsun.”', to: 't1nejat2', set: 't1_nejat_plak' }] },
+
+    t1nejat2: { set: 'mahzen', mood: 'gergin', on: ['nejat'], lines: [
+      ['nejat', 'Cevdet’e mi? Ona leblebi götür. Leblebisiz hiçbir şey söylemez. Bir de parlak bir şey göster, ama verme.', 't1_nejat_cevdet'],
+      ['nejat', 'Ben mi? Yukarı mı? Tamam. Tamam. Arkandan gelirim. Biraz arkandan.', 't1_nejat_yukari'],
+      [N, 'Nejat ceketini düzeltiyor, bir düğmesi yanlış iliklenmiş. Düzeltmiyor.', 't1_nejat_yukari'],
+      [N, 'Nejat plak kabını sana uzatıyor. Kapaktaki kadın, saçında kehribar toka, sana gülümsüyor.', 't1_nejat_plak'],
+      ['nejat', 'Kırma ama. Bu gazinoda kırılmayan tek şey o.', 't1_nejat_plak'],
+      [N, 'Merdivenin başında bir gölge. Bir an duruyor, sonra çekiliyor. Mahzenin kapısı gıcırdıyor.']],
+      next: 'a8' },
+
+    // Mini oyun (sıra): Kadir Baba’ya çıkmadan on bir saniye.
+    t1sira: { set: 'gazino_ust', mood: 'gergin', lines: [
+      [N, 'Merdiveni çıkarken kafanda karanlığı geri sarıyorsun. On bir saniye. Kadir Baba soracak. Saniye saniye anlatmalısın.']],
+      ipucu: 'Önce bir ses, sonra karanlık. Karanlıkta önce kim kımıldadı, şarkı ne zaman başladı?',
+      oyun: { tur: 'sira', soru: 'On bir saniyelik karanlık. Sırayla.', hata: 3, kartlar: [
+        'Tahsin iki kere öksürüyor',
+        'Işıklar sönüyor',
+        'Bir ceketten metal bir şey çekiliyor',
+        'Pikabın iğnesi plağa iniyor',
+        'Masanın üstünde makas gibi bir çıt',
+        'Avize yanıyor, mendil bomboş'],
+        sonucMetni: { dogru: 'Öksürük, karanlık, metal, şarkı, çıt, ışık. Bu karanlık bir kaza değil. Bir program.', yanlis: 'Saniyeler birbirine giriyor. Karanlık hep karışıktır. Yine de bir şey kafana takılıyor: o öksürük.' } },
+      choices: [
+        { t: 'Karanlığı sıraladın.', to: 'a9', sonuc: 'dogru', adim: 't1_masa.karanlik' },
+        { t: 'Karanlığı kabaca hatırladın.', to: 'a9' }] },
+
     // ---------- Salon, gece yarısına çeyrek var ----------
     a1: { set: 'gazino', bolum: 'Bölüm 1 · Yirmi Yıl Sonra', on: ['kadir', 'rustem', 'nejat'], lines: [
       [N, 'Olay şu: bu gece bir tespih kaybolacak. Ve hırsız diye ilk senin yakana yapışacaklar.'],
@@ -50,7 +132,7 @@ export const bolum1 = {
       ipucu: 'Bu gece kim neyi gördüyse sonra birine anlatacak. Önce kiminle konuştuğun, kimin sana konuşacağını belirler.',
       choices: [
         { t: 'Nejat’ın yanına git: “Bu gece mutfakta, kapıda, sahnede kimler var?”', to: 'a2', set: 'nejat_konustu', guven: { kadir: +1 } },
-        { t: 'Kafesin önünde dur, cebindeki leblebiyi Cevdet’e uzat', to: 'a2', set: 'cevdet_dost', toast: 'Cevdet seni gözüne kestirdi.' },
+        { t: 'Kafesin önünde dur, cebindeki leblebiyi Cevdet’e uzat', to: 'a2', set: 'cevdet_dost', adim: 't1_masa.kafes', toast: 'Cevdet seni gözüne kestirdi.' },
         { t: 'Rüstem’le birlikte arka kapıyı ve mahzen merdivenini dolaş', to: 'a2', set: 'rustem_kapi' }] },
 
     a2: { set: 'gazino', on: ['nejat', 'rustem'], lines: [
@@ -128,7 +210,7 @@ export const bolum1 = {
       [N, 'Üç sayfa elinde, mürekkep taze, bütün salon seni bekliyor. Hangi satıra bakıyorsun?']],
       ipucu: 'Bir senedin en tehlikeli yeri her zaman yazılan yer değildir. Kâğıda mı bakarsın, okuyanın yüzüne mi?',
       choices: [
-        { t: 'Her satırı yavaşça oku; yedinci maddede dur', to: 'a5', set: 'senet_okudu', guven: { kadir: +1 } },
+        { t: 'Her satırı yavaşça oku; yedinci maddede dur', to: 'a5', set: 'senet_okudu', adim: 't1_masa.senet', guven: { kadir: +1 } },
         { t: 'Tahsin’e dön: “Ambarın kâğıtları şu an kimin elinde?”', to: 'a5', set: 'ambar_soru', guven: { sahin: +1 } },
         { t: 'Senedi geri ver: “Siz okuyun Baba, ben salonu izliyorum.”', to: 'a5', set: 'salonu_izledi', guven: { kadir: -1 } }] },
 
@@ -206,7 +288,7 @@ export const bolum1 = {
       [N, 'Vestiyerde Saniye Hanım, elinde fişler, askıları izliyor. Bir paltoyu düzeltip yeniden asıyor. Kimsenin dokunmadığı palto niye düzeltilir?'],
       [N, 'Saat biri çeyrek geçiyor. Şahin Reis’in verdiği sürenin bitmesine kırk beş dakika var.'],
       [N, 'Işıklar kendi kendine sönmez. Mahzenin kapısı koridorun sonunda aralık. Kim açık bıraktı?']],
-      next: 'a7' },
+      next: 't1ara' },
 
     // ---------- Mahzen ----------
     a7: { set: 'mahzen', mood: 'gergin', on: ['nejat'], lines: [
@@ -229,8 +311,8 @@ export const bolum1 = {
       [N, 'Nejat ya konuşacak ya kaçacak. Önce neye uzanıyorsun?']],
       ipucu: 'Korkan adam ya her şeyi söyler ya hiçbir şeyi. Bazen de asıl hikâyeyi, korkan adamın arkasındaki sandıklar anlatır.',
       choices: [
-        { t: 'Nejat’ın yakasına yapış: “Şalteri sen indirdin. Kimin için?”', to: 'a7r', set: 'nejat_sikisti', delil: 'sigorta', guven: { kadir: +1 } },
-        { t: 'Yanına çömel, bir sigara uzat: “Sakin ol. Sürpriz kimin fikriydi?”', to: 'a7r', set: 'nejat_yumusak', delil: ['sigorta', 'plak'] },
+        { t: 'Nejat’ın yakasına yapış: “Şalteri sen indirdin. Kimin için?”', to: 'a7r', set: 'nejat_sikisti', adim: 't1_masa.salter', delil: 'sigorta', guven: { kadir: +1 } },
+        { t: 'Yanına çömel, bir sigara uzat: “Sakin ol. Sürpriz kimin fikriydi?”', to: 'a7r', set: 'nejat_yumusak', adim: 't1_masa.salter', delil: ['sigorta', 'plak'] },
         { t: 'Nejat’ı bırak; fenerini yeni sandıklara çevir', to: 'a7r', set: 'mavi_korfez_gordu', guven: { sahin: +1 } }] },
 
     // ---------- Arka sokak ----------
@@ -244,7 +326,7 @@ export const bolum1 = {
       [N, 'Fenerini sandıklara çeviriyorsun. Kapaklarında mavi harfler: “MAVİ KÖRFEZ. AMBARA TESLİM.” Altında bugünün tarihi.', 'mavi_korfez_gordu'],
       ['nejat', 'Onlar mı? Bir müşteri bıraktı. Yarın sabah Eski Ambar’a taşınacakmış. Ambar kimin, bana ne? Para peşin.', 'mavi_korfez_gordu'],
       [N, 'Eski Ambar. Yedinci madde, iki ailenin ortak malı olacak yer. Oraya şimdiden sandık taşınıyorsa kimin hesabına taşınıyor?', 'mavi_korfez_gordu']],
-      next: 'a8' },
+      next: 't1nejat' },
 
     a8: { set: 'sokak', mood: 'gece', on: ['leyla'], lines: [
       [N, 'Nejat’ı mahzende bırakıp arka kapıdan çıkıyorsun. Biraz hava lazım.'],
@@ -292,7 +374,7 @@ export const bolum1 = {
       [N, 'Seni görünce defteri kapatıp elini üstüne koyuyor, kaçacakmış gibi.'],
       [N, '“Hayırlı geceler Saniye Hanım.” “Hayırlı olsun.” Sonra çok alçak sesle: “Bu gece askılarım karıştı evladım. Hiç karışmazdı.”'],
       [N, 'Ne demek istediğini soramadan merdivenden biri sesleniyor. Saniye Hanım defteri çekmeceye kilitliyor, anahtarı yakasındaki zincire takıyor. Bir defter niye bu kadar korunur?']],
-      next: 'a9' },
+      next: 't1sira' },
 
     a9: { set: 'gazino_ust', on: ['kadir', 'rustem'], lines: [
       [N, 'Merdivenden ses yeniden geliyor: “Kadir Baba yukarıda. Seni istiyor.”'],
@@ -317,11 +399,12 @@ export const bolum1 = {
       ['kadir', 'Şimdi söyle. Ne gördün, ne buldun? Kimden şüpheleniyorsun?'],
       [N, 'Pencereden iskelede bir motorun ışığı Eski Ambar’ın paslı kapısına vurup geçiyor. Yirmi yıldır karanlık olan ambarın bir penceresinde bir an ışık yanıyor gibi. Ya da camdaki yansıma.'],
       [N, 'Rüstem’in bacağı sallanmayı kesiyor. Kimin adını veriyorsun?']],
+      sure: 9,
       ipucu: 'Bu odada verdiğin ad, Kadir Baba’nın sabaha kadar kime güveneceğini değiştirecek. Bazen en doğru cevap, odadaki birini rahatsız edendir.',
       choices: [
         { t: '“Nejat. Şalteri o indirdi. Bunu biliyorum.”', to: 'a10', set: 'supheli_nejat', guven: { kadir: +1 } },
         { t: '“Karşı masadan biri. Tahsin’den şüpheleniyorum.”', to: 'a10', set: 'supheli_tahsin', guven: { kadir: +1, sahin: -1 } },
-        { t: '“Daha bilmiyorum Baba. Ama bu gece bu binadaki herkes bir şey saklıyor.”', to: 'a10', set: 'supheli_yok', guven: { kadir: -1 } }] },
+        { t: '“Daha bilmiyorum Baba. Ama bu gece bu binadaki herkes bir şey saklıyor.”', to: 'a10', set: 'supheli_yok', varsayilan: true, guven: { kadir: -1 } }] },
 
     // ---------- Salon: Cevdet konuşuyor ----------
     a10: { set: 'gazino', mood: 'gergin', on: ['kadir', 'rustem', 'nejat'], delil: 'papagan_sozu', lines: [
@@ -352,7 +435,7 @@ export const bolum1 = {
       [N, 'Kafesin önündeki yem kabından bal rengi bir kırıntı parlıyor. Şahin Reis saatine bakıyor. Neye uzanıyorsun?']],
       ipucu: 'Bir kuşun ağzındaki söz, bir sorunun cevabı olabilir. Ama soruyu yanlış kişiye sorarsan, cevabı da o kişi duyar.',
       choices: [
-        { t: 'Kafese git, örtüyü kaldır, yem kabını parmaklarınla karıştır', to: 'a11', set: 'kafese_bakti', delil: 'kafes_tozu', guven: { sahin: -1 } },
+        { t: 'Kafese git, örtüyü kaldır, yem kabını parmaklarınla karıştır', to: 'a11', set: 'kafese_bakti', adim: 't1_masa.cevdet', delil: 'kafes_tozu', guven: { sahin: -1 } },
         { t: 'Rüstem’e dön: “Bu salonda en çok kim kuzum der?”', to: 'a11', set: 'rustem_sordu', guven: { kadir: -1 } },
         { t: 'Kafesi bırak, masaya dön: “Süre doldu sayın. Aramayı başlatalım.”', to: 'a11', set: 'masaya_dondu', guven: { sahin: +1 } }] },
 
