@@ -66,3 +66,83 @@ Yazarın bir şey yapması gerekmez; motor kendisi yapar (`src/engine/yonetmen.j
   İstenirse düğüme elle yazılır (satır: düğümün koşulu tutan satırları içindeki sıra; cevap: seçilince konuşanın kısa karşılığı):
   `tepki: [{ satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme be!' }, { t: '(sus)', y: 0 }, { t: 'Komik değil.', y: -1 }] }]`
   `y`: 1 sıcak, 0 nötr, -1 soğuk (aynı karaktere iki aynı yönlü tepki ilişkiyi bir puan oynatır); `guven: { kim: +1 }` doğrudan da verilebilir.
+
+## Görevler ve mini oyunlar
+Bölüm bir dizi gibi aksın ve oyun gibi oynansın diye: her bölümün bir **görevi**, araya serpilmiş **mini oyunları**, **soğuk açılışı**,
+**“Önceki bölümde”** özeti ve uzun, karşılıklı **konuşma sahneleri** olabilir. Örnekler: `src/stories/maslak/bolum1-3.js`,
+`src/stories/kurye/bolum1-3.js`, `src/stories/ekmek/bolum1-3.js` (dosya başında "GÖREVLER VE MİNİ OYUNLAR" notu). Motor:
+`src/engine/gorev.js`, `src/engine/oyun.js`; arayüz: `src/ui/gorev.js`, `src/ui/oyun.js`. Hepsi isteğe bağlıdır; eski bölümler değişmeden çalışır.
+
+### Görev
+Bölüm nesnesine (`export const bolumN = { start, gorevler, onceki, nodes }`) yazılır:
+```js
+gorevler: [
+  { id: 'm1_iz', ad: 'Eli boş çıkma', alt: 'Kısa açıklama (görev kartında görünür).',
+    adimlar: [{ id: 'masa', ad: 'Masanı topla' }, { id: 'mail', ad: 'Eylül mailini sakla' }, { id: 'eda', ad: 'Eda’yı yanına al' }],
+    gerek: 2,                                   // kaç adım yeter (yoksa hepsi)
+    odul: { guven: { eda: +1 }, set: 'm1_bonus', not: 'Bonus sahne açıldı: …' } },   // bir kez uygulanır
+  { id: 'm1_yan', ad: 'Kim ne biliyor?', yan: true, adimlar: [...], odul: { not: '…' } }]   // yan görev
+```
+- Adım ilerlemesi bir **kararın**, bir **düğümün** ya da bir **mini oyun sonucunun** `adim` alanıyla gelir: `adim: 'm1_iz.masa'` ya da
+  `adim: ['g.a', 'g.b']`. Düğümdeki `adim` düğüme girilince konur.
+- Görevler bayrak olarak saklanır: adım `gorev_<görev>_<adım>`, biten görev `gorev_<görev>`. Kayıt biçimi değişmez; koşullarda
+  kullanılabilir. Ödül sahnesi için: `g1r: { route: [['gorev_m1_iz', 'g1bonus'], ['', 'a8']] }`.
+- Kimlikler küçük harf/rakam/alt çizgi; görev kimliği hikâye içinde tekil olsun (ör. `m1_iz`, `k2_hafta`).
+- Ekranda: sol üstte görev çipi (dokununca bütün görevler ve adımlar), bölüm başında “Yeni görev” kartı, adım ve bitiş bildirimi,
+  bölüm sonu özetinde “Görevler” listesi. Hiçbiri akışı durdurmaz.
+
+### Soğuk açılış ve “Önceki bölümde”
+- `start` düğümüne `soguk: true` yazılırsa bölüm bir soğuk açılışla başlar (ekranda sinema bantları; karar ya da oyun olmaz).
+  Soğuk açılış 3-4 kısa anlatıcı satırıdır: bölümün ilerisinden bir an (“Saat altı on iki. Kucağında bir kutu…”), sonra `next` ile
+  `bolum: 'Bölüm N · Ad'` kartı olan asıl ilk düğüme gider. Bölüm başlığı soğuk açılıştan sonra o kartta görünür.
+- `onceki: [['Satır', 'koşul?'], ...]` — açılış kartındaki “Önceki bölümde…” özeti. Koşulu tutan ilk dört satır gösterilir (kısa,
+  bir cümle, oyuncunun kendi kararlarını hatırlatan: `['Deniz’e her şeyi anlattın. Mercimek soğudu.', 'deniz_bilir']`).
+- Bölüm sonu: `son: true` düğümündeki `gelecek` cümlesi (cliffhanger) ve özet ekranındaki görevler.
+
+### Mini oyunlar
+Mini oyun bir **karar düğümüdür**: satırlar bitince seçenek düğmeleri yerine oyun açılır; oyunun **sonucu** düğümün `choices`
+listesinden birini seçer ve o karar her zamanki gibi uygulanır (bayrak, güven, delil, `adim`, hedef). Eşleşme: `sonuc`u tutan
+seçenek; yoksa `sonuc`u olmayan (genel) seçenek; yoksa ilk seçenek. **Her olası sonucu karşılayan koşulsuz bir seçenek yaz**
+(en kolayı: son seçenek `sonuc`suz). Her oyunda “Geç” düğmesi vardır (sonuç `'gec'`); oyun asla kilitlenmez. İsteğe bağlı
+`sonucMetni: { tamam: '…' }` sonuç kartındaki cümleyi değiştirir; düğümün `ipucu`'su oyunda “İpucu” düğmesi olur.
+```js
+// ara: sahnede noktalara dokunarak ara. Sonuç: 'tamam' | 'eksik' (bakış hakkı bitti) | 'gec'
+g1ara: { set: 'ofis', lines: [[N, 'Saat beşe on var…']], ipucu: '…',
+  oyun: { tur: 'ara', soru: 'Tuna Bey gelmeden masanı topla.', gerek: 3, hak: 5,     // hak: boş noktaya bakma hakkı (varsayılan gerek+2)
+    noktalar: [{ x: 22, y: 34, ad: 'Masa takvimi', t: 'Bulununca okunan cümle.' },
+               { x: 14, y: 66, ad: 'Bütçe', bos: true, t: 'Boş nokta: komik bir cümle.' }] },
+  choices: [{ t: 'Masanı topladın.', to: 'g1ara2', sonuc: 'tamam', adim: 'm1_iz.masa' }, { t: 'Yarım topladın.', to: 'g1ara2' }] }
+// sohbet: telefonda canlı yazışma ("yazıyor…", oyuncu cevap seçer). Sonuç: son seçilen cevabın `sonuc`u, yoksa puan: 'iyi' | 'orta' | 'kotu' | 'gec'
+oyun: { tur: 'sohbet', kim: 'eda', soru: 'Eda özelden yazıyor.', akis: [
+  ['eda', 'burcu gruptan attı di mi seni'], ['eda', 'sabah anlatmadın. sorun değil', 'eda_bilmez'],   // 3. öğe: koşul
+  { secenek: [{ t: 'Atıldım.', y: 0, cevap: [['eda', 'kas emojisi de gitti']] }, { t: 'Boş ver.', y: -1 }] },  // y: 1 sıcak, 0, -1 soğuk
+  ['ben', 'Oyuncunun hazır mesajı'] ] }
+// kanit: bir eşya/delil göster. Sonuç: eşyanın `sonuc`u ('dogru' | 'yanlis' | yazarın: 'komik') | 'gec'
+oyun: { tur: 'kanit', kim: 'nermin', soru: 'Nermin Hanım’a ne gösteriyorsun?', esyalar: [
+  { id: 'mail', delil: 'soru_maili', sonuc: 'dogru', tepki: 'Gösterince okunan cümle.' },   // delil: yalnızca bulunduysa görünür
+  { id: 'kaktus', ad: 'Bütçe’nin fotoğrafı', t: 'Açıklama.', sonuc: 'komik', tepki: '…' }] }   // en az bir koşulsuz eşya
+// sira: olayları sırala (kartlar doğru sırayla yazılır, ekranda karışık). Sonuç: 'dogru' | 'yanlis' (hata sınırı) | 'gec'
+oyun: { tur: 'sira', soru: 'Olanları sırayla anlat.', hata: 3, kartlar: ['İlk olan', 'Sonra', 'En son'] }
+```
+- **Süreli karar** (oyun değil, karar ekranı): düğüme `sure: 8` (4-30 sn) yaz; süre dolunca `varsayilan: true` seçenek (yoksa
+  sonuncusu) seçilir. Varsayılan seçenek “donup kalmak”, “bir şey dememek” gibi olsun ve koşulu olmasın. Oyuncu Ayarlar’dan süreli
+  kararları kapatabilir; duraklatınca süre durur.
+- “Yalancıyı seç” gibi bir oyun için `kanit` kullan: eşyalar kişiler olur (`{ id: 'sarp', ad: 'Sarp', sonuc: 'dogru' }`).
+- Nokta konumları ekranın yüzdesidir (x 6-94, y 14-78); mekân plakasındaki eşyaya denk gelmez, ad etiketiyle görünür. Noktalar
+  birbirine çok yakın olmasın (test denetler). 5-7 nokta, 2-3’ü bulunacak; boş noktalar komik olsun.
+- Bir bölümde 2-4 mini oyun yeter: bir arama, bir yazışma, bir kanıt/sıra, bir süreli karar. Oyunu hikâyenin zaten durduğu yere
+  koy (bekleme, merdiven, telefon titredi). Var olan bir düğümü bölmen gerekirse satır metnini değiştirme (seslendirme kimliği
+  metinden çıkar), yalnızca satırları yeni düğüme taşı; düğüm kimliklerini koru, `tepki` satır sıralarını kaydırma.
+
+### Uzun konuşma sahneleri
+Anlatıcı tek başına uzun anlatmasın; her bölümde en az bir sahne **karşılıklı konuşma** olsun: 8-20 kısa satır, iki kişi
+(ya da oyuncuyla bir kişi), araya bir iki anlatıcı satırı. Oyuncu konuşmaya üç yoldan katılır: `tepki` çipleri (`cevap` ile
+karakter karşılık verir), ortada bir karar (üç kısa cümle, hepsi sokak dilinde) ve kararın ardından o seçeneğe özgü 2-4 satır
+(`'g1_sarp_biliyordun'` gibi yeni bir bayrakla koşullanır). Sahneyi bir soru ya da yarım bir hareketle bitir. Uzun monolog yok:
+bir karakter art arda en çok üç satır konuşur.
+
+### Doğrulama
+- `node --test test/gorev.test.js`: görev ve mini oyun tanımları, `adim` başvuruları, her olası oyun sonucunun ulaşılan her
+  durumda bir seçeneğe gitmesi (kilitlenmezlik), görev kaydı.
+- `GOREV_EKRAN=docs/ekran/gorev node --test test/gorev_tarayici.test.js`: her oyun türü telefon ve masaüstünde oynanır, geçilir;
+  ekran görüntüleri o klasöre yazılır.
