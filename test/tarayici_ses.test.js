@@ -17,10 +17,11 @@ async function oyna(tarayici, sv, cihaz, wid, ei) {
   await bolumBaslat(sayfa, wid, ei);
   const dokun = () => (cihaz === 'masaustu' ? sayfa.mouse.click(200, 300) : sayfa.touchscreen.tap(120, 300));
   await dokun();                                                  // ilk kullanıcı hareketi: ses kilidi açılır
-  // Birkaç satır kendiliğinden aksın, sonra birkaç satır dokunarak geçilsin.
+  // Birkaç satır kendiliğinden aksın, sonra birkaç satır dokunarak geçilsin (bölüm başındaki seslendirilmemiş
+  // soğuk açılış satırları da geçilip seslendirilmiş satırlara ulaşılır).
   await sayfa.waitForTimeout(9000);
-  for (let i = 0; i < 6; i++) { await dokun(); await sayfa.waitForTimeout(700); }
-  await sayfa.waitForTimeout(2500);
+  for (let i = 0; i < 14; i++) { await dokun(); await sayfa.waitForTimeout(700); }
+  await sayfa.waitForTimeout(9000);                             // seslendirilmiş satırlar kendiliğinden aksın
   const ist = await sayfa.evaluate(() => Object.assign({ tts: window.__tts }, window.__senaryo.sesIstatistik));
   await sayfa.context().close();
   return { ist, mp3 };
