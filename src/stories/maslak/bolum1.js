@@ -18,9 +18,27 @@ import { N } from '../_ortak.js';
 
 export const cast = {};
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar"):
+//   c0 soğuk açılış (akşam, yağmur, ZİYARETÇİ kartı) -> a0 · a3 süreli karar (varsayılan: sakin) · g1ara masanı topla (ara)
+//   g1lobi/g1lobi2 lobide Sarp (uzun karşılıklı konuşma) · g1eda Eda'yla yazışma (sohbet) · g1bonus görev ödülü (Hatice Abla)
+//   Yeni bayraklar (sonraki bölümler kullanmaz): g1_sarp_biliyordun / g1_sarp_yardim / g1_sarp_sus
 export const bolum1 = {
-  start: 'a0',
+  start: 'c0',
+  gorevler: [
+    { id: 'm1_iz', ad: 'Eli boş çıkma', alt: 'Saat altıda kartın gidiyor. O saate kadar ne varsa topla: masanı, maili, bir müttefik.',
+      adimlar: [{ id: 'masa', ad: 'Masanı topla' }, { id: 'mail', ad: 'Eylül mailini sakla' }, { id: 'eda', ad: 'Eda’yı yanına al' }], gerek: 2,
+      odul: { set: 'm1_bonus', not: 'Bonus sahne açıldı: lobide Hatice Abla' } },
+    { id: 'm1_yan', ad: 'Kim ne biliyor?', yan: true, alt: 'Sarp bir şey biliyor. Eda her şeyi biliyor.',
+      adimlar: [{ id: 'sarp', ad: 'Sarp’ı sıkıştır' }, { id: 'eda', ad: 'Eda’yla yazış' }],
+      odul: { not: 'Sarp’ın kulaklarını artık okuyabiliyorsun.' } }],
   nodes: {
+    c0: { set: 'sokak', mood: 'yagmur', soguk: true, lines: [
+      [N, 'Saat altı on iki. Yağmur yandan geliyor. Kucağında bir karton kutu var, kutunun içinde bir kaktüs.'],
+      [N, 'Boynunda kordon yok. Cebinde beyaz bir kart var, üstünde tek kelime: ZİYARETÇİ. Altı yıl çalıştığın binadan misafir olarak çıkıyorsun.'],
+      [N, 'Telefonun ekranında Deniz’in adı yanıp sönüyor. Açmıyorsun. Açarsan ilk cümleyi bilmiyorsun.'],
+      [N, 'Bu sabah her şey normaldi. Turnike yeşildi, kaktüs masadaydı, sen sendin. Dokuz saat önce.']],
+      next: 'a0' },
+
     a0: { set: 'sokak', bolum: 'Bölüm 1 · Takvime Düşen Toplantı', lines: [
       [N, 'Pazartesi, sabah sekiz kırk yedi. Zincirlikuyu’da metrobüsten iniyorsun ve telefon titriyor. Takvim daveti.'],
       [N, '“Kısa bir görüşme. On beş dakika. Hakan Akın, Burcu Tezel. Boğaziçi toplantı odası, 09.30.”'],
@@ -64,7 +82,7 @@ export const bolum1 = {
       [N, 'Önünde on iki dakika ve üç seçenek var. Hangisiyle geçireceksin?']],
       ipucu: 'Toplantıdan önceki on iki dakika, toplantıdan sonra sana kimin ne bildiğini söyleyecek.',
       choices: [
-        { t: 'Sarp’a dön: “Raporu niye bugün merak ettin?”', to: 'a2b', set: 'sarp_sor' },
+        { t: 'Sarp’a dön: “Raporu niye bugün merak ettin?”', to: 'a2b', set: 'sarp_sor', adim: 'm1_yan.sarp' },
         { t: 'Sessizce çekmeceni boşalt. İçinden bir ses diyor ki...', to: 'a2b', set: 'masa_topla' },
         { t: 'Normal davran. Pazartesi makrosunu çalıştır.', to: 'a2b', set: 'rapor_calistir' }] },
 
@@ -97,10 +115,11 @@ export const bolum1 = {
       [N, 'Altı yıl dört ay. Üç Hakan, iki ofis taşınması, bir pandemi, bir sistem değişikliği. Hepsini atlattın. Bir zarfı atlatamıyorsun.'],
       [N, 'Kafanda bir şey çınlıyor. Eylülde Hakan Bey’e bir mail atmıştın. Çeyrek sonu sözleşmeleri, iptaller. Cevap bir gülen yüzdü. Sonra hiç konuşulmadı.'],
       [N, 'Hakan Bey sana bakıyor. Bekliyor. Peçeteye uzanmanı mı bekliyor, yoksa bir soruyu mu?']],
+      sure: 10,
       ipucu: 'Bu odada söylediğin cümle, bir gün bir dosyaya yazılacak. Hangi dosyaya, o senin elinde.',
       choices: [
         { t: '“Neden ben? Altı yıldır bu raporları ben çıkarıyorum.”', to: 'a3b', set: 'neden_ben' },
-        { t: 'Bir şey deme. Kâğıdı baştan sona oku.', to: 'a3b', set: 'sakin' },
+        { t: 'Bir şey deme. Kâğıdı baştan sona oku.', to: 'a3b', set: 'sakin', varsayilan: true },
         { t: '“Eylülde attığım iptal maili ile bir ilgisi var mı bunun?”', to: 'a3b', set: 'mail_ima' }] },
 
     a3b: { set: 'ofis', on: ['hakan', 'burcu'], lines: [
@@ -168,8 +187,8 @@ export const bolum1 = {
       [N, 'Ekranın köşesinde Outlook bildirimi: “Bilgi Güvenliği: Kişisel e-posta adreslerine dosya iletimi kayıt altındadır.” Altı yıldır görmezden geldiğin o uyarı, bugün sana bakıyor.']],
       ipucu: 'Bir dosyayı almanın birden fazla yolu var. Bazıları iz bırakır. İz bırakmayan yol da her şeyi taşımaz belki.',
       choices: [
-        { t: 'Maili ve dosyayı kişisel adresine ilet.', to: 'a6', set: 'dosya_mail', delil: ['soru_maili', 'iptal'] },
-        { t: 'Telefonla ekranın fotoğrafını çek. Mail de, liste de.', to: 'a6', set: 'dosya_foto', delil: ['soru_maili', 'iptal'] },
+        { t: 'Maili ve dosyayı kişisel adresine ilet.', to: 'a6', set: 'dosya_mail', delil: ['soru_maili', 'iptal'], adim: 'm1_iz.mail' },
+        { t: 'Telefonla ekranın fotoğrafını çek. Mail de, liste de.', to: 'a6', set: 'dosya_foto', delil: ['soru_maili', 'iptal'], adim: 'm1_iz.mail' },
         { t: 'Hiçbir şey alma. Kapat. Senin değil bu.', to: 'a6', set: 'dosya_yok' }] },
 
     a6: { set: 'ofis', on: ['eda'], lines: [
@@ -192,9 +211,9 @@ export const bolum1 = {
       [N, 'Eylül maili aklında. Eda’ya anlatsan, Eda bilir. Eda bilirse bütün kat bilir mi? Ya da Eda tam ihtiyacın olan göz kulak olur mu?']],
       ipucu: 'Eda bir sırrı tutar mı? Tutar. Bir süre. Ne kadar süre, sana olan güvenine bağlı.',
       choices: [
-        { t: 'Anlat: “Eylülde Hakan’a iptallerle ilgili bir mail attım.”', to: 'a7', set: 'eda_bilir', guven: { eda: +1 } },
+        { t: 'Anlat: “Eylülde Hakan’a iptallerle ilgili bir mail attım.”', to: 'a7', set: 'eda_bilir', guven: { eda: +1 }, adim: 'm1_iz.eda' },
         { t: '“Bilmiyorum Eda. Yeniden yapılanma işte.”', to: 'a7', set: 'eda_bilmez' },
-        { t: '“Bir şey anlatmayacağım. Ama gözün kulağın ol, olur mu?”', to: 'a7', set: 'eda_goz' }] },
+        { t: '“Bir şey anlatmayacağım. Ama gözün kulağın ol, olur mu?”', to: 'a7', set: 'eda_goz', adim: 'm1_iz.eda' }] },
 
     a7: { set: 'ofis', on: ['eda', 'burcu?!eda_bilmez'], lines: [
       [N, 'Anlatıyorsun. Kısaca. Kırk bir, otuz sekiz, gülen yüz. Eda’nın ağzı yavaş yavaş açılıyor, bir kapı gibi.', 'eda_bilir'],
@@ -204,7 +223,29 @@ export const bolum1 = {
       [N, 'Eda sana inanmıyor. Belli. Ama zorlamıyor. Kahvesini alıp gidiyor, kapıda dönüp bir kere daha bakıyor. Bakışında küçük bir kırgınlık var.', 'eda_bilmez'],
       [N, 'Eda bir an susuyor. Sonra başını sallıyor, ciddi ciddi, bir görev almış gibi.', 'eda_goz'],
       ['eda', 'Anladım. Sormuyorum. Ama gözüm kulağım. Bana kahve borcun var bu arada. Bundan sonra kafeden alırsın.', 'eda_goz'],
-      [N, 'Öğleden sonra yavaş geçiyor. Bilgisayarda dosyaları tek tek kapatıyorsun. Kimse yanına gelmiyor. Sadece biri masana bir çikolata bırakıp kaçıyor. Kim olduğunu görmüyorsun.'],
+      [N, 'Öğleden sonra yavaş geçiyor. Bilgisayarda dosyaları tek tek kapatıyorsun. Kimse yanına gelmiyor. Sadece biri masana bir çikolata bırakıp kaçıyor. Kim olduğunu görmüyorsun.']],
+      next: 'g1ara' },
+
+    // Mini oyun (ara): IT gelmeden masanı topla. Sonuç g1ara2'ye gider; tamam ise görev adımı.
+    g1ara: { set: 'ofis', lines: [
+      [N, 'Saat beşe on var. IT altıda gelecek. Bir saatte altı yıl toplanır mı? Toplanır. Altı yıl dediğin bir masa, iki çekmece.'],
+      [N, 'Etrafına bakıyorsun. Bu masada senin olan ne var? Daha önemlisi, işine yarayacak ne var?']],
+      ipucu: 'Her şey toplanmaya değmez. Kaktüse sonra da bakılır.',
+      oyun: { tur: 'ara', soru: 'Tuna Bey gelmeden masanı topla. İşine yarayanı bul.', gerek: 3, hak: 5,
+        noktalar: [
+          { x: 22, y: 34, ad: 'Masa takvimi', t: 'Netra’nın masa takvimi. 12 Eylül’ün etrafında senin kırmızı kalemin: “Hakan’a sor: iptaller?” Sayfayı koparıp cebine koyuyorsun.' },
+          { x: 70, y: 28, ad: 'Yazıcı', t: 'Tepside unutulmuş bir çıktı: Boğaziçi odası rezervasyonu. Oluşturan: Hakan Akın. Pazar, 21.05. Yani dün akşam. Ana şirket pazar akşamı oda tutmaz.' },
+          { x: 48, y: 58, ad: 'Monitörün altı', t: 'Eski bir post-it, senin el yazın: “Pamuk2019. Kimseye verme.” Buruşturup cebine atıyorsun. Geç kalmış bir tavsiye.' },
+          { x: 84, y: 62, ad: 'Burcu’nun masası', t: 'Masada bir deste beyaz zarf. Seninkinin üstündeki isim başka kalemle yazılmış, mürekkep daha koyu. Sonradan eklenmiş gibi.' },
+          { x: 14, y: 66, ad: 'Bütçe', bos: true, t: 'Bütçe. Onu en son alacaksın. Bir kaktüse veda acele edilmez.' },
+          { x: 36, y: 22, ad: 'Klima', bos: true, t: 'Klima uğulduyor. Altı yıldır aynı nota. Do mu, re mi? Hiçbir zaman öğrenemeyeceksin artık.' },
+          { x: 60, y: 74, ad: 'Kahve makinesi', bos: true, t: 'Ekranında “Su haznesini doldurun” yazıyor. Altı yıldır yazıyor. Kimse doldurmaz. Sen de doldurmuyorsun.' }],
+        sonucMetni: { tamam: 'Takvim yaprağı, rezervasyon çıktısı, zarfların hikâyesi. Cebin bir sabah öncesinden daha ağır.', eksik: 'Bakış hakkın bitti. Kafan dağınık, masan da öyle.' } },
+      choices: [
+        { t: 'Masanı topladın: takvim yaprağı ve rezervasyon çıktısı cebinde.', to: 'g1ara2', sonuc: 'tamam', adim: 'm1_iz.masa' },
+        { t: 'Masanı yarım yamalak topladın.', to: 'g1ara2' }] },
+
+    g1ara2: { set: 'ofis', lines: [
       [N, 'Saat altıda IT’den Tuna Bey geliyor. Kibar, yirmi beş yaşında, elinde bir koli. Laptopu alıyor, şarj aletini alıyor, kulaklığı alıyor.'],
       [N, 'Sonra yaka kartını istiyor. Kordonu boynundan çıkarıyorsun. Mavi kordon, altı yıllık, ucu yıpranmış. Tuna Bey kartı bir zarfa koyuyor, zarfı kapatıyor.'],
       [N, 'Bütçe’yi alıyorsun. Kaktüs. Bir de çekmecede kalanları. Hepsi bir kartondan çıkma kutuya sığıyor. Altı yıl, bir koli. Sığdı yani.'],
@@ -224,6 +265,81 @@ export const bolum1 = {
       [N, 'Sonra Eda yazıyor, gruba: “Seni özleyeceğiz.” Kısa. Soğuk değil ama sıcak da değil. Sabah sana açılmadın diye bir parmak geri çekilmiş.', 'eda_bilmez'],
       [N, 'Asansör yere iniyor. Grupta bir bildirim daha: “Burcu Tezel, {ad} adlı kişiyi gruptan çıkardı.” Kapı açılıyor. Ding. Asansör de kendi usulünce veda ediyor.'],
       [N, 'Kurduğun gruptan atıldın. Kurduğun raporu başkası çalıştıracak. Lobide bir kahve kokusu var, dışarıda bir yağmur. Bu gece çok şey yeni başlıyor ve hiçbirini sen başlatmadın.']],
+      next: 'g1lobi' },
+
+    // Lobide Sarp: uzun, karşılıklı konuşma (araya girme tepkileri + karar).
+    g1lobi: { set: 'ofis', on: ['sarp'], lines: [
+      [N, 'Turnikeye üç adım kala biri adını bağırıyor. Sarp. Merdivenden inmiş, kravatı omzuna kaymış, elinde bir kupa.'],
+      ['sarp', '{ad}! Dur, dur. Bunu unuttun. Masada kalmıştı.'],
+      [N, 'Kupa. Üstünde yamuk harflerle “Dünyanın En İyi Excel’cisi” yazıyor. Üç yıl önce yılbaşı çekilişinden çıkmıştı. Çeken Sarp’tı.'],
+      ['sarp', 'Atarlar diye korktum. Temizlik akşam her şeyi topluyor. Kupaları da.'],
+      [N, 'Kupayı alıyorsun. İçinde sabahki çay poşetinin ipi hâlâ sarkıyor. Sabah ne kadar uzakmış.'],
+      ['sarp', 'Ben... şey. Ben bilmiyordum. Yani bugün olacağını. Bilseydim söylerdim.'],
+      [N, 'Sarp’ın kulakları kızarıyor. Önce sol, sonra sağ. Sarp’ın kulakları yalan makinesidir, abi. Pilsiz çalışır.'],
+      ['sarp', 'Hakan Bey de çok üzüldü bu arada. Bütün gün odasından çıkmadı.'],
+      [N, 'Odasından çıkmadı. Ama gruptaki veda mesajlarını ilk o gördü. On sekiz on dört.'],
+      ['sarp', 'Raporlar falan... Takılırsam sana yazabilir miyim? Yani, sorun olmazsa.']],
+      tepki: [
+        { satir: 3, secenekler: [{ t: 'Sağ ol Sarp.', y: 1, ifade: 'gulumse', cevap: 'Ne demek. Yani... rica ederim.' }, { t: '(kupaya bak)', y: 0 }, { t: 'Kupayı da mı aldınız?', y: -1, ifade: 'saskin', cevap: 'Yok! Yok, ben aldım. Sana.' }] },
+        { satir: 7, secenekler: [{ t: 'Hiç mi çıkmadı?', y: 0, cevap: 'Yani... ben görmedim.' }, { t: '(gül)', y: -1, ifade: 'utangac' }, { t: 'Hakan’ı anlatma.', y: -1, ifade: 'uzgun', cevap: 'Tamam. Tamam, haklısın.' }] }],
+      ipucu: 'Sarp’a ne dersen de yarın aynı masada oturacak. Senin masanda.',
+      choices: [
+        { t: '“Biliyordun Sarp. Kulakların söylüyor.”', to: 'g1lobi2', set: 'g1_sarp_biliyordun', adim: 'm1_yan.sarp' },
+        { t: '“Yaz. Ama Pazartesi.xlsm’e iyi bak, adamı ısırır.”', to: 'g1lobi2', set: 'g1_sarp_yardim' },
+        { t: 'Kupayı kutuya koy. Bir şey deme.', to: 'g1lobi2', set: 'g1_sarp_sus' }] },
+
+    g1lobi2: { set: 'ofis', on: ['sarp'], lines: [
+      ['sarp', 'Ne? Hayır. Yani... geçen hafta bir şey duydum. Ama emin değildim. İnsan emin olmadığı şeyi söylerse...', 'g1_sarp_biliyordun'],
+      [N, 'Cümlenin sonu gelmiyor. Sarp cümleyi lobinin mermerine bırakıyor, sonra üstüne basmamaya çalışıyor.', 'g1_sarp_biliyordun'],
+      ['sarp', 'Özür dilerim. Bunu LinkedIn’e yazmam, merak etme.', 'g1_sarp_biliyordun'],
+      [N, 'Gülmek istemiyorsun ama dudağının kenarı kendi kafasına göre kıvrılıyor. Sarp bunu görüyor ve daha çok kızarıyor.', 'g1_sarp_biliyordun'],
+      ['sarp', 'Isırır mı? Makro mu ısırır?', 'g1_sarp_yardim'],
+      [N, 'On bir sayfa, yüz yirmi satır kod, bir de bir kedinin adı. Evet, ısırır. Sarp bunu yüzünden okuyor.', 'g1_sarp_yardim'],
+      ['sarp', 'Tamam. Çok sağ ol. Cidden. Sen olmasan o dosyayı açamazdım bile.', 'g1_sarp_yardim'],
+      [N, 'Açamazdı. Bunu ikiniz de biliyorsunuz. Bu sabah Burcu Hanım da biliyordu.', 'g1_sarp_yardim'],
+      [N, 'Bir şey demiyorsun. Kupayı kutunun köşesine, Bütçe’nin yanına sıkıştırıyorsun. Sarp ellerini nereye koyacağını bilemiyor.', 'g1_sarp_sus'],
+      ['sarp', 'Tamam. Ben... yukarı çıkayım. Hakan Bey akşam toplantı yapacakmış.', 'g1_sarp_sus'],
+      [N, 'Akşam toplantısı. Pazartesi akşamı. Senin olmadığın ilk toplantı. Gündemin ilk maddesi belli.', 'g1_sarp_sus'],
+      [N, 'Sarp asansöre dönüyor. Kapı kapanırken bir kere daha el sallıyor. Yarım bir el. Kravatı hâlâ omzunda.']],
+      next: 'g1eda' },
+
+    // Mini oyun (sohbet): Eda özelden yazıyor. İyi giderse Eda'nın güveni artar, yan görev adımı.
+    g1eda: { set: 'ofis', lines: [
+      [N, 'Telefon bir kez daha titriyor. Bu sefer grup değil. Eda, özelden.']],
+      ipucu: 'Eda’yla yazışmak kolay. Eda’nın seni bırakmaması daha da kolay, yeter ki kapıyı kapatma.',
+      oyun: { tur: 'sohbet', kim: 'eda', soru: 'Eda özelden yazıyor. Cevap ver.', akis: [
+        ['eda', 'burcu gruptan attı di mi seni'],
+        ['eda', 'noktalı virgülle vedalaştı bir de. noktalı virgülle!!'],
+        ['eda', 'sabah anlatmadın biliyorum. sorun değil. ama yaz bana', 'eda_bilmez'],
+        { secenek: [
+          { t: 'Atıldım. Kendi kurduğum gruptan.', y: 0, cevap: [['eda', 'kas emojisini de sen bulmuştun. kas da gitti şimdi']] },
+          { t: 'Kedi videosunu kim attı, onu söyle.', y: 1, cevap: [['eda', 'muhasebeden Nuri. sildi ama herkes gördü'], ['eda', 'kedi de güzeldi bu arada. tek güzel şey o bugün']] },
+          { t: 'Boş ver Eda.', y: -1, cevap: [['eda', 'boş vermiyorum. vermem de']] }] },
+        ['eda', 'bak bişey diycem'],
+        ['eda', 'hakan grupta mesajları okuyor ama hiç yazmıyor. ilk o görmüş, 18.14'],
+        ['eda', 'sanki bekliyor. birinin bişey yazmasını'],
+        { secenek: [
+          { t: 'Ne bekliyor sence?', y: 1, cevap: [['eda', 'bilmiyorum. ama korkan adam öyle okur. ben bordrodan bilirim']] },
+          { t: 'Hakan herkesi okur zaten.', y: 0, cevap: [['eda', 'okur. ama bugün başka okuyor']] },
+          { t: 'Benimle yazışma, başın yanmasın.', y: -1, cevap: [['eda', 'kiminle yazışacağıma burcu karar veremez. annem bile veremiyo']] }] },
+        ['eda', 'neyse. ıslanma. kaktüsü de ıslatma'],
+        ['eda', 'yarın ne yapıyosun'],
+        { secenek: [
+          { t: 'Bilmiyorum. Alarmı kapatamıyorum.', y: 0, cevap: [['eda', 'kapatma. kalk. bi yere git. evde oturma sakın']] },
+          { t: 'Karşıdaki kafede bir çay içerim belki.', y: 1, cevap: [['eda', 'tamam. ben de inerim bi ara. kimse görmeden'], ['eda', 'gözlük takarım. kimse tanımaz']] }] }],
+        sonucMetni: { iyi: 'Eda bir kalp atıyor. Sonra bir kalp daha. Eda’nın kalpleri ciddidir.', orta: 'Eda “tamam” yazıyor. Eda’nın “tamam”ı ne evet ne hayır.', kotu: 'Eda görüldü bırakıyor. Sonra yazıyor, siliyor, yine yazıyor.' } },
+      choices: [
+        { t: 'Eda’yla yazıştın: “Yarın görüşürüz.”', to: 'g1r', sonuc: 'iyi', guven: { eda: +1 }, adim: 'm1_yan.eda' },
+        { t: 'Eda’yla kısaca yazıştın.', to: 'g1r' }] },
+
+    g1r: { route: [['gorev_m1_iz', 'g1bonus'], ['', 'a8']] },
+
+    // Görev ödülü (m1_iz): kısa bonus sahne.
+    g1bonus: { set: 'ofis', lines: [
+      [N, 'Turnikenin yanında temizlik arabası duruyor. Hatice Abla paspası bırakıp sana doğru geliyor. Sesini alçaltıyor.'],
+      [N, '“Bu sabah yedi buçukta Burcu Hanım’ın odasını sildim” diyor. “Çöpte bir kâğıt vardı. Bir isim çizilmiş, yerine seninki yazılmış. Kalem bile değişmiş.”'],
+      [N, 'Sonra paspasına dönüyor. “Ben bir şey demedim” diyor, yere bakarak. “Ben yer silerim.”'],
+      [N, 'Bir isim çizilmiş. Yerine seninki. Eda’nın “sonradan eklenmiş gibi”si şimdi bir kâğıt kadar somut. Ama kâğıt çöpte.']],
       next: 'a8' },
 
     a8: { set: 'sokak', mood: 'yagmur', lines: [
