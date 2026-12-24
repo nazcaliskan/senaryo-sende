@@ -40,3 +40,14 @@ e_esnaf (klasik: dükkânı mahalle hisseleriyle satın alırsın) · e_melis ·
 dolmuşla hastaneye tost. 8. bölümde Şükrü Hoca'nın dört aylık veresiyesi, avlu kilidi takılamıyor (ozan_dinle) ve jeneratör denemesi. 9. bölümde
 Bomonti asansörü ve lobi, noterde randevu ve “ıslak imza” (Melis'in dolma kalemi 10. bölümde masaya konur). 10. bölümde adliye girişinde tabure ve
 emanet dolapları (sucuk yedi, hoparlör sekiz), kestirme yolda TostLab kuryesinin başparmağı, noterin kapısında Hikmet Bey'in torunuyla görüntülü arama.
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+Kanonu değiştirmez; yeni bayrak yok (yalnızca görev bayrakları).
+- 1: soğuk açılış (kepenkteki zarf). Görev `d1_kepenk` (tezgah / emekli / siparis). g1ara tezgâhı Rıza’nın sistemine göre hazırla
+  (fiş tezgâh altında, “Rize. Karışık değil.”, emekli tostu 30 tebeşirle). a3 süreli (varsayılan “yazın” = kerem_ceza). g1sira
+  emekliler saati (Nuri Amca gazete, Sevgül tabak, Hayri köpek, Fikriye nefes nefese). g1melis: Selçuk Bey’in “sinerijk” sunumu.
+- 2: soğuk açılış (Tuncay “Avokado ha?”). Görev `d2_menu` (emre / denetim / video). g2riza: Rıza’nın üç elemanı (yağmur, hırsız,
+  yeğen), “vurmadan karıştıran sabırlı”. g2kanit Kerem’e 1984 ruhsatı. g2emre video taslağı, patates latte art.
+- 3: soğuk açılış (video). Görev `d3_viral` (kuyruk / kerem / yorum). g3sevgul “mahalle radyosu” kuyruğu yönetir. g3kerem lazer
+  metre, sarı şerit, “tost kaldı mı?”. g3yorum sahte yorumlar: aynı gece 03.12’de açılmış hesaplar, “disruptif” kelimesi (Cansu’ya
+  sezdirme; kanıtlanmaz).

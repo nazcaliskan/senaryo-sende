@@ -16,8 +16,65 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum1 = {
-  start: 'a0',
+  start: 'g1soguk',
+  gorevler: [
+    { id: 'd1_kepenk', ad: 'İlk gün kepenk', alt: 'Kırk yıllık büfe artık senin. İlk gün batırma. Rıza Dayı taburesinden izliyor.',
+      adimlar: [{ id: 'tezgah', ad: 'Tezgâhı Rıza Dayı’nın sistemine göre hazırla' }, { id: 'emekli', ad: 'Emekli tostu sözünü tut' }, { id: 'siparis', ad: 'Emekliler saatinde siparişleri karıştırma' }], gerek: 2,
+      odul: { guven: { riza: +1 }, not: 'Rıza Dayı sana daha çok güveniyor · sezon ipucu: Rıza’nın kontratında kimsenin okumadığı maddeler var.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g1soguk, kepenkteki zarf), tezgâhı hazırla (g1ara), zabıtaya süreli karar
+    // (a3), emekliler saati siparişleri (g1sira), Melis'le Maslak dedikodusu (g1melis, uzun konuşma).
+    g1soguk: { set: 'sokak', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece on. Feriköy. Yarıya inmiş bir kepengin altında beyaz, kalın bir zarf.'],
+      [N, 'Zarfın üstünde: “Rıza’nın Yeri, kiracıya.” İçinde bir rakam. Rakamın sonunda üç sıfır var.'],
+      [N, 'Karşı kaldırımda bir kokoreççi kepengini indiriyor. Hoparlöründen son bir arabesk yükseliyor: “Bu dünya kimseye kalmaz.”'],
+      [N, 'Bu zarfı açmak için önce sabah altıda bir tabelanın düşen i harfini yerine takman gerekecek.']],
+      next: 'a0' },
+
+    g1ara: { set: 'kafe', on: ['riza'], lines: [
+      ['riza', 'Kepenk yukarıda, sekize yarım saat var. Tezgâhı hazırla. Ama benim sistemime göre. Kırk yıllık sistem, bir yerde yazmıyor.']],
+      ipucu: 'Rıza Dayı’nın sistemi basit: makine çalışacak, çay demlenecek, emekli tostunun fiyatı silinmeyecek.',
+      oyun: { tur: 'ara', soru: 'Tezgâhı Rıza Dayı’nın sistemine göre hazırla.', gerek: 2, hak: 3,
+        noktalar: [
+          { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Tost makinesinin fişi tezgâhın altında, bir bezle sarılı. Rıza Dayı: “Gece fişte kalırsa küser.” Takıyorsun. Makine homurdanıyor.' },
+          { yer: 'raf', ad: 'Kavanoz rafı', t: 'Çay kavanozu. Üstünde Rıza Dayı’nın el yazısı: “Rize. Karışık değil. Karışık koyanın elini keserim.”' },
+          { yer: 'menu', ad: 'Menü tahtası', t: 'Tahtanın köşesinde tebeşirle: “Emekli tostu 30.” Tebeşir yeni. Rıza Dayı her sabah üstünden geçiyor.' },
+          { yer: 'tabure', ad: 'Bar taburesi', bos: true, t: 'Oturacaksın. Rıza Dayı: “Oturma! Orası Sevgül’ün.” Bu dükkânda tabureler bile tapulu.' },
+          { yer: 'tablo', ad: 'Küçük tablo', bos: true, t: 'Çerçevede bir lira. Altında: “İlk kazanç, 1984.” O lirayla bugün bir peçete alınmıyor.' },
+          { yer: 'duvar', ad: 'Tuğla duvar', bos: true, t: 'Duvarda solmuş bir fotoğraf: genç Rıza, kalın bıyık, aynı tost makinesi. Makine o zaman da eskiymiş.' }],
+        sonucMetni: { tamam: 'Makine ısındı, çay demde, fiyat tahtada. Rıza Dayı taburesine oturuyor. Denetim başladı.', eksik: 'Rıza Dayı kendisi hazırlıyor. Söyleniyor ama gülerek söyleniyor.' } },
+      choices: [
+        { t: 'Tezgâhı Rıza Dayı’nın sistemine göre hazırladın.', to: 'a1', sonuc: 'tamam', adim: 'd1_kepenk.tezgah' },
+        { t: 'Tezgâhı kendi sistemine göre hazırladın.', to: 'a1' }] },
+
+    g1sira: { set: 'kafe', on: ['riza', 'sevgul'], lines: [
+      [N, 'Önce kasketli Nuri Amca geliyor, gazetesiyle. Arkasından Sevgül Teyze, tabağıyla. Sonra Hayri Amca, köpeğiyle. En son, nefes nefese, Fikriye Teyze.'],
+      ['riza', 'Bu saatte sipariş geliş sırasıyla verilir. Şaşırırsan Nuri küser, Fikriye ağlar, köpek havlar.']],
+      ipucu: 'Gazete, tabak, köpek, nefes nefese. Geliş sırası budur.',
+      oyun: { tur: 'sira', soru: 'Emekliler saati. Siparişleri geliş sırasıyla ver.', hata: 3, kartlar: [
+        'Nuri Amca: az pişmiş kaşarlı', 'Sevgül Teyze: tost yok, sadece tadım', 'Hayri Amca: köpeğe sade ekmek', 'Fikriye Teyze: çay, şekersiz, acele'],
+        sonucMetni: { dogru: 'Kimse küsmedi, kimse ağlamadı, köpek havlamadı. Rıza Dayı başını sallıyor. Bir kere. Bu Rıza Dayı’da madalya demek.', yanlis: 'Nuri Amca gazetesini katlıyor. Küstü. Yarın gelir. Belki.' } },
+      choices: [
+        { t: 'Emekliler saatini kazasız atlattın.', to: 'a3d', sonuc: 'dogru', adim: 'd1_kepenk.siparis' },
+        { t: 'Emekliler saatinde siparişler karıştı.', to: 'a3d' }] },
+
+    g1melis: { set: 'kafe', on: ['melis'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme! Ben orada çalışıyorum!' }, { t: 'Beklenen.', y: 0 }, { t: 'Beni ilgilendirmez.', y: -1, cevap: 'İlgilendirir. Senin slaytındı.' }] },
+      { satir: 9, secenekler: [{ t: 'Gel ortak ol.', y: 1, ifade: 'gulumse', cevap: 'Excel’imi getiririm, haberin olsun.' }, { t: 'Düşünürüm.', y: 0 }, { t: 'Plazada kal.', y: -1, cevap: 'Kalırım. Ama öğlenleri buradayım.' }] }], lines: [
+      [N, 'Melis tostunu ikiye bölüyor. Kaşar uzuyor, uzuyor, kopmuyor. Melis kaşara bakıyor, sonra sana.'],
+      ['melis', 'Sen gittikten sonra ne oldu biliyor musun? Toplantı devam etti. Kimse fark etmedi. Sonra Selçuk Bey “sinerji” dedi.'],
+      [N, '“Kaçıncı sinerjiydi?” diyorsun.'],
+      ['melis', 'O gün on dördüncü. Senin sunumunu kendi sunumu diye anlattı. Slaytta senin yazım hatan duruyordu. “Sinerijk.”'],
+      [N, '“O hata bilerekti” diyorsun. “Kim okuyor diye denemiştim.”'],
+      ['melis', 'Kimse okumuyor. Selçuk Bey bile. İki yüz kişiye “sinerijk” dedi. Alkış aldı.'],
+      [N, 'Melis gülüyor, sonra gülmeyi bırakıyor. Yaka kartını parmaklarında çeviriyor. Kartın arkasında bir post-it: “Ben de mi?”'],
+      ['melis', 'Bazen düşünüyorum. Sen bu sabah tabela taktın. Ben bu sabah bir e-postaya “cc’de olsun” diye cevap yazdım.'],
+      [N, '“Tabela daha ağır” diyorsun. “Ama düşen i harfi kimseyi cc’ye eklemiyor.”'],
+      ['melis', 'Ben de bir gün kalkıp gidersem? Bir büfe daha açarız. Rıza’nın Yeri İki.'],
+      [N, 'Rıza Dayı kapıdan sesleniyor: “İki olmaz. Bir tane Rıza var.” Melis kahkahayı basıyor. Kaşar nihayet kopuyor.'],
+      ['melis', 'Tamam. Yarın yine gelirim. Bu sefer parasını veririm. Belki.']],
+      next: 'a4c' },
+
     a0: { set: 'sokak', mood: 'safak', bolum: 'Bölüm 1 · Kepenk Açılış', on: ['riza'], lines: [
       [N, 'Altı yıl Maslak’ta bir plazanın yirmi ikinci katında “sinerji” dedin. Bugün sabahın altısında Feriköy’de bir kepengin önündesin ve elinde sinerji yok, bir levye var.'],
       [N, 'Kepenk paslı. Kırk yıllık. Üstündeki tabela daha da eski: kırmızı zemin, beyaz harfler, bir harfi düşmüş. “Rıza’nın Yer.” “i” yıllar önce bir lodosta gitmiş, kimse takmamış.'],
@@ -47,7 +104,7 @@ export const bolum1 = {
       [N, 'Sevgül Teyze. Rıza Dayı söylemişti: köşedeki tabure onun. Kırk yıldır. Her sabah yedide çay, öğlen tost, akşam yine çay. Para ödemez. Rıza Dayı bir kere istemiş, Sevgül Teyze bir hafta mahalleye Rıza’nın tostlarında saç çıktığını anlatmış.'],
       ['sevgul', 'Şunu bil. Bu mahallede bir dükkân üç kişiyle yaşar. Rıza’yla, benimle, bir de karşıdakiyle. Karşıdakiyle kavga edersen benimle de edersin. Benimle kavga edersen bütün Feriköy’le edersin.'],
       [N, 'Karşı kaldırımda bir kepenk açılıyor. Gürültüyle, sanki seninkine cevap verircesine. Tabelada kocaman, sarı harfler: “TUNCAY KOKOREÇ · 1999’dan beri · Mahallenin Tek Kokorecisi.” Ve bir hoparlörden, sabahın yedisinde, arabesk.']],
-      next: 'a1' },
+      next: 'g1ara' },
 
     a1: { set: 'kafe', on: ['riza', 'sevgul'], lines: [
       [N, 'İlk müşteri sekizde geliyor. Yaşlı bir amca, kasketli, bastonlu. Tezgâha yaslanıyor, Rıza Dayı’ya kapıdan el sallıyor. Sonra sana. “Emekli tostu” diyor. Sadece bu.'],
@@ -58,7 +115,7 @@ export const bolum1 = {
       [N, 'Amca cebinden üç tane on lira çıkarıyor. Buruşuk. Dikkatle düzeltiyor. Tezgâhın üstüne koyuyor. Bir de bir lokum. “Hayırlı olsun” diyor. “Rıza’nın tostunu yaşat.”']],
       ipucu: 'Emekli tostu bir söz. Sözü tutmak pahalı, bozmak daha pahalı olabilir. Kasan ile mahalle arasında bir yerde duruyorsun.',
       choices: [
-        { t: 'Otuz lira. Söz söz. Tostu yap, lokumu al.', to: 'a1b', set: 'emekli_soz', guven: { riza: +1, mahalle: +1, kasa: -1 } },
+        { t: 'Otuz lira. Söz söz. Tostu yap, lokumu al.', to: 'a1b', set: 'emekli_soz', adim: 'd1_kepenk.emekli', guven: { riza: +1, mahalle: +1, kasa: -1 } },
         { t: '“Amca, kusura bakma, bu tost artık kırk beş. Kaşar çok pahalandı.”', to: 'a1b', set: 'emekli_zam', guven: { mahalle: -2, kasa: +1 } },
         { t: '“Otuz lira amca. Ama ekmeği dün akşamdan, tazesi kırk beş.” Göz kırp.', to: 'a1b', set: 'emekli_saka', guven: { mahalle: +1 } }] },
 
@@ -99,7 +156,7 @@ export const bolum1 = {
       [N, 'Saat on bir. Dükkânın önüne bir beyaz araba yanaşıyor. Kapısında belediyenin logosu. İçinden biri iniyor. Lacivert üniforma, kasket, elinde bir makbuz koçanı. Genç. Otuzlarında. Ciddi. Çok ciddi.']],
       next: 'a3' },
 
-    a3: { set: 'sokak', on: ['kerem', 'riza'], lines: [
+    a3: { sure: 10, set: 'sokak', on: ['kerem', 'riza'], lines: [
       [N, 'Zabıta. Kaldırıma koyduğun iki masaya bakıyor. Sonra kaldırımın genişliğine. Sonra bir metre çıkarıp ölçüyor. Gerçekten bir metre. Sarı, şeritli.'],
       ['kerem', 'Merhaba. Zabıta Kerem. Bu masalar kaldırımın yüzde altmışını kapatıyor. Yönetmelik yüzde otuz der. Yaya geçişi engelleniyor. Ayrıca işgaliye ruhsatınız yok. Ceza yazmam gerekiyor.'],
       [N, 'Kerem bunu bir şiir okur gibi söylüyor. Ezberlemiş. Her kelimeyi yerine koyarak. Bir de kalemi var, makbuz koçanının üstünde, havada bekliyor.'],
@@ -109,7 +166,7 @@ export const bolum1 = {
       [N, 'Ceza: bin iki yüz lira. Bir günlük ciron. Belki fazlası. Kerem kalemi indirmek üzere.']],
       ipucu: 'Bir zabıta bir kuralın insanıdır. Ama her kuralın bir boşluğu, her zabıtanın bir zaafı vardır. Ona nasıl yaklaştığın, bu dükkânın kaldırımda ne kadar yaşayacağını belirler.',
       choices: [
-        { t: '“Haklısınız. Yazın. Masaları şimdi içeri alıyorum.”', to: 'a3b', set: 'kerem_ceza', guven: { kerem: +1, kasa: -1 } },
+        { t: '“Haklısınız. Yazın. Masaları şimdi içeri alıyorum.”', to: 'a3b', set: 'kerem_ceza', varsayilan: true, guven: { kerem: +1, kasa: -1 } },
         { t: '“Kerem Bey, cezayı yazmadan bir tost yer misiniz? Sıcakken. Rüşvet değil, ikram.”', to: 'a3b', set: 'kerem_tost', guven: { kerem: +1 } },
         { t: '“Kırk yıllık masa bu. Yönetmelik kırk yaşında mı? Ben itiraz ederim.”', to: 'a3b', set: 'kerem_tartis', guven: { kerem: -1, mahalle: +1 } }] },
 
@@ -136,7 +193,7 @@ export const bolum1 = {
       ['sevgul', 'Öğrensin. Bu mahallede tost yapmak kolay. Haber bilmek zor.'],
       [N, 'Rıza Dayı sana dönüyor. Bir tavsiye geliyor. Bu sabahın dördüncüsü. “Bak” diyor. “Çay bardağını hep dolu ver. Boş bardak gören müşteri hesap sorar. Dolu bardak gören sohbet eder. Sohbet eden üç çay daha içer.”'],
       [N, 'Sonra beşinci tavsiye: “Tost makinesine hiç deterjan değdirme. Kırk yılın yağı onun ruhu.” Altıncı: “Bozuk para hep olsun. Bozuk parası olmayan esnaf, müşterisini karşıdakine yollar.” Karşıdaki Tuncay. Rıza Dayı bunu söylerken karşıya bakmıyor. Bakmadan söylüyor.']],
-      next: 'a3d' },
+      next: 'g1sira' },
 
     a3d: { set: 'sokak', on: ['tuncay'], lines: [
       [N, 'On bir. Kokoreç kokusu. Karşı kaldırımdan. Tuncay ızgarayı yakmış. Duman sokağa yayılıyor, rüzgâr senin dükkânına doğru esiyor. Tost kokusu kokoreç kokusunun altında kayboluyor.'],
@@ -175,7 +232,7 @@ export const bolum1 = {
       [N, 'Sevgül Teyze taburesinden Melis’i süzüyor. Tepeden tırnağa. Sonra sana dönüp göz kırpıyor. Bir şey anladı. Ya da anladığını sanıyor. Akşama bütün mahalle anlamış olur.'],
       [N, 'Melis saatine bakıyor. Öğle arası bitti. Yaka kartını çantasından çıkarıyor, boynuna takıyor. Omuzları yeniden yukarı kalkıyor. Plaza omuzları. “Yarın yine gelirim” diyor. “Ya da gelmem. Bilmiyorum. Bir şey olursa yaz.”'],
       [N, 'Melis gidiyor. Kapıda Rıza Dayı’ya “Kolay gelsin amca” diyor. Rıza Dayı başını sallıyor, sonra sana dönüyor. “Bu kız geri gelir” diyor. “Gözü tezgâhta kaldı.”']],
-      next: 'a4c' },
+      next: 'g1melis' },
 
     a4c: { set: 'kafe', on: ['sevgul', 'riza'], lines: [
       [N, 'Öğleden sonra üç. Telefonun titriyor. Bir sipariş uygulaması. Rıza Dayı’nın dükkânı uygulamaya kayıtlıymış, Rıza Dayı’nın haberi yok. Yeğeni kaydetmiş. Sen.'],

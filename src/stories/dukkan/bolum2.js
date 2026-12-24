@@ -16,8 +16,78 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum2 = {
-  start: 'b0',
+  start: 'g2soguk',
+  onceki: [
+    ['Maslak’taki işini bırakıp Rıza Dayı’nın kırk yıllık büfesini devraldın.'],
+    ['Emekli tostunu otuz liradan sattın. Söz söz.', 'emekli_soz'],
+    ['Emekli tostuna zam yaptın. Kasketli amca lokumunu geri aldı.', 'emekli_zam'],
+    ['Melis öğlen geldi. Tostu senden.', 'melis_bedava'],
+    ['Gece kepengin altından ev sahibi Hikmet Bey’in zarfı çıktı: ya kırk beş bin kira ya üç ayda tahliye.']],
+  gorevler: [
+    { id: 'd2_menu', ad: 'Menü savaşı', alt: 'Kira üç katına çıktı. Ya menü değişecek ya kasa. Mahalleyi kaybetmeden ikisini de kurtar.',
+      adimlar: [{ id: 'emre', ad: 'Bir eleman bul' }, { id: 'denetim', ad: 'Zabıta denetiminden alnının akıyla çık' }, { id: 'video', ad: 'Emre’nin videosuna doğru ayarı ver' }], gerek: 2,
+      odul: { guven: { kasa: +1 }, not: 'Kasan biraz rahatladı · sezon ipucu: Bomonti’deki kibar yeğen fazla kibar.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g2soguk, Tuncay'ın gece sesi), Rıza Dayı'yla eleman ilanı (g2riza, uzun
+    // konuşma), Kerem'in denetimi (g2kanit), Emre'nin video taslağı (g2emre, sohbet).
+    g2soguk: { set: 'sokak', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece on. Bir kepenk iniyor. Gıcırtısı bütün sokağa yayılıyor.'],
+      [N, 'Karşı kaldırımdan bir ses: “Avokado ha?” Bir kokoreççi önlüğünü çıkarıyor, kahkahası kepenkten yüksek.'],
+      [N, 'Kara tahtada yarım silinmiş bir kelime kalmış: “Lat...” Gerisi tebeşir tozu.'],
+      [N, 'Bu gece sesine varmak için önce bir zabıtayı buzdolabının arkasına baktırman gerekecek.']],
+      next: 'b0' },
+
+    g2riza: { set: 'kafe', on: ['riza', 'sevgul'], tepki: [
+      { satir: 1, secenekler: [{ t: 'Haklısın dayı.', y: 1, cevap: 'Tabii haklıyım. Kırk yıl.' }, { t: '(gül)', y: 0, ifade: 'kahkaha' }, { t: 'Abartma dayı.', y: -1, cevap: 'Abartmıyorum. Eksik bile söylüyorum.' }] },
+      { satir: 9, secenekler: [{ t: 'Çok güzel söz.', y: 1, ifade: 'gulumse', cevap: 'Benim değil. Babamın.' }, { t: 'Not alıyorum.', y: 0 }, { t: 'Bu nasıl ölçü?', y: -1, ifade: 'saskin', cevap: 'En doğru ölçü.' }] }], lines: [
+      [N, 'İlanı cama yapıştırıyorsun. Rıza Dayı taburesinden okuyor. Gözlüğünü takıyor, çıkarıyor, yine takıyor.'],
+      ['riza', 'Eleman aranıyor. Bu kadar mı? Kırk yılda üç eleman aldım. Üçü de bu yazıyla gelmedi.'],
+      [N, '“Nasıl geldiler dayı?” diyorsun.'],
+      ['riza', 'Biri yağmurda kapıya sığındı, kaldı. Biri tost çalarken yakalandı, kaldı. Biri Sevgül’ün yeğeniydi, mecburen kaldı.'],
+      [N, 'Sevgül Teyze çayını tabağa döküyor, üflüyor. “Yeğenim çok iyi çocuktu” diyor. “Sadece biraz uyurdu.”'],
+      ['riza', 'Biraz mı? Tost makinesinin başında uyurdu. Makine yanardı, o uyurdu.'],
+      [N, '“Peki nasıl birini arıyorum?” diyorsun. Rıza Dayı bir süre sokağa bakıyor.'],
+      ['riza', 'Eli sıcak olacak. Kaşarı ince kesmeyecek. Bir de emekliye “amca” diyecek, “müşteri” demeyecek.'],
+      [N, '“CV’sine mi bakayım?” diyorsun. Rıza Dayı gülüyor, öksürüyor, gülüyor.'],
+      ['riza', 'CV’ye değil. Çayı nasıl karıştırdığına bak. Kaşıkla bardağa vuran telaşlıdır. Vurmadan karıştıran sabırlı.'],
+      [N, 'O sırada kapıda birinin gölgesi beliriyor. Uzun boylu, sırtında bir halka ışık. Rıza Dayı gözlüğünü takıyor.'],
+      ['riza', 'Bak. Biri geldi. Bakalım bu hangisi: yağmur mu, hırsız mı, yeğen mi?']],
+      next: 'b1' },
+
+    g2kanit: { set: 'kafe', on: ['kerem'], lines: [
+      ['kerem', 'Mutfak tamam. Şimdi evrak. Fiyat listesi, ruhsat, hijyen. Yönetmelik ne diyorsa o. Göster bakalım.']],
+      ipucu: 'Kerem kuralları sever. En eski belge bile, kurala uyuyorsa, Kerem’in kalbini yumuşatır.',
+      oyun: { tur: 'kanit', kim: 'kerem', soru: 'Zabıta Kerem’e hangi belgeyi gösteriyorsun?', esyalar: [
+        { id: 'ruhsat', ad: 'Rıza Dayı’nın 1984 ruhsatı', t: 'Sararmış, daktiloyla yazılmış, mühürlü. Köşesinde bir çay lekesi.', sonuc: 'dogru', tepki: 'Kerem ruhsatı ışığa tutuyor. “Daktilo” diyor. “Mühür ıslak. Geçerli.” Sesinde bir saygı var. Belki biraz da hayranlık.' },
+        { id: 'tahta', ad: 'Kara tahtadaki fiyatlar', t: 'Tebeşirle yazılmış. Biraz silik. Emekli tostu en altta.', sonuc: 'yanlis', tepki: 'Kerem başını sallıyor. “Görünür yerde, okunaklı, tarihli. Bunun tarihi yok.” Defterine bir şey yazıyor.' },
+        { id: 'tost', ad: 'Sıcak bir tost', t: 'Kaşarlı. Yeni çıktı. Kokusu belgeden güçlü.', sonuc: 'komik', tepki: 'Kerem tosta bakıyor. Sonra deftere. Sonra tosta. “Bu bir belge değil” diyor. Ama tostu alıyor.' },
+        { id: 'fatura', ad: 'Avokado faturası', t: 'Bir kasa avokado. Bir kasa daha avokado.', if: 'menu_avokado', sonuc: 'komik', tepki: 'Kerem faturayı okuyor. “Avokado gıda maddesi” diyor. “Yasal. Ama neden?”' }],
+        sonucMetni: { dogru: 'Kerem defterini kapatıyor. “Denetim tamam” diyor. Çıkarken kapıda bir an duruyor. Tost kokusuna dönüp bakıyor.', yanlis: 'Kerem uyarı yazıyor. Ceza değil, uyarı. Kerem’in dilinde bu bir iltifat.', komik: 'Kerem tostu yedi. Denetim yarın devam edecek. Muhtemelen öğlen.' } },
+      choices: [
+        { t: 'Zabıta denetiminden alnının akıyla çıktın.', to: 'b4e', sonuc: 'dogru', adim: 'd2_menu.denetim', guven: { kerem: +1 } },
+        { t: 'Zabıta denetiminden uyarıyla çıktın.', to: 'b4e' }] },
+
+    g2emre: { set: 'kafe', on: ['riza', 'sevgul'], lines: [
+      [N, 'Akşama doğru telefonun titriyor. Emre. Aynı dükkânın içinden, üç metre öteden yazıyor. Yüzüne bakmaya utanıyor.']],
+      ipucu: 'Emre’nin videosu ya Rıza Dayı’yı güldürecek ya mahalleyi kızdıracak. Ayarı sen ver.',
+      oyun: { tur: 'sohbet', kim: 'emre', soru: 'Emre video taslağını onaya gönderdi.', akis: [
+        ['emre', 'video taslak hazır. başlık: “40 YILLIK TOSTÇU AVOKADOYU İLK KEZ GÖRÜYOR”'],
+        ['emre', 'rıza amcanın yüzü efsane. kaşları böyle bir oldu'],
+        { secenek: [
+          { t: 'Başlık güzel ama Rıza Dayı’ya sormadan atma.', y: 1, cevap: [['emre', 'haklısın. sorayım. ya hayır derse?'], ['emre', 'hayır demez di mi']] },
+          { t: 'At gitsin, ne olacak.', y: 0, cevap: [['emre', 'atıyorum. yani atacağım. parmağım butonda']] },
+          { t: 'Rıza Dayı’yla dalga geçme.', y: -1, cevap: [['emre', 'dalga değil saygı. saygı içerikli dalga']] }] },
+        ['emre', 'bir de latte art denedim. atatürk yapacaktım'],
+        ['emre', 'patates oldu'],
+        { secenek: [
+          { t: 'Patatesi de at. İnsanlar dürüstlüğü sever.', y: 1, cevap: [['emre', 'dürüst patates. bu bir seri olur']] },
+          { t: 'Yarın tekrar dene, kahve bizden.', y: 1, cevap: [['emre', 'süt bitti ama. sevgül teyze sütü içti']] },
+          { t: 'Latteyi bırak, tost bas.', y: -1, cevap: [['emre', 'tamam. ama kalbim lattede']] }] }],
+        sonucMetni: { iyi: 'Emre bir kalp gönderiyor. Sonra Rıza Dayı’ya gidip telefonu gösteriyor. Rıza Dayı’nın kaşları yine bir oluyor.', orta: 'Emre videoyu taslaklara kaydetti. Ne zaman atacağını kimse bilmiyor. Emre de.', kotu: 'Emre “tamam patron” yazdı. Noktayla. Emre nokta koymaz.' } },
+      choices: [
+        { t: 'Emre’nin videosuna ayar verdin.', to: 'b4d', sonuc: 'iyi', adim: 'd2_menu.video' },
+        { t: 'Emre’nin videosuna göz attın.', to: 'b4d' }] },
+
     b0: { set: 'apartman', bolum: 'Bölüm 2 · Menüde Avokado Yok', on: ['ozan'], lines: [
       [N, 'Sabah yedi. Bomonti’de yeni bir site. Kapıda güvenlik, lobide şelale, asansörde müzik. Hikmet Bey’in dairesi on dördüncü katta. Bir tost dükkânının kirasıyla yaşayan bir adam on dördüncü katta oturuyor.'],
       [N, 'Kapıyı çalıyorsun. Bir süre ses yok. Sonra ayak sesleri. Kapı açılıyor. Hikmet Bey değil. Yirmi yedi yaşlarında biri. Eşofman takımı, yeni spor ayakkabı, elinde protein shake. Saçı yanlardan kazınmış, üstü jöleli.'],
@@ -66,7 +136,7 @@ export const bolum2 = {
       [N, 'Rıza Dayı albaya bakıyor. Albay Rıza Dayı’ya. İki yetmişlik adam. Rıza Dayı bir tabure gösteriyor. Sevgül Teyze’nin yanındaki. “Otur” diyor. “Tost yapma. Otur. Konuşuruz. Bizim burada eleman değil, meclis üyesi lazım.” Albay oturuyor. Çay geliyor. Albay meclise katıldı.'],
       [N, 'Üçüncü aday dokuz buçukta. On altı yaşında bir çocuk, kaykay kolunun altında. “TikTok için mi eleman arıyorsunuz?” diyor. Hayır diyorsun. Çocuk omuz silkiyor. “O zaman size göre değilim” diyor ve gidiyor.'],
       [N, 'Saat dokuz elli. Kâğıt camda. Albay taburede. Rıza Dayı gazete okuyor. Kimse gelmiyor. Sonra kapının önünde bir gölge. Uzun. Çok uzun.']],
-      next: 'b1' },
+      next: 'g2riza' },
 
     b1: { set: 'kafe', on: ['emre', 'riza', 'sevgul'], lines: [
       [N, 'Saat on. Dükkânın kapısında biri. Yirmi dört yaşında, uzun boylu, sırık gibi. Saçı topuz, kulağında üç küpe, tişörtünde “Coffee Is My Love Language” yazıyor. Elinde bir halka ışık. Halka ışık. Bir iş görüşmesine halka ışıkla gelmiş.'],
@@ -80,8 +150,8 @@ export const bolum2 = {
       ['sevgul', 'Bu çocuk konuşkan. Konuşkan çocuk müşteri çeker. Rıza da konuşkandı gençken. Bak şimdi ne hale geldi.']],
       ipucu: 'Emre bir fırsat ve bir risk. Onu nasıl işe aldığın, dükkânın internette nasıl görüneceğini ve kasanın nasıl dayanacağını belirler.',
       choices: [
-        { t: '“Asgari ücret, sigortalı. Kahve makineni getir, yarın başla.”', to: 'b1b', set: 'emre_isci', guven: { kasa: -1, mahalle: +1 } },
-        { t: '“Yarı zamanlı stajyer. Az para, çok tost. Satış primi var.”', to: 'b1b', set: 'emre_staj', guven: { kasa: +1 } },
+        { t: '“Asgari ücret, sigortalı. Kahve makineni getir, yarın başla.”', to: 'b1b', set: 'emre_isci', adim: 'd2_menu.emre', guven: { kasa: -1, mahalle: +1 } },
+        { t: '“Yarı zamanlı stajyer. Az para, çok tost. Satış primi var.”', to: 'b1b', set: 'emre_staj', adim: 'd2_menu.emre', guven: { kasa: +1 } },
         { t: '“Kusura bakma Emre, şimdilik kimseyi alamam. Ama gel, tost ye, çek.”', to: 'b1b', set: 'emre_yok', guven: { kasa: +1 } }] },
 
     b1b: { set: 'kafe', on: ['emre', 'riza', 'melis'], lines: [
@@ -171,7 +241,7 @@ export const bolum2 = {
       [N, 'Kerem bir tost istiyor. Tam fiyat. Ayakta yiyor. Rıza Dayı kapıdan bakıp gülüyor. “Babası da öyleydi” diyor. “Tam fiyat. Kırk yıl bir kere indirim istemedi. Bir kere de ceza yazmayı unutmadı.”', 'kerem_saka'],
       [N, 'Kerem gidiyor. Arabasına binerken bir an duruyor, camdan sana bakıyor. Bir şey söyleyecek gibi. Söylemiyor. Gidiyor. Yarın yine gelecek.'],
       [N, 'Akşam. Kepenk yarıda. Kasa. Bugün biraz daha iyi. Ya da biraz daha kötü. Kararlarına göre. Ama bir şey değişiyor, hissediyorsun. Mahalle sana bakmaya başladı.']],
-      next: 'b4e' },
+      next: 'g2kanit' },
 
     b4c: { set: 'kafe', on: ['emre', 'riza', 'sevgul'], lines: [
       [N, 'Öğleden sonra. Emre’nin ilk latte art denemesi. Rıza Dayı’nın semaverinin yanında, ikinci el bir espresso makinesi. Melis’in eski şirketinin mutfağından, atılacakmış, Melis kurtarmış.'],
@@ -184,7 +254,7 @@ export const bolum2 = {
       [N, 'Emre fincana bakıyor. Gerçekten Tuncay’a benziyor. Altın zincir bile var, bir köpük ipliği. Emre bir fotoğraf çekiyor. TikTok’a atıyor. Başlık: “Atatürk yapmaya çalıştım, Tuncay çıktı.”'],
       [N, 'İki saat sonra yüz bin izlenme. Tuncay karşıdan bağırıyor: “Beni kahveye mi koydunuz? Telif isterim!” Sonra kendisi geliyor, fincana bakıyor, bir fotoğrafını çekiyor, kendi duvarına asmak için. “Yakışıklı çıkmışım” diyor.'],
       [N, 'Emre o gün on iki latte yapıyor. On iki deneme. Biri bir kalp, biri bir yaprak, biri bir kedi. Hiçbiri Atatürk değil. Rıza Dayı hepsinin parasını kasaya koyuyor. “Kahve satıyoruz” diyor. “Kırk yılda ilk defa. Babam görse.”']],
-      next: 'b4d' },
+      next: 'g2emre' },
 
     b4d: { set: 'kafe', on: ['melis'], lines: [
       [N, 'Akşam. Melis geliyor. İşten çıkmış, yaka kartı hâlâ boynunda. Çantasından laptopunu çıkarıyor. “Bir dakikan var mı?” diyor. “Sana bir şey hazırladım. Bir Excel.”'],

@@ -16,8 +16,80 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum3 = {
-  start: 'c0',
+  start: 'g3soguk',
+  onceki: [
+    ['Bomonti’de ev sahibi Hikmet Bey’in kibar yeğeni Ozan’la tanıştın.'],
+    ['Emre’yi işe aldın. Halka ışığıyla geldi.', 'emre_isci'],
+    ['Emre’yi stajyer aldın. Az para, çok tost.', 'emre_staj'],
+    ['Menüye avokado girdi. Rıza Dayı kapıya çıkıp oturdu.', 'menu_avokado'],
+    ['Menü aynı kaldı. Kaşar, sucuk, yumurta.', 'menu_ayni'],
+    ['Zabıta Kerem buzdolabının arkasına kadar baktı.', 'kerem_mutfak'],
+    ['Gece bir video yüklendi. Sabaha bir buçuk milyon kişi izlemişti.']],
+  gorevler: [
+    { id: 'd3_viral', ad: 'Viral oldun, batma', alt: 'Kuyruk köşeyi döndü. Kaşar on kilo, tost makinesi dört gözlü. Bu günü kazasız bitir.',
+      adimlar: [{ id: 'kuyruk', ad: 'Kuyruğu yönet' }, { id: 'kerem', ad: 'Kerem’le kuyruk planını konuş' }, { id: 'yorum', ad: 'Sahte yorumları ayıkla' }], gerek: 2,
+      odul: { guven: { mahalle: +1 }, not: 'Mahalle sana daha çok güveniyor · sezon ipucu: sahte yorumların hepsi aynı gece, aynı saatte açılmış hesaplardan.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g3soguk, video), kuyrukta Sevgül Teyze'yle uzun konuşma (g3sevgul), Zabıta
+    // Kerem'le yazışma (g3kerem, sohbet), Melis'le sahte yorumları ayıkla (g3yorum, kanıt).
+    g3soguk: { set: 'kafe', mood: 'gece', soguk: true, lines: [
+      [N, 'Bir telefon ekranı. Dikey bir video. Yetmiş yaşında bir adam tost makinesinin kapağını kapatıyor.'],
+      [N, 'Kaşları çatık. Kameraya bakmıyor. Arkadan biri soruyor: “Amca, avokadolu tost yapar mısın?” Adam ağır ağır dönüyor.'],
+      [N, 'Videonun altında bir sayı dönüyor: yüz bin, beş yüz bin, bir buçuk milyon. Adam hâlâ cevap vermedi.'],
+      [N, 'Bu videonun sabahına uyanmak için önce sabah altıda kepengi açman ve kaldırımda yüz yirmi kişi görmen gerekecek.']],
+      next: 'c0' },
+
+    g3sevgul: { set: 'sokak', mood: 'safak', on: ['sevgul'], tepki: [
+      { satir: 1, secenekler: [{ t: 'Ne yapalım teyze?', y: 1, cevap: 'Beni dinle, o kadar.' }, { t: '(gül)', y: 0, ifade: 'kahkaha' }, { t: 'Ben hallederim.', y: -1, cevap: 'Hallet bakalım. Seyrediyorum.' }] },
+      { satir: 9, secenekler: [{ t: 'Sen bir dehasın.', y: 1, ifade: 'gulumse', cevap: 'Biliyorum. Kimse söylemiyor.' }, { t: 'Bu adil mi?', y: 0, ifade: 'saskin', cevap: 'Mahallede adil budur.' }, { t: 'Torpil bu.', y: -1, cevap: 'Torpil değil, sadakat.' }] }], lines: [
+      [N, 'Sevgül Teyze kuyruğun başında, köşe taburesini kapının önüne çekmiş. Bir eli bastonunda, öbür eli kuyruğu yönetiyor.'],
+      ['sevgul', 'Yavrum, bu kalabalık senin işin değil. Bu mahalle radyosunun işi.'],
+      [N, '“Radyo kim teyze?” diyorsun.'],
+      ['sevgul', 'Benim tabii. Kırk yıldır bu sokakta kim kiminle evlendi, kim kimden boşandı, kimin kaşarı ince, ben bilirim.'],
+      [N, 'Kuyruğun ortasında biri bağırıyor: “Kaç dakika daha?” Sevgül Teyze dönmeden cevap veriyor: “Sabredenin tostu yanmaz!”'],
+      ['sevgul', 'Gördün mü? Susturdum. Şimdi bak. Mahalleli bir yana, yabancı bir yana. Mahalleli önden.'],
+      [N, '“Nasıl ayıracağız?” diyorsun. “Kimlik mi soracağız?”'],
+      ['sevgul', 'Kimliğe ne gerek var? Telefonla video çeken yabancıdır. Selam veren mahallelidir. Selam verip video çeken Emre’dir.'],
+      [N, 'Gülüyorsun. Sevgül Teyze gülmüyor. Ciddi. Kuyruğa bakıyor, birini işaret ediyor, biri kendiliğinden öne geçiyor.'],
+      ['sevgul', 'Bir de Nuri Amca’ya ayrıca tost. Az pişmiş. Sıraya girmez o. Kırk yıldır girmedi.'],
+      [N, 'Nuri Amca kuyruğun yanından geçiyor. Kimse bir şey demiyor. Gazetesini koltuğunun altına sıkıştırmış, doğruca tezgâha.'],
+      ['sevgul', 'Tamam. Kuyruk yerinde. Sen tost bas. Ben buradayım. Radyo yayında.']],
+      next: 'c1' },
+
+    g3kerem: { set: 'sokak', on: ['tuncay'], lines: [
+      [N, 'Zabıta arabası köşeyi döner dönmez telefonun titriyor. Kerem. Daha arabadan inmeden yazmaya başlamış.']],
+      ipucu: 'Kerem kurallarla konuşur ama tostla düşünür. İkisine de cevap ver.',
+      oyun: { tur: 'sohbet', kim: 'kerem', soru: 'Zabıta Kerem kuyruk planı yazıyor.', akis: [
+        ['kerem', 'Kaldırım genişliği iki metre kırk. Kuyruk tek sıra olacak.'],
+        ['kerem', 'Yaya geçişi için bir metre yirmi boş kalacak. Ölçtüm.'],
+        { secenek: [
+          { t: 'Tamam Kerem Bey, şerit çekiyorum.', y: 1, cevap: [['kerem', 'Şerit iyi. Sarı olursa daha iyi. Yönetmelikte renk yok ama sarı olsun.']] },
+          { t: 'Metreyle mi ölçtünüz?', y: 0, cevap: [['kerem', 'Lazer metreyle. Kendi param. Belediye vermiyor.']] },
+          { t: 'Kuyruk benim değil, internetin.', y: -1, cevap: [['kerem', 'İnternet kaldırımda durmuyor. İnsanlar duruyor.']] }] },
+        ['kerem', 'Bir de bir şey soracağım. Resmî değil.'],
+        ['kerem', 'Tost kaldı mı?'],
+        { secenek: [
+          { t: 'Size bir tane ayırdım. Az pişmiş.', y: 1, cevap: [['kerem', 'Rüşvet değil di mi?'], ['kerem', 'İkram. Yazıyorum: ikram.']] },
+          { t: 'Sıraya girerseniz kalır.', y: 0, cevap: [['kerem', 'Sıraya giriyorum. Üniformayla. Örnek olsun.']] },
+          { t: 'Zabıtaya tost yok.', y: -1, cevap: [['kerem', 'Anlaşıldı.'], ['kerem', 'Kuyruk planı yine geçerli.']] }] }],
+        sonucMetni: { iyi: 'Kerem sarı şeritle geliyor. Bir de kendi parasıyla aldığı lazer metreyle. Kuyruk dümdüz.', orta: 'Kerem planı gönderdi. Bir PDF. Üç sayfa. Kenar boşlukları eşit.', kotu: 'Kerem bir şey yazmadı. Kuyruğu sessizce ölçüyor.' } },
+      choices: [
+        { t: 'Kerem’le kuyruk planını konuştun.', to: 'c2c', sonuc: 'iyi', adim: 'd3_viral.kerem' },
+        { t: 'Kerem’le yazıştın.', to: 'c2c' }] },
+
+    g3yorum: { set: 'kafe', mood: 'gece', on: ['melis'], lines: [
+      ['melis', 'Bak. Dün geceden beri iki yüz yorum. Çoğu gerçek. Bazıları değil. Hangisi sahte, bana göster. Gerisini Excel halleder.']],
+      ipucu: 'Gerçek müşteri tostu yer, sonra yazar. Sahte hesap yemeden yazar. Profil tarihine bak.',
+      oyun: { tur: 'kanit', kim: 'melis', soru: 'Hangi yorum sahte? Melis’e göster.', esyalar: [
+        { id: 'fare', ad: '“Tostta fare kuyruğu!!!”', t: 'Bir yıldız. Hesap dün gece açılmış. Profil fotoğrafı yok. Başka yorumu yok.', sonuc: 'dogru', tepki: 'Melis hesabı açıyor. Dün gece 03.12. “Aynı dakikada on dört hesap daha” diyor. “Hepsi tostunda fare bulmuş.”' },
+        { id: 'gurme', ad: '“Gurme değil. Sıradan.”', t: 'Bir yıldız. “Disruptif bir deneyim değil, başka yerlere gidin.” Hesap dün gece açılmış.', sonuc: 'dogru', tepki: 'Melis bir kelimenin altını çiziyor: disruptif. “Feriköy’de kim disruptif der?” Cevabı ikiniz de biliyor gibisiniz.' },
+        { id: 'sevgul', ad: '“Kaşarı az ama çayı güzel”', t: 'Dört yıldız. Profil fotoğrafı bir kedi. Altında: Sevgül K.', sonuc: 'yanlis', tepki: 'Melis gülüyor. “Bu gerçek. Sevgül Teyze kaşar konusunda acımasız.”' },
+        { id: 'tuncay', ad: '“Karşıdaki daha iyi”', t: 'Bir yıldız. İmza: Tuncay K. Fotoğrafta bir kokoreç.', sonuc: 'komik', tepki: 'Melis kahkahayı basıyor. “Bu sahte değil. Bu Tuncay.” Tuncay karşıdan el sallıyor. Gururla.' }],
+        sonucMetni: { dogru: 'Melis tabloyu açıyor. Kırk iki sahte hesap, aynı gece, aynı saat. “Biri sana bütçe ayırmış” diyor.', yanlis: 'Sevgül Teyze’yi şikâyet etmek üzereydin. Bunu kimse bilmesin.', komik: 'Tuncay’ın yorumu kalıyor. Bu mahallenin geleneği.' } },
+      choices: [
+        { t: 'Sahte yorumları ayıkladın.', to: 'c4', sonuc: 'dogru', adim: 'd3_viral.yorum', guven: { melis: +1 } },
+        { t: 'Yorumların arasında kayboldun.', to: 'c4' }] },
+
     c0: { set: 'sokak', mood: 'safak', bolum: 'Bölüm 3 · Viral Oldu, Batırdık', on: ['riza', 'emre'], lines: [
       [N, 'Saat altı. Kepengi kaldırıyorsun. Gürültü bu sefer alkışla karışıyor. Kaldırımda yüz yirmi kişi. Ellerinde telefonlar. Biri “Avokado ne lan!” diye bağırıyor. Bütün kuyruk aynı anda gülüyor.'],
       [N, 'Kuyruk köşeyi dönmüş. Fırının önüne kadar. Fırıncı kapısından bakıyor, ağzı açık. Kırk yılda bu sokakta bu kadar insan görmemiş. Cenazelerde bile.'],
@@ -30,8 +102,8 @@ export const bolum3 = {
       [N, 'Herkes sana bakıyor. Kuyruk, Rıza Dayı, Emre, Sevgül Teyze, fırıncı. Bir kuyruğu yönetmenin yolu.']],
       ipucu: 'Bir kuyruk hem bir zafer hem bir sınav. Nasıl yönettiğin, bu kalabalığın yarın geri gelip gelmeyeceğini belirler.',
       choices: [
-        { t: 'Menüyü daralt: sadece kaşarlı tost ve çay. Hızlı, seri, kimse beklemesin.', to: 'c0b', set: 'kuyruk_hizli', guven: { kasa: +1 } },
-        { t: 'Numaralı fiş dağıt. Yüz yirmi numara. Gerisine “yarın gelin, size çay ikram” de.', to: 'c0b', set: 'kuyruk_numara', guven: { mahalle: +1 } },
+        { t: 'Menüyü daralt: sadece kaşarlı tost ve çay. Hızlı, seri, kimse beklemesin.', to: 'c0b', set: 'kuyruk_hizli', adim: 'd3_viral.kuyruk', guven: { kasa: +1 } },
+        { t: 'Numaralı fiş dağıt. Yüz yirmi numara. Gerisine “yarın gelin, size çay ikram” de.', to: 'c0b', set: 'kuyruk_numara', adim: 'd3_viral.kuyruk', guven: { mahalle: +1 } },
         { t: 'Karşıya koş: “Tuncay abi, kuyruğun yarısı senin. Kokoreç de satarsın, tost da!”', to: 'c0b', set: 'kuyruk_tuncay', guven: { mahalle: +1, kasa: -1 } }] },
 
     c0b: { set: 'sokak', mood: 'safak', on: ['tuncay', 'riza', 'sevgul'], lines: [
@@ -45,7 +117,7 @@ export const bolum3 = {
       [N, 'Kaşar. Tuncay’la ortak aldığınız Kars kaşarı. Tuncay sabah yedide yirmi kiloyu kendi eliyle taşıdı, kuyruğun ortasından geçerek. Kuyruk ona da alkışladı.', 'kasar_ortak'],
       [N, 'Kaşar. Trakya kaşarı. Ucuz, ama erimiyor. Tostun kenarında parlıyor. Kuyrukta biri videoyu çekiyor: “Bu kaşar mı plastik mi?” Rıza Dayı taburesinden duyuyor, gözlerini kapatıyor.', 'kasar_ucuz'],
       [N, 'Ve kuyruğun ortasında, bir kalabalık. Bir çocuk, yirmilerinin başında, güneş gözlüklü, arkasında iki kişi kamera tutuyor. Kuyruğu deliyor, doğrudan tezgâha geliyor. Telefonunu uzatıyor.']],
-      next: 'c1' },
+      next: 'g3sevgul' },
 
     c1: { set: 'kafe', on: ['emre', 'sevgul'], lines: [
       [N, 'Güneş gözlüklü çocuk tezgâha yaslanıyor. Telefonunun ekranında bir profil. Bir milyon iki yüz bin takipçi. Bir yemek fenomeni. Kuyruk homurdanıyor.'],
@@ -99,7 +171,7 @@ export const bolum3 = {
       [N, 'Bin iki yüz yorum. Bir günde. Çoğu beş yıldız. “Efsane amca.” “Kaşar muhteşem.” “Avokado ne lan!” Ama bir kısmı bir yıldız. “Soğuktu.” “Üç saat bekledim.” “Plastik kaşar.”', 'kasar_ucuz'],
       [N, 'Bin iki yüz yorum. Bir günde. Çoğu beş yıldız. “Efsane amca.” “Kaşar muhteşem.” “Avokado ne lan!” Ama bir kısmı bir yıldız. “Soğuktu.” “Üç saat bekledim.” “Kaşar bitti, gittim.”', '!kasar_ucuz'],
       [N, 'Ve bir kısmı, kırk tanesi, gece yarısından sonra gelmiş. Hepsi bir yıldız. Hepsi aynı cümle. “Tostda saç çıktı. Mide bulantısı. Hijyen yok.” Tostda. De ayrı yazılmamış. Kırk kere aynı hata.']],
-      next: 'c2c' },
+      next: 'g3kerem' },
 
     c2c: { set: 'ev', mood: 'gece', on: ['anne'], lines: [
       [N, 'Gece. Evde. Yatağın kenarında, telefonun ışığında yorumları okuyorsun. Kırk sahte yorum. Bir yıldız. “Tostda saç çıktı.” Kırk kere. Her birini okuyorsun. Okudukça midene bir şey oturuyor.'],
@@ -149,7 +221,7 @@ export const bolum3 = {
       [N, 'Laptopu kapatıyorsun. Melis bir şey diyecek, demiyor. Ama gözlerinde bir şey var. “Kırk sahte yorum kendiliğinden gelmez” diyor sonra, yavaşça. “Biri bunu yaptı. O biri durmaz.”', 'yorum_bosver'],
       [N, 'Kapıda biri. Kepenk yarıda, eğilerek giriyor. Kadın. Otuzlarında, siyah takım elbise, beyaz spor ayakkabı, saçları sıkı at kuyruğu. Elinde bir tablet. Yüzünde bir gülümseme. Profesyonel. Kalibre edilmiş.'],
       [N, 'Sabah kuyrukta gördün onu. Kuyruğun ortasında, telefonuyla dükkânı çekiyordu. Herkese kartvizit dağıtıyordu. Sana kadar gelmemişti. Şimdi geldi.']],
-      next: 'c4' },
+      next: 'g3yorum' },
 
     c4: { set: 'kafe', on: ['cansu', 'melis'], lines: [
       ['cansu', 'Selam! Rahatsız etmiyorum umarım. Cansu ben. TostLab’den. Growth tarafındayım. Büyüme. Bugünkü kuyruğu gördüm. Wow. Organik bir viral. Bunu satın alamazsın.'],
