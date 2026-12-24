@@ -153,3 +153,14 @@ masa_delil/masa_imza/masa_ifsa/masa_kafe; son_hak/son_dugun/son_makro/son_kafe/s
 - Usulsüzlüğün çözümü adil: kilit deliller sezona yayıldı (fesih 1, soru_maili/iptal 1-6-8, ilan 3-5, kayit 4, prim 6-9). Güçlü masa için ilan + (iptal|prim|kayıt) gerekir.
 - Gerçekçilik: işe iade koşulları (30+ işçi, 6 ay kıdem), zorunlu arabuluculuk, çıkış kodu 04/29, kişisel maile dosya iletiminin riski, gizli ses kaydının tartışmalı delil olması Nermin'in ağzından verildi.
 - Not: Fırat genel müdürünün "davayı kapat" baskısı şart olarak yazılmaz; Pınar'ın ağzından "şartsız" denir (yasal gerçekçilik).
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrıntı: docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar".
+- 1: soğuk açılış (akşam, ZİYARETÇİ kartı). Görev `m1_iz` "Eli boş çıkma" (masa / mail / eda, 2 yeter; ödül: Hatice Abla bonus sahnesi:
+  Burcu’nun çöpünde bir isim çizilip yerine oyuncunun adı yazılmış kâğıt — 7. bölümdeki Burcu itirafının ön işareti, kanıt değil).
+  Yan `m1_yan`. a3 süreli karar (varsayılan sakin). g1ara: masa takvimi (12 Eylül “Hakan’a sor”), Boğaziçi rezervasyonu Hakan Akın, pazar 21.05.
+  g1lobi: lobide Sarp “Dünyanın En İyi Excel’cisi” kupasını getirir (g1_sarp_biliyordun / g1_sarp_yardim / g1_sarp_sus). g1eda: Eda’yla yazışma.
+- 2: soğuk açılış (beyaz araba). Görev `m2_gun` (kart / hak / aile / eda, 3 yeter; ödül yusuf +1, Yusuf numaranı Eda’dan aldı). Yan `m2_yan`.
+  b2 süreli karar (varsayılan asgari). g2anne annenle yazışma; g2priz; g2yusuf: kasa defterinde askıda çay iki kere yazılmış (g2_kasa_bak / g2_kasa_tost / g2_kasa_yok).
+- 3: soğuk açılış (Nermin’in odası). Görev `m3_koz` (ilan / sira / kanit / anlat). Yan `m3_yan`. c5 süreli karar (varsayılan anne_bilmez).
+  g3sira, g3kanit (Nermin’e eylül maili ya da iptal listesi), g3nermin: Nermin’in ilk davası kendi patronunaydı, 31 yaşında (g3_nermin_sor / _hazir / _is). c3 ikiye bölündü (c3b).

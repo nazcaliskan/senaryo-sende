@@ -103,3 +103,13 @@ Sonlar (j5): e_ayni_yagmur (klasik, her zaman) · e_yedinci (klasik, mert>=4) ·
 - Burak'la sözleşme imzalayıp kamerada kolunu gösteren yol (burak_bozuldu) için ayrı seçim ve ayrı Burak mesajı eklendi; kurumsal hesap yalnızca "askıya alıyoruz" diyende (kamera_askiya).
 - 10. bölümde "saat beş" ile romantik sahnenin çakışması giderildi (Mert/Selin seni yollar); sonlarda kayıt durumu her yola uyacak biçimde yazıldı.
 - 9. bölümde annenin nöbet saati 8. bölümle eşitlendi (salı akşam yedi, gece nöbeti).
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrıntı: docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar".
+- 1: soğuk açılış (Saadet’in ev telefonu). Görev `k1_goz` (saadet / ev / volkan / grup; ödül saadet +1, gece ocağında Nazmi Usta’nın oğlundan çorba). Yan `k1_yan` (Tuba’nın “yedi” kehaneti = Mert’in yedinci katı).
+  a0, a2 süreli karar. g1ara: Saadet’in salonu (aynı numara 3 günde 14 arama, kapıda iki yeni zincir, takvimde “Cengiz arar”). a3b bölündü (a3c).
+  g1cemo: benzinlikte Cemo (Adana’dan 16 saat otobüs; g1_ali_mesaj / g1_cemo_neden / g1_cemo_dilekce). g1tuba: Tuba “kurtuluş, arka sokak” duydu.
+- 2: soğuk açılış (gizli numara). Görev `k2_hafta` (saadet / kanit / numara / anne). Yan `k2_yan`. b4 süreli karar (varsayılan dinle = numara_gordu).
+  g2saadet büyük harfli yazışma; g2nazmi: Saadet ilk geldiğinde Rauf öleli bir hafta olmuştu, üç saat bir çorba içti (g2_usta_soz / _limon / _sus). b4 bölündü (g2kanit, b4c).
+- 3: soğuk açılış (buzdolabı notu). Görev `k3_not` (ofis / kayit / not / plan). Yan `k3_yan`. c5 süreli karar (varsayılan lahmacun).
+  g3ara Kapıda toplantı odası (tahtada “Dayanışma grubu, 11 aktif. Lider: C.D.”; Kaptan Kurye adayları listesi). c0 bölündü (c0b). g3sira, g3tuba (Tuba veri bilimci olmak istiyor; g3_tuba_goz / _burc / _hayal).

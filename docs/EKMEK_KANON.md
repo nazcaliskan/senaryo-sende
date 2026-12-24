@@ -66,3 +66,14 @@ e_doruk Sokak Ne Diyor? (klasik, doruk>=4) · e_gamze Sabah Dörtte (klasik, gam
 ## Uzatma (23 Aralık 2026)
 5-8. bölümler ~2800 kelime. Yeni yan karakterler (kadrosuz): Terzi Rıza Usta (Çarşı, merdiven altı; ağzında toplu iğne), Maslak dürümcüsü (“Orijinali burada yedi”), Altın Başak’ın ekmek kostümlü tanıtımcısı, alçılı teyze (hastanede simidin ‘ucu’), kırmızı şapkalı turist ve simit çalan martı, Moda’daki pet şop (balık “Patron”; “UCU Premium” lisanslı mama, marka sahibi Viral Medya), Kadıköy’de simitçi. Şükran Teyze’nin kırk yıllık kareli defteri (“Maslak, kat 14” yazılır), Şevket Amca’nın kedisi tişörtte yatar. Müjgan’ın arşivde “KDV” sırtlı klasörü: 42 kurşun kalem “Yatağa Uzanan Patron” eskizi. Cemal Abi unlu kartı imza gibi üfler. Ufuk prova için uç başına elli lira alır.
 Yeni bayraklar: ufuk_ders/ufuk_kendi (5; 8’de iskele büfesi), takim_kisa/takim_bol (6; sahnede paça), turist_sil/turist_poz (7; martı videosu), mama_al/mama_sade (7; barınakta cep). Sonların route’u değişmedi.
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrıntı: docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar".
+- 1: a0 soğuk açılış oldu (bölüm kartı a1’de). Görev `e1_ekmek` (gizli / iyilik / mujgan / anne; ödül hamdi +1, gece yarısı annen öğrencisine yazar). Yan `e1_yan`.
+  a5, a8b süreli karar. g1ara pijamayla çarşı; g1gamze (fırının binası satıldı, kira artacak; Gamze rafları çizdi; g1_gamze_kira / _mimar / _yesil);
+  g1mujgan Müjgan’la yazışma; g1sira annene sabahı sırayla anlat.
+- 2: soğuk açılış (Necdet’in yatağı). Görev `e2_dalga` (tram / torba / gamze / aci). Yan `e2_yan`. b2 süreli karar.
+  g2gamze yazışma; g2ara iskelede açı: alçak bank, rıhtım babasında kopmuş kablolu kulaklık ucu (4. bölümdeki “aci” deliline ön işaret, delil değil);
+  g2berk: “biri sana senin olmayan bir şey için para teklif etse” (g2_berk_satamam / _anne / _kim).
+- 3: soğuk açılış (taş fırın). Görev `e3_firin` (maya / ekmek / ucu / gamze). Yan `e3_yan`. c4c süreli karar (varsayılan ucu_git).
+  g3ara: maya kavanozunda “Dokunma. Saniye.”, fotoğraf “Saniye’yle, 1979.” c2 ve c4 bölündü (c2c, c4c). g3kanit görevliye. g3doruk (g3_doruk_video / _pamuk / _cay).
