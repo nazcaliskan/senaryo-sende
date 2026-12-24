@@ -164,3 +164,17 @@ e_fisilti (baris>=3), e_bos_yatak ve e_herkes her zaman açık.
 - Dil turu: anlatıcı kısa, gündelik ("olay şu", "valla", "bi dakka", "ne alaka"); her bölüm ilk üç satırda olayla açılıyor. Kelime alt sınırı 4.000.
 - Ara düzeltmeler: 2. bölümde turnike saati "dörde on üç kala" (03:47) yazıyordu, 04:12'ye ( "dördü on iki geçe") düzeltildi; 4. bölümde Haydar Bey'in "hastane nöbeti" mesajı oyuncu ona doğruyu söylediğinde de çıkıyordu, nötr yapıldı; 8. bölümde Saniye Hanım "kırk yıldır" değil "on yıldır" evden çıkmıyor (7. bölümle uyum).
 - Dil/hız turu 10 bölümün tamamına uygulandı: uzun anlatıcı satırları kısaltıldı ve noktalı virgüller cümleye bölündü, dolgu satırlar atıldı, diyaloglar gündelikleştirildi (bölüm başına ~4.300-4.750 kelime; 1. bölüm 4.026).
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrıntı: docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar".
+- 1: soğuk açılış (04:12, boşalan yatak). Görev `o1_oda` (soru = soru_214 / kural = kendi_kural / oda / saygi = gormezden ya da sir_paylasti / grup;
+  ödül ekin +1). a5b -> g1ara (oda plakası: Profesör’ün dibinde un, perdenin arkasında kaymaz tabanlı iş ayakkabıları, yasak ısıtıcının kablosu) ->
+  g1ilgaz (çimlerde Ilgaz: anneler birbirini arıyor, "göz kulak ol", kestane kokusu; g1_ilgaz_anne / _sivas / _sus) -> a6. a8 bölündü: g1grup
+  (vize gecesi grup; Su "altıda kalkarım, rutinim var"; Barış "fısıltı kutusu bu gece bir şey atacakmış") -> a8b (süreli karar; varsayılan gece_uyudu).
+- 2: soğuk açılış (saksıdaki not). Görev `o2_not` (oda / nurten = nurten_once ya da nurten_gecmis / sir = sir_tuttu ya da ekin_savundu / baba =
+  baba_dogru / kanit = dm_ekran; ödül ekin +1). b1 süreli karar (varsayılan sinav_tam). b2b -> g2ara (ısıtıcı götürülmüş; ayakkabıların taban izi;
+  pervazda otobüs kartı: Moda iskelesi 04:31) -> g2baris (gece üçte pilav; "o hesap da gece üçte paylaşım yapıyor, komik bir tesadüf";
+  g2_baris_pilav / _soru / _sus) -> b3. b7 -> g2grup (Su: "gerçekten çok kritik", "sabah rutinim var") -> b8.
+- 3: soğuk açılış (kırk iki çıktı, 03:17’ye daire). Görev `o3_iz` (barisi = baris_savun / firin = firin_aradi / oda / denetim = denetim_sure; ödül ekin +1).
+  c3 süreli karar (varsayılan kapi_kimse). c4b -> g3nurten (denetim sabahı Nurten Abla: Ekin her gece yarısı çıktı, altıyı yirmi geçe simitle döndü;
+  defteri müdüre vermez) -> g3ara (denetimden önce 214’ü iki kişilik göster) -> c5.

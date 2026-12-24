@@ -26,9 +26,65 @@ import { N } from '../_ortak.js';
 
 export const cast = {};
 
+// GÖREVLER VE MİNİ OYUNLAR: g3soguk soğuk açılış (kırk iki çıktı) -> c0 · c3 süreli karar (varsayılan: içeri gir)
+//   c4b -> g3nurten sabah danışmadan çıkan Nurten Abla (uzun konuşma) -> g3ara denetimden önce 214 (ara; oda plakası) -> c5
 export const bolum3 = {
-  start: 'c0',
+  start: 'g3soguk',
+  onceki: [
+    ['Ekin gitti; Profesör’ün saksısına “haftada bir bardak” yazan bir not bıraktı.'],
+    ['Ekin’in odasında bir otobüs kartı buldun: Moda iskelesi, 04:31.', 'gorev_o2_not_oda'],
+    ['Müdür Cengiz Bey’e Ekin’in hiçbir şey söylemediğini söyledin.', 'mudur_yalan'],
+    ['Ekin’in babasına kendin olarak yazdın.', 'baba_dogru'],
+    ['Ekin’in babasına Ekin gibi yazdın: “İyiyim baba.”', 'baba_yalan'],
+    ['Fısıltı Kutusu’ndan bir DM geldi.']],
+  gorevler: [
+    { id: 'o3_iz', ad: 'Kırk iki gönderi', alt: 'Fısıltı Kutusu’nun kırk iki gönderisi masada. Ekin’in izi Moda’da bir fırına çıkıyor. Cuma sabahı kayıt denetimi var.',
+      adimlar: [{ id: 'barisi', ad: 'Barış’ı yalnız bırakma' }, { id: 'firin', ad: 'Fırını ara' }, { id: 'oda', ad: 'Denetimden önce 214’ü hazırla' },
+        { id: 'denetim', ad: 'Ekin’e süre iste' }], gerek: 3,
+      odul: { guven: { ekin: +1 }, not: 'Ekin sana daha çok güveniyor · ipucu: arşivdeki sabah hikâyelerinin saatine bak.' } }],
   nodes: {
+    g3soguk: { set: 'kafe', soguk: true, lines: [
+      [N, 'Kantinde bir masa. Masanın üstünde kırk iki çıktı, saat sırasıyla dizilmiş.'],
+      [N, 'Hepsi gece. Hepsi bir hesaptan. Hepsinin altında aynı imza: Fısıltı Kutusu.'],
+      [N, 'Bir tanesinin kenarında kırmızı kalemle bir daire. 03:17.'],
+      [N, 'Masanın başında Ilgaz, gözleri kıpkırmızı. Bütün gece yazıcıyla uğraşmış.']],
+      next: 'c0' },
+
+    // Uzun, karşılıklı konuşma: denetim sabahı Nurten Abla.
+    g3nurten: { set: 'oda', on: ['nurten'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme kızım, oğlum, her neysen. Ciddiyim.' }, { t: '(başını salla)', y: 0 }, { t: 'Yalan mı söyleyeyim?', y: -1, ifade: 'kizgin', cevap: 'Yalan değil, düzen. Ben otuz yıldır düzen tutuyorum.' }] },
+      { satir: 9, secenekler: [{ t: 'Sağ ol abla.', y: 1, cevap: 'Teşekkürü sonra edersin. Önce yatak.' }, { t: '(sus)', y: 0 }, { t: 'Seni ilgilendirmez.', y: -1, cevap: 'Beni ilgilendirir. Bu blokta her şey beni ilgilendirir.' }] }],
+      lines: [
+      [N, 'Cuma sabahı yedi buçuk. Kapı tıklanıyor. Nurten Abla, elinde bir termos, termosun kapağında iki bardak.'],
+      ['nurten', 'Açtın mı gözünü? Aç. Denetim dokuzda. Cengiz Bey kapı kapı geziyor.'],
+      [N, '“Denetim mi? Ne denetimi?” diyorsun.'],
+      ['nurten', 'Kayıt denetimi. Yatağı boş olanın adı yazılır. Ekin’in yatağı boş. Dağıt şunu biraz.'],
+      [N, 'Nurten Abla bardağa çay döküp uzatıyor. Kendisi içmiyor, Ekin’in boş yatağına bakıyor.'],
+      ['nurten', 'Otuz yıldır bu danışmadayım. Gece çıkanı da bilirim, sabah döneni de. Yazarım, söylemem.'],
+      [N, '“Ekin’i de yazdın mı?” diyorsun.'],
+      ['nurten', 'Yazdım. Her gece yarısı çıktı, altıyı yirmi geçe döndü. Elinde simit. Bana da bir tane bırakırdı.'],
+      [N, 'Nurten Abla bunu söylerken sesi yumuşuyor. Termosun kapağını kapatıyor, açıyor, yine kapatıyor.'],
+      ['nurten', 'Ben o defteri müdüre vermem. Ama denetimde yatağın boş görünmesin. Gerisini sen bil.'],
+      [N, 'Çayın içinde bir dilim limon var. Nurten Abla limonu kimseye sormadan koyar.'],
+      ['nurten', 'Yarım saat. Yatak, dolap, bir de o yasak ısıtıcının izi. Ben görmedim, sen de görmedin.']],
+      next: 'g3ara' },
+
+    // Mini oyun (ara): denetimden önce 214.
+    g3ara: { set: 'oda', lines: [
+      [N, 'Nurten Abla gidiyor. Denetime yarım saat var. 214’ün iki tarafı birbirine benzemeli: biri yaşıyormuş gibi.']],
+      ipucu: 'Denetimci önce yatağa, sonra masaya, en son yasaklara bakar. Sen de öyle bak.',
+      oyun: { tur: 'ara', soru: 'Denetimden önce 214’te neyi düzeltmelisin?', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'cezve', ad: 'Bakır cezve', t: 'Cezvenin dibinde yasak ısıtıcının yanık izi. Bir peçeteyle siliyorsun. İz gitmiyor ama küçülüyor.' },
+          { yer: 'perde', ad: 'Mor perde', t: 'Perdeyi Ekin’in tarafında açık, senin tarafında yarı kapalı yapıyorsun. İki kişi yaşıyor gibi.' },
+          { yer: 'sehpa', ad: 'Sehpa', t: 'Sehpaya Ekin’in organik kimya kitabını açık koyuyorsun, hep aynı sayfasından. Kenardaki bacası tüten bina çizimi de görünsün.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Camdan aşağıda Cengiz Bey’in dosyası görünüyor. Dosya ağır. İçinde kaç boş yatak var?' },
+          { yer: 'pervaz', ad: 'Pencere pervazı', bos: true, t: 'Profesör pervazda. Haftada bir bardak. Bu hafta suladın. Kaktüs denetimden geçer.' },
+          { yer: 'hali', ad: 'Yuvarlak halı', bos: true, t: 'Halıda Ekin’in tek çorabı hâlâ duruyor. Yerinde bırakıyorsun. Bir çorap da bir delil.' }],
+        sonucMetni: { tamam: 'Yanık izi küçük, perde açık, kitap masada. 214 iki kişilik bir oda gibi duruyor.', eksik: 'Koridorda Cengiz Bey’in sesi. Oda olduğu gibi kalıyor.' } },
+      choices: [
+        { t: '214’ü denetime hazırladın.', to: 'c5', sonuc: 'tamam', adim: 'o3_iz.oda' },
+        { t: 'Odayı biraz topladın.', to: 'c5' }] },
     c0: { set: 'kafe', bolum: 'Bölüm 3 · Kırk İki Gönderi', on: ['ilgaz'], lines: [
       [N, 'Sabahın köründe Ilgaz kantinde, elinde yazıcıdan yeni çıkmış bir deste kâğıt. Sıcak. Belli ki bütün gece uyumamış.'],
       [N, 'Önünde iki kâse mercimek, ekmek sepetinin kıtır kenarları senin tarafa dönük. Klasik Ilgaz.'],
@@ -86,7 +142,7 @@ export const bolum3 = {
       choices: [
         { t: 'Gülerek takıl: “Barış, sen gece üçte ne yapıyorsun tam olarak? Fısıltı mı?”', to: 'c2', set: 'baris_takildi', guven: { baris: -1 } },
         { t: 'Hiçbir şey söyleme. Barış’ın telefonunu ve ellerini izle.', to: 'c2', set: 'baris_izle' },
-        { t: 'Barış’a teşekkür et: “Yorumun için sağ ol. Gerçekten.”', to: 'c2', set: 'baris_savun', guven: { baris: +1 } }] },
+        { t: 'Barış’a teşekkür et: “Yorumun için sağ ol. Gerçekten.”', to: 'c2', set: 'baris_savun', adim: 'o3_iz.barisi', guven: { baris: +1 } }] },
 
     c2: { set: 'kafe', mood: 'gece', on: ['sarp'], lines: [
       [N, 'Barış bir saniye donuyor, sonra kocaman bir kahkaha: “Evet. Ben Fısıltı’yım. Bir de Gülay Hoca’nın kocasıyım. Gizli kimlik.” Su gülüyor, Ilgaz gülmüyor. Barış “dersim var” deyip kalkıyor. Dersi yok.', 'baris_takildi'],
@@ -137,11 +193,12 @@ export const bolum3 = {
       [N, 'Sarp Ilgaz’ı fark edip başıyla hafif bir selam veriyor, Ilgaz da başını eğiyor, o kadar. İki kişi birbirini tanımadan selamlaşıyor ve ikisi de karşısındakinin kim olduğunu gayet iyi biliyor.'],
       ['sarp', 'Bekleyenin varmış. İyi geceler, iki yüz on dört. Gece yarısı radyoyu aç. Bu gece istek kabul ediyorum.'],
       [N, 'Sarp yarım adım yaklaşıyor. Sarılmayla vedalaşma arası bir mesafe. Karşı kaldırımda Ilgaz’ın poşeti hışırdıyor. Camın arkasında Nurten Abla bulmacayı bırakmış, maçı izliyor. Ne yapacaksın?']],
+      sure: 8,
       ipucu: 'İki kişi, bir kapı. Kimin yanına döneceğin bu gece fark edilecek. Yarın da konuşulacak.',
       choices: [
         { t: 'Sarp’ın yarım adımını tamamla, kısa bir sarılma: “İyi geceler, radyo.”', to: 'c4', set: 'kapi_sarp', guven: { sarp: +1, ilgaz: -1 } },
         { t: 'Sarp’a el salla, karşıya geç, Ilgaz’ın poşetindeki bardaklardan birini al.', to: 'c4', set: 'kapi_ilgaz', guven: { ilgaz: +1, sarp: -1 } },
-        { t: 'İkisine de iyi geceler de ve hiçbirine bakmadan içeri gir.', to: 'c4', set: 'kapi_kimse', guven: { nurten: +1 } }] },
+        { t: 'İkisine de iyi geceler de ve hiçbirine bakmadan içeri gir.', to: 'c4', set: 'kapi_kimse', varsayilan: true, guven: { nurten: +1 } }] },
 
     c4: { set: 'oda', mood: 'gece', on: [], delil: 'firin_fis', lines: [
       [N, 'Sarp’a kısaca sarılıyorsun. Ceketi soğuk, yağmur kokuyor. Bir saniye elini sırtına koyuyor. Geri çekildiğinde karşı kaldırım boş. Kenarda iki salepli bir poşet kalmış. Biri hâlâ sıcak.', 'kapi_sarp'],
@@ -168,7 +225,7 @@ export const bolum3 = {
       [N, 'Fişin altında fırının telefon numarası var. Saat on ikiye yirmi var. Fırın açık, gece vardiyası başlamak üzere. Ne yapacaksın?']],
       ipucu: 'Ekin’e giden ilk somut yol elinde. Hemen aramak, bir plan yapmak ya da birini yanına almak. Hepsi seni o kapıya farklı biçimde götürür.',
       choices: [
-        { t: 'Numarayı ara. Şimdi.', to: 'c4b', set: 'firin_aradi' },
+        { t: 'Numarayı ara. Şimdi.', to: 'c4b', set: 'firin_aradi', adim: 'o3_iz.firin' },
         { t: 'Fişi fotoğrafla. Cumartesi sabah altıda, vardiya bitişinde, kapıda ol.', to: 'c4b', set: 'firin_plan', guven: { ekin: +1 } },
         { t: 'Fişin fotoğrafını Ilgaz’a ve Sarp’a gönder: “Cumartesi kim geliyor?”', to: 'c4b', set: 'firin_paylas', guven: { ilgaz: +1, sarp: +1 } }] },
 
@@ -192,9 +249,9 @@ export const bolum3 = {
       [N, 'Elinde fırın fişi, masada mavi defter, pervazda kaktüs. Belki Ekin de dinliyor şu an, bir fırının arka odasında. Ne isteyeceksin?']],
       ipucu: 'Bütün kampüs dinliyor. Kime bir şey söylediğin değil, neden söylediğin duyulacak.',
       choices: [
-        { t: '“Gece Yarısı Treni. Çünkü bir makinist uyanık ve biri onu bekliyor.”', to: 'c5', set: 'istek_tren', guven: { ekin: +1, sarp: +1 }, toast: 'Sarp şarkıyı söz vermeden çaldı.' },
-        { t: '“Eski bir şarkı. Bisiklet hakkında. Çünkü biri pencereme çakıl atıyor.”', to: 'c5', set: 'istek_ilgaz', guven: { ilgaz: +1 } },
-        { t: '“Şarkı istemiyorum. Bir soru: standart sapma neydi?”', to: 'c5', set: 'istek_sarp', guven: { sarp: +1 } }] },
+        { t: '“Gece Yarısı Treni. Çünkü bir makinist uyanık ve biri onu bekliyor.”', to: 'g3nurten', set: 'istek_tren', guven: { ekin: +1, sarp: +1 }, toast: 'Sarp şarkıyı söz vermeden çaldı.' },
+        { t: '“Eski bir şarkı. Bisiklet hakkında. Çünkü biri pencereme çakıl atıyor.”', to: 'g3nurten', set: 'istek_ilgaz', guven: { ilgaz: +1 } },
+        { t: '“Şarkı istemiyorum. Bir soru: standart sapma neydi?”', to: 'g3nurten', set: 'istek_sarp', guven: { sarp: +1 } }] },
 
     c5: { set: 'oda', on: ['nurten'], lines: [
       [N, 'Cuma sabahı, kayıt denetimi. Koridorda kapılar açılıp kapanıyor. Biri “Harç dekontunu bulamıyorum!” diye bağırıyor, biri “Annem fotokopiyi telefondan yolluyor, olur mu?” diye soruyor. Bürokrasiyle annelik aynı koridorda yarışıyor.'],
@@ -222,7 +279,7 @@ export const bolum3 = {
       choices: [
         { t: '“Ekin annesinin yanında. Hastanede. Belgeler onda. Pazartesi getirecek.”', to: 'c6', set: 'denetim_yalan', guven: { ekin: +1, nurten: -1 } },
         { t: '“Burada değil. Belgeler de yok. Nerede olduğunu bilmiyorum.”', to: 'c6', set: 'denetim_dogru', guven: { nurten: +1 } },
-        { t: 'Nurten Abla’ya bak: “On günü bugünden değil, babası geldikten sonra başlatın. Lütfen.”', to: 'c6', set: 'denetim_sure', if: 'nurten>=3', guven: { nurten: +1, ekin: +1 }, toast: 'Nurten Abla kalemini bıraktı.' }] },
+        { t: 'Nurten Abla’ya bak: “On günü bugünden değil, babası geldikten sonra başlatın. Lütfen.”', to: 'c6', set: 'denetim_sure', adim: 'o3_iz.denetim', if: 'nurten>=3', guven: { nurten: +1, ekin: +1 }, toast: 'Nurten Abla kalemini bıraktı.' }] },
 
     c6: { set: 'okul', on: ['su'], lines: [
       [N, '“Hastanede” diyor Cengiz Bey, dosyaya yazıyor. “Pazartesi gelmezse on gün pazartesiden başlar.” Nurten Abla sana bakmıyor. Çıkarken kapıyı biraz sert kapatıyor.', 'denetim_yalan'],

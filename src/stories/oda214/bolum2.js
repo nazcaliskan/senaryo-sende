@@ -23,9 +23,105 @@ import { N } from '../_ortak.js';
 
 export const cast = {};
 
+// GÖREVLER VE MİNİ OYUNLAR: g2soguk soğuk açılış (saksıdaki not) -> b0 · b1 süreli karar (varsayılan: sınava dön)
+//   b2b -> g2ara Ekin'in boş tarafı (ara; oda plakası) -> g2baris kapıda Barış ve pilav (uzun konuşma) -> b3
+//   b7 -> g2grup grup Ekin'i konuşuyor (sohbet) -> b8. Yeni bayraklar (sonraki bölümler kullanmaz): g2_baris_pilav / g2_baris_soru / g2_baris_sus
 export const bolum2 = {
-  start: 'b0',
+  start: 'g2soguk',
+  onceki: [
+    ['Ekin’le üç maddelik bir anayasa imzaladınız. Üçüncü madde: sorma.'],
+    ['Her sabah altıyı yirmi geçe masanda taze bir simit vardı. “Fırından.”'],
+    ['Ekin’in mavi defterinde “Yıldız” diye bir sütun gördün.', 'defter_gordu'],
+    ['Vize gecesi 03:17’de Fısıltı Kutusu yazdı: “214’te okumayan biri yatıyor.”'],
+    ['04:12’de Ekin çantasını aldı ve gitti. Kapının önüne geçtin: “Gitme.”', 'durdurdu']],
+  gorevler: [
+    { id: 'o2_not', ad: 'Saksıdaki not', alt: 'Ekin gitti, Profesör’ün saksısına bir not bıraktı. Vize, müdür, bir laptop ve Ekin’in babasından mesajlar.',
+      adimlar: [{ id: 'oda', ad: 'Ekin’in tarafına bak' }, { id: 'nurten', ad: 'Nurten Abla’dan bilgi al' }, { id: 'sir', ad: 'Ekin’in sırrını koru' },
+        { id: 'baba', ad: 'Ekin’in babasına dürüst ol' }, { id: 'kanit', ad: 'Gönderilerin kaydını tut' }], gerek: 3,
+      odul: { guven: { ekin: +1 }, not: 'Ekin sana daha çok güveniyor · ipucu: Fısıltı Kutusu’na yazan, gönderiyi yazan değil.' } }],
   nodes: {
+    g2soguk: { set: 'oda', mood: 'safak', soguk: true, lines: [
+      [N, 'Sabah yedi. Bir kaktüsün saksısında katlanmış küçük bir kâğıt, toprağa yarı gömülü.'],
+      [N, 'Kâğıtta tanıdık, küçük harfler: “Profesör’e haftada bir bardak.” Başka hiçbir şey.'],
+      [N, 'Ekin’in yatağı toplu. Dolabı boş. Isıtıcısı bile gitmiş.'],
+      [N, 'Ve saat dokuzda Gülay Hoca’nın vizesi var. Mazeret kabul etmiyor.']],
+      next: 'b0' },
+
+    // Mini oyun (ara): Ekin'in boş tarafı.
+    g2ara: { set: 'oda', lines: [
+      [N, 'Sınavdan sonra odaya koşuyorsun. 214 sessiz. Ekin’in tarafı, birinin taşınıp gittiği bir evin sessizliğinde.'],
+      [N, 'Üçüncü madde artık geçersiz. Sorman lazım. Önce odaya.']],
+      ipucu: 'Giden biri neyi götürür, neyi bırakır? İkisi de bir şey söyler.',
+      oyun: { tur: 'ara', soru: 'Ekin neyi götürmüş, neyi bırakmış?', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'cezve', ad: 'Bakır cezve', t: 'Cezve yerinde ama ısıtıcı gitmiş. Kablosu bile. Dönmeyi düşünmeyen biri ısıtıcıyı neden götürsün?' },
+          { yer: 'perde', ad: 'Mor perde', t: 'Perdenin arkasındaki iş ayakkabıları yok. Tozda iki taban izi kalmış, kaymaz tabanın tırtılları.' },
+          { yer: 'pervaz', ad: 'Pencere pervazı', t: 'Pervazda bir otobüs kartı unutulmuş. Son dolum makbuzu yanında: Moda iskelesi, saat 04:31.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Karşı blokta biri perdesini kapatıyor. Bu kampüste herkes bir şeyi kapatıyor bu sabah.' },
+          { yer: 'sehpa', ad: 'Sehpa', bos: true, t: 'Sehpada yarım bir pestil, senin. Ekin son dilimi almamış. Kibarlık mı, acele mi?' },
+          { yer: 'hali', ad: 'Yuvarlak halı', bos: true, t: 'Halıda Ekin’in bir çorabı. Tek. Yurtta her şey tek kalır.' }],
+        sonucMetni: { tamam: 'Isıtıcı yok, ayakkabılar yok, Moda iskelesi 04:31. Ekin kaçmadı. Bir yere gitti.', eksik: 'Kapı çalıyor. Odadaki sessizliği biri bozacak.' } },
+      choices: [
+        { t: 'Ekin’in tarafını inceledin.', to: 'g2baris', sonuc: 'tamam', adim: 'o2_not.oda' },
+        { t: 'Odaya göz attın.', to: 'g2baris' }] },
+
+    // Uzun, karşılıklı konuşma: kapıda Barış ve pilav.
+    g2baris: { set: 'oda', on: ['baris'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Pilav ciddi iştir. Tereyağı kurtarır.' }, { t: '(kaşığı al)', y: 0 }, { t: 'Aç değilim.', y: -1, ifade: 'saskin', cevap: 'Aç olmak şart değil. Pilav açlık için değil, moral için.' }] },
+      { satir: 9, secenekler: [{ t: 'Sağ ol Barış.', y: 1, cevap: 'Ne demek. Ben pilavımı herkese açmam.' }, { t: '(sus)', y: 0 }, { t: 'Sen ne biliyorsun?', y: -1, cevap: 'Hiçbir şey. Herkesin bildiği kadar. Yani çok şey.' }] }],
+      lines: [
+      [N, 'Kapıda Barış. Elinde tencere, tencerenin içinde pilav, pilavın üstünde iki kaşık.'],
+      ['baris', 'Gece üçte yaptım. Kimse yemedi. Sen yersin dedim.'],
+      [N, '“Gece üçte mi pilav yapıyorsun?” diyorsun.'],
+      ['baris', 'Gece üç benim saatim. Herkes uyuyor, mutfak benim. Pilav, radyo, telefon. Huzur.'],
+      [N, 'Tencereyi sehpaya bırakıyor. Gözü Ekin’in boş yatağına kayıyor, sonra hemen geri dönüyor.'],
+      ['baris', 'Gerçekten gitti mi? Fısıltı Kutusu’nu gördüm. Herkes gördü.'],
+      [N, '“Gitti” diyorsun. “Nereye, bilmiyorum.”'],
+      ['baris', 'O hesap gece üçte paylaşım yapıyor ya. Ben de gece üçte uyanığım. Komik bir tesadüf.'],
+      [N, 'Barış gülüyor. Gülmesi biraz uzun sürüyor. Sonra bir kaşık pilav alıp ağzına atıyor.'],
+      ['baris', 'Bir şey lazım olursa söyle. Ben gece uyanığım, biliyorsun. Bir de pilav var.'],
+      [N, 'Pilav ılık. Tereyağlı. Gece üçte yapılmış bir pilav, sabah onda hâlâ birine iyi geliyor.'],
+      ['baris', 'Ekin iyi biridir. Az konuşur, çok dinler. Bu yurtta öyle insan az. Ne yapacaksın?']],
+      ipucu: 'Barış çok şey duyuyor. Ona ne söylediğin, onun ne duyduğunu değiştirebilir.',
+      choices: [
+        { t: '“Önce pilavı bitireceğim. Sonra Ekin’i bulacağım.”', to: 'g2baris2', set: 'g2_baris_pilav', guven: { baris: +1 } },
+        { t: '“Gece üçte uyanıksın. O hesabı kimin yazdığını gördün mü?”', to: 'g2baris2', set: 'g2_baris_soru' },
+        { t: 'Bir şey deme. Bir kaşık daha al.', to: 'g2baris2', set: 'g2_baris_sus' }] },
+
+    g2baris2: { set: 'oda', on: ['baris'], lines: [
+      ['baris', 'İşte bu. Aç insan bir şey bulamaz. Tok insan bulur. Annem böyle derdi.', 'g2_baris_pilav'],
+      [N, 'Barış tencereyi sana bırakıyor. “Tencereyi geri getir ama” diyor. “Annemin tenceresi.”', 'g2_baris_pilav'],
+      ['baris', 'Ben mi? Ben pilavı görüyorum. Bir de tavanı. Ekranı başkası görüyor.', 'g2_baris_soru'],
+      [N, 'Barış bunu söylerken kaşığı tencerenin kenarına iki kere vuruyor. Sonra gülümsüyor. Cevap mı bu, kaçış mı?', 'g2_baris_soru'],
+      [N, 'Bir kaşık daha. Barış da bir kaşık. Bazen iki kişi aynı tencereden yiyince konuşmaya gerek kalmaz.', 'g2_baris_sus'],
+      [N, 'Barış gidiyor. Kapıda dönüp “Danışmaya in” diyor. “Nurten Abla her şeyi yazar.”']],
+      next: 'b3' },
+
+    // Mini oyun (sohbet): grup Ekin'i konuşuyor.
+    g2grup: { set: 'oda', mood: 'gece', lines: [
+      [N, 'Ekin’in telefonunu bırakıyorsun. Kendi telefonun titriyor. Grup.']],
+      ipucu: 'Grupta herkes Ekin için endişeli. Ama endişelerin hepsi aynı renkte değil.',
+      oyun: { tur: 'sohbet', kim: 'su', soru: 'Grup Ekin’i konuşuyor.', akis: [
+        ['su', 'ekin’den haber var mı'],
+        ['baris', 'yok. yurtta herkes konuşuyor'],
+        ['su', 'o hesabı kim yazdıysa çok ayıp. ama yani okumayan biri gerçekten yatıyorsa'],
+        { secenek: [
+          { t: 'Su, Ekin’i tanımıyorsun.', y: 0, cevap: [['su', 'tanımıyorum tabii. sadece diyorum'], ['su', 'gerçekten çok kritik bir durum']] },
+          { t: 'Hesabı yazanı bulacağım.', y: 1, cevap: [['ilgaz', 'yardım ederim'], ['baris', 'ben de. gece uyanığım nasılsa']] },
+          { t: 'Lütfen bunu konuşmayalım.', y: -1, cevap: [['su', 'tamam. pardon']] }] },
+        ['ilgaz', 'ekin’in telefonu sende mi'],
+        { secenek: [
+          { t: 'Bende. Ama açmıyorum.', y: 1, cevap: [['ilgaz', 'doğru yapıyorsun']] },
+          { t: 'Bir şey söyleyemem.', y: 0, cevap: [['ilgaz', 'anladım']] },
+          { t: 'Babası yazıyor durmadan.', y: -1, cevap: [['su', 'babası mı? neden']] }] },
+        ['baris', 'yarın danışmada toplanalım mı. nurten abla çay demler'],
+        { secenek: [
+          { t: 'Toplanalım.', y: 1, cevap: [['su', 'ben gelemem. sabah rutinim var']] },
+          { t: 'Önce ben bakayım.', y: 0, cevap: [['baris', 'tamam. pilav hazır olur']] }] }],
+        sonucMetni: { iyi: 'Grup bir plan yapıyor. Bu grubun ilk planı. Belki son.', orta: 'Grup susuyor. Su yazıyor, siliyor, yazıyor.', kotu: 'Grubu sessize alıyorsun. Su’nun son mesajı ekranda kalıyor: “gerçekten çok kritik.”' } },
+      choices: [
+        { t: 'Grubu Ekin için bir araya getirdin.', to: 'b8', sonuc: 'iyi' },
+        { t: 'Grupla yazıştın.', to: 'b8' }] },
     b0: { set: 'oda', mood: 'safak', bolum: 'Bölüm 2 · Saksıdaki Not', on: [], lines: [
       [N, 'Kâğıdı saksıdan çekiyorsun. Toprak nemli. Yani Ekin gitmeden Profesör’ü sulamış, bir de sana not gömmüş.'],
       [N, 'Mavi defterden yırtılmış küçük bir kâğıt. Ekin’in el yazısı, ama bu sefer yavaş ve dikkatli yazılmış.'],
@@ -47,7 +143,7 @@ export const bolum2 = {
       ipucu: 'Sınav, Nurten Abla ve Ilgaz. Hepsine birden yetişemezsin. Hangisini seçtiğin, bugünün geri kalanının kimlerle geçeceğini belirler.',
       choices: [
         { t: 'Koş. Gülay Hoca bekleyemez; Ekin bekleyebilir.', to: 'b1', set: 'vizeye_kos' },
-        { t: 'Danışmaya git. Nurten Abla bir şey biliyor.', to: 'b1', set: 'nurten_once', guven: { nurten: +1 }, toast: 'Nurten Abla telefonu kapattı.' },
+        { t: 'Danışmaya git. Nurten Abla bir şey biliyor.', to: 'b1', set: 'nurten_once', adim: 'o2_not.nurten', guven: { nurten: +1 }, toast: 'Nurten Abla telefonu kapattı.' },
         { t: 'Koşarken Ilgaz’ı aç: “Ekin gitti. Bir şey yapmam lazım.”', to: 'b1', set: 'ilgaz_aradi', guven: { ilgaz: +1 } }] },
 
     b1: { tel: { ad: 'Sarp', tur: 'dm' }, set: 'okul', on: ['gulay', 'su', 'baris'], lines: [
@@ -71,9 +167,10 @@ export const bolum2 = {
       [N, 'Bir tren şarkısı, gece dört buçuk, kapalı bir telefon. Ekin bir duraktan ya da iskeleden radyoyu aramış. Kime seslenmiş peki? Sarp’a mı, odaya mı, sana mı?'],
       [N, 'Kâğıtta üçüncü soru bekliyor: bir malın fiyatı artarsa insanlar ondan vazgeçer mi? Bazı mallar için hayır. Bazı şeylerden insan ne olursa olsun vazgeçmez, ama bunu sınav kâğıdına yazamazsın.'],
       [N, 'Kronometre işliyor. Gülay Hoca kürsüden kalkıp sıraların arasında yürümeye başlıyor, topuklarının sesi merdivenlerde yankılanıyor. Senin telefonun ise hâlâ elinde, ekranı açık. Ne yapacaksın?']],
+      sure: 9,
       ipucu: 'Sınav ya da Sarp. Gülay Hoca seni yakalarsa bunun bir bedeli var. Ama Sarp’ın elinde Ekin’in dün geceki son izi olabilir.',
       choices: [
-        { t: 'Telefonu kapat, sınava dön. Her soruyu cevapla.', to: 'b2', set: 'sinav_tam', toast: 'Gülay Hoca senin sıranın yanından geçip gitti.' },
+        { t: 'Telefonu kapat, sınava dön. Her soruyu cevapla.', to: 'b2', set: 'sinav_tam', varsayilan: true, toast: 'Gülay Hoca senin sıranın yanından geçip gitti.' },
         { t: 'Son iki soruyu boş bırak, kâğıdı ver, çık.', to: 'b2', set: 'erken_cikti', guven: { sarp: +1 } },
         { t: 'Sıranın altından hızla yaz: “Benimle değil. Hangi şarkı?”', to: 'b2', set: 'sarp_cevap', guven: { sarp: +1 } }] },
 
@@ -95,11 +192,11 @@ export const bolum2 = {
       [N, 'Koridordaki kalabalık seyrekleşmiyor. Herkes bir şey biliyor gibi, kimse bir şey bilmiyor. Su, Barış ve Ilgaz sana bakıyor, çünkü bu grubun içinde 214’ün sesi artık sensin. Ne diyeceksin?']],
       ipucu: 'Grup Ekin hakkında ne düşünecek, biraz da senin ağzından çıkacak ilk cümleye bağlı. Ama söylediğin her şey bir yere yazılabilir.',
       choices: [
-        { t: '“Ekin’i tanımıyorsunuz. Hiçbiriniz. Bu konuşmayı burada bitirelim.”', to: 'b2b', set: 'ekin_savundu', guven: { ekin: +1, su: -1 } },
+        { t: '“Ekin’i tanımıyorsunuz. Hiçbiriniz. Bu konuşmayı burada bitirelim.”', to: 'b2b', set: 'ekin_savundu', adim: 'o2_not.sir', guven: { ekin: +1, su: -1 } },
         { t: '“Yardım edin. Ekin’i bulmamız lazım. Hep birlikte.”', to: 'b2b', set: 'grup_arama', guven: { su: +1, baris: +1 } },
-        { t: 'Omuz silk: “Bilmiyorum. Sınavım vardı, uyuyordum.”', to: 'b2b', set: 'sir_tuttu', guven: { ekin: +1 } }] },
+        { t: 'Omuz silk: “Bilmiyorum. Sınavım vardı, uyuyordum.”', to: 'b2b', set: 'sir_tuttu', adim: 'o2_not.sir', guven: { ekin: +1 } }] },
 
-    b2b: { set: 'okul', on: ['baris', 'su', 'ilgaz'], next: 'b3', lines: [
+    b2b: { set: 'okul', on: ['baris', 'su', 'ilgaz'], next: 'g2ara', lines: [
       [N, 'Koridor bir an susuyor. Su ağzını açıp kapatıyor, Barış alçak sesle “Tamam, tamam” diyor. Ilgaz’ın gözlerinde önce bir şaşkınlık, hemen arkasından bir onay beliriyor.', 'ekin_savundu'],
       [N, 'Su anında telefonunu kaldırıyor: “Bir grup daha kuruyorum: Ekin’i Bul.” Barış “Ben ajan olurum” diyor, Ilgaz hiçbir şey demeden telefonunu çıkarıp gruba ilk katılan oluyor.', 'grup_arama'],
       [N, 'Su sana uzun uzun bakıyor. “Uyuyordun. Tamam” diyor, ama bu tamamın içinde inanmayan bir şey var. Ilgaz omzunu çok hafifçe senin omzuna yaslıyor. Bildiğini biliyor.', 'sir_tuttu'],
@@ -136,7 +233,7 @@ export const bolum2 = {
       ipucu: 'Nurten Abla’nın raporu Ekin’in bu yurttaki geleceğini değiştirebilir. Onu yönlendirmek de, ondan öğrenmek de mümkün.',
       choices: [
         { t: '“Raporda sadece saat yazsın. Başka bir şey bilmiyoruz.”', to: 'b4', set: 'rapor_etme', guven: { nurten: +1, ekin: +1 } },
-        { t: '“Ekin daha önce hiç böyle bir şey yaptı mı?”', to: 'b4', set: 'nurten_gecmis', guven: { nurten: +1 } },
+        { t: '“Ekin daha önce hiç böyle bir şey yaptı mı?”', to: 'b4', set: 'nurten_gecmis', adim: 'o2_not.nurten', guven: { nurten: +1 } },
         { t: '“Ne biliyorsanız yazın. Ekin bir yerde tehlikedeyse bilinmesi lazım.”', to: 'b4', set: 'nurten_bilgi', guven: { ekin: -1 } }] },
 
     b4: { set: 'resmi_daire', on: ['mudur'], lines: [
@@ -215,7 +312,7 @@ export const bolum2 = {
       choices: [
         { t: 'Ekin gibi yaz: “İyiyim baba. Telefonum bozuldu. Cumartesi görüşürüz.”', to: 'b7', set: 'baba_yalan', guven: { ekin: +1 } },
         { t: 'Hiçbir şey yazma. Ekranı kapat.', to: 'b7', set: 'baba_sessiz' },
-        { t: 'Kendin olarak yaz: “Ben Ekin’in oda arkadaşıyım. Ekin iyi. Size ulaşacak.”', to: 'b7', set: 'baba_dogru', guven: { ekin: -1 }, toast: 'Mesajın yanında iki mavi tik.' }] },
+        { t: 'Kendin olarak yaz: “Ben Ekin’in oda arkadaşıyım. Ekin iyi. Size ulaşacak.”', to: 'b7', set: 'baba_dogru', adim: 'o2_not.baba', guven: { ekin: -1 }, toast: 'Mesajın yanında iki mavi tik.' }] },
 
     b7: { set: 'oda', mood: 'gece', on: [], lines: [
       [N, 'Ekin gibi yazıyorsun: kısa, noktalı, ünlemsiz. Bir dakikada cevap: üç kalp, bir “Allah’a şükür.” Sonra: “Annen sevinçten ağladı. Cumartesi öğlen yurttayım.” Laptopu kapatırken elin titriyor.', 'baba_yalan'],
@@ -233,7 +330,7 @@ export const bolum2 = {
       ['ilgaz', 'İn. Beş dakika. Kapı on ikide kapanıyor, biliyorum. On ikiye beş kala yukarıdasın. Söz. Ilgaz sözü. Barış sözünden daha sağlam.'],
       [N, 'Elindeki poşetten buhar tütüyor ve pişmiş mısır kokusu ta yukarıya kadar geliyor. Sokaktaki arabadan almış olmalı.'],
       [N, 'Laptop masada kapalı, babanın mesajı içinde. Kaktüs pervazda, Ilgaz aşağıda. İniyorsun.']],
-      next: 'b8' },
+      next: 'g2grup' },
 
     b8: { set: 'apartman', mood: 'gece', on: ['ilgaz'], lines: [
       [N, 'Yurdun kapısının önündeki soğuk taş merdivenlerde oturuyorsunuz. Ilgaz montunu çıkarıp altına seriyor, senin altına değil, ikinizin arasına. Mısırı ikiye bölüp büyük yarısını sana veriyor.'],
@@ -286,7 +383,7 @@ export const bolum2 = {
       choices: [
         { t: 'Mesajı açmadan telefonu ters çevir. Görüldü bile atma.', to: 'b10', set: 'dm_sustu', guven: { ekin: +1 } },
         { t: 'Yaz: “Ekin’i bırakın. Asıl kimi saklıyorsunuz, onu yazın.”', to: 'b10', set: 'dm_cevap', guven: { baris: -1 } },
-        { t: 'Mesajın ve gönderinin ekran görüntüsünü al, saatleriyle bir klasöre kaydet.', to: 'b10', set: 'dm_ekran', toast: 'Klasörün adı: 03:17.' }] },
+        { t: 'Mesajın ve gönderinin ekran görüntüsünü al, saatleriyle bir klasöre kaydet.', to: 'b10', set: 'dm_ekran', adim: 'o2_not.kanit', toast: 'Klasörün adı: 03:17.' }] },
 
     b10: { set: 'apartman', mood: 'safak', on: ['nurten'], son: true, lines: [
       [N, 'Telefonu ters çeviriyorsun. Ekranın ışığı çarşafa sızıp sönüyor. Hesap bekliyor, varsın beklesin.', 'dm_sustu'],
