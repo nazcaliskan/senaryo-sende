@@ -311,12 +311,12 @@ export const bolum2 = {
       ipucu: 'Bir priz, bir kablo. Plaza insanı her şeyi unutur, en çok da şarjını.',
       oyun: { tur: 'ara', soru: 'Şarj yüzde dört. Priz ve kablo bul.', gerek: 2, hak: 3,
         noktalar: [
-          { x: 24, y: 62, ad: 'Cam kenarı masa', t: 'Masanın altında bir priz. Üstüne bant yapıştırılmış: “Bozuk.” Bandın altında ikinci bir yazı: “Değil.”' },
-          { x: 76, y: 38, ad: 'Kayıp eşya kutusu', t: 'Üç şemsiye, bir eldiven ve dokuz şarj kablosu. Biri seninkine uyuyor. Plaza insanı her şeyi unutur.' },
-          { x: 50, y: 24, ad: 'Duvar saati', bos: true, t: 'Saat yedi dakika geri. Priz yok. Zaman da yok.' },
-          { x: 14, y: 34, ad: 'Askıda çay kavanozu', bos: true, t: 'Kavanozda bozuk para, bir de düğme. Biri askıya düğme bırakmış. Kim olduğunu bilmek istiyorsun.' },
-          { x: 86, y: 70, ad: 'Tezgâhın arkası', bos: true, t: 'Yusuf: “Hocam orası personel.” Sen de personel olmayan herkes gibi geri çekiliyorsun.' },
-          { x: 56, y: 76, ad: 'Kapının yanı', bos: true, t: 'Bir bisiklet pompası. Kimin? Neden? Sıfırıncı Kat’ın sırları bitmiyor.' }],
+          { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Tezgâhın altında bir priz. Üstüne bant yapıştırılmış: “Bozuk.” Bandın altında ikinci bir yazı: “Değil.”' },
+          { yer: 'raf', ad: 'Kavanoz rafı', t: 'Kavanozların arkasında bir kutu: üç şemsiye, bir eldiven, dokuz şarj kablosu. Biri seninkine uyuyor. Plaza insanı her şeyi unutur.' },
+          { yer: 'menu', ad: 'Menü tahtası', bos: true, t: 'Menüde havuçlu kek var, limonata var. Priz yok. Zaman da yok.' },
+          { yer: 'tablo', ad: 'Küçük tablo', bos: true, t: 'Tablonun altında askıda çay kavanozu. İçinde bozuk para, bir de düğme. Biri askıya düğme bırakmış.' },
+          { yer: 'tabure', ad: 'Bar taburesi', bos: true, t: 'Tabureye çıkıp tezgâhın arkasına bakıyorsun. Yusuf: “Hocam orası personel.” İniyorsun.' },
+          { yer: 'duvar', ad: 'Tuğla duvar', bos: true, t: 'Duvarın dibinde bir bisiklet pompası. Kimin? Neden? Sıfırıncı Kat’ın sırları bitmiyor.' }],
         sonucMetni: { tamam: 'Şarj simgesi yeşile dönüyor. Bugün yeşile dönen ilk şey.', eksik: 'Yusuf acıyıp kendi kablosunu uzatıyor. Kablo kısa, sen eğik oturuyorsun.' } },
       choices: [
         { t: 'Priz ve kablo buldun. Cam kenarı masa artık senin.', to: 'g2yusuf', sonuc: 'tamam', adim: 'm2_yan.priz' },

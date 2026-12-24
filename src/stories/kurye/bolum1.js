@@ -158,12 +158,12 @@ export const bolum1 = {
       ipucu: 'Yalnız yaşayan biri korkunca evi de korkar. Kapıya, telefona, takvime bak.',
       oyun: { tur: 'ara', soru: 'Saadet Hanım gözlüğünü arıyor. Salona bak: bu evde ne değişmiş?', gerek: 2, hak: 3,
         noktalar: [
-          { x: 22, y: 40, ad: 'Ev telefonu', t: 'Krem rengi telefonun ekranında arayanlar listesi. Aynı numara, üç gün, on dört kere. Hiçbiri Cengiz değil.' },
-          { x: 78, y: 30, ad: 'Kapının zincirleri', t: 'Kapıda üç zincir var. İkisi yepyeni, vidaları parlıyor. Saadet Hanım yakın zamanda bir şeyden korkmuş.' },
-          { x: 50, y: 22, ad: 'Duvar takvimi', t: 'Her ayın bir gününe aynı yazı: “Cengiz arar.” Bu ayın günü geçmiş. Yanına kurşun kalemle bir soru işareti konmuş.' },
-          { x: 36, y: 66, ad: 'Akide kâsesi', bos: true, t: 'Akide şekerleri. Kırmızı, yeşil, sarı. Bir tane daha alıyorsun. Kimse görmüyor. Pamuk görüyor.' },
-          { x: 70, y: 70, ad: 'Pamuk', bos: true, t: 'Pamuk sana bakıyor. Sen Pamuk’a bakıyorsun. Pamuk kazanıyor. Her zaman Pamuk kazanır.' },
-          { x: 12, y: 74, ad: 'Vapur fotoğrafı', bos: true, t: 'Siyah beyaz bir vapur güvertesi. Genç bir kadın, gözlüklü bir adam, rüzgârda bir şal. Bu fotoğrafta herkes mutlu.' }],
+          { yer: 'telefon', ad: 'Ev telefonu', t: 'Yerde, şarj yuvasında krem rengi bir telsiz telefon. Arayanlar listesinde aynı numara, üç gün, on dört kere. Hiçbiri Cengiz değil.' },
+          { yer: 'pencere', ad: 'Pencerenin kilitleri', t: 'Pencerenin koluna iki yeni kilit takılmış, vidaları parlıyor. Üçüncü katta. Saadet Hanım yakın zamanda bir şeyden korkmuş.' },
+          { yer: 'kalorifer', ad: 'Kaloriferin üstü', t: 'Kaloriferin üstünde bir takvim. Her ayın bir gününde aynı yazı: “Cengiz arar.” Bu ayın günü geçmiş. Yanında bir soru işareti.' },
+          { yer: 'lambader', ad: 'Lambader', bos: true, t: 'Lambaderin dibinde bir akide kâsesi. Kırmızı, yeşil, sarı. Bir tane daha alıyorsun. Kimse görmüyor. Pamuk görüyor.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Pamuk halının ortasında sana bakıyor. Sen Pamuk’a bakıyorsun. Pamuk kazanıyor. Her zaman Pamuk kazanır.' },
+          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Pencerenin üstünde minik ampuller. Biri yanmıyor. Saadet Hanım’ın torunu takmış olmalı, sonra hiç gelmemiş.' }],
         sonucMetni: { tamam: 'Telefon, zincirler, takvim. Bu ev bir şeyden korkuyor ve korktuğunu kimseye söylemiyor.', eksik: 'Saadet Hanım gözlüğünü buluyor, sen hâlâ akide şekerine bakıyorsun.' } },
       choices: [
         { t: 'Saadet Hanım’ın evinde tuhaf şeyler gördün.', to: 'a3c', sonuc: 'tamam', adim: 'k1_goz.ev' },

@@ -13,7 +13,7 @@ import { kararAgirligi, ONEM_ESIK } from './onem.js';
 import { N } from '../stories/_ortak.js';
 import { fmt } from '../avatar/profil.js';
 import { els, $, toast } from '../ui/dom.js';
-import { loadSet, setMood, stageCast, loadCast, currentSet, setHazirla, satirGoster, kameraKay, visibleCast, cekim, kurulus, kurulusHazirla, sinemaBitir, tepkiIfade } from '../scene/stage.js';
+import { loadSet, setMood, stageCast, loadCast, currentSet, setHazirla, satirGoster, kameraKay, visibleCast, cekim, kurulus, kurulusHazirla, sinemaBitir, tepkiIfade, hideCast } from '../scene/stage.js';
 import { showEnd } from '../ui/end.js';
 import { showAcilis, acilisKapat, showBolumSonu } from '../ui/bolum.js';
 import { defterGoster } from '../ui/defter.js';
@@ -316,7 +316,9 @@ function oyunBaslat(node) {
     secimUygula(c, fmt(c.t), kararAgirligi(S.world, c), r);
     goNode(c.to);
   };
-  try { oyunGoster(node, { cast: S.ep.cast, world: S.world, cond, fmt, bitti: sonuc }); }
+  // ara: karakterler sahneden çekilir, mekânın kendisine bakılır (sonraki düğüm kendi kadrosunu yeniden dizer)
+  if (node.oyun && node.oyun.tur === 'ara') hideCast();
+  try { oyunGoster(node, { cast: S.ep.cast, world: S.world, cond, fmt, set: node.set || S.ep.set || currentSet(), bitti: sonuc }); }
   catch (e) { console.warn('Mini oyun açılamadı:', e); sonuc('gec'); }
 }
 

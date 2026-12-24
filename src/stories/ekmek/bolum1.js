@@ -88,12 +88,11 @@ export const bolum1 = {
       ipucu: 'Çarşıda herkes birbirine bakar. Kimsenin bakmadığı yer, en çok iş yapanın gölgesidir.',
       oyun: { tur: 'ara', soru: 'Pijamayla çarşıdasın. Kimse görmeden fırına git: saklanacak yer bul.', gerek: 2, hak: 3,
         noktalar: [
-          { x: 30, y: 46, ad: 'Simitçi şemsiyesi', t: 'Simitçinin şemsiyesinin altı. Ördekler gölgede kalıyor. Simitçi bir şey demiyor. Simitçiler her şeyi görür, hiçbir şey demez.' },
-          { x: 72, y: 36, ad: 'Gazete bayii', t: 'Bayinin gazete standının arkası. Manşetlerin arasında kayboluyorsun. Bayi: “Abi, abla, gazete alacak mısın?” Almıyorsun. Saklanıyorsun.' },
-          { x: 54, y: 68, ad: 'Arka sokak', t: 'Fırının arka sokağı. Kimse yok. Bir tek sarı, iri bir köpek. Köpek sana bakıyor. Kimseye söylemeyecek gibi bakıyor.' },
-          { x: 16, y: 28, ad: 'Kartal heykeli', bos: true, t: 'Kartalın arkasına saklanıyorsun. Bütün çarşı kartala bakar. Yani sana.' },
-          { x: 86, y: 62, ad: 'Balıkçı tezgâhı', bos: true, t: 'Balıkçı hortumu sana çeviriyor. Yanlışlıkla. Herhalde yanlışlıkla. Bir ördeğin ıslandı.' },
-          { x: 40, y: 22, ad: 'Çay bahçesi', bos: true, t: 'İki emekli seni süzüyor. Biri öbürüne fısıldıyor. Öbürü başını sallıyor: “Gençler artık böyle.”' }],
+          { yer: 'araba', ad: 'Brandalı araba', t: 'Brandalı arabanın arkası. Ördekler gölgede kalıyor. Bir simitçi geçiyor, bir şey demiyor. Simitçiler her şeyi görür, hiçbir şey demez.' },
+          { yer: 'golge', ad: 'Duvarın gölgesi', t: 'Sokağın dibinde, binanın gölgesi. Lacivert pijama gölgede kayboluyor. Sarı ördekler biraz kaybolmuyor ama olsun.' },
+          { yer: 'pencere', ad: 'Karşı pencere', bos: true, t: 'Pencereden bir teyze bakıyor. Sana. Sonra pijamana. Sonra telefonuna. Bu iş grupta.' },
+          { yer: 'rogar', ad: 'Rögar kapağı', bos: true, t: 'Rögarın üstünde, sokağın tam ortasında duruyorsun. Saklanmanın tam tersi bu.' },
+          { yer: 'kaldirim', ad: 'Kaldırım', bos: true, t: 'İki emekli seni süzüyor. Biri öbürüne fısıldıyor. Öbürü başını sallıyor: “Gençler artık böyle.”' }],
         sonucMetni: { tamam: 'Gölgeden gölgeye, fırının kapısına vardın. Kimse görmedi. Bir köpek hariç. Bir de bir simitçi.', eksik: 'Bütün çarşı seni gördü. Bir martı bile gördü. Fırına yine de varıyorsun.' } },
       choices: [
         { t: 'Pijamayla çarşıdan görünmeden geçtin.', to: 'a4', sonuc: 'tamam', adim: 'e1_ekmek.gizli' },

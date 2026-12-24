@@ -120,7 +120,9 @@ for (const w of HEPSI) for (const ep of episodesOf(w).filter(playable)) {
     for (const r of adimBasvurulari(ep)) assert.ok(tanimli.includes(r.a), `${yer} ${r.yer}: adım '${r.a}' bu bölümün görevlerinde yok`);
     for (const [id, n] of Object.entries(ep.nodes)) {
       if (n.oyun) oyunSayi++;
-      assert.deepEqual(oyunDogrula(n, w, ep.cast, `${yer} ${id}`), []);
+      assert.deepEqual(oyunDogrula(n, w, ep.cast, `${yer} ${id}`, ep.set), []);
+      // ara noktaları mekân plakasındaki gerçek eşyalara oturur (yüzen ekran yüzdesi değil)
+      if (n.oyun && n.oyun.tur === 'ara') for (const p of n.oyun.noktalar) assert.ok(p.yer, `${yer} ${id}: ara noktası '${p.ad}' plakadaki bir eşyaya (yer) bağlı değil`);
       // görev bayraklarına bağlı koşullar tanımlı görevlere işaret etmeli
       for (const c of [...(n.route || []).map(r => r[0]), ...(n.lines || []).map(l => l[2]), ...(n.choices || []).map(c => !Array.isArray(c) && c.if)])
         if (c && /^!?gorev_/.test(c)) { const g = c.replace(/^!?gorev_/, ''); assert.ok([...tumGorevler].some(x => g === x || g.startsWith(x + '_')), `${yer} ${id}: koşul ${c} tanımsız göreve bağlı`); }
@@ -178,3 +180,23 @@ test('örnek içerik: en az üç hikâyede bölüm görevleri ve dört mini oyun
   assert.deepEqual([...turler].sort(), ['ara', 'kanit', 'sira', 'sohbet']);
   assert.ok(sureli >= 3, 'süreli karar: ' + sureli);
 });
+
+test('ara: plaka eşya kataloğu iki plakada da ekranın güvenli bölgesinde, mekânın plakası var', async () => {
+  const { PLAKA_YERLERI, noktaYeri, plakadanEkrana } = await import('../src/engine/plaka_yerleri.js');
+  const { readFileSync } = await import('node:fs');
+  const B = JSON.parse(readFileSync(new URL('../public/foto/plaka.json', import.meta.url)));
+  for (const [set, L] of Object.entries(PLAKA_YERLERI)) {
+    assert.ok(B[set + '/_'], set + ': mekânın plakası yok');
+    for (const [id, e] of Object.entries(L)) {
+      assert.ok(e.ad && e.ad.length <= 26, `${set}.${id}: ad`);
+      for (const yon of ['y', 'd']) { const [x, y] = e[yon]; assert.ok(x >= 5 && x <= 95 && y >= 14 && y <= 90, `${set}.${id} (${yon}): ${x},${y} güvenli bölgede değil`); }
+    }
+  }
+  assert.equal(noktaYeri('ofis', { yer: 'kolon' }).ad, 'Beton kolon');
+  assert.equal(noktaYeri('ofis', { yer: 'yok' }), null);
+  // plaka dikdörtgeninden ekrana: plaka 2x büyütülüp kaydırılmış; sınırın dışı kırpılır
+  const r = { left: -100, top: -50, width: 2000, height: 1000 }, s = { sol: 40, ust: 120, sag: 1240, alt: 760 };
+  assert.deepEqual(plakadanEkrana({ y: [50, 50], d: [0, 0] }, 'y', r, s), { x: 900, y: 450, kirpildi: false });
+  assert.equal(plakadanEkrana({ y: [1, 1], d: [0, 0] }, 'y', r, s).kirpildi, true);
+});
+

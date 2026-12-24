@@ -109,8 +109,8 @@ seçenek; yoksa `sonuc`u olmayan (genel) seçenek; yoksa ilk seçenek. **Her ola
 // ara: sahnede noktalara dokunarak ara. Sonuç: 'tamam' | 'eksik' (bakış hakkı bitti) | 'gec'
 g1ara: { set: 'ofis', lines: [[N, 'Saat beşe on var…']], ipucu: '…',
   oyun: { tur: 'ara', soru: 'Tuna Bey gelmeden masanı topla.', gerek: 3, hak: 5,     // hak: boş noktaya bakma hakkı (varsayılan gerek+2)
-    noktalar: [{ x: 22, y: 34, ad: 'Masa takvimi', t: 'Bulununca okunan cümle.' },
-               { x: 14, y: 66, ad: 'Bütçe', bos: true, t: 'Boş nokta: komik bir cümle.' }] },
+    noktalar: [{ yer: 'saksi', ad: 'Netra’nın saksısı', t: 'Bulununca okunan cümle.' },        // yer: plaka_yerleri.js
+               { yer: 'hali', ad: 'Halı', bos: true, t: 'Boş nokta: komik bir cümle.' }] },
   choices: [{ t: 'Masanı topladın.', to: 'g1ara2', sonuc: 'tamam', adim: 'm1_iz.masa' }, { t: 'Yarım topladın.', to: 'g1ara2' }] }
 // sohbet: telefonda canlı yazışma ("yazıyor…", oyuncu cevap seçer). Sonuç: son seçilen cevabın `sonuc`u, yoksa puan: 'iyi' | 'orta' | 'kotu' | 'gec'
 oyun: { tur: 'sohbet', kim: 'eda', soru: 'Eda özelden yazıyor.', akis: [
@@ -128,8 +128,14 @@ oyun: { tur: 'sira', soru: 'Olanları sırayla anlat.', hata: 3, kartlar: ['İlk
   sonuncusu) seçilir. Varsayılan seçenek “donup kalmak”, “bir şey dememek” gibi olsun ve koşulu olmasın. Oyuncu Ayarlar’dan süreli
   kararları kapatabilir; duraklatınca süre durur.
 - “Yalancıyı seç” gibi bir oyun için `kanit` kullan: eşyalar kişiler olur (`{ id: 'sarp', ad: 'Sarp', sonuc: 'dogru' }`).
-- Nokta konumları ekranın yüzdesidir (x 6-94, y 14-78); mekân plakasındaki eşyaya denk gelmez, ad etiketiyle görünür. Noktalar
-  birbirine çok yakın olmasın (test denetler). 5-7 nokta, 2-3’ü bulunacak; boş noktalar komik olsun.
+- **Noktalar mekân plakasındaki gerçek eşyalara oturur:** her noktaya `yer: 'kolon'` yaz; eşya kataloğu
+  `src/engine/plaka_yerleri.js` (mekân başına, yatay ve dikey plakada ayrı koordinat; o mekânın bütün ruh hâlleri aynı kamerayla
+  çizildiği için hepsinde geçerli). Ad ve metin o eşyaya uysun (“Kalorifer”, “Brandalı araba”); plakada olmayan bir eşyayı
+  (yazıcı, takvim) yazma, metni görünen bir eşyaya bağla (“Kaloriferin üstünde bir takvim…”). Katalogda yoksa plakaya bak
+  (`public/foto/plaka/<mekân>/varsayilan_y.webp` ve `_d.webp`), iki plakada da görünen eşyayı yüzde olarak ekle. Arama
+  sırasında karakterler sahneden çekilir; noktalar küçük parıltılardır, parmak/fare yaklaşınca büyür, ad bakıldıktan sonra
+  görünür. Eski biçim (`x`, `y` ekran yüzdesi) yalnızca plakasız görünüm için yedektir; test her ara noktasında `yer` ister.
+  Noktalar iki plakada da birbirine çok yakın olmasın (test denetler). 5-7 nokta, 2-3’ü bulunacak; boş noktalar komik olsun.
 - Bir bölümde 2-4 mini oyun yeter: bir arama, bir yazışma, bir kanıt/sıra, bir süreli karar. Oyunu hikâyenin zaten durduğu yere
   koy (bekleme, merdiven, telefon titredi). Var olan bir düğümü bölmen gerekirse satır metnini değiştirme (seslendirme kimliği
   metinden çıkar), yalnızca satırları yeni düğüme taşı; düğüm kimliklerini koru, `tepki` satır sıralarını kaydırma.

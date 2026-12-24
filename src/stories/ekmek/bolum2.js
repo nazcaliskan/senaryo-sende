@@ -229,12 +229,11 @@ export const bolum2 = {
       ipucu: 'Bir video bir yerden çekilir. O yere bakan, çekeni görür.',
       oyun: { tur: 'ara', soru: 'Dik video soldan, alçaktan çekilmiş. İskelenin soluna bak.', gerek: 2, hak: 3,
         noktalar: [
-          { x: 22, y: 58, ad: 'Bank', t: 'Alçak bir bank. Buradan bakınca kadraj tutuyor: sen, köpek, Doruk. Videodaki açı bu. Sabah bu bankta kim oturuyordu?' },
-          { x: 46, y: 34, ad: 'Çay ocağı', t: 'Çaycı: “Sabah sekizde burada sizin ekipten başka kimse yoktu. Bir de iki kedi.” Kediler telefon tutmaz.' },
-          { x: 70, y: 66, ad: 'Rıhtım babası', t: 'Paslı bir halat babası. Üstünde kablolu bir kulaklığın plastik ucu takılı kalmış, kopmuş. Kim kopardı bunu?' },
-          { x: 84, y: 30, ad: 'Simit büfesi', bos: true, t: 'Büfeden iskele görünmüyor. Büfeci de görmüyor, sadece simit görüyor.' },
-          { x: 12, y: 30, ad: 'Vapur turnikesi', bos: true, t: 'Turnikeden geçen herkes telefona bakıyor. Kimse kimseyi çekmiyor. Herkes kendini çekiyor.' },
-          { x: 58, y: 76, ad: 'Martılar', bos: true, t: 'Bir martı sana bakıyor. Martılar her şeyi görür. Ama ifade vermez.' }],
+          { yer: 'kova', ad: 'Beyaz kova', t: 'Kovanın yanına çömeliyorsun. Buradan, alçaktan bakınca kadraj tutuyor: sen, köpek, Doruk. Videodaki açı bu. Sabah burada kim vardı?' },
+          { yer: 'gise', ad: 'İskele gişesi', t: 'Gişedeki görevli: “Sabah sekizde burada sizin ekipten başka kimse yoktu. Bir de iki kedi.” Kediler telefon tutmaz.' },
+          { yer: 'tabure', ad: 'Tabure', t: 'Taburenin ayağına kablolu bir kulaklığın plastik ucu takılmış, kopmuş. Kim kopardı bunu?' },
+          { yer: 'fener', ad: 'Fener direği', bos: true, t: 'Fenerden bütün iskele görünüyor. Ama fener bir şey söylemez. Fenerler sadece yanar.' },
+          { yer: 'paspas', ad: 'İskele tahtaları', bos: true, t: 'Tahtalarda bir martı sana bakıyor. Martılar her şeyi görür. Ama ifade vermez.' }],
         sonucMetni: { tamam: 'Alçak bir bank, kimsenin olmadığı bir sabah, kopmuş bir kulaklık ucu. Bir şey birleşiyor ama henüz adı yok.', eksik: 'Berk çaylarla dönüyor. Açıya bakmayı bırakıyorsun. Berk de bir an bankaya bakıyor.' } },
       choices: [
         { t: 'Videonun açısını buldun: alçak bir bank.', to: 'g2berk', sonuc: 'tamam', adim: 'e2_dalga.aci' },

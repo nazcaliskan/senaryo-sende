@@ -102,17 +102,45 @@ body.soguk::before, body.soguk::after { height: 7vh; }
 .oy-kart b { font-size: 14px; color: var(--gold); } .oy-kart span { font-size: 15px; line-height: 1.45; }
 .oy-kart.bos b { color: var(--muted); }
 
-/* ara: noktalar sahnenin üstünde */
+/* ara: noktalar mekân plakasındaki gerçek eşyaların üstünde (src/engine/plaka_yerleri.js). Alan bütün ekranı kaplar
+   (plaka da öyle); üstte soru şeridi, altta bulunan eşyanın kartı. Karakterler arama boyunca sahneden çekilir. */
+body.ara-acik #foto .fkadro { opacity: 0; transition: opacity .6s ease; }
+#foto .fkadro { transition: opacity .6s ease; }
+#oyun.tur-ara::before { background: radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 40%, rgba(0,0,0,.42)); }
+#oyun.tur-ara .oy-ust { position: relative; z-index: 2; }
+#oyun.tur-ara .oy-govde { position: static; }
+#oyun.kucuk .oy-ust { align-items: center; padding: 5px 8px 5px 12px; cursor: pointer; }
+#oyun.kucuk .oy-baslik b, #oyun.kucuk .oy-ipucuT { display: none; }
+#oyun.kucuk .oy-sag button { min-height: 34px; }
 .oy-alan { position: relative; flex: 1; min-height: 240px; }
-.oy-nokta { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; min-height: 64px; padding: 4px; background: none; border: 0; animation: sade .4s ease calc(var(--i) * 70ms) backwards; }
-.oy-nokta .oy-halka { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); background: radial-gradient(circle, rgba(240,181,74,.55) 0 22%, rgba(240,181,74,.12) 24% 60%, transparent 62%);
-  box-shadow: 0 0 0 0 rgba(240,181,74,.5); animation: parilti 2.2s ease-in-out calc(var(--i) * .3s) infinite; }
-@keyframes parilti { 0%, 100% { box-shadow: 0 0 0 0 rgba(240,181,74,.45); } 50% { box-shadow: 0 0 0 10px rgba(240,181,74,0); } }
-.oy-nokta span { font-size: 12.5px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: rgba(10,9,14,.82); border: 1px solid rgba(255,255,255,.16); white-space: nowrap; text-shadow: none; }
-.oy-nokta.buldu .oy-halka { animation: none; background: var(--gold); border-color: var(--gold); }
-.oy-nokta.buldu span { background: var(--gold); color: #1a1405; border-color: var(--gold); }
-.oy-nokta.bos { opacity: .45; } .oy-nokta.bos .oy-halka { animation: none; border-style: dashed; background: none; }
-.oy-nokta:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 14px; }
+#oyun.tur-ara .oy-alan { position: fixed; inset: 0; z-index: 1; min-height: 0; pointer-events: none; }
+#oyun.tur-ara .oy-bilgi { position: fixed; z-index: 2; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom)); width: min(560px, calc(100vw - 24px)); pointer-events: none; }
+#oyun.tur-ara .oy-kart { pointer-events: auto; cursor: pointer; display: flex; margin: 0 auto; }
+/* nokta: 64px dokunma hedefi; görünen yalnızca küçük bir parıltı. --yak: parmak/fare yakınlığı (0..1) */
+.oy-nokta { --yak: 0; position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: grid; place-items: center; width: 64px; height: 64px; padding: 0; background: none; border: 0; border-radius: 50%; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.oy-nokta .oy-halka { position: relative; width: 14px; height: 14px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #fff 0 22%, rgba(255,236,190,.85) 34%, rgba(255,214,140,.25) 60%, transparent 72%);
+  opacity: calc(.72 + var(--yak) * .28); transform: scale(calc(1 + var(--yak) * 1.1)); transition: transform .18s ease-out, opacity .18s;
+  animation: piril 3.6s ease-in-out calc(var(--i) * -.83s) infinite; filter: drop-shadow(0 0 3px rgba(255,220,150,.9)); }
+/* yıldız ışıltısı: iki ince ışın, arada bir parlar */
+.oy-nokta .oy-halka::before, .oy-nokta .oy-halka::after { content: ''; position: absolute; left: 50%; top: 50%; width: 30px; height: 1.5px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,246,220,.95), transparent); transform: translate(-50%, -50%) scaleX(var(--isin, .2)); opacity: var(--isinO, .0); }
+.oy-nokta .oy-halka::after { transform: translate(-50%, -50%) rotate(90deg) scaleX(var(--isin, .2)); }
+.oy-nokta .oy-halka { --isin: calc(.35 + var(--yak) * .9); --isinO: calc(.15 + var(--yak) * .85); }
+@keyframes piril { 0%, 70%, 100% { filter: drop-shadow(0 0 2px rgba(255,220,150,.6)); } 80% { filter: drop-shadow(0 0 9px rgba(255,236,190,1)); transform: scale(calc(1.35 + var(--yak) * 1.1)); } }
+.oy-nokta:hover .oy-halka, .oy-nokta:focus-visible .oy-halka { --yak: 1; }
+.oy-nokta .oy-ad { --tx: -50%; position: absolute; top: calc(50% + 14px); left: 50%; transform: translateX(var(--tx)) translateY(-4px); opacity: 0; pointer-events: none;
+  font-size: 12.5px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: rgba(10,9,14,.84); border: 1px solid rgba(255,255,255,.16); white-space: nowrap; text-shadow: none; transition: opacity .3s, transform .3s; }
+.oy-nokta.buldu .oy-ad, .oy-nokta.bos .oy-ad { opacity: 1; transform: translateX(var(--tx)); }
+/* ekran kenarındaki noktanın adı içeri doğru açılır */
+.oy-nokta.k-sag .oy-ad { --tx: calc(-100% + 24px); } .oy-nokta.k-sol .oy-ad { --tx: -24px; }
+.oy-nokta.buldu .oy-halka { animation: none; width: 22px; height: 22px; opacity: 1; transform: none; background: radial-gradient(circle, #fff 0 18%, var(--gold) 22% 58%, rgba(240,181,74,.0) 62%); filter: drop-shadow(0 0 6px rgba(240,181,74,.9)); }
+.oy-nokta.buldu .oy-halka::before, .oy-nokta.buldu .oy-halka::after { opacity: 0; }
+.oy-nokta.buldu .oy-ad { background: var(--gold); color: #1a1405; border-color: var(--gold); }
+.oy-nokta.bos .oy-halka { animation: none; opacity: .5; transform: none; background: none; border: 1.5px dashed rgba(255,255,255,.6); width: 14px; height: 14px; filter: none; }
+.oy-nokta.bos .oy-halka::before, .oy-nokta.bos .oy-halka::after { opacity: 0; }
+.oy-nokta.bos .oy-ad { opacity: .75; }
+.oy-nokta:focus-visible { outline: 2px solid var(--gold); outline-offset: -8px; }
 
 /* sohbet: telefon */
 .oy-tel { flex: 1; min-height: 0; width: min(420px, 100%); margin: 0 auto; display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; background: #0b141a; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 20px 60px rgba(0,0,0,.6); font-family: var(--font-ui); }
@@ -162,7 +190,7 @@ body.soguk::before, body.soguk::after { height: 7vh; }
 
 @media (max-width: 520px) {
   .oy-baslik b { font-size: 15.5px; } .oy-sag { max-width: 40%; } .oy-sag button { padding: 6px 11px; }
-  .oy-nokta span { font-size: 11.5px; padding: 3px 7px; } .oy-nokta { min-width: 56px; }
+  .oy-nokta .oy-ad { font-size: 11.5px; padding: 3px 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .oy-nokta .oy-halka, #gorevHud.nabiz, .oy-yaziyor i { animation: none; }

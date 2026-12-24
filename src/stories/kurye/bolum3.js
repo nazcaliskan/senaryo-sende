@@ -57,12 +57,11 @@ export const bolum3 = {
       ipucu: 'Bir şirket kimi izlediğini duvara yazmaz. Tahtaya yazar, yazıcıda unutur, takvime not eder.',
       oyun: { tur: 'ara', soru: 'Burak gelmeden odaya bak. Kapıda seni ne kadar tanıyor?', gerek: 2, hak: 3,
         noktalar: [
-          { x: 30, y: 30, ad: 'Beyaz tahta', t: 'Yarım silinmiş bir liste: “Bu hafta: Dayanışma grubu, 11 aktif. Lider: C.D.” Altı iki kere çizilmiş.' },
-          { x: 74, y: 44, ad: 'Yazıcı', t: 'Tepside bir çıktı: “Kabul oranı yüzde doksanın altı: 41 kurye. Kaptan Kurye adayları.” Listede senin adın da var. Yanında soru işareti.' },
-          { x: 52, y: 62, ad: 'Masa takvimi', t: 'Cuma kutusuna yeşil kalemle: “Kaptan Kurye lansmanı. Basın.” Cuma, bir şeyin son günü gibi duruyor.' },
-          { x: 14, y: 56, ad: 'Duvar yazısı', bos: true, t: '“Biz bir aileyiz.” Harfler yapışkan. “Aileyiz”in y’si hafifçe düşmüş. Kimse yapıştırmamış.' },
-          { x: 86, y: 70, ad: 'Mini buzdolabı', bos: true, t: 'Yulaf sütü. Kutunun üstünde kâğıt: “Burak’ın, dokunmayın.” Aile ama süt ayrı.' },
-          { x: 40, y: 78, ad: 'Kapıcık peluşu', bos: true, t: 'Turuncu, kanatlı, gülümseyen bir peluş. Kanadının birinin dikişi atmış. Kapıcık da yoruluyor.' }],
+          { yer: 'cam_oda', ad: 'Camlı oda', t: 'Camın ardındaki tahtada yarım silinmiş bir liste: “Bu hafta: Dayanışma grubu, 11 aktif. Lider: C.D.” Altı iki kere çizilmiş.' },
+          { yer: 'pencere', ad: 'Pencere pervazı', t: 'Pervazda bir çıktı: “Kabul oranı yüzde doksanın altı: 41 kurye. Kaptan Kurye adayları.” Listede senin adın da var.' },
+          { yer: 'saksi', ad: 'Saksı', t: 'Saksıya iliştirilmiş bir kart: “Cuma: Kaptan Kurye lansmanı. Basın.” Cuma, bir şeyin son günü gibi duruyor.' },
+          { yer: 'kolon', ad: 'Beton kolon', bos: true, t: '“Biz bir aileyiz.” Harfler yapışkan. “Aileyiz”in y’si hafifçe düşmüş. Kimse yapıştırmamış.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda turuncu, kanatlı bir peluş. Kapıcık. Kanadının dikişi atmış. Kapıcık da yoruluyor.' }],
         sonucMetni: { tamam: 'Kapıda seni bir nokta olarak görmüyor. Seni bir liste olarak görüyor. Bu daha da kötü.', eksik: 'Kapı açılıyor. Burak giriyor, elinde iki bardak. Bakacak vaktin bitti.' } },
       choices: [
         { t: 'Toplantı odasında gözünü dört açtın.', to: 'c0b', sonuc: 'tamam', adim: 'k3_not.ofis' },

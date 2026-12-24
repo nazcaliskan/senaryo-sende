@@ -72,12 +72,12 @@ export const bolum3 = {
       ipucu: 'Kırk beş yıllık bir bodrumda her şeyin bir yeri var. En kıymetlisi en yükseğe konur.',
       oyun: { tur: 'ara', soru: 'Hamdi Usta ekşi mayayla eleği istiyor. Bodrumda bul.', gerek: 2, hak: 3,
         noktalar: [
-          { x: 24, y: 26, ad: 'Üst raf', t: 'En üst rafta bir cam kavanoz. Kırk beş yıllık ekşi maya. Etiketinde silik bir el yazısı: “Dokunma. Saniye.”' },
-          { x: 72, y: 50, ad: 'Çivi', t: 'Duvardaki çivide bir elek. Kenarı tel tel tamir edilmiş. Kırk beş yıl elemiş, hâlâ eliyor.' },
-          { x: 48, y: 40, ad: 'Eski fotoğraf', t: 'Solmuş bir fotoğraf: genç Hamdi Usta, yanında başörtülü bir kadın, fırının kapısında. Arkasında: “Saniye’yle, 1979.”' },
-          { x: 16, y: 64, ad: 'Hamur makinesi', bos: true, t: 'Dönüyor, öksürüyor. “Made in Italy 1981.” Sana bir şey demiyor. Hamdi Usta’ya da demez.' },
-          { x: 86, y: 70, ad: 'Kürekler', bos: true, t: 'Uzun, ağır kürekler. Birine dokunuyorsun. Hamdi Usta arkandan: “O benim.” Hepsi onun.' },
-          { x: 50, y: 74, ad: 'Fırının ağzı', bos: true, t: 'Sıcaklık yüzüne çarpıyor. Kaşların yanacak gibi. Geri çekiliyorsun. Hamdi Usta gülüyor, ilk defa.' }],
+          { yer: 'sol_raf', ad: 'Üst raf', t: 'Rafın en üstünde bir cam kavanoz. Kırk beş yıllık ekşi maya. Etiketinde silik bir el yazısı: “Dokunma. Saniye.”' },
+          { yer: 'kemer_yani', ad: 'Duvardaki çivi', t: 'Kemerin yanındaki çivide bir elek. Kenarı tel tel tamir edilmiş. Kırk beş yıl elemiş, hâlâ eliyor.' },
+          { yer: 'mum', ad: 'Mumun yanı', t: 'Mumun yanında solmuş bir fotoğraf: genç Hamdi Usta, yanında başörtülü bir kadın. Arkasında: “Saniye’yle, 1979.”' },
+          { yer: 'sandik', ad: 'Sandık', bos: true, t: 'Sandıkta eski bir hamur makinesinin parçası. “Made in Italy 1981.” Sana bir şey demiyor. Hamdi Usta’ya da demez.' },
+          { yer: 'sag_raf', ad: 'Sağ raf', bos: true, t: 'Uzun, ağır kürekler. Birine dokunuyorsun. Hamdi Usta arkandan: “O benim.” Hepsi onun.' },
+          { yer: 'zemin', ad: 'Taş zemin', bos: true, t: 'Taşlar sıcak. Fırın tam üstünde. Kaşların yanacak gibi. Hamdi Usta gülüyor, ilk defa.' }],
         sonucMetni: { tamam: 'Hamdi Usta kavanozu iki eliyle alıyor. Etikete bakmıyor. Bakmasına gerek yok.', eksik: 'Hamdi Usta kendisi alıyor. “Bulamazsan bulmamışsındır” diyor. Kızmıyor. Not alıyor.' } },
       choices: [
         { t: 'Usta’nın mayasını ve eleğini buldun.', to: 'c2c', sonuc: 'tamam', adim: 'e3_firin.maya' },

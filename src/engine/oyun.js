@@ -7,13 +7,15 @@
 // Eşleşme: sonucu içeren seçenek; yoksa `sonuc`u olmayan seçenek (genel); yoksa görünen ilk seçenek. Oyun asla kilitlenmez.
 //
 // Türler:
-//   ara     sahnede dokunarak ara: noktalar: [{ x, y (yüzde), ad, t, bos? }], gerek?, hak? -> 'tamam' | 'eksik' | 'gec'
+//   ara     sahnede dokunarak ara: noktalar: [{ yer (plakadaki eşya, src/engine/plaka_yerleri.js) | x, y (ekran yüzdesi), ad, t, bos? }], gerek?, hak?
+//           -> 'tamam' | 'eksik' | 'gec'
 //   sohbet  telefonda canlı yazışma: kim, baslik?, grup?, akis: [[kim, metin, koşul?], ['ben', metin], { secenek: [{ t, y?, if?, cevap?: [[kim, metin]], sonuc? }] }]
 //           -> son seçilen seçeneğin sonucu, yoksa puan: 'iyi' (>0) | 'orta' (0) | 'kotu' (<0) | 'gec'
 //   kanit   eşya/delil göster: kim?, esyalar: [{ id, ad?, t?, delil?, if?, sonuc? }], dogru?: 'id' | [...] -> eşyanın sonucu ('dogru' | 'yanlis' ya da yazarın) | 'gec'
 //   sira    olayları sırala: kartlar: ['ilk', 'ikinci', ...] (doğru sıra), hata?: 3 -> 'dogru' | 'yanlis' | 'gec'
 // Süreli karar (oyun değil, karar ekranı): düğümde sure: 8 (sn); süre dolunca `varsayilan: true` seçenek (yoksa sonuncusu) seçilir.
 import { ozet } from './yonetmen.js';
+import { noktaYeri } from './plaka_yerleri.js';
 
 export const TURLER = ['ara', 'sohbet', 'kanit', 'sira'];
 export const TUR_ADI = { ara: 'Ara', sohbet: 'Mesajlaş', kanit: 'Göster', sira: 'Sırala' };
@@ -116,7 +118,7 @@ export const siraTamam = (st, n) => st.dizilen.length >= n;
 // ---------------------------------------------------------------- doğrulama
 
 // Düğümdeki oyunun ve süreli kararın doğrulaması. w: hikâye, cast: bölüm kadrosu. Dönen: hata listesi.
-export function oyunDogrula(n, w, cast, yer = '') {
+export function oyunDogrula(n, w, cast, yer = '', bolumSet = '') {
   const err = [], o = n.oyun, kis = (s, m) => typeof s === 'string' && s.trim().length > 0 && s.length <= m;
   if (n.sure !== undefined) {
     if (!(typeof n.sure === 'number' && n.sure >= 4 && n.sure <= 30)) err.push(yer + ': sure 4-30 sn olmalı');
@@ -136,14 +138,22 @@ export function oyunDogrula(n, w, cast, yer = '') {
     err.push(yer + ': "' + r + '" sonucunu karşılayan koşulsuz seçenek yok (kilitlenebilir)');
   const kadro = k => k === 'ben' || (cast && cast[k]);
   if (o.tur === 'ara') {
-    const P = o.noktalar || [];
+    const P = o.noktalar || [], set = n.set || bolumSet || (w && w.set) || '';
     if (P.length < 2 || P.length > 9) err.push(yer + ': ara 2-9 nokta ister');
     for (const p of P) {
-      if (!(p.x >= 6 && p.x <= 94 && p.y >= 14 && p.y <= 78)) err.push(yer + ': nokta ekranın güvenli alanında değil (x 6-94, y 14-78): ' + p.ad);
+      // yer: mekân plakasındaki gerçek eşya (src/engine/plaka_yerleri.js); yoksa ekran yüzdesi x, y (eski biçim)
+      if (p.yer !== undefined) { if (!noktaYeri(set, p)) err.push(yer + ': nokta yeri ' + JSON.stringify(p.yer) + ' "' + set + '" plakasında tanımlı değil: ' + p.ad); }
+      else if (!(p.x >= 6 && p.x <= 94 && p.y >= 14 && p.y <= 78)) err.push(yer + ': nokta ekranın güvenli alanında değil (x 6-94, y 14-78): ' + p.ad);
       if (!kis(p.ad, 26)) err.push(yer + ': nokta adı 1-26 karakter: ' + p.ad);
       if (!kis(p.t, 160)) err.push(yer + ': nokta metni 1-160 karakter: ' + p.ad);
     }
-    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) if (Math.abs(P[i].x - P[j].x) < 14 && Math.abs(P[i].y - P[j].y) < 9) err.push(yer + ': noktalar üst üste: ' + P[i].ad + ' / ' + P[j].ad);
+    // üst üste binme: plaka yeri olanlar iki plakada da (yatay ve dikey), olmayanlar ekran yüzdesinde
+    const konum = (p, yon) => { const Y = noktaYeri(set, p); return Y ? Y[yon] : [p.x, p.y]; };
+    for (const yon of ['y', 'd']) for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+      if (yon === 'd' && !P[i].yer && !P[j].yer) continue;   // ekran yüzdesi: bir kez denetlenir
+      const a = konum(P[i], yon), b = konum(P[j], yon);
+      if (a && b && Math.abs(a[0] - b[0]) < 14 && Math.abs(a[1] - b[1]) < 9) err.push(yer + ': noktalar üst üste' + (P[i].yer ? ' (' + (yon === 'y' ? 'yatay' : 'dikey') + ' plaka)' : '') + ': ' + P[i].ad + ' / ' + P[j].ad);
+    }
     if (!P.some(p => !p.bos)) err.push(yer + ': bulunacak nokta yok');
     if (o.hak !== undefined && o.hak < araGerek(o)) err.push(yer + ': hak, gerekten az olamaz');
   }
