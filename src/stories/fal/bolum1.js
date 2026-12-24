@@ -34,9 +34,102 @@ export const cast = {
   hoca: { ad: 'Nurhan Hoca', renk: 0x6b6f5a, sac: 0x4a3a2a, ek: ['ceket', 'topuz'] }
 };
 
+// GÖREVLER VE MİNİ OYUNLAR: f1soguk soğuk açılış (akşamüstü çınarın altında, söylenemeyen kelime) -> a1
+//   a2 -> f1ara Ece gelmeden anneannenin hediyesini incele (ara; oda plakası) -> a3
+//   a6 -> f1mesaj gece Ece yazıyor (sohbet) -> a6b · a8b -> f1kaan sınavdan önce kapıda Kaan (uzun konuşma) -> f1kaan2 -> a9
+//   a10 süreli karar (varsayılan: arka sıradan işaret). Yeni bayraklar (sonraki bölümler kullanmaz): f1_kaan_hayir / f1_kaan_tamam / f1_kaan_sir
 export const bolum1 = {
-  start: 'a1',
+  start: 'f1soguk',
+  gorevler: [
+    { id: 'f1_cezve', ad: 'Bakır cezvenin ilk günü', alt: 'On altı yaşındasın. Elinde bir cezve, bir fincan, bir dilek. Bir de anneannenin söylemediği bir bedel.',
+      adimlar: [{ id: 'harf', ad: 'Cezvenin sırrına bak' }, { id: 'oda', ad: 'Hediyeyi incele' }, { id: 'dilek', ad: 'Dileğini kelimesi kelimesine kur' },
+        { id: 'ece', ad: 'Gece Ece’yle yazış' }, { id: 'secme', ad: 'Seçmede Ece’nin yanında ol' }], gerek: 3,
+      odul: { guven: { anne: +1 }, not: 'Anneannen sana daha çok güveniyor · ipucu: her dilek bir kelime alır. Bugün en çok hangisini söylediğine dikkat et.' } }],
   nodes: {
+    f1soguk: { set: 'bahce', mood: 'gece', soguk: true, lines: [
+      [N, 'Akşamüstü. Bir okul bahçesi, bir çınar, bir bank. Biri senden bir şey istiyor.'],
+      [N, 'Cevap çok kolay. İki hece. Ağzını açıyorsun.'],
+      [N, 'Kelime gelmiyor. Dilinin ucunda bile değil. Hiç olmamış gibi.'],
+      [N, 'Yirmi saat önce on altı yaşına girdin. Ve anneannen sana bir cezve verdi.']],
+      next: 'a1' },
+
+    // Mini oyun (ara): Ece gelmeden anneannenin hediyesi.
+    f1ara: { set: 'oda', mood: 'normal', lines: [
+      [N, 'Ece merdivenleri hep yavaş çıkar: üç kat, iki dakika. Kese masada. Elini bu sefer çekmiyorsun.']],
+      ipucu: 'Anneannen hiçbir şeyi anlatmaz, bırakır. Bıraktıklarına bak.',
+      oyun: { tur: 'ara', soru: 'Anneannenin hediyesi sana ne anlatıyor?', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'cezve', ad: 'Bakır cezve', t: 'Cezvenin içinde, dipte, ince bir telve halkası. Bu cezve en son çok uzun zaman önce kullanılmış. Ve hiç yıkanmamış.' },
+          { yer: 'sehpa', ad: 'Sehpa', t: 'Sehpada kadife kese. İçinde mineli bir fincan, yanında fincan biçiminde boş bir yuva. İkinci fincan nerede?' },
+          { yer: 'pencere', ad: 'Pencere', t: 'Camın buğusunda içeriden çizilmiş küçük bir fincan. Anneannen sabah buradaydı. Bir şey bekliyormuş gibi.' },
+          { yer: 'pervaz', ad: 'Pencere pervazı', bos: true, t: 'Pervazda babandan bir kart. “Hafta sonu kutlarız.” Geçen yıl da öyle yazmıştı.' },
+          { yer: 'perde', ad: 'Mor perde', bos: true, t: 'Perdenin arkasında matematik notların. Sınav yarın dokuzda. Notlar sana bakıyor, sen onlara bakmıyorsun.' },
+          { yer: 'hali', ad: 'Yuvarlak halı', bos: true, t: 'Halıda bir saç tokası. Ece’nin. Her gelişinde bir tane bırakır, hiç geri almaz.' }],
+        sonucMetni: { tamam: 'Yıkanmamış bir cezve, eksik bir fincan, camda bir çizim. Bu hediye yarım. Öbür yarısı bir yerde.', eksik: 'Kapı tıklıyor. İki kısa, bir uzun. Ece geldi.' } },
+      choices: [
+        { t: 'Hediyeyi inceledin.', to: 'a3', sonuc: 'tamam', adim: 'f1_cezve.oda' },
+        { t: 'Keseye şöyle bir baktın.', to: 'a3' }] },
+
+    // Mini oyun (sohbet): gece Ece yazıyor.
+    f1mesaj: { set: 'oda', mood: 'gece', lines: [
+      [N, 'Tam uyuyacakken telefon titriyor. Ece. Saat bir. Ece bu saatte ya ağlar ya şarkı söyler.']],
+      ipucu: 'Ece yarın sahneye çıkacak ve korkuyor. Ne yazdığın, yarın sahnede onun yanında kimin duracağını değiştirir.',
+      oyun: { tur: 'sohbet', kim: 'ece', soru: 'Gece Ece yazıyor.', akis: [
+        ['ece', 'uyudun mu'],
+        ['ece', 'yarın seçme var. nakaratın yüksek yerinde sesim çatlarsa ölürüm'],
+        { secenek: [
+          { t: 'Çatlamaz. Çatlarsa ben de çatlarım, düet olur.', y: 1, cevap: [['ece', 'hahaha'], ['ece', 'çatlak düet. gösterinin yıldızları']] },
+          { t: 'Uyu Ece, sabah konuşuruz.', y: 0, cevap: [['ece', 'uyuyamıyorum ki'], ['ece', 'kafamda o nakarat dönüyor']] },
+          { t: 'Çatlarsa ne olur ki?', y: -1, cevap: [['ece', 'ölürüm dedim ya'], ['ece', 'dinlemiyorsun beni']] }] },
+        ['ece', 'taşındığımı nasıl bildin hala anlamadım. neyse. kimseye söyleme', 'tasinma_acik'],
+        ['ece', 'bir şey söyleyecektim bugün. söyleyemedim. sonra', '!tasinma_acik'],
+        ['ece', 'bir de şu bizim işaret. iki kısa bir uzun. yarın unutma'],
+        { secenek: [
+          { t: 'Unutmam. Arka sıradan yaparım.', y: 1, cevap: [['ece', 'tamam. o zaman korkmam'], ['ece', 'biraz korkarım ama']] },
+          { t: 'Ben sahneye çıkarım yanına.', y: 1, cevap: [['ece', 'sen mi? sahneye mi?'], ['ece', 'tamam. delisin ama tamam']] },
+          { t: 'Bakarız.', y: -1, cevap: [['ece', 'bakarız ne demek']] }] },
+        ['ece', 'iyi geceler. on altı yaşındasın artık. yaşlandın'],
+        { secenek: [
+          { t: 'İyi geceler, çatlak ses.', y: 1, cevap: [['ece', 'iyi geceler, yaşlı']] },
+          { t: 'İyi geceler.', y: 0 }] }],
+      sonucMetni: { iyi: 'Ece son bir mesaj atıyor: bir kek resmi, üstünde tek mum. Sonra yeşil nokta sönüyor.', orta: 'Ece “görüldü” oluyor. Cevap gelmiyor.', kotu: 'Ece çevrimdışı. Telefonu yastığın altına sokuyorsun.' } },
+      choices: [
+        { t: 'Ece’yle yazıştın.', to: 'a6b', sonuc: 'iyi', adim: 'f1_cezve.ece' },
+        { t: 'Telefonu yastığın altına koydun.', to: 'a6b' }] },
+
+    // Uzun, karşılıklı konuşma: sınavdan önce kapıda Kaan.
+    f1kaan: { set: 'bahce', mood: 'normal', on: ['kaan'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Merak ettim.', y: 1, cevap: 'Biliyordum. Herkes eder. Kimse sormaz.' }, { t: '(omuz silk)', y: 0 }, { t: 'Etmedim.', y: -1, ifade: 'saskin', cevap: 'Ettin. Gözün kulaklıkta.' }] },
+      { satir: 9, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Belki iyi bir kelimedir.' }, { t: '(gülümse)', y: 0 }, { t: 'Saçma bu.', y: -1, cevap: 'Belki. Belki değil.' }] }],
+      lines: [
+      [N, 'Konferans salonunun kapısında kuyruk. Kaan duvara yaslanmış, tek kulaklığı takılı, bileğindeki boncuğu parmaklarının arasında çeviriyor.'],
+      ['kaan', 'Matematikten korkuyor musun? Ben korkuyorum. Rakamlar bana hiç yalan söylemedi ama hep bir şey sakladı.'],
+      [N, '“Sabah dokuzda felsefe mi yapıyoruz?” diyorsun.'],
+      ['kaan', 'Felsefe öğleden sonra. Sabah sadece korku. Kulaklıkta ne var, merak ettin. Biliyorum.'],
+      [N, 'Kulaklığı çıkarıp sana uzatıyor. İçinden eski bir radyo şarkısı geliyor. Anneannenin radyosundaki nakarat.'],
+      ['kaan', 'Babaannemin. Her sabah açar. Bu şarkıyı bilen bir tek o kaldı sanıyordum.'],
+      [N, 'Boncuk saat yönünde dönmeye başlıyor. Hızlı.'],
+      ['kaan', 'Bir şey soracağım. Garip bir soru. Bugün en çok hangi kelimeyi söyledin?'],
+      [N, '“Ne alaka?” diyorsun. Kaan gülümsüyor ama boncuk durmuyor.'],
+      ['kaan', 'Hiç. Merak. Bazıları hep “tamam” der. Bazıları “hayır.” Ben “belki” derim. Belki.'],
+      [N, 'Kapı açılıyor. Nurhan Hoca başını uzatıp kâğıtlarını sallıyor: “Konuşan sınava girmez.”'],
+      ['kaan', 'Söyle hadi. Bir kelime. Kimse duymadan.']],
+      ipucu: 'Kaan sıradan bir soru sormuyor. Kelimelerin bu hafta ne kadar değerli olduğunu belki o senden iyi biliyor.',
+      choices: [
+        { t: '“Hayır. Bugün herkese hayır dedim.”', to: 'f1kaan2', set: 'f1_kaan_hayir' },
+        { t: '“Tamam. Ben hep tamam derim.”', to: 'f1kaan2', set: 'f1_kaan_tamam' },
+        { t: '“Söylemem. Kelimelerim bende kalsın.”', to: 'f1kaan2', set: 'f1_kaan_sir', guven: { anne: +1 } }] },
+
+    f1kaan2: { set: 'bahce', mood: 'normal', on: ['kaan'], lines: [
+      [N, 'Kaan’ın boncuğu bir an duruyor. Sonra ters yöne dönmeye başlıyor.', 'f1_kaan_hayir'],
+      ['kaan', 'Hayır mı? Hm. İyi kelime. Bu hafta onu cebinde sakla.', 'f1_kaan_hayir'],
+      ['kaan', 'Tamam mı? Emin misin? Bence bugün başka bir kelimeyi çok söyledin. Neyse.', 'f1_kaan_tamam'],
+      [N, 'Kaan defterini açacak gibi oluyor, sonra kapatıyor. Kapağında bir kahve lekesi.', 'f1_kaan_tamam'],
+      ['kaan', 'Akıllısın. Babaannem de öyle der: kelimeni cebinde taşı, ağzında değil.', 'f1_kaan_sir'],
+      [N, 'Kaan kulaklığını geri takıyor ve sana el sallayıp salona giriyor. Boncuğu durmuş.', 'f1_kaan_sir'],
+      [N, 'Kuyruk ilerliyor. Kapıdan girerken Kaan’ın kulaklığından o nakaratın son notası taşıyor.']],
+      next: 'a9' },
+
     a1: { set: 'oda', bolum: 'Bölüm 1 · Bakır Cezve', on: ['anne'], lines: [
       [N, 'Gece yarısını bir geçiyor ve resmen on altı yaşındasın. Kapının eşiğinde anneannen, elinde kadife bir kese. Bu saatte? Ne alaka?'],
       [N, 'Olay şu: yokuşun başındaki evde annen, anneannen ve sen yaşıyorsunuz. Anneannen mor hırkasıyla, gecelik topuzuyla, ışığı bile yakmadan odana girmiş.'],
@@ -55,7 +148,7 @@ export const bolum1 = {
       choices: [
         { t: 'Üçüncüsünü sor: “Bunun bir bedeli var, değil mi?”', to: 'a1b', set: 'bedeli_sordu', guven: { anne: +1 } },
         { t: 'Gül: “Anneanne, bu bir cezve. İçinde kahve pişiyor, o kadar.”', to: 'a1b', set: 'inanmadi', guven: { anne: -1 }, toast: 'Anneannen gözlüğünü geri taktı.' },
-        { t: 'Hiçbir şey sorma, cezvenin sapını lambanın ışığına tut', to: 'a1b', set: 'harfleri_gordu', delil: 'harfler' }] },
+        { t: 'Hiçbir şey sorma, cezvenin sapını lambanın ışığına tut', to: 'a1b', set: 'harfleri_gordu', adim: 'f1_cezve.harf', delil: 'harfler' }] },
 
     a1b: { set: 'oda', on: ['anne'], lines: [
       [N, 'Anneannen bir süre sana bakıyor, sonra dizleri gıcırdayarak kapının pervazına yaslanıyor.', 'bedeli_sordu'],
@@ -78,7 +171,7 @@ export const bolum1 = {
       [N, 'Zil iki kısa bir uzun: Ece. En yakın arkadaşın. İlkokulda uydurduğunuz şifre, hâlâ aynı. Bankalar bile bu kadar sadık değil.'],
       [N, 'Bugün okulda kafan hep oradaydı. Biyoloji hocası iki soru sordu, iki kere boş baktın. Defterin kenarına bir fincan çizmişsin, silmedin.'],
       [N, 'Keseyi çekmeceye mi koysan, masada mı bıraksan? Masada bırakıyorsun. Kararı sen mi verdin kese mi, emin değilsin.']],
-      next: 'a3' },
+      next: 'f1ara' },
 
     a3: { set: 'oda', on: ['ece'], lines: [
       [N, 'Ece elinde tek mumlu bir kekle giriyor. Eli o kadar titriyor ki mumu ancak üçüncü denemede yakıyor. Doğum günü değil, itfaiye tatbikatı.'],
@@ -111,7 +204,7 @@ export const bolum1 = {
       choices: [
         { t: 'Fincana fısılda: “Yarınki sınavın bütün cevaplarını bileyim”', to: 'a5s', set: 'dilek_sinav' },
         { t: 'Fincana fısılda: “Ece’nin sesi dünyanın en güzel sesi olsun”', to: 'a5h', set: 'dilek_ses', guven: { ece: +1 } },
-        { t: 'Kelimeleri tart: “Yarın dokuzdaki sınavda, kendi kâğıdımdaki soruların cevabını bileyim. Başka hiçbir şeyi değil.”', to: 'a5d', set: 'dilek_dikkatli', guven: { anne: +1 } }] },
+        { t: 'Kelimeleri tart: “Yarın dokuzdaki sınavda, kendi kâğıdımdaki soruların cevabını bileyim. Başka hiçbir şeyi değil.”', to: 'a5d', set: 'dilek_dikkatli', adim: 'f1_cezve.dilek', guven: { anne: +1 } }] },
 
     a5s: { set: 'oda', mood: 'sihir', on: ['ece'], lines: [
       [N, 'Fincan ısınıyor ve kafanın içinde bir kapı açılıyor. İçeri cevaplar doluşuyor. Ama yalnızca matematik değil, bütün cevaplar.'],
@@ -184,7 +277,7 @@ export const bolum1 = {
       [N, 'Ve kenarda minicik iki harf duruyor: biri senin adının baş harfi, öteki tanımadığın bir K.'],
       [N, 'Annen kapıyı aralıyor: “Uyumadın mı hâlâ? Sabah sınavın yok mu?” Cevap vermek için ağzını açıyorsun ama boğazına bir şey takılıyor ve öksürüyorsun. Annen kapıyı kapatıyor.'],
       [N, 'Ne diyecektin? Hatırlamıyorsun. Işığı söndürüyorsun. Tavanda sokak lambasının yansıması bir fincan ağzı gibi yuvarlak, bekliyor.']],
-      next: 'a6b' },
+      next: 'f1mesaj' },
 
     a6b: { set: 'oda', bolum: 'Sabah · Kahvaltı', on: ['anne'], lines: [
       [N, 'Sabah yedi, çaydanlık fokurduyor. Anneannen zeytin yiyip çekirdekleri tabağın kenarına diziyor. Hep dokuz tane. Neden dokuz, hiç söylemedi.'],
@@ -273,7 +366,7 @@ export const bolum1 = {
       [N, 'Kaan kuzenini anlatırken bir kez bile gülümsemiyor. Boncuğu çevirmeyi bırakmış, elini cebine sokup orada tutuyor.', 'kuzen_ogrendi'],
       [N, 'Defne’nin kalktığı yerde, bankın altında kahve lekeli, buruşturulmuş bir peçete duruyor. Lekenin şekli bir fincan ağzı gibi yuvarlak ve ortasında bir harf var: senin adının baş harfi.'],
       [N, 'Zil ikinci kez çalıyor: matematik, konferans salonunda, bütün şubeler birlikte. Nurhan Hoca sınavlarını hep orada yaptırır, “Kimse kimsenin kâğıdını göremesin diye.”']],
-      next: 'a9' },
+      next: 'f1kaan' },
 
     a9: { set: 'gazino', bolum: 'Konferans salonu · Matematik', mood: 'gergin', on: ['hoca', 'kaan'], lines: [
       [N, 'Konferans salonunda sahnenin kırmızı perdesi kapalı ve önüne aralarında boşluk bırakılmış sıralar dizilmiş. Tavandaki lambalardan biri cızırdıyor, sanki o da sınava girmiş ve heyecanlı.'],
@@ -338,10 +431,11 @@ export const bolum1 = {
       [N, 'Ece’nin sesi yalnızca şarkıda büyüyor. Altın, sıcak, kusursuz. Anneannenin koyduğu kapak yerinde ve Ece’nin yüzünde kendi şaşkınlığı var.', 'anne_ayar'],
       [N, 'Ece’nin sesi titriyor. İlk kıtayı geçip nakarata yaklaşıyor ve yüksek yere geldiğinde gözlerini kapatıp nefesini tutuyor.', '!dilek_ses'],
       [N, 'Ece nakaratın başında, mikrofonun önünde duruyor. Gözleri salonun ortasında seni arıyor. Defne en ön sırada bacak bacak üstüne atmış, bekliyor.']],
+      sure: 10,
       ipucu: 'Ece’nin yanında durmak da, yanından ayrılmak da bir şey söyler. Kaan’ın peşine düşersen bir cevaba yaklaşırsın.',
       choices: [
-        { t: 'Sahneye çık, Ece’nin yanında ikinci sesi tut', to: 'a10b', set: 'duet', guven: { ece: +1 }, toast: 'Ece elini tuttu.' },
-        { t: 'En arka sıradan ona işaretinizi yap: iki kısa, bir uzun', to: 'a10b', set: 'isaret', guven: { ece: +1 } },
+        { t: 'Sahneye çık, Ece’nin yanında ikinci sesi tut', to: 'a10b', set: 'duet', adim: 'f1_cezve.secme', guven: { ece: +1 }, toast: 'Ece elini tuttu.' },
+        { t: 'En arka sıradan ona işaretinizi yap: iki kısa, bir uzun', to: 'a10b', set: 'isaret', varsayilan: true, adim: 'f1_cezve.secme', guven: { ece: +1 } },
         { t: 'Ece’yi bırak, salondan sessizce çıkan Kaan’ın peşine takıl', to: 'a10b', set: 'kaan_pesinde', guven: { kaan: +1, ece: -1 }, toast: 'Ece seni sahneden gördü.' }] },
 
     a10b: { set: 'gazino', on: ['ece', 'defne'], lines: [

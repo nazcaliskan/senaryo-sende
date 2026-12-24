@@ -147,3 +147,21 @@ Son karar (m7): e4 if anne_yaninda; e5 if kaan>=4; e1 if ece_bilir; e7 if lal_an
 - Dil turu: anlatıcı kısa ve gündelik; fantastik ve yas sahnelerinde sade. Kelime alt sınırı 4.000.
 - Ara düzeltme: 10. bölümde Mert'in yaşı "yedi" geçiyordu, kanondaki gibi sekiz yapıldı.
 - Dil/hız turu 10 bölümün tamamına uygulandı: uzun anlatıcı satırları kısaltıldı, noktalı virgüller cümleye bölündü, dolgu atıldı.
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrıntı: docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar".
+- 1: soğuk açılış (akşamüstü çınarın altında söylenemeyen kelime). Görev `f1_cezve` (harf = harfleri_gordu / oda = ara / dilek = dilek_dikkatli /
+  ece = sohbet / secme = duet ya da isaret; ödül anne +1). a2 -> f1ara (oda plakası: cezvenin dibinde yıkanmamış telve halkası, kesede boş yuva,
+  camın buğusunda içeriden çizilmiş fincan) -> a3. a6 -> f1mesaj (gece Ece: “çatlak düet”, iki kısa bir uzun) -> a6b. a8b -> f1kaan (sınavdan
+  önce Kaan: radyodaki nakarat babaannesinin, “bugün en çok hangi kelimeyi söyledin?”; f1_kaan_hayir / _tamam / _sir) -> a9. a10 süreli
+  karar (varsayılan isaret).
+- 2: soğuk açılış (gece yarısı boş kese). Görev `f2_bedel` (olmaz = olmaz ya da nermin_sozu / anne = anne_kelime ya da sarildi / grup = sohbet /
+  kulis = ara / ece = dileksiz; ödül kaan +1). k4 süreli karar (varsayılan sustu). k4c -> f2grup (“Bahar Gösterisi · Ekip”: Defne, Ece, Kaan;
+  “olmaz” işe yarar, Defne “Hayır. Bak, ben söyleyebiliyorum”) -> k5. k6c -> f2ara (gazino: Defne’nin kurulu kronometresi, örtünün altında boş
+  ikinci kese, yanından ayırmadığı termos) -> k7. k7b -> f2kaan (yokuşta Kaan: ışıkları yarım saniye kapatan o değil, açan o; “anneanneni
+  kötüleme, olur mu?”; f2_kaan_olur / _sart / _belki) -> k8.
+- 3: soğuk açılış (perde açılır, herkes tek kızı dinler). Görev `f3_perde` (plan = kaanla_plan ya da eceyle_plan / defne = defne_ben / ece =
+  söz ya da düğme / program = sıra / perde = ara / kese = c5b’nin üç seçeneği; gerek 4; ödül ece +1). c3b -> f3ece (saat beşte yokuşta Ece,
+  annesinin büyük lacivert elbisesi, eksik düğme, “gösteride bana bakma”; f3_ece_soz / _bak / _dugme) -> c3c. c4 süreli karar (varsayılan
+  ece_habersiz). c4b -> f3sira (provadaki program: koro, şiir, skeç, kapanış) -> c4a -> f3ara (perde arkası: sigorta panosu, şifresiz
+  projeksiyon, yangın alarmı; c5’in üç yolu) -> c5.

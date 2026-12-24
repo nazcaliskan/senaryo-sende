@@ -31,8 +31,86 @@ export const cast = {
 };
 
 export const bolum3 = {
-  start: 'c1',
+  start: 'f3soguk',
+  onceki: [
+    ['Defne cezveni ve fincanını aldı. Gösteride herkes yalnızca onu dinleyecek.'],
+    ['Nermin Hanım’a onu bahçeden çıkaracağına söz verdin.', 'nermine_soz'],
+    ['Anneannen elli yıldır söyleyemediği kelimeyi sonunda söyledi: özür.', 'anne_kelime'],
+    ['Ece’nin sesi için “hiç titremesin” dedin. Ses titremedi. Hiç.', 'dilek_titreme'],
+    ['Ece’ye büyü yapmadın: “Senin sesine büyü lazım değil.”', 'dileksiz'],
+    ['Gece Kaan’a yazdın: “Cezve gitti. Defne.”', 'kaana_yazdi']],
+  gorevler: [
+    { id: 'f3_perde', ad: 'Perde açılırken', alt: 'Cezve Defne’de, gösteri yedide, kamyonet sabah. Bir gün, bir dilek, iki fincan.',
+      adimlar: [{ id: 'plan', ad: 'Biriyle plan kur' }, { id: 'defne', ad: 'Defne’nin kaybını bul' }, { id: 'ece', ad: 'Ece’ye bir söz ver' },
+        { id: 'program', ad: 'Gösterinin programını hatırla' }, { id: 'perde', ad: 'Perde arkasında yol bul' }, { id: 'kese', ad: 'Keseyi geri al' }], gerek: 4,
+      odul: { guven: { ece: +1 }, not: 'Ece bunu beğendi · ipucu: bir dilek, kendi kelimelerinin sınırında biter.' } }],
   nodes: {
+    f3soguk: { set: 'gazino', mood: 'gergin', soguk: true, lines: [
+      [N, 'Saat yedi. Salon tıklım tıklım. Perde açılıyor ve yüzlerce kişi aynı anda susuyor.'],
+      [N, 'Herkes aynı yöne, tek bir kıza bakıyor. Kimse başka bir şey duymuyor. Kimse başka bir şey duyamıyor.'],
+      [N, 'Sahnenin kenarında bir termos. İçinde kahve, hâlâ sıcak.'],
+      [N, 'On iki saat önce kese yastığının yanında bomboştu. Sen de tavana bakıyordun.']],
+      next: 'c1' },
+
+    // Uzun, karşılıklı konuşma: saat beşte yokuşta Ece ve annesinin elbisesi.
+    f3ece: { set: 'sokak', mood: 'normal', on: ['ece'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Sana yakışır.', y: 1, cevap: 'Yakışır. Büyük ama yakışır. Annem de öyle dedi.' }, { t: '(elbiseye bak)', y: 0 }, { t: 'Gerçekten büyük.', y: -1, ifade: 'kizgin', cevap: 'Biliyorum! Söyleme.' }] },
+      { satir: 9, secenekler: [{ t: 'Bakmam.', y: 1, cevap: 'Bakarsın. Biliyorum bakarsın.' }, { t: '(sus)', y: 0 }, { t: 'Ağlarsan ağla.', y: -1, cevap: 'Kolaysa sen ağla. Sahnede.' }] }],
+      lines: [
+      [N, 'Yokuşun ortasında Ece. Elinde askıda lacivert bir elbise, naylonu rüzgârda şişiyor.'],
+      ['ece', 'Annemin. On yedi yaşındayken giymiş. Bana büyük. Çengelli iğneyle toplayacağım, kimse görmeyecek.'],
+      [N, '“Ben görürüm” diyorsun.'],
+      ['ece', 'Sen görürsün. Sen her şeyi görürsün zaten. Bu ara biraz fazla görüyorsun.'],
+      [N, 'Naylonun içinden elbisenin yakası görünüyor. Bir düğmesi eksik.'],
+      ['ece', 'Sabah kamyonet geliyor. Annem kolileri numaralamış. Benim odam yedi numara. Ben de yedi numarayım artık.'],
+      [N, '“Deniz gören oda” diyorsun.'],
+      ['ece', 'Deniz gören oda. Herkes bunu söylüyor, sanki deniz bir arkadaşmış.'],
+      [N, 'Yokuştan bir kamyonet iniyor, ikiniz de duvara yapışıyorsunuz. Ece kamyonetin arkasından uzun uzun bakıyor.'],
+      ['ece', 'Gösteride bana bakma. Bakarsan ağlarım. Ağlarsam sesim çatlar.'],
+      [N, 'Naylon yüzüne yapışıyor, Ece üfleyerek itiyor. Gülüyorsunuz, ikiniz birden, gereksiz yere uzun.'],
+      ['ece', 'Söz ver. Bakmayacaksın. Bu ara herkese evet diyorsun. Bana da de.']],
+      ipucu: 'Ece senden bir söz istiyor. Bu akşam salonda nereye bakacağın, ikinizin son gecesini değiştirir.',
+      choices: [
+        { t: '“Söz. Bakmayacağım. Gözlerimi kapatırım.”', to: 'f3ece2', set: 'f3_ece_soz', adim: 'f3_perde.ece' },
+        { t: '“Olmaz. Bakacağım. En önden bakacağım.”', to: 'f3ece2', set: 'f3_ece_bak', guven: { ece: +1 } },
+        { t: '“Dur. Bir düğmen eksik. Benimkini al.”', to: 'f3ece2', set: 'f3_ece_dugme', adim: 'f3_perde.ece', guven: { ece: +1 } }] },
+
+    f3ece2: { set: 'sokak', mood: 'normal', on: ['ece'], lines: [
+      ['ece', 'Gözlerini kapatırsan ben de kapatırım. İkimiz de karanlıkta. Tamam. Anlaştık.', 'f3_ece_soz'],
+      ['ece', 'Olmaz mı? Sen hayır diyemiyorsun ama olmaz diyorsun. Hile bu. Ama tamam. Bak.', 'f3_ece_bak'],
+      [N, 'Ece burnunu çekiyor ve elbisenin askısını daha sıkı tutuyor.', 'f3_ece_bak'],
+      [N, 'Ceketinin düğmesini koparıp avucuna koyuyorsun. Ece düğmeye bakıyor, sonra sana. Sesi çıkmıyor.', 'f3_ece_dugme'],
+      ['ece', 'Senin düğmen benim elbisemde. İzmir’e de gider bu. Biliyorsun değil mi?', 'f3_ece_dugme'],
+      [N, 'Ece yokuşun yukarısına, okula doğru yürüyor. Elbise arkasında bir bayrak gibi dalgalanıyor.']],
+      next: 'c3c' },
+
+    // Mini oyun (sıra): perde açılmadan Defne’nin programı.
+    f3sira: { set: 'gazino', mood: 'gergin', lines: [
+      [N, 'Yedi’ye on var. Defne’nin programını genel provada gördün. Gösteriyi durdurmak için önce sırasını bilmelisin.']],
+      ipucu: 'Genel provayı hatırla. Önce kim çıktı, en son ne geldi?',
+      oyun: { tur: 'sira', soru: 'Gösterinin programı. Sırayla.', hata: 2, kartlar: ['Koro', 'Kolunda yazılı bir şiir', 'Repliğin unutulduğu skeç', 'Kapanış şarkısı'],
+        sonucMetni: { dogru: 'Koro, şiir, skeç, kapanış. Defne’nin programı kafanda. Şimdi nerede bozulacağını biliyorsun.', yanlis: 'Program kafanda karışıyor. Neyse ki perde arkasında bir kopyası asılı.' } },
+      choices: [
+        { t: 'Programı hatırladın.', to: 'c4a', sonuc: 'dogru', adim: 'f3_perde.program' },
+        { t: 'Programa duvardan baktın.', to: 'c4a' }] },
+
+    // Mini oyun (ara): perde arkasında gösteriyi durdurmanın yolları.
+    f3ara: { set: 'gazino', mood: 'gergin', lines: [
+      [N, 'Perde arkasında üç dakikan var. Defne’nin dileği gösteride geçerli. Gösteriyi durdurmanın bir yolu olmalı.']],
+      ipucu: 'Bir gösteriyi ne durdurur? Işık, yazı, bir zil. Perde arkasında hepsi bir yerde duruyor.',
+      oyun: { tur: 'ara', soru: 'Perde arkasında gösteriyi ne durdurabilir?', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'duvar', ad: 'Kadife duvar', t: 'Kadife duvarın dibinde paslı bir kapak: sigorta panosu. Üstünde “dokunmayın” yazıyor. Kalın harflerle.' },
+          { yer: 'mum', ad: 'Masadaki mum', t: 'Mumun yanında projeksiyonun bilgisayarı. Ekran açık, şifresiz. Perdeye ne yazılsa salon görür.' },
+          { yer: 'sandalye', ad: 'Sandalye', t: 'Sandalyenin arkasından koridor görünüyor. Duvarda kırmızı bir yangın alarmı, camı ince.' },
+          { yer: 'ortu', ad: 'Masa örtüsü', bos: true, t: 'Örtünün üstünde karton ayın gümüş boyası. Kurumamış. Parmağın gümüş oluyor.' },
+          { yer: 'ayak', ad: 'Masanın ayağı', bos: true, t: 'Masanın ayağında o eski sakız. Bu okulda bazı şeyler hiç değişmiyor.' },
+          { yer: 'zemin', ad: 'Parke', bos: true, t: 'Parkede biri tebeşirle bir çarpı çizmiş. Sunucunun duracağı yer. Defne’nin yeri.' }],
+        sonucMetni: { tamam: 'Bir şalter, bir perde, bir alarm. Üç yol, tek gece. Hangisini seçeceksin?', eksik: 'Salonun ışıkları kararıyor. Perde açılmak üzere.' } },
+      choices: [
+        { t: 'Perde arkasında yol buldun.', to: 'c5', sonuc: 'tamam', adim: 'f3_perde.perde' },
+        { t: 'Perdenin arkasından salona baktın.', to: 'c5' }] },
+
     c1: { set: 'oda', bolum: 'Bölüm 3 · Perde Açılırken', mood: 'safak', on: ['anne'], lines: [
       [N, 'Gösteri günü. Sabah. Kese yastığının yanında bomboş, ağzı açık. Cezve yok, çünkü Defne aldı. Bütün gece keseye bakmışsın, bakınca dolacakmış gibi.'],
       [N, 'Rüyanda bir fincan gördün, içinde telve değil bir yokuş vardı. Yokuşun sonunda iki kız. Biri el sallıyordu. Hangisi, göremeden uyandın. Rüyalar da en heyecanlı yerde reklama giriyor.'],
@@ -83,8 +161,8 @@ export const bolum3 = {
       [N, 'Defne’nin dileği kelimesi kelimesine gösteride, yani akşam yedide başlayacak. On iki saatiniz var ve kimin yanında yürüyeceğine karar vermen gerekiyor.']],
       ipucu: 'Planı kiminle kurarsan, en zor anda elin onun elinde olur. Yalnız kurmak da bir plandır.',
       choices: [
-        { t: 'Kaan’a dön: “Defne’yi en iyi sen tanıyorsun. Planı birlikte kuralım.”', to: 'c2b', set: 'kaanla_plan', guven: { kaan: +1 } },
-        { t: 'Ece’nin koluna gir: “Sen ve ben. Her zamanki gibi.”', to: 'c2b', set: 'eceyle_plan', guven: { ece: +1 } },
+        { t: 'Kaan’a dön: “Defne’yi en iyi sen tanıyorsun. Planı birlikte kuralım.”', to: 'c2b', set: 'kaanla_plan', adim: 'f3_perde.plan', guven: { kaan: +1 } },
+        { t: 'Ece’nin koluna gir: “Sen ve ben. Her zamanki gibi.”', to: 'c2b', set: 'eceyle_plan', adim: 'f3_perde.plan', guven: { ece: +1 } },
         { t: 'İkisine de bak: “Önce ben Defne’yle konuşacağım. Yalnız.”', to: 'c2b', set: 'yalniz_plan', guven: { defne: +1 } }] },
 
     c2b: { set: 'sokak', on: ['kaan', 'ece'], lines: [
@@ -122,7 +200,7 @@ export const bolum3 = {
       [N, 'Pazartesi ona arkanı dönüp yürümüştün. Defne bugün de aynısını yapmanı bekliyor gibi, ayakları bir adım geride duruyor.', 'sustu']],
       ipucu: 'Defne’nin kaybettiği kelimeyi söylersen ona bir ayna tutarsın. Dolabını açarsan bir sır bulursun ama Defne’yi kaybedersin.',
       choices: [
-        { t: 'Yumuşakça söyle: “Ben. Senden ben’i aldı. Biliyorum, çünkü benden de bir şey aldı.”', to: 'c3b', set: 'defne_ben', guven: { defne: +1 }, toast: 'Defne termosunu indirdi.' },
+        { t: 'Yumuşakça söyle: “Ben. Senden ben’i aldı. Biliyorum, çünkü benden de bir şey aldı.”', to: 'c3b', set: 'defne_ben', adim: 'f3_perde.defne', guven: { defne: +1 }, toast: 'Defne termosunu indirdi.' },
         { t: 'Ders zili çalınca Defne’nin dolabını aç, keseyi ara', to: 'c3b', set: 'dolap', guven: { defne: -1 } }] },
 
     c3b: { set: 'bahce', on: ['defne'], lines: [
@@ -137,7 +215,7 @@ export const bolum3 = {
       [N, 'Merdivenden inerken Defne’nin termosu banka hiç bırakmadığını fark ediyorsun. Yanından ayırmıyor, keseyi de. Peki fincanlar? Termosla birlikte sallanan çantasının içinde ince ince tıkırdıyorlar.'],
       [N, 'Öğleden sonra dersler rüya gibi geçiyor. Nurhan Hoca cuma sınavını hatırlatacak oluyor, yüzüne bakıp vazgeçiyor. O bile ara sıra merhamet ediyormuş.'],
       [N, 'Saat beş ve gösteriye iki saat var. Ayakların seni okuldan çıkarıp ne yapacağını bilmeden yokuş aşağı götürüyor. Bacakların bir karar vermiş, sana da sonradan haber verecekler herhâlde.']],
-      next: 'c3c' },
+      next: 'f3ece' },
 
     c3c: { set: 'sokak', bolum: 'Saat beş · Yeşil kapı', on: ['nermin'], lines: [
       [N, 'Yeşil kapının önündesin. Limon ağacının gölgesi kapı çubuklarına vuruyor. Limon ve ıslak toprak kokusu. Bir de çok eski bir bekleyişin kokusu.'],
@@ -168,10 +246,11 @@ export const bolum3 = {
       [N, 'Kulisin köşesinde, karton ayın arkasında biri gösteri için çay demlemiş. Ocağın üstündeki demlik tıkırdıyor ve kokusu tozun ve makyajın kokusuna karışarak kulise yayılıyor.'],
       [N, 'Ece taşınacağını o ilk gece, senin fincanla bildiğini öğrenmişti ve bunu bir kez bile sana kızarak söylemedi. Bu gece de söylemiyor, ama aynadaki bakışı bir saniye fazla kalıyor.', 'tasinma_acik'],
       [N, 'Ece tokasını sonunda tutturup aynadan sana dönüyor ve dudakları kıpırdıyor. Bir şey sormak istiyor ve sen o soruyu biliyorsun: neden bana hep bir şeyleri söylemedin?']],
+      sure: 10,
       ipucu: 'Bu gece Ece’ye ne söylersen, o yarın sabah kamyonete onunla binecek. Gerçeği, sessizliği ya da bir isteği.',
       choices: [
         { t: 'Her şeyi anlat: fincanı, dilekleri, anneanneni, Nermin Hanım’ı, kaybettiğin kelimeleri', to: 'c4b', set: 'ece_her_sey', guven: { ece: +1 }, toast: 'Ece tokasını çıkarıp avucuna aldı.' },
-        { t: 'Hiçbir şey söyleme. Sadece saçını düzelt: “Gösteriye odaklan.”', to: 'c4b', set: 'ece_habersiz' },
+        { t: 'Hiçbir şey söyleme. Sadece saçını düzelt: “Gösteriye odaklan.”', to: 'c4b', set: 'ece_habersiz', varsayilan: true },
         { t: 'Sor: “Gitmesen olmaz mı?”', to: 'c4b', set: 'gitme_dedi', guven: { ece: -1 }, toast: 'Ece bunu unutmayacak.' }] },
 
     c4b: { set: 'gazino', on: ['ece'], lines: [
@@ -187,7 +266,7 @@ export const bolum3 = {
       [N, 'Salondan beş dakika zili geliyor. Koridorda koşuşturma, birinin “Kostümüm nerede?” diye bağırışı, bir kahkaha. Kulisin perdesi rüzgârla kabarıp iniyor.'],
       [N, 'Defne elinde programla kulisin kapısında duruyor. Kese artık omzunda değil, nerede? Termos elinde, kapağı açık ve buhar yükseliyor.'],
       ['defne', 'Gösteri başlıyor. Yerlerinize. Saat yedi. Gösteride.']],
-      next: 'c4a' },
+      next: 'f3sira' },
 
     c4a: { set: 'gazino', bolum: 'Perde arkası · Yedi’ye beş var', on: ['kaan'], lines: [
       [N, 'Perdenin arkası toz ve ter kokuyor. Kalın kumaşın öbür yanından salonun uğultusu geliyor: sandalye gıcırtıları, bir bebek, birinin öksürüğü ve kapıdan içeri süzülen soğuk.'],
@@ -201,7 +280,7 @@ export const bolum3 = {
       [N, 'Biri perdenin önünden geçince kumaş dalgalanıyor ve bir şerit ışık ikinizin yüzüne vuruyor. Kaan gözlerini kısmıyor. Işık geçiyor, karanlık geri geliyor, ama bu sefer daha yakın.'],
       [N, 'Kaan bir an daha bekliyor, sonra eğilip alnını bir saniyeliğine, bir nefeslik süre omzuna dayıyor. Sonra çekiliyor, feneri yakıyor ve kabinin merdivenine yürüyor.'],
       [N, 'Perdenin öbür yanında salon susuyor. Defne’nin topuk sesleri sahnenin ortasına doğru gidiyor, mikrofon cızırdıyor ve bir nefes duyuluyor.']],
-      next: 'c5' },
+      next: 'f3ara' },
 
     c5: { set: 'gazino', bolum: 'Gösteri · Saat yedi', mood: 'gergin', on: ['defne', 'ece', 'kaan?kaanla_plan'], lines: [
       [N, 'Salon tıklım tıklım: önde öğretmenler, arkada veliler, en arkada ayakta kardeşler. Kapıda bir dede kamerasıyla, torununun her saniyesini çekmeye kararlı.'],
@@ -242,9 +321,9 @@ export const bolum3 = {
       [N, 'Defne ben dedi, bir kez, ağlarken. Fincanın bilmediği yerler var. Kendi dileğini geri almak için fincanı ters çeviriyor ve geri alamıyor, tıpkı elli yıl önce anneannenin yaşadığı gibi.']],
       ipucu: 'Kese Defne’nin kucağında, termos yanında. Nasıl alırsan al, bu kapıdan bir şeyle çıkacaksın. Defne’yi yanına alırsan iki fincanın ikisi de seninle gelir.',
       choices: [
-        { t: 'Keseyi kucağından çek al, termosu kap, kapıya koş', to: 'c6', set: ['zorla', 'fincan_bizde'], guven: { defne: -1 } },
-        { t: 'Yanına diz çök: “Birlikte bozalım. Senin fincanın, benim fincanım. Babaannen kapıda bekliyor.”', to: 'c6', if: 'defne>=3', set: ['defne_ortak', 'fincan_bizde'], guven: { defne: +1 }, toast: 'Defne termosu sana uzattı.' },
-        { t: 'Kaan’ın uzanan elini tut; keseyi ikiniz alın, Defne’ye bir şey söylemeden', to: 'c6', if: 'kaan>=4', set: ['kaanla_aldi', 'fincan_bizde'], guven: { kaan: +1 } }] },
+        { t: 'Keseyi kucağından çek al, termosu kap, kapıya koş', to: 'c6', set: ['zorla', 'fincan_bizde'], adim: 'f3_perde.kese', guven: { defne: -1 } },
+        { t: 'Yanına diz çök: “Birlikte bozalım. Senin fincanın, benim fincanım. Babaannen kapıda bekliyor.”', to: 'c6', if: 'defne>=3', set: ['defne_ortak', 'fincan_bizde'], adim: 'f3_perde.kese', guven: { defne: +1 }, toast: 'Defne termosu sana uzattı.' },
+        { t: 'Kaan’ın uzanan elini tut; keseyi ikiniz alın, Defne’ye bir şey söylemeden', to: 'c6', if: 'kaan>=4', set: ['kaanla_aldi', 'fincan_bizde'], adim: 'f3_perde.kese', guven: { kaan: +1 } }] },
 
     c6: { set: 'sokak', bolum: 'Gece · Yokuş', mood: 'gece', on: ['kaan?kaanla_plan', 'anne?anne_geliyor'], lines: [
       [N, 'Kese göğsüne bastırılı, termos elinde, yokuş aşağı koşuyorsun ve sıcaklık avucunu yakıyor. Cezvede pişen kahve soğuyana kadar cezvenindir. Ama ne kadar zaman, on dakika mı, beş mi?'],
