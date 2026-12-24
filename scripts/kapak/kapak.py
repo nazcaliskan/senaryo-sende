@@ -735,11 +735,24 @@ for kisi in TARIF['kisiler']:
                 if abs(kb.value) < 1e-4: o.shape_key_remove(kb)
 up()
 
+# 4. tur (inceleme 2): plaka kipi — oyunun fotogerçekçi mekân plakasının (scripts/foto/plaka.py: kamera (0, 1.6, 3.8)
+# three, 28 mm, 2880x1920, ufuk %40) bir kesiti arka plan olur. Kamera plakanınkiyle aynı yerde ve yönde; kesit, odak
+# uzaklığı (28·2880/kesit eni) ve optik eksen kaydırmasıyla tam karşılanır (perspektif birebir). Karakterler saydam
+# zeminle (gölge yakalayıcı: temas gölgesi) çizilir; arka plan kapak-plaka.py'de bulanıklaştırılıp altına konur.
+PL = SAHNE.get('plaka')
+if PL:
+    cx0, cy0, cw = PL['kirp'][GORUNUM]; ch = cw * H0 / W0
+    cam.location = Vector((0, -3.8, 1.6)); cam.rotation_mode = 'XYZ'; cam.rotation_euler = (math.radians(90), 0, 0)
+    cam.data.sensor_fit = 'HORIZONTAL'; cam.data.sensor_width = 36.0; cam.data.lens = 28.0 * 2880.0 / cw
+    xa, ya = 1440.0 - cx0, 768.0 - cy0           # optik eksenin kesitteki yeri (piksel)
+    cam.data.shift_x = (cw / 2 - xa) / cw; cam.data.shift_y = (ya - ch / 2) / cw
+    bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, 0)); yak = bpy.context.active_object; yak.name = 'golge_yakalayici'
+    yak.is_shadow_catcher = True
 # odak: belirtilen karakterin gözleri
 odak = KAM.get('odak')
 k_odak = next((k for k in TARIF['kisiler'] if k['k'] == odak), TARIF['kisiler'][0])
 og = (bas_noktasi(k_odak['_rig'], 'eye_l') + bas_noktasi(k_odak['_rig'], 'eye_r')) / 2
-cam.data.dof.use_dof = True
+cam.data.dof.use_dof = not SAHNE.get('plaka')
 cam.data.dof.focus_distance = (og - cam.location).length + KAM.get('odakKay', 0.0)
 cam.data.dof.aperture_fstop = KAM.get('fstop', 2.0)
 cam.data.dof.aperture_blades = 7; cam.data.dof.aperture_rotation = math.radians(10)
@@ -818,7 +831,7 @@ sc.render.threads_mode = 'AUTO'
 sc.view_settings.view_transform = 'AgX'
 sc.view_settings.look = os.environ.get('KAPAK_LOOK') or SAHNE.get('bakis', 'AgX - Punchy')
 sc.view_settings.exposure = SAHNE.get('pozlama', 0.0) + float(os.environ.get('KAPAK_POZ', '0'))
-sc.render.film_transparent = False
+sc.render.film_transparent = bool(SAHNE.get('plaka'))
 
 # sis (derinlik pası) + parlama + renk derecelendirmesi + kenar karartma (compositor)
 vl = sc.view_layers[0]; vl.use_pass_mist = True
@@ -865,6 +878,7 @@ if os.environ.get('KAPAK_BASLAR'):
     json.dump({'w': sc.render.resolution_x, 'h': sc.render.resolution_y, 'baslar': baslar}, open(os.environ['KAPAK_BASLAR'], 'w'))
     print('BASLAR', os.environ['KAPAK_BASLAR']); sys.exit(0)
 sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_depth = '8'
+if SAHNE.get('plaka'): sc.render.image_settings.color_mode = 'RGBA'
 bellek('render oncesi')
 sc.render.filepath = CIKTI
 if os.environ.get('KAPAK_BLEND'):

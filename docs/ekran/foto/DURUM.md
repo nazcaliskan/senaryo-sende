@@ -212,3 +212,13 @@ fener, kepçe, ekmek, çanta, mikrofon, kâğıt torba, tepsi. Karakter giysisi 
 **Saç:** otomatik eşleme saçı tarif edilmiş 20 yeni-hikâye karakterine kel/kazınmış avatar veriyordu (Necdet, Turan,
 Rıza, Ferruh, Doruk...): `src/karakter2d/kadro2d.js OZEL` ile saçlı avatarlar (e05, e26, e22, e21, e23, e04, e06,
 e25, e28, e37); bu karakterler yeniden çizildi.
+
+**24 Aralık (sonra) — kapaklar oyunun mekân plakalarıyla.** İnceleme: ilkel eşyalar (düz dikdörtgenler, yumurta
+mikrofon) ucuz bir sahne dekoru gibiydi. Sekiz kapak artık oyunun kendi fotogerçekçi plakasının (hikâyenin en çok
+kullandığı mekân: ev/gece, apartman/gece, sokak, sokak/yağmur, kuzguncuk/şafak, yalı/gece, iskele/şafak, bahçe;
+2880×1920 özgün çizim, `$F/p2/plaka`) bir kesitiyle: `kapak.py` plaka kipi (`sahne.plaka`) kamerayı plakanınkiyle aynı
+yere/yöne koyar (three (0, 1.6, 3.8), 28 mm), kesiti odak uzaklığı ve optik eksen kaydırmasıyla tam karşılar
+(perspektif ve ufuk birebir); karakterler saydam zeminle ve gölge yakalayıcıyla (temas gölgesi) çizilir,
+`kapak-plaka.py` plakanın aynı kesitini alan derinliği için bulanıklaştırıp altına koyar, tek derecelendirme; ışık
+yönü/rengi plakanın ışığına göre. Eşya yok. Sonra aynı yapay zekâ geçişi (karolar 0,3, odaktaki yüzler 0,25).
+Önce/sonra (üst: ilk sade portreler, orta: eşyalı deneme, alt: plakalı): `docs/ekran/foto/tur4/yeni_kapaklar_plaka.webp`.
