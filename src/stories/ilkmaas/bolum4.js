@@ -23,11 +23,38 @@ import { N } from '../_ortak.js';
 //   Arda'nın bulduğu Parlak klasörü: "Kaynak_K" (kırmızı ringa; K = Kavanoz, 6. bölümde anlaşılır).
 //   Bitiş: salı sabahı Selma'nın kavanoz okumasında imzasız bir çıktı: Cem Parlak'ın hikâyesi, Levent'te iki bardak ve Kaan'ın kırmızı kalemi, "Yakında büyük transfer."
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g4soguk; görev i4_iz, yan i4_yan. m8 süreli karar (varsayılan supheli_yok).
+//   m1b -> g4ara (ara): Kaan simide, Defne lavaboya; Nurten Abla’nın kâğıt defteri (500’den 340: yüz altmış sayfa, beş kopya) ve saksının dibinde
+//     "misafir 1907" -> g4_kagit_hesap / g4_kagit_yok (m6 ve m8’de anılır) -> m2
+//   m4b -> g4sohbet (sohbet): gece Kaan yazıyor, "bana inanıyor musun" -> g4_kaan_inan / g4_kaan_mesafe (m6’da anılır) -> m5
+//   m7b -> g4sira (sıra): perşembe gecesinin saatleri (Defne’nin listesi + yazıcı kaydı) -> g4_saat_dizili / g4_saat_karisik (m8’de anılır) -> m8
 export const cast = {};
 
 export const bolum4 = {
-  start: 'm0',
+  start: 'g4soguk',
+  onceki: [
+    ['Parlak’ın sunumunda yedinci sayfada aynı hata vardı: YALNIKAT. Sızıntı kâğıttan.'],
+    ['Defne’yle ittifak kurdunuz. Pano ikinizin.', 'ittifak'],
+    ['Defne’yle şartlı bir ittifak kurdunuz: her şeyi birbirinize söyleyeceksiniz.', 'ittifak_sart'],
+    ['Defne’siz, tek başına bakacağını söyledin.', 'tek_basina'],
+    ['Arda’ya inandığını söyledin.', 'arda_inan'],
+    ['Nurten Abla’dan turnike kaydını istedin.', 'nurten_kayit'],
+    ['Gece Defne’ye yazdın: “Dokuzda köprü.”', 'mesaj_defne']],
+  gorevler: [
+    { id: 'i4_iz', ad: 'Yazıcının hafızası', alt: 'Sızan sayfalar kâğıttan çıktı. Kâğıt bir yazıcıdan çıkar, yazıcı da her şeyi hatırlar.',
+      adimlar: [{ id: 'yazici', ad: 'Yazıcının iş geçmişine bak' }, { id: 'kagit', ad: 'Kâğıdın hesabını tut' }, { id: 'selma', ad: 'Selma Hanım’a kaydı anlat' }, { id: 'sakla', ad: 'Bulduğunu öğle yemeğinde sakla' }], gerek: 3,
+      odul: { set: 'i4_iz', guven: { defne: +1 }, not: 'Defne panoya sarı bir not iliştirdi: “Beşinci kopya nerede?”' } },
+    { id: 'i4_yan', ad: 'Pazar evde kal', yan: true, alt: 'Bir gün ofisten uzak dur, dedi Kaan. Evde de kimse durmuyor.',
+      adimlar: [{ id: 'baba', ad: 'Babanın çizimine ortak ol' }, { id: 'arda', ad: 'Arda’yı kapıda bırakma' }, { id: 'kaan', ad: 'Kaan’a gece cevap ver' }], gerek: 2,
+      odul: { not: 'Baban gazetenin kenarına üç martı çizdi. Birinin gagasında bir kalem var.' } }],
   nodes: {
+    g4soguk: { set: 'ofis', mood: 'yagmur', soguk: true, lines: [
+      [N, 'Cumartesi öğlen. Bir toplantı odasının halısında üç çift çorap. Biri lacivert, biri siyah.'],
+      [N, 'Yağmur cama vuruyor. Gri bir kedi iki elin arasında uyuyor. Eller birbirine değmemek için çok uğraşıyor.'],
+      [N, 'Kapı aralık. Koridordan bir termosun kapağı açılıyor.'],
+      [N, 'Bu halıdan önce bir köprüde bir termos açılacak. Cumartesi sabahı, saat dokuz.']],
+      next: 'm0' },
+
     m0: { set: 'sokak', bolum: 'Bölüm 4 · Yazıcıdaki İz', on: ['defne'], lines: [
       [N, 'Cumartesi sabahı. Köprünün başında termosuyla Defne bekliyor, telefonunda Ozan’ın mesajı açık. Sızıntıyı Kaan’dan önce bulmak için hafta sonunuz var.'],
       [N, 'Saat dokuz, hava gri, yağacak gibi ama naz yapıyor. Martılar korkuluğa dizilmiş, sabah toplantısına gelmiş memurlar gibi.'],
@@ -79,7 +106,7 @@ export const bolum4 = {
       [N, 'Tolga’nın masası kimsenin dokunmadığı bir yer; on dört yıllık bir abi masası. Ona dokunmak bir sınırı geçmek demek, hem de pasaportsuz.']],
       ipucu: 'Bir makinenin hafızası, bir insanınkinden dürüsttür. Ama bir insanın masası, makinenin hiç bilmediği şeyleri bilir.',
       choices: [
-        { t: 'Yazıcının menüsünü aç. İş geçmişine bak.', to: 'm1b', set: 'yazici_bak', delil: 'yazici_kaydi', guven: { defne: +1 } },
+        { t: 'Yazıcının menüsünü aç. İş geçmişine bak.', to: 'm1b', set: 'yazici_bak', delil: 'yazici_kaydi', guven: { defne: +1 }, adim: 'i4_iz.yazici' },
         { t: 'Tolga’nın masasına git. Yalnızca bakmak için.', to: 'm1b', set: 'plaket_gor', guven: { kaan: -1 } },
         { t: 'Kâğıt kutusunu karıştır. Sıkışan sayfayı ara.', to: 'm1b', set: 'cop_bak', guven: { kaan: +1 } }] },
 
@@ -99,7 +126,7 @@ export const bolum4 = {
       ['kaan', 'Hiç sıkışma olmamış o zaman. Ya da sıkışan sayfa buraya atılmamış. Bir kâğıt kendi kendine kaybolmaz.', 'cop_bak'],
       [N, 'Kaan kâğıtların ortasında yerde, saçına zımba teli takılmış. Gülmemek için dudağını ısırıyorsun. “Söyle” diyor. Söylüyorsun. Teli çıkarıp ilk defa gerçekten gülüyor.', 'cop_bak'],
       [N, 'Saat on birde yağmur nihayet kararını veriyor. Pencerelere ince ince vuruyor ve Haliç bir sis tülünün arkasında kayboluyor.']],
-      next: 'm2' },
+      next: 'g4ara' },
 
     m2: { set: 'ofis', mood: 'yagmur', on: ['kaan', 'defne'], lines: [
       [N, 'Üçünüz Demlik’in halısında: ortada simit, Defne’nin termosu ve Brif. Yağmur cama vuruyor.'],
@@ -152,9 +179,9 @@ export const bolum4 = {
       [N, 'Elinin altındaki kâğıda bakıyorsun ve bir şey soracaksın. Ne?']],
       ipucu: 'Babanın kenarlara çizdikleri, sayfanın ortasına yazılmayan şeyler. Bazı sorular bir kapıyı açar, bazı sessizlikler bir kapıyı korur.',
       choices: [
-        { t: '“Baba, bunları ne zamandır çiziyorsun?”', to: 'm3b', set: 'baba_cizim', guven: { anne: -1 } },
+        { t: '“Baba, bunları ne zamandır çiziyorsun?”', to: 'm3b', set: 'baba_cizim', guven: { anne: -1 }, adim: 'i4_yan.baba' },
         { t: '“Baba, sen olsan memur mu olurdun, reklamcı mı?”', to: 'm3b', set: 'baba_memur', guven: { anne: +1 } },
-        { t: 'Bir şey sorma. Kalemi al, onun çizdiği martının yanına bir tane daha çiz.', to: 'm3b', set: 'baba_sus' }] },
+        { t: 'Bir şey sorma. Kalemi al, onun çizdiği martının yanına bir tane daha çiz.', to: 'm3b', set: 'baba_sus', adim: 'i4_yan.baba' }] },
 
     m3b: { set: 'ev', on: ['baba'], lines: [
       [N, 'Baban kalemi bırakıyor, gözlüğünü çıkarıp hırkasının ucuyla siliyor ve uzun süre bir şey demiyor.', 'baba_cizim'],
@@ -185,8 +212,8 @@ export const bolum4 = {
       ['anne', 'Kapıda konuşulmaz. Gel içeri oğlum. Çay demliyorum. Kek var. Babası da evde. Gel, gel.']],
       ipucu: 'Annenin kapısı her zaman açık. Seninki? Arda’yı nereye kadar içeri alacağın, geçmişe nereye kadar izin verdiğin.',
       choices: [
-        { t: '“Gel içeri. Annem haklı.”', to: 'm4b', set: 'arda_iceri', guven: { arda: +1, anne: +1 } },
-        { t: 'Merdivene çık. “Burada konuşalım. İki dakika.”', to: 'm4b', set: 'arda_merdiven', guven: { arda: +1 } },
+        { t: '“Gel içeri. Annem haklı.”', to: 'm4b', set: 'arda_iceri', guven: { arda: +1, anne: +1 }, adim: 'i4_yan.arda' },
+        { t: 'Merdivene çık. “Burada konuşalım. İki dakika.”', to: 'm4b', set: 'arda_merdiven', guven: { arda: +1 }, adim: 'i4_yan.arda' },
         { t: '“Teşekkür ederim Arda. Ama şimdi olmaz.”', to: 'm4b', set: 'arda_gonder', guven: { arda: -1, kaan: +1 } }] },
 
     m4b: { set: 'ev', on: ['arda', 'anne', 'baba'], lines: [
@@ -200,7 +227,7 @@ export const bolum4 = {
       [N, 'Annen kapıda kalmış. “Ayıp ettin” diyor sadece. İçeri girerken alçak sesle: “O çocuk seni severdi. Hâlâ da seviyor.”', 'arda_gonder'],
       [N, 'Akşam, odanda, yatağındasın. K. Kaynak_K. Kırmızı kalem. Levent. Bir hafta. Kafan bir pano gibi; bütün kâğıtlar iğnelenmiş, ortası hâlâ bomboş.'],
       [N, 'Telefon titriyor. Annen mutfaktan mesaj atıyor, yüzüne söyleyemiyor çünkü: “Yarın sabah sekizde dayın seni tapuya götürecek. Müdürle tanışacaksın. Sadece tanışma. Söz verdim. Lütfen.”']],
-      next: 'm5' },
+      next: 'g4sohbet' },
 
     m5: { set: 'resmi_daire', on: ['dayi'], lines: [
       [N, 'Pazartesi sabah sekiz, tapu müdürlüğü. Floresan ışıklı uzun koridor, numaratör kırmızı yanıyor: 047.'],
@@ -237,6 +264,9 @@ export const bolum4 = {
 
     m6: { set: 'ofis', on: ['selma', 'kaan', 'defne'], lines: [
       [N, 'Ofise girdiğinde saat dokuzu geçiyor. Selma Hanım’ın odasının kapısı açık ve içerideki üç kişi, Selma Hanım, Kaan ve Defne, aynı anda sana dönüyor.'],
+      [N, 'Aklında Nurten Abla’nın defteri: beş yüz yaprak, geriye üç yüz kırk. Yüz altmış sayfa. Dört kopya dağıtıldı, beşincisi yok.', 'g4_kagit_hesap'],
+      [N, 'Kaan sana bir an bakıyor. Gece yazdığın “şimdilik” hâlâ ekranında açık olmalı.', 'g4_kaan_inan'],
+      [N, 'Kaan sana bakmıyor. Gece sorduğu soru ikinizin arasında, cevapsız duruyor.', 'g4_kaan_mesafe'],
       [N, 'Selma Hanım’ın odası ofisin tek kapalı odası: kitaplar, fesleğen, Türk kahvesi, köşede Brif’in hasır sepeti. Kedinin yazlığı.'],
       [N, 'Geç kaldın. Kaan sormuyor ama kaşları bir milim yukarıda. İki kişiyi birden memnun etmenin formülü hâlâ bulunamadı.', 'tapu_tanis'],
       [N, 'Erken geldin sayılır. Kaan saatine bakıp başını sallıyor, Defne yanındaki sandalyeyi sana doğru itiyor.', '!tapu_tanis'],
@@ -251,7 +281,7 @@ export const bolum4 = {
       ipucu: 'Selma Hanım her şeyi istiyor. Ama her şeyi söylemek bazen birinin güvenini harcamaktır. Neyi saklayacağın, kimi koruyacağın demek.',
       choices: [
         { t: 'Ozan’ın mesajını anlat. Defne’ye bakarak.', to: 'm6b', set: 'selma_ozan', guven: { defne: -2 } },
-        { t: '“Yazıcının kendi kaydı da var. Sıkışma olmamış. Beşinci kopya bilerek basılmış.”', to: 'm6b', set: 'selma_yazici', delil: 'yazici_kaydi', guven: { kaan: +1 } },
+        { t: '“Yazıcının kendi kaydı da var. Sıkışma olmamış. Beşinci kopya bilerek basılmış.”', to: 'm6b', set: 'selma_yazici', delil: 'yazici_kaydi', guven: { kaan: +1 }, adim: 'i4_iz.selma' },
         { t: '“Henüz anlatacak kadar emin değiliz. Bir hafta daha.”', to: 'm6b', set: 'selma_bekle', guven: { defne: +1 } }] },
 
     m6b: { set: 'ofis', on: ['selma', 'kaan', 'defne'], lines: [
@@ -281,7 +311,7 @@ export const bolum4 = {
       ipucu: 'Bir abiye güvenmek kolaydır. Ama her soru bir yardım eli değildir; bazı sorular, sorulan cevabı nereye taşıyacağını bilir.',
       choices: [
         { t: 'Anlat: “Yazıcı kaydı. Beş kopya, misafir, sıkışma yok.”', to: 'm7b', set: 'tolga_anlat' },
-        { t: '“Selma Hanım bize de pek bir şey söylemedi abi.”', to: 'm7b', set: 'tolga_sakla', guven: { kaan: +1 } },
+        { t: '“Selma Hanım bize de pek bir şey söylemedi abi.”', to: 'm7b', set: 'tolga_sakla', guven: { kaan: +1 }, adim: 'i4_iz.sakla' },
         { t: '“Kaan’dan şüpheleniyor galiba.” Bak bakalım ne diyecek.', to: 'm7b', set: 'tolga_yalan', guven: { kaan: -1 } }] },
 
     m7b: { set: 'ofis', on: ['tolga', 'nurten'], lines: [
@@ -296,9 +326,93 @@ export const bolum4 = {
       ['nurten', 'Ay sonuna iki hafta. Maaşlar yatınca puantajı kapatırım. Kimin kaçta çıktığı yazar orada. Ben bir şey demiyorum. Gel o zaman.'],
       [N, 'Lokum dilinde eriyor ve gül kokusu bir süre daha ağzında kalıyor.'],
       [N, 'Nurten Abla geri çekiliyor. Tolga kupasını yıkamak için mutfağa gidiyor ve lavabonun başında yine kulpunu değil, gövdesini kavrıyor; su sesi.']],
+      next: 'g4sira' },
+
+    // Mini oyun (ara): cumartesi, Kaan simide, Defne lavaboya. Ofiste beş dakika yalnızsın.
+    g4ara: { set: 'ofis', mood: 'yagmur', lines: [
+      [N, 'Kaan “Simit” deyip merdivene çıkıyor. Defne lavaboda, termosunu yıkıyor. Ofiste beş dakika yalnızsın.'],
+      [N, 'Yazıcı bir şey hatırlıyorsa, kâğıt da hatırlar. Nurten Abla her yaprağı sayar. Herkes bilir.']],
+      ipucu: 'Nurten Abla sayılarını gözden uzak ama elinin altında tutar. Şifreler ise hep bir yere yapıştırılır.',
+      oyun: { tur: 'ara', soru: 'Kaan dönmeden kâğıdın izini sür.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'cam_oda', ad: 'Camlı toplantı odası', t: 'Demlik’in masasında Nurten Abla’nın kâğıt defteri. “Perşembe: bir top açıldı, 500. Cuma sabah: 340.” Yüz altmış sayfa.' },
+          { yer: 'saksi', ad: 'Pencere önündeki saksı', t: 'Saksının dibine bir yapışkan not sıkışmış: “misafir 1907.” Nurten Abla’nın yazısı. Şifreyi bilmeyen kalmamış.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Haliç gri. Bir martı camın önünde duruyor, sana bakıyor. Tanık değil, simit bekliyor.' },
+          { yer: 'buyuk_saksi', ad: 'Büyük saksı', bos: true, t: 'Saksının arkasında Brif’in tüyleri ve bir silgi. Kedi de saklanmayı biliyor.' },
+          { yer: 'kolon', ad: 'Beton kolon', bos: true, t: 'Kolonda “Asansör yoktur, umut vardır” tabelası. Altına biri kurşun kalemle eklemiş: “Merdiven var.”' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda bir zımba teli. Kaan’ın saçından düşmüş olmalı. Saklıyorsun. Neden sakladığını bilmiyorsun.' }],
+        sonucMetni: { tamam: 'Yüz altmış sayfa. Otuz ikiye bölünce beş. Merdivenden Kaan’ın ayak sesi geliyor.', eksik: 'Merdivenden Kaan’ın ayak sesi geliyor. Defteri bulamadan kapı açılıyor.' } },
+      choices: [
+        { t: 'Kâğıdın hesabını buldun: beş kopya.', to: 'g4ara_iyi', sonuc: 'tamam', set: 'g4_kagit_hesap', adim: 'i4_iz.kagit' },
+        { t: 'Kaan dönmeden bulamadın.', to: 'g4ara_kotu', set: 'g4_kagit_yok' }] },
+
+    g4ara_iyi: { set: 'ofis', mood: 'yagmur', on: ['defne'], lines: [
+      [N, 'Defne lavabodan dönüyor. Defterin sayfasını ona gösteriyorsun. Defne hiçbir şey demeden telefonuyla fotoğrafını çekiyor.'],
+      ['defne', 'Dört kopya dağıtıldı. Biri bende, biri sende, biri Kaan Bey’de, biri Tolga Abi’de. Beşincisi nerede?']],
+      next: 'm2' },
+
+    g4ara_kotu: { set: 'ofis', mood: 'yagmur', on: ['kaan'], lines: [
+      [N, 'Kaan elinde simit poşetiyle kapıda. Sen halının ortasında, eğilmiş, bir şey arar gibi.'],
+      ['kaan', 'Kontak lens mi düşürdün? Yoksa bir fikir mi? İkisi de halıda bulunmaz.']],
+      next: 'm2' },
+
+    // Mini oyun (sohbet): pazar gecesi Kaan yazıyor.
+    g4sohbet: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Gece yarısına doğru telefon yine titriyor. Bu sefer annen değil. Kaan. Kaan gece yazmaz.']],
+      ipucu: 'Kaan bir soruyu iki kere sormaz. Ona ne kadar yakın durduğun, yarın Selma’nın odasında nerede duracağını belirler.',
+      oyun: { tur: 'sohbet', kim: 'kaan', soru: 'Kaan gece yazıyor. Cevap ver.', akis: [
+        ['kaan', 'menemen soğanlıydı. iki tava. birini ben yedim', 'kaan_anne_git'],
+        ['kaan', 'uyumadın değil mi. ben de'],
+        ['kaan', 'yarın selma’ya ne götürüyoruz'],
+        { secenek: [
+          { t: 'Yazıcının kaydını. Saati, kopyayı. Hepsini.', y: 1, cevap: [['kaan', 'tamam. ben gösteririm. sen arkamda dur. önümde değil']] },
+          { t: 'Bilmiyorum. Bir şüphe, bir sürü boşluk.', y: 0, cevap: [['kaan', 'boşluk da bir şeydir. mezarlık boşlukla dolu']] },
+          { t: 'Sana neden söyleyeyim?', y: -1, cevap: [['kaan', 'haklısın. ben de olsam kendime söylemezdim']] }] },
+        ['kaan', 'bir şey soracağım. sen bana inanıyor musun'],
+        { secenek: [
+          { t: 'İnanıyorum. Şimdilik.', y: 1, sonuc: 'inan', cevap: [['kaan', 'şimdilik iyi bir kelime. reklamda olmaz ama hayatta olur']] },
+          { t: 'Sorma bunu Kaan.', y: -1, sonuc: 'mesafe', cevap: [['kaan', 'sormam. iyi geceler']] }] }],
+        sonucMetni: { inan: 'Kaan bir şey yazıyor, siliyor. Sonra tek kelime: “Sağ ol.”', mesafe: 'Kaan çevrimdışı. Ekranda soru kalıyor.' } },
+      choices: [
+        { t: 'Kaan’a şimdilik inandığını söyledin.', to: 'g4sohbet_iyi', sonuc: 'inan', set: 'g4_kaan_inan', guven: { kaan: +1 }, adim: 'i4_yan.kaan' },
+        { t: 'Kaan’la arana mesafe koydun.', to: 'g4sohbet_kotu', set: 'g4_kaan_mesafe' }] },
+
+    g4sohbet_iyi: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Telefonu göğsüne koyuyorsun. Tavanda sokak lambasının ışığı. Yarın sabah sekizde tapu, dokuzda Selma Hanım.'],
+      [N, 'Bir kişiye “şimdilik” demek, kapıyı aralık bırakmak gibi. Uyuyakalıyorsun.']],
+      next: 'm5' },
+
+    g4sohbet_kotu: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Telefonu ters çeviriyorsun. Ekranın ışığı yorganın altından sızıyor, sonra sönüyor.'],
+      [N, 'Kırmızı kalemle yazılmış bir K, bir klasörün adındaki K. Uyku gelmiyor.']],
+      next: 'm5' },
+
+    // Mini oyun (sıra): perşembe gecesinin saatleri. Defne’nin cumartesi listesi ve yazıcı kaydı.
+    g4sira: { set: 'ofis', mood: 'gece', lines: [
+      [N, 'Akşam yedi. Ofis boşalıyor. Defne’nin cumartesi listesi cebinde, yazıcının saati aklında.'],
+      [N, 'Panoya bir şey iğnelemeden önce perşembe gecesini baştan dizmen lazım. Saat saat.']],
+      ipucu: 'Defne’nin listesinde çıkış saatleri var, yazıcıda bir baskı saati. Hepsini aynı saatin üstüne koy.',
+      oyun: { tur: 'sira', soru: 'Perşembe gecesini saat sırasıyla diz.', hata: 2, kartlar: [
+        'Selma Hanım çıkıyor. 18.00',
+        'Nurten Abla çıkıyor. 19.30',
+        'Misafir kullanıcı v3’ü basıyor. 19.42',
+        'Tolga çıkıyor. 19.50',
+        'Defne ile sen çıkıyorsunuz. 21.30',
+        'Kaan çıkıyor. 22.30'] },
+      choices: [
+        { t: 'Perşembe gecesi panoda sırayla dizili.', to: 'g4sira_iyi', sonuc: 'dogru', set: 'g4_saat_dizili' },
+        { t: 'Saatler karıştı.', to: 'g4sira_kotu', set: 'g4_saat_karisik' }] },
+
+    g4sira_iyi: { set: 'ofis', mood: 'gece', lines: [
+      [N, 'Altı kâğıt, altı saat. Baskı ile bir çıkış arasında sekiz dakika var. Sekiz dakika bir kopyayı katlayıp çantaya koymaya yeter.'],
+      [N, 'Kimin çantası? Bunu kâğıtlar söylemiyor. Henüz.']],
       next: 'm8' },
 
-    m8: { set: 'ofis', mood: 'gece', on: ['defne?ittifak', 'defne?ittifak_sart'], lines: [
+    g4sira_kotu: { set: 'ofis', mood: 'gece', lines: [
+      [N, 'Kâğıtlar elinde karışıyor. Kaan’ı Nurten’den önce çıkarıyorsun, sonra geri alıyorsun.'],
+      [N, 'Brif yazıcıdan atlayıp kâğıtların üstüne yatıyor. Kedi de bir sıra koymuş: kendi.']],
+      next: 'm8' },
+    m8: { set: 'ofis', mood: 'gece', on: ['defne?ittifak', 'defne?ittifak_sart'], sure: 12, lines: [
       [N, 'Akşam olmuş, ofis boşalmış. Demlik’in panosunun arkasında, kimsenin bakmadığı yerde artık bir pano daha var: küçük, mantar ve senin.'],
       [N, 'Defne’yle kurduğunuz ortak pano. Sarı deliller, pembe sorular, mavi insanlar. Ortada kırmızı bir ip, henüz hiçbir yere bağlı değil.', 'ittifak'],
       [N, 'Defne’yle kurdunuz, şartlı da olsa. Onun el yazısı küçük ve düzgün, seninki iri ve aceleci; iki el yazısı bir panoda hem kavga eder hem anlaşır gibi.', 'ittifak_sart'],
@@ -309,12 +423,16 @@ export const bolum4 = {
       [N, 'Ve en altta bir kâğıt daha: “Yalınkat 2015: Tolga’nın plaketi.” Bunu cumartesi gördün; Kaan dokunma demişti, dokunmadın. Ama gördün.', 'plaket_gor'],
       [N, 'Kaan’ın “K”si ile Arda’nın klasörünün “K”si yan yana duruyor; kırmızı kalemle yazılmış bir K ve bir klasör adındaki K. Aynı harf. Peki aynı insan mı?'],
       [N, 'Kaan salı günü Levent’e gitti, ama sana söylemişti: Cem Parlak iş teklif etti, reddettim. İnanmış mıydın?', 'kaan_sor_geri'],
+      [N, 'Panoda saatler sırayla dizili. Nurten 19.30, misafir 19.42, Tolga 19.50. Kırk iki ile elli arasında sekiz dakika var.', 'g4_saat_dizili'],
+      [N, 'Panodaki saatler karışık. Bir kâğıt yere düşüyor. Üstünde 19.42 yazıyor. Yerine geri iğneliyorsun, yanlış yere.', 'g4_saat_karisik'],
+      [N, 'Panonun köşesine bir not ekliyorsun: “Kâğıt: 160 sayfa. Beş kopya basıldı, dört dağıtıldı.”', 'g4_kagit_hesap'],
+      [N, 'Panoda bir boşluk var: kâğıt. Nurten Abla’nın defterine bakamadın.', 'g4_kagit_yok'],
       [N, 'Kırmızı ip elinde. Bir ucu Yalnıkat’ta, öbür ucu boşta. Bu gece kafanda onu bir isme bağlaman lazım. Sabah her şey değişebilir.']],
       ipucu: 'Bir ipi bağladığın yer, yarın kime nasıl bakacağını değiştirir. Yanlış yere bağlarsan çözmek zor; hiç bağlamazsan ip seni bağlar.',
       choices: [
         { t: 'İpi Kaan’a bağla. Levent, K, dosya onun bilgisayarındaydı.', to: 'm8b', set: 'supheli_kaan', guven: { kaan: -1 } },
         { t: 'İpi Tolga’ya bağla. Beşinci kopya, sıkışma yalanı, 2015.', to: 'm8b', set: 'supheli_tolga' },
-        { t: 'İpi bağlama. Panonun kenarına sar. Daha erken.', to: 'm8b', set: 'supheli_yok', guven: { defne: +1 } }] },
+        { t: 'İpi bağlama. Panonun kenarına sar. Daha erken.', to: 'm8b', set: 'supheli_yok', guven: { defne: +1 }, varsayilan: true }] },
 
     m8b: { set: 'ofis', mood: 'gece', on: [], lines: [
       [N, 'İpi Kaan’ın kâğıdına bağlıyorsun. Raptiye kâğıdı tam K harfinin ortasından deliyor; elin bir an raptiyenin üstünde kalıyor, sonra bırakıyorsun.', 'supheli_kaan'],

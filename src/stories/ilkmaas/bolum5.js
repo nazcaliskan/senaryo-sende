@@ -23,11 +23,35 @@ import { N } from '../_ortak.js';
 //   Baban 1983'teki ilk PTT maaş bordrosunu saklamış; zarfın içinde bir de kendi çizdiği karikatür: genç bir postacı, çantasından kuşlar uçuyor.
 //   Bitiş: Nurten gece arar: puantaj dosyası çekmecesinden alınmış.
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g5soguk; görev i5_maas, yan i5_yan. i5 süreli karar (varsayılan arda_kisa).
+//   i2b -> g5kanit (kanıt): öğlen Nurten Abla “Yüzünden okunuyor, göster” der -> g5_nurten_ortak / g5_nurten_kapali (i8’deki gece aramasında anılır) -> i3
+//   i4 -> g5ara (ara): Köşe Kahve’de Arda arka odadayken doğum günü için kek ve mum -> g5_arda_kek / g5_arda_eli_bos (i5b’de anılır) -> i5
 export const cast = {};
 
 export const bolum5 = {
-  start: 'i0',
+  start: 'g5soguk',
+  onceki: [
+    ['Kavanozdan imzasız bir kâğıt çıktı: Levent’te iki bardak, Kaan’ın kırmızı kalemi, “Yakında büyük transfer.”'],
+    ['Panoda ipi Kaan’a bağladın.', 'supheli_kaan'],
+    ['Panoda ipi Tolga’ya bağladın.', 'supheli_tolga'],
+    ['İpi kimseye bağlamadın. Daha erken dedin.', 'supheli_yok'],
+    ['Nurten Abla’nın defterinde kâğıt hesabı tuttu: beş kopya basıldı, dört dağıtıldı.', 'g4_kagit_hesap'],
+    ['Tolga’ya yazıcı kaydını anlattın. “Yazıcı tekrar etmiştir” dedi.', 'tolga_anlat']],
+  gorevler: [
+    { id: 'i5_maas', ad: 'İlk maaş, ilk saat', alt: 'Cuma maaş günü. Nurten Abla puantajı kapatacak. Turnike kimin kaçta çıktığını unutmaz.',
+      adimlar: [{ id: 'kaan', ad: 'Kaan odadan çıkınca yanında ol' }, { id: 'turnike', ad: 'Perşembenin turnike satırını gör' }, { id: 'nurten', ad: 'Nurten Abla’yı ikna et' }, { id: 'dogru', ad: 'Annene rakamı doğru söyle' }], gerek: 3,
+      odul: { set: 'i5_maas', guven: { anne: +1 }, not: 'Annen helvanın kenarına bir harf daha ekledi: “İ. M. D.” İlk maaş, doğru.' } },
+    { id: 'i5_yan', ad: 'Arda yirmi dört', yan: true, alt: 'Kimse bilmiyor. Sen biliyorsun.',
+      adimlar: [{ id: 'kek', ad: 'Arda dönmeden bir kek bul' }, { id: 'kutla', ad: 'Doğum gününü geçiştirme' }], gerek: 1,
+      odul: { not: 'Arda bardağının altına bu sefer iki tilki çizecek. İkisi de yirmi dört yaşında.' } }],
   nodes: {
+    g5soguk: { set: 'ev', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece yarısını on dört geçe telefon çalıyor. Rehberde kayıtlı: “Nurten Abla, muhasebe.”'],
+      [N, 'Arkada bir televizyon, sonra bir kapı. Televizyon susuyor. Bir lokum kutusunun kapağı açılıp kapanıyor.'],
+      [N, '“Uyandırdım mı?” diyor Nurten Abla. “Başka kime söyleyeceğimi bilemedim.”'],
+      [N, 'Bu telefondan önce bir kapı kırk iki dakika kapalı kalacak. Salı sabahı, saat on bir.']],
+      next: 'i0' },
+
     i0: { set: 'ofis', bolum: 'Bölüm 5 · Turnikedeki Saat', on: ['selma', 'kaan', 'tolga', 'defne'], lines: [
       [N, 'Kavanozdaki imzasız kâğıt Kaan’ı Parlak’la bağlıyordu. Şimdi Kaan Selma Hanım’ın odasında ve kapı tam kırk iki dakikadır kapalı. Ofiste kimse tek harf yazmıyor.'],
       [N, 'Saat on biri yedi geçe kapı açılıyor. Önce Brif’in kafası çıkıyor, sonra Kaan. Kedi haberi yine önden getiriyor.'],
@@ -44,7 +68,7 @@ export const bolum5 = {
       [N, 'Kaan’ın ekranında koruyucu açılmış: Haliç fotoğrafı. Kaan ekrana değil, pencereden gerçek Haliç’e bakıyor.']],
       ipucu: 'Bir insanın en yalnız anı, herkesin ona baktığı andır. Kime yaklaşacağın, kimden uzak duracağın bugün herkes tarafından görülecek.',
       choices: [
-        { t: 'Kaan’ın masasına git. Bir bardak çay bırak, tek kelime etmeden.', to: 'i0b', set: 'kaana_git', guven: { kaan: +1 } },
+        { t: 'Kaan’ın masasına git. Bir bardak çay bırak, tek kelime etmeden.', to: 'i0b', set: 'kaana_git', guven: { kaan: +1 }, adim: 'i5_maas.kaan' },
         { t: 'Ona alan bırak. Kendi işine dön.', to: 'i0b', set: 'kaan_bosluk' },
         { t: 'Selma Hanım’ın aralık kapısını çal. “Neye karar verdiniz?”', to: 'i0b', set: 'selmaya_sor', guven: { kaan: -1 } }] },
 
@@ -144,8 +168,8 @@ export const bolum5 = {
       ['nurten', 'Yine. Her ay. Ben bir şey demiyorum ama... Neyse. Sen bordronu imzala. Bir de bu dosyayı kapatmama yardım edersen çok sevinirim; gözlerim artık eskisi gibi değil. Ya da al bordronu, git, maaşının tadını çıkar.']],
       ipucu: 'Bir dosyada sayılar, bir insanın gün içinde söylemediği şeyleri söyler. Nurten Abla sana bir şey göstermek istiyor; ama bunu sen istersen.',
       choices: [
-        { t: '“Abla, perşembe akşamı, baskı gecesi. Kim kaçta çıkmış?”', to: 'i2b', set: 'puantaj_bak', delil: 'turnike', guven: { kaan: +1 } },
-        { t: '“Yardım ederim Abla.” Dosyayı birlikte kapatın.', to: 'i2b', set: 'puantaj_yardim', delil: 'turnike', guven: { defne: +1 } },
+        { t: '“Abla, perşembe akşamı, baskı gecesi. Kim kaçta çıkmış?”', to: 'i2b', set: 'puantaj_bak', delil: 'turnike', guven: { kaan: +1 }, adim: 'i5_maas.turnike' },
+        { t: '“Yardım ederim Abla.” Dosyayı birlikte kapatın.', to: 'i2b', set: 'puantaj_yardim', delil: 'turnike', guven: { defne: +1 }, adim: 'i5_maas.turnike' },
         { t: 'Bordronu al. “Bugün maaş günü Abla, sayılara bakmayayım.”', to: 'i2b', set: 'bordro_al', guven: { anne: +1 } }] },
 
     i2b: { set: 'ofis', on: ['nurten'], lines: [
@@ -163,8 +187,33 @@ export const bolum5 = {
       ['nurten', 'Doğru. Maaş günü sayılara bakılmaz. Ben bakarım, sen bakma. Git, annene bir şey al. Annen sevinsin. Benimki sevinmezdi ama seninki sevinir.', 'bordro_al'],
       [N, 'Nurten Abla dosyayı çekmeceye kilitleyip anahtarı yeleğinin cebine atıyor. Ofise bakıyor: Tolga masasında, kupası elinde, sana bakıyor.', '!bordro_al'],
       [N, 'Tolga el sallıyor: “Maaş simidin masanda çırak!” Masanda simit ve bir peçete: “İlk maaş insanın ilk yalnızlığıdır. Hayırlı olsun. T.”']],
+      next: 'g5kanit' },
+
+    // Mini oyun (kanıt): öğlen Nurten Abla seni masasına çağırıyor.
+    g5kanit: { set: 'ofis', on: ['nurten'], lines: [
+      [N, 'Öğleye doğru Nurten Abla seni parmağıyla çağırıyor. Önünde örgüsü, yanında lokum kutusu, kapağı kapalı.'],
+      ['nurten', 'Gel bakayım. Sen bir şey biliyorsun. Yüzünden okunuyor. Ben bir şey demiyorum ama göster.'],
+      [N, 'Nurten Abla örgü şişlerini çapraz bırakıyor. Yirmi altı yılda bunu kaç kere yaptığını kimse bilmiyor.']],
+      ipucu: 'Nurten Abla rakamlara inanır, laflara inanmaz. Ona bir saat ya da bir sayı göster.',
+      oyun: { tur: 'kanit', kim: 'nurten', soru: 'Nurten Abla’ya ne gösteriyorsun?', esyalar: [
+        { id: 'kayit', delil: 'yazici_kaydi', sonuc: 'dogru', tepki: 'Nurten Abla ekrana uzun bakıyor. “On dokuz kırk iki. Ben on dokuz otuzda çıktım. Demek benden on iki dakika sonra.” Şişlerini topluyor.' },
+        { id: 'yalnikat', delil: 'yazim_hatasi', sonuc: 'dogru', tepki: '“Yalnıkat” diye okuyor Nurten Abla. “Bu hatayı ben de gördüm, basılı olanda. Kırmızıyla çizecektim, çizmedim.”' },
+        { id: 'bordro', ad: 'Kendi bordron', t: 'Bu sabah imzaladığın kâğıt. Yirmi sekiz bin dört yüz elli.', sonuc: 'yanlis', tepki: '“Bunu ben hazırladım evladım” diyor Nurten Abla. “Bana kendi yaptığımı mı gösteriyorsun?”' },
+        { id: 'lokum', ad: 'Bir gül lokumu', t: 'Dün masandan aldın. Hâlâ cebinde.', sonuc: 'komik', tepki: 'Nurten Abla lokuma bakıyor, sonra sana. “Hırsız sensin demek.” Gülmüyor. Sonra gülüyor.' }],
+        sonucMetni: { dogru: 'Nurten Abla kutunun kapağını açıyor ve sana bir lokum uzatıyor. Lokum grevi bitti.', yanlis: 'Nurten Abla örgüsünü geri alıyor. “Sonra gel.”', komik: 'Nurten Abla lokumu geri alıp kutuya koyuyor. Kutunun kapağını kapatıyor.' } },
+      choices: [
+        { t: 'Nurten Abla’yı ikna ettin.', to: 'g5kanit_iyi', sonuc: 'dogru', set: 'g5_nurten_ortak', adim: 'i5_maas.nurten' },
+        { t: 'Nurten Abla ikna olmadı.', to: 'g5kanit_kotu', set: 'g5_nurten_kapali' }] },
+
+    g5kanit_iyi: { set: 'ofis', on: ['nurten'], lines: [
+      ['nurten', 'Ben bunu kimseye söylemem. Ama sana söylerim. Bir şey olursa bu masaya gel.'],
+      [N, 'Nurten Abla lokum kutusunu masanın senin tarafına doğru iki parmak itiyor. Yirmi altı yılın en büyük jesti.']],
       next: 'i3' },
 
+    g5kanit_kotu: { set: 'ofis', on: ['nurten'], lines: [
+      ['nurten', 'Git evladım, maaşını harca. Sayılar bana kalsın.'],
+      [N, 'Nurten Abla şişlerini yeniden çapraz değil, düz tutuyor. Örgü kaldığı yerden devam ediyor. Konuşma etmiyor.']],
+      next: 'i3' },
     i3: { set: 'ofis', on: ['defne'], lines: [
       [N, 'Öğle arası. Defne masanın kenarına oturmuş, telefonunda banka uygulaması açık; ekrana bakıp duruyor, sonra telefonu sana çeviriyor.'],
       ['defne', 'Biliyor musun, ilk işim ne olacak? Babama eczanenin kirasının bir ayını vereceğim. Hiçbir şey demeden. Zarfa koyup kasanın altına. Görünce ne yapacak bilmiyorum. Belki kızacak. Belki ağlayacak. İkisi de olur.'],
@@ -222,9 +271,36 @@ export const bolum5 = {
       [N, 'Kaan susuyor. Bir güvercin konuyor, Kaan ayakkabısının ucuyla kırıntıyı ona itiyor. Yüzünde ofiste hiç görmediğin bir sakinlik.'],
       [N, 'Kayısıyı sana bırakıyor. “Annene. İlk maaşın şerefine. Benden.” Sonra kalabalığın içinde kayboluyor.'],
       [N, 'Telefonun titriyor. Arda: “Bugün kafede bir şey var. Kimseye söyleme. Benim doğum günüm. Yirmi dört. Kimse bilmiyor. Sen biliyorsun. Hep bilirdin.”']],
+      next: 'g5ara' },
+
+    // Mini oyun (ara): Köşe Kahve’de Arda arka odada. Doğum günü için bir şey bul.
+    g5ara: { set: 'kafe', lines: [
+      [N, 'Köşe Kahve, akşamüstü. Tezgâhta kimse yok. Arda arka odada süt kasası taşıyor, sesi geliyor, kendisi yok.'],
+      [N, 'Bugün yirmi dört yaşında ve kimse bilmiyor. Sen biliyorsun. Elin boş. Arda dönmeden bir şey bul.']],
+      ipucu: 'Bir kafede tatlı camın altında durur, mum ise hep tezgâhın altındaki çekmecede unutulur.',
+      oyun: { tur: 'ara', soru: 'Arda dönmeden bir kek ve bir mum bul.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'fanus', ad: 'Pasta fanusu', t: 'Fanusun altında havuçlu kekin son dilimi. Üstünde bir peçete: “Arda’ya ayırdım. Kasadaki kız.”' },
+          { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Çekmecede bir kutu doğum günü mumu. Biri yarısına kadar erimiş, pembe. Başka birinin doğum gününden kalmış.' },
+          { yer: 'menu', ad: 'Menü tahtası', bos: true, t: 'Tahtada “Günün tatlısı: yok.” Altına biri tilki çizmiş. Tilki de üzgün.' },
+          { yer: 'tablo', ad: 'Küçük tablo', bos: true, t: 'Tablonun altında bir etiket: “Satılık değildir. Sorarsanız satılıktır.”' },
+          { yer: 'tabure', ad: 'Bar taburesi', bos: true, t: 'Taburenin üstünde biri tek eldiven unutmuş. Öbürü de bir yerde birini bekliyor.' },
+          { yer: 'duvar', ad: 'Tuğla duvar', bos: true, t: 'Tuğlaların arasına bir not sıkıştırılmış: “İnternet şifresi: sorma.”' }],
+        sonucMetni: { tamam: 'Kek tabakta, mum kekin üstünde, çakmak cebinde. Arka odanın kapısı açılıyor.', eksik: 'Arka odanın kapısı açılıyor. Elin hâlâ boş.' } },
+      choices: [
+        { t: 'Arda dönmeden keki ve mumu buldun.', to: 'g5ara_iyi', sonuc: 'tamam', set: 'g5_arda_kek', adim: 'i5_yan.kek' },
+        { t: 'Arda döndü, elin boş.', to: 'g5ara_kotu', set: 'g5_arda_eli_bos' }] },
+
+    g5ara_iyi: { set: 'kafe', on: ['arda'], lines: [
+      [N, 'Arda kasayı yere bırakıyor, tezgâhtaki keki görüyor. Mum yanmıyor ama dimdik duruyor.'],
+      ['arda', 'Bu kek benim mi? Bugün kimse bana bir şey vermedi. Bir dakika. Önlüğümü düzelteyim.']],
       next: 'i5' },
 
-    i5: { set: 'kafe', on: ['arda'], lines: [
+    g5ara_kotu: { set: 'kafe', on: ['arda'], lines: [
+      [N, 'Arda kasayı yere bırakıyor, seni tezgâhın önünde, fanusun yanında buluyor.'],
+      ['arda', 'Acıktın mı? Fanusta bir dilim var ama ayrılmış. Kime ayrıldığını bilmiyorum.']],
+      next: 'i5' },
+    i5: { set: 'kafe', on: ['arda'], sure: 10, lines: [
       [N, 'Köşe Kahve, akşamüstü. Güneş tuğlalara yandan vuruyor. Kafe yarı boş, Arda tezgâhta bir bardağa bir şey çiziyor.'],
       [N, 'Bütün kafe ofise ayrılmış. Masalar birleşmiş, her bardağın altında bir peçete, her peçetede bir tilki. Tilki enflasyonu var.', 'maas_ofis'],
       [N, 'Arda seni görünce bardağı uzatıyor: iki tilki, biri ötekine yirmi dört mumlu minicik bir pasta uzatıyor.'],
@@ -239,9 +315,9 @@ export const bolum5 = {
       [N, 'Cebinde yirmi sekiz bin dört yüz elli liranın bir kısmı, önünde bir doğum günü ve Arda’nın gözleri, cevap bekleyen bir soru gibi.']],
       ipucu: 'Bir doğum günü bazen yalnızca bir gün; bazen iki yıllık bir aradan sonra açılan bir kapı. Ne kadar açık tutacağın sana kalmış.',
       choices: [
-        { t: 'Tezgâhın arkasına geç. Bir mum bul, bir kurabiyeye dik. Şarkıyı söyle.', to: 'i5b', set: 'arda_kutla', guven: { arda: +2, kaan: -1 } },
-        { t: 'Karşıdaki kırtasiyeden ona yeni bir kalem al. Kemirilmemiş.', to: 'i5b', set: 'arda_hediye', guven: { arda: +1 } },
-        { t: '“İyi ki doğdun Arda.” Gülümse. Bardağını al.', to: 'i5b', set: 'arda_kisa' }] },
+        { t: 'Tezgâhın arkasına geç. Bir mum bul, bir kurabiyeye dik. Şarkıyı söyle.', to: 'i5b', set: 'arda_kutla', guven: { arda: +2, kaan: -1 }, adim: 'i5_yan.kutla' },
+        { t: 'Karşıdaki kırtasiyeden ona yeni bir kalem al. Kemirilmemiş.', to: 'i5b', set: 'arda_hediye', guven: { arda: +1 }, adim: 'i5_yan.kutla' },
+        { t: '“İyi ki doğdun Arda.” Gülümse. Bardağını al.', to: 'i5b', set: 'arda_kisa', varsayilan: true }] },
 
     i5b: { set: 'kafe', on: ['arda', 'kaan?maas_ofis', 'tolga?maas_ofis', 'defne?maas_ofis'], lines: [
       [N, 'Tezgâhın arkasına geçiyorsun, Arda şaşırıyor. Kavanozdan bir kurabiye, çekmeceden yarısı erimiş pembe bir mum bulup yakıyorsun.', 'arda_kutla'],
@@ -253,6 +329,8 @@ export const bolum5 = {
       [N, 'Arda tek taraflı gülümsüyor. “Sağ ol.” Bardağını uzatıyor: iki tilki, bir pasta. Çıkıyorsun. Arkana bakmıyorsun ama bardağı da atmıyorsun.', 'arda_kisa'],
       [N, 'Saat yedide kafe bütün ofisle doluyor: Nurten Abla örgüsüyle, Tolga lahmacunla, Defne termosla, Kaan en son, elleri cebinde. Selma Hanım gerçekten terlikle geliyor.', 'maas_ofis'],
       [N, 'Bardağını kaldırıyorsun. “İlk maaşa.” Tolga “İlk yalnızlığa!” diye bağırıyor, herkes gülüyor. Kaan gülmüyor ama bardağını seninkine değdiriyor. Arda tezgâhtan o sesi duyuyor.', 'maas_ofis'],
+      [N, 'Kasadaki kızın ayırdığı havuçlu kekin son dilimi de tabakta. Arda dilimi sana itiyor, sen ona.', 'g5_arda_kek'],
+      [N, 'Eli boş geldin. Arda fark etmiyor, ya da fark etmemiş gibi yapıyor. Fiyonkunu bir kere daha düzeltiyor.', 'g5_arda_eli_bos'],
       [N, 'Eve dönerken aklında iki rakam: 19.50 ve 22.00. Arasında iki saat on dakikalık bir yalan.']],
       next: 'i6' },
 
@@ -275,7 +353,7 @@ export const bolum5 = {
       [N, 'Tapu müdürüne açık konuşmuştun; dayın eve gelip anlatmış, annen o gece uyumamıştı. Şimdi rakamı soruyor, sanki o rakam bir şey kanıtlayacakmış gibi.', 'tapu_acik']],
       ipucu: 'Bir rakam yalnızca bir rakam. Ama bu evde bir rakam, bir sofradan öbürüne taşınır, bir karşılaştırmaya, bir gurura, bir kaygıya dönüşür.',
       choices: [
-        { t: 'Doğruyu söyle: “Yirmi sekiz bin dört yüz elli.”', to: 'i6b', set: 'rakam_dogru', guven: { anne: +1 } },
+        { t: 'Doğruyu söyle: “Yirmi sekiz bin dört yüz elli.”', to: 'i6b', set: 'rakam_dogru', guven: { anne: +1 }, adim: 'i5_maas.dogru' },
         { t: '“Otuz beşin üstünde anne.” Yuvarla. Biraz fazla.', to: 'i6b', set: 'rakam_sisir' },
         { t: '“Söylemem anne. Bu benim. Dayıma da söyleme.”', to: 'i6b', set: 'rakam_sakla', guven: { anne: -1, kaan: +1 } }] },
 
@@ -329,6 +407,8 @@ export const bolum5 = {
       [N, 'Tolga, lokum, iki dakika. Nurten Abla her kelimeyi söyleyip geri almak ister gibi. Yirmi altı yıllık masa arkadaşı. Bir abi.'],
       [N, 'Bugün o dosyayı satır satır gördün ve şimdi o dosya yok. Kimin aklında kaldı? Senin, Nurten Abla’nın; bir de dosyayı alanın.', '!bordro_al'],
       [N, 'Bugün o dosyaya bakmadın, bordronu alıp çıktın. Şimdi o dosya yok ve içinde ne olduğunu hiç bilmeyeceksin. Belki.', 'bordro_al'],
+      [N, '“Sen bana öğlen o kâğıdı göstermiştin” diyor Nurten Abla. “O yüzden seni aradım. Başkasını değil.”', 'g5_nurten_ortak'],
+      [N, '“Seni neden aradım bilmiyorum” diyor Nurten Abla. “Öğlen bana bir şey göstermedin. Ama aradım işte.”', 'g5_nurten_kapali'],
       [N, 'Nurten Abla ne diyeceğini bilemiyor, sen de. Gece yarısını on dört geçiyor. Yarın dokuz yirmide vapurda herkes olacak. Tolga da.']],
       son: true,
       gelecek: 'Gelecek bölüm: Ödünç Bardaklar. Kadıköy’e giden bir vapur, sokakta çay içen yabancılar, kayıp bir mavi dosya ve Arda’nın açtığı bir klasörde, bir fotoğrafın köşesinde, kulpu yapıştırılmış bir kupa.' }

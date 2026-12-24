@@ -23,11 +23,36 @@ import { N } from '../_ortak.js';
 //   Kaan Arda'yı storyboard çizeri olarak tuttu (Selma önerdi). Röportajlar: kaykaylı kız Ece, tavla oynayan Kemal Amca, ayrılmak üzere olan bir çift.
 //   Bitiş: pazartesi mavi puantaj dosyası Defne'nin çekmecesinden çıkar; Selma Defne'yi bir haftalığına uzaklaştırır.
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g6soguk; görev i6_bardak, yan i6_yan. v8 süreli karar (varsayılan defne_sessiz).
+//   v0b -> g6ara (ara): vapurda Defne bardakları sayıyor, on bir; tabak sıranın altında, bardak büfede çay satılıyor -> g6_bardak_tam / g6_bardak_eksik (v4’te anılır) -> v1
+//   v3b -> g6kavga: Kadıköy’de masa kurulmadan kavga (Tolga simit ister, Defne brifi, Kaan kadrajı; balıkçı “Belediye mi dağıtıyor?”) -> v4
+//   v7c -> g6sohbet (sohbet): pazar gecesi Nurten Abla yazıyor, Selma’ya kim söyleyecek -> g6_nurten_beraber / g6_nurten_yalniz (v8’de anılır) -> v8
 export const cast = {};
 
 export const bolum6 = {
-  start: 'v0',
+  start: 'g6soguk',
+  onceki: [
+    ['Gece yarısı Nurten Abla aradı: puantaj dosyası çekmecesinden alınmış.'],
+    ['Turnike Tolga’nın 19.50’de çıktığını söylüyor. Puantajda 19.00-22.00 mesai yazıyor.', 'puantaj_bak'],
+    ['Nurten Abla’yla dosyayı satır satır okudun. Tolga’nın satırında 19.50.', 'puantaj_yardim'],
+    ['Nurten Abla’ya kanıtını gösterdin. Lokum kutusunu sana doğru itti.', 'g5_nurten_ortak'],
+    ['Arda’nın doğum gününde mumu sen yaktın.', 'arda_kutla'],
+    ['Annene ilk maaşı doğru söyledin.', 'rakam_dogru']],
+  gorevler: [
+    { id: 'i6_bardak', ad: 'On iki bardak, on iki yüz', alt: 'Kadıköy’de çekim günü. Feride Hanım’ın bardakları ödünç, Nurten Abla’nın dosyası kayıp.',
+      adimlar: [{ id: 'bardak', ad: 'On ikinci bardağı bul' }, { id: 'kaan', ad: 'Korkulukta Kaan’dan kaçma' }, { id: 'kupa', ad: 'Arda’nın fotoğrafına bak' }, { id: 'defne', ad: 'Dönüşte Defne’ye söz ver' }], gerek: 3,
+      odul: { set: 'i6_bardak', guven: { arda: +1 }, not: 'Arda pazartesi sabahı bir çizim gönderecek: on iki bardak, birinin dibinde küçük bir tilki.' } },
+    { id: 'i6_yan', ad: 'Nurten Abla’yı yalnız bırakma', yan: true, alt: 'Yirmi altı yılın ilk kaybolan dosyası.',
+      adimlar: [{ id: 'soyle', ad: 'Gece aramasını birine anlat' }, { id: 'nurten', ad: 'Selma’ya beraber gitmeyi teklif et' }], gerek: 1,
+      odul: { not: 'Nurten Abla çekmecesine ikinci bir kilit taktıracak. Anahtarını sana gösterecek, vermeyecek.' } }],
   nodes: {
+    g6soguk: { set: 'sokak', soguk: true, lines: [
+      [N, 'Kadıköy çarşısının girişi. Bir katlanır masa, on iki ince belli bardak, bir kum saati.'],
+      [N, 'Bir balıkçı önlüğüyle oturmuş, telefonu ters çevrilmiş. Kum akıyor. Adam uyuyor.'],
+      [N, 'Kamera kayıtta değil. Herkes balıkçıya bakıyor, kimse kameraya.'],
+      [N, 'Bu kum saatinden önce bir vapur kalkacak. Cumartesi sabahı, Karaköy, saat dokuz.']],
+      next: 'v0' },
+
     v0: { set: 'iskele', bolum: 'Bölüm 6 · Ödünç Bardaklar', on: ['kaan', 'defne'], lines: [
       [N, 'Nurten Abla’nın mavi puantaj dosyası dün gece kayboldu. Bu sabah Karaköy iskelesinde herkes gülüyor. Ve dosyayı alan kişi büyük ihtimalle seninle aynı vapura binecek.'],
       [N, 'Saat dokuz, iskele kalabalık: simitçi, çaycı, turist, takım elbiseli adamlar. Martılar korkulukta dizili.'],
@@ -44,8 +69,8 @@ export const bolum6 = {
       [N, 'İskelenin ucundan simit kokusu ve o kalın kahkaha. Tolga geliyor, elinde poşet, omzunda çanta.']],
       ipucu: 'Bir sırrı kimin kulağına koyduğun, o sırrın nasıl büyüyeceğini belirler. Bazen en güvenli yer, hiçbir kulak değildir.',
       choices: [
-        { t: 'Tolga gelmeden Kaan’a fısılda: “Nurten Abla’nın dosyası çalınmış.”', to: 'v0b', set: 'nurten_kaana', guven: { kaan: +1 } },
-        { t: 'Defne’nin koluna gir, yürürken anlat.', to: 'v0b', set: 'nurten_defneye', guven: { defne: +1 } },
+        { t: 'Tolga gelmeden Kaan’a fısılda: “Nurten Abla’nın dosyası çalınmış.”', to: 'v0b', set: 'nurten_kaana', guven: { kaan: +1 }, adim: 'i6_yan.soyle' },
+        { t: 'Defne’nin koluna gir, yürürken anlat.', to: 'v0b', set: 'nurten_defneye', guven: { defne: +1 }, adim: 'i6_yan.soyle' },
         { t: 'Kimseye söyleme. Tolga’yı izle.', to: 'v0b', set: 'nurten_sakla' }] },
 
     v0b: { set: 'iskele', on: ['kaan', 'defne', 'tolga'], lines: [
@@ -62,8 +87,34 @@ export const bolum6 = {
       [N, 'Arda’nın cebinde yeni bir kalem duruyor: siyah, ince uçlu, kemirilmemiş. Senin aldığın.', 'arda_hediye'],
       [N, 'Arda’nın gözleri seninkilerde bir saniye fazla kalıyor; dün mumunu üflerken tuttuğu dilek hâlâ yüzünde yazılı.', 'arda_kutla'],
       [N, 'Vapur yanaşıyor, iskele sallanıyor, turnikeler bipliyor. Hepiniz aynı vapura biniyorsunuz. Dram için daha iyi mekân olamazdı.']],
+      next: 'g6ara' },
+
+    // Mini oyun (ara): vapurun salonunda Defne bardakları sayıyor. On bir.
+    g6ara: { set: 'vapur', lines: [
+      [N, 'Vapur iskeleden ayrılıyor. Defne torbayı açıp bardakları sayıyor. On bir. Bir daha sayıyor. Yine on bir.'],
+      [N, '“Feride Hanım’ın bardakları” diyor Defne, sesi incelmiş. “Ödünç. On iki. Kendi elimle saydım.”']],
+      ipucu: 'İnce belli bir bardak tabağından ayrı düşer. Bir vapurda kaybolan bardak ise hep çay kokan yere gider.',
+      oyun: { tur: 'ara', soru: 'Vapur Kadıköy’e varmadan on ikinci bardağı bul.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'sol_sira', ad: 'Ahşap sıra', t: 'Sıranın altında ince belli bir bardağın tabağı. Altın yaldızlı kenar. Feride Hanım’ın. Tabak burada, bardak yok.' },
+          { yer: 'sise', ad: 'Büfedeki şişe', t: 'Büfede, şişelerin yanında, altın kenarlı bir bardak. Çaycı içine çay koymuş, satıyor. “Kimin bu? Güzelmiş.”' },
+          { yer: 'can', ad: 'Can simidi', bos: true, t: 'Can simidinin altında Tolga’nın çantası. Ağzından beyaz bir kupanın kulpu görünüyor. Bardak değil.' },
+          { yer: 'sag_sira', ad: 'Sağdaki sıra', bos: true, t: 'Sırada bir teyze örgü örüyor. Senin bardağa baktığını görüp yünü ona doğru çekiyor.' },
+          { yer: 'koridor', ad: 'Kırmızı halı', bos: true, t: 'Halıda bir simit susamı yolu. Biri salonu boydan boya yiyerek geçmiş. Tolga, kesin.' }],
+        sonucMetni: { tamam: 'Bardağı çaycıdan geri alıyorsun, bir çay parası karşılığında. Tabağına oturuyor. On iki.', eksik: 'Vapur yanaşıyor. Tabak elinde, bardak hâlâ bir yerde.' } },
+      choices: [
+        { t: 'On ikinci bardağı buldun.', to: 'g6ara_iyi', sonuc: 'tamam', set: 'g6_bardak_tam', adim: 'i6_bardak.bardak' },
+        { t: 'On ikinci bardak bulunamadı.', to: 'g6ara_kotu', set: 'g6_bardak_eksik' }] },
+
+    g6ara_iyi: { set: 'vapur', on: ['defne'], lines: [
+      [N, 'Bardağı Defne’nin avucuna koyuyorsun. Defne bardağı tabağına oturtuyor, tıklayan sesi dinliyor.'],
+      ['defne', 'On iki. Çaycıya çay parası mı verdin? Kendi bardağımıza? Bunu bütçeye yazacağım.']],
       next: 'v1' },
 
+    g6ara_kotu: { set: 'vapur', on: ['defne'], lines: [
+      [N, 'Defne tabağı torbaya geri koyuyor, bardaksız. Dudaklarını sıkıyor.'],
+      ['defne', 'Feride Hanım’a ben söylerim. Sen söyleme. Benim elimden çıktı.']],
+      next: 'v1' },
     v1: { set: 'vapur_guverte', on: ['kaan', 'arda', 'defne', 'tolga'], lines: [
       [N, 'Vapurun salonu ahşap sıralarla dolu. Çaycı “Çay, simit, tost!” diye bağırıyor. Camlar tuzlu, martılar arkada bulut gibi.'],
       [N, 'Ekip dağılıyor. Tolga dört çay alıyor, ödemenize izin vermiyor. Kaan cam kenarında oturmuş, kamera dizinde. Yanı boş.'],
@@ -140,8 +191,8 @@ export const bolum6 = {
       [N, 'Vapurun düdüğü uzun ve boğuk, bütün körfezi dolduruyor. Halatlar atılıyor.']],
       ipucu: 'Bir karış çok az bir mesafe; ama bazen bir ay kadar uzun. Ne yaparsan yap, bu iki dakika aklında kalacak. Kaan’ın da.',
       choices: [
-        { t: 'Elini o bir karışın üstünden geçir. Onunkinin üstüne koy.', to: 'v3b', set: 'korkuluk_el', guven: { kaan: +2, arda: -1 } },
-        { t: '“Kaan Bey, vapurda el ele tutuşmak deneme süresine dahil mi?”', to: 'v3b', set: 'korkuluk_saka', guven: { kaan: +1 } },
+        { t: 'Elini o bir karışın üstünden geçir. Onunkinin üstüne koy.', to: 'v3b', set: 'korkuluk_el', guven: { kaan: +2, arda: -1 }, adim: 'i6_bardak.kaan' },
+        { t: '“Kaan Bey, vapurda el ele tutuşmak deneme süresine dahil mi?”', to: 'v3b', set: 'korkuluk_saka', guven: { kaan: +1 }, adim: 'i6_bardak.kaan' },
         { t: 'Elini korkuluktan çek. Kalabalığa karış.', to: 'v3b', set: 'korkuluk_geri', guven: { kaan: -1 } }] },
 
     v3b: { set: 'vapur_guverte', on: ['kaan'], lines: [
@@ -153,11 +204,13 @@ export const bolum6 = {
       [N, 'Kalabalıkta Arda’nın omzu omzuna çarpıyor. “Pardon.” Seni görüp gülümsüyor. Kaan iskelenin ucundan görüyor, kamerasını indiriyor.', 'korkuluk_geri'],
       [N, 'İskelede kalabalık seni sürüklüyor, bir an herkesi kaybediyorsun. Sonra kalabalık açılıyor, hepsi rıhtımda seni bekliyor. Bir ekip gibi. Bir anlığına.'],
       [N, 'Kadıköy balık, kahve ve kitap kokuyor. Çarşının girişinde Defne masayı kurmuş: on iki bardak, demlik, kum saati.']],
-      next: 'v4' },
+      next: 'g6kavga' },
 
     v4: { set: 'sokak', on: ['kaan', 'defne', 'tolga'], lines: [
       [N, 'Kadıköy çarşısının girişi: balıkçı, turşucu, sahaf. Defne’nin masası ortada, karton tabelada: “Bir çay. Beş dakika. Telefonu ters çevir.”'],
       [N, 'İnsanlar önce geçip gidiyor. Sonra biri duruyor, sonra biri daha. Kaan biraz geride kamerada. Tolga her bardağı bir şakayla uzatıyor.'],
+      [N, 'Masada on iki bardak. Hepsi Feride Hanım’ın. Defne her misafirden sonra bir daha sayıyor.', 'g6_bardak_tam'],
+      [N, 'Masada on bir ince belli bardak, bir de kâğıt bardak. Defne kâğıt bardağı en arkaya, utanarak koyuyor.', 'g6_bardak_eksik'],
       [N, 'İlk misafir kaykaylı bir kız: on dokuz yaşında, yeşil saç, altı küpe. Telefonu ters çevirmek ona fiziksel acı veriyor, yüzünü buruşturuyor.'],
       [N, 'Kum saati dönüyor. Kız önce ayağını yere vuruyor. Sonra bardağa, koyulaşan renge bakıyor. Üçüncü dakikada omuzları iniyor, beşincide bir şey söylüyor.'],
       [N, 'Defne her misafirden sonra bir not alıyor. Kaan kayıttan başını kaldırmıyor. Tolga çaycı gibi koşturuyor.'],
@@ -189,6 +242,23 @@ export const bolum6 = {
       [N, 'Eğilip bağcığını bağlarken biri yanına çömeliyor: kot ceket, çizim defteri. Arda. Etrafına bakıyor; ekip ileride.']],
       next: 'v5' },
 
+    // Kadıköy’de masa kurulmadan kavga kurulmuş.
+    g6kavga: { set: 'sokak', on: ['tolga', 'defne', 'kaan'], lines: [
+      [N, 'Kadıköy çarşısının girişi, sabah on. Masa daha kurulmadan kavga kurulmuş.'],
+      ['tolga', 'Masaya simit koyalım. Çayın yanında simit olmazsa insan durmaz.'],
+      ['defne', 'Brifte simit yok. Brifte çay var, beş dakika var, ters telefon var.'],
+      ['tolga', 'Brifler değişir kızım. Simit değişmez.'],
+      ['kaan', 'Simit kadraja girerse reklam simidin olur. Kadrajda bardak olacak.'],
+      [N, 'Kaan tripodu üçüncü kere yer değiştiriyor. Bir balıkçı tezgâhından eğilip bakıyor: “Belediye mi dağıtıyor bunu?”'],
+      ['defne', 'Hayır amca. Reklam.'],
+      ['tolga', 'Evet amca. Bedava. Gel otur.'],
+      [N, 'Balıkçı oturuyor. Önlüğü ıslak, eli balık kokuyor. Defne kum saatini çeviriyor. Kaan kamerayı açıp kapatıyor, yine açıyor.'],
+      ['kaan', 'Tolga, bu ilk misafirimiz değil. Bu prova.'],
+      ['tolga', 'Prova da insandır Kaan. Amca, simit?'],
+      ['defne', 'Simit yok!'],
+      [N, 'Balıkçı simidi alıyor, çayı alıyor, telefonunu ters çeviriyor. Beşinci dakikada uyuyor. Kaan çekmeyi unutmuş.']],
+      tepki: [{ satir: 7, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme çırak. Reklamın ilk kuralı: otur.' }, { t: '(kum saatini çevir)', y: 0 }, { t: 'Abi, yapma.', y: -1, cevap: 'Yaparım. On dört yıldır yapıyorum.' }] }],
+      next: 'v4' },
     v5: { set: 'sokak', on: ['arda'], lines: [
       [N, 'Arka sokakta bir sahafın önünde kitap kasaları, birinde bir kedi uyuyor. Arda seni tentenin altına, gölgeye çekiyor.'],
       ['arda', 'Açtım. Kaynak_K. Şifre bir tarihti. Altı rakam. Bir, dokuz, sıfır, dokuz, bir, beş. On dokuz Eylül iki bin on beş. Ne demek bilmiyorum. Ama açıldı.'],
@@ -205,8 +275,8 @@ export const bolum6 = {
       [N, 'Uzaktan, çay bahçesinin oradan Kaan’ın sesi geliyor: “{ad}! Nerede kaldın?” Arda telefonu göğsüne bastırıyor.']],
       ipucu: 'Bir fotoğraf binlerce kelimedir; ama yalnızca, ona yeterince uzun bakarsan. Arda’ya ne kadar güvendiğin, ne kadar bakmana izin vereceğini belirler.',
       choices: [
-        { t: '“Göster. Birlikte bakalım. Büyüt.”', to: 'v5b', set: 'kupa_bak', delil: 'kupa', if: 'arda>=3', guven: { arda: +1 } },
-        { t: '“Bana gönder. Kimseye göstermeyeceğim. Söz.”', to: 'v5b', set: 'kupa_gonder', delil: 'kupa', if: 'arda_foto' },
+        { t: '“Göster. Birlikte bakalım. Büyüt.”', to: 'v5b', set: 'kupa_bak', delil: 'kupa', if: 'arda>=3', guven: { arda: +1 }, adim: 'i6_bardak.kupa' },
+        { t: '“Bana gönder. Kimseye göstermeyeceğim. Söz.”', to: 'v5b', set: 'kupa_gonder', delil: 'kupa', if: 'arda_foto', adim: 'i6_bardak.kupa' },
         { t: '“Şimdi değil Arda. Kaan çağırıyor. Akşam.”', to: 'v5b', set: 'kupa_sonra', guven: { arda: -1, kaan: +1 } }] },
 
     v5b: { set: 'sokak', on: ['arda'], lines: [
@@ -266,8 +336,8 @@ export const bolum6 = {
       [N, 'Defne’nin sesi çatlıyor. Termosun kapağı elinden kayıp güverteye düşüyor ve yuvarlanıyor; ikiniz de eğilmiyorsunuz.']],
       ipucu: 'Defne her şeyi istiyor. Bazen her şeyi vermek bir kalkan olur, bazen bir yük. Bir söz ise ancak tutulursa bir şeydir.',
       choices: [
-        { t: '“Söz. Bundan sonra her şeyi. Ne olursa olsun.”', to: 'v7b', set: 'defne_soz', guven: { defne: +1 } },
-        { t: 'Şimdi anlat: Nurten’in dosyası, kupa, Tolga’nın vapurdaki sorusu. Her şey.', to: 'v7b', set: 'defne_hepsi', guven: { defne: +2, kaan: -1 } },
+        { t: '“Söz. Bundan sonra her şeyi. Ne olursa olsun.”', to: 'v7b', set: 'defne_soz', guven: { defne: +1 }, adim: 'i6_bardak.defne' },
+        { t: 'Şimdi anlat: Nurten’in dosyası, kupa, Tolga’nın vapurdaki sorusu. Her şey.', to: 'v7b', set: 'defne_hepsi', guven: { defne: +2, kaan: -1 }, adim: 'i6_bardak.defne' },
         { t: '“Defne, bazı şeyleri seni korumak için söylemiyorum.”', to: 'v7b', set: 'defne_mesafe', guven: { defne: -1 } }] },
 
     v7b: { set: 'vapur_guverte', mood: 'safak', on: ['defne'], lines: [
@@ -299,9 +369,38 @@ export const bolum6 = {
       [N, 'Pazar. Baban balkonda, dizinde deri defter. İlk sayfada bir vapur ve not: “Kadıköy. Pazar. R.” Annen mutfaktan bakıyor, sormuyor. Henüz.', 'maas_baba'],
       [N, 'Pazar. Annen sessiz, baban gazeteye vapur çiziyor. Senin kafanda panonun bütün kâğıtları.', '!maas_anne'],
       [N, 'Pazar sessiz geçiyor. Arda’nın çizimleri geliyor: on iki misafir, on iki bardak, on iki küçük tilki. Kaan’dan tek mesaj: “Pazartesi erken gel. Selma’ya söyleyeceğim.”']],
+      next: 'g6sohbet' },
+
+    // Mini oyun (sohbet): pazar gecesi Nurten Abla yazıyor.
+    g6sohbet: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Pazar gecesi, on bir. Telefonun titriyor. Nurten Abla. Nurten Abla mesaj yazmaz, arar. Bu gece yazıyor, harf harf.']],
+      ipucu: 'Nurten Abla yirmi altı yıldır o masada yalnız. Ona yarın sabah yanında olacağını söylemek, bir dosyadan çok şey bulur.',
+      oyun: { tur: 'sohbet', kim: 'nurten', soru: 'Nurten Abla yazıyor. Cevap ver.', akis: [
+        ['nurten', 'uyumadın değil mi. ben de uyumadım'],
+        ['nurten', 'anahtar bulundu. yeleğimin öbür cebindeymiş. dosya yok ama'],
+        { secenek: [
+          { t: 'Abla, kendini suçlama. Dosya bulunur.', y: 1, cevap: [['nurten', 'bulunur da kimin elinden bulunur']] },
+          { t: 'Selma Hanım biliyor mu?', y: 0, cevap: [['nurten', 'bilmiyor. yarın söyleyeceğim. ya da söyleyemeyeceğim']] },
+          { t: 'Abla, belki kendin kaldırdın.', y: -1, cevap: [['nurten', 'ben bir şey kaldırırsam yerini bilirim evladım. yirmi altı yıldır']] }] },
+        ['nurten', 'yarın selma’ya ben mi söyleyeyim. sen mi'],
+        { secenek: [
+          { t: 'Beraber söyleyelim. Sabah, ilk iş.', y: 1, sonuc: 'beraber', cevap: [['nurten', 'beraber. tamam. lokum getiririm. iki kutu']] },
+          { t: 'Sen söyle abla. Senin dosyan.', y: -1, sonuc: 'yalniz', cevap: [['nurten', 'tamam. ben söylerim. ben bir şey demiyorum ama söylerim']] }] }],
+        sonucMetni: { beraber: 'Nurten Abla bir gül atıyor. Sonra bir lokum. Emoji kullanmayı bu gece öğrenmiş.', yalniz: 'Nurten Abla “tamam” yazıyor. Sonra çevrimdışı. Sonra yine çevrimiçi.' } },
+      choices: [
+        { t: 'Nurten Abla’yla Selma’ya beraber gideceksiniz.', to: 'g6sohbet_iyi', sonuc: 'beraber', set: 'g6_nurten_beraber', adim: 'i6_yan.nurten' },
+        { t: 'Nurten Abla Selma’ya yalnız gidecek.', to: 'g6sohbet_kotu', set: 'g6_nurten_yalniz' }] },
+
+    g6sohbet_iyi: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Telefonu komodine bırakıyorsun. Yarın erken çıkacaksın. Annen bunu bilmiyor ama kahvaltını şimdiden hazırlamış.'],
+      [N, 'Buzdolabında sarı bir not: “Erken çıkarsan bunu ye.” Annen her şeyi senden önce biliyor.']],
       next: 'v8' },
 
-    v8: { set: 'ofis', on: ['selma', 'defne', 'kaan', 'tolga', 'nurten'], lines: [
+    g6sohbet_kotu: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Telefonu komodine bırakıyorsun. Ekran bir süre daha yanıyor. Nurten Abla hâlâ çevrimiçi.'],
+      [N, 'Yirmi altı yıldır o masada. Yarın sabah da orada olacak. Yalnız.']],
+      next: 'v8' },
+    v8: { set: 'ofis', on: ['selma', 'defne', 'kaan', 'tolga', 'nurten'], sure: 10, lines: [
       [N, 'Pazartesi sabahı. Herkes ayakta, kimse masasında değil. Defne’nin masasının etrafında yarım daire, ortada elinde mavi dosyayla Selma Hanım.'],
       [N, 'Mavi, köşeleri yıpranmış, kapağına elle yazılmış: “Puantaj. Bu ay.” Nurten Abla’nın dosyası.'],
       [N, 'Merdivende bir şey sezmiştin. Kapı ardına kadar açıktı, Selma Hanım’ın sesi koridora taşıyordu. Tolga simitleri bırakmış, dağıtmamış.'],
@@ -316,11 +415,13 @@ export const bolum6 = {
       ['selma', 'Defne. Bir hafta evde kalacaksın. Bu bir ceza değil. Bir ara. Bu dosyayı kimin koyduğunu bilmiyorum. Ama burada çıktı. Kadroya bir kişi alınacak ve bu ofiste kimin neyi sakladığını bilmeden kimseyi alamam.'],
       [N, 'Brif yazıcıdan inip Defne’nin bacağına sürtünüyor. Defne okşamıyor, elleri termosta donmuş. Kedi yine de ayrılmıyor. Kimin suçsuz olduğunu bilen biri varsa o da Brif.'],
       [N, 'Pencereden Haliç’in sabah ışığı giriyor; köprüde oltalar, bir vapur düdüğü. Dünya her zamanki gibi; bu oda hariç.'],
-      [N, 'Defne başını eğiyor. Bütün ofis sana bakıyor. Herkes Defne’yle ortak olduğunu biliyor. Ya da tersini.']],
+      [N, 'Defne başını eğiyor. Bütün ofis sana bakıyor. Herkes Defne’yle ortak olduğunu biliyor. Ya da tersini.'],
+      [N, 'Nurten Abla kalabalığın arkasından sana bakıyor. Selma Hanım’a beraber gidecektiniz. Selma Hanım sizden önce davranmış.', 'g6_nurten_beraber'],
+      [N, 'Nurten Abla kalabalığın arkasında, yalnız. Dün gece “Ben söylerim” demişti. Söyleyememiş.', 'g6_nurten_yalniz']],
       ipucu: 'Bir arkadaşı herkesin önünde savunmak bir kalkandır; ama elinde bir kılıç yoksa kalkan kırılabilir. Yanlış zamanda söylenen doğru bir isim, doğru kişiyi uyarabilir.',
       choices: [
         { t: '“Defne almadı. Çekmeceye biri koydu. Bunu kanıtlayacağım.”', to: 'v8b', set: 'defne_kalkan', guven: { defne: +2, kaan: +1 } },
-        { t: 'Sus. Şimdi değil. Defne’nin elini sık, bir kez.', to: 'v8b', set: 'defne_sessiz', guven: { defne: -1 } },
+        { t: 'Sus. Şimdi değil. Defne’nin elini sık, bir kez.', to: 'v8b', set: 'defne_sessiz', guven: { defne: -1 }, varsayilan: true },
         { t: '“Tolga abi, dosyanın alındığı akşam Nurten Abla’nın masasındaydın.”', to: 'v8b', set: 'tolga_sucla', guven: { kaan: -1, defne: +1 } }] },
 
     v8b: { tel: { ad: 'Mesajlar', tur: 'dm' }, set: 'ofis', on: ['selma', 'defne', 'kaan', 'tolga', 'nurten'], lines: [

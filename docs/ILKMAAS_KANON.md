@@ -119,3 +119,25 @@ Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrınt�
   anne; ödül kaan +1). s1b süreli karar (varsayılan defne_sus). s5b -> g3ara (saksının arkasında yedinci sayfanın hatasız eski taslağı; camlı odada
   dört çay halkası; kolonda "Sızıntılar asansörde") -> s6. s6b -> g3anne (iki ekmek, dayın ve Sevgi geliyor, tilkili tişört) -> s7.
   s7b bölündü: baklavadan sonra g3sevgi (balkonda Sevgi: bir sandalye için on yedi imza; g3_sevgi_kadro / _ajans / _sus) -> s7c.
+
+## Görevler ve mini oyunlar (4-6. bölüm eki)
+Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; o bayrak aynı ya da sonraki bölümde bir satırda anılır.
+Gizem kuralı: yeni ipuçları yalnızca oyuncunun gördüğü delillerden (Defne’nin çıkış listesi, yazıcı kaydı, kupa) türer; çözümü değiştirmez.
+- 4: soğuk açılış (Demlik’in halısında üç çift çorap). Görev `i4_iz` “Yazıcının hafızası” (yazici = yazici_bak, kagit = g4ara, selma = selma_yazici,
+  sakla = tolga_sakla; 3 yeter; ödül defne +1). Yan `i4_yan` (baba = baba_cizim / baba_sus, arda = arda_iceri / arda_merdiven, kaan = g4sohbet).
+  m8 süreli karar (varsayılan supheli_yok). m1b -> g4ara: Kaan simide, Defne lavaboya; Demlik’te Nurten Abla’nın kâğıt defteri (“Perşembe: bir top
+  açıldı, 500. Cuma sabah: 340.” yüz altmış sayfa = beş kopya; dört dağıtıldı) ve saksının dibinde “misafir 1907” notu → g4_kagit_hesap / g4_kagit_yok
+  (m6 ve m8’de). m4b -> g4sohbet: gece Kaan yazar (“sen bana inanıyor musun”) → g4_kaan_inan / g4_kaan_mesafe (m6’da). m7b -> g4sira: perşembe
+  gecesinin saatleri (18.00 Selma, 19.30 Nurten, 19.42 misafir baskı, 19.50 Tolga, 21.30 Defne ve oyuncu, 22.30 Kaan) → g4_saat_dizili (m8’de
+  “sekiz dakika”) / g4_saat_karisik.
+- 5: soğuk açılış (Nurten Abla’nın gece yarısı araması). Görev `i5_maas` (kaan = kaana_git, turnike = puantaj_bak / puantaj_yardim, nurten = g5kanit,
+  dogru = rakam_dogru; ödül anne +1). Yan `i5_yan` (kek = g5ara, kutla = arda_kutla / arda_hediye). i5 süreli karar (varsayılan arda_kisa).
+  i2b -> g5kanit: öğlen Nurten Abla “Yüzünden okunuyor, göster” (yazıcı kaydı ya da Yalnıkat doğru; bordro yanlış; cebindeki gül lokumu komik) →
+  g5_nurten_ortak (lokum kutusunu iki parmak sana iter; i8’de “sen bana o kâğıdı göstermiştin”) / g5_nurten_kapali. i4 -> g5ara: Köşe Kahve’de Arda arka
+  odada; fanusta “Arda’ya ayırdım. Kasadaki kız.” notlu havuçlu kek, tezgâhın altında yarısı erimiş pembe mum → g5_arda_kek / g5_arda_eli_bos (i5b’de).
+- 6: soğuk açılış (Kadıköy’de kum saati, uyuyan balıkçı). Görev `i6_bardak` (bardak = g6ara, kaan = korkuluk_el / korkuluk_saka, kupa = kupa_bak /
+  kupa_gonder, defne = defne_soz / defne_hepsi; ödül arda +1). Yan `i6_yan` (soyle = nurten_kaana / nurten_defneye, nurten = g6sohbet).
+  v8 süreli karar (varsayılan defne_sessiz). v0b -> g6ara (vapur salonu): Defne on bir bardak sayar; altın kenarlı tabak sıranın altında, bardak büfede
+  çaycı içinde çay satıyor; can simidinin altında Tolga’nın çantasından kupanın kulpu → g6_bardak_tam / g6_bardak_eksik (v4’te kâğıt bardak).
+  v3b -> g6kavga: Kadıköy’de masa kurulmadan kavga (Tolga simit, Defne brif, Kaan kadraj); balıkçı “Belediye mi dağıtıyor?” deyip oturur, beşinci
+  dakikada uyur. v7c -> g6sohbet: pazar gecesi Nurten Abla yazar (anahtar yeleğinin öbür cebindeymiş) → g6_nurten_beraber / g6_nurten_yalniz (v8’de).
