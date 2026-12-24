@@ -26,9 +26,105 @@ export const cast = {};
 
 const G = 'bahce'; // gündüz ışığı
 
+// GÖREVLER VE MİNİ OYUNLAR: g3soguk soğuk açılış (çatı kapısı, gece) -> c0 · g3ara kombi bakımında Tolga'nın dolaştığı salon (ara; ev plakası)
+//   g3nev balkonda Nevzat Bey ve sardunyalar (uzun konuşma) · g3anne annenle yazışma (sohbet) · c9 süreli karar (varsayılan: kıpırdama, dinle).
+//   Yeni bayraklar (sonraki bölümler kullanmaz): g3_melahat / g3_kira / g3_sus
 export const bolum3 = {
-  start: 'c0',
+  start: 'g3soguk',
+  onceki: [
+    ['Umut’un mikrofonu salı sabahı on biri on iki geçe senin boş evinde bir erkek sesi kaydetti.'],
+    ['Gri kapüşonlun gardıroptan kayboldu. Yerde bir nane sakızı kâğıdı vardı.'],
+    ['Kapının üstüne kimseye söylemeden bir saç teli koydun.', 'sac_teli'],
+    ['Koridora eski telefonunla gizli bir kamera kurdun.', 'kamera'],
+    ['Ece’ye kapüşonlunu sordun.', 'ece_kapusonlu'],
+    ['Ece’nin telefonunda bisikletli bir çocuk gördün. “Kuzenim” dedi.']],
+  gorevler: [
+    { id: 'e3_kira', ad: 'Kapıdaki yabancı', alt: 'Ev sahibinin yeğeni kapıda, kira artıyor, Ece gece kayboluyor. Bu evde kim kimden ne saklıyor?',
+      adimlar: [{ id: 'tolga', ad: 'Tolga’ya kapıda dur de' }, { id: 'salon', ad: 'Tolga’nın dolaştığı yerlere bak' }, { id: 'iz', ad: 'Islak izi fotoğrafla' },
+        { id: 'anne', ad: 'Annene içini dök' }, { id: 'kapusonlu', ad: 'Kapüşonlu genci kaçırma' }], gerek: 3,
+      odul: { guven: { ece: +1 }, not: 'Ece sana daha çok güveniyor · ipucu: Gece Fırını’nda gece çalışan biri var.' } }],
   nodes: {
+    g3soguk: { set: 'apartman', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece yarısını geçiyor. Çatı arasına çıkan son basamaklar, tozun ortasında açılmış bir yol.'],
+      [N, 'Paslı bir kapının ardında iki ses. Biri tanıdık. Biri çok genç.'],
+      [N, 'Kapının önünde, elinde sıcak bir kese kâğıdı, sen. Kâğıttan fırın kokusu yükseliyor.'],
+      [N, 'Ama bu kapıya gelmeden önce başka bir kapıyı açman gerekecek. Bu sabah zil çalıyor.']],
+      next: 'c0' },
+
+    // Mini oyun (ara): kombi bakımı sırasında salon.
+    g3ara: { set: 'ev', mood: G, lines: [
+      [N, 'Kombici banyoda anahtar takımını açıyor. Nevzat Bey balkonda sardunyalara bakıyor. Tolga salonda, telefonu elinde, evi geziyor.'],
+      [N, 'Tolga bir yere dokunuyor, sonra bir yere daha. Ev sahibi gibi değil, emlakçı gibi. Onun baktığı yerlere sen de bak.']],
+      ipucu: 'Fotoğraf çeken biri ışık ister, açı ister, düzen ister.',
+      oyun: { tur: 'ara', soru: 'Tolga salonda neye dokundu?', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'perde', ad: 'Mavi perde', t: 'Perde yine bir karış aralanmış. Tolga’nın telefonu tam bu açıdan bakıyordu. Salı sabahı da böyle aralıktı.' },
+          { yer: 'saksi', ad: 'Sardunya', t: 'Saksı yine sola çekilmiş, tozdaki eski dairenin yanına. Biri bu saksının kadrajda nerede durduğunu ezberlemiş.' },
+          { yer: 'balkon_kapi', ad: 'Balkon kapısı', t: 'Kolda taze bir parmak izi, kremli. Tolga az önce cebinden bir krem çıkarıp ellerine sürdü.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda kombicinin ayakkabı izi. Kombici masum. Kombici yalnızca kombiye bakıyor.' },
+          { yer: 'gunes', ad: 'Güneşli parke', bos: true, t: 'Güneş yine parkede. Tolga da tam buraya bakıp “ışık güzel” diyor. Işığın suçu yok.' }],
+        sonucMetni: { tamam: 'Perde, saksı, kremli bir el. Salı sabahı bu evde fotoğraf çekildi. Çeken de şimdi salonunda.', eksik: 'Tolga dönüp sana gülümsüyor. Sen de gülümsüyorsun. Kimse bir şey bulmuyor.' } },
+      choices: [
+        { t: 'Tolga’nın izlerini takip ettin.', to: 'c1', sonuc: 'tamam', adim: 'e3_kira.salon' },
+        { t: 'Tolga’yı uzaktan izledin.', to: 'c1' }] },
+
+    // Uzun, karşılıklı konuşma: balkonda Nevzat Bey.
+    g3nev: { set: 'ev', mood: G, on: ['nevzat'], tepki: [
+      { satir: 5, secenekler: [{ t: '(gülümse)', y: 1, ifade: 'gulumse', cevap: 'Gülme. Ciddiyim. Sardunya küser.' }, { t: '(başını salla)', y: 0 }, { t: 'Çiçek konuşmaz.', y: -1, ifade: 'kizgin', cevap: 'Konuşmaz. Dinler. Sizin kuşak bunu bilmez.' }] }],
+      lines: [
+      [N, 'Tolga kapıdan çıkıyor. Nevzat Bey çıkmıyor. Balkonda, sardunyaların önünde, elinde bir paket gübre.'],
+      ['nevzat', 'Melahat bunları akşamüstü sulardı. Sabah sulayan çiçeği yakar derdi. Güneş suyu kızdırırmış.'],
+      [N, '“Siz de akşam mı suluyorsunuz?” diyorsun.'],
+      ['nevzat', 'Ben hiç sulamadım. Kırk yıl o suladı, ben baktım. Şimdi bakıyorum, sulayan yok.'],
+      [N, 'Gübreyi saksıya serpiyor, ölçerek. Bir kaşık, bir kaşık daha. Kâğıda inanan adam gübreye de ölçüyle inanıyor.'],
+      ['nevzat', 'Konuşurdu bunlarla. Ben gülerdim. Şimdi ben konuşuyorum. Melahat duysa gülerdi.'],
+      [N, '“Ne diyorsunuz onlara?”'],
+      ['nevzat', 'Kira artmayacak diyorum. Onlar da inanmıyor. Çiçekler de Tolga’yı tanıyor galiba.'],
+      [N, 'Nevzat Bey ilk kez gülüyor. Bıyığı kıpırdıyor. Sonra gülmeyi kesiyor, aralık kapıdan sahanlıktaki sahipsiz saksıya bakıyor.'],
+      ['nevzat', 'Kapıdaki saksıya dondurma çubuğu kim dikti? “Ben de koparmadım.” Sen mi yazdın?'],
+      [N, '“Ben yazmadım” diyorsun. Doğru söylüyorsun.'],
+      ['nevzat', 'Melahat da böyle şeyler yazardı. Saksılara not. Sonra bir gün yazmadı.'],
+      [N, 'Gübre paketini katlayıp ceketinin cebine koyuyor. Kâğıda inanan adam, kimin yazdığını bilmediği bir notun karşısında. Ne diyeceksin?']],
+      ipucu: 'Nevzat Bey kâğıda inanır. Ona söylediğin söz, kâğıda yazılmış gibi aklında kalır.',
+      choices: [
+        { t: '“Melahat Hanım’ın sardunyalarını ben sularım. Akşamüstü.”', to: 'g3nev2', set: 'g3_melahat', guven: { nevzat: +1 } },
+        { t: '“Kira konusunu Tolga’ya bırakmayın Nevzat Bey. Siz konuşun.”', to: 'g3nev2', set: 'g3_kira' },
+        { t: 'Bir şey deme. Saksıyı biraz sağa, eski yerine çek.', to: 'g3nev2', set: 'g3_sus' }] },
+
+    g3nev2: { set: 'ev', mood: G, on: ['nevzat'], lines: [
+      ['nevzat', 'Akşamüstü. Sabah değil. Bunu bir kâğıda yazayım, buzdolabına asarsın.', 'g3_melahat'],
+      [N, 'Cebinden bir not kâğıdı çıkarıp yazıyor: “Akşamüstü. Bir bardak.” Altına imza atıyor. Bir sulama talimatına imza atan tek ev sahibi.', 'g3_melahat'],
+      ['nevzat', 'Tolga işten anlar. Ben kâğıttan anlarım. Kâğıt da diyor ki artış sınırlı. Bakarız.', 'g3_kira'],
+      [N, 'Bakarız. Bu şehrin en kalabalık semti. Ama Nevzat Bey bunu söylerken sana bakıyor, Tolga’nın gittiği kapıya değil.', 'g3_kira'],
+      [N, 'Saksıyı eski dairesinin üstüne oturtuyorsun. Nevzat Bey bakıyor, bir şey demiyor. Sonra başını bir kere eğiyor. Teşekkür bu.', 'g3_sus'],
+      [N, 'Merdivenden Tolga’nın sesi geliyor: “Dayı, gidiyoruz!” Nevzat Bey son bir kez sardunyalara bakıp çıkıyor.']],
+      next: 'c3' },
+
+    // Mini oyun (sohbet): iskeleye giderken annen yazıyor.
+    g3anne: { set: 'sokak', mood: G, lines: [
+      [N, 'İskeleye yürürken telefon titriyor. Annen. Annen mesaj atmaz, sesli mesaj atar. Bu sefer yazmış. Demek ki bir şey var.']],
+      ipucu: 'Annen her şeyi sorar ama asıl sorusu en sondadır.',
+      oyun: { tur: 'sohbet', kim: 'anne', soru: 'Annen yazıyor. Kira lafını Saniye Teyze’den duymuş.', akis: [
+        ['anne', 'kira artıyormuş. doğru mu'],
+        ['anne', 'kim söyledi deme. komşular konuşur'],
+        { secenek: [
+          { t: 'Doğru. Otuz sekiz bin diyorlar.', y: 1, cevap: [['anne', 'otuz sekiz mi'], ['anne', 'bizim burada o paraya ev alırsın. küçük ama alırsın']] },
+          { t: 'Hallederiz anne, merak etme.', y: 0, cevap: [['anne', 'merak etme diyenler hep merak ettirir']] },
+          { t: 'Saniye Teyze’yle mi konuşuyorsun?!', y: -1, cevap: [['anne', 'konuşuyorum. kadın beni senden çok arıyor']] }] },
+        ['anne', 'burak bankada müdür yardımcısı oldu biliyorsun'],
+        ['anne', 'dön gel demiyorum. diyorum ki odan duruyor'],
+        { secenek: [
+          { t: 'Biliyorum anne. Ama burada bir şey kuruyorum.', y: 1, cevap: [['anne', 'ne kuruyorsun'], ['anne', 'tamam sorma dersin. sormuyorum. aferin']] },
+          { t: 'Burak’a tebrikler.', y: 0, cevap: [['anne', 'kendin söyle. o da seni soruyor']] },
+          { t: 'Odamı misafir odası yapın.', y: -1, cevap: [['anne', 'yaptık zaten. yatak senin yatağın ama']] }] },
+        ['anne', 'kapıyı iki kez kilitle'],
+        { secenek: [
+          { t: 'İki kez. Her zaman.', y: 1, cevap: [['anne', 'aferin']] },
+          { t: 'Bu binada herkes zaten öyle yapıyor.', y: 0, cevap: [['anne', 'herkes yapıyorsa bir sebebi vardır']] }] }],
+        sonucMetni: { iyi: 'Annen bir kalp atıyor. Sonra bir kalp daha. Sonra bir vişne fotoğrafı.', orta: 'Annen “tamam” yazıyor. Annenin “tamam”ı on dakika sürer.', kotu: 'Annen sesli mesaj atıyor. Dinlemiyorsun. Biliyorsun ne dediğini.' } },
+      choices: [
+        { t: 'Annene içini döktün.', to: 'c5', sonuc: 'iyi', adim: 'e3_kira.anne' },
+        { t: 'Annenle kısa yazıştın.', to: 'c5' }] },
     c0: { set: 'ev', mood: G, bolum: 'Bölüm 3 · Kapıdaki Yabancı', on: ['nevzat', 'tolga'], lines: [
       [N, 'Saat onu iki geçe kapı çalıyor. Nevzat Bey’in arkasındaki adam “Günaydın” diyor. Ve sen bu sesi tanıyorsun. Duvarın öbür tarafından. Duvar_1.'],
       [N, 'Lacivert takım, kravat yok, saçlar jöleyle geriye. Ayağında çorapsız, parlak, kahverengi makosenler. Ağzında sakız, hiç durmuyor.'],
@@ -49,9 +145,9 @@ export const bolum3 = {
       ['tolga', 'Ee? Girebilir miyiz? Ustanın vakti kısa. Benim de.']],
       ipucu: 'Bir sesi tanıdığını söylemek bir silahı erken çekmektir; susmak onu saklamak. Kapının hakkını savunmak ise bir sınır çizer.',
       choices: [
-        { t: '“Bu sesi tanıyorum. Salı sabahı on biri on iki geçe evimdeydiniz.”', to: 'c1', set: 'tolga_yuzles', guven: { nevzat: -1 } },
-        { t: 'Kenara çekil, gülümse. İzle.', to: 'c1', set: 'tolga_izle' },
-        { t: '“Kiracının evine haber vermeden girilmez. Sizin sözünüz, Nevzat Bey bana söyledi.”', to: 'c1', set: 'kapi_hakki', guven: { nevzat: +1 } }] },
+        { t: '“Bu sesi tanıyorum. Salı sabahı on biri on iki geçe evimdeydiniz.”', to: 'g3ara', set: 'tolga_yuzles', guven: { nevzat: -1 }, adim: 'e3_kira.tolga' },
+        { t: 'Kenara çekil, gülümse. İzle.', to: 'g3ara', set: 'tolga_izle' },
+        { t: '“Kiracının evine haber vermeden girilmez. Sizin sözünüz, Nevzat Bey bana söyledi.”', to: 'g3ara', set: 'kapi_hakki', guven: { nevzat: +1 }, adim: 'e3_kira.tolga' }] },
 
     c1: { set: 'ev', mood: G, on: ['nevzat', 'tolga'], lines: [
       [N, 'Tolga’nın çenesi bir an duruyor. Sonra yine çiğniyor: “Salı mı? Salı ben Ataşehir’deydim. Üç tapu, iki sözleşme. Takvimim açık, bakın isterseniz.”', 'tolga_yuzles'],
@@ -73,7 +169,7 @@ export const bolum3 = {
       [N, 'Üç şey birden oluyor: banyodaki iz kuruyor, salonda Nevzat Bey sarı bir yaprağı avucunda tutuyor, koridorda Tolga Ece’nin kapı kolunu bırakmıyor. Nereye koşuyorsun?']],
       ipucu: 'Bir iz birkaç dakika içinde kurur. Yaşlı bir adamın avucundaki yaprak da bir şeyin başlangıcı olabilir. Bir kapı kolu ise sorulmayı bekliyor.',
       choices: [
-        { t: 'Telefonu çıkar, ıslak izi fotoğrafla. Kurumadan.', to: 'c2', set: 'iz_foto', delil: 'makosen', toast: 'Fotoğraf çekildi. Topuktaki çentik net.' },
+        { t: 'Telefonu çıkar, ıslak izi fotoğrafla. Kurumadan.', to: 'c2', set: 'iz_foto', delil: 'makosen', adim: 'e3_kira.iz', toast: 'Fotoğraf çekildi. Topuktaki çentik net.' },
         { t: 'Nevzat Bey’in yanına git: “Melahat Hanım sabah mı sulardı, akşam mı?”', to: 'c2', set: 'nevzat_sardunya', guven: { nevzat: +1 } },
         { t: 'Koridora yürü: “O kapı Ece’nin. Kilitli. Neden açmaya çalışıyorsunuz?”', to: 'c2', set: 'tolga_takip', guven: { ece: +1 } }] },
 
@@ -98,9 +194,9 @@ export const bolum3 = {
       [N, 'Tolga zarfı havada sallıyor, Nevzat Bey öksürüyor. Bir şey demen lazım. Ece’nin adına değil, kendi adına.']],
       ipucu: 'Pazarlık bir kapıyı aralık tutar, yasa onu kilitler. Susmak ise bir zarfı cebine koymaktır; sonra çıkarması zor olur.',
       choices: [
-        { t: '“Otuz sekiz değil. Yirmi iki diyelim, konuşalım.”', to: 'c3', set: 'pazarlik' },
-        { t: '“Kira artışı TÜFE’yle sınırlı. Bunu yazılı isteriz.”', to: 'c3', set: 'yasa', guven: { nevzat: -1 }, toast: 'Tolga’nın sakızı durdu.' },
-        { t: 'Zarfı al. Hiçbir şey söyleme.', to: 'c3', set: 'sus_kabul', guven: { ece: +1 } }] },
+        { t: '“Otuz sekiz değil. Yirmi iki diyelim, konuşalım.”', to: 'g3nev', set: 'pazarlik' },
+        { t: '“Kira artışı TÜFE’yle sınırlı. Bunu yazılı isteriz.”', to: 'g3nev', set: 'yasa', guven: { nevzat: -1 }, toast: 'Tolga’nın sakızı durdu.' },
+        { t: 'Zarfı al. Hiçbir şey söyleme.', to: 'g3nev', set: 'sus_kabul', guven: { ece: +1 } }] },
 
     c3: { set: 'apartman', on: ['ece', 'tolga'], lines: [
       ['tolga', 'Yirmi iki. Güzel rakam. Ama piyasa öyle konuşmuyor. Ben konuşmuyorum, piyasa konuşuyor. Otuz iki diyelim. Size özel. Amcamın hatırına.', 'pazarlik'],
@@ -153,9 +249,9 @@ export const bolum3 = {
       [N, 'Umut mu, Ege mi? Ya da ikisi birden. Valla zor seçim.']],
       ipucu: 'Bir akşamüstü iki kişiye birden verilemez. Ya da verilir ve o akşam üç kişinin akşamı olur.',
       choices: [
-        { t: 'Umut’a yaz: “Geliyorum. Ekipmanı ben taşırım.”', to: 'c5', set: 'iskele_umut', guven: { umut: +1 } },
-        { t: 'Ege’ye yaz: “Geliyorum. Simit iki tane olsun.”', to: 'c5', set: 'iskele_ege', guven: { ege: +1 } },
-        { t: 'İkisine de yaz: “Beşte iskelede. Hep birlikte kaydederiz.”', to: 'c5', set: 'iskele_ucu', toast: 'İki mesaj da okundu. İki cevap da gelmedi.' }] },
+        { t: 'Umut’a yaz: “Geliyorum. Ekipmanı ben taşırım.”', to: 'g3anne', set: 'iskele_umut', guven: { umut: +1 } },
+        { t: 'Ege’ye yaz: “Geliyorum. Simit iki tane olsun.”', to: 'g3anne', set: 'iskele_ege', guven: { ege: +1 } },
+        { t: 'İkisine de yaz: “Beşte iskelede. Hep birlikte kaydederiz.”', to: 'g3anne', set: 'iskele_ucu', toast: 'İki mesaj da okundu. İki cevap da gelmedi.' }] },
 
     c5: { set: 'iskele', mood: G, on: ['umut?iskele_umut', 'ege?iskele_ege', 'umut?iskele_ucu', 'ege?iskele_ucu'], lines: [
       [N, 'Kadıköy iskelesi, akşamüstü beş. Güneş Haydarpaşa’nın arkasına iniyor, su turuncu. Vapurlar yanaşıp kalkıyor, her biri ayrı tonda düdük çalıyor.'],
@@ -201,8 +297,8 @@ export const bolum3 = {
       [N, 'Yanındaki kişi bakışını takip edip “Ne oldu?” diye soruyor. Çocuk otobüsün arkasından yeniden beliriyor ve köşeye yaklaşıyor. Üç saniye, belki dört.']],
       ipucu: 'Koşan biri kalabalıkta iz bırakır ama gürültü de yapar. Bir fotoğraf sessizdir. Bırakmak ise bazen bir kapıyı açık tutar.',
       choices: [
-        { t: 'Koş. Peşinden git.', to: 'c7', set: 'kovala', delil: 'kapusonlu' },
-        { t: 'Telefonu kaldır, yakınlaştır, fotoğraf çek.', to: 'c7', set: 'foto_cek', delil: 'kapusonlu' },
+        { t: 'Koş. Peşinden git.', to: 'c7', set: 'kovala', delil: 'kapusonlu', adim: 'e3_kira.kapusonlu' },
+        { t: 'Telefonu kaldır, yakınlaştır, fotoğraf çek.', to: 'c7', set: 'foto_cek', delil: 'kapusonlu', adim: 'e3_kira.kapusonlu' },
         { t: 'Bırak. Simidini yiyen birinin peşine düşülmez.', to: 'c7', set: 'birak', guven: { ece: +1 } }] },
 
     c7: { set: 'sokak', mood: 'gece', on: [], lines: [
@@ -276,10 +372,11 @@ export const bolum3 = {
       [N, 'Abla. Kuzen değil, abla. Ece: “Sus. Biri var.” Mavi ışık sönüyor. Kapının ardında iki kişi nefesini tutuyor.'],
       [N, 'Sen de tutuyorsun. Ekmeklerin kokusu kapının altından içeri sızıyordur. Ece bu kokuyu tanır. Bir adım geri mi, bir adım ileri mi?'],
       [N, 'Kalbin küt küt. Merdiven ışığı sönmek üzere.']],
+      sure: 8,
       ipucu: 'Kapıyı çalmak bir sırrı ikiye böler. Dinlemek onu bütün tutar ama sana ait olmaz. Bir kese ekmek ise bazen bir cümleden çok şey söyler.',
       choices: [
         { t: 'Kapıyı yavaşça çal. Üç kez.', to: 'c10', set: 'cati_cal' },
-        { t: 'Kıpırdama. Dinlemeye devam et.', to: 'c10', set: 'cati_dinle', guven: { ece: -1 } },
+        { t: 'Kıpırdama. Dinlemeye devam et.', to: 'c10', set: 'cati_dinle', guven: { ece: -1 }, varsayilan: true },
         { t: 'Kese kâğıdını kapının önüne bırak. Üstüne yaz: “Cemal Abi’den. Ben aşağıdayım.” İn.', to: 'c10', set: 'cati_not', guven: { ece: +1 }, toast: 'Kapının ardında biri ağladı. Çok kısa.' }] },
 
     c10: { tel: { ad: 'Mesajlar', tur: 'dm' }, set: 'ev', mood: 'safak', son: true, on: ['ece?cati_cal'], lines: [
