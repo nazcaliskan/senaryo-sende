@@ -24,9 +24,104 @@ import { N } from '../_ortak.js';
 
 export const cast = {};
 
+// GÖREVLER VE MİNİ OYUNLAR: g3soguk soğuk açılış (yedinci sayfa) -> s0 · s1b süreli karar (varsayılan: kalemi uzat)
+//   g3ara gece boş ofiste kâğıt izleri (ara; ofis plakası) · g3anne annenle yazışma (sohbet) · s7b bölündü (s7c): g3sevgi balkonda Sevgi (uzun konuşma)
+//   Yeni bayraklar (sonraki bölümler kullanmaz): g3_sevgi_kadro / g3_sevgi_ajans / g3_sevgi_sus
 export const bolum3 = {
-  start: 's0',
+  start: 'g3soguk',
+  onceki: [
+    ['Çay Ocağı için “Demini bekle” fikri doğdu. Sunum sabaha basıldı.'],
+    ['Fikri Köşe Kahve’de Arda’ya anlattın.', 'arda_fikir'],
+    ['Baskı gecesi yazıcının ekranında bir an “misafir” yazısını gördün.', 'yazici_gordu'],
+    ['Basılı kopyada bir yazım hatası vardı: “Yalnıkat.” Hatayı üstlendin.', 'hata_ustlen'],
+    ['Basılı kopyada bir yazım hatası vardı: “Yalnıkat.” “Ben öyle yazmadım” dedin.', 'hata_inkar'],
+    ['Annene KPSS’ye kaydolmayacağını söyledin.', 'kpss_ret']],
+  gorevler: [
+    { id: 'i3_sizinti', ad: 'Yedinci sayfa', alt: 'Fikrin rakip ajansın sunumunda çıktı, hatasıyla birlikte. Sızıntı kimden?',
+      adimlar: [{ id: 'hata', ad: 'Hatanın sırrını söyle' }, { id: 'durust', ad: 'Bildiğini saklama' }, { id: 'ofis', ad: 'Gece ofiste izleri ara' },
+        { id: 'turnike', ad: 'Turnike kaydını iste' }, { id: 'anne', ad: 'Annenle sofrayı kurtar' }], gerek: 3,
+      odul: { guven: { kaan: +1 }, not: 'Kaan sana daha çok güveniyor · ipucu: sızan kâğıt ekrandan değil, yazıcıdan çıktı.' } }],
   nodes: {
+    g3soguk: { set: 'ofis', soguk: true, lines: [
+      [N, 'Bir sunum dosyası, rakip ajansın logosuyla. Yedinci sayfa.'],
+      [N, 'Büyük harflerle bir slogan. Ve sloganın içinde bir kelime: YALNIKAT.'],
+      [N, 'Bu hatayı daha önce bir kere gördün. Kendi ajansında, kendi sayfanda, perşembe gecesi.'],
+      [N, 'Şimdi o sayfa Feride Hanım’ın elinde. Ve Feride Hanım gülmüyor.']],
+      next: 's0' },
+
+    // Mini oyun (ara): gece boş ofiste kâğıt izleri.
+    g3ara: { set: 'ofis', mood: 'gece', lines: [
+      [N, 'Ofis boşalmış. Brif yazıcının üstünde, gözleri yarı açık. Kaan camlı odada, ışığı yanık.'],
+      [N, 'Perşembe gecesi bu ofiste bir kâğıt doğdu, bir kâğıt kayboldu. Kâğıtlar iz bırakır.']],
+      ipucu: 'Ekrandaki dosya ile basılı kâğıt aynı değil. Farkı nerede bulursun?',
+      oyun: { tur: 'ara', soru: 'Perşembe gecesinden kalan izleri bul.', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'buyuk_saksi', ad: 'Büyük saksının arkası', t: 'Buruşuk “satmaz” kâğıtlarının arasında bir çıktı: yedinci sayfanın eski hâli, “Yalnız” doğru yazılmış. Hata ilk taslakta yok.' },
+          { yer: 'cam_oda', ad: 'Camlı toplantı odası', t: 'Masada perşembeden kalan çay halkaları. Dört bardak. O gece burada dört kişi oturmuş, biri erken kalkmış.' },
+          { yer: 'kolon', ad: 'Beton kolon', t: 'Tolga’nın sökülen tabelasının yerinde yeni bir kâğıt: “Fikirler merdivende gelir. Sızıntılar asansörde.” Asansör yok ki.' },
+          { yer: 'saksi', ad: 'Pencere önündeki saksı', bos: true, t: 'Kaktüs. Not hâlâ yerinde: “Sulamayın.” Bu ofiste kurallara uyan tek canlı kaktüs.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Karaköy’ün ışıkları. Karşıda Parlak Ajans’ın tabelası yanıp sönüyor. İnadına parlak.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda kedi tüyü, çay lekesi, bir de senin gölgen. Hiçbiri konuşmuyor.' }],
+        sonucMetni: { tamam: 'Doğru yazılmış bir taslak, dört bardak, bir şaka. Hata dosyada değil, kâğıtta doğmuş.', eksik: 'Kaan camlı odadan çıkıyor. Aramayı yarına bırakıyorsun.' } },
+      choices: [
+        { t: 'Kâğıt izlerini buldun.', to: 's6', sonuc: 'tamam', adim: 'i3_sizinti.ofis' },
+        { t: 'Ofiste biraz dolaştın.', to: 's6' }] },
+
+    // Mini oyun (sohbet): eve giderken annen yazıyor.
+    g3anne: { set: 'sokak', mood: 'gece', lines: [
+      [N, 'Eve yürürken telefon titriyor. Annen. Büyük harfler yok, ünlem yok. Bu sakinlik iyiye işaret değil.']],
+      ipucu: 'Annenin asıl haberi hep son mesajdadır.',
+      oyun: { tur: 'sohbet', kim: 'anne', soru: 'Annen yazıyor. Akşam misafir var.', akis: [
+        ['anne', 'eve gelirken ekmek al'],
+        ['anne', 'iki tane'],
+        { secenek: [
+          { t: 'Neden iki? Kim geliyor?', y: 1, cevap: [['anne', 'dayın. sevgi de geliyor'], ['anne', 'belediyeden. kadrolu']] },
+          { t: 'Tamam.', y: 0, cevap: [['anne', 'tamam deme. üç al']] },
+          { t: 'Çok yorgunum anne.', y: -1, cevap: [['anne', 'ekmek almak yormaz. yorgunluk o kat da çıkar']] }] },
+        ['anne', 'dayın iş soracak. ne diyeceğini düşün'],
+        { secenek: [
+          { t: 'Doğruyu söylerim.', y: 1, cevap: [['anne', 'doğruyu söyle ama yumuşak söyle'], ['anne', 'dayın yumuşak sever']] },
+          { t: 'Her şey yolunda derim.', y: 0, cevap: [['anne', 'ben de öyle dedim zaten']] },
+          { t: 'Dayıma ne?', y: -1, cevap: [['anne', 'dayına çok şey. dayın seni tapuya sokacaktı']] }] },
+        ['anne', 'bi de düzgün giyin. o tilkili tişörtü giyme'],
+        { secenek: [
+          { t: 'O tişört benim şansım.', y: 1, cevap: [['anne', 'şansın dolapta kalsın bu akşam']] },
+          { t: 'Hangi tilkili tişört?', y: 0, cevap: [['anne', 'bilirsin hangisi. arda’nın çizdiği']] }] }],
+        sonucMetni: { iyi: 'Annen bir ekmek emojisi atıyor. Üç tane. Mesaj anlaşıldı.', orta: 'Annen “görüşürüz” yazıyor. Görüşeceksiniz. Dayınla birlikte.', kotu: 'Annen arıyor. Açıyorsun. On dakika ekmek konuşuyorsunuz.' } },
+      choices: [
+        { t: 'Annenle akşamı planladın.', to: 's7', sonuc: 'iyi', adim: 'i3_sizinti.anne' },
+        { t: 'Ekmekleri aldın.', to: 's7' }] },
+
+    // Uzun, karşılıklı konuşma: yemekten sonra balkonda Sevgi.
+    g3sevgi: { set: 'ev', mood: 'gece', on: ['sevgi'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme! Bir sandalye için on yedi imza. Ben saydım.' }, { t: '(gülümse)', y: 0 }, { t: 'Abartıyorsun.', y: -1, ifade: 'saskin', cevap: 'Gel bir gün, sen say.' }] },
+      { satir: 9, secenekler: [{ t: 'Sen de mutlu musun?', y: 1, cevap: 'Sorma. Sorarsan cevap vermem gerekir.' }, { t: '(sus)', y: 0 }, { t: 'Ben öyle yaşayamam.', y: -1, cevap: 'Herkes öyle der. Sonra on yedi imza atar.' }] }],
+      lines: [
+      [N, 'Baklavadan sonra Sevgi seni balkona çekiyor. Elinde iki bardak çay, birini uzatıyor. İçeriden dayının kahkahası geliyor.'],
+      ['sevgi', 'Kurtuldun mu? Dayım tapu anlatmaya başladı. Bir saat daha sürer.'],
+      [N, '“Sen belediyede ne yapıyorsun gerçekten?” diyorsun.'],
+      ['sevgi', 'Sandalye taşıyorum. Kâğıt üstünde değil, gerçekten. Bir sandalye bir masadan öbürüne geçecekse on yedi imza lazım.'],
+      [N, 'Çayından bir yudum alıyorsun. Karaköy’de bir sandalye taşımak için bir kedinin izni yeter.'],
+      ['sevgi', 'Sen anlat. Reklamcılık nasıl? Annen “büyük bir müşteri” diyor. Çok gururlu.'],
+      [N, '“Büyük müşteri bir çay ocağı” diyorsun. “Ama büyük bir çay ocağı.”'],
+      ['sevgi', 'Çay ocağı mı? Bizim katın çay ocağı da büyük. Müdürün yarısı orada geçiyor.'],
+      [N, 'İkiniz de gülüyorsunuz. Sevgi bardağı korkuluğa dayıyor, sokağa bakıyor.'],
+      ['sevgi', 'Ama mutlusun gibi. Yorgun ama mutlu. Ben mutlu değilim ama yorgun da değilim. Kadro böyle bir şey.'],
+      [N, 'Sevgi bunu gülerek söylüyor. Gülmesi bir an aksıyor. Sonra çayını bitirip sana dönüyor.'],
+      ['sevgi', 'Annen beni örnek gösteriyor, biliyorum. Sana ne demem gerekiyor? “Gel kadroya”, değil mi?']],
+      ipucu: 'Sevgi bir şey sormuyor aslında. Bir şey söylemek istiyor. Ona hangi kapıyı açtığın, içeride ne konuşulacağını değiştirmez ama onu değiştirir.',
+      choices: [
+        { t: '“Kadro güzel bir sandalye Sevgi. Ama ben ayakta durmayı seçtim.”', to: 'g3sevgi2', set: 'g3_sevgi_kadro' },
+        { t: '“Sen de gel bir gün ajansa. Bir kedi var, sandalyeleri o taşıyor.”', to: 'g3sevgi2', set: 'g3_sevgi_ajans' },
+        { t: 'Bir şey deme. Bardağını onunkine tokuştur.', to: 'g3sevgi2', set: 'g3_sevgi_sus' }] },
+
+    g3sevgi2: { set: 'ev', mood: 'gece', on: ['sevgi'], lines: [
+      ['sevgi', 'Ayakta durmak. Bunu dayıma söyleme. Ayakta duran yeğeni oturtmak için bir dilekçe yazar.', 'g3_sevgi_kadro'],
+      ['sevgi', 'Kedi mi? Kediyle çalışmak. Bizde kedi olsa on yedi imzayla sahiplenilir.', 'g3_sevgi_ajans'],
+      [N, 'Sevgi gülüyor. Bu sefer gülmesi aksamıyor.', 'g3_sevgi_ajans'],
+      [N, 'Bardaklar tokuşuyor. Sevgi bir şey demiyor. Demesine gerek yok; ikiniz de aynı yerden aynı sokağa bakıyorsunuz.', 'g3_sevgi_sus'],
+      [N, 'İçeriden annenin sesi: “Çaylar soğudu, gelin!” Sevgi bardağını alıp içeri giriyor. Dayın kalkmak üzere.']],
+      next: 's7c' },
     s0: { set: 'ofis', bolum: 'Bölüm 3 · Yedinci Sayfa', on: ['feride', 'selma', 'kaan', 'defne'], delil: 'yazim_hatasi', lines: [
       [N, 'Cuma sabahı, ön sunum günü. Ama Demlik’in kapısında hasır bir sepet var, herkes telefonunu içine bırakıyor. Seninki on ikinci. Bir şeyler ters.'],
       [N, 'Herkes oturmuş, kimse konuşmuyor. Masadaki demlik bomboş. Kavanoz’da kimse çay koymadıysa bu yas ilanı demek.'],
@@ -47,7 +142,7 @@ export const bolum3 = {
       ['feride', 'Kimse bir şey söylemeyecek mi?']],
       ipucu: 'Bir şeyi bilmek bir şeydir; onu müşterinin önünde söylemek başka. Kaan da Defne de bunu duyacak.',
       choices: [
-        { t: '“O hata yalnızca basılı kopyada vardı. Dosyada değil. Sızan bir kâğıt.”', to: 's0b', set: 'hata_soyle', guven: { kaan: +1, defne: +1 } },
+        { t: '“O hata yalnızca basılı kopyada vardı. Dosyada değil. Sızan bir kâğıt.”', to: 's0b', set: 'hata_soyle', guven: { kaan: +1, defne: +1 }, adim: 'i3_sizinti.hata' },
         { t: 'Sus. Kaan’ın gözlerine bak. Bu onun toplantısı.', to: 's0b', set: 'hata_sus', guven: { kaan: -1 } }] },
 
     s0b: { set: 'ofis', on: ['feride', 'selma', 'kaan', 'tolga'], lines: [
@@ -92,10 +187,10 @@ export const bolum3 = {
       [N, 'Arda’ya söylemedin, kimseye söylemedin. Ama Arda’nın sorusu hâlâ aklında: “Sizin ajans da mı giriyor?” Üstelik Arda Parlak’a çizim yapıyor.', '!arda_fikir']],
       ipucu: 'Bir itiraf, sızıntıyı bulmaz ama birinin sana güvenini ölçer. Bir yalan da öyle; daha uzun sürer.',
       choices: [
-        { t: '“Arda’ya anlattım. Aşağıdaki barmen. Eski bir arkadaş. Parlak’a çizim yapıyor.”', to: 's1b', set: 'itiraf_arda', if: 'arda_fikir', guven: { kaan: +1, arda: -1 } },
+        { t: '“Arda’ya anlattım. Aşağıdaki barmen. Eski bir arkadaş. Parlak’a çizim yapıyor.”', to: 's1b', set: 'itiraf_arda', if: 'arda_fikir', guven: { kaan: +1, arda: -1 }, adim: 'i3_sizinti.durust' },
         { t: '“Kimseye anlatmadım.”', to: 's1b', set: 'kimseye', if: '!arda_fikir' },
         { t: '“Kimseye anlatmadım.”', to: 's1b', set: ['kimseye', 'kimseye_yalan'], if: 'arda_fikir' },
-        { t: '“Kimseye. Ama aşağıdaki barmen Parlak’a çizim yapıyor; bilmeniz gerek.”', to: 's1b', set: 'sakla_arda', if: '!arda_fikir', guven: { arda: -1, kaan: +1 } }] },
+        { t: '“Kimseye. Ama aşağıdaki barmen Parlak’a çizim yapıyor; bilmeniz gerek.”', to: 's1b', set: 'sakla_arda', if: '!arda_fikir', guven: { arda: -1, kaan: +1 }, adim: 'i3_sizinti.durust' }] },
 
     s1b: { set: 'ofis', on: ['kaan', 'tolga', 'defne'], lines: [
       [N, 'Kaan gözlerini kapatıp açıyor. “Barmen. Parlak’a çizim yapan barmen. Senin eski arkadaşın.” Kâğıda beşinci isim olarak Arda’yı yazıyor, yanına soru işareti.', 'itiraf_arda'],
@@ -114,11 +209,12 @@ export const bolum3 = {
       [N, 'Merdivende sana pembe bir not uzatan kız bu. “Ortak?” O soru işareti hâlâ cebinde duruyor.', 'merdiven_birlikte'],
       [N, 'Fikre ikinizin adını yazdırmıştın; Defne’nin adı panoda seninkinin yanında. Şimdi o ad bir listeye de yazılmak üzere.', 'kredi_defne'],
       [N, 'Kaan’ın kalemi Defne’nin adının üstünde. Çizgi mi çekecek, soru işareti mi? Herkes nefesini tutmuş.']],
+      sure: 9,
       ipucu: 'Bir rakibi savunmak sana bir şey kaybettirmez gibi görünür. Ama ikinizin adı yan yana yazılırsa, birlikte de silinebilirsiniz.',
       choices: [
         { t: '“Kuzeni Parlak’ta diye Defne suçlu olmaz. Bu adil değil.”', to: 's2', set: 'defne_savun', guven: { defne: +2, kaan: -1 } },
         { t: 'Defne’ye dön. “Ozan’a bir şey söyledin mi? Gözüme bakarak söyle.”', to: 's2', set: 'defne_sor', guven: { kaan: +1 } },
-        { t: 'Bir şey deme. Yere düşen kalemi alıp Defne’ye uzat.', to: 's2', set: 'defne_sus', guven: { defne: +1 } }] },
+        { t: 'Bir şey deme. Yere düşen kalemi alıp Defne’ye uzat.', to: 's2', set: 'defne_sus', guven: { defne: +1 }, varsayilan: true }] },
 
     s2: { set: 'ofis', on: ['kaan', 'defne', 'selma', 'tolga'], lines: [
       [N, 'Herkes sana dönüyor, Defne de. Gözleri ıslak ama ağlamıyor. Kaan kalemi Defne’nin adından kaldırıyor. “Haklısın. Adil değil. Ama bu hafta kimse adil olmayacak.”', 'defne_savun'],
@@ -232,7 +328,7 @@ export const bolum3 = {
       [N, 'Nurten Abla gözlüklerini yeniden takıp sana bakıyor ve bir şey bekliyor; bir soru, bir lokum, herhangi bir şey.']],
       ipucu: 'Nurten Abla bir şeyi uzatıyor gibi; ama her uzatılan şey alınmak için değil. Bir kapıyı zorlamak, o kapıyı bir daha açmayabilir.',
       choices: [
-        { t: '“Perşembe akşamının turnike kaydını görebilir miyim?”', to: 's5b', set: 'nurten_kayit' },
+        { t: '“Perşembe akşamının turnike kaydını görebilir miyim?”', to: 's5b', set: 'nurten_kayit', adim: 'i3_sizinti.turnike' },
         { t: 'Kutuyu aç, iki lokum al. Birini ona ver. “Başka ne biliyorsun Abla?”', to: 's5b', set: 'nurten_dedikodu' },
         { t: '“Bunu Selma Hanım’a sen söylemelisin.”', to: 's5b', set: 'selmaya_git', guven: { kaan: +1 } }] },
 
@@ -248,7 +344,7 @@ export const bolum3 = {
       [N, 'Masana dönerken Tolga başını kaldırıp gülüyor ve kupasını şerefe der gibi, gövdesinden tutarak kaldırıyor.'],
       ['tolga', 'Nurten Abla seni de mi kaptı çırak? Dikkat et, lokumları zehirli değil ama sözleri yapışkan. Gel, sana bir şey göstereyim. Yeni bir fikir. Bu sefer Parlak çalamayacak, çünkü kâğıda bile yazmadım.'],
       [N, 'Tolga parmağıyla şakağına vurup gülüyor, herkes gülüyor, Nurten Abla bile. Ama hesap makinesi bir an duruyor.']],
-      next: 's6' },
+      next: 'g3ara' },
 
     s6: { set: 'ofis', mood: 'gece', on: ['kaan'], lines: [
       [N, 'Saat sekiz ve ofis boş. Yalnızca Selma Hanım’ın odasının kapısı aralık, içeride lamba yanıyor; bir de Kaan’ın masası.'],
@@ -286,7 +382,7 @@ export const bolum3 = {
       ['kaan', 'Eve git. Ailen bekler. Benimki beklemez artık, alıştılar. Seninkiler daha alışmamış. Alıştırma.'],
       [N, 'Merdivende Kaan yine her katta ışığı yakıyor, sen geçince kapatıyor. Hanın kapısında bir şey diyecek gibi duruyor, demiyor, gidiyor.'],
       [N, 'Telefon titriyor. Annen: “Dayın geldi. Sevgi de. Yemek hazır. Nerdesin?” Sonra: “KPSS’nin son günü bugün. Unutmadın değil mi?”']],
-      next: 's7' },
+      next: 'g3anne' },
 
     s7: { set: 'ev', on: ['anne', 'baba', 'dayi', 'sevgi'], lines: [
       [N, 'Kurtuluş’ta salon bayram gibi: açılır masa açılmış, en iyi örtü serilmiş. Başköşede tapuda çalışan dayın, yanında kuzenin Sevgi, belediyede memur, ailenin gözbebeği.'],
@@ -316,7 +412,10 @@ export const bolum3 = {
       [N, 'Sevgi şaşırıyor, kimse ona gerçekten sormamış. Önce “İyi işte” diyor, sonra anlatıyor: dosyalar, damgalar, beşte biten mesai. Sonra sesini alçaltıyor.', 'sofra_sevgi'],
       ['sevgi', 'Doğrusu sıkılıyorum. Çok. Ama babam mutlu. Annem mutlu. Ben de mutlu olmam gerektiğini biliyorum. Senin işin heyecanlı. Bazen kıskanıyorum. Söyleme kimseye.', 'sofra_sevgi'],
       [N, 'Baklava açılıyor. Dayın en büyük dilimi sana ayırıyor: “Reklamcılar tatlı sever.” Kendi esprisine kendi gülüyor. Sevgi göz deviriyor, göz göze gelip gülüyorsunuz.'],
-      [N, 'Annen herkesin çayını tazeliyor. Senin bardağına gelince yavaşlıyor, tam ağzına kadar dolduruyor. Söylemediği her şey bu bardakta.'],
+      [N, 'Annen herkesin çayını tazeliyor. Senin bardağına gelince yavaşlıyor, tam ağzına kadar dolduruyor. Söylemediği her şey bu bardakta.']],
+      next: 'g3sevgi' },
+
+    s7c: { set: 'ev', on: ['anne', 'baba', 'dayi', 'sevgi'], lines: [
       [N, 'Dayın kapıda elini omzuna koyuyor. “Tapuda mülakat iki ay sonra. Sana bir yer tutuyorum. Puanın olursa olur. Düşün.” Kapı kapanıyor.'],
       [N, 'Baban bulaşıkları topluyor, annen yardım ediyor. Mutfaktan alçak sesler, sonra annenin kısa, şaşkın bir kahkahası.'],
       [N, 'Odana geçiyorsun, gün omuzlarında. Yatağa uzanıp telefonuna bakıyorsun; üç mesaj sırada bekliyor.'],

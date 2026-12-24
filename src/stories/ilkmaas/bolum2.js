@@ -22,9 +22,92 @@ import { N } from '../_ortak.js';
 
 export const cast = {};
 
+// GÖREVLER VE MİNİ OYUNLAR: g2soguk soğuk açılış (perşembe gecesi, yazıcı) -> f0 · g2ara Feride Hanım gelmeden ofisi topla (ara; ofis plakası)
+//   g2tolga çay ocağında Tolga (uzun konuşma) · g2sira sunum sayfalarını sırala (sıra) · f8 süreli karar (varsayılan: eve git).
+//   Yeni bayraklar (sonraki bölümler kullanmaz): g2_tolga_merdiven / g2_tolga_kupa / g2_tolga_sus
 export const bolum2 = {
-  start: 'f0',
+  start: 'g2soguk',
+  onceki: [
+    ['İlk gün seksen altı basamak çıktın. Kaan’ın kırmızı kalemi sloganına “satmaz” dedi.'],
+    ['Defne’yle merdiveni birlikte çıktınız.', 'merdiven_birlikte'],
+    ['Kaan’ın alt çekmecesinde yüzlerce “satmaz” kâğıdı gördün.', 'mezarlik_ac'],
+    ['Köşe Kahve’de Arda karşına çıktı. Hâlâ tilki çiziyor.', 'arda_konus'],
+    ['Köşe Kahve’de Arda karşına çıktı. “Tanışıyor muyuz?” dedin.', 'arda_tanimaz'],
+    ['Annene doğruyu söyledin: üç ay deneme, iki stajyer, bir kadro.', 'anneye_durust'],
+    ['Annene “kadrolu” dedin. Yalan dolmanın içinde kaldı.', 'anneye_yalan']],
+  gorevler: [
+    { id: 'i2_fikir', ad: 'Üçüncü fikir', alt: 'Çay Ocağı sunumu pazartesi. Kaan iki fikri beğenmedi, üçüncüsünü bekliyor.',
+      adimlar: [{ id: 'oda', ad: 'Feride Hanım gelmeden ofisi topla' }, { id: 'sir', ad: 'Ajansın fikrini dışarıda konuşma' }, { id: 'kredi', ad: 'Fikrin hakkını paylaş' },
+        { id: 'sira', ad: 'Sunumu sıraya koy' }, { id: 'hata', ad: 'Hatanın arkasında dur' }], gerek: 3,
+      odul: { guven: { defne: +1 }, not: 'Defne sana daha çok güveniyor · ipucu: basılı kopya ile ekrandaki dosya aynı değil.' } }],
   nodes: {
+    g2soguk: { set: 'ofis', mood: 'gece', soguk: true, lines: [
+      [N, 'Perşembe gecesi. Boş bir ofiste bir yazıcı homurdanıyor. Brif üstünden inmiş, uzaktan izliyor.'],
+      [N, 'Kâğıtlar birer birer düşüyor. Yedinci sayfada bir kelime yanlış yazılmış. Kimse fark etmiyor.'],
+      [N, 'Henüz.'],
+      [N, 'O sayfa üç gün sonra başka bir ajansın masasında olacak. Ama bu sabah daha bir fikrin bile yok.']],
+      next: 'f0' },
+
+    // Mini oyun (ara): müşteri gelmeden ofisi topla.
+    g2ara: { set: 'ofis', lines: [
+      [N, 'Selma Hanım’ın sesi ofisin bir ucundan öbür ucuna: “Feride Hanım on dakikaya burada. Bu ofis toplansın!”'],
+      [N, 'Kaan laptopuna gömülmüş, Tolga kayıp, Defne kendi masasını üç kere silmiş. Toplama işi sende.']],
+      ipucu: 'Müşteri neyi görmemeli? Ajansın sırlarını ve kedisini.',
+      oyun: { tur: 'ara', soru: 'Feride Hanım gelmeden ne kaldırılmalı?', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'buyuk_saksi', ad: 'Büyük saksının arkası', t: 'Saksının arkasında buruşuk “satmaz” kâğıtları. Bir müşteri bunları görürse ajans gerçekten satmaz. Çekmeceye.' },
+          { yer: 'cam_oda', ad: 'Camlı toplantı odası', t: 'Toplantı masasının tam ortasında Brif. Feride Hanım’ın oturacağı yerde. Kediyi kucaklayıp çıkarıyorsun; Brif buna razı değil.' },
+          { yer: 'kolon', ad: 'Beton kolon', t: 'Kolonda Tolga’nın yazısı: “Asansör yoktur, umut vardır.” Müşteri gülebilir de, kaçabilir de. Söküyorsun.' },
+          { yer: 'saksi', ad: 'Pencere önündeki saksı', bos: true, t: 'Nurten Abla’nın kaktüsü. “Sulamayın.” Sulamıyorsun. Hayatta kalmayı öğreniyorsun.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Karaköy’den bir vapur geçiyor. Feride Hanım belki o vapurda. Belki değil. Toplamaya devam.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda yine kedi tüyü. Bunu toplamanın yolu yok. Bu ofisin halısı Brif’in halısı.' }],
+        sonucMetni: { tamam: 'Kâğıtlar çekmecede, kedi kapının dışında, tabela söküldü. Ofis on dakikalığına ciddi bir ajans.', eksik: 'Asansörsüz merdivenden ayak sesleri geliyor. Ofis yarı toplu. Brif hâlâ masada.' } },
+      choices: [
+        { t: 'Ofisi müşteriye hazırladın.', to: 'f1', sonuc: 'tamam', adim: 'i2_fikir.oda' },
+        { t: 'Ofisi yarım topladın.', to: 'f1' }] },
+
+    // Uzun, karşılıklı konuşma: çay ocağında Tolga.
+    g2tolga: { set: 'ofis', on: ['tolga'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme çırak. Kupa kırıldı, ben yapıştırdım, şimdi ikimiz de çatlağız.' }, { t: '(gülümse)', y: 0 }, { t: 'Yeni kupa alın.', y: -1, ifade: 'saskin', cevap: 'Yeni kupa mı? Yeğenimi de yenileyeyim mi?' }] },
+      { satir: 9, secenekler: [{ t: 'İnanıyorum.', y: 1, cevap: 'İnanma. Dene. Seksen altı basamak, seksen altı fikir.' }, { t: '(sus)', y: 0 }, { t: 'Asansör daha iyi.', y: -1, cevap: 'Asansörde fikir gelmez. Müzik gelir. Kötü müzik.' }] }],
+      lines: [
+      [N, 'Feride Hanım gidince ofis bir balon gibi sönüyor. Çay ocağında Tolga yapıştırılmış kupasına çay dolduruyor.'],
+      ['tolga', 'Çırak, gel. Çay ocağı müşterisinden sonra çay ocağında çay içilir. Gelenek.'],
+      [N, '“Kupanın çatlağından çay sızıyor” diyorsun.'],
+      ['tolga', 'Sızar. Dokuz yıldır sızıyor. Ben de dokuz yıldır siliyorum. Bir çeşit evlilik.'],
+      [N, 'Tolga kupanın dibini peçeteyle siliyor, gerçekten bir eşi siler gibi özenle.'],
+      ['tolga', 'Kaan üçüncü fikri istedi değil mi? Hep üçüncüyü ister. İlk ikisini öldürmek için.'],
+      [N, '“Sen üçüncü fikirleri nereden bulursun?”'],
+      ['tolga', 'Merdivenden. Kırk ikinci basamakta bir fikir gelir, altmışıncıda gider. Seksen altıda yine gelir. Hep aynı fikir ama.'],
+      [N, '“Aynı fikir mi?”'],
+      ['tolga', 'Aynı fikir, başka kılıkta. İnsanlar da öyle. Aynı adam, başka ceket.'],
+      [N, 'Tolga çayını üflüyor. Bir an susuyor, bakışları yazıcıya kayıyor. Sonra yine gülümsüyor.'],
+      ['tolga', 'Neyse. Ben çok konuştum. Kaan duyarsa “Tolga yine felsefe yaptı” der. Sen ne diyorsun?']],
+      ipucu: 'Tolga her şeyi bir hikâyeye bağlar. Hangi hikâyesini sorduğun onu açar.',
+      choices: [
+        { t: '“Bu akşam merdivenden birlikte inelim. Fikir avına.”', to: 'g2tolga2', set: 'g2_tolga_merdiven' },
+        { t: '“Kupayı yeğenin mi yapıştırdı, sen mi?”', to: 'g2tolga2', set: 'g2_tolga_kupa' },
+        { t: 'Bir şey deme. Çayını iç.', to: 'g2tolga2', set: 'g2_tolga_sus' }] },
+
+    g2tolga2: { set: 'ofis', on: ['tolga'], lines: [
+      ['tolga', 'Olur. Ama ben inerken konuşurum, çıkarken susarım. Nefes meselesi.', 'g2_tolga_merdiven'],
+      [N, 'Tolga kupasıyla sana kadeh kaldırır gibi yapıyor. Çatlaktan bir damla daha sızıyor.', 'g2_tolga_merdiven'],
+      ['tolga', 'Ben. Bir akşam oturdum, iki saat. Yeğenim hiç bilmedi kırıldığını. Bilmesine gerek yok.', 'g2_tolga_kupa'],
+      [N, 'Tolga bunu söylerken kupayı iki eliyle tutuyor. Bir sırrı tutar gibi.', 'g2_tolga_kupa'],
+      [N, 'Çayını içiyorsun. Tolga da içiyor. Bazen iki kişinin aynı anda susması en iyi toplantıdır.', 'g2_tolga_sus'],
+      [N, 'Ofisin öbür ucundan Kaan’ın sesi geliyor: “Üçüncü fikir!” Tolga göz kırpıyor: “Merdiven.”']],
+      next: 'f2' },
+
+    // Mini oyun (sıra): sunumun sayfaları.
+    g2sira: { set: 'ofis', mood: 'gece', lines: [
+      [N, 'Saat dokuz. Kaan çıktıları masaya fırlatıyor: “Sayfalar karışık. Sabaha basılacak. Sırala.”']],
+      ipucu: 'Bir sunum hep aynı yoldan yürür: kim, ne derdi var, ne öneriyoruz, nasıl görünecek, kaça patlayacak.',
+      oyun: { tur: 'sira', soru: 'Çay Ocağı sunumunun sayfalarını sırala.', hata: 3, kartlar: [
+        'Kapak: Çay Ocağı', 'Sorun: gençler beklemeyi sevmiyor', 'Fikir: Demini bekle', 'Film taslağı: bir çay, beş dakika', 'Afişler ve sosyal medya', 'Bütçe'],
+        sonucMetni: { dogru: 'Kaan sayfalara bakıyor, bir şey demiyor. Kaan’ın bir şey dememesi bir alkıştır.', yanlis: 'Bütçe kapaktan önce. Kaan “Müşteri önce faturayı görürse kaçar” diyor.' } },
+      choices: [
+        { t: 'Sunumu sıraladın.', to: 'f6', sonuc: 'dogru', adim: 'i2_fikir.sira' },
+        { t: 'Sunumu Kaan’a bıraktın.', to: 'f6' }] },
     f0: { set: 'ofis', bolum: 'Bölüm 2 · Üçüncü Fikir', on: ['kaan'], lines: [
       [N, 'Sabah sekiz yirmi dokuz. Kaan’ın masasının önündesin ve Kaan direkt soruyor: üçüncü hâl nerde?'],
       [N, 'Ofis daha uyanmamış. Brif yazıcıda, kuyruğu burnunda. Kaan’ın bardağında bugün tek kelime var: “Duble.” Demek bugün konuşmak serbest.'],
@@ -57,7 +140,7 @@ export const bolum2 = {
       [N, 'Tolga kupasına çay dolduruyor, yine gövdeden tutuyor, sana göz kırpıyor.'],
       ['tolga', 'Üçüncüye kadar gittin mi çırak? Gittin, yüzünden belli. Aferin. Bugün bir şey olacak, ben bilirim. Kavanoz kokusundan bilirim.'],
       [N, 'Dokuzu çeyrek geçe Selma Hanım geliyor, kapıda terliklerini giyiyor. Arkasında elinde karton kutuyla bir kadın var.']],
-      next: 'f1' },
+      next: 'g2ara' },
 
     f1: { set: 'ofis', on: ['feride', 'selma', 'kaan', 'defne'], lines: [
       [N, 'Kırklarının ortasında bir kadın: lacivert ceket, sıkı topuz, bilekte kocaman bir saat. Gülmüyor ama göz kenarındaki çizgiler bir zamanlar çok güldüğünü söylüyor.'],
@@ -92,7 +175,7 @@ export const bolum2 = {
       ['kaan', 'Bir hafta. Ön sunum. Herkes fikir getirsin. Kavanoza atmayın. Doğrudan bana getirin. Ya da kime güveniyorsanız ona.'],
       [N, 'Feride Hanım’ın bıraktığı bardağa bakarken kafanda bir şey oturuyor: beklemek, beş dakika, demlenmek. Herkes her şeyi otuz saniyede istiyor. Ya beş dakika beklemek?'],
       [N, 'Daha slogan değil, bir his. İki kelime ağzında dönüyor: “Demini bekle.” Peki bunu kime söyleyeceksin?']],
-      next: 'f2' },
+      next: 'g2tolga' },
 
     f2: { set: 'ofis', on: ['tolga', 'kaan', 'defne'], lines: [
       [N, 'Öğlene kadar fikir büyüyor: bir gencin elinde ince belli bardak, masada ters çevrilmiş telefon, beş dakika. Ekranda sayaç değil, bardakta koyulaşan renk.'],
@@ -195,7 +278,7 @@ export const bolum2 = {
       ipucu: 'Bir sır, kimle paylaşıldığına göre değil, kimin kulağına gidebileceğine göre ağırlaşır. Arda’ya ne kadar güveniyorsun?',
       choices: [
         { t: 'Anlat. “Demini bekle. Bir çay, beş dakika.” Ona güveniyorsun.', to: 'f4b', set: 'arda_fikir', guven: { arda: +1 } },
-        { t: '“Ajans işi, konuşamam.” Kibarca gülümse.', to: 'f4b', set: 'arda_sir' },
+        { t: '“Ajans işi, konuşamam.” Kibarca gülümse.', to: 'f4b', set: 'arda_sir', adim: 'i2_fikir.sir' },
         { t: 'Soruyu çevir: “Parlak sana ne çizdiriyor peki?”', to: 'f4b', set: 'arda_parlak', guven: { arda: -1, kaan: +1 } }] },
 
     f4b: { set: 'kafe', on: ['arda'], lines: [
@@ -224,9 +307,9 @@ export const bolum2 = {
       [N, 'Panonun önündeki kâğıt pencereden gelen rüzgârla hafifçe kıpırdıyor. İki kelime; senin iki kelimen. Ya da artık hepinizin.']],
       ipucu: 'Bir fikre adını yazdırmak seni görünür kılar. Görünür olmak bu ofiste hem kalkan hem hedef.',
       choices: [
-        { t: '“Takımın fikri. Ben yalnızca ilk iki kelimeyi söyledim.”', to: 'f5b', set: 'kredi_takim', guven: { defne: +1 } },
+        { t: '“Takımın fikri. Ben yalnızca ilk iki kelimeyi söyledim.”', to: 'f5b', set: 'kredi_takim', guven: { defne: +1 }, adim: 'i2_fikir.kredi' },
         { t: '“Benim fikrim. Adımı yazın.”', to: 'f5b', set: 'kredi_ben', guven: { kaan: +1, defne: -1 } },
-        { t: '“Defne’yle birlikte geliştirdik. İki adımızı yazın.”', to: 'f5b', set: 'kredi_defne', guven: { defne: +2, kaan: -1 } }] },
+        { t: '“Defne’yle birlikte geliştirdik. İki adımızı yazın.”', to: 'f5b', set: 'kredi_defne', guven: { defne: +2, kaan: -1 }, adim: 'i2_fikir.kredi' }] },
 
     f5b: { set: 'ofis', on: ['kaan', 'tolga', 'defne', 'selma'], lines: [
       [N, 'Selma Hanım gözlüğünü kaldırıyor. “Takım. İyi. Ama ilk iki kelimeyi kimin söylediğini de hatırlarım.” Tolga göz kırpıyor, Kaan başını sallıyor.', 'kredi_takim'],
@@ -252,7 +335,7 @@ export const bolum2 = {
       ['kaan', 'Geç oldu. Eve git. Yarın son gün. Ve... iyi iş çıkarıyorsun. Bunu söylemem gerekmiyordu. Söyledim. Unut.'],
       [N, 'Unutmuyorsun. Merdivenden inerken her basamakta bir kez daha duyuyorsun: iyi iş çıkarıyorsun. Seksen altı kez, ve hiçbirinde eskimiyor.'],
       [N, 'Ve perşembe akşamı geliyor. Saat yedi buçuk, sunum bitti: otuz iki sayfa. Kaan ekranın önünde sayfaları son kez çeviriyor.']],
-      next: 'f6' },
+      next: 'g2sira' },
 
     f6: { set: 'ofis', mood: 'gece', on: ['kaan', 'tolga', 'defne', 'nurten'], lines: [
       [N, 'Perşembe akşamı, ön sunumdan önceki son gece. Nurten Abla ceketini giyip kapıda bir dönüyor: kim kaldı, kim gidiyor, hepsini aklına yazıyor.'],
@@ -301,7 +384,7 @@ export const bolum2 = {
       [N, 'Kaan’ın elindeki kâğıt titriyor; öfkeden değil, yorgunluktan. Kırmızı kalemi cebinden çıkarıyor ama kapağını açmıyor, bekliyor.']],
       ipucu: 'Hatayı kim yaptı, belki hiç bilinmeyecek. Ama bu akşam kimin üstlendiği, bu ekibin aklında kalacak.',
       choices: [
-        { t: '“Benim sayfam. Benim hatam. Düzeltirim.”', to: 'f7b', set: 'hata_ustlen', guven: { kaan: +1, defne: +1 } },
+        { t: '“Benim sayfam. Benim hatam. Düzeltirim.”', to: 'f7b', set: 'hata_ustlen', guven: { kaan: +1, defne: +1 }, adim: 'i2_fikir.hata' },
         { t: '“Ben öyle yazmadım. Dosya üç kişiden geçti.”', to: 'f7b', set: 'hata_inkar', guven: { kaan: -1 } },
         { t: '“Yalnıkat. Belki yeni slogan: Yalnız kalınca çay.”', to: 'f7b', set: 'hata_saka', guven: { defne: +1 } }] },
 
@@ -334,11 +417,12 @@ export const bolum2 = {
       [N, 'Kaan durup dönüyor. Yüzü yarı karanlık, yarı aydınlık; tıpkı ilk geceki gibi.'],
       [N, 'Kaan’ın gözü ekranındaki Arda mesajına bir saniye kayıyor. Sormuyor. Ama sesi bir ton iniyor.'],
       ['kaan', 'Vapura kadar yürüyeceğim. Kadıköy’e geçiyorum. Gelmek istersen, iskele yolu güzel. Gelmezsen de anlarım.']],
+      sure: 8,
       ipucu: 'Gece bir yol ayrımı. Hangi ışığa doğru yürürsen, o ışık yarın sabah seni farklı karşılar.',
       choices: [
         { t: 'Kaan’la iskeleye kadar yürü.', to: 'f8k', set: 'gece_kaan', guven: { kaan: +1 } },
         { t: 'Kafeye dön. Arda’nın son kahvesine.', to: 'f8a', set: 'gece_arda', guven: { arda: +1 } },
-        { t: 'İkisine de iyi geceler de. Eve git; annen bekliyor.', to: 'f8e', set: 'gece_ev', guven: { anne: +1 } }] },
+        { t: 'İkisine de iyi geceler de. Eve git; annen bekliyor.', to: 'f8e', set: 'gece_ev', guven: { anne: +1 }, varsayilan: true }] },
 
     f8k: { set: 'iskele', mood: 'gece', on: ['kaan'], lines: [
       [N, 'Karaköy’ün gece kokusu: deniz, ızgara, kızarmış ekmek. Kaan’ın adımları seninkilere uyuyor. Ya da tersi. Kimse itiraf etmiyor.'],

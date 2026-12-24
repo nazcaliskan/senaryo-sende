@@ -20,9 +20,104 @@ import { N } from '../_ortak.js';
 
 export const cast = {};
 
+// GÖREVLER VE MİNİ OYUNLAR: g1soguk soğuk açılış (Kaan'ın çekmecesi, gece) -> a0 · a1 süreli karar (merdiven; varsayılan: önden buyur)
+//   g1ara öğleden sonra ofisi tanı (ara; ofis plakası) · g1defne fotokopi başında Defne (uzun konuşma) · g1arda Arda'yla yazışma (sohbet)
+//   Yeni bayraklar (sonraki bölümler kullanmaz): g1_defne_ortak / g1_defne_rakip / g1_defne_saka
 export const bolum1 = {
-  start: 'a0',
+  start: 'g1soguk',
+  gorevler: [
+    { id: 'i1_ilk', ad: 'İlk günü atlat', alt: 'Seksen altı basamak, iki stajyer, bir kadro. Annen de hâlâ KPSS diyor.',
+      adimlar: [{ id: 'merdiven', ad: 'Defne’yle merdiveni birlikte çık' }, { id: 'slogan', ad: 'Kaan’ın sınavında cesur ol' }, { id: 'ofis', ad: 'Ofisi tanı' },
+        { id: 'defne', ad: 'Defne’yle anlaş' }, { id: 'anne', ad: 'Annene doğruyu söyle' }], gerek: 3,
+      odul: { guven: { anne: +1 }, not: 'Annen sana daha çok güveniyor · ipucu: Kaan’ın alt çekmecesi hiç boşalmıyor.' } },
+    { id: 'i1_yan', ad: 'Tilki', yan: true, alt: 'Arda hâlâ tilki çiziyor.',
+      adimlar: [{ id: 'arda', ad: 'Arda’yla yazış' }],
+      odul: { not: 'Arda bir tilki çizdi. Tilkinin elinde bir çay bardağı var.' } }],
   nodes: {
+    g1soguk: { set: 'ofis', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece. Boş bir ajans. Bir masa lambası, bir kedi, bir alt çekmece.'],
+      [N, 'Çekmece açılıyor. İçinde yüzlerce kâğıt, hepsinin üstünde kırmızı kalemle tek kelime: “Satmaz.”'],
+      [N, 'Bir el o kâğıtları atmıyor. Yıllardır atmıyor.'],
+      [N, 'O çekmeceye bir gün senin kâğıdın da girecek. Ama önce seksen altı basamak çıkman gerekiyor.']],
+      next: 'a0' },
+
+    // Mini oyun (ara): öğleden sonra ofisi tanı.
+    g1ara: { set: 'ofis', lines: [
+      [N, 'Öğle arasından dönüyorsun. Kaan camlı odada telefonda. Nurten Abla hesap makinesinde. Ofis bir dakikalığına seni görmüyor.'],
+      [N, 'İlk gün kural şu: masana oturmadan önce ofisi tanı. Kimin neyi nereye sakladığını bil.']],
+      ipucu: 'Bu ofiste herkes bir şeyi saklıyor. Ama saklama yerleri hep aynı: saksı, kolon, cam.',
+      oyun: { tur: 'ara', soru: 'Ofisi tanı. Bu ajansın sırları nerede?', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'buyuk_saksi', ad: 'Büyük saksının arkası', t: 'Saksının arkasına sıkıştırılmış buruşuk kâğıtlar. Hepsinde kırmızı kalemle tek kelime: “Satmaz.” Kaan’ın el yazısı.' },
+          { yer: 'kolon', ad: 'Beton kolon', t: 'Kolona bantlanmış çay listesi: “Pazartesi Tolga, salı Tolga, çarşamba Tolga.” Tolga kendini mi yazmış, ceza mı yemiş?' },
+          { yer: 'cam_oda', ad: 'Camlı toplantı odası', t: 'Camın köşesinde bir post-it: “Çay Ocağı – pazartesi sunum.” Altına küçücük harflerle: “Allah yardımcımız olsun.”' },
+          { yer: 'saksi', ad: 'Pencere önündeki saksı', bos: true, t: 'Saksıda bir kaktüs. Üstünde not: “Sulamayın. Ciddiyim. Nurten.” Kaktüsün de bir müdürü var.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Karaköy’ün çatıları. Bir martı sana bakıyor. Martı da deneme süresinde gibi.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda kedi tüyü. Brif burada yaşıyor. Siz misafirsiniz.' }],
+        sonucMetni: { tamam: 'Buruşuk kâğıtlar, Tolga’nın çay cezası, pazartesi sunumu. Ofisin haritası kafanda.', eksik: 'Brif ayağına sürtünüyor. Bugünlük öğrendiğin tek şey: kedi senden önce gelmiş.' } },
+      choices: [
+        { t: 'Ofisi tanıdın.', to: 'g1defne', sonuc: 'tamam', adim: 'i1_ilk.ofis' },
+        { t: 'Masana döndün.', to: 'g1defne' }] },
+
+    // Uzun, karşılıklı konuşma: fotokopi başında Defne.
+    g1defne: { set: 'ofis', on: ['defne'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme! Ciddiyim. Termos benim duygusal desteğim.' }, { t: '(gülümse)', y: 0 }, { t: 'Biraz abartı.', y: -1, ifade: 'saskin', cevap: 'Abartı değil, hazırlık. Annem öyle der.' }] },
+      { satir: 9, secenekler: [{ t: 'Ben de.', y: 1, cevap: 'Bak. Ortak noktamız var. Kötü bir başlangıç değil.' }, { t: '(sus)', y: 0 }, { t: 'Benim annem daha kötü.', y: -1, cevap: 'Yarışmayalım. Bu konuda kimse kazanamaz.' }] }],
+      lines: [
+      [N, 'Fotokopi makinesi bir sayfa yutuyor, geri vermiyor. Defne makineye bakıyor, makine Defne’ye. Sen yanlarına geliyorsun.'],
+      ['defne', 'Yutmadı, saklıyor. Bu ofiste her şey bir şey saklıyor.'],
+      [N, '“Termosunu da mı saklıyorsun?” diyorsun. Termos sabahtan beri kolunun altında.'],
+      ['defne', 'Termosla gelmeyen stajyer ilk hafta düşer. İnternette okudum. Kadıköy’den sekiz durak, ılık çay.'],
+      [N, 'Makinenin kapağını açıp sıkışan kâğıdı çekiyorsun. Kâğıt Kaan’ın yarım bir taslağı. Defne’yle aynı anda okuyorsunuz.'],
+      ['defne', 'Okumadık. Hiçbir şey görmedik. Kural bir.'],
+      [N, '“Kural iki?” diyorsun.'],
+      ['defne', 'Kural iki, birbirimizin ayağına basmayacağız. Üç ay. Kim kazanırsa kazansın, temiz kazanacak.'],
+      [N, '“Annene ne dedin?” diye soruyorsun. “Deneme süresini.”'],
+      ['defne', 'Hiçbir şey. Annem kadrolu sanıyor. Akşam yemeğinde Kaan’ın adını tekrar ediyor, ezberlesin diye.'],
+      [N, 'Fotokopi makinesi kendi kendine bir sayfa basıyor. Boş sayfa. İkiniz de gülüyorsunuz. Gülmek iyi geliyor.'],
+      ['defne', 'Peki biz ne olacağız? Rakip mi, ortak mı? Söyle, ona göre termosu paylaşırım.'],
+      [N, 'Defne termosun kapağını açıp bekliyor. Buhar ikinizin arasında yükseliyor.']],
+      ipucu: 'Defne bir cevap bekliyor ama asıl cevabı üç ay sonra verilecek. Şimdiki sözün yalnızca termosu belirler.',
+      choices: [
+        { t: '“Ortağız. Ama kadro meselesinde değil, çay meselesinde.”', to: 'g1defne2', set: 'g1_defne_ortak', guven: { defne: +1 }, adim: 'i1_ilk.defne' },
+        { t: '“Rakibiz. Temiz rakip. Termos ayrı.”', to: 'g1defne2', set: 'g1_defne_rakip' },
+        { t: '“Fotokopi makinesinin tarafındayım.”', to: 'g1defne2', set: 'g1_defne_saka', adim: 'i1_ilk.defne' }] },
+
+    g1defne2: { set: 'ofis', on: ['defne'], lines: [
+      [N, 'Defne termosun kapağına çay döküp uzatıyor. Ilık. Kadıköy’den sekiz durak ılık.', 'g1_defne_ortak'],
+      ['defne', 'Çay ortaklığı. Hukuken bağlayıcı değil. Ama manevi.', 'g1_defne_ortak'],
+      ['defne', 'Tamam. Temiz rakip. Dürüst olduğun için bir yudum veriyorum. Bir yudum.', 'g1_defne_rakip'],
+      [N, 'Bir yudum. Gerçekten bir yudum. Defne kapağı geri alıp kendisi içiyor.', 'g1_defne_rakip'],
+      [N, 'Defne kahkahayı basıyor. Fotokopi makinesi buna bir sayfa daha basarak cevap veriyor.', 'g1_defne_saka'],
+      ['defne', 'Makine de seni seçti. İkiniz kadroya girin, ben termosla giderim.', 'g1_defne_saka'],
+      [N, 'Kaan camlı odadan çıkıyor. İkiniz aynı anda masanıza dönüyorsunuz. Fotokopi makinesi susuyor.']],
+      next: 'a6c' },
+
+    // Mini oyun (sohbet): gece Arda yazıyor.
+    g1arda: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Telefon titriyor. Kayıtlı değil ama numarayı ezbere biliyorsun. Üç yıldır silmeye uğraştığın bir numara.']],
+      ipucu: 'Arda eskiden de kısa yazardı ve her mesajın sonuna bir çizim koyardı.',
+      oyun: { tur: 'sohbet', kim: 'arda', soru: 'Arda yazıyor. Bugün Köşe Kahve’de karşılaştınız.', akis: [
+        ['arda', 'hâlâ tilki çiziyorum. haklısın', 'arda_konus'],
+        ['arda', 'tanışıyor muyuz ha. tamam. merhaba, ben arda', 'arda_tanimaz'],
+        ['arda', 'geç kalıyordun. yetiştin mi', 'arda_kac'],
+        { secenek: [
+          { t: 'Yetiştim. Seksen altı basamak.', y: 1, cevap: [['arda', 'asansör yok mu'], ['arda', 'karaköy. tabii yok']] },
+          { t: 'Numaramı kimden aldın?', y: -1, cevap: [['arda', 'aynı numara. sen değiştirmedin']] },
+          { t: 'Merhaba Arda.', y: 0, cevap: [['arda', 'merhaba']] }] },
+        ['arda', 'yeni işin hayırlı olsun. kavanoz reklam. adı güzel'],
+        { secenek: [
+          { t: 'Sen ne zamandır Köşe Kahve’desin?', y: 1, cevap: [['arda', 'iki ay. sabahları çay, akşamları çizim'], ['arda', 'karşı binada çalıştığını bilmiyordum. yemin ederim']] },
+          { t: 'Sağ ol. Kapatıyorum.', y: -1, cevap: [['arda', 'tamam']] },
+          { t: 'Adı güzel, kendisi merdiven.', y: 0, cevap: [['arda', 'hahaha'], ['arda', 'bunu çizeceğim']] }] },
+        ['arda', 'iyi geceler. yarın çay benden'],
+        { secenek: [
+          { t: 'Bakarız.', y: 0, cevap: [['arda', 'bakarız iyidir. hayır değil']] },
+          { t: 'İyi geceler.', y: 1, cevap: [['arda', 'bir tilki çizimi gönderdi']] }] }],
+        sonucMetni: { iyi: 'Ekranda bir tilki. Elinde minicik bir çay bardağı. Gülümsemiyorsun. Gülümsüyorsun.', orta: 'Konuşma bitiyor. Numara hâlâ kayıtsız. Hâlâ ezberinde.', kotu: 'Mesajları siliyorsun. Numara hâlâ ezberinde.' } },
+      choices: [
+        { t: 'Arda’yla yazıştın.', to: 'a9', sonuc: 'iyi', adim: 'i1_yan.arda' },
+        { t: 'Arda’yla kısa yazıştın.', to: 'a9' }] },
     a0: { set: 'ev', bolum: 'Bölüm 1 · Seksen Altı Basamak', on: ['anne', 'baba'], lines: [
       [N, 'Olay şu: bugün ilk iş günün. Karaköy’de Kavanoz Reklam’a stajyer olarak giriyorsun, üç ay deneme, sonunda iki stajyerden biri kadroya alınacak.'],
       [N, 'Ve annen daha sen ayakkabını bağlamadan KPSS kitabını çantana koymuş bile. Valla bu evde planlar senden önce uyanıyor.'],
@@ -72,11 +167,12 @@ export const bolum1 = {
       [N, 'Bunu hava durumu okur gibi söylüyor, gülümsüyor. Gülümseme gözlerine çıkmıyor, seni tartıyor.'],
       [N, 'Merdiven dar, basamakların ortası yüz yılda çukurlaşmış. Defne sana bakıyor, sen ona. İkiniz aynı anda bir adım atıyorsunuz.'],
       ['defne', 'Seksen altı basamak. Dün gelip saydım. Kim önce çıkarsa ilk kahveyi o seçer. Şaka. Ya da değil.']],
+      sure: 7,
       ipucu: 'Bu merdiven üç ay boyunca her sabah orada olacak. Defne de.',
       choices: [
         { t: 'Koş. Bir basamak bile verme.', to: 'a1b', set: 'merdiven_yaris', guven: { defne: -1 } },
-        { t: '“Yarışmayalım. Birlikte çıkalım, nefesimiz kalsın.”', to: 'a1b', set: 'merdiven_birlikte', guven: { defne: +1 } },
-        { t: 'Kenara çekil. “Buyur, önden.”', to: 'a1b', set: 'merdiven_once' }] },
+        { t: '“Yarışmayalım. Birlikte çıkalım, nefesimiz kalsın.”', to: 'a1b', set: 'merdiven_birlikte', guven: { defne: +1 }, adim: 'i1_ilk.merdiven' },
+        { t: 'Kenara çekil. “Buyur, önden.”', to: 'a1b', set: 'merdiven_once', varsayilan: true }] },
 
     a1b: { set: 'sokak', on: ['defne'], lines: [
       [N, 'Koşuyorsun. Defne bir an şaşırıyor, sonra o da basıyor. Ellinci basamakta bacakların yanıyor. İlk iş gününe kardiyoyla başlamak kimsenin planında yoktu.', 'merdiven_yaris'],
@@ -142,9 +238,9 @@ export const bolum1 = {
       [N, 'Defne’nin bir notu yere düşüyor. Mavi, üstünde “ortak” yazıyor. Defne eğilip almıyor.']],
       ipucu: 'Kaan cesareti mi sever, düzgünlüğü mü, yoksa takımı mı? Hangisini seçersen o gün kalemi o tarafa döner.',
       choices: [
-        { t: 'Deli cümleyi yaz: “Bu ofiste kırık olmayan tek şey sabah çayı.”', to: 'a3b', set: 'slogan_cesur', guven: { kaan: +1 } },
+        { t: 'Deli cümleyi yaz: “Bu ofiste kırık olmayan tek şey sabah çayı.”', to: 'a3b', set: 'slogan_cesur', guven: { kaan: +1 }, adim: 'i1_ilk.slogan' },
         { t: 'Güvenliyi yaz: “Yıllardır her sabah aynı sıcaklıkta.”', to: 'a3b', set: 'slogan_guvenli' },
-        { t: 'Yerdeki mavi notu al. Defne’ye uzat: “Birlikte yazalım.”', to: 'a3b', set: 'slogan_ortak', guven: { defne: +1, kaan: -1 } }] },
+        { t: 'Yerdeki mavi notu al. Defne’ye uzat: “Birlikte yazalım.”', to: 'a3b', set: 'slogan_ortak', guven: { defne: +1, kaan: -1 }, adim: 'i1_ilk.slogan' }] },
 
     a3b: { set: 'ofis', on: ['kaan', 'defne'], lines: [
       [N, 'On dakika bitiyor, ikiniz Kaan’ın masasındasınız. Kaan kâğıtları ışığa tutuyor, sahte para arıyormuş gibi.'],
@@ -239,7 +335,7 @@ export const bolum1 = {
       [N, 'Arkanı dönüp çıkıyorsun. Merdivende duruyorsun, kalbin seksen altı basamağı bir daha koşmuş gibi.', 'arda_kac'],
       [N, 'Telefon titriyor, bilinmeyen numara: “Kahven tezgâhta. Soğumasın. Ya da soğusun, istersen. A.” Kaydetmiyorsun. Silmiyorsun da.', 'arda_kac'],
       [N, 'Yukarı çıkarken bardağın sıcaklığı ya avucunda ya aklında. Seksen altı basamak bu sefer daha uzun.']],
-      next: 'a6c' },
+      next: 'g1ara' },
 
     a6c: { set: 'ofis', on: ['nurten', 'defne', 'tolga'], lines: [
       [N, 'Öğleden sonra. Klavye tıkırtısı, telefon, bir yerde fokurdayan çay.'],
@@ -309,7 +405,7 @@ export const bolum1 = {
       [N, 'On bir buçukta ışıkları kapatıp merdivenden iniyorsunuz. Kaan her katta ışığı yakıyor, sen geçince kapatıyor. Tek kelime yok.'],
       ['kaan', 'Eve nasıl gideceksin? Kurtuluş mu? Taksi çağırayım. Para benden değil; şirketten. Ama çağırma benden.'],
       [N, 'Takside telefona bakıyorsun: annenden yedi cevapsız. “Tabağın fırında.” Sonra: “Baban yemedi. Seni bekledi.” Kaan’ın kırmızı kalemi bile bu kadar keskin değil.']],
-      next: 'a9' },
+      next: 'g1arda' },
 
     a8e: { set: 'ev', on: ['anne', 'baba'], lines: [
       [N, 'Yediyi iki geçe kapıdan giriyorsun. Baban peçetesi boynunda, seni görünce ilk lokmayı alıyor. İki dakika gecikme, istisnai olarak affedildi.'],
@@ -325,7 +421,7 @@ export const bolum1 = {
       ['baba', 'Duydum. Akıllı kadın. Ayak rahat olunca kafa çalışır. Postanede de müdür terlikle gezseydi mektuplar zamanında giderdi.'],
       [N, 'Annen babana bir bakış atıyor, kırk yılın bütün kavgaları arşivde. Baban kanadı tabağına alıyor. Konu kapandı. Kapanmış gibi yani.'],
       [N, 'Sonra annen tepsiyi düzeltip sesini alçaltıyor. Gülüş masadan çekiliyor.']],
-      next: 'a9' },
+      next: 'g1arda' },
 
     a9: { set: 'ev', on: ['anne', 'baba'], lines: [
       [N, 'Mutfakta saat on ikiye çeyrek var. Annen hâlâ ayakta. Baban yatmış ama kapı aralık, ışık yanık. Resmi olarak uyuyor yani.', 'gec_kal'],
@@ -339,7 +435,7 @@ export const bolum1 = {
       [N, 'Mailin son cümlesi gözünün önünde: deneme üç ay, sonunda iki kişiden biri. Annen bilirse ne olur? Ya bilmezse?']],
       ipucu: 'Bu evde söylenmeyen şeyler büyür. Söylenenler de. Hangisinin büyümesine izin vereceksin?',
       choices: [
-        { t: 'Doğruyu söyle: “Üç ay deneme. İkimizden biri kalacak.”', to: 'a9b', set: 'anneye_durust', guven: { anne: +1 } },
+        { t: 'Doğruyu söyle: “Üç ay deneme. İkimizden biri kalacak.”', to: 'a9b', set: 'anneye_durust', guven: { anne: +1 }, adim: 'i1_ilk.anne' },
         { t: '“Kadrolu, anne. Sigorta da tam.”', to: 'a9b', set: 'anneye_yalan' },
         { t: '“Yorgunum anne. Yarın konuşalım.”', to: 'a9b', set: 'anneye_sus', guven: { anne: -1 } }] },
 

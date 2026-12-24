@@ -103,3 +103,19 @@ Bulunan ve düzeltilen sorunlar:
 - **İpuçları adil:** misafir şifresi (1), "kâğıt sıkıştı" yalanına karşı atık kutusunda sıkışmış sayfa yok (4), 19.42/19.50/22.00 farkı (5), 20.31 yükleme saati (7) anlatıcı tarafından açıkça not ettiriliyor. Çözüm tek cümle: Tolga v3'ü misafir girişiyle beş kopya bastı, beşinciyi evde fotoğraflayıp Parlak'a yolladı; kanarya C sürümü yalnızca ona verildi.
 - Küçük isimler: komşu "Nermin Hanım" isimsizleştirildi; yeni çıkan karakterlere ilk geçişte rol eklendi (kuzen Sevgi belediyede memur, Cem Parlak rakip ajansın patronu).
 Dil: 10 bölümün tamamında anlatıcı satırları kısaltıldı (altyazı gibi 1-3 kısa cümle), edebî süs ve dolgu atıldı, gündelik İstanbul Türkçesi ("abi", "valla", "olay şu", "bi dakka", "napıcaksın"). Kelime: 1-9. bölümler 4.000-4.320; 10. bölüm ~3.070 (final zaten 3.700'dü, sonlar.js ayrı).
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrıntı: docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar".
+- 1: soğuk açılış (gece, Kaan’ın "satmaz" çekmecesi). Görev `i1_ilk` (merdiven = merdiven_birlikte / slogan = slogan_cesur ya da slogan_ortak / ofis /
+  defne = g1_defne_ortak ya da g1_defne_saka / anne = anneye_durust; ödül anne +1). Yan `i1_yan` (Arda’yla yazış). a1 süreli karar (varsayılan merdiven_once).
+  a6b -> g1ara (ofis plakası: büyük saksının arkasında "satmaz" kâğıtları, kolonda Tolga’nın çay listesi, camda "Çay Ocağı – pazartesi") -> g1defne
+  (fotokopi makinesi; Defne’nin kuralları: "okumadık", "birbirimizin ayağına basmayacağız"; Defne’nin annesi de kadrolu sanıyor; g1_defne_ortak /
+  g1_defne_rakip / g1_defne_saka) -> a6c. a8k2, a8e -> g1arda (Arda iki aydır Köşe Kahve’de; tilki çizimi) -> a9.
+- 2: soğuk açılış (perşembe gecesi yazıcı, yedinci sayfa). Görev `i2_fikir` (oda / sir = arda_sir / kredi = kredi_takim ya da kredi_defne / sira /
+  hata = hata_ustlen; ödül defne +1). f0b -> g2ara (Feride Hanım gelmeden: "satmaz" kâğıtları çekmeceye, Brif toplantı masasından, Tolga’nın "Asansör
+  yoktur, umut vardır" tabelası) -> f1. f1b -> g2tolga (yapıştırılmış kupa, "fikir merdivende gelir"; g2_tolga_merdiven / _kupa / _sus) -> f2.
+  f5c -> g2sira (sunum sayfaları) -> f6. f8 süreli karar (varsayılan gece_ev).
+- 3: soğuk açılış (rakip sunumda YALNIKAT). Görev `i3_sizinti` (hata = hata_soyle / durust = itiraf_arda ya da sakla_arda / ofis / turnike = nurten_kayit /
+  anne; ödül kaan +1). s1b süreli karar (varsayılan defne_sus). s5b -> g3ara (saksının arkasında yedinci sayfanın hatasız eski taslağı; camlı odada
+  dört çay halkası; kolonda "Sızıntılar asansörde") -> s6. s6b -> g3anne (iki ekmek, dayın ve Sevgi geliyor, tilkili tişört) -> s7.
+  s7b bölündü: baklavadan sonra g3sevgi (balkonda Sevgi: bir sandalye için on yedi imza; g3_sevgi_kadro / _ajans / _sus) -> s7c.
