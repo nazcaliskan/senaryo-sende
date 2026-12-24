@@ -38,7 +38,7 @@ test('iPhone: kuruluş planı, altyazı parçaları, kesme ve araya girme çiple
     t0 = Date.now();
     while (Date.now() - t0 < 120000 && !(secilen && kayboldu)) {
       d = await durum(s); adim.add(d.node + ':' + d.lineI);
-      if (d.waiting) { await s.evaluate(() => document.querySelector('#choices button').click()); await s.waitForTimeout(500); continue; }
+      if (d.waiting) { await s.evaluate(() => { const b = document.querySelector('#choices button') || document.querySelector('#oyun.on .oy-gec, #oyun.on .oy-devam'); if (b) b.click(); }); await s.waitForTimeout(500); continue; }   // mini oyun: Geç
       if (d.tepki && !oncekiTepki) goruldu++;
       if (!d.tepki && oncekiTepki && !secilen) kayboldu = true;           // ilki dokunulmadan söndü
       if (d.tepki && kayboldu && !secilen && !d.secildi) {

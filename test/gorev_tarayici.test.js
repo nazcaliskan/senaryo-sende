@@ -80,7 +80,11 @@ test('görevler ve mini oyunlar: telefon ve masaüstünde oynanır, geçilir, ki
             if (EKRAN && await sayfa.$('#oyun .oy-sonuc')) await sayfa.screenshot({ path: join(EKRAN, `${is.tur}_${cihaz}_sonuc.png`) });
             const var_ = await sayfa.$(ilkBot);
             if (var_) {
-              if (!(await gorunurMu(sayfa, ilkBot))) throw new Error('oyun düğmesi ekran dışında');
+              // kaydırılabilir listede (kanıt, sıra) düğme görünür alana getirilir; giriş animasyonu yük altında
+              // gecikebilir: ekran dışında sayılmadan önce kısa bir süre beklenir
+              await sayfa.evaluate(sec => { const e = document.querySelector(sec); if (e) e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }, ilkBot);
+              let gor = false; for (let k = 0; k < 15 && !(gor = await gorunurMu(sayfa, ilkBot)); k++) await sayfa.waitForTimeout(100);
+              if (!gor) throw new Error('oyun düğmesi ekran dışında: ' + await sayfa.evaluate(sec => { const e = document.querySelector(sec); const r = e && e.getBoundingClientRect(); return e ? e.className + ' ' + Math.round(r.top) + '-' + Math.round(r.bottom) + ' / ' + innerHeight : 'yok'; }, ilkBot));
               await dokun(sayfa, ilkBot, dokunmatik); adim++;
               await sayfa.waitForTimeout(450);
               if (EKRAN && !cekildi && adim === (is.tur === 'sohbet' ? 1 : 2)) { cekildi = true; await sayfa.screenshot({ path: join(EKRAN, `${is.tur}_${cihaz}.png`) }); }
@@ -130,5 +134,35 @@ test('görevler ve mini oyunlar: telefon ve masaüstünde oynanır, geçilir, ki
     }
   } finally { await tarayici.close(); await sv.kapat(); }
   t.diagnostic(notlar.join('\n'));
+  assert.deepEqual(hatalar, []);
+});
+
+// Küçük ekranlar (iPhone SE 375x667, yatay iPhone 13 844x390): her oyunun bütün düğmeleri ya ekranda ya da kaydırılabilir
+// bir listenin içinde (kaydırınca görünür); Geç, İpucu ve Göster her zaman ekranda.
+test('mini oyunlar küçük ve yatay telefonda: düğmeler ekranda ya da kaydırılabilir', { skip: process.env.GOREV_TARAYICI === '0' }, async t => {
+  const tarayici = await tarayiciAc(['--disable-webgl', '--disable-3d-apis']);
+  if (!tarayici) { t.skip('Playwright/chromium yok'); return; }
+  const sv = await sunucuAc(), hatalar = [];
+  try {
+    for (const cihaz of ['telefon_se', 'telefon_yatay']) for (const is of ISLER.filter(x => x.tur !== 'sure')) {
+      const sayfa = await sayfaAc(tarayici, cihaz, { ayar: { muzik: 0, efekt: 0, kalite: 'dusuk', seslendirme: false } });
+      try {
+        await sayfa.goto(sv.adres); await bolumBaslat(sayfa, is.wid, is.ei);
+        await sayfa.waitForFunction(() => window.__senaryo.S.playing, null, { timeout: 90000 });
+        await oyunaGit(sayfa, is.id); await sayfa.waitForTimeout(1500);
+        const sorun = await sayfa.evaluate(() => {
+          const ekranda = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= -1 && r.bottom <= innerHeight + 1 && r.left >= -1 && r.right <= innerWidth + 1; };
+          const kaydirilir = e => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p).overflowY; if (/(auto|scroll)/.test(o) && p.scrollHeight > p.clientHeight + 1) return true; } return false; };
+          const L = [];
+          for (const e of document.querySelectorAll('#oyun .oy-gec, #oyun .oy-ipucu, #oyun .oy-goster')) if (!ekranda(e)) L.push('her zaman görünmeli: ' + e.className);
+          for (const e of document.querySelectorAll('#oyun [data-bot]')) if (!ekranda(e) && !kaydirilir(e)) L.push('ulaşılamaz: ' + e.className + ' ' + Math.round(e.getBoundingClientRect().top));
+          return L;
+        });
+        for (const x of sorun) hatalar.push(`${cihaz} ${is.wid} ${is.id}: ${x}`);
+        if (EKRAN) await sayfa.screenshot({ path: join(EKRAN, `${is.tur}_${cihaz}.png`) });
+      } catch (e) { hatalar.push(`${cihaz} ${is.id}: ` + e.message.slice(0, 500)); }
+      finally { await sayfa.context().close().catch(() => {}); }
+    }
+  } finally { await tarayici.close(); await sv.kapat(); }
   assert.deepEqual(hatalar, []);
 });

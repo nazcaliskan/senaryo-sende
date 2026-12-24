@@ -192,6 +192,26 @@ body.ara-acik #foto .fkadro { opacity: 0; transition: opacity .6s ease; }
   .oy-baslik b { font-size: 15.5px; } .oy-sag { max-width: 40%; } .oy-sag button { padding: 6px 11px; }
   .oy-nokta .oy-ad { font-size: 11.5px; padding: 3px 7px; }
 }
+/* kısa ekran (yatay telefon, iPhone SE): şerit ve kartlar sıkışır; sıra kartları iki sütun, liste kaydırılabilir */
+@media (max-height: 700px) {
+  #oyun { padding-top: 4px; }
+  .oy-ust { padding: 7px 10px; } .oy-baslik b { font-size: 15px; line-height: 1.3; }
+  .oy-sag button { min-height: 36px; }
+  .oy-esya { min-height: 54px; padding: 9px 12px; } .oy-esya b { font-size: 15px; } .oy-esya span { font-size: 13px; }
+  .oy-sira { min-height: 46px; padding: 8px 12px; font-size: 14.5px; }
+  .oy-goster { margin: 6px 0 2px; min-height: 44px; }
+  .oy-kart span { font-size: 14px; }
+}
+@media (max-height: 500px) and (min-width: 600px) {
+  .oy-kartlar { display: grid; grid-template-columns: 1fr 1fr; align-content: start; width: min(820px, 100%); }
+  .oy-esyalar { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  .oy-tel { width: min(680px, 100%); border-radius: 18px; }
+  .oy-tel-ust { padding: 5px 12px; } .oy-av { width: 28px; height: 28px; }
+  .oy-cevaplar.on { flex-direction: row; flex-wrap: wrap; padding: 6px; }
+  .oy-cevap { flex: 1 1 190px; min-height: 42px; padding: 7px 12px; font-size: 14px; }
+  .oy-balon { font-size: 14.5px; }
+  .oy-sonuc { padding: 12px 16px 10px; } .oy-sonuc b { font-size: 26px; } .oy-sonuc span { font-size: 14.5px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .oy-nokta .oy-halka, #gorevHud.nabiz, .oy-yaziyor i { animation: none; }
   #gorevHud.on, #gorevKart.on, .oy-balon, .oy-cevap, .oy-esya, .oy-sira, .oy-sonuc { animation-duration: .01s; }
