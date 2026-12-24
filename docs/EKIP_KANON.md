@@ -59,3 +59,21 @@ Bulunan ve düzeltilen sorunlar:
 - **Tanıtımlar:** ilk geçişte rol eklendi: Kuyumcu Saffet "dükkânın sahibi", Cemil "amirin, otuz bir yıllık", Hüsnü "otuz yıllık köşenin simitçisi", Behram "inşaat patronu", Müdür Hikmet "herkesin patronu", Cem Parlak gibi; Nesrin Hanım "Leyla'nın sekreteri", Halit Bey "Zeynep'in babasının eski arkadaşı".
 - Kontrol edilen ve sorun olmayanlar: arka kapının gıcırtısını Nuri Amca duyuyor (1. bölüm, k0) — Zeynep'in "bu kapı açılsa herkes duyardı" sözü artık "uyanık olan biri mutlaka duymuştur" diye kuruluyor; Leyla'nın daktilo yalanları (7: tamire verdim, 9: ustadan aldım, 10: Behram'a sattım) bilerek çelişiyor, oyuncu yakalasın diye.
 Dil: 10 bölümün tamamında uzun, edebî anlatıcı satırları kısa ve hızlı satırlara çevrildi, dolgu atıldı; gündelik konuşma ve hafif argo, gerilim sahnelerinde espri azaltıldı. Kelime: 1-9. bölümler 4.000-4.800; 10. bölüm ~3.300 (final zaten 3.850'ydi). Not: 5. bölümdeki "Sıradaki'nin ş'si" satırı da yeni ipucuna ("İş") göre düzeltildi.
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrıntı: docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar".
+- 1: soğuk açılış (05.20, yanan mavi ev). Görev `e1_vaka` (cam = cami_inceledi / sokak = ara / tanik = husnu_dinledi ya da kedi_dost /
+  saat = sıra / rapor = rapor_cam ya da rapor_nuri; ödül zeynep +1). a1 süreli karar (varsayılan cemil_izledi). a1b / a1c -> e1ara (sokak
+  plakası: bankın ortası kuru, rögarın kenarında ışıksız motorun izi, brandanın altında kıvrık kuyruk) -> a2. n1b -> e1zeynep (Zeynep’in on
+  birinci defteri, Saffet’in ütülü pijaması, şekersiz kahve; e1_zeynep_cam / _nuri / _kahve) -> n2 -> e1sira (tutanaktan önce gece) -> k0.
+  Not: Zeynep’in ilk vakası (dolaptaki çocuk) burada anlatılmaz; 3. bölümdeki r7c’ye bırakıldı.
+- 2: soğuk açılış (bodrumda demir kapı). Görev `e2_takim` (iz = ara / gani = gani_temiz / saffet = saffet_toz ya da saffet_alarm / tapu = serh /
+  zeynep = sohbet; ödül cemil +1). m2b -> e2ara (kuzguncuk: kapıda notun dört çivi deliği, motor ayağının çukuru, isli camın ardında boş
+  çerçeve çivisi) -> m3a. m4b -> e2cemil (minibüste Cemil Amir: “rakamı o söylesin”, iki yıl önce çıkmazda kaybettiği C.A. kazınlı düdük;
+  e2_cemil_duduk / _hesap / _hikaye) -> m5. m6b -> e2mesaj (Zeynep yazar: altı ev bir alıcı, müdür isim istiyor, Sermet yine çiçekle) -> m7.
+  m10 süreli karar (varsayılan bodrum_foto).
+- 3: soğuk açılış (06.30 barınak, kutudan yeşil ışık). Görev `e3_rapor` (anlat = anlatti / kanit = kanıt / sokak = ara / kutu = kutu_acildi /
+  kayit = kayit_aldi; ödül ilgaz +1). r2 bölündü: r2 -> e3kanit (Zeynep’e kamera, police ya da rehin_arkasi doğru; kupe yanlış; simit ve ters
+  kalem komik) -> r2b. r3b bölündü: r3b -> e3ara (arka kapının kilidi zorlanmamış, bu akşamki motor izi, fırına kaçan kedi) -> r3c -> e3husnu
+  (şafakta Hüsnü: Cemil Amir’in keçi yüzünden açığa alınışı, kediye yüzük ve gümüş kaşık; e3_husnu_kutu / _nuri / _simit) -> r4.
+  r8 süreli karar (varsayılan kayit_aldi). Tarık’ın itirafı ve Zeynep’in avludaki konuşması anlatıcı vuruşlarıyla bölündü.

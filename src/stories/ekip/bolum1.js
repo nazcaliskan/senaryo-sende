@@ -27,7 +27,89 @@ import { N } from '../_ortak.js';
 // Ölçerler: zeynep, cemil, ilgaz (0-5, başlangıç 2).
 // Deliller: cam_disarida, toz_izi, alarm, simit, motor, anahtar, rehin_kopya, kask.
 
-export const bolum1 = { ad: 'Yarım Simit', set: 'sokak', start: 'a1', nodes: {
+// GÖREVLER VE MİNİ OYUNLAR: e1soguk soğuk açılış (05.20, yokuşta mavi ev) -> a1 (süreli karar; varsayılan: Cemil Amir’i izle)
+//   a1b / a1c -> e1ara Saffet gelmeden sokağı tara (ara; sokak plakası) -> a2
+//   n1b -> e1zeynep minibüsten önce Zeynep (uzun konuşma) -> e1zeynep2 -> n2 -> e1sira tutanaktan önce geceyi sırala (sıra) -> k0
+//   Yeni bayraklar (sonraki bölümler kullanmaz): e1_zeynep_cam / e1_zeynep_nuri / e1_zeynep_kahve
+export const bolum1 = { ad: 'Yarım Simit', set: 'sokak', start: 'e1soguk',
+  gorevler: [
+    { id: 'e1_vaka', ad: 'İlk vaka', alt: 'On bir günlük çaylaksın. Bir vitrin kırık, bir simit yarım. Sabah tutanak müdüre gidecek.',
+      adimlar: [{ id: 'cam', ad: 'Kırık camı incele' }, { id: 'sokak', ad: 'Sokağı tara' }, { id: 'tanik', ad: 'Bir tanığı dinle' },
+        { id: 'saat', ad: 'Geceyi sırala' }, { id: 'rapor', ad: 'Gördüğünü yaz' }], gerek: 3,
+      odul: { guven: { zeynep: +1 }, not: 'Zeynep sana daha çok güveniyor · ipucu: kırık cam nereye düştüyse, vuran öbür taraftaydı.' } }],
+  nodes: {
+
+  e1soguk: { set: 'kuzguncuk', mood: 'yangin', soguk: true, lines: [
+    [N, 'Saat beşi yirmi geçiyor. Yokuşun başında mavi, ahşap, yorgun bir ev.'],
+    [N, 'Kapısından turuncu bir ışık tırmanıyor. Havada odun değil, benzin kokusu.'],
+    [N, 'Kapıya çakılmış bir kâğıt alevin önünde kıvrılıyor. Okuyabilecek misin, yanmadan önce?'],
+    [N, 'İki buçuk saat önce bu mahallede yalnızca bir vitrin kırıktı. Ve sen on bir günlük bir polistin.']],
+    next: 'a1' },
+
+  // Mini oyun (ara): Saffet gelmeden sokağı tara.
+  e1ara: { set: 'sokak', mood: 'gece', lines: [
+    [N, 'Zeynep fotoğraf çekiyor, Cemil Amir telsizde. Kuyumcu daha gelmedi. Sokak bir dakikalığına senin.']],
+    ipucu: 'Bir hırsız kaçarken iz bırakır. Ama bu sokakta gece üçte hırsızdan başka kim vardı?',
+    oyun: { tur: 'ara', soru: 'Kuyumcu gelmeden sokakta ne var?', gerek: 2, hak: 4,
+      noktalar: [
+        { yer: 'golge', ad: 'Duvarın gölgesi', t: 'Duvarın gölgesindeki bankın ortası kuru. Etrafı ıslak. Biri yağmur başladığından beri orada oturuyormuş.' },
+        { yer: 'rogar', ad: 'Rögar kapağı', t: 'Rögarın kenarında ince, ıslak bir lastik izi. Arka sokağa dönüyor. Bir motor, ışıksız gitmiş.' },
+        { yer: 'araba', ad: 'Brandalı araba', t: 'Brandanın altından kıvrık bir kuyruk görünüyor. Bir tekir. Seni görünce brandanın altına kayboluyor.' },
+        { yer: 'pencere', ad: 'Karşı pencere', bos: true, t: 'Karşı pencerede bir teyze, elinde çay, seni izliyor. Tanık sıkıntısı yok, dedik ya.' },
+        { yer: 'kaldirim', ad: 'Kaldırım', bos: true, t: 'Kaldırımda bir terlik teki. Bu mahallede gece üçte terlik kaybolur, kimse aramaz.' }],
+      sonucMetni: { tamam: 'Kuru bir bank, ışıksız bir motor, kıvrık kuyruklu bir kedi. Bu sokakta gece üçte kalabalık varmış.', eksik: 'Sokağın başında bir taksi duruyor. Tur yarım kalıyor.' } },
+    choices: [
+      { t: 'Sokağı taradın.', to: 'a2', sonuc: 'tamam', adim: 'e1_vaka.sokak' },
+      { t: 'Sokağa şöyle bir baktın.', to: 'a2' }] },
+
+  // Uzun, karşılıklı konuşma: minibüse binmeden Zeynep.
+  e1zeynep: { set: 'sokak', mood: 'gece', on: ['zeynep'], tepki: [
+    { satir: 3, secenekler: [{ t: 'Pijama mı?', y: 1, ifade: 'saskin', cevap: 'Ütülüydü. Gece üçte yataktan fırlayan adamın pijaması ütülü olmaz.' }, { t: '(not al)', y: 0 }, { t: 'Abartıyorsunuz.', y: -1, cevap: 'Abartmak işimin yarısı. Öbür yarısı da haklı çıkmak.' }] },
+    { satir: 9, secenekler: [{ t: 'Not ettim.', y: 1, cevap: 'Görüyorum. Ters tutuyorsun ama kalemi.' }, { t: '(gülümse)', y: 0 }, { t: 'Ben çay içerim.', y: -1, cevap: 'Cemil Amir’in ekibine yakışır. Neyse.' }] }],
+    lines: [
+    [N, 'Minibüse binmeden önce Zeynep kolundan tutup seni kaldırımın kenarına çekiyor. Yeşil kalemli defteri elinde.'],
+    ['zeynep', 'Çaylak. Bu gece kaç şeyi not aldın? Say bakalım.'],
+    [N, '“Üç” diyorsun. “Cam, simit, bilezik.”'],
+    ['zeynep', 'Üç az. Ben dört saydım. Dördüncüsü Saffet’in pijaması.'],
+    [N, 'Kalemin kapağını dişliyor, defterin kenarına bir şey karalıyor. Okumana izin vermiyor.'],
+    ['zeynep', 'Bu defter on birinci defterim. Ötekiler evde, bir kolinin içinde. Hepsi doldu.'],
+    [N, '“Hepsinde ne var?” diyorsun.'],
+    ['zeynep', 'Herkesin gördüğü ama kimsenin yazmadığı şeyler. Bir pijamanın ütüsü gibi. Bir bankın kuru yeri gibi.'],
+    [N, 'Cemil Amir minibüsün içinden kornaya basıyor. Bir kere, kısa. Zeynep duymazdan geliyor.'],
+    ['zeynep', 'Bir şey daha. Ben şekersiz kahve içerim. Bunu ilk haftasında öğrenen polis bu karakolda kalır.'],
+    [N, 'Sokağın başında bir köpek havlıyor, sonra vazgeçiyor. Zeynep defterini cebine koyuyor.'],
+    ['zeynep', 'Şimdi söyle. Bu gece seni en çok ne rahatsız etti? Delili bırak. İçindeki o şeyi söyle.']],
+    ipucu: 'Zeynep senin ne gördüğünü değil, nasıl düşündüğünü tartıyor. Cevabın, ona ne kadar yakın duracağını değiştirir.',
+    choices: [
+      { t: '“Camın kırıkları. Sokağa düşmüşler. Biri içeriden vurmuş.”', to: 'e1zeynep2', if: 'delil_cam_disarida', set: 'e1_zeynep_cam', guven: { zeynep: +1 } },
+      { t: '“Nuri Amca. Seksen yaşında bir adam gece üçte bankta ne yapar?”', to: 'e1zeynep2', set: 'e1_zeynep_nuri' },
+      { t: '“Kahve. Şekersiz. Yarın sabah benden, komiserim.”', to: 'e1zeynep2', set: 'e1_zeynep_kahve' }] },
+
+  e1zeynep2: { set: 'sokak', mood: 'gece', on: ['zeynep'], lines: [
+    ['zeynep', 'İçeriden. Evet. Bunu tutanağa yazarsan müdür sevmez. Yine de yaz.', 'e1_zeynep_cam'],
+    [N, 'Zeynep defterinde bir şeyin altını çiziyor. İki kez.', 'e1_zeynep_cam'],
+    ['zeynep', 'Bekliyordur. Yaşlılar bir şeyi bekler. Ne beklediğini bul, gerisi gelir.', 'e1_zeynep_nuri'],
+    [N, 'Zeynep bankın boş yerine bakıyor. Bir şey diyecek gibi oluyor, demiyor.', 'e1_zeynep_nuri'],
+    ['zeynep', 'Yarın sabah mı? Sabah müdür var. Öğlen. Ve şekersiz.', 'e1_zeynep_kahve'],
+    [N, 'Zeynep gülmüyor ama kalemin kapağını dişlemeyi bırakıyor. Bu, onda gülmek demek.', 'e1_zeynep_kahve'],
+    [N, 'Korna bir daha çalıyor, bu sefer uzun. Zeynep minibüsün kapısını açıp sana yol veriyor.']],
+    next: 'n2' },
+
+  // Mini oyun (sıra): tutanaktan önce geceyi sırala.
+  e1sira: { set: 'sokak', mood: 'gece', lines: [
+    [N, 'Minibüs karakolun önünde rölantide. Tutanak boş bir sayfa olarak seni bekliyor. Önce kafanda sırala.']],
+    ipucu: 'Tutanak saatle yazılır. Kim ne zaman geldi, kim ne zaman göründü?',
+    oyun: { tur: 'sira', soru: 'Tutanaktan önce: bu gece ne zaman ne oldu?', hata: 3, kartlar: [
+      'Telsiz: Çınaraltı, kuyumcu, vitrin kırık',
+      'Kuyumcu Saffet taksiyle geliyor',
+      'Nöbetçi eczacı sokağa çıkıyor',
+      'Bankta Nuri Amca ve bir bilezik',
+      'Emlakçının dükkânında ışık yanıyor'],
+      sonucMetni: { dogru: 'Saat saat. Tutanağın ilk sayfası kafanda yazıldı bile.', yanlis: 'Saatler karışıyor. On bir günlük polis için normal, diyor Cemil Amir. Yine de yaz.' } },
+    choices: [
+      { t: 'Geceyi sıraladın.', to: 'k0', sonuc: 'dogru', adim: 'e1_vaka.saat' },
+      { t: 'Saatleri kabaca hatırladın.', to: 'k0' }] },
+
 
   a1: { set: 'sokak', bolum: 'Bölüm 1 · Yarım Simit', mood: 'gece', delil: 'simit', on: ['cemil', 'zeynep'], lines: [
     [N, 'Saat iki kırk yedi. Telsiz cızırdıyor ve ilk defa senin sicil numaran okunuyor: Çınaraltı, kuyumcu, vitrin kırık. Hayatının ilk vakası.'],
@@ -54,10 +136,10 @@ export const bolum1 = { ad: 'Yarım Simit', set: 'sokak', start: 'a1', nodes: {
     ['zeynep', '{ad}, değil mi? Dosyanı okudum.'],
     ['zeynep', 'Akademide olay yeri incelemeden en yüksek notu almışsın. Göster bakalım.'],
     [N, 'Cemil Amir ise vitrine hiç bakmıyor. Elleri arkada, sokağın pencerelerini, kapılarını tek tek süzüyor. Sanki asıl olay yukarıda.']],
-    ipucu: 'Gözlerin mi, amirin mi? Hangisine güvenirsen bu gece sana o konuşacak.',
+    sure: 10, ipucu: 'Gözlerin mi, amirin mi? Hangisine güvenirsen bu gece sana o konuşacak.',
     choices: [
-      { t: 'Eldivenleri tak, kırık camın başına diz çök', to: 'a1b', set: 'cami_inceledi', guven: { zeynep: +1 }, delil: 'cam_disarida' },
-      { t: 'Cemil Amir’in yanında dur, onun neye baktığını izle', to: 'a1c', set: 'cemil_izledi', guven: { cemil: +1 } }] },
+      { t: 'Eldivenleri tak, kırık camın başına diz çök', to: 'a1b', set: 'cami_inceledi', adim: 'e1_vaka.cam', guven: { zeynep: +1 }, delil: 'cam_disarida' },
+      { t: 'Cemil Amir’in yanında dur, onun neye baktığını izle', to: 'a1c', set: 'cemil_izledi', varsayilan: true, guven: { cemil: +1 } }] },
 
   a1b: { set: 'sokak', mood: 'gece', on: ['zeynep', 'cemil'], lines: [
     [N, 'Eldivenler parmaklarına yapışıyor. Camın başına çömeliyorsun; bir şey tuhaf, ama ne olduğunu ilk bakışta söyleyemiyorsun.'],
@@ -71,7 +153,7 @@ export const bolum1 = { ad: 'Yarım Simit', set: 'sokak', start: 'a1', nodes: {
     ['zeynep', 'Bunu şimdilik kimseye söyleme. Dükkân sahibine hiç söyleme.'],
     ['cemil', 'Ne fısıldaşıyorsunuz orada? Çaylak daha ilk gecesinde komiserle sır mı tutuyor?'],
     ['zeynep', 'Amirim, sizin çayınızı tutuyor. Siz de pencerelerinizi.'],
-    [N, 'Cemil Amir homurdanıyor, ama bıyığının altında bir şey kıpırdıyor. Belki bir gülümseme, belki de soğuk.']], next: 'a2' },
+    [N, 'Cemil Amir homurdanıyor, ama bıyığının altında bir şey kıpırdıyor. Belki bir gülümseme, belki de soğuk.']], next: 'e1ara' },
 
   a1c: { set: 'sokak', mood: 'gece', on: ['cemil', 'zeynep'], lines: [
     [N, 'Cemil Amir’in yanına geçip ellerini onun gibi arkanda birleştiriyorsun. Kendini biraz gülünç hissediyorsun, bir şapka eksik, ama bırakmıyorsun.'],
@@ -84,7 +166,7 @@ export const bolum1 = { ad: 'Yarım Simit', set: 'sokak', start: 'a1', nodes: {
     ['cemil', 'Bir de şuna bak. Alarm ötmemiş.'],
     ['cemil', 'Cam kırılmış, mahalle uyanmış, alarm uyumuş. Bu sana bir şey söylüyor mu?'],
     [N, 'Cevap vermeden önce Zeynep’in sesi geliyor: “Dükkân sahibi geldi.” Cemil Amir kulağına eğiliyor.'],
-    ['cemil', 'Şimdi adamın yüzüne bak. Ağzına değil. Yüzüne.']], next: 'a2' },
+    ['cemil', 'Şimdi adamın yüzüne bak. Ağzına değil. Yüzüne.']], next: 'e1ara' },
 
   a2: { set: 'sokak', mood: 'gece', on: ['saffet', 'zeynep', 'cemil'], lines: [
     [N, 'Sokağın başında bir taksi duruyor, pijamasının üstüne palto geçirmiş iri bir adam iniyor, elinde anahtarlar şıngırdıyor.'],
@@ -207,7 +289,7 @@ export const bolum1 = { ad: 'Yarım Simit', set: 'sokak', start: 'a1', nodes: {
     [N, 'Arkadaki apartmandan bir kadın fısıldıyor: “Hüsnü, sus.” Hüsnü duymazdan geliyor. Otuz yıllık evlilik refleksi.']],
     ipucu: 'Hüsnü konuşmayı sever. Ama sevdiği şeyi anlatır, sorulanı değil. Nasıl soracağını seç.',
     choices: [
-      { t: 'Bardağı al, tabureye otur: “Anlat Hüsnü Abi, acelemiz yok.”', to: 's1b', set: 'husnu_dinledi', delil: 'motor' },
+      { t: 'Bardağı al, tabureye otur: “Anlat Hüsnü Abi, acelemiz yok.”', to: 's1b', set: 'husnu_dinledi', adim: 'e1_vaka.tanik', delil: 'motor' },
       { t: 'Sıkıştır: “Gece üçte simit satıyorsun. Her şeyi görüyorsun. Ne gördün?”', to: 's1b', set: 'husnu_sikisti', guven: { zeynep: +1 } }] },
 
   s1b: { set: 'sokak', mood: 'gece', on: ['husnu', 'zeynep'], lines: [
@@ -246,7 +328,7 @@ export const bolum1 = { ad: 'Yarım Simit', set: 'sokak', start: 'a1', nodes: {
     [N, 'Arkasındaki kırık pencereden incecik bir miyavlama geliyor, sonra bir tane daha. Bu kedinin içeride bekleyenleri var.']],
     ipucu: 'Sakin kalan bir hediye alır. Telaşlanan bütün mahalleyi uyandırır.',
     choices: [
-      { t: 'Feneri indir, diz çök, yavaşça elini uzat', to: 'g1b', set: 'kedi_dost', delil: 'anahtar' },
+      { t: 'Feneri indir, diz çök, yavaşça elini uzat', to: 'g1b', set: 'kedi_dost', adim: 'e1_vaka.tanik', delil: 'anahtar' },
       { t: 'Telsizle destek iste, çıkmazı kuşattır', to: 'g1c', set: 'telsiz_panik', guven: { cemil: -1 } }] },
 
   g1b: { set: 'sokak', mood: 'gece', on: ['cemil'], lines: [
@@ -303,6 +385,7 @@ export const bolum1 = { ad: 'Yarım Simit', set: 'sokak', start: 'a1', nodes: {
     ['zeynep', 'Camı kim kırdı Nuri Amca?'],
     ['nuri', 'Ben kırmadım. Ben oradaydım, bankta. Simidimi yiyordum.'],
     ['nuri', 'Dükkânın içinde bir ışık yandı, söndü. Sonra cam patladı. Üstüme doğru.'],
+    [N, 'Nuri Amca avucunu açıp kapatıyor. Bileziğin içinden iki harf parlıyor.'],
     ['nuri', 'Kasklı bir çocuk içeriden çıktı, arkaya kaçtı. Ben bağırdım. Ne bağırdığımı bilmiyorum.'],
     ['nuri', 'Simidim elimden düştü. Cam yerdeydi, bilezik önümdeydi. Elimi uzattım.'],
     [N, 'Mendile sarılı eline bakıyor; kırık camın üstünden uzanmış bir el. Utanmıyor, yalnızca yorgun.'],
@@ -339,7 +422,7 @@ export const bolum1 = { ad: 'Yarım Simit', set: 'sokak', start: 'a1', nodes: {
     ['nuri', 'Kelepçe takmadın. Sağ ol. Saniye senin gibilere “içi temiz” derdi.', 'nuri_emanet'],
     ['zeynep', 'Bilezik emanette, ifadesi karakolda alınacak. Usulüne uygun. Böyle yap hep.', 'nuri_emanet'],
     [N, 'Minibüsün kaputundaki çay bardağı hâlâ boş. Cemil Amir önce ona, sonra sokağa bakıyor; saat dördü geçiyor.'],
-    ['cemil', 'Karakola. Tutanaklar seni bekliyor çaylak. Asıl polislik masa başında başlar.']], next: 'n2' },
+    ['cemil', 'Karakola. Tutanaklar seni bekliyor çaylak. Asıl polislik masa başında başlar.']], next: 'e1zeynep' },
 
   n2: { set: 'sokak', mood: 'gece', on: ['cemil', 'zeynep', 'nuri?!orta_yol'], lines: [
     [N, 'Minibüs yokuşun dibinden sahil yoluna dönüyor. Arka koltukta dizlerin ön koltuğa değiyor, camdan mahalle ağır ağır geçiyor.'],
@@ -358,7 +441,7 @@ export const bolum1 = { ad: 'Yarım Simit', set: 'sokak', start: 'a1', nodes: {
     [N, 'Minibüsün farları camına vurunca dönüp bakmıyor; yalnızca perdeyi çekiyor.'],
     ['nuri', 'O adam üç kere kapıma geldi. Üçünde de çiçek getirdi.', '!orta_yol'],
     ['nuri', 'Saniye çiçeği severdi. Ben sevmem.', '!orta_yol'],
-    [N, 'Kimse cevap vermiyor. Cemil Amir radyoyu açıp kapatıyor ve minibüs karakolun önünde duruyor.']], next: 'k0' },
+    [N, 'Kimse cevap vermiyor. Cemil Amir radyoyu açıp kapatıyor ve minibüs karakolun önünde duruyor.']], next: 'e1sira' },
 
   k0: { set: 'resmi_daire', bolum: 'Karakol · 04.10', on: ['zeynep', 'nuri?!orta_yol'], lines: [
     [N, 'Karakolun koridorunda bir floresan vızıldıyor. Numaratör yıllardır sıfırda. Burada sıra hiç ilerlemiyor.'],
@@ -408,8 +491,8 @@ export const bolum1 = { ad: 'Yarım Simit', set: 'sokak', start: 'a1', nodes: {
     [N, 'Saffet’in tek bilezik dediği soygun. Üçünü birden en başa yazamazsın.']],
     ipucu: 'Tutanağı ilk okuyacak olan Zeynep. Onun yüzü, neyi doğru yazdığını sana hemen söyleyecek.',
     choices: [
-      { t: 'En başa camı yaz: “Kırıklar dışarıda. Vitrin içeriden kırılmış.”', to: 'k2', if: 'delil_cam_disarida', set: 'rapor_cam', guven: { zeynep: +1 } },
-      { t: 'Nuri Amca’nın anlattığını kelimesi kelimesine yaz', to: 'k2', set: 'rapor_nuri', guven: { cemil: +1 } },
+      { t: 'En başa camı yaz: “Kırıklar dışarıda. Vitrin içeriden kırılmış.”', to: 'k2', if: 'delil_cam_disarida', set: 'rapor_cam', adim: 'e1_vaka.rapor', guven: { zeynep: +1 } },
+      { t: 'Nuri Amca’nın anlattığını kelimesi kelimesine yaz', to: 'k2', set: 'rapor_nuri', adim: 'e1_vaka.rapor', guven: { cemil: +1 } },
       { t: 'Saffet Bey’in ifadesini esas al: tek bilezik, şüpheli yaşlı adam', to: 'k2', set: 'rapor_saffet', guven: { zeynep: -1 } }] },
 
   k2: { set: 'resmi_daire', on: ['zeynep', 'cemil', 'ilgaz'], lines: [

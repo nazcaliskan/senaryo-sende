@@ -34,7 +34,105 @@ export const cast = {
   sukran: { ad: 'Tapu Memuru Şükran', renk: 0x6a7a8a, sac: 0x9a948c, ek: ['topuz'] }
 };
 
-export const bolum2 = { set: 'kuzguncuk', start: 'm1', nodes: {
+// GÖREVLER VE MİNİ OYUNLAR: e2soguk soğuk açılış (bodrumda demir kapı) -> m1
+//   m2b -> e2ara karakoldan önce yanık kapıya bir daha bak (ara; kuzguncuk plakası) -> m3a
+//   m4b -> e2cemil minibüste Cemil Amir ve kayıp düdük (uzun konuşma) -> e2cemil2 -> m5
+//   m6b -> e2mesaj Zeynep yazıyor (sohbet) -> m7 · m10 süreli karar (varsayılan: kıpırdama, fotoğrafla)
+//   Yeni bayraklar (sonraki bölümler kullanmaz): e2_cemil_duduk / e2_cemil_hesap / e2_cemil_hikaye
+export const bolum2 = { set: 'kuzguncuk', start: 'e2soguk',
+  onceki: [
+    ['Nuri Amca’yı kelepçeyle karakola götürdün.', 'nuri_gozalti'],
+    ['Kuyumcuyu aradın; Saffet bileziği tek cümleyle bıraktı.', 'orta_yol'],
+    ['Bileziği emanete aldın, Nuri Amca’nın koluna girdin.', 'nuri_emanet'],
+    ['İlk tutanağına camı yazdın: vitrin içeriden kırılmış.', 'rapor_cam'],
+    ['Yangında montunu başına geçirip çekmecedeki kâğıdı kurtardın.', 'rehin_kurtardi'],
+    ['Nuri Amca’nın kapısı yakıldı. Kapıda bir not: “Ev de bilezik gibi gider.”']],
+  gorevler: [
+    { id: 'e2_takim', ad: 'Zümrüt takımın izi', alt: 'Bir kapı yandı, bir takım kayıp, bir poliçe büyümüş. Müdür akşama bir isim istiyor.',
+      adimlar: [{ id: 'iz', ad: 'Yanık kapıda iz bul' }, { id: 'gani', ad: 'Gani’yi temize çıkar' }, { id: 'saffet', ad: 'Saffet’i bir yalanında yakala' },
+        { id: 'tapu', ad: 'Tapudaki işlemi durdur' }, { id: 'zeynep', ad: 'Zeynep’le yazış' }], gerek: 3,
+      odul: { guven: { cemil: +1 }, not: 'Cemil Amir sana daha çok güveniyor · ipucu: bir poliçe iki ayda üç katına çıkıyorsa, biri o takımı kaybetmeyi çoktan planlamıştır.' } }],
+  nodes: {
+
+  e2soguk: { set: 'mahzen', mood: 'gergin', soguk: true, lines: [
+    [N, 'Saat on bir. Taş tonozlu bir bodrum. Fenerin ışığı bir kutuya, kutunun üstündeki bir kâğıda vuruyor.'],
+    [N, 'Arkanda demir kapı ağır ağır kapanıyor. Bir sürgü sesi.'],
+    [N, 'Karanlıkta biri bağırmak için nefes alıyor.'],
+    [N, 'Bu sabah yedide hâlâ yokuşta bir kapının dumanı tütüyordu.']],
+    next: 'm1' },
+
+  // Mini oyun (ara): karakola gitmeden yanık kapıya bir daha bak.
+  e2ara: { set: 'kuzguncuk', mood: 'normal', lines: [
+    [N, 'Karakoldan önce yanık kapıya bir daha bakıyorsun. Sabahın ışığında gece görmediğin şeyler var.']],
+    ipucu: 'Kundakçı geldi, döktü, yaktı, gitti. Her adımı bir iz bırakır: kapıda, yerde, camda.',
+    oyun: { tur: 'ara', soru: 'Yanık kapının önünde ne kalmış?', gerek: 2, hak: 4,
+      noktalar: [
+        { yer: 'kapi', ad: 'Ahşap kapı', t: 'Yanık tahtada dört küçük çivi deliği, kare gibi. Not buraya çakılmıştı. Alev yayılmadan önce.' },
+        { yer: 'zemin', ad: 'Toprak zemin', t: 'Toprakta bir motor ayağının çukuru, yeni. Kundakçı motorunu buraya dayamış, işini bitirip gitmiş.' },
+        { yer: 'pencere', ad: 'Pencere', t: 'İsli camın ardında boş bir çivi. Duvarda, çerçevenin yeri daha açık renk kalmış. Bir fotoğraf asılıymış.' },
+        { yer: 'sacak', ad: 'Saçak', bos: true, t: 'Saçakta bir güvercin. Yangını izlemiş, şimdi seni izliyor. Mahallenin en sabırlı tanığı.' },
+        { yer: 'duvar', ad: 'Duvar dibi', bos: true, t: 'Duvar dibinde Hüsnü’nün kovası. Boş. Kimse almaya gelmemiş, kimse de unutmamış.' }],
+      sonucMetni: { tamam: 'Çivi delikleri, motor izi, fotoğrafın yeri. Kundakçı acele etmemiş. Bu iş planlıymış.', eksik: 'Zeynep kornaya basıyor. Karakol bekliyor.' } },
+    choices: [
+      { t: 'Yanık kapıda iz buldun.', to: 'm3a', sonuc: 'tamam', adim: 'e2_takim.iz' },
+      { t: 'Kapıya şöyle bir baktın.', to: 'm3a' }] },
+
+  // Uzun, karşılıklı konuşma: minibüste Cemil Amir.
+  e2cemil: { set: 'sokak', mood: 'normal', on: ['cemil'], tepki: [
+    { satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Bir sigortacının tansiyonu çıktı mı, poliçe de çıkar.' }, { t: '(cama bak)', y: 0 }, { t: 'Ne alakası var?', y: -1, ifade: 'saskin', cevap: 'Otuz bir yıl. Alakası otuz bir yıl.' }] },
+    { satir: 9, secenekler: [{ t: 'Unutmam ben.', y: 1, cevap: 'Biliyorum. O yüzden seni aldım ekibe.' }, { t: '(sus)', y: 0 }, { t: 'Düdük düdüktür.', y: -1, cevap: 'Sen bir düdük kaybet, sonra konuşuruz.' }] }],
+    lines: [
+    [N, 'Cemil Amir minibüsü sahil yoluna kırıyor. Direksiyon tek elinde, öbür elinde ince belli çay bardağı. Bardak boş.'],
+    ['cemil', 'Eksper dediğin hesapçıdır çaylak. Hesapçıyla konuşurken rakamı sen söyleme. O söylesin.'],
+    [N, '“Siz yukarı gelmiyor musunuz?” diyorsun.'],
+    ['cemil', 'Ben arabada beklerim. Benim yüzüm sigortacılara iyi gelmez. Tansiyonları çıkar.'],
+    [N, 'Kırmızı ışıkta duruyor. Bardağı torpidoya bırakıp ceketinin cebini yokluyor, bir şey arar gibi.'],
+    ['cemil', 'Düdüğüm. İki yıl önce bir çıkmazda düşürdüm. Hâlâ cebime bakarım. Otuz bir yıllık el.'],
+    [N, '“Bir düdük için mi?” diyorsun.'],
+    ['cemil', 'Düdük için değil. Üstüne adımı kazımıştım. C.A. Bir polis adını bir çıkmazda kaybederse ne olur, biliyor musun?'],
+    [N, 'Işık yeşile dönüyor. Arkadaki taksi korna çalıyor. Cemil Amir hiç acele etmiyor.'],
+    ['cemil', 'Hiçbir şey olmaz. Herkes unutur. Bir tek sen unutmazsın. Neyse.'],
+    [N, 'Minibüs eski bir apartmanın önünde duruyor. Üçüncü katta bir ışık yanıyor.'],
+    ['cemil', 'Hadi bakalım. Yukarıdan bana ne getireceksin? Bir hesap mı, bir hikâye mi?']],
+    ipucu: 'Cemil Amir senden bir söz bekliyor. Ne getireceğini söylediğin, onun gözünde nasıl bir polis olduğunu değiştirir.',
+    choices: [
+      { t: '“Önce düdüğünüzü bulacağım amirim. Sonra ne isterseniz.”', to: 'e2cemil2', set: 'e2_cemil_duduk', guven: { cemil: +1 } },
+      { t: '“Hesap. Rakamları o söyleyecek, ben yazacağım.”', to: 'e2cemil2', set: 'e2_cemil_hesap' },
+      { t: '“Hikâye. Rakam yalan söyler, hikâye kolay kolay söylemez.”', to: 'e2cemil2', set: 'e2_cemil_hikaye' }] },
+
+  e2cemil2: { set: 'sokak', mood: 'normal', on: ['cemil'], lines: [
+    ['cemil', 'Düdüğümü mü? Çıkmazda, iki yıl sonra? Bulursan sana çay ısmarlarım. Bardağı da veririm.', 'e2_cemil_duduk'],
+    [N, 'Cemil Amir gülüyor, bıyığının altından. İlk defa sesli.', 'e2_cemil_duduk'],
+    ['cemil', 'Aferin. Rakamı o söylesin. Sen yalnızca rakamın ne zaman değiştiğini sor.', 'e2_cemil_hesap'],
+    ['cemil', 'Hikâye mi? Sen bu işi seveceksin çaylak. Ama hikâyeyi tutanağa yazarken rakamla yaz.', 'e2_cemil_hikaye'],
+    [N, 'Cemil Amir koltuğunu geriye yatırıp şapkasını gözüne indiriyor. Uyuyor mu, bekliyor mu, belli değil.']],
+    next: 'm5' },
+
+  // Mini oyun (sohbet): tapudan çıkınca Zeynep yazıyor.
+  e2mesaj: { set: 'resmi_daire', mood: 'normal', lines: [
+    [N, 'Tapu müdürlüğünün kapısından çıkarken telefonun titriyor. Zeynep. Noktalı, kısa, şekersiz.']],
+    ipucu: 'Zeynep sana ne bildiğini değil, ne yapacağını soruyor. Cevapların ona nasıl bir ortak olduğunu gösterir.',
+    oyun: { tur: 'sohbet', kim: 'zeynep', soru: 'Zeynep yazıyor.', akis: [
+      ['zeynep', 'Tapudan çıktın mı?'],
+      { secenek: [
+        { t: 'Çıktım. Altı ev, altısında aynı alıcı.', y: 1, cevap: [['zeynep', 'Sermet.'], ['zeynep', 'Defterime iki kez çizdiğim isim. Biliyordum.']] },
+        { t: 'Çıktım. Şükran Hanım bana çay ısmarladı.', y: 0, cevap: [['zeynep', 'Şükran Hanım kimseye çay ısmarlamaz.'], ['zeynep', 'Ya çok sevdi seni ya çok korktu.']] },
+        { t: 'Açlıktan ölüyorum.', y: -1, cevap: [['zeynep', 'Hüsnü’ye git. Çaylak polis dersen simit verir.']] }] },
+      ['zeynep', 'Müdür aradı. Akşama bir isim istiyor.'],
+      ['zeynep', 'Ben Saffet’i vermeyeceğim. Henüz.'],
+      { secenek: [
+        { t: 'Doğru isim gelene kadar.', y: 1, cevap: [['zeynep', 'Aynen. Not aldın mı bunu?']] },
+        { t: 'Saffet’i verelim, bitsin.', y: -1, cevap: [['zeynep', 'Bitmez. Saffet küçük balık.'], ['zeynep', 'Küçük balığı tutarsan büyüğü kaçar.']] },
+        { t: 'Siz bilirsiniz komiserim.', y: 0, cevap: [['zeynep', 'Biliyorum. Ama sen de bil.']] }] },
+      ['zeynep', 'Sermet şu an yokuşta. Nuri Amca’nın kapısında. Yine çiçekle.'],
+      { secenek: [
+        { t: 'Hemen gidiyorum.', y: 1, cevap: [['zeynep', 'Cemil Amir yolda. Kimse bir şey imzalamasın.']] },
+        { t: 'Çiçek mi? Ne romantik.', y: 0, cevap: [['zeynep', 'Nuri Amca çiçek sevmez. Sermet bunu bilmiyor. Ya da biliyor.']] }] }],
+      sonucMetni: { iyi: 'Son mesaj: “Kimse bir şey imzalamasın.” Yokuşa koşuyorsun.', orta: 'Zeynep “Tamam” yazıyor. Noktalı.', kotu: 'Zeynep yazmayı bırakıyor. Sen yine de yokuşa yürüyorsun.' } },
+    choices: [
+      { t: 'Zeynep’le yazıştın.', to: 'm7', sonuc: 'iyi', adim: 'e2_takim.zeynep' },
+      { t: 'Telefonu cebine koydun.', to: 'm7' }] },
+
 
   m1: { set: 'kuzguncuk', bolum: 'Bölüm 2 · Zümrüt Takım', on: ['cemil', 'husnu', 'nuri?!nuri_gozalti'], lines: [
     [N, 'Sabah yedi. Dün gece Nuri Amca’nın kapısı yakıldı ve kapıya bir not çakıldı: “Ev de bilezik gibi gider.” Not gitmiş ama çivi yerinde, kömür tahtanın ortasında pırıl pırıl. Yangından sağ çıkan tek şey o.'],
@@ -80,6 +178,7 @@ export const bolum2 = { set: 'kuzguncuk', start: 'm1', nodes: {
     [N, 'Gani’nin önüne geliyorsun. Adam senden bir baş uzun; tulumunun cebinden bir pense ve yarım bir ekmek sarkıyor.'],
     ['gani', 'Bilirim ne diyeceğini. Mahalle söyledi değil mi? Gani yaptı.'],
     ['gani', 'Her şeyi Gani yapar. Kar yağmazsa da Gani yaptı.'],
+    [N, 'Gani pensesini cebinden çıkarıp geri koyuyor. Elleri boş durmayı sevmiyor.'],
     ['gani', 'Gece üçte arka sokaktaydım, evet. Fırının arkasındaydım.'],
     ['gani', 'Karton toplarım ben, fırın her gece un çuvallarının kartonunu atar. Ekmeğimi oradan çıkarırım.'],
     [N, 'Motor kırmızı. Ama yakından bakınca solmuş, güneşte yanmış, pembeye dönmüş bir vişne çürüğü. Çamurluk bantlı. Emekliliği çoktan hak etmiş.'],
@@ -93,7 +192,7 @@ export const bolum2 = { set: 'kuzguncuk', start: 'm1', nodes: {
     [N, 'Yokuşun tepesindeki duvarda, gece bulduğun kırmızı boya izi güneşte parlıyor. Gani’nin motoruyla o duvar arasında elli adım var.']],
     ipucu: 'Kırmızı ringa bazen gerçekten kırmızıdır. Ama her kırmızı aynı kırmızı değildir.',
     choices: [
-      { t: 'Bir eldiven tak, motorun boyasını duvardaki izle yan yana karşılaştır', to: 'm2b', set: 'gani_temiz', delil: 'gani_boya', guven: { cemil: +1 } },
+      { t: 'Bir eldiven tak, motorun boyasını duvardaki izle yan yana karşılaştır', to: 'm2b', set: 'gani_temiz', adim: 'e2_takim.gani', delil: 'gani_boya', guven: { cemil: +1 } },
       { t: 'Gani’yi gözaltına al: “Karakolda konuşursun.”', to: 'm2b', set: 'gani_gozalti', guven: { cemil: -1, zeynep: +1 } }] },
 
   m2b: { set: 'kuzguncuk', on: ['gani', 'cemil'], lines: [
@@ -113,7 +212,7 @@ export const bolum2 = { set: 'kuzguncuk', start: 'm1', nodes: {
     ['husnu', 'Bir ay önce yepyeni bir motor aldı. Kırmızı. Çıraklık parasıyla o motor alınmaz evlat.', 'husnu_dinledi'],
     [N, 'Hüsnü bunu söyleyip hemen geri çekiliyor ve sanki söylediği şey sıcakmış da eli yanacakmış gibi önlüğüne siliyor.', 'husnu_dinledi'],
     [N, 'Telsiz cızırdıyor.'],
-    ['zeynep', 'Karakola gelin. Saffet ifadesini değiştirmek istiyor. Ve bunu dinlemek isteyeceksiniz.']], next: 'm3a' },
+    ['zeynep', 'Karakola gelin. Saffet ifadesini değiştirmek istiyor. Ve bunu dinlemek isteyeceksiniz.']], next: 'e2ara' },
 
   m3a: { set: 'resmi_daire', bolum: 'Karakol · 09.50', on: ['zeynep', 'nuri?nuri_gozalti'], lines: [
     [N, 'Karakol sabah başka bir yer. Sıralar dolu: plakası çalınmış bir adam, komşusundan şikâyetçi bir kadın, elinde kayıp köpek fotoğrafıyla bir çocuk.'],
@@ -128,6 +227,7 @@ export const bolum2 = { set: 'kuzguncuk', start: 'm1', nodes: {
     [N, 'Nuri Amca sabah kendi ayağıyla gelip ifade verdi, savcı serbest bıraktı. Giderken nöbetçiye bir poşet simit bırakmış: “Çaylak polise.” İlk rüşvetin simit.', '!nuri_gozalti'],
     ['zeynep', 'Müdür bey sabah aradı. Gece kuyumcu, sabah kundaklama, mahalle ayakta, gazeteci sormuş. Akşama kadar bir şey isteyecek.'],
     ['zeynep', 'Bir isim. Bir kelepçe. Bir fotoğraf.'],
+    [N, 'Zeynep kahvesinden bir yudum alıyor, yüzünü buruşturmuyor. Şekersiz, buz gibi.'],
     ['zeynep', 'Ben ona bir isim vermeyeceğim. Doğru isim gelene kadar. Bu yüzden sana ihtiyacım var.'],
     ['zeynep', 'Benim adım geçtiği yerde herkes susar. Seni kimse tanımıyor.'],
     [N, 'Kahveyi içiyorsun; acı.'],
@@ -154,8 +254,8 @@ export const bolum2 = { set: 'kuzguncuk', start: 'm1', nodes: {
     ['zeynep', '{ad}, sorulacak bir şey varsa şimdi sor. Saffet Bey yarın sigortaya gidiyor.']],
     ipucu: 'Saffet’in yalanlarından birini yakalayabilirsin. Hangi yalanı tutarsan, ağzından o kadar başka bir şey kaçar.',
     choices: [
-      { t: 'Tozlu boyunluğu hatırlat: “O yatakta haftalardır bir şey yatmamış.”', to: 'm3b', if: 'delil_toz_izi', set: 'saffet_toz', guven: { zeynep: +1 } },
-      { t: 'Kabloyu sor: “Alarmın kablosunu kim yuvasından çıkardı?”', to: 'm3b', if: 'delil_alarm', set: 'saffet_alarm', guven: { cemil: +1 } },
+      { t: 'Tozlu boyunluğu hatırlat: “O yatakta haftalardır bir şey yatmamış.”', to: 'm3b', if: 'delil_toz_izi', set: 'saffet_toz', adim: 'e2_takim.saffet', guven: { zeynep: +1 } },
+      { t: 'Kabloyu sor: “Alarmın kablosunu kim yuvasından çıkardı?”', to: 'm3b', if: 'delil_alarm', set: 'saffet_alarm', adim: 'e2_takim.saffet', guven: { cemil: +1 } },
       { t: 'Bileziği sor: “Rehin süresi dolmamış bir bilezik neden satılık vitrindeydi?”', to: 'm3b', set: 'saffet_rehin', guven: { zeynep: +1, cemil: +1 } }] },
 
   m3b: { set: 'resmi_daire', on: ['zeynep', 'saffet', 'cemil'], delil: 'senet', lines: [
@@ -220,7 +320,7 @@ export const bolum2 = { set: 'kuzguncuk', start: 'm1', nodes: {
     ['zeynep', 'Bize bir kâğıt lazım amirim. Bir şey yazılı olsun.'],
     ['cemil', 'Ben otuz bir yıldır bu mahallenin kâğıtlarını bilirim. Kâğıt yalan söylemez ama yalancılar kâğıt bulur.'],
     ['zeynep', 'Biri sigorta şirketinin eksperi. Saffet sabah hasar ihbarı yapmış; ekspertiz dosyası onda. Öteki tapu müdürlüğü.'],
-    ['zeynep', 'Nuri Amca’nın evinde bir işlem varmış, mahallede konuşuluyor. İkisine de git. Önce ekspere.']], next: 'm5' },
+    ['zeynep', 'Nuri Amca’nın evinde bir işlem varmış, mahallede konuşuluyor. İkisine de git. Önce ekspere.']], next: 'e2cemil' },
 
   m5: { set: 'avukat_burosu', bolum: 'Eksper Bürosu · 12.40', on: ['leyla'], lines: [
     [N, 'Eski bir apartmanın üçüncü katı; balıksırtı parke her adımda gıcırdıyor. Tavana kadar dosya, bir ceviz masa ve yeşil şapkalı bir lamba var.'],
@@ -231,6 +331,7 @@ export const bolum2 = { set: 'kuzguncuk', start: 'm1', nodes: {
     [N, 'Dosyayı açıyor: bir poliçe, altında bir dizi fotoğraf. Aynı zümrüt takım, aynı yeşil kadife, ama ışık farklı; stüdyo ışığı.'],
     ['leyla', 'Bu takım için poliçe beş yıldır var. Değeri bir milyon üç yüz bin. İki ay önce Saffet Bey aradı, teminatı yükseltmek istedi.'],
     ['leyla', 'Dört milyona. Yeni bir ekspertiz yaptırdı. Bu fotoğraflar o gün çekildi.'],
+    [N, '“Dört milyon mu?” diyorsun. Rakamı sen söylemedin, o söyledi.'],
     ['leyla', 'İki ay sonra takım çalınıyor. Bu sabah dokuzda hasar ihbarı.'],
     ['leyla', 'Benim işim böyle tesadüflere inanmamak. Senin işin ne, bilmiyorum.'],
     [N, 'Fotoğrafları çeviriyorsun. Sonuncusunda kadrajın kenarında yarım bir adam: takım, jöleli saç, parmakta kocaman mühür yüzük.'],
@@ -259,6 +360,7 @@ export const bolum2 = { set: 'kuzguncuk', start: 'm1', nodes: {
     [N, 'Leyla bir şey görmüyor; sen görüyorsun. Motor köşeyi dönüyor.'],
     ['leyla', 'Yirmi iki yıldır bu işi yapıyorum. Kendi dükkânını soyan altı kuyumcu tanıdım. Hepsi aynı şeyi yaptı.'],
     ['leyla', 'Hepsi önce poliçeyi büyüttü, sonra camı kırdı. Hiçbiri camı doğru taraftan kırmayı bilmedi.'],
+    [N, 'Leyla kalemini masaya bırakıyor, cetvelin yanına, tam paralel.'],
     ['leyla', 'Bir şey daha. Sermet Karan’ı tanıyorum. Sigortacılar arasında adı geçer.'],
     ['leyla', 'Borç verir, karşılığında ev alır. Hiç kaybetmez. Dikkatli ol çaylak.'],
     [N, 'Apartmanın merdivenlerinden inerken telefonun çalıyor: Cemil Amir. Arkasında trafik sesi, bir korna ve bir simitçinin bağırışı.'],
@@ -273,6 +375,7 @@ export const bolum2 = { set: 'kuzguncuk', start: 'm1', nodes: {
     [N, 'Camın arkasında tapu memuru Şükran Hanım: altmışına yakın, gri topuz, gözlük zinciri. Masada menekşe ve kesme şeker.'],
     ['sukran', 'Çınaraltı, ada yüz on iki, parsel dokuz. Nuri Uysal. Evet, bir başvuru var evladım.'],
     ['sukran', 'Geçen hafta geldi. Satış vaadi sözleşmesine dayanarak devir isteniyor.'],
+    [N, 'Şükran Hanım gözlüğünü burnunun ucuna indiriyor, sana gözlüğün üstünden bakıyor.'],
     ['sukran', 'Alıcı Sermet Karan. Yarın sabah on birde tescil randevusu var.'],
     ['sukran', 'Nuri Bey bilmiyor mu? Kendi imzası var. Hem de bir değil iki yerde.'],
     [N, 'Nuri Amca’nın sözleri aklına geliyor: okusam imzalar mıydım kızım.'],
@@ -288,11 +391,12 @@ export const bolum2 = { set: 'kuzguncuk', start: 'm1', nodes: {
     [N, 'Şükran Hanım ekranına dönüyor, yavaş ama emin yazıyor. Sonra ekranı sana çeviriyor.'],
     ['sukran', 'Bak. Çınaraltı yokuşu. Son bir yılda altı ev el değiştirmiş.'],
     ['sukran', 'Altısında da alıcı aynı: Sermet Karan. Altısı da satış vaadiyle başlamış. Altısının da sahibi yetmiş yaşın üstünde.'],
+    [N, 'Numaratör bir sayı ilerliyor. Şükran Hanım sesini alçaltıyor.'],
     ['sukran', 'Hepsinin de dosyasında bir kuyumcu borcu varmış. Rehin. Ben bunu tesadüf sanıyordum.'],
     ['sukran', 'Yaşlılar altın rehin bırakır, ne var. Şimdi sanmıyorum.']],
     ipucu: 'Yarın sabah on bir. O saate kadar bu kâğıt ya durur ya yürür. Durdurursan herkes duyar.',
     choices: [
-      { t: 'Şükran Hanım’dan işlemi durdurmasını iste: “Savcılık yazısı bugün gelecek.”', to: 'm6b', set: 'serh', guven: { zeynep: +1 } },
+      { t: 'Şükran Hanım’dan işlemi durdurmasını iste: “Savcılık yazısı bugün gelecek.”', to: 'm6b', set: 'serh', adim: 'e2_takim.tapu', guven: { zeynep: +1 } },
       { t: 'Sessizce iki yüzünü de fotoğrafla; kimseye bir şey belli etme', to: 'm6b', set: 'sessiz_tapu', guven: { cemil: +1 } }] },
 
   m6b: { set: 'resmi_daire', on: ['sukran'], delil: 'rehin_arkasi', lines: [
@@ -307,7 +411,7 @@ export const bolum2 = { set: 'kuzguncuk', start: 'm1', nodes: {
     [N, 'Bir telefon titriyor; senin değil, bekleme sırasında oturan takım elbiseli bir adamın.'],
     [N, 'Adam telefonu kulağına götürüp kalkıyor ve koridorun sonuna yürüyor: jöleli saç, parmağında mühür yüzük.'],
     [N, 'Yürürken bir kez dönüp sana bakıyor ve gülümsüyor.'],
-    [N, 'Bu gülümseme bir şey bildiğini söylüyor. Senin bildiğini bildiğini. Merdivende adımların hızlanıyor.']], next: 'm7' },
+    [N, 'Bu gülümseme bir şey bildiğini söylüyor. Senin bildiğini bildiğini. Merdivende adımların hızlanıyor.']], next: 'e2mesaj' },
 
   m7: { set: 'kuzguncuk', bolum: 'Yokuş · 18.30', mood: 'safak', on: ['sermet', 'nuri', 'cemil'], lines: [
     [N, 'Akşam. Güneş yokuşun dibindeki denize iniyor ve mavi evin yanık kapısı turuncu bir ışıkta yıkanıyor; yanık ağaçla gün batımı aynı renk.'],
@@ -318,6 +422,7 @@ export const bolum2 = { set: 'kuzguncuk', start: 'm1', nodes: {
     [N, 'Tapu müdürlüğünün koridorundaki adam: Sermet Karan.'],
     ['sermet', 'Nuri Amca, çok üzüldüm. Gerçekten çok üzüldüm.'],
     ['sermet', 'Bu evde artık kalamazsınız. Duvarlar is, elektrik yok, kış geliyor.'],
+    [N, 'Sermet çiçekleri Nuri Amca’ya uzatıyor. Nuri Amca almıyor, Sermet de geri çekmiyor.'],
     ['sermet', 'Size sahilde, asansörlü, sıcacık bir daire ayarladım. Hemen bu akşam. Kira yok, masraf yok.'],
     ['sermet', 'Yalnızca birkaç kâğıt. Zaten imzaladığınız şeyler, bir formalite.'],
     [N, 'Sermet çiçekleri Nuri Amca’nın kucağına bırakıyor. Nuri Amca tutmuyor, çiçekler kaldırıma düşüyor. Sermet gülümsemesini bozmadan eğilip topluyor.'],
@@ -352,6 +457,7 @@ export const bolum2 = { set: 'kuzguncuk', start: 'm1', nodes: {
     [N, 'Birini Nuri Amca’ya, birini sana veriyor; kendisi içmiyor.'],
     ['cemil', 'O adamı çocukken tanırdım. Babası bu yokuşta kömürcüydü. Sermet kömür çuvallarını taşırdı, sırtı simsiyah olurdu.'],
     ['cemil', 'Mahalle ona “Kömür” derdi. Hiç sevmezdi.'],
+    [N, 'Cemil Amir bardağını ceketinin cebine koyuyor. Gözü yokuşun dibindeki denizde.'],
     ['cemil', 'Şimdi mahalleyi alıyor. Ev ev, kapı kapı.'],
     ['cemil', 'Bir zamanlar ona Kömür diyenlerin evlerini. İnsanın içinde bazı şeyler hiç sönmez çaylak.'],
     ['nuri', 'Saniye ona her bayram şeker verirdi. Elleri kömürden kapkara olurdu, şekeri kâğıdından yerdi. Saniye’nin evini istiyor.'],
@@ -441,10 +547,10 @@ export const bolum2 = { set: 'kuzguncuk', start: 'm1', nodes: {
     [N, 'Nefesin kesiliyor. Fener elinden düşüp yuvarlanıyor, ışık duvara, tavana, fıçıya vuruyor. Bodrum dönme dolap gibi dönüyor.'],
     [N, 'Gölge merdivene koşuyor. Bu sefer kask yok, ama koşuşu genç.'],
     [N, 'Merdivenin başında bir an durup dönüyor; yüzü karanlıkta. Sonra kapının gıcırtısı geliyor.']],
-    ipucu: 'Ya gölgeyi tutarsın ya da kutunun fotoğrafını. İkisi de bir iz bırakır; biri onun üstünde, biri senin telefonunda.',
+    sure: 8, ipucu: 'Ya gölgeyi tutarsın ya da kutunun fotoğrafını. İkisi de bir iz bırakır; biri onun üstünde, biri senin telefonunda.',
     choices: [
       { t: 'Gölgenin peşinden atıl, merdivende ceketine yapış', to: 'm11', set: 'bodrum_kavga', guven: { cemil: +1 } },
-      { t: 'Kıpırdama. Feneri kutuya çevir, kutunun ve kâğıdın fotoğrafını çek', to: 'm11', set: 'bodrum_foto', guven: { zeynep: +1 } }] },
+      { t: 'Kıpırdama. Feneri kutuya çevir, kutunun ve kâğıdın fotoğrafını çek', to: 'm11', set: 'bodrum_foto', varsayilan: true, guven: { zeynep: +1 } }] },
 
   m11: { set: 'mahzen', mood: 'gergin', on: ['saffet', 'zeynep', 'cemil?cemil_haberli'], son: true, delil: 'kupe', lines: [
     [N, 'Merdivene atılıyorsun. Parmakların bir ceketin deri kenarını yakalıyor, kayıyor ve elinde bir şey kalıyor.', 'bodrum_kavga'],
