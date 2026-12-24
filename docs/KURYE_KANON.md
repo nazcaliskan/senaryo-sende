@@ -113,3 +113,22 @@ Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrınt�
   g2saadet büyük harfli yazışma; g2nazmi: Saadet ilk geldiğinde Rauf öleli bir hafta olmuştu, üç saat bir çorba içti (g2_usta_soz / _limon / _sus). b4 bölündü (g2kanit, b4c).
 - 3: soğuk açılış (buzdolabı notu). Görev `k3_not` (ofis / kayit / not / plan). Yan `k3_yan`. c5 süreli karar (varsayılan lahmacun).
   g3ara Kapıda toplantı odası (tahtada “Dayanışma grubu, 11 aktif. Lider: C.D.”; Kaptan Kurye adayları listesi). c0 bölündü (c0b). g3sira, g3tuba (Tuba veri bilimci olmak istiyor; g3_tuba_goz / _burc / _hayal).
+
+## Görevler ve mini oyunlar (4-6. bölüm eki)
+Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; o bayrak aynı ya da sonraki bölümde bir satırda anılır.
+- 4: soğuk açılış (iskelede bidonun üstünde Cemo). Görev `k4_yagmur` “Yağmurda kimseyi bırakma” (cemo / defter / iskele / anne, 3 yeter; ödül cemo +1).
+  Yan `k4_yan` (kedi / mert, biri yeter). d2 süreli karar (süre dolunca uygulama ikisini birden atar: yagmur_ikisi).
+  g4iskele: toplantıdan önce Cemo ile Ali “bidon mu varil mi” kavgasının ortasında; Cemo “kask takmayanlara bak” der.
+  g4ara: iskele; fener direğinin dibinde “Kapıda · Saha Operasyon · Ozan K.” yaka kartı ve tahtalarda kırmızı halkalı kâğıt harita → g4_yaka_karti
+  (d5’te toplantıyı telefonla çeken kasksız adam, d6’da Cemo “sözcünün yüzü o telefonda olacak”) / g4_kova (balıkçının istavritleri; d5’te balıkçı bakıyor).
+  g4sohbet: çarşamba sabahı annen Maslak’tan dönüyor (Burak’ın kupası, yarım yulaf sütü) → g4_anne_goz / g4_anne_birak (5. bölüm e3’te annen anar).
+- 5: soğuk açılış (dördüncü katın zili, kırmızı ceket). Görev `k5_uc` “Saat üçe yetiş” (ankara / usta / volkan / cemo, 3 yeter). Yan `k5_yan` (ikili_ekip).
+  g5sohbet: Volkan gece yazar, Kurtuluş’ta “sarı, dört katlı, önünde mama kabı olan” apartmanı sorar → g5_volkan_iz (e4’te fermuarıyla oynar, e7’de
+  oyuncu bağı kurar; çözüm 7. bölümdeki telegram deliliyle kesinleşir) / g5_volkan_sal. g5kanit: Nazmi Usta’ya dolap notu / altın / zarf (doğru), sms (yanlış),
+  Tuba’nın küresi (komik) → g5_usta_ikna (e2’de “Limonsuz” diye kayıtlı, dolandırıcılık masasındaki çorba müşterisi = 7. bölümün Hülya Komiser’i) / g5_usta_suphe.
+  g5mutfak: Tuba “Ankara oğlak”, Nazmi Usta “bu ahlak”, “ahlakın burcu terazi”; Tuba küresini rafa bırakır. e5 süreli karar (varsayılan dur_ara).
+- 6: soğuk açılış (silinmiş duvar, beş yüz liralık çek). Görev `k6_hak` “Hakkını ara” (sira / sgk / tahta / kayit, 3 yeter; ödül anne +1).
+  g6tuba: hastane bahçesinde görüntülü arama; annen Tuba’yı kız arkadaşın sanır (“benim burcum yok, nöbetim var”), Cemo sanayiden Fıstık’ı gösterir.
+  g6sira: Cemo’nun dilekçesi için perşembe → g6_sira_tam / g6_sira_karisik (f4’te annen anar). g6ara: yirmi ikinci kat; tahtada “Cuma 20.00-22.00 eylem saati.
+  Bonus üç kat. Eylemi boğ.” ve kolonda madde 14 → g6_karsi_bonus (f3’te Burak tahtanın önünde, f4’te Cemo “saati biz söyleriz”) / g6_guvenlik (güvenlik Necati;
+  f3’te Burak “aile içinde de kapı çalınır”). f7 süreli karar (varsayılan gece_sus).

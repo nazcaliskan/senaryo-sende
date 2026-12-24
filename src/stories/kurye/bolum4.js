@@ -13,11 +13,35 @@ import { N } from '../_ortak.js';
 //   sozcu_evet / sozcu_hayir / sozcu_ali         Cemo'nun teklifi
 //   banka_tasi / banka_izle / banka_155          çarşamba banka (delil: zarf)
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g4soguk; görev k4_yagmur, yan k4_yan. d2 süreli karar (süre dolunca uygulama ikisini birden atar).
+//   g4iskele: toplantıdan önce Cemo ile Ali bidon/varil kavgasının ortasında; Cemo etrafa bakmanı ister.
+//   g4ara (ara): iskelede Kapıda’nın izi -> g4_yaka_karti (d5'te kalabalığı çeken adam, d6'da Cemo anar) / g4_kova (balıkçının kovası; d5'te anılır)
+//   g4sohbet (sohbet): çarşamba sabahı annen Maslak plazasından dönüyor -> g4_anne_goz / g4_anne_birak (5. bölüm e3'te annen anar)
 export const cast = {};
 
 export const bolum4 = {
-  start: 'd0',
+  start: 'g4soguk',
+  onceki: [
+    ['Saadet Hanım’ın buzdolabında bir not: “Savcı Kemal Bey. Perşembe saat üç. Şifre: Ankara.”', 'delil_dolap_notu'],
+    ['Saadet Hanım’la bankaya beraber gitmeye söz verdin.', 'banka_birlikte'],
+    ['Polise gideceğini söyledin. Saadet Hanım kapıyı yüzüne kapattı.', 'banka_polis'],
+    ['Burak Bey’in ekranında kırmızı halkalı bir harita gördün: kuryeler, kümeler.'],
+    ['Gruba bir ekran görüntüsü düştü: Cemo’nun hesabı kalıcı olarak kapatıldı.']],
+  gorevler: [
+    { id: 'k4_yagmur', ad: 'Yağmurda kimseyi bırakma', alt: 'Bonus iki katı, şehir sırılsıklam. Cemo yolda kaldı, Saadet Hanım bankaya gidiyor.',
+      adimlar: [{ id: 'cemo', ad: 'Cemo’yu yalnız bırakma' }, { id: 'defter', ad: 'Saadet Hanım’ın ailesine ulaş' }, { id: 'iskele', ad: 'İskelede Kapıda’nın izini bul' }, { id: 'anne', ad: 'Annene gözünü açık tut de' }], gerek: 3,
+      odul: { set: 'k4_yagmur', guven: { cemo: +1 }, not: 'Nazmi Usta yarın çorbana fazladan limon koyacak. Kimse söylemeden.' } },
+    { id: 'k4_yan', ad: 'Yağmurda bir kapıda kal', yan: true, alt: 'Aynı yağmurda iki kapı. Birinde biraz fazla kal.',
+      adimlar: [{ id: 'kedi', ad: 'Yavruya bir ad koy' }, { id: 'mert', ad: 'Mert’in çayını bitir' }], gerek: 1,
+      odul: { not: 'Biri bu gece senin için bir ses kaydı dinleyecek ya da bir kediye mama koyacak.' } }],
   nodes: {
+    g4soguk: { set: 'iskele', mood: 'gece', soguk: true, lines: [
+      [N, 'Islak rıhtımda boş bir benzin bidonu. Üstünde bir adam, elinde megafon yok. Sesi yetiyor.'],
+      [N, 'Kırk kask aynı yöne dönmüş. Kırmızı, yeşil, turuncu, mor. Suyun üstünde Galata’nın ışıkları titriyor.'],
+      [N, '“Bizim aramızdan biri konuşsun” diyor adam. Gözleri kalabalığın içinde seni buluyor.'],
+      [N, 'Bu soruyu duymadan önce bir levrek poşeti taşıyacaksın. Salı, öğlen on bir.']],
+      next: 'd0' },
+
     d0: { set: 'sokak', mood: 'yagmur', bolum: 'Bölüm 4 · Yağmur Primi', on: [], lines: [
       [N, 'Salı, öğlen on bir. Gökyüzü bir anda açılıyor ve İstanbul’un üstüne kova kova su boşaltıyor. Kaskın camı bir akvaryum.'],
       [N, 'Telefon gidonda titriyor. Kapıda: “Yağmur bonusu ikiye katlandı! Her teslimata otuz lira! Islanmak hiç bu kadar kazandırmamıştı!” Kapıcık bir şemsiyenin altında dans ediyor.'],
@@ -35,9 +59,9 @@ export const bolum4 = {
       [N, 'Benzinlik on dakika ötede. Cemo hattın öbür ucunda susuyor, yağmur susmuyor.']],
       ipucu: 'Yağmur bonusu bugün yağar, yarın yağmaz. Bir dostun sesi de öyle. Hangisinin daha çabuk geçeceğini sen tartacaksın.',
       choices: [
-        { t: '“Geliyorum abi. Kıpırdama.” Siparişleri reddet.', to: 'd0b', set: 'cemoya_kos', guven: { cemo: +2, puan: -1 } },
+        { t: '“Geliyorum abi. Kıpırdama.” Siparişleri reddet.', to: 'd0b', set: 'cemoya_kos', guven: { cemo: +2, puan: -1 }, adim: 'k4_yagmur.cemo' },
         { t: '“Abi akşam iskelede konuşalım. Yağmur bonusunu kaçırmayayım.”', to: 'd0b', set: 'yagmur_prim', guven: { puan: +1, cemo: -1 } },
-        { t: 'Yolda sesli mesaj at: “Abi, ben buradayım. Her şey bitmedi.”', to: 'd0b', set: 'cemoya_ses', guven: { cemo: +1 } }] },
+        { t: 'Yolda sesli mesaj at: “Abi, ben buradayım. Her şey bitmedi.”', to: 'd0b', set: 'cemoya_ses', guven: { cemo: +1 }, adim: 'k4_yagmur.cemo' }] },
 
     d0b: { set: 'sokak', mood: 'yagmur', on: ['cemo?cemoya_kos'], lines: [
       [N, 'Benzinliğin arkası bir göl. Cemo çay ocağının sundurmasının altında, motorunun selesine oturmuş. Kaskı kucağında. Seni görünce kalkmıyor. Sadece yanına yer açıyor.', 'cemoya_kos'],
@@ -91,11 +115,12 @@ export const bolum4 = {
       [N, 'Kaskının camını siliyorsun. Bir el kadar temiz yer açılıyor, gerisi buğu. Dünyaya bir pencereden bakıyorsun. Kapıda bu pencerenin hangi tarafa açılacağını bilmiyor. Sen biliyorsun. Galiba.'],
       [N, 'Uygulama iki siparişi aynı anda kabul etmene izin veriyor. Ama iki yön tam ters. Biri yokuş yukarı, öbürü yokuş aşağı. Yağmur bonusu ikisinde de otuz lira.'],
       [N, 'Algoritma için iki teslimat iki nokta. Senin için iki nokta iki yüz.']],
+      sure: 8,
       ipucu: 'Algoritma iki noktayı birleştirmeyi önerir. Ama aynı yağmurda iki ayrı kapıda aynı anda olamazsın; birinin bekleyeceğini bil.',
       choices: [
         { t: 'Cihangir. Yedinci kat. Mert.', to: 'd3m', set: 'yagmur_mert', guven: { mert: +1 } },
         { t: 'Feriköy. Kırmızı araba. Selin.', to: 'd3s', set: 'yagmur_selin', guven: { selin: +1 } },
-        { t: 'İkisini birden kabul et. Önce Selin, sonra Mert. Hızlı ol.', to: 'd3s', set: 'yagmur_ikisi', guven: { puan: +1 } }] },
+        { t: 'İkisini birden kabul et. Önce Selin, sonra Mert. Hızlı ol.', to: 'd3s', set: 'yagmur_ikisi', guven: { puan: +1 }, varsayilan: true }] },
 
     d3s: { set: 'sokak', mood: 'yagmur', on: ['selin'], lines: [
       [N, 'Feriköy. Kırmızı bir arabanın yanında, kaldırımda çömelmiş biri. Yağmurluk yok. Saçları yüzüne yapışmış. Selin. Arabanın altına bakıyor.'],
@@ -114,9 +139,9 @@ export const bolum4 = {
       [N, 'Ekranda Mert’in siparişi hâlâ bekliyor. Kapıcık sabırsız: “Teslimat gecikiyor!” Yağmur yavaşlıyor. Selin’in elleri hâlâ titriyor.', 'yagmur_ikisi']],
       ipucu: 'Bir yavru, bir havlu, bir kaldırım. Burada kalan bir şey kazanır. Giden de bir şey kazanır, ama aynı şey değil.',
       choices: [
-        { t: '“Adı Yağmur olsun. Klişe ama gerçek.” Kal, kliniğe kadar yürü.', to: 'd4', set: 'selin_yagmur', guven: { selin: +2, puan: -1 } },
+        { t: '“Adı Yağmur olsun. Klişe ama gerçek.” Kal, kliniğe kadar yürü.', to: 'd4', set: 'selin_yagmur', guven: { selin: +2, puan: -1 }, adim: 'k4_yan.kedi' },
         { t: 'Ceketini çıkar, Selin’in omzuna koy. “Adı sende kalsın.”', to: 'd4', set: 'selin_ceket', guven: { selin: +1 } },
-        { t: '“Adı Kapıcık olsun. İntikam.” Sonra Mert’in siparişine koş.', to: 'd3m', set: 'selin_kapicik', guven: { selin: +1, puan: +1 }, if: 'yagmur_ikisi' }] },
+        { t: '“Adı Kapıcık olsun. İntikam.” Sonra Mert’in siparişine koş.', to: 'd3m', set: 'selin_kapicik', guven: { selin: +1, puan: +1 }, if: 'yagmur_ikisi', adim: 'k4_yan.kedi' }] },
 
     d3m: { set: 'apartman', mood: 'yagmur', on: ['mert'], lines: [
       [N, 'Selin yavruyu göğsüne bastırıyor. “Kapıcık” diyor. “Bir paket gibi uçacak mı?” Gülüyor. Sen motora binerken arkandan bağırıyor: “Yarım mühendis! Ellerini yıka!”', 'selin_kapicik'],
@@ -134,8 +159,8 @@ export const bolum4 = {
       ['mert', 'Yarın stüdyoya geliyorsun, değil mi? Motoru getir. Bir de seni. Seni getir.']],
       ipucu: 'Islak bir havlu, sıcak bir bardak, yarına bir davet. Bu kapıda kalmanın da, gitmenin de bir sesi var; Mert ikisini de kaydeder.',
       choices: [
-        { t: '“Gelirim. Ama sahnedeki yaşlı kadın gerçek. Ve başı dertte.”', to: 'd4', set: 'mert_anlat', guven: { mert: +2 } },
-        { t: 'Çayı bitir. Havluyu geri ver. “Yarın.” Gülümse.', to: 'd4', set: 'mert_yarin', guven: { mert: +1 } },
+        { t: '“Gelirim. Ama sahnedeki yaşlı kadın gerçek. Ve başı dertte.”', to: 'd4', set: 'mert_anlat', guven: { mert: +2 }, adim: 'k4_yan.mert' },
+        { t: 'Çayı bitir. Havluyu geri ver. “Yarın.” Gülümse.', to: 'd4', set: 'mert_yarin', guven: { mert: +1 }, adim: 'k4_yan.mert' },
         { t: '“Mert, ben şu an hiçbir şeye hazır değilim.”', to: 'd4', set: 'mert_hazir_degil', guven: { mert: -1, anne: +1 } }] },
 
     d4: { set: 'apartman', on: ['saadet'], lines: [
@@ -155,8 +180,8 @@ export const bolum4 = {
       [N, 'Mutfaktan çaydanlığın sesi. Saadet Hanım bir şarkı mırıldanıyor, Fransızca. Kırk yıl önce sınıfta söylettiği bir şarkı olmalı.']],
       ipucu: 'Bir defter, bir numara ve bir mutfaktan gelen şarkı. Aileyi devreye sokmanın da birkaç yolu var; birini seçince öbürü kapanır.',
       choices: [
-        { t: 'Numarayı kendi telefonuna kaydet. Mutfaktan dönmeden Cengiz’i ara.', to: 'd4b', set: ['cengiz_ara', 'cengiz_ulasti'], guven: { saadet: -1 } },
-        { t: 'Defteri Saadet Hanım’a götür. “Beraber arayalım. Ev numarasından.”', to: 'd4b', set: ['cengiz_hoca', 'cengiz_ulasti'], guven: { saadet: +1 } },
+        { t: 'Numarayı kendi telefonuna kaydet. Mutfaktan dönmeden Cengiz’i ara.', to: 'd4b', set: ['cengiz_ara', 'cengiz_ulasti'], guven: { saadet: -1 }, adim: 'k4_yagmur.defter' },
+        { t: 'Defteri Saadet Hanım’a götür. “Beraber arayalım. Ev numarasından.”', to: 'd4b', set: ['cengiz_hoca', 'cengiz_ulasti'], guven: { saadet: +1 }, adim: 'k4_yagmur.defter' },
         { t: 'Defteri kapat. Bu onun ailesi, senin değil.', to: 'd4b', set: 'cengiz_yok', guven: { saadet: +1 } }] },
 
     d4b: { set: 'sokak', mood: 'gece', on: ['volkan'], lines: [
@@ -173,7 +198,7 @@ export const bolum4 = {
       ['volkan', 'Bak bana öyle bakma. Cemo gibi bakıyorsun. Ben evrak taşıyorum. Esra’nın doğumunda sezaryen olacakmış, özel hastane istiyor. Devlette sıra üç ay.'],
       [N, 'Işık yeşile dönüyor. Volkan gaza basıyor, Karaköy’e değil, Galata’ya doğru, yokuş yukarı. Kırmızı ceket bir an sokak lambasının altında parlıyor, sonra kayboluyor.'],
       [N, 'Kaskının içinde Cemo’nun cümlesi: iyi çocukları da kullanırlar. Bir de annenin cümlesi: susma. İki cümle Şişhane yokuşunda çarpışıyor.']],
-      next: 'd5' },
+      next: 'g4iskele' },
 
     d5: { set: 'iskele', mood: 'gece', on: ['cemo', 'ali'], lines: [
       [N, 'Gece on bir. Karaköy iskelesi. Yağmur durmuş. Rıhtım ıslak, ışıklar suyun üstünde titriyor. Ve motorlar. Kırk, belki elli motor yan yana, ışıkları denize dönük.'],
@@ -189,6 +214,8 @@ export const bolum4 = {
       [N, 'Yanında duran, mor çantalı bir kurye, Bangladeşli bir genç, kırık bir Türkçeyle soruyor: “Kapatınca para kesmek?” Ali ona dönüyor, alçılı koluyla işaret ediyor. “Para zaten kesik kardeşim. Kolum da kırık.” Genç gülüyor. Anlamış.'],
       [N, 'İskelede bir uğultu. Birileri alkışlıyor, birileri başını sallıyor, birileri telefonuna bakıp sessizce motoruna doğru geri geri yürüyor.'],
       [N, 'Rıhtımın ucunda, sokak lambasının altında, iki adam duruyor. Kurye değiller. Kask yok, çanta yok. Ellerinde telefon. Telefonlar iskeleye dönük.', 'iskele_burak'],
+      [N, 'Kalabalığın kenarında kask takmamış biri telefonuyla toplantıyı çekiyor. Yakası boş. Cebindeki kartın sahibi o olmalı. Ozan K., Saha Operasyon.', 'g4_yaka_karti'],
+      [N, 'Kovası devrilen balıkçı hâlâ sana bakıyor. Cemo konuşurken bile. Elinde üç istavrit, gözünde bir hesap.', 'g4_kova'],
       [N, 'Cemo sana bakıyor. Kalabalığın içinde, kırk kask arasında, gözleri seni buluyor. Sesi bir ton alçalıyor.'],
       ['cemo', 'Bizim aramızdan biri konuşsun. Benim hesabım yok, ben dışarıdan konuşuyorum. İçeriden biri. Genç biri.']],
       ipucu: 'Elli kask, bir bidon, bir soru. Burada konuşmanın bedelini Burak’ın haritası ödetir, susmanın bedelini ise bu rıhtım.',
@@ -211,6 +238,7 @@ export const bolum4 = {
       ['cemo', 'Bak sana bir şey söyleyeceğim. Cuma eylemi için bir sözcü lazım. Basın gelir belki. Burak gelir belki. Benim hesabım yok, beni dinlemezler. Senin hesabın var. Senin puanın var. Sen gençsin, okumuşsun.'],
       [N, 'Burak’ın teklifine evet demiştin. Kaptan rozeti. Cemo bunu bilmiyor. Ya da biliyor ve sana yine de bunu soruyor. Cemo’nun yüzünden okuyamıyorsun.', 'iskele_burak'],
       [N, 'Burak’ın teklifi cumaya kadar geçerli. Cemo’nun eylemi cuma. Aynı gün, iki ayrı kapı.', 'burak_dusun'],
+      ['cemo', 'O kartı bana ver. Ozan K. Demek Kapıda bu iskelede. Sözcünün yüzü de o telefonda olacak, bunu bil.', 'g4_yaka_karti'],
       ['cemo', 'Sözcü olursan kapatırlar seni de. Bunu bil. Yalan söylemeyeceğim. Ama sözcü olursan bu iskelede bir şey değişir. Hakan’ın sigarası söner.']],
       ipucu: 'Bir sözcünün adı herkesin ağzında olur; uygulamanın haritasında da. Bu kararın bedeli puanla ödenir, getirisi başka bir şeyle.',
       choices: [
@@ -234,7 +262,76 @@ export const bolum4 = {
       [N, 'Annene yazıyorsun: “Hangi plaza anne?” Cevap hemen geliyor: “Maslak. Yirmi ikinci kat. Duvarda biz bir aileyiz yazıyor. Onu da sildim. Lekeliydi.” Sonra bir gülme yüzü. Annenin ilk gülme yüzü.'],
       [N, 'Annen her gece Burak’ın masasını silecek. Burak’ın yulaf sütlü bardaklarını çöpe atacak. Bu şehir, bir ipin iki ucunu hep aynı mahallede düğümler.'],
       [N, 'Mesajlara cevap yazmıyorsun. Hepsini okuyup telefonu cebine koyuyorsun. Köprünün ortasında Fıstık’ı durduruyorsun, bir dakika. Haliç’in üstünde Süleymaniye ışıklı. Yarın çarşamba.']],
-      next: 'd8' },
+      next: 'g4sohbet' },
+
+    // Toplantıdan önce, ortasından başlayan bir kavga: Cemo ile Ali, bidon mu varil mi.
+    g4iskele: { set: 'iskele', mood: 'gece', on: ['cemo', 'ali'], lines: [
+      ['ali', 'Abi bu bidon değil, bu varil! Üstüne çıkarsan denize uçarsın!'],
+      ['cemo', 'Varil de olsa çıkarım. Hakan bu iskelede kasaya çıkıp konuşmuştu. Bugün kasa yok.'],
+      [N, 'Gece on bire çeyrek var. Rıhtım daha yarı boş. Cemo boş bir benzin bidonunu tekmeyle düzeltiyor. Ali alçılı koluyla tutmaya çalışıyor, tek eliyle, yanlış eliyle.'],
+      ['ali', 'Sivas’tan on iki saat otobüsle geldim, kolum alçıda, bir de varil mi tutayım?'],
+      ['cemo', 'Kolun alçıda diye geldin zaten. Kolunu gösterirsin, konuşmaya gerek kalmaz.'],
+      ['ali', 'Kolumu gösteririm, annem haberlerde görür. Annem görünce öbür kolumu da kırar.'],
+      [N, 'Cemo gülüyor. Bugün ilk defa. Sonra sana dönüyor, sesini alçaltıyor.'],
+      ['cemo', 'Kardeşim, sen etrafa bir bak. Burak’ın adamları gelir. Hep gelirler. Kask takmazlar, oradan anlarsın.'],
+      ['ali', 'Bir de balıkçının kovasına basma. Geçen sefer biri bastı, adam bizi oltayla kovaladı.']],
+      tepki: [{ satir: 5, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme abi, ciddiyim. Annem terlikle de atar.' }, { t: '(Ali’nin omzuna vur)', y: 0 }, { t: 'Gelmeseydin.', y: -1, ifade: 'kizgin', cevap: 'Gelmesem içim rahat eder miydi?' }] }],
+      next: 'g4ara' },
+
+    // Mini oyun (ara): toplantıdan önce iskele; Kapıda’nın izi.
+    g4ara: { set: 'iskele', mood: 'gece', lines: [
+      [N, 'İskelede on dakikan var. Gişe kapalı, fener yanıyor, tahtalar ıslak. Kask takmayan birini arıyorsun. Ya da onun bıraktığı bir şeyi.']],
+      ipucu: 'Kask takmayan biri kalabalıktan önce gelir, ışığın altında durur. Balıkçının kovası ise yalnızca belaya çıkar.',
+      oyun: { tur: 'ara', soru: 'Toplantı başlamadan iskeleye bak. Kapıda burada mı?', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'fener', ad: 'Fener direği', t: 'Direğin dibinde, ıslak bir yaka kartı. “Kapıda · Saha Operasyon · Ozan K.” İpi kopmuş. Sahibi aceleyle buradan geçmiş.' },
+          { yer: 'paspas', ad: 'İskele tahtaları', t: 'Tahtaların arasına sıkışmış bir kâğıt: elle çizilmiş bir iskele, üstünde kırmızı halkalar. Burak’ın ekranındaki haritanın kâğıt hali.' },
+          { yer: 'gise', ad: 'İskele gişesi', bos: true, t: 'Gişe kapalı. Camda bir kâğıt: “Son sefer 23.45.” Cemo’nun konuşması bundan kısa sürse iyi olur.' },
+          { yer: 'can', ad: 'Can simidi', bos: true, t: 'Can simidinin ipine bir çocuk ayakkabısı bağlanmış. Hikâyesini kimse bilmiyor. Sormak da istemiyorsun.' },
+          { yer: 'mavi_kova', ad: 'Mavi kova', bos: true, t: 'Kovada üç istavrit. Kova devriliyor. İstavritler tahtada zıplıyor. Balıkçı yavaşça başını kaldırıyor.' }],
+        sonucMetni: { tamam: 'Kartı ve kâğıdı montunun iç cebine sokuyorsun. Cemo bidonun üstüne çıkıyor.', eksik: 'İstavritlerden biri denize geri atlıyor. Balıkçı hâlâ sana bakıyor. Cemo bidonun üstüne çıkıyor.' } },
+      choices: [
+        { t: 'Kapıda’nın iskelede bıraktığı izi buldun.', to: 'g4ara_iyi', sonuc: 'tamam', set: 'g4_yaka_karti', adim: 'k4_yagmur.iskele' },
+        { t: 'Balıkçının kovasını devirdin.', to: 'g4ara_kotu', set: 'g4_kova' }] },
+
+    g4ara_iyi: { set: 'iskele', mood: 'gece', on: ['ali'], lines: [
+      [N, 'Kartı Ali’ye gösteriyorsun. Ali okuyor, ıslık çalıyor, ıslık yarıda kalıyor.'],
+      ['ali', 'Saha operasyon. Saha neresi abi? Biz miyiz saha?'],
+      [N, 'Kâğıdı açıp fenerin ışığına tutuyorsun. Kırmızı halkalardan biri tam bu iskelenin üstünde. Halkanın içine biri kurşun kalemle bir tarih yazmış: bugünün tarihi.']],
+      next: 'd5' },
+
+    g4ara_kotu: { set: 'iskele', mood: 'gece', on: ['ali'], lines: [
+      [N, 'İstavritleri tek tek kovaya geri koyuyorsun. Biri elinden kayıp denize atlıyor. Balıkçı bir şey demiyor. Demesi gerekmiyor.'],
+      ['ali', 'Söyledim abi. Kovaya basma dedim. Oltası nerede, bir bak.'],
+      [N, 'Oltası yanında. Balıkçı oltasını yavaşça kucağına alıyor. Sen yavaşça kalabalığın içine giriyorsun.']],
+      next: 'd5' },
+
+    // Mini oyun (sohbet): çarşamba sabahı annen gece vardiyasından dönüyor, Maslak plazasından.
+    g4sohbet: { set: 'sokak', lines: [
+      [N, 'Çarşamba sabahı, yedi buçuk. Annen gece vardiyasından dönüyor. Metrobüsten yazıyor. Uyumamış, belli. Mesajlarında noktalama yok.']],
+      ipucu: 'Annen o plazada görünmez biri. Görünmez biri her şeyi görür. Ondan ne istediğin, onun işini de belirler.',
+      oyun: { tur: 'sohbet', kim: 'anne', soru: 'Annen Maslak’tan dönüyor. Yaz.', akis: [
+        ['anne', 'uyandın mı'],
+        ['anne', 'maslakta duvarda kocaman yazı var. biz bir aileyiz'],
+        ['anne', 'ailesi olan adam gece ikide masada yarım yulaf sütü bırakmaz'],
+        { secenek: [
+          { t: 'O masa kimin anne, adını gördün mü?', y: 1, cevap: [['anne', 'kupada yazıyor. burak. kupasına adını yazdıran adamdan korkarım ben']] },
+          { t: 'Sen o masaya dokunma anne.', y: 0, cevap: [['anne', 'dokunmam. silerim sadece. silmek dokunmak sayılmaz']] },
+          { t: 'Uyu anne, sonra konuşuruz.', y: -1, cevap: [['anne', 'sonra. hep sonra. peki']] }] },
+        ['anne', 'sen bugün nerdesin'],
+        { secenek: [
+          { t: 'Bir teyzeyle bankaya gidiyorum.', y: 1, cevap: [['anne', 'teyzeyi yalnız bırakma. bankada herkes yalnızdır'], ['anne', 'babanla ilk hesabı açtığımızda ben de yalnızdım. o gün öğrendim']] },
+          { t: 'İş. Yağmur bitti, normal iş.', y: 0, cevap: [['anne', 'normal iş diye bir şey kalmadı bu şehirde']] },
+          { t: 'Söyleyemem anne.', y: -1, cevap: [['anne', 'söyleyemem diyen çocuk bir şey saklıyordur. ben de saklıyorum. ödeştik']] }] },
+        ['anne', 'gözümü açık tutayım mı orda'],
+        { secenek: [
+          { t: 'Tut anne. Ama dikkat et.', y: 1, sonuc: 'goz', cevap: [['anne', 'tamam. temizlikçiyi kimse görmez. ben herkesi görürüm']] },
+          { t: 'Tutma. İşin gider.', y: 0, sonuc: 'birak', cevap: [['anne', 'peki. kapatıyorum gözümü. birini']] }] }],
+        sonucMetni: { goz: 'Annen bir kalp atıyor. Sonra bir süpürge. Annenin emojileri az ve kesin.', birak: 'Annen “tamam” yazıyor. Sonra “uyuyorum.” Uyumuyor.' } },
+      choices: [
+        { t: 'Annene gözünü açık tutmasını söyledin.', to: 'd8', sonuc: 'goz', set: 'g4_anne_goz', guven: { anne: +1 }, adim: 'k4_yagmur.anne' },
+        { t: 'Annene o masadan uzak durmasını söyledin.', to: 'd8', sonuc: 'birak', set: 'g4_anne_birak' },
+        { t: 'Annene yazamadın. Banka bekliyor.', to: 'd8' }] },
 
     d8: { set: 'sokak', on: ['saadet'], lines: [
       [N, 'Çarşamba sabahı, dokuz buçuk. Şişli’de bir banka şubesi. Yağmur dinmiş, kaldırımlar parlak. Karşı kaldırımda Fıstık’ın üstünde oturuyorsun. Camdan içerisi görünüyor.'],

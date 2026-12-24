@@ -13,11 +13,33 @@ import { N } from '../_ortak.js';
 //   okul_don / okul_calis / okul_bilmiyorum       annenle gece
 //   gece_kapi / gece_telefon / gece_sus           Volkan'ın gece mesajı
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g6soguk; görev k6_hak.
+//   g6tuba: hastane bahçesinde Tuba’nın görüntülü araması; annen Tuba’yı kız arkadaşın sanıyor, Cemo sanayiden Fıstık’ı gösteriyor.
+//   g6sira (sıra): Cemo’nun dilekçesi için perşembeyi sırala -> g6_sira_tam / g6_sira_karisik (f4'te annen anar)
+//   g6ara (ara): Kapıda plazasında Burak’ın katı -> g6_karsi_bonus (cuma eylem saatine üç kat bonus; f3 ve f4'te anılır) / g6_guvenlik (f3'te Burak anar)
+//   f7 süreli karar (varsayılan gece_sus).
 export const cast = {};
 
 export const bolum6 = {
-  start: 'f0',
+  start: 'g6soguk',
+  onceki: [
+    ['Perşembe saat ikiyi kırk geçe kırmızı ceketli bir kurye Saadet Hanım’ın zilini üç kere çaldı.'],
+    ['Sen o kapıya yetişemedin. Kırmızı ışık, ıslak asfalt, siren.'],
+    ['Acilde annen başında bekledi. Kolun alçıda.'],
+    ['Kapıda sana bandajlı bir “geçmiş olsun” bildirimi yolladı. Ekran görüntüsü yayıldı.', 'kapida_paylas'],
+    ['Kapıda sana bandajlı bir “geçmiş olsun” bildirimi yolladı. Cevap vermedin.', '!kapida_paylas']],
+  gorevler: [
+    { id: 'k6_hak', ad: 'Hakkını ara', alt: 'Bir fatura, bir SGK sırası, bir plaza. Kolun alçıda ama dilin değil.',
+      adimlar: [{ id: 'sira', ad: 'Perşembeyi sırasıyla anlat' }, { id: 'sgk', ad: 'SGK’ya dilekçe ver' }, { id: 'tahta', ad: 'Burak’ın katında gözünü aç' }, { id: 'kayit', ad: 'Madde on dördü kayda al' }], gerek: 3,
+      odul: { set: 'k6_hak', guven: { anne: +1 }, not: 'Annen dilekçenin bir kopyasını çantasına koydu. Hemşire dosyasının yanına.' } }],
   nodes: {
+    g6soguk: { set: 'ofis', soguk: true, lines: [
+      [N, 'Yirmi ikinci kat. Bir duvar yeni silinmiş. Harflerin gölgesi kalmış: Biz bir aileyiz.'],
+      [N, 'Bir kadın o duvara bakıyor. Hırkalı, elinde bir hastane kartı. Her gece o duvarı silen kadın.'],
+      [N, 'Masada beş yüz liralık bir çek duruyor. Kimse dokunmuyor.'],
+      [N, 'Bu duvara bakmadan önce bir fatura ödenecek. Cuma, sabah dokuz.']],
+      next: 'f0' },
+
     f0: { set: 'hastane', bolum: 'Bölüm 6 · Bağımsız İş Ortağı', on: ['anne'], lines: [
       [N, 'Cuma sabahı, dokuz. Hastanenin taburcu masası. Memur kadın ekrana bakıyor, sonra sana, sonra yine ekrana. “Sigortanız görünmüyor” diyor.'],
       [N, 'Sol kolun alçıda, askıda. Dizin sargılı. Bir gece acilde, plastik sandalyede uyuyan annenin yanında geçti. Annen şimdi yanında, nöbet önlüğünü çıkarmış, kendi hırkasını giymiş.'],
@@ -52,7 +74,7 @@ export const bolum6 = {
       [N, 'Telefonu kapatıp sana bakıyor. Gözlerinde bir şey. Kızgınlık değil. Bir karar.'],
       [N, 'Annen saatine bakıyor. Hastanenin saati. Yirmi yıldır her sabah yedide bu kapıdan girer, akşam yedide çıkar. Ya da tersi. Saat annenin hayatı. Bugün saate bakıp başını iki yana sallıyor.'],
       ['anne', 'Bugün işe gitmiyorum. Bugün seninle geziyorum. SGK’ya gideceğiz, Kapıda’ya gideceğiz. Bu kolun hesabını birilerine soracağız.']],
-      next: 'f1' },
+      next: 'g6tuba' },
 
     f1: { set: 'hastane', on: ['anne'], lines: [
       [N, 'Tam kalkacakken hastanenin bahçe kapısından biri koşarak giriyor. Elinde bir poşet. Poşetten limonlar taşıyor.', 'ikili_mert'],
@@ -102,8 +124,8 @@ export const bolum6 = {
       ipucu: 'Bu kuyrukta beklemek bir şey öğretir, bir dilekçe başka bir şey. Amcanın on iki yıllık hikâyesi de bir şey; ama kuyruğu kısaltmaz.',
       choices: [
         { t: 'Bekle. Sırana kadar. Annenle beraber.', to: 'f2b', set: 'sgk_bekle', guven: { anne: +1 } },
-        { t: 'Danışmadan kâğıt al, dilekçe yaz: “Platform iş kazası tespiti talebi.”', to: 'f2b', set: 'sgk_dilekce', guven: { cemo: +1 } },
-        { t: 'Amcanın dosyasını al, onun dilekçesini yaz. “Sizin sıranız daha önce.”', to: 'f2b', set: 'sgk_amca', guven: { anne: +1, saadet: +1 } }] },
+        { t: 'Danışmadan kâğıt al, dilekçe yaz: “Platform iş kazası tespiti talebi.”', to: 'f2b', set: 'sgk_dilekce', guven: { cemo: +1 }, adim: 'k6_hak.sgk' },
+        { t: 'Amcanın dosyasını al, onun dilekçesini yaz. “Sizin sıranız daha önce.”', to: 'f2b', set: 'sgk_amca', guven: { anne: +1, saadet: +1 }, adim: 'k6_hak.sgk' }] },
 
     f2b: { set: 'resmi_daire', on: ['anne'], lines: [
       [N, 'Bekliyorsunuz. Dört saat. Annen uyukluyor, başı omzunda. Alçılı kolun öbür tarafta. Saat beşe on kala sıra geliyor. Memur dinliyor. “Yapacak bir şey yok” diyor. “Ama sordunuz ya. Çoğu sormuyor.”', 'sgk_bekle'],
@@ -126,13 +148,83 @@ export const bolum6 = {
       [N, 'Hatice fısıldıyor: “Gülten, seni çıkardılar diye duyduk. Yirmi ikinci kattaki çocuk söyletmiş. Beyaz ayakkabılı. Kameradan izlemiş seni.” Nebahat başını sallıyor. “O kat bize her gece yeni bir liste bırakıyor çöpe. Okumayız. Ama sen okudun. Aferin.”'],
       [N, 'Annen kadınlara teşekkür ediyor. Sonra sana dönüyor. “Bunlar da bağımsız temizlik ortağı” diyor. “Hepimiz bağımsızız. Bir binanın içinde, bir arada, ama hepimiz bağımsızız.” Asansörün düğmesine basıyor. Yirmi iki.'],
       [N, 'Asansörde bir aynada ikinizi görüyorsun. Annen hırkasıyla, sen alçınla. Bir de arkanızda, cam duvarda, aşağıda şehir. İstanbul. Bütün kuryeleri, bütün hasta bakıcıları, bütün bağımsızlarıyla.']],
+      next: 'g6ara' },
+
+    // Hastane bahçesi: Tuba’nın görüntülü araması. Annen sahnede, Tuba ile Cemo telefonda.
+    g6tuba: { set: 'hastane', on: ['anne'], lines: [
+      [N, 'Telefonun titriyor. Görüntülü arama. Tuba. Açıyorsun, ekranı bir kristal küre kaplıyor.'],
+      ['tuba', 'Boğa! Yaşıyorsun! Dayı, yaşıyor! Tekerlekli bir şey dedim, demedim mi?'],
+      ['anne', 'Bu kız kim? Niye küreyle arıyor? Kız arkadaşın mı?'],
+      ['tuba', 'Teyze merhaba! Ben Tuba. Kız arkadaş değilim, burç danışmanıyım. Sizin burcunuz ne?'],
+      ['anne', 'Benim burcum yok. Benim nöbetim var.'],
+      [N, 'Kamera sallanıyor. Görüntüye bir kasket giriyor, sonra bir bıyık. Cemo telefonu Tuba’dan alıyor. Arkada bir sanayi, bir kaynak ışığı.'],
+      ['cemo', 'Kardeşim, sanayideyiz. Fıstık’ı gördük. Ön çatal gitmiş, far gitmiş. Gönlü sağlam.'],
+      ['anne', 'Fıstık kim?'],
+      ['cemo', 'Motor, teyze. Kızımız gibi. Usta altı bin diyor. Ben pazarlık edeceğim, Adana usulü.'],
+      ['anne', 'Altı bin. Bir motor için. Maaşımın yarısı.'],
+      [N, 'Annen bunu ekrana değil, sana söylüyor. Cemo bir an susuyor. Kaynak ışığı yüzünde yanıp sönüyor.'],
+      ['cemo', 'Bir de dilekçe yazacağız kardeşim. Kapıda’ya, SGK’ya, kime lazımsa. Perşembeyi baştan anlat. Sırasıyla. Saatiyle.']],
+      tepki: [
+        { satir: 2, secenekler: [{ t: 'Arkadaşım anne.', y: 1, ifade: 'gulumse', cevap: 'Arkadaş. Tabii. Ben de babana arkadaş derdim.' }, { t: '(gül)', y: 0 }, { t: 'Uzun hikâye.', y: -1, cevap: 'Hastanedeyiz. Vaktimiz bol. Anlatırsın.' }] },
+        { satir: 9, secenekler: [{ t: 'Ben öderim anne.', y: 1, cevap: 'Neyle? Kolunla mı?' }, { t: '(sus)', y: 0 }, { t: 'Motor lazım.', y: -1, ifade: 'kizgin', cevap: 'Bu evde lazım olan çok şey var.' }] }],
+      next: 'g6sira' },
+
+    // Mini oyun (sıra): Cemo’nun dilekçesi için perşembe; annen telefonu tutuyor.
+    g6sira: { set: 'hastane', on: ['anne'], lines: [
+      [N, 'Annen telefonu elinden alıp kendisi tutuyor. Kameraya dönüyor, sonra sana. “Anlat” diyor. “Ben de dinleyeyim. Hemşireyim, sıra bilirim.”']],
+      ipucu: 'Kafası çarpan herkes en son olanı önce anlatır. Sen baştan başla: önce bir kelime, sonra bir masa, sonra yağmur.',
+      oyun: { tur: 'sira', soru: 'Cemo’nun dilekçesi için perşembeyi sırala.', hata: 3,
+        kartlar: ['Çarşamba: Saadet Hanım “Ankara” dedi', 'Çarşamba akşamı: lokantada plan masası', 'Perşembe 14.40: yağmur, kapıda kırmızı ceket', 'Kırmızı ışık, ıslak asfalt, siren', 'Cuma sabahı: taburcu masası, 1.850 lira'],
+        sonucMetni: { dogru: 'Annen başını sallıyor. Yirmi yılda bu kadar düzgün bir vaka anlatan hasta az görmüş.', yanlis: 'Siren lokantadan önce geldi. Annen kaşlarını çatıyor. Kafası çarpanlar hep böyle anlatır.' } },
+      choices: [
+        { t: 'Perşembeyi sırasıyla anlattın.', to: 'g6sira_iyi', sonuc: 'dogru', set: 'g6_sira_tam', adim: 'k6_hak.sira' },
+        { t: 'Perşembe kafanda karıştı.', to: 'g6sira_kotu', set: 'g6_sira_karisik' }] },
+
+    g6sira_iyi: { set: 'hastane', on: ['anne'], lines: [
+      ['anne', 'Saat saat. Aferin. Hemşire raporu gibi. Cemo, yazdın mı?'],
+      [N, 'Cemo ekranın öbür ucunda kâğıda yazıyor, dilini dişlerinin arasına sıkıştırmış. Arkadan Tuba bağırıyor: “Boğalar düzenlidir!”']],
+      next: 'f1' },
+
+    g6sira_kotu: { set: 'hastane', on: ['anne'], lines: [
+      ['anne', 'Dur. Ben sıraya koyarım. Cemo, kalem al. Ben söyleyeceğim.'],
+      [N, 'Annen perşembeyi senden daha iyi anlatıyor. Saatleri hemşirelerden, sireni ambulans şoföründen öğrenmiş. Sen kendi kazanı annenden dinliyorsun.']],
+      next: 'f1' },
+
+    // Mini oyun (ara): Kapıda plazası, yirmi ikinci kat; Burak toplantıda.
+    g6ara: { set: 'ofis', on: ['anne'], lines: [
+      [N, 'Resepsiyondaki çocuk “Burak Bey toplantıda, beş dakika” deyip kayboluyor. Annen bir koltuğa oturuyor, çantasını kucağına alıyor.'],
+      ['anne', 'Ben bu katı her gece siliyorum. Gündüz başka görünüyor. Bak bakalım gündüz ne var.']],
+      ipucu: 'Gece silinmeyen bir şey varsa, gündüz önemli olduğu içindir. Annenin bezi her yere uğrar, bir yere uğramaz.',
+      oyun: { tur: 'ara', soru: 'Burak gelmeden yirmi ikinci kata göz at.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'cam_oda', ad: 'Camlı toplantı odası', t: 'Camın arkasında silinmemiş bir tahta: “Cuma 20.00-22.00 eylem saati. Bonus üç kat. Eylemi boğ.”' },
+          { yer: 'kolon', ad: 'Beton kolon', t: 'Kolonda çerçeveli bir sözleşme sayfası. Madde 14: “Platform, iş ortağının kaza sonrası giderlerinden sorumlu değildir.” Altında kurşun kalemle: “bakalım”.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Camda bez izleri. Annenin bezi. Gece üçte geçmiş. Gündüz güneş o izleri gösteriyor, kimse bakmıyor.' },
+          { yer: 'saksi', ad: 'Pencere önündeki saksı', bos: true, t: 'Saksıya yarım bir yulaf sütü dökülmüş. Bitki yulaf sütüyle sulanıyor. Bitki mutlu değil.' },
+          { yer: 'buyuk_saksi', ad: 'Büyük saksı', bos: true, t: 'Büyük saksının yanında Kapıda logolu bir kask. Hiç kullanılmamış. Etiketi üstünde.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda turuncu bir kurdele parçası. Biri burada bir şey kutlamış. Senin kazanın değil herhalde.' }],
+        sonucMetni: { tamam: 'Tahtanın fotoğrafını çekiyorsun. Annen başını kaldırmadan “çektin mi” diye soruyor. Çektin.', eksik: 'Güvenlik görevlisi omzuna dokunuyor. “Orası yasak alan, kardeşim.”' } },
+      choices: [
+        { t: 'Burak’ın tahtasını gördün.', to: 'g6ara_iyi', sonuc: 'tamam', set: 'g6_karsi_bonus', adim: 'k6_hak.tahta' },
+        { t: 'Güvenlik seni cam odanın kapısında yakaladı.', to: 'g6ara_kotu', set: 'g6_guvenlik' }] },
+
+    g6ara_iyi: { set: 'ofis', on: ['anne'], lines: [
+      ['anne', 'O tahtayı dün gece silmedim. “Silme” dediler. Şimdi anlıyorum neden.'],
+      [N, 'Annen çantasından bir mendil çıkarıp alçının kenarını siliyor. Silinecek bir şey yok. Elleri bir şey silmek istiyor.']],
+      next: 'f3' },
+
+    g6ara_kotu: { set: 'ofis', on: ['anne'], lines: [
+      [N, 'Güvenlik görevlisi seni koltuklara kadar geçiriyor. Annen görevliye bakıyor. Görevli annene bakıyor. Gece vardiyasından tanışıyorlar.'],
+      ['anne', 'Bırak Necati, benim çocuğum. Kolu kırık, nereye kaçacak?']],
       next: 'f3' },
 
     f3: { set: 'ofis', on: ['burak', 'anne'], lines: [
       [N, 'Maslak. Yirmi ikinci kat. “Biz bir aileyiz.” Duvar yeni silinmiş, yazının kenarlarında hâlâ ıslaklık izi var. Annen yazıya bakıyor. “Ben sildim bunu” diyor. “Salı gecesi.”'],
       [N, 'Güvenlik sizi durdurmaya çalışıyor. Annen hastanenin kimlik kartını gösteriyor. Neden işe yaradığını kimse bilmiyor. Ama işe yarıyor. Hastane kimlik kartı bir yetki kartı gibi görünüyor.'],
       [N, 'Burak toplantı odasından çıkıyor. Alçını görüyor, annenin yüzünü görüyor. Gülümsemesi bir an takılıyor, sonra kendini toparlıyor.'],
+      [N, 'Arkasındaki camda tahta hâlâ silinmemiş. Cuma, yirmi, üç kat. Burak camın önünde duruyor, tahtayı kapatır gibi.', 'g6_karsi_bonus'],
       ['burak', 'Geçmiş olsun! Çok üzüldük. Gerçekten. Bizim için her kurye ortağımız değerli. Buyurun, buyurun, oturun. Kahve? Yulaf sütü var.'],
+      ['burak', 'Güvenlik söyledi, odama bakıyormuşsunuz. Merak iyidir. Ama aile içinde de kapı çalınır.', 'g6_guvenlik'],
       ['anne', 'Yulaf sütü istemem. Ben inek sütü içerim. Benim çocuğumun kolu kırıldı. Sizin için çalışırken. Kim ödeyecek?'],
       [N, 'Burak ellerini masanın üstünde birleştiriyor. Bir yönetim kitabında okuduğu bir pozisyon olmalı. Kitabın adı belki “Zor Konuşmalar.” Annen bu kitabı okumamış. Annen zor konuşmaları hastane koridorlarında öğrendi.'],
       [N, 'Burak oturuyor. Tableti açıyor. Bir doküman. “Bağımsız İş Ortaklığı Sözleşmesi.” Madde on dört işaretli.'],
@@ -152,7 +244,7 @@ export const bolum6 = {
       choices: [
         { t: 'Çeki al. “Teşekkürler.” Annenin gözüne bakma.', to: 'f4', set: 'fon_al', guven: { puan: +2, anne: -1, cemo: -1 } },
         { t: '“Çekinizi kendinize sipariş verin Burak Bey. Afiyet olsun.”', to: 'f4', set: 'fon_ret', guven: { anne: +1, cemo: +1, puan: -1 } },
-        { t: 'Telefonu masaya koy, kayıt açık. “Madde on dördü bir daha okur musunuz?”', to: 'f4', set: 'fon_kayit', guven: { cemo: +2, puan: -2 } }] },
+        { t: 'Telefonu masaya koy, kayıt açık. “Madde on dördü bir daha okur musunuz?”', to: 'f4', set: 'fon_kayit', guven: { cemo: +2, puan: -2 }, adim: 'k6_hak.kayit' }] },
 
     f4: { set: 'ev', on: ['anne', 'cemo', 'nazmi', 'tuba'], lines: [
       [N, 'Çeki alıyorsun. Ekranında bir kod beliriyor. Annen kalkıyor, kapıya yürüyor, durmadan. Asansörde hiç konuşmuyor. Yirmi iki kat. Hiç.', 'fon_al'],
@@ -161,12 +253,15 @@ export const bolum6 = {
       [N, 'Akşam sekiz. Feriköy. Ev ilk defa bu kadar kalabalık. Cemo, Nazmi Usta, Tuba. Ellerinde poşetler, tencereler, bir kristal küre daha.'],
       [N, 'Nazmi Usta mutfağa giriyor, annenin ocağına bakıyor, “Müsaadenle bacım” diyor ve bir tencere mercimeği ocağa koyuyor. Annen ilk defa birinin mutfağına girmesine izin veriyor.'],
       [N, 'Tuba salonun ortasında annene burç yorumu yapıyor. Annen “Benim burcum yok” diyor. Tuba “Herkesin burcu var teyze” diyor. Annen “Benim yok” diyor. Tuba ilk defa bir tartışmayı kaybediyor.'],
+      ['anne', 'Perşembeyi sabah bana sırasıyla anlattı. Saat saat. Hemşire raporu gibi. Ben yazdım, Cemo’ya verdim.', 'g6_sira_tam'],
+      ['anne', 'Perşembeyi sabah anlattı ama karıştırdı. Kafası çarpmış, kızmayın. Sırasını ben koydum.', 'g6_sira_karisik'],
       [N, 'Nazmi Usta mercimeği karıştırırken annene dönüyor. “Bacım” diyor, “bu evin beyi fırıncı Osman değil miydi? Ergenekon’daki fırın?” Annen kaşığı bırakıyor. “Nereden bildin?” Nazmi Usta gülüyor. “Otuz yıl. Her sabah ekmeğimi o verirdi. Sıcak sıcak. Bir tane de fazladan koyardı. Lokantanın kedisine derdi.”'],
       [N, 'Annen bir şey diyemiyor. Babanın adı bu evde iki yıldır çok az geçiyor. Şimdi bir aşçının ağzından, bir mercimek tenceresinin üstünden geçiyor. Sıcak, fırından yeni çıkmış gibi.'],
       ['nazmi', 'Osman Usta bir kere bana dedi ki: “Benim çocuk okuyacak Nazmi. Mühendis olacak. Ben ekmek yaparım, o köprü yapar.” Ben de bunu unutmadım.'],
       [N, 'Annen sana bakıyor. Sen tabağına bakıyorsun. Köprü. Burak da köprü demişti. Babanın köprüsü başka bir köprüydü.'],
       [N, 'Cemo babanın koltuğunun yanında ayakta duruyor. Oturmuyor. Annen “Otur evladım” diyor. Cemo bakıyor koltuğa, hırkaya. “Bu kimin” diye soruyor. Annen “Rahmetlinin” diyor. Cemo yere oturuyor. Koltuğun dibine.'],
       ['cemo', 'Kardeşim, iki haber var. Bir: cuma eylemini ertelettik. Gelecek cuma. Senin kolun yüzünden değil, merak etme. Kapıcık’ın bandajı yüzünden. Her yerde. Üç gazete aradı. Bütün İstanbul’daki kuryeler duydu. Gelecek cuma beş yüz kişiyiz.'],
+      ['cemo', 'İyi ki ertelemişiz. Burak cuma sekize üç kat bonus koymuş, tahtayı sen gördün. Gelecek cuma saati biz söyleriz, son dakikada.', 'g6_karsi_bonus'],
       [N, 'Cemo telefonunu çıkarıp gösteriyor. Bir haber sitesi. Başlık: “Kolu kırılan kuryeye bandajlı emoji: Platform şirketinden tepki çeken mesaj.” Altında senin ekran görüntün. Ya da Ali’ninki. İkisi aynı zaten.'],
       [N, 'Haberin altında yorumlar. Biri yazmış: “Ben de hasta bakıcıyım, bize de aynı mesajı atıyorlar, sadece emoji yok.” Annen telefona eğilip okuyor. “Bu ben olabilirdim” diyor. “Ama ben yorum yazmam.”'],
       ['cemo', 'İki. O motor. Biberonlu. Ben dün gece onun evinin önünden geçtim. Kasımpaşa’da. Motor kapının önündeydi. Biberon çıkartması da. Volkan’ın.'],
@@ -237,11 +332,12 @@ export const bolum6 = {
       [N, 'Volkan bir mesaj daha atıyor. Tek kelime: “Kapındayım.” Saat on iki on yedi. Mesaj iki dakika önce gelmiş. İki dakika önce Volkan merdivenleri çıkıyormuş.'],
       [N, 'Annenin odasından ses yok. Annen bugün yirmi yılda ilk defa bir nöbete hayır dedi, ilk defa bir müdürün karşısına oturdu, ilk defa babanın sandalyesini sana verdi. Şimdi uyuyor. Derin.'],
       [N, 'Kapının zili çalıyor. Gece yarısı. Bir kere. Uzun.']],
+      sure: 8,
       ipucu: 'Gece yarısı bir zil ve bir mesaj. Kapıyı açmak, telefonu açmak ya da hiçbirini açmamak; her biri yarın sabahın nasıl başlayacağını belirler.',
       choices: [
         { t: 'Kalk, kapıya git. Delikten bak.', to: 'f8', set: 'gece_kapi', guven: { cemo: +1 } },
         { t: 'Volkan’ı ara. Şimdi. “Kapıdaki sen misin?”', to: 'f8', set: 'gece_telefon' },
-        { t: 'Hiçbirini açma. Annenin kapısının önünde dur. Bekle.', to: 'f8', set: 'gece_sus', guven: { anne: +1 } }] },
+        { t: 'Hiçbirini açma. Annenin kapısının önünde dur. Bekle.', to: 'f8', set: 'gece_sus', guven: { anne: +1 }, varsayilan: true }] },
 
     f8: { set: 'ev', mood: 'gece', on: ['volkan'], lines: [
       [N, 'Kapının deliğinden bakıyorsun. Merdiven otomatiği yanık. Kapının önünde biri. Kırmızı ceket, sırılsıklam. Elleri ceplerinde. Başı önde. Volkan.', 'gece_kapi'],
