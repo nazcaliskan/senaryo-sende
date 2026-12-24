@@ -8,7 +8,7 @@
 // yakınlığı, saç (kel, gri), sakal/bıyık ve deterministik bir tohumla puanlanır. Hikâye kadrosu içinde aynı avatar iki
 // karaktere verilmez (eslem.js kadroEsle, `av3` alanı). Oyuncu düzenleyicide avatarı kendisi seçer (`av3`); eski
 // kayıtlarda seçim yoksa aynı puanlamayla en uygun avatar bulunur.
-import { KIYAFET3D } from './kiyafet3d.js';
+import { PARCA3D, KIY_ESKI } from './kiyafet3d.js';
 import { AVATARLAR } from './katalog3d.js';
 
 // ---------------------------------------------------------------- yardımcılar
@@ -105,7 +105,12 @@ export function gorunum3d(p, anahtar = '') {
   // boy: 2D boy -1..1 -> ±%4 (avatarın kendi boyu üzerine); kilo: vücut tipine göre yatay ölçek
   const olcek = Math.round((1 + (+p.boy || 0) * 0.04) * 1000) / 1000;
   const en = EN3D[p.vucut] || 1;
-  // kıyafet (yalnızca oyuncu, fotogerçekçi biçim; src/insan/kiyafet3d.js): başka bir avatarın gövdesi
-  const kiyafet = oyuncu && KIYAFET3D[cins] && KIYAFET3D[cins][p.kiy3] ? p.kiy3 : null;
-  return { cins, avatar: av, olcek, en, ten, sac, ust, alt, goz, poz: POZ3D[p.poz] || 'serbest', tohum: anahtar || 'oyuncu', yas, kiyafet };
+  // kıyafet (yalnızca oyuncu, fotogerçekçi biçim; src/insan/kiyafet3d.js): üst ve alt giysi parçası; eski tek parça
+  // kayıtlar (kiy3) üst + alta çevrilir
+  let ustK = null, altK = null;
+  if (oyuncu && PARCA3D[cins]) {
+    ustK = PARCA3D[cins].ust[p.ustK] ? p.ustK : null; altK = PARCA3D[cins].alt[p.altK] ? p.altK : null;
+    if (!ustK && KIY_ESKI[cins][p.kiy3]) [ustK, altK] = KIY_ESKI[cins][p.kiy3];
+  }
+  return { cins, avatar: av, olcek, en, ten, sac, ust, alt, goz, poz: POZ3D[p.poz] || 'serbest', tohum: anahtar || 'oyuncu', yas, ustK, altK };
 }

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { WORLDS } from '../src/stories/index.js';
-import { KIYAFET3D, kiyafetKimlik } from '../src/insan/kiyafet3d.js';
+import { PARCA3D, KIY_ESKI } from '../src/insan/kiyafet3d.js';
 import { hikayeEsle } from '../src/karakter2d/eslem.js';
 import { AVATARLAR } from '../src/insan/katalog3d.js';
 import { plakaRuh, plakaAnahtari, plakaBul, kisiBul, plakaAdresi, kisiAdresi, plakaAilesi, GUN_MEKAN, GECE_MEKAN, DIS_MEKAN, IFADELER, DURUMLAR, BOYLAR } from '../src/scene/fotograf/bildirim.js';
@@ -99,19 +99,24 @@ test('oyuncunun seçebileceği her avatarın görüntüsü var', () => {
   assert.deepEqual(eksik, []);
 });
 
-test('oyuncunun seçebileceği her avatar × kıyafetin görüntüsü var; ifade şeritleri avatarın kendisinden', () => {
-  const eksik = [];
-  for (const [a, A] of Object.entries(AVATARLAR)) for (const kiy of Object.keys(KIYAFET3D[A.cins])) {
-    const kim = kiyafetKimlik(a, A.cins, kiy), b = KISI[kim];
-    if (!b) { eksik.push(kim); continue; }
-    if (kim === 'oyuncu.' + a) continue;
-    assert.equal(b.serit, 'oyuncu.' + a, kim + ' şerit kaynağı');
-    assert.ok(b.maske, kim + ' boyama maskesi');
-    assert.ok(existsSync(dosya(kisiAdresi(kim, '', 'm', b.boylar[0]))), kim + ' maske dosyası');
-    for (const aile of b.aileler) assert.ok(existsSync(dosya(kisiAdresi(kim, aile, 'g', b.boylar[0]))), kim + ' gövde ' + aile);
-    assert.deepEqual(b.dik, KISI['oyuncu.' + a].dik, kim + ' baş dikdörtgenleri avatarla aynı');
+test('oyuncu kıyafeti: her üst/alt giysi parçasının katmanları ve her avatarın baş katmanları var', () => {
+  const P = KISI._parca || {}, eksik = [];
+  const var_ = y => existsSync(dosya(y.split('?')[0]));
+  for (const [cins, yerler] of Object.entries(PARCA3D)) for (const [yer, turler] of Object.entries(yerler)) for (const tur of Object.keys(turler)) {
+    const pid = cins + '_' + yer + '_' + tur;
+    if (!P[pid]) { eksik.push(pid); continue; }
+    if (!existsSync(join(KOK, 'public/foto/kisi/_parca', pid, 'm2048.webp'))) eksik.push(pid + '/m');
+    for (const aile of ['sicak', 'soguk', 'gun']) if (!existsSync(join(KOK, 'public/foto/kisi/_parca', pid, aile, 'p2048.webp'))) eksik.push(pid + '/' + aile);
+  }
+  for (const a of Object.keys(AVATARLAR)) {
+    const kim = 'oyuncu.' + a;
+    if (!P['bas:' + kim]) { eksik.push('bas:' + kim); continue; }
+    if (!existsSync(join(KOK, 'public/foto/kisi', kim, 'hm2048.webp'))) eksik.push(kim + '/hm');
+    for (const aile of ['sicak', 'soguk', 'gun']) for (const k of ['h', 's']) if (!existsSync(join(KOK, 'public/foto/kisi', kim, aile, k + '2048.webp'))) eksik.push(kim + '/' + aile + '/' + k);
   }
   assert.deepEqual(eksik, []);
+  // eski tek parça kayıtlar (kiy3) geçerli üst + alta çevrilir
+  for (const [cins, m] of Object.entries(KIY_ESKI)) for (const [u, a] of Object.values(m)) { assert.ok(PARCA3D[cins].ust[u], u); assert.ok(PARCA3D[cins].alt[a], a); }
 });
 
 test('hikâyelerdeki her mekân + ruh hâli ikilisinin plakası var (ya da eşlemesi); dosyalar 450 KB altında', () => {

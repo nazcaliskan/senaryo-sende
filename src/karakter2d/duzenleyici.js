@@ -5,8 +5,9 @@ import { S } from '../engine/state.js';
 import { profil, saveProfil } from '../avatar/profil.js';
 import { buildMe, oyuncuIfade, avatarYakin } from '../scene/stage.js';
 import { k2Aktif } from './ayar2d.js';
-import { KIYAFET3D, KIYAFET3D_AD } from '../insan/kiyafet3d.js';
+import { PARCA3D, PARCA3D_AD, KIY_ESKI } from '../insan/kiyafet3d.js';
 import { fotoAktif } from '../scene/fotograf/ayar.js';
+import { kisiBildirim } from '../scene/fotograf/bildirim.js';
 import { els, $ } from '../ui/dom.js';
 import { showMenu } from '../ui/menu.js';
 import { karakterSVG, VUCUTLAR, ACILAR } from './ciz.js';
@@ -40,13 +41,18 @@ function ciz() {
 // menüdeki ve hikâyedeki avatar aynı nesneyi (profil.k2) çizer, görünür olunca değişikliği algılar.
 let kayitT = null;
 function kaydet() { clearTimeout(kayitT); kayitT = setTimeout(saveProfil, 250); }
-function degis(k, v) { if (v === undefined) delete P()[k]; else P()[k] = v; if (k === 'cins' || k === 'yas') delete P().av3; if (k === 'cins') delete P().kiy3; if (k === 'cins') { const l = v === 'k' ? SAC_KADIN : SAC_ERKEK; if (!l[P().sac]) P().sac = v === 'k' ? 'uzun' : 'kisa'; if (v === 'k') P().sakal = null; } ciz(); drawTab(); kaydet(); }
+function degis(k, v) { if (v === undefined) delete P()[k]; else P()[k] = v; if (k === 'cins' || k === 'yas') delete P().av3; if (k === 'cins') { delete P().kiy3; delete P().ustK; delete P().altK; } if (k === 'cins') { const l = v === 'k' ? SAC_KADIN : SAC_ERKEK; if (!l[P().sac]) P().sac = v === 'k' ? 'uzun' : 'kisa'; if (v === 'k') P().sakal = null; } ciz(); drawTab(); kaydet(); }
 
 function field(t) { const l = document.createElement('label'); l.textContent = t; pf.body.appendChild(l); }
 function chips(label, list, key, kilit) {
   field(label); const box = document.createElement('div'); box.className = 'chips';
-  for (const [v, t] of list) {
+  for (const [v, t, img] of list) {
     const b = document.createElement('button'); b.textContent = t; if (P()[key] === v) b.className = 'sel';
+    if (img) {   // küçük örnek görüntülü seçenek (kıyafet parçaları)
+      b.classList.add('resimli'); b.textContent = '';
+      const im = document.createElement('img'); im.src = img; im.alt = ''; im.loading = 'lazy'; im.width = 48; im.height = 60;
+      const sp = document.createElement('span'); sp.textContent = t; b.append(im, sp);
+    }
     if (kilit && kilit(v)) { b.disabled = true; b.textContent = t + ' (kilitli)'; }
     b.addEventListener('click', () => degis(key, v)); box.appendChild(b);
   }
@@ -121,7 +127,16 @@ const TABS3D = [
   ['Ten ve saç', () => { renk3('Ten tonu', TENLER, 'ten3'); renk3('Saç rengi', SAC_RENK.slice(0, 14), 'sac3'); if (!fotoAktif()) renk('Göz rengi', GOZ_RENK, 'gozRenk'); }],
   ['Kıyafet', () => {
     // fotogerçekçi biçimde kıyafet: başka bir avatarın gövdesi (önceden çizilmiş; src/insan/kiyafet3d.js)
-    if (fotoAktif()) chips('Kıyafet', [[undefined, 'Kendi'], ...Object.keys(KIYAFET3D[P().cins] || {}).map(k => [k, KIYAFET3D_AD[k]])], 'kiy3');
+    if (fotoAktif() && PARCA3D[P().cins]) {
+      // üst ve alt ayrı (önceden çizilmiş giysi parçaları; src/insan/kiyafet3d.js PARCA3D). Kendi: avatarın kendi kıyafeti
+      const PP = PARCA3D[P().cins];
+      if (P().kiy3 && !P().ustK && KIY_ESKI[P().cins][P().kiy3]) { [P().ustK, P().altK] = KIY_ESKI[P().cins][P().kiy3]; delete P().kiy3; }
+      const PB = (kisiBildirim() || {})._parca || {};
+      const orn = (yer, k) => { const pid = P().cins + '_' + yer + '_' + k; return PB[pid] ? './foto/kisi/_parca/' + pid + '/k.webp?v=' + PB[pid].v : null; };
+      chips('Üst', [[undefined, 'Kendi'], ...Object.keys(PP.ust).map(k => [k, PARCA3D_AD[k], orn('ust', k)])], 'ustK');
+      const u = P().ustK && PP.ust[P().ustK];
+      if (u && !u.tam) { if (!P().altK) P().altK = 'kot'; chips('Alt', Object.keys(PP.alt).map(k => [k, PARCA3D_AD[k], orn('alt', k)]), 'altK'); }
+    }
     renk3('Üst giysi rengi', KIYAFET_RENK, 'ust3'); renk3('Alt giysi rengi', ALT_RENK, 'alt3');
   }],
   // fotogerçekçi görüntüler önceden çizildiği için duruş seçilemez (boy ve kilo görüntüye ölçekle uygulanır)

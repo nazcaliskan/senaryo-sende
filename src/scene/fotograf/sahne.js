@@ -15,7 +15,7 @@ import { agizBilgi, ara as agizAra, AGIZ } from '../../karakter2d/konusma.js';
 import { okumaKonumu, konusmaGenligi } from '../../audio/anlatici.js';
 import { bolumEsle } from '../../karakter2d/eslem.js';
 import { gorunum3d } from '../../insan/esle3d.js';
-import { kiyafetKimlik } from '../../insan/kiyafet3d.js';
+import { parcaSecimi, parcaGovde } from './parca.js';
 import { YAZILI_AVATAR, bildirimler, kisiBildirim, plakaBildirim, plakaBul, plakaAdresi, kisiBul, kisiKimligi, kisiAdresi, plakaAilesi, DURUMLAR, IFADELER, BOYLAR } from './bildirim.js';
 import { sonrakiMekanlar } from './sonraki.js';
 import { boyaTarifi, boya, maskeIstatistik } from './boya.js';
@@ -174,7 +174,7 @@ function kutuOlustur(k) {
   return kutu;
 }
 function kimlikBul(k) {
-  if (k === '__oyuncu') return oyuncuGor ? { kimlik: kiyafetKimlik(oyuncuGor.avatar, oyuncuGor.cins, oyuncuGor.kiyafet), avatar: oyuncuGor.avatar } : null;
+  if (k === '__oyuncu') return oyuncuGor ? { kimlik: 'oyuncu.' + oyuncuGor.avatar, avatar: oyuncuGor.avatar } : null;
   const p = kadro[k]; if (!p) return null;
   const g = gorunum3d(p, dunya + '.' + k);
   return { kimlik: kisiKimligi(dunya, k), avatar: g.avatar };
@@ -195,8 +195,12 @@ function kutuKimlik(kutu) {
   const bil = B[kim], boy = boySec(bil);
   const aileler = bil.aileler || [''], aile = aileler.includes(simdikiAile()) ? simdikiAile() : aileler[0];
   const poz = (bil.pozlar || ['A']).includes(kutu.poz) ? kutu.poz : 'A';
-  if (kutu.kimlik === kim && kutu.boy === boy && kutu.aile === aile && kutu.pozY === poz) return;
-  const ayniKisi = kutu.kimlik === kim && kutu.boy === boy;
+  // oyuncu: üst + alt giysi parçaları (parca.js); imza değişince gövde yeniden birleştirilir
+  const secim = kutu.k === '__oyuncu' && oyuncuGor && B._parca ? parcaSecimi(oyuncuGor.cins, oyuncuGor.ustK, oyuncuGor.altK) : null;
+  const pimza = secim ? secim.imza : '';
+  if (kutu.kimlik === kim && kutu.boy === boy && kutu.aile === aile && kutu.pozY === poz && (kutu.pimza || '') === pimza) return;
+  const ayniKisi = kutu.kimlik === kim && kutu.boy === boy && (kutu.pimza || '') === pimza;
+  kutu.pimza = pimza;
   // ayak görüntünün içindeyse (eski tam boy görüntüler) temas gölgesi; yeni kadrajda ayak ekranın altında
   const ayakIc = bil.ayak && bil.ayak[1] < bil.h * 0.99;
   kutu.el.classList.toggle('ayaksiz', !ayakIc);
@@ -206,6 +210,18 @@ function kutuKimlik(kutu) {
   const s = boy / kutu.bilgi.h;
   kutu.cv.width = Math.round(kutu.bilgi.w * s); kutu.cv.height = boy;
   kutu.ctx = kutu.cv.getContext('2d');
+  if (secim) {
+    // parçalı gövde: katmanlar birleştirilir; maske ve sınıf ortalamaları birleşik görüntüden
+    kutu.maskeV = null; kutu.parcaRef = null;
+    kutu.govdeP = parcaGovde(doc, B, oyuncuGor.avatar, oyuncuGor.cins, secim, aile, boy, kutu.cv.width, kutu.cv.height).then(r => {
+      if (!r || kutu.kimlik !== kim || kutu.aile !== aile || kutu.pimza !== pimza) return;
+      kutu.govde = r.cv; kutu.maskeV = r.maske; kutu.parcaRef = r.ref; kutu.hazir = true; kutu.kirli = true;
+      kutu.ist = maskeIstatistik(r.cv.getContext('2d').getImageData(0, 0, r.cv.width, r.cv.height), r.maske); oyuncuBoyaGuncelle();
+      seritAl(kutu, kutu.istek || 'notr'); seritAl(kutu, 'notr');
+    }, () => {});
+    return;
+  }
+  kutu.parcaRef = null;
   const im = new Image(); im.decoding = 'async'; im.src = kisiAdresi(kim, aile, poz === 'B' ? 'gB' : 'g', boy, kutu.bilgi.v);
   const bekle = im.decode ? im.decode() : new Promise((ok, no) => { im.onload = ok; im.onerror = no; });
   kutu.govdeP = bekle.then(() => { if (kutu.kimlik !== kim || kutu.aile !== aile || kutu.pozY !== poz) return; kutu.govde = im; kutu.hazir = true; kutu.kirli = true; seritAl(kutu, kutu.istek || 'notr'); seritAl(kutu, 'notr'); }, () => {});
@@ -478,8 +494,9 @@ let oyuncuBoya = null;
 function oyuncuBoyaGuncelle() {
   const o = kutular.__oyuncu;
   // kıyafet görüntüsünde giysi renklerinin özgün değeri gövdesi alınan avatarınki (bildirim: govdeAvatar)
-  const ga = o && o.bilgi && o.bilgi.govdeAvatar, A = AVATARLAR[oyuncuGor && oyuncuGor.avatar] || {};
-  const ref = ga && AVATARLAR[ga] && A.ref ? { ...A.ref, ust: AVATARLAR[ga].ref.ust, alt: AVATARLAR[ga].ref.alt } : A.ref;
+  const pr = o && o.parcaRef, A = AVATARLAR[oyuncuGor && oyuncuGor.avatar] || {};
+  // parçalı gövdede giysi renklerinin özgün değeri parçaların kaynak avatarlarınınki
+  const ref = pr && A.ref ? { ...A.ref, ust: AVATARLAR[pr.ust].ref.ust, alt: AVATARLAR[pr.alt].ref.alt } : A.ref;
   const yeni = oyuncuGor && o && o.ist && o.kimlik && o.kimlik.startsWith('oyuncu.' + oyuncuGor.avatar) ? boyaTarifi(oyuncuGor, ref, o.ist) : null;
   if ((yeni && yeni.imza) !== (oyuncuBoya && oyuncuBoya.imza) && o) o.kirli = true;
   oyuncuBoya = yeni;

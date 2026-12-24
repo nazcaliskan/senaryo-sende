@@ -222,3 +222,18 @@ yere/yöne koyar (three (0, 1.6, 3.8), 28 mm), kesiti odak uzaklığı ve optik 
 `kapak-plaka.py` plakanın aynı kesitini alan derinliği için bulanıklaştırıp altına koyar, tek derecelendirme; ışık
 yönü/rengi plakanın ışığına göre. Eşya yok. Sonra aynı yapay zekâ geçişi (karolar 0,3, odaktaki yüzler 0,25).
 Önce/sonra (üst: ilk sade portreler, orta: eşyalı deneme, alt: plakalı): `docs/ekran/foto/tur4/yeni_kapaklar_plaka.webp`.
+
+**24 Aralık — kıyafet: üst ve alt ayrı.** Tek parça kıyafet seçimi (oyuncu.<av>_<kıyafet> görüntüleri, 290 adet,
+`kiyafet-son.py`) kaldırıldı; yerine giysi parçası katmanları: `scripts/foto/parca-son.py` her parçayı bir kaynak
+avatarın son gövde görüntüsünden boyama maskesiyle keser (üst: üst giysi + kollar/eller, alt: alt giysi + bacaklar, bel
+için 4,5 cm yukarı uzatılmış), her avatarın baş+boyun (`h`) ve saç (`s`) katmanını ayrıca çıkarır; oyunda
+`src/scene/fotograf/parca.js` sırasıyla alt, baş, üst, saç diye üst üste koyar (cinsiyet içinde iskelet/kamera/ışık aynı,
+pikseller hizalı) ve parçanın derisini avatarın tenine çeker; boyama maskesi de birleştirilir, giysi renk değiştirme
+(boya.js) parçaların kaynak avatar renklerine göre çalışır. Seçenekler (`src/insan/kiyafet3d.js` PARCA3D): kadın üst
+tişört, gömlek, bluz, kazak, kapüşonlu, blazer, ceket, mont, atlet, elbise (elbise altı kaplar); kadın alt kot, kumaş,
+haki, etek, şort; erkek üst tişört, polo, gömlek, kazak, kapüşonlu, eşofman, ceket, mont, kot ceket, atlet; erkek alt
+kot, kumaş, chino, eşofman, şort. Düzenleyicide "Üst" ve "Alt" sıraları küçük örnek görüntülerle (`_parca/<id>/k.webp`);
+"Kendi" avatarın özgün kıyafeti. Profil alanları `ustK`/`altK`; eski `kiy3` kayıtları `KIY_ESKI` ile çevrilir. Boyut:
+parçalar 30 × ~0,4 MB + başlar 60 × ~0,2 MB; dist 791 → ~722 MB. Görüntü: `docs/ekran/foto/tur4/ust_alt_kiyafet.webp`,
+`ust_alt_sekme.webp`. Bilinen sınır: parça sınırında (bilek, omuz) birkaç piksellik kenar izi kalabiliyor; kaynak avatarın
+kol duruşu aynı olduğu için kollar parçanın kaynağından gelir (ten rengi avatara çekilir).
