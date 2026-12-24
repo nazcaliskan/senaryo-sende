@@ -16,8 +16,77 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum2 = {
-  start: 'b0',
+  start: 'g2soguk',
+  onceki: [
+    ['Metrobüste çantan Kuzey’inkiyle karıştı. İçinden bir altın günü kasası çıktı.'],
+    ['Arkasında “SAVCI BEY ARARSA AÇ” yazan bir telefon da.'],
+    ['Telefonu açtın, yaşlı bir sesle “Buyurun Savcı Bey” dedin.', 'tel_oyna'],
+    ['Gece Kuzey kapına geldi. İçeri aldın.', 'kapi_iceri'],
+    ['Gece Kuzey kapına geldi. Çantaları eşikte değiştiniz.', 'kapi_esik'],
+    ['Kuzey’in babaannesi Sabahat Teyze, Savcı Bey denen birine altınları vermek üzereydi.']],
+  gorevler: [
+    { id: 'c2_savci', ad: 'Savcı Bey hatta', alt: 'Dolandırıcı bir çağrı merkezi gibi çalışıyor. Sen de bir çağrı merkezinde çalışıyorsun. Metni çöz.',
+      adimlar: [{ id: 'fusun', ad: 'Füsun Hanım’ı kapıda atlat' }, { id: 'not', ad: 'Savcı Bey’in metnini yaz' }, { id: 'rustem', ad: 'Başkomiser’e doğru şeyi göster' }], gerek: 2,
+      odul: { guven: { rustem: +1 }, not: 'Başkomiser sana daha çok güveniyor · sezon ipucu: Savcı Bey’in bekleme müziğinin on dördüncü saniyesinde bir hıçkırık var.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g2soguk, bekleme müziği), Sabahat Teyze'yle börek başında uzun konuşma
+    // (g2sabahat), vapurda süreli karar (b6), Başkomiser'e göster (g2kanit), Duru'yla yazışma (g2duru).
+    g2soguk: { set: 'ev', mood: 'safak', soguk: true, lines: [
+      [N, 'Bir telefon hoparlörde. Bir bekleme müziği. Dört nota, sonra yine aynı dört nota.'],
+      [N, 'On dördüncü saniyede bir hıçkırık. Müzik bir an tökezliyor, sonra devam ediyor.'],
+      [N, 'Bu hıçkırığı bir yerden tanıyorsun. Nereden olduğunu henüz bilmiyorsun. Kulağın biliyor.'],
+      [N, 'Bu müziği dinlemek için önce Yeldeğirmeni’nde ikinci kattaki menekşeli bir kapıyı geçmen gerekecek.']],
+      next: 'b0' },
+
+    g2sabahat: { set: 'ev', on: ['sabahat', 'kuzey'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Kırk yıl mı!', y: 1, ifade: 'saskin', cevap: 'Kırk bir. Biri yarım kaldı.' }, { t: '(börek al)', y: 0 }, { t: 'Gelinlik eski moda.', y: -1, cevap: 'Eski değil. Zamansız.' }] },
+      { satir: 9, secenekler: [{ t: 'Sizin suçunuz değil.', y: 1, ifade: 'uzgun', cevap: 'Öyle diyorlar. İnanmak zor.' }, { t: '(elini tut)', y: 1, ifade: 'gulumse' }, { t: 'Dikkat etmek lazımdı.', y: -1, ifade: 'kizgin', cevap: 'Biliyorum. Kırk yıl iğneye dikkat ettim.' }] }], lines: [
+      [N, 'Sabahat Teyze bir börek daha koyuyor tabağına. Sen daha birincisini bitirmedin. Bu evde tabak boş kalmaz.'],
+      ['sabahat', 'Ye. Zayıfsın. Çağrı merkezinde yemek molası kaç dakika? On beş mi? On beş dakikada insan yemek yemez, yutar.'],
+      [N, '“On iki” diyorsun. Sabahat Teyze dilini şaklatıyor.'],
+      ['sabahat', 'Ben kırk yıl gelinlik diktim. Bir gelinlik iki ay sürer. Acele eden gelinin eteği kısa kalır.'],
+      [N, '“Kaç gelinlik diktiniz?” diyorsun. Sabahat Teyze dikiş makinesine bakıyor. Örtüsünün altında bir şekil.'],
+      ['sabahat', 'Dört yüz on iki. Bir tanesini bitiremedim. Kız düğünden bir hafta önce vazgeçti. Gelinlik hâlâ dolapta.'],
+      [N, 'Kuzey pencereden bakıyor. Bu hikâyeyi biliyor. Bir şey demiyor. Babaannesinin sesine bırakıyor.'],
+      ['sabahat', 'Savcı Bey ilk aradığında çok kibardı. Kırk yılda bana kimse “efendim” demedi o kadar. Kibarlığa kandım.'],
+      [N, '“Kibar biri dolandırıcı olamaz diye mi düşündünüz?” diyorsun. Yavaşça.'],
+      ['sabahat', 'Kibar biri kötü olamaz sandım. Yetmiş dört yaşında öğrendim. Kibarlık da bir kumaş. Altına ne dikersen.'],
+      [N, 'Sabahat Teyze çayını karıştırıyor. Kaşık bardağa değmiyor. Kırk yıllık bir terzinin eli titremez. Bugün titriyor.'],
+      ['sabahat', 'Sen o telefonu açınca ne diyecekmişim, öğret bana. Bu sefer metni ben bileyim.']],
+      next: 'b4' },
+
+    g2kanit: { set: 'resmi_daire', on: ['rustem', 'kuzey'], lines: [
+      ['rustem', 'Hoş geldiniz. Panoda kırk bir fotoğraf var, kırk bir dosya. Hepsi aynı Savcı Bey. Elinizde ne var? Yeni bir şey göster bana.']],
+      ipucu: 'Başkomiser altını gördü, defteri gördü. Görmediği şey Savcı Bey’in kendisine ulaşan hat.',
+      oyun: { tur: 'kanit', kim: 'rustem', soru: 'Başkomiser Rüstem’e ne gösteriyorsun?', esyalar: [
+        { id: 'telefon', ad: 'Tuşlu telefon', t: 'Arkasında “SAVCI BEY ARARSA AÇ.” Gelen arama listesinde hep aynı numara.', sonuc: 'dogru', tepki: 'Rüstem telefonu çeviriyor. “İlk defa” diyor. “İlk defa hattın öbür ucu bizim elimizde.” Dürümünü bırakıyor.' },
+        { id: 'metin', ad: 'Savcı Bey’in metni', t: 'Sabahat Teyze anlattı, sen yazdın: karşılama, kimlik doğrulama, korkutma, kapanış.', if: 'savci_not', sonuc: 'dogru', tepki: 'Rüstem kâğıdı okuyor. “Bu bir çağrı metni” diyor. “Bunu bir çağrı merkezi yazmış.” Sana bakıyor. Sen de ona.' },
+        { id: 'defter', ad: 'Altın günü defteri', t: 'On iki kadın, her ay biri. Kareli sayfalar, kurşun kalem.', sonuc: 'yanlis', tepki: 'Rüstem defteri karıştırıyor. “Güzel bir altın günü” diyor. “Ama Savcı Bey burada yok.”' },
+        { id: 'mandalina', ad: 'Ezik bir mandalina', t: 'Metrobüsten kalma. Çantanın dibinde.', sonuc: 'komik', tepki: 'Rüstem mandalinayı soyuyor. Yarısını Kuzey’e veriyor. “Delil değil” diyor. “Ama tatlı.”' }],
+        sonucMetni: { dogru: 'Rüstem panoya kırk ikinci fotoğrafı asmıyor. Bir telefon numarası asıyor. Kırmızı iple.', yanlis: 'Rüstem defteri geri veriyor. Kibarca. Kibarlıktan artık tedirgin oluyorsun.', komik: 'Mandalina bitti. Başkomiser bir şey yazmadı ama gülümsedi.' } },
+      choices: [
+        { t: 'Başkomiser’e doğru şeyi gösterdin.', to: 'b7b', sonuc: 'dogru', adim: 'c2_savci.rustem' },
+        { t: 'Başkomiser’e gösterecek bir şey bulamadın.', to: 'b7b' }] },
+
+    g2duru: { set: 'sokak', on: ['kuzey'], lines: [
+      [N, 'Çiğ köfteciden çıkarken telefonun titriyor. Duru. On ikinci kattan, kulaklığın altından, müşteri beklemedeyken yazıyor.']],
+      ipucu: 'Duru seni koruyor. Ona yalan söylemek kolay, ama Duru yalanı sesinden değil, yazından da anlar.',
+      oyun: { tur: 'sohbet', kim: 'duru', soru: 'Duru mesaide, sen yoksun.', akis: [
+        ['duru', 'neredesin. serkan bey iki kere sordu'],
+        ['duru', 'migren dedim. senin sesinle. telefonda. inandı'],
+        { secenek: [
+          { t: 'Benim sesimle mi? Duru sen bir dahisin.', y: 1, cevap: [['duru', 'biliyorum. tiyatro okulu yarım kaldı ama ses kaldı']] },
+          { t: 'Emniyetteydim. Dolandırıcılık bürosunda.', y: 1, cevap: [['duru', 'NE'], ['duru', 'altınlar mı? akşam her şeyi anlatıyorsun']] },
+          { t: 'Önemli değil, geliyorum.', y: -1, cevap: [['duru', 'önemli değilse neden migren dedim ben']] }] },
+        ['duru', 'bu arada bekleme müziğimiz değişti mi sence. bugün bir yerden tanıdık geldi'],
+        { secenek: [
+          { t: 'Hangi müzik?', y: 0, cevap: [['duru', 'dört nota. hep aynı. bir yerde tökezliyor']] },
+          { t: 'Dur. Ben de bir yerden tanıyorum.', y: 1, sonuc: 'muzik', cevap: [['duru', 'nereden?'], ['duru', 'akşam konuşalım. serkan geliyor']] },
+          { t: 'Bütün bekleme müzikleri aynı.', y: -1, cevap: [['duru', 'değil. bizimki hıçkırıyor']] }] }],
+        sonucMetni: { iyi: 'Duru bir kulaklık emojisi gönderiyor. Sonra bir kalp. Sonra “çabuk gel”.', orta: 'Duru “tamam” yazdı. Müşteri hattan düşmüş olmalı.', kotu: 'Duru yazmayı bıraktı. Yan masada bir sandalye boş, bir kulaklık sinirli.', muzik: 'Dört nota, bir hıçkırık. İki kulak aynı şeyi duydu.' } },
+      choices: [
+        { t: 'Duru’yla yazıştın.', to: 'b9' }] },
+
     b0: { set: 'ev', mood: 'safak', bolum: 'Bölüm 2 · Savcı Bey Hatta', on: ['kuzey?kapi_iceri', 'duru?kapi_duru'], lines: [
       [N, 'Sabah altı buçuk. Uyumadın. Ya da uyudun ama rüyanda da bir telefon çaldı.'],
       [N, 'Kanepede Kuzey. Ayakkabıları kapının yanında, çorabındaki delik tavana bakıyor. Göğsünün üstünde bordo kese, iki eliyle tutuyor. Uykusunda bile.', 'kapi_iceri'],
@@ -49,7 +118,7 @@ export const bolum2 = {
       [N, 'Kuzey bir şey diyecek. Diyemiyor. Füsun Hanım sana bakıyor. Sorunun sahibi sensin artık.']],
       ipucu: 'Füsun Hanım bir şey seziyor. Ona ne söylediğin, altın günü haberini kimden ne zaman alacağını belirler.',
       choices: [
-        { t: '“Sabahat Teyze’nin dikiş müşterisiyim. Bir elbise.” Gülümse.', to: 'b2b', set: 'fusun_tatli', guven: { sabahat: +1 } },
+        { t: '“Sabahat Teyze’nin dikiş müşterisiyim. Bir elbise.” Gülümse.', to: 'b2b', set: 'fusun_tatli', adim: 'c2_savci.fusun', guven: { sabahat: +1 } },
         { t: '“Bir kargo meselesi Füsun Hanım. Ben kargodanım.”', to: 'b2b', set: 'fusun_kacamak' }] },
 
     b2b: { set: 'apartman', on: ['fusun', 'kuzey'], lines: [
@@ -86,7 +155,7 @@ export const bolum2 = {
       ['sabahat', 'Önce bir müzik çaldı. Beklerken. “Hattınız aktarılıyor.” Sonra o geldi. “Sabahat Hanım, görüşmemiz kayıt altındadır” dedi. Ben de “Peki oğlum” dedim. Kayıt altındaymış. Ben de düzgün konuştum.'],
       ['sabahat', 'Kimliğim bir terör soruşturmasında çıkmış. Altınlarım şüpheliymiş. Emanete vermezsem el konulacakmış. Kimseye söylemeyecekmişim. Torunuma bile. Torunum da işin içinde olabilirmiş.'],
       [N, 'Sabahat Teyze Kuzey’e bakıyor. Kuzey ona. “Ben mi babaanne?” diyor. “Ben terör örgütünde mi?” Sabahat Teyze omuz silkiyor. “Sen dizide çalışıyorsun” diyor. “Ne bileyim. Dizide her şey olur.”']],
-      next: 'b4' },
+      next: 'g2sabahat' },
 
     b4: { set: 'ev', on: ['sabahat', 'kuzey'], lines: [
       [N, 'Saat sekiz. Masanın ortasında tuşlu telefon. Kahvaltının ortasında. Bir zeytin tabağının yanında.'],
@@ -100,7 +169,7 @@ export const bolum2 = {
       [N, 'Ses duruyor. Bir nefes. Bekliyor. Bir cevap bekliyor. Senden, Sabahat Teyze’den, birinden.']],
       ipucu: 'Bir ses konuşuyor ve bir cevap bekliyor. Kimin konuştuğu, bu sesin ne kadarını kayda geçirebileceğini belirler.',
       choices: [
-        { t: 'Telefonu sessize al. Not defterini aç. Her kelimesini yaz. Sabahat Teyze konuşsun.', to: 'b4b', set: 'savci_not', delil: 'script', guven: { rustem: +1 } },
+        { t: 'Telefonu sessize al. Not defterini aç. Her kelimesini yaz. Sabahat Teyze konuşsun.', to: 'b4b', set: 'savci_not', adim: 'c2_savci.not', delil: 'script', guven: { rustem: +1 } },
         { t: 'Sabahat Teyze’ye fısılda: “Ona kızın. Kırk yılın terzisi gibi.”', to: 'b4b', set: 'savci_sabahat', guven: { sabahat: +2 } },
         { t: 'Telefonu al. Kendi sesinle: “Savcı Bey, sicil numaranız nedir?”', to: 'b4b', set: 'savci_sen', guven: { kuzey: +1 } }] },
 
@@ -138,7 +207,7 @@ export const bolum2 = {
       [N, 'Apartmanın kapısında Kuzey duruyor, nefes veriyor. “Sedef” diyor. “Yedi tane, küçük. Bunu da unutmayacağız şimdi.”']],
       next: 'b6' },
 
-    b6: { set: 'vapur_guverte', mood: 'safak', on: ['kuzey'], lines: [
+    b6: { sure: 10, set: 'vapur_guverte', mood: 'safak', on: ['kuzey'], lines: [
       [N, 'Kadıköy–Eminönü vapuru. Sabah sekiz kırk. Güverte yarı dolu, yarı rüzgâr. Martılar vapurun hızında, havada asılı.'],
       [N, 'Kuzey pazar çantasını iki dizinin arasına sıkıştırmış. Bir eli çantanın kulpunda. Maydanozlar rüzgârda dans ediyor. Bir martı maydanozlara bakıyor. İlgisini kaybediyor.'],
       [N, 'Bir çaycı geliyor. İnce belli bardaklar, bir tepsi. Kuzey iki çay alıyor. Birini sana uzatırken çay tabağa taşıyor. Kuzey tabağı yalıyor gibi yapıyor, yapmıyor.'],
@@ -149,7 +218,7 @@ export const bolum2 = {
       ipucu: 'Bir vapur, bir yabancı, bir pazar çantası dolusu altın. Bu yolculuğu nasıl geçirdiğin, bu yabancının yanında ne kadar rahat olacağını belirler.',
       choices: [
         { t: 'Simitçiden bir simit al, martılara at. “Bir anlaşma yapalım.”', to: 'b6b', set: 'vapur_simit', guven: { kuzey: +1 } },
-        { t: 'Bir şey söyleme. Yanında otur. Kız Kulesi’ne bak.', to: 'b6b', set: 'vapur_sus', guven: { kuzey: +1 } }] },
+        { t: 'Bir şey söyleme. Yanında otur. Kız Kulesi’ne bak.', to: 'b6b', set: 'vapur_sus', varsayilan: true, guven: { kuzey: +1 } }] },
 
     b6b: { set: 'vapur_guverte', mood: 'safak', on: ['kuzey'], lines: [
       [N, 'Simidi koparıp havaya atıyorsun. Bir martı havada kapıyor. Bir başkası. Bir başkası. Vapurun arkasında beyaz bir bulut. Kuzey gülüyor. Bu sabah ilk defa sesli.', 'vapur_simit'],
@@ -170,7 +239,7 @@ export const bolum2 = {
       ['rustem', 'Bu ay kırk bir. Geçen ay otuz yedi. Hepsi aynı ses. Hepsi aynı cümle. “Görüşmemiz kayıt altındadır.” Kayıt altında, değil mi? Bizim kayıtlarımızda da. Ama bir türlü bulamıyoruz kayıt yapanı.'],
       [N, 'Başkomiser Rüstem keseyi masaya koyduruyor. Açmıyor. Sadece bakıyor. Sonra Kuzey’e. Sonra sana.'],
       ['rustem', 'Kuryeyi hiç yakalamadık. Çünkü kurye her seferinde başka biri. Bir öğrenci, bir işsiz, bir borçlu. İlanla buluyorlar. “Günlük nakit, kolay iş.” Kurye zinciri tanımaz. Ama bir kurye, bir sonraki halkaya götürür.']],
-      next: 'b7b' },
+      next: 'g2kanit' },
 
     b7b: { set: 'resmi_daire', on: ['rustem', 'kuzey'], lines: [
       [N, 'Rüstem dürümünü bitiriyor. Peçeteyle bıyığını siliyor. Masanın çekmecesinden bir şey çıkarıyor. Küçük, siyah, bir düğme kadar. Bir takip cihazı.'],
@@ -205,7 +274,7 @@ export const bolum2 = {
       ['kuzey', 'Bir müzik dedi. Dört nota. Ben o müziği... yok. Bilmiyorum. Bütün bekleme müzikleri aynı.'],
       [N, 'Dört nota. Bir piyano, bir keman. Kulaklığını taktığın her sabah. Biri seni beklemeye aldığında değil. Sen birini beklemeye aldığında.'],
       [N, 'Ama tam hatırlayamıyorsun. Bir dürüm kadar acı bir şey, dilinin ucunda.']],
-      next: 'b9' },
+      next: 'g2duru' },
 
     b9: { set: 'ofis', on: ['duru', 'serkan'], lines: [
       [N, 'Öğleden sonra iki. Mecidiyeköy. On ikinci kat. Asansörden iniyorsun. Duru seni görüyor. Masasının arkasından elleriyle bir işaret yapıyor. Öksür. Hasta ol.'],

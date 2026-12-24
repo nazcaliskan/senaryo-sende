@@ -50,3 +50,15 @@ merkezi olur, 121 oyalama, kurye kız Füsun'un mutfağında, Sabahat Savcı'yı
 ## Sonlar
 e_kuzey (klasik, kuzey>=4) · e_duru (klasik, duru>=4) · e_altin (klasik, varsayılan) · e_hat (komik, hat_kur) · e_ses (sapma: metrobüs anonsu,
 rustem>=4) · e_terfi (buruk, serkan_kabul) · e_dokuzuncu (karanlık: masa_anlasma ve serkan_kabul; 10. bölümde j2k → j_kara).
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+Kanonu değiştirmez; deliller verilmez, sezdirilir (Serkan’ın sızıntısı kanıtlanmaz, bekleme müziği yalnızca “tanıdık”).
+- 1: soğuk açılış (mutfak masasında kese ve “SAVCI BEY ARARSA AÇ”). Görev `c1_canta` (masa / an / cagri). g1ara mesai sonu
+  (Serkan’ın cam bölmesinde “Kampanya_65üstü” dosyası, Duru’nun post-it’i ve yarım tiyatro bileti, kolonda “üç dakika elli”),
+  g1kuzey metrobüste gölge ve ses (sol yanaktaki gölge), g1sira çantaların karıştığı an. a4 süreli (varsayılan eşikte değiş = kapi_esik).
+- 2: soğuk açılış (dört nota, on dördüncü saniyede hıçkırık). Görev `c2_savci` (fusun / not / rustem). g2sabahat dört yüz on iki
+  gelinlik, biri yarım; “kibarlık da bir kumaş”. b6 süreli (varsayılan yanında otur = vapur_sus). g2kanit Rüstem’e tuşlu telefon ya da
+  yazdığın metin, g2duru: Duru senin sesinle migren dedi, bekleme müziği ona da tanıdık.
+- 3: soğuk açılış (saat kulesinde teslim). Görev `c3_teslim` (izin / meydan / kart). g3fusun gerçek kargocuyu soruyor, söylemiyor
+  (iki yıl önceki kırk bini sezdirir), g3rustem talimat (“kahramanlık yok”), g3ara meydanda Rüstem’in adamları (ters gazete, yemsiz
+  olta, yeni kamera). c7b süreli (varsayılan sarıl = gece_saril).
