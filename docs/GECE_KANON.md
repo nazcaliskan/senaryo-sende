@@ -189,3 +189,21 @@ e_gunisigi cozum>=2 · e_kayikhane salih>=4 · e_misafir · e_basamak · e_vapur
 - Nazan Hanım "altmışlarının sonunda" ama 1979'da yirmilerinde. Düzeltildi: yetmişini geçmiş. İsmail'in defteri "kırk yıllık" değil, elli yıllık.
 - Yeni karakterler tek cümleyle tanıtıldı: Kerem (satışı yapan emlakçı), Tayfun (evi satan mirasçı kuzen), Orhan (alıcının mimarı), Hamdi (Salih'in halılarını otuz yıldır satan halıcı), Zeynep (avukat), Nazan (Kerem'in annesi), İsmail (Salih'in babası, eski bahçıvan); 6. bölümde Leman ile Feride'nin annesi arasındaki bağ ("Rıza") açıkça soruldu.
 - Dil: anlatıcı satırları kısaltıldı, gündelik dile çekildi; gerilim sahnelerinde espri az tutuldu.
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrıntı: docs/YAZIM_REHBERI.md "Görevler ve mini oyunlar".
+- 1: soğuk açılış (gece yarısı, çarpılı üçüncü basamak, yirmi bir vuruş). Görev `g1_yali` (kural = soz_verdi / salon = ara / feride = sohbet /
+  tel = tel_buldu / tebesir = carpiya_bakti / salih = cay_koydu ya da bahçedeki soru; ödül feride +1). a2a / a2b / a2c -> g1ara (yalı plakası:
+  taze fitilli mum, otuz günlük görünen el dokuması halı, camda içeriden bir avuç izi) -> a3. a3d -> g1mesaj (23.59’da Feride: “Bir dakika
+  sonra başlar. Sayma.”) -> a4. a5 süreli karar (varsayılan geri_cikti). a7a / a7b / a7c -> g1salih (bahçede güller, “eski ev konuşur”, tek
+  soru; g1_salih_kiz / _gul / _kalp) -> a8.
+- 2: soğuk açılış (taşın öbür yanında nefes). Görev `g2_ses` (cevap = adini_yazdi ya da soru_yazdi / hali / dosya / iz = kayikhaneye_gitti /
+  tepsi = davet_yazdi ya da ikinci_bardak / feride = kanıt; ödül kerem +1). b4a / b4b / b4c -> g2kerem (eşikte Kerem: karanlık korkusu, kendi
+  kendine basan tuş, babasının ceketi; g2_kerem_isik / _anne / _ceket) -> b5. b7d -> g2kanit (duvar üstünden Feride’ye mektup, kupur ya da
+  hali doğru; tebeşir yanlış; kasımda düşen kuru erik) -> b8. b8b / b8c -> g2ara (Feride’nin annesinin odası: L düğümlü halılar, kilim
+  altında kirkit, Nermin’in konser afişi; adım vermez) -> b8f. b9 süreli karar (varsayılan bekledi).
+- 3: soğuk açılış (dörtte iskele, ışığa alışmamış gözler). Görev `g3_hafta` (salih = salihe_soyledi ya da mektubu_verdi / cuzdan / feride =
+  feride_davet / kerem = sohbet / kapi = araliga_bakti ya da not_kaydirdi / yil = sıra; ödül salih +1). c3a -> g3mesaj (Kerem: Tayfun yarın
+  iniyor, annesi deniz gören evi soruyor) -> c4. c5a / c5b / c5c -> g3sira (otuz yıl: imza, basamak, mahzen, kayıkhane, deniz, tepsi) -> c6.
+  c6c -> g3salih (kayıkhanede Salih: hastaneden serumla kaçıp tepsi götürdüğü gün, “otuz yıl bir kapının önünde durdum”; g3_salih_kal /
+  _soyle / _tepsi) -> c7 (süreli karar; varsayılan yaninda_salih). Nermin’in c5a / c5b konuşmaları anlatıcı vuruşlarıyla bölündü.
