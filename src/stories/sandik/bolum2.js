@@ -13,8 +13,75 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum2 = {
-  start: 'b0',
+  start: 'g2soguk',
+  onceki: [
+    ['Kira üç katına çıktı. Kuzguncuk’taki baba evine döndün.'],
+    ['Necati amcanın telefonunun yazılarını büyüttün.', 'telefon_tamir'],
+    ['Bostanda Oğuz’la bir fide diktin. Tel örgü montunu yırttı.', 'oguz_yardim'],
+    ['Baban balkondan, kepçeyle, muhtar adaylığını ilan etti.'],
+    ['Kepçeyi kaptın: “Kuzguncuk, Tahsin’e oy!” Artık kampanya müdürüsün.', 'aday_destek']],
+  gorevler: [
+    { id: 's2_evrak', ad: 'Adaylık dosyası', alt: 'Bir vesikalık, iki imza, bir ikametgâh. Devlet kapısında baban kadar sabırlı ol.',
+      adimlar: [{ id: 'aysen', ad: 'Ayşen Hanım’la kavga etme' }, { id: 'dosya', ad: 'Dosyayı listedeki sırayla diz' }, { id: 'borc', ad: 'Bakkal borcunu kapat' }], gerek: 2,
+      odul: { guven: { baba: +1 }, not: 'Baban sana daha çok güveniyor · sezon ipucu: seçim kurulunun kapısında lacivert takımlı biri sık görünüyor.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g2soguk, vesikalık), adaylık dosyasını sırala (g2sira), Deniz'in lansman daveti
+    // (g2deniz, sohbet), bakkal borcuna süreli karar (b2d), bostanda Oğuz'la masa çakarken uzun konuşma (g2oguz, masa_yardim yolunda).
+    g2soguk: { set: 'sokak', soguk: true, lines: [
+      [N, 'Bir vesikalık fotoğraf. Kaşlar çatık, bıyık dimdik, kravat 1994’ten. Arkada mavi bir fon.'],
+      [N, 'Fotoğrafçı gözlüğünü indiriyor: “Biraz gülümseyin Tahsin efendi.” Fotoğraftaki adam gülümsemiyor. Otuz sekiz yıl kapı çalmış, şimdi kendi kapısını çaldırıyor.'],
+      [N, 'Flaş. Bir daha flaş. Fotoğrafçının kedisi tezgâhtan atlıyor.'],
+      [N, 'Bu flaşa varmak için önce bir numaratörden kırk yedi numara çekmen gerekecek.']],
+      next: 'b0' },
+
+    g2sira: { set: 'resmi_daire', on: ['tahsin'], lines: [
+      [N, 'Ayşen Hanım’ın camına bantlanmış bir liste: Dilekçe. Kimlik fotokopisi. İki vesikalık. Güncel ikametgâh. Adli sicil kaydı. Bu sırayla.'],
+      ['tahsin', 'Ben otuz sekiz yıl zarf dağıttım, bir kere sırasını karıştırmadım. Hadi bakalım kampanya müdürü.']],
+      ipucu: 'Liste camda yazıyor: dilekçe, kimlik, vesikalık, ikametgâh, sicil.',
+      oyun: { tur: 'sira', soru: 'Adaylık dosyasını Ayşen Hanım’ın listesindeki sırayla diz.', hata: 3, kartlar: [
+        'Dilekçe', 'Kimlik fotokopisi', 'İki vesikalık', 'Güncel ikametgâh', 'Adli sicil kaydı'],
+        sonucMetni: { dogru: 'Ayşen Hanım dosyayı açıyor, kapatıyor, bir daha açıyor. “İlk defa” diyor. “İlk defa bir aday sırayla getirdi.”', yanlis: 'Ayşen Hanım dosyayı geri itiyor. “Sırası” diyor. Baban sana bakıyor. Otuz sekiz yıl.' } },
+      choices: [
+        { t: 'Dosyayı listedeki sırayla dizdin.', to: 'b1f', sonuc: 'dogru', adim: 's2_evrak.dosya' },
+        { t: 'Dosyanın sırası karıştı.', to: 'b1f' }] },
+
+    g2deniz: { set: 'kuzguncuk', on: ['nuran', 'tahsin'], lines: [
+      [N, 'Telefonun titriyor. Bilmediğin bir hesap. Profil fotoğrafında iskele, gün batımı, bir de bir kahve bardağı. Deniz.']],
+      ipucu: 'Rakibin seni davet ediyor. Ya bir tuzak ya bir el uzatma. Belki ikisi birden.',
+      oyun: { tur: 'sohbet', kim: 'deniz', soru: 'Rakip aday Deniz seni lansmana çağırıyor.', akis: [
+        ['deniz', 'merhaba kampanya müdürü. iskelede görmüştüm seni'],
+        ['deniz', 'bu akşam rota coffee’de lansman var. QR kodlu seçim bildirisi. gel istersen'],
+        { secenek: [
+          { t: 'Gelirim. Rakibini tanımak lazım.', y: 1, cevap: [['deniz', 'rakip değil, alternatif'], ['deniz', 'şaka. rakip']] },
+          { t: 'Babamın gözlemesi var bu akşam.', y: 0, cevap: [['deniz', 'gözlemeyi de getirin. QR kodlu gözleme yaparız']] },
+          { t: 'QR kodla Hayriye Teyze oy mu verecek?', y: -1, cevap: [['deniz', 'hayriye teyze benim ilk takipçim'], ['deniz', 'yanlışlıkla takip etti ama sayılır']] }] },
+        ['deniz', 'bu arada baban çok tatlı. vapurdaki konuşmasını izledim'],
+        { secenek: [
+          { t: 'Tatlı değil, ciddi bir aday.', y: 0, cevap: [['deniz', 'ciddi ve tatlı. ikisi birden. bu tehlikeli']] },
+          { t: 'Teşekkürler. Sen de fena değilsin.', y: 1, cevap: [['deniz', 'fena değil mi'], ['deniz', 'bu akşam görürsün']] },
+          { t: 'Babamı rahat bırak.', y: -1, cevap: [['deniz', 'peki. sert. not aldım']] }] }],
+        sonucMetni: { iyi: 'Deniz bir kahve emojisi gönderiyor. Sonra bir oy sandığı. Sonra bir gülen yüz.', orta: 'Deniz “akşam görüşürüz” yazıyor. Görüşürüz mü, görüşmeyiz mi, belli değil.', kotu: 'Deniz “görüldü” bırakıyor. Rakipler arasında görüldü ilan-ı harptir.' } },
+      choices: [
+        { t: 'Deniz’le yazıştın.', to: 'b3' }] },
+
+    g2oguzr: { route: [['masa_yardim', 'g2oguz'], ['', 'b3g']] },
+    g2oguz: { set: 'bahce', mood: 'gece', on: ['oguz'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Çok güzel fikir.', y: 1, ifade: 'gulumse', cevap: 'Fikir değil. Masa.' }, { t: '(çivi uzat)', y: 0 }, { t: 'Tel örgü var ama.', y: -1, cevap: 'Tel örgü de bir fikir. Kötü bir fikir.' }] },
+      { satir: 9, secenekler: [{ t: 'Ben de otururum.', y: 1, ifade: 'gulumse', cevap: 'Otur. Sandalye yok ama.' }, { t: 'Göreceğiz.', y: 0 }, { t: 'Rezidans gelirse?', y: -1, ifade: 'endiseli', cevap: 'Gelmeyecek. Masa burada.' }] }], lines: [
+      [N, 'Oğuz son çiviyi çakıyor. Masa sallanıyor. Bir bacağın altına bir taş koyuyor. Masa duruyor. Oğuz masaya bakıyor, masa Oğuz’a.'],
+      ['oguz', 'Bu bostanda yüz yıldır kimse masa kurmadı. Herkes eğilip çalıştı. Ben dedim ki, biri otursun.'],
+      [N, '“Kim oturacak?” diyorsun. Oğuz omuz silkiyor.'],
+      ['oguz', 'Mahalle. Hayriye Teyze otursun, maydanoz ayıklasın. Çocuklar otursun, ödev yapsın. Baban otursun, oy istesin.'],
+      [N, '“Babam burada oy isterse Cevdet kızar” diyorsun.'],
+      ['oguz', 'Cevdet her şeye kızar. Domatese bile kızar. Geçen yaz domatesim onunkinden büyük oldu, bir hafta selam vermedi.'],
+      [N, 'Gülüyorsun. Oğuz gülmüyor ama gözleri gülüyor. Elindeki çekici masanın üstüne bırakıyor.'],
+      ['oguz', 'Bu bostanı satmak istiyorlar. Biliyor musun? Kırk sekiz daire. Her dairede bir balkon, her balkonda bir saksı. Saksıda domates.'],
+      [N, '“Bir saksı domates kırk sekiz kere” diyorsun. “Yine de bir bostan etmez.”'],
+      ['oguz', 'Etmez. Ama masa eder. Masa kurulunca insan oturur. Oturan insan da kalkıp gitmez.'],
+      [N, 'Uzaktan bir vapur düdüğü. Oğuz masanın kenarına oturuyor. Masa bu sefer sallanmıyor.'],
+      ['oguz', 'Yarın gel. İlk çayı bu masada içelim. Çay ben, bardak sen. Benim bardağım yok.']],
+      next: 'b3g' },
+
     b0: { set: 'kuzguncuk', mood: 'safak', bolum: 'Bölüm 2 · Bir Vesikalık, İki İmza', on: ['tahsin', 'nuran'], lines: [
       [N, 'Sabah altı. Baban kapıda. Takım elbise. Kravat. Kravat 1994’ten. Genişliği bir karış.'],
       ['tahsin', 'İlçe seçim kurulu dokuzda açılıyor. Biz sekiz buçukta oradayız. Postacı geç kalmaz.'],
@@ -53,7 +120,7 @@ export const bolum2 = {
       ['aysen', 'Beyefendi, bu fotoğraftaki kişi siz misiniz?']],
       ipucu: 'Ayşen Hanım günde yüz aday görüyor. Ona nasıl yaklaştığın, son gün bir evrak eksik çıkarsa kapının açık kalıp kalmayacağını belirler.',
       choices: [
-        { t: '“Haklısınız. Bir saatte yenisiyle geliyoruz. Kolay gelsin.”', to: 'b1b', set: 'aysen_sabir', guven: { oy: +1 } },
+        { t: '“Haklısınız. Bir saatte yenisiyle geliyoruz. Kolay gelsin.”', to: 'b1b', set: 'aysen_sabir', adim: 's2_evrak.aysen', guven: { oy: +1 } },
         { t: '“Hanımefendi, iki saat bekledik. Fotoğrafı ekleseniz?”', to: 'b1b', set: 'aysen_israr' }] },
 
     b1b: { set: 'resmi_daire', on: ['aysen', 'tahsin'], lines: [
@@ -83,7 +150,7 @@ export const bolum2 = {
       [N, 'Bir adam koridorda koşuyor. Dosyası elinden düşüyor. Kâğıtlar saçılıyor. Herkes eğilip topluyor. Baban bir kâğıt uzatıyor. “Bu sizin vesikalığınız” diyor. Adam bakıyor. “Bu benim değil, bu sizin.” 1987.'],
       ['tahsin', 'Otuz sekiz yıl mektup dağıttım. Bir koridorda hepimiz aynı zarfın içindeymişiz.'],
       [N, 'Numaratör: 47. Kalkıyorsunuz. Doksanlık amca el sallıyor: “Kazanırsan beni aza yap!”']],
-      next: 'b1f' },
+      next: 'g2sira' },
 
     b1f: { set: 'sokak', on: ['tahsin', 'semih'], tepki: [{ satir: 6, secenekler: [{ t: 'Baba, sen bir efsanesin.', y: 1, ifade: 'utangac', cevap: 'Efsane değil. Postacı.' }, { t: '(mektuba bak)', y: 0 }, { t: 'Baba, emeklisin!', y: -1, ifade: 'kizgin', cevap: 'Elim emekli değil.' }] }], lines: [
       [N, 'Üsküdar çarşısı. Öğle kalabalığı. Semih babanın önüne geçiyor, telefonu mikrofon gibi uzatıyor.'],
@@ -159,7 +226,7 @@ export const bolum2 = {
       [N, 'Vapur yanaşıyor. Halat atılıyor. Baban dosyayı senden geri alıyor. Kucağına koyuyor. Elini üstüne bırakıyor.']],
       next: 'b2d' },
 
-    b2d: { set: 'kuzguncuk', on: ['cevdet', 'tahsin'], lines: [
+    b2d: { sure: 9, set: 'kuzguncuk', on: ['cevdet', 'tahsin'], lines: [
       [N, 'Akşamüstü. Bakkal. Baban ekmek almaya giriyor. Sen arkasından.'],
       [N, 'Tezgâhta Cevdet. Önünde kalın bir defter: “Veresiye.” Sayfalar dolu. Mahallenin yarısı borçlu.'],
       ['cevdet', 'Tahsin! Adaylık hayırlı olsun. Çay?'],
@@ -170,8 +237,8 @@ export const bolum2 = {
       [N, 'Baban defterdeki adına bakıyor. 2019. Emekliliğe sayılır yıllar. O kış annen hastaydı. Ekmeği veresiye aldı. Unutmuş.']],
       ipucu: 'Bir borç bir hatıradır. Ama bir aday için bir bağ da olabilir.',
       choices: [
-        { t: '“Babam öder. Şimdi. Silme.” Cüzdanını çıkar.', to: 'b2e', set: 'borc_ode', guven: { baba: +1, oy: +1 } },
-        { t: 'Bir şey deme. Babana bırak.', to: 'b2e', set: 'borc_sus' }] },
+        { t: '“Babam öder. Şimdi. Silme.” Cüzdanını çıkar.', to: 'b2e', set: 'borc_ode', adim: 's2_evrak.borc', guven: { baba: +1, oy: +1 } },
+        { t: 'Bir şey deme. Babana bırak.', to: 'b2e', set: 'borc_sus', varsayilan: true }] },
 
     b2e: { set: 'kuzguncuk', on: ['cevdet', 'tahsin'], lines: [
       [N, 'Üç yüz kırk lira. Tezgâha koyuyorsun. Cevdet bakıyor. Gülümsemesi bir an duruyor. Defteri açıyor, babanın adının üstünü çiziyor. “Ödendi” yazıyor. “Ciddi aday” diyor.', 'borc_ode'],
@@ -187,7 +254,7 @@ export const bolum2 = {
       ['nuran', 'Bunu ben de saklamışım. Sen kenarını kestin. Ben kesmedim. Bak, yanında ben varım.'],
       [N, 'Fotoğrafın kesilmeyen kenarında genç bir kadın. Annen. Saçı uzun, eli babanın omzunda. Baban fotoğrafa uzun bakıyor. Bir şey demiyor.'],
       [N, 'Annen yeni vesikalığı eski fotoğrafın önüne koyuyor. Cüzdanı kapatıyor. “Şimdi ikisi de bende” diyor. Kalkıp mutfağa gidiyor. Hamur açacak.']],
-      next: 'b3' },
+      next: 'g2deniz' },
 
     b3: { set: 'kafe', mood: 'gece', on: ['deniz', 'cevdet'], lines: [
       [N, 'Akşam. Kuzguncuk’un ana caddesinde yeni bir kafe. “Rota Coffee.” Beyaz duvarlar, bitkiler, bir neon: “Kuzguncuk’u Kuzguncuklulara.”'],
@@ -251,7 +318,7 @@ export const bolum2 = {
       [N, 'Oğuz başını sallıyor. “Git” diyor. “Annen haklı. Gece burada iyi değil.” Çekici kaldırıyor. Sen tel örgüden çıkarken ilk çivi sesi geliyor.', 'masa_yarin'],
       [N, 'Fenerin söndüğü yere bakıyorsun çıkarken. Yerde bir şey parlıyor. Bir kehribar tanesi. Küçük, yuvarlak, delikli. Bir tespihten düşmüş gibi.'],
       [N, 'Taneyi cebine koyuyorsun. Ceketinin cebinde dünden kalan bir kâğıt parçası var. Senin adın. İkisi yan yana duruyor.']],
-      next: 'b3g' },
+      next: 'g2oguzr' },
 
     b3g: { set: 'kuzguncuk', mood: 'gece', on: ['nuran'], lines: [
       [N, 'Eve dönüyorsun. Sokak lambası yanıp sönüyor. Evin kapısında bir kâğıt. Bantla yapıştırılmış. Sarı.'],

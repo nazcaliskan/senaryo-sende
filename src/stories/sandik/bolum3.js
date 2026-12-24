@@ -12,8 +12,60 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum3 = {
-  start: 'c0',
+  start: 'g3soguk',
+  onceki: [
+    ['Babanın adaylık dosyası kabul edildi. Vesikalıkta kaşlar çatık.'],
+    ['Bakkal Cevdet’e babanın üç yüz kırk lira borcunu kapattın.', 'borc_ode'],
+    ['Vapurda babanın yanında durdun. İlk konuşmasını yaptı.', 'vapur_prova'],
+    ['Rakip aday Deniz’in QR kodlu lansmanına gittin.'],
+    ['Bostanda Oğuz’la bir masa çaktın.', 'masa_yardim'],
+    ['Odanda bir Excel açtın: “Tahsin Kampanya.”']],
+  gorevler: [
+    { id: 's3_afis', ad: 'Afiş gecesi', alt: 'Yüz afiş, bir rulo bant, bir gece. Sabah Kuzguncuk babanın yüzüyle uyanacak. Ya da yırtık yüzüyle.',
+      adimlar: [{ id: 'yer', ad: 'Son afişi doğru yere as' }, { id: 'intikam', ad: 'Yırtılan afişlere yırtarak cevap verme' }, { id: 'tezgah', ad: 'Annenin tezgâhını zabıtadan kurtar' }], gerek: 2,
+      odul: { guven: { oy: +1 }, not: 'Oyların biraz arttı · sezon ipucu: gece afiş yırtanların biri bakkalın üst katına giriyor.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g3soguk, yırtık afiş), son afişin yeri (g3ara), mutfakta annenle uzun konuşma
+    // (g3anne), zabıtaya süreli karar (c4c).
+    g3soguk: { set: 'kuzguncuk', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece üç. Bir duvar. Bir afişin yarısı yırtık. Kalan yarıda bir bıyık ve bir göz.'],
+      [N, 'Göz sana bakıyor. Bıyık dimdik. Altında yarım bir yazı: “Kapını bilen a...”'],
+      [N, 'Yokuşun başında bir kova sesi, bir fırça, bir ıslık. Biri yeniden asıyor.'],
+      [N, 'Bu duvara varmak için önce bir matbaada kaç afiş basılacağına karar vermen gerekecek.']],
+      next: 'c0' },
+
+    g3ara: { set: 'sokak', mood: 'gece', on: ['semih'], lines: [
+      ['semih', 'Son afiş. Son bant. Nereye asıyoruz? Sabah herkesin göreceği bir yer olsun ama kimse gece söküp atmasın.']],
+      ipucu: 'Gece kimsenin bakmadığı, sabah herkesin geçtiği yer. Bir de bir komşunun gözü üstünde olan yer.',
+      oyun: { tur: 'ara', soru: 'Son afişi asacak doğru yeri bul.', gerek: 2, hak: 3,
+        noktalar: [
+          { yer: 'golge', ad: 'Duvarın gölgesi', t: 'Sokağın dibindeki duvar. Gece karanlık, kimse görmez. Sabah fırına giden herkes buradan geçer. Babanın bıyığı tam göz hizasında.' },
+          { yer: 'pencere', ad: 'Karşı pencere', t: 'Pencereden bir teyze: “Asın yavrum. Ben bakarım. Kim yırtarsa terliği yer.” Bu duvar artık korunuyor.' },
+          { yer: 'araba', ad: 'Brandalı araba', bos: true, t: 'Brandanın altından bir horlama. Arabada biri uyuyor. Afişi bırakıp yavaşça geri çekiliyorsun.' },
+          { yer: 'rogar', ad: 'Rögar kapağı', bos: true, t: 'Rögar kapağına afiş mi? Belediye zaten bakmıyor. Seçmen de bakmaz.' },
+          { yer: 'kaldirim', ad: 'Kaldırım', bos: true, t: 'Kaldırıma yapıştırırsan sabah herkes babanın yüzüne basar. Semih: “Bu bir metafor olur ama kötü bir metafor.”' }],
+        sonucMetni: { tamam: 'Son afiş asıldı. Bir duvar, bir teyze, bir bıyık. Sabah fırın kuyruğu babanla göz göze gelecek.', eksik: 'Bant bitti. Son afiş çuvalda kaldı. Semih onu odasına asacak.' } },
+      choices: [
+        { t: 'Son afişi doğru yere astın.', to: 'c2', sonuc: 'tamam', adim: 's3_afis.yer' },
+        { t: 'Son afiş çuvalda kaldı.', to: 'c2' }] },
+
+    g3anne: { set: 'kuzguncuk_oda', on: ['nuran'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Haklısın anne.', y: 1, cevap: 'Tabii haklıyım. Hamuru ben açıyorum.' }, { t: '(hamur çal)', y: 0, ifade: 'kahkaha' }, { t: 'Gözleme oy getirmez.', y: -1, cevap: 'Getirir. Görürsün.' }] },
+      { satir: 9, secenekler: [{ t: 'Sen de aday ol.', y: 1, ifade: 'gulumse', cevap: 'Olmam. Bir evde bir muhtar yeter.' }, { t: '(sus)', y: 0 }, { t: 'Babam bilmiyor mu?', y: -1, ifade: 'saskin', cevap: 'Bilir. Bilmezden gelir.' }] }], lines: [
+      [N, 'Annen hamuru açıyor. Oklava gidip geliyor, hamur inceliyor, inceliyor, ışığı geçirecek kadar.'],
+      ['nuran', 'Bütün gece afiş astınız. Ben de bütün gece hamur yoğurdum. Bakalım hangisi daha çok oy getirecek.'],
+      [N, '“Afiş yırtılıyor anne” diyorsun. “Gözleme yırtılmaz.”'],
+      ['nuran', 'Gözleme yırtılmaz, yenir. Yenen şey unutulmaz. Afişe bakan unutur, gözleme yiyen unutmaz.'],
+      [N, 'Annen bir avuç peynir serpiyor. Ölçmüyor. Kırk yıldır ölçmüyor. Her seferinde aynı.'],
+      ['nuran', 'Baban otuz sekiz yıl kapı çaldı. Ben otuz sekiz yıl o kapıların arkasından gözleme dağıttım. Kimse bilmez.'],
+      [N, '“Nasıl yani?” diyorsun. Annen hamuru katlıyor, kenarlarını bastırıyor.'],
+      ['nuran', 'Bir ev yas tutuyorsa baban mektubu getirirdi, ben de bir tabak gözleme. Ertesi gün. Kimse kimden geldiğini sormazdı.'],
+      [N, 'Annen gülüyor. Sonra unlu elini yüzüne götürüyor. Yanağında bir un izi kalıyor. Söylemiyorsun.'],
+      ['nuran', 'Bu mahallede oy pusulası yok, gözleme tabağı var. Hangi kapıya kaç tabak gittiyse o kadar oy.'],
+      [N, 'Sac ısınıyor. İlk gözleme düşüyor. Cızırtı bütün evi dolduruyor. Baban yukarıdan sesleniyor: “Kokusu geldi!”'],
+      ['nuran', 'Hadi, al şu tepsiyi. İskeleye. Bugün tezgâh kuruyoruz. Zabıta yasak derse desin, gözleme yasak değil.']],
+      next: 'c3g' },
+
     c0: { set: 'sokak', bolum: 'Bölüm 3 · Afiş Gecesi', on: ['semih', 'tahsin'], lines: [
       [N, 'Afiş bir yüzdür. Bir yüz bir duvara asılınca sahibinin değil, sokağın olur.'],
       [N, 'Üsküdar. Bir arka sokak. “Doğan Matbaa · Düğün Davetiyesi, Kartvizit, Seçim.”'],
@@ -106,7 +158,7 @@ export const bolum3 = {
       [N, 'Büfeci omuz silkiyor. “Seçim tarifesi” diyor. “Yarım saat önce Cevdet abinin yeğeni beş rulo aldı. Biri kaldı. Arz talep.”'],
       [N, 'Semih cebini boşaltıyor. Bozukluklar, bir otobüs kartı, bir sakız. Sen de cebini boşaltıyorsun. Kehribar tanesi tezgâha yuvarlanıyor. Büfeci bakıyor. “Bu ne? Para mı?”'],
       [N, 'Taneyi geri alıyorsun. Parayı tamamlıyorsun. Bant elinde. Son rulo. Büfeci kulaklığını takıyor. “Deniz abla da gelirse ona fiyat daha yüksek” diyor. “O hep ödüyor.”']],
-      next: 'c2' },
+      next: 'g3ara' },
 
     c2: { set: 'iskele', mood: 'gece', on: ['deniz'], lines: [
       [N, 'Gece yarısı. İskele. Son afiş için. İskelenin panosu mahallenin en görünür yeri. Vapur bekleyen herkes bakar.'],
@@ -141,7 +193,7 @@ export const bolum3 = {
       [N, 'Semih maket bıçağını yerden almış. Gölgelerden biri düşürmüş. Sana uzatıyor. Baban sana bakıyor.']],
       ipucu: 'Yırtılan bir afiş bir afiştir. Ama cevabın, bu mahallenin seni nasıl bir aday ailesi olarak hatırlayacağını belirler.',
       choices: [
-        { t: '“Yırtmıyoruz. Yenisini asıyoruz. Bu gece.”', to: 'c3b', set: 'intikam_yok', guven: { baba: +1, oy: +1 } },
+        { t: '“Yırtmıyoruz. Yenisini asıyoruz. Bu gece.”', to: 'c3b', set: 'intikam_yok', adim: 's3_afis.intikam', guven: { baba: +1, oy: +1 } },
         { t: 'Bıçağı al. “Bir tanesi. Bakkalın camındaki.”', to: 'c3b', set: 'intikam_var', guven: { oy: -1 } }] },
 
     c3b: { set: 'kuzguncuk', mood: 'gece', on: ['tahsin', 'semih'], lines: [
@@ -168,7 +220,7 @@ export const bolum3 = {
       [N, 'Annen seni yardıma çağırıyor. Hamuru açıyorsun. Yırtılıyor. Annen gülüyor. “Proje yöneticisi” diyor. “Bir hamuru yönetemiyorsun.”'],
       [N, 'Pencereden baban görünüyor. Bahçede. Elinde yırtık afişler. Birini bir masaya koymuş, bantla yapıştırıyor. Yüzünün iki yarısını birleştiriyor. Dikkatle.'],
       [N, 'Annen pencereden bakıyor. Hamurdan elini çekmeden. “Kırk iki yıl” diyor. “Hiçbir şeyi atmaz bu adam. Yırtık bir zarfı bile.”']],
-      next: 'c3g' },
+      next: 'g3anne' },
 
     c3g: { set: 'kuzguncuk', mood: 'safak', on: ['tahsin'], lines: [
       [N, 'Bahçe. Baban bir tabureye oturmuş. Önünde masa. Masada yırtık afişler. Bant, makas, bir de büyüteç. Pul yapıştırıcısı.'],
@@ -209,7 +261,7 @@ export const bolum3 = {
       [N, 'Kuyruğun sonunda Selçuk. Başı önde. Bir gözleme istiyor. Annen bakıyor. Bir şey demiyor. Gözlemeyi uzatıyor. Selçuk alıyor. Parasını vermek istiyor. Annen almıyor. Selçuk gidiyor. Kızarmış.']],
       next: 'c4c' },
 
-    c4c: { set: 'iskele', on: ['nuran', 'tahsin'], lines: [
+    c4c: { sure: 10, set: 'iskele', on: ['nuran', 'tahsin'], lines: [
       [N, 'Saat on. Kuyruk hâlâ uzun. Bir beyaz minibüs yanaşıyor. Kapısında bir yazı: “Zabıta.”'],
       [N, 'İki memur iniyor. Biri genç, biri tombul. Tombul olan bir kâğıt okuyor. “İzinsiz tezgâh. Kaldırılması gerekiyor. Şikâyet var.”'],
       [N, 'Annen sacı çevirmeyi bırakmıyor. Bir gözleme pişiyor. Kokusu minibüsün içine kadar giriyor.'],
@@ -219,8 +271,8 @@ export const bolum3 = {
       ['tahsin', 'On sekiz yılda bir kere kapımı çalmadı. Ama zabıtanın numarasını biliyor.']],
       ipucu: 'Bir sac, bir zabıta ve bir şikâyet. Ayak direrseniz mahalle görür; çekilirseniz başka bir kapı açılır.',
       choices: [
-        { t: 'Kuyruğa dön. “Kim bu gözlemeyi kaldırsın istiyor? El kaldırsın!”', to: 'c4d', set: 'zabita_dir', guven: { oy: +1 } },
-        { t: '“Tamam memur bey. Tezgâh kalkıyor. Gözleme kapı kapı gidiyor.”', to: 'c4d', set: 'zabita_kapi', guven: { anne: +1, baba: +1 } }] },
+        { t: 'Kuyruğa dön. “Kim bu gözlemeyi kaldırsın istiyor? El kaldırsın!”', to: 'c4d', set: 'zabita_dir', adim: 's3_afis.tezgah', guven: { oy: +1 } },
+        { t: '“Tamam memur bey. Tezgâh kalkıyor. Gözleme kapı kapı gidiyor.”', to: 'c4d', set: 'zabita_kapi', varsayilan: true, guven: { anne: +1, baba: +1 } }] },
 
     c4d: { set: 'iskele', on: ['nuran', 'tahsin'], lines: [
       [N, 'Kimse el kaldırmıyor. Kuyruk susuyor. Sonra Japon turistlerden biri el kaldırıyor. Yanlış anlamış. Rehber elini indiriyor. Bütün iskele gülüyor.', 'zabita_dir'],

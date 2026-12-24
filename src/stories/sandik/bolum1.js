@@ -13,8 +13,54 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum1 = {
-  start: 'a0',
+  start: 'g1soguk',
+  gorevler: [
+    { id: 's1_donus', ad: 'Baba evine dönüş', alt: 'Kira üç katına çıktı, kolilerin Kuzguncuk yolunda. Mahalleye yeniden karış.',
+      adimlar: [{ id: 'son_tur', ad: 'Eski evde unuttuğunu bul' }, { id: 'necati', ad: 'Necati amcanın telefonunu düzelt' }, { id: 'bostan', ad: 'Bostanda bir fide dik' }], gerek: 2,
+      odul: { guven: { baba: +1 }, not: 'Baban sana daha çok güveniyor · sezon ipucu: babanın defterinde teslim edilemeyen bir zarf var.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g1soguk, balkondan ilan), eski evde son tur (g1ara), Cevdet'e süreli karar (a2),
+    // babanla kapı kapı mahalle turu (g1tahsin, uzun konuşma).
+    g1soguk: { set: 'kuzguncuk', mood: 'gece', soguk: true, lines: [
+      [N, 'Akşam. Kuzguncuk. Bir balkonda bir kepçe ve bir tencere kapağı.'],
+      [N, 'Altmış dokuz yaşında, emekli bir postacı tencere kapağına kepçeyle vuruyor. Bütün pencereler açılıyor.'],
+      [N, '“Kuzguncuk! Ben, Tahsin! Muhtar adayıyım!” Bir martı bile susuyor.'],
+      [N, 'Bu balkonun altına varmak için önce Kadıköy’deki evinin anahtarını teslim etmen gerekecek.']],
+      next: 'a0' },
+
+    g1ara: { set: 'apartman', mood: 'safak', lines: [
+      [N, 'Kapıdan çıkmadan son kez dönüp bakıyorsun. Üç yıl. Boş bir salon, bir kalorifer, bir pencere. Bir şey unuttun. Hep bir şey unutursun.']],
+      ipucu: 'Taşınırken en son prize, pervaza ve kaloriferin arkasına bakılır.',
+      oyun: { tur: 'ara', soru: 'Eski evden çıkmadan unuttuğunu bul.', gerek: 2, hak: 3,
+        noktalar: [
+          { yer: 'telefon', ad: 'Yerdeki şarj aleti', t: 'Prizde unutulmuş bir şarj aleti. Kablosu bantlı, ucu dişlenmiş. Üç yıldır bununla yaşadın. Cebine.' },
+          { yer: 'pencere', ad: 'Pervazdaki fesleğen', t: 'Annenin üç yıl önce verdiği fesleğen. Kurumuş. Ama bir dalı hâlâ yeşil. Annen bunu görecek. Göreceğini biliyorsun.' },
+          { yer: 'kalorifer', ad: 'Kaloriferin arkası', t: 'Kaloriferin arkasına düşmüş bir zarf. Babanın el yazısı: “Yeni evin hayırlı olsun.” Hiç açmamışsın. Şimdi de açmıyorsun.' },
+          { yer: 'lambader', ad: 'Lambader', bos: true, t: 'Ev sahibinin lambaderi. “Demirbaş” diye etiketlenmiş. Ampulü bile demirbaş.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının altında üç yıllık toz ve bir tane kaybolmuş küpe. Senin değil. Ferhat Bey’in sorunu.' },
+          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Pencerenin üstündeki minik ampuller. Bir yılbaşı taktın, bir daha sökmedin. Ferhat Bey bunu da depozitodan keser.' }],
+        sonucMetni: { tamam: 'Şarj aleti cebinde, fesleğen kolunun altında, babanın zarfı çantanda. Kapıyı kapatıyorsun. Üç yıl, bir tık.', eksik: 'Aşağıdan korna. Baban gelmiş. Ne unuttuysan Ferhat Bey’e kaldı.' } },
+      choices: [
+        { t: 'Eski evde unuttuklarını buldun.', to: 'a1', sonuc: 'tamam', adim: 's1_donus.son_tur' },
+        { t: 'Eski evde bir şeyler unuttun.', to: 'a1' }] },
+
+    g1tahsin: { set: 'kuzguncuk', on: ['tahsin'], tepki: [
+      { satir: 3, secenekler: [{ t: 'Hepsini mi biliyorsun?', y: 1, ifade: 'saskin', cevap: 'Hepsini. Köpeklerini bile.' }, { t: '(gül)', y: 0, ifade: 'kahkaha' }, { t: 'Abartma baba.', y: -1, cevap: 'Abartmıyorum. Eksik söylüyorum.' }] },
+      { satir: 9, secenekler: [{ t: 'Çok güzel baba.', y: 1, ifade: 'gulumse', cevap: 'Güzel değil. Postacılık.' }, { t: '(sus)', y: 0 }, { t: 'Muhtarlık başka iş.', y: -1, cevap: 'Aynı iş. Kapıyı bilmek.' }] }], lines: [
+      [N, 'Baban önde yürüyor. Her kapının önünde bir saniye duruyor. Ne zile basıyor ne kapıya dokunuyor. Sadece duruyor.'],
+      ['tahsin', 'Şu yeşil kapı. On yedi numara. Ayten Hanım. Kırk yıl oğlundan mektup bekledi. Almanya’dan. Her ay geldi.'],
+      [N, '“Her ay mı?” diyorsun. Baban başını sallıyor, bıyığının altından gülüyor.'],
+      ['tahsin', 'Her ay. Bir ay gelmedi, ben kendim yazdım. Oğlunun ağzından. Üç satır. Ayten Hanım hâlâ bilmez.'],
+      [N, '“Baba, bu suç değil mi?” diyorsun. Baban yürümeye devam ediyor.'],
+      ['tahsin', 'Postacılıkta en büyük suç kapıyı çalıp elin boş dönmektir. Gerisi teferruat.'],
+      [N, 'Bir sonraki kapı. Mavi. Önünde bir kedi uyuyor. Baban kediye eğiliyor, kedi gözünü açıp kapatıyor.'],
+      ['tahsin', 'Bu kedi otuz yaşında. Kedi otuz yaşında olmaz diyorlar. Bu oluyor. Yirmi iki numaranın kedisi. Adı Pul.'],
+      [N, '“Pul mu?” diyorsun. “Posta pulu gibi?”'],
+      ['tahsin', 'Ben koydum adını. Bir sabah zarfın üstüne yapışmış uyuyordu. Kapı kapı dolaşınca insan herkesin kedisini de bilir.'],
+      [N, 'Baban duruyor. Yokuşun başında. Aşağıda iskele, karşıda deniz, ortada otuz sekiz yıllık bir mahalle.'],
+      ['tahsin', 'Muhtar dediğin ne ki? Kapıyı bilen adam. Ben bütün kapıları bilirim. Bir de kimin hangi gün ağladığını.']],
+      next: 'a3c' },
+
     a0: { set: 'ev', mood: 'safak', bolum: 'Bölüm 1 · Kirayla Gelen Felaket', on: [], lines: [
       [N, 'Kadıköy. Sabah yedi. Kolilerin ortasındasın.'],
       [N, 'Ev sahibinin mesajı hâlâ ekranda: “Kira 45 bin. Olmuyorsa çıkış 1 Nisan. İyi günler. 🌷”'],
@@ -50,7 +96,7 @@ export const bolum1 = {
       [N, 'Telefonun titriyor. Apartman grubu. Yönetici yazmış: “Üçüncü kattaki kiracımız bugün ayrılıyor. Aidat borcu yoktur. Teşekkürler.”'],
       [N, 'Altına biri yazıyor: “Yeni kiracı kim? Köpeği var mı?” Kimse sana iyi yolculuklar demiyor. Üç yılın grup karşılığı bu.'],
       [N, 'Kapıyı itiyorsun. Elinde sardunya, cebinde adın. Dışarıda korna. Dördüncü kez. Bu sefer melodili.']],
-      next: 'a1' },
+      next: 'g1ara' },
 
     a1: { set: 'sokak', mood: 'safak', on: ['tahsin', 'nuran'], lines: [
       [N, 'Kaldırımda eski, mavi bir kamyonet. Kasasında bir kanepe, bağlı. Kanepenin üstünde annen. Oturmuş. Termostan çay içiyor.'],
@@ -98,7 +144,7 @@ export const bolum1 = {
       [N, 'Anadolu yakası. Beylerbeyi. Çengelköy tabelası. Sonra küçük, ahşap bir tabela: “Kuzguncuk.” Kalbin bir şey yapıyor. Otuz bir yaşında, kolilerle, eve dönüyorsun.']],
       next: 'a2' },
 
-    a2: { set: 'kuzguncuk', on: ['cevdet', 'hayriye'], lines: [
+    a2: { sure: 8, set: 'kuzguncuk', on: ['cevdet', 'hayriye'], lines: [
       [N, 'Kuzguncuk. Ahşap evler, mor salkım, bir cami bir kilise yan yana. Çocukluğun.'],
       [N, 'Kamyonet sokağa giremiyor. Dar. Koliler kaldırımda. Bütün mahalle pencerede.'],
       [N, 'Köşede bakkal. “Cevdet Market · 1989.” Kapıda Muhtar Cevdet. On sekiz yıldır muhtar. Elinde kehribar tespih.'],
@@ -109,7 +155,7 @@ export const bolum1 = {
       ipucu: 'Muhtar Cevdet bu mahallenin on sekiz yıllık anahtarı. İlk selamın ileride kapıyı kimin açacağını belirleyebilir.',
       choices: [
         { t: 'Cevdet’in elini sık. “Muhtarım, yine size emanetiz.”', to: 'a2b', set: 'cevdet_selam', guven: { oy: +1 } },
-        { t: 'Başınla selam ver, kolileri taşımaya devam et.', to: 'a2b', set: 'cevdet_mesafe', guven: { baba: +1 } }] },
+        { t: 'Başınla selam ver, kolileri taşımaya devam et.', to: 'a2b', set: 'cevdet_mesafe', varsayilan: true, guven: { baba: +1 } }] },
 
     a2b: { set: 'kuzguncuk', on: ['cevdet', 'tahsin'], lines: [
       [N, 'Cevdet elini sıkıyor. İki eliyle. Bir seçim tokalaşması. “Ne lazımsa” diyor. “Bakkal da benim, muhtarlık da.”', 'cevdet_selam'],
@@ -185,7 +231,7 @@ export const bolum1 = {
       [N, 'Bakkalın önünden geçiyorsunuz. Cevdet içeride, tezgâhta. Önünde kalın bir defter: “Veresiye.” Bir kadın bir şey alıyor. Cevdet deftere bir şey yazıyor. Kadın gülümsüyor. Cevdet gülümsüyor. Baban bakıyor.'],
       [N, 'Baban yürürken bir kapının önünde duruyor. Yerde bir reklam broşürü. Eğilip alıyor. Katlıyor. Kapının aralığına itiyor. Teslim edildi.'],
       [N, '“Alışkanlık” diyor. Sonra sana bakıyor. “Gülme. Otuz sekiz yıl kolay bırakılmıyor.”']],
-      next: 'a3c' },
+      next: 'g1tahsin' },
 
     a3c: { set: 'iskele', on: ['tahsin'], lines: [
       [N, 'İskele. Baban bir simit alıyor. Yarısını martılara. Otuz sekiz yıl, her sabah.'],
@@ -226,7 +272,7 @@ export const bolum1 = {
       ['tahsin', 'Yapar o. Bilgisayar okudu. Dört yıl. Ben ödedim.']],
       ipucu: 'Kahvehane bakıyor. Küçük bir iyilik bu mahallede büyük bir laf olur; küçük bir ret de öyle.',
       choices: [
-        { t: 'Telefonu al. Yazıları büyüt, rehberi düzelt, çay söyle.', to: 'a4d', set: 'telefon_tamir', guven: { oy: +1, baba: +1 } },
+        { t: 'Telefonu al. Yazıları büyüt, rehberi düzelt, çay söyle.', to: 'a4d', set: 'telefon_tamir', adim: 's1_donus.necati', guven: { oy: +1, baba: +1 } },
         { t: '“Amca, ben proje yöneticisiyim. Tamirci değilim.”', to: 'a4d', set: 'telefon_ret', guven: { oy: -1 } }] },
 
     a4d: { set: 'kafe', on: ['tahsin', 'semih'], lines: [
@@ -274,7 +320,7 @@ export const bolum1 = {
       [N, 'Oğuz bir fideyi uzatıyor. Toprağı dökülüyor. Tel örgünün deliğinden.']],
       ipucu: 'Bostan bu mahallenin kalbi ve şimdilik kimsenin değil. Oğuz’la nasıl tanıştığın, ileride kimin yanında toprağa çökeceğini belirler.',
       choices: [
-        { t: 'Deliğin içinden geç. Fideyi al, dik.', to: 'a5b', set: 'oguz_yardim', guven: { oguz: +2 } },
+        { t: 'Deliğin içinden geç. Fideyi al, dik.', to: 'a5b', set: 'oguz_yardim', adim: 's1_donus.bostan', guven: { oguz: +2 } },
         { t: '“Yasakmış ama. Başın derde girecek.”', to: 'a5b', set: 'oguz_laf', guven: { oguz: -1 } }] },
 
     a5b: { set: 'bahce', on: ['oguz'], lines: [
