@@ -20,8 +20,37 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum1 = {
-  start: 'a0',
+  start: 'g1soguk',
+  gorevler: [
+    { id: 'd1_kurul', ad: 'Kat malikleri kurulu', alt: 'Yedi daire, bir müteahhit, bir protokol. Bu akşam binanın kaderi bir sehpanın üstünde.',
+      adimlar: [{ id: 'grup', ad: 'Grupta sesini çıkar' }, { id: 'salon', ad: 'Toplantıdan önce salonu kolaçan et' }, { id: 'kontrat', ad: 'Sözleşmeyi sor' }, { id: 'bostan', ad: 'Hayriye Teyze’nin hikâyesini dinle' }], gerek: 3,
+      odul: { guven: { komsu: +1 }, not: 'Komşular sana daha çok güveniyor · sezon ipucu: karşıdaki iskeletin pankartında bir teslim tarihi var. Çoktan geçmiş.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g1soguk, konteynerin arkası), toplantıdan önce salon (g1ara), gece yarısı
+    // konuşmasına süreli karar (a8).
+    g1soguk: { set: 'sokak', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece yarısı. Feriköy. Bir çöp konteynerinin arkasında çömelmiş biri. Kalbi çöp kokusundan hızlı atıyor.'],
+      [N, 'Sokak lambasının altında iki adam. Biri takım elbiseli, öbürü önlüklü. Takım elbiseli olanın sesi kibar, cümleleri değil.'],
+      [N, '“Yaşlı kadın imzalamazsa” diyor, “başka yolları var.” Önlüklü olan bir şey demiyor. Elleri unlu.'],
+      [N, 'Bu konteynerin arkasına varmak için önce sabah yedi kırkta bir WhatsApp grubunun büyük harflerine uyanman gerekecek.']],
+      next: 'a0' },
+
+    g1ara: { set: 'apartman', lines: [
+      [N, 'Toplantıya yarım saat var. Necati Bey’in salonu. Sandalyeler dizili, sehpada baklava, kimse henüz gelmedi. Bina da seninle bekliyor.']],
+      ipucu: 'Bir müteahhit önce broşür bırakır. Bir yönetici önce telefonunu şarja takar. Karşı bina da susmaz.',
+      oyun: { tur: 'ara', soru: 'Toplantıdan önce salonu kolaçan et.', gerek: 2, hak: 3,
+        noktalar: [
+          { yer: 'kalorifer', ad: 'Kaloriferin üstü', t: 'Peteğin üstünde parlak bir broşür: “Hayalinizdeki ev, otuz ayda.” Altında küçük harfle bir yıldız. Yıldızın açıklaması yok.' },
+          { yer: 'pencere', ad: 'Pencere', t: 'Karşıda dokuz katlı iskelet, tepesinde vinç Horoz. Pankart solmuş: “Teslim: 2023.” Takvim 2026 diyor.' },
+          { yer: 'telefon', ad: 'Yerdeki telefon', t: 'Necati Bey’in telefonu şarjda. Ekranda yarım bir bildirim: “Tuncay Bey: Dükkân meselesini toplantıda açmayalım.”' },
+          { yer: 'lambader', ad: 'Lambader', bos: true, t: 'Lambaderin ampulü titriyor. Necati Bey bütçede “aydınlatma” diye bir kalem açmış. Ampul hâlâ aynı.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda bir kurabiye kırıntısı yolu. Gülşen’in kedisi geçmiş. Gülşen’in kedisi yok aslında. Kimin kedisi?' },
+          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Pencerede yılbaşından kalma ampuller. Necati Bey “binaya neşe” demişti. Bina neşeli değil.' }],
+        sonucMetni: { tamam: 'Bir yıldız, bir tarih, bir bildirim. Kapı çalıyor. İlk gelen Tuncay Bey, elinde bir kutu baklava daha.', eksik: 'Kapı çalıyor. Kolaçan bitti. Baklava sayısı arttı.' } },
+      choices: [
+        { t: 'Toplantıdan önce salonu kolaçan ettin.', to: 'a5', sonuc: 'tamam', adim: 'd1_kurul.salon' },
+        { t: 'Salonda baklavaya baktın.', to: 'a5' }] },
+
     a0: { tel: { ad: 'Nilüfer Apt. Kat Malikleri', tur: 'grup' }, set: 'ev', bolum: 'Bölüm 1 · Kat Malikleri Kurulu', on: [], lines: [
       [N, 'Sabah 07.40. Telefon yastığın altında titriyor, susmuyor, bir daha titriyor.'],
       [N, 'Gece dörde kadar altyazı çevirdin. Kore dizisi, on altı bölüm, herkes ağlıyor. Sen de ağlıyorsun ama yorgunluktan.'],
@@ -42,7 +71,7 @@ export const bolum1 = {
       [N, 'Grup yine titriyor. Herkes senin ne diyeceğini bekliyor gibi. Belki beklemiyor. Ama başparmağın klavyenin üstünde.']],
       ipucu: 'Bu grupta ilk mesaj, akşamki toplantıda kimin yanına oturacağını belirler.',
       choices: [
-        { t: 'Gruba yaz: “Kimse kimsenin yerine imza vermiş sayılmaz. Akşam geliyorum.”', to: 'a1', set: 'grup_isyan', guven: { komsu: 1 }, toast: 'Gülşen bir alkış emojisi attı. Necati Bey yazıyor…' },
+        { t: 'Gruba yaz: “Kimse kimsenin yerine imza vermiş sayılmaz. Akşam geliyorum.”', to: 'a1', set: 'grup_isyan', adim: 'd1_kurul.grup', guven: { komsu: 1 }, toast: 'Gülşen bir alkış emojisi attı. Necati Bey yazıyor…' },
         { t: 'Necati Bey’in mesajına başparmak bırak, çık', to: 'a1', set: 'grup_begen', toast: 'Necati Bey: “Teşekkürler 5 numara.”' },
         { t: 'Grubu bir haftalığına sessize al, uyumaya çalış', to: 'a1', set: 'grup_sessiz', guven: { komsu: -1 }, toast: 'Sessizlik. Yirmi dakikalığına.' }] },
 
@@ -175,7 +204,7 @@ export const bolum1 = {
       [N, 'Haldun “Ne demek o teyze?” diye soruyor. Hayriye Teyze cevap vermiyor; Muhtar’ın kulağının arkasını kaşıyor. Muhtar cevap veriyor: bir esneme.'],
       [N, 'Necati Bey defterine bir şey yazıyor. Ters açıdan okuyorsun: “3 numara — kararsız.” Sonra altını çiziyor. İki kere.'],
       ['tuncay', 'Sorusu olan? Soru sormak bedava. Benim de bedava bir cevabım var her soruya.']],
-      next: 'a5' },
+      next: 'g1ara' },
 
     a5: { set: 'apartman', mood: 'apartman', on: ['necati', 'tuncay', 'gulsen', 'haldun', 'hayriye'], lines: [
       [N, 'Gülşen dirseğiyle dürtüyor. Haldun ikinci baklavayı alıyor ve Gülşen’in bakışı altında geri koyuyor.'],
@@ -189,7 +218,7 @@ export const bolum1 = {
       [N, 'Tuncay Bey sana dönüyor. Gözleri sıcak, sesi sıcak. Ama cebindeki telefon iki kez titriyor ve ikisinde de bakmadan kapatıyor. Sıcaklık bir saniyeliğine soğuyor.']],
       ipucu: 'Sözleşme kâğıtta, kira cebinde, kayıt telefonda. Hangisini istersen, ertesi gün o kapıyı açar.',
       choices: [
-        { t: '“Sözleşme taslağını görebilir miyiz? Herkese bir kopya.”', to: 'a6', set: 'soru_kontrat', toast: 'Tuncay Bey’in gülümsemesi bir saniye gecikti.' },
+        { t: '“Sözleşme taslağını görebilir miyiz? Herkese bir kopya.”', to: 'a6', set: 'soru_kontrat', adim: 'd1_kurul.kontrat', toast: 'Tuncay Bey’in gülümsemesi bir saniye gecikti.' },
         { t: '“On sekiz ay kira yardımı. İnşaat otuz ay. Arada on iki ay nerede oturuyoruz?”', to: 'a6', set: 'soru_kira', guven: { komsu: 1 }, toast: 'Gülşen masaya vurdu: “İşte!”' },
         { t: 'Bir şey sorma; telefonu dizine koy, toplantıyı kaydet', to: 'a6', set: 'video_cek', toast: 'Kırmızı nokta yanıyor. Kimse fark etmedi.' }] },
 
@@ -255,11 +284,11 @@ export const bolum1 = {
       [N, 'İki kez “bana ne” diyor. Hayriye Teyze bir şeyi iki kez söylüyorsa, aslında ona çok şey.']],
       ipucu: 'Teyze bu bahçede her şeyi anlatmaz, ama sorulanı da geri çevirmez. Hangi soruyu sorduğun, onun kime güveneceğini değiştirir.',
       choices: [
-        { t: '“Bostan ne oldu teyze? Bina nasıl dikildi buraya?”', to: 'a8', set: 'bostan_sor', guven: { komsu: 1 }, toast: 'Teyze dut ağacının gövdesine elini koydu.' },
+        { t: '“Bostan ne oldu teyze? Bina nasıl dikildi buraya?”', to: 'a8', set: 'bostan_sor', adim: 'd1_kurul.bostan', guven: { komsu: 1 }, toast: 'Teyze dut ağacının gövdesine elini koydu.' },
         { t: '“Sen imza verecek misin teyze? Senin oyun ne?”', to: 'a8', set: 'hayriye_oy_sor', toast: 'Teyze güldü. “Oyum mu? Oylarım desene.”' },
         { t: 'Bir şey sorma; Muhtar’ı kucağına al, sessizce otur', to: 'a8', set: 'muhtar_tut', guven: { komsu: 1 }, toast: 'Muhtar ilk kez birinin kucağında uyudu.' }] },
 
-    a8: { set: 'sokak', mood: 'gece', on: ['baran', 'tuncay'], lines: [
+    a8: { sure: 10, set: 'sokak', mood: 'gece', on: ['baran', 'tuncay'], lines: [
       ['hayriye', 'Bostanı babam bir kalfaya verdi. Kat karşılığı. Üç daire söz verdi, iki verdi. Gerisini sorma, yüreğim kalkar.', 'bostan_sor'],
       ['hayriye', 'O kalfanın adı Cevat’tı. Kel kafalı, altın dişli. Babama her gün baklava getirirdi. Sonra baklavalar bitti, daireler de eksik kaldı.', 'bostan_sor'],
       [N, 'Teyze bunu söylerken domates yaprağını parmaklarının arasında eziyor. Bahçeye domates kokusu yayılıyor. 1971 kokusu.', 'bostan_sor'],
@@ -287,7 +316,7 @@ export const bolum1 = {
       choices: [
         { t: 'Çöp konteynerinin arkasına geç, sonuna kadar dinle', to: 'a9', set: 'dinle_gizli', toast: 'Bir kelime duydun. Sadece bir kelime.' },
         { t: 'Ortaya çık: “Hayırdır, gece yarısı toplantı mı?”', to: 'a9', set: 'araya_gir', guven: { baran: 1 }, toast: 'Tuncay Bey arabasına binerken sana el salladı.' },
-        { t: 'Çöpü bırak, hiçbir şey görmemiş gibi eve dön', to: 'a9', set: 'eve_don', guven: { baran: -1 }, toast: 'Merdivende ayak seslerin. Arkandan bir bakış.' }] },
+        { t: 'Çöpü bırak, hiçbir şey görmemiş gibi eve dön', to: 'a9', set: 'eve_don', varsayilan: true, guven: { baran: -1 }, toast: 'Merdivende ayak seslerin. Arkandan bir bakış.' }] },
 
     a9: { set: 'apartman', mood: 'gece', son: true, on: ['baran?araya_gir'], lines: [
       [N, 'Konteynerin arkasında çömeliyorsun. Çöp kokusu, kalp atışı. Tuncay Bey arabaya binerken son bir laf ediyor.', 'dinle_gizli'],

@@ -248,3 +248,13 @@ Her bölüm 4.000-4.100 kelime, 9-10 karar, 4 mekân; 2-10. bölümlerde önceki
 - Seslendirme: anlatıcı satırlarından "Apt.", "Av." kısaltmaları ve parantezli grup adları çıkarıldı (gizli grup "Gerçek Nilüfer").
 - Hukuki çerçeve abartısız: riskli yapıda üçte iki kuralı, imza vermeyenin payının süreç sonunda açık artırması, brüt/net farkı, ruhsattan başlayan
   süre, cayma bedeli, teminat mektubu, mirasın kişisel mal sayılması, kardeşler arası vadeli hisse satışı.
+
+## Görevler ve mini oyunlar (1-3. bölüm eki)
+Kanonu değiştirmez; deliller verilmez, sezdirilir. Uzun karşılıklı konuşmalar zaten var olan düğümlerde (yeni konuşma eklenmedi).
+- 1: soğuk açılış (konteynerin arkası, “yaşlı kadın imzalamazsa”). Görev `d1_kurul` (grup / salon / kontrat / bostan, 3’ü yeter).
+  g1ara toplantıdan önce salon (broşürde açıklamasız yıldız, karşıdaki iskeletin “Teslim: 2023” pankartı, Necati’nin telefonunda
+  “dükkân meselesini açmayalım”). a8 süreli (varsayılan eve dön = eve_don).
+- 2: soğuk açılış (VR gözlüğü, nemli duvar). Görev `d2_numune` (abla / olcu / ozet). g2abla Tülay madde madde (Hakan ölçecek),
+  g2kanit özette “otuz ayda teslim” (neyin otuz ayı? ruhsat delili sonra gelir).
+- 3: soğuk açılış (dört dakikalık mesaj, yedi kişi dinledi). Görev `d3_mesaj` (kafe / necati / haldun). c1 süreli (varsayılan poşeti
+  al = baran_kapi). g3ara Necati’nin kafesi (taburede “PROTOKOL. Zemin kat dükkân”, Tuncay’ın kartviziti, “hesabı Tuncay Bey’e”).

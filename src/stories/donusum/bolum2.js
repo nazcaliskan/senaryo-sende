@@ -24,8 +24,59 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum2 = {
-  start: 'b0',
+  start: 'g2soguk',
+  onceki: [
+    ['Nilüfer Apartmanı’na “riskli yapı” yazısı asıldı. Altına biri kurşun kalemle yazdı: “Biz de riskliyiz.”'],
+    ['Grupta Necati Bey’e karşı çıktın: “Kimse kimsenin yerine imza vermez.”', 'grup_isyan'],
+    ['Toplantıda sözleşme taslağını istedin.', 'soru_kontrat'],
+    ['Hayriye Teyze bostanın ve 1971’in hikâyesini anlattı.', 'bostan_sor'],
+    ['Gece konteynerin arkasından Tuncay Bey’i dinledin: “Yaşlı kadın imzalamazsa başka yolları var.”', 'dinle_gizli']],
+  gorevler: [
+    { id: 'd2_numune', ad: 'Numune daire', alt: 'Hayalinizdeki ev altı numarada sergileniyor. Duvarlara, rakamlara, ablanın sesine dikkat et.',
+      adimlar: [{ id: 'abla', ad: 'Ablanın planını öğren' }, { id: 'olcu', ad: 'Dairenin gerçek ölçüsünü yaz' }, { id: 'ozet', ad: 'Özette eksik olanı ablana göster' }], gerek: 2,
+      odul: { guven: { tulay: +1 }, not: 'Tülay sana daha çok güveniyor · sezon ipucu: otuz ay, neyin otuz ayı? Yazmıyor.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g2soguk, VR gözlüğü), Tülay'la yazışma (g2abla, sohbet), özette eksik olan
+    // (g2kanit).
+    g2soguk: { set: 'ev', soguk: true, lines: [
+      [N, 'Bir VR gözlüğünün içi. Bembeyaz bir mutfak, ada tezgâh, pencereden Boğaz.'],
+      [N, 'Pencereye yürüyorsun. Boğaz bir duvar kâğıdı. Elini uzatıyorsun, parmakların gerçek bir duvara değiyor. Duvar nemli.'],
+      [N, 'Gözlüğün dışında biri gülüyor: “Su geçirmez” diyor. Bir kedi bir numuneyi deviriyor.'],
+      [N, 'Bu gözlüğü takmak için önce sabah yedide merdivenden inen bir valizin sesini duyman gerekecek.']],
+      next: 'b0' },
+
+    g2abla: { set: 'ev', lines: [
+      [N, 'Telefonun titriyor. Ablan Tülay. Uçuş arası, bir havalimanı kafesinden. Mesajları hep madde madde, hep acele.']],
+      ipucu: 'Ablan plan yapar ama planın bir yerinde Hakan vardır. O yeri bul.',
+      oyun: { tur: 'sohbet', kim: 'tulay', soru: 'Ablan Tülay madde madde yazıyor.', akis: [
+        ['tulay', '1. Hakan bugün geliyor. Dairenin ölçüsünü alacak.'],
+        ['tulay', '2. Kapıyı kapatma. 3. Annemin odasına girmesine izin ver. Hepsi ölçülecek.'],
+        { secenek: [
+          { t: 'Annemin odası ölçülmez abla.', y: 0, cevap: [['tulay', 'Ölçülür. Metrekare duygusal değildir.'], ['tulay', 'Pardon. Biraz duygusal.']] },
+          { t: 'Tamam. Ben de yanında olurum, her rakamı yazarım.', y: 1, cevap: [['tulay', 'Aferin. Rakam yaz. Hakan bazen yuvarlar.']] },
+          { t: 'Hakan neden ölçüyor? Daire bizim.', y: -1, cevap: [['tulay', 'Yarısı benim. Yarısını da Hakan’la konuşuyorum.']] }] },
+        ['tulay', '4. Tuncay Bey’in ofisine öğleden sonra gideceğiz. Özet hazırmış.'],
+        { secenek: [
+          { t: 'Özet değil, tam metin isteyelim.', y: 1, cevap: [['tulay', 'İsteriz. Ama önce özeti okuyalım. Uçaktayım, vaktim yok.']] },
+          { t: 'Senin borcun var mı abla?', y: 0, cevap: [['tulay', 'Uçağa biniyorum.'], ['tulay', 'Sonra konuşuruz.']] },
+          { t: 'Sen ne dersen.', y: -1, cevap: [['tulay', 'Sağ ol. Biri de bana “sen ne dersen” desin istiyordum.']] }] }],
+        sonucMetni: { iyi: 'Ablan bir uçak emojisi gönderiyor. Sonra bir kalp. Kalbi ilk defa görüyorsun.', orta: 'Ablan “görüldü” bıraktı. Uçuş moduna geçmiş olmalı.', kotu: 'Ablan yazmayı bıraktı. Madde beş hiç gelmedi.' } },
+      choices: [
+        { t: 'Ablanın planını öğrendin.', to: 'b1', sonuc: 'iyi', adim: 'd2_numune.abla' },
+        { t: 'Ablanla yazıştın.', to: 'b1' }] },
+
+    g2kanit: { set: 'ofis', on: ['tulay'], lines: [
+      ['tulay', 'Yeşil tikler. Hepsi tamam görünüyor. Sen bir şey gördün mü? Göster bana. Ben görmüyorum, ya da görmek istemiyorum.']],
+      ipucu: 'Bir sözleşmede en tehlikeli şey yazan değil, yazmayandır. Süre neyle başlıyor?',
+      oyun: { tur: 'kanit', kim: 'tulay', soru: 'Özette eksik olanı ablana göster.', esyalar: [
+        { id: 'sure', ad: '“Otuz ayda teslim”', t: 'Özetin üçüncü satırı. Otuz ay. Ama neyin otuz ayı? Yıkımın mı, temelin mi, bir başka şeyin mi?', sonuc: 'dogru', tepki: 'Ablan satırı iki kere okuyor. “Otuz ay… nereden başlıyor?” Kimse söylemedi. Kâğıt da söylemiyor.' },
+        { id: 'tik', ad: 'Yeşil tikler', t: 'Her maddenin yanında bir yeşil tik. On iki tik.', sonuc: 'yanlis', tepki: 'Ablan tikleri sayıyor. “On iki” diyor. “Hepsi yeşil. Bu iyi bir şey değil mi?” Değil.' },
+        { id: 'vr', ad: 'VR gözlüğü', t: 'Hâlâ çantanda. Bembeyaz mutfak içinde.', sonuc: 'komik', tepki: 'Ablan gözlüğü takıyor. Bir süre Boğaz’a bakıyor. Sonra çıkarıyor. “Güzel” diyor. “Keşke gerçek olsa.”' }],
+        sonucMetni: { dogru: 'Ablan özeti katlıyor, çantasına değil cebine koyuyor. Yakınında tutmak istiyor.', yanlis: 'Ablan rahatlıyor. Sen rahatlamıyorsun.', komik: 'Ablan gözlüğü geri veriyor. Bir an hayal kurdu. Sonra uyandı.' } },
+      choices: [
+        { t: 'Özette eksik olanı ablana gösterdin.', to: 'b7', sonuc: 'dogru', adim: 'd2_numune.ozet', guven: { tulay: +1 } },
+        { t: 'Özetin yeşil tiklerine kandın.', to: 'b7' }] },
+
     b0: { set: 'apartman', mood: 'apartman', bolum: 'Bölüm 2 · Numune Daire', on: ['gulsen', 'baran'], lines: [
       [N, 'Sabah yedi. Merdivenden tekerlek sesi geliyor. Tak, tak, tak. Biri valizi basamak basamak indiriyor.'],
       [N, 'Sen daha yatmadın bile. Dördüncü bölümün altyazısı yarım, kahve soğuk, gözler kum. Ama bu sesi duyunca uyku diye bir şey kalmıyor.'],
@@ -50,9 +101,9 @@ export const bolum2 = {
       [N, 'Valizin tekerleği üçüncü basamağın oyuğuna takılıyor. Necati’nin bütçesi. Valiz yana yatıyor, fön makinesi basamaklardan zıplayarak iniyor.']],
       ipucu: 'Gülşen merdivenin ortasında takılı kaldı. Onu nereye götürdüğün, bu binanın kavgasında hangi kapının açılacağını belirler.',
       choices: [
-        { t: '“Bahçelievler’e gitme. Benim kanepem var. Birkaç gün kal.”', to: 'b1', set: 'gulsen_misafir', guven: { komsu: 1 }, toast: 'Gülşen fön makinesini yerden aldı ve yukarı yöneldi.' },
-        { t: '“Hayriye Teyze’nin evi büyük. Muhtar da sever seni.”', to: 'b1', set: 'gulsen_hayriye', toast: 'Hayriye Teyze kapısını zaten aralamıştı.' },
-        { t: 'Valizi bırak, Haldun’un kapısını çal', to: 'b1', set: 'haldun_konus', guven: { komsu: 1 }, toast: 'Kapı ikinci çalışta açıldı. Haldun’un gözleri kıpkırmızı.' }] },
+        { t: '“Bahçelievler’e gitme. Benim kanepem var. Birkaç gün kal.”', to: 'g2abla', set: 'gulsen_misafir', guven: { komsu: 1 }, toast: 'Gülşen fön makinesini yerden aldı ve yukarı yöneldi.' },
+        { t: '“Hayriye Teyze’nin evi büyük. Muhtar da sever seni.”', to: 'g2abla', set: 'gulsen_hayriye', toast: 'Hayriye Teyze kapısını zaten aralamıştı.' },
+        { t: 'Valizi bırak, Haldun’un kapısını çal', to: 'g2abla', set: 'haldun_konus', guven: { komsu: 1 }, toast: 'Kapı ikinci çalışta açıldı. Haldun’un gözleri kıpkırmızı.' }] },
 
     b1: { set: 'ev', mood: 'ev', on: ['tulay', 'hakan', 'gulsen?gulsen_misafir'], lines: [
       [N, 'Gülşen kanepene yerleşiyor. Valiz salonun ortasında, fön makinesi annenin dikiş makinesinin üstünde. Singer bu manzaraya alışık değil.', 'gulsen_misafir'],
@@ -81,7 +132,7 @@ export const bolum2 = {
       [N, 'Hakan yatak odasına yürüyor. Annenin yatak odası. On dört aydır kapısı kapalı. Elini kapı koluna atıyor.']],
       ipucu: 'Hakan evi rakamla ölçüyor, ablan susarak. Hakan’a ne yaptığın, ablanın bu evdeki sesini değiştirir.',
       choices: [
-        { t: 'Ölçsün; sen de yanında dur, her rakamı not et', to: 'b2', set: 'hakan_olc', toast: 'Bip. Yatak odası üç kırk beşe dört yirmi.' },
+        { t: 'Ölçsün; sen de yanında dur, her rakamı not et', to: 'b2', set: 'hakan_olc', adim: 'd2_numune.olcu', toast: 'Bip. Yatak odası üç kırk beşe dört yirmi.' },
         { t: '“O oda ölçülmüyor.” Kapının önüne geç', to: 'b2', set: 'hakan_dur', guven: { tulay: 1 }, toast: 'Ablan, Hakan’ın kolunu tuttu.' },
         { t: '“Çay koyayım, yorgunsunuz.” Konuyu mutfağa çek', to: 'b2', set: 'hakan_cay', toast: 'Hakan lazeri cebine koydu. Şimdilik.' }] },
 
@@ -202,9 +253,9 @@ export const bolum2 = {
       [N, 'Video kaydını hatırlıyorsun. Toplantıda Tuncay Bey’in her vaadi telefonunda. Bu dosya o vaatlerin kâğıttaki hâli. İkisini yan yana koymak lazım.', 'video_cek']],
       ipucu: 'Özet renkli, tam metin küçük puntolu. Hangisini cebine koyduğun, hile varsa onu ne zaman bulacağını belirler.',
       choices: [
-        { t: 'Özeti al, teşekkür et; tam metni imza günü okursun', to: 'b7', set: 'ozet_al', toast: 'Yeşil tikler cebinde.' },
-        { t: 'Tuncay Bey dönünce ısrar et: “Tam metnin kopyası. Bugün.”', to: 'b7', set: 'tam_iste', guven: { tulay: 1 }, toast: 'Tuncay Bey: “Avukatlar bitirince maille.” Bir tarih vermedi.' },
-        { t: 'Kimse bakmazken yedinci maddenin fotoğrafını çek', to: 'b7', set: 'madde_foto', toast: 'Çek. Sayfa biraz bulanık. Ama okunuyor.' }] },
+        { t: 'Özeti al, teşekkür et; tam metni imza günü okursun', to: 'g2kanit', set: 'ozet_al', toast: 'Yeşil tikler cebinde.' },
+        { t: 'Tuncay Bey dönünce ısrar et: “Tam metnin kopyası. Bugün.”', to: 'g2kanit', set: 'tam_iste', guven: { tulay: 1 }, toast: 'Tuncay Bey: “Avukatlar bitirince maille.” Bir tarih vermedi.' },
+        { t: 'Kimse bakmazken yedinci maddenin fotoğrafını çek', to: 'g2kanit', set: 'madde_foto', toast: 'Çek. Sayfa biraz bulanık. Ama okunuyor.' }] },
 
     b7: { set: 'kafe', mood: 'kafe', on: ['tulay'], lines: [
       [N, 'Özet cebinde. Yeşil tikler. Bir sözleşmenin bütün hayatı yeşil tike sığar mı? Sığmaz. Ama cebe sığıyor.', 'ozet_al'],

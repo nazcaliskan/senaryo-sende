@@ -23,8 +23,44 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum3 = {
-  start: 'c0',
+  start: 'g3soguk',
+  onceki: [
+    ['Numune dairede VR gözlüğüyle Boğaz’a baktın. Duvar nemliydi.', 'vr_dene'],
+    ['Hakan dairenin ölçüsünü aldı. Sen her rakamı yazdın.', 'hakan_olc'],
+    ['Tuncay Bey’in ofisinde sözleşmenin yalnızca özetini aldın.', 'ozet_al'],
+    ['Tuncay Bey’den tam metni istedin.', 'tam_iste'],
+    ['Yedinci maddenin fotoğrafını gizlice çektin.', 'madde_foto'],
+    ['Gece gruba dört dakikalık bir sesli mesaj düştü.']],
+  gorevler: [
+    { id: 'd3_mesaj', ad: 'Dört dakika', alt: 'Bir sesli mesaj bütün binayı uyandırdı. Kimin neyi bildiğini, kimin neyi sakladığını bul.',
+      adimlar: [{ id: 'kafe', ad: 'Necati Bey’den önce kafeye var' }, { id: 'necati', ad: 'Necati Bey’den bir söz al' }, { id: 'haldun', ad: 'Haldun’u sonuna kadar dinle' }], gerek: 2,
+      odul: { guven: { komsu: +1 }, not: 'Komşular sana daha çok güveniyor · sezon ipucu: yönetici dükkânı için ayrı bir kâğıt imzalamış.' } }],
   nodes: {
+    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g3soguk, kulaklıkta sesli mesaj), Baran kapıdayken süreli karar (c1),
+    // Necati Bey'den önce kafe (g3ara).
+    g3soguk: { set: 'ev', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece iki yirmi. Bir kulaklık. Dört dakikalık bir sesli mesaj. Arkada bir televizyon, bir çay kaşığı, bir öksürük.'],
+      [N, 'Sesler tanıdık. Biri “imzalar” diyor, biri “dükkân” diyor, biri gülüyor. Gülen sesi en iyi sen tanıyorsun.'],
+      [N, 'Mesaj bitiyor. Ekranda bir yazı: “Nilüfer Apt. Kat Malikleri, 7 kişi dinledi.” Yedi. Bütün bina.'],
+      [N, 'Bu kulaklığı çıkarmak için önce sabah altıda bir kapıyı çalıp çalmayacağına karar vermen gerekecek.']],
+      next: 'c0' },
+
+    g3ara: { set: 'kafe', lines: [
+      [N, 'Necati Bey’den on dakika önce kafeye varıyorsun. Pencere kenarında onun her zamanki masası. Masada henüz kimse yok ama birinin dosyası var.']],
+      ipucu: 'Bir yönetici dosyasını taburede unutur. Bir müteahhit kartvizitini rafta bırakır. Gerisi kahve.',
+      oyun: { tur: 'ara', soru: 'Necati Bey gelmeden kafeye bak.', gerek: 2, hak: 3,
+        noktalar: [
+          { yer: 'tabure', ad: 'Bar taburesi', t: 'Taburede bir dosya, köşesi açık. İlk sayfada büyük harfle: “PROTOKOL. Zemin kat dükkân.” Gerisi kapalı.' },
+          { yer: 'raf', ad: 'Kavanoz rafı', t: 'Kavanozların arasında bir kartvizit: “Tuncer Yapı. Tuncay Bey.” Arkasında kurşun kalemle: “Necati’ye, dükkân için teşekkürler.”' },
+          { yer: 'menu', ad: 'Menü tahtası', t: 'Menünün altında tebeşirle bir not: “Necati Bey’in hesabı Tuncay Bey’e.” Garson silmeyi unutmuş.' },
+          { yer: 'tablo', ad: 'Küçük tablo', bos: true, t: 'Eski Feriköy fotoğrafı. Bostan, dut ağacı, iki katlı bir ev. Nilüfer Apartmanı’ndan önce. Herkesten önce.' },
+          { yer: 'duvar', ad: 'Tuğla duvar', bos: true, t: 'Duvarda bir priz. Şarjın yüzde on iki. Ama şimdi değil.' },
+          { yer: 'tezgah', ad: 'Tezgâhın altı', bos: true, t: 'Tezgâhın altında bir kedi uyuyor. Gülşen’in olmayan kedisi bu olmalı. Her yerde.' }],
+        sonucMetni: { tamam: 'Bir protokol, bir kartvizit, bir hesap. Kapı açılıyor. Necati Bey giriyor, dosyasına bakmadan sana bakıyor.', eksik: 'Necati Bey kapıda. Dosyasını alıp oturuyor. Bakacak vaktin bitti.' } },
+      choices: [
+        { t: 'Necati Bey’den önce kafeye vardın.', to: 'c3', sonuc: 'tamam', adim: 'd3_mesaj.kafe' },
+        { t: 'Kafede kahveni beklerken oyalandın.', to: 'c3' }] },
+
     c0: { tel: { ad: 'Nilüfer Apt. Kat Malikleri', tur: 'grup' }, set: 'ev', mood: 'gece', bolum: 'Bölüm 3 · Dört Dakikalık Sesli Mesaj', on: [], lines: [
       [N, 'Gece 02.20. Kulaklık hâlâ kulağında. Kayıt bitti ama kafanda dönmeye devam ediyor: beş imza, bodrumdaki dükkân, kimse bilmeyecek.'],
       [N, 'Grupta dokuz kişi var. Hepsi uyuyor. Sabah yedide Necati Bey’in “Hayırlı Sabahlar” görseli gelmeden herkes bu kaydı açacak. Ya da açmayacak.'],
@@ -46,7 +82,7 @@ export const bolum3 = {
         { t: 'Dokunma. Bina uyansın, kendi duysun', to: 'c1', set: 'kayit_birak', guven: { komsu: 1 }, toast: 'Telefonu ters çevirdin. Kayıt orada.' },
         { t: 'Kaydı telefonuna indir; sonra ne olacağına bakarsın', to: 'c1', set: 'kayit_indir', toast: 'Ses dosyası galerinde. Adı: AUD-0214.' }] },
 
-    c1: { set: 'apartman', mood: 'safak', on: ['hayriye', 'baran'], lines: [
+    c1: { sure: 10, set: 'apartman', mood: 'safak', on: ['hayriye', 'baran'], lines: [
       [N, 'Altı. Teyzenin kapısını çalıyorsun. Muhtar önce çıkıyor, sonra teyze. Telefonu ona uzatıyorsun, “Sil” diyorsun. Teyze bakıyor: “Ne kaydetmişim ben?”', 'kayit_sil'],
       [N, 'Teyzenin parmakları telefonda yavaş. “Herkesten sil.” Bir kere yanlış basıyor, “Benden sil” çıkıyor. Bir daha. Sonunda gri yazı: Bu mesaj silindi.', 'kayit_sil'],
       ['hayriye', 'Ne vardı içinde? Necati mi? Tuncay mı? Söyleme. Söyleme, ben bilirim. Bu merdiven her şeyi kaydeder zaten.', 'kayit_sil'],
@@ -67,7 +103,7 @@ export const bolum3 = {
       ipucu: 'Baran sabah altıda kapında. İçeri buyur edersen bir şey başlar; söylediğin şey ise başka bir şeyi başlatır.',
       choices: [
         { t: '“Gel, çay demli. Açmalıyı birlikte yiyelim.”', to: 'c2', set: 'baran_cay', guven: { baran: 1 }, toast: 'Baran ayakkabılarını çıkardı. Çorabının biri delik.' },
-        { t: 'Poşeti al, gülümse, kapıyı kapat', to: 'c2', set: 'baran_kapi', toast: 'Kapının arkasında bir süre ayak sesi duymadın. Sonra duydun.' },
+        { t: 'Poşeti al, gülümse, kapıyı kapat', to: 'c2', set: 'baran_kapi', varsayilan: true, toast: 'Kapının arkasında bir süre ayak sesi duymadın. Sonra duydun.' },
         { t: '“Baran, gece gruba bir kayıt düştü. Babacığın da var içinde. Yani Tuncay Bey.”', to: 'c2', set: 'baran_kayit', guven: { baran: -1 }, toast: '“Babacığın” dedin. Neden öyle dedin?' }] },
 
     c2: { tel: { ad: 'Nilüfer Apt. Kat Malikleri', tur: 'grup' }, set: 'ev', mood: 'ev', on: ['baran?baran_cay'], lines: [
@@ -93,9 +129,9 @@ export const bolum3 = {
       [N, 'Herkes seni bekliyor gibi. İlk toplantıda en çok soruyu sen sordun. Şimdi de bir şey yazmanı bekliyorlar.']],
       ipucu: 'Grup bir mahkeme gibi kuruldu. Sen hâkim olabilirsin, avukat olabilirsin ya da salonu boşaltıp yeni bir salon açabilirsin.',
       choices: [
-        { t: 'Gruba yaz: “Necati Abi, bugün akşam herkesin önünde açıklama bekliyoruz.”', to: 'c3', set: 'grup_hesap', guven: { komsu: 1 }, toast: 'Gülşen: “İŞTE BU.” Haldun: “+1.”' },
-        { t: 'Gruba yaz: “Kimse kimseyi asmasın. Önce Necati Abi’yi dinleyelim.”', to: 'c3', set: 'grup_bekle', toast: 'Necati Bey: “Teşekkür ederim 5 numara.” Gülşen sustu.' },
-        { t: 'Necati Bey’siz yeni bir grup kur: “Gerçek Nilüfer”', to: 'c3', set: 'grup_gizli', guven: { komsu: 1 }, toast: 'Gülşen, Haldun ve teyze katıldı. Doğan Bey yanlışlıkla iki kez katıldı.' }] },
+        { t: 'Gruba yaz: “Necati Abi, bugün akşam herkesin önünde açıklama bekliyoruz.”', to: 'g3ara', set: 'grup_hesap', guven: { komsu: 1 }, toast: 'Gülşen: “İŞTE BU.” Haldun: “+1.”' },
+        { t: 'Gruba yaz: “Kimse kimseyi asmasın. Önce Necati Abi’yi dinleyelim.”', to: 'g3ara', set: 'grup_bekle', toast: 'Necati Bey: “Teşekkür ederim 5 numara.” Gülşen sustu.' },
+        { t: 'Necati Bey’siz yeni bir grup kur: “Gerçek Nilüfer”', to: 'g3ara', set: 'grup_gizli', guven: { komsu: 1 }, toast: 'Gülşen, Haldun ve teyze katıldı. Doğan Bey yanlışlıkla iki kez katıldı.' }] },
 
     c3: { set: 'kafe', mood: 'kafe', on: ['necati'], lines: [
       [N, 'Gülşen büyük harfle yazıyor. Haldun artı bir atıyor. Hayriye Teyze bir sesli mesaj daha atıyor, bu sefer bilerek: “Necati, akşam yedide salonuna geliyoruz. Çay koy.”', 'grup_hesap'],
@@ -119,7 +155,7 @@ export const bolum3 = {
       ['necati', 'Bir hafta. Sadece bir hafta sus. Ben toparlarım. Serkan’la konuşurum. Bir yol bulurum.']],
       ipucu: 'Yönetici ilk kez yalvarıyor. Susarsan ona zaman verirsin; konuşursan apartmana. İkisi de bir bedel.',
       choices: [
-        { t: '“Bir hafta. Ama sonra herkese sen anlatacaksın.” Söz ver', to: 'c4', set: 'necati_soz', delil: 'protokol', toast: 'Necati Bey protokolün fotoğrafını çekmene izin verdi.' },
+        { t: '“Bir hafta. Ama sonra herkese sen anlatacaksın.” Söz ver', to: 'c4', set: 'necati_soz', adim: 'd3_mesaj.necati', delil: 'protokol', toast: 'Necati Bey protokolün fotoğrafını çekmene izin verdi.' },
         { t: '“Bu protokol bu akşam gruba gidiyor abi. Kusura bakma.”', to: 'c4', set: 'necati_ifsa', delil: 'protokol', guven: { komsu: 1 }, toast: 'Necati Bey dosyayı kapattı. Kapatamadı. Elin dosyanın üstündeydi.' },
         { t: '“Oğlunun borcu için başka yol bakalım. Bir avukat arkadaşım var.”', to: 'c4', set: 'necati_yardim', delil: 'protokol', guven: { komsu: 1 }, toast: 'Necati Bey gözlüklerini bıraktı. Sana baktı. Uzun uzun.' }] },
 
@@ -217,7 +253,7 @@ export const bolum3 = {
       [N, 'Haldun balkon kapısına bakıyor. Kilitli değil.']],
       ipucu: 'Haldun bir sırrı yirmi iki yıllık bir fotoğrafın altında söyledi. Ne yaptığın, 4 numaranın yeni binada bir mi iki mi kapısı olacağını etkiler.',
       choices: [
-        { t: 'Sadece dinle. Haldun’un bitirmesine izin ver', to: 'c8', set: 'haldun_dinle', guven: { komsu: 1 }, toast: 'Haldun bir saat konuştu. Sonra çay koydu. İki bardak.' },
+        { t: 'Sadece dinle. Haldun’un bitirmesine izin ver', to: 'c8', set: 'haldun_dinle', adim: 'd3_mesaj.haldun', guven: { komsu: 1 }, toast: 'Haldun bir saat konuştu. Sonra çay koydu. İki bardak.' },
         { t: '“Bunu Gülşen’e sen söyle Haldun Abi. 1+1 işini. Bugün.”', to: 'c8', set: 'haldun_gulsen', toast: 'Haldun telefonu aldı. Bıraktı. Aldı.' },
         { t: '“İki 1+1 bir 3+1’den küçük abi. Tuncay seni kazıklıyor.”', to: 'c8', set: 'haldun_tuncay', guven: { komsu: 1 }, toast: 'Haldun hesap makinesini açtı. Uzun süre kapatmadı.' }] },
 
