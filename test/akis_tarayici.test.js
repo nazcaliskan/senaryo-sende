@@ -7,9 +7,17 @@ import assert from 'node:assert/strict';
 import { tarayiciAc, sunucuAc, sayfaAc } from './yardim/tarayici.js';
 import { bolumBaslat } from './yardim/oynat.js';
 
-const durum = s => s.evaluate(() => { const x = window.__senaryo, st = x.state(), f = x.fotoDurum();
+const durumOku = () => { const x = window.__senaryo, st = x.state(), f = x.fotoDurum();
   return { gezi: f.gezi && f.gezi.tur, baslik: f.baslik, kurulus: st.kurulus, lineI: st.lineI, pI: st.pI, parcaN: st.parcaN, node: st.node && Object.keys(x.S.ep.nodes).find(k => x.S.ep.nodes[k] === st.node),
-    metin: document.getElementById('text').textContent, tepki: !!document.querySelector('#tepki.on'), secildi: !!document.querySelector('#tepki.secildi'), tepkiler: st.tepkiler, aci: f.cekim.aci, waiting: st.waitingChoice }; });
+    metin: document.getElementById('text').textContent, tepki: !!document.querySelector('#tepki.on'), secildi: !!document.querySelector('#tepki.secildi'), tepkiler: st.tepkiler, aci: f.cekim.aci, waiting: st.waitingChoice }; };
+const durum = s => s.evaluate(durumOku);
+// Kısa süren bir anı (1,5 sn'lik kuruluş planı, ilk altyazı parçası) sayfanın içinde her karede arar ve o anki durumu
+// döndürür: yüklü makinede her CDP gidiş-dönüşü saniyeler sürebildiğinden dışarıdan yoklama anı kaçırabilir.
+// Bulunamazsa son durum döner (iddia raporlar).
+const anBekle = async (s, kosul, sure) => {
+  const h = await s.waitForFunction(`(() => { const d = (${durumOku})(); return (${kosul})(d) ? d : false; })()`, null, { polling: 'raf', timeout: sure }).catch(() => null);
+  return h ? h.jsonValue() : durum(s);
+};
 
 test('iPhone: kuruluş planı, altyazı parçaları, kesme ve araya girme çipleri; akış durmaz', async t => {
   const tarayici = await tarayiciAc(['--disable-webgl', '--disable-3d-apis']);
@@ -20,15 +28,17 @@ test('iPhone: kuruluş planı, altyazı parçaları, kesme ve araya girme çiple
     await s.goto(sv.adres); await bolumBaslat(s, 'kurye', 1);
     // 2. bölüm soğuk açılışla (g2soguk) ve "Önceki bölümde" kartıyla başlar; kuruluş planı asıl ilk düğümde (b0) sınanır
     await s.waitForFunction(() => window.__senaryo.S.playing, null, { timeout: 30000 });
+    // Oyunda b0'ın geniş plakası önceki düğümde önden yüklenir (sonraki.js); plaka 0,7 sn'de hazır değilse kuruluş planı
+    // bilerek atlanır. Yüklü makinede çözme saniyeler sürebildiğinden doğrudan atlanan b0 için plaka önce hazırlanır.
+    await s.evaluate(async () => { const m = await import('/src/scene/stage.js'); await m.kurulusHazirla('apartman', 'gece'); });
     await s.evaluate(() => window.__senaryo.goNode('b0'));
     // 1) kuruluş planı: geniş plaka gezilir, alt yazı "Saat dört yirmi", ilk altyazı biraz bekler
-    let d, t0 = Date.now(), kurulusGoruldu = false;
-    while (Date.now() - t0 < 20000) { d = await durum(s); if (d.gezi === 'kurulus' && d.node === 'b0') { kurulusGoruldu = true; break; } await s.waitForTimeout(100); }
-    assert.ok(kurulusGoruldu, 'kuruluş planı görünmedi: ' + JSON.stringify(d));
+    let d = await anBekle(s, d => d.gezi === 'kurulus' && d.node === 'b0', 20000), t0;
+    assert.ok(d.gezi === 'kurulus' && d.node === 'b0', 'kuruluş planı görünmedi: ' + JSON.stringify(d));
     assert.equal(d.baslik, 'Saat dört yirmi');
     assert.equal(d.metin, '', 'kuruluş planında altyazı henüz yok');
     // 2) ilk altyazı plan sürerken gelir (bindirme), ilk satır iki parça
-    t0 = Date.now(); while (Date.now() - t0 < 6000) { d = await durum(s); if (d.metin.length >= 20) break; await s.waitForTimeout(100); }
+    d = await anBekle(s, d => d.metin.length >= 20, 6000);
     assert.ok(d.metin.startsWith('Saat dört yirmi.') && d.parcaN === 2 && d.pI === 0, JSON.stringify(d));
     // parça kendiliğinden ilerler (dokunmadan)
     t0 = Date.now(); while (Date.now() - t0 < 8000) { d = await durum(s); if (d.pI === 1 || d.lineI > 0) break; await s.waitForTimeout(150); }

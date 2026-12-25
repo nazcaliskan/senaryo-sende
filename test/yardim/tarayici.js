@@ -49,6 +49,10 @@ export const CIHAZLAR = {
 // Profil ve ayarlarla hazır bir sayfa (avatar ekranı atlanır).
 export async function sayfaAc(tarayici, cihaz = 'masaustu', { ayar = {}, initScript = null } = {}) {
   const ctx = await tarayici.newContext({ ...CIHAZLAR[cihaz], locale: 'tr-TR' });
+  // Geliştirme sunucusu ~400 ayrı modül sunar (yayındaki derlenmiş site birkaç dosya): sayfa normalde ~5 sn'de yüklenir,
+  // makine yüklüyken 'load' olayı 30 sn'lik varsayılanı aşabiliyor. Asıl hazır olma sinyali bolumBaslat'taki
+  // window.__senaryo beklemesidir; sayfa açılışı için 90 sn tanınır.
+  ctx.setDefaultNavigationTimeout(90000);
   await ctx.addInitScript(([a]) => {
     try { localStorage.setItem('senaryo_profil', JSON.stringify({ ad: 'Deniz', hitap: 'h' })); localStorage.setItem('senaryo_ayar', JSON.stringify(a)); } catch (e) { /* yok say */ }
   }, [ayar]);
