@@ -33,7 +33,7 @@ export const bolum5 = {
     g5soguk: { set: 'kafe', mood: 'gece', soguk: true, lines: [
       [N, 'Gece dördü iki geçiyor. Bir fırının kapısındaki basamakta, takım elbiseli bir adam oturuyor; dizlerinde ceketi, elinde bir simit.'],
       [N, 'İçeride, tezgâhın üstünde bir zarf duruyor. Üstünde adres yok, isim yok. Sadece üç rakam: 214.'],
-      [N, 'Zarf o tezgâha gelmeden önce bütün bir pazartesi var.']],
+      [N, 'Ama zarf o tezgâha varmadan önce koca bir pazartesi var.']],
       next: 'e0' },
 
     e0: { set: 'resmi_daire', on: ['sarp', 'haydar'], bolum: 'Bölüm 5 · Adressiz Zarf', soru: 'Bankonun önünde ne yapacaksın?', lines: [
@@ -64,7 +64,7 @@ export const bolum5 = {
       [N, 'Arka koridor dar, dosya dolaplarıyla dolu. Sarp bir tableti göğsüne bastırmış, kimse gelmesin diye kapıya bakıyor.'],
       ['sarp', 'Bunu sana göstermem yasak. Göstermezsem daha kötü. Bak, sonra unut.'],
       [N, 'Ekranda tek bir satır: “Aydemir, Ekin. Kayıt durumu: Donduruldu. Bahar yarıyılı. Gerekçe: Ailevi ve maddi zorunluluk. Dilekçe: 27 Nisan. Güz: Yenilenmedi.”'],
-      [N, 'Ekin bu dönem öğrenci değil. Altı aydır değil. Her pazar “burs yattı” diyen, her gece “kütüphaneye” giden Ekin.'],
+      [N, 'Ekin altı aydır öğrenci değil. Her pazar “burs yattı” diyen, her gece “kütüphaneye” giden Ekin.'],
       ['sarp', 'Laptoptaki “Yıldız” klasörü buymuş. Ben görünce anladım. O dilekçeyi nisanda benim bankoma getirdi. Elleri titriyordu.', 'k2_laptop_ver'],
       ['sarp', 'Babasının mesajını birlikte okuduk ya. “Burslu evladım.” O gece aklıma bu ekran geldi.', 'k2_laptop_birlikte'],
       ['sarp', 'Laptopu vermediğinde bunu zaten bildiğimi söyleyemedim. Söylemek istedim.', 'k2_laptop_verme'],
@@ -77,7 +77,7 @@ export const bolum5 = {
       [N, 'Tarihi geçen salı. Ekin’in gittiği sabah.'],
       ['sarp', 'Vakıf her ay bursu yatırmaya devam etmiş, çünkü kimse dondurmayı bildirmemiş. Şimdi biri bildirmiş. Bu yazı benim masama geldi; cevabı ben hazırlayıp sisteme gireceğim.'],
       ['sarp', 'Girersem vakıf bursu keser, geçmiş ayları da ister. Hepsini birden. Cumaya kadar girmeyebilirim. Yani unutmuş gibi yapabilirim. Yakalanırsam işim biter.'],
-      [N, 'Sarp’ın parmakları tabletin kenarında beyazlamış. İstatistik, şubattaki iş, bu banko. Hepsi aynı ince ipe asılı.'],
+      [N, 'Sarp’ın parmakları tabletin kenarında beyazlamış. İstatistik dersi, şubattaki iş, bu banko; hepsi aynı ince ipe bağlı.'],
       ['sarp', 'Sana soruyorum çünkü ben karar veremiyorum. Ne yapayım?']],
       tepki: [{ satir: 3, secenekler: [{ t: 'Bu çok ağır.', y: 1, cevap: 'Biliyorum. O yüzden soruyorum.' }, { t: '(tableti tut)', y: 0 }] }],
       ipucu: 'Ekin’e zaman kazandırmak Sarp’a pahalıya patlayabilir. Kimin neyi kaybedeceğini sen seçiyorsun.',
@@ -90,10 +90,10 @@ export const bolum5 = {
     e2: { set: 'kafe', on: ['haydar'], soru: 'Haydar Bey’e ne söyleyeceksin?', lines: [
       [N, 'Sarp gözlerini kapatıp başını duvara yaslıyor. “Cuma” diyor. “Cuma sabahı.” Sonra gülüyor, korkuyla. “Bunu radyoda anlatırım bir gün.”', 'k5_vakif_geciktir'],
       [N, 'Sarp nefesini bırakıyor. “Sağ ol” diyor. Ardından “Ekin’e söyleyeceğim” diye ekliyor, “bir şekilde. Bulursak.”', 'k5_vakif_birak'],
-      [N, 'Kantinde Haydar Bey’in karşısındasın. Önünde soğumuş bir çay. Kupür masanın üstünde, kenarı ıslanmış.'],
+      [N, 'Bekleme salonunda Haydar Bey’in yanındasın. Elinde makineden alınmış, soğumuş bir çay. Kupür dizinin üstünde, kenarı ıslanmış.'],
       ['haydar', 'O çocuk sana bir şey gösterdi. Yüzünden belli. Ben okuması yazması zor bir adamım ama yüz okurum.'],
       ['haydar', 'Söyle bana. Evladım okuyor mu?'],
-      [N, 'Masanın altında elin telefonunun kenarını sıkıyor. Ekran kararmış, ama tabletteki satır hâlâ gözünün önünde.']],
+      [N, 'Cebinde elin telefonunun kenarını sıkıyor. Ekran kararmış, ama tabletteki satır hâlâ gözünün önünde.']],
       ipucu: 'Bir baba bu soruyu ikinci kez soruyor. Bu sefer daha yakından.',
       choices: [
         { t: '“Bahar döneminde kaydını dondurmuş. Annesi hastalanınca. Ocakta dönebilir.”', to: 'e2b', set: 'e2_kayit', guven: { ekin: -1 } },
@@ -104,17 +104,17 @@ export const bolum5 = {
       [N, 'Haydar Bey hiçbir şey demiyor. Kupürü katlayıp cebine koyuyor, sonra yeniden çıkarıp bakıyor. “Annesi hastalanınca” diyor. “Nisan. Biz ona hiç sormadık. O da bize söylemedi.”', 'e2_kayit'],
       [N, 'Haydar Bey uzun süre sana bakıyor. “Perşembe” diyor. “Çarşamba gecesi pansiyonun kapısını açık bırakacağım.” Çayından bir yudum alıp yüzünü buruşturuyor; soğumuş.', 'e2_zaman'],
       [N, 'Haydar Bey başını sallıyor. “Ara” diyor. “Ara vermek iyidir. Toprak da ara verir.” Ama gözleri kupürden kalkmıyor.', 'e2_yalan'],
-      [N, 'Kalkarken çantasındaki dosyanın kapağı açılıyor ve içindekiler bekleme salonunun yerine dağılıyor.']],
+      [N, 'Kalkarken çantasındaki dosyanın kapağı açılıyor ve içindekiler bekleme salonunun parlak zeminine dağılıyor.']],
       next: 'g5ara' },
 
     g5ara: { set: 'resmi_daire', on: ['haydar'], lines: [
-      [N, 'Haydar Bey eğilmeye çalışıyor; dizleri izin vermiyor. Kâğıtlar sıraların altına, ıslak zemin levhasının yanına kadar kaymış.']],
+      [N, 'Haydar Bey eğilmeye çalışıyor; dizleri izin vermiyor. Kâğıtlar sıra makinesinin dibine, ıslak zemin levhasının yanına kadar kaymış.']],
       ipucu: 'Bir babanın çantasında, çocuğunun bütün hayatı. Hepsi önemli değil; ama bazıları çok önemli.',
       oyun: { tur: 'ara', soru: 'Haydar Bey’in dağılan kâğıtlarını topla.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'sira', ad: 'Bekleme sırası', t: 'Sıranın altında ilkokul birinci sınıf karnesi. Öğretmenin notu: “Ekin okumayı çok sever. Kitapları geri getirmeyi unutur.”' },
-          { yer: 'zemin', ad: 'Zemin', t: 'Yerde, katlanmış bir resim kâğıdı. Pastel boyayla gözlüklü bir karga. Altında çocuk yazısı: “Profesör.”' },
-          { yer: 'saksi', ad: 'Saksı', t: 'Saksının dibine bir fotoğraf düşmüş: hastane bahçesinde, tekerlekli sandalyede bir kadın gülümsüyor. Arkasında: “Nisan.”' },
+          { yer: 'sira', ad: 'Sıra makinesi', t: 'Sıra makinesinin dibinde bir ilkokul birinci sınıf karnesi. Öğretmenin notu: “Ekin okumayı çok sever. Kitapları geri getirmeyi unutur.”' },
+          { yer: 'zemin', ad: 'Parlak zemin', t: 'Parlak zeminde, katlanmış bir resim kâğıdı. Pastel boyayla gözlüklü bir karga. Altında çocuk yazısı: “Profesör.”' },
+          { yer: 'saksi', ad: 'Büyük saksı', t: 'Saksının dibine bir fotoğraf düşmüş: hastane bahçesinde, tekerlekli sandalyede bir kadın gülümsüyor. Arkasında: “Nisan.”' },
           { yer: 'islak', ad: 'Islak zemin levhası', bos: true, t: 'Levhanın yanında bir kâğıt yok, sadece bir otobüs bileti. Köyden İstanbul’a, tek yön.' },
           { yer: 'bayrak', ad: 'Bayrak', bos: true, t: 'Bayrağın dibinde kimsenin kâğıdı yok. Bir kurşun kalem, ucu kırık.' }],
         sonucMetni: { tamam: 'Bir karne, bir karga, bir fotoğraf. Haydar Bey hepsini kupürün arasına koyuyor.', eksik: 'Haydar Bey “Bırak evladım” diyor. “Kalanları ben toplarım.”' } },
@@ -129,7 +129,7 @@ export const bolum5 = {
       [N, 'Nurten Abla kuralı biliyor; aileler yukarı çıkamaz. Haydar Bey’e bakıyor, sonra sana. Anahtar kutusunu açıp “On dakika” diyor. “Ben görmedim.”'],
       [N, '214’ün kapısında Haydar Bey şapkasını çıkarıyor. İçeri bir camiye girer gibi giriyor. Ekin’in toplu yatağına, dolabın kapağındaki anayasaya, pervazdaki kaktüse bakıyor.'],
       ['haydar', 'Burası mı? Bu kadar küçük mü? Mektuplarında “odam güneş alıyor” yazıyordu.'],
-      [N, 'Pencereden gerçekten güneş giriyor, Profesör’ün üstüne. Masada mavi defter duruyor, lastiği takılı.']],
+      [N, 'Balkon kapısından gerçekten güneş giriyor, Profesör’ün üstüne. Masada mavi defter duruyor, lastiği takılı.']],
       ipucu: 'Bu odada Ekin’in üç kuralı var. Birini bir baba için çiğneyebilirsin.',
       choices: [
         { t: 'Profesör’ü göster: “Bunun adı Profesör. Karga gibi.”', to: 'e2d', set: 'e2c_profesor', guven: { ekin: +1 } },
@@ -160,7 +160,7 @@ export const bolum5 = {
       ['gulay', 'Biliyordum. Kaktüs çizdiğinde anladım. Bak, ocak sonuna kadar dekanlığa dilekçe. Belgeler, bir de bir hocanın imzası. İmzayı ben atarım. Ama kendisi gelecek.', 'e3_ekin'],
       ['gulay', 'Varsayalım. Ocak sonuna kadar dekanlığa dilekçe. Gerekçe, belgeler, bir hocanın imzası. Varsayalım ki o hoca benim.', 'e3_varsayim'],
       ['gulay', 'Konuşuruz. Benim kapım salı ve perşembe açık. Kaktüs çizen herkese.', 'e3_sonra'],
-      [N, 'Gülay Hoca termosundan iki bardağa çay koyuyor, birini sana veriyor. Dün otoparkta ağlarken çekilmiş fotoğrafı hiç anmıyor; sen de anmıyorsun.'],
+      [N, 'Gülay Hoca termosundan iki bardağa çay koyuyor, birini sana veriyor. Geçen hafta otoparkta ağlarken çekilen fotoğrafı hiç anmıyor; sen de anmıyorsun.'],
       ['gulay', 'Bir şey daha. Kimse kendi hikâyesini başkasının ağzından duymak istemez. Ben bunu geçen hafta öğrendim.']],
       next: 'g5kuyruk' },
 
@@ -176,13 +176,13 @@ export const bolum5 = {
         { t: '“Arka kapıyı kilitlesin. Kuyruk dursun, simit satsın.”', to: 'e6', set: 'g5_kuyruk_sat' }] },
 
     e6: { set: 'kafe', on: ['ilgaz', 'baris', 'su'], soru: 'Kavgada ne yapacaksın?', lines: [
-      [N, 'Akşamüstü kantinde masaya oturur oturmaz Ilgaz’ın sesi yükseliyor. Hiç duymadığın bir ses.'],
+      [N, 'Akşamüstü kantinde masaya oturur oturmaz Ilgaz’ın sesi yükseliyor. Onu hiç bu kadar yüksek sesle konuşurken duymamıştın.'],
       ['ilgaz', 'Barış, gece üçte laptopumda ne yapıyorsun? Geçmişe baktım. Her gece üçü on beşte açılıyor, üçü yirmide kapanıyor.'],
       ['baris', 'Ödev kanka. Ne yapacağım? Benim bilgisayar yandı, biliyorsun.'],
       ['ilgaz', 'Gece üçte ödev mi? Telefonunu ver o zaman. Bir bakayım.'],
       [N, 'Barış telefonunu göğsüne bastırıyor. Sarı kılıf avucunun içinde.'],
       ['baris', 'Vermem. Kimse kimsenin telefonuna bakmaz. Bu kadar mı güveniyorsun bana?'],
-      [N, 'Su ikisinin arasında, telefonunun pembe kılıfını kolunun altına saklıyor. Masadaki herkes birinin telefonunu saklıyor.']],
+      [N, 'Su ikisinin arasında, telefonunun pembe kılıfını kolunun altına saklıyor. Masada herkes bir telefon saklıyor.']],
       ipucu: 'Bu masada bir arkadaşlık çatlıyor. Hangi tarafa eğildiğin ikisine de bir şey söyleyecek.',
       choices: [
         { t: 'Ilgaz’ın yanında dur: “Barış, saklayacak bir şeyin yoksa göster.”', to: 'e6b', set: 'e6_ilgaz', guven: { ilgaz: +1, baris: -1 } },
@@ -210,7 +210,7 @@ export const bolum5 = {
         { t: 'Camın önüne yürü, telefonu Barış’ın eline ver.', to: 'e4', set: 'g5_bann_ver' }] },
 
     e4: { set: 'okul', mood: 'gece', on: ['sarp'], soru: 'Sarp’a ne diyeceksin?', lines: [
-      [N, 'Akşam dokuzda Radyo Kuzey’in bodrumundasın. Dar bir stüdyo, yumurta kolisi gibi duvarlar, iki mikrofon. Sarp yayına bir saat varken seni çağırdı.'],
+      [N, 'Akşam dokuzda Radyo Kuzey’in bodrumundasın. Dar bir stüdyo, yumurta kolisi gibi duvarlar, iki mikrofon. Sarp seni yayına bir saat kala çağırmış.'],
       [N, 'Masanın çekmecesinden lastikle bağlanmış bir deste kâğıt çıkarıyor. Hepsi Ekin’in yazısı. “Gece Yarısı Treni. Sadece makinist uyanık.” Tarih tarih.'],
       ['sarp', 'Yüz yetmiş iki gece. Saydım. Hepsini sakladım. Kimse bilmiyor.'],
       [N, 'Destenin en altında bir kâğıdın arkasına bir çan eğrisi çizilmiş. Eğrinin ortasına bir ok: “Sarp burada. Yetmiş.”'],
@@ -265,7 +265,7 @@ export const bolum5 = {
 
     e7b: { set: 'bahce', mood: 'gece', on: ['su'], lines: [
       [N, 'Su elini çekmiyor. “Teşekkür ederim” diyor, çok yavaş. Hiç kimseye bu kelimeyi böyle söylememiş gibi.', 'e7_tut'],
-      [N, 'Su’nun yüzü bir an kapanıyor, kapı gibi. “Ne fotoğrafı?” diyor. Sesi bir oktav yükseliyor. “Ben fotoğraf çekmem, ben hikâye çekerim.” Kalkıp gidiyor, çim ıslak izler bırakıyor.', 'e7_sor'],
+      [N, 'Su’nun yüzü bir an kapanıyor, kapı gibi. “Ne fotoğrafı?” diyor. Sesi bir oktav yükseliyor. “Ben fotoğraf çekmem, ben hikâye çekerim.” Kalkıp gidiyor; ıslak çimde ayak izleri kalıyor.', 'e7_sor'],
       [N, 'Su telefonu açıyor. “Teyze, geliyorum” diyor. “Son otobüse yetişirim.” Kapatınca gülüyor, ağlarken. “İki otobüs bir metrobüs” diyor. “Her sabah.”', 'e7_teyze'],
       [N, 'Telefonun titriyor. Annen yazıyor. Bu saatte.']],
       ipucu: 'Annen bir fotoğraf görmüş. Ensenden tanımış.',

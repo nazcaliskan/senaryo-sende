@@ -33,7 +33,7 @@ export const bolum3 = {
     g3soguk: { set: 'apartman', mood: 'safak', soguk: true, lines: [
       [N, 'Cumartesi, sabahın beş buçuğu. C Blok’un danışmasında, bekleme koltuğunda, kucağında pasta kutusuyla yaşlı bir adam oturuyor.'],
       [N, 'Gece üçten beri orada. Kutunun ipini bir kere bile çözmemiş.'],
-      [N, 'Seni görünce ayağa kalkıyor. “Ekin nerede?” Oraya gelmeden önce üç gün var.']],
+      [N, 'Seni görünce ayağa kalkıyor: “Ekin nerede?” Ama o sabaha daha üç gün var.']],
       next: 'c0' },
 
     c0: { set: 'kafe', mood: 'gece', on: ['sarp'], bolum: 'Bölüm 3 · Kırk İki Gönderi', soru: 'Sarp’ın sırrına ne diyeceksin?', lines: [
@@ -108,11 +108,11 @@ export const bolum3 = {
 
     c3: { set: 'oda', soru: 'Fişi kime göstereceksin?', lines: [
       [N, 'Akşam 214’e dönüyorsun. Dolabı açınca Ekin’in kolunun ucu sökük lacivert montu askıda sallanıyor.'],
-      [N, 'Atkın yok; Ekin’in boynunda. Montun yakasında ise senin atkının bıraktığı birkaç tüy var.', 'k1_gece_atki'],
+      [N, 'Senin atkının asılı durduğu askı boş. Atkın şimdi Ekin’le birlikte, bilmediğin bir yerde.', 'k1_gece_atki'],
       [N, 'Montun iç cebinde katlanmış bir kâğıt. Bir ücret fişi: “Sabah Fırını, Moda. Gece vardiyası, 00:00-06:00.” Altında el yazısıyla: “Aferin çocuğum. R.”'],
       [N, 'Fişin arkasında Ekin’in eğik yazısı, bir sütun rakam ve başında tek kelime: “Eve.”'],
-      [N, 'Gece on ikiye beş kala çıkmak. Sabah altıyı yirmi geçe ekmek kokusuyla dönmek. Bir fırın, Moda’da.'],
-      [N, 'Profesör’ün saksısının arkasındaki taşı hatırlıyorsun: “Moda.” Artık bir adres var elinde.'],
+      [N, 'Gece on ikiye beş kala çıkıp sabah altıyı yirmi geçe ekmek kokusuyla dönmesinin bir açıklaması var artık: Moda’da bir fırın.'],
+      [N, 'Balkondaki taşın üstündeki kelimeyi hatırlıyorsun: “Moda.” Artık elinde bir adres var.'],
       [N, 'Telefonunu açıyorsun. Ilgaz’ın son mesajı “İyi geceler.” Sarp’ınki “Bu gece istek saatinde dinle.” İkisine de yazabilirsin. Kimseye yazmayabilirsin.']],
       ipucu: 'Bu fiş seni Moda’ya götürecek. Kimin yanında gideceğini şimdi seçiyorsun.',
       choices: [
@@ -175,11 +175,11 @@ export const bolum3 = {
       ipucu: 'Bir odanın iki kişilik olduğunu en çok küçük şeyler gösterir.',
       oyun: { tur: 'ara', soru: 'Odayı iki kişilik göster.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'cezve', ad: 'Bakır cezve', t: 'Ekin’in bardağını cezvenin yanından alıp masasına koyuyorsun, içine biraz çay dökerek.' },
-          { yer: 'sehpa', ad: 'Sehpa', t: 'Ekin’in kimya kitabını açıp masaya bırakıyorsun. Kalemini de sayfanın arasına.' },
-          { yer: 'pervaz', ad: 'Pervaz', t: 'Profesör’ü suluyorsun. Üç gün oldu. Bir bardak, fazla değil.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıya kendi terliğini koyuyorsun. Sonra fark ediyorsun: ikisi de senin.' },
-          { yer: 'perde', ad: 'Perde', bos: true, t: 'Perdeyi açıp kapatıyorsun. Bir şey değişmiyor.' }],
+          { yer: 'cezve', ad: 'Kapı eşiği', t: 'Eşiğin yanındaki peçeteden Ekin’in bardağını alıp masasına koyuyorsun, içine biraz çay dökerek.' },
+          { yer: 'sehpa', ad: 'Balkon döşemesi', t: 'Ekin’in kimya kitabını balkondan içeri alıp açık hâlde masasına bırakıyorsun. Kalemini de sayfanın arasına.' },
+          { yer: 'pervaz', ad: 'Balkon korkuluğu', t: 'Profesör’ü korkuluğun dibine, güneşe çıkarıp suluyorsun. Üç gün oldu. Bir bardak, fazla değil.' },
+          { yer: 'hali', ad: 'Kırmızı karo', bos: true, t: 'Karoların üstüne iki çift terlik diziyorsun. Sonra fark ediyorsun: ikisi de senin.' },
+          { yer: 'perde', ad: 'Kapının kenarı', bos: true, t: 'Kapıyı aralayıp kapatıyorsun. Bir şey değişmiyor.' }],
         sonucMetni: { tamam: 'Islak bir bardak, açık bir kitap, sulanmış bir kaktüs. Oda iki kişilik görünüyor.', eksik: 'Kapı çalıyor. Oda hâlâ tek kişilik.' } },
       choices: [
         { t: 'Odayı iki kişilik gösterdin.', to: 'c4', sonuc: 'tamam', set: 'g3_oda_hazir', guven: { nurten: +1 } },
@@ -287,7 +287,7 @@ export const bolum3 = {
       ['ilgaz', 'Doğru diye herkesin önüne mi atılır? Senin hakkında doğru bir şey yazsalar sevinir misin?'],
       [N, 'Su’nun yüzü bembeyaz oluyor. Barış hiç konuşmuyor; telefonunu masaya ters kapatmış, iki elini üstüne koymuş.'],
       [N, 'Önünde senin ısmarladığın tost duruyor, tek ısırık almamış.', 'g3_tost_ode'],
-      [N, 'Ilgaz’ın aldığı ayran Barış’ın önünde, kapağı açılmamış. Barış ona hâlâ teşekkür etmedi.', 'g3_tost_ilgaz'],
+      [N, 'Ilgaz’ın aldığı ayran Barış’ın önünde, kapağı açılmamış. Barış ona hâlâ teşekkür etmemiş.', 'g3_tost_ilgaz'],
       [N, 'Önünde yalnızca bir ayran var. Tostu kasada bırakmış.', 'g3_tost_bak']],
       ipucu: 'Bu masadaki herkes bir şey saklıyor. Kimin yanında durduğunu herkes görecek.',
       choices: [
@@ -306,7 +306,7 @@ export const bolum3 = {
 
     c6b: { set: 'kafe', mood: 'gece', on: ['su', 'baris', 'ilgaz'], lines: [
       [N, 'Telefonunu çıkarıp gönderiyi şikâyet ediyorsun. Ilgaz da. Barış bir süre bekliyor, sonra o da ediyor; parmağı ekranın üstünde biraz uzun kalıyor.', 'c6_ilgaz'],
-      [N, 'Su kalkıp gidiyor. Kapıda dönüp “Ben kimseyi yazmam” diyor. Kimse ona yazdın demedi.', 'c6_ilgaz'],
+      [N, 'Su kalkıp gidiyor. Kapıda dönüp “Ben kimseyi yazmam” diyor. Oysa kimse ona “yazdın” dememişti.', 'c6_ilgaz'],
       [N, 'Ilgaz sana bakıyor, sonra kâğıtlarını toplayıp kalkıyor. “Tamam” diyor. Bir yıldır duyduğun en kısa tamam.', 'c6_su'],
       [N, 'Su masanın altından elini sıkıyor. Avucu buz gibi.', 'c6_su'],
       ['baris', 'Ben yatıyorum. Yarın erken kalkacağım.'],

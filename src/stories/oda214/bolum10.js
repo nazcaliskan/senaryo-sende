@@ -14,14 +14,14 @@ import { sonlar } from './sonlar.js';
 //   kapi_fisilti (j5bg), herkes_acik (j0 ifşa seçeneği, k6_su_gruba ise).
 
 const J0_SATIR = [
-  [N, 'Saat dokuzu elli beş geçe koridorun ucundaki asansör açılıyor. Su. Siyah bir ceket, topuz, elinde pembe kılıflı telefonu. Kılıfın eksik taşının yerinde beyaz bir yapışkan.'],
+  [N, 'Saat dokuzu elli beş geçe koridorun ucundaki asansör açılıyor. Su. Siyah bir ceket, topuz, elinde pembe kılıflı telefonu. Kılıfın eksik taşının yerinde beyaz bir çıkartma var.'],
   [N, 'Su yürüyor, yavaş. Ekin’in tam önünde duruyor. Haydar Bey kravatını düzeltiyor; kızın kim olduğunu bilmiyor.'],
   ['su', 'Ekin. Ben... bir şey söylemem lazım. Herkesin önünde.'],
   [N, 'Ekin’in yüzünde şaşkınlık yok. Bekliyormuş gibi bakıyor.'],
-  [N, 'Elinde mavi defter, telefonunda Su’nun arşivdeki “Moda 05:02” hikâyesi ve 22:04’teki ihbar mesajının ekran görüntüsü var. Su’nun ağzından çıkacak cümle senin ağzından da çıkabilir.']];
+  [N, 'Elinde mavi defter, telefonunda Su’nun öne çıkanlardaki “Moda 05:02” hikâyesi ve 22:04’teki ihbar mesajının ekran görüntüsü var. Su’nun ağzından çıkacak cümle senin ağzından da çıkabilir.']];
 
 const J3_SATIR = [
-  [N, 'Öğleden sonra Sabah Fırını. Haydar Bey hastaneden çıktığı gibi buraya gelmiş, kravatı gevşek. Remzi Usta’yla tezgâhın iki yanında duruyorlar.'],
+  [N, 'Öğleden sonra Sabah Fırını. Haydar Bey dekanlıktan çıktığı gibi buraya gelmiş, kravatı gevşek. Remzi Usta’yla tezgâhın iki yanında duruyorlar.'],
   ['remzi', 'Taş fırın mı? Hangi köy? Cemal Usta mı? Ben Cemal Usta’nın oğlunu tanırım.'],
   [N, 'Haydar Bey bir top hamuru alıp yoğuruyor. Elleri hatırlıyor; yirmi beş yıldır hamura dokunmamış eller.'],
   [N, 'İki somun çıkıyor fırından. Haydar Bey birinin üstüne bıçakla “Baba”, öbürüne “Doktor” yazıyor. Ekin gülerken ağlıyor, ya da tersi.'],
@@ -32,7 +32,7 @@ const J4_SATIR = [
   [N, 'Akşam altıda Radyo Kuzey’in bodrumu. Sarp masada, önünde iki kupa. Kırmızı lamba henüz sönük.'],
   ['sarp', 'Finale girdim. İkide. İlk soruyu okuyunca Ekin’in çan eğrisini gördüm, kâğıdın kenarında. Sonuç bir hafta sonra.', 'k8_sarp_gir'],
   ['sarp', 'Pazartesi şirkette başlıyorum. Finale girmedim. Bilmiyorum doğru mu yaptım.', 'k8_sarp_birak'],
-  ['sarp', 'Bu gece gece yarısı canlı yayındayım. Son yayın değil. Ama bir isteğim var: ilk kez stüdyoda biri olsun.'],
+  ['sarp', 'Bu gece yarısı canlı yayındayım. Son yayın değil. Ama bir isteğim var: ilk kez stüdyoda biri olsun.'],
   [N, 'Sarp kupalardan birini sana doğru itiyor. Üstüne keçeli kalemle 214 yazmış.']];
 
 const J5_SATIR = [
@@ -78,10 +78,10 @@ export const bolum10 = {
     j00: { set: 'okul', on: ['ekin', 'haydar'], bolum: 'Bölüm 10 · Herkesin Önünde', soru: 'Ekin titriyor. Ne yapacaksın?', lines: [
       [N, 'Saat dokuz buçukta Ekin ve Haydar Bey koridorun başında beliriyor. Haydar Bey kravat takmış, düğümü kendi bağlamış; yamuk. Ekin’in elinde bir dosya, elleri titriyor.'],
       [N, 'Koridor dün geceki gönderiyle dolu. Herkes telefonuna bakıyor, sonra size. Haydar Bey başını dik tutuyor.', 'k9_hesap_yayinla'],
-      [N, 'Ekin seni görünce dosyayı göğsüne bastırıyor. Kolunun altında mavi defterin köşesini görünce bir an gözlerini kapatıyor.'],
+      [N, 'Ekin seni görünce dosyayı göğsüne bastırıyor. Senin kolunun altında mavi defterin köşesini görünce bir an gözlerini kapatıyor.'],
       ['ekin', 'Getirdin. Defteri. Ben getiremezdim.'],
       ['haydar', 'Evladım, bu kravat düz mü? Hemşire bağlamak istedi, vermedim.'],
-      [N, 'Koridorun duvarındaki saat on’a yirmi var.']],
+      [N, 'Koridorun duvarındaki saat ona yirmi var.']],
       ipucu: 'Bu sabah herkes biraz titriyor. Biri önce sakinleşmeli.',
       choices: [
         { t: 'Haydar Bey’in kravatını düzelt.', to: 'j0pre', set: 'j00_kravat', guven: { ekin: +1 } },
@@ -118,7 +118,7 @@ export const bolum10 = {
 
     j0b: { set: 'okul', on: ['ekin', 'su'], lines: [
       ['su', 'Anonim_1903 benim. 1903, annemin Almanya’daki apartmanının numarası. Ekin’i ben ihbar ettim. Fırını ben çektim. Pansiyonu ben yazdım. Vakfa da ben yazdım.', 'k10_su_kendisi'],
-      [N, 'Su ekranı kaldırınca boynu kızarıyor ama başını eğmiyor. “Evet” diyor. “Benim.” Koridordaki iki öğrenci telefonlarını kaldırıyor; Su onlara dönüp bakmıyor.', 'k10_su_ifsa'],
+      [N, 'Sen ekranı kaldırınca Su’nun boynu kızarıyor ama başını eğmiyor. “Evet” diyor. “Benim.” Koridordaki iki öğrenci telefonlarını kaldırıyor; Su onlara dönüp bakmıyor.', 'k10_su_ifsa'],
       [N, 'Su senin omzunun üstünden Ekin’e bakıyor. “Önemli” diyor, alçak sesle. “Bana önemli.” Sonra senin yanından geçip Ekin’in önünde duruyor ve yine de söylüyor.', 'k10_su_koru'],
       ['su', 'Ekin beni bir sabah beşte fırında gördü. Dünden kalan ekmek alıyordum. Nişantaşı yalanım bitecekti. Ben de önce onu bitirmeye çalıştım.'],
       [N, 'Haydar Bey kızın yüzüne bakıyor. Bir şey söyleyecek gibi oluyor; Ekin elini babasının koluna koyuyor.'],
@@ -128,7 +128,7 @@ export const bolum10 = {
     j1: { set: 'okul', on: ['gulay', 'ekin', 'haydar'], soru: 'Komisyon sana soruyor. Ne yapacaksın?', lines: [
       [N, 'Kayıt Komisyonu’nun kapısı açılıyor. Uzun bir masa, sekiz kişi. Ortada Gülay Hoca, önünde Ekin’in dosyası; imzasının yanında tükenmezle çizilmiş bir kaktüs.'],
       [N, 'Komisyon başkanı dosyayı karıştırıyor. “Vakıf” diyor. “Bir ihbar, altı ay alınmış burs. Ciddi bir durum.”'],
-      ['gulay', 'Ciddi. Bu yüzden bir tanık var. Oda arkadaşı. Altı aydır aynı odada.'],
+      ['gulay', 'Ciddi. Bu yüzden bir tanık var. Oda arkadaşı. Eylülden beri aynı odada.'],
       [N, 'Sekiz kişi sana dönüyor. Üçü kararsız; yüzlerinden belli.'],
       ['haydar', 'Ben bir şey diyeceğim. Ben gençken fırında çalıştım. Babam bilmedi. Evladım da çalışmış, ben bilmedim. Kimse kimseye yalan söylememiş aslında; sadece söylememiş.', 'i1e_firin'],
       ['haydar', 'Ben kızmadım. Bunu bilin. Babası kızmadı.', 'i1e_kizmadim'],
@@ -301,7 +301,7 @@ export const bolum10 = {
       next: 'e_sarp' },
 
     ep_ilgaz: { set: 'bahce', mood: 'safak', on: ['ilgaz'], lines: [
-      [N, 'Sabahın beşi. Çiy. Ilgaz ağacın altında, kutu dizlerinde.'],
+      [N, 'Sabahın beşi, çimler çiy içinde. Ilgaz ağacın altında, kutu dizlerinde.'],
       [N, 'D Blok’ta yatağının altındaki kutuyu açmamıştın. İki dakikan vardı.', 'k5_kutu_kapali'],
       [N, 'Vapurda Ekin’e onun adını söylemiştin.', 'k7_kalp_ilgaz'],
       [N, 'Fırının fişini ilk ona göstermiştin; Moda’ya birlikte inmiştiniz.', 'k3_fis_ilgaz'],
@@ -311,7 +311,7 @@ export const bolum10 = {
 
     ep_firin: { set: 'kafe', mood: 'gece', on: ['ekin', 'remzi'], lines: [
       [N, 'Gece yarısı fırının arka kapısından giriyorsunuz. Hamur un çuvalının üstünde.'],
-      [N, '“Babama” zarfını iki gün kalbinin üstünde taşımıştın; Ekin hazır olana kadar.', 'k6_zarf_sakla'],
+      [N, '“Babama” zarfını günlerce kalbinin üstünde taşımıştın; Ekin hazır olana kadar.', 'k6_zarf_sakla'],
       [N, 'İskelede elini bırakmamıştın. Sekiz adım.', 'k7_iskele_birlikte'],
       [N, 'Haydar Bey’e “kendisi anlatmalı” demiştin.', 'k4_haydar_yarim'],
       [N, 'Komisyonda ayağa kalkıp konuşmuştun.', 'k10_tanik_konus'],

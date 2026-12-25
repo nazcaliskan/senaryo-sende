@@ -33,14 +33,14 @@ export const bolum2 = {
     g2soguk: { set: 'oda', mood: 'gece', soguk: true, lines: [
       [N, 'Gece on bir. Kapağında kaktüs çıkartması olan bir laptop, şarja takılınca kendi kendine aydınlanıyor.'],
       [N, 'Ekranın köşesine bir mesaj düşüyor. Gönderen “Babam”. İlk kelimesi: “Yavrum.”'],
-      [N, 'O mesajı okumadan önce uzun bir gün var. Sabah sekiz kırk, bir saksı, bir kâğıt.']],
+      [N, 'Ama o mesaja daha çok var. Şimdi saat sabahın sekiz kırkı ve elinde saksıdan çıkmış bir kâğıt duruyor.']],
       next: 'b0' },
 
     b0: { set: 'oda', mood: 'safak', bolum: 'Bölüm 2 · Saksıdaki Not', soru: 'Saat 08:41. Nereye koşacaksın?', lines: [
       [N, 'Kâğıdı saksıdan çekiyorsun. Toprak nemli; Ekin gitmeden Profesör’ü sulamış, notu da sonra toprağa gömmüş.'],
       [N, 'Mavi defterden yırtılmış küçük bir sayfa. Ekin bu sefer yavaş ve dikkatli yazmış: “Babam gelirse ona iyi olduğumu söyle. Derslerimin iyi olduğunu söyle. Gerisini söyleme. Lütfen.”'],
       [N, '“Lütfen”in altı iki kere çizilmiş. İkinci çizgi kâğıdı yırtmış.'],
-      [N, 'Dolabın kapağında anayasa duruyor. Dördüncü madde senin el yazınla: “Kimse kimseye yalan söylemeyecek.” Not ise senden tam olarak bunu istiyor.', 'k1_madde_yalan'],
+      [N, 'Dolabın kapağında anayasa duruyor. Dördüncü madde senin el yazınla: “Kimse kimseye yalan söylemeyecek.” Not ise senden tam tersini istiyor.', 'k1_madde_yalan'],
       [N, 'Bir aydır aynı odadasınız. Ekin’in ailesi hakkında tek bildiğin şey, annesine her pazar “burs yattı” dediği.'],
       [N, 'Koridorda iki kişi 214’ün kapısının önünde dikiliyor. Seni görünce biri telefonu cebine sokuyor, öbürü “Günaydın” deyip kaçıyor.'],
       [N, 'Dokuzda vize var. Aşağıda Nurten Abla telefonda, seni görünce elini kaldırıyor: dur. Cebinde Ilgaz arıyor.']],
@@ -51,7 +51,7 @@ export const bolum2 = {
         { t: 'Koşarken Ilgaz’ı aç: “Ekin gitti. Sınavdan sonra anlatırım.”', to: 'b1', set: 'b0_ilgaz', guven: { ilgaz: +1 } }] },
 
     b1: { set: 'okul', on: ['gulay', 'su', 'baris'], sure: 9, soru: 'Telefon titriyor. Ne yapacaksın?', lines: [
-      [N, 'Nurten Abla camı aralıyor, tek cümle söylüyor: “Öğleden sonra yanıma gel, sana göstereceğim bir şey var.” Sonra seni elinle iter gibi amfiye yolluyor.', 'b0_nurten'],
+      [N, 'Nurten Abla camı aralıyor, tek cümle söylüyor: “Öğleden sonra yanıma gel, sana göstereceğim bir şey var.” Sonra eliyle seni amfiye doğru itiyor.', 'b0_nurten'],
       [N, 'Ilgaz telefonda tek kelime soruyor: “Nereye?” Bilmiyorsun. “Tamam” diyor, “sınavdan sonra kapıdayım.”', 'b0_ilgaz'],
       [N, 'Amfi büyük ve buz gibi. En aşağıda Gülay Hoca: gri ceket, kalemli topuz, bir elinde kâğıtlar, öbüründe kronometre.'],
       ['gulay', 'Geç kalan, kâğıdını kapıda alır. Kronometre kimse için durmaz.'],
@@ -64,7 +64,7 @@ export const bolum2 = {
         { t: 'Telefonu kapat. Kâğıda dön.', to: 'b2r', set: 'b1_kapat', varsayilan: true }] },
 
     b2r: { set: 'okul', on: ['gulay', 'su', 'baris', 'ilgaz'], lines: [
-      [N, 'Daha “gönder”e basarken bir el telefonunu masadan alıyor. Gülay Hoca ekrana bakmadan telefonu kendi cebine koyuyor ve yürümeye devam ediyor. Kâğıda dönüyorsun; talep eğrisinin sonuna, farkında olmadan, küçük bir kaktüs çiziyorsun.', 'b1_yazdi'],
+      [N, 'Tam “gönder”e basarken bir el telefonu sıranın altından çekip alıyor. Gülay Hoca ekrana bakmadan telefonu kendi cebine koyuyor ve yürümeye devam ediyor. Kâğıda dönüyorsun; talep eğrisinin sonuna, farkında olmadan, küçük bir kaktüs çiziyorsun.', 'b1_yazdi'],
       [N, 'Telefonu kapatıp kâğıda bir talep eğrisi çiziyorsun. Eğrinin sonuna, farkında olmadan, küçük bir kaktüs ekliyorsun.', 'b1_kapat']],
       next: 'b2' },
 
@@ -141,7 +141,9 @@ export const bolum2 = {
 
     // Ek sahne (yan karakter): müdürlüğün kapısında bekleme listesindeki Mert. Karşılığı b4b'de, listenin yedinci satırında.
     g2liste: { set: 'resmi_daire', soru: 'Kapıdaki çocuğa ne diyeceksin?', lines: [
-      [N, 'Müdürlüğün kapısında bir çocuk oturuyor. Dizlerinin arasında tekerleği bantlı bir valiz, kucağında şeffaf bir dosya.'],
+      [N, 'Nurten Abla başını iki yana sallıyor. “Sormadım” diyor. “Sorsaydım söylerdi. O yüzden sormadım.” Sonra telefonu açıyor.', 'b3b_anne'],
+      [N, 'Nurten Abla telefonu açıyor: “Yok canım, burada kimse kaybolmaz. Sadece geç kalır.”', 'b3b_birak'],
+      [N, 'Öğleden sonra yurt müdürlüğüne iniyorsun. Kapının önünde bir çocuk oturuyor; dizlerinin arasında tekerleği bantlı bir valiz, kucağında şeffaf bir dosya.'],
       [N, 'Dosyanın üstünde kurşun kalemle yazılmış: “Bekleme listesi, 7.” Seni görünce ayağa kalkıyor, “C Blok’tan mısın?” diye soruyor.'],
       [N, '“Her sabah Tuzla’dan iki aktarmayla geliyorum” diyor. “Valizi de getirdim, belki bugün yatak çıkar diye. İki yüz on dörtte biri gitmiş diyorlar. Doğru mu?”'],
       [N, 'İçeriden sekreter sesleniyor: “Mert Kaya, birazdan.” Mert valizini çekmeye kalkınca bantlı tekerlek eşiğe takılıyor.']],
@@ -152,12 +154,10 @@ export const bolum2 = {
         { t: 'Bir şey deme. Kapıyı çal.', to: 'b4', set: 'g2_mert_sus' }] },
 
     b4: { set: 'resmi_daire', on: ['mudur'], soru: 'Cengiz Bey’e ne diyeceksin?', lines: [
-      [N, 'Nurten Abla başını iki yana sallıyor. “Sormadım” diyor. “Sorsaydım söylerdi. O yüzden sormadım.” Sonra telefonu açıyor.', 'b3b_anne'],
-      [N, 'Nurten Abla telefonu açıyor: “Yok canım, burada kimse kaybolmaz. Sadece geç kalır.”', 'b3b_birak'],
-      [N, 'Öğleden sonra yurt müdürlüğündesin. Cengiz Bey’in masasında dosyalar, bir kâse naneli şeker ve Ekin’in geçen yılki fotoğrafı var: saçı uzun, yüzü dolgun.'],
+      [N, 'Sıra sana geliyor. Cengiz Bey’in masasında dosyalar, bir kâse naneli şeker ve Ekin’in geçen yılki fotoğrafı var: saçı uzun, yüzü dolgun.'],
       ['mudur', 'Otur. Şeker al. Korkma. Kimse suçlu değil. Henüz.'],
       ['mudur', 'Ekin reşit, kendi isteğiyle çıkmış. Bu bir kayıp vakası değil. Ama gelecek hafta kayıt denetimi var. Kart, öğrenci belgesi, harç dekontu. Ekin yoksa yatağı on gün içinde başkasına verilir. Bekleme listesinde kırk iki kişi var.'],
-      [N, 'Naneli şekeri kâğıdından çıkarmadan elinde çeviriyor. Sesi bir an müdür sesinden çıkıyor.'],
+      [N, 'Naneli şekeri kâğıdından çıkarmadan parmaklarının arasında çeviriyor. Bir an müdür gibi değil, sıradan biri gibi konuşuyor.'],
       ['mudur', 'Ben de yurtta kaldım. Oda arkadaşım bir gece gitti, dönmedi. Babası ölmüş, kimseye söyleyememiş. Neyse. Ekin sana bir şey söyledi mi?']],
       ipucu: 'Telefon kılıfının arkasında bir not var. Köşesi taşıyor.',
       choices: [
@@ -185,15 +185,15 @@ export const bolum2 = {
       [N, 'Cengiz Bey listeyi alıp çekmecesine koyuyor. “Herkesin bir hikâyesi var” diyor. “Benim işim, hikâyeleri sıraya koymak.”', 'b4b_ekin'],
       [N, 'Cengiz Bey başını sallıyor ama yüzü rahatlamıyor. “Biliyorum” diyor. “Bilmek kolay.”', 'b4b_liste'],
       [N, 'Cengiz Bey listeyi çekmecesine koyuyor ve kapıyı sana kendisi açıyor.', 'b4b_sus'],
-      [N, 'Akşamüstü 214 sessiz. Ekin’in tarafı, birinin taşınıp gittiği bir evin sessizliğinde.']],
+      [N, 'Akşamüstü 214 sessiz. Ekin’in tarafı, taşınıp boşaltılmış bir ev gibi duruyor.']],
       ipucu: 'Ekin her şeyi götürmemiş. Unuttuğu bir şey yoksa, bıraktığı bir şey vardır.',
       oyun: { tur: 'ara', soru: 'Ekin’in köşesinde ne kalmış?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'pervaz', ad: 'Pervaz', t: 'Profesör’ün saksısının arkasında küçük, düz bir çakıl taşı var. Üstüne kurşun kalemle yazılmış: “Moda.”' },
-          { yer: 'sehpa', ad: 'Sehpa', t: 'Ekin’in kimya kitabı. Kenardaki fırın çizimine biri yeni bir şey eklemiş: dumanın içinde küçük bir ay.' },
-          { yer: 'cezve', ad: 'Bakır cezve', t: 'Cezvenin içinde iki çay bardağı ters duruyor. Biri senin, biri onun. İkisi de yıkanmış.' },
-          { yer: 'perde', ad: 'Perde', bos: true, t: 'Perdenin arkası boş. İş ayakkabıları gitmiş.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının kenarında Ekin’in bağcıksız ayakkabısından düşmüş bir parça çamur. O kadar.' }],
+          { yer: 'pervaz', ad: 'Balkon korkuluğu', t: 'Korkuluğun dibinde, Ekin’in akşamları oturduğu köşede küçük, düz bir çakıl taşı var. Üstüne kurşun kalemle yazılmış: “Moda.”' },
+          { yer: 'sehpa', ad: 'Balkon döşemesi', t: 'Balkonun döşemesinde Ekin’in kimya kitabı açık kalmış. Kenardaki fırın çizimine biri yeni bir şey eklemiş: dumanın içinde küçük bir ay.' },
+          { yer: 'cezve', ad: 'Kapı eşiği', t: 'Eşiğin yanında, bir peçetenin üstünde iki çay bardağı ters duruyor. Biri senin, biri onun. İkisi de yıkanmış.' },
+          { yer: 'perde', ad: 'Kapının kenarı', bos: true, t: 'Kapının kenarı boş. İş ayakkabıları gitmiş.' },
+          { yer: 'hali', ad: 'Kırmızı karo', bos: true, t: 'Karoların üstünde Ekin’in bağcıksız ayakkabısından düşmüş bir parça çamur. O kadar.' }],
         sonucMetni: { tamam: 'Bir taş, bir ay, bir fırın. Moda’da gece çalışan bir fırın.', eksik: 'Kapı çalıyor. Aramayı bırakıyorsun.' } },
       choices: [
         { t: 'Moda yazılı taşı buldun.', to: 'g2baris', sonuc: 'tamam', adim: 'o2_not.oda' },
@@ -281,7 +281,7 @@ export const bolum2 = {
         { t: 'Sustur, pil kapağını aç.', to: 'b7', set: 'g2_saat_ac' }] },
 
     b7: { set: 'oda', mood: 'gece', on: ['ilgaz'], soru: 'Ilgaz aşağıda bekliyor. Ne yapacaksın?', lines: [
-      [N, 'Camda bir tık, sonra bir tık daha. Pencereyi açıyorsun.'],
+      [N, 'Camda bir tık, sonra bir tık daha. Balkon kapısını açıyorsun.'],
       [N, 'Aşağıda, sokak lambasının altında, elinde bir avuç çakılla Ilgaz duruyor. Sekizinci sınıfta da böyle yapardı.'],
       ['ilgaz', 'Telefonunu açmadın. Altı kere aradım. Eski usul daha garanti dedim.'],
       [N, 'Alt kattan biri pencereyi açıp “Saat kaç kardeşim!” diye bağırıyor. Ilgaz “Pardon abi” deyip sana dönüyor.'],
@@ -302,7 +302,7 @@ export const bolum2 = {
       [N, 'Pil kapağının içindeki kurşun kalem yazısı aklından çıkmıyor: “Maya, 00.30.” Hangi maya, gece yarısı?', 'g2_saat_ac'],
       [N, 'Saat 03:17’de telefonun titriyor. Fısıltı Kutusu yeni bir şey atmamış; bu sefer doğrudan sana yazmış.'],
       [N, '“214’ün öbür sakini. Sen o odada yatıyorsun, sen biliyorsun. Bize yaz. Kimse bilmeyecek.”'],
-      [N, 'Mesajın altında küçük gri harflerle “görüldü” yazısını bekleyen bir boşluk var. Karşı blokta tek bir pencere yanıyor.']],
+      [N, 'Mesajın altında, “görüldü” yazısının çıkacağı yer boş duruyor. Karşı blokta tek bir pencere yanıyor.']],
       ipucu: 'Bu hesabın arkasında biri var. Ona yazdığın her kelimeyi bir gün yüzüne okuyacaksın.',
       choices: [
         { t: 'Yaz: “Bilmediğin şeyi yazma. Ekin’in bir hikâyesi var, seninki değil.”', to: 'b8b', set: 'g2_dm_yaz', guven: { baris: +1 } },
@@ -323,7 +323,7 @@ export const bolum2 = {
         { t: 'Dokunma. Odaya dön, Profesör’e bak.', to: 'b9', set: 'b8_birak' }] },
 
     b9: { set: 'oda', mood: 'safak', son: true, lines: [
-      [N, 'Soru işareti mürekkep olduğu için tam çıkmıyor. Geriye mavi bir leke kalıyor; en azından artık soru sormuyor.', 'b8_sil'],
+      [N, 'Tükenmez tam çıkmıyor. Geriye mavi bir leke kalıyor; en azından artık bir soru gibi durmuyor.', 'b8_sil'],
       [N, 'Soru işaretinin altına “Burada” yazıyorsun. Kimin burada olduğu belli değil; Ekin mi, sen mi. İkisi de doğru.', 'b8_burada'],
       [N, 'Odaya dönüyorsun. Profesör pervazda, şapkası yamuk. Toprağı hâlâ nemli; üç gün daha dayanır.', 'b8_birak'],
       [N, 'Sabah yedide Nurten Abla’dan bir mesaj geliyor. Bu numarayı ona ne zaman verdiğini hatırlamıyorsun.'],

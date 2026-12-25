@@ -31,16 +31,16 @@ export const bolum8 = {
     ['Gece 03:17’de Fısıltı Kutusu pansiyonu yazdı. 04:31’de Haydar Bey merdivende düştü.']],
   nodes: {
     g8soguk: { set: 'hastane', mood: 'gece', soguk: true, lines: [
-      [N, 'Bir hastanenin yedinci katı. Uzun bir koridor, perdelerle ayrılmış yataklar. Yedinci perdenin önünde bir çift ayakkabı, biri kahverengi bağcıklı.'],
+      [N, 'Hastanenin yedinci katında uzun bir koridor; yataklar perdelerle ayrılmış. Yedinci perdenin önünde bir çift ayakkabı duruyor, birinin bağcığı kahverengi.'],
       [N, 'Perdenin arkasından bir makinenin düzenli sesi geliyor. Bip. Bip.'],
-      [N, 'Oraya varmadan önce bir ambulans, bir telefon ve şafaktan önceki en uzun bir saat var.']],
+      [N, 'Ama oraya varmadan önce bir ambulans, bir telefon ve şafaktan önceki en uzun saat var.']],
       next: 'h0' },
 
     h0: { set: 'hastane', mood: 'safak', on: [], bolum: 'Bölüm 8 · Yüze Söylenmeyen', soru: 'Kimi arayacaksın?', lines: [
       [N, 'Sabah beşi on geçe acilin önündesin. Pansiyon sahibi seni bekliyor, terlikleriyle gelmiş.'],
       [N, '“Gece üçü buçukta bir telefon geldi” diyor. “Köyden, kuzeni. Bir şey göstermiş. Haydar Bey merdivenden inerken telefona bakıyordu, ayağı kaydı.”'],
       [N, 'Hemşire tansiyonunun çok yükseldiğini söylüyor. “Gözlemde kalacak. Yedinci kat. Bilinci yerinde, uyuyor. Yakını siz misiniz?”'],
-      [N, '“Değilim” demek üzereyken bir şey seni durduruyor. “Evet” diyorsun. Bir yakını.'],
+      [N, '“Değilim” demek üzereyken bir şey seni durduruyor. “Evet” diyorsun. Bir çeşit yakını sayılırsın.'],
       [N, 'Telefonunda Ekin’in yeni numarası var, 03:40’tan kalma. Nurten Abla’nın numarası. Saat beşi on beş geçiyor.']],
       ipucu: 'Ekin babasının düştüğünü bilmiyor. Ona kimin söyleyeceğine sen karar veriyorsun.',
       choices: [
@@ -63,7 +63,7 @@ export const bolum8 = {
       [N, 'Kupürü açıyorsun. Kenarına kurşun kalemle bir şey yazılmış, titrek bir elle: “Okusun, yeter. Doktor olmasa da olur.” Kupürü katlayıp geri koyuyorsun.', 'h0c_kupur'],
       [N, 'Ekin ikinci çalışta açıyor. Sesi uykulu değil. “Ne oldu?” diyor, sen daha bir şey söylemeden. Söylüyorsun. Hat bir süre sessiz kalıyor. “Geliyorum.”', 'h0_ekin'],
       [N, 'Nurten Abla ilk çalışta açıyor. “Tamam” diyor, başka bir şey demeden. Yarım saat sonra koridorda Ekin beliriyor; yanında küçük, siyah başörtülü yaşlı bir kadın. Saniye Hanım.', 'h0_nurten'],
-      [N, 'Bekliyorsun. Yedide Haydar Bey’in telefonu çalıyor; hemşire açıyor. “Evladı mı?” diyor. Yarım saat sonra koridorun ucunda gri kapüşon beliriyor. Biri ona sen değil, bir hemşire söylemiş.', 'h0_bekle'],
+      [N, 'Bekliyorsun. Yedide Haydar Bey’in telefonu çalıyor; hemşire açıyor. “Evladı mı?” diyor. Yarım saat sonra koridorun ucunda gri kapüşon beliriyor. Haberi ona sen değil, bir hemşire vermiş.', 'h0_bekle'],
       [N, 'Ekin seni görünce koşmuyor. Yürüyor, çok hızlı yürüyor. Kahverengi bağcıklı ayakkabısı koridorun linoleumunda gıcırdıyor.'],
       [N, 'Yedinci perdenin önünde duruyor. Perdeyi aralıyor. Haydar Bey uyuyor; ağzı hafif açık, bir eli battaniyenin üstünde.'],
       [N, 'Ekin ayakkabılarını çıkarıyor, kimse söylemeden. Perdenin içine giriyor ve babasının elini tutuyor.']],
@@ -74,10 +74,10 @@ export const bolum8 = {
       ipucu: 'Bir adamın düşerken elinden ne düşer? Telefonu, gözlüğü ve bir de her yere taşıdığı bir şey.',
       oyun: { tur: 'ara', soru: 'Haydar Bey’in düşürdüklerini topla.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'islak', ad: 'Islak zemin levhası', t: 'Levhanın dibinde Haydar Bey’in telefonu. Ekranı çatlak, açık kalmış: Fısıltı’nın gönderisi.' },
-          { yer: 'serit', ad: 'Şerit', t: 'Şeridin yanında bir gözlük, bir camı çatlak. Sapına bant sarılmış, eski bir tamir.' },
-          { yer: 'ilan', ad: 'İlan panosu', t: 'Biri panoya iğnelemiş: karga resmi. Altı yaşında bir çocuğun çizdiği, gözlüklü bir karga. Kupürün arasından düşmüş olmalı.' },
-          { yer: 'saat', ad: 'Koridor saati', bos: true, t: 'Saat yediyi on geçiyor. Akrep yelkovandan yorgun.' },
+          { yer: 'islak', ad: 'Yerdeki turuncu desen', t: 'Zemindeki turuncu desenin üstünde Haydar Bey’in telefonu duruyor. Ekranı çatlak, açık kalmış: Fısıltı’nın gönderisi.' },
+          { yer: 'serit', ad: 'Duvardaki mavi şerit', t: 'Mavi şeridin hizasında, duvar dibinde bir gözlük; bir camı çatlak. Sapına bant sarılmış, eski bir tamir.' },
+          { yer: 'ilan', ad: 'Duvardaki yazılar', t: 'Biri duvardaki duyuruların arasına bir resim iğnelemiş. Altı yaşında bir çocuğun çizdiği, gözlüklü bir karga. Kupürün arasından düşmüş olmalı.' },
+          { yer: 'saat', ad: 'Duvar paneli', bos: true, t: 'Paneldeki hemşire çağrı ışığı yanıp sönüyor. Burada düşmüş bir şey yok.' },
           { yer: 'zemin', ad: 'Zemin', bos: true, t: 'Zeminde kimsenin bir şeyi yok. Bir tekerlekli sandalyenin izi, o kadar.' }],
         sonucMetni: { tamam: 'Telefon, gözlük, karga. Hepsini Ekin’in ayakkabılarının yanına bırakıyorsun.', eksik: 'Bir hemşire geçip kalanları topluyor. “Yakınına verin” diyor.' } },
       choices: [
@@ -117,7 +117,7 @@ export const bolum8 = {
       [N, 'Yan perdeden teyze tuşlara gözlükle basıyor; her harfte bir “Hah!” Haydar Bey perdenin arkasından gülümsüyor.', 'g8_teyze_gozluk'],
       [N, 'Yan perdeden teyzenin sesi geliyor; telefonu yine çekmiyor. Hemşire bir kez geldi, bir daha gelmedi.', 'g8_teyze_hemsire'],
       [N, 'Haydar Bey’in çatlak ekranlı telefonu çalıyor. Ekranda “Mehmet Kuzen.” Haydar Bey yüzünü buruşturuyor.'],
-      ['haydar', 'Köy. Hepsi gördü. Kuzenim yolladı o yazıyı. İyi niyetle, “bak oğlun kızın neler yapıyor” diye. Şimdi soracaklar.'],
+      ['haydar', 'Köy. Hepsi gördü. Kuzenim yolladı o yazıyı. İyi niyetle, “bak kızın neler yapıyor” diye. Şimdi soracaklar.'],
       [N, 'Ekin telefona bakıyor. Elleri titremiyor; bunu fark ediyorsun.'],
       ['ekin', 'Ben açayım. Benim hikâyem. Benim ağzımdan duysunlar.']],
       ipucu: 'Bir köy, bir telefon ve “benim ağzımdan” diyen biri.',
@@ -154,9 +154,9 @@ export const bolum8 = {
     h3: { set: 'hastane', on: ['su'], soru: 'Su’ya ne yapacaksın?', lines: [
       ['su', 'Gönderiyi gördüm. Pansiyonu. Merdiveni duydum. Gelmem gerekiyormuş gibi geldi. Bilmiyorum neden.'],
       [N, 'Su’nun gözleri kırmızı; gece hiç uyumamış. Topuzu dağılmış, Nişantaşı yok, Moda Kahve’nin önlüğü çantasından taşıyor.'],
-      [N, 'Yanına oturuyorsun. Su’nun profilini açıyorsun, sırf bir şey yapmak için. Arşivlenmiş hikâyeler, eski, otomatik. Birinde parmağın duruyor.'],
+      [N, 'Yanına oturuyorsun. Sırf elin bir şeyle meşgul olsun diye Su’nun profilini açıyorsun. Öne çıkanlarda eski hikâyeler duruyor. Birinde parmağın takılıyor.'],
       [N, '“Moda 05:02 #sabahrutini.” Bir kahve bardağı, buğulu bir cam. Camın arkasında Sabah Fırını’nın vitrini. Vitrinde önlüklü, kapüşonlu biri. Ekin. Tarih: Ekin’in gittiği haftadan önce.'],
-      [N, 'Su ne gördüğünü görüyor. Telefonunu tutan elleri beyazlıyor. Sabah beşte fırına dünden kalan ekmek almaya gelen biri.'],
+      [N, 'Su neye baktığını görüyor. Telefonunu tutan elleri beyazlıyor. Sabah beşte fırına dünden kalan ekmek almaya gelen biri.'],
       [N, 'Ekin’in sesi aklında: “Korkan birini yazmam.”']],
       ipucu: 'Su’nun ne yaptığını biliyorsun artık. Ne zaman ve kimin ağzından duyulacağına sen karar veriyorsun.',
       choices: [
@@ -174,7 +174,7 @@ export const bolum8 = {
       [N, 'Telefonu Ekin’e gösteriyorsun. Ekin fotoğrafa bakıyor, sonra perdenin aralığından bekleme salonuna, Su’ya.', 'k8_su_ekin'],
       ['ekin', 'Biliyordum. Hep biliyordum. Bunu bana neden gösterdin?', 'k8_su_ekin'],
       [N, 'Su kalkıp gidiyor. Asansörü beklemiyor, merdivenden iniyor. Ekin perdenin içine dönüyor, sana bir şey demeden.', 'k8_su_ekin'],
-      [N, 'Hastanenin penceresinden güneş batıyor.']],
+      [N, 'Koridorun ucundaki pencereden batan güneş görünüyor.']],
       next: 'g8remzi' },
 
     // Ek sahne (yan karakter): Remzi Usta hastaneye ekmekle ve Ekin'in haftalığıyla geliyor. Karşılığı h8'de, 214'te.
@@ -192,7 +192,7 @@ export const bolum8 = {
     h3c: { set: 'hastane', mood: 'gece', on: [], soru: 'Su’ya cevap verecek misin?', lines: [
       [N, 'Remzi Usta zarfı geri cebine koyup asansörün yanındaki sandalyeye oturuyor. “Bekleyeceğim” diyor. “Fırını bu sabah torun açtı, akşamı da o kapatır.”', 'g8_haftalik_geri'],
       [N, 'Remzi Usta giderken perdenin aralığından Haydar Bey’e bakıyor. İki adam birbirine başıyla selam veriyor, tek kelime etmeden. Somunların kokusu koridora yayılıyor.'],
-      [N, 'Akşam yedide Su’dan bir mesaj geliyor. Metrobüsten yazmış belli; harfler sallantılı.'],
+      [N, 'Akşam yedide Su’dan bir mesaj geliyor. Metrobüsten yazdığı belli; harfler sallantılı.'],
       [N, '“Teyzeme söyledim. Her şeyi. Ağladı, sonra bana çorba koydu. Senin de bilmen lazımdı. Ben kötü biri değilim. Korkmuş biriyim. Bu aynı şey değil, değil mi?”'],
       [N, 'Ekranın altında “yazıyor...” bir yanıp bir sönüyor; Su bir şey daha yazmak istiyor ama yazamıyor.'],
       [N, 'Sarp’tan da bir mesaj düşüyor: “Kütüphanedeyim. Gelir misin? Bir şey konuşmam lazım.”']],

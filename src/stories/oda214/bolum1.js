@@ -25,7 +25,7 @@ export const bolum1 = {
     g1soguk: { set: 'oda', mood: 'gece', soguk: true, lines: [
       [N, 'Saat dördü on iki geçiyor. Karanlık bir yurt odasında biri, ses çıkarmamaya çalışarak çantasının fermuarını çekiyor.'],
       [N, 'Pencerenin önündeki kaktüse eğilip bir şey fısıldıyor, sonra kapıyı çok yavaş açıp çok yavaş kapatıyor.'],
-      [N, 'O boşalan yatağın sahibini daha tanımıyorsun. Bu gece gelmeden bir ay önce, eylülün ilk günü, elinde valizle yurdun kapısındasın.']],
+      [N, 'Boşalan yatağın sahibini henüz tanımıyorsun. Bu geceden bir ay önce, eylülün ilk günü, elinde valizle yurdun kapısındasın.']],
       next: 'a0' },
 
     a0: { set: 'apartman', on: ['nurten'], bolum: 'Bölüm 1 · Yurtta İlk Gece', soru: 'Nurten Abla’ya ne diyeceksin?', lines: [
@@ -200,17 +200,17 @@ export const bolum1 = {
       next: 'g1ara' },
 
     g1ara: { set: 'oda', lines: [
-      [N, 'Pazar sabahı uyandığında Ekin’in yatağı çoktan toplanmış. Nereye gittiğini söylememiş; zaten sormak yasak.'],
-      [N, 'Oda bir saatliğine senin. Sormak yasak ama bakmak yasak değil.']],
+      [N, 'Pazar sabahı uyandığında Ekin’in yatağı çoktan toplanmış. Nereye gittiğini söylememiş, sen de sormamışsın.'],
+      [N, 'Oda bir saatliğine senin. Anayasada sormak yasak; bakmakla ilgili bir madde yok.']],
       ipucu: 'Bu odada iki kişi yaşıyor ama biri izini siliyor. Silemediği yerlere bak.',
       oyun: { tur: 'ara', soru: 'Ekin’in köşesi sana ne anlatıyor?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'pervaz', ad: 'Pencere pervazı', t: 'Pervazda Profesör. Saksının dibinde bir tutam beyaz toz var. Parmağını sürüyorsun: un.' },
-          { yer: 'perde', ad: 'Mor perde', t: 'Perdenin arkasında bir çift iş ayakkabısı duruyor. Kaymaz taban, beyaz, burnunda kurumuş bir hamur lekesi.' },
-          { yer: 'cezve', ad: 'Bakır cezve', t: 'Cezvenin yanında yasak ısıtıcının kablosu dolabın arkasına itilmiş. Fişin üstünde bir şerit un.' },
-          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Karşı blokta biri pencereden çamaşır sarkıtmış. Rüzgâr bir çorabı alıp götürüyor.' },
-          { yer: 'sehpa', ad: 'Sehpa', bos: true, t: 'Sehpada senin pestilin. Ekin bir dilim almış, yerine bir not koymuş: “Teşekkürler.”' },
-          { yer: 'hali', ad: 'Yuvarlak halı', bos: true, t: 'Halıda senin çorabın. Yurdun ilk haftası böyle geçiyor.' }],
+          { yer: 'pervaz', ad: 'Balkon korkuluğu', t: 'Korkuluğa beyaz bir önlük asılmış, kurusun diye. Cebinden bir tutam toz dökülüyor. Parmağını sürüyorsun: un.' },
+          { yer: 'perde', ad: 'Kapının kenarı', t: 'Kapının kenarında, dolabın gölgesinde bir çift iş ayakkabısı duruyor. Kaymaz taban, beyaz, burnunda kurumuş bir hamur lekesi.' },
+          { yer: 'cezve', ad: 'Kapı eşiği', t: 'Eşiğin dibinden yasak ısıtıcının kablosu geçiyor, dolabın arkasına itilmiş. Fişin üstünde bir şerit un.' },
+          { yer: 'pencere', ad: 'Balkon kapısının camı', bos: true, t: 'Camın ardında, karşı blokta biri balkona çamaşır asmış. Rüzgâr bir çorabı alıp götürüyor.' },
+          { yer: 'sehpa', ad: 'Balkon döşemesi', bos: true, t: 'Balkonda, bir tabağın içinde senin pestilin. Ekin bir dilim almış, yerine bir not koymuş: “Teşekkürler.”' },
+          { yer: 'hali', ad: 'Kırmızı karo', bos: true, t: 'Kırmızı karoların üstünde senin çorabın. Yurdun ilk haftası böyle geçiyor.' }],
         sonucMetni: { tamam: 'Un, iş ayakkabısı, unlu bir fiş. Ekin gece bir yerde çalışıyor. Ama sormak yasak.', eksik: 'Kapıda anahtar sesi geliyor. Ekin dönüyor, sen de çok masum bir yüzle pestil yiyorsun.' } },
       choices: [
         { t: 'Ekin’in köşesini tanıdın.', to: 'g1ilgaz', sonuc: 'tamam', adim: 'o1_oda.oda' },

@@ -37,8 +37,8 @@ export default { id: 'oda214', ad: 'Oda 214’te Biri Eksik', tur: 'Kampüs gize
     saat_317: { ad: 'Saat 03:17', t: 'Fısıltı Kutusu’nun bütün gönderileri gece tam 03:17’de düşüyor. Zamanlanmış değil: o saatte biri uyanık ve elle atıyor.' },
     kayit_dondurma: { ad: 'Dondurulmuş kayıt', t: 'Sarp’ın öğrenci işlerinde gördüğü ekran: Ekin’in kaydı bahar döneminde donduruldu. Ekin geçen dönemden beri öğrenci değil.' },
     burs_defteri: { ad: 'Mavi defter', t: 'Ekin’in defterinde Yıldız Vakfı’nın yolladığı her burs, tarihiyle yazılı. Hiçbiri harcanmamış. Sayfanın başında: “Geri ödenecek.”' },
-    sari_kilif: { ad: 'Sarı yansıma', t: 'Fısıltı Kutusu’nun parti gecesi attığı fotoğrafta, camda çekenin yansıması: sarı bir telefon kılıfı.' },
-    su_firin: { ad: 'Sabah rutini', t: 'Su’nun arşivlenmiş bir hikâyesi: “Moda 05:02 #sabahrutini”. Arkada Sabah Fırını’nın vitrini. Ekin oradaydı; Su da.' },
+    sari_kilif: { ad: 'Sarı yansıma', t: 'Fısıltı Kutusu’nun parti gecesi attığı fotoğrafta, aynada çekenin yansıması: sarı bir telefon kılıfı.' },
+    su_firin: { ad: 'Sabah rutini', t: 'Su’nun öne çıkanlardaki eski bir hikâyesi: “Moda 05:02 #sabahrutini”. Arkada Sabah Fırını’nın vitrini. Ekin oradaydı; Su da.' },
     dm_dil: { ad: 'İhbar mesajı', t: 'Ekin’i ihbar eden asıl mesaj: “Gerçekten çok kritik, herkes bilmeli.” Herkes doğru yazılmış. Bunu hesabın sahibi yazmadı.' }
   },
   sonlar,

@@ -32,13 +32,13 @@ export const bolum9 = {
     g9soguk: { set: 'apartman', mood: 'gece', soguk: true, lines: [
       [N, 'Gece üçe on var. Bir yurt mutfağında ocağın üstünde bir tencere kaynıyor. Masada açık bir laptop, ekranda yarım bir taslak.'],
       [N, 'Kapıda iki gölge duruyor; biri içeri girmek istiyor, biri kolundan tutuyor.'],
-      [N, 'O mutfağa varmadan önce bütün bir perşembe var.']],
+      [N, 'Ama o mutfağa varmadan önce koca bir perşembe var.']],
       next: 'i0' },
 
     i0: { set: 'oda', mood: 'safak', on: [], bolum: 'Bölüm 9 · Üçü On Yedi Geçe', soru: 'Profesör’ün yavrusuna ne yapacaksın?', lines: [
       [N, 'Perşembe sabahı beşi yirmi geçe uyanıyorsun. Pervazdaki Profesör’ün dibinde, toprağın kenarında küçük, yeşil bir şey belirmiş.'],
-      [N, 'Bir yavru. Parmak ucu kadar. Dikenleri daha yumuşak, şapkası yok.'],
-      [N, 'Ekin’in yatağı toplu; dün gece hastaneye döndü. Telefonda bir mesajı var: “Babam yarın çıkıyor. Dekanlıktan sonra. Profesör nasıl?”'],
+      [N, 'Parmak ucu kadar bir yavru; dikenleri daha yumuşak, şapkası yok.'],
+      [N, 'Ekin’in yatağı toplu; geceleri yine hastanede kalıyor. Telefonda bir mesajı var: “Babam yarın çıkıyor. Dekanlıktan sonra. Profesör nasıl?”'],
       [N, 'Pervazdaki iki kaktüse bakıyorsun; biri yamuk şapkalı, biri şapkasız.']],
       ipucu: 'Bir kaktüs yavru verdi. Bunu ilk kime söyleyeceğin küçük bir şey değil.',
       choices: [
@@ -70,7 +70,7 @@ export const bolum9 = {
       ['su', 'Hastanede söyledim. Hepsini. Sen biliyorsun. Yarın dekanlıkta herkes bilecek mi?', 'k8_su_yuzles'],
       ['su', 'Fırının kapısındaki fotoğrafı ben çektim. Buradan, bu camdan. Pansiyonu da ben yazdım. İhbarı... onu yarın söyleyeceğim. Sana değil, Ekin’e.', 'k8_su_bekle'],
       ['su', 'Ekin’e gösterdin. Biliyorum. Bana bakmadı bile. Haklı.', 'k8_su_ekin'],
-      [N, 'Su önlüğünü katlayıp istifa zarfının yanına koyuyor. Kılıfında eksik taşın yerine küçük, beyaz bir yapışkan yapıştırmış.']],
+      [N, 'Su önlüğünü katlayıp istifa zarfının yanına koyuyor. Telefon kılıfındaki eksik taşın yerine küçük, beyaz bir çıkartma yapıştırmış.']],
       ipucu: 'Su yarın dekanlığa gelecek mi? Senin söylediğin son şey aklında olacak.',
       choices: [
         { t: '“Yarın onda dekanlığın önüne gel. Ekin’e kendin söyle.”', to: 'i1', set: 'i0c_gel', guven: { su: +1 } },
@@ -81,7 +81,7 @@ export const bolum9 = {
       [N, 'Su başını sallıyor. “Gelirim” diyor. “Korkarak gelirim.”', 'i0c_gel'],
       [N, 'Su “Peki” diyor. Kapıdaki çan arkandan çalıyor.', 'i0c_sen'],
       [N, 'Su bir şey demiyor. Kahve makinesini kapatıyor; makine uzun bir buhar sesiyle susuyor.', 'i0c_gelme'],
-      [N, 'Öğlen çimlerde Ilgaz ve Sarp yan yana oturmuş, aralarında Ilgaz’ın laptopu ve kafedeki peçete. 03:17.'],
+      [N, 'Öğlen çimlerde Ilgaz ve Sarp yan yana oturmuş, aralarında Ilgaz’ın laptopu ve üstünde 03:17 yazan kafe peçetesi.'],
       ['ilgaz', 'Laptopun geçmişine baktım. Her gece üçü on beşte açılıyor. Dün gece de açıldı. Ben odada uyurken.'],
       ['sarp', 'Ben radyodan çıkışta D Blok’un mutfağının ışığını gördüm. Her gece üçte yanıyor. Barış pilav yapıyor, herkes biliyor. Ama tencere hep üçü yirmide iniyor.'],
       [N, 'İkisi sana bakıyor. Bir kez daha, aynı anda.']],
@@ -135,11 +135,11 @@ export const bolum9 = {
       ipucu: 'Rüzgâr kâğıtları taşıyor. Hepsi önemli değil, ama biri yarın için önemli.',
       oyun: { tur: 'ara', soru: 'Gülay Hoca’nın kâğıtlarını topla.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'sol_tarh', ad: 'Sol tarh', t: 'Tarhın içinde bir vize kâğıdı. Kenarında Gülay Hoca’nın kırmızı kalemle çizdiği küçük bir kaktüs.' },
-          { yer: 'sag_saksi', ad: 'Sağ saksı', t: 'Saksının dibinde yarınki komisyonun gündemi. Üçüncü madde: “Aydemir, Ekin. Bahar dönemi dönüş başvurusu.”' },
-          { yer: 'yol', ad: 'Yol', t: 'Yolun ortasında küçük bir not: “Cuma: sabır.” Gülay Hoca’nın yazısı.' },
-          { yer: 'kapi', ad: 'Kapı', bos: true, t: 'Kapının önünde yalnızca kuru yapraklar var.' },
-          { yer: 'sacak', ad: 'Saçak', bos: true, t: 'Saçakta bir güvercin. Kâğıt değil, simit bekliyor.' }],
+          { yer: 'sol_tarh', ad: 'Çiçek tarhı', t: 'Çiçek tarhının içinde bir vize kâğıdı. Kenarında Gülay Hoca’nın kırmızı kalemle çizdiği küçük bir kaktüs.' },
+          { yer: 'sag_saksi', ad: 'Kırmızı çiçekler', t: 'Kırmızı çiçeklerin arasına yarınki komisyonun gündemi takılmış. Üçüncü madde: “Aydemir, Ekin. Bahar dönemi dönüş başvurusu.”' },
+          { yer: 'yol', ad: 'Toprak yol', t: 'Toprak yolun ortasında küçük bir not: “Cuma: sabır.” Gülay Hoca’nın yazısı.' },
+          { yer: 'kapi', ad: 'Taş duvar', bos: true, t: 'Taş duvarın dibinde yalnızca kuru yapraklar var.' },
+          { yer: 'sacak', ad: 'Ağaç', bos: true, t: 'Ağacın dalında bir güvercin. Kâğıt değil, simit bekliyor.' }],
         sonucMetni: { tamam: 'Vize kâğıdı, gündem, “sabır.” Gülay Hoca hepsini termosunun altına koyuyor.', eksik: 'Rüzgâr dinince Gülay Hoca kalan kâğıtları kendisi topluyor.' } },
       choices: [
         { t: 'Gülay Hoca’nın kâğıtlarını topladın.', to: 'i1d', sonuc: 'tamam', set: 'g9_gulay', guven: { ekin: +1 } },
@@ -156,7 +156,7 @@ export const bolum9 = {
         { t: '“Kararsızlara ne söylemeliyim?”', to: 'i1e', set: 'i1d_ne' },
         { t: '“İhbarcı gelirse ne olur?”', to: 'i1e', set: 'i1d_ihbar' }] },
 
-    i1e: { set: 'oda', mood: 'gece', on: ['haydar'], soru: 'Haydar Bey’e ne söz vereceksin?', lines: [
+    i1e: { set: 'oda', mood: 'gece', on: ['haydar'], soru: 'Haydar Bey’e ne diyeceksin?', lines: [
       [N, 'Gülay Hoca gülümsüyor. “Kimse hazır değildir” diyor. “İyi yalan.”', 'i1d_hazir'],
       [N, 'Gülay Hoca “Gördüğünü” diyor. “Yorumunu değil. Kararsızlar yorumdan korkar.”', 'i1d_ne'],
       [N, 'Gülay Hoca termosunu kapatıyor. “Gelirse gelir” diyor. “Bir dilekçe başka birinin pişmanlığıyla reddedilmez.”', 'i1d_ihbar'],
@@ -176,7 +176,7 @@ export const bolum9 = {
       [N, 'Haydar Bey “Kızmadım” diye tekrarlıyor. “Bunu her yerde söylerim. Dekanlık da bir yer.”', 'i1e_kizmadim'],
       [N, 'Gece biri on geçe telefonun çalıyor. Ekin, hastanenin koridorundan; sesi fısıltı.'],
       ['ekin', 'Babam uyudu. Ben uyuyamıyorum. Yarın sabah dokuzda kampüsteyim. Sonra dekanlık.'],
-      ['ekin', 'Bir şey duydum. Bu gece bir şey olacakmış. Nurten Abla Saniye Hanım’a söylemiş, Saniye Hanım bana. Bu ev zinciri hiç kopmuyor.'],
+      ['ekin', 'Bir şey duydum. Bu gece bir şey olacakmış. Nurten Abla Saniye Hanım’a söylemiş, Saniye Hanım bana. Bu zincir hiç kopmuyor.'],
       [N, 'Ekin bir süre susuyor. Koridorda bir tekerlekli sandalye geçiyor.'],
       ['ekin', 'Ne yaparsan yap, kimseyi kırma. Fısıltı’yı yazan da birinin oda arkadaşı. Söz mü?']],
       ipucu: 'Ekin bu gece ne olacağını bilmiyor. Ama senden bir söz istiyor.',
@@ -187,7 +187,7 @@ export const bolum9 = {
 
     // Ek sahne (yan karakter): 216'daki kız son gönderiden korkuyor. Karşılığı i6'da, hesap kararından hemen önce.
     g9komsu: { set: 'oda', mood: 'gece', soru: 'Karşı odadaki kıza ne diyeceksin?', lines: [
-      [N, 'Gece yarısını yirmi geçe kapın tıklıyor. Karşı odadan, 216’dan bir kız; birinci sınıf, adını hiç sormadın. Elinde telefonu, gözleri şiş.'],
+      [N, 'Gece yarısını yirmi geçe kapın tıklıyor. Karşı odadan, 216’dan bir kız; birinci sınıf, adını hiç sormamıştın. Elinde telefonu, gözleri şiş.'],
       [N, '“Bu gece son gönderi varmış” diyor. “Herkesin sırrı. Benim de bir şeyim var, annem bilmiyor. Sizin odayı yazmışlardı ya, sen bilirsin diye düşündüm.”'],
       [N, 'Telefonunda Fısıltı’nın sayfası açık. En üstte tek bir cümle: “Perşembe, 03:17. Herkez.”']],
       ipucu: 'Bu gece o hesabın önünde duracak kişi sensin. Kızın bunu bilmesi gerekmiyor.',
@@ -282,10 +282,10 @@ export const bolum9 = {
       ['baris', 'Sarp. Özür dilerim. Senin sesinle uyuyordum. Sonra senin sırrını herkesin önüne attım. Bunun bir açıklaması yok.', 'i5_ozur'],
       [N, 'Sarp uzun bir süre Barış’a bakıyor. “Dördüncü kez” diyor sonunda. “Bunu ben de söylerdim. Daha iyi söylerdim.”', 'i5_ozur'],
       ['baris', 'Çünkü pansiyon gönderisinden sonra bir adam merdivenden düştü. Ben attım onu. Son satırı ben ekledim. Herkez bilsin. Ben. O adam hastanede.', 'i5_neden'],
-      [N, 'Tencerenin altını kapatıyorsun. Pilav yanmak üzereymiş. Barış sana bakıyor; ilk kez biri onun pilavını kurtardı.', 'i5_tencere'],
+      [N, 'Tencerenin altını kapatıyorsun. Pilav yanmak üzereymiş. Barış sana bakıyor; ilk kez biri onun pilavını kurtarıyor.', 'i5_tencere'],
       ['ilgaz', 'Ben seni o gece gördüm. Oryantasyon gecesi. Laptopumda siyah bir sayfa. Bir şey demedim. Sustum. Ben de suçluyum.'],
       [N, 'Ilgaz’ın sesi titremiyor. Barış başını kaldırıp ona bakıyor.', '!k9_suc_ilgaz'],
-      [N, 'Ilgaz sana bakmıyor. Bunu sana değil, Barış’a söylüyor; az önce onu suçlayan sana değil.', 'k9_suc_ilgaz'],
+      [N, 'Ilgaz sana bakmıyor; bunu az önce onu suçlayan sana değil, Barış’a söylüyor.', 'k9_suc_ilgaz'],
       [N, 'Saat üçü on beş geçiyor. Ekranda taslak bekliyor. Barış bir peçetenin arkasına bir şey yazıp masaya bırakıyor: hesabın şifresi.']],
       next: 'i6' },
 
@@ -346,7 +346,7 @@ export const bolum9 = {
     i7: { set: 'bahce', mood: 'safak', on: ['ilgaz?!k9_hesap_yayinla', 'sarp?!k9_hesap_yayinla'], soru: 'Şafağı kiminle karşılayacaksın?', lines: [
       [N, 'Şafak sökerken çimlere çıkıyorsunuz. Barış odasına dönüyor; kapıda Ilgaz’a “Laptopunu yarın temizleyip veririm” diyor. Ilgaz “Pirinçleri de” diyor.', '!k9_hesap_yayinla'],
       [N, 'Şafak sökerken çimlerde yalnızsın. Telefonun durmadan titriyor. Bildirimleri kapatıyorsun, ekran yine yanıyor.', 'k9_hesap_yayinla'],
-      [N, 'Ilgaz bir ağacın altında oturmuş, bir yandan simidini bölüyor. Sarp bankta, kulaklığın biri kulağında; final için not tekrar ediyor.', '!k9_hesap_yayinla'],
+      [N, 'Ilgaz bir ağacın altında oturmuş, simidini bölüyor. Sarp bankta, kulaklığın biri kulağında; final için not tekrar ediyor.', '!k9_hesap_yayinla'],
       [N, 'Uzakta, ağacın altında Ilgaz. Bankta Sarp. İkisi de sana bakmıyor.', 'k9_hesap_yayinla'],
       [N, 'Telefonu kapattığında Ekin’in son sözü kulağında: “Tamam. Şimdi biraz uyuyabilirim.”', 'g9_ekin_anlat'],
       [N, 'Ekin “Peki” deyip kapatıyor. Sesinde sorulmamış bir soru kalıyor.', 'g9_ekin_yarin'],

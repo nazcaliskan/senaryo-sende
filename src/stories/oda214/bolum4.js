@@ -35,7 +35,7 @@ export const bolum4 = {
     g4soguk: { set: 'iskele', mood: 'safak', soguk: true, lines: [
       [N, 'Kadıköy iskelesinde, sabahın ilk ışığında, takım elbiseli yaşlı bir adam martılara simit atıyor. Her simidi üçe bölüp öyle atıyor.'],
       [N, 'Ayağının dibinde bir fırın poşeti var; içinde sığmayan bir şey.'],
-      [N, 'O adamla buraya kadar gelmeden önce bir danışma, bir pasta kutusu ve tek bir soru var.']],
+      [N, 'Ama bu sabaha gelmeden önce bir danışma, bir pasta kutusu ve cevap bekleyen tek bir soru var.']],
       next: 'd0' },
 
     d0: { set: 'apartman', mood: 'safak', on: ['haydar', 'nurten'], bolum: 'Bölüm 4 · Sabaha Karşı', soru: 'Haydar Bey’e ne diyeceksin?', lines: [
@@ -106,14 +106,14 @@ export const bolum4 = {
         { id: 'fis', delil: 'firin_fis', sonuc: 'yanlis', tepki: 'Remzi Usta fişi tanıyor. “Bunu ben yazdım” diyor. “Ama bunu bir cepten herkes alabilir.”' },
         { id: 'pasta', ad: 'Pasta kutusu', t: 'Üstünde “Doktor Ekin’e” yazıyor.', sonuc: 'yanlis', tepki: 'Remzi Usta kutuya bakıyor ve yüzü değişiyor. “Babası mı geldi?” diye soruyor. “Kapıyı kapatmam lazım.”' },
         { id: 'simit', ad: 'Cebindeki yarım simit', t: 'Ilgaz’dan kalma.', sonuc: 'komik', tepki: 'Remzi Usta simide bakıp burnundan gülüyor. “Bizim değil bu” diyor. “Bizimki daha çıtır.”' }],
-        sonucMetni: { dogru: 'Remzi Usta kepengi arkandan indiriyor. “Gel” diyor. “Hamur, sen de gel.”', yanlis: 'Remzi Usta başını iki yana sallıyor ama seni kovmuyor.', komik: 'Remzi Usta güldü. Bu da bir şey.' } },
+        sonucMetni: { dogru: 'Remzi Usta kepengi arkandan indiriyor. “Gel” diyor. “Hamur, sen de gel.”', yanlis: 'Remzi Usta başını iki yana sallıyor ama seni kovmuyor.', komik: 'Remzi Usta gülüyor. Bu da bir şey.' } },
       choices: [
         { t: 'Remzi Usta sana güvendi.', to: 'd2b', sonuc: 'dogru', set: 'd2_guven', adim: 'o4_iz.remzi' },
         { t: 'Remzi Usta’yı yarı yarıya ikna ettin.', to: 'd2b', set: 'd2_yarim' }] },
 
     d2b: { set: 'kafe', mood: 'safak', on: ['remzi'], soru: 'Remzi Usta’ya ne soracaksın?', lines: [
-      [N, 'Remzi Usta seni tezgâhın arkasına alıyor. Hamur peşinden geliyor, un çuvalının üstüne kıvrılıyor.', 'd2_guven'],
-      [N, 'Remzi Usta bir süre seni süzüyor. “Ekin’in yüzü sende bir yerde var” diyor sonunda. “Yorgunluğu. Gel bakalım.”', 'd2_yarim'],
+      [N, 'Remzi Usta seni tezgâhın arkasına alıyor. Vitrindeki beyaz kedi, adı Hamur’muş, peşinizden gelip un çuvalının üstüne kıvrılıyor.', 'd2_guven'],
+      [N, 'Remzi Usta bir süre seni süzüyor. “Ekin’in yüzü sende bir yerde var” diyor sonunda. “Yorgunluğu. Gel bakalım.” Vitrindeki beyaz kedi de peşinizden geliyor; adı Hamur’muş.', 'd2_yarim'],
       ['remzi', 'Nisandan beri burada. Gece yarısı gelir, altıda çıkar. Elleri hızlıdır. Hamuru dinler, acele etmez.'],
       ['remzi', 'Gittiği gece buraya geldi. İki gece arka odada, un çuvallarının arasında uyudu. Sonra başka bir yere geçti. Güvende. Nerede olduğunu ben de bilmiyorum, bilmek de istemiyorum.'],
       [N, 'Tezgâhta soğumaya bırakılmış simitlerin buharı yükseliyor. Remzi Usta birini kâğıda sarıp sana uzatıyor.']],
@@ -178,7 +178,7 @@ export const bolum4 = {
 
     // Ek sahne (küçük gizem): Moda yokuşunda kahvecinin basamağında pembe bir taş. Karşılığı d8b'de, Su'nun kılıfında.
     g4tas: { set: 'sokak', mood: 'safak', soru: 'Basamaktaki taşı ne yapacaksın?', lines: [
-      [N, 'Remzi Usta güldü mü, belli değil. “Ben sularım” diyor. “Ekin bana bıraktı. Sen de büyüğüne bak.”', 'd3c_asistan'],
+      [N, 'Remzi Usta gülüyor mu, belli değil. “Ben sularım” diyor. “Ekin bana bıraktı. Sen de büyüğüne bak.”', 'd3c_asistan'],
       [N, 'Remzi Usta numarayı takvimin kenarına, bugünün altına yazıyor. “E.” harfinin yanına.', 'd3c_numara'],
       [N, 'Yokuştan inerken karşı kaldırımdaki kahvecinin önünden geçiyorsun. Az önce camın arkasında telefon kaldıran biri vardı; şimdi ışıklar sönük, kapıda “Kapalı” levhası.'],
       [N, 'Basamağın kenarında güneşte parlayan küçük bir şey var: pembe, yapıştırmalı bir taş. Arkasında hâlâ yapışkan.'],
@@ -198,7 +198,7 @@ export const bolum4 = {
       ['haydar', 'Gel evladım. Bunlar köydeki kargalara benzemiyor. Bunlar arsız. Ama aç.'],
       [N, 'Yanına oturuyorsun. Pasta kutusu dizlerinin üstünde.'],
       ['haydar', 'Ekin küçükken bir karga yavrusu bulmuştu. Kanadı kırık. Adını Profesör koydu. Gözlüklü gibi duruyordu diye. Bir yaz baktı, sonra uçurdu.'],
-      [N, 'Profesör. Pervazdaki kaktüs. Ekin, babasının bu hikâyeyi hatırladığını biliyor mu, merak ediyorsun.'],
+      [N, 'Pervazdaki kaktüsün adı demek oradan geliyor. Ekin, babasının bu hikâyeyi hâlâ hatırladığını biliyor mu?'],
       ['haydar', 'Fırın dedin ya. Ben gidip bakmayacağım. Kapıdan girip onu orada görürsem, ikimiz de bir şey kaybederiz.', 'k4_haydar_dogru'],
       ['haydar', 'Laboratuvar dedin. Ben laboratuvar nedir bilmem. Ama sen bilirsin. Sana güveniyorum.', 'k4_haydar_ort'],
       ['haydar', 'Kendisi anlatacak dedin. Ben de bekleyeceğim. Ama bu hafta bitmeden. Annesi soruyor.', 'k4_haydar_yarim']],
@@ -292,7 +292,7 @@ export const bolum4 = {
 
     d7: { set: 'oda', mood: 'gece', sure: 12, soru: 'Bu fotoğrafa ne yapacaksın?', lines: [
       [N, 'Saat 03:17. Telefonun titriyor. Fısıltı Kutusu.'],
-      [N, 'Bir fotoğraf: sen, bu sabah, Sabah Fırını’nın kepenginin önünde eğilirken. Deniz tarafından çekilmiş. Fotoğrafın sol köşesinde pembe, bulanık bir şey var, çekenin parmağı ya da kılıfı.'],
+      [N, 'Bir fotoğraf: sen, bu sabah, Sabah Fırını’nın kepenginin önünde eğilirken. Karşı kaldırımdan çekilmiş. Fotoğrafın sol köşesinde pembe, bulanık bir şey var, çekenin parmağı ya da kılıfı.'],
       [N, 'Altında: “214’ün öbür sakini sabahın yedisinde Moda’da bir fırında. Burs fırına mı gidiyor? Herkez merak ediyor.”'],
       [N, 'Bir satır daha var: “Bize yazmıştı, ‘önce sen anlat’ demişti. Anlattık.”', 'g2_dm_oyna'],
       [N, 'Gönderinin altında küçük bir yazı: “Düzenlendi.” Saat 03:17’de atılmış, 03:18’de düzeltilmiş. Biri gerçekten o saatte uyanık ve kendi eliyle yazıyor.'],
@@ -337,7 +337,7 @@ export const bolum4 = {
       [N, 'Cebindeki pembe taş parmaklarının arasında. Kılıftaki boşluk tam o büyüklükte.', 'g4_tas_cep'],
       [N, 'Moda’daki kahvecinin karanlık camı aklına geliyor. “Kapalıyız” diye bağıran ses bu sesti.', 'g4_tas_seslen'],
       ['baris', 'Ben dün gece erken yattım. Yemin ederim. Fotoğrafı sabah gördüm.'],
-      [N, 'Kimse Barış’a ne zaman yattığını sormadı. Barış kendi sözünü fark edip patatese uzanıyor.']],
+      [N, 'Oysa kimse Barış’a ne zaman yattığını sormamıştı. Barış kendi sözünü fark edip patatese uzanıyor.']],
       ipucu: 'Bu masada iki kişi gereğinden fazla açıklama yaptı.',
       choices: [
         { t: 'Su’ya: “Dün sabah Moda’da mıydın?”', to: 'd9', set: 'd8b_su', guven: { su: -1 } },
