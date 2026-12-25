@@ -141,3 +141,28 @@ Gizem kuralı: yeni ipuçları yalnızca oyuncunun gördüğü delillerden (Defn
   çaycı içinde çay satıyor; can simidinin altında Tolga’nın çantasından kupanın kulpu → g6_bardak_tam / g6_bardak_eksik (v4’te kâğıt bardak).
   v3b -> g6kavga: Kadıköy’de masa kurulmadan kavga (Tolga simit, Defne brif, Kaan kadraj); balıkçı “Belediye mi dağıtıyor?” deyip oturur, beşinci
   dakikada uyur. v7c -> g6sohbet: pazar gecesi Nurten Abla yazar (anahtar yeleğinin öbür cebindeymiş) → g6_nurten_beraber / g6_nurten_yalniz (v8’de).
+
+## Görevler ve mini oyunlar (7-10. bölüm eki)
+Kanonu değiştirmez. Oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; bayrak aynı bölümde bir satırda anılır. Görev ödüllerinde güven yok; sonların kimlikleri, koşulları ve ödülleri aynı.
+Gizem kuralı: oyunların içeriği tarafsız (kedi, çay, şal, dolma); yeni delil yok, sızdırıcı daha açık hâle getirilmedi, suçlama düğümüne (z3, z4k, z4z) yalnızca bir ipucu satırı eklendi.
+- 7: soğuk açılış (halıda çekmece, titreyen kurşun kalem). Görev `i7_mezar` (kagit = g7ara, mezar = g0c kararı, anne = g7kanit, selma = g2 kararı; 3 yeter; ödül i7_mezar: g6’da “kimse senin
+  yerine bir şeyi çözmüyor” satırı). Yan `i7_yan` (arda = g7sohbet, mulakat = g6 kararı). g0 bölündü (g0c); g7ara: Brif üç kâğıt kaçırır (saksıda kedi maması, kolonda “Çiğne,
+  unut”, Demlik kapısında Kaan’ın “Kahve. Kalem. Uyku.” listesi) → g7_mezar_toplu / _dagik (g1). g1b -> g7sohbet: saat 01.12 Arda (“geleneği bozmayayım dedim”, Fermuar sol çorabı
+  yedi, “sana bir tilki çizdim”) → g7_arda_gece / _kisa (g3b’de üzgün tilkili bardak). g1c bölündü (g1d); g7kanit (kim anne): Feride’nin bardağı ya da Defne’nin “Ortak.” notu (ittifak)
+  doğru, bordro yanlış, Kaan’ın notu (mezar_sen) ve gül lokumu komik → g7_anne_bardak / _sus (g5). g2 süreli (varsayılan kaan_sus). g2c’de 6. bölümün g6_nurten_beraber’i; g2c’de Nurten
+  sahnede, g4b’deki annenin telefonu anlatıcıya.
+- 8: soğuk açılış (örtünün altında iki göz, aralık kapı). Görev `i8_kafes` (nurten = k2c kararı, kaan = g8sohbet, brif = g8ara, dans = k5c kararı; 3 yeter; ödül i8_kafes: k9’da
+  kibrit satırı). Yan `i8_yan` (baba = k4 kararı, sal = g8sira). k2d -> g8sohbet: izindeki Kaan annesinin iki tavasından (soğanlı / soğansız) → g8_kaan_yakin / _uzak (k3’te soğansız
+  menemen kabı); k3’te 4. bölümün g4_kaan_inan’ı; k3 süreli (varsayılan kaan_bekle). k5 bölündü (k5c): g8masa (Selma ile Nurten: maaş yerine turşu, “Selma Hanım bugün de terlikle geldi”
+  defterleri) -> g8ara (gazino: sandalyede boş hellim tabağı, masa ayağında tüy, örtünün altında Brif) → g8_brif_bulundu / _kayip (k7). k7b bölündü (k7c): g8sira (annenin nişan
+  şalını terzi usulü katla: ikiye kenar kenara → püsküller içe → üçe → ipek kâğıt → etiket yukarı) → g8_sal_duzgun / _kirisik (k7c); k7c’deki Defne telefonu anlatıcıya.
+- 9: soğuk açılış (kavanozun dibinden çay halkalı kâğıt). Görev `i9_dip` (nurten = h1 kararı, duvar = g9kanit, teftis = g9ara, akis = g9sira; 3 yeter; ödül i9_dip: h7’de satır).
+  Yan `i9_yan` (sunum = h2 kararı, cem = h6c kararı). h3’te 5. bölümün g5_arda_kek’i (erimiş pembe mum); h3 bölündü (h3c): g9kanit (kim arda): babanın karikatürü (Arda duvara
+  kurşun kalemle büyütür, aslı sende kalır) ya da üzgün tilkili bardak (g7_arda_gece) doğru, bordro yanlış, KPSS kitabı komik → g9_duvar_ilk / _bos (h3b). h4 bölündü (h4c): g9ara
+  (annenin teftişi: saksı sulanmış, halı süpürülmüş, cam temiz) → g9_teftis_gecti / _kaldi (h4b). h6’daki Feride telefonu anlatıcıya; h6’da 6. bölümün g6_bardak_tam’ı.
+  h6b bölündü (h6s): g9sira (Selma’nın usulü: soru → kanıt → fikir → his) → g9_akis_tam / _karisik. h6c süreli (varsayılan cem_git).
+- 10: soğuk açılış (demlik, on iki bardak, bir isim). Görev `i10_demlik` (nurten = g10sohbet, yol = z2y kararı, cay = g10sira, his = g10kanit; 3 yeter; ödülü yalnızca z3’te isimden
+  önce Selma’nın “kanıtsız isim kavanoza bile atılmaz” kuralını hatırlatan ve z6b’de son karardan önce birer ipucu satırı). Yan `i10_yan` (al = z0 kararı, kapi = z0b kararı).
+  z0 bölündü (z0c): g10sohbet (sabah yedide Nurten: “yalınkat. ı ile. değil mi”) → g10_nurten_hazir / _tedirgin (z2n). z2y süreli (varsayılan yol_defne, “Bir şey diyemiyorsun…”)
+  -> g10sira (Feride’nin dedesinin usulü: su → demlik ısınır → çay ve kaynar su → pencere → beş dakika, telefon ters → bardaklar) → g10_cay_demli / _acik (z3) -> g10kapi (Demlik’in kapısında Kaan ile Defne: “Kolunu dün yağladım”). z2n’de g5_nurten_ortak;
+  z2n bölündü (z2m): g10kanit (kim selma, “o his çantanda mı”): sabah alınan şey (al_bardak / al_cizim / al_kap) doğru, USB yanlış, KPSS komik → g10_his_tamam / _yok (z6). z1’de dayın sahnede, Defne’nin mesajı anlatıcıya.

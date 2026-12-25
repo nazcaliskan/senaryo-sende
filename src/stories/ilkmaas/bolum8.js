@@ -23,11 +23,36 @@ import { N } from '../_ortak.js';
 //   Kavanoz'un 25. yıl gecesi: Karaköy'de eski bir gazino, sahnede Selma'nın gençlik arkadaşı bir şarkıcı, Nurten Abla karaoke ("Kavanoz'da bir lokum").
 //   Bitiş: Ozan Defne'ye Parlak'ın güncellenmiş sunumunun son karesini yollar: ters telefonun ekranı aydınlanıyor, "Beşinci dakika senin." → C → Tolga (tuzak kurulduysa).
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g8soguk (örtünün altında iki göz, aralık kapı); görev i8_kafes, yan i8_yan.
+//   g8sohbet (sohbet): izindeki Kaan annesinin iki tavasından yazıyor -> g8_kaan_yakin / g8_kaan_uzak (k3'te anılır). k3 süreli karar (varsayılan kaan_bekle).
+//   k5 bölündü (k5c: Selma'nın konuşması). g8masa: Selma Hanım ile Nurten Abla turşu kavanozunun ilk kışı (uzun karşılıklı konuşma).
+//   g8ara (ara): Brif çantadan kaçıyor, gazinoda üç iz -> g8_brif_bulundu / g8_brif_kayip (k7'de anılır)
+//   k7b bölündü (k7c: pazartesi sabahı). g8sira (sıra): annenin nişan şalını terzi usulü katla -> g8_sal_duzgun / g8_sal_kirisik (k7c'de anılır)
+//   Geri çağrı: g4_kaan_inan (k3). k7c'deki Defne telefonu anlatıcıya alındı. Gizeme yeni ipucu eklenmedi.
 export const cast = {};
 
 export const bolum8 = {
-  start: 'k0',
+  start: 'g8soguk',
+  onceki: [
+    ['Mezarlık açıldı. Sekiz yılın kâğıtları halıya döküldü.'],
+    ['Tolga’nın eski cümlesi Mezarlık’tan çıktı: “Her yudum bir mola.”', 'mezar_tolga'],
+    ['Kaan iki hafta izinde. Dosya artık Tolga’da.'],
+    ['Defne’nin babasının eczanesinde bir tuzak doğdu: kanarya.'],
+    ['Annen kırk bir yıl önce bir mektubu postaya vermemiş.']],
+  gorevler: [
+    { id: 'i8_kafes', ad: 'Kafes kuruldu', alt: 'Kanarya hazır. Şimdi kimse bir şey kaçırmasın. Kedi bile.',
+      adimlar: [{ id: 'nurten', ad: 'Nurten Abla’ya bir cevap ver' }, { id: 'kaan', ad: 'İzindeki Kaan’a cevap ver' }, { id: 'brif', ad: 'Gazinoda Brif’i bul' }, { id: 'dans', ad: 'Biriyle dans et' }], gerek: 3,
+      odul: { set: 'i8_kafes', not: 'Bu hafta hiçbir şey kaçmadı. Kedi bile.' } },
+    { id: 'i8_yan', ad: 'Annenin şalı', yan: true, alt: 'Babanın çizimi bitti, annenin şalı kutusundan çıktı.',
+      adimlar: [{ id: 'baba', ad: 'Babanın çizimi için bir karar ver' }, { id: 'sal', ad: 'Şalı terzi usulü katla' }],
+      odul: { not: 'Annen sabah kutuyu açıp baktı. Bir şey demedi. Bu, övgü.' } }],
   nodes: {
+    g8soguk: { set: 'gazino', mood: 'gece', soguk: true, lines: [
+      [N, 'Kırmızı kadife bir perde, kristal avizeler. Bir masa örtüsünün altında iki sarı göz.'],
+      [N, 'Koridorun sonunda bir kapı aralık. Taraçada biri alçak sesle telefonda konuşuyor.'],
+      [N, 'Kim olduğunu görmek için üç adım yeter. Ya da hiç.']],
+      next: 'k0' },
+
     k0: { set: 'ofis', bolum: 'Bölüm 8 · Kanarya Susunca', on: ['defne', 'tolga', 'nurten'], lines: [
       [N, 'Plan basit: finalin kapanış sayfasından farklı sürümler yapıp her şüpheliye başkasını vereceksiniz. Parlak hangisini kullanırsa sızdıran belli olacak. Madenci usulü kanarya tuzağı. Ve bu sabah Defne geri dönüyor.'],
       [N, 'Saat sekiz elli. Merdivenden sayan topuk sesleri: seksen dört, seksen beş, seksen altı. Mavi kapı açılıyor.'],
@@ -139,9 +164,9 @@ export const bolum8 = {
       ['nurten', 'Ben bir şey demiyorum. Ama bir şey soruyorum. Bana bir şey söyleyecek misin, yoksa ben bilmiyormuş gibi mi yapayım? İkisini de iyi yaparım.']],
       ipucu: 'Nurten Abla bir şey fark etti. Ona söylemek bir ortak kazandırır, ama bir ağız da. Söylememek bir sırrı korur, belki bir dostu kırar.',
       choices: [
-        { t: '“Bu bir tuzak Abla. Kanarya. Kimseye söyleme.”', to: 'k2d', set: 'nurten_ortak', guven: { defne: -1 } },
-        { t: '“Defne titizdir Abla. Birkaç taslak var, o kadar.”', to: 'k2d', set: 'nurten_bilmesin' },
-        { t: '“Sen bilmiyormuş gibi yap Abla. Ama izle. Bir şey görürsen bana söyle.”', to: 'k2d', set: 'nurten_izle', guven: { kaan: +1 } }] },
+        { t: '“Bu bir tuzak Abla. Kanarya. Kimseye söyleme.”', to: 'k2d', set: 'nurten_ortak', guven: { defne: -1 }, adim: 'i8_kafes.nurten' },
+        { t: '“Defne titizdir Abla. Birkaç taslak var, o kadar.”', to: 'k2d', set: 'nurten_bilmesin', adim: 'i8_kafes.nurten' },
+        { t: '“Sen bilmiyormuş gibi yap Abla. Ama izle. Bir şey görürsen bana söyle.”', to: 'k2d', set: 'nurten_izle', guven: { kaan: +1 }, adim: 'i8_kafes.nurten' }] },
 
     k2d: { set: 'ofis', on: ['nurten'], lines: [
       [N, 'Nurten Abla’nın gözleri büyüyor, sonra küçülüyor. Bir lokumu uzun uzun çiğniyor. “Kanarya. Babam Zonguldak’ta madenciydi. Kanarya bilirim.” Gözlükleri buğulanıyor.', 'nurten_ortak'],
@@ -149,11 +174,46 @@ export const bolum8 = {
       [N, 'Nurten Abla başını sallıyor. “Titizdir. Doğru.” Gözü bir saniye fazla sende kalıyor. Anlamadıysa bile hissetti.', 'nurten_bilmesin'],
       [N, 'Nurten Abla bilmiş bilmiş gülümsüyor. “Bilmiyormuş gibi yapmak benim mesleğim. Yirmi altı yıl. Ama görürüm.” Gözlüğünü silip Tolga’nın masasına bakıyor.', 'nurten_izle'],
       [N, 'Nurten Abla deneme baskısını çekmecesine kilitliyor, anahtarı bu sefer boynundaki ince zincire takıyor. Güvenlik seviyesi: Nurten.']],
+      next: 'g8sohbet' },
+
+    // Mini oyun (sohbet): izindeki Kaan annesinin iki tavasından yazıyor.
+    g8sohbet: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Çarşamba gecesi. Telefonun titriyor. Kaan. İzindeki biri gece onda yazmaz. Kaan yazıyor.']],
+      ipucu: 'Kaan izinde ama aklı ofiste. Tuzağı ele verme, ama onu da yalnız bırakma.',
+      oyun: { tur: 'sohbet', kim: 'kaan', soru: 'Kaan yazıyor. Cevap ver.', akis: [
+        ['kaan', 'annemdeyim. iki tava yaptı. soğanlı, soğansız'],
+        ['kaan', 'hangisi. sen seç. ben üç yıldır seçemiyorum'],
+        { secenek: [
+          { t: 'Soğansız. Babanınki o ya.', y: 1, cevap: [['kaan', 'nereden biliyorsun. babam güldü. ikinci kere']] },
+          { t: 'İkisinden de ye.', y: 0, cevap: [['kaan', 'diplomatik. annem seni sevdi']] },
+          { t: 'Fark etmez.', y: -1, cevap: [['kaan', 'eder. bu evde eder']] }] },
+        ['kaan', 'ofis nasıl. sorma diyeceksin biliyorum'],
+        { secenek: [
+          { t: 'Sorma. Menemenini ye. Ofis bekler.', y: 1, cevap: [['kaan', 'tamam patron']] },
+          { t: 'Her şey yolunda.', y: 0, cevap: [['kaan', 'her şey yolunda diyen biri bir şey saklar. neyse']] },
+          { t: 'Sen izindesin Kaan.', y: -1, cevap: [['kaan', 'biliyorum. hatırlatma']] }] },
+        ['kaan', 'perşembe akşamı hanın önündeyim. ofise girmem. sokak serbest']],
+      sonucMetni: { iyi: 'Kaan bir fotoğraf gönderiyor: iki tava, bir babanın yarım gülümsemesi.', orta: 'Kaan “iyi geceler” yazıyor. Noktalı.', kotu: 'Kaan çevrimdışı oluyor. Menemen soğuyor herhalde.' } },
+      choices: [
+        { t: 'Kaan’ı izninde yalnız bırakmadın.', to: 'g8sohbet_iyi', sonuc: 'iyi', set: 'g8_kaan_yakin', adim: 'i8_kafes.kaan' },
+        { t: 'Kaan’la yazışma kısa kaldı.', to: 'g8sohbet_kotu', set: 'g8_kaan_uzak' }] },
+
+    g8sohbet_iyi: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Telefonu yastığın yanına koyuyorsun. Ekranda iki tava duruyor, biri yarı yarıya boşalmış.'],
+      [N, 'Soğansız olan. Kaan üç yıl sonra bir şeyi seçmiş. Ya da sen seçmişsin.']],
+      next: 'k3' },
+
+    g8sohbet_kotu: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Telefonu ters çeviriyorsun. Tuzağı korudun. Başka bir şeyi korumadın belki.'],
+      [N, 'Ekran bir kere daha yanıyor, sonra sönüyor. Yeni mesaj yok.']],
       next: 'k3' },
 
     k3: { set: 'sokak', mood: 'gece', on: ['kaan'], lines: [
       [N, 'Perşembe akşamı. Hanın önünde, simitçinin boş tablasının yanında biri bekliyor. Siyah ceket yok, gri kapüşonlu var. Kaan.'],
       [N, 'İzindeki biri işyerinin kapısında beklemez. Kaan bekliyor, elleri cebinde. Seni görünce yarım bir selam veriyor.'],
+      [N, 'Elinde bir saklama kabı: annesinin menemeni, soğansız. “Sen seçtin” diyor, kabı uzatırken.', 'g8_kaan_yakin'],
+      [N, 'Dün geceki mesajlarına kısa cevap vermiştin. Kaan bunu sormuyor. Sormaması, sormasından ağır.', 'g8_kaan_uzak'],
+      [N, 'Bir gece ona “inanıyorum” yazmıştın. Kaan o mesajı hâlâ silmedi; telefonu cebinde, mesaj içinde.', 'g4_kaan_inan'],
       ['kaan', 'Ofise giremem. Selma yasakladı. Ama sokak serbest. Sokak kimsenin masası değil.'],
       [N, 'Karaköy’ün akşamında yürüyorsunuz: balıkçılar, meyhaneler, rıhtım. Kaan’ın adımları yavaş; on gündür ilk kez acele etmiyor gibi.'],
       [N, 'Mezarlık gecesi ona sarılmıştın ve on gündür görüşmediniz. Kaan’ın seni arayan gözlerinde bir soru var; cevabını bildiği bir soru.', 'gece_saril'],
@@ -166,11 +226,12 @@ export const bolum8 = {
       ['kaan', 'Kum saati güzel. Ama Defne bana neden kontrol için dosya yollar? İzindeyim. Kimseye bir şey kontrol edemem. Bir şey var. Bana bir şey söyleyecek misin?', '!tuzak_yok'],
       [N, 'Yüzünde sakal gölgesi. Daha genç, daha yorgun, daha gerçek. Elleri artık ceplerinde değil.'],
       [N, 'Rıhtıma bir vapur yanaşıyor ve ışıkları suyu tutuşturuyor. Kaan cevabını bekliyor; martılar ışıkların içinde sapsarı.']],
+      sure: 10,
       ipucu: 'Kaan zeki. Bir tuzağı sezdiğinde, ona içinde olduğunu söylemek ya güveni büyütür ya tuzağı bozar. Söylememek ise başka bir şeyi bozabilir.',
       choices: [
         { t: '“Bu bir kanarya, Kaan. Sana da bir sürüm verdik. Herkese.”', to: 'k3b', set: 'kaan_tuzak_soyle', if: '!tuzak_yok', guven: { kaan: +1, defne: -1 } },
         { t: '“Bir şey yok. Defne titizdir, herkese yolluyor.”', to: 'k3b', set: 'kaan_tuzak_sakla', if: '!tuzak_yok', guven: { defne: +1 } },
-        { t: 'Bir şey söyleme. Yanına geç, rıhtımın kenarına otur.', to: 'k3b', set: 'kaan_bekle', guven: { kaan: +1 } }] },
+        { t: 'Bir şey söyleme. Yanına geç, rıhtımın kenarına otur.', to: 'k3b', set: 'kaan_bekle', guven: { kaan: +1 }, varsayilan: true }] },
 
     k3b: { set: 'sokak', mood: 'gece', on: ['kaan'], lines: [
       [N, 'Kaan bir an bakıyor, sonra bütün yüzüyle gülüyor. “Kanarya. Beni de kafese koydunuz. İyi. Ben de olsam koyardım.” Sonra ciddileşiyor. “Kendini de koydun mu?”', 'kaan_tuzak_soyle'],
@@ -201,9 +262,9 @@ export const bolum8 = {
       ['anne', 'Bir dergi varmış. Hâlâ çıkıyormuş. Aynı dergi. Kırk bir yıl. Babana dedim, gönder bir tane. Ne kaybeder? Gülüyor bana. Sen söyle.']],
       ipucu: 'Babanın çizimi bir kapı. Kırk bir yıl önce kapanmıştı. Şimdi kimin açacağı, nasıl açılacağı bu masada konuşuluyor.',
       choices: [
-        { t: '“Gönder baba. Ben postaya veririm. Bu sefer gerçekten.”', to: 'k4b', set: 'baba_gonder', guven: { anne: +1 } },
-        { t: '“Gönderme baba. Bu çizimler bizim. Bu evin.”', to: 'k4b', set: 'baba_ev' },
-        { t: '“Bir tane de ben çizeyim. Birlikte gönderelim.”', to: 'k4b', set: 'baba_birlikte', guven: { anne: +1, arda: +1 } }] },
+        { t: '“Gönder baba. Ben postaya veririm. Bu sefer gerçekten.”', to: 'k4b', set: 'baba_gonder', guven: { anne: +1 }, adim: 'i8_yan.baba' },
+        { t: '“Gönderme baba. Bu çizimler bizim. Bu evin.”', to: 'k4b', set: 'baba_ev', adim: 'i8_yan.baba' },
+        { t: '“Bir tane de ben çizeyim. Birlikte gönderelim.”', to: 'k4b', set: 'baba_birlikte', guven: { anne: +1, arda: +1 }, adim: 'i8_yan.baba' }] },
 
     k4b: { set: 'ev', on: ['anne', 'baba'], lines: [
       [N, 'Baban annene bakıyor, annen başını sallıyor. Baban üç sayfa koparıp zarfa koyuyor, derginin adresini kırk bir yıl önceki el yazısıyla yazıp sana uzatıyor.', 'baba_gonder'],
@@ -229,16 +290,63 @@ export const bolum8 = {
       [N, 'Arda da burada, bu hafta Kavanoz’un çizeri. Köşede dizinde defter, gazinoyu çiziyor. Seni görünce kalemi duruyor.', 'arda_is'],
       [N, 'Arda da burada; Defne “Ortak dostu” deyip çağırmış. Bir köşede, çizim defteri dizinde, seni görünce kalemi duruyor.', '!arda_is'],
       [N, 'Masalarda fava, haydari, kızarmış hellim. Selma Hanım bütün hanı çağırmış: dövmeci kız, avukat, müşavir, kapıcı. Rıhtım Han’ın bütün katları burada. Asansör hariç, o hâlâ bakımda.'],
-      [N, 'Kapıcı Brif’i bile getirmiş! Taşıma çantasının parmaklıklarından iki sarı göz parlıyor.'],
+      [N, 'Kapıcı Brif’i bile getirmiş! Taşıma çantasının parmaklıklarından iki sarı göz parlıyor.']],
+      next: 'g8masa' },
+
+    k5c: { set: 'gazino', mood: 'disko', on: ['selma', 'nurten', 'tolga', 'kaan', 'defne'], lines: [
       ['selma', 'Arkadaşlar. Yirmi beş yıl önce bir bodrum katında bir turşu kavanozu vardı. İçine ilk kâğıdı ben attım. Ne yazıyordu biliyor musunuz? “Kimse bunu okumayacak.” Yanıldım. Herkes okudu. Şimdi dans edin. Ben çok yaşlıyım, siz edin.'],
       [N, 'Şarkıcı yavaş bir şarkıya geçiyor, ışıklar kısılıyor. Nurten Abla bir arkadaşını piste çekiyor, Tolga kadehini kaldırıyor: “Bekleyene!”'],
       [N, 'Kaan masasından, Arda köşesinden bakıyor. Defne yanında, ilk defa termossuz. Nurten Abla pistten el sallıyor. Dört davet, bir pist.']],
       ipucu: 'Bir dansın dört dakikası, bir ofisin dört yılı kadar konuşulur. Kiminle dans edersen, herkes görecek; en çok da dans etmediklerin.',
       choices: [
-        { t: 'Kaan’ın masasına git. Elini uzat.', to: 'k5b', set: 'dans_kaan', guven: { kaan: +2, arda: -1 } },
-        { t: 'Arda’nın köşesine git. Defterini kapat, elini tut.', to: 'k5b', set: 'dans_arda', guven: { arda: +2, kaan: -1 } },
-        { t: 'Defne’yi piste çek. “Ortaklar dans eder.”', to: 'k5b', set: 'dans_defne', guven: { defne: +1 } },
-        { t: 'Nurten Abla’nın el salladığı yere git.', to: 'k5b', set: 'dans_nurten', guven: { anne: +1 } }] },
+        { t: 'Kaan’ın masasına git. Elini uzat.', to: 'k5b', set: 'dans_kaan', guven: { kaan: +2, arda: -1 }, adim: 'i8_kafes.dans' },
+        { t: 'Arda’nın köşesine git. Defterini kapat, elini tut.', to: 'k5b', set: 'dans_arda', guven: { arda: +2, kaan: -1 }, adim: 'i8_kafes.dans' },
+        { t: 'Defne’yi piste çek. “Ortaklar dans eder.”', to: 'k5b', set: 'dans_defne', guven: { defne: +1 }, adim: 'i8_kafes.dans' },
+        { t: 'Nurten Abla’nın el salladığı yere git.', to: 'k5b', set: 'dans_nurten', guven: { anne: +1 }, adim: 'i8_kafes.dans' }] },
+
+    // Selma Hanım ile Nurten Abla turşu kavanozunun ilk kışı (uzun karşılıklı konuşma).
+    g8masa: { set: 'gazino', mood: 'disko', on: ['selma', 'nurten'], lines: [
+      [N, 'Selma Hanım ile Nurten Abla aynı masada, aynı haydari tabağına aynı anda uzanıyor.'],
+      ['nurten', 'Bu kadın beni bir bodrumda işe aldı. Maaş yerine turşu verdi.'],
+      ['selma', 'Kavanoz turşusu. Fikir olarak verdim.'],
+      ['nurten', 'Fikir olarak yedim o zaman. Bütün kış.'],
+      ['selma', 'Şikâyet etmedin ama.'],
+      ['nurten', 'Ben bir şey demem. Ama defterime yazdım.'],
+      [N, 'Selma Hanım gülüyor. Gözlüğü başının üstünden kayıp burnuna iniyor.'],
+      ['selma', 'O defter hâlâ duruyor mu?'],
+      ['nurten', 'Hepsi duruyor. Her birinde aynı cümle: Selma Hanım bugün de terlikle geldi.'],
+      ['selma', 'Bu gece terlik yok.'],
+      ['nurten', 'Gördüm. Yazacağım.'],
+      [N, 'Nurten Abla çantasından küçük bir defter çıkarıp gerçekten yazıyor. Tam o sırada kapıcının taşıma çantasının kapağı açılıyor.']],
+      next: 'g8ara' },
+
+    // Mini oyun (ara): Brif çantadan kaçıyor, gazinoda üç iz.
+    g8ara: { set: 'gazino', mood: 'disko', lines: [
+      [N, 'Gri bir gölge masaların arasında kayboluyor. Kapıcı “Pisi” diye fısıldıyor, Brif duymuyor. Duymak istemiyor.'],
+      [N, 'Selma Hanım konuşmasına başlamadan bulunmalı. Brif’in gittiği yerde hep bir iz kalır.']],
+      ipucu: 'Kedi önce yemeğe gider, sonra tüyünü bir yere sürer, en son karanlık bir yere saklanır.',
+      oyun: { tur: 'ara', soru: 'Brif’in üç izini takip et.', gerek: 3, hak: 3,
+        noktalar: [
+          { yer: 'sandalye', ad: 'Sandalye', t: 'Bir sandalyenin üstünde boş bir hellim tabağı. Az önce doluydu. Suçlu yakında.' },
+          { yer: 'ayak', ad: 'Masanın ayağı', t: 'Masanın ayağında gri tüyler. Brif buraya sürtünmüş, imza bırakmış.' },
+          { yer: 'ortu', ad: 'Masa örtüsü', t: 'Örtünün altından iki sarı göz. Brif, ağzında bir hellim parçası. Yakalandı.' },
+          { yer: 'mum', ad: 'Masadaki mum', bos: true, t: 'Mumlu kavanozda yalnızca alev. Brif ateşten anlar, uzak durmuş.' },
+          { yer: 'duvar', ad: 'Kadife duvar', bos: true, t: 'Kadife duvarda yirmi beş yıllık bir fotoğraf. Brif’ten önceki zamanlar.' },
+          { yer: 'zemin', ad: 'Parke', bos: true, t: 'Parkede bir zeytin çekirdeği. Brif zeytin yemez. Nurten Abla yer.' }],
+        sonucMetni: { tamam: 'Tabak, tüy, örtü. Brif kucağında, ağzında hellim, hiç pişman değil.', eksik: 'Brif kayıp. Bir yerden hellim kokusu geliyor ama nereden?' } },
+      choices: [
+        { t: 'Brif bulundu.', to: 'g8ara_iyi', sonuc: 'tamam', set: 'g8_brif_bulundu', adim: 'i8_kafes.brif' },
+        { t: 'Brif kayıp.', to: 'g8ara_kotu', set: 'g8_brif_kayip' }] },
+
+    g8ara_iyi: { set: 'gazino', mood: 'disko', on: ['selma'], lines: [
+      [N, 'Brif’i kapıcının çantasına geri koyuyorsun. Selma Hanım bunu kürsüden görüp başıyla selam veriyor.'],
+      ['selma', 'Ofisin en eski çalışanı bulundu. Konuşmaya başlayabiliriz.']],
+      next: 'k5c' },
+
+    g8ara_kotu: { set: 'gazino', mood: 'disko', on: ['selma'], lines: [
+      [N, 'Brif yok. Kapıcı masaların altında emekliyor. Selma Hanım mikrofonu alıp kapıcıya bakıyor.'],
+      ['selma', 'Brif kendi partisini yapıyor. Biz de kendimizinkini yapalım.']],
+      next: 'k5c' },
 
     k5b: { set: 'gazino', mood: 'disko', on: ['kaan?dans_kaan', 'arda?dans_arda', 'defne?dans_defne', 'nurten?dans_nurten'], lines: [
       [N, 'Kaan elini tutuyor, piste çıkıyorsunuz. Dans etmeyi bilmediği ilk adımda belli. Ama belini sıkı tutuyor, senin adımlarını izliyor. Kulakları kıpkırmızı.', 'dans_kaan'],
@@ -285,6 +393,8 @@ export const bolum8 = {
     k7: { set: 'gazino', mood: 'gece', on: ['kaan', 'arda'], lines: [
       [N, 'Gece yarısını geçiyor, gazino boşalıyor. Nurten Abla mikrofonu kapıp son kıtayı kendi uydurduğu sözlerle söylüyor: “Kavanoz’da bir lokum.” Herkes gülüyor.'],
       [N, 'Selma Hanım ayakkabılarını çıkarmış, çıplak ayak oturuyor. Elleri kucağında, olmayan bir Brif’i okşar gibi. Yorgun ve mutlu.'],
+      [N, 'Gerçek Brif kapıcının çantasında, hellim kokusuyla uyuyor.', 'g8_brif_bulundu'],
+      [N, 'Gerçek Brif hâlâ kayıp. Kapıcı masaların altına eğilip “Pisi pisi” diyor.', 'g8_brif_kayip'],
       [N, 'Avizelerin yarısı sönüyor. Tolga bir masada tek başına, boş sahneye bakıyor. Kimse yanına oturmuyor. Sonra Nurten Abla oturuyor. Konuşmuyorlar.'],
       [N, 'Kapının önünde iki kişi bekliyor: ceketi omzunda Kaan ve defteri koltuğunun altında Arda. Birbirlerine bakmıyorlar, ikisi de sana bakıyor. Romantik komedilerin sevdiği kapı sahnesi.'],
       [N, 'Kaan’la gazinonun bütün gözleri önünde dans etmiştin ve Kaan’ın kulakları hâlâ kırmızı.', 'dans_kaan'],
@@ -309,10 +419,38 @@ export const bolum8 = {
       [N, 'İkisine de teşekkür ediyorsun. Kaan taksiye biniyor, Arda köprüye yürüyor. Sen annenin şalıyla Karaköy’de tek başına yürüyorsun.', 'cikis_yalniz'],
       [N, 'Kurtuluş yokuşunda annenin şalı rüzgârda kıpırdıyor. Kırk bir yıl önce bir nişan gecesinde de böyle kıpırdamıştı belki.'],
       [N, 'Eve vardığında saat ikiyi geçiyor ve annenin odasının kapısının altından ışık sızıyor. Bekliyor; kırk bir yıldır bekler.'],
+      [N, 'Şal omzundan kayıyor. Kutusu masada, kapağı açık, seni bekliyor.']],
+      next: 'g8sira' },
+
+    k7c: { set: 'ev', mood: 'gece', on: [], lines: [
       [N, 'Şalı katlayıp kutusuna koyuyorsun ve kapağı kapatırken annenin odasının ışığı sönüyor. Bekleyiş bitti; sen eve geldin.'],
+      [N, 'Sabah annen kutuyu açıp bakacak. Şal kenar kenara, püsküller içte. Annen bir şey demeyecek. Bu, övgü.', 'g8_sal_duzgun'],
+      [N, 'Şalın bir köşesi kutudan taşıyor. Sabah annen görecek ve iç çekerek yeniden katlayacak.', 'g8_sal_kirisik'],
       [N, 'Pazar boyunca telefonun hiç susmuyor, ama beklediğin mesaj gelmiyor. Pazartesi sabahı saat sekiz on yedide Defne arıyor; sesi titriyor.'],
-      ['defne', 'Ozan yolladı. Parlak’ın Feride Hanım’a cuma sunacağı final sunumunun son karesi. Bu sabah güncellenmiş. Bak.']],
+      [N, 'Defne: “Ozan yolladı. Parlak’ın Feride Hanım’a cuma sunacağı final sunumunun son karesi. Bu sabah güncellenmiş. Bak.”']],
       route: [['tuzak_yok', 'k9'], ['', 'k8']] },
+
+    // Mini oyun (sıra): annenin nişan şalını terzi usulü katla.
+    g8sira: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Annen şalı verirken bir kere söylemişti, terzi kızı sesiyle: “Şal tıkıştırılmaz. Usulü var.”'],
+      [N, 'Kırk bir yıllık bir şalı yanlış katlamak, kırk bir yıllık bir bekleyişi buruşturmak gibi.']],
+      ipucu: 'Önce ikiye, kenar kenara. Püsküller içe. Sonra üçe. İpek kâğıda sar. Kutuya, etiketi yukarı bakacak.',
+      oyun: { tur: 'sira', soru: 'Şalı annenin usulüyle katla.', hata: 2,
+        kartlar: ['İkiye katla, kenar kenara', 'Püskülleri içe kıvır', 'Üçe katla', 'İpek kâğıda sar', 'Kutuya koy, etiket yukarı'],
+        sonucMetni: { dogru: 'Şal kutuya tam oturuyor. Terzi dükkânının etiketi yukarıda, soluk ama okunuyor.', yanlis: 'Püsküller dışarıda kaldı. Annen bunu bir kilometreden görür.' } },
+      choices: [
+        { t: 'Şal usulüyle katlandı.', to: 'g8sira_iyi', sonuc: 'dogru', set: 'g8_sal_duzgun', adim: 'i8_yan.sal' },
+        { t: 'Şal biraz kırışık kaldı.', to: 'g8sira_kotu', set: 'g8_sal_kirisik' }] },
+
+    g8sira_iyi: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Kapağı kapatmadan önce şala bir kere daha bakıyorsun. Kırk bir yıl önce biri de böyle bakmıştır.'],
+      [N, 'Kutunun kenarında annenin el yazısıyla küçük bir not: “Kızıma, ya da oğluma. Hangisi gelirse.”']],
+      next: 'k7c' },
+
+    g8sira_kotu: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Şalı bir daha açıp katlıyorsun. Olmuyor. Püsküller inatçı, kırk bir yıllık inat.'],
+      [N, 'Sonunda kapağı bastırarak kapatıyorsun. Bir püskül dışarıda kalıyor.']],
+      next: 'k7c' },
 
     k8: { set: 'ofis', on: ['defne'], delil: 'kanarya', lines: [
       [N, 'Telefonu kulağından indiriyorsun, mesaj yükleniyor. Kırk üçüncü basamaktasın. İlk maaşın geldiği basamak.'],
@@ -341,6 +479,7 @@ export const bolum8 = {
       [N, 'Defne kimseye bakmadan ekranına dönüyor. Yeni dosya: “Final_Gercek_v9.” Şifresi bir sende bir onda.'],
       [N, 'Nurten Abla boynunda anahtarlı zincir, bir şey demeden lokum kutusunu sana itiyor. Bir lokum, bir anlam.'],
       [N, 'Kaan’ın masası boş. Brif onun sandalyesinde, unuttuğu gri hırkaya gömülmüş. Sadece kuyruğu görünüyor.'],
+      [N, 'Çantanda USB bellek, cebinde gazinonun mumlu kavanozundan bir kibrit. Bu hafta hiçbir şey kaçmadı. Kedi bile.', 'i8_kafes'],
       [N, 'Final sunumuna yedi gün, tapu mülakatına yedi gün; saat on ve saat on bir. Ve bir abinin masasında, Milano’ya gönderilmemiş bir sergi kataloğu.']],
       son: true,
       gelecek: 'Gelecek bölüm: Kavanozun Dibi. Bir kanarya öttü, bir kupa parlıyor ve sen bir abinin gözlerinin içine bakacaksın. Ama Tolga’nın da bir hikâyesi var; ve o hikâye, sandığından çok daha eskiye gidiyor.' }

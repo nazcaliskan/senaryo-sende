@@ -25,11 +25,34 @@ import { N } from '../_ortak.js';
 //   Tapu mülakatı: final sunumuyla aynı gün, sabah 10.00. Final sunumu 11.00, Yalınkat'ın Levent'teki merkezinde değil, Kavanoz'da.
 //   Bitiş: Selma'nın maili: Kaan iki hafta izinde; Yalınkat dosyasını Tolga yönetecek.
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g7soguk (halıda çekmece); görev i7_mezar, yan i7_yan.
+//   g0 bölündü (g0c: hangi yığın). g7ara (ara): Brif Mezarlık'tan üç kâğıt kaçırıyor -> g7_mezar_toplu / g7_mezar_dagik (g1'de anılır)
+//   g7sohbet (sohbet): gece 01.12, Arda "uyudun mu" -> g7_arda_gece / g7_arda_kisa (g3b'de anılır)
+//   g1c bölündü (g1d: kap çantada). g7kanit (kanıt): annene bu işin senin işin olduğunu göster -> g7_anne_bardak / g7_anne_sus (g5'te anılır)
+//   g2 süreli karar (varsayılan kaan_sus). Geri çağrı: g6_nurten_beraber (g2c). Gizeme yeni ipucu eklenmedi; oyunların içeriği tarafsız.
 export const cast = {};
 
 export const bolum7 = {
-  start: 'g0',
+  start: 'g7soguk',
+  onceki: [
+    ['Kadıköy çekimi bitti. Arda Kaynak_K’yi açtı: sızan otuz iki fotoğraf.'],
+    ['On sekizinci fotoğrafta kulpu yapıştırılmış bir kupa vardı.', 'delil_kupa'],
+    ['Mavi puantaj dosyası Defne’nin çekmecesinden çıktı. Defne bir hafta evde.'],
+    ['Kaan: “Bu gece Mezarlık’ı açacağım.”']],
+  gorevler: [
+    { id: 'i7_mezar', ad: 'Mezarlık gecesi', alt: 'Sekiz yılın kâğıtları halıda. Sabah da bir anne sofrada bekliyor.',
+      adimlar: [{ id: 'kagit', ad: 'Brif’in kaçırdığı kâğıtları topla' }, { id: 'mezar', ad: 'Bir yığından başla' }, { id: 'anne', ad: 'Annene bir işaret göster' }, { id: 'selma', ad: 'Selma Hanım’ın önünde bir tavır al' }], gerek: 3,
+      odul: { set: 'i7_mezar', not: 'Bu gece kimse senin yerine bir şeyi çözmedi.' } },
+    { id: 'i7_yan', ad: 'Gece yarısından sonra', yan: true, alt: 'Biri saat 01.12’de yazar. Biri de mektupla gelir.',
+      adimlar: [{ id: 'arda', ad: 'Arda’nın 01.12 mesajına cevap ver' }, { id: 'mulakat', ad: 'Mülakat için bir karar ver' }],
+      odul: { not: 'Telefonunda Arda’nın yeni çizdiği tilki: elinde bir zarf.' } }],
   nodes: {
+    g7soguk: { set: 'ofis', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece on. Halının ortasında bir çekmece, ağzına kadar kâğıt.'],
+      [N, 'Sekiz yılın reddedilmiş fikirleri. Gri bir kedi en üstteki kâğıdın üstünde uyuyor.'],
+      [N, 'Birinin elinde bir kurşun kalem titriyor. Kimse görmüyor sanıyor.']],
+      next: 'g0' },
+
     g0: { set: 'ofis', mood: 'gece', bolum: 'Bölüm 7 · Gömülü Fikirler', on: ['kaan'], lines: [
       [N, 'Bu gece Kaan’ın “Mezarlık” çekmecesini açıyorsunuz: sekiz yılın reddedilmiş bütün fikirleri. Bir kâğıdın altında bir abinin eski sırrı bekliyor olabilir.'],
       [N, 'Saat on, ofis boş. Pazartesi, Defne’nin uzaklaştırıldığı gün. Bütün gün kimse kimseyle konuşmadı. Tolga altıda herkese el sallayarak çıktı.'],
@@ -46,11 +69,43 @@ export const bolum7 = {
       [N, 'Defne’yi herkesin önünde savunmuş, kanıtlayacağım demiştin. Selma Hanım bir hafta vermişti; sana da. Saat işliyor.', 'defne_kalkan'],
       [N, 'Oda sekiz yılın kokusuyla doluyor: eski mürekkep, kahve, toz. Yapışmış kâğıtlar ayrılırken çıtırdıyor.'],
       [N, 'Lamba bir an titriyor. Brif gözlerini açıp size bakıyor ve yeniden kapatıyor. Üç yığın, üç zaman.']],
+      next: 'g7ara' },
+
+    g0c: { set: 'ofis', mood: 'gece', on: ['kaan'], lines: [
+      [N, 'Kâğıtlar yeniden üç yığın. Kaan hangisinden başlayacağını sana bırakıyor.']],
       ipucu: 'Bir mezarlıkta hangi taşa önce bakarsan, gece o taşın hikâyesiyle geçer. Biri bir suçu, biri bir yarayı, biri bir başlangıcı saklıyor.',
       choices: [
-        { t: 'Ekip yığınından Tolga’nın kâğıtlarını aç.', to: 'g0b', set: ['mezar_tolga', 'eski_sizinti'], guven: { kaan: +1 } },
-        { t: 'Stajyer yığınından başla. Senden öncekilerin kâğıtları.', to: 'g0b', set: 'mezar_sen', guven: { defne: +1 } },
-        { t: 'En dipteki “K.” zarfını aç.', to: 'g0b', set: 'mezar_kaan', guven: { kaan: +2 } }] },
+        { t: 'Ekip yığınından Tolga’nın kâğıtlarını aç.', to: 'g0b', set: ['mezar_tolga', 'eski_sizinti'], guven: { kaan: +1 }, adim: 'i7_mezar.mezar' },
+        { t: 'Stajyer yığınından başla. Senden öncekilerin kâğıtları.', to: 'g0b', set: 'mezar_sen', guven: { defne: +1 }, adim: 'i7_mezar.mezar' },
+        { t: 'En dipteki “K.” zarfını aç.', to: 'g0b', set: 'mezar_kaan', guven: { kaan: +2 }, adim: 'i7_mezar.mezar' }] },
+
+    // Mini oyun (ara): Brif Mezarlık'tan üç kâğıt kaçırıyor.
+    g7ara: { set: 'ofis', mood: 'gece', lines: [
+      [N, 'Sonra Brif kalkıyor, gerineyim derken yığının ortasına atlıyor. Üç kâğıt havada, üçü de ofisin bir köşesine süzülüyor.'],
+      [N, 'Mezarlıktan kaçak vermek olmaz. Kaan yorgun, kalkmıyor. Sana bakıyor.']],
+      ipucu: 'Kâğıt hafif, pencereden esen hava onu saksıya, kolonun dibine, cam odanın kapısına iter.',
+      oyun: { tur: 'ara', soru: 'Brif’in kaçırdığı üç kâğıdı bul.', gerek: 3, hak: 3,
+        noktalar: [
+          { yer: 'saksi', ad: 'Pencere önündeki saksı', t: 'Saksının dibinde bir kâğıt: “Kedi maması. Brif onaylıyor.” Altında kırmızı çizgi: “Brif onaylamaz. K.”' },
+          { yer: 'kolon', ad: 'Beton kolon', t: 'Kolonun dibinde bir sakız reklamı: “Çiğne, unut.” Kaan’ın notu: “Unuttum bile. K.”' },
+          { yer: 'cam_oda', ad: 'Camlı toplantı odası', t: 'Demlik’in kapısında Kaan’ın el yazısıyla bir liste: “Kahve. Kalem. Uyku.” Uyku’nun üstü çizili.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencerede köprünün ışıkları. Kâğıt yok, sadece gece.' },
+          { yer: 'buyuk_saksi', ad: 'Büyük saksı', bos: true, t: 'Büyük saksıda Brif’in tüyleri. Kâğıt yok ama suç ortağı burada uyumuş.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda sekiz yıllık bir kahve lekesi. Çıkmaz. Çıkmayacak.' }],
+        sonucMetni: { tamam: 'Üç kaçak kâğıt yeniden yığında. Brif bu sefer kımıldamıyor.', eksik: 'Bir kâğıt kayıp. Brif hiçbir şey bilmiyormuş gibi esniyor.' } },
+      choices: [
+        { t: 'Kaçak kâğıtlar toplandı.', to: 'g7ara_iyi', sonuc: 'tamam', set: 'g7_mezar_toplu', adim: 'i7_mezar.kagit' },
+        { t: 'Bir kâğıt kayıp.', to: 'g7ara_kotu', set: 'g7_mezar_dagik' }] },
+
+    g7ara_iyi: { set: 'ofis', mood: 'gece', on: ['kaan'], lines: [
+      ['kaan', 'Uyku’nun üstünü ben çizmişim. Hatırlamıyorum bile.'],
+      [N, 'Kaan listeyi katlayıp cebine koyuyor. O kâğıt mezarlığa geri dönmüyor.']],
+      next: 'g0c' },
+
+    g7ara_kotu: { set: 'ofis', mood: 'gece', on: ['kaan'], lines: [
+      ['kaan', 'Bırak. Brif neyin gömüleceğini bizden iyi biliyor.'],
+      [N, 'Brif Defne’nin sandalyesine dönüp kuyruğunu sallıyor. Kaçak kâğıdın yerini bir tek o biliyor.']],
+      next: 'g0c' },
 
     g0b: { set: 'ofis', mood: 'gece', on: ['kaan'], lines: [
       [N, 'Tolga’nın kâğıtları, yüzlercesi. Hepsinde Kaan’ın kırmızı çizgisi. Tarihe göre diziyorsunuz ve geçen yıla, Kaan’ın terfi ettiği aya geliyorsunuz.', 'mezar_tolga'],
@@ -71,6 +126,8 @@ export const bolum7 = {
     g1: { set: 'ofis', mood: 'gece', on: ['kaan'], lines: [
       [N, 'Bir süre konuşmuyorsunuz. Sekiz yıl halının üstünde. Kaan bir kâğıda bakıp gülümsüyor, bir başkasına bakıp kararıyor.'],
       [N, 'Kâğıtları yavaşça, bir mezarlığı toparlar gibi yeniden çekmeceye diziyorsunuz. Kaan her kâğıdı düzeltip yerine koyuyor; seninkini en üste.'],
+      [N, 'Brif’in kaçırdığı üç kâğıt da yerinde: kedi maması, sakız, Kaan’ın listesi. Hiçbir şey dışarıda kalmıyor.', 'g7_mezar_toplu'],
+      [N, 'Brif’in kaçırdığı kâğıtlardan biri hâlâ bir yerde. Sabah temizlikçi bulursa çöpe gider. Kaan omuz silkiyor.', 'g7_mezar_dagik'],
       [N, 'Sonra çekmeceyi rayına sürmüyor; halının üstünde, aranızda, açık bırakıyor.'],
       ['kaan', 'Sana bir şey söyleyeyim. Kimseye söylemedim. İlk gün senin kâğıdını çizdiğimde elim titredi. Hiç titremez. Sekiz yılda bir kez bile. O gün titredi. Bilmiyorum neden. Belki sen bana bakıyordun; herkes kâğıda bakar, sen bana baktın.'],
       [N, 'Kaan bunu söylerken sana değil, çekmeceye bakıyor. Ama sesi ofiste hiç duymadığın bir yerden geliyor; derinden, kırık, yumuşak.'],
@@ -98,7 +155,7 @@ export const bolum7 = {
       ['kaan', 'Yarın sabah erken geleceğim. Tolga’dan önce. Masasına bakacağım. Bir şey bulmam lazım. Bir şey. Sen gelme. Bu benim işim. Eğer yakalanırsam, sen orada olmamalısın.'],
       [N, 'Bunu takım lideri yüzüyle söylüyor. Ama yakasını düzeltirken parmakları bir saniye omzuna değiyor. Sonra toparlanıp taksi çağırıyor.'],
       [N, 'Kaan taksiden el sallıyor, köprüye doğru kayboluyor. Hanın kapısında kalıyorsun, avucunda bir sıcaklık.']],
-      next: 'g1c' },
+      next: 'g7sohbet' },
 
     g1c: { set: 'ev', on: ['anne', 'baba'], lines: [
       [N, 'Sabah yedi, Kurtuluş. Üç saat uyudun. Annen kahvaltıyı hazırlamış. Masada sarı notlu saklama kabı: “Öğlen. Hepsini ye.” İki ay önceki gibi.'],
@@ -109,8 +166,69 @@ export const bolum7 = {
       [N, 'Annenin sesi sert değil, yorgun. Bir aydır aynı cümleyi farklı kelimelerle söylüyor; bu sabah kelimeleri tükenmiş gibi.'],
       [N, 'Kaan’ın avucunun sıcaklığı hâlâ elinde; annenin mutfağında, peynir tabağının yanında, kimsenin bilmediği bir şey.', 'gece_el'],
       [N, 'Kaan’ın kazağının kahve kokusu hâlâ üstünde. Annen burnunu kırıştırıyor, sormuyor. Annelerin burnu dedektif köpeğinden iyidir.', 'gece_saril'],
+      [N, 'Annen kızarmış ekmeği tabağa bırakıp sana bakıyor. Bir cevap bekliyor, ama cümleyle değil.']],
+      next: 'g7kanit' },
+
+    g1d: { set: 'ev', on: ['anne', 'baba'], lines: [
       [N, 'Kabı çantana koyuyorsun. Annen arkandan: “Kimseye verme!” Baban gazetenin arkasından alçak sesle: “Ver istersen.”']],
       next: 'g2' },
+
+    // Mini oyun (sohbet): gece 01.12, Arda.
+    g7sohbet: { set: 'sokak', mood: 'gece', lines: [
+      [N, 'Taksi köprüde kayboluyor. Telefonun titriyor. Saat 01.12. Bu saatte tek bir kişi yazar.']],
+      ipucu: 'Arda bir şey söylemek istiyor ama mesajla değil. Kapıyı kapatma, aralık bırak.',
+      oyun: { tur: 'sohbet', kim: 'arda', soru: 'Arda yazıyor. Cevap ver.', akis: [
+        ['arda', 'uyudun mu'],
+        ['arda', '01.12. biliyorum. geleneği bozmayayım dedim'],
+        { secenek: [
+          { t: 'Uyumadım. Gelenek gelenektir.', y: 1, cevap: [['arda', 'fermuar da uyumadı. sol çorabımı yedi']] },
+          { t: 'Arda saat bir.', y: 0, cevap: [['arda', 'bir on iki. fark var']] },
+          { t: 'Uyuyordum.', y: -1, cevap: [['arda', 'çevrimiçisin ama']] }] },
+        ['arda', 'yarın kafeye uğrar mısın. sana bir tilki çizdim'],
+        { secenek: [
+          { t: 'Uğrarım. Tilkiyi sakla.', y: 1, cevap: [['arda', 'tilki bekler. ben de bekleyebilirim galiba']] },
+          { t: 'Fotoğrafını at.', y: 0, cevap: [['arda', 'olmaz. tilki yüz yüze görülür']] },
+          { t: 'Yarın yoğunum.', y: -1, cevap: [['arda', 'tamam']] }] },
+        ['arda', 'iyi geceler. kalemini kemirme']],
+      sonucMetni: { iyi: 'Arda bir tilki emojisi gönderiyor. Sonra emojinin yetmediğini düşünüp bir tane daha.', orta: 'Arda “iyi geceler” yazıp çıkıyor.', kotu: 'Ekranda 01.14: “tamam.” Arda iki yıl boyunca hiç “tamam” yazmamıştı.' } },
+      choices: [
+        { t: 'Arda’nın 01.12’sine cevap verdin.', to: 'g7sohbet_iyi', sonuc: 'iyi', set: 'g7_arda_gece', adim: 'i7_yan.arda' },
+        { t: 'Arda’yla yazışma kısa kaldı.', to: 'g7sohbet_kotu', set: 'g7_arda_kisa' }] },
+
+    g7sohbet_iyi: { set: 'sokak', mood: 'gece', lines: [
+      [N, 'Telefonu cebine koyup Karaköy’ün boş sokağında yürüyorsun. Biri taksiyle köprüye gitti, biri bir köpekle uyumuyor.'],
+      [N, 'Bunların hiçbiri deneme süresine dahil değil. Umarım.']],
+      next: 'g1c' },
+
+    g7sohbet_kotu: { set: 'sokak', mood: 'gece', lines: [
+      [N, 'Telefonu cebine koyuyorsun. Ekranda kısacık bir “tamam”.'],
+      [N, 'Kaldırımda bir an duruyorsun. Sonra eve yürüyorsun, yarın bakarım diye.']],
+      next: 'g1c' },
+
+    // Mini oyun (kanıt): annene bu işin senin işin olduğunu göster.
+    g7kanit: { set: 'ev', on: ['anne', 'baba'], lines: [
+      ['anne', 'Bir şey göster bana. Bu işin senin işin olduğunu. Göster, susayım.'],
+      [N, 'Baban gazetenin üstünden bakıyor. Annenin susma teklifi bu evde her gün gelmez.']],
+      ipucu: 'Annen para ya da unvan aramıyor. Biri sana bir şey emanet ettiyse, biri sana “ortak” dediyse, annen onu anlar.',
+      oyun: { tur: 'kanit', kim: 'anne', soru: 'Annene ne gösteriyorsun?', esyalar: [
+        { id: 'bardak', ad: 'Feride Hanım’ın bardağı', t: 'İnce belli, Rize’den. “Bir şeyin başı olsun” demişti.', sonuc: 'dogru', tepki: 'Annen bardağı ışığa tutuyor. “Müşteri mi verdi? Dedemin dükkânındaki bardaklar gibi.” Bırakmıyor.' },
+        { id: 'ortak', ad: 'Defne’nin turuncu notu', t: 'Köprüde verdiği not: “Ortak.”', if: 'ittifak', sonuc: 'dogru', tepki: 'Annen notu okuyor. “Rakibin mi yazdı bunu? Rakibin sana ortak diyorsa iyisindir.”' },
+        { id: 'bordro', ad: 'İlk maaş bordrosu', t: 'Yirmi sekiz bin dört yüz elli. Köşesinde: Deneme süresi 1/3.', sonuc: 'yanlis', tepki: 'Annen bordroya bakıyor. “Deneme süresi üçte bir. Devlette deneme yok.”' },
+        { id: 'not', ad: 'Kurşun kalem notu', t: 'Mezarlık’tan, stajyer kâğıdının arkasından: “Üçüncü fikri bekle. K.”', if: 'mezar_sen', sonuc: 'komik', tepki: 'Annen notu okuyor. “K. kim? Gece geç gelmenin sebebi bu mu?” Baban gazetenin arkasında öksürüyor.' },
+        { id: 'lokum', ad: 'Gül lokumu', t: 'Nurten Abla’nın çekmecesinden. Cebinde iki tane.', sonuc: 'komik', tepki: 'Annen lokumu yiyor. “Güzel. Bu iş değil ama güzel.”' }] },
+      choices: [
+        { t: 'Annen işaretini gördü.', to: 'g7kanit_iyi', sonuc: 'dogru', set: 'g7_anne_bardak', adim: 'i7_mezar.anne' },
+        { t: 'Annen ikna olmadı.', to: 'g7kanit_kotu', set: 'g7_anne_sus' }] },
+
+    g7kanit_iyi: { set: 'ev', on: ['anne', 'baba'], lines: [
+      ['anne', 'Peki. Bir ay daha. Susuyorum. Bir ay.'],
+      [N, 'Annen hiç susmaz. Ama bardağı rafa, kendi bardaklarının yanına koyuyor.']],
+      next: 'g1d' },
+
+    g7kanit_kotu: { set: 'ev', on: ['anne', 'baba'], lines: [
+      ['anne', 'Peki. Ben bir şey demiyorum.'],
+      [N, 'Annen bir şey demiyor ama ekmeği üçüncü kere kızartıyor. Baban gazetenin sayfasını okumadan çeviriyor.']],
+      next: 'g1d' },
 
     g2: { set: 'ofis', on: ['kaan', 'tolga', 'selma', 'nurten'], lines: [
       [N, 'Merdiveni çıkarken üçüncü katın sahanlığında yerde bir susam görüyorsun, sonra bir tane daha. Yukarı doğru bir iz gibi.'],
@@ -129,11 +247,12 @@ export const bolum7 = {
       [N, 'Dün Defne’yi savunmuştun. Bugün aynı ofiste, aynı halının üstünde suçlu gibi duran Kaan.', 'defne_kalkan'],
       [N, 'Dün Tolga’yı herkesin önünde, kanıtsız suçlamıştın. Şimdi Tolga sana bakıyor; ama bu bir abinin bakışı değil, bir hesap.', 'tolga_sucla'],
       ['selma', 'Kaan, başka birinin masasını karıştırmak. Bu ofiste. Benim ofisimde. Bir açıklaman var mı?']],
+      sure: 8,
       ipucu: 'Selma Hanım bir açıklama istiyor ama bir isim de dinler. Elindeki şey bir kanıt mı, yoksa yalnızca bir cümle mi? Yanlış anda söylenen bir cümle, doğru kişiyi uyandırır.',
       choices: [
-        { t: '“Selma Hanım, Kaan’la dün gece birlikteydik. Bir şey bulduk. Gösterebilirim.”', to: 'g2b', set: 'kaan_eski', if: 'mezar_tolga', guven: { kaan: +1 } },
-        { t: '“Kaan kendi için değil, Defne için aradı. Hepimiz için.”', to: 'g2b', set: 'kaan_savun', guven: { kaan: +1 } },
-        { t: 'Sus. Kaan sana gelme dedi. Bu onun savaşı.', to: 'g2b', set: 'kaan_sus', guven: { kaan: -1 } }] },
+        { t: '“Selma Hanım, Kaan’la dün gece birlikteydik. Bir şey bulduk. Gösterebilirim.”', to: 'g2b', set: 'kaan_eski', if: 'mezar_tolga', guven: { kaan: +1 }, adim: 'i7_mezar.selma' },
+        { t: '“Kaan kendi için değil, Defne için aradı. Hepimiz için.”', to: 'g2b', set: 'kaan_savun', guven: { kaan: +1 }, adim: 'i7_mezar.selma' },
+        { t: 'Sus. Kaan sana gelme dedi. Bu onun savaşı.', to: 'g2b', set: 'kaan_sus', guven: { kaan: -1 }, varsayilan: true, adim: 'i7_mezar.selma' }] },
 
     g2b: { set: 'ofis', on: ['kaan', 'tolga', 'selma', 'nurten'], lines: [
       [N, 'Kaan’ın masasındaki dosyayı Selma Hanım’a uzatıyorsun: “Her yudum bir mola,” kırmızı çizgi, tarih. Kaan Parlak’ın gazoz reklamını açıyor. Selma Hanım ikisine uzun uzun bakıyor.', 'kaan_eski'],
@@ -147,7 +266,7 @@ export const bolum7 = {
       [N, 'Tolga Nurten Abla’ya, o da ona bakıyor. Konuşmuyorlar. Tolga simidi alıyor, Nurten Abla masasına dönüyor. Ama lokum kutusunu açmıyor.']],
       next: 'g2c' },
 
-    g2c: { set: 'ofis', on: ['selma'], lines: [
+    g2c: { set: 'ofis', on: ['selma', 'nurten'], lines: [
       [N, 'Kaan yirmi dakika sonra boş bir yüzle çıkıyor. Laptopunu çantasına koyup kimseye bakmadan gidiyor. Sonra odaya Tolga giriyor, on dakika sonra gülümseyerek çıkıyor.'],
       [N, 'Sonra Selma Hanım kapıda beliriyor ve parmağıyla seni çağırıyor; yalnızca seni.'],
       [N, 'Selma Hanım’ın odası fesleğen kokuyor. Masasının arkasına geçmiyor, pencerenin önündeki iki sandalyeden birine oturup öbürünü gösteriyor.'],
@@ -161,6 +280,7 @@ export const bolum7 = {
       [N, 'Selma Hanım ayağa kalkıyor; görüşme bitti. Sen kapıya yürürken arkandan alçak, neredeyse kendi kendine bir şey söylüyor.'],
       ['selma', 'Bir de... Kaan iyi bir çocuk. Ona bunu söylemedim hiç. On yıl. Sen söyleme. Ama bil.'],
       [N, 'Odadan çıkınca Nurten Abla seni çağırıyor, gözleri kızarık. Lokum kutusunun içinde bu sefer lokum değil, pahalı, kurdeleli bir şekerci kutusu var. Nurten Abla’nın dünyasında bu bir alarm.'],
+      [N, 'Pazar gecesi anahtarı onunla beraber aramıştın. Nurten Abla seni o yüzden çağırıyor, başkasını değil.', 'g6_nurten_beraber'],
       ['nurten', 'Tolga getirdi bunu dün akşam. Yirmi altı yılda bir kez bile lokum getirmedi bana, hep benimkinden yedi. Dün getirdi. “Abla, gönlünü alayım” dedi. Neyin gönlünü? Ben bir şey demiyorum.'],
       [N, 'Nurten Abla şekerci kutusuna dokunmuyor; kurdelesi hâlâ bağlı.'],
       ['nurten', 'Bir de geçen ay avans istedi benden. Maaş avansı. Kızının okulu için. Veremem dedim, Selma’nın imzası lazım. Selma’ya gitmedi. Gitmezdi, gururludur. Sonra bir hafta sonra hesabına bir para yattı, dışarıdan. Nereden bileyim? Ben bordroları görürüm, hesapları görmem. Ama o gün çok sevinçliydi. Herkese simit aldı, iki poşet.'],
@@ -199,6 +319,8 @@ export const bolum7 = {
       [N, 'Bunu öylesine, şaka gibi söylüyor. Ama söyledi. İçin buz kesiyor, yüzün gülümsemeye devam ediyor. Oyunculuk kariyerin bugün başladı.', 'tolga_oyun'],
       [N, 'Tolga çıkıyor. Soğumuş kahvenle kalıyorsun. Kapı yine açılıyor: Arda. Önlüğü yok, elinde bir koli. İçinde kalemler, bir kupa, bir çizim defteri.'],
       [N, 'Arda masana oturup koliyi yere bırakıyor. Yüzü solgun ama gülümsüyor; yalnızca sol tarafıyla.'],
+      [N, 'Koliden gece söz verdiği tilkili bardak çıkıyor. Bu sefer tilki üzgün çizilmiş.', 'g7_arda_gece'],
+      [N, 'Gece mesajına doğru dürüst cevap vermemiştin. Arda sormuyor ama koliyi senden biraz uzağa koyuyor.', 'g7_arda_kisa'],
       ['arda', 'Parlak beni attı. Bu sabah. Bir mail. “Erişim kayıtlarınızda olağandışı bir hareket tespit edilmiştir. Sözleşmeniz feshedilmiştir.” Kaynak_K. Kim açmış, saat kaçta. Ben açtım. Gece üçte.'],
       [N, 'Arda koliden bir kalem çıkarıp masaya koyuyor: seninki, kemirilmemiş, siyah.', 'arda_hediye'],
       ['arda', 'Kafe de beni bu ay çıkarıyor. Kafe sahibi Parlak’ın ofisine kahve veriyormuş, haberleri gelmiş. Kira var. Fermuar var. Bir de... sen varsın. Gerçi sen var mısın, onu da bilmiyorum.']],
@@ -253,7 +375,7 @@ export const bolum7 = {
       [N, 'Yürürken kafanda tuzak kuruluyor. Olay şu: her şüpheliye kapanış sayfasının farklı bir sürümünü vereceksiniz. Parlak hangisini kullanırsa, sızdıran o sürümü alan kişidir.'],
       [N, 'Kaan da listede, en azından bir sürümle. Dün gece elini tuttuğun ya da tutmadığın Kaan. Tuzak herkesi eşitler. Adil mi, acımasız mı?'],
       [N, 'İskeleye yürürken telefon titriyor. Annen, mesaj değil, arama. Annen akşam yedide aramaz. Açıyorsun.'],
-      ['anne', 'Eve gel. Hemen. Babanın dolabında bir kutu buldum. Ben bir şey demiyorum. Ama eve gel.']],
+      [N, 'Annenin sesi telefonda alçak: “Eve gel. Hemen. Babanın dolabında bir kutu buldum. Ben bir şey demiyorum. Ama eve gel.”']],
       next: 'g5' },
 
     g5: { set: 'ev', on: ['anne', 'baba'], lines: [
@@ -269,6 +391,8 @@ export const bolum7 = {
       [N, 'Bir kâğıt daha: elinde uçurtma tutan saçı dağınık bir çocuk. Altında senin doğduğun yıl. Annen kâğıdı göğsüne bastırıyor.'],
       [N, 'Annen sana bakıyor, baban dönmüyor. Pencerenin camındaki yansımasında bıyığının altında hiçbir şey kıpırdamıyor.'],
       [N, 'Dışarıda akşam iniyor, karşıda bir kadın çamaşır topluyor. Salonda kimse kıpırdamıyor. Halıda kırk yıl.'],
+      [N, 'Feride Hanım’ın bardağı rafta, annenin kırk yıllık bardaklarının arasında. Annen sabah oraya koymuş.', 'g7_anne_bardak'],
+      [N, 'Annenin sabahki “Ben bir şey demiyorum”u hâlâ evde asılı. Şimdi dediği her şey oradan geliyor.', 'g7_anne_sus'],
       [N, 'Kutunun dibinde açılmamış bir zarf, üstünde eski bir dergi logosu. Annen elini üstüne koymuş ama açmamış.']],
       ipucu: 'Bir sırrı bilip söylememek de bir taraf tutmaktır. Bu salonda şimdi kimin yanında durduğun, bu evin kırk yılına bir şey ekleyecek.',
       choices: [
@@ -308,12 +432,13 @@ export const bolum7 = {
       [N, 'Başvuru yapmamıştın. Ama dayın sınavsız bir sözleşmeli kadro için Hayati Bey’e senin adını vermiş ve kâğıt yine de gelmiş.', 'kpss_ret'],
       [N, 'Tapu müdürüyle kibarca tanışmıştın ve Hayati Bey seni unutmamış. Kâğıdın altına elle bir not düşülmüş: “Bekliyoruz. H.”', 'tapu_tanis'],
       [N, 'Tapu müdürüne açık konuşmuştun, Hayati Bey yine de seni çağırıyor. Kâğıdın altında elle yazılmış: “Kapı açık demiştim. H.”', 'tapu_acik'],
+      [N, 'Bir şey fark ediyorsun: iki aydır ilk kere kimse senin yerine bir şeyi çözmüyor. Sen çözüyorsun. Sırayla.', 'i7_mezar'],
       [N, 'Annenin odasının kapısı aralık, ışığı yanık. Annen uyumuyor; bu zarfı ve o zarfı, iki zarfı aynı gece düşünüyor.']],
       ipucu: 'Aynı gün, iki kapı, bir saat arayla. Birine şimdiden söz vermek öbürünü kapatmaz; ama bu evde bir söz, kırk bir yıl sürebilir.',
       choices: [
-        { t: 'Annenin kapısını çal. “Mülakata gideceğim anne.”', to: 'g7', set: 'mulakat_evet', guven: { anne: +2 } },
-        { t: 'Annenin kapısını çal. “Gitmeyeceğim anne. Sunumum var.”', to: 'g7', set: 'mulakat_hayir', guven: { anne: -1, kaan: +1 } },
-        { t: 'Kapıyı çalma. Zarfı katla, çantana koy. Sabaha kadar düşün.', to: 'g7', set: 'mulakat_belki' }] },
+        { t: 'Annenin kapısını çal. “Mülakata gideceğim anne.”', to: 'g7', set: 'mulakat_evet', guven: { anne: +2 }, adim: 'i7_yan.mulakat' },
+        { t: 'Annenin kapısını çal. “Gitmeyeceğim anne. Sunumum var.”', to: 'g7', set: 'mulakat_hayir', guven: { anne: -1, kaan: +1 }, adim: 'i7_yan.mulakat' },
+        { t: 'Kapıyı çalma. Zarfı katla, çantana koy. Sabaha kadar düşün.', to: 'g7', set: 'mulakat_belki', adim: 'i7_yan.mulakat' }] },
 
     g7: { tel: { ad: 'Mesajlar', tur: 'dm' }, set: 'ev', mood: 'gece', on: ['anne?mulakat_evet', 'anne?mulakat_hayir'], lines: [
       [N, 'Annen kapıyı açıyor, gözleri kırmızı. “Gideceğim” diyorsun. Annen bir şey demeden sarılıyor.', 'mulakat_evet'],

@@ -21,11 +21,36 @@ import { N } from '../_ortak.js';
 //   Parlak cuma sundu. Feride iki ajansı pazartesi aynı odaya çağırdı: Kavanoz'un Demlik'i, saat 11.00; Cem Parlak da gelecek.
 //   Kapanış kuşlar: babanın karikatürü (bisikletli postacı, çantasından kuşlar). Tapu mülakatı pazartesi 10.00.
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g9soguk (kavanozun dibinden çay halkalı kâğıt); görev i9_dip, yan i9_yan.
+//   h3 bölündü (h3c: turuncu masa). g9kanit (kanıt): Arda'nın turuncu duvarına ilk ne asılsın -> g9_duvar_ilk / g9_duvar_bos (h3b'de anılır)
+//   h4 bölündü (h4c: tanıştır). g9ara (ara): annen ofisi teftiş ediyor -> g9_teftis_gecti / g9_teftis_kaldi (h4b'de anılır)
+//   h6b bölündü (h6s: kayıt). g9sira (sıra): Selma Hanım'ın usulüyle sunumun dört adımı -> g9_akis_tam / g9_akis_karisik (h6s'de anılır)
+//   h6c süreli karar (varsayılan cem_git). Geri çağrılar: g5_arda_kek (h3), g6_bardak_tam (h6). h6'daki Feride telefonu anlatıcıya alındı. Gizeme yeni ipucu eklenmedi.
 export const cast = {};
 
 export const bolum9 = {
-  start: 'h0',
+  start: 'g9soguk',
+  onceki: [
+    ['Kanarya tuzağı kuruldu: her şüpheliye başka bir kapanış.', '!tuzak_yok'],
+    ['Tuzak kurmadınız. Dosya tek ve gerçekti.', 'tuzak_yok'],
+    ['Gazinonun taraçasında Tolga telefondaydı: “Cem, son sürüm bende.”', 'tolga_izle'],
+    ['Defne taraçada Tolga’yı dinledi: “Cem, son sürüm bende.”', 'defne_izle'],
+    ['Parlak’ın final sunumunun son karesi: C.', 'delil_kanarya'],
+    ['Final sunumuna ve tapu mülakatına yedi gün.']],
+  gorevler: [
+    { id: 'i9_dip', ad: 'Kavanozun dibi', alt: 'Bir kâğıt on yıl sonra sahibini buldu. Pazartesiye bir hafta.',
+      adimlar: [{ id: 'nurten', ad: 'Nurten Abla’nın yanında bir tavır al' }, { id: 'duvar', ad: 'Arda’nın duvarına ilk eşyayı ver' }, { id: 'teftis', ad: 'Annenin teftişinden geç' }, { id: 'akis', ad: 'Sunumun adımlarını sırala' }], gerek: 3,
+      odul: { set: 'i9_dip', not: 'Pazartesi için çantan hazır.' } },
+    { id: 'i9_yan', ad: 'İki teklif, bir sunum', yan: true, alt: 'Biri sunumu soruyor, biri susmanı istiyor.',
+      adimlar: [{ id: 'sunum', ad: 'Finali kimin sunacağını söyle' }, { id: 'cem', ad: 'Cem Parlak’a bir cevap ver' }],
+      odul: { not: 'Telefonunda yeni bir klasör: “Pazartesi.” İçinde tek bir dosya, şifreli.' } }],
   nodes: {
+    g9soguk: { set: 'ofis', soguk: true, lines: [
+      [N, 'Bir kavanozun dibinden sararmış bir kâğıt çıkıyor. Köşesinde soluk bir çay halkası.'],
+      [N, 'Biri “Benim” diyor. Biri daha “Benim” diyor.'],
+      [N, 'İki ses aynı cümleye sahip çıkıyor. Ofis donuyor.']],
+      next: 'h0' },
+
     h0: { set: 'ofis', bolum: 'Bölüm 9 · Kavanozun Dibi', on: ['defne'], lines: [
       [N, 'Kanarya öttü. Ya da ötmedi. Pazartesi sabahı Demlik’te Defne’yle baş başasınız. Finale yedi gün var ve elinizde bir abinin adı.'],
       [N, 'Saat dokuz buçuk. Tolga simitleri dağıttı, kulaklığını taktı. Final sunumu onun bilgisayarında, kilitli. Arada başını kaldırıp gülümsüyor.'],
@@ -80,9 +105,9 @@ export const bolum9 = {
       [N, 'Selma Hanım kâğıdı katlayıp avucunda tutuyor. Herkes Nurten Abla’ya bakıyor, Nurten Abla ise kimseye bakmıyor. Ona en yakın olan sensin.']],
       ipucu: 'Nurten Abla on yıl sustu. Şimdi onun yanında ne yapacağın, ona sesini mi yoksa sessizliğini mi geri vereceğini belirler.',
       choices: [
-        { t: 'Nurten Abla’nın yanına git. Elini tut. Hiçbir şey söyleme.', to: 'h1b', set: 'nurten_teselli', guven: { anne: +1 } },
-        { t: '“Abla, bunu finalde de söyle. Feride Hanım’ın önünde.”', to: 'h1b', set: 'nurten_soyle', guven: { kaan: +1 } },
-        { t: 'Bütün ofise dön: “Bu bir kere olmadı. Her yudum bir mola da öyle. Beşinci dakika da.”', to: 'h1b', set: 'nurten_ortaya', guven: { defne: +1, kaan: -1 } }] },
+        { t: 'Nurten Abla’nın yanına git. Elini tut. Hiçbir şey söyleme.', to: 'h1b', set: 'nurten_teselli', guven: { anne: +1 }, adim: 'i9_dip.nurten' },
+        { t: '“Abla, bunu finalde de söyle. Feride Hanım’ın önünde.”', to: 'h1b', set: 'nurten_soyle', guven: { kaan: +1 }, adim: 'i9_dip.nurten' },
+        { t: 'Bütün ofise dön: “Bu bir kere olmadı. Her yudum bir mola da öyle. Beşinci dakika da.”', to: 'h1b', set: 'nurten_ortaya', guven: { defne: +1, kaan: -1 }, adim: 'i9_dip.nurten' }] },
 
     h1b: { set: 'ofis', on: ['nurten', 'selma', 'defne'], lines: [
       [N, 'Nurten Abla’nın elini tutuyorsun. Eli soğuk, pudra şekeri kokuyor. Çekmiyor. Sonra öbür eliyle lokum kutusunu açıp uzatıyor. Ağlarken bile ikram ediyor.', 'nurten_teselli'],
@@ -111,9 +136,9 @@ export const bolum9 = {
       [N, 'Arka dükkândan bir ses geliyor. Arda merdivenden inmiş, elinde boya fırçasıyla kapının eşiğinde duruyor ve bir şey söylemeden dinliyor.']],
       ipucu: 'Feride Hanım’ın karşısında kim durursa, Feride Hanım o yüzü hatırlayacak. Tek başına durmak bir kadro getirebilir; birlikte durmak başka bir şey.',
       choices: [
-        { t: '“Ben sunarım. İlk iki kelime benimdi; son cümle de benim olsun.”', to: 'h2b', set: 'sunum_sen', guven: { kaan: +1, defne: -1 } },
-        { t: '“Defne sunsun. Bu kapanışı o yaptı, bu tuzağı o kurdu.”', to: 'h2b', set: 'sunum_defne', guven: { defne: +2 } },
-        { t: '“Birlikte. Defne ve ben. Bir sunum, iki ses.”', to: 'h2b', set: 'sunum_birlikte', guven: { defne: +1, kaan: +1 } }] },
+        { t: '“Ben sunarım. İlk iki kelime benimdi; son cümle de benim olsun.”', to: 'h2b', set: 'sunum_sen', guven: { kaan: +1, defne: -1 }, adim: 'i9_yan.sunum' },
+        { t: '“Defne sunsun. Bu kapanışı o yaptı, bu tuzağı o kurdu.”', to: 'h2b', set: 'sunum_defne', guven: { defne: +2 }, adim: 'i9_yan.sunum' },
+        { t: '“Birlikte. Defne ve ben. Bir sunum, iki ses.”', to: 'h2b', set: 'sunum_birlikte', guven: { defne: +1, kaan: +1 }, adim: 'i9_yan.sunum' }] },
 
     h2b: { set: 'kafe', on: ['kaan', 'arda'], lines: [
       [N, 'Kaan başını sallıyor. “Biliyordum. İlk gün çay ocağını satamadın. Pazartesi Yalınkat’ı satacaksın.” Bardağını kaldırıyor. Arda kapının eşiğinde fırçasını indiriyor.', 'sunum_sen'],
@@ -130,6 +155,7 @@ export const bolum9 = {
     h3: { set: 'kafe', on: ['arda'], lines: [
       [N, 'Arka dükkân tozlu, boya kokulu, yarım: bir duvar turuncu, üçü gri. Taburede Arda’nın kemirilmiş kalem kavanozu.'],
       [N, 'Dükkân eskiden terziymiş. Arda duvarda eski tabelanın izini bulmuş, boyamamış: “Dikiş ve Tadilat.” Annenin babasının dükkânı da böyleydi.'],
+      [N, 'Tezgâhın köşesinde yarısı erimiş pembe bir mum. Doğum günü kekinden kalma. Arda atmamış.', 'g5_arda_kek'],
       [N, 'Kapının yanında el yapımı ahşap bir tabela, harfler kurşun kalemle: “Köşe Stüdyo. Kahve ve Çizim.”'],
       ['arda', 'Kira üç ay peşin. Ekşi mayalı ekmeği sattığım parayla. Bir de Parlak’tan aldığım son ödeme; onlara ait olmayan bir şey yapmak için harcamak istedim. Kahve makinesini ikinci el buldum. Masaları kendim yapacağım.'],
       [N, 'Arda dükkânın ortasında kollarını açıyor. İki yıl önce yurt odasında anlattığı hayal: küçük bir stüdyo ve bir köpek. Köpek de burada, Fermuar, boya kutusunu kokluyor, tadına bakmayı planlıyor.'],
@@ -139,6 +165,10 @@ export const bolum9 = {
       [N, 'Gazino gecesi köprüde bu dükkândan söz etmiş, “Belki bir ortak lazım” demişti. O gece cevap vermemiştin.', 'cikis_arda'],
       [N, 'Gazinoda onunla yurt odasının adımlarıyla dans etmiştin ve o dört dakika hâlâ bu tozlu dükkânın havasında.', 'dans_arda'],
       [N, 'Babanın çizimini dergiye birlikte göndermiştiniz. Arda biliyor, annen telefonda anlatmış. Annen Arda’yı hâlâ arıyor. Annenin taraf tutma şekli bu.', 'baba_birlikte'],
+      [N, 'Arda turuncu duvara bakıyor. Duvarda henüz hiçbir şey asılı değil.']],
+      next: 'g9kanit' },
+
+    h3c: { set: 'kafe', on: ['arda'], lines: [
       ['arda', 'Kadroyu alırsan Kavanoz’da kalırsın. Bilirim. Almazsan... ya da alıp istemezsen... Burada bir masa var. Pencerenin önünde. Ben boyadım. Turuncu.'],
       [N, 'Pencerenin önünde gerçekten bir masa var; turuncu, yarısı kurumamış. Üstünde siyah kalemle küçük bir tilki çizilmiş bir bardak duruyor.']],
       ipucu: 'Bir masa bir davet, bir söz değil. Ama bazı davetler bir hayatın yönünü değiştirir. Arda bir cevap bekliyor; cevabın, finalden sonrasını da etkileyecek.',
@@ -147,11 +177,37 @@ export const bolum9 = {
         { t: '“Bilmiyorum Arda. Finalden sonra konuşalım. Ama masayı kimseye verme.”', to: 'h3b', set: 'kose_belki', guven: { arda: +1 } },
         { t: '“Ben Kavanoz’dayım Arda. Ama ilk müşterin ben olurum.”', to: 'h3b', set: 'kose_hayir', guven: { kaan: +1 } }] },
 
+    // Mini oyun (kanıt): Arda'nın turuncu duvarına ilk ne asılsın?
+    g9kanit: { set: 'kafe', on: ['arda'], lines: [
+      ['arda', 'Bu dükkânın ilk eşyası senden olsun. Çantanda ne var?'],
+      [N, 'Çantanı açıyorsun. İki aylık bir iş hayatı, bir çanta dolusu.']],
+      ipucu: 'Köşe Stüdyo: kahve ve çizim. Duvara bir çizim yakışır, ya da Arda’nın kendi elinden çıkmış bir şey.',
+      oyun: { tur: 'kanit', kim: 'arda', soru: 'Duvara ilk ne asılsın?', esyalar: [
+        { id: 'karikatur', ad: 'Babanın karikatürü', t: 'Bisikletli genç postacı, çantasından kuşlar uçuyor. Altında “R.”', sonuc: 'dogru', tepki: 'Arda karikatürü fotoğraflayıp duvara kurşun kalemle büyütüyor. Aslı sende kalıyor. Kuşlar turuncunun üstünde uçuyor.' },
+        { id: 'tilki', ad: 'Üzgün tilkili bardak', t: 'Arda’nın Mezarlık gecesinin ertesi verdiği bardak.', if: 'g7_arda_gece', sonuc: 'dogru', tepki: 'Arda bardağı rafa koyuyor, tilkinin ağzına bir fırça darbesi. Tilki artık gülümsüyor.' },
+        { id: 'kpss', ad: 'KPSS kitabı', t: 'Annenin çantana koyduğu. Hâlâ orada.', sonuc: 'komik', tepki: 'Arda kitabı vitrine koyuyor. “Kapanmayan kapı. Dükkânın mottosu olsun.”' },
+        { id: 'bordro', ad: 'İlk maaş bordrosu', t: 'Yirmi sekiz bin dört yüz elli.', sonuc: 'yanlis', tepki: 'Arda bordroya bakıyor. “Bunu duvara asarsak ev sahibi görür, kiraya zam yapar.”' }] },
+      choices: [
+        { t: 'Duvarın ilk eşyası asıldı.', to: 'g9kanit_iyi', sonuc: 'dogru', set: 'g9_duvar_ilk', adim: 'i9_dip.duvar' },
+        { t: 'Duvar boş kaldı.', to: 'g9kanit_kotu', set: 'g9_duvar_bos' }] },
+
+    g9kanit_iyi: { set: 'kafe', on: ['arda'], lines: [
+      ['arda', 'Tamam. Artık dükkân sayılır. İlk eşyası olan yer dükkândır.'],
+      [N, 'Arda bir adım geri çekilip duvara bakıyor. Elleri turuncu, yüzü iki taraflı gülüyor.']],
+      next: 'h3c' },
+
+    g9kanit_kotu: { set: 'kafe', on: ['arda'], lines: [
+      ['arda', 'Olsun. Duvar bekler. Ben bekledim, duvar da bekler.'],
+      [N, 'Arda fırçayı kovaya bırakıyor. Turuncunun ortasında koca bir boşluk.']],
+      next: 'h3c' },
+
     h3b: { set: 'kafe', on: ['arda'], lines: [
       [N, 'Arda bir şey demiyor. Fırçayla tabelanın köşesine yan yana iki tilki çiziyor. Bir damla akıp ikisini birbirine bağlıyor.', 'kose_evet'],
       ['arda', 'Otogarda gelmedim. Bu sefer sen geldin. Ödeştik mi? Ödeşmedik. Ama başladık.', 'kose_evet'],
       [N, '“Kimseye vermem.” Arda bardağı pencere kenarına koyuyor. Masa senin, işareti bu. “Bekler. Masalar bekler.”', 'kose_belki'],
       [N, 'Arda tek tarafıyla gülümsüyor. Bir kâğıda “Müşteri no. 1” yazıp altına senin adını ekliyor, tabelanın arkasına iğneliyor. “İlk sloganım senden. Bedava değil ama.”', 'kose_hayir'],
+      [N, 'Turuncu duvarda artık bir şey var: senden bir parça. Dükkânın ilk eşyası.', 'g9_duvar_ilk'],
+      [N, 'Turuncu duvar hâlâ boş. Arda “Acelesi yok” diyor, duvara bakarak.', 'g9_duvar_bos'],
       [N, 'Fermuar kapıdan içeri girip ayaklarının dibine yatıyor; kuyruğu boyadan turuncu olmuş. Arda gülüyor. “Bak” diyor. “O da seçti.”'],
       [N, 'Kırık vitrinden Karaköy’ün akşamına bakıyorsun. Önde turuncu sokak lambası, arkada turuncu duvar.'],
       [N, 'Çıkarken telefon titriyor. Annen: “Yarın öğlen ofise geliyorum. Dolma yaptım. Herkese. Sakın itiraz etme.” Bildirim değil, ültimatom.']],
@@ -171,12 +227,44 @@ export const bolum9 = {
       [N, 'Annen mülakatın pazartesi onda olduğunu biliyor. Gelme sebebi dolma değil. Senin dünyanı görmek. Korktuğu dünyayı.', 'mulakat_evet'],
       [N, 'Annen mülakata gitmeyeceğini biliyor. Gelme sebebi dolma değil; seni burada, bu dünyada görmek, neden gitmediğini anlamak.', 'mulakat_hayir'],
       [N, 'Annen kararını bilmiyor, sen de bilmiyorsun. Annen bunu sormaya değil, bakmaya geldi.', 'mulakat_belki'],
+      [N, 'Annen dolma tabağını bırakıp ofise bir kere baştan sona bakıyor. Bu bakışı biliyorsun: teftiş.']],
+      next: 'g9ara' },
+
+    h4c: { set: 'ofis', on: ['anne', 'selma', 'nurten', 'kaan?anne_kaan'], lines: [
       ['anne', 'Kimdir bunlar? Tanıştır bakalım. Kim kimdir bu ofiste, ben bilmek isterim.']],
       ipucu: 'Annenin önünde kimi tanıştırdığın, annenin aklında kalacak. Kırk bir yıllık bir kadın bir yüze bakınca çok şey anlar.',
       choices: [
         { t: 'Kapıdaki Kaan’ı çağır. “Anne, bu Kaan.”', to: 'h4b', set: 'anne_kaan', guven: { kaan: +1, anne: +1 } },
         { t: '“Anne, Arda aşağıda. Bir dükkân açıyor. İnelim mi?”', to: 'h4b', set: 'anne_arda', guven: { arda: +1, anne: +1 } },
         { t: '“Anne, bu Selma Hanım. Patronum. Sana bir şey göstereceğim: kavanoz.”', to: 'h4b', set: 'anne_selma', guven: { anne: +1 } }] },
+
+    // Mini oyun (ara): annen ofisi teftiş ediyor.
+    g9ara: { set: 'ofis', lines: [
+      [N, 'Annen seksen altı basamağı çıkıp bir ofise girdiyse, teftişsiz çıkmaz. Üç şeye bakacak, üçü de geçerse “İyi insanlar” diyecek.'],
+      [N, 'Annenin gözünden bak: sulanmış mı, süpürülmüş mü, silinmiş mi?']],
+      ipucu: 'Annen toprağa parmağını sokar, halıya eğilip bakar, cama nefesiyle buğu yapar.',
+      oyun: { tur: 'ara', soru: 'Annenin teftişinden geçecek üç şeyi bul.', gerek: 3, hak: 3,
+        noktalar: [
+          { yer: 'saksi', ad: 'Pencere önündeki saksı', t: 'Toprak nemli. Biri sulamış. Annen parmağını sokup onaylıyor.' },
+          { yer: 'hali', ad: 'Halı', t: 'Halı süpürülmüş. Annen eğilip bakıyor: tek bir kedi tüyü. Affediyor.' },
+          { yer: 'pencere', ad: 'Pencere', t: 'Cam temiz. Annen nefesiyle buğulayıp parmağıyla siliyor. Yine temiz.' },
+          { yer: 'kolon', ad: 'Beton kolon', bos: true, t: 'Kolonda turuncu bir not: “Defne, 9.50.” Annen anlamıyor, anlamak da istemiyor.' },
+          { yer: 'cam_oda', ad: 'Camlı toplantı odası', bos: true, t: 'Demlik’in camında parmak izleri. Annen cam bezini çantasından çıkarmak üzere. Elini tutuyorsun.' },
+          { yer: 'buyuk_saksi', ad: 'Büyük saksı', bos: true, t: 'Büyük saksıda bir simit parçası. Annen yüzünü buruşturuyor.' }],
+        sonucMetni: { tamam: 'Sulanmış, süpürülmüş, silinmiş. Annen başını bir kere sallıyor.', eksik: 'Annen bir simit parçası gördü. Gerisini görmek istemiyor.' } },
+      choices: [
+        { t: 'Ofis teftişten geçti.', to: 'g9ara_iyi', sonuc: 'tamam', set: 'g9_teftis_gecti', adim: 'i9_dip.teftis' },
+        { t: 'Ofis teftişte kaldı.', to: 'g9ara_kotu', set: 'g9_teftis_kaldi' }] },
+
+    g9ara_iyi: { set: 'ofis', on: ['anne', 'nurten'], lines: [
+      ['anne', 'Temiz. Ben bir şey demiyorum. Temiz.'],
+      ['nurten', 'Saksıyı ben suladım. Söyleyeyim dedim.']],
+      next: 'h4c' },
+
+    g9ara_kotu: { set: 'ofis', on: ['anne', 'nurten'], lines: [
+      ['anne', 'Saksıda simit var. Ben bir şey demiyorum.'],
+      [N, 'Nurten Abla simidi saksıdan çıkarıp Tolga’nın masasına doğru bakıyor. Sonra bakmamaya karar veriyor.']],
+      next: 'h4c' },
 
     h4b: { set: 'ofis', on: ['anne', 'selma', 'kaan?anne_kaan', 'arda?anne_arda'], lines: [
       [N, 'Kaan’ı çağırıyorsun. Duraksıyor, sonra yasak çizgiyi geçer gibi bir adım içeri atıyor. Selma Hanım görüyor, annen için bir şey demiyor.', 'anne_kaan'],
@@ -188,6 +276,8 @@ export const bolum9 = {
       [N, 'Annen bir şey yazıp kavanoza atıyor. Göstermiyor, Selma Hanım da sormuyor. Kavanoz kâğıtları herkesindir.', 'anne_selma'],
       [N, 'Ofis yarım saat annenin dolmasıyla doluyor. Defne üç tane yiyor, Selma Hanım bir, sonra bir daha. Brif pirinci annenin parmağından yiyor. Sekiz yıllık ilke ikinci kez çiğnendi.'],
       [N, 'Annen Tolga’nın masasının önünden geçiyor. Tabak tertemiz. “Afiyet olsun.” Tolga: “Elinize sağlık. Annemin dolmasına benziyor. Rahmetli.” Annen elini bir an omzuna koyuyor.'],
+      [N, 'Annen çıkarken saksıya bir daha bakıyor. “Sulanmış” diyor. Annenin dilinde en büyük iltifat.', 'g9_teftis_gecti'],
+      [N, 'Annen çıkarken Demlik’in camına bakıp iç çekiyor. Cam bezi çantada, ama bu sefer sabrediyor.', 'g9_teftis_kaldi'],
       [N, 'Annen kapıda dönüyor. “İyi insanlar bunlar. Ama biri üzgün. Hangisi bilmiyorum. Biri çok üzgün.” Seksen altı basamağı söylenerek iniyor.']],
       next: 'h5' },
 
@@ -227,14 +317,15 @@ export const bolum9 = {
 
     h6: { set: 'ofis', on: ['defne', 'selma'], lines: [
       [N, 'Cuma öğleden sonra Selma Hanım’ın telefonu çalıyor: Feride Hanım. Hoparlörde. Demlik’te sen, Defne ve Nurten Abla. Tolga yok, kızının sergisi için izin almış.'],
-      ['feride', 'Parlak sundu. Bu sabah. Levent’te. Cem Bey’in kendisi. Çok parlaktı. Kapanış karesi... güzeldi. Bir telefon, bir ekran. Beşinci dakika senin. Ama bir şey oldu.', '!tuzak_yok'],
-      ['feride', 'Parlak sundu. Bu sabah. Levent’te. Cem Bey’in kendisi. Çok parlaktı. Kapanış karesi... sizinkine çok benziyordu. Bir şey oldu.', 'tuzak_yok'],
-      ['feride', 'Cem Bey kapanışı anlatırken bir isim söyledi. “Bunu ekibimize katılacak eski bir dostumuz hazırladı.” Kim olduğunu sordum. Söylemedi. Pazartesi iki ajansı aynı odaya çağırıyorum. Sizin Demlik’inize. Saat on bir. Cem Bey de gelecek. Kim kimden ne aldı, görmek istiyorum.'],
+      [N, 'Hoparlörden Feride Hanım: “Parlak sundu. Bu sabah. Levent’te. Cem Bey’in kendisi. Çok parlaktı. Kapanış karesi... güzeldi. Bir telefon, bir ekran. Beşinci dakika senin. Ama bir şey oldu.”', '!tuzak_yok'],
+      [N, 'Hoparlörden Feride Hanım: “Parlak sundu. Bu sabah. Levent’te. Cem Bey’in kendisi. Çok parlaktı. Kapanış karesi... sizinkine çok benziyordu. Bir şey oldu.”', 'tuzak_yok'],
+      [N, 'Hoparlörden Feride Hanım: “Cem Bey kapanışı anlatırken bir isim söyledi. “Bunu ekibimize katılacak eski bir dostumuz hazırladı.” Kim olduğunu sordum. Söylemedi. Pazartesi iki ajansı aynı odaya çağırıyorum. Sizin Demlik’inize. Saat on bir. Cem Bey de gelecek. Kim kimden ne aldı, görmek istiyorum.”'],
       [N, 'Feride Hanım’ın sesinde bir şey var; yorgunluk mu, öfke mi, merak mı? Altmış yıllık bir markanın sesi; bir dedenin pencereyi açtığı sabahların sesi.'],
       [N, 'Telefon kapanıyor ve Demlik susuyor. Defne sana bakıyor, Selma Hanım gözlüğünü burnuna indiriyor.'],
       [N, 'Kanarya öttü ve Feride Hanım’ın gördüğü C, sizin gerçek kapanışınız değil. Gerçek kapanış hâlâ sizde; USB’de, Defne’nin şifresinde.', '!tuzak_yok'],
       [N, 'Tuzak kurmamıştınız ve gerçek kapanışınız artık Parlak’ın. Pazartesiye üç gün var ve elinizde bir kapanış yok.', 'tuzak_yok'],
       ['defne', 'Kapanışı yeniden düşünmeliyiz. Parlak’ın ne gösterdiğinden bağımsız. Feride Hanım’ın en son göreceği şey. Bizim olan bir şey; kimsenin çalamayacağı.'],
+      [N, 'Feride Hanım’ın on iki bardağını Kadıköy dönüşü tek tek saymıştın. On iki. Hepsi geri döndü. Biri hâlâ sende, hediye.', 'g6_bardak_tam'],
       [N, 'Masada Defne’nin dört taslağı: kum saati, tavla, ters telefon, tilki. Bir de cebinden çıkan sararmış bir kâğıt: babanın karikatürü, çantasından kuşlar uçan bisikletli postacı.'],
       [N, 'Babanın çizimi; ilk maaşının gecesi sana verdiği. “Kuşları sal. Benimkiler çantada kaldı.”'],
       [N, 'Kadıköy’de seçtiğiniz yüz Kemal Amca’ydı: “Ömrüm beklemekle geçti.” Kapanış için bir yüz hazır.', 'roportaj_tavla'],
@@ -257,9 +348,37 @@ export const bolum9 = {
       ['nurten', 'Benim cümlem. On yıl sonra. Benim adımla mı?', 'kapanis_bardak'],
       ['selma', 'Senin adınla Nurten. Bu sefer kavanozdan değil, kapıdan girecek.', 'kapanis_bardak'],
       [N, 'Ekranda kapanış karesi. Feride Hanım’ın göreceği son şey. Hepiniz susuyorsunuz.'],
+      [N, 'Defne otuz sekiz sayfayı dağıtıp masaya seriyor. “Sırası” diyor. “Sırası da kapanış kadar önemli.”']],
+      next: 'g9sira' },
+
+    h6s: { set: 'ofis', on: ['defne', 'selma', 'nurten'], lines: [
+      [N, 'Dört adım, dört bölüm. Selma Hanım kapıdan bakıp bir kere başını sallıyor. Bir kere yeter.', 'g9_akis_tam'],
+      [N, 'Sayfalar hâlâ biraz karışık. Defne “Hafta sonu düzeltirim” diyor. Termosu bu sefer açmıyor.', 'g9_akis_karisik'],
       [N, 'Dosya kaydediliyor: Final_Gercek_v10, şifresi ikinizde. Defne termosunu açıyor: tarçın, nane, karanfil. Kutlama karışımı.'],
       ['defne', 'Pazartesi. Saat on bir. İki ajans, bir oda. Bir abi, bir Cem, bir Feride. Ve bir kapanış. Hazır mıyız? Değiliz. Ama kimse hazır olmaz.']],
       next: 'h6c' },
+
+    // Mini oyun (sıra): Selma Hanım'ın usulüyle sunumun dört adımı.
+    g9sira: { set: 'ofis', on: ['defne'], lines: [
+      ['defne', 'Selma Hanım’ın usulü var. Önce ne, sonra ne. Ben hep karıştırırım.'],
+      [N, 'Dört bölüm masada: bir soru, Kadıköy’ün yüzleri, iki kelime, kapanış karesi.']],
+      ipucu: 'Selma Hanım’ın usulü: önce soru sorulur, sonra kanıt gösterilir, sonra fikir söylenir, en son his bırakılır.',
+      oyun: { tur: 'sira', soru: 'Sunumun dört adımını sırala.', hata: 2,
+        kartlar: ['Soru: En son ne zaman beş dakika bekledin?', 'Kanıt: Kadıköy’den yüzler, beşinci dakika', 'Fikir: iki kelime', 'His: kapanış karesi'],
+        sonucMetni: { dogru: 'Soru, kanıt, fikir, his. Defne sayfaları bu sırayla zımbalıyor.', yanlis: 'Kapanış başa gelirse Feride Hanım sonunu baştan görür. Defne sayfaları yeniden dağıtıyor.' } },
+      choices: [
+        { t: 'Sunumun adımları sıralı.', to: 'g9sira_iyi', sonuc: 'dogru', set: 'g9_akis_tam', adim: 'i9_dip.akis' },
+        { t: 'Adımlar karıştı.', to: 'g9sira_kotu', set: 'g9_akis_karisik' }] },
+
+    g9sira_iyi: { set: 'ofis', on: ['defne'], lines: [
+      ['defne', 'Sen bunu nereden biliyorsun?'],
+      [N, 'Selma Hanım’ın kavanoz okumalarını iki aydır izliyorsun. O da hep önce soruyor.']],
+      next: 'h6s' },
+
+    g9sira_kotu: { set: 'ofis', on: ['defne'], lines: [
+      ['defne', 'Tamam. Ben de karıştırdım. İkimiz karıştırdıysak Feride de karıştırır belki.'],
+      [N, 'Defne gülmeye çalışıyor. Zımba elinde, bir türlü basmıyor.']],
+      next: 'h6s' },
 
     h6c: { set: 'kafe', mood: 'gece', on: ['cem'], lines: [
       [N, 'Cuma gecesi, Köşe Kahve kapanıyor. Barmen kız sandalyeleri masalara diziyor. Arda bu akşam yok. Son kahveni bitiriyorsun.'],
@@ -274,11 +393,12 @@ export const bolum9 = {
       [N, 'Kaan bu adamın teklifini reddetmişti: bir kalem, bir kargo, “Teklif açık. C.” Şimdi aynı C senin masanda.', 'kalem_inan'],
       [N, 'Tolga’nın teklifiyle ilgileniyormuş gibi yapmıştın ve Cem bunu biliyor; yüzündeki gülümseme Tolga’nın ona anlattığını söylüyor.', 'tolga_oyun'],
       [N, 'Telefonun cebinde. Bir tuşa bassan kaydetmeye başlar. Cem bunu bilir mi?']],
+      sure: 10,
       ipucu: 'Bir teklif bazen bir tehdittir, bir tehdit bazen bir itiraf. Cem’e nasıl cevap verdiğin, pazartesi o odada onun nasıl duracağını belirleyecek.',
       choices: [
-        { t: 'Kartviziti ona geri it. “Susmayacağım.”', to: 'h6d', set: 'cem_ret', guven: { kaan: +1 } },
-        { t: 'Telefonu cebinde kayda al. “Tolga’nın ne kadar aldığını söyleyin önce.”', to: 'h6d', set: 'cem_kayit', guven: { defne: +1 } },
-        { t: 'Bir şey deme. Kalk, bardağını al, çık.', to: 'h6d', set: 'cem_git' }] },
+        { t: 'Kartviziti ona geri it. “Susmayacağım.”', to: 'h6d', set: 'cem_ret', guven: { kaan: +1 }, adim: 'i9_yan.cem' },
+        { t: 'Telefonu cebinde kayda al. “Tolga’nın ne kadar aldığını söyleyin önce.”', to: 'h6d', set: 'cem_kayit', guven: { defne: +1 }, adim: 'i9_yan.cem' },
+        { t: 'Bir şey deme. Kalk, bardağını al, çık.', to: 'h6d', set: 'cem_git', varsayilan: true, adim: 'i9_yan.cem' }] },
 
     h6d: { set: 'kafe', mood: 'gece', on: ['cem'], lines: [
       [N, 'Kartviziti parmağınla ona doğru itiyorsun. Cem Parlak’ın gülümsemesi bir milim daralıyor. “Gençlik. Güzel bir şey. Kısa sürer.” Kartı cebine koyuyor.', 'cem_ret'],
@@ -304,6 +424,7 @@ export const bolum9 = {
       [N, 'Annenin bileğinde ince bilezik var; tencereyi karıştırırken küçük yaprak ışıkta parlıyor. İlk maaşının bileziği; annen onu bir gün bile çıkarmadı.', 'maas_anne'],
       [N, 'Annen tencereyi kırk yılın elleriyle karıştırıyor. Bir şey beklemiyor gibi. Ya da bekliyor, göstermiyor.', '!maas_anne'],
       [N, 'Pencerenin dışında komşu çocukları top oynuyor. Top bir kez balkona çarpıyor, annen dönüp bakmıyor bile; bu sokakta kırk yıldır top oynanıyor.'],
+      [N, 'Bu hafta bir kavanozun dibine indin ve eli boş çıkmadın. Pazartesi için çantan hazır.', 'i9_dip'],
       [N, 'Annen sana bakıyor, baban kalemini bırakıyor, tencere fokurduyor. Son akşam.']],
       ipucu: 'Büyük bir günün öncesindeki akşam, kiminle geçerse o kişinin sesi ertesi sabah kulağında olur.',
       choices: [

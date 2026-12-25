@@ -12,11 +12,36 @@ import { sonlar } from './sonlar.js';
 //   isim_tolga / isim_kaan / isim_bekle / isim_yok; zayif_israr / zayif_birak; iki_kelime_ben / iki_kelime_takim / iki_kelime_nurten;
 //   cay_lokum / cay_sepet / cay_brif.
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g10soguk (demlik, on iki bardak, bir isim); görev i10_demlik, yan i10_yan.
+//   z0 bölündü (z0c: çantaya ne). g10sohbet (sohbet): sabah yedide Nurten Abla “ı ile mi” diye yazıyor -> g10_nurten_hazir / g10_nurten_tedirgin (z2n'de anılır)
+//   z2y süreli karar (varsayılan yol_defne). g10sira (sıra): Demlik için çayı Feride Hanım'ın dedesinin usulüyle demle -> g10_cay_demli / g10_cay_acik (z3'te anılır)
+//   g10kapi: Demlik'in kapısında Kaan ile Defne (uzun karşılıklı konuşma). z1'de dayın sahnede, Defne'nin mesajı anlatıcıya.
+//   z2n bölündü (z2m: Selma'nın son sözü). g10kanit (kanıt): Selma Hanım "o his çantanda mı" -> sabah aldığın şey doğru -> g10_his_tamam / g10_his_yok (z6'da anılır)
+//   Görev ödülü yalnızca z3 ve z6b'de karar öncesi birer ipucu satırı; sonlar, koşulları ve ödülleri değişmedi. Geri çağrı: g5_nurten_ortak (z2n).
 export const cast = {};
 
 export const bolum10 = {
-  start: 'z0',
+  start: 'g10soguk',
+  onceki: [
+    ['Kavanozun dibinden çıkan “Bir bardak yeter” Nurten Abla’nındı.'],
+    ['Cem Parlak kafede kartvizitini uzattı: “Pazartesi sus.”'],
+    ['Cem’in sözlerini telefonuna kaydettin.', 'cem_kayit'],
+    ['Tolga’ya “Pazartesi kendin söyle abi” dedin.', 'abi_firsat'],
+    ['Tolga Milano’dan yazdı: “Kim önce söylerse.”']],
+  gorevler: [
+    { id: 'i10_demlik', ad: 'Saat on bir', alt: 'Demlik’te bir isim, bir sunum ve bir soru seni bekliyor.',
+      adimlar: [{ id: 'nurten', ad: 'Nurten Abla’nın sabah sorusuna cevap ver' }, { id: 'yol', ad: 'Odaya girmeden bir cümle söyle' }, { id: 'cay', ad: 'Demlik için çayı demle' }, { id: 'his', ad: 'Selma Hanım’a çantandaki hissi göster' }], gerek: 3,
+      odul: { set: 'i10_demlik', not: 'İsimden önce bir ipucu seni bekliyor.' } },
+    { id: 'i10_yan', ad: 'Sabahın iki kapısı', yan: true, alt: 'Saat on, saat on bir. Çantana bir şey, ayağına bir yol.',
+      adimlar: [{ id: 'al', ad: 'Çantana bir şey al' }, { id: 'kapi', ad: 'Hangi kapıya önce gideceğini seç' }],
+      odul: { not: 'Annen balkondan bağırmadı. Bu sefer el salladı.' } }],
   nodes: {
+    g10soguk: { set: 'ofis', soguk: true, lines: [
+      [N, 'Saat on bir. Bir toplantı odası, ortada bir demlik, on iki ince belli bardak.'],
+      [N, 'Masanın iki yanında iki ajans. Kapı açılıyor, biri elinde valizle giriyor.'],
+      [N, 'Herkes sana dönüyor. Bir isim bekliyorlar.']],
+      next: 'z0' },
+
     z0: { set: 'ev', bolum: 'Bölüm 10 · Kim Önce Söylerse', on: ['anne', 'baba'], lines: [
       [N, 'Final günü. Saat onda tapuda mülakat, saat on birde Kavanoz’da sızıntının adı söylenecek ve final sunumu yapılacak. Arası kırk dakika. Bir de masada babanın adına gelmiş bir zarf var.'],
       [N, 'Saat yedi, çaydanlık ilk günkü gibi ıslık çalıyor. Ama annen bu sabah ocağın başında değil, masada oturuyor, önünde iki zarf.'],
@@ -31,13 +56,49 @@ export const bolum10 = {
       ['anne', 'Bugün. Saat on, saat on bir. Ben bir şey demiyorum. Bu sefer gerçekten. Ama yanına bir şey al. Boş gitme. Kim olursan ol, boş gitme.'],
       [N, 'Baban zarfı gömleğinin cebine koyuyor. Üç bardak çay dolduruyor, kendi bardağına şeker atıyor. Annen bakıyor, bir şey demiyor. Bu sabah her şey serbest, şeker bile.'],
       [N, 'Mutfağın penceresi açık, annen açmış. Dışarıdan simitçinin sesi, karşı balkondan radyo. Çay dışarıyı da içine almalı.'],
+      [N, 'Telefonun masada titriyor. Saat yediyi iki geçiyor. Bu saatte ofisten yalnızca bir kişi yazar.']],
+      next: 'g10sohbet' },
+
+    z0c: { set: 'ev', on: ['anne', 'baba'], lines: [
       [N, 'Masada üç şey var: Feride Hanım’ın ince belli bardağı, babanın kuşlu postacı karikatürü ve annenin sarı notlu saklama kabı, içinde altı dolma.'],
       [N, 'Çantana yalnızca biri sığacak; içinde zaten bir USB bellek, bir KPSS kitabı ve bir tapu zarfı var. Çantan iki ayda epey kilo almış.']],
       ipucu: 'Yanına aldığın şey, bugün bir odada eline gelecek. Hangisi seninle konuşursa.',
       choices: [
-        { t: 'Feride Hanım’ın bardağını al.', to: 'z0b', set: 'al_bardak', guven: { kaan: +1 } },
-        { t: 'Babanın karikatürünü al.', to: 'z0b', set: 'al_cizim', guven: { anne: +1 } },
-        { t: 'Annenin saklama kabını al.', to: 'z0b', set: 'al_kap', guven: { anne: +1 } }] },
+        { t: 'Feride Hanım’ın bardağını al.', to: 'z0b', set: 'al_bardak', guven: { kaan: +1 }, adim: 'i10_yan.al' },
+        { t: 'Babanın karikatürünü al.', to: 'z0b', set: 'al_cizim', guven: { anne: +1 }, adim: 'i10_yan.al' },
+        { t: 'Annenin saklama kabını al.', to: 'z0b', set: 'al_kap', guven: { anne: +1 }, adim: 'i10_yan.al' }] },
+
+    // Mini oyun (sohbet): sabah yedide Nurten Abla.
+    g10sohbet: { set: 'ev', lines: [
+      [N, 'Nurten Abla. Yirmi altı yılda ilk kez final sunumunun tek kopyasını kendi adıyla basacak.']],
+      ipucu: 'Nurten Abla bir şey sormuyor aslında. Biri ona “sen yaparsın” desin istiyor.',
+      oyun: { tur: 'sohbet', kim: 'nurten', soru: 'Nurten Abla yazıyor. Cevap ver.', akis: [
+        ['nurten', 'günaydın. ben bir şey demiyorum ama'],
+        ['nurten', 'yalınkat. ı ile. değil mi. noktasız ı'],
+        { secenek: [
+          { t: 'Noktasız ı Abla. Yalınkat.', y: 1, cevap: [['nurten', 'tamam. dört kere yazdım kâğıda. dördü de ı']] },
+          { t: 'Dosyada yazıyor Abla.', y: 0, cevap: [['nurten', 'dosyada geçen sefer de yazıyordu']] },
+          { t: 'Abla saat yedi.', y: -1, cevap: [['nurten', 'ben altıda kalkarım. yirmi altı yıldır']] }] },
+        ['nurten', 'elim titriyor. yazıcı benim adımı bilecek bugün'],
+        { secenek: [
+          { t: 'Senin adını bilsin zaten. On yıl geç kaldı.', y: 1, cevap: [['nurten', 'sus. ağlatma beni sabah sabah']] },
+          { t: 'Lokum ye, geçer.', y: 0, cevap: [['nurten', 'iki tane yedim. geçmedi. üçüncüyü yiyorum']] },
+          { t: 'İstersen Defne bassın.', y: -1, cevap: [['nurten', 'yok. ben basacağım. sordum sadece']] }] },
+        ['nurten', 'onda kapıdayım. kopya göğsümde']],
+      sonucMetni: { iyi: 'Nurten Abla bir lokum fotoğrafı gönderiyor. Üçüncüsü yarım.', orta: 'Nurten Abla “tamam” yazıyor. Sonra “ı ile” yazıyor.', kotu: 'Nurten Abla çevrimdışı oluyor. Altıda kalkan biri yediyi beş geçe susuyor.' } },
+      choices: [
+        { t: 'Nurten Abla’nın elini sabahtan tuttun.', to: 'g10sohbet_iyi', sonuc: 'iyi', set: 'g10_nurten_hazir', adim: 'i10_demlik.nurten' },
+        { t: 'Nurten Abla’yla yazışma kısa kaldı.', to: 'g10sohbet_kotu', set: 'g10_nurten_tedirgin' }] },
+
+    g10sohbet_iyi: { set: 'ev', on: ['anne'], lines: [
+      [N, 'Telefonu bırakınca annen soruyor: “Kim o sabah sabah?” “Muhasebe” diyorsun.'],
+      ['anne', 'Muhasebeyle iyi geçin. Devlette de öyle.']],
+      next: 'z0c' },
+
+    g10sohbet_kotu: { set: 'ev', on: ['anne'], lines: [
+      [N, 'Telefonu ters çeviriyorsun. Annen bakıyor, bir şey demiyor.'],
+      ['anne', 'Ters çevirme. Kötü haber de olsa düz duran telefonla gelir.']],
+      next: 'z0c' },
 
     z0b: { set: 'ev', on: ['anne', 'baba'], lines: [
       [N, 'Hangisini aldıysan ötekiler masada kalıyor ve annen onları toplamıyor. “Akşam burada olurlar” diyor. “Sen de.”'],
@@ -54,10 +115,10 @@ export const bolum10 = {
       [N, 'Apartmanın kapısında kapıcının kedisi iki ay önceki gibi oturmuş, sana bakıyor. Saat dokuz on. Metro iki yöne gidiyor: biri tapuya, biri Karaköy’e.']],
       ipucu: 'İki kapı. Bir saat ara. Annen kapıyı kapatmayacağına söz verdi. Hangisinden geçeceğini yalnızca sen bileceksin.',
       choices: [
-        { t: 'Önce tapuya. Saat on. Sonra koşarım.', to: 'z1', set: 'tapu_git', guven: { anne: +1 } },
-        { t: 'Doğrudan Karaköy’e. Kavanoz’a.', to: 'z2', set: 'kavanoz_git', guven: { kaan: +1 } }] },
+        { t: 'Önce tapuya. Saat on. Sonra koşarım.', to: 'z1', set: 'tapu_git', guven: { anne: +1 }, adim: 'i10_yan.kapi' },
+        { t: 'Doğrudan Karaköy’e. Kavanoz’a.', to: 'z2', set: 'kavanoz_git', guven: { kaan: +1 }, adim: 'i10_yan.kapi' }] },
 
-    z1: { set: 'resmi_daire', on: ['anne'], lines: [
+    z1: { set: 'resmi_daire', on: ['anne', 'dayi'], lines: [
       [N, 'Tapu müdürlüğü. Numaratör 112. Duvardaki saat hâlâ sekizde duruyor. Burada zamanın bile kadrosu var, kıpırdamıyor.'],
       [N, 'Annen koridorda, plastik bir sandalyede oturuyor; söylemeden gelmiş. Seni görünce kalkıyor, bir şey demiyor, yalnızca saçını bir kez düzeltiyor.'],
       [N, 'Annenin yanında kravatı sıkı dayın. Kalkıp omzuna vuruyor. “Aferin. Doğru kapı.” Annen ona bakıyor, bir şey demiyor.'],
@@ -68,7 +129,7 @@ export const bolum10 = {
       [N, 'Sorular geliyor: okul, bölüm, neden devlet. On yirmi, on otuz. Telefon cebinde titriyor: bir, iki, üç.'],
       [N, 'Hayati Bey bir soru daha soruyor: “Beş yıl sonra kendinizi nerede görüyorsunuz?” Pencereden bakıyorsun: martı, çatı, anten. Karaköy buradan görünmüyor.'],
       [N, 'On kırkta telefonun dördüncü kez titriyor. Hayati Bey kaşlarını kaldırıyor. “Açın” diyor. Açıyorsun; Defne.'],
-      ['defne', 'Neredesin? Cem geldi. Feride Hanım geldi. Tolga havalimanından geliyor, yirmi dakikası var. Kaan burada, Selma izin verdi. Herkes burada. Sen yoksun.'],
+      [N, 'Defne’nin mesajı: “Neredesin? Cem geldi. Feride Hanım geldi. Tolga havalimanından geliyor, yirmi dakikası var. Kaan burada, Selma izin verdi. Herkes burada. Sen yoksun.”'],
       [N, 'Hayati Bey gözlüğünün üstünden seni izliyor. Kapının camında annenin silueti var; koridorda, ayakta.'],
       ['dayi', 'Kızım, oğlum, ne oluyor? Hayati Bey bekliyor!'],
       [N, 'Dayın kapıdan kafasını uzatıyor, annen kolundan çekip kapıyı kapatıyor. Hayati Bey gülüyor. Bu filmi daha önce izlemiş.'],
@@ -110,23 +171,93 @@ export const bolum10 = {
       [N, 'Sabah tapuda bir saat geçirdin. Şimdi nefes nefese buradasın, yakan yamuk. Defne bir kere düzeltiyor, annen gibi.', 'tapu_kos'],
       [N, 'Sabah doğrudan buraya geldin ve bir saatlik provanın sesi hâlâ kulağında; her cümle yerli yerinde, her nefes sayılmış.', 'kavanoz_git'],
       [N, 'Demlik’e girmeden önce bir kişiye tek bir cümle söyleyebilirsin; odaya onunla gireceksin.']],
+      sure: 10,
       ipucu: 'Odaya girmeden önceki son cümle, odanın içinde kulağında olacak.',
       choices: [
-        { t: 'Kaan’a: “Kırmızı kalemin yanında mı?”', to: 'z2n', set: 'yol_kaan', guven: { kaan: +1 } },
-        { t: 'Arda’ya mesaj: “Işığı açık tut.”', to: 'z2n', set: 'yol_arda', guven: { arda: +1 } },
-        { t: 'Defne’nin elini tut: “Ortak.”', to: 'z2n', set: 'yol_defne', guven: { defne: +1 } }] },
+        { t: 'Kaan’a: “Kırmızı kalemin yanında mı?”', to: 'g10sira', set: 'yol_kaan', guven: { kaan: +1 }, adim: 'i10_demlik.yol' },
+        { t: 'Arda’ya mesaj: “Işığı açık tut.”', to: 'g10sira', set: 'yol_arda', guven: { arda: +1 }, adim: 'i10_demlik.yol' },
+        { t: 'Bir şey diyemiyorsun. Defne’nin elini tutuyorsun: “Ortak.”', to: 'g10sira', set: 'yol_defne', guven: { defne: +1 }, varsayilan: true, adim: 'i10_demlik.yol' }] },
 
     z2n: { set: 'ofis', on: ['nurten', 'selma'], lines: [
       [N, 'Kapının yanında Nurten Abla, elinde kalın kâğıda basılmış tek kopya, boynunda anahtar. Seni görünce dosyayı göğsüne bastırıyor.'],
       ['nurten', 'Kendi şifremle bastım. Kendi adımla. Yirmi altı yılda ilk kez yazıcı benim adımı bildi. Ben bir şey demiyorum. Ama elim titredi.'],
       [N, 'Dosyanın kapağında Nurten Abla’nın notu: “Yalınkat. Doğru yazıldı. Kontrol ettim. N.”'],
+      [N, 'Sabah yedide sana sormuştu, ı ile mi diye. Kapakta ı ile, iki kere kontrol edilmiş.', 'g10_nurten_hazir'],
+      [N, 'Sabahki mesajından beri kapağı üç kere okumuş. Parmağı hâlâ ı harfinin üstünde.', 'g10_nurten_tedirgin'],
+      [N, 'Nurten Abla lokum kutusunu iki parmağıyla sana itiyor. Maaş gününden beri böyle.', 'g5_nurten_ortak'],
       [N, 'Kavanozdan çıkan kâğıdı Feride Hanım’ın önünde söyleyecekti; söz vermişti. Elleri dosya yüzünden değil, bu yüzden titriyor.', 'nurten_soyle'],
       [N, 'Selma Hanım bordo terlikleriyle kavanozun önünde. Bir kâğıt çekiyor, okuyor, gülümseyip sana uzatıyor.'],
       [N, 'Kâğıtta yuvarlak, düzgün bir el yazısı var; annenin el yazısı. Perşembe günü kavanoza attığı kâğıt bu: “Kapıyı kapatmayacağım.”', 'anne_selma'],
       [N, 'Kâğıtta Selma Hanım’ın yeşil mürekkebiyle tek bir kelime var: “Bekle.” Altında: “Ama çok değil.”', '!anne_selma'],
+      [N, 'Selma Hanım kâğıdı geri alıp sana bakıyor, gözlüğünün üstünden.']],
+      next: 'g10kanit' },
+
+    z2m: { set: 'ofis', on: ['nurten', 'selma'], lines: [
       ['selma', 'Saat on bir. İçeri girdiğimizde ben bir şey söylemeyeceğim. Bu oda bugün senin. Yirmi beş yıldır ilk kez kavanoz bir stajyerin elinde.'],
       [N, 'Demlik’in camlı kapısı açık; içeriden çay kokusu ve pahalı, keskin bir parfüm geliyor. Cem Parlak gelmiş.']],
       next: 'z3' },
+
+    // Mini oyun (sıra): Demlik için çayı Feride Hanım'ın dedesinin usulüyle demle.
+    g10sira: { set: 'ofis', on: ['nurten'], lines: [
+      ['nurten', 'Çayı sen demle. Bugün müşteri çaycının torunu. Benim demim olmaz.'],
+      [N, 'Mutfakta kapağı kırık ocak, bir demlik, on iki bardak. Feride Hanım ilk gün dedesinin usulünü anlatmıştı.']],
+      ipucu: 'Önce su kaynar, demlik ısınır. Çay demliğe, üstüne kaynar su. Feride Hanım’ın dedesi tam o an pencereyi açardı. Sonra beş dakika, telefon ters. En son bardaklar.',
+      oyun: { tur: 'sira', soru: 'Çayı usulüyle demle.', hata: 2,
+        kartlar: ['Suyu kaynat', 'Demliği sıcak suyla ısıt', 'Çayı koy, üstüne kaynar su', 'Pencereyi aç', 'Beş dakika bekle, telefonu ters çevir', 'Bardaklara dök'],
+        sonucMetni: { dogru: 'Demlik tavşan kanı. Pencereden Haliç’in sesi giriyor, çayın içine.', yanlis: 'Pencereyi en son açınca çay dışarıyı içine almıyor. Nurten Abla kaşını kaldırıyor.' } },
+      choices: [
+        { t: 'Çay demlendi.', to: 'g10sira_iyi', sonuc: 'dogru', set: 'g10_cay_demli', adim: 'i10_demlik.cay' },
+        { t: 'Çay açık kaldı.', to: 'g10sira_kotu', set: 'g10_cay_acik' }] },
+
+    g10sira_iyi: { set: 'ofis', on: ['nurten'], lines: [
+      ['nurten', 'Beş dakika. Telefon ters. Kampanyanın kendisini mutfakta yaptın, haberin var mı?'],
+      [N, 'Nurten Abla on iki bardağı tepsiye diziyor. Hiçbiri kırık değil.']],
+      next: 'g10kapi' },
+
+    g10sira_kotu: { set: 'ofis', on: ['nurten'], lines: [
+      ['nurten', 'Olsun. Açık çay da çaydır. Ben bir şey demiyorum.'],
+      [N, 'Nurten Abla demliğin kapağını kaldırıp içine bakıyor, iç çekiyor, kapatıyor.']],
+      next: 'g10kapi' },
+
+    // Mini oyun (kanıt): Selma Hanım "o his çantanda mı?"
+    // Demlik'in kapısında Kaan ile Defne (uzun karşılıklı konuşma).
+    g10kapi: { set: 'ofis', on: ['kaan', 'defne'], lines: [
+      [N, 'Demlik’in kapısında Kaan ile Defne. İkisi de kapının kolunu tutmak istiyor, ikisi de tutmuyor.'],
+      ['defne', 'Sen izindesin. Kapıyı ben açarım.'],
+      ['kaan', 'İzinliyim ama kapı benim dönemimden kalma. Kolu sıkışır.'],
+      ['defne', 'Kolunu dün yağladım.'],
+      ['kaan', 'Ne zaman?'],
+      ['defne', 'Sen yokken. Sen yokken bir sürü şey yaptık.'],
+      [N, 'Kaan bir an susuyor. Sonra gülüyor. Ofiste kimsenin görmediği bir gülüş.'],
+      ['kaan', 'İyi. Bu sefer ben dinleyeceğim. Kalem cebimde kalsın.'],
+      ['defne', 'Son sayfada bir virgül var. Onu sen çiz.'],
+      ['kaan', 'Virgülü sunumdan sonra çizerim. Önce dinleyeyim.'],
+      [N, 'İkisi birden sana bakıyor. Kapının kolu hâlâ kimsede değil.']],
+      next: 'z2n' },
+
+    g10kanit: { set: 'ofis', on: ['selma', 'nurten'], lines: [
+      ['selma', 'Feride bir fikir değil, bir his satın alacak. O his çantanda mı? Göster bakayım.'],
+      [N, 'Çantanı açıyorsun. Sabah mutfak masasından bir şey aldın. Bir de her zamanki yükler.']],
+      ipucu: 'USB bellekte dosya var, his yok. Sabah masadan aldığın şeyi hatırla.',
+      oyun: { tur: 'kanit', kim: 'selma', soru: 'Selma Hanım’a ne gösteriyorsun?', esyalar: [
+        { id: 'bardak', ad: 'Feride Hanım’ın bardağı', t: 'Peçeteye sarılı, ince belli.', if: 'al_bardak', sonuc: 'dogru', tepki: 'Selma Hanım bardağı ışığa tutuyor. “Bunun başı oldu. Sonunu bugün görelim.”' },
+        { id: 'cizim', ad: 'Babanın karikatürü', t: 'Bisikletli postacı, çantasından kuşlar.', if: 'al_cizim', sonuc: 'dogru', tepki: 'Selma Hanım karikatüre uzun uzun bakıyor. “Kırk yıl beklemiş bir çizgi. Feride bunu sever.”' },
+        { id: 'kap', ad: 'Annenin saklama kabı', t: 'Sarı notlu. Altı dolma.', if: 'al_kap', sonuc: 'dogru', tepki: 'Selma Hanım kabın notunu okuyor ve gülüyor. “His bu işte. Bir anne, bir kap, bir not.”' },
+        { id: 'usb', ad: 'USB bellek', t: 'Final_Gercek_v10. Şifresi sende ve Defne’de.', sonuc: 'yanlis', tepki: 'Selma Hanım belleği geri veriyor. “Bu dosya. Ben sana his dedim.”' },
+        { id: 'kpss', ad: 'KPSS kitabı', t: 'İki aydır çantanın dibinde.', sonuc: 'komik', tepki: 'Selma Hanım kitabı çevirip arkasına bakıyor. “Bunun da bir hissi var. Ama bugün değil.”' }] },
+      choices: [
+        { t: 'Selma Hanım hissi gördü.', to: 'g10kanit_iyi', sonuc: 'dogru', set: 'g10_his_tamam', adim: 'i10_demlik.his' },
+        { t: 'His çantada kaldı.', to: 'g10kanit_kotu', set: 'g10_his_yok' }] },
+
+    g10kanit_iyi: { set: 'ofis', on: ['selma'], lines: [
+      ['selma', 'Masanın kenarına koy. Göstermek zorunda değilsin. Görecek.'],
+      [N, 'Selma Hanım terliklerini düzeltiyor. İlk kez bir sunumdan önce ayakkabı giymeyi düşünüyor gibi.']],
+      next: 'z2m' },
+
+    g10kanit_kotu: { set: 'ofis', on: ['selma'], lines: [
+      ['selma', 'Peki. His bazen içeride bulunur. Gir bakalım.'],
+      [N, 'Çantanın fermuarını kapatıyorsun. İçindeki şey bir yerde sessizce duruyor.']],
+      next: 'z2m' },
 
     z3: { set: 'ofis', on: ['feride', 'selma', 'cem', 'kaan', 'defne', 'nurten'], lines: [
       [N, 'Kaan cebinden kırmızı keçeli kalemi çıkarıp gösteriyor; kayıp sanılan kalem. “Bugün için” diyor.', 'yol_kaan'],
@@ -137,6 +268,8 @@ export const bolum10 = {
       [N, 'Karşıda açık gri takımlı Cem Parlak, arkasında iki genç. Biri Defne’nin kuzeni Ozan. Ozan yere bakıyor.'],
       [N, 'Kapının yanında Kaan ayakta; Nurten Abla elinde kalın kâğıda basılmış tek kopyayla duruyor. Hasır sepette on dört telefon var.'],
       [N, 'Feride Hanım bardağını kokluyor, bir şey demiyor. Cem Parlak telefonunu sepete koymak istememişti. Selma Hanım terlikleriyle sepetin önüne dikilince koydu. Bir patron bir çift terliğe yenildi.'],
+      [N, 'Çay tam demli. Pencere aralık. Feride Hanım burnunu bardağa bir kere daha yaklaştırıyor.', 'g10_cay_demli'],
+      [N, 'Çay biraz açık kalmış. Feride Hanım bir şey demiyor ama bardağı ışığa tutuyor.', 'g10_cay_acik'],
       [N, 'Brif yazıcının üstünde, gözleri açık. Bütün sabah uyumadı; odanın havası onu da tetikte tutuyor.'],
       [N, 'Kapı açılıyor, Tolga giriyor: saç dağınık, gözler uykusuz, elinde valiz ve kupa. “Kusura bakmayın. Milano’dan.” Kimse bir şey demiyor. Kupasını kulpu sana dönük koyuyor.'],
       [N, 'Feride Hanım çaydan bir yudum alıp bardağı tabağına bırakıyor ve cam ince bir ses çıkarıyor. Bütün oda bu sesi duyuyor; bir başlangıç zili gibi.'],
@@ -149,6 +282,7 @@ export const bolum10 = {
       [N, 'Tolga’ya bir şans vermiştin: “Kendin söyle abi.” Tolga sana bakıyor ve bir şey bekliyor. Senin sessizliğini mi?', 'abi_firsat'],
       [N, 'Kaan kapının yanında, bir adım bile atmıyor. Ama gözleri sende; ilk günkü gibi kâğıda değil, sana bakan gözler.'],
       [N, 'Defne yanında. Masanın altında ayağı bu sefer sallanmıyor, sabit; elleri dizlerinin üstünde, açık.'],
+      [N, 'Selma Hanım’ın kuralı aklında: kanıtsız bir isim kavanoza bile atılmaz. Elindekini say. Kimsenin acelesi yok, senin de.', 'i10_demlik'],
       [N, 'Herkes sana dönüyor. Selma Hanım’ın dediği gibi: o ismi ya sen söyleyeceksin ya da o. Feride Hanım bekliyor.']],
       ipucu: 'Bir isim, ancak arkasında duran kanıt kadar ağırdır. Bazen en doğru şey ismi söylemek; bazen birine kendi ismini söyleme fırsatı vermek. Yanlış isim ise geri alınmaz.',
       choices: [
@@ -225,6 +359,8 @@ export const bolum10 = {
       [N, 'Cem’in sandalyesi ya boş ya da Cem kollarını kavuşturmuş, dinlemiyormuş gibi dinliyor. İkisinde de bu odada artık sözü yok.'],
       [N, 'Feride Hanım bir kere bile not almadı. Dinledi. Dedesinin penceresinden bakar gibi.'],
       [N, 'Kapanış karesi bu sabah da sizindi, çünkü cuma günü Parlak’ın gösterdiği C bir kanaryaydı.', '!tuzak_yok'],
+      [N, 'Çantandaki şey masanın kenarında, Feride Hanım’ın görebileceği yerde. Sunum boyunca iki kere ona bakıyor.', 'g10_his_tamam'],
+      [N, 'Çantandaki şey çantada kalıyor. Sunum kendi ayakları üstünde duruyor, biraz titrek.', 'g10_his_yok'],
       [N, 'Sunum yirmi dakika sürüyor. Telefonlar sepette, kimse saatine bile bakmıyor. Feride Hanım bile.'],
       [N, 'Son sayfada demlikten masaya biraz çay dökülüyor. Kimse silmiyor. Masada tavşan kanı bir halka kalıyor.'],
       [N, 'Feride Hanım bir süre bir şey söylemiyor. Bardağını kaldırıp kokluyor, sonra sana dönüyor.'],
@@ -250,6 +386,7 @@ export const bolum10 = {
       [N, 'Saat bir, herkes dağılıyor. Kaan ceketi omzunda kapıda. Aşağıda, hanın altında turuncu bir ışık. Selma Hanım’ın masasında üstünde adın yazılı kadro bordrosu.'],
       [N, 'Defne yanına geliyor. “Ne yapacaksın?” demiyor, ıhlamurlu termosunu uzatıyor. Bir yudum alıyorsun. “Hangisi olursa” diyor. “Ortak.”'],
       [N, 'Annenden mesaj: “Bitti mi?” Altında babandan, ilk defa kendi telefonundan: “KUŞLAR NASIL?” Büyük harf tuşunu keşfetmiş, bırakmaya niyeti yok.'],
+      [N, 'Bugün bir odada herkes sana baktı ve sen kendi sesini duydun. Şimdi hangi kapı açıksa, ona yürü.', 'i10_demlik'],
       [N, 'Bir yol seçmen gerekiyor; bugünün akşamı için, belki daha uzun bir şey için.']],
       ipucu: 'Bir kadro, bir kalem, bir masa. Hangisine yürürsen orası evin olur. Ama yalnızca gerçekten yakın olduğun birinin kapısı açılır.',
       choices: [
