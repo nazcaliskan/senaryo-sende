@@ -135,7 +135,7 @@ parmaklık, ardında kuru sahanlık, sonra su. Orhan gelir (keten gömlek, laciv
 Teras Mimarlık kartviziti mavi lekeli; planında havuzun altında "SARNIÇ, KURU KISIM"; mahzenin dış penceresini "içeriden görünmüyor" diye bilir).
 Orhan duvardan Feride'ye "Sevim Hanım'ın evi" der. Salih: İsmail her 14 Kasım gecesi eve gelmezdi; Necdet İsmail'e "alacaklı gibi" bakardı.
 Nermin gündüz dut gölgesinde konuşur, Hamdi'ye halının içine teşekkür düğümü koyar. Kapalıçarşı: Hamdi Halı 1961; Salih'in köşe taburesi, kök
-boyalı bardak; arka oda Nermin'in satılmamış halıları; 1973 L düğümlü halı (önce bir balıkçı, sonra 25 yıl "Sevim Hanım"; kırmızı kurdele altında
+boyalı bardak; arka oda Nermin'in satılmamış halıları; 1973 L düğümlü halı (1973-1980 Çengelköylü balıkçı Rıza getirir, 1980'de Kuzguncuk'a dönünce ölene dek her yıl kendisi, "Sevim Hanım"; kırmızı kurdele altında
 ip izi; "Her halıda bir deniz olsun"). Geçen ay kulağı kalemli bir mimar sormuş. İskele meydanında Tayfun ve Orhan baş başa (ikisini_cekti: foto).
 Feride: annesi Sevim = fotoğraftaki L; Nermin kuzeni. Sevim'in nüfusunda doğum yeri boş. Dikiş kutusu: L çizikli yonca başlı pirinç anahtar,
 söz düğümlü kırmızı ip, not "Açma. Ama atma da." İsmail her bayram Sevim'in kapısına gül bırakırmış. Gece: sahte vuruş + keski (parmaklığı söküyor);

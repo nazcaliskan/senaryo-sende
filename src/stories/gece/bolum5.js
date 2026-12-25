@@ -166,7 +166,7 @@ export const bolum5 = { start: 'g5soguk',
     [N, 'Arka oda tavana kadar halı. Hepsinin köşesinde aynı küçük N düğümü var. Hiçbiri satılmamış.'],
     ['hamdi', 'Bunları satamadım. Her birinde bir deniz var. Satılmaz bunlar.'],
     [N, 'En altta, rengi solmuş bir halı daha duruyor. Köşesinde N değil, L düğümü var. Ortasında beyaz bir merdiven; üçüncü basamağı yok.'],
-    ['hamdi', '1973. Önce bir balıkçı getirdi. Sonra on beş yıl her yıl bir tane. Kuzguncuklu Sevim Hanım. Kırmızı kurdeleyle bağlardı.'],
+    ['hamdi', '1973. Önce Çengelköylü bir balıkçı getirdi, yedi yıl o getirdi. Seksenden sonra her yıl bir tane, kendi eliyle. Kuzguncuklu Sevim Hanım. Kırmızı kurdeleyle bağlardı.'],
     ['hamdi', 'Bir kere “her halıda bir deniz olsun” demişti. Nermin Hanım’ın halılarında da deniz var. Aynı el gibi. Ama değil.']],
     ipucu: 'Hamdi’nin bildiği her şey bir halıda. Neyi soracağını iyi seç.',
     choices: [

@@ -205,10 +205,13 @@ export const bolum7 = { start: 'g7soguk',
       { t: 'Sessizce çık, onları yalnız bırak.', to: 'g5', set: 'cik7', guven: { feride: +1, nermin: +1 } },
       { t: '“Bir daha çalın. Ben piyanonun içine bakacağım.”', to: 'g5', set: 'icine_bak7', guven: { iz: +1 } }] },
 
-  g5: { set: 'kuzguncuk', mood: 'kuzguncuk', bolum: 'Bakkal', on: [], lines: [
+  g5: { set: 'yali', on: ['feride', 'nermin'], lines: [
     [N, 'Feride kızarıyor, Nermin gülüyor. Alkış bu salonda tuhaf yankılanıyor; ikisi de ellerini tuşlardan çekmiyor.', 'alkis7'],
     [N, 'Kapıdan çıkarken arkandan şarkının baştan başladığını duyuyorsun. Bu kez daha yavaş.', 'cik7'],
-    [N, 'Şarkı yeniden çalarken piyanonun içine bakıyorsun. Son notada çekiç kalkıyor ve levhanın kenarında ince bir boşluk açılıp kapanıyor.', 'icine_bak7'],
+    [N, 'Şarkı yeniden çalarken piyanonun içine bakıyorsun. Son notada çekiç kalkıyor ve levhanın kenarında ince bir boşluk açılıp kapanıyor.', 'icine_bak7']],
+    next: 'g5k' },
+
+  g5k: { set: 'kuzguncuk', mood: 'kuzguncuk', bolum: 'Bakkal', on: [], lines: [
     [N, 'İkindi vakti Kuzguncuk’un dar yokuşunda, kırk yıllık bir bakkal. Bakkal Hayri gazetesini katlayıp gözlüğünü indiriyor.'],
     [N, '“Sevim Hanım mı?” diyor. “Seksen yılıydı. Rıza’yla kayıkla geldiler, Çengelköy’den. Saçı kısacıktı. Bir yıl kimseyle konuşmadı.”'],
     [N, '“İlk sözü bana oldu. Bir demet lavanta istedi. Sonra her on dört kasım, bir demet lavanta. Ölene kadar.”'],

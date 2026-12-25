@@ -274,13 +274,16 @@ export const bolum2 = { start: 'g2soguk',
       { t: 'Çerçeveyi gördüğünü belli et.', to: 'b6a', if: 'k2_mektup_sakla', set: 'cerceve_soyle', guven: { salih: -1 } },
       { t: 'Görmezden gel, yürü.', to: 'b6a', if: 'k2_mektup_sakla', set: 'cerceve_sus', guven: { salih: +1 } }] },
 
-  b6a: { set: 'kuzguncuk_oda', bolum: 'İkindi', on: ['feride'], lines: [
+  b6a: { set: 'bahce', bolum: 'İkindi', on: ['salih?k2_mektup_salih', 'salih?k2_mektup_sakla'], lines: [
     ['kerem', 'Tamam. Pazartesiye kadar. Ama bu mektubu bir daha bana gösterme. Görmemiş olmam lazım.', 'kerem_bekle'],
     ['kerem', 'Benim işim satmak. Doğru. Sağ ol.', 'kerem_serbest'],
     [N, 'Salih soyduğun patatese bakıp başını sallıyor: “Kalın soyuyorsun. Babam görse kızardı.” Ama tencereye atıyor.', 'salih_patates'],
     [N, 'Bir süre yan yana oturuyorsunuz. Salih bıçağı bırakıp denize bakıyor. Bir şey söylemeden kalkıyor.', 'salih_sessiz'],
     [N, '“Çerçeveyi değiştirmişsin” diyorsun. Salih durup sana bakıyor: “Gördüğünü görmemiş ol.”', 'cerceve_soyle'],
-    [N, 'Yürüyorsun. Arkandan Salih’in “sağ ol” dediğini duyar gibi oluyorsun.', 'cerceve_sus'],
+    [N, 'Yürüyorsun. Arkandan Salih’in “sağ ol” dediğini duyar gibi oluyorsun.', 'cerceve_sus']],
+    next: 'b6o' },
+
+  b6o: { set: 'kuzguncuk_oda', on: ['feride'], lines: [
     [N, 'İkindi vakti Feride seni annesinin odasına götürüyor. Oda serin, perdeler kapalı, yerde kilimler üst üste.'],
     ['feride', 'Annem Sevim. Ben on dokuz yaşındayken öldü. Odasına pek girmem.'],
     [N, 'Kilimin altından tahta bir tarak ucu görünüyor: halı dokurken yünü sıkıştıran ağır bir kirkit.']],

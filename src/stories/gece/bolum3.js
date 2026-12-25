@@ -390,13 +390,16 @@ export const bolum3 = { start: 'g3soguk',
       { t: 'Salih’in yanına geç, pencerenin önüne.', to: 'c10', set: 'yaninda_salih', guven: { salih: +1 } },
       { t: 'Kapının yanında kal. Her şeyi gör.', to: 'c10', set: 'kapida_kal', varsayilan: true }] },
 
-  c10: { set: 'mahzen', mood: 'gergin', on: ['nermin', 'salih'], delil: 'yabanci_iz', son: true, lines: [
+  c10: { set: 'yali', mood: 'gergin', on: ['nermin', 'salih'], lines: [
     [N, 'Nermin’in yanına geçiyorsun. Omzu omzuna değiyor; ürpermiyor.', 'yaninda_nermin'],
     [N, 'Pencerenin önüne, Salih’in yanına geçiyorsun. Salih’in eli bir an omzuna konuyor.', 'yaninda_salih'],
     [N, 'Kapının yanında kalıyorsun. Salonun hepsi gözünün önünde.', 'kapida_kal'],
     [N, 'O an piyanonun içinde tel titriyor. Ortadaki tuş kendi kendine aşağı iniyor.'],
     ['nermin', 'O tel benim değil. Ben buradayım.'],
-    [N, 'Aşağıda, mahzende, ince bir zil çalıyor. Biri üçüncü basamağa bastı. Herkes yukarıdayken.'],
+    [N, 'Aşağıda, mahzende, ince bir zil çalıyor. Biri üçüncü basamağa bastı. Herkes yukarıdayken.']],
+    next: 'c10m' },
+
+  c10m: { set: 'mahzen', mood: 'gergin', on: [], delil: 'yabanci_iz', son: true, lines: [
     [N, 'Merdivene koşuyorsun. Üçüncü basamakta tabanı tuzla beyazlamış, büyük bir erkek ayakkabısının izi var. Yanına mavi tebeşirle bir daire çizilmiş.'],
     [N, 'İz arka duvara değil, mahzenin öbür köşesine, kayıkhaneye giden eski dehlize doğru gidiyor. Dehlizden kürek sesi geliyor.'],
     [N, 'Yukarıda, yokuşta, siyah bir araba duruyor. Kapısı açılıyor. Tapuya üç saat var.', '!k3_tapu_oyala'],
