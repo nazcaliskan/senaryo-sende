@@ -7,6 +7,8 @@ import { N } from '../_ortak.js';
 //   k3_defne_savun / k3_defne_sor        Tolga Defne'nin kuzenini ortaya atınca
 // Önceki bölümlerden okunanlar: k1_defne_ortak, k1_anne_dogru, k2_kredi_*, k2_kpss_basvur / k2_kpss_basvurma.
 // Delil: yazim_hatasi (s0 düğümünde).
+// Genişletme (2026-12): s5t turnike stajyer kartını tanımıyor (g3_turnike_sor / _kart -> s6) · s6e bakkalda ekmek
+//   hesabı (g3_ekmek_iki / _uc -> s7).
 // Mini oyunlar: g3ara ofiste beşinci kopyanın izi (ara) · g3defne gece Defne yazıyor (sohbet).
 
 export const cast = {};
@@ -190,7 +192,17 @@ export const bolum3 = {
       ['arda', 'Hatırlamıyorum. Gece ışığı, bir masa, sayfalar. Belki köşede bir şey vardı. Bir daha bakmam lazım.', 'arda_detay'],
       [N, 'Kahveni bitiriyorsun. Arda bardağı alırken parmakları bir an seninkine değiyor, ikiniz de çekmiyorsunuz.', 'arda_inan'],
       [N, 'Yukarıda ofis sessiz. Kaan Demlik’te, Nurten Abla masasında yok. Kimse sana bakmıyor.']],
-      next: 'g3ara' },
+      next: 's5t' },
+
+    // Ek sahne (gündelik, komik): turnike stajyer kartını tanımıyor. Karşılığı s6'da, Nurten Abla'nın masasında.
+    s5t: { set: 'ofis', on: ['nurten'], soru: 'Nurten Abla’ya ne diyeceksin?', lines: [
+      [N, 'Ama önce hanın turnikesi. Kırmızı ışık, kısa bir bip. Stajyer kartın üç haftadır “tanımlanıyor”; her sabah turnikenin altından eğilip geçiyorsun.'],
+      [N, 'Arkanda kuyruk birikiyor. Bir kurye kolisinin üstünden sana bakıyor, bir avukat saatine. Merdivenden Nurten Abla iniyor, elinde örgü poşeti.'],
+      ['nurten', 'Ben bir şey demiyorum ama o kartı ben tanımlarım evladım. Turnike her şeyi yazar: kim girdi, kim çıktı, dakikasıyla. Yirmi altı yıldır ben okurum.']],
+      ipucu: 'Nurten Abla turnikenin dilini biliyor. Ne sorduğun, ondan ne öğreneceğini belirler.',
+      choices: [
+        { t: '“O kayıtları senden başka kim görüyor Nurten Abla?”', to: 'g3ara', set: 'g3_turnike_sor' },
+        { t: '“Kartımı bugün tanımlar mısın? Her sabah eğilmekten belim bitti.”', to: 'g3ara', set: 'g3_turnike_kart' }] },
 
     g3ara: { set: 'ofis', lines: [
       [N, 'Dört kopya basılmış, dört kopya sayılmış, dördü de öğütülmüştü. Parlak’ın elindeki beşinci olmalı. Bir iz kalmış mı?']],
@@ -213,6 +225,8 @@ export const bolum3 = {
       [N, 'Nurten Abla mutfaktan elinde bir bardak açık çayla dönüyor. Seni masasının yanında görünce oturmadan önce kapıya bir bakıyor.'],
       ['nurten', 'Ben bir şey demiyorum ama Kaan Bey salı günü Levent’e taksiyle gitti. Fişi bana verdi, iki saat sürmüş.'],
       ['nurten', 'Bir de kim kaçta giriyor kaçta çıkıyor, ben tutarım. Turnikeden de gelir, herkesin kendi yazdığından da. Tolga her ay fazla mesai yazar mesela. Her ay.'],
+      ['nurten', 'Az önce sordun ya, kayıtları kim görür diye. Ben görürüm, bir de Selma. Yirmi altı yılda bunu soran ilk kişi sensin.', 'g3_turnike_sor'],
+      [N, 'Cebindeki yeni kart hâlâ ılık; Nurten Abla öğlen tanımlamış. Turnike seni artık dakikasıyla tanıyor, herkesi tanıdığı gibi.', 'g3_turnike_kart'],
       [N, 'Lokum kutusunu açıp sana uzatıyor. Kutunun içinde lokumların yanında küçük, eski bir anahtar duruyor.']],
       ipucu: 'Nurten Abla bir şey biliyor ama ne kadarını söyleyeceği sana bağlı.',
       choices: [
@@ -246,7 +260,17 @@ export const bolum3 = {
       [N, 'Kaan bunu söylerken gözlerini kaçırıyor. Bu ofiste ilk kez bir soruya kaçamak cevap veriyor.', 'cumartesi_kalem'],
       ['kaan', 'Çağır. Ama ona ne söylediğini bana da söyle.', 'cumartesi_defne'],
       [N, 'Akşam altıda telefonuna annenden bir mesaj geliyor: “Dayın ve Sevgi yemeğe geliyor. İki ekmek al.”']],
-      next: 's7' },
+      next: 's6e' },
+
+    // Ek sahne (gündelik): bakkalda ekmek hesabı. Karşılığı s7'de, sofrada.
+    s6e: { set: 'sokak', mood: 'gece', on: [], soru: 'Kaç ekmek alacaksın?', lines: [
+      [N, 'Kurtuluş’ta köşedeki bakkal. Raf boşalmak üzere; son üç ekmek kaldı. Arkandaki teyze önce sepetine, sonra sana bakıyor; o da ekmek için gelmiş.'],
+      [N, 'Annen iki dedi. Ama dayın sofrada ekmeği çorbaya doğrar, sonra bir daha doğrar. Geçen bayram üç ekmek bitirmişti.'],
+      [N, 'Bakkal Cevdet Amca elindeki kesekâğıdını açık tutuyor. “İki mi, üç mü?” diyor. “Bu saatte fırın kapanır.”']],
+      ipucu: 'Annenin sözü mü, dayının iştahı mı? Bu evde ikisi de önemli.',
+      choices: [
+        { t: '“İki. Annem iki dedi.”', to: 's7', set: 'g3_ekmek_iki' },
+        { t: '“Üç. Dayım geliyor.”', to: 's7', set: 'g3_ekmek_uc' }] },
 
     s7: { set: 'ev', mood: 'gece', on: ['dayi', 'sevgi', 'anne'], lines: [
       [N, 'Sofrada dayın, kuzenin Sevgi, annen, baban ve sen varsınız. Dayın konuşmaya başlamadan önce peçetesini yakasına sıkıştırıyor.'],
@@ -254,6 +278,8 @@ export const bolum3 = {
       [N, 'Dayın başvurmadığını duymuş. Çorbasını karıştırırken “Gençler denizi görünce kıyıyı unutur” diyor, annen başını sallıyor.', 'k2_kpss_basvurma'],
       ['anne', 'Ajansta bir sızıntı varmış, iş yarıda kalabilirmiş. Ben üç aylık deneme diye korkuyordum, şimdi bu çıktı.', 'k1_anne_dogru'],
       ['anne', 'Kadrolu ama bir dert çıkmış ajansta. Neyse ki kadrolu.', 'k1_anne_sakla'],
+      [N, 'Dayın ikinci ekmeği bitirip etrafa bakıyor. Annen sana bakıyor. “İki dedim” diyor, “iki aldı. Söz dinleyen çocuk.” Dayın çorbasının kalanını ekmeksiz içiyor.', 'g3_ekmek_iki'],
+      [N, 'Dayın üçüncü ekmeğe uzanıyor ve sana göz kırpıyor. “Bu çocuk beni tanıyor” diyor. Annen bir şey demiyor ama tabağına bir köfte fazla koyuyor.', 'g3_ekmek_uc'],
       [N, 'Sevgi belediyede memur, ailenin göz bebeği. Yemekten sonra seni balkona çekiyor. Elinde bir sigara var ama yakmıyor.'],
       ['sevgi', 'Ben sana bir şey söyleyeyim mi? Geçen hafta bir sandalye için on yedi imza topladım. Sandalye hâlâ gelmedi.'],
       ['sevgi', 'Annen benim gibi olmanı istiyor. Ben de bazen senin gibi olmak istiyorum. Komik, değil mi?']],

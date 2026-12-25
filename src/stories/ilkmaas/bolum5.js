@@ -8,6 +8,8 @@ import { N } from '../_ortak.js';
 // Önceki bölümlerden okunanlar: k4_kayit_selma / k4_kayit_bizde, k4_arda_ac / k4_arda_dokunma, k3_telefon_verme, k1_anne_dogru.
 // Delil: turnike (t4).
 // Mini oyunlar: g5kanit Nurten Abla'ya göster (kanıt) · t6 süreli karar.
+// Genişletme (2026-12): t5t "Kavanoz geleneği" (g5_tatli_al / _sor -> t5d) · t6k komşu Saniye Teyze'nin KPSS sorusu
+//   (g5_komsu_hayir / _bakariz -> t8) · t3c bankamatik kartı yutuyor (g5_atm_vur / _banka -> t5b).
 
 export const cast = {};
 
@@ -133,7 +135,17 @@ export const bolum5 = {
       [N, 'Kırtasiyedeki adam deri kaplı defteri sarıp kalemin kutusunu üstüne koyuyor. Paket küçük ama çantanda yer kaplıyor.', 'maas_baba'],
       [N, 'Telefonu cebine koyuyorsun. İlk maaşın ilk gecesi hiçbir şey almadın; garip bir şekilde bu da bir şey gibi geliyor.', 'maas_biriktir'],
       [N, 'Eminönü’nde Kaan seni bekliyor.']],
-      next: 't5' },
+      next: 't3c' },
+
+    // Ek sahne (komplikasyon, komik): bankamatik kartı yutuyor. Karşılığı t5b'de, Kaan'ın yanında.
+    t3c: { set: 'sokak', mood: 'gece', on: [], soru: 'Kartını nasıl kurtaracaksın?', lines: [
+      [N, 'Karaköy’de bir bankamatik. İlk maaşından ilk kez para çekecektin. Makine kartını alıyor, düşünüyor, sonra ekrana yazıyor: “Kartınız alıkonulmuştur.”'],
+      [N, 'Arkandaki adam iç çekiyor. Yanındaki simitçi tablasını indiriyor. “Bir vuracaksın, yan tarafına” diyor. “Sert değil, sevgiyle. Bütün Karaköy öyle yapar.”'],
+      [N, 'Telefonunda bankanın numarası. Aradığında bir kadın sesi söylüyor: “Ortalama bekleme süresi kırk dakikadır. Sizin için önemliyiz.”']],
+      ipucu: 'Bir makine, bir simitçinin tavsiyesi ve kırk dakika. Kaan Eminönü’nde bekliyor.',
+      choices: [
+        { t: 'Simitçiyi dinle: makinenin yanına bir kez vur', to: 't5', set: 'g5_atm_vur' },
+        { t: 'Bankayı ara, kırk dakika bekle', to: 't5', set: 'g5_atm_banka' }] },
 
     t5: { set: 'sokak', mood: 'gece', on: ['kaan'], adim: 'i5_maas.kaan', lines: [
       [N, 'Eminönü, Yeni Cami’nin önü. Kaan elinde iki kâğıt bardak çayla martılara bakıyor. Birini sana veriyor; kendisininkini içmiyor.'],
@@ -153,10 +165,23 @@ export const bolum5 = {
     t5b: { set: 'sokak', mood: 'gece', on: ['kaan'], lines: [
       [N, 'Kaan başını sallıyor, bardağından ilk kez bir yudum alıyor. “Soğumuş” diyor. Yine de içiyor.', 'k5_kaan_sir_tut'],
       [N, 'Kaan bir süre susuyor. “Haklısın” diyor sonunda. “Kimse sırrını başkasına taşıtmamalı.” Bardağı çöp kutusuna bırakıyor.', 'k5_kaan_sir_soyle'],
+      [N, 'Makineden kartınla birlikte bir fiş çıkmıştı: “Bakiye: 28.450.” Kaan fişe bakıp gülümsüyor. “İlk maaş fişi saklanır” diyor. “Benimki hâlâ cüzdanımda.”', 'g5_atm_vur'],
+      ['kaan', 'Kırk dakika geç kaldın. Ben de geçen hafta Selma Hanım’ın odasında kırk iki dakika kaldım. Ödeştik.', 'g5_atm_banka'],
       ['kaan', 'Bir şey daha var. Tolga on yıl önce bir yıl Parlak’ta çalıştı. Cem’i benden iyi tanır.'],
       [N, 'Tramvay yolunda Tolga’nın anlattıkları aklına geliyor. Kaan bunu bilmiyor; Tolga bunu sana ilk kez bu akşam anlattı.'],
       [N, 'Kaan saatine bakıyor. “Yarın Arda’nın doğum günüymüş” diyor. “Nurten Abla söyledi. Nurten Abla her şeyi söyler.” Ve yürüyüp gidiyor.']],
-      next: 't5c' },
+      next: 't5t' },
+
+    // Ek sahne (gündelik, komik): "Kavanoz geleneği". Karşılığı t5d'de, aynı sabah.
+    t5t: { set: 'ofis', on: ['tolga', 'nurten'], soru: 'Gelenek mi, şaka mı?', lines: [
+      [N, 'Cuma sabahı merdivenin başında Tolga seni bekliyor, kollarını kavuşturmuş. “İlk maaş yattı, duydum” diyor. “Kavanoz geleneği: ilk maaşın sabahı bütün ofise tatlı.”'],
+      ['tolga', 'Ben on dört yıl önce baklava aldım. Kaan börek aldı, çünkü Kaan tatlı sevmez. Defne’ye sıra gelince ne alacak, merak ediyorum. Herhalde termosla aşure.'],
+      [N, 'Nurten Abla masasından başını kaldırıyor, gözlüğünün üstünden Tolga’ya bakıyor. Bir şey diyecek gibi, demiyor.'],
+      [N, 'Karşı kaldırımdaki baklavacının ışığı yanıyor; vitrinde yeni çıkmış tepsiler. Cebinde ilk maaşın, kartın da yeniden cüzdanında, yerli yerinde.']],
+      ipucu: 'Bir gelenek ya gerçektir ya da Tolga’nın şakasıdır. İkisinde de bir tepsi baklava kaybetmezsin.',
+      choices: [
+        { t: 'Aşağı in, bir tepsi baklava al', to: 't5c', set: 'g5_tatli_al' },
+        { t: '“Nurten Abla, böyle bir gelenek var mı?”', to: 't5c', set: 'g5_tatli_sor' }] },
 
     t5c: { set: 'ofis', on: ['tolga', 'nurten'], lines: [
       [N, 'Cuma sabahı. Tolga erkenden gelmiş, herkesin masasına bir simit bırakmış. Nurten Abla’nınkinin yanına bir de kâğıt peçeteye sarılı poğaça koymuş.'],
@@ -174,6 +199,8 @@ export const bolum5 = {
       [N, 'Nurten Abla sana bakıp gülüyor. “Evladım, yirmi altı yıldır oraya koyuyorum” diyor. Yine de anahtarı bir kez yokluyor.', 'anahtar_uyar'],
       [N, 'Tolga kahkahayı basıyor. “Çırak beni yakaladı” diyor. “Erken gelen lokumu alır.” Herkes gülüyor; Nurten Abla da.', 'anahtar_takil'],
       [N, 'Masana dönüyorsun. Tolga’nın ıslığı bir süre daha devam ediyor, sonra kesiliyor.', 'anahtar_sus'],
+      [N, 'Mutfaktaki baklava tepsisinde iki dilim kalmış. Tolga birini Nurten Abla’ya uzatıyor, öbürünü kendi alıyor. “Gelenek yaşıyor” diyor.', 'g5_tatli_al'],
+      [N, 'Nurten Abla sabahki soruna hâlâ gülüyor. “Gelenek” diyor, “Tolga on dört yıl önce kendi maaşında uydurdu. Ben de yedim.”', 'g5_tatli_sor'],
       [N, 'Öğleye doğru Nurten Abla seni masasına çağırıyor. Önünde mavi bir dosya var.']],
       next: 'g5kanit' },
 
@@ -236,7 +263,17 @@ export const bolum5 = {
       [N, 'Arda başını sallıyor. “Sağ ol” diyor. Keki ikiye bölüp yarısını sana uzatıyor.', 'arda_kisa'],
       ['arda', 'Otogarda sana binmememin sebebini söyleyecektim. Korktum. Sen hep ne istediğini biliyordun. Ben bilmiyordum. Hâlâ da bilmiyorum.'],
       [N, 'Kafenin camına dışarıdan bir kedi vuruyor. Arda gülüyor, kapıyı açıyor; kedi gelmiyor, kaçıyor.']],
-      next: 't7' },
+      next: 't6k' },
+
+    // Ek sahne (gündelik): apartman merdiveninde komşu Saniye Teyze. Karşılığı t8'de, annenin ağzından.
+    t6k: { set: 'ev', mood: 'gece', on: [], soru: 'Saniye Teyze’ye ne diyeceksin?', lines: [
+      [N, 'Kurtuluş’ta apartmanın merdivenleri; otomatik ışık yine bozuk. İkinci katta kapı aralanıyor: Saniye Teyze, sabahlığıyla, elinde bir tabak kurabiye.'],
+      [N, '“İlk maaş mübarek olsun” diyor. “Annen bütün apartmana söyledi. Şimdi söyle bakalım, KPSS’ye ne zaman giriyorsun? Kuzenin Sevgi’nin belediyesinde bir kadro açılıyormuş.”'],
+      [N, 'Kurabiyeler tabakta duruyor, üstlerinde pudra şekeri. Saniye Teyze tabağı vermiyor; cevabı bekliyor. Yukarıdan annenin kapıyı açtığını duyuyorsun.']],
+      ipucu: 'Bu merdivende söylediğin her şey annene senden önce ulaşır.',
+      choices: [
+        { t: '“Girmeyeceğim teyze. Ben reklamcıyım artık.”', to: 't7', set: 'g5_komsu_hayir' },
+        { t: 'Kurabiyeyi al: “Bakarız teyze.”', to: 't7', set: 'g5_komsu_bakariz' }] },
 
     t7: { set: 'ev', mood: 'gece', on: ['baba', 'anne'], adim: 'i5_maas.baba', lines: [
       [N, 'Eve döndüğünde masada bir pasta var. Annen almış, üstüne kremayla “İlk Maaş” yazdırmış. Apartmanın yarısına söylemiş bile.'],
@@ -255,6 +292,8 @@ export const bolum5 = {
       [N, 'Baban gülüyor, bıyığının altından. “O dergi beni çoktan unuttu” diyor. Ama zarfı kapatmıyor, açık bırakıyor.', 'zarf_dergi'],
       [N, 'Annen çizime bakıyor, sonra bıçağa. “Biliyordum” diyor, çok alçak sesle. Sonra mutfağa dönüyor, uzun süre gelmiyor.', 'zarf_anne'],
       [N, 'Baban zarfı alıp gömleğinin cebine koyuyor. Cebin üstüne elini bir kez vuruyor.', 'zarf_geri'],
+      [N, 'Yatmadan önce annen kapına uğruyor. “Saniye Hanım aradı” diyor. “Merdivende KPSS’ye girmeyeceğini söylemişsin. Pastayı ona göstermeyecektim zaten.”', 'g5_komsu_hayir'],
+      [N, 'Yatmadan önce annen kapına uğruyor. “Saniye Hanım aradı” diyor. “Merdivende ‘Bakarız’ demişsin. Bakarız ne demek? Bana da öyle de, bakarız.”', 'g5_komsu_bakariz'],
       [N, 'Gece yarısını on dört geçe telefonun çalıyor. Nurten Abla.'],
       [N, 'Çekmecesinin anahtarı yeleğinde değilmiş. Mavi dosya yok. Akşam Tolga masasına gelip bir lokum istemiş, Nurten Abla iki dakika mutfağa gitmiş.'],
       [N, 'Nurten Abla ağlamaklı: “Kimseye söylemedim, sen de söyleme. Ben de bilmiyorum ne yapacağımı.”', 'k5_nurten_gizli'],

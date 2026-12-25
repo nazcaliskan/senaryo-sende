@@ -96,3 +96,34 @@ Kırmızı ringalar: Kaan'ın Cem Parlak'la öğle yemeği (parlak_yemek), Defne
 9 Kavanozun Dibi: Nurten'in 2015 kâğıdı, Selma'nın odası, Köşe Stüdyo'nun turuncu masası, annen ofiste (ara), Kaan'ın "Satar." defteri, Tolga'nın itirafı, Cem'in teklifi, Arda'nın sorusu, Feride'nin gece telefonu, son kare (süreli), Tolga'nın gece mesajı.
 10 Kim Önce Söylerse: dergiden cevap, yanına bir şey al, sabah Nurten (sohbet), tapu ya da Kavanoz, Demlik'te isim, kanıt/itiraf/Selma'nın dosyası, sunum, Feride'ye o his (kanıt), son kapı (z6) ve yedi son.
 
+
+## Genişletme (2026-12, 3-9. bölüm)
+Bölümler 2.200+ kelimeye çıkarıldı. Her ek sahnede bir karar var ve sonucu aynı bölümün sonraki bir düğümünde görünür; ek
+bayraklar (g<bölüm>_*) yalnızca kendi bölümünde okunur, güven değiştirmez. Karar omurgası, sonlar ve kapıları değişmedi.
+- 3: s5t turnike stajyer kartını tanımıyor; Nurten "turnike her şeyi dakikasıyla yazar" (g3_turnike_sor / _kart -> s6) ·
+  s6e bakkalda iki mi üç mü ekmek (g3_ekmek_iki / _uc -> s7 dayının sofrası).
+- 4: m1d Rıhtım Han'ın bekçisi Remzi Efendi'nin defteri (g4_defter_ad / g4_defter_brif -> m5e Defne'nin listesi) · m3c annenin
+  "Barıştınız mı?" sorusu (g4_anne_arkadas / _bilmem -> m5b) · m4n Nurten'in puantaj tablosu donuyor; seçili satır Tolga'nınki
+  (g4_excel_duzelt / _bilgi -> m6b) · m5c Köşe Kahve'de Parlak'ın asistanı, takvimde "Perşembe 08.30 · Kavanoz · kahvaltı"
+  (g4_asistan_konus / _bos -> m6b).
+- 5: t3c bankamatik ilk maaş kartını yutar (g5_atm_vur: fiş 28.450 / g5_atm_banka: kırk dakika geç -> t5b) · t5t Tolga'nın
+  uydurduğu "Kavanoz geleneği", ilk maaşın sabahı tatlı (g5_tatli_al / _sor -> t5d) · t6k komşu Saniye Teyze merdivende KPSS'yi
+  sorar (g5_komsu_hayir / _bakariz -> t8).
+- 6: v0d Arda vapurda çizdiği sayfayı verir (g6_arda_cizim -> v3d annen buzdolabında / g6_arda_pano -> v4b Selma "bu çocuğun
+  adını not edin") · v1z Kadıköy zabıtası (g6_zabita_selma: "ben her kâğıdı saklarım" / g6_zabita_cay -> v1b) · v2k Kemal Amca'nın
+  Almanya'daki torunu (g6_kemal_video / _izin -> v3c) · v4a 2019'dan beri bozuk asansör çalışır, Tolga'yla içinde kalırsın; telefonda
+  "C." arıyor, Tolga reddediyor, "eski bir müşteri, matbaacı" der (g6_asansor_sor / _gorme -> v4a2, v4b).
+- 7: g3k köprüde balıkçının oltası ya da Kaan'ın peşinden yürümek (g7_olta_tut / g7_kaan_takip -> g8b) · g5a annenin 12.30
+  telefonu balıkçı masasında (g7_anne_ac / _red -> g7kanit) · g5e Milano'dan Elif'in görüntülü araması (g7_elif_konus -> g9
+  "Bana hep yeğenim der") · g6c Fermuar'a bir hafta ev (g7_fermuar_ev / _nurten -> g8b) · g7k Defne'nin babasının ilaç kolisi,
+  beşinci kattaki Hayriye Hanım (g7_koli_tasi / _hayir -> g7c, g9).
+- 8: k0s Selma gözlüğünü arıyor, gözlük başında (g8_gozluk_soyle / _yedek -> k5 gazinoda konuşma) · k1u gerçek dosyanın USB'si
+  kaybolur, Brif'in altından çıkar (g8_usb_defne / _sessiz -> k4) · k1k Kaan'ın annesi arar (g8_kaananne_* -> k2b) · k3n Nurten'in
+  e-Devlet şifresi (g8_nurten_edevlet / _defne -> k6) · k5s annenin nişan şalına çay dökülür (g8_sal_yika / _birak -> k6).
+- 9: h1d Defne'nin babası eczanenin devir kâğıtlarını hazırlatmış (g9_defne_kendin / _baba -> h6) · h3e babanın kuşlar çizimi,
+  7. bölümün mektup kararına göre annen yanında ya da baban yalnız; imza (g9_baba_imza / _isimsiz -> h6) · h3f yazıcı misafirden
+  basıyor: Nurten'in örgü deseni, misafir şifresi 1907'yi bütün ofis bilir (g9_yazici_bak / _iptal -> h3g, h4b) · h4c Parlak'tan
+  beyaz güller ve "Bu akşam yedide Köşe Kahve. C." kartı; Cem akşam güllere ne olduğunu biliyor, ofisten biri ona anlatıyor
+  (g9_cicek_cop / _nurten -> h5).
+Yeni konuşan karakter yok; Remzi Efendi, Saniye Teyze, Kemal Amca, zabıta, asistan, Kaan'ın annesi, Defne'nin babası, Elif ve
+bakkal Cevdet anlatıcı ağzından konuşur.

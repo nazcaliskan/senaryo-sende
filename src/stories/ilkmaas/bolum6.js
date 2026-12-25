@@ -8,6 +8,8 @@ import { N } from '../_ortak.js';
 // Önceki bölümlerden okunanlar: k4_arda_ac / k4_arda_dokunma, arda>=3, k5_nurten_gizli / k5_nurten_selma, k5_kaan_sir_*, k3_defne_sor.
 // Delil: kupa (v2a, yalnızca Arda klasörü açtıysa).
 // Mini oyunlar: g6ara vapurda bardakları say (ara) · v3 süreli karar.
+// Genişletme (2026-12): v1z Kadıköy zabıtası (g6_zabita_selma / _cay -> v1b) · v2k Kemal Amca'nın torunu (g6_kemal_video /
+//   _izin -> v3c) · v0d Arda'nın çizimi (g6_arda_cizim -> v3d / g6_arda_pano -> v4b) · v4a bozuk asansör çalışıyor, içinde Tolga ve "C." diye arayan (g6_asansor_sor / _gorme -> v4b).
 
 export const cast = {};
 
@@ -62,8 +64,19 @@ export const bolum6 = {
           { yer: 'koridor', ad: 'Koridor', bos: true, t: 'Koridorda bir martı tüyü var. Martı bir dakika önce simit çalıp kaçmış.' }],
         sonucMetni: { tamam: 'Tabak sıranın altında, bardak çaycıda. On iki.', eksik: 'Vapur yanaşıyor. Defne bardağı büfeden kendisi alıyor.' } },
       choices: [
-        { t: 'Bardağı buldun.', to: 'v1', sonuc: 'tamam', set: 'g6_bardak_tam', adim: 'i6_bardak.bardak' },
-        { t: 'Defne buldu.', to: 'v1', set: 'g6_bardak_defne', guven: { defne: +1 } }] },
+        { t: 'Bardağı buldun.', to: 'v0d', sonuc: 'tamam', set: 'g6_bardak_tam', adim: 'i6_bardak.bardak' },
+        { t: 'Defne buldu.', to: 'v0d', set: 'g6_bardak_defne', guven: { defne: +1 } }] },
+
+    // Ek sahne: Arda'nın vapurdaki çizimi. Karşılığı v3c'de (evde) ya da v4b'de (Selma'nın panosu).
+    v0d: { set: 'vapur', on: ['arda'], soru: 'Arda’nın çizimini ne yapacaksın?', lines: [
+      [N, 'Vapur yanaşmak üzere. Halatlar atılıyor, iskele gıcırdıyor. Arda defterinden bir sayfayı yavaşça koparıyor ve sana uzatıyor.'],
+      [N, 'Sayfada sen varsın: kucağında karton kutu, bir elinde kayıp bardak, kaşların çatık. Altında küçük bir tilki, kuyruğu kıvrık.'],
+      ['arda', 'Üniversitede de böyle sayardın. Kantinde, bardakları, kimse çalmasın diye. Hiç değişmemişsin.'],
+      [N, 'Kaan iskeleye bakıyor, ama kulağı burada. Tolga simidini ikiye bölüp yarısını martıya atıyor.']],
+      ipucu: 'Bir sayfa kâğıt. Ama bu kâğıdın nereye asılacağı Arda için önemli.',
+      choices: [
+        { t: 'Sayfayı katlayıp cebine koy: “Bunu saklıyorum.”', to: 'v1', set: 'g6_arda_cizim' },
+        { t: '“Bunu Feride Hanım’ın bardaklarıyla birlikte panoya asalım. Ekibin çizimi.”', to: 'v1', set: 'g6_arda_pano' }] },
 
     v1: { set: 'sokak', on: ['kaan', 'defne', 'arda'], lines: [
       [N, 'Çaycı bardağı yıkayıp geri veriyor, bir de özür olarak sana bir çay ısmarlıyor. Kutu yeniden tam.', 'g6_bardak_tam'],
@@ -74,11 +87,24 @@ export const bolum6 = {
       ['kaan', 'Biriyle konuş. Kim beş dakika bekleyebilir, onu bul.']],
       ipucu: 'Beş dakikayı kim bekleyebilir? Seçtiğin kişi kampanyanın yüzü olabilir.',
       choices: [
-        { t: 'Kaykaylı kıza çay ver.', to: 'v1b', set: 'roportaj_kaykay', adim: 'i6_bardak.cekim' },
-        { t: 'Tavlacı amcayı masaya çağır.', to: 'v1b', set: 'roportaj_tavla', guven: { kaan: +1 }, adim: 'i6_bardak.cekim' },
-        { t: 'Küs çifti aynı masaya oturt.', to: 'v1b', set: 'roportaj_cift', adim: 'i6_bardak.cekim' }] },
+        { t: 'Kaykaylı kıza çay ver.', to: 'v1z', set: 'roportaj_kaykay', adim: 'i6_bardak.cekim' },
+        { t: 'Tavlacı amcayı masaya çağır.', to: 'v1z', set: 'roportaj_tavla', guven: { kaan: +1 }, adim: 'i6_bardak.cekim' },
+        { t: 'Küs çifti aynı masaya oturt.', to: 'v1z', set: 'roportaj_cift', adim: 'i6_bardak.cekim' }] },
+
+    // Ek sahne (komplikasyon, komik): Kadıköy zabıtası. Karşılığı v1b'de, çekimin ortasında.
+    v1z: { set: 'sokak', on: ['kaan', 'defne'], soru: 'Zabıtaya ne diyeceksin?', lines: [
+      [N, 'Tam ilk çayı doldururken masanın önünde lacivert üniformalı bir zabıta beliriyor, elinde tutanak defteri.'],
+      [N, '“Çarşıda masa açmak izne tabi” diyor. “Belgeniz?” Kaan’ın yüzü düşüyor; izin kâğıdı ofiste, Selma Hanım’ın masasında kalmış.'],
+      ['defne', 'Ben her şeyin fotoğrafını çekerim ama bunu çekmedim. İlk kez.'],
+      [N, 'Zabıta kalemin ucunu yalıyor. Arkada kaykaylı kız, tavlacı amca ve küs çift olacakları seyrediyor; küs çift ilk kez aynı yöne bakıyor.']],
+      ipucu: 'Bir belge mi, bir bardak çay mı? Kadıköy’de ikisi de işe yarar, ama aynı şekilde değil.',
+      choices: [
+        { t: 'Selma Hanım’ı ara: “İzin kâğıdının fotoğrafını atar mısınız?”', to: 'v1b', set: 'g6_zabita_selma' },
+        { t: 'Bir bardak çay uzat: “Beş dakika oturun. Sonra yazarsınız.”', to: 'v1b', set: 'g6_zabita_cay' }] },
 
     v1b: { set: 'sokak', on: ['kaan', 'arda'], lines: [
+      [N, 'Önce zabıta oturuyor. Telefonunu ters çeviriyor, tutanak defterini kapatıyor. Beşinci dakikada kalkıyor: “Yazmıyorum” diyor. “Ama yarın yoksunuz.” Arda onu da çiziyor.', 'g6_zabita_cay'],
+      [N, 'Selma Hanım’ın fotoğrafı iki dakikada geliyor, altında bir not: “Bir dahaki sefere çantana koy. Ben her kâğıdı saklarım.” Zabıta okuyup gidiyor.', 'g6_zabita_selma'],
       [N, 'Kızın adı Ece. Telefonunu ters çevirmek ona zor geliyor; üçüncü dakikada kaykayını sallamaya başlıyor. Beşinci dakikada telefonu çevirip annesini arıyor.', 'roportaj_kaykay'],
       [N, '“Anne” diyor, “ne yapıyorsun? Hiç. Öyle aradım.” Kaan kameranın arkasında sessizce başını sallıyor.', 'roportaj_kaykay'],
       [N, 'Adamın adı Kemal Amca, yetmiş beş yaşında. Tavlasını masaya koyup açmıyor. “Ömrüm beklemekle geçti” diyor. “Hanım çayı böyle demlerdi.”', 'roportaj_tavla'],
@@ -161,7 +187,17 @@ export const bolum6 = {
       [N, 'Arda bir şey demiyor. Defterini kapatıyor, kalemini kulağının arkasına sıkıştırıyor.', 'arda_casus'],
       [N, 'Arda başını sallıyor. “Sen hep böyle dersin” diyor. “Sen karar ver Arda. Ben de hep yanlış veririm.”', 'arda_sen'],
       [N, 'Gün batarken masayı topluyorsunuz. Kemal Amca tavlasını kapatıp yanına geliyor.']],
-      next: 'v2d' },
+      next: 'v2k' },
+
+    // Ek sahne (yan karakter): Kemal Amca'nın torunu. Karşılığı v3c'de, pazar akşamı.
+    v2k: { set: 'sokak', on: ['kaan'], soru: 'Kemal Amca’ya ne diyeceksin?', lines: [
+      [N, 'Kemal Amca cebinden kapaklı, eski bir telefon çıkarıyor. “Torunum Almanya’da” diyor. “Bugünkü videoyu ona gösterebilir miyim? Beni hiç gülerken görmedi.”'],
+      [N, 'Kaan sana bakıyor. Çekim Yalınkat’ın; görüntüler müşteri onaylamadan kimseye gidemez. Sözleşmede yazıyor, Kaan bunu sabah üç kez söyledi. Ama şimdi bir şey demiyor; kararı sana bırakıyor.'],
+      [N, 'Kemal Amca telefonunu iki eliyle tutuyor. Numarayı bir sigara paketinin arkasına, büyük harflerle yazmış bile; yanına da “ALMANYA” diye not düşmüş.']],
+      ipucu: 'Bir sözleşme ve bir dede. Kural mı, gönül mü?',
+      choices: [
+        { t: 'Kâğıdı al: “Bu akşam torununuza en güzel parçasını atarım amca.”', to: 'v2d', set: 'g6_kemal_video' },
+        { t: '“Önce Feride Hanım’dan izin alayım amca. Söz, unutmam.”', to: 'v2d', set: 'g6_kemal_izin' }] },
 
     v2d: { set: 'sokak', on: ['tolga', 'defne'], lines: [
       [N, 'Kemal Amca Tolga’yla üç el tavla oynamış, üçünü de kazanmış. Tolga zarları ona geri verirken gülüyor ama gözleri yorgun.'],
@@ -204,7 +240,9 @@ export const bolum6 = {
     v3c: { set: 'ev', mood: 'gece', on: ['anne'], lines: [
       [N, 'Pazar akşamı. Annen balkonda çamaşır asıyor, sen yardım ediyorsun. Telefonun çalıyor: Nurten Abla.'],
       [N, 'Sesi bu sefer titremiyor. Anahtarı bulmuş; yeleğinin öbür cebindeymiş. Ama dosya hâlâ yok. “Anahtar buradaysa dosya nasıl gitti evladım?” diye soruyor.'],
-      [N, 'Annen mandalları elinde tutarak seni dinliyor. Kim olduğunu sormuyor, ama yüzünden kimin aradığını anladığı belli.']],
+      [N, 'Annen mandalları elinde tutarak seni dinliyor. Kim olduğunu sormuyor, ama yüzünden kimin aradığını anladığı belli.'],
+      [N, 'Telefonda bir de Almanya’dan mesaj var: “Dedemin videosu için teşekkürler. Yirmi yıldır onu böyle gülerken görmemiştim.” Altında bir kalp.', 'g6_kemal_video'],
+      [N, 'Telefonda Feride Hanım’dan bir mesaj var: “Kemal Bey’e videosunu verin. Dedem de isterdi.” Kemal Amca’nın numarası cebinde.', 'g6_kemal_izin']],
       ipucu: 'Nurten Abla bir soru soruyor. Cevabın onu korkutabilir de sakinleştirebilir de.',
       choices: [
         { t: '“Biri çekmeceyi açıp anahtarı geri koymuş Nurten Abla.”', to: 'v3d', set: 'nurten_gercek' },
@@ -215,7 +253,27 @@ export const bolum6 = {
       [N, 'Telefonun öbür ucunda uzun bir sessizlik oluyor. “O zaman biri ofiste” diyor Nurten Abla. “Bizden biri.”', 'nurten_gercek'],
       [N, 'Nurten Abla derin bir nefes alıyor. “Sağ ol evladım” diyor. “Örgüme döneyim, el oyalanınca akıl da oyalanıyor.”', 'nurten_teselli6'],
       [N, 'Nurten Abla “Tamam” diyor. “Ama sen de yanımda ol.” Telefonu kapatıyor.', 'nurten_yarin'],
+      [N, 'Mandalları bitince annen cebinden düşen kâğıdı açıyor: Arda’nın çizimi. Bir süre bakıyor. “Bu çocuk seni iyi çizmiş” diyor. “Hâlâ.”', 'g6_arda_cizim'],
       [N, 'Annen son mandalı takıp sana dönüyor. “Bu kadın seni seviyor” diyor. “İşyerinde seni seven biri olsun. Yeter.”']],
+      next: 'v4a' },
+
+    // Ek sahne (küçük gizem, komik): yıllardır bozuk asansör çalışıyor; içinde Tolga. Karşılığı v4b'de.
+    v4a: { set: 'ofis', on: ['tolga'], soru: 'Tolga’nın telefonu çalınca ne yapacaksın?', lines: [
+      [N, 'Pazartesi, sekiz buçuk. Kaan erken gel demişti. Rıhtım Han’ın asansörünün kapısında yıllardır asılı duran “Bakımda” kâğıdı yok. Kapı açık.'],
+      [N, 'İçeride Tolga, elinde simit poşeti. “Bin çırak” diyor. “Tarihî gün.” Kapı kapanıyor, kabin inleyerek kalkıyor. Üçüncü katla dördüncünün arasında sarsılıp duruyor. Işık bir kere göz kırpıyor.'],
+      ['tolga', 'İşte bu yüzden on dört yıldır merdivenden çıkıyorum. Bir kere güvendim. Seksen altı basamak bana hiç ihanet etmedi.'],
+      [N, 'Tolga’nın telefonu çalıyor. Ekranda tek bir harf: C. Tolga reddediyor, telefonu ters çevirip cebine koyuyor. Sonra sana simit uzatıyor.']],
+      ipucu: 'Dar bir kabin, bir simit ve tek harfli bir arayan. Sorarsan Tolga cevap verir; ama nasıl bir cevap?',
+      choices: [
+        { t: '“Kim o C., abi?”', to: 'v4a2', set: 'g6_asansor_sor' },
+        { t: 'Simidi al, görmemiş gibi yap: “Alarm düğmesi çalışıyor mu bari?”', to: 'v4a2', set: 'g6_asansor_gorme' }] },
+
+    v4a2: { set: 'ofis', on: ['tolga', 'kaan'], lines: [
+      ['tolga', 'C. mi? Eski bir müşteri. Matbaacı. On yıllık borcunu hâlâ benden istiyor. Sabah sabah açarsam bütün günüm gider.', 'g6_asansor_sor'],
+      [N, 'Tolga cevap verirken simit poşetini bir elinden öbürüne alıyor. Sana bakmıyor, kapının aralığına bakıyor.', 'g6_asansor_sor'],
+      [N, 'Tolga alarm düğmesine basıyor. Düğme içeri gömülüyor, bir daha çıkmıyor. İkiniz de gülmeye başlıyorsunuz.', 'g6_asansor_gorme'],
+      [N, 'Asansör kendi kendine sarsılıp dördüncü kata çıkıyor. Kapı açılınca Kaan karşınızda; elinde iki bardak çay, kaşları havada.'],
+      ['kaan', 'Erken gel dedim, asansöre bin demedim. Yedi yıldır bozuk olan bir şeye ilk gün güvenilmez.']],
       next: 'v4' },
 
     v4: { set: 'ofis', on: ['selma', 'nurten', 'defne'], lines: [
@@ -241,6 +299,9 @@ export const bolum6 = {
       [N, 'Defne çantasını topluyor. Termosunu, notlarını, kalemlerini. Kapıda bir an duruyor ama dönmüyor.', 'k6_defne_sus'],
       [N, 'Nurten Abla dosyayı göğsüne bastırıyor. Gözlerinin altı mor.', 'k6_defne_sus'],
       [N, 'Tolga masasında, kulaklıkları takılı, bir şey yazıyor. Bütün sabah başını kaldırmıyor.'],
+      [N, 'Asansörde C.’nin eski bir müşteri olduğunu söylemişti. Şimdi telefonu masada ters duruyor ve bütün sabah bir kez bile çevirmiyor.', 'g6_asansor_sor'],
+      [N, 'Tolga’nın telefonu masada iki kez yanıp sönüyor. Ekranda yine tek harf: C. Tolga ikisinde de açmıyor.', 'g6_asansor_gorme'],
+      [N, 'Selma Hanım geçerken panoda Arda’nın çizimini görüyor: bardak kutusu, kaşları çatık bir stajyer, köşede bir tilki. Gözlüğünü indirip bakıyor. “Bu çocuğun adını not edin” diyor.', 'g6_arda_pano'],
       [N, 'Öğleden sonra Kaan’dan bir mesaj geliyor.']],
       next: 'v5' },
 

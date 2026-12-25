@@ -8,6 +8,8 @@ import { N } from '../_ortak.js';
 // Önceki bölümlerden okunanlar: k3_defne_savun / k3_defne_sor, k3_telefon_ver / k3_telefon_verme, k2_kpss_basvur.
 // Delil: yazici_kaydi (m1).
 // Mini oyunlar: g4ara yazıcının hafızası (ara) · m6 süreli karar.
+// Genişletme (2026-12): m1d hanın bekçi defteri (g4_defter_ad / _brif -> m5e) · m3c annenin sorusu (g4_anne_arkadas /
+//   _bilmem -> m5b) · m5c Parlak'ın asistanı ve takvim (g4_asistan_konus / _bos -> m6b) · m4n Nurten Abla'nın donan puantaj tablosu (g4_excel_duzelt / _bilgi -> m6b).
 
 export const cast = {};
 
@@ -102,7 +104,17 @@ export const bolum4 = {
       [N, 'Kaan başını sallıyor, sanki sorulmadığı için teşekkür ediyor. Yazıcının kapağını kapatıp Brif’i yerine geri koyuyor.', 'kaan_sorma'],
       [N, 'Öğleden sonra yağmur diniyor. Kaan ayakkabılarını kalorifere dayıyor, Selma Hanım’ın terliklerini yerine bırakıyor.'],
       ['kaan', 'Pazartesi görüşürüz. Bugünü kimseye anlatma. Çoraplar dahil.']],
-      next: 'm2' },
+      next: 'm1d' },
+
+    // Ek sahne (gündelik, komik): hanın bekçi defteri. Karşılığı m5e'de, Defne'nin listesinde.
+    m1d: { set: 'sokak', mood: 'yagmur', on: ['kaan'], soru: 'Deftere ne yazacaksın?', lines: [
+      [N, 'Akşamüstü hanın kapısında bekçi Remzi Efendi oturuyor; önünde kalın, kenarları kıvrılmış bir defter, yanında küçük bir radyo. “Cumartesi kimse çalışmaz” diyor. “Çalışan da imza atar. Kural.”'],
+      [N, 'Kaan kalemi alıp kendi adını yazıyor, büyük harflerle; yanına saati de ekliyor. Sonra kalemi sana uzatıyor. Remzi Efendi radyonun sesini kısıp bekliyor.'],
+      ['kaan', 'Kimseye anlatma dedim. Deftere yazma demedim. Remzi Efendi defteri kırk yıldır tutuyor; kimse okumaz, ama hep doğrudur.']],
+      ipucu: 'Bir defter, bir kalem, bir sır. Adını yazarsan kayıt olur; yazmazsan bir şaka.',
+      choices: [
+        { t: 'Kendi adını yaz, saati de ekle: 17.40', to: 'm2', set: 'g4_defter_ad' },
+        { t: 'Adının yerine “Brif” yaz, bekçiye gülümse', to: 'm2', set: 'g4_defter_brif' }] },
 
     m2: { set: 'ev', on: ['baba'], lines: [
       [N, 'Pazar sabahı. Annen pazara gitmiş. Baban balkonda gazetesini okuyor; sen yanına bir bardak çay bırakıyorsun.'],
@@ -147,7 +159,19 @@ export const bolum4 = {
       ['arda', 'Sabır, teyze. Bir de biraz un.'],
       [N, 'Annen gülüyor. Sana öyle bir bakıyor ki ne düşündüğünü sormana gerek yok.'],
       [N, 'Arda giderken kapıda duruyor. “Otogara gelip binmememin sebebi korkuydu” diyor, birden. “Sonra anlatırım. Bugün ekmek günü.”']],
-      route: [['k2_kpss_basvur', 'm4'], ['', 'm5']] },
+      next: 'm3c' },
+
+    // Ek sahne: annenin sorusu. Karşılığı m5b'de, annenin mesajında.
+    m3c: { set: 'ev', on: ['anne'], soru: 'Annene ne diyeceksin?', lines: [
+      [N, 'Kapı kapanınca annen bardakları toplarken duruyor. Arda’nın bardağında iki şekerin dibi erimemiş; Arda yine karıştırmayı unutmuş.'],
+      ['anne', 'Barıştınız mı siz? Bana dürüst söyle. Ekmeği kapıya kadar getiren çocuk küs değildir. Köpeğini bile getirdi.'],
+      [N, 'Baban balkondan bir şey demiyor; ama gazetesinin sayfasını çevirmeyi bırakıyor. Fermuar’ın bıraktığı tüyler halının üstünde, annen onları süpürmüyor.']],
+      ipucu: 'Annen bir şey sordu. Cevabın, annenin Arda’ya bundan sonra nasıl bakacağını değiştirir.',
+      choices: [
+        { t: '“Arkadaşız anne. Şimdilik bu kadar.”', to: 'm3r', set: 'g4_anne_arkadas' },
+        { t: '“Bilmiyorum anne.”', to: 'm3r', set: 'g4_anne_bilmem' }] },
+
+    m3r: { route: [['k2_kpss_basvur', 'm4'], ['', 'm4n']] },
 
     m4: { set: 'resmi_daire', on: ['dayi'], lines: [
       [N, 'Pazartesi öğle arası. Dayın ısrar etti: tapu müdürlüğüne beş dakikalığına uğrayacaksın. Koridor floresan ışığı ve mürekkep kokuyor.'],
@@ -166,7 +190,17 @@ export const bolum4 = {
       [N, 'Dayın on dakika konuşuyor. Hayati Bey on dakika dinliyor. Çıkarken elini sıkıyor ama bir şey söylemiyor.', 'tapu_gulumse'],
       [N, 'Koridorda dayın omzuna vuruyor. “Mülakat final sunumuna yakın bir güne düşebilir” diyor. “Ben bir tarih bulurum, sen bir bahane bul.”'],
       [N, 'Karaköy’e dönerken tramvayda düşünüyorsun. Bir tarih, bir saat. Bu hafta her şey saatlerle ilgili.']],
-      next: 'm5' },
+      next: 'm4n' },
+
+    // Ek sahne (yan karakter, küçük gizem): Nurten Abla'nın puantaj tablosu çöküyor. Karşılığı m6b'de.
+    m4n: { set: 'ofis', on: ['nurten'], soru: 'Nurten Abla’ya nasıl yardım edeceksin?', lines: [
+      [N, 'Pazartesi öğleden sonra ofise girer girmez Nurten Abla seni çağırıyor. Ekranında koca bir pencere: “Program yanıt vermiyor.”'],
+      ['nurten', 'Yirmi altı yıllık puantaj bu tabloda evladım. Bir dokundum, dondu. Bilgi işlem salıya gelirmiş. Salı maaş günü. Ben bir şey demiyorum ama bu makine benden yaşlı değil, neden benden önce yoruluyor?'],
+      [N, 'Tablonun donmuş ekranında bir satır seçili kalmış; kimin olduğunu görmeden imleç yanıp sönüyor. Masanın kenarında gül lokumu kutusu açık; Nurten Abla sinirlenince lokum yer, bugün üç tane eksik.']],
+      ipucu: 'Nurten Abla kimseye güvenmez. Bilgisayarına dokunmana izin veriyorsa, bu bir şey demek.',
+      choices: [
+        { t: 'Yanına otur, tabloyu kurtarmaya çalış', to: 'm5', set: 'g4_excel_duzelt' },
+        { t: '“Bilgi işlemi ben arayayım Nurten Abla, bugün gelsinler.”', to: 'm5', set: 'g4_excel_bilgi' }] },
 
     m5: { set: 'ofis', on: ['tolga', 'kaan'], lines: [
       [N, 'Pazartesi öğleden sonra Tolga masaların arasında dolaşıp herkese lahmacun dağıtıyor. Kupası her zamanki gibi elinde.'],
@@ -186,6 +220,8 @@ export const bolum4 = {
       [N, 'Tolga başını sallıyor. “Bulamazsınız” diyor. “Kim yaptıysa izini de siler.” Sonra limonu senin lahmacununa sıkıyor.', 'tolga_sakla'],
       [N, 'Tolga kaşlarını kaldırıyor. “Kaan saklıyorsa vardır bir sebebi” diyor ve camlı odaya uzun uzun bakıyor.', 'tolga_yalan'],
       [N, 'Tolga kalkarken kupasını unutmuyor. Her akşam olduğu gibi çantasına koyuyor.'],
+      [N, 'Annenden de bir mesaj: “Arda’nın ekmek kâğıdı bizde. Arkadaşsanız arkadaş gibi geri ver.”', 'g4_anne_arkadas'],
+      [N, 'Annenden de bir mesaj: “Bilmiyorum diyen bilir. Ekmeğin kâğıdı bizde, haberin olsun.”', 'g4_anne_bilmem'],
       [N, 'Gece Arda’dan bir mesaj geliyor: “Altı rakam. Bir doğum günü olabilir, bir yıldönümü. Deniyorum.”', 'k4_arda_ac'],
       [N, 'Gece Arda’dan bir mesaj geliyor: “Dokunmadım. Ama klasör hâlâ orada. Bilmeni istedim.”', 'k4_arda_dokunma']],
       route: [['k4_kayit_selma', 'm5s'], ['', 'm5k']] },
@@ -206,7 +242,17 @@ export const bolum4 = {
       [N, 'Selma Hanım gülümsüyor, çok kısa. “İyi bir huy” diyor. “Bunu kaybetme.”', 'selma_kendim'],
       ['selma', 'Misafir girişini kapattım. Bu hafta sonuna kadar bana bir isim lazım. Kaan’dan değil, senden de değil. Kanıttan.'],
       [N, 'Kapıdan çıkarken Selma Hanım’ın telefonu çalıyor. Ekranda “Feride Hanım” yazıyor; Selma Hanım açmıyor.']],
-      next: 'm5d' },
+      next: 'm5c' },
+
+    // Ek sahne (küçük gizem): Köşe Kahve'de Parlak'ın asistanı. Karşılığı m6b'de, kavanozun önünde.
+    m5c: { set: 'kafe', on: ['arda'], soru: 'Asistanla konuşacak mısın?', lines: [
+      [N, 'Salı sabahı sekiz. Köşe Kahve’de Arda bardağına bir tilki çiziyor. Yanında takım elbiseli genç bir kadın on iki latte söylüyor, telefonundan okuyarak.'],
+      ['arda', 'Parlak’ın asistanı. Her salı on iki latte. Levent’e taksiyle götürüyor. Bizim en iyi müşterimiz. Bahşiş de bırakmaz.'],
+      [N, 'Kadının telefonunda bir takvim açık. Bir satır gözüne çarpıyor: “Perşembe 08.30 · Kavanoz · kahvaltı.” Yanında tek bir harf var ama kadının parmağı tam üstünde. Arda kahveyi uzatırken kadın telefonu kapatıp çantasına atıyor.']],
+      ipucu: 'Parlak’ın takvimi bir metre ötende. Sorarsan bir şey öğrenebilirsin; ama kadın da seni öğrenir.',
+      choices: [
+        { t: 'Gülümse: “On iki latte mi? Bütün ofis mi uyumuyor?”', to: 'm5d', set: 'g4_asistan_konus' },
+        { t: 'Bardağını al, bir şey deme, çık', to: 'm5d', set: 'g4_asistan_bos' }] },
 
     m5k: { set: 'ofis', on: ['kaan'], lines: [
       [N, 'Akşamüstü Kaan seni merdiven boşluğuna çağırıyor. Cebinden kaydın çıktısını çıkarıp gösteriyor; kâğıt dört katlanmaktan yumuşamış.'],
@@ -224,7 +270,7 @@ export const bolum4 = {
       ['kaan', 'Herkesi. Beni de.', 'kaan_kim'],
       [N, 'Kaan bir an düşünüyor. “Olurdu” diyor. “Ama söylediğimiz anda bu kâğıt bir dedikoduya döner. Biraz daha.”', 'kaan_selma'],
       [N, 'Aşağıdan Tolga’nın kahkahası yükseliyor. Kaan merdivenden inmiyor, yukarı çıkıp ofise dönüyor.']],
-      next: 'm5d' },
+      next: 'm5c' },
 
     m5d: { set: 'ofis', on: ['defne'], lines: [
       [N, 'Salı sabahı erken geliyorsun. Defne senden önce gelmiş; Demlik’teki panonun arkasına yapışkan notlarla bir çizelge kurmuş.', 'k3_defne_savun'],
@@ -243,6 +289,8 @@ export const bolum4 = {
       [N, 'Defne ismi yazıp altını iki kere çiziyor. “Sekiz dakika” diyor. “Bir insan sekiz dakikada bir sunumu çantasına koyar.”', 'liste_tolga'],
       [N, 'Defne yazıyor ama altını çizmiyor. “Kalemi yok bu aralar” diyor. “Fark ettin mi? Kırmızı kalemi ortadan kayboldu.”', 'liste_kaan'],
       [N, 'Defne kalemi alıp gülümsüyor. “İyi” diyor. “İsimsiz liste kimseyi yakmaz.” Listeyi panonun arkasına çeviriyor.', 'liste_yok'],
+      ['defne', 'Bir de şu var. Han defterinde cumartesi iki isim var: Kaan ve sen. Ne yapıyordunuz? Söyleme. Tahmin ederim. Ben de her şeyin kaydını tutarım.', 'g4_defter_ad'],
+      ['defne', 'Bir de şu var. Han defterini cumartesi Kaan ile Brif imzalamış. Kedi yazı öğrenmiş demek. Bekçi Remzi bütün hana anlatıyor, çok gülüyor.', 'g4_defter_brif'],
       [N, 'Ofis doluyor. Saat on olunca herkes resepsiyonda, kavanozun önünde toplanıyor.']],
       next: 'm6' },
 
@@ -266,6 +314,10 @@ export const bolum4 = {
       [N, 'Tolga kâğıda bakmıyor. Kupasını iki eliyle tutmuş, pencereden köprüye bakıyor. Senin baktığını görünce gülümsüyor.', 'kavanoz_tolga'],
       [N, 'Ağzını açıyorsun ama bir şey çıkmıyor. Defne yanında kolunu hafifçe koluna değdiriyor.', 'kavanoz_sus'],
       [N, 'Selma Hanım kâğıdı katlayıp hırkasının cebine koyuyor.'],
+      [N, 'Nurten Abla kalabalığın arkasında. Pazartesi kurtardığınız tabloda o seçili satır aklına geliyor: Tolga’nın satırı, perşembe, 19.00-22.00.', 'g4_excel_duzelt'],
+      [N, 'Nurten Abla kalabalığın arkasında. Bilgi işlem tabloyu kurtarmış ama bir gün kaybolmuş, perşembe. Nurten Abla onu elle yeniden yazıyor.', 'g4_excel_bilgi'],
+      [N, 'Parlak’ın asistanı gülerek söylemişti: “Cem Bey perşembe kahvaltısını hiç kaçırmaz. Kavanoz’dan biriyle.” Hangi biri, söylememişti.', 'g4_asistan_konus'],
+      [N, 'Köşe Kahve’deki takvim aklına geliyor: “Perşembe 08.30 · Kavanoz.” Parmağının altındaki harfi göremedin.', 'g4_asistan_bos'],
       ['selma', 'Kaan. Odama.']],
       gelecek: 'Gelecek bölümde: Kaan Selma Hanım’ın odasında kırk iki dakika kalıyor. Aynı hafta ilk maaşın yatıyor ve Nurten Abla’nın mavi dosyası bir saati söylüyor: on dokuz elli.' }
   }

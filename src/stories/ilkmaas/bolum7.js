@@ -8,6 +8,8 @@ import { N } from '../_ortak.js';
 // Önceki bölümlerden okunanlar: k6_kupa_*, k6_defne_kefil / k6_defne_sus, k5_kaan_sir_tut / k5_kaan_sir_soyle, k2_kpss_basvur, delil_kupa.
 // Delil: gazoz (g0b, Mezarlık'ta Tolga'nın eski kâğıdı).
 // Mini oyunlar: g2 süreli karar · g7kanit annene göster (kanıt).
+// Genişletme (2026-12): g3k köprüde balıkçının oltası (g7_olta_tut / g7_kaan_takip -> g8b) · g5e Tolga'ya Milano'dan
+//   görüntülü arama (g7_elif_konus -> g9) · g5a annenin 12.30 telefonu (g7_anne_ac / _red -> g7kanit) · g6c Fermuar'a ev (g7_fermuar_ev -> g8b / _nurten -> g9) · g7k Defne'nin babasının kolisi (g7_koli_tasi / _hayir -> g7c, g9).
 
 export const cast = {};
 
@@ -104,7 +106,17 @@ export const bolum7 = {
       [N, 'Akşamüstü Galata Köprüsü’nde Kaan’ı görüyorsun. Tolga’yla korkuluğun önünde duruyorlar. Kaan bir kâğıt uzatıyor; sunumun şifresi.'],
       [N, 'Tolga kâğıdı alıp cebine koyuyor, Kaan’ın omzuna vuruyor. Kaan omzunu çekmiyor, ama yüzü taş gibi. Sonra ikisi ters yönlere yürüyor.'],
       [N, 'Kaan seni görüyor. Yanına gelmiyor, yalnızca bir kez başını sallıyor.']],
-      next: 'g4' },
+      next: 'g3k' },
+
+    // Ek sahne (gündelik, komik): köprüde balıkçının oltası. Karşılığı g8b'de, gece evde.
+    g3k: { set: 'sokak', on: [], soru: 'Oltayı tutacak mısın?', lines: [
+      [N, 'Yanındaki yaşlı balıkçı oltasını sana uzatıyor. “Bir dakika tut evladım, köşeden çay alıp geleceğim. Çekerse sakın bırakma, yavaş sar.”'],
+      [N, 'Kaan köprünün ucuna doğru yürüyor, ellerini ceplerine sokmuş, omuzları düşük. Biraz sonra Eminönü’nün kalabalığında kaybolacak.'],
+      [N, 'Olta parmaklarının arasında titriyor. Aşağıda bir vapur düdük çalıyor; yanındaki çocuk “Abla çekiyor, çekiyor!” diye bağırıyor, başka birine.']],
+      ipucu: 'Bir olta, bir de uzaklaşan bir adam. İkisini birden tutamazsın.',
+      choices: [
+        { t: 'Oltayı tut, balıkçıyı bekle', to: 'g4', set: 'g7_olta_tut' },
+        { t: 'Oltayı korkuluğa yasla, özür dile, Kaan’ın arkasından yürü', to: 'g4', set: 'g7_kaan_takip' }] },
 
     g4: { set: 'ofis', on: ['nurten'], adim: 'i7_mezar.nurten', lines: [
       [N, 'Nurten Abla öğle arası örgüsünü bırakıp seni mutfağa çekiyor. Çaydanlığın altını kısıyor ki sesi bastırsın.'],
@@ -123,7 +135,17 @@ export const bolum7 = {
       ['nurten', 'Sen mi halledeceksin evladım? Sen daha deneme süresindesin.', 'nurten_ben'],
       [N, 'Mutfağın kapısında Tolga beliriyor, elinde kupası. Kupayı yıkayıp kurulamaya başlıyor; her şeyi duymuş olabilir, hiçbir şeyi duymamış da olabilir.'],
       ['tolga', 'Çırak, öğlen bana müsait misin? Karaköy’de bir balıkçı var. Ben ısmarlıyorum.']],
-      next: 'g5' },
+      next: 'g5a' },
+
+    // Ek sahne (gündelik, komik): annenin 12.30 telefonu, balıkçı masasında. Karşılığı g7kanit'te, akşam.
+    g5a: { set: 'sokak', on: ['tolga'], soru: 'Telefonu açacak mısın?', lines: [
+      [N, 'Balıkçının kapısından girerken saat on iki otuz. Telefonun çalıyor. Ekranda: Annem. Her gün aynı dakika; bir kere bile şaşmadı.'],
+      ['tolga', 'Aç çırak. Anneler beklemez. Benimki de beklemezdi.'],
+      [N, 'Açarsan annen ilk cümlede KPSS diyecek. Her gün diyor. Tolga’nın kulağı da masada; levreklerin yanında, menüyü okur gibi yapıyor.']],
+      ipucu: 'Annen her gün aynı saatte arar. Bugün de aynı soruyu soracak.',
+      choices: [
+        { t: 'Aç: “Anne, öğle yemeğindeyim. Akşam konuşuruz.”', to: 'g5', set: 'g7_anne_ac' },
+        { t: 'Telefonu sessize al, ters çevir', to: 'g5', set: 'g7_anne_red' }] },
 
     g5: { set: 'sokak', on: ['tolga'], lines: [
       [N, 'Karaköy’de küçük bir balıkçı. Tolga denize bakan masaya oturuyor, iki levrek söylüyor, sana sormadan. Rakı yok, öğle vakti.'],
@@ -148,11 +170,21 @@ export const bolum7 = {
       [N, 'Tolga başını sallıyor. “Düşün” diyor. “Ama çok düşünme. Bir de bana bir şey söyle: final sunumunun son hâli kimde?”', 'k7_tolga_oyna'],
       [N, 'Tolga kartvizite bakıyor, almıyor. Garsona hesabı işaret ediyor.', 'k7_tolga_ret'],
       ['tolga', 'Saygı duyarım. Ben senin yaşında hayır diyemedim. Elif’e de söyleme, kızar bana.', 'k7_tolga_ret'],
-      [N, 'Elif. Tolga yeğenim demedi bu sefer. Kendisi de fark etmedi.'],
-      [N, 'Ofise dönerken Köşe Kahve’nin önünde Arda’yı görüyorsun. Kafenin önündeki tabureye oturmuş, önlüğü dizinde, katlanmış.']],
-      next: 'g6' },
+      [N, 'Elif. Tolga yeğenim demedi bu sefer. Kendisi de fark etmedi.']],
+      next: 'g5e' },
+
+    // Ek sahne (yan karakter): Milano'dan görüntülü arama. Karşılığı g9'da, gece.
+    g5e: { set: 'sokak', on: ['tolga'], soru: 'Elif’le konuşacak mısın?', lines: [
+      [N, 'Hesap gelirken Tolga’nın telefonu çalıyor. Görüntülü arama; ekranda kıvırcık saçlı genç bir kız, arkasında bir atölye penceresi, duvarda yarım kalmış büyük bir tuval.'],
+      ['tolga', 'Elif. Milano’dan. Sergisinin afişini göstermek istiyor. Her afişi önce bana gösterir, sonra matbaaya yollar.'],
+      [N, 'Tolga telefonu bir an sana doğru çeviriyor, sonra duruyor. “Konuşmak ister misin?” diyor. “Ona hep ofisi anlatırım.”']],
+      ipucu: 'Bir kız babasını arıyor. Sen bu aramanın içinde mi olacaksın, dışında mı?',
+      choices: [
+        { t: 'El salla: “Merhaba Elif. Babanın çırağıyım.”', to: 'g6', set: 'g7_elif_konus' },
+        { t: '“Siz konuşun abi.” Kalk, iskeleye kadar yürü', to: 'g6', set: 'g7_elif_yalniz' }] },
 
     g6: { set: 'kafe', on: ['arda'], lines: [
+      [N, 'Ofise dönerken Köşe Kahve’nin önünde Arda’yı görüyorsun. Kafenin önündeki tabureye oturmuş, önlüğü dizinde, katlanmış.'],
       [N, 'Arda’nın yanında bir koli var. İçinde çizim defterleri, kalemler, bir de Fermuar’ın mama kabı.'],
       ['arda', 'Parlak beni attı. Kaynak_K klasörüne giriş kaydım çıkmış. Bir de kafe sahibine haber vermişler, burası da Parlak’ın müşterisiymiş. Kafe de çıkarıyor.', 'delil_kupa'],
       ['arda', 'Parlak’ın işini bıraktım. Kafe sahibi de duymuş, Parlak’ın kahvecisiymiş burası. Ay sonuna kadar buradayım.', '!delil_kupa'],
@@ -169,7 +201,17 @@ export const bolum7 = {
       [N, 'Arda bir an şaşırıyor, sonra kolinin üstündeki tilkinin kulaklarını yukarı çeviriyor. “Yarın akşam” diyor. “Anahtarı kafe sahibinden alırım.”', 'arda_dukkan'],
       [N, 'Arda başını sallıyor. “İyiyim” diyor. “Hep iyiyim. Sorun da bu zaten.”', 'arda_teselli'],
       [N, 'Telefonun titriyor. Defne: “Moda’ya gelebilir misin? Babamın eczanesi. Bir şey göstermem lazım.”']],
-      next: 'g7' },
+      next: 'g6c' },
+
+    // Ek sahne (yan karakter, komik): Fermuar'a bir hafta ev lazım. Karşılığı g8b'de (evde) ya da g9'da (Nurten'in fotoğrafı).
+    g6c: { set: 'kafe', on: ['arda'], soru: 'Fermuar ne olacak?', lines: [
+      [N, 'Kalkarken Fermuar kolinin arkasından başını çıkarıyor, mama kabını ağzında tutuyor. Kulaklarından biri dik, öbürü yatık; Arda’nın çizdiği tilkilere benziyor.'],
+      ['arda', 'Bir şey daha. Ev sahibim köpek istemiyor; kafede de ay sonuna kadar duramaz. Bir hafta. Bir hafta birinin yanında kalsa, ben de bir yer bulana kadar.'],
+      [N, 'Fermuar mama kabını ayağının dibine bırakıyor ve oturuyor. Kuyruğu kaldırıma vuruyor, tık tık. Arda başka tarafa bakıyor; rica etmeyi sevmiyor.']],
+      ipucu: 'Bir köpek, bir hafta, bir de annen. Ya da ofiste köpek seven biri.',
+      choices: [
+        { t: 'Kabı al: “Bizde kalsın. Annemi ben hallederim.”', to: 'g7', set: 'g7_fermuar_ev' },
+        { t: '“Nurten Abla’ya soralım. Bahçeli evi var.”', to: 'g7', set: 'g7_fermuar_nurten' }] },
 
     g7: { set: 'sokak', on: ['defne'], adim: 'i7_mezar.eczane', lines: [
       [N, 'Moda’da, deniz kenarına inen bir yokuşta küçük bir eczane. Vitrinde yeşil bir haç. Defne beyaz önlükle tezgâhın arkasında; baban burada değil, ilaç deposuna gitmiş.'],
@@ -193,11 +235,28 @@ export const bolum7 = {
       [N, 'Kapı bir kez daha açılıyor; Defne’nin babası, elinde ilaç kolisiyle. Gözlüklü, yorgun, kızının kaşlarını taşıyan bir adam. Seni görünce koliyi tezgâha bırakıyor.'],
       [N, '“Ajanstan mı?” diye soruyor. Başını sallıyorsun. “Kızım sizden söz ediyor” diyor. “Bir tek siz kalmış onun tarafında.”', 'k6_defne_kefil'],
       [N, '“Ajanstan mı?” diye soruyor. Başını sallıyorsun. Adam bir şey demiyor; koliyi açıp ilaçları raflara dizmeye başlıyor.', 'k6_defne_sus'],
-      [N, 'Defne babasının arkasından sana bakıyor. Bu bakışta bir rica var: bir şey söyleme.'],
+      [N, 'Defne babasının arkasından sana bakıyor. Bu bakışta bir rica var: bir şey söyleme.']],
+      next: 'g7k' },
+
+    // Ek sahne (yan karakter): Defne'nin babasının kolisi. Karşılığı g9'da, Defne'nin mesajında.
+    g7k: { set: 'sokak', on: ['defne'], soru: 'Koliyi taşıyacak mısın?', lines: [
+      [N, 'Defne’nin babası bir koliyi kucaklıyor, belini tutuyor. “Yokuşun başında Hayriye Hanım” diyor. “Seksen yaşında, beşinci kat. İlaçları her salı ben götürürüm.”'],
+      [N, 'Defne “Baba, belin” diyor. Adam duymamış gibi yapıyor. Koliyi bir dizine dayayıp nefesleniyor.'],
+      ['defne', 'Bize daha kanaryayı konuşmak lazım. Ama… Babam yardım istemez. İstemiyor da zaten.']],
+      ipucu: 'Bir koli, beş kat ve tanımadığın bir adam. Defne’nin babası seni ilk kez görüyor.',
+      choices: [
+        { t: 'Koliyi adamın kucağından al: “Ben çıkarım. Beşinci kat, Hayriye Hanım.”', to: 'g7c', set: 'g7_koli_tasi' },
+        { t: '“Kusura bakmayın, Defne’yle bir işimiz var.” Kenara çekil', to: 'g7c', set: 'g7_koli_hayir' }] },
+
+    g7c: { set: 'sokak', on: ['defne'], lines: [
+      [N, 'Beş kat. Hayriye Hanım kapıda bir şeker uzatıyor, adını soruyor, iki kez tekrarlıyor ki unutmasın. İnince Defne’nin babası tezgâhta sana bir bardak su koymuş, yanına da bir şeker; ilk kez gülümsüyor.', 'g7_koli_tasi'],
+      [N, 'Defne’nin babası koliyi kucaklayıp yokuşa çıkıyor, yavaş yavaş. Defne kapıdan arkasından bakıyor, bir şey demiyor.', 'g7_koli_hayir'],
       [N, 'Akşam eve döndüğünde mutfakta ışık yanıyor. Annen masada, önünde açık bir karton kutu.']],
       next: 'g7kanit' },
 
     g7kanit: { set: 'ev', mood: 'gece', on: ['anne'], lines: [
+      ['anne', 'Öğlen sesin balık kokuyordu. Bir de yanında biri “Benimki de beklemezdi” dedi. Kim o?', 'g7_anne_ac'],
+      ['anne', 'Öğlen telefonu açmadın. On iki otuzda beni ilk kez sessize aldın. Neyse, kızmadım. Biraz kızdım.', 'g7_anne_red'],
       [N, 'Kutunun üstünde babanın el yazısıyla “R. Eski.” yazıyor. İçinde çizimler var; yüzlerce. Annen dolabı temizlerken bulmuş.'],
       ['anne', 'Senin bu reklam işin de bunun gibi mi? Bir kutuda biter mi?'],
       ['anne', 'Bana bu işin senin işin olduğunu göster. Ben anlayayım.']],
@@ -230,6 +289,10 @@ export const bolum7 = {
       [N, 'Kapının arkasından önce hiçbir ses gelmiyor. Sonra babanın sesi, bir kez, alçak: “Kırk bir yıl.” Sonra yine sessizlik.', 'k7_mektup_soyle'],
       [N, 'Annen mektubu zarfına koyup kutunun en dibine yerleştiriyor. “Sağ ol” diyor. Sonra kutuyu dolaba geri kaldırıyor.', 'k7_mektup_sakla'],
       [N, 'Baban mutfağa giriyor, çaydanlığı ocağa koyuyor. Kutunun yerini fark ediyor mu, bilmiyorsun.', 'k7_mektup_sakla'],
+      [N, 'Buzdolabında, köprüdeki balıkçının sana verdiği iki istavrit duruyor. Baban poşeti açıp bakıyor. “Kendin mi tuttun?” diyor. Ağzının kenarı kıpırdıyor; bu evde bu, düpedüz kahkaha demek.', 'g7_olta_tut'],
+      [N, 'Kaan’dan tek satır geliyor: “Köprüde arkamdan yürüdün. Gördüm. Döndüm, sen de döndün. İyi ki.”', 'g7_kaan_takip'],
+      [N, 'Fermuar mutfağın kapısında yatıyor. Annen önce kapıyı kapatmaya kalkıyor, sonra ona bir kâse su koyuyor, sonra bir dilim peynir. “Bir hafta” diyor. “Ama halıya çıkmayacak.” Fermuar halının tam ortasında uyuyor.', 'g7_fermuar_ev'],
+      [N, 'Nurten Abla’dan bir fotoğraf: Fermuar bahçede, örgü yumağının üstünde. Altında: “Ben bir şey demiyorum ama bu köpek benden iyi örüyor.”', 'g7_fermuar_nurten'],
       [N, 'Telefonuna dayından bir mesaj geliyor: “Mülakat belli oldu. Ayın on dokuzu, saat 10.00. Hayati Bey bekliyor.”', 'k2_kpss_basvur'],
       [N, 'Ayın on dokuzu. Yalınkat’ın final sunumunun günü. Sunum saat on birde.', 'k2_kpss_basvur']],
       next: 'g9' },
@@ -239,6 +302,9 @@ export const bolum7 = {
       [N, '“Kaan iki hafta izinde. Yalınkat dosyasını bundan sonra Tolga yönetecek. Kaan sunumun şifresini bu akşam Tolga’ya teslim etti.”'],
       [N, '“Defne pazartesi dönüyor.”', 'k6_defne_sus'],
       [N, 'Arkasından Tolga’dan bir mesaj geliyor, yalnızca sana: “Hayırlı olsun bize çırak. İlk işimiz: final sunumunun son sürümü.”'],
+      [N, 'Gece yarısını geçerken bir mesaj daha, bilmediğin bir numaradan: “Babamın çırağı siz misiniz? Ona iyi bakın. Bana hep yeğenim der, biliyorum. E.”', 'g7_elif_konus'],
+      [N, 'Defne’den bir mesaj: “Babam koliyi taşıyanı sordu. İlk kez benim tarafımdan birini sordu.”', 'g7_koli_tasi'],
+      [N, 'Defne’den bir mesaj: “Babamın beli tuttu. Ama sorun değil, kanaryayı düşün.”', 'g7_koli_hayir'],
       [N, 'Defne’nin reçetesindeki küçük nokta aklından çıkmıyor. Kanarya.']],
       gelecek: 'Gelecek bölümde: dört farklı son kare, dört farklı el. Kavanoz’un yirmi beşinci yılı bir gazinoda kutlanıyor ve terasta biri telefonda “Son sürüm bende” diyor.' }
   }

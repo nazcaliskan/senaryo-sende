@@ -10,6 +10,9 @@ import { N } from '../_ortak.js';
 // Önceki bölümlerden okunanlar: delil_kanarya, k8_gercek_ver, k8_gece_*, k7_tolga_*, k6_kupa_tolga, k7_mektup_*, k1_anne_dogru.
 // Delil: cem_kaydi (yalnızca k9_cem_kayit).
 // Mini oyunlar: g9ara annenin ofis teftişi (ara) · h6 süreli karar.
+// Genişletme (2026-12, yalnızca bayrak, güven değişmez): h1d Defne'nin eczane kararı (g9_defne_kendin / _baba -> h6) ·
+//   h3e babanın kuşları, 7. bölümün mektup kararına göre (g9_baba_imza / _isimsiz -> h6) · h4c Parlak'tan çiçek
+//   (g9_cicek_cop / _nurten -> h5: Cem öğlen olanı biliyor) · h3f yazıcı misafirden basıyor (g9_yazici_bak / _iptal -> h4b).
 
 export const cast = {};
 
@@ -71,7 +74,18 @@ export const bolum9 = {
       [N, 'Selma Hanım gülümsüyor. “Kavanoz iki kişiyle kurulmuştu” diyor. “Nurten’le ben.” Nurten Abla burnunu çekiyor.', 'sunum_birlikte'],
       [N, 'Selma Hanım masasındaki kalemlikten Kaan’ın kırmızı kalemini alıp bir an çeviriyor, sonra geri koyuyor.'],
       [N, 'Telefonun titriyor. Arda: “Dükkânın boyası kurudu. Gelir misin?”']],
-      next: 'h2' },
+      next: 'h1d' },
+
+    // Ek sahne (yan karakter): Defne'nin eczane kararı. Karşılığı h6'da, cumartesi gecesi.
+    h1d: { set: 'ofis', on: ['defne'], soru: 'Defne’ye ne diyeceksin?', lines: [
+      [N, 'Çay ocağında Defne termosunu dolduruyor. Elinde telefon; ekranda babasından bir mesaj: “Pazartesi akşamı eczaneye gel. Konuşalım.”'],
+      ['defne', 'Babam devir kâğıtlarını hazırlatmış. Pazartesi finalden sonra imzalarsam eczane benim. İmzalamazsam başkasına satacak. Otuz yıllık eczane.'],
+      ['defne', 'Kadroyu alırsam eczane gider. Kadroyu sen alırsan… o zaman kolay olur, değil mi? Bir şey seçmek zorunda kalmam.'],
+      [N, 'Defne termosun kapağını sıkıyor, gevşetiyor, yine sıkıyor. Arkadaki çay ocağının kırık kapağı tıkırdıyor; kimse kalkıp kısmıyor.']],
+      ipucu: 'Defne sana bir karar sormuyor. Ama ne dediğin, onun pazartesiye nasıl gireceğini değiştirir.',
+      choices: [
+        { t: '“Pazartesiye benim yüzümden değil, kendi isteğinle gir. Eczaneyi sonra düşün.”', to: 'h2', set: 'g9_defne_kendin' },
+        { t: '“Babanı bu akşam ara. Finali o da bilsin; kâğıtlar bir hafta bekleyebilir.”', to: 'h2', set: 'g9_defne_baba' }] },
 
     h2: { set: 'kafe', on: ['arda'], lines: [
       [N, 'Köşe Kahve’nin arka kapısından geçince eski terzi dükkânına giriyorsun. Camında hâlâ silik bir yazı var: “Dikiş ve Tadilat.”'],
@@ -146,6 +160,36 @@ export const bolum9 = {
       [N, 'Kaan bir süre düşünüyor. “Selma Hanım’a sorarım” diyor. Bu, Kaan’ın evet deme şekli.', 'kaan_masa'],
       [N, 'Kaan defteri çantasına koyuyor, espressosunu bitiriyor. Kalkarken “Pazartesi” diyor, yalnızca.', 'kaan_kapat'],
       [N, 'Kafenin camından Arda’nın dükkânı görünüyor. Turuncu ışık yanıyor. Kaan da bakıyor, bir şey demiyor.']],
+      next: 'h3e' },
+
+    // Ek sahne: babanın kuşları. 7. bölümdeki mektup kararının karşılığı; imza h6'da görünür.
+    h3e: { set: 'ev', mood: 'gece', on: ['baba', 'anne?k7_mektup_soyle'], soru: 'Babana ne diyeceksin?', lines: [
+      [N, 'Çarşamba gecesi eve döndüğünde baban mutfak masasında, gözlüğü burnunun ucunda. Önünde bir kâğıt: ince belli bir bardaktan havalanan üç kuş. Kanatları tek çizgi.'],
+      [N, 'Annen karşısında oturmuş, çay demliyor. Kırk bir yıl sonra ikisi aynı masada, biri çiziyor, biri bakıyor. Annen arada bir kuşlardan birinin kanadını düzeltmesini istiyor.', 'k7_mektup_soyle'],
+      [N, 'Annen uyumuş. Baban lambanın altında yalnız; silgisi bitmiş, kalemin arkasıyla siliyor. Kutu hâlâ dolabın dibinde; mektup hâlâ kutuda.', 'k7_mektup_sakla'],
+      ['baba', 'Sunumunuz için. Kuş istiyormuşsunuz, Defne telefonda söyledi. Beğenmezseniz kullanmayın.'],
+      [N, 'Kâğıdın köşesi boş. Baban kalemi elinde tutuyor; imza atacak mı, atmayacak mı, sana bakıyor. Kırk bir yıldır hiçbir çizimine adını yazmadı.']],
+      ipucu: 'Kırk bir yıl önce bir dergiye imzasız bir çizim gitmişti. Bu sefer ne olacak?',
+      choices: [
+        { t: '“İmzala baba. Adınla.”', to: 'h3f', set: 'g9_baba_imza' },
+        { t: '“Böyle kalsın baba. Kimin çizdiğini ben bilirim.”', to: 'h3f', set: 'g9_baba_isimsiz' }] },
+
+    // Ek sahne (gündelik, komik): yazıcı kendi kendine basıyor. Karşılığı h4b'de, Tolga'nın itirafından sonra.
+    h3f: { set: 'ofis', on: ['nurten'], soru: 'Yazıcıyı ne yapacaksın?', lines: [
+      [N, 'Perşembe öğleden sonra yazıcı kendi kendine çalışmaya başlıyor. Üstünde uyuyan Brif ısınınca kalkıp geriniyor, yere atlıyor.'],
+      [N, 'Ekranda: “Misafir · 14.02 · 12 sayfa.” Dosyanın adı görünmüyor. Ofis boş gibi; Tolga dışarıda, Defne Demlik’te.'],
+      [N, 'İlk sayfa yavaş yavaş çıkıyor. Üstünde ne olduğunu göremiyorsun; kâğıt ters düşüyor. Brif yerden kâğıda bakıyor, kuyruğunu sallıyor.'],
+      [N, 'Final pazartesi. Bu hafta bu yazıcıdan çıkan her sayfa bir soru.']],
+      ipucu: 'Misafir kullanıcısı yine çalışıyor. Ya kimin geleceğini beklersin ya da işi durdurursun.',
+      choices: [
+        { t: 'Yazıcının başında bekle, sayfaları kimin alacağını gör', to: 'h3g', set: 'g9_yazici_bak' },
+        { t: 'İşi iptal et, çıkan sayfayı çekmeceye kilitle', to: 'h3g', set: 'g9_yazici_iptal' }] },
+
+    h3g: { set: 'ofis', on: ['nurten'], lines: [
+      [N, 'On iki sayfa çıkıyor. Nurten Abla örgü şişleriyle geliyor, sayfaları topluyor: hepsi örgü deseni. Bir yelek; ön yüzünde küçük bir kavanoz.', 'g9_yazici_bak'],
+      ['nurten', 'Misafirden bastım evladım. Benim şifrem yirmi altı yıldır aynı. Bin dokuz yüz yedi. Bütün ofis bilir.', 'g9_yazici_bak'],
+      [N, 'Çıkan tek sayfayı çekmeceye kilitliyorsun. Beş dakika sonra Nurten Abla kapıda: “Benim örgü desenimi kim kilitledi?”', 'g9_yazici_iptal'],
+      ['nurten', 'Tamam, anladım. Şifreyi değiştiriyorum. Yirmi altı yıl sonra. Bir kere de ben değiştireyim. Yenisini yalnızca Selma bilecek.', 'g9_yazici_iptal']],
       next: 'h4' },
 
     h4: { set: 'ofis', mood: 'gece', on: ['tolga'], adim: 'i9_dip.tolga', lines: [
@@ -172,12 +216,28 @@ export const bolum9 = {
       [N, 'Selma Hanım’ı arıyorsun. Gece yarısı ofise geliyor; terlikleri yok, ayakkabıyla. Tolga’yla odasına giriyorlar. Sen kapının önünde bekliyorsun.', 'k9_tolga_selma'],
       [N, 'İki saat sonra kapı açılıyor. Selma Hanım sana bakmadan “Pazartesi” diyor. Tolga arkasından çıkıyor; ağlamış.', 'k9_tolga_selma'],
       [N, 'Tolga gülüyor, rahatlamış. “Sen benim gibisin” diyor. Bunu ikinci kez söylüyor. Bu sefer kulağına iltifat gibi gelmiyor.', 'k9_tolga_birlikte'],
-      [N, 'Cuma akşamı Köşe Kahve’de bir masa ayrılmış. Seni bekleyen adamı tanıyorsun; Kaan’la fotoğrafından.']],
-      next: 'h5' },
+      [N, 'Bin dokuz yüz yedi. Bütün ofisin bildiği şifre. Beşinci kopyanın nasıl basıldığı artık bir soru değil.', 'g9_yazici_bak'],
+      [N, 'Nurten Abla’nın şifreyi değiştirdiğini söyleyince Tolga bir an susmuştu. Sonra “Geç bile kaldı” demişti.', 'g9_yazici_iptal'],
+      [N, 'Ofisten çıkarken merdivenin başında duruyorsun. Seksen altı basamak bu gece hiç bu kadar uzun gelmemişti.']],
+      next: 'h4c' },
+
+    // Ek sahne (komplikasyon, küçük gizem): Parlak'tan çiçek. Cem h5'te ne yapıldığını biliyor: ofisten biri ona anlatıyor.
+    h4c: { set: 'ofis', on: ['nurten', 'defne'], soru: 'Çiçekleri ne yapacaksın?', lines: [
+      [N, 'Cuma sabahı ofise bir kurye geliyor; seksen altı basamağı çıkmış, nefes nefese. Kucağında kocaman bir buket beyaz gül, kartın üstünde senin adın.'],
+      [N, 'Kartın arkasında: “Bu akşam yedide Köşe Kahve. Konuşalım. C.” Bütün ofis kartı okuyor, kimse okumamış gibi yapıyor; Brif bile yazıcının üstünden başını kaldırıyor.'],
+      ['nurten', 'Ben bir şey demiyorum ama bu ofise yirmi altı yılda bir kere çiçek geldi. O da cenazeydi. Çelengi kapıdan sokamadık.'],
+      ['defne', 'Parlak’ın çiçekçisi. Kuzenim Ozan da her ay bir tane alıyor. Kime gönderdiğini hiç söylemez.'],
+      [N, 'Tolga masasından başını kaldırıp güllere bakıyor, sonra sana. Bir şey demiyor; simit poşetini çekmecesine koyuyor.']],
+      ipucu: 'Bir buket gül ve bütün ofisin gözü. Ne yaparsan yap, akşama Cem’in kulağına gidecek.',
+      choices: [
+        { t: 'Kartı yırt, gülleri çöpe at', to: 'h5', set: 'g9_cicek_cop' },
+        { t: 'Gülleri Nurten Abla’nın masasına koy: “Cenaze değil Nurten Abla. Size.”', to: 'h5', set: 'g9_cicek_nurten' }] },
 
     h5: { set: 'kafe', mood: 'gece', on: ['cem'], adim: 'i9_dip.cem', lines: [
       [N, 'Cem Parlak, gri takım elbise, beyaz gömlek, kravatsız. Köşe Kahve’nin en arkasındaki masada. Önünde dokunulmamış bir espresso.'],
       ['cem', 'Otur canım. Seni çok duydum. Tolga’dan, Kaan’dan. Kimse kimseyi bu kadar övmez.'],
+      [N, 'Cem gülümsüyor. “Güllerim çöpe gitmiş, duydum” diyor. Öğlen olanı akşam yedide biliyor. Ofisten biri ona anlatıyor.', 'g9_cicek_cop'],
+      [N, 'Cem gülümsüyor. “Güllerim muhasebeye gitmiş, duydum. Nurten Hanım’a selamlar.” Öğlen olanı akşam yedide biliyor. Ofisten biri ona anlatıyor.', 'g9_cicek_nurten'],
       ['cem', 'Pazartesi Demlik’te bir isim söylenecek. Sen söylemezsen kimse söyleyemez, elinde ne var biliyorum.'],
       ['cem', 'Pazartesi sus. Salı sabahı Parlak’ta kadron hazır. Deneme süresi yok, iki kat maaş. Tolga’nın masasının yanında.'],
       [N, 'Telefonun cebinde. Kayıt düğmesi bir dokunuş uzakta.'],
@@ -237,7 +297,11 @@ export const bolum9 = {
     h6: { set: 'ofis', mood: 'gece', on: ['defne'], lines: [
       [N, 'Cumartesi gecesi. Defne’yle ofiste son karenin son hâlini seçiyorsunuz. Dosyanın adı: Final_Gercek_v10.'],
       ['defne', 'Üç seçenek. Babanın kuşları: bardaktan kuşlar uçuyor, “Bekleyen kuşlarını salar.” Ters kum saati: “Beklediğin zaman senindir.” Bir de boş bardak: “Bir bardak yeter.” Nurten Abla’nın adıyla.'],
-      [N, 'Parlak bir kareyi çaldı ya da aldı. Bu sefer kimse görmeden seçeceksiniz.']],
+      [N, 'Parlak bir kareyi çaldı ya da aldı. Bu sefer kimse görmeden seçeceksiniz.'],
+      [N, 'Kuşların çiziminin köşesinde küçük, titrek bir imza: babanın adı ve bir tarih, 1983. Defne parmağıyla üstünden geçiyor.', 'g9_baba_imza'],
+      [N, 'Kuşların çiziminin köşesi boş. Defne “Kim çizdi?” diye soruyor. “Biri” diyorsun. Defne üstelemiyor.', 'g9_baba_isimsiz'],
+      ['defne', 'Kendi isteğimle buradayım. Eczaneyi pazartesi akşamı düşüneceğim. Bunu sana borçluyum.', 'g9_defne_kendin'],
+      ['defne', 'Babamı aradım. “Kâğıtlar bekler, sen git sunumunu yap” dedi. Hiç böyle konuşmamıştı. Sonunda bir de “Kızım” dedi.', 'g9_defne_baba']],
       sure: 12,
       ipucu: 'Son kare, sunumun son cümlesi. Kimin cümlesi olacağını seç.',
       choices: [
