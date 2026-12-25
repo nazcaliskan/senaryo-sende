@@ -31,7 +31,7 @@ export const bolum1 = {
       [N, 'Gündüzleri serbest metin yazarısın. Bu hafta bir yoğurt markasına “sabahın en beyaz hâli” cümlesini sattın.'],
       [N, 'Geceleri ise kimsenin bilmediği bir hesabın var: dört yüz bin takipçili @KiraciGunlugu. Ev sahiplerini, ustaları, aidat toplantılarını tiye alıyorsun. Annen bile bilmiyor.'],
       [N, 'Ekranda gönderilmeyi bekleyen bir cümle duruyor: “Kombim öldü, ev sahibim Antalya’da güneşleniyor. Beni beş bin yıl sonra Ötzi gibi buzun içinde bulursanız müzeye koyun.”'],
-      [N, 'Komik olduğunu biliyorsun. Ama ev sahibin Nadir Bey de seni takip ediyor olabilir; kim olduğunu kimse bilmiyor, o da bilmiyor.']],
+      [N, 'Komik olduğunu biliyorsun. Ama ev sahibin Nadir Bey de seni takip ediyor olabilir; hesabın kimin olduğunu kimse bilmiyor, o da bilmiyor.']],
       ipucu: 'Bu cümleyi okuyanlardan biri, yakında kapında olacak.',
       choices: [
         { t: 'Gönder. Bu gece dört yüz bin kişi seninle birlikte üşüsün.', to: 'a0b', set: 'k1_tweet_at', guven: { hesap: +1 },
@@ -41,7 +41,7 @@ export const bolum1 = {
 
     a0b: { set: 'ev', mood: 'gece', lines: [
       [N, 'Tweet gidiyor. Beş dakika içinde bin beğeni geliyor; biri “Ötzi kardeşim dayan” yazmış, biri kendi kombisinin de E04 verdiğini söylüyor. Battaniyenin altında gülüyorsun ama ısınmıyorsun.', 'k1_tweet_at'],
-      [N, 'Cümleyi siliyorsun. Hesap sessiz kalıyor, bildirimler susuyor. Biraz yalnız hissediyorsun ama üşümek tweet’lik bir şey değil bu gece.', 'k1_tweet_sil'],
+      [N, 'Cümleyi siliyorsun. Hesap sessiz kalıyor, bildirimler susuyor. Kendini biraz yalnız hissediyorsun ama bu gece üşümeyi bile yazmak istemiyorsun.', 'k1_tweet_sil'],
       [N, 'Tam o sırada tavandan bir damla düşüyor, yatağın hemen yanındaki parkeye. Sonra bir tane daha.'],
       [N, 'Telefonun fenerini yukarı tutuyorsun. Tavanın köşesinde kahverengi bir leke büyüyor ve ortasından su sızıyor. Üst kattan, dört numaradan geliyor.'],
       [N, 'Dört numaraya altı ay önce biri taşındı. Yüzünü hiç görmedin ama sesini her gece duyuyorsun: bir çello, hep aynı parça, hep aynı notada kesiliyor.'],
@@ -50,7 +50,7 @@ export const bolum1 = {
 
     a1: { set: 'apartman', mood: 'gece', on: ['arda'], lines: [
       [N, 'Çello tam o notada susuyor. Kapıyı otuzlarının başında, saçı dağınık, iki ayağında iki ayrı renk çorap olan bir adam açıyor. Elinde hâlâ yayı var.'],
-      ['arda', 'Çok mu yüksek çaldım? Kusura bakmayın. Bu apartmanda kimse kimseye bir şey söylemiyor, ben de söylenmediğini sanıyorum.'],
+      ['arda', 'Çok mu yüksek çaldım? Kusura bakmayın. Bu apartmanda kimse kimseye bir şey demiyor, ben de kimseyi rahatsız etmiyorum sanıyordum.'],
       [N, 'Tavanını, lekeyi, damlayan suyu anlatıyorsun. Adamın yüzü önce boş kalıyor, sonra gözleri büyüyor ve içeri koşuyor. Arkasından giriyorsun.'],
       [N, 'Daire seninkinin aynısı, yalnızca her yer nota ve kitap dolu. Salonun köşesindeki peteğin vanasından ince bir su fışkırıyor; altına konan tencere çoktan taşmış.'],
       ['arda', 'Kombi durunca peteğin havasını almak istedim, bir videoda gördüm. Vana elimde kaldı. Sonra ne yapacağımı bilemedim, çalmaya devam ettim.'],
@@ -78,11 +78,11 @@ export const bolum1 = {
     g1arda: { set: 'apartman', mood: 'gece', on: ['arda'], lines: [
       ['arda', 'Hocam ölmeden önce bu parçanın sonunu bana vermedi. “Bir gün birine çalarsın, o zaman bitirirsin” dedi.'],
       ['arda', 'Ben de kimseye çalmadım. On iki yıl oldu.'],
-      [N, 'Merdivenin otomatik ışığı sönüyor. Karanlıkta ikiniz de kıpırdamıyorsunuz. Arda’nın gülmeye çalıştığını sesinden anlıyorsun.'],
-      ['arda', 'Dört yıldır bu apartmanda kimse o düğmeye basmıyor. Ben de karanlıkta oturmaya alıştım.'],
+      [N, 'Merdivenin otomatik ışığı bir tık sesiyle sönüyor. Karanlıkta ikiniz de kıpırdamıyorsunuz. Arda’nın gülmeye çalıştığını sesinden anlıyorsun.'],
+      ['arda', 'Taşındığımdan beri bu apartmanda kimse o düğmeye basmıyor. Ben de karanlıkta oturmaya alıştım.'],
       [N, 'Elini duvarda gezdirip düğmeyi buluyorsun. Işık yanınca Arda gözlerini kısıyor, sonra sana bakıyor. Çorabından hâlâ su damlıyor.'],
       ['arda', 'Yarın sana bir çay borçluyum. Tavanın borcunu da sonra konuşuruz.'],
-      [N, 'Kendi kapına inerken telefonun titriyor. Saat üç buçuk ve ekranda Selin’in adı var.']],
+      [N, 'Kendi kapına inerken cebinde telefonun titriyor. Saat üç buçuk ve ekranda Selin’in adı var.']],
       next: 'g1selin' },
 
     g1selin: { set: 'ev', mood: 'gece', lines: [
@@ -113,7 +113,7 @@ export const bolum1 = {
       ['bulent', 'Bu tesadüf değil. Doğalgaz şirketi basıncı düşürüyor, sayaçları değiştirmek için. Haberlerde söylemezler.'],
       ['bulent', 'Kimse usta çağırmasın. Ben sabah şirketi arayıp dilekçe vereceğim.'],
       [N, 'Bülent Abi elli beş yaşında, emekli bir trafik polisi. Asansör bozulsa da kedisi kaybolsa da arkasında doğalgaz şirketini görür.'],
-      [N, 'Grupta on iki daire var ama kimse cevap yazmıyor. Seninki de E04, Arda’nınki de bozuk, Bülent Abi’ninki de. Belki gerçekten bir şey vardır, belki de yalnızca eksi yedi derecedir.']],
+      [N, 'Grupta on iki daire var, mesajlar okunuyor ama kimse cevap yazmıyor. Seninki de E04, Arda’nınki de bozuk, Bülent Abi’ninki de. Belki gerçekten bir şey vardır, belki de yalnızca eksi yedi derecedir.']],
       ipucu: 'Bu grubu herkes okuyor ama kimse yazmıyor. İlk yazan sen olabilirsin.',
       choices: [
         { t: 'Yaz: “Benimki de E04. Sabah birlikte usta çağıralım mı?”', to: 'a2b', set: 'grup_yaz', guven: { arda: +1 } },
@@ -229,7 +229,7 @@ export const bolum1 = {
       [N, 'Akşama doğru telefon çalıyor. Arayan Selin.'],
       ['selin', 'Oturuyor musun? Sabah dediğim teklif. Marka IsıPlus, yetkili servis zinciri. Tek bir paylaşım için iki yüz bin lira.'],
       ['selin', 'Metni bile hazırlamışlar, senin tarzında: “Merdiven altı ustaya kombini emanet edersen, kombin de seni emanet eder.” Altına bir link, o kadar.'],
-      [N, 'Merdiven altı usta. Bu sabah kombini zımparayla, sabırla tamir eden kadın, minibüsünde “Kızı Ceren” yazan usta.']],
+      [N, 'Merdiven altı usta. Bu sabah kombini zımparayla, sabırla tamir eden kadını düşünüyorsun; minibüsünde “Kızı Ceren” yazan ustayı.']],
       ipucu: 'Selin cevabı yarın da bekleyebilir. Ama ilk tepkini unutmaz.',
       choices: [
         { t: '“Selin, bu metin bugün evime gelen ustaya laf atıyor.”', to: 'a7c', set: 'selin_ilk_itiraz', guven: { selin: -1, ceren: +1 } },
@@ -240,7 +240,7 @@ export const bolum1 = {
       [N, 'Selin “Peki” diyor. “Ama böyle teklif her gün gelmez, bunu da bil.” Telefonu kapatıyorsun.', 'selin_ilk_itiraz'],
       [N, 'Selin sevinçle “Yarın akşam Beyoğlu’nda, ben ısmarlıyorum” diyor. Arkada ajansın gürültüsü var.', 'selin_ilk_merak'],
       [N, 'Selin “Tamam ama çok bekletme” deyip kapatıyor.', 'selin_ilk_erte'],
-      [N, 'Telefonu bırakır bırakmaz kapı çalıyor. Arda bir elinde iki bardak çay, öbüründe katlanmış bir havluyla kapıda duruyor. Bu sefer çorapları aynı renk.'],
+      [N, 'Telefonu bırakır bırakmaz kapı çalıyor. Arda bir elinde iki bardak çay, öbüründe katlanmış bir havluyla kapıda duruyor. Bu sefer çorapları aynı renk, ikisi de lacivert.'],
       ['arda', 'Söz vermiştim. Bir de havlunu getirdim, dün gece bende kalmış. Yıkadım ama tam kurumadı.'],
       [N, 'Çayları alırken gözü koridordaki lekeye kayıyor. Leke sabahtan beri biraz daha büyümüş, kenarları sararmış.'],
       ['arda', 'Bunu ben yaptım, değil mi? Ev sahibin kızacak.'],

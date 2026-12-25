@@ -89,7 +89,7 @@ export const bolum7 = {
     g1: { set: 'ev', on: ['ceren', 'yigit'], soru: 'Bu defterle ne yapılacak?', lines: [
       [N, '2009’da sayfalar değişiyor. İlk kez kırmızı kalem: “IsıPlus. Kaan. Sıraselviler 42, Hatice Hanım. Kombi sağlam. ‘Anakart bitti’ dediler. Değiştirtmedim. Kaan bana baktı, ben ona baktım.”'],
       [N, 'Sonraki sayfalar kırmızı, kırmızı, kırmızı. 2010, 2012, 2015, 2019. Yirmi üç adres ve her birinin yanında aynı not: “Sağlamdı. Sattılar.”'],
-      [N, 'Sonra 2008’den kalma tek bir mavi sayfa: “Kaan gitti. Yetkili servise. Üç yıl yanımda çıraklık yaptı, elleri iyiydi. Kalbi... bilmiyorum. Bir gün gelip ‘Usta, yanlış yaptım’ diyecek. Bekliyorum.”'],
+      [N, 'Araya sıkışmış, 2008’den kalma tek bir mavi sayfa var: “Kaan gitti. Yetkili servise. Üç yıl yanımda çıraklık yaptı, elleri iyiydi. Kalbi... bilmiyorum. Bir gün gelip ‘Usta, yanlış yaptım’ diyecek. Bekliyorum.”'],
       [N, 'Sayfanın arasından eski, renkli bir fotoğraf düşüyor: bu dükkânın önünde genç, bıyıklı bir Kemal Usta ve yanında tulumlu, sırık gibi bir çırak. Çırağın göğsündeki etikette kurşun kalemle “K.T.” yazıyor.'],
       ['ceren', 'K.T. Bülent Abi’nin kombisindeki etiketin parafı. Kaan Tunç.'],
       [N, 'Ceren fotoğrafı defterin arasına geri koyup kapatıyor. İki eliyle kapağın üstüne bastırıyor; bir şeyi içeride tutmak ister gibi.']],
@@ -178,15 +178,15 @@ export const bolum7 = {
         { t: '“Bunu bana değil, ustana sor.”', to: 'g7ara', set: 'yigit_usta_sor', guven: { ceren: +1 } }] },
 
     g7ara: { set: 'ev', on: [], lines: [
-      [N, 'Hatice Teyze koltuğundan kalkamıyor, eliyle salonu gösteriyor: “Şurada bir yerde. Ya da şurada.” Ceren mendille yüzünü siliyor, Yiğit çayları topluyor.']],
-      ipucu: 'Yaşlı insanlar değerli şeyleri güneş görmeyen yere koyar. Kâğıtları da saksının altına.',
-      oyun: { tur: 'ara', soru: 'Hatice Teyze’nin salonunda albümü bul.', gerek: 2, hak: 3, noktalar: [
-        { yer: 'perde', ad: 'Perde', t: 'Perdenin arkasındaki rafta kadife kaplı, kalın bir albüm duruyor. Tozunu üfleyince bir anda bütün oda naftalin kokuyor.' },
+      [N, 'Hatice Teyze koltuğundan kalkamıyor, eliyle mutfağı gösteriyor: “Mutfakta bir yerde. Ya da şurada.” Ceren mendille yüzünü siliyor, Yiğit çayları topluyor.']],
+      ipucu: 'Yaşlı insanlar değerli şeyleri kavanozların arkasına saklar. Kâğıtları da saksının altına.',
+      oyun: { tur: 'ara', soru: 'Hatice Teyze’nin mutfağında albümü bul.', gerek: 2, hak: 3, noktalar: [
+        { yer: 'perde', ad: 'Tuğla duvar', t: 'Tuğla duvarın önündeki kavanozların arkasında kadife kaplı, kalın bir albüm duruyor. Tozunu üfleyince bir anda bütün mutfak naftalin kokuyor.' },
         { yer: 'saksi', ad: 'Saksı', t: 'Saksının altına sıkıştırılmış, sararmış bir kâğıt: “Kombi garanti belgesi · 1998 · Usta Kemal Isı · Garanti: ömür boyu.” El yazısıyla.' },
-        { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının köşesinde bir çift kırk iki numara terlik var, rahmetli kocasının. Kapıya dönük duruyor.' },
-        { yer: 'gunes', ad: 'Pencere', bos: true, t: 'Pencereden Sıraselviler görünüyor. Karşı balkonda biri çamaşır asıyor, ocakta.' },
-        { yer: 'balkon_kapi', ad: 'Balkon kapısı', bos: true, t: 'Balkon kapısının kolu bir iple bağlanmış. Hatice Teyze “Rüzgâr açıyor” diyor.' }],
-        sonucMetni: { tamam: 'Albüm kucağında, garanti belgesi elinde. Hatice Teyze “İkisini de buldun” diyor.', eksik: 'Bulamıyorsun. Hatice Teyze sonunda kendisi hatırlıyor: “Perdenin arkası.”' } },
+        { yer: 'hali', ad: 'Mutfak adası', bos: true, t: 'Adanın dibinde bir çift kırk iki numara terlik var, rahmetli kocasının. Kapıya dönük duruyor.' },
+        { yer: 'gunes', ad: 'Ocaktaki tencere', bos: true, t: 'Ocakta bir tencere ıhlamur kaynıyor. Hatice Teyze “Kemal’e de koyardım” diyor.' },
+        { yer: 'balkon_kapi', ad: 'Davlumbaz', bos: true, t: 'Davlumbazın kenarına bir ip bağlanmış, ucunda bir anahtar sallanıyor. Hatice Teyze “Yedek, unutmayayım diye” diyor.' }],
+        sonucMetni: { tamam: 'Albüm kucağında, garanti belgesi elinde. Hatice Teyze “İkisini de buldun” diyor.', eksik: 'Bulamıyorsun. Hatice Teyze sonunda kendisi hatırlıyor: “Kavanozların arkası.”' } },
       choices: [
         { t: 'Albümü ve eski garanti belgesini buldun.', to: 'g2h', sonuc: 'tamam', set: 'g7_garanti', adim: 'k7_defter.album', guven: { ceren: +1 } },
         { t: 'Albümü Hatice Teyze hatırladı.', to: 'g2h', set: 'g7_album_teyze' }] },
@@ -212,9 +212,9 @@ export const bolum7 = {
         { t: 'Kâğıdı al: “Saklayalım. Bir gün lazım olur.”', to: 'g2e', set: 'g7_cayma_sakla' }] },
 
     g2e: { set: 'kafe', on: ['ceren'], lines: [
-      [N, 'Hatice Teyze’nin telefonundan müşteri hizmetlerini aradın; on dört gün dolmadan iptal edildi. Teyze telefonu kapatırken karşı tarafa “Pişt” dedi.', 'g7_cayma_ara'],
+      [N, 'Kahveye gelmeden önce Hatice Teyze’nin telefonundan müşteri hizmetlerini aradın; on dört gün dolmadığı için sözleşme iptal edildi. Teyze telefonu kapatırken karşı tarafa “Pişt” dedi.', 'g7_cayma_ara'],
       [N, 'Hatice Teyze’nin imzaladığı kâğıt cebinde, katlı. On dört günün dokuzu geçti. Ceren’e hâlâ söylemedin.', 'g7_cayma_sakla'],
-      [N, 'Köşedeki kahveci. Kar gününün salepçisi, aynı masa. Bugün ortada salep yok, iki çay var.'],
+      [N, 'Cihangir’deki köşe kahvecisinde, kar günü salep içtiğiniz masadasınız. Bugün ortada salep yok, iki çay var.'],
       [N, 'Yiğit minibüsü almaya gitti; Ceren’le yalnızsınız. Ceren çayına şeker atıyor, bir, iki. Babasının usulü.'],
       ['ceren', 'Neden? Onu soracağım. Neden o videoyu paylaştın? Bir kadın bağırıyor diye mi, usta kadın diye mi?', 'ceren_bilir'],
       ['ceren', 'O hesabı bulacağım. KiraciGunlugu. Babamın defterini açtım ya, artık korkmuyorum. Bana yardım eder misin?', '!ceren_bilir'],

@@ -41,7 +41,7 @@ export const bolum3 = {
       [N, 'Videoyu açıyorsun. Ceren bir mutfakta, telefonda bağırıyor: “Parça yok diyorum, yok! Babam olsa bulurdu ama babam yok!”'],
       [N, 'Bu videoyu iki gece önce de açmıştın. O zaman yalnızca bir yorum okudun, bu gece Yiğit’in mesajını okuyorsun.', 'k1_video_bul'],
       [N, 'Videonun üç milyon izlenmesi, on iki bin paylaşımı var. Silsen bile on iki bin kişide duruyor. Ama burada, senin hesabında durmayabilir.'],
-      [N, 'Yiğit cevap bekliyor. Kime yazdığını bilmiyor; bugün ustasının kombi tamir ettiği evin sahibine yazdığını bilmiyor.']],
+      [N, 'Yiğit cevap bekliyor; bugün ustasıyla birlikte kombisini tamir ettiği kiracıya yazdığından habersiz.']],
       ipucu: 'Bir çırak cesaretini toplayıp yazdı. Cevabını o da, ustası da bir gün öğrenecek.',
       choices: [
         { t: 'Videoyu sil ve yaz: “Haklısın. Sildim. Ustandan benim yerime özür dile.”', to: 'c0b', set: 'k3_dm_ozur', guven: { yigit: +2, hesap: -1 },
@@ -127,7 +127,7 @@ export const bolum3 = {
       [N, 'Ceren gülümsüyor, ilk kez. Sonra işine dönüyor ve gülümseme kombinin içinde kayboluyor.', 'is_reklam'],
       [N, 'Ceren bir süre sana bakıyor. “Kimseye söylemedim ama bana söylediniz” diyor. “Babam da hiç söylemediği bir şey yazardı. Defterine.”', 'is_roman'],
       ['ceren', 'Bu arada, Rüstem Amca az önce aradı. Babamın hortum borcunu biri kapatmış. Siz miydiniz? Öyle bakmayın, belli.', 'g3_borc_ode'],
-      ['ceren', 'Yiğit söyledi, Rüstem Amca’ya babamdan yüz yirmi lira kalmış. İki yıldır söylememiş. Akşam uğrayıp ödeyeceğim.', 'g3_borc_ceren'],
+      ['ceren', 'Yiğit söyledi, Rüstem Amca’ya babamdan yüz yirmi lira kalmış. Aylardır söylememiş. Akşam uğrayıp ödeyeceğim.', 'g3_borc_ceren'],
       [N, 'Ceren tulumunun iç cebinden lastik bantla sarılmış, kapağı yağ lekeli küçük bir defter çıkarıyor.']],
       next: 'g3ceren' },
 

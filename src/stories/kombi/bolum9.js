@@ -50,7 +50,7 @@ export const bolum9 = {
         { t: '“Anne, heyet bu, düğün değil.”', to: 'i0p', set: 'g9_kravat_yok' }] },
 
     i0p: { set: 'sokak', mood: 'safak', on: ['arda'], lines: [
-      [N, 'Saat dokuz buçukta İstiklal daha uyanıyor. Kepenkler yarıya kadar açık, bir çaycı tepsisiyle kalabalığın arasından kayıyor.'],
+      [N, 'Saat dokuz buçukta İstiklal yeni uyanıyor. Kepenkler yarıya kadar açık, bir çaycı tepsisiyle kalabalığın arasından kayıyor.'],
       [N, 'Arda yanında yürüyor. Bugün provası varmış ama “Bir saat geç kalırım” demiş; ellerini montunun cebine sokmuş, soğuktan değil.'],
       ['arda', 'Sen konuşurken ben dışarıda içimden çalacağım. Sonu olan o parçayı. Bir işe yarar mı bilmiyorum.'],
       [N, 'Telefonuna Selin’den bir mesaj düşüyor: “Bugün ne olursa olsun, ben buradayım. Arka sırada değil, kapının önünde.”', '!k6_selin_kopar'],
@@ -65,7 +65,7 @@ export const bolum9 = {
       [N, 'Arda elini bir süre bırakmıyor, sonra cebine koyup kapının yanındaki duvara yaslanıyor. Merdivenleri çıkarken arkandan bir ıslık duyuyorsun; o parça.', 'arda_kapi_el'],
       [N, 'Arda başını sallayıp kalabalığa karışıyor. Merdivenleri çıkarken bir kez dönüp bakıyorsun; gitmiş.', 'arda_kapi_git'],
       [N, 'Beyoğlu’nda eski bir hanın üçüncü katı. Tüketici hakem heyeti bir koridorun sonunda, kapısında solmuş bir tabela var.'],
-      [N, 'Koridorda Ceren’i görüyorsun. İlk kez tulumsuz: lacivert bir pantolon, babasının beyaz gömleği. Gömlek ona büyük, kollarını iki kez kıvırmış.'],
+      [N, 'Koridorda Ceren’i görüyorsun. Dün akşamki gibi tulumsuz: lacivert bir pantolon, babasının beyaz gömleği. Gömlek ona büyük, kollarını iki kez kıvırmış.'],
       [N, 'Gömleğin yakasının altında ütüden kalma ince bir yanık izi var. Ceren seni görünce başını çeviriyor ama yerinden kalkmıyor.', 'ceren_haberden'],
       [N, 'Ceren seni görünce başını sallıyor. Kısa, ama sallıyor.', '!ceren_haberden'],
       [N, 'Boynunda Bülent Abi’den ödünç aldığın, üstünde küçük trafik levhaları olan bir kravat var. Ceren bir an kravata bakıyor; dudağının kenarı kıpırdıyor.', 'g9_kravat_tak'],
@@ -182,7 +182,7 @@ export const bolum9 = {
     i2g: { set: 'resmi_daire', on: ['kaan', 'ceren'], lines: [
       [N, 'Odada bir şey değişiyor. Kaan Bey’in avukatları birbirine bakıyor. Başkan dosyayı kapatmadan önce Ceren’e dönüyor: “Söylemek istediğiniz bir şey var mı?”'],
       [N, 'Ceren defterin arasından bir fotoğraf çıkarıyor: dükkânın önünde genç bir Kemal Usta ve yanında yirmilerinde, sırık gibi bir çırak. Fotoğrafı masaya, Kaan Bey’in önüne bırakıyor.'],
-      ['ceren', 'Babamın son sayfası. Ölmeden bir ay önce, kırmızı kalemle: “Kaan’a: Hâlâ bekliyorum.” Ne beklediğini biliyor musunuz?'],
+      ['ceren', 'Babamın son sayfası. Ölmeden bir hafta önce, kırmızı kalemle: “Kaan’a: Hâlâ bekliyorum.” Ne beklediğini biliyor musunuz?'],
       [N, 'Kaan Bey fotoğrafa uzun uzun bakıyor. Avukatı koluna dokunuyor, Kaan Bey kolunu çekiyor.'],
       ['kaan', 'Üç yıl o dükkânda çıraklık yaptım. İlk maaşımı o verdi. Sonra yetkili servis üç katı maaş dedi, gittim. Usta bana hiçbir şey demedi.'],
       ['kaan', 'On beş yıl kızsın diye bekledim. Hiç bağırmadı. Ben de her yıl biraz daha çok sattım.'],
@@ -241,7 +241,7 @@ export const bolum9 = {
       next: 'i3' },
 
     i3: { set: 'apartman', on: ['nadir', 'bulent'], lines: [
-      [N, 'Akşam apartmana döndüğünde merdivenin başında yetmişlerinde, güneş yanığı, beyaz bıyıklı bir adam duruyor. Ocakta hasır şapka takmış, yanında bir bavul var.'],
+      [N, 'Akşam apartmana döndüğünde merdivenin başında yetmişlerinde, güneş yanığı, beyaz bıyıklı bir adam duruyor. Kışın ortasında başında hasır bir şapka var, yanında bir bavul.'],
       [N, 'Nadir Bey. Ev sahibin. Bülent Abi yanında, ellerini ovuşturuyor: “Nadir Bey geldi! Antalya’dan! Uçakla!”'],
       ['nadir', 'Dört yüz bin dediğin buymuş demek. Haberlerde adın geçti. Ben de gazeteci sanmıştım seni.', 'k2_nadir_tehdit'],
       ['nadir', 'Bana madde madde yazmıştın ya. Avukat oğlumun kızı o mesajı hâlâ saklıyor, “bu kiracı haklı” diye.', 'k2_nadir_kanun'],
@@ -288,7 +288,7 @@ export const bolum9 = {
       [N, 'Kendi kapına girerken telefonuna bakıyorsun. Ceren’den bir şey yok. Yiğit’ten de.', 'heyet_kapida'],
       [N, 'Salondan Nadir Bey’in horultusu geliyor. Uykusunda bir şey mırıldanıyor: “Yirmi derece.” Kombi ona cevap verir gibi tıkırdıyor.', 'g9_nadir_kanepe'],
       [N, 'Tavandan değil, bir üst kattan iki yaşlı adamın gülüşü geliyor. Bülent Abi ile Nadir Bey hâlâ uyumamış, hâlâ tartışıyor.', 'g9_nadir_bulent'],
-      [N, 'Kombi tıkırdıyor. Bir ay sonra bahar gelecek. Bu kışın nasıl biteceği yarın sabaha kalmış.']],
+      [N, 'Kombi tıkırdıyor. Bahar kapıda. Bu kışın nasıl biteceği yarın sabaha kalmış.']],
       gelecek: 'Kışın son sabahı. Bir dükkânda bir defterin son satırı okunuyor, kapıda bir kuyruk var ve senin kararların bu hikâyenin hangi sonla biteceğini belirliyor.' }
   }
 };

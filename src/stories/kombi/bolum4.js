@@ -63,15 +63,15 @@ export const bolum4 = {
       next: 'g4ara' },
 
     g4ara: { set: 'apartman', mood: 'gece', lines: [
-      [N, 'Telefonunun fenerini yere doğru tutuyorsun. Merdivenden pijamalı komşular inerken bir de pencere bulman lazım; kokunun çıkacak bir yeri olmalı.']],
-      ipucu: 'Vana borunun üstündedir, boru da hep sıcak bir şeyin arkasından geçer.',
+      [N, 'Telefonunun fenerini yere doğru tutuyorsun. Girişin kullanılmayan eski şöminesi, alçı süslemeler, post halı; hepsi karanlıkta bir anda tanınmaz oluyor. Bir de pencere bulman lazım, kokunun çıkacak bir yeri olmalı.']],
+      ipucu: 'Vana borunun üstündedir. Bu eski binada borular hep eski ocakların yanından iner.',
       oyun: { tur: 'ara', soru: 'Işığa dokunmadan ana vanayı ve bir pencere bul.', gerek: 2, hak: 2, noktalar: [
-        { yer: 'kalorifer', ad: 'Kalorifer', t: 'Kaloriferin arkasındaki boruda sarı bir kol var. Çeyrek tur çeviriyorsun, kol boruya dik duruyor: kapalı.' },
-        { yer: 'pencere', ad: 'Pencere', t: 'Pencereyi sonuna kadar açıyorsun. Kar içeri doluyor, koku dışarı çıkmaya başlıyor.' },
-        { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Işık zincirine elini uzatıp son anda çekiyorsun. Gaz varken ışık yakılmaz.' },
-        { yer: 'vazo', ad: 'Pervazdaki vazo', bos: true, t: 'Vazoda yapay bir çiçek var. Bu gece kokusuz bir şey insana iyi geliyor.' },
-        { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının üstünde biri tek terliğini bırakmış.' },
-        { yer: 'telefon', ad: 'Yerdeki telefon', bos: true, t: 'Yerde biri telefonunu düşürmüş, ekranda “Anne arıyor” yazıyor. Merdivenden biri bağırıyor: “Telefonum!”' }],
+        { yer: 'kalorifer', ad: 'Şömine', t: 'Şöminenin yanından inen gaz borusunda sarı bir kol var. Çeyrek tur çeviriyorsun, kol boruya dik duruyor: kapalı.' },
+        { yer: 'pencere', ad: 'Duvar pervazı', t: 'Pervazın üstündeki dar pencereyi sonuna kadar açıyorsun. Kar içeri doluyor, koku dışarı çıkmaya başlıyor.' },
+        { yer: 'isik', ad: 'Duvar süslemesi', bos: true, t: 'Alçı süslemenin altında lambanın düğmesi var. Elini uzatıp son anda çekiyorsun; gaz varken ışık yakılmaz.' },
+        { yer: 'vazo', ad: 'Aslan kabartması', bos: true, t: 'Duvardaki alçı aslanın burnu kırık. Fener ışığında ürkütücü görünüyor ama bu gece işine yaramaz.' },
+        { yer: 'hali', ad: 'Post halı', bos: true, t: 'Post halının üstünde biri tek terliğini bırakmış.' },
+        { yer: 'telefon', ad: 'Şömine rafı', bos: true, t: 'Şömine rafında biri telefonunu unutmuş, ekranda “Anne arıyor” yazıyor. Merdivenden biri bağırıyor: “Telefonum!”' }],
         sonucMetni: { tamam: 'Vana kapalı, pencere açık. Koku hâlâ var ama artık bir yöne gidiyor.', eksik: 'Fenerin titriyor. Vanayı bulamadan dışarı çıkıyorsun.' } },
       choices: [
         { t: 'Ana vanayı kapattın, pencereyi açtın.', to: 'g4ara_iyi', sonuc: 'tamam', set: 'g4_vana', adim: 'k4_gaz.vana', guven: { arda: +1 } },
@@ -101,8 +101,8 @@ export const bolum4 = {
       [N, 'Sokakta on iki dairenin sakinleri karın içinde bekliyor. İki numaradaki teyze dişsiz ağzıyla “Dişlerim yukarıda kaldı” diye söyleniyor.'],
       [N, 'Yokuşun dibinden bir motor sesi yükseliyor. Beyaz minibüs karın içinde kayarak, savrularak tırmanıyor ve kaldırımın kenarında yan yatmaya yakın duruyor. Ceren inip alet çantasını alıyor.', 'k4_ara_ceren'],
       [N, 'Yirmi dakika sonra yokuşun dibinden bir motor sesi yükseliyor. Beyaz minibüs karın içinde kayarak tırmanıyor; Ceren inip alet çantasını alıyor. Yolda iki kez saplanmış, tulumunun dizleri kar içinde.', 'k4_ara_187'],
-      [N, 'Ceren kimseye bir şey sormadan bina girişine yürüyor. Kaloriferin arkasındaki sarı kola bakıp başını sallıyor: “Doğru yön.”', 'g4_vana'],
-      [N, 'Ceren kimseye bir şey sormadan bina girişine yürüyor, karanlıkta kaloriferin arkasındaki ana vanayı bulup kapatıyor.', 'g4_vana_yok'],
+      [N, 'Ceren kimseye bir şey sormadan bina girişine yürüyor. Şöminenin yanındaki sarı kola bakıp başını sallıyor: “Doğru yön.”', 'g4_vana'],
+      [N, 'Ceren kimseye bir şey sormadan bina girişine yürüyor, karanlıkta şöminenin yanındaki ana vanayı bulup kapatıyor.', 'g4_vana_yok'],
       ['ceren', 'Ben yukarı çıkıyorum. Biri fener tutsun. Işık yok, telefonun ışığı bile kombinin yanında yanmayacak, el feneri.'],
       [N, 'Tam o sırada yokuştan biri koşarak geliyor: Yiğit. Montunun altından pijaması görünüyor, elinde boru anahtarı. “Ustam aradı” diyor nefes nefese. “Uyuyordum, anahtarı kaptım geldim.”'],
       [N, 'Ceren ona bakmadan “Aşağıda kal, komşuları say” diyor. Herkes birbirine bakıyor. Arda bir adım atıyor ama gözü iki numaradaki teyzede kalıyor; teyze titriyor.']],
@@ -240,7 +240,7 @@ export const bolum4 = {
           buyuk: 'Gaz gecesini hesabına yazmadın. Ceren’in hikâyesi onda kaldı.' }] },
 
     d3b: { set: 'kafe', mood: 'safak', on: [], lines: [
-      [N, 'Yazıyorsun: rakor, etiket, parafı, yarım tur. Kaan Bey’in adını yazmıyorsun ama IsıPlus’ınkini yazıyorsun. Gönderdikten bir saat sonra paylaşım bir milyon kişiye ulaşıyor.', 'k4_post_isimli'],
+      [N, 'Yazıyorsun: rakoru, etiketi, parafı, yarım turu. Kaan Bey’in adını yazmıyorsun ama IsıPlus’ınkini yazıyorsun. Gönderdikten bir saat sonra paylaşım bir milyon kişiye ulaşıyor.', 'k4_post_isimli'],
       [N, 'Ceren’in adını yazmasan da yorumlarda biri minibüsü tanıyor: “Bu Usta Kemal Isı, Cihangir’deki kız.” İnsanlar numarasını sormaya başlıyor.', 'k4_post_isimli'],
       [N, 'Videoyu da ekliyorsun. Fener ışığında bir el gevşek rakoru gösteriyor, yüz görünmüyor.', 'k4_post_isimli'],
       [N, 'Öğleye doğru IsıPlus’ın kurumsal hesabı bir açıklama yayımlıyor: “Söz konusu olayda yetkisiz müdahale tespit edilmiştir.” Yorumlar açıklamayı yerden yere vuruyor.', 'k4_post_isimli'],

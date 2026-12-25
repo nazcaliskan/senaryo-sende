@@ -73,9 +73,9 @@ export const bolum5 = {
     e0c: { set: 'apartman', on: ['bulent'], lines: [
       [N, 'Merdiven boşluğu buz gibi. Sahanlıkta Bülent Abi üst üste iki bere takmış, elinde bir çuval tuzla her kapının önüne bir avuç bırakıyor.'],
       ['bulent', 'Tuz! Herkese bir avuç! Belediye vermez, ben veririm.'],
-      [N, 'Tam tuzunu alırken telefonun titriyor. Selin arıyor, bu saatte; Selin sabah onda bile uyumuş olmaz.'],
-      [N, 'Dün “Salı” demişti. Bugün salı.', 'k2_teklif_dusun'],
-      [N, 'Dün “hayır” demiştin ve Selin bir daha aramamıştı. Şimdi arıyor.', 'k2_teklif_red'],
+      [N, 'Tam tuzunu alırken telefonun titriyor. Selin arıyor, hem de bu saatte; Selin sabah onda bile uyanmış olmaz.'],
+      [N, 'Selin takvimine “Salı” yazmıştı. Bugün salı.', 'k2_teklif_dusun'],
+      [N, 'Birkaç gün önce ona “hayır” demiştin ve Selin o günden beri hiç aramamıştı. Şimdi arıyor.', 'k2_teklif_red'],
       [N, 'Bülent Abi sana bakıp “Açsana” diyor. “Kar günü arayan kötü haber vermez.”']],
       ipucu: 'Selin bugün bir şeyle boğuşuyor. Dinlemezsen başkası dinler.',
       choices: [
@@ -175,11 +175,11 @@ export const bolum5 = {
       [N, 'Akşam oluyor. Arda’nın salonunda piyanonun yanında oturuyorsunuz. Elektrik bir saattir yok; Arda mum aramak için bütün çekmeceleri karıştırıyor, Ceren sobanın önünde ellerini ısıtıyor.', '!kar_ceren'],
       [N, 'Öğlenki görüntülü aramadan sonra Tophane’deki teyze bir kanarya fotoğrafı yollamış: “Kombi yandı. Ellerine sağlık kızım, sana da, telefonu tutan eve de.” Ceren fotoğrafı sana gösterip gülüyor.', 'g5_teyze_tut'],
       [N, 'Yiğit öğlen karın içinde Tophane’ye yürümüş. Bir saat önce yazmış: “Ustam, basıncı bir buçuğa getirdim. Kanarya da iyi.” Ceren mesajı üç kez okuyor. “Çırağım büyüyor” diyor, kendi kendine. Sonra telefonu ters çeviriyor.', 'g5_teyze_yigit'],
-      [N, 'Ceren bir şeyden bahsediyor; kimseye değil, pencereden kara.'],
+      [N, 'Ceren konuşmaya başlıyor; sana değil, pencereden kara bakarak.'],
       ['ceren', 'Babamın defteri kırk yılı yazıyor. Her kombi, her adres. Ben ilk yılımda dükkânı batırdım. Bir video yüzünden. Bilmiyorum, belki video değil, ben batırdım.'],
       ['ceren', 'Babam olsa o gün parçayı bulurdu. Ben bulamadım. Bir de çekip koymuşlar internete, bütün şehir güldü.'],
       [N, 'Ceren kollarını dizlerine dolayıp yere bakıyor. Elektrik yok, oda yalnızca karın yansıttığı ışıkla aydınlanıyor.'],
-      [N, 'Bu an, yıllardır bulamadığın cümleyi söylemek için belki tek fırsatın. Ya da hiç söylememek için.']],
+      [N, 'Günlerdir boğazında duran cümleyi söylemek için belki tek fırsatın bu. Ya da hiç söylememek için.']],
       ipucu: 'Bazı gerçekler karanlıkta daha kolay söylenir. Ama daha kolay duyulmaz.',
       choices: [
         { t: '“Ceren, o videoyu paylaşan hesap benim. Sekiz ay önce. Bilmiyordum ama paylaştım.”', to: 'e1c', set: ['k5_ceren_soyle', 'ceren_bilir'], guven: { ceren: -1, yigit: +1 },
@@ -237,12 +237,12 @@ export const bolum5 = {
       [N, 'Elektrik yok, kaloriferler soğuk. Bir kedi bu gece en sıcak yeri bulur. Az önce sıcak olan neresiydi?']],
       ipucu: 'Paşa sıcak sever. Az önce merdivende en sıcak şey neydi?',
       oyun: { tur: 'ara', soru: 'Karanlık merdivende Paşa’nın izini sür.', gerek: 2, hak: 2, noktalar: [
-        { yer: 'hali', ad: 'Halı', t: 'Halıda gri kedi tüyleri var; aşağıya değil, üçüncü katın sahanlığına doğru gidiyor.' },
-        { yer: 'kalorifer', ad: 'Kalorifer', t: 'Kalorifer buz gibi. Paşa burada değil. Az önce sıcak olan başka bir şeydi.' },
-        { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pervazda kar var ama pati izi yok. Paşa dışarı çıkacak kadar deli değil.' },
-        { yer: 'vazo', ad: 'Pervazdaki vazo', bos: true, t: 'Vazonun içine bakıyorsun. Kedi sığmaz, biliyorsun, yine de bakıyorsun.' },
-        { yer: 'telefon', ad: 'Yerdeki telefon', bos: true, t: 'Birinin telefonu yerde, feneri tavana bakıyor. Tavanda kedi yok.' },
-        { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Işık zincirini çekiyorsun. Elektrik yok, biliyorsun.' }],
+        { yer: 'hali', ad: 'Post halı', t: 'Girişteki post halıda gri kedi tüyleri var; dışarıya değil, merdivene, üçüncü katın sahanlığına doğru gidiyor.' },
+        { yer: 'kalorifer', ad: 'Şömine', t: 'Şömine buz gibi; yıllardır yakılmamış. Paşa burada değil. Az önce sıcak olan başka bir şeydi.' },
+        { yer: 'pencere', ad: 'Duvar pervazı', bos: true, t: 'Pervazda kar var ama pati izi yok. Paşa dışarı çıkacak kadar deli değil.' },
+        { yer: 'vazo', ad: 'Aslan kabartması', bos: true, t: 'Alçı aslanın arkasındaki boşluğa bakıyorsun. Kedi sığmaz, biliyorsun, yine de bakıyorsun.' },
+        { yer: 'telefon', ad: 'Şömine rafı', bos: true, t: 'Şömine rafında birinin telefonu duruyor, feneri tavana bakıyor. Tavanda kedi yok.' },
+        { yer: 'isik', ad: 'Duvar süslemesi', bos: true, t: 'Alçı süslemenin altındaki düğmeye basıyorsun. Elektrik yok, biliyorsun.' }],
         sonucMetni: { tamam: 'Tüyler üçüncü kata gidiyor. Az önce orada bir çello çalıyordu.', eksik: 'Kömürlüğün kapısını açıyorsun: kömür, örümcek ağı, kedi yok.' } },
       choices: [
         { t: 'Paşa’nın izini buldun.', to: 'e2f', sonuc: 'tamam', set: 'g5_pasa_iz', adim: 'k5_kar.pasa', guven: { yigit: +1 } },
@@ -286,7 +286,7 @@ export const bolum5 = {
 
     e3: { set: 'ev', mood: 'safak', son: true, on: [], lines: [
       [N, 'Hesabını açıyorsun. En üstte bir saat önce atılmış bir tweet var. Senin atmadığın bir tweet.'],
-      [N, '“Geçen hafta Cihangir’de bir binada gaz kaçtı. Sebep yetkisiz müdahale. Bağımsız ustalara kombinizi emanet etmeyin. Yetkili servis, gönül rahatlığı. #IsıPlus #reklam”'],
+      [N, '“Bu hafta Cihangir’de bir binada gaz kaçtı. Sebep yetkisiz müdahale. Bağımsız ustalara kombinizi emanet etmeyin. Yetkili servis, gönül rahatlığı. #IsıPlus #reklam”'],
       [N, 'Altında beyaz minibüsün bir fotoğrafı var. Kırmızı harfler net okunuyor: “Usta Kemal Isı · Kızı Ceren.”'],
       [N, 'Hesabın şifresini bilen bir kişi daha var. Ve dün onunla konuştun.', 'selin_kar_ara'],
       [N, 'Hesabın şifresini bilen bir kişi daha var. Ve dün onu aramadın.', 'selin_kar_sessiz'],

@@ -54,11 +54,11 @@ export const bolum10 = {
     g10soguk: { set: 'ev', soguk: true, lines: [
       [N, 'Bir banyonun kapısında iki kişi buharın içinde duruyor. Musluktan bir ay sonra ilk kez sıcak su akıyor.'],
       [N, 'Ya da bir koridorda, bir plastik sandalyede biri tek başına oturuyor. Ya da bir havaalanında bir çello kılıfı bir bankoya yaslanıyor.'],
-      [N, 'Bu kışın nasıl bittiği, on bölümdür verdiğin kararlarda yazılı. Bugün yalnızca okunacak.']],
+      [N, 'Bu kışın nasıl biteceği, kış boyunca verdiğin kararlarda yazılı. Bugün yalnızca okunacak.']],
       next: 'j0' },
 
     j0: { set: 'apartman', mood: 'safak', bolum: 'Bölüm 10 · Sıcak Su', on: ['arda'], soru: 'Bu sabah nereye gideceksin?', lines: [
-      [N, 'Kışın son sabahı. Takvim mart diyor; pencerede kar yok, Cihangir’in çatılarında güneş var.'],
+      [N, 'Kışın son sabahı. Takvim yarın mart diyecek; pencerede kar yok, Cihangir’in çatılarında güneş var.'],
       [N, 'Kapını açınca Arda’yı merdivende buluyorsun, elinde iki kahve. Viyana zarfı cebinden görünüyor.', 'k9_viyana_git'],
       [N, 'Kapını açınca Arda’yı merdivende buluyorsun, elinde iki kahve. Zarfı cebinde değil; dün gece katlayıp çekmeceye koymuş olmalı.', 'k9_viyana_kal'],
       [N, 'Kapını açınca Arda’yı merdivende buluyorsun, elinde iki kahve. Zarf hâlâ elinde, sanki bir cevap bekliyor.', 'k9_viyana_sus'],
@@ -97,7 +97,7 @@ export const bolum10 = {
 
     j0c: { set: 'sokak', mood: 'safak', on: ['yigit', 'kaan'], lines: [
       [N, 'Kuyruğun başında bir adam elindeki poşette bir anakart tutuyor. Arkasındaki kadının iki kartı var: “Biri annemin, biri kayınvalidemin.”'],
-      [N, 'Kuyruğun sonunda mor bir hırka görüyorsun. Hatice Teyze bastonuyla dördüncü kattan inmiş, yokuşu inmiş; kolunun altında bir paket baklava, öbür elinde kırk iki numara bir terlik.'],
+      [N, 'Kuyruğun sonunda mor bir hırka görüyorsun. Hatice Teyze bastonuyla dördüncü katı da yokuşu da inmiş; kolunun altında bir paket baklava, öbür elinde kırk iki numara bir terlik.'],
       ['yigit', 'Teyzeler, amcalar, sıra sıra! Ustam bir tane, ben yarım! Herkese bakılacak!'],
       [N, 'Yokuştan bir adam iniyor: Kaan Bey. Takım elbise yok; eski bir mont, elinde paslı bir alet çantası. Kuyruğun en sonunda duruyor.', 'kaan_yuz'],
       [N, 'Yokuştan bir adam iniyor: Kaan Bey. Takım elbise yok; eski bir mont, elinde paslı bir alet çantası. Kuyruğun en sonunda duruyor.', 'kaan_affet'],
@@ -137,7 +137,7 @@ export const bolum10 = {
       ipucu: 'Bu kışta kalan her şey bir satır olabilir. Ama biri o satırın sahibine yakışır.',
       oyun: { tur: 'kanit', kim: 'ceren', soru: 'Yeni defterin ilk satırının yanına ne koyuyorsun?', esyalar: [
         { id: 'conta', ad: 'Daire 3 contası', t: 'İlk gün kombinden sökülen eski conta. Yiğit saklamış.', sonuc: 'dogru', tepki: 'Ceren contayı defterin ilk sayfasına bantlıyor. “Kombi öldü. Ocakta. En soğuk gece.” Altına kendi yazısıyla ekliyor: “Tamir edildi. Altı yüz lira.”' },
-        { id: 'eldiven', ad: 'Ceren’in delik eldiveni', t: 'Karanlık merdivende kaloriferin üstünde bulduğun eldiven.', if: 'g6_eldiven', sonuc: 'dogru', tepki: 'Ceren eldiveni görünce gülüyor. “Bunu arıyordum” diyor. “Bir aydır.” Eldiveni giymiyor, defterin yanına koyuyor.' },
+        { id: 'eldiven', ad: 'Ceren’in delik eldiveni', t: 'Karanlık girişte, şöminenin kenarında bulduğun eldiven.', if: 'g6_eldiven', sonuc: 'dogru', tepki: 'Ceren eldiveni görünce gülüyor. “Bunu arıyordum” diyor. “Bir aydır.” Eldiveni giymiyor, defterin yanına koyuyor.' },
         { id: 'nota', ad: 'Nota kâğıdı', t: 'Arda’nın verdiği kâğıt: “Sonu bir merdivende bulundu.”', if: 'nota_sen', sonuc: 'komik', tepki: 'Ceren kâğıda bakıyor. “Bu benim defterime girmez” diyor. “Ama bir kopyasını isterim.”' },
         { id: 'otzi', ad: 'Ötzi tweet’i', t: 'Her şeyin başladığı gece.', if: 'k1_tweet_at', sonuc: 'komik', tepki: 'Ceren okuyup kahkahayı basıyor. “Ötzi” diyor. “O gece kapına ben geldim, biliyor musun? Buzun içinden çıkardım seni.”' },
         { id: 'tuz', ad: 'Bir avuç tuz', t: 'Bülent Abi’nin kar günü cebine koyduğu tuz.', sonuc: 'komik', tepki: 'Ceren tuzu tezgâhın üstüne döküyor ve parmağıyla bir kombi çiziyor. “Bülent Abi’nin tuzu” diyor. “Her şeyi o kurtardı.”' }] },
@@ -224,7 +224,7 @@ export const bolum10 = {
       [N, 'İhtarname sabahı maskeyi çıkarmaya karar vermiştin.', 'k8_maske_cikar'],
       [N, 'Selin’i o kahvecide affetmiştin. Şifreyi birlikte değiştirmiştiniz.', 'k6_selin_affet'],
       [N, 'Selin’le yollarını ayırmıştın. Kitabı sana yine de o önermişti.', 'k6_selin_kopar'],
-      [N, 'Sekiz aydır taslaklarda duran özrü sonunda bir kitabın son bölümüne koyuyorsun.', 'k7_ozur_gercek'],
+      [N, 'Haftalardır taslaklarda duran özrü sonunda bir kitabın son bölümüne koyuyorsun.', 'k7_ozur_gercek'],
       [N, 'Her şeyin başladığı gece Ötzi tweet’ini atmıştın. Kitabın ilk cümlesi o.', 'k1_tweet_at']],
       next: 'e_kalem' },
 

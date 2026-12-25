@@ -41,7 +41,7 @@ export const bolum8 = {
       [N, 'Paragraf paragraf hakaret, iftira, ticari itibarın zedelenmesi. Gaz gecesi paylaşımı tek tek alıntılanmış.', 'k4_post_isimli'],
       [N, 'Otuz sahte şikâyet paylaşımı “karalama kampanyası” diye anılmış.', 'sikayet_tweet'],
       [N, 'Sekiz ay önceki video da dosyada; hâlâ yayında olduğu için “sürekli zarar” deniyor.', 'k3_dm_yok'],
-      [N, 'Son paragraf açık: hesabın sahibi kimliğini açıklamazsa, platformdan mahkeme kararıyla istenecek ve hakem heyetinde tanık olarak çağrılacak. Heyet iki gün sonra.'],
+      [N, 'Son paragraf açık: hesabın sahibi kimliğini açıklamazsa, platformdan mahkeme kararıyla istenecek ve hakem heyetinde tanık olarak çağrılacak. Heyet yarın sabah.'],
       [N, 'Dün gece Nur Hanım bir mesaj atmıştı: “İhtarname gelecek. Üç yol var: kendiniz çıkarsınız, biz savunuruz, ya da hesabı kapatırsınız. Kapatmak davayı bitirmez, ama sesi keser.”'],
       [N, 'Mutfakta kombi her sabah yaptığı gibi tıkırdıyor.']],
       ipucu: 'Maskenin arkasında dört yüz bin kişi var. Önünde ise tek bir usta.',
@@ -284,7 +284,7 @@ export const bolum8 = {
       [N, 'Gece yarısı telefonun titriyor. Nur Hanım: “IsıPlus ek bir dilekçe vermiş. Hesabın sahibinin kimliği yarın heyette tespit edilecek. Hazır olun.”'],
       [N, 'Nadir Bey’den bir mesaj daha, bu sefer yazılı: “Kâğıdı yırttım. Kemal’in kızı baksın. Antalya’da hava yine yirmi derece.”', 'g8_nadir_imzalama'],
       [N, 'Nadir Bey’den bir mesaj daha, bu sefer yazılı: “Düşüneceğim. Acele işe şeytan karışır.” Altında IsıPlus’ın sözleşmesinin fotoğrafı, imza yeri boş.', 'g8_nadir_sen_bil'],
-      [N, 'Yarın saat on. Beyoğlu. Bir hanın üçüncü katı. Bir masa, üç hakem ve bir kapı.']],
+      [N, 'Yarın saat onda, Beyoğlu’ndaki bir hanın üçüncü katında seni bir masa, üç hakem ve bir kapı bekliyor.']],
       gelecek: 'Hakem heyetinin kapısında kalıp kalmayacağına karar veriyorsun, Kaan Bey on beş yıllık bir fotoğrafla karşılaşıyor ve Antalya’dan beklenmedik biri geliyor.' }
   }
 };

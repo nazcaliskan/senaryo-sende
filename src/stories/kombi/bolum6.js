@@ -41,7 +41,7 @@ export const bolum6 = {
 
     f0: { set: 'ev', mood: 'safak', bolum: 'Bölüm 6 · Merdiven Altı', on: ['ceren'], soru: 'Ceren’e ne diyeceksin?', lines: [
       [N, 'Ceren tweet’i mutfakta, menemen tavasının yanında okuyor. Bir kez, iki kez. Üçüncüde çay bardağını tezgâha bırakıyor.', 'k5_ceren_sakla'],
-      ['ceren', 'Geçen hafta bir binada gaz kaçmış, sebep yetkisiz müdahaleymiş. Bu bina. Bu gece. Benim minibüsüm.', 'k5_ceren_sakla'],
+      ['ceren', 'Bu hafta bir binada gaz kaçmış, sebep yetkisiz müdahaleymiş. Bu bina. O gece. Benim minibüsüm.', 'k5_ceren_sakla'],
       ['ceren', 'Yine o hesap. Sekiz ay önce babamın cenazesinden sonra. Şimdi bu. Bu hesap beni neden bu kadar seviyor?', 'k5_ceren_sakla'],
       [N, 'Telefonun çalıyor. Ceren arıyor, dükkândan. Sesi hiç yükselmiyor, bu yüzden daha kötü.', 'ceren_bilir'],
       ['ceren', 'Gördüm. Senin hesabın. Benim minibüsüm. Dün gece sana kahve yapmayı düşünüyordum, biliyor musun?', 'ceren_bilir'],
@@ -222,22 +222,22 @@ export const bolum6 = {
       next: 'f2d' },
 
     f2d: { set: 'vapur', mood: 'gece', on: [], lines: [
-      [N, 'Güverte boş ve soğuk. Bir simitçi, bir martı ve sen.'],
+      [N, 'Alt salon boş ve soğuk. Bir simitçi, camın dışında bir martı ve sen.'],
       [N, 'Hesabın mesaj kutusunda bu sabahtan beri dört yüz mesaj birikmiş. Biri yazmış: “Bir ustaya iftira attınız, sizi takipten çıkıyorum.” Bir başkası: “Bu hesap değişti.”'],
-      [N, 'Taslaklara bakıyorsun. Sekiz aydır orada duran, başlığı olmayan tek cümlelik bir taslak var: “Usta Kemal Isı’nın kızından özür dilerim.” Hiç gönderilmemiş.'],
+      [N, 'Taslaklara bakıyorsun. Birkaç gündür orada duran, başlığı olmayan tek cümlelik bir taslak var: “Usta Kemal Isı’nın kızından özür dilerim.” Hiç gönderilmemiş.'],
       [N, 'Vapur Haydarpaşa’nın önünden dönerken taslağı silmiyorsun. Göndermiyorsun da. Kadıköy’de inip bir sonraki vapurla geri dönüyorsun.']],
       next: 'g6ara' },
 
     g6ara: { set: 'apartman', mood: 'gece', on: [], lines: [
       [N, 'Apartmanın otomatik ışığı yine bozuk. Telefonunun fenerini merdivene tutuyorsun; dün gecenin mumları hâlâ sahanlıklarda.'],
       [N, 'Ceren bu binada bir gece kaldı. Bir ustanın izi hep bir yerde kalır.']],
-      ipucu: 'Ceren mumları yakarken eldivenini bir yere bırakmıştı. Sıcak bir yere.',
-      oyun: { tur: 'ara', soru: 'Karanlık merdivende Ceren’in izlerini bul.', gerek: 2, hak: 2, noktalar: [
-        { yer: 'kalorifer', ad: 'Kalorifer', t: 'Kaloriferin üstünde bir eldiven var; avucu yağlı, parmak uçları delik. Ceren’in. Dün gece mumları yakarken çıkarmış.' },
-        { yer: 'vazo', ad: 'Pervazdaki vazo', t: 'Vazonun dibinde boş bir conta kutusu. Üstünde kurşun kalemle: “Üçüncü kat. İki tur.”' },
-        { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Otomatik ışık bozuk. Bülent Abi bir not yapıştırmış: “Bakımda. Sabır.”' },
-        { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda dün geceden kalma mum damlaları var. Biri kalp şeklinde akmış; tesadüf.' },
-        { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencereden karşı çatıda eriyen kar görünüyor, başka bir şey yok.' }],
+      ipucu: 'Ceren mumları yakarken eldivenini bir yere bırakmıştı. Mumların en çok yandığı yere.',
+      oyun: { tur: 'ara', soru: 'Karanlık girişte Ceren’in izlerini bul.', gerek: 2, hak: 2, noktalar: [
+        { yer: 'kalorifer', ad: 'Şömine', t: 'Şöminenin mermer kenarında bir eldiven var; avucu yağlı, parmak uçları delik. Ceren’in. Dün gece mumları şöminenin üstünde yakarken çıkarmış.' },
+        { yer: 'vazo', ad: 'Aslan kabartması', t: 'Alçı aslanın dibinde boş bir conta kutusu. Üstünde kurşun kalemle: “Üçüncü kat. İki tur.”' },
+        { yer: 'isik', ad: 'Duvar süslemesi', bos: true, t: 'Süslemenin altındaki ışık düğmesi bozuk. Bülent Abi bir not yapıştırmış: “Bakımda. Sabır.”' },
+        { yer: 'hali', ad: 'Post halı', bos: true, t: 'Post halıda dün geceden kalma mum damlaları var. Biri kalp şeklinde akmış; tesadüf.' },
+        { yer: 'pencere', ad: 'Duvar pervazı', bos: true, t: 'Pervazın üstündeki pencereden karşı çatıda eriyen kar görünüyor, başka bir şey yok.' }],
         sonucMetni: { tamam: 'Eldiven cebinde, kutu elinde. Kapına varıyorsun.', eksik: 'Fenerin titriyor. Kapına eli boş varıyorsun.' } },
       choices: [
         { t: 'Ceren’in eldivenini buldun.', to: 'f2e', sonuc: 'tamam', set: 'g6_eldiven', adim: 'k6_yan.eldiven', guven: { ceren: +1 } },
