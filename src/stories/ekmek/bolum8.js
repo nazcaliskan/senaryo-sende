@@ -120,6 +120,7 @@ export const bolum8 = {
       [N, 'Necdet Bey elini sıkıyor. Müjgan Hanım masana bir ıslak mendil bırakıyor, unlu ellerin için, bir şey demeden.', 'k8_is_muhasebe'],
       [N, 'Necdet Bey elini sıkıyor. Kapının önünde Müjgan Hanım kupasıyla duruyor; “Tebrikler” diyor, sesi kuru.', 'k8_is_pazarlama'],
       [N, 'Necdet Bey kalkıp sana sarılıyor; patronun sana sarıldığı ilk ve son gün. Müjgan Hanım kapıda kupasını sana uzatıyor: “Bakiye. Hatıra.”', 'k8_is_birak'],
+      [N, 'Yemekhanede Nazmiye Abla tabağına yine iki köfte fazladan koyuyor. Bu sefer şaka yapmıyor. “Duydum” diyor. “Hayırlısı olsun.”'],
       [N, 'Öğle saatinde fırına döndüğünde tezgâhın önünde Tuna ve Leyla Hanım duruyor. Masanın üstünde mavi bir dosya: “Ön Protokol.”'],
       ['tuna', 'Hamdi Usta, son kez rica ediyorum. Fırının adı Altın Başak’a geçer, siz de danışman olursunuz. Bina sizin, kira yok, ömür boyu. İmza yeter.'],
       ['hamdi', 'Benim adım bu fırının kapısında kırk beş yıl durdu. Bir başak da onun yanında durabilir. Ama onun yerine değil.'],

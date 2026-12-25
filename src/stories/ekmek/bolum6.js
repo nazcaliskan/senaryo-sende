@@ -138,14 +138,16 @@ export const bolum6 = {
       ['doruk', 'Beni de çağırdılar. “Orijinal röportajcı” diye. Bana sadece bir soru soracaklarmış.'],
       ['doruk', 'Kanalı satmadığım için Tuna bana bir şey diyemiyor. Ama gözleriyle bir şey diyor.', 'doruk_satma'],
       ['doruk', 'Tuna’ya hâlâ cevap vermedim. Bu akşam cevap istiyor. Canlı yayında.', 'doruk_sat'],
-      [N, 'Uzaktan sahne amirinin sesi geliyor: “Konuklar sahneye!”']],
+      [N, 'Doruk’un burnu ışıkların altında parlıyor; makyöz ona yetişememiş. Sahne amirinin sesi geliyor: “Konuklar sahneye!”']],
       ipucu: 'Doruk tuzağı görmüyor. Sen görüyorsun, ya da görmüyorsun.',
       choices: [
         { t: 'Kâğıdın fotoğrafını göster: “Cevabı Tuna yazmış. Sana da bir şey yazmıştır.”', to: 'f6', set: 'uyar_doruk', if: 'g6_akis', guven: { doruk: +1 }, adim: 'e6_canli.uyar' },
         { t: '“Ne sorarlarsa sorsunlar, doğruyu söyle. İkimiz de.”', to: 'f6', set: 'uyar_soz', guven: { doruk: +1 }, adim: 'e6_canli.uyar' },
-        { t: '“Sahne var. Sonra konuşuruz.”', to: 'f6', set: 'uyar_yok' }] },
+        { t: '“Sahne var. Sonra konuşuruz.”', to: 'f6', set: 'uyar_yok' },
+        { t: 'Pudrayı kap, Doruk’un burnuna dokun. “Parlıyorsun.”', to: 'f6', set: 'uyar_pudra', guven: { doruk: +1 } }] },
 
     f6: { set: 'gazino', mood: 'disko', on: ['doruk', 'tuna'], soru: 'Video kurgu mu?', lines: [
+      [N, 'Doruk burnuna dokunduğun yerde donup kalıyor. “Teşekkürler” diyor, bir oktav yüksek. Sonra ikiniz de gülmemeye çalışarak sahneye yürüyorsunuz.', 'uyar_pudra'],
       [N, 'Stüdyoda ışıklar yanıyor. Sunucu Cem Yalaz seni yan yana iki koltuktan birine oturtuyor, öbürüne Doruk’u.'],
       [N, 'İlk üç soru kolay: pijama nereden alındı, köpeğin adı ne, annen ne dedi. Seyirciler gülüyor. Tuna kameraların arkasında, kollarını kavuşturmuş duruyor.'],
       [N, 'Paçaları iğneli takımın yakası, babanın kokusunu taşıyor.', 'takim_baba'],
@@ -183,9 +185,20 @@ export const bolum6 = {
       sure: 8, soru: 'Halaya katılacak mısın?',
       ipucu: 'Bir milyon kişi izliyor. Kalkarsan bir kare daha olursun.',
       choices: [
-        { t: 'Kalk, Sevim Teyze’nin yanına geç, mendilin öbür ucunu tut.', to: 'f7', set: 'halay_katil', if: '!halay_git', guven: { anne: +1 } },
-        { t: 'Sahne amirine başını iki yana salla.', to: 'f7', set: 'halay_otur', guven: { doruk: +1 } },
-        { t: 'Kıpırdama.', to: 'f7', set: 'halay_don', varsayilan: true }] },
+        { t: 'Kalk, Sevim Teyze’nin yanına geç, mendilin öbür ucunu tut.', to: 'f7a', set: 'halay_katil', if: '!halay_git', guven: { anne: +1 } },
+        { t: 'Sahne amirine başını iki yana salla.', to: 'f7a', set: 'halay_otur', guven: { doruk: +1 } },
+        { t: 'Kıpırdama.', to: 'f7a', set: 'halay_don', varsayilan: true }] },
+
+    f7a: { set: 'gazino_ust', mood: 'gergin', on: ['tuna'], lines: [
+      [N, 'Yayın bitince kulis koridorunda Tuna yolunu kesiyor. Elinde telefonu, ekranında canlı yayının izlenme grafiği.'],
+      ['tuna', 'Sözleşmenin on ikinci maddesini okudun mu? Okumadın galiba. Avukatlarım okudu.', 'k6_canli_dogru'],
+      ['tuna', 'İşte böyle. Profesyonelce. Yarın itirazını da geri çekersin, tescil tamam.', 'k6_canli_kurgu'],
+      ['tuna', 'Mikrofonu Doruk’a vermek. Akıllıca. Ama Doruk’un kanalını ben satın alabilirim, biliyorsun.', 'k6_canli_doruk'],
+      [N, 'Arkanda Doruk Pamuk’u kılıfına yerleştiriyor, kulağı sizde.']],
+      ipucu: 'Tuna’ya bu gece ne dersen, pazar günü meydanda karşına çıkacak.',
+      choices: [
+        { t: '“Yarın görüşürüz. Avukatlarınla.”', to: 'f7', set: 'tuna_tehdit_geri', guven: { doruk: +1 } },
+        { t: 'Bir şey deme, yanından geç.', to: 'f7', set: 'tuna_gec' }] },
 
     f7: { set: 'iskele', mood: 'gece', on: ['doruk'], lines: [
       [N, 'Mendilin öbür ucunu tutuyorsun. Sevim Teyze sana dönüp gülüyor ve halay başı oluyor; seyirciler ayağa kalkıyor. Çıkarken Sevim Teyze kulağına “Kendi halayım” diyor.', 'halay_katil'],

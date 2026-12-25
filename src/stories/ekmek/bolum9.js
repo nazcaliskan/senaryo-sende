@@ -133,6 +133,7 @@ export const bolum9 = {
       [N, 'Sahnenin arkasında Cemal Abi mavi kabloyu elinde tutuyor. Senin telefonun, Berk’in ham kaydı açık, kabloya bağlı.', 'k9_plan_ham'],
       [N, 'Doruk kalabalığın ortasında, Pamuk elinde. Kırmızı ışığı yanıyor; on beş bin kişi canlı izliyor.', 'k9_plan_pamuk'],
       [N, 'Meydanın arkasında, çarşının girişinde Hamdi Fırını’nın kapısı ardına kadar açık. Gamze bir tepsi sıcak ekmekle eşikte duruyor; kalabalığın kenarı yavaş yavaş o tarafa dönüyor.', 'k9_plan_firin'],
+      [N, 'Sahnenin yanında Berk kamerasını omzuna almış, kırmızı ışığı yanıyor. Göz göze geliyorsunuz; başını bir kez sallıyor.', 'k7_berk_affet'],
       [N, 'Geri sayım yediye geliyor.']],
       next: 'g9kanit' },
 
@@ -158,7 +159,17 @@ export const bolum9 = {
       [N, 'Leyla Hanım bir süre kalabalığa bakıyor, sonra protokolü imzalamadan katlıyor. “Daha sonra” diyor.', '!g9_kanit'],
       [N, 'Tuna sahnenin kenarında yalnız kalıyor. Altın kalemini cebinden çıkarıp bakıyor, sonra yeniden koyuyor.'],
       [N, 'Ucu kalabalığın içinden sahneye tırmanıyor. Ağzında bir ekmek ucu var; Tuna’nın ayaklarının dibine değil, senin önüne bırakıyor.']],
-      next: 'j7' },
+      next: 'j6b' },
+
+    j6b: { set: 'sokak', mood: 'disko', on: ['necdet', 'mujgan'], lines: [
+      [N, 'Sahneden inerken kalabalığın kenarında Necdet Bey’le Müjgan Hanım’ı görüyorsun. Necdet Bey Uyku Köşesi’nden yeni uyanmış, ceketi buruşuk.'],
+      ['necdet', 'Uyudum, sonra uyandım, sonra bir baktım meydan senin adını bağırıyor. Rüya sandım.'],
+      ['mujgan', 'Rüya değil. Ben not aldım. Saat on üç kırk iki.'],
+      [N, 'Müjgan Hanım’ın elinde küçük bir defter var; meydanda olan her şeyi saatiyle yazmış.']],
+      ipucu: 'İki kişi pazar gününü senin için meydanda geçirdi.',
+      choices: [
+        { t: 'İkisine birer ekmek uzat: “Hamdi Usta’dan.”', to: 'j7', set: 'meydan_ekmek', guven: { mujgan: +1, hamdi: +1 } },
+        { t: 'Müjgan Hanım’a sarıl.', to: 'j7', set: 'meydan_saril', guven: { mujgan: +1 } }] },
 
     j7: { set: 'kafe', mood: 'gece', on: ['gamze', 'hamdi'], lines: [
       [N, 'Gece fırın kapanmıyor. Hamdi Usta tezgâhın arkasında, Gamze kasada. Kapıdan içeri mahalle doluyor; herkes bir ekmek alıp bir şey anlatıyor.', '!k9_teklif_kabul'],

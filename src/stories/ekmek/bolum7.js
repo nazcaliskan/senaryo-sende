@@ -47,7 +47,8 @@ export const bolum7 = {
         { t: '“Ben muhasebeciyim usta, fırıncı değil.”', to: 'h1b', set: 'anahtar_ret', guven: { hamdi: -1 } }] },
 
     h1b: { set: 'hastane', mood: 'gece', on: ['gamze'], lines: [
-      [N, 'Anahtarı alıyorsun. Hamdi Usta gözlerini kapatıp başını yastığa koyuyor; bir işi bitirmiş gibi.', 'anahtar_al'],
+      [N, 'Anahtarı alıyorsun. Hamdi Usta gözlerini kapatıp başını yastığa koyuyor; bir işi bitirmiş gibi. Sonra gözlerini açmadan konuşuyor.', 'anahtar_al'],
+      ['hamdi', 'Saniye de ilk anahtarını böyle almıştı. Elinden düşürdü, kırk beş yıl dalga geçtim. Sen düşürme.', 'anahtar_al'],
       [N, 'Hamdi Usta anahtarı Gamze’nin avucuna bırakıyor. “Bir gün” diyor sana. “Bir gün alırsın.”', 'anahtar_gamze'],
       [N, 'Hamdi Usta anahtarı cebine geri koyuyor. “Peki” diyor. “Muhasebeci de ekmek yer.”', 'anahtar_ret'],
       [N, 'Koridora çıkıyorsunuz. Floresanlar vızıldıyor. Gamze bir otomattan iki çay alıyor, birini sana veriyor.'],
@@ -185,9 +186,18 @@ export const bolum7 = {
       [N, 'Görevlinin yanında yaka kartında “UCU Premium” yazan biri duruyor; elinde bir kutu somonlu mama. Tuna’nın şirketinin sponsor olduğu yeni bir mama markası.'],
       [N, '“Köpeği reklam yüzü olarak almak istiyoruz” diyor adam. “Özel bakım, özel ev. Şirketimiz bütün masrafları üstlenir. Kâğıtlar hazır.”'],
       ['anne', 'Köpeğe soralım. O seçsin.']],
-      next: 'h5b' },
+      next: 'h5a' },
+
+    h5a: { set: 'sariyer_barinak', mood: 'gergin', on: ['anne'], lines: [
+      [N, 'Adam kâğıtları sana uzatıyor. Sözleşmenin ilk sayfasında Ucu’nun adı yok; “Maskot Köpek” yazıyor. İkinci sayfada sahibi: Viral Medya.'],
+      [N, 'Görevli kulağına eğiliyor: “Bu şirket iki gün önce Ucu’yu sordu. Şikâyeti de onlar yapmıştı, kayıtta duruyor.”']],
+      ipucu: 'Bir şirket önce köpeği sokaktan aldırdı, şimdi satın almak istiyor.',
+      choices: [
+        { t: 'Kâğıtları adama geri ver: “Önce şikâyetinizi geri çekin.”', to: 'h5b', set: 'mama_ret', guven: { anne: +1 } },
+        { t: 'Annene dön: “Ucu seçsin dedin. Seçsin.”', to: 'h5b', set: 'mama_secsin' }] },
 
     h5b: { set: 'sariyer_barinak', mood: 'gergin', on: ['anne'], lines: [
+      [N, 'Adam kâğıtları alıyor, yüzü kızarıyor. “Ben sadece mamacıyım” diyor. Yine de kutunun kapağını açıyor.', 'mama_ret'],
       [N, 'Görevli Ucu’yu serbest bırakıyor. Adam bir adım öne çıkıp somonlu mamanın kapağını açıyor. Koku avluya yayılıyor.'],
       [N, 'Cebinde, sabah fırından aldığın ekmeğin ucu duruyor. Çıkarıp avucunda tutuyorsun.'],
       [N, 'Ucu bir somona bakıyor, bir sana. Burnu havada, bir an kararsız. Sonra yavaşça yürüyor.'],
