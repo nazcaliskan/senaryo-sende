@@ -688,3 +688,6 @@ body.buyukta #toast { top: max(132px, calc(env(safe-area-inset-top) + 122px)); }
 .son.kilit .ip { font-size: 12.5px; line-height: 1.35; color: #a59e92; font-style: italic; margin-top: 4px; text-wrap: balance; }
 #bsBuyuk .sh { margin-top: 10px; }
 @media (prefers-reduced-motion: reduce) { .sh-list li { animation: none; } .sh-bar i { transition: none; } }
+
+/* Ana menüde büyük başlık zaten var: üst çubuktaki küçük başlık tekrar etmesin */
+body:has(#menu.on) #top .t { visibility: hidden; }
