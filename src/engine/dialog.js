@@ -12,7 +12,8 @@ import { fadeThrough, clearFade } from './transition.js';
 import { kararAgirligi, ONEM_ESIK } from './onem.js';
 import { N } from '../stories/_ortak.js';
 import { fmt } from '../avatar/profil.js';
-import { els, $, toast } from '../ui/dom.js';
+import { els, $, toast, buyukBildir, buyukKapat } from '../ui/dom.js';
+import { buyukMu, kararKaydi, soruOf } from './karar.js';
 import { loadSet, setMood, stageCast, loadCast, currentSet, setHazirla, satirGoster, kameraKay, visibleCast, cekim, kurulus, kurulusHazirla, sinemaBitir, tepkiIfade, hideCast } from '../scene/stage.js';
 import { showEnd } from '../ui/end.js';
 import { showAcilis, acilisKapat, showBolumSonu } from '../ui/bolum.js';
@@ -194,7 +195,7 @@ const routeOf = n => n.route.find(r => cond(r[0]))[1];
 function saveNode(id) {
   const w = S.world;
   if (isSeason(w)) saveAt(w, S.ei, id, flags, guven, S.k);
-  else { saves[w.id] = { n: id, f: [...flags] }; putSaves(); }
+  else { saves[w.id] = { n: id, f: [...flags], k: S.k.slice() }; putSaves(); }
 }
 
 // acilis: verilirse (bölüm açılış kartı) kart kapanana kadar ekran karanlık kalır ve düğümün kendi kartı gösterilmez.
@@ -209,7 +210,7 @@ export function goNode(id, acilis) {
   tepkiKapat(true); oyunKapat(); sureDur(); if (kurulusBitir) { kurulusBitir = null; clearTimeout(kurT); busy = false; }
   let kurSure = 0;
   const enter = () => {
-    S.node = n; loadSet(set); setMood(n.mood); sesMekan(set, n.mood);
+    S.node = n; S.dugum = id; loadSet(set); setMood(n.mood); sesMekan(set, n.mood);
     stageCast((n.on || []).map(k => k.split('?')).filter(p => cond(p[1])).map(p => p[0]));
     telDugum(n, ep.cast);
     if (n.toast) toast(n.toast);
@@ -299,8 +300,12 @@ function gorunenSecenekler(node) {
 // Bir kararın etkisini uygular (karar ekranı, süreli karar ve mini oyun sonucu aynı yoldan geçer).
 function secimUygula(c, metin, agirlik, oyunSonucu) {
   sesKarar(!!(c.toast || c.delil || c.guven)); const once = { ...guven }, gOnce = gorevAnlik();
-  applyChoice(c, flags, guven); delilBildir(c.delil); gorevKontrol(gOnce); if (c.toast) toast(c.toast); else iliskiBildir(once);
-  S.k.push(oyunSonucu ? { t: metin, not: c.toast || '', o: agirlik, oyun: oyunSonucu } : { t: metin, not: c.toast || '', o: agirlik });
+  applyChoice(c, flags, guven); delilBildir(c.delil); gorevKontrol(gOnce);
+  // Büyük karar (buyuk): şerit bildirimi; ilişki notu şeridin sözüyle çakışmasın diye yalnızca yazarın toast'ı gösterilir.
+  const buyuk = buyukMu(c);
+  if (buyuk) buyukBildir(fmt(c.buyuk.trim()));
+  if (c.toast) toast(c.toast); else if (!buyuk) iliskiBildir(once);
+  S.k.push(kararKaydi({ c, metin, agirlik, oyun: oyunSonucu || null, w: S.world, ei: S.ei, dugum: S.dugum || null, soru: S.node && S.node.soru ? S.node.soru : soruOf(lines), fmt }));
 }
 
 // Mini oyun (src/ui/oyun.js): satırlar bitti, oyun açılır; sonucu düğümün seçeneklerinden birini seçer.
@@ -411,7 +416,7 @@ export function startWorld(w, fresh) {
   const sv = !fresh && saves[w.id];
   resetState();
   gorevHud(ep, flags, true);
-  if (sv && ep.nodes[sv.n] && !ep.nodes[sv.n].end) { resetState(sv.f || []); gorevHud(ep, flags, true); goNode(sv.n); } else { sesAcilis(); gorevKartiBekliyor = !!ep.gorevler; goNode(ep.start, acilisKarti(w, ep, null)); }
+  if (sv && ep.nodes[sv.n] && !ep.nodes[sv.n].end) { resetState(sv.f || []); S.k = Array.isArray(sv.k) ? sv.k.slice() : []; gorevHud(ep, flags, true); goNode(sv.n); } else { sesAcilis(); gorevKartiBekliyor = !!ep.gorevler; goNode(ep.start, acilisKarti(w, ep, null)); }
 }
 
 // Oynanan bölümü baştan başlatır ("Baştan" ve "Başka bir yol dene").
@@ -421,7 +426,7 @@ export function restartCurrent() {
 }
 
 // Menüye dönerken motoru durdurur.
-export function stopPlay() { telKapat(); anlaticiDur(); acilisKapat(); tepkiKapat(true); oyunKapat(); sureDur(); gorevGizle(); if (typeof document !== 'undefined') document.body.classList.remove('soguk'); if (kurulusBitir) { kurulusBitir = null; clearTimeout(kurT); } S.playing = false; S.speaker = null; S.node = null; busy = false; clearFade(); }
+export function stopPlay() { buyukKapat(); telKapat(); anlaticiDur(); acilisKapat(); tepkiKapat(true); oyunKapat(); sureDur(); gorevGizle(); if (typeof document !== 'undefined') document.body.classList.remove('soguk'); if (kurulusBitir) { kurulusBitir = null; clearTimeout(kurT); } S.playing = false; S.speaker = null; S.node = null; busy = false; clearFade(); }
 
 export const isWaitingChoice = () => waitingChoice;
 export const currentEndKey = id => endKey(S.ei, id, S.world);

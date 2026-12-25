@@ -17,12 +17,13 @@ export function yolBayraklari(w) {
   yolCache.set(w, out); return out;
 }
 
-// Kararın ağırlığı: güven değişimlerinin toplamı, fazladan bayraklar, deliller; yolu değiştiren bayrak +2.
+// Kararın ağırlığı: güven değişimlerinin toplamı, fazladan bayraklar, deliller; yolu değiştiren bayrak +2, büyük karar (buyuk) +2.
 export function kararAgirligi(w, c) {
   c = normChoice(c);
   const sets = [].concat(c.set || []), g = Object.values(c.guven || {}).reduce((a, b) => a + Math.abs(b), 0);
   let a = g + Math.max(0, sets.length - 1) + [].concat(c.delil || []).length * 0.5;
   if (w && sets.some(f => yolBayraklari(w).has(f))) a += 2;
+  if (typeof c.buyuk === 'string' && c.buyuk.trim()) a += 2;   // büyük karar (engine/karar.js)
   return a;
 }
 // "Bu seçim hikâyeyi değiştirecek" işareti.

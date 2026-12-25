@@ -62,10 +62,20 @@ kurallarını hem de veri biçimini anlatır. Örnek dosyalar: `src/stories/yali
 // Düğüm
 { set: 'mekan', mood: 'ruhHali', bolum: 'kart yazısı', on: ['karakter', 'karakter?bayrak'],
   lines: [[N, 'anlatıcı'], ['karakter', 'söz', 'koşul?']],
-  ipucu: '...', choices: [{ t, to, set?: 'bayrak' | ['a','b'], guven?: { kim: +1 }, toast?: 'not', if?: 'koşul', delil?: 'kimlik' }],
+  ipucu: '...', choices: [{ t, to, set?: 'bayrak' | ['a','b'], guven?: { kim: +1 }, toast?: 'not', if?: 'koşul', delil?: 'kimlik',
+                          buyuk?: 'Deniz bunu unutmayacak.' }],
   next?: 'düğüm', route?: [['koşul', 'düğüm'], ['', 'varsayılan']], delil?: 'kimlik', son?: true, gelecek?: '...' }
-// Son (yalnızca son bölümde): { end: 'klasik'|'karanlik'|'sapma'|'komik'|'buruk', ad, t, odul: { ad, aks? }, set?, mood?, on? }
+// Son (yalnızca son bölümde): { end: 'klasik'|'karanlik'|'sapma'|'komik'|'buruk', ad, t, odul: { ad, aks? }, ipucu?, set?, mood?, on? }
 ```
+- **Büyük karar** (`buyuk`): seçeneğe yazılan kısa cümle (boş olamaz; `{ad}` gibi yer tutucular çalışır). Seçilince ekranın üstünde
+  ikonlu bir şerit çıkar ("Hikâyen değişti" + cümle; akışı durdurmaz). Seçeneğin `toast`'ı varsa o da gösterilir, yoksa ilişki notu
+  gösterilmez (cümle onun yerine geçer). Büyük karar **mutlaka `set` koyar** (`k<bölüm>_<konu>_<seçim>`); test denetler. Kayıtta
+  bölümün kararları arasında `buyuk`, bölüm, düğüm ve düğümün sorusu (ekrandaki son satır `?` ile bitiyorsa ya da düğümde `soru: '...'`)
+  ile saklanır; bölüm sonu özetinde "Büyük kararlar", hikâye sonunda "Senin hikâyen" listesinde görünür. Karar düğmesinde
+  "hikâyeyi değiştirecek" işareti çıkar. Büyük karar kullanan bölümde en az 2 büyük karar düğümü olmalı (test; `BUYUK_SIKI=1 npm test`
+  büyük kararı hiç olmayan bölümleri de hata sayar).
+- **Sonun ipucu** (`ipucu`, son düğümünde ya da `sonlar` sözlüğünde): kilitli sonun silüetinin altında görünen, oraya ne tür bir
+  kararın götürdüğünü sezdiren bir cümle. Yolu söylemesin: "Deniz’e sırtını dönersen." gibi. Yazılmazsa son türüne göre genel bir cümle çıkar.
 - Koşul: `'bayrak'`, `'!bayrak'`, `'aras>=3'` (ölçer karşılaştırması). Delil koşulu: `'delil_kimlik'`.
 - Ölçerler (güven/ilişki) 0-5, başlangıç 2; adlarını hikâye seçer (ör. `aras`, `deniz`). `iliskiler: { aras: { ad: "Aras" }, amir: { ad: "Amir", tur: "guven" } }` verilirse (tur guven: kalp yerine ●, not "sana daha çok güveniyor") defterde kalp olarak görünür ve değişince "Aras bunu beğendi ♥" notu çıkar.
 - Deliller: hikâye `deliller: { kimlik: { ad: 'Kısa ad', t: 'Bir cümlelik açıklama' } }` tanımlar; karar ya da düğüm `delil: 'kimlik'` verir; oyuncu defterinde görür.
