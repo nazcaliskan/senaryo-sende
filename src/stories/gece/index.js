@@ -10,13 +10,10 @@ import { bolum8 } from './bolum8.js';
 import { bolum9 } from './bolum9.js';
 import { bolum10 } from './bolum10.js';
 
-// Üçüncü Basamağa Basma · sezonluk dizi (10 bölüm; 4-10. bölümler ikinci hafta). Kanon: docs/GECE_KANON.md.
-// SEZON: yeni karakterler tayfun, orhan, hamdi, nazan, zeynep ve 4-10. bölümler için nermin (ortak cast'ta).
-// Yeni gizli sayaçlar: sir (yabancının izi, 0'dan), cozum (yalnızca 10. bölüm, 0'dan). Sonlar 10. bölümde (sonlar.js).
-// Eski not: Eski kısa hikâye: src/stories/gece.js (kayıt uyumu için duruyor).
-// YENİ KARAKTERLER: kerem (Emlakçı Kerem, bütün bölümler), ses (2. bölüm: duvarın ardındaki ses), nermin (3. bölüm).
-// Gizli ölçer `iz`: kilit delillerin sayacı (0'dan başlar). Kilit deliller: piyano_teli, hali, tapu, mektup, surgu, dugum_defteri.
-// Tam çözüm sonu (e_gunisigi) iz>=4 ile açılır.
+// Üçüncü Basamağa Basma · sezonluk dizi (10 bölüm; 4-10. bölümler ikinci hafta). Kanon ve karar omurgası: docs/GECE_KANON.md.
+// 2026-12 yeniden yazım: her bölümde iki büyük karar (k<bölüm>_<konu>_<seçim>), sekiz son (sonlar.js, koşullar bolum10.js başında).
+// Ölçerler: feride, kerem (kalp), salih, nermin (gizli güven, 2'den), iz (Leman/Nermin çizgisinin delilleri), sir (yabancının izi), 0'dan.
+// Karakterler: salih, feride, kerem (1+), ses (2. bölüm: duvarın ardındaki ses), nermin (3+), tayfun, orhan, hamdi, nazan, zeynep.
 export default { id: 'gece', ad: 'Üçüncü Basamağa Basma', tur: 'Gerilim', sure: 'sezonluk dizi · 10 bölüm', renk: '#7ad0c0', set: 'yali',
   ozet: 'Boş bir yalıya bir hafta göz kulak olacaksın; tek kural mahzene inmemek, ama her gece yarısı aşağıdan yirmi bir vuruş geliyor.',
   cast: { salih: { ad: 'Bekçi Salih', renk: 0x4a4032, sac: 0x9a948c, ek: ['biyik', 'sapka'] }, feride: { ad: 'Komşu Feride', renk: 0x3a5a7a, sac: 0x5a2d16, ek: ['uzun'] },
@@ -27,7 +24,10 @@ export default { id: 'gece', ad: 'Üçüncü Basamağa Basma', tur: 'Gerilim', s
     hamdi: { ad: 'Halıcı Hamdi', renk: 0x5a3a2a, sac: 0xd0ccc4, ek: ['biyik', 'baston'] },
     nazan: { ad: 'Nazan Hanım', renk: 0x6a4a5a, sac: 0xb0a8a0, ek: ['topuz'] },
     zeynep: { ad: 'Avukat Zeynep', renk: 0x2a2a3a, sac: 0x1a1210, ek: ['ceket', 'pantolon'] } },
-  guven: { iz: 0, sir: 0, cozum: 0 },
+  // Gizli sayaçlar: iz, sir; kapı sayaçları basamak, kuzen, saklama (önceki bölümlerin kararları); 10. bölümün iç sayaçları
+  // senet, dogru, suc, zorla, kapi_* (son bölümde yol testi durumları ölçerlerle ayırdığı için bayrak yerine sayaç).
+  guven: { iz: 0, sir: 0, basamak: 0, kuzen: 0, saklama: 0, senet: 0, dogru: 0, suc: 0, zorla: 0,
+    kapi_kayik: 0, kapi_kuzen: 0, kapi_deniz: 0, kapi_misafir: 0, kapi_basamak: 0, kapi_vapur: 0 },
   iliskiler: { feride: { ad: 'Feride' }, kerem: { ad: 'Kerem' } },
   deliller: {
     kupur: { ad: 'Eski gazete kupürü', t: 'On beş kasım: Nermin Sabuncuzade kayıp, en son mahzene inerken görülmüş. Arkasında kurşun kalemle: “Aramayın.”' },
@@ -59,7 +59,7 @@ export default { id: 'gece', ad: 'Üçüncü Basamağa Basma', tur: 'Gerilim', s
     kerem_mesaji: { ad: 'Kerem’in telefonu', t: 'Tayfun’dan Kerem’e, ilk haftadan: “Kutuyu ve tepsiyi anlattığın için sağ ol. Aramızda.”' },
     sirket_kaydi: { ad: 'Şirket kaydı', t: 'Teras Mimarlık: kurucu ortak Orhan Tekin, yüzde altmış hisseyle Tayfun Sabuncuzade. Adres Tayfun’un bürosu. “Alıcının mimarı” satıcının ortağı.' },
     ayakkabi: { ad: 'Orhan’ın ayakkabısı', t: 'Orhan’ın güverte ayakkabılarında tuz çizgisi; tabanın balık kılçığı deseni ve ölçüsü basamaktaki izle aynı.' },
-    sevim_kimligi: { ad: 'Sevim’in nüfus kaydı', t: 'Feride’nin annesi Sevim’in kaydı 1972’de, on yedi yaşında, “geç tescil” ile açılmış. Doğum yeri boş. Leman o yıl kayboldu.' },
+    sevim_kimligi: { ad: 'Sevim’in nüfus kaydı', t: 'Feride’nin annesi Sevim’in kaydı 1972’de, tahminen on sekiz yaşında, “geç tescil” ile açılmış. Doğum yeri boş. Leman o yıl kayboldu.' },
     senet: { ad: 'Kızlar Senedi', t: 'Saadet Hanım’ın 1951 tarihli vasiyetinin aslı, piyanonun sessiz tuşunun altındaki yuvadan. Yalı kızlarındır.' }
   },
   // Sonlar 3. bölümde; eski kısa hikâyenin sonları (e_misafir, e_basamak, e_vapur) aynı anahtar, ad ve ödülle korunur.

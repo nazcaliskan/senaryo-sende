@@ -2,10 +2,52 @@
 
 Önce bunu, sonra `docs/YAZIM_REHBERI.md`'yi ve önceki bölüm dosyalarını oku. Her bölüm bitince özetini ve bayraklarını buraya ekle.
 
+## Karar omurgası (2026-12 yeniden yazım)
+Bütün bölümler yeni kurallarla baştan yazıldı (doğal Türkçe, az konuşma, bölüm başına iki büyük karar, en çok ~8 satırda bir
+eylem). Büyük kararlar `buyuk` cümlesi taşır ve kalıcı `k<bölüm>_<konu>_<seçim>` bayrağı koyar. Eski küçük bayraklar (soz_verdi,
+adini_yazdi, plan_tapu, tayfun_anahtar, vekil_*...) artık yok; aşağıdaki eski "Bölüm" ekleri olay örgüsü için hâlâ büyük ölçüde
+geçerli, bayrak adları ve sahne ayrıntıları için bölüm dosyalarının başındaki notlara bak. Kanon değişiklikleri: `cozum` sayacı
+kalktı (yerine 10. bölüm içi sayaçlar); `nermin` gizli güven ölçeri eklendi (2'den); Nermin'e dokumayı ve yirmi bir vuruşu
+Sevim (Leman) öğretti; 9. bölümde Salih 1996'nın öbür yarısını anlatır (Rüştü Nermin'i üçüncü basamakta kolundan tuttu, zili o
+çaldırdı); noter 14 Kasım saat 21.00'de yalıda; hâkim senet bulunursa 22.00'de gelir. 1. bölüm sesli: eski kayıtlı cümleler aynen korundu.
+
+| Bölüm | Büyük karar 1 | Büyük karar 2 | Sonra nerede görünür |
+|---|---|---|---|
+| 1 | k1_soz_ver / _sor / _alay (Salih'in kuralı) | k1_basamak_bas / _atla / _geri (gece yarısı merdiven, süreli) | 2. Salih'in ilk sözü, kutudaki not ("bastı/basmadı"), duvardaki ses; 3. Nermin'in korkusu; 4. ilk iz; 9. sel; 10. kapi_basamak (basamak sayacı), ep_basamak, ep_kayikhane |
+| 2 | k2_cevap_ad / _soru / _bos (kutuya cevap) | k2_mektup_salih / _kerem / _sakla (Salih'in mektubu) | 2. tepsi notu, duvar; 3. Nermin'in ilk cümlesi, Salih'in cüzdanı, Kerem'in uykusuzluğu; 7. Kerem'in itirafı; 10. ep_misafir, ep_deniz, ep_kayikhane |
+| 3 | k3_sir_tut / _feride / _cik (Nermin'e söz) | k3_tapu_dur / _oyala / _bekle (pazartesi imzası) | 3. Feride sahnesi üç ayrı yol, şafakta kim salonda; 4. Tayfun'un ilk cümlesi, Kerem'in arabası, Nermin; 7. Kerem'in itirafı; 10. saklama/kuzen sayacı, ep_gunisigi, ep_vapur, ep_deniz |
+| 4 | k4_tayfun_al / _ret / _oyun (Tayfun'un zarfı) | k4_not_nermin / _salih / _sakla (çift dipteki L notu) | 4. kilit anahtarı, gece mesajı (Tayfun ya da Kerem); 5. havuzda Salih/Nermin/sen, Orhan'ın ilk cümlesi; 6. defteri kim getirir; 10. Tayfun'un ikinci zarfı, ep_gunisigi, ep_basamak, ep_vapur, ep_kayikhane |
+| 5 | k5_plan_foto / _sor / _kerem (Orhan'ın planı) | k5_feride_soyle / _bekle / _nermin (Feride'nin annesi) | 5. kayıkhane, Kerem; 6. Orhan'ın havuz baskını, Feride hastane bahçesinde, tepsiyi kim indirir; 7. defter sahnesi; 10. kuzen sayacı, dosyadaki plan, ep_kuzenler, ep_beton, ep_deniz |
+| 6 | k6_tayfun_tehdit / _dinle / _kov (hastanede Tayfun) | k6_dehliz_kovala / _seslen / _kapi (dehlizdeki yabancı) | 7. sabah keski, Kerem'e yanlış giden mesaj, Feride'nin evine giriş; 10. ep_kayikhane, ep_beton |
+| 7 | k7_kerem_affet / _soguk / _ajan (Kerem'in itirafı) | k7_polis_git / _gitme (Feride'nin evi) | 8. Kerem kapıda, Nazan'ın evi, polis tutanağı, Zeynep; 9. taşıyıcıların saati (ajan), duruşma; 10. taşıyıcılar akşama kalır, kerem ölçeri (soğuk -2), saklama sayacı, ep_deniz, ep_kuzenler, ep_misafir |
+| 8 | k8_vekil_nermin / _feride / _gizli (mahkemeye kim çıkacak) | k8_kayik_hazir / _yok (Salih'in kayığı) | 8. alacakaranlıkta Nermin, gece Feride; 9. duruşma üç ayrı; 10. kapi_kayik, kuzen/saklama sayacı, ep_kuzenler, ep_misafir, ep_kayikhane |
+| 9 | k9_orhan_kurtar / _canta / _sahil (fırtınada Orhan, süreli) | k9_nermin_tasi / _el / _dehliz (sel basan mahzen, süreli) | 9. Feride'nin evinde delil; 10. Nermin üçüncüye basarak çıkar (_el), levha kayar (_el), Orhan'ın hâli, dosya, ep_gunisigi, ep_kuzenler |
+| 10 | k10_levha_bekle / _zorla | k10_suc_orhan / _kerem / _salih / _yok; k10_teklif_ret / _kabul / _feride; k10_son_* | sonlar |
+
+## Sonlar ve açılma koşulları (2026-12)
+Son bölümde yol testi durumları yalnızca ölçerlerle ayırdığı için bayrak yerine gizli sayaçlar kullanılır (index.js `guven`).
+Önceki bölümlerin kapı sayaçları: `basamak` (k1_basamak_bas, k1_soz_alay), `kuzen` (k3_sir_feride, k5_feride_soyle, k5_feride_nermin,
+k8_vekil_feride), `saklama` (k3_sir_tut, k7_polis_gitme, k8_vekil_gizli). 10. bölüm içi: `senet`, `dogru`, `suc`, `zorla`, `kapi_*`.
+- Senet (j2ok): k10_levha_bekle ve (iz>=3 ya da feride>=4 ya da salih>=4 ya da nermin>=4 ya da k9_nermin_el); olmazsa feride>=3 ise ikinci deneme.
+  k10_levha_zorla: yay kırılır, senet piyanoyla gider.
+- Doğru suçlama (j4ok): k10_suc_orhan ve sir>=4 (Orhan "Siz dediniz" der, noter imzayı bırakır).
+- Kapı sahneleri (j7*): kapi_kayik (k8_kayik_hazir ya da salih>=4, halatı tutarsan), kapi_kuzen (feride>=3 ve kuzen>=1, "Kalırım"),
+  kapi_deniz (kerem>=4, "Sabah yokuşta bekle"), kapi_misafir (saklama>=1, "Getiririm"), kapi_basamak (basamak>=1, "Sabahı bekle"),
+  kapi_vapur (j5'te Tayfun'un zarfını aldın).
+- Son seçim (j8): senet + doğru suçlama: e_gunisigi · senet, suçlama yok: e_misafir · senet yok, doğru suçlama: e_vapur ·
+  ikisi de yok: e_beton. Ayrıca açılmış her kapı: e_kayikhane, e_kuzenler (yeni), e_deniz (yeni), e_misafir, e_basamak, e_vapur.
+- e_gunisigi (klasik, Kirkit) · e_kayikhane (buruk, Kaptan Şapkası) · e_misafir (klasik, Yarım Kalmış Halı) · e_basamak (sapma, Altın Basamak) ·
+  e_vapur (karanlık, Paslı Anahtarlık) · e_beton (karanlık, Gümüş Çakmak) · YENİ e_kuzenler (klasik, "İki Kuzen", Yarım Kalan Şarkı) ·
+  YENİ e_deniz (buruk, "Deniz Gören Ev", Bir Beden Büyük Ceket). Her sondan önce bolum10.js'te bir ep_<son> düğümü oyuncunun büyük
+  kararlarını adıyla anar (en az üç koşullu satır). İpuçları sonlar.js'te.
+- Mini oyunlar: 1 ara (salon) + sohbet (Feride) · 2 kanıt (imza) + sohbet (Feride, isteğe bağlı) + ara (arka duvar) · 3 sıra (otuz yıl) +
+  sohbet (Kerem) · 4 ara (Çengelköy kutusu) + sohbet (Tayfun ya da Kerem) · 5 kanıt (Hamdi) + sohbet (Salih) · 6 sıra (1971 haftası) +
+  kanıt (Nermin) · 7 kanıt (kızların sesi) · 8 ara (Nazan'ın evi) · 9 sıra (halıcı düğümü) · 10 yok (kararlar).
+
 ## Ölçerler
 - İlişki: `feride`, `kerem` (kalp), `salih` (gizli güven). 0-5, başlangıç 2.
-- Gizli sayaçlar (başlangıç 0): `iz` (Nermin/Leman çizgisinin kilit delilleri), `sir` (yabancının, yani Mimar Orhan'ın izini süren deliller),
-  `cozum` (yalnızca 10. bölüm: senedin bulunması +1, doğru suçlama +1).
+- Gizli güven: `nermin` (0-5, başlangıç 2). Gizli sayaçlar (başlangıç 0): `iz` (Nermin/Leman çizgisinin delilleri), `sir` (yabancının, yani
+  Mimar Orhan'ın izini süren deliller) ve kapı sayaçları (bkz. "Sonlar ve açılma koşulları"). `cozum` 2026-12'de kalktı.
 
 ## Karakterler
 - Oyuncu: bir haftalığına (sonra iki) yalıya bekçilik eden kişi. {ad}, {kh}.

@@ -2,328 +2,436 @@ import { N } from '../_ortak.js';
 import { sonlar } from './sonlar.js';
 
 // Üçüncü Basamağa Basma · Bölüm 10 (final): "On Dört Kasım"
-// Biçim: src/stories/yali/bolum2.js'in başındaki açıklamayla aynı. Kanon ve çözüm: docs/GECE_KANON.md.
-// 14 Kasım. Telin iki ucu bağlanır; Nermin aşağıdan çeker, levha kayar, Kızlar Senedi çıkar (ya da levha kilitlenir). Gece dokuzda Tayfun,
-// noter, taşıyıcılar ve Orhan yalıda; Zeynep ve Nazan Hanım da gelir. Suçlama: doğru deliller (sir>=3) varsa Orhan ve onu gönderen Tayfun
-// gösterilebilir. Gece yarısı son yirmi bir vuruş. Şafakta final kararı (eski 3. bölüm kararı buraya taşındı) ve sonlar.
-// ÇÖZÜM: Basamağa basan, kırkıt vuruşlarını taklit eden, sarnıca delik açan, zarfı kesen, Feride'nin evine giren, teli kesen Mimar Orhan
-// Tekin'dir; Tayfun'un Teras Mimarlık'taki ortağı ve onun adına çalışır. Kilit deliller: yabanci_iz, aceleci_vurus, plan, tehdit_notu,
-// mavi_tebesir, ayakkabi, sirket_kaydi (+ yazı, çanta, sahil güvenlik kaydı). Kırmızı ringalar: Kerem (mesajlar), Salih (ifade, cüzdan).
-// Sonlar (sonlar.js; anahtarlar korunur): e_gunisigi cozum>=2 · e_kayikhane salih>=4 · e_misafir · e_basamak · e_vapur · YENİ e_beton cozum<1.
-// Gizli sayaç cozum: senet bulunursa +1, doğru suçlama +1.
-// Mekânlar: yali, mahzen, bahce, iskele.
-// Önceki bölümlerden okunan bayraklar: plan_gece, plan_aksam, plan_sabah, tel_baglandi, piyanoyu_zorla, sarkiyi_dinle, teli_onar,
-//   elini_tuttu, tasidi, dehlizden, orhani_kurtardi, cantayi_aldi, sahil_guvenlik, nazan_tanik, nazana_feride, vekil_nermin, vekil_feride,
-//   vekil_sen, kayik_hazir, kacis_yok, nermin_karar, hali_kurtuldu, defterler_kurtuldu, feride_gizli, yazdirdi, ayakkabi_karsilasti,
-//   ikisini_cekti, adini_seslendi, kerem_gorev, kerem_affedildi, kerem_soguk, mutfak_feride, merdiven_kerem, leman_anildi, gaiplik_sordu,
-//   lavanta_aldi, tepsi_sozu, nermine_soz; delil koşulları delil_leman_defteri, delil_ayakkabi, delil_mavi_tebesir, delil_plan,
-//   delil_sirket_kaydi, delil_tehdit_notu, delil_aceleci_vurus, delil_bahcivan_defteri, delil_sevim_kimligi.
+// 2026-12 yeniden yazım. Kanon ve karar omurgası: docs/GECE_KANON.md
+// Bu bölümde `son: true` yok; bölüm sonlarla (`end`) biter (sonlar.js). Her sondan önce bir ep_ düğümü büyük kararları adıyla anar.
+// 14 Kasım: telin üst ucu, Nermin güneşte ya da gölgede, levha (beklemek ya da zorlamak), akşam altı, saat dokuzda noter,
+// Tayfun ve Orhan; suçlama, Tayfun'un zarfı, gece yarısı son yirmi bir vuruş, kapı sahneleri, 15 Kasım şafağı.
+// Mekânlar: yali, bahce, mahzen, iskele, kuzguncuk_oda.
+// Büyük kararlar: k10_levha_bekle / k10_levha_zorla (j2), k10_suc_orhan / k10_suc_kerem / k10_suc_salih / k10_suc_yok (j4),
+//   k10_teklif_ret / k10_teklif_kabul / k10_teklif_feride (j5), k10_son_* (j8, yalnızca açılmış sonlar).
+// Senet: k10_levha_bekle ve (iz>=3 ya da feride>=4 ya da salih>=4 ya da nermin>=4 ya da k9_nermin_el) ise levha kayar (j2ok);
+//   olmazsa feride>=3 ise ikinci deneme. Doğru suçlama: k10_suc_orhan ve sir>=4.
+// Kapılar bu bölümün sahnelerinde gizli sayaçlarla açılır (yol testi son bölümde durumları yalnızca ölçerlerle ayırır):
+//   kapi_kayik (k8_kayik_hazir ya da salih>=4 ise j7ak'da halatı tutarsan), kapi_kuzen (feride>=3 ve kuzen>=1: k3_sir_feride,
+//   k5_feride_soyle, k5_feride_nermin, k8_vekil_feride; j7bk), kapi_deniz (kerem>=4; j7ck; Kerem'e soğuk durduysan -2),
+//   kapi_misafir (saklama>=1: k3_sir_tut, k7_polis_gitme, k8_vekil_gizli; j7dk), kapi_basamak (basamak>=1: k1_basamak_bas,
+//   k1_soz_alay; j7ek), kapi_vapur (j5'te zarfı aldın). senet (j2ok), dogru (j4ok: k10_suc_orhan ve sir>=4).
+// Son seçim (j8): senet+doğru suçlama: e_gunisigi · senet, suçlama yok: e_misafir · senet yok, doğru suçlama: e_vapur ·
+//   ikisi de yok: e_beton · ayrıca her durumda açılmış kapılar: e_kayikhane, e_kuzenler, e_deniz, e_misafir, e_basamak, e_vapur.
 
-export const bolum10 = { start: 'j1', nodes: {
-  j1: { set: 'yali', bolum: 'Bölüm 10 · On Dört Kasım', mood: 'safak', on: ['salih', 'feride', 'kerem'], lines: [
-    [N, 'On dört kasım. Elli beş yıl önce bu gece bir kız sarnıca kapatıldı. Otuz yıl önce bu gece bir başkası duvarın ardına girdi. Bu sabahsa güneş hiçbir şey olmamış gibi pırıl pırıl.'],
-    [N, 'Lodos dinmiş, deniz yorgun ve gri. Bahçede kırık dallar, devrik saksılar, kayıkhanenin önünde yosun yığını. Ama gül ağacı ayakta ve goncası açık.'],
-    [N, 'Mahzende su çekilmiş. Taşlar ıslak, Nermin’in odası çamur. Ama tezgâh da soba da ayakta, duvardaki S.H. halkası yerinde.'],
-    [N, 'Telin aşağıdaki ucu halkaya bağlı. Gece suyun içinde attığın düğüm, sabah çamurun içinde tutmuş.', 'tel_baglandi'],
-    [N, 'Telin aşağıdaki ucu suda kaybolmuştu. Salih sabah beşten beri çamurda eliyle arıyor. Yedide buluyor; yorgun, ıslak, gülümsüyor: “Babamın teli. Kaçmaz.”', '!tel_baglandi'],
-    [N, 'Salonda battaniyeye sarılı piyano bir metre kaymış. Battaniyeleri söküyorsunuz, bantlar cırt diye kopuyor, piyano yeniden piyano oluyor.'],
-    [N, 'Kerem sabah Zeynep’in ayarladığı doktorla geldi: yaşlı, sakin, soru sormayan bir kadın. Nermin’le yarım saat konuştu, gün ışığına çıkamayan bir kadın için rapor yazdı.', 'gaiplik_sordu'],
-    [N, 'Zeynep’ten mesaj: “Süre akşam altıda doluyor. Hâkimi ikna ettim: altıdan önce kâğıdın yerini bildirirsem aslını görmek için bu gece yalıya gelir. Şartlı. Kâğıt yoksa gelmez.”'],
-    [N, 'Tayfun dün gece bu piyanoyu bir metre kaydırdı. Bu gece dokuzda yanında noter, kamyon ve bir kalemle geri gelecek.'],
-    [N, 'Nazan Hanım bu akşam oksijen makinesiyle dört kat inip yokuş çıkacak. Kerem bunu söylerken sesi titriyor.', 'nazana_feride'],
-    [N, 'Dilekçedeki tanık Nazan Hanım bu akşam geliyor. Hâkim gelirse karşısında bir fırtına gecesini anlatacak.', 'nazan_tanik'],
-    ['salih', 'Yukarıdaki ucu biri bağlayacak. Benim ellerim titrer artık. Doktor heyecan yok dedi. Bu iş heyecan.'],
-    [N, 'Telin üst ucu piyanonun içinde, oluğunda kesik ve kısa. Biri elini piyanoya sokup çekicin altından geçirecek, aşağıdan gelen uçla halıcı düğümüyle bağlayacak.']],
-    ipucu: 'Telin yukarıdaki ucunu kim bağlarsa, bu gecenin en ince işi onun ellerinde olacak.',
+const SON_SATIR = [
+  [N, 'Şafak. On beş kasım. Boğaz’ın üstünde gri bir ışık, martılar bile uyanmamış.'],
+  [N, 'İki hafta önce bu kapıdan bir haftalık bir iş için girmiştin. Şimdi bu evin bütün kapılarının nereye açıldığını biliyorsun.'],
+  [N, 'Buraya kadar verdiğin her karar bu sabah bir kapıyı açtı ya da kapattı.']];
+
+const sonSec = (ana) => [
+  ana,
+  { t: 'Salih’le kayıkhaneye in. Halatı çöz.', to: 'ep_kayikhane', if: 'kapi_kayik>=1', set: 'k10_son_kayikhane',
+    buyuk: 'Şafakta Salih’in kayığının halatını çözdün.' },
+  { t: 'Feride’nin kapısını çal. Kahve onda.', to: 'ep_kuzenler', if: 'kapi_kuzen>=1', set: 'k10_son_kuzenler',
+    buyuk: 'Şafakta iki kuzenin yanında kaldın.' },
+  { t: 'Yokuşta bekleyen Kerem’in arabasına bin.', to: 'ep_deniz', if: 'kapi_deniz>=1', set: 'k10_son_deniz',
+    buyuk: 'Şafakta Kerem’le denizi görmeye gittin.' },
+  { t: 'Tepsiyi al, mahzene in. Üçüncüyü atla.', to: 'ep_misafir', if: 'kapi_misafir>=1', set: 'k10_son_misafir',
+    buyuk: 'Şafakta tepsiyi Nermin’e sen indirdin.' },
+  { t: 'Üçüncü basamağa bütün ağırlığınla bas.', to: 'ep_basamak', if: 'kapi_basamak>=1', set: 'k10_son_basamak',
+    buyuk: 'Şafakta üçüncü basamağa bastın.' },
+  { t: 'Anahtarları Salih’e bırak, ilk vapura yürü.', to: 'ep_vapur', if: 'kapi_vapur>=1', set: 'k10_son_vapur',
+    buyuk: 'Şafakta anahtarları bırakıp ilk vapura bindin.' }];
+
+export const bolum10 = { start: 'g10soguk',
+  onceki: [
+    ['Fırtınada Orhan’ı denizden çektin. Tayfun’un adını verdi.', 'k9_orhan_kurtar'],
+    ['Fırtınada Orhan’ın çantasını aldın: Leman’ın fotoğrafları içindeydi.', 'k9_orhan_canta'],
+    ['Fırtınada sahil güvenliği aradın. TERAS kayda geçti.', 'k9_orhan_sahil'],
+    ['Nermin otuz yıl sonra elini tutarak üçüncü basamağa bastı.', 'k9_nermin_el'],
+    ['Nermin’i kucağında üçüncü basamağın üstünden taşıdın.', 'k9_nermin_tasi'],
+    ['Nermin’i fırtınada dehlizden çıkardın.', 'k9_nermin_dehliz'],
+    ['Piyanonun üstünde bir kart: noter bu gece dokuzda yalıda.']],
+  gorevler: [
+    { id: 'g10_kasim', ad: 'On dört kasım', alt: 'Akşam altıya kadar senet, dokuzda noter, gece yarısı son vuruş. Bu evin kızları için son gün.',
+      adimlar: [{ id: 'tel', ad: 'Telin üst ucunu bağla' }, { id: 'levha', ad: 'Levhayı aç' }, { id: 'delil', ad: 'Delilleri hazırla' },
+        { id: 'suc', ad: 'Doğru kişiyi göster' }, { id: 'zarf', ad: 'Tayfun’un zarfına cevap ver' }], gerek: 3,
+      odul: { not: 'Son gün tamam · bu evin kapıları artık senin kararlarınla açılıyor.' } }],
+  nodes: {
+  g10soguk: { set: 'yali', mood: 'gece', soguk: true, lines: [
+    [N, 'On dört kasım gecesi, saat dokuz. Salonda bir noter, bir mimar ve bir mirasçı var.'],
+    [N, 'Piyanonun kapağı açık. Mahzen kapısı açık. Herkes birini bekliyor.'],
+    [N, 'Ama önce sabahı yaşaman lazım.']],
+    next: 'j0' },
+
+  j0: { set: 'yali', mood: 'safak', bolum: 'Bölüm 10 · On Dört Kasım', on: ['nermin', 'feride', 'kerem'],
+    tepki: [{ satir: 2, secenekler: [{ t: 'Hazırız.', y: 1, cevap: 'Hazır mıyız? İyi.' }, { t: '(teli tut)', y: 0 }, { t: 'Ya olmazsa?', y: -1, cevap: 'Olmazsa da bir sabah olur.' }] }],
+    lines: [
+    [N, 'Sabah yedi. Nermin bu sabah merdiveni çıkarken üçüncüye bastı. Zil çaldı; kimse korkmadı.', 'k9_nermin_el'],
+    [N, 'Sabah yedi. Nermin merdivenin başında, üçüncü basamağın önünde duruyor; yine atlıyor ama bu kez gülümseyerek.', '!k9_nermin_el'],
+    ['nermin', 'Teli aşağıdan ben çekeceğim. Yukarıda biri öbür ucu tutacak. Sevim ablanın düğümüyle bağlayacak.'],
+    [N, 'Telin üst ucu piyanonun içinde, çekicin dibinde bekliyor. Feride ve Kerem piyanonun iki yanında.'],
+    ['feride', 'Ben bağlarım. Annemin düğümü.'],
+    ['kerem', 'Ben de bağlarım. Halıcı düğümü bilmiyorum ama ışık tutarım. Yani, öğrenirim.']],
+    ipucu: 'Telin üst ucunu kim tutarsa, levha açıldığında ilk o görecek.',
     choices: [
-      { t: 'Feride bağlasın. Annesinin kâğıdı.', to: 'j1a', set: 'ust_feride', guven: { feride: +1 } },
-      { t: 'Kerem bağlasın. Işık tutan eller.', to: 'j1a', set: 'ust_kerem', guven: { kerem: +1 } },
-      { t: 'Sen bağla. Nermin’in öğrettiği düğümle.', to: 'j1a', set: 'ust_sen', guven: { salih: +1 } }] },
+      { t: 'Feride bağlasın.', to: 'j0b', set: 'ust_feride', adim: 'g10_kasim.tel', guven: { feride: +1 } },
+      { t: 'Kerem bağlasın, sen ışık tut.', to: 'j0b', set: 'ust_kerem', adim: 'g10_kasim.tel', guven: { kerem: +1 } },
+      { t: 'Sen bağla. Nermin’in düğümünü öğrenmiştin.', to: 'j0b', set: 'ust_sen', adim: 'g10_kasim.tel', guven: { nermin: +1 } }] },
 
-  j1a: { set: 'yali', mood: 'safak', on: ['salih', 'feride', 'kerem'], lines: [
-    [N, 'Feride saçını topuz yapıp hırkanın kollarını sıvıyor, piyanonun içine eğiliyor. Kesik tel ucu parmağını çiziyor ama kanatmıyor.', 'ust_feride'],
-    [N, 'Merdivenin dibinden Nermin’in sesi tarif ediyor: bir ilmek, bir daha, ters çevir, sık. Feride kuzeninin sesiyle kuzeninin düğümünü atıyor.', 'ust_feride'],
-    [N, 'Kerem telefonu dişlerinin arasına alıp ışığı içeri tutuyor, iki eli serbest. Kaşlar çatık, dil dudakta; yapboz yapan çocuk gibi.', 'ust_kerem'],
-    ['kerem', 'Bunu bir gün anneme anlatacağım. Bir piyanonun içinde bir telin ucunu bağladım. Bir kâğıt için. Bir aile için. Annem inanmayacak. İnanır aslında.', 'ust_kerem'],
-    [N, 'Telin ucunu alıp Nermin’in tezgâhında öğrendiğin düğümü atıyorsun: bir ilmek, ters, sık. Parmakların hatırlıyor.', 'ust_sen'],
-    [N, 'Bir gece kirkiti Nermin’le birlikte vurmuştun ve ellerin o geceyi unutmamış; düğüm tek seferde oturuyor.', 'ust_sen'],
-    [N, 'Düğüm oturuyor. Tel bir kez gerilip gevşiyor; aşağıdan Nermin’in eli dokunmuş, bir selam bu. Henüz çekmiyor.'],
-    ['salih', 'Tamam. Bağlandı. Şimdi bekleyeceğiz. Doğru saatte, doğru elle. Babam derdi ki her düğüm bir sözdür. Bu düğüm de bir söz.'],
-    [N, 'Salih dizleri ve kalbiyle kulübesine gidiyor, Kerem Zeynep’i arıyor. Feride pencereden gül ağacına bakıyor ve ağacın dibinde, gölgede birini görüyor.']],
-    next: 'j1b' },
+  j0b: { set: 'yali', mood: 'safak', on: ['feride', 'kerem', 'salih'], lines: [
+    [N, 'Feride düğümü iki saniyede atıyor. Annesinin parmakları gibi.', 'ust_feride'],
+    [N, 'Kerem’in elleri titriyor. Feneri tutuyorsun; düğüm üçüncü denemede oluyor. Kerem kendine şaşırıyor.', 'ust_kerem'],
+    [N, 'Telin iki ucunu yan yana getiriyorsun. Dola, geçir, ters yönden dola, çek. Düğüm oturuyor.', 'ust_sen'],
+    [N, 'Salih kapı eşiğinde, elinde tepsi. Bu sabah tepsi dolu değil; üstünde yalnızca bir bardak çay var.'],
+    ['salih', 'Kayık hazır. Gerekirse.', 'k8_kayik_hazir'],
+    ['salih', 'Kayık bağlı. Kalıyoruz.', 'k8_kayik_yok'],
+    [N, 'Taşıyıcılar öğlen gelecek. Piyano gidecek.', '!k7_kerem_ajan'],
+    [N, 'Taşıyıcılar akşam gelecek. Kerem’in Tayfun’a yazdığı yanlış saat işe yaradı.', 'k7_kerem_ajan']],
+    next: 'j1' },
 
-  j1b: { set: 'bahce', bolum: 'Sabah', on: ['nermin', 'feride'], lines: [
-    [N, 'Gündüz vakti gülün dibinde Nermin. Ağacın gölgesi geniş; Nermin gölgenin içinde, çıplak ayak, omzunda Salih’in eski paltosu.'],
-    [N, 'Gölgenin bir adım ötesi güneş, çimenin üstünde çiy parlıyor. Nermin o parlaklığa ilk kez gözlerini kısmadan bakıyor.'],
-    ['nermin', 'Bugün yedinci gün. Bir hafta, dedim. Söz verdin. Söz düğümü hâlâ bileğimde.', 'nermine_soz'],
-    ['nermin', 'Dün gece merdivene bastım. Zil çaldı. Bütün gece o zil kulağımda. Bir kapı zili gibi. Biri geldi gibi. Ben gelmişim.', 'elini_tuttu'],
-    ['nermin', 'Dün gece beni taşıdın. Basmadım. Bütün gece o basamağı düşündüm. Taşındığımı. Bir daha taşınmak istemiyorum.', 'tasidi'],
-    ['nermin', 'Dün gece deniz beni geri getirdi. Kaçmama izin vermedi. Bu sabah kaçmak istemiyorum zaten. Garip.', 'dehlizden'],
-    [N, 'Feride duvarın üstünde, elinde Hayri’den aldığı lavanta. Duvardan inip Nermin’in yanına geliyor.', 'lavanta_aldi'],
-    [N, 'Feride bahçe duvarının üstünden kuzenini gölgenin içinde görüyor. Duvardan inip yanına, gölgenin içine geliyor.', '!lavanta_aldi'],
-    ['feride', 'Annem burada dururdu, biliyor musun? Gece. Yokuşun öbür tarafından dolaşıp gelir, bahçe duvarının dibinde dururdu. Ben uyuyor sanırdı. Uyumazdım.']],
-    ipucu: 'Nermin gölgenin sınırında. Bir dakika güneşe çıkabilir, gölgede kalabilir ya da kuzeniyle birlikte bir şey yapabilir. Her biri bu gecenin kararına bir ağırlık ekleyecek.',
+  j1: { set: 'bahce', mood: 'safak', on: ['nermin', 'feride'],
+    tepki: [{ satir: 1, secenekler: [{ t: 'Çok güzel.', y: 1, cevap: 'Güzel. Bunu da unutmuşum.' }, { t: '(goncaya bak)', y: 0 }, { t: 'Üşüyeceksin.', y: -1, cevap: 'Otuz yıl üşüdüm. Bir sabah daha.' }] }],
+    lines: [
+    [N, 'Saat dokuz. Güneş bahçe duvarını aşıyor, gül ağacının dibine kadar iniyor.'],
+    ['nermin', 'Gonca açmış. Kasımda.'],
+    [N, 'Nermin kayıkhanenin gölgesinde duruyor. Güneşle arasında iki adım var.'],
+    ['feride', 'Bir dakika. Bir dakika çık. Annem de çıkmıştı, bir kere.']],
+    ipucu: 'Nermin’i güneşe çağırmak ona cesaret de olur, yük de.',
     choices: [
-      { t: '“Bir dakika. Yalnızca bir dakika güneş.”', to: 'j1c', set: 'sabah_gunes', guven: { iz: +1 } },
-      { t: '“Gölgede kal. Bugün çok uzun bir gün.”', to: 'j1c', set: 'golgede_kal', guven: { salih: +1 } },
-      { t: 'Feride’ye işaret et: lavantayı ikisi birlikte bıraksınlar.', to: 'j1c', set: 'kuzenler_gul', guven: { feride: +1 } }] },
+      { t: '“Bir dakika. Ben de seninle.”', to: 'j1b', set: 'sabah_gunes', guven: { nermin: +1 } },
+      { t: '“Gölgede kal. Bugün uzun.”', to: 'j1b', set: 'golgede_kal', guven: { salih: +1 } },
+      { t: 'Feride’nin elini tut, onu Nermin’e götür.', to: 'j1b', set: 'kuzenler_gul', guven: { feride: +1, nermin: +1 } }] },
 
-  j1c: { set: 'bahce', on: ['nermin', 'feride'], lines: [
-    [N, 'Nermin bir adım atıyor; güneş ayaklarına, dizlerine, yüzüne vuruyor. Gözlerini kapatıyor, sen sayıyorsun: on, yirmi, otuz, elli, altmış.', 'sabah_gunes'],
-    [N, 'Bir dakika doldu. Nermin gözünü güneşte açıyor; gözleri sulanıyor ama geri adım atmıyor. Bir dakika daha kalıyor.', 'sabah_gunes'],
-    [N, 'Nermin gülün gövdesine yaslanıyor. “Haklısın. Bugün uzun. Güneşi gece yarısına saklarım. Belki yarın.”', 'golgede_kal'],
-    [N, 'Feride lavantanın yarısını Nermin’e veriyor; ikisi demetleri gülün dibine yan yana bırakıyor. Bir anne için, bir hala için. Aynı kadın için.', 'kuzenler_gul'],
-    ['nermin', 'Annem her on dört kasım buraya bir şey bırakırmış, Salih söyledi. Ben bilmezdim. Bu yıl iki kişi bırakıyoruz. Halam iki kişiye bıraktı kendini.', 'kuzenler_gul'],
-    [N, 'Mahzenin kapısından Salih sesleniyor: saat, Zeynep aradı, Kerem arabayı çalıştırdı. Bu evde artık her şey bir saate bağlı.'],
-    [N, 'Nermin çamurlu ama açık dehlizden kayıkhaneye, oradan odasına, telin ucuna dönüyor; saatini bekleyecek.']],
+  j1b: { set: 'bahce', mood: 'safak', on: ['nermin', 'feride'], lines: [
+    [N, 'Nermin iki adım atıyor. Güneş yüzüne vuruyor; gözlerini kapatıyor, açmıyor. Bir dakika böyle duruyor.', 'sabah_gunes'],
+    ['nermin', 'Sıcak. Unutmuşum.', 'sabah_gunes'],
+    [N, 'Nermin gölgede kalıyor. Ama elini uzatıp parmak uçlarını güneşe koyuyor; avucu ışıkla doluyor.', 'golgede_kal'],
+    [N, 'Feride’yi Nermin’in yanına götürüyorsun. Kuzenler gül ağacının iki yanında duruyor; biri güneşte, biri gölgede.', 'kuzenler_gul'],
+    ['feride', 'Annem burada dururdu. Ben pencereden görürdüm. Şimdi anlıyorum.', 'kuzenler_gul'],
+    [N, 'Öğlene dört saat var.']],
     next: 'j2' },
 
-  j2: { set: 'mahzen', bolum: 'Tel', mood: 'gece', on: ['nermin', 'salih'], lines: [
-    [N, 'Sabah sekiz, Kerem’in saati. Taşıyıcılar bu gece gelecek; sabah ev sizin. Nermin tezgâhın başında, telin ucu avucunda.', 'plan_sabah'],
-    [N, 'Gün batıyor; Feride’nin saati, alacakaranlık. Nermin telin ucunu avucunda tutuyor. Zeynep’in süresine bir saat var.', 'plan_aksam'],
-    [N, 'Nermin’in saati gece yarısıydı ama süre altıda doluyor. Beşe doğru Nermin telin ucunu avucuna alıyor: “Elim bugün başka bir saati de öğrenir. Öğrenmek zorunda.”', 'plan_gece'],
-    [N, 'Salih merdivenin başında. Yukarıda biri levhayı izliyor, aşağıda Nermin. Aralarında duvarların içinden geçen otuz yıllık bir tel.'],
-    ['nermin', 'Yirmi bir vuruş. Sonra tel. Her gece böyle. Bu gece de böyle olacak. Yoksa elim yanılır.'],
-    [N, 'Kirkit iniyor: tak, tak, nefes gibi, eşit. Bu gece sayan sen değilsin, Nermin; sen yalnızca dinliyorsun.'],
-    [N, 'Yirmi bir. Nermin kirkiti bırakıp teli iki eliyle tutuyor ve gözlerini kapatıyor; elleri otuz yılın ağırlığını hatırlıyor.'],
-    [N, 'Bir gece levhayı yukarıdan zorlamaya kalkmıştın ve levha bir kez daha kilitlenmişti. Salih bunu biliyor; dudaklarını ısırıyor.', 'piyanoyu_zorla'],
-    [N, 'Bir gece Feride şarkıyı çalmış ve levhanın ardında bir kâğıdın kıpırdadığını duymuştunuz: şarkının sonu ve aşağıdan bir çekiş.', 'sarkiyi_dinle'],
-    [N, 'Salih büyük harflerle bir plan çizmişti, aşağıdan yukarı bir okla. Plan doğruysa, bu bir dakikalık iş.', 'teli_onar'],
-    [N, 'Doğru çekiş, doğru ağırlık, doğru sıra. Tek bir yanlış hareket levhayı bir daha açılmamak üzere kilitler. Nermin sana bakıyor; elini eline koymanı istiyor gibi. Ya da istemiyor.']],
-    ipucu: 'Levha yalnızca bir kez açılır. Bildiğin kadarını kullan: telin nasıl çaldığını, şarkının nasıl bittiğini, Leman’ın ne yazdığını, Salih’in babasından ne öğrendiğini.',
+  j2: { set: 'yali', mood: 'gergin', bolum: 'Öğle', on: ['feride', 'kerem'], soru: 'Levhayı nasıl açacaksın?', lines: [
+    [N, 'Kapıda bir kamyon duruyor. İki taşıyıcı battaniyelerle iniyor.', '!k7_kerem_ajan'],
+    [N, 'Saat dört. Kerem’in yalanı öğlenden beri taşıyıcıları oyalıyor ama yokuşta kamyonun motoru çalışıyor.', 'k7_kerem_ajan'],
+    [N, 'Nermin aşağıda, tezgâhın başında. Sözleştiniz: yirmi bir vuruş, sonra tel. Yukarıda Feride şarkıyı çalacak; son nota sessiz tuş.'],
+    ['kerem', 'Taşıyıcılar kapıda. On dakika istiyorlar, sonra piyanoyu sarıp götürecekler.'],
+    [N, 'Levhanın kenarı parmaklarının altında. Bir tornavidayla zorlarsan belki açılır. Belki de kırılır.']],
+    ipucu: 'Bu kâğıdı aşağıdaki kız açmalı. Ama kapıda bir kamyon var.',
     choices: [
-      { t: '“Her gece çektiğin gibi çek, Nermin. Tel sana alışık.”', to: 'j3', if: 'iz>=4', set: 'cekis_nermin', guven: { cozum: +1 } },
-      { t: 'Feride’ye seslen: “Şarkıyı çal.” Son notada Nermin çeksin.', to: 'j3', if: 'feride>=4', set: 'cekis_sarki', guven: { cozum: +1, feride: +1 } },
-      { t: 'Leman’ın son sayfası: kızların sesinin çıktığı yer. “Önce şarkı, sonra tel.”', to: 'j3', if: 'delil_leman_defteri', set: 'cekis_defter', guven: { cozum: +1 } },
-      { t: '“Salih Usta, babanın düğümü. Sen say, Nermin çeksin.”', to: 'j3', if: 'salih>=4', set: 'cekis_salih', guven: { cozum: +1, salih: +1 } },
-      { t: 'Bekleme. Yukarı koş, levhayı bıçakla kaldır.', to: 'j3x', set: 'levha_zorlandi' }] },
+      { t: 'Bekle. Nermin’in vuruşlarını, Feride’nin şarkısını bekle.', to: 'j2r', set: 'k10_levha_bekle', adim: 'g10_kasim.levha',
+        buyuk: 'Levhayı zorlamadın. Aşağıdaki kızın açmasını bekledin.' },
+      { t: 'Tornavidayı al, levhayı yukarıdan zorla.', to: 'j2z', set: 'k10_levha_zorla', guven: { nermin: -1, zorla: +1 },
+        buyuk: 'Kamyon kapıdayken levhayı yukarıdan zorladın.' }] },
 
-  j3: { set: 'yali', mood: 'gece', on: ['feride', 'kerem'], delil: 'senet', lines: [
-    [N, 'Nermin tek ve yavaş bir çekişle çekiyor. Yukarıda çekiç kalkıyor, tuş iniyor ve şarkının son notası otuz yıl sonra ilk kez, yukarıda biri dinlerken, tertemiz çalıyor.', 'cekis_nermin'],
-    [N, 'Feride o basit, çocukça şarkıyı çalıyor, son notada parmağını sessiz tuşta tutuyor. Aşağıda Nermin çekiyor, tuş kendiliğinden iniyor. İki kuzenin elinden tek bir nota.', 'cekis_sarki'],
-    [N, 'Kızların sesinin çıktığı yer: Feride çalıyor, son notada aşağıdan tel geliyor. Leman’ın sırası bu. Elli beş yıl önce kurulan saat tam vaktinde işliyor.', 'cekis_defter'],
-    [N, 'Salih merdivenin başında babasının sesiyle sayıyor: bir, iki, çek. Sesi titremiyor. Babasının düğümü, babasının sayısı, oğlunun ağzından.', 'cekis_salih'],
-    [N, 'Çekiç kalkarken pirinç yay geriliyor, ince bir tık. Levha bir parmak, bir parmak daha kayıyor. Altında kibrit kutusu derinliğinde bir yuva.'],
-    [N, 'Yuvanın içinde muşambaya sarılmış, kırmızı bir iple bağlanmış ince bir paket var. Muşamba kurumuş ama sağlam ve ip söz düğümüyle düğümlenmiş.'],
-    [N, 'Feride paketi alıyor ama düğümü çözmüyor, Nermin’i bekliyor. Nermin çıkıyor, üçüncüye basıyor, zil çalıyor. Kimse irkilmiyor.'],
-    [N, 'Düğümü ikisi birlikte çözüyor. Muşambanın içinden katlı, kalın, sararmış bir kâğıt; üstünde bir mühür: S.'],
-    [N, '“Ben, Saadet, bu yalıyı kızlarıma ve kızlarımın kızlarına bırakırım. Oğullarım oturur, dinlenir ama satamaz. Bu ev bir kızı kaybederse ötekini bekler.” Altında imza ve tarih: bin dokuz yüz elli bir.'],
-    [N, 'Kâğıdın arkasında başka bir mürekkeple, yuvarlak, genç bir el yazmış: “Bu kâğıdı bulan kız: basamağa bas. Geldiğini söyle. L.”'],
-    ['feride', 'Annemin el yazısı. Annemin kâğıdı. Annemin annesinin annesinin.'],
-    ['nermin', 'Basamağa bas. Geldiğini söyle. Ben bastım. Az önce. Bilmeden. Halam elli beş yıl önce bana söylemiş. Bilmeden yaptım.'],
-    [N, 'Kerem fotoğrafı Zeynep’e gönderiyor, bir dakika sonra telefon çalıyor. Zeynep sevinçten bağırıyor; Kerem telefonu kulağından uzak tutup gülüyor.']],
-    next: 'j3b' },
+  j2r: { set: 'yali', mood: 'gergin', on: ['feride', 'kerem'], lines: [
+    [N, 'Feride çalmaya başlıyor. Aşağıdan vuruşlar geliyor: bir, iki, üç... aynı aralıkla, sabırla.'],
+    [N, 'Taşıyıcılar kapıda duruyor. Kerem önlerine geçip kollarını açıyor. “Bir şarkı” diyor. “Bir şarkı bekleyin.”']],
+    route: [['iz>=3', 'j2ok'], ['feride>=4', 'j2ok'], ['salih>=4', 'j2ok'], ['nermin>=4', 'j2ok'], ['k9_nermin_el', 'j2ok'], ['', 'j2yok']] },
 
-  j3x: { set: 'yali', mood: 'gergin', on: ['feride', 'kerem'], lines: [
-    [N, 'Koşarak çıkarken üçüncüye basıyorsun, zil çalıyor. Piyanoya eğilip bıçağı levhanın kenarına sokuyorsun. Aşağıda Nermin henüz çekmedi.'],
-    [N, 'Bıçak levhanın altına giriyor ve bastırıyorsun. İçeriden bir tık, bir tık daha, sonra kısa, kuru, metalik bir çıt. Yay kırıldı.'],
-    [N, 'Nermin teli çekiyor; çekiç kalkıyor, nota çalıyor. Ama levha kıpırdamıyor. Kırık yay onu kilitlemiş. Elli beş yıllık mekanizma bir anlık aceleye yenilmiş.'],
-    ['feride', 'Ne yaptın? Ne yaptın? Annemin...'],
-    [N, 'Feride elini ağzına bastırıyor. Aralıktan bir muşambanın köşesi görünüyor. Bir parmak ötede; ama o parmak duvar kadar kalın.'],
-    [N, 'Salih bir şey demeden başını çok yavaş iki yana sallıyor. Babası da dalı yanlış yerden budayan çırağa böyle sallardı herhalde.'],
-    ['salih', 'Zorla açılan kapının ardındaki bir daha açmaz. Babam söylerdi. Ben de söyledim. Kâğıt orada. Ama artık onu bir marangoz çıkarır, bir hâkim izin verirse. Bu gece değil.'],
-    [N, 'Zeynep’in süresine birkaç saat var ve Tayfun dokuzda gelecek. Kâğıt bir parmak ötede, kırık bir yayın ardında, ulaşılmaz duruyor.']],
-    next: 'j3b' },
-
-  j3b: { set: 'yali', bolum: 'Akşam', mood: 'gergin', on: ['feride', 'kerem', 'zeynep'], lines: [
-    [N, 'Akşamüstü Zeynep elinde bir çanta dosya, kolunun altında bir şemsiye, ağzında bir kurşun kalemle geliyor ve kapıdan girer girmez piyanoya bakıyor.'],
-    ['zeynep', 'Kâğıt nerede? Göster. Dur. Dokunmadan göster.', 'cozum>=1'],
-    [N, 'Feride muşambayı açıyor ve Zeynep gözlüğünü indirip okuyor, bir kez, iki kez. Sonra gözlüğünü çıkarıp silinecek bir şey yokken siliyor.', 'cozum>=1'],
-    ['zeynep', 'Elli bir. Mühür. İmza. Ve arkasında bir kızın notu. Bir hâkim bunu görünce önce kızar, sonra okur, sonra kızmaz. Hâkim yolda. Saat yedide burada. Şartlı, ama burada.', 'cozum>=1'],
-    ['zeynep', 'Levha kilitli mi? Yay kırık mı? Peki. Bir marangoz, bir bilirkişi, bir tutanak. Bir hafta. Ama süremiz bu akşam. Elimizde ne varsa onu konuşacağız. Bir aile, bir tanık, bir kayıt. Bir de bu kâğıdın bir parmağı.', 'cozum<1'],
-    [N, 'Zeynep’e Orhan’ın çantasını gösteriyorsun: maket bıçağı, pense, tebeşir, fotoğraflar. Eldivenle tek tek poşete koyuyor: “Bunu polis görmeli. Ama önce hâkim.”', 'cantayi_aldi'],
-    [N, 'Dün gece Orhan iskelede titreyerek her şeyi anlatmıştı. Zeynep kalemini bırakıyor: “Bir tanık daha. En beklenmedik olanı.”', 'orhani_kurtardi'],
-    [N, 'Zeynep dosyaları diziyor: şirket kaydı, tekne ruhsatı, sahil güvenlik kaydı, İsmail’in defteri, Nazan Hanım’ın beyanı. İki hafta, tek masada.'],
-    ['zeynep', 'Tayfun dokuzda gelecek. Noteriyle. Bir satış vaadi imzalatmak istiyor, mahkemenin kararını beklemeden. Ben de buradayım. Ama bu gece ben konuşmayacağım. Sen konuşacaksın. Bir hafta orada olan sen.'],
-    [N, 'Kerem piyanonun yanında, Feride annesinin hırkasıyla kanepede, Salih kapıda. Nermin ise mahzende ve dokuzda yukarı çıkıp çıkmayacağına henüz karar vermedi.'],
-    [N, 'Tayfun gelmeden önce son bir hamle yapabilirsin ve o hamle bu akşamın ne olacağını belirleyecek.']],
-    ipucu: 'Tayfun gelmeden bir saat var. Elindekini mahkemeye bağlarsan bir kalkan, Tayfun’u beklersen bir hazırlık, Nermin’in yanına inersen bir yoldaş kazanırsın.',
+  j2yok: { set: 'yali', mood: 'gergin', on: ['feride', 'kerem'], lines: [
+    [N, 'Yirmi birinci vuruş. Feride’nin parmağı sessiz tuşa iniyor. Tel geriliyor, çekiç kalkıyor ama levha kıpırdamıyor.'],
+    [N, 'Aşağıdan Nermin’in sesi geliyor: “Çektim. Çekiyorum.” Yay bir yerde takılmış.'],
+    ['feride', 'Bir daha. Baştan çalarım. Annem hiçbir şarkıyı bir kerede çalmazdı.']],
+    ipucu: 'Bir kere daha denemek için hem zaman hem güven lazım.',
     choices: [
-      { t: '“Zeynep, hâkimi ara. Ne varsa bu gece burada görsün.”', to: 'j4', set: 'mahkemeye_kos', guven: { kerem: +1 } },
-      { t: 'Bütün delilleri masaya diz. Sırayla. Tayfun’u bekle.', to: 'j4', set: 'tayfunu_bekle', guven: { sir: +1 } },
-      { t: 'Mahzene in. Nermin’in yanında ol, dokuza kadar.', to: 'j4', set: 'nermin_yaninda', guven: { salih: +1 } }] },
+      { t: '“Bir daha, Feride. Baştan.”', to: 'j2ok', if: 'feride>=3', set: 'ikinci_deneme' },
+      { t: 'Taşıyıcılara yol ver. Piyano gitmeden levhayı kurtaramazsın.', to: 'j3', set: 'senet_yok' }] },
 
-  j4: { set: 'yali', bolum: 'Saat 21.00', mood: 'gergin', on: ['tayfun', 'orhan', 'zeynep', 'kerem', 'feride'], lines: [
-    [N, 'Saat dokuz. Siyah araba yokuştan iniyor, arkasından bir kamyon, onun arkasından da arka camında yelken çıkartması olan küçük, beyaz bir araba.'],
-    [N, 'Tayfun deve tüyü paltosu, elinde çakmak, salona giriyor. Yanında gözlüklü bir noter, arkada iki taşıyıcı, en arkada Orhan.'],
-    [N, 'Orhan’ın yüzü solgun. Dün fırtınada senin eline tutunmuştu; bu akşam gözünü yerden kaldırmıyor.', 'orhani_kurtardi'],
-    [N, 'Orhan’ın yüzü solgun. Dün akşam suya düştü ve sarı çantası sende kaldı; bu akşam elleri boş ve o ellerle ne yapacağını bilmiyor.', 'cantayi_aldi'],
-    [N, 'Orhan solgun ama gülümsüyor. Dün sahil güvenliğe “motor arızası” deyip bir saatte salıverildi. Gülümseme yerinde ama çatlak.', 'sahil_guvenlik'],
-    [N, 'Taşıyıcılar sökülmüş battaniyelere bakıp birbirine, sonra Tayfun’a bakıyor. Tayfun elini kaldırıyor; ikisi kollarını kavuşturup kapının yanında bekliyor.'],
-    [N, 'Nermin merdivenin dibinde, kapının aralığından salonu dinliyor. Otuz yıl her şeyi bir aralıktan dinledi. Bu gece de öyle ama aralık artık yukarıda.', 'nermin_yaninda'],
-    ['tayfun', 'İyi akşamlar. Herkes burada. Ne güzel. Bir aile toplantısı gibi. Noter Bey, buyurun, şuraya. Bu masaya. Bu masada çok şey imzalandı.'],
-    [N, 'Zeynep kalkıp kendini tanıtıyor. Tayfun elini sıkmadan gülümsüyor: “Bir avukat. Bekçimizin mi? Ne lüks.”'],
-    [N, 'Kapıda ses, Kerem koşuyor: Nazan Hanım bir komşunun kolunda, oksijen makinesi sepette, basamakları tek tek çıkmış. Feride kalkıyor, Nazan Hanım ona uzun uzun bakıyor.', 'nazana_feride'],
-    ['nazan', 'Sevim’in burnu. Kızım. Gel bakayım. Yakına gel.', 'nazana_feride'],
-    [N, 'Kapıda Kerem’in kolunda tanık Nazan Hanım. Oturup hortumunu düzeltiyor, Tayfun’a bir kere bakıyor. Tayfun o bakışı taşıyamayıp gözünü kaçırıyor.', 'nazan_tanik'],
-    ['tayfun', 'Şimdi. Satış vaadi. Mahkeme yarın şerhi kaldıracak. Bu akşam imzalarız, sabah tapuda tamamlarız. Bekçimiz anahtarları teslim eder. Piyano kamyona. Herkes evine.'],
-    [N, 'Bekçi. Herkes sana bakıyor, Tayfun da. Zeynep başını hafifçe sallıyor: konuş, bir hafta orada olan sendin.'],
-    [N, 'Biri üçüncü basamağa bastı, vuruşları taklit etti, sarnıca delik açtı, zarfı kesti, bir kadının evine girdi, teli kesti. O biri bu salonda. Ya da onu gönderen.'],
-    [N, 'Masada her şey, ya da elindeki kadarı duruyor: bir deliğin, bir izin, bir tebeşirin, bir kâğıdın, ya da yalnızca bir şüphenin delilleri.']],
-    ipucu: 'Bir haftanın sonunda birini göstereceksin. Doğru deliller elindeyse doğru yüzü gösterebilirsin. Değilse göstereceğin yüz bir masumun yüzü olabilir.',
+  j2ok: { set: 'yali', mood: 'gergin', on: ['feride', 'kerem'], delil: 'senet', lines: [
+    [N, 'Feride şarkıyı baştan çalıyor. Bu kez yavaş. Aşağıda vuruşlar da yavaşlıyor; iki kız aynı aralıkta.', 'ikinci_deneme'],
+    [N, 'Yirmi birinci vuruş. Feride’nin parmağı sessiz tuşa iniyor. Ses yok. Ama piyanonun içinde bir yay çıt diye geriliyor.'],
+    [N, 'Pirinç levha kendiliğinden yana kayıyor. Altındaki yuvada katlanmış, sararmış bir kâğıt duruyor.'],
+    [N, 'Saadet Hanım’ın el yazısı: “Bu ev kızlarındır. 1951.” Arkasında başka bir el, Leman’ın eli: “Bu kâğıdı bulan kız: basamağa bas. Geldiğini söyle. L.”'],
+    ['kerem', 'Taşıyıcılar gitsin. Gitsinler. Piyano kalıyor.']],
+    ipucu: 'Bu kâğıdı kimin eline koyarsan, bu ev onun sesini duyacak.',
     choices: [
-      { t: 'Orhan’ı göster: iz, tebeşir, yazı, plan, şirket kaydı. Ve onu gönderen Tayfun’u.', to: 'j5a', if: 'sir>=3', set: 'dogru_suclama', guven: { cozum: +1 } },
-      { t: 'Kerem’i göster: Tayfun’la yazışan, anahtarı olan, komisyon bekleyen.', to: 'j5b', set: 'kerem_suclandi', guven: { kerem: -2 } },
-      { t: 'Salih’i göster: otuz yıl önceki ifade, banka cüzdanı, kapalı kapılar.', to: 'j5c', set: 'salih_suclandi', guven: { salih: -2 } },
-      { t: 'Kimseyi gösterme. Yalnızca “İmza yok” de.', to: 'j5d', set: 'kimse_suclanmadi' }] },
+      { t: 'Kâğıdı Zeynep’e götür. Mahkemeye.', to: 'j3', set: 'senet_bulundu', guven: { iz: +1, senet: +1 } },
+      { t: 'Kâğıdı aşağı, Nermin’in eline götür.', to: 'j3', set: 'senet_bulundu', guven: { nermin: +1, senet: +1 } },
+      { t: 'Kâğıdı Feride’ye ver. Annesinin yazısı arkasında.', to: 'j3', set: 'senet_bulundu', guven: { feride: +1, senet: +1 } }] },
 
-  j5a: { set: 'yali', mood: 'gergin', on: ['tayfun', 'orhan', 'zeynep', 'kerem', 'feride'], lines: [
-    [N, 'Salonun ortasında, herkesin önünde Orhan’a dönüyorsun ve sesin titremiyor. Bir haftalık bir bekçinin sesi bu, ama o bir hafta bir ömür kadar uzundu.'],
-    [N, 'İlk sabah, herkes salondayken biri üçüncü basamağa basmıştı: tuzlu, büyük, kaymaz tabanlı bir ayakkabı izi.', 'delil_yabanci_iz'],
-    [N, 'Telefonunda o izin fotoğrafı, yanında Orhan’ın gül ağacının dibindeki izi var: balık kılçığı ve ökçenin önünde aynı çentik.', 'delil_ayakkabi'],
-    [N, 'Nermin yanındayken bahçenin altından gelen o aceleci yirmi bir vuruş, bir keskinin sesini örtmek içindi.', 'delil_aceleci_vurus'],
-    [N, 'Orhan’ın planında havuzun altında hiçbir resmî kâğıtta olmayan, girilmeden çizilmiş bir oda var: SARNIÇ, KURU KISIM.', 'delil_plan'],
-    [N, 'Basamaktaki mavi daire, yani marangoz tebeşiri, Orhan’ın kaleminde, kartvizitinde, ökçesinde ve Tayfun’un kolunda.', 'delil_mavi_tebesir'],
-    [N, 'Kutudaki tehdit teknik büyük harflerle yazılmıştı ve Orhan’ın yazdığı teslim tutanağında da aynı R var.', 'delil_tehdit_notu'],
-    [N, 'Şirket kaydı: Teras Mimarlık, Orhan yüzde kırk, Tayfun yüzde altmış. Alıcının mimarı aslında satıcının ortağı.', 'delil_sirket_kaydi'],
-    [N, 'Sarı çantayı masaya koyuyorsun: maket bıçağı, pense, mavi tebeşir, siyah kalem ve Feride’nin evinden çalınan fotoğraflar, L. 1969.', 'cantayi_aldi'],
-    [N, 'İskele meydanındaki fotoğrafta Tayfun’un eli Orhan’ın göğsünde; bir talimat.', 'ikisini_cekti'],
-    [N, 'Ve dehlizde bir gece, “Orhan Bey?” diye seslendiğinde dönen bir baş.', 'adini_seslendi'],
-    [N, 'Masada iki hafta sıra sıra dizili. Noter gözlüğünü takıyor; okumaması gerekirken bir bekçinin dizdiği kâğıtları okuyor.', 'tayfunu_bekle'],
-    [N, 'Orhan önce susuyor, sonra yere konuşuyor; dün gece iskelede söylediklerinin aynısı: kâğıdı bul, delik aç, zarfı kes, o kadının evine gir, teli kes. “Ben ölçerim. Ben sadece ölçerim.”', 'orhani_kurtardi'],
-    [N, 'Orhan’ın gülümsemesi düşüyor, Tayfun’a bakıyor. Tayfun ona bakmıyor. Orhan bu salonda yalnız olduğunu anlıyor.', '!orhani_kurtardi'],
-    ['orhan', 'Tayfun Bey. Siz dediniz. Babanızın kâğıtlarında bir sarnıç vardı, dediniz. Bul, dediniz. Ben buldum. Kızın sesini taklit et, dediniz. Ettim. Ben mimarım. Ben bunları neden...'],
-    [N, 'Tayfun’un çakmağı açılıyor, kapanıyor, açılıyor. Bu sefer kapanmıyor. Hiç yakmadığı çakmağı bir an yakacak gibi duruyor.'],
-    [N, 'Noter kâğıtlarını sessizce çantasına geri koyuyor, çünkü bir noter sessizce kalkar. Zeynep telefonunu kulağına götürüyor: hâkim yolda.'],
-    ['tayfun', 'Babam bu evi hiç sevmezdi. Ben de sevmedim. Ama satmayı severdim. Bekçi. İyi bir bekçiymişsiniz. Çok iyi.']],
-    next: 'j5e' },
-
-  j5b: { set: 'yali', mood: 'gergin', on: ['tayfun', 'orhan', 'zeynep', 'kerem', 'feride'], lines: [
-    [N, 'Kerem’e dönüyorsun: mesajlar, ilk hafta, kutu, tepsi, anahtarlar, komisyon ve bir annenin evi.'],
-    [N, 'Salona sessizlik çöküyor. Feride bir şeyi anlamaya çalışıyor, Zeynep kalemini bırakıyor, Nazan Hanım’ın oksijen makinesi hırıldıyor.'],
-    [N, 'Kerem’in yüzü önce bembeyaz, sonra kıpkırmızı, sonra bomboş. Telefonunu açık hâlde masaya bırakıyor: Tayfun’un mesajları, hiçbirine cevap yok.'],
-    ['kerem', 'Bir yemekte bir hikâye anlattım. Kedi sanıyordum. Sonra hiçbir şey söylemedim. Bunu sana anlatmıştım. Bir gece. Kapında. Ellerim boştu.'],
-    [N, 'Nazan Hanım sandalyesinde oksijen hortumunu çıkarıp sana bakıyor. Bir şey demiyor, demesine gerek yok.', 'nazana_feride'],
-    [N, 'Tayfun ilk kez gözlerine kadar çıkan geniş, rahat bir gülümsemeyle gülümsüyor ve çakmağını kapatıp cebine koyuyor.'],
-    ['tayfun', 'Bakın. Bekçimiz bile emlakçımızdan şüpheleniyor. Bu evde kimse kimseye güvenmiyor. Noter Bey, devam edelim. Mahkeme yarın karar verir. Bu gece bir vaat imzalarız.'],
-    [N, 'Orhan köşede kıpırdamıyor; yüzünde rahatlama var. İki haftadır peşinde olduğun gölge şimdi senin yanlış bakışının arkasına saklanıyor.'],
-    [N, 'Kerem durmadan kapıya yürüyüp çıkıyor; arabanın kapısı, motor, yokuş. Bu sefer yokuşun başında durmuyor.']],
-    next: 'j5e' },
-
-  j5c: { set: 'yali', mood: 'gergin', on: ['tayfun', 'orhan', 'zeynep', 'salih', 'feride'], lines: [
-    [N, 'Salih’e dönüyorsun; kapı pervazında, şapkası elinde. Otuz yıl önceki ifade, banka cüzdanı, kapalı kapılar, sürgüler, tepsiler.'],
-    [N, 'Sessizlik. Feride kalkıp oturuyor, Kerem önce sana sonra Salih’e bakıyor. Merdivenin dibindeki aralıktan Nermin bu cümleyi duyuyor.'],
-    [N, 'Salih bir şey söylemiyor. Bir haftada sana pek çok kez bir şey söylememişti, ama bu sessizlik onlardan değil; bu, bir kapının kapanma sesi.'],
-    ['salih', 'Otuz yıl önce de böyle olmuştu. Bir salon. Bir masa. Herkes bana baktı. Ben de aynı şeyi söyledim. Onu mahzene ben indirdim. Doğruydu. Şimdi de doğru. Ama sen... sen bilirdin.'],
-    [N, 'Feride kalkıp sana bakıyor ve gözlerinde bir şey kırılıyor. Annesini kurtaran adamın oğlunu gösteriyorsun, hem de babasının feneri cebindeyken.'],
-    [N, 'Tayfun keyifle çakmağını açıp kapatıyor. Bir bahçıvan, bir mahzen, bir kız; hikâye otuz yıl önceki yerine, herkesin bildiği yere geri döndü.'],
-    ['tayfun', 'Bakın. Otuz yıl sonra yine aynı yerdeyiz. Bahçıvanlar fazla şey bilir, derdi babam. Noter Bey. Devam edelim mi?'],
-    [N, 'Salih şapkasını başına koyup kapıdan çıkıyor ve kulübesine gidiyor. Kapıyı arkasından kapatıp sürgüsünü çekiyor; sesini duyuyorsun.'],
-    [N, 'Kimse köşedeki Orhan’a bakmıyor. Bir hafta boyunca peşinde olduğun gölge, şimdi yaşlı bir adamın sırtının arkasında kayboluyor.']],
-    next: 'j5e' },
-
-  j5d: { set: 'yali', mood: 'gergin', on: ['tayfun', 'orhan', 'zeynep', 'kerem', 'feride'], lines: [
-    [N, 'Kimseyi göstermiyorsun. Ellerini masaya koyup “İmza yok” diyorsun. “Bu gece burada kimse bir şey imzalamayacak.”'],
-    [N, 'Tayfun bir bekçinin noterin önünde “imza yok” demesine gülüyor. Ama gülüşün altında hesap dönüyor: bu bekçi neyi biliyor?'],
-    ['tayfun', 'Siz bir bekçisiniz. Anahtarları teslim edersiniz. İmza sizin değil. Ama peki. Bu gece imza yok. Yarın mahkeme şerhi kaldırır, sabah tapuda. Sizsiz.'],
-    [N, 'Zeynep sana bakıyor; gözünde soru: elinde ne vardı, neden göstermedin? Belki yoktu. Belki vardı da emin değildin.'],
-    [N, 'Orhan gözleri yerde, köşede duruyor. Bir hafta boyunca peşinde olduğun gölge, bu gece kimsenin bakmadığı bir köşede rahat rahat nefes alıyor.'],
-    [N, 'Noter çantasını kapatıyor ve taşıyıcılar piyanoya bakıyor. Tayfun bekleyin der gibi elini kaldırıyor: bu gece değil, yarın.']],
-    next: 'j5e' },
-
-  j5e: { set: 'yali', mood: 'gergin', on: ['tayfun', 'zeynep'], lines: [
-    [N, 'Tayfun kapıya yürüyüp eşikte duruyor ve paltosunun cebinden çıkardığı krem rengi, kalın kâğıttan bir zarfı sana uzatıyor.'],
-    ['tayfun', 'Bir teklif. Bekçi kalın. Bir yıl. Bu evde. Kira yok, maaş iki katı. Ya da Salih Usta’nın köyünde bir ev, deniz manzaralı, merdivensiz. Ne isterseniz. Yeter ki yarın sabah bu kâğıtlar bu masada olmasın.'],
-    [N, 'Pencereden gece bahçesi: gül, bir dal lavanta, kayıkhanenin kapısı. Tayfun bir an babasının hiç sevmediği bahçeye bakıyor.'],
-    [N, 'Zarf havada ve Tayfun’un eli titremiyor. Ama çakmak öbür elinde ve kapağı açık.'],
-    ['zeynep', 'Bu bir rüşvet teklifi. Ben duydum. Noter Bey de duydu. Lütfen devam edin, Tayfun Bey. Çok öğretici.', 'dogru_suclama'],
-    [N, 'Zeynep bir şey söylemiyor; bu gece sözü sana bıraktı ve senin sözün de bir hamle.', '!dogru_suclama'],
-    [N, 'Kızlar Senedi masada, muşambanın üstünde duruyor. Tayfun ona bakmamaya çalışıyor; bütün salonda bakmamaya çalıştığı tek şey o.', 'cozum>=2'],
-    [N, 'Piyanonun levhası kilitli ve kâğıt bir parmak ötede. Tayfun bunu bilmiyor, ya da biliyor ve zarfı tam da bu yüzden uzatıyor.', 'levha_zorlandi']],
-    ipucu: 'Tayfun’un son hamlesi. Reddedersen bir kapı kapanır, Kerem’e bırakırsan bir sözleşme konuşur, Feride’ye bırakırsan bir aile.',
+  j2z: { set: 'yali', mood: 'gergin', on: ['feride', 'kerem'], lines: [
+    [N, 'Tornavidayı levhanın kenarına sokup bastırıyorsun. Bir şey çıt diye kırılıyor; içeride, yayın olduğu yerde.'],
+    [N, 'Levha bir milim kayıyor ve duruyor. Bir daha kıpırdamıyor. Aşağıdan Nermin’in sesi: “Çekemiyorum. Bir şey koptu.”'],
+    ['feride', 'Annemin düzeneği. Elli beş yıl bekledi.'],
+    [N, 'Taşıyıcılar piyanoyu battaniyeye sarıyor. Levhanın arkasında bir kâğıdın köşesi görünüyor; ulaşamıyorsun.']],
+    ipucu: 'Kırılan bir şeyin arkasından bakmak da bir karardır.',
     choices: [
-      { t: 'Zarfı alma. Kapıyı aç: “İyi geceler, Tayfun Bey.”', to: 'j6', set: 'teklif_ret', guven: { salih: +1 } },
-      { t: '“Kerem, sözleşmeyi oku. Bekçinin yükümlülükleri.”', to: 'j6', set: 'teklif_sozlesme', guven: { kerem: +1 } },
-      { t: 'Feride’ye dön: “Bu evin kızı burada. Ona sorun.”', to: 'j6', set: 'teklif_feride', guven: { feride: +1 } }] },
+      { t: 'Piyanonun gidişine bak.', to: 'j3', set: 'senet_yok' },
+      { t: 'Taşıyıcılara bağır, sonra vazgeç.', to: 'j3', set: 'senet_yok', guven: { kerem: +1 } }] },
 
-  j6: { set: 'mahzen', bolum: 'Gece yarısı', mood: 'gece', on: ['nermin'], lines: [
-    [N, 'Tayfun zarfıyla, noteriyle, kamyonuyla gitti. Orhan ise arabasında, yokuşun başında, kontağı çevirmeden oturuyor.'],
-    [N, 'Zarfı almayıp kapıyı açtın. Tayfun eşikte bir an durdu, sonra çıktı ve kapı arkasından Salih’in eliyle kapandı.', 'teklif_ret'],
-    [N, 'Kerem sözleşmeyi madde madde, yüksek sesle okudu. Tayfun dördüncü maddede kapıya yürüdü.', 'teklif_sozlesme'],
-    [N, 'Feride kalkıp Tayfun’a baktı ve tek bir kelime söyledi: “Kuzenim.” Tayfun o kelimeyi duyunca bir an yaşlandı, sonra çıktı.', 'teklif_feride'],
-    [N, 'Hâkim saat onda geldi; yaşlı, yorgun, dikkatli. Kâğıdı okudu, Nazan Hanım’ı dinledi, raporu aldı. Mahzene inmeden kapıda durdu: “Yarın sabah. Gün ışığında.”', '!levha_zorlandi'],
-    [N, 'Hâkim gelmedi. Zeynep aradı: süre doldu, dosya yarın sabah yeniden açılacak ve bir parmak ötedeki kâğıt bir marangozu bekliyor.', 'levha_zorlandi'],
-    [N, 'Gece yarısına beş var. Mahzende, Nermin’in odasında çamur, lavanta ve soba kokusu, tezgâh ve yarım halı var.'],
-    [N, 'Sabah salona taşınan yarım halıyı Nermin gece tezgâha geri kurmuş. Son sıra eksik; uzun saçlı kadının elindeki kâğıt bitmemiş.', 'hali_kurtuldu'],
-    [N, 'Otuz yıllık defterler halının üstünde kuruyor. Nermin yeni bir defter açmış; ilk sayfa boş, tarih on dört kasım.', 'defterler_kurtuldu'],
-    [N, 'Bir gece bu tezgâhın başında birlikte dokumuştunuz ve kirkiti tutan ellerin bu gece de kaşınıyor. Nermin bunu görüp gülümsüyor.', 'dokudu'],
-    [N, 'Nermin elinde kirkitle tezgâhın başında. Bu gece son sırayı vuracak; otuz yılın son yirmi bir vuruşu, belki de ilki.'],
-    ['nermin', 'Bu gece yanımda biri olsun. Kim olursa. Otuz yıl tek başıma vurdum. Bu gece birinin duymasını istiyorum. Bir duvarın ardından değil. Yanımda.'],
-    [N, 'Merdivenin başında Feride, kapıda Kerem, dördüncü basamakta soluklanan Salih. Herkes inmiş. Ama Nermin’in yanındaki tabure tek kişilik.']],
-    ipucu: 'Son vuruşlarda Nermin’in yanında biri duracak. Kimi o tabureye oturtursan, bu gece o kişiyle hatırlanacak.',
+  j3: { set: 'yali', mood: 'gergin', bolum: 'Akşam altı', on: ['zeynep'], lines: [
+    ['zeynep', 'Mahkemeyi aradım. Kâğıdın yerini bildirdim. Hâkim bu gece onu görmeye gelecek. Saat onda.', 'senet_bulundu'],
+    ['zeynep', 'Saat altı. Süre doldu. Şerh kalkıyor. Dokuzda noter gelirse imza atılır.', 'senet_yok'],
+    [N, 'Zeynep elindeki dosyayı masaya bırakıyor: şirket kaydı, Sevim’in nüfusu, doktor raporu.'],
+    [N, 'Orhan’ın planının fotoğrafı da dosyada.', 'k5_plan_foto'],
+    [N, 'Orhan’ın çantasındaki maket bıçağı, mavi tebeşir, “Bugün sekizinci gün” kâğıdı da dosyada.', 'k9_orhan_canta'],
+    [N, 'Sahil güvenliğin TERAS kaydı da dosyada.', 'k9_orhan_sahil'],
+    ['zeynep', 'Dokuzda Tayfun gelecek. Orhan’ı da getirecek. Birini göstermek istiyorsan elinde ne var, bilmen lazım.']],
+    ipucu: 'Delillerini toplarsan söyleyeceğin isim ağırlaşır. Birinin yanında olursan, o da senin yanında olur.',
     choices: [
-      { t: 'Feride’yi tabureye oturt. Kuzenler yan yana.', to: 'j6a', set: 'son_feride', guven: { feride: +1 } },
-      { t: 'Kerem’in elini tut, ikiniz kapıda ışık tutun.', to: 'j6a', set: 'son_kerem', guven: { kerem: +1 } },
-      { t: 'Salih otursun. Otuz yıl kapıyı o tuttu.', to: 'j6a', set: 'son_salih', guven: { salih: +1 } }] },
+      { t: 'Zeynep’le delilleri tek tek masaya diz.', to: 'j4', set: 'deliller_dizildi', adim: 'g10_kasim.delil', guven: { sir: +1 } },
+      { t: 'Nazan Hanım’ı ve Kerem’i kapıda karşıla.', to: 'j4', set: 'nazan_geldi', guven: { kerem: +1 } },
+      { t: 'Aşağı in, Nermin’in yanına otur.', to: 'j4', set: 'nermin_yaninda10', guven: { nermin: +1 } }] },
 
-  j6a: { set: 'mahzen', mood: 'gece', on: ['nermin', 'feride', 'kerem', 'salih'], lines: [
-    [N, 'Feride tabureye oturuyor, Nermin kirkiti ona veriyor, elini onun elinin üstüne koyuyor. Kuzen kuzene, halasının öğrettiği gibi.', 'son_feride'],
-    [N, 'Kerem’in eli elinde, telefonun ışığı tezgâha düşüyor. İkinizin eli de titremiyor; kapının eşiğinde bir ışığı birlikte tutuyorsunuz.', 'son_kerem'],
-    [N, 'Salih tabureye çöküyor. Otuz yıl bu kapının öbür yanında durdu; bu gece içeride. Bıyığının altında bir şey kıpırdıyor.', 'son_salih'],
-    [N, 'Saat on iki. Tak.'],
-    [N, 'Tak. Tak. Nefes gibi, eşit. Elli beş yıl önce bir sarnıçta başladı, otuz yıl bir duvarın ardında sürdü. Bu gece kapı açık, herkesin önünde konuşuyor.'],
-    [N, 'On dokuz, yirmi, yirmi bir. Nermin teli çekiyor, yukarıda şarkının son notası: temiz, uzun, evin, bahçenin, Boğaz’ın her köşesine yayılan bir nota.'],
-    [N, 'Nota sönüyor, kimse konuşmuyor. Nermin kirkiti bırakıyor. Halının son sırası bitmiş; merdivenin başındaki kadının elindeki kâğıtta küçük, kırmızı bir S var.'],
-    [N, 'Feride’nin gözü sende. İki hafta önce pencerede fincan kaldıran kadın şimdi bir mahzende sana bakıyor ve bakışını saklamıyor.', 'feride>=4'],
-    [N, 'Işık söndü ama Kerem’in eli hâlâ elinde. Karanlıktan korkan Kerem bu gece karanlıkta, elini bırakmadan gülümsüyor.', 'kerem>=4'],
-    [N, 'Salih dolu gözlerle sana bakıyor. Otuz yıllık yükün yarısı bu gece senin omzuna geçti. Biliyor.', 'salih>=4'],
-    ['nermin', 'Yarın sabah bir karar. Sen ver, dedim ya. Yine diyorum. Ama ben de bir şey söyleyeceğim. Bu gece ilk kez, yukarı çıkınca, merdivenin üçüncü basamağına bakmayacağım. Ona basıp basmayacağımı, sabah, güneşi görünce bileceğim.']],
-    next: 'j6b' },
-
-  j6b: { set: 'bahce', bolum: 'Gece 01.00', mood: 'gece', on: ['feride', 'nazan', 'kerem'], lines: [
-    [N, 'Gece biri geçiyor. Gülün dibindeki sandalyede Nazan Hanım battaniyeye sarınmış, oksijen makinesi ayağının dibinde fısıldıyor. “Sabahı görmeden gitmem” demiş. Gitmemiş.'],
-    [N, 'Feride yanında, çimenin üstünde dizlerini karnına çekmiş, Nazan Hanım’ı dinliyor: bir fırtına gecesi, bir mutfak, bir tepsi tatlı, bir kurdele.'],
-    ['nazan', 'Senin annen benim mutfağımda sabaha kadar oturdu. Kocalarımız denizdeydi. Ben ağlıyordum. O ağlamıyordu. Bana dedi ki: “Nazan, ben bir kere bir yerden çıktım. Bir daha hiçbir yere kapanmam. Korkma.” Ben de korkmadım.'],
-    ['nazan', 'Sonra bir şaka gibi o lafı etti. Leman. Ben anladım. Sana da söylemek isterdim. Kırk yıl. Kimse sormadı. Sen sormadın, kızım. Sorsaydın söylerdim.'],
-    [N, 'Feride ağlarken gülüyor ve Nazan Hanım’ın elini tutuyor. Nazan Hanım elini çekmiyor; bu sefer “Bırak, terliyor” bile demiyor.'],
-    [N, 'Kerem annesine ve Feride’ye, sonra sana bakıyor. İki hafta önce yalı satmaya gelmişti; şimdi annesi bir yabancının elini tutuyor ve yabancı ağlıyor.'],
-    ['kerem', 'Annem kimseye bu kadar uzun konuşmaz. Bana bile. Bu ev annemi de konuşturdu. Ya da Feride. Ya da sen. Hep sen diyorum galiba.'],
-    [N, 'Zeynep yalının basamağında, ekran ışığında dilekçe yazıyor. Arada bahçeye bakıp gülümsüyor, devam ediyor.'],
-    [N, 'Salih kulübesinin kapısında gül ağacına bakıyor. Elli beş yıl önce babası bu bahçede yedi gece tek başına oturdu. Bu gece herkes uyanık ve kimse yalnız değil.'],
-    [N, 'Gök açık, yıldızlar parlıyor. Mahzen kapısı, kayıkhane, bahçe kapısı açık. Bu gece bu evde kapalı kapı yok.']],
-    next: 'j7' },
-
-  j7: { set: 'bahce', bolum: 'Şafak · 15 Kasım', mood: 'safak', on: ['nermin', 'salih', 'feride', 'kerem'], lines: [
-    [N, 'On beş kasım, şafak. Otuz yıl önce bu sabahın tarihi sahte bir imzanın altına yazılmıştı. Bu sabah gülün goncası tam açık.'],
-    [N, 'Hayri’nin lavanta demeti gülün dibinde, çiyle ıslanmış. Yalıda otuz yıldır kokan lavantanın kaynağı bu sabah açık açık toprağın üstünde.', 'kuzenler_gul'],
-    [N, 'Dün sabah Nermin bir dakika güneşte durmuştu. Bu sabah kayıkhanenin kapısında, gölgenin sınırında, o dakikayı hatırlayan bir yüzle bekliyor.', 'sabah_gunes'],
-    [N, 'Kimse uyumadı: Salih şapkası elinde kulübenin kapısında, Feride gülün yanında, Kerem elinde iki karton kahveyle duvarın dibinde, Nazan Hanım sandalyesinde uyukluyor.'],
-    [N, 'Nermin kayıkhanenin kapısında, gölgenin içinde duruyor. Doğu ağarıyor ve ışık suyun üstünden yürüyerek geliyor.'],
-    [N, 'Salondaki masada iki haftanın bütün delilleri duruyor: piyano teli, halı, sahte imza, Salih’e mektup, sürgü, İsmail’in defteri, Leman’ın defteri, Orhan’ın ayakkabısı, mavi tebeşir, şirket kaydı.'],
-    [N, 'Ve Kızlar Senedi: Saadet’in mührü, Leman’ın notu. Bu kâğıdı bulan kız: basamağa bas.', 'cozum>=2'],
-    [N, 'Kızlar Senedi bir parmak ötede, kırık bir yayın ardında kaldı; bir marangozu ve bir hâkimi bekliyor. Bu sabah masada yok.', 'levha_zorlandi'],
-    [N, 'Orhan’ın yüzü bu salonda hiç açılmadı, Tayfun’un çakmağı hiç yanmadı. Gölge yokuşun başında, bir arabada sabahı bekliyor.', '!dogru_suclama'],
-    [N, 'Ellerin yarım ve Tayfun’un kamyonu yokuşun başında sabahı bekliyor.', 'cozum<1'],
-    [N, 'Salih’in ve senin hazırladığınız kayık iki kat sarılı halatıyla rıhtımda duruyor. Kimse istemese de bir kaçış hazır.', 'kayik_hazir'],
-    [N, 'Salih’e kimse kaçmayacak demiştin. Salih bu sabah kayıkhanenin kapısına değil, mahzen kapısına bakıyor.', 'kacis_yok'],
-    [N, 'Kararı Nermin’e bırakmıştın, Nermin ise bu sabah sana bırakıyor. Bir kararın iki el arasında gidip gelmesi, tıpkı bir tel gibi.', 'nermin_karar'],
-    [N, 'Salih sana bakıyor; halatı, feneri, otuz yıl kapıyı tutan elleri bomboş. Sana kayığını verecek gibi duruyor.', 'salih>=4'],
-    ['nermin', 'Karar senin. Bu gece kapımı sen açtırdın. Ne dersen onu yapacağım. Bir haftalığına değil. Gerçekten.'],
-    [N, 'Mahzenin dibinden, kimse çekmediği hâlde tel bir kez titriyor. Piyano çalmıyor, yalnızca titriyor; sanki ev de senin cevabını bekliyor.']],
-    ipucu: 'Bir an kaldı. Kimin yanında durduğun, son sözün kime ait olacağını belirleyecek.',
+  j4: { set: 'yali', mood: 'gece', bolum: 'Saat dokuz', on: ['tayfun', 'orhan', 'kerem', 'salih'], soru: 'Kimi göstereceksin?', lines: [
+    [N, 'Saat dokuz. Tayfun salona bir noterle giriyor. Arkasında Orhan; yüzü solgun, sana bakmıyor.', 'k9_orhan_kurtar'],
+    [N, 'Saat dokuz. Tayfun salona bir noterle giriyor. Arkasında Orhan; alnında bir yara bandı.', '!k9_orhan_kurtar'],
+    [N, 'Kerem’in koluna girmiş, oksijen tüpünü tekerlekli bir çantada çeken Nazan Hanım da kapıda.', 'nazan_geldi'],
+    ['tayfun', 'Noter Bey, buyurun. Evrak hazır. Şerh bu akşam itibarıyla kalktı.', 'senet_yok'],
+    ['tayfun', 'Bir kâğıt bulmuşsunuz. Duydum. Kâğıt kâğıttır. Noter Bey, buyurun.', 'senet_bulundu'],
+    [N, 'Tayfun çakmağını açıp kapatıyor. Salondaki herkes sana bakıyor.'],
+    ['tayfun', 'Sizin bir diyeceğiniz var mı, bekçi? Bu evde kim ne yaptı?']],
+    ipucu: 'Gösterdiğin kişi bu gece bu salondan nasıl çıkacağını belirleyecek. Delilin yetmezse, isim havada kalır.',
     choices: [
-      { t: 'Nermin’in yanına git. Elini uzat.', to: 'j8', set: 'safak_nermin', guven: { iz: +1 } },
-      { t: 'Salih’in yanına git. Halatın ucunu tut.', to: 'j8', set: 'safak_salih', guven: { salih: +1 } },
-      { t: 'Feride’nin yanına git. Gülün dibine.', to: 'j8', set: 'safak_feride', guven: { feride: +1 } }] },
+      { t: 'Orhan’ı göster: “Dehlizden giren, zarfı kesen, Feride’nin evine giren o. Kimin için çalıştığını da söylesin.”', to: 'j4r', set: 'k10_suc_orhan', adim: 'g10_kasim.suc', guven: { suc: +1 },
+        buyuk: 'Noterin önünde Orhan’ı ve arkasındaki Tayfun’u gösterdin.' },
+      { t: 'Kerem’i göster: “Tepsiyi, kutuyu Tayfun’a ilk o anlattı.”', to: 'j4r', set: 'k10_suc_kerem', guven: { kerem: -2 },
+        buyuk: 'Noterin önünde Kerem’i suçladın.' },
+      { t: 'Salih’i göster: “Otuz yıl önce o kızı mahzene o indirdi.”', to: 'j4r', set: 'k10_suc_salih', guven: { salih: -2 },
+        buyuk: 'Noterin önünde Salih’i suçladın.' },
+      { t: 'Kimseyi gösterme. “Benim diyeceğim yok.”', to: 'j4r', set: 'k10_suc_yok',
+        buyuk: 'Noterin önünde kimseyi göstermedin.' }] },
 
-  j8: { set: 'bahce', mood: 'safak', on: ['nermin', 'salih', 'feride', 'kerem'], lines: [
-    [N, 'Nermin’in soğuk, nasırlı, kök boyasından kızarmış eli elinde. Gölgenin sınırında duruyorsunuz ve ışık bir adım ötede.', 'safak_nermin'],
-    [N, 'Halatın ucu elinde, öbür ucunu Salih tutuyor. İki kişi tutarsa kayık kaçmaz, demişti babası; biri tutarsa hem kayık kaçar hem adam.', 'safak_salih'],
-    [N, 'Feride’nin omzu omzunda, annesinin gülünün kokusu etrafınızda. Parmaklarının arasına bir şey bırakıyor: ilk haftadan kalma kurumuş bir gül yaprağı.', 'safak_feride'],
-    [N, 'Kerem duvarın dibinden kahveleri getirip birini sana uzatıyor: “İlk sabahki kahve. Borcumu ödüyorum. Tapudan önce. Ya da tapu yerine.”', 'kerem>=4'],
-    ['feride', 'Bu sabah sana bir şey söyleyeceğim, sonra ne olursa olsun pişman olmayacağım. Gitme.', 'feride>=4'],
-    [N, 'Güneşin ilk ışığı gülün tepesine, servinin tepesine, kulübenin damına, sonra kayıkhanenin kapısına, Nermin’in ayaklarının bir adım önüne değiyor.'],
-    [N, 'Nazan Hanım sandalyesinde uyanıp gözlerini kısarak gün ışığına bakıyor. “Deniz” diyor. “Sevmem. Ama bu sabah güzel.”'],
-    [N, 'Zeynep basamakta bilgisayarını kapatıyor; yazdığı dilekçenin son satırında bir karar için bir boşluk bırakmış.'],
-    [N, 'Bütün ev bekliyor: perdeler, piyano, fotoğraflardaki yüzler, mahzenin dibindeki tel, üçüncü basamak. İki haftadır her şey bu sabaha doğru akıyor.']],
-    ipucu: 'Bütün deliller ve kâğıt elindeyse gerçeği gün ışığına çıkarabilirsin. Salih sana yeterince güveniyorsa kayığını verir. Elinde hiçbir şey kalmadıysa Tayfun’un sabahı gelir. Basamak ise her zaman orada.',
+  j4r: { set: 'yali', mood: 'gece', on: ['tayfun', 'orhan'], lines: [
+    [N, 'Salon susuyor. Noter kalemini masaya bırakıyor.']],
+    route: [['suc<=0', 'j4zayif'], ['sir>=4', 'j4ok'], ['', 'j4zayif']] },
+
+  j4ok: { set: 'yali', mood: 'gece', on: ['tayfun', 'orhan', 'zeynep'], lines: [
+    [N, 'Zeynep dosyayı açıyor: şirket kaydı, yüzde altmış Tayfun Sabuncuzade. Basamaktaki izin fotoğrafı, Orhan’ın ayakkabısı.'],
+    ['orhan', 'Siz dediniz, Tayfun Bey. Kâğıdı bul dediniz. Delik aç dediniz. O kadının evine gir dediniz.'],
+    [N, 'Tayfun çakmağını kapatıyor. Bu kez açmıyor.'],
+    ['tayfun', 'Babam bu kâğıdı bütün ömrü boyunca aradı. Ben üç yılda buldum sandım.'],
+    [N, 'Noter evrakını çantasına koyuyor. “Bu imza bu gece atılmaz” diyor.']],
+    ipucu: 'Tayfun yenildiğini biliyor. Ama elinde son bir zarf var.',
     choices: [
-      { t: 'Seneti ve delilleri masaya diz: “Nermin yaşıyor. Bu ev kızlarının. Satış yok.”', to: 'e_gunisigi', if: 'cozum>=2', set: 'son_cozum' },
-      { t: 'Kayıkhanenin kapısını aç. Nermin’i Salih’le denize çıkar.', to: 'e_kayikhane', if: 'salih>=4', set: 'son_deniz' },
-      { t: 'Sırrı sakla. Alıcıyı Feride’nin paşa efsanesiyle korkut.', to: 'e_misafir', set: 'son_sir' },
-      { t: 'Mahzene in ve üçüncü basamağa bilerek bas.', to: 'e_basamak', set: 'son_basamak' },
-      { t: 'Anahtarları Salih’e bırak. İlk vapura yetiş.', to: 'e_vapur', set: 'son_vapur' },
-      { t: 'Kamyonun sesini dinle. Tayfun’un sabahına teslim ol.', to: 'e_beton', if: 'cozum<1', set: 'son_beton' }] },
+      { t: 'Tayfun’un gözüne bak, bekle.', to: 'j5', set: 'dogru_suclama', guven: { sir: +1, dogru: +1 } }] },
 
+  j4zayif: { set: 'yali', mood: 'gece', on: ['tayfun', 'orhan'], lines: [
+    ['orhan', 'Ben mimarım. Ölçü aldım. Bu kadar.', 'k10_suc_orhan'],
+    ['tayfun', 'İddia güzel. Delil? Noter Bey, devam edelim.', 'k10_suc_orhan'],
+    [N, 'Kerem’in yüzü bembeyaz. Bir şey diyemiyor. Nazan Hanım oğlunun koluna yapışıyor.', 'k10_suc_kerem'],
+    ['kerem', 'Doğru. Anlattım. Ama ben... Peki. Doğru.', 'k10_suc_kerem'],
+    [N, 'Salih başını kaldırmıyor. Otuz yıl önce de böyle durmuştu, karakolda.', 'k10_suc_salih'],
+    ['salih', 'İndirdim. Kapıda bekledim. Gerisini kimseye söylemem.', 'k10_suc_salih'],
+    [N, 'Tayfun gülümsüyor. “Kimsenin bir şey dememesi en iyisi” diyor.', 'k10_suc_yok'],
+    [N, 'Orhan salonun köşesinde, ayakkabılarına bakıyor. Kimse ona bakmıyor.']],
+    ipucu: 'Tayfun kazandığını sanıyor. Elinde bir zarf var.',
+    choices: [
+      { t: 'Tayfun’un gözüne bak, bekle.', to: 'j5', set: 'suclama_zayif' }] },
+
+  j5: { set: 'yali', mood: 'gece', on: ['tayfun'], soru: 'Tayfun’un zarfını ne yapacaksın?', lines: [
+    [N, 'Tayfun paltosunun iç cebinden kalın bir zarf çıkarıyor. Herkesin göreceği şekilde, ama sesini alçaltarak.'],
+    ['tayfun', 'Bir haftalık bekçiye iki yıllık para. Yarın sabah gidersiniz, kimse bir şey sormaz.'],
+    ['tayfun', 'Ben size bir kere zarf verdim. Aldınız. Bu ikincisi.', 'k4_tayfun_al'],
+    ['tayfun', 'Bir kere geri çevirdiniz. Bu sefer daha kalın.', 'k4_tayfun_ret'],
+    [N, 'Zarfın kapağından paranın kenarı görünüyor. Feride odanın öbür ucundan sana bakıyor.']],
+    ipucu: 'Bu zarfı alırsan bu evden bir kapı açılır: dışarıya giden.',
+    choices: [
+      { t: 'Zarfı geri it: “Bekçilik paranla olmaz.”', to: 'j5b', set: 'k10_teklif_ret', adim: 'g10_kasim.zarf', guven: { salih: +1, feride: +1 },
+        buyuk: 'Tayfun’un son zarfını geri çevirdin.' },
+      { t: 'Zarfı al, cebine koy.', to: 'j5b', set: 'k10_teklif_kabul', guven: { feride: -2, nermin: -1, kapi_vapur: +1 },
+        buyuk: 'Tayfun’un son zarfını aldın.' },
+      { t: 'Zarfı al, Feride’ye uzat: “Senin evinin parası.”', to: 'j5b', set: 'k10_teklif_feride', adim: 'g10_kasim.zarf', guven: { feride: +1 },
+        buyuk: 'Tayfun’un zarfını Feride’ye verdin.' }] },
+
+  j5b: { set: 'yali', mood: 'gece', on: ['tayfun', 'feride'], lines: [
+    [N, 'Tayfun zarfı geri alıyor. Bir şey diyecek, demiyor.', 'k10_teklif_ret'],
+    [N, 'Zarf cebinde ağır. Feride gözlerini senden çeviriyor.', 'k10_teklif_kabul'],
+    [N, 'Feride zarfı alıp ortadan ikiye yırtıyor. Paralar halıya dağılıyor; Tayfun eğilip toplamıyor.', 'k10_teklif_feride'],
+    ['feride', 'Annemin evi satılık değildi. Hiç olmadı.', 'k10_teklif_feride'],
+    [N, 'Saat on. Kapıda bir hâkim ve bir zabıt kâtibi. Hâkim yuvadaki kâğıda bakıyor, sonra mahzen kapısına.', 'senet_bulundu'],
+    [N, '“Yarın sabah” diyor. “Gün ışığında. Hanımefendinin kendisini de görmek isterim.”', 'senet_bulundu'],
+    [N, 'Saat on. Noter evrakını toparlıyor. Tayfun imzasını yarın sabaha bırakıyor; sabah dokuzda.', 'senet_yok'],
+    [N, 'Tayfun paltosunu iliklerken pencereden bahçeye bakıyor. Gül ağacına. Bir şey söylemeden çıkıyor.']],
+    next: 'j6' },
+
+  j6: { set: 'mahzen', mood: 'gece', bolum: 'Gece yarısı', on: ['nermin'],
+    tepki: [{ satir: 1, secenekler: [{ t: 'Son kez.', y: 1, cevap: 'Son kez. Belki. Bakarız.' }, { t: '(kirkiti al)', y: 0 }, { t: 'Neden son?', y: -1, cevap: 'Çünkü yarın sabah başka bir şey başlıyor.' }] }],
+    lines: [
+    [N, 'Gece yarısı. Nermin’in tezgâhı sudan çıkarılıp kurutulmuş. Son halının son sırası bekliyor.'],
+    ['nermin', 'Yirmi bir vuruş. Son sıra. Biri benimle vursun.'],
+    [N, 'Kirkit bir tane. Ama tezgâhın başında üç kişilik yer var.']],
+    ipucu: 'Son vuruşları kiminle vurduğun, bu evin son gecesini kiminle geçirdiğini söyler.',
+    choices: [
+      { t: 'Feride vursun. Annesinin vuruşu.', to: 'j6b', set: 'son_feride', guven: { feride: +1 } },
+      { t: 'Salih vursun. Otuz yıl dinledi.', to: 'j6b', set: 'son_salih', guven: { salih: +1 } },
+      { t: 'Sen vur. Nermin saysın.', to: 'j6b', set: 'son_sen', guven: { nermin: +1 } }] },
+
+  j6b: { set: 'mahzen', mood: 'gece', on: ['nermin'], lines: [
+    [N, 'Feride kirkiti alıyor. Nermin elini Feride’nin elinin üstüne koyuyor. Yirmi bir vuruş; iki el, bir kirkit.', 'son_feride'],
+    [N, 'Salih tezgâhın başına çömeliyor. Kirkiti tutuşu beceriksiz; Nermin gülüyor. Salih her vuruşta dudaklarıyla sayıyor.', 'son_salih'],
+    [N, 'Kirkiti alıyorsun. Nermin yanında, gözleri kapalı sayıyor. Yirmi birde ellerini çırpıyor, bir kere.', 'son_sen'],
+    [N, 'Nermin teli çekiyor. Yukarıda, salonda, nota çalıyor. Uzun, temiz.'],
+    [N, 'Halının son sırasının altına küçük bir kâğıt iliştiriyor. Üstüne kırmızı yünle bir S işlemiş.']],
+    next: 'j7a' },
+
+  // Kapı sahneleri: önceki kararlar tutarsa son seçimde bir kapı açılır.
+  j7a: {
+    route: [['k8_kayik_hazir', 'j7ak'], ['salih>=4', 'j7ak'], ['', 'j7b']] },
+
+  j7ak: { set: 'iskele', mood: 'gece', on: ['salih'], lines: [
+    [N, 'Gece birde Salih kayıkhanede. Kayığın ipini çözmüş, yeniden bağlamış, yine çözmüş.'],
+    ['salih', 'Kayık hazır. Köydeki ev de hazır. Merdiveni yok, denize bakan bir penceresi var.'],
+    ['salih', 'Nermin Hanım isterse sabah gideriz. İstemezse kayık bağlı kalır. Sen ne dersin?']],
+    ipucu: 'Bir kaçış yolu açık tutmak da bir karardır.',
+    choices: [
+      { t: '“Halatı ben tutarım. Sabah karar verirsiniz.”', to: 'j7b', set: 'halat_tut', guven: { salih: +1, kapi_kayik: +1 } },
+      { t: '“Kayık bağlı kalsın, Salih Usta.”', to: 'j7b', set: 'kayik_bagli' }] },
+
+  j7b: {
+    route: [['feride<=2', 'j7c'], ['kuzen>=1', 'j7bk'], ['', 'j7c']] },
+
+  j7bk: { set: 'bahce', mood: 'gece', on: ['feride', 'nazan'], lines: [
+    [N, 'Gül ağacının dibinde Feride oturuyor. Yanında Nazan Hanım; ikisi bir battaniyeyi paylaşmış.'],
+    ['nazan', 'Annen bu gülün dibinde bir kere ağlamıştı. Ben gördüm. Sonra hiç ağlamadı.'],
+    ['feride', 'Nermin’le bir ev. Yan evde ya da burada, fark etmez. İki kuzen, bir şarkı.'],
+    ['feride', 'Kalır mısın? Bir haftalığına değil.']],
+    ipucu: 'Feride bir şey istemeyi otuz yıl sonra öğrendi.',
+    choices: [
+      { t: '“Kalırım.”', to: 'j7c', set: 'kuzen_kal', guven: { feride: +1, kapi_kuzen: +1 } },
+      { t: '“Bilmiyorum, Feride.”', to: 'j7c', set: 'feride_belirsiz' }] },
+
+  j7c: {
+    route: [['kerem<=3', 'j7d'], ['', 'j7ck']] },
+
+  j7ck: { set: 'yali', mood: 'gece', on: ['kerem'], lines: [
+    [N, 'Yalının kapısında Kerem bekliyor. Elinde bir fener; yakmış, bu kez korkmadan.'],
+    ['kerem', 'Komisyon gitti. Annem deniz görmeyecek galiba. Ama bugün güldü; ben de güldüm.'],
+    ['kerem', 'Sabah arabayla bir yere gideceğim. Denize. Yanımda biri olsa iyi olur.']],
+    ipucu: 'Kerem ilk kez kendi için bir şey istiyor.',
+    choices: [
+      { t: '“Sabah yokuşta bekle.”', to: 'j7d', set: 'deniz_bekle', guven: { kerem: +1, kapi_deniz: +1 } },
+      { t: '“İyi yolculuklar, Kerem.”', to: 'j7d', set: 'kerem_veda' }] },
+
+  j7d: {
+    route: [['saklama>=1', 'j7dk'], ['', 'j7e']] },
+
+  j7dk: { set: 'mahzen', mood: 'gece', on: ['nermin'], lines: [
+    [N, 'Mahzene son kez iniyorsun. Nermin tezgâhın başında, mumun yanında.'],
+    ['nermin', 'Sırrımı tuttun. Herkes çıkmamı istiyor. Sen istemedin.'],
+    ['nermin', 'Biraz daha burada kalsam? Bir hafta. Ya da bir yıl. Sen tepsiyi getirsen.']],
+    ipucu: 'Birini saklamak onu korumak da olabilir, hapsetmek de.',
+    choices: [
+      { t: '“Getiririm. Her sabah.”', to: 'j7e', set: 'tepsi_getir', guven: { nermin: +1, kapi_misafir: +1 } },
+      { t: '“Artık saklanma, Nermin.”', to: 'j7e', set: 'saklanma' }] },
+
+  j7e: {
+    route: [['basamak>=1', 'j7ek'], ['', 'j8r']] },
+
+  j7ek: { set: 'mahzen', mood: 'gece', on: [], lines: [
+    [N, 'Merdivene dönüyorsun. Üçüncü basamak önünde. Herkes uyuyor.'],
+    [N, 'İki hafta önce bu basamağa basmıştın, ya da basmaya gülmüştün. Tahtanın altında bir zil var; zilin ucunda kim olduğunu artık biliyorsun.'],
+    [N, 'Ama bu evde hâlâ çözülmemiş bir şey var gibi. Basamak sana bakıyor.']],
+    ipucu: 'Basılmaması gereken yere basmak bazen her şeyi değiştirir. Ya da hiçbir şeyi.',
+    choices: [
+      { t: 'Sabahı bekle. Belki şafakta basarsın.', to: 'j8r', set: 'basamak_bekle', guven: { kapi_basamak: +1 } },
+      { t: 'Atla. Bu basamak onların.', to: 'j8r', set: 'basamak_atla10' }] },
+
+  j8r: {
+    route: [['senet<=0', 'j8n'], ['dogru>=1', 'j8ss'], ['', 'j8sn']] },
+
+  j8n: {
+    route: [['dogru>=1', 'j8ns'], ['', 'j8nn']] },
+
+  j8ss: { set: 'iskele', mood: 'safak', bolum: 'On beş kasım', on: ['salih', 'nermin', 'feride'], soru: 'Bu ev bu sabah nasıl uyanacak?', lines: SON_SATIR,
+    ipucu: 'Kimin yanında durduysan, o kapı bu sabah açık.',
+    choices: sonSec({ t: 'Mahzen kapısını ardına kadar aç. Gün ışığını bekle.', to: 'ep_gunisigi', set: 'k10_son_gunisigi',
+      buyuk: 'Şafakta mahzen kapısını gün ışığına açtın.' }) },
+
+  j8sn: { set: 'iskele', mood: 'safak', bolum: 'On beş kasım', on: ['salih', 'nermin', 'feride'], soru: 'Bu ev bu sabah nasıl uyanacak?', lines: SON_SATIR,
+    ipucu: 'Kimin yanında durduysan, o kapı bu sabah açık.',
+    choices: sonSec({ t: 'Senedi Zeynep’e bırak, tepsiyi sen indir.', to: 'ep_misafir', set: 'k10_son_misafir',
+      buyuk: 'Şafakta tepsiyi Nermin’e sen indirdin.' }).filter(c => c.to !== 'ep_misafir' || !c.if) },
+
+  j8ns: { set: 'iskele', mood: 'safak', bolum: 'On beş kasım', on: ['salih', 'nermin', 'feride'], soru: 'Bu ev bu sabah nasıl uyanacak?', lines: SON_SATIR,
+    ipucu: 'Kimin yanında durduysan, o kapı bu sabah açık.',
+    choices: sonSec({ t: 'Anahtarları Salih’e bırak, ilk vapura yürü.', to: 'ep_vapur', set: 'k10_son_vapur',
+      buyuk: 'Şafakta anahtarları bırakıp ilk vapura bindin.' }).filter(c => c.to !== 'ep_vapur' || !c.if) },
+
+  j8nn: { set: 'iskele', mood: 'safak', bolum: 'On beş kasım', on: ['salih', 'nermin', 'feride'], soru: 'Bu ev bu sabah nasıl uyanacak?', lines: SON_SATIR,
+    ipucu: 'Kimin yanında durduysan, o kapı bu sabah açık.',
+    choices: sonSec({ t: 'Yokuştan inen beton mikserine bak.', to: 'ep_beton', set: 'k10_son_beton',
+      buyuk: 'Şafakta beton mikserinin yokuştan inişini izledin.' }) },
+
+  // ---- Sonlardan önce: büyük kararların adıyla anıldığı kısa düğümler
+  ep_gunisigi: { set: 'bahce', mood: 'safak', on: ['nermin', 'feride', 'salih'], lines: [
+    [N, 'Mahzen kapısını ardına kadar açıyorsun. Aşağıdan ince bir zil sesi geliyor.'],
+    [N, 'Kerem’i dinlemeseydin, Kerem bu sabah orada olmazdı; o gün ona doğruyu söylemiştin.', 'k3_tapu_dur'],
+    [N, 'Orhan’ın planını o gün gizlice çekmeseydin, Zeynep’in dosyasında sarnıç olmazdı.', 'k5_plan_foto'],
+    [N, 'Fırtınada Orhan’ı denizden çekmiştin. Tayfun’un adını o gece o söyledi.', 'k9_orhan_kurtar'],
+    [N, 'Levhayı zorlamamıştın. Aşağıdaki kızın açmasını bekledin.', 'k10_levha_bekle'],
+    [N, 'Nermin fırtınada senin elinden tutup üçüncüye basmıştı. Bu sabah basarken elini aramıyor.', 'k9_nermin_el'],
+    [N, 'Tayfun’un parasını hiç almadın. O yüzden sözün bu sabah herkesten ağır.', 'k4_tayfun_ret'],
+    [N, 'Noterin önünde Orhan’ı ve arkasındaki Tayfun’u gösterdin.', 'k10_suc_orhan']],
+    next: 'e_gunisigi' },
+
+  ep_misafir: { set: 'mahzen', mood: 'gece', on: ['nermin', 'salih'], lines: [
+    [N, 'Tepsiyi alıyorsun. Bir tas çorba, bir dilim ekmek, iki bardak.'],
+    [N, 'Nermin’e sırrını saklayacağına söz vermiştin. Sözünü tuttun.', 'k3_sir_tut'],
+    [N, 'Mahkemeye kimsenin çıkmamasına karar vermiştin. Senet konuştu, Nermin sustu.', 'k8_vekil_gizli'],
+    [N, 'Feride’yi polisi aramaktan vazgeçirmiştin. Mahzene kimse inmedi.', 'k7_polis_gitme'],
+    [N, 'Kayığı hazırlamamıştın. Kaçılacak bir yer yoktu; kalmak vardı.', 'k8_kayik_yok'],
+    [N, 'Kutuya ilk gün adını yazmıştın. Nermin seni o adla çağırıyor.', 'k2_cevap_ad'],
+    [N, 'Noterin önünde kimseyi göstermemiştin. Tayfun gitti ama kimse ondan hesap sormadı.', 'k10_suc_yok']],
+    next: 'e_misafir' },
+
+  ep_kayikhane: { set: 'iskele', mood: 'safak', on: ['nermin', 'salih'], lines: [
+    [N, 'Halatı çözüyorsun. Salih Nermin’i kolundan tutmadan, yalnızca yanında yürüyerek kayığa bindiriyor.'],
+    [N, 'O akşam Salih’in kayığını hazırlamıştın. Battaniyeler hâlâ kayığın dibinde.', 'k8_kayik_hazir'],
+    [N, 'Leman’ın notunu Salih’e vermiştin. Babasının sözünü o gün öğrenmişti.', 'k4_not_salih'],
+    [N, 'Mektubu ilk gün Salih’in önüne koymuştun. O günden beri sana yalan söylemedi.', 'k2_mektup_salih'],
+    [N, 'Hastanede Tayfun’u Salih’in odasından kovmuştun.', 'k6_tayfun_kov'],
+    [N, 'Noterin önünde Salih’i suçlamıştın. Yine de seni affetti; ama halatı sana değil, kendi eline aldı.', 'k10_suc_salih'],
+    [N, 'İlk gün Salih’e söz vermiştin. Bu sabah sözünü de alıp gidiyor.', 'k1_soz_ver']],
+    next: 'e_kayikhane' },
+
+  ep_kuzenler: { set: 'kuzguncuk_oda', on: ['feride', 'nermin'], lines: [
+    [N, 'Feride kapıyı açıyor. İçeride Nermin, sırtında Feride’nin hırkası, pencerenin önünde oturuyor.'],
+    [N, 'Feride’ye annesinin Leman olduğunu sen söylemiştin. O gece Feride ilk kez gülerek ağladı.', 'k5_feride_soyle'],
+    [N, 'Feride’yi gece yarısı Nermin’in kapısına götürmüştün. İki kuzen ilk kez o gece karşılaştı.', 'k5_feride_nermin'],
+    [N, 'Mahkemeye Feride’nin çıkmasına karar vermiştin. Leman’ın adı ilk kez bir tutanağa geçti.', 'k8_vekil_feride'],
+    [N, 'Feride’yle polise gitmiştin. Annesinin fotoğraflarını da sonunda polis buldu.', 'k7_polis_git'],
+    [N, 'Fırtınada Orhan’ın çantasını almıştın. Leman’ın on altı yaşındaki fotoğrafı şimdi pencerenin pervazında.', 'k9_orhan_canta'],
+    [N, 'Tayfun’un zarfını Feride’ye vermiştin. Feride yırttı; parçaları hâlâ salonun halısında.', 'k10_teklif_feride']],
+    next: 'e_kuzenler' },
+
+  ep_deniz: { set: 'iskele', mood: 'safak', on: ['kerem'], lines: [
+    [N, 'Kerem arabanın kapısını açıyor. Ceketi yine bir beden büyük.'],
+    [N, 'Kerem’i affetmiştin. O gün “bizim” dedin; Kerem o kelimeyi hiç unutmadı.', 'k7_kerem_affet'],
+    [N, 'Kerem’i Tayfun’a karşı kullanmıştın. Yalanı taşıyıcıları bir öğleden akşama kadar oyaladı.', 'k7_kerem_ajan'],
+    [N, 'Mektubun fotoğrafını ilk gün Kerem’e göndermiştin. Kerem onu kimseye göstermedi.', 'k2_mektup_kerem'],
+    [N, 'Kerem’e ev sahibinin yaşadığını söylemiştin. Komisyonu o gün kaybetti, kendini o gün buldu.', 'k3_tapu_dur'],
+    [N, 'Orhan’ı bahçeden Kerem’e çıkarttırmıştın. Kerem ilk kez o gün yalan söyledi, doğru biri için.', 'k5_plan_kerem'],
+    [N, 'Noterin önünde Kerem’i suçlamıştın. Yine de geldi. Bu yüzden ikiniz de susuyorsunuz.', 'k10_suc_kerem']],
+    next: 'e_deniz' },
+
+  ep_basamak: { set: 'mahzen', mood: 'gece', on: ['salih'], lines: [
+    [N, 'Üçüncü basamağın önündesin. Bütün ağırlığını vermeye hazırlanıyorsun.'],
+    [N, 'İlk gece de bu basamağa basmıştın. Aşağıda biri bütün gece tezgâhın altında saklanmıştı.', 'k1_basamak_bas'],
+    [N, 'İlk gün Salih’in kuralına gülmüştün. “Hayalet olsa iyiydi” demişti.', 'k1_soz_alay'],
+    [N, 'Kutuya boş bir kâğıt göndermiştin. Aşağıdan bir soru işareti dönmüştü.', 'k2_cevap_bos'],
+    [N, 'Levhayı yukarıdan zorlamıştın. Bu evde bir şey kırılmışsa, bari gülerek kırılsın.', 'k10_levha_zorla'],
+    [N, 'Tayfun’un parasını almıştın. Bunu da kimse unutmayacak.', 'k4_tayfun_al']],
+    next: 'e_basamak' },
+
+  ep_vapur: { set: 'iskele', mood: 'gece', on: ['salih'], lines: [
+    [N, 'Anahtarları Salih’in avucuna bırakıyorsun. En paslısını o ilk gün geri çekmişti; şimdi hepsi onda.'],
+    [N, 'Tayfun’un son zarfını almıştın. Zarf hâlâ cebinde, ağır.', 'k10_teklif_kabul'],
+    [N, 'İlk zarfını da almıştın. İki zarf, iki hafta.', 'k4_tayfun_al'],
+    [N, 'Kamyon kapıdayken levhayı zorlamıştın. Kâğıdın köşesi şimdi bir koleksiyoncunun piyanosunda.', 'k10_levha_zorla'],
+    [N, 'Feride’nin evine girildiğinde onu polisi aramaktan vazgeçirmiştin.', 'k7_polis_gitme'],
+    [N, 'Noterin önünde Orhan’ı göstermiştin. Haklıydın. Ama haklı olmak bir kâğıdın yerini tutmadı.', 'k10_suc_orhan'],
+    [N, 'Nermin’e saklanmayı bırakmasını söylemiştin. Bu sabah pencerede duruyor; ama dışarı çıkmıyor.', 'k3_sir_cik']],
+    next: 'e_vapur' },
+
+  ep_beton: { set: 'bahce', mood: 'gergin', on: ['salih', 'feride'], lines: [
+    [N, 'Yokuştan bir beton mikseri iniyor. Salih bahçe kapısını açmıyor; kapıyı başkaları açıyor.'],
+    [N, 'Levhayı yukarıdan zorlamıştın. İçeride bir yay kırıldı ve kâğıt piyanoyla birlikte gitti.', 'k10_levha_zorla'],
+    [N, 'Noterin önünde kimseyi göstermemiştin. Tayfun bu sabah imzasını gülümseyerek attı.', 'k10_suc_yok'],
+    [N, 'Noterin önünde Kerem’i suçlamıştın. Asıl suçlu salonun köşesinde, ayakkabılarına bakıyordu.', 'k10_suc_kerem'],
+    [N, 'Noterin önünde Salih’i suçlamıştın. Otuz yıl bir kapıyı bekleyen adam bu sabah o kapıyı kendi eliyle kapatmıyor.', 'k10_suc_salih'],
+    [N, 'Hastanede Tayfun’a İsmail’in defterinden söz etmiştin. “Defterler yanar” demişti; yanan defter değil, bir ev oldu.', 'k6_tayfun_tehdit'],
+    [N, 'Feride’ye annesini söylememiştin. Feride artık hiç öğrenmeyecek.', 'k5_feride_bekle']],
+    next: 'e_beton' },
+
+  // ---- Sonlar (koleksiyon anahtarları sonlar.js ile aynı)
   ...sonlar
 } };
