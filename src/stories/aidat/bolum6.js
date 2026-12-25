@@ -291,7 +291,7 @@ export const bolum6 = {
 
     f4z2: { set: 'ev', mood: 'gece', on: ['kaya?kaya_gece'], lines: [
       [N, 'Kaya kolilerin birinin üstüne bağdaş kurup oturuyor. Kulaklığın bir tekini o takıyor. İlk yarım saatte üç kez “dur” diyor; üçünde de bir şey yok, ama dördüncüsünde var.', 'kaya_gece'],
-      [N, 'Kaya başını sallıyor. “Yarın kahvaltıda,” diyor ve merdivenden iniyor. Dört numaranın kapı zilinin kırmızı ışığı bir kez yanıp sönüyor.', 'kaya_gece_yok'],
+      [N, 'Kaya başını sallıyor. “Yarın kahvaltıda,” diyor ve merdivenden iniyor. Beş numaranın kapı zilinin kırmızı ışığı bir kez yanıp sönüyor.', 'kaya_gece_yok'],
       [N, 'Kulaklığı takıyorsun. Lobinin uğultusu, çay kaşıkları, Gülseren Hanım’ın “Tövbe”si, sonra merdivende bir baston.']],
       next: 'f5' }
   }

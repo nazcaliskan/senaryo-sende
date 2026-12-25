@@ -245,7 +245,7 @@ export const bolum5 = {
     // ---- genişletme (2026-12): arabada Norveçli misafirin kombisi, Kartal'daki posta kutusu
     e3k: { set: 'sokak', on: ['kaya', 'ezgi'], soru: 'Ne yapıyorsun?', lines: [
       [N, 'Kaya’nın teyzesinin arabası Kadıköy çıkışında ikinci kez stop ediyor. Tam o sırada Kaya’nın telefonu çalıyor; hoparlöre alıyor.'],
-      [N, 'Dört numaradaki yeni misafirler, iki Alman. Kombi çalışmıyormuş, sıcak su yokmuş. Kadın İngilizce, çok hızlı ve çok kızgın konuşuyor.'],
+      [N, 'Beş numaradaki yeni misafirler, iki Alman. Kombi çalışmıyormuş, sıcak su yokmuş. Kadın İngilizce, çok hızlı ve çok kızgın konuşuyor.'],
       [N, 'Kaya telefonu sana uzatıyor. “Sen yöneticiymiş gibi konuş,” diye fısıldıyor. “Ciddi ses. Ben gülerim, belli olur.”'],
       [N, 'Ezgi arka koltukta kaşlarını kaldırıyor. Arabanın arkasında biri korna çalıyor.']],
       ipucu: 'Bir telefon. Kaya’nın derdi küçük, ama bu hafta kimin yalanına ortak olduğunu herkes sayıyor.',

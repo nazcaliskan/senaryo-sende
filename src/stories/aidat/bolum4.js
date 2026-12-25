@@ -215,7 +215,7 @@ export const bolum4 = {
       next: 'd3l' },
 
     d4: { set: 'ev', mood: 'gece', on: ['kaya'], lines: [
-      [N, 'Gece on bir. Kaya’dan bir mesaj: “Teyzem aradı. Şifre geldi. Gel. Yalnız gel.” Dört numaranın kapısı aralık.'],
+      [N, 'Gece on bir. Kaya’dan bir mesaj: “Teyzem aradı. Şifre geldi. Gel. Yalnız gel.” Beş numaranın kapısı aralık.'],
       ['kaya', 'Anlaşma anlaşmadır. Al, ilk sen izle. Ben izledim, bir daha izleyemem.', 'k3_kaya_anlasma'],
       ['kaya', 'Gel, yanıma otur. Tek başıma izlemeye cesaretim yok. Seninle olur.', 'k3_kaya_flort'],
       ['kaya', 'Tehdit ettin, kazandın. Al bakalım. Bir daha bana komiser lafı etme.', 'k3_kaya_tehdit'],

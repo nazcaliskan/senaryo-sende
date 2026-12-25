@@ -6,7 +6,7 @@ Gizem · apartman polisiyesi · komedi. 10 bölüm. Mekânlar: apartman (Lale Ap
 ## Olay
 Moda'da 1974 yapımı, 6 katlı, 12 daireli Lale Apartmanı. İki gün önce 7 numaraya taşındın (3. kat). Mesleğin: podcast ve reklam sesi
 kurgucusu (ses mühendisi); kulağın herkesin duymadığını duyar. Salı 21.00'de lobide olağanüstü kat malikleri toplantısı: asansör
-yenileme (180 bin TL), kediler, 4 numaradaki Airbnb, yükselen elektrik faturası. Yönetici Necdet Bey yedek akçeden 400 bin TL'nin
+yenileme (180 bin TL), kediler, 5 numaradaki Airbnb, yükselen elektrik faturası. Yönetici Necdet Bey yedek akçeden 400 bin TL'nin
 eksik olduğunu, “yarın sabah her şeyi açıklayacağım, denetim kurulu da dahil kimin imzası varsa” dediğini söyler.
 23.38'de sana sesli mesaj atar: “Komşu, yarın sekizde lobiye gel, yeni gelen sensin, kimseyle bağın yok, şahit ol. İkinci anahtarın
 kimde olduğunu kimse bilmiyor sanıyor.” Arkada metal uçlu bir bastonun mermerde tıkırtısı.
@@ -33,6 +33,9 @@ klasör, metal uçlu baston sesi). Klasörü üç gün sonra kalorifer kazanınd
 Kırmızı ringalar: Remzi'nin zarfındaki aidat parası (meşru, korktuğu için sakladı), Burak'ın sığınaktaki kripto madencilik makinesi
 (elektrik faturası buradan), Kaya'nın sildiği kayıt parçası (Airbnb misafirlerinin partisi), Gülseren'in saat yalanı (gece kedi besliyordu).
 
+Lale Apartmanı: bodrumda kapıcı dairesi, sığınak ve kazan; her katta iki daire. Giriş katı 1-2 (Gülseren 2), birinci kat 3-4,
+ikinci kat 5-6 (Kaya 5), üçüncü kat 7-8 (sen 7), dördüncü kat 9-10 (Burak-Ezgi 9), beşinci, en üst kat 11-12 (Ferruh 11, Necdet 12).
+
 ## Karakterler (cast anahtarı)
 - necdet: Necdet Bey, 68, yönetici, emekli bankacı. Yeşil aidat defteri, kuruşu kuruşuna. (yalnızca 1. bölüm)
 - nalan: Komiser Nalan, 45, kuru espri, sakız çiğner, sigarayı bırakmış.
@@ -41,7 +44,7 @@ Kırmızı ringalar: Remzi'nin zarfındaki aidat parası (meşru, korktuğu içi
 - ferruh: Ferruh Bey, 75, 11 numara, emekli hâkim, denetim kurulu başkanı. Pirinç uçlu baston, vişneli pipo.
 - burak: Burak, 34, 9 numara, kripto borcu, tadilat gürültüsü.
 - ezgi: Ezgi, 31, 9 numara, Burak'ın karısı, hukuk bürosunda kâtip. Ticaret sicilini o bulur.
-- kaya: Kaya, 29, 4 numara (teyzesinin dairesi), kaçak Airbnb işletir, çapkın, akıllı telefon kapı zili. Kalp ölçeri.
+- kaya: Kaya, 29, 5 numara (teyzesinin dairesi, ikinci kat; senin dairenin tam altı), kaçak Airbnb işletir, çapkın, akıllı telefon kapı zili. Kalp ölçeri.
 - lal: Lal, 28, Necdet'in torunu, veteriner. Cenaze için gelir, dedesinin defterini getirir. Kalp ölçeri.
 - hulusi: Emlakçı Hulusi, 55, dairenin anahtarını veren, her şeyden komisyon ister. Komik.
 

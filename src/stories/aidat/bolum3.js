@@ -119,7 +119,7 @@ export const bolum3 = {
       [N, 'Lal kapıda sana bakıyor; yüzünde “haklısın ama” diyen bir ifade var. Komisere mesaj yazarken parmakların ağırlaşıyor.', 'k3_kedi_soyle'],
       [N, 'Gülseren Hanım uzun süre susuyor. Sonra bastonuna dayanıp kalkıyor. “Halit olsa sen haklısın derdi” diyor. “Yarın karakola giderim. Sen de gel.”', 'k3_kedi_ikna'],
       ['lal', 'Kedileri ben kliniğe yazarım Gülseren Hanım. Belediye artık dokunamaz.', 'k3_kedi_ikna'],
-      [N, 'Çıkarken kapının yanındaki kediler sırayla sana bakıyor. Gülseren Hanım’ın sesi arkandan geliyor: “Dört numaranın kapısında kırmızı bir ışık yanar. O gece de yanıyordu.”']],
+      [N, 'Çıkarken kapının yanındaki kediler sırayla sana bakıyor. Gülseren Hanım’ın sesi arkandan geliyor: “Beş numaranın kapısında kırmızı bir ışık yanar. O gece de yanıyordu.”']],
       next: 'c2f' },
 
     c2f: { set: 'apartman', on: ['ferruh', 'gulseren'], lines: [
@@ -145,7 +145,7 @@ export const bolum3 = {
       next: 'c3' },
 
     c3: { set: 'apartman', on: ['kaya'], lines: [
-      [N, 'Dört numaranın kapı zilinin üstünde küçük, siyah, yuvarlak bir kamera var. Kırmızı ışığı yanıp sönüyor. Zile basmadan kapı açılıyor; Kaya seni ekranında görmüş.'],
+      [N, 'Beş numaranın kapı zilinin üstünde küçük, siyah, yuvarlak bir kamera var. Kırmızı ışığı yanıp sönüyor. Zile basmadan kapı açılıyor; Kaya seni ekranında görmüş.'],
       ['kaya', 'Hoş geldin komşu. Kahve? Şarap? Sabah on bir ama ben yargılamam.'],
       [N, 'Ona kamerayı soruyorsun. Kaya telefonundaki uygulamayı açıp salı gecesinin kayıtlarını gösteriyor. On bir yirmiden gece yarısına kadar boş.'],
       ['kaya', 'Şarjı bitmiş. Olur öyle. Sabaha kadar kaydetmemiş.'],
