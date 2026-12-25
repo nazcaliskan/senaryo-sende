@@ -191,7 +191,7 @@ export const bolum6 = {
       route: [['k3_anakart_al', 'f2gf'], ['', 'f2h']] },
 
     f2gf: { set: 'sokak', on: ['ceren'], delil: 'fatura', lines: [
-      [N, 'Ceren Bülent Abi’nin kartını ve IsıPlus’ın on dört bin liralık “anakart değişimi” faturasını bir poşete koyup üstüne tarih yazıyor. “Bunu sen getirdin” diyor. “Konteynerin yanından.”']],
+      [N, 'Ceren Bülent Abi’nin kartını ve IsıPlus’ın Bülent Abi adına kestiği on dört bin liralık “anakart değişimi” faturasını aynı poşete koyup üstüne tarih yazıyor. “Bunu sen getirdin” diyor. “Konteynerin yanından.”']],
       next: 'f2h' },
 
     f2h: { set: 'sokak', on: ['ceren'], lines: [
