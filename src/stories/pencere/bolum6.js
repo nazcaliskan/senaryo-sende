@@ -43,7 +43,8 @@ export const bolum6 = {
       [N, 'Aşağıda kapıcı dairesinin camına bir kâğıt yapıştırılmış: “Kapıcı Hüsnü. Burada.” Fenerbahçe’deki siteyi kimse bir daha anmıyor.', 'p5_husnu_kaldi'],
       [N, 'Zarfın içinde Aras’ın eğik yazısı: “Dedemin kalçasına platin taktılar. Yürüteçle iki adım attı. İlk sözü ‘Nermin’e söyleyin’ oldu. Karşıdan.”'],
       [N, '“Ameliyatı bankanın parası ödedi. Şarkım her yerde. Kendi şarkımı fırında duyuyorum, simit alırken.”', 'k5_sarki_sat'],
-      [N, '“Ameliyatı bir kavanoz ödedi. Askıda kahve kavanozu. İçinden bir de zarf çıktı, kimin olduğunu biliyorum. Ona teşekkür edemiyorum.”', 'k5_sarki_tut'],
+      [N, '“Ameliyatı bir kavanoz ödedi. Askıda kahve kavanozu. İçinden bir de zarf çıktı, kimin olduğunu biliyorum. Ona teşekkür edemiyorum.”', 'k5_sarki_tut&p2_zarf_ver'],
+      [N, '“Ameliyatı bir kavanoz ödedi. Askıda kahve kavanozu. Mahalle bozuk para bozuk para doldurmuş. Kime teşekkür edeceğimi bilmiyorum.”', 'k5_sarki_tut&!p2_zarf_ver'],
       ['aras', 'Yeni bir işaret. Lamba bir, bir, bir yanarsa: özür demek. Dün gece yaktım. Görmedin galiba.']],
       ipucu: 'Aras bir özür diliyor ama neden olduğunu söylemiyor. Ona nasıl cevap verdiğin, aranızdaki sessizliği belirler.',
       choices: [
