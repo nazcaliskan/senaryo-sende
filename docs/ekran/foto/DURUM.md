@@ -237,3 +237,15 @@ kot, kumaş, chino, eşofman, şort. Düzenleyicide "Üst" ve "Alt" sıraları k
 parçalar 30 × ~0,4 MB + başlar 60 × ~0,2 MB; dist 791 → ~722 MB. Görüntü: `docs/ekran/foto/tur4/ust_alt_kiyafet.webp`,
 `ust_alt_sekme.webp`. Bilinen sınır: parça sınırında (bilek, omuz) birkaç piksellik kenar izi kalabiliyor; kaynak avatarın
 kol duruşu aynı olduğu için kollar parçanın kaynağından gelir (ten rengi avatara çekilir).
+
+**25 Aralık — 5. tur: belirgin yüz ifadeleri.** Rocketbox'ın ARKit şekil anahtarları telefon boyunda okunmayacak kadar
+hafifti. `kisi.py`: (1) şekil değerleri 1'in üstüne taşınır (en çok 2,0; şekiller doğrusal), (2) yeni `KEMIK` tablosu
+Rocketbox yüz kemiklerini (ağız köşeleri, yanaklar, iç/orta/dış kaşlar, üst/alt göz kapakları, dudaklar) mm cinsinden
+başın eksenlerinde kaydırır. Sonuç: Duchenne gülümsemesi (köşeler yukarı, yanaklar kalkar, alt kapaklar kısılır),
+kahkaha, öfke (kaşlar aşağı ve içe, gözler kısık, dudaklar sıkı), üzüntü (kaşların içi yukarı, köşeler aşağı), şaşkınlık
+(kaşlar yukarı, gözler açık, çene düşük), endişe, utanç (tek yanlı gülümseme, bakış aşağı). Konuşma ağız durumları
+(y/a) ifadenin üstüne eklenir. Gövde değişmez: yalnızca baş kareleri yeniden çizilir, sonra 3. ve 4. tur yapay zekâ
+geçişleri (yüz geçişi 0,10: ifadeyi düzleştirmiyor) ve WebP. Kuyruk: `scripts/foto/tur5-ifade.sh <önekler>` (kaldığı
+yerden sürer; `$FOTO/tur5/bas`, `sifir` işaretleri; bellek yetmeyip öldürülen geçişi bitti saymaz). Sıra: oyuncu
+avatarları (bitti, 60/60; parça ve baş katmanları yeniden), yeni hikâyeler, sonra hepsi. Önce/sonra:
+`docs/ekran/foto/tur4/ifade5_avatarlar.webp` (sol: eski, sağ: yeni; nötr, gülümseme, endişe).

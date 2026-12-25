@@ -32,14 +32,18 @@ T0 = time.time()
 
 # İfadeler (oyundaki src/insan/insan3d.js IFADE3D ile aynı şekil anahtarı karışımları; ağız durumları AGIZ3D'den)
 IFADE = {
+    # 5. tur: telefon boyunda okunur, belirgin ifadeler (eski değerler: git geçmişi). Duchenne gülümsemesi (yanaklar
+    # kalkar, gözler kısılır), öfke (kaşlar aşağı ve içe, dudaklar sıkı), üzüntü (kaşların içi yukarı, ağız köşeleri
+    # aşağı), şaşkınlık (kaşlar yukarı, gözler açık, çene düşük), endişe, utanç (bakış aşağı, tek yanlı küçük gülümseme).
     'notr': {},
-    'gulumse': {'smile': 0.8, 'cheekSquint': 0.45, 'eyeSquint': 0.15},
-    'kahkaha': {'smile': 1, 'jawOpen': 0.28, 'cheekSquint': 0.6, 'eyeSquint': 0.4, 'browOuterUp': 0.15, 'upperUp': 0.15},
-    'uzgun': {'frown': 0.7, 'browInnerUp': 0.85, 'eyeLookDown': 0.25, 'press': 0.2, 'blink': 0.12},
-    'kizgin': {'browDown': 0.85, 'noseSneer': 0.45, 'press': 0.45, 'eyeSquint': 0.35, 'frown': 0.3},
-    'saskin': {'browInnerUp': 0.7, 'browOuterUp': 0.85, 'eyeWide': 0.7, 'jawOpen': 0.2, 'mouthFunnel': 0.2},
-    'endiseli': {'browInnerUp': 0.85, 'stretch': 0.35, 'eyeWide': 0.3, 'frown': 0.25},
-    'utangac': {'smileL': 0.45, 'smile': 0.15, 'eyeLookDown': 0.4, 'press': 0.15},
+    # Rocketbox ARKit şekilleri çok hafif: değerler 1'in üstüne taşınır (şekil doğrusal; karisim en çok 2,0'a izin verir)
+    'gulumse': {'smile': 1.6, 'cheekSquint': 1.4, 'eyeSquint': 0.8, 'upperUp': 0.12},
+    'kahkaha': {'smile': 1.7, 'jawOpen': 0.5, 'lowerDown': 0.35, 'cheekSquint': 1.5, 'eyeSquint': 1.0, 'browOuterUp': 0.3, 'browInnerUp': 0.3, 'upperUp': 0.5},
+    'uzgun': {'frown': 1.7, 'browInnerUp': 1.4, 'eyeLookDown': 0.4, 'press': 0.4, 'blink': 0.25, 'rollLower': 0.2, 'eyeSquint': 0.15},
+    'kizgin': {'browDown': 1.6, 'noseSneer': 1.1, 'press': 1.2, 'eyeSquint': 0.5, 'frown': 0.6, 'mouthClose': 0.25},
+    'saskin': {'browInnerUp': 1.4, 'browOuterUp': 1.8, 'eyeWide': 1.5, 'jawOpen': 0.55, 'mouthFunnel': 0.4, 'lowerDown': 0.15},
+    'endiseli': {'browInnerUp': 1.4, 'browDown': 0.35, 'stretch': 0.9, 'eyeWide': 0.6, 'frown': 0.6, 'press': 0.3},
+    'utangac': {'smileL': 1.4, 'smile': 0.25, 'cheekSquint': 0.6, 'eyeLookDown': 1.0, 'press': 0.3, 'blink': 0.2, 'browInnerUp': 0.6},
 }
 DURUM = {'0': {}, 'k': {'blink': 1.0}, 'y': {'jawOpen': 0.14, 'lowerDown': 0.18, 'stretch': 0.06}, 'a': {'jawOpen': 0.3, 'lowerDown': 0.3, 'stretch': 0.12, 'upperUp': 0.12}}
 
@@ -110,11 +114,46 @@ if os.environ.get('FOTO_SAC2', '1') == '1':
 
 if os.environ.get('FOTO_EK'): exec(open(os.environ['FOTO_EK']).read())   # geliştirme: ek betik
 SK = sekil_anahtarlari(meshler)
-def karisim(d):
+# Yüz kemikleri (Rocketbox yüz iskeleti: ağız köşeleri, yanaklar, kaşlar, göz kapakları): şekil anahtarlarının
+# yetmediği yerde ifadeyi taşır. Değerler mm, başın eksenlerinde (dış, yukarı, ileri); 'x' çift kemikte iki yana
+# aynalanır, 'l'/'r' tek yan (karakterin solu/sağı). Yalnızca ifade karelerinde (gövde nötr).
+KEMIK = {
+    'gulumse': {'mouthcorner': (3.0, 5.0, -1.0), 'cheek': (0.8, 2.2, 0), 'eyeblinkbottom': (0, 1.4, 0), 'upperlip': (0, 0.8, 0)},
+    'kahkaha': {'mouthcorner': (4.0, 6.0, -1.0), 'cheek': (0.8, 3.0, 0), 'eyeblinkbottom': (0, 1.8, 0), 'upperlip': (0, 1.2, 0)},
+    'uzgun': {'mouthcorner': (-1.0, -4.0, 0), 'innereyebrow': (-1.0, 3.5, 0), 'outereyebrow': (0, -2.0, 0), 'm:middleeyebrow': (0, 3.0, 0), 'm:bottomlip': (0, 1.0, 0.5)},
+    'kizgin': {'innereyebrow': (-2.5, -5.0, 1.0), 'm:middleeyebrow': (0, -4.0, 0.5), 'outereyebrow': (0, -1.0, 0), 'mouthcorner': (-1.0, -1.5, 0),
+               'eyeblinktop': (0, -0.7, 0), 'cheek': (0, 1.2, 0), 'm:nose': (0, 0.8, 0)},
+    'saskin': {'innereyebrow': (0, 4.0, 0), 'outereyebrow': (0, 4.5, 0), 'm:middleeyebrow': (0, 4.0, 0), 'eyeblinktop': (0, 1.5, 0), 'eyeblinkbottom': (0, -1.0, 0)},
+    'endiseli': {'innereyebrow': (-1.5, 3.5, 0), 'outereyebrow': (0, -1.0, 0), 'm:middleeyebrow': (0, 3.0, 0), 'mouthcorner': (2.0, -2.0, 0)},
+    'utangac': {'l:mouthcorner': (3.0, 5.5, -0.5), 'r:mouthcorner': (0.5, 1.0, 0), 'l:cheek': (0.5, 2.0, 0), 'eyeblinktop': (0, -1.8, 0), 'innereyebrow': (-0.5, 2.0, 0)},
+}
+KEMIK_CARPAN = float(os.environ.get('FOTO_KEMIK', '1.0'))
+_yuz_kemik = [pb for pb in rig.pose.bones if pb.name.startswith('f_')]
+def kemik_ifade(ifd):
+    for pb in _yuz_kemik: pb.matrix_basis.identity()
+    up()
+    d = KEMIK.get(ifd)
+    if not d or KEMIK_CARPAN <= 0: return
+    ileri = kemik_ileri(rig, 'head').normalized(); yukari = Vector((0, 0, 1)); sag = ileri.cross(yukari).normalized()
+    yukari = sag.cross(ileri).normalized()
+    ters = rig.matrix_world.inverted().to_3x3()
+    for ad, (dis, yk, il) in d.items():
+        yan, _, kok = ad.rpartition(':')
+        hedef = [('m', -0.0)] if yan == 'm' else [(yan, 0)] if yan in ('l', 'r') else [('l', 0), ('r', 0)]
+        for y_, _ in hedef:
+            pb = rig.pose.bones.get('f_' + y_ + kok)
+            if not pb: continue
+            disv = Vector((0, 0, 0)) if y_ == 'm' else (sag if y_ == 'r' else -sag)
+            w = (disv * dis + yukari * yk + ileri * il) * 0.001 * KEMIK_CARPAN
+            M = pb.matrix.copy(); M.translation = M.translation + ters @ w; pb.matrix = M
+            up()
+def karisim(d, ifd=None):
     for blks in SK.values():
         for kb in blks: kb.value = 0
     for a, v in d.items():
-        for kb in SK.get(a, []): kb.value = max(kb.slider_min, min(1.0, kb.value + v))
+        for kb in SK.get(a, []):
+            kb.slider_max = 2.0; kb.value = max(kb.slider_min, min(2.0, kb.value + v))
+    kemik_ifade(ifd)
     up()
 eksik = sorted({a for d in list(IFADE.values()) + list(DURUM.values()) for a in d} - set(SK))
 if eksik: print('UYARI şekil anahtarı yok:', eksik)
@@ -288,7 +327,7 @@ for ifd in ifadeler:
     for dk, dd in DURUM.items():
         m = dict(IFADE[ifd])
         for a, v in dd.items(): m[a] = m.get(a, 0) + v
-        karisim(m)
+        karisim(m, ifd)
         sc.cycles.samples = ORNEK_BAS
         ciz('%s_%s' % (ifd, dk), BAS if dk == '0' else GOZ if dk == 'k' else AGIZ)
 # ikinci duruş (yalnızca gövde; baş kareleri ortak). Oyuncu avatarlarında tek duruş.
