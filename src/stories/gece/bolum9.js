@@ -141,7 +141,7 @@ export const bolum9 = { start: 'g9soguk',
     [N, 'Yalının içinden bir uğultu geliyor. Mahzenden. Deniz dehlizden içeri basıyor.']],
     next: 'i4c' },
 
-  i4c: { set: 'bahce', mood: 'yagmur', on: ['feride', 'kerem'],
+  i4c: { set: 'bahce', mood: 'gece', on: ['feride', 'kerem'],
     tepki: [{ satir: 1, secenekler: [{ t: 'Mahzen!', y: 1, cevap: 'Biliyorum. Koş!' }, { t: '(feneri al)', y: 0 }, { t: 'Siz geri durun.', y: -1, cevap: 'Durmam. Bu sefer durmam.' }] }],
     lines: [
     [N, 'Bahçeye koşarken bahçe duvarından iki fener sallanıyor. Feride ve Kerem, sırılsıklam.'],
