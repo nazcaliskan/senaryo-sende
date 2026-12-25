@@ -12,7 +12,7 @@ const SON_SATIRLAR = [
   [N, 'Rıhtımda biri bir ekmek uzatıyor, biri bir çay. Doruk Pamuk’u tutuyor, Gamze kaşındaki unu silmeyi yine unutmuş.'],
   [N, 'Ucu ayaklarının dibinde, künyesinde senin numaran.', 'k7_ucu_sahiplen'],
   [N, 'Gamze cebinden katlanmış bir kâğıt çıkarıyor: Uççu diye bir dükkânın tabelası, kendi çizimi.', 'uc_fikir'],
-  [N, 'İki hafta önce bir pazartesi sabahı ekmek almaya çıkmıştın. Bu sabah nereye döneceğine sen karar veriyorsun.']];
+  [N, 'Bir ay önce bir pazartesi sabahı ekmek almaya çıkmıştın. Bu sabah nereye döneceğine sen karar veriyorsun.']];
 const SON_SECENEK = [
   { t: 'Doruk’un elinden Pamuk’u al. “Yarın sabah sekiz. Soruyu ben soruyorum.”', to: 'ep_doruk', if: 'doruk>=4', set: 'k10_son_doruk',
     buyuk: 'Doruk’la aynı mikrofonun arkasına geçtin.' },
@@ -43,18 +43,18 @@ export const bolum10 = {
   nodes: {
     z0: { set: 'ev', mood: 'safak', soguk: true, lines: [
       [N, 'Sabah yedi on iki. Alarm üçüncü kez çalıyor.'],
-      [N, 'Tavandaki çatlak hâlâ yerinde. Telefon sessiz; iki haftadır ilk kez.']],
+      [N, 'Tavandaki çatlak hâlâ yerinde. Komodinin üstündeki telefon kıpırdamıyor.']],
       next: 'z1' },
 
     z1: { set: 'ev', mood: 'safak', bolum: 'Bölüm 10 · Ekmek Almaya Çıkmıştım', on: ['anne'], soru: 'Bu sabah önce nereye gideceksin?', lines: [
-      [N, 'İki hafta geçti. Videonun altındaki sayı yedi milyonda durdu. Gece yarısı titreyen telefon artık sabaha kadar sessiz.'],
+      [N, 'Meydandan bu yana iki hafta geçti. Videonun altındaki sayı yedi milyonda durdu; gece yarısı titreyip duran telefon artık sabaha kadar sessiz.'],
       [N, 'Ucu yatağın ayakucunda uyuyor, bir patisi yorganın üstünde.', 'k7_ucu_sahiplen'],
-      [N, 'Alarm dörde kurulu. Ellerin hâlâ unlu; sabah ilk tepsiyi çıkarıp eve kahvaltıya dönmüşsün.', 'k8_is_birak'],
+      [N, 'Asıl alarmın dörde kurulu. İlk tepsiyi çıkarıp eve dönmüş, kahvaltıdan önce biraz kestirmişsin; ellerin hâlâ unlu.', 'k8_is_birak'],
       ['anne', 'Uyandın mı? Menemen yapıyorum. Evde ekmek yok.'],
       ['anne', 'Bu sefer üstünü değiştir. Ya da değiştirme. Artık kim ne der, umurumda değil.'],
       [N, 'Telefonun bir kez titriyor. Marka ofisinden bir e-posta: “İtiraz dosyanız hakkında karar.” Açmıyorsun, henüz.'],
       [N, 'Kapıdan çıkarken üç yol var: fırın, iskele ya da annenin bugün çekeceği son ders.']],
-      ipucu: 'Bu sabah ilk kime gittiğin, iki haftanın kime ait olduğunu söyleyecek.',
+      ipucu: 'Bu sabah ilk kime gittiğin, bu bir ayın kime ait olduğunu söyleyecek.',
       choices: [
         { t: 'Fırına in. Gamze kepengi açmıştır.', to: 'z2', set: 'k10_sabah_firin', guven: { gamze: +1 }, adim: 'e10_ekmek.sabah',
           buyuk: 'Son sabahın ilk durağı fırındı.' },
@@ -65,8 +65,8 @@ export const bolum10 = {
 
     z2: { set: 'kafe', mood: 'safak', on: ['gamze', 'hamdi'], lines: [
       [N, 'Fırının kepengi yarıya kadar açık. Gamze tezgâhta, kaşında un. Seni görünce bir şey demeden iki sıcak ekmeği kâğıda sarıyor.', 'k10_sabah_firin'],
-      [N, 'İskelede Doruk yok; telefonunu bırakmış: “Belediyeyle toplantı, dokuzda dönerim.” Fırına dönüyorsun. Gamze tezgâhta, kaşında un.', 'k10_sabah_iskele'],
-      [N, 'Annenin dersini çekiyorsun. Konusu “Sonuç paragrafı.” Kayıt bitince annen tebeşiri bırakıp “Şimdi ekmek” diyor. Fırına iniyorsun. Gamze tezgâhta, kaşında un.', 'k10_sabah_anne'],
+      [N, 'İskelede Doruk yok; mesaj atmış: “Belediyeyle toplantı, dokuzda dönerim.” Fırına dönüyorsun. Gamze tezgâhta, kaşında un.', 'k10_sabah_iskele'],
+      [N, 'Annenin dersini çekiyorsun; konusu “Sonuç paragrafı”. Kayıt bitince annen tebeşiri bırakıp “Şimdi ekmek” diyor. Fırına iniyorsun. Gamze tezgâhta, kaşında un.', 'k10_sabah_anne'],
       [N, 'Kapının camında Şükran Teyze’nin kareli defterinden yırtılmış bir sayfa asılı: “Fırınımıza dokunma. Mahalle.” İki yüz on iki imza.', '!tuna_imzali'],
       [N, 'Duvarda yeni bir çerçeve asılı: binanın tapusu, Hamdi Fırını adına. Altında Altın Başak’ın logolu bir teşekkür kartı.', 'tuna_imzali'],
       ['hamdi', 'Geldin mi? Ekmek sıcak. Ucu yolda yenir, biliyorsun.'],
@@ -77,10 +77,10 @@ export const bolum10 = {
       [N, 'Karar kısa: “Başvuru sahibinin itirazı geri çekmesi üzerine dosya kapatılmıştır. ‘Ucunu da yedim’ markası Viral Medya İletişim adına tescil edilmiştir.”', 'tuna_imzali'],
       [N, 'Gamze e-postayı okuyup tezgâhtan geri çekiliyor. Hamdi Usta gözlüğünü çıkarıp önlüğünün cebine koyuyor. “Ekmek yine ekmek” diyor, kimseye değil.', 'tuna_imzali'],
       [N, 'Karar kısa: “Cümle başvurudan önce kamuya mal olmuştur. Başvuru reddedilmiştir.” Bir gün dokuz dakika.', '!tuna_imzali'],
-      [N, 'Bir satır daha var: “İtiraz eden Hamdi Fırını’nın önceki kullanımı kayda geçirilmiştir.” Gamze satırı iki kez okuyor, sonra babasına okuyor.', 'k5_itiraz_firin'],
+      [N, 'Kararın altında bir satır daha var: “İtiraz eden: Hamdi Fırını.” Gamze satırı iki kez okuyor, sonra babasına okuyor.', 'k5_itiraz_firin'],
       ['hamdi', 'Ekmeğe isim konmaz dedim. Ama koymuşlar. Peki.', 'k5_itiraz_firin'],
       [N, 'Kararın altında itiraz edenin adı var: senin adın. Annen buna ileride “ilk ve tek imzan” diyecek.', 'k5_itiraz_kendi'],
-      [N, 'Gamze ellerini önlüğüne siliyor. “Rıhtıma gidiyoruz” diyor. “Bugün o cümlenin iki haftalık doğum günü. Doruk bir şey hazırlamış.”']],
+      [N, 'Gamze ellerini önlüğüne siliyor. “Rıhtıma gidiyoruz” diyor. “Bugün o cümle bir aylık oldu. Doruk bir şey hazırlamış.”']],
       ipucu: 'Bir şeyi kazandığında ya da kaybettiğinde, bunu ilk kime söyleyeceğin de bir karar.',
       choices: [
         { t: 'Annene yaz: “Bitti. Kazandık ya da kaybettik, eve iki ekmekle geliyorum.”', to: 'z4', set: 'karar_anne', guven: { anne: +1 }, adim: 'e10_ekmek.karar' },
@@ -92,14 +92,14 @@ export const bolum10 = {
       [N, 'Müjgan Hanım cevap yazıyor: “Kabul. Bakiye kupasıyla. Bir de Necdet Bey dün gece sekiz saat uyumuş, size söylememi istedi.”', 'karar_mujgan'],
       [N, 'Beşiktaş iskelesi, her şeyin başladığı yer. Rıhtımda küçük bir kalabalık var: Şükran Teyze, Şevket Amca, manav Selçuk, iskelenin gişe görevlisi.'],
       [N, 'Doruk bir bankın üstüne bir pasta koymuş; pastanın üstünde krema yerine bir ekmek, ucuna mum dikilmiş. Pamuk bankın kenarında, tüyleri rüzgârda.'],
-      ['doruk', 'İki hafta önce burada sana bir soru sordum. Bugün belediye benimle anlaştı: “Sokak Ne Diyor?” her sabah iskelenin ekranlarında. İlk soru senin.', '!tuna_imzali'],
-      ['doruk', 'İki hafta önce burada sana bir soru sordum. Cümle artık resmi olarak Tuna’nın. Ama soru hâlâ benim.', 'tuna_imzali'],
+      ['doruk', 'Bir ay önce burada sana bir soru sordum. Bugün belediye benimle anlaştı: “Sokak Ne Diyor?” her sabah iskelenin ekranlarında. İlk soru senin.', '!tuna_imzali'],
+      ['doruk', 'Bir ay önce burada sana bir soru sordum. Cümle artık resmen Tuna’nın. Ama soru hâlâ benim.', 'tuna_imzali'],
       [N, 'Köşede Berk kamerasını kurmuş. Kameranın yan tarafına beyaz bantla yazılmış: “Kamera: Berk.”', 'k7_berk_affet'],
       [N, 'Berk yok. Doruk kamerayı kendisi kurmuş, kadraj biraz kayık.', 'k7_berk_ifsa']],
       route: [['tuna_imzali', 'z5'], ['', 'z4b']] },
 
     z4b: { set: 'iskele', mood: 'safak', on: ['tuna'], lines: [
-      [N, 'Kalabalığın arkasında beyaz spor ayakkabılar görüyorsun. Tuna, elinde bir kahve, uzaktan bakıyor. Bu sefer altın kalem elinde değil.'],
+      [N, 'Kalabalığın arkasında beyaz spor ayakkabılar görüyorsun. Tuna elinde bir kahveyle uzaktan bakıyor. Bu sefer altın kalemi yanında değil.'],
       ['tuna', 'Tebrik etmeye geldim. Gerçekten. Bir gün dokuz dakika; bunu ben de hesaplamamıştım.'],
       ['tuna', 'Mezarlık duvarındaki boş çerçeveyi indirdim bu sabah. İlk kez birinin fotoğrafını asmadan indirdim.'],
       [N, 'Doruk mikrofonu indirip izliyor. Gamze kollarını kavuşturmuş.']],
@@ -111,12 +111,12 @@ export const bolum10 = {
     z5: { set: 'iskele', mood: 'safak', on: ['doruk', 'gamze'], lines: [
       [N, 'Tuna dilimi alıyor. Bir an ne yapacağını bilemiyor, sonra bir ısırık alıp başını sallıyor ve kalabalığın arasından gidiyor.', 'tuna_pasta'],
       [N, 'Arkanda Tuna bir süre bekliyor, sonra kahvesini bir çöp kutusuna bırakıp gidiyor.', 'tuna_sirt'],
-      [N, 'Mumu üflüyorsun. Kalabalık alkışlıyor. Ucu bir ekmek ucunu kapıp iskelenin ucuna koşuyor; iki hafta önceki gibi.'],
+      [N, 'Mumu üflüyorsun. Kalabalık alkışlıyor. Ucu bir ekmek ucunu kapıp iskelenin ucuna koşuyor, tıpkı o ilk sabahki gibi.'],
       [N, 'Kimse peşinden koşmuyor. Herkes gülüyor.']],
       route: [['tuna_imzali', 'z6i'], ['', 'z6']] },
 
     z6: { set: 'iskele', mood: 'safak', on: ['doruk', 'gamze'], soru: 'Bu hikâye nasıl bitecek?', lines: SON_SATIRLAR,
-      ipucu: 'İki hafta boyunca verdiğin her karar bu rıhtımda bir kapı açtı ya da kapattı.', choices: SON_SECENEK, adim: 'e10_ekmek.rihtim' },
+      ipucu: 'Bu bir ay boyunca verdiğin her karar bu rıhtımda bir kapı açtı ya da kapattı.', choices: SON_SECENEK, adim: 'e10_ekmek.rihtim' },
 
     // ---- 9. bölümde Tuna'nın kalemini aldıysan
     z6i: { route: [['k8_uyuyan_gonder', 'z_kara'], ['', 'z6m']] },
@@ -187,7 +187,7 @@ export const bolum10 = {
     ep_ekmek: { set: 'ev', mood: 'safak', on: ['anne'], lines: [
       [N, 'İki ekmekle eve dönüyorsun. Birinin ucu yolda gitti. Öbürü tam.'],
       [N, 'İlk sabah Müjgan Hanım’a migren yazmıştın. Bugün yazmana gerek kalmadı.', 'k1_bahane_yalan'],
-      [N, 'İlk sabah Müjgan Hanım’a doğruyu yazmıştın. O gün kahveyi o ısmarlamıştı.', 'k1_bahane_durust'],
+      [N, 'İlk sabah Müjgan Hanım’a doğruyu yazmıştın. Ertesi gün kahveyi o ısmarlamıştı.', 'k1_bahane_durust'],
       [N, 'Tuna’nın kalemini iki kez geri itmiştin: arabanın camında ve sahnenin arkasında.', 'k5_sozlesme_red'],
       [N, 'Canlı yayında “kurgu” demiştin. Annen o akşamı hiç anmadı.', 'k6_canli_kurgu'],
       [N, 'Muhasebede kalmıştın. Yarın sabah sekiz buçukta yine masandasın.', 'k8_is_muhasebe'],
@@ -197,7 +197,7 @@ export const bolum10 = {
 
     ep_marka: { set: 'sokak', lines: [
       [N, 'Pastadan bir dilim alıyorsun. Tadı yok.'],
-      [N, 'Kat on dörtte, arabanın camında Tuna’nın kalemini almıştın.', 'k5_sozlesme_imza'],
+      [N, 'Bir gece evinin önünde, arabanın camından uzatılan kalemi alıp Tuna’nın sözleşmesini imzalamıştın.', 'k5_sozlesme_imza'],
       [N, 'Sahne arkasında son teklife evet demiştin. Tapu fırının oldu, cümle Tuna’nın.', 'k9_teklif_kabul'],
       [N, 'Canlı yayında “kurgu” demiştin. On ikinci madde.', 'k6_canli_kurgu'],
       [N, 'Uykum Yatak’ın pazarlama müdürü olmuştun. Yüzün iki şirketin birden.', 'k8_is_pazarlama'],
@@ -207,10 +207,10 @@ export const bolum10 = {
       next: 'e_marka' },
 
     ep_ikinci: { set: 'avukat_burosu', mood: 'gece', on: ['tuna'], lines: [
-      [N, 'Telefonu alıyorsun. Ekrandaki gencin yüzünde iki hafta önceki senin şaşkınlığın var.'],
+      [N, 'Telefonu alıyorsun. Ekrandaki gencin yüzünde, bir ay önceki senin şaşkınlığın var.'],
       [N, 'Un çuvallarının üstünde uyuyan ustanın fotoğrafını göndermiştin. Tuna “Mükemmel” demişti.', 'k8_uyuyan_gonder'],
       [N, 'Sahne arkasında Tuna’nın son teklifine evet demiştin.', 'k9_teklif_kabul'],
-      [N, 'Kat on dörtte ilk sözleşmeyi de imzalamıştın.', 'k5_sozlesme_imza'],
+      [N, 'Evinin önünde, arabanın camında ilk sözleşmeyi de imzalamıştın.', 'k5_sozlesme_imza'],
       [N, 'Berk’in itirafını herkese açmıştın. Burada buna “içerik” diyorlar.', 'k7_berk_ifsa'],
       [N, 'Tuna’nın kartını ilk akşam iskelede cebine koymuştun.', 'k2_kart_al'],
       [N, 'Gamze’nin telefonu bu sabah da kapalı.']],

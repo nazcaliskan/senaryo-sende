@@ -34,8 +34,8 @@ export const bolum6 = {
 
     f1: { set: 'ev', bolum: 'Bölüm 6 · Gece Kuşu', on: ['anne'], lines: [
       [N, 'Cuma akşamüstü. Annen dolabın en üst rafından bir takım elbise indiriyor; gri, naftalin kokulu, yakası biraz eskimiş.'],
-      ['anne', 'Babanın düğün takımı. Bir kere giydi, bir de seni okula yazdırırken. Televizyona çıkıyorsun, adam gibi çık.'],
-      [N, 'Takımı yatağın üstüne seriyor. Yanına ördekli pijamayı da koyuyor, ne olur ne olmaz diye.'],
+      ['anne', 'Babanın düğün takımı. İki kere giydi: düğünde, bir de seni okula yazdırırken. Televizyona çıkıyorsun, doğru dürüst çık.'],
+      [N, 'Takımı yatağın üstüne seriyor. Ne olur ne olmaz diye yanına ördekli pijamayı da koyuyor.'],
       ['anne', 'Ya da onu giy. İnsanlar seni onunla tanıyor. Ben karışmam.'],
       [N, 'Annen “karışmam” dediğinde hep karışır.']],
       ipucu: 'Bu akşam bir milyon kişi kimi göreceğine bakacak.',
@@ -65,7 +65,7 @@ export const bolum6 = {
       ipucu: 'Gamze uzun yazmaz. Yazıyorsa bir şey var.',
       oyun: { tur: 'sohbet', kim: 'gamze', soru: 'Gamze fırından yazıyor.', akis: [
         ['gamze', 'babam televizyonu tezgâha kurdurdu. tamirci çocuk yarım saat uğraştı'],
-        ['gamze', 'kızmadım bu arada. dün kızdım ama bugün geçti', 'gamze_kirgin'],
+        ['gamze', 'kızgın değilim bu arada. pazartesi kızdım ama geçti', 'gamze_kirgin'],
         ['gamze', 'ne sorarlarsa sorsunlar, sen ucunu söyle'],
         { secenek: [
           { t: 'Ucunu mu?', y: 0, cevap: [['gamze', 'yani gerçeğini. babamın lafı. “ekmeğin de lafın da ucu doğrudur”']] },
@@ -81,32 +81,32 @@ export const bolum6 = {
         { t: 'Gamze’ye kısa yazdın.', to: 'f2k', set: 'g6_gamze_kus' }] },
 
     f2k: { set: 'sokak', mood: 'gece', lines: [
-      [N, 'Köprünün ortasında taksi duruyor. Önde kırmızı stop lambaları, arkada kırmızı stop lambaları. Yayına kırk dakika var, navigasyon elli beş diyor.'],
+      [N, 'Taksi köprünün ortasında kilitleniyor; önde de arkada da göz alabildiğine araba var. Yayına kırk dakika kalmış, navigasyon elli beş diyor.'],
       [N, 'Yan şeritte bir motokurye bekliyor; arkasındaki kutuda bir pizzacının logosu. Taksici camı indirip ona sesleniyor: “Kardeş, bu ekmekçiyi stüdyoya yetiştirir misin? Televizyona çıkıyor!”'],
-      [N, 'Kurye kaskının camını kaldırıyor, seni görüyor, gülüyor. Arkadaki yedek kaskı uzatıyor.']],
+      [N, 'Kurye kaskının camını kaldırıp seni görünce gülüyor. Arkadaki yedek kaskı uzatıyor.']],
       ipucu: 'Geç kalırsan kulise koşa koşa girersin. Kuryeyle gidersen saçın kaskın şeklini alır.',
       choices: [
         { t: 'Kaskı tak, motora bin.', to: 'f2m', set: 'kurye_bin' },
         { t: '“Sağ ol kardeşim, bekleriz.” Taksiden inme.', to: 'f2m', set: 'kurye_yok' }] },
 
     f2m: { set: 'sokak', mood: 'gece', lines: [
-      [N, 'Kurye arabaların arasından süzülüyor. Babanın ceketi rüzgârda şişiyor, sırtındaki pizza kutusu her virajda dizine çarpıyor.', 'kurye_bin'],
-      [N, 'Stüdyonun önünde kurye kaskı geri alırken “Bir fotoğraf” diyor. Kutudan bir dilim pizza çıkarıp eline tutuşturuyor. “Ucunu da ye.”', 'kurye_bin'],
-      [N, 'Taksi yirmi dakika kıpırdamıyor. Sonunda Zincirlikuyu’dan sapıyor; stüdyonun önüne vardığında yayına on beş dakika kalmış.', 'kurye_yok'],
+      [N, 'Kurye arabaların arasından süzülüyor. Rüzgâr yakandan içeri doluyor, arkadaki pizza kutusu her virajda sırtına çarpıyor.', 'kurye_bin'],
+      [N, 'Stüdyonun önünde kurye kaskı geri alırken bir fotoğraf istiyor. Sonra kutudan bir dilim pizza çıkarıp eline tutuşturuyor: “Ucunu da ye.”', 'kurye_bin'],
+      [N, 'Taksi yirmi dakika kıpırdamıyor. Sonunda Zincirlikuyu’dan sapıyor; stüdyonun önüne vardığınızda yayına on beş dakika kalmış.', 'kurye_yok'],
       [N, 'Taksici para almıyor. “Kızım izliyor” diyor. “Doğruyu söyle, yeter.”', 'kurye_yok']],
       next: 'f3' },
 
     f3: { set: 'gazino_ust', mood: 'gergin', on: ['tuna'], lines: [
       [N, 'Koridora girdiğinde makyöz burnunu çekiyor. “Pizza mı?” diyor. “Saçına da ne oldu? Kask mı?”', 'kurye_bin'],
       [N, 'Sahne amiri kapıda saatine bakıyor. “Geç kaldınız” diyor, “makyaj on dakika.” Seni kolundan çekip içeri alıyor.', 'kurye_yok'],
-      [N, 'Kulis koridoru dar ve sıcak. Kapılarda konukların adları yazıyor. Seninkinin altında küçük harflerle bir satır daha var: “Viral Medya işbirliğiyle.”'],
+      [N, 'Kulis koridoru dar ve sıcak, kapılarda konukların adları yazıyor. Seninkinin altında küçük harflerle bir satır daha var: “Viral Medya işbirliğiyle.”'],
       [N, 'Tuna kulisin ortasında, elinde bir kart. Seni görünce kartı uzatıyor.', 'k5_sozlesme_imza'],
       ['tuna', 'Ortağım! Soruların listesi bu. Dördüncü soruda “kurgu mu” diyecekler. Sen “Evet, bir yapım ekibiyle hazırladık” diyeceksin. Sözleşmenin on ikinci maddesi.', 'k5_sozlesme_imza'],
-      [N, 'Tuna kulisin ortasında, yanında Altın Başak’tan Leyla Hanım. Programın sponsoru onlarmış.', 'k5_sozlesme_red'],
+      [N, 'Tuna kulisin ortasında duruyor, yanında Altın Başak’tan Leyla Hanım var. Programın sponsoru onlarmış.', 'k5_sozlesme_red'],
       ['tuna', 'Bakın kim gelmiş! Merak etmeyin, sizi rahatsız etmeyeceğim. Sadece izleyeceğim.', 'k5_sozlesme_red'],
-      [N, 'Programın yapımcısı, kulağında kulaklık, elinde tabletle önünü kesiyor. “Marka itirazı yapmışsınız, duyduk” diyor. “Belgeyi getirdiniz mi? Canlı yayında kameraya tutalım, çok güçlü olur.”'],
-      [N, 'İtirazın nüshası ceketinin iç cebinde. İtiraz eden satırında senin adın yazıyor.', 'k5_itiraz_kendi'],
-      [N, 'İtirazın nüshası ceketinin iç cebinde. İtiraz eden satırında “Hamdi Fırını” yazıyor.', 'k5_itiraz_firin'],
+      [N, 'Kulağında kulaklık, elinde tabletle programın yapımcısı önünü kesiyor. “Marka itirazı yapmışsınız, duyduk” diyor. “Belgeyi getirdiniz mi? Canlı yayında kameraya tutalım, çok güçlü olur.”'],
+      [N, 'İtirazın nüshası iç cebinde. “İtiraz eden” satırında senin adın yazıyor.', 'k5_itiraz_kendi'],
+      [N, 'İtirazın nüshası iç cebinde. “İtiraz eden” satırında “Hamdi Fırını” yazıyor.', 'k5_itiraz_firin'],
       [N, 'Tuna iki adım ötede, duymamış gibi telefonuna bakıyor.']],
       ipucu: 'Bu belge şimdiye kadar yalnızca bir memurun masasındaydı.',
       choices: [
@@ -115,13 +115,13 @@ export const bolum6 = {
 
     f3y: { set: 'gazino_ust', mood: 'gergin', on: ['tuna'], lines: [
       [N, 'Yapımcı belgenin fotoğrafını çekip tabletine kaydediyor. Tuna telefonundan başını kaldırıyor; gözleri yapımcının tabletinde.', 'itiraz_goster'],
-      [N, 'Yapımcı omuz silkip koridorda kayboluyor. Tuna telefonunu cebine koyup ilk kez sana doğru gerçekten bakıyor.', 'itiraz_sakla'],
-      [N, 'Koridorun ucundaki bir sandalyede altmışlarında bir kadın oturuyor. Başında bir eşarp, elinde bir mendil. Yüzünü bir yerden tanıyorsun: Tuna’nın duvarındaki fotoğraf. “Halay Teyze. 11 gün.”']],
+      [N, 'Yapımcı omuz silkip koridorda kayboluyor. Tuna telefonunu cebine koyup ilk kez sana dikkatle bakıyor.', 'itiraz_sakla'],
+      [N, 'Koridorun ucundaki sandalyede, başında eşarp, elinde mendil, altmışlarında bir kadın oturuyor. Yüzünü bir yerden tanıyorsun: Tuna’nın duvarındaki fotoğraf. “Halay Teyze. 11 gün.”']],
       next: 'f3b' },
 
     f3b: { set: 'gazino_ust', mood: 'gergin', lines: [
       [N, 'Kadın seni yanına çağırıyor. Adı Sevim. İki yıl önce bir düğünde halay çekerken çekilen videosu yirmi milyon izlenmiş.'],
-      [N, '“Beni de bu programa çıkardılar” diyor. “Bir soru sordular, cevabını kulakta söylediler. Ben de söyledim. On bir gün sonra kimse aramadı.”'],
+      [N, '“Beni de bu programa çıkardılar” diyor. “Bir soru sordular, cevabını da kulaklıktan söylediler. Ben de söyledim. On bir gün sonra kimse aramadı.”'],
       [N, '“Şimdi de ‘Unutulanlar’ diye bir bölüm yapıyorlarmış” diyor. “Beni yine çağırdılar. Gülmek için.” Mendilini katlayıp açıyor.']],
       ipucu: 'Sevim Teyze senin on dört gün sonraki hâlin olabilir.',
       choices: [
@@ -144,7 +144,7 @@ export const bolum6 = {
       [N, 'Sevim Teyze bir süre düşünüp kalkıyor. “Haklısın” diyor. “Torunum evde bekliyor.” Onu asansöre kadar geçiriyorsun.', 'halay_git'],
       [N, 'Sevim Teyze gülümsüyor. “Kendi cümlem” diye tekrarlıyor. “Kırk yıldır kimse sormadı.”', 'halay_cik'],
       [N, 'Elini tutuyorsun. Sevim Teyze’nin eli sıcak ve titrek. Bir şey demeden bir süre öyle oturuyorsunuz.', 'halay_el'],
-      [N, 'Yayına yirmi dakika var. Makyözün sana “Beş dakika sonra” deyip kaybolduğu kulisin yan odası boş, ışığı açık.'],
+      [N, 'Yayına yirmi dakika var. Makyöz “Beş dakika” deyip kayboluyor. Kulisin yan odası boş, ışığı açık.'],
       [N, 'Peteğin üstünde bir kâğıt yığını, kanepede Tuna’nın ceketi duruyor.']],
       next: 'g6ara' },
 
@@ -194,7 +194,7 @@ export const bolum6 = {
       [N, 'Adam bir an bozuluyor, sonra sepeti kenara koyuyor. Seyircilerden biri “Ekmek atılmaz!” cümlesini alkışlıyor; ötekiler de katılıyor.', 'ekmek_geri'],
       [N, 'Stüdyoda ışıklar yanıyor. Sunucu Cem Yalaz seni yan yana iki koltuktan birine oturtuyor, öbürüne Doruk’u.'],
       [N, 'İlk üç soru kolay: pijama nereden alındı, köpeğin adı ne, annen ne dedi. Seyirciler gülüyor. Tuna kameraların arkasında, kollarını kavuşturmuş duruyor.'],
-      [N, 'Paçaları iğneli takımın yakası, babanın kokusunu taşıyor.', 'takim_baba'],
+      [N, 'Babanın takımının yakası naftalinin altında hâlâ belli belirsiz onun gibi kokuyor.', 'takim_baba'],
       [N, 'Seyircilerden biri pijamanı görünce “Ördekler!” diye bağırıyor.', 'takim_pijama'],
       [N, 'Üçüncü soruda kafasına ekmek gelen seyirci hâlâ alnını ovuşturuyor; kameraman onu her fırsatta kadraja alıyor.', 'ekmek_at'],
       [N, 'Üçüncü soruda ön sıradaki yaşlı adam somununu havaya kaldırıp “Bereket!” diye bağırıyor. Stüdyo gülüyor, sen de gülüyorsun.', 'ekmek_elden'],
@@ -212,13 +212,13 @@ export const bolum6 = {
 
     f6b: { set: 'gazino', mood: 'disko', on: ['doruk', 'tuna'], lines: [
       [N, 'Stüdyo bir an susuyor. Sonra seyircilerin bir kısmı alkışlıyor. Cem Yalaz kartına bakıyor, bir şey diyemiyor; Tuna kameraların arkasından çıkıp koridora yürüyor.', 'k6_canli_dogru'],
-      [N, 'Sözleşmeyi bozduğunu biliyorsun. Tuna’nın yüzündeki gülümseme ilk kez tamamen siliniyor.', 'k6_canli_dogru'],
-      [N, 'Cem Yalaz memnun bir şekilde başını sallıyor. Seyirciler biraz hayal kırıklığıyla mırıldanıyor. Doruk yanında kıpırdamadan oturuyor; bir daha sana bakmıyor.', 'k6_canli_kurgu'],
+      [N, 'Koridora dönmeden önce Tuna bir an sana bakıyor. Yüzündeki gülümseme ilk kez tamamen silinmiş.', 'k6_canli_dogru'],
+      [N, 'Cem Yalaz memnun, başını sallıyor. Seyirciler biraz hayal kırıklığıyla mırıldanıyor. Doruk yanında kıpırdamadan oturuyor; bir daha sana bakmıyor.', 'k6_canli_kurgu'],
       [N, 'Tuna kameraların arkasında başparmağını kaldırıyor.', 'k6_canli_kurgu'],
       [N, 'Ekranda itirazının fotoğrafı beliriyor; altında kırmızı bir bant: “Ünlü ekmekçi cümlesine sahip çıkıyor.” Tuna tableti olan yapımcıya doğru yürüyor, yapımcı arkasını dönüyor.', 'itiraz_goster'],
-      [N, 'Doruk mikrofonu alıyor. Pamuk değil, stüdyonun mikrofonu ama elleri aynı. “Kurgu değil” diyor. “Ben orada bir soru sordum. Bu insan cevap verdi. Bir köpek ekmek çaldı. Gerisi yalan.”', 'k6_canli_doruk'],
+      [N, 'Doruk mikrofonu alıyor. Pamuk değil, stüdyonun mikrofonu; ama onu da Pamuk’u tutar gibi tutuyor. “Kurgu değil” diyor. “Ben orada bir soru sordum. Bu insan cevap verdi. Bir köpek ekmek çaldı. Gerisi yalan.”', 'k6_canli_doruk'],
       [N, 'Seyirciler Doruk’u alkışlıyor. Tuna bir şey not alıp koridora çıkıyor.', 'k6_canli_doruk'],
-      [N, 'Yayın reklama girerken Cem Yalaz eğilip kulağına fısıldıyor: “Sevim Teyze kulisten çıkarken bana ‘Bu çocuk doğru söyleyecek’ dedi. Ben inanmadım.”', 'halay_cik'],
+      [N, 'Yayın reklama girerken Cem Yalaz eğilip kulağına fısıldıyor: “Sevim Teyze kuliste bana ‘Bu çocuk doğruyu söyleyecek’ dedi. Ben inanmamıştım.”', 'halay_cik'],
       [N, 'Reklam arasında Uykum Yatak’ın reklamı stüdyonun ekranlarında dönüyor. Ağzın ekmekle dolu, yatak denize karşı.', 'k2_reklam_evet'],
       [N, 'Reklam arasında Uykum Yatak’ın reklamı stüdyonun ekranlarında dönüyor. Ufuk ördekli pijamanla cümleni geveliyor.', 'k2_reklam_hayir']],
       next: 'f6c' },
@@ -240,7 +240,7 @@ export const bolum6 = {
       [N, 'Mendilin öbür ucunu tutuyorsun. Sevim Teyze sana dönüp gülüyor ve halay başı oluyor; seyirciler ayağa kalkıyor. Çıkarken Sevim Teyze kulağına “Kendi halayım” diyor.', 'halay_katil'],
       [N, 'Sahne amiri omuz silkiyor. Doruk Pamuk’un tüylerini düzeltip sana göz kırpıyor.', 'halay_otur'],
       [N, 'Yayın bitince kulis koridorunda Tuna yolunu kesiyor. Elinde telefonu, ekranında canlı yayının izlenme grafiği.'],
-      ['tuna', 'Sözleşmenin on ikinci maddesini okudun mu? Okumadın galiba. Avukatlarım okudu.', 'k6_canli_dogru'],
+      ['tuna', 'Canlı yayında bana savaş açtın. Avukatlarım da izliyordu, haberin olsun.', 'k6_canli_dogru'],
       ['tuna', 'İşte böyle. Profesyonelce. Yarın itirazını da geri çekersin, tescil tamam.', 'k6_canli_kurgu'],
       ['tuna', 'Mikrofonu Doruk’a vermek. Akıllıca. Ama Doruk’un kanalını ben satın alabilirim, biliyorsun.', 'k6_canli_doruk'],
       [N, 'Tuna telefonunu çevirip grafiği gösteriyor: dördüncü sorunun dakikasında çizgi tavana vurmuş. “Bu tepe benim” diyor. “Kim ne derse desin.”'],
@@ -251,7 +251,7 @@ export const bolum6 = {
         { t: 'Bir şey deme, yanından geç.', to: 'f7b', set: 'tuna_gec' }] },
 
     f7b: { set: 'sokak', mood: 'gece', on: ['doruk'], lines: [
-      [N, 'Stüdyonun arka kapısında on beş kişi bekliyor; ellerinde ekmek, tişört, bir de karton bir ördek. Hepsi telefonunu kaldırıyor.'],
+      [N, 'Stüdyonun arka kapısında on beş kişi bekliyor; ellerinde ekmek, tişört, bir de karton bir ördek. Hepsi telefonlarını kaldırıyor.'],
       [N, 'Kalabalığın arkasında, sokak lambasının altında biri duruyor. Kapüşonlu, bileğinde kırmızı bir ip. Berk. Göz göze geliyorsunuz; Berk elini yarım kaldırıp dönüyor, yürümeye başlıyor.'],
       ['doruk', 'Berk mi o? Ne işi var burada?']],
       ipucu: 'Berk buraya bir şey söylemek için geldi. Ya da söyleyemediği için gidiyor.',
@@ -267,19 +267,19 @@ export const bolum6 = {
       next: 'f7' },
 
     f7: { set: 'iskele', mood: 'gece', on: ['doruk'], lines: [
+      [N, 'Gece on bir buçuk, Kabataş iskelesi. Son vapur on dakika sonra kalkıyor; stüdyodan buraya kadar Doruk’la yan yana, konuşmadan yürüdünüz.'],
       ['doruk', 'Berk ne dedi? Yalnız gel mi? Ben de gelirim. Yani… Sen bilirsin.', 'berk_kos'],
-      [N, 'Gece on bir buçuk. Kabataş iskelesi. Son vapur on dakika sonra kalkıyor. Doruk seni stüdyodan buraya kadar sessizce yürüttü.'],
-      ['doruk', 'Neden? Neden öyle dedin? Ben o sabah orada… Neyse. Sözleşme, değil mi? Para.', 'k6_canli_kurgu'],
-      ['doruk', 'Sana bir şey söyleyeceğim. Bu akşam, orada, kendimi ilk kez bir şey yapmış gibi hissettim. Babamın mikrofonu olmasa bile.', 'k6_canli_doruk'],
+      ['doruk', 'Neden? Neden öyle dedin? Ben o sabah orada… Neyse. Sözleşme mi, para mı?', 'k6_canli_kurgu'],
+      ['doruk', 'Sana bir şey söyleyeceğim. Bu akşam orada ilk kez işe yarar bir şey yaptım. Elimde babamın mikrofonu yokken bile.', 'k6_canli_doruk'],
       ['doruk', 'Bu akşam stüdyoda bir an Tuna’nın yüzüne baktım. Korktu. Hiç korkmayan biri korktu. Sen yaptın bunu.', 'k6_canli_dogru'],
-      [N, 'Vapura binip güverteye çıkıyorsunuz. Rüzgâr serin; Doruk ceketini çıkarıp omzuna koyuyor, sonra ne yaptığını fark edip utanıyor ama geri almıyor.', '!k6_canli_kurgu'],
+      [N, 'Vapura binip güverteye çıkıyorsunuz. Rüzgâr serin. Doruk ceketini çıkarıp omuzlarına koyuyor, sonra ne yaptığını fark edip kızarıyor, ama geri almıyor.', '!k6_canli_kurgu'],
       [N, 'Vapura binip güverteye çıkıyorsunuz. Doruk korkuluğun öbür ucunda duruyor, aranızda iki kişilik boşluk.', 'k6_canli_kurgu']],
       next: 'f7c' },
 
     f7c: { set: 'vapur_guverte', mood: 'gece', on: ['doruk'], lines: [
       [N, 'Yaşlı bir çaycı tepsiyle güverteye çıkıyor. Doruk’un elindeki tüylü mikrofonu görünce tepsiyi korkuluğa dayayıp duruyor.'],
       [N, '“Bu Necmi’nin mikrofonu değil mi?” diyor. “Vapurda herkesin sesini kaydederdi bununla. Kırk yıl bu hatta çay taşıdık beraber. Sen oğlu musun?”'],
-      [N, 'Doruk mikrofonu göğsüne çekiyor. Ağzını açıyor, kapatıyor. Çaycı bekliyor, tepsideki bardaklar tıngırdıyor.']],
+      [N, 'Doruk mikrofonu göğsüne çekiyor; ağzını açıp kapatıyor. Çaycı bekliyor, tepsideki bardaklar tıngırdıyor.']],
       ipucu: 'Doruk babasından hiç bahsetmez. Bu adam bahsetmek istiyor.',
       choices: [
         { t: 'Doruk’un yerine cevap ver: “Oğlu, amca.”', to: 'f7d', set: 'cayci_sen' },
@@ -287,7 +287,7 @@ export const bolum6 = {
 
     f7d: { set: 'vapur_guverte', mood: 'gece', on: ['doruk'], lines: [
       [N, 'Çaycı Doruk’un yüzüne uzun uzun bakıyor. “Gözler Necmi” diyor. İki çay bırakıp para almadan gidiyor. Doruk çayına dokunmuyor; sana da bakmıyor.', 'cayci_sen'],
-      [N, 'Doruk sonunda başını sallıyor. “Oğluyum” diyor. Sesi titriyor. Çaycı tepsiyi bırakıp Doruk’a sarılıyor; tepsideki çaylar korkuluğun kenarında dengede kalıyor.', 'cayci_doruk'],
+      [N, 'Doruk sonunda başını sallıyor. “Oğluyum” diyor, sesi titreyerek. Çaycı tepsiyi bırakıp Doruk’a sarılıyor; tepsideki çaylar korkuluğun kenarında dengede kalıyor.', 'cayci_doruk'],
       ['doruk', 'Babam martıları, çay kaşığını, yolcuların kavgasını kaydederdi. Ben de ondan aldım.', 'cayci_doruk']],
       next: 'f8' },
 
@@ -310,7 +310,7 @@ export const bolum6 = {
           buyuk: 'Vapurda kaldın, Doruk’u dinledin. Gamze hastanenin koridorunda tek başına bekledi.' }] },
 
     f8b: { set: 'hastane', mood: 'gece', son: true, on: ['gamze'], lines: [
-      [N, 'İskeleye atlıyorsun, bir ayağın suya değiyor. Arkanda vapur kalkıyor; Doruk korkuluğa yaslanmış, sana el sallıyor, yarım.', 'k6_gece_gamze'],
+      [N, 'İskeleye atlıyorsun, bir ayağın suya değiyor. Arkanda vapur kalkıyor; Doruk korkuluğa yaslanmış, sana yarım yamalak el sallıyor.', 'k6_gece_gamze'],
       [N, 'Taksiyle hastaneye vardığında Gamze acilin önündeki plastik sandalyede oturuyor, önlüğü hâlâ üstünde. Seni görünce kalkıyor ve hiçbir şey demeden alnını omzuna dayıyor.', 'k6_gece_gamze'],
       [N, 'Doruk’a dönüyorsun. “Söyle” diyorsun. Doruk gülüyor, sonra ciddileşiyor. “Seninle bir kanal kurmak istiyorum” diyor. “Bir de başka bir şey. Ama önce kanal.”', 'k6_gece_doruk'],
       [N, 'Sabah yedide hastaneye vardığında Gamze acilin önündeki plastik sandalyede uyuyor, önlüğü hâlâ üstünde. Uyandığında sana bakıyor ve bir şey demiyor.', 'k6_gece_doruk'],

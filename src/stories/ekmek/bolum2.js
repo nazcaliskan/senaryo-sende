@@ -34,8 +34,8 @@ export const bolum2 = {
       [N, 'Sabah yedi buçuk. Kapıyı açınca sarı köpek paspastan kalkıp geriniyor. Boynuna biri bir kurdele bağlamış; kurdelenin ucuna iliştirilmiş kâğıtta kurşun kalemle tek kelime yazıyor: “Ucu.”'],
       [N, 'Merdivenden Şükran Teyze’nin sesi geliyor: “Ben koydum adını! Dün bütün apartmana anlattın ya, bir adı olsun dedim.”', 'sukran_anlat'],
       [N, 'Merdivenden Şükran Teyze’nin sesi geliyor: “Ben koydum adını! Dün akşam bütün mahalle videonu izledi, bir adı olsun dedim.”', 'sukran_inkar'],
-      [N, 'Ucu dün iskelede de peşinden koştuğunu unutmamış gibi; sen merdivenden inerken o da iniyor.', 'ucu_kos'],
-      [N, 'Ucu, dün ekmeğini bıraktığın için sana minnettarmış gibi peşinden geliyor.', 'ucu_birak'],
+      [N, 'Dün iskelede sen onun peşinden koşmuştun; bugün o senin peşinde. Merdivenden inerken bir basamak arkandan geliyor.', 'ucu_kos'],
+      [N, 'Dün ekmeği ona bırakmıştın. Ucu bunu unutmamış; merdivenden inerken bir basamak arkandan geliyor.', 'ucu_birak'],
       [N, 'Kapının önünde durup sana bakıyor. Tramvay durağı iki sokak ötede.']],
       ipucu: 'Bu köpek bir yere ait değil. Ama yavaş yavaş birine ait olmaya başlıyor.',
       choices: [
@@ -45,7 +45,7 @@ export const bolum2 = {
     b1b: { set: 'sokak', mood: 'safak', lines: [
       [N, 'Fırının önünde Gamze kepengi kaldırıyor. Ucu’yu görünce eğilip kurdeleyi düzeltiyor, sana da bir ekmek uzatıyor: “Bugün sıcağı bedava. Dün gece babam videoyu yedi kere izledi.”', 'ucu_firina'],
       [N, 'Ucu durağa kadar geliyor, sonra sana son bir kez bakıp çarşıya doğru dönüyor. Kulağındaki sarı küpe güneşte parlıyor.', 'ucu_durak'],
-      [N, 'Kabataş tramvayı geliyor. Kalabalığın içine sıkışıyorsun. Karşındaki koltukta okul formalı bir çocuk telefonundan başını kaldırıp sana bakıyor, sonra yine telefonuna, sonra yine sana.'],
+      [N, 'Kabataş tramvayı geliyor. Kalabalığın arasına sıkışıyorsun. Karşındaki koltukta okul formalı bir çocuk telefonundan başını kaldırıp sana bakıyor, sonra telefonuna, sonra yine sana.'],
       [N, 'Çocuk annesini dürtüyor. Annesi de bakıyor. Arkadaki iki üniversiteli birbirine bir şey fısıldayıp telefonlarını kaldırıyor.'],
       [N, 'Çocuk bütün vagonun duyacağı bir sesle bağırıyor: “Anne! Ucunu da yedim!”']],
       sure: 8, soru: 'Bütün vagon sana bakıyor. Ne yapıyorsun?',
@@ -56,61 +56,61 @@ export const bolum2 = {
         { t: 'Donup kal.', to: 'b2', set: 'tram_don', varsayilan: true }] },
 
     b2: { set: 'ofis', on: ['mujgan'], lines: [
-      [N, 'Çocuğa el sallıyorsun. Vagon alkışlıyor. Biri “Köpek nerede?” diye bağırıyor. Bir durak sonra el sallayan hâlin ayrı bir video olarak internete düşüyor bile.', 'tram_poz'],
+      [N, 'Çocuğa el sallıyorsun. Vagon alkışlıyor. Biri “Köpek nerede?” diye bağırıyor. Daha bir durak geçmeden el sallarken çekilmiş bir video internete düşüyor.', 'tram_poz'],
       [N, 'Çantanı başına kaldırıp ilk durakta iniyorsun. Arkandan biri “Kaçıyor!” diye gülüyor. Bir sonraki tramvayı beklerken kendi kaçışını telefonda izliyorsun.', 'tram_kac'],
       [N, 'Kıpırdamıyorsun. Çocuk beklediği tepkiyi alamayınca omuz silkip telefonuna dönüyor. İki durak boyunca bütün vagon sana bakmamaya çalışıyor.', 'tram_don'],
       [N, 'Merter’deki Uykum Yatak binasının muhasebe katına girdiğinde bütün masalar bir an susuyor. Biri ekranındaki videoyu hemen kapatıyor.'],
-      [N, 'Müjgan Hanım odasının kapısında duruyor. Kapısını hiç kapatmaz; elinde üstünde “Bakiye” yazan kupası var.'],
-      ['mujgan', 'Migreniniz dört milyon kişiye iyi gelmiş, görüyorum.', 'k1_bahane_yalan'],
+      [N, 'Müjgan Hanım odasının kapısında duruyor. Kapısını hiç kapatmaz. Elinde “Bakiye” yazan kupası var.'],
+      ['mujgan', 'Dünkü mazeretiniz dört milyon kişiye iyi gelmiş, görüyorum.', 'k1_bahane_yalan'],
       [N, 'Masanda bir çiçek sepeti duruyor. Kartta Müjgan Hanım’ın el yazısı: “Babaannenize acil şifalar. Muhasebe Katı.”', 'bahane_babaanne'],
       ['mujgan', 'Dün doğruyu yazmıştınız. Tükenmiş birinin ekmeğe çıkması suç değil. Bunu Necdet Bey’e de söyledim.', 'k1_bahane_durust']],
       next: 'b2a' },
 
     b2a: { set: 'ofis', on: ['mujgan'], lines: [
-      [N, 'Müjgan Hanım içeri girince yan masadan Selçuk sandalyesini sana doğru kaydırıyor. Selçuk on yıldır bu katta, her sabah aynı sarı kazağı giyer.'],
-      [N, '“Katın grubunun adını değiştirdiler” diye fısıldıyor. “Artık ‘Ucunu da Yedik’. Bir de Tülay senin pijamanın aynısını sipariş etti. Bir fotoğraf çekinebilir miyiz? Kızım inanmıyor.”'],
-      [N, 'Arkadaki masalardan iki kişi daha telefonlarını hazırlamış bekliyor. Müjgan Hanım’ın kapısı her zamanki gibi açık.']],
-      ipucu: 'Bu katta on yıldır kimse sana fotoğraf için sıraya girmedi.',
+      [N, 'Müjgan Hanım odasına girer girmez yan masadan Serkan sandalyesini sana doğru kaydırıyor. Serkan on yıldır bu katta; her sabah aynı sarı kazağı giyer.'],
+      [N, '“Katın grubunun adını değiştirdiler” diye fısıldıyor. “Artık ‘Ucunu da Yedik’. Bir de Tülay senin pijamanın aynısını sipariş etti. Bir fotoğraf çekilebilir miyiz? Kızım inanmıyor.”'],
+      [N, 'Arkadaki masalardan iki kişi daha telefonunu hazırlamış bekliyor. Müjgan Hanım’ın kapısı her zamanki gibi açık.']],
+      ipucu: 'Bu katta bugüne kadar kimse seninle fotoğraf için sıraya girmedi.',
       choices: [
         { t: 'Fotoğraf çekin. “Ama ekmeksiz.”', to: 'b2b', set: 'ofis_foto', guven: { mujgan: -1 } },
-        { t: '“Selçuk, kapanış bitmeden olmaz. Akşam.”', to: 'b2b', set: 'ofis_is', guven: { mujgan: +1 } }] },
+        { t: '“Serkan, kapanış bitmeden olmaz. Akşam.”', to: 'b2b', set: 'ofis_is', guven: { mujgan: +1 } }] },
 
     b2b: { set: 'ofis', on: ['mujgan'], lines: [
-      [N, 'Selçuk telefonu kaldırıyor, üç kişi omzunun üstünden kadraja giriyor. Flaş patlarken Müjgan Hanım’ın odasından boğazını temizleyen bir ses geliyor; herkes masasına dağılıyor.', 'ofis_foto'],
-      [N, 'Selçuk “Haklısın” diye sandalyesini geri kaydırıyor. Müjgan Hanım kapısından bunu duymuş olmalı ki odasından çıkıp masana bir kalem bırakıyor.', 'ofis_is'],
+      [N, 'Serkan telefonu kaldırıyor, üç kişi omzunun üstünden kadraja giriyor. Flaş patlarken Müjgan Hanım’ın odasından boğazını temizleyen bir ses geliyor; herkes masasına dağılıyor.', 'ofis_foto'],
+      [N, 'Serkan “Haklısın” deyip sandalyesini geri kaydırıyor. Müjgan Hanım bunu kapısından duymuş olmalı; odasından çıkıp masana bir kalem bırakıyor.', 'ofis_is'],
       ['mujgan', 'Necdet Bey sizi dokuzda bekliyor. Odasında. Yatağında.'],
       [N, 'Müjgan Hanım kupasından bir yudum alıyor, gözünü senden ayırmıyor.']],
-      ipucu: 'Müjgan Hanım altı yıldır bu katta herkesin ne yaptığını bilir. Ona ne dersen kayda geçer.',
+      ipucu: 'Müjgan Hanım bu katta herkesin ne yaptığını bilir. Ona ne dersen kayda geçer.',
       choices: [
         { t: '“Özür dilerim Müjgan Hanım. Yalan söyledim.”', to: 'b3', set: 'mujgan_ozur', if: 'k1_bahane_yalan', guven: { mujgan: +1 } },
         { t: '“Migren gerçekti. Ekmek de gerçekti. İkisi aynı sabaha denk geldi.”', to: 'b3', set: 'mujgan_israr', if: 'k1_bahane_yalan', guven: { mujgan: -1 } },
         { t: '“Teşekkür ederim. Savunduğunuz için.”', to: 'b3', set: 'mujgan_tesekkur', if: 'k1_bahane_durust', guven: { mujgan: +1 } },
-        { t: '“Bir şey demeyin. Yatağa gidiyorum.”', to: 'b3', set: 'mujgan_gec' }] },
+        { t: '“Şimdi değil. Yatağa gidiyorum.”', to: 'b3', set: 'mujgan_gec' }] },
 
     b3: { set: 'ofis', on: ['necdet'], lines: [
-      [N, 'Müjgan Hanım başını sallıyor. “Bunu söyleyen ilk kişisiniz” diyor. “Bu katta herkes migren olur.”', 'mujgan_ozur'],
-      [N, 'Müjgan Hanım bir şey demiyor. Kupasını masaya bırakıp bir deftere bir not alıyor.', 'mujgan_israr'],
-      [N, 'Necdet Bey’in odası katın en ucunda. Cam duvarın arkasında o yatak duruyor; patron ayakkabılarıyla, takım elbisesiyle yatıyor, tavana bakıyor.'],
+      [N, 'Müjgan Hanım başını sallıyor. “Bunu söyleyen ilk kişisiniz” diyor. “Bu katta herkesin bir mazereti olur, kimse özür dilemez.”', 'mujgan_ozur'],
+      [N, 'Müjgan Hanım bir şey demiyor. Kupasını masaya bırakıp defterine bir not alıyor.', 'mujgan_israr'],
+      [N, 'Necdet Bey’in odası katın en ucunda. Cam duvarın ardında o yatak duruyor; patron yine ayakkabılarıyla uzanmış, tavana bakıyor.'],
       ['necdet', 'Gel çocuğum, otur. Yatağın kenarına otur, ısırmaz.'],
       ['necdet', 'Otuz yıldır uyuyamıyorum biliyor musun? Yatak satıyorum, uyuyamıyorum. Dün gece seni izledim, sabaha kadar. Güldüm. Sonra uyudum. İki saat.'],
       [N, 'Necdet Bey doğrulup oturuyor. Gözlerinin altı mor ama sesi çocuk gibi heyecanlı.'],
-      ['necdet', 'Bir reklam çekeceğiz. Sen, pijama, bizim yatak. Slogan: “Uykunu yeme.” Sarıyer’de, sahilde. Ekstra maaş, iki aylık.']],
+      ['necdet', 'Bir reklam çekeceğiz. Sen, pijama, bizim yatak. Slogan: “Uykunu yeme.” Sarıyer’de, sahilde çekeriz. Üstüne iki maaş ikramiye.']],
       next: 'b3b' },
 
     b3b: { set: 'ofis', on: ['necdet'], lines: [
       [N, 'Necdet Bey yatağın başucundaki çekmeceyi açıyor. İçinde düzinelerce ilaç kutusu, bir uyku maskesi ve sararmış bir fotoğraf var: genç bir adam, bir kamyonetin kasasında yatak taşıyor.'],
       ['necdet', 'Babamla ilk dükkânı açtığımızda kasada uyurdum. Hiç bu kadar iyi uyumadım. Sonra para geldi, uyku gitti.'],
-      ['necdet', 'Senin o cümlede bir şey var çocuğum. “Sadece ekmek almaya çıktım.” İnsan sadece bir şey yapmayı unuttu. Ben de unuttum.'],
-      [N, 'Patron çekmeceyi kapatıp sana bakıyor; ilk kez bir şey sorar gibi.']],
+      ['necdet', 'Senin o cümlede bir şey var çocuğum. “Sadece ekmek almaya çıktım.” İnsanlar tek bir işi yapmayı unuttu. Ben de unuttum.'],
+      [N, 'Patron çekmeceyi kapatıp sana bakıyor. Bu sefer o bir cevap bekliyor.']],
       ipucu: 'Necdet Bey bunu kimseye anlatmaz. Sana neden anlattığını düşün.',
       choices: [
         { t: '“Siz de bir sabah ekmeğe çıkın efendim. Kendiniz.”', to: 'b4', set: 'necdet_ekmek', guven: { mujgan: +1 } },
         { t: '“Babanız ne derdi bu reklama?”', to: 'b4', set: 'necdet_baba' }] },
 
     b4: { set: 'ofis', on: ['necdet'], soru: 'Reklamda oynayacak mısın?', lines: [
-      [N, 'Necdet Bey gülüyor, gerçekten gülüyor. “Ekmeğe mi?” diyor. “Şoförüm bayılır.” Sonra yüzü yine iş adamı yüzü oluyor.', 'necdet_ekmek'],
+      [N, 'Necdet Bey gülüyor, gerçekten gülüyor. “Ekmeğe mi?” diyor. “Şoförüm bayılır.” Sonra yüzü yeniden ciddileşiyor.', 'necdet_ekmek'],
       [N, 'Necdet Bey bir süre fotoğrafa bakıyor. “Babam ‘satılmayan yatak olmaz’ derdi” diyor. “Satılmayan insan da olmaz, derdi. Ben inanmazdım.”', 'necdet_baba'],
-      [N, 'Necdet Bey bir süre susuyor, sonra telefonunu gösteriyor. Videonun altında senin “migren” mesajının ekran görüntüsü var; biri katta paylaşmış.', 'k1_bahane_yalan'],
+      [N, 'Necdet Bey bir süre susuyor, sonra telefonunu gösteriyor. Videonun altında dün Müjgan Hanım’a yazdığın mesajın ekran görüntüsü var; kattan biri paylaşmış.', 'k1_bahane_yalan'],
       ['necdet', 'Bunu da gördüm. Kızmadım. Ama insan yalan söyleyince bir borç doğar, değil mi? Reklamla ödersin.', 'k1_bahane_yalan'],
       ['necdet', 'Müjgan Hanım dün “tükendim” yazdığını söyledi. Haklısın. Ben de tükendim, otuz yıldır. Reklam belki ikimize de iyi gelir.', 'k1_bahane_durust'],
       [N, 'Kapının camından Müjgan Hanım’ın sizi izlediğini görüyorsun. Göz göze gelince başını çeviriyor.']],
@@ -124,20 +124,20 @@ export const bolum2 = {
     b4b: { set: 'ofis', on: ['necdet', 'mujgan'], lines: [
       ['necdet', 'Harika! Cuma Sarıyer. Ben de geleceğim. Belki çekim arasında uyurum.', 'k2_reklam_evet'],
       ['necdet', 'Peki. Saygı duyarım. Bir dublör buluruz, ördekli pijama her yerde satılıyor.', 'k2_reklam_hayir'],
-      [N, 'Odadan çıkarken Müjgan Hanım kapıda seni bekliyor. Elinde bir klasör var: “Arşivden şu klasörü getirir misiniz? 2019, KDV.”'],
+      [N, 'Odadan çıkarken Müjgan Hanım kapıda seni bekliyor. Elinde bir not kâğıdı var: “Arşivden şu klasörü getirir misiniz? 2019, KDV.”'],
       [N, 'Arşiv bodrum katta, floresanları titreyen dar bir oda. Klasörü ararken rafların arasından bir ses duyuyorsun: biri gülüyor.'],
-      [N, 'Rafın arkasına bakıyorsun. Müjgan Hanım, eğilmiş telefonuna bakıyor ve sesini çıkarmamaya çalışarak gülüyor. Ekranda bir sosyal medya sayfasının yönetim paneli açık.']],
+      [N, 'Rafın arkasına bakıyorsun. Müjgan Hanım senden önce inmiş; telefonuna eğilmiş, sesini çıkarmamaya çalışarak gülüyor. Ekranda bir sosyal medya sayfasının yönetim paneli açık.']],
       ipucu: 'Müjgan Hanım’ı daha önce hiç gülerken görmedin.',
       choices: [
         { t: 'Ses çıkarma. Klasörü al, sessizce çık.', to: 'b5', set: 'mujgan_gordu' },
         { t: 'Öksür. “Klasörü buldum Müjgan Hanım.”', to: 'b5', set: 'mujgan_oksur', guven: { mujgan: -1 } }] },
 
     b5: { set: 'ofis', on: ['mujgan'], lines: [
-      [N, 'Klasörü alıp çıkıyorsun. Merdivende ekranda gördüğün sayfanın adı aklına geliyor: üstünde bir hesap makinesi simgesi vardı. Hesap Kitap Mizah’ın simgesi de bir hesap makinesi.', 'mujgan_gordu'],
+      [N, 'Klasörü alıp çıkıyorsun. Merdivenden çıkarken ekrandaki sayfa gözünün önüne geliyor: köşesinde bir hesap makinesi simgesi vardı. Hesap Kitap Mizah’ın simgesi de hesap makinesi.', 'mujgan_gordu'],
       [N, 'Müjgan Hanım irkilip telefonu cebine koyuyor. “Teşekkür ederim” diyor, yüzü yine taş gibi. “Bunu kimseye söylemenize gerek yok, değil mi? Gülmeyi.”', 'mujgan_oksur'],
       [N, 'Öğle yemeğinde yemekhanede Nazmiye Abla tabağına iki köfte fazladan koyuyor. “Bir de ekmek ister misin?” diye soruyor ve kendi kendine kahkaha atıyor.'],
       [N, 'Masadakiler telefonlarını gösteriyor. Videon şimdi altı milyonda. Biri “Ucunu Da Yedim” yazan bir tişört reklamı açıyor: kırk dokuz liradan başlayan fiyatlarla, “resmi” bir hesaptan satılıyor.'],
-      [N, 'Sen kimseye tişört satmadın. Hesabın adı “@ucunudayedim.resmi”. Takipçisi bir günde iki yüz bin olmuş.']],
+      [N, 'Sen kimseye tişört satmadın. Hesabın adı “@ucunudayedim.resmi”; takipçisi bir günde iki yüz bini bulmuş.']],
       ipucu: 'Bu hesap senin yüzünle para kazanıyor. Ona ne yaparsan, sahibi bunu görecek.',
       choices: [
         { t: 'Hesabı şikâyet et: “Bu kişi beni taklit ediyor.”', to: 'b5b', set: 'sahte_bildir' },
@@ -146,11 +146,11 @@ export const bolum2 = {
 
     b5b: { set: 'ofis', on: ['anne'], lines: [
       [N, 'Şikâyet formunu dolduruyorsun. Otomatik bir cevap geliyor: “Talebiniz inceleniyor. Ortalama süre on dört iş günü.”', 'sahte_bildir'],
-      [N, 'Mesajın hemen görülüyor. Cevap üç saniyede geliyor: “Merhaba! İş birliği için menajerimizle görüşebilirsiniz.” Altında bir numara yok, yalnızca bir gülen yüz.', 'sahte_yaz'],
+      [N, 'Mesajın hemen görülüyor, cevap üç saniyede geliyor: “Merhaba! İş birliği için menajerimizle görüşebilirsiniz.” Altında bir numara yok, yalnızca bir gülen yüz.', 'sahte_yaz'],
       [N, 'Kırk dokuz lira ödüyorsun. Sipariş özeti geliyor: “Kargoya veriliyor. Gönderen: UDY Mağaza.” Adres kısmı boş.', 'sahte_siparis'],
-      [N, 'Telefonun çalıyor. Annen, sesi bayram sabahı gibi.'],
+      [N, 'Telefonun çalıyor. Arayan annen; sesi bayram sabahı gibi.'],
       ['anne', 'Takipçim doksan bine çıktı! Doksan! Dün otuzdu. Hepsi senin yüzünden. Yani senin sayende, “yüzünden” olumsuz.'],
-      ['anne', 'Yarınki derste senin cümleni inceleyeceğim. “Ucunu da yedim.” Buradaki “da” bağlaç mı, ek mi? Ayrı yazılır, değil mi? İzin veriyor musun?']],
+      ['anne', 'Yarınki derste senin cümleni inceleyeceğim. “Ucunu da yedim.” Buradaki “da” bağlaç mı, ek mi? Ayrı yazılır tabii. İzin veriyor musun?']],
       ipucu: 'Annen otuz yıl ders anlattı. İlk kez bu kadar çok kişi dinliyor.',
       choices: [
         { t: '“Anlat anne. Cümle senin de.”', to: 'b5c', set: 'anne_ders_evet', guven: { anne: +1 } },
@@ -163,9 +163,9 @@ export const bolum2 = {
       next: 'b5d' },
 
     b5d: { set: 'sokak', mood: 'gece', lines: [
-      [N, 'Beşiktaş’ta tramvaydan inince çarşının girişinde bir seyyar tezgâh görüyorsun. Askılarda lacivert tişörtler sallanıyor; üstlerinde sarı harflerle “UCUNU DA YEDİM” yazıyor.'],
-      [N, 'Tezgâhın başındaki genç seni tanımıyor; ya da tanıyor ve umursamıyor. “Abi, abla, son on tane” diye sesleniyor. “Orijinal, resmi hesabın malı. Maslak’tan geliyor, koli koli.”'],
-      [N, 'Tişörtün etiketine bakıyorsun. Küçük harflerle “UDY” yazıyor, altında bir yıkama talimatı. Senin cümlen, senin pijamanın renginde, yüz elli liraya satılıyor.']],
+      [N, 'Akşam Kabataş’ta tramvaydan inip Beşiktaş’a yürüyorsun. Çarşının girişinde bir seyyar tezgâh var. Askılarda lacivert tişörtler sallanıyor; üstlerinde sarı harflerle “UCUNU DA YEDİM” yazıyor.'],
+      [N, 'Tezgâhın başındaki genç seni ya tanımıyor ya da umursamıyor. “Abi, abla, son on tane” diye sesleniyor. “Orijinal, resmi hesabın malı. Maslak’tan geliyor, koli koli.”'],
+      [N, 'Tişörtün etiketine bakıyorsun. Küçük harflerle “UDY” yazıyor, altında yıkama talimatı. Senin cümlen, senin pijamanın renginde, yüz elli liraya satılıyor.']],
       ipucu: 'Bu tezgâh senin cümlenle ekmek yiyor. Ne yapacağın bir sonraki tezgâha da ulaşacak.',
       choices: [
         { t: '“Maslak’ın neresinden geliyor bu koliler?”', to: 'b6', set: 'tezgah_maslak' },
@@ -175,9 +175,9 @@ export const bolum2 = {
     b6: { set: 'iskele', mood: 'gece', on: ['tuna'], soru: 'Tuna’nın kartını alacak mısın?', lines: [
       [N, 'Genç omuz silkiyor. “Bir plaza işte, camlı, yüksek” diyor. “On dördüncü kat mı ne. Ben kamyonetten alıyorum.”', 'tezgah_maslak'],
       [N, 'Tişörtü katlayıp poşete koyuyorsun. Annen buna ya çok gülecek ya çok kızacak.', 'tezgah_al'],
-      [N, 'Genç gülüyor. “Herkes söylüyor bunu abi” diyor. “Dün beş kişi geldi, hepsi ‘cümle benim’ dedi.” Tişörtleri kaldırmıyor.', 'tezgah_kavga'],
-      [N, 'Akşam iskeleye iniyorsun, videonun çekildiği yere. Bankın yanında beyaz spor ayakkabılı, altın kalemli bir adam seni bekliyormuş gibi gülümsüyor.'],
-      ['tuna', 'Sonunda! Tuna Ergin, Viral Medya. Sizi bütün gün aradım. Telefonunuz kapalı, normal, bugün herkes sizi arıyor.'],
+      [N, 'Genç gülüyor. “Herkes söylüyor bunu” diyor. “Dün beş kişi geldi, hepsi ‘cümle benim’ dedi.” Tişörtleri kaldırmıyor.', 'tezgah_kavga'],
+      [N, 'Oradan iskeleye iniyorsun, videonun çekildiği yere. Bankın yanında beyaz spor ayakkabılı, altın kalemli bir adam seni bekliyormuş gibi gülümsüyor.'],
+      ['tuna', 'Sonunda! Tuna Ergin, Viral Medya. Sizi bütün gün aradım. Telefonunuz hep meşgul; normal, bugün herkes sizi arıyor.'],
       ['tuna', 'Bakın, net konuşayım. Şu an çok değerli bir içeriksiniz ama üç hafta sonra kimse adınızı hatırlamayacak. Ben bu üç haftayı bir yıla çeviririm.'],
       [N, 'Tuna kartını uzatıyor. Kalın, mat siyah bir kart; üstünde yalnızca bir telefon numarası ve altın harflerle “Viral Medya” yazıyor.'],
       ['tuna', 'O tişörtçüler mi? Korsan. Biz onları da hallederiz. Siz yeter ki imzayı doğru yere atın.']],
@@ -191,8 +191,8 @@ export const bolum2 = {
     b6b: { set: 'iskele', mood: 'gece', on: ['tuna'], lines: [
       ['tuna', 'Harika. Yarın sizi ararım. Bu arada, “ucunu da yedim” çok güçlü bir cümle. Hukuken korunmalı. Bunu konuşuruz.', 'k2_kart_al'],
       [N, 'Tuna yırtık kartın iki parçasını yerden alıp ceketinin cebine koyuyor. Gülümsemesi hiç bozulmuyor. “Kart yırtılır” diyor. “Cümle yırtılmaz.”', 'k2_kart_yirt'],
-      [N, 'Tuna rıhtım boyunca uzaklaşıyor. Sen bankın yanında kalıyorsun. Videoyu yeniden açıyorsun: dik çekilmiş, iskeleye soldan bakıyor, Doruk’un sırtı kadrajda.'],
-      [N, 'Doruk’un önünde durduğun yer burası. Peki bu görüntü nereden çekildi?']],
+      [N, 'Tuna rıhtım boyunca uzaklaşıyor. Bankın yanında videoyu yeniden açıyorsun: dik çekilmiş, iskeleye soldan bakıyor, Doruk’un sırtı kadrajda.'],
+      [N, 'Doruk’un karşısında durduğun yer tam burası. Peki bu görüntü nereden çekildi?']],
       next: 'g2ara' },
 
     g2ara: { set: 'iskele', mood: 'gece', lines: [
@@ -210,12 +210,12 @@ export const bolum2 = {
         { t: 'Açıyı bulamadın.', to: 'b7', set: 'g2_aci_yok' }] },
 
     b7: { set: 'vapur_guverte', mood: 'gece', on: ['doruk', 'berk'], lines: [
-      [N, 'Fenerin dibinden çekilmiş, diyorsun kendi kendine. Diz hizasından. Kovanın kulpundaki kablo ucunu cebine koyuyorsun.', 'g2_aci_buldu'],
+      [N, 'Yelken direğinin dibinden, diz hizasından çekilmiş. Teknelerin arkasındaki halattan çözdüğün kablo ucunu cebine koyuyorsun.', 'g2_aci_buldu'],
       [N, 'Videoyu durdurup iskelenin her köşesine bakıyorsun ama açıyı bir türlü tutturamıyorsun.', 'g2_aci_yok'],
       [N, 'Telefonun titriyor. Doruk: “Neredesin? Son vapura bin, konuşmamız lazım.” Beşiktaş vapuru kalkmak üzere; koşup son anda biniyorsun.'],
       [N, 'Doruk güvertede, Pamuk dizlerinin üstünde. Seni görünce ayağa fırlıyor.'],
       ['doruk', 'Bütün gün beni suçladılar. “Ham görüntüyü sattın” diyorlar. Ben bir şey satmadım, sen hayır dedin, sildim!', 'k1_izin_yok'],
-      ['doruk', 'Benim videom üç bin izlendi, onunki altı milyon. Biri benim röportajımı benden önce, başka bir açıdan koymuş. Kanalım gölgede kaldı.', 'k1_izin_ver'],
+      ['doruk', 'Benim videom üç bin izlendi, öteki altı milyon. Biri benim röportajımı başka bir açıdan, benden önce koymuş. Kanalım gölgede kaldı.', 'k1_izin_ver'],
       [N, 'Berk güvertenin öbür ucunda, korkuluğa yaslanmış. Kulaklığı kulağında, sana bakmıyor. Doruk onu işaret ediyor: “Berk de bütün gün bana destek oldu.”'],
       [N, 'Rüzgâr Pamuk’un tüylerini savuruyor. Doruk mikrofonu iki eliyle tutuyor, bırakırsa uçacakmış gibi.']],
       ipucu: 'Doruk’un sana ihtiyacı var. Ya da sen onun sana ihtiyacı olduğunu sanıyorsun.',
@@ -256,7 +256,7 @@ export const bolum2 = {
     b7c: { set: 'kafe', mood: 'gece', on: ['gamze', 'hamdi'], lines: [
       [N, 'Gece yarısına doğru Beşiktaş’a döndüğünde fırının önündeki kuyruk köşeyi dönmüş. İnsanlar telefonlarının ışığında bekliyor; birkaçının üstünde ördekli pijama var.'],
       [N, 'Kalabalık seni görünce bir uğultu kopuyor. Biri “Oo, kendisi geldi!” diye bağırıyor. Gamze tezgâhın arkasından sana eliyle “arkadan gel” işareti yapıyor.'],
-      [N, 'Arka kapıdan girince içerisi fırın gibi sıcak. Hamdi Usta tek tek ekmek veriyor; elleri hiç durmuyor. Gamze sana bir önlük fırlatıyor.'],
+      [N, 'Arka kapıdan girince sıcak yüzüne çarpıyor. Hamdi Usta tek tek ekmek veriyor; elleri hiç durmuyor. Gamze sana bir önlük fırlatıyor.'],
       ['gamze', 'Ya poşet tut ya da git. Ortada durma.']],
       ipucu: 'Bu kuyruk senin yüzünden. Ne yapacağını Hamdi Usta da görecek.',
       choices: [
@@ -266,8 +266,8 @@ export const bolum2 = {
 
     b8: { set: 'kafe', mood: 'gece', son: true, on: ['hamdi'], lines: [
       [N, 'Bir buçuğa kadar poşet tutuyorsun. Son müşteri gidince Hamdi Usta tezgâha iki çay koyuyor. “Ekmek bölünmez” diyor. “Ama yük bölünür.”', 'tezgah_yardim'],
-      [N, 'Kapıda kuyruğa konuşuyorsun. Biri alkışlıyor, biri video çekiyor, biri “Ucu nerede?” diye soruyor. Kuyruk biraz sakinleşiyor. Hamdi Usta içeriden başını sallıyor.', 'tezgah_konus'],
-      [N, 'Eve yürürken arkana bakıyorsun. Kuyruk hâlâ köşede. Fırının ışığı sabaha kadar yanacak gibi.', 'tezgah_git'],
+      [N, 'Kapıda kuyruğa konuşuyorsun. Biri alkışlıyor, biri video çekiyor, biri “Ucu nerede?” diye soruyor. Kuyruk yine de biraz yatışıyor. Hamdi Usta içeriden başını sallıyor.', 'tezgah_konus'],
+      [N, 'Eve yürürken arkana bakıyorsun. Kuyruk hâlâ köşede. Fırının ışığı belli ki sabaha kadar yanacak.', 'tezgah_git'],
       [N, 'Telefonun titriyor. Bilinmeyen bir numara: “İyi geceler. Viral Medya’dan Tuna. Yarın sabah dokuzda Maslak’ta bir kahve? Cümleniz için.”', 'k2_kart_al'],
       [N, 'Telefonun titriyor. Bir bildirim: “@ucunudayedim.resmi seni takip etmeye başladı.” Profil fotoğrafı senin yüzün; bio’sunda “Resmi hesap. İş birlikleri için DM” yazıyor.', 'k2_kart_yirt']],
       gelecek: 'Sabah dörtte fırının önünde çadırlar kurulacak, biri sana bir ekmeğin ucu için fiyat soracak ve bir belediye aracı Ucu’yu almaya gelecek.' }

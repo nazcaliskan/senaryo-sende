@@ -28,13 +28,13 @@ export const bolum9 = {
     ['İrem’e göre dev ekran imzadan önce yedi saniye boş kalacak.', 'irem_yedi']],
   nodes: {
     j0: { set: 'sokak', mood: 'disko', soguk: true, lines: [
-      [N, 'Meydanın ortasında iki katlı bir apartman büyüklüğünde, şişme, sarı bir ördek sallanıyor.'],
+      [N, 'Meydanın ortasında iki katlı bir apartman büyüklüğünde sarı, şişme bir ördek sallanıyor.'],
       [N, 'Sahnenin dev ekranında bir geri sayım var. Yedi. Altı. Beş.'],
       [N, 'Bir el mavi bir kabloyu tutuyor.']],
       next: 'j1' },
 
     j1: { set: 'kafe', mood: 'safak', bolum: 'Bölüm 9 · Yedi Saniye', on: ['gamze', 'hamdi', 'doruk'], lines: [
-      [N, 'Pazar sabahı yedi. Fırının tezgâhının etrafında bir meclis toplanmış: Gamze, Hamdi Usta, Doruk, annen, Şükran Teyze. Tezgâhın üstünde çay bardakları ve bir tepsi sıcak ekmek.'],
+      [N, 'Pazar sabahı yedi. Fırının tezgâhının etrafında bir meclis toplanmış: Gamze, Hamdi Usta, Doruk, annen, Şükran Teyze. Tezgâhta çay bardakları ve bir tepsi sıcak ekmek var.'],
       [N, 'Köşede Berk oturuyor, kamerası kucağında. Kamera çantasının üstüne biri keçeli kalemle “Kamera: Berk” yazmış.', 'k7_berk_affet'],
       [N, 'Berk gelmedi. Doruk telefonunu iki kez aradı, açmadı.', 'k7_berk_ifsa'],
       [N, 'Müjgan Hanım kapının yanında ayakta duruyor, elinde Bakiye kupası. “Pazar mesaim” diyor, kimse sormadan.', 'k8_is_muhasebe'],
@@ -59,12 +59,12 @@ export const bolum9 = {
       [N, 'Gamze uzun süre bakıyor. “Ödeyeceksin bunu” diyor. “Bugün ödeyeceksin.” Sonra başını çeviriyor ama masadan kalkmıyor.', 'itiraf_foto'],
       [N, 'Gamze başını sallıyor, inanmadığı belli. Hamdi Usta tezgâhtan kalkıp fırına iniyor.', 'yalan_foto'],
       [N, 'Gamze bir şey demiyor. Ama bardağına ikinci şekeri atarken eli seninkine değiyor ve çekmiyor.', 'ortu_evet'],
-      [N, 'Annen planı anlatıyor, tebeşirle tezgâhın tahtasına çizerek. Üç yol var.'],
-      ['anne', 'Birincisi, ham kayıt. Dev ekran yedi saniye boş kalıyormuş. Sekiz sıfır üçü bütün meydan görür.', 'irem_yedi'],
-      ['doruk', 'İkincisi, Pamuk. Mikrofonu kalabalığa uzatırım. Aynı soruyu sorarım: “Bu cümle kimin?” Meydan cevap versin.'],
-      ['gamze', 'Üçüncüsü, kimse sahneye bakmasın. Meydanı buraya getiririz. Fırını açarız, herkese bedava ekmek. Ucu da.'],
+      [N, 'Annen tebeşirle tezgâhın tahtasına çizerek planı anlatıyor.'],
+      ['anne', 'Ham kayıt. Dev ekran yedi saniye boş kalıyormuş; sekiz sıfır üçü bütün meydan görür.', 'irem_yedi'],
+      ['doruk', 'Ya da Pamuk. Mikrofonu kalabalığa uzatırım, aynı soruyu sorarım: “Bu cümle kimin?” Meydan cevap versin.'],
+      ['gamze', 'Ya da kimse sahneye bakmasın. Meydanı buraya getiririz; fırını açarız, herkese bedava ekmek. Ucu’ya da.'],
       [N, 'Herkes sana dönüyor. Kararı sana bırakıyorlar.']],
-      ipucu: 'Üç yol da bir şeyi kurtarır. Hiçbiri her şeyi kurtarmaz.',
+      ipucu: 'Her yol bir şeyi kurtarır. Hiçbiri her şeyi kurtarmaz.',
       choices: [
         { t: '“Ham kayıt. Yedi saniye. Cemal Abi’yi ben ikna ederim.”', to: 'j2p', set: 'k9_plan_ham', if: 'irem_yedi', guven: { anne: +1 }, adim: 'e9_meydan.meclis',
           buyuk: 'Ham kaydı dev ekrana vermeye karar verdin.' },
@@ -83,16 +83,16 @@ export const bolum9 = {
         { t: '“Teyze, bugün herkes kendi gibi gelsin.”', to: 'j3', set: 'pijama_yok' }] },
 
     j3: { set: 'sokak', on: ['doruk'], lines: [
-      [N, 'Meydanın yarısı pijamalı. Çizgili, puantiyeli, ayıcıklı; Şevket Amca’nınki kareli, bastonuna bir ördek bağlamış. Altın Başak’ın görevlileri kime ekmek dağıtacaklarını şaşırmış.', 'pijama_cagri'],
       [N, 'Öğleye doğru meydana iniyorsun. Şişme ördek kurulmuş, rüzgârda sallanıyor. Sahnenin iki yanında Altın Başak’ın paketli ekmekleri dağ gibi yığılmış: “Ucunu Da Yedim Ekmeği.”'],
-      [N, 'Meydanın köşesinde Uykum Yatak’ın “Uyku Köşesi” standı var; üç yatak, üstlerinde uyuyan festivalciler. Standın başında senin adının yazdığı bir yaka kartı bekliyor.', 'k8_is_pazarlama'],
+      [N, 'Meydanın yarısı pijamalı: çizgili, puantiyeli, ayıcıklı. Şevket Amca’nınki kareli, bastonuna da bir ördek bağlamış. Altın Başak’ın görevlileri kime ekmek dağıtacaklarını şaşırmış.', 'pijama_cagri'],
+      [N, 'Meydanın köşesinde Uykum Yatak’ın “Uyku Köşesi” standı var; üç yatak, üstlerinde uyuyan festivalciler. Standın başında üstünde senin adın yazan bir yaka kartı bekliyor.', 'k8_is_pazarlama'],
       [N, 'Meydanın köşesinde Uykum Yatak’ın “Uyku Köşesi” standı var. Necdet Bey yataklardan birinde, ayakkabılarıyla, uyuyor.', '!k8_is_pazarlama'],
       [N, 'Ucu kalabalığın arasında dolaşıyor, Altın Başak’ın ekmek yığınlarını kokluyor ve hiçbirine dokunmuyor.'],
       [N, 'Doruk mikrofonu kalabalığa uzatıyor: “Bugün neden buradasınız?” Bir kadın “Bedava ekmek” diyor. Bir çocuk “Köpek için” diyor.'],
       ['doruk', 'Görüyor musun? Kimse Altın Başak için gelmedi.'],
       [N, 'Annen meydanın ortasında, asfaltın üstüne tebeşirle kocaman harflerle bir şey yazıyor. Yaklaşınca okuyorsun: “Bir gün dokuz dakika.” Çocuklar etrafına toplanmış, annen onlara “dakika”nın yazımını anlatıyor.'],
       [N, 'Ekmek yığınlarının yanında kocaman, köpükten bir somun kostümü sallanıyor. İçinde bir üniversiteli var; yüzü kıpkırmızı, tişörtü terden yapışmış. “Altın Başak, altın lezzet” diye tekrarlıyor, sesi kısılmış.'],
-      [N, 'Seni görünce duruyor. “Abi” diyor, kostümün deliğinden. “Üç saattir içindeyim. Çıkarsam yevmiye yok. Bir dakika tutsan, su içsem.”']],
+      [N, 'Seni görünce duruyor. “Pardon” diyor, kostümün deliğinden. “Üç saattir içindeyim. Çıkarsam yevmiye yok. Bir dakika tutsan, su içsem.”']],
       ipucu: 'Altın Başak’ın meydandaki tek ekmeği bir öğrenci. Şimdi o ekmeğin içi boşalabilir.',
       choices: [
         { t: 'Kostümün fermuarını aç, ona su getir.', to: 'j3k', set: 'kostum_yardim' },
@@ -103,7 +103,7 @@ export const bolum9 = {
       [N, 'Fermuarı açıyorsun. Öğrenci kostümden sıyrılıp asfalta oturuyor, şişeyi tek nefeste bitiriyor. “Volkan” diyor, elini uzatarak. “Makine mühendisliği, üçüncü sınıf.”', 'kostum_yardim'],
       [N, 'Köpük somunun içine giriyorsun. İçerisi sıcak, ter ve vanilya kokuyor. Doruk seni görünce o kadar gülüyor ki Pamuk elinden düşüyor.', 'kostum_giy'],
       [N, 'Öğrenci başını sallıyor ve tekrarlamaya devam ediyor: “Altın Başak, altın lezzet.” Sesi bir kelimede kırılıyor.', 'kostum_gec'],
-      [N, 'Kalabalığın içinden bir çığlık geliyor. Beş yaşlarında bir kız, elinde peluş sarı bir köpek, ağlayarak dönüp duruyor. “Annem!” Etrafındakiler telefonla çekiyor, kimse eğilmiyor.']],
+      [N, 'Kalabalığın içinden bir çığlık geliyor. Elinde sarı, peluş bir köpekle beş yaşlarında bir kız ağlayarak kendi etrafında dönüyor: “Annem!” Etrafındakiler telefonla çekiyor, kimse eğilmiyor.']],
       ipucu: 'On beş bin kişinin içinde bir çocuk. Herkes çekiyor, kimse almıyor.',
       choices: [
         { t: 'Kızı omzuna al: “Annen seni yukarıdan görür.” Doruk’a seslen.', to: 'j3m', set: 'cocuk_omuz' },
@@ -113,7 +113,7 @@ export const bolum9 = {
       [N, 'Kız omzunda, peluş köpeği başının üstüne kaldırmış. Doruk Pamuk’u havaya kaldırıp bağırıyor: “Sarı köpekli kızın annesi!” Otuz saniye sonra kalabalığın içinden bir kadın koşarak çıkıyor.', 'cocuk_omuz'],
       [N, 'Anons masasındaki görevli mikrofona eğiliyor: “Kayıp çocuğumuzu Altın Başak ekibi buldu! Annesi sahnenin yanına gelsin!” Kız elini bırakmıyor. Annesi geldiğinde görevli fotoğrafçı çağırıyor.', 'cocuk_anons'],
       [N, 'Sahnenin arkasında, en uzaktaki çadırın gölgesinde biri sana el sallıyor. İrem. Elinde bir telefon, kapüşonu başında.'],
-      [N, '“Bugün bir sürprizi daha var” diyor, sesini alçaltarak. “Senin videondan bir kurgu: ‘Gün on dört.’ Sahnede, protokolden sonra, ya da gece hesabında. Mezarlık için.” Telefonundaki dosyayı gösteriyor.']],
+      [N, '“Tuna’nın bugün bir sürprizi daha var” diyor, sesini alçaltarak. “Senin videondan bir kurgu: ‘Gün on dört.’ Sahnede, protokolden sonra, ya da gece hesabında. Mezarlık için.” Telefonundaki dosyayı gösteriyor.']],
       ipucu: 'İrem bu dosyayı üç ay boyunca her gün hazırladı. Bugün son kez açıyor.',
       choices: [
         { t: '“Sil onu. Bilgisayarından da.”', to: 'j3n', set: 'irem_sil' },
@@ -193,7 +193,7 @@ export const bolum9 = {
         { id: 'ham', delil: 'ham', sonuc: 'dogru', tepki: 'Ekranda saat damgası beliriyor: Pazartesi, sekiz sıfır üç. Cümle, köpek, sonra karanlıkta bir fısıltı: “Bu para eder.” Meydan susuyor.' },
         { id: 'dm', delil: 'dm', sonuc: 'dogru', tepki: 'Ekranda bir yazışma: “Ham dosya ve bütün haklar, yirmi bin.” “Anlaştık. Hesabı biz açarız.” Leyla Hanım kalemi masaya bırakıyor.' },
         { id: 'basvuru', delil: 'basvuru', sonuc: 'yanlis', tepki: 'Başvurunun tarihi ekranda görünüyor ama kalabalık ne olduğunu anlamıyor. Biri “Bu ne?” diye bağırıyor.' },
-        { id: 'uc', ad: 'Bir ekmek ucu', t: 'Cebinde, sabahki tepsiden.', sonuc: 'komik', tepki: 'Ucu’yu havaya kaldırıyorsun. Ucu sahneye fırlayıp onu ağzından kapıyor. Meydan kahkahaya boğuluyor.' }],
+        { id: 'uc', ad: 'Bir ekmek ucu', t: 'Cebinde, sabahki tepsiden.', sonuc: 'komik', tepki: 'Ekmeğin ucunu havaya kaldırıyorsun. Ucu sahneye fırlayıp onu elinden kapıyor. Meydan kahkahaya boğuluyor.' }],
         sonucMetni: { dogru: 'Leyla Hanım protokolü imzalamadan kapatıyor. Tuna’nın mikrofonu sessizleşiyor.', yanlis: 'Kalabalık kararsız. Leyla Hanım bir an duraksıyor.', komik: 'Meydan gülüyor; kimse protokole bakmıyor.' } },
       choices: [
         { t: 'Meydana kanıtı gösterdin.', to: 'j6', sonuc: 'dogru', set: 'g9_kanit', adim: 'e9_meydan.kanit', guven: { hamdi: +1 } },
@@ -233,7 +233,7 @@ export const bolum9 = {
       [N, 'İçeri giren pijamalıların hepsi aynı şeyi istiyor: ucu. Gamze kasada gülmekten sayamıyor.', 'pijama_cagri'],
       [N, 'Gece fırına gidiyorsun, elinde tapunun zarfı. Kepenk yarıya kadar inik. Gamze içeride, ışıkları kapatıyor.', 'k9_teklif_kabul'],
       ['gamze', 'Tapu. Teşekkür ederim. Gerçekten.', 'k9_teklif_kabul'],
-      ['gamze', 'Ama babam bu sabah fırının kapısına bakıp “Bu kapı benim değil artık” dedi. Fırın bizim, ama cümle başkasının ağzında.', 'k9_teklif_kabul'],
+      ['gamze', 'Ama babam bu akşam fırının kapısına bakıp “Bu kapı benim değil artık” dedi. Fırın bizim, ama cümle başkasının ağzında.', 'k9_teklif_kabul'],
       [N, 'Hamdi Usta merdivenin başından sana bakıyor. Bir şey diyecek gibi oluyor, sonra yalnızca başını sallıyor.']],
       route: [['k9_teklif_kabul', 'j7b'], ['', 'j7u']] },
 
@@ -259,7 +259,7 @@ export const bolum9 = {
 
     j7b: { set: 'iskele', mood: 'gece', on: ['doruk'], lines: [
       [N, 'Gece on bir. İskelede Doruk bir bankta oturmuş, Pamuk yanında. Bütün gün çektiği görüntüleri telefonundan izliyor.'],
-      ['doruk', 'İki hafta önce bu bankta “Hayatta en büyük pişmanlığınız ne?” diye sordum. Bugün sorsam ne derdin?'],
+      ['doruk', 'Üç hafta önce bu iskelede “Hayatta en büyük pişmanlığınız ne?” diye sordum. Bugün sorsam ne derdin?'],
       [N, 'Doruk telefonunu gösteriyor. Tuna’nın hesabı saat onda bir video koymuş: senin yüzün, ağır çekim, altında “Gün on dört. Mezarlığa hoş geldin.” Yorumlarda ilk satır: “Asıl mezarlık sizin hesap.”', 'irem_birak'],
       [N, 'Doruk telefonunu gösteriyor. Tuna’nın hesabı İrem’in hazırladığı videoyu koymuş; Doruk da hemen altına kendi videosunu: bugünkü meydan, Pamuk, “Gün on dört: hâlâ burada.” Onunki üç kat izlenmiş.', 'irem_doruk'],
       [N, 'Doruk Tuna’nın hesabına bakıyor. “Sessiz” diyor. “Son paylaşım dün akşamdan. İrem gerçekten silmiş.”', 'irem_sil'],
@@ -273,9 +273,9 @@ export const bolum9 = {
 
     j8: { set: 'kafe', mood: 'gece', son: true, on: ['gamze'], lines: [
       [N, 'Doruk gülüyor. “Kayda girmedi” diyor. “Ama ben duydum.” Vapura biniyor; sen fırına doğru yürüyorsun.'],
-      [N, 'Gece yarısı Gamze kepengi indiriyor, sen de tutuyorsun. Kilidi iki tur çeviriyor. Sonra sana dönüyor.'],
-      ['gamze', 'Yarın cumartesi hamuru. Kırk beş yıldır babam yapar. Bu sefer… Bilmiyorum. Gel. Ya da gelme.', 'gamze>=3'],
-      ['gamze', 'Yarın cumartesi hamuru. Babam yapacak. Sen ne yaparsın, bilmiyorum.', 'gamze<=2'],
+      [N, 'Gece yarısı fırına döndüğünde Gamze kapının önünde, eşiğe oturmuş. Seni görünce kalkıp yanına geliyor.'],
+      ['gamze', 'Yarın sabahın hamuru. Kırk beş yıldır babam yapar. Bu sefer… Bilmiyorum. Gel. Ya da gelme.', 'gamze>=3'],
+      ['gamze', 'Yarın sabahın hamurunu babam yapacak. Sen ne yaparsın, bilmiyorum.', 'gamze<=2'],
       [N, 'Telefonun titriyor. Marka ofisinden bir e-posta: “İtiraz dosyanız hakkında karar iki hafta içinde açıklanacaktır.”'],
       [N, 'Bir mesaj daha: Tuna. “Bir gün yine görüşürüz. Herkes Mezarlık’a döner.”']],
       gelecek: 'İki hafta sonra bir pazartesi sabahı alarmın yine çalacak ve ekmek almaya yine çıkacaksın. Bu sefer kimin yanında döneceğin, verdiğin bütün kararlara bağlı.' }
