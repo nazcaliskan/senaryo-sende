@@ -21,7 +21,7 @@ export const bolum1 = {
       [N, 'Sabah yedi. Kadife kedi yatağının üstünde tek bir beyaz tüy duruyor, yatak boş.'],
       [N, 'Boğaz’a bakan pencere ardına kadar açık; perde rüzgârla içeri doluyor, aşağıda deniz hiçbir şey olmamış gibi sakin.'],
       [N, 'Kapının altından armalı bir kâğıt uzanıyor: “İki milyon. Yetmiş iki saat. Polis yok.”'],
-      [N, 'Bu odaya gelmeden önce kırk maddelik bir listeyi okuman ve bir yabancıya fazla şey anlatman gerekecek.']],
+      [N, 'On sekiz saat önce bu evin adını bile bilmiyordun.']],
       next: 'a0' },
 
     a0: { set: 'sokak', bolum: 'Bölüm 1 · Açık Pencere', on: [], lines: [
@@ -37,7 +37,7 @@ export const bolum1 = {
 
     a0b: { set: 'sokak', on: [], lines: [
       [N, 'Kolileri tek tek kapının önüne diziyorsun. Kurye terini silip motoruna biniyor.', 'kurye_yardim'],
-      [N, 'Kurye gülüyor. “İki gün” diyor. “Kedi ayakkabısını tırmalamış. Kendi ayakkabısını değil, bakıcının.”', 'kurye_sor'],
+      [N, 'Kurye gülüyor. “İki gün” diyor. “Kedi bakıcının ayakkabılarını parçaladı, bakıcı da ertesi gün istifa etti.”', 'kurye_sor'],
       [N, 'Giderken omzunun üstünden ekliyor: “Ayda kırk kilo Japon ton balığı getiriyorum buraya. Bir de geceleri yeğen bot kiralıyor, parasını hep sonra veriyor.”'],
       [N, 'Zile basıyorsun. Kapı kendiliğinden açılıyor ve bir hoparlörden kibar bir ses geliyor: “Ayakkabılarınızı çıkarınız. Sultan Bey toz sevmez.”']],
       next: 'a0c' },
@@ -130,8 +130,8 @@ export const bolum1 = {
     a2c: { set: 'yali', mood: 'gece', on: ['nihat'], lines: [
       [N, 'Nihat Bey kavanozu yerine koyup dolabı kilitliyor, anahtarı yeleğinin cebine atıyor. “Teşekkür ederim” diyor, o kadar.', 'protokol_sir'],
       [N, 'Nihat Bey bir süre sana bakıyor. “Siz bilirsiniz” diyor, kavanozu kaldırıp dolabı kilitliyor.', 'protokol_soyle'],
-      [N, 'Sultan somonun son lokmasını kâsede bırakıp kâseyi yarım santim itiyor. Nihat Bey cebinden kalemini çıkarıyor.'],
-      ['nihat', 'Kırkıncı madde: son lokma bırakılır. Kimin için bıraktığını hâlâ bilmiyorum.'],
+      [N, 'Sultan son hamsiyi tezgâhta bırakıp patisiyle yarım santim itiyor. Nihat Bey cebinden kalemini çıkarıyor.'],
+      ['nihat', 'Otuz sekizinci madde: son lokma bırakılır. Kimin için bıraktığını hâlâ bilmiyorum.'],
       [N, 'Rüzgâr dönüyor. Radyoda gece yarısından sonra Karadeniz’den fırtına geleceğini söylüyorlar.'],
       [N, 'Bahçıvanın sözü aklına geliyor. Yukarı çıkıp kuzeye bakan pencerenin mandalını iki kez kontrol ediyorsun; manolya dalı komodinde, bir bardak suyun içinde.', 'a0_bahcivan_dinle'],
       [N, 'Yan bahçeden budama makasının sesi geliyor; bahçıvan bu saatte bile çalışıyor. “Kediler çimi sever” diye seslenmişti arkandan. “Bu kedi hariç.”', 'a0_bahcivan_takil'],
@@ -191,7 +191,7 @@ export const bolum1 = {
       oyun: { tur: 'ara', soru: 'Fırtınadan önce iskeleyi kolaçan et.', gerek: 2, hak: 3, noktalar: [
         { yer: 'gise', ad: 'Kıyıdaki kulübe', t: 'Kıyıdaki binanın kapısında yeni doldurulmuş bir benzin bidonu duruyor, kapağı hâlâ ıslak. Nihat Bey yalıda kimsenin bot kullanmadığını söylemişti.' },
         { yer: 'kova', ad: 'Yüzer iskele', t: 'Yüzer iskelenin ucunda katlanmış, sarı, çok büyük bir yağmurluk var. Kimin olduğunu yarın sormayı aklına yazıyorsun.' },
-        { yer: 'tabure', ad: 'Zincir', t: 'Zincirin bağlı olduğu babanın dibinde açılmış bir Japon mama kutusu var. Mutfaktaki kilitli dolaptan alınmış.' },
+        { yer: 'tabure', ad: 'Zincir', t: 'Zincirin bağlı olduğu babanın dibinde açılmış bir Japon mama kutusu var. Mutfağa taşıdığın kolilerden biri bu.' },
         { yer: 'fener', ad: 'Yelken direği', bos: true, t: 'Direğin tepesinde bir martı uyuyor, bir gözü yine de açık.' },
         { yer: 'paspas', ad: 'Deniz', bos: true, t: 'Deniz kabarmaya başlamış. Bir dalga iskeleye vurup ayakkabını ıslatıyor; neyse ki kimse görmedi.' }] },
       choices: [
@@ -202,7 +202,7 @@ export const bolum1 = {
       [N, 'Gece yarısına çeyrek var. Mutfağa su içmeye indiğinde buzdolabının ışığında Can’ı buluyorsun; Sultan’ın ton balığını krakerle yiyor.'],
       ['can', 'Şehrin en iyi ton balığı bu. Yeğen hakkı.'],
       [N, 'Kolundaki saat ışıkta parlıyor; kayışı ıslak, sanki az önce denize değmiş.'],
-      [N, 'Bakıcılığın kaça olduğunu soruyor, söyleyince ıslık çalıyor.'],
+      [N, 'Bakıcılık ücretini soruyor; söyleyince ıslık çalıyor.'],
       ['can', 'Bana ayda o kadar vermiyor teyzem. Kedinin aylığı benden fazla, düşünebiliyor musun?'],
       ['can', 'Bu kedi gece nerede yatıyor ya? Fırtınada ne yapıyor? Teyzem hep anlatır, ben hiç dinlemem.'],
       [N, 'Can bir kraker daha batırıp saatine bakıyor ve cevabını bekliyor.']],
@@ -215,7 +215,7 @@ export const bolum1 = {
 
     a3g: { set: 'yali', mood: 'gece', on: ['can'], lines: [
       [N, 'Can dikkatle dinliyor, fazla dikkatle. “Dolap” diyor. “Ne tatlı.”', 'k1_can_anlat'],
-      [N, 'Can bir an sana bakıp gülüyor. “Teyzemin kırk maddesi” diyor. “Ben on dokuz yaşında altmışını yemiştim, kaçtım.”', 'k1_can_sakla'],
+      [N, 'Can bir an sana bakıp gülüyor. “Teyzemin kırk maddesi” diyor. “Benim zamanımda altmış maddeydi; on dokuzumda kaçtım.”', 'k1_can_sakla'],
       ['can', 'İyi geceler bakıcı. Kediye selam söyle, o beni sevmez zaten.'],
       [N, 'Merdivenin başında Sultan bekliyor. Can geçerken sırtını kabartıp tıslıyor; Can geri çekilmiyor, Sultan çekiliyor.']],
       next: 'a3c' },
@@ -225,7 +225,7 @@ export const bolum1 = {
       [N, 'Sultan’ın odasının penceresi sıkışıyor, menteşesi paslı. Nihat Bey aralığa bir havlu sıkıştırıyor. “Sabaha dayanır” diyor.'],
       [N, 'Can’ın kapısının önünden geçerken içeriden alçak bir ses geliyor. Telefonla konuşuyor: “Fırtına iyi... Kimse dışarı bakmaz...”'],
       [N, 'Kütüphanenin önünden geçerken yazıcının yeşil ışığını görüyorsun. Yanında Begüm Hanım’ın armalı, krem rengi kâğıtları duruyor.'],
-      [N, 'Yazıcı sıcak; biri az önce bir şey basmış. Koridordan terlik sesi yaklaşıyor.']],
+      [N, 'Yazıcının ekranında “Kâğıt bekleniyor” yazıyor; biri ona bir iş göndermiş. Koridordan terlik sesi yaklaşıyor.']],
       ipucu: 'Gece yarısı bir yazıcıyı kimin kullandığını öğrenmek için ya beklemen ya kaçman gerek.',
       choices: [
         { t: 'Kütüphanede kal, gelen kim görmek için bekle.', to: 'a3d', set: 'yazici_bekle', guven: { takip: +1 } },
@@ -248,7 +248,7 @@ export const bolum1 = {
       [N, 'Sol kulağına dokununca Sultan başını çekiyor. Sağ kulağının arkasına, iki parmakla dokununca gözlerini kapatıp mırlamaya başlıyor. Bunu aklına yazıyorsun.', 'kulak_biliyor'],
       [N, 'Sultan bir süre sana bakıyor, sonra ayaklarının dibine kıvrılıyor. Titremesi yavaş yavaş geçiyor.', 'kulak_dokunma'],
       [N, 'Biraz sonra kalkıp dolabına dönüyor. Kapıyı listenin söylediği gibi aralık bırakıyorsun.'],
-      [N, 'Gece ikide iskeleden bir motor sesi geliyor. Pencereye koştuğunda yağmurun içinde yalnızca uzaklaşan bir ışık görüyorsun.']],
+      [N, 'Saat üçü geçerken iskeleden bir motor sesi geliyor. Pencereye koştuğunda yağmurun içinde yalnızca uzaklaşan bir ışık görüyorsun.']],
       next: 'a5' },
 
     a5: { set: 'yali', mood: 'safak', on: ['nihat'], lines: [

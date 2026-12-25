@@ -28,7 +28,7 @@ export const bolum5 = {
       [N, 'Öğlen, Kilyos’ta bir plaj otoparkı. Üstü açık beyaz bir arabanın plakasında tek bir kelime yazıyor: CAN 1.'],
       [N, 'Arka koltukta bir taşıma çantası duruyor. Fermuarına uzun, beyaz bir tüy takılmış, rüzgârda kıpırdıyor.'],
       [N, 'Denizden bir kahkaha geliyor. Sahibi suda, çok mutlu.'],
-      [N, 'Bu tüye uzanmadan önce sabah altıda bir kedi hırsızının kapısını çalman gerekecek.']],
+      [N, 'Bu otoparka gelmeden önce, sabah altıda bir kedi hırsızının kapısını çalacaksın.']],
       next: 'e0' },
 
     e0: { set: 'sokak', mood: 'safak', bolum: 'Bölüm 5 · Pire Necmi', on: ['tolga?g4_tolga_plan'], lines: [
@@ -45,7 +45,7 @@ export const bolum5 = {
         { t: 'Önce köyün kahvesine uğra, Necmi’yi soruştur.', to: 'e0x', set: 'necmi_kahve', guven: { fikriye: +1 } }] },
 
     e0x: { set: 'kafe', mood: 'safak', on: [], lines: [
-      [N, 'Köyün kahvesinde sabahın altı buçuğunda balıkçılar çay içiyor. Köşede kasım olmasına rağmen yanmayan bir soba var; orada olsun diye.'],
+      [N, 'Köyün kahvesinde sabahın altı buçuğunda balıkçılar çay içiyor. Köşedeki soba kasım olmasına rağmen yanmıyor; orada olsun diye duruyor.'],
       [N, 'Necmi’yi sorunca herkes gülüyor. “Kedici Necmi” diyor biri. “Kendine çay almaz, kedisine somon alır.”'],
       [N, 'Mavi tulumlu, beyaz sakallı bir adam söze giriyor; fenerin bekçisi. Cuma gecesi fırtınada fener kulesinden bir botun Necmi’nin evinin altına yanaştığını görmüş.'],
       [N, '“Bir de şunu bil” diyor fenerci. “Boğaz’ın iki ağzında iki fener var, ikisinin de sis düdüğü var. Bizimki ince öter. Karşıdakininki, Anadolu Feneri’ninki kalın. Gemiciler sesinden bilir hangi taraftasın.”'],
@@ -141,10 +141,10 @@ export const bolum5 = {
     e2y: { set: 'iskele', on: ['necmi'], lines: [
       [N, 'Kırmızı teknenin yanındaki eğri ahşap ağ kulübesinin kapısı bir taşla tutturulmuş. İçinden seksenlerinde, bir gözü bulutlu yaşlı bir balıkçı çıkıyor.'],
       ['necmi', 'Hasan Reis. Köyün en yaşlısı. Ona Sultan deme, o başka ad bilir.'],
-      [N, 'Hasan Reis elindeki ilanın fotoğrafına bakıyor, gülümsüyor. Dişlerinin yarısı yok.', 'g5_iz_tam'],
+      [N, 'Hasan Reis telefonundaki ilan fotoğrafına bakıp gülümsüyor. Dişlerinin yarısı yok.', 'g5_iz_tam'],
       [N, '“Balıkçı” diyorsun. Hasan Reis’in yüzü aydınlanıyor.'],
       [N, 'Yedi yıl önce, bir fırtına sabahı kırmızı teknenin altında bir yavru bulduğunu anlatıyor. Sırılsıklam, annesiz. Yün bir kazağa sarıp sobanın yanında üç gün beslemiş.'],
-      [N, '“Sonra takım elbiseli bir adam geldi” diyor Hasan Reis. “Diz çöktü, çamura. Kediyi aldı, kazağı bana bıraktı. Kazak hâlâ içeride.”'],
+      [N, '“Sonra takım elbiseli bir adam geldi” diyor Hasan Reis. “Yavru yine kaçıp teknenin altına girmişti; adam çamura diz çöküp çıkardı onu. Kazağı bana bıraktı, hâlâ içeride.”'],
       [N, '“Kedi kaybolursa buraya döner” diyor. “Bunun altına. Hepsi döner. Ben de beklerim.”']],
       ipucu: 'Bir yaşlı balıkçıya ne söylediğin, bir gece kıyıda ne olacağını değiştirebilir.',
       choices: [
@@ -191,7 +191,7 @@ export const bolum5 = {
         { t: 'Numaranı defterin arkasına yaz. “Can bir şey yaparsa ara.”', to: 'e2v', set: 'bufe_numara', guven: { takip: +1 } }] },
 
     e2v: { set: 'sokak', on: ['necmi'], lines: [
-      [N, 'Kartın inliyor. Büfeci çentiklerin üstünü çiziyor, mutlu. “Her gece yarısı karşıya geçiyor, Anadolu tarafına” diyor. “Teknenin adı Şans. Dönüşte hep kızgın.”', 'bufe_ode'],
+      [N, 'Kartını uzatıyorsun. Büfeci çentiklerin üstünü tek tek çiziyor, mutlu. “Her gece yarısı karşıya geçiyor, Anadolu tarafına” diyor. “Teknenin adı Şans. Dönüşte hep kızgın.”', 'bufe_ode'],
       [N, 'Büfeci numaranı okuyup defterin arkasına bir yıldız çiziyor. “Ararım” diyor. “Bu adam bir gün kaçacak, borcuyla birlikte.”', 'bufe_numara'],
       [N, 'Büfenin arkasındaki otoparkta beyaz, üstü açık bir araba duruyor. Plakası: CAN 1.']],
       next: 'e3' },
@@ -224,7 +224,7 @@ export const bolum5 = {
       [N, 'Necmi Lady Fıstık’ı görünce gözleri bir kumarhane gibi parlıyor.'],
       ['necmi', 'Hanımefendi, bu kedi düğüne gider mi? Sağ profili olağanüstü. Gelinin eteğinin yanında üç saat. Fiyatı sen söyle.'],
       ['lara', 'Lady Fıstık kiralık değildir. Bir de sol profili daha iyidir, bilgin olsun.'],
-      [N, 'Lady Fıstık şezlongdan inip Necmi’nin hırkasını uzun uzun kokluyor, sonra tıslıyor. Sultan’ın kokusunu tanıdı.'],
+      [N, 'Lady Fıstık şezlongdan inip Necmi’nin hırkasını kokluyor; sırtı bir anda kabarıyor. Bu kokuyu kafede de tanımıştı.'],
       [N, 'Omzundaki Sarı Lale Lady Fıstık’ı görünce tüylerini kabartıyor. İki kedi birbirine bakıyor; Lara iki adım geri çekiliyor.', 'e2_lale_omuz'],
       [N, 'Kamyonetin kasasından Sarı Lale’nin uzun, tiz bir miyavı geliyor. Lady Fıstık o yöne dönüp kulaklarını dikiyor.', 'e2_lale_kafes'],
       [N, 'Ceketinin içinde Sarı Lale kıpırdanıyor; yakandan sarı bir kulak çıkıyor. Lara kaşlarını kaldırıyor: “Ceketin miyavlıyor.”', 'e2_lale_ceket'],
@@ -261,7 +261,7 @@ export const bolum5 = {
       [N, 'Paylaşım gidiyor. Bir dakikada on bin beğeni, on dakikada yüz bin. Yorumlardan biri en üste çıkıyor: “Sultan biraz değişmiş mi? Kulağı?”', 'paylasim_kar'],
       [N, 'Kar’ı Begüm Hanım’ın kucağına bırakıyorsun. Begüm Hanım önce kaskatı kesiliyor, sonra yavaşça elini kedinin sırtına koyuyor. Kar mırlıyor.', 'paylasim_yok'],
       ['begum', 'Yedi yıldır kucağıma bir kedi almamışım. Fotoğrafta tuttum hep. Bu… bu daha iyi.', 'paylasim_yok'],
-      [N, 'Begüm Hanım başını omzuna yaslıyor. Ekranda yavru Sultan ikinci bağcığa saldırıyor; Begüm Hanım ağlayarak gülüyor.', 'video_begum'],
+      [N, 'Begüm Hanım başını senin omzuna yaslıyor. Ekranda yavru Sultan ikinci bağcığa saldırıyor; Begüm Hanım ağlayarak gülüyor.', 'video_begum'],
       [N, 'Nihat Bey tepsiyi bırakıp kırk yılda ilk kez salondaki koltuğa oturuyor. Ekrandaki kendi gülüşünü duyunca başını öne eğiyor.', 'video_nihat'],
       ['nihat', 'O gün ayakkabımın bağcığını yedi. Begüm Hanım’a söylemedim. Yeni bağcık aldım.', 'video_nihat']],
       next: 'e4c' },
@@ -281,8 +281,8 @@ export const bolum5 = {
 
     e5: { set: 'iskele', mood: 'gece', son: true, on: [], lines: [
       [N, 'Gece yalının iskelesinde telefonun titriyor. “sultan_bizde_72” yazmış.'],
-      [N, '“Sahte kedi bizi kandırmaz. Kulağına bakın. Yarın akşam son gün.”', 'paylasim_kar'],
-      [N, '“Yarın akşam son gün. Sonra kedi uçar.”', '!paylasim_kar'],
+      [N, '“Sahte kedi bizi kandırmaz. Kulağına bakın. Son gün perşembe akşamı.”', 'paylasim_kar'],
+      [N, '“Son gün perşembe akşamı. Sonra kedi uçar.”', '!paylasim_kar'],
       [N, 'Bir mesaj daha geliyor, bu sefer bilinmeyen bir numaradan. Büfeci: “Can Bey bu gece Şans’la yine karşıya geçti. Bu sefer yanında iki kişi var.”', 'bufe_numara'],
       [N, 'Uçar. Gulf Pets. Anadolu tarafı. Mahzende tartılan, dişlerine bakılan bir kedi.'],
       [N, 'Ali’den bir mesaj: “Bir kedi hırsızı aradı, gözlüklü bir kediyi getirdi. Diş apsesi. Ücret yerine on iki kutu mama bıraktı. Sen mi verdin numaramı?”', 'e1_profesor_ali'],

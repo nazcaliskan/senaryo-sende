@@ -28,14 +28,14 @@ export const bolum2 = {
       [N, 'Karanlık kütüphanede yazıcının küçük ekranı yeşil yanıyor.'],
       [N, 'Ekranda son işin saati yazıyor: beş elli iki. Tek sayfa, ikinci çekmeceden.'],
       [N, 'İkinci çekmecede Begüm Hanım’ın armalı kâğıtları duruyor.'],
-      [N, 'Bu ekrana bakmadan önce kapıyı çalan bir polise yalan söyleyip söylemeyeceğine karar vermen gerekecek.']],
+      [N, 'Bu ekrana gelmeden önce kapını bir polis çalacak.']],
       next: 'b0' },
 
     b0: { set: 'yali', mood: 'safak', bolum: 'Bölüm 2 · Polis Yok', on: ['nihat'], lines: [
       [N, 'Sabah sekiz. Sultan’ın hesabının ayarlarına giriyorsun; gece 03.40’ta bir cihaz daha oturum açmış. Adı: “iPhone (Can).”'],
       [N, 'Nihat Bey omzunun üstünden ekrana bakıyor. Bir şey demiyor, yalnızca dudakları bir an sıkılıyor.'],
       ['nihat', 'Can Bey dün gece burada değildi. Begüm Hanım’a öyle söyleyeceğim.'],
-      [N, 'Telefonun titriyor. Begüm Hanım sabahtan beri saatte bir arıyor; bu dördüncüsü.', 'k1_sabah_begum'],
+      [N, 'Telefonun titriyor. Begüm Hanım bir saattir on dakikada bir arıyor; bu dördüncüsü.', 'k1_sabah_begum'],
       [N, 'Begüm Hanım’ın hâlâ haberi yok. Paris’te defileye hazırlanıyor, sen de bir saattir telefonu elinde tutup arayamıyorsun.', '!k1_sabah_begum'],
       [N, 'Nihat Bey sana bakıyor; gözlerinde bir rica var.']],
       ipucu: 'Bir yeğeni korumak bazen bir kediyi korumaktan kolaydır.',
@@ -44,8 +44,8 @@ export const bolum2 = {
         { t: '“Yalan söylemem Nihat Bey. Ekranda adı yazıyor.”', to: 'b0b', set: 'can_ortme', guven: { nihat: -1, takip: +1 } }] },
 
     b0b: { set: 'yali', mood: 'safak', on: ['nihat'], lines: [
-      [N, 'Nihat Bey başını eğip teşekkür ediyor, sonra mutfağa dönüyor. Tezgâhta iki kâse duruyor; biri yerde, boş.', 'can_ort'],
-      [N, 'Nihat Bey bir şey söylemeden mutfağa dönüyor. Tezgâhta iki kâse duruyor; biri yerde, boş.', 'can_ortme'],
+      [N, 'Nihat Bey başını eğip teşekkür ediyor, sonra mutfağa dönüyor. Tezgâhta bir kâse duruyor, bir kâse de yerde, boş.', 'can_ort'],
+      [N, 'Nihat Bey bir şey söylemeden mutfağa dönüyor. Tezgâhta bir kâse duruyor, bir kâse de yerde, boş.', 'can_ortme'],
       [N, 'Yedi yıllık alışkanlık. Bu sabah da kâseyi yere koymuş, ama itecek kimse yok.']],
       next: 'b0c' },
 
@@ -53,7 +53,7 @@ export const bolum2 = {
       [N, 'Telefonu açıyorsun. Begüm Hanım’ın sesi kısılmış; bütün gece uyumamış.', 'k1_sabah_begum'],
       ['begum', 'Bir şey var mı? Bir haber? Dördüncü kez arıyorum, dördüncü kez “yok” diyeceksin, biliyorum.', 'k1_sabah_begum'],
       [N, 'Sonunda Begüm Hanım’ı arıyorsun. Paris’te kuaför koltuğunda, saçının yarısı yapılmış.', '!k1_sabah_begum'],
-      ['begum', 'Ne demek kayıp? Dün akşamdan beri mi? Sen bunu bana şimdi mi söylüyorsun?', '!k1_sabah_begum'],
+      ['begum', 'Ne demek kayıp? Dün geceden beri mi? Sen bunu bana şimdi mi söylüyorsun?', '!k1_sabah_begum'],
       [N, 'Arkadan bir kuaförün Fransızca bir şey söylediğini duyuyorsun. Begüm Hanım ona bağırıyor, sonra sana dönüyor.'],
       ['begum', 'Polis yok. Gazete yok. Kimse bilmeyecek. Ben bu akşam bir çözüm bulurum.']],
       ipucu: 'Korkan biriyle nasıl konuştuğun, sana ne kadar güveneceğini belirler.',
@@ -63,7 +63,7 @@ export const bolum2 = {
 
     b0d: { set: 'yali', mood: 'safak', on: ['nihat', 'begum'], lines: [
       ['begum', 'İki gün. Sonra ben gelirim ve o zaman herkes neye uğradığını şaşırır.', 'b2_soz'],
-      ['begum', 'Polis mi? On yıl önce kolyem için polis çağırdık, kolyeyi gazetede gördüm, kendimi değil. Hayır.', 'b2_polis_dedi'],
+      ['begum', 'Polis mi? On yıl önce kolyem için polis çağırdık; kendimi gazetede gördüm, kolyemi bir daha görmedim. Hayır.', 'b2_polis_dedi'],
       [N, 'Arama kapanır kapanmaz zil çalıyor. Kapıda kurdeleli, kocaman bir kutuyla bir kurye duruyor: “Sultan Mahmut Bey’e. Sevgilerle, bir hayranı.”'],
       [N, 'Kurye imza isteyince Nihat Bey bir stampa çıkarıyor. Kurye bir an düşünüp “Pati izi de olur” diyor.'],
       [N, 'Kutudan mor kadife, altın kenarlı, kedi boyunda bir taht çıkıyor.'],
@@ -74,7 +74,7 @@ export const bolum2 = {
 
     b1: { set: 'sokak', on: ['tolga', 'nihat'], sure: 12, lines: [
       [N, 'Kapıda ceketli, otuzlarında bir adam duruyor. Elinde bir defter, burnunda bir mendil var.'],
-      ['tolga', 'Günaydın. Komiser Yardımcısı Tolga. Komşunuz aradı, gece ikide iskeleden fırtınada bir bot çıkmış. Her şey yolunda mı?'],
+      ['tolga', 'Günaydın. Komiser Yardımcısı Tolga. Komşunuz aradı, gece üçte iskeleden fırtınada bir bot çıkmış. Her şey yolunda mı?'],
       [N, 'Daha cümlesini bitirmeden hapşırıyor, bir kez, iki kez. Üçüncüde gözleri yaşarıyor.'],
       ['tolga', 'Pardon. Kedi alerjim var. Bu evde kedi mi var?'],
       [N, 'Nihat Bey arkanda bekliyor. Notta kalın harflerle yazan iki kelime aklında: polis yok.'],
@@ -96,7 +96,7 @@ export const bolum2 = {
       [N, 'Nihat Bey öne çıkıp “Fırtınada bot kontrolü efendim, her şey yolunda” diyor. Sen hâlâ susuyorsun.', 'b2_dondun'],
       [N, 'Tolga sana uzun uzun bakıyor. İnanmadığı belli, ama kartını yine de bırakıyor. “Bir şey olursa” diyor ve gidiyor.', 'k2_tolga_sakla'],
       [N, 'İskeleye tek başına iniyorsun. Babanın dibinde kırmızı kadife bir parça buluyorsun; sabah merdivende bulduğun tokanın tasması.', 'k2_tolga_sakla'],
-      [N, 'İskelenin ucunda ıslak bir izmarit duruyor. Filtresi altın şeritli; dün gece Can’ın Boğaz’a fırlattığı sigaranın aynısı.', 'k2_tolga_sakla'],
+      [N, 'İskelenin ucunda ıslak bir izmarit duruyor. Filtresi altın şeritli; dün gece Can’ın içtiği sigaranın aynısı.', 'k2_tolga_sakla'],
       [N, 'Kütüphanede Nihat Bey fidye notunu masaya koymuş, yanına Begüm Hanım’ın büyütecini bırakmış.']],
       next: 'b2' },
 
@@ -121,7 +121,7 @@ export const bolum2 = {
 
     b2c: { set: 'yali', on: ['nihat'], lines: [
       [N, 'Nihat Bey kütüphanenin kapısında duruyor. Sesi her zamankinden alçak.'],
-      ['nihat', 'Notu ışığa tuttuğunuzu Begüm Hanım’a söyleyecek misiniz? Kendi kâğıdına basılmış bir not, onu çok üzer.'],
+      ['nihat', 'Armayı gördüğünüzü Begüm Hanım’a söyleyecek misiniz? Kendi kâğıdına basılmış bir not, onu çok üzer.'],
       [N, 'Yazıcının yeşil ışığı ikinizin arasında yanıp sönüyor.']],
       ipucu: 'Bir kadını üzmemek, ondan bir şey saklamak demek olabilir.',
       choices: [
@@ -131,7 +131,7 @@ export const bolum2 = {
     b2d: { set: 'iskele', mood: 'safak', on: [], lines: [
       [N, 'Yalının iskelesinin yanında eski, ahşap bir kayıkhane var. Kapısı aralık; içeride ters çevrilmiş bir sandal ve duvarda kürekler duruyor.'],
       [N, 'Nihat Bey arkandan seslenmiyor ama pencereden seni izlediğini biliyorsun.', 'arma_sakla'],
-      [N, 'Begüm Hanım’a armayı yazıyorsun. Cevap tek kelime geliyor: “Nasıl?” Sonra bir daha hiç yazmıyor.', 'arma_soyle'],
+      [N, 'Begüm Hanım’a armayı yazıyorsun. Cevap tek kelime geliyor: “Nasıl?” Sonra uzun süre yazmıyor.', 'arma_soyle'],
       [N, 'Dün geceden beri burada bir şey değişmiş. Ne olduğunu bulman lazım.']],
       next: 'g2ara' },
 
@@ -170,7 +170,7 @@ export const bolum2 = {
       next: 'b3c' },
 
     b3c: { set: 'sariyer_sahil', on: ['fikriye'], lines: [
-      [N, 'Kafeye yürürken eteğinden biri çekiştiriyor. Sekiz dokuz yaşında bir kız, elinde elle yazılmış bir ilan.'],
+      [N, 'Kafeye yürürken biri kolundan çekiştiriyor. Sekiz dokuz yaşında bir kız, elinde elle yazılmış bir ilan.'],
       [N, 'İlanda kurşun kalemle çizilmiş tekir bir kedi var. Altında: “PAMUK KAYIP. SOL KULAĞI YIRTIK. ÇOK SEVER.” Bir de bir telefon numarası.'],
       [N, 'Kız seni Sultan’ın videolarından tanıyor. “Siz kedi buluyorsunuz” diyor. “Benimkini de bulur musunuz?”'],
       [N, 'Fikriye Teyze banktan size bakıyor. Arabasındaki mama kutularının üstünde telefonu duruyor; iki yüz teyze bir tık uzakta.'],
@@ -210,15 +210,15 @@ export const bolum2 = {
       [N, 'Lara serçe parmağını uzatıyor. Kenetliyorsunuz.', 'lara_soz'],
       [N, 'Lara gözlerini deviriyor. “Evet ben” diyor. “Şaşırma.”', 'lara_takil'],
       [N, 'Kafeden yalıya dolmuşla dönüyorsun. Şoförün aynasında beyaz, bir gözü mavi bir kedi biblosu sallanıyor.'],
-      [N, 'Tarabya’da bir teyze biniyor, elinde mama poşeti. Seni görünce “Bakıcı!” diye bağırıyor. “Gruptayım, Fikriye ekledi!”', 'fikriye_soz'],
-      [N, 'Tarabya’da elinde mama poşetiyle bir teyze biniyor. Telefonunda Fikriye Teyze’nin bankının fotoğrafı var; altına biri “Bakıcı gelmedi, kızlar” yazmış.', 'fikriye_gec'],
-      [N, 'İki durak sonra bir teyze daha biniyor, sonra bir tane daha. Sarıyer’e vardığınızda dolmuşta dört teyze ve senin kucağında dört kurabiye var.'],
+      [N, 'Bir durak sonra elinde mama poşetiyle bir teyze biniyor. Seni görünce “Bakıcı!” diye bağırıyor. “Gruptayım, Fikriye ekledi!”', 'fikriye_soz'],
+      [N, 'Bir durak sonra elinde mama poşetiyle bir teyze biniyor. Telefonunda Fikriye Teyze’nin bankının fotoğrafı var; altına biri “Bakıcı gelmedi, kızlar” yazmış.', 'fikriye_gec'],
+      [N, 'Sonra bir teyze daha biniyor, bir tane daha. Yalının yokuşuna geldiğinizde dolmuşta dört teyze, senin kucağında dört kurabiye var.'],
       [N, 'Şoför aynadan bakıp “Siz o bakıcı mısınız?” diye soruyor. Dört teyze aynı anda “Gizli!” diye bağırıyor; şoför radyonun sesini açıyor.'],
       [N, 'Telefonun titriyor. Paris’ten Begüm Hanım yazıyor, büyük harflerle.']],
       next: 'g2begum' },
 
     g2begum: { set: 'kafe', on: ['lara'], lines: [
-      [N, 'Lara pastasına dalarken Begüm Hanım’ın mesajlarını okuyorsun.']],
+      [N, 'Dolmuştan inip yokuşu çıkarken Begüm Hanım’ın mesajlarını okuyorsun.']],
       ipucu: 'Begüm Hanım’ın en çok korktuğu şey gazeteler.',
       oyun: { tur: 'sohbet', kim: 'begum', soru: 'Begüm Hanım Paris’ten yazıyor.', akis: [
         ['begum', 'Takipçiler soruyor. Sultan neden paylaşım yapmıyor? Ne diyeceğiz?'],
@@ -227,7 +227,7 @@ export const bolum2 = {
         { secenek: [
           { t: 'Polise güvenebiliriz Begüm Hanım. Sessiz çalışıyor.', y: 0, sonuc: 'iyi', cevap: [['begum', 'Sessiz olsun. Gazete duyarsa ölürüm.']] },
           { t: 'Merak etmeyin, kimse bir şey bilmiyor.', y: 1, sonuc: 'iyi', cevap: [['begum', 'Aferin. Nihat da öyle diyor.']] },
-          { t: 'Begüm Hanım, belki polis iyi olur.', y: -1, sonuc: 'kotu', cevap: [['begum', 'Hayır. Kırk yıl önce de “iyi olur” dediler.']] }] },
+          { t: 'Begüm Hanım, belki polis iyi olur.', y: -1, sonuc: 'kotu', cevap: [['begum', 'Hayır. On yıl önce de “iyi olur” dediler.']] }] },
         ['begum', 'Akşam PR danışmanım bağlanacak. Ne derse onu yap.'] ] },
       choices: [
         { t: 'Begüm Hanım’la yazıştın.', to: 'b4y', sonuc: 'iyi', guven: { begum: +1 } },
@@ -307,7 +307,7 @@ export const bolum2 = {
       [N, 'Lara da yazıyor: “Videodaki çanta pet shop malı, ucuz. Kaçıran zengin değil, borçlu.”', 'lara_ortak'],
       [N, 'Kayıkhanedeki ters merdiveni, ayaklarındaki yosunu ve beş elli ikiyi düşünüyorsun. Bu iş evin içinden yapıldı.', 'g2_kayikhane'],
       [N, 'Beş elli ikiyi, armalı kâğıdı ve Nihat Bey’in sorulmadan verdiği cevabı düşünüyorsun. Bu iş evin içinden yapıldı.', '!g2_kayikhane'],
-      [N, 'Telefonda kutunun fotoğrafını büyütüyorsun. “GP” harflerini arayınca bir site açılıyor: Gulf Pets, “evcil hayvan ithalat ve ihracatı”. Sitede tek bir fotoğraf yok, yalnızca bir telefon numarası. “Yeni ev” yazısı artık şaka gibi gelmiyor.', 'b2_kutu_foto'],
+      [N, 'Telefonda kutunun fotoğrafını büyütüyorsun. “GP” harflerini arayınca bir site açılıyor: Gulf Pets, “evcil hayvan ithalat ve ihracatı”; ne bir fotoğraf var ne bir adres, yalnızca bir telefon numarası. “Yeni ev” yazısı artık şaka gibi gelmiyor.', 'b2_kutu_foto'],
       [N, 'Odandaki kutunun içinde kartvizit duruyor: “Sultan’a yeni evinde.” Hangi yeni ev? Kutuyu yatağının altına itiyorsun; yarın birine soracaksın.', 'b2_kutu_sakla'],
       [N, 'Çöp kutusunun kapağı açık. Tahtın kutusu orada değil; biri gece çöpten geri almış.', 'b2_kutu_at'],
       [N, 'Fikriye Teyze’den bir sesli mesaj geliyor: “Pamuk bulundu! Kumyaka’daki teyzemiz görmüş, bodrumda. Kız sana teşekkür ediyor, bakıcı.”', 'b3_pamuk_grup'],

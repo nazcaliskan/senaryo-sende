@@ -28,7 +28,7 @@ export const bolum6 = {
       [N, 'Bir asansör yirmi sekizinci kattan aşağı iniyor. İçinde bir eksper, Begüm Hanım ve sen varsınız.'],
       [N, 'Eksper telefonunda bir ses kaydı açıyor. Önce kalın, uzun bir sis düdüğü, sonra metal bir sürgü, en son iki heceli bir miyav: mi, yav.'],
       [N, 'Begüm Hanım asansörün aynasına tutunuyor.'],
-      [N, 'Bu kaydı duymadan önce bir avukatın dosyasında bir yeğenin imzasını görmen gerekecek.']],
+      [N, 'Bu kaydı duymadan önce bir avukatın dosyasında bir yeğenin imzasını göreceksin.']],
       next: 'f0' },
 
     f0: { set: 'avukat_burosu', bolum: 'Bölüm 6 · Beş Milyonluk Kedi', on: ['begum'], lines: [
@@ -46,9 +46,9 @@ export const bolum6 = {
 
     f0b: { set: 'avukat_burosu', on: ['begum'], lines: [
       [N, 'Selim Bey fotokopi makinesine kendisi gidiyor. Makine gıcırdıyor. İki kopyadan birini sana uzatıyor. “Avukat değilsin” diyor, “ama bu kâğıdı bir avukat gibi sakla.”', 'sigorta_kopya'],
-      [N, 'Selim Bey telefonu açıp sigorta şirketini arıyor, yarım dakika dinleyip kapatıyor. “Talep dün yapılmış” diyor. “Yarın akşam ödeniyor.”', 'sigorta_sor'],
+      [N, 'Selim Bey telefonu açıp sigorta şirketini arıyor, yarım dakika dinleyip kapatıyor. “Talep pazartesi akşamı yapılmış” diyor. “Yarın akşam ödeniyor.”', 'sigorta_sor'],
       [N, 'Begüm Hanım çantasını kucağına bastırıyor. “Levent” diyor. “Hemen.”'],
-      [N, 'Selim Bey kapıya kadar geliyor. Bordo çorabının birini sana gösterir gibi bacak bacak üstüne atıyor, sonra kapıyı açıyor.'],
+      [N, 'Selim Bey sizi kapıya kadar geçiriyor. Kapıyı açarken pantolonunun paçası kalkıyor; çorabı yine bordo.'],
       ['begum', 'Selim tek renk çorap giyer. Kırk yıldır. Hayatında bir kere bile karıştırmadı. Bir kere de ben karıştırsam ne olur?']],
       next: 'f0c' },
 
@@ -63,7 +63,7 @@ export const bolum6 = {
       [N, 'Müdür bekliyor, Begüm Hanım bekliyor. Çantandaki her şeyi aklından geçiriyorsun.']],
       ipucu: 'Bir sigortacıyı ikna eden şey bir duygu değil, iki tarihin aynı olmasıdır.',
       oyun: { tur: 'kanit', kim: 'begum', soru: 'Müdüre ne gösteriyorsun?', esyalar: [
-        { id: 'saat', ad: 'Mesajlardaki saatler', t: 'Fidye notunun yetmiş iki saati ile poliçenin yetmiş iki saati aynı dakikada bitiyor.', sonuc: 'dogru', tepki: 'Müdür iki tarihi alt alta yazıyor. Kalemi duruyor.' },
+        { id: 'saat', ad: 'Mesajlardaki saatler', t: 'Kaçıranların son günü ile poliçenin yetmiş iki saati aynı akşam doluyor: perşembe.', sonuc: 'dogru', tepki: 'Müdür iki tarihi alt alta yazıyor. Kalemi duruyor.' },
         { id: 'police', delil: 'sigorta', sonuc: 'dogru', tepki: 'Müdür imzaya bakıyor, sonra başvuru tarihine. “Kaçırılmadan iki hafta önce” diyor alçak sesle.' },
         { id: 'tuy', delil: 'tuy', sonuc: 'dogru', tepki: 'Müdür tüye bakıp yutkunuyor. “Lehdarın yeğeninin arabasında mı?” diyor.' },
         { id: 'tasma', ad: 'Sultan’ın altın tasması', t: 'Begüm Hanım’ın çantasından çıkan altın, taşlı tasma.', sonuc: 'yanlis', tepki: 'Müdür tasmaya bakıyor. “Bu sigortalı mı?” diye soruyor. Begüm Hanım tasmayı hemen geri alıyor.' },
@@ -93,7 +93,7 @@ export const bolum6 = {
       [N, 'Şerit metreyi iki eliyle sıkıyor. Gözlüğünün arkasında gözleri kapıya kayıyor. Asansörün düğmesinin üstündeki parmağı beyazlamış.'],
       [N, 'Begüm Hanım ona bir şey söylemek için ağzını açıyor, sonra kapatıyor. Kırk yıldır kimseye “Lütfen” dememiş; şimdi de diyemiyor.'],
       [N, '“Kayıt dosyada duruyor. Kaybolmaz. Ama benim adım bir yerde geçerse ben kaybolurum.”']],
-      ipucu: 'Bir tanık seni korkarak yardım etti. Onu nasıl koruyacağın, yarın onun yerine kimin konuşacağını belirler.',
+      ipucu: 'Bir tanık sana korka korka yardım etti. Onu nasıl koruyacağın, yarın onun yerine kimin konuşacağını belirler.',
       choices: [
         { t: '“Adınız hiçbir yerde geçmeyecek. Söz.”', to: 'f0y', set: 'f0_eksper_soz' },
         { t: '“Tolga’ya sadece adınızı vereceğim. Tanık olarak korur sizi.”', to: 'f0y', set: 'f0_eksper_tolga' },
@@ -142,9 +142,9 @@ export const bolum6 = {
         { t: '“Bunu neden şimdi söylüyorsun? Gece arasaydın.”', to: 'f1b', set: 'lara_kavga', guven: { takip: -1 } }] },
 
     f1b: { set: 'kafe', on: ['lara'], lines: [
-      [N, 'Lara ağlarken gülüyor, Lady Fıstık’ı yüzüne kaldırıyor. “Duydun mu? Sultan’la fotoğraf. Sekiz yıllık rekabet bitti.” Fıstık tıslıyor.', 'lara_baris'],
+      [N, 'Lara ağlarken gülüyor, Lady Fıstık’ı yüzüne kaldırıyor. “Duydun mu? Sultan’la fotoğraf. Yedi yıllık rekabet bitti.” Fıstık tıslıyor.', 'lara_baris'],
       [N, 'Lara bir saniye sana bakıyor, sonra telefonunu alıp çantasına koyuyor. “Gece aradım” diyor. “Açmadın.”', 'lara_kavga'],
-      [N, 'Lara’nın arabasıyla sahil yolundan Sarıyer’e dönüyorsunuz: Bebek, Arnavutköy, Rumelihisarı. Boğaz sağında parlıyor.']],
+      [N, 'Lara’nın arabasıyla sahil yolundan Sarıyer’e dönüyorsunuz: Arnavutköy, Bebek, Rumelihisarı. Boğaz sağında parlıyor.']],
       next: 'f1d' },
 
     f1d: { set: 'sokak', on: ['lara'], sure: 10, lines: [
@@ -292,7 +292,7 @@ export const bolum6 = {
         { t: 'Yukarı çık, Begüm Hanım’ın kapısını çal.', to: 'f3b', set: 'gece_begum', guven: { begum: +2 } }] },
 
     f3b: { set: 'yali', mood: 'gece', son: true, on: ['nihat'], lines: [
-      [N, 'Ali bir kafesin önünde yere oturmuş, kucağında uyuyan bir köpek var. Termosu açıyorsun; Ali başını omzuna yaslıyor. “Yarın gelirim” diyor. “Nereye olursa.”', 'gece_ali'],
+      [N, 'Ali bir kafesin önünde yere oturmuş, kucağında uyuyan bir köpek var. Termosu açıyorsun; Ali başını senin omzuna yaslıyor. “Yarın gelirim” diyor. “Nereye olursa.”', 'gece_ali'],
       [N, 'Tolga arabanın camını indiriyor, kahveyi alıyor, bir yudum içip “Tarçınsız” diyor. Sonra gece boyunca hiç hapşırmadan yanında oturuyor.', 'gece_tolga'],
       [N, 'Begüm Hanım kapıyı açıyor, makyajsız, saçları dağınık. Seni içeri alıp Sultan’ın bebeklik fotoğraflarını gösteriyor. Sabaha kadar hiçbiri “Sultan” demiyor; hep “o”.', 'gece_begum'],
       [N, 'Montunun yakasındaki mavi boncuk gece boyunca bir kez bile düşmüyor. Sabah Fikriye Teyze’nin grubunda bir fotoğrafı dönüyor: “Bakıcı taktı!”', 'f2_nazar_sen'],

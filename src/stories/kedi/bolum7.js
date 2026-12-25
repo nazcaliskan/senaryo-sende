@@ -29,7 +29,7 @@ export const bolum7 = {
       [N, 'Harbiye’de bir otelin balo salonu. Kristal avizelerin altında üç yüz kedi, üç yüz sahip ve bir jüri masası var.'],
       [N, 'Kalabalığın ortasında kızıl, kıvırcık bir peruk takmış biri saklanmaya çalışıyor. Sensin.'],
       [N, 'Bir Bengal kedisi kafesinden kaçıp salonun ortasından fırlıyor, arkasında üç kişi koşuyor.'],
-      [N, 'Bu salona girmeden önce şafakta boş bir sandal ve kimsenin açmadığı bir zarf bulman gerekecek.']],
+      [N, 'Bu salona girmeden önce, şafakta boş bir sandal ve kimsenin açmadığı bir zarf bulacaksın.']],
       next: 'g0' },
 
     g0: { set: 'iskele', mood: 'safak', bolum: 'Bölüm 7 · Güzellik Yarışması', on: ['fikriye'], lines: [
@@ -74,7 +74,7 @@ export const bolum7 = {
       ['begum', 'Tasma tamir. Sultan’ın tasması kopmuştu, sabah merdivende tokasını bulmuştun, değil mi?'],
       ['begum', 'Nihat bir şey biliyor. Bildiği için gitti. Bulursa döner.'],
       [N, 'Begüm Hanım’ın telefonu çalıyor; bir sabah programının yapımcısı. Begüm Hanım’ı canlı yayına, Sultan için çağırıyorlar.'],
-      ['begum', 'Çıkayım mı? Kırk yıldır kameraya Sultan’la çıktım. Yalnız hiç çıkmadım.'],
+      ['begum', 'Çıkayım mı? Yedi yıldır kameraya hep Sultan’la çıktım. Yalnız hiç çıkmadım.'],
       [N, 'Telefonun titriyor. Lara yazmış: “Can bugün kedi şovunda. Harbiye. Dubai’den biriyle buluşacak. Ben de oradayım. Kılık lazım.”']],
       tepki: [{ satir: 4, secenekler: [{ t: 'Döner.', y: 1, guven: { begum: +1 }, cevap: 'Döner. Hiç gitmedi ki.' }, { t: '(defteri kapat)', y: 0 }, { t: 'Belki kaçtı.', y: -1, guven: { begum: -1, nihat: -1 }, cevap: 'Nihat mı? Nihat kaçmaz. Nihat bekler.' }] }],
       ipucu: 'Bir kameranın önünde ağlayan bir teyze, bir yeğenin kalbini de, planını da sarsabilir.',
@@ -113,17 +113,17 @@ export const bolum7 = {
 
     g0x: { set: 'yali', on: ['begum'], lines: [
       [N, 'Begüm Hanım’ın giyinme odası bir daire kadar büyük. Şapkalar, şallar, eldivenler ve bir çekmece dolusu peruk.'],
-      ['begum', 'Altmışlarda bir dönem herkes peruk takardı. Ben atmadım. Kadın hiçbir şeyi atmaz, yalnızca saklar.'],
+      ['begum', 'Seksenlerde bir dönem herkes peruk takardı. Ben atmadım. Kadın hiçbir şeyi atmaz, yalnızca saklar.'],
       [N, 'Kızıl, kıvırcık bir peruğu ve mor çerçeveli bir gözlüğü uzatıyor.'],
       ['begum', 'Can seni tanır. Kızıl saçlı birine bakmaz ama. Kızıl saçlılardan korkar, çocukken bir dadısı vardı.'],
-      [N, 'Aynada kendini tanımıyorsun. Begüm Hanım ilk kez gülüyor.']],
+      [N, 'Aynada kendini tanımıyorsun. Begüm Hanım kahkahayı basıyor.']],
       tepki: [{ satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', guven: { begum: +1 }, cevap: 'Gülme, kızıl yakışıyor sana.' }, { t: '(peruğu düzelt)', y: 0 }, { t: 'Bu çok fazla.', y: -1, cevap: 'Fazlası bu evde normaldir. Nihat öyle der.' }] }],
       next: 'g0y' },
 
     g0y: { set: 'sokak', on: [], lines: [
       [N, 'Taksici aynadan üç kez bakıyor, üçüncüde dayanamıyor: “Opera mı var, Harbiye’de konser mi?”'],
       [N, 'Kedi şovu diyorsun. Taksici başını sallıyor. “Kayınvalidemin de kırk kedisi var” diyor. “Sarıyer’de. Fikriye Hanım, tanır mısınız?”'],
-      [N, 'Telefonunda bir haber sitesi: “SULTAN SATILIK MI? Ünlü kedi Dubai’ye mi kaçırıldı?” Sabah programları Begüm Hanım’ı canlı yayına istiyor.', 'k6_gulf_ifsa'],
+      [N, 'Telefonunda bir haber sitesi: “SULTAN SATILIK MI? Ünlü kedi Dubai’ye mi kaçırıldı?” Haberin altında Begüm Hanım’ın eski bir fotoğrafı var, Sultan kucağında.', 'k6_gulf_ifsa'],
       [N, 'Haber sitelerinde Sultan’dan hiç söz yok. Gulf Pets’in ilanı hâlâ yayında, ANF-04 koduyla. Kimse bilmediğinizi sanıyor.', 'k6_gulf_sessiz'],
       [N, 'Taksi Dolmabahçe trafiğinde ilerlerken taksici radyonun sesini açıyor. Bir dinleyici ağlayarak arıyor: “Sultan için mum yaktım.”'],
       [N, 'Otelin önünde taksici motoru durdurmuyor. “Kızıl peruklu, gergin bir yolcu” diyor aynadan bakarak. “Ya bir yerden kaçacaksınız ya birini kovalayacaksınız. Bekleyeyim mi?”']],
@@ -163,7 +163,7 @@ export const bolum7 = {
       ipucu: 'Can nereye otursa arkasında bir izmarit, bir koku ya da unuttuğu bir şey bırakır.',
       oyun: { tur: 'ara', soru: 'Salonda Can’ın izini bul.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'ortu', ad: 'Sahne', t: 'Sahnenin kenarında ezilmiş, altın şeritli bir izmarit. Daha sıcak. Can buraya oturmuş.' },
+          { yer: 'ortu', ad: 'Sahne', t: 'Sahnenin kenarında ezilmiş, altın şeritli bir izmarit. Hâlâ sıcak. Can buraya oturmuş.' },
           { yer: 'sandalye', ad: 'Basamaklar', t: 'Basamağa bir yaka kartı düşmüş: “Gulf Pets · VIP Alıcı.” Kartın arkasında bir masa numarası: 12.' },
           { yer: 'mum', ad: 'Sahne ışıkları', t: 'Işıkların dibine bir peçete sıkışmış, üstüne kalemle “19.45?” yazılmış. Altı iki kez çizilmiş.' },
           { yer: 'duvar', ad: 'Sahne perdesi', bos: true, t: 'Perdenin yanında şovun eski şampiyonlarının fotoğrafları. Hiçbiri Sultan değil; Sultan bu şovlara hiç katılmadı, katılmazdı da.' },
@@ -224,7 +224,7 @@ export const bolum7 = {
       next: 'g2k' },
 
     g2k: { set: 'gazino', on: [], lines: [
-      [N, 'Kadın seni görünce fönü kapatıyor. Elinde buruşmuş bir kartvizit var; üstünde altın renkli bir hurma ağacı. Peruğuna bakmıyor; jüri kartına bakıyor.'],
+      [N, 'Kadın seni görünce fönü kapatıyor. Elinde buruşmuş bir kartvizit var; üstünde altın renkli bir hurma ağacı. Peruğuna bakmıyor bile.'],
       [N, '“Bir adam kedimi almak istedi” diyor. “Az önce. Dubai’ye, çok para verdi. Satmam dedim. ‘Satarsınız’ dedi, gülerek. Kedimin adını biliyordu.”'],
       [N, 'Kadın kedisinin kurdelesini düzeltirken parmakları titriyor. Kedinin boynunda yarışma numarası asılı: kırk iki. Kapıdan bir görevli “Kırk iki, beş dakika!” diye sesleniyor.'],
       [N, 'İran kedisi uyanıp sahibinin elini yalıyor. Kadın kartviziti sana uzatıyor; kartı bir an önce elinden çıkarmak ister gibi.']],
@@ -239,7 +239,7 @@ export const bolum7 = {
       ipucu: 'Ceketini çıkaran adam, ceketinde ne olduğunu unutur.',
       oyun: { tur: 'ara', soru: 'Adam terastan dönmeden odayı ara.', gerek: 2, hak: 4, noktalar: [
         { yer: 'sandalye', ad: 'Kanepedeki ceket', t: 'Koyu takım elbise ceketi. Astarında küçük bir yırtık var, içine bir şey kayabilir.' },
-        { yer: 'masa', ad: 'Petekteki tablet', t: 'Peteğin üstüne bırakılmış tabletin ekranı açık: bir kargo formu. “Canlı hayvan, bir adet, beyaz. Sabiha Gökçen, yarın 06.10, Dubai.”' },
+        { yer: 'masa', ad: 'Petekteki tablet', t: 'Peteğin üstüne bırakılmış tabletin ekranı açık: bir kargo formu. “Canlı hayvan, bir adet, beyaz. Sabiha Gökçen, cumartesi 06.10, Dubai.”' },
         { yer: 'perde', ad: 'Tül perde', t: 'Tül perdenin dibinde ezilmiş, altın şeritli bir sigara izmariti. Can buradaydı.' },
         { yer: 'abajur', ad: 'Duvardaki fotoğraflar', bos: true, t: 'Fotoğraflardaki herkes aynı pozda gülümsüyor. Hiçbirini tanımıyorsun.' },
         { yer: 'hali', ad: 'Parke', bos: true, t: 'Parkede bir kedi tüyü yumağı. Siyah. Senin aradığın değil.' }] },
@@ -301,7 +301,7 @@ export const bolum7 = {
     g5: { set: 'gazino', mood: 'gece', son: true, on: ['lara'], lines: [
       [N, 'Lara elini sıkıyor. “Ben de” diyor. “İyi ki söyledin. Kimse söylemez.”', 'lara_korku'],
       [N, 'Lara sana bir süre bakıyor, sonra peruğunu düzeltiyor. “Tamam kahraman” diyor. “Ama gözlüğün kırık.”', 'lara_cesur'],
-      [N, 'Otelin önünde taksici hâlâ bekliyor; taksimetre üç yüz kırk lirada. Can’ın beyaz arabası otelin önünden çıkınca taksici “Takip mi?” diye bağırmış, sonra kendi kendine takip etmiş, iki sokak. Plakayı defterine yazmış: CAN 1.', 'g0_taksi_bekle'],
+      [N, 'Otelin önünde taksici hâlâ bekliyor; taksimetre üç yüz kırk lirada. Can’ın beyaz arabası çıkınca kimse söylemeden iki sokak takip etmiş, plakayı da defterine yazmış: CAN 1.', 'g0_taksi_bekle'],
       [N, 'Otelin önünden Can’ın beyaz arabası çıkıp gidiyor. Kapıda taksi yok; bir sonraki taksi on dakika sonra geliyor.', 'g0_taksi_git'],
       [N, 'Salonda anons: “Uzun tüylü kategorisi birincisi, Lady Fıstık!” Lara kupayı alıyor ve sahnede ağlıyor; bu sefer kameralar açık.'],
       [N, 'Bir muhabir mikrofon uzatıyor: “Rakibinizin kaybolması işinize geldi mi?” Lara mikrofonu alıp tek cümle söylüyor: “Sultan dönecek.”', 'lara_baris'],

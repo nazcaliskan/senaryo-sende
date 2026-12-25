@@ -28,7 +28,7 @@ export const bolum3 = {
       [N, 'Cuma gecesi, saat üç buçuk. Rumelikavağı’nda emekli bir hemşire uykusuzluktan pencereye çıkmış.'],
       [N, 'Denizden ışıksız bir bot geçiyor, kuzeye doğru. Motorunu kısmışlar.'],
       [N, 'Hemşire perdeyi kapatırken “Kaçakçılar” diye mırıldanıyor. Pek de yanılmıyor.'],
-      [N, 'Bu pencereye varmadan önce sabah yedide kırk kediyle bir alışveriş arabasının başında durman gerekecek.']],
+      [N, 'Bu pencerenin hikâyesini dinlemeden önce sabah yedide kırk kedinin başında olacaksın.']],
       next: 'c0' },
 
     c0: { set: 'sariyer_sahil', bolum: 'Bölüm 3 · Mama Teyzeler', on: ['fikriye'], lines: [
@@ -70,7 +70,7 @@ export const bolum3 = {
         { t: 'Fikriye Teyze’yle yazıştın.', to: 'g3ihbar' }] },
 
     g3ihbar: { set: 'sariyer_sahil', on: [], lines: [
-      [N, 'Telefonunda üç ihbar yan yana duruyor. Fikriye Teyze ikisinin yalan olduğunu söyledi.'],
+      [N, 'Telefonunda üç ihbar yan yana duruyor. Fikriye Teyze ikisinin teyze heyecanı olduğunu söyledi.'],
       [N, 'Tarabya’dan bir teyze çöp konteynerinin yanındaki beyaz bir şeyin fotoğrafını atmış. Emirgan’dan biri balkondaki uzun tüylü beyaz bir kedi. Rumelikavağı’ndan biri sesli mesaj bırakmış.']],
       ipucu: 'Sultan’ın bir gözü mavi, bir gözü kehribar. Bir de fırtına gecesi kimin uyanık olduğunu düşün.',
       oyun: { tur: 'kanit', kim: 'fikriye', soru: 'Hangi ihbarın peşine düşüyorsun?', esyalar: [
@@ -96,7 +96,7 @@ export const bolum3 = {
     c1b: { set: 'sokak', on: [], lines: [
       [N, 'Kadın gözlerini kısıyor. “İki” diyor. “Biri kucağında bir şey tutuyordu, öbürü kasketliydi. Fırtınada kasket takan deli olur.”', 'hemsire_kisi'],
       [N, 'Prenses kucağına tırmanıyor. Kadın gülüyor ve ekliyor: “Bot Rumelifeneri’ne doğru gitti, oradan öte deniz yok zaten.”', 'hemsire_prenses'],
-      [N, 'Dönüş yolunda bir teyze ikinci el sitesinden bir ilanın ekran görüntüsünü atıyor: “SULTAN’IN İKİZİ. Beyaz, uzun tüylü. Beşiktaş. Acil.”'],
+      [N, 'Rumelikavağı’ndan çıkarken bir teyze ikinci el sitesinden bir ilanın ekran görüntüsünü atıyor: “SULTAN’IN İKİZİ. Beyaz, uzun tüylü. Beşiktaş. Acil.”'],
       [N, 'İlandaki numarayı arıyorsun. Uykulu bir ses “Gel gör” diyor, “çarşının arkası, bodrum kat.”'],
       [N, 'Atletli, terlikli bir adam kapıyı açıp kucağındaki beyaz şeyi sana uzatıyor. Ankara tavşanı. İki gözü de kırmızı.'],
       [N, 'Adamın arkasında üst üste kafesler var: bir kirpi, iki muhabbet kuşu ve üstünde “Gulf” yazan bir etiket olan boş bir kafes.'],
@@ -180,7 +180,7 @@ export const bolum3 = {
 
     c2d: { set: 'sokak', on: [], lines: [
       [N, 'Telefon üçüncü çalışta açılıyor. Kalın bir ses “Necmi bulur, buyur” diyor. Sultan’ın adını duyunca bir saniye susuyor ve telefonu kapatıyor.', 'necmi_ara'],
-      [N, 'Kartı cüzdanına koyuyorsun. Tolga omzunun üstünden adrese bakıp başını sallıyor. “Salı sabahı” diyor. “Erkenden.”', 'necmi_habersiz'],
+      [N, 'Kartı cüzdanına koyup adresin fotoğrafını Tolga’ya atıyorsun. Cevap hemen geliyor: “Salı sabahı. Erkenden.”', 'necmi_habersiz'],
       [N, 'Sarıyer’den Nişantaşı’na otobüs bir saat sürüyor. Arka koltukta telefonun çalıyor: Lara, görüntülü, başında kuaför folyolarıyla.']],
       next: 'c2e' },
 
@@ -188,7 +188,7 @@ export const bolum3 = {
       [N, 'Yanındaki çocuk ekrana bakıp “Lady Fıstık!” diye bağırıyor. Annesi çocuğu çekiyor, sonra kendisi bakıyor.'],
       ['lara', 'Selam tatlım. Neyse, dinle. Önemli bir şey var.'],
       ['lara', 'Dün gece Sultan’ın hesabına bir yerden daha giriş yapılmış. Ajanstaki kız söyledi. Konum Kilyos.', 'lara_ortak'],
-      ['lara', 'Kapak fotoğrafı ne zaman çıkıyor? Sanat dedin, Sultan iyi dedin. Üç gündür tek paylaşım yok. Bana yalan söyleme, ben bu işi biliyorum.', 'lara_sus'],
+      ['lara', 'Kapak fotoğrafı ne zaman çıkıyor? Sanat dedin, Sultan iyi dedin. İki gündür hesapta tuhaf şeyler dönüyor. Bana yalan söyleme, ben bu işi biliyorum.', 'lara_sus'],
       [N, 'Emre’nin dükkânına gittiğini söylüyorsun. Sultan’ın mamasının satıldığı tek yer.'],
       ['lara', 'Emre’ye selam söyle. Fıstık onun mamasını beğenmez ama çocuk tatlıdır.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Selam Fıstık!', y: 1, cevap: 'Fıstık selam vermez, kabul eder.' }, { t: '(ekranı çocuğa çevir)', y: 0 }, { t: 'Lara, odaklan.', y: -1, cevap: 'Odaklıyım. Folyoyla odaklıyım.' }] }],
@@ -209,7 +209,7 @@ export const bolum3 = {
       [N, 'Nişantaşı’ndaki küçük, beyaz dükkânın tabelası Japonca. Raflarda kutu kutu ton balığı, somon, karides var; bir kutu yüz yirmi lira.'],
       [N, 'Tezgâhtaki genç adam Mardinli, adı Emre. Seni görünce gülümsüyor. “Sultan Mahmut’un maması mı? Begüm Hanım ayda kırk kutu alır.”'],
       [N, 'Bu hafta bu mamadan kimin aldığını soruyorsun. Emre biraz düşünüyor.'],
-      [N, '“Dün sabah yaşlı bir bey geldi” diyor. “Takım elbiseli, eldivenli. Altı kutu aldı, nakit ödedi. Bir de bana tuhaf bir şey sordu.”'],
+      [N, '“Dün öğleden sonra yaşlı bir bey geldi” diyor. “Takım elbiseli, eldivenli. Altı kutu aldı, nakit ödedi. Bir de bana tuhaf bir şey sordu.”'],
       [N, '“Bu mama soğuk, rutubetli bir yerde bozulur mu, diye.”']],
       ipucu: 'Bir kasa kaydı, birinin unutmak istediği bir sabahı hatırlar.',
       choices: [
@@ -217,18 +217,18 @@ export const bolum3 = {
         { t: '“Teşekkürler.” Sultan için bir kutu al. Dönünce yesin.', to: 'c3b', set: 'mama_gec', guven: { begum: +1 } }] },
 
     c3b: { set: 'sokak', mood: 'gece', on: [], lines: [
-      [N, 'Kasada kayıt duruyor: dün, 09.14, altı kutu, nakit. Kapı kamerasında siyah takımlı, beyaz eldivenli bir adam. Yüzünü kameradan çeviriyor.', 'mama_fis'],
+      [N, 'Kasada kayıt duruyor: dün, 15.20, altı kutu, nakit. Kapı kamerasında siyah takımlı, beyaz eldivenli bir adam. Yüzünü kameradan çeviriyor.', 'mama_fis'],
       [N, 'Emre ekran görüntüsünü sana gönderiyor. “Begüm Hanım’ın uşağı değil mi bu?” diyor.', 'mama_fis'],
       [N, 'Emre kutuyu poşetlerken “Sultan dönünce ilk bunu yesin” diyor. “İkinci kâseden. Birinciyi hep yere atar, bilirsin.”', 'mama_gec'],
       [N, 'Kapıda vitrindeki menüyü görüyorsun: pazartesi somon tartar, salı ton balığı mus, çarşamba tavuk. Kediler için.'],
       [N, 'Emre gülüyor. “Nişantaşı’nda insanlar kendileri simit yer, kedileri somon” diyor. “Ama o yaşlı bey kendine hiçbir şey almadı.”'],
-      [N, 'Eve dönüş üç vasıta, bir saat kırk dakika sürüyor. Dolmuşta Sultan’ın hesabında yeni bir hikâye görüyorsun.'],
+      [N, 'Yalıya dönüş üç vasıta, bir saat kırk dakika sürüyor. Dolmuşta Sultan’ın hesabında yeni bir hikâye görüyorsun.'],
       [N, 'Siyah bir ekranın üstünde tek satır: “Gün 2. Mama güzel.”'],
       [N, 'Hikâyenin altında liselilerin videosu dönüyor: “Bakıcı söyledi, Sultan yaşıyor!” Dört bin kalp. Kaçıranlar da bunu görmüş olmalı.', 'c2_lise_dogru'],
       [N, 'Hikâyenin altında liselilerin videosu dönüyor: “Sultan tatilde!” En üstteki yorum: “Tatildeki kedi neden siyah ekrandan yazıyor?”', 'c2_lise_yalan'],
       [N, 'Hikâyenin altında liselilerin videosu dönüyor: dükkâna giren sırtın, on saniye. Altına biri “Bakıcı bile konuşmuyor, kötü haber” yazmış.', 'c2_lise_sus'],
       [N, 'Kaçıranlar Sultan’ın hangi mamayı yediğini biliyor. Ya da Sultan’ı besleyen biri onlara getiriyor.'],
-      [N, 'Dolmuştan inerken cebinde Emre’nin hediye ettiği bir kutu mama var. Sahildeki bankın başında, karanlıkta Fikriye Teyze’nin kedilerinden üçü seni bekliyor.']],
+      [N, 'Dolmuştan inerken cebinde bir kutu Japon maması var. Sahildeki bankın başında, karanlıkta Fikriye Teyze’nin kedilerinden üçü seni bekliyor.']],
       ipucu: 'Bir kutu mama bir kedinin akşamı olur; bir sözün de.',
       choices: [
         { t: 'Kutuyu aç, üç kediye paylaştır.', to: 'c3x', set: 'mama_kedilere', guven: { fikriye: +1 } },

@@ -28,7 +28,7 @@ export const bolum8 = {
       [N, 'Gece on. Taksi seni Rumelifeneri’nin girişinde bırakıyor. Rüzgâr, fenerin dönen ışığı ve bir el feneri.'],
       [N, 'Necmi yolun kenarında, elinde kasketi, ayaklarında lastik çizmeler. “Ben attım mesajı” diyor. “Akşam balığa çıktım, kayalarda gördüm.”', 'k5_necmi_anlas'],
       [N, 'Tolga’nın arabası yolun kenarında. Necmi arka koltukta kollarını kavuşturmuş, sana bakmıyor.', 'k5_necmi_tolga'],
-      ['necmi', 'Sana söz vermiştin bana, ben de sana söz verdim. Bunu kimseye söylemedim, yalnızca sana.', 'k5_necmi_anlas'],
+      ['necmi', 'Sen bana söz vermiştin, ben de sana. Bunu kimseye söylemedim, yalnızca sana.', 'k5_necmi_anlas'],
       ['necmi', 'Polise söyledim. Polis bana söyletti. Ama yaşlı adamı ben gördüm, bunu da yaz deftere.', 'k5_necmi_tolga'],
       [N, 'Kayalara inen yol kaygan ve karanlık. Aşağıdan dalgaların sesinin arasında ince bir ses geliyor; biri bir şey söylüyor ama rüzgâr alıp götürüyor.']],
       ipucu: 'Bir yaşlı adama koşmak onu korkutabilir; seslenmek ise onu utandırabilir.',
@@ -59,7 +59,7 @@ export const bolum8 = {
       ['nihat', 'Can Bey bir hafta önce geldi. Borcu varmış, büyük. “Üç gün kedi saklanacak, teyzem öder, borcum kapanır, kedi döner” dedi. “Kimseye bir şey olmaz.”'],
       ['nihat', 'Ona inandım. On yaşından beri tanırım onu. Ben büyüttüm. Notu da o yazdı, ben bastım. Kâğıdı ben seçtim. Armalıyı. Aptallık.'],
       [N, '“Her gece mahzene giden sizdiniz” diyorsun. Nihat Bey başını sallıyor.'],
-      ['nihat', 'Kendi kâsesiyle, kendi mamasıyla. Pazartesi gittiğimde kafes boştu. Can Bey yalan söylemişti. Satacaktı onu.'],
+      ['nihat', 'Kendi kâsesiyle, kendi mamasıyla. Pazartesi gecesi kâseyi bırakıp döndüm; ertesi sabah kafes boşmuş. Can Bey yalan söylemişti. Satacaktı onu.'],
       ['nihat', 'Dün gece sandalla Anadolu Feneri’ne geçmeye çalıştım. Akıntı beni buraya attı. Kırmızı teknenin yanına. Tuhaf, değil mi?'],
       [N, 'Nihat Bey sana bakıyor. Bu itirafla ne yapacağını bekliyor.']],
       ipucu: 'Bir itirafı sahibine bırakmak onu kurtarır; polise vermek doğruyu; hemen eve götürmek ise yüzleşmeyi.',
@@ -77,7 +77,7 @@ export const bolum8 = {
       [N, 'Nihat Bey’in yüzü bembeyaz oluyor, sonra başını sallıyor. “Haklısınız. Kırk yıl bekledi, bir gece daha beklemesin.”', 'k8_nihat_begum'],
       [N, 'Ağ kulübesinin kapısı açılıyor. Hasan Reis elinde bir demlik ve üç bardakla geliyor. Kimse çağırmamış; kıyıda her şey duyulur.'],
       [N, 'Hasan Reis bir bardağı Nihat Bey’e uzatıyor, sonra eğilip çözülmüş tek ayakkabısının bağcığını bağlıyor. Nihat Bey itiraz etmek istiyor, edemiyor.'],
-      [N, 'Kulübenin içinde sobanın yanında eski bir karton kutu duruyor; içinde kedi tüyüyle kaplı yün bir kazak var. Yedi yıllık.'],
+      [N, 'Kulübenin içinde sobanın yanında eski bir karton kutu duruyor; içinde kedi tüyüyle kaplı yün bir kazak var. Yedi yıllık.', 'e2_kazak_reis'],
       [N, 'Hasan Reis kırmızı tekneye bakıyor. “Kedi dönerse buraya döner” diyor. “Ona bir işaret lazım. Ya ışık, ya ses.”']],
       ipucu: 'Bir ışık karanlıkta yolu gösterir; bir motor denizde yetişir.',
       choices: [
@@ -118,7 +118,7 @@ export const bolum8 = {
 
     h2: { set: 'hastane', on: ['nihat', 'ali'], lines: [
       [N, 'Köyün sağlık ocağı gece kapalı. Ali’yi arıyorsun; kırk dakika sonra barınağın minibüsüyle, veteriner çantasıyla geliyor.'],
-      ['ali', 'Ben veterinerim. Ama insan da bir hayvan sayılır, biyolojik olarak. Ayağınızı görebilir miyim?'],
+      ['ali', 'Ben veterinerim. Ama bilek bilektir, kemik kemiktir. Ayağınızı görebilir miyim?'],
       [N, 'Ali bileği muayene ediyor, burkulmuş diyor. Çantasından bir bandaj çıkarıyor: turuncu, atlar için.'],
       ['ali', 'Başka renk yok. Atlar turuncuyu sever.'],
       [N, 'Nihat Bey turuncu sargıya, sonra Ali’ye bakıyor. “Teşekkür ederim doktor bey” diyor. “At muamelesi gördüğüm ilk gece.”'],
@@ -138,7 +138,7 @@ export const bolum8 = {
       [N, 'Ali bir kâğıt ve kalem uzatıyor. “Yazalım” diyor. “Tolga’ya da Begüm Hanım’a da aynı sırayla anlatılsın.”']],
       ipucu: 'Önce teklif geldi, sonra kâğıt basıldı, sonra her gece beslendi, sonra kafes boşaldı.',
       oyun: { tur: 'sira', soru: 'Nihat Bey’in haftasını sırala.', hata: 3, kartlar: [
-        'Can borcunu anlatıp üç gün ister', 'Cumartesi 05.52: armalı kâğıda not basılır', 'Her gece 23.00: mahzende kâse', 'Pazartesi: kafes boş', 'Perşembe gecesi: sandalla kuzeye'],
+        'Can borcunu anlatıp üç gün ister', 'Cumartesi 05.52: armalı kâğıda not basılır', 'Her gece 23.00: mahzende kâse', 'Salı sabahı: kafes boş', 'Perşembe şafağı: sandalla kuzeye'],
         sonucMetni: { dogru: 'Nihat Bey kâğıda bakıp başını sallıyor. “Evet. Böyle oldu. Utanç verici bir düzen.”', yanlis: 'Nihat Bey bir satırı düzeltiyor. “Önce kâğıt değil efendim, önce yalan.”' } },
       choices: [
         { t: 'Olanları doğru sıraladın.', to: 'h2c', sonuc: 'dogru', set: 'g8_sira_dogru', adim: 'k8_nihat.sira' },
@@ -153,21 +153,21 @@ export const bolum8 = {
       next: 'h3' },
 
     h3: { set: 'yali', mood: 'gece', on: ['begum', 'nihat', 'tolga?k8_nihat_tolga'], lines: [
-      [N, 'Gece yarısı. Nihat Bey’i bir sandalyede iskeleden salona taşıyorsunuz. Begüm Hanım ayağa kalkıyor: turuncu sargı, ıslak takım, dağınık saçlar.'],
+      [N, 'Gece yarısı. Nihat Bey’i bir sandalyede kapıdan salona taşıyorsunuz. Begüm Hanım ayağa kalkıyor: turuncu sargı, ıslak takım, dağınık saçlar.'],
       [N, 'Nihat Bey sandalyede doğrulup Begüm Hanım’ın gözüne bakıyor ve her şeyi anlatıyor: Can, borç, beş elli iki, armalı kâğıt, mahzen.', 'k8_nihat_begum'],
       [N, 'Begüm Hanım hiç sözünü kesmiyor. Bitince yanına gelip ellerini tutuyor. “Kırk yıl” diyor. “Bir kâğıt için değil, bir çocuk için. Biliyorum.”', 'k8_nihat_begum'],
-      [N, 'Nihat Bey’in cebindeki poşetin içinde notun aslı duruyor. Sırası gelince çıkaracak; Can’ın el yazısı ve üç kez karalanmış C.', 'h1_taslak_sakla'],
+      [N, 'Cebindeki poşette notun aslı duruyor: Can’ın el yazısı ve üç kez karalanmış bir C. Sırası gelince çıkaracaksın.', 'h1_taslak_sakla'],
       [N, 'Nihat Bey ıslak, katlı defter yaprağını Begüm Hanım’ın avucuna bırakıyor. Begüm Hanım yeğeninin el yazısını tanıyor; on yaşındaki ödevlerindeki gibi eğik.', 'h1_taslak_begum'],
       [N, 'Kulübedeki sobanın kokusu hâlâ Nihat Bey’in ceketinde. Kâğıdı yaktı mı sakladı mı, ona sormadın. O da söylemedi.', 'h1_taslak_birak'],
       [N, 'Tolga salonun ortasında defterini açıyor. Nihat Bey ona her şeyi anlatırken Begüm Hanım kapının yanında duruyor; yüzü taş kesilmiş.', 'k8_nihat_tolga'],
       ['begum', 'Nihat. Bunu bana sen söylemeliydin. Polis değil.', 'k8_nihat_tolga'],
       [N, 'Nihat Bey bir şey söylemek istiyor ama söylemiyor. Begüm Hanım ona bakıyor, sonra sana; bir şey sezdiği belli.', 'k8_nihat_affet'],
-      ['begum', 'Nihat, nereye gittin? Hayır, söyleme. Önce otur. Bir çay iç.', 'k8_nihat_affet']],
+      ['begum', 'Nihat, nereye gittin? Hayır, söyleme. Önce bir çay iç.', 'k8_nihat_affet']],
       next: 'h3b' },
 
     h3b: { set: 'yali', mood: 'gece', on: ['begum', 'nihat'], lines: [
       [N, 'Begüm Hanım mutfağa gidiyor. Kırk yıldır kullanmadığı ocağın başında demliği arıyor; Nihat Bey tarif etmeye çalışıyor, o dinlemiyor.'],
-      [N, 'Su, çay, bekleme. Fikriye Teyze’den öğrendiği gibi. İki ince belli bardağı üst rafın solundan alıyor.'],
+      [N, 'Su, çay, bekleme; Nihat Bey’in kırk yıldır yaptığı gibi. İki ince belli bardağı üst rafın solundan alıyor.'],
       [N, 'Birini Nihat Bey’e uzatıyor. Nihat Bey bardağa bakıyor. Kırk yılda ona bir kez bile çay uzatılmamış.'],
       ['nihat', 'Hanımefendi… çay demlenmemiş.'],
       ['begum', 'İç Nihat. Kırk yıl sen demledin, bir gece de ben demlemeyeyim.'],
@@ -201,7 +201,7 @@ export const bolum8 = {
     h3c: { set: 'yali', on: ['begum', 'tolga'], lines: [
       [N, 'Mesajın altında iki mavi tik beliriyor. Bir dakika sonra Can yazıyor: “Aferin.” Midende bir şey düğümleniyor.', 'can_cevap'],
       [N, 'Tolga’nın cevabı hemen geliyor: “Numara Kilyos’ta açılmış. Şans adlı teknenin kaptanı adına. Aferin, cevap verme.”', 'can_sessiz'],
-      [N, 'Cuma sabahı “sultan_bizde_72” son kez yazıyor: “Bu akşam 19.45, Sarıyer’den son vapur. Arka bank. Çantayı bırak, in. Polis görürsek kedi uçar.”'],
+      [N, 'Az sonra “sultan_bizde_72” son kez yazıyor: “Bu akşam 19.45, Sarıyer’den son vapur. Arka bank. Çantayı bırak, in. Polis görürsek kedi uçar.”'],
       [N, 'Banka para hazırlamış; Begüm Hanım’ın çekmecesinde destelerle iki milyon duruyor.', 'k6_para_hazir'],
       [N, 'Para hazırlanmadı; Tolga’nın planı buydu. Ama Begüm Hanım sabah bankayı yine de aramış, çekmecede destelerle iki milyon duruyor.', 'k6_para_yok'],
       ['tolga', 'Çantayı Can açacak. Gerçek parayı görürse kaçar, kâğıt görürse kızar. İkisinin de riski var.'],
@@ -215,7 +215,7 @@ export const bolum8 = {
           buyuk: 'Çantaya üstü gerçek, altı kâğıt bir fidye koydun.' }] },
 
     h3d: { set: 'resmi_daire', on: ['begum'], lines: [
-      [N, 'Begüm Hanım’ın eski bir banka müdürü dostu öğlen şubeyi onun için açtırıyor. Destelerin hepsi kayıt altına alınıyor.', 'k8_para_gercek'],
+      [N, 'Begüm Hanım’ın eski dostu banka müdürü öğlen yalıya geliyor; destelerin seri numaraları tek tek kayda geçiyor.', 'k8_para_gercek'],
       [N, 'Salonun halısında Nihat Bey sargılı ayağıyla bir saat boyunca A4 kâğıtlarını banknot boyunda kesiyor. Begüm Hanım üstlerine gerçek desteleri diziyor.', 'k8_para_sahte'],
       [N, 'Çanta için Sarıyer’deki spor mağazasına gidiyorsunuz. Begüm Hanım hayatında ilk kez bir spor çantası alıyor; mor, başka renk yok.'],
       ['begum', 'Kasiyer kız “Size mor olur” dedi. Bu bir iltifat mı hakaret mi, bilmiyorum.'],
@@ -278,7 +278,7 @@ export const bolum8 = {
       [N, 'Begüm Hanım çantasından kırmızı, sade, deri bir tasma çıkarıp sana uzatıyor. Nişantaşı’ndan aldığı. Elleri buz gibi.'],
       [N, 'Fikriye Teyze’nin verdiği eski metal fener çantanda, ağır. Rıfat Usta’nın fenerini yakmayı öğreniyorsun: önce gaz, sonra fitil, sonra sabır.'],
       [N, 'Begüm Hanım sana sarılıyor. Kısa, sıkı, parfüm kokulu.'],
-      ['begum', 'Dikkat et. Bir kedi için insan ölmez. Ölmesin.'],
+      ['begum', 'Dikkat et. Sultan’ı getir ama kendini de getir.'],
       [N, 'Kapıdan çıkarken Nihat Bey sana alüminyum folyoya sarılmış bir şey uzatıyor. “Hanımefendinin menemeni” diyor. “Kalanı. Yanmış ama yolda acıkırsınız.”', 'h3_menemen_ye'],
       [N, 'Kapıdan çıkarken mutfaktan menemen kokusu geliyor. Sabah beraber baştan yaptınız; Begüm Hanım ikinci tavayı kendi başına, yanmadan yaptı ve kimseye söylemedi.', 'h3_menemen_yardim'],
       [N, 'Kapıdan çıkarken Nihat Bey ile Begüm Hanım’ı mutfak masasında görüyorsun. Nihat Bey oturmuş, tarif ediyor; Begüm Hanım tavanın başında, “Şimdi mi tuz?” diye soruyor.', 'h3_menemen_nihat'],

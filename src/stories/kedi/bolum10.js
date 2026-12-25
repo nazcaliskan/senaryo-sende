@@ -45,7 +45,7 @@ export const bolum10 = {
       [N, 'Kilyos’taki büfecinin sözü aklına geliyor: “Benzini de veresiye alır.” Can boş depoyla denizin ortasında kalmış.', 'bufe_ode'],
       [N, 'Boğaz’ın ağzından bir projektör yaklaşıyor. Hasan Reis’in teknesi Can’ın teknesini burnundan bir halatla iskeleye doğru çekiyor.', 'reis_motor'],
       ['can', 'Kâğıt! Kâğıt koymuşsunuz! Benim teyzem bana kâğıt mı yolladı?', 'k8_para_sahte'],
-      ['tolga', 'Senin teyzen sana kırk yıl her şeyi yolladı. Bir gece kâğıt yollasın.'],
+      ['tolga', 'Senin teyzen sana otuz yıl her şeyi yolladı. Bir gece kâğıt yollasın.'],
       [N, 'Tekne iskeleye yanaşınca Tolga Can’ın bileklerine kendi kemerini bağlıyor. Kelepçe arabada kalmış.']],
       next: 'j0d' },
 
@@ -63,7 +63,7 @@ export const bolum10 = {
 
     j0d: { set: 'sariyer_sahil', mood: 'gece', on: ['can', 'tolga'], lines: [
       [N, 'Can iskelenin tahtasına oturmuş, denize bakıyor. Bir süre hiç konuşmuyor.'],
-      ['can', 'Borcum vardı. Büyük. Teyzem öderdi belki ama ben sormaya utandım. Kedi için ödüyordu ya her şeyi, ben de kedi oldum.'],
+      ['can', 'Borcum vardı. Büyük. Teyzem öderdi belki ama ben sormaya utandım. Her şeyi kedi için ödüyordu; ben de kediyi kullandım.'],
       ['can', 'Nihat’a yalan söyledim. En çok onu… neyse.'],
       [N, 'Tolga defterini çıkarıyor. Sonra sana bakıyor; kararı sana bırakıyor.']],
       ipucu: 'Bir yeğeni polise teslim etmek bir aileyi bir mahkemeye, ailesine teslim etmek bir sofraya götürür.',
@@ -85,9 +85,9 @@ export const bolum10 = {
       [N, 'Tekne Boğaz’ın ağzını geçiyor. Herkes suya bakıyor: bir köpük, bir poşet, suyun üstünde uyuyan bir martı.'],
       [N, 'Teknenin dibinden gri, tombul, tek kulaklı bir kedi çıkıp bütün tekneyi kokluyor ve gidip Tolga’nın kucağına kuruluyor. Tolga donup kalıyor.'],
       ['tolga', 'Neden hep ben? Bütün Boğaz’da bir tane alerjik var, kediler gelip onu buluyor.'],
-      [N, 'Balıkçı gülüyor. “Kaptan polis sever” diyor. “Bir kere sahil güvenliğin botuna atladı, üç gün dönmedi.”'],
+      [N, 'Balıkçı gülüyor. “Amiral polis sever” diyor. “Bir kere sahil güvenliğin botuna atladı, üç gün dönmedi.”'],
       [N, 'Lara yayını açmış. Yorumlar akıyor; kimi dua ediyor, kimi Kilyos’tan, Garipçe’den bir şey gördüğünü yazıyor.']],
-      tepki: [{ satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Beni seçti. Ne yapayım.' }, { t: '(Kaptan’ı sev)', y: 0 }, { t: 'İndir onu.', y: -1, cevap: 'İnmiyor. Ben de istemiyorum aslında.' }] }],
+      tepki: [{ satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Beni seçti. Ne yapayım.' }, { t: '(Amiral’i sev)', y: 0 }, { t: 'İndir onu.', y: -1, cevap: 'İnmiyor. Ben de istemiyorum aslında.' }] }],
       ipucu: 'Bir milyon göz yardım edebilir; ama bazen bir kediye yalnızca deniz lazımdır.',
       choices: [
         { t: '“Oku. Herkes bir kıyıyı izlesin.”', to: 'j1c', set: 'yorum_oku', guven: { takip: +1 } },
@@ -96,7 +96,7 @@ export const bolum10 = {
     j1c: { set: 'vapur_guverte', mood: 'gece', on: ['tolga', 'lara'], lines: [
       [N, 'Lara yüksek sesle okuyor: “Kilyos’tan Ayşe: kumsalda beyaz bir şey!” Poşetmiş. “Garipçe’den Mert: kayalıkta iki göz!” Martıymış. “Ankara’dan Serpil: Tolga evli mi?”', 'yorum_oku'],
       [N, 'Tolga hapşırıyor. Lara gülüyor, sonra okumaya devam ediyor; her yorumda bir kıyı daha uyanıyor.', 'yorum_oku'],
-      [N, 'Lara yorumları kapatıyor. Ekranda yalnızca deniz, motorun sesi ve Kaptan’ın mırıltısı var. Bir milyon kişi bir dakika boyunca susuyor.', 'yorum_sus'],
+      [N, 'Lara yorumları kapatıyor. Ekranda yalnızca deniz, motorun sesi ve Amiral’in mırıltısı var. Bir milyon kişi bir dakika boyunca susuyor.', 'yorum_sus'],
       [N, 'Sonra özelden tek bir mesaj düşüyor: “Teşekkürler. Uyuyamıyordum, şimdi dinliyorum.”', 'yorum_sus'],
       [N, 'Rumelifeneri’ne yaklaşırken kıyıda, kayaların üstünde yüzlerce küçük ışık beliriyor. Teyzelerin fenerleri, karanlığın içinde bir ışık zinciri.']],
       next: 'j1x' },
@@ -105,7 +105,7 @@ export const bolum10 = {
       [N, 'İskelede teyzeler sıra sıra: biri termos uzatıyor, biri battaniye, biri kurabiye. Fikriye Teyze en önde, Rıfat Usta’nın fenerini kaldırıp seni selamlıyor.'],
       ['fikriye', 'Kızlar Kilyos’tan buraya kadar bütün kıyıyı taradı. Üç kedi bulduk. Hiçbiri Sultan değil ama üçü de açtı, onları da besledik.'],
       [N, 'Necmi kayaların arasında elinde bir el feneriyle dolaşıyor, kasketini rüzgâra karşı tutuyor.'],
-      ['necmi', 'Ben yedi yıl önce de bu kayalara bakmıştım. O zaman kedi aramıyordum, kedi satıyordum. Ayıp.'],
+      ['necmi', 'Ben yedi yıl önce de bu kayalara bakmıştım. O zaman kedi aramıyordum, kedi aşırıyordum. Ayıp.'],
       [N, 'Ağ kulübesinin köşesinde mor bir şal, kocaman küpeler: Madam Pati. Nasıl geldiğini kimse bilmiyor. “Beyaz kedi denize atladı mı?” diyor. “Dedim size.”', 'fal_dinle']],
       next: 'g10ara' },
 
@@ -117,17 +117,17 @@ export const bolum10 = {
         noktalar: [
           { yer: 'kova', ad: 'Yüzer iskele', t: 'Yüzer iskelenin tahtasında birkaç uzun, beyaz, ıslak tüy. Tuzlu. Bu gece buradan bir şey geçmiş.' },
           { yer: 'paspas', ad: 'Suyun kenarı', t: 'İskelenin su kenarında dört küçük, ıslak pati izi; kırmızı teknenin olduğu yöne gidiyor, sonra suyun başında kayboluyor.' },
-          { yer: 'tabure', ad: 'Zincir', t: 'Zincire Hasan Reis’in yedi yıllık yün kazağının bir kolu takılmış. Kol yeni ıslanmış; biri ona sürtünmüş.' },
+          { yer: 'tabure', ad: 'Zincir', t: 'Zincire eski bir balık ağı dolanmış. Ağın gözlerinde yeni, ıslak beyaz tüyler var; biri ona sürtünmüş.' },
           { yer: 'fener', ad: 'Yelken direği', bos: true, t: 'Direğin dibindeki teneke kapta su var. Bir martı içiyor, seni görünce de içmeye devam ediyor.' },
           { yer: 'gise', ad: 'Kıyıdaki bina', bos: true, t: 'Binanın camında yedi yıllık ilan hâlâ duruyor: “Beyaz yavru bulundu.” Yanına biri bu gece yeni bir kâğıt yapıştırmış: “Yine.”' }],
-        sonucMetni: { tamam: 'Tüy, pati izi ve ıslak bir kazak kolu. Sultan bu kıyıya çıkmış.', eksik: 'Fenerin pili zayıflıyor. Karanlıkta yalnızca kendi ayak izlerini görüyorsun.' } },
+        sonucMetni: { tamam: 'Tüyler, pati izleri, ağa takılmış ıslak bir tutam. Sultan bu kıyıya çıkmış.', eksik: 'Fenerin pili zayıflıyor. Karanlıkta yalnızca kendi ayak izlerini görüyorsun.' } },
       choices: [
         { t: 'Sultan’ın izini buldun. Kıyıya çıkmış.', to: 'j1y', sonuc: 'tamam', set: 'g10_iz', adim: 'k10_sultan.iz' },
         { t: 'İskele sana bir şey söylemedi.', to: 'j1y', set: 'g10_iz_yok' }] },
 
     j1y: { set: 'iskele', mood: 'gece', on: ['nihat', 'fikriye'], lines: [
       [N, 'Kırmızı teknenin yanında plastik bir sandalyede Nihat Bey oturuyor. Turuncu sargılı ayağı bir kasanın üstünde, dizinde bir battaniye. Teknenin altında iki dolu kâse.'],
-      ['nihat', 'Yedi yıl önce de bu kasımdı. Ben de bu kayaların üstünde bekledim. Geldi.'],
+      ['nihat', 'Yedi yıl önce de kasımdı. Ben de bu kayaların üstünde bekledim. Geldi.'],
       [N, 'Teknenin pruvasında Hasan Reis’in gaz lambası yanıyor; ışığı suya kadar iniyor.', 'reis_lamba'],
       [N, 'Nihat Bey telefonunu çıkarıp bir numarayı arıyor. “Hanımefendi” diyor. “Ben Nihat. Size söz verdiğim şeyi şimdi söyleyeceğim.” Rüzgâr gerisini götürüyor.', 'k8_nihat_affet'],
       [N, 'Tolga Nihat Bey’in buraya gelmesine izin vermiş. “İfadesini verdi” diyor. “Bu gece burada olması gereken biri varsa o.”', 'k8_nihat_tolga'],
@@ -277,7 +277,7 @@ export const bolum10 = {
       [N, 'Takipçilere hiç yalan söylememiştin: “Sultan dinleniyor. Bekleyin.” Beklediler.', 'k2_foto_durust'],
       [N, 'Takipçilere eski bir fotoğraf göstermiştin. Manolya yorumu hâlâ en üstte, ama bugün herkes affetti.', 'k2_foto_eski'],
       [N, 'Gulf Pets’in ilanını Lara’yla bütün Türkiye’ye göstermiştin.', 'k6_gulf_ifsa'],
-      [N, 'Lara’ya teşekkür etmiştin. Sekiz yıllık rekabet o gün bitmişti.', 'lara_baris'],
+      [N, 'Lara’ya teşekkür etmiştin. Yedi yıllık rekabet o gün bitmişti.', 'lara_baris'],
       [N, 'Kafesleri fotoğraflatmıştın. O fotoğraflar bu sabah bütün haberlerde.', 'k9_kafes_foto']],
       next: 'e_viral' },
 

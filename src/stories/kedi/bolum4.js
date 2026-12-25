@@ -28,7 +28,7 @@ export const bolum4 = {
       [N, 'Gece on. Yalının salonunda altı bavul ve bir şapka kutusu duruyor; üstlerinde hâlâ Paris etiketleri var.'],
       [N, 'Begüm Hanım paltosunu çıkarmamış. Sultan’ın kadife yatağının yanındaki sandalyede, elinde kırmızı bir tasma tokasıyla oturuyor.'],
       [N, 'Sana bakmadan tek bir şey soruyor: “Kim?”'],
-      [N, 'Bu soruya cevap vermeden önce ormandaki bir barınakta bir kaza yenilmen gerekecek.']],
+      [N, 'Bu soruyu duymadan önce ormandaki bir barınakta bir kazla karşılaşacaksın.']],
       next: 'd00' },
 
     d00: { set: 'yali', mood: 'safak', bolum: 'Bölüm 4 · Barınak', on: ['nihat'], lines: [
@@ -93,7 +93,7 @@ export const bolum4 = {
 
     g4kaz2: { set: 'sokak', on: ['fikriye'], lines: [
       [N, 'Hatice simidi gagasıyla alıp yere atıyor ve üstüne basıyor. Kabul mü ret mi, belli değil; ama yolu açıyor.', 'g4_kaz_simit'],
-      [N, 'Tıslıyorsun. Hatice duruyor, başını yana eğiyor, sonra arkasını dönüp gidiyor. Fikriye Teyze ilk defa kahkaha atıyor.', 'g4_kaz_tisla'],
+      [N, 'Tıslıyorsun. Hatice duruyor, başını yana eğiyor, sonra arkasını dönüp gidiyor. Fikriye Teyze dizlerine vura vura gülüyor.', 'g4_kaz_tisla'],
       [N, 'Taş kesiliyorsun. Hatice paçanı çekiştiriyor, ayakkabını gagalıyor, sonra sıkılıp gidiyor. Paçan ıslak.', 'g4_kaz_don'],
       [N, 'Avludan lastik çizmeli, elinde hortumlu bir adam koşarak geliyor. “Hatice! Misafire saldırılmaz!”']],
       next: 'd1' },
@@ -110,7 +110,7 @@ export const bolum4 = {
     d1k: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], lines: [
       [N, 'Dönüşte Kar’ın kafesinin önünden geçiyorsun. Kar başını parmaklıklara sürtüyor; elini uzatınca avucuna yaslanıyor.'],
       [N, 'Tüylerinden tuhaf bir koku geliyor. Deniz değil, sokak değil: benzin. Sağ arka patisinde siyah, yapışkan bir leke var.'],
-      [N, 'Yalının iskelesindeki yeni benzin bidonu aklına geliyor. Bir de Kilyos’taki üstü açık beyaz araba.'],
+      [N, 'Kayıkhanedeki benzin kokusu aklına geliyor; aynı koku.'],
       ['ali', 'Gelince yıkayacaktım ama vakit olmadı. Kar suyu sevmez. Bir keresinde hortumu görünce çatıya çıktı, itfaiye çağırdık.'],
       [N, 'Kar patisini yalamaya çalışıyor, tadını beğenmeyip başını sallıyor. Leke hâlâ orada; biraz daha yalarsa gidecek.']],
       ipucu: 'Bir sokak kedisinin patisinde kalan şey, onu kimin taşıdığını gösterebilir.',
@@ -125,7 +125,7 @@ export const bolum4 = {
       ['ali', 'Sultan’ın fotoğraflarına baktım. Bir şey göstermem lazım, gelin.'],
       [N, 'Kedi bölmesinin en sonundaki kafeste beyaz, uzun tüylü bir dişi kedi yatıyor. Bir gözü mavi, bir gözü kehribar.'],
       [N, 'Bir an kalbin duruyor. Sonra kedinin sol kulağının ucundaki düz kesiği görüyorsun: kısırlaştırılmış sokak kedisi işareti.'],
-      ['ali', 'Kar. Dün sabah Kilyos yolunda belediye ekibi getirdi. Sultan değil ama Sultan’ın kardeşi olabilir. Fikriye Teyze annesini Rumelifeneri’nden tanıyor.'],
+      ['ali', 'Kar. Cumartesi sabahı Kilyos’tan belediye ekibi getirdi. Sultan değil ama Sultan’ın kardeşi olabilir. Fikriye Teyze annesini Rumelifeneri’nden tanıyor.'],
       [N, 'Ali masadaki çip okuyucuyu gösteriyor. “Sultan’ın çip numarasını verirsen ulusal kayda sorgu atarım” diyor. “Ama sorgu, son okuyan cihaza bir bildirim gönderir.”']],
       ipucu: 'Bir soru sormak, soru sorduğunu da duyurmak demek olabilir.',
       choices: [
@@ -133,7 +133,7 @@ export const bolum4 = {
         { t: '“Bekle. Kimse soru sorduğumuzu bilmesin.”', to: 'd1b', set: 'cip_gec', guven: { ali: +1, tolga: +1 } }] },
 
     d1b: { set: 'hastane', on: ['ali'], lines: [
-      [N, 'Sonuç bir dakikada geliyor: Sultan’ın çipi cumartesi gece 01.20’de Rumelifeneri yolunda okunmuş. Okutan cihaz bir klinik değil: “Gulf Pets İthalat İhracat.”', 'cip_sorgu'],
+      [N, 'Sonuç bir dakikada geliyor: Sultan’ın çipi pazarı pazartesiye bağlayan gece, 01.20’de Rumelifeneri’nde okunmuş. Okutan cihaz bir klinik değil: “Gulf Pets İthalat İhracat.”', 'cip_sorgu'],
       ['ali', 'Gulf Pets. Bu firmanın adı geçen yıl kaçak papağan dosyasında geçmişti. Kediyi kaçıranlar onu satmak istiyor olabilir.', 'cip_sorgu'],
       [N, 'Ali çip okuyucuyu çekmeceye geri koyuyor. “Akıllıca” diyor. “Ama bir gün bakmamız gerekecek.”', 'cip_gec'],
       [N, 'Tam o sırada kapıdan bir adam koşarak giriyor, kucağında bir battaniye var. Battaniyenin içinde arka bacağı kanlar içinde bir tekir.'],
@@ -189,10 +189,10 @@ export const bolum4 = {
       [N, 'Ali saçında bir kaz tüyüyle dönüyor. Elindeki kâğıdı görünce kaşlarını kaldırıyor.', 'g4_kar_dosya'],
       ['ali', 'Kilyos’ta beyaz, üstü açık bir araba. Kar oradan geldiyse Sultan da oradan geçmiş olabilir. Burnu iyidir bu kızın.', 'g4_kar_dosya'],
       [N, 'Ali saçında bir kaz tüyüyle dönüyor. “Panoda bir şey var mıydı?” diye soruyor, cevabını beklemeden Kar’ın kafesine gidiyor.', 'g4_dosya_yok'],
-      [N, 'Cebindeki pamuğu kokluyorsun. Tekne benzini; iki zamanlı motorların yağlı benzini. Kilyos’taki araba bunu yakmaz, ama bir bot yakar.', 'd1_benzin_al'],
+      [N, 'Cebindeki pamuğu kokluyorsun. Tekne benzini; iki zamanlı motorların yağlı benzini. Bir araba bunu yakmaz, ama bir bot yakar.', 'd1_benzin_al'],
       [N, 'Ali lekenin fotoğrafını Kar’ın dosyasına iliştirmiş. Altına el yazısıyla not düşmüş: “İki zamanlı yağ. Tekne.”', 'd1_benzin_ali'],
       [N, 'Kar yıkanmış, havluya sarılı. Mis gibi kokuyor; patisindeki lekeden eser yok. Neyin lekesi olduğunu artık bilemeyeceksin.', 'd1_benzin_yika'],
-      [N, 'Avlunun ortasında barınağın kaplumbağası Şimşek, on dakikadır bir marul yaprağına doğru yürüyor. Yarı yoldaki.'],
+      [N, 'Avlunun ortasında barınağın kaplumbağası Şimşek, on dakikadır bir marul yaprağına doğru yürüyor. Daha yarı yolda.'],
       [N, 'Telefonun titriyor. Tolga yazıyor.']],
       next: 'g4sohbet' },
 
@@ -283,12 +283,12 @@ export const bolum4 = {
       [N, 'Yalının kapısının önünde üç araba, kameralar, flaşlar. Bir muhabir mikrofonunu camdan içeri uzatıyor: “Sultan nerede? Begüm Hanım neden döndü?”'],
       [N, 'Başka bir muhabir bağırıyor: “Manolya kasımda açar mı?” Arkadaki kameraman gülüyor.', 'k2_foto_eski'],
       [N, 'Başka bir muhabir telefonunu kaldırıyor: “Sultan dinleniyor yazmışsınız. Ne kadar dinlenecek?”', 'k2_foto_durust'],
-      [N, 'Kar’ın çantasını montunun altına saklayıp iskele kapısına koşuyorsun.', 'k4_kar_yali'],
+      [N, 'Kar’ın çantasını montunun altına saklıyorsun; çantanın içinden küçük bir hırıltı geliyor.', 'k4_kar_yali'],
       [N, 'Başını eğip iskele kapısına koşuyorsun. Nihat Bey orada, elinde bir fenerle bekliyor.']],
       next: 'd4' },
 
     d4: { set: 'yali', mood: 'gece', on: ['begum', 'nihat'], lines: [
-      [N, 'Salonda Begüm Hanım altı bavulun arasında oturuyor. Sultan’ın yatağının yanındaki sandalyede, elinde kırmızı tasmanın tokası.'],
+      [N, 'Salonda Begüm Hanım altı bavulun arasında, Sultan’ın kadife yatağını yanına çekmiş oturuyor; elinde kırmızı tasmanın tokası.'],
       ['begum', 'Kim? Bana yalnızca bunu söyle. Kim?'],
       ['begum', 'Dolabı kim biliyordu? Sultan’ın fırtınada dolaba girdiğini bu evden başka kim bilir?', 'k1_can_anlat'],
       ['begum', 'Kayıttaki Can’dı, değil mi? Söyle. Benim yeğenim, benim kedim.', 'k3_kamera_begum'],

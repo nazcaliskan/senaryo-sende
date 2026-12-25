@@ -30,13 +30,13 @@ export const bolum9 = {
       [N, 'İskelenin merdiveninde topuk sesleri. Begüm Hanım uzun bir palto, omzunda bir şal; saçları topuz değil, omuzlarında. Kırk yıldır kimse onu böyle görmemiş.'],
       [N, 'İskelenin her bankında bir teyze oturuyor, kucaklarında kapalı fenerler. Biri örgü örüyor, biri simit yiyor, biri boş bir taşıma çantasını dizinde tutuyor.'],
       ['fikriye', 'Fener yanınca hepimiz bakacağız. Kayalara, kumsala, teknelerin altına. Sen yalnızca bağır, gerisini biz duyarız.'],
-      ['begum', 'Şalımı al. Sultan bunun kokusunu bilir. Tasmayı da cebine koy, kırmızı olanı.'],
-      [N, 'Şalı omzuna, tasmayı cebine koyuyorsun. Vapurun düdüğü çalıyor.']],
+      ['begum', 'Şalımı al. Sultan bunun kokusunu bilir. Tasma cebinde, değil mi? Kırmızı olan.'],
+      [N, 'Şalı omzuna alıyor, cebindeki tasmayı yokluyorsun. Vapurun düdüğü çalıyor.']],
       tepki: [{ satir: 4, secenekler: [{ t: 'Getireceğim.', y: 1, guven: { begum: +1 }, cevap: 'Getir. Sonra ben de sana bir şey getiririm, bilmiyorum ne.' }, { t: '(şalı kokla)', y: 0 }, { t: 'Söz veremem.', y: -1, cevap: 'Verme. Sözlerden yoruldum zaten.' }] }],
       next: 'i0b' },
 
     i0b: { set: 'iskele', mood: 'gece', on: ['begum', 'fikriye'], lines: [
-      [N, 'Telefonun titriyor. Rumelifeneri’nden Hasan Reis’in kulübesinden Nihat Bey arıyor; sesi rüzgârın içinde ince.'],
+      [N, 'Telefonun titriyor. Nihat Bey arıyor, Rumelifeneri’nde Hasan Reis’in kulübesinden; sesi rüzgârın içinde ince.'],
       ['nihat', 'Ben buradayım. Kırmızı teknenin yanında. İki kâse koydum. Siz gidin, ben beklerim.'],
       ['begum', 'Nihat mı o? Ver bana. Hayır, verme. Söyle ona… söyle ona üşümesin.'],
       [N, 'Fikriye Teyze bastonunu iskelenin tahtasına vurup teyzelere işaret ediyor. Fenerler birer birer kucaklarda doğruluyor.'],
@@ -65,7 +65,7 @@ export const bolum9 = {
 
     i1u: { set: 'vapur_guverte', mood: 'gece', on: [], lines: [
       [N, 'Vapur iskeleden ayrılırken mor çantayı arka banka bırakmak için eğiliyorsun. Bankın altında, tahtaya çakıyla kazınmış taze bir yazı var.'],
-      [N, '“ANF 01.00.” Talaşı daha dökülmemiş; biri bunu bu akşam kazımış. Altında küçük bir ok, kuzeyi gösteriyor.'],
+      [N, '“ANF 01.00.” Talaşı hâlâ tahtanın üstünde; biri bunu bu akşam kazımış. Altında küçük bir ok, kuzeyi gösteriyor.'],
       [N, 'Pazar arabalı teyze yanına oturmuş, yazıyı senin gördüğün gibi o da görüyor. Gözlüğünü indirip sana bakıyor.'],
       [N, 'Salonun camının arkasında kasketli adam gazetesini açıyor. Gazete bugünün değil; geçen haftanın, ters tutulmuş.']],
       ipucu: 'Biri bu banka bir saat bıraktı. Kime bıraktığı, gece kimin nerede olacağını söylüyor olabilir.',
@@ -75,9 +75,9 @@ export const bolum9 = {
         { t: 'Çantayı yazının üstüne koy. Kimse görmesin.', to: 'i1v', set: 'i1_yazi_sakla' }] },
 
     i1v: { set: 'vapur_guverte', mood: 'gece', on: ['tolga'], lines: [
-      [N, 'Güvertede yirmi yolcu var: oltasıyla bir balıkçı, el ele iki genç, pazar arabalı bir teyze ve gazete okuyan kasketli bir adam. Gece gazete okuyan biri.'],
-      [N, 'Mor çantayı arka banka bırakıp bir sıra öne oturuyorsun. Tolga salonun içinde sivil, elinde bir gazete, burnu kızarmış; sana bakmıyor, ama bakıyor.'],
-      [N, 'Yanındaki koltuğa pazar arabalı teyze oturuyor, seni süzüyor. “Sen o bakıcısın” diye fısıldıyor. “Gruptayım. Merak etme, kimseye söylemem.” Sonra yüksek sesle simit teklif ediyor.'],
+      [N, 'Güvertede yirmi kadar yolcu var; aralarında oltasıyla bir balıkçı, el ele iki genç ve gazete okuyan kasketli adam. Gece gazete okuyan biri.'],
+      [N, 'Mor çantayı bankta bırakıp bir sıra öne geçiyorsun. Tolga salonun içinde sivil, elinde bir gazete, burnu kızarmış; sana bakmıyor, ama bakıyor.'],
+      [N, 'Pazar arabalı teyze de peşinden gelip yanına oturuyor, seni süzüyor. “Sen o bakıcısın” diye fısıldıyor. “Gruptayım. Merak etme, kimseye söylemem.” Sonra yüksek sesle simit teklif ediyor.'],
       [N, 'Anadolu Kavağı’na yaklaşırken kasketli adam gazetesini katlıyor, kalkıyor ve geçerken çantayı omzuna alıyor. Hiç durmadan.'],
       [N, 'Tolga salonun camının arkasından sana bakıyor ve gazetesinin kenarına bir şey yazıp camın önüne bırakıyor: “Yanındayım.” Sonra hapşırıyor.'],
       [N, 'Vapur iskeleye yanaşıyor. Adam ilk inenlerden biri.']],
@@ -107,7 +107,7 @@ export const bolum9 = {
       [N, 'Kamyonetin şoför koltuğunda Necmi, kasada boş kafesler, ön koltukta sen ve Tolga. Necmi “Bu yolları ben bilirim” diyor ve farları söndürüyor.', 'kavak_necmi'],
       [N, 'Taksinin şoförü genç. Aynadan bakıp “Siz Sultan’ın bakıcısı değil misiniz?” diyor. “Annem gruptan. Şu an Garipçe’de, elinde fener.”', 'kavak_taksi'],
       ['tolga', 'Öndeki arabayı kaybetme.'],
-      [N, 'Şoför gülüyor. “Abi, bu yolda kaybolacak yer yok” diyor. “Ya denize gidersin ya ormana.” Gaza basıyor.', 'kavak_taksi'],
+      [N, 'Şoför gülüyor. “Bu yolda kaybolacak yer yok” diyor. “Ya denize gidersin ya ormana.” Gaza basıyor.', 'kavak_taksi'],
       [N, 'Yolun ortasında bir tilki duruyor, farlara bakıyor, sonra geçiyor. Önde Can’ın arabasının stop lambaları kayboluyor.'],
       [N, 'Karantina binasının arka yolunda Lara’nın pembe arabası park etmiş. Ali ile Lara çoktan duvarın dibindeler.']],
       next: 'i1kc' },
@@ -128,7 +128,7 @@ export const bolum9 = {
 
     i1l: { set: 'sokak', mood: 'gece', on: ['lara', 'ali'], lines: [
       [N, 'Poyrazköy yolunda pembe arabanın arka lastiği bir patlamayla iniyor. Araba sağa yatıyor; Lara direksiyonu bırakmadan bağırıyor.'],
-      [N, 'Karantinaya üç kilometre var. Saat dokuza çeyrek. Bagajda bir yedek lastik, yarım bir kriko ve Fıstık’ın kırk tane fırçası.'],
+      [N, 'Karantinaya üç kilometre var. Saat dokuza yirmi beş var. Bagajda bir yedek lastik, yarım bir kriko ve Fıstık’ın kırk tane fırçası.'],
       [N, 'Fıstık arka koltukta yeleğini çekiştiriyor. Lara’nın telefonunda teyzelerin mesajları birbiri ardına düşüyor: “Neredesiniz?” “Fenerler hazır.” “Kurabiye var.”'],
       ['ali', 'Barınağın minibüsünün lastiğini haftada bir değiştiririm. On dakika.'],
       ['lara', 'On dakika yok. Ormandan yürürsek yirmi dakika. Ya da Necmi’yi ararız, Kavak’taysa beş dakikada gelir.']],
@@ -144,9 +144,9 @@ export const bolum9 = {
       [N, 'Lara serçe parmağını uzatıyor. “Bir hafta” diyor. “Fıstık şahit.”', 'lara_kamera_soz'],
       [N, 'Lara telefonu ön cama sabitliyor. “O zaman canlı” diyor. “Teyzeler de izlesin.”', 'lara_kamera_acik'],
       [N, 'Karantinanın arka yoluna ormanın içinden, pembe arabayı yolda bırakıp yürüyerek varıyorsunuz.', 'i1_lastik_yuru'],
-      [N, 'Karantinanın arka yolunda arabayı uzağa bırakıp ormanın içinden yürüyorsunuz. Lara topuklularını çıkarmış, elinde taşıyor; çorapla dikenlerin üstünden geçiyor.', '!i1_lastik_yuru'],
+      [N, 'Karantinanın arka yolunda arabayı uzağa bırakıp ormanın içinden yürüyorsunuz. Lara spor ayakkabılarının bağcıklarını sıkıp önden yürüyor; dikenler eşofmanına takılıyor.', '!i1_lastik_yuru'],
       [N, 'Duvarın dibinde bekçinin köpeği bir gözünü açıyor, sonra öbürünü. Lara cebinden teyzelerin kurabiyesinden birini atıyor; köpek kurabiyeyi alıp yatıyor.'],
-      ['ali', 'Saat dokuza yirmi var. Vapurdakiler şimdi Kavak’ta. Bizim yarım saatimiz var.'],
+      ['ali', 'Saat dokuza yirmi var. Vapur çoktan Kavak’a vardı; Can her an burada olabilir.'],
       [N, 'Ali duvarın dibinde bir an duruyor. Elleri, ameliyattaki gibi titremiyor ama kalbinin sesini neredeyse duyuyorsun.'],
       ['ali', 'Stajda bu binada bir köpeği kaybettim. Gemiden indirdiler, kurtaramadım. O günden beri buraya gelmedim.']],
       ipucu: 'Korkan birine ne söylediğin, onunla aynı kapıdan girip girmeyeceğinizi belirler.',
