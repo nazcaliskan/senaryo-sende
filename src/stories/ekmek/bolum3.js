@@ -59,7 +59,26 @@ export const bolum3 = {
       [N, 'Adam yüzüğü bir ekmek ucunun içine saklıyor. Kadın uyanıp ucu ısırınca dişi metale çarpıyor; bir an sessizlik, sonra çığlık. Kuyruk alkışlıyor, yirmi telefon havaya kalkıyor.', 'nisan_sahit'],
       [N, 'Gamze yüzünü avuçlarına gömüyor ama gülüyor. “Bunu babama sen anlatacaksın” diyor.', 'nisan_sahit'],
       [N, 'Adam başını sallıyor, kutuyu cebine koyuyor. “Haklısın” diyor. “Vapurda yaparım.” Kadın uyanıp “Ne oldu?” diye soruyor; adam “Hiç” diyor, gülümseyerek.', 'nisan_ret'],
-      [N, 'Arka kapıdan içeri giriyorsunuz. Merdivenden aşağıdan, bodrumdan sıcak bir hava vuruyor yüzüne.']],
+      [N, 'Gamze arka kapıyı açarken kuyruğun ucundan biri sana el sallıyor. Muhasebeden Tülay; elinde termos, sırtında iş çantası.']],
+      next: 'c1d' },
+
+    c1d: { set: 'sokak', mood: 'gece', on: ['gamze'], lines: [
+      [N, '“Hani hastaydın?” diye fısıldıyor Tülay. “Pazartesi bütün kat mesajını okudu, öğlen de videonu izledi. Aynı gün.”', 'k1_bahane_yalan'],
+      [N, '“Tükendim yazmışsın ya” diye fısıldıyor Tülay. “Bütün kat sana hak verdi. Ben de yazacaktım, cesaret edemedim.”', 'k1_bahane_durust'],
+      [N, 'Tülay sekizde işte olacak; senin masan onunkinin yanında. Termosun kapağını açıp kapatıyor.'],
+      [N, '“Müjgan Hanım sorarsa ne diyeyim?” diyor. “Ben yalan söyleyemem, kulaklarım kızarıyor.”'],
+      ['gamze', 'Hadi, hamur bekliyor.']],
+      ipucu: 'Tülay’ın sekizde Müjgan Hanım’ın kapısının önünden geçmesi gerekiyor.',
+      choices: [
+        { t: '“Fırına yardım ettiğimi söyle. Doğrusu bu.”', to: 'c1e', set: 'tulay_dogru' },
+        { t: '“Hiçbir şey deme. Beni görmedin.”', to: 'c1e', set: 'tulay_sus' },
+        { t: 'Arka kapıdan bir sıcak ekmek çıkar: “Al, sıra bekleme. İşe geç kalma.”', to: 'c1e', set: 'tulay_ekmek' }] },
+
+    c1e: { set: 'mahzen', mood: 'yangin', on: ['gamze'], lines: [
+      [N, 'Tülay başını sallıyor, kulakları şimdiden kızarmış.', 'tulay_dogru'],
+      [N, 'Tülay ağzını fermuarla kapatır gibi yapıyor. Kulakları yine de kızarıyor.', 'tulay_sus'],
+      [N, 'Gamze rafın ilk somununu kesekâğıdına sarıp kapıdan uzatıyor. Kuyruktan biri “Torpil!” diye bağırıyor; Tülay ekmeği çantasına saklayıp koşar adım gidiyor.', 'tulay_ekmek'],
+      [N, 'Arka kapıdan içeri giriyorsunuz. Merdivenden, bodrumdan sıcak bir hava vuruyor yüzüne.']],
       next: 'c2' },
 
     c2: { set: 'mahzen', mood: 'yangin', on: ['hamdi'], lines: [
@@ -113,6 +132,24 @@ export const bolum3 = {
       [N, 'Önüne bir yığın kesekâğıdı ve bir keçeli kalem konuyor. İlk torbaya adını yazdığında kuyruk alkışlıyor. Hamdi Usta tezgâhın öbür ucuna geçip arkasını dönüyor.', 'k3_kuyruk_imza'],
       ['hamdi', 'Ekmeğe isim yazılmaz evlat. Ekmek zaten herkesindir.', 'k3_kuyruk_imza'],
       [N, 'Kapı açılıyor ve kalabalık içeri akıyor.']],
+      next: 'c3c' },
+
+    c3c: { set: 'mahzen', mood: 'yangin', on: ['hamdi'], lines: [
+      [N, 'Yedi buçukta bodrumdan bir patlama sesi geliyor, ardından koku. Hamur makinesi dönmeyi bırakmış; sigorta atmış, ışıklar bir yanıp bir sönüyor.'],
+      ['hamdi', 'Kırk yıllık makine. Bugün mü bulacaktı?'],
+      [N, 'Teknede otuz kiloluk hamur yarım kalmış. Gamze yukarıdan bağırıyor: “Elektrikçi Kerim Abi’yi arayayım mı? Gelmesi bir saat sürer!”'],
+      ['hamdi', 'Bir saat hamur beklemez. Kolları sıva.']],
+      ipucu: 'Hamdi Usta makineden önce de ekmek yapıyordu.',
+      choices: [
+        { t: 'Kollarını sıva, ustanın yanına geç.', to: 'c3d', set: 'c3_yogur' },
+        { t: '“Siz yoğurun usta, ben Kerim Abi’yi getireyim.”', to: 'c3d', set: 'c3_kerim' }] },
+
+    c3d: { set: 'mahzen', mood: 'yangin', on: ['hamdi'], lines: [
+      [N, 'Hamdi Usta ellerini teknenin iki ucuna yerleştirip sana gösteriyor. Sen bastırdıkça hamur yapışıyor, o okşadıkça açılıyor.', 'c3_yogur'],
+      ['hamdi', 'Bastırma. Okşa. Hamur kızdığını anlar.', 'c3_yogur'],
+      [N, 'Yarım saat sonra kolların titriyor ama tekne pürüzsüz. Hamdi Usta un çuvalına oturup cebinden bir sigara çıkarıyor, yakmadan parmaklarında çeviriyor. “Saniye bıraktırdı” diyor. “El yine de gidiyor.”', 'c3_yogur'],
+      [N, 'Kerim Abi’nin dükkânı çarşının öbür ucunda. Kuyruğun içinden geçerken üç kişi seninle fotoğraf çekiliyor, biri “ucunu” imzalatıyor.', 'c3_kerim'],
+      [N, 'Kerim Abi pense çantasıyla bodruma indiğinde Hamdi Usta hamuru elle bitirmiş, alnından ter damlıyor. “Sigorta değil” diyor Kerim Abi. “Kalabalık. Bu bina bu kadar ekmek için yapılmamış.”', 'c3_kerim']],
       next: 'c4' },
 
     c4: { set: 'sokak', mood: 'safak', on: ['doruk'], lines: [
@@ -124,14 +161,29 @@ export const bolum3 = {
       [N, 'Mikrofonu sana doğru çeviriyor. Kırmızı ışık yanıyor.']],
       ipucu: 'Doruk kendi kanalını kurtarmaya çalışıyor. Sen de bir parça olabilirsin.',
       choices: [
-        { t: 'Mikrofona konuş: “Gelen herkese teşekkürler. Bu fırın kırk beş yıllık.”', to: 'c4b', set: 'c3_doruk_konus', guven: { doruk: +1, hamdi: +1 } },
-        { t: '“Kanalına çıkmam Doruk. Ama çayın için sağ ol.”', to: 'c4b', set: 'c3_doruk_ret' }] },
+        { t: 'Mikrofona konuş: “Gelen herkese teşekkürler. Bu fırın kırk beş yıllık.”', to: 'c4k', set: 'c3_doruk_konus', guven: { doruk: +1, hamdi: +1 } },
+        { t: '“Kanalına çıkmam Doruk. Ama çayın için sağ ol.”', to: 'c4k', set: 'c3_doruk_ret' }] },
+
+    c4k: { set: 'sokak', mood: 'safak', on: ['doruk'], lines: [
+      [N, 'Doruk’un mikrofonunun yanında, sıranın ortasında okul formalı bir kız ağlamamak için dudağını ısırıyor. On beş yaşında var yok; sırtında çanta, elinde dörde katlanmış bir kâğıt.'],
+      [N, '“Babaannem yatalak” diyor. “Videoyu görmüş, ‘o ekmekten isterim’ diyor. Dokuzda sınavım var, kuyruk ilerlemiyor.”'],
+      ['doruk', 'Kırk dakika daha var önünde. En az.'],
+      [N, 'Arkasındaki adam kollarını kavuşturmuş, sana bakıyor. Kuyruk torpil görürse ne yapar, iki saat önce gördün.']],
+      ipucu: 'Bu kuyrukta herkesin bir sebebi var. Bazılarının saati de var.',
+      choices: [
+        { t: 'Kızı arka kapıya götür, eline bir somun ver.', to: 'c4b', set: 'kiz_ver' },
+        { t: '“Kuyruğa haksızlık olur. Okula git, ekmeği akşam ben getiririm.”', to: 'c4b', set: 'kiz_soz' }] },
 
     c4b: { set: 'sokak', mood: 'safak', on: ['mujgan'], lines: [
       [N, 'Doruk’un kanalındaki video bir saatte yüz bin izleniyor. Altına biri “Sonunda orijinal kaynaktan” yazmış.', 'c3_doruk_konus'],
       [N, 'Doruk başını sallayıp mikrofonu indiriyor. Kuyruğa döndüğünde sesi yine neşeli ama omuzları biraz düşük.', 'c3_doruk_ret'],
+      [N, 'Kız ekmeği iki eliyle göğsüne bastırıp koşuyor. Kuyruğun ortasından homurtu yükseliyor; Doruk mikrofonu çevirip “Bir babaanne için, alkış!” diyor ve homurtu alkışa dönüyor.', 'kiz_ver'],
+      [N, 'Kız kâğıdı katlayıp sana uzatıyor: bir adres, Dikilitaş’ta. Sonra kuyruktan çıkıp okula koşuyor.', 'kiz_soz'],
       [N, 'Saat sekiz kırk. Telefon çalıyor ve ekranda Müjgan Hanım’ın adını görünce midene bir şey oturuyor. Bugün çarşamba. Kapanışın son günü.'],
       ['mujgan', 'Neredesiniz? Sekiz buçuk dedim. Doruk adlı birinin kanalında sizi canlı izliyorum şu an. Arkanızda bir fırın var.'],
+      ['mujgan', 'Tülay Hanım fırında olduğunuzu söyledi. Kulakları kıpkırmızıydı.', 'tulay_dogru'],
+      ['mujgan', 'Tülay Hanım sizi görmediğini söyledi. Ben sormadan.', 'tulay_sus'],
+      ['mujgan', 'Tülay Hanım’ın masasında sıcak ekmek var. Nereden aldığını söylemiyor.', 'tulay_ekmek'],
       ['mujgan', 'Necdet Bey sormadı. Ben soruyorum.'],
       [N, 'Arkandan Gamze sesleniyor: “Poşetler bitti! Biri depodan getirsin!” Kuyruk büyüyor, Hamdi Usta tezgâhta tek başına.']],
       ipucu: 'Müjgan Hanım iki kez soru sormaz. Bu da bir şey sayılır.',
@@ -175,13 +227,30 @@ export const bolum3 = {
         { t: '“Bakımevine gitsin. Orada güvende olur. Ben ziyaret ederim.”', to: 'c6', set: 'k3_ucu_belediye',
           buyuk: 'Ucu Sarıyer’deki bakımevine gitti. Ona söz verdin.' }] },
 
-    c6: { set: 'kafe', on: ['tuna', 'hamdi'], lines: [
+    c6: { set: 'sokak', on: ['gamze'], lines: [
       [N, 'Formu imzalıyorsun. Veteriner Ucu’nun boynuna yeni bir tasma takıyor. Ucu tasmayı koklayıp başını senin dizine yaslıyor.', 'k3_ucu_eve'],
       [N, 'Görevli Ucu’yu kucaklayıp kafese koyuyor. Ucu itiraz etmiyor, yalnızca kamyonet kalkarken camdan sana bakıyor. Gamze arkasını dönüp fırına giriyor.', 'k3_ucu_belediye'],
+      [N, 'On bire doğru fırının karşısında gri takımlı bir adam duruyor. Kuyruğa girmiyor, ekmek almıyor; lazer metreyle fırının kapısını, vitrini, tabelayı ölçüp bir dosyaya not alıyor.']],
+      ipucu: 'Ekmek almayan tek kişi o.',
+      choices: [
+        { t: 'Karşıya geç, sor: “Kolay gelsin. Ne ölçüyorsunuz?”', to: 'c5d', set: 'olcu_sor' },
+        { t: 'Gamze’ye işaret et, fotoğrafını çek.', to: 'c5d', set: 'olcu_foto' },
+        { t: 'Kuyruk yeter. Adamı boş ver.', to: 'c5d', set: 'olcu_bos' }] },
+
+    c5d: { set: 'sokak', on: ['gamze'], lines: [
+      [N, 'Adam lazer metreyi cebine koyuyor. “Tabela ölçüsü” diyor, gülümsemeden. “Yeni tabela gelecekmiş. Sizin için değil.” Dosyasının kapağında sarı bir başak var.', 'olcu_sor'],
+      [N, 'Gamze telefonu kaldırınca adam dosyasıyla yüzünü kapatıyor. Dosyanın kapağında sarı bir başak var; fotoğrafta yüzü değil, başak çıkıyor.', 'olcu_foto'],
+      [N, 'Adam ölçüsünü alıp siyah bir arabaya biniyor. Arabanın arka camında sarı bir başak çıkartması görüyorsun, sonra kuyruk seni yutuyor.', 'olcu_bos'],
+      [N, 'Gamze kapıya çıkmış, adamın arkasından bakıp kira defterini koltuğunun altına sıkıştırıyor.']],
+      next: 'c6t' },
+
+    c6t: { set: 'kafe', on: ['tuna', 'hamdi'], lines: [
       [N, 'Öğleye doğru fırına beyaz spor ayakkabılı biri giriyor. Tuna, yanında lacivert takım elbiseli, yaka kartında başak logosu olan bir kadınla.'],
       ['tuna', 'Hamdi Usta! Sizinle tanışmak bir onur. Altın Başak’tan Leyla Hanım, kendisi zincirin pazarlama direktörü.', 'k2_kart_al'],
       ['tuna', 'Hamdi Usta! Kartımı yırtan arkadaşımız da burada, harika. Altın Başak’tan Leyla Hanım, zincirin pazarlama direktörü.', 'k2_kart_yirt'],
+      [N, 'Leyla Hanım’ın dosyası sabahki adamınkiyle aynı: kapağında sarı bir başak.', '!olcu_bos'],
       [N, 'Leyla Hanım bir dosya açıyor. İçinde parlak bir reklam taslağı var: paketli, dilimli bir ekmeğin üstünde “Ucunu Da Yedim Ekmeği · Hamdi Usta Tarifiyle” yazıyor.'],
+      [N, 'Dosyada fırının vitrininin ölçüleri bile var: iki metre on, bir metre seksen. Tabela çoktan çizilmiş.', '!olcu_bos'],
       ['tuna', 'Fırının adı, tarifin adı, sizin bıyığınız. Karşılığında yüksek bir bedel. Kira sorunu da kalmaz, değil mi Gamze Hanım?'],
       [N, 'Gamze’nin yüzü bembeyaz oluyor. Kira meselesini kimseye anlatmadığını biliyorsun.']],
       next: 'c6b' },
@@ -200,6 +269,8 @@ export const bolum3 = {
       [N, 'Gamze uzun bir süre sana bakıyor, sonra defteri babasının önüne koyuyor. Hamdi Usta kırmızı soru işaretlerini tek tek okuyor. Hiçbir şey demeden fırına iniyor.', 'altin_soyle'],
       ['gamze', 'Bir saat sonra çıkar. Hep böyle yapar. Aşağıda hamura konuşur.', 'altin_soyle'],
       [N, 'Gamze başını sallıyor, defteri çekmeceye kilitliyor. “Bir yolunu bulursan söyle” diyor. “Benim aklım bitti.”', 'altin_sakla'],
+      [N, 'Dörtte okul formalı kız geri geliyor, elinde bir kâğıt: babaannesinin titrek el yazısı. “Ucu da güzelmiş. Allah razı olsun.” Gamze kâğıdı kasanın yanına yapıştırıyor.', 'kiz_ver'],
+      [N, 'Beşe doğru Gamze ayırdığın somunu kesekâğıdına sarıp eline tutuşturuyor. “Dikilitaş’a götüreceksin ya” diyor. “Söz verdin.”', 'kiz_soz'],
       [N, 'Akşama doğru kuyruk eriyor. Son ekmek beşte satılıyor. Gamze kapının camındaki kâğıdı indirip katlıyor, cebine koyuyor.']],
       next: 'c6d' },
 
@@ -209,14 +280,26 @@ export const bolum3 = {
       [N, 'Hamdi Usta son tepsiyi fırından çıkarıp tezgâha bırakıyor. Kişi başı bir ekmek; altı yüz kişi, altı yüz ekmek. Bir tane bile artmamış.', 'k3_kuyruk_kural'],
       ['gamze', 'Bugün iki aylık kirayı çıkardık. Ama yarın yine böyle olursa ben ölürüm.'],
       ['hamdi', 'Ölmezsin. Annen de ilk yıl böyle derdi.'],
+      [N, 'Hamdi Usta senin kollarına bakıyor, sonra kendi kollarına. “Yarın kolların ağrır” diyor. “Ağrıyınca hatırlarsın.”', 'c3_yogur'],
+      [N, 'Kerim Abi’nin faturası kira defterinin arasına sıkışmış: “Kablo ve sigorta, 1.800 TL.” Gamze yanına bir kırmızı soru işareti daha koyuyor.', 'c3_kerim'],
       [N, 'Gamze babasına bakıyor; annesinden en son ne zaman bahsettiklerini hatırlamaya çalışıyor gibi. Sonra sana dönüyor.'],
       ['gamze', 'Yarın da gelir misin? Saat dörtte.']],
       ipucu: 'Saat dört, muhasebecinin uyuduğu saat.',
       choices: [
-        { t: '“Gelirim. Alarmı üçe kurarım.”', to: 'c7', set: 'yarin_gel', guven: { gamze: +1 } },
-        { t: '“Yarın işe gitmem lazım. Ama akşam uğrarım.”', to: 'c7', set: 'yarin_aksam' }] },
+        { t: '“Gelirim. Alarmı üçe kurarım.”', to: 'c6e', set: 'yarin_gel', guven: { gamze: +1 } },
+        { t: '“Yarın işe gitmem lazım. Ama akşam uğrarım.”', to: 'c6e', set: 'yarin_aksam' }] },
+
+    c6e: { set: 'apartman', mood: 'gece', lines: [
+      [N, 'Apartmanın merdiveninde ikinci katın kapısı açılıyor. Şükran Teyze, elinde kareli defteri, seni bekliyormuş.'],
+      [N, '“Sabah kuyrukta yaşlılara yer tuttum” diyor. “Yer başı yirmi lira. Yedi kişi.” Defterin arasından yüz kırk lira çıkarıp avucuna sıkıştırıyor. “Bu da senin payın. Senin yüzünden geldiler.”']],
+      ipucu: 'Şükran Teyze bu parayı mahallede herkese anlatacak. Ne anlatacağı ne yaptığına bağlı.',
+      choices: [
+        { t: '“Teyze bu para fırının. Yarın Gamze’ye ver, kira kutusuna.”', to: 'c7', set: 'teyze_kira' },
+        { t: '“Al teyze, kendine bir şey al. Yer tutmak da iş.”', to: 'c7', set: 'teyze_al' }] },
 
     c7: { set: 'ev', mood: 'gece', son: true, on: ['anne'], lines: [
+      [N, 'Şükran Teyze parayı deftere geri koyup üstüne “Kira” yazıyor. “Yarın sabah ilk iş” diyor; kapısını kapatırken kime anlatacağını şimdiden sayıyor.', 'teyze_kira'],
+      [N, 'Şükran Teyze parayı göğsüne bastırıyor. “Yarın da tutarım” diyor. “Yer başı yirmi beş.” Kapısı kapanınca bir kat yukarıdan annenin iç çekişini duyuyorsun.', 'teyze_al'],
       [N, 'Eve girdiğinde Ucu salonun ortasında, sırtüstü yatıyor. Annen kanepede, bir eli köpeğin karnında, öbür elinde tebeşir.', 'k3_ucu_eve'],
       ['anne', 'Bir köpek getirdin ve bana sormadın. Neyse ki iyi dinliyor. “De” bağlacını iki dakikada anladı.', 'k3_ucu_eve'],
       [N, 'Eve girdiğinde annen kanepede, telefonunda Sarıyer bakımevinin sayfasına bakıyor. Bir fotoğrafta, bir kafesin köşesinde, sarı bir köpek kıvrılmış yatıyor.', 'k3_ucu_belediye'],

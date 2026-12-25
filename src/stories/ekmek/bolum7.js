@@ -87,14 +87,46 @@ export const bolum7 = {
           { t: 'Uzun hikâye.', y: 0, cevap: [['mujgan', 'anladım']] }] }],
         sonucMetni: { iyi: 'Müjgan Hanım “Teşekkürler” yazıyor. Sonra bir tane daha: “Gerçekten.”', orta: 'Müjgan Hanım çevrimdışı.', kotu: 'Müjgan Hanım cevap yazmıyor.' } },
       choices: [
-        { t: 'Müjgan Hanım’a kendi sesini hatırlattın.', to: 'h2b', sonuc: 'iyi', set: 'mujgan_dur', guven: { mujgan: +1 } },
-        { t: 'Müjgan Hanım’la yazıştın.', to: 'h2b', set: 'mujgan_kapat' }] },
+        { t: 'Müjgan Hanım’a kendi sesini hatırlattın.', to: 'h2a', sonuc: 'iyi', set: 'mujgan_dur', guven: { mujgan: +1 } },
+        { t: 'Müjgan Hanım’la yazıştın.', to: 'h2a', set: 'mujgan_kapat' }] },
+
+    h2a: { set: 'hastane', mood: 'safak', on: ['hamdi'], lines: [
+      [N, 'On bir buçukta yemek tepsisi geliyor: çorba, pilav, bir de naylona sarılı iki dilim ekmek. Paketin üstünde sarı bir başak.'],
+      [N, 'Hemşire tepsiyi bırakırken sana bakıyor. “Dün akşam izledim” diyor. “Kurgu değilmiş demek.”', '!k6_canli_kurgu'],
+      [N, 'Hemşire tepsiyi bırakırken sana bakıyor. “Kurguymuş demek” diyor. “Ben de ağlamıştım, boşuna.”', 'k6_canli_kurgu'],
+      ['hamdi', 'Bu ekmek değil. Bu ekmeğin fotokopisi. Kırk beş yıl ekmek yaptım, bir dilimini bile naylona sarmadım.'],
+      [N, 'Hamdi Usta tepsiyi itiyor. Hemşire “Aç karnına ilaç yok” deyip kollarını kavuşturuyor.']],
+      ipucu: 'Hamdi Usta inatçıdır. Ama inadını kıracak bir şey mutlaka vardır.',
+      choices: [
+        { t: 'Şükran Teyze’yi ara: “Fırından bir somun getirir misin? Çantana sakla.”', to: 'h2c', set: 'sukran_getir' },
+        { t: 'Bir dilim çıkar, ustaya uzat: “Usta, bir dilim. İlaç için.”', to: 'h2c', set: 'hamdi_ye' },
+        { t: 'Paketi çevir, içindekileri yüksek sesle oku.', to: 'h2c', set: 'paket_oku' }] },
+
+    h2c: { set: 'hastane', mood: 'safak', on: ['hamdi'], lines: [
+      [N, 'Şükran Teyze “Yirmi dakika” deyip telefonu kapatıyor. Hamdi Usta kollarını kavuşturup kapıya bakıyor.', 'sukran_getir'],
+      [N, 'Hamdi Usta dilimi alıp ısırıyor, çiğniyor, uzun süre çiğniyor. “Bunu Saniye’ye söylemeyiz” diyor ve ilacını içiyor.', 'hamdi_ye'],
+      [N, 'Sen okudukça Hamdi Usta’nın kaşları kalkıyor. “Emülgatör” deyince gülmeye başlıyor, öksürüyor, hemşire koşup geliyor. Sonunda pilavı ekmeksiz yiyor.', 'paket_oku'],
+      ['hamdi', 'Un, su, tuz, maya. Dört kelime. Bunlar bir sayfa yazmış.', 'paket_oku'],
+      [N, 'Yan yatakta kolu alçılı yaşlı bir kadın, telefonunu tek eliyle tutmuş, ekrana bakıyor. Üç gündür burada; kimse gelmemiş.'],
+      [N, '“Oğlum Almanya’da” diyor sana, sormadan. “Mesaj yazamıyorum, parmağım alçıda. Sesimi kaydetsem gönderir misin? O seni tanır. Herkes tanıyor.”']],
+      ipucu: 'Üç gündür kimse gelmemiş. Bir mesaj yetebilir.',
+      choices: [
+        { t: 'Telefonu al, kaydı başlat. Sonuna kendin ekle: “Annen iyi. Ama ara.”', to: 'h2d', set: 'teyze_ekle' },
+        { t: 'Telefonu al, yalnızca onun sesini kaydet, gönder.', to: 'h2d', set: 'teyze_ses' }] },
+
+    h2d: { set: 'hastane', mood: 'safak', on: ['hamdi'], lines: [
+      [N, 'Kaydı gönderiyorsun. Teyze telefonu göğsüne koyup gözlerini kapatıyor. Hamdi Usta perdenin arkasından “Arar” diyor. “Oğullar geç arar ama arar.”'],
+      [N, 'On dakika sonra teyzenin telefonu çalıyor. Ekranda bir yüz: “Anne? O kim? Ekmekçi mi?” Teyze ağlamaya başlıyor, gülerek.', 'teyze_ekle'],
+      [N, 'Telefon çalmıyor. Teyze ekrana her iki dakikada bir bakıyor; iki tik mavi, cevap yok.', 'teyze_ses']],
+      next: 'h2b' },
 
     h2b: { set: 'hastane', mood: 'safak', on: ['necdet', 'hamdi'], lines: [
       [N, 'Öğleye doğru koridorda tanıdık bir ses duyuyorsun: “Hamdi Usta hangi odada?” Necdet Bey, kolunun altında paketli bir yastıkla, hemşireye soruyor.'],
       ['necdet', 'Programda adımızı andın, çocuğum. Bir yastık getirdim ustaya. Uykum’un en iyisi.', 'program_uykum'],
       ['necdet', 'Programı izledim. Adımızı anmadın, iyi ki anmadın. Reklam gibi olurdu. Bir yastık getirdim ustaya.', 'program_reklamsiz'],
+      [N, 'Necdet Bey’in arkasından Şükran Teyze giriyor; el çantasından buhar çıkıyor. Hemşire görmesin diye somunu yastığın altına sokuyor. Hamdi Usta somunun ucunu koparıp çiğniyor ve gözlerini kapatıyor.', 'sukran_getir'],
       [N, 'Hamdi Usta yastığı alıp başının altına koyuyor, sonra Necdet Bey’e bakıyor. İki yaşlı adam birbirini ilk kez görüyor.'],
+      [N, 'Necdet Bey tepsideki başaklı paketi görüyor. “Bizim yemekhanenin ekmeği” diyor. “Nazmiye Abla bile yemiyor bunu.”', 'hamdi_ye'],
       ['hamdi', 'Sen de mi uyuyamıyorsun?'],
       ['necdet', 'Otuz yıldır. Siz?'],
       ['hamdi', 'Ben dörtte kalkarım. Uyku sorun değil. Uyanmak sorun.']],
@@ -104,6 +136,8 @@ export const bolum7 = {
         { t: 'İkisini yalnız bırak, sessizce çık.', to: 'h3', set: 'necdet_birak' }] },
 
     h3: { set: 'vapur_guverte', mood: 'safak', lines: [
+      [N, 'Çıkarken yan yataktaki teyze sana el sallıyor; telefonu hâlâ kulağında, oğluna hemşirenin adını, yemeğin tadını, her şeyi anlatıyor.', 'teyze_ekle'],
+      [N, 'Çıkarken yan yataktaki teyze telefonuna bakıyor. Gelen kutusu boş.', 'teyze_ses'],
       [N, 'Necdet Bey sandalyeyi yatağın yanına çekip “Dörtte mi?” diye soruyor. “Ben o saatte zaten uyanığım.” Hamdi Usta ilk kez gülüyor.', 'necdet_firin'],
       [N, 'Kapıyı arkandan çekerken iki adamın sesi geliyor: biri un fiyatlarını, öbürü yay fiyatlarını anlatıyor.', 'necdet_birak'],
       [N, 'Öğle vakti Kadraj Dışı hesabından bir mesaj geliyor: “Moda, iskelenin yanındaki çay ocağı. Saat üç. Yalnız gel lütfen.”'],
@@ -120,6 +154,19 @@ export const bolum7 = {
       ['berk', 'Programı izledim. Annem de izledi.', 'k6_canli_dogru'],
       ['berk', 'Programı izledim. “Kurgu” dediniz. Benim çektiğim şeye kurgu dediniz.', 'k6_canli_kurgu'],
       ['berk', 'Programı izledim. Doruk abi konuştu. Benim adımı söylemedi. Söyleyebilirdi.', 'k6_canli_doruk'],
+      [N, 'Yan taburede gri takımlı bir adam oturuyor, önünde dokunulmamış bir çay. Telefonu masada, ekranı aşağı dönük.'],
+      [N, 'Berk sesini alçaltıyor: “O adam vapurdan beri arkanızda. Ben iskelede gördüm.”']],
+      ipucu: 'Berk birazdan bir şey anlatacak. Kimin duyacağı sana bağlı.',
+      choices: [
+        { t: 'Berk’e işaret et; denizin kenarındaki masaya geçin.', to: 'h3m', set: 'masa_tasi' },
+        { t: 'Adama dön: “Bir şey mi lazım?”', to: 'h3m', set: 'adam_sor' },
+        { t: 'Fark etmemiş gibi yap.', to: 'h3m', set: 'adam_bos' }] },
+
+    h3m: { set: 'kafe', on: ['berk'], lines: [
+      [N, 'Semaverin yanındaki masaya geçiyorsunuz; dalgaların sesi her şeyi bastırıyor. Adam bir süre oturuyor, sonra kalkıp gidiyor.', 'masa_tasi'],
+      [N, 'Berk denize bakıp “Burada kimse duymaz” diyor. Bir an susuyor. “Keşke ben de duymasam.”', 'masa_tasi'],
+      [N, 'Adam gülümseyip kalkıyor. “Manzara için gelmiştim” diyor. Giderken masaya bir çakmak düşüyor; üstünde sarı bir başak. Berk çakmağı alıp cebine koyuyor.', 'adam_sor'],
+      [N, 'Adam yerinden kıpırdamıyor. Berk konuşmaya başlayınca telefonunu çeviriyor, ekranına kısa bir şey yazıyor.', 'adam_bos'],
       [N, 'Berk telefonunu masaya koyuyor. Ekranda yirmi bir dakikalık bir video dosyası var.']],
       next: 'h3b' },
 
@@ -145,6 +192,8 @@ export const bolum7 = {
       ['berk', 'Yirmi bin dedi. Bütün haklar. Beşini verdi. Kalanı “başvuru kabul edilince”.'],
       ['berk', 'Annem Bağcılar’da tek başına. Kira on iki bin. Ben dört yıldır Doruk abinin arkasında kamera tutuyorum, adım hiçbir yerde yazmıyor.'],
       [N, 'Berk bileğindeki ipi parmağına doluyor. Bunu ilk Kuzguncuk’ta da yapmıştı.', 'k4_berk_ifsa'],
+      [N, 'Berk cebinden başaklı çakmağı çıkarıp masaya bırakıyor. “Tuna’nın masasında bunlardan bir kutu var” diyor. “Gelen herkese dağıtıyor. Bana da verdi, o gece.”', 'adam_sor'],
+      [N, 'Berk göz ucuyla yan taburedeki adama bakıp sesini iyice alçaltıyor. Adamın parmakları ekranda durmadan yazıyor.', 'adam_bos'],
       ['berk', 'Tuna’yla yazışmalarım da duruyor. “Hesabı biz açarız, sen karışma” demiş. İsterseniz verebilirim.'],
       [N, 'Masanın üstünde iki telefon duruyor: seninki ve Berk’inki. Sen ne yaparsan yap, bu kayıt artık sende.']],
       ipucu: 'Berk sana bir kayıt verdi. Karşılığında ne alacağını sen belirleyeceksin.',
@@ -175,7 +224,22 @@ export const bolum7 = {
     h4d: { set: 'iskele', on: ['doruk'], lines: [
       [N, 'Doruk uzun bir süre bir şey demiyor. Hattın öbür ucunda bir kapı kapanıyor. “Yirmi bin” diyor sonunda. “Benim kanalım yirmi bin bile etmiyor.”', 'doruk_bilir'],
       [N, 'Doruk “Peki” diyor. “Bekleyeceğim.” Sesi bir şeyi tahmin ettiğini söylüyor.', 'doruk_berk_anlatsin'],
-      [N, 'Telefonu kapatınca annenin mesajını görüyorsun: “Bakımevinden aradılar. Ucu’yla ilgili bir şey. Bugün gitmen gerekiyor.”']],
+      [N, 'Telefonu kapatınca annenin mesajını görüyorsun: “Bakımevinden aradılar. Ucu’yla ilgili bir şey. Bugün gitmen gerekiyor.”'],
+      [N, 'Hemen ardından Gamze yazıyor: “Ben hastaneden çıkamıyorum. Fırın sabahtan beri kapalı. Akşam ekmeği kimse çıkarmazsa mahalle ekmeksiz kalır. Biri tezgâhta dursa?”']],
+      ipucu: 'Sarıyer bir saat uzakta. Fırının tezgâhına birini göndermen lazım.',
+      choices: [
+        { t: 'Doruk’a yaz: “Tezgâha geçebilir misin? Bir akşamlık.”', to: 'h4e', set: 'firin_doruk' },
+        { t: 'Şükran Teyze’yi ara: “Teyze, fırının anahtarı Gamze’de. Bir akşam idare eder misin?”', to: 'h4e', set: 'firin_sukran' },
+        { t: 'Gamze’ye yaz: “Bugün kapalı kalsın. Mahalle anlar.”', to: 'h4e', set: 'firin_kapali' }] },
+
+    h4e: { set: 'iskele', lines: [
+      [N, 'Doruk’un cevabı bir dakikada geliyor: “Ben hamurdan anlamam ama kasadan anlarım. Gidiyorum.”', 'firin_doruk'],
+      [N, 'Şükran Teyze telefonu açar açmaz “Defterim yanımda” diyor. “Kırk yıldır kimin hangi ekmeği aldığını biliyorum, yanlış veremem.”', 'firin_sukran'],
+      [N, 'Gamze bir süre yazıyor, siliyor, yazıyor. Sonunda tek satır: “Tamam.”', 'firin_kapali'],
+      [N, 'Doruk bir mesaj daha atıyor: “Hamdi Usta’nın önlüğü bana kısa geliyor. Fotoğraf atmıyorum, sorma.”', 'firin_doruk'],
+      [N, 'Telefonun arkasından Şevket Amca’nın sesi geliyor: “Ben de gelirim Şükran, kasaya ben bakarım! Gözlüğümü bul yeter.”', 'firin_sukran'],
+      [N, 'Birkaç dakika sonra Gamze’nin profil fotoğrafı değişiyor: fırının kepengi, üstünde bir kat un.', 'firin_kapali'],
+      [N, 'Vapur Kadıköy’den Beşiktaş’a dönerken Sarıyer otobüsünün saatine bakıyorsun. Bir saat on dakika.']],
       next: 'h5' },
 
     h5: { set: 'sariyer_barinak', mood: 'gergin', on: ['anne', 'tuna'], lines: [
@@ -183,6 +247,7 @@ export const bolum7 = {
       [N, 'Geçici bakım süresi doldu. Görevli bir form uzatıyor: “Ya kalıcı sahiplenirsiniz, ya da yeniden sokağa, mahalle köpeği olarak kaydedilir.”', 'k3_ucu_eve'],
       [N, 'Sarıyer’deki bakımevi bir yokuşun tepesinde, çam ağaçlarının arasında. Kapıda annen bekliyor. İçeriden yüz köpeğin havlaması geliyor.', 'k3_ucu_belediye'],
       [N, 'Görevli seni Ucu’nun kafesine götürüyor. Ucu seni görünce telin arasından burnunu uzatıyor; kuyruğu durmadan sallanıyor.', 'k3_ucu_belediye'],
+      [N, 'Görevli yanına eğiliyor: “Bir saat önce aradılar. Moda’dan çıktığınızı, buraya geleceğinizi söylediler.”', 'adam_bos'],
       [N, 'Görevlinin yanında yaka kartında “UCU Premium” yazan biri duruyor; elinde bir kutu somonlu mama. Tuna’nın şirketinin sponsor olduğu yeni bir mama markası.'],
       [N, '“Köpeği reklam yüzü olarak almak istiyoruz” diyor adam. “Özel bakım, özel ev. Şirketimiz bütün masrafları üstlenir. Kâğıtlar hazır.”'],
       ['anne', 'Köpeğe soralım. O seçsin.']],
@@ -198,6 +263,7 @@ export const bolum7 = {
 
     h5b: { set: 'sariyer_barinak', mood: 'gergin', on: ['anne'], lines: [
       [N, 'Adam kâğıtları alıyor, yüzü kızarıyor. “Ben sadece mamacıyım” diyor. Yine de kutunun kapağını açıyor.', 'mama_ret'],
+      [N, 'Annen Ucu’nun tasmasını çözerken eğilip kulağına bir şey söylüyor. Ucu kulaklarını dikiyor; annen “Ders bu” diyor, “kokuya kanma.”', 'mama_secsin'],
       [N, 'Görevli Ucu’yu serbest bırakıyor. Adam bir adım öne çıkıp somonlu mamanın kapağını açıyor. Koku avluya yayılıyor.'],
       [N, 'Cebinde, sabah fırından aldığın ekmeğin ucu duruyor. Çıkarıp avucunda tutuyorsun.'],
       [N, 'Ucu bir somona bakıyor, bir sana. Burnu havada, bir an kararsız. Sonra yavaşça yürüyor.'],
@@ -211,15 +277,32 @@ export const bolum7 = {
       ['anne', 'Bak, evde yer var. Ama o çarşının köpeği. Bilemiyorum. Sen bilirsin.']],
       ipucu: 'Bir köpeğin adını Şükran Teyze koydu. Sahibini kimin koyacağı sana kaldı.',
       choices: [
-        { t: 'Kalıcı sahiplenme formunu imzala.', to: 'h6b', set: 'k7_ucu_sahiplen', guven: { anne: +1 }, adim: 'e7_kadraj.ucu',
+        { t: 'Kalıcı sahiplenme formunu imzala.', to: 'h6c', set: 'k7_ucu_sahiplen', guven: { anne: +1 }, adim: 'e7_kadraj.ucu',
           buyuk: 'Ucu’yu sahiplendin. Artık o senin, sen de onun.' },
-        { t: 'Mahalle köpeği formunu imzala. “Çarşının köpeği o.”', to: 'h6b', set: 'k7_ucu_mahalle', guven: { hamdi: +1, gamze: +1 }, adim: 'e7_kadraj.ucu',
+        { t: 'Mahalle köpeği formunu imzala. “Çarşının köpeği o.”', to: 'h6c', set: 'k7_ucu_mahalle', guven: { hamdi: +1, gamze: +1 }, adim: 'e7_kadraj.ucu',
           buyuk: 'Ucu’yu çarşıya, fırının önüne geri verdin. Bütün mahallenin köpeği.' }] },
 
-    h6b: { set: 'sokak', mood: 'gece', son: true, on: ['anne'], lines: [
+    h6c: { set: 'sariyer_barinak', mood: 'gergin', on: ['anne'], lines: [
       [N, 'Formu imzalıyorsun. Görevli Ucu’nun tasmasına yeni bir künye takıyor: arkasında senin telefon numaran. Annen künyeyi çevirip numaranın doğru yazılıp yazılmadığını kontrol ediyor.', 'k7_ucu_sahiplen'],
       [N, 'Formu imzalıyorsun. Görevli künyeye “Hamdi Fırını, Beşiktaş Çarşı” yazıyor. Ucu kâğıdı koklayıp onaylıyor gibi hapşırıyor.', 'k7_ucu_mahalle'],
+      [N, 'Çıkarken görevli seni son kafesin önünde durduruyor. İçeride yaşlı, kır bir köpek yatıyor; bir kulağı yarım.'],
+      [N, '“Adı Bayat” diyor görevli. “Dört yıldır burada, kimse istemiyor. Sizin bir paylaşımınız olsa…”'],
+      ['anne', 'Bayat ne biçim ad. Şükran Abla duysa kızar.']],
+      ipucu: 'Yüzün bir hafta daha para ediyor. Kime harcayacağın sana kalmış.',
+      choices: [
+        { t: 'Fotoğrafını çek, hesabından paylaş: “Bu da Bayat. Ekmeğin en iyisi bayatıdır.”', to: 'h6b', set: 'bayat_paylas' },
+        { t: '“Benim yüzümle değil, kendi hikâyesiyle sahiplenilsin.” Görevliye ilan yazmasında yardım et.', to: 'h6b', set: 'bayat_ilan' },
+        { t: '“Bugün olmaz. Ucu yeter.”', to: 'h6b', set: 'bayat_yok' }] },
+
+    h6b: { set: 'sokak', mood: 'gece', son: true, on: ['anne'], lines: [
+      [N, 'Beşiktaş’a varmadan telefonun titriyor. Bayat’ın fotoğrafı yarım milyon kez görülmüş. Görevli yazıyor: “Kırk iki başvuru. Biri Necdet Bey diye birinden. ‘Benim de uykum yok, ona da yer var’ yazmış.”', 'bayat_paylas'],
+      [N, 'Akşam görevli ilanın ekran görüntüsünü gönderiyor; altında üç başvuru. “Az ama hepsi gerçek” yazmış.', 'bayat_ilan'],
+      [N, 'Arabanın arka camından bakımevinin kapısı uzaklaşıyor. Son kafes kapının en yakınında; Bayat başını kaldırmıyor.', 'bayat_yok'],
+      [N, 'Çarşıda fırının ışığı yanıyor. Tezgâhta Doruk, Pamuk’u un çuvalına dayamış, her müşteriye “Neden buradasınız?” diye soruyor. Kuyruk gülüyor; kasa tutuyor.', 'firin_doruk'],
+      [N, 'Fırının camında Şükran Teyze’nin el yazısı: “Kişi başı bir. Usta hastanede, dua edin.” Tezgâhta teyze, kareli defterine kimin ne aldığını yazıyor.', 'firin_sukran'],
+      [N, 'Fırının kepengi inik. Önünde üç kişi bekliyor; biri kepenge “Geçmiş olsun usta” yazan bir kâğıt yapıştırmış, öbürü altına imza atıyor.', 'firin_kapali'],
       [N, 'Beşiktaş’a döndüğünüzde çarşının girişinde kocaman, yeni asılmış bir afiş var. Sarı zemin üstünde lacivert harfler: “UCUNU DA YEDİM FESTİVALİ · Beşiktaş Meydanı · Pazar · Altın Başak sunar.”'],
+      [N, 'Annen afişin önünde durup gözlüğünü takıyor. “Festival” diyor. “Bir cümleye festival yapıyorlar. Ben otuz yıl Yunus Emre okuttum, ona yapmadılar.”'],
       [N, 'Afişin köşesinde, küçük harflerle bir satır: “Sürpriz konuk: Hamdi Usta’nın tarifiyle yeni ekmeğimiz.”'],
       [N, 'Telefonun titriyor. Tuna: “Pazartesi ön protokolü imzalıyoruz. Fırının adı ya bizim olur ya kimsenin. Size son bir teklifim var.”']],
       gelecek: 'Pazartesi sabah dörtte fırının kapısını açacaksın, Necdet Bey bir sır verecek ve Tuna sana un çuvallarının üstünde uyuyan bir adamın fotoğrafını isteyecek.' }

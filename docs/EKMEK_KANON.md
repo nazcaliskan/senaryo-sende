@@ -132,3 +132,31 @@ Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayra
   sorarlarsa sor, ucunu söyle” → g6_gamze_izler (Hamdi Usta ağladı) / g6_gamze_kus (f6’da). f2c -> g6ara: kulisin yan odası; çuha masada yayın akışı
   “Soru: Video kurgu mu? Cevap: Tuna’dan”, Tuna’nın ceketinde imzasız sözleşme → g6_akis / g6_akis_yok (f4b’de). f3c -> g6makyaj: Doruk’un parlayan
   burnu, Tuna “Planlı sürpriz”.
+
+## Genişletme (25 Aralık 2026, 3-9. bölüm ~2.200 kelimeye)
+Karar omurgası, sonlar ve koşulları değişmedi. Yeni sahnelerin bayrakları yalnızca kendi bölümünde okunur (sonraki bölüme taşınmaz);
+8-9. bölüm eklerinde güven değişikliği yok. Yeni konuşan karakter yok; yan karakterler anlatıcı satırında konuşur.
+- 3: c1d Tülay kuyrukta (k1_bahane_* okur; tulay_dogru / _sus / _ekmek → c4b’de Müjgan’ın cümlesi); c3c hamur makinesi sigorta attı
+  (c3_yogur / c3_kerim → c6d’de kollar ya da Kerim Abi’nin faturası); c4k sınavlı kız ve yatalak babaanne (kiz_ver / kiz_soz → c4b, c6c);
+  c6 lazer metreli başaklı adam (olcu_sor / _foto / _bos → c6t’de Leyla Hanım’ın aynı dosyası, vitrin ölçüleri); c6e Şükran Teyze yer
+  tutma parası (teyze_kira / teyze_al → c7).
+- 4: d3s Sarıyer’de Viral Medya stajyeri (adı verilmez; 5. bölümde İrem olduğu anlaşılır; stajyer_sil / _birak / _kahve → d9’da sahte hesap);
+  d3m minibüs şoförünün kızı Elif’in doğum günü videosu (elif_sen / elif_baba → d5’te Doruk); d5 ev sahibi Nebahat Hanım, Doruk’un iki
+  aylık kirası (kira_kefil / _simit / _sus → 250 bin sorusu); d8b Kuzguncuk bakkalı k3_kuyruk_* fikrini kopyalamış (bakkal_hamdi / _gec → d9).
+- 5: e1 kargocu, kırk UDY kutusu ve Gamze’ye hediye paketi (kargo_bak / _kapat → e5b’de Tuna’nın “Kira için bir yol var” kartı);
+  e2c plaza ziyaretçi defteri, Leyla H. bu sabah 09.40 (defter_oku / _imza → e3b “yarın” yalanı); e4q marka ofisinde Halit Amca’nın
+  lokmacı tabelası (halit_yardim / _gec → e5’te “dükkânın adına yap”, e8); e6c Hamdi Usta bayramlık ceketle Levent’e (hamdi_dur / _git → e9);
+  e7 canlı derste “da ayrı mı?” (ders_sen / ders_anne → e7b, e9).
+- 6: f2k köprü trafiği, pizza motokuryesi (kurye_bin / _yok → f3); f3 yapımcı itiraz belgesini yayına ister (itiraz_goster / _sakla → f6b);
+  f5w ısındırıcının ekmek sepeti (ekmek_at / _elden / _geri → f6, f8’de Gamze: Hamdi Usta’nın düşüşü); f7b sahne kapısında Berk
+  (berk_kos / _birak → f7); f7c son vapurdaki çaycı, Doruk’un babası Necmi (cayci_sen / cayci_doruk → f8, f8b).
+- 7: h2a hastanenin “fotokopi” ekmeği (sukran_getir / hamdi_ye / paket_oku → h2b); h2c yan yataktaki alçılı teyze ve Almanya’daki oğlu
+  (teyze_ekle / teyze_ses → h3); h3c Moda’da gri takımlı dinleyici (masa_tasi / adam_sor / adam_bos → h3m, h4, h5); h4d fırının tezgâhı
+  boş (firin_doruk / _sukran / _kapali → h6b); h6c bakımevinde yaşlı köpek Bayat (bayat_paylas / _ilan / _yok → h6b).
+- 8: i2k ilk somun: Dikilitaş’ın kızı mı halka ışıklı yayıncı mı (ilk_kiz / ilk_yayinci → i3); i3t Kabataş turnikesi ve imzalı okul
+  defteri (kart_cocuk / kart_dolum → i4, i7); i4 Nazmiye Abla ve Altın Başak Catering (nazmiye_soyle / _soz / _sus → i4n, i4b, i4c, i7);
+  i4d kırk çuval “hediye” un ve tutanağın arka sayfası (un_oku / un_imza / un_ret → i5, i6p); i5c Doruk fırında, k6_gece_* gerginliği
+  (doruk_tepsi / doruk_disari → i5d, i7); i6a bodrumun yer hizasındaki penceresinde bir ışık (pencere_kapat / _bak / _kal → i6p).
+- 9: j2p Şükran Teyze’nin pijama çağrısı (pijama_cagri / _yok → j3, j7); j3 köpük somun kostümlü öğrenci Volkan (kostum_yardim / _giy / _gec
+  → j3b, j4, j5k, j6, j6b); j3k kayıp kız (cocuk_omuz / cocuk_anons → j6, j6b); j3m İrem’in “Gün on dört” kurgusu (irem_sil / _doruk / _birak
+  → j5k, j6, j7b); j7u imzasız yolda fırında gece yarısı ekmeğin ucu (uc_gamze / uc_hamdi / uc_kopek / uc_sen → j7v).

@@ -111,7 +111,23 @@ export const bolum4 = {
       [N, 'Müjgan Hanım telefonu uzatıyor. Necdet Bey ihtarı okuyor, sonra sayfayı açıyor, eskizini buluyor. Uzun bir süre bakıyor.', 'k4_mujgan_soyle'],
       ['necdet', 'Ayakkabılarımı doğru çizmişsiniz. Sol bağcık hep çözük.', 'k4_mujgan_soyle'],
       [N, 'Necdet Bey telefonu geri veriyor ve başka bir şey söylemeden kahvesini alıyor. Müjgan Hanım’ın kovulup kovulmadığını kimse bilmiyor; o da bilmiyor.', 'k4_mujgan_soyle'],
-      [N, 'Öğleden sonra reklam bitiyor. Dönüş minibüsünde telefonun titriyor. Gamze arıyor.']],
+      [N, 'Öğleden sonra reklam bitiyor. Ekip yatağı kamyonete yüklerken kamyonetin arkasında bir genç kız telefonla çekim yapıyor: devrik yatağı, kumdaki pijamayı, seni.']],
+      next: 'd3s' },
+
+    d3s: { set: 'sariyer_sahil', lines: [
+      [N, 'Kızın yaka kartında “Viral Medya” yazıyor. Seni görünce telefonu indiriyor. “Kamera arkası” diyor. “Resmi hesap için. Tuna Bey istedi.”'],
+      [N, 'Yönetmen kıza kimin çağırdığını soruyor; kimse cevap vermiyor. Kız telefonu iki eliyle göğsüne bastırmış, bekliyor.']],
+      ipucu: 'Bu kız yalnızca stajyer. Ama Tuna’nın bilgisayarına giden her şey onun telefonundan geçiyor.',
+      choices: [
+        { t: '“Sil onu. Burası benim değil ama yüz benim.”', to: 'd3t', set: 'stajyer_sil' },
+        { t: '“Çek. Ama kimin için çektiğini bil.”', to: 'd3t', set: 'stajyer_birak' },
+        { t: 'Ona kahve kuyruğundan bir kahve getir: “Kaç para veriyorlar sana?”', to: 'd3t', set: 'stajyer_kahve' }] },
+
+    d3t: { set: 'sariyer_sahil', lines: [
+      [N, 'Kız videoyu siliyor, sonra son silinenlerden de. “Beni kovarlar” diyor, ama siliyor.', 'stajyer_sil'],
+      [N, 'Kız bir an duruyor, sonra çekmeye devam ediyor. Kadrajın ortasında sen varsın, ağzın hâlâ ekmekle dolu.', 'stajyer_birak'],
+      [N, 'Kız kahveyi iki eliyle tutuyor. “Hiç” diyor. “Staj. Sertifika verecekler.” Telefonunu cebine koyup kahvesini üflüyor.', 'stajyer_kahve'],
+      [N, 'Dönüş minibüsünde telefonun titriyor. Gamze arıyor.']],
       next: 'd3d' },
 
     d3d: { set: 'sokak', on: ['gamze'], lines: [
@@ -127,6 +143,21 @@ export const bolum4 = {
       ['gamze', 'Gel. Ama Kuzguncuk’a gidiyormuşsun, Doruk söyledi. Sonra gel o zaman.', 'gamze_aksam'],
       ['gamze', 'Bilmiyorum. Babama sor, o da bilmiyor. Defterde yazıyor, bak istersen.', 'gamze_kira_sor'],
       [N, 'Telefonu kapatınca Doruk’un mesajını görüyorsun: “Bu akşam Kuzguncuk’a gel. Ham dosyaları beraber açalım. Bir şey buldum galiba.”']],
+      next: 'd3m' },
+
+    d3m: { set: 'sokak', lines: [
+      [N, 'Minibüs şoförü dikiz aynasından sana bakıp duruyor. Zekeriyaköy ışıklarında sonunda dönüyor: “Sen o musun? Ucunu da yiyen?”'],
+      [N, '“Kızım Elif yarın on yaşına giriyor” diyor. “Bir video çeksen, doğum günü için. Benim yüzümü tanımaz, seninkini tanır.”'],
+      [N, 'Telefonunu şimdiden uzatmış, kamera açık. Arkadaki iki teyze de dönüp bakıyor.']],
+      ipucu: 'Bir çocuğun doğum günü. Kimin yüzünü hatırlayacağı sana kaldı.',
+      choices: [
+        { t: 'Telefonu al: “Elif, iyi ki doğdun. Pastanın ucunu da ye.”', to: 'd3n', set: 'elif_sen' },
+        { t: '“Abi, sen çek. Senin yüzünü tanısın.”', to: 'd3n', set: 'elif_baba' }] },
+
+    d3n: { set: 'sokak', lines: [
+      [N, 'Şoför videoyu kırmızı ışıkta üç kez izliyor. Yeşil yanıyor, bir kez daha izliyor. Arkadan korna çalıyorlar.', 'elif_sen'],
+      [N, 'Şoför bir an susuyor, sonra telefonu kendine çevirip kıpkırmızı bir yüzle “İyi ki doğdun kızım” diyor. Kayıt dört saniye sürüyor. Arkadaki teyzeler alkışlıyor.', 'elif_baba'],
+      [N, 'Beşiktaş’a kadar şoför radyoyu açmıyor, yalnızca ara ara aynadan sana bakıp gülümsüyor.']],
       next: 'd4' },
 
     d4: { set: 'sokak', on: ['anne'], lines: [
@@ -144,11 +175,30 @@ export const bolum4 = {
       [N, 'Annen “Peki” diyor. “Ben de kütüphaneye giderim. Orada her şey yazılıdır.”', 'anne_arastir'],
       [N, 'Annen bir süre susuyor. “Hallet o zaman” diyor. Kapanırken bir kelimeyi yanlış vurguladığını fark ediyorsun; annen hiç yanlış vurgulamaz.', 'anne_karisma'],
       [N, 'Kuzguncuk akşamüstü sessiz. Doruk’un oturduğu ahşap ev yokuşun sonunda; çatı katına dik, gıcırdayan bir merdivenden çıkılıyor.'],
-      [N, 'Doruk kapıda seni bekliyor. Her basamak ayrı bir ses çıkarıyor; Doruk hangisine basacağını bilerek çıkıyor.'],
+      [N, 'Doruk bahçe kapısında seni bekliyor. Yanında ev sahibi Nebahat Hanım, elinde hortum, sardunyaları suluyor; ikinizi görünce hortumu yere bırakıyor, su ayakkabılarınıza doğru akıyor.'],
+      [N, '“İki ay oldu Doruk” diyor. “Ben de emekliyim evladım. Bu ay da olmazsa yeğenim taşınacak.”'],
+      ['doruk', 'Bu hafta, Nebahat Teyze. Söz.'],
+      [N, 'Nebahat Hanım gözlüğünün üstünden sana bakıyor. “Sen o televizyondaki misin? Onun arkadaşı?”']],
+      ipucu: 'Doruk’un kirası birazdan konuşacağı paranın tam ortasında duruyor.',
+      choices: [
+        { t: '“Arkadaşıyım teyze. Bu ay olmazsa kefili benim.”', to: 'd5k', set: 'kira_kefil' },
+        { t: 'Çantadaki simidi uzat: “Sarıyer’den, hâlâ sıcak.”', to: 'd5k', set: 'kira_simit' },
+        { t: 'Bir şey deme. Doruk’un işi.', to: 'd5k', set: 'kira_sus' }] },
+
+    d5k: { set: 'kuzguncuk', mood: 'gece', on: ['doruk'], lines: [
+      [N, 'Nebahat Hanım bir sana, bir Doruk’a bakıyor. “Kefil ha” diyor. “Yazdım.” Gerçekten de cebinden bir kalem çıkarıp hortumun yanındaki deftere bir şey yazıyor.', 'kira_kefil'],
+      [N, 'Nebahat Hanım simidi alıp kokluyor. “Sarıyer simidi” diyor. “Rahmetli beyim her pazar alırdı.” Hortumu açıp sardunyalara dönüyor; kiradan bir daha bahsetmiyor.', 'kira_simit'],
+      [N, 'Nebahat Hanım hortumu yeniden açıyor. Doruk başını öne eğip kapıdan geçiyor; arkasından su sesi geliyor.', 'kira_sus'],
+      [N, 'Doruk önden çıkıyor. Her basamak ayrı bir ses çıkarıyor; Doruk hangisine basacağını bilerek çıkıyor.'],
       ['doruk', 'Babam “her basamak bir nota” derdi. Ben hâlâ ezberleyemedim, iki yıldır burada oturuyorum.'],
       [N, 'Merdivenin yarısında duruyor. Yüzü bir an ciddileşiyor.'],
       ['doruk', 'Tuna bana yazdı. Kanalı satın almak istiyor. İki yüz elli bin. “Sokak Ne Diyor?” artık Viral Medya’nın olacakmış.'],
-      ['doruk', 'Babamın mikrofonuyla başladım bu işe. Ama iki yüz elli bin, abi. Kiramın dört yılı.']],
+      ['doruk', 'Babamın mikrofonuyla başladım bu işe. Ama iki yüz elli bin, abi. Kiramın dört yılı.'],
+      ['doruk', 'Bir de sen kefil oldun. Satmazsam sana borçlanacağım.', 'kira_kefil'],
+      [N, 'Aşağıdan Nebahat Hanım’ın sesi geliyor: “Doruk! Simit için teşekkür et arkadaşına!”', 'kira_simit'],
+      [N, 'Merdivenin duvarındaki panoda kira makbuzları asılı. Son iki ayın yeri boş.', 'kira_sus'],
+      ['doruk', 'Bu arada bir minibüsçünün videosu dönüyor. Sen, “Pastanın ucunu da ye.” Yarım saatte iki yüz bin.', 'elif_sen'],
+      ['doruk', 'Bir minibüsçünün videosu dönüyor: kızına “İyi ki doğdun” diyor, arkada sen alkışlıyorsun. Yorumlarda herkes babasını arıyor.', 'elif_baba']],
       ipucu: 'Doruk karar vermedi. Sana soruyor çünkü kendine soramıyor.',
       choices: [
         { t: '“Satma. Pamuk satılmaz.”', to: 'd6', set: 'doruk_satma', guven: { doruk: +1 } },
@@ -203,10 +253,26 @@ export const bolum4 = {
       [N, 'Kapıyı çarpıp gidiyor. Merdivenin bütün notaları birbirine karışıyor.', 'k4_berk_ifsa'],
       [N, 'Doruk uzun bir süre kapıya bakıyor. Sonra bilgisayarı kapatıyor.'],
       ['doruk', 'Dört yıldır benimle. Annesi Bağcılar’da, tek başına. İlk kamerasını ben aldım ona.']],
-      next: 'd9' },
+      next: 'd8b' },
+
+    d8b: { set: 'kuzguncuk', mood: 'gece', on: ['doruk'], lines: [
+      [N, 'Yokuşun başındaki bakkal hâlâ açık. Camında çerçeveli bir kesekâğıdı asılı: senin imzan. Altında “Orijinal. Satılık değildir.” yazıyor.', 'k3_kuyruk_imza'],
+      [N, 'Yokuşun başındaki bakkalın camında bir karton var: “Ekmek ucu 20 TL. Beşiktaş’ta 15, burada taze.”', 'k3_kuyruk_uc'],
+      [N, 'Yokuşun başındaki bakkalın camında bir karton var: “Kişi başı bir ekmek.” Rafta iki ekmek kalmış, kimse ikinciye uzanmıyor.', 'k3_kuyruk_kural'],
+      [N, 'Bakkal kapıdan sesleniyor: “Sizin fırının usulü! Millet bayılıyor. Ekmeği de Merter’deki fabrikadan alıyorum ama kimse sormuyor.”'],
+      ['doruk', 'Fikir senden, ekmek fabrikadan. Hamdi Usta duysa hamuru bırakır.']],
+      ipucu: 'Hamdi Usta’nın adı Kuzguncuk’a kadar gelmiş. Ekmeği gelmemiş.',
+      choices: [
+        { t: '“Abi, ekmeği Hamdi Fırını’ndan al. Ben numarayı vereyim.”', to: 'd9', set: 'bakkal_hamdi' },
+        { t: '“Güle güle sat abi.” Yürümeye devam et.', to: 'd9', set: 'bakkal_gec' }] },
 
     d9: { set: 'kuzguncuk', mood: 'gece', son: true, on: ['doruk'], lines: [
+      [N, 'Bakkal numarayı kâğıda yazıp kasanın üstüne bantlıyor. “Sabah ararım” diyor. “Yirmi ekmek, olur mu?” Gamze’ye yazıyorsun; cevap bir dakikada geliyor: “Olur!!!”', 'bakkal_hamdi'],
+      [N, 'Bakkal elini sallayıp içeri giriyor. Camdaki karton rüzgârda bir kez sallanıyor.', 'bakkal_gec'],
       [N, 'Doruk seni iskeleye kadar geçiriyor. Yokuştan inerken ikiniz de konuşmuyorsunuz. Son vapurun ışıkları suyun üstünde titriyor.'],
+      [N, 'İskelede telefon bir kez titriyor. Sahte resmi hesap bir video koymuş: devrik yatak, kumda sen, ağzın ekmekle dolu. Altında “Kamera arkası · resmi.”', 'stajyer_birak'],
+      [N, 'İskelede bilinmeyen bir numaradan tek satır geliyor: “Kahve için teşekkürler. Bütün videolar Tuna Bey’in bilgisayarına gidiyor. Ben söylemedim.”', 'stajyer_kahve'],
+      [N, 'İskelede sahte resmi hesaba bakıyorsun. Bugün hiçbir şey paylaşmamışlar; açıldığından beri ilk kez.', 'stajyer_sil'],
       ['doruk', 'Bir şey daha. Berk “sadece bir sayfaya gönderdim” dedi. Ama Tuna o videonun bütün haklarını nereden aldı? Müjgan Hanım’dan değil.', 'k4_berk_dinle'],
       ['doruk', 'Berk gitti. Ama Tuna o videonun haklarını bir yerden aldı. Berk bir sayfaya göndermekle kalmadı bence.', 'k4_berk_ifsa'],
       [N, 'Vapura binerken telefonun titriyor. Tuna: “Yarın sabah on, Maslak, kat on dört. Cümleniz artık resmi. Konuşmamız gereken bir sözleşme var.”', 'k2_kart_al'],
