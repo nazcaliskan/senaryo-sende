@@ -13,10 +13,10 @@ function kur() {
   if (hud || typeof document === 'undefined') return !!hud;
   hud = el('button', '', ''); hud.id = 'gorevHud'; hud.type = 'button'; hud.setAttribute('aria-expanded', 'false'); dur(hud);
   panel = el('div'); panel.id = 'gorevPanel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Görevler'); dur(panel);
-  kart = el('div'); kart.id = 'gorevKart'; kart.setAttribute('role', 'status'); dur(kart);
+  // kart dokunuşları yutmaz (pointer-events: none): altındaki sahneye düşer ve hikâyeyi ilerletir; kart kendiliğinden kapanır
+  kart = el('div'); kart.id = 'gorevKart'; kart.setAttribute('role', 'status');
   bildirim = el('div'); bildirim.id = 'gorevBil'; bildirim.setAttribute('role', 'status'); bildirim.setAttribute('aria-live', 'polite');
   hud.addEventListener('click', () => panelAc(!panel.classList.contains('on')));
-  kart.addEventListener('click', () => kartKapat());
   document.body.append(hud, panel, kart, bildirim);
   return true;
 }
@@ -67,7 +67,7 @@ export function panelAc(v) {
   panel.classList.toggle('on', !!v); hud && hud.setAttribute('aria-expanded', v ? 'true' : 'false');
 }
 
-// Bölüm başı kartı: "Yeni görev" — birkaç saniye üstte kalır, dokununca kapanır, akışı durdurmaz.
+// Bölüm başı kartı: "Yeni görev" — birkaç saniye üstte kalır, kendiliğinden kapanır; akışı ve dokunuşları durdurmaz.
 export function gorevKarti(ep, flags) {
   if (!kur()) return;
   const L = durumlar(ep, flags); if (!L.length) return;

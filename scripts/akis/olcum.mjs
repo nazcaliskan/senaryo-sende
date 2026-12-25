@@ -1,0 +1,300 @@
+// Akış ölçümü (gerçek tarayıcı, oyuncu gibi): bölümleri baştan sona oynar, her şeyi zaman damgasıyla kaydeder ve
+// "ölü zaman"ı (ekranda yeni bir şey yokken oyuncunun da yapabileceği bir şey olmayan aralıklar), uzun kalan satırları,
+// boşa giden dokunuşları, bölüm başına dokunuşları ve 1000 kelime başına süreyi raporlar.
+//
+// Kullanım:
+//   node scripts/akis/olcum.mjs [iş ...] [--esz 2] [--json çıktı.json] [--gunluk klasör] [--ses 1 (seslendirme; varsayılan açık)] [--hiz normal]
+//   iş: hikâye:bölüm(1'den):cihaz:mod   cihaz: iphone | masa   mod: oto | dokun
+//   ör. node scripts/akis/olcum.mjs maslak:1:iphone:oto kurye:1:masa:dokun
+//   iş verilmezse: maslak, dukkan, kurye, yali 1. bölüm + maslak 5. bölüm, iPhone 13 + masaüstü, oto + dokun karışık.
+// Bölüm bitince "Sonraki bölüm"e geçilir ve sonraki bölümün ilk altyazısı görünene kadar ölçülür (bölüm geçişi).
+// Seçimler rastgele (tohumlu), hızlı (0,3-0,8 sn). Dokunma modunda "hızlı okur": parça yazıldıktan sonra
+// 0,3 sn + kelime başına 0,2 sn bekler ve dokunur; ekranda okunacak bir şey yokken 1,2 sn'den sonra sabırsızca dokunur.
+import { tarayiciAc, sunucuAc, playwright } from '../../test/yardim/tarayici.js';
+import { bolumBaslat } from '../../test/yardim/oynat.js';
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+import { join } from 'node:path';
+
+const argv = process.argv.slice(2), bayrak = (ad, v) => { const i = argv.indexOf('--' + ad); if (i < 0) return v; const x = argv[i + 1]; argv.splice(i, 2); return x; };
+const ESZ = +bayrak('esz', 2), JSON_CIKTI = bayrak('json', ''), GUNLUK = bayrak('gunluk', ''), SES = bayrak('ses', '1') === '1', HIZ = bayrak('hiz', 'normal');
+const TOHUM = +bayrak('tohum', 7), ENCOK_DK = +bayrak('dk', 30);
+// --sondan 1: bölümün son (son: true) düğümünden başlar: yalnızca bölüm sonu → sonraki bölüm geçişi ölçülür
+const SONDAN = bayrak('sondan', '0') === '1';
+const VARSAYILAN = ['maslak:1:iphone:oto', 'dukkan:1:iphone:oto', 'kurye:1:iphone:dokun', 'yali:1:iphone:dokun', 'maslak:5:iphone:oto',
+  'maslak:1:masa:dokun', 'dukkan:1:masa:dokun', 'kurye:1:masa:oto', 'yali:1:masa:oto', 'maslak:5:masa:dokun'];
+const isler = (argv.length ? argv : VARSAYILAN).map(s => { const [wid, b, cihaz, mod] = s.split(':'); return { wid, ei: +b - 1, cihaz: cihaz || 'iphone', mod: mod || 'oto', ad: s }; });
+
+const IPHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
+const CIHAZ = {
+  iphone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, userAgent: IPHONE_UA },   // iPhone 13 kadrajı (piksel oranı 1: ölçüm makinesinin belleği kısıtlı; zamanlamayı etkilemez)
+  masa: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }
+};
+const ESIK = 1.2;                         // ölü zaman eşiği (sn)
+const okur = k => 0.3 + k * 0.2;          // hızlı okur (sn)
+const rahat = k => 0.5 + k * 0.3;         // rahat okur: oto modda bundan 1,2 sn uzun kalan parça "uzun" sayılır
+const kelime = t => (String(t || '').match(/[\p{L}\p{N}]+/gu) || []).length;
+
+// ---------------------------------------------------------------- sayfa içi kayıtçı (her 50 ms bir örnek; değişince olay)
+function kayitci() {
+  const L = window.__akisLog = [], $ = id => document.getElementById(id);
+  let son = '', uzun = 0;
+  try { new PerformanceObserver(l => { for (const e of l.getEntries()) { uzun++; L.push({ t: performance.now(), uzunGorev: Math.round(e.duration) }); } }).observe({ type: 'longtask', buffered: true }); } catch (e) { /* yok */ }
+  const on = id => !!($(id) && $(id).classList.contains('on'));
+  const ornek = () => {
+    const s = window.__senaryo; if (!s || !s.S) return;
+    const S = s.S, st = s.state(), f = s.fotoDurum ? s.fotoDurum() : {};
+    const kut = f.kutular || {}, gorunen = (f.sahnede || []).filter(k => kut[k]);
+    const oy = $('oyun'), oyun = oy && oy.classList.contains('on') ? (oy.classList.contains('bitti') ? 'sonuc' : 'oyna') : '';
+    const bs = on('bolumSonu') ? ($('bolumSonu').classList.contains('ozetli') ? 'ozet' : 'cliff') : '';
+    const ac = on('acilis') ? ($('acilis').classList.contains('kapan') ? 'kapan' : $('acilis').classList.contains('ozetli') ? 'ozet' : 'kart') : '';
+    const fade = $('fade').classList.contains('on') ? ($('fade').classList.contains('yukle') ? 'yukle' : 'on') : '';
+    const v = {
+      ep: S.ei, node: st.node ? Object.keys(S.ep.nodes).find(k => S.ep.nodes[k] === st.node) : null, playing: !!S.playing,
+      txt: ($('text') && $('text').textContent) || '', who: ($('who') && $('who').textContent) || '', typing: !!st.typing, lineI: st.lineI, pI: st.pI,
+      sec: on('choices') ? $('choices').querySelectorAll('button:not(#ipucu)').length : 0, secildi: !!document.querySelector('#choices .secildi'), oyun,
+      oyunAdim: oy ? oy.querySelectorAll('button:disabled, .oy-kart, .oy-balon').length : 0, bs, ac, fade, kur: !!st.kurulus, busy: !!st.busy,
+      gezi: (f.gezi && f.gezi.tur) || '', cekim: (f.cekim && f.cekim.tur) || '', plaka: (f.plaka && f.plaka.anahtar) || '',
+      yuk: gorunen.filter(k => !kut[k].hazir).join(','), tepki: !!document.querySelector('#tepki.on'),
+      ins: [...document.querySelectorAll('#gorsel .gv')].map(e => e.dataset.tur).join(','), end: on('end'), play: on('play'),
+      tel: !!($('play') && $('play').classList.contains('telgor')), telk: !!($('dlg') && $('dlg').classList.contains('telk')),
+      tm: document.querySelectorAll('#telAkis .tel-mb:not(.tel-yaziyor)').length, tmt: ((document.querySelector('#telAkis .tel-mb:not(.tel-yaziyor):last-of-type') || {}).textContent || '').slice(0, 200)
+    };
+    const imza = JSON.stringify(v);
+    if (imza !== son) { son = imza; v.t = performance.now(); L.push(v); }
+  };
+  setInterval(ornek, 50);
+  window.__akisCek = () => L.splice(0, L.length);
+}
+
+// Bu sürecin altındaki chromium çizim (renderer) süreçlerinin bellek toplamı (MB). Tek iş çalışırken (--esz 1) sayfanın belleğidir.
+function rendererMB() {
+  try {
+    const L = execSync('ps -eo pid=,ppid=,rss=,args=', { maxBuffer: 1 << 24 }).toString().trim().split('\n').map(x => x.trim().split(/\s+/)).map(a => ({ pid: +a[0], ppid: +a[1], rss: +a[2], args: a.slice(3).join(' ') }));
+    const alt = new Set([process.pid]); let degisti = true;
+    while (degisti) { degisti = false; for (const x of L) if (alt.has(x.ppid) && !alt.has(x.pid)) { alt.add(x.pid); degisti = true; } }
+    return Math.round(L.filter(x => alt.has(x.pid) && /--type=renderer/.test(x.args)).reduce((a, x) => a + x.rss, 0) / 1024);
+  } catch (e) { return 0; }
+}
+const rastgele = (() => { let s = TOHUM; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) + 0x9e3779b9 | 0) >>> 0) / 4294967296; })();
+
+async function calistir(tarayici, sv, is) {
+  const ctx = await tarayici.newContext({ ...CIHAZ[is.cihaz], locale: 'tr-TR' });
+  await ctx.addInitScript(([a]) => { try { localStorage.setItem('senaryo_profil', JSON.stringify({ ad: 'Deniz', hitap: 'h' })); localStorage.setItem('senaryo_ayar', JSON.stringify(a)); } catch (e) { /* yok */ } },
+    [{ muzik: 0, efekt: 0, seslendirme: SES, oto: is.mod === 'oto', hiz: HIZ }]);
+  await ctx.addInitScript(kayitci);
+  const p = await ctx.newPage(); const hatalar = []; p.on('pageerror', e => hatalar.push(e.message));
+  const olay = [], log = [], dokunuslar = [], bellek = [];
+  let cdp = null; try { cdp = await ctx.newCDPSession(p); await cdp.send('Performance.enable'); } catch (e) { cdp = null; }
+  let bellekT = 0;
+  const dokun = async (x, y, neden) => {
+    const t = await p.evaluate(() => performance.now());
+    if (is.cihaz === 'iphone') await p.touchscreen.tap(x, y); else await p.mouse.click(x, y);
+    dokunuslar.push({ t, neden });
+  };
+  const sonucla = cokme => { const r = cozumle(is, log, olay, dokunuslar); if (r) { r.cokme = !!cokme; r.bellek = bellek; r.bellekEnCok = bellek.reduce((a, b) => Math.max(a, b.renderer), 0); r.jsEnCok = bellek.reduce((a, b) => Math.max(a, b.js), 0); } return { is, sonuc: r, hatalar, log, olay, dokunuslar }; };
+  try {
+    await p.goto(sv.adres);
+    await bolumBaslat(p, is.wid, is.ei);
+    p.on('crash', () => olay.push({ t: (log[log.length - 1] || { t: 0 }).t, tip: 'COKME' }));
+    if (SONDAN) { await p.waitForFunction(() => window.__senaryo.S.playing, null, { timeout: 60000 }); await p.evaluate(() => { const s = window.__senaryo, n = s.S.ep.nodes; const id = Object.keys(n).find(k => n[k].son); s.goNode(id); }); }
+    const W = CIHAZ[is.cihaz].viewport.width, H = CIHAZ[is.cihaz].viewport.height;
+    const bas = Date.now(); let son = null, okunanBas = 0, okunan = '', bosBas = 0, sonrakiyeGecti = false, ei0 = is.ei, bitti = false, secBekle = 0;
+    while (!bitti && Date.now() - bas < ENCOK_DK * 60e3) {
+      if (Date.now() - bellekT > 10000) {
+        bellekT = Date.now(); let js = 0;
+        try { const m = await cdp.send('Performance.getMetrics'); js = Math.round((m.metrics.find(x => x.name === 'JSHeapUsedSize') || { value: 0 }).value / 1048576); } catch (e) { /* yok */ }
+        bellek.push({ sn: Math.round((Date.now() - bas) / 1000), js, renderer: ESZ === 1 ? rendererMB() : 0 });
+      }
+      const yeni = await p.evaluate(() => window.__akisCek ? window.__akisCek() : []);
+      for (const v of yeni) { log.push(v); if (!v.uzunGorev) son = v; }
+      const now = await p.evaluate(() => performance.now());
+      if (!son) { await p.waitForTimeout(80); continue; }
+      // sonraki bölümün ilk altyazısı göründü: ölçüm biter
+      if (sonrakiyeGecti && son.ep !== ei0 && son.txt && !son.fade && !son.ac) { olay.push({ t: now, tip: 'sonraki-ilk-satir' }); bitti = true; break; }
+      if (son.end) { olay.push({ t: now, tip: 'son-ekrani' }); bitti = true; break; }
+      if (son.sec) {
+        if (!secBekle) secBekle = now + 300 + rastgele() * 500;
+        if (now >= secBekle) {
+          const r = await p.evaluate(i => { const L = [...document.querySelectorAll('#choices.on button:not(#ipucu)')]; const b = L[Math.floor(i * L.length)]; if (!b) return null; const q = b.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2, t: b.textContent.slice(0, 50), n: L.length }; }, rastgele());
+          if (r) { await dokun(r.x, r.y, 'secim'); olay.push({ t: now, tip: 'secim', metin: r.t, n: r.n }); }
+          secBekle = 0; await p.waitForTimeout(250);
+        }
+        await p.waitForTimeout(60); continue;
+      }
+      secBekle = 0;
+      if (son.oyun === 'oyna') {
+        const r = await p.evaluate(() => { const L = [...document.querySelectorAll('#oyun.on [data-bot]:not(:disabled)')].filter(b => { const q = b.getBoundingClientRect(); return q.width && q.top >= 0 && q.bottom <= innerHeight; }); const b = L[0]; if (!b) return null; const q = b.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2, t: (b.textContent || b.getAttribute('aria-label') || '').slice(0, 40) }; });
+        await p.waitForTimeout(450);
+        if (r) { await dokun(r.x, r.y, 'oyun'); olay.push({ t: now, tip: 'oyun-dokunus', metin: r.t }); }
+        await p.waitForTimeout(150); continue;
+      }
+      if (son.oyun === 'sonuc' && is.mod === 'dokun') {
+        await p.waitForTimeout(500);
+        const r = await p.evaluate(() => { const b = document.querySelector('#oyun.on .oy-devam'); if (!b) return null; const q = b.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2 }; });
+        if (r) await dokun(r.x, r.y, 'oyun-devam');
+        await p.waitForTimeout(200); continue;
+      }
+      if (son.bs === 'cliff') {
+        // oyuncu "gelecek bölümde" metnini okur, sonra dokunur
+        const g = await p.evaluate(() => document.getElementById('bsGelecek').getAttribute('aria-label') || '');
+        if (!okunanBas || okunan !== 'cliff') { okunanBas = now; okunan = 'cliff'; }
+        // "Sonraki bölüm" düğmesi cliffhanger ekranındaysa: otomatik akışta geri sayım beklenir, dokunma modunda okuyunca ona dokunulur
+        const ileri = await p.evaluate(() => { const b = document.getElementById('bsIleri'); if (!b || getComputedStyle(b).display === 'none') return null; const q = b.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2, sayiyor: b.classList.contains('sayiyor') }; });
+        if (ileri && is.mod === 'oto') { if (!sonrakiyeGecti) { sonrakiyeGecti = true; olay.push({ t: now, tip: 'geri-sayim' }); } }
+        else if (now - okunanBas > (okur(kelime(g)) + 1.0) * 1000) {
+          if (ileri) { await dokun(ileri.x, ileri.y, 'sonraki-bolum'); sonrakiyeGecti = true; olay.push({ t: now, tip: 'sonraki-bolum' }); }
+          else await dokun(W / 2, H / 2, 'cliff');
+          okunanBas = 0; okunan = '';
+        }
+        await p.waitForTimeout(80); continue;
+      }
+      if (son.bs === 'ozet') {
+        if (okunan !== 'ozet') { okunanBas = now; okunan = 'ozet'; olay.push({ t: now, tip: 'ozet' }); }
+        if (now - okunanBas > 1200) {
+          const r = await p.evaluate(() => { const b = document.getElementById('bsSonraki'); if (!b || b.disabled) return null; b.scrollIntoView({ block: 'center' }); const q = b.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2, t: b.textContent }; });
+          if (!r) { olay.push({ t: now, tip: 'sonraki-yok' }); bitti = true; break; }
+          await dokun(r.x, r.y, 'sonraki-bolum'); olay.push({ t: now, tip: 'sonraki-bolum' }); sonrakiyeGecti = true; okunan = '';
+          await p.waitForTimeout(300);
+        }
+        await p.waitForTimeout(80); continue;
+      }
+      if (is.mod === 'dokun') {
+        const okunacak = son.txt && !son.typing && !son.fade;
+        if (okunacak) {
+          bosBas = 0;
+          const anahtar = son.node + '|' + son.lineI + '|' + son.pI + '|' + son.txt.length;
+          if (okunan !== anahtar) { okunan = anahtar; okunanBas = now; }
+          if (now - okunanBas > okur(kelime(son.txt)) * 1000) { await dokun(Math.round(W * 0.5), Math.round(H * 0.6), 'satir'); okunan = ''; }
+        } else if (son.ac === 'kart' || son.ac === 'ozet') {
+          // açılış kartı: başlığı okuyunca dokunur (özetli kartta özeti okur)
+          const t = await p.evaluate(() => document.getElementById('acilis').innerText || '');
+          if (okunan !== 'ac') { okunan = 'ac'; okunanBas = now; }
+          if (now - okunanBas > Math.min(6, okur(kelime(t)) * (son.ac === 'ozet' ? 1 : 0.5)) * 1000) { await dokun(W / 2, H / 2, 'acilis'); okunan = ''; }
+        } else {
+          // okunacak bir şey yok: sabırsız oyuncu 1,2 sn sonra dokunur
+          if (!bosBas) bosBas = now;
+          if (now - bosBas > ESIK * 1000) { await dokun(Math.round(W * 0.5), Math.round(H * 0.45), 'bos'); bosBas = now; }
+        }
+      }
+      await p.waitForTimeout(70);
+    }
+    log.push(...(await p.evaluate(() => window.__akisCek ? window.__akisCek() : [])));
+    return sonucla();
+  } catch (e) {
+    // sayfa çöktüyse (bellek) o ana kadarki kayıt yine çözümlenir
+    hatalar.push('ÇALIŞTIRMA: ' + e.message.slice(0, 200));
+    return sonucla(true);
+  } finally { await ctx.close().catch(() => {}); }
+}
+
+// ---------------------------------------------------------------- çözümleme
+// Her örnek, bir sonraki örneğe kadar sürer. "İçerik": okunabilir altyazı (yazılıyor ya da yazıldı), seçim düğmeleri,
+// oynanan mini oyun, okunacak özetli açılış kartı, cliffhanger metni, bölüm sonu özeti (düğmeli). Gerisi boş ekran.
+function cozumle(is, log, olay, dokunuslar) {
+  const L = log.filter(v => !v.uzunGorev), uzunlar = log.filter(v => v.uzunGorev).map(v => v.uzunGorev);
+  if (!L.length) return null;
+  // Ana iş parçacığının uzun görevleri (longtask; > 200 ms): ölçüm makinesi aşırı yüklüyken sayfa saniyelerce donabilir.
+  // Bir aralığın bu donmalarla örtüşen kısmı "takılma" olarak ayrı sayılır; ölü zaman ve uzun satır ondan arındırılır.
+  const donmalar = log.filter(v => v.uzunGorev > 200).map(v => [v.t - v.uzunGorev, v.t]);
+  const donma = (a, b) => donmalar.reduce((x, [c, d]) => x + Math.max(0, Math.min(b, d) - Math.max(a, c)), 0) / 1000;
+  // ölçüm, bölüm başladığı (oyun durumuna geçildiği) andan başlar: sayfanın yüklenmesi sayılmaz
+  const i0 = Math.max(0, L.findIndex(v => v.playing)); L.splice(0, i0);
+  const t0 = L[0].t, tSon = L[L.length - 1].t;
+  // telefon ekranındaki mesajlar da içeriktir (karakter satırı mesaj balonu olur, altyazı boş kalır)
+  const icerik = v => ((v.txt || (v.tel && v.telk)) && v.fade !== 'on' && v.fade !== 'yukle') || v.sec || v.oyun === 'oyna' || v.ac === 'ozet' || v.bs;
+  const neden = v => v.fade === 'yukle' ? 'yükleniyor (karartma)' : v.fade ? 'karartma' : v.ac === 'kart' ? 'açılış kartı' : v.ac === 'kapan' ? 'açılış kartı kapanıyor'
+    : v.oyun === 'sonuc' ? 'mini oyun sonuç kartı' : v.kur || v.gezi === 'kurulus' ? 'kuruluş planı' : v.gezi === 'ara' ? 'ara plan' : v.yuk ? 'karakter yükleniyor' : !v.playing ? 'oyun dışı' : v.busy ? 'meşgul' : 'boş';
+  const bosluklar = []; let bos = null;
+  for (let i = 0; i < L.length; i++) {
+    const v = L[i], b = !icerik(v);
+    if (b && !bos) bos = { bas: v.t, nedenler: {} };
+    if (bos && b) { const s = ((L[i + 1] || v).t - v.t); const n = neden(v); bos.nedenler[n] = (bos.nedenler[n] || 0) + s; }
+    if (bos && (!b || i === L.length - 1)) { bos.son = v.t; bos.donma = donma(bos.bas, bos.son); bos.sure = (bos.son - bos.bas) / 1000 - bos.donma; if (bos.sure > ESIK) bosluklar.push({ t: +((bos.bas - t0) / 1000).toFixed(1), sure: +bos.sure.toFixed(2), donma: +bos.donma.toFixed(1), neden: Object.entries(bos.nedenler).sort((a, b) => b[1] - a[1]).map(([k, s]) => k + ' ' + (s / 1000).toFixed(1)).join(', '), sonra: (v.txt || (v.sec ? 'SEÇİM' : v.oyun ? 'OYUN' : v.bs || '')).slice(0, 40) }); bos = null; }
+  }
+  // parça gösterimleri: aynı (düğüm, satır, parça) boyunca yazı ekranda
+  const parcalar = []; let cur = null;
+  for (let i = 0; i < L.length; i++) {
+    // parça, ekranda okunan şey olduğu sürece sürer: seçim, mini oyun, karartma ya da bölüm sonu ekranı gelince biter
+    const v = L[i], ust = v.sec || v.oyun || v.bs || v.ac || v.fade;
+    const telM = !v.txt && v.tel && v.telk;
+    const k = ust ? null : v.txt ? v.ep + '|' + v.node + '|' + v.lineI + '|' + v.pI : telM ? v.ep + '|' + v.node + '|' + v.lineI + '|tel' : null;
+    if (cur && k !== cur.k) { cur.son = v.t; parcalar.push(cur); cur = null; }
+    if (k && !cur) cur = { k, bas: v.t, yazildi: null, txt: v.txt || v.tmt || '', who: telM ? 'telefon' : v.who };
+    if (cur) { if (!v.typing && cur.yazildi === null) cur.yazildi = v.t; const tt = telM ? (v.tmt || '') : v.txt; if (tt.length > cur.txt.length) cur.txt = tt; }
+  }
+  if (cur) { cur.son = tSon; parcalar.push(cur); }
+  let kelimeTop = 0; const uzun = [];
+  for (const p of parcalar) {
+    const k = kelime(p.txt); kelimeTop += k; p.donma = donma(p.bas, p.son); p.sure = (p.son - p.bas) / 1000 - p.donma;
+    if (is.mod === 'oto' && p.sure - rahat(k) > ESIK) uzun.push({ t: +((p.bas - t0) / 1000).toFixed(1), sure: +p.sure.toFixed(1), donma: +p.donma.toFixed(1), kelime: k, beklenen: +rahat(k).toFixed(1), who: p.who, txt: p.txt.slice(0, 50) });
+  }
+  // boşa giden dokunuş: 1,5 sn içinde ekranda hiçbir şey değişmedi (örnek imzası aynı kaldı)
+  const bosDokunus = [];
+  for (const d of dokunuslar) {
+    // (yüklü makinede dokunuşun işlenmesi gecikebilir: 1,5 sn beklenir)
+    const once = [...L].reverse().find(v => v.t <= d.t), sonra = L.find(v => v.t > d.t && v.t <= d.t + 1500);
+    if (once && !sonra && donma(d.t, d.t + 1500) < 0.3) bosDokunus.push({ t: +((d.t - t0) / 1000).toFixed(1), neden: d.neden, durum: neden(once) + (once.txt ? ' · "' + once.txt.slice(0, 30) + '"' : '') });
+  }
+  // bölüm sınırı: ilk bölümün sonu (cliff/özet ilk görünüşü) ve sonraki bölümün ilk satırı
+  const ilkBs = L.find(v => v.bs), sonrakiIlk = L.find(v => v.ep !== is.ei && v.txt && !v.fade);
+  const bolumSure = ((ilkBs ? ilkBs.t : tSon) - t0) / 1000, gecis = ilkBs && sonrakiIlk ? (sonrakiIlk.t - ilkBs.t) / 1000 : null;
+  const ilkSatir = L.find(v => v.txt && !v.fade);
+  const bolumKelime = parcalar.filter(p => ilkBs ? p.bas < ilkBs.t : true).reduce((a, p) => a + kelime(p.txt), 0);
+  const olu = bosluklar.filter(b => !ilkBs || b.t * 1000 + t0 < ilkBs.t).reduce((a, b) => a + b.sure, 0);
+  const dokBolum = dokunuslar.filter(d => !ilkBs || d.t < ilkBs.t);
+  return {
+    ad: is.ad, bolumSn: +bolumSure.toFixed(0), ilkSatirSn: ilkSatir ? +((ilkSatir.t - t0) / 1000).toFixed(1) : null,
+    kelime: bolumKelime, sn1000: bolumKelime ? +(bolumSure / bolumKelime * 1000).toFixed(0) : null,
+    oluSn: +olu.toFixed(1), oluSayi: bosluklar.length, oluOran: +(olu / Math.max(1, bolumSure) * 100).toFixed(1),
+    uzunSatir: uzun.length, dokunus: dokBolum.length, dokunusSatir: dokBolum.filter(d => d.neden === 'satir').length, bosDokunus: bosDokunus.length,
+    secim: olay.filter(o => o.tip === 'secim').length, oyun: L.filter((v, i) => v.oyun === 'oyna' && !(L[i - 1] && L[i - 1].oyun === 'oyna')).length,
+    gecisSn: gecis === null ? null : +gecis.toFixed(1), gecisDokunus: ilkBs ? dokunuslar.filter(d => d.t >= ilkBs.t).length : null,
+    uzunGorev: uzunlar.length, uzunGorevEnCok: uzunlar.length ? Math.max(...uzunlar) : 0, donmaSn: +donma(t0, ilkBs ? ilkBs.t : tSon).toFixed(0),
+    bosluklar, uzun: uzun.slice(0, 40), bosDokunuslar: bosDokunus.slice(0, 40)
+  };
+}
+
+// ---------------------------------------------------------------- ana
+// --yeniden klasör: kaydedilmiş günlükler (--gunluk) yeniden çözümlenir, tarayıcı açılmaz
+const YENIDEN = bayrak('yeniden', '');
+if (YENIDEN) {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const R = readdirSync(YENIDEN).filter(f => f.endsWith('.json')).sort().map(f => {
+    const d = JSON.parse(readFileSync(join(YENIDEN, f))), [wid, b, cihaz, mod] = f.replace('.json', '').split('_');
+    const r = cozumle({ wid, ei: +b - 1, cihaz, mod, ad: [wid, b, cihaz, mod].join(':') }, d.log, d.olay || [], d.dokunuslar || []);
+    if (r) { r.cokme = !!(d.sonuc && d.sonuc.cokme); r.bellekEnCok = d.sonuc && d.sonuc.bellekEnCok; }
+    return r;
+  }).filter(Boolean);
+  yazdir(R); if (JSON_CIKTI) writeFileSync(JSON_CIKTI, JSON.stringify(R, null, 1));
+  process.exit(0);
+}
+function yazdir(sonuclar) {
+  console.table(sonuclar.map(({ bosluklar, uzun, bosDokunuslar, bellek, ...r }) => r));
+  for (const s of sonuclar) {
+    console.log('\n## ' + s.ad);
+    for (const b of s.bosluklar) console.log(`  ölü ${String(b.sure).padStart(5)} sn @${b.t}s  ${b.neden}  → ${b.sonra}`);
+    for (const u of s.uzun.slice(0, 12)) console.log(`  uzun ${u.sure} sn (beklenen ${u.beklenen}, ${u.kelime} k) @${u.t}s ${u.who}: ${u.txt}`);
+    for (const d of s.bosDokunuslar.slice(0, 12)) console.log(`  boşa dokunuş @${d.t}s (${d.neden}) ${d.durum}`);
+  }
+}
+const pw = await playwright(); if (!pw) { console.error('Playwright yok'); process.exit(1); }
+const sv = await sunucuAc(); const tarayici = await tarayiciAc(['--disable-webgl', '--disable-3d-apis']);
+const sonuclar = []; let sira = 0;
+if (GUNLUK) mkdirSync(GUNLUK, { recursive: true });
+const isci = async () => {
+  while (sira < isler.length) {
+    const is = isler[sira++]; const b = Date.now();
+    try {
+      const r = await calistir(tarayici, sv, is);
+      sonuclar.push(r.sonuc);
+      if (GUNLUK) writeFileSync(join(GUNLUK, is.ad.replace(/:/g, '_') + '.json'), JSON.stringify({ sonuc: r.sonuc, olay: r.olay, dokunuslar: r.dokunuslar, hatalar: r.hatalar, log: r.log }, null, 0));
+      const s = r.sonuc; if (!s) { console.error(is.ad + ': kayıt yok ' + r.hatalar.join(' | ')); continue; }
+      console.error(`${is.ad}${s.cokme ? ' (ÇÖKTÜ)' : ''}: ${Math.round((Date.now() - b) / 1000)} sn · bellek ${s.bellekEnCok} MB (js ${s.jsEnCok}) · bölüm ${s.bolumSn} sn · ölü ${s.oluSn} sn (${s.oluSayi}) · uzun ${s.uzunSatir} · dokunuş ${s.dokunus} (boşa ${s.bosDokunus}) · geçiş ${s.gecisSn} sn · ${s.sn1000} sn/1000k · hata ${r.hatalar.length}`);
+    } catch (e) { console.error(is.ad + ': HATA ' + e.message); }
+  }
+};
+await Promise.all(Array.from({ length: ESZ }, isci));
+await tarayici.close(); await sv.kapat();
+yazdir(sonuclar.filter(Boolean));
+if (JSON_CIKTI) writeFileSync(JSON_CIKTI, JSON.stringify(sonuclar, null, 1));

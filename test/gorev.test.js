@@ -6,7 +6,7 @@ import { WORLDS } from '../src/stories/index.js';
 import { episodesOf, playable } from '../src/engine/episodes.js';
 import { applyChoice, applyNode, evalCond } from '../src/engine/rules.js';
 import { adimBayragi, tamamBayragi, gorevDurumu, gorevleriIsle, gorevDogrula, adimBasvurulari, adimCoz } from '../src/engine/gorev.js';
-import { olasiSonuclar, sonucSecimi, araBaslat, araDokun, araGerek, sohbetSonucu, kanitEsyalari, siraKaristir, siraBaslat, siraDokun, siraTamam, oyunDogrula, yaziyorSure } from '../src/engine/oyun.js';
+import { olasiSonuclar, sonucSecimi, araBaslat, araDokun, araGerek, sohbetSonucu, kanitEsyalari, siraKaristir, siraBaslat, siraDokun, siraTamam, oyunDogrula, yaziyorSure, sonucSuresi } from '../src/engine/oyun.js';
 import { exploreEpisode, usedFlags } from '../src/engine/sim.js';
 import { normChoice } from '../src/engine/graph.js';
 import { beginEpisode, saveAt, completeEpisode, sezonKaydi } from '../src/engine/sezon.js';
@@ -224,3 +224,11 @@ for (const w of HEPSI) for (const ep of episodesOf(w).filter(playable)) {
     assert.ok(anl / top >= 0.25, `${w.id} ${ep.no}: anlatıcı satırı oranı ${(anl / top).toFixed(2)} (en az 0,25)`);
   });
 }
+
+test('mini oyun sonuç kartı okunacak kadar kalır: kısa metin kısa (en az 1,3 sn), uzun metin en çok 3 sn', () => {
+  assert.equal(sonucSuresi(''), 1300);
+  assert.ok(sonucSuresi('Buldun.') <= 1500);
+  const orta = sonucSuresi('Kenan zarfı görünce yüzü değişiyor, bir şey saklıyor.');
+  assert.ok(orta > 2000 && orta < 3000, String(orta));
+  assert.equal(sonucSuresi('kelime '.repeat(40)), 3000);
+});

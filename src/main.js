@@ -95,9 +95,15 @@ if (profilVar()) showMenu(); else openProfil();
 try { performance.mark('menu-hazir'); } catch (e) {}
 
 let t0 = 0;
+// Altyazı süresi gerçek zamanla akar: kare hızı düşse de (yavaş cihaz, ağır sahne; kareler 0,5 sn'yi aşabilir) satırlar
+// zamanında ilerler; eskiden kare başına en çok 0,5 sn sayıldığı için yavaş karelerde akış yarı hıza düşüyordu.
+// Sekme gizlenip geri gelince ilk kare saymaz (aradaki süre satırı atlatmasın).
+let t0Sifirla = true;
+if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { t0Sifirla = true; });
 function frame(now) {
   requestAnimationFrame(frame);
-  const t = now / 1000, dt = Math.min(0.05, t - t0), gercekDt = Math.min(0.5, Math.max(0, t - t0)); t0 = t;
+  const t = now / 1000; if (t0Sifirla) { t0 = t; t0Sifirla = false; }
+  const dt = Math.min(0.05, t - t0), gercekDt = Math.min(2, Math.max(0, t - t0)); t0 = t;
   tickText(gercekDt);   // altyazı süresi gerçek zamanla akar (kare hızından bağımsız)
   const cizdi = renderFrame(t, dt);
   kadro2dKare(t, dt);

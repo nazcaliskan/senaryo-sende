@@ -10,7 +10,7 @@ import { PARCA3D, KIY_ESKI } from '../src/insan/kiyafet3d.js';
 import { hikayeEsle } from '../src/karakter2d/eslem.js';
 import { AVATARLAR } from '../src/insan/katalog3d.js';
 import { plakaRuh, plakaAnahtari, plakaBul, kisiBul, plakaAdresi, kisiAdresi, plakaAilesi, GUN_MEKAN, GECE_MEKAN, DIS_MEKAN, IFADELER, DURUMLAR, BOYLAR } from '../src/scene/fotograf/bildirim.js';
-import { sonrakiMekanlar } from '../src/scene/fotograf/sonraki.js';
+import { sonrakiMekanlar, sonrakiDugumler } from '../src/scene/fotograf/sonraki.js';
 import { plakaIkilileri } from '../scripts/foto/plaka-liste.mjs';
 import { RENDER_BEKLEYEN } from '../src/stories/render_bekleyen.js';
 
@@ -48,6 +48,16 @@ test('sonraki düğümlerin mekânları (önden yükleme)', () => {
   const ep = { set: 'kafe', nodes: { a: { set: 'sokak', next: 'b' }, b: { route: [[null, 'c']] }, c: { set: 'ev', mood: 'gece', lines: [] }, d: { lines: [] } } };
   assert.deepEqual(sonrakiMekanlar(ep.nodes.a, ep), [['ev', 'gece']]);
   assert.deepEqual(sonrakiMekanlar({ choices: [{ to: 'd' }, { to: 'c' }] }, ep), [['kafe', null], ['ev', 'gece']]);
+});
+
+test('sonraki düğümler (plaka ve karakterleri önden yüklemek için): yönlendirme izlenir, dizi biçimli seçenek, tekrarsız, en çok 4', () => {
+  const ep = { set: 'kafe', nodes: { a: { next: 'b' }, b: { route: [['x', 'c'], ['', 'd']] }, c: { lines: [['*', 'C']], on: ['eda'] }, d: { lines: [] }, e: { lines: [] } } };
+  assert.deepEqual(sonrakiDugumler(ep.nodes.a, ep).map(x => x.id), ['c'], 'satırsız route ilk dalıyla izlenir');
+  assert.equal(sonrakiDugumler(ep.nodes.a, ep)[0].n, ep.nodes.c);
+  assert.deepEqual(sonrakiDugumler({ choices: [['Git', 'd'], { t: 'Kal', to: 'e' }, { t: 'Yine', to: 'd' }] }, ep).map(x => x.id), ['d', 'e']);
+  const cok = { nodes: Object.fromEntries('abcdefg'.split('').map(k => [k, { lines: [] }])) };
+  assert.equal(sonrakiDugumler({ choices: 'abcdefg'.split('').map(k => ({ to: k })) }, cok).length, 4);
+  assert.deepEqual(sonrakiDugumler(null, ep), []);
 });
 
 test('hikâyelerdeki her karakterin fotogerçekçi görüntüsü var (bütün ifadeler, dosyalar yerinde)', () => {

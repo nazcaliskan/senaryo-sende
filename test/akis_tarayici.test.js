@@ -81,3 +81,35 @@ test('masaüstü: konuşan değişince kamera keser (açı değişir), ara pland
     assert.deepEqual(s.hatalar, []);
   } finally { await tarayici.close(); await sv.kapat(); }
 });
+
+// Bölüm sonu → sonraki bölüm (dizi platformu gibi): cliffhanger ekranında "Sonraki bölüm" düğmesi hemen görünür; otomatik
+// akışta düğmede geri sayım işler ve süre dolunca sonraki bölüm kendiliğinden başlar. Dokunarak oynayan (otomatik akış
+// kapalı) oyuncuda sayaç yoktur; düğmeye tek dokunuş sonraki bölümü açar.
+test('bölüm sonu: sonraki bölüm tek dokunuşla ya da geri sayımla başlar', async t => {
+  const tarayici = await tarayiciAc(['--disable-webgl', '--disable-3d-apis']);
+  if (!tarayici) { t.skip('Playwright/chromium yok'); return; }
+  const sv = await sunucuAc();
+  try {
+    for (const oto of [true, false]) {
+      const s = await sayfaAc(tarayici, 'telefon', { ayar: { muzik: 0, efekt: 0, seslendirme: false, oto } });
+      await s.goto(sv.adres, { timeout: 120000 }); await bolumBaslat(s, 'kurye', 0);
+      await s.waitForFunction(() => window.__senaryo.S.playing, null, { timeout: 30000 });
+      await s.evaluate(() => window.__senaryo.goNode('a9'));
+      for (let i = 0; i < 80 && !(await s.evaluate(() => document.getElementById('bolumSonu').classList.contains('on'))); i++) { await s.evaluate(() => window.__senaryo.advance()); await s.waitForTimeout(100); }
+      await s.waitForFunction(() => getComputedStyle(document.getElementById('bsIleri')).display !== 'none', null, { timeout: 5000 });
+      const r = await s.evaluate(() => { const b = document.getElementById('bsIleri').getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, alt: b.bottom <= innerHeight, ad: document.getElementById('bsIleri').innerText }; });
+      assert.ok(r.alt && /2\. Bölüm/.test(r.ad), 'düğme ekranda ve sıradaki bölümün adını gösteriyor: ' + JSON.stringify(r));
+      if (oto) {
+        await s.waitForFunction(() => document.getElementById('bsIleri').classList.contains('sayiyor'), null, { timeout: 8000 });
+        await s.waitForFunction(() => window.__senaryo.S.ei === 1, null, { timeout: 25000 });   // geri sayım bitti
+      } else {
+        await s.waitForTimeout(3500);
+        assert.equal(await s.evaluate(() => document.getElementById('bsIleri').classList.contains('sayiyor')), false, 'dokunma modunda sayaç yok');
+        await s.touchscreen.tap(r.x, r.y);
+        await s.waitForFunction(() => window.__senaryo.S.ei === 1, null, { timeout: 8000 });
+      }
+      assert.deepEqual(s.hatalar, []);
+      await s.context().close();
+    }
+  } finally { await tarayici.close(); await sv.kapat(); }
+});

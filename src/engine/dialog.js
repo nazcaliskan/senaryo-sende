@@ -8,13 +8,14 @@ import { normChoice } from './graph.js';
 import { applyChoice, applyNode } from './rules.js';
 import { episodesOf, isSeason, endKey } from './episodes.js';
 import { beginEpisode, saveAt, completeEpisode, finishSeason } from './sezon.js';
-import { fadeThrough, clearFade } from './transition.js';
+import { fadeThrough, clearFade, fadeAtla } from './transition.js';
 import { kararAgirligi, ONEM_ESIK } from './onem.js';
 import { N } from '../stories/_ortak.js';
 import { fmt } from '../avatar/profil.js';
 import { els, $, toast, buyukBildir, buyukKapat } from '../ui/dom.js';
 import { buyukMu, kararKaydi, soruOf } from './karar.js';
 import { loadSet, setMood, stageCast, loadCast, currentSet, setHazirla, satirGoster, kameraKay, visibleCast, cekim, kurulus, kurulusHazirla, sinemaBitir, tepkiIfade, hideCast } from '../scene/stage.js';
+import { sonrakiDugumler } from '../scene/fotograf/sonraki.js';
 import { showEnd } from '../ui/end.js';
 import { showAcilis, acilisKapat, showBolumSonu } from '../ui/bolum.js';
 import { defterGoster } from '../ui/defter.js';
@@ -114,9 +115,11 @@ function otoIlerle(dt) {
   // emniyet): ses bitti olayı hiç gelmese de satır kendiliğinden ilerler.
   const konusuyor = anlaticiKonusuyor() && satirGecen < Math.max(satirSure, sureTahmini(full) + 6 + 1.5);
   // anlatıcı sesi: okuma bitince kısa bir nefes payı
-  if (konusuyor) { sesSus = akiciMi() ? 0.2 : 0.35; sesDuyuldu = true; } else if (sesSus > 0) sesSus -= dt;
+  // aynı kişi konuşmayı sürdürüyorsa nefes payı daha da kısa: karakter akıcı konuşur, satırlar arasında boşluk olmaz
+  const surer = akiciMi() && lines[lineI + 1] && lines[lineI + 1][0] === lines[lineI][0];
+  if (konusuyor) { sesSus = akiciMi() ? (surer ? 0.08 : 0.2) : 0.35; sesDuyuldu = true; } else if (sesSus > 0) sesSus -= dt;
   // Seslendirilmiş satır: okuma süresini beklemeden ses bitince ilerle (kısa nefes payı sesSus'ta).
-  if (sesli && sesDuyuldu && !konusuyor) kalan = Math.min(kalan, akiciMi() ? 0.25 : 0.6);
+  if (sesli && sesDuyuldu && !konusuyor) kalan = Math.min(kalan, akiciMi() ? (surer ? 0.1 : 0.25) : 0.6);
   cubukYaz(Math.min(1, Math.max(0, 1 - kalan / satirSure)));
   // sıradaki altyazı parçası: ses çalıyorsa sesin ilerleyişine, yoksa parça zamanlarına göre
   if (pI < parcalar.length - 1 && !typing) {
@@ -139,7 +142,9 @@ function showLine() {
   const [k, t] = lines[lineI];
   gorselSatir(lines[lineI], fmt(t), S.node);   // GÖRSEL ANLATIM KANCASI: anlatılan nesne/olay ekranda insert olarak belirir (src/gorsel/)
   satirSure = kalan = okumaSuresi(fmt(t), ayar.hiz); satirGecen = 0; sesSus = 0; agizVar = false; agiz = 0; cubukV = -1; cubukYaz(0); sesli = false; sesDuyuldu = false;
-  seslendirmeOnYukle(S.world, lines[lineI + 1]);   // sonraki satırın sesi önceden indirilsin
+  seslendirmeOnYukle(S.world, lines[lineI + 1]);   // sonraki satırların sesi önceden indirilsin
+  if (lines[lineI + 2]) seslendirmeOnYukle(S.world, lines[lineI + 2]);
+  else if (lineI >= lines.length - 2) sesOnYukleSonraki(S.node);
   // Telefon açıkken karakter satırı mesaj balonu olur; altyazı şeridi yalnızca ilerleme çubuğunu gösterir.
   if (k !== N && telSatir(k, fmt(t), oncekiAnlati())) {
     anlaticiDur(); els.dlg.classList.add('telk'); S.speaker = null;
@@ -169,6 +174,12 @@ function showLine() {
   if (k !== N && sahnedekiler.includes(k)) sonKonusanlar = [k, ...sonKonusanlar.filter(x => x !== k)].slice(0, 4);
   satirGoster(k === N ? null : k, full, S.node && S.node.mood);
   tepkiBak(k);
+}
+
+// Düğümün son satırlarındayken sonraki düğümlerin ilk satırının sesi de indirilir (geçişte ses beklemesi olmasın).
+function sesOnYukleSonraki(n) {
+  if (!n || !S.ep) return;
+  for (const d of sonrakiDugumler(n, S.ep, 3)) { const l = (d.n.lines || []).find(x => Array.isArray(x) && !x[2]); if (l) seslendirmeOnYukle(S.world, l); }
 }
 
 // Araya girme: bu satırda tepki çipleri çıksın mı (yazarın koyduğu ya da kurallardan)
@@ -249,14 +260,18 @@ export function goNode(id, acilis) {
     if (benim !== gecis) return null;
     if (!S.playing || S.ep !== ep0) return false;
     enter();
-  }, acilis ? 80 : n.bolum ? 1000 : 40, ok => {
+  }, acilis ? 80 : n.bolum ? 850 : 40, ok => {
     busy = false;
     if (ok && S.playing && S.node === n && !n.end) { if (lines.length) ilkSatir(n, kurSure); else satirsiz(n); }
   }, acilis ? Promise.all([hazir, acilis]) : hazir);
 }
 
-// Kuruluş planı sürerken ilk altyazı bekler (son çeyreğinde gelir); dokunuş planı geçer.
+// Kuruluş planı sürerken ilk altyazı biraz bekler (planın ortasında, en geç ~0,85 sn'de gelir: mekân görünür ama akış
+// durmaz); dokunuş planı geçer.
+let sonAtla = -1e9;
 function ilkSatir(n, sure) {
+  // geçiş sırasında dokunan oyuncu beklemek istemiyor: altyazı hemen gelir (plan altında sürer)
+  if (sure && performance.now() - sonAtla < 1500) sure = 0;
   if (!sure) { els.play.classList.add('on'); showLine(); return; }
   busy = true; const benim = gecis;
   kurulusBitir = () => {
@@ -264,7 +279,7 @@ function ilkSatir(n, sure) {
     if (benim !== gecis || !S.playing || S.node !== n) return;
     els.play.classList.add('on'); showLine();
   };
-  kurT = setTimeout(() => { if (kurulusBitir) kurulusBitir(); }, sure * 1000 * 0.72);
+  kurT = setTimeout(() => { if (kurulusBitir) kurulusBitir(); }, Math.min(850, sure * 1000 * 0.55));
 }
 // Düğümün gösterilecek satırı yok (bütün satırları koşullu ve hiçbiri tutmadı): bölüm sonuysa özet, kararı varsa
 // karar ekranı, yoksa sonraki düğüm. Önceden oyun burada görünmez bir #play ile dururdu.
@@ -278,6 +293,8 @@ function satirsiz(n) {
 export function advance() {
   const node = S.node;
   if (kurulusBitir && S.playing) { sinemaBitir(); kurulusBitir(); return; }
+  // geçiş karartması (bölüm kartı) açık bekliyorsa dokunuş beklemeyi keser: dokunuş hiçbir zaman boşa gitmez
+  if (busy && S.playing && fadeAtla()) { sonAtla = performance.now(); return; }
   if (!S.playing || waitingChoice || busy || !node || node.end) return;
   if (typing) { shown = parca.length; telBitir(); return; }
   // Telefonda bekleyen mesajlar bir dokunuşla düşer; kuyruk bir nedenle boşalmazsa dokunuş yine de ilerletir.
@@ -346,7 +363,7 @@ function kararGoster(node) {
     if (mesaj) { telGonder(mesaj); els.choices.classList.remove('on'); els.play.classList.remove('karar'); sonra(750, () => goNode(c.to)); return; }
     // Seçilen seçenek kısa bir an vurgulanır, ötekiler söner; sonra hikâye ilerler.
     b.classList.add('secildi'); els.choices.classList.add('secim');
-    sonra(azHareket() ? 160 : 460, () => goNode(c.to));
+    sonra(azHareket() ? 140 : 340, () => goNode(c.to));
   };
   secenekler.forEach((c, i) => {
     const metin = fmt(c.t), mesaj = mesajSecimi(metin), agirlik = kararAgirligi(S.world, c);

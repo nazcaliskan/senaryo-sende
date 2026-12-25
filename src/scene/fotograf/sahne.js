@@ -17,7 +17,7 @@ import { bolumEsle } from '../../karakter2d/eslem.js';
 import { gorunum3d } from '../../insan/esle3d.js';
 import { parcaSecimi, parcaGovde } from './parca.js';
 import { YAZILI_AVATAR, bildirimler, kisiBildirim, plakaBildirim, plakaBul, plakaAdresi, kisiBul, kisiKimligi, kisiAdresi, plakaAilesi, DURUMLAR, IFADELER, BOYLAR } from './bildirim.js';
-import { sonrakiMekanlar } from './sonraki.js';
+import { sonrakiDugumler } from './sonraki.js';
 import { boyaTarifi, boya, maskeIstatistik } from './boya.js';
 import { AVATARLAR } from '../../insan/katalog3d.js';
 
@@ -68,6 +68,9 @@ function plakaYukle(url) {
   }
   return hazirPlakalar.get(url);
 }
+// Çözülmüş görüntünün kendisi sahneye konur (kopyası yeniden çözülebilir: geçişte ana iş parçacığı takılır); görüntü zaten
+// ekrandaysa (ör. masaüstünde plaka ve ara plan aynı yatay plaka) kopyası.
+const goruntuOf = im => (im.isConnected ? im.cloneNode() : im);
 const yonAdi = () => (dikey ? 'd' : 'y');
 function plakaBilgi(set, mood) {
   const B = plakaBildirim(); if (!B) return null;
@@ -86,7 +89,7 @@ function plakaYenile() {
   plakaYukle(p.url).then(im => {
     if (istek !== plakaIstek) return;
     const el = doc.createElement('div'); el.className = 'fplaka yeni';
-    const img = im.cloneNode(); img.alt = ''; img.draggable = false; el.appendChild(img);
+    const img = goruntuOf(im); img.alt = ''; img.draggable = false; el.appendChild(img);
     plakaK.appendChild(el);
     const eski = plaka;
     plaka = Object.assign(p, { el, img, t0: performance.now() / 1000, yonX: Math.random() < 0.5 ? -1 : 1, isikK: plakaIsik(im) });
@@ -158,8 +161,26 @@ function tonUygula() {
 // Şu anki plakanın ışık ailesi (karakter görüntüsü buna göre)
 const simdikiAile = () => plakaAilesi(curSet, curMood);
 // Duruş: her sahnede (düğümde) karakter başına A ya da B (aynı sahnede sabit; satırdan satıra değişmez)
-function pozSec(k) { let h = 2166136261; for (const ch of String((S.node && S.node.id) || sahneNo) + k) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) % 3 === 0 ? 'B' : 'A'; }
+// (düğüm kimliğinden: önceden yükleme aynı duruşun görüntüsünü indirebilsin)
+function pozAnahtari(id, k) { let h = 2166136261; for (const ch of String(id) + k) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) % 3 === 0 ? 'B' : 'A'; }
+const pozSec = k => pozAnahtari(S.dugum || (S.node && S.node.id) || sahneNo, k);
 let sahneNo = 0;
+
+// ---------------------------------------------------------------- görüntü önbelleği (karakter gövdesi ve ifade şeritleri)
+// Aynı adres bir kez indirilip çözülür (img.decode(): çözme ana iş parçacığının dışında); önceden yükleme (onYukle) ile
+// kutular aynı sözü paylaşır: sahneye giren karakterin görüntüsü çoğu kez hazırdır, geçişte boş kare görünmez.
+// Bellek: en son kullanılan RESIM_EN_COK görüntü tutulur (gövde ~10 MB çözülmüş, şerit ~1 MB).
+const resimler = new Map(), RESIM_EN_COK = 24;
+function resimAl(url) {
+  const v = resimler.get(url); if (v) { v.t = performance.now(); return v.p; }
+  const im = new Image(); im.decoding = 'async';
+  const p = new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = url; })
+    .then(() => (im.decode ? im.decode().catch(() => {}) : null)).then(() => im);
+  resimler.set(url, { p, t: performance.now() });
+  p.catch(() => resimler.delete(url));
+  if (resimler.size > RESIM_EN_COK) { let en = null; for (const [u, x] of resimler) if (u !== url && (!en || x.t < en[1].t)) en = [u, x]; if (en) resimler.delete(en[0]); }
+  return p;
+}
 
 // ---------------------------------------------------------------- karakter kutuları
 // kutu: { k, kimlik, bilgi, boy, el, ic, cv, ctx, govde, seritler{ifade: Image|Promise}, ifade, istek, durum, ... }
@@ -224,9 +245,7 @@ function kutuKimlik(kutu) {
     return;
   }
   kutu.parcaRef = null;
-  const im = new Image(); im.decoding = 'async'; im.src = kisiAdresi(kim, aile, poz === 'B' ? 'gB' : 'g', boy, kutu.bilgi.v);
-  const bekle = im.decode ? im.decode() : new Promise((ok, no) => { im.onload = ok; im.onerror = no; });
-  kutu.govdeP = bekle.then(() => { if (kutu.kimlik !== kim || kutu.aile !== aile || kutu.pozY !== poz) return; kutu.govde = im; kutu.hazir = true; kutu.kirli = true; seritAl(kutu, kutu.istek || 'notr'); seritAl(kutu, 'notr'); }, () => {});
+  kutu.govdeP = resimAl(kisiAdresi(kim, aile, poz === 'B' ? 'gB' : 'g', boy, kutu.bilgi.v)).then(im => { if (kutu.kimlik !== kim || kutu.aile !== aile || kutu.pozY !== poz) return; kutu.govde = im; kutu.hazir = true; kutu.kirli = true; seritAl(kutu, kutu.istek || 'notr'); seritAl(kutu, 'notr'); }, () => {});
   // oyuncu: boyama maskesi (düzenleyicide renk değişince tuvalde boyanır)
   if (!ayniKisi) kutu.maskeV = null;
   if (kutu.k === '__oyuncu' && kutu.bilgi.maske && !ayniKisi) {
@@ -252,10 +271,10 @@ function seritAl(kutu, ifade) {
   if (v) return v instanceof Image ? v : null;
   // kıyafet görüntüleri ifade şeritlerini avatarın kendisiyle paylaşır (bildirimde 'serit')
   const sk = kutu.bilgi.serit, sb = sk && kisiBildirim() && kisiBildirim()[sk];
-  const im = new Image(); im.decoding = 'async'; im.src = sb ? kisiAdresi(sk, kutu.aile, ifade, kutu.boy, sb.v) : kisiAdresi(kutu.kimlik, kutu.aile, ifade, kutu.boy, kutu.bilgi.v);
+  const url = sb ? kisiAdresi(sk, kutu.aile, ifade, kutu.boy, sb.v) : kisiAdresi(kutu.kimlik, kutu.aile, ifade, kutu.boy, kutu.bilgi.v);
   const kim = kutu.kimlik, aile = kutu.aile, liste = kutu.seritler;
-  liste[ifade] = (im.decode ? im.decode() : new Promise((ok, no) => { im.onload = ok; im.onerror = no; }))
-    .then(() => { if (kutu.kimlik === kim && kutu.aile === aile && kutu.seritler === liste) { liste[ifade] = im; kutu.kirli = true; } }, () => { delete liste[ifade]; });
+  liste[ifade] = resimAl(url)
+    .then(im => { if (kutu.kimlik === kim && kutu.aile === aile && kutu.seritler === liste) { liste[ifade] = im; kutu.kirli = true; } }, () => { delete liste[ifade]; });
   return null;
 }
 
@@ -468,7 +487,10 @@ function girCik(kutu, tf, x, gir) {
 // ---------------------------------------------------------------- dışa açık (stage.js aynı adlı işlevleri buraya yönlendirir)
 export function fotoMekan(set) { curSet = set || curSet; plakaYenile(); for (const k in kutular) kutuKimlik(kutular[k]); }
 export function fotoRuh(mood) {
-  curMood = mood || null; plakaYenile(); tonUygula();
+  // ruh hâli aynıysa karakter tuvalleri yeniden boyanmaz (her düğümde bütün kadroyu baştan çizmek iPhone'da kare kaçırtır);
+  // plaka değişirse plakaYenile yeni plaka gelince tonu kendisi uygular
+  const ayni = (mood || null) === curMood && !!plaka;
+  curMood = mood || null; plakaYenile(); if (!ayni) tonUygula();
   for (const k in kutular) kutuKimlik(kutular[k]);   // ışık ailesi değişmiş olabilir
   onYukle();
 }
@@ -532,17 +554,73 @@ export function fotoOyuncuIfade(ad) { oyuncuIfadeAd = ad || 'gulumse'; if (kutul
 // Aynı mekânda yeni sahne: plaka hafifçe yana kayar (kamera kayması yerine)
 export function fotoKameraKay() { if (plaka && !azHareket()) { plaka.yonX = -plaka.yonX; plaka.t0 = performance.now() / 1000 - 6; } }
 
-// Sonraki düğümlerin plakaları arka planda indirilir (geçişte bekleme olmasın)
-function onYukle() {
-  const sonraki = sonrakiMekanlar(S.node, S.ep);
-  let gecikme = 600;
-  // dikey ekranda bu mekânın geniş plakası (ara plan) ve mekân değiştiren sonraki düğümlerinki (kuruluş planı)
-  const genis = (set, mood) => { if (!dikey) return; const p = plakaBilgiYon(set, mood, 'y'); if (p) plakaYukle(p.url).catch(() => {}); };
-  setTimeout(() => genis(curSet, curMood), 1500);
-  for (const [set, mood] of sonraki) {
-    if (set === curSet && (mood || null) === curMood) continue;
-    setTimeout(() => { const p = plakaBilgi(set, mood); if (p) plakaYukle(p.url).catch(() => {}); if (set !== curSet) genis(set, mood); }, gecikme); gecikme += 400;
+// Önceden yükleme: sonraki düğümlerin plakaları ve karakterleri (gövde + o düğümde büyük olasılıkla gereken ifadeler) ve
+// bu düğümün kalan satırlarının ifadeleri arka planda indirilip çözülür (geçişte ve yeni karakter girişinde bekleme olmasın).
+// İstekler küçük aralıklarla sıraya konur: şu an ekrandaki görüntülerin çözülmesiyle yarışmasın.
+let onYukleNo = 0;
+function sirayaKoy(isler, ilk = 120, ara = 90) {
+  const no = ++onYukleNo; let i = 0;
+  const adim = () => { if (no !== onYukleNo || i >= isler.length) return; try { isler[i++](); } catch (e) { /* yok say */ } setTimeout(adim, ara); };
+  setTimeout(adim, ilk);
+}
+// Bir düğümde sahnede olacak karakterlerin görüntüleri: gövde (duruş düğüm kimliğinden) ve satırlarından tahmin edilen ifadeler.
+// d: { n: düğüm, id: düğüm kimliği, bas: kaçıncı satırdan }, kd: karakter eşlemesi (bolumEsle)
+function dugumKisileri(d, ep, kd, isler) {
+  const B = kisiBildirim(); if (!B || !d || !d.n) return;
+  const n = d.n, set = n.set || ep.set, mood = n.mood || null, ai = plakaAilesi(set, mood);
+  const on = (n.on || []).map(x => String(x).split('?')[0]).filter(k => kd[k]);
+  if (!on.length) return;
+  const ifade = {}; for (const k of on) ifade[k] = new Set(['notr', varsayilan(mood)]);
+  const ad = {}; for (const k in ep.cast || {}) ad[k] = ep.cast[k].ad || k;
+  for (const l of (n.lines || []).slice(d.bas || 0, (d.bas || 0) + 8)) {
+    if (!Array.isArray(l)) continue;
+    if (ifade[l[0]]) ifade[l[0]].add(ifadeTahmin(String(l[1] || ''), mood, 'notr'));
+    else if (l[0] === '*') { const a = anlaticiIfade(String(l[1] || ''), ad); for (const k in a) if (ifade[k]) ifade[k].add(a[k]); }
   }
+  for (const k of on) {
+    const g = gorunum3d(kd[k], dunya + '.' + k), kim = kisiBul(B, kisiKimligi(dunya, k), g.avatar); if (!kim) continue;
+    const bil = B[kim], boy = boySec(bil), aileler = bil.aileler || [''], aile = aileler.includes(ai) ? ai : aileler[0];
+    const p0 = pozAnahtari(d.id, k), poz = (bil.pozlar || ['A']).includes(p0) ? p0 : 'A', sk = bil.serit, sb = sk && B[sk];
+    isler.push(() => resimAl(kisiAdresi(kim, aile, poz === 'B' ? 'gB' : 'g', boy, bil.v)).catch(() => {}));
+    for (const f of [...ifade[k]].slice(0, 4)) if ((bil.ifade || []).includes(f))
+      isler.push(() => resimAl(sb ? kisiAdresi(sk, aile, f, boy, sb.v) : kisiAdresi(kim, aile, f, boy, bil.v)).catch(() => {}));
+  }
+}
+function plakaIsi(set, mood, isler, genisDe) {
+  isler.push(() => { const p = plakaBilgi(set, mood); if (p) plakaYukle(p.url).catch(() => {}); });
+  // dikey ekranda mekân değişince kuruluş planının geniş (yatay) plakası da gerekir
+  if (genisDe && dikey) isler.push(() => { const p = plakaBilgiYon(set, mood, 'y'); if (p) plakaYukle(p.url).catch(() => {}); });
+}
+function onYukle() {
+  const ep = S.ep, n = S.node; if (!ep || !n || !doc) return;
+  const isler = [];
+  dugumKisileri({ n, id: S.dugum, bas: 1 }, ep, kadro, isler);
+  for (const d of sonrakiDugumler(n, ep)) {
+    const set = d.n.set || ep.set, mood = d.n.mood || null;
+    if (!(set === curSet && mood === curMood)) plakaIsi(set, mood, isler, set !== curSet);
+    dugumKisileri(d, ep, kadro, isler);
+  }
+  // bu mekânın geniş plakası (ara plan)
+  if (dikey) isler.push(() => { const p = plakaBilgiYon(curSet, curMood, 'y'); if (p) plakaYukle(p.url).catch(() => {}); });
+  sirayaKoy(isler);
+}
+// Bölüm sonunda sıradaki bölümün başı (açılış düğümü ve soğuk açılıştan sonraki düğüm) önceden yüklenir.
+export function fotoBolumOnYukle(w, ep) {
+  if (!doc || !w || !ep || !ep.nodes || !ep.start) return;
+  bildirimler().then(() => {
+    const kd = bolumEsle(w, ep.cast || {}, w.id || dunya), isler = [];
+    let id = ep.start, n = ep.nodes[id];
+    for (let adim = 0; n && adim < 2; adim++) {
+      for (let r = 0; n && n.route && !n.lines && r < 4; r++) { id = n.route[n.route.length - 1][1]; n = ep.nodes[id]; }
+      if (!n) break;
+      plakaIsi(n.set || ep.set, n.mood || null, isler, true);
+      dugumKisileri({ n, id, bas: 0 }, ep, kd, isler);
+      if (!n.soguk) break;   // soğuk açılıştan sonra asıl ilk düğüm de
+      const c = n.choices && n.choices[0];
+      id = n.next || (n.route && n.route[n.route.length - 1][1]) || (c && (c.to || c[1])); n = id && ep.nodes[id];
+    }
+    sirayaKoy(isler, 200, 110);
+  });
 }
 
 
@@ -587,20 +665,22 @@ export function fotoGeziHazirla(set, mood) {
   return bildirimler().then(() => { const p = plakaBilgiYon(set, mood, 'y'); return p ? plakaYukle(p.url).catch(() => null) : null; });
 }
 let geziSayac = 0;
+// Kuruluş planı kısa tutulur (dizi gibi akış: mekânı tanıtır, bekletmez); ilk altyazı planın ortasında gelir (dialog.js).
+export const KURULUS_SURE = 1.5;
 // o: { tur: 'kurulus' | 'ara', sure (sn), baslik }. Dönen: süre (sn); plaka yoksa 0.
 export function fotoGezinti(set, mood, o = {}) {
   if (!kok || !doc) return 0;
   const p = plakaBilgiYon(set, mood, 'y'); if (!p) return 0;
   // kuruluş planı ekran açılırken hazır olmalı: plaka 0,7 sn içinde gelmezse plan atlanır (sahnenin ortasında belirmesin)
   if (o.tur === 'kurulus' && azHareket()) return 0;
-  const istek = ++geziIstek, tur = o.tur || 'ara', sure = o.sure || (tur === 'kurulus' ? 2.8 : 10), no = geziSayac++, bas0 = performance.now();
+  const istek = ++geziIstek, tur = o.tur || 'ara', sure = o.sure || (tur === 'kurulus' ? KURULUS_SURE : 10), no = geziSayac++, bas0 = performance.now();
   if (gezi) geziBitir();
   plakaYukle(p.url).then(im => {
     if (istek !== geziIstek || !S.playing) return;
     if (tur === 'kurulus' && performance.now() - bas0 > 700) return;
     // kuruluş planı ekran açılırken hazırsa birden, biraz geç geldiyse yumuşakça belirir
     const el = doc.createElement('div'); el.className = 'fgezi' + (tur === 'kurulus' && performance.now() - bas0 < 150 ? ' hemen' : '');
-    const img = im.cloneNode(); img.alt = ''; img.draggable = false; el.appendChild(img);
+    const img = goruntuOf(im); img.alt = ''; img.draggable = false; el.appendChild(img);
     kok.insertBefore(el, kadroK.nextSibling);
     // yön ve başlangıç: dönüşümlü (bir soldan, bir sağdan); ara planda rastgele bir köşe
     const yon = no % 2 ? -1 : 1, bas = tur === 'kurulus' ? (yon > 0 ? 0.12 : 0.88) : 0.2 + Math.random() * 0.6;

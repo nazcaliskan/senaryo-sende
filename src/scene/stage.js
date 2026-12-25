@@ -59,6 +59,9 @@ export function init3d() {
     // Kenar yumuşatma post.js'in MSAA hedefinde yapılır; ekran tamponunda ayrıca MSAA gereksiz (boşa bellek ve bant genişliği).
     renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, stencil: false, powerPreference: 'high-performance' });
     renderer.setPixelRatio(pikselOrani());
+    // Gölgelendirici hata denetimi (getProgramInfoLog) bağlamayı eşzamanlı bekletir: ilk çizimde ana iş parçacığı saniyelerce
+    // donar, altyazı ve dokunuşlar takılır. Paralel derleme (KHR_parallel_shader_compile) işlesin diye kapalı (?debug ile açık).
+    renderer.debug.checkShaderErrors = typeof location !== 'undefined' && /[?&]debug\b/.test(location.search);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
     renderer.shadowMap.enabled = true;
@@ -472,6 +475,8 @@ export function cekim(c) { if (FOTO) F.fotoCekim(c); }
 export function kurulus(set, mood, baslik) { return FOTO ? F.fotoGezinti(set, mood, { tur: 'kurulus', baslik }) : 0; }
 export function kurulusHazirla(set, mood) { return FOTO ? F.fotoGeziHazirla(set, mood) : Promise.resolve(null); }
 export function sinemaBitir() { if (FOTO) F.fotoGeziBitir(); }
+// Sıradaki bölümün ilk mekânı ve karakterleri bölüm sonu ekranındayken önceden indirilir.
+export function bolumOnYukle(w, ep) { if (FOTO) F.fotoBolumOnYukle(w, ep); }
 export function tepkiIfade(k, ifade) { if (FOTO) F.fotoTepkiIfade(k, ifade); }
 export function kameraKay() { if (FOTO) { F.fotoKameraKay(); return; } if (!renderer || azHareket()) return; dollyYon = -dollyYon; dollyT = 0; }
 const yumusak = x => x * x * (3 - 2 * x);

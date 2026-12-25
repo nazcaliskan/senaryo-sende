@@ -192,3 +192,5 @@ export function oyunDogrula(n, w, cast, yer = '', bolumSet = '') {
   }
   return err;
 }
+// Mini oyun sonuç kartının ekranda kalma süresi (ms): okuma hızına göre 1,3-3 sn (dokununca hemen geçer; src/ui/oyun.js).
+export const sonucSuresi = metin => Math.round(Math.min(3000, Math.max(1300, 700 + (String(metin || '').match(/[\p{L}\p{N}]+/gu) || []).length * 230)));

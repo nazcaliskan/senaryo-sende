@@ -3,7 +3,9 @@ import { episodesOf, isSeason } from '../engine/episodes.js';
 import { status, replayLosesProgress, bolumBasi } from '../engine/sezon.js';
 import { flags, guven } from '../engine/progress.js';
 import { enOnemliler, ilkAnlati, bolumFarki, ONEM_ESIK } from '../engine/onem.js';
-import { startEpisode } from '../engine/dialog.js';
+import { startEpisode, otoDurum } from '../engine/dialog.js';
+import { bolumOnYukle } from '../scene/stage.js';
+import { seslendirmeOnYukle } from '../audio/anlatici.js';
 import { fmt } from '../avatar/profil.js';
 import { $ } from './dom.js';
 import { showMenu } from './menu.js';
@@ -66,7 +68,7 @@ export function openBolumler(w) {
 // Özet alanı (önceki bölümün kararları) doldurulur ama kısa kartta gösterilmez (style.css: .ac-ozet).
 // Dönen söz, oyuncu başlatınca (ya da kart iptal edilince) çözülür.
 let acilisBitir = null, acilisT = null;
-export const ACILIS_SURE = 1200;
+export const ACILIS_SURE = 1000;
 // secenek: { sadeceOzet: başlığı gösterme (soğuk açılıştan sonra gelir), onceki: yazarın "Önceki bölümde" satırları }
 // Yazarın özeti varsa kart özeti satır satır gösterir ve okunacak kadar kalır (dokununca geçer).
 export function showAcilis(w, ep, oncekiKararlar, secenek = {}) {
@@ -94,7 +96,8 @@ export function showAcilis(w, ep, oncekiKararlar, secenek = {}) {
   return new Promise(r => {
     let bitti = false;
     // Kart en çok ACILIS_SURE kadar kalır; dokunmak, Enter ya da boşluk hemen geçer.
-    const sure = yazar.length ? Math.min(9000, ACILIS_SURE + 600 + yazar.slice(0, 4).reduce((a, t) => a + 900 + t.length * 38, 0)) : ACILIS_SURE;
+    // özetli kart okuma hızıyla kalır (satır başına ~0,5 sn + kelime başına 0,26 sn; en çok 7 sn)
+    const sure = yazar.length ? Math.min(7000, ACILIS_SURE + yazar.slice(0, 4).reduce((a, t) => a + 500 + (String(t).match(/[\p{L}\p{N}]+/gu) || []).length * 260, 0)) : ACILIS_SURE;
     const kendiliginden = setTimeout(() => acilisBaslat(), sure);
     acilisBitir = (iptal) => {
       if (bitti) return; bitti = true; acilisBitir = null; clearTimeout(kendiliginden);
@@ -137,14 +140,44 @@ function buyukOzet(box, list) {
 const olcek = (v, tur) => tur === 'guven' ? '●'.repeat(v) + '○'.repeat(5 - v) : '♥'.repeat(v) + '♡'.repeat(5 - v);
 const KARAR_EN_COK = 6;
 
+// ---------------------------------------------------------------- sonraki bölüme geçiş (dizi platformu gibi)
+// Bölüm sonu ekranında hemen "Sonraki bölüm" düğmesi çıkar (cliffhanger ekranında da): bölüm sonundan sonraki bölüme
+// en çok bir dokunuş (özete bakan oyuncu için iki). Otomatik akış açıksa düğmede geri sayım işler (SAYAC_SN) ve süre
+// dolunca sonraki bölüm kendiliğinden başlar; ekrana dokunmak, kaydırmak ya da bir tuş sayacı durdurur.
+export const SAYAC_SN = 10;
+let sayacT = null, sayacBitis = 0, sayacDugme = null;
+function sayacDur() {
+  clearInterval(sayacT); sayacT = null;
+  if (sayacDugme) { sayacDugme.classList.remove('sayiyor'); sayacDugme.style.removeProperty('--k'); const s = sayacDugme.querySelector('.bs-sayac'); if (s) s.textContent = ''; }
+  sayacDugme = null;
+}
+function sayacBaslat(btn, gecikme, git) {
+  sayacDur(); if (!btn || btn.disabled) return;
+  sayacDugme = btn; const bas = performance.now() + gecikme; sayacBitis = bas + SAYAC_SN * 1000;
+  let sp = btn.querySelector('.bs-sayac'); if (!sp) { sp = document.createElement('i'); sp.className = 'bs-sayac'; sp.setAttribute('aria-hidden', 'true'); btn.appendChild(sp); }
+  const tik = () => {
+    const t = performance.now(); if (t < bas) return;
+    if (!$('bolumSonu').classList.contains('on') || document.hidden) { if (document.hidden) sayacBitis += 250; else { sayacDur(); return; } }
+    btn.classList.add('sayiyor');
+    const kalan = Math.max(0, sayacBitis - t);
+    btn.style.setProperty('--k', (1 - kalan / (SAYAC_SN * 1000)).toFixed(3)); sp.textContent = Math.ceil(kalan / 1000);
+    if (kalan <= 0) { sayacDur(); git(); }
+  };
+  sayacT = setInterval(tik, 250);
+}
+export const sayacDurumu = () => ({ acik: !!sayacT, kalan: sayacT ? Math.max(0, (sayacBitis - performance.now()) / 1000) : 0 });
+
 // `son: true` düğümünün satırları bitince: önce "gelecek bölümde" (cliffhanger), sonra bölüm özeti.
 export function showBolumSonu() {
   const w = S.world, ep = S.ep, n = S.node, box = $('bolumSonu');
   if (!w || !ep || !n || box.classList.contains('on')) return;
   const gel = n.gelecek ? fmt(n.gelecek) : '';
   box.classList.remove('ozetli'); box.classList.add('on'); sesBolumSonu();
-  ozetDoldur(w, ep);
-  if (!gel) { box.classList.add('ozetli'); return; }
+  const git = ozetDoldur(w, ep);
+  const oto = otoDurum().acik;
+  box.classList.toggle('ileri', !!git);
+  if (!gel) { box.classList.add('ozetli'); if (git && oto) sayacBaslat($('bsSonraki'), 1500, git); return; }
+  if (git && oto) sayacBaslat($('bsIleri'), 2200, git);
   // "Gelecek bölümde: ..." öneki küçük etiket olur; metin kelime kelime belirir.
   const m = gel.match(/^\s*(Gelecek bölümde|Sonraki bölümde)\s*[:：]\s*/i);
   $('bsSon').textContent = ep.no + '. Bölümün sonu';
@@ -181,20 +214,30 @@ function ozetDoldur(w, ep) {
   // Sonraki bölüm ve günlük kilit
   const btn = $('bsSonraki'), st = next ? status(w, next.ei) : { tip: 'yakinda' }, kilit = $('bsKilit');
   btn.disabled = !(st.tip === 'siradaki' || st.tip === 'devam');
-  btn.textContent = btn.disabled ? (st.acilir ? 'Kilitli' : next ? 'Sonraki bölüm yakında' : 'Sezon bitti') : 'Sonraki bölüm';
+  btn.textContent = btn.disabled ? (st.acilir ? 'Kilitli' : next ? 'Sonraki bölüm yakında' : 'Sezon bitti') : 'Sonraki bölüm ▸';
   kilit.textContent = st.acilir ? 'Günde bir bölüm açık: ' + next.no + '. Bölüm ' + saat(st.acilir) + ' açılır.' : '';
   kilit.style.display = st.acilir ? '' : 'none';
-  btn.onclick = () => { if (!btn.disabled) startEpisode(w, next.ei, 'yeni'); };
+  if (btn.disabled) { btn.onclick = null; $('bsIleri').onclick = null; return null; }
+  const git = () => { sayacDur(); startEpisode(w, next.ei, 'yeni'); };
+  btn.onclick = e => { if (e) e.stopPropagation(); git(); };
+  const ib = $('bsIleri'); ib.querySelector('b').textContent = next.no + '. Bölüm · ' + next.ad;
+  ib.onclick = e => { e.stopPropagation(); git(); };
+  // sıradaki bölümün ilk mekânı, karakterleri ve ilk satırının sesi şimdiden indirilsin (geçişte bekleme olmasın)
+  try { bolumOnYukle(w, next); const st0 = next.nodes && next.nodes[next.start]; const l = st0 && (st0.lines || []).find(x => Array.isArray(x) && !x[2]); if (l) seslendirmeOnYukle(w, l); } catch (e) { /* yok say */ }
+  return git;
 }
 
 export function initBolum() {
   $('blKapat').addEventListener('click', () => { $('bolumler').classList.remove('on'); showMenu(); });
-  $('bsMenu').addEventListener('click', showMenu);
+  $('bsMenu').addEventListener('click', () => { sayacDur(); showMenu(); });
+  // bölüm sonu ekranında herhangi bir etkileşim (dokunma, kaydırma, tuş) geri sayımı durdurur
+  for (const ev of ['pointerdown', 'wheel', 'touchmove', 'keydown']) $('bolumSonu').addEventListener(ev, e => { if (sayacT && !(e.target && e.target.closest && e.target.closest('.sayiyor'))) sayacDur(); }, { passive: true });
+  window.addEventListener('keydown', () => { if (sayacT) sayacDur(); }, true);
   for (const id of ['bolumler', 'bolumSonu', 'acilis']) $(id).addEventListener('click', e => e.stopPropagation());
   // Açılış kartı: düğmeye ya da karta dokunmak, Enter/boşluk bölümü başlatır.
   $('acilis').addEventListener('click', acilisBaslat);
   // Bölüm sonu: cliffhanger ekranına dokunmak özete geçer.
-  const ozeteGec = () => { const b = $('bolumSonu'); if (b.classList.contains('on')) b.classList.add('ozetli'); };
+  const ozeteGec = () => { const b = $('bolumSonu'); if (b.classList.contains('on')) { sayacDur(); b.classList.add('ozetli'); } };
   $('bsCliff').addEventListener('click', ozeteGec);
   window.addEventListener('keydown', e => {
     if (e.code !== 'Space' && e.code !== 'Enter') return;

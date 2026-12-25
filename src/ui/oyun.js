@@ -5,9 +5,9 @@
 import './oyun.css';
 import { azHareket } from '../engine/state.js';
 import { noktaYeri, noktaEkranYuzde, plakadanEkrana } from '../engine/plaka_yerleri.js';
-import { TUR_ADI, VARSAYILAN_METIN, araBaslat, araDokun, araGerek, sohbetSonucu, yaziyorSure, kanitEsyalari, siraKaristir, siraBaslat, siraDokun, siraTamam } from '../engine/oyun.js';
+import { TUR_ADI, VARSAYILAN_METIN, araBaslat, araDokun, araGerek, sohbetSonucu, yaziyorSure, sonucSuresi, kanitEsyalari, siraKaristir, siraBaslat, siraDokun, siraTamam } from '../engine/oyun.js';
 
-let kok = null, aktif = null, araSayac = 0;
+let kok = null, aktif = null, araSayac = 0, sonucGit = null;
 const zamanlar = new Set();
 const sonra = (ms, f) => { const t = setTimeout(() => { zamanlar.delete(t); f(); }, ms); zamanlar.add(t); return t; };
 const temizle = () => { for (const t of zamanlar) clearTimeout(t); zamanlar.clear(); };
@@ -19,6 +19,8 @@ function kur() {
   if (kok || typeof document === 'undefined') return kok;
   kok = el('div'); kok.id = 'oyun'; kok.setAttribute('role', 'dialog'); kok.setAttribute('aria-modal', 'false');
   for (const ev of ['click', 'pointerdown', 'touchend', 'touchstart']) kok.addEventListener(ev, e => e.stopPropagation());
+  // sonuç kartı açıkken ekranın herhangi bir yerine dokunmak hikâyeye döner (dokunuş boşa gitmez)
+  kok.addEventListener('click', () => { if (sonucGit) sonucGit(); });
   document.body.appendChild(kok);
   window.addEventListener('keydown', e => {
     if (!aktif) return;
@@ -31,7 +33,7 @@ function kur() {
 
 export const oyunAcik = () => !!aktif;
 export function oyunKapat() {
-  temizle(); aktif = null;
+  temizle(); aktif = null; sonucGit = null;
   if (typeof document !== 'undefined') document.body.classList.remove('ara-acik');
   if (kok) { kok.className = ''; kok.textContent = ''; }
 }
@@ -52,7 +54,9 @@ export function oyunGoster(n, ctx) {
     kok.appendChild(kart);
     let gitti = false; const git = () => { if (gitti) return; gitti = true; const no = aktif; oyunKapat(); if (no) ctx.bitti(sonuc); };
     d.addEventListener('click', git); try { d.focus({ preventScroll: true }); } catch (e) { /* yok */ }
-    sonra(sonuc === 'gec' ? 700 : azHareket() ? 1600 : 2600, git);
+    // kart okunacak kadar kalır (kısa metin kısa sürer), dokununca hemen geçer; kartı açan dokunuş onu kapatmasın
+    sonra(250, () => { sonucGit = git; });
+    sonra(sonuc === 'gec' ? 600 : sonucSuresi(fmt(metin)), git);
   };
   aktif = { gec: () => kapan('gec'), n };
   kok.className = 'on tur-' + o.tur;
@@ -110,7 +114,7 @@ function araKur(o, govde, ilerle, kapan, ctx, n) {
       clearTimeout(kartT); kartT = sonra(Math.max(4500, String(p.t || '').length * 70), () => { if (k.isConnected) k.remove(); });
       k.addEventListener('click', () => k.remove());
       yaz();
-      if (r.bitti) { for (const x of alan.querySelectorAll('.oy-nokta')) { x.disabled = true; delete x.dataset.bot; } sonra(azHareket() ? 900 : 1700, () => kapan(r.bitti)); }
+      if (r.bitti) { for (const x of alan.querySelectorAll('.oy-nokta')) { x.disabled = true; delete x.dataset.bot; } sonra(azHareket() ? 700 : 1000, () => kapan(r.bitti)); }
     });
     alan.appendChild(b);
     return { b, p, yer: noktaYeri(set, p), yuzde: noktaEkranYuzde(set, p), x: -1, y: -1 };
@@ -248,7 +252,7 @@ function kanitKur(o, govde, ilerle, kapan, ctx) {
   goster.addEventListener('click', () => {
     if (!secili) return; goster.disabled = true; for (const x of izgara.children) { x.disabled = true; delete x.dataset.bot; } delete goster.dataset.bot;
     if (secili.tepki) { alt.textContent = ''; const k = el('div', 'oy-kart ' + (secili.sonuc === 'dogru' ? 'bulundu' : 'bos')); k.append(el('span', '', fmt(secili.tepki))); alt.appendChild(k); }
-    sonra(secili.tepki ? (azHareket() ? 1100 : 1900) : 250, () => kapan(secili.sonuc));
+    sonra(secili.tepki ? (azHareket() ? 1100 : 1500) : 250, () => kapan(secili.sonuc));
   });
   // bekçi önce eşyaya, sonra Göster'e dokunur: Göster listede eşyalardan sonra
   govde.append(izgara, goster, alt);
@@ -273,7 +277,7 @@ function siraKur(o, govde, ilerle, kapan, ctx, n) {
         for (const x of liste.children) { x.disabled = true; delete x.dataset.bot; }
         // yanlış bitince doğru sıra bir an gösterilir
         if (r.bitti) [...liste.children].forEach((x, j) => { x.querySelector('.oy-no').textContent = dizi[j] + 1; x.classList.add('goster'); });
-        sonra(azHareket() ? 800 : 1500, () => kapan(r.bitti ? 'yanlis' : 'dogru'));
+        sonra(azHareket() ? 700 : 1000, () => kapan(r.bitti ? 'yanlis' : 'dogru'));
       }
     });
     liste.appendChild(b);
