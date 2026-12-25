@@ -133,6 +133,8 @@ export const bolum10 = {
       [N, 'Minibüs trafikte ağır ağır ilerliyor. Sevgül Teyze şoföre her kavşakta yol gösteriyor; ikisi de yanlış, ama sonunda varıyorsunuz. Saat ona iki var.', 'yol_minibus'],
       [N, 'Noterin kapısında Hikmet Bey bekliyor. Telefonunda görüntülü bir arama açık; ekranda bir hastane yatağında on bir yaşlarında bir çocuk var.'],
       ['hikmet', 'Torunum. Selin. Rıza Dede’yi görmek istedi.'],
+      [N, 'Selin’in yastığının yanında dün gönderdiğiniz kutu duruyor. Kapağında Rıza Dayı’nın titrek el yazısı okunuyor: “Kaşar bol olacak.”', 'selin_kutu'],
+      [N, 'Hikmet Bey sesini alçaltıyor: “Mahalleniz Selin’e kırk bin göndermiş. Bunu hiç unutmayacağım.”', 'selin_zarf'],
       [N, 'Rıza Dayı telefonu alıp ekrana eğiliyor. “Sen bana bak” diyor. “Çıkınca sana bir tost yapacağım. Kaşarı bol. Ama önce iyileş.” Çocuk gülüyor.']],
       next: 'g10kanit' },
 

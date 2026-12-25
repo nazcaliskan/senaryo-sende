@@ -36,6 +36,8 @@ export const bolum4 = {
 
     d0: { set: 'kafe', mood: 'safak', bolum: 'Bölüm 4 · TostLab’den Teklif Var', on: ['riza', 'sevgul'], lines: [
       [N, 'Sabah beş buçuk. Kuyrukta seksen kişi var; birileri gece gelip kaldırıma üç küçük çadır kurmuş, biri termostan herkese çay dağıtıyor.'],
+      [N, 'Kapının önünde iki kasa ekmek duruyor. Üstünde Şenol Usta’nın notu var: “Yüz tane. Kuyruk benim kapıma değmesin.”', 'firin_anlasma'],
+      [N, 'Fırının önüne Şenol Usta bir zincir germiş; kuyruk fırının kapısında kesilip yola taşıyor.', 'firin_ters'],
       [N, 'Makine tezgâhın üstünde kapkara duruyor. Rıza Dayı gece eve gitmemiş, taburesinde battaniyeye sarılı uyuyakalmış.'],
       [N, 'Seni görünce doğruluyor ve hiçbir şey söylemeden makineye bakıyor. Bıyığı titriyor.'],
       ['sevgul', 'Kuyruktakilere ne diyeceksin? Tost yok mu diyeceksin? Bu kalabalık “tost yok” lafını anlamaz.'],
@@ -66,6 +68,25 @@ export const bolum4 = {
       [N, 'Çay ocağının ayağının altındaki kart Rıza Dayı’nın gözüne çarpıyor. Kartı çekip çıkarıyor, ocak yeniden sallanmaya başlıyor.', 'k3_kart_riza'],
       ['riza', 'Git dinle. Ben gitmem, kızarım. Sen git, dinle, gel bana anlat. Söz ver, anlat.', 'k3_kart_riza'],
       [N, 'Makineyi kimsenin bilmemesi gerekiyordu. Ama TostLab biliyor.']],
+      next: 'd0e' },
+
+    d0e: { set: 'kafe', on: ['riza'], lines: [
+      [N, 'Öğleden sonra rezidanstaki kadın yine geliyor. Bu kez yanında koluna girmiş yaşlı bir kadın var.'],
+      [N, 'Tahtadaki avokado yazısına bakıyor ama makine yok. “Tavada da olur mu?” diye soruyor. Annesi ise tahtanın en üstündeki kaşarlıya bakıyor.', 'k2_menu_avokado'],
+      [N, '“Annemi getirdim” diyor. “Necla. Sevgül Hanım’ın sözü üstüne.” Necla Hanım tahtadaki kırk yıllık el yazısını parmağıyla izliyor.', 'k2_menu_klasik'],
+      [N, 'Necla Hanım tezgâha eğilip fısıldıyor: “Rıza’nın makinesi mi yandı? Bizim evde seksenlerden kalma bir tost makinesi var. Kimse kullanmıyor.”'],
+      [N, 'Rıza Dayı taburesinden doğruluyor. “Necla?” diyor. “Sen o makineyi benden almıştın. Doksan birde.”']],
+      ipucu: 'Necla Hanım’ın kızı rezidansta oturuyor. Ona ne sorduğun, oradaki kapıları açabilir.',
+      choices: [
+        { t: '“Getirin Necla Hanım. Bugün makinemiz olsun.”', to: 'd0f', set: 'necla_makine', guven: { mahalle: +1 } },
+        { t: '“Sağ olun, tavayla idare ediyoruz. Rıza Dayı’nın usulü.”', to: 'd0f', set: 'necla_tesekkur', guven: { riza: +1 } },
+        { t: 'Kızına dön: “Rezidansta başka kimler sabah tost arıyor?”', to: 'd0f', set: 'necla_rezidans', guven: { kasa: +1 } }] },
+
+    d0f: { set: 'kafe', on: ['riza'], lines: [
+      [N, 'Yarım saat sonra makine bir alışveriş arabasıyla geliyor. Kapağı biraz yamuk kapanıyor ama ısınıyor.', 'necla_makine'],
+      [N, 'Necla Hanım başını sallıyor. “Annen de böyle yapardı Rıza” diyor ve tavadaki tosta uzun uzun bakıyor.', 'necla_tesekkur'],
+      [N, 'Kadın telefonunu çıkarıp sitenin grubuna yazıyor. Akşama kadar rezidanstan on iki sipariş geliyor, hepsi kaşarlı.', 'necla_rezidans'],
+      [N, 'Necla Hanım çıkarken Rıza Dayı’nın elini tutuyor. Rıza Dayı onu kapıya kadar geçiriyor, bastonu koltuğunun altında.']],
       next: 'g4sohbet' },
 
     g4sohbet: { set: 'kafe', mood: 'gece', on: ['riza'], lines: [
@@ -108,6 +129,24 @@ export const bolum4 = {
       [N, 'Ayağa kalkıp kapıya yürüyorsun. Cansu arkandan sesleniyor: “Teklif masada! Bir hafta!” Melis bir saniye duraksıyor, sonra peşinden geliyor.', 'teklif_kalk'],
       [N, 'Cansu teklif dosyasını Melis’e uzatıyor. Kapağında TostLab’in logosu, içinde Feriköy’ün haritası var ve dükkânın köşesi turuncuyla işaretlenmiş.'],
       [N, 'Haritada senin dükkânın yanındaki dükkân da işaretli: Tuncay Kokoreç.']],
+      next: 'd1c' },
+
+    d1c: { set: 'ofis', on: ['melis'], lines: [
+      [N, 'Asansöre yürürken cam duvarlı bir toplantı odasının önünden geçiyorsunuz. İçeride kimse yok, ama beyaz tahta silinmemiş.'],
+      [N, 'Tahtada Feriköy’ün kabaca çizilmiş bir krokisi var. Senin köşene bir yıldız konmuş, yanına küçük harflerle “saha: O., gece” yazılmış.'],
+      ['melis', 'Gece mi? Gece ne işleri var bizim sokakta?'],
+      [N, 'Koridorun ucunda bir asistan size doğru geliyor. Elinde bir dosya, yüzünde kibar bir gülümseme var.']],
+      ipucu: 'Bu tahta yarın silinmiş olabilir. Neyi yanına alacağına şimdi karar ver.',
+      choices: [
+        { t: 'Telefonunu çıkar, tahtanın fotoğrafını çek.', to: 'd1d', set: 'tahta_foto' },
+        { t: 'Asistana doğrudan sor: “Saha O. kim?”', to: 'd1d', set: 'tahta_sor' },
+        { t: 'Melis’e bakıp başınla tahtayı göster. Bir şey yapma.', to: 'd1d', set: 'tahta_bos', guven: { melis: +1 } }] },
+
+    d1d: { set: 'ofis', on: ['melis'], lines: [
+      [N, 'Deklanşörün sesi kapalı ama elin titriyor. Asistan yanınıza geldiğinde telefon çoktan cebinde.', 'tahta_foto'],
+      [N, 'Asistanın gülümsemesi bir an donuyor. “Saha ekibimiz” diyor. “Gece envanter sayarlar.” Sonra kapıyı kapatıp tahtanın önüne geçiyor.', 'tahta_sor'],
+      [N, 'Melis tahtaya bir kez daha bakıp gözlerini kapatıyor. Asansöre binince “Ezberledim” diye fısıldıyor.', 'tahta_bos'],
+      [N, 'Asistan sizi asansöre kadar geçiriyor ve kapı kapanana kadar orada bekliyor.']],
       next: 'd2' },
 
     d2: { set: 'ofis', on: ['melis'], sure: 12, soru: 'Melis’e ne diyeceksin?', lines: [
@@ -161,7 +200,24 @@ export const bolum4 = {
       ['riza', 'Bıyığımı mı çizmişler? Bari doğru çizselerdi. Benim bıyığım sola kıvrıktır, sağa değil.', 'k4_riza_anlat'],
       ['riza', 'Satmayacağız. Ama onlar da vazgeçmeyecek. Sen bana söz ver, her şeyi böyle anlatacaksın.', 'k4_riza_anlat'],
       [N, 'Rıza Dayı başını sallayıp telefonu Sevgül Teyze’ye veriyor. Ama haberin fotoğrafına bir kez daha bakıyor, köşedeki tabureye.', 'k4_riza_sakla'],
-      ['riza', 'Tamam. Sana inanıyorum. İnanmak zorundayım, başka kimim var?', 'k4_riza_sakla'],
+      ['riza', 'Tamam. Sana inanıyorum. İnanmak zorundayım, başka kimim var?', 'k4_riza_sakla']],
+      next: 'd3c' },
+
+    d3c: { set: 'sokak', on: ['riza', 'sevgul'], lines: [
+      [N, 'Eczacı Nermin Hanım elinde tansiyon aletiyle karşıdan geçiyor. Sevgül Teyze onu haberin yarısında aramış.'],
+      ['riza', 'Ben hasta değilim Nermin. Kolumu kimseye vermem. Kırk yıl kimseye vermedim.'],
+      [N, 'Rıza Dayı kolunu göğsüne bastırıp taburesinde geriye yaslanıyor. Nermin Hanım aleti dizine koyup sana bakıyor.'],
+      ['sevgul', 'Bu adam inattır. Ya sen ikna edersin ya da ben taburemi geri isterim.']],
+      ipucu: 'Rıza Dayı’nın kalbini bu sokakta en iyi Nermin Hanım biliyor. Bugün ölçülmezse yarın kimse bilmeyecek.',
+      choices: [
+        { t: '“Dayı, kolunu uzatırsan bu akşam emekli tostunu ben ısmarlarım.”', to: 'd3d', set: 'tansiyon_olc', guven: { riza: +1 } },
+        { t: 'Gülerek Sevgül Teyze’ye dön: “Teyze, tabure senin. Dayı ayakta otursun.”', to: 'd3d', set: 'tansiyon_olc', guven: { mahalle: +1 } },
+        { t: '“Nermin Hanım, sağ olun. Dayım istemiyorsa zorlamayalım.”', to: 'd3d', set: 'tansiyon_yok', guven: { riza: +1 } }] },
+
+    d3d: { set: 'sokak', on: ['riza', 'sevgul'], lines: [
+      [N, 'Rıza Dayı söylene söylene kolunu uzatıyor. Alet uzun süre vızıldıyor; Nermin Hanım rakamı okuyunca dudaklarını büzüyor: on yedi.', 'tansiyon_olc'],
+      [N, 'Nermin Hanım rakamı bir kâğıda yazıp Rıza Dayı’nın gömlek cebine koyuyor. “Yarın yine ölçeceğim” diyor. Rıza Dayı cevap vermiyor.', 'tansiyon_olc'],
+      [N, 'Nermin Hanım aletini kutusuna koyuyor. Giderken Sevgül Teyze’ye bir şey fısıldıyor; Sevgül Teyze başını sallıyor, yüzü gergin.', 'tansiyon_yok'],
       [N, 'Öğleden sonra beyaz zabıta arabası geliyor. Kerem iniyor ama bugün güzergâhında değil; kasketini çıkarıp doğruca içeri giriyor.']],
       next: 'd4' },
 
@@ -182,9 +238,27 @@ export const bolum4 = {
       [N, 'Kerem bir süre yere bakıyor. “Gece ikide nöbetim bitiyor” diyor. “Eve giderken yolum buradan geçebilir. Resmî değil.”', 'kerem_gec'],
       [N, 'Kerem başını sallayıp çıkıyor. Kapıda durup “Fare kaçmaz” diyor. “Fare getirilir.”', 'kerem_dinle'],
       [N, 'Kerem’in yüzü kapanıyor. “Bunu sormamalıydınız” diyor. “Size zaten fazlasını söyledim.” Arabasına binip gidiyor.', 'kerem_sor'],
+      [N, 'Necla Hanım’ın makinesi tezgâhın köşesinde duruyor; öğleden beri on iki tost çıkardı, kapağı hâlâ yamuk kapanıyor.', 'necla_makine'],
       [N, 'Akşam Bayram Usta’nın kuzeninden ikinci el bir makine geliyor. Rıza Dayı eğilip kokluyor, fişe takıyor. Makine ısınıyor ama ilk tostu biraz soluk çıkıyor.'],
       ['riza', 'Kaşarı tanımıyor. Ama öğrenir. Makineler de insanlar gibi, öğrenir.'],
       [N, 'Rıza Dayı eve gidiyor. Sen kepengi indirip içeride kalıyorsun; sabah dokuza kadar her köşeye bakman gerekiyor.']],
+      next: 'd4e' },
+
+    d4e: { set: 'kafe', mood: 'gece', on: ['tuncay'], lines: [
+      [N, 'Gece on birde kepengin altından bir tıkırtı geliyor. Tuncay eğilip başını uzatıyor; elinde iki bardak çay var.'],
+      ['tuncay', 'Bugün Maslak’a gittin, duydum. Sevgül her şeyi duyar. Ne dediler? Benim adım da geçti mi?'],
+      [N, 'Melis’in bıraktığı dosya tezgâhın üstünde. Haritada Tuncay’ın dükkânı da kırmızıyla işaretli.']],
+      ipucu: 'Tuncay bu sokakta senden uzun zamandır yaşıyor. Ona ne kadar anlatırsan o da o kadar bakar.',
+      choices: [
+        { t: 'Haritayı aç, göster: “Abi, senin dükkân da listede.”', to: 'd4f', set: 'tuncay_harita', guven: { mahalle: +1 } },
+        { t: '“Yok abi, yalnızca bizi konuştular.”', to: 'd4f', set: 'tuncay_saklama', guven: { kasa: +1 } },
+        { t: '“Abi, bu gece arka sokağa bir göz kulak olur musun?”', to: 'd4f', set: 'tuncay_nobet', guven: { mahalle: +1 } }] },
+
+    d4f: { set: 'kafe', mood: 'gece', on: ['tuncay'], lines: [
+      [N, 'Tuncay haritaya uzun süre bakıyor. Kırmızı daireyi parmağıyla bastırıp “Burası babamın yeriydi” diyor. Çayını içmeden bırakıyor.', 'tuncay_harita'],
+      [N, 'Tuncay başını sallıyor ama gözü tezgâhtaki dosyada. “Peki” diyor. “Bir şey olursa söylersin.”', 'tuncay_saklama'],
+      [N, 'Tuncay bıyığını sıvazlıyor. “Üçe kadar ciğer temizlerim zaten” diyor. “Arka pencerem avluya bakar.”', 'tuncay_nobet'],
+      [N, 'Tuncay karşıya dönüyor. Çay bardakları tezgâhta, paspas kovası seni bekliyor.']],
       next: 'g4ara' },
 
     g4ara: { set: 'kafe', mood: 'gece', lines: [

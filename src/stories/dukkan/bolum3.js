@@ -53,7 +53,18 @@ export const bolum3 = {
       ['sevgul', 'Sen, takım elbiseli! Arkandaki teyzeye yer ver. Sen, kızım, o bebek arabasıyla öne geç. Kuyruk değil burası, mahalle.'],
       [N, 'Kimse ona itiraz etmiyor. Yetmiş iki yaşındaki bir kadın yüz kişilik bir kuyruğu hiç sesini yükseltmeden düzene sokuyor.'],
       [N, 'Saat dokuzda kuyruğun ortasında güneş gözlüklü, yirmilerinin başında bir genç beliriyor. Etrafında üç kişi var ve hepsi onu çekiyor.']],
-      next: 'c1' },
+      next: 'c0c' },
+
+    c0c: { set: 'sokak', on: ['sevgul'], lines: [
+      [N, 'Saat sekizde kuyruğun ortasından bir çığlık yükseliyor. Hayri Amca’nın köpeği tasmasından kurtulmuş, selfie çubuklu turistin elindeki tostu kapmış.'],
+      [N, 'Turist bir elindeki çubuğa, bir köpeğe bakıyor. Hayri Amca nefes nefese yetişip tasmayı yakalıyor; utancından kıpkırmızı.'],
+      ['sevgul', 'Paşa! Bu köpek on iki yıldır sade ekmekten başka bir şey yemedi. Sizin tost ona bile gitmiş.'],
+      [N, 'Kuyruk gülüyor ama herkes kendi tostunu biraz daha sıkı tutuyor. Turist hâlâ ne diyeceğini bilmiyor.']],
+      ipucu: 'Hayri Amca her sabah buradan geçer. Turist bir daha geçmeyebilir.',
+      choices: [
+        { t: 'Turiste yenisini yap, Paşa’ya da bir dilim sade ekmek uzat.', to: 'c1', set: 'kopek_ekmek', guven: { mahalle: +1 } },
+        { t: 'Turiste yenisini yap. Hayri Amca’ya kibarca “Paşa’yı bugün evde bırakın” de.', to: 'c1', set: 'kopek_kov', guven: { kasa: +1 } },
+        { t: '“Feriköy’ün tadımcısıyla tanışın.” Turistle Paşa’yı yan yana çek.', to: 'c1', set: 'kopek_foto', guven: { mahalle: +1 } }] },
 
     c1: { set: 'kafe', on: ['emre', 'riza'], lines: [
       [N, 'Genç kuyruğu atlayıp tezgâha yaslanıyor. Telefonunu çevirip sana bir profil gösteriyor: bir milyon iki yüz bin takipçi.'],
@@ -123,11 +134,25 @@ export const bolum3 = {
           { t: 'Senin adını yazıp bir tane ayırırım.', y: 1, cevap: [['kerem', 'Teşekkürler. Bu konuşma tutanağa girmedi.']] },
           { t: 'Kuyruğa girersen kalır.', y: 0, cevap: [['kerem', 'Haklısınız. Kurallar kurallar.']] }] }] },
       choices: [
-        { t: 'Kerem’le kuyruk planını konuştun.', to: 'c2c', sonuc: 'iyi', adim: 'd3_viral.kerem', guven: { kerem: +1 } },
-        { t: 'Kerem’le kısa yazıştın.', to: 'c2c', set: 'g3_kerem_kisa' }] },
+        { t: 'Kerem’le kuyruk planını konuştun.', to: 'c2e', sonuc: 'iyi', adim: 'd3_viral.kerem', guven: { kerem: +1 } },
+        { t: 'Kerem’le kısa yazıştın.', to: 'c2e', set: 'g3_kerem_kisa' }] },
+
+    c2e: { set: 'sokak', on: [], lines: [
+      [N, 'Kerem gidince köşedeki fırının sahibi Şenol Usta karşına dikiliyor. Kolları una bulanmış, yüzü kıpkırmızı.'],
+      [N, 'Sabahtan beri kuyruk fırının kapısını kapatmış; müdavimleri ekmeğini alamadan geri dönmüş. Vitrindeki simitler soğumuş, satılmamış.'],
+      [N, '“Kırk yıldır yan yanayız, böyle bir şey görmedim” diyor. Senin rafların bomboş, onun rafları dolu.']],
+      ipucu: 'Yarın sabah da kuyruk olacak. Şenol Usta da yarın sabah fırınında olacak.',
+      choices: [
+        { t: '“Usta, yarın sabah bana yüz ekmek ayır. Kuyruğu da senin kapından çekeceğim.”', to: 'c2c', set: 'firin_anlasma', guven: { mahalle: +1, kasa: -1 } },
+        { t: 'Soğuyan simitlerin hepsini satın al, kuyrukta kalanlara dağıt.', to: 'c2c', set: 'firin_simit', guven: { mahalle: +2, kasa: -1 } },
+        { t: '“Kaldırım herkesin usta. Kuyruğa ben karışmam.”', to: 'c2c', set: 'firin_ters', guven: { mahalle: -1, kasa: +1 } }] },
 
     c2c: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Şenol Usta elini sıkıp yüz ekmeği sabah altıda kapına bırakacağını söyledi. Kuyruğun yönünü de tebeşirle kaldırıma çizdiniz.', 'firin_anlasma'],
+      [N, 'Simitleri kuyruğun kalanına dağıttın. Şenol Usta parayı alırken bir tanesini de kendisi yedi, ilk kez gülümsedi.', 'firin_simit'],
+      [N, 'Şenol Usta fırının camına bir kâğıt yapıştırdı: “Burası kuyruk değil, fırın.”', 'firin_ters'],
       [N, 'Öğleden sonra dükkân kapalı kalıyor; ne kaşar var ne ekmek. Gece evde, yatağın kenarında telefonunun ışığında yorumları okuyorsun.'],
+      [N, 'Turist sabahki fotoğrafı paylaşmış: Paşa, tost ve sen. Altına bin beş yüz beğeni gelmiş, biri “Asıl ünlü köpek” yazmış.', 'kopek_foto'],
       [N, 'Bin iki yüz yorum gelmiş. Çoğu gerçek ve çoğu güzel. Necmettin Bey “Kırk yıldır buradayım, ilk defa kuyruğa girdim, değdi” yazmış.'],
       [N, 'Ama gece yarısından sonra kırk tane bir yıldız düşmüş. Hepsinde aynı cümle, aynı yazım hatasıyla: “Tostda saç çıktı.”'],
       [N, 'Kırk ayrı kişi, kırk ayrı hesap ve hepsi aynı “tostda”. Hesapların profil fotoğrafları da boş.'],
@@ -185,7 +210,9 @@ export const bolum3 = {
       [N, 'Tezgâha bir kartvizit bırakıyor: turuncu, parlak, kalın kâğıt, köşesinde tost dilimi şeklinde bir logo. Kepengin dibinde gördüğün çıkartmanın aynısı.'],
       ['cansu', 'Videonuza bayıldık. Gerçekten. Bu otantiklik satın alınamaz. Biz de satın almak istemiyoruz, ortaklık konuşmak istiyoruz.'],
       ['riza', 'Ortaklık mı? Ben son ortaklığımı seksen yedide bitirdim. Hâlâ küsüz.'],
-      [N, 'Cansu gülüyor ama gözleri gülmüyor. Bakışı tabelada, semaverlerde ve köşedeki tahta taburede geziniyor.']],
+      [N, 'Cansu gülüyor ama gözleri gülmüyor. Bakışı tabelada, semaverlerde ve köşedeki tahta taburede geziniyor.'],
+      [N, 'Çekmeceden sakladığın çıkartmayı çıkarıp kartın yanına koyuyorsun. Logo birebir aynı. Cansu ikisine bakıyor ve ilk kez bir an duraksıyor.', 'cikartma_sakla'],
+      [N, 'Melis’in dün geceki mesajı aklına geliyor: “Logo bir yerden tanıdık.” Şimdi nereden tanıdık olduğu belli.', 'cikartma_melis']],
       tepki: [{ satir: 4, secenekler: [{ t: 'Ne ortaklığı?', y: 0, cevap: 'Yarın Maslak’ta anlatayım, yirminci kat.' }, { t: '(kartı çevir)', y: 0 }, { t: 'Siz kimsiniz ya?', y: -1, cevap: 'Sizi en çok büyütecek kişiyim.' }] }],
       next: 'c4' },
 
@@ -222,8 +249,28 @@ export const bolum3 = {
       ['tuncay', 'TostLab dedin, değil mi? Geçen ay bir kız gelmiş, benim dükkânı da sormuş. “Satılık mı?” diye. Kovdum.'],
       ['riza', 'Bizimkini sormadılar. Bizimkini Hikmet’e sordular.'],
       [N, 'İkisi bir süre konuşmadan sokağa bakıyor. Bir kedi rögar kapağının üstünde uzanmış, ikisini de izliyor.'],
+      [N, 'Hayri Amca akşam yürüyüşünden dönerken Paşa koşup Rıza Dayı’nın ayağının dibine yatıyor. Sabahki ekmeği unutmamış.', 'kopek_ekmek'],
+      [N, 'Hayri Amca akşam yürüyüşünü karşı kaldırımdan yapıyor; Paşa’nın tasmasını kısa tutmuş.', 'kopek_kov'],
       ['tuncay', 'Rıza abi, yirmi beş yıl kavga ettik. Ama bu sokakta turuncu tabela istemem.'],
       ['riza', 'Ben de istemem. Ama benim isteyip istemediğime artık bakmıyorlar.']],
+      next: 'c4e' },
+
+    c4e: { set: 'sokak', mood: 'gece', on: ['riza', 'tuncay'], lines: [
+      [N, 'Saat on bire geliyor. Sokağın başından bir motosiklet ağır ağır geçiyor; sürücü kaskın camını kaldırmış, dükkâna bakıyor.'],
+      [N, 'Motosiklet köşede duruyor ama motoru kapanmıyor. Tuncay kaşlarını çatıyor.'],
+      ['tuncay', 'Bu üçüncü geçişi. Akşamdan beri dolanıyor. Benim dükkâna bir kere bile bakmadı.'],
+      ['riza', 'Benim zamanımda böyle dolanana çay ısmarlardık. Ya utanır ya konuşur.']],
+      ipucu: 'Motosikletli kim olursa olsun bu sokağı biliyor. Senin onu ne kadar tanıyacağın sana kalmış.',
+      choices: [
+        { t: 'Kalk, motosiklete doğru yürü.', to: 'c4f', set: 'motor_yuru', guven: { mahalle: +1 } },
+        { t: 'Telefonunu çıkar, plakanın fotoğrafını çekmeye çalış.', to: 'c4f', set: 'motor_foto' },
+        { t: '“Boş ver dayı, kepengi kapatalım.”', to: 'c4f', set: 'motor_bosver', guven: { riza: +1 } }] },
+
+    c4f: { set: 'sokak', mood: 'gece', on: ['riza', 'tuncay'], lines: [
+      [N, 'İki adım atınca motosiklet gaz verip gidiyor. Kaskın altından turuncu bir yaka ipi sallanıyor.', 'motor_yuru'],
+      [N, 'Fotoğraf bulanık çıkıyor. Plakanın yalnızca son iki rakamı okunuyor: yedi sekiz.', 'motor_foto'],
+      [N, 'Rıza Dayı başını sallayıp kalkıyor. Motosikletin sesi uzaklaşırken kepengin anahtarını sana uzatıyor.', 'motor_bosver'],
+      [N, 'Tuncay karşıya dönerken omzunun üstünden “Yarın ben de bakarım” diyor. Sokak yeniden sessizleşiyor.']],
       next: 'c5' },
 
     c5: { set: 'kafe', mood: 'gece', on: ['riza'], son: true, lines: [

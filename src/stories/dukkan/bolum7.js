@@ -48,6 +48,8 @@ export const bolum7 = {
       [N, 'Rıza Dayı elini uzatıp yanağına dokunuyor. “Dükkân bir bahane” diyor. “Asıl iş sen gel diye.”', 'soz_yaninda'],
       [N, 'Rıza Dayı kahkaha atıyor, hemşire telaşlanıyor. “Avokado ne lan?” diyor ve sedye kapıdan içeri giriyor.', 'soz_saka'],
       [N, 'Kapı kapanıyor. Annen plastik bir sandalyeye çöküyor, sen de yanına oturuyorsun.'],
+      [N, 'Koridorun ucundan İsmet Amca serumunu sürükleyerek geliyor. “Rıza’ya söyle” diyor, “tostu hâlâ ağzımda.” Annen ilk kez gülümsüyor.', 'oda_tost'],
+      [N, 'Koridorun ucundan İsmet Amca serumunu sürükleyerek geliyor. Hiçbir şey söylemeden annenin yanına oturup ameliyathanenin kapısına bakıyor.', 'oda_sohbet'],
       [N, 'Telefonun titriyor. Tuncay yazmış: “Dükkânın önüne gel. Bir şey göstereceğim. Rıza abi ameliyattayken göstermem lazım.”'],
       ['anne', 'Git. Ben buradayım. Bir şey olursa yazarım, sen de bana yaz. Sürekli yaz.']],
       next: 'g1' },
@@ -86,6 +88,25 @@ export const bolum7 = {
       [N, 'Emre tezgâhı kurarken bir yandan yayına hazırlanıyor; halka ışığını bir sandalyeye bantlıyor.', 'k2_emre_al'],
       [N, 'Emre kuyruğun başında; dükkânda çalışmıyor ama bugün önlüğünü kendisi getirmiş. “Gönüllüyüm” diyor. “Bugün herkes gönüllü.”', 'k2_emre_yok'],
       ['sevgul', 'Hadi bakalım. Rıza ameliyattan çıkana kadar bu sokakta bir tek boş masa kalmayacak.']],
+      next: 'g1d' },
+
+    g1d: { set: 'sokak', on: ['kerem', 'sevgul'], lines: [
+      [N, 'Saat on birde Kerem geliyor. Bugün üniformalı; elinde koçan değil, bir form var.'],
+      ['kerem', 'Sokağı kapatmak için etkinlik izni lazım. Belediyeye dilekçe verilir, iki gün sürer.'],
+      ['kerem', 'Bugün yapabileceğim tek şey şu: kaldırımlar masa, yol açık. Yol kapanırsa ben yazmasam başkası yazar.'],
+      [N, 'Albay’ın planında masalar yolun ortasına kadar uzanıyor. Sevgül Teyze kollarını kavuşturmuş, Kerem’e bakıyor.']],
+      ipucu: 'Kerem kuralı esnetmez. Ama kuralın içinde sana yer açabilir.',
+      choices: [
+        { t: '“Yol açık kalsın. Albay planı kaldırıma göre yeniden çizsin.”', to: 'g1e', set: 'izin_kaldirim', guven: { kerem: +1 } },
+        { t: '“Dilekçeyi şimdi yazalım. Sen götür, belki öğlene çıkar.”', to: 'g1e', set: 'izin_dilekce', guven: { kerem: +1, mahalle: +1 } },
+        { t: '“Bir günlüğüne görmezden gel Kerem. Rıza Dayı ameliyatta.”', to: 'g1e', set: 'izin_rica', guven: { kerem: -1, mahalle: +1 } }] },
+
+    g1e: { set: 'sokak', on: ['kerem', 'sevgul'], lines: [
+      [N, 'Albay planına bakıp iç çekiyor, sonra tebeşirle yolu siliyor. “Dar cephe” diyor. “Zor ama olur.”', 'izin_kaldirim'],
+      [N, 'Kerem dilekçeyi arabasının kaputunda, senin ağzından yazıyor. Yarım saat sonra mesaj atıyor: “Onaylandı. Saat ikiden gece ona kadar.”', 'izin_dilekce'],
+      [N, 'Kerem kasketini çıkarıp bir süre elinde tutuyor. “Ben görmezden gelirim” diyor. “Ama müdürüm görmezden gelmez.”', 'izin_rica'],
+      [N, 'Sevgül Teyze Kerem’in arkasından bakıp “Bu çocuk iyi” diyor. “Bıyık bıraksa daha iyi.”'],
+      [N, 'Albay tahtasını koltuğunun altına alıp Kerem’e asker selamı veriyor. Kerem ne yapacağını bilemeyip kasketine dokunuyor.']],
       next: 'g7ara' },
 
     g7ara: { set: 'sokak', on: ['sevgul'], lines: [
@@ -106,6 +127,10 @@ export const bolum7 = {
 
     g2: { set: 'sokak', on: ['sevgul', 'tuncay', 'emre', 'melis'], lines: [
       [N, 'Öğlen sokak bir festival alanına dönüşüyor. İki kaldırım da masalarla dolu; Kerem gelip ölçüyor, yüzde otuzu biraz aşmış ama metreyi cebine koyuyor.'],
+      [N, 'Hayri Amca’nın köpeği Paşa masaların arasında dolaşıyor. Birisi boynuna “Hissedar” yazılı bir kurdele bağlamış.', 'kopek_ekmek'],
+      [N, 'Sokağın iki ucuna belediyenin bariyerleri konmuş. Bariyerdeki kâğıdın altında Kerem’in imzası var.', 'izin_dilekce'],
+      [N, 'Masalar kaldırımlara sıkışmış, yol açık. Geçen arabalar yavaşlayıp camlarını açıyor; bir taksici kornaya basıp tost istiyor.', 'izin_kaldirim'],
+      [N, 'Saat ikide köşede başka bir zabıta arabası duruyor. Kerem onunla uzun uzun konuşuyor, sonra araba gidiyor; Kerem’in yüzü gergin.', 'izin_rica'],
       [N, 'Sevgül Teyze sokağın ortasında bir sandalyenin üstünde, elinde Tuncay’ın megafonu. Emekliler kuyrukta, ellerinde ilaç kutuları ve emekli kartları.'],
       ['sevgul', 'Kırk yıl bu dükkândan tost yedik! Şimdi bu dükkânı biz yedireceğiz!'],
       [N, 'Kuyruk alkışlıyor. Tostlar çıkmaya başladığında Melis sana dönüyor; bir fiyat belirlemen gerekiyor.'],
@@ -124,8 +149,27 @@ export const bolum7 = {
       ['sevgul', 'Bakın evlatlarım. Bu dükkân kırk yıl bizi doyurdu. Şimdi bir şirket gelip alacakmış. Almasın. Herkes bir tost alsın. Bir tost, bir hisse.'],
       [N, 'Yayının altına yorumlar akıyor. Almanya’dan biri “Annem Feriköylüydü, bir hisse benden” yazıp bağış linkine tıklıyor; ardından Hollanda’dan, İzmir’den, Kars’tan.'],
       ['emre', 'Bayram Usta yazdı! Kars’tan! “Kırk yıllık müşterimin dükkânına bir teker kaşar benden” diyor!'],
+      [N, 'Emre’nin geceki bağış yayınından gelenler de tahtaya ekleniyor: yüz otuz bin. Gönderenlerin yarısı adını yazmamış.', 'emre_bagis'],
       [N, 'Kerem kalabalığın içinden geçip metresini bir kez daha açıyor, sonra kapatıyor. Yanına gelip “Bugün metrem bozuk” diyor, yüzü ciddi.'],
-      [N, 'Yayının sayacı fırlıyor. Kalabalığın arasında turuncu askılı bir sırt çantası taşıyan yabancı biri dükkânın yan duvarındaki elektrik panosunun fotoğrafını çekiyor ve hızla uzaklaşıyor.']],
+      [N, 'Yayının sayacı fırlıyor. Kalabalığın arasında turuncu askılı bir sırt çantası taşıyan yabancı biri dükkânın yan duvarındaki elektrik panosunun fotoğrafını çekiyor.']],
+      next: 'g2c' },
+
+    g2c: { set: 'sokak', on: ['kerem'], lines: [
+      [N, 'Adam bir fotoğraf daha çekiyor; bu kez panonun kapağını açıp içini. Sonra telefonunu cebine koyup kuyruğa giriyor, tost için gelmiş gibi.'],
+      [N, 'Kimse ona bakmıyor; herkes Sevgül Teyze’nin yayınında. Kerem kalabalığın öbür ucunda, sırtı size dönük.']],
+      ipucu: 'Bu adam yüzünü göstermek istemiyor. Ne kadarını göreceğine sen karar ver.',
+      choices: [
+        { t: 'Kuyruğa sen de gir, iki kişi arkasında dur.', to: 'g2d', set: 'askili_takip' },
+        { t: 'Tezgâhın arkasından onun fotoğrafını çek.', to: 'g2d', set: 'askili_foto' },
+        { t: 'Kerem’e işaret et: “Şu adam panoyu açtı.”', to: 'g2d', set: 'askili_kerem', guven: { kerem: +1 } }] },
+
+    g2d: { set: 'sokak', on: ['kerem'], lines: [
+      [N, 'Adam kuyrukta iki kez arkasına bakıyor. Sıra ona gelince tost almadan çıkıp kalabalığa karışıyor; çantasının askısı bir an ışıkta parlıyor.', 'askili_takip'],
+      [N, 'Fotoğrafta yüzü yarım çıkıyor: sakallı, otuzlarında, kulağında kablosuz kulaklık. Fotoğrafı telefonunda ayrı bir klasöre koyuyorsun.', 'askili_foto'],
+      [N, 'Kerem kalabalığı yararak panoya yürüyor. Adam onu görünce yön değiştiriyor; Kerem panonun kapağını kapatıp not defterine bir şey yazıyor.', 'askili_kerem'],
+      [N, 'Kuyrukta rezidanstaki genç adam var; tostunu iade etmek isteyen. Bu kez yanında altı arkadaşı var ve hepsi hisse makbuzu istiyor.', 'iade_anlat'],
+      [N, 'Japon rehber yayına yazıyor: “Avokado ne!” Altında kırk kişilik grubun fotoğrafı, hepsi elinde bir tostla.', 'turist_hep'],
+      [N, 'Hoparlörden Sevgül Teyze’nin sesi geliyor: “Kırk tost daha!” Panonun kapağı rüzgârda hafifçe tıkırdıyor.']],
       next: 'g7sohbet' },
 
     g7sohbet: { set: 'sokak', on: ['emre'], lines: [
@@ -165,6 +209,25 @@ export const bolum7 = {
       [N, 'Telefonun çalıyor. Annen. Sesi titriyor ama bu kez başka türlü.'],
       [N, '“Çıktı” diyor annen. “Doktor iyi dedi. Uyandı. İlk sorduğu şey dükkân.”'],
       [N, 'Sokakta bir alkış kopuyor. Biri duymuş, biri söylemiş; Sevgül Teyze megafonu kapıp “Rıza çıktı!” diye bağırıyor.']],
+      next: 'g3e' },
+
+    g3e: { set: 'sokak', on: ['tuncay'], lines: [
+      [N, 'Akşam yedide kalabalığın arasından sırtında kitap dolu bir çantayla genç bir kız Tuncay’ın tezgâhına yürüyor. Tuncay’ın kızı Elif, hukuk dördüncü sınıf.'],
+      [N, 'Elif babasının boş tezgâhına, sonra kavanozun durduğu yere bakıyor. “Babam ortak olmuş” diyor. “Bana sormadan.”', 'k7_kavanoz_ortak'],
+      [N, 'Elif kavanozun durduğu yere bakıyor. “Babam borç vermiş” diyor. “Senedi var mı?”', 'k7_kavanoz_borc'],
+      [N, 'Elif tezgâhtaki kavanozu görüp gülümsüyor. “Babam bunu size vermek istemiş” diyor. “Siz almamışsınız.”', 'k7_kavanoz_red'],
+      [N, 'Elif’in elinde yedinci maddenin fotokopisi var; babası göstermiş. Kenarına kurşun kalemle notlar almış.']],
+      ipucu: 'Elif hukuk okuyor ve babasının parasını herkesten iyi biliyor. Onu nasıl karşıladığın ileride bir masada önemli olabilir.',
+      choices: [
+        { t: '“Elif, şu notlarını bize anlatır mısın? Avukatımız emekli, sen tazesin.”', to: 'g3f', set: 'elif_oku', guven: { mahalle: +1 } },
+        { t: '“Senet yazalım Elif. Ne istiyorsan yazalım.”', to: 'g3f', set: 'elif_senet', guven: { kasa: -1, mahalle: +1 } },
+        { t: '“Elif, bu baban ile benim aramda.”', to: 'g3f', set: 'elif_ters', guven: { mahalle: -1 } }] },
+
+    g3f: { set: 'sokak', on: ['tuncay'], lines: [
+      [N, 'Elif bir masanın kenarına oturup notlarını okuyor: önalımda bedel şişirilirse itiraz edilebilir, bağımsız ekspertiz istenebilir. Melis bunu tablosuna kırmızıyla yazıyor.', 'elif_oku'],
+      [N, 'Elif bir peçeteye iki satır yazıp ikinize imzalatıyor. Tuncay peçeteyi katlayıp gömleğinin cebine koyuyor: “Bu benim en değerli senedim.”', 'elif_senet'],
+      [N, 'Elif omuz silkip babasının yanına gidiyor. Tuncay kızına bir şey söylüyor; Elif bir daha bu tarafa bakmıyor.', 'elif_ters'],
+      [N, 'Sokağın ampulleri yanıyor. Tuncay kızının çantasını omzuna alıp kalabalığa bakıyor.']],
       next: 'g3c' },
 
     g3c: { set: 'sokak', mood: 'gece', on: ['tuncay', 'melis', 'kerem'], lines: [
@@ -173,9 +236,30 @@ export const bolum7 = {
       ['melis', 'Bugün iki milyon dört yüz bin. Hisse olarak. Tek günde.', 'k6_yardim_kabul'],
       ['melis', 'Bugün bir milyon dokuz yüz bin. Hisse olarak. Zarfı almasaydın da mahalle geldi.', 'k6_yardim_red'],
       ['tuncay', 'Bugün kokoreç satmadım biliyor musun? Bir porsiyon bile. Bütün gün tost yaptım. Rıza abi duyarsa beni evlat edinir.'],
+      [N, 'Melis’e festivalde çektiğin fotoğrafı gösteriyorsun. Yüzü büyütüp kaşlarını çatıyor: “Bunu Maslak’ta gördüm. TostLab’in güvenlik danışmanı.”', 'askili_foto'],
+      [N, 'Tuncay boş kavanozu kendi tezgâhına ters çevirip koymuş. Kapağının üstüne keçeli kalemle “Ortak” yazmış.', 'k7_kavanoz_ortak'],
       [N, 'Sevgül Teyze taburesinde uyuyakalmış. Megafon kucağında, bir eli hâlâ çay bardağında. Kimse onu uyandırmaya kıyamıyor.'],
       [N, 'Kerem sokağın başında duruyor. Nöbeti bitmiş ama gitmemiş; elinde iki simit var.'],
+      [N, 'Simitlerin altında katlanmış bir kâğıt görüyorsun: müdürlükten yazılı uyarı. Kerem fark ettiğini görünce kâğıdı cebine sokuyor.', 'izin_rica'],
+      [N, 'Belediyenin bariyerlerini Kerem tek başına toplamış, kaldırımın kenarına dizmiş. Sabah depoya kendisi götürecek.', 'izin_dilekce'],
       [N, 'Melis’in elinde iki karton bardak kahve var. Birini sana uzatırken Kerem’in simitlerine bakıyor.']],
+      next: 'g3g' },
+
+    g3g: { set: 'sokak', mood: 'gece', on: ['melis'], lines: [
+      [N, 'Masadaki kumbarayı kaldırıyorsun. Pembe, plastik, bir domuz; altında yapıştırma bir etiket var: “Defne, 3-B.”'],
+      [N, 'Öğlen bir çocuk kumbarasını getirmişti ama kimse adını sormamıştı. Kumbara ağır; içinde bozukluklar şıngırdıyor.'],
+      ['melis', 'Hisse hesabına mı yazalım? Yoksa bu bir çocuğun bütün parası mı, bilmiyorum.']],
+      ipucu: 'Defne bu kumbarayı sana kendi eliyle getirdi. Ona ne döneceği, bir kapıyı açabilir.',
+      choices: [
+        { t: 'Kumbarayı aç, say, hisseye yaz.', to: 'g3h', set: 'kumbara_say', guven: { kasa: +1 } },
+        { t: '“Yarın Defne’yi buluruz. Kumbarası da makbuzu da kendisine.”', to: 'g3h', set: 'kumbara_iade', guven: { mahalle: +1 } },
+        { t: 'Uyuyan Sevgül Teyze’nin kucağına bırak: “Teyze bulur.”', to: 'g3h', set: 'kumbara_sevgul', guven: { mahalle: +1 } }] },
+
+    g3h: { set: 'sokak', mood: 'gece', on: ['melis', 'kerem'], lines: [
+      [N, 'Kumbaradan tam iki yüz on dört lira ve bir düğme çıkıyor. Melis tahtaya yazarken “Defne” adını ayrı bir satıra koyuyor.', 'kumbara_say'],
+      [N, 'Melis bir makbuz kesiyor, üstüne “Rıza’nın Yeri hissedarı Defne” yazıyor. Kumbarayla birlikte çantana koyuyorsun.', 'kumbara_iade'],
+      [N, 'Sevgül Teyze uykusunda kumbaraya sarılıyor. Kerem gülmemek için dudağını ısırıyor.', 'kumbara_sevgul'],
+      [N, 'Telefonun titriyor. Annen yazmış: “Uyandı yine. Seni soruyor.”']],
       next: 'g3d' },
 
     g3d: { set: 'hastane', mood: 'gece', on: ['melis', 'kerem'], lines: [

@@ -133,6 +133,25 @@ export const bolum2 = {
       [N, 'Kadın avokadolu tostun fotoğrafını çekip “Feriköy’ün gizli hazinesi” diye paylaşıyor. Rıza Dayı kapıda, fotoğrafın kadrajına girmemek için taburesini çekiyor.', 'k2_menu_avokado'],
       ['riza', 'Yüz seksen lira. Seksen dörtte bu parayla bu dükkânı alırdım.', 'k2_menu_avokado'],
       [N, 'Kadın çıkarken kapıdaki boş tabureye, Sevgül Teyze’nin yerine bakıp “Ne kadar otantik” diyor. Sevgül Teyze sesini çıkarmıyor, ama çayını o gün iki kere tazeletiyor.']],
+      next: 'b2d' },
+
+    b2d: { set: 'kafe', on: ['riza'], soru: 'Nuri Bey’e veresiye yazacak mısın?', lines: [
+      [N, 'Öğleden sonra ikide Nuri Bey geliyor. Bu kez cebinden para çıkarmıyor, ceketinin düğmesiyle oynayıp duruyor.'],
+      [N, 'Bankamatik sabah kartını yutmuş, maaşı da yarın yatacakmış. Sesini alçaltıp “Bir tost, bir çay” diyor. “Yarın getiririm.”'],
+      ['riza', 'Veresiye defteri tezgâhın altında, mavi kapaklı olan. Kırk yıldır o defterden kimse kaçmadı.'],
+      [N, 'Melis’in tablosunda veresiye diye bir satır yok. Nuri Bey kapıda bekliyor, gözü menü tahtasında.']],
+      ipucu: 'Mavi defter kırk yıldır bu tezgâhın altında. Mahalle onu senden daha iyi tanıyor.',
+      choices: [
+        { t: 'Mavi defteri aç, Nuri Bey’in adını yaz: “Bir emekli tostu, bir çay.”', to: 'b2e', set: 'veresiye_nuri', guven: { mahalle: +1 } },
+        { t: '“Bugün benden Nuri Bey. Defter falan yok.”', to: 'b2e', set: 'nuri_ikram', guven: { riza: +1, kasa: -1 } },
+        { t: '“Kusura bakmayın, artık veresiye yok. Yarın gelin, çayınız benden.”', to: 'b2e', set: 'veresiye_yok', guven: { kasa: +1, mahalle: -1 } }] },
+
+    b2e: { set: 'kafe', on: ['riza', 'sevgul'], lines: [
+      [N, 'Defterin son dolu sayfası geçen aydan. Nuri Bey’in adını yazarken bir üst satırda Şükrü Kaya adını görüyorsun; dört aydır kapanmamış.', 'veresiye_nuri'],
+      [N, 'Nuri Bey tostunu yerken hiçbir şey söylemiyor. Çıkarken tezgâha bir değil, iki lokum bırakıyor.', 'nuri_ikram'],
+      [N, 'Nuri Bey başını sallayıp çıkıyor. Kaldırımda Sevgül Teyze’nin yanında durup bir şey söylüyor; Sevgül Teyze dönüp sana bakıyor.', 'veresiye_yok'],
+      ['sevgul', 'Nuri otuz yıl bu mahallenin mektubunu taşıdı. Bir çay için defter mi açılır, kapanır mı, sen bilirsin.', 'veresiye_yok'],
+      [N, 'Rıza Dayı defteri tezgâhın altına geri koyuyor. Karşı kaldırımdan Tuncay’ın sesi geliyor; birine kaşarın fiyatını anlatıyor.']],
       next: 'b3' },
 
     b3: { set: 'sokak', on: ['tuncay', 'riza'], lines: [
@@ -217,7 +236,17 @@ export const bolum2 = {
       [N, 'Melis omuz silkiyor. “Sen bilirsin” diyor, ama tablosunda bir hücreyi sarıya boyuyor ve yanına küçük bir soru işareti koyuyor.', 'melis_birak'],
       [N, 'Rıza Dayı kepengin altından çıkıp eve giderken Melis arkasından bakıyor. “Senin dayın bir şey biliyor” diyor. “Zincir deyince eli titredi.”'],
       [N, 'Sen de fark ettin. Rıza Dayı’nın elinde simit değil, gömleğinin cebinden çıkardığı sarı ruhsat vardı ve onu sıkıca tutuyordu.']],
-      next: 'g2emre' },
+      next: 'b4n' },
+
+    b4n: { set: 'sokak', mood: 'gece', on: [], lines: [
+      [N, 'Kepengi indirirken eğiliyorsun. Alt çıtada, dün gece zarfın düştüğü yerde yeni bir turuncu çıkartma var.'],
+      [N, 'Aynı tost dilimi, aynı tek kelime: “Yakında.” Dün gece gördüğün çıkartma bu sabah yoktu; biri sökmüş, akşam da yenisini yapıştırmış.'],
+      [N, 'Sokakta kimse yok. Tuncay’ın kepengi inik, fırının ışığı sönük; yalnızca köşedeki rezidansın lobisi aydınlık.']],
+      ipucu: 'Çıkartmayı kim yapıştırdıysa yarın da gelecek. Ondan elinde ne kalacağına karar ver.',
+      choices: [
+        { t: 'Tırnağınla kazı, çöpe at.', to: 'g2emre', set: 'cikartma_at' },
+        { t: 'Bıçağın ucuyla dikkatle kaldır, katlamadan çekmeceye koy.', to: 'g2emre', set: 'cikartma_sakla' },
+        { t: 'Fotoğrafını çekip Melis’e gönder: “Bu kimin logosu?”', to: 'g2emre', set: 'cikartma_melis', guven: { melis: +1 } }] },
 
     g2emre: { set: 'kafe', on: ['emre'], lines: [
       [N, 'Gece dokuzda telefonun titriyor. Emre üç metre ötede oturuyor ama yüz yüze konuşmak yerine yazmayı seçmiş.']],
@@ -245,6 +274,9 @@ export const bolum2 = {
       [N, 'Gece yarısını geçerken Rıza Dayı arıyor. Sesi uykulu ve şaşkın.'],
       ['riza', 'Yeğenim, Sevgül aradı. Torunu aramış, ben televizyona çıkmışım. Hangi televizyon? Ben bugün hiç televizyona çıkmadım.'],
       [N, 'Telefonu kapatınca mahalle grubunda mesajlar birikmiş. Tuncay “Rıza abi ünlü oldu, kokoreçte de çekim var mı?” yazmış, Sevgül Teyze üç tane dua emojisi göndermiş.'],
+      [N, 'Grupta Nuri Bey’in ilk mesajı da duruyor: “Kartım çıktı. Borcum yarın sabah tezgâhta.”', 'veresiye_nuri'],
+      [N, 'Sevgül Teyze gruba bir şey yazmamış. Sana ayrıca yazmış: “Nuri bugün eve çaysız döndü.”', 'veresiye_yok'],
+      [N, 'Melis’in linkinin altında bir mesaj daha var: “Çıkartmadaki logo bir yerden tanıdık. Yarın bakarım.”', 'cikartma_melis'],
       [N, 'Bir de bilinmeyen bir hesaptan özel mesaj gelmiş, turuncu bir profil resmiyle: “Harika içerik! Bir görüşme ayarlayalım mı?” Mesajı açmadan bırakıyorsun.'],
       [N, 'Sayaç bir buçuk milyonu geçiyor. Yarın sabah altıda kepengi kaldırdığında karşında kaç kişi olacağını düşünüyorsun ve uyuyamıyorsun.']],
       gelecek: 'Kuyruk köşeyi dönüyor, kaşar bitiyor, Zabıta Kerem kaldırımı ölçüyor ve kalabalığın içinde siyah takım elbiseli bir kadın kartvizit dağıtıyor.' }

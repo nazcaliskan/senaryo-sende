@@ -97,3 +97,41 @@ ve kalıcı `k<bölüm>_<konu>_<seçim>` bayrağı koyar. Gizli ölçer `turuncu
 - e_franchise (karanlık): turuncu>=4 (en az iki "turuncu" karar ya da Cansu planı).
 - e_plaza (sapma): k8_plaza_dusun (Emre işe alınmışsa açılabilen karar).
 Her sondan önce bolum10.js'te bir ep_<son> düğümü oyuncunun büyük kararlarını adıyla anar (en az üç koşullu satır). Sonların `ipucu`'su sonlar.js'te.
+
+## Genişletme (2026-12, ikinci geçiş: 2-9. bölümler 2.200+ kelime)
+Omurga, sonlar ve koşulları değişmedi. Yeni küçük bayraklar yalnızca satır/seçenek değiştirir; büyük karar eklenmedi.
+Yeni yan kişiler yalnızca anlatıcı satırında geçer (seslendirme gerekmez): Şenol Usta (köşe fırını), Necla Hanım (rezidanstaki kadının annesi),
+eczacı Nermin Hanım, Fikriye Teyze, İsmet Amca (hastanede yan yatak), Elif (Tuncay'ın kızı, hukuk), Defne (kumbaralı çocuk), Kilitçi Hasan,
+Selin (Hikmet Bey'in torunu; 10. bölümdeki görüntülü arama).
+
+| Bölüm | Yeni sahne (düğüm) | Bayraklar | Nerede karşılık bulur |
+|---|---|---|---|
+| 2 | b2d Nuri Bey'in veresiyesi | veresiye_nuri / nuri_ikram / veresiye_yok | b5 gece grubu, 8. h0c Şükrü Hoca'nın defter sayfası |
+| 2 | b4n kepengde yeni turuncu çıkartma | cikartma_at / _sakla / _melis | b5 Melis'in mesajı, 3. c3b Cansu'nun kartı |
+| 3 | c0c Paşa (Hayri Amca'nın köpeği) turistin tostunu kapar | kopek_ekmek / _kov / _foto | c2c paylaşım, c4d akşam, 7. festival, 9. i0c |
+| 3 | c2e Şenol Usta'nın fırını kuyruktan kapanır | firin_anlasma / _simit / _ters | c2c, 4. d0 sabah ekmekleri ya da zincir |
+| 3 | c4e üç kez geçen motosiklet | motor_yuru / _foto / _bosver | c4f, 5. e0b plakanın sonu yedi sekiz |
+| 4 | d0e Necla Hanım ve eski makine (k2 menü kararının karşılığı) | necla_makine / _tesekkur / _rezidans | d0f, d4b |
+| 4 | d1c TostLab'de beyaz tahta: “saha: O., gece” | tahta_foto / _sor / _bos | 5. e0b, 6. f4k Hikmet Bey'e gösterilir |
+| 4 | d3c Nermin Hanım'ın tansiyon aleti | tansiyon_olc / _yok | 5. e4 ambulansa rakam, 9. i0d |
+| 4 | d4e gece Tuncay'a harita | tuncay_harita / _saklama / _nobet | 5. e0 pencere ışığı, g5kavga |
+| 5 | e1f Fikriye Teyze'nin torunu, nöbetçi eczane | fikriye_yardim / _nermin / _taksi | e2 denetimde tanıklık |
+| 5 | e1h tahtadaki tebeşir fare | tahta_sil / _espri / _cek | e1d Rıza, e2 denetçi, e2b |
+| 5 | e2d Melis ve pet shop fişi | melis_fis / _tost / _uzak | 6. f4k kasa kamerası karesi |
+| 5 | e3b tur otobüsü “Avokado ne lan” ister | turist_soyle / _red / _hep | e3c, 7. g2d |
+| 6 | f1c İsmet Amca tost ister | oda_tost / _sohbet / _bos | 7. g0b ameliyat sabahı |
+| 6 | f2c iade isteyen rezidanslı (kepenk kararının karşılığı) | iade_yeni / _anlat / _yok | 7. g2d festival kuyruğu |
+| 6 | f2e Emre'nin bağış yayını | emre_bagis / _red / _bekle | 7. g2b tahta |
+| 6 | f3c Kerem'in tutanağı (k5 denetim kararının karşılığı) | tutanak_iste (yalnızca k5_denetim_anlat) / kerem_davet / kerem_kisa | f4k, f5 |
+| 7 | g1d etkinlik izni | izin_kaldirim / _dilekce / _rica | g2, g3c |
+| 7 | g2c turuncu askılı adam panoyu açar | askili_takip / _foto / _kerem | g3c, 8. h1 Ozan tanır, h2, h2b, 9. i1 Cansu tanır |
+| 7 | g3e Elif ve yedinci madde (k7 kavanoz kararının karşılığı) | elif_oku / _senet / _ters | 9. i0b ekspertiz, i1d noter, i2 |
+| 7 | g3g Defne'nin kumbarası | kumbara_say / _iade / _sevgul | 8. h1c, h2d |
+| 8 | h0d Kerem'in müdürü | kerem_dilekce / _uzak / _mudur | h2, 9. i2b zabıta zarfı |
+| 8 | h1e “Rıza'nın Klasikleri” markası | marka_basvuru / _yayin / _sil | h2, 9. i1b |
+| 8 | h2e Rıza Dayı hastaneye dönmüyor | riza_ikna / _sevgul / _tasi | h4b taburcu |
+| 8 | h3b vanaya avludan ulaşılıyor | kilit_degis / vana_tutanak / vana_albay | h3c, 9. i1d, i3 |
+| 9 | i0a lobide Ozan | ozan_yukari / _bekle / _riza | i0b, i0d |
+| 9 | i0f Selin için kutu ya da zarf | selin_kutu / _zarf / _yok | i2, 10. noterde görüntülü arama |
+| 9 | i1f Cansu'nun kirası | cansu_is / _selcuk / _yok | i3 son gece |
+| 9 | i1h TostLab'den hediye makine | makine_iade / _bagis / _kur (turuncu+1) | i3 |
