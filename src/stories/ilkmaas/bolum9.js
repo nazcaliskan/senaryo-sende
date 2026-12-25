@@ -177,17 +177,19 @@ export const bolum9 = {
     // Ek sahne (gündelik, komik): yazıcı kendi kendine basıyor. Karşılığı h4b'de, Tolga'nın itirafından sonra.
     h3f: { set: 'ofis', on: ['nurten'], soru: 'Yazıcıyı ne yapacaksın?', lines: [
       [N, 'Perşembe öğleden sonra yazıcı kendi kendine çalışmaya başlıyor. Üstünde uyuyan Brif ısınınca kalkıp geriniyor, yere atlıyor.'],
-      [N, 'Ekranda: “Misafir · 14.02 · 12 sayfa.” Misafir girişi bir şekilde yine çalışıyor; dosyanın adı görünmüyor. Ofis boş gibi; Tolga dışarıda, Defne Demlik’te.'],
+      [N, 'Ekranda: “Misafir · 14.02 · 12 sayfa.” Misafir girişi bir şekilde yine çalışıyor; dosyanın adı görünmüyor. Ofis boş gibi; Tolga dışarıda, Defne Demlik’te.', '!k4_kayit_selma'],
+      [N, 'Ekranda: “Kullanıcı: nurten · 14.02 · 12 sayfa.” Misafir girişi kapalı olduğundan iş Nurten Abla’nın hesabından gelmiş; dosyanın adı görünmüyor. Ofis boş gibi; Tolga dışarıda, Defne Demlik’te.', 'k4_kayit_selma'],
       [N, 'İlk sayfa yavaş yavaş çıkıyor. Üstünde ne olduğunu göremiyorsun; kâğıt ters düşüyor. Brif yerden kâğıda bakıyor, kuyruğunu sallıyor.'],
       [N, 'Final pazartesi. Bu hafta bu yazıcıdan çıkan her sayfa bir soru.']],
-      ipucu: 'Misafir kullanıcısı yine çalışıyor. Ya kimin geleceğini beklersin ya da işi durdurursun.',
+      ipucu: 'Yazıcı yine kimse başında yokken basıyor. Ya kimin geleceğini beklersin ya da işi durdurursun.',
       choices: [
         { t: 'Yazıcının başında bekle, sayfaları kimin alacağını gör', to: 'h3g', set: 'g9_yazici_bak' },
         { t: 'İşi iptal et, çıkan sayfayı çekmeceye kilitle', to: 'h3g', set: 'g9_yazici_iptal' }] },
 
     h3g: { set: 'ofis', on: ['nurten'], lines: [
       [N, 'On iki sayfa çıkıyor. Nurten Abla örgü şişleriyle geliyor, sayfaları topluyor: hepsi örgü deseni. Bir yelek; ön yüzünde küçük bir kavanoz.', 'g9_yazici_bak'],
-      ['nurten', 'Misafirden bastım evladım. Benim şifrem yirmi altı yıldır aynı. Bin dokuz yüz yedi. Bütün ofis bilir.', 'g9_yazici_bak'],
+      ['nurten', 'Misafirden bastım evladım. Benim şifrem yirmi altı yıldır aynı. Bin dokuz yüz yedi. Bütün ofis bilir.', 'g9_yazici_bak&!k4_kayit_selma'],
+      ['nurten', 'Kendi hesabımdan bastım evladım. Misafiri kapattılar ya, Selma bana hesap açtı. Şifreyi yine bin dokuz yüz yedi yaptım. Bütün ofis bilir.', 'g9_yazici_bak&k4_kayit_selma'],
       [N, 'Çıkan tek sayfayı çekmeceye kilitliyorsun. Beş dakika sonra Nurten Abla kapıda: “Benim örgü desenimi kim kilitledi?”', 'g9_yazici_iptal'],
       ['nurten', 'Tamam, anladım. Şifreyi değiştiriyorum. Yirmi altı yıl sonra. Bir kere de ben değiştireyim. Yenisini yalnızca Selma bilecek.', 'g9_yazici_iptal']],
       next: 'h4' },
