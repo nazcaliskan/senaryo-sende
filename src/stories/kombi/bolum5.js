@@ -18,8 +18,33 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum5 = {
-  start: 'e0',
+  // GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g5soguk; görev k5_kar, yan k5_yan. e2 süreli karar (varsayılan nota_sus).
+  //   e1a -> g5kizak: yokuşta fırın tepsisiyle kızak; Bülent Abi düdükle, Arda kaymak istiyor, Ceren “Minibüs kimseyi sevmez” -> g5sohbet (sohbet):
+  //     Yiğit yazıyor, “ustama bugün söyleyecek misin” -> g5_yigit_soz / g5_yigit_bekle (e1b’de anılır) -> e1d
+  //   e2d bölündü: kedi kayıp e2d’de, bulunuşu e2f’de. Arada g5ara (ara): karanlık merdivende Paşa’nın izi -> g5_pasa_iz / g5_pasa_yok (e2f’de)
+  start: 'g5soguk',
+  onceki: [
+    ['Sabah her şeyi yazdın. IsıPlus’ın adıyla, rakorla, Kaan Bey’le. Üç milyon görüntülenme.', 'post_at'],
+    ['Sabah isim vermeden yazdın: “Bir yetkili servis, bir usta, bir gece.”', 'post_isimsiz'],
+    ['Sabah hiçbir şey yazmadın. Bu Ceren’in hikâyesiydi.', 'post_yok'],
+    ['Kaan Bey konuşurken kaydı başlattın.', 'kaan_kayit'],
+    ['Gaz gecesi ana vanayı ışığa dokunmadan sen kapattın.', 'g4_vana'],
+    ['Akşam Yiğit kapına geldi. Elinde iki boyoz: “KiraciGunlugu sen misin?”']],
+  gorevler: [
+    { id: 'k5_kar', ad: 'Kar tatili', alt: 'İstanbul bir metre kar altında. Bir sır, bir minibüs, bir çello ve bir kayıp kedi.',
+      adimlar: [{ id: 'yigit', ad: 'Yiğit’e doğruyu söyle' }, { id: 'soz', ad: 'Yiğit’e bir gün ver' }, { id: 'defter', ad: 'Ceren’in defterine eşlik et' }, { id: 'nota', ad: 'Arda’nın yarım notasını tamamla' }, { id: 'pasa', ad: 'Paşa’nın izini sür' }], gerek: 3,
+      odul: { set: 'k5_kar', guven: { yigit: +1 }, not: 'Yiğit minibüsün buğulu camına parmağıyla bir rakor çizecek. Yanına: “Yarım tur değil.”' } },
+    { id: 'k5_yan', ad: 'Bir gece, iki daire', yan: true, alt: 'Kar fırtınası. Kimin evinde kalınacak, kimin kombisi çalışacak?',
+      adimlar: [{ id: 'selin', ad: 'Selin’i merdivende ara' }, { id: 'kar', ad: 'Ceren’e bir sıcak yer aç' }], gerek: 1,
+      odul: { not: 'Selin bir saat sonra yazacak: “Ben de karda kaldım. Ofiste. Kombisiz.”' } }],
   nodes: {
+    g5soguk: { set: 'apartman', mood: 'gece', soguk: true, lines: [
+      [N, 'Beş kat, her sahanlıkta bir mum. Komşular basamaklarda, battaniyelerle.'],
+      [N, 'Üçüncü katta bir çello. Altı aydır her gece aynı notada duran bir parça. Yine yaklaşıyor.'],
+      [N, 'Yay tellerin üstünde, havada. Sessizlik. Beş kat sessizlik.'],
+      [N, 'Bu sessizlikten önce bir çırak bir kapıda “Sen misin?” diye soracak. Gece, kar yağarken.']],
+      next: 'e0' },
+
     e0: { set: 'ev', mood: 'gece', bolum: 'Bölüm 5 · Kar Tatili', on: ['yigit'], lines: [
       [N, 'Yiğit karşında. Bir boyoz poşeti, bir soru. “Sen misin?” On dokuz yaşında bir çırak, ustasının en büyük düşmanını bir boyozla bulmuş.'],
       [N, 'Yiğit’in gözleri doluyor. Kızgınlık değil. Bir şaşkınlık. Bir hayranlık ve bir kırgınlık aynı anda. İki yıldır takip ettiği hesap, ustasını üç milyon kişiye güldüren hesap, ustasının kombisini tamir ettirdiği kişi. Kahve ikram eden, fener tutan ya da tutmayan kişi.'],
@@ -28,7 +53,7 @@ export const bolum5 = {
       [N, 'Bir cevap. Evet ya da hayır. Ya da bir üçüncü şey.']],
       ipucu: 'Yiğit bir soru sordu. Cevabın, gerçeğin Ceren’e kimin ağzından ve ne zaman ulaşacağını belirler.',
       choices: [
-        { t: '“Evet. Benim. Ustana kendim söyleyeceğim. Ama önce sana söylemem lazımdı.”', to: 'e0b', set: 'yigit_itiraf', guven: { yigit: +2 } },
+        { t: '“Evet. Benim. Ustana kendim söyleyeceğim. Ama önce sana söylemem lazımdı.”', to: 'e0b', set: 'yigit_itiraf', guven: { yigit: +2 }, adim: 'k5_kar.yigit' },
         { t: '“Hayır. Ben de takip ediyorum, o kadar. Cümleyi Ceren’den duyup kendi tweet’ime koymuş olabilirim...”', to: 'e0b', set: 'yigit_inkar', guven: { yigit: -2 } },
         { t: '“Evet. Ama Ceren’e söyleme. Bana bir hafta ver. Kendim söyleyeceğim. Söz.”', to: 'e0b', set: 'yigit_sir', guven: { yigit: +1 } }] },
 
@@ -59,7 +84,7 @@ export const bolum5 = {
       [N, 'Ekranın üstünde Selin’in adı. Altında üç nokta. Yazıyor. Siliyor. Yine yazıyor.']],
       ipucu: 'Selin bir cevap bekliyor ve sen karın içinde bir minibüs görüyorsun. Şimdi aramak bir şeyi durdurabilir de, hızlandırabilir de.',
       choices: [
-        { t: 'Selin’i ara. Şimdi, merdivende.', to: 'e0d', set: 'selin_kar_ara', guven: { selin: +1 } },
+        { t: 'Selin’i ara. Şimdi, merdivende.', to: 'e0d', set: 'selin_kar_ara', guven: { selin: +1 }, adim: 'k5_yan.selin' },
         { t: '“Karda kaldık, sonra konuşalım” yaz. Telefonu cebe at.', to: 'e0d', set: 'selin_kar_sessiz', guven: { selin: -1 } }] },
 
     e0d: { set: 'apartman', mood: 'safak', on: ['bulent'], lines: [
@@ -82,9 +107,9 @@ export const bolum5 = {
       [N, 'Arda sana bakıyor. Ceren de sana bakıyor. Bir kar fırtınası, bir gece, iki daire.']],
       ipucu: 'Bir kar gecesi. Ceren’in nerede kalacağı, bu gecenin kimin gecesi olacağını belirler.',
       choices: [
-        { t: '“Ceren bende kalsın. Kombim onun eseri, bari ısınsın.”', to: 'e1a', set: 'kar_ceren', guven: { ceren: +1 } },
+        { t: '“Ceren bende kalsın. Kombim onun eseri, bari ısınsın.”', to: 'e1a', set: 'kar_ceren', guven: { ceren: +1 }, adim: 'k5_yan.kar' },
         { t: '“Arda’nın piyanosunun yanı daha rahat. Ben de gelirim çorbaya.”', to: 'e1a', set: 'kar_arda', guven: { arda: +1 } },
-        { t: '“Üçümüz Arda’da. Piyano, çello, bir usta. Kar tatili.”', to: 'e1a', set: 'kar_ucu', guven: { ceren: +1, arda: +1 } }] },
+        { t: '“Üçümüz Arda’da. Piyano, çello, bir usta. Kar tatili.”', to: 'e1a', set: 'kar_ucu', guven: { ceren: +1, arda: +1 }, adim: 'k5_yan.kar' }] },
 
     e1a: { set: 'sokak', mood: 'safak', on: ['ceren', 'arda'], tepki: [{ satir: 4, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme! Sen de it!' }, { t: '(küreği tut)', y: 0 }, { t: 'İtelim artık.', y: -1, cevap: 'İtiyorum zaten!' }] }], lines: [
       [N, 'Önce minibüsü kurtarmak lazım. Yolun ortasında. Bir belediye otobüsü gelse geçemez.'],
@@ -95,8 +120,53 @@ export const bolum5 = {
       [N, 'Arda kardan kalkıyor. Yüzü bembeyaz. Kaşlarında kar. Ellerini havaya kaldırıyor, on parmak. “Sağlam” diyor. Ceren gülüyor. Bu sabah ilk defa.'],
       [N, 'Yokuştan üç çocuk iniyor. Altlarında birer fırın tepsisi. Kızak yapmışlar. Minibüsün yanından vınlayarak geçiyorlar.'],
       [N, 'Minibüs kaldırımın kenarına yanaşıyor. Motor ölüyor. Ama yol açıldı. Ceren direksiyona bir kere vuruyor. Sevgiyle. “Babamın” diyor. “Benden yaşlı.”']],
+      next: 'g5kizak' },
+
+    // Yokuşta kızak: ortasından başlayan üçlü bir konuşma.
+    g5kizak: { set: 'sokak', mood: 'safak', on: ['bulent', 'arda', 'ceren'], lines: [
+      [N, 'Minibüs kurtuldu. Yokuşun başında Bülent Abi beliriyor, elinde boş tuz çuvalı, ağzında bir düdük. Düdük nereden çıktı, kimse bilmiyor.'],
+      ['bulent', 'Çocuklar! Fırın tepsisiyle kayılmaz! O tepsi Fırıncı Hasan’ın!'],
+      ['arda', 'Bülent Abi, ben de bir kere kaysam?'],
+      ['bulent', 'Sen çellistsin. Elin kırılırsa konser biter.'],
+      ['arda', 'Konser zaten ertelendi. Elim boşta.'],
+      ['ceren', 'Arda, kayarsan minibüse çarparsın. Minibüs daha yeni kurtuldu.'],
+      ['arda', 'Minibüs beni sever.'],
+      ['ceren', 'Minibüs kimseyi sevmez. Bana bile katlanıyor sadece.'],
+      [N, 'Arda bir çocuğun tepsisini ödünç alıp oturuyor, iki metre kayıyor, duruyor. Kar fazla. Çocuklar gülmekten kardan adama devriliyor.'],
+      ['bulent', 'Tutanağa geçiyorum. Çellist, tepsi, iki metre.'],
+      [N, 'Ceren sana dönüp gözlerini deviriyor. Ama dudağının kenarı kalkık. “Salep” diyor dudaklarıyla. Kahveci açık.']],
+      tepki: [{ satir: 6, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Bir minibüsün de kalbi vardır.' }, { t: '(tepsiyi tut)', y: 0 }, { t: 'Arda, otur artık.', y: -1, cevap: 'Oturacağım. Tepsiye.' }] }],
+      next: 'g5sohbet' },
+
+    // Mini oyun (sohbet): kahveciye yürürken Yiğit yazıyor.
+    g5sohbet: { set: 'sokak', mood: 'safak', lines: [
+      [N, 'Kahveciye yürürken telefonun titriyor. Yiğit. Dün gece kapında sorduğu soru hâlâ ekranın bir yerinde.']],
+      ipucu: 'Yiğit ustasını senden çok sever. Ona bir gün söylemek, Ceren’e söylemenin yarısıdır.',
+      oyun: { tur: 'sohbet', kim: 'yigit', soru: 'Yiğit yazıyor. Cevap ver.', akis: [
+        ['yigit', 'ustam telefonu açmıyor. yanında mı'],
+        ['yigit', 'dün gece sorduğumu sormadım say. ama sordum'],
+        { secenek: [
+          { t: 'Yanımda. Minibüsü kurtardık. İyi.', y: 1, cevap: [['yigit', 'iyi. ustam iyiyse ben de iyiyim']] },
+          { t: 'Sordun, biliyorum. Unutmadım.', y: 0, cevap: [['yigit', 'unutma zaten. ben de unutmuyorum']] },
+          { t: 'Yiğit, şimdi değil.', y: -1, cevap: [['yigit', 'hep şimdi değil. ustamın babası da hep şimdi değil demiş']] }] },
+        ['yigit', 'ustama bugün söyleyecek misin'],
+        { secenek: [
+          { t: 'Bugün söyleyeceğim. Karda.', y: 1, sonuc: 'soz', cevap: [['yigit', 'tamam. ben yokum o zaman. kar tatili']] },
+          { t: 'Bir hafta ver Yiğit.', y: -1, sonuc: 'bekle', cevap: [['yigit', 'bir hafta. tamam. ustama yalan söylemem ama susarım']] }] }],
+        sonucMetni: { soz: 'Yiğit bir kardan adam fotoğrafı atıyor. Kardan adamın elinde bir boru anahtarı.', bekle: 'Yiğit çevrimdışı. Bir hafta. Saymaya başladı bile.' } },
+      choices: [
+        { t: 'Yiğit’e bugün söyleyeceğine söz verdin.', to: 'g5sohbet_iyi', sonuc: 'soz', set: 'g5_yigit_soz', adim: 'k5_kar.soz' },
+        { t: 'Yiğit’ten bir hafta istedin.', to: 'g5sohbet_kotu', set: 'g5_yigit_bekle' }] },
+
+    g5sohbet_iyi: { set: 'sokak', mood: 'safak', on: ['ceren'], lines: [
+      [N, 'Telefonu cebine koyuyorsun. Ceren önde yürüyor, kar yüzüne vuruyor, dönüp bakıyor.'],
+      ['ceren', 'Kim o? Yiğit mi? Yine bana bir şey söylememeye mi çalışıyor? Ondan belli olur.']],
       next: 'e1d' },
 
+    g5sohbet_kotu: { set: 'sokak', mood: 'safak', on: ['ceren'], lines: [
+      [N, 'Telefonu cebine koyuyorsun. Bir hafta. Ceren önde, karın içinde, ayak izlerin onunkilerin içine düşüyor.'],
+      ['ceren', 'Ne oldu? Yüzün kar gibi oldu.']],
+      next: 'e1d' },
     e1d: { set: 'kafe', mood: 'safak', on: ['ceren', 'arda'], lines: [
       [N, 'Köşedeki kahveci açık. Elektrik var ama makine soğuk. Kahveci tüpün üstünde süt kaynatıyor. Bir tencere salep.'],
       [N, 'Camlar buğulu. Bir çocuk buğuya parmağıyla bir kardan adam çizmiş. Kardan adamın elinde bir kombi var. Nedense.'],
@@ -119,10 +189,12 @@ export const bolum5 = {
       ['ceren', 'Babamın bir defteri var. Kırk yıl tuttu. Her kombiyi yazdı. Adres, marka, arıza, ne yaptığı. Bir de bazı sayfalarda kırmızı kalemle notlar. Okumadım hiç. Öldükten sonra açamadım. Dükkânda, çekmecede.'],
       ['ceren', 'Bir kere açtım, ilk sayfayı. Bir not vardı, kırmızı. “IsıPlus. Kaan. Sağlam kombi. ‘Bitti’ dediler. Sattılar.” Kapattım. Bir daha açmadım. Babam bunu neden yazdı? Ne yapacaktı?'],
       [N, 'Ceren ellerini kazağın kollarından çıkarıyor. Bakıyor. Nasırlar. Yağ izleri. Babasının elleri gibi.'],
-      ['ceren', 'Bazen düşünüyorum, defteri okursam bir şey yapmak zorunda kalacağım. Babamın yarım bıraktığı bir şey. Ben de bir dükkân batırmışken.']],
+      ['ceren', 'Bazen düşünüyorum, defteri okursam bir şey yapmak zorunda kalacağım. Babamın yarım bıraktığı bir şey. Ben de bir dükkân batırmışken.'],
+      [N, 'Yiğit’e verdiğin söz aklında: bugün. Karda. Kar dinmeden.', 'g5_yigit_soz'],
+      [N, 'Yiğit’ten bir hafta istemiştin. Bir hafta, bir metre kar kadar uzun.', 'g5_yigit_bekle']],
       ipucu: 'Ceren bir defterden bahsetti. Ona nasıl bir şey söylediğin, defterin açılıp açılmayacağını ve gecenin nasıl biteceğini belirler.',
       choices: [
-        { t: '“Defteri birlikte okuyalım. Yarın, kar kalkınca. Ben yanında olurum.”', to: 'e1c', set: 'defter_cesaret', guven: { ceren: +2 } },
+        { t: '“Defteri birlikte okuyalım. Yarın, kar kalkınca. Ben yanında olurum.”', to: 'e1c', set: 'defter_cesaret', guven: { ceren: +2 }, adim: 'k5_kar.defter' },
         { t: '“Dükkânı batırmadın. Babanın dükkânı hâlâ açık. Sen açık tutuyorsun.”', to: 'e1c', set: 'defter_dost', guven: { ceren: +1 } },
         { t: '“Ceren, ben de sana bir şey söylemeliyim. Sekiz ay önce...”', to: 'e1c', set: 'defter_itiraf' }] },
 
@@ -146,7 +218,7 @@ export const bolum5 = {
       ['arda', 'Kimse itiraz etmesin. Bir kere çalacağım. Bitirebilirsem bitiririm.'],
       [N, 'Merdiven boşluğunda kapılar birer birer açılıyor. Battaniyeler, termoslar, bir tabak kurabiye. Bir apartman, ilk defa, aynı yere bakıyor.']],
       next: 'e2' },
-    e2: { set: 'apartman', mood: 'gece', on: ['arda', 'ceren', 'bulent'], lines: [
+    e2: { set: 'apartman', mood: 'gece', on: ['arda', 'ceren', 'bulent'], sure: 10, lines: [
       [N, 'Merdiven boşluğu. Her sahanlıkta bir mum. On iki daire, kapılar açık, komşular basamaklarda, battaniyelere sarılmış. İki numaradaki teyze, dişleri yerinde. Bülent Abi kedisiyle. Çocuklar. Kar ışığı pencerelerden.'],
       [N, 'Arda üçüncü katın sahanlığında, senin kapının önünde, bir sandalyede. Çello dizlerinin arasında. Mumun ışığı yüzünde. Bir an gözlerini kapatıyor. Sonra yayı tellere koyuyor.'],
       [N, 'Aynı parça. Altı aydır her gece duyduğun parça. Ama merdiven boşluğunda, mermerde, beş kat yankılanınca başka. Daha büyük. Daha yalnız. Komşular susuyor. Bülent Abi’nin kedisi bile.'],
@@ -155,9 +227,9 @@ export const bolum5 = {
       [N, 'Kimse bir şey söylemiyor. Ceren yanında, basamakta. Sana bakıyor. Arda’ya bakıyor. Sonra elindeki anahtara, cebinden çıkarmış, nedense.']],
       ipucu: 'Bir parça yarıda kaldı ve bütün apartman bekliyor. Sessizliği doldurmak bir cesaret, beklemek bir saygı.',
       choices: [
-        { t: 'Bir nota mırıldan. Hiç bilmediğin, uydurduğun bir nota. Sonrası gibi.', to: 'e2b', set: 'nota_sen', guven: { arda: +2 } },
-        { t: 'Sus. Bekle. Sessizlik de bir son olabilir.', to: 'e2b', set: 'nota_sus', guven: { arda: +1 } },
-        { t: 'Ceren’in elindeki anahtara bak. “Bir ritim?” diye fısılda.', to: 'e2b', set: 'nota_ceren', guven: { ceren: +1, arda: +1 } }] },
+        { t: 'Bir nota mırıldan. Hiç bilmediğin, uydurduğun bir nota. Sonrası gibi.', to: 'e2b', set: 'nota_sen', guven: { arda: +2 }, adim: 'k5_kar.nota' },
+        { t: 'Sus. Bekle. Sessizlik de bir son olabilir.', to: 'e2b', set: 'nota_sus', guven: { arda: +1 }, varsayilan: true },
+        { t: 'Ceren’in elindeki anahtara bak. “Bir ritim?” diye fısılda.', to: 'e2b', set: 'nota_ceren', guven: { ceren: +1, arda: +1 }, adim: 'k5_kar.nota' }] },
 
     e2b: { set: 'apartman', mood: 'gece', on: ['arda', 'ceren'], lines: [
       [N, 'Mırıldanıyorsun. Bir nota. Sonra bir tane daha. Hiç bilmiyorsun. Uyduruyorsun. Sesin titrek, mermer onu büyütüyor. Arda gözlerini açıyor. Sana bakıyor. Yay hareket ediyor. Senin notanı çalıyor. Sonra bir sonrakini, kendisi. Parça devam ediyor.', 'nota_sen'],
@@ -172,9 +244,41 @@ export const bolum5 = {
       [N, 'Alkış dinince bir çığlık. Bülent Abi. “Paşa! Paşa nerede?” Kedisi. Karanlıkta kaçmış.'],
       [N, 'On iki daire, on iki fener. Herkes Paşa’yı arıyor. Çatı kapısı. Kömürlük. İki numaranın ayakkabılığı.'],
       ['bulent', 'Kaçırdılar! Biliyordum! Önce elektrik, sonra kedi!'],
+      ], next: 'g5ara' },
+
+    // Mini oyun (ara): karanlık merdivende Paşa’nın izi.
+    g5ara: { set: 'apartman', mood: 'gece', on: ['bulent'], lines: [
+      [N, 'Fenerini merdivene tutuyorsun. Bir kedi karanlıkta nereye gider? Elektrik yok, kombiler sustu. Bina soğuyor.']],
+      ipucu: 'Soğuk bir binada kedi sıcağın kaldığı son yeri bulur. Tüy de hep o yöne dökülür.',
+      oyun: { tur: 'ara', soru: 'Karanlık merdivende Paşa’nın izini sür.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'hali', ad: 'Halı', t: 'Halıda gri kedi tüyleri. Bir iz gibi, aşağıya değil, üçüncü katın sahanlığına doğru.' },
+          { yer: 'kalorifer', ad: 'Kalorifer', t: 'Kaloriferi yokluyorsun. Buz gibi. Paşa sıcak yer sever. Burası değil. Az önce sıcak olan neresiydi?' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pervazda kar. Pati izi yok. Paşa dışarı çıkmamış. Çıkacak kadar deli değil.' },
+          { yer: 'vazo', ad: 'Pervazdaki vazo', bos: true, t: 'Vazonun içine bakıyorsun. Kedi sığmaz. Bakıyorsun yine de.' },
+          { yer: 'telefon', ad: 'Yerdeki telefon', bos: true, t: 'Yerde birinin telefonu, feneri açık, tavana bakıyor. Tavanda kedi yok.' },
+          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Işık zincirini çekiyorsun. Elektrik yok. Biliyorsun. Çekiyorsun yine de.' }],
+        sonucMetni: { tamam: 'Tüyler üçüncü kata gidiyor. Az önce orada bir çello çalıyordu. Bir de sıcak bir kadife.', eksik: 'Kömürlüğün kapısını açıyorsun. Kömür, örümcek, kedi yok.' } },
+      choices: [
+        { t: 'Paşa’nın izini buldun.', to: 'g5ara_iyi', sonuc: 'tamam', set: 'g5_pasa_iz', adim: 'k5_kar.pasa' },
+        { t: 'Paşa’yı yanlış yerde aradın.', to: 'g5ara_kotu', set: 'g5_pasa_yok' }] },
+
+    g5ara_iyi: { set: 'apartman', mood: 'gece', on: ['bulent'], lines: [
+      [N, 'Feneri üçüncü katın sahanlığına çeviriyorsun. Arda’nın sandalyesi, açık bir kutu, kadife.'],
+      ['bulent', 'Orası mı? Çellonun içi mi? Benim kedim müzisyen mi oldu?']],
+      next: 'e2f' },
+
+    g5ara_kotu: { set: 'apartman', mood: 'gece', on: ['bulent'], lines: [
+      [N, 'Kömürlükten çıkarken alnına bir örümcek ağı yapışıyor. Bülent Abi arkanda, düdüğünü çalıyor. Kedi düdük dinlemez.'],
+      ['bulent', 'Kaçırdılar diyorum! Kimse inanmıyor!']],
+      next: 'e2f' },
+
+    e2f: { set: 'apartman', mood: 'gece', on: ['bulent', 'ceren'], lines: [
       [N, 'Ceren bir şey duyuyor. Bir mırıltı. Arda’nın sandalyesinin dibinde, çellonun açık kutusu. İçinde, kadifenin üstünde, kıvrılmış, Paşa.'],
       [N, 'Paşa gözlerini açıyor. Bütün apartmana bakıyor. Esniyor. Kutunun içinde dönüp yeniden yatıyor.'],
       ['ceren', 'Kombi dolabı, çello kutusu. Bu kedi sıcak olan her yere girer. Benim gibi.'],
+      [N, 'Ceren sana dönüyor: “Tüyleri sen de gördün. İz sürmeyi bilen biri.”', 'g5_pasa_iz'],
+      [N, 'Ceren alnındaki örümcek ağına bakıyor. Bir şey demiyor. Eldiveniyle siliyor.', 'g5_pasa_yok'],
       [N, 'Herkes gülüyor. Bülent Abi Paşa’yı kucaklıyor, öpüyor. Arda kutuya bakıyor, kadifede kedi tüyleri. Bir şey demiyor. Kutuyu kapatıyor, tüyleriyle.'],
       [N, 'Komşular dairelerine dönüyor, mumlarla. Merdiven boşluğunda bir sen kalıyorsun, bir de Ceren. Bir basamak, bir mum.'],
       [N, 'Ceren mumu iki basamak arasına koyuyor. Ellerini alevin üstüne tutuyor. Uzun kollu kazak, babasının.'],

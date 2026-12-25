@@ -15,8 +15,33 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum4 = {
-  start: 'd0',
+  // GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g4soguk; görev k4_gaz, yan k4_yan. d2 süreli karar (varsayılan kaan_sus2).
+  //   d0b -> g4ara (ara): karanlık bina girişinde ışığa dokunmadan ana vana ve pencere -> g4_vana / g4_vana_yok (d1’de anılır) -> d1
+  //   d2c -> g4salon: sabaha karşı dört, Bülent Abi’nin salonu (Bülent “binanın ustası Ceren”, Arda dörtte çello konseri, Yiğit kediyle uykuda) -> d2d
+  //   d2d -> g4sohbet (sohbet): minibüs yokuşun dibinde kalmış, Ceren yazıyor, “adımı yazmasın” -> g4_ceren_gizli / g4_ceren_acik (d3’te anılır) -> d3
+  start: 'g4soguk',
+  onceki: [
+    ['Gece Ceren’in yanında kaldın. Kombinin ışığında konuştunuz.', 'gece_ceren'],
+    ['Gece Arda’nın kapısını çaldın. Çello susmuştu.', 'gece_arda'],
+    ['Yanmış anakartı yanına aldın. Delil.', 'anakart_al'],
+    ['Selin’in anlaşmasını reddettin.', 'selin_hayir'],
+    ['Kaan Bey Ceren’i sordu. Bir şey söylemedin.', 'kaan_ceren'],
+    ['IsıPlus faturası şişkin geldi. Bina yine üşüyor.']],
+  gorevler: [
+    { id: 'k4_gaz', ad: 'Gaz kokusu', alt: 'Gece yarısı merdiven boşluğu gaz kokuyor. Kar yağıyor, 187 kırk dakika uzakta.',
+      adimlar: [{ id: 'ara', ad: 'Doğru kişiyi ara' }, { id: 'vana', ad: 'Işığa dokunmadan vanayı kapat' }, { id: 'fener', ad: 'Ceren’e fener tut' }, { id: 'kaan', ad: 'Kaan Bey’in yalanını kayda geçir' }], gerek: 3,
+      odul: { set: 'k4_gaz', guven: { ceren: +1 }, not: 'Ceren minibüsün torpidosuna bir rakor koyacak. Sağlam. Yanına bir not: “Yarım tur değil.”' } },
+    { id: 'k4_yan', ad: 'Bina bir aile', yan: true, alt: 'On iki daire, bir sokak, bir kar gecesi.',
+      adimlar: [{ id: 'komsu', ad: 'Komşuları karda yalnız bırakma' }, { id: 'ceren', ad: 'Ceren’in adını koru' }], gerek: 1,
+      odul: { not: 'İki numaradaki teyze apartman grubuna ilk mesajını atacak: bir kurabiye fotoğrafı. Odak yok, sevgi var.' } }],
   nodes: {
+    g4soguk: { set: 'sokak', mood: 'gece', soguk: true, lines: [
+      [N, 'Kar. Gece yarısı. On iki dairenin sakinleri pijamalarla sokakta.'],
+      [N, 'Bir kedi bir battaniyenin içinde. Bir teyze dişsiz, dişleri yukarıda kalmış.'],
+      [N, 'Yokuşun aşağısından eski, beyaz bir minibüs karın içinde kayarak, savrularak çıkıyor.'],
+      [N, 'Bu kardan önce bir merdiven boşluğu gaz kokacak. Gece yarısını on geçe.']],
+      next: 'd0' },
+
     d0: { set: 'apartman', mood: 'gergin', bolum: 'Bölüm 4 · Gaz Kokusu', on: ['arda'], lines: [
       [N, 'Gece yarısını on geçiyor. Merdiven boşluğu gaz kokuyor. Çürük yumurta, ağır, gözleri yakan. Işıklar kapalı, kimse düğmeye dokunmuyor. Telefon fenerleri, beyaz, titrek.'],
       [N, 'Arda kapı kapı dolaşıyor. Zillere basmıyor. Yumruğuyla vuruyor. “Kalkın! Gaz! Aşağı inin! Işığı yakmayın!” Pijamalı, terlikli, gözlükleri yamuk. Bir çellist bir alarm gibi.'],
@@ -25,8 +50,8 @@ export const bolum4 = {
       ipucu: 'Gece yarısı, gaz kokusu, iki numara. Hangisini önce aradığın, bu gecenin kahramanının kim olacağını belirler.',
       choices: [
         { t: '187’yi ara. Önce resmi ekip.', to: 'd0b', set: 'ara_187' },
-        { t: 'Ceren’i ara. Beş dakika uzakta.', to: 'd0b', set: 'ara_ceren', guven: { ceren: +1 } },
-        { t: '“Arda, sen 187’yi ara. Ben Ceren’i.” Kapıları sonra çalarız.', to: 'd0b', set: 'ara_ikisi', guven: { arda: +1 } }] },
+        { t: 'Ceren’i ara. Beş dakika uzakta.', to: 'd0b', set: 'ara_ceren', guven: { ceren: +1 }, adim: 'k4_gaz.ara' },
+        { t: '“Arda, sen 187’yi ara. Ben Ceren’i.” Kapıları sonra çalarız.', to: 'd0b', set: 'ara_ikisi', guven: { arda: +1 }, adim: 'k4_gaz.ara' }] },
 
     d0b: { set: 'apartman', mood: 'gergin', on: ['arda', 'bulent'], lines: [
       [N, '187. Bir ses. Sakin, eğitimli. Adres, koku, kat. “Ekip yönlendiriliyor. Kar nedeniyle tahmini varış kırk dakika. Binayı tahliye edin. Elektrik düğmelerine dokunmayın. Ana vanayı kapatabiliyorsanız kapatın.”', 'ara_187'],
@@ -36,8 +61,35 @@ export const bolum4 = {
       [N, 'Arda 187’yi arıyor, sen Ceren’i. Arda’nın sesi titrek ama net: adres, koku, kat. “Kırk dakika” diyor, telefonu kapatırken. Ceren “beş dakika” diyor. Kırk ile beş arasında bir apartman.', 'ara_ikisi'],
       [N, 'Kapılar açılıyor. Pijamalar, battaniyeler, kediler, bebekler. Merdivenden aşağı, fenerlerle, ışıklara dokunmadan. İki numaradaki yaşlı teyze takma dişini unutmuş, geri çıkmak istiyor. Arda onu kolundan tutuyor. “Dişler bekler teyze” diyor. “Siz beklemeyin.”'],
       [N, 'Bülent Abi en son iniyor. Kedisi kucağında, bir dosya koltuğunun altında. “Şirkete dava için evraklar” diyor. “Bu gece kanıt.” Kedisi tıslıyor.']],
+      next: 'g4ara' },
+
+    // Mini oyun (ara): karanlık bina girişi. Işığa dokunmadan.
+    g4ara: { set: 'apartman', mood: 'gergin', lines: [
+      [N, 'Bina girişi zifiri karanlık. Telefonunun feneri. Merdivenden pijamalı komşular iniyor, kimse ışığa dokunmuyor.'],
+      [N, 'Sayaçların orada bir yerde ana vana var. Bir de bu kokunun çıkacağı bir yer lazım.']],
+      ipucu: 'Gaz borusu ısınan yerin arkasından geçer. Koku ise ancak bir açıklıktan çıkar. Işığa dokunma.',
+      oyun: { tur: 'ara', soru: 'Işığa dokunmadan ana vanayı ve bir çıkış bul.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'kalorifer', ad: 'Kalorifer', t: 'Kaloriferin arkasındaki boruda sarı bir kol: ana vana. Çeyrek tur, boruya dik. Kapalı.' },
+          { yer: 'pencere', ad: 'Pencere', t: 'Pencereyi sonuna kadar açıyorsun. Kar içeri doluyor. Koku dışarı.' },
+          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Işık zinciri. Dokunmuyorsun. Gaz varken ışık yakılmaz. Bunu bilen tek kişi sensin galiba.' },
+          { yer: 'vazo', ad: 'Pervazdaki vazo', bos: true, t: 'Vazoda yapay bir çiçek. Kokusu yok. Bu gece kokusuz bir şey iyi geliyor.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda biri terliğini bırakmış. Tek. Gece yarısı tahliyesi böyle bir şey.' },
+          { yer: 'telefon', ad: 'Yerdeki telefon', bos: true, t: 'Yerde biri telefonunu düşürmüş. Ekranda “Anne arıyor.” Merdivenden biri bağırıyor: “Telefonum!”' }],
+        sonucMetni: { tamam: 'Vana kapalı, pencere açık. Koku hâlâ var ama artık bir yöne gidiyor.', eksik: 'Fenerin titriyor. Vanayı bulamadan dışarı çıkıyorsun. Kar.' } },
+      choices: [
+        { t: 'Ana vanayı kapattın, pencereyi açtın.', to: 'g4ara_iyi', sonuc: 'tamam', set: 'g4_vana', adim: 'k4_gaz.vana' },
+        { t: 'Vanayı bulamadın.', to: 'g4ara_kotu', set: 'g4_vana_yok' }] },
+
+    g4ara_iyi: { set: 'apartman', mood: 'gergin', on: ['arda'], lines: [
+      ['arda', 'Kapattın mı? Nasıl bildin? Ben bunu çello dersinde öğrenmedim.'],
+      [N, 'Arda feneriyle senin elini aydınlatıyor. Elin sarı kolun üstünde. Titremiyor. Sonra titriyor.']],
       next: 'd1' },
 
+    g4ara_kotu: { set: 'apartman', mood: 'gergin', on: ['arda'], lines: [
+      ['arda', 'Çık. Çık hadi. Vanayı usta kapatır. Biz çıkalım.'],
+      [N, 'Arda kolundan çekiyor. Kapının eşiğinde kar yüzüne çarpıyor. Arkanda koku.']],
+      next: 'd1' },
     d1: { set: 'sokak', mood: 'gece', on: ['ceren', 'yigit', 'bulent'], lines: [
       [N, 'Sokak. Kar. Gece yarısı. On iki dairenin sakinleri karın içinde, pijamalarla, battaniyelerle. Bir apartman bir sokağa taşınmış. Biri termosla çay getirmiş, nereden bulduysa.'],
       [N, 'Yokuşun aşağısından bir motor sesi. Bir korna. Eski, beyaz bir minibüs karın içinde kayarak, savrularak yokuşu çıkıyor. Kapısında kırmızı harfler. Apartmanın önünde duruyor, yarı kaldırımda.'],
@@ -45,13 +97,15 @@ export const bolum4 = {
       [N, 'Ceren iniyor. Tulumunun üstünde bir mont, başında bir bere. Elinde alet çantası ve bir gaz dedektörü. Yiğit arkasından, uykulu.', '!ara_ceren'],
       [N, 'Ceren apartmanın girişine yürüyor. Kimseye bir şey sormadan. Sayaçların olduğu dolabı açıyor. Ana vanayı buluyor. Çeviriyor. Bir tık. Bütün apartmanın gazı kesiliyor.'],
       ['ceren', 'Ana vana kapalı. Ama kaçak beşinci katta. Borularda kalan gaz hâlâ sızıyor. Yukarı çıkıp kaynağı bulmam lazım. Biri fener tutsun. Biri de burada kalsın, kimse içeri girmesin.'],
+      [N, 'Ana vanayı sen kapatmıştın, çeyrek tur. Ceren vanaya, sonra sana bakıyor: “Doğru yön.”', 'g4_vana'],
+      [N, 'Ana vanayı Ceren kapatmış. Sen o sırada pencerenin önündeydin, kar yüzüne çarpıyordu.', 'g4_vana_yok'],
       [N, 'Ceren sana bakıyor. Yiğit Bülent Abi’nin kedisini tutuyor, Bülent Abi’nin elleri dosyayla dolu. Arda iki numaradaki teyzenin yanında. Fener tutacak biri lazım. Ya da burada, karın içinde, on iki dairenin insanlarını sakinleştirecek biri.'],
       [N, 'Bir de telefonun cebinde. Kamerası açık. Bir usta, gece yarısı, karın içinde, bir yetkili servisin bıraktığı gaz kaçağına çıkıyor. Bu bir hesabın en büyük videosu olabilir.']],
       ipucu: 'Ceren bir fener istiyor. Ona fener tutmak, yanında olmak demek. Kalmak başka bir sorumluluk. Kaydetmek ise başka bir şey.',
       choices: [
-        { t: 'Feneri al. “Ben tutarım. Önden git.”', to: 'd1b', set: 'yukari_ceren', guven: { ceren: +2 } },
-        { t: '“Arda tutsun. Ben komşularla kalayım, iki numaradaki teyzenin dişleri yukarıda.”', to: 'd1b', set: 'yukari_komsu', guven: { arda: +1 } },
-        { t: 'Telefonun kamerasını aç. “Ben arkadan gelirim, her şeyi kaydederim. Lazım olur.”', to: 'd1b', set: 'yukari_cek', guven: { hesap: +1, ceren: -1 } }] },
+        { t: 'Feneri al. “Ben tutarım. Önden git.”', to: 'd1b', set: 'yukari_ceren', guven: { ceren: +2 }, adim: 'k4_gaz.fener' },
+        { t: '“Arda tutsun. Ben komşularla kalayım, iki numaradaki teyzenin dişleri yukarıda.”', to: 'd1b', set: 'yukari_komsu', guven: { arda: +1 }, adim: 'k4_yan.komsu' },
+        { t: 'Telefonun kamerasını aç. “Ben arkadan gelirim, her şeyi kaydederim. Lazım olur.”', to: 'd1b', set: 'yukari_cek', guven: { hesap: +1, ceren: -1 }, adim: 'k4_gaz.fener' }] },
 
     d1b: { set: 'apartman', mood: 'gergin', on: ['ceren'], lines: [
       [N, 'Feneri alıyorsun. Ceren önden, sen arkadan. Merdiven. Beş kat. Gaz kokusu her katta biraz daha yoğun. Ceren bir maske takıyor, sana da bir tane veriyor, çantasından. Beşinci kat. Bülent Abi’nin kapısı açık.', 'yukari_ceren'],
@@ -65,7 +119,7 @@ export const bolum4 = {
       [N, 'Sokaktan siren sesi. Kırk dakika değil, otuz beş. 187. Kırmızı bir araç, kar zincirleriyle yokuşu çıkıyor. Ve arkasında bir araba daha. Siyah, parlak, kapısında turuncu bir logo.']],
       next: 'd2' },
 
-    d2: { set: 'sokak', mood: 'gece', on: ['kaan', 'ceren', 'bulent'], lines: [
+    d2: { set: 'sokak', mood: 'gece', on: ['kaan', 'ceren', 'bulent'], sure: 10, lines: [
       [N, '187 ekibi yukarı çıkıyor. Ölçüm. Kontrol. On beş dakika sonra iniyor. Şef, elli yaşlarında, sakallı. “Kaçak kontrol altına alınmış” diyor. “Rakor gevşek bırakılmış, conta yok. Biri müdahale edip sıkmış, conta takmış. Doğru müdahale. Kim yaptı?”'],
       [N, 'Herkes Ceren’e bakıyor. Ceren bir şey söylemiyor. Alet çantasını kapatıyor.'],
       [N, 'Siyah arabadan Kaan Bey iniyor. Gece biri buçukta. Takım elbiseli. Bülent Abi onu aramış. Kaan Bey kar içinde, pahalı ayakkabılarıyla, gülümsemeye çalışarak yürüyor. Ceren’i görünce gülümsemesi değişiyor.'],
@@ -76,9 +130,9 @@ export const bolum4 = {
       [N, 'Telefonun elinde. Kaan Bey konuşmaya devam ediyor.']],
       ipucu: 'Kaan Bey bir yalanı kar içinde, herkesin önünde kuruyor. Ona nasıl karşılık verdiğin, Ceren’in bu geceyi nasıl hatırlayacağını belirler.',
       choices: [
-        { t: '“Kaan Bey, ben oradaydım. Rakoru sizin teknisyeniniz yarım tur bıraktı. Etikette sizin imzanız var.”', to: 'd2b', set: 'kaan_savun', guven: { ceren: +2, yigit: +1 } },
-        { t: 'Telefonun kaydını başlat. Kaan Bey konuşsun. Ne kadar konuşursa o kadar iyi.', to: 'd2b', set: 'kaan_kayit', delil: 'kayit' },
-        { t: 'Bir şey söyleme. 187 şefi gerçeği yazacak zaten.', to: 'd2b', set: 'kaan_sus2', guven: { ceren: -1 } }] },
+        { t: '“Kaan Bey, ben oradaydım. Rakoru sizin teknisyeniniz yarım tur bıraktı. Etikette sizin imzanız var.”', to: 'd2b', set: 'kaan_savun', guven: { ceren: +2, yigit: +1 }, adim: 'k4_gaz.kaan' },
+        { t: 'Telefonun kaydını başlat. Kaan Bey konuşsun. Ne kadar konuşursa o kadar iyi.', to: 'd2b', set: 'kaan_kayit', delil: 'kayit', adim: 'k4_gaz.kaan' },
+        { t: 'Bir şey söyleme. 187 şefi gerçeği yazacak zaten.', to: 'd2b', set: 'kaan_sus2', guven: { ceren: -1 }, varsayilan: true }] },
 
     d2b: { set: 'sokak', mood: 'gece', on: ['kaan', 'ceren'], lines: [
       [N, 'Söylüyorsun. Karın içinde, herkesin önünde. Kaan Bey’in yüzü bir an donuyor. 187 şefi “etiket mi?” diyor, yukarı çıkıp bakıyor. İniyor. “Montaj kontrol: Kaan K.” diyor. “Tutanağa geçiyor.” Kaan Bey bir şey diyecek. Diyemiyor.', 'kaan_savun'],
@@ -100,9 +154,24 @@ export const bolum4 = {
       [N, 'Salon gülüyor. Bülent Abi de gülüyor, sonunda. Ceren oturuyor. Kapının yanındaki sandalyeye. Alet çantasını ayaklarının dibine koyuyor. Bir bardak çay alıyor. İki şeker.'],
       [N, 'Arda gözlerini açıyor. Ceren’e bakıyor. Sonra sana. “Konser cuma” diyor, kimseye. “Bu geceden sonra sahne korkusu biraz komik geliyor.” Ceren burnundan gülüyor. “Gaz kaçağı mı sahne korkusu mu?” diyor. “Gaz kaçağında en azından ne yapacağını bilirsin.”'],
       [N, 'Sabah dörtte herkes dairesine dönüyor. Ceren minibüsüne yürüyor, karın içinde. Kapıda bir an duruyor, apartmana bakıyor. Senin pencerene. Elini kaldırıyor bu sefer. Bir kere.']],
+      next: 'g4salon' },
+
+
+    // Sabaha karşı dört, Bülent Abi’nin salonu: ortasından başlayan dörtlü bir konuşma.
+    g4salon: { set: 'ev', mood: 'gece', on: ['bulent', 'ceren', 'arda', 'yigit'], lines: [
+      [N, 'Sabaha karşı dört. Bülent Abi’nin salonunda kimse uyumuyor. İki numaradaki teyze üçüncü kurabiyesinde.'],
+      ['bulent', 'Bir karar aldım. Yöneticilik yetkimle. Bu binanın ustası bundan sonra Ceren.'],
+      ['ceren', 'Bülent Abi, ben yetkili değilim. Şirket bunu sevmez.'],
+      ['bulent', 'Şirket bu gece yoktu. Sen vardın. Tutanağa böyle yazarım.'],
+      ['arda', 'Bir de teşekkür konseri. Şimdi. Çelloyu getiriyorum.'],
+      ['ceren', 'Saat dört Arda. Herkes zaten zor nefes alıyor.'],
+      ['arda', 'Çello nefes açar. Bilimsel.'],
+      [N, 'Yiğit koltukta, Bülent Abi’nin kedisi göğsünde, uyuyakalmış. Kedi de. İkisi aynı anda horluyor.'],
+      ['yigit', 'Usta... rakor... yarım tur...'],
+      ['bulent', 'Bak. Çırak bile rüyasında çalışıyor. Bu bina sizin.'],
+      [N, 'Ceren gülüyor. Bu gece ilk kez. Alet çantasını kucağına alıyor. Gitmeye hazır, gitmiyor.']],
+      tepki: [{ satir: 6, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Konservatuvarda öğrettiler.' }, { t: '(çelloyu sakla)', y: 0 }, { t: 'Arda, otur.', y: -1, cevap: 'Oturuyorum. Kalbim ayakta.' }] }],
       next: 'd2d' },
-
-
     d2d: { set: 'sokak', mood: 'safak', on: [], lines: [
       [N, 'Şafak. Bir saat uyudun ya da uyumadın. Pencereden bakıyorsun.'],
       [N, 'Yokuşta çocuklar. Kızakları yok. IsıPlus’ın dün kapı kapı dağıttığı plastik broşürlerin üstüne oturmuşlar. Turuncu, kaygan.'],
@@ -110,8 +179,37 @@ export const bolum4 = {
       [N, 'Kaldırımda bir kardan adam. Başında bir bere. Senin berene benziyor. Elinde bir kombi borusu. Bülent Abi’nin işi, belli.'],
       [N, 'Kardan adamın göğsüne biri bir kâğıt iğnelemiş: “Rakoru sıkılmış. Teşekkürler Ceren Usta.”'],
       [N, 'Kâğıdın fotoğrafını çekiyorsun. Elin titriyor. Soğuktan. Ya da başka bir şeyden.']],
+      next: 'g4sohbet' },
+
+    // Mini oyun (sohbet): şafakta Ceren minibüsten yazıyor.
+    g4sohbet: { set: 'ev', mood: 'safak', lines: [
+      [N, 'Kardan adamın fotoğrafını çekerken telefonun titriyor. Ceren. Minibüsten.']],
+      ipucu: 'Bir usta görünmezse işini kaybetmez. Ceren’e ne dersen, sabah tweet kutusunun başında aklına o gelecek.',
+      oyun: { tur: 'sohbet', kim: 'ceren', soru: 'Ceren minibüsten yazıyor.', akis: [
+        ['ceren', 'minibüs yokuşun dibinde kaldı. kar zinciri bagajda. bagaj donmuş'],
+        ['ceren', 'gülme. biliyorum gülüyorsun'],
+        { secenek: [
+          { t: 'Gülmüyorum. Geliyorum, iteriz.', y: 1, cevap: [['ceren', 'gelme. uyu. bir usta çağırdım. kendimi']] },
+          { t: 'Gülüyorum.', y: 0, cevap: [['ceren', 'iyi. biri gülsün bu gece']] },
+          { t: 'Taksi çağır Ceren.', y: -1, cevap: [['ceren', 'taksi minibüsü çekmez']] }] },
+        ['ceren', 'bülent abi bu geceyi apartman grubuna yazacakmış. adımı yazmasın. şirket görür'],
+        { secenek: [
+          { t: 'Yazmasın. Ben söylerim.', y: 1, sonuc: 'koru', cevap: [['ceren', 'sağ ol. görünen usta işsiz kalır. babamdan biliyorum']] },
+          { t: 'Yazsın. Herkes bilsin.', y: -1, sonuc: 'bilsin', cevap: [['ceren', 'herkes bilir zaten. bir de şirket bilir']] }] }],
+        sonucMetni: { koru: 'Ceren bir rakor fotoğrafı atıyor. Altında: “sağlam.”', bilsin: 'Ceren çevrimdışı. Yokuşun dibinde bir minibüsün farları sönüyor.' } },
+      choices: [
+        { t: 'Ceren’in adını koruyacaksın.', to: 'g4sohbet_iyi', sonuc: 'koru', set: 'g4_ceren_gizli', adim: 'k4_yan.ceren' },
+        { t: 'Herkesin bilmesini istedin.', to: 'g4sohbet_kotu', set: 'g4_ceren_acik' }] },
+
+    g4sohbet_iyi: { set: 'ev', mood: 'safak', lines: [
+      [N, 'Apartman grubuna yazıyorsun: “Bülent Abi, ustanın adını yazmayalım. Teşekkürü kardan adama iğneledik zaten.”'],
+      [N, 'Bülent Abi bir başparmak atıyor. Sonra bir kar tanesi. Bülent Abi emoji öğreniyor.']],
       next: 'd3' },
 
+    g4sohbet_kotu: { set: 'ev', mood: 'safak', lines: [
+      [N, 'Telefonu cebine koyuyorsun. Yokuşun dibinde bir minibüs, karın altında. Kapısında kar.'],
+      [N, 'Kardan adamın göğsündeki kâğıt rüzgârda kıpırdıyor: “Teşekkürler Ceren Usta.” Adı orada zaten.']],
+      next: 'd3' },
     d3: { set: 'kafe', mood: 'safak', on: ['selin'], lines: [
       [N, 'Sabah sekiz. Köşedeki kahveci. Uyumadın. Gözlerin kum. Önünde bir kahve, soğumuş. Telefonun önünde, açık. @KiraciGunlugu. Boş bir tweet kutusu.'],
       [N, 'Bu gece bir hikâye oldu. Bir yetkili servis bir rakoru yarım tur bıraktı, contayı unuttu. Gece yarısı gaz kaçtı. Bir bağımsız usta karın içinde geldi, bir binayı kurtardı. Sonra yetkili servisin müdürü ustayı suçladı.'],
@@ -119,6 +217,8 @@ export const bolum4 = {
       [N, 'Ama Selin. Selin’in iki yüz elli binlik anlaşması. IsıPlus. Bu tweet’i atarsan anlaşma biter. Selin’in iki yıllık emeği. Selin seni affetmeyebilir.', '!selin_hayir'],
       [N, 'Ama Selin. Anlaşmayı reddettin. Selin iki gündür seninle konuşmuyor. Bu tweet’i atarsan IsıPlus Selin’in ajansıyla bir daha çalışmaz. Selin’in müdürü onu suçlar.', 'selin_hayir'],
       [N, 'Telefon titriyor. Selin. Sabah sekizde. “Dün gece bir şey mi oldu? IsıPlus’tan biri aradı, panik halinde. ‘Sizin hesap bir şey paylaşmasın’ diyorlar. Ne oluyor?”'],
+      [N, 'Ceren’in sabaha karşı mesajı aklında: “Adımı yazmasın. Şirket görür.”', 'g4_ceren_gizli'],
+      [N, 'Ceren’in sabaha karşı mesajı aklında: “Herkes bilir zaten.” Bir de şirket bilir.', 'g4_ceren_acik'],
       [N, 'Kahve soğuk. Tweet kutusu boş. İmleç yanıp sönüyor.']],
       ipucu: 'Bir hikâye bir hesabın elinde. Anlatırsan bir usta ayağa kalkar, bir dost küsebilir. Anlatmazsan bir yalan kar altında kalır.',
       choices: [

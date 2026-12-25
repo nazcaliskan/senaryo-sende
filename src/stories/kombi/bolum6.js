@@ -18,8 +18,33 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum6 = {
-  start: 'f0',
+  // GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g6soguk; görev k6_hesap, yan k6_yan. f3 süreli karar (varsayılan arda_sakla).
+  //   f0c -> g6sohbet (sohbet): apartman grubunda Bülent Abi “hesabın sahibi bu binada olabilir” -> g6_imza / g6_imzasiz (g6dukkan’da anılır) -> f1
+  //   f2b -> g6dukkan: Tophane’de dört metrekare; Yiğit otuz şikâyeti sesli okuyor, Ceren “arızaya bağırma, arıza duyar” -> f2g
+  //   f2d -> g6ara (ara): eve dönerken karanlık merdivende Ceren’in eldiveni ve conta kutusu -> g6_eldiven / g6_eldivensiz (f3’te anılır) -> f2e
+  start: 'g6soguk',
+  onceki: [
+    ['Yiğit’e doğruyu söyledin: KiraciGunlugu sensin.', 'yigit_itiraf'],
+    ['Yiğit’ten bir hafta istedin. Ceren’e kendin söyleyeceksin.', 'yigit_sir'],
+    ['Kar gecesi Ceren senin evinde kaldı. Kombin onun eseri.', 'kar_ceren'],
+    ['Ceren’e babasının defterini birlikte okumayı teklif ettin.', 'defter_cesaret'],
+    ['Merdiven boşluğunda Arda’nın yarım notasını sen tamamladın.', 'nota_sen'],
+    ['Sabah hesabında senin atmadığın bir tweet vardı. Ceren mutfağında okuyordu.']],
+  gorevler: [
+    { id: 'k6_hesap', ad: 'Hesabın sahibi', alt: 'Senin atmadığın bir tweet, otuz sahte şikâyet ve bir usta. Bu hesap kimin?',
+      adimlar: [{ id: 'itiraf', ad: 'Ceren’e hesabı söyle' }, { id: 'duzelt', ad: 'Selin’le düzeltme yaz' }, { id: 'ip', ad: 'Şikâyetlerin izini resmi yoldan iste' }, { id: 'imza', ad: 'Binayı Ceren’in arkasına diz' }, { id: 'arda', ad: 'Arda’ya her şeyi anlat' }], gerek: 3,
+      odul: { set: 'k6_hesap', guven: { hesap: +1 }, not: 'Taslaklarda sekiz aylık cümle hâlâ duruyor. Sonuna bir kelime daha eklendi.' } },
+    { id: 'k6_yan', ad: 'Ustanın izleri', yan: true, alt: 'Ceren bu binada bir eldiven, bir conta, bir menemen bıraktı.',
+      adimlar: [{ id: 'eldiven', ad: 'Ceren’in eldivenini bul' }], gerek: 1,
+      odul: { not: 'Eldivenin parmak uçlarını annenin yolladığı iple örüyorsun. Beceremiyorsun. Örüyorsun yine de.' } }],
   nodes: {
+    g6soguk: { set: 'apartman', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece. Merdivende biri oturuyor, senin kapının önünde. Bir şişe şarap, iki bardak.'],
+      [N, 'Yanında katlanmış bir afiş. Bir oda müziği akşamı. Solistin adının üstünde bir kahve lekesi.'],
+      [N, '“Bir şey taşıyorsun” diyor çellist. “Yüzünden belli. Bir haftadır.”'],
+      [N, 'Bu merdivenden önce bir usta, bir mutfakta, senin hesabının tweet’ini okuyacak. Sabah sekiz.']],
+      next: 'f0' },
+
     f0: { set: 'ev', mood: 'safak', bolum: 'Bölüm 6 · Merdiven Altı', on: ['ceren'], lines: [
       [N, 'Ceren tweet’i okuyor. Bir kere. İki kere. Üçüncüde çay bardağını tezgâha bırakıyor. Yavaşça. Ses çıkarmadan. Kombiler bile böyle sessiz bırakılmaz.'],
       ['ceren', '“Geçen hafta bir binada gaz kaçtı, sebep yetkisiz müdahale.” Bu bina. Bu gece. Ben. Rakoru ben sıktım. Conta ben taktım. Şimdi bu hesap benim yüzümden gaz kaçtı diyor. Dört yüz bin kişiye.'],
@@ -30,7 +55,7 @@ export const bolum6 = {
       [N, 'Telefonun elinde. Hesabın açık. Tweet orada. Silebilirsin, bir tıkla. Ya da Selin’i arayabilirsin, şimdi. Ya da Ceren’e bakıp, şimdi, burada, bir cümle kurabilirsin.']],
       ipucu: 'Gerçek mutfakta, iki adım ötende. Şimdi söylemek her şeyi yıkabilir. Sonra söylemek daha çok şeyi.',
       choices: [
-        { t: '“Ceren. O hesap benim. Bu tweet’i ben atmadım ama hesap benim. Sekiz ay önceki video da.”', to: 'f0b', set: 'sabah_itiraf', guven: { yigit: +2, ceren: -2 } },
+        { t: '“Ceren. O hesap benim. Bu tweet’i ben atmadım ama hesap benim. Sekiz ay önceki video da.”', to: 'f0b', set: 'sabah_itiraf', guven: { yigit: +2, ceren: -2 }, adim: 'k6_hesap.itiraf' },
         { t: 'Ceren görmeden tweet’i sil. Sonra bir şey söyleme.', to: 'f0b', set: 'sabah_sil', guven: { ceren: +1 } },
         { t: '“Bir dakika.” Balkona çık, Selin’i ara.', to: 'f0b', set: 'sabah_selin' }] },
 
@@ -57,6 +82,35 @@ export const bolum6 = {
       [N, 'Öbürü gülüyor. “Bu hesap efsane ya” diyor. “Hep haklı.” Durağın camında bir IsıPlus afişi. Aynı slogan, aynı turuncu.'],
       [N, 'Ekran görüntüsü her yerde. Silsen de her yerde. Apartmanın grubunda, bir yemek grubunda, eski iş arkadaşlarının grubunda.'],
       [N, 'Eski iş arkadaşın yazıyor: “Bu hesabın sahibi kim acaba? Bir tanışsam, ortak iş yaparız.” Telefonu cebine koyuyorsun. Bir tramvay çanı. Bir martı. Beyoğlu.']],
+      next: 'g6sohbet' },
+    // Mini oyun (sohbet): durakta apartman grubu. Bülent Abi araştırma başlatıyor.
+    g6sohbet: { set: 'sokak', mood: 'safak', lines: [
+      [N, 'Durakta telefonun titriyor. Apartman grubu. Bülent Abi. Bülent Abi sabah yedide yazar, dokuzda tutanak tutar.']],
+      ipucu: 'Bülent Abi bir şeyi araştırmaya başladı mı bitirir. Ona bir iş ver, araştırmayı unutur.',
+      oyun: { tur: 'sohbet', kim: 'bulent', soru: 'Bülent Abi apartman grubuna yazıyor.', akis: [
+        ['bulent', 'günaydın. bu tweet bizim bina hakkında. herkes gördü mü'],
+        ['bulent', 'hesabın sahibi bu binada olabilir. yönetim olarak araştıracağım'],
+        { secenek: [
+          { t: 'Bülent Abi, araştırmayın. Kimse kimseyi ispiyonlamasın.', y: 1, cevap: [['bulent', 'ispiyon değil, yönetim. ama peki']] },
+          { t: 'Belki karşı binadır.', y: 0, cevap: [['bulent', 'karşı bina karını bile küremiyor. tweet mi atacak']] },
+          { t: 'Bence Arda.', y: -1, cevap: [['bulent', 'arda mı? çellist tweet atmaz. atsa nota atar']] }] },
+        ['bulent', 'ceren usta için ne yapalım. bina olarak'],
+        { secenek: [
+          { t: 'Bir imza listesi. Ustamıza güveniyoruz diye.', y: 1, sonuc: 'imza', cevap: [['bulent', 'yaparım. tutanak gibi. on iki daire on iki imza']] },
+          { t: 'Bir şey yapmayalım. Kendi halleder.', y: -1, sonuc: 'yok', cevap: [['bulent', 'peki. ben yine de kapısına tuz dökerim']] }] }],
+        sonucMetni: { imza: 'Bülent Abi bir kâğıt fotoğrafı atıyor: “Ustamıza güveniyoruz.” Altında ilk imza: kendi.', yok: 'Bülent Abi bir tuz çuvalı fotoğrafı atıyor. Başka bir şey yazmıyor.' } },
+      choices: [
+        { t: 'Bina Ceren’in arkasında duracak.', to: 'g6sohbet_iyi', sonuc: 'imza', set: 'g6_imza', adim: 'k6_hesap.imza' },
+        { t: 'Bina bir şey yapmayacak.', to: 'g6sohbet_kotu', set: 'g6_imzasiz' }] },
+
+    g6sohbet_iyi: { set: 'sokak', mood: 'safak', lines: [
+      [N, 'İki numaradaki teyze gruba ilk kez yazıyor: “İmza bende.” Bir de bir kurabiye.'],
+      [N, 'Otobüs geliyor. Camında IsıPlus’ın gülümseyen ailesi. Biniyorsun.']],
+      next: 'f1' },
+
+    g6sohbet_kotu: { set: 'sokak', mood: 'safak', lines: [
+      [N, 'Grup susuyor. Biri bir sabah çiçeği atıyor. Konu kapanıyor.'],
+      [N, 'Otobüs geliyor. Camında IsıPlus’ın gülümseyen ailesi. Biniyorsun.']],
       next: 'f1' },
     f1: { set: 'kafe', on: ['selin'], lines: [
       [N, 'Selin köşede, bir masada. Kırmızı ruj yok bugün. Telefonu masada, ters çevrilmiş. Selin telefonunu hiç ters çevirmez.'],
@@ -74,7 +128,7 @@ export const bolum6 = {
       choices: [
         { t: '“Seni affediyorum Selin. Ama şifreyi bana ver. Bundan sonra hesap sadece benim.”', to: 'f1b', set: 'selin_affet', guven: { selin: +1 } },
         { t: '“Şifreyi değiştiriyorum. Şimdi. Bir daha konuşmayalım bir süre.”', to: 'f1b', set: 'selin_kopar', guven: { selin: -2 } },
-        { t: '“Bir düzeltme tweet’i yazacağız. Birlikte. Şimdi. Kaan Bey’in yalanını, Ceren’in rakorunu.”', to: 'f1b', set: 'selin_duzelt', guven: { selin: +2, hesap: +1 } }] },
+        { t: '“Bir düzeltme tweet’i yazacağız. Birlikte. Şimdi. Kaan Bey’in yalanını, Ceren’in rakorunu.”', to: 'f1b', set: 'selin_duzelt', guven: { selin: +2, hesap: +1 }, adim: 'k6_hesap.duzelt' }] },
 
     f1b: { set: 'kafe', on: ['selin'], lines: [
       [N, 'Selin şifreyi bir kâğıda yazıp uzatıyor. Sonra kâğıdı geri çekiyor, yırtıyor. “Değiştir” diyor. “Ben bilmeyeyim. Bilirsem bir gün yine yaparım.” Sana sarılıyor. Uzun. Kahvecinin garsonu başka masaya gidiyor.', 'selin_affet'],
@@ -113,7 +167,7 @@ export const bolum6 = {
       [N, 'Otuz şikâyet. Bir hafta. Hepsi aynı cümle yapısında. Senin işin bu: metinler. Bir metnin kim tarafından yazıldığını bilirsin. Bu otuz şikâyet tek bir elden çıkmış. Belki tek bir bilgisayardan.']],
       ipucu: 'Otuz sahte şikâyet bir el izi bırakır. Onu nasıl bulduğun, bir hakem heyetinin masasında ne kadar ağır basacağını belirler.',
       choices: [
-        { t: '“Siteye yazalım. Şikâyetlerin IP kayıtlarını isteyelim. Resmi yazıyla. Ben metni yazarım.”', to: 'f2b', set: 'sikayet_ip', delil: 'sikayet', guven: { yigit: +1 } },
+        { t: '“Siteye yazalım. Şikâyetlerin IP kayıtlarını isteyelim. Resmi yazıyla. Ben metni yazarım.”', to: 'f2b', set: 'sikayet_ip', delil: 'sikayet', guven: { yigit: +1 }, adim: 'k6_hesap.ip' },
         { t: '@KiraciGunlugu’ndan bir tweet: “Bir ustaya bir haftada otuz sahte şikâyet. Kim yazdı acaba?”', to: 'f2b', set: 'sikayet_tweet', guven: { hesap: +1 } },
         { t: '“Arda’nın bir avukat arkadaşı var. Onu arayayım.”', to: 'f2b', set: 'sikayet_arda', guven: { arda: +1 } }] },
 
@@ -126,8 +180,25 @@ export const bolum6 = {
       [N, 'Arda’yı arıyorsun. Arda bir saat sonra geliyor, yanında bir kadın. Kırklarında, takım elbiseli, sert. Avukat Nur Hanım. Arda’nın konservatuvardan arkadaşı, avukat olmuş. “Müzik yapamadım” diyor. “Dava yapıyorum.” Şikâyetlere bakıyor. On dakika.', 'sikayet_arda'],
       [N, 'Avukat Nur Hanım bir dilekçe hazırlıyor. Siteye, hakem heyetine. “IP kayıtlarını isteyeceğiz” diyor. “Yetkili servislerin bu oyununu biliyorum. Annemin kombisini de böyle değiştirdiler.” Ceren ona bakıyor. Bir avukat, bir çellist, bir müşteri. Dükkânında. İçinde bir şey yumuşuyor.', 'sikayet_arda'],
       [N, 'Yiğit tezgâhın altındaki küçük tüpü yakıyor. Bir cezve, üç bardak. Dükkânın içi çay kokuyor, bir de yağ.']],
-      next: 'f2g' },
+      next: 'g6dukkan' },
 
+    // Tophane, dört metrekare: ortasından başlayan bir okuma.
+    g6dukkan: { set: 'sokak', on: ['ceren', 'yigit'], lines: [
+      [N, 'Öğlen. Dükkânın içinde üç kişi, dört metrekare. Yiğit şikâyetleri tek tek, sesli okuyor.'],
+      ['yigit', '“Usta kaba davrandı.” Ustam kimseye kaba davranmaz. Sadece konuşmaz.'],
+      ['ceren', 'Konuşmamak kabalık sayılıyormuş demek.'],
+      ['yigit', '“Usta kombiye tekme attı.” Ustam tekme atmaz. Bir kere vurdu, kombi de çalıştı.'],
+      ['ceren', 'O vurmak değildi. Teknik bir dokunuştu.'],
+      ['yigit', 'Her birine cevap yazayım mı? Bir kalp, bir boru anahtarı.'],
+      ['ceren', 'Yazma. Şikâyete emoji yazılmaz. Babam derdi: arızaya bağırma, arıza duyar.'],
+      [N, 'Yiğit telefonu bırakıyor. Sonra yeniden alıyor. Sonra bırakıyor. Ceren tezgâhın altından bir cezve çıkarıyor.'],
+      ['yigit', 'Ustam, otuzunun da cümlesi aynı. Kopyala yapıştır.'],
+      ['ceren', 'Otuz müşteri aynı cümleyi kurmaz. Otuz müşteri aynı kombiyi bile almaz.'],
+      [N, 'Ceren sana bakıyor. Metin senin işin. Bir metnin kim tarafından yazıldığını sen bilirsin.'],
+      [N, 'Yiğit telefonunu uzatıyor: apartman grubunda Bülent Abi’nin listesi. On iki daire, on iki imza. Ceren bakmıyor. Sonra bakıyor.', 'g6_imza'],
+      [N, 'Yiğit apartman grubuna bakıyor. Bülent Abi bir tuz fotoğrafı atmış, o kadar.', 'g6_imzasiz']],
+      tepki: [{ satir: 5, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Ciddi bir teklifti.' }, { t: '(telefonu al)', y: 0 }, { t: 'Yiğit, bırak.', y: -1, cevap: 'Bırakıyorum. Kalp hariç.' }] }],
+      next: 'f2g' },
     f2g: { set: 'sokak', on: ['ceren', 'yigit'], tepki: [{ satir: 2, secenekler: [{ t: 'Anakart kırk yaşında!', y: 1, ifade: 'kahkaha', cevap: 'Benden sağlam, benden.' }, { t: '(poşete bak)', y: 0 }, { t: 'Ceren, meşgulüz.', y: -1, cevap: 'Müşteriye meşgul denmez.' }] }], lines: [
       [N, 'Öğleden sonra kapı açılıyor. Kasketli, yaşlı bir adam. Elinde bir market poşeti. Poşetin içinde yeşil bir elektronik kart.'],
       [N, 'Adam poşeti tezgâha bırakıyor. “Kızım, bunu IsıPlus söktü” diyor. “Anakart bitti dediler. On dört bin aldılar. Atmaya kıyamadım. Bu bitmiş mi?”'],
@@ -172,8 +243,34 @@ export const bolum6 = {
       [N, 'Bir martı simidini kapıyor. Elinden. Gidiyor. Simitçi gülüyor. “Martı da bir şey kapmak ister” diyor. “Herkes gibi.”'],
       [N, 'Kadıköy’de inmiyorsun. Aynı vapurla geri dönüyorsun. Kaptan seni görüyor. Bir şey demiyor. Bir çay getiriyor.'],
       [N, 'Taslağı silmiyorsun. Ama kaydediyorsun. Bir kelime ekleyerek: “...Ceren”.']],
+      next: 'g6ara' },
+
+    // Mini oyun (ara): eve dönerken karanlık merdiven. Ceren’in izleri.
+    g6ara: { set: 'apartman', mood: 'gece', lines: [
+      [N, 'Apartmanın kapısı. Otomatik ışık yine bozuk. Telefonunun feneri. Merdivende dün geceden kalma mum kokusu.'],
+      [N, 'Ceren bu binada bir gece kaldı. Bir ustanın izi hep bir yerde kalır.']],
+      ipucu: 'Bir usta eldivenini ısındığı yerde çıkarır. Kutularını ise göz hizasında bir yere bırakır.',
+      oyun: { tur: 'ara', soru: 'Karanlık merdivende Ceren’in izlerini bul.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'kalorifer', ad: 'Kalorifer', t: 'Kaloriferin üstünde bir eldiven. Avucu yağlı, parmak uçları delik. Ceren’in. Dün gece mumları yakarken çıkarmış.' },
+          { yer: 'vazo', ad: 'Pervazdaki vazo', t: 'Vazonun dibinde boş bir conta kutusu. Üstünde kurşun kalemle: “Üçüncü kat. İki tur.”' },
+          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Otomatik ışık bozuk. Bülent Abi bir not yapıştırmış: “Bakımda. Sabır.”' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda dün geceden kalma mum damlaları. Biri kalp şeklinde akmış. Tesadüf.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencereden Cihangir. Karşı çatıda kar eriyor, damla damla. Başka bir şey yok.' }],
+        sonucMetni: { tamam: 'Eldiven cebinde, kutu elinde. Kapına varıyorsun.', eksik: 'Fenerin titriyor. Kapına varıyorsun, eli boş.' } },
+      choices: [
+        { t: 'Ceren’in eldivenini buldun.', to: 'g6ara_iyi', sonuc: 'tamam', set: 'g6_eldiven', adim: 'k6_yan.eldiven' },
+        { t: 'Karanlıkta bir şey bulamadın.', to: 'g6ara_kotu', set: 'g6_eldivensiz' }] },
+
+    g6ara_iyi: { set: 'apartman', mood: 'gece', lines: [
+      [N, 'Eldiveni cebine koyuyorsun. Parmak uçları delik. Kırk yıllık bir dükkânda kırk eldiven eskir.'],
+      [N, 'Kutunun üstündeki yazıya bakıyorsun: “İki tur.” Yarım değil.']],
       next: 'f2e' },
 
+    g6ara_kotu: { set: 'apartman', mood: 'gece', lines: [
+      [N, 'Fenerini indiriyorsun. Merdiven karanlık. Kaloriferin üstünde bir şey var mıydı? Bakmadın.'],
+      [N, 'Yukarıdan bir kapı açılıp kapanıyor. Çello sesi yok. Arda bu gece çalmıyor.']],
+      next: 'f2e' },
     f2e: { set: 'ev', mood: 'gece', on: ['anne'], tepki: [{ satir: 6, secenekler: [{ t: 'Anne, örtü yanar!', y: 1, ifade: 'saskin', cevap: 'Yanmaz, pamuk o.' }, { t: '(gül)', y: 0 }, { t: 'Kaldır onu lütfen.', y: -1, cevap: 'Sen bana karışma.' }] }], lines: [
       [N, 'Gece on bir. Eve dönüyorsun. Paspasın üstünde hâlâ Bülent Abi’nin tuzu.'],
       [N, 'Telefonda bir sesli mesaj. Nadir Bey. Antalya’dan. Arkada bir televizyon, bir de çaydanlık.'],
@@ -189,10 +286,12 @@ export const bolum6 = {
       [N, 'Annen kapatıyor. Ev sessiz. Kombin çalışıyor, alçak sesle. Ceren’in taktığı conta.'],
       [N, 'Kapının dışından bir ses geliyor. Bir şişe, mermere bırakılıyor. Sonra iki bardak. Biri basamağa oturuyor.']],
       next: 'f3' },
-    f3: { set: 'apartman', mood: 'gece', on: ['arda'], lines: [
+    f3: { set: 'apartman', mood: 'gece', on: ['arda'], sure: 10, lines: [
       [N, 'Gece. Apartman. Merdivende Arda oturuyor, senin kapının önünde, basamakta. Bir şişe şarap, iki bardak. Çello yok. Seni bekliyor.'],
       ['arda', 'Konser önümüzdeki cuma. Yeni tarih. Gelir misin? Yine ön sıra?'],
       [N, 'Arda’nın yanında katlanmış bir afiş. Süreyya Operası. “Oda Müziği Akşamı · Solist: Arda.” Yeni tarih kalemle düzeltilmiş. Eski tarihin üstü çizik.'],
+      [N, 'Cebinde Ceren’in eldiveni. Arda eldivene bakıyor, bir şey demiyor. Bardağı dolduruyor.', 'g6_eldiven'],
+      [N, 'Merdivende bir eldiven kaloriferin üstünde kalmış. Arda’nın sırtı ona dönük. Sen de bakmıyorsun.', 'g6_eldivensiz'],
       [N, 'Arda afişi sana uzatıyor. “Sana” diyor. “İlk afiş. Bir tane bastırdılar, ben de çaldım.”'],
       [N, 'Oturuyorsun. Arda şarabı dolduruyor. Bir süre konuşmuyorsunuz. Merdiven boşluğu. Mermer. Dün gece bir çello, bir sessizlik, bir alkış.'],
       ['arda', 'Bir şey taşıyorsun. Yüzünden belli. Bir haftadır. Ceren’e bakarken bir şey kayıyor yüzünden. Bir sır gibi. Ben müzisyenim. Yüzlere bakmayı bilirim. Bir nota yanlış çıkınca orkestradaki herkesin yüzü aynı şeyi yapar.', '!sabah_itiraf'],
@@ -200,8 +299,8 @@ export const bolum6 = {
       [N, 'Arda bekliyor. Şarap bardağını tutuyor, içmiyor. Bir çellist bir sırrı dinlemeye hazır.']],
       ipucu: 'Arda bir kapı açıyor. Ona söylersen bir yükü paylaşırsın. Söylemezsen o yükü tek başına taşırsın, ama Arda’yla aranda bir mesafe kalır.',
       choices: [
-        { t: 'Anlat. Her şeyi. Hesabı, videoyu, sekiz ayı, Selin’i.', to: 'f3b', set: 'arda_anlat', guven: { arda: +2 } },
-        { t: '“Yok bir şey Arda. Yoruldum sadece.” Şarabından bir yudum al.', to: 'f3b', set: 'arda_sakla', guven: { arda: -1 } }] },
+        { t: 'Anlat. Her şeyi. Hesabı, videoyu, sekiz ayı, Selin’i.', to: 'f3b', set: 'arda_anlat', guven: { arda: +2 }, adim: 'k6_hesap.arda' },
+        { t: '“Yok bir şey Arda. Yoruldum sadece.” Şarabından bir yudum al.', to: 'f3b', set: 'arda_sakla', guven: { arda: -1 }, varsayilan: true }] },
 
     f3b: { set: 'apartman', mood: 'gece', on: ['arda'], son: true, lines: [
       [N, 'Anlatıyorsun. Merdivende. Arda dinliyor. Hiç sözünü kesmeden. Şarap bardağı elinde, dolu. Anlattıkça bardağın içindeki şarap titriyor, Arda’nın elinden.', 'arda_anlat'],

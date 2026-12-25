@@ -66,3 +66,22 @@ Kanonu değiştirmez; yeni bayrak yok (yalnızca görev bayrakları).
 - 3: soğuk açılış (kovada siyah su). Görev `k3_petek` (hirdavat / is / selin). g3hirdavat doğru ilaç, g3ceren babasının defteri
   (“takım elbiselileri kırmızı kalemle yazardı”; defter delili sonraki bölümlerde), g3selin iki yüz elli bin teklif. c3 süreli
   (varsayılan bırak = anakart_birak).
+
+## Görevler ve mini oyunlar (4-6. bölüm eki)
+Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; o bayrak aynı ya da sonraki bölümde bir satırda anılır.
+- 4: soğuk açılış (karda pijamalı on iki daire, kayan minibüs). Görev `k4_gaz` (ara = ara_ikisi / ara_ceren, vana = g4ara, fener = yukari_ceren / yukari_cek,
+  kaan = kaan_savun / kaan_kayit; 3 yeter; ödül ceren +1). Yan `k4_yan` (komsu = yukari_komsu, ceren = g4sohbet). d2 süreli karar (varsayılan kaan_sus2).
+  d0b -> g4ara: karanlık bina girişinde ışığa dokunmadan kaloriferin arkasındaki sarı ana vana (çeyrek tur) ve pencere → g4_vana (Ceren “Doğru yön”) /
+  g4_vana_yok (d1’de). d2c -> g4salon: sabaha karşı dört, Bülent Abi “Bu binanın ustası bundan sonra Ceren”, Arda dörtte çello konseri ister, Yiğit
+  kediyle uykuda “rakor... yarım tur...”. d2d -> g4sohbet: minibüs yokuşun dibinde kaldı, Ceren “adımı yazmasın, şirket görür” → g4_ceren_gizli /
+  g4_ceren_acik (d3’te tweet kutusunun başında).
+- 5: soğuk açılış (mumlu merdivende yarım nota). Görev `k5_kar` (yigit = yigit_itiraf, soz = g5sohbet, defter = defter_cesaret, nota = nota_sen / nota_ceren,
+  pasa = g5ara; ödül yigit +1). Yan `k5_yan` (selin = selin_kar_ara, kar = kar_ceren / kar_ucu). e2 süreli karar (varsayılan nota_sus).
+  e1a -> g5kizak: Bülent Abi düdükle (“O tepsi Fırıncı Hasan’ın!”), Arda tepsiyle iki metre kayar, Ceren “Minibüs kimseyi sevmez”. -> g5sohbet: Yiğit
+  “ustama bugün söyleyecek misin” → g5_yigit_soz / g5_yigit_bekle (e1b’de). e2d bölündü (bulunuş e2f): g5ara kedi tüyleri üçüncü kata, buz gibi kalorifer
+  → g5_pasa_iz / g5_pasa_yok (e2f’de).
+- 6: soğuk açılış (merdivende şarap ve iki bardakla Arda). Görev `k6_hesap` (itiraf = sabah_itiraf, duzelt = selin_duzelt, ip = sikayet_ip, imza = g6sohbet,
+  arda = arda_anlat; ödül hesap +1). Yan `k6_yan` (eldiven = g6ara). f3 süreli karar (varsayılan arda_sakla). f0c -> g6sohbet: Bülent Abi “hesabın sahibi bu
+  binada olabilir” → g6_imza (on iki daire on iki imza) / g6_imzasiz (g6dukkan’da). f2b -> g6dukkan: Yiğit otuz şikâyeti sesli okur (“Ustam tekme atmaz”),
+  Ceren “Arızaya bağırma, arıza duyar”; otuzunun cümlesi aynı. f2d -> g6ara: karanlık merdivende kaloriferin üstünde Ceren’in delik eldiveni, vazoda
+  “Üçüncü kat. İki tur.” yazılı conta kutusu → g6_eldiven / g6_eldivensiz (f3’te).
