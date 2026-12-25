@@ -261,7 +261,7 @@ export const bolum9 = {
     ipucu: 'Bir evde insanın en çok sakladığı şey en göz önündedir. Şömineye, kabartmaya, rafa bak.',
     oyun: { tur: 'ara', soru: 'Leyla mutfaktayken salonda ne var?', gerek: 2, hak: 4,
       noktalar: [
-        { yer: 'kalorifer', ad: 'Şömine', t: 'Şöminenin mermerinde soluk bir dikdörtgen. Otuz iki santime yirmi sekiz. Yanık bürodaki rafta da aynısı vardı.' },
+        { yer: 'kalorifer', ad: 'Şömine', t: 'Şöminenin mermerinde soluk bir dikdörtgen. Otuz iki santime yirmi sekiz. Yanık bürodaki şöminede de aynısı vardı.' },
         { yer: 'vazo', ad: 'Aslan kabartması', t: 'Aslan kabartmasının arkasında çerçeveli eski bir fotoğraf: Zincirli Han, bir ustanın dizinin dibinde topuzlu bir kız. Altında: “Babamla, Zincirli, 1979.”' },
         { yer: 'telefon', ad: 'Raftaki telefon', t: 'Şömine rafının yanındaki prizde ikinci bir telefon şarj oluyor. Ucuz, eski bir model. Ön ödemeli bir hat.' },
         { yer: 'pencere', ad: 'Duvar pervazı', bos: true, t: 'Pervazın üstünde bir kedi heykelciği duruyor; bir çatıdan ötekine atlamaya hazır.' },

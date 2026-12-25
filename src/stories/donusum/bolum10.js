@@ -104,7 +104,7 @@ export const bolum10 = {
       ipucu: 'Bir bina boşalınca insanlar arkalarında küçük işaretler bırakır. Şömine, pervaz, kabartma.',
       oyun: { tur: 'ara', soru: 'Boş binada son tur.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'kalorifer', ad: 'Şöminenin üstü', t: 'Şöminenin üstünde lacivert ceket katlanmış; iki kolu da takılmış. Yakasında iğneli bir not: “Tuncay’a. Ölçün artık doğru. H.”' },
+          { yer: 'kalorifer', ad: 'Şömine', t: 'Şöminenin önünde lacivert ceket katlanmış; iki kolu da takılmış. Yakasında iğneli bir not: “Tuncay’a. Ölçün artık doğru. H.”' },
           { yer: 'pencere', ad: 'Pervaz', t: 'Pervazda kurşun kalemle bir boy çizgisi ve bir yazı: “Emre, 12 yaş.” 6 numaranın eski sahiplerinin torunu.' },
           { yer: 'vazo', ad: 'Aslan kabartması', t: 'Aslan kabartmasının ağzına bir kâğıt sıkıştırılmış, Gülşen’in yazısıyla: “Kaya. Yakında.”' },
           { yer: 'hali', ad: 'Post halı', bos: true, t: 'Post halı kenara itilmiş. Altındaki zemin daha koyu kalmış.' },

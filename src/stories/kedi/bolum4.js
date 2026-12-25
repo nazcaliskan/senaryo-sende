@@ -177,7 +177,7 @@ export const bolum4 = {
       ipucu: 'Panoda her kedinin bir kâğıdı var. Kâğıtlar nereden geldiklerini söyler.',
       oyun: { tur: 'ara', soru: 'Ali dönmeden Kar’ın kâğıdını bul.', gerek: 2, hak: 4, noktalar: [
         { yer: 'ilan', ad: 'Duvardaki kâğıtlar', t: 'Duvara iliştirilmiş kâğıtların arasında Kar’ın giriş kâğıdı: “Kilyos, cumartesi sabah yedi. Plaj otoparkında, beyaz, üstü açık bir arabanın yanında bulundu.”' },
-        { yer: 'islak', ad: 'Turuncu desenli zemin', t: 'Yerdeki turuncu desenin üstünde, duvar dibine itilmiş bir battaniye var. Üstünde uzun, beyaz tüyler ve tuz kokusu var.' },
+        { yer: 'islak', ad: 'Turuncu desenli zemin', t: 'Turuncu desenin üstünde, duvar dibine itilmiş bir battaniye duruyor. Uzun, beyaz tüylerle kaplı; tuz kokuyor.' },
         { yer: 'saat', ad: 'Duvar paneli', bos: true, t: 'Paneldeki saat üç saattir dokuzu gösteriyor. Barınakta zaman da biraz yorgun.' },
         { yer: 'serit', ad: 'Mavi şerit', bos: true, t: 'Duvardaki mavi şerit köpek bölmesine gidiyor. Bir köpek de burnunu sürte sürte onu takip etmiş.' },
         { yer: 'zemin', ad: 'Parlak zemin', bos: true, t: 'Zemin yeni silinmiş. Ali’nin çizme izleri kapıya kadar gidiyor.' }] },

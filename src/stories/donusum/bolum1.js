@@ -132,7 +132,7 @@ export const bolum1 = {
       ipucu: 'Bir müteahhit önce broşür bırakır. Bir yönetici telefonunu şarja takar. Karşı bina da bir şey söyler.',
       oyun: { tur: 'ara', soru: 'Necati Bey çayla dönmeden salona bak.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'kalorifer', ad: 'Şöminenin üstü', t: 'Şöminenin üstünde parlak bir broşür: “Hayalinizdeki ev, otuz ayda.” Rakamın yanında küçük bir yıldız var ama yıldızın açıklaması hiçbir yerde yok.' },
+          { yer: 'kalorifer', ad: 'Şöminenin içi', t: 'Sönük şöminenin içinde, mumların yanında parlak bir broşür: “Hayalinizdeki ev, otuz ayda.” Rakamın yanında bir yıldız var ama açıklaması hiçbir yerde yok.' },
           { yer: 'pencere', ad: 'Pervazdaki fotoğraf', t: 'Pervaza yaslanmış bir fotoğraf: karşıda geçen yıl yıkılan binanın yerinde dokuz katlı bir iskelet duruyor. Pankart solmuş: “Teslim: 2023.”' },
           { yer: 'telefon', ad: 'Raftaki telefon', t: 'Necati Bey’in telefonu şömine rafında şarjda. Ekranda yarım bir bildirim: “Tuncay Bey: Dükkân meselesini toplantıda açmayalım.”' },
           { yer: 'lambader', ad: 'Gümüş şamdan', bos: true, t: 'Şamdandaki mumlardan biri eğilmiş. Necati Bey’in bütçesinde “aydınlatma” diye bir kalem olduğunu hatırlıyorsun.' },

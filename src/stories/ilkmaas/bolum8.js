@@ -40,7 +40,7 @@ export const bolum8 = {
   nodes: {
     g8soguk: { set: 'gazino', mood: 'gece', soguk: true, lines: [
       [N, 'Karaköy’de eski bir gazino. Masalarda beyaz örtüler, sahnede kimsesiz bir mikrofon.'],
-      [N, 'Sahnenin altından iki sarı göz bakıyor. Arka kapı aralık; dışarıdan biri alçak sesle konuşuyor.']],
+      [N, 'Sahnede, perdenin dibinden iki sarı göz bakıyor. Arka kapı aralık; dışarıdan biri alçak sesle konuşuyor.']],
       next: 'k0' },
 
     k0: { set: 'ofis', bolum: 'Bölüm 8 · Kanarya Susunca', on: ['defne', 'tolga'], lines: [
@@ -227,7 +227,7 @@ export const bolum8 = {
       [N, 'Selma Hanım yedek gözlüğünü takıyor; öbürü hâlâ başının üstünde. Salonun yarısı gülüyor, Selma Hanım neden güldüklerini bilmiyor.', 'g8_gozluk_yedek'],
       ['selma', '“Kimse bunu okumayacak.” Bunu yazmışım. Yanılmışım. Herkes okudu.'],
       [N, 'Salon alkışlıyor. Nurten Abla gözlerini peçeteyle siliyor. Tolga masasında, alkışlamıyor; telefonuna bakıyor.'],
-      [N, 'Kapıcı bir kutu getiriyor: Brif. Selma Hanım kediyi de getirtmiş. Kutu açılır açılmaz Brif sahnenin altına kayboluyor.'],
+      [N, 'Kapıcı bir kutu getiriyor: Brif. Selma Hanım kediyi de getirtmiş. Kutu açılır açılmaz Brif sahneye fırlayıp perdenin dibinde kayboluyor.'],
       ['nurten', 'Kedi! Kedi kaçtı! Şimdi bütün gece onu arayacağız.']],
       next: 'k5s' },
 
@@ -247,7 +247,7 @@ export const bolum8 = {
       oyun: { tur: 'ara', soru: 'Brif’i bul.', gerek: 2, hak: 3,
         noktalar: [
           { yer: 'sandalye', ad: 'Basamaklar', t: 'Basamağın üstünde boş bir hellim tabağı. Yalanmış. Brif buradan geçmiş.' },
-          { yer: 'ortu', ad: 'Sahnenin altı', t: 'Sahnenin altındaki boşluktan iki sarı göz bakıyor. Brif, yarım hellimle.' },
+          { yer: 'ortu', ad: 'Sahne', t: 'Sahnede, perdenin dibinde iki sarı göz parlıyor. Brif, yarım hellimle.' },
           { yer: 'ayak', ad: 'Sahnenin önü', t: 'Sahnenin önündeki kenara gri tüyler takılmış. İz doğru.' },
           { yer: 'mum', ad: 'Sahne ışıkları', bos: true, t: 'Sahne ışıklarından biri yanıp sönüyor. Kediyle bir ilgisi yok, ama güzel.' },
           { yer: 'duvar', ad: 'Sahne perdesi', bos: true, t: 'Perdeye Arda’nın afişi iğnelenmiş; kavanozun dibinde minik bir tilki var. Kimse fark etmemiş.' },

@@ -93,10 +93,10 @@ export const bolum7 = {
   // Mini oyun (ara): yanık büroda tur.
   g7ara: { set: 'apartman', lines: [
     [N, 'Çavuş aşağı iniyor. Zeynep telefonda. Kül olmuş bir oda, bir fener ve birkaç dakika.']],
-    ipucu: 'Yanan bir odada yanmamış olan şey konuşur. Rafa, yere, duvara bak.',
+    ipucu: 'Yanan bir odada yanmamış olan şey konuşur. Şömineye, yere, duvara bak.',
     oyun: { tur: 'ara', soru: 'Yanık büroda ne var?', gerek: 2, hak: 4,
       noktalar: [
-        { yer: 'kalorifer', ad: 'Şöminenin rafı', t: 'Şömine rafının isinin ortasında temiz, dikdörtgen bir iz. Otuz iki santime yirmi sekiz. Yangından önce buradan ağır bir şey kaldırılmış.' },
+        { yer: 'kalorifer', ad: 'Şömine', t: 'Şöminenin isli mermerinde temiz, dikdörtgen bir iz. Otuz iki santime yirmi sekiz. Yangından önce buradan ağır bir şey kaldırılmış.' },
         { yer: 'hali', ad: 'Post halı', t: 'Post halının ortası yanmış, kenarları ıslak. Ama kapıdan şömineye giden yolda tek bir ayak izi yok; kimse dumanın içinde yürümemiş.' },
         { yer: 'vazo', ad: 'Aslan kabartması', t: 'Aslan kabartmasının yanındaki çivi boş. Yirmi yıllık o gazete kupürünün çerçevesi yangından önce indirilmiş.' },
         { yer: 'pencere', ad: 'Duvar pervazı', bos: true, t: 'Pervaz isten simsiyah olmuş. Sokaktan itfaiye aracının motoru hâlâ duyuluyor.' },
