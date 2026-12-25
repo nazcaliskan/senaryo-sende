@@ -3,6 +3,44 @@
 Yeni bölüm yazan önce bunu, sonra `docs/YAZIM_REHBERI.md`'yi ve önceki bölüm dosyalarını (`src/stories/fal/`) okur.
 Her bölüm bitince özetini, bayraklarını ve kanona eklediği ayrıntıları buraya ekler.
 
+## Karar omurgası (2026-12 yeniden yazım)
+Bütün bölümler yeni kurallarla baştan yazıldı (doğal Türkçe, az konuşma, bölüm başına en az 2 büyük karar, ~8 satırda bir eylem).
+Büyük kararlar `buyuk` cümlesi taşır ve kalıcı `k<bölüm>_<konu>_<seçim>` bayrağı koyar. Eski küçük bayrakların neredeyse hepsi
+(ece_biliyor, dilek_titreme, kaan_zorla, lal_leman...) artık yok; sonraki bölümler k-bayraklarını ve birkaç küçük bayrağı okur
+(foto_sende 2, hocaya_okudu 7, nermine_el 8, amca_soyle 9, yirtik_kayit 10). Aşağıdaki eski bölüm notları olay örgüsü için hâlâ
+geçerli; bayrak adları için bölüm dosyalarının başındaki notlara bak. 1. bölümün seslendirilmiş cümleleri olduğu gibi korundu.
+Kanon sadeleştirmeleri: Ece için ikinci dilek "Ece'nin elleri cumartesi gösteride hiç titremesin" (bedel: "Ece" adı); Ece pirinç
+dileğini gösteri günü 17.11'de, yokuşta "gitme/git" konuşmasından hemen sonra tutar; mahzende Leman itiraf eder, programdaki
+kurşun kalem çiziğini Saniye'nin attığını söyler, Saniye 9. bölümde doğrular. Yeni ölçer yok; gizli sayaçlar kp_* yalnızca 10.
+bölümde (yol testi için).
+
+| Bölüm | Büyük karar 1 | Büyük karar 2 | Sonra nerede görünür |
+|---|---|---|---|
+| 1 | k1_ece_anlat / k1_ece_sakla (cezveyi Ece'ye anlat) | k1_dilek_sinav / _ses / _dikkatli (ilk dilek) | 2. sabah yolu, Hoca'nın sorusu, b4; 3. c2 ve c6b (Ece'nin sesi); 9. sahil; 10. m4g, m6g (ses → e3 kapısı), ep_e1, ep_e2, ep_e3 |
+| 2 | k2_anne_saril / k2_anne_kiz (anneannenin itirafı) | k2_ece_dile / k2_ece_dileme (Ece için ikinci dilek, bedeli "Ece") | 3. c1, c2 (adını söyleyemiyorsun), c6b; 4. şişeler, d2b; 6. yokuşta anneanne; 10. ep_e1, ep_e4, ep_e6 |
+| 3 | k3_ece_gitme / k3_ece_git (Ece taşınacağını söyleyince) | k3_defne_ortak / k3_defne_zorla (kuliste kese) | 4. Ece'nin pirinç dileğinin sebebi, Defne'nin fincanı; 5. üç kızlı fotoğraf; 8. kantin; 9. sahil; 10. m2, m4k (gitme → e6 kapısı), ep_e1, ep_e6 |
+| 4 | k4_kaan_yuzles / k4_kaan_izle (kart yalanı) | k4_lal_ret / k4_lal_dusun (Lâl'in ilk teklifi) | 5. iskelede Kaan'ın anlattıkları; 6. arka merdiven; 10. ep_e2, ep_e5, ep_e6, ep_e7 |
+| 5 | k5_hoca_guven / k5_hoca_kac (Nurhan Hoca'ya her şeyi anlat) | k5_arda_evet / k5_arda_ece (Arda'nın perşembe yürüyüşü) | 6. defter sahnesi (Hoca yanında ya da yalnızca not); 7. Köpük, ateş; 8. Hoca'nın notu; 9. sahil; 10. m1, m6g (e3 kapısı), ep_e3 |
+| 6 | k6_kaan_affet / k6_kaan_kiz (Kaan'ın itirafı) | k6_anne_indir / k6_anne_birak (anneanne yokuşa iniyor) | 7. "Orta", iskele; 7. Nermin'in "yarım adım"ı; 10. m5r (affet → e5 kapısı), m8g, ep_e4, ep_e5, ep_e7 |
+| 7 | k7_lale_acima / k7_lale_ofke (kulis negatifi) | k7_kaan_opucuk / _bekle / _hayir (iskelede "Seni seviyorum, Orta") | 8. gazinoda Lâl, hastane koridoru; 9. yokuşta Kaan; 10. m5g, m7g, ep_e5, ep_e7 |
+| 8 | k8_anne_iceri / k8_anne_kapida (hastane odası) | k8_lal_leman / k8_lal_hayir (Lâl'e adıyla seslen ya da reddet) | 9. özet, mahzende Leman'ın cümlesi; 10. m8a (içeri → e4 kapısı), m7g (Leman → e7 kapısı), ep_e4, ep_e7 |
+| 9 | k9_ece_ben / k9_ece_arda (Ece yeter derken kim yanında) | k9_lale_soz / k9_lale_ret (Leman'ın adı) | 10. m4 (kim el tutuyor), m4r (ben → e1 kapısı), m7r (söz → e7 kapısı), ep_e1, ep_e3, ep_e6, ep_e7 |
+| 10 | k10_defne_affet / k10_defne_ceza (Ocak'ta Defne) | k10_son_* (son fincan; yalnızca açılmış kapılar) | sonlar; ayrıca kanıt oyunu k10_suc_leman / k10_suc_yanlis (e4 kapısının ön şartı) |
+
+## Sonlar ve açılma koşulları (2026-12)
+Kapılar 10. bölümün sahnelerinde konur; kapı kararı gizli bir sayaç da artırır (kp_*). Son seçim (m9) yalnızca açılmış kapılar
+arasından yapılır; her sondan önce bir ep_<son> düğümü oyuncunun büyük kararlarını adıyla anar. Kimlikler, adlar ve ödüller aynı.
+- e1 Söylenmeyenler (klasik): k9_ece_ben ve Ece yeter dedikten sonra ece>=4 iken “Git. Ama bil.” (m4g, kapi_ece).
+- e2 Kelimesi Kelimesine (klasik): her zaman açık (dileme).
+- e3 Müzikal (sapma): k5_arda_evet ya da k1_dilek_ses, arda>=4 iken Arda'nın şarkısına “Bütün yokuş!” (m6g, kapi_muzik).
+- e4 İnce Ayar (klasik): kanıt oyununda Leman (k10_suc_leman) + k8_anne_iceri + anne>=4 iken fincanları iki kadına ver (m8g, kapi_ayar).
+- e5 Telvede İki Harf (klasik): k6_kaan_affet + kaan>=4 iken bağcığın iki yarısını bağla (m5g, kapi_kaan).
+- e6 Hiç Gitmesin (karanlık): k3_ece_gitme, Ece yeter dedikten sonra cezveyi ocakta bırak (m4k, kapi_gitmesin).
+- e7 Kelimeye Kelime (buruk): k9_lale_soz + k8_lal_leman iken sözünü tut (m7g, kapi_leman).
+İpuçları bolum10.js'teki `sonlar` sözlüğünde. Mini oyunlar: 1 ara · 2 sohbet + ara · 3 sıra + ara · 4 ara + sıra · 5 kanıt + ara ·
+6 sıra + kanıt · 7 sohbet + ara · 8 ara + kanıt · 9 sohbet + ara · 10 kanıt; süreli kararlar 1 a10, 2 b5, 3 c4, 4 d2, 5 f1, 6 g1,
+7 h7, 8 i1c, 9 j5.
+
 ## Ölçerler
 anne, ece, kaan, defne (1-3. bölüm); arda (4. bölümden). 0-5, değişmemişse 2. Koşul: 'kaan>=4'.
 iliskiler: kaan, ece (kalp), arda (kalp, 4. bölümden).

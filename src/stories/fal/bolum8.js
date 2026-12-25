@@ -1,323 +1,290 @@
 import { N } from '../_ortak.js';
 
-// Telve Yalan Söylemez · 1. sezon · Bölüm 8: "İki Sandalye"
-// Biçim: src/stories/yali/bolum2.js'in başındaki açıklamayla aynı.
-// Yapı: cuma şafağı hastane koridoru, anneanne kapıda -> odada iki sandalye, Saniye ile Nermin -> okulda Nurhan Hoca'nın
-// büyüsüz sınavı -> hastane kantininde Ece ve Arda -> akşam Gümüş Fincan'da Lâl Hanım'la yüzleşme -> gece Nermin eve getirilir,
-// yeşil kapıda Kaan -> gece yarısı kese yok.
-// Bitiş (son: true): anneanne keseyi alıp Nermin'in mutfağında bakır cezveyle dilemiştir: "Nermin uyansın." Nermin uyanır.
-// Anneannenin bedeli o gün en çok söylediği kelime: "kuzum". Artık oyuncuya kuzum diyemez.
-//
-// Kanon (bu bölümde açılır): "Hiç gitmesin" Nermin'i bahçeden çıktığı an bırakmaz; uzaklaştıkça nabzı düşer, doktorlar bir şey
-// bulamaz. Lâl Hanım perşembe gecesi Nermin'in kapısını açmış, yelekten aldığı gümüş düğmeyi onun avucuna koymuştu
-// ("Saniye yarı yolda seni bekliyor"); Saniye'yi suçlu göstermek için. Lâl'in yeni teklifi: cumartesi gecesi bakır cezveyi
-// gönüllü verirsen Kaan'ın kelimesini (oyuncunun adını) ve Nermin'in çizgisini geri veririm. Lâl'in kendi isteği hâlâ söylenmez.
-//
-// Mekânlar: hastane, okul, gazino, sokak.
-// Karakterler (bu bölümün cast'ı): nermin, hoca, arda, lal.
-//
-// Önceki bölümlerden okunan bayraklar: nermine_el, nermine_bekle, kaani_uyar, opucuk, cumartesiden_sonra, hayir_dedin, ates_kaan,
-//   ates_arda, ates_ece, anneye_leman, leman_sakla, ece_babaya, ece_kafede, ece_yalniz, lale_acima, lale_ofke, program_al,
-//   negatif_al, telefonla_cek, adimi_geri, orta_kalsin, kaana_sitem, hocaya_okudu, hoca_siir, anneye_ocak, ece_arda,
-//   soylenmeyen, lal_olmaz, kuzen_baris, telveye_yaz.
-// Bu bölümün bayrakları:
-//   anneyi_iceri / kaanla_kal / doktora_sor         hastane koridoru
-//   sarki_soyle / kagit_uzat / odadan_cik           odada iki kadın
-//   sinava_gir / hocaya_anlat / sinavi_birak        büyüsüz sınav
-//   hoca_yaninda / hoca_ortada                      Hoca'nın sorusu
-//   ece_ocakta / ece_once / arda_cesaret            kantinde Ece ve Arda
-//   amca_soyle / amca_birak                         nişanlı amca (pirincin kapısı sınanır)
-//   lal_leman / lal_dugme / lal_hayir               gazinoda Lâl
-//   teklif_dusun / teklif_ret                       Lâl'in yeni teklifi
-//   kaana_saril / kaanla_otur2 / kaani_yolla        gece yeşil kapı
-// Güven/ilişki: anne, ece, kaan, defne, arda.
+// Telve Yalan Söylemez · Bölüm 8: "İki Sandalye"
+// 2026-12 yeniden yazım. Kanon ve karar omurgası: docs/FAL_KANON.md
+// Cuma. Hastanede Nermin; anneanne gece ikiden beri kapıda; hemşire odaya iki sandalye koymuş. Büyüsüz sınav, en arka sırada
+// "L. S." kazınmış bir objektif kapağı. Kantinde Ece ve Arda; Lâl'in kartı. Nişanlı amca. Akşam Gümüş Fincan'da Lâl'le yüzleşme
+// ve yeni teklif. Gece Nermin eve getirilir; anneanne bakır cezveyle "Nermin uyansın" der, bedeli "kuzum".
+// Mekânlar: hastane, okul, gazino (Gümüş Fincan), sokak (yokuş), bahce.
+// Okunan önceki bayraklar: k5_arda_*, k5_hoca_*, k6_anne_*, k7_lale_*, k7_kaan_*, nermine_el.
+// Büyük kararlar:
+//   k8_anne_iceri / k8_anne_kapida    anneanneyi Nermin'in odasına sok ya da kapıda bırak (i1b)
+//   k8_lal_leman / k8_lal_hayir       gazinoda: ona adıyla seslen ya da teklifi reddet (i5b)
+// Küçük bayraklar: amca_soyle (9. bölümde okunur).
+// Mini oyunlar: i5kanit Lâl'e ne gösterirsin (kanıt) · i2ara sınav salonu (ara) · i1c süreli karar.
 
 export const cast = {
-  nermin: { ad: 'Nermin Hanım', renk: 0x3d5a6b, sac: 0xe0ddd6, ek: ['topuz', 'baston'] },
+  nermin: { ad: 'Nermin Hanım', renk: 0x3d5a6b, sac: 0xe0dcd6, ek: ['topuz', 'baston'] },
   hoca: { ad: 'Nurhan Hoca', renk: 0x6b6f5a, sac: 0x4a3a2a, ek: ['ceket', 'topuz'] },
   arda: { ad: 'Arda', renk: 0x8a3b1e, sac: 0x2b1a10, ek: ['onluk', 'pantolon'] },
   lal: { ad: 'Lâl Hanım', renk: 0x23304f, sac: 0xc9cdd6, ek: ['topuz', 'orkide', 'ceket'] }
 };
 
 export const bolum8 = {
-  start: 'i1',
+  start: 'i0',
+  onceki: [
+    ['Arşivde Leman Sarraf’ın kendi kendine çektiği bir kare buldun: kuliste ağlayan bir kız.'],
+    ['Leman’a acıdın.', 'k7_lale_acima'],
+    ['Leman’a öfkelendin.', 'k7_lale_ofke'],
+    ['İskelede Kaan’ı öptün.', 'k7_kaan_opucuk'],
+    ['Kaan’a cevabını cumartesiden sonraya bıraktın.', 'k7_kaan_bekle'],
+    ['Kaan’a “Hayır” dedin.', 'k7_kaan_hayir'],
+    ['Nermin Hanım çizgiyi geçti ve düştü.']],
+  gorevler: [
+    { id: 't8_sandalye', ad: 'İki sandalye', alt: 'Nermin Hanım hastanede. Yarın Ocak. Bugün herkesin bir yüzleşmesi var.',
+      adimlar: [{ id: 'oda', ad: 'Odaya gir' }, { id: 'sinav', ad: 'Sınav salonunu tara' }, { id: 'amca', ad: 'Nişanlı amcayı bul' }, { id: 'lal', ad: 'Lâl Hanım’la yüzleş' }],
+      gerek: 3,
+      odul: { guven: { anne: +1 }, not: 'Anneannen sana daha çok güveniyor · ipucu: gümüş kendi bekçisinden aldığını saklamaz.' } }],
   nodes: {
-    i1: { set: 'hastane', bolum: 'Bölüm 8 · İki Sandalye', mood: 'safak', on: ['kaan', 'anne'], lines: [
-      [N, 'Cuma, sabah altı, hastane. Nermin Hanım dün gece çizgiyi geçip düştü ve hâlâ uyanmadı.'],
-      [N, 'Koridor yeşil boyalı, plastik sandalyeler yan yana. Birinde Kaan, başı dizlerinde. Ceketini yanındaki sandalyeye, senin için bırakmış.'],
-      [N, 'Gece buraya ambulansla, Nermin Hanım’ın elini bırakmadan geldin. Parmakların hâlâ sızlıyor.', 'nermine_el'],
-      [N, 'Gece buraya pijamanın üstüne montla, taksiyle geldin. Taksici tek kelime etmedi, sadece aynadan bakıp “Geçmiş olsun” dedi.', '!nermine_el'],
-      [N, 'Kapıyı kilitlemesini sen söylemiştin ve Kaan bunu sana bir kez bile hatırlatmadı. Ama gece boyunca üç kez cebini yokladı. Anahtar hâlâ yok.', 'kaani_uyar'],
-      [N, 'İskelenin ucundaki o bir anlık öpücük, dün gece, bir ömür önce. Kaan başını kaldırıp sana bakıyor ve o an gözlerinde, yorgunluğun altında ince bir ışık gibi hâlâ duruyor.', 'opucuk'],
-      [N, 'Cumartesiden sonra, söz, demiştin. Kaan bu sabah o sözü bir kez bile anmıyor, ama ceketini yanındaki sandalyeye senin için bırakmış. Söz tutmanın başka, sessiz, ceketli, uykusuz ve sıcak bir yolu.', 'cumartesiden_sonra'],
-      [N, 'İskelenin ucunda ona hayır demiştin. Kaan bu sabah yine de ceketini sana uzatıyor: “Hayır diyebilirsin. Ama üşüyorsun.”', 'hayir_dedin'],
-      [N, 'Yoğun bakımın kapısında mor hırkalı, gece giydiği ayakkabılarla, elinde bir çanta tutan bir kadın duruyor. Kapının camından içeri bakıyor ve içeri girmiyor.'],
-      [N, 'Anneannen. Elli yıl sonra yokuşu inmiş, bir taksiye binmiş, şehrin öbür ucuna gelmiş. Şimdi bir kapının önünde camın arkasındaki yatağa bakıyor. Bir adım, kapı açık, ama giremiyor.'],
-      [N, 'Kaan sana fısıldıyor: “Gece ikiden beri orada. Oturmadı. Hemşire sandalye getirdi, oturmadı. Su getirdi, içmedi. Sadece bakıyor.”'],
-      [N, 'Karşıdaki otomatta makine kahvesi: sade, şekerli, sütlü. Orta yok. Kaan ikisine para atmış, ikisi de dokunulmadan soğumuş.'],
-      [N, 'Kaan’ın defteri sandalyenin altında açık. Gece bir yatak, bir monitör, iki sandalye çizmiş. Birinde mor hırkalı biri, öteki boş. Altında: Babaannem uyanınca ilk kimi görmeli?'],
-      [N, 'Doktor elinde bir dosyayla koridorun öbür ucundan geliyor. Yüzünde hiçbir şey bulamamış bir doktorun ifadesi var. Kaan ayağa kalkıyor.'],
-      ['kaan', 'Doktor bir şey bulamıyor. Kalbi iyi, kafası iyi, her şeyi iyi. Ama nabzı her saat biraz düşüyor. Sonra kendiliğinden düzeliyor. Sonra yine düşüyor. Dalga gibi.'],
-      [N, 'Hiç gitmesin, kelimesi kelimesine. Elli yıl önce bir fincana söylenmiş iki kelime şimdi bir monitörün yeşil çizgisinde, bir dalga gibi. Nermin Hanım bahçeden ne kadar uzaksa, dalga o kadar derin.'],
-      [N, 'Anneannen kapının camından dönüp sana bakıyor. Bir şey istiyor ama ne istediğini kendisi de bilmiyor. Çantanın sapını tutan elleri bembeyaz.']],
-      ipucu: 'Koridorda üç kişi bir şey bekliyor. Anneanneni içeri sokarsan elli yıllık bir eşiği aşarsın. Kaan’ın yanında kalırsan onu yalnız bırakmazsın. Doktora gidersen büyünün izini tıbbın içinde ararsın.',
-      choices: [
-        { t: 'Anneannenin koluna gir: “Birlikte girelim. Ben eşiği tutarım.”', to: 'i1b', set: 'anneyi_iceri', guven: { anne: +1 }, toast: 'Anneannen gözlüğünü çıkardı.' },
-        { t: 'Kaan’ın yanına otur, ceketini omzuna al', to: 'i1b', set: 'kaanla_kal', guven: { kaan: +1 } },
-        { t: 'Doktorun peşinden git: “Nabzı ne zaman düzeliyor? Tam olarak ne zaman?”', to: 'i1b', set: 'doktora_sor', guven: { defne: +1, anne: +1 } }] },
+    i0: { set: 'hastane', mood: 'safak', soguk: true, lines: [
+      [N, 'Bir hastane odası. Yatakta yaşlı bir kadın, pencere kuzeye bakıyor.'],
+      [N, 'Yatağın iki yanında iki sandalye. Biri boş.'],
+      [N, 'Kapının önünde mor hırkalı biri gece ikiden beri ayakta.']],
+      next: 'i1' },
 
-    i1b: { set: 'hastane', mood: 'safak', on: ['anne', 'nermin'], lines: [
-      [N, 'Anneannenin koluna giriyorsun. Hırkanın altındaki ince kolu titriyor. Eşiğin önünde bir an durup bir adım atıyorsunuz ve kapının içindesiniz. Anneannen gözlüğünü çıkarıyor, silmiyor, elinde tutuyor.', 'anneyi_iceri'],
-      [N, 'Kaan’ın yanına oturup ceketini omzuna alıyorsun ve Kaan başını omzuna yaslıyor. Bir dakika, iki. Uyuyor. Gece boyunca uyumamış biri bir omuz bulunca hemen uyur.', 'kaanla_kal'],
-      [N, 'Kaan uyurken koridorun öbür ucunda anneannen kapıyı kendi kendine itip içeri giriyor. Yalnız, senin yardımın olmadan. Bunu görüyorsun ve kıpırdamıyorsun. Kaan’ın başı omzunda.', 'kaanla_kal'],
-      [N, 'Doktora soruyorsun. Doktor bu soruyu bir çocuktan beklemiyormuş gibi bakıp dosyayı açıyor: “Gece ikiden beri her saat başı düşüyor. Üç kere düzeldi. Üçü de aynı anda: biri pencereyi açtığında.”', 'doktora_sor'],
-      [N, 'Pencere. Yoğun bakımın penceresi kuzeye bakıyor. Kuzeyde, şehrin öbür ucunda bir yokuş, bir bahçe, bir limon ağacı var. Nermin Hanım’ın bedeni pencereye, eve dönüyor gibi.', 'doktora_sor'],
-      [N, 'Doktordan dönerken anneannenin kapıyı kendisi itip içeri girdiğini görüyorsun. Camın arkasında, yatağın yanında ayakta duruyor.', 'doktora_sor'],
-      [N, 'Oda küçük. Bir yatak, bir monitör, bir pencere. Yatağın iki yanında iki boş sandalye var. Hemşire gece iki sandalye koymuş ve neden iki olduğunu kimse sormamış.'],
-      [N, 'Nermin Hanım yatakta, gözleri kapalı. Çözülmüş gümüş saçları yastığa yayılmış. Bileğinde iki mavi boncuk. Monitörün yeşil çizgisi tepe yapıp alçalıyor.'],
-      [N, 'Anneannen elli yıl sonra aynı odada sandalyelerden birine oturuyor ve Nermin’in yüzüne uzun uzun bakıyor. Bir fotoğrafa bakar gibi değil, bir pencereden, yakından.'],
-      ['anne', 'Nermin. Hâlâ inatçısın. Bak, gene sen kazandın. Ben indim, sen indin, ikimiz de indik. Sen daha aşağı indin. Hep yüksek yerde sen tutardın, hep alçak yerde de sen.'],
-      [N, 'Anneannen elini uzatıp Nermin Hanım’ın elinin üstüne koyuyor. Monitördeki çizgi bir an duruyor gibi, sonra daha yüksek bir tepe çiziyor, sonra yine düşüyor.'],
-      ['anne', 'Sana bir şey söylemem lazım. Elli yıldır söylemem lazım. Ağzımın ucunda. Bir kelime. Bir…'],
-      [N, 'Anneannenin dudakları kelimenin şeklini alıyor, bir, iki. Ses yok. O kelime Lâl Hanım’ın rafında, bir şişede, elli yıldır. Anneannen biliyor. Yine de deniyor.'],
-      [N, 'Pazar gecesi o şişeyi kendi gözünle görmüştün: özür, S, koyu, elli yıllık. Şimdi anneannenin ağzındaki boşluğun tam o şişenin şeklinde olduğunu görüyorsun.', 'sise_gordu'],
-      [N, 'Anneannen sana bakıyor ve gözlerinde bir şey istiyor. Bu sefer ne istediğini biliyor.']],
-      ipucu: 'Anneannen söyleyemediğini söylemek istiyor. Şarkıyı söylersen eski bir dili konuşursun. Kâğıt uzatırsan yazılan gider kuralını hatırlatırsın. Odadan çıkarsan iki kadını ilk kez baş başa bırakırsın.',
-      choices: [
-        { t: 'Nakaratı mırıldanmaya başla, alçak sesle, yüksek yere doğru', to: 'i2', set: 'sarki_soyle', guven: { anne: +1, ece: +1 }, toast: 'Monitördeki çizgi yükseldi.' },
-        { t: 'Çantandan bir kâğıt ve kalem çıkar, anneannene uzat', to: 'i2', set: 'kagit_uzat', guven: { anne: +1 } },
-        { t: 'Sessizce odadan çık, kapıyı arkandan çek', to: 'i2', set: 'odadan_cik', guven: { anne: +1, kaan: +1 } }] },
+    i1: { set: 'hastane', mood: 'safak', bolum: 'Bölüm 8 · İki Sandalye', on: ['kaan', 'anne'], lines: [
+      [N, 'Cuma sabahı altı. Koridordaki otomatta “sade”, “şekerli” ve “az şekerli” yazıyor. Orta yok.'],
+      ['kaan', 'Nabzı her saat biraz düşüyor. Biri pencereyi açınca düzeliyor. Pencere kuzeye bakıyor. Bizim eve.'],
+      [N, 'Kaan’ın gözlerinin altı mor. Elinde bir plastik bardak çay, soğumuş.'],
+      ['kaan', 'Senin elini tutuyordu düştüğünde. Doktorlar elini bırakmadığını söyledi. Ambulansta da.', 'nermine_el'],
+      ['kaan', 'Avucunda bir düğme vardı. Gümüş. Anneanneninkine benziyordu.', '!nermine_el'],
+      [N, 'Anneannen kapının önünde, hırkasının cebinde ellerini kenetlemiş. Gece ikiden beri içeri girmemiş.'],
+      [N, 'Hemşire odaya iki sandalye koymuş. Kimse ona söylememiş.']],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Bizim eve mi?', y: 0, cevap: 'Sizin eve.' }, { t: '(elini tut)', y: 1 }] }],
+      next: 'i1b' },
 
-    i2: { set: 'hastane', on: ['anne', 'nermin'], lines: [
-      [N, 'Radyodaki nakaratı mırıldanıyorsun. Sesin kötü, hep kötüydü. Ama odada başka ses yok. Anneannen bir an bakıyor, sonra çatlak, elli yıllık bir sesle ikinci sesi tutuyor.', 'sarki_soyle'],
-      [N, 'Yüksek yere geliyorsunuz. Anneannen bir önceki dizenin sonunda gizli bir nefes alıyor. Monitördeki çizgi yükseliyor, yükseliyor. Nermin Hanım’ın parmakları bir kez kıpırdıyor.', 'sarki_soyle'],
-      [N, 'Hemşire kapıyı aralıyor. Burada şarkı söylenmez diyecek, ama söylemiyor. Monitöre bakıp kapıyı yavaşça kapatıyor.', 'sarki_soyle'],
-      [N, 'Kâğıdı anneannene uzatıyorsun. Anneannen kâğıda bakıp kalemi alıyor ama yazmıyor. Kalemin ucu kâğıdın üstünde bir nokta bırakıyor, sonra kalemi bırakıyor.', 'kagit_uzat'],
-      ['anne', 'Yazarsan gider. Yazmak istemiyorum. Gitmesin. Bu kelime bir kere ağzımdan çıkmalı. Kâğıttan değil. Elli yıl bekledi, bir gün daha bekler.', 'kagit_uzat'],
-      [N, 'Anneannen boş kâğıdı katlayıp Nermin Hanım’ın avucuna koyuyor. Bir nokta, o kadar. Nermin Hanım’ın parmakları kâğıdın üstünde kapanıyor. Kendiliğinden mi, değil mi, bilinmiyor.', 'kagit_uzat'],
-      [N, 'Odadan çıkıp kapıyı arkandan çekiyorsun. Camın arkasında iki kadın var, biri yatakta, biri sandalyede. Anneannen bir şey söylüyor ve sen duymuyorsun. Duymaman gerekiyor.', 'odadan_cik'],
-      [N, 'Kaan yanına geliyor ve camdan birlikte bakıyorsunuz. Kaan’ın eli elinin yanında, plastik sandalyenin arkasında. “Elli yıl. Bir kapı. Bir cam” diyor ve bir şey daha diyecekken demiyor.', 'odadan_cik'],
-      [N, 'Saat yedi buçukta telefonun titriyor. Defne: “Bu kişi… ben… babaannemin yanına geliyorum. Sen okula git. Nurhan Hoca’nın sınavı. Büyüsüz. Bu kişi seni oradan aldırmaz.”'],
-      [N, 'Defne’ye cevap yazarken Kaan’ın babasından Ankara’dan Kaan’a bir mesaj daha geliyor: “Doktorla konuştum. Bir şey bulamazlarsa akşam eve götürün. Babaannen hep evde iyileşirdi.”'],
-      [N, 'Kaan mesajı sana gösteriyor: evde iyileşirdi. Elli yıldır hiç evden çıkmamış bir kadın için ne garip bir cümle, ve ne kadar doğru.'],
-      [N, 'Bir hemşire gülümsüyor: “Babaannen mi?” “Hayır.” Kelime kolayca çıkıyor. Bir hafta önce çıkmazdı. “Arkadaşımın babaannesi. Anneannemin de arkadaşı.”'],
-      [N, 'Hemşire camın arkasındaki anneanneni gösteriyor: “Gece ikide geldi. Taksiden indi, kapıya kadar yürüdü, orada durdu. Sabaha kadar. Elli yıllık arkadaşlar mı?” Başını sallıyorsun. Elli yıllık. Ve elli yıllık değil.'],
-      [N, 'Anneannen odadan çıkmıyor, camın arkasından sana bir el işareti yapıyor: git, okula git, ben buradayım. Elli yıl sonra buradayım.']],
+    i1b: { set: 'hastane', mood: 'safak', on: ['anne', 'kaan'], soru: 'Anneanneni içeri sokacak mısın?', lines: [
+      ['anne', 'Elli yıldır bu kadının kapısının önüne kadar gidemedim. Şimdi kapı burada. İçeri giremiyorum.'],
+      ['anne', 'İçeri girersem özür dilemem lazım. Diyemiyorum. Ne diyeceğim ona?'],
+      [N, 'Kapının camından yatak görünüyor. Nermin Hanım’ın eli battaniyenin üstünde, açık.'],
+      [N, 'Anneannenin kolu senin elinin altında. Bir itsen girecek. Bıraksan kalacak.']],
+      ipucu: 'Elli yıllık bir kapı. Anneannen giremiyor. Sen ona kapıyı açabilir ya da kararı ona bırakabilirsin.',
+      choices: [
+        { t: 'Kapıyı aç. Anneanneni içeri sok: “Bir şey deme. Sadece otur.”', to: 'i1c', set: 'k8_anne_iceri', adim: 't8_sandalye.oda', guven: { anne: +2 },
+          buyuk: 'Anneanneni Nermin’in odasına soktun. İki sandalye doldu.' },
+        { t: 'Kapıyı açma. “Hazır olduğunda girersin.” Sen gir.', to: 'i1c', set: 'k8_anne_kapida', adim: 't8_sandalye.oda', guven: { kaan: +1 },
+          buyuk: 'Anneanneni kapıda bıraktın. Kararı ona bıraktın.' }] },
+
+    i1c: { set: 'hastane', mood: 'safak', on: ['anne?k8_anne_iceri', 'kaan'], sure: 10, soru: 'Odada sessizlik. Ne yapacaksın?', lines: [
+      [N, 'Anneannen boş sandalyeye oturuyor. Elini Nermin Hanım’ın elinin yanına koyuyor, ama dokunmuyor.', 'k8_anne_iceri'],
+      [N, 'Anneannen “Öz...” diyor. Dili damağına yapışıyor. Elli yıllık bir kelime, şişede.', 'k8_anne_iceri'],
+      [N, 'Odaya giriyorsun. Boş sandalyeye oturuyorsun. Camın arkasında anneannenin gölgesi kıpırdamıyor.', 'k8_anne_kapida'],
+      [N, 'Nermin Hanım’ın dudakları kıpırdıyor. Bir şarkının ilk notası. Monitördeki çizgi bir an yükseliyor.'],
+      ['kaan', 'Şarkı. O şarkı.']],
+      ipucu: 'Bazı kelimeler söylenemez. Ama bir şarkı söylenebilir.',
+      choices: [
+        { t: 'Nakaratı mırıldan.', to: 'i1d', set: 'sarki_soyle', guven: { anne: +1, kaan: +1 } },
+        { t: 'Bir kâğıt uzat: “Yaz anneanne.”', to: 'i1d', if: 'k8_anne_iceri', set: 'kagit_uzat', guven: { anne: +1 } },
+        { t: 'Sessizce otur.', to: 'i1d', varsayilan: true, guven: { kaan: +1 } }] },
+
+    i1d: { set: 'hastane', mood: 'safak', on: ['anne?k8_anne_iceri', 'kaan'], lines: [
+      [N, 'Nakaratı mırıldanıyorsun. Yüksek yere gelince sesin çatlıyor. Monitör yükseliyor. Yüksek kalıyor.', 'sarki_soyle'],
+      [N, 'Anneannen de katılıyor. İkinci ses. Elli yıl önceki gibi.', 'k8_anne_iceri'],
+      [N, 'Anneannen kâğıda bakıyor ve yazmıyor. “Yazarsan gider” diyor. Boş kâğıdı katlayıp Nermin Hanım’ın avucuna koyuyor.', 'kagit_uzat'],
+      [N, 'Pencere açık. Kuzeyden serin bir rüzgâr giriyor; yokuşun kokusu, limon ve kahve.'],
+      ['kaan', 'Okula git. Sınavın var. Ben buradayım.']],
+      next: 'i1e' },
+
+    i1e: { set: 'hastane', on: ['defne', 'anne'], soru: 'Defne’yi anneannenle tanıştıracak mısın?', lines: [
+      [N, 'Koridorun ucunda Defne beliriyor. Elinde mineli fincan, mendile sarılı. Saçında kurdele yok.'],
+      [N, 'Anneannen Defne’yi görünce duruyor. Kulbun dibindeki aşınmış yaldızı buradan bile tanıyor.'],
+      ['anne', 'O fincan... Nermin’in fincanı.'],
+      ['defne', 'Bu kişi Nermin’in torunu. Fincanı babaannemin dolabından aldım. Kimse bana vermedi.'],
+      [N, 'İkisi koridorun iki ucunda duruyor. Aralarında sen ve bir otomat. Otomatta orta yok.'],
+      ['defne', 'Babaannem bana hiç bakmadı. Size baktı. Pencereden. Hep.']],
+      ipucu: 'Elli yıllık bir pencerenin iki ucu bu koridorda.',
+      choices: [
+        { t: '“Anneanne, bu Defne. Gel, otur yanımıza.”', to: 'i1f', guven: { defne: +1, anne: +1 }, set: 'defne_anne' },
+        { t: '“Defne, şimdi değil. Babaannenin yanına git.”', to: 'i1f', guven: { defne: -1 } }] },
+
+    i1f: { set: 'hastane', on: ['defne', 'anne'], lines: [
+      [N, 'Anneannen Defne’nin yanına oturuyor. Bir süre konuşmuyorlar. Sonra anneannen fincanı mendilinden çıkarıp Defne’nin avucuna geri kapatıyor.', 'defne_anne'],
+      ['anne', 'Senin. Nermin de böyle tutardı. İki eliyle.', 'defne_anne'],
+      [N, 'Defne başını eğip odaya giriyor. Anneannen arkasından bakıyor; gözlüğünü hırkasının ucuyla siliyor.', '!defne_anne'],
+      [N, 'Koridorda bir hemşire camı açıyor. Kuzeyden esen rüzgâr yokuşun kokusunu getiriyor.']],
+      next: 'i2' },
+
+    i2: { set: 'okul', mood: 'gergin', on: ['hoca'], lines: [
+      [N, 'Konferans salonu yine sınav salonu. Nurhan Hoca’nın büyüsüz sınavı; telefonlar kutuya, cezveler evde.'],
+      ['hoca', 'Bugün kimsenin kafasında başka bir şey yok. Yalnızca bildikleri. Güzel bir gün.'],
+      [N, 'Kâğıdı çeviriyorsun. On iki soru. Yarısını biliyorsun. Bildiğin yarısı tamamen senin.'],
+      [N, 'Sınav bitince salon boşalıyor. En arka sıralara bakıyorsun; geçen hafta Lâl Hanım’ın arabası okulun önündeydi.']],
+      next: 'i2ara' },
+
+    // Mini oyun (ara): sınav salonu.
+    i2ara: { set: 'gazino', lines: [
+      [N, 'Salon boş. Sahnenin perdesi yarı açık. Bu salonda elli yıl önce bir şarkı yarım kalmıştı.']],
+      ipucu: 'Fotoğrafçı en arkadan çeker. En arkaya bak.',
+      oyun: { tur: 'ara', soru: 'Salonda kim iz bırakmış?', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'sandalye', ad: 'En arka sandalye', t: 'Sandalyenin altında bir objektif kapağı. Üstüne çakıyla kazınmış: L. S.' },
+          { yer: 'duvar', ad: 'Kadife duvar', t: 'Duvarda her yılın gösteri fotoğrafları. Hepsi aynı açıdan, en arka sıradan çekilmiş.' },
+          { yer: 'ortu', ad: 'Masa örtüsü', t: 'Hoca’nın masasında açık bir cep defteri. Son sayfa senin için yazılmış gibi.' },
+          { yer: 'mum', ad: 'Masadaki mum', bos: true, t: 'Prova gecesinden kalma bir mum. Kimse yakmamış.' },
+          { yer: 'zemin', ad: 'Parke', bos: true, t: 'Parkede tebeşir izi: D. Gösteriden kalma.' }],
+        sonucMetni: { tamam: 'Bir kapak, bir duvar dolusu fotoğraf, bir not. Leman her yıl buradaymış.', eksik: 'Hoca kapıdan sesleniyor: “Kapatıyorum.”' } },
+      choices: [
+        { t: 'Salonu taradın.', to: 'i2b', sonuc: 'tamam', adim: 't8_sandalye.sinav', set: 'hoca_notu' },
+        { t: 'Salondan çıktın.', to: 'i2b', guven: { anne: -1 } }] },
+
+    i2b: { set: 'okul', on: ['hoca'], soru: 'Hoca’dan ne isteyeceksin?', lines: [
+      [N, 'Cep defterinin son sayfasında Hoca’nın kendi el yazısı: “Bakırlıya güven. Cumartesi Ocak’ta onun yanında dur. Rıza’yı sorma, unut. Ama ıslığı unutma. N.”', 'hoca_notu'],
+      ['hoca', 'Her yıl gösteriye biri gelir. En arkaya oturur. Fotoğraf çeker. Hiç tanımadım. Hep tanıdık geldi.'],
+      ['hoca', 'Dün ne olduğunu bilmiyorum. Ama defterime senin için bir şey yazmışım. Kendime inanırım.', 'k5_hoca_guven'],
+      ['hoca', 'Bana bir şey anlatmadın. Yine de defterime adını yazmışım. Kendime inanırım.', 'k5_hoca_kac'],
+      [N, 'Hoca gözlüğünü siliyor. Sonra döküm cezvenin kapağını cebinde açıp kapatıyor.']],
+      ipucu: 'Yarın Ocak’ta yedi masa olacak. Döküm masası kimin yanında duracak?',
+      choices: [
+        { t: '“Yarın Ocak’ta yanımda durun.”', to: 'i2c', guven: { anne: +1 }, set: 'hoca_yaninda' },
+        { t: '“Yarın tarafsız kalın. Kimse unutmasın.”', to: 'i2c', guven: { kaan: +1 } }] },
+
+    i2c: { set: 'okul', on: ['hoca'], lines: [
+      ['hoca', 'Yanında dururum. Durursam unutturmam. Söz.', 'hoca_yaninda'],
+      ['hoca', 'Tarafsız. Döküm hiçbir zaman tarafsız olmadı ama denerim.', '!hoca_yaninda'],
+      [N, 'Hoca defterini kapatıyor. Kapıda duruyor, dışarıdan bir bisiklet zili geçiyor. Başını çeviriyor; kimse yok.']],
+      next: 'i2d' },
+
+    i2d: { set: 'okul', on: ['ece'], soru: 'Ece’ye ne diyeceksin?', lines: [
+      [N, 'Sınavdan çıkınca Ece pervazda bekliyor. Bir kâğıda bir şey yazmış, katlamış.'],
+      ['ece', 'Yedinciyi yazdım. Söylemeden önce bir kere görmek istedim. Yazılan gider mi, bilmiyorum.'],
+      [N, 'Kâğıt avucunda. Açmıyor. Sana da uzatmıyor.'],
+      ['ece', 'Yarın Ocak’ta söyleyeceğim. Kâğıda bakmadan. Ama önce sen bir şey söyle. Korkuyor musun?']],
+      ipucu: 'Ece bir kelimeyi taşıyor. Sen de bir korkuyu.',
+      choices: [
+        { t: '“Korkuyorum. Senin kadar.”', to: 'i2e', guven: { ece: +1 }, set: 'ece_korku' },
+        { t: '“Hayır. Yanındayım, korkma.”', to: 'i2e', guven: { ece: +1 } }] },
+
+    i2e: { set: 'okul', on: ['ece'], lines: [
+      ['ece', 'İyi. İkimiz korkuyorsak yarım yarım korkarız. Simit gibi.', 'ece_korku'],
+      ['ece', 'Yalancı. Ama iyi bir yalan.', '!ece_korku'],
+      [N, 'Ece katlı kâğıdı yırtmadan cebine koyuyor. “Kantine gel” diyor. “Arda geliyor. Bir şey söyleyecekmiş.”']],
       next: 'i3' },
 
-    i3: { set: 'okul', bolum: 'Cuma · Sınav', mood: 'gergin', on: ['hoca'], lines: [
-      [N, 'Konferans salonu. Perde kapalı, sıralar dizili, tavandaki lamba hâlâ cızırdıyor. Bir haftada hiçbir şey değişmemiş. Lamba bile.'],
-      [N, 'Ve her şey değişmiş. Perdenin arkasında kulis, kulisin köşesinde karton ay, ayın arkasında bir çay ocağı var. Orada döküm dağıtıldı, orada Defne ağladı, orada bir kese el değiştirdi.'],
-      [N, 'Nurhan Hoca kâğıtları dağıtıyor ve topuk sesleri parkede saat gibi tıkırdıyor. Senin sırana gelince bir an duruyor ve kâğıdını kenarına kırmızı kalemle küçük bir not yazılmış olarak masana koyuyor.'],
-      [N, 'Kâğıdı çeviriyorsun: on iki soru, limit, türev. Kafanda hiçbir cevap, hiçbir fısıltı yok. Bir haftalık bir yorgunluk, bir hastane koridoru ve bir monitörün yeşil çizgisi var.'],
-      [N, 'Kenardaki not şöyle: Büyüsüz. Bildiğin kadar. Ve not edilsin: Ben de bildiğim kadarını hatırlarım. N.'],
-      [N, 'İlk sınavda bütün salonun cevaplarını duymuştun. Bugün kafan sessiz, kendi sesin bile kısık. Bir sınavda ilk kez bu kadar yalnızsın. İlk kez bu kadar sen.', 'dilek_sinav'],
-      [N, 'İlk sınavda on iki sorunun hepsini üç yoldan çözmüştün. Bugün dördüncü soruya bakıp Nurhan Hoca’nın pazartesi tahtaya yazdığı üçüncü yolu, senin yolunu hatırlıyorsun. Ama şimdi gerçekten senin mi?', 'hepsini_yazdi'],
-      [N, 'İlk sınavda yalnızca bildiklerini yazmıştın ve boşluklar senindi. Bugün de öyle olacak. Ama bu hafta boşlukların nasıl dolduğunu öğrendin: gümüşle, pirinçle, bir adla.', 'durust'],
-      [N, 'Kaan’ın sırası boş, hastanede. Ece’nin sırası dolu. Bir soruya bakıp dilini dişlerinin arasına sıkıştırmış düşünüyor. Ece’nin düşünürken yaptığı bu şeyi bir haftadır görmemiştin.'],
-      [N, 'En arkada, kapının yanında boş bir sandalye. Gösteri gecesi orada kameralı dede duruyordu. Bugün sandalyede biri küçük, gri bir fotoğraf makinesi kapağı unutmuş.'],
-      [N, 'Kapağın üstüne iki harf kazınmış: L. S. Demek gösteri gecesi Lâl Hanım da buradaymış. Salonun en arkasında, kamerasıyla, elli yıl önceki gibi kadrajın dışında.'],
-      [N, 'Telefonun kutuda ve kutunun içinde bir kez titriyor. Kimse duymuyor, sen duyuyorsun. Hastane, ya da Defne, ya da Kaan. Kalemini sıkıyorsun.'],
-      [N, 'Nurhan Hoca senin sırana doğru yürüyor. Topuk sesleri yaklaşıyor, yavaşlıyor ve tam arkanda duruyor. Bir haftadır her şey tekrar ediyor, ama bu sefer sen başka birisin.']],
-      ipucu: 'Sınav büyüsüz ama kararın değil. Oturup yazarsan bir sözü tutarsın. Hoca’ya anlatırsan bir müttefik kazanırsın. Kalkıp gidersen kâğıt boş kalır, kalbin dolu.',
+    i3: { set: 'hastane', on: ['ece', 'arda'], lines: [
+      [N, 'Öğlen hastane kantini. Ece iki çay almış; birini sana uzatıyor. Arda yanında, önlüğünü çıkarmamış.'],
+      ['ece', 'Yarın Ocak’ta yeter diyeceğim. Önce yedinciyi söyleyeceğim. Sonra yeter.'],
+      ['ece', 'Babam yazdı. “Kolileri bir daha açmayacağım. Sizi bekleyeceğim.”'],
+      [N, 'Arda bardağını iki eliyle tutuyor. Gözünü Ece’den ayıramıyor.'],
+      ['arda', 'Bir şey söylemem lazım. O gün kahveni ben yaptım. Fincanı ben tuttum. Gitmeni istemedim. Pirinç biliyordu.'],
+      [N, 'Ece çayını tabağa bırakıyor. Arda’ya bakıyor, sonra sana.']],
+      next: 'i3b' },
+
+    i3b: { set: 'hastane', on: ['ece', 'arda'], soru: 'Ece’ye ne diyeceksin?', lines: [
+      ['ece', 'Ben de istemedim. Sen “gitme” dedin. O “gitme” dedi. Ben de “ertelensin” dedim. Hepimiz aynı şeyi istedik.', 'k3_ece_gitme'],
+      ['ece', 'Sen bana “git” dedin. Sen tek kişiydin. Herkes kalmamı istedi, bir sen gitmemi.', 'k3_ece_git'],
+      ['arda', 'Ben pirinç ailesindenim. Beklemeyi bilirim. Ama Ece beklemek zorunda değil.'],
+      [N, 'Hemşire masaya bir kart bırakıyor. “Biri size bıraktı” diyor. Siyah, kenarları gümüş.'],
+      [N, 'Kartın arkasında: “Bakırın kızı, bu akşam yedide. Yalnız gel ya da gelme. L.”']],
+      ipucu: 'Ece’nin yanında kim olacağını yarın sen değil, Ece seçecek. Ama bugün ona bir şey söyleyebilirsin.',
       choices: [
-        { t: 'Kalemi kâğıda bastır. Bildiğin kadar. Yalnızca o kadar.', to: 'i3b', set: 'sinava_gir', guven: { anne: +1 } },
-        { t: 'Arkana dön, fısılda: “Hocam, Nermin Hanım hastanede. Bahçeden çıktı.”', to: 'i3b', set: 'hocaya_anlat', guven: { kaan: +1 } },
-        { t: 'Kâğıdı boş bırak, kalk, telefonu kutudan al, çık', to: 'i3b', set: 'sinavi_birak', guven: { kaan: +1, anne: -1 } }] },
+        { t: '“Yarın senin yanındayım. Ne dersen de.”', to: 'i4', guven: { ece: +1 } },
+        { t: '“Arda haklı. Bu senin kararın.”', to: 'i4', guven: { arda: +1, ece: +1 } }] },
 
-    i3b: { set: 'okul', on: ['hoca'], lines: [
-      [N, 'Kalemi bastırıyorsun. Birinci soru, bildiğin kadar. İkinci, biraz. Dördüncüde üçüncü yol yavaş yavaş açılıyor. Senin. Gerçekten senin. Bitirdiğinde salonun yarısı hâlâ yazıyor.', 'sinava_gir'],
-      [N, 'Nurhan Hoca kâğıdını alıyor, bakmadan katlayıp ceketinin cebine koyuyor ve “Pazartesi konuşuruz” diyor. Bu sefer gülümsüyor. Bir öğretmen bunu söylediğinde bazen iyi bir şey olur.', 'sinava_gir'],
-      [N, 'Fısıldıyorsun. Nurhan Hoca’nın topuk sesi bir an duruyor. Kulağına eğiliyor: “Sınavını yaz. Sonra kapıda bekle. Ben de geliyorum.” Topuk sesleri bu sefer daha hızlı.', 'hocaya_anlat'],
-      [N, 'Kâğıdı boş bırakıp kalkıyorsun ve salon başını kaldırıyor. Nurhan Hoca seni durdurmuyor. Kapıya vardığında arkandan sesi geliyor: “Kâğıdın boş ama adın yazılı. Bu da bir şey.”', 'sinavi_birak'],
-      [N, 'Koridorda telefonu açıyorsun. Defne yazmış: “Nabız yükseldi. Anneannen şarkı söylüyor. Doktor şaşkın. Bu kişi… ben… ağlıyorum, sorma.”', 'sinavi_birak'],
-      [N, 'Sınav bitiyor, salon boşalıyor, sıralar çekilip duvara dayanıyor. Nurhan Hoca kapıda, elinde kâğıtlar ve Ocak defteri değil, daha ince, cep boyu, kahverengi küçük bir defterle duruyor.'],
-      ['hoca', 'Bunu dün gece kendime yazmışım. Uyumadan önce. Döküm içmeden önce. Sabah çantamda buldum. Okudum. Bir şey anlamadım ama sana göstermem gerektiğini anladım.'],
-      [N, 'Cep defterinin ilk sayfasında Nurhan Hoca’nın aceleyle yazılmış kendi el yazısı var: Bakırlıya güven. Cumartesi Ocak’ta onun yanında dur. Rıza’yı sorma, unut. Ama ıslığı unutma. N.'],
-      [N, 'Rıza. Ona okumuştun ve bir saatliğine bilmişti. Döküm içmeden önce kendine yarısını unutup yarısını tutmak için bir not yazmış, ıslığı unutma. Kendi büyüsünü bir hileyle, yarım yamalak aşmış.', 'hocaya_okudu'],
-      [N, 'Rıza. Bu adı nereden biliyor? Sen okumamış, defteri kapatmıştın. Belki Nurhan Hoca döküm içmeden önce bir saatliğine kendi kendine bakmış, belki harfler bir kez kaymamış.', '!hocaya_okudu'],
-      ['hoca', 'Bir şey soracağım. Cumartesi Ocak’ta döküm kimin yanında dursun? Notum senin yanında diyor. Ama ben notlarıma her zaman güvenmem. Bazen geçmişteki ben, bugünkü benden aptaldır.']],
-      ipucu: 'Döküm Ocak’ta bir taraf seçebilir ya da tarafsız kalabilir. Yanında olmasını istersen bir güç kazanırsın. Ortada kalmasını istersen Ocak’ın terazisini korursun.',
+    i4: { set: 'hastane', on: ['arda'], soru: 'Amcaya ne diyeceksin?', adim: 't8_sandalye.amca', lines: [
+      [N, 'Kardiyoloji koridoru. Arda’yla nişanlı amcanın odasına giriyorsunuz. Ceketi sandalyenin arkasında, cebinde solmuş çiçek.'],
+      [N, 'Amca seni tanıyor. Başını eğiyor.'],
+      [N, 'Kırk yıl önce Hayriye’yle evlenecekmiş. Düğünü “ertelensin” diye dilemiş. Korkmuş. Sonra Hayriye on yıl önce ölmüş.'],
+      [N, 'Amca hiç yeter demedi. Çünkü söylemediği kelimeyi kaybetmekten korkuyordu.'],
+      ['arda', 'Söylersen pirinç alamaz. Kural böyle. Söyle amca.'],
+      [N, 'Amca dudaklarını kıpırdatıyor. Ses çıkmıyor. Elleri battaniyenin üstünde titriyor.']],
+      ipucu: 'Kırk yıldır söylenmemiş bir kelime. Yalnızca söylemesi için cesaret lazım.',
       choices: [
-        { t: '“Yanımda durun. Notunuz doğru.”', to: 'i4', set: 'hoca_yaninda', guven: { anne: +1 } },
-        { t: '“Ortada durun. Biri ortada durmalı. Ocak bir terazi değil mi?”', to: 'i4', set: 'hoca_ortada', guven: { defne: +1 } }] },
+        { t: 'Elini tut: “Fısılda. Sadece Hayriye duysun.”', to: 'i4b', set: 'amca_soyle', guven: { arda: +1 } },
+        { t: 'Bırak. “Hazır olduğunuzda.”', to: 'i4b', guven: { anne: +1 } }] },
 
-    i4: { set: 'hastane', bolum: 'Öğleden sonra · Hastane kantini', on: ['ece', 'arda'], lines: [
-      [N, 'Nurhan Hoca başını sallayıp not defterine bir şey ekliyor: Yanında. Altını çiziyor. “Unutursam bunu okurum. Unutmazsam da okurum. Altı çizili şeyleri severim.”', 'hoca_yaninda'],
-      [N, 'Nurhan Hoca bir süre sana bakıyor. “Terazi. Matematikçiye terazi dersen kalbini kazanırsın” diyor ve not defterine yazıyor: Ortada. Altını çizmiyor. Ortadaki şeylerin altı çizilmez.', 'hoca_ortada'],
-      [N, 'Hastane kantini bodrum katta, penceresiz ve floresan ışıklı. Plastik masalar, sarı sandalyeler, bir çay ocağı ve bir buzdolabı dolusu ayran. Ece bir masada, önünde iki çay, karşısında Arda oturuyor.'],
-      [N, 'Arda önlüğüyle, Köpük’ten koşarak gelmiş. Masada bir termos, bir kutu kurabiye. Kantinin çayına dokunmamış. Ece’ninkini de kendi termosundan doldurmuş. Aile onuru.'],
-      [N, 'İskelede Arda’nın yanına oturup ateşi kurcalamıştın. Arda bugün seni görünce ayağa kalkıp kendi sandalyesini sana çekiyor ve kendisi ayakta kalıyor.', 'ates_arda'],
-      [N, 'İskelede Ece’nin yanına, ateşin dibine oturmuştun. Ece bugün seni görünce elini masanın üstünde avucu yukarı açıyor. Elini koyuyorsun ve kapatıyor.', 'ates_ece'],
-      [N, 'İskelede Kaan’ın yanına gitmiştin ve Ece bunu gördü. Bugün sana bakışında kıskançlık değil, bir soru var: o mu? Cevap vermiyorsun, Ece de sormuyor.', 'ates_kaan'],
-      [N, 'Ece’yi otoyola, babasının yanına götürmüştün. Ece bugün sana babasının mesajını gösteriyor: “Kurtarıcı geldi. Ben eve döndüm. Kolileri bir daha açmayacağım. Sizi bekleyeceğim. İkinizi.”', 'ece_babaya'],
-      [N, 'Ece bir süre çayını karıştırıyor ve kaşık bardağa vuruyor, tık tık tık, bir saat gibi. Sonra kaşığı bırakıyor.'],
-      ['ece', 'Karar verdim. Yarın Ocak’ta yeter diyeceğim. Herkesin önünde. Lâl Hanım’ın önünde. Arda’nın pirinç cezvesinin önünde. Kamyonet gelsin, annem gelsin, Mert gelsin. Ya da ben gideyim. Bir şey olsun.'],
-      ['ece', 'Ama ondan önce yedinciyi söyleyeceğim. Söylemezsem pirinç onu alır. Ve ben o kelimeyi kaybetmek istemiyorum. Onu birine vermek istiyorum. Söyleyerek.'],
-      [N, 'Ece’nin söylenmemiş altı kelimesi. Korkuyorum, İzmir’i sevmiyorum, Mert’in kalesi. Ve yedincisi, fincanın ortasında, bu masada oturan bir kişiye: sana.', 'soylenmeyen'],
-      [N, 'Arda ellerini önlüğünün cebine sokmuş, masanın yanında ayakta duruyor. Ece konuşurken bir kez bile ona bakmıyor ve Arda bir kez bile Ece’den gözünü ayırmıyor.'],
-      [N, 'İki gün önce Arda’ya Ece’ye nasıl baktığını söylemiştin. Arda bugün sana yardım ister gibi, ya da izin ister gibi, ya da ikisi birden bakıyor.', 'ece_arda'],
-      ['arda', 'Pirinç adına bir şey söyleyeyim. Yeter dediğin an bedel gelir. Ocak’ta dersen bedeli herkesin önünde ödersin. Ama… bedeli ödeyeceğin kelimeyi önceden söylersen…'],
-      [N, 'Arda cümlesini bitirmiyor ve kantinin floresanı bir kez titriyor. Ece başını kaldırıp Arda’ya bakıyor. Bugün ilk kez.']],
-      ipucu: 'Ece bir plan yaptı ve Arda bir cümleyi yarıda bıraktı. Ece’nin planını desteklersen yarına güç verirsin. Önce söylemesini istersen bugüne. Arda’yı cesaretlendirirsen başka bir kapıyı açarsın.',
-      choices: [
-        { t: '“Ocak’ta de. Ben yanında olacağım. Herkesin önünde.”', to: 'i4b', set: 'ece_ocakta', guven: { ece: +1 } },
-        { t: '“Yedinciyi bugün söyle. Şimdi. Bana. Yarına bırakma.”', to: 'i4b', set: 'ece_once', guven: { ece: +1, anne: +1 } },
-        { t: 'Arda’ya dön: “Cümleni bitir Arda. Ece’ye. Bekleme. Pirinç değilsin.”', to: 'i4b', set: 'arda_cesaret', guven: { arda: +1, ece: +1 }, toast: 'Arda’nın kulakları yandı.' }] },
-
-    i4b: { set: 'hastane', on: ['ece', 'arda'], lines: [
-      [N, 'Ece başını sallıyor. “Yanımda. Tamam. O zaman korkmam. Ya da korkarım ama dizim titremez. Dizimin titremesi yeter bana.”', 'ece_ocakta'],
-      [N, 'Ece’ye bugün söylemesini söylüyorsun. Ece bir süre sana bakıp ağzını açıyor. Kantinin uğultusu, çay ocağının fokurtusu, bir hemşirenin telefonu. Ece ağzını kapatıyor.', 'ece_once'],
-      ['ece', 'Burada değil. Kantinde değil. Floresan ışığında söylenmez o. Yarın. Söz. Ocak’tan önce. Yeter demeden önce. Sana. Ama burada değil.', 'ece_once'],
-      [N, 'Arda’ya dönüyorsun ve Arda önce bembeyaz, sonra kıpkırmızı oluyor. Ece ikinize bakıp anlamıyor. Arda bir adım atıp masanın yanına, Ece’nin yanına geliyor.', 'arda_cesaret'],
-      ['arda', 'Ece. Cumartesi gecesi kafeye geldiğinde ağlıyordun. Ben sana pirinçten kahve yaptım. Yapmamalıydım. Yaptım çünkü gitmeni istemedim. Bu benim dileğimdi, seninki değil. Fincanı ben tuttum.', 'arda_cesaret'],
-      [N, 'Ece’nin elindeki çay bardağı yavaşça, hiç ses çıkarmadan masaya iniyor. Arda’ya bakıyor ve bir şey söylemiyor. Gözleri dolu, ama öfkeden değil.', 'arda_cesaret'],
-      ['ece', 'Yani… sen de mi? Herkes mi beni burada tutmak istiyor? Ben de mi? Bu kadar çok insan aynı şeyi isteyince ne olur? Pirinç bile taşıyamaz bunu.', 'arda_cesaret'],
-      [N, 'Kantinin kapısı açılıyor ve elinde bir kâğıtla Defne giriyor. Yüzü bembeyaz değil, koşmaktan kızarmış. Masaya gelip kâğıdı ortaya koyuyor.'],
-      ['defne', 'Doktor taburcu ediyor. Akşam. Bir şey bulamamışlar. Babamlar da “Eve götürün” dedi. Ambulansla. Bu kişi… ben… ambulansın yanında oturacağım. Babaannemin elini tutacağım. Bakmasa da.'],
-      [N, 'Defne iki gün önce fincanına babaannem bana baktı diye fısıldamıştı, sen de gördüm diye cevap yazmıştın. Defne bugün sana bakıp bir kez başını sallıyor. Gördüm.', 'telveye_yaz'],
-      [N, 'Defne’nin elinde bir şey daha: yaldızlı bir Gümüş Fincan kartı. Arkasında bu sefer kalp yok, gümüş mürekkeple tek satır: Bakırın kızı, bu akşam yedide. Yalnız gel ya da gelme. L.'],
-      ['defne', 'Hemşire verdi. Bir kadın bırakmış, sabah. Kürk yakalı. Orkideli. Sana verilecekmiş. Hemşire “Anneanneniz mi?” dedi. Bu kişi… ben… güldüm. Gülmemeliydim.']],
-      next: 'i4c' },
-
-    i4c: { set: 'hastane', bolum: 'Üçüncü kat · Kardiyoloji', on: ['arda'], lines: [
-      [N, 'Kantinden çıkarken Arda kolunu tutuyor: “Bir dakika. Üçüncü kat. Nişanlı amca orada. Annem söyledi. Tek başıma çıkamıyorum. Babaannemin kahvesi yüzünden kırk yıl bekledi o adam.”'],
-      [N, 'Üçüncü kat kardiyoloji. Koridor daha sessiz, daha sıcak. Aralık bir kapının ardında yaşlı bir adam yatağın kenarına oturmuş pencereden bakıyor. Elinde katlanmış bir gazete var, okumuyor.'],
-      [N, 'Adam Arda’yı görünce gazeteyi bırakıyor. “Köpük’ün çocuğu! Hatçe Hanım’ın torunu. Gel. Kahve getirmedin di mi? Doktor yasak dedi. Kırk yıl kahve içmesem ölürdüm, şimdi içersem ölürmüşüm.”'],
-      [N, 'Arda ellerini önlüğünün cebine sokmuş, yatağın ucunda duruyor ve konuşamıyor. Adam önce ona, sonra sana bakıyor.'],
-      ['arda', 'Amca. Babaannem size bir kahve yapmış. Kırk yıl önce. Pirinçten. Bir şey dilemişsiniz. Ben… özür dilerim. Babaannem adına. Bilmiyordum. Yani biliyordum ama anlamamıştım.'],
-      [N, 'Adam gülüyor. Göğsü sarsılıyor, öksürüyor, kalbini tutuyor, sonra elini sallıyor. “Özür dileme. Hatçe Hanım bana sordu. Dikkatli dile dedi. Ben dikkatli değildim. Düğün ertelensin dedim.”'],
-      [N, 'Adam pencereye dönüyor. “Hayriye’yle evlenecektik. Bir hafta kala korktum. Kafeye girdim, kahve içtim: ertelensin. Kırk yıl ertelendi. Hayriye bekledi, ben bekledim. Her gün aynı masada. Yeter demedim.”'],
-      ['arda', 'Neden? Yeter deseydiniz biterdi. Düğün olurdu.'],
-      [N, 'Adam bir süre cevap vermiyor, sonra Arda’ya değil sana bakıyor. “Çünkü yeter dersem bir kelime gidecekti. Söylemediğim en önemli kelime. Hayriye’ye hiç söylemediğim. Kaybetmekten korktum. Kırk yıl.”'],
-      [N, 'Ece’nin yedinci kelimesi. Söylenmeyen, Ece yeter dediği an pirincin alacağı kelime. Bu adam kırk yıl o kelimeyi korumak için beklemiş ve onu Hayriye ölene kadar hiç söylememiş.'],
-      [N, 'Adam yorgun, göğsü inip kalkıyor. Pencerenin dışında güvercinler var. Arda’nın gözleri dolu, adamın elindeki gazete titriyor. Kırk yıl, bir masa, bir kelime.']],
-      ipucu: 'Bu adam Ece’nin ileride olabileceği biri. Ona söylemediği kelimeyi şimdi söylemesini önerirsen pirincin kapısını sınarsın. Onu dinlenmeye bırakırsan kırk yıllık bekleyişe saygı gösterirsin.',
-      choices: [
-        { t: 'Yanına otur: “Söyleyin. Şimdi. Hayriye Hanım’a. Duymasa da. Sonra yeter deyin.”', to: 'i4d', set: 'amca_soyle', guven: { arda: +1, ece: +1 }, toast: 'Adam gazeteyi katladı.' },
-        { t: 'Arda’nın koluna dokun: “Dinlensin. Gidelim.”', to: 'i4d', set: 'amca_birak', guven: { arda: +1 } }] },
-
-    i4d: { set: 'hastane', on: ['arda'], lines: [
-      [N, 'Yatağın kenarına oturuyorsun. Adam sana uzun uzun bakıp pencereye, güvercinlere dönüyor. Dudakları alçak, çok alçak bir sesle bir kelime söylüyor. Arda duymuyor, sen duyuyorsun.', 'amca_soyle'],
-      [N, 'Sonra adam gülümseyip yüksek sesle “Yeter” diyor ve bir şey oluyor: pencerenin kenarındaki durmuş hastane saati bir kez tıklıyor ve yürümeye başlıyor.', 'amca_soyle'],
-      [N, 'Arda’nın telefonu titriyor. Annesinden bir fotoğraf gelmiş: Köpük’ün duvarındaki saat artık on biri yedi geçmiyor, yürüyor, kırk yıl sonra. Arda telefonu titreyen eliyle sana gösteriyor.', 'amca_soyle'],
-      ['arda', 'Kelimeyi önce söyledi. Pirinç onu alamadı. Başka bir şey aldı mı? Amca, bir şey kaybettiniz mi? Bir kelime?', 'amca_soyle'],
-      [N, 'Adam düşünüyor, ağzını açıp kapatıyor, sonra omuz silkiyor. “Bilmiyorum. Galiba hiçbir şey. Galiba bütün kelimelerimi kırk yılda söyledim, bir o kalmıştı. Söyledim. Bitti.”', 'amca_soyle'],
-      [N, 'Arda’nın koluna dokunuyorsun ve Arda başını sallıyor. Adama eğilip elini öpüyor, adam başını okşuyor. “Hatçe Hanım’ın torunu. Senin kahven daha iyi. Babaannenin kahvesi biraz yanıktı.”', 'amca_birak'],
-      [N, 'Koridora çıkarken Arda duvara yaslanıp gözlerini kapatıyor. “Kırk yıl. Ece’nin kırk yılı olmasın. Sen de görüyorsun. Söylemeden yeter dememeli. Ya da söyleyip yeter demeli. Bir şey yapmalı.”', 'amca_birak'],
-      [N, 'Hastanenin merdivenlerinden inerken Arda bir şey mırıldanıyor. Bir şarkı değil, bir liste, söylemediği kelimeler. Kendi kendine sayıyor, sekizde duruyor. Dokuzuncusunda yüzü kızarıyor ve susuyor.'],
-      [N, 'Hastanenin kapısında saat altı buçuk. Gümüş Fincan’a yarım saat. Arda “Ben de geleyim mi?” diyor. Başını sallıyorsun: hayır. Yalnız. Kart öyle diyor.']],
+    i4b: { set: 'hastane', on: ['arda'], lines: [
+      [N, 'Amca kulağına eğiliyor. Bir kelime fısıldıyor, Hayriye’nin adıyla birlikte. Sonra “Yeter” diyor.', 'amca_soyle'],
+      [N, 'Arda’nın telefonu titriyor. Annesinden bir fotoğraf: Köpük’ün duvarındaki saat on biri sekiz geçiyor. Kırk yıl sonra yürüyor.', 'amca_soyle'],
+      ['arda', 'Hiçbir şey kaybetmedi. Kural doğruymuş. Söylenen kelime pirince kalmaz.', 'amca_soyle'],
+      [N, 'Amca gözlerini kapatıyor. Cebindeki çiçeğe dokunuyor. Arda kapıyı yavaşça kapatıyor.', '!amca_soyle'],
+      [N, 'Koridorda Arda duvara yaslanıyor. “Kırk yıl” diyor. “Bir kelime için.” Önlüğünün cebinden bir peçete çıkarıp gözlerini siliyor.'],
+      [N, 'Saat altı buçuk. Kart cebinde. Sahil yolu uzun.']],
       next: 'i5' },
 
-    i5: { set: 'gazino', bolum: 'Akşam · Gümüş Fincan', mood: 'gece', on: ['lal'], lines: [
-      [N, 'Akşam yedide Gümüş Fincan’ın neon tabelasının son harfi hiç yanmıyor: GÜMÜŞ FİNCA. Kapı aralık, içeride kimse yok, mumlar yanmıyor. Yalnızca sahnenin üstünde tek bir spot var.'],
-      [N, 'Spotun altında Lâl Hanım. Bu akşam gece mavisi elbise yok: gri, düğmesiz bir kazak. Topuzunda orkide yok. Boynunda gümüş cezve, önünde iki fincan.'],
-      [N, 'Yalnız gelmişsin. Kaan hastanede, Defne ambulansın yanında, Ece Arda’yla, anneannen Nermin Hanım’ın odasında. Yalnız gel ya da gelme. Geldin.'],
-      ['lal', 'Otur. Kahve yok bu akşam. Sadece fincan. Boş fincanlarla konuşmayı severim. Kimse bir şey dilemez. Kimse bir şey kaybetmez. Sadece konuşur.'],
-      [N, 'Oturuyorsun. Masada iki gümüş, zarflı, eski fincan var. İçleri bomboş ve tertemiz. Lâl Hanım birini parmağıyla sana doğru itiyor.'],
-      ['lal', 'Nermin bir adım attı. Biliyorum. Gümüş bir çizgiyi silebilir dedim, silindi. Bir adımlık. Doğru söyledim. Ben hiç yalan söylemem, bakırın kızı. Yalnızca eksik söylerim. Kaan’dan öğrendin bunu.'],
-      ['lal', 'Ve şimdi bir hastane, bir monitör, bir dalga. Hiç gitmesin. Saniye’nin kelimeleri. Ben değil. Ben yalnızca bir kapıyı açtım. Kapıdan geçen Nermin’di. Dileyen Saniye’ydi. Ben neyim? Bir kapı.'],
-      [N, 'Lâl Hanım bunu düz bir sesle, şarkı söylemeden söylüyor. Ama eli boynundaki zincirde, gümüş cezveyi parmaklarının arasında durmadan, saat yönünde çeviriyor. Tıpkı Kaan’ın boncuğu gibi.'],
-      [N, 'Bodrumda bir negatif görmüştün: kulisteki aynanın önünde ağlayan bir kız, avucunda zincirli bir cezve. Aynı zincir şimdi karşında, aynı parmakların arasında.', 'negatif_al'],
-      [N, 'Defterinin arasında bir program var: Fotoğraflar: Leman Sarraf. Bu kadının kendi söyleyemediği adı senin defterinde duruyor.', 'program_al'],
-      [N, 'Telefonunda bodrumun fotoğrafları var. Birinin arkasında yuvarlak, çocukça bir el yazısı: Bir kere de ben olayım. L.', 'telefonla_cek'],
-      [N, 'Bodrumda fotoğrafı göğsüne bastırmıştın. Bir kızın elli yıllık dışarıda kalışı. Şimdi o kız karşında, yetmiş yaşına yakın, gri bir kazakla, bir spotun altında, yalnız.', 'lale_acima'],
-      [N, 'Bodrumda fotoğrafı kutuya geri atmıştın. Bir kere de ben olayım diye iki kadını ayıran biri. Şimdi karşında ve öfken masanın üstünde, iki boş fincanın arasında duruyor.', 'lale_ofke'],
-      [N, 'Okulun salonundaki sandalyede bulduğun kapak cebinde. Çıkarıp masaya, iki boş fincanın arasına koyuyorsun: L. S. Lâl Hanım kapağa bakıyor ama uzanmıyor. Yorgun bir gülüşle gülüyor.'],
-      ['lal', 'Gösteriye her yıl giderim. Elli yıldır. En arkada dururum. Bir fotoğraf çekerim. Kimse fark etmez. Bu yıl çok güzel bir gösteriydi. Bir kız herkesin kendisini dinlemesini diledi. Ben de bir zaman öyle bir şey dilemiştim. Kimse beni dinlemedi.'],
-      ['lal', 'Bir de bir düğme. Biliyorum. Nermin’in avucunda. Saniye’nin annesinin yeleğinden. Pazar gecesi yakandan aldım, sen fark etmedin. Nermin’e verdim. Saniye’nin seni çağırdığını sansın diye. Saniye çağırmazdı. Ben çağırdım.']],
-      ipucu: 'Lâl Hanım her şeyi kabul ediyor, bir şey hariç. Adını söylersen ona bir ayna tutarsın. Düğmeyi sorarsan hesabını sorarsın. Hayır dersen ilk defa ona gerçekten karşı durursun.',
+    i5: { set: 'gazino', mood: 'gece', on: ['lal'], lines: [
+      [N, 'Gümüş Fincan’ın tabelası bu akşam eksik yanıyor: GÜMÜŞ FİNCA. Gazino bomboş.'],
+      [N, 'Lâl Hanım bir masada oturuyor. Gri, düğmesiz bir kazak. Saçında orkide yok. Önünde iki boş gümüş zarflı fincan.'],
+      ['lal', 'Yalnız geldin. İyi. Otur.'],
+      ['lal', 'Ben yalan söylemem, çocuk. Eksik söylerim. Sor bakalım.'],
+      [N, 'Masaya oturuyorsun. Yeleğin üstünde. En üst düğme yeni dikilmiş, gümüş değil, kemik.'],
+      ['lal', 'Annem bu gazinoyu bana on altı yaşımda bıraktı. O yaz öldü. Gümüşü de, kelimeleri de, rafları da bıraktı.'],
+      [N, 'Lâl Hanım kazağının boş düğme deliklerini parmağıyla yokluyor. Bir tanesinde bir iplik kalmış.']],
+      next: 'i5kanit' },
+
+    // Mini oyun (kanıt): Lâl'e ne gösterirsin?
+    i5kanit: { set: 'gazino', mood: 'gece', on: ['lal'], lines: [
+      ['lal', 'Bir şey göster. Neyi bildiğini göster.']],
+      ipucu: 'Eksik söyleyen birine eksik parçayı göster.',
+      oyun: { tur: 'kanit', kim: 'lal', soru: 'Lâl Hanım’a ne gösteriyorsun?', esyalar: [
+        { id: 'yelek', ad: 'Anneannenin yeleği', t: 'En üst düğmesi kesilmiş. Pazar gecesi yakana bir el dokunmuştu.', sonuc: 'dogru', tepki: 'Lâl Hanım yeleğe bakıyor. “Düğmeyi ben aldım” diyor. “Nermin’e verdim. Saniye seni çağırıyor sansın diye.”' },
+        { id: 'negatif', delil: 'negatif', sonuc: 'dogru', tepki: 'Negatifi görünce Lâl Hanım’ın elleri masanın altına kayıyor. Uzun süre bir şey demiyor.' },
+        { id: 'program', delil: 'program_1974', sonuc: 'dogru', tepki: '“Fotoğraflar: Leman Sarraf.” Lâl Hanım kendi adını okuyamıyor; gözleri kayıyor.' },
+        { id: 'kart', ad: 'Gümüş Fincan kartı', t: 'Kendi kartı.', sonuc: 'yanlis', tepki: '“Benim kartım bende de var” diyor. Gülümsüyor.' }] },
       choices: [
-        { t: 'Gözlerinin içine bak: “Leman.”', to: 'i5b', set: 'lal_leman', guven: { anne: +1 }, toast: 'Lâl Hanım’ın eli zincirde durdu.' },
-        { t: '“O düğmeyi geri istiyorum. Ve anneannemden özür dilemenizi.”', to: 'i5b', set: 'lal_dugme', guven: { anne: +1, kaan: +1 } },
-        { t: 'Fincanı geri it: “Hayır. Bu masada hiçbir şey konuşmayacağım.”', to: 'i5b', set: 'lal_hayir', guven: { kaan: +1, defne: +1 } }] },
+        { t: 'Lâl Hanım itiraf etti.', to: 'i5b', sonuc: 'dogru', adim: 't8_sandalye.lal', set: 'lal_itiraf' },
+        { t: 'Lâl Hanım gülümsedi.', to: 'i5b', guven: { anne: -1 } }] },
 
-    i5b: { set: 'gazino', mood: 'gece', on: ['lal'], lines: [
-      [N, 'Leman. Kelime masaya düşüyor. Lâl Hanım’ın eli zincirde donuyor. Spot yüzünde. Bir an, sadece bir an, on altı yaşında bir kızın yüzü beliriyor.', 'lal_leman'],
-      ['lal', 'Bu adı… Bu adı kimse söylemez artık. Ben söyleyemem. Kimse de söylemez, çünkü kimse bilmez. Saniye bilir, söylemez. Nermin bilir, söylemez. Sen. Sen nereden…', 'lal_leman'],
-      [N, 'Lâl Hanım cümlesini bitirmiyor. Kendi adını duymak, birinin bir yaraya parmağıyla bastırması gibi. Acı ve rahatlama aynı anda. Gözlerini kapatıyor.', 'lal_leman'],
-      [N, 'Düğmeyi ve özrü istiyorsun. Lâl Hanım kuru, kısa bir gülüşle gülüyor, sonra cebinden bir şey çıkarıp masaya koyuyor. Gümüş bir düğme değil, etiketsiz, boş bir şişe.', 'lal_dugme'],
-      ['lal', 'Özür. Biliyor musun, Saniye’nin özrü elli yıldır bende. Ve ben de hiç özür dilemedim. Kimseye. Belki şişeden çıkmayan bir kelime, başkasının ağzından da çıkmıyor. Düğme Nermin’de. Kalsın. Bir şey hatırlatsın.', 'lal_dugme'],
-      [N, 'Hayır diyor ve fincanı geri itiyorsun. Gümüş fincan masanın üstünde kayıp Lâl Hanım’ın önünde duruyor. Lâl Hanım önce fincana, sonra sana bakıp başını yana eğiyor.', 'lal_hayir'],
-      ['lal', 'Hayır. Ne güzel. Kaan sana geri verdi demek. Bir ad karşılığında. Çocuklar. Elli yıl önce biz de böyle aptaldık. Ama hayır dedin, konuşmayacağım dedin ve hâlâ oturuyorsun. Demek konuşacağız.', 'lal_hayir'],
-      [N, 'Spot boş salonda sadece bu masayı aydınlatıyor. Arkada karanlıkta kadife koltuklar, sönük mumlar. Avizenin eksik kristalleri bir yerde tıngırdıyor.'],
-      [N, 'Sahnenin kenarında, perdenin dibinde kapağı olmayan, eski, siyah, deri kılıflı bir fotoğraf makinesi duruyor. Lâl Hanım’ın gözü bir an ona kayıp geri dönüyor.'],
-      [N, 'Lâl Hanım fincanları üst üste koyup bir kule yapıyor, sonra zincirindeki cezveyi çıkarıp kulenin tepesine yerleştiriyor. Spot üçünü birden aydınlatıyor.'],
-      ['lal', 'Teklifim değişti. Yarın gece Ocak’ta bakır cezveyi bana kendi elinle, gönüllü verirsen, iki şey vereceğim. Kaan’ın kelimesini, yani senin adını, ona geri. Ve Nermin’in çizgisini. Silinir. Bir daha düşmez.'],
-      ['lal', 'Saniye’nin özrünü vermem. O benim. Elli yıldır benim. Bunu da bil. Bir kelime her şeyi çözmez. Bazen bir kelimeyi saklamak, onu söylemekten daha çok şey söyler.'],
-      [N, 'Neden bakır cezve, diye soruyorsun. Gümüşün her şeyi var, şehrin bütün kayıp kelimeleri. Ne eksik? Lâl Hanım cevap vermiyor. Eli cezvenin yanında, parmakları titriyor.'],
-      ['lal', 'Gümüş saklar. Ama kendi bekçisinden aldığını saklamaz. Yok eder. Elli yıl önce bir şey diledim ve gümüş benden bir şey aldı ve hiçbir şişeye koymadı. Bakır, söyleneni yapar. Gümüş yapamaz. Bunu düşün.']],
-      ipucu: 'Lâl Hanım ilk defa bir şeyi eksiksiz söylemeye yaklaştı. Teklifi düşüneceğini söylersen yarına bir kapı bırakırsın. Reddedersen cezveni korursun ama Kaan’ın kelimesi ve Nermin’in çizgisi masada kalır.',
+    i5b: { set: 'gazino', mood: 'gece', on: ['lal'], soru: 'Lâl Hanım’a ne diyeceksin?', lines: [
+      ['lal', 'Evet, kapıyı ben açtım. Kaan’ın cebinden anahtarı ben aldım. Nermin bir adım attı. Gümüş bir çizgiyi silebilir.', 'lal_itiraf'],
+      ['lal', 'Yeni bir teklif. Yarın Ocak’ta cezveyi kendi isteğinle gümüşe ver. Kaan’ın verdiği kelimeyi, senin adını, geri veririm. Nermin’e de çizgisini.'],
+      ['lal', 'Saniye’nin özrünü vermem. O benim.'],
+      [N, 'Önündeki iki boş fincana bakıyor. Gümüş zarflar kararmış.'],
+      ['lal', 'Gümüş saklar. Ama kendi bekçisinden aldığını saklamaz, yok eder. Ben kendi adımı ancak bakırın söylediğiyle geri alabilirim.'],
+      [N, 'Kuliste ağlayan kız. Aynı yüz, elli yıl sonra. Kimse ona adıyla seslenmemiş.', 'k7_lale_acima'],
+      [N, 'Herkesin kelimesini bir rafa dizmiş bir kadın. Şimdi bir şey daha istiyor.', 'k7_lale_ofke']],
+      ipucu: 'Elli yıldır kimse ona adıyla seslenmedi. Sen seslenebilirsin. Ya da kapıyı kapatabilirsin.',
       choices: [
-        { t: '“Yarın gece. Ocak’ta. Düşüneceğim.”', to: 'i6', set: 'teklif_dusun', guven: { kaan: +1 } },
-        { t: '“Hayır. Cezve satılık değil. Gönüllü de değil.”', to: 'i6', set: 'teklif_ret', guven: { anne: +1 } }] },
+        { t: 'Ona adıyla seslen: “Leman.”', to: 'i5c', set: 'k8_lal_leman', guven: { anne: -1, defne: +1 },
+          buyuk: 'Lâl Hanım’a adıyla seslendin: Leman.' },
+        { t: '“Hayır. Cezve gümüşe gitmeyecek.”', to: 'i5c', set: 'k8_lal_hayir', guven: { anne: +1 },
+          buyuk: 'Lâl Hanım’ın ikinci teklifine hayır dedin.' }] },
 
-    i6: { set: 'sokak', bolum: 'Gece · Yeşil kapı', mood: 'gece', on: ['kaan'], lines: [
-      [N, 'Lâl Hanım başını sallıyor: “Düşün. Gece uzun. Bu şehirde herkes gece düşünür ve sabah pişman olur.” Spotu söndürüyor ve karanlıkta bir süre yalnızca gümüş cezve parlıyor.', 'teklif_dusun'],
-      [N, 'Hayır. Lâl Hanım bir süre karanlıkta sana bakıyor. “İnat. Saniye’den. Pekâlâ. Yarın Ocak karar verir. Ocak her zaman benden daha az kibar olmuştur.”', 'teklif_ret'],
-      [N, 'Çıkarken kapıda duruyorsun. Neon vızıldıyor: GÜMÜŞ FİNCA. Arkada Lâl Hanım şarkıyı tek başına mırıldanıyor. Yüksek yerde, ilk kez, sesi bir an titriyor.'],
-      [N, 'Sahil yolunda dünkü ateşin yerinde kararmış bir teneke. Bir haftada şehrin her köşesine bir anı bırakmışsın. Hepsi yarın gece bir masada toplanacak.'],
-      [N, 'Gece dokuz, yokuş. Yeşil kapının önünde kapıları açık bir ambulans. Nermin Hanım’ı sedyeyle eve taşıyorlar. Defne yanında, babaannesinin elini tutuyor.'],
-      [N, 'Sedye çizginin üstünden geçerken bir şey oluyor: Nermin Hanım derin bir nefes alıyor. Artık monitör yok ama nefesini herkes duyuyor. Gözleri hâlâ kapalı, ama nefesi daha derin. Ev.'],
-      [N, 'Kaan kapının yanında, yorgun, ceketi yine bir tarafından içe kıvrık duruyor. Seni görünce bir adım atıp duruyor, sonra bir adım daha atıyor.'],
-      [N, 'Hastanede Kaan’ın yanında oturmuştun ve omzunda uyumuştu. Kaan bunu hatırlıyor. Seni görünce eli kendi omzuna, senin başının olmadığı yere gidiyor.', 'kaanla_kal'],
-      [N, 'Kaan’a Lâl Hanım’ın teklifini anlatıyorsun: cezve karşılığında senin adın ve Nermin’in çizgisi. Kaan dinliyor ve kaşları birbirine yaklaşıyor.'],
-      ['kaan', 'Hayır. Bunu yapma. Adını geri almak için cezveni verme. Ben sana Orta derim. Ömür boyu derim. Orta güzel bir ad. Kendim buldum. Lâl bunu alamaz.'],
-      [N, 'Adını cumartesi geri alacağınızı söylemiştin ona. Kaan şimdi bunu sana geri veriyor gibi: almasak da olur.', 'adimi_geri'],
-      [N, 'Orta kalsın demiştin ve Kaan bunu hatırlıyor. Lâl Hanım’ın teklifini duyunca gülümsüyor. “Sen kalsın demiştin. Ben de kalsın diyorum. Kalsın.”', 'orta_kalsin'],
-      [N, 'Ona sormadan nasıl yaparsın demiştin ve Kaan bu sefer soruyor: “Ne istiyorsun? Sen. Adını mı? Cezveyi mi? Ben ne dersen onu yaparım. Sormadan yapmayacağım. Söz vermiştim.”', 'kaana_sitem'],
-      [N, 'Kaan bahçenin aydınlık penceresine bakıyor. “Babaannem uyanırsa ilk kimi görsün istiyorum, biliyor musun? Saniye’yi. Elli yıldır bunu istiyor. Ben değil, Defne değil. Saniye.”'],
-      [N, 'Bahçenin içinde, evin kapısında Defne duruyor, sedye içeri girmiş. Defne’nin eli kapının kasasında. Önce sana, sonra Kaan’a bakıp içeri giriyor.'],
-      [N, 'Kaan cebinden iki şeker çıkarıyor. Birini kendi ağzına atıp öbürünü uzatıyor. “Hastanede yemek yemedim. Bu sayılır mı?” Sayılmaz. Yine de şekeri ağzına atıyorsun.'],
-      [N, 'Yokuşun başında anneannenin evinin penceresi karanlık. Anneannen hastaneden dönmüş olmalı, ya da dönmemiş. Telefonuna bakıyorsun, mesaj yok. Anneannen zaten hiç mesaj atmaz.']],
-      ipucu: 'Bir haftanın en uzun gecesinin sonundasınız. Kaan’a sarılırsan bir şeyi kapatırsın. Yanına oturursan bir şeyi beklersin. Onu babaannesinin yanına yollarsan ona kendi gecesini verirsin.',
+    i5c: { set: 'gazino', mood: 'gece', on: ['lal'], lines: [
+      [N, 'Lâl Hanım’ın yüzü bir an çocuk yüzü oluyor. Elleri titriyor. Ağzını açıyor; kendi adı gelmiyor.', 'k8_lal_leman'],
+      ['lal', 'Elli yıl. Elli yıldır kimse... Git. Lütfen git.', 'k8_lal_leman'],
+      ['lal', 'Hayır. Ne güzel kelime. Kaan onu senin için geri aldı. Senin adını vererek.', 'k8_lal_hayir'],
+      [N, 'Lâl Hanım fincanlardan birini çevirip tabağa kapatıyor. Tık.', 'k8_lal_hayir'],
+      [N, 'Kapıdan çıkarken arkandan sesleniyor: “Yarın. Yokuşta. Ocak sana gelecek.”']],
+      next: 'i5d' },
+
+    i5d: { set: 'sokak', mood: 'gece', on: ['kaan'], soru: 'Kaan’a ne anlatacaksın?', lines: [
+      [N, 'Palmiyelerin altında Kaan bekliyor. Hastaneden koşarak gelmiş; nefesi düzensiz.'],
+      ['kaan', 'Yalnız gitme demiştim. Yine yalnız gittin.'],
+      [N, 'İskeledeki öpücüğü düşünüyor. Elini tutmak istiyor, tutmuyor.', 'k7_kaan_opucuk'],
+      [N, 'Cumartesiden sonra demiştin. Cumartesi yarın.', 'k7_kaan_bekle'],
+      [N, 'Hayır demiştin. Yine de burada.', 'k7_kaan_hayir'],
+      ['kaan', 'Ne istedi? Senden ne istedi?']],
+      ipucu: 'Kaan bir kere bu kadına yalan söylemişti. Şimdi sen ona doğruyu söyleyebilirsin.',
       choices: [
-        { t: 'Ona sarıl. Bir şey söyleme.', to: 'i7', set: 'kaana_saril', guven: { kaan: +1 } },
-        { t: 'Bahçe kapısının önündeki taşa otur: “Biraz oturalım. Babaannen uyusun.”', to: 'i7', set: 'kaanla_otur2', guven: { kaan: +1, defne: +1 } },
-        { t: '“Git, yanında ol. Ben eve dönüyorum. Yarın uzun.”', to: 'i7', set: 'kaani_yolla', guven: { anne: +1, defne: +1 } }] },
+        { t: 'Hepsini anlat: teklifi, adını, çizgiyi.', to: 'i6', guven: { kaan: +1 }, set: 'kaana_teklif' },
+        { t: '“Yarın. Ocak’ta öğrenirsin.”', to: 'i6', guven: { kaan: -1 } }] },
 
-    i7: { set: 'sokak', mood: 'gece', on: ['kaan?!kaani_yolla'], lines: [
-      [N, 'Sarılıyorsun. Kaan önce kıpırdamıyor, sonra kolları sırtında sıkıca birleşiyor. Bir hafta, bir ambulans, bir ad, hepsi bir sarılmanın içinde. Kaan başını omzuna gömüp bir kez “Orta” diyor.', 'kaana_saril'],
-      [N, 'Taşa yan yana oturup sırtınızı kapının demirine dayıyorsunuz. Bahçeden limon kokusu geliyor. İçeriden Defne’nin alçak sesi babaannesine bir şey anlatıyor, program okur gibi değil, masal anlatır gibi.', 'kaanla_otur2'],
-      [N, 'Kaan “Haklısın” diye başını sallıyor, sonra eğilip alnını bir saniyeliğine alnına dayıyor ve kapıdan içeri giriyor. Arkasından kapanan kapının sesi bu sefer kısa.', 'kaani_yolla'],
-      [N, 'Gece yarısına yaklaşırken yokuşu çıkıyorsun. Bakkal kapalı, fırın kapalı, lambalardan biri yine yanıp sönüyor. Eve girdiğinde ev sessiz, annen uyuyor ve anneannenin kapısı aralık.'],
-      [N, 'Anneannenin odası boş. Yatak yapılmış, yatılmamış. Radyo kapalı, yelek sandalyenin arkasında. Eksik düğmenin yeri çarpık bir dikişle kapatılmış.'],
-      [N, 'Odana koşuyorsun ve masanın üstünde kese yok.'],
-      [N, 'Bir daha bakıyorsun: çekmeceler, yatağın altı, çantan. Kese yok, cezve yok, fincan yok. Bir haftadır yanından ayırmadığın kese hastaneden döndüğünde masanın üstündeydi. Şimdi yok.'],
-      [N, 'Annenin kapısını aralıyorsun, uyuyor. Telefonunda anneanneden saat on birde mesaj: “Nermin’in yanına gidiyorum. Merak etme. Torunuma söyleme.” Annen “Anne, gece yarısı?” yazmış, cevap yok. Anneannen hiç mesaj atmaz. Bu gece atmış.'],
-      [N, 'Masanın üstünde yalnızca bir şey var: dokuz zeytin çekirdeği, dizili, dokuz dokuz. Anneannenin işareti: ben aldım, benim.'],
-      [N, 'Dokuz çekirdeğin yanında anneannenin titrek yazısıyla bir kâğıt: Bir fincan, bir dilek. İlk gece bedeli var mı diye sormuştun. Var. Bu sefer ben ödeyeceğim. Sen yeter ödedin.'],
-      [N, 'Kâğıdı avucunda buruşturuyor, sonra düzeltiyor, sonra katlayıp cebine koyuyorsun. Anneannen bir şey yazmış ve yazılan gider. Ama bu kâğıt bir fincana değil, sana yazılmış ve kalıyor.'],
-      [N, 'Pencereye koşuyorsun. Yokuşun sonunda, yeşil kapının ardında, evin mutfak penceresinde ışık yanıyor ve pencerede bir gölge var: bir topuz, bir hırka, ocağın başında.'],
-      [N, 'Elli yıl boyunca anneannen o kapıdan hiç girmedi. Bu gece girmiş. Sen gazinodayken, sen yokuşta Kaan’la otururken. Bir kese, bir cezve, bir fincan ve bir dilek.']],
-      next: 'i8' },
+    i6: { set: 'bahce', mood: 'gece', on: ['nermin', 'kaan'], lines: [
+      [N, 'Kaan dinliyor. “Benim için cezveyi verme” diyor. “Adını bir gün yeniden söylemeyi öğrenirim. Kelimesi kelimesine.”', 'kaana_teklif'],
+      [N, 'Gece on. Ambulans Nermin Hanım’ı eve getiriyor. Doktorlar bir şey bulamamış. “Evinde daha iyi olur” demişler.'],
+      [N, 'Sedyeyi çizginin üstünden geçiriyorlar. Nermin Hanım gözlerini açmadan derin bir nefes alıyor.'],
+      ['kaan', 'Hâlâ uyumuyor. Hâlâ uyanmıyor. Arada bir yerde.'],
+      [N, 'Kaan yatağın başında. Defne kapıda, mineli fincanı elinde, babaannesine bakıyor.']],
+      next: 'i6b' },
 
-    i8: { set: 'sokak', bolum: 'Gece yarısı · Nermin’in mutfağı', mood: 'sihir', on: ['anne', 'nermin', 'kaan'], son: true, lines: [
-      [N, 'Yokuşu koşarak iniyorsun. Yeşil kapı açık. Çizgiden geçiyorsun, bahçe, limon ağacı. Evin kapısı aralık, mutfaktan bakır kokusu geliyor.'],
-      [N, 'Mutfak küçük: bir ocak, bir masa, iki sandalye. Masanın üstünde ağzı açık kese, ocakta ateşi sönmüş bakır cezve ve masada içinde kurumuş telve olan, kenarı yaldızlı mineli bir fincan var.'],
-      [N, 'Anneannen mor hırkası omuzlarında, masada oturuyor. Elleri fincanın iki yanında, katlı gözlüğü masada, gözleri kapalı.'],
-      [N, 'Ocağın yanında açık bir kahve kutusu, bir kaşık eksik. Şekerlikten bir şeker eksik. Musluktan bir damla düşüyor. Bir fincan su, ne eksik ne fazla.'],
-      [N, 'Kapıda Kaan ve arkasında Defne beliriyor. İkisi de pijamalı, ikisi de koşarak gelmiş. Kaan’ın elinde ışığı yanık bir telefon var. Defne’nin elinde hiçbir şey yok, ağzı açık.'],
-      [N, 'Ve koridorun ucundaki yatak odasının kapısından bir ses geliyor: yere vuran bir baston. Tık, bir adım. Tık, bir adım daha.'],
-      [N, 'Nermin Hanım kapıda, bastonuna yaslanmış, ayakta duruyor. Saçı omuzlarında gümüş bir nehir gibi, gözleri açık. Mutfağa, masaya, masadaki kadına bakıyor.'],
-      ['nermin', 'Saniye. Mutfağımda ne arıyorsun? Gece yarısı. Elli yıl sonra. Kahve mi pişirdin? Benim ocağımda?'],
-      [N, 'Anneannen gözlerini açıp Nermin Hanım’a bakıyor. Yüzünde bir şey kırılıp hemen toparlanıyor, bir fincanın kenarındaki çatlak gibi, dökmez ama hep oradadır.'],
-      ['anne', 'Pişirdim. Senin ocağında. Sen uyuyordun. Uyan dedim. Fincana. Nermin uyansın dedim. Kelimesi kelimesine. Uyandın.'],
-      [N, 'Nermin Hanım’ın sesi güçlü. Hastanedeki dalga yok artık. Düz, temiz, elli yıl önce sahnede ikinci sesi tutan bir kadının sesi bu. Kendi mutfağında, kendi ocağının başında, kendi ayakları üstünde.'],
-      [N, 'Kaan babaannesinin yanına koşuyor. Defne kapının kasasına yaslanmış, sessizce ama omuzları sarsılarak ağlıyor. Nermin Hanım torunlarına değil, Saniye’ye bakıyor.'],
-      [N, 'Anneannen sana dönüyor. Bir hafta önce senin kapının eşiğinde, elinde kadife bir keseyle duruyordu. Şimdi başkasının mutfağında, elinde boş bir fincan.'],
-      [N, 'Anneannen sana bir şey söylemek için ağzını açıyor. Her gün, her saat söylediği bir şey. Bu sabah hastanede on, öğlen telefonda beş kez, bu akşam bu mutfakta kendi kendine söylediği bir şey.'],
-      ['anne', 'Gel…'],
-      [N, 'Ve orada, o kelimenin olması gereken yerde bir boşluk var. Anneannen bir daha deniyor. Dudakları, sen doğduğundan beri senin için kullandığı kelimenin şeklini alıyor, ama ses yok.'],
-      [N, 'Kuzum. Bu sabah hastanede on kez, öğlen telefonda beş kez, bu gece bu mutfakta. Bir dilek, bir fincan ve o gün en çok söylenen kelime. Telve kurudu.'],
-      [N, 'Bir haftadır her sabah, her akşam: gel kuzum, otur kuzum, uyu artık kuzum. Kelimeyi hiç düşünmemiştin. Kapı kolu gibi hep elinin altındaydı. Şimdi kol yok. Kapı yerinde.'],
-      [N, 'Anneannen gülümsemeye çalışıyor, başaramıyor. Gözlüğünü takıp çıkarıyor, hırkasının ucuyla uzun uzun siliyor. Camlar zaten temiz. Ciddi bir şey söyleyecek, ama söyleyemiyor.'],
-      [N, 'Anneannen elini sana uzatıyor, avucu yukarı, kelimesiz. Elli yıl önce bir kelime kaybetmişti, bu gece bir tane daha. Gümüşün rafında bir şişe daha: kuzum, S.'],
-      [N, 'Nermin Hanım bastonunu bırakıp bastonsuz yürüyor, masaya kadar, ve anneannenin karşısındaki sandalyeye oturuyor. İki sandalye, hastanedeki gibi. Ama bu sefer ikisi de dolu.'],
-      [N, 'Nermin Hanım anneannenin elini tutuyor. “Kuzum diyemiyorsun artık, değil mi? Biliyorum. Ben de bir kere bir şey diledim, sana söylemedim. Elli yıl önce. Ben de bir kelime kaybettim.” Anneannen başını kaldırıyor.'],
-      [N, 'Hangi kelime, söylemiyor. Belki söyleyemiyor. Kaan ağzı açık bakıyor, Defne ağlamayı bırakıyor. Mutfak saati tıkırdıyor. Elli yıllık hikâyede bir kapı daha açılıyor.'],
-      [N, 'Yedi günün altıncısı bitiyor. Yarın gece Ocak var ve anneannen sana artık kuzum diyemeyecek.'],
-      [N, 'Ve mutfakta iki sandalye, iki kadın ve bir boş fincanla, devam edecek.']],
-      gelecek: 'Gelecek bölümde: Vedasız Gidilmez. Ocak’tan önceki son gün, gümüşün mahzeni ve bir kızın elli yıllık adı.' }
+    i6b: { set: 'bahce', mood: 'gece', on: ['defne'], soru: 'Defne’ye teklifi anlatacak mısın?', lines: [
+      [N, 'Defne kapının dışına çıkıp çizginin önünde duruyor. Kurdelesiz saçları omzunda.'],
+      ['defne', 'O kadın sana bir şey teklif etti. Yüzünden belli. Bu kişinin “ben”i teklifin içinde var mı?'],
+      [N, 'Yok. Lâl Hanım senin adını, Nermin’in çizgisini saydı. Defne’nin kelimesini anmadı bile.'],
+      ['defne', 'Yine kimse saymadı. Alıştım.']],
+      ipucu: 'Defne’nin kelimesi kimsenin pazarlığında yok. Ona doğruyu söylemek acıtır. Söylememek de.',
+      choices: [
+        { t: '“Yok. Ama yarın senin kelimeni ben soracağım.”', to: 'i7', guven: { defne: +2 } },
+        { t: '“Bilmiyorum Defne. Yarın görürüz.”', to: 'i7', guven: { defne: -1 } }] },
+
+    i7: { set: 'sokak', mood: 'sihir', on: ['anne', 'nermin'], son: true, lines: [
+      [N, 'Eve döndüğünde kese yerinde değil. Masada dokuz zeytin çekirdeği ve bir not: “Bu sefer ben ödeyeceğim. Sen yeter ödedin.”'],
+      [N, 'Yokuştan aşağı koşuyorsun. Nermin Hanım’ın mutfağında ışık var. Anneannen ocağın başında, bakır cezve elinde.'],
+      [N, 'Fincana eğiliyor: “Nermin uyansın.” Kelimesi kelimesine. Ne eksik ne fazla.'],
+      [N, 'Yan odadan bir öksürük. Sonra bir ses. Nermin Hanım kapıda, bastonsuz. Yürüyor.'],
+      [N, 'Anneannen sana dönüyor. Ağzını açıyor, bütün hayatı boyunca söylediği kelimeyi arıyor. “Ku...” Gelmiyor. Bugün en çok söylediği kelime: kuzum.'],
+      ['nermin', 'Saniye. Ben de bir kere bir şey diledim. Sana söylemedim. Elli yıl önce. Ben de bir kelime kaybettim.'],
+      [N, 'Anneannen cezveyi tezgâha bırakıyor. İki kadın mutfağın iki ucunda. Aralarında bir masa, iki sandalye.']],
+      gelecek: 'Gelecek bölümde: Vedasız Gidilmez. Nermin’in dileği. Gümüşün mahzeni. Ve yokuşa gelen yedi fener.' }
   }
 };
