@@ -13,7 +13,8 @@ import { sonlar } from './sonlar.js';
 // Hırsız Simit Bıraktı · sezonluk dizi (10 bölüm). Eski kısa hikâye (../ekip.js) 1. bölümün tohumu.
 // Kanon ve sezonun sırrı: docs/EKIP_KANON.md. Yan kadro: kadro.js.
 // Sonlar (sonlar.js; hepsi 10. bölümde): e1-e4 eski kısa hikâyeden (koleksiyon anahtarları korunur), e5 mini diziden (tam çözüm),
-//   e6 Yanlış Taş ve e7 İki Kişilik Nöbet sezonla eklendi.
+//   e6 Yanlış Taş ve e7 İki Kişilik Nöbet sezonla eklendi, e8 Babanın Telsizi 2026-12 yeniden yazımla.
+// 2026-12 yeniden yazım: bütün bölümler yeni kurallarla baştan yazıldı; karar omurgası docs/EKIP_KANON.md "Karar omurgası".
 // Ölçerler: zeynep (Komiser Zeynep), cemil (Cemil Amir), ilgaz (eczacı Ilgaz; sezon boyu flört).
 //
 // YENİ KARAKTERLER (4-10. bölüm, kadro.js): mudur, vedat, selin, melahat, behram, kerem, cengiz, kirkor.
@@ -56,6 +57,7 @@ export default { id: 'ekip', ad: 'Hırsız Simit Bıraktı', tur: 'Polisiye', su
     noter_muhur: { ad: 'Noter mührü', t: 'Yedi satış vaadinin yedisi de aynı noterde, Cengiz Aydemir’in önünde onaylanmış; imza sahiplerinin hiçbiri noteri hatırlamıyor.' },
     lavanta: { ad: 'Lavanta kokan zarf', t: 'Noterin çekmecesindeki kahverengi zarflar, içlerindeki daktilolu kâğıtlar lavanta kokuyor.' },
     ayakkabi: { ad: 'Boyalı ayakkabılar', t: 'Yanan bürodan dumanın içinden kaçtığını söyleyen eksperin ayakkabıları boyalı, bağcıkları bağlı, tabanları kupkuru; merdiven baştan aşağı is ve su.' },
+    mor_damga: { ad: 'Yarım damga', t: 'Yanan arşivden kurtardığın cetvelli stüdyo fotoğrafı: zümrüt takım, arkasında yarım bir mor damga, “…tiz · Arş…”.' },
     daktilo_izi: { ad: 'Raftaki iz', t: 'Yanan büronun rafında, isin ortasında temiz, dikdörtgen bir iz: yangından önce oradan ağır bir şey kaldırılmış.' },
     kopya_siparis: { ad: 'Taşçının siparişi', t: 'Kirkor Usta’nın çekmecesinde yedi cam taşın siparişi ve ölçü için bırakılmış cetvelli fotoğraflar; arkalarında “Aksoy Ekspertiz · Arşiv” damgası.' },
     mektuplar: { ad: 'Talimat mektupları', t: 'Sermet’in sakladığı daktilolu talimatlar. İmza yok, ş harfleri kayık, kâğıtları lavanta kokuyor.' },

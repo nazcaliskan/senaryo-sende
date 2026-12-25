@@ -38,7 +38,45 @@ Ton: anlatıcı ikinci tekil, şimdiki zaman, kısa cümle; sesli okunacak. Öl�
 - Final: Leyla’yı suçlamak `kopya_siparis` ya da `eski_rapor` ister (bkz. 10. bölüm). Tam rapor (e5): Leyla suçlandı + `egri_s` + `kopya_siparis` + (`ayakkabi` ya da `lavanta`).
 
 ## Sonlar (hepsi 10. bölümde; `sonlar.js`)
-e1 Kural Kuraldır (karanlik) · e2 Mahalle Usulü (klasik, cemil>=3) · e3 Tekir Dosyası (sapma, kutu_acildi) · e4 Dev Operasyon (komik, finalde telsizle bütün ekipler) · e5 Tam Rapor (klasik, tam çözüm) · e6 Yanlış Taş (buruk, yeni: Behram’ı suçlarsın) · e7 İki Kişilik Nöbet (klasik, yeni: Leyla suçlandı + ilgaz>=4).
+e1 Kural Kuraldır (karanlik) · e2 Mahalle Usulü (klasik) · e3 Tekir Dosyası (sapma) · e4 Dev Operasyon (komik) · e5 Tam Rapor (klasik, tam çözüm) · e6 Yanlış Taş (buruk) · e7 İki Kişilik Nöbet (klasik) · e8 Babanın Telsizi (klasik, 2026-12). Güncel koşullar: yukarıdaki "Sonlar ve açılma koşulları (2026-12)".
+
+## Karar omurgası (2026-12 yeniden yazım)
+Bütün bölümler yeni kurallarla baştan yazıldı (doğal Türkçe, az konuşma, ~8 satırda bir eylem, bölüm başına en az 2 büyük karar).
+Büyük kararlar `buyuk` cümlesi taşır ve kalıcı `k<bölüm>_<konu>_<seçim>` bayrağı koyar. Eski küçük bayrakların çoğu artık yok;
+sonraki bölümler yalnızca k-bayraklarını ve delilleri okur. Aşağıdaki "Bölüm günlüğü" olay örgüsü için hâlâ geçerli (sahneler
+kısaltıldı, bazı alt dallar sadeleşti; bayrak adları için bölüm dosyalarının başındaki notlara bak).
+Kanon değişiklikleri: kayık ş (`egri_s`) 7. bölümde Behram'ın mektubuyla kendiliğinden gelir (5 ve 6'da isteğe bağlı); 2004 raporu
+(`eski_rapor`) 9. bölümde kendiliğinden gelir; yeni delil `mor_damga` (7, yanan arşivden kurtarılan fotoğraf, 8'de Kirkor'un
+dosyasıyla eşleşir). Necati Kaya 2004 Fenerkapı depo yangınında öldü; kapı içeriden kilitliydi, Leyla'nın raporu "kaza" dedi.
+Gizli sayaçlar kp_* yalnızca 10. bölümde (yol testi için).
+
+| Bölüm | Büyük karar 1 | Büyük karar 2 (ve 3) | Sonra nerede görünür |
+|---|---|---|---|
+| 1 | k1_nuri_kelepce / _emanet / _birak (bankta Nuri Amca) | k1_yangin_ic / _motor / _kalabalik (yanan kapı) | 2 karakol ve tapu (nüsha, vizör), 3 kuyumcu önü, 4 Nuri'nin "kelepçe" sözü, 8 yüzük, 10 z1m (kalabalık → e2 kapısı), ep_e1 |
+| 2 | k2_gani_gozalti / _dinle (mahallenin istediği adam) | k2_mesaj_cemil / _zeynep / _yalniz (bodrum mesajı) | 3 bodrumdan kim çıkardı, 4 Gani'nin ceviz kapısı ve Deniz Yıldızı ipucu, 10 Gani'nin yangın tüpü, z1m (→ e2), ep_e2 |
+| 3 | k3_kutu_ac / _birak (kedinin kutusu ya da Ilgaz'ın kaydı) · k3_tarik_delil / _dayi (Tarık) | k3_baskin_ekip / _kayit / _yuz (barınak, süreli) | 4 sofrada Tarık, düdük, Sermet'in barınak sözü, müdürün televizyonu, 7 Sermet'in araması, 9 Tarık'ın BODRUM anahtarı, 10 kedinin yolu (→ e3), han kapısı, z4a (→ e4) |
+| 4 | k4_mudur_karsi / _sus (cam taşlar kameraya) | k4_leyla_ortak / _zeynep (eksperin gizli ortaklığı) | 5 müdürün tonu, Leyla'nın mesajı, 6 Leyla'nın sabah telefonu, lokantada müdür, 8 uzaklaştırma, 9 Leyla'nın yemeği, 10 z4a (→ e4), rapor teklifi, ep_e6 |
+| 5 | k5_selin_ortak / _sus (gazeteci) | k5_zeynep_sor / _sakla (Kerem'in fotoğrafı, süreli) | 6 dilekçe sahnesi, lokantadaki tüyo, 9 Selin kapıda, 10 Selin şahit, ep_e2, ep_e8 |
+| 6 | k6_leyla_soyle / _yalan (noteri Leyla'ya söylemek) | k6_noter_yakala / _takip (pasaj, süreli) | 6 noterin çekmecesi (tek zarf / dolu), 7 hastanede Leyla'nın iğnesi, 9 Kerem, ep_e4, ep_e8 |
+| 7 | k7_yangin_ayakkabi / _dosya / _teselli (yangın merdiveni, süreli) | k7_kamera_acik / _kapat (eczanenin kamerası) | 8 Kirkor'un damgası, Ilgaz'ın görüntüsü (Vedat), 9 Leyla'nın yemeği, 10 z7r (ayakkabı → e5 kapısı), ep_e5, ep_e6, ep_e7 |
+| 8 | k8_kirkor_dosya / _soz (sipariş dosyası ya da tanık usta) · k8_sermet_kurtar / k8_vedat_yakala (yanan ev, süreli) | k8_kutu_zeynep / _ilgaz / _mudur (mektup kutusu) | 9 karargâhta kutu, Sermet/Vedat ifadesi, Kerem kutuyu geri getirir, 10 Kirkor tezgâhta ya da karakolda, z4a/z4b (dosya → suçlama), z7r (→ e5), ep_e5, ep_e6, ep_e7 |
+| 9 | k9_leyla_oyna / _kirkor (Cihangir'de yemek) · k9_ilgaz_bende / _sonra (taş kuyu) | k9_kerem_tanik / _git (Kerem) | 10 bidon açık/kapalı, eczane (→ e7 kapısı), Kerem telsizde (→ e8 kapısı), ep_e4, ep_e6, ep_e7, ep_e8 |
+| 10 | k10_nuri_asagi / _yukari (bodruma Nuri) · k10_suc_behram / _leyla / _telsiz / _sus (bodrumda isim) | k10_leyla_yakala / k10_tas_kurtar (yangın, süreli); son seçim k10_son_* | sonlar |
+
+## Sonlar ve açılma koşulları (2026-12)
+Kapılar 10. bölümün sahnelerinde konur; kapı kararı gizli bir sayaç da artırır (kp_*), çünkü yol testi son bölümü bayraklarla değil
+ölçerlerle ayıklar. Son rapor seçimi (z_rapor_l, z_rapor_bos) yalnızca açılmış kapılar arasından yapılır; her sondan önce bir ep_<son>
+düğümü oyuncunun büyük kararlarını adıyla anar. Bodrumda Leyla'yı suçlamak `kopya_siparis` ya da `eski_rapor` ister (2004 raporu her yolda gelir).
+- e1 Kural Kuraldır (karanlık): her zaman açık.
+- e2 Mahalle Usulü (klasik): k2_gani_dinle ya da k1_yangin_kalabalik, cemil>=3, Hüsnü mahalleyi uyandırır (kapi_mahalle).
+- e3 Tekir Dosyası (sapma): k3_kutu_ac ve bodruma kedinin yolundan girmek (kapi_kedi).
+- e4 Dev Operasyon (komik): k3_baskin_ekip ya da k4_mudur_sus; bodrumda telsizle bütün ekipler. Doğrudan son.
+- e5 Tam Rapor (klasik): Leyla suçlandı + egri_s + kopya_siparis + (ayakkabi ya da lavanta) + "hepsini yazacağım" (kapi_tam).
+- e6 Yanlış Taş (buruk): bodrumda Behram'ın adını imzalamak. Doğrudan son.
+- e7 İki Kişilik Nöbet (klasik): Leyla suçlandı + k9_ilgaz_bende + ilgaz>=4 (kapi_ilgaz).
+- e8 Babanın Telsizi (klasik, yeni, ödül Necati'nin Telsizi): Leyla suçlandı + k9_kerem_tanik + zeynep>=4 (kapi_kaya).
+İpuçları sonlar.js'te. Mini oyunlar: 1 ara + sıra, 2 ara + sohbet, 3 kanıt + ara, 4 kanıt + sıra, 5 ara + sıra, 6 kanıt + sohbet,
+7 ara, 8 ara, 9 sohbet + ara, 10 sıra; süreli kararlar 1 (a1b), 2 (m10), 3 (r8), 4 (d8), 5 (f6x), 6 (g5), 7 (h1x), 8 (i6), 10 (z5x).
 
 ## Bölüm günlüğü
 (her bölümden sonra eklenir)
