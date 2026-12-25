@@ -16,6 +16,7 @@ import { N } from '../src/stories/_ortak.js';
 
 const bitis = n => !!(n.end || n.son);
 const AZAMI_GIRIS = 120;
+const ZIYARET_BUTCESI = 4_000_000, EN_AZ_GIRIS = 12, GIRIS_BASI_CIKIS = 400;
 
 test('hikâyeler yüklü', () => {
   for (const id of ['yali', 'vapur', 'pencere', 'ekip', 'fal', 'racon', 'masa', 'gece']) assert.ok(WORLDS.some(w => w.id === id), id);
@@ -77,11 +78,21 @@ for (const w of HEPSI) {
     for (const ep of all) {
       const keep = usedFlags(all.filter(e => e.ei > ep.ei));
       const cikis = new Map();
-      for (const st of girisler) {
-        const { exits, err } = exploreEpisode(ep, st, keep);
+      for (let i = 0; i < girisler.length; i++) {
+        const { exits, err, ziyaret } = exploreEpisode(ep, girisler[i], keep);
         assert.deepEqual(err, [], `${ep.no}. bölüm`);
         assert.ok(exits.length > 0, `${ep.no}. bölüm: hiçbir yol bitmiyor`);
-        for (const o of exits) { ulasilan.add(ep.ei + '/' + o.id); if (o.tip === 'son') cikis.set(stateKey(o), { f: o.f, g: o.g }); }
+        // Çok dallanan bir bölümde (ör. bağımsız on üçlü karar = 59 bin çıkış) her girişi aramak belleği taşırır.
+        // İlk girişin maliyetine göre giriş sayısı ZIYARET_BUTCESI'ne sığacak kadar (en az EN_AZ_GIRIS) eşit aralıklı seçilir.
+        if (i === 0 && girisler.length > EN_AZ_GIRIS && ziyaret * girisler.length > ZIYARET_BUTCESI) {
+          const k = Math.max(EN_AZ_GIRIS, Math.floor(ZIYARET_BUTCESI / Math.max(1, ziyaret))), a = girisler.length / k;
+          girisler = [girisler[0], ...Array.from({ length: k - 1 }, (_, j) => girisler[Math.floor((j + 1) * a)])];
+        }
+        // Bitişlerin hepsi ulaşıldı sayılır; sonraki bölüme taşınacak durumlar ise girişten en çok GIRIS_BASI_CIKIS tane, eşit aralıklı alınır.
+        const sonlar = [];
+        for (const o of exits) { ulasilan.add(ep.ei + '/' + o.id); if (o.tip === 'son') sonlar.push(o); }
+        const ad = Math.max(1, sonlar.length / GIRIS_BASI_CIKIS);
+        for (let j = 0; j < Math.min(GIRIS_BASI_CIKIS, sonlar.length); j++) { const o = sonlar[Math.floor(j * ad)]; cikis.set(stateKey(o), { f: o.f, g: o.g }); }
       }
       girisler = [...cikis.values()];
       if (!girisler.length) break;
