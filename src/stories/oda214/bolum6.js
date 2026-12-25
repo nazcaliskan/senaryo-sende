@@ -10,6 +10,8 @@ import { N } from '../_ortak.js';
 // Okunan önceki bayraklar: k1_madde_yalan / _sor / _imza, k1_gece_durdur / _birak / _atki, g4_not_baba / _profesor / _burada,
 //   k4_haydar_dogru / _ort / _yarim, k5_kutu_ac, k5_vakif_geciktir, e7_tut (5. bölüm, Su'nun elini tuttun).
 // Büyük kararlar: k6_zarf_hemen / k6_zarf_sakla (f1b), k6_su_sir_tut / k6_su_gruba (f3b).
+// Genişletme (2026-12): g6vakif Sarp vakfın telefonunu soruyor, k5_vakif_* okunur (g6_vakif_defter / _bekle / _ben -> f5)
+//   · g6giyin Kuzey Gecesi'ne ne giyeceksin (g6_giy_gomlek / _kapuson / _bere -> f7, f10, f11).
 
 export const cast = {};
 
@@ -150,12 +152,27 @@ export const bolum6 = {
       [N, 'Telefonun kamerası açık. Sayfaların fotoğrafını çekebilirsin. Ya da defteri kapatıp lastiğini takabilirsin.']],
       ipucu: 'Bir defterin fotoğrafı bir gün işe yarar. Ama fotoğraflar kaybolur, yayılır, yanlış ellere geçer.',
       choices: [
-        { t: 'Her sayfanın fotoğrafını çek. Bir gün lazım olacak.', to: 'f5', set: 'f4b_foto' },
-        { t: 'Defteri kapat, lastiğini tak, masasına koy.', to: 'f5', set: 'f4b_kapat', guven: { ekin: +1 } }] },
+        { t: 'Her sayfanın fotoğrafını çek. Bir gün lazım olacak.', to: 'g6vakif', set: 'f4b_foto' },
+        { t: 'Defteri kapat, lastiğini tak, masasına koy.', to: 'g6vakif', set: 'f4b_kapat', guven: { ekin: +1 } }] },
+
+    // Ek sahne (5. bölümdeki vakıf kararının karşılığı): Sarp vakfın telefonunu soruyor. Karşılığı f5'te.
+    g6vakif: { set: 'oda', soru: 'Sarp vakfa ne desin?', lines: [
+      [N, 'Akşamüstü Sarp arıyor. Sesi bankonun arkasından, alçak.'],
+      ['sarp', 'Vakıftan bugün yine aradılar. Müdürüm “bu dosya neden bekliyor” diye sordu. Cumaya iki gün var. Ne diyeyim?', 'k5_vakif_geciktir'],
+      ['sarp', 'Sisteme girdim, biliyorsun. Vakıf bugün aradı, Ekin’e ulaşamıyorlarmış. Babasının numarasını istediler. Vermedim. Henüz.', 'k5_vakif_birak'],
+      [N, 'Dizlerinin üstünde mavi defter açık duruyor. “Vakfa” sütunu, kırk bir hafta, her satır kırmızı kalemle.']],
+      ipucu: 'Vakıf Ekin’i bir ihbardan tanıyor. Defterden tanıması başka bir şey olurdu.',
+      choices: [
+        { t: '“Defteri söyle. Ekin parayı geri ödüyor, her hafta.”', to: 'f5', set: 'g6_vakif_defter' },
+        { t: '“Bir şey deme. Cumaya kadar.”', to: 'f5', set: 'g6_vakif_bekle' },
+        { t: '“Benim numaramı ver. Ben konuşurum.”', to: 'f5', set: 'g6_vakif_ben' }] },
 
     f5: { set: 'kafe', on: ['ilgaz'], soru: 'Ilgaz’a ne diyeceksin?', lines: [
       [N, 'Çarşamba öğlen. Barış iki gündür ne derste ne yurtta. Telefonu kapalı. Ilgaz kantinde, önünde bir kâğıt.'],
       [N, 'Ilgaz sana zor bakıyor. Kutudan beri aranızda ince, görünmez bir cam var.', 'k5_kutu_ac'],
+      [N, 'Sabah Sarp yazdı: “Vakfa defteri söyledim. Kadın sustu, sonra ‘Bunu ilk kez duyuyoruz’ dedi.”', 'g6_vakif_defter'],
+      [N, 'Sabah Sarp tek kelime yazdı: “Cuma.” Altında saat bile yok.', 'g6_vakif_bekle'],
+      [N, 'Sabah dokuzda vakıftan bir kadın aradı. Ekin’i sordu, seni sordu. “Cumaya kadar” dedin; kadın “Cuma” diye not aldı.', 'g6_vakif_ben'],
       ['ilgaz', 'Yastığında buldum. Barış’ın yazısı.'],
       [N, 'Kâğıtta: “Özür dilerim kanka. Laptop için. Ama asıl şey için değil, o daha büyük. Sonra söyleyeceğim. Pilavı ocakta unutma.”'],
       ['ilgaz', 'Asıl şey ne? Benim laptopumda ne yapıyordu? Ben bir şey biliyorum ama bilmek istemiyorum.'],
@@ -209,13 +226,27 @@ export const bolum6 = {
           { t: 'Tamam. İyi geceler Su.', y: 1, cevap: [['su', 'yarın kuzey gecesinde görüşürüz. listeye seni yazdırdım']] }] }],
         sonucMetni: { iyi: 'Su bir kahve fincanı emojisi yolluyor.', orta: 'Su çevrimdışı oluyor.', kotu: 'Su’nun son mesajı “boşver”de kalıyor.' } },
       choices: [
-        { t: 'Su’yla yazıştın.', to: 'f7', sonuc: 'iyi', guven: { su: +1 } },
-        { t: 'Su’yu dinledin.', to: 'f7', set: 'f6_kisa' }] },
+        { t: 'Su’yla yazıştın.', to: 'g6giyin', sonuc: 'iyi', guven: { su: +1 } },
+        { t: 'Su’yu dinledin.', to: 'g6giyin', set: 'f6_kisa' }] },
+
+    // Ek sahne (gündelik, komik): Kuzey Gecesi'ne ne giyeceksin? Karşılığı f7'de (Ilgaz) ve f11'de (Barış).
+    g6giyin: { set: 'oda', mood: 'gece', soru: 'Ne giyeceksin?', lines: [
+      [N, 'Cuma akşamı on buçukta dolabın önündesin. Kuzey Gecesi’ne giyebileceğin tek temiz şey, annenin bayramda aldığı düğmeli gömlek.'],
+      [N, 'Ekin’in askısında gri kapüşonlusu duruyor; kolunda hâlâ un izi. Sandalyenin arkasında da Barış’ın geçen hafta unuttuğu yedek sarı bere.'],
+      [N, 'Ilgaz’dan tek bir mesaj: “Aşağıdayım. Gömlek giyme.”']],
+      ipucu: 'Bu gece herkes sana bakacak. Kimin eşyasıyla gittiğini de görecekler.',
+      choices: [
+        { t: 'Annenin gömleğini giy, düğmeleri sonuna kadar ilikle.', to: 'f7', set: 'g6_giy_gomlek' },
+        { t: 'Ekin’in kapüşonlusunu giy.', to: 'f7', set: 'g6_giy_kapuson' },
+        { t: 'Barış’ın beresini tak.', to: 'f7', set: 'g6_giy_bere' }] },
 
     f7: { set: 'gazino', mood: 'disko', on: ['sarp', 'ilgaz', 'su'], soru: 'Kuzey Gecesi’nde ne yapacaksın?', lines: [
       [N, 'Cuma gecesi kulübün önünde uzun bir kuyruk var. Kapıdaki görevli listeye bakıyor: “Su’nun misafiri mi?” Su seni içeri çekiyor.', 'k6_su_sir_tut'],
       [N, 'Cuma gecesi kulübün önünde uzun bir kuyruk var. Su da kuyrukta, ama sana bakmıyor. Seni içeri Sarp’ın listesinden alıyorlar.', 'k6_su_gruba'],
       [N, 'Ilgaz arkandan geliyor. Görevli kimliğine bakıyor: “Bilgisayar, ikinci sınıf. Hiç gelmemişsin.” Ilgaz “Sekiz yıl” diyor, “bekledim.” Görevli ne demek istediğini anlamadan geçiriyor.'],
+      [N, 'Ilgaz gömleğine bakıp bir şey demiyor; uzanıp yakandaki son düğmeyi açıyor. “Böyle” diyor.', 'g6_giy_gomlek'],
+      [N, 'Ilgaz kapüşonluyu tanıyor. “Ekin’in” diyor, kolundaki una dokunarak. “Çıkmamış.”', 'g6_giy_kapuson'],
+      [N, 'Ilgaz bereyi görünce duruyor. “Barış’ın” diyor. “İki gündür onu arıyorum, beresi sende.”', 'g6_giy_bere'],
       [N, 'İçerisi mor, turuncu ve gürültü. Sahnede Sarp, kulaklığın biri kulağında, öbürü boynunda. Gece Yarısı Treni’nin hızlandırılmış bir hâli çalıyor ve bütün kampüs zıplıyor.'],
       [N, 'Sarp seni kalabalığın içinde görüyor. Bir elini kaldırıyor; şarkının ortasında, bir saniyeliğine.'],
       [N, 'Ilgaz duvarın dibinde, iki elinde iki bardak meyve suyu. Birini sana uzatmak için bekliyor.']],
@@ -278,6 +309,7 @@ export const bolum6 = {
       ['sarp', 'Ekin’in ilk isteğini hatırlıyorum. İki yıl önce. Altına bir not yazmıştı: “Kimse dinlemezken konuşuyorsun. Ben dinliyorum.”'],
       ['sarp', 'Şimdi herkes dinliyor. Dördüncü kez. Komik değil mi?'],
       [N, 'Uzaktan bir otobüs geçiyor. Sarp başını kaldırıp sana bakıyor; yorgun, ama kızgın değil.'],
+      [N, 'Sarp kapüşonluya bakıyor. “Ekin bunu giyerdi” diyor. “İstek kâğıtlarını kapının altından atarken kolu hep unluydu.”', 'g6_giy_kapuson'],
       ['sarp', 'Ben sana söyledim. Bir tek sana. Sen yazmadın, biliyorum. Ama kimse duymadı derken duymuş biri.']],
       ipucu: 'Sarp’ın gecesi bitti. Seninki bitmedi.',
       choices: [
@@ -292,7 +324,8 @@ export const bolum6 = {
       [N, 'Sarp sana bakıyor. “Yetmiş” diyor. “İddiamız duruyor.” İlk kez bu gece gülümsüyor.', 'f10_yetmis'],
       [N, 'İçeri dönerken arkanda Sarp’ın ceketini omzuna çektiğini duyuyorsun.', 'f10_don'],
       [N, 'Yurda yürürken duraktan geçiyorsun. Bankta, beresi elinde, biri oturuyor. Barış. Ağlıyor; sessiz, omuzları titreyerek.'],
-      [N, 'Telefonu elinde, ekranı açık. Ekranda siyah, kare bir profil fotoğrafı. Seni görünce telefonu ters çeviriyor. Gözleri kırmızı.']],
+      [N, 'Telefonu elinde, ekranı açık. Ekranda siyah, kare bir profil fotoğrafı. Seni görünce telefonu ters çeviriyor. Gözleri kırmızı.'],
+      [N, 'Başındaki sarı bereyi görünce dudağının kenarı kıpırdıyor. “Yedeğimi bulmuşsun” diyor, burnunu çekerek.', 'g6_giy_bere']],
       ipucu: 'Barış iki gündür kayıp ve şimdi burada. Bu anı bir daha bulamayabilirsin.',
       choices: [
         { t: 'Yanına otur: “Ben buradayım. Anlatmak zorunda değilsin.”', to: 'f12', set: 'f11_otur', guven: { baris: +1 } },

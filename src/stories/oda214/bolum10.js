@@ -48,6 +48,7 @@ const J5B_SATIR = [
   ['baris', 'Yeni bir hesap. Sarı. Adı: Güzel Fısıltılar. Sadece iyi şeyler. Nurten Abla’nın çayı, Gülay Hoca’nın kaktüsü. Kimse kimsenin sırrını yazmaz; sadece güzel sırlar.'],
   [N, 'Su telefonunu gösteriyor: hesabının adını değiştirmiş, “su.esenyurt.” “Başka bir hesap daha mı?” diyor. “Gerçekten çok kritik bir fikir.” Bu sefer alay etmiyor.'],
   [N, 'Barış sana bakıyor. Ilgaz da. Şifre artık kimdeyse, karar ondan çıkacak.']];
+// Genişletme (2026-12): yalnızca j1'e tepki çipi eklendi.
 
 export const cast = {};
 
@@ -133,6 +134,7 @@ export const bolum10 = {
       ['haydar', 'Ben kızmadım. Bunu bilin. Babası kızmadı.', 'i1e_kizmadim'],
       [N, 'Haydar Bey Ekin’in yanında oturuyor, elleri dizlerinde. Bir şey söylemiyor; oturuşu söylüyor.', 'i1e_otur'],
       [N, 'Mavi defter kucağında. Komisyon başkanı kalemini bekliyor.']],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Hazırım hocam.', y: 1, cevap: 'Göreceğiz. Otur, sıran gelecek.' }, { t: '(defteri tut)', y: 0 }] }],
       ipucu: 'Bir defter, bir cümle ya da sessizlik. Kararsız üç kişi sana bakıyor.',
       choices: [
         { t: 'Ayağa kalk, konuş: “Ekin o paraya hiç dokunmadı. Ben her gece gördüm. Her gece.”', to: 'j1b', set: 'k10_tanik_konus', guven: { ekin: +1 }, adim: 'o10_kapi.tanik',

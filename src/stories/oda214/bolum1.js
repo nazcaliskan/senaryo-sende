@@ -10,6 +10,7 @@ import { N } from '../_ortak.js';
 // Büyük kararlar: k1_madde_imza / k1_madde_sor / k1_madde_yalan (a2), k1_gece_durdur / k1_gece_birak / k1_gece_atki (a9).
 // Küçük bayraklar (yalnızca bu bölümde): nurten_cay, ilgaz_sarildi / ilgaz_soguk / ilgaz_grup, sarp_flort / sarp_soru / sarp_kacti,
 //   takip / sikayet / itiraf_yolladi, anne_*, defter_*, kafe_*, gece_*.
+// Genişletme (2026-12): yalnızca tepki çipleri eklendi (a0, a3, a4b, a5c, a5d); satır metinleri ve sesler değişmedi.
 
 export const cast = {};
 
@@ -36,7 +37,7 @@ export const bolum1 = {
       ['nurten', 'İki yüz on dört. İkinci kat, koridorun sonu, köşe oda. Penceresi bahçeye bakar. Yurdun en güzel odasıdır. Herkes ister.'],
       ['nurten', 'Oda arkadaşın Ekin. İkinci sınıf. Sessizdir. Gece geç gelir, sabah erken kalkar. Ya da tersi. Ben hangisi olduğunu hâlâ çözemedim.'],
       [N, 'Bunu derken gözü yandaki ekrana kayıyor: turnikenin giriş çıkış listesi. Bir satır sarı yanıyor. Nurten Abla ekranı, tamamen tesadüfen tabii, kendine çeviriyor.']],
-      tepki: [{ satir: 2, secenekler: [{ t: 'Buyurun.', y: 1, cevap: 'Aferin. Kimliğini soranla kavga etmeyen çocuk iyi çocuktur.' }, { t: '(kimliği uzat)', y: 0 }] }],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Buyurun.', y: 1, cevap: 'Aferin. Kimliğini soranla kavga etmeyen çocuk iyi çocuktur.' }, { t: '(kimliği uzat)', y: 0 }] }, { satir: 6, secenekler: [{ t: 'Sessizi severim.', y: 1, cevap: 'Sevdiğini göreceğiz.' }, { t: '(anahtarı al)', y: 0 }] }],
       ipucu: 'Bu kadın yurdun bütün saatlerini biliyor. Onunla nasıl başladığın, ileride ne kadar anlatacağını belirler.',
       choices: [
         { t: 'Valizden memleket pestilini çıkar: “Çayınızın yanına, Sivas’tan.”', to: 'a1r', set: 'nurten_cay', guven: { nurten: +1 }, adim: 'o1_oda.nurten' },
@@ -110,7 +111,7 @@ export const bolum1 = {
       [N, 'Ilgaz. Çocukluk arkadaşın, mahalleden. Bir yılda biraz uzamış, saçı kısalmış. Elinde iki simit. Birini sana uzatıyor, dün ayrılmışsınız gibi.'],
       [N, 'Sol kaşının üstünde ince, yeni bir yara izi görüyorsun. Sekizinci sınıfta bisikletten düştüğünde dizinde kalan izin küçük kardeşi gibi. Baktığını fark edip eliyle kaşına dokunuyor, sonra vazgeçiyor.'],
       [N, 'Ilgaz’ın simidi hâlâ havada. Bir yıl önce memlekette ona bir şey söyleyecektin, söylemedin. Şimdi ne yapacaksın?']],
-      tepki: [{ satir: 1, secenekler: [{ t: 'Saçım iyi böyle.', y: 0, cevap: 'İyi ama kritik değil.' }, { t: '(poz ver)', y: 1, cevap: 'İşte bu! Üç yüz beğeni garanti.' }, { t: 'Fotoğraf sevmem.', y: -1, cevap: 'Herkes sever. Sadece bilmiyor.' }] }],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Saçım iyi böyle.', y: 0, cevap: 'İyi ama kritik değil.' }, { t: '(poz ver)', y: 1, cevap: 'İşte bu! Üç yüz beğeni garanti.' }, { t: 'Fotoğraf sevmem.', y: -1, cevap: 'Herkes sever. Sadece bilmiyor.' }] }, { satir: 3, secenekler: [{ t: 'Ruhen emekli mi?', y: 1, ifade: 'gulumse', cevap: 'Emeklilik pilavla geçer. Bir gece gel.' }, { t: '(gül)', y: 0 }] }],
       ipucu: 'Ilgaz bir yıldır seni bekliyor gibi duruyor. İlk hareketin ona çok şey söyler.',
       choices: [
         { t: 'Simidi alma. Ona sarıl.', to: 'a4r', set: 'ilgaz_sarildi', guven: { ilgaz: +1 } },
@@ -140,6 +141,7 @@ export const bolum1 = {
       ['sarp', 'Ekin’e söyle, Sarp selam söyledi. Bir de... Söyle işte. O anlar.'],
       [N, 'Ilgaz arkanda bir adım öne çıkıyor, bir şey demeden duruyor. Su’nun telefonu sessizce Sarp’a dönmüş, kaydediyor.'],
       [N, 'Sarp sana bakıyor. Bir soru sormanı bekliyor. Ya da hiç sormamanı. Ne yapacaksın?']],
+      tepki: [{ satir: 4, secenekler: [{ t: 'Söylerim.', y: 1, cevap: 'Sağ ol. Yüksek sesle değil ama.' }, { t: '(kâğıda bak)', y: 0 }] }],
       ipucu: 'Sarp Ekin’i senin bilmediğin bir yerden tanıyor.',
       choices: [
         { t: 'Gülümse: “Selam taşırım ama ücreti var. Bir kahve.”', to: 'a5', set: 'sarp_flort', guven: { sarp: +1 } },
@@ -164,7 +166,7 @@ export const bolum1 = {
       ['ilgaz', 'Bunlar hep böyle başlar. Önce şaka, sonra birinin hayatı. Ben takip etmem.'],
       [N, 'Su çoktan takip etmiş. Barış takip etmiş, bırakmış, yine takip etmiş. Herkes sana bakıyor. Ekranda “Takip et” düğmesi ısrarla yanıyor.'],
       [N, 'Altta küçük bir zarf simgesi yanıp sönüyor: “Bize yaz.” Ne yapacaksın?']],
-      tepki: [{ satir: 2, secenekler: [{ t: 'Bir saat bile sürmez.', y: 1, cevap: 'Değil mi? Ben de diyorum.' }, { t: '(telefona bak)', y: 0 }] }],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Bir saat bile sürmez.', y: 1, cevap: 'Değil mi? Ben de diyorum.' }, { t: '(telefona bak)', y: 0 }] }, { satir: 3, secenekler: [{ t: 'Yapay zekâ mı?', y: 0, cevap: 'Ya da bir hoca. Bilemezsin kanka.' }, { t: '(gül)', y: 1 }] }],
       ipucu: 'Bu hesap ileride senin hakkında da yazacak. Şimdi ona ne verdiğini hatırlayacak.',
       choices: [
         { t: 'Takip et. Ne olacağını görmek istiyorsun.', to: 'a5br', set: 'takip', guven: { su: +1 } },
@@ -194,6 +196,7 @@ export const bolum1 = {
       [N, 'Kendi kendine konuşur gibi. Sonra bir ayva dilimi daha uzatıyor: “Ekin’e de götür. Bu saatte ya uyanıktır ya hiç uyumamıştır.”'],
       [N, 'Merdiveni çıkıyorsun. Koridorda bütün kapılar kapalı, yalnızca 214’ün altından masa lambasının ışığı sızıyor.'],
       [N, 'Ekin masasında, kapüşonu başında. Ayvayı görünce “Nurten Abla” diyor, soru sormadan. Alıyor, yemiyor, mavi defterin yanına koyuyor.']],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Kütüphane değil mi?', y: 1, cevap: 'Ben bilmem. Ben saate bakarım.' }, { t: '(ayvayı al)', y: 0 }] }],
       next: 'g1ara' },
 
     g1ara: { set: 'oda', lines: [

@@ -9,6 +9,8 @@ import { N } from '../_ortak.js';
 // Mekânlar: resmi_daire (öğrenci işleri), kafe (kantin), bahce (çimler), okul (radyo stüdyosu), oda (D Blok 108 ve 214).
 // Okunan önceki bayraklar: k2_laptop_ver / _birlikte / _verme, k3_fis_sarp, k4_haydar_dogru / _ort / _yarim, k4_iz_ilgaz / _birak / _yalanla, d8_kapi.
 // Büyük kararlar: k5_vakif_geciktir / k5_vakif_birak (e1b), k5_kutu_ac / k5_kutu_kapali (e5).
+// Genişletme (2026-12): g5kuyruk Sabah Fırını'nın önünde kuyruk (g5_kuyruk_yaz / _kapat / _sat -> e8) · g5anne Barış'ın annesi arar
+//   (g5_bann_iyi / _soyle / _ver -> e4c) · tepki: e1b.
 
 export const cast = {};
 
@@ -77,6 +79,7 @@ export const bolum5 = {
       ['sarp', 'Girersem vakıf bursu keser, geçmiş ayları da ister. Hepsini birden. Cumaya kadar girmeyebilirim. Yani unutmuş gibi yapabilirim. Yakalanırsam işim biter.'],
       [N, 'Sarp’ın parmakları tabletin kenarında beyazlamış. İstatistik, şubattaki iş, bu banko. Hepsi aynı ince ipe asılı.'],
       ['sarp', 'Sana soruyorum çünkü ben karar veremiyorum. Ne yapayım?']],
+      tepki: [{ satir: 3, secenekler: [{ t: 'Bu çok ağır.', y: 1, cevap: 'Biliyorum. O yüzden soruyorum.' }, { t: '(tableti tut)', y: 0 }] }],
       ipucu: 'Ekin’e zaman kazandırmak Sarp’a pahalıya patlayabilir. Kimin neyi kaybedeceğini sen seçiyorsun.',
       choices: [
         { t: '“Cumaya kadar bekle. Ekin’e zaman lazım.”', to: 'e2', set: 'k5_vakif_geciktir', guven: { sarp: +1, ekin: +1 }, adim: 'o5_kayit.kayit', delil: 'kayit_dondurma',
@@ -159,7 +162,18 @@ export const bolum5 = {
       ['gulay', 'Konuşuruz. Benim kapım salı ve perşembe açık. Kaktüs çizen herkese.', 'e3_sonra'],
       [N, 'Gülay Hoca termosundan iki bardağa çay koyuyor, birini sana veriyor. Dün otoparkta ağlarken çekilmiş fotoğrafı hiç anmıyor; sen de anmıyorsun.'],
       ['gulay', 'Bir şey daha. Kimse kendi hikâyesini başkasının ağzından duymak istemez. Ben bunu geçen hafta öğrendim.']],
-      next: 'e6' },
+      next: 'g5kuyruk' },
+
+    // Ek sahne (komplikasyon, 4. bölümdeki fırın fotoğrafının sonucu): Sabah Fırını'nın önünde kuyruk. Karşılığı e8'de, Remzi Usta'nın telefonunda.
+    g5kuyruk: { set: 'bahce', soru: 'Remzi Usta’nın torununa ne yazacaksın?', lines: [
+      [N, 'Gülay Hoca gidince telefonun titriyor. Bilmediğin bir numara: “Remzi Usta’nın torunuyum. Dedem yazamıyor, ben yazıyorum.”'],
+      [N, 'Arkasından bir fotoğraf geliyor: Sabah Fırını’nın önünde on beş kişilik bir kuyruk. Biri kartona “214 simidi” yazmış, kuyruktaki herkes telefonunu kaldırmış.'],
+      [N, 'Bir mesaj daha: “Dedem simit yetiştiremiyor. Bir de arka kapıyı soran oldu. Ne yapalım?”']],
+      ipucu: 'Fırının önündeki kalabalık bu gece de orada olursa, Ekin’in getireceği zarf da onların önünden geçecek.',
+      choices: [
+        { t: 'Kendi hesabından yaz: “Orası bir fırın. Ekmeğinizi alın, gidin.”', to: 'e6', set: 'g5_kuyruk_yaz' },
+        { t: '“Dedene söyle, bugün erken kapatsın.”', to: 'e6', set: 'g5_kuyruk_kapat' },
+        { t: '“Arka kapıyı kilitlesin. Kuyruk dursun, simit satsın.”', to: 'e6', set: 'g5_kuyruk_sat' }] },
 
     e6: { set: 'kafe', on: ['ilgaz', 'baris', 'su'], soru: 'Kavgada ne yapacaksın?', lines: [
       [N, 'Akşamüstü kantinde masaya oturur oturmaz Ilgaz’ın sesi yükseliyor. Hiç duymadığın bir ses.'],
@@ -182,7 +196,18 @@ export const bolum5 = {
       [N, 'Barış o gece odaya dönmüyor. Ertesi gece de dönmeyecek.'],
       [N, 'Ilgaz masaya geri oturuyor. Ellerini yüzüne kapatıyor, sonra çekiyor.'],
       ['ilgaz', 'Sekiz yıldır kimseye bağırmadım. Annem duysa utanır.']],
-      next: 'e4' },
+      next: 'g5anne' },
+
+    // Ek sahne (yan karakter): Barış'ın annesi seni arıyor. Karşılığı e4c'de, Barış'ın gece telefonunda.
+    g5anne: { set: 'sokak', soru: 'Barış’ın annesine ne diyeceksin?', lines: [
+      [N, 'Kantinden çıkarken telefonun çalıyor. Ankara kodlu bir numara. “Barış’ın annesiyim” diyor bir kadın, nefes nefese. “Seni hikâyelerinden tanıyorum, kusura bakma.”'],
+      [N, '“İki gündür telefonunu açmıyor. Hep sizin masanın fotoğrafını atar, arkadaşı sensin. Yemek yiyor mu, onu söyle bana yeter.”'],
+      [N, 'Kantinin camının önünde Barış’ın sarı beresi görünüyor. Tek başına duruyor, telefonuna bakıyor; çalan telefonu açmıyor.']],
+      ipucu: 'Barış herkesi güldürüyor ama annesine iki gündür cevap vermiyor. Araya girersen bunu bilecek.',
+      choices: [
+        { t: '“Yiyor teyze. Şu an yanındayım.”', to: 'e4', set: 'g5_bann_iyi' },
+        { t: '“Biraz üzgün. Sizi aramasını söylerim.”', to: 'e4', set: 'g5_bann_soyle' },
+        { t: 'Camın önüne yürü, telefonu Barış’ın eline ver.', to: 'e4', set: 'g5_bann_ver' }] },
 
     e4: { set: 'okul', mood: 'gece', on: ['sarp'], soru: 'Sarp’a ne diyeceksin?', lines: [
       [N, 'Akşam dokuzda Radyo Kuzey’in bodrumundasın. Dar bir stüdyo, yumurta kolisi gibi duvarlar, iki mikrofon. Sarp yayına bir saat varken seni çağırdı.'],
@@ -211,7 +236,10 @@ export const bolum5 = {
       ['baris', 'Kanka. Uyumadın değil mi. Bir şey soracağım, felsefi.'],
       ['baris', 'Diyelim ki biri bir şeyi şaka diye başlattı. Sonra herkes güldü, sonra herkes bekledi. Sonra şaka bırakılamaz oldu. O kişi kötü biri mi?'],
       [N, 'Durağın ışığı altında, sarı bereli birini hayal ediyorsun. Barış’ın sesi hiç bu kadar düz olmamıştı.'],
-      ['baris', 'Boş ver. Pilav meselesi. Ilgaz’a söyle, şarj aletini yarın getiririm.']],
+      ['baris', 'Boş ver. Pilav meselesi. Ilgaz’a söyle, şarj aletini yarın getiririm.'],
+      ['baris', 'Bir de annem aradı. Ona “yanındayım” demişsin. Yanımda değildin kanka. Ama sağ ol.', 'g5_bann_iyi'],
+      ['baris', 'Bir de annemi aradım. Senin yüzünden. Önce ağladı, sonra pilav tarifimi düzeltti.', 'g5_bann_soyle'],
+      ['baris', 'Bir de telefonu elime tutuşturdun ya. Annem yarım saat konuştu. Ben hiç konuşmadım, iyi geldi.', 'g5_bann_ver']],
       ipucu: 'Barış bir şey itiraf etmeye bir adım yaklaştı. Cevabın onu ya bir adım daha getirir ya geri iter.',
       choices: [
         { t: '“Kötü değil. Ama bırakmazsa kötü olur.”', to: 'e7', set: 'e4c_birak', guven: { baris: +1 } },
@@ -305,6 +333,9 @@ export const bolum5 = {
       [N, 'Ilgaz’ın masasında, kitabın üstünde uyuyakalıyorsun. Fırının kapısında durmaya söz vermiştin; saat üçü geçmiş.', 'd8_kapi'],
       [N, 'Gece dördü iki geçe telefonun çalıyor. Remzi Usta. Sesi fısıltı gibi, ama fırının sesi arkadan geliyor.'],
       ['ilgaz', 'Kim arıyor bu saatte?'],
+      [N, 'Remzi Usta önce kuyruğu söylüyor: senin yazından sonra akşama doğru dağılmış, kapı boşalmış.', 'g5_kuyruk_yaz'],
+      [N, 'Remzi Usta önce kepengi söylüyor: akşam yedide indirmiş, arka kapıyı yalnızca bir kişi bilirmiş.', 'g5_kuyruk_kapat'],
+      [N, 'Remzi Usta önce simidi söylüyor: bugün üç yüz tane satmış, kuyruk gece yarısına kadar dağılmamış.', 'g5_kuyruk_sat'],
       [N, 'Remzi Usta tek nefeste söylüyor: “Zarf geldi. Üstünde iki yüz on dört yazıyor. Bir de... kapıda Ekin’in babası oturuyor. Gece üçten beri. Ne yapayım?”']],
       gelecek: 'Bir fırının tezgâhında adressiz bir zarf, kapısında bir baba. Moda’ya ilk otobüs beşte.' }
   }

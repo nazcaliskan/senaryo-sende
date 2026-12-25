@@ -10,6 +10,8 @@ import { N } from '../_ortak.js';
 // Okunan önceki bayraklar: k2_baba_yazma / _ekin / _ben, k2_dm_oyna (g2_dm_oyna), k3_fis_ilgaz / _sarp / _sakla, k3_denetim_ort / _dogru.
 // Büyük kararlar: k4_haydar_dogru / k4_haydar_ort / k4_haydar_yarim (d0), k4_iz_ilgaz / k4_iz_birak / k4_iz_yalanla (d7).
 // Sonraki bölümün okuduğu küçük bayrak: g4_not_baba / g4_not_profesor / g4_not_burada (Ekin'e bırakılan not; 6. bölüm mektubu).
+// Genişletme (2026-12): g4tas Moda yokuşunda kahvecinin basamağında pembe taş (g4_tas_cep / _seslen -> g4tas2 / _birak -> d8b)
+//   · g4otobus kampüs otobüsünde pasta kutusu (g4_pasta_teyze / _ayak / _bak -> d6).
 
 export const cast = {};
 
@@ -170,13 +172,28 @@ export const bolum4 = {
       [N, 'Tezgâhın üstünde, kasanın yanında, küçük bir saksı duruyor. İçinde tombul bir kaktüs yavrusu. Etiketinde Ekin’in yazısı: “Doçent.”']],
       ipucu: 'Fırın Ekin’in ikinci evi olmuş. Burada bir şey bırakırsan ona ulaşır.',
       choices: [
-        { t: 'Kaktüs yavrusunun toprağına parmağını bas: “Bunu da sulayan var mı?”', to: 'd4', set: 'd3c_asistan', guven: { ekin: +1 } },
-        { t: 'Remzi Usta’ya telefon numaranı bırak: “Bir şey olursa, gece de olsa arayın.”', to: 'd4', set: 'd3c_numara' },
-        { t: 'Teşekkür et, çık. Hamuru ellerinden silmeden.', to: 'd4', set: 'd3c_cik' }] },
+        { t: 'Kaktüs yavrusunun toprağına parmağını bas: “Bunu da sulayan var mı?”', to: 'g4tas', set: 'd3c_asistan', guven: { ekin: +1 } },
+        { t: 'Remzi Usta’ya telefon numaranı bırak: “Bir şey olursa, gece de olsa arayın.”', to: 'g4tas', set: 'd3c_numara' },
+        { t: 'Teşekkür et, çık. Hamuru ellerinden silmeden.', to: 'g4tas', set: 'd3c_cik' }] },
 
-    d4: { set: 'iskele', on: ['haydar'], soru: 'Haydar Bey’e ne diyeceksin?', lines: [
+    // Ek sahne (küçük gizem): Moda yokuşunda kahvecinin basamağında pembe bir taş. Karşılığı d8b'de, Su'nun kılıfında.
+    g4tas: { set: 'sokak', mood: 'safak', soru: 'Basamaktaki taşı ne yapacaksın?', lines: [
       [N, 'Remzi Usta güldü mü, belli değil. “Ben sularım” diyor. “Ekin bana bıraktı. Sen de büyüğüne bak.”', 'd3c_asistan'],
       [N, 'Remzi Usta numarayı takvimin kenarına, bugünün altına yazıyor. “E.” harfinin yanına.', 'd3c_numara'],
+      [N, 'Yokuştan inerken karşı kaldırımdaki kahvecinin önünden geçiyorsun. Az önce camın arkasında telefon kaldıran biri vardı; şimdi ışıklar sönük, kapıda “Kapalı” levhası.'],
+      [N, 'Basamağın kenarında güneşte parlayan küçük bir şey var: pembe, yapıştırmalı bir taş. Arkasında hâlâ yapışkan.'],
+      [N, 'İçeriden bir bardak sesi geliyor. Kapalı bir kahvede biri bardak yıkıyor.']],
+      ipucu: 'Bu taş bir yerden düştü. Nereden düştüğünü bulursan, kimin baktığını da bulursun.',
+      choices: [
+        { t: 'Taşı al, cebine koy.', to: 'd4', set: 'g4_tas_cep' },
+        { t: 'Cama vur: “Bir şey düşürmüşsünüz!”', to: 'g4tas2', set: 'g4_tas_seslen' },
+        { t: 'Bırak. Haydar Bey bekliyor.', to: 'd4', set: 'g4_tas_birak' }] },
+
+    g4tas2: { set: 'sokak', mood: 'safak', lines: [
+      [N, 'İçeriden bir kadın sesi “Kapalıyız!” diye bağırıyor. Sonra bardak sesi de kesiliyor; camın arkasında kimse görünmüyor.']],
+      next: 'd4' },
+
+    d4: { set: 'iskele', on: ['haydar'], soru: 'Haydar Bey’e ne diyeceksin?', lines: [
       [N, 'Fırından çıkınca iskeleye iniyorsun. Haydar Bey orada; bir bankta oturmuş, simidi üçe bölüp martılara atıyor.'],
       ['haydar', 'Gel evladım. Bunlar köydeki kargalara benzemiyor. Bunlar arsız. Ama aç.'],
       [N, 'Yanına oturuyorsun. Pasta kutusu dizlerinin üstünde.'],
@@ -211,14 +228,25 @@ export const bolum4 = {
       [N, 'Pansiyonun kapısının önünde duruyorsunuz. Haydar Bey fotoğrafı cüzdana koymuyor, elinde tutuyor; cevabın bir parçasını bekliyor.']],
       ipucu: 'Haydar Bey’in aklında bir yurt odası var. Ona hangi odayı vereceğin sana kalmış.',
       choices: [
-        { t: '“Gece çay demler, bana şeker atar. Kaktüsle konuşur. Gülüyor, evet.”', to: 'd5', set: 'd4c_guler', guven: { ekin: +1 } },
-        { t: '“Pek konuşmaz. Ama annemin köftesini sakladı, yemedi.”', to: 'd5', set: 'd4c_kofte' },
-        { t: '“Çok yoruluyor Haydar Bey. Çok.”', to: 'd5', set: 'd4c_yorgun' }] },
+        { t: '“Gece çay demler, bana şeker atar. Kaktüsle konuşur. Gülüyor, evet.”', to: 'g4otobus', set: 'd4c_guler', guven: { ekin: +1 } },
+        { t: '“Pek konuşmaz. Ama annemin köftesini sakladı, yemedi.”', to: 'g4otobus', set: 'd4c_kofte' },
+        { t: '“Çok yoruluyor Haydar Bey. Çok.”', to: 'g4otobus', set: 'd4c_yorgun' }] },
 
-    d5: { set: 'oda', mood: 'gece', lines: [
+    // Ek sahne (gündelik, komik): kampüs otobüsünde pasta kutusu. Karşılığı d6'da, pasta çıkınca.
+    g4otobus: { set: 'sokak', soru: 'Teyze kutuyu istiyor. Ne yapacaksın?', lines: [
       [N, 'Haydar Bey gülüyor, ilk kez kocaman. “Kaktüsle konuşur” diye tekrarlıyor. “Kargayla da konuşurdu.” Fotoğrafı cüzdanına koyup kapıdan giriyor.', 'd4c_guler'],
       [N, 'Haydar Bey başını sallıyor. “Saklar” diyor. “Hep saklar. Annesine benzer.” Kapıdan girmeden önce bir kez daha dönüp bakıyor.', 'd4c_kofte'],
       [N, 'Haydar Bey bir süre susuyor. “Biliyorum” diyor. “Sesinden biliyorum. Her pazar sekizi on geçe. Yorgun bir ses.” Pansiyonun kapısı arkasından gıcırdayarak kapanıyor.', 'd4c_yorgun'],
+      [N, 'Öğleden sonra kampüs otobüsü Kadıköy’den tıklım tıklım kalkıyor. Pasta kutusu dizlerinin üstünde; her frende ipi parmaklarını kesiyor.'],
+      [N, 'Yanındaki teyze kutuya bakıyor. “Doğum günü mü yavrum?” diyor. “Ver, ben tutayım. Benim dizim sağlamdır, otuz yıl tepsi taşıdım.”'],
+      [N, 'Otobüs Söğütlüçeşme’de sert bir frenle duruyor. Kutunun içinde bir şey kayıyor.']],
+      ipucu: 'Bu pasta bir annenin hastaneden sonraki ilk işi. Kimin kucağında gideceği sana kalmış.',
+      choices: [
+        { t: 'Kutuyu teyzeye ver.', to: 'd5', set: 'g4_pasta_teyze' },
+        { t: 'Kutuyu göğsüne bastır, ayağa kalk.', to: 'd5', set: 'g4_pasta_ayak' },
+        { t: 'Kapağı arala, içine bak.', to: 'd5', set: 'g4_pasta_bak' }] },
+
+    d5: { set: 'oda', mood: 'gece', lines: [
       [N, 'Akşam 214’ün küçük buzdolabında bir pasta duruyor. Üstünde “Doktor Ekin’e”. Yarın Ekin’in doğum günü.'],
       [N, 'Telefonun titriyor. Gece on bir.']],
       ipucu: 'Gece on birde biri sana bir şey söylemek istiyor ama söyleyemiyor.',
@@ -243,6 +271,9 @@ export const bolum4 = {
       [N, 'Gece yarısı kapı tıklıyor. Nurten Abla, elinde bir kibrit kutusu ve iki ince mum. Danışmayı ilk kez boş bırakmış.'],
       ['nurten', 'Saat on ikiyi geçti. Ekin’in günü başladı. Mumsuz pasta ekmektir.'],
       [N, 'Buzdolabından pastayı çıkarıyorsun. Krema harflerin biri kaymış, “Doktor”un D’si kocaman. Bir annenin hastaneden çıkıp ilk yaptığı pasta.'],
+      [N, 'Otobüsteki teyze kutuyu Acıbadem’e kadar dizinde taşıdı, inerken “Doktoruna selam söyle” dedi. Kremada tek çizik yok.', 'g4_pasta_teyze'],
+      [N, 'Kutunun köşesi otobüste kapıya çarptı. Kremanın kenarında senin parmak izin kalmış.', 'g4_pasta_ayak'],
+      [N, 'Otobüste kapağı araladığında kremadan bir gül kopmuştu. Şimdi yazının yanında yan yatmış duruyor.', 'g4_pasta_bak'],
       [N, 'Nurten Abla mumları pastanın kenarına, yazıya değmeden dikiyor. Kibriti yakıp sana uzatıyor.'],
       ['nurten', 'Ekin bu pastayı göremeyecek belki. Ama birisi üflemeli. Yoksa dilek sahipsiz kalır.']],
       ipucu: 'Bir doğum günü pastası. Ekin bir gün ondan ne kaldığını soracak.',
@@ -303,6 +334,8 @@ export const bolum4 = {
       [N, 'Su telefonunu masaya bırakıyor. Kılıfı pembe, üstü küçük taşlarla kaplı. Bir köşesinde bir taş eksik; yerinde yapışkan bir iz kalmış.'],
       [N, 'Ilgaz’ın gözü o kılıfa takılıyor ve orada kalıyor. Gece fotoğrafın köşesinde büyüttüğü pembe şeyi o da hatırlıyor.', 'k4_iz_ilgaz'],
       ['su', 'Ne bakıyorsunuz? Taşı otobüste düşürdüm. Gerçekten çok sinir oldum.'],
+      [N, 'Cebindeki pembe taş parmaklarının arasında. Kılıftaki boşluk tam o büyüklükte.', 'g4_tas_cep'],
+      [N, 'Moda’daki kahvecinin karanlık camı aklına geliyor. “Kapalıyız” diye bağıran ses bu sesti.', 'g4_tas_seslen'],
       ['baris', 'Ben dün gece erken yattım. Yemin ederim. Fotoğrafı sabah gördüm.'],
       [N, 'Kimse Barış’a ne zaman yattığını sormadı. Barış kendi sözünü fark edip patatese uzanıyor.']],
       ipucu: 'Bu masada iki kişi gereğinden fazla açıklama yaptı.',

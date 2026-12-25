@@ -262,3 +262,26 @@ suçlama (i4/i5) ve dekanlık koridorundaki isim düğümleri (j0r, j0s, j0k, j0
   “Su nokta Esenyurt mu?”) -> g10kanit (kim su, ilk fotoğraf: Moda Kahve’nin panosu ya da Su’nun yaptığı sade kahvenin fotoğrafı (moda_girdi) doğru, brunch yanlış, pilav komik) → g10_su_gercek /
   _bekle (j6). j5b bölündü (j5c): g10sira (Nurten Abla’nın yatak usulü: çarşaf → üçgen köşe → yorgan bir karış içeride → yastık pencereye → üstüne bir şey konmaz) →
   g10_yatak_tam / _yarim (j6).
+
+## Genişletme (2026-12, 2-9. bölüm ek sahneleri)
+Karar omurgası, sonlar ve kapıları aynı. Ek bayraklar (g2_… - g9_…) yalnızca kendi bölümlerinde okunur; 8-9. bölüm eklerinde güven değişimi yok.
+Bölümler 2.370-2.480 kelime. Yeni konuşan karakter yok (Mert, Remzi Usta’nın torunu, yan perdedeki teyze, Barış’ın annesi, 216’daki kız
+anlatıcı ağzından konuşur). Uzun kesintisiz yerlere tepki çipleri: 1. a0, a3, a4b, a5c, a5d (satır metinleri değişmedi, ses kapsamı aynı);
+2. b2b, b5; 5. e1b; 9. i6; 10. j1.
+- 2: g2liste: müdürlük kapısında bekleme listesinin yedinci adı Mert Kaya, bantlı tekerlekli valiz (b4b’de listede adı). g2saat: Ekin’in
+  çekmecesinde 23:40’a kurulu çalar saat, camında “R.”, pil kapağında “Maya, 00.30” (b8’de).
+- 3: g3kargo: Ekin’in annesinden tereyağlı kargo; Ekin’in ağzından babaya yazdıysan (k2_baba_ekin) içinde “Telefonun bozulmuş… Baban
+  bilmesin” notuyla para (c4’te denetimde kutu, c8’de Haydar Bey’in karşısında zarf). g3tost: kantin kasasında Barış’ın kartı “bakiye yetersiz” (c6).
+- 4: g4tas: Moda yokuşunda, fotoğrafın çekildiği kahvecinin basamağında pembe yapıştırmalı taş; cama vurursan içeriden bir kadın “Kapalıyız!”
+  der (d8b’de Su’nun kılıfındaki boşluk ve ses). g4otobus: kampüs otobüsünde pasta kutusu, “dizim sağlamdır” diyen teyze (d6’da pastanın hâli).
+- 5: g5kuyruk: 4. bölümdeki fotoğraftan sonra fırının önünde “214 simidi” kuyruğu; Remzi Usta’nın torunu yazar (e8’de Remzi Usta’nın
+  04:02 telefonu). g5anne: Barış’ın annesi seni arar, Barış iki gündür açmıyor (e4c’de Barış’ın gece telefonu).
+- 6: g6vakif: Sarp vakfın telefonunu sorar; k5_vakif_geciktir / _birak’a göre iki ayrı satır (f5’te sabah mesajı). g6giyin: Kuzey Gecesi’ne
+  annenin gömleği, Ekin’in unlu kapüşonlusu ya da Barış’ın yedek sarı beresi (f7’de Ilgaz, f10’da Sarp, f11’de Barış).
+- 7: g7hamur: kalabalıkta kaçan kedi Hamur balıkçı tezgâhının altında (g7’de Sarp, g9’da Ilgaz). g9h: Haydar Bey’in gece mesajı iskele
+  kararına göre (k7_iskele_*); arar, Profesör’ün fotoğrafını yollar ya da “uyuyun” yazarsın (g11’de pansiyon görevlisi telefonda ne olduğunu söyler).
+- 8: g8komsu: yan perdedeki teyzenin küs telefonu, Almanya’daki oğlu (h2). g8remzi: Remzi Usta hastaneye iki somun ve Ekin’in haftalığıyla
+  gelir, Haydar Bey’le başla selamlaşır (h3c, h8’de Ekin zarfı anar). g8kapi: Barış 108’in kapısında tencereyle (g8sohbet’te Ilgaz, h9’da peçete).
+- 9: g9sarp: Sarp’ın son günü; k8_sarp_gir ise kartlarla çalışır, _birak ise “Stajyer” kartı ve silemediği final alarmı (i3b, i8).
+  g9komsu: 216’daki birinci sınıf, son gönderiden korkar (i6’da hesap kararından hemen önce, i8’de kapı). g9ekin: şafaktan önce Ekin arar,
+  ne anlattığına göre i7 ve i8’de cevap.

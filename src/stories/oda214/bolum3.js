@@ -9,6 +9,8 @@ import { N } from '../_ortak.js';
 // Mekânlar: kafe (akşam kafesi, kantin), oda, apartman (danışma), okul (kütüphane, otopark önü).
 // Okunan önceki bayraklar: k1_gece_atki, k1_madde_yalan, k2_laptop_ver / _birlikte / _verme, k2_baba_yazma / _ekin / _ben.
 // Büyük kararlar: k3_fis_ilgaz / k3_fis_sarp / k3_fis_sakla (c3b), k3_denetim_ort / k3_denetim_dogru (c4).
+// Genişletme (2026-12): g3kargo Ekin'in annesinden kargo, k2_baba_ekin ise içinde para (g3_kargo_oda / _nurten / _foto -> c4; c8'de zarf)
+//   · g3tost kantinde Barış'ın kartı (g3_tost_ode / _ilgaz / _bak -> c6).
 
 export const cast = {};
 
@@ -89,7 +91,20 @@ export const bolum3 = {
       ['baris', 'Bir de “pilavustası” diye bir hesap var, dün gece o hesabın altına seni savunan yazmış. “214’ün öbürü iyi biri” demiş. Kimse tanımıyor.'],
       [N, 'Su ekranından başını kaldırmadan “Gerçekten çok kritik bir hesap adı” diyor. Barış kulaklarına kadar kızarıyor.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Herkez mi?', y: -1, cevap: 'Dilim sürçtü kanka. Vize kafası.' }, { t: '(Ilgaz’a bak)', y: 0 }] }],
-      next: 'c3' },
+      next: 'g3kargo' },
+
+    // Ek sahne (önceki büyük kararın karşılığı, k2_baba_ekin): Ekin'in annesinden kargo. Karşılığı c4'te (denetim) ve c8'de.
+    g3kargo: { set: 'apartman', on: ['nurten'], soru: 'Kutuyu ne yapacaksın?', lines: [
+      [N, 'Akşamüstü Nurten Abla camın altından bir kargo kutusu itiyor. Üstünde “Aydemir Ekin, C-214” yazıyor; gönderen Ekin’in annesi.'],
+      ['nurten', 'Oda arkadaşı sensin, imzayı sen at. Ağır bu. Kokusundan belli, tereyağı.'],
+      [N, 'Kutunun üstüne bantla bir zarf yapıştırılmış. İçinden iki yüzlüklerin kenarı görünüyor, bir de kâğıt: “Telefonun bozulmuş kuzum. Yenisini al. Baban bilmesin.”', 'k2_baba_ekin'],
+      [N, 'Kutunun üstüne bantla bir kâğıt yapıştırılmış, büyük harflerle: “Doktoruma. Sınavlarından sonra ye. Annen.”', '!k2_baba_ekin'],
+      [N, 'İmza kâğıdında “Alan” diye bir boşluk var. Nurten Abla kalemi uzatıp bekliyor.']],
+      ipucu: 'Bu kutu Ekin’in burada olduğunu sanan birinden geliyor. Nerede durduğu, yarın odaya kimin baktığına göre bir anlam taşır.',
+      choices: [
+        { t: 'İmzala, kutuyu odaya çıkar, Ekin’in yatağına koy.', to: 'c3', set: 'g3_kargo_oda' },
+        { t: '“Abla, sende kalsın. Ekin dönünce sen verirsin.”', to: 'c3', set: 'g3_kargo_nurten' },
+        { t: 'İmzala ama açma. Fotoğrafını çekip Ekin’in kapalı numarasına yolla.', to: 'c3', set: 'g3_kargo_foto' }] },
 
     c3: { set: 'oda', soru: 'Fişi kime göstereceksin?', lines: [
       [N, 'Akşam 214’e dönüyorsun. Dolabı açınca Ekin’in kolunun ucu sökük lacivert montu askıda sallanıyor.'],
@@ -174,6 +189,9 @@ export const bolum3 = {
       [N, 'Cuma sabahı dokuzda kapı çalıyor. Kayıt denetimi. Cengiz Bey elinde bir klasörle, arkasında Nurten Abla.'],
       [N, 'Cengiz Bey senin kartını ve belgeni kontrol edip bir tik atıyor. Sonra Ekin’in masasındaki ıslak bardağa ve açık kitaba bakıyor. Nurten Abla’nın dudağı kıpırdıyor.', 'g3_oda_hazir'],
       [N, 'Cengiz Bey senin kartını ve belgeni kontrol edip bir tik atıyor. Sonra Ekin’in toplu yatağına bakıyor. Uzun.', 'g3_oda_bos'],
+      [N, 'Gözü yataktaki kargo kutusuna takılıyor. “Kargo geliyorsa adres burasıdır” diye mırıldanıyor, klasöre bir şey not ediyor.', 'g3_kargo_oda'],
+      [N, 'Nurten Abla’nın koltuğunun altında Ekin’in kargo kutusu var; dün akşamdan beri camın arkasında, üstüne bir örtü örtülmüş.', 'g3_kargo_nurten'],
+      [N, 'Telefonunda kutunun fotoğrafı hâlâ tek tik bekliyor. Ekin’in numarası dün geceden beri açılmadı.', 'g3_kargo_foto'],
       ['mudur', 'Aydemir, Ekin. Kart burada değil, belge burada değil, kendisi burada değil. Sen ne diyorsun?'],
       [N, 'Nurten Abla arkadan bir adım öne çıkıyor. “Müdür bey” diyor, “bir hafta verelim. Ben bu çocuğu tanırım.” Cengiz Bey ona dönüp bakıyor.', 'nurten>=3'],
       [N, 'Nurten Abla kapının yanında duruyor, ellerini hırkasının ceplerine sokmuş. Sana bakmıyor.', 'nurten<=2'],
@@ -247,7 +265,19 @@ export const bolum3 = {
       [N, 'Ilgaz kaşını kaşıyor, yara izinin üstünü. “Herkes bir yerden geliyor” diyor sonra. “Biz de Sivas’tan geldik, Nişantaşı demedik.”', 'c5c_anlat'],
       [N, 'Ilgaz sana bakıyor, yalan olmadığını ama eksik olduğunu anlıyor. Sormuyor. Sekizinci sınıftan beri sormaz.', 'c5c_sakla'],
       [N, 'Çimlerde biri yine aynı üç akoru çalıyor. Ilgaz dördüncüsünü mırıldanıyor, yanlış.']],
-      next: 'c6' },
+      next: 'g3tost' },
+
+    // Ek sahne (gündelik, komik): kantin kasasında Barış'ın kartı. Karşılığı c6'da, masada.
+    g3tost: { set: 'kafe', mood: 'gece', on: ['baris', 'ilgaz'], soru: 'Barış’ın kartı ötüyor. Ne yapacaksın?', lines: [
+      [N, 'Akşam yedi buçukta kantinde sıra var. Önünde Barış; elinde iki tost, bir ayran. Kartını kasaya üçüncü kez okutuyor.'],
+      [N, 'Makine üçüncüde de ötüyor: “Bakiye yetersiz.” Kasadaki abla tostları geri çekmeden bekliyor, arkadaki sıra homurdanıyor.'],
+      ['baris', 'Bu kart beni sevmiyor. Annem yüklüyor, annem unutuyor. Ayranı bırakayım abla, tost yeter.'],
+      [N, 'Ilgaz iki kişi arkada, cüzdanını çoktan çıkarmış ama bir şey demiyor.']],
+      ipucu: 'Barış her gece başkasına pilav yapıyor. Bu akşam sıra onda.',
+      choices: [
+        { t: 'Kendi kartını uzat: “İkisi de benden.”', to: 'c6', set: 'g3_tost_ode' },
+        { t: 'Arkaya dön: “Ilgaz, bir ayran da senden?”', to: 'c6', set: 'g3_tost_ilgaz' },
+        { t: 'Telefonuna bak, sıranı bekle.', to: 'c6', set: 'g3_tost_bak' }] },
 
     c6: { set: 'kafe', mood: 'gece', on: ['su', 'baris', 'ilgaz'], soru: 'Masada kavga büyüyor. Kimin yanında duracaksın?', lines: [
       [N, 'Akşam yediyi kırk geçe kantindeki bütün telefonlar aynı anda titriyor. Fısıltı Kutusu ilk kez gece üçü beklemeden yazmış.'],
@@ -255,7 +285,10 @@ export const bolum3 = {
       ['ilgaz', 'Bu kadar. Bu artık şaka değil. Hepiniz şikâyet edin. Şimdi.'],
       ['su', 'Ama doğruysa? Yani yazmışlar diye yalan olmuyor ki.'],
       ['ilgaz', 'Doğru diye herkesin önüne mi atılır? Senin hakkında doğru bir şey yazsalar sevinir misin?'],
-      [N, 'Su’nun yüzü bembeyaz oluyor. Barış hiç konuşmuyor; telefonunu masaya ters kapatmış, iki elini üstüne koymuş.']],
+      [N, 'Su’nun yüzü bembeyaz oluyor. Barış hiç konuşmuyor; telefonunu masaya ters kapatmış, iki elini üstüne koymuş.'],
+      [N, 'Önünde senin ısmarladığın tost duruyor, tek ısırık almamış.', 'g3_tost_ode'],
+      [N, 'Ilgaz’ın aldığı ayran Barış’ın önünde, kapağı açılmamış. Barış ona hâlâ teşekkür etmedi.', 'g3_tost_ilgaz'],
+      [N, 'Önünde yalnızca bir ayran var. Tostu kasada bırakmış.', 'g3_tost_bak']],
       ipucu: 'Bu masadaki herkes bir şey saklıyor. Kimin yanında durduğunu herkes görecek.',
       choices: [
         { t: 'Ilgaz’ın yanında dur: “Şikâyet ediyorum. Siz de edin.”', to: 'c6b', set: 'c6_ilgaz', guven: { ilgaz: +1, su: -1 } },
@@ -310,6 +343,7 @@ export const bolum3 = {
       [N, 'Merdivenleri ikişer ikişer iniyorsun. Danışmanın önündeki bekleme koltuğunda takım elbiseli, kır bıyıklı bir adam oturuyor. Kucağında ipli bir pasta kutusu.'],
       [N, 'Ceketi bayram ceketi; bir düğmesi başka renk iplikle dikilmiş. Gece üçten beri orada oturduğu, ceketin kırışığından belli.'],
       [N, 'Seni görünce ayağa kalkıyor. Kutuyu iki eliyle tutuyor, düşürmekten korkar gibi.'],
+      [N, 'Kargodaki zarf aklına geliyor: “Baban bilmesin.” Adam hiçbir şeyi bilmeden gece üçten beri burada.', 'k2_baba_ekin'],
       ['haydar', 'Sen misin? Oda arkadaşı? Ekin nerede?']],
       gelecek: 'Pasta kutusunun üstünde kremayla yazılmış iki kelime var: “Doktor Ekin’e.” Adam cevap bekliyor.' }
   }

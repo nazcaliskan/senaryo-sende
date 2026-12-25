@@ -9,6 +9,8 @@ import { N } from '../_ortak.js';
 // Okunan önceki bayraklar: k1_gece_atki / _durdur / _birak, k1_madde_yalan, k4_haydar_dogru, k5_kutu_ac, k6_zarf_hemen / _sakla,
 //   k6_su_sir_tut / _gruba, e2d (5. bölüm, Haydar "Kızmadım" dedi: e2c_*).
 // Büyük kararlar: k7_kalp_sarp / k7_kalp_ilgaz / k7_kalp_kimse (g5), k7_iskele_it / k7_iskele_birlikte / k7_iskele_kacir (g6).
+// Genişletme (2026-12): g7hamur Remzi Usta'nın kedisi kaçtı (g7_hamur_bul / _goster / _birak -> g7, g9) · g9h Haydar Bey'in gece mesajı,
+//   k7_iskele_* okunur (g7_haydar_ara / _foto / _uyu -> g11).
 
 export const cast = {};
 
@@ -219,15 +221,30 @@ export const bolum7 = {
       [N, 'Vapur iskeleden ayrılıyor, bir sonraki seferine.']],
       ipucu: 'Bazen yapılacak en iyi şey oradan ayrılmaktır. Bazen de son bir şeyi vermek.',
       choices: [
-        { t: 'Zarfı çıkar, Haydar Bey’e uzat: “Ekin’den.”', to: 'g7', if: 'g3b_tut', set: 'g6c_zarf', guven: { ekin: +1 } },
-        { t: 'Sessizce iskeleden ayrıl. Onları yalnız bırak.', to: 'g7', set: 'g6c_ayril', guven: { ekin: +1 } },
-        { t: 'Remzi Usta’nın fırınına git, iki simit al, birini Ekin’e götür.', to: 'g7', set: 'g6c_simit' }] },
+        { t: 'Zarfı çıkar, Haydar Bey’e uzat: “Ekin’den.”', to: 'g7hamur', if: 'g3b_tut', set: 'g6c_zarf', guven: { ekin: +1 } },
+        { t: 'Sessizce iskeleden ayrıl. Onları yalnız bırak.', to: 'g7hamur', set: 'g6c_ayril', guven: { ekin: +1 } },
+        { t: 'Remzi Usta’nın fırınına git, iki simit al, birini Ekin’e götür.', to: 'g7hamur', set: 'g6c_simit' }] },
 
-    g7: { set: 'sokak', on: ['sarp'], soru: 'Sarp’a ne diyeceksin?', lines: [
+    // Ek sahne (yan karakter, komik): Remzi Usta'nın kedisi Hamur kaçtı. Karşılığı g7'de, Sarp'ın yanında.
+    g7hamur: { set: 'sokak', soru: 'Hamur kaçmış. Ne yapacaksın?', lines: [
       [N, 'Haydar Bey zarfı açmadan ceketinin cebine koyuyor. “Ekin’den” diye tekrarlıyor. Eli zarfın üstünde kalıyor.', 'g6c_zarf'],
       [N, 'İskeleden ayrılırken arkana bakmıyorsun. Martıların sesi sokağın sonuna kadar peşinden geliyor.', 'g6c_ayril'],
       [N, 'Fırından iki simit alıyorsun. Remzi Usta paranı almıyor. İskeleye döndüğünde birini Haydar Bey’in yanına, banka bırakıyorsun.', 'g6c_simit'],
+      [N, 'Fırının önünde Remzi Usta’nın torununu görüyorsun; on iki yaşında, elinde boş bir mama kabı.'],
+      [N, '“Hamur kaçtı” diyor. “Sabahki kalabalıkta kapı açık kaldı. Dedem fırını bırakamıyor, ben de bulamıyorum.”'],
+      [N, 'Sokağın sonundaki balıkçı tezgâhının altında beyaz bir şey kıpırdıyor. Aynı anda telefonun titriyor; Sarp: “Çarşıdayım. Beş dakikan var mı?”']],
+      ipucu: 'Fırının kedisi kalabalıktan kaçtı. Kalabalığı oraya getiren fotoğraf seninkiydi.',
+      choices: [
+        { t: 'Balıkçıya koş, tezgâhın altına eğil.', to: 'g7', set: 'g7_hamur_bul' },
+        { t: 'Çocuğa tezgâhı göster, Sarp’a yetiş.', to: 'g7', set: 'g7_hamur_goster' },
+        { t: 'Sarp’a “Geliyorum” yaz. Yürü.', to: 'g7', set: 'g7_hamur_birak' }] },
+
+    g7: { set: 'sokak', on: ['sarp'], soru: 'Sarp’a ne diyeceksin?', lines: [
+      [N, 'Hamur’u tezgâhın altından çekip çıkarıyorsun; pençesi koluna takılıyor. Balıkçı “Kedi de balık sever, ne yapacaksın” diye gülüyor.', 'g7_hamur_bul'],
       [N, 'Öğlen Kadıköy çarşısında Sarp’la karşılaşıyorsun. Elinde kuru temizlemeden yeni çıkmış, naylonlu bir ceket.'],
+      [N, 'Sarp ceketi senden bir adım uzak tutuyor. “Neden balık kokuyorsun?” diyor, gülmemeye çalışarak.', 'g7_hamur_bul'],
+      [N, 'Arkandan, ta Moda’dan bir mesaj düşüyor: “Buldum! Balıkçıdaymış.” Bir de kedi fotoğrafı.', 'g7_hamur_goster'],
+      [N, 'Telefonuna Moda’dan bir mesaj düşüyor: “Hamur hâlâ yok.” Cevap yazamadan Sarp yanına geliyor.', 'g7_hamur_birak'],
       ['sarp', 'Babamın ofisinde toplantı var. Şubattaki iş. Bu ceketi giymem lazım. Dört kere kalmış biri olarak toplantıya giriyorum.'],
       [N, 'Ceketin naylonunu çıkarıyor. Elleri hafif titriyor. Kravatı boynunda gevşek, bağlanmamış.'],
       ['sarp', 'Kravat bağlamayı bilmiyorum. Babam hep bağlardı. Bugün kendisine sormak istemedim.']],
@@ -263,6 +280,8 @@ export const bolum7 = {
       [N, 'Not: “Şarj aleti için. Diğer her şey için de borçluyum. B.”'],
       ['ilgaz', 'Diğer her şey ne? Ben artık soru sormaktan korkuyorum.'],
       [N, 'Ilgaz sana daha yakın duruyor; kutudan beri aranızda duran ince cam yok gibi. Ya da en azından bu gece yok.', 'k5_kutu_ac'],
+      [N, 'Ilgaz kolundaki kırmızı çizgiyi görüyor. “Kedi mi?” diyor. Sen anlatırken ilk kez bu akşam gülüyor; Hamur’un balıkçıdaki hâlini iki kere anlattırıyor.', 'g7_hamur_bul'],
+      [N, 'Ilgaz telefonunu gösteriyor: balıkçıdaki Hamur’un fotoğrafı ona da gelmiş. Remzi Usta’nın torunu bütün Moda’ya yollamış, altına “Bulundu!!” yazarak.', 'g7_hamur_goster'],
       [N, 'Ilgaz salebi uzatıyor. Kendi bardağını bir kere bile içmemiş; ellerini ısıtmak için tutuyor.']],
       ipucu: 'Ilgaz korkuyor ve bunu ilk kez söylüyor.',
       choices: [
@@ -276,7 +295,20 @@ export const bolum7 = {
       ['ilgaz', 'Döner. Barış hep döner. Ama bu sefer ben kapıyı açar mıyım, bilmiyorum.', 'g9_baris'],
       [N, 'Ilgaz’ın omzu omzuna değiyor. Ekin’e vapurda söylediğin isim aklında; Ilgaz’ın bilmediği tek şey o.', 'k7_kalp_ilgaz'],
       [N, 'Rıhtımın ışıkları yanıyor. Martılar uyumaya çekiliyor.']],
-      next: 'g9c' },
+      next: 'g9h' },
+
+    // Ek sahne (iskele kararının karşılığı): Haydar Bey'in gece mesajı. Karşılığı g11'de, pansiyonun telefonunda.
+    g9h: { set: 'iskele', mood: 'gece', soru: 'Haydar Bey’e ne yapacaksın?', lines: [
+      [N, 'Rıhtımdan kalkarken telefonun titriyor. Haydar Bey yazmış; harfleri tek parmakla, tek tek basılmış.'],
+      [N, '“Koştu bana evladım. Sen mi ittin? İttiysen Allah razı olsun.”', 'k7_iskele_it'],
+      [N, '“Sekiz adım. Saydım. Yanında sen vardın. Allah razı olsun.”', 'k7_iskele_birlikte'],
+      [N, '“Bugün de gelmedi. Yarın yine iskeleye çıkacağım. Simit aldım.”', 'k7_iskele_kacir'],
+      [N, 'Mesajın altında “yazıyor” bir görünüp bir kayboluyor. İskelenin arkasında, pansiyonun ikinci katında tek bir pencere yanıyor.']],
+      ipucu: 'Haydar Bey bu gece uyumayacak. Ona bıraktığın son şey, sabaha kadar elinde kalabilir.',
+      choices: [
+        { t: 'Ara. Sesini duy.', to: 'g9c', set: 'g7_haydar_ara' },
+        { t: 'Profesör’ün fotoğrafını yolla: “Ekin’in kaktüsü. İyi geceler.”', to: 'g9c', set: 'g7_haydar_foto' },
+        { t: 'Yaz: “Uyuyun Haydar Bey. Yarın konuşuruz.”', to: 'g9c', set: 'g7_haydar_uyu' }] },
 
     g9c: { set: 'apartman', mood: 'gece', on: ['nurten'], soru: 'Nurten Abla’ya ne diyeceksin?', lines: [
       [N, 'Gece yarısına doğru yurda dönüyorsun. Nurten Abla danışmada, bulmacası önünde. Bu sefer camı sonuna kadar açık.'],
@@ -310,7 +342,10 @@ export const bolum7 = {
       [N, 'Ilgaz bir dakika içinde cevap veriyor: “Gördüm. Ben de fark ettim. Uyuma, sabah konuşalım.”', 'g10_ilgaz'],
       [N, 'Saat dördü otuz bir geçe telefonun çalıyor. Bilmediğin bir sabit hat.'],
       [N, '“Huzur Pansiyon’dan arıyorum. Haydar Bey’in yakını mısınız? Numaranız ceketinin cebinden çıktı.”'],
-      [N, '“Haydar Bey merdivende düştü. Telefonunu elinden bırakmıyordu. Ambulans geldi, götürüyorlar.”']],
+      [N, '“Haydar Bey merdivende düştü. Telefonunu elinden bırakmıyordu. Ambulans geldi, götürüyorlar.”'],
+      [N, '“Ekranında bir kaktüs fotoğrafı açıktı” diyor görevli. “Sizin yolladığınız.”', 'g7_haydar_foto'],
+      [N, '“Son konuştuğu siz olmuşsunuz” diyor görevli. “Gece yarısı, dört dakika.”', 'g7_haydar_ara'],
+      [N, '“Telefonunda yarım bir mesaj var size” diyor görevli. “Uyuyamadım evladım, yazıyor. Gönderememiş.”', 'g7_haydar_uyu']],
       gelecek: 'Bir ambulans iskelenin arkasından çıkıyor. Ekin’in haberi yok.' }
   }
 };
