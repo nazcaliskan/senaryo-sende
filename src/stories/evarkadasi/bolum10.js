@@ -27,13 +27,39 @@ import { sonlar } from './sonlar.js';
 //   bavul_topla / bavul_bekle                 buruk yol
 //   imza_at / imza_bakma                      karanlık yol
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g10soguk (masanın altında bir el); görev e10_masa (ödül: j6'da sonlara dair ipucu satırı), yan e10_yan.
+//   j0 bölündü: g10kanit (kanıt, uzun konuşma; arabulucuya zemini göster: kira sözleşmesi ya da Nevzat'ın vekâlet notu; suçlamaya dokunmaz) -> j0b.
+//   g10_zemin / g10_zemin_yok (j2'de anılır). j3 süreli karar (varsayılan kaan_secer). g10sohbet (sohbet): Nevzat Bey hastaneye dönerken yazıyor
+//   -> g10_nevzat_iyi / g10_nevzat_kotu (j6). j5 bölündü: g10ara (ara, annene görüntülü evi gezdir) -> j5b; g10_ev_tam / g10_ev_yok (j5b). j5'teki annen satırları anlatıcıya alındı.
+//   Suçlama düğümüne (j1) ve sonlara dokunulmadı.
 export const cast = {};
 
 const G = 'bahce'; // gündüz ışığı
 
 export const bolum10 = {
-  start: 'j0',
+  start: 'g10soguk',
+  onceki: [
+    ['Salı sabahının saatlerini Leyla’nın dosyasına dizdin.', 'g9_zaman_tam'],
+    ['Kaan yazılı beyan verdi. Annesi kırmızı kalemle bir virgül düzeltip imzaladı.', 'kaan_tanik'],
+    ['Kaan anlattı, sen kaydettin.', 'kaan_ses'],
+    ['Gece yarısı Tolga’nın kapısını yüzüne kapattın.', 'teklif_ret'],
+    ['Tolga’ya “düşüneceğim” dedin. Kartviziti cebinde.', 'teklif_dusun'],
+    ['Tolga’nın teklifini kaydettin.', 'teklif_kayit'],
+    ['Pazartesi, saat on. Arabuluculuk Bürosu, oda dört.']],
+  gorevler: [
+    { id: 'e10_masa', ad: 'Masanın iki ucu', alt: 'Oda dört. Karşında Tolga. Yanında bir aile, bir terzi, bir duvar komşusu.',
+      adimlar: [{ id: 'zemin', ad: 'Arabulucuya zemini göster' }, { id: 'soz', ad: 'Masada ilk sözü al' }, { id: 'nevzat', ad: 'Nevzat Bey’e cevap ver' }, { id: 'ev', ad: 'Annene evi gezdir' }], gerek: 3,
+      odul: { set: 'e10_masa', not: 'Kapının altından bir kâğıt girdi. Saniye Teyze’nin el yazısı: “Defter kapandı. Yenisi açıldı.”' } },
+    { id: 'e10_yan', ad: 'Merdiven', yan: true, alt: 'Tutanağa bir madde, merdivende bir öğle.',
+      adimlar: [{ id: 'madde', ad: 'Tutanağa bir madde ekle' }, { id: 'merdiven', ad: 'Merdivende birinin yanına otur' }],
+      odul: { not: 'Sahanlıktaki fesleğenin üçüncü çubuğuna biri yeni bir kâğıt bağladı: “Sulandı.”' } }],
   nodes: {
+    g10soguk: { set: 'resmi_daire', soguk: true, lines: [
+      [N, 'Yuvarlak bir masanın altında bir el bir dizine dokunuyor, sonra çekiliyor.'],
+      [N, 'Masanın üstünde bir dosya. Sırtında bir etiket: “Altı numara.”'],
+      [N, 'Karşıda biri gülümsüyor. Kırk iki basamak yukarıda bir balkonda sardunyalar bekliyor.']],
+      next: 'j0' },
+
     j0: { set: 'resmi_daire', mood: G, bolum: 'Bölüm 10 · Masanın İki Ucu', on: ['tolga', 'ece', 'hulya'], lines: [
       [N, '“Kiracı, kira zarfını kendisi kaybetmiş ve ev sahibini suçlamaktadır.” Tolga’nın avukatı bu cümleyi okurken kapı açılıyor. Herkes kapıya dönüyor.'],
       [N, 'Arabuluculuk Bürosu, oda 4. Buzlu camlar, oval masa, köşede su sebili. Saat on biri beşi değil, onu iki geçeyi gösteriyor, neyse ki. Masanın başında gri saçlı, sakin arabulucu Gülten Hanım.'],
@@ -51,13 +77,45 @@ export const bolum10 = {
       [N, 'Leyla’yla kartları açık oynamaya karar vermiştiniz. Dosya önünde, sırayla dizili.', 'strateji_hepsi'],
       [N, 'Leyla’yla bir uzlaşma metni hazırlamıştınız: TÜFE, zarfın iadesi, vekâletin bitişi. Kâğıt dosyanın en üstünde.', 'strateji_uzlas'],
       [N, 'Önce Tolga’yı konuşturmaya karar vermiştiniz. Avukatı ilk cümleyi okudu bile. Tuzak kuruldu.', 'strateji_tuzak'],
-      [N, 'Gülten Hanım tarafları tanıtıyor: kiracılar, kefil, malik, malikin vekili. Tolga “vekil” kelimesinde gülümsüyor. Henüz.'],
+      [N, 'Gülten Hanım tarafları tanıtıyor: kiracılar, kefil, malik, malikin vekili. Tolga “vekil” kelimesinde gülümsüyor. Henüz.']],
+      next: 'g10kanit' },
+
+    j0b: { set: 'resmi_daire', mood: G, on: ['tolga', 'ece', 'hulya'], lines: [
       [N, 'Ece masanın altında elini bir saniye dizine koyup çekiyor. Hülya Hanım gözlüğünü takıyor. Saat onu üç geçiyor. Söz sende.']],
       ipucu: 'Delilleri sırayla koymak bir hikâye anlatır. Bir soru sormak karşı tarafı konuşturur. Uzlaşmayla başlamak masayı yönetir ama elindekini erken gösterir.',
       choices: [
-        { t: '“Delilleri sırayla koyacağım. Duvar_1’den başlayarak.”', to: 'j1', set: 'sirala' },
-        { t: 'Tolga’ya dön: “Salı sabahı on biri beş geçe neredeydiniz?”', to: 'j1', set: 'soru' },
-        { t: '“Önce bir uzlaşma teklifimiz var. Sonra delillerimiz.”', to: 'j1', set: 'uzlas_oku', guven: { nevzat: +1 } }] },
+        { t: '“Delilleri sırayla koyacağım. Duvar_1’den başlayarak.”', to: 'j1', set: 'sirala', adim: 'e10_masa.soz' },
+        { t: 'Tolga’ya dön: “Salı sabahı on biri beş geçe neredeydiniz?”', to: 'j1', set: 'soru', adim: 'e10_masa.soz' },
+        { t: '“Önce bir uzlaşma teklifimiz var. Sonra delillerimiz.”', to: 'j1', set: 'uzlas_oku', guven: { nevzat: +1 }, adim: 'e10_masa.soz' }] },
+
+    // Mini oyun (kanıt): arabulucuya önce zemini göster. Bölümün uzun konuşması. Suçlamaya dokunmaz.
+    g10kanit: { set: 'resmi_daire', mood: G, on: ['tolga', 'ece', 'hulya'], lines: [
+      [N, 'Gülten Hanım gözlüğünü indiriyor. “Önce zemin” diyor. “Bu ev kimin, kira ne, kim imzaladı?”'],
+      ['tolga', 'Ev amcamın. Vekâleti bende. Kirayı ben toplarım.'],
+      ['hulya', 'Topluyorsunuz. Toplamak başka, almak başka.'],
+      ['tolga', 'Hanımefendi, siz kefilsiniz. Taraf değilsiniz.'],
+      ['ece', 'Annem taraf. Benim annem her zaman taraf.'],
+      [N, 'Tolga’nın avukatı bir şey yazıyor, siliyor. Kalemin ucu kırılıyor.'],
+      ['hulya', 'Kızım, sus. Ben konuşuyorum.'],
+      ['ece', 'Sen de sus anne. Söz onda.'],
+      [N, 'İki kadın aynı anda sana dönüyor. Gülten Hanım bekliyor: “Zemini gösterin.”']],
+      ipucu: 'Arabulucu bu adımda suçluyu değil, evin kime ait olduğunu ve kiranın ne olduğunu soruyor. Nevzat Bey cuma günü bir not yazmıştı.',
+      oyun: { tur: 'kanit', soru: 'Gülten Hanım’a zemini göster.', esyalar: [
+        { id: 'sozlesme', ad: 'Kira sözleşmesi', t: 'On sekiz bin, ikiye bölünmüş. Malik imzası: Nevzat Ersoy.', sonuc: 'dogru', tepki: 'Gülten Hanım sözleşmeyi masaya düz koyuyor. “Malik Nevzat Bey. Kira on sekiz bin. Zemin bu.”' },
+        { id: 'not', ad: 'Nevzat Bey’in notu', t: 'Vekâletnamenin altına mavi tükenmezle: “Bu vekâleti geri alıyorum. Benim evim, benim kiracılarım.”', sonuc: 'dogru', tepki: 'Gülten Hanım notu iki kez okuyor. Tolga’nın avukatı yeni bir kalem arıyor.' },
+        { id: 'kavanoz', delil: 'kavanoz', sonuc: 'yanlis', tepki: 'Gülten Hanım kaşını kaldırıyor. “Reçel bu masanın konusu değil. Henüz.”' },
+        { id: 'pasa', ad: 'Paşa’nın fotoğrafı', t: 'Turuncu kedi, Kaan’ın kucağında.', sonuc: 'komik', tepki: 'Gülten Hanım fotoğrafa bakıp gülümsüyor. “Benim de var. Tekir. Tutanağa yazmayalım.”' }] },
+      choices: [
+        { t: 'Zemin masada.', to: 'g10kanit_iyi', sonuc: 'dogru', set: 'g10_zemin', adim: 'e10_masa.zemin' },
+        { t: 'Zemin karıştı.', to: 'g10kanit_kotu', set: 'g10_zemin_yok' }] },
+
+    g10kanit_iyi: { set: 'resmi_daire', mood: G, on: ['tolga'], lines: [
+      [N, 'Tolga sandalyesinde bir milim geri kayıyor. Makosenleri masanın altında görünmüyor.']],
+      next: 'j0b' },
+
+    g10kanit_kotu: { set: 'resmi_daire', mood: G, on: ['tolga'], lines: [
+      [N, 'Tolga gülümsüyor. Avukatı yeni kalemiyle bir şey yazıyor. Gülten Hanım bekliyor.']],
+      next: 'j0b' },
 
     j1: { set: 'resmi_daire', mood: G, on: ['tolga', 'ece', 'hulya', 'saniye?saniye_tanik', 'umut', 'kaan?delil_tanik'], lines: [
       [N, 'Telefonu masanın ortasına koyup Duvar_1’i açıyorsun: “Perdeler eski, atarız. Salı ve perşembe ev boş.” Tolga’nın avukatı Tolga’ya bakıyor. Tolga pencereye.', 'sirala'],
@@ -108,12 +166,14 @@ export const bolum10 = {
       [N, 'Gülten Hanım tutanağı hazırlıyor: kira yasal sınırda, on dokuz bin iki yüz. İhtarname geri alınıyor, ilan kaldırılıyor, vekâlet bitiyor. Zarf eksiğiyle birlikte bir hafta içinde iade edilecek.'],
       [N, 'Ece zarfı açmıyor. Parmağını kendi unlu izinin üstüne koyuyor. Yüzünde bir şey, hamur gibi yumuşuyor.'],
       [N, 'Leyla masanın altından bir kâğıt uzatıyor: “İyi iş.” Altında bir kedi çizimi. Leyla çizemiyor. Kedi düpedüz patates. Ege görse gururlanır.'],
+      [N, 'Gülten Hanım sabah masaya düz koyduğu kâğıda dokunuyor. “Malik belli, kira belli” diyor. “Gerisi kolay yazılır.”', 'g10_zemin'],
+      [N, 'Gülten Hanım dosyayı baştan karıştırıyor, malikin imzasını arıyor. Buluyor. “Neyse” diyor.', 'g10_zemin_yok'],
       [N, 'Gülten Hanım: “Tutanağa bir madde daha girebilir. Bir tane.” Leyla da Nevzat Bey de sana bakıyor.']],
       ipucu: 'Bir özür bir aileyi onarabilir; bir anahtar bir yaşlı adamın elini doldurur. Bir sardunya maddesi ise bu masaya gelmiş en tuhaf, belki en doğru cümle olur.',
       choices: [
-        { t: '“Tolga Bey amcasından özür dilesin. Burada. Tutanağa geçsin.”', to: 'j3', set: 'ozur', guven: { nevzat: +1 } },
-        { t: '“Altı numaranın bütün yedek anahtarları Nevzat Bey’de kalsın. Başka kimsede değil.”', to: 'j3', set: 'anahtar_nevzat', guven: { nevzat: +1 } },
-        { t: '“Balkondaki sardunyalar hiçbir kiracı döneminde kaldırılamaz.”', to: 'j3', set: 'sardunya_madde', guven: { nevzat: +1, umut: +1 }, toast: 'Gülten Hanım gülümsedi. Yazdı.' }] },
+        { t: '“Tolga Bey amcasından özür dilesin. Burada. Tutanağa geçsin.”', to: 'j3', set: 'ozur', guven: { nevzat: +1 }, adim: 'e10_yan.madde' },
+        { t: '“Altı numaranın bütün yedek anahtarları Nevzat Bey’de kalsın. Başka kimsede değil.”', to: 'j3', set: 'anahtar_nevzat', guven: { nevzat: +1 }, adim: 'e10_yan.madde' },
+        { t: '“Balkondaki sardunyalar hiçbir kiracı döneminde kaldırılamaz.”', to: 'j3', set: 'sardunya_madde', guven: { nevzat: +1, umut: +1 }, toast: 'Gülten Hanım gülümsedi. Yazdı.', adim: 'e10_yan.madde' }] },
 
     j3: { set: 'apartman', mood: G, on: ['ece', 'kaan', 'hulya', 'saniye'], lines: [
       [N, 'Tolga bir an kıpırdamıyor. Sonra amcasına dönüyor, sesi çocukken camı kırdığı günkü gibi küçük: “Amca. Özür dilerim.” Nevzat Bey yeğeninin kolunu bir kez sıkıyor. Gülten Hanım yazıyor.', 'ozur'],
@@ -136,11 +196,12 @@ export const bolum10 = {
       [N, 'Hülya Hanım mavi defterini çıkarıp otuz yıldır boş kalan bir sayfayı açıyor. Bir şey yazıyor. Kimse göremiyor. Kapatıyor.'],
       [N, 'Kaan otuz dokuzuncu basamağa, sonra sana, ablasına, annesine bakıyor. Bir ay, bir çatı, bir vapur, bir kavanoz, bir masa.'],
       ['kaan', 'Burada bir okul var. Müzik lisesi. Umut abi baktı. Sınavı mart’ta. Ablamın yanında kalabilirim. Ya da annemle dönerim. Bursa’da da gitar var. Ama Bursa’da kırk iki basamak yok.']],
+      sure: 10,
       ipucu: 'Kaan’a kalmasını söylemek ona bir ev verir. Dönmesini söylemek ona bir aile. Seçimi ona bırakmak ise bir aylık hikâyenin en doğru sonu olabilir.',
       choices: [
         { t: '“Kal. Ablanın yanında. Sınava çalış. Biz buradayız.”', to: 'j4', set: 'kaan_kal', guven: { kaan: +1, ece: +1 } },
         { t: '“Annenle dön. Babanla konuş. Kapı açık. Her zaman.”', to: 'j4', set: 'kaan_don', guven: { kaan: +1 } },
-        { t: '“Sen seç. Bu sefer kimse senin yerine seçmeyecek.”', to: 'j4', set: 'kaan_secer', guven: { kaan: +1 } }] },
+        { t: '“Sen seç. Bu sefer kimse senin yerine seçmeyecek.”', to: 'j4', set: 'kaan_secer', guven: { kaan: +1 }, varsayilan: true }] },
 
     j4: { set: 'apartman', mood: G, on: ['kaan', 'umut', 'ege', 'saniye'], lines: [
       [N, 'Kaan başını sallıyor. Hülya Hanım gözlerini kapatıp açıyor: “Bir yıl. Her ay gelirim, börekle.” Kaan sarılıyor. Hülya Hanım sırtına iki kez vuruyor. Annenden öğrenmiş.', 'kaan_kal'],
@@ -160,9 +221,9 @@ export const bolum10 = {
       [N, 'Umut bir yanında, Ege öbür yanında, Saniye Teyze bir basamak yukarıda. Bir pazartesi öğlesi, bir merdivende. Kimin yanında kalacaksın?']],
       ipucu: 'Bir merdivende kimin yanına oturduğun, akşamın nerede biteceğini belirleyebilir. Ya da yalnızca bir apartmanın en yaşlısına yardım edersin.',
       choices: [
-        { t: 'Umut’un yanına otur. Çayını onunla iç.', to: 'j5', set: 'umut_cay2', guven: { umut: +1 } },
-        { t: 'Ege’ye: “İkide en ön sırada olacağım.”', to: 'j5', set: 'ege_kahve', guven: { ege: +1 } },
-        { t: 'Saniye Teyze’nin koluna gir, merdivenden inmesine yardım et.', to: 'j5', set: 'saniye_yardim', toast: 'Saniye Teyze kalemini topuzundan çıkardı. Bir şey yazdı.' }] },
+        { t: 'Umut’un yanına otur. Çayını onunla iç.', to: 'g10sohbet', set: 'umut_cay2', guven: { umut: +1 }, adim: 'e10_yan.merdiven' },
+        { t: 'Ege’ye: “İkide en ön sırada olacağım.”', to: 'g10sohbet', set: 'ege_kahve', guven: { ege: +1 }, adim: 'e10_yan.merdiven' },
+        { t: 'Saniye Teyze’nin koluna gir, merdivenden inmesine yardım et.', to: 'g10sohbet', set: 'saniye_yardim', toast: 'Saniye Teyze kalemini topuzundan çıkardı. Bir şey yazdı.', adim: 'e10_yan.merdiven' }] },
 
     j5: { set: 'ev', mood: 'gece', on: ['ece', 'kaan'], lines: [
       [N, 'Umut’un yanına, dar basamağa oturuyorsun, omuzlar değiyor. Umut bardağı iki eliyle tutuyor: “Bugün hiçbir şey kesmedim. Ne öksürük ne boşluk. Her şey olduğu gibi kaldı.”', 'umut_cay2'],
@@ -171,20 +232,72 @@ export const bolum10 = {
       [N, 'Akşam evde Ece işte değil. Kaan salonda sardunyaların gece sesini kaydediyor. Hülya Hanım mutfakta yine helva yapıyor. Yalnız yapılmaz.'],
       [N, 'Ece buzdolabından annenin “Bunu ev arkadaşınla ye” kavanozunu çıkarıyor. Kavanoza kaşık sokmuyor, tabağa koyuyor. İkinizin arasına bırakıyor.'],
       [N, 'Telefon çalıyor. Annen. Görüntülü. Annen görüntülüyü sevmez, ekranda hep sadece alnı görünür. Bu sefer bütün yüzü. Arkasında mavi bir duvar. Senin odan.'],
-      ['anne', 'Saniye Hanım aradı. Her şeyi anlattı. Bir terzi bir öğretmenden iyi anlatır, bilirsin. Arabulucu, zarf, sardunya maddesi. Ben dedim ki benim çocuğum. Ben dedim ki ben biliyordum.'],
+      [N, 'Annen ekrandan: “Saniye Hanım aradı. Her şeyi anlattı. Bir terzi bir öğretmenden iyi anlatır, bilirsin. Arabulucu, zarf, sardunya maddesi. Ben dedim ki benim çocuğum. Ben dedim ki ben biliyordum.”'],
       [N, 'Annen paranı sormuyor. “Kalsın. O para ev arkadaşının mutfağına. Büyük bir tencere al, herkes sığsın.”', 'anne_para_al'],
       [N, 'Annen parasını geri almıştı, “Siz çözün” demişti. Çözdünüz. Kaşını kaldırıyor. Annede gurur budur.', 'anne_para_ret'],
       [N, 'Annen: “Borcun duruyor. Ama faizini değiştirdim. Her ay bir fotoğraf. Mutfağın, masanın, kimin oturduğunun.”', 'anne_borc'],
       [N, 'Annen ekrana yaklaşıyor: “Ece kız nerede?” Çeviriyorsun, Ece unlu elini sallıyor. Annen: “Hırkayı giymiş. Tam olmuş.” Gözleri doluyor.'],
       [N, 'Bir de Burak’ın teklifi var. Cevap için son gün bugün. Annen bir şey sormuyor ama bekliyor.', 'izmir_online'],
-      ['anne', 'Dön demiyorum. Kal da demiyorum. Bir şey diyeceğim, sen karar ver. Ben senin odanı maviye boyadım. Boya kurudu. Oda bekliyor. Ama oda beklemeyi bilir. Bir oda için kimse bir hayatı bekletmez.'],
-      [N, 'Ekranda annen ve mavi duvar. Senin arkanda sardunyalar, Kaan’ın kırmızı kayıt ışığı, helva kokusu. İki oda, bir ekranda yan yana. Hangisi?'],
+      [N, 'Annen ekrandan: “Dön demiyorum. Kal da demiyorum. Bir şey diyeceğim, sen karar ver. Ben senin odanı maviye boyadım. Boya kurudu. Oda bekliyor. Ama oda beklemeyi bilir. Bir oda için kimse bir hayatı bekletmez.”'],
+      [N, 'Ekranda annen ve mavi duvar. Senin arkanda sardunyalar, Kaan’ın kırmızı kayıt ışığı, helva kokusu. İki oda, bir ekranda yan yana. Hangisi?']],
+      next: 'g10ara' },
+
+    j5b: { set: 'ev', mood: 'gece', on: ['ece', 'kaan'], lines: [
+      [N, 'Annen ekranda balkonu, perdeyi, sardunyaları gördü. Bir şey demiyor. Gözlüğünü çıkarıp siliyor.', 'g10_ev_tam'],
+      [N, 'Annen evin yarısını gördü, yarısını görmedi. Ekranın kenarından bakmaya çalışıyor, telefonu kendisi eğiyor.', 'g10_ev_yok'],
       [N, 'Annen bekliyor. Ekranın öbür ucunda bir oda, bu ucunda bir hayat.']],
       ipucu: 'Bir teklifi kabul etmek bir kapıyı açar ve bir başkasını kapatır. Reddetmek kalmayı seçmektir. Annene “Gel” demek ise iki odayı bir masada birleştirmek.',
       choices: [
         { t: '“Anne, Burak’a evet diyeceğim. Mart’ta geliyorum.”', to: 'j6', if: 'izmir_online', set: 'izmir_kabul' },
         { t: '“Anne, ben burada kalıyorum. Burak’a teşekkür ederim de.”', to: 'j6', set: 'izmir_ret' },
         { t: '“Anne, gel. Bir hafta. Babamı da getir. Odamı göstereyim sana.”', to: 'j6', set: 'anne_gel' }] },
+
+    // Mini oyun (sohbet): Nevzat Bey hastaneye dönerken yazıyor.
+    g10sohbet: { set: 'apartman', lines: [
+      [N, 'Merdivenin dibinde telefonun titriyor. Nevzat Bey, Şule’nin arabasından. Harfler büyük küçük karışık.']],
+      ipucu: 'Nevzat Bey bir ev sahibi olarak değil, sardunyaları olan bir adam olarak yazıyor. Onun balkonunu sor.',
+      oyun: { tur: 'sohbet', kim: 'nevzat', soru: 'Nevzat Bey yazıyor.', akis: [
+        ['nevzat', 'evladim'],
+        ['nevzat', 'sule arabayi hizli suruyor. ben yavas yaziyorum'],
+        ['nevzat', 'sardunyalar tutanakta. melahat duysa gulerdi', 'sardunya_madde'],
+        ['nevzat', 'yegenim ozur diledi. kucukken de boyle dilerdi. cam kirardi, ozur dilerdi', 'ozur'],
+        { secenek: [
+          { t: 'Sardunyalara ben bakarım Nevzat Bey. Her sabah.', y: 1, cevap: [['nevzat', 'sabah degil. aksam. melahat aksam sulardi']] },
+          { t: 'Dinlenin artık.', y: 0, cevap: [['nevzat', 'dinlenirim. seksen yildir dinleniyorum']] },
+          { t: 'Bitti Nevzat Bey, rahat olun.', y: -1, cevap: [['nevzat', 'ev bitmez evladim. ev devam eder']] }] },
+        ['nevzat', 'anahtar bende simdi. kirmizi ip yine dolu'],
+        { secenek: [
+          { t: 'Taburcu olunca helva yaparız. Hepimiz.', y: 1, cevap: [['nevzat', 'irmik. tereyagli. melahatin tarifi']] },
+          { t: 'İyi geceler.', y: 0, cevap: [['nevzat', 'iyi geceler. kapiyi iki tur kilitleyin']] }] }],
+      sonucMetni: { iyi: 'Nevzat Bey bir sardunya fotoğrafı atıyor. Çok eski. Melahat Hanım da kadrajda.', orta: 'Nevzat Bey “tamam” yazıyor. Büyük harfle başlamış.', kotu: 'Nevzat Bey yazmayı bırakıyor. Şule’nin arabası köşeyi dönüyor.' } },
+      choices: [
+        { t: 'Nevzat Bey’e cevap verdin.', to: 'g10sohbet_iyi', sonuc: 'iyi', set: 'g10_nevzat_iyi', adim: 'e10_masa.nevzat' },
+        { t: 'Nevzat Bey’le yarım kaldı.', to: 'g10sohbet_kotu', set: 'g10_nevzat_kotu' }] },
+
+    g10sohbet_iyi: { set: 'apartman', lines: [
+      [N, 'Telefonu cebine koyuyorsun. Merdivenin üstünden Saniye Teyze sesleniyor: “Kimdi? Nevzat Bey mi? Selam söyle.”']],
+      next: 'j5' },
+
+    g10sohbet_kotu: { set: 'apartman', lines: [
+      [N, 'Telefonu cebine koyuyorsun. Merdivende kırk iki basamak, bu sefer yalnız çıkıyorsun.']],
+      next: 'j5' },
+
+    // Mini oyun (ara): annene görüntülü evi gezdir.
+    g10ara: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Annen ekranda: “Evi göster. Bir buçuk aydır anlatıyorsun, görmedim. Çevir telefonu.”'],
+      [N, 'Telefonu çeviriyorsun. Annen her şeyi görmek istiyor ama ekran küçük, salon büyük.']],
+      ipucu: 'Annen sardunyaları sordu, Melahat Hanım’ın perdesini sordu. Akşam güneşinin yerini de sorar.',
+      oyun: { tur: 'ara', soru: 'Annene evin üç köşesini göster.', gerek: 3, hak: 3,
+        noktalar: [
+          { yer: 'saksi', ad: 'Balkondaki saksı', t: 'Sardunyalar. Annen “bunlar tutanakta mı” diye soruyor. “Tutanakta” diyorsun. Annen gülüyor.' },
+          { yer: 'perde', ad: 'Tül perde', t: 'Melahat Hanım’ın perdesi. Annen ekrana yaklaşıyor. “El işi” diyor. “Bunu bir kadın oturup işlemiş.”' },
+          { yer: 'gunes', ad: 'Güneşli parke', t: 'Gündüz güneşin vurduğu yer. Annen “sabah kahvaltını orada yap” diyor. “Güneş bedava.”' },
+          { yer: 'balkon_kapi', ad: 'Balkon kapısı', bos: true, t: 'Balkon kapısının kolu gevşek. Annen “onu bir tornavidayla sıkarsın” diyor. Tornavidan yok.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda bir kedi tüyü. Turuncu. Annen “kedi mi var” diye bağırıyor. “Misafir” diyorsun.' }],
+        sonucMetni: { tamam: 'Sardunya, perde, güneş. Annen ekranda başını sallıyor. “Ev olmuş” diyor.', eksik: 'Annen “bir şey göremedim” diyor. “Işığı aç.” Işık açık.' } },
+      choices: [
+        { t: 'Annen evi gördü.', to: 'j5b', sonuc: 'tamam', set: 'g10_ev_tam', adim: 'e10_masa.ev' },
+        { t: 'Annen evin yarısını gördü.', to: 'j5b', set: 'g10_ev_yok' }] },
 
     j6: { set: 'ev', mood: 'gece', on: [], lines: [
       [N, 'Annen bir an susuyor: “Mart. Peki. Mart.” Ekranın dışına, babana: “Mart’ta geliyor.” Uzaktan babanın sesi: “Duydum.” Annenin gözleri dolu ama gülümsüyor.', 'izmir_kabul'],
@@ -202,6 +315,9 @@ export const bolum10 = {
       [N, 'Kapının altından Saniye Teyze’nin kâğıdı kayıyor: “Yarın sabah onda apartman toplantısı. Gündem: merdiven ışığı, otuz dokuzuncu basamak, kapı, yönetici seçimi. Herkes gelsin. Sen özellikle.”'],
       [N, 'Buzdolabında yıldızların ve numaraların arasında Burak’ın teklif mektubunun çıktısı. Annen göndermiş, Hülya Hanım yazdırmış, Ece yapıştırmış: mart, İzmir, koltuk on yedi.', 'izmir_kabul'],
       [N, 'Buzdolabı kapağı: Nevzat Bey’in listesi, Ece’nin kuralları, iki yıldız, kimsenin sökmediği ilaç saatleri, gülen kavanoz, annelerin numaraları ve “Saksılar burada kalacak.”'],
+      [N, 'Telefonda Nevzat Bey’in son mesajı: “Sardunyalara su verin. Ben bakamıyorum. Siz bakın.” Bir fotoğraf, bulanık: hastane penceresi.', 'g10_nevzat_iyi'],
+      [N, 'Nevzat Bey’in mesajı okunmamış bekliyor: “evladim”. Açmıyorsun. Balkondaki sardunyalar karanlıkta da kırmızı.', 'g10_nevzat_kotu'],
+      [N, 'Kapının altında Saniye Teyze’nin kâğıdı: “Defter kapandı. Yenisi açıldı.” Hangi kapıyı çalarsan çal, bu bina sana açık. Ama bazı kapılar yalnızca gerçekten yakın olduğun birine açılır.', 'e10_masa'],
       [N, 'Bir buçuk ay önce kırk iki basamak çıkmıştın, bir kavanoz yuvarlanmıştı. Şimdi aynı balkondasın. Bir karış ötede bir çay, Moda’da yanık bir kafe ışığı, kapının altında bir davet. Gece seni nereye götürecek?']],
       ipucu: 'Son gecenin nerede geçtiği, bu evin hikâyesinin nasıl anlatılacağını belirler. Bir karışlık boşluk, bir kafe ışığı, bir merdiven toplantısı ya da bir koltuk numarası.',
       choices: [

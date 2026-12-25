@@ -241,3 +241,24 @@ Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayra
   f4’ün kararlarından sonra g6umut: oyuncu anneye “biri var mı” cevabını verirken Umut vapurdan yazar (Kaan martılara nota veriyor) → g6_umut_sicak / g6_umut_soguk (f6b’de Umut kapıda).
   f6 bölündü: kapı açılınca g6ara (saksı yine sola çekilmiş, halıda nane sakızı kâğıdı; balkon kapısı içeriden kilitli: giren anahtarla girmiş) -> f6b.
   g6_iz_sen / g6_iz_anne (annen kâğıdı senden önce bulur, saklar); f9’da “Kaan sakız çiğnemez, ritim tutar”. f5’te Saniye Teyze ayakkabı fotoğrafını anar.
+
+## Görevler ve mini oyunlar (7-10. bölüm eki)
+Kanonu değiştirmez; yeni delil yok, suçlu daha açık hâle getirilmedi, suçlama düğümüne (j1) ve sonlara dokunulmadı. Oyun sonuçları kısa bir ara düğüme
+ve bir bayrağa gider; bayrak aynı bölümde bir satırda anılır. Görev ödüllerinde güven yok.
+- 7: soğuk açılış (ilan). Görev `e7_ilan` (foto / nevzat / sabah / kaan, 3 yeter). Yan `e7_yan` (plan / gece). g1 bölündü (g1b). g7ara: ilanla salon
+  (saksılar yerinde, sabah güneşi, Melahat’in perdesi) → g7_foto_tam / _eksik (g2). g7sohbet: Fincan’dan çıkmadan Nevzat Bey ilk kez mesaj yazıyor (“süper ev sahibi ne demek”)
+  → g7_nevzat_yakin / _uzak (g7). g3 bölündü (g3b); g3b’de g6_umut_sicak (Umut’un martı sayımı). g7sira: tanıklardan Kaan’ın gecesi ve sabahı (gece üç çatı → sabah yedi vapur
+  → simit borcu → Karaköy) → g7_sabah_tam / _yok (g4). g4’te g4_kirk_iki (çatlak telefondaki şarkı canlı). g6 süreli (varsayılan denize_bak).
+  g7’deki Hülya sesli mesajı anlatıcıya alındı. g7gece: gece yarısı Ece ile Kaan son kavanozun başında (uzun konuşma).
+- 8: soğuk açılış (folyolu tepsi). Görev `e8_onluk` (ece / hulya / ekmek / saniye). Yan `e8_yan` (merdiven / cati). h1 süreli (varsayılan aile_alan); h2’de Kaan sahnede.
+  h4 bölündü: g8kanit, Hülya Hanım’a kızının bir buçuk ayı (Kaan’ın borç listesi, yıkanmış kavanoz ya da Ece’nin ekmeği doğru; ödünç önlük yanlış) → g8_hulya_gordu / _gormedi (h5).
+  h5 bölündü: g8sira, Cemal Abi’nin gece ekmeği (un ve tuz → su → yoğur → beklet → çizik → taş ısınınca) → g8_ekmek_tam / _yok (h5b).
+  g8sohbet: merdivenden sonra Saniye Teyze (defter yastığın altında, kırk yıldır) → g8_saniye_yakin / _uzak (h9).
+- 9: soğuk açılış (zincirli kapı). Görev `e9_dosya` (anne / nevzat / zaman / kaan). Yan `e9_yan` (kalp / ece). g9sohbet: annen sabah kararına (izmir_*) cevap veriyor → g9_anne_yakin / _kirgin (i9).
+  i3 bölündü: g9sira (uzun konuşma), Leyla’nın dosyası için salı sabahının saatleri yalnızca görülmüş delillerden (sen ve annen on birde çıktınız, Ece odasında uyuyordu;
+  defterin iki saati; fotoğraf; akşam zarf yok) → g9_zaman_tam / _yok (i4). i5 bölündü: g9ara, Fincan’da Ege’nin on iki latte kalbi denemesi ve “Cesaret” notu → g9_kalp_gordu / _yok (i5b).
+  i8 süreli (varsayılan teklif_ret).
+- 10: soğuk açılış (masanın altında bir el). Görev `e10_masa` (zemin / soz / nevzat / ev; ödül: j6’da Saniye Teyze’nin kâğıdıyla sonlara dair ipucu). Yan `e10_yan` (madde / merdiven).
+  j0 bölündü: g10kanit (uzun konuşma), Gülten Hanım’a zemin: kira sözleşmesi ya da Nevzat’ın vekâlet notu → g10_zemin / _yok (j2). j3 süreli (varsayılan kaan_secer).
+  g10sohbet: Nevzat Bey Şule’nin arabasından (“Melahat akşam sulardı”) → g10_nevzat_iyi / _kotu (j6). j5 bölündü: g10ara, annene görüntülü evi gezdir (sardunya, perde, güneş) → g10_ev_tam / _yok (j5b).
+  j5’teki annen satırları anlatıcıya alındı.
