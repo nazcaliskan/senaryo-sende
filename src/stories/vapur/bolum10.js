@@ -224,6 +224,7 @@ export const bolum10 = {
           buyuk: 'Son seferde bir ad söyleyemedin.' }] },
 
     k6: { set: 'vapur', mood: 'gergin', on: ['komiser', 'nazli', 'ece', 'sevim', 'bora', 'kemal'], soru: 'Cemal Ulubay’ı kim öldürdü?', adim: 'v10_son.suclama', lines: [
+      [N, 'Saat biri geçiyor. Vapur Kadıköy’e yanaşmadı; Komiser’in isteğiyle kaptan makineleri yavaşa almış, Moda açıklarında daire çiziyor.'],
       [N, 'Salondaki herkes sana dönüyor. Komiser kasketini çıkarıp masaya koyuyor; bu gece ilk kez.'],
       ['komiser', 'Söyleyin. Bir ad. Sonra kanıtlayın ya da susun.'],
       [N, 'Ece cam kenarında nefesini tutuyor. Sevim eldivenini çıkarmış. Bora başını ellerinden kaldırmış. Kemal Usta’nın üç parmağı tepsinin kenarında.'],
@@ -264,7 +265,8 @@ export const bolum10 = {
       [N, 'Yusuf Reis’e bakıyorsun. Yaşlı tayfa başını sallıyor.', 'k9_soyleme'],
       ['yusuf', 'Kızım. Baban köşkte elimi tuttu. “Söyle ona” dedi. “Son vapur kimseyi beklemez; ben bekledim. Söyle, bitmedi, durdu.”', 'k9_soyleme'],
       [N, 'Nazlı’nın yüzü ilk kez bütünüyle kırılıyor. Kalemi elinden kayıp yere düşüyor ve kimse almıyor.', 'k9_soyleme'],
-      [N, 'Nazlı uzun bir süre sobanın camına bakıyor. Sonra dosyasını kapatıp dizinden indiriyor.']],
+      [N, 'Nazlı uzun bir süre sobanın camına bakıyor. Sonra dosyasını kapatıp dizinden indiriyor.'],
+      [N, 'Lombozların dışı griye dönmeye başlamış. Saat beşe geliyor; saatlerdir Moda açıklarında dönen vapurun çayları çoktan soğudu. Komiser kaptana haber yolluyor: “Kadıköy.”']],
       next: 'n4' },
 
     n4: { set: 'vapur', mood: 'gergin', on: ['nazli', 'komiser'], lines: [
