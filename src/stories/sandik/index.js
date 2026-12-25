@@ -31,7 +31,7 @@ export default { id: 'sandik', ad: 'Sandıktan Babam Çıktı', kategori: 'gunde
     baba: { ad: 'Baban', tur: 'guven' }, anne: { ad: 'Annen', tur: 'guven' }, oy: { ad: 'Oylar', tur: 'guven' }
   },
   deliller: {
-    zarf: { ad: 'Tapu Müdürlüğü zarfı', t: 'Babanın yirmi yıl önce dağıttığı mektupları hatırladığı defteri: 2019’dan beri Muhtar Cevdet’e her ay aynı inşaat şirketinden, “Kuzguncuk Yapı”dan zarf gelmiş. Bir postacı her zarfı hatırlar.' },
+    zarf: { ad: 'Tapu Müdürlüğü zarfı', t: 'Cevdet’in üç yıl önce babana postalasın diye verdiği zarf. Baban postalamamış, saklamış. İçinde muhtarlığın bostanı müteahhide kiralamayı onayladığı yazı var.' },
     hayalet: { ad: 'Hayalet seçmenler', t: 'Seçmen listesinde bakkalın adresine kayıtlı kırk bir kişi. Bakkalın üstünde tek bir oda var. Kırk bir kişi tek odada oturmuyor.' },
     plan: { ad: 'Rezidans planı', t: 'Murat Bey’in ofisinden çıkan imar taslağı: Kuzguncuk Bostanı’nın yerine “Kuzguncuk Rezidans · 48 daire · otopark.” Onay kutusunda muhtarlık kaşesi için boş bir yer.' },
     ses: { ad: 'Murat’ın sesli mesajı', t: 'Murat Bey’in Cevdet’e sesli mesajı: “Seçimden sonra bostan bizim. Postacıyı kafaya takma, emekli adam, iki afiş asar, yorulur.”' },
