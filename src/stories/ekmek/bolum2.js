@@ -200,11 +200,11 @@ export const bolum2 = {
       ipucu: 'Video alçaktan, soldan çekilmiş. Doruk yatay çeker.',
       oyun: { tur: 'ara', soru: 'Videonun çekildiği yeri bul.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'fener', ad: 'Sol fener', t: 'Fenerin dibinden bakınca kadraj tamamen tutuyor: banklar, Doruk’un sırtı, senin yüzün. Video buradan çekilmiş.' },
-          { yer: 'mavi_kova', ad: 'Mavi kova', t: 'Kovanın kulpuna dolanmış, ucu kopmuş beyaz bir kablo. Kablolu bir kulaklığın ucu.' },
-          { yer: 'gise', ad: 'Gişe', bos: true, t: 'Gişedeki görevli seni tanıyor. “Ekmek yok bugün mü?” diye soruyor.' },
-          { yer: 'can', ad: 'Can simidi', bos: true, t: 'Can simidinin üstüne biri “Ucu için” yazmış.' },
-          { yer: 'paspas', ad: 'Paspas', bos: true, t: 'Islak bir paspas. Bir martı üstünde uyuyor.' }] },
+          { yer: 'fener', ad: 'Yelken direği', t: 'Direğin dibinden bakınca kadraj tamamen tutuyor: banklar, Doruk’un sırtı, senin yüzün. Video buradan çekilmiş.' },
+          { yer: 'mavi_kova', ad: 'Teknelerin arkası', t: 'Teknelerin arkasında bir halata dolanmış, ucu kopmuş beyaz bir kablo. Kablolu bir kulaklığın ucu.' },
+          { yer: 'gise', ad: 'Kıyıdaki bina', bos: true, t: 'Binanın kapısındaki görevli seni tanıyor. “Ekmek yok bugün mü?” diye soruyor.' },
+          { yer: 'can', ad: 'Beyaz tekne', bos: true, t: 'Beyaz teknenin yan tarafına biri tükenmezle “Ucu için” yazmış.' },
+          { yer: 'paspas', ad: 'Deniz', bos: true, t: 'Suyun üstünde bir martı uyuyor, dalgayla inip kalkıyor.' }] },
       choices: [
         { t: 'Açıyı buldun.', to: 'b7', sonuc: 'tamam', set: 'g2_aci_buldu', adim: 'e2_dalga.aci' },
         { t: 'Açıyı bulamadın.', to: 'b7', set: 'g2_aci_yok' }] },

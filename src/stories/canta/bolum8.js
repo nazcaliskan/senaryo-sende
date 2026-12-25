@@ -202,7 +202,7 @@ export const bolum8 = {
         { t: '“Sen bilirsin Tayfun. Kendi kararın.”', to: 'h4b', set: 'c8_tayfun_kendi' }] },
 
     h4b: { set: 'gazino', on: ['kuzey'], lines: [
-      [N, 'Altın Saray’ın içi: kristal avizeler, kırmızı halılar, yüz masa, her masada bir mum. Bir garson yarınki düğün için masa kartlarını diziyor.'],
+      [N, 'Altın Saray’ın içi: kristal avizeler, desenli parke, yüz masa, her masada bir mum. Bir garson yarınki düğün için masa kartlarını diziyor.'],
       [N, 'Kuzey sette çalıştığını söyleyip içeri girmenizi sağlıyor. Garson başını kaldırmadan “Işıkçı mısınız? Şalter aşağıda” diyor.']],
       next: 'h4d' },
 
@@ -224,10 +224,10 @@ export const bolum8 = {
       ipucu: 'Masa kartları, mum dipleri ve masa örtülerinin altı. Bir düğün salonu her şeyi saklar.',
       oyun: { tur: 'ara', soru: 'Garson dönmeden salonu kolaçan et.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'ortu', ad: 'Masa örtüsü', t: 'On dördüncü masanın kartında tek bir isim: “C. Aksoy, damat tarafı.” Örtünün altında masanın ayağına bantlanmış küçük bir anahtar var.' },
-          { yer: 'duvar', ad: 'Kadife duvar', t: 'Kadife duvarın arkasında bir kapı. Üstünde “Personel” yazıyor; aşağı inen beton merdivenin başı.' },
-          { yer: 'mum', ad: 'Masadaki mum', bos: true, t: 'Mumun dibinde bir önceki düğünden kalma bir pirinç. Biri gelinin üstüne atmayı unutmuş.' },
-          { yer: 'sandalye', ad: 'Sandalye', bos: true, t: 'Sandalyenin altında bir çocuk ayakkabısı. Tek. Sahibi geçen hafta oynarken kaybetmiş.' },
+          { yer: 'ortu', ad: 'Sahne', t: 'Sahnenin kenarında on dördüncü masanın kartı duruyor: “C. Aksoy, damat tarafı.” Kartın arkasına küçük bir anahtar bantlanmış.' },
+          { yer: 'duvar', ad: 'Sahne perdesi', t: 'Perdenin arkasında bir kapı. Üstünde “Personel” yazıyor; aşağı inen beton merdivenin başı.' },
+          { yer: 'mum', ad: 'Sahne ışıkları', bos: true, t: 'Işıkların dibinde bir önceki düğünden kalma bir pirinç. Biri gelinin üstüne atmayı unutmuş.' },
+          { yer: 'sandalye', ad: 'Basamaklar', bos: true, t: 'Basamakta bir çocuk ayakkabısı. Tek. Sahibi geçen hafta oynarken kaybetmiş.' },
           { yer: 'zemin', ad: 'Parke', bos: true, t: 'Parkede bir halay izi. Kırk yıllık bir salonun parkesinde bin halay izi var.' }] },
       choices: [
         { t: 'Masa on dördü ve bodrum kapısını buldun.', to: 'h4e', sonuc: 'tamam', set: 'g8_salon_tamam', adim: 'c8_maas.salon', guven: { kuzey: +1 } },

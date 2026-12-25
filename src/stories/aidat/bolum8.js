@@ -73,12 +73,12 @@ export const bolum8 = {
       ipucu: 'Metal titrer, ampul uğuldar, cam yansıtır. En temiz ses taşın yakınında.',
       oyun: { tur: 'ara', soru: 'Merdivende sesin en temiz olduğu yeri bul.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'pencere', ad: 'Pencere', t: 'Merdiven penceresinin önü. Cam sesi yansıtıyor ama mermer basamak tam altında; tık sesi burada en net.' },
-          { yer: 'vazo', ad: 'Pervazdaki vazo', t: 'Pervazdaki vazonun yanı. Mikrofon toprağın içine gizlenebilir, basamağa bir buçuk metre. Yankı yok.' },
-          { yer: 'kalorifer', ad: 'Kalorifer', bos: true, t: 'Kaloriferin yanı. Metal her sesi titretiyor; bir tık iki üç tık gibi geliyor. Burası olmaz.' },
-          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Ampulün altı. Ampul hafifçe uğulduyor. Bu uğultu her şeyi kirletir.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Sahanlıktaki halı her sesi yutuyor. Gülseren Hanım’ın bastonu burada bile duyulmuyor, doğal olarak.' },
-          { yer: 'telefon', ad: 'Yerdeki telefon', bos: true, t: 'Lal’in yere bıraktığı telefon titriyor. Klinikten mesaj: “Papağan yine küfretti.”' }] },
+          { yer: 'pencere', ad: 'Duvar pervazı', t: 'Kalın pervazın hemen altı. Mermer sesi buraya doğru yansıtıyor; tık sesi burada en net.' },
+          { yer: 'vazo', ad: 'Aslan kabartması', t: 'Aslan kabartmasının ağzı. Mikrofon içine gizlenebilir, basamağa bir buçuk metre. Yankı yok.' },
+          { yer: 'kalorifer', ad: 'Şömine', bos: true, t: 'Şöminenin yanı. Ocak her sesi içine çekip uğultuya çeviriyor; bir tık üç tık gibi geliyor. Burası olmaz.' },
+          { yer: 'isik', ad: 'Duvar süslemesi', bos: true, t: 'Süslemenin arkasındaki aplik hafifçe uğulduyor. Bu uğultu her şeyi kirletir.' },
+          { yer: 'hali', ad: 'Post halı', bos: true, t: 'Post halı her sesi yutuyor. Gülseren Hanım’ın bastonu burada bile duyulmuyor, doğal olarak.' },
+          { yer: 'telefon', ad: 'Raftaki telefon', bos: true, t: 'Lal’in şömine rafına bıraktığı telefon titriyor. Klinikten mesaj: “Papağan yine küfretti.”' }] },
       choices: [
         { t: 'Sesin en temiz olduğu yeri buldun.', to: 'h_c', sonuc: 'tamam', set: 'g8_prova_tamam', adim: 'a8_kesif.prova', guven: { lal: +1 } },
         { t: 'Prova yarım kaldı.', to: 'h_c', set: 'g8_prova_yarim' }] },

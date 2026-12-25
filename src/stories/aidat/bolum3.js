@@ -187,12 +187,12 @@ export const bolum3 = {
       ipucu: 'Emeklilerin okuduğu gazeteler, duvardaki eski fotoğraflar ve kahvecinin veresiye defteri. Hepsi bir şey hatırlar.',
       oyun: { tur: 'ara', soru: 'Lal gelmeden kahveciyi kolaçan et.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'tabure', ad: 'Bar taburesi', t: 'Taburede unutulmuş bir Ticaret Sicil Gazetesi. Kırmızıyla işaretli ilan: “Yükselen Asansör Ltd. Şti., 2019, Kartal.” Ortağın adı yırtık.' },
-          { yer: 'tablo', ad: 'Küçük tablo', t: 'Duvarda 1974’ten bir fotoğraf: Lale Apartmanı’nın inşaatı. Önünde iki genç adam poz veriyor. Biri ince ve gözlüklü, biri bastonsuz ama aynı duruşta.' },
-          { yer: 'raf', ad: 'Kavanoz rafı', t: 'Rafın arkasında kahvecinin veresiye defteri. Necdet Bey’in sayfasında yirmi iki yıl boyunca tek bir borç yok.' },
-          { yer: 'menu', ad: 'Menü tahtası', bos: true, t: 'Menüde “Necdet Bey’in kahvesi: sade, bardak su yanında” yazıyor. Biri yanına kurşun kalemle küçük bir yıldız koymuş.' },
-          { yer: 'duvar', ad: 'Tuğla duvar', bos: true, t: 'Duvarda yüz yıllık bir tuğla ve üstünde “Burada sigara içilmez, tavla oynanır” levhası.' },
-          { yer: 'tezgah', ad: 'Tezgâhın altı', bos: true, t: 'Tezgâhın altında bir kedi uyuyor. Gülseren Hanım’ın kedilerinden biri, küpesinden belli.' }] },
+          { yer: 'tabure', ad: 'Kanepe', t: 'Kanepede unutulmuş bir Ticaret Sicil Gazetesi. Kırmızıyla işaretli ilan: “Yükselen Asansör Ltd. Şti., 2019, Kartal.” Ortağın adı yırtık.' },
+          { yer: 'tablo', ad: 'Duvardaki fotoğraf', t: 'Duvarda 1974’ten bir fotoğraf: Lale Apartmanı’nın inşaatı. Önünde iki genç adam poz veriyor. Biri ince ve gözlüklü, biri bastonsuz ama aynı duruşta.' },
+          { yer: 'raf', ad: 'Asma kattaki masa', t: 'Asma kattaki masada kahvecinin veresiye defteri açık kalmış. Necdet Bey’in sayfasında yirmi iki yıl boyunca tek bir borç yok.' },
+          { yer: 'menu', ad: 'Askılık', bos: true, t: 'Askılıkta bir önlük asılı. Cebindeki fişte “Necdet Bey’in kahvesi: sade, yanında bardak su” yazıyor; biri yanına kurşun kalemle küçük bir yıldız koymuş.' },
+          { yer: 'duvar', ad: 'Beyaz duvar', bos: true, t: 'Beyaz duvarda bir levha asılı: “Burada sigara içilmez, tavla oynanır.”' },
+          { yer: 'tezgah', ad: 'Gri sandalye', bos: true, t: 'Gri sandalyenin altında bir kedi uyuyor. Gülseren Hanım’ın kedilerinden biri, küpesinden belli.' }] },
       choices: [
         { t: 'Kahveciyi kolaçan ettin.', to: 'c4', sonuc: 'tamam', adim: 'a3_kedi.kahveci', set: 'g3_gazete' },
         { t: 'Kahvecide oyalandın.', to: 'c4', set: 'g3_kahve_yarim' }] },

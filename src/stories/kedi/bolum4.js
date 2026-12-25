@@ -176,10 +176,10 @@ export const bolum4 = {
       [N, 'Muayene odasının önündeki koridor bomboş. Avludan Hatice’nin sesi gelmeye devam ediyor.']],
       ipucu: 'Panoda her kedinin bir kâğıdı var. Kâğıtlar nereden geldiklerini söyler.',
       oyun: { tur: 'ara', soru: 'Ali dönmeden Kar’ın kâğıdını bul.', gerek: 2, hak: 4, noktalar: [
-        { yer: 'ilan', ad: 'Duvardaki ilan panosu', t: 'Kar’ın giriş kâğıdı: “Kilyos, cumartesi sabah yedi. Plaj otoparkında, beyaz, üstü açık bir arabanın yanında bulundu.”' },
-        { yer: 'islak', ad: 'Islak zemin levhası', t: 'Levhanın arkasına bir battaniye sıkıştırılmış. Üstünde uzun, beyaz tüyler ve tuz kokusu var.' },
-        { yer: 'saat', ad: 'Duvar saati', bos: true, t: 'Saat üç saattir dokuzu gösteriyor. Barınakta zaman da biraz yorgun.' },
-        { yer: 'serit', ad: 'Yerdeki şeritler', bos: true, t: 'Şeritler köpek bölmesine gidiyor. Bir köpek pati iziyle onları takip etmiş.' },
+        { yer: 'ilan', ad: 'Duvardaki kâğıtlar', t: 'Duvara iliştirilmiş kâğıtların arasında Kar’ın giriş kâğıdı: “Kilyos, cumartesi sabah yedi. Plaj otoparkında, beyaz, üstü açık bir arabanın yanında bulundu.”' },
+        { yer: 'islak', ad: 'Turuncu desenli zemin', t: 'Yerdeki turuncu desenin üstünde, duvar dibine itilmiş bir battaniye var. Üstünde uzun, beyaz tüyler ve tuz kokusu var.' },
+        { yer: 'saat', ad: 'Duvar paneli', bos: true, t: 'Paneldeki saat üç saattir dokuzu gösteriyor. Barınakta zaman da biraz yorgun.' },
+        { yer: 'serit', ad: 'Mavi şerit', bos: true, t: 'Duvardaki mavi şerit köpek bölmesine gidiyor. Bir köpek de burnunu sürte sürte onu takip etmiş.' },
         { yer: 'zemin', ad: 'Parlak zemin', bos: true, t: 'Zemin yeni silinmiş. Ali’nin çizme izleri kapıya kadar gidiyor.' }] },
       choices: [
         { t: 'Kar’ın kâğıdını buldun.', to: 'd2c', sonuc: 'tamam', set: 'g4_kar_dosya', adim: 'k4_barinak.dosya' },

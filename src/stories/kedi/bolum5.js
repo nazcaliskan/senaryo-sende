@@ -126,14 +126,14 @@ export const bolum5 = {
       next: 'g5ara' },
 
     g5ara: { set: 'iskele', on: [], lines: [
-      [N, 'Rüzgâr iskele gişesinin camını tıkırdatıyor. Yedi yıllık bir iz burada bir yerde olmalı.']],
+      [N, 'Rüzgâr kıyıdaki binanın camlarını tıkırdatıyor. Yedi yıllık bir iz burada bir yerde olmalı.']],
       ipucu: 'Köyler eski ilanları atmaz.',
       oyun: { tur: 'ara', soru: 'İskelede Sultan’ın yedi yıllık izini bul.', gerek: 2, hak: 4, noktalar: [
-        { yer: 'gise', ad: 'İskele gişesi', t: 'Camda sararmış bir ilan: “Beyaz yavru bulundu. Bir gözü mavi. Hasan Reis’e sorun.” Tarihi yedi yıl önceki kasım.' },
-        { yer: 'tabure', ad: 'Tabure', t: 'Taburenin üstünde katlanmış eski bir balık ağı var. İplere hâlâ uzun, beyaz tüyler takılı.' },
-        { yer: 'fener', ad: 'Fener direği', t: 'Direğin dibinde paslı bir teneke kedi kabı duruyor. Biri hâlâ her gün su koyuyor.' },
-        { yer: 'can', ad: 'Can simidi', bos: true, t: 'Simidin üstüne bir martı oturmuş. Bakıyorsun, o da sana bakıyor. Ağır, uzun bir bakış.' },
-        { yer: 'paspas', ad: 'İskele tahtaları', bos: true, t: 'Tahtalarda yalnızca martı izleri var. Martılar her yeri dolaşır.' }] },
+        { yer: 'gise', ad: 'Kıyıdaki bina', t: 'Binanın camında sararmış bir ilan: “Beyaz yavru bulundu. Bir gözü mavi. Hasan Reis’e sorun.” Tarihi yedi yıl önceki kasım.' },
+        { yer: 'tabure', ad: 'Zincir', t: 'Zincire eski bir balık ağı takılmış. İplerde hâlâ uzun, beyaz tüyler var.' },
+        { yer: 'fener', ad: 'Yelken direği', t: 'Direğin dibinde, iskelenin kenarında paslı bir teneke kedi kabı duruyor. Biri hâlâ her gün su koyuyor.' },
+        { yer: 'can', ad: 'Beyaz tekne', bos: true, t: 'Beyaz teknenin burnuna bir martı oturmuş. Bakıyorsun, o da sana bakıyor. Ağır, uzun bir bakış.' },
+        { yer: 'paspas', ad: 'Deniz', bos: true, t: 'Suyun üstünde martılardan başka kimse yok. Martılar her yeri dolaşır.' }] },
       choices: [
         { t: 'Yedi yıllık izi buldun.', to: 'e2y', sonuc: 'tamam', set: 'g5_iz_tam', adim: 'k5_necmi.iz' },
         { t: 'İskele sana bir şey söylemedi.', to: 'e2y', set: 'g5_iz_eksik' }] },

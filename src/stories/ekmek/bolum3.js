@@ -88,15 +88,15 @@ export const bolum3 = {
       next: 'g3ara' },
 
     g3ara: { set: 'mahzen', mood: 'yangin', lines: [
-      [N, 'Fırının ışığında rafların arasında el yordamıyla arıyorsun.']],
+      [N, 'Fırının ışığında taş duvarların arasında el yordamıyla arıyorsun.']],
       ipucu: 'Hamdi Usta’nın mayası kırk beş yaşında. Kimse dokunmasın diye bir şey yazılmıştır.',
       oyun: { tur: 'ara', soru: 'Hamdi Usta’nın mayasını bul.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'sol_raf', ad: 'Eski kavanoz', t: 'Kapağında soluk bir kâğıt: “Dokunma. Saniye.” İçinde kabarmış, ekşi kokulu bir maya.' },
-          { yer: 'kemer_yani', ad: 'Çerçeve', t: 'Duvarda solmuş bir fotoğraf: genç Hamdi ve yanında gülen bir kadın, fırının önünde. Arkasında “Saniye’yle, 1979” yazıyor.' },
-          { yer: 'sag_raf', ad: 'Sağ raf', bos: true, t: 'Turşu kavanozları. Biri “Gamze, 2009, açma” diye etiketlenmiş.' },
-          { yer: 'mum', ad: 'Mum', bos: true, t: 'Elektrik kesilince yakılan bir mum. Yanında kibrit yok.' },
-          { yer: 'sandik', ad: 'Sandık', bos: true, t: 'İçinde eski bir radyo. Hâlâ çalışıyor, maç anlatıyor.' }] },
+          { yer: 'sol_raf', ad: 'Eski kavanoz', t: 'Korkuluğun dibinde eski bir kavanoz. Kapağında soluk bir kâğıt: “Dokunma. Saniye.” İçinde kabarmış, ekşi kokulu bir maya.' },
+          { yer: 'kemer_yani', ad: 'Çerçeve', t: 'Kemerin yanında, taşa asılı solmuş bir fotoğraf: genç Hamdi ve yanında gülen bir kadın, fırının önünde. Arkasında “Saniye’yle, 1979” yazıyor.' },
+          { yer: 'sag_raf', ad: 'Taş duvar', bos: true, t: 'Duvar dibinde turşu kavanozları. Biri “Gamze, 2009, açma” diye etiketlenmiş.' },
+          { yer: 'mum', ad: 'Işık giren kemer', bos: true, t: 'Kemerin altında, elektrik kesilince yakılan bir mum. Yanında kibrit yok.' },
+          { yer: 'sandik', ad: 'Taş basamaklar', bos: true, t: 'Basamağın üstünde eski bir radyo. Hâlâ çalışıyor, maç anlatıyor.' }] },
       choices: [
         { t: 'Mayayı buldun.', to: 'c2b', sonuc: 'tamam', set: 'g3_maya', adim: 'e3_firin.maya', guven: { hamdi: +1 } },
         { t: 'Mayayı bulamadın.', to: 'c2b', set: 'g3_maya_yok' }] },

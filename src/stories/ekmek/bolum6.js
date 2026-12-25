@@ -145,7 +145,7 @@ export const bolum6 = {
       [N, 'Sevim Teyze gülümsüyor. “Kendi cümlem” diye tekrarlıyor. “Kırk yıldır kimse sormadı.”', 'halay_cik'],
       [N, 'Elini tutuyorsun. Sevim Teyze’nin eli sıcak ve titrek. Bir şey demeden bir süre öyle oturuyorsunuz.', 'halay_el'],
       [N, 'Yayına yirmi dakika var. Makyözün sana “Beş dakika sonra” deyip kaybolduğu kulisin yan odası boş, ışığı açık.'],
-      [N, 'Masada bir kâğıt yığını, sandalyede Tuna’nın ceketi asılı.']],
+      [N, 'Peteğin üstünde bir kâğıt yığını, kanepede Tuna’nın ceketi duruyor.']],
       next: 'g6ara' },
 
     g6ara: { set: 'gazino_ust', mood: 'gergin', lines: [
@@ -153,11 +153,11 @@ export const bolum6 = {
       ipucu: 'Bir programın soruları önceden yazılır. Cevapları da.',
       oyun: { tur: 'ara', soru: 'Makyöz dönmeden odaya bak.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'masa', ad: 'Masadaki kâğıtlar', t: 'Yayın akışı. Dördüncü satır: “Soru: Video kurgu mu? Cevap: Tuna Bey’den. Tescil açısından kritik.”' },
-          { yer: 'sandalye', ad: 'Ceket', t: 'Tuna’nın ceketinin iç cebinde imzalanmamış bir protokol: “Altın Başak – Viral Medya. Ucunu Da Yedim Ekmeği. Hamdi Fırını adının devri.”' },
-          { yer: 'abajur', ad: 'Abajur', bos: true, t: 'Abajurun altına biri sakız yapıştırmış.' },
-          { yer: 'perde', ad: 'Perde', bos: true, t: 'Perdenin arkasında yedek bir mikrofon ve bir paket kraker.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda bir dizi ayakkabı izi. Beyaz spor ayakkabı.' }] },
+          { yer: 'masa', ad: 'Petekteki kâğıtlar', t: 'Peteğin üstünde yayın akışı. Dördüncü satır: “Soru: Video kurgu mu? Cevap: Tuna Bey’den. Tescil açısından kritik.”' },
+          { yer: 'sandalye', ad: 'Kanepedeki ceket', t: 'Tuna’nın kanepeye attığı ceketin iç cebinde imzalanmamış bir protokol: “Altın Başak – Viral Medya. Ucunu Da Yedim Ekmeği. Hamdi Fırını adının devri.”' },
+          { yer: 'abajur', ad: 'Duvardaki fotoğraflar', bos: true, t: 'Fotoğraflardan birinin camına biri sakız yapıştırmış.' },
+          { yer: 'perde', ad: 'Tül perde', bos: true, t: 'Tül perdenin arkasında yedek bir mikrofon ve bir paket kraker.' },
+          { yer: 'hali', ad: 'Parke', bos: true, t: 'Parkede bir dizi ayakkabı izi. Beyaz spor ayakkabı.' }] },
       choices: [
         { t: 'Yayın akışını gördün.', to: 'f5', sonuc: 'tamam', set: 'g6_akis', adim: 'e6_canli.akis' },
         { t: 'Makyöz döndü.', to: 'f5', set: 'g6_akis_yok' }] },

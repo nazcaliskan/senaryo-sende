@@ -139,11 +139,11 @@ export const bolum2 = {
       [N, 'Kayıkhanede rutubet, halat ve benzin kokusu var.']],
       ipucu: 'Bir pencereye ulaşmak için kanat gerekmez, merdiven yeter.',
       oyun: { tur: 'ara', soru: 'Kayıkhanede ve iskelede değişeni bul.', gerek: 2, hak: 3, noktalar: [
-        { yer: 'gise', ad: 'Kayıkhane kapısı', t: 'Katlanır merdiven duvara ters yaslanmış, ayaklarında taze iskele yosunu var. Boyu tam Sultan’ın penceresine yetiyor.' },
-        { yer: 'kova', ad: 'Beyaz kova', t: 'Dün gece kovada duran büyük sarı yağmurluk yok. Askıdaki Nihat Bey’in siyah yağmurluğu ise kupkuru.' },
-        { yer: 'tabure', ad: 'Tabure', t: 'Taburenin bacağına kırmızı kadife bir iplik takılmış. Sultan’ın tasmasından.' },
-        { yer: 'fener', ad: 'Fener direği', bos: true, t: 'Direğe bir martı konmuş, seni izliyor. Martılar her şeyi görür, kimseye söylemez.' },
-        { yer: 'paspas', ad: 'Islak tahtalar', bos: true, t: 'Tahtalarda yalnızca senin ayak izlerin var. Yağmur gerisini silmiş.' }] },
+        { yer: 'gise', ad: 'Kıyıdaki kayıkhane', t: 'Kayıkhanenin duvarına katlanır bir merdiven ters yaslanmış, ayaklarında taze iskele yosunu var. Boyu tam Sultan’ın penceresine yetiyor.' },
+        { yer: 'kova', ad: 'Yüzer iskele', t: 'Dün gece yüzer iskelede duran büyük sarı yağmurluk yok. Kayıkhanenin askısındaki Nihat Bey’in siyah yağmurluğu ise kupkuru.' },
+        { yer: 'tabure', ad: 'Zincir', t: 'Zincirin bir halkasına kırmızı kadife bir iplik takılmış. Sultan’ın tasmasından.' },
+        { yer: 'fener', ad: 'Yelken direği', bos: true, t: 'Direğe bir martı konmuş, seni izliyor. Martılar her şeyi görür, kimseye söylemez.' },
+        { yer: 'paspas', ad: 'Deniz', bos: true, t: 'Deniz durulmuş. Yağmur iskeledeki bütün izleri silmiş, bir tek seninkiler kalmış.' }] },
       choices: [
         { t: 'Kayıkhanede değişeni buldun.', to: 'b3', sonuc: 'tamam', set: 'g2_kayikhane', adim: 'k2_polis.kayikhane' },
         { t: 'Kayıkhaneye yarım baktın.', to: 'b3' }] },

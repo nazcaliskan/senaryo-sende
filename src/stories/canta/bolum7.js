@@ -103,11 +103,11 @@ export const bolum7 = {
       ipucu: 'Bir kaydın izi ekranda, bir masada ya da bir kolonun arkasında kalır.',
       oyun: { tur: 'ara', soru: 'On dört Kasım’ın kaydını bul.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'cam_oda', ad: 'Serkan Bey’in cam bölmesi', t: 'Serkan Bey’in ekranı kilitli ama masasında bir çıktı: “15 Kasım 08.12, dışa aktarım, 42 kayıt.” Altında elle yazılmış: “Netiş.”' },
+          { yer: 'cam_oda', ad: 'Mutfak tezgâhı', t: 'Serkan Bey’in laptopu kilitli ama tezgâhta unuttuğu bir çıktı var: “15 Kasım 08.12, dışa aktarım, 42 kayıt.” Altında elle yazılmış: “Netiş.”' },
           { yer: 'kolon', ad: 'Beton kolon', t: 'Kolonda asılı çağrı tablosu: 14 Kasım, senin adının yanında bir çağrı. “Sabahat K., kargo gecikmesi, 6 dk.”' },
-          { yer: 'saksi', ad: 'Duru’nun saksısı', bos: true, t: 'Duru’nun saksısına bir post-it yapıştırılmış: “Derya öldü. Yaşasın Duru.”' },
-          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencereden Mecidiyeköy görünüyor. Bir vinç plazanın karşısına bir reklam panosu asıyor.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıdaki kahve lekesinin üstündeki post-it değişmiş: “Hâlâ Duru değil.”' }] },
+          { yer: 'saksi', ad: 'Sarkıt lamba', bos: true, t: 'Sarkıt lambaya bir post-it yapıştırılmış: “Derya öldü. Yaşasın Duru.”' },
+          { yer: 'pencere', ad: 'Koridorun ucu', bos: true, t: 'Koridorun ucundaki pencereden Mecidiyeköy görünüyor. Bir vinç plazanın karşısına bir reklam panosu asıyor.' },
+          { yer: 'hali', ad: 'Fayans zemin', bos: true, t: 'Fayanstaki kahve lekesinin üstündeki post-it değişmiş: “Hâlâ Duru değil.”' }] },
       choices: [
         { t: 'On dört Kasım’ın kaydını buldun.', to: 'g1b', sonuc: 'tamam', set: 'g7_kayit_bulundu', delil: 'kayit', adim: 'c7_ogs.kayit', guven: { rustem: +1 } },
         { t: 'Kaydı bulamadan Serkan Bey döndü.', to: 'g1b', set: 'g7_kayit_yok' }] },

@@ -208,7 +208,7 @@ export const bolum4 = {
     d6: { set: 'kuzguncuk_oda', mood: 'gece', on: ['doruk'], delil: 'aci', lines: [
       [N, 'Doruk “Pamuk satılmaz” diye tekrarlıyor, gülüyor. Mikrofonun tüylerini düzeltip merdivenin son basamağına basıyor; bu basamak hiç ses çıkarmıyor.', 'doruk_satma'],
       [N, 'Doruk başını sallıyor ama bir şey demiyor. Son basamağa basarken merdiven ağlar gibi gıcırdıyor.', 'doruk_sat'],
-      [N, 'Çatı odası küçük; kirişlerin arasına ışıklar asılmış, köşede bir sandık, duvarda çerçeveli bir afiş. Doruk bilgisayarı açıp iki videoyu yan yana koyuyor: kendi yatay kaydı ve viral olan dik video.'],
+      [N, 'Çatı odası küçük ve sıcak; duvar lambası yanıyor, köşede ahşap bir raf, duvarda çerçeveli bir tablo var. Doruk bilgisayarı açıp iki videoyu yan yana koyuyor: kendi yatay kaydı ve viral olan dik video.'],
       ['doruk', 'Bak. Benimki önden. Onunki soldan ve alçaktan. Şu anda, köpek atlarken, iskeleye bir gölge düşüyor.'],
       [N, 'Görüntüyü durduruyor. Tahta zeminde uzun bir gölge var: dik tuttuğu bir telefonu yüzüne kaldırmış biri. Kulağından aşağı ince bir çizgi sarkıyor; bir kablo.'],
       ['doruk', 'O sabah orada üç kişiydik. Sen, ben ve…'],
@@ -220,11 +220,11 @@ export const bolum4 = {
       ipucu: 'Gölgenin kulağından bir kablo sarkıyor. Doruk kablosuz kulaklık kullanır.',
       oyun: { tur: 'ara', soru: 'Doruk dönmeden çatı odasına bak.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'sandik', ad: 'Sandık', t: 'Sandığın içinde Berk’in yedek kamera çantası. Yan cebinde kablosu bantlı, ucu ezik bir kulaklık var. Kablonun bir ucu kopmuş.' },
+          { yer: 'sandik', ad: 'Ahşap raf', t: 'Ahşap rafın altında Berk’in yedek kamera çantası. Yan cebinde kablosu bantlı, ucu ezik bir kulaklık var. Kablonun bir ucu kopmuş.' },
           { yer: 'tablo', ad: 'Çerçeve', t: 'Doruk’un ilk videosundan bir kare. Kadrajın sol kenarında bir el var: dik bir telefonu tutan, bileğinde kırmızı bir ip.' },
-          { yer: 'afis', ad: 'Afiş', bos: true, t: 'Eski bir konser afişi. Altına Doruk kurşun kalemle “bir gün ben de” yazmış.' },
-          { yer: 'kilim', ad: 'Kilim', bos: true, t: 'Kilimin altında bir fare deliği. Delikten bir ekmek kırıntısı görünüyor.' },
-          { yer: 'kiris', ad: 'Kiriş', bos: true, t: 'Kirişe kazınmış çentikler: her biri bir abone binini gösteriyormuş. Üçte duruyor.' }] },
+          { yer: 'afis', ad: 'Lambader', bos: true, t: 'Lambaderin direğine eski bir konser bileti bantlanmış. Altına Doruk kurşun kalemle “bir gün ben de” yazmış.' },
+          { yer: 'kilim', ad: 'Kırmızı abajur', bos: true, t: 'Abajurun dibinde ekmek kırıntıları. Fare mi, Doruk mu, belli değil.' },
+          { yer: 'kiris', ad: 'Duvar lambası', bos: true, t: 'Duvar lambasının yanına kalemle çentikler atılmış: her biri bir abone binini gösteriyormuş. Üçte duruyor.' }] },
       choices: [
         { t: 'İpucunu buldun.', to: 'd7', sonuc: 'tamam', set: 'g4_kulaklik', adim: 'e4_cekim.oda' },
         { t: 'Doruk merdivende.', to: 'd7', set: 'g4_oda_bos' }] },

@@ -189,11 +189,11 @@ export const bolum1 = {
       [N, 'Fırtına gelmeden iskeleyi bir dolaşmak istiyorsun. Kayıkçı kulübesinin lambası yanıyor, gerisi karanlık.']],
       ipucu: 'Bot kullanmayan bir evin iskelesinde, bot kullanan birinin izleri olur.',
       oyun: { tur: 'ara', soru: 'Fırtınadan önce iskeleyi kolaçan et.', gerek: 2, hak: 3, noktalar: [
-        { yer: 'gise', ad: 'Kayıkçı kulübesi', t: 'Kulübede yeni doldurulmuş bir benzin bidonu duruyor, kapağı hâlâ ıslak. Nihat Bey yalıda kimsenin bot kullanmadığını söylemişti.' },
-        { yer: 'kova', ad: 'Beyaz kova', t: 'Kovanın içinde katlanmış, sarı, çok büyük bir yağmurluk var. Kimin olduğunu yarın sormayı aklına yazıyorsun.' },
-        { yer: 'tabure', ad: 'Tabure', t: 'Taburenin altında açılmış bir Japon mama kutusu var. Mutfaktaki kilitli dolaptan alınmış.' },
-        { yer: 'fener', ad: 'Fener direği', bos: true, t: 'Fenerin dibinde bir martı uyuyor, bir gözü yine de açık.' },
-        { yer: 'paspas', ad: 'İskele tahtaları', bos: true, t: 'Tahtalar ıslak ve kaygan. Bir an kayıyorsun, kimse görmedi.' }] },
+        { yer: 'gise', ad: 'Kıyıdaki kulübe', t: 'Kıyıdaki binanın kapısında yeni doldurulmuş bir benzin bidonu duruyor, kapağı hâlâ ıslak. Nihat Bey yalıda kimsenin bot kullanmadığını söylemişti.' },
+        { yer: 'kova', ad: 'Yüzer iskele', t: 'Yüzer iskelenin ucunda katlanmış, sarı, çok büyük bir yağmurluk var. Kimin olduğunu yarın sormayı aklına yazıyorsun.' },
+        { yer: 'tabure', ad: 'Zincir', t: 'Zincirin bağlı olduğu babanın dibinde açılmış bir Japon mama kutusu var. Mutfaktaki kilitli dolaptan alınmış.' },
+        { yer: 'fener', ad: 'Yelken direği', bos: true, t: 'Direğin tepesinde bir martı uyuyor, bir gözü yine de açık.' },
+        { yer: 'paspas', ad: 'Deniz', bos: true, t: 'Deniz kabarmaya başlamış. Bir dalga iskeleye vurup ayakkabını ıslatıyor; neyse ki kimse görmedi.' }] },
       choices: [
         { t: 'Gece iskeleyi kolaçan ettin.', to: 'a3f', sonuc: 'tamam', set: 'g1_iskele', adim: 'k1_liste.iskele' },
         { t: 'İskeleye yarım baktın.', to: 'a3f' }] },

@@ -60,12 +60,12 @@ export const bolum1 = {
       ipucu: 'Bir apartmanın hikâyesi aidat çizelgesinde, kapıcının telefonunda ve yanan ampullerde yazılıdır.',
       oyun: { tur: 'ara', soru: 'Toplantıdan önce lobiyi kolaçan et.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'kalorifer', ad: 'Aidat çizelgesi', t: 'Kaloriferin üstünde aidat çizelgesi asılı. On bir numaranın karşısına her ay aynı not düşülmüş: “Denetlendi. F.”' },
-          { yer: 'telefon', ad: 'Yerdeki telefon', t: 'Remzi Efendi’nin eski telefonu şarjda. Ekranda yarım kalmış bir not var: “İkinci anahtar kimde, Necdet Bey’e sor.”' },
-          { yer: 'isik', ad: 'Işık zinciri', t: 'Merdivenin bütün ampulleri yeni değiştirilmiş. Sığınağa inen merdivenin ampulü de onların arasında.' },
-          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencerenin pervazında üç kedi oturmuş, içeriyi izliyor. Toplantıya katılmak istedikleri belli.' },
-          { yer: 'lambader', ad: 'Lambader', bos: true, t: 'Lambaderin abajurunda küçük bir etiket var: “Yönetim malıdır. Taşımayınız. N.”' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda bir çay lekesi var. Birisi üstüne özenle bir sehpa çekmiş.' }] },
+          { yer: 'kalorifer', ad: 'Aidat çizelgesi', t: 'Şöminenin yanında aidat çizelgesi asılı. On bir numaranın karşısına her ay aynı not düşülmüş: “Denetlendi. F.”' },
+          { yer: 'telefon', ad: 'Raftaki telefon', t: 'Remzi Efendi’nin eski telefonu şömine rafında şarjda. Ekranda yarım kalmış bir not var: “İkinci anahtar kimde, Necdet Bey’e sor.”' },
+          { yer: 'isik', ad: 'Ampul kutuları', t: 'Duvardaki alçı süslemenin dibinde boş ampul kutuları yığılı. Merdivenin bütün ampulleri yeni değişmiş; sığınağa inen merdiveninki de.' },
+          { yer: 'pencere', ad: 'Duvar pervazı', bos: true, t: 'Alçı pervazın tozunda pati izleri var. Kediler de toplantıya katılmak istiyor belli ki.' },
+          { yer: 'lambader', ad: 'Gümüş şamdan', bos: true, t: 'Şamdanın dibinde küçük bir etiket var: “Yönetim malıdır. Taşımayınız. N.”' },
+          { yer: 'hali', ad: 'Post halı', bos: true, t: 'Post halıda bir çay lekesi var. Birisi üstüne özenle bir sandalye çekmiş.' }] },
       choices: [
         { t: 'Lobiyi kolaçan ettin.', to: 'a1', sonuc: 'tamam', adim: 'a1_toplanti.lobi', guven: { remzi: +1 } },
         { t: 'Lobide oyalandın.', to: 'a1', set: 'g1_lobi_yarim' }] },

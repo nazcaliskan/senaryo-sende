@@ -189,11 +189,11 @@ export const bolum3 = {
       ipucu: 'Rüstem’in adamları bir şeyi yanlış tutar. Kuryenin de bir yolu vardır.',
       oyun: { tur: 'ara', soru: 'Teslimattan önce meydanı ezberle.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'gise', ad: 'İskele gişesi', t: 'Gişenin önünde gazete okuyan bir adam. Gazete ters. Rüstem’in adamı.' },
-          { yer: 'can', ad: 'Can simidi', t: 'Can simidinin yanında olta atan biri. Oltanın ucunda yem yok. O da Rüstem’in adamı.' },
-          { yer: 'fener', ad: 'Fener direği', t: 'Fener direğinin tepesinde yeni bir kamera. Belediyenin değil; kablosu Rüstem’in arabasına gidiyor.' },
-          { yer: 'mavi_kova', ad: 'Mavi kova', bos: true, t: 'Mavi bir kovanın içinde balıkçının bıraktığı iki istavrit. Sana bakıyorlar.' },
-          { yer: 'paspas', ad: 'İskele tahtaları', bos: true, t: 'İskele tahtalarının arasından deniz görünüyor. Bir martı tahtaları sayıyor.' }] },
+          { yer: 'gise', ad: 'Kıyıdaki bina', t: 'Binanın önünde gazete okuyan bir adam. Gazete ters. Rüstem’in adamı.' },
+          { yer: 'can', ad: 'Beyaz tekne', t: 'Beyaz teknenin güvertesinden olta atan biri. Oltanın ucunda yem yok. O da Rüstem’in adamı.' },
+          { yer: 'fener', ad: 'Yelken direği', t: 'Yelken direğinin tepesinde yeni bir kamera. Teknenin değil; kablosu Rüstem’in arabasına gidiyor.' },
+          { yer: 'mavi_kova', ad: 'Teknelerin arkası', bos: true, t: 'Teknelerin arkasında balıkçının bıraktığı bir kovada iki istavrit. Sana bakıyorlar.' },
+          { yer: 'paspas', ad: 'Deniz', bos: true, t: 'Deniz yağ gibi. Bir martı suyun üstünde tekneleri sayıyor.' }] },
       choices: [
         { t: 'Teslimattan önce meydanı ezberledin.', to: 'c3b', sonuc: 'tamam', set: 'g3_meydan_tamam', adim: 'c3_teslim.meydan', guven: { rustem: +1 } },
         { t: 'Meydana dalgın baktın.', to: 'c3b', set: 'g3_meydan_yarim' }] },

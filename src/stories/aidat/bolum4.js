@@ -177,12 +177,12 @@ export const bolum4 = {
       ipucu: 'Bir kapıcı ne yazarsa yazsın, her şeyin bir makbuzu vardır.',
       oyun: { tur: 'ara', soru: 'Remzi Efendi dönmeden daireye bak.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'kalorifer', ad: 'Kalorifer', t: 'Kaloriferin üstünde bir makbuz koçanı. Son yaprakta Necdet Bey’in imzası: “Ekim aidatları tamam, Remzi’de emanet. N.” Tarih toplantı günü.' },
-          { yer: 'vazo', ad: 'Pervazdaki vazo', t: 'Vazonun içinde tomar tomar makbuz. Her ay, her daire. Hepsinin üstünde aynı el yazısı: “Remzi’den alındı, N.”' },
-          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencere bahçeye bakıyor. Bir kedi camın önünde oturmuş, sana bakıyor. Kapıcının kedisi değil, kimsenin kedisi değil.' },
-          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Tavanda bir ampul sallanıyor. Sıkı. Bu evde hiçbir ampul gevşek değil.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının altında bir terlik var. Remzi Efendi’nin bayram terliği, kutusundan hiç çıkmamış.' },
-          { yer: 'telefon', ad: 'Yerdeki telefon', bos: true, t: 'Eski telefonda askerdeki oğlundan bir mesaj: “Baba, izin çıktı, bayramda geliyorum.”' }] },
+          { yer: 'kalorifer', ad: 'Şömine', t: 'Şöminenin kenarında bir makbuz koçanı. Son yaprakta Necdet Bey’in imzası: “Ekim aidatları tamam, Remzi’de emanet. N.” Tarih toplantı günü.' },
+          { yer: 'vazo', ad: 'Aslan kabartması', t: 'Aslan kabartmasının arkasındaki oyukta tomar tomar makbuz. Her ay, her daire. Hepsinin üstünde aynı el yazısı: “Remzi’den alındı, N.”' },
+          { yer: 'pencere', ad: 'Duvar pervazı', bos: true, t: 'Pervazın üstüne bir kedi çıkmış, yukarıdan sana bakıyor. Kapıcının kedisi değil, kimsenin kedisi değil.' },
+          { yer: 'isik', ad: 'Duvar süslemesi', bos: true, t: 'Alçı süslemenin her kıvrımı tertemiz silinmiş. Bu evde hiçbir şey ihmal edilmiyor.' },
+          { yer: 'hali', ad: 'Post halı', bos: true, t: 'Post halının altında bir terlik var. Remzi Efendi’nin bayram terliği, kutusundan hiç çıkmamış.' },
+          { yer: 'telefon', ad: 'Raftaki telefon', bos: true, t: 'Şömine rafındaki eski telefonda askerdeki oğlundan bir mesaj: “Baba, izin çıktı, bayramda geliyorum.”' }] },
       choices: [
         { t: 'Remzi Efendi’nin makbuzlarını buldun.', to: 'g4ara2', sonuc: 'tamam', set: 'g4_makbuz', adim: 'a4_yan.remzi', guven: { remzi: +1 } },
         { t: 'Remzi Efendi döndü, bir şey bulamadın.', to: 'g4ara2', set: 'g4_remzi_bos' }] },

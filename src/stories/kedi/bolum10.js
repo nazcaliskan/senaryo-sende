@@ -115,11 +115,11 @@ export const bolum10 = {
       ipucu: 'Islak bir kedi önce rüzgârdan kaçar, sonra koku arar. Bir de yedi yıl önce ne yaptıysa onu yapar.',
       oyun: { tur: 'ara', soru: 'Fenerle iskelede Sultan’ın izini ara.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'kova', ad: 'Beyaz kova', t: 'Kovanın dibinde birkaç uzun, beyaz, ıslak tüy. Tuzlu. Bu gece buradan bir şey geçmiş.' },
-          { yer: 'paspas', ad: 'İskele tahtaları', t: 'Tahtalarda dört küçük, ıslak pati izi; kırmızı teknenin olduğu yöne gidiyor, sonra kumda kayboluyor.' },
-          { yer: 'tabure', ad: 'Tabure', t: 'Taburenin altında Hasan Reis’in yedi yıllık yün kazağının bir kolu sarkıyor. Kol yeni ıslanmış; biri ona sürtünmüş.' },
-          { yer: 'fener', ad: 'Fener direği', bos: true, t: 'Direğin dibindeki teneke kapta su var. Bir martı içiyor, seni görünce de içmeye devam ediyor.' },
-          { yer: 'gise', ad: 'İskele gişesi', bos: true, t: 'Gişenin camında yedi yıllık ilan hâlâ duruyor: “Beyaz yavru bulundu.” Yanına biri bu gece yeni bir kâğıt yapıştırmış: “Yine.”' }],
+          { yer: 'kova', ad: 'Yüzer iskele', t: 'Yüzer iskelenin tahtasında birkaç uzun, beyaz, ıslak tüy. Tuzlu. Bu gece buradan bir şey geçmiş.' },
+          { yer: 'paspas', ad: 'Suyun kenarı', t: 'İskelenin su kenarında dört küçük, ıslak pati izi; kırmızı teknenin olduğu yöne gidiyor, sonra suyun başında kayboluyor.' },
+          { yer: 'tabure', ad: 'Zincir', t: 'Zincire Hasan Reis’in yedi yıllık yün kazağının bir kolu takılmış. Kol yeni ıslanmış; biri ona sürtünmüş.' },
+          { yer: 'fener', ad: 'Yelken direği', bos: true, t: 'Direğin dibindeki teneke kapta su var. Bir martı içiyor, seni görünce de içmeye devam ediyor.' },
+          { yer: 'gise', ad: 'Kıyıdaki bina', bos: true, t: 'Binanın camında yedi yıllık ilan hâlâ duruyor: “Beyaz yavru bulundu.” Yanına biri bu gece yeni bir kâğıt yapıştırmış: “Yine.”' }],
         sonucMetni: { tamam: 'Tüy, pati izi ve ıslak bir kazak kolu. Sultan bu kıyıya çıkmış.', eksik: 'Fenerin pili zayıflıyor. Karanlıkta yalnızca kendi ayak izlerini görüyorsun.' } },
       choices: [
         { t: 'Sultan’ın izini buldun. Kıyıya çıkmış.', to: 'j1y', sonuc: 'tamam', set: 'g10_iz', adim: 'k10_sultan.iz' },

@@ -163,10 +163,10 @@ export const bolum7 = {
       ipucu: 'Can nereye otursa arkasında bir izmarit, bir koku ya da unuttuğu bir şey bırakır.',
       oyun: { tur: 'ara', soru: 'Salonda Can’ın izini bul.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'ortu', ad: 'Masa örtüsü', t: 'Bir masanın örtüsünün altında ezilmiş, altın şeritli bir izmarit. Daha sıcak. Can buraya oturmuş.' },
-          { yer: 'sandalye', ad: 'Boş sandalye', t: 'Sandalyenin arkasına bir yaka kartı takılmış kalmış: “Gulf Pets · VIP Alıcı.” Kartın arkasında bir masa numarası: 12.' },
-          { yer: 'mum', ad: 'Masadaki mum', t: 'Mumluğun yanında bir peçeteye kalemle yazılmış: “19.45?” Altı iki kez çizilmiş.' },
-          { yer: 'duvar', ad: 'Kadife duvar', bos: true, t: 'Duvarda şovun eski şampiyonlarının fotoğrafları. Hiçbiri Sultan değil; Sultan bu şovlara hiç katılmadı, katılmazdı da.' },
+          { yer: 'ortu', ad: 'Sahne', t: 'Sahnenin kenarında ezilmiş, altın şeritli bir izmarit. Daha sıcak. Can buraya oturmuş.' },
+          { yer: 'sandalye', ad: 'Basamaklar', t: 'Basamağa bir yaka kartı düşmüş: “Gulf Pets · VIP Alıcı.” Kartın arkasında bir masa numarası: 12.' },
+          { yer: 'mum', ad: 'Sahne ışıkları', t: 'Işıkların dibine bir peçete sıkışmış, üstüne kalemle “19.45?” yazılmış. Altı iki kez çizilmiş.' },
+          { yer: 'duvar', ad: 'Sahne perdesi', bos: true, t: 'Perdenin yanında şovun eski şampiyonlarının fotoğrafları. Hiçbiri Sultan değil; Sultan bu şovlara hiç katılmadı, katılmazdı da.' },
           { yer: 'zemin', ad: 'Parke', bos: true, t: 'Parkede bir Bengal’in pati izleri. Kaçak, salonun ortasından koşup geçmiş.' }],
         sonucMetni: { tamam: 'İzmarit, yaka kartı. Can bu salonda yalnız değil.', eksik: 'Bir jüri üyesi seni masanın altında yakalıyor. “Kurdele mi düşürdünüz?” Kalkıyorsun.' } },
       choices: [
@@ -238,11 +238,11 @@ export const bolum7 = {
       [N, 'Kulisin ucundaki küçük odada kimse yok. Gulf Pets’in adamı terasa çıkmış, kapıyı aralık bırakmış.']],
       ipucu: 'Ceketini çıkaran adam, ceketinde ne olduğunu unutur.',
       oyun: { tur: 'ara', soru: 'Adam terastan dönmeden odayı ara.', gerek: 2, hak: 4, noktalar: [
-        { yer: 'sandalye', ad: 'Sandalyedeki ceket', t: 'Koyu takım elbise ceketi. Astarında küçük bir yırtık var, içine bir şey kayabilir.' },
-        { yer: 'masa', ad: 'Masadaki tablet', t: 'Ekran açık: bir kargo formu. “Canlı hayvan, bir adet, beyaz. Sabiha Gökçen, yarın 06.10, Dubai.”' },
-        { yer: 'perde', ad: 'Perde', t: 'Perdenin dibinde ezilmiş, altın şeritli bir sigara izmariti. Can buradaydı.' },
-        { yer: 'abajur', ad: 'Abajur', bos: true, t: 'Abajurun içinde bir sinek vızıldıyor. Çıkış yolunu senden iyi biliyor.' },
-        { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda bir kedi tüyü yumağı. Siyah. Senin aradığın değil.' }] },
+        { yer: 'sandalye', ad: 'Kanepedeki ceket', t: 'Koyu takım elbise ceketi. Astarında küçük bir yırtık var, içine bir şey kayabilir.' },
+        { yer: 'masa', ad: 'Petekteki tablet', t: 'Peteğin üstüne bırakılmış tabletin ekranı açık: bir kargo formu. “Canlı hayvan, bir adet, beyaz. Sabiha Gökçen, yarın 06.10, Dubai.”' },
+        { yer: 'perde', ad: 'Tül perde', t: 'Tül perdenin dibinde ezilmiş, altın şeritli bir sigara izmariti. Can buradaydı.' },
+        { yer: 'abajur', ad: 'Duvardaki fotoğraflar', bos: true, t: 'Fotoğraflardaki herkes aynı pozda gülümsüyor. Hiçbirini tanımıyorsun.' },
+        { yer: 'hali', ad: 'Parke', bos: true, t: 'Parkede bir kedi tüyü yumağı. Siyah. Senin aradığın değil.' }] },
       choices: [
         { t: 'Ceketi ve tableti buldun.', to: 'g2e', sonuc: 'tamam', set: 'g7_oda_tam', adim: 'k7_sov.ceket' },
         { t: 'Yarım baktın; ayak sesleri yaklaşıyor.', to: 'g2e', set: 'g7_oda_yarim' }] },
@@ -250,7 +250,7 @@ export const bolum7 = {
     g2e: { set: 'gazino_ust', on: ['lara'], lines: [
       [N, 'Lara nefes nefese odaya giriyor. Çantasından Lady Fıstık’ın yedek konum cihazını çıkarıyor; parmak ucu kadar küçük.'],
       ['lara', 'Fıstık kaybolmasın diye. Bir kere Bebek’te kaybolmuştu, üç saat ağladım. Bunu nereye koyuyoruz?'],
-      [N, 'Ceket sandalyede, tablet masada. Terastan ayak sesleri geliyor.']],
+      [N, 'Ceket kanepede, tablet peteğin üstünde. Terastan ayak sesleri geliyor.']],
       ipucu: 'Bir izi takip etmek mi, bir saati bilmek mi?',
       choices: [
         { t: 'Konum cihazını ceketin astarındaki yırtığa sok.', to: 'g2f', set: 'alici_iz', guven: { takip: +1 } },

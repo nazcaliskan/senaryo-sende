@@ -191,15 +191,15 @@ export const bolum9 = {
 
     g9ara: { set: 'mahzen', mood: 'gergin', on: [], lines: [
       [N, 'Kafeslerin hepsi numaralı. Dördüncüyü bulman lazım.'],
-      [N, 'Fıstık önden koşuyor, sağdaki rafın dibinde durup patisiyle bir kafesin kapısını yokluyor. Lara fısıldıyor: “Orada. Ya da oradaydı.”', 'i1_fistik_birak'],
-      [N, 'Tasma Lara’nın elinde geriliyor; Fıstık sağdaki rafa doğru çekiyor. Peşinden yürüyorsunuz, adım adım.', 'i1_fistik_tasma'],
+      [N, 'Fıstık önden koşuyor, sağdaki taş duvarın dibinde durup patisiyle bir kafesin kapısını yokluyor. Lara fısıldıyor: “Orada. Ya da oradaydı.”', 'i1_fistik_birak'],
+      [N, 'Tasma Lara’nın elinde geriliyor; Fıstık sağdaki duvara doğru çekiyor. Peşinden yürüyorsunuz, adım adım.', 'i1_fistik_tasma'],
       [N, 'Fıstık çantada sessizleşmiş. Karanlıkta yalnızca fenerin ve kendi nefesin var.', 'i1_fistik_canta']],
       ipucu: 'ANF-04. Dördüncü kafes. Bir kâse, bir koku.',
       oyun: { tur: 'ara', soru: 'Karanlıkta dördüncü kafesi bul.', gerek: 2, hak: 4, noktalar: [
-        { yer: 'sag_raf', ad: 'Sağdaki raf', t: 'Rafın en altında 04 numaralı kafes. Kapısı açık, içi boş. Battaniye hâlâ sıcak; Sultan birkaç dakika önce buradaydı.' },
-        { yer: 'sandik', ad: 'Sandık', t: 'Sandığın üstünde altın şeritli, porselen bir kâse. Nihat Bey’in kâselerinden biri. Can buraya bile getirmiş.' },
+        { yer: 'sag_raf', ad: 'Duvar dibindeki kafes', t: 'Taş duvarın dibinde 04 numaralı kafes. Kapısı açık, içi boş. Battaniye hâlâ sıcak; Sultan birkaç dakika önce buradaydı.' },
+        { yer: 'sandik', ad: 'Taş basamaklar', t: 'Basamağın üstünde altın şeritli, porselen bir kâse. Nihat Bey’in kâselerinden biri. Can buraya bile getirmiş.' },
         { yer: 'kemer_yani', ad: 'Kemerin yanı', t: 'Kemerin dibinde kırmızı kadife bir tasma parçası. Tokası yalının merdiveninde kalan tasmanın öbür yarısı.' },
-        { yer: 'mum', ad: 'Mum', bos: true, t: 'Eriyip sönmüş bir mum. Kaçakçılar bile elektrik faturasından kaçıyor.' },
+        { yer: 'mum', ad: 'Işık giren kemer', bos: true, t: 'Kemerin altında eriyip sönmüş bir mum. Kaçakçılar bile elektrik faturasından kaçıyor.' },
         { yer: 'zemin', ad: 'Taş zemin', bos: true, t: 'Zeminde fare izleri var. Karantinanın tek gönüllü bekçileri.' }] },
       choices: [
         { t: 'Dördüncü kafesi buldun. Boş, ama sıcak.', to: 'i1kb', sonuc: 'tamam', set: 'g9_kafes', adim: 'k9_vapur.kafes' },

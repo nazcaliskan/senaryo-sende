@@ -94,12 +94,12 @@ export const bolum2 = {
       ipucu: 'Bir dolapta eksik olan şey, dolu olanlardan daha çok şey anlatır.',
       oyun: { tur: 'ara', soru: 'Ekip gelmeden sığınağa bak.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'sag_raf', ad: 'Dolabın rafı', t: 'Camlı dolapta klasörler yan yana diziliyor. Alt rafta bir klasörlük boşluk var; tozda dikdörtgen bir iz kalmış.' },
-          { yer: 'zemin', ad: 'Merdivenin dibi', t: 'Merdivenin dibinde, mermerin kenarında taze, ince bir çizik var. Sivri ve sert bir şey sürtünmüş.' },
-          { yer: 'kemer_yani', ad: 'Anahtar çivisi', t: 'Kapının yanındaki çivinin altında küçük bir etiket: “İkinci anahtar: Denetim.” Çivi boş.' },
-          { yer: 'sandik', ad: 'Sandık', bos: true, t: 'Sandığın içinde 1999 depreminden kalma iki battaniye ve bir radyo var. Radyo hâlâ çalışıyor.' },
-          { yer: 'sol_raf', ad: 'Sol raf', bos: true, t: 'Sol rafta Gülseren Hanım’ın etiketli turşuları duruyor: “Lahana, 2023, dokunma.”' },
-          { yer: 'mum', ad: 'Mum', bos: true, t: 'Elektrik kesintileri için bırakılmış bir mum. Yarısı yanmış, üstünde de bir kibrit kutusu.' }] },
+          { yer: 'sag_raf', ad: 'Duvardaki oyuk', t: 'Taş duvarın oyuğunda klasörler yan yana diziliyor. Sıranın ortasında bir klasörlük boşluk var; tozda dikdörtgen bir iz kalmış.' },
+          { yer: 'zemin', ad: 'Merdivenin dibi', t: 'Merdivenin dibinde, taşın kenarında taze, ince bir çizik var. Sivri ve sert bir şey sürtünmüş.' },
+          { yer: 'kemer_yani', ad: 'Anahtar çivisi', t: 'Kemerin yanındaki çivinin altında küçük bir etiket: “İkinci anahtar: Denetim.” Çivi boş.' },
+          { yer: 'sandik', ad: 'Taş basamaklar', bos: true, t: 'Basamağın kenarında 1999 depreminden kalma iki battaniye ve bir radyo duruyor. Radyo hâlâ çalışıyor.' },
+          { yer: 'sol_raf', ad: 'Korkuluk', bos: true, t: 'Korkuluğa bir file asılmış; içinde Gülseren Hanım’ın etiketli turşuları var: “Lahana, 2023, dokunma.”' },
+          { yer: 'mum', ad: 'Kemerin altı', bos: true, t: 'Işığın düştüğü taşta elektrik kesintileri için bırakılmış bir mum. Yarısı yanmış, üstünde de bir kibrit kutusu.' }] },
       choices: [
         { t: 'Sığınağa baktın.', to: 'b2', sonuc: 'tamam', adim: 'a2_kaza.siginak', set: 'g2_siginak_bakti' },
         { t: 'Sığınağa dalgın baktın.', to: 'b2', set: 'g2_siginak_yarim' }] },

@@ -66,12 +66,12 @@ export const bolum1 = {
       ipucu: 'Bir takım liderinin masasında ne açık kalır, bir arkadaşın masasında ne yazılıdır, bir kolonda ne asılıdır.',
       oyun: { tur: 'ara', soru: 'Mesai sonu masanı topla, etrafa bak.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'cam_oda', ad: 'Serkan Bey’in cam bölmesi', t: 'Serkan Bey’in ekranı açık kalmış. Masaüstünde bir dosya: “Kampanya_65üstü.xlsx.” Kampanya mı, liste mi, anlamıyorsun.' },
-          { yer: 'saksi', ad: 'Duru’nun saksısı', t: 'Duru’nun saksısının dibinde yarım yırtılmış bir tiyatro bileti. “Hamlet, öğrenci gösterisi, 2019.” Arkasında “sonra” yazıyor.' },
+          { yer: 'cam_oda', ad: 'Mutfak tezgâhı', t: 'Serkan Bey laptopunu mutfak tezgâhında açık bırakmış. Masaüstünde bir dosya: “Kampanya_65üstü.xlsx.” Kampanya mı, liste mi, anlamıyorsun.' },
+          { yer: 'saksi', ad: 'Sarkıt lamba', t: 'Sarkıt lambanın kablosuna yarım yırtılmış bir tiyatro bileti sıkıştırılmış: “Hamlet, öğrenci gösterisi, 2019.” Arkasında Duru’nun yazısıyla “sonra” yazıyor.' },
           { yer: 'kolon', ad: 'Beton kolon', t: 'Kolonda asılı bir afiş: “Ortalama görüşme süresi: 3:50. Hedef: 2:30. Gülümseyin, sesinizden anlaşılır.”' },
-          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencereden Mecidiyeköy’ün trafiği görünüyor. Kırmızı stop lambaları köprüye kadar uzanıyor.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda bir kahve lekesi. Biri üstüne “Duru değil” yazan bir post-it yapıştırmış.' },
-          { yer: 'buyuk_saksi', ad: 'Büyük saksı', bos: true, t: 'Büyük saksıda plastik bir ficus. Yaprağında “Sulamayın, gerçek değil” yazıyor.' }] },
+          { yer: 'pencere', ad: 'Koridorun ucu', bos: true, t: 'Koridorun ucundaki pencereden Mecidiyeköy’ün trafiği görünüyor. Kırmızı stop lambaları köprüye kadar uzanıyor.' },
+          { yer: 'hali', ad: 'Fayans zemin', bos: true, t: 'Fayansta bir kahve lekesi. Biri üstüne “Duru değil” yazan bir post-it yapıştırmış.' },
+          { yer: 'buyuk_saksi', ad: 'Siyah sepet', bos: true, t: 'Siyah sepette plastik bir ficus yaprağı. Üstünde “Sulamayın, gerçek değil” yazıyor.' }] },
       choices: [
         { t: 'Masanı topladın, etrafa baktın.', to: 'a0f', sonuc: 'tamam', adim: 'c1_canta.masa', set: 'g1_masa_tamam' },
         { t: 'Masanı aceleyle topladın.', to: 'a0f', set: 'g1_masa_yarim' }] },
