@@ -51,18 +51,48 @@ export const bolum5 = {
       [N, 'Sabahat Teyze’nin dudakları inceliyor. “Kırk yıl yalan söylemedim” diyor. “Bir gün söylerim. Bir gün.” Kuzey setteki aksesuarcıyı arıyor.', 'k5_gun_sahte'],
       [N, 'Sabahat Teyze telefonu alıp Saadet’i arıyor. “Saadet, su kesik” diyor. Telefonu kapatıp yüzünü buruşturuyor. “Saadet inanmadı. Kırk yıldır su kesilmedi bu binada.”', 'k5_gun_ertele'],
       [N, 'Kuzey telefonunu kapatıp sana dönüyor. “Rüstem bir şey istedi” diyor. “Mor ışıklı bir fener. Bizim sette var. Gel, birlikte alalım.”']],
-      next: 'e1' },
+      next: 'e0d' },
+
+    e0d: { set: 'ev', mood: 'safak', on: ['sabahat', 'kuzey'], lines: [
+      [N, 'Tuşlu telefon masada bir kez titriyor. Bir mesaj: “Sabahat Hanım, altın gününüz kutlu olsun. Saadet Hanım’a selamlar. Kuryemiz bugün uğrayabilir.”'],
+      ['sabahat', 'Benim günüme selam yolluyor. Kırk yıl kimse selam yollamadı, şimdi bir dolandırıcı yolluyor.'],
+      [N, 'Kuzey telefonu alıp ekrana bakıyor. “Kurye bugün mü?” diyor. “Kadınlar buradayken mi?” Elindeki börek tepsisini masaya bırakıyor.'],
+      [N, 'Mesajın altında imleç yanıp sönüyor. Cevap yazarsan biri gelecek; yazmazsan belki yine gelecek.'],
+      [N, 'Sabahat Teyze gözlüğünü takıp mesajı bir kez daha okuyor. “Saadet’in adını nereden biliyor?” diyor, kimseye değil.'],
+      [N, 'Börek tepsisinden yükselen buhar telefonun ekranını buğuluyor. Kuzey ekranı kolunun yeniyle siliyor ve telefonu yeniden babaannesinin önüne koyuyor.']],
+      ipucu: 'Bir mesaj kapıyı açar ya da kapatır. Ne yaptığın, öğleden sonra zilin çalıp çalmayacağını değiştirebilir.',
+      choices: [
+        { t: 'Sabahat Teyze olarak yaz: “Teşekkürler oğlum. Kuryeyi ikide bekliyorum.”', to: 'e1', set: 'c5_sms_yem', guven: { rustem: +1 } },
+        { t: 'Mesajın ekran görüntüsünü Rüstem’e yolla, cevap yazma.', to: 'e1', set: 'c5_sms_rustem' },
+        { t: 'Mesajı sil. Bugün o adam bu evde yok.', to: 'e1', set: 'c5_sms_sil', guven: { sabahat: +1 } }] },
 
     e1: { set: 'resmi_daire', on: ['rustem'], lines: [
       [N, 'Rüstem telefonda; sesi bir arabanın içinden geliyor, arkada telsiz ve bir simitçi.'],
       ['rustem', 'Bir şey daha. Bu çeteler altın günlerini sever. Bugün kapıya biri gelebilir, kargocu kılığında. Ben saat birden itibaren apartmanın altındayım. Kimse kahramanlık yapmasın.'],
       ['rustem', 'Mor ışıklı fener de lazım. Sahte altının üstüne bir işaret koyacağız, ileride lazım olur.'],
       ['rustem', 'Videoyu savcıya gösterdim. Pazartesi saat on dörtte dokuzuncu kata arama izni çıkıyor. İki gün dayanın.', 'k4_panel_foto'],
-      ['rustem', 'Savcı “bir ekran görüntüsü yok mu” diyor. Yok. Pazartesiye bir şey bulmam lazım. Bir isim, bir liste, bir şey.', 'k4_panel_bak']],
+      ['rustem', 'Savcı “bir ekran görüntüsü yok mu” diyor. Yok. Pazartesiye bir şey bulmam lazım. Bir isim, bir liste, bir şey.', 'k4_panel_bak'],
+      ['rustem', 'Mesajın görüntüsünü aldım. Kurye gelirse ikide gelir; bunlar dakiktir, çağrı merkezi gibi çalışırlar.', 'c5_sms_rustem'],
+      ['rustem', 'Bir de şunu bil: Sabahat Hanım’a cevap yazmışsın. İyi. Çağırdığın adamı ben karşılarım.', 'c5_sms_yem']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Kahramanlık yok.', y: 1, cevap: 'Aferin. Bir kere de söz dinle.' }, { t: '(not al)', y: 0 }, { t: 'Kargocu mu?', y: 0, cevap: 'Kargocu. Her zaman kargocu.' }] }],
-      next: 'e2' },
+      next: 'e1b' },
+
+    e1b: { set: 'kuzguncuk', mood: 'gece', on: ['kuzey'], lines: [
+      [N, 'Kuzguncuk’taki setin girişinde bir adam elinde telsizle duruyor; set amiri. Kuzey’i görünce kaşlarını çatıyor.'],
+      [N, 'Kuzey’i perşembe gelmediği için işten çıkarmıştı. Şimdi kapıda, kollarını kavuşturmuş.', 'c3_set_atla'],
+      [N, 'Kuzey sabah beşte setteydi; amir onu görünce başıyla selam veriyor ama gözü senin üstünde. “Sette yabancı istemem” diyor.', '!c3_set_atla'],
+      [N, 'Kuzey’in yüzü gergin. Fener içeride, aksesuarcının masasında; amirin izni olmadan kimse bir şey çıkaramaz.'],
+      [N, 'Yağmur makinesinin hortumu ayaklarınızın dibinden geçiyor. Biri “Sessizlik, çekiyoruz!” diye bağırıyor; amir sesini alçaltıyor.']],
+      ipucu: 'Kapıda bir amir var ve Kuzey ona bir şey borçlu. Ne yaptığın, Kuzey’in bu işte kalıp kalmayacağını değiştirebilir.',
+      choices: [
+        { t: 'Amire doğruyu anlat: “Babaannesi dolandırıldı, polisle çalışıyoruz. Bir fener lazım.”', to: 'e2', set: 'c5_amir_dogru', guven: { kuzey: +1 } },
+        { t: '“Kuzey perşembe benim yüzümden gelmedi. Kızacaksanız bana kızın.”', to: 'e2', set: 'c5_amir_sen', guven: { kuzey: +1 } },
+        { t: 'Kuzey’e bırak. Bir adım geri çekil, bu onun işi ve onun amiri.', to: 'e2', set: 'c5_amir_kuzey' }] },
 
     e2: { set: 'kuzguncuk', mood: 'gece', on: ['kuzey'], lines: [
+      [N, 'Amir bir süre susuyor, sonra telsizini indiriyor. “Polis mi?” diyor. “Fenerin parasını kesmeyeceğim. Kuzey, pazartesi gel.”', 'c5_amir_dogru'],
+      [N, 'Amir sana bakıp gülüyor. “Herkes başkasının suçunu üstlenmez” diyor. “Gir. Ama dokunduğunuz her şeyi geri koyun.”', 'c5_amir_sen'],
+      [N, 'Kuzey amirle iki dakika konuşuyor. Amir başını sallıyor; Kuzey dönerken “Pazartesiye kadar deneme süresi” diye fısıldıyor.', 'c5_amir_kuzey'],
       [N, 'Kuzguncuk, öğleye doğru. Ahşap evlerin arasında bir dizi seti kurulmuş: kablolar, kamyonlar ve yapay bir yağmur makinesi. Gündüz sahnesi gece gibi çekiliyor; pencerelere siyah perdeler gerilmiş.'],
       [N, 'Kuzey bir ışık kutusunu açıp sana mor camlı bir fener uzatıyor. Sonra aksesuarcının masasını gösteriyor: bir kutu sahte çeyrek, bir kutu sahte bilezik.'],
       ['kuzey', 'Aksesuarcı her sahte parçaya mor ışıkta görünen bir harf yazar. S. Bir gece biri gerçek sanıp evine götürmüş, o günden beri.'],
@@ -99,7 +129,8 @@ export const bolum5 = {
       [N, 'Kuzey lambayı çevirip ışığı sana veriyor. Yağmur damlaları ışıkta altın gibi parlıyor. “Gölgesiz” diyor. “İlk kez birini gölgesiz çektim.”', 'set_isik'],
       [N, 'Bir şemsiye kapıp Kuzey’in kolundan çekiyorsun. Şemsiye ikinize küçük; ikiniz de yarı ıslak, yarı kuru, gülerek setin dışına koşuyorsunuz.', 'set_kos'],
       [N, 'Kuzey cebinden telefonunu çıkarıyor. Saat on bir buçuk. “Babaanneme yetişelim” diyor. “Börekler bizi bekler, kadınlar beklemez.”'],
-      [N, 'Kuzey sahte çeyrek kutusunu koltuğunun altına alıyor.', 'k5_gun_sahte']],
+      [N, 'Kuzey sahte çeyrek kutusunu koltuğunun altına alıyor.', 'k5_gun_sahte'],
+      [N, 'Çıkarken amir Kuzey’in omzuna vuruyor. “Suçunu üstlenen biri olsun hep yanında” diyor; sana göz kırpıyor.', 'c5_amir_sen']],
       next: 'e3' },
 
     e3: { set: 'ev', mood: 'safak', on: ['sabahat', 'duru'], lines: [
@@ -109,7 +140,34 @@ export const bolum5 = {
       ['sabahat', 'Bu kız benim sesimi benden iyi yapıyor. Telefonda kırk yedi dakika beni oynamış, öyle mi? Bir de fasulyeyi benim tarifimle anlatmış.'],
       [N, 'Sabahat Teyze Duru’nun yanağındaki unu siliyor. Bir annenin, bir babaannenin el hareketi.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Dördüncüsü güzel.', y: 1, cevap: 'Değil mi? Bana yakışıyor.' }, { t: '(un al)', y: 0 }, { t: 'Sen yufkadan anlamazsın.', y: -1, cevap: 'Anlamam. Ama oynarım.' }] }],
-      next: 'e4' },
+      next: 'e3a' },
+
+    e3a: { set: 'ev', mood: 'safak', on: ['duru'], lines: [
+      [N, 'Duru oklavayı bırakıp telefonunu gösteriyor. Ekranda bir ilan: “Netiş Çağrı Hizmetleri. Tecrübeli, sesi güzel temsilci aranıyor. Pazartesi başlangıç.”'],
+      [N, 'Hamdi Abi’nin büfesindeki gazetede dolma kalemle daire içine alınmış ilanın aynısı. Bu sefer internette.', 'c4_ilan_al'],
+      [N, 'Hamdi Abi’ye bıraktığın gazetenin fotoğrafındaki ilanın aynısı. Bu sefer internette.', 'c4_ilan_hamdi'],
+      ['duru', 'Bu ilan bana bakıyor. Sesi güzel, tecrübeli. İkisi de benim. Başvursam? Dokuzuncu kata içeriden bakarız.'],
+      [N, 'Duru’nun yanağında hâlâ un var. Sesi şakacı ama gözleri ciddi; bütün gece düşünmüş gibi.'],
+      [N, 'Sabahat Teyze mutfağın kapısından başını uzatıyor. “Ne fısıldaşıyorsunuz? Yufka soğuyor” diyor ve geri çekiliyor.'],
+      [N, 'Oklava tezgâhtan yuvarlanıp yere düşüyor. Duru eğilip almıyor; telefonu bırakmadan sana bakıyor.']],
+      ipucu: 'Duru dokuzuncu kata girmek istiyor. Ne dediğin, pazartesi orada kimin kulağında kimin sesi olacağını değiştirebilir.',
+      choices: [
+        { t: '“Başvur. Ama ben her an kulağında olacağım.”', to: 'e3b', set: 'c5_duru_basvur', guven: { duru: +1 } },
+        { t: '“Duru, bu adam asansörde kanaryayı sordu. Tehlikeli.”', to: 'e3b', set: 'c5_duru_tehlike' },
+        { t: '“Önce Rüstem’e soralım. Bir plan olmadan girme.”', to: 'e3b', set: 'c5_duru_plan', guven: { rustem: +1 } }] },
+
+    e3b: { set: 'apartman', on: ['fusun'], lines: [
+      [N, 'Sabahat Teyze seni ikinci kata yolluyor: Füsun Hanım’dan ödünç verdiği on iki çay bardağını alacaksın.'],
+      [N, 'Füsun Hanım kapıyı açıyor. Bardaklar bir tepside, hepsi parlatılmış. Kendisi lacivert elbisesini giymiş ama ayakkabısını giymemiş.'],
+      ['fusun', 'Bugün bir şey söyleyeceğim. Hepsinin önünde. Belki. Söylemezsem kimse bilmez, ama ben bilirim.'],
+      ['fusun', 'Merdivende bana “Buradayım” demiştin. Hâlâ orada mısın?', 'c3_fusun_sen'],
+      [N, 'Füsun Hanım tepsiyi sana uzatırken eli bardakları birbirine vurduruyor. İnce, cam bir ses.'],
+      [N, 'Kapının arkasında bir çift ayakkabı duruyor; lacivert, alçak topuklu, hiç giyilmemiş gibi parlak.']],
+      ipucu: 'Füsun Hanım iki yıldır bir şey taşıyor. Ne dediğin, bunu bugün kimin önünde bırakacağını değiştirebilir.',
+      choices: [
+        { t: '“Söyleyin Füsun Hanım. Ben salonda yanınızda olurum.”', to: 'e4', set: 'c5_fusun_cesaret', guven: { sabahat: +1 } },
+        { t: '“Kimseye söylemek zorunda değilsiniz.”', to: 'e4', set: 'c5_fusun_sakla' },
+        { t: 'Bir şey söyleme. Ayakkabılarını kapının önüne koy, bekle.', to: 'e4', set: 'c5_fusun_ayakkabi' }] },
 
     e4: { set: 'apartman', on: ['fusun', 'duru'], lines: [
       [N, 'Saat bir buçuk. Merdiven boşluğu kızarmış tereyağı kokuyor. Kadınlar birer birer geliyor; ellerinde tepsiler, çantalarında gözlükler.'],
@@ -140,7 +198,9 @@ export const bolum5 = {
     e5c: { set: 'ev', on: ['sabahat', 'fusun'], sure: 10, lines: [
       ['fusun', 'İki yıl önce. Beni de aradılar. Polisim dediler, hesabın terör soruşturmasında dediler. Bir kargocu geldi, kırk bin lira verdim. Kimseye söylemedim.'],
       ['fusun', 'Kızıma söylemedim, Sabahat’e söylemedim. Bel seksen iki derim ya, seksen altı. Onu da söylemedim. Bu da öyle bir şey işte.'],
-      [N, 'Füsun Hanım ellerini yüzüne kapatıyor. Ruju fincanın kenarında kalmış. Sabahat Teyze ona doğru bir adım atıyor, sonra duruyor.']],
+      [N, 'Füsun Hanım ellerini yüzüne kapatıyor. Ruju fincanın kenarında kalmış. Sabahat Teyze ona doğru bir adım atıyor, sonra duruyor.'],
+      [N, 'Füsun Hanım konuşurken gözü bir an sana kayıyor. Merdivende ona söylediğin gibi salonda, onun yanındasın.', 'c5_fusun_cesaret'],
+      [N, 'Merdivende ona “Kimseye söylemek zorunda değilsiniz” demiştin. Yine de söyledi; kimse zorlamadan.', 'c5_fusun_sakla']],
       ipucu: 'İki yıllık bir sır ortaya çıktığında ilk dokunuş da ilk soru kadar önemlidir.',
       choices: [
         { t: 'Bir şey söyleme. Sabahat Teyze’nin elini Füsun Hanım’ın eline koy.', to: 'e5d', set: 'fusun_saril', varsayilan: true, guven: { sabahat: +1 } },
@@ -164,7 +224,9 @@ export const bolum5 = {
     e6: { set: 'apartman', mood: 'gergin', on: ['rustem'], lines: [
       [N, 'Saat ikiyi bir geçe zil çalıyor; bir kez, kısa ve kibar. Salonda on iki kadın aynı anda susuyor.'],
       [N, 'Kapı deliğinde kargo yeleği giymiş bir adam var. Sol kaşında bir yara izi; elinde boş bir koli. Yeleğin üstünde Kargoyol yazıyor.'],
-      [N, 'Füsun Hanım’ın eli Sabahat Teyze’nin kolunda kasılıyor. Merdivenin altından Rüstem’in sessiz adımları geliyor; kimse kapıyı açmazsa adam gidecek.']],
+      [N, 'Füsun Hanım’ın eli Sabahat Teyze’nin kolunda kasılıyor. Merdivenin altından Rüstem’in sessiz adımları geliyor; kimse kapıyı açmazsa adam gidecek.'],
+      [N, 'Sabah Sabahat Teyze adına yazdığın mesaj aklında: “Kuryeyi ikide bekliyorum.” Saat ikiyi bir geçiyor. Gelen o.', 'c5_sms_yem'],
+      [N, 'Sabah mesajı silmiştin. Adam yine de gelmiş; bunlar cevap beklemez, takvime bakar.', 'c5_sms_sil']],
       ipucu: 'Kapıyı kimin açtığı, o kapının ardındaki adama kimin yüzünü göstereceğini belirler.',
       choices: [
         { t: 'Kapıyı sen aç. Kargoyol’dansın. “Hangi şubeden geldin arkadaş?”', to: 'e6b', set: 'kapi_sen', adim: 'c5_gun.kapi', guven: { rustem: +1 } },
@@ -186,14 +248,34 @@ export const bolum5 = {
       ['fusun', 'Açın. Bir de bir şey yazın dosyaya. Belim seksen altı. Seksen iki değil. Yazın onu da.'],
       [N, 'Rüstem gülmeden defterine yazıyor: “Bel seksen altı.” Sabahat Teyze gülüyor, sonra Füsun Hanım da.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Seksen altı da güzel.', y: 1, cevap: 'Güzel tabii. Seksen iki yalan.' }, { t: '(gül)', y: 1 }, { t: 'Bu dosyaya girmez.', y: -1, cevap: 'Girer. Her şey girer.' }] }],
-      next: 'e7' },
+      next: 'e6c' },
+
+    e6c: { set: 'apartman', mood: 'gergin', on: ['rustem'], lines: [
+      [N, 'Polis arabası kapıda beklerken sahte kargocunun telefonu Rüstem’in cebinde çalmaya başlıyor. Ekranda tek kelime: Savcı.'],
+      [N, 'Rüstem telefonu çıkarıp sana uzatıyor. “Kargocu sustu” diyor. “Ama telefonu konuşabilir.”'],
+      ['rustem', 'Açarsan sesini çıkarma. Açmazsan da bir şey olmaz. Ama kırk saniye çalarsa şüphelenir.'],
+      [N, 'Telefon avucunda titriyor. Kapıda Duru, hırkasının düğmesini parmaklarının arasında çeviriyor.'],
+      [N, 'Salondan Sabahat Teyze’nin sesi geliyor: “Kim arıyor? O mu?” On iki kadın aynı anda susuyor.']],
+      ipucu: 'Savcı Bey kuryesini arıyor. Ne yaptığın, onun pazartesiye kadar ne bileceğini değiştirir.',
+      choices: [
+        { t: 'Aç ve sus. Dinle.', to: 'e7', set: 'c5_tel_dinle', guven: { rustem: +1 } },
+        { t: 'Telefonu Duru’ya ver. Kargocunun sesini yapabilir mi?', to: 'e7', set: 'c5_tel_duru', guven: { duru: +1 } },
+        { t: 'Çalsın. Kimse açmasın. Bırak Savcı Bey kuryesini merak etsin.', to: 'e7', set: 'c5_tel_birak' }] },
 
     e7: { set: 'ev', mood: 'gece', son: true, on: ['sabahat', 'fusun', 'kuzey', 'duru'], lines: [
       [N, 'Akşam. Kadınlar gitmedi. Börekler bitti; ikinci demlik, üçüncü demlik. Füsun Hanım’ın kızı haberi duyup gelmiş, annesinin yanında oturuyor.'],
       [N, 'Duru köşede Saadet Hanım’la yufka açıyor; Kuzey salonun lambasını değiştirmiş, gölgesiz bir ışık veriyor. Sabahat Teyze defterin arka sayfasındaki zinciri okuyor.'],
       [N, 'Sahte çeyrekler hâlâ masada. Saadet Hanım birini mor ışığa tutup “S” harfini görüyor ve gülümsüyor. “Sabahat” diyor. “Senin harfin.”', 'k5_gun_sahte'],
       [N, 'Rüstem’den bir mesaj: “Sahte kargocu konuştu. Netiş, dokuzuncu kat. Pazartesi saat on dört. Ama içeride birinin olması lazım. Biri liste görsün.”'],
-      [N, 'Duru mesajı omzunun üstünden okuyor. Bir şey diyecek gibi oluyor, sonra hırkasının düğmesiyle oynuyor.']],
+      [N, 'Duru mesajı omzunun üstünden okuyor. Bir şey diyecek gibi oluyor, sonra hırkasının düğmesiyle oynuyor.'],
+      [N, 'Sonra telefonunu açıp sana gösteriyor: Netiş’e başvurusu gitmiş. “Sesi güzel” kutusuna bir tik atmış.', 'c5_duru_basvur'],
+      [N, 'Kargocunun telefonunu açıp sustuğun kırk saniye aklında. Hattın öbür ucunda kibar ses yalnızca “Alo? Teslim oldu mu?” demişti; sonra bekleme müziği.', 'c5_tel_dinle'],
+      [N, 'Duru kargocunun sesiyle “Teslim tamam abi” demişti; Savcı Bey “Aferin” deyip kapatmıştı. Rüstem bu sefer gerçekten gülmüştü.', 'c5_tel_duru'],
+      [N, 'Kargocunun telefonu akşama kadar on bir kez çaldı. Kimse açmadı. On ikincide sustu.', 'c5_tel_birak'],
+      [N, 'Füsun Hanım kapıda ayakkabılarını giyerken sana bakıyor. Sabah eşiğe koyduğun ayakkabılar bunlar.', 'c5_fusun_ayakkabi'],
+      ['duru', 'Tehlikeli dedin, biliyorum. Ama sen de çantayı açtın, telefonu açtın. Sıra bende.', 'c5_duru_tehlike'],
+      ['duru', 'Rüstem’e sordum. “Bir planla gir” dedi. Plan sensin.', 'c5_duru_plan'],
+      [N, 'Kuzey lambanın altında, set amirinden bir mesaj okuyor: “Pazartesi gel.” Sana gösterip gülümsüyor.', 'c5_amir_dogru']],
       gelecek: 'Pazartesi saat on dört. Dokuzuncu katta bir liste var ve birinin onu görmesi lazım. Duru hırkasını giymiş bile.' }
   }
 };

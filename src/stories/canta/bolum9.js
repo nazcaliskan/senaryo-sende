@@ -40,9 +40,23 @@ export const bolum9 = {
       [N, 'Çantanda bir kurye yeleği var. Rüstem’in planı: bodrumdaki teslimde kurye sen olacaksın.', 'rustem_plan_sen'],
       ['kuzey', 'Şalter bodrumda, mutfağın arkasında. Takı töreni dokuzda. Rüstem arka sokakta. Masa on dört şurada, sahnenin yanında.'],
       ['duru', 'Ben teyzelerin masasındayım. Bir şey olursa kanarya diyeceğim. Kanarya, kaç demek.']],
-      next: 'i0c' },
+      next: 'i0b' },
+
+    i0b: { set: 'gazino', mood: 'gece', on: ['kuzey'], lines: [
+      [N, 'Kapıda düğün fotoğrafçısı seni yakalıyor. “Damat tarafı mı, gelin tarafı mı? Fark etmez, gülümseyin!” Flaş patlıyor.'],
+      [N, 'Fotoğrafçı seni gelinin kuzenleriyle yan yana dizmeye çalışıyor. Kuzey arkada, kolunu ceketinin içine saklamış, gülmemek için dudağını ısırıyor.'],
+      [N, 'Salonun öbür ucunda masa on dört hâlâ boş. Fotoğraf bir iz; yarın biri bu fotoğrafa bakabilir.'],
+      [N, 'Fotoğrafçının yardımcısı bir sonraki grubu çağırıyor. Flaşın beyazı gözünün önünde bir süre daha kalıyor.']],
+      ipucu: 'Bir düğün fotoğrafı her şeyi kaydeder. Ne yaptığın, bu gecenin hangi karede kalacağını değiştirir.',
+      choices: [
+        { t: 'Poz ver. Kuzenlerin arasında, kocaman gülümse.', to: 'i0c', set: 'c9_foto_poz' },
+        { t: 'Kuzey’in arkasına geç. “Ben ışıkçının asistanıyım.”', to: 'i0c', set: 'c9_foto_isikci' },
+        { t: 'Fotoğrafçıya masa on dördü göster: “Şu masayı çekin, akşam boyunca.”', to: 'i0c', set: 'c9_foto_masa' }] },
 
     i0c: { set: 'gazino', mood: 'gece', on: ['duru'], lines: [
+      [N, 'Fotoğrafçı seni kuzenlerin ortasına yerleştirip üç kare çekiyor. Birinde gözlerin kapalı; fotoğrafçı “O da güzel” diyor.', 'c9_foto_poz'],
+      [N, 'Fotoğrafçı Kuzey’le seni “ışık ekibi” diye bir kenara yazıyor. Kuzey sana bir spot uzatıyor, kimse sorgulamıyor.', 'c9_foto_isikci'],
+      [N, 'Fotoğrafçı omuz silkip masa on dörde objektifini çeviriyor. “Akşam boyunca” diye tekrarlıyor; parasını gelinin annesinden alacak.', 'c9_foto_masa'],
       [N, 'Masa on dörde oturuyorsun. Masada henüz kimse yok, yalnızca bir kart ve bir kadeh. Sonra ellilerinde bir kadın gelip karşına oturuyor: kocaman bir topuz, pullu bir elbise.'],
       [N, 'Kadın sana bakıp gülümsüyor. “Gelinin annesiyim” diyor. “Bu masayı damadın eski iş arkadaşları için ayırdık. Siz kimin tarafısınız?”'],
       [N, 'Masa kartında “damat tarafı” yazıyor. Kadın bekliyor.']],
@@ -57,9 +71,24 @@ export const bolum9 = {
       [N, 'Kadın masanın öbür ucuna bakıyor. “Damadın iş arkadaşları hiç gelmez” diyor. “Bu masa hep boş kalır.” Sana bir lokum uzatıyor.', 'taraf_damat'],
       [N, 'Kadın kahkahayı basıyor. “Kargo tarafı!” diyor. “Bizim kargomuz hiç gelmedi zaten. Kalın, belki gelir.”', 'taraf_kargo'],
       [N, 'Yedi buçukta gelin ve damat giriyor. Bir sis makinesi, bir ışık şovu, bir şarkı. Kuzey salonun köşesinde ışıkçının yanında, kolunun askısını çıkarmış.']],
-      next: 'g9sohbet' },
+      next: 'i0e' },
+
+    i0e: { set: 'gazino', mood: 'gece', lines: [
+      [N, 'Masanın altından küçük bir çocuk çıkıyor; papyonu yana kaymış, gözleri dolu. Gelinin yeğeni. Avucunu açıp gösteriyor: boş.'],
+      [N, '“Yüzük kutusu bendeydi” diyor, fısıldayarak. “Kutu burada ama yüzük düştü. Annem beni öldürür.” Halının desenleri kırmızı ve altın; bir yüzük orada kaybolur.'],
+      [N, 'Sahnede sunucu mikrofona üfleyip “Birazdan yüzük töreni” diyor.'],
+      [N, 'Çocuğun annesi masaların arasından bakınıyor. Çocuk sana sokulup sesini kısıyor: “Söyleme.”'],
+      [N, 'Orkestra yüzük töreninin müziğini başlatıyor; dört nota, sonra bir keman. Çocuk yutkunuyor.']],
+      ipucu: 'Bir çocuk, bir halı, bir yüzük. Ne yaptığın, birazdan sahnede neyin olacağını değiştirir.',
+      choices: [
+        { t: 'Dizlerinin üstüne çök, halıyı elinle tara.', to: 'g9sohbet', set: 'c9_yuzuk_sen' },
+        { t: 'Kuzey’e işaret et: “Bir spot. Yere. Şimdi.”', to: 'g9sohbet', set: 'c9_yuzuk_isik' },
+        { t: 'Çocuğu teyzelerin masasına götür. “Bu teyzeler kırk yıldır yüzük arar.”', to: 'g9sohbet', set: 'c9_yuzuk_teyze' }] },
 
     g9sohbet: { set: 'gazino', mood: 'disko', lines: [
+      [N, 'Yüzük masa ayağının dibinde, halının bir ilmeğine takılmış. Çocuk onu kapıp koşuyor; arkasından dönüp sana el sallıyor.', 'c9_yuzuk_sen'],
+      [N, 'Kuzey’in spotu bir anda halıya düşüyor; yüzük ışıkta bir yıldız gibi parlıyor. Bütün masa “Oooo” diyor, çocuk utanarak gülüyor.', 'c9_yuzuk_isik'],
+      [N, 'Füsun Hanım gözlüğünü takıp masanın altına eğiliyor ve on saniyede yüzüğü buluyor. “Menekşe saksısında küpe bulan kadınım ben” diyor.', 'c9_yuzuk_teyze'],
       [N, 'Telefonun titriyor. Duru, teyzelerin masasından, on metre öteden yazıyor.']],
       ipucu: 'Duru teyzelerin masasında. Onlara ne söyleyeceğine sen karar ver.',
       oyun: { tur: 'sohbet', kim: 'duru', soru: 'Duru teyzelerin masasından yazıyor.', akis: [
@@ -101,9 +130,22 @@ export const bolum9 = {
       ['cuneyt', 'Ben de buldum. Herkesi buldum. Herkesin annesini.', 'k9_masa_oyala'],
       [N, 'Cüneyt Bey telefonuna bakıyor, sonra sana. Bir an sesi titriyor. “Kibar bir cümleydi” diyor. “Benimdi.” Telefonu itmeden kalkıp sahnenin arkasına yürüyor.', 'k9_masa_kayit'],
       [N, 'Saat dokuz. Orkestra takı töreni için davul çalıyor. Kuzey salonun köşesinde, şalterin kumandası elinde, sana bakıyor.']],
-      next: 'i2' },
+      next: 'i1d' },
+
+    i1d: { set: 'gazino', mood: 'gece', lines: [
+      [N, 'Gelinin annesi koşarak masaya geliyor; pullu elbisesi her adımda şıngırdıyor. Takı tepsisini taşıyacak yeğeni ortadan kaybolmuş.'],
+      [N, '“Siz tutar mısınız?” diyor, tepsiyi kucağına bırakmadan. “Sahnede, gelinin yanında. İki dakika. Kimse bir şey sormaz.”'],
+      [N, 'Sahnenin yanındaki kapı, bodrum merdiveninin kapısı. Tepsiyle sahnede durursan o kapı tam önünde olacak.'],
+      [N, 'Tepside kırmızı kurdeleli çeyrekler, bir de boş bir bilezik kutusu. Kutunun içinde yalnızca bir pamuk var.']],
+      ipucu: 'Bir tepsi seni sahneye çıkarır; sahne her şeyi görür. Ne yaptığın, takı töreninde nerede duracağını değiştirir.',
+      choices: [
+        { t: 'Tepsiyi al, sahneye çık.', to: 'i2', set: 'c9_tepsi_sen' },
+        { t: '“Duru tutsun. Benim elim titrer.”', to: 'i2', set: 'c9_tepsi_duru' },
+        { t: '“Kusura bakmayın, ben masadan kalkamam. Misafirim bekliyor.” Masa on dördü göster.', to: 'i2', set: 'c9_tepsi_yok' }] },
 
     i2: { set: 'gazino', mood: 'gergin', on: ['kuzey', 'duru'], lines: [
+      [N, 'Tepsi elinde, sahnenin kenarındasın. Takı kuyruğu önünden akıyor; bodrumun kapısı iki adım ötede.', 'c9_tepsi_sen'],
+      [N, 'Duru tepsiyle sahnede, Sabahat Teyze’nin sesiyle gelinle şakalaşıyor. Gözü bir an bile kapıdan ayrılmıyor.', 'c9_tepsi_duru'],
       [N, 'Takı töreni başlıyor. Sahnede gelin ve damat; önlerinde bir kuyruk, herkesin elinde bir çeyrek, bir bilezik. Cüneyt Bey kuyruğun arkasından sahnenin yanındaki kapıya süzülüyor.'],
       [N, 'Kapının arkası bodrum merdiveni. Kuzey kulaklığında: “Söndüreyim mi? Bir saniye karanlık olur, kimse bir şey görmez, ama gelin de görmez.”'],
       [N, 'Gelin boynuna takılan bir çeyreğe bakıp gülüyor. Annesi alkışlıyor.']],
@@ -117,10 +159,26 @@ export const bolum9 = {
       [N, 'Işıklar yanmaya devam ediyor. Gelin gülüyor, halay başlıyor. Duru teyzelerin masasından kalkıp yanına geliyor.', 'isik_yok'],
       ['duru', 'Kanarya. Kanarya diyorum. Aşağı indi, elinde bir çanta.'],
       [N, 'Sahnenin yanındaki kapı aralık kalmış. Arkasından beton bir merdiven aşağı iniyor.']],
-      next: 'i2c' },
+      next: 'i2e' },
+
+    i2e: { set: 'gazino', mood: 'gergin', on: ['duru'], lines: [
+      [N, 'Kapının önünde önlüklü, iri bir aşçı duruyor; elinde bir tepsi sarma. Kapıyı gövdesiyle kapatmış.'],
+      [N, '“Mutfağa misafir giremez” diyor. “Bodrum zaten kapalı. Patron öyle dedi.”'],
+      [N, 'Merdivenin dibinden bir kasa kapağının gıcırtısı geliyor. Duru arkanda, kulağına eğiliyor: “Otuz saniye.”'],
+      [N, 'Kuzey ışık kumandasını cebine koyup arkana geçiyor. Alçılı kolu ceketinin içinde, sağlam eli kapının kenarında.'],
+      [N, 'Aşçının tepsisindeki sarmalardan biri yere düşüyor. Kimse eğilip almıyor.'],
+      [N, 'Arkadan, salondan, takı töreninin alkışı geliyor; sunucu bir isim daha okuyor.']],
+      ipucu: 'Bir aşçı, bir tepsi, bir kapı. Nasıl geçtiğin, aşağıda kimin seni duyacağını değiştirir.',
+      choices: [
+        { t: '“Işık ekibindenim. Şalter aşağıda, takı töreni karanlıkta kalacak.”', to: 'i2c', set: 'c9_asci_isik' },
+        { t: 'Duru’ya bak. Gelinin annesinin sesi lazım.', to: 'i2c', set: 'c9_asci_duru' },
+        { t: 'Tepsiden bir sarma al, ye. “Elinize sağlık.” Aşçı gülerken yanından geç.', to: 'i2c', set: 'c9_asci_sarma' }] },
 
     i2c: { set: 'mahzen', mood: 'gergin', on: ['kuzey', 'duru'], lines: [
       [N, 'Bodrum merdiveni dar ve beton; bir floresan yanıp sönüyor. Aşağıdan et dolaplarının uğultusu ve bir kasanın kapağının gıcırtısı geliyor.'],
+      [N, 'Aşçı “Şalter” kelimesini duyunca kenara çekilmişti; kimse bir düğünü karanlıkta bırakmak istemez.', 'c9_asci_isik'],
+      [N, 'Duru gelinin annesinin sesiyle “Bırak geçsinler, Yaşar!” demişti. Aşçı tepsiyi düşürmemek için iki adım geri sıçramıştı.', 'c9_asci_duru'],
+      [N, 'Sarmanın tadı hâlâ ağzında. Aşçı arkandan “Bir tane daha al, aç kalma” diye sesleniyor.', 'c9_asci_sarma'],
       [N, 'Rüstem arka sokakta; buraya gelmesi otuz saniye sürer. Kuzey arkanda, sağlam koluyla korkuluğu tutuyor. Duru kapıda.'],
       [N, 'Cebinde Cüneyt Bey’in gümüş anahtarı var.', 'k9_masa_anlasma'],
       [N, 'Otuz saniye. Ya da şimdi.']],
@@ -185,23 +243,59 @@ export const bolum9 = {
       ['kuzey', 'Vapurda atladığında ben de atlayacaktım. Sonra bir şey beni tuttu. İyi ki tuttu. Seni bu kapıda görmek için.'],
       [N, 'Tayfun güldüğünde yüzü yirmi üç yaşına dönüyor, belki daha genç. Yukarıdan bir oyun havası iniyor.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Bu bitti, evet.', y: 1, guven: { tayfun: +1 }, cevap: 'Tamam. Tamam.' }, { t: '(yanına otur)', y: 1 }, { t: 'Borç da biter.', y: 0, cevap: 'Annem de öyle diyor.' }] }],
-      next: 'i5' },
+      next: 'i4d' },
+
+    i4d: { set: 'mahzen', mood: 'gergin', on: ['rustem', 'tayfun'], lines: [
+      [N, 'Rüstem Saadet Hanım’ın bileziğini bir delil poşetine koymadan önce avucunda tartıyor. “Bu bir dosya” diyor. “Ama bir de bir kadının kırk yılı.”'],
+      ['rustem', 'Kanuna göre delil. Bir hafta sonra sahibine gider. Ama bu gece yukarıda o kadın halay çekiyor.'],
+      [N, 'Tayfun merdivenden bileziğe bakıyor. Vapurda içindeki yazıyı okuyan oydu.'],
+      [N, 'Yukarıdan davul sesi iniyor; birisi halaya başlamış. Bileziğin sahibi şu an o halkanın içinde.']],
+      ipucu: 'Bir bilezik bir dosyaya da girebilir, bir bileğe de. Ne yaptığın, bu gecenin nasıl hatırlanacağını değiştirir.',
+      choices: [
+        { t: '“Bir fotoğrafını çekin, bu gece Saadet Hanım’a verelim. Tutanağa ben imza atarım.”', to: 'i5', set: 'c9_bilezik_saadet' },
+        { t: '“Kanun neyse o. Bir hafta beklesin. Ama Saadet Hanım’a bu gece söyleyin, bulundu deyin.”', to: 'i5', set: 'c9_bilezik_kanun' },
+        { t: 'Tayfun’a bak: “Sen ver. Okuduğun yazının sahibine.”', to: 'i5', set: 'c9_bilezik_tayfun' }] },
 
     i5: { set: 'gazino', on: ['kuzey', 'duru', 'sabahat', 'fusun'], lines: [
       [N, 'Saat on. Yukarıda düğün sürüyor; orkestra bir oyun havası çalıyor. Kimse aşağıda ne olduğunu bilmiyor; bilmeleri de gerekmiyor.'],
       [N, 'Füsun Hanım pistin ortasında halay başı, mendil elinde. Sabahat Teyze bir sandalyeye oturmuş, nefes nefese gülüyor.'],
       ['sabahat', 'Kırk yıl önce bu salonda bir gelinlik diktim. Bu gece bir halay çektim. Çantadan çıkan altınlar bu salona sığar mı?'],
       [N, 'Gelinin annesi Sabahat Teyze’yi görünce koşup boynuna sarılıyor. “Terzim!” diyor. Bütün masa ayağa kalkıyor.', 'taraf_gelin'],
-      [N, 'Kuzey yanına gelip ışıkçının yerini işaret ediyor. “Bir şarkı” diyor. “Sonra gidelim.” Duru Füsun Hanım’ın kolundan tutup halaya katılıyor.']],
+      [N, 'Kuzey yanına gelip ışıkçının yerini işaret ediyor. “Bir şarkı” diyor. “Sonra gidelim.” Duru Füsun Hanım’ın kolundan tutup halaya katılıyor.'],
+      [N, 'Saadet Hanım halayın ortasında bileğini havaya kaldırıyor. Kırkıncı yıl bileziği bileğinde; Rüstem bir fotoğrafını çekip tutanağa iliştirmiş.', 'c9_bilezik_saadet'],
+      [N, 'Tayfun yukarı çıkıp Saadet Hanım’ın önünde duruyor, bileziği iki eliyle uzatıyor. “İçindeki yazıyı okudum” diyor. “Özür dilerim.” Saadet Hanım onu yanağından öpüyor.', 'c9_bilezik_tayfun'],
+      [N, 'Rüstem Saadet Hanım’a bileziğin poşetteki fotoğrafını gösteriyor. “Bir hafta” diyor. Saadet Hanım “Kırk yıl bekledim, bir hafta beklerim” diyor.', 'c9_bilezik_kanun']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Sığar teyze.', y: 1, cevap: 'Sığar. Bu salon her şeye sığar.' }, { t: '(halaya katıl)', y: 1 }, { t: 'Yarın sayarız.', y: 0, cevap: 'Yarın. Bu gece halay.' }] }],
-      next: 'i6' },
+      next: 'i5b' },
+
+    i5b: { set: 'gazino', mood: 'disko', on: ['kuzey', 'duru', 'fusun'], lines: [
+      [N, 'Orkestra bir oyun havasından yavaş bir şarkıya geçiyor. Halay dağılıyor; pistte çiftler kalıyor.'],
+      [N, 'Füsun Hanım mendilini sana uzatıyor: “Halay başı ol, bir tur daha.” Kuzey ışıkçının yanından iniyor, ceketini düzeltiyor. Duru elinde iki bardak limonata, sana bakıyor.'],
+      [N, 'Avizenin ışığı Kuzey’in kurduğu spotla karışıyor. Bütün salon yarı karanlık, yarı altın.'],
+      [N, 'Sabahat Teyze sandalyesinden sana bakıp gülümsüyor; seçimini bekler gibi değil, görmüş gibi.']],
+      ipucu: 'Gece bitmek üzere. Kiminle bir şarkı geçirdiğin, yarın sabah kimin aklında kalacağını değiştirir.',
+      choices: [
+        { t: 'Füsun Hanım’ın mendilini al, halayı yeniden başlat.', to: 'i6', set: 'c9_son_halay' },
+        { t: 'Kuzey’e elini uzat. Yavaş şarkı.', to: 'i6', set: 'c9_son_kuzey' },
+        { t: 'Duru’nun limonatasını al, pistin kenarında onunla otur.', to: 'i6', set: 'c9_son_duru' }] },
 
     i6: { set: 'sokak', mood: 'gece', son: true, on: ['kuzey', 'duru', 'rustem'], lines: [
+      [N, 'Son şarkıda Füsun Hanım’la halayın başındaydın; mendil havadaydı. Davulcu temposunu senin için artırmıştı.', 'c9_son_halay'],
+      [N, 'Son şarkıda Kuzey’in sağlam eli belindeydi, alçılı kolu omzunda. Spotu kimse tutmuyordu; ilk kez ikiniz de gölgedeydiniz.', 'c9_son_kuzey'],
+      [N, 'Son şarkıda Duru pistin kenarında omzunu omzuna dayamıştı. “Bugün kendi sesimle konuştum” demişti. “Bir kere bile Derya olmadım.”', 'c9_son_duru'],
       [N, 'Gece yarısı, Altın Saray’ın önü. Davul zurna susmuş, gelin arabası gitmiş. Kaldırımda bir kutu lokum, bir yığın konfeti.'],
       [N, 'Sabahat Teyze kendi atkısını omuzlarına koyuyor. Mor, örgü. “Üşüme” diyor. “Bu hafta çok üşüdün.”'],
       ['rustem', 'Pazartesi Kargoyol’a savcı geliyor. Serkan Bey ifade verecek. Senin ifaden de lazım. Bir de bir şey daha, ama onu pazartesi söylerim.'],
       [N, 'Rüstem arabasına binerken dönüp sana bakıyor. Gülümsemiyor ama bıyığının altında bir şey kıpırdıyor.'],
-      [N, 'Cebinde Cüneyt Bey’in gümüş anahtarı ağırlaşıyor. Bir anlaşmanın da bir hesabı olacak.', 'k9_masa_anlasma']],
+      [N, 'Cebinde Cüneyt Bey’in gümüş anahtarı ağırlaşıyor. Bir anlaşmanın da bir hesabı olacak.', 'k9_masa_anlasma'],
+      [N, 'Telefonuna düğün fotoğrafçısından bir mesaj: “Masa on dört, akşam boyunca. Kırk iki kare.” Rüstem’e iletiyorsun.', 'c9_foto_masa'],
+      [N, 'Telefonuna düğün fotoğrafçısından bir kare geliyor: kuzenlerin ortasında sen, gözlerin kapalı. Altına “Damat tarafı” yazmış.', 'c9_foto_poz'],
+      [N, 'Takı töreninin videosu gelinin annesinin telefonunda: tepsi senin elinde, arkanda aralık bir kapı. Kimse kapıya bakmıyor.', 'c9_tepsi_sen'],
+      [N, 'Gelinin annesi kaldırımda Duru’ya sarılıyor. “Tepsiyi en güzel sen tuttun kızım” diyor; Duru’nun sesi bu sefer kendi sesi.', 'c9_tepsi_duru'],
+      [N, 'Gelinin yeğeni annesinin elinden tutmuş, uyuyakalmak üzere. Geçerken sana yüzüğü gösterir gibi parmağını kaldırıyor.', 'c9_yuzuk_sen'],
+      [N, 'Füsun Hanım kaldırımda herkese yüzüğü nasıl bulduğunu üçüncü kez anlatıyor. Her seferinde menekşe saksısı biraz daha büyüyor.', 'c9_yuzuk_teyze'],
+      [N, 'Kuzey spot kumandasını aşçıya geri veriyor. “Bu gece bir yüzük buldum, bir adam yakaladım” diyor. “Işıkçı için fena değil.”', 'c9_yuzuk_isik'],
+      [N, 'Aşçı kapıda bir paket sarma tutuşturuyor eline. “Aç kalmayın” diyor. “Düğünden aç çıkılmaz.”', 'c9_asci_sarma']],
       gelecek: 'Pazartesi Kargoyol’da bir savcı var. Rüstem bir şey söyleyecek. Ve bir metrobüs her sabah aynı saatte kalkıyor.' }
   }
 };
