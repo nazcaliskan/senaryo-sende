@@ -54,7 +54,7 @@ export const bolum1 = {
     a0s: { set: 'ofis', mood: 'gece', on: ['serkan'], lines: [
       [N, 'Serkan Bey seni cam bölmesine çağırıyor. Masasında dört yaşında bir kızın fotoğrafı ve bir banka zarfı var; zarfın köşesinde “kredi” yazıyor.'],
       ['serkan', 'Bak, sana bir şey diyeceğim. Altmış beş yaş üstü müşterilerle iyi anlaşıyorsun. Bunu herkes beceremez. Teyzeler seni seviyor.'],
-      ['serkan', 'Yeni bir kampanya geliyor, yaşlı müşterilere özel. Belki seni oraya veririm. Ortalaman da düzelir, kimse saymaz.'],
+      ['serkan', 'Yeni bir kampanya geliyor, yaşlı müşterilere özel. Belki seni oraya veririm. Ortalaman da düzelir, kimse saymaz. Ne dersin?'],
       [N, 'Serkan Bey bunu söylerken ekranındaki bir dosyayı küçültüyor. Gözü bir an kapıya, bir an sana kayıyor.']],
       ipucu: 'Serkan Bey sana bir kapı aralıyor. O kapının ardında ne olduğunu henüz bilmiyorsun.',
       choices: [
@@ -90,7 +90,7 @@ export const bolum1 = {
       [N, 'Plazanın önünden durağa yürüyorsunuz. Duru montunun fermuarını çenesine kadar çekmiş, ellerini cebine sokmuş.'],
       ['duru', 'Serkan Bey ne dedi sana? Dur, söyleme. Tahmin edeyim.'],
       [N, 'Duru bir anda omuzlarını dikleştiriyor, sesini kalınlaştırıyor ve Serkan Bey oluyor: “Arkadaşlar, müşteriyle sohbet etmiyoruz.” Aynı ton, aynı burun sesi.'],
-      ['duru', 'Tiyatro okulunda bir yıl okudum. Sonra kira geldi, Kargoyol geldi. Ama sesler kaldı. Bütün müdürlerin sesini yapabilirim, bir de teyzelerin.'],
+      ['duru', 'Tiyatro okulunda bir yıl okudum. Sonra kira geldi, Kargoyol geldi. Ama sesler kaldı. Bütün müdürlerin sesini yapabilirim, bir de teyzelerin. İnanmıyor musun?'],
       [N, 'Sonra bir teyzenin sesine geçiyor, titrek ve tatlı: “Kızım, oğlum, kargom nerede?” Durakta iki kişi dönüp bakıyor.']],
       tepki: [{ satir: 3, secenekler: [{ t: 'Neden bıraktın?', y: 1, cevap: 'Bırakmadım. Ara verdim.' }, { t: '(alkışla)', y: 1 }, { t: 'Serkan duymasın.', y: 0, cevap: 'Duysun. Kendini tanımaz bile.' }] }],
       next: 'a1' },
@@ -196,7 +196,7 @@ export const bolum1 = {
 
     a4b: { set: 'ev', mood: 'gece', son: true, on: ['kuzey', 'duru?kapi_duru', 'sabahat'], lines: [
       ['kuzey', 'Üç gündür biri babaannemi arıyor, savcıyım diyor. “Hesabınız terör soruşturmasında, altınları emanete verin” diyor. Bugün teslim edecekti. Keseyi elinden kaptım.'],
-      ['kuzey', 'Sonra metrobüste çanta karıştı. Babaannem şu an kapıda oturuyor, bir kurye bekliyor. Kuryeye ne vereceğini bilmiyor.'],
+      ['kuzey', 'Sonra metrobüste çanta karıştı. Babaannem şu an kapıda oturuyor, bir kurye bekliyor. Kuryeye ne verecek, nereden bilsin?'],
       [N, 'Kuzey içeri girip havluyu alıyor ama kurulanmıyor. Masadaki keseyi görünce bir nefes veriyor; bütün akşam tuttuğu nefesi.', 'kapi_iceri'],
       [N, 'Çantalar zincirin arasından el değiştiriyor. Kuzey keseyi kontrol etmek için kapının önünde diz çöküyor; ıslak saçlarından eşiğe su damlıyor.', 'kapi_esik'],
       [N, 'Duru ekranda pijamasıyla, gözleri kocaman. “Merhaba, ben tanık” diyor. Kuzey ekrana el sallıyor, Duru da ona.', 'kapi_duru'],
