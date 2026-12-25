@@ -86,12 +86,15 @@ export const bolum9 = {
         { t: 'Kasketlinin arkasından in. Yakın dur.', to: 'i1vb', set: 'canta_takip', guven: { tolga: +1 }, adim: 'k9_vapur.yol' },
         { t: 'Tolga takip etsin. Sen Lara’yı ara: “Kavak’a gel.”', to: 'i1vb', set: 'canta_birak', guven: { takip: +1 }, adim: 'k9_vapur.yol' }] },
 
-    i1vb: { set: 'iskele', mood: 'gece', on: ['tolga', 'can'], lines: [
+    i1vb: { set: 'iskele', mood: 'gece', on: ['tolga', 'can?canta_takip'], lines: [
       [N, 'Anadolu Kavağı’nın balık lokantaları kapanmış. Kasketli yokuşa sapıyor, bekleyen bir arabanın kapısı açılıyor. İçinde Can.', 'canta_takip'],
       [N, 'Tolga kasketlinin peşinden gidiyor; sen iskelede kalıp Lara’yı arıyorsun. Beş dakika sonra Tolga’dan mesaj: “Can. Arabada. Çantayı açıyor. Taksiyle geliyorum, iskelede bekle.”', 'canta_birak'],
-      [N, 'Can fermuarı açıp bir deste çıkarıyor, sonra bir deste daha. Yüzünde bir çocuğun doğum günü gülümsemesi var.', 'k8_para_gercek'],
-      [N, 'Can bir deste çıkarıyor, sonra altındakini. Beyaz kâğıt. Bir küfür, kâğıtlar havaya uçuyor, araba hızla yokuşa çıkıyor.', 'k8_para_sahte'],
-      [N, 'Araba kuzeye, Poyrazköy yoluna, Anadolu Feneri’ne gidiyor. Bankın altındaki yazının gösterdiği yöne.'],
+      [N, 'Can fermuarı açıp bir deste çıkarıyor, sonra bir deste daha. Yüzünde bir çocuğun doğum günü gülümsemesi var.', 'canta_takip&k8_para_gercek'],
+      [N, 'Can bir deste çıkarıyor, sonra altındakini. Beyaz kâğıt. Bir küfür, kâğıtlar havaya uçuyor, araba hızla yokuşa çıkıyor.', 'canta_takip&k8_para_sahte'],
+      [N, 'On dakika sonra Tolga taksiden iniyor, nefes nefese. “Desteleri saydı” diyor. “Gülüyordu, doğum günü çocuğu gibi.”', 'canta_birak&k8_para_gercek'],
+      [N, 'On dakika sonra Tolga taksiden iniyor, nefes nefese. “Üstteki destelerin altından beyaz kâğıt çıktı” diyor. “Küfretti, kâğıtları camdan savurdu, gazladı.”', 'canta_birak&k8_para_sahte'],
+      [N, 'Araba kuzeye, Poyrazköy yoluna, Anadolu Feneri’ne gidiyor. Bankın altındaki yazının gösterdiği yöne.', 'canta_takip'],
+      [N, 'Tolga arabanın kuzeye, Poyrazköy yoluna saptığını görmüş. Anadolu Feneri. Bankın altındaki yazının gösterdiği yön.', 'canta_birak'],
       [N, 'Tolga telefonuna bakıyor. “Bankın fotoğrafını aldım” diyor. “Gece bir, Anadolu Feneri. Can’ın planı buymuş, şimdi erkene aldı.”', 'i1_yazi_tolga'],
       [N, 'Telefonun titriyor. Fikriye Teyze’nin grubu: “Kızlar, Anadolu Feneri, gece bir. Poyrazköy’dekiler fenerlerini alsın.” Pazar arabalı teyze hızlı yazıyor.', 'i1_yazi_teyze'],
       [N, 'Bankın altındaki yazıyı kimseye göstermedin. Can’ın arabasının nereye gittiğini artık yalnızca sen biliyorsun.', 'i1_yazi_sakla'],

@@ -323,6 +323,7 @@ export const bolum4 = {
     d5: { set: 'iskele', mood: 'gece', son: true, on: ['nihat'], lines: [
       [N, 'İskelenin ucunda Nihat Bey fenerini söndürmüş, karanlıkta kuzeye bakıyor. Ceketinin cebinden bir saklama kabının kenarı görünüyor.'],
       [N, 'Seni duyunca dönmüyor. “Bu gece rüzgâr poyraz” diyor. “Kuzeyden gelen her şeyi buraya getirir.”'],
+      [N, 'Telefonuna bakıyorsun. Saat dokuzu geçmiş; fidyenin süresi bir saat önce doldu. “sultan_bizde_72” tam 20.01’de tek satır yazmış: “Hanımefendi dönmüş. Süre uzadı. Yeni günü biz söyleriz.”'],
       [N, 'Ali’den bir mesaj geliyor: “Elektrik ödendi, cumaya kadar değil, ayın sonuna kadar. Sen ödedin, biliyorum. Kafes ısıtıcısına senin adını yazdım.”', 'd2_fatura_ode'],
       [N, 'Ali’den bir mesaj geliyor: “Dört saatte üç yüz bağış. Biri bir kamyon mama yolladı. Hatice postacıları kovalamaktan yoruldu.”', 'd2_fatura_paylas'],
       [N, 'Begüm Hanım’a barınağın faturasını söylediğinde bir şey demedi. Ama Ali’den mesaj geliyor: “Biri bütün yılı peşin ödemiş. İmza yok, yalnızca bir taç ve bir kedi.”', 'd2_fatura_begum'],
