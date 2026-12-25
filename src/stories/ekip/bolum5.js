@@ -176,7 +176,7 @@ export const bolum5 = {
   f4a: { set: 'kuzguncuk_oda', on: ['selin', 'melahat', 'ilgaz'], lines: [
     [N, 'Duvarın en altında sararmış bir gazete kupürü: “Eksper, kundaklanan depodaki sahte faturayı ortaya çıkardı.” Yirmi yıllık. Fotoğraftaki genç kadın gülüyor.'],
     ['selin', 'O kupür benim ilk sevdiğim haber. On beş yaşındaydım. Bir kadın tek başına bir yangının yalanını bulmuş. Ben de gazeteci oldum.'],
-    [N, 'Fotoğraftaki kadının saçı topuz, gözlüğü burnunun ucunda. Bu yüzü bir yerden tanıyorsun.'],
+    [N, 'Fotoğraftaki kadının saçı topuz, gözlüğü burnunun ucunda. Bu yüzü bir yerden tanıyorsun; yirmi yıl sonraki hâlini bu dosyada, yakından gördün.'],
     ['melahat', 'Rıza’ya simit götürün. Simitsiz konuşmaz o.'],
     ['ilgaz', 'Ben teyzenin ilaçlarını düzene koyayım. Dönüş vapurunda buluşuruz.']],
     tepki: [{ satir: 1, secenekler: [{ t: 'Kim o kadın?', y: 0, cevap: 'Bir eksper. Adını yazmamışlar. O zamanlar kadınların adını az yazarlardı.' }, { t: '(kupüre bak)', y: 1 }] }],
