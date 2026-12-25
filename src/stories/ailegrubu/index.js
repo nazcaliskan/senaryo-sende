@@ -26,9 +26,10 @@ export default { id: 'ailegrubu', ad: 'Aile Grubundan Çıkılmaz', tur: 'Aile k
     kemal: { ad: 'Kemal Bey', renk: 0x6b4a3a, sac: 0xbab6ae, ek: ['biyik', 'sapka', 'ceket'] },
     defne: { ad: 'Defne', renk: 0xe0b040, sac: 0x9a3a1a, ek: ['uzun'] }
   },
-  // Sonlar 10. bölümde (sonlar.js).
+  // Sonlar 10. bölümde (sonlar.js): e_ege, e_alaz (klasik), e_grup (komik), e_firin (sapma), e_gorudu, e_satildi (buruk), e_sessiz (karanlık).
+  // Gizli ölçer koz (iliskiler'de yok, bildirim çıkmaz): başkalarının sırlarını açma eğilimi. Kanon: docs/AILEGRUBU_KANON.md
   sonlar,
-  iliskiler: { ege: { ad: 'Ege' }, alaz: { ad: 'Alaz' }, selin: { ad: 'Selin' } },
+  iliskiler: { ege: { ad: 'Ege' }, alaz: { ad: 'Alaz' }, selin: { ad: 'Selin' }, aile: { ad: 'Ailen', tur: 'guven' } },
   sezonlar: [{ ad: '1. Sezon', bolumler: [
     { ad: 'Arife Mesajı', ...bolum1, cast: cast1 },
     { ad: 'Eşikte Yedi Yıl', ...bolum2, cast: cast2 },

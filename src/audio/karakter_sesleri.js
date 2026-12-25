@@ -262,7 +262,8 @@ export const ESLEME = {
     arda: 'wUrOaPFTi2R6OmN70H5b',          // Doğucan - Calm Turkish Storyteller
     kemal: 'oafr6pIDZj0XlLA4eHub',         // Arif Yaşaroğlu - Dublaj Sanatçısı
     turgut: '9gyXklhtgaK8Skthkhs0',        // Ahmet Karagulle
-    onur: '32QWzFeRNc1We22vaf76'          // Barış - Warm Turkish Narrator
+    onur: '32QWzFeRNc1We22vaf76',         // Barış - Warm Turkish Narrator
+    defne: 'MzfWWOj9g3sIKex1YFMV'         // Duygu Eris - Warm, Encouraging and Soft
   },
   ilkmaas: {
     kaan: 'nhdKQlPtAiGaPMemdVVb',          // Efe - Energetic and Friendly
