@@ -67,7 +67,7 @@ export function exploreEpisode(ep, state, keep) {
 
 // Verilen bölümlerin koşullarında geçen bayraklar (güven karşılaştırmaları hariç).
 export function usedFlags(eps) {
-  const s = new Set(), add = c => { if (!c || /[<>=!]=|[<>]/.test(c.replace(/^!/, ''))) return; s.add(c.replace(/^!/, '')); };
+  const s = new Set(), add = c => { if (!c) return; if (c.includes('&')) { for (const p of c.split('&')) add(p.trim()); return; } if (/[<>=!]=|[<>]/.test(c.replace(/^!/, ''))) return; s.add(c.replace(/^!/, '')); };
   for (const ep of eps) for (const n of Object.values(ep.nodes || {})) {
     for (const l of n.lines || []) add(l[2]);
     for (const c of n.choices || []) add(Array.isArray(c) ? null : c.if);

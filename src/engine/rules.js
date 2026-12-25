@@ -4,6 +4,7 @@
 //   'bayrak'      bayrak konmuşsa
 //   '!bayrak'     bayrak konmamışsa
 //   'selim>=3'    güven ölçeri karşılaştırması (>=, <=, >, <, ==, !=)
+//   'a&!b&selim>=3'  hepsi birden (VE); parçalar yukarıdaki biçimlerden biri
 // Güven değerleri 0-5 arasındadır; hiç değişmemiş ölçer GUVEN_VARSAYILAN sayılır.
 
 export const GUVEN_MIN = 0, GUVEN_MAX = 5, GUVEN_VARSAYILAN = 2;
@@ -14,6 +15,7 @@ const OLCER = /^\s*([\wçğıöşüÇĞİÖŞÜ]+)\s*(>=|<=|==|!=|>|<)\s*(-?\d+)
 
 export function evalCond(c, flags, guven) {
   if (!c) return true;
+  if (c.includes('&')) return c.split('&').every(p => evalCond(p.trim(), flags, guven));
   const m = c.match(OLCER);
   if (m) {
     const v = guvenOf(guven, m[1]), n = +m[3];

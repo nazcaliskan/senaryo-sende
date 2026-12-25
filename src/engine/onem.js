@@ -12,7 +12,7 @@ export function yolBayraklari(w) {
   const out = new Set();
   for (const ep of episodesOf(w)) if (ep.nodes) for (const id in ep.nodes) {
     const n = ep.nodes[id];
-    if (n.route) for (const r of n.route) if (typeof r[0] === 'string' && r[0]) out.add(r[0].replace(/^!/, '').trim());
+    if (n.route) for (const r of n.route) if (typeof r[0] === 'string' && r[0]) for (const p of r[0].split('&')) out.add(p.replace(/^!/, '').trim());
   }
   yolCache.set(w, out); return out;
 }

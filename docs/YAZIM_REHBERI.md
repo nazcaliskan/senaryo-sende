@@ -93,7 +93,7 @@ kurallarını hem de veri biçimini anlatır. Örnek dosyalar: `src/stories/yali
   büyük kararı hiç olmayan bölümleri de hata sayar).
 - **Sonun ipucu** (`ipucu`, son düğümünde ya da `sonlar` sözlüğünde): kilitli sonun silüetinin altında görünen, oraya ne tür bir
   kararın götürdüğünü sezdiren bir cümle. Yolu söylemesin: "Deniz’e sırtını dönersen." gibi. Yazılmazsa son türüne göre genel bir cümle çıkar.
-- Koşul: `'bayrak'`, `'!bayrak'`, `'aras>=3'` (ölçer karşılaştırması). Delil koşulu: `'delil_kimlik'`.
+- Koşul: `'bayrak'`, `'!bayrak'`, `'aras>=3'` (ölçer karşılaştırması); birden fazlası `&` ile VE: `'k3_mail_sil&!iptal&deniz>=3'`. Delil koşulu: `'delil_kimlik'`.
 - Ölçerler (güven/ilişki) 0-5, başlangıç 2; adlarını hikâye seçer (ör. `aras`, `deniz`). `iliskiler: { aras: { ad: "Aras" }, amir: { ad: "Amir", tur: "guven" } }` verilirse (tur guven: kalp yerine ●, not "sana daha çok güveniyor") defterde kalp olarak görünür ve değişince "Aras bunu beğendi ♥" notu çıkar.
 - Deliller: hikâye `deliller: { kimlik: { ad: 'Kısa ad', t: 'Bir cümlelik açıklama' } }` tanımlar; karar ya da düğüm `delil: 'kimlik'` verir; oyuncu defterinde görür.
 - Bölüm: `{ ad, start, nodes, cast? }` · Sezonlu hikâye: `{ id, ad, tur, sure, renk, ozet, set, cast, guven?, iliskiler?, deliller?, sonlar?, sezonlar: [{ ad, bolumler: [...] }] }`.

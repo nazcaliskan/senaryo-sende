@@ -79,3 +79,15 @@ test('sezon kaydı: bölüm sırası, önceki bölüm özeti, günlük kilit', (
 test('son anahtarları: ilk bölüm eski kayıtlarla uyumlu', () => {
   assert.equal(endKey(0, 's_hala'), 's_hala'); assert.equal(endKey(9, 'f1'), '9/f1');
 });
+
+test('koşul: & ile VE (bayrak, değil, ölçer birlikte)', async () => {
+  const { evalCond } = await import('../src/engine/rules.js');
+  const f = new Set(['a', 'b']);
+  assert.equal(evalCond('a&b', f, {}), true);
+  assert.equal(evalCond('a&!b', f, {}), false);
+  assert.equal(evalCond('a & selim>=3', f, { selim: 4 }), true);
+  assert.equal(evalCond('a&selim>=3', f, { selim: 1 }), false);
+  const { usedFlags } = await import('../src/engine/sim.js');
+  const u = usedFlags([{ nodes: { x: { lines: [['*', 't', 'p&!q&selim>=2']] } } }]);
+  assert.deepEqual([...u].sort(), ['p', 'q']);
+});
