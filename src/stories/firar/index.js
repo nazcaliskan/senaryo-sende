@@ -11,7 +11,8 @@ import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
 // Babaanne Firarda · sezonluk dizi. Kanon: docs/FIRAR_KANON.md
-// Sonlar 10. bölümde (sonlar.js): e_zeytin, e_kaptan, e_muhur (klasik), e_midilli (sapma), e_canli (komik), e_bayram_bitti (karanlık), e_bos_sandalye (buruk).
+// Sonlar 10. bölümde (sonlar.js): e_zeytin, e_kaptan, e_muhur (klasik), e_midilli (sapma), e_canli (komik), e_bayram_bitti (karanlık), e_bos_sandalye, e_hayir (buruk).
+// Gizli ölçerler: kacis, vasi (iliskiler'de yok). Karar omurgası: docs/FIRAR_KANON.md
 
 export default { id: 'firar', ad: 'Babaanne Firarda', kategori: ['gundelik', 'Romantik'], tur: 'Gündelik hayat · yol komedisi', sure: 'sezonluk dizi · 10 bölüm', renk: '#d9608a', set: 'sokak',
   ozet: 'Bayram için ailecek köye yola çıkıyorsunuz; ilk molada babaannen ortadan kayboluyor, camda tek bir not kalıyor: “Evleniyorum. Aramayın.”',

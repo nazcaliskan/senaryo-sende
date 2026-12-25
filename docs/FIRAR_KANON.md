@@ -30,6 +30,7 @@ diye kışkırtır.
 
 ## Ölçerler
 nebahat (güven, "Babaannen"), baba (güven, "Baban"), efe (güven), baris (kalp), nehir (kalp).
+Gizli (defterde görünmez): kacis (babaannenin kaçışına ortak olan kararlar) ve vasi (babaannenin yerine karar vermeye çalışan kararlar).
 
 ## Deliller
 mektup (1965 mektubu), kooperatif (zeytin teslim kaydı Turan adına), banka (ipotek ihtarnamesi), vekalet (vekâletname tarihi
@@ -47,62 +48,39 @@ mektup (1965 mektubu), kooperatif (zeytin teslim kaydı Turan adına), banka (ip
 9. Kına Gecesi: bahce (gece), ev. Yüzleşme; Haluk yumuşar; sır açılır; nikâh memurunun eksik belgesi (Hüsnü nüfusta "evli" görünüyor).
 10. Evet mi, Hayır mı?: resmi_daire, bahce, iskele. Sonlar.
 
-## Sonlar (sonlar.js)
-e_zeytin (klasik) · e_kaptan (Barış, klasik) · e_muhur (Nehir, klasik) · e_midilli (sapma) · e_canli (komik) · e_bayram_bitti (karanlık) · e_bos_sandalye (buruk)
+## Karar omurgası (2026-12 yeniden yazım)
+Her bölümde iki büyük karar (`buyuk`, kalıcı bayrak `k<bölüm>_<konu>_<seçim>`), 6-12 karar, iki mini oyun, soğuk açılış ve
+oyuncunun büyük kararlarını anan "Önceki bölümde".
 
-## Görevler ve mini oyunlar (1-3. bölüm eki)
-- 1: soğuk açılış (tesisteki cam ve not). Görev `f1_yol` (bavul / grup / iz), yan `f1_yan` (husnu). g1grup aile grubu sohbeti
-  (Gönül, Efe, annen, baban; kırk iki sarma), g1konum: babaanne konum atmayı ve kapatmayı öğreniyor (uzun konuşma), g1ara: tesis
-  kafesinde lila düğme, naftalin, “Kaptan şekersiz” peçetesi. a6 süreli (varsayılan otoyolda kal = ana_yol).
-- 2: soğuk açılış (motel, “Uyudun mu?”). Görev `f2_iz` (ihbar / hala / bozkurt), yan `f2_yan` (Kenan_1975, Efe’nin hızlıca geçtiği
-  fotoğraf). g2ihbar doğru tost fotoğrafı (kanıt), g2hala: Gönül “annem bunadı mı?” diye özelden yazıyor, Turan Amca’nın tapu merakı
-  ilk kez sezdiriliyor. b4 süreli (varsayılan yol yardımı = tamir_cagir). g2baris karanlıkta uzun konuşma (düğme kavanozu; oda_araba
-  yolunda atlanır).
-- 3: soğuk açılış (gece üç, Kapalıçarşı usulü el sıkışma). Görev `f3_gece` (mektup / pazarlik / rapor), yan `f3_yan` (fikra).
-  g3kaptan: Hüsnü Kaptan’ın Temel fıkrası, bavuldaki lacivert yelek (gece_baba yolunda atlanır). g3sira mektubun hikâyesi,
-  g3sabah babaannenin sabah raporu (dolmalar soğuk yenir; “Gönül bir şey kuruyor”).
+| Bölüm | Büyük karar 1 | Büyük karar 2 | Sonra nerede görünür |
+|---|---|---|---|
+| 1 | a5 k1_soz_asla (nebahat+1, kacis+1) / k1_soz_ne (vasi+1): feribotta "Kızar mısın?" | a9 k1_not_goster (baba+1) / k1_not_sakla (nebahat+1, kacis+1) / k1_not_ara (vasi+1): Facebook'u açtığını söylemek | 1. a10 mesajı; 2. jandarma, Barış'ın "yüzünden belli"si, b6 "söz vermiştin"; 9. i3'te babanın "Biliyorum, tesiste söyledi"si; 10. j1i, ep_zeytin / ep_midilli / ep_hayir / ep_bayram_bitti |
+| 2 | b0 k2_sikayet_et (baba+1, baris-1, vasi+1) / k2_sikayet_etme (baris+1, kacis+1): dedesini jandarmaya vermek | b2 k2_bilmece_aile (vasi+1) / k2_bilmece_sakla (kacis+1) / k2_bilmece_baris (baris+1): Susurluk fotoğrafı | 2. b7 jandarma mesajı; 3. Hüsnü'nün "beni jandarmaya vermişsin"i; 4. Haluk'un "bir işe yaradın"ı; 10. ep_kaptan / ep_hayir |
+| 3 | c3 k3_pazarlik_saat (kacis+1) / k3_pazarlik_ara (baba+1, vasi+1) / k3_soz_imza: yirmi dört saat | c6 k3_vasi_karsi / k3_vasi_destek (vasi+2) / k3_vasi_uyar: Gönül'ün rapor fikri | 3. c4a/c7; 4. Gönül ile Haluk'un aynı tarafa geçmesi; 5. e4b Gönül, e4c ve 8. h2c "Turan'a imza yok"; 6. f4 sofrası; 10. ep_midilli / ep_hayir |
+| 4 | d3 k4_nehir_evet (nehir+1) / k4_nehir_hayir (baba+1, nehir-1): kimliği getirmek | d4 k4_turan_engel / k4_turan_birak (vasi+1): Gönül Turan'ı arıyor | 5. e2, e3 Nehir'in karşılaması, g5ara'da Turan'ın cipi, d6 yorum; 10. ep_muhur / ep_bos_sandalye / ep_bayram_bitti |
+| 5 | e1 k5_is_itiraf (baba+2, kacis+1) / k5_is_sakla: "Mutlu musun?" | e2 k5_kimlik_al (kacis+1) / k5_kimlik_sor (baba>=4 ise baba_verdi, değilse kimlik_babada) / k5_kimlik_birak (vasi+1): torpido | 8. Turan'ın "işsiz kalacaksın"ı; 10. j0b rotası (j1a / j1c, babanın "uyumuyordum"u), ep_midilli |
+| 6 | f3 k6_kayit_al / k6_kayit_yuz / k6_kayit_nehir (nehir+1): Turan'ın telefonu | f4 k6_muayene_karsi / k6_muayene_destek / k6_muayene_sus (vasi+1, süreli) | 7. g3c, g4 kayıt; 8. h0 babaannenin sesi, h1'de sinan_kayit seçeneği (yalnızca k6_kayit_al); 10. ep_muhur / ep_hayir |
+| 7 | g1 k7_zarf_ver (nebahat+1) / k7_zarf_sakla / k7_zarf_gonul: ipotek ihtarnamesi (üçünde de banka delili) | g3 k7_pasa_kacir (kacis+1) / k7_pasa_yakala (vasi+1) / k7_pasa_cek (süreli) | 7. g3d, g6; 10. j2 (Paşa sandalyelerin arasında), ep_zeytin / ep_midilli / ep_canli |
+| 8 | h0 k8_refakat_sen / k8_refakat_gonul / k8_refakat_husnu (kacis+1): muayeneye kim girer | h5 k8_rusvet_red / k8_rusvet_oyun (kayıt) / k8_rusvet_kabul (nebahat-2): Turan'ın yetmiş ağacı | 8. g8kanit'te vapur kanıtı; 9. i0, i2 (kayıt seçeneği yalnızca k8_rusvet_oyun); 10. e_bayram_bitti yalnızca k8_rusvet_kabul |
+| 9 | i1 k9_an_baris (baris>=4) / k9_an_nehir (nehir>=4) / k9_an_aile: kına gecesi | i2 k9_yuz_belge (delil_vekalet) / k9_yuz_kayit (k8_rusvet_oyun) / k9_yuz_baba (baba>=4 ise itiraf) / k9_yuz_sus: zeytinlikte yüzleşme | i1e kıskançlık; 10. j2 rotası: turan_itiraf → j3t (e_zeytin), yoksa j3 (e_bos_sandalye, e_bayram_bitti); e_kaptan / e_muhur |
+| 10 | j0 k10_rapor_haluk (baris+1) / k10_rapor_kendi (kacis+1) / k10_rapor_sinan (vasi+1): Hüsnü'nün raporu | j3 / j3t k10_son_* (yalnızca açılmış sonlar) | ep_ düğümleri (her biri en az üç büyük kararı adıyla anar) |
 
-## Görevler ve mini oyunlar (4-6. bölüm eki)
-Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; o bayrak aynı ya da sonraki bölümde bir satırda anılır.
-- 4: soğuk açılış (balıkçıda Efe’nin yayınına düşen “Kocazeytin’in altına sandalye” yorumu). Görev `r4_cunda` (kavga = kavga_gonul / kavga_ara,
-  nehir = nehir_evet / nehir_pazarlik, turan = turan_engel / turan_once, yorum = yorum_sil, oda = g4ara; 3 yeter; ödül nebahat +1). Yan `r4_yan`
-  (efe = efe_baba_yaz / efe_sessiz, baris = gunbatimi_flort / gunbatimi_dost, babaanne = g4sohbet). d6 süreli karar (varsayılan yorum_kalsin).
-  d4e -> g4sohbet: babaanne traktörün arkasından yazar (“hüsnü traktör sürüyo ben arkada üzüm yiyorum”) → g4_babaanne_soz (“o sarmayla savaş biter”) /
-  g4_babaanne_kus (Haluk’un borcu; “bu gece değil”), ikisi de d7’de. d6c -> g4ara: gece kaptanın odası; tül perdede “14 Mart” etiketli kuru papatya,
-  kaptan şapkasının astarında lila bir hırka düğmesi → g4_papatya / g4_papatya_yok (d7’de).
-- 5: soğuk açılış (köy yolunda halay, pembe oyalı mendil). Görev `r5_kimlik` (is = is_itiraf / is_baba, kimlik = baba_verdi, iz = g5ara, defter =
-  defter_foto / defter_kopya; ödül baba +1). Yan `r5_yan` (baris = baris_bozkurt, efe = g5sohbet, nehir = nehir_yakin). e2 süreli karar (varsayılan
-  kimlik_birak). e1d -> g5sohbet: Efe Mercedes’ten yazar (Gönül Hala ile Haluk Bey aynı şarkıyı yanlış söylüyor; babası “bayramın kutlu olsun oğlum”) →
-  g5_efe_yazdi (“Sağ ol baba”) / g5_efe_bekledi (e4c’de). e2c -> g5ara: Kozluca girişinde rögarda tebeşir “NİKÂH, KOCAZEYTİN” oku, brandalı arabada
-  “Nebahat ve Hüsnü” kurdeleli sandalyeler → g5_iz_sil / g5_iz_kaldi (e4c’de Turan Amca “Çocuklar işte” der, gözleri gülmez).
-- 6: soğuk açılış (karanlıkta “Mum! Mum nerede?”). Görev `r6_arife` (anons = anons_nehir / anons_sen, karsila = karsila_sarul / karsila_baba, yuksuk =
-  g6ara, kayit = kayit_al / kayit_nehir, muayene = muayene_karsi / muayene_destek; ödül nehir +1). Yan `r6_yan` (baba = ev_kal, usul = g6sira).
-  f4 süreli karar (varsayılan muayene_sus). anons_sen -> g6sira: köy anonsunun usulü (vur, dikkatine, duyduk duymadık, haber, hayırlı bayramlar) →
-  g6_anons_tam / g6_anons_karisik (f0b’de). f2c -> g6ara: avluda fesleğenin dibinde babaannenin gümüş yüksüğü, kapı tokmağında Hüsnü’nün kova ipine
-  bağladığı fildişi kurdele (sağdaki saksıda “Turan’ın. Dokunma.” domates fidesi) → g6_yuksuk / g6_yuksuksuz (f4’te).
+Kalıcı küçük bayraklar (sonraki bölümlerde okunur): yayin_izin, g1_iz, gece_baba, baba_bilir, yuzles_bu_gece / _babaanne / _sonra,
+efe_baba_yaz, g7_efe_aradi, nehir_yakin, nehir_donmem, haluk_soyle, tiras_haluk, rapor_temiz / rapor_supheli, g6_yuksuk, turan_itiraf.
 
-## Görevler ve mini oyunlar (7-10. bölüm eki)
-Kanonu değiştirmez. Oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; bayrak aynı bölümde bir satırda anılır. Görev ödüllerinde güven yok; sonların kimlikleri, koşulları ve ödülleri aynı.
-Gizem kuralı: yeni delil yok; çanta, ihtarname, vekâletname, epikriz ve zeytinlikteki yüzleşme (i2) değişmedi.
-- 7: soğuk açılış (köy yolunda kurdeleli koç). Görev `r7_canta` (bayram = g7ara, el = g0b kararı, zarf = g1 kararı, sifre = g4 kararı; 3 yeter; ödül r7_canta: g6’da “herkes sana bakıyor,
-  kimse sormuyor”). Yan `r7_yan` (efe = g7sohbet, et = g7sira). g0’da 6. bölümün g6_yuksuk’u; g0 bölündü (g0b): g7ara (ev: perdenin arkasında limon kolonyası, balkon saksısında
-  harçlık bohçası, güneşli parkede yapışmış akide şekeri) → g7_bayram_hazir / _eksik (g3d’de Hüsnü kolonya döker ya da fıkra verir). g3 süreli (varsayılan pasa_cek, “Donup kalıyorsun…”).
-  g3d -> g7sohbet: Efe babasının numarası için (“arayım mı. bayram diye”; g5_efe_yazdi ise “bir kalp attı”) → g7_efe_aradi / _erteledi (g3e; ertelerse 9. bölümdeki kına gecesinden
-  önce arar). g5d -> g7sira (Nehir’in kurban eti usulü: üçe böl → yoksul → komşular → kendi payın en son → dönen tabak boş getirilmez) → g7_et_usul / _karisik (g5e).
-- 8: soğuk açılış (kâğıtta saat, altında vapur). Görev `r8_saat` (refakat = h0 kararı, kalem = g8ara, deniz = g8kanit, noter = h4 kararı; 3 yeter; ödül r8_saat: h5b’de beyan).
-  Yan `r8_yan` (efe = g8sohbet, turan = h5 kararı). h0c -> g8ara (bekleme salonu: şeritte gözlük, ıslak levhada terzi kalemi, ilan panosunda iğneli lila mendil) →
-  g8_kalem_tam / _yok (h1). h1 süreli (varsayılan sinan_sus). h2’de nikâh memurunun telefonu anlatıcıya, Nehir sahnede. h3c -> g8kanit (kim baris; zeytinlikten körfezin göründüğü
-  fotoğraf ya da saatin altındaki vapur (refakat_sen) doğru, pikabın anahtarı yanlış, drahmi komik) → g8_deniz_var / _yok (h3d). h3d bölündü (h3e): g8sohbet (Efe: Rıfat Dede
-  tavlada ağlıyor, “notere niye gittiniz”, kına gecesi yayınsız) → g8_efe_haber / _sessiz (h5b). h4b’de babaannenin görüntülü araması anlatıcıya.
-  Düzeltme: noter 14.00’te kapanıyor (12.40-13.30 öğle arası), kâtip Melek Abla (hırkalı, “kravatı gevşek” değil); “on ikiye beş var” → “ikiye beş var”.
-- 9: soğuk açılış (kına tepsisi, kapıda damat). Görev `r9_kina` (kina = g9sira, tiras = g9ara, ask = g9kanit, sahit = i3b kararı; 3 yeter; ödül r9_kina: i4’te kına ve fotoğraf).
-  Yan `r9_yan` (yuz = i2 kararı, sir = i3 kararı). i0b bölündü (i0b3): g9sira (doksan iki yaşındaki teyzenin usulü: mum → tepsi döner → altın konunca avuç açılır → kına → kırmızı bez)
-  → g9_kina_usul / _karisik (i0c). i0d’de g4_babaanne_soz. i0e bölündü (i0e2): g9ara (kahve: tablonun arkasında kolonya, tezgâhın altında havlu, pasta fanusunda köpük fırçası)
-  → g9_tiras_tam / _eksik. i1c bölündü (i1c2): g9kanit (kim efe, “Aşk nasıl bir şey?”: bu gecenin kınalı avuçlar fotoğrafı, 1965 mektubu (delil) ya da Efe’nin “Baba, 3 dakika”
-  arama kaydı doğru, Paşa’nın videosu yanlış, kendi kınalı avucun komik) → g9_ask_cevap / _bos (i1d). i3 süreli (varsayılan sir_babaanne). i1e’de annen, i3’te Turan, i4’te Hüsnü sahnede.
-- 10: soğuk açılış (Kocazeytin, Bozkurt, “Bir dakika”). Görev `r10_nikah` (rapor = j0 kararı, cam = g10kanit, toren = g10sira; 2 yeter; ödülü yalnızca j3t ve j3’te son karardan
-  önce “kimse senin yerine karar vermedi” ipucu satırı). Yan `r10_yan` (nehir = g10sohbet, bozkurt = j1i kararı). j1a/b/c -> g10sohbet (Nehir: “sandalye yüz, gelen iki yüz”,
-  ilk mühür) → g10_nehir_yakin / _uzak (j1h). j1g -> g10kanit (kim baba, gelin arabasının camı: Bereket Tesisleri’ndeki ilk not ya da 1965 fotoğrafı doğru, kurdele yanlış, ceza
-  makbuzu ve drahmi komik) → g10_cam_tamam / _bos (j1i; j1i’de g5_iz_kaldi). j1i artık süreli bir karar: korna / el / bekle (yeni bayraklar bozkurt_*, varsayılan bozkurt_bekle;
-  j2’de anılır) -> g10sira (Fikret Bey’in tören kâğıdı: kimlik → şahitler → sorular → imzalar → aile cüzdanı geline) → g10_toren_tam / _karisik (j3t, j3).
-  Düzeltme: j2’de babaannen “evden çıkıyor” yerine “Bozkurt’tan iniyor”.
+## Sonlar ve açılma koşulları (sonlar.js; son seçim j3 / j3t'de yalnızca açılmış sonlar arasından)
+- e_zeytin "Zeytin Ağacının Altında" (klasik): turan_itiraf (k9_yuz_belge, k9_yuz_kayit ya da baba>=4 iken k9_yuz_baba).
+- e_bos_sandalye "Boş Sandalye" (buruk): itiraf yoksa her zaman.
+- e_kaptan "Kaptan Köşkü" (klasik, Barış): k9_an_baris.
+- e_muhur "Muhtarlık Mührü" (klasik, Nehir): k9_an_nehir.
+- e_midilli "Midilli’ye Bir Bilet" (sapma): gizli kacis>=4.
+- e_canli "Canlı Yayında Evet" (komik): efe>=4.
+- e_bayram_bitti "Bayram Bitti" (karanlık): k8_rusvet_kabul ve itiraf yok.
+- e_hayir "Hayır" (buruk, yeni; ödül Geri Çevrilen Defter): gizli vasi>=4. Babaannen ağacın altında herkesin önünde "hayır" der,
+  iki hafta sonra kimseye haber vermeden Ayvalık'ta evlenir.
+
+## Mini oyunlar (bölüm başına iki)
+1 g1grup (sohbet), g1ara (ara) · 2 g2ihbar (kanit), g2hala (sohbet) · 3 g3sira (sira), g3sabah (sohbet) · 4 g4sohbet (sohbet), g4ara (ara) ·
+5 g5sohbet (sohbet), g5ara (ara) · 6 g6sira (sira), g6ara (ara) · 7 g7ara (ara), g7sohbet (sohbet) · 8 g8ara (ara), g8kanit (kanit) ·
+9 g9sira (sira), g9kanit (kanit) · 10 g10kanit (kanit), g10sira (sira). Süreli kararlar: a6, b4, d6, e2, f4, f5, g3, h1, i3, j1i.
+Kanıt oyunlarının hepsinde koşulsuz doğru bir eşya var.
