@@ -16,6 +16,10 @@ export const cast = {};
 
 export const bolum10 = {
   start: 'j0',
+  gorevler: [
+    { id: 'k10_sultan', ad: 'Sultan', alt: 'Son gece. Kıyıda bir kırmızı tekne, iki kâse ve şafağa kadar bir kilometre deniz.',
+      adimlar: [{ id: 'iz', ad: 'İskelede Sultan’ın izini bul' }, { id: 'sabah', ad: 'Şafağı kıyıda karşıla' }], gerek: 1,
+      odul: { not: 'Bütün kıyı seninle · ipucu: korkan bir kedi yalnızca bir yerden dokundurur.' } }],
   onceki: [
     ['Karantinadaki bütün kafesleri Ali’yle açtın.', 'k9_kafes_ac'],
     ['Kafesleri fotoğraflattın ve Sultan’a koştun.', 'k9_kafes_foto'],
@@ -103,7 +107,23 @@ export const bolum10 = {
       [N, 'Necmi kayaların arasında elinde bir el feneriyle dolaşıyor, kasketini rüzgâra karşı tutuyor.'],
       ['necmi', 'Ben yedi yıl önce de bu kayalara bakmıştım. O zaman kedi aramıyordum, kedi satıyordum. Ayıp.'],
       [N, 'Ağ kulübesinin köşesinde mor bir şal, kocaman küpeler: Madam Pati. Nasıl geldiğini kimse bilmiyor. “Beyaz kedi denize atladı mı?” diyor. “Dedim size.”', 'fal_dinle']],
-      next: 'j1y' },
+      next: 'g10ara' },
+
+    g10ara: { set: 'iskele', mood: 'gece', on: [], lines: [
+      [N, 'Kırmızı teknenin yanına inmeden önce Fikriye Teyze fenerini sana uzatıyor. “Kızlar kıyıya baktı” diyor. “İskeleye bakmadılar. Sen bak.”'],
+      [N, 'Islak tahtalar, halatlar, kasalar. Bir kedi denizden çıkarsa ilk önce nereye sığınır?']],
+      ipucu: 'Islak bir kedi önce rüzgârdan kaçar, sonra koku arar. Bir de yedi yıl önce ne yaptıysa onu yapar.',
+      oyun: { tur: 'ara', soru: 'Fenerle iskelede Sultan’ın izini ara.', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'kova', ad: 'Beyaz kova', t: 'Kovanın dibinde birkaç uzun, beyaz, ıslak tüy. Tuzlu. Bu gece buradan bir şey geçmiş.' },
+          { yer: 'paspas', ad: 'İskele tahtaları', t: 'Tahtalarda dört küçük, ıslak pati izi; kırmızı teknenin olduğu yöne gidiyor, sonra kumda kayboluyor.' },
+          { yer: 'tabure', ad: 'Tabure', t: 'Taburenin altında Hasan Reis’in yedi yıllık yün kazağının bir kolu sarkıyor. Kol yeni ıslanmış; biri ona sürtünmüş.' },
+          { yer: 'fener', ad: 'Fener direği', bos: true, t: 'Direğin dibindeki teneke kapta su var. Bir martı içiyor, seni görünce de içmeye devam ediyor.' },
+          { yer: 'gise', ad: 'İskele gişesi', bos: true, t: 'Gişenin camında yedi yıllık ilan hâlâ duruyor: “Beyaz yavru bulundu.” Yanına biri bu gece yeni bir kâğıt yapıştırmış: “Yine.”' }],
+        sonucMetni: { tamam: 'Tüy, pati izi ve ıslak bir kazak kolu. Sultan bu kıyıya çıkmış.', eksik: 'Fenerin pili zayıflıyor. Karanlıkta yalnızca kendi ayak izlerini görüyorsun.' } },
+      choices: [
+        { t: 'Sultan’ın izini buldun. Kıyıya çıkmış.', to: 'j1y', sonuc: 'tamam', set: 'g10_iz', adim: 'k10_sultan.iz' },
+        { t: 'İskele sana bir şey söylemedi.', to: 'j1y', set: 'g10_iz_yok' }] },
 
     j1y: { set: 'iskele', mood: 'gece', on: ['nihat', 'fikriye'], lines: [
       [N, 'Kırmızı teknenin yanında plastik bir sandalyede Nihat Bey oturuyor. Turuncu sargılı ayağı bir kasanın üstünde, dizinde bir battaniye. Teknenin altında iki dolu kâse.'],
@@ -118,12 +138,14 @@ export const bolum10 = {
     j2: { set: 'iskele', mood: 'gece', on: ['nihat', 'necmi', 'fikriye'], lines: [
       [N, 'Gece yarısını geçiyor. Teyzelerin fenerleri birer birer sönüyor. Necmi bir kasanın üstünde uyuklamaya başlıyor.'],
       [N, 'Fikriye Teyze’nin kırk kedisinden üçü peşinden gelmiş, kâselere bakıyor. Fikriye Teyze kovalıyor: “Sizin değil, kraliyet maması.”'],
-      [N, 'Deniz soğuk ve kara. Bir kilometre. Bir kedi bir kilometre yüzebilir mi, kimse bilmiyor.']],
+      [N, 'Deniz soğuk ve kara. Bir kilometre. Bir kedi bir kilometre yüzebilir mi, kimse bilmiyor.'],
+      [N, 'Ama iskeledeki ıslak pati izleri aklından çıkmıyor. Bir kedi kıyıya çıktıysa yakındadır; korkmuşsa saklanır.', 'g10_iz'],
+      [N, 'İskelede hiçbir iz bulamadın. Fikriye Teyze “İz olmaması kötü değil” diyor. “Deniz her şeyi siler.”', 'g10_iz_yok']],
       ipucu: 'Beklemek, aramak ve vazgeçmek üç ayrı sabah getirir.',
       choices: [
-        { t: 'Bekle. Nihat Bey’in yanına otur, kâselere bak.', to: 'j3', set: 'k10_bekle', guven: { nihat: +1 },
+        { t: 'Bekle. Nihat Bey’in yanına otur, kâselere bak.', to: 'j3', set: 'k10_bekle', guven: { nihat: +1 }, adim: 'k10_sultan.sabah',
           buyuk: 'Kırmızı teknenin yanında Nihat Bey’le şafağı bekledin.' },
-        { t: 'Kayalara in. Fenerinle her deliğe bak.', to: 'j3', set: 'k10_ara', guven: { takip: +1 },
+        { t: 'Kayalara in. Fenerinle her deliğe bak.', to: 'j3', set: 'k10_ara', guven: { takip: +1 }, adim: 'k10_sultan.sabah',
           buyuk: 'Bütün gece kayalarda fenerinle Sultan’ı aradın.' },
         { t: 'Bu kadar yeter. Yalıya dön, Begüm Hanım’a söylemek lazım.', to: 'j_kayip', set: 'k10_pes',
           buyuk: 'Şafak sökmeden kıyıdan ayrıldın.' }] },

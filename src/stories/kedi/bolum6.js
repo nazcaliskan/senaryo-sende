@@ -85,7 +85,18 @@ export const bolum6 = {
       [N, '“Ben Kilyosluyum” diyor eksper. “O düdüğü bilirim. Rumelifeneri’ninki ince öter. Bu kalın. Bu Anadolu Feneri.”'],
       ['begum', 'Onun sesi. Sultan böyle miyavlar. Bütün kediler tek heceli, o iki heceli.']],
       tepki: [{ satir: 4, secenekler: [{ t: 'Yaşıyor demek.', y: 1, guven: { begum: +1 }, cevap: 'Yaşıyor. Yaşıyor.' }, { t: '(elini tut)', y: 1, cevap: 'Bırakma. Asansör bitene kadar bırakma.' }, { t: 'Kayıt eski olabilir.', y: -1, cevap: 'Söyleme. Söyleme bunu.' }] }],
-      next: 'f0y' },
+      next: 'f0e' },
+
+    f0e: { set: 'ofis', mood: 'gergin', on: ['begum'], lines: [
+      [N, 'Asansör zemin katta duruyor. Eksper kapı açılmadan düğmeye basıp kapıyı kapalı tutuyor.'],
+      [N, '“Bu kaydı size dinlettiğimi kimse bilmemeli” diyor. “Dosya benim değil, müdürün. Üç çocuğum var, biri üniversitede.”'],
+      [N, 'Şerit metreyi iki eliyle sıkıyor. Gözlüğünün arkasında gözleri kapıya kayıyor.'],
+      [N, '“Kayıt dosyada duruyor. Kaybolmaz. Ama benim adım bir yerde geçerse ben kaybolurum.”']],
+      ipucu: 'Bir tanık seni korkarak yardım etti. Onu nasıl koruyacağın, yarın onun yerine kimin konuşacağını belirler.',
+      choices: [
+        { t: '“Adınız hiçbir yerde geçmeyecek. Söz.”', to: 'f0y', set: 'f0_eksper_soz' },
+        { t: '“Tolga’ya sadece adınızı vereceğim. Tanık olarak korur sizi.”', to: 'f0y', set: 'f0_eksper_tolga' },
+        { t: 'Kaydı kendi telefonuna gönderttir, sonra bir şey söylemeden in.', to: 'f0y', set: 'f0_eksper_kayit' }] },
 
     f0y: { set: 'sokak', on: ['begum'], lines: [
       [N, 'Levent’ten çıkınca Begüm Hanım yürümek istiyor. Topuklularıyla, Nişantaşı’na kadar, kırk dakika.'],
@@ -103,7 +114,19 @@ export const bolum6 = {
       [N, 'Begüm Hanım bir pet shop’un vitrininde duruyor. İçeride altın, taşlı, kadife tasmalar var. Gözü en alt raftaki sade, kırmızı, deri bir tasmaya takılıyor.'],
       ['begum', 'Ona hep pahalısını aldım. Belki o hiç istemedi. Şunu alalım. Döndüğünde bunu takarız.'],
       [N, 'Kasiyer tasmayı paketlerken Begüm Hanım ilk kez fiyatını sormuyor.']],
-      next: 'f1' },
+      next: 'f0w' },
+
+    f0w: { set: 'sokak', on: ['begum'], lines: [
+      [N, 'Pet shop’un yanındaki küçük çorapçının vitrininde yüzlerce çorap asılı: çizgili, puantiyeli, üstünde kedi resmi olanlar.'],
+      ['begum', 'Selim kırk yıldır tek renk giyer. Bordo. Bir kere de hayatında karışık bir çorap giysin istiyorum. Bugün bize iyilik yaptı.'],
+      [N, 'Begüm Hanım vitrine eğiliyor, eldivenli parmağıyla camda üç çiftin üstüne dokunuyor. Sonra sana bakıyor.'],
+      [N, 'Çorapçı kadın tezgâhın arkasından kalkıyor, Begüm Hanım’ı tanıyınca gözlüklerini çıkarıp siliyor. “Sultan’ın annesi” diye fısıldıyor. “Bizim dükkâna.”'],
+      ['begum', 'Sen seç. Ben seçersem yine bordo alırım, biliyorum.']],
+      ipucu: 'Bir çift çorap kırk yıllık bir alışkanlığı bozabilir. Ya da bozmayabilir; o da bir cevap.',
+      choices: [
+        { t: 'Üstünde kedi patisi olan, rengârenk bir çift.', to: 'f1', set: 'f0_corap_kedi' },
+        { t: 'Bir teki bordo, bir teki lacivert.', to: 'f1', set: 'f0_corap_tek' },
+        { t: 'Bordo. “Selim Bey böyle mutlu.”', to: 'f1', set: 'f0_corap_bordo' }] },
 
     f1: { set: 'kafe', on: ['lara'], lines: [
       [N, 'Öğlen pembe kafede Lara’nın gözleri şiş; ağlamış. Lady Fıstık kucağında, yüzü sana dönük.'],
@@ -183,8 +206,16 @@ export const bolum6 = {
     f2x: { set: 'vapur', mood: 'gece', on: [], lines: [
       [N, 'Barınaktan Sarıyer’e, oradan son vapurla yalıya dönüyorsun. Güvertede beş kişi var: bir balıkçı, iki öğrenci, bir teyze ve sen.'],
       [N, 'Karşı kıyıda, Anadolu Feneri’nin olduğu yerde, karanlığın içinde kırmızı bir ışık yanıp sönüyor.'],
-      [N, 'Teyze yanına oturup telefonunu gösteriyor: Fikriye Teyze’nin grubu. “Bakıcı sensin, değil mi?” diyor. “Bu gece iki yüz kişi senin için dua ediyor.”']],
-      next: 'f2z' },
+      [N, 'Teyze yanına oturup telefonunu gösteriyor: Fikriye Teyze’nin grubu. “Bakıcı sensin, değil mi?” diyor. “Bu gece iki yüz kişi senin için dua ediyor.”'],
+      [N, 'Çantasından iğneli, mavi bir nazar boncuğu çıkarıyor; ortasına küçük bir kedi patisi işlenmiş. “Kızlardan biri yaptı” diyor. “Kedinin üstüne takılacak. O bulunana kadar sen tak.”'],
+      [N, 'Eksperden mesaj geliyor, tek satır: “Kaydı sildirmediniz, değil mi?” Ellerinin titrediği yazısından belli.', 'f0_eksper_soz'],
+      [N, 'Tolga’dan mesaj geliyor: “Eksperin adını tanık listesine gizli koydum. Korkmasın. Adamın sesi telefonda bile titriyordu.”', 'f0_eksper_tolga'],
+      [N, 'Telefonunda eksperin kaydı duruyor. Bir kez daha dinliyorsun: kalın düdük, sürgü, mi, yav. Artık bu kayıt sende de var.', 'f0_eksper_kayit']],
+      ipucu: 'Bir nazar boncuğu bir şeyi korumaz belki. Ama kime takıldığı, iki yüz teyzeye kimin için dua ettiklerini söyler.',
+      choices: [
+        { t: 'Boncuğu montunun yakasına tak.', to: 'f2z', set: 'f2_nazar_sen' },
+        { t: '“Begüm Hanım’a götüreyim. Onun daha çok ihtiyacı var.”', to: 'f2z', set: 'f2_nazar_begum' },
+        { t: 'Boncuğu Sultan’ın yeni kırmızı tasmasına iliştir.', to: 'f2z', set: 'f2_nazar_tasma' }] },
 
     f2z: { set: 'yali', mood: 'gece', on: ['begum'], lines: [
       [N, 'Yalının salonunda Begüm Hanım’ın telefonu çalıyor. Ekranda kalpli bir ad var: “Canım.” Üç çalış, dört. Begüm Hanım hoparlörü açıyor.'],
@@ -249,6 +280,9 @@ export const bolum6 = {
     g6gece: { set: 'yali', mood: 'gece', on: ['nihat'], lines: [
       [N, 'Gece yarısı herkes bir yerde. Barınakta bir veteriner nöbette, kapının önündeki arabada bir komiser yardımcısı, yukarıda yırtılmış bir listenin başında bir kadın.'],
       [N, 'Telefonuna üç mesaj düşüyor. Ali: “Nöbetteyim, çay var.” Tolga: “Kapıdayım. Kahve yok.” Begüm Hanım’ın kapısının altından da ışık sızıyor.'],
+      [N, 'Yukarıdan Begüm Hanım sana bir fotoğraf iletiyor; Selim Bey göndermiş. Masasının altında iki ayak, rengârenk, kedi patili çoraplar. Altında: “Kırk yılda bir.” Begüm Hanım üç gülen surat eklemiş.', 'f0_corap_kedi'],
+      [N, 'Yukarıdan Begüm Hanım sana bir fotoğraf iletiyor; Selim Bey göndermiş. İki ayak, bir teki bordo, bir teki lacivert. Altında: “Sekreterim bayıldı. Ben de az kalsın.”', 'f0_corap_tek'],
+      [N, 'Yukarıdan Begüm Hanım sana Selim Bey’in mesajını iletiyor: “Bordo için teşekkürler. Siz beni tanırsınız.” Altına kendisi yazmış: “Tanıyoruz. Kırk yıldır.”', 'f0_corap_bordo'],
       [N, 'Bu gece nerede olacaksın?']],
       ipucu: 'Bir gecenin nerede geçtiği, bir hikâyenin kiminle biteceğini belirleyebilir.',
       choices: [
@@ -260,6 +294,9 @@ export const bolum6 = {
       [N, 'Ali bir kafesin önünde yere oturmuş, kucağında uyuyan bir köpek var. Termosu açıyorsun; Ali başını omzuna yaslıyor. “Yarın gelirim” diyor. “Nereye olursa.”', 'gece_ali'],
       [N, 'Tolga arabanın camını indiriyor, kahveyi alıyor, bir yudum içip “Tarçınsız” diyor. Sonra gece boyunca hiç hapşırmadan yanında oturuyor.', 'gece_tolga'],
       [N, 'Begüm Hanım kapıyı açıyor, makyajsız, saçları dağınık. Seni içeri alıp Sultan’ın bebeklik fotoğraflarını gösteriyor. Sabaha kadar hiçbiri “Sultan” demiyor; hep “o”.', 'gece_begum'],
+      [N, 'Montunun yakasındaki mavi boncuk gece boyunca bir kez bile düşmüyor. Sabah Fikriye Teyze’nin grubunda bir fotoğrafı dönüyor: “Bakıcı taktı!”', 'f2_nazar_sen'],
+      [N, 'Begüm Hanım boncuğu gecelik cebine iliştirmiş. Kırk maddelik listenin yırtık parçalarının yanında, komodinde duruyor.', 'f2_nazar_begum'],
+      [N, 'Salonda, Sultan’ın boş yatağının üstünde yeni kırmızı tasma duruyor. Tokasının yanında küçük, mavi bir boncuk sallanıyor.', 'f2_nazar_tasma'],
       [N, 'Sabaha karşı beşte yalının iskelesinden kürek sesleri geliyor. Nihat Bey’in odasının kapısı aralık, yatağı yapılmamış.']],
       gelecek: 'Güzellik yarışması: Harbiye’de bir kedi şovu, kızıl bir peruk, bir yeğen, Dubai’den bir alıcı ve sabaha karşı kuzeye kürek çeken bir uşak.' }
   }

@@ -167,7 +167,18 @@ export const bolum2 = {
       [N, 'Fikriye Teyze omuz silkiyor. “Kediler saate bakmaz evladım, teyzeler de” diyor ve sırtını dönüp bir kutu daha açıyor.', 'fikriye_gec'],
       ['fikriye', 'Kedi doğduğu yeri unutmaz. Sultan’ın da eski bir adı vardı, Nihat bilir. İnsan kaybolunca eski adıyla aranır.'],
       [N, 'Sahilin ilerisindeki pembe tenteli kafenin önünde bir kalabalık toplanmış; biri bağırıyor: “Lady Fıstık canlı yayında!”']],
-      next: 'b4' },
+      next: 'b3c' },
+
+    b3c: { set: 'sariyer_sahil', on: ['fikriye'], lines: [
+      [N, 'Kafeye yürürken eteğinden biri çekiştiriyor. Sekiz dokuz yaşında bir kız, elinde elle yazılmış bir ilan.'],
+      [N, 'İlanda kurşun kalemle çizilmiş tekir bir kedi var. Altında: “PAMUK KAYIP. SOL KULAĞI YIRTIK. ÇOK SEVER.” Bir de bir telefon numarası.'],
+      [N, 'Kız seni Sultan’ın videolarından tanıyor. “Siz kedi buluyorsunuz” diyor. “Benimkini de bulur musunuz?”'],
+      [N, 'Fikriye Teyze banktan size bakıyor. Arabasındaki mama kutularının üstünde telefonu duruyor; iki yüz teyze bir tık uzakta.']],
+      ipucu: 'Sultan’ı arıyorsun ama sahilde kaybolan tek kedi o değil. Bir küçük kediyi bulmak büyüğünü bulmana engel mi?',
+      choices: [
+        { t: 'İlanın fotoğrafını çek, Fikriye Teyze’ye uzat: “Bunu da gruba atalım.”', to: 'b4', set: 'b3_pamuk_grup' },
+        { t: 'Kızla birlikte bankların altına bak, beş dakika ara.', to: 'b4', set: 'b3_pamuk_ara' },
+        { t: '“Şu an çok işim var tatlım. Ama bakarım, söz.”', to: 'b4', set: 'b3_pamuk_sonra' }] },
 
     b4: { set: 'kafe', on: ['lara'], lines: [
       [N, 'Kafede her şey pembe: masalar, sandalyeler, latteler. Köşedeki masada pembe saçlı genç bir kadın, kucağında bembeyaz bir İran kedisiyle oturuyor.'],
@@ -242,7 +253,19 @@ export const bolum2 = {
       [N, 'Ama yorumlar beklemediği gibi akıyor: “Bekliyoruz.” “Geçmiş olsun Sultan.” “İlk defa dürüst bir hesap.”', 'k2_foto_durust'],
       ['begum', 'Bekliyoruz.', 'k2_foto_durust'],
       [N, 'Nihat Bey albümü ilk sayfasında açık bırakıyor. Islak yavrunun altına kurşun kalemle tek bir kelime yazılmış: “Balıkçı.”']],
-      next: 'b4w' },
+      next: 'b4t' },
+
+    b4t: { set: 'yali', mood: 'gece', on: ['nihat'], lines: [
+      [N, 'Sabahki tahtın kutusu bodrum merdiveninin başında duruyor; Nihat Bey aşağı indirmeyi unutmuş.'],
+      [N, 'Kutunun bir yanında kargo etiketi var. Gönderen yazmıyor; yalnızca bir firma çıkartması: altın renkli bir hurma ağacı ve “GP”.'],
+      [N, 'Kutunun içinde, köpüklerin arasında bir kartvizit duruyor. Arkasına elle yazılmış: “Sultan’a yeni evinde.”'],
+      [N, 'Nihat Bey kartviziti parmaklarının ucuyla tutuyor, sanki ıslakmış gibi. Gözlüğünü takıp yazıya bir daha bakıyor.'],
+      ['nihat', 'Hayranlar tuhaf şeyler yazar. Atayım mı onu?']],
+      ipucu: 'Bir hediye kutusu bazen bir hediyeden çok, gönderenin aklındakini söyler.',
+      choices: [
+        { t: 'Kartvizitin ve çıkartmanın fotoğrafını çek.', to: 'b4w', set: 'b2_kutu_foto' },
+        { t: '“Atmayın. Kutuyu benim odama koyun.”', to: 'b4w', set: 'b2_kutu_sakla' },
+        { t: '“Atın Nihat Bey. Hayranların derdi bitmez.”', to: 'b4w', set: 'b2_kutu_at' }] },
 
     b4w: { set: 'yali', mood: 'gece', on: ['nihat'], lines: [
       [N, 'Akşam Sultan’ın odasında Nihat Bey’i boş kedi yatağını fırçalarken buluyorsun. Her akşam olduğu gibi.'],
@@ -283,6 +306,12 @@ export const bolum2 = {
       [N, 'Lara da yazıyor: “Videodaki çanta pet shop malı, ucuz. Kaçıran zengin değil, borçlu.”', 'lara_ortak'],
       [N, 'Kayıkhanedeki ters merdiveni, ayaklarındaki yosunu ve beş elli ikiyi düşünüyorsun. Bu iş evin içinden yapıldı.', 'g2_kayikhane'],
       [N, 'Beş elli ikiyi, armalı kâğıdı ve Nihat Bey’in sorulmadan verdiği cevabı düşünüyorsun. Bu iş evin içinden yapıldı.', '!g2_kayikhane'],
+      [N, 'Telefonda kutunun fotoğrafını büyütüyorsun. “GP” harflerini arayınca bir site açılıyor: Gulf Pets, “evcil hayvan ithalat ve ihracatı”. Sitede tek bir fotoğraf yok, yalnızca bir telefon numarası. “Yeni ev” yazısı artık şaka gibi gelmiyor.', 'b2_kutu_foto'],
+      [N, 'Odandaki kutunun içinde kartvizit duruyor: “Sultan’a yeni evinde.” Hangi yeni ev? Kutuyu yatağının altına itiyorsun; yarın birine soracaksın.', 'b2_kutu_sakla'],
+      [N, 'Çöp kutusunun kapağı açık. Tahtın kutusu orada değil; biri gece çöpten geri almış.', 'b2_kutu_at'],
+      [N, 'Fikriye Teyze’den bir sesli mesaj geliyor: “Pamuk bulundu! Kumyaka’daki teyzemiz görmüş, bodrumda. Kız sana teşekkür ediyor, bakıcı.”', 'b3_pamuk_grup'],
+      [N, 'Telefonuna sahildeki kızdan bir fotoğraf geliyor: kucağında yırtık kulaklı tekir. “Bankların altında değilmiş ama siz baktınız diye ben de baktım. Buldum!”', 'b3_pamuk_ara'],
+      [N, 'Sahildeki kızın ilanı hâlâ cebinde. “Bakarım, söz” demiştin. Akşam ilanın kenarındaki numaraya kimse yazmadı.', 'b3_pamuk_sonra'],
       [N, 'Merdivenin başından aşağı bakınca Nihat Bey’in mutfağın ışığını söndürdüğünü görüyorsun. Elinde bir şey var, karanlıkta seçemiyorsun.']],
       gelecek: 'Mama teyzeler: iki yüz kadının WhatsApp grubu, bir balıkçının kamerası, Nişantaşı’nda bir mama dükkânı ve gece mutfakta bir kâse.' }
   }

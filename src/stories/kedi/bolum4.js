@@ -105,7 +105,19 @@ export const bolum4 = {
       [N, 'Kaptan kafesinin kapısına dayanıp sana bakıyor. Kuyruğu bir saniye bile durmuyor.'],
       ['ali', 'Çay ister misin? Barınakta her şey eksik ama çay hiç bitmez. Gönüllüler kaçar, çay kalır.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme, o duyuyor. Alınır.' }, { t: '(Şimşek’e bak)', y: 0 }, { t: 'Zavallı kaplumbağa.', y: -1, cevap: 'Zavallı değil. Burada herkesten mutlu o.' }] }],
-      next: 'd2e' },
+      next: 'd1k' },
+
+    d1k: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], lines: [
+      [N, 'Dönüşte Kar’ın kafesinin önünden geçiyorsun. Kar başını parmaklıklara sürtüyor; elini uzatınca avucuna yaslanıyor.'],
+      [N, 'Tüylerinden tuhaf bir koku geliyor. Deniz değil, sokak değil: benzin. Sağ arka patisinde siyah, yapışkan bir leke var.'],
+      [N, 'Yalının iskelesindeki yeni benzin bidonu aklına geliyor. Bir de Kilyos’taki üstü açık beyaz araba.'],
+      ['ali', 'Gelince yıkayacaktım ama vakit olmadı. Kar suyu sevmez. Bir keresinde hortumu görünce çatıya çıktı, itfaiye çağırdık.'],
+      [N, 'Kar patisini yalamaya çalışıyor, tadını beğenmeyip başını sallıyor. Leke hâlâ orada; biraz daha yalarsa gidecek.']],
+      ipucu: 'Bir sokak kedisinin patisinde kalan şey, onu kimin taşıdığını gösterebilir.',
+      choices: [
+        { t: 'Lekeyi bir pamuğa al, poşetle. “Bu bende dursun.”', to: 'd2e', set: 'd1_benzin_al' },
+        { t: 'Ali’den lekenin fotoğrafını çekmesini iste, kayda geçsin.', to: 'd2e', set: 'd1_benzin_ali' },
+        { t: '“Yıkayalım onu. Kar’ın derdi yeter.”', to: 'd2e', set: 'd1_benzin_yika' }] },
 
     d1: { set: 'sariyer_barinak', mood: 'safak', on: ['ali', 'fikriye'], lines: [
       [N, 'Otuzlarında, kıvırcık saçlı, önlüğü çamurlu bir adam. Hortumu kapatıp elini önlüğüne siliyor ve sana uzatıyor.'],
@@ -177,6 +189,9 @@ export const bolum4 = {
       [N, 'Ali saçında bir kaz tüyüyle dönüyor. Elindeki kâğıdı görünce kaşlarını kaldırıyor.', 'g4_kar_dosya'],
       ['ali', 'Kilyos’ta beyaz, üstü açık bir araba. Kar oradan geldiyse Sultan da oradan geçmiş olabilir. Burnu iyidir bu kızın.', 'g4_kar_dosya'],
       [N, 'Ali saçında bir kaz tüyüyle dönüyor. “Panoda bir şey var mıydı?” diye soruyor, cevabını beklemeden Kar’ın kafesine gidiyor.', 'g4_dosya_yok'],
+      [N, 'Cebindeki pamuğu kokluyorsun. Tekne benzini; iki zamanlı motorların yağlı benzini. Kilyos’taki araba bunu yakmaz, ama bir bot yakar.', 'd1_benzin_al'],
+      [N, 'Ali lekenin fotoğrafını Kar’ın dosyasına iliştirmiş. Altına el yazısıyla not düşmüş: “İki zamanlı yağ. Tekne.”', 'd1_benzin_ali'],
+      [N, 'Kar yıkanmış, havluya sarılı. Mis gibi kokuyor; patisindeki lekeden eser yok. Neyin lekesi olduğunu artık bilemeyeceksin.', 'd1_benzin_yika'],
       [N, 'Avlunun ortasında barınağın kaplumbağası Şimşek, on dakikadır bir marul yaprağına doğru yürüyor. Yarı yoldaki.'],
       [N, 'Telefonun titriyor. Tolga yazıyor.']],
       next: 'g4sohbet' },
@@ -203,7 +218,18 @@ export const bolum4 = {
       [N, '“Bu kediyi sahiplenmek istiyoruz” diyor. “Instagram’da gördük, kayıp diyorlar, belki buradadır.”'],
       ['ali', 'Burada Sultan yok hanımefendi. Ama üç bacaklı bir köpeğimiz var, adı Kaptan. Sultan’dan daha iyi fotoğraf verir.'],
       [N, 'Küçük çocuk Kaptan’ı görünce babasının bacağına sarılıyor, sonra Kaptan’ın boynuna. Anne formu imzalıyor.']],
-      next: 'd2y' },
+      next: 'd2p' },
+
+    d2p: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], lines: [
+      [N, 'Hatice’den kurtulan postacı bir zarfı masaya bırakıp kaçıyor. Kırmızı damgalı: elektrik idaresi, son ihtar.'],
+      [N, 'Ali zarfı açmadan çekmeceye koymaya çalışıyor. Çekmece aynı renk zarflarla dolu; kapanmıyor.'],
+      ['ali', 'Cuma kesiyorlarmış. Kafeslerin ısıtıcısı, buzdolabındaki aşılar. Bir şey bulurum. Hep bulurum.'],
+      [N, 'Telefonunda Sultan’ın hesabı açık. Bir milyon takipçi. Ali’nin sesi rahat ama elleri zarfı buruşturuyor.']],
+      ipucu: 'Bir barınağın borcu senin sorunun değil. Ama elinde bir milyon kişiye ulaşan bir telefon var.',
+      choices: [
+        { t: 'Kendi kartınla faturanın bir kısmını öde.', to: 'd2y', set: 'd2_fatura_ode' },
+        { t: 'Sultan’ın hesabından barınağın bağış numarasını paylaş.', to: 'd2y', set: 'd2_fatura_paylas' },
+        { t: '“Begüm Hanım’a söyleyeceğim. O öder.”', to: 'd2y', set: 'd2_fatura_begum' }] },
 
     d2y: { set: 'sariyer_barinak', mood: 'gece', on: ['ali', 'fikriye'], lines: [
       [N, 'Akşamüstü Fikriye Teyze kırk kafese kırk kutu dağıtmış, torbası bomboş dönüyor. Ali’yi görünce kaşlarını çatıyor.'],
@@ -296,6 +322,9 @@ export const bolum4 = {
     d5: { set: 'iskele', mood: 'gece', son: true, on: ['nihat'], lines: [
       [N, 'İskelenin ucunda Nihat Bey fenerini söndürmüş, karanlıkta kuzeye bakıyor. Ceketinin cebinden bir saklama kabının kenarı görünüyor.'],
       [N, 'Seni duyunca dönmüyor. “Bu gece rüzgâr poyraz” diyor. “Kuzeyden gelen her şeyi buraya getirir.”'],
+      [N, 'Ali’den bir mesaj geliyor: “Elektrik ödendi, cumaya kadar değil, ayın sonuna kadar. Sen ödedin, biliyorum. Kafes ısıtıcısına senin adını yazdım.”', 'd2_fatura_ode'],
+      [N, 'Ali’den bir mesaj geliyor: “Dört saatte üç yüz bağış. Biri bir kamyon mama yolladı. Hatice postacıları kovalamaktan yoruldu.”', 'd2_fatura_paylas'],
+      [N, 'Begüm Hanım’a barınağın faturasını söylediğinde bir şey demedi. Ama Ali’den mesaj geliyor: “Biri bütün yılı peşin ödemiş. İmza yok, yalnızca bir taç ve bir kedi.”', 'd2_fatura_begum'],
       [N, 'Telefonun titriyor. Tolga’dan bir fotoğraf: fenerin arkasında, rüzgârın yonttuğu taş bir ev. Kapısında boş bir kedi kafesi.', 'g4_tolga_plan'],
       [N, 'Kartvizitin arkasındaki adresi bir kez daha okuyorsun: Rumelifeneri, taş ev, mahzen.', 'g4_tolga_tek']],
       gelecek: 'Pire Necmi: Rumelifeneri’nde taş bir ev, bir mahzen dolusu kiralık kedi, kırmızı bir teknenin altındaki eski bir hikâye ve Kilyos’ta üstü açık beyaz bir araba.' }

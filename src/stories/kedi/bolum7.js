@@ -86,7 +86,27 @@ export const bolum7 = {
       [N, 'Begüm Hanım bir saat sonra makyajsız, gözlüksüz, canlı yayında. “Kim aldıysa” diyor, “bana kızgın olabilir. Ama kedime kızmasın.” Stüdyo susuyor.', 'begum_tv'],
       [N, 'Yayından beş dakika sonra Can’ın numarasından tek kelimelik bir mesaj düşüyor Begüm Hanım’ın telefonuna: “Teyze.” Başka hiçbir şey.', 'begum_tv'],
       [N, 'Begüm Hanım yapımcıya kibarca hayır diyor. Telefonu kapatıp aynaya bakıyor. “Kırk yılda ilk kez hayır dedim” diyor. “İyi geldi.”', 'begum_tv_yok'],
-      [N, 'Sonra seni giyinme odasına çağırıyor. “Gel” diyor. “Kedi şovuna böyle gidemezsin.”']],
+      [N, 'Kapı çalıyor.']],
+      next: 'g0p' },
+
+    g0p: { set: 'yali', on: ['begum', 'tolga?k6_para_yok'], lines: [
+      [N, 'Kapıda gri takımlı bir banka müdürü ve iki güvenlik görevlisi duruyor. Aralarında kilitli, siyah bir çanta. İki milyon.', 'k6_para_hazir'],
+      [N, 'Müdür bir form uzatıyor. “Teslim imzasını hep Nihat Bey atardı” diyor. “Kendisi yok mu?” Begüm Hanım kalemi tutuyor ama elleri titriyor.', 'k6_para_hazir'],
+      [N, 'Kapıda Tolga duruyor, elinde boş bir poşet. “Takip için bir çanta lazım” diyor. “İçine para değil, gazete koyacağız. Ama çanta inandırıcı olmalı.”', 'k6_para_yok'],
+      [N, 'Begüm Hanım giyinme odasının kapısını açıp üç çanta çıkarıyor: Paris’ten gelen deri bir valiz, Nihat Bey’in eski kahverengi çantası ve bir alışveriş torbası.', 'k6_para_yok']],
+      ipucu: 'Bir çantanın kimin elinden geçtiği, yarın gece kimin elinde açılacağını belirleyebilir.',
+      choices: [
+        { t: 'Parayı tek tek say, sonra imzayı sen at.', to: 'g0q', set: 'g0_para_say', if: 'k6_para_hazir' },
+        { t: '“Siz imzalayın Begüm Hanım. Bu sizin paranız.”', to: 'g0q', set: 'g0_para_begum', if: 'k6_para_hazir' },
+        { t: 'Nihat Bey’in eski çantasını seç.', to: 'g0q', set: 'g0_canta_nihat', if: 'k6_para_yok' },
+        { t: 'Paris valizini seç. “Can bunu tanır, inanır.”', to: 'g0q', set: 'g0_canta_paris', if: 'k6_para_yok' }] },
+
+    g0q: { set: 'yali', on: ['begum'], lines: [
+      [N, 'Kırk dakika sayıyorsun. Müdür saatine bakıyor, Begüm Hanım çay koyuyor. Son desteyi bitirince formu imzalıyorsun. Kırk yıldır bu formu bu evde hep Nihat Bey imzalamış; bugün yerinde senin adın var.', 'g0_para_say'],
+      [N, 'Begüm Hanım formu imzalıyor. İmzası titrek, harfleri büyük. “Kırk yıldır bir kâğıdı kendim imzalamadım” diyor.', 'g0_para_begum'],
+      [N, 'Tolga eski kahverengi çantayı alıyor, kapağını açıyor. İçinde Nihat Bey’in kırk yıllık çay peçeteleri katlı duruyor. Peçeteleri çıkarmadan gazeteleri üstüne diziyor.', 'g0_canta_nihat'],
+      [N, 'Tolga Paris valizinin içine gazeteleri diziyor. “Can teyzesinin valizini görünce düşünmez bile” diyor. “İyi seçim.” Begüm Hanım valizine bir daha bakmıyor.', 'g0_canta_paris'],
+      [N, 'Sonra Begüm Hanım seni giyinme odasına çağırıyor. “Gel” diyor. “Kedi şovuna böyle gidemezsin.”']],
       next: 'g0x' },
 
     g0x: { set: 'yali', on: ['begum'], lines: [
@@ -103,8 +123,12 @@ export const bolum7 = {
       [N, 'Kedi şovu diyorsun. Taksici başını sallıyor. “Kayınvalidemin de kırk kedisi var” diyor. “Sarıyer’de. Fikriye Hanım, tanır mısınız?”'],
       [N, 'Telefonunda bir haber sitesi: “SULTAN SATILIK MI? Ünlü kedi Dubai’ye mi kaçırıldı?” Sabah programları Begüm Hanım’ı canlı yayına istiyor.', 'k6_gulf_ifsa'],
       [N, 'Haber sitelerinde Sultan’dan hiç söz yok. Gulf Pets’in ilanı hâlâ yayında, ANF-04 koduyla. Kimse bilmediğinizi sanıyor.', 'k6_gulf_sessiz'],
-      [N, 'Taksi Dolmabahçe trafiğinde ilerlerken taksici radyonun sesini açıyor. Bir dinleyici ağlayarak arıyor: “Sultan için mum yaktım.”']],
-      next: 'g1' },
+      [N, 'Taksi Dolmabahçe trafiğinde ilerlerken taksici radyonun sesini açıyor. Bir dinleyici ağlayarak arıyor: “Sultan için mum yaktım.”'],
+      [N, 'Otelin önünde taksici motoru durdurmuyor. “Kızıl peruklu, gergin bir yolcu” diyor aynadan bakarak. “Ya bir yerden kaçacaksınız ya birini kovalayacaksınız. Bekleyeyim mi?”']],
+      ipucu: 'Bir taksicinin sabrı ucuz değildir. Ama bir kapının önünde çalışan bir motor bazen her şeydir.',
+      choices: [
+        { t: '“Bekleyin. Taksimetre açık kalsın.”', to: 'g1', set: 'g0_taksi_bekle' },
+        { t: '“Gerek yok, sağ olun.” Parayı ver ve in.', to: 'g1', set: 'g0_taksi_git' }] },
 
     g1: { set: 'gazino', on: ['lara'], lines: [
       [N, 'Otelin kapısında bir pankart asılı: “İstanbul Uluslararası Kedi Şovu.” Kuyrukta taşıma çantaları, kedi arabaları, bir kedi bebek arabası var.'],
@@ -124,15 +148,33 @@ export const bolum7 = {
       [N, 'Madam Pati seni eliyle çağırıyor. “Sen jüri değilsin” diyor. “Sen bir şey arıyorsun. Otur, iki dakika. Yüz lira.”']],
       ipucu: 'Bir falcı ya hiçbir şey bilmez ya da her şeyi duymuştur.',
       choices: [
-        { t: 'Otur. Yüz lirayı masaya bırak.', to: 'g1c', set: 'fal_dinle', guven: { takip: +1 } },
-        { t: '“Sonra Madam.” Kalabalığa karış.', to: 'g1c', set: 'fal_gec' }] },
+        { t: 'Otur. Yüz lirayı masaya bırak.', to: 'g1d', set: 'fal_dinle', guven: { takip: +1 } },
+        { t: '“Sonra Madam.” Kalabalığa karış.', to: 'g1d', set: 'fal_gec' }] },
 
-    g1c: { set: 'gazino', on: ['lara'], lines: [
+    g1d: { set: 'gazino', on: ['lara'], lines: [
       [N, 'Madam Pati kartları serip uzun uzun bakıyor. “Beyaz bir kedi denize atlayacak” diyor. “Ama boğulmayacak. Yüzmeyi bilir, kimse öğretmedi.”', 'fal_dinle'],
       [N, 'Sonra sesini alçaltıp fısıldıyor: “Kırmızı tekne.” Kartlar bitiyor, siyah kedi esniyor.', 'fal_dinle'],
       [N, 'Madam Pati arkandan sesleniyor: “Kırmızı bir şey arıyorsun ama göremiyorsun!” Kalabalıkta birkaç kişi dönüp bakıyor.', 'fal_gec'],
+      [N, 'Lara yanına gelip fısıldıyor: “Can buradaydı, gördüm. Sonra kaybettim. Masaların oralarda bir yerde.”'],
+      [N, 'Üç yüz kedi, üç yüz sahip ve yüz tane masa. Can saklanmayı bilmez ama iz bırakmayı bilir.'],
+      ['lara', 'Ben sahnenin oradan bakarım, sen masaların arasından. Peruğun düşerse tutmam, haberin olsun. Fıstık da tutmaz.']],
+      ipucu: 'Can nereye otursa arkasında bir izmarit, bir koku ya da unuttuğu bir şey bırakır.',
+      oyun: { tur: 'ara', soru: 'Salonda Can’ın izini bul.', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'ortu', ad: 'Masa örtüsü', t: 'Bir masanın örtüsünün altında ezilmiş, altın şeritli bir izmarit. Daha sıcak. Can buraya oturmuş.' },
+          { yer: 'sandalye', ad: 'Boş sandalye', t: 'Sandalyenin arkasına bir yaka kartı takılmış kalmış: “Gulf Pets · VIP Alıcı.” Kartın arkasında bir masa numarası: 12.' },
+          { yer: 'mum', ad: 'Masadaki mum', t: 'Mumluğun yanında bir peçeteye kalemle yazılmış: “19.45?” Altı iki kez çizilmiş.' },
+          { yer: 'duvar', ad: 'Kadife duvar', bos: true, t: 'Duvarda şovun eski şampiyonlarının fotoğrafları. Hiçbiri Sultan değil; Sultan bu şovlara hiç katılmadı, katılmazdı da.' },
+          { yer: 'zemin', ad: 'Parke', bos: true, t: 'Parkede bir Bengal’in pati izleri. Kaçak, salonun ortasından koşup geçmiş.' }],
+        sonucMetni: { tamam: 'İzmarit, yaka kartı. Can bu salonda yalnız değil.', eksik: 'Bir jüri üyesi seni masanın altında yakalıyor. “Kurdele mi düşürdünüz?” Kalkıyorsun.' } },
+      choices: [
+        { t: 'Can’ın izini buldun.', to: 'g1c', sonuc: 'tamam', set: 'g7_can_iz' },
+        { t: 'Masaların arasında kayboldun.', to: 'g1c', set: 'g7_can_iz_yok' }] },
+
+    g1c: { set: 'gazino', on: ['lara'], lines: [
       [N, 'Salonun öbür ucunda, kalabalığın en arkasında keten gömlekli, sarı saçlı biri: Can. Kolunda altın saat, yanında koyu takım elbiseli, güneş gözlüklü bir adam.'],
-      ['lara', 'Gulf Pets’in adamı. Fotoğrafı dün ilanda gördüm. Bak, aynı yüzük.'],
+      ['lara', 'Gulf Pets’in adamı. Fotoğrafı dün ilanda gördüm. Bak, aynı yüzük.', '!g7_can_iz'],
+      ['lara', 'On iki numaralı masa. Yaka kartının sahibi o, Gulf Pets’in adamı. Bak, aynı yüzük.', 'g7_can_iz'],
       [N, 'Adam ceketini çıkarıp kulisin kapısına doğru yürüyor. Can bir kediye bakar gibi yapıp saatine bakıyor.'],
       [N, 'Sonra başını çevirip tam senin olduğun tarafa bakıyor. Yanında kocaman bir Maine Coon’un standı, arkanda bir jüri masası var.']],
       ipucu: 'Saklanmanın iki yolu var: görünmemek ya da başka biri gibi görünmek.',
@@ -159,7 +201,7 @@ export const bolum7 = {
         ['lara', 'anons geliyor'] ] },
       choices: [
         { t: 'Lara’yla planı yaptın.', to: 'g2', sonuc: 'iyi', set: 'g7_lara_plan', guven: { takip: +1 } },
-        { t: 'Lara’yla yazıştın.', to: 'g2' }] },
+        { t: 'Lara’yla yazıştın.', to: 'g2', set: 'g7_lara_yazisma' }] },
 
     g2: { set: 'gazino', on: ['lara', 'can'], sure: 8, lines: [
       [N, 'Hoparlörden anons geliyor: “Uzun tüylü kategorisi. Lady Fıstık, sahneye.”'],
@@ -177,7 +219,18 @@ export const bolum7 = {
       [N, 'Herkes sahneye bakarken kalabalığın arasından kulisin kapısına süzülüyorsun. Kimse seni görmüyor; Can bile.', 'sahne_bekle'],
       [N, 'Olduğun yerde kalıyorsun. Lara sana bir bakış atıp Fıstık’ı kendisi sahneye çıkarıyor; sen de karmaşada kulisin kapısına itiliyorsun.', 'sahne_don'],
       [N, 'Kulis dar bir koridor: kafesler, fırçalar, saç kurutma makineleri. Bir İran kedisinin sahibi kedisini fönlerken ağlıyor; kedi uyuyor.']],
-      next: 'g7ara' },
+      next: 'g2k' },
+
+    g2k: { set: 'gazino', on: [], lines: [
+      [N, 'Kadın seni görünce fönü kapatıyor. Elinde buruşmuş bir kartvizit var; üstünde altın renkli bir hurma ağacı.'],
+      [N, '“Bir adam kedimi almak istedi” diyor. “Az önce. Dubai’ye, çok para verdi. Satmam dedim. ‘Satarsınız’ dedi, gülerek. Kedimin adını biliyordu.”'],
+      [N, 'Kadın kedisinin kurdelesini düzeltirken parmakları titriyor. Kedinin boynunda yarışma numarası asılı: kırk iki. Kapıdan bir görevli “Kırk iki, beş dakika!” diye sesleniyor.'],
+      [N, 'İran kedisi uyanıp sahibinin elini yalıyor. Kadın kartviziti sana uzatıyor; kartı bir an önce elinden çıkarmak ister gibi.']],
+      ipucu: 'Bu kadının korkusu senin aradığın adamın ne kadar ileri gittiğini gösteriyor. Ona ne söyleyeceğin bu gece onun kapısını kimin çalacağını belirler.',
+      choices: [
+        { t: 'Kartviziti al, ona Tolga’nın numarasını ver.', to: 'g7ara', set: 'g2_iran_tolga' },
+        { t: '“Kedinizi alın ve şimdi çıkın. Yarışmayı bırakın.”', to: 'g7ara', set: 'g2_iran_cik' },
+        { t: '“Korkmayın, bir şey olmaz.” Kulisin ucundaki odaya yürü.', to: 'g7ara', set: 'g2_iran_gec' }] },
 
     g7ara: { set: 'gazino_ust', on: [], lines: [
       [N, 'Kulisin ucundaki küçük odada kimse yok. Gulf Pets’in adamı terasa çıkmış, kapıyı aralık bırakmış.']],
@@ -246,8 +299,13 @@ export const bolum7 = {
     g5: { set: 'gazino', mood: 'gece', son: true, on: ['lara'], lines: [
       [N, 'Lara elini sıkıyor. “Ben de” diyor. “İyi ki söyledin. Kimse söylemez.”', 'lara_korku'],
       [N, 'Lara sana bir süre bakıyor, sonra peruğunu düzeltiyor. “Tamam kahraman” diyor. “Ama gözlüğün kırık.”', 'lara_cesur'],
+      [N, 'Otelin önünde taksici hâlâ bekliyor; taksimetre üç yüz kırk lirada. Can’ın beyaz arabası otelin önünden çıkınca taksici “Takip mi?” diye bağırmış, sonra kendi kendine takip etmiş, iki sokak. Plakayı defterine yazmış: CAN 1.', 'g0_taksi_bekle'],
+      [N, 'Otelin önünden Can’ın beyaz arabası çıkıp gidiyor. Kapıda taksi yok; bir sonraki taksi on dakika sonra geliyor.', 'g0_taksi_git'],
       [N, 'Salonda anons: “Uzun tüylü kategorisi birincisi, Lady Fıstık!” Lara kupayı alıyor ve sahnede ağlıyor; bu sefer kameralar açık.'],
       [N, 'Bir muhabir mikrofon uzatıyor: “Rakibinizin kaybolması işinize geldi mi?” Lara mikrofonu alıp tek cümle söylüyor: “Sultan dönecek.”', 'lara_baris'],
+      [N, 'Kulisteki İran kedisinin sahibinden bir mesaj: “Polis arkadaşınız aradı. Adamın adını aldı. Kedim yanımda, uyuyor.”', 'g2_iran_tolga'],
+      [N, 'Kulisteki İran kedisinin sahibi çıkarken sana el sallamıştı, kedisi kucağında, yarışmayı bırakmış. Kupayı başkası aldı; o hiç dönüp bakmadı.', 'g2_iran_cik'],
+      [N, 'Kulisteki İran kedisinin sahibi hâlâ salonda, kedisini fönlüyor. Masaların arasından biri onu izliyor; sen de onu izliyorsun.', 'g2_iran_gec'],
       [N, 'Telefonun titriyor. Necmi arıyor, sesi rüzgârın içinde kesik kesik geliyor.', 'k5_necmi_anlas'],
       [N, 'Telefonun titriyor. Tolga arıyor: Necmi aramış, sana ulaşamamış, ona ulaşmış.', 'k5_necmi_tolga'],
       [N, '“Rumelifeneri’nin kayalarında yaşlı bir adam var” diyor. “Takım elbiseli. Bir eldiveni taşın üstünde, öbürü elinde. Kalkamıyor.”']],

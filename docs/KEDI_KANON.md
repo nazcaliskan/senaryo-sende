@@ -43,7 +43,28 @@ gece_begum (7, 10), alici_iz / alici_foto (8, 9), fal_dinle (10), reis_lamba / r
 - e_fidye "İki Milyon" (karanlık): yalnızca j4f'de; k8_para_gercek + k9_tekne_bagir → Can gerçek parayla kaçar (j0c) + k10_can_birak.
 - e_kayip "Boş Kâse" (buruk): j2'de k10_pes (şafağı beklemeden kıyıdan ayrılmak).
 
+## Genişletme (2026-12, ikinci geçiş)
+Bütün bölümler 2.200 kelimenin üstüne çıkarıldı. Eklenen sahnelerin bayrakları yalnızca kendi bölümünde okunur ve güven
+değiştirmez (yol testi hızlı kalsın, son kapıları kaymasın). Yan karakterler anlatıcı ağzından konuşur.
+- 1: a0c yan yalının bahçıvanı kuzey penceresinin mandalını tembihler (a2c).
+- 2: b3c sahilde Pamuk adlı tekirini arayan kız (b6) · b4t tahtın kutusunda “GP” çıkartması ve “Sultan’a yeni evinde” kartı;
+  fotoğrafı çekilirse Gulf Pets’in sitesi bulunur (b6).
+- 3: c2r Rıfat Usta’nın kırk yıllık gizli istavrit kovası Fikriye Teyze’ye (c3x) · c2f Nişantaşı’nda üç liseli Sultan’ı soruyor (c3b).
+- 4: d1k Kar’ın patisinde iki zamanlı tekne benzini (d2c) · d2p barınağın elektriğine son ihtar (d5).
+- 5: e1d Necmi’nin reklam kedisi Profesör yemiyor, Ali’ye gider ya da gitmez (e5) · e2k Hasan Reis’in yedi yıllık kazağı
+  (e4c’de Nihat Bey) · e2l kiralık kedi Sarı Lale kamyonette omzuna tırmanır (e3b, e3c).
+- 6: f0e eksper adının geçmemesini ister (f2x) · f0w Begüm Hanım Selim Bey’e karışık çorap alır (g6gece) · f2x vapurdaki teyzenin
+  patili nazar boncuğu (f3b).
+- 7: g0p banka parası (k6_para_hazir) ya da takip çantası (k6_para_yok) (g0q) · g0y taksici kapıda bekler (g5’te Can’ın plakası)
+  · g1d YENİ MİNİ OYUN (ara): salonda Can’ın izi, “Gulf Pets · VIP Alıcı” yaka kartı (g1c) · g2k kulisteki İran kedisinin sahibine
+  de Dubai teklifi yapılmış (g5).
+- 8: h1t Nihat Bey’in cebinden notun Can’ın el yazısıyla aslı çıkar (h3) · h1n Necmi barınağa gönüllü olmak ister (h5) · h3k Begüm
+  Hanım ilk menemenini yakar (h5) · h3r Rıfat Usta bu gece denize çıkmak ister (h5).
+- 9: i0e Emre üç kutu Japon maması getirir (i4) · i1u vapurda bankın altına kazınmış “ANF 01.00” (i1vb, i4) · i1l Lara’nın lastiği
+  patlar (i1k) · i1f Lady Fıstık karantinada Sultan’ın kokusunu alır (g9ara, i2b).
+- 10: g10ara YENİ MİNİ OYUN (ara): iskelede ıslak tüy, pati izi ve kazak kolu (j2); bölüme bir görev eklendi (k10_sultan, ödülü yalnızca not).
+
 ## Mini oyunlar (bölüm başına iki) ve süreli kararlar
 1 g1sira (sira), g1ara (ara) · 2 g2ara (ara), g2begum (sohbet) · 3 g3fikriye (sohbet), g3ihbar (kanit) · 4 g4ara (ara), g4sohbet (sohbet) ·
-5 g5sira (sira), g5ara (ara) · 6 g6kanit (kanit), g6sira (sira) · 7 g7ara (ara) · 8 g8sira (sira), g8sohbet (sohbet) · 9 g9ara (ara) ·
-10 yok (final). Süreli: b1, c4, g4kaz, f1d, g2 (7), i1kc, i2. Kanıt oyunlarının hepsinde koşulsuz doğru bir eşya var.
+5 g5sira (sira), g5ara (ara) · 6 g6kanit (kanit), g6sira (sira) · 7 g1d (ara), g7ara (ara), g7sohbet (sohbet) · 8 g8sira (sira), g8sohbet (sohbet) · 9 g9ara (ara) ·
+10 g10ara (ara). Süreli: b1, c4, g4kaz, f1d, g2 (7), i1kc, i2. Kanıt oyunlarının hepsinde koşulsuz doğru bir eşya var.

@@ -40,7 +40,17 @@ export const bolum1 = {
       [N, 'Kurye gülüyor. “İki gün” diyor. “Kedi ayakkabısını tırmalamış. Kendi ayakkabısını değil, bakıcının.”', 'kurye_sor'],
       [N, 'Giderken omzunun üstünden ekliyor: “Ayda kırk kilo Japon ton balığı getiriyorum buraya. Bir de geceleri yeğen bot kiralıyor, parasını hep sonra veriyor.”'],
       [N, 'Zile basıyorsun. Kapı kendiliğinden açılıyor ve bir hoparlörden kibar bir ses geliyor: “Ayakkabılarınızı çıkarınız. Sultan Bey toz sevmez.”']],
-      next: 'a1' },
+      next: 'a0c' },
+
+    a0c: { set: 'sokak', on: [], lines: [
+      [N, 'Ayakkabılarını çıkarırken yan yalının bahçe duvarından bir baş uzanıyor. Hasır şapkalı, elinde budama makası olan yaşlı bir bahçıvan.'],
+      [N, '“Yeni bakıcı” diyor, sorar gibi değil. “Hayırlı olsun. Bu bahçede on yıldır çalışırım; o kediyi bir kere bile çimde görmedim.”'],
+      [N, 'Duvarın üstünden bir dal manolya uzatıyor. “Hanımefendinin pencereleri kuzeye bakar” diyor. “Fırtına gelince en çok o pencere çarpar. Mandalı sıkı kapatın.”']],
+      ipucu: 'Bir komşunun öğüdü küçük görünür. Fırtınalı bir gecede küçük şeyler büyür.',
+      choices: [
+        { t: 'Manolyayı al. “Mandalı unutmam, teşekkürler.”', to: 'a1', set: 'a0_bahcivan_dinle' },
+        { t: '“Kediler çimi sevmez mi ki?” diye takıl.', to: 'a1', set: 'a0_bahcivan_takil' },
+        { t: 'Gülümse, başını salla ve içeri gir.', to: 'a1', set: 'a0_bahcivan_gec' }] },
 
     a1: { set: 'yali', on: ['nihat'], lines: [
       [N, 'Mermer girişin duvarında insan boyunda bir yağlıboya portre asılı: beyaz, uzun tüylü bir kedi, bir gözü mavi, bir gözü kehribar, başında bir taç.'],
@@ -122,7 +132,10 @@ export const bolum1 = {
       [N, 'Nihat Bey bir süre sana bakıyor. “Siz bilirsiniz” diyor, kavanozu kaldırıp dolabı kilitliyor.', 'protokol_soyle'],
       [N, 'Sultan somonun son lokmasını kâsede bırakıp kâseyi yarım santim itiyor. Nihat Bey cebinden kalemini çıkarıyor.'],
       ['nihat', 'Kırkıncı madde: son lokma bırakılır. Kimin için bıraktığını hâlâ bilmiyorum.'],
-      [N, 'Rüzgâr dönüyor. Radyoda gece yarısından sonra Karadeniz’den fırtına geleceğini söylüyorlar.']],
+      [N, 'Rüzgâr dönüyor. Radyoda gece yarısından sonra Karadeniz’den fırtına geleceğini söylüyorlar.'],
+      [N, 'Bahçıvanın sözü aklına geliyor. Yukarı çıkıp kuzeye bakan pencerenin mandalını iki kez kontrol ediyorsun; manolya dalı komodinde, bir bardak suyun içinde.', 'a0_bahcivan_dinle'],
+      [N, 'Yan bahçeden budama makasının sesi geliyor; bahçıvan bu saatte bile çalışıyor. “Kediler çimi sever” diye seslenmişti arkandan. “Bu kedi hariç.”', 'a0_bahcivan_takil'],
+      [N, 'Kuzeye bakan pencere rüzgârda bir kez çarpıyor. Bir şey hatırlar gibi oluyorsun, sonra unutuyorsun.', 'a0_bahcivan_gec']],
       next: 'a2d' },
 
     a2d: { set: 'yali', mood: 'gece', on: ['nihat'], lines: [

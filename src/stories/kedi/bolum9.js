@@ -43,14 +43,36 @@ export const bolum9 = {
       [N, 'Vapurun iskele memuru “Son çağrı!” diye bağırıyor.']],
       ipucu: 'Gitmeden önce söylenen bir söz, dönüşte hatırlanır.',
       choices: [
-        { t: 'Telefona: “Nihat Bey, Sultan’ı size getireceğim.”', to: 'i0c', set: 'nihat_soz', guven: { nihat: +1 } },
-        { t: 'Telefonu Begüm Hanım’a uzat. “Siz söyleyin.”', to: 'i0c', set: 'nihat_begum_tel', guven: { begum: +1, nihat: +1 } }] },
+        { t: 'Telefona: “Nihat Bey, Sultan’ı size getireceğim.”', to: 'i0e', set: 'nihat_soz', guven: { nihat: +1 } },
+        { t: 'Telefonu Begüm Hanım’a uzat. “Siz söyleyin.”', to: 'i0e', set: 'nihat_begum_tel', guven: { begum: +1, nihat: +1 } }] },
+
+    i0e: { set: 'iskele', mood: 'gece', on: ['begum'], lines: [
+      [N, 'İskelenin merdiveninden biri koşarak iniyor. Nişantaşı’ndaki mama dükkânından Emre; elinde bir poşet, nefes nefese.'],
+      [N, '“Gruptan duydum” diyor. “Dükkânı kapattım, taksiye bindim. Ton balıklısı. Korkmuş bir kedi her şeyi reddeder ama bunu reddetmez.”'],
+      [N, 'Poşette üç kutu Japon maması ve küçük, katlanır bir kâse var. Emre poşeti uzatıyor; kime vereceğini bilemiyor.'],
+      [N, 'Fikriye Teyze Emre’yi baştan aşağı süzüyor. “Mardinli mamacı” diyor. “Kızlar seni çok anlattı. Bu gece bizimlesin.” Emre ne diyeceğini bilemeyip bir banka oturuyor.']],
+      ipucu: 'Bir kutu mama bu gece bir kedinin korkusunu yenebilir. Kimin elinde olacağı, nerede açılacağını belirler.',
+      choices: [
+        { t: 'Poşeti kendi çantana koy. Sultan’a sen ulaşacaksın.', to: 'i0c', set: 'i0_mama_sen' },
+        { t: '“Rumelifeneri’ne, Nihat Bey’e götürebilir misin Emre?”', to: 'i0c', set: 'i0_mama_nihat' },
+        { t: 'Poşeti Begüm Hanım’a ver. “Siz taşıyın.”', to: 'i0c', set: 'i0_mama_begum' }] },
 
     i0c: { set: 'iskele', mood: 'gece', on: ['begum'], lines: [
       [N, 'Telefonun öbür ucunda uzun bir sessizlik oluyor. Sonra Nihat Bey “Bekliyorum” diyor, o kadar.', 'nihat_soz'],
       [N, 'Begüm Hanım telefonu alıyor, bir şey diyemiyor. Sonunda “Nihat, üşüme” diyor ve telefonu sana geri veriyor; elleri titriyor.', 'nihat_begum_tel'],
       [N, 'Vapurun düdüğü ikinci kez çalıyor.']],
-      route: [['plan_vapur', 'i1v'], ['', 'i1j']] },
+      route: [['plan_vapur', 'i1u'], ['', 'i1j']] },
+
+    i1u: { set: 'vapur_guverte', mood: 'gece', on: [], lines: [
+      [N, 'Vapur iskeleden ayrılırken mor çantayı arka banka bırakmak için eğiliyorsun. Bankın altında, tahtaya çakıyla kazınmış taze bir yazı var.'],
+      [N, '“ANF 01.00.” Talaşı daha dökülmemiş; biri bunu bu akşam kazımış. Altında küçük bir ok, kuzeyi gösteriyor.'],
+      [N, 'Pazar arabalı teyze yanına oturmuş, yazıyı senin gördüğün gibi o da görüyor. Gözlüğünü indirip sana bakıyor.'],
+      [N, 'Salonun camının arkasında kasketli adam gazetesini açıyor. Gazete bugünün değil; geçen haftanın, ters tutulmuş.']],
+      ipucu: 'Biri bu banka bir saat bıraktı. Kime bıraktığı, gece kimin nerede olacağını söylüyor olabilir.',
+      choices: [
+        { t: 'Yazının fotoğrafını çek, Tolga’ya gönder.', to: 'i1v', set: 'i1_yazi_tolga' },
+        { t: 'Teyzeye fısılda: “Gruba yazın. Anadolu Feneri, gece bir.”', to: 'i1v', set: 'i1_yazi_teyze' },
+        { t: 'Çantayı yazının üstüne koy. Kimse görmesin.', to: 'i1v', set: 'i1_yazi_sakla' }] },
 
     i1v: { set: 'vapur_guverte', mood: 'gece', on: ['tolga'], lines: [
       [N, 'Güvertede yirmi yolcu var: oltasıyla bir balıkçı, el ele iki genç, pazar arabalı bir teyze ve gazete okuyan kasketli bir adam. Gece gazete okuyan biri.'],
@@ -69,7 +91,10 @@ export const bolum9 = {
       [N, 'Tolga kasketlinin peşinden gidiyor; sen iskelede kalıp Lara’yı arıyorsun. Beş dakika sonra Tolga’dan mesaj: “Can. Arabada. Çantayı açıyor. Taksiyle geliyorum, iskelede bekle.”', 'canta_birak'],
       [N, 'Can fermuarı açıp bir deste çıkarıyor, sonra bir deste daha. Yüzünde bir çocuğun doğum günü gülümsemesi var.', 'k8_para_gercek'],
       [N, 'Can bir deste çıkarıyor, sonra altındakini. Beyaz kâğıt. Bir küfür, kâğıtlar havaya uçuyor, araba hızla yokuşa çıkıyor.', 'k8_para_sahte'],
-      [N, 'Araba kuzeye, Poyrazköy yoluna, Anadolu Feneri’ne gidiyor.'],
+      [N, 'Araba kuzeye, Poyrazköy yoluna, Anadolu Feneri’ne gidiyor. Bankın altındaki yazının gösterdiği yöne.'],
+      [N, 'Tolga telefonuna bakıyor. “Bankın fotoğrafını aldım” diyor. “Gece bir, Anadolu Feneri. Can’ın planı buymuş, şimdi erkene aldı.”', 'i1_yazi_tolga'],
+      [N, 'Telefonun titriyor. Fikriye Teyze’nin grubu: “Kızlar, Anadolu Feneri, gece bir. Poyrazköy’dekiler fenerlerini alsın.” Pazar arabalı teyze hızlı yazıyor.', 'i1_yazi_teyze'],
+      [N, 'Bankın altındaki yazıyı kimseye göstermedin. Can’ın arabasının nereye gittiğini artık yalnızca sen biliyorsun.', 'i1_yazi_sakla'],
       [N, 'İskeledeki yedi sokak kedisi simit kokusunu almış, Tolga’nın arkasından bir alay gibi yürüyor. Tolga’nın gözleri sulanıyor; alerji mi duygu mu, kimse sormuyor.'],
       ['tolga', 'Arabam Sarıyer’de kaldı. Bir araç lazım, hemen.']],
       ipucu: 'Gecenin bu saatinde Kavak’ta iki şey bulunur: bir taksi ya da bir tanıdık.',
@@ -98,13 +123,28 @@ export const bolum9 = {
       tepki: [{ satir: 3, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Fıstık duyuyor.' }, { t: '(Fıstık’a bak)', y: 0 }, { t: 'Kavga etmeyin.', y: -1, cevap: 'Kavga değil bu. Tanışma.' }] }],
       ipucu: 'Bir sözün arkasında durmasını istemek, ona güvendiğini söylemektir.',
       choices: [
-        { t: '“Tutarsan sözünü, ilk kahve benden.”', to: 'i1k', set: 'lara_kamera_soz', guven: { takip: +1 } },
-        { t: '“Kapatma. Bu gece herkes görsün.”', to: 'i1k', set: 'lara_kamera_acik', guven: { takip: +1 } }] },
+        { t: '“Tutarsan sözünü, ilk kahve benden.”', to: 'i1l', set: 'lara_kamera_soz', guven: { takip: +1 } },
+        { t: '“Kapatma. Bu gece herkes görsün.”', to: 'i1l', set: 'lara_kamera_acik', guven: { takip: +1 } }] },
+
+    i1l: { set: 'sokak', mood: 'gece', on: ['lara', 'ali'], lines: [
+      [N, 'Poyrazköy yolunda pembe arabanın arka lastiği bir patlamayla iniyor. Araba sağa yatıyor; Lara direksiyonu bırakmadan bağırıyor.'],
+      [N, 'Karantinaya üç kilometre var. Saat dokuza çeyrek. Bagajda bir yedek lastik, yarım bir kriko ve Fıstık’ın kırk tane fırçası.'],
+      [N, 'Fıstık arka koltukta yeleğini çekiştiriyor. Lara’nın telefonunda teyzelerin mesajları birbiri ardına düşüyor: “Neredesiniz?” “Fenerler hazır.” “Kurabiye var.”'],
+      ['ali', 'Barınağın minibüsünün lastiğini haftada bir değiştiririm. On dakika.'],
+      ['lara', 'On dakika yok. Ormandan yürürsek yirmi dakika. Ya da Necmi’yi ararız, Kavak’taysa beş dakikada gelir.']],
+      ipucu: 'Üç yol, üç zaman. Hangisinin kimin elinde olduğuna bak.',
+      choices: [
+        { t: 'Krikoyu tut, Ali lastiği değiştirsin.', to: 'i1k', set: 'i1_lastik_ali' },
+        { t: '“Arabayı bırakalım. Ormandan yürüyoruz.”', to: 'i1k', set: 'i1_lastik_yuru' },
+        { t: 'Necmi’yi ara.', to: 'i1k', set: 'i1_lastik_necmi' }] },
 
     i1k: { set: 'sokak', mood: 'gece', on: ['lara', 'ali'], lines: [
+      [N, 'Ali lastiği yedi dakikada değiştiriyor; ellerini Lara’nın eşofmanına siliyor. Lara bir şey demiyor, bu gece ilk kez.', 'i1_lastik_ali'],
+      [N, 'Necmi’nin kamyoneti dört dakikada geliyor; kasada boş kafesler şıngırdıyor. “Kedi işi varsa ben varım” diyor ve farları söndürüp ormana sapıyor.', 'i1_lastik_necmi'],
       [N, 'Lara serçe parmağını uzatıyor. “Bir hafta” diyor. “Fıstık şahit.”', 'lara_kamera_soz'],
       [N, 'Lara telefonu ön cama sabitliyor. “O zaman canlı” diyor. “Teyzeler de izlesin.”', 'lara_kamera_acik'],
-      [N, 'Karantinanın arka yolunda arabayı uzağa bırakıp ormanın içinden yürüyorsunuz. Lara topuklularını çıkarmış, elinde taşıyor; çorapla dikenlerin üstünden geçiyor.'],
+      [N, 'Karantinanın arka yoluna ormanın içinden, pembe arabayı yolda bırakıp yürüyerek varıyorsunuz.', 'i1_lastik_yuru'],
+      [N, 'Karantinanın arka yolunda arabayı uzağa bırakıp ormanın içinden yürüyorsunuz. Lara topuklularını çıkarmış, elinde taşıyor; çorapla dikenlerin üstünden geçiyor.', '!i1_lastik_yuru'],
       [N, 'Duvarın dibinde bekçinin köpeği bir gözünü açıyor, sonra öbürünü. Lara cebinden teyzelerin kurabiyesinden birini atıyor; köpek kurabiyeyi alıp yatıyor.'],
       ['ali', 'Saat dokuza yirmi var. Vapurdakiler şimdi Kavak’ta. Bizim yarım saatimiz var.'],
       [N, 'Ali duvarın dibinde bir an duruyor. Elleri, ameliyattaki gibi titremiyor ama kalbinin sesini neredeyse duyuyorsun.'],
@@ -135,10 +175,25 @@ export const bolum9 = {
       [N, 'Ali öne çıkıp barınağın kimliğini gösteriyor. “Tarım Bakanlığı adına kontrol” diyor, sesi titremeden. Bekçi kimliğe bakmadan başını sallayıp çekiliyor.', 'bekci_ali'],
       [N, 'Bekçinin feneri tam yüzüne geliyor. Bir saniye ikiniz de donuyorsunuz. Sonra Lara arkadan teyzelerin kurabiyesini uzatıyor; bekçi kurabiyeyi alıp hiçbir şey görmemiş gibi dönüyor.', 'bekci_don'],
       ['lara', 'Teyzelerin kurabiyesi. Köpek de yedi, bekçi de. Bu kurabiyeler silah.']],
-      next: 'g9ara' },
+      next: 'i1f' },
+
+    i1f: { set: 'mahzen', mood: 'gergin', on: ['lara', 'ali'], lines: [
+      [N, 'Lara’nın sırtındaki çantada Lady Fıstık huzursuz. Başını çantanın ağzından çıkarmış, burnu durmadan oynuyor; koridorun derinliğine bakıp tıslıyor.'],
+      ['lara', 'Sultan’ın kokusunu aldı. Kafede de böyle yapmıştı, otoparkta da. Fıstık onu sevmez ama unutmaz.'],
+      [N, 'Fıstık çantadan çıkmak için tırmalamaya başlıyor. Karanlıkta onlarca kafes, bir papağan ve bir sürü yabancı koku var.'],
+      ['ali', 'Bırakırsak kaybolabilir. Ama burnu bizim fenerimizden iyi.'],
+      [N, 'Koridorun derinliğinden ince, iki heceli bir ses geliyor; sonra kesiliyor. Fıstık donup kalıyor, kulakları ileri dönük. Üçünüz de nefesinizi tutuyorsunuz.']],
+      ipucu: 'Bir rakibin burnu bu gece en iyi müttefikin olabilir. Ya da bir kediyi daha kaybedersin.',
+      choices: [
+        { t: 'Fıstık’ı bırak. Önden gitsin, siz arkasından.', to: 'g9ara', set: 'i1_fistik_birak' },
+        { t: 'Fıstık’ı tasmasıyla bırak, ucunu Lara tutsun.', to: 'g9ara', set: 'i1_fistik_tasma' },
+        { t: '“Çantada kalsın. Bu gece bir kedi yeter.”', to: 'g9ara', set: 'i1_fistik_canta' }] },
 
     g9ara: { set: 'mahzen', mood: 'gergin', on: [], lines: [
-      [N, 'Kafeslerin hepsi numaralı. Dördüncüyü bulman lazım.']],
+      [N, 'Kafeslerin hepsi numaralı. Dördüncüyü bulman lazım.'],
+      [N, 'Fıstık önden koşuyor, sağdaki rafın dibinde durup patisiyle bir kafesin kapısını yokluyor. Lara fısıldıyor: “Orada. Ya da oradaydı.”', 'i1_fistik_birak'],
+      [N, 'Tasma Lara’nın elinde geriliyor; Fıstık sağdaki rafa doğru çekiyor. Peşinden yürüyorsunuz, adım adım.', 'i1_fistik_tasma'],
+      [N, 'Fıstık çantada sessizleşmiş. Karanlıkta yalnızca fenerin ve kendi nefesin var.', 'i1_fistik_canta']],
       ipucu: 'ANF-04. Dördüncü kafes. Bir kâse, bir koku.',
       oyun: { tur: 'ara', soru: 'Karanlıkta dördüncü kafesi bul.', gerek: 2, hak: 4, noktalar: [
         { yer: 'sag_raf', ad: 'Sağdaki raf', t: 'Rafın en altında 04 numaralı kafes. Kapısı açık, içi boş. Battaniye hâlâ sıcak; Sultan birkaç dakika önce buradaydı.' },
@@ -148,7 +203,7 @@ export const bolum9 = {
         { yer: 'zemin', ad: 'Taş zemin', bos: true, t: 'Zeminde fare izleri var. Karantinanın tek gönüllü bekçileri.' }] },
       choices: [
         { t: 'Dördüncü kafesi buldun. Boş, ama sıcak.', to: 'i1kb', sonuc: 'tamam', set: 'g9_kafes', adim: 'k9_vapur.kafes' },
-        { t: 'Karanlıkta yolunu kaybettin.', to: 'i1kb' }] },
+        { t: 'Karanlıkta yolunu kaybettin.', to: 'i1kb', set: 'g9_kafes_yok' }] },
 
     i1kb: { set: 'mahzen', mood: 'gergin', on: ['ali', 'lara', 'tolga?plan_vapur'], lines: [
       [N, 'Fenerini kafeslerin üstünde gezdiriyorsun. Bir papağan, iki tilki, bir Bengal kedisi, bir kaplumbağa. Hepsinin üstünde etiket: “DXB.” “DOH.” “RUH.”'],
@@ -205,7 +260,10 @@ export const bolum9 = {
       [N, '“Sultan!” diye bağırıyorsun. Sesin fenerin kayalarında yankılanıyor.', '!balikci_sor'],
       [N, 'Çantanın içinde bir şey kıpırdıyor. Bir baş çıkıyor, kulaklar dik. Beyaz bir pati fermuarı sonuna kadar itiyor.'],
       [N, 'Sultan çantadan fırlıyor. Bir an teknenin kenarında duruyor, bir gözü mavi, bir gözü kehribar, fenerin ışığında.'],
-      [N, 'Sonra kara suya atlıyor.']],
+      [N, 'Sonra kara suya atlıyor.'],
+      [N, 'Kayalarda Lady Fıstık iskelenin ucuna koşuyor, suya bakıp bir kez, uzun uzun miyavlıyor. Lara onu kucaklarken ilk kez Fıstık’ın sesinin titrediğini duyuyorsun.', 'i1_fistik_birak'],
+      [N, 'Lara’nın elindeki tasma geriliyor. Fıstık iskelenin ucunda dikilmiş, Sultan’ın atladığı yere bakıyor; Lara onu bırakmıyor, o da gitmiyor.', 'i1_fistik_tasma'],
+      [N, 'Lara’nın sırtındaki çantadan Fıstık’ın tiz bir sesi yükseliyor. Çanta çalkalanıyor; Lara iki eliyle bastırıyor.', 'i1_fistik_canta']],
       next: 'i3' },
 
     i3: { set: 'sariyer_sahil', mood: 'gergin', on: ['tolga', 'ali'], lines: [
@@ -224,7 +282,12 @@ export const bolum9 = {
     i4: { set: 'sariyer_sahil', mood: 'gergin', son: true, on: ['tolga', 'ali'], lines: [
       [N, 'Begüm Hanım’ın sesi bir an kesiliyor. Sonra çok sakin bir sesle “Yüzmeyi bilir” diyor. “Bilmese bile öğrenir. Benim kedim o.”', 'i9_begum_ara'],
       [N, 'Fikriye Teyze tek kelime etmiyor; telefonu kapatıp gruba sesli mesaj atıyor. Bir dakika sonra Rumelifeneri’nden Kilyos’a kadar bütün kıyı ışıklanıyor.', 'i9_fikriye_ara'],
-      [N, 'Ali iskelenin ucunda, suyun başında. Tolga yanında. Sen fenerinle kara suya bakmaya devam ediyorsun.']],
+      [N, 'Ali iskelenin ucunda, suyun başında. Tolga yanında. Sen fenerinle kara suya bakmaya devam ediyorsun.'],
+      [N, 'Vapurdaki teyzenin yazdığı mesaj gruba yayılmış: Poyrazköy’den gelen iki teyzenin fenerleri kayalarda, Anadolu Feneri’nin hemen altında yanıyor.', 'i1_yazi_teyze'],
+      [N, 'Tolga telsize bankın altındaki saati okuyor: “Gece bir planı iptal, tekne erken çıktı.” Sahil güvenliğin projektörü güneyden yaklaşıyor.', 'i1_yazi_tolga'],
+      [N, 'Çantandaki Emre’nin poşetini açıp bir kutuyu iskelenin ucunda açıyorsun. Ton balığının kokusu rüzgârla kuzeye gidiyor; belki bir burun yakalar.', 'i0_mama_sen'],
+      [N, 'Emre’den bir fotoğraf geliyor: kırmızı teknenin yanında iki porselen kâse ve aralarında açılmış üç kutu ton balıklı mama. Nihat Bey yanında, fenerle.', 'i0_mama_nihat'],
+      [N, 'Begüm Hanım’dan bir fotoğraf geliyor: Sarıyer iskelesinin ucunda, paltosuyla diz çökmüş, Emre’nin kutularını açmış. Bütün iskele kedileri etrafında.', 'i0_mama_begum']],
       gelecek: 'Final: bir gece, bir kilometre deniz, kırmızı bir tekne, iki porselen kâse ve yedi yıl önce aynı yerde bulunmuş bir kedi.' }
   }
 };

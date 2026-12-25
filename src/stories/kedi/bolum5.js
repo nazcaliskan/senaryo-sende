@@ -105,7 +105,18 @@ export const bolum5 = {
       ['necmi', 'Bunu da her gece getiren bırakıp gitti. Al, geri götür. Bende kalırsa uğursuzluk getirir.'],
       [N, 'Kâsenin dibinde, mamanın kurumuş izinin altında, kurşun kalemle küçük bir yazı var: “Balıkçı.”']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Neden durdurmadın?', y: -1, cevap: 'Ben kedi saklarım, kedi satmam. Ama durdurmak da benim işim değil.' }, { t: '(kâseye bak)', y: 0 }, { t: 'Söylediğin için sağ ol.', y: 1, guven: { fikriye: +1 }, cevap: 'Teşekkür etme. Utandırıyorsun.' }] }],
-      next: 'e2' },
+      next: 'e1d' },
+
+    e1d: { set: 'mahzen', on: ['necmi'], lines: [
+      [N, 'Merdivene yönelirken Profesör’ün kafesinin önünde duruyorsun. Gözlük takan reklam kedisi bir köşeye büzülmüş, mamasına dokunmamış.'],
+      ['necmi', 'Üç gündür yemiyor. Reklamı da iptal ettiler, gözlüğü düşürdü diye. Ben veterinere götüremem, sorarlar bu kadar kedi nereden diye.'],
+      [N, 'Necmi Profesör’ün kafesine parmağını sokuyor. Kedi parmağı kokluyor, yalamıyor.'],
+      ['necmi', 'Sen kedi bilen birini tanıyorsundur. Bakıcısın sonuçta.']],
+      ipucu: 'Bir hırsızın kedisi de kedidir. Ona yardım etmek, hırsızın sana olan borcunu büyütür.',
+      choices: [
+        { t: 'Dr. Ali’nin numarasını ver: “Soru sormaz. Kediye bakar.”', to: 'e2', set: 'e1_profesor_ali' },
+        { t: 'Profesör’ün bir videosunu çekip Ali’ye gönder.', to: 'e2', set: 'e1_profesor_video' },
+        { t: '“Kedilerine sahip çıkmak senin işin Necmi.”', to: 'e2', set: 'e1_profesor_hayir' }] },
 
     e2: { set: 'iskele', on: ['necmi'], lines: [
       [N, 'Necmi seni köyün balıkçı barınağına götürüyor. Tekneler, ağlar, martılar; rüzgâr tuz ve mazot kokuyor.'],
@@ -145,7 +156,28 @@ export const bolum5 = {
       [N, 'Hasan Reis kâseyi eline alıp çeviriyor. “Bu kâse bu hafta iki kere buradaydı” diyor. “Takım elbiseli adam kayalara bıraktı, sandalla geldi.”', 'reis_kase'],
       [N, 'Necmi gözlerini kaçırıyor. Kasketini düzeltiyor.'],
       ['necmi', 'Kilyos’a gidelim mi? Can Bey her öğlen orada olur. Plajda, beyaz arabasıyla. Kendini İzmir’de sanıyor.']],
-      next: 'e2w' },
+      next: 'e2k' },
+
+    e2k: { set: 'iskele', on: ['necmi'], lines: [
+      [N, 'Hasan Reis kulübeye girip elinde katlanmış bir kazakla dönüyor. Lacivert yün, dirsekleri yamalı, yakasında hâlâ birkaç beyaz tüy.'],
+      [N, '“Yavruyu buna sarmıştım” diyor. “Takım elbiseli adam bana bıraktı, yıkamadım. Kokusu kalsın dedim.”'],
+      [N, 'Kazağı sana uzatıyor. “Sen götür” diyor. “Ya o adama ya kediye. Hangisi önce dönerse.”']],
+      ipucu: 'Yedi yıllık bir kazak iki kişiye ait. Hangisine götüreceğin, birinin geçmişini açar.',
+      choices: [
+        { t: 'Kazağı al. Nihat Bey’e götüreceksin.', to: 'e2l', set: 'e2_kazak_nihat' },
+        { t: 'Kazağı al. Sultan bulununca ilk ona sarılacak.', to: 'e2l', set: 'e2_kazak_sultan' },
+        { t: '“Sizde kalsın Reis. Kedi dönerse burayı koklasın.”', to: 'e2l', set: 'e2_kazak_reis' }] },
+
+    e2l: { set: 'sokak', on: ['necmi'], lines: [
+      [N, 'Kamyonet yokuşu çıkarken arka camdan bir pati vuruyor. Kafeslerden biri açık kalmış; Sarı Lale kasadan kabine geçmiş, kucağına oturmuş.'],
+      ['necmi', 'Lale! Sen düğüne gidecektin cumartesi! Gelin gibi otur bari.'],
+      [N, 'Sarı Lale bir gelin ağırlığıyla omzuna tırmanıyor ve orada duruyor. Kuyruğu ensende, kulağının dibinde mırlıyor.'],
+      [N, 'Kilyos’a beş dakika var. Can’ın otoparkına bir kediyle girmek dikkat çeker.']],
+      ipucu: 'Bir kiralık kedi senin planını bozabilir ya da kimsenin beklemediği bir kapıyı açabilir.',
+      choices: [
+        { t: 'Omzunda kalsın. Kediyle gezen biri kimseye şüpheli gelmez.', to: 'e2w', set: 'e2_lale_omuz' },
+        { t: 'Kasaya, kafesine geri koy.', to: 'e2w', set: 'e2_lale_kafes' },
+        { t: 'Ceketinin içine sakla.', to: 'e2w', set: 'e2_lale_ceket' }] },
 
     e2w: { set: 'sokak', on: ['necmi'], lines: [
       [N, 'Necmi’nin eski kamyonetinin kasasında boş kafesler şıngırdıyor. Kilyos yolunda Necmi radyoyu açıp bir arabesk şarkıya eşlik ediyor.'],
@@ -180,7 +212,10 @@ export const bolum5 = {
       [N, 'Tüy peçetede, peçete cebinde. Can bir dalganın altına dalıp çıkıyor, soğuktan bağırıp kahkaha atıyor.', 'k5_tuy_al'],
       [N, 'Fotoğraf gidiyor. Tolga’nın cevabı on saniyede geliyor: “Dokunmadın, değil mi? Aferin. Kâğıdını ben çıkarırım.”', 'k5_tuy_foto'],
       [N, 'Can kıyıya doğru yüzerken başını kaldırıp otoparka bakıyor. Bir an seni gördüğünü sanıyorsun. El sallıyor, kime sallıyor belli değil.'],
-      [N, 'Necmi seni kolundan çekip kamyonetin arkasına geçiriyor. “Görmedi” diyor. “Görse de denizden kimse bir şey anlamaz.”']],
+      [N, 'Necmi seni kolundan çekip kamyonetin arkasına geçiriyor. “Görmedi” diyor. “Görse de denizden kimse bir şey anlamaz.”'],
+      [N, 'Can’ın gördüğü, omzunda sarı bir kediyle otoparkta dolaşan bir plaj müşterisi. Lale’ye uzaktan el salladığını düşünüyorsun; Necmi de öyle düşünüyor.', 'e2_lale_omuz'],
+      [N, 'Kasadaki kafeste Sarı Lale bağırmaya başlıyor. Necmi kamyonetin kapısını hızla kapatıyor; Can başını çevirip bir süre o yöne bakıyor.', 'e2_lale_kafes'],
+      [N, 'Ceketinin içinde Sarı Lale sessizce uyumuş. Kalbinin sesini dinlerken nefesini tutmuşsun, şimdi fark ediyorsun.', 'e2_lale_ceket']],
       next: 'e3c' },
 
     e3c: { set: 'sokak', on: ['lara', 'necmi'], lines: [
@@ -190,6 +225,9 @@ export const bolum5 = {
       ['necmi', 'Hanımefendi, bu kedi düğüne gider mi? Sağ profili olağanüstü. Gelinin eteğinin yanında üç saat. Fiyatı sen söyle.'],
       ['lara', 'Lady Fıstık kiralık değildir. Bir de sol profili daha iyidir, bilgin olsun.'],
       [N, 'Lady Fıstık şezlongdan inip Necmi’nin hırkasını uzun uzun kokluyor, sonra tıslıyor. Sultan’ın kokusunu tanıdı.'],
+      [N, 'Omzundaki Sarı Lale Lady Fıstık’ı görünce tüylerini kabartıyor. İki kedi birbirine bakıyor; Lara iki adım geri çekiliyor.', 'e2_lale_omuz'],
+      [N, 'Kamyonetin kasasından Sarı Lale’nin uzun, tiz bir miyavı geliyor. Lady Fıstık o yöne dönüp kulaklarını dikiyor.', 'e2_lale_kafes'],
+      [N, 'Ceketinin içinde Sarı Lale kıpırdanıyor; yakandan sarı bir kulak çıkıyor. Lara kaşlarını kaldırıyor: “Ceketin miyavlıyor.”', 'e2_lale_ceket'],
       [N, 'Lara telefonunu kaldırıyor. Parmağı kayıt tuşunun üstünde.']],
       ipucu: 'Lara bir şey kaydederse bir milyon kişi görür.',
       choices: [
@@ -232,7 +270,10 @@ export const bolum5 = {
       [N, 'Mutfakta mahzenden getirdiğin altın şeritli kâseyi tezgâha bırakıyorsun. Nihat Bey kâseyi görünce elindeki havluyu yere düşürüyor.'],
       [N, 'Eğilip havluyu alıyor, katlıyor, tezgâha koyuyor. Kâseye dokunmuyor.'],
       ['nihat', 'On ikinci kâse. Bulmuşsunuz. Nerede, diye sormayacağım.'],
-      [N, 'Kâsenin dibindeki kurşun kalem yazısı ışıkta parlıyor: “Balıkçı.” Bu el yazısını ilk günkü listeden tanıyorsun.']],
+      [N, 'Kâsenin dibindeki kurşun kalem yazısı ışıkta parlıyor: “Balıkçı.” Bu el yazısını ilk günkü listeden tanıyorsun.'],
+      [N, 'Çantandan Hasan Reis’in kazağını çıkarıp kâsenin yanına koyuyorsun. Nihat Bey kazağa bakıyor ve bir an nefes almayı unutuyor; eli yakadaki tüylere gidiyor.', 'e2_kazak_nihat'],
+      [N, 'Hasan Reis’in kazağı çantanda, Sultan için. Nihat Bey çantanın ağzından görünen lacivert yünü fark ediyor ama bir şey sormuyor.', 'e2_kazak_sultan'],
+      [N, 'Hasan Reis’in kazağını Rumelifeneri’nde bıraktığını anlatıyorsun. Nihat Bey başını sallıyor. “Doğru yerde” diyor, kendi kendine.', 'e2_kazak_reis']],
       ipucu: 'Bir kâseyi sahibine geri vermek bir soruyu ertelemek, rafa koymak ise onu ortada bırakmaktır.',
       choices: [
         { t: 'Kâseyi ona uzat. “Sizin, Nihat Bey.”', to: 'e5', set: 'kase_nihat', guven: { nihat: +1 } },
@@ -244,6 +285,9 @@ export const bolum5 = {
       [N, '“Yarın akşam son gün. Sonra kedi uçar.”', '!paylasim_kar'],
       [N, 'Bir mesaj daha geliyor, bu sefer bilinmeyen bir numaradan. Büfeci: “Can Bey bu gece Şans’la yine karşıya geçti. Bu sefer yanında iki kişi var.”', 'bufe_numara'],
       [N, 'Uçar. Gulf Pets. Anadolu tarafı. Mahzende tartılan, dişlerine bakılan bir kedi.'],
+      [N, 'Ali’den bir mesaj: “Bir kedi hırsızı aradı, gözlüklü bir kediyi getirdi. Diş apsesi. Ücret yerine on iki kutu mama bıraktı. Sen mi verdin numaramı?”', 'e1_profesor_ali'],
+      [N, 'Ali’den bir mesaj: “Videodaki kedinin dişi apseli. Şu ilacı verin, yarın yer. Bu kedi kimin?” Altına bir ilaç adı yazmış; Necmi’ye iletiyorsun.', 'e1_profesor_video'],
+      [N, 'Necmi’den bir fotoğraf geliyor: Profesör kafesinde, mamasına yine dokunmamış. Altında yazı yok.', 'e1_profesor_hayir'],
       [N, 'Arkanda mutfağın ışığı yanıyor. Nihat Bey kâseyi iki eliyle tutmuş, pencerenin önünde duruyor.', 'kase_nihat'],
       [N, 'Arkanda mutfağın ışığı yanıyor. Nihat Bey rafın önünde duruyor, on ikinci kâseye bakıyor; elini uzatıyor, dokunmadan geri çekiyor.', 'kase_raf']],
       gelecek: 'Beş milyonluk kedi: bir avukat bürosu, bir sigorta poliçesi, bir yeğenin imzası ve Begüm Hanım’ın kırk maddeyi yırttığı gece.' }
