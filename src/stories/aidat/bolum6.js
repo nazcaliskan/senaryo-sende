@@ -16,8 +16,36 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum6 = {
-  start: 'f00a',
+  // GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g6soguk; görev a6_toplanti, yan a6_yan. f1 süreli karar (varsayılan burak_otur).
+  //   f0b -> g6kanit (kanıt): saygı duruşundan önce Ferruh Bey elindeki telefonu soruyor; Gülseren Hanım’ın baklavası dikkatini dağıtır ->
+  //     g6_ferruh_baklava / g6_ferruh_gordu (f4’te mikrofonu toplarken) -> f1
+  //   f3d -> g6sira (sıra): merdivende Lal ve Kaya’yla iki saatlik kaydı işaretlemek için toplantıyı sırala ->
+  //     g6_kayit_isaret / g6_kayit_karisik (f4b’de dalga formunda) -> f4
+  start: 'g6soguk',
+  onceki: [
+    ['Kartal’da yarım bir tabela: “YÜKSELEN ASAN…” Altı yıldır ne asansörcü var ne asansör.'],
+    ['Çaycı düğün fotoğrafındaki damadı tanıdı: Selim Aksoy.', 'g5_cayci_tanidi'],
+    ['Ezgi’nin bürosunda vekâlet çıktı: Ferruh Bey’den damadına.', 'selim_ezgi'],
+    ['Ferruh Bey’in uzattığı anahtarı aldın. Parmak izlerin üstünde.', 'teklif_kabul'],
+    ['Ferruh Bey’in anahtarına elini sürmedin.', 'teklif_red'],
+    ['Ferruh Bey’i sahanlıkta kaydettin. “Merdivenlerde dikkatsiz” dedi.', 'teklif_kayit'],
+    ['Komiser’i bu akşamki toplantıya çağırdın.', 'g5_nalan_gelir']],
+  gorevler: [
+    { id: 'a6_toplanti', ad: 'İkinci toplantı', alt: 'Saat dokuz. Lobi. Necdet Bey’in zili. Aday: Ferruh. Bir de düğme kadar bir mikrofon.',
+      adimlar: [{ id: 'mik', ad: 'Mikrofonu merdivene yakın koy' }, { id: 'gizle', ad: 'Ferruh Bey’in gözünü telefondan al' }, { id: 'burak', ad: 'Ferruh Bey’e ifadeyi nereden bildiğini sor' },
+        { id: 'oy', ad: 'Oyunu Ferruh Bey’e verme' }, { id: 'sira', ad: 'Kaydı işaretle' }], gerek: 3,
+      odul: { set: 'a6_toplanti', guven: { kaya: +1 }, not: 'Kaya kapı zilinin ayarına bir not ekledi: “Yedi numara: her zaman kaydet.” Sonra bir kalp. Sonra kalbi sildi.' } },
+    { id: 'a6_yan', ad: 'Necdet Bey’in sesi', yan: true, alt: 'Bir mektup, bir kapı, bir torun.',
+      adimlar: [{ id: 'mektup', ad: 'Lal’i mektupla yalnız bırakma' }, { id: 'kapi', ad: 'Zorlanan kapını kayda geçir' }], gerek: 1,
+      odul: { not: 'Lal dedesinin zilini kendi çantasına koydu. “Bir sonraki toplantıyı ben açacağım” dedi. “Ding.”' } }],
   nodes: {
+    g6soguk: { set: 'apartman', mood: 'gece', soguk: true, lines: [
+      [N, 'Bir masa. Üstünde eski, pirinç bir zil. Bir parmak ona dokunuyor. Ding.'],
+      [N, 'Merdivenin dibinde yorgun bir kauçuk ağacı. Bir yaprağının arkasında düğme kadar bir şey kırmızı yanıyor.'],
+      [N, 'Yukarıdan, beşinci kattan, beş basamak kala: tık. Tık. Tık.'],
+      [N, 'Bu zilden önce bir cenaze olacak. Sabah on bir. Moda Camii’nin avlusu.']],
+      next: 'f00a' },
+
     f00a: { set: 'sokak', bolum: 'Bölüm 6 · İkinci Toplantı', on: ['lal', 'ferruh'], lines: [
       [N, 'Sabah on bir. Necdet Bey’in cenazesi. Moda Camii’nin avlusu. Bütün apartman burada. Gülseren Hanım siyah başörtüsüyle, Burak ve Ezgi yan yana ama birbirine değmeden, Kaya güneş gözlüğüyle.'],
       [N, 'Remzi Efendi de burada, takım elbisesiyle. Yirmi iki yılın takım elbisesi. Her bayram giydiği. Kasketini elinde tutuyor, avluya girdiğinden beri.', '!remzi_sus'],
@@ -60,6 +88,8 @@ export const bolum6 = {
     f00c: { set: 'ev', on: ['nalan'], lines: [
       [N, 'Saat yedi. Komiser Nalan arıyor. Sesi bir arabanın içinden. Motor çalışıyor, bir radyo kısık.'],
       ['nalan', 'Bu akşam toplantı var. Duydum. Ben de geleceğim. İçeri değil. Dışarıda olacağım. Sokağın köşesinde, sivil arabada. Bir şey olursa bir mesaj at. Tek kelime yeter. “Gel.”'],
+      [N, 'Dün gece ona “siz de gelin” yazmıştın. Geliyor. Sivil arabada, sakızıyla.', 'g5_nalan_gelir'],
+      [N, 'Dün gece “ben hallederim” yazmıştın. Komiser yine de geliyor. Halletmene güvenmiyor.', 'g5_nalan_uzak'],
       ['nalan', 'Bir de şu. Kayıt yapacaksan bil: kendi bulunduğun bir konuşmayı kaydetmek suç değil. Ama gizli mikrofonu bir yere bırakıp gidersen başka. Avukat lafı. Ben avukat değilim. Sakızım var.'],
       [N, 'Komiser bir an susuyor. Radyoda bir şarkı. Eski bir şarkı. Komiser sesini açıyor biraz. Sonra kısıyor.'],
       ['nalan', 'Babam bu şarkıyı severdi. Polis değildi. Kapıcıydı. Bir apartmanda. Kırk yıl. Biliyor musun, Remzi Efendi’ye bakınca babamı görüyorum. Bu yüzden zarfı sordum, sert sordum. Babam olsa ben de öyle sorardım.'],
@@ -92,8 +122,8 @@ export const bolum6 = {
       [N, 'Ya da Kaya’nın kapı zilindeki kamera. Zaten mikrofonu var. Birinci katın sahanlığını kaydediyor. Ferruh Bey oradan da geçecek. Ama kalitesi düşük, bir kapı zili mikrofonu.']],
       ipucu: 'Mikrofonun yeri, ne kadar temiz bir ses alacağını ve kimin onu fark edeceğini belirler. Temiz ses, sağlam delil demek.',
       choices: [
-        { t: 'Saksıya, merdivenin dibine. En temiz ses oradan gelir.', to: 'f0b', set: 'mik_saksi' },
-        { t: 'Yakana, ceketin altına. Seninle olsun.', to: 'f0b', set: 'mik_yaka' },
+        { t: 'Saksıya, merdivenin dibine. En temiz ses oradan gelir.', to: 'f0b', set: 'mik_saksi', adim: 'a6_toplanti.mik' },
+        { t: 'Yakana, ceketin altına. Seninle olsun.', to: 'f0b', set: 'mik_yaka', adim: 'a6_toplanti.mik' },
         { t: '“Kaya, kapı zilinin kaydını bu gece bana ver.” Güvenli ama bulanık.', to: 'f0b', set: 'mik_kaya', guven: { kaya: +1 } }] },
 
     f0b: { set: 'apartman', mood: 'gece', on: ['ferruh', 'gulseren'], lines: [
@@ -108,6 +138,32 @@ export const bolum6 = {
       [N, 'Ses her katta biraz daha yaklaşıyor. Dördüncü. Üçüncü, senin katın. İkinci. Birinci, Kaya’nın kapı zilinin önü. Son beş basamak. Tık. Tık. Tık. Tık. Tık.'],
       [N, 'Ferruh Bey lobiye giriyor. Takım elbise, papyon, cebinde pipo. Masaya yürüyor. Necdet Bey’in zilini alıyor. Bir kere basıyor. Ding.'],
       ['ferruh', 'Toplantı açılmıştır. Rahmetli Necdet’in anısına bir dakikalık saygı duruşu.']],
+      next: 'g6kanit' },
+
+    // Mini oyun (kanıt): Ferruh Bey telefonu soruyor.
+    g6kanit: { set: 'apartman', mood: 'gece', on: ['ferruh', 'gulseren'], lines: [
+      [N, 'Herkes ayağa kalkıyor. Ferruh Bey zili bırakıp sıraların arasından yürüyor. Senin önünde duruyor.'],
+      ['ferruh', 'Saygı duruşunda telefon elde tutulmaz, yedi numara. Ne var o ekranda?'],
+      [N, 'Telefonun elinde. Kayıt açık. Gülseren Hanım iki sandalye ötede, kucağındaki tabağın örtüsünü kaldırıyor.']],
+      ipucu: 'Bir hâkimin gözü kanıtı arar. Bir de Necdet Bey’in toplantılarını hatırlar. Ona hatırladığı bir şeyi uzat.',
+      oyun: { tur: 'kanit', kim: 'ferruh', soru: 'Ferruh Bey’e ne gösteriyorsun?', esyalar: [
+        { id: 'baklava', ad: 'Gülseren’in baklavası', t: 'Öğleden sonra kapıdan uzandı. “Hulusi’ye söyleme.”', sonuc: 'dogru', tepki: 'Telefonu cebine koyup tabağı uzatıyorsun. “Necdet Bey toplantıya baklava isterdi.” Ferruh Bey bir dilim alıyor. Gözü telefondan tabağa kayıyor.' },
+        { id: 'ekran', ad: 'Kayıt ekranı', t: 'Kırmızı bir nokta. Saniyeler akıyor.', sonuc: 'yanlis', tepki: 'Ekranı çeviriyorsun. Kırmızı nokta. Ferruh Bey gülümsüyor. “Otuz bir yıl” diyor. Cümlenin gerisini söylemiyor.' },
+        { id: 'tutanak', delil: 'tutanak', sonuc: 'komik', tepki: 'Toplantı kaydını açıyorsun. Ferruh Bey eğilip bakıyor. “Usul” diyor. “Usule saygınız hoşuma gitti.” Bir an duruyor. “Fazla saygı da şüphelidir.”' }],
+        sonucMetni: { dogru: 'Ferruh Bey baklavayı bitirmeden masaya dönüyor. Telefon cebinde, kırmızı nokta yanmaya devam ediyor.', yanlis: 'Ferruh Bey masaya dönüyor. Bastonun ucu her adımda biraz daha sert iniyor.', komik: 'Ferruh Bey masaya dönüyor. Arkasından Gülseren Hanım tabağı sana uzatıyor: “Geç kaldın evladım.”' } },
+      choices: [
+        { t: 'Ferruh Bey’in gözünü baklavaya çektin.', to: 'g6kanit_iyi', sonuc: 'dogru', set: 'g6_ferruh_baklava', adim: 'a6_toplanti.gizle' },
+        { t: 'Ferruh Bey telefonu gördü.', to: 'g6kanit_kotu', set: 'g6_ferruh_gordu' }] },
+
+    g6kanit_iyi: { set: 'apartman', mood: 'gece', on: ['ferruh', 'gulseren'], lines: [
+      ['gulseren', 'Kırk kat. Kendi ellerimle. Hulusi’ye söylemeyin.'],
+      ['ferruh', 'Necdet de kırk kat isterdi. Otuz dokuzu fark ederdi.'],
+      [N, 'Ferruh Bey zili yeniden eline alıyor. Baklavanın şerbeti parmağında. Zil yapış yapış ötüyor.']],
+      next: 'f1' },
+
+    g6kanit_kotu: { set: 'apartman', mood: 'gece', on: ['ferruh', 'gulseren'], lines: [
+      ['gulseren', 'Ferruh Bey, saygı duruşu başladı. Siz konuşuyorsunuz.'],
+      [N, 'Ferruh Bey bir şey demeden masaya dönüyor. Yürürken bir kez sana dönüp bakıyor. Gözü cebinde.']],
       next: 'f1' },
 
     f1: { set: 'apartman', mood: 'gergin', on: ['ferruh', 'burak', 'ezgi'], lines: [
@@ -119,12 +175,12 @@ export const bolum6 = {
       ['ferruh', 'Ben yönetici olursam, ilk iş bu iki kişi hakkında hukuki süreç başlatacağım. Bir de... Necdet’in ölüm gecesi sığınakta bulunan tek kişinin Burak Bey olduğunu da hatırlatayım. Polis ifadesinde kendisi söylemiş.'],
       [N, 'Lobi donuyor. Herkes Burak’a bakıyor. Burak ağzını açıyor, kapatıyor. Ezgi ayağa kalkıyor. Ferruh Bey eliyle onu oturtuyor. “Söz sizde değil Ezgi Hanım.”'],
       [N, 'Ferruh Bey sığınaktaki ifadeyi biliyor. Burak’ın orada olduğunu. Nereden biliyor? Komiser Nalan bunu kimseye söylemedi. Ferruh Bey’in amirlerin amirlerini tanıdığını söylemişti.'],
-      [N, 'Burak sana bakıyor. Yardım istiyor. Sığınakta sen onun yanındaydın. Makinenin fişini çeken, ya da onu tanık gibi dinlenmesini isteyen sendin. Ezgi de sana bakıyor.']],
+      [N, 'Burak sana bakıyor. Yardım istiyor. Sığınakta sen onun yanındaydın. Makinenin fişini çeken, ya da onu tanık gibi dinlenmesini isteyen sendin. Ezgi de sana bakıyor.']], sure: 10,
       ipucu: 'Burak suçlanıyor ve Ferruh Bey bunu herkesin önünde yapıyor. Şimdi kalkmak, bir savaş ilan etmek demek. Oturmak, bir müttefik kaybetmek.',
       choices: [
         { t: 'Ayağa kalk: “Burak o gece sığınaktaydı, evet. Ve orada başka birinin sesini duydu. Bir tık sesi.”', to: 'f1b', set: 'burak_kalk', guven: { nalan: -1 } },
-        { t: 'Otur. Bir şey söyleme. Ferruh Bey konuştukça kayıt devam ediyor.', to: 'f1b', set: 'burak_otur' },
-        { t: '“Ferruh Bey, bir polis ifadesinin içeriğini nereden biliyorsunuz?”', to: 'f1b', set: 'burak_ferruh', guven: { nalan: +1 } }] },
+        { t: 'Otur. Bir şey söyleme. Ferruh Bey konuştukça kayıt devam ediyor.', to: 'f1b', set: 'burak_otur', varsayilan: true },
+        { t: '“Ferruh Bey, bir polis ifadesinin içeriğini nereden biliyorsunuz?”', to: 'f1b', set: 'burak_ferruh', adim: 'a6_toplanti.burak', guven: { nalan: +1 } }] },
 
     f1b: { set: 'apartman', mood: 'gergin', on: ['ferruh', 'burak', 'ezgi'], lines: [
       [N, 'Ayağa kalkıyorsun. Söylüyorsun. Lobi sana dönüyor. “Tık sesi mi?” diye fısıldıyor biri. Ferruh Bey kıpırdamıyor. Ama bastonu yere vuruyor, bir kere. Tık. Herkes o sesi duyuyor. Bir sessizlik.', 'burak_kalk'],
@@ -146,9 +202,9 @@ export const bolum6 = {
       [N, 'Lal mektubu açmış, gözleri satırlarda. Sesi titriyor. Kararını vermek üzere. Sana bakıyor bir daha.']],
       ipucu: 'Bir mektup bir silah. Şimdi ateşlenirse herkes duyar, Ferruh da. Beklersen, onu doğru anda kullanabilirsin. Ya da kendin tutarsın.',
       choices: [
-        { t: 'Başınla onayla. “Oku Lal. Dedenin sesi bu lobide son kez duyulsun.”', to: 'f2b', set: 'mektup_lal', guven: { lal: +1 } },
+        { t: 'Başınla onayla. “Oku Lal. Dedenin sesi bu lobide son kez duyulsun.”', to: 'f2b', set: 'mektup_lal', adim: 'a6_yan.mektup', guven: { lal: +1 } },
         { t: 'Elini mektubun üstüne koy, fısılda: “Şimdi değil. Bir hâkim bunu duyarsa her şeyi yok eder.”', to: 'f2b', set: 'mektup_bekle', guven: { nalan: +1 } },
-        { t: 'Mektubu Lal’den nazikçe al: “Ben okuyayım. Sen okursan Ferruh Bey sana dava açar. Ben yeniyim, kaybedecek bir şeyim yok.”', to: 'f2b', set: 'mektup_sen', guven: { lal: +1, kaya: +1 } }] },
+        { t: 'Mektubu Lal’den nazikçe al: “Ben okuyayım. Sen okursan Ferruh Bey sana dava açar. Ben yeniyim, kaybedecek bir şeyim yok.”', to: 'f2b', set: 'mektup_sen', adim: 'a6_yan.mektup', guven: { lal: +1, kaya: +1 } }] },
 
     f2b: { set: 'apartman', mood: 'gergin', on: ['lal', 'ferruh', 'gulseren'], lines: [
       [N, 'Lal ayağa kalkıyor. Mektubu okuyor. Sesi önce titrek, sonra sağlam. “Yedek akçemizden dört yüz bin lira, 2019’dan bu yana Yükselen Asansör Limited Şirketi’ne ödenmiştir. Asansörümüz bu süre içinde hiç bakım görmemiştir.”', 'mektup_lal'],
@@ -172,8 +228,8 @@ export const bolum6 = {
       ipucu: 'Bu oy apartmanın anahtarlarını kime vereceğini belirliyor. Ama aynı zamanda Ferruh Bey’in bir sonraki hamlesini de.',
       choices: [
         { t: 'Ferruh Bey’e oy ver. Bırak kazansın. Yakın dursun, gözünün önünde.', to: 'f3b', set: 'oy_ferruh' },
-        { t: '“Lal’i aday gösteriyorum. Necdet Bey’in torunu. Oyum onun.”', to: 'f3b', set: 'oy_lal', guven: { lal: +2 } },
-        { t: 'Elini kaldır: “Ben adayım. İki haftalık kiracıyım ama kulağım iyi.”', to: 'f3b', set: 'oy_sen', guven: { kaya: +1 } }] },
+        { t: '“Lal’i aday gösteriyorum. Necdet Bey’in torunu. Oyum onun.”', to: 'f3b', set: 'oy_lal', adim: 'a6_toplanti.oy', guven: { lal: +2 } },
+        { t: 'Elini kaldır: “Ben adayım. İki haftalık kiracıyım ama kulağım iyi.”', to: 'f3b', set: 'oy_sen', adim: 'a6_toplanti.oy', guven: { kaya: +1 } }] },
 
     f3b: { set: 'apartman', mood: 'gergin', on: ['ferruh', 'lal', 'gulseren'], lines: [
       [N, 'Elini kaldırıyorsun, Ferruh Bey için. Lal sana dönüyor, gözleri inanmaz. Kaya kaşlarını kaldırıyor. Ferruh Bey sana bakıyor. Bir an. Bir hâkim, bir tanığın neden yalan söylediğini anlamaya çalışıyor.', 'oy_ferruh'],
@@ -227,6 +283,35 @@ export const bolum6 = {
       [N, 'Lal gülüyor. Bugün ilk defa. Bir mezarlıktan sonra, bir toplantıdan sonra, bir merdivende, kötü bir çayla. Kaya’ya bakıyor. Sonra sana. Gözleri ıslak, ama gülüyor.'],
       ['lal', 'Teşekkürler. İkinize de. Dedem olsa ikinize de aidat indirimi yapardı.'],
       [N, 'Yukarıdan bir kapı. Beşinci kat. On bir numara. Açılıyor, kapanıyor. İki kere kilitleniyor. Üçünüz de susuyorsunuz. Kaya çay bardağını basamağa koyuyor. “Kayda bakalım mı?” diyor. “Bu gece. Kapının önünü. Kim girdi, kim çıktı.”']],
+      next: 'g6sira' },
+
+    // Mini oyun (sıra): kaydı işaretlemek için toplantıyı sırala.
+    g6sira: { set: 'apartman', mood: 'gece', on: ['lal', 'kaya'], lines: [
+      [N, 'Önce senin kaydın. İki saati baştan dinlemek yerine nereye bakacağını bilmen lazım.'],
+      ['lal', 'Ben yazarım. Dedem her toplantıyı yazardı. Söyle, sırayla.'],
+      ['kaya', 'Ben de hatırlarım. Ben hep kapıya bakarım. Kim girdi, kim çıktı. Meslek hastalığı.']],
+      ipucu: 'Önce sessiz bir iniş, sonra sesli bir iniş. Zil saygı duruşundan önce çaldı. Mektup oylamadan önce açıldı.',
+      oyun: { tur: 'sira', soru: 'Toplantıyı Lal’in defterine sırayla yazdır.', hata: 3, kartlar: [
+        'Gülseren Hanım iniyor. Kauçuk uç, ses yok.',
+        'Saat dokuz: beşinci kattan tık tık.',
+        'Ferruh Bey Necdet Bey’in zilini çalıyor.',
+        'Ferruh Bey Burak’ı herkesin önünde suçluyor.',
+        'Lal dedesinin mektubunu açıyor.',
+        'Oylama: eller kalkıyor.'] },
+      choices: [
+        { t: 'Toplantıyı sırayla işaretledin.', to: 'g6sira_iyi', sonuc: 'dogru', set: 'g6_kayit_isaret', guven: { lal: +1 }, adim: 'a6_toplanti.sira' },
+        { t: 'Lal’in defterinde saatler birbirine girdi.', to: 'g6sira_kotu', set: 'g6_kayit_karisik' }] },
+
+    g6sira_iyi: { set: 'apartman', mood: 'gece', on: ['lal', 'kaya'], lines: [
+      ['lal', 'Dedem de böyle yazardı. Saat, olay, kim. Bir de en altta “çay içildi.”'],
+      ['kaya', 'Çay içildi. Doğu Frizya usulü, sütlü, kötü.'],
+      [N, 'Lal sayfanın altına yazıyor: “Çay içildi.” Sonra ekliyor: “Kötü.”']],
+      next: 'f4' },
+
+    g6sira_kotu: { set: 'apartman', mood: 'gece', on: ['lal', 'kaya'], lines: [
+      ['kaya', 'Mektup oylamadan sonra mıydı? Ben oy verirken Lal ağlıyordu ama.'],
+      ['lal', 'Ağlamıyordum. Gözüme baklava şerbeti kaçtı.'],
+      [N, 'Lal sayfayı çeviriyor. Boş sayfa. İki saat on dört dakika, baştan.']],
       next: 'f4' },
 
     f4: { set: 'apartman', mood: 'gece', on: ['kaya', 'lal'], lines: [
@@ -234,6 +319,8 @@ export const bolum6 = {
       [N, 'Mikrofonu saksıdan çıkarıyorsun. Yaprak titriyor. Mikrofon sağlam. Telefonda iki saat on dört dakikalık bir kayıt.', 'mik_saksi'],
       [N, 'Mikrofonu yakandan çıkarıyorsun. Ter içinde. Telefonda iki saat on dört dakikalık bir kayıt. Arka planda sürekli bir ses: senin kalbin.', 'mik_yaka'],
       [N, 'Kaya kapı zilinin kaydını sana gönderiyor. Birinci katın sahanlığı, iki saat. Ses kalitesi bir telefon görüşmesi gibi ama tık sesleri orada.', 'mik_kaya'],
+      [N, 'Ferruh Bey baklavayı yerken mikrofonun bir metre ötesindeydi. Hiç bakmadı. Gülseren Hanım’ın kırk katı işe yaradı.', 'g6_ferruh_baklava'],
+      [N, 'Ferruh Bey saygı duruşunda telefonunu görmüştü. Yine de konuştu, iki saat. Bir hâkim kaydedildiğini bilerek ne söyler?', 'g6_ferruh_gordu'],
       [N, 'Merdivenden yukarı çıkıyorsunuz. Kaya ve sen. Lal önden gitmiş, ya da hâlâ lobide, dedesinin zilini koltuğunun altına almış.'],
       [N, 'Üçüncü kat. Senin kapın. Kaya bir şey söyleyecek, iyi geceler gibi, ama durup kapıya bakıyor. Kapının kilidinin etrafında çizikler. Yeni. Parlak. Biri kilidi açmaya çalışmış. Bir tornavida, ya da bir tel.'],
       ['kaya', 'Bu sabah yoktu bunlar. Ben geçerken bakmıştım. Toplantıdayken biri gelmiş.'],
@@ -242,8 +329,8 @@ export const bolum6 = {
       [N, 'Ama Kaya telefonunu çıkarıyor. Kapı zili kamerası. Toplantı saatleri. Birinci katın sahanlığı. İleri sarıyor. Dokuz buçuk. Dokuz kırk.']],
       ipucu: 'Biri kapını zorladı. Kim olduğunu bulmak bu gece bir şey değiştirebilir, ama bir başka şeyi kaçırmana da sebep olabilir.',
       choices: [
-        { t: '“Kaya, kaydı aç. Şimdi bakalım.”', to: 'f4b', set: 'gece_kamera', guven: { kaya: +1 } },
-        { t: '“Önce kapıyı fotoğrafla, Komiser’e gönder. Kayda sonra bakarız.”', to: 'f4b', set: 'gece_kapi', guven: { nalan: +1 } }] },
+        { t: '“Kaya, kaydı aç. Şimdi bakalım.”', to: 'f4b', set: 'gece_kamera', adim: 'a6_yan.kapi', guven: { kaya: +1 } },
+        { t: '“Önce kapıyı fotoğrafla, Komiser’e gönder. Kayda sonra bakarız.”', to: 'f4b', set: 'gece_kapi', adim: 'a6_yan.kapi', guven: { nalan: +1 } }] },
 
     f4b: { set: 'ev', mood: 'gece', on: ['kaya'], son: true, lines: [
       [N, 'Kaya kaydı oynatıyor. Dokuz kırk iki. Apartmanın ana kapısı açılıyor. Biri giriyor. Genç, otuzlarında, takım elbiseli, jöleli saç. Lobideki toplantının sesini duyuyor, duruyor. Sonra merdivenden yukarı çıkıyor. Hızlı, sessiz.', 'gece_kamera'],
@@ -253,6 +340,8 @@ export const bolum6 = {
       [N, 'Kaya kaydı sonra açıyor. Dokuz kırk iki. Biri giriyor. Takım elbiseli, otuzlarında. Yüzü kameraya dönmüyor. Merdivenden yukarı. On dakika sonra aşağı. Kim? Bilmiyorsun. Ama Komiser’e de gönderiyorsun.', 'gece_kapi'],
       [N, 'Kaya gidiyor. Kapıyı iki kere kilitliyorsun. Sandalyeyi kapının koluna dayıyorsun. Film gibi. Ama işe yarar.'],
       [N, 'Ses programını açıyorsun. Bu gecenin kaydı. Dalga formu. Bölüm bölüm işaretliyorsun. Saat dokuz: Ferruh Bey merdivenden iniyor. Tık. Tık. Dikenler. Keskin, yüksek, yankılı. Saat sekiz elli: Gülseren Hanım. Hiçbir diken yok. Sadece bir sürtünme, düz bir çizgi.'],
+      [N, 'Merdivende Lal’in defterine yazdırdığın sıra ekranın kenarında. Dikenleri aramıyorsun; nerede olduklarını biliyorsun.', 'g6_kayit_isaret'],
+      [N, 'Lal’in defterindeki sıra karışık. İki saat on dört dakikayı baştan dinliyorsun. Gece uzuyor.', 'g6_kayit_karisik'],
       [N, 'Kapı zili kaydını açıyorsun. Salı gecesi, on biri elli iki. Gece görüşü. Bir figür, bir klasör, bir baston. Ses: tık, tık. Dikenler.'],
       [N, 'İki dosyayı üst üste koyuyorsun. Salı gecesinin dikenleri ve bu gecenin dikenleri. Frekans. Yükselme süresi. Yankı. Mermerden yansıma. Ekranda iki şekil. Neredeyse aynı.'],
       [N, 'Neredeyse. Ama bir ses kurgucusu “neredeyse”yi mahkemeye götüremez. Bir mahkeme “aynı” ister. Aynı merdiven, aynı basamak, aynı baston, aynı mikrofon. Kontrollü bir kayıt. Bir deney.'],

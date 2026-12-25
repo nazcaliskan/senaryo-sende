@@ -70,3 +70,22 @@ Kanonu değiştirmez; deliller verilmez, yalnızca sezdirilir (adil çözüm ayn
 - 3: soğuk açılış (belediye arabası, kauçuk baston). Görev `a3_kedi` (fatura / kahveci / nalan), yan `a3_yan` (Remzi’nin zarfı,
   kırmızı ringa). g3remzi zarf yalanı (“elektrik, doğalgaz, su tek zarfta”), g3ara kahvecide Ticaret Sicil Gazetesi ve papyonlu
   adam, g3nalan noktasız virgülsüz komiser mesajları.
+
+## Görevler ve mini oyunlar (4-6. bölüm eki)
+Kanonu değiştirmez; yeni ipuçları yalnızca oyuncunun zaten gördüğü delillerden çıkar, çözüm (Ferruh) daha açık hâle getirilmedi.
+- 4: soğuk açılış (akıllı prizde 23.47 dikeni). Görev `a4_dolap` (dolap = bak_dolap, zimmet = zimmet_al / zimmet_nalan, burak = burak_savun /
+  burak_dinle, sira = g4sira, kamera = kamera_nalan / kamera_sakla; 3 yeter; ödül nalan +1). Yan `a4_yan` (remzi = g4ara, ezgi = g4sohbet).
+  d2 süreli karar (varsayılan burak_dinle). d2d bölündü (d2e): g4sira Komiser’in defterine Salı gecesi (Burak iner 23.30, sesli mesaj 23.38,
+  Necdet dolaba, “Ver onu Necdet”, Burak kaçar ve düşme, prizde diken) → g4_gece_sira / g4_gece_karisik (d4’te 23.52 ile “beş dakika”).
+  d3c -> g4ara kapıcı dairesi (kaloriferde Necdet’in “Ekim aidatları tamam. N.” koçanı, vazoda harç makbuzları “Oğlunun”; kırmızı ringa
+  Remzi’yi temize çıkarır) → g4_makbuz / g4_remzi_bos (5. bölüm e0c’de). d3d -> g4sohbet Ezgi “ne bakayım?” → g4_ezgi_bakar / g4_ezgi_uzak (5. bölüm e3’te).
+- 5: soğuk açılış (Kartal’da yarım tabela, kedi Tarçın). Görev `a5_defter` (foto = ev_foto, lal = lal_yakin / lal_is, selim = selim_hulusi /
+  selim_ezgi, cayci = g5kanit, anahtar = teklif_red / teklif_kayit; ödül lal +1). Yan `a5_yan` (nalan = g5sohbet). e4 süreli karar (varsayılan
+  teklif_red). e3b’de selim_hulusi ise Hulusi tapu dairesindeki fotoğrafı verir. e3d bölündü (e3d2): g5kanit çaycı “yüz okurum”: düğün fotoğrafı
+  (ev_foto) ya da Hulusi’nin fotoğrafı doğru (damat, jöleli), fatura yanlış, Kaya’nın kedi fotoğrafı komik → g5_cayci_tanidi / g5_cayci_tanimadi
+  (e4d’de Ezgi’nin çizelgesinde). e4b -> g5sohbet Komiser (Gülseren haber vermiş) → g5_nalan_gelir / g5_nalan_uzak (6. bölüm f00c’de).
+- 6: soğuk açılış (Necdet’in zili, saksıda kırmızı ışık). Görev `a6_toplanti` (mik = mik_saksi / mik_yaka, gizle = g6kanit, burak = burak_ferruh,
+  oy = oy_lal / oy_sen, sira = g6sira; ödül kaya +1). Yan `a6_yan` (mektup = mektup_lal / mektup_sen, kapi = gece_kapi / gece_kamera). f1 süreli
+  karar (varsayılan burak_otur). f0b -> g6kanit saygı duruşundan önce Ferruh telefonu soruyor: Gülseren’in baklavası doğru, kayıt ekranı yanlış,
+  toplantı kaydı (tutanak) komik → g6_ferruh_baklava / g6_ferruh_gordu (f4’te). f3d -> g6sira merdivende Lal’in defterine toplantı → g6_kayit_isaret /
+  g6_kayit_karisik (f4b’de dalga formunda).
