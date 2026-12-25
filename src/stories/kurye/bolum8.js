@@ -91,9 +91,22 @@ export const bolum8 = {
       [N, 'Hülya gülüyor. “Kedi” diye yazıyor defterine. “Bunu hiçbir planda düşünmemiştik.” Pamuk koltuğun altından ona tıslıyor.', 'prova_pamuk'],
       [N, 'Saadet Hanım gözlüğünün üstünden sana bakıyor. “Kırk yıl soru sordum yavrum” diyor. “Bir günde nasıl susayım?” Hülya bir şey demiyor, ama “sormasın” diye not alıyor.', 'prova_sorma'],
       [N, 'Prova bitince Hülya montunu giyip kapıdan çıkıyor. Akşama santralde işin var.']],
-      next: 'h1' },
+      next: 'h0x' },
+
+    h0x: { set: 'sokak', lines: [
+      [N, 'Apartmandan çıkarken karşı balkondan bir ıslık geliyor. Nermin Teyze, bigudileriyle, elinde bir fincan kahve.'],
+      [N, '“Kurye! Gel buraya!” diye sesleniyor. “O takım elbiseli çocuk yine geldi. Dün fırının önünde iki saat simit yedi. Gözü hep hocanın camındaydı.”'],
+      [N, '“Kimseye söylemedim” diyor, sonra ekliyor: “Sana söylüyorum ama. Sen kimseye söyleme.”']],
+      ipucu: 'Salı günü o kapının önünde kimlerin olacağını bilen kişi sayısı az. Biri daha olabilir.',
+      choices: [
+        { t: 'Hülya Komiser’e hemen yaz: “Sokakta bir gözcü var.”', to: 'h1', set: 'gozcu_hulya' },
+        { t: '“Teyze, bir daha gelirse fotoğrafını çek.”', to: 'h1', set: 'gozcu_foto' },
+        { t: '“Müşteridir teyze. Simitçi bol bu sokakta.”', to: 'h1', set: 'gozcu_gec' }] },
 
     h1: { set: 'kafe', on: ['tuba', 'anne'], lines: [
+      [N, 'Hülya’nın cevabı kısa: “Biliyoruz artık. Salı ona da bir ekip ayırdım. Teyzeye teşekkür et.”', 'gozcu_hulya'],
+      [N, 'Öğleden sonra Nermin Teyze bir fotoğraf yolluyor: bulanık, ama takım elbiseli çocuk fırının önünde, telefonunda bir harita açık. Fotoğrafı Hülya’ya iletiyorsun.', 'gozcu_foto'],
+      [N, 'Öğleden sonra Nermin Teyze lokantayı arayıp santrale bağırıyor: “O çocuk yine geldi! Kimse beni dinlemiyor!” Tuba telefonu kulağından uzak tutuyor.', 'gozcu_gec'],
       [N, 'Perşembe akşamı Lezzet Durağı’nın mutfağı bir harekât merkezine dönmüş. Cemo’nun haritası tuğla duvara iğnelenmiş, mandallı ipte yüze yakın sipariş kâğıdı var.'],
       [N, 'Santralin başındasın. Telefonlar susmuyor. Biri az pişmiş ama yanık bir pide istiyor, biri sadece konuşmak istiyor. Ona ikram bir kâse mercimek yolluyorsun.', 'k7_santral_evet'],
       [N, 'Santralde Cemo’nun kuzeni oturuyor, telefonlar birbirine giriyor. Cemo üç kere seni arayıp “Şu adres nereydi?” diye soruyor.', 'k7_santral_hayir'],
@@ -151,6 +164,25 @@ export const bolum8 = {
       [N, 'Saadet Hanım ertesi sabah Fikret Bey’i arıyor. İki emekli öğretmen bir saat dilbilgisi tartışıyor, sonunda ikisi de gülüyor.', 'fikret_saadet'],
       [N, 'Tuba santral defterine bir sütun ekliyor: “Sadece konuşmak isteyenler.” Altında daha şimdiden üç isim var.'],
       [N, 'Cuma geliyor.']],
+      next: 'h1x' },
+
+    h1x: { set: 'kafe', on: ['nazmi', 'tuba'], lines: [
+      [N, 'Cuma öğleden sonra lokantanın kapısında iki zabıta beliriyor. Biri elindeki dosyayı açıp okuyor: “Ruhsatsız kurye işletmeciliği. Şikâyet var.”'],
+      [N, 'Şikâyetin kimden geldiğini kimse sormuyor. Mandallı ipteki kâğıtlar vantilatörün rüzgârında sallanıyor.'],
+      ['nazmi', 'Ben çorba satıyorum efendim. Çorbayı da komşuma yolluyorum. Bunun neresi işletme?'],
+      [N, 'Zabıta tutanağı tezgâha koyup kalemi uzatıyor. Tuba arkadan telefonunu çıkarmış, sana bakıyor.']],
+      ipucu: 'Bu tutanak bugün bir kâğıt. Ama bu akşam dört yüz kişinin önünde bir hikâyeye dönüşebilir.',
+      choices: [
+        { t: '“Saadet Hanım’ı arayın. Kırk yıl bu mahallenin çocuklarını okuttu.”', to: 'h1y', set: 'zabita_saadet' },
+        { t: 'Telefonunla kayda başla. Tutanağı yüksek sesle okumasını iste.', to: 'h1y', set: 'zabita_kayit' },
+        { t: '“Usta, imzala geçsin. Cezayı sonra konuşuruz.”', to: 'h1y', set: 'zabita_imza' }] },
+
+    h1y: { set: 'kafe', on: ['nazmi', 'tuba'], lines: [
+      [N, 'Saadet Hanım on dakikada geliyor, mantosuyla. Zabıtalardan büyüğüne bakıp “Erdal, sen misin?” diyor. “Seksen dokuz mezunu. Kompozisyonların hep yarımdı.”', 'zabita_saadet'],
+      [N, 'Erdal Bey kızarıyor. Tutanağı katlayıp cebine koyuyor, bir kâse çorba içip gidiyor. Çıkarken hocasının elini öpüyor.', 'zabita_saadet'],
+      [N, 'Zabıta tutanağı yüksek sesle okurken kekeliyor. Sonunda “Şimdilik uyarı” yazıp gidiyor. Tuba videoyu “Çorbaya ruhsat” başlığıyla paylaşıyor.', 'zabita_kayit'],
+      [N, 'Nazmi Usta tutanağı imzalıyor. İki bin lira ceza. Kâğıdı katlayıp kasanın yanındaki kavanozun altına sıkıştırıyor.', 'zabita_imza'],
+      [N, 'Saat altı. Burak’ın randevusuna bir saat var.']],
       next: 'h2' },
 
     h2: { set: 'ofis', on: ['burak'], lines: [
@@ -187,6 +219,7 @@ export const bolum8 = {
       [N, 'En altta, kocaman harflerle: “Uygulamayı kapat, kapıyı aç.”', 'pankart_tuba'],
       [N, 'En altta, kocaman harflerle: “Yavaş git. Yalnız gitme.”', 'pankart_cemo'],
       [N, 'En altta, kocaman harflerle: “Kaskını tak, aklını da tak.”', 'pankart_anne'],
+      [N, 'Tuba’nın “Çorbaya ruhsat” videosu da dönmüş. Kalabalıktan biri “Ruhsatın var mı abi?” diye bağırıyor, herkes gülüyor.', 'zabita_kayit'],
       [N, 'Kalabalığın arasında Kapıcık kostümü giymiş biri dolaşıyor. Kafayı çıkarınca on dokuz yaşında bir üniversiteli çıkıyor; bir ajans ona günlüğü üç yüz lira vermiş, sigortasız.'],
       [N, 'Kapıcık kostümlü öğrenci kafayı koltuğunun altına alıp yanına oturuyor. “Bana hiç kimse sigortan var mı diye sormadı” diyor. “Sizin pankartı görünce aklıma geldi.”'],
       [N, 'Saat sekiz. Cemo elini kaldırıyor. Dört yüz telefonun ekranı aynı anda kararıyor.'],
@@ -241,7 +274,9 @@ export const bolum8 = {
       [N, 'Kimse sana bakmıyor. Kutlamanın ortasında masanın bir ucunda tek başınasın. Nazmi Usta önüne bir kâse çorba koyup gidiyor.', 'k8_kamera_askiya'],
       [N, 'Mert köşede, kulaklığı boynunda. Meydanın sesini kaydetmiş; dört yüz kornayı sana dinletmek istiyor.', 'k7_aksam_mert'],
       [N, 'Selin nöbetten kaçıp gelmiş, önlüğü üstünde. Çorbasına limon sıkıp senin çorbana da sıkıyor.', 'k7_aksam_selin'],
-      [N, 'Annen masanın başında, dikiş makinesinin yanında bir sandalyede. Pankartın ucunu katlayıp kucağına almış.', 'k7_aksam_yalniz']],
+      [N, 'Annen masanın başında, dikiş makinesinin yanında bir sandalyede. Pankartın ucunu katlayıp kucağına almış.', 'k7_aksam_yalniz'],
+      [N, 'Nazmi Usta kavanozun altındaki ceza kâğıdını çıkarıp herkese gösteriyor. “Bu da bizim ilk ruhsatımız” diyor.', 'zabita_imza'],
+      [N, 'Kapının önünde Erdal Bey’in bıraktığı bir paket var: bir kutu baklava, üstünde “Hocama” yazıyor.', 'zabita_saadet']],
       ipucu: 'Bu gece bir şey söylersen yarın da hatırlanır.',
       choices: [
         { t: 'Mert’e: “Bu kaydın adı ne olacak?”', to: 'h5b', set: 'kutlama_mert', guven: { mert: +1 }, if: 'k7_aksam_mert' },

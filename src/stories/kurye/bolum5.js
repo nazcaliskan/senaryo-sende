@@ -104,11 +104,26 @@ export const bolum5 = {
       [N, 'Saat on bir. Saat üçe dört saat var.']],
       ipucu: 'Saat üçe hazırlıksız girmek de bir plandır. En kötüsü.',
       choices: [
-        { t: 'Saat ikide Saadet Hanım’ın sokağında ol, gözün kapıda.', to: 'e1c', set: 'plan_burada', guven: { saadet: +1 } },
-        { t: 'Saat üçe on kala 155’i ara, sokağa ekip gelsin.', to: 'e1c', set: 'plan_155' },
-        { t: 'Kuryeler grubuna yaz: “Saat üçte Kurtuluş’ta, sarı apartmanın önünde kim varsa dursun.”', to: 'e1c', set: 'plan_ag', guven: { cemo: +1 } }] },
+        { t: 'Saat ikide Saadet Hanım’ın sokağında ol, gözün kapıda.', to: 'e1x', set: 'plan_burada', guven: { saadet: +1 } },
+        { t: 'Saat üçe on kala 155’i ara, sokağa ekip gelsin.', to: 'e1x', set: 'plan_155' },
+        { t: 'Kuryeler grubuna yaz: “Saat üçte Kurtuluş’ta, sarı apartmanın önünde kim varsa dursun.”', to: 'e1x', set: 'plan_ag', guven: { cemo: +1 } }] },
+
+    e1x: { set: 'kafe', on: ['tuba'], lines: [
+      [N, 'Kapının zili çalıyor. İçeri giren kadını bir an çıkaramıyorsun, sonra yaka kartını görüyorsun: Elif, bankadaki memur. Şube iki sokak ötede; öğle arasına erken çıkmış.'],
+      [N, 'Elif seni görünce masana geliyor, sesini alçaltıyor. “Dün o parayı ben verdim, bütün gece uyumadım” diyor. “Bir şey olursa altında benim imzam var.”', 'k4_banka_izle'],
+      [N, 'Elif seni görünce masana geliyor. “Dün müdürü sen çağırttın, değil mi?” diyor. “Teyze bana da kızdı. Ama iki yüz bin şubede kaldı.”', 'k4_banka_memur'],
+      [N, '“Bir şey daha var” diyor. “Bu sabah şubeyi biri aradı. Avukatıymış, hanımefendinin hesabında ne kaldığını sordu. Söylemedim tabii.”'],
+      [N, 'Saadet Hanım’ın kapısındaki takım elbiseli “avukat” aklına geliyor. Elif çayına dokunmadan cevabını bekliyor.']],
+      ipucu: 'Elif bir şey yapmak istiyor ama ne yapacağını bilmiyor. Ona bir yol gösterebilirsin.',
+      choices: [
+        { t: '“Arayan numarayı bana yazar mısın?”', to: 'e1c', set: 'elif_numara' },
+        { t: '“Müdürüne söyle Elif Hanım. Kayda geçsin.”', to: 'e1c', set: 'elif_mudur', guven: { saadet: +1 } },
+        { t: '“Sen karışma Elif Hanım. Başın derde girmesin.”', to: 'e1c', set: 'elif_karisma' }] },
 
     e1c: { set: 'apartman', lines: [
+      [N, 'Elif bir peçeteye numarayı yazıp sana uzatıyor. Sıfır sekiz yüz elliyle başlıyor. Peçeteyi telefon kılıfının arkasına sıkıştırıyorsun.', 'elif_numara'],
+      [N, 'Elif başını sallayıp kalkıyor. “Bugün yazarım” diyor. “Müdür sevmez ama yazarım.”', 'elif_mudur'],
+      [N, 'Elif bir süre sana bakıyor, sonra çayını bitirmeden çıkıyor. Kapıda bir an duruyor, dönmüyor.', 'elif_karisma'],
       [N, 'Saat üçü beklerken uygulama seni boş bırakmıyor. İlk sipariş Feriköy’de bir canlı yayıncıya: kapıyı açan genç kadın telefonunu sana çeviriyor, ekranda iki bin kişi izliyor.'],
       [N, '“Kuryemiz geldi! Bir dans etsin mi, yorumlara yazın!” diyor. Yorumlar akmaya başlıyor; çoğu “evet”, biri “kaskıyla”.'],
       [N, 'Elinde poşet, sırtında çanta, kapının eşiğinde duruyorsun. Kadın telefonu biraz daha yaklaştırıyor.']],
@@ -141,8 +156,20 @@ export const bolum5 = {
       [N, 'Cemo fırına telefon ediyor. Rıza Usta “Saat üçte fırının önünde simit dizerim, gözüm kapıda olur” diyor ve telefonu kapatıyor. Fazla konuşmayı sevmez.', 'esnaf_firinci'],
       [N, 'Kapıcı Hasan telefonda bir defter karıştırıyor. “Bu sokağa giren her motoru yazarım” diyor. “Yeni bir motor gelirse ilk ben bilirim.”', 'esnaf_kapici'],
       [N, 'Zehra Abla haberi alınca telefonda bir süre susuyor. Sonra “Hocam bana kırk yıl önce yanlışımı söyleyen tek insandı” diyor. “Bugün dükkânı kapatıp kapısının önünde oturacağım.”', 'esnaf_cicekci'],
-      [N, 'Cemo haritayı katlayıp göğüs cebine koyuyor. Saat on ikiyi geçiyor; sokakta tanıdık bir kahkaha var.']],
-      next: 'e2' },
+      [N, 'Cemo haritayı katlayıp göğüs cebine koyuyor. Saat on ikiyi geçiyor.']],
+      next: 'e1y' },
+
+    e1y: { set: 'sokak', lines: [
+      [N, 'Lokantadan çıkarken telefonun çalıyor. Bilmediğin bir numara.'],
+      [N, 'Arayan bir haber sitesinden genç bir muhabir. “Cuma eyleminin sözcüsü siz misiniz?” diyor. “Bugün beş dakika konuşabilir miyiz? Yüzünüz görünmeden de olur.”', 'k4_sozcu_evet'],
+      [N, 'Arayan Ali, Sivas’tan, sesi telaşlı. “Cuma kameraya ben çıkacakmışım. Ne diyeceğimi bilmiyorum. Bir cümle söyle, ezberleyeyim.”', 'k4_sozcu_hayir'],
+      [N, 'Telefon kulağında, gözün saatte. Saat üçe üç saat var.']],
+      ipucu: 'Bugün söylediğin cümle cuma günü başkasının ağzından da çıkabilir.',
+      choices: [
+        { t: '“Beş dakika. Ama benim adımı değil, Cemo’nun kapanan hesabını yazın.”', to: 'e2', set: 'muhabir_cemo', guven: { cemo: +1 }, if: 'k4_sozcu_evet' },
+        { t: '“Cuma görüşelim. Bugün işim var.”', to: 'e2', set: 'muhabir_sonra', if: 'k4_sozcu_evet' },
+        { t: '“Kolunu göster Ali. Gerisini kol anlatır.”', to: 'e2', set: 'ali_kol', if: 'k4_sozcu_hayir' },
+        { t: '“Cemo abiye sor Ali. Ben dışarıda kalayım dedim.”', to: 'e2', set: 'ali_cemo', if: 'k4_sozcu_hayir' }] },
 
     e2: { set: 'sokak', on: ['volkan'], lines: [
       [N, 'Öğlen benzinliğin önünden geçerken Volkan’ı görüyorsun. Elinde bir ultrason fotoğrafı, herkese gösteriyor.'],
@@ -221,6 +248,10 @@ export const bolum5 = {
     e6b: { set: 'hastane', on: ['anne', 'cemo', 'tuba'], lines: [
       [N, 'Bir saatte ekran görüntüsü on bin kişiye ulaşıyor. Bir haberci arıyor, annen telefonu açıp “Çocuğum şu an konuşamaz” diyor ve kapatıyor.', 'k5_kaza_paylas'],
       [N, 'Bildirimi siliyorsun. Annen sana bakıyor ama bir şey söylemiyor. Sonra hemşire odasına gidip bir süre dönmüyor.', 'k5_kaza_sus'],
+      [N, 'Sabah konuştuğun muhabir haberi ilk paylaşanlardan. Başlığa Cemo’nun kapanan hesabını da koymuş: “Önce hesabını kapattılar, sonra arkadaşı düştü.”', 'muhabir_cemo'],
+      [N, 'Sabah “cuma” dediğin muhabir akşam hastanenin kapısında bekliyor. Cuma artık çok uzak görünüyor.', 'muhabir_sonra'],
+      [N, 'Ali’den mesaj geliyor: “Kolumu gösterecektim, şimdi ikimiz de alçılıyız. Cuma ikimiz göstereceğiz.”', 'ali_kol'],
+      [N, 'Ali’den mesaj geliyor: “Cemo abi cümlemi yazdı. Sen iyileş, gerisini biz hallederiz.”', 'ali_cemo'],
       [N, 'Akşamüstü Cemo geliyor, kaskı elinde. Arkasından Tuba, elinde gerçek bir kristal küre, ağlıyor.'],
       ['tuba', 'Söylemiştim! Tekerlekli bir şey dedim. Ama ben kendi falıma inanmam ki!'],
       ['cemo', 'Kardeşim, bigudili komşu teyzeyle konuştum. Kırmızı ceketli kurye zili üç kere çalmış.'],
@@ -251,6 +282,9 @@ export const bolum5 = {
       [N, 'Hülya defterine yazıyor. “Biberon” kelimesinin altını iki kere çiziyor. “Bu yeter” diyor. “Şimdilik.”', 'hulya_motor'],
       [N, 'Hülya kartını komodinin üstüne bırakıyor. “Emin olunca ara” diyor. “Ama çok bekleme. Bunlar beklemez.”', 'hulya_bekle'],
       [N, 'Hülya fotoğrafa uzun uzun bakıyor, sonra kendi telefonuna geçirmeni istiyor. Çıkarken annene “Çocuğunuz iyi bir şey yaptı” diyor. Annen bunu üç kere tekrarlıyor.', 'hulya_foto'],
+      [N, 'Telefon kılıfının arkasındaki peçeteyi de çıkarıp uzatıyorsun. Hülya numaraya bakınca kaşlarını kaldırıyor: “Bu numara bizde var. İkinci kez görüyorum.”', 'elif_numara'],
+      [N, 'Hülya kapıdan çıkarken dönüyor. “Bankanın müdürü bu sabah bir tutanak yollamış” diyor. “Hesabı soran bir avukat. Senin işin mi?”', 'elif_mudur'],
+      [N, 'Hülya’ya bankayı arayan avukatı anlatmak istiyorsun; adını, saatini bilmiyorsun. Elif’e karışma demiştin.', 'elif_karisma'],
       [N, 'Gece yarısına doğru telefonuna bir e-posta düşüyor. Gönderen Burak Yılmaz.'],
       [N, '“Bağımsız iş ortaklarımızın kazaları için şirketimizin bir sorumluluğu bulunmamaktadır. Kaptan teklifimiz farklı bir pozisyonda geçerliliğini koruyor. Yarın görüşelim.”'],
       [N, 'Bandajlı Kapıcık bu gece yüz bin telefonda. Burak’ın e-postası da bunun cevabı.', 'k5_kaza_paylas'],

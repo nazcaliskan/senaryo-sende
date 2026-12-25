@@ -71,7 +71,18 @@ export const bolum7 = {
       [N, 'Çay ocağının arkasına geçiyorsun. Sesleri duyamıyorsun, yalnızca Volkan’ın omuzlarının sarsıldığını, Cemo’nun bir eliyle onun ensesini tuttuğunu görüyorsun.', 'kask_uzak'],
       [N, 'Volkan sarı kaskı başına geçiriyor. Kask ona artık küçük, kulakları dışarıda kalıyor. Cemo kahkahayı basıyor, sonra Volkan da.', 'kask_tak'],
       [N, 'Akşam Volkan eve dönerken sarı kaskı yanına alıyor. “Oğlum büyüyünce bunu takar” diyor.']],
-      next: 'g1' },
+      next: 'g0x' },
+
+    g0x: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Gece on bir. Telefonunda bilmediğin bir numara: Esra, Volkan’ın eşi. Numaranı Volkan’ın rehberindeki “Kurye kardeşim” kaydından bulmuş.'],
+      [N, 'Volkan bu akşam her şeyi anlatmış. Esra’nın sesi fazla sakin: “Paralar benim hesabıma yatıyormuş. Bugün bankadan aradılar, hesaba gelen paraları sordular. Ben de suçlu muyum?”', 'volkan_esra'],
+      [N, 'Esra’nın sesi kısık: “Telegram’dan gelen paralar benim hesabıma yatıyordu. Bugün bankadan aradılar, o paraları sordular. Volkan bir şey saklıyor. Sen biliyor musun?”', '!volkan_esra'],
+      [N, 'Arkada bir televizyon açık, bir de bulaşık makinesinin sesi. Esra cevabını bekliyor.']],
+      ipucu: 'Esra’nın bu gece öğrendiği şey bebeğin doğacağı evi değiştirecek. Kimden öğreneceği de.',
+      choices: [
+        { t: '“Pazartesi Hülya Komiser’e beraber gidelim abla. Hesap senin, sen anlatırsın.”', to: 'g1', set: 'esra_hulya' },
+        { t: '“Volkan’a sor abla. Benden duyma, ondan duy.”', to: 'g1', set: 'esra_volkan', if: '!volkan_esra' },
+        { t: '“Bilmiyorum abla. Bir yanlışlık olmuştur.”', to: 'g1', set: 'esra_yalan' }] },
 
     g1: { set: 'apartman', on: ['saadet', 'cengiz?k2_savci_cengiz'], lines: [
       [N, 'Pazar sabahı Saadet Hanım’ın salonu. Çay masasında Cengiz oturuyor; kırklarında, kravatlı, Ankara’da bir bakanlıkta şube müdürü. Halasının elini tutuyor.', 'k2_savci_cengiz'],
@@ -147,7 +158,18 @@ export const bolum7 = {
       ['saadet', 'Limonu siz mi koyuyordunuz? On yıldır? Ben kurye çocuk koyuyor sanıyordum.'],
       ['nazmi', 'Limonsuz mercimek olmaz hocam. Sevgi de bölünmez.'],
       [N, 'Saadet Hanım kaşığını bırakıp sana dönüyor. “Karakola gideceğim” diyor. “Korkunun çaresi, onu söylemektir. Bunu çocuklara kırk yıl ben öğrettim.”']],
-      next: 'g4' },
+      next: 'g3x' },
+
+    g3x: { set: 'kafe', on: ['saadet'], lines: [
+      [N, 'Saadet Hanım çorbasını bitirirken santralin telefonu çalıyor. En yakın sen olduğun için sen açıyorsun.'],
+      [N, 'Kibar bir erkek sesi: “Kurtuluş, sarı apartman, dördüncü kat. Bir mercimek gönderin. Zili çalmasın, kapıya bıraksın. Ödeme kapıda.”'],
+      [N, 'Sesi tanıyorsun. Saadet Hanım’ın salonunu dolduran ses. Saadet Hanım iki metre ötede, Rauf Bey’in tabağının başında oturuyor.'],
+      [N, 'Hattın arkasında bir anons başlıyor: “Sıradaki durak…” Ses kesiliyor.']],
+      ipucu: 'Bu adam evde kimin olduğunu yokluyor. Ona ne verirsen, o da sana bir şey verir.',
+      choices: [
+        { t: '“Tabii efendim. Siparişi kimin adına yazayım?”', to: 'g4', set: 'ses_ad' },
+        { t: 'Ahizeyi Saadet Hanım’ın kulağına tut. Bir şey söyleme.', to: 'g4', set: 'ses_saadet', guven: { saadet: +1 } },
+        { t: 'Telefonu kapat. Rahim’i hemen sarı apartmanın önüne yolla.', to: 'g4', set: 'ses_rahim' }] },
 
     g4: { set: 'resmi_daire', on: ['hulya', 'saadet'], lines: [
       [N, 'Şişli Emniyeti, dolandırıcılık bürosu. Hülya Aydın kırklarında, saçı sıkı bir topuz, masasında küçük bir kaktüs var. Bu ay on yedinci dosyası olduğunu söylüyor.'],
@@ -155,6 +177,9 @@ export const bolum7 = {
       [N, 'Hülya Komiser Volkan’ın ifadesinin dosyasını açıyor. “Arkadaşın iyi bir şey yaptı” diyor. “Geç yaptı ama iyi yaptı.”', 'k6_volkan_polis'],
       [N, 'Termosunu açıp içer. Lezzet Durağı’nın çorbası, limonsuz.'],
       ['hulya', 'Gri araç üç dosyada var. Ama plakasını hiç alamadık. Kontrollü teslimat yapmamız lazım.'],
+      [N, 'Lokantaya gelen siparişi anlatıyorsun. Adam “Kemal Bey adına” demişti. Hülya not alıyor: “Kapıya bırakılan çorba duruyorsa evde kimse yok demektir. Seni de kullanmış.”', 'ses_ad'],
+      [N, 'Saadet Hanım Hülya’nın masasına eğiliyor. “O sesi bir saat önce yine duydum” diyor. “Lokantanın telefonundan. Bu sefer korkmadım.”', 'ses_saadet'],
+      [N, 'Telefonunda Rahim’in mesajı var: “Kapının önünde kimse yok. Karşıda gri bir araba vardı, ben gelince gitti. Plakanın sonu 47.” Hülya ilk kez gülümsüyor: “İlk defa bir parça.”', 'ses_rahim'],
       ['hulya', 'Önce bana bu dosyanın gerçek olduğunu göster. Elinde ne var?']],
       next: 'g7kanit' },
 
@@ -264,7 +289,10 @@ export const bolum7 = {
       [N, 'Selin gülüyor. “Haberim var” diyor. “Kediler zaten benden çok herkesi seviyor.”', 'selin_anne'],
       [N, 'Selin kalıyor. Annen üçünüze çay koyuyor, Yağmur annenin kucağında uyuyor.', 'selin_kal'],
       [N, 'Annen sana bakıp gülümsüyor. “Yazın güzel olsun” diyor. “Bütün Mecidiyeköy okuyacak.”', 'anne_pankart'],
-      [N, 'Gece yarısı telefonuna iki mesaj düşüyor.'],
+      [N, 'Önce Esra’dan bir mesaj geliyor: “Hülya Hanım’la konuştum. Dökümleri verdim. Bebek tekmeledi bütün gün, o da kızgın.”', 'esra_hulya'],
+      [N, 'Önce Volkan yazıyor: “Esra her şeyi benden duydu. Kanepede yatıyorum ama evdeyim. Sağ ol abi.”', 'esra_volkan'],
+      [N, 'Önce Esra’dan tek bir mesaj geliyor: “Öğrendim. Senden değil.”', 'esra_yalan'],
+      [N, 'Gece yarısı telefonuna iki mesaj daha düşüyor.'],
       [N, 'Volkan kanaldan bir ekran görüntüsü yolluyor: “Kurtuluş işi. Yeni tarih salı, saat on beş. Şifre Ankara. Görevli: K.” Kanala dün katılmış biri, adı yalnızca K.', 'k6_volkan_icerde'],
       [N, 'Hülya Komiser yazıyor: “Volkan’ın telefonundaki kanala bizim bir hesabımızla girdik. Salı saat üç. Şifre Ankara. Görevli yeni biri, adı K.”', 'k6_volkan_polis'],
       [N, 'İkinci mesaj Burak’tan: “Cuma akşamı saat yedide ofise gel. Daha büyük bir şey konuşacağız. B.”']],

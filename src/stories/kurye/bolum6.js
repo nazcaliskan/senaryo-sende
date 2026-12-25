@@ -129,6 +129,24 @@ export const bolum6 = {
       [N, 'Amca dosyasını açıp sana gösteriyor: on iki yıllık bordro fotokopileri, her birinin köşesinde tarihler. “Kâğıdını sakla” diyor. “Kâğıdı saklayan kazanır. Geç kazanır ama kazanır.”', 'sgk_amca'],
       [N, 'Kâğıdı alıyorsun. Kapıdan çıkarken annen kâğıdı elinden alıp okuyor, sonra katlayıp kendi çantasına koyuyor.', 'sgk_sus'],
       [N, 'Telefonun titriyor. Burak: “Saat altıda ofisteyim. Seni bekliyorum. Konuşacağımız şey önemli.” Altında bir ek: “Kapıda Dayanışma Fonu.”']],
+      next: 'f2x' },
+
+    f2x: { set: 'sokak', lines: [
+      [N, 'Maslak’a metrobüsle gidiyorsun. Alçılı kolla tutunmak zor; bir genç kalkıp sana yer veriyor.'],
+      [N, 'Yanındaki koltukta yetmişlerinde bir teyze telefonla konuşuyor. Sesi titrek ama saygılı: “Evet Savcı Bey. Kimseye söylemiyorum. Yarın bankaya gideceğim.”'],
+      [N, 'Teyze telefonu kapatınca camdan dışarı bakıyor. Kucağındaki çantanın sapını iki eliyle sıkıyor.'],
+      [N, 'Hoparlörden anons geliyor: “Sıradaki durak Zincirlikuyu.” Teyze inmek için doğrulmaya başlıyor.']],
+      ipucu: 'Saadet Hanım’a söylemesi bir haftanı aldı. Bu teyzeye bir durağın var.',
+      choices: [
+        { t: 'Yanına eğil: “Teyze, savcı telefonla para istemez. Benim de bir tanıdığımı aradılar.”', to: 'f2y', set: 'metro_konus' },
+        { t: 'Alçının üstüne kocaman yaz, teyzeye göster: “SAVCI TELEFONLA PARA İSTEMEZ.”', to: 'f2y', set: 'metro_alci' },
+        { t: 'Bir şey deme. Kendi derdin sana yetiyor.', to: 'f2y', set: 'metro_sus' }] },
+
+    f2y: { set: 'sokak', lines: [
+      [N, 'Teyze sana bakıyor, sonra telefonuna. “Nereden bildin?” diyor. Zincirlikuyu’da inmiyor. Kızını arayıp “Gel beni al” diyor; numaranı da bir kâğıda yazdırıyor.', 'metro_konus'],
+      [N, 'Teyze yazıyı iki kere okuyor. Dudakları kıpırdıyor. Kapı açılınca yine de iniyor, ama inerken dönüp alçına bir daha bakıyor.', 'metro_alci'],
+      [N, 'Teyze Zincirlikuyu’da iniyor. Kapı kapanırken çantasını göğsüne bastırdığını görüyorsun.', 'metro_sus'],
+      [N, 'Maslak’ta indiğinde plazanın camları akşam güneşini yansıtıyor. Saat altıya beş var.']],
       next: 'f3' },
 
     f3: { set: 'ofis', on: ['burak'], lines: [
@@ -192,7 +210,18 @@ export const bolum6 = {
       [N, 'Tuba kanadın yanına bir de bandaj çiziyor. “Bandajlı Fıstık” diyor. “Kapıcık’tan daha tatlı.”', 'kumbara_fistik'],
       [N, 'Nazmi Usta kavanozu tezgâhın altına koyuyor. “Kimse görmesin o zaman” diyor. “Ama ben görürüm.”', 'kumbara_bos'],
       [N, 'Telefonun çalıyor. Annen. Sesi değişik.']],
-      next: 'f5' },
+      next: 'f4e' },
+
+    f4e: { set: 'kafe', on: ['tuba'], lines: [
+      [N, 'Çıkarken Tuba seni kapıda durduruyor, sesini alçaltıyor: “Cemo abinin kardeşi Dilan’ın dershane taksiti bugün yatacakmış. Yatmamış. Abi kimseye söylemiyor.”'],
+      [N, 'Hesabı kapandığından beri Cemo tek kuruş kazanmadı. Yine de bugün sanayide Fıstık’ın parçalarını o soruyordu.'],
+      [N, 'Burak’ın çeki cebinde, katlı duruyor.', 'k6_fon_imza'],
+      [N, 'Cebinde kenara koyduğun üç bin lira var. Fıstık’ın taksiti de o paradan çıkacak.', 'k6_fon_ret']],
+      ipucu: 'Cemo yardım istemez. Ama kimin yardım ettiğini her zaman bilir.',
+      choices: [
+        { t: 'Dershaneyi ara, taksiti kendi paranla yatır. Cemo’ya söyleme.', to: 'f5', set: 'dilan_ode', guven: { cemo: +1 } },
+        { t: '“Kavanozun yarısını Dilan’a ayıralım Tuba.”', to: 'f5', set: 'dilan_kavanoz' },
+        { t: '“Cemo abi istemez Tuba. Gururuna dokunur.”', to: 'f5', set: 'dilan_birak' }] },
 
     f5: { set: 'ev', on: ['anne'], lines: [
       [N, 'Annen mutfak masasında, önünde buruşmuş bir kâğıt. Plazadaki temizlik işinden bu öğleden sonra çıkarılmış. Kamerada çöp kutusuna bakarken görülmüş.'],
@@ -221,6 +250,12 @@ export const bolum6 = {
 
     f5e: { set: 'ev', on: ['anne', 'cemo', 'nazmi', 'tuba'], lines: [
       [N, 'Akşam evde kalabalık oluyor. Cemo, Nazmi Usta ve Tuba geliyor. Nazmi Usta bir tencere çorba getirmiş, kapıda ayakkabılarını çıkarırken üç kere “Kolay gelsin” diyor.'],
+      [N, 'Cemo kapıdan girerken sana uzun uzun bakıyor. “Dilan aradı, dershaneden” diyor. “Kim yatırdı, biliyorum.” Başka bir şey demiyor, omzunu sıkıyor.', 'dilan_ode'],
+      [N, 'Tuba kavanozun yarısını bir zarfa koyup Cemo’nun cebine sokmuş. Cemo zarfı masaya bırakıyor, sonra yine cebine koyuyor.', 'dilan_kavanoz'],
+      [N, 'Cemo yemekte iki kere balkona çıkıp telefonla konuşuyor. Her dönüşünde yüzü biraz daha çökmüş.', 'dilan_birak'],
+      [N, 'Telefonun titriyor. Metrobüsteki teyzenin kızı yazmış: “Annem bankaya gitmedi. Savcı yine aradı, açmadık. Sağ olun.”', 'metro_konus'],
+      [N, 'Metrobüsteki teyzenin alçına son bakışı aklına geliyor. Bankaya gitti mi, bilmiyorsun.', 'metro_alci'],
+      [N, 'Metrobüsteki teyzenin “Kimseye söylemiyorum Savcı Bey” deyişi kulağından gitmiyor. Adını bile sormadın.', 'metro_sus'],
       [N, 'Cemo listeyi alıp uzun uzun okuyor. Kendi adının üstündeki çizgiye parmağıyla dokunuyor.']],
       next: 'f5b' },
 

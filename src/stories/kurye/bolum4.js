@@ -149,9 +149,24 @@ export const bolum4 = {
       [N, 'Saadet Hanım ellerini dizlerine koyup bir süre susuyor. Sonra “Yine de gel” diyor. “Gel de gör, ben deli değilim.”', 'banka_gitme'],
       [N, 'Saadet Hanım kaşlarını çatıyor. “Memura ne soracaksın?” “Göreceksiniz” diyorsun. Bir süre sana bakıyor, sonra başını sallıyor.', 'banka_sart'],
       [N, 'Merdivenlerden inerken saat dokuz. İskele toplantısına iki saat var. Telefonun kırk kurye adına titremeye başlıyor.']],
-      next: 'd6' },
+      next: 'd5x' },
+
+    d5x: { set: 'sokak', mood: 'yagmur', on: ['volkan'], lines: [
+      [N, 'Bomonti ışıklarında yanına kırmızı ceketli biri yanaşıyor. Volkan. Kaskının camını kaldırıyor, yağmur yüzüne vuruyor.'],
+      ['volkan', 'Sen de mi iskeleye? Ben gelmiyorum. Perşembe öğleden sonra büyük iş var, kafam orada.', 'k3_volkan_sus'],
+      ['volkan', 'Dünkü lafın kafamdan çıkmadı, haberin olsun. Yine de perşembe için bir iş aldım. Son kez.', 'k3_volkan_uyar'],
+      [N, 'Volkan’ın telefonu gidonda, ekranı açık. Bir Telegram sohbetinde tek bir kelime seçiyorsun: “Kurtuluş.”'],
+      [N, 'Işık yeşile dönmek üzere.']],
+      ipucu: 'Volkan’a ne sorarsan sor, perşembeye kadar bir şey hatırlayacaksın.',
+      choices: [
+        { t: '“Gel abi. Cemo abi bu gece herkesi istiyor, seni de.”', to: 'd6', set: 'volkan_cagir', guven: { cemo: +1 } },
+        { t: '“Perşembe nerede abi? Kurtuluş’un neresi?”', to: 'd6', set: 'volkan_nerede' },
+        { t: 'Işık yanınca gaza bas. Bir şey deme.', to: 'd6', set: 'volkan_gec' }] },
 
     d6: { set: 'iskele', mood: 'gece', on: ['cemo', 'ali'], lines: [
+      [N, 'Volkan bir an sana bakıyor. “Belki” diyor, camı indirip gazı açıyor.', 'volkan_cagir'],
+      [N, 'Volkan ekranı eliyle kapatıyor. “Sana ne kardeşim” diyor. “Sen bebek arabası fiyatlarına bak.” Işık yanınca senden önce çıkıyor.', 'volkan_nerede'],
+      [N, 'Işık yanıyor. Volkan’ın kırmızı ceketi yağmurun içinde ilerde kayboluyor.', 'volkan_gec'],
       [N, 'Karaköy iskelesi gece on bir. Yağmur inceliyor ama durmuyor. Rıhtımın tahtaları kayganlaşmış; balıkçılar oltalarını toplamış, sadece bir tanesi kalmış.'],
       [N, 'Kırka yakın kurye gelmiş. Kimi motoruyla, kimi vapurla. Sivas’tan Ali bile otobüsle gelmiş, kolu hâlâ alçıda, alçının üstüne herkes imza atıyor.'],
       [N, 'Cemo henüz bidona çıkmamış. Kalabalığın arasında dolaşıp herkesle tek tek el sıkışıyor.'],
@@ -169,7 +184,17 @@ export const bolum4 = {
       [N, 'Ali kahkahayı basıyor, alçısını kalabalığa gösteriyor. Birkaç kişi telefonuyla fotoğrafını çekiyor. “Bunu Kapıda’ya yollayacağım” diyor.', 'ali_kapicik'],
       [N, 'Ali adını okuyup başını sallıyor. “Sivas’a götüreceğim bunu” diyor. “Annem saklayacak.”', 'ali_ad'],
       [N, 'Toplantıya on dakika var. Rıhtımda dolaşıp etrafa bakıyorsun.']],
-      next: 'g4ara' },
+      next: 'd6x' },
+
+    d6x: { set: 'iskele', mood: 'gece', lines: [
+      [N, 'Bir direğin dibinde Rahim’i görüyorsun. İki yıldır Kapıda’da çalışıyor. Kaskını çıkarmamış, camı bile kapalı.'],
+      [N, 'Seni görünce camı kaldırıp alçak sesle anlatıyor: ikamet kartının yenilemesi bekliyormuş. Yüzü bir haberde görünürse önce Kapıda hesabını kapatır, sonra dosyası uzar.'],
+      [N, '“Cemo abi için geldim” diyor. “Ama kalsam mı gitsem mi, bilmiyorum.”']],
+      ipucu: 'Rahim’in bu gece burada olması onun için bir risk. Ne kadarını senin taşıyacağını seç.',
+      choices: [
+        { t: 'Kendi kaskını ver: “Benimki daha kapalı. Arka sırada dur.”', to: 'g4ara', set: 'rahim_kask' },
+        { t: '“Git Rahim. Ne konuşulursa sana ben yazarım.”', to: 'g4ara', set: 'rahim_git' },
+        { t: 'Onu Cemo’ya götür: “Abi, Rahim’e görünmeyeceği bir yer lazım.”', to: 'g4ara', set: 'rahim_cemo', guven: { cemo: +1 } }] },
 
     g4ara: { set: 'iskele', mood: 'gece', lines: [
       [N, 'Toplantı başlamadan rıhtımda dolaşıyorsun. Burada olmaması gereken biri var mı?']],
@@ -208,6 +233,10 @@ export const bolum4 = {
       [N, 'Telefonun titriyor. Burak: “Bu ne şimdi Kaptan?” Rıhtımın ucundaki iki adam çekimi bitirip uzaklaşıyor.', 'k4_sozcu_evet'],
       [N, 'Cemo bir an duruyor, sonra başını sallıyor. “Ali” diyor. Ali alçılı koluyla bidona çıkarken kalabalık alkışlıyor.', 'k4_sozcu_hayir'],
       [N, 'Sen kalabalığın arasına karışıyorsun. Cemo dönüp sana bir kere bakıyor. Bakışında kırgınlık yok, sadece yorgunluk var.', 'k4_sozcu_hayir'],
+      [N, 'Arka sırada senin kaskınla biri alkışlıyor: Rahim. Rıhtımın ucundaki iki adam kalabalığı çekerken kaskın camını indiriyor. Sana kalan kaskın çene kayışı kopuk.', 'rahim_kask'],
+      [N, 'Telefonunda Rahim’den bir mesaj var: “Eve vardım. Ne dediler?” Ona Cemo’nun üç şartını tek tek yazıyorsun.', 'rahim_git'],
+      [N, 'Cemo Rahim’i balıkçı kulübesinin saçağının altına oturtmuş. Rahim oradan, kameralara görünmeden, her şeyi dinliyor.', 'rahim_cemo'],
+      [N, 'Rıhtımın ucunda kırmızı bir ceket görüyorsun. Volkan gelmiş, motorundan inmemiş. Bir süre dinliyor, sonra kimseye görünmeden gidiyor.', 'volkan_cagir'],
       [N, 'Toplantı dağılırken Cemo eski bir sigara paketini cebinden çıkarıyor. Hakan’ın son paketi. Bir tane yakıp içmeden yağmurun altında yanmasını izliyor.'],
       [N, 'Telefonda Burak’tan ikinci bir mesaj: “Kimler vardı? İsimler.”', 'k3_kaptan_evet']],
       next: 'd8' },
@@ -304,7 +333,10 @@ export const bolum4 = {
       [N, 'Eve girer girmez ev telefonu çalıyor. Saadet Hanım ahizeyi kaldırıyor, bu sefer hoparlörü kendisi açıyor. Sesi duymanı istiyor.'],
       [N, 'Kibar ses: “Hanımefendi, çok iyi iş çıkardınız. Yarın saat üçte görevlimiz gelecek. Kurye kılığında olacak, kimse şüphelenmesin diye. Şifre Ankara.”'],
       [N, 'Telefon kapanıyor. Saadet Hanım bir süre ahizeye bakıyor. Sonra yavaşça başını çevirip sana bakıyor.'],
-      [N, 'Önce yüzüne, sonra turuncu montuna, sonra kapının yanında duran turuncu kurye çantana.']],
+      [N, 'Önce yüzüne, sonra turuncu montuna, sonra kapının yanında duran turuncu kurye çantana.'],
+      [N, 'Kafanda Volkan’ın ekranındaki kelime dönüp duruyor: Kurtuluş. Perşembe. Büyük iş. Volkan’ın “Sana ne kardeşim” deyişi de.', 'volkan_nerede'],
+      [N, 'Bomonti ışıklarında Volkan’ın ekranında gördüğün kelime şimdi kulağında: Kurtuluş.', 'volkan_gec'],
+      [N, 'Volkan iskeleye gelmişti ama dinleyip gitmişti. Perşembe öğleden sonraki işini hâlâ bırakmadı.', 'volkan_cagir']],
       gelecek: 'Kurye kılığında bir görevli. Saadet Hanım’ın kapısına her gün çıkan tek kurye sensin.' }
   }
 };

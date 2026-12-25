@@ -69,7 +69,17 @@ export const bolum9 = {
       [N, 'Cemo omuz silkiyor. “Uzağız zaten” diyor. “Mahalle dediğin uzaktan bakar. Yakına gelmeye gerek yok.”', 'grup_uzak'],
       [N, 'Cemo grubun adına bakıp gülüyor. “Şifreyi bilen biz de olalım” diyor.', 'grup_ankara'],
       [N, 'Saadet Hanım’ın apartmanına giriyorsun. Merdivenlerde boya kokusu var; boyacılar gerçekten de bir duvarı boyamışlar.']],
-      next: 'i1' },
+      next: 'i0x' },
+
+    i0x: { set: 'apartman', lines: [
+      [N, 'Üçüncü katta bir kapı hızla açılıyor. Atletli, terlikli bir amca kapısının kenarındaki taze boya lekesini gösteriyor.'],
+      [N, '“Bu ne? Kim çağırdı bu boyacıları? Yönetim toplantısı olmadı ki!” diye bağırıyor. Sesi bütün merdiven boşluğunda yankılanıyor.'],
+      [N, 'Boyacı tulumlu polislerden biri fırçayı havada tutup sana bakıyor. Yukarıda Saadet Hanım’ın kapısı aralanıyor.']],
+      ipucu: 'Bu amca bağırmaya devam ederse sokaktaki herkes merdivene bakacak. Bugün kimsenin buraya bakmaması lazım.',
+      choices: [
+        { t: '“Yönetim boyatıyor amca. Kiracılar için, sürpriz.”', to: 'i1', set: 'komsu_yalan' },
+        { t: 'Yanına eğil, fısılda: “Amca, polis bunlar. Bugün kapınızı açmayın.”', to: 'i1', set: 'komsu_dogru' },
+        { t: '“Kusura bakmayın amca. Öğlen pideniz bizden, Lezzet Durağı’ndan.”', to: 'i1', set: 'komsu_pide' }] },
 
     i1: { set: 'apartman', on: ['saadet', 'hulya', 'mert?k7_aksam_mert', 'anne?k9_anne_soyle'], lines: [
       [N, 'Saadet Hanım’ın salonu bir karakol odasına dönmüş. Hülya Komiser pencerenin yanında, kulaklığı takılı. Ev telefonuna küçük siyah bir kayıt cihazı bağlanmış.'],
@@ -77,7 +87,18 @@ export const bolum9 = {
       [N, 'Annen mutfakta, Saadet Hanım’a çay demliyor. İkisi daha ilk on dakikada tansiyonlarını, ilaçlarını, hastaneyi konuşmaya başlamış.', 'k9_anne_soyle'],
       [N, 'Saadet Hanım her zamanki koltuğunda, dimdik oturuyor. Ruj sürmüş.'],
       ['hulya', 'Saat birde arayacaklar. Saat üçte görevli gelecek. Salon her zamanki gibi görünmeli. Bilezikler, kutu, telefon.']],
-      next: 'g9ara' },
+      next: 'i1x' },
+
+    i1x: { set: 'apartman', on: ['saadet', 'hulya'], lines: [
+      [N, 'Hülya sahte kutuyu sehpaya koyuyor: içinde işaretli kâğıtlar, üstünde gerçek kutunun kadifesi. Gerçek bilezikler yatak odasında, kilitli.'],
+      [N, 'Saadet Hanım yalnızca birini ayırmış: 1987. Bileğine geçirmiş; hırkasının kolunun ucundan parlıyor.'],
+      ['saadet', 'Bunu çıkarmam. Rauf’un ilkiydi. Bugün o da burada olsun.'],
+      [N, 'Hülya bileziğe bakıyor, sonra sana. “Kapıdaki çocuk görürse gözü kalır” diyor. “Sen söyle.”']],
+      ipucu: 'Bir bilezik bir plana sığar mı? Saadet Hanım’ın gözünde bu bilezik plandan büyük.',
+      choices: [
+        { t: '“Kalsın. Kolunuzu kapının arkasında tutarsınız.”', to: 'g9ara', set: 'bilezik_tak' },
+        { t: '“Bir günlüğüne çıkarın Saadet Hanım. Akşam ilk iş takarsınız.”', to: 'g9ara', set: 'bilezik_cikar' },
+        { t: '“Bana verin. Cebimde dursun, bitince ben takarım.”', to: 'g9ara', set: 'bilezik_cep' }] },
 
     g9ara: { set: 'apartman', lines: [
       [N, 'Telefondan önce salonu son bir kez hazırlıyorsun.']],
@@ -97,6 +118,9 @@ export const bolum9 = {
 
     i1c: { set: 'apartman', on: ['saadet', 'hulya'], lines: [
       [N, 'Saat bire yirmi var. Herkes yerinde, kimse konuşmuyor. Pamuk koltuğun altından çıkıp Hülya Komiser’in ayakkabısını kokluyor.'],
+      [N, 'Üçüncü kattaki amcanın kapısı arada bir aralanıp kapanıyor. “Yönetim” lafına inanmamış.', 'komsu_yalan'],
+      [N, 'Üçüncü kattaki amca kapısının önüne bir sandalye çekmiş, elinde bastonu. Boyacılara “Ben de nöbetteyim” demiş.', 'komsu_dogru'],
+      [N, 'Aşağıdan bir motor sesi geliyor; salondaki herkes donuyor. Rahim, üçüncü kattaki amcanın pidesini getirmiş. Hülya uzun bir nefes veriyor.', 'komsu_pide'],
       ['hulya', 'Hanımefendi, telefon açılınca sesinizi değiştirmeyin. Ne kadar normal olursanız o kadar uzun konuşurlar.'],
       ['saadet', 'Ben kırk yıl müfettiş geldiğinde de sesimi değiştirmedim, komiserim.'],
       [N, 'Hülya ilk kez gülümsüyor. Sonra sana dönüp alçak sesle soruyor: “Senin aklındaki ne? Bu işten sonra ne yapacaksın?”']],
@@ -174,6 +198,9 @@ export const bolum9 = {
     i3d: { set: 'apartman', on: ['saadet'], lines: [
       [N, 'Telsizler sokağın öbür ucuna doğru uzaklaşırken salona geri dönüyorsun. Saadet Hanım kapının arkasında, sırtını kapıya yaslamış duruyor; zinciri hâlâ elinde.'],
       [N, 'Pamuk merdivenden geri gelmiş, Saadet Hanım’ın ayaklarının dibinde oturuyor. Sahte kutu gitmiş, sehpanın üstünde kutunun bıraktığı ince bir toz izi kalmış.'],
+      [N, 'Saadet Hanım bileğindeki 1987’yi parmaklarıyla çeviriyor. Kapıda kolunu hiç öne uzatmamış; çocuk görmemiş.', 'bilezik_tak'],
+      [N, 'Saadet Hanım yatak odasına gidip 1987’yi getiriyor ve bileğine geçiriyor. “Bir günlüğüne” diyor. “Fazla bile.”', 'bilezik_cikar'],
+      [N, 'Cebinden 1987’yi çıkarıp Saadet Hanım’ın bileğine geçiriyorsun. Saadet Hanım bileziğe değil, senin alçılı eline bakıyor.', 'bilezik_cep'],
       ['saadet', 'İyi miydim? Sesim titredi mi? Kırk yıl sınıfta hiç titremedi, bugün titredi mi?']],
       ipucu: 'Bir öğretmen sana not soruyorsa, ona not ver.',
       choices: [

@@ -209,8 +209,27 @@ export const bolum3 = {
       oyun: { tur: 'sira', soru: 'Notta yazanları olacakları sırayla diz.', hata: 3,
         kartlar: ['Çarşamba bankadan büyük para çekilecek', 'Perşembe saat üçte görevli gelecek', 'Görevli kapıda şifreyi söyleyecek: Ankara', 'Para ve altınlar görevliye verilecek'] },
       choices: [
-        { t: 'Planı çözdün.', to: 'c4', sonuc: 'dogru', set: 'g3_plan_tam', adim: 'k3_not.plan' },
-        { t: 'Kafan karıştı.', to: 'c4', set: 'g3_plan_yok' }] },
+        { t: 'Planı çözdün.', to: 'c3x', sonuc: 'dogru', set: 'g3_plan_tam', adim: 'k3_not.plan' },
+        { t: 'Kafan karıştı.', to: 'c3x', set: 'g3_plan_yok' }] },
+
+    c3x: { set: 'apartman', lines: [
+      [N, 'Akşamüstü Feriköy’de bir sipariş: dört porsiyon içli köfte, bir tepsi sarma. Müşteri notu: “Kapıyı çalmayın! Mutfak balkonuna bakın.”'],
+      [N, 'İkinci kattaki balkondan genç bir kadın sarkıyor, elinde iple bağlı bir sepet. Fısıltıyla bağırıyor: “Kayınvalidem içeride, yemekleri ben yaptım sanıyor. Koy şunları sepete!”'],
+      [N, 'Tam o sırada apartmanın kapısı açılıyor. Elinde çöp poşetiyle iri yarı bir teyze çıkıyor, gözü turuncu çantanda.'],
+      [N, '“Kime geldin {evlat}?” diyor teyze. Balkondaki kadın iki elini birden ağzına kapatıyor.']],
+      ipucu: 'Bu kapıda kimin yalanını taşıyacağına sen karar veriyorsun. Yıldızlar da ona göre gelir.',
+      choices: [
+        { t: '“Karşı apartmana teyze. Zili karıştırdım.”', to: 'c3y', set: 'gelin_kurtar', guven: { puan: +1 } },
+        { t: '“Gelininizin annesi yolladı teyze. Köfte, sarma.”', to: 'c3y', set: 'gelin_anne' },
+        { t: '“Kapıda’dan teyze. Sipariş.”', to: 'c3y', set: 'gelin_dogru', guven: { puan: -1 } }] },
+
+    c3y: { set: 'apartman', lines: [
+      [N, 'Teyze çöpü atıp içeri giriyor. Sepet iniyor, köfteler yukarı çıkıyor. Bir dakika sonra uygulamada beş yıldız ve yüz lira bahşiş; sepetle de folyoya sarılı bir dilim baklava geliyor.', 'gelin_kurtar'],
+      [N, 'Teyze poşeti elinden alıp ağırlığını tartıyor. “Annesi mi yaptı? Ben de diyorum, bu kız sarmayı nereden öğrendi!” Balkondaki kadın sana iki parmağını kaldırıyor.', 'gelin_anne'],
+      [N, 'Teyze balkona bakıyor, sonra gelinine. “İn aşağı kızım” diyor, sesi yumuşak. “Ben de ilk yıl kayınvalideme börekçiden börek almıştım.”', 'gelin_dogru'],
+      [N, 'Balkondaki kadın kıpkırmızı, ama gülüyor. Uygulamada yine de iki yıldız var. Açıklama: “Kurye fazla dürüst.”', 'gelin_dogru'],
+      [N, 'Fıstık’ı Kurtuluş’a çeviriyorsun. Akşam yemeğini Nazmi Usta’da yiyeceksin.']],
+      next: 'c4' },
 
     c4: { set: 'kafe', on: ['volkan', 'tuba', 'nazmi', 'cemo'], lines: [
       [N, 'Önce para, sonra görevli, sonra şifre, sonra teslim. Perşembe saat üçe üç gün var.', 'g3_plan_tam'],
@@ -237,9 +256,22 @@ export const bolum3 = {
       ['volkan', 'Bunu Telegram sayesinde yaptım. Plaza sayesinde değil. Unutma.', 'k3_volkan_sus'],
       [N, 'Cemo bir lahmacun alıp yarısını katlıyor, sonra tabağa geri koyuyor. Bir şey diyecek gibi oluyor, demiyor.', 'k3_volkan_sus'],
       [N, 'Tuba masaları silerken yanından geçiyor ve fısıldıyor: “Sen bir şey biliyorsun. Yüzünden okunuyor.”', 'k3_volkan_uyar'],
+      [N, 'Tuba çantandaki baklavayı görüp bir dilim kapıyor. “Gelin baklavası bu” diyor. “Kokusundan belli, kayınvalide korkusuyla açılmış.”', 'gelin_kurtar'],
+      [N, 'Tuba omzunun üstünden telefonuna bakıp “Kurye fazla dürüst” yorumunu yüksek sesle okuyor. Nazmi Usta “Onu çerçeveletip asalım” diyor.', 'gelin_dogru'],
       [N, 'Cemo çayını bitirip ayağa kalkıyor. “Salı gecesi saat on bir, Karaköy iskelesi” diyor. “Herkes gelsin. Kimse telefonla çekim yapmasın. Aramızda kulak var.”'],
       [N, 'Son cümlede Cemo sana bakmıyor. Kimseye bakmıyor.', 'k3_kaptan_evet']],
-      next: 'c5' },
+      next: 'c4x' },
+
+    c4x: { set: 'kafe', on: ['tuba'], lines: [
+      [N, 'Çıkarken Tuba seni kapının önünde yakalıyor. Önlüğünün cebinden telefonunu çıkarıp annesinin mesajını gösteriyor: “Kızım, o adam yine aradı. Bu sefer kalanını istiyor.”'],
+      ['tuba', 'Üç bin gitti, şimdi kalanını istiyorlar. Annem polise gitmek istiyor ama utanıyor. “Komşular duyarsa” diyor.'],
+      ['tuba', 'Sen bu işleri öğrendin artık. Ne yapayım?'],
+      [N, 'Lokantanın camında Nazmi Usta’nın gölgesi duruyor. Dinlemiyormuş gibi yapıyor.']],
+      ipucu: 'Tuba’nın annesi bir başkasının hikâyesinde kendini görürse cesaret bulabilir. Ya da sadece kapıyı kapatır.',
+      choices: [
+        { t: '“Yarın sabah anneni karakola ben götürürüm.”', to: 'c5', set: 'tuba_karakol', guven: { puan: -1 } },
+        { t: '“Annen Saadet Hanım’la konuşsun. Biri ona inanırsa, öbürü de inanır.”', to: 'c5', set: 'tuba_saadet', guven: { saadet: +1 } },
+        { t: '“Numarayı engellesin. Bir daha açmasın.”', to: 'c5', set: 'tuba_engel' }] },
 
     c5: { set: 'ev', mood: 'gece', on: ['anne'], lines: [
       [N, 'Gece yarısına doğru eve dönüyorsun. Annen Maslak’taki ilk gece temizliğine gitmeye hazırlanıyor, tulumu sandalyede.'],
@@ -271,6 +303,9 @@ export const bolum3 = {
       [N, 'Mert hemen cevap veriyor: “Burak’ın sesini mi? Hayır. Ama seninkini her zaman.”', 'mesaj_mert'],
       [N, 'Selin bir fotoğraf yolluyor: yarım kuyruklu kedi mama kabının başında. Altına tek kelime yazmış: “Aferin.”', 'mesaj_selin'],
       [N, 'Telefonu kapatıp tavana bakıyorsun. Mutfakta buzdolabının sesi var, bir de annenin bıraktığı not.', 'mesaj_yok'],
+      [N, 'Tuba da yazmış: “Annem sabah dokuzda hazır. Karakola gidiyoruz diye saçını boyatmış.” Sabah vardiyanın ilk iki saati gidecek, biliyorsun.', 'tuba_karakol'],
+      [N, 'Tuba da yazmış: “Annem Saadet Hanım’la bir saat telefonda konuştu. İkisi de ağlamış. Saadet Hanım ‘Beni de aradılar’ demedi, ama annemi sonuna kadar dinlemiş.”', 'tuba_saadet'],
+      [N, 'Tuba bir ekran görüntüsü atmış: annesinin telefonundaki engellenen numaralar. Yedi numara, hepsi sıfır sekiz yüz elliyle başlıyor.', 'tuba_engel'],
       [N, 'Sabaha karşı dörtte grupta tek bir mesaj beliriyor. Cemo yazmış.'],
       [N, '“Hesabımı kapattılar. Kalıcı olarak. Gerekçe: topluluk kurallarının ihlali.”'],
       [N, 'Aynı dakika telefonuna Burak’tan bir mesaj düşüyor: “İyi başlangıç. Teşekkürler.” Sen ona hiçbir isim vermedin. Ama grupta bunu senden başka kimse bilmiyor.', 'k3_kaptan_evet']],

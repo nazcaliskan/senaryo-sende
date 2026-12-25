@@ -107,3 +107,14 @@ Zaman: Perşembe (1) → Cuma-Cumartesi (2) → Pazartesi (3) → Salı yağmur,
 ## Ek sahneler (uzunluk turu, 2026-12)
 Her bölüme olay ve karar içeren kısa sahneler eklendi (yalnızca kendi bölümünde okunan bayraklar):
 1 öğrenci evi "hayatın anlamı", Selin'in kliniği, Cemo'nun Hakan'ı · 2 bebek uyuyan ev, cumartesi benzinlik toplantısı · 3 Maslak kurye girişinde hesabı kapanmış çocuk (9. bölümde Kerem olarak tanınır), Nermin Teyze'nin balkonu, gece mesajları · 4 çöp poşetli müşteri, Ali'nin alçısı, annen sabah yedide, taksi radyosu · 5 gece yarısı Saadet'in telefonu, canlı yayıncı ve papağan, Cemo'nun mahalle haritası (fırıncı Rıza / kapıcı Hasan / çiçekçi Zehra), kaza yerinde ilk arama, hastanede Hülya Komiser · 6 Kapıda'nın balonlu anketi, Kâğıthane sanayisi, "FISTIK" kavanozu · 7 Cemo'nun sarı ACEMİ kaskı, Kapıda destek hattı, otobüs durağında Saadet'in sorusu, Rahim'in ikamet izni · 8 koridorda Esra'nın sorusu, Hülya'nın kapı provası, Fikret Bey'in telefonu, pankartın son cümlesi, kostümlü öğrenci, milletvekiline mektup · 9 mahallenin "Kurtuluş, salı" grubu, Hülya'yla bekleyiş, Saadet'in "İyi miydim?", gece Hülya'nın listesi, Kerem'in annesi, merdivende Nermin'le kahve · 10 Rauf'un kuşlu defteri.
+
+## Ek sahneler (genişletme turu 2, 2026-12)
+Yeni küçük bayraklar yalnızca kendi bölümünde okunur; 8-9. bölüm eklerinde güven değişimi yok.
+- 2: Fıstık lokanta önünde çalışmaz (fistik_it/cemo/yaya; b7d'de Cemo akünün kablosunu sıkar) · Saadet Hanım'ın kapısında zilleri çeken takım elbiseli "avukat" (adam_foto/yalan/takip; takip: gri araba mezarlığın yanında durur; b8'de anılır).
+- 3: Feriköy'de kayınvalide sepeti (gelin_kurtar/anne/dogru; c4b'de baklava ya da "Kurye fazla dürüst") · Tuba'nın annesine ikinci arama (tuba_karakol/saadet/engel; c6 gece mesajları).
+- 4: Bomonti ışığında Volkan, ekranda "Kurtuluş" (volkan_cagir/nerede/gec; d6, d7b, d10) · iskelede ikamet izni bekleyen Rahim (rahim_kask/git/cemo; d7b).
+- 5: Banka memuru Elif lokantada, hesabı soran "avukat" (elif_numara/mudur/karisma; e1c ve e7'de Hülya) · sözcüyü arayan muhabir ya da Ali'nin cümlesi (muhabir_cemo/sonra, ali_kol/cemo; e6b).
+- 6: Metrobüste "Savcı Bey"le konuşan teyze (metro_konus/alci/sus; f5e) · Cemo'nun kardeşi Dilan'ın dershane taksiti (dilan_ode/kavanoz/birak; f5e).
+- 7: Esra gece arar, paralar onun hesabına yatmış (esra_hulya/volkan/yalan; g8) · santrale "Kemal Bey" adına sarı apartmana sipariş (ses_ad/saadet/rahim; g4'te Hülya, rahim: plakanın sonu 47).
+- 8: Nermin Teyze'nin gözcüsü (gozcu_hulya/foto/gec; h1) · cuma zabıta tutanağı, zabıta amiri Erdal Saadet Hanım'ın öğrencisi (zabita_saadet/kayit/imza; h1y, h3, h5).
+- 9: Üçüncü kattaki amca boyacılara bağırır (komsu_yalan/dogru/pide; i1c) · Saadet Hanım 1987 bileziğini çıkarmak istemez (bilezik_tak/cikar/cep; i3d).
