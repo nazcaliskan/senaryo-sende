@@ -56,21 +56,43 @@ export const bolum5 = {
     e2: { set: 'sokak', mood: 'gergin', on: ['sevim'], lines: [
       [N, 'Nişantaşı’nda, avukatın binasının önünde muhabirler toplanmış. Biri seni tanıyınca bütün mikrofonlar sana dönüyor.'],
       [N, '“Cemal Ulubay’ı siz mi öldürdünüz?” “Zarfta ne var?” “Telefon neden sizin cebinizdeydi?” Flaşlar gözlerini alıyor.'],
+      [N, 'Dün emniyetin kapısındakilerden ikisini tanıyorsun. Biri bugün merdivenin en üst basamağına çıkmış, yerini kimseye vermiyor.'],
       [N, 'Kalabalığın arasından Sevim Hanım geçiyor; siyah gözlük, siyah eldiven. Seni görünce bir an duruyor.'],
       [N, 'Bir mikrofon çenene dayanıyor. Bir şey söylersen akşam haberlerinde olacak.']],
       sure: 9, soru: 'Muhabirlere ne diyorsun?',
       ipucu: 'Konuşursan adını kendi ağzınla duyarlar. Susarsan başkalarının ağzından.',
       choices: [
-        { t: 'Hiçbir şey söyleme, başını eğip içeri gir.', to: 'e3', set: 'basina_sustun', varsayilan: true },
-        { t: '“Ben tanığım, şüpheli değil. Gerçeği ben yazacağım.”', to: 'e3', set: 'basina_konustun', if: 'k4_yaz' },
-        { t: '“Ben tanığım, şüpheli değil.” Komiser’e verdiğin sözü unut.', to: 'e3', set: 'basina_konustun', if: 'k4_anlasma', guven: { komiser: -1 } },
-        { t: 'Sevim Hanım’ın kolunu tut, onunla birlikte gir.', to: 'e3', set: 'sevimle_girdin' }] },
+        { t: 'Hiçbir şey söyleme, başını eğip içeri gir.', to: 'e2b', set: 'basina_sustun', varsayilan: true },
+        { t: '“Ben tanığım, şüpheli değil. Gerçeği ben yazacağım.”', to: 'e2b', set: 'basina_konustun', if: 'k4_yaz' },
+        { t: '“Ben tanığım, şüpheli değil.” Komiser’e verdiğin sözü unut.', to: 'e2b', set: 'basina_konustun', if: 'k4_anlasma', guven: { komiser: -1 } },
+        { t: 'Sevim Hanım’ın kolunu tut, onunla birlikte gir.', to: 'e2b', set: 'sevimle_girdin' }] },
+
+    e2b: { set: 'avukat_burosu', mood: 'gergin', on: ['bora'], lines: [
+      [N, 'Mikrofonların önünde iki cümle söylüyorsun. Kapı arkandan kapanırken flaşlar hâlâ patlıyor.', 'basina_konustun'],
+      [N, 'Sevim Hanım koluna giriyor. Muhabirler ikinizi birlikte görünce bir an susuyor. İçeride Sevim merdivenden çıkacağını söyleyip kolunu bırakıyor.', 'sevimle_girdin'],
+      [N, 'Kafesli asansörün kapısı kapanırken Bora son anda içeri dalıyor. Asansör gıcırdayarak kalkıyor, üçüncü katı geçiyor ve iki katın arasında duruyor.'],
+      [N, 'Işık bir kez yanıp sönüyor. Bora iki eliyle kafese yapışıyor; alnında ter var.'],
+      ['bora', 'Ben bu asansörden çocukken de korkardım. Babam beni buraya bırakır, yukarı tek başıma yollardı. “Erkek ol” derdi.'],
+      ['bora', 'Bir şey söyle. Herhangi bir şey. Sesini duyayım.']],
+      soru: 'Asansör iki katın arasında. Ne yapıyorsun?',
+      ipucu: 'Korkmuş bir adam, kimin onu korkuttuğunu değil, kimin yanında kaldığını hatırlar.',
+      choices: [
+        { t: 'Ona dün yediğin en kötü simidi anlat.', to: 'e2c', set: 'v5_asansor_konus' },
+        { t: 'Alarm düğmesine bas, kapıcıya seslen.', to: 'e2c', set: 'v5_asansor_alarm' },
+        { t: '“Babanın mektubunu okuyacağım, Bora. Sakin ol.”', to: 'e2c', set: 'v5_asansor_mektup' }] },
+
+    e2c: { set: 'avukat_burosu', mood: 'gergin', on: ['bora'], lines: [
+      [N, 'Anlatıyorsun: susamı tutmayan, bayat, bir martının bile geri çevirdiği bir simit. Bora önce dinlemiyor, sonra gülmeye başlıyor. Asansör sarsılıp yeniden kalkıyor.', 'v5_asansor_konus'],
+      [N, 'Zil apartmanın dibinde çınlıyor. Kapıcı aşağıdan bağırıp bir kolu çeviriyor; asansör sarsılıp yeniden kalkıyor. Bora kafesi hâlâ bırakmıyor.', 'v5_asansor_alarm'],
+      [N, 'Bora mektup kelimesini duyunca kafesi bırakıp sana bakıyor. Asansör yeniden kalktığında yüzünde korkudan başka bir şey var.', 'v5_asansor_mektup'],
+      ['bora', 'Kimseye söyleme bunu. Asansörü diyorum.']],
+      next: 'e3' },
 
     e3: { set: 'avukat_burosu', mood: 'avukat_burosu', on: ['suat', 'komiser', 'sevim', 'bora'], lines: [
-      [N, 'Mikrofonların önünde iki cümle söylüyorsun. Kapı arkandan kapanırken flaşlar hâlâ patlıyor.', 'basina_konustun'],
-      [N, 'Sevim Hanım koluna giriyor. Muhabirler ikinizi birlikte görünce bir an susuyor. Asansörde Sevim kolunu çekmiyor.', 'sevimle_girdin'],
-      [N, 'Kafesli asansör seni dördüncü kata çıkarıyor. Büro eski ve sessiz; pencerenin önünde sarı bir kanarya, duvarda fırtınada bir vapurun yağlıboyası var.'],
+      [N, 'Dördüncü kattasın. Büro eski ve sessiz; pencerenin önünde sarı bir kanarya, duvarda fırtınada bir vapurun yağlıboyası var.'],
       [N, 'Avukat Suat Demirel altmışlarında, ince gözlüklü, temkinli bir adam. Masasının üstünde kırmızı mumla mühürlenmiş bir zarf duruyor.'],
+      [N, 'Masanın köşesinde bir bardak dolusu kalem var. Hepsinin gövdesinde “Ulubay Yapım”, kapağında “Son Vapur. Hazırlık.” yazıyor.'],
+      [N, 'Karakolda imza attığın kalemin aynısı. Suat Bey bakışını yakalıyor: “Geçen ay bastırdı. Dizinin adını bana bile kalemle söyledi.”'],
       ['suat', 'Cemal Bey’in talimatı açık: zarf yalnızca vapurdaki gazetecinin önünde açılacak. Önce sizin o gazeteci olduğunuzu görmem lazım.'],
       [N, 'Komiser pencerenin önünde kollarını kavuşturmuş. Sevim Hanım deri koltukta dimdik oturuyor, Bora arkasında ayakta.']],
       next: 'g5kanit' },
@@ -145,7 +167,9 @@ export const bolum5 = {
 
     e5: { set: 'sokak', mood: 'gergin', on: ['bora'], lines: [
       [N, 'Merdivende Bora seni bekliyor. Asansörü beklememiş; dört kat aşağı inip yeniden çıkmış gibi nefes nefese.'],
-      ['bora', 'Benim adım yoktu. Değil mi? Baştan sona okudun. Bir kere bile Bora yazmıyor.'],
+      ['bora', 'Asansörde beni oyaladın. Şimdi oyalama. Benim adım yoktu, değil mi?', 'v5_asansor_konus'],
+      ['bora', 'Asansörde mektubu okuyacağını söyledin, okudun. Bir kere bile Bora yazmıyor, değil mi?', 'v5_asansor_mektup'],
+      ['bora', 'Benim adım yoktu. Değil mi? Baştan sona okudun. Bir kere bile Bora yazmıyor.', 'v5_asansor_alarm'],
       ['bora', 'Parasını verdim, ilk bana söyleyecektin. Söyle. Beni bir şeyle suçlamış mı, korumuş mu?', 'k4_bora_al'],
       [N, 'Bora’nın gözleri kıpkırmızı. Babasının mektubunda kendi adını arayan bir adam; bulamamaktan bulmaktan daha çok korkuyor.']],
       ipucu: 'Doğruyu söylersen Bora yıkılır ama sana güvenir. Yalan söylersen bugün rahatlar.',
@@ -188,11 +212,31 @@ export const bolum5 = {
 
     e7: { set: 'vapur_guverte', mood: 'gece', on: ['kemal'], lines: [
       [N, 'Komiser kısa bir süre sana bakıyor. “Ben de öyle düşünüyorum” diyor. Karaköy’de seni indirip gidiyor.', 'v5_komiser_isaret'],
+      [N, 'Komiser kısa bir süre susuyor. “Bilmemek iyidir” diyor. “Bilen erken konuşur.” Karaköy’de seni indirip gidiyor.', 'v5_komiser_bilmem'],
       [N, 'Komiser gülüyor, bu davada ilk kez. “Ölüler sahne yapmaz” diyor. “Ama yaşayanlar ölüleri sahneye koyar.”', 'v5_komiser_sahne'],
       [N, 'Akşamüstü Karaköy’desin. Nilüfer Hanım iskelede, polis mührüyle yatıyor. Kemal Usta iskele babasının dibine bir tabure çekmiş, termosundan çay dolduruyor.'],
-      ['kemal', 'Mühürlü vapurun yanında çay içilmez mi? İçilir. Otur.'],
-      [N, 'Taburenin yanında bir demlik, bir semaver ve bir kutu kuru çay duruyor. Kemal Usta sana bakıp kaşını kaldırıyor.'],
+      [N, 'Kemal Usta’nın önünde bir zabıta memuru dikiliyor, elinde makbuz defteri. “Amca, iskelede izinsiz çay satılmaz. Tabureyi kaldır” diyor.'],
+      ['kemal', 'Satmıyorum ki. Veriyorum. Kırk yıldır bu vapurun çayını ben koyarım.'],
+      [N, 'Memur makbuzun kapağını açıyor. Kemal Usta üç parmaklı eliyle termosu dizine bastırmış, kalkmıyor.']],
+      soru: 'Zabıta Kemal Usta’ya ceza yazmak üzere. Ne yapıyorsun?',
+      ipucu: 'Bir bardak çay kimin yanında durduğunu gösterir. Kemal Usta bunu sayar.',
+      choices: [
+        { t: 'Bir bardak al, memura uzat: “Ben ısmarladım.”', to: 'e7c', set: 'v5_kemal_savun' },
+        { t: 'Basın kartını göster: “Bunu da yazarım ama.”', to: 'e7c', set: 'v5_kemal_kart' },
+        { t: 'Karışma. Kemal Usta halleder.', to: 'e7c', set: 'v5_kemal_birak' }] },
+
+    e7c: { set: 'vapur_guverte', mood: 'gece', on: ['kemal'], lines: [
+      [N, 'Memur bardağa bakıyor, sonra mühürlü vapura. Çayı alıp bir dikişte içiyor ve makbuzu kapatıyor. “Yarın burada görmeyeyim” diyor, yarın da geleceğini bile bile.', 'v5_kemal_savun'],
+      [N, 'Memur kartına bakıp yüzünü buruşturuyor. Makbuzu kapatıp uzaklaşıyor. Kemal Usta arkasından “Gazeteci korkusu” diye homurdanıyor, ama memnun.', 'v5_kemal_kart'],
+      [N, 'Kemal Usta tabureden kalkıp iskele babasının üstüne oturuyor. “Tabure benim değil, bu demir benim” diyor. Memur makbuzu yazıp gidiyor.', 'v5_kemal_birak']],
+      next: 'e7d' },
+
+    e7d: { set: 'vapur_guverte', mood: 'gece', on: ['kemal'], lines: [
+      [N, 'Babanın yanındaki bankın tahtasına biri çakıyla üç çizgi dumanlı bir vapur çizmiş. Çizgilerin içi yıllardır kararmış.'],
+      ['kemal', 'Onu Hayri çizdi. Karısı öldüğü kış. Akşamları burada oturur, vapura bakardı.'],
+      [N, 'Kemal Usta taburenin yanına bir demlik, bir semaver ve bir kutu kuru çay koyuyor. Sana bakıp kaşını kaldırıyor.'],
       ['kemal', 'Bugün sen demle. Ben bakayım. Kural basit, ama herkes bir yerini şaşırır.']],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Fotoğrafını çekeyim.', y: 0, cevap: 'Çek. O da bir hatıra.' }, { t: '(sus)', y: 0 }, { t: 'Siz de çizer misiniz?', y: 1, cevap: 'Ben çay koyarım. Herkesin işi ayrı.' }] }],
       next: 'g5cay' },
 
     g5cay: { set: 'vapur_guverte', mood: 'gece', on: ['kemal'], lines: [
@@ -209,6 +253,7 @@ export const bolum5 = {
       [N, 'Kemal Usta’ya mektubu anlatıyorsun: vakfı, ilk adın onunki olduğunu. Kemal Usta bardağı tabağına bırakıp uzun süre hiçbir şey demiyor.'],
       ['kemal', 'On altı yıl yüzüme bakmadı. Adımı da bilmiyormuş. Bir dosyada okumuş.'],
       ['kemal', 'Neyse. Ölünün arkasından konuşulmaz. Ama çayını da koymam artık.'],
+      ['kemal', 'Zabıtaya bir bardak uzattın ya. Kırk yıldır ilk kez biri benim yerime ısmarladı.', 'v5_kemal_savun'],
       [N, 'Köşkün camında bir siluet kıpırdıyor. Kaptan Hayri mühürlü vapurunun köşkünde, direğin dibinde oturuyor; her akşam bir saat böyle oturduğunu Kemal Usta söylüyor.'],
       [N, 'Makine dairesinin kapağı açılıyor ve Metin başını uzatıyor. Polis motoru mühürlemiş ama sintine pompalarını her gün çalıştırmasına izin vermiş.'],
       ['metin', 'Vapur su alır. Mühür suyu durdurmuyor. Gel, bir çay da ben içeyim.']],

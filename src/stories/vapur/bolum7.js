@@ -106,16 +106,35 @@ export const bolum7 = {
     g3a: { set: 'hastane', mood: 'gece', lines: [
       [N, '“Sağ el” diyor doktor, “küçük ve ince parmaklı. Bir dakikaya yakın tutmuş. Bu kadar uzun tutan biri ya çekmeye çalışmıştır ya da bırakmamaya.”'],
       [N, '“Ama ıslak bir bilek tutulmaz” diye ekliyor. “Kayar.” Tersanede örtünün kenarından gördüğün dört küçük morluk gözünün önüne geliyor.', 'bilege_baktin']],
-      next: 'g4' },
+      next: 'g3d' },
 
     g3b: { set: 'hastane', mood: 'gece', lines: [
       [N, '“Kalbi on bir buçuk gibi sıkıştı” diyor doktor. “Suya on bir otuz beşle otuz sekiz arası düştü. On biri kırkta biri 112’yi aradıysa, düştüğü anı görmüştür.”'],
       [N, 'Biri onun düştüğünü gördü, iki dakika bekledi, sonra aradı ve kaçtı.']],
-      next: 'g4' },
+      next: 'g3d' },
 
     g3c: { set: 'hastane', mood: 'gece', lines: [
       [N, '“Cüzdan, anahtar, kör bir kurşun kalem, bir mendil” diyor doktor. “Bir de sağ cebinde kurumuş bir mandalina vardı. Birkaç günlük.”'],
       [N, '“Sol göğüs cebi suya düşmeden önce açılmış; düğmesi sağlam ama ilik değil. Cep boş.” Perşembe gecesi Fehime Teyze’nin eksik mandalinası Kaptan’ın cebine girmiş. Göğüs cebindeki her ne idiyse, biri onu almış.']],
+      next: 'g3d' },
+
+    g3d: { set: 'hastane', mood: 'gece', on: [], lines: [
+      [N, 'Komiser doktorla odada kalıyor. Koridorda bir görevli elinde şeffaf bir poşetle sana yaklaşıyor; içinde ıslak bir kasket, bir cüzdan ve bir saat var.'],
+      [N, '“Hayri Kaya’nın yakını mısınız? Şuraya bir imza, eşyaları teslim edelim. Kimse gelmedi, poşet iki gündür bende.”'],
+      [N, 'Görevli kalemi uzatıp bekliyor. Poşetin içinde cüzdanın kenarından bir fotoğrafın köşesi görünüyor.']],
+      soru: 'Görevli seni Kaptan’ın yakını sanıyor. Ne yapıyorsun?',
+      ipucu: 'Bir ölünün eşyası kimin elinde kalırsa, onun hikâyesi de orada kalır.',
+      choices: [
+        { t: '“Yakını değilim.” Poşeti geri it.', to: 'g3e', set: 'v7_esya_ret' },
+        { t: 'Düzeltmeden önce cüzdana bir bak.', to: 'g3e', set: 'v7_esya_bak' },
+        { t: 'Kemal Usta’yı ara: “Usta, Kaptan’ın eşyaları burada.”', to: 'g3e', set: 'v7_esya_kemal' }] },
+
+    g3e: { set: 'hastane', mood: 'gece', on: [], lines: [
+      [N, 'Görevli omuz silkip poşeti dolabına geri koyuyor. “Kimsesi yokmuş demek” diyor kendi kendine.', 'v7_esya_ret'],
+      [N, 'Cüzdanın içinde solmuş bir fotoğraf var: Kadıköy iskelesinde, kucağında kocaman bir defterle bekleyen on yedi yaşında bir kız. Arkasında kurşun kalemle: “Rıza’nın kızı. 2003.”', 'v7_esya_bak'],
+      [N, 'Fotoğrafı yerine koyup “Yakını değilim” diyorsun. Görevli sana tuhaf tuhaf bakıp poşeti kapatıyor.', 'v7_esya_bak'],
+      [N, 'Kemal Usta ilk çalışta açıyor. Bir şey sormuyor. “Geliyorum” diyor. “Kasketini kurutmak lazım. Islak kasket çürür.”', 'v7_esya_kemal'],
+      [N, 'Görevli poşeti dizinin üstüne koyup bekliyor. “Usta gelecekmiş” diyorsun. Görevli ilk kez rahatlıyor.', 'v7_esya_kemal']],
       next: 'g4' },
 
     g4: { set: 'sokak', mood: 'gergin', on: ['bora'], lines: [
@@ -184,11 +203,21 @@ export const bolum7 = {
       [N, 'Emniyetin koridorunda Yusuf Reis bir sırada oturuyor; bastonu dizlerinin arasında, kasketi elinde. Seni görünce kalkmaya çalışıyor.'],
       ['yusuf', 'Oğlumu aldılar. Kaptan’ın telefonunu makine dairesinde şarj ederdi, izleri ondan. Ama pazar gecesi dokuzdan on ikiye nerede olduğunu söylemiyor.'],
       ['yusuf', 'Akşam sekizde fırından iki simit aldı. “Birine götüreceğim” dedi ve kızardı. Yirmi dokuz yaşında adam kızardı.'],
-      [N, 'Komiser kapıdan başını uzatıyor. Yüzü yorgun ve bir şeye kızgın.'],
+      [N, 'Yusuf Reis kalkarken bastonu kayıyor. Bir eliyle duvara tutunuyor; yüzü bembeyaz, dudakları mor.']],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Çıkaracağız onu.', y: 1, cevap: 'Allah razı olsun.' }, { t: '(sus)', y: 0 }, { t: 'Bir şey saklıyor.', y: -1, cevap: 'Oğlum bir şey saklıyorsa iyiliğinden saklar.' }] }],
+      soru: 'Yusuf Reis’in başı dönüyor. Ne yapıyorsun?',
+      ipucu: 'Yaşlı bir tayfa yardım istemez. Kimin uzattığını ise hiç unutmaz.',
+      choices: [
+        { t: 'Onu sıraya oturt, çay ocağından şekerli su getir.', to: 'g6b', set: 'v7_yusuf_su' },
+        { t: 'Komiser’in kapısını yumrukla: “Doktor lazım!”', to: 'g6b', set: 'v7_yusuf_doktor' }] },
+
+    g6b: { set: 'resmi_daire', mood: 'gergin', on: ['komiser', 'yusuf'], lines: [
+      [N, 'Suyu bir dikişte içiyor. Rengi yavaş yavaş geri geliyor. “Şeker koydun mu buna?” diyor. “Ben şeker atmam.” Yine de bardağı bırakmıyor.', 'v7_yusuf_su'],
+      [N, 'Komiser kapıyı açıp bir bakışta anlıyor. Kendi sandalyesini koridora çıkarıp Yusuf Reis’i oturtuyor, bir memuru revire koşturuyor.', 'v7_yusuf_doktor'],
+      [N, 'Komiser kapıdan başını uzatıyor. Yüzü yorgun ve bir şeye kızgın.', 'v7_yusuf_su'],
       ['komiser', 'Makinistiniz konuşmuyor. Ya beni kızdırmak istiyor ya da birini koruyor. Hangisi olduğunu bilen var mı burada?'],
       [N, 'Koridorun ucunda yaşlı bir adam öksürüyor; kapıcı üniforması, elinde bir flaş bellek. Sizin apartmanın kapıcısı Nurettin Efendi.'],
       [N, '“Kendim geldim” diyor. “Oğlanın kapıda kamerası var. Pazar gecesi on bir on’dan on ikiyi on yediye kadar biri basamakta oturmuş. Zile basmamış.”']],
-      tepki: [{ satir: 1, secenekler: [{ t: 'Çıkaracağız onu.', y: 1, cevap: 'Allah razı olsun.' }, { t: '(sus)', y: 0 }, { t: 'Bir şey saklıyor.', y: -1, cevap: 'Oğlum bir şey saklıyorsa iyiliğinden saklar.' }] }],
       next: 'g7kanit' },
 
     g7kanit: { set: 'resmi_daire', mood: 'gergin', on: ['komiser'], lines: [
@@ -210,7 +239,9 @@ export const bolum7 = {
       ['metin', 'Bazı şeyler haber olmasın istedim, baba.'],
       ['metin', 'Pazar gecesi kapında oturdum. Basamağa bir şey çizdim. Zile basmadım; seni uyandırmak istemedim, ya da kapıyı açıp beni görmeni.', 'k6_opus'],
       ['metin', 'Pazar gecesi kapında oturdum. Kızgındın, biliyordum. Sana bir simit getirdim, o kadar. Zile basamadım.', 'k6_sor'],
-      [N, 'Yusuf Reis bastonuyla oğlunun dizine hafifçe vuruyor. “Bir dahaki sefere basarsın zile” diyor.']],
+      [N, 'Yusuf Reis bastonuyla oğlunun dizine hafifçe vuruyor. “Bir dahaki sefere basarsın zile” diyor.'],
+      ['yusuf', 'Gazeteci bana şekerli su içirdi. Yetmiş yıldır kimse içiremedi.', 'v7_yusuf_su'],
+      ['yusuf', 'Komiser bana kendi sandalyesini verdi. Bunu da bil.', 'v7_yusuf_doktor']],
       ipucu: 'Metin seni korumak için sustu. Ona ne dediğin, aranızdaki sessizliği büyütür ya da küçültür.',
       choices: [
         { t: 'Sargılı elini tut. “Bir dahaki sefere bas.”', to: 'g7b', set: 'v7_metin_el', guven: { metin: +1 } },
@@ -233,9 +264,13 @@ export const bolum7 = {
       [N, 'Gece on. Moda sahilinde, çakılların üstünde yürüyorsun. Biri yanına geliyor; düz tabanlı ayakkabılar çakıllarda hiç ses çıkarmıyor.'],
       ['nazli', 'Komiser bugün beni çağırdı. Mesajımı göstermişsin. Karaköy’de değilmişim, kameralar öyle diyor.', 'k7_goster'],
       ['nazli', 'Mesajımı aldın mı? Cevap yazmadın. Karaköy’de bekledim, biliyorsun.', 'k7_sakla'],
+      ['nazli', 'Bana git demiştin. Gittim. Keşke gitme deseydin.', 'k6_git'],
+      ['nazli', 'Gitme demiştin. Yine de gittim. Hep yaptığım gibi.', 'k6_gitme'],
+      ['nazli', 'Sorumu cevapsız bıraktın. Ben de kendime sordum; cevap veremedim.', 'k6_cevapsiz'],
       [N, 'Nazlı paltosunun altına siyah, ince bir kazak giymiş. Elleri ceplerinde.'],
       ['nazli', 'Seni gördüm. Bankta oturuyordun. Tahtasında üç çizgi dumanlı bir vapur çiziliydi.'],
-      [N, 'O bankı ve o çizimi o gece sen gördün. Ama saçağın altında kimse yoktu. Bunu ona kim anlatmış olabilir?']],
+      [N, 'O çizim Kaptan’ın bankında, yıllardır orada; Nazlı onu çok önceden biliyor olabilir. Ama seni o bankta görmek için saçağın altında olması gerekirdi. Saçağın altında kimse yoktu.'],
+      [N, 'Kaptan’ın cüzdanındaki fotoğraf aklına geliyor: iskelede defteriyle bekleyen on yedi yaşında bir kız. Şimdi karşında, elleri ceplerinde.', 'v7_esya_bak']],
       ipucu: 'Nazlı bir ayrıntıyla sana yaklaşıyor. Yüzüne söylersen kapanır; susarsan bir şey daha söyleyebilir.',
       choices: [
         { t: '“Saçağın altında kimse yoktu, Nazlı. Kamera da gördü.”', to: 'g8a', set: 'nazli_yalan_yuz', guven: { nazli: -1 } },
@@ -245,12 +280,28 @@ export const bolum7 = {
       [N, 'Nazlı duruyor. Çakılların arasından bir taş alıp denize atıyor; taş sekmeden batıyor.'],
       ['nazli', 'Haklısın. Orada değildim. Hasköy’deydim. Korktum, yalan yazdım. Bu gece Komiser’e kendim söyleyeceğim. Her şeyi.'],
       [N, 'Sesinde ne öfke ne korku var. Yalnızca bir kararın düzlüğü.']],
-      next: 'g9' },
+      next: 'g8c' },
 
     g8b: { set: 'sokak', mood: 'gece', on: ['nazli'], lines: [
       [N, 'Sahilin sonuna kadar yan yana yürüyorsunuz. Nazlı bir bankın önünde durup paltosunun iç cebinden dört kez katlanmış bir kâğıt çıkarıyor, açmadan geri koyuyor.'],
       ['nazli', 'Kaptan bana bir kâğıt uzattı. Almadım. Sonra çok şey oldu.'],
       ['nazli', 'Bu gece Komiser’e gideceğim. Kendim, avukatsız. Bunu önce bir okura söylemek istedim.']],
+      next: 'g8c' },
+
+    g8c: { set: 'apartman', mood: 'gece', on: [], lines: [
+      [N, 'Eve döndüğünde tavandan panonun tam üstüne su damlıyor. Üst kattaki Ayten Hanım çamaşır makinesini yine gece çalıştırmış.'],
+      [N, 'Damlalar Kaptan Hayri’nin fotoğrafında birikiyor; yanındaki saatlerin mürekkebi yavaş yavaş akmaya başlamış.']],
+      soru: 'Tavan panonun üstüne akıyor. Ne yapıyorsun?',
+      ipucu: 'Panoda dört günün var. Neyi kurtardığın, neyi yeniden yazacağını belirler.',
+      choices: [
+        { t: 'Panoyu duvardan indir, mutfağa taşı.', to: 'g8d', set: 'v7_pano_kurtar' },
+        { t: 'Yukarı çık, Ayten Hanım’ın kapısını çal.', to: 'g8d', set: 'v7_ust_kat' },
+        { t: 'Altına bir tencere koy. Telefonu bekle.', to: 'g8d', set: 'v7_tencere' }] },
+
+    g8d: { set: 'apartman', mood: 'gece', on: [], lines: [
+      [N, 'Panoyu mutfak masasına yatırıyorsun. Fotoğraflar kurtuluyor; yalnızca bir raptiye lavaboya düşüp kayboluyor.', 'v7_pano_kurtar'],
+      [N, 'Ayten Hanım kapıyı bigudileriyle açıyor, özür dileyip makineyi kapatıyor ve eline bir tabak börek tutuşturuyor. Aşağı indiğinde panonun köşesi sırılsıklam.', 'v7_ust_kat'],
+      [N, 'Tencereye düşen damlaların sesi odayı dolduruyor. Tık. Tık. Panonun köşesi ıslanmaya devam ediyor.', 'v7_tencere']],
       next: 'g9' },
 
     g9: { set: 'apartman', mood: 'gece', on: ['komiser'], lines: [
@@ -288,7 +339,8 @@ export const bolum7 = {
 
     g10a: { set: 'apartman', mood: 'gece', lines: [
       [N, 'Yazıyı yarım saatte bitiriyorsun. Tarık Abi tek kelimesine dokunmadan yayımlıyor; bir saat içinde sitenin bütün yılını geçiyor.'],
-      [N, 'Telefon susmuyor. Biri seni tebrik ediyor, biri teşekkür ediyor. Kemal Usta’dan tek bir mesaj geliyor: “Kaptan kimseyi öldürmedi.” Sonra telefonunu kapatıyor.']],
+      [N, 'Telefon susmuyor. Biri seni tebrik ediyor, biri teşekkür ediyor. Kemal Usta’dan tek bir mesaj geliyor: “Kaptan kimseyi öldürmedi.” Sonra telefonunu kapatıyor.'],
+      [N, 'Bir mesaj daha geliyor Kemal Usta’dan: “Eşyalarını bugün beni çağırdın diye ben aldım. Keşke çağırmasaydın.”', 'v7_esya_kemal']],
       next: 'g11' },
 
     g10b: { set: 'apartman', mood: 'gece', lines: [
@@ -298,11 +350,14 @@ export const bolum7 = {
 
     g10c: { set: 'apartman', mood: 'gece', lines: [
       [N, 'Tarık Abi uzun süre bir şey demiyor. “Pişman olacaksın” diyor sonunda, “ya da ben olacağım.” Telefonu kapatıyor.'],
-      [N, 'Bütün sitelerin manşeti aynı. Seninki boş. Boşluğun da bir sesi var.']],
+      [N, 'Bütün sitelerin manşeti aynı. Seninki boş. Boşluğun da bir sesi var.'],
+      [N, 'Kemal Usta’dan bir fotoğraf geliyor: kalorifer peteğinin üstünde kuruyan bir kasket. Altında tek kelime: “Sağ ol.”', 'v7_esya_kemal']],
       next: 'g11' },
 
     g11: { set: 'apartman', mood: 'gece', son: true, lines: [
       [N, 'Panonun önünde oturuyorsun. Kaptan Hayri’nin fotoğrafının yanına kırmızı kalemle bir saat yazıyorsun: 23.38. Köşkte, telsizin başında.'],
+      [N, 'Islak köşedeki saatler dağılmış. Hepsini yeniden, bastırarak yazıyorsun; Ayten Hanım’ın böreği soğuyor.', 'v7_ust_kat'],
+      [N, 'Islak köşedeki saatler dağılmış. Hepsini yeniden, bastırarak yazıyorsun. Tencere hâlâ tıkırdıyor.', 'v7_tencere'],
       [N, 'Kapının önünde, basamağın tebeşirle çizilmiş kenarında, dünden kalma bir simit duruyor. Kimse almamış.'],
       [N, 'Hayri’nin cenazesi çarşamba; Karaköy’den vapurla Kadıköy’e götürülecek. Komiser son bir şey söylemişti: “Kaptan’ın yırtık sayfası bulunamadı.”'],
       [N, 'Perşembe gecesi on biri otuzda Kaptan neredeydi? Ve o yırtık sayfa şimdi kimin cebinde?']],

@@ -40,6 +40,17 @@ export const bolum9 = {
       [N, 'Kapı aralık. Sevim Hanım eşikte duruyor, içeri bir adım bile atmamış.', '!sevim_oda_evet'],
       [N, 'Komiser Feride koridorun başında, elinde eldivenler. “Ben arkanızdayım” diyor. “Dokunmadan önce söyleyin.”', 'sevim_oda_komiser'],
       ['sevim', 'Otuz iki yıl bu kapının önünden geçtim. Bir kere bile kolunu tutmadım. Şimdi içinde ne varsa, sen bak. Ben buradan bakarım.'],
+      [N, 'Kapının önündeki halıda tek bir toz yok. Pirinç kolu elinin altında soğuk ve parlak.'],
+      ['sevim', 'Gülsüm Hanım her sabah siler burayı. Yirmi yıldır. Cemal ona her ay ayrı bir zarf verirdi; “kapının önü parası” derdi.']],
+      soru: 'Kapının önündesin. Ne yapıyorsun?',
+      ipucu: 'Yirmi yıl her gün silinen bir eşik, içeride neyin beklediğini sezdirir.',
+      choices: [
+        { t: '“Gülsüm Hanım içeri hiç girmedi mi?”', to: 'i1c', set: 'v9_gulsum_sor' },
+        { t: 'Kolu çevir, kapıyı ardına kadar aç.', to: 'i1c', set: 'v9_kapi_ac' }] },
+
+    i1c: { set: 'yali', mood: 'gece', on: ['sevim'], lines: [
+      ['sevim', 'Bir kere girmiş. On yıl önce, toz almak için. Cemal o hafta onu işten çıkardı, ertesi hafta geri aldı. Ondan sonra kimse girmedi.', 'v9_gulsum_sor'],
+      [N, 'Ceviz kapı ağır. Menteşeler uzun, ince bir sesle gıcırdıyor; bahçede bir köpek havlamaya başlıyor.', 'v9_kapi_ac'],
       [N, 'İçeride toz, eski kâğıt ve tütün kokusu var. Duvarlarda ödüller, köşede deri bir koltuk; pencerenin perdesi hiç açılmamış gibi kalın ve ağır.']],
       next: 'g9ara' },
 
@@ -144,15 +155,33 @@ export const bolum9 = {
     i4a: { set: 'yali', mood: 'gece', on: ['bora', 'sevim'], lines: [
       [N, 'Bora odaya girip kalın perdeyi iki eliyle açıyor. Yirmi yıllık toz ışığa dökülüyor; dışarıda Boğaz’ın ışıkları titriyor.'],
       [N, 'Annesinin omzuna yaslanıyor. Sevim Hanım oğlunun saçını okşuyor, belki otuz yıldır ilk kez.']],
-      next: 'i5' },
+      next: 'i4x' },
 
     i4b: { set: 'yali', mood: 'gece', on: ['bora', 'sevim'], lines: [
       ['bora', 'Anlatırım. Herkesin önünde. Kapıyı çaldım, kimse açmadı. Pervazda bir peçete vardı.'],
       ['sevim', 'Babasına benzemiyor. İyi ki.']],
-      next: 'i5' },
+      next: 'i4x' },
 
     i4c: { set: 'yali', mood: 'gece', on: ['bora'], lines: [
       [N, 'Bora annesinin koluna giriyor. Merdivenden inerken bir kere dönüp babasının kapısına bakıyor ve kapıyı kapatıyor.']],
+      next: 'i4x' },
+
+    i4x: { set: 'iskele', mood: 'safak', on: ['yusuf'], lines: [
+      [N, 'Çarşamba, öğleye çeyrek var. Karaköy iskelesinin turnikelerinde siyahlar giymiş bir kalabalık birikmiş.'],
+      [N, 'Yusuf Reis turnikenin önünde duruyor. Elindeki kartın rengi solmuş; turnike her okuttuğunda kırmızı yanıp ötüyor.'],
+      ['yusuf', 'Bu kartla eskiden bedava geçerdim. Tayfaydım. Şimdi makine beni tanımıyor.'],
+      [N, 'Arkadaki kalabalık söylenmeye başlıyor. Gişedeki görevli kulübesinden kalkıp bu tarafa bakıyor.']],
+      soru: 'Yusuf Reis turnikede kaldı. Ne yapıyorsun?',
+      ipucu: 'Yaşlı bir tayfa yirmi iki yıl sonra ilk kez vapura binecek. Nasıl geçtiği, onun için önemli.',
+      choices: [
+        { t: 'Kendi kartını bas: “Reis, benden.”', to: 'i4y', set: 'v9_kart_bas' },
+        { t: 'Görevliye seslen: “Bu adam o vapurun eski tayfası.”', to: 'i4y', set: 'v9_kart_gorevli' },
+        { t: 'Yandaki geniş kapıyı aç, Reis’i oradan geçir.', to: 'i4y', set: 'v9_kart_kapi' }] },
+
+    i4y: { set: 'iskele', mood: 'safak', on: ['yusuf'], lines: [
+      [N, 'Turnike yeşil yanıyor. Yusuf Reis geçerken eski kartını cebine koyuyor, atmıyor. “Borcum olsun” diyor. “Tayfa borcunu unutmaz.”', 'v9_kart_bas'],
+      [N, 'Görevli Yusuf Reis’e bakıyor, sonra kasketine. Hiçbir şey demeden kendi kartını basıyor. “Benim babam da tayfaydı” diyor.', 'v9_kart_gorevli'],
+      [N, 'Kapı gıcırdayarak açılıyor. Görevli bağıracak gibi oluyor, sonra arkadan gelen tabutu görüp susuyor. Yusuf Reis bastonuyla kapıyı tabut geçene kadar tutuyor.', 'v9_kart_kapi']],
       next: 'i5' },
 
     i5: { set: 'vapur', mood: 'safak', on: ['kemal', 'yusuf', 'metin', 'nazli'], lines: [
@@ -161,6 +190,7 @@ export const bolum9 = {
       [N, 'Metin siyah bir gömlek, ödünç bir ceket giymiş. Sevim Hanım ile Bora kol kola. Komiser kapının yanında, kasketi elinde.'],
       [N, 'Nazlı en önde, kucağında bir demet beyaz karanfil. Yanında Ece oturuyor; topuksuz, yeni ayakkabılarla.', 'ece_aradin8'],
       [N, 'Nazlı en önde, kucağında bir demet beyaz karanfil. Kimse yanına oturmamış.', '!ece_aradin8'],
+      ['yusuf', 'Bir kart parası borcum var sana. Hayri’ye de bir tavla borcum vardı.', 'v9_kart_bas'],
       ['yusuf', 'Hayri’yle bu vapurda tavla oynamadık hiç. Rıza’yla oynardık. Hayri seyrederdi. Hep seyrederdi.']],
       ipucu: 'Cenazede kimin yanında durduğun, kimin sana bir şey söyleyeceğini belirler.',
       choices: [
@@ -171,16 +201,37 @@ export const bolum9 = {
     i5a: { set: 'vapur', mood: 'safak', on: ['nazli'], lines: [
       [N, 'Nazlı yanına oturduğunu görünce karanfillerin birini sana veriyor. Bir şey söylemiyor; ellerini dizine koyuyor ve tabuta bakıyor.'],
       ['nazli', 'Babamın cenazesinde de bu kadar sessizdi. Kemal Usta yoktu o zaman. Çay da yoktu.']],
-      next: 'i5k' },
+      next: 'i5m' },
 
     i5b: { set: 'vapur', mood: 'safak', on: ['metin'], lines: [
       ['metin', 'On iki yaşımdaydım. Kaptan beni köşke çıkardı, ilk düdüğü bana çaldırdı. Sonra iskelede bir simit aldı. Babamın kovulduğu yıldı.'],
       [N, 'Metin’in sargılı eli ceketinin cebinde. Diğer elini sana uzatıyor, avucu sıcak.', 'k6_opus']],
-      next: 'i5k' },
+      next: 'i5m' },
 
     i5c: { set: 'vapur', mood: 'safak', on: ['yusuf'], lines: [
       [N, 'Yusuf Reis koluna girdiğini hissedince bastonunu diğer eline alıyor.'],
       ['yusuf', 'Rıza’nın kızı burada. Ön sırada. Yirmi iki yıldır bir cümle borcum var ona.']],
+      next: 'i5m' },
+
+    i5m: { set: 'vapur', mood: 'safak', on: ['sevim', 'bora'], lines: [
+      [N, 'Salonun camının dışında, iskele babasının üstünde rakip sitenin yeleğini giymiş bir muhabir telefonunu kaldırmış, tabutu çekiyor.'],
+      [N, 'Sevim Hanım onu görünce yüzünü eldiveniyle kapatıyor. Bora yumruklarını sıkıp ayağa kalkmak üzere.'],
+      [N, 'Cebindeki telefonda Tarık Abi’nin dünkü mesajı duruyor: “Yazmasan da ol.”']],
+      soru: 'Cenazeyi camdan çekiyorlar. Ne yapıyorsun?',
+      ipucu: 'Bir cenazede kimin tarafında durduğun, gazeteci mi yoksa yolcu mu olduğunu gösterir.',
+      choices: [
+        { t: 'Cama geç, sırtınla kadrajı kapat.', to: 'i5n', set: 'v9_kamera_kapat' },
+        { t: 'Kendi telefonunu çıkar, sen de bir kare al.', to: 'i5n', set: 'v9_kamera_sen' },
+        { t: 'Bora’yı oturt, dışarı çıkıp muhabirle konuş.', to: 'i5n', set: 'v9_kamera_konus' }] },
+
+    i5n: { set: 'vapur', mood: 'safak', on: ['sevim', 'bora', 'fehime'], lines: [
+      [N, 'Camın önünde duruyorsun. Muhabir bir süre bekleyip telefonunu indiriyor. Sevim Hanım eldivenini yüzünden çekip sana bakıyor.', 'v9_kamera_kapat'],
+      [N, 'Kareyi alıyorsun: tabut, kurumuş kasket, kenarda boş bir çay bardağı. Kemal Usta seni görüyor ve başını çeviriyor.', 'v9_kamera_sen'],
+      [N, 'Dışarıda muhabirin kulağına bir şey söylüyorsun. Adam telefonunu cebine koyup iskeleye atlıyor. Bora ne dediğini soruyor; söylemiyorsun.', 'v9_kamera_konus'],
+      ['bora', 'Babam olsa kameraya gülümserdi. Ben gülümseyemiyorum.'],
+      [N, 'Fehime Teyze arka sırada, filesi kucağında, Komiser’in yanına oturmuş. Dün ifadesini vermiş.', 'k8_fehime_tanik'],
+      ['fehime', 'Bu sefer gözüm açıktı dedim. Kaptan duysun istedim.', 'k8_fehime_tanik'],
+      [N, 'Fehime Teyze arka sırada, filesi kucağında. Kimseyle konuşmuyor; tabutun yanından geçerken kasketin dibine bir mandalina bırakıyor.', 'k8_fehime_birak']],
       next: 'i5k' },
 
     i5k: { set: 'vapur', mood: 'safak', on: ['kemal', 'sevim', 'bora'], lines: [
@@ -279,12 +330,27 @@ export const bolum9 = {
       ['komiser', 'Size bir kere soracağım. Bana her şeyi söylediniz mi?']],
       ipucu: 'Komiser son bir kez soruyor. Cevabın, yarın gece salonda kimin söz hakkı olacağını belirleyebilir.',
       choices: [
-        { t: '“Hayır. Nazlı’nın pazar gecesi mesajını size geç gösterdim. Özür dilerim.”', to: 'i9', set: 'v9_komiser_itiraf', if: 'k7_sakla', guven: { komiser: +1 } },
-        { t: '“Söyledim. Söyleyeceğim her şeyi.”', to: 'i9', set: 'v9_komiser_evet' },
-        { t: '“Yarın gece söyleyeceğim.”', to: 'i9', set: 'v9_komiser_yarin' }] },
+        { t: '“Hayır. Nazlı’nın pazar gecesi mesajını size geç gösterdim. Özür dilerim.”', to: 'i8x', set: 'v9_komiser_itiraf', if: 'k7_sakla', guven: { komiser: +1 } },
+        { t: '“Söyledim. Söyleyeceğim her şeyi.”', to: 'i8x', set: 'v9_komiser_evet' },
+        { t: '“Yarın gece söyleyeceğim.”', to: 'i8x', set: 'v9_komiser_yarin' }] },
+
+    i8x: { set: 'iskele', mood: 'gece', on: ['metin'], lines: [
+      [N, 'Akşam iskele boşalınca Metin yanına geliyor. Ceketini çıkarmış, siyah gömleğinin kollarını sıvamış.'],
+      [N, 'Sağ elindeki sargı kıpkırmızı. Tabutu taşırken dikişlerden biri açılmış; farkında bile değil.'],
+      ['metin', 'Ne? Bir şey yok. Kan durur.']],
+      soru: 'Metin’in eli kanıyor. Ne yapıyorsun?',
+      ipucu: 'Makinistler yaralarını saklar. Kimin sardığını ise unutmazlar.',
+      choices: [
+        { t: 'Eczaneden sargı al, elini kendin sar.', to: 'i8y', set: 'v9_sargi_sen' },
+        { t: '“Hastaneye gidiyoruz. Şimdi.”', to: 'i8y', set: 'v9_sargi_hastane' }] },
+
+    i8y: { set: 'iskele', mood: 'gece', on: ['metin'], lines: [
+      [N, 'Bir bankta oturup elini dizine alıyorsun. Metin eski sargıyı açarken yüzünü buruşturmuyor, ama gözünü de senden ayırmıyor.', 'v9_sargi_sen'],
+      [N, 'Acilde bir doktor iki dikiş atıyor. Metin “Babama söyleme” diyor. Yusuf Reis kapıda bekliyor; zaten biliyor.', 'v9_sargi_hastane'],
+      [N, 'İskeleye döndüğünüzde hava kararmış. Kadıköy’ün ışıkları suda titriyor.']],
+      next: 'i9' },
 
     i9: { set: 'iskele', mood: 'gece', on: ['metin'], lines: [
-      [N, 'Akşam iskele boşalınca Metin yanına geliyor. Ceketini çıkarmış, siyah gömleğinin kollarını sıvamış.'],
       ['metin', 'Komiser yarın gece motoru on biri otuz sekizde durdurmamı istedi. Geçen perşembe gibi. Sonra şirket bana yeni bir vapur verecek; ekranlı, düğmeli. Nilüfer Hanım sökülecek.'],
       ['metin', 'Yarından sonra ne olacak bilmiyorum. Ama her sabah altıda Kadıköy’deki çay bahçesinde olacağım. Bir yer lazım insana.'],
       [N, 'Rıhtımın ucunda tek ayaklı bir martı iniyor. Fikret. Dört gün sonra geri dönmüş.']],
@@ -299,6 +365,7 @@ export const bolum9 = {
       ['metin', 'Bir şeker de olur. Ben de alıştım artık.', 'metine_soz'],
       [N, 'Metin başını sallıyor. “Bitsin” diyor. “Ben beklerim. Makinistler bekler.”', 'once_bitsin'],
       [N, 'Fikret simidi kapıp korkuluğun üstüne konuyor ve tek ayağının üstünde ikinize bakıyor. Metin gülüyor: “Kayınpederin onayladı.”', 'v9_fikret'],
+      [N, 'Gece Metin’den bir mesaj geliyor: “Sargıyı çıkarmıyorum. Haberin olsun.”', 'v9_sargi_sen'],
       [N, 'Gece evde, Nazlı’nın son bölümünü okuyorsun. Romanın son cümlesi: “Kızı köşkün kapısını açtı ve babasının elini dümenden aldı; vapur bekledi;”'],
       [N, 'Altına kurşun kalemle yazılmış: “Bu romanın son cümlesini yirmi iki yıldır değiştirmek istiyorum. Yarın gece, son seferde, değiştireceğim. Okuyucu orada olsun.”'],
       [N, 'Telefon titriyor. Ekranda “N”: “Yarın. Yirmi üçü on beş. Kalasın başında bekleyeceğim; bu sefer gerçekten. Son vapur kimseyi beklemez; ben bekleyeceğim.”']],

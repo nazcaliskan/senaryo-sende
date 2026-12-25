@@ -400,3 +400,30 @@ Kanonu değiştirmez; yeni delil verilmez. Mini oyun sonuçları kısa bir ara d
   g6kanit Kemal Usta zarfı vermeden önce: Kaptan’ın dünkü araması ya da Cemal’in mektubu doğru, basın kartı yanlış, iki şekerli çay komik ->
   g6_zarf_emanet / _tereddut (f5z) -> f5k. f6 bölündü -> g6ara iskelede direğin dibinde bugünkü izmarit, gişede “Hasköy. Bakım. Son.”, taburenin altında
   Hasköy Tersanesi kibriti -> g6_iz_haskoy / _yok (f6a) -> f6b. f5w (Nazlı) ve f6a (Metin) telefon satırları anlatıcıya alındı.
+
+## Genişletme turu (2026-12, 4-9. bölümler)
+Yeni sahnelerin hepsi kendi bölümünde karşılık bulan küçük bayraklar koyar; güven değiştirmez ve sonraki bölümlerde koşul
+olarak okunmaz (bayraklar yol testi örneklemesi yüzünden). Kanona eklenen ayrıntılar:
+- 4: d3c adli kontrol defteri, karakolda “Ulubay Yapım” kalemi, kapağında “Son Vapur. Hazırlık.” (v4_kalem / v4_kalem_birak;
+  panoya iğnelenir, kapıyı açarsan Nazlı görür). d3d-e Fehime Teyze gözlüğünü unutmuş; ifadesinde “uyuyordum, hiçbir şey
+  görmedim” yazıyor, o “gözüm kapalıydı” demiş (v4_fehime_duzelt / okudun / karisma; mandalina sana ya da çay makinesine).
+  d4b emniyet kapısında muhabirler (v4_basina_konustun / v4_basina_sustun / v4_simit_bagir: Metin “şüphelinin gizemli
+  simitçisi” olarak gazeteye, Tarık Abi ve Komiser anar).
+- 5: e2b-c Suat Bey’in kafesli asansörü Bora’yla iki katın arasında kalır; Bora çocukken de korkarmış (v5_asansor_*).
+  Suat Bey’in masasında aynı Ulubay Yapım kalemlerinden bir bardak. e7-e7c zabıta Kemal Usta’nın taburesine ceza yazmak ister
+  (v5_kemal_savun / kart / birak). Karaköy’deki bankın üç çizgi dumanlı vapurunu Hayri karısı öldüğü kış çizmiş.
+- 6: f4c-d Kuzguncuk’ta Saliha Teyze’nin sepeti (“iki ekmek, bir gazete”; v6_sepet_*; akşam Metin’in mesajları). Yusuf Reis
+  k5_nazliya_soyle ise teşekkür eder. f6c Haliç köprüsünde kaza: köprüyü koşarak geçersin ya da taksi sahilden dolanır.
+- 7: g3d-e Adli Tıp’ta görevli seni Hayri’nin yakını sanar; cüzdanda “Rıza’nın kızı. 2003.” yazan fotoğraf (v7_esya_bak) ya da
+  Kemal Usta eşyaları alır, kasketi kaloriferde kurutur (v7_esya_kemal). g6 Yusuf Reis’in emniyette başı döner (v7_yusuf_su /
+  v7_yusuf_doktor: Komiser kendi sandalyesini verir). g8 Nazlı k6 cevabını anar; bank çizimi artık Kaptan’ın bankı olarak
+  okunur (Nazlı onu önceden bilebilir, ama seni saçağın altından görmüş olamaz). g8c üst kattaki Ayten Hanım’ın makinesi
+  panoyu ıslatır (v7_pano_kurtar / v7_ust_kat / v7_tencere).
+- 8: h3d-e son sefer afişi (v8_afis_as / v8_afis_foto). h4f-g Lale’nin boş cildinin içinde kurumuş beyaz karanfil: Rıza’nın
+  cenazesinde Hayri’nin getirdiği, Nazlı 2004’te kitabın içine koymuş (v8_kuru_karanfil: h6’da Nazlı’ya uzatılabilir,
+  v8_karanfil_verdin). h5 Fehime Teyze’nin kızı seni kovar (v8_kiz_aldin / dur / bekle). h7-h7r kalem izini istersen kendin
+  açarsın (v8_iz_sen / v8_iz_foto).
+- 9: i1-i1c Cemal’in kapısının önünü Gülsüm Hanım yirmi yıldır siler (“kapının önü parası”). i4x-y Karaköy turnikesinde Yusuf
+  Reis’in eski kartı geçmez (v9_kart_*). i5m-n rakip sitenin muhabiri tabutu camdan çeker (v9_kamera_*); Fehime Teyze
+  k8_fehime_tanik ise Komiser’in yanında (“Bu sefer gözüm açıktı dedim”), değilse kasketin dibine mandalina bırakır.
+  i8x-y Metin’in avucunun dikişi açılır (v9_sargi_sen / v9_sargi_hastane).
