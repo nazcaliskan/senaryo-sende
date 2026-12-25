@@ -60,7 +60,17 @@ export const bolum2 = {
       ['tahsin', 'Semih, okul? Saat sekiz.'],
       ['semih', 'Amca bugün tarih yazılıyor. Okulda tarih okunuyor, burada yazılıyor.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Çek bakalım.', y: 1, cevap: 'Gülümse amca, gülümse!' }, { t: 'Semih, okul!', y: 0, cevap: 'Abi sen de kırardın.' }] }],
-      next: 'b1' },
+      next: 'b0x' },
+
+    b0x: { set: 'sokak', on: ['semih', 'tahsin'], lines: [
+      [N, 'Otobüs Üsküdar’a girerken Semih’in telefonu titriyor. Ekranda “Annem” yazıyor. Semih telefonu sana uzatıyor.'],
+      ['semih', 'Abi sen aç. Sen büyüksün, sana kızmaz.'],
+      [N, 'Hoparlörden bir kadın sesi taşıyor: “Semih! Okuldan aradılar, neredesin sen?” Baban camdan dışarı bakıyor, gülmemek için bıyığını tutuyor.']],
+      ipucu: 'Semih’in annesi bu kampanyanın en sessiz seçmeni olabilir. Ona bugün ne söylediğin akşam belli olur.',
+      choices: [
+        { t: '“Yengeciğim, Semih bizimle. Kurula gidiyoruz, öğlen okulda olur.”', to: 'b1', set: 'semih_dogru' },
+        { t: '“Semih kim? Yanlış numara.”', to: 'b1', set: 'semih_yalan' },
+        { t: 'Telefonu Semih’e geri ver: “Kendi annene kendin anlat.”', to: 'b1', set: 'semih_kendin', guven: { baba: +1 } }] },
 
     b1: { set: 'resmi_daire', on: ['aysen', 'tahsin'], lines: [
       [N, 'Üsküdar İlçe Seçim Kurulu’nda numaratörden kırk yedi numarayı alıyorsunuz. Ekranda on iki yazıyor.'],
@@ -236,7 +246,9 @@ export const bolum2 = {
     b2g: { set: 'kuzguncuk', on: ['nuran', 'tahsin'], lines: [
       [N, 'Balkonda annen dört vesikalığı masaya iskambil gibi diziyor. Sonra kendi cüzdanından 1987’nin fotoğrafını çıkarıyor.'],
       ['nuran', 'Bunu ben de saklamışım. Sen kenarını kestin Tahsin, ben kesmedim. Bak, yanında ben varım.'],
-      [N, 'Baban fotoğrafa uzun süre bakıyor. Sonra annenin elini, kimse görmesin diye masanın altından tutuyor.']],
+      [N, 'Baban fotoğrafa uzun süre bakıyor. Sonra annenin elini, kimse görmesin diye masanın altından tutuyor.'],
+      [N, 'Annen vesikalıkları toplarken mutfağa bakıyor. “Çocuklara yüz gözleme mi dedin?” diyor. “O kadar un evde yok. Hamdi’ye haber ver.”', 'afis_cocuk'],
+      [N, 'Kapının altına kareli defterden koparılmış bir kâğıt sıkıştırılmış: “Ödev bitti. Teklif hâlâ geçerli. Afiş Ekibi.”', 'afis_cocuk_ret']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Anne…', y: 1, cevap: 'Ne var? Ben de gençtim.' }, { t: '(sessizce izle)', y: 0 }] }],
       next: 'g2deniz' },
 
@@ -337,6 +349,9 @@ export const bolum2 = {
       ['semih', 'Abi kapı varmış, gördüm. Pencere daha sinematik.'],
       ['nuran', 'Gönüllü sütunu boşmuş. Doldurun beni. Ben ve gözlemem.'],
       ['semih', 'Ben de varım. Video, afiş, rap. Bir de nakarat yazdım: “Kapını bilen adam.”'],
+      ['semih', 'Annem öğlen beni okula kendisi götürdü. Ama akşam “Tahsin amcaya selam söyle” dedi. Bu bir onaydır abi.', 'semih_dogru'],
+      ['semih', 'Annem numarayı geri aradı abi, sesini tanıdı. Bir ay cezalıyım. Ama pencere ceza sayılmaz.', 'semih_yalan'],
+      [N, 'Semih’in koluna annesinin el yazısıyla bir not iğnelenmiş: “Ödev bitmeden afiş yok.” Semih notu gösterip omuz silkiyor.', 'semih_kendin'],
       [N, 'Semih tablonun altına bir satır ekliyor: geçen seçim. Cevdet kırk iki oy farkla kazanmış.'],
       ['semih', 'Kırk iki oy abi. Bir apartman kadar. Nereden bulduysa.', 'liste_foto']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Haha, Semih!', y: 1, ifade: 'kahkaha', cevap: 'Bak, beğendin.' }, { t: 'Düşeceksin!', y: 0 }] }],

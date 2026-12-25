@@ -90,8 +90,19 @@ export const bolum9 = {
       tepki: [{ satir: 2, secenekler: [{ t: 'Kalacak anne.', y: 1, cevap: 'İnşallah.' }, { t: '(domatesi kokla)', y: 0 }] }],
       ipucu: 'Cevdet’in kutlamasına garson olarak girmek. Annen ne der?',
       choices: [
-        { t: 'Anneni motora bindir, sen Beylerbeyi’ne git.', to: 'i1d', set: 'gazino_git', guven: { oy: +1 } },
-        { t: 'Annene söyle: “Gazinoya gidiyorum. Garson olarak.”', to: 'i1d', set: 'gazino_soyle', guven: { anne: +1 } }] },
+        { t: 'Anneni motora bindir, sen Beylerbeyi’ne git.', to: 'i0w', set: 'gazino_git', guven: { oy: +1 } },
+        { t: 'Annene söyle: “Gazinoya gidiyorum. Garson olarak.”', to: 'i0w', set: 'gazino_soyle', guven: { anne: +1 } }] },
+
+    i0w: { set: 'sokak', lines: [
+      [N, 'Beylerbeyi otobüsündeyken telefonun çalıyor. Bir kurye: “Levent’ten adınıza bir koli var. Masanızdaki eşyalar. Kuzguncuk’ta kimse kapıyı açmıyor.”', 'k8_is_birak'],
+      [N, 'Beylerbeyi otobüsündeyken telefonun çalıyor. Kaan: “Pazartesi sabah yeni müşteri, dokuzda. Yarınki sonuçla uğraşma, erken yat.”', 'k8_is_git'],
+      [N, 'Otobüs Kuzguncuk’tan geçiyor. Pencereden bakkalın camı, babanın afişi ve yokuşun başı bir an görünüp kayboluyor.']],
+      ipucu: 'Levent seni bir kez daha arıyor. Bu sefer cevabın küçük, ama yarın akşam hatırlayacaksın.',
+      choices: [
+        { t: '“Fırının yanına bırakın. Hamdi abi alır.”', to: 'i1d', set: 'koli_hamdi', if: 'k8_is_birak' },
+        { t: '“Geri götürün. İçinde benden bir şey kalmadı.”', to: 'i1d', set: 'koli_iade', if: 'k8_is_birak' },
+        { t: '“Dokuzda oradayım Kaan.”', to: 'i1d', set: 'kaan_tamam', if: 'k8_is_git' },
+        { t: '“Pazartesi öğlen geleyim Kaan. Sabah sayım var.”', to: 'i1d', set: 'kaan_oglen', if: 'k8_is_git' }] },
 
     i1d: { set: 'gazino', lines: [
       [N, 'Annen gözlerini kısıyor. “Önlüğü düzgün bağla” diyor. “Garson önlüğü yamuk bağlanmaz.”', 'gazino_soyle'],
@@ -113,13 +124,26 @@ export const bolum9 = {
           { yer: 'zemin', ad: 'Zemin', bos: true, t: 'Zeminde bir peçete. Üstünde bir telefon numarası ve bir kalp. Başka bir hikâye.' }],
         sonucMetni: { tamam: 'Kartların fotoğrafını çekip tepsiyi masaya bırakıyorsun. Murat, Cevdet ve İmar Müdürü aynı masada.', eksik: 'Şef garson tepsiyi elinden alıp seni mutfağa geri yolluyor.' } },
       choices: [
-        { t: 'Masa planını buldun.', to: 'i1', sonuc: 'tamam', adim: 's9_yasak.gazino', set: 'g9_masa_plani', guven: { oy: +1 } },
-        { t: 'Masa planını bulamadın.', to: 'i1', set: 'g9_masa_yok' }] },
+        { t: 'Masa planını buldun.', to: 'i0p', sonuc: 'tamam', adim: 's9_yasak.gazino', set: 'g9_masa_plani', guven: { oy: +1 } },
+        { t: 'Masa planını bulamadın.', to: 'i0p', set: 'g9_masa_yok' }] },
+
+    i0p: { set: 'gazino', lines: [
+      [N, 'Mutfakta pastacı seni kolundan çekiyor. Önünde üç katlı bir pasta var, üstünde kremayla yazılmış: “Hizmet Sürekdir.”'],
+      [N, '“Bir harf eksik” diyor. “Benim elim titriyor, sabahtan beri ayaktayım. Sen genç bir garsonsun, düzelt şunu.”'],
+      [N, 'Krema torbasını eline tutuşturuyor. Salonun kapısı açılmak üzere.']],
+      ipucu: 'Bir pastanın üstündeki yazı yarın kimsenin aklında kalmaz. Ama bu akşam birinin gözüne çarpabilir.',
+      choices: [
+        { t: 'Eksik harfi ekle: “Hizmet Süreklidir.”', to: 'i1', set: 'pasta_duzelt' },
+        { t: 'Torbayı geri ver: “Böyle daha doğru usta.”', to: 'i1', set: 'pasta_birak' },
+        { t: 'Altına küçük harflerle ekle: “Sandık yarın.”', to: 'i1', set: 'pasta_sandik' }] },
 
     i1: { set: 'gazino', on: ['cevdet', 'murat'], lines: [
       [N, 'Kapı açılıyor; Murat Bey ve Cevdet giriyor. Murat Bey güneş gözlüğünü başına itmiş, Cevdet’in koluna girmiş.'],
       ['murat', 'Yarın bu saatte kaşe hazır, değil mi Cevdet Bey? Pazartesi iş makineleri.'],
       ['cevdet', 'Yarın sandık var Murat Bey. Sandıktan önce kutlama olmaz, uğursuzluktur.'],
+      [N, 'Pasta sahnenin önünde duruyor; yazısı düzgün. Cevdet yazıya bakıp başını hafifçe sallıyor, sanki birinin doğru yazdığını fark etmiş gibi.', 'pasta_duzelt'],
+      [N, 'Cevdet pastanın önünden geçerken duruyor. “Sürekdir” diye okuyor, yüksek sesle. Murat Bey duymuyor; Cevdet ilk kez gülüyor.', 'pasta_birak'],
+      [N, 'Murat Bey pastanın altındaki “Sandık yarın” yazısını görünce gülümsemesi donuyor. Cevdet yazıya uzun uzun bakıyor ve hiçbir şey söylemiyor.', 'pasta_sandik'],
       ['murat', 'Uğur bizde. Hayaletler bizde, kaşe bizde. Postacı yatakta.', 'k6_itiraz_basin'],
       ['murat', 'Hayaletler gitti, olsun. Kaşe bizde. Postacı yatakta.', 'k6_itiraz_resmi'],
       [N, 'Bir garson Cevdet’in kulağına bir şey fısıldıyor. Cevdet salona göz gezdiriyor, tepsi tutan elinde duruyor.']],
@@ -245,6 +269,25 @@ export const bolum9 = {
       [N, 'Zabıta minibüsü yokuştan geçiyor. Memurların gömlekleri de mavi; ikisi de balkonlara bakıp gülüyor.'],
       [N, 'Hayriye Teyze penceresinden iple bir sepet sarkıtıyor. İçinde bir termos çay ve bir tabak börek var; üstünde bir not: “Oğuz’a. Nöbet yemeği.”']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Haha, teyze!', y: 1, ifade: 'kahkaha', cevap: 'Ne gülüyorsun? Çamaşır bu.' }, { t: '(gülümse)', y: 0 }] }],
+      next: 'i2z' },
+
+    i2z: { set: 'kuzguncuk', on: ['hayriye'], lines: [
+      [N, 'Zabıta minibüsü Hayriye Teyze’nin kapısının önünde duruyor. İnen tombul memuru tanıyorsun: iskeledeki gözleme tezgâhını kaldırmaya gelen.'],
+      [N, 'Memur balkonlara bakıp kâğıdını çıkarıyor, sonra geri koyuyor. “O gün kuyrukta kimse el kaldırmamıştı” diyor sana. “Ben de bugün kaldırmayayım diyorum.”', 'k3_zabita_dir'],
+      [N, 'Memur balkonlara bakıp kâğıdını çıkarıyor. “O gün tezgâhı kaldırdınız, gözlemeler kapı kapı gitti” diyor. “Bizim eve de geldi. Annem hâlâ anlatıyor.”', 'k3_zabita_kapi'],
+      [N, '“Ama şikâyet var” diyor. “Biri aramış, mavi çamaşır propaganda sayılır mı diye. Ben de size soruyorum.”']],
+      ipucu: 'Yasak başladı. Bir zabıtaya vereceğin cevap bütün yokuşun balkonlarını ilgilendiriyor.',
+      choices: [
+        { t: '“Çamaşır çamaşırdır memur bey. Sizin gömleğiniz de mavi.”', to: 'i2y', set: 'mavi_gomlek' },
+        { t: '“Kuruyunca toplarız memur bey. Gece nem olur.”', to: 'i2y', set: 'mavi_topla' },
+        { t: 'Hayriye Teyze’nin penceresine bak. Cevabı o versin.', to: 'i2y', set: 'mavi_hayriye' }] },
+
+    i2y: { set: 'kuzguncuk', on: ['hayriye'], lines: [
+      [N, 'Memur kendi gömleğine bakıyor, sonra gülüyor. “Bu devletin rengi” diyor ve minibüse binip gidiyor.', 'mavi_gomlek'],
+      [N, 'Memur başını sallıyor. “Nem olur, doğru” diyor. Minibüs uzaklaşırken balkonlarda kimse çamaşır toplamıyor.', 'mavi_topla'],
+      ['hayriye', 'Benim çamaşırım kırk yıldır mavi! Kırk yıldır propaganda mı yapıyorum ben?', 'mavi_hayriye'],
+      [N, 'Memur pencereye selam verip minibüse biniyor. Hayriye Teyze perdeyi kapatmadan önce sana göz kırpıyor.', 'mavi_hayriye'],
+      [N, 'Minibüsün arkasından Hayriye Teyze’nin ipi yeniden sallanıyor.']],
       next: 'i2k' },
 
     i2k: { set: 'kuzguncuk', mood: 'gece', on: ['hayriye'], lines: [
@@ -313,6 +356,10 @@ export const bolum9 = {
       [N, 'Gece yarısı mahalle grubuna Hayriye Teyze bir fotoğraf atıyor: sokağın sonundaki brandalı kepçe.'],
       [N, 'Örtünün üstüne biri çamaşır mandalıyla mavi bir kâğıt tutturmuş. Kâğıtta tek bir kelime yazıyor: “Salı?”'],
       [N, 'Altına Hayriye Teyze yazmış: “Pazartesi değil, salı. Kepçe de bizim çamaşır gibi bekleyecek.”'],
+      [N, 'Fırının önünden aldığın koli kapının yanında duruyor; üstüne un bulaşmış. En üstte Levent’teki masandan bir kupa: “Dünyanın En İyi Proje Yöneticisi.” Baban kupaya bakıp gülüyor.', 'koli_hamdi'],
+      [N, 'Kaan’dan bir mesaj var: “Koli geri geldi. Kupanı da mı istemiyorsun?” Cevap vermiyorsun.', 'koli_iade'],
+      [N, 'Telefonunda iki alarm kurulu: biri yarın sabah altıda, sandık için; biri pazartesi yedide, Levent için.', 'kaan_tamam'],
+      [N, 'Kaan’ın son mesajı ekranda duruyor: “Öğlen olsun. Ama son kez.” Telefonu ters çevirip masaya bırakıyorsun.', 'kaan_oglen'],
       [N, 'Baban yatmadan önce mutfakta kimliğini bir daha yokluyor. Cüzdan, defter, kalem, mektup. Hepsi yerinde.'],
       ['tahsin', 'Postacı sandığa gider gibi gitmez. Teslimata gider gibi gider. Yarın sabah altıda kapıdayız.']],
       gelecek: 'Final: sandık. Kuzguncuk İlkokulu’nda üç sandık, bir sayım, kırk bir hayaletin boş sandalyeleri ve bir incir ağacının kaderi.' }

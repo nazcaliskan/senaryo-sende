@@ -77,6 +77,24 @@ export const bolum3 = {
       ['semih', 'Bunlar mahallenin bütün duvarlarını biliyor abi. Hangisi yağmur alır, hangisine güneş vurur.'],
       ['tahsin', 'Ben de bilirim. Ama ben artık tırmanamıyorum.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Tırmanırsın baba.', y: 1, cevap: 'Tırmanırım da inemem.' }, { t: '(gül)', y: 0 }] }],
+      next: 'c0x' },
+
+    c0x: { set: 'kafe', on: ['semih', 'tahsin'], lines: [
+      [N, 'Tam o sırada ipteki bir afiş kayıp sobanın borusuna değiyor. Kâğıt kıvrılıyor; babanın bıyığından ince bir duman yükseliyor.'],
+      [N, 'Rıza Abi “Dedim ben!” diye bağırıyor. Okey masasındakiler ayağa kalkıyor, kimse ne yapacağını bilmiyor.'],
+      ['semih', 'Abi dur, söndürmeden bir saniye çekeyim. Bu içerik.']],
+      ipucu: 'Bir afiş yanıyor. Ne yaparsan yap, yarın birileri bunu anlatacak.',
+      choices: [
+        { t: 'Masadaki çay bardağını afişin üstüne boşalt.', to: 'c0y', set: 'afis_cay' },
+        { t: 'Afişi maşayla kapıp kapıdan yağmura at.', to: 'c0y', set: 'afis_sokak' },
+        { t: '“Çek Semih. Ama çabuk.”', to: 'c0y', set: 'afis_cek' }] },
+
+    c0y: { set: 'kafe', on: ['semih', 'tahsin'], lines: [
+      [N, 'Çay afişin üstünde cızırdıyor. Duman kesiliyor; babanın yüzünde kahverengi bir leke kalıyor. Rıza Abi bardağın parasını deftere sana yazıyor.', 'afis_cay'],
+      [N, 'Afiş yağmura düşüp sönüyor. Kapının önünden geçen Bülbül ıslak afişin tam üstüne oturuyor ve kalkmıyor.', 'afis_sokak'],
+      [N, 'Semih on saniye çekiyor, sonra afişi kendi montuyla boğuyor. Montunun sırtında bıyık şeklinde bir yanık kalıyor.', 'afis_cek'],
+      ['tahsin', 'Bıyık gene düz değildi zaten.'],
+      [N, 'Okey taşları yeniden şıkırdamaya başlıyor. Rıza Abi ipi sobadan bir metre uzağa çekiyor.']],
       next: 'c1' },
 
     c1: { set: 'kuzguncuk', mood: 'gece', on: ['tahsin', 'nuran', 'semih'], lines: [
@@ -219,7 +237,17 @@ export const bolum3 = {
       ['tahsin', 'Aferin. Postacı mektubu yırtana yırtarak cevap vermez. Yenisini getirir.', 'k3_intikam_yok'],
       [N, 'Bakkalın camına gidip Cevdet’in yüzünü çaprazlama kesiyorsun. Kâğıt yere düşerken yukarıdaki pencerede bir ışık yanıp sönüyor.', 'k3_intikam_var'],
       [N, 'Baban yerden yırtık parçayı alıyor, katlayıp cebine koyuyor. Sana bir şey demiyor. Demiyor olması daha kötü.', 'k3_intikam_var']],
-      next: 'c3h' },
+      next: 'c3x' },
+
+    c3x: { set: 'kuzguncuk', mood: 'gece', lines: [
+      [N, 'Yokuşun dibindeki merdivenin altında biri oturuyor. Kapüşonu inmiş, dizi kanıyor: Selçuk. Kaçarken düşen oymuş.'],
+      [N, 'Elindeki telefonda “Dayı” yazan cevapsız bir arama var. Seni görünce kalkmaya çalışıyor, kalkamıyor.'],
+      [N, '“Ben kesmedim” diyor. “Ben sadece kovayı tuttum. Dayım kampanya böyle olur dedi.”']],
+      ipucu: 'Selçuk bu gece kimin tarafında olduğunu bilmiyor. Senin ne yaptığını ise hatırlayacak.',
+      choices: [
+        { t: 'Dizine mendilini bağla: “Kalk, seni kapına kadar götüreyim.”', to: 'c3h', set: 'selcuk_yara' },
+        { t: 'Fotoğrafını çek: “Bunu dayına sen mi anlatırsın, ben mi?”', to: 'c3h', set: 'selcuk_foto' },
+        { t: 'Görmemiş gibi yap, yürü.', to: 'c3h', set: 'selcuk_gec' }] },
 
     c3h: { set: 'kuzguncuk', mood: 'safak', on: ['hayriye'], lines: [
       [N, 'Eve dönerken Hayriye Teyze’nin penceresi açılıyor. Sabahlığının üstüne bir hırka almış, kucağında Bülbül var.'],
@@ -252,7 +280,10 @@ export const bolum3 = {
       ['hayriye', 'Gece kapüşonlular vardı, gördüm. Biri Selçuk’tu. Yürüyüşünden tanırım, babası da öyle yürürdü.'],
       ['cevdet', 'Komşular, yeğenim bütün gece evdeydi. Ben de evdeydim. Böyle şeyleri kınıyorum.'],
       ['cevdet', 'Benim camımdaki afişi de yırtan var bu arada. Kimin yaptığını biliyoruz.', 'k3_intikam_var'],
-      [N, 'Kahveci Rıza yazıyor: “Cevdet abi, bıçağın sapında senin dükkânın etiketi varmış.” Grup üç saniye susuyor.']],
+      [N, 'Kahveci Rıza yazıyor: “Cevdet abi, bıçağın sapında senin dükkânın etiketi varmış.” Grup üç saniye susuyor.'],
+      [N, 'Cevdet’in “evdeydi” mesajını okurken Selçuk’un dizine bağladığın mendil aklına geliyor. O mendil şimdi bakkalın üstündeki odada.', 'selcuk_yara'],
+      [N, 'Telefonunda Selçuk’un merdiven altındaki fotoğrafı duruyor. Parmağın gruba göndermek için bir an ekranda kalıyor; göndermiyorsun.', 'selcuk_foto'],
+      [N, 'Selçuk’u merdivenin altında bırakmıştın. Cevdet “evdeydi” derken sen nerede olduğunu biliyorsun.', 'selcuk_gec']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Teyze haklı.', y: 1, cevap: 'Ben hep haklıyım.' }, { t: 'Emin misiniz?', y: 0, cevap: 'Altmış yıldır bu mahalleyi izliyorum.' }] }],
       next: 'g3anne' },
 
@@ -328,7 +359,10 @@ export const bolum3 = {
       [N, '“Seksen iki afiş ayakta. On sekizi yamuk. Üçünü köpek yedi. Bir tanesini Hamdi abi fırının içine aldı, ekmeklerin başına astı.”'],
       ['semih', 'Profesyonel rapor abi. Ben bunları işe alırım.'],
       ['tahsin', 'Köpek hangi afişi yedi? Bıyıklı olanı mı?'],
-      [N, 'Kısa boylu çocuk raporu katlayıp elini uzatıyor. Annen avucuna sıcak bir gözleme bırakıyor; anlaşma tamam.']],
+      [N, 'Kısa boylu çocuk raporu katlayıp elini uzatıyor. Annen avucuna sıcak bir gözleme bırakıyor; anlaşma tamam.'],
+      [N, 'Raporun en altında bir satır daha var: “Kahvehanedeki çaylı afiş kurudu. Kahverengi, ama ayakta.”', 'afis_cay'],
+      [N, 'Raporun en altında bir satır daha var: “Bir afişin üstünde Hayriye Teyze’nin kedisi uyuyor. Onu saymadık.”', 'afis_sokak'],
+      [N, 'Semih’in “yanan bıyık” videosu sabaha on bin izlenmiş. Çocuk raporun altına eklemiş: “En çok izlenen afiş yanan afiş.”', 'afis_cek']],
       tepki: [{ satir: 3, secenekler: [{ t: 'Hepsi bıyıklı baba.', y: 1, ifade: 'kahkaha', cevap: 'O zaman köpeğin zevki var.' }, { t: '(gül)', y: 0 }] }],
       next: 'c4h' },
 

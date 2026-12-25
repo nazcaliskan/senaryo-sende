@@ -84,3 +84,16 @@ yoksa kaybet. Düşmediyse kırk bir oy Cevdet'e gider: oy>=5 kazan, oy>=3 berab
 1 g1ara (ara), g1grup (sohbet) · 2 g2sira (sira), g2deniz (sohbet) · 3 g3ara (ara), g3sohbet (sohbet) · 4 g4sira (sira), g4sohbet (sohbet) ·
 5 g5kanit (kanit), g5ara (ara) · 6 g6sira (sira), g6kanit (kanit) · 7 g7sohbet (sohbet), g7ara (ara) · 8 g8sira (sira), g8sohbet (sohbet) ·
 9 g9ara (ara), g9kanit (kanit) · 10 g10kanit (kanit), g10sira (sira). Süreli kararlar: a2, b2d, c4c, d1, e3, f4, g1d, h3, i2, j0.
+
+## Genişletme turu 2 (2026-12, 1-9. bölüm)
+Yalnızca küçük, kendi bölümünde okunan bayraklar; oy, sehir ve cevdet ölçerlerine dokunulmadı, 8-9. bölüm eklerinde güven değişimi yok.
+Sonların route'u değişmedi. Not: tepki çipli düğümlerde çip satırından önce koşullu satır olmaz (test denetler); yeni koşullu satırlar çipten sonraya ya da ayrı düğüme kondu.
+- 1: a4x kapüşonlu genç (Selçuk, adı henüz yok) bakkalın yanındaki dar kapıya girer (kapusonlu_sor/numara/ekmek; a5 ve a6b'de anılır).
+- 2: b0x Semih'in annesi otobüste arar (semih_dogru/yalan/kendin; b4'te Semih) · b2g'de afiş ekibinin gözlemesi.
+- 3: c0x kahvehanede sobaya değen afiş, yanan bıyık (afis_cay/sokak/cek; c4e raporu) · c3x merdiven altında dizi kanayan Selçuk (selcuk_yara/foto/gec; c3d grup mesajları).
+- 4: d1v Semih'in şarjı yüzde dört (sarj_benim/deniz/cevdet; d3w karanlık) · d4z Hayriye Teyze tavlayı sorar (hayriye_itiraf/kacamak/rovans; d5).
+- 5: e0n Necati amcanın sesli mesajı mahalle grubuna düşer (necati_sil/birak/ogret; e0b, e3b) · e2w gece Selçuk merdivende, "dayım bostana gitti" (selcuk_kim/soz/otur; e3b).
+- 6: f1x Karacaahmet bekçisi, Cevdet'in cumaları (bekci_haber/su/gec; f4) · f3z Rıza Abi Semih'i derse oturtur (semih_ders/baba/kurtar; f4f).
+- 7: g0x vapurda gazetenin arkasında Ayşen Hanım (aysen_selam/gorme/cay; g2y) · g3x Bülbül'ün kamerası vapurda kutuyu çekmiş (vapur_kamera_al/sil/birak; g4b).
+- 8: h2x Beylerbeyli amcanın sandığa gidecek kimsesi yok (amca_soz/cocuklar/takil; h2w, h5b) · h3w kapıda ikizler (ikiz_ninni/tepsi/don; h3v, h5b).
+- 9: i0w Levent'ten koli ya da Kaan'ın pazartesi daveti (koli_hamdi/iade, kaan_tamam/oglen; i3b) · i0p gazino pastası "Hizmet Sürekdir" (pasta_duzelt/birak/sandik; i1) · i2z mavi çamaşırlar ve iskeledeki zabıta, 3. bölümün k3_zabita kararını hatırlar (mavi_gomlek/topla/hayriye; i2y).

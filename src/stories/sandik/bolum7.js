@@ -55,7 +55,18 @@ export const bolum7 = {
     g0p: { set: 'vapur', on: ['nuran'], lines: [
       [N, 'Paşa rampadan ağır ağır çıkıp güvertenin ortasına yatıyor. Kimse ona yer göstermiyor; yer kendiliğinden açılıyor.', 'pasa_bin'],
       [N, 'Paşa rampanın başında oturup vapurun gidişini izliyor. Rüştü Bey yanına çömelip “Sen de aday ol” diyor.', 'pasa_yok']],
-      next: 'g0c' },
+      next: 'g0x' },
+
+    g0x: { set: 'vapur', on: ['aysen'], lines: [
+      [N, 'Alt salonun en arka sırasında biri yüzünü bir gazetenin arkasına saklamış. Gazetenin üstünden tanıdık bir gözlük görünüyor: Ayşen Hanım.'],
+      [N, 'Seni görünce gazeteyi biraz daha kaldırıyor. Kucağında termos, ayağında yürüyüş ayakkabısı; Bebek’te inecekmiş.'],
+      ['aysen', 'Ben burada değilim. Seçim kurulu başkanı mitinge gelmez. Ben Bebek’e teyzeme gidiyorum.'],
+      [N, 'Semih telefonunu çoktan kaldırmış, salonu çekiyor.']],
+      ipucu: 'Ayşen Hanım tarafsız kalmak zorunda. Onu ne kadar görünür kılacağın sana bağlı.',
+      choices: [
+        { t: 'Yüksek sesle selam ver: “Ayşen Hanım! Hoş geldiniz!”', to: 'g0c', set: 'aysen_selam' },
+        { t: 'Semih’in kamerasının önüne geç, onu kadrajdan çıkar.', to: 'g0c', set: 'aysen_gorme' },
+        { t: 'Büfeden bir çay al, sessizce önüne bırak.', to: 'g0c', set: 'aysen_cay', guven: { anne: +1 } }] },
 
     g0c: { set: 'vapur', on: ['nuran'], lines: [
       [N, 'Alt salonda annen üç tepsi gözlemeyle büfenin önünden geçiyor. Büfeci beyaz önlüklü, bıyıklı bir adam; tostlarıyla, simitleriyle, keklerinin başında bekliyor.'],
@@ -269,6 +280,9 @@ export const bolum7 = {
     g2y: { set: 'kuzguncuk', on: ['tahsin', 'nuran'], lines: [
       [N, 'Akşamüstü baban balkonda, sesi kısılmış. Annen elinde bir bardak ballı sütle başında bekliyor; baban fısıldayarak itiraz ediyor.'],
       ['nuran', 'İç Tahsin. Megafonla bağıran adamın boğazı yarılır. Kepçeyle bağırsaydın bir şey olmazdı.'],
+      [N, 'Annenin telefonuna Ayşen Hanım’dan bir mesaj gelmiş: “Vapurda beni bütün salona tanıttınız. Pazar günü gözlemeyi uzaktan yiyeceğim.”', 'aysen_selam'],
+      [N, 'Annen gülüyor. “Ayşen Hanım vapurdaymış” diyor. “Büfeciye ‘Kimse görmesin beni’ demiş, büfeci de herkese söylemiş.”', 'aysen_gorme'],
+      [N, 'Annenin telefonunda Ayşen Hanım’dan tek satır var: “Çay için teşekkürler. Tarafsız bir çaydı.”', 'aysen_cay'],
       [N, 'Baban sütü yudumlayıp sana bakıyor. Kısık sesle soruyor.'],
       ['nuran', 'Bir de bütün gözlemeler bitti. Büfeci benim tarifimi aldı, adam artık rakibim.'],
       ['tahsin', 'Alt salonda kiminle konuştun? Semih lacivert bir takım gördüğünü söyledi.'],
@@ -317,7 +331,18 @@ export const bolum7 = {
       [N, 'Deniz ayakkabılarını giyiyor ve kalkarken eğilip yanağına hafifçe dokunuyor. “Seçimden sonra” diyor. “Not aldım.”', 'deniz_flort'],
       [N, 'Deniz gülümsüyor. “Şimdilik” kelimesini bir kez tekrar ediyor, kendine. Sonra megafonunu alıp iskelenin öbür ucuna yürüyor.', 'deniz_is'],
       [N, 'Çekiç sesi devam ediyor. Bostana yürüyorsun.']],
-      next: 'g3c' },
+      next: 'g3x' },
+
+    g3x: { set: 'kuzguncuk', mood: 'gece', on: ['hayriye'], lines: [
+      [N, 'Yokuşun başında Hayriye Teyze’nin penceresi açık. Elinde torununun tableti, ekranı sana çeviriyor.'],
+      ['hayriye', 'Torunum Ankara’dan aradı. Bülbül’ün kamerası vapurda da çekmiş. Alt salon. Bir lacivert adam, bir kutu.'],
+      ['hayriye', 'Kutuyu kime verdiğini göremedim, gözlüğüm yoktu. Torunum “anneanne bu önemli” dedi. Ne yapayım?'],
+      [N, 'Tabletin ekranında yamuk bir kare donmuş: yeşil bir kurdele, turuncu bir kravatın ucu.']],
+      ipucu: 'Bir kedinin gözü bazen bir kameradan daha çok şey görür. Ama gördüğünü herkes görmeli mi?',
+      choices: [
+        { t: '“Bana atın teyze. Ben saklarım.”', to: 'g3c', set: 'vapur_kamera_al' },
+        { t: '“Torununuz silsin teyze. Kimsenin işine yaramaz.”', to: 'g3c', set: 'vapur_kamera_sil' },
+        { t: '“Sizde dursun teyze. Bülbül’ün hatırası.”', to: 'g3c', set: 'vapur_kamera_birak' }] },
 
     g3c: { set: 'sokak', mood: 'gece', on: ['cevdet'], lines: [
       [N, 'Bostana yürürken bakkalın önünden geçiyorsun. Kepenk kapalı ama önünde bir tabure var; taburede Cevdet tek başına oturmuş, sigara içiyor.'],
@@ -355,6 +380,9 @@ export const bolum7 = {
     g4b: { set: 'bahce', mood: 'gece', on: ['oguz'], son: true, lines: [
       ['oguz', 'Domates. Sonra bir masa daha. Sonra… bilmiyorum. Sen söyle, sen ekersin.', 'oguz_ekim'],
       [N, 'Tabelaya bakıyorsunuz. Ay ışığı harflerin oyuklarına doluyor; “Halkındır” yazısı karanlıkta en çok o seçiliyor.', 'oguz_sessiz'],
+      [N, 'Telefonuna Bülbül’ün videosu düşüyor: alt salon, yeşil kurdeleli kutu, Murat Bey’in eli. Görüntü yamuk ama yüz net.', 'vapur_kamera_al'],
+      [N, 'Hayriye Teyze’den bir mesaj geliyor: “Torunum sildi. Neden sildirdin bilmiyorum, sormadım.”', 'vapur_kamera_sil'],
+      [N, 'Hayriye Teyze’nin penceresinde tabletin mavi ışığı hâlâ yanıyor. Bir kedinin çektiği vapur yolculuğu orada duruyor.', 'vapur_kamera_birak'],
       [N, 'Tam o sırada telefonun çalıyor. Annen arıyor; gece yarısı, sesi titriyor.'],
       [N, '“Baban” diyor annen. “Ambulans çağırdım. Neredesin?”']],
       gelecek: 'Tansiyon: bir ambulansın ışıkları ahşap evlerin üstünde dönüyor, kampanyanın son haftasında bir hastane sandalyesi boş kalıyor.' }

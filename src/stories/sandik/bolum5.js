@@ -57,9 +57,23 @@ export const bolum5 = {
       ['hayriye', 'Kocam İsmail. Bana o incirin altında evlenme teklif etti. Kırk iki yıl önce, ağustosta. İncirin biri dalından düştü, kafama.'],
       ['hayriye', 'Ben “evet” dedim. İncir için mi dedim, onun için mi, bilmiyorum hâlâ.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Çok tatlı.', y: 1, cevap: 'Tatlı değildi, sertti incir.' }, { t: '(gülümse)', y: 0 }] }],
-      next: 'e0b' },
+      next: 'e0n' },
+
+    e0n: { set: 'iskele', lines: [
+      [N, 'İskelede Necati amca seni kolundan yakalıyor. Kırık ekranlı telefonunu iki eliyle tutuyor, yüzü kıpkırmızı.'],
+      [N, '“Kızıma sesli mesaj atacaktım” diyor. “Bastım, konuştum. Mahalle grubuna gitmiş.”'],
+      [N, 'Mesajı açıyorsun. Necati amcanın sesi: “Kızım, Cevdet’in ekmeği yine bayat. Babana söyle, oyumu Tahsin’e vereceğim, kimse duymasın.”'],
+      [N, 'Altında şimdiden on iki gülen yüz var. Vapurun kalkmasına üç dakika.']],
+      ipucu: 'Necati amcanın sırrı artık bütün mahallenin. Ne kadarını geri alabileceğin sana bağlı.',
+      choices: [
+        { t: 'Mesajı herkesten sil. Hızlı ol.', to: 'e0b', set: 'necati_sil' },
+        { t: 'Bırak kalsın: “Amca, bundan iyi kampanya olmaz.”', to: 'e0b', set: 'necati_birak' },
+        { t: 'Kızına doğru göndermeyi öğret, bir de özür mesajı kaydet.', to: 'e0b', set: 'necati_ogret', guven: { baba: +1 } }] },
 
     e0b: { set: 'vapur', lines: [
+      [N, 'Mesaj siliniyor ama yedi kişi çoktan dinlemiş. Necati amca “Yedi kişi bir şey değil” diyor, vapurun kapısına kadar arkandan el sallıyor.', 'necati_sil'],
+      [N, 'Necati amca bir süre telefonuna bakıyor, sonra gülmeye başlıyor. “Kimse duymasın dedim ama” diyor. “Duysunlar.”', 'necati_birak'],
+      [N, 'Necati amca kızına ilk kez doğru kişiye sesli mesaj atıyor. Vapur kalkarken iskeleden bağırıyor: “Görüldü! Görüldü yazıyor!”', 'necati_ogret'],
       [N, 'Kartvizitteki adres Ataşehir. Kuzguncuk’tan Kadıköy’e vapur, oradan otobüs. Güvertede bir simitçi dolaşıyor, martılar vapurun peşinde.'],
       [N, 'Telefonuna iş e-postaları düşüyor. Kaan iki haftalık iznini “anlayışla” karşıladığını yazmış, altına da üç toplantı daveti eklemiş.'],
       [N, 'Son e-posta beş dakika önce gelmiş: “Pazartesi müşteri sunumu var. Sensiz olmaz. Dönüşünü netleştirelim mi?”']],
@@ -329,8 +343,18 @@ export const bolum5 = {
       [N, '“Papaz efendi de dün sordu” diyor. “Tel örgünün kimin imzasıyla çekildiğini. İkimiz de bilmiyoruz. Sen biliyor musun?”']],
       ipucu: 'Gece yarısı bir imama ne kadarını söylersin?',
       choices: [
-        { t: '“Biliyorum hocam. Ama henüz söyleyemem.”', to: 'e3', set: 'imam_sabir', guven: { oy: +1 } },
-        { t: '“Pazar günü sandıkta öğrenirsiniz.”', to: 'e3', set: 'imam_sandik', guven: { baba: +1 } }] },
+        { t: '“Biliyorum hocam. Ama henüz söyleyemem.”', to: 'e2w', set: 'imam_sabir', guven: { oy: +1 } },
+        { t: '“Pazar günü sandıkta öğrenirsiniz.”', to: 'e2w', set: 'imam_sandik', guven: { baba: +1 } }] },
+
+    e2w: { set: 'kuzguncuk', mood: 'gece', lines: [
+      [N, 'Yokuşu çıkarken bakkalın yanındaki dar kapının önünde bir sigaranın ucu yanıyor. Selçuk merdivene oturmuş.'],
+      [N, 'Seni görünce sigarayı söndürmüyor. “Dayım bu gece bostana gitti” diyor. “Bana gelme dedi. Hep beni götürürdü.”'],
+      [N, 'Sesi yorgun. Ellerine bakıyor; senin ellerinde de toprak var, onunkilerde makine yağı.']],
+      ipucu: 'Selçuk sana ilk kez kendiliğinden bir şey söylüyor. Ne sorarsan, o kadarını söyleyecek.',
+      choices: [
+        { t: '“Kiminle gitti Selçuk?”', to: 'e3', set: 'selcuk_kim' },
+        { t: '“Söylediğini kimseye söylemem. Git yat.”', to: 'e3', set: 'selcuk_soz' },
+        { t: 'Bir şey deme. Yanına otur, bir dakika.', to: 'e3', set: 'selcuk_otur' }] },
 
     e3: { set: 'kuzguncuk_oda', mood: 'gece', on: ['tahsin'], sure: 10, soru: 'Babana ne diyeceksin?', lines: [
       [N, 'Gece ikide eve giriyorsun. Mutfağın ışığı yanık; baban masada, teslim defteri açık, gözlüğü burnunun ucunda.'],
@@ -363,6 +387,10 @@ export const bolum5 = {
 
     e3b: { set: 'kuzguncuk_oda', mood: 'gece', on: ['tahsin'], son: true, lines: [
       [N, 'Yatağına uzanıyorsun. Tavandaki çatlağı çocukken bir haritaya benzetirdin; şimdi bir tel örgüye benziyor.'],
+      [N, 'Selçuk’un cevabı aklından çıkmıyor: “Lacivert takımlı adamla. Ben şoförüm, bu sefer beni almadılar. Bir şey oluyor.”', 'selcuk_kim'],
+      [N, 'Pencereden bakkalın üstüne bakıyorsun. Odanın ışığı yanıyor; Selçuk da uyumamış.', 'selcuk_soz'],
+      [N, 'Selçuk’un yanında oturduğun bir dakika aklına geliyor. Kalkarken “Sağ ol” demişti, neye olduğunu söylemeden.', 'selcuk_otur'],
+      [N, 'Mahalle grubunda Necati amcanın sesli mesajı hâlâ duruyor. Altında kırk gülen yüz ve Cevdet’in tek satırı: “Ekmek taze Necati abi.”', 'necati_birak'],
       [N, 'Gece üçte Semih’ten bir ekran görüntüsü geliyor: seçmen listesinin Kuzguncuk sayfası.'],
       [N, 'Kurulda çektiğin fotoğraftan büyütmüş. Bakkalın adresi kırmızıyla işaretli.', 'liste_foto'],
       [N, 'Semih altına yazmış: “Abi saydım. Bakkalın üstüne kırk bir kişi kayıtlı. Orada tek bir oda var.”'],

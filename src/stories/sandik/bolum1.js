@@ -288,6 +288,24 @@ export const bolum1 = {
       [N, 'Telefonunu indirirken Cevdet’in seni izlediğini fark ediyorsun. Bir şey demiyor, tespihi parmaklarının arasında dönmeye devam ediyor.', 'ekmek_bedava'],
       [N, 'Kapıdan çıkarken dönüp bakıyorsun. Cevdet takvimin önünde duruyor, uzun uzun bostanın fotoğrafına bakıyor.'],
       [N, 'Yokuşun başında kapüşonlu bir genç kaldırıma oturmuş, seni izliyor. Göz göze gelince başını telefonuna eğiyor.']],
+      next: 'a4x' },
+
+    a4x: { set: 'kuzguncuk', lines: [
+      [N, 'Yokuştan inerken kapüşonlu genç de kalkıyor. Üç adım arkanda yürüyor; sen durunca o da bir vitrine bakıyor.'],
+      [N, 'Fırının önünde dönüyorsun. Yirmi beşlerinde biri; elinde iş eldiveni, poşetinde bakkalın ekmeklerinden on tane.'],
+      [N, 'Göz göze gelince “Pardon” diyor ve bakkalın yanındaki dar kapıya yürüyor. O kapının ne zili var ne isimliği, yalnızca bir asma kilit.'],
+      [N, 'Kilidi açarken bir an omzunun üstünden sana bakıyor.']],
+      ipucu: 'Bu mahallede herkes birini izliyor. Kimin seni izlediğini bilmek ileride işine yarar.',
+      choices: [
+        { t: '“Kolay gelsin. Bu kapı nereye çıkıyor?”', to: 'a4y', set: 'kapusonlu_sor' },
+        { t: 'Bir şey deme. Kapının numarasını aklına yaz.', to: 'a4y', set: 'kapusonlu_numara' },
+        { t: '“Bir kişi için on ekmek çok değil mi?” diye takıl.', to: 'a4y', set: 'kapusonlu_ekmek', guven: { anne: +1 } }] },
+
+    a4y: { set: 'kuzguncuk', lines: [
+      [N, 'Genç kilidi açık bırakıp “Depo” diyor. “Ben bakıyorum depoya.” Kapı arkasından kapanıyor; içeriden dar bir merdivenin gıcırtısı geliyor.', 'kapusonlu_sor'],
+      [N, 'Kapının üstünde paslı bir numara var: 14/1. Bakkal 14 numara. Telefonuna not ediyorsun.', 'kapusonlu_numara'],
+      [N, 'Genç poşete bakıp ilk kez gülümsüyor. “Yukarıda kalabalığız” diyor, sonra yüzü ciddileşip kapıyı kapatıyor.', 'kapusonlu_ekmek'],
+      [N, 'Yokuşun dibinde bostanın yeşili görünüyor.']],
       next: 'a5' },
 
     a5: { set: 'bahce', on: ['oguz'], lines: [
@@ -347,7 +365,10 @@ export const bolum1 = {
       [N, 'Annen mutfakta gece dokuzda hamur açıyor. Gerildiği zaman hep hamur açar.'],
       ['nuran', 'Otuz gün. Bu adamı otuz gün evde nasıl tutacaktım bilmiyordum. Şimdi sokakta tutacağız, belki daha iyi.'],
       [N, 'Gece yarısı Semih bir link atıyor. Video iki saatte on bin kez izlenmiş: “Emekli postacı balkondan aday oldu.”'],
-      [N, 'En üstteki yorum CevdetMarket1989 hesabından: “Saygılar Tahsin abi. Sandıkta görüşürüz.” Yanında bir gülen yüz.']],
+      [N, 'En üstteki yorum CevdetMarket1989 hesabından: “Saygılar Tahsin abi. Sandıkta görüşürüz.” Yanında bir gülen yüz.'],
+      [N, 'Pencereden bakkalın üstüne bakıyorsun. Deponun camında bir ışık yanıyor; öğlenki genç perdeyi aralayıp balkonunuza bakıyor.', 'kapusonlu_sor'],
+      [N, 'Telefonundaki nota bir daha bakıyorsun: 14/1. Zili olmayan bir kapı, ışığı yanan bir pencere.', 'kapusonlu_numara'],
+      [N, 'Annen ekmeği keserken “Cevdet akşamüstü Hayriye’ye ekmek kalmadı demiş” diyor. Kapüşonlu gencin poşetindeki on ekmek aklına geliyor. “Yukarıda kalabalığız” demişti.', 'kapusonlu_ekmek']],
       gelecek: 'Aday olmak bir kepçeyle olmuyor: seçim kurulunda bir memur, bir dilekçe, bir vesikalık; bakkalda da babanın otuz yıllık veresiye borcu.' }
   }
 };

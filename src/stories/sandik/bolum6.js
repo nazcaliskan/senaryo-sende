@@ -151,7 +151,18 @@ export const bolum6 = {
       [N, 'Deniz bir taslak gönderiyor: siyah bir ekran, ortasında “41” yazıyor. Altına “Hazırım” yazmış.', 'deniz_hazir'],
       [N, 'Mezarlığın kapısında baban bir simitçiden iki simit alıyor. Birini sana veriyor, öbürünü yarıya bölüp kapının önündeki kedilere atıyor.'],
       ['tahsin', 'Ölülerin de kedisi olur. Halil Bey’in kedisi şu sarı olandı. Hâlâ geliyor demek.']],
-      next: 'f2' },
+      next: 'f1x' },
+
+    f1x: { set: 'sokak', on: ['tahsin'], lines: [
+      [N, 'Kapının yanındaki kulübeden bekçi çıkıyor; elinde bir hortum, ayağında lastik çizme. Babanı görünce hortumu yere bırakıyor.'],
+      [N, '“Tahsin Abi! Buraya da mı mektup getirdin?” diyor. Sonra listeye bakıyor, Saime Sarıkaya’nın adında duruyor.'],
+      [N, '“Cevdet Bey annesinin taşını her cuma kendi siler” diyor. “Geçen cuma yanında takım elbiseli biri vardı. Taşın başında telefonla konuştular, dua etmediler.”'],
+      [N, '“Takım elbiseli su istedi bir de” diye ekliyor. “Ayakkabısına çamur olmuş.”']],
+      ipucu: 'Bir mezarlık bekçisi bütün mahallenin cumalarını bilir. Ondan ne istediğin akşam karşına çıkar.',
+      choices: [
+        { t: '“Bu cuma Cevdet Bey gelirse bana haber verir misin abi?”', to: 'f2', set: 'bekci_haber' },
+        { t: 'Saime Hanım’ın taşına git, kovadan bir bardak su dök.', to: 'f2', set: 'bekci_su', guven: { baba: +1 } },
+        { t: '“Mezarlıkta da mı siyaset abi?” deyip gül, geç.', to: 'f2', set: 'bekci_gec' }] },
 
     f2: { set: 'kafe', on: ['semih', 'hayriye', 'tahsin'], soru: 'Kırk bir hayaleti ne yapacaksın?', lines: [
       [N, 'Kahvehanede Semih bilgisayarında bir tablo açmış: kırk bir isim, babanın notları ve yeni bir sütun, soyadlar.'],
@@ -256,10 +267,23 @@ export const bolum6 = {
       ['tahsin', 'Halil Bey’in karısı o hafta kapıyı açınca “Halil yok” dedi. Ben de “Biliyorum” dedim. Zarfı yine de uzattım. Başka ne yapacaktım?'],
       ['tahsin', 'Şimdi Halil Bey her seçimde oy veriyor. Bu ayıp evlat. Postacılık değil, insanlık.']],
       tepki: [{ satir: 3, secenekler: [{ t: 'Ayıp, evet.', y: 1, cevap: 'Ayıp.' }, { t: '(sus)', y: 0 }] }],
-      next: 'f4' },
+      next: 'f3z' },
+
+    f3z: { set: 'iskele', on: ['tahsin'], lines: [
+      [N, 'Balık ekmeğin son lokmasında telefonun çalıyor. Kahveci Rıza Abi, sesi sert: “Semih yanınızda mı? Yarın deneme sınavı var. Geçen sefer matematikten sıfır almış.”'],
+      [N, '“Bu gece kahvehanede ders çalışacak” diyor. “Bir daha video lafı duyarsam telefonunu sobaya atarım.”'],
+      [N, 'Arkadan Semih’in sesi geliyor: “Baba, tablo yarım kaldı!”']],
+      ipucu: 'Semih bu kampanyanın en çok çalışanı. Bir babanın sözü ile bir çocuğun tablosu arasında kalmışsın.',
+      choices: [
+        { t: '“Rıza Abi, ben gelip bir saat matematik çalıştırırım.”', to: 'f4', set: 'semih_ders' },
+        { t: '“Haklısın abi. Tablo bekler, sınav beklemez.”', to: 'f4', set: 'semih_baba', guven: { baba: +1 } },
+        { t: '“Abi bu gece Semih’siz olmaz. Yarın sabah erkenden çalışır.”', to: 'f4', set: 'semih_kurtar' }] },
 
     f4: { set: 'kuzguncuk', mood: 'gece', on: ['cevdet', 'tahsin'], sure: 9, soru: 'Cevdet’e ne cevap vereceksin?', lines: [
       [N, 'Gece baban ekmek almak için fırına çıkıyor, sen de yanında. Fırının önünde bir gölge bekliyor: Cevdet. Tek başına, tespihsiz.'],
+      [N, 'Telefonun titriyor. Mezarlık bekçisi yazmış: “Cevdet Bey az önce geldi abi. Gece. Taşı sildi, yalnızdı.”', 'bekci_haber'],
+      [N, 'Cevdet’in elinde ağzı açık bir pet şişe var. Mezarlıktan geliyor olmalı; Saime Hanım’ın taşı bugün iki kez sulandı.', 'bekci_su'],
+      [N, 'Cevdet’in ayakkabılarında taze çamur var. Nereden geldiğini sormuyorsun.', 'bekci_gec'],
       ['cevdet', 'Tahsin. Bir dakika. İki eski komşu olarak.'],
       ['cevdet', 'Çekil Tahsin. Sana ihtiyar heyetinde bir koltuk ayarlarım. Bostanın bir köşesi de senin derneğine kalır, söz.'],
       ['cevdet', 'Defterini sildim, unutmadın değil mi? Bir iyilik de sen yap.', 'k2_borc_sildir'],
@@ -309,6 +333,9 @@ export const bolum6 = {
         { t: 'Hayriye Teyze’nin karşısına geç: “Bir el?”', to: 'f4f', set: 'tavla_hayriye', guven: { anne: +1 } }] },
 
     f4f: { set: 'kafe', mood: 'gece', on: ['semih', 'hayriye'], lines: [
+      [N, 'Semih’in bilgisayarının yanında açık bir matematik kitabı duruyor. Bir saattir denklem çözüyorsunuz; Rıza Abi ocağın başından “Bir sayfa daha!” diye bağırıyor.', 'semih_ders'],
+      [N, 'Semih tablosunun yanındaki test kitabına bakıp iç çekiyor. “Babam haklı” diyor. “Ama bunu ona söyleme.”', 'semih_baba'],
+      [N, 'Rıza Abi ocağın başından Semih’e bakıyor, sonra sana. “Sabah altıda kitabın başında” diyor. Semih başparmağını kaldırıyor; sesi çıkmıyor.', 'semih_kurtar'],
       [N, 'Semih tabloya bir satır daha ekliyor: kararsızlar. Sayı iki yüz on. “Bunlar kapı ister abi” diyor. “Video değil.”', 'excel_semih'],
       [N, 'Hayriye Teyze zarları sallarken konuşuyor. “Ayşen’in annesi de seçimde hep beni arardı” diyor. “Kime vereyim diye. Ben de hep söylerdim.”', 'tavla_hayriye'],
       ['hayriye', 'Kızımın kızı Ankara’dan oy vermeye gelecek. Sırf benim için. Sen de babanın kapısını unutma.']],

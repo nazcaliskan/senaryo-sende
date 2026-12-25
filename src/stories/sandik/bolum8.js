@@ -130,6 +130,23 @@ export const bolum8 = {
       ['tahsin', 'Siz de mi buradasınız? Kampanya nasıl gidiyor?'],
       [N, 'Amca gülüyor. “Rakibim öldü, ben de neredeyse” diyor. “Ama sandık günü çıkarım buradan. Sekiz yıldır hiç oy vermeden ölmedim.”']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Baba, dinlen.', y: 0, cevap: 'Dinleniyorum. Konuşarak.' }, { t: '(gül)', y: 1 }] }],
+      next: 'h2x' },
+
+    h2x: { set: 'hastane', on: ['tahsin'], lines: [
+      [N, 'Amca seni yanına çağırıp sesini alçaltıyor. Torunu Almanya’daymış, hanımı da yok. Pazar günü onu Beylerbeyi’ndeki sandığa götürecek kimse yokmuş.'],
+      [N, '“Altı seçim bir kişi bana oy verdi” diyor. “Bu sefer ben ona vereceğim. Ama yürüyemezsem sandık bana gelmez.”'],
+      [N, 'Baban perdenin öbür yanından dinliyor; öksürmeyi bırakmış.']],
+      ipucu: 'Bir rakibin sandığa gitmesine yardım etmek kampanyaya yazılmaz. Ama birileri görür.',
+      choices: [
+        { t: '“Pazar sabahı ben götürürüm amca. Sekiz buçukta kapınızdayım.”', to: 'h2w', set: 'amca_soz' },
+        { t: '“Afiş ekibi var amca. Sizi sedyeyle bile götürürler.”', to: 'h2w', set: 'amca_cocuklar' },
+        { t: '“Rakibinizin hanımına oy mu taşıyacağız?” deyip takıl.', to: 'h2w', set: 'amca_takil' }] },
+
+    h2w: { set: 'hastane', on: ['tahsin'], lines: [
+      [N, 'Amca elini uzatıp avucuna vuruyor, anlaşma gibi. “Sekiz buçuk” diyor. “Postacının çocuğu geç kalmaz.”', 'amca_soz'],
+      [N, 'Amca gülüyor. “Sedye olmaz, at arabası olsun” diyor. “Gençken hep at arabasıyla giderdik sandığa.”', 'amca_cocuklar'],
+      [N, 'Amca yastığını sana fırlatıyor; isabet etmiyor. “Hanımım sana da oy verirdi” diyor. “Sana da kızardı.”', 'amca_takil'],
+      [N, 'Perdenin öbür yanında baban gülüyor. Doktorun yasakladığı heyecan buysa, çok az.']],
       next: 'h2d' },
 
     h2d: { set: 'hastane', on: ['tahsin', 'nuran'], lines: [
@@ -218,6 +235,23 @@ export const bolum8 = {
       [N, 'İlk hamurun ortası yırtılıyor. Annen gülüp yırtığı parmağıyla kapatıyor. “Proje yöneticisi” diyor. “Bir hamuru yönetemedin.” Sabaha kadar elli gözleme açıyorsun, kırkı düzgün.', 'hamur_yardim'],
       [N, 'Annen bir an sana bakıyor, sonra yeniden hamura eğiliyor. Omuzlarının biraz düzeldiğini görüyorsun.', 'hamur_soz'],
       [N, 'Sabah altıda yüz gözleme mutfak masasında soğuyor. Annen önlüğünü çıkarıp kapının yanına asıyor.']],
+      next: 'h3w' },
+
+    h3w: { set: 'apartman', on: ['nuran'], lines: [
+      [N, 'İlk gün kırk kapı. Otuz birincide kapı açılıyor ve kapıdan bir kucak dolusu ikiz uzanıyor: iki bebek, ikisi de ağlıyor.'],
+      [N, 'Genç annenin saçı dağınık, bir eliyle telefonu tutuyor. “Kargo mu? Bir dakika” diyor ve bebeklerden birini düşünmeden annenin kucağına bırakıyor.'],
+      [N, 'Annen bebeği alıp sallamaya başlıyor. Öbür bebek sana bakıyor; kadın onu da sana uzatıyor.']],
+      ipucu: 'Bir bebeği nasıl tuttuğun, o kapının bir daha nasıl açılacağını belirler.',
+      choices: [
+        { t: 'Bebeği al, babanın kapı ninnisini söyle: “On yedi numara, Ayten Hanım…”', to: 'h3v', set: 'ikiz_ninni' },
+        { t: '“Ben tepsiyi tutayım, siz bebeği.”', to: 'h3v', set: 'ikiz_tepsi' },
+        { t: 'Bebeği al ve hiç kıpırdama. Donup kal.', to: 'h3v', set: 'ikiz_don' }] },
+
+    h3v: { set: 'apartman', on: ['nuran'], lines: [
+      [N, 'Kapı numaralarını saydıkça bebek susuyor. Annen de susup sana bakıyor; bu ninniyi baban sana söylerdi, yokuş yokuş.', 'ikiz_ninni'],
+      [N, 'Tepsiyi tutuyorsun; bir bebeği annen, öbürünü genç anne sallıyor. On dakika sonra ikisi de uyuyor, gözlemelerin yarısı soğumuş.', 'ikiz_tepsi'],
+      [N, 'Bebek ağlamayı kesip sana bakıyor, sen de ona. Kadın telefonu kapatınca gülüyor: “İlk kez biri ondan korktu.”', 'ikiz_don'],
+      [N, 'Kadın kapıyı kapatırken iki afişi de alıyor. “Kocama da veririm” diyor. “O hangisini asarsa, ben öbürünü.”']],
       next: 'h3c' },
 
     h3c: { set: 'apartman', on: ['nuran'], lines: [
@@ -337,6 +371,10 @@ export const bolum8 = {
       [N, 'Baban başını sallıyor ve gözlerini kapatıyor. Annen kravatı katlayıp komodinin çekmecesine koyuyor; kapatmadan önce bir kez okşuyor.', 'baba_kalirim'],
       ['tahsin', 'Bilmemek iyidir. Bilen adam kapı çalmaz, bekler. Sen çal.', 'baba_bilmiyorum'],
       [N, 'Pencereden otoparkın ışıkları görünüyor. Baban uyurken bir eli yorganın üstünde, avucu açık; bir zarf bekler gibi.'],
+      [N, 'Yan yataktaki amca da taburcu oluyor. Komodinine bir kâğıt bırakmış: “Pazar, sekiz buçuk. Beylerbeyi, iskelenin üstü. Unutma.”', 'amca_soz'],
+      [N, 'Semih yazmış: “Abi, Beylerbeyli amca için ekip toplantı yaptı. At arabası bulamadık. El arabası buldu en küçükleri.”', 'amca_cocuklar'],
+      [N, 'Yan yatak boşalmış. Amca giderken babana bir not bırakmış: “Çocuğuna söyle, şakası iyi. Oyumu yine de vermem.”', 'amca_takil'],
+      [N, 'Annen çantasını toplarken kendi kendine kapı numaralarını mırıldanıyor. İkizlerin kapısında söylediğin ninni aklında kalmış.', 'ikiz_ninni'],
       [N, 'Telefonuna Semih’ten bir mesaj düşüyor: “Abi gazinodan haber var. Cevdet yarından sonra için Beylerbeyi’nde zafer kutlaması ayarlamış. Seçimden önce.”']],
       gelecek: 'Yasak başladı: seçimden önceki son gün, bir gazinoda erken bir zafer kutlaması, bir telefonda mahallenin bütün sırları ve sokağın sonunda brandalı bir kepçe.' }
   }

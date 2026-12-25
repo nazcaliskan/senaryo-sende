@@ -143,7 +143,18 @@ export const bolum4 = {
       [N, 'Düğüm biraz kalın oluyor ama düz. Baban aynada kendine bakıp başını sallıyor. “Proje yöneticisi” diyor, ilk kez gururla.', 'kravat_sen'],
       [N, 'Annenin ellerinin üstünden kravatı bağlıyorsunuz. Düğüm yamuk oluyor; baban düzeltmiyor. “Böyle kalsın” diyor.', 'kravat_anne'],
       [N, 'Saat yedi. Kahvehaneye yürüme vakti.']],
-      next: 'd2' },
+      next: 'd1v' },
+
+    d1v: { set: 'kafe', on: ['semih', 'tahsin', 'deniz'], lines: [
+      [N, 'Kahvehanede herkes yerini alırken Semih yüzü bembeyaz yanına geliyor. Telefonunun şarjı yüzde dört.'],
+      ['semih', 'Abi, şarj aletini evde unuttum. Yayın on dakikaya başlıyor. Beş bin kişi bekliyor.'],
+      [N, 'Kahvehanede tek bir priz var, o da semaverin. Deniz köşede halka ışığını kuruyor; ışığın altında kocaman bir taşınabilir şarj var.'],
+      [N, 'Yokuşun başındaki bakkalın ışığı hâlâ yanıyor.']],
+      ipucu: 'Bu gece kimin şarjıyla yayına çıktığını herkes görecek. Kimseden bir şey almamak da bir seçim.',
+      choices: [
+        { t: 'Kendi telefonunu ver: “Benimkinden yayınla. Ben idare ederim.”', to: 'd2', set: 'sarj_benim' },
+        { t: 'Deniz’e git: “Rakip olarak soruyorum. Şarjın bize de yeter mi?”', to: 'd2', set: 'sarj_deniz', guven: { deniz: +1 } },
+        { t: 'Bakkala koş, tezgâhtaki Selçuk’tan bir şarj aleti al.', to: 'd2', set: 'sarj_cevdet' }] },
 
     d2: { set: 'kafe', mood: 'gece', on: ['cevdet', 'deniz', 'tahsin'], lines: [
       [N, 'Akşam sekizde kahvehane tıklım tıklım dolu. Okey masaları yan yana dizilmiş, önlerine üç sandalye konmuş. Televizyon kırk yılda ilk kez kapalı.'],
@@ -236,6 +247,9 @@ export const bolum4 = {
       [N, 'Karanlıkta bir çay bardağı düşüp kırılıyor. Sonra kırk telefonun ışığı aynı anda yanıyor.'],
       [N, 'Baban konuşmayı bırakmıyor. Karanlıkta, kimsenin yüzünü görmeden, kapıları tek tek sayıyor: on yedi numara, yirmi iki numara, fırının arkası.'],
       ['tahsin', 'Karanlıkta da bilirim bu kapıları. Otuz sekiz yıl gece de yürüdüm.'],
+      [N, 'Karanlıkta senin telefonun Semih’in elinde, yayında. Kendi elin boş; babanın koluna giriyorsun, o da bırakmıyor.', 'sarj_benim'],
+      [N, 'Kahvehanede tek gerçek ışık Deniz’in halka ışığı. Deniz ışığı çevirip babanın yüzüne tutuyor; yayında baban ay gibi parlıyor.', 'sarj_deniz'],
+      [N, 'Semih’in telefonuna takılı şarj aleti karanlıkta yeşil yanıyor. Üstünde küçük bir etiket var: “Cevdet Market.”', 'sarj_cevdet'],
       [N, 'Elektrik geldiğinde Cevdet’in sandalyesi boş. Masada kehribar tespihi duruyor.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Bravo baba!', y: 1, cevap: 'Daha bitmedi.' }, { t: '(alkışla)', y: 1 }] }],
       next: 'g4sira' },
@@ -331,7 +345,7 @@ export const bolum4 = {
       ['deniz', 'Sen ne yapacaksın peki? Seçimden sonra. Levent’e dönecek misin?'],
       [N, 'Cevap vermeden kokoreçinden bir ısırık alıyorsun. Deniz gülüyor; cevabı beklemiyordu zaten.'],
       [N, 'İskeleye kadar aynı yoldan yürüyorsunuz. Deniz evinin önünde duruyor ve “Ataşehir’e gidersen yaz bana” diyor.']],
-      next: 'd5' },
+      next: 'd4z' },
 
     d4y: { set: 'bahce', mood: 'gece', on: ['oguz'], lines: [
       [N, 'Oğuz seni telin kesik köşesine götürüyor. Kesik düzgün, tellerin uçları parlak; yeni kesilmiş.'],
@@ -340,7 +354,18 @@ export const bolum4 = {
       ['oguz', 'Babam bu bostanda çalışırdı. Ben de onun yanında. Burası gidince benim de bir şeyim gidecek, bilmiyorum ne.'],
       [N, 'Bir süre ikiniz de konuşmuyorsunuz. Uzakta bir vapur düdük çalıyor.'],
       [N, 'Fenerin ışığında toprakta iki çift ayak izi var. Biri ağır bir ayakkabı, biri pahalı bir mokasen.']],
-      next: 'd5' },
+      next: 'd4z' },
+
+    d4z: { set: 'kuzguncuk', mood: 'gece', on: ['hayriye'], lines: [
+      [N, 'Yokuşu çıkarken Hayriye Teyze’nin penceresi açılıyor. Kucağında Bülbül, avucunda iki zar.'],
+      ['hayriye', 'Babanı bugün tavlada yenemedim. Söyle bakalım, sen mi işaret ettin?', 'tavla_yen'],
+      ['hayriye', 'Baban bugün bana bilerek yenildi, Cevdet gibi. Sen mi söyledin ona?', 'tavla_yenil'],
+      [N, 'Zarları avucunda sallıyor. Cevabını tavla kadar ciddiye alacağı belli.']],
+      ipucu: 'Hayriye Teyze yalanı tavladan tanır. Gece yarısı ne dersen sabah bütün grup bilir.',
+      choices: [
+        { t: '“Ben işaret ettim teyze. Kusura bakmayın.”', to: 'd5', set: 'hayriye_itiraf', guven: { anne: +1 } },
+        { t: '“Tavla babamın işi teyze, ben karışmam.”', to: 'd5', set: 'hayriye_kacamak' },
+        { t: '“Pazar rövanş. Bu sefer ben oynarım.”', to: 'd5', set: 'hayriye_rovans' }] },
 
     d5: { set: 'kuzguncuk', mood: 'gece', on: ['tahsin', 'nuran'], son: true,
       tepki: [{ satir: 1, secenekler: [{ t: 'Rekor!', y: 1, ifade: 'kahkaha', cevap: 'Bir dahakine beş.' }, { t: '(gülümse)', y: 0 }] }],
@@ -352,7 +377,10 @@ export const bolum4 = {
       [N, 'Annen gülüyor ve babanın kolunu biraz daha sıkı tutuyor. Yokuşun başında Semih hâlâ telefonuna bakıyor, yorumları okuyor.'],
       ['tahsin', 'Balkonda bana inanan biri vardı. Ben ona inandım bu akşam.', 'k1_aday_destek'],
       [N, 'Baban bostanın önünde duruyor. Tel örgünün üstündeki belediye tabelasına uzun uzun bakıyor.'],
-      ['tahsin', 'Hayriye haklı. Bu teli kim çektiyse öğreneceğim. Postacı adresi bulamazsa adresi aramaya devam eder.']],
+      ['tahsin', 'Hayriye haklı. Bu teli kim çektiyse öğreneceğim. Postacı adresi bulamazsa adresi aramaya devam eder.'],
+      [N, 'Gece yarısı mahalle grubunda Hayriye Teyze’nin mesajı var: “Tahsin’in çocuğu dürüst. Babası da karanlıkta dürüsttü.”', 'hayriye_itiraf'],
+      [N, 'Hayriye Teyze grupta yalnızca bir zar fotoğrafı paylaşıyor: dü şeş. Kimse ne demek istediğini anlamıyor; Cevdet altına bir soru işareti koyuyor.', 'hayriye_kacamak'],
+      [N, 'Kapının altına Hayriye Teyze’nin el yazısıyla bir not sıkıştırılmış: “Pazar saat dört. Kaybeden incire su taşır.”', 'hayriye_rovans']],
       gelecek: 'Bostan: Ataşehir’de otuz ikinci katta bir maket, bir müteahhidin masasında unutulmuş bir imar taslağı ve gece yarısı incirin dibinde yirmi turuncu kazık.' }
   }
 };
