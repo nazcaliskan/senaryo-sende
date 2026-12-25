@@ -356,9 +356,9 @@ export const bolum2 = { start: 'g2soguk',
       noktalar: [
         { yer: 'kemer_yani', ad: 'Kemerin dibi', t: 'Kemerin dibinde taşların arası harçsız. Avucunu koyunca ince bir esinti hissediyorsun.' },
         { yer: 'zemin', ad: 'Taş zemin', t: 'Zeminde, duvarın dibinde nemli küçük ayak izleri var. Duvarın içine giriyor gibi bitiyorlar.' },
-        { yer: 'sandik', ad: 'Eski sandık', t: 'Sandığın üstünde katlanmış bir peçete. Üstüne kırmızı yünle tek bir kelime işlenmiş: “Teşekkür.”' },
-        { yer: 'sol_raf', ad: 'Sol raf', bos: true, t: 'Rafta tozlu turşu kavanozları. Birinin etiketinde 1995 yazıyor. Açmasan iyi olur.' },
-        { yer: 'mum', ad: 'Mum', bos: true, t: 'Mumun alevi duvara doğru eğiliyor. Bir şey biliyor ama söylemiyor.' }],
+        { yer: 'sandik', ad: 'Taş basamaklar', t: 'Basamağın üstünde katlanmış bir peçete. Üstüne kırmızı yünle tek bir kelime işlenmiş: “Teşekkür.”' },
+        { yer: 'sol_raf', ad: 'Korkuluğun dibi', bos: true, t: 'Korkuluğun dibinde tozlu turşu kavanozları. Birinin etiketinde 1995 yazıyor. Açmasan iyi olur.' },
+        { yer: 'mum', ad: 'Işık giren kemer', bos: true, t: 'Kemerin altındaki mumun alevi duvara doğru eğiliyor. Bir şey biliyor ama söylemiyor.' }],
       sonucMetni: { tamam: 'Harçsız taşlar, duvara giren izler. Bu duvar bir kapı.', eksik: 'Mum sönmek üzere. Duvarın önünde bekliyorsun.' } },
     choices: [
       { t: 'Duvarın kapı olduğunu anladın.', to: 'g2izmarit', sonuc: 'tamam', set: 'duvar_kapi', adim: 'g2_ses.duvar' },

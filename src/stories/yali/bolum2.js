@@ -218,11 +218,11 @@ export const bolum2 = {
       ipucu: 'Duvara, yere ve saate bak.',
       oyun: { tur: 'ara', soru: 'Koridorda yürü. Bu gece buradan kim geçmiş?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'ilan', ad: 'Panodaki form', t: 'Refakatçi formunda Hatice’nin el yazısı var. Yakınlık hanesine kalemi iki kere bastırmış ama bir şey yazmamış.' },
+          { yer: 'ilan', ad: 'Duvardaki form', t: 'Duvara iliştirilmiş refakatçi formunda Hatice’nin el yazısı var. Yakınlık hanesine kalemi iki kere bastırmış ama bir şey yazmamış.' },
           { yer: 'zemin', ad: 'Parlak zemin', t: 'Asansörden sandalyelere kadar çamurlu ayakkabı izleri uzanıyor. Kenan’ın ayakkabıları mahzenden beri bu renk.' },
-          { yer: 'saat', ad: 'Duvar saati', t: 'Saat üç dakika ileri. Altına bantla bir kâğıt yapıştırmışlar: “İLERİDİR, DÜZELTMEYİN.”' },
-          { yer: 'islak', ad: 'Islak zemin levhası', bos: true, t: 'Temizlikçi “basma” diyor. Basmıyorsun.' },
-          { yer: 'serit', ad: 'Yerdeki şeritler', bos: true, t: 'Mavi şerit radyolojiye, sarı şerit kantine gidiyor. Yoğun bakıma giden şerit yok.' }],
+          { yer: 'saat', ad: 'Duvar paneli', t: 'Duvar panelindeki saat üç dakika ileri. Altına bantla bir kâğıt yapıştırmışlar: “İLERİDİR, DÜZELTMEYİN.”' },
+          { yer: 'islak', ad: 'Turuncu desenli zemin', bos: true, t: 'Temizlikçi turuncu desenli zemini yeni silmiş. “Basma” diyor. Basmıyorsun.' },
+          { yer: 'serit', ad: 'Mavi şerit', bos: true, t: 'Duvardaki mavi şerit radyolojiye gidiyor. Yoğun bakıma giden şerit yok.' }],
         sonucMetni: { tamam: 'Boş bir hane, çamurlu izler, ileri bir saat. Bu koridor sizi tanıyor artık.', eksik: 'Temizlikçi seni sandalyene geri yolluyor: “Otur evladım, yürüyerek iyileşmiyor.”' } },
       choices: [{ t: 'Koridoru baştan başa yürüdün.', to: 'g2kanit' }] },
 

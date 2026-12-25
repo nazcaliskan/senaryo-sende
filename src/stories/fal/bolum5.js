@@ -293,18 +293,18 @@ export const bolum5 = {
       ipucu: 'Ece bu evden çok şey götürecek. Ama bazılarını bırakıyor. Bırakılanlara bak.',
       oyun: { tur: 'ara', soru: 'Ece’nin kolilerinde ne kalmış?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'hali', ad: 'Halı', t: 'Halıda lacivert elbisenin çengelli iğnesi. Ece gösteriden beri takmıyor.' },
-          { yer: 'lambader', ad: 'Lambader', t: 'Lambaderin direğine kalemle çentikler çizilmiş: iki kısa, bir uzun. Yıllar boyu, boy boy.' },
-          { yer: 'kalorifer', ad: 'Kalorifer', t: 'Kaloriferin arkasında bir fotoğraf: yedi yaşınız, yokuşun başında, ikiniz bir simidi ikiye bölüyorsunuz.' },
-          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencereden yokuş görünüyor. Yokuşun başında senin evin.' },
-          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Işık zincirinin yarısı yanmıyor. Ece hiç değiştirmedi.' }],
+          { yer: 'hali', ad: 'Post halı', t: 'Post halının içinde lacivert elbisenin çengelli iğnesi. Ece gösteriden beri takmıyor.' },
+          { yer: 'lambader', ad: 'Gümüş şamdan', t: 'Şamdanın altında katlanmış bir kâğıt: ikinizin boy çizelgesi. İki kısa, bir uzun çizgi; yıllar boyu, boy boy.' },
+          { yer: 'kalorifer', ad: 'Şömine', t: 'Şöminenin kenarına yaslanmış bir fotoğraf: yedi yaşınız, yokuşun başında, ikiniz bir simidi ikiye bölüyorsunuz.' },
+          { yer: 'pencere', ad: 'Duvar pervazı', bos: true, t: 'Pervaza yokuşun bir kartpostalı sıkıştırılmış. Yokuşun başında senin evin.' },
+          { yer: 'isik', ad: 'Duvar süslemesi', bos: true, t: 'Süslemeye dolanmış ışık zincirinin yarısı yanmıyor. Ece hiç değiştirmedi.' }],
         sonucMetni: { tamam: 'Bir iğne, bir çentik, bir fotoğraf. Ece bu evde her yere seni bırakmış.', eksik: 'Ece elinde iki çay bardağıyla dönüyor.' } },
       choices: [
         { t: 'Ece’nin bıraktıklarını buldun.', to: 'f5', sonuc: 'tamam', adim: 't5_kelime.koli', set: 'ece_foto' },
         { t: 'Kolilere bakamadın.', to: 'f5', guven: { ece: -1 } }] },
 
     f5: { set: 'apartman', on: ['ece'], soru: 'Yedinci kelimeyi soracak mısın?', lines: [
-      [N, 'Kaloriferin arkasındaki fotoğrafı Ece’ye uzatıyorsun. Ece gülüyor. “Simidin büyüğünü sen almıştın” diyor.', 'ece_foto'],
+      [N, 'Şöminenin kenarındaki fotoğrafı Ece’ye uzatıyorsun. Ece gülüyor. “Simidin büyüğünü sen almıştın” diyor.', 'ece_foto'],
       ['ece', 'Pirincin kapısı. Söylemediklerimi söyleyeceğim. Yeter dediğimde pirinç bir şey bulamasın.'],
       ['ece', 'Bir: korkuyorum. İki: İzmir’i sevmiyorum. Üç: her gece Mert’in kalesinde uyuyorum. Dört: annemin ağladığını duyuyorum.'],
       ['ece', 'Beş: gösteride sana bakmasaydım söyleyemezdim. Altı: annemin elbisesi bana büyük.'],

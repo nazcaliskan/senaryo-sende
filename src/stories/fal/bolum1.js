@@ -74,16 +74,16 @@ export const bolum1 = {
 
     // Mini oyun (ara): Ece merdiveni çıkarken hediyeye bak.
     f1ara: { set: 'oda', mood: 'normal', lines: [
-      [N, 'Ece merdivenleri hep yavaş çıkar: üç kat, iki dakika. Kese masada. Elini bu sefer çekmiyorsun.']],
+      [N, 'Ece merdivenleri hep yavaş çıkar: üç kat, iki dakika. Kese balkonun önünde duruyor. Elini bu sefer çekmiyorsun.']],
       ipucu: 'Cezvenin, kesenin ve camın sana söyleyeceği bir şey var.',
       oyun: { tur: 'ara', soru: 'Anneannenin hediyesi sana ne anlatıyor?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'cezve', ad: 'Bakır cezve', t: 'Cezvenin içinde, dipte, ince bir telve halkası. Bu cezve en son çok uzun zaman önce kullanılmış. Ve hiç yıkanmamış.' },
-          { yer: 'sehpa', ad: 'Sehpa', t: 'Sehpada kadife kese. İçinde mineli bir fincan, yanında fincan biçiminde boş bir yuva. İkinci fincan nerede?' },
-          { yer: 'pencere', ad: 'Pencere', t: 'Camın buğusunda içeriden çizilmiş küçük bir fincan. Anneannen sabah buradaydı. Bir şey bekliyormuş gibi.' },
-          { yer: 'pervaz', ad: 'Pencere pervazı', bos: true, t: 'Pervazda babandan bir kart. “Hafta sonu kutlarız.” Geçen yıl da öyle yazmıştı.' },
-          { yer: 'perde', ad: 'Mor perde', bos: true, t: 'Perdenin arkasında matematik notların. Sınav yarın dokuzda.' },
-          { yer: 'hali', ad: 'Yuvarlak halı', bos: true, t: 'Halıda bir saç tokası. Ece’nin. Her gelişinde bir tane bırakır, hiç geri almaz.' }],
+          { yer: 'cezve', ad: 'Bakır cezve', t: 'Kapının eşiğinde bakır bir cezve. Dibinde ince bir telve halkası var. En son çok uzun zaman önce kullanılmış ve hiç yıkanmamış.' },
+          { yer: 'sehpa', ad: 'Balkondaki kese', t: 'Balkonun döşemesinde kadife bir kese. İçinde mineli bir fincan, yanında fincan biçiminde boş bir yuva. İkinci fincan nerede?' },
+          { yer: 'pencere', ad: 'Balkon kapısının camı', t: 'Camın buğusunda içeriden çizilmiş küçük bir fincan. Anneannen sabah buradaydı. Bir şey bekliyormuş gibi.' },
+          { yer: 'pervaz', ad: 'Balkon korkuluğu', bos: true, t: 'Korkuluğa babandan gelen bir kart sıkıştırılmış. “Hafta sonu kutlarız.” Geçen yıl da öyle yazmıştı.' },
+          { yer: 'perde', ad: 'Kapının kenarı', bos: true, t: 'Kapının kenarına matematik notların yapıştırılmış. Sınav yarın dokuzda.' },
+          { yer: 'hali', ad: 'Kırmızı karo', bos: true, t: 'Karonun üstünde bir saç tokası. Ece’nin. Her gelişinde bir tane bırakır, hiç geri almaz.' }],
         sonucMetni: { tamam: 'Yıkanmamış bir cezve, eksik bir fincan, camda bir çizim. Bu hediye yarım. Öbür yarısı bir yerde.', eksik: 'Kapı tıklıyor. İki kısa, bir uzun. Ece geldi.' } },
       choices: [
         { t: 'Hediyeyi inceledin.', to: 'a3', sonuc: 'tamam', adim: 'f1_cezve.oda' },

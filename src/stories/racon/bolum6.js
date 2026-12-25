@@ -223,11 +223,11 @@ export const bolum6 = {
       ipucu: 'Bu vapur Ferit’in evi. Evde insan eski şeyleri saklar, ama bazen boyar.',
       oyun: { tur: 'ara', soru: 'Ferit’in salonunda ne saklı?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'can', ad: 'Can simidi', t: 'Can simidinin beyaz boyasının altından eski, kırmızı harfler seçiliyor: “CEMİL REİS.” Vapurun adı bir zamanlar buymuş.' },
-          { yer: 'saat', ad: 'Duvar saati', t: 'Duvardaki pirinç saat. Leyla’nın Floransa’da onardığı saat bu; arkasında atölyesinin küçük etiketi duruyor.' },
-          { yer: 'koridor', ad: 'Koridor', t: 'Koridorun sonunda “Armatör” yazan bir kapı var. Kilidi yeni, ama anahtarı kapının üstündeki pervazda duruyor.' },
-          { yer: 'sol_sira', ad: 'Sol sıra', bos: true, t: 'Sıranın üstünde dizilmiş üç kâğıt kayık. Biri yarım kalmış.' },
-          { yer: 'sag_sira', ad: 'Sağ sıra', bos: true, t: 'Bir tayfanın unuttuğu iskambil destesi. Kupa ikilisi eksik.' }],
+          { yer: 'can', ad: 'Mor lamba', t: 'Mor lambanın pirinç gövdesinde, boyanın altından eski harfler seçiliyor: “CEMİL REİS.” Vapurun adı bir zamanlar buymuş.' },
+          { yer: 'saat', ad: 'Hoparlörün yanındaki saat', t: 'Hoparlörün yanında pirinç bir saat asılı. Leyla’nın Floransa’da onardığı saat bu; arkasında atölyesinin küçük etiketi duruyor.' },
+          { yer: 'koridor', ad: 'Merdiven', t: 'Merdivenin başında “Armatör” yazan bir kapı var. Kilidi yeni, ama anahtarı kapının üstündeki pervazda duruyor.' },
+          { yer: 'sol_sira', ad: 'Saksı yeşilliği', bos: true, t: 'Saksıların arasına dizilmiş üç kâğıt kayık. Biri yarım kalmış.' },
+          { yer: 'sag_sira', ad: 'Koltuklar', bos: true, t: 'Koltuklardan birinde bir tayfanın unuttuğu iskambil destesi. Kupa ikilisi eksik.' }],
         sonucMetni: { tamam: 'Vapurun eski adı Cemil Reis. Armatörün kapısının anahtarı da pervazda.', eksik: 'Garsonlardan biri yanına gelip “Bir şey mi aradınız efendim?” diye soruyor.' } },
       choices: [
         { t: 'Salonun sırrını buldun.', to: 'g6b', sonuc: 'tamam', adim: 'r6_vapur.salon', set: 'g6_salon_tam' },

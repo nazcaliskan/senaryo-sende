@@ -112,11 +112,11 @@ export const bolum3 = {
       ipucu: 'Sandıklar dolu görünüyor. Bir sandık ağırsa içinde ne olduğunu açmadan anlamazsın.',
       oyun: { tur: 'ara', soru: 'Mahzende ne saklanıyor?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'sandik', ad: 'Mavi damgalı sandık', t: 'Sandığın kapağını levyeyle kaldırıyorsun. İçi samana sarılı taşlarla dolu. Kapağın altına bir not iğnelenmiş: “Ambar dolu görünsün.”' },
-          { yer: 'sag_raf', ad: 'Sağdaki raf', t: 'Yakamoz etiketli gaz yağı şişelerinin durduğu rafta üç şişelik boşluk var. Tozun üstünde şişelerin dibinin bıraktığı yuvarlak izler yeni.' },
+          { yer: 'sandik', ad: 'Mavi damgalı sandık', t: 'Basamakların dibindeki sandığın kapağını levyeyle kaldırıyorsun. İçi samana sarılı taşlarla dolu. Kapağa bir not iğnelenmiş: “Ambar dolu görünsün.”' },
+          { yer: 'sag_raf', ad: 'Taş duvarın oyuğu', t: 'Duvarın oyuğundaki Yakamoz etiketli gaz yağı şişelerinin arasında üç şişelik boşluk var. Tozdaki yuvarlak izler yeni.' },
           { yer: 'zemin', ad: 'Taş zemin', t: 'Yerdeki tozda iki çift ayak izi var: biri ince, sivri burunlu bir ayakkabı, öbürü kalın tabanlı bir çizme.' },
-          { yer: 'mum', ad: 'Mum', bos: true, t: 'Eriyip kısalmış bir mum. Nejat buraya her gece mum yakarak iniyor, elektriğe güvenmiyor.' },
-          { yer: 'sol_raf', ad: 'Soldaki raf', bos: true, t: 'Şarap şişeleri, hepsi tozlu. Yirmi yıldır kimse bu şişeleri açmamış.' },
+          { yer: 'mum', ad: 'Işık giren kemer', bos: true, t: 'Kemerin altında eriyip kısalmış bir mum. Nejat buraya her gece mum yakarak iniyor, elektriğe güvenmiyor.' },
+          { yer: 'sol_raf', ad: 'Korkuluğun dibi', bos: true, t: 'Korkuluğun dibinde şarap şişeleri, hepsi tozlu. Yirmi yıldır kimse bu şişeleri açmamış.' },
           { yer: 'kemer_yani', ad: 'Kemerin yanı', bos: true, t: 'Kemerin dibinde bir fare kapanı var. Fare kazanmış, peynir yok.' }],
         sonucMetni: { tamam: 'Taş dolu sandıklar, eksik üç şişe ve iki çift ayak izi. Bu sandıklar ambarı dolu göstermek için getirilmiş.', eksik: 'Yukarıdan seni çağırıyorlar. Mahzenin her köşesine bakamadın.' } },
       choices: [

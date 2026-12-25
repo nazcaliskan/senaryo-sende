@@ -330,11 +330,11 @@ export const bolum7 = {
       ipucu: 'Ateşin yakmadığı yerlere bak. Bazı şeyler ateşten önce yerinden alınmış.',
       oyun: { tur: 'ara', soru: 'Yanmış salonda ateşten önce yerinden oynamış bir şey ara.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'sol_pencere', ad: 'Sol pencere', t: 'Pencerenin mandalı içeriden kaldırılmış. Biri buradan dışarı çıkmış.' },
+          { yer: 'sol_pencere', ad: 'Karşı odanın penceresi', t: 'Karşı odadaki yarısı yanmış perdenin arkasında pencerenin mandalı içeriden kaldırılmış. Biri buradan dışarı çıkmış.' },
           { yer: 'parke', ad: 'Parke', t: 'Kömürleşmiş parkenin üstünde bir bidon kapağı duruyor. Erimemiş; ateşten sonra düşmüş.' },
-          { yer: 'sandalye', ad: 'Babaannenin sandalyesi', t: 'Sandalyenin iskeleti yerinde. Altında yarısı yanmış bir zarf: mührü kırılmamış ama kenarından kesilmiş, içi boş.' },
-          { yer: 'avize', ad: 'Avize', bos: true, t: 'Avizenin iskeleti yerde. Mumların hepsi erimiş.' },
-          { yer: 'sag_pencere', ad: 'Sağ pencere', bos: true, t: 'Pencereden Boğaz görünüyor. Bir vapur hiçbir şey olmamış gibi geçiyor.' }],
+          { yer: 'sandalye', ad: 'Kordon direği', t: 'Kordon direğinin dibinde yarısı yanmış bir zarf: mührü kırılmamış ama kenarından kesilmiş, içi boş.' },
+          { yer: 'avize', ad: 'Perde saçağı', bos: true, t: 'Perde saçağı isten kararmış, perde yarıya kadar yanmış.' },
+          { yer: 'sag_pencere', ad: 'Açık kapı', bos: true, t: 'Açık kapıdan Boğaz görünüyor. Bir vapur hiçbir şey olmamış gibi geçiyor.' }],
         sonucMetni: { tamam: 'Biri vasiyetin zarfını kesip içini almış. Sonra evi yakmış.', eksik: 'Kömürün içinde bir tek bidon kapağını buluyorsun.' } },
       choices: [
         { t: 'Kesilmiş vasiyet zarfını buldun.', to: 'h9x', sonuc: 'tamam', adim: 'y7_alev.ic', set: 'h_bos_zarf', guven: { muzeyyen: +1 } },

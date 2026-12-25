@@ -54,11 +54,11 @@ export const bolum4 = {
       ipucu: 'Gümüş geldiği yere bir iz bırakır. Işığın vurduğu yerlere bak.',
       oyun: { tur: 'ara', soru: 'Dün gece odana biri mi girdi?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'cezve', ad: 'Bakır cezve', t: 'Cezvenin dibinde, telvenin içinde bir harf: O. Sen ona hiç kahve koymadın.' },
-          { yer: 'pervaz', ad: 'Pencere pervazı', t: 'Pervazda dışarıdan bırakılmış buğu halkaları. Biri camın öbür yanında durup bakmış.' },
-          { yer: 'perde', ad: 'Mor perde', t: 'Perdenin eteğinde gümüş bir toz. Silince gitmiyor, parmağına yapışıyor.' },
-          { yer: 'sehpa', ad: 'Sehpanın ayağı', bos: true, t: 'Sehpanın altında bir saç tokası. Ece’nin.' },
-          { yer: 'hali', ad: 'Yuvarlak halı', bos: true, t: 'Halıda bir simit kırıntısı. Senin.' }],
+          { yer: 'cezve', ad: 'Bakır cezve', t: 'Eşikteki cezvenin dibinde, telvenin içinde bir harf: O. Sen ona hiç kahve koymadın.' },
+          { yer: 'pervaz', ad: 'Balkon korkuluğu', t: 'Korkuluğun buğusunda halkalar var. Biri balkonda durup camın öbür yanından içeri bakmış.' },
+          { yer: 'perde', ad: 'Kapının kenarı', t: 'Kapının kenarında gümüş bir toz. Silince gitmiyor, parmağına yapışıyor.' },
+          { yer: 'sehpa', ad: 'Balkon döşemesi', bos: true, t: 'Balkonun döşemesinde bir saç tokası. Ece’nin.' },
+          { yer: 'hali', ad: 'Kırmızı karo', bos: true, t: 'Karoda bir simit kırıntısı. Senin.' }],
         sonucMetni: { tamam: 'Camda bir nefes, perdede gümüş toz. Biri dün gece pencerene kadar gelmiş.', eksik: 'Anneannen çağırıyor. Çay soğuyor.' } },
       choices: [
         { t: 'Gümüş izi buldun.', to: 'd1b', sonuc: 'tamam', adim: 't4_ocak.sabah', set: 'g4_iz_gumus' },
@@ -292,7 +292,7 @@ export const bolum4 = {
 
     d6: { set: 'gazino', mood: 'gece', on: ['lal'], lines: [
       [N, 'Sahil yolunun sonu. İki palmiye, yarısı yanmış bir neon: GÜMÜŞ FİNCAN. Yeleğinin son düğmesi açık.'],
-      [N, 'İçeride kırmızı kadife, kristalleri eksik bir avize, yamalı gümüş bir perde. Masalarda tek tük yaşlı insanlar.'],
+      [N, 'İçeride yamalı, yeşil kadife bir perde ve kristalleri eksik bir avize var. Masalarda tek tük yaşlı insanlar.'],
       [N, 'Sahnede gece mavisi elbiseli kadın şarkı söylüyor. Anneannenin radyosundaki şarkı. Nakaratın yüksek yerini kusursuz söylüyor.'],
       [N, 'Şarkı bitiyor. Ellerin kendiliğinden alkışa kalkıyor, ama masalarda kimse kıpırdamıyor. Önündeki tabakta boş bir fincan duruyor.']],
       soru: 'Şarkı bitti. Ne yapacaksın?',

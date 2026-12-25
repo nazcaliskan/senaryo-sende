@@ -155,11 +155,11 @@ export const bolum6 = {
       ipucu: 'Satırı yazan el burada bir iz bırakmış olabilir.',
       oyun: { tur: 'ara', soru: 'Gazinonun salonunda satırı yazan elin izini ara.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'ortu', ad: 'Masa örtüsü', t: 'Örtünün altında bir kurutma kâğıdı var. Mürekkep tersine geçmiş; aynada okunursa o satır çıkıyor.' },
-          { yer: 'mum', ad: 'Şamdan', t: 'Şamdanın dibinde bir hokka duruyor. Mürekkebi taze, üç haftadan eski değil.' },
-          { yer: 'sandalye', ad: 'Sandalye', t: 'Bir sandalyenin arkasına krupiye yeleği asılmış. Cebinde bir kartvizit: “Vahap. Emekli.”' },
-          { yer: 'zemin', ad: 'Pist', bos: true, t: 'Pistin tahtaları kalkmış. Burada en son kırk yıl önce dans edilmiş.' },
-          { yer: 'duvar', ad: 'Duvar', bos: true, t: 'Duvarda solmuş bir afiş var. Kırk yıl önceki bir şarkıcının adı, gülümseyen bir yüz.' }],
+          { yer: 'ortu', ad: 'Sahne', t: 'Sahnenin kenarında bir kurutma kâğıdı var. Mürekkep tersine geçmiş; aynada okunursa o satır çıkıyor.' },
+          { yer: 'mum', ad: 'Sahne ışıkları', t: 'Sahne ışıklarının dibinde bir hokka duruyor. Mürekkebi taze, üç haftadan eski değil.' },
+          { yer: 'sandalye', ad: 'Basamaklar', t: 'Basamağın kenarına bir krupiye yeleği bırakılmış. Cebinde bir kartvizit: “Vahap. Emekli.”' },
+          { yer: 'zemin', ad: 'Parke', bos: true, t: 'Parkenin desenleri aşınmış. Burada en son kırk yıl önce dans edilmiş.' },
+          { yer: 'duvar', ad: 'Sahne perdesi', bos: true, t: 'Perdenin yanında solmuş bir afiş var. Kırk yıl önceki bir şarkıcının adı, gülümseyen bir yüz.' }],
         sonucMetni: { tamam: 'Kurutma kâğıdı ve Vahap’ın kartı. Satırı yazan el belli.', eksik: 'Bir tek kurutma kâğıdını buluyorsun. Yine de bir şey.' } },
       choices: [
         { t: 'Kurutma kâğıdını buldun.', to: 't4', sonuc: 'tamam', adim: 'y6_imza.iz', delil: 'sumen', set: 'f_sumen' },

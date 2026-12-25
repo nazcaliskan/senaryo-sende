@@ -170,10 +170,10 @@ export const bolum7 = {
       ipucu: 'Fotoğrafçının kendi fotoğrafı hiç yoktur. Ya da çok iyi saklanmıştır.',
       oyun: { tur: 'ara', soru: 'Arşivde 1974’ten ne kalmış?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'sandik', ad: '1974 kutusu', t: 'Kutunun dibinde asıl program. “Kapanış şarkısı: Saniye ve Nermin. Fotoğraflar: Leman Sarraf.” Hiçbir adın üstü çizili değil.' },
-          { yer: 'sol_raf', ad: 'Sol raf', t: 'Kenarı yanık bir fotoğraf. Üç kız, tam. Arkasında: “Bir kere de ben olayım. L.”' },
-          { yer: 'sag_raf', ad: 'Sağ raf', t: 'Bir film rulosu. Işığa tutunca tek kare: kulis aynasının önünde ağlayan bir kız. Avucunda zincirli küçük bir cezve.' },
-          { yer: 'mum', ad: 'Mum', bos: true, t: 'Eriyip yere akmış eski bir mum. Bodrumda elektrik kesilirmiş.' },
+          { yer: 'sandik', ad: '1974 kutusu', t: 'Basamaktaki kutunun dibinde asıl program. “Kapanış şarkısı: Saniye ve Nermin. Fotoğraflar: Leman Sarraf.” Hiçbir adın üstü çizili değil.' },
+          { yer: 'sol_raf', ad: 'Korkuluğun dibi', t: 'Korkuluğun dibinde kenarı yanık bir fotoğraf. Üç kız, tam. Arkasında: “Bir kere de ben olayım. L.”' },
+          { yer: 'sag_raf', ad: 'Taş duvarın oyuğu', t: 'Taş duvarın oyuğunda bir film rulosu. Işığa tutunca tek kare: kulis aynasının önünde ağlayan bir kız. Avucunda zincirli küçük bir cezve.' },
+          { yer: 'mum', ad: 'Işık giren kemer', bos: true, t: 'Kemerin altında eriyip yere akmış eski bir mum. Bodrumda elektrik kesilirmiş.' },
           { yer: 'zemin', ad: 'Taş zemin', bos: true, t: 'Taşın üstünde Defne’nin kurdelesinden bir iplik.' }],
         sonucMetni: { tamam: 'Bir program, bir fotoğraf, bir negatif. Leman hep kadrajın dışındaydı. Bir kere kendini çekmiş.', eksik: 'Ampul cızırdayıp sönüyor. Elinde ne varsa onunla çıkıyorsunuz.' } },
       choices: [

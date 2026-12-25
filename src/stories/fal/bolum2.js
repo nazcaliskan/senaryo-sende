@@ -296,10 +296,10 @@ export const bolum2 = {
       ipucu: 'Defne her şeyi ölçer, her şeyi saklar. Ölçtüğü şeye bak.',
       oyun: { tur: 'ara', soru: 'Defne kuliste ne saklıyor?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'mum', ad: 'Masadaki kronometre', t: 'Kronometre kurulu: yarın akşam yedi. Sıfıra sayıyor.' },
-          { yer: 'ortu', ad: 'Masa örtüsü', t: 'Örtünün altında boş bir kadife kese. Seninkine benziyor ama yeni.' },
-          { yer: 'sandalye', ad: 'Sandalye', t: 'Sandalyenin dibinde termos. İçi sıcak. Kahve kokuyor, bakır kokuyor.' },
-          { yer: 'duvar', ad: 'Kadife duvar', bos: true, t: 'Duvarda eski gösterilerin afişleri. 1974’ünkü yok.' },
+          { yer: 'mum', ad: 'Kronometre', t: 'Sahne ışıklarının dibinde kurulu bir kronometre: yarın akşam yedi. Sıfıra sayıyor.' },
+          { yer: 'ortu', ad: 'Sahne', t: 'Sahnenin kenarında boş bir kadife kese. Seninkine benziyor ama yeni.' },
+          { yer: 'sandalye', ad: 'Basamaklar', t: 'Basamağın dibinde bir termos. İçi sıcak. Kahve kokuyor, bakır kokuyor.' },
+          { yer: 'duvar', ad: 'Sahne perdesi', bos: true, t: 'Perdenin yanında eski gösterilerin afişleri. 1974’ünkü yok.' },
           { yer: 'zemin', ad: 'Parke', bos: true, t: 'Parkede kopmuş bir bağcık ucu. Ece’nin.' }],
         sonucMetni: { tamam: 'Bir kronometre, boş bir kese, sıcak bir termos. Defne yarına hazırlanıyor.', eksik: 'Koridordan ayak sesleri geliyor. Çıkman lazım.' } },
       choices: [

@@ -251,15 +251,15 @@ export const bolum9 = {
 
     // Mini oyun (ara): gümüşün mahzeni.
     j4ara: { set: 'mahzen', mood: 'gece', lines: [
-      [N, 'Mahzenin ortasında bir masa, masanın üstünde cam bir fanus. Raflara bak; tanıdığın harfleri bul.']],
+      [N, 'Taş basamağın üstünde cam bir fanus duruyor. Duvarlara bak; tanıdığın harfleri bul.']],
       ipucu: 'Gümüş her şeyi saklar. Ama en değerlisini en görünür yere koyar.',
       oyun: { tur: 'ara', soru: 'Mahzende kimin kelimesi var?', gerek: 3, hak: 5,
         noktalar: [
-          { yer: 'sol_raf', ad: 'Sol raf', t: 'Senin adın. Etikette: K. Kaan’ın verdiği kelime. Şişenin camı sıcak.' },
-          { yer: 'sag_raf', ad: 'Sağ raf', t: 'Yan yana üç şişe: “kuzum · S.”, “özür · S.”, “elveda · N.”' },
+          { yer: 'sol_raf', ad: 'Korkuluğun dibi', t: 'Korkuluğun dibinde bir şişe. Etikette senin adın: K. Kaan’ın verdiği kelime. Şişenin camı sıcak.' },
+          { yer: 'sag_raf', ad: 'Taş duvarın oyuğu', t: 'Duvarın oyuğunda yan yana üç şişe: “kuzum · S.”, “özür · S.”, “elveda · N.”' },
           { yer: 'kemer_yani', ad: 'Kemerin yanı', t: '“ben · D.” Defne’nin. Etiketin harfleri titrek.' },
-          { yer: 'sandik', ad: 'Sandık', t: 'Sandığın üstündeki fanusun altında yırtık bir sayfa. Kenarında gümüş mürekkep.' },
-          { yer: 'mum', ad: 'Mum', bos: true, t: 'Mum yeni yakılmış. Biri burada.' },
+          { yer: 'sandik', ad: 'Taş basamaklar', t: 'Basamaktaki fanusun altında yırtık bir sayfa. Kenarında gümüş mürekkep.' },
+          { yer: 'mum', ad: 'Işık giren kemer', bos: true, t: 'Kemerin altındaki mum yeni yakılmış. Biri burada.' },
           { yer: 'zemin', ad: 'Taş zemin', bos: true, t: 'Taşta topuk izleri. İnce, sivri.' }],
         sonucMetni: { tamam: 'Adın, özür, kuzum, elveda, ben. Hepsi burada. Bir de fanusun altında bir sayfa.', eksik: 'Merdivenden ayak sesleri. Biri iniyor.' } },
       choices: [

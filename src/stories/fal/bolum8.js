@@ -168,10 +168,10 @@ export const bolum8 = {
       ipucu: 'Fotoğrafçı en arkadan çeker. En arkaya bak.',
       oyun: { tur: 'ara', soru: 'Salonda kim iz bırakmış?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'sandalye', ad: 'En arka sandalye', t: 'Sandalyenin altında bir objektif kapağı. Üstüne çakıyla kazınmış: L. S.' },
-          { yer: 'duvar', ad: 'Kadife duvar', t: 'Duvarda her yılın gösteri fotoğrafları. Hepsi aynı açıdan, en arka sıradan çekilmiş.' },
-          { yer: 'ortu', ad: 'Masa örtüsü', t: 'Hoca’nın masasında açık bir cep defteri. Son sayfa senin için yazılmış gibi.' },
-          { yer: 'mum', ad: 'Masadaki mum', bos: true, t: 'Prova gecesinden kalma bir mum. Kimse yakmamış.' },
+          { yer: 'sandalye', ad: 'Basamaklar', t: 'En alt basamağın altında bir objektif kapağı. Üstüne çakıyla kazınmış: L. S.' },
+          { yer: 'duvar', ad: 'Sahne perdesi', t: 'Perdenin yanında her yılın gösteri fotoğrafları. Hepsi aynı açıdan, en arka sıradan çekilmiş.' },
+          { yer: 'ortu', ad: 'Sahne', t: 'Sahnenin kenarında Hoca’nın cep defteri açık duruyor. Son sayfa senin için yazılmış gibi.' },
+          { yer: 'mum', ad: 'Sahne ışıkları', bos: true, t: 'Prova gecesinden beri ışıkların biri yanık kalmış. Kimse söndürmemiş.' },
           { yer: 'zemin', ad: 'Parke', bos: true, t: 'Parkede tebeşir izi: D. Gösteriden kalma.' }],
         sonucMetni: { tamam: 'Bir kapak, bir duvar dolusu fotoğraf, bir not. Leman her yıl buradaymış.', eksik: 'Hoca kapıdan sesleniyor: “Kapatıyorum.”' } },
       choices: [
@@ -291,7 +291,7 @@ export const bolum8 = {
 
     // Eklenen sahne (gizem): rafta yeni bir şişe.
     f8raf: { set: 'gazino', mood: 'gece', on: ['lal'], soru: 'Rafa yaklaşınca ne yapacaksın?', lines: [
-      [N, 'Lâl Hanım bir şey almak için mutfağa geçiyor. Kırmızı kadife duvarın önündeki raf yarım adım ötende.'],
+      [N, 'Lâl Hanım bir şey almak için mutfağa geçiyor. Sahne perdesinin önündeki raf yarım adım ötende.'],
       [N, '“Hayır” şişesinin yeri boş. Yanında yeni, hâlâ ılık bir şişe var. Etiketinde senin adın ve K. harfi.'],
       [N, 'Rafın en ucunda, tozlu bir köşede elli yıllık şişeler. Etiketlerin mürekkebi solmuş.']],
       ipucu: 'Gümüş dokunanı hatırlar. Okuyanı da.',

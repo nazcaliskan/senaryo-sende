@@ -219,10 +219,10 @@ export const bolum3 = {
       ipucu: 'Bir dileği durduramazsın. Ama dinleyenleri başka bir şeye çevirebilirsin.',
       oyun: { tur: 'ara', soru: 'Perde arkasında salonu Defne’den ayıracak bir şey bul.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'duvar', ad: 'Sigorta panosu', t: 'Kadife duvarın arkasında gri bir pano. Ana şalter en üstte. Bu salonun bütün ışığı burada.' },
-          { yer: 'mum', ad: 'Projeksiyon', t: 'Masada bir projeksiyon makinesi. Kablosu bağlı. Perdeye yazı yansıtabilir.' },
-          { yer: 'sandalye', ad: 'Yangın alarmı', t: 'Sandalyenin arkasında kırmızı bir kutu: “Yangında camı kırınız.”' },
-          { yer: 'ortu', ad: 'Masa örtüsü', bos: true, t: 'Örtünün altında koronun unuttuğu nota kâğıtları.' },
+          { yer: 'duvar', ad: 'Sigorta panosu', t: 'Sahne perdesinin arkasında gri bir pano. Ana şalter en üstte. Bu salonun bütün ışığı burada.' },
+          { yer: 'mum', ad: 'Projeksiyon', t: 'Sahne ışıklarının yanında bir projeksiyon makinesi. Kablosu bağlı. Perdeye yazı yansıtabilir.' },
+          { yer: 'sandalye', ad: 'Yangın alarmı', t: 'Basamakların yanında kırmızı bir kutu: “Yangında camı kırınız.”' },
+          { yer: 'ortu', ad: 'Sahne', bos: true, t: 'Sahnenin kenarında koronun unuttuğu nota kâğıtları.' },
           { yer: 'zemin', ad: 'Parke', bos: true, t: 'Parkede beyaz tebeşirle sahne işaretleri. Biri tam ortada: D.' }],
         sonucMetni: { tamam: 'Bir şalter, bir projektör, bir alarm. Üç kapı, ama birini açabilirsin.', eksik: 'Karanlıkta bir halat ayağına dolanıyor. Vakit daralıyor.' } },
       choices: [

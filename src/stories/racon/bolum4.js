@@ -130,14 +130,14 @@ export const bolum4 = {
 
     g4ara: { set: 'iskele', mood: 'safak', lines: [
       [N, 'Komiser termosundan bir kapak daha çay dolduruyor. Sen de yanmış iskelenin tahtalarına, gişeye, direklere bakıyorsun.']],
-      ipucu: 'Bir vapur bir iskeleye yanaşınca halat bağlar. Gişe de tarifeyi yazar.',
+      ipucu: 'Bir vapur bir iskeleye yanaşınca halat bağlar. Kıyıdaki gişe de tarifeyi yazar.',
       oyun: { tur: 'ara', soru: 'Gece bu iskeleye kim yanaştı?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'gise', ad: 'Gişe', t: 'Gişenin camındaki tarifede sabah beşle yedi arası bomboş. Bu iskeleye o saatte hiçbir vapur yanaşmaz.' },
-          { yer: 'fener', ad: 'Fener direği', t: 'Fener direğinin dibinde taze bir halat sürtüğü var. Boya yeni sıyrılmış, tahta hâlâ ıslak.' },
-          { yer: 'tabure', ad: 'Tabure', t: 'Taburenin üstünde Komiser’in defterinden kopmuş bir yaprak: büyük harflerle “VAPUR? SAAT?” yazıyor.' },
-          { yer: 'kova', ad: 'Kova', bos: true, t: 'Gece yangında kullanılan kovalardan biri. İçinde yarım kova deniz suyu ve bir yengeç var.' },
-          { yer: 'paspas', ad: 'Paspas', bos: true, t: 'Islak, kömür lekeli bir paspas. Herkes yangından sonra ayaklarını buna silmiş.' }],
+          { yer: 'gise', ad: 'Kıyıdaki gişe', t: 'Kıyıdaki binanın camındaki tarifede sabah beşle yedi arası bomboş. Bu iskeleye o saatte hiçbir vapur yanaşmaz.' },
+          { yer: 'fener', ad: 'Yelken direği', t: 'Direğin dibinde taze bir halat sürtüğü var. Boya yeni sıyrılmış, tahta hâlâ ıslak.' },
+          { yer: 'tabure', ad: 'Zincir', t: 'Zincirin halkasına Komiser’in defterinden kopmuş bir yaprak takılmış: büyük harflerle “VAPUR? SAAT?” yazıyor.' },
+          { yer: 'kova', ad: 'Yüzer iskele', bos: true, t: 'Yüzer iskelede gece yangında kullanılan kovalardan biri. İçinde yarım kova deniz suyu ve bir yengeç var.' },
+          { yer: 'paspas', ad: 'Deniz', bos: true, t: 'Suyun üstünde kömür lekeleri yüzüyor. Herkes yangından sonra elini burada yıkamış.' }],
         sonucMetni: { tamam: 'Boş bir tarife, taze bir halat izi. Gece bu iskeleye tarifede olmayan bir vapur yanaşmış.', eksik: 'Komiser çayını bitirdi. İskelenin her yerine bakamadın.' } },
       choices: [
         { t: 'İskeledeki izleri buldun.', to: 'd5', sonuc: 'tamam', adim: 'r4_ambar.iskele', set: 'g4_iz_tam' },

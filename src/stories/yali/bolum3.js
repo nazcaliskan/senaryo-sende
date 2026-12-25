@@ -181,10 +181,10 @@ export const bolum3 = {
       ipucu: 'Bir kumarbaz önce masaya değil, masanın çevresine bakar.',
       oyun: { tur: 'ara', soru: 'Vahap dönmeden odayı kolaçan et.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'abajur', ad: 'Abajur', t: 'Abajurun altında yarım bir kahve fincanı duruyor. Kenarında ruj izi var. Bu odada az önce bir kadın oturmuş.' },
-          { yer: 'sandalye', ad: 'Boş sandalye', t: 'Boş sandalyenin minderi çökük ve hâlâ ılık. Arkasına bir kadın şalının kokusu sinmiş: lavanta.' },
-          { yer: 'perde', ad: 'Perde', t: 'Perdenin arkasında duvarda bir ayna var. Aynadan masanın bütün kartları görünüyor.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halı eski ve sigara yanıklarıyla dolu. Burada çok kişi kaybetmiş.' },
+          { yer: 'abajur', ad: 'Duvardaki fotoğraflar', t: 'Fotoğrafların altındaki rafta yarım bir kahve fincanı duruyor. Kenarında ruj izi var. Bu odada az önce bir kadın oturmuş.' },
+          { yer: 'sandalye', ad: 'Deri kanepe', t: 'Kanepenin minderi çökük ve hâlâ ılık. Arkasına bir kadın şalının kokusu sinmiş: lavanta.' },
+          { yer: 'perde', ad: 'Tül perde', t: 'Tülün arkasında duvarda bir ayna var. Aynadan masanın bütün kartları görünüyor.' },
+          { yer: 'hali', ad: 'Parke', bos: true, t: 'Parke eski ve sigara yanıklarıyla dolu. Burada çok kişi kaybetmiş.' },
           { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Aşağıda bir motor rölantide bekliyor. Martı adında küçük bir tekne. Rıfat’ın teknesine benziyor ama bu saatte ne işi olsun?' }],
         sonucMetni: { tamam: 'Bir fincan, ılık bir sandalye. Bu odada senden önce biri vardı.', eksik: 'Vahap merdivende. Yerine oturuyorsun.' } },
       choices: [

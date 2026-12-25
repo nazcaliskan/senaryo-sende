@@ -138,11 +138,11 @@ export const bolum4 = {
       ipucu: 'Hatice buradan bir şey alıp çıktı. Geride kalan ne?',
       oyun: { tur: 'ara', soru: 'Kulübede Hatice’nin nereye gittiğini gösteren bir şey ara.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'kapi', ad: 'Kapı arkası', t: 'Kapının arkasında bir çivide bir zarf asılı. İçinde Kuzguncuk’taki bir evin elektrik ve su faturaları var; yirmi iki yıldır Hatice ödüyor.' },
-          { yer: 'sol_tarh', ad: 'Saksı dibi', t: 'Saksının dibinde Rıfat’ın el yazısıyla bir kâğıt: “Kapı sıkışıyor. İtme, kaldır.”' },
-          { yer: 'sag_saksi', ad: 'Raf', t: 'Rafta tahtadan oyulmuş martılar dizili. Bir tanesi eksik; tozun içinde yeri duruyor.' },
-          { yer: 'yol', ad: 'Patika', bos: true, t: 'Patikada bir kedi yatıyor. Kalkmaya hiç niyeti yok.' },
-          { yer: 'sacak', ad: 'Saçak', bos: true, t: 'Saçakta bir kırlangıç yuvası. Boş.' }],
+          { yer: 'kapi', ad: 'Taş duvar', t: 'Taş duvara çakılı bir çivide bir zarf asılı. İçinde Kuzguncuk’taki bir evin elektrik ve su faturaları var; yirmi iki yıldır Hatice ödüyor.' },
+          { yer: 'sol_tarh', ad: 'Çiçek tarhı', t: 'Tarhın kenarına Rıfat’ın el yazısıyla bir kâğıt sıkıştırılmış: “Kapı sıkışıyor. İtme, kaldır.”' },
+          { yer: 'sag_saksi', ad: 'Kırmızı çiçekler', t: 'Kırmızı çiçeklerin arasına tahtadan oyulmuş martılar dizilmiş. Bir tanesi eksik; toprakta yeri duruyor.' },
+          { yer: 'yol', ad: 'Toprak yol', bos: true, t: 'Toprak yolda bir kedi yatıyor. Kalkmaya hiç niyeti yok.' },
+          { yer: 'sacak', ad: 'Ağaç', bos: true, t: 'Ağacın dalında bir kırlangıç yuvası. Boş.' }],
         sonucMetni: { tamam: 'Faturaların üstünde bir adres yazıyor: Kuzguncuk, mavi kapılı ev.', eksik: 'Faturalardan birinde adresi seçiyorsun, gerisi tozun içinde kalıyor.' } },
       choices: [
         { t: 'Adresi buldun.', to: 'd3k', sonuc: 'tamam', adim: 'y4_iz.kulube', set: 'd_fatura' },
