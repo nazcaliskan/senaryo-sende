@@ -42,7 +42,7 @@ export const bolum5 = {
       ['kerem', 'Şimdi girersek yakalarız belki. Ama ben görevde değilim. Görevde olmayan zabıta, zabıta değildir.', 'kerem_gec'],
       [N, 'Kapüşonlu motosikletin yanında duruyor, telefonunda bir şeye bakıyor. Gitmek için birini ya da bir mesajı bekliyor gibi.'],
       [N, 'Karşıda Tuncay’ın arka penceresinde ışık yanıyor. Perde bir an aralanıp yeniden kapanıyor.', 'tuncay_nobet'],
-      [N, 'Ayağında, sokak lambasının altında parlayan beyaz bir spor ayakkabı var. Yanında turuncu bir şerit.']],
+      [N, 'Kapüşonlunun ayağında sokak lambasının altında parlayan beyaz bir spor ayakkabı var; yanında turuncu bir şerit.']],
       ipucu: 'Kapüşonlu henüz gitmedi. Neyi görmek istediğine karar ver: onu mu, bıraktığı şeyi mi?',
       choices: [
         { t: 'Karşı apartmanın gölgesine saklan. Telefonun kamerası hazır, bekle.', to: 'e0b', set: 'gece_bekle', adim: 'd5_fare.tanik' },
@@ -61,7 +61,7 @@ export const bolum5 = {
 
     e0c: { set: 'kafe', mood: 'gece', delil: 'fare', lines: [
       [N, 'Arka kapı kilitli değil; kapüşonlu kilitlemeye gerek görmemiş. Telefonunun feneriyle içeri giriyorsun.'],
-      [N, 'Tezgâhın altında, tuğlanın dibinde delikli bir karton kutu duruyor. İçinde beyaz, kırmızı gözlü bir fare talaşın üstünde dönüp duruyor.'],
+      [N, 'Tezgâhın altında, beyaz duvarın dibindeki köşe tuğlasının yanında delikli bir karton kutu duruyor. İçinde beyaz, kırmızı gözlü bir fare talaşın üstünde dönüp duruyor.'],
       [N, 'Kutunun yanında yere düşmüş buruşuk bir kâğıt var. Bir pet shop fişi: “Yem fare, canlı, 1 adet.” Dün akşam, Bomonti şubesi, kartla ödenmiş.'],
       [N, 'Fare fenerin ışığına bakıp burnunu oynatıyor. O da bu işin içinde, ama kimse ona sormamış.']],
       next: 'g5sohbet' },
@@ -86,7 +86,7 @@ export const bolum5 = {
 
     e1: { set: 'kafe', mood: 'gece', soru: 'Fareyi ne yapacaksın?', lines: [
       [N, 'Saat üçü yirmi geçiyor. Fare kutunun içinde dönmeye devam ediyor; küçük, beyaz ve korkmuş.'],
-      [N, 'Fareyi uzaklara, bir parka bırakırsan sabah denetim temiz geçer, ama elinde bir fişten başka bir şey kalmaz.'],
+      [N, 'Fareyi uzak bir parka bırakırsan sabah denetim temiz geçer ama elinde bir fişten başka bir şey kalmaz.'],
       [N, 'Fareyi kutusuyla saklarsan sabah denetçilerin önüne kendin koyarsın. O zaman ya sana inanırlar ya da dükkânı mühürlerler.'],
       [N, 'Fişi cebine koyuyorsun. Fişin arkasında kartın son dört hanesi yazıyor: 4417.']],
       ipucu: 'Fare bir yük. Ama aynı zamanda bir tanık.',
@@ -101,13 +101,13 @@ export const bolum5 = {
       [N, 'Kutunun üstüne kâğıt bantla bir not yapıştırıyorsun: “Delil. Dokunmayın.” Altına saati yazıyorsun.', 'k5_fare_sakla'],
       [N, 'Gece taksisiyle Maçka Parkı’na gidip kutuyu bir çalılığın dibine bırakıyorsun. Fare önce çıkmıyor, sonra bir anda otların arasında kayboluyor.', 'k5_fare_birak'],
       [N, 'Taksici dönüşte dikiz aynasından sana bakıyor ama bir şey sormuyor. Gece üçte bir fareyi parka bırakan kaç kişiyi taşımıştır, merak ediyorsun.', 'k5_fare_birak'],
-      [N, 'Uyumaya vaktin yok. Tezgâhın üstüne başını koyup gözlerini kapatıyorsun ve uyandığında kepengin aralığından ilk ışık sızıyor.']],
+      [N, 'Uyumaya vaktin yok ama başını bir dakikalığına tezgâha koyuyorsun. Gözlerini açtığında kepengin aralığından ilk ışık sızıyor.']],
       next: 'e1f' },
 
     e1f: { set: 'sokak', mood: 'safak', on: [], lines: [
-      [N, 'Saat beş buçukta kepengin camına biri vuruyor. Fikriye Teyze sabahlığının üstüne bir hırka almış, nefes nefese.'],
+      [N, 'Saat beş buçukta biri kepenge vuruyor. Fikriye Teyze sabahlığının üstüne bir hırka almış, nefes nefese.'],
       [N, 'Torunu gece ateşlenmiş, şurubu bitmiş. Köşedeki eczane kapalı; nöbetçi eczane Kurtuluş’ta ve Fikriye Teyze o yokuşu tek başına çıkamıyor.'],
-      [N, 'Saat dokuzda denetim var. Dükkânın yarısını daha silmedin.']],
+      [N, 'Saat dokuzda denetim var ve dükkânın bir köşesini bile silmedin.']],
       ipucu: 'Dokuzda bu kapıya denetçiler gelecek. Fikriye Teyze de kırk yıldır bu kapıya geliyor.',
       choices: [
         { t: 'Bezi bırak, Fikriye Teyze’nin koluna gir: “Hadi teyze, birlikte gidelim.”', to: 'e1g', set: 'fikriye_yardim', guven: { mahalle: +1 } },
@@ -122,7 +122,7 @@ export const bolum5 = {
       next: 'e1c' },
 
     e1c: { set: 'kafe', mood: 'safak', on: ['emre?k2_emre_al'], lines: [
-      [N, 'Saat altı. Kepengi kaldırıp dükkânı baştan sona temizlemeye başlıyorsun; her köşeyi, her rafı, tuğlanın dibindeki taze sıvayı.'],
+      [N, 'Saat altı. Kepengi kaldırıp dükkânı baştan sona temizlemeye başlıyorsun; her köşeyi, her rafı, köşe tuğlasının yanındaki taze sıvayı.'],
       [N, 'Sıvanın içine kürdanla dokununca küçük bir delik açılıyor. Fareyi bırakacakları yer önceden hazırlanmış.', 'g4_tuzak'],
       [N, 'Saat yedide Emre geliyor. Yüzüne bir bakıp “Sen uyumadın” diyor. Cevap beklemeden önlüğünü bağlayıp paspası alıyor.', 'k2_emre_al'],
       [N, 'Saat yedide Emre kaldırımda beliriyor. İşi yok ama “Sevgül Teyze çağırdı” diyor ve paspası senin elinden alıyor.', 'k2_emre_yok'],
@@ -152,7 +152,7 @@ export const bolum5 = {
       next: 'g5ara' },
 
     g5ara: { set: 'kafe', on: ['emre', 'sevgul'], lines: [
-      [N, 'Saat sekiz. Sevgül Teyze erkenden gelip anlatıyor: gece balkondan bakmış, beyaz-turuncu ayakkabılı biri avludan çıkmış, kanepenin yanında eğilip bir şey toplamış.'],
+      [N, 'Saat sekiz. Sevgül Teyze erkenden gelip anlatıyor: gece balkondan bakmış, beyaz-turuncu ayakkabılı biri arka kapıdan girip çıkmış, çıkmadan önce kanepenin yanında eğilip bir şey toplamış.'],
       ['emre', 'Dizilerde hep bir şey düşürürler. Bir düğme, bir bağcık. Biz de bakalım mı? Rıza Dede gelmeden.']],
       ipucu: 'Sevgül Teyze onu kanepenin yanında eğilirken görmüş. Eğilen biri bir şey toplar ya da bir şey düşürür.',
       oyun: { tur: 'ara', soru: 'Rıza Dayı gelmeden kapüşonlunun izini bul.', gerek: 2, hak: 3,
@@ -161,7 +161,7 @@ export const bolum5 = {
           { yer: 'raf', ad: 'Asma kattaki masa', t: 'Asma kattaki masanın altına sıkışmış turuncu bir yaka ipi. Kartı yok, ama ipin üstünde bir logo basılı: tost dilimi.' },
           { yer: 'tablo', ad: 'Duvardaki fotoğraf', bos: true, t: 'Fotoğrafın çerçevesindeki 1984’ün ilk lirası yerinde. Kimse onu istememiş; sevindin mi üzüldün mü, emin değilsin.' },
           { yer: 'menu', ad: 'Askılık', bos: true, t: 'Askılıktaki kara tahtaya tebeşirle bir fare çizilmiş. Emre siliyor, kuyruğu kalıyor.' },
-          { yer: 'duvar', ad: 'Duvarın dibi', bos: true, t: 'Tuğlanın yanındaki taze sıva. Kapüşonlu buraya bir şey bırakmış ama kendinden bir şey bırakmamış.' }],
+          { yer: 'duvar', ad: 'Duvarın dibi', bos: true, t: 'Köşe tuğlasının yanındaki taze sıva. Kapüşonlu buraya bir şey bırakmış ama kendinden bir şey bırakmamış.' }],
         sonucMetni: { tamam: 'Bir bağcık, bir yaka ipi. Kapüşonlu buradaydı ve aceleyle çıktı.', eksik: 'Hiçbir şey bulamadınız. Kapüşonlu dikkatliymiş.' } },
       choices: [
         { t: 'Kapüşonlunun izini buldun.', to: 'g5ara_iyi', sonuc: 'tamam', set: 'g5_bagcik', adim: 'd5_fare.iz' },
@@ -202,9 +202,9 @@ export const bolum5 = {
     e2: { set: 'kafe', on: ['kerem', 'riza', 'sevgul'], sure: 12, soru: 'Denetçilere ne anlatacaksın?', lines: [
       ['kerem', 'Bir ihbar üzerine ortak denetim yapıyoruz. Tutanak tutulacak. İşletme sahibinin söylemek istediği bir şey varsa şimdi söylesin.'],
       [N, 'Sevgül Teyze taburesinden kalkıp bastonunu sallıyor: “Kırk yıl! Bu dükkânda kırk yıl fare görmedim!” Denetçilerden biri kulağını kaşıyor.'],
-      [N, 'Denetçi fenerini tezgâhın altına tutuyor. Işık tuğlanın dibindeki taze sıvada duruyor.'],
+      [N, 'Denetçi fenerini tezgâhın altına tutuyor. Işık beyaz duvarın dibinde, köşe tuğlasının yanındaki taze sıvada duruyor.'],
       [N, 'Buzdolabının üstünde içinde fare olan bir kutu duruyor, üstünde “Delil” yazıyor. Kimse henüz oraya bakmadı.', 'k5_fare_sakla'],
-      [N, 'Kapıda Fikriye Teyze torunuyla duruyor. Denetçiye dönüp “Kırk yıldır bu dükkânda tek bir fare görmedim” diyor.', 'fikriye_yardim'],
+      [N, 'Kapıda Fikriye Teyze torunuyla duruyor. Denetçiye dönüp “Torunum bu dükkânın tostuyla büyüdü, bir kere midesi bozulmadı” diyor.', 'fikriye_yardim'],
       [N, 'Nermin Hanım beyaz önlüğüyle kapıda beliriyor. “Yirmi yıldır karşıda eczacıyım” diyor. “Bu dükkân benim eczanemden temizdir.”', 'fikriye_nermin'],
       [N, 'Genç denetçi menü tahtasındaki yazıyı okuyunca öksürür gibi yapıp gülmesini saklıyor.', 'tahta_espri'],
       [N, 'Cebinde pet shop fişi var. Kerem’in gözü bir an sende duruyor.']],
@@ -216,13 +216,13 @@ export const bolum5 = {
           buyuk: 'Sustun. Tutanakta senin anlattığın hiçbir şey yok.' }] },
 
     e2b: { set: 'kafe', on: ['kerem', 'riza'], lines: [
-      [N, 'Anlatmaya başlıyorsun. Kerem kalemiyle yazmaya başlıyor ve ilk kez yazarken başını kaldırıp sana bakıyor.'],
+      [N, 'Sen anlattıkça Kerem yazıyor; ilk kez yazarken başını kaldırıp sana bakıyor.'],
       [N, 'Kutuyu indirip denetçilerin önüne koyuyorsun. Fişi yanına bırakıyorsun. Denetçi fişi okuyup sesli tekrarlıyor: “Yem fare, canlı, bir adet.”', 'k5_fare_sakla'],
       [N, 'Fareyi parka bıraktığını söylediğinde denetçi kaşlarını çatıyor. Ama fişi okuyunca çatık kaşları yavaşça açılıyor.', 'k5_fare_birak'],
       [N, 'Emre’nin sabah çektiği tahta fotoğrafını da uzatıyorsun. Denetçi çizime bakıp saatini soruyor; gece çizildiğini not ediyor.', 'tahta_cek'],
-      [N, 'Denetçi tuğladaki sıvayı kürdanla deliyor. Sıva yumuşak, delik yeni.'],
+      [N, 'Denetçi köşe tuğlasının yanındaki sıvayı kürdanla deliyor. Sıva yumuşak, delik yeni.'],
       ['kerem', 'Tutanağa yazıyorum: İhbar asılsız. İşletmeye dışarıdan fare bırakılmış olma ihtimali yüksek. Savcılığa bildirim önerilir.'],
-      [N, 'Denetçilerden biri giderken kapıda dönüp “Kırk yıllık dükkânsınız” diyor. “Kırk yıldır bu dükkândan bir şikâyet gelmedi, biz de baktık.”'],
+      [N, 'Denetçilerden biri giderken kapıda dönüp “Kırk yıllık dükkânsınız” diyor. “Kırk yılda hakkınızda tek şikâyet yok, kayıtlara baktık.”'],
       [N, 'Kerem’in arabası köşeyi dönerken dükkânın önünde bir taksi duruyor.']],
       next: 'e2d' },
 
@@ -257,7 +257,7 @@ export const bolum5 = {
     e3: { set: 'sokak', on: ['riza'], lines: [
       [N, 'Öğlen on iki. Hikmet Bey’in sesini ilk kez duyuyorsun. Kibar, yorgun; bir kiracıyı değil de eski bir öğrencisini arar gibi konuşuyor.'],
       [N, '“Denetimi duydum, geçmiş olsun” diyor. “Size bir orta yol önermek istiyorum: otuz beş bin, altı aylık kontrat. Daha fazlasını yapamam.”'],
-      [N, 'Denetimi nereden duyduğunu sormak istiyorsun. Tutanak daha bir saat önce imzalandı.'],
+      [N, 'Denetimi nereden duyduğunu sormak istiyorsun. Tutanak daha birkaç saat önce imzalandı.'],
       [N, 'Rıza Dayı taburesinden seni izliyor. Kimin aradığını anlamış; yüzü gergin, eli göğsüne gidiyor, sonra geri iniyor.']],
       ipucu: 'Hikmet Bey kibar ama acelesi var. Neden acelesi olduğunu sorabilirsin.',
       choices: [

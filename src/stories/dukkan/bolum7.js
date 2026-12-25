@@ -33,8 +33,8 @@ export const bolum7 = {
       next: 'g0' },
 
     g0: { set: 'hastane', mood: 'safak', bolum: 'Bölüm 7 · Emekli Tostu Günü', on: ['riza', 'anne'], lines: [
-      [N, 'Sabah yedi. Rıza Dayı ameliyathanenin kapısının önünde bir sedyede yatıyor; başında mavi bir bone, bıyığı her zamanki gibi tarlı.'],
-      ['riza', 'Altı saat sürecekmiş. Altı saat bir tost makinesinin kırk yılı gibi. Çabuk geçer.'],
+      [N, 'Sabah yedi. Rıza Dayı ameliyathanenin kapısının önünde bir sedyede yatıyor; başında mavi bir bone, bıyığı her zamanki gibi özenle taranmış.'],
+      ['riza', 'Altı saat sürecekmiş. Altı saat ne ki? Kırk yıl göz açıp kapayana kadar geçti.'],
       [N, 'Annen sedyenin kenarını tutuyor, bırakmıyor. Bir hemşire kibarca “Vakit geldi” diyor.'],
       ['riza', 'Bana bir şey söyle yeğenim. İçeride düşüneyim.']],
       ipucu: 'Rıza Dayı bu sözü ameliyathaneye götürecek.',
@@ -59,7 +59,7 @@ export const bolum7 = {
       ['tuncay', 'Yirmi beş yıl biriktirdim. Kızımın düğünü için. Kız hukuk okuyor, düğün yakın değil. Para burada duracağına senin dükkânında dursun.'],
       [N, 'Kavanozda yüz seksen bin lira var. Tuncay sayıyı kendisi söylüyor, sesi titremiyor.'],
       ['tuncay', 'Ama bir şartım var. Bana “abi, sağ ol” deyip geçme. Bu para ne olacak, onu söyle.'],
-      [N, 'Sevgül Teyze taburesinden izliyor, ağzını açmıyor. Bu sefer haber verecek değil, haber olacak.']],
+      [N, 'Sevgül Teyze taburesinden izliyor, ağzını açmıyor. Bu kez haberi kimseden duymayacak, kendi gözüyle görüyor.']],
       ipucu: 'Bu kavanozu kabul edersen Tuncay’la aranda yeni bir bağ kurulur. Nasıl bir bağ olacağı senin cevabına bağlı.',
       choices: [
         { t: '“Ortak. Tabelaya senin adın da yazılır: ‘Rıza’nın Yeri ve Tuncay.’”', to: 'g1b', set: 'k7_kavanoz_ortak', guven: { mahalle: +1, kasa: +1 },
@@ -132,7 +132,7 @@ export const bolum7 = {
       [N, 'Masalar kaldırımlara sıkışmış, yol açık. Geçen arabalar yavaşlayıp camlarını açıyor; bir taksici kornaya basıp tost istiyor.', 'izin_kaldirim'],
       [N, 'Saat ikide köşede başka bir zabıta arabası duruyor. Kerem onunla uzun uzun konuşuyor, sonra araba gidiyor; Kerem’in yüzü gergin.', 'izin_rica'],
       [N, 'Sevgül Teyze sokağın ortasında bir sandalyenin üstünde, elinde Tuncay’ın megafonu. Emekliler kuyrukta, ellerinde ilaç kutuları ve emekli kartları.'],
-      ['sevgul', 'Kırk yıl bu dükkândan tost yedik! Şimdi bu dükkânı biz yedireceğiz!'],
+      ['sevgul', 'Kırk yıl bu dükkândan tost yedik! Şimdi sıra bizde, bu dükkânı biz ayakta tutacağız!'],
       [N, 'Kuyruk alkışlıyor. Tostlar çıkmaya başladığında Melis sana dönüyor; bir fiyat belirlemen gerekiyor.'],
       ['melis', 'Ne kadar alacağız? Bugünün parası doğrudan hisse hesabına gidecek. Ne dersen tabloya o yazılır.']],
       ipucu: 'Bugün kasaya giren her kuruş bir hisse. Ama bugünü kim hatırlayacak?',
@@ -192,8 +192,8 @@ export const bolum7 = {
     g3: { set: 'kafe', on: ['cansu', 'melis'], soru: 'Cansu’nun sözleşmesini dinleyecek misin?', lines: [
       [N, 'Annenin son mesajını okuyamadan dükkânın kapısında bir siyah takım elbise, beyaz spor ayakkabılar ve sıkı bir at kuyruğu beliriyor.'],
       ['cansu', 'Muhteşem. Gerçekten. Bir ajansa bu festivali yaptırmak bir milyon tutardı. Siz bedavaya yaptınız.'],
-      ['cansu', 'Ortaklık konuşmuştuk. Hazırladım: dokuz milyonun dördünü biz koyarız. Yüzde kırk dokuz hisse, logo yanyana. Rıza Bey’in yüzü bizde.', 'k6_plan_cansu'],
-      ['cansu', 'Size bir teklifim var. Dokuz milyonun dördünü biz koyarız. Karşılığında yüzde kırk dokuz hisse. Logo yanyana.', '!k6_plan_cansu'],
+      ['cansu', 'Ortaklık konuşmuştuk. Hazırladım: dokuz milyonun dördünü biz koyarız. Yüzde kırk dokuz hisse, logolar yan yana. Rıza Bey’in yüzü bizde.', 'k6_plan_cansu'],
+      ['cansu', 'Size bir teklifim var. Dokuz milyonun dördünü biz koyarız. Karşılığında yüzde kırk dokuz hisse. Logolar yan yana.', '!k6_plan_cansu'],
       [N, 'Melis Cansu’nun önüne geçiyor, kollarını kavuşturuyor. “Yüzde kırk dokuz bugün” diyor. “Yarın yüzde elli bir olur.”'],
       [N, 'Cansu gülümsüyor ve bir dosyayı tezgâha bırakıyor. Dosyanın kapağında turuncu bir tost dilimi var.']],
       ipucu: 'Bu dosyayı açarsan içindeki rakamlar aklından çıkmayacak.',
@@ -205,7 +205,7 @@ export const bolum7 = {
 
     g3b: { set: 'kafe', on: ['cansu', 'melis'], lines: [
       [N, 'Cansu başını sallayıp dosyayı Melis’in eline tutuşturuyor. “Bir hafta” diyor. “Sonra fiyat değişir.” Melis dosyayı tezgâhın altına, kasanın yanına koyuyor.', 'k7_cansu_dinle'],
-      [N, 'Cansu dosyayı geri alıyor. Kapıda durup dönüyor; yüzündeki gülümseme ilk kez kayboluyor. “Bunu ben kişisel almam” diyor. “Ama müdürüm alır.”', 'k7_cansu_red'],
+      [N, 'Cansu dosyayı geri alıyor. Kapıda durup dönüyor; yüzündeki gülümseme ilk kez kayboluyor. “Ben bunu kişisel almam” diyor. “Ama Maslak’ta kimse unutmaz.”', 'k7_cansu_red'],
       [N, 'Telefonun çalıyor. Annen. Sesi titriyor ama bu kez başka türlü.'],
       [N, '“Çıktı” diyor annen. “Doktor iyi dedi. Uyandı. İlk sorduğu şey dükkân.”'],
       [N, 'Sokakta bir alkış kopuyor. Biri duymuş, biri söylemiş; Sevgül Teyze megafonu kapıp “Rıza çıktı!” diye bağırıyor.']],
@@ -231,7 +231,7 @@ export const bolum7 = {
       next: 'g3c' },
 
     g3c: { set: 'sokak', mood: 'gece', on: ['tuncay', 'melis', 'kerem'], lines: [
-      [N, 'Gece on. Festival bitiyor. Elli metrelik masa dağınık: peçeteler, bardaklar, unutulmuş bir şemsiye, bir de kumbara.'],
+      [N, 'Gece on. Festival bitiyor. Elli metre boyunca masalar dağınık: peçeteler, bardaklar, unutulmuş bir şemsiye, bir de kumbara.'],
       [N, 'Tuncay masaları topluyor; kendi masalarını kendi kaldırımına, seninkileri seninkine. Yirmi beş yıldır ilk kez hiçbirini karıştırmıyor.'],
       ['melis', 'Bugün iki milyon dört yüz bin. Hisse olarak. Tek günde.', 'k6_yardim_kabul'],
       ['melis', 'Bugün bir milyon dokuz yüz bin. Hisse olarak. Zarfı almasaydın da mahalle geldi.', 'k6_yardim_red'],
@@ -263,12 +263,12 @@ export const bolum7 = {
       next: 'g3d' },
 
     g3d: { set: 'hastane', mood: 'gece', on: ['melis', 'kerem'], lines: [
-      [N, 'Gece on bir. Hastanenin koridorunda bekliyorsun. Rıza Dayı bir kez uyanıp seni gördü, folyoya sarılı tostu gördü ve “Yarın yerim” dedi.'],
+      [N, 'Gece on bir. Hastanenin koridorunda bekliyorsun; elinde folyoya sarılı bir tost var.'],
       [N, 'Doktor kapıda kısa bir konuşma yapıyor: iki damar, üç saat fazladan, ama kalp güçlü. “İnatçı bir kalp” diyor. “Bu yaşta pek görmem.”'],
-      [N, 'Annen kapıya kadar gelip Rıza Dayı’nın elini öpüyor, sonra kimse görmesin diye koridorun sonundaki pencereye gidip ağlıyor.'],
-      [N, 'Annen eve gitti, sabah gelecek. Koridorda yalnız değilsin; Melis ve Kerem de peşinden gelmiş, ikisi de birbirinin orada olacağını bilmiyormuş.'],
+      [N, 'Annen Rıza Dayı’nın elini öpüp odadan çıkıyor, kimse görmesin diye koridorun sonundaki pencerenin önünde bir süre ağlıyor.'],
+      [N, 'Sonra eve gidiyor, sabah gelecek. Koridorda yalnız değilsin; Melis de Kerem de peşinden gelmiş, ikisi de ötekinin orada olacağını bilmiyormuş.'],
       [N, 'Kapının camından Rıza Dayı’yı görüyorsun. Gözleri kapalı, bıyığı yastığın üstünde; bir eli battaniyenin dışında, avucu açık.'],
-      [N, 'Hemşire içeri girmene bir dakika izin veriyor. Folyolu tostu komodinin üstüne bırakıyorsun; Rıza Dayı gözünü açmadan burnunu kıpırdatıyor.'],
+      [N, 'Hemşire içeri girmene bir dakika izin veriyor. Folyolu tostu komodinin üstüne bırakıyorsun. Rıza Dayı gözünü açmadan burnunu kıpırdatıp “Yarın yerim” diye mırıldanıyor.'],
       [N, 'Melis kahvesini, Kerem simidini uzatıyor. İkisi de bir an birbirine bakıyor, sonra sana.']],
       ipucu: 'Bu koridorda kimi yanında tuttuğun, ilerde kimin yanında kalacağını söyleyecek.',
       choices: [
@@ -282,7 +282,7 @@ export const bolum7 = {
       [N, 'İkisi de gidiyor. Koridorda sen ve Rıza Dayı’nın odasından gelen monitör sesi kalıyor. Bir ara kapıdan bakıyorsun; Rıza Dayı uykusunda tost makinesinin kapağını kapatır gibi elini oynatıyor.', 'koridor_riza'],
       [N, 'Gece yarısı telefonuna bir e-posta düşüyor. Gönderen Hikmet Bey’in avukatı, konu: “Satış Bildirimi.”'],
       [N, 'TostLab teklifini güncellemiş. Yeni fiyat on milyon beş yüz bin. Otuz günlük süre bugünden başlıyor.'],
-      [N, 'Melis’in tablosundaki hedef bir gecede bir buçuk milyon büyüdü. Yirmi dokuz gün kaldı.']],
+      [N, 'Melis’in tablosundaki hedef bir gecede bir milyon üç yüz bin büyüdü. Yirmi dokuz gün kaldı.']],
       gelecek: 'Hedef on buçuk milyon, Feriköy her kapıdan bir hisse topluyor ve elektrikler tam gece festivalinin ortasında kesiliyor.' }
   }
 };

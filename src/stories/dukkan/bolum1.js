@@ -50,7 +50,7 @@ export const bolum1 = {
     a0c: { set: 'sokak', mood: 'safak', on: ['riza', 'sevgul'], lines: [
       [N, 'Saat yedide köşeden çiçekli elbiseli, filelerini iki eline almış bir kadın çıkıyor. Doğruca köşedeki tahta tabureye oturuyor.'],
       ['sevgul', 'Çay. Açık olsun, iki şeker. Rıza bilir. Sen yeğeni misin? Hıh. Bakalım.'],
-      [N, 'Sevgül Teyze. Rıza Dayı söylemişti: o tabure kırk yıldır onun ve çayının parasını hiç ödememiş.'],
+      [N, 'Sevgül Teyze. Rıza Dayı anlatmıştı: o tabure kırk yıldır onun, çayının parasını da bir kez olsun ödemedi.'],
       ['sevgul', 'Bu sokakta dükkân üç kişiyle ayakta durur: Rıza’yla, benimle, bir de karşıdakiyle. Karşıdakini görürsün.'],
       [N, 'Çayı tabağına döküp üflüyor. Rıza Dayı’ya bakıp “Doktor ne dedi?” diye soruyor; Rıza Dayı “Dükkân yok dedi” diye cevap veriyor.'],
       ['sevgul', 'Dükkân yok da sen niye buradasın? Hıh. Sen de bu tabureden kalkmazsın, ben bilirim.']],
@@ -116,19 +116,19 @@ export const bolum1 = {
     a2b: { set: 'sokak', on: ['tuncay', 'riza'], lines: [
       [N, 'Tepsiyle karşıya geçtiğinde Tuncay mikrofonu indiriyor. Bir tostu alıp ısırıyor, uzun uzun çiğniyor.', 'tuncay_ziyaret'],
       ['tuncay', 'Kaşarı az koymuşsun, Rıza abi daha bol koyardı. Ama ekmek iyi. Al, ayranın. Komşuya bedava olmaz, komşuya ikram olur.', 'tuncay_ziyaret'],
-      [N, 'Sesini yükseltince Tuncay bir an susuyor, sonra mikrofona eğiliyor: “Çay mı? O zaman bizde turşu suyu da bedava!” Öğlene kadar sokak panayır yerine dönüyor.', 'tuncay_ayran'],
+      [N, 'Sen bağırınca Tuncay bir an susuyor, sonra mikrofona eğiliyor: “Çay mı? O zaman bizde turşu suyu da bedava!” Öğlene kadar sokak panayır yerine dönüyor.', 'tuncay_ayran'],
       [N, 'İçeride kalıp tost yapıyorsun. Tuncay bir saat daha bağırıyor, sonra sesi kısılıyor. Karşıdan sana bakıp omuz silkiyor.', 'tuncay_yok'],
       ['tuncay', 'Bir şey diyeyim mi? Rıza abiyle yirmi beş yıl kavga ettik. Sen de kavga edeceksin. Ama kaşarı sen getirirsen ben de ekmeği getiririm.', 'tuncay_ziyaret'],
       [N, 'Akşama kadar iki dükkânın arasında bardaklar, tepsiler, bir de Sevgül Teyze gidip geliyor. Kasada çay parası yerine gülüşmeler birikiyor.', 'tuncay_ayran'],
       ['riza', 'Gürültücüdür ama iyi adamdır. Bir gün ona ihtiyacın olacak, görürsün.'],
-      [N, 'Saat on birde dükkânın önüne kapısında belediye logosu olan beyaz bir araba yanaşıyor. İnen genç adam önce kaldırımdaki iki masaya, sonra elindeki metreye bakıyor.']],
+      [N, 'Saat onda kapısında belediye logosu olan beyaz bir araba dükkânın önüne yanaşıyor. İnen genç adam önce kaldırımdaki iki masaya, sonra elindeki metreye bakıyor.']],
       next: 'a3' },
 
     a3: { set: 'sokak', on: ['kerem', 'riza'], sure: 10, lines: [
       ['kerem', 'Günaydın. Zabıta Kerem. Masalarınız kaldırımın yüzde altmışını kapatıyor. Yönetmelik yüzde otuz diyor.'],
-      [N, 'Bunu ezberlemiş gibi, her kelimeyi yerine koyarak söylüyor. Makbuz koçanı koltuğunun altında.'],
+      [N, 'Yönetmeliği ezbere biliyor, her kelimenin üstüne basa basa söylüyor. Makbuz koçanı koltuğunun altında.'],
       ['riza', 'Kerem oğlum, kırk yıldır bu masalar burada! Rahmetli baban da bu masada çay içerdi.'],
-      ['kerem', 'Babam ceza da yerdi Rıza Amca. Hatırlıyorum.'],
+      ['kerem', 'Babam o masaya ceza da yazardı Rıza Amca. Hatırlıyorum.'],
       [N, 'Kerem’in gözü bir an tezgâhtaki makineye, cızırdayan kaşara kayıyor. Sonra hemen koçana dönüyor.'],
       [N, 'Ceza bin iki yüz lira. Kalemin ucu kâğıda değmek üzere.']],
       ipucu: 'Kerem kuralları sever. Ama gözü tezgâhta kaldı.',
@@ -147,7 +147,7 @@ export const bolum1 = {
       next: 'a3c' },
 
     a3c: { set: 'kafe', on: ['sevgul', 'riza'], lines: [
-      [N, 'Kerem gidince Sevgül Teyze taburesini biraz daha kapıya çekiyor. Kimse istemediği hâlde sabah haberleri başlıyor.'],
+      [N, 'Kerem gidince Sevgül Teyze taburesini biraz daha kapıya çekiyor. Kimse sormadığı hâlde mahallenin sabah haberlerini sıralamaya başlıyor.'],
       ['sevgul', 'Üç numaranın gelini hamile, daha kimse bilmiyor. Ben eczanede gördüm. Manav Hilmi’nin oğlu da yine sınavı kaçırmış.'],
       ['riza', 'Sevgül, çocuğa ilk gün bu kadar haber yükleme. Daha kasayı açmayı bilmiyor.'],
       ['sevgul', 'Öğrensin. Bu mahallede tost yapmak kolay, kimin ne yaptığını bilmek zor.'],
@@ -159,7 +159,7 @@ export const bolum1 = {
       next: 'g1sira' },
 
     g1sira: { set: 'kafe', on: ['riza', 'sevgul'], lines: [
-      [N, 'Saat on, emekliler saati. Önce gazetesiyle Necmettin Bey geliyor, ardından tabağıyla Sevgül Teyze, sonra köpeğiyle Hayri Amca, en son da nefes nefese Fikriye Teyze.'],
+      [N, 'Saat on bir, emekliler saati. Önce gazetesiyle Necmettin Bey geliyor, ardından tabağıyla Sevgül Teyze, sonra köpeğiyle Hayri Amca, en son da nefes nefese Fikriye Teyze.'],
       ['riza', 'Bu saatte sipariş geliş sırasıyla verilir. Karıştırırsan Necmettin küser, Fikriye ağlar, köpek havlar.']],
       ipucu: 'Gazete, tabak, köpek, nefes nefese. Geliş sırası bu.',
       oyun: { tur: 'sira', soru: 'Emekliler saati. Siparişleri geliş sırasıyla ver.', hata: 3, kartlar: [
@@ -175,7 +175,7 @@ export const bolum1 = {
       ['melis', 'Maslak’tan buraya metroyla kırk dakika. Ya bu tost çok iyi olacak ya da ben delirdim.'],
       [N, 'Yaka kartını çıkarıp çantasına koyuyor. Sonra laptopunu açıp sana bir tablo gösteriyor.'],
       ['melis', 'Mesajlarından çıkardım: kaşar, ekmek, gaz, kira. Bir de emekli tostu. Kırmızı satır o.'],
-      [N, 'Tostunu yapıyorsun. Melis ilk lokmadan sonra bir süre konuşmuyor, sonra “Tamam” diyor. “Bu tost bir sebep.”']],
+      [N, 'Tostunu yapıyorsun. Melis ilk lokmadan sonra bir süre konuşmuyor, sonra “Tamam” diyor. “Bu tost kırk dakikaya değer.”']],
       ipucu: 'Melis buraya tost için gelmedi. Ne için geldiğini sen belirleyeceksin.',
       tepki: [{ satir: 4, secenekler: [{ t: 'Sen yine yapmışsın.', y: 1, ifade: 'gulumse', cevap: 'Yapmadan duramıyorum, biliyorsun.' }, { t: '(tabloya bak)', y: 0 }, { t: 'Kırmızı satırı sil.', y: -1, cevap: 'Silersem gerçek değişmez ama.' }] }],
       choices: [
@@ -189,10 +189,10 @@ export const bolum1 = {
       ['melis', 'Danışman mı? Tamam. İlk tavsiyem şu: emekli tostunu kimseye anlatma, sadece yap.', 'melis_fikir'],
       [N, 'Melis tezgâhın kırk yıllık çiziklerinde parmağını gezdiriyor, sesini alçaltıyor.'],
       ['melis', 'Kimseye söyleme. Ben de bir istifa mektubu yazdım. Taslaklarda duruyor, gönderemiyorum.'],
-      [N, '“Neden?” diye soruyorsun. Melis omuz silkiyor; kredi kartının borcunu, annesinin kirasını, bir de kendi korkusunu sayıyor. En sonuncusunu en kısık sesle.'],
+      [N, '“Neden?” diye soruyorsun. Melis omuz silkiyor; kredi kartının borcunu, annesinin kirasını, bir de kendi korkusunu sayıyor. Sonuncusunu en kısık sesle söylüyor.'],
       ['melis', 'Sen nasıl yaptın? Gerçekten soruyorum. O sabah toplantıda ne oldu da kalktın?'],
-      [N, '“Bilmiyorum” diyorsun. “Sadece bir an, yirmi ikinci kattan aşağı bakınca hiçbir şeyin benim olmadığını fark ettim.”'],
-      [N, 'Rıza Dayı kapıdan başını uzatıyor: “Burası doldu mu, bir tane daha mı açacağız?” Melis gülerek çantasını alıyor.'],
+      [N, '“Bilmiyorum” diyorsun. “Yirmi ikinci kattan aşağı baktım, oradaki hiçbir şeyin benim olmadığını gördüm. O kadar.”'],
+      [N, 'Rıza Dayı kapıdan başını uzatıyor: “Çaylar soğuyor, içeride toplantı mı var?” Melis gülerek çantasını alıyor.'],
       ['melis', 'Yarın yine gelirim. Bu arada, Selçuk Bey senin sunumunu kendi sunumu diye anlattı.']],
       next: 'a4m' },
 
@@ -203,7 +203,7 @@ export const bolum1 = {
       ['melis', 'Kimse okumuyor. İki yüz kişinin önünde “sinerijk” dedi, alkış aldı.'],
       [N, 'Melis gülüyor ama gülüşü çabuk sönüyor. Çantasından yaka kartını çıkarıp parmaklarının arasında çeviriyor.'],
       ['melis', 'Sen bu sabah tabela taktın. Ben bu sabah bir e-postaya “bilginize” yazdım. Sence hangisi daha ağır?'],
-      [N, '“Tabela” diyorsun. “Ama tabeladan düşen harf kimseyi bilgiye eklemiyor.” Melis bu sefer gerçekten gülüyor.'],
+      [N, '“Tabela ağır” diyorsun. “Ama en azından tabela kimseyi bilgiye eklemiyor.” Melis bu sefer gerçekten gülüyor.'],
       ['melis', 'Tamam, gidiyorum. Saat ikide toplantım var. Konusu da tahmin et ne?']],
       tepki: [{ satir: 7, secenekler: [{ t: 'Sinerji.', y: 1, ifade: 'kahkaha', cevap: 'Bildin. Ödülün yok.' }, { t: '(omuz silk)', y: 0 }, { t: 'Beni ilgilendirmez.', y: -1, cevap: 'İlgilendirirdi. Altı ay önce.' }] }],
       next: 'a4c' },
@@ -245,7 +245,7 @@ export const bolum1 = {
 
     a5: { set: 'kafe', on: ['riza'], lines: [
       [N, 'Akşam sekiz. Kepengi yarıya indirip kasayı sayıyorsun: bozukluklar, onluklar, birkaç yirmilik. Masraflar çıkınca elinde yüz yirmi lira kalıyor.', '!k1_emekli_zam'],
-      [N, 'Akşam sekiz. Kepengi yarıya indirip kasayı sayıyorsun. Zamlı tost kasayı biraz doldurmuş, ama öğleden sonra iki emekli içeri bakıp yürüyüp gitti.', 'k1_emekli_zam'],
+      [N, 'Akşam sekiz. Kepengi yarıya indirip kasayı sayıyorsun. Zamlı tost kasayı biraz doldurmuş, ama öğleden sonra iki emekli camdan fiyata bakıp yürüdü gitti.', 'k1_emekli_zam'],
       [N, 'Rıza Dayı kepengin altından eğilip içeri giriyor. Bütün gün dışarıda oturdu; şimdi elini makinenin hâlâ sıcak kapağına koyuyor.'],
       ['riza', 'Kırk yıl önce ilk akşam ben de saydım. Doksan lira çıktı, ağladım. Sonra ertesi sabah yine açtım.'],
       [N, 'Paraları ona uzatıyorsun ama almıyor. Bozuklukları tek tek üst üste dizmeni, kâğıtları da yüzleri aynı tarafa bakacak şekilde katlamanı istiyor.'],
@@ -261,7 +261,7 @@ export const bolum1 = {
       ['anne', 'O maaşı bırakıp tost satacaksın yani. Babana söylesem mezarında döner.'],
       [N, '“Babam kendi dükkânını açmıştı” diyorsun. Annen bir an duruyor, sonra dolmanın limonunu sıkmaya devam ediyor.'],
       ['anne', 'Açtı ve iki yıl sonra kapattı. Ben de o iki yılı unutmadım. Sabahları kasayı ben sayardım, akşamları da borcu.'],
-      [N, 'Sesi sert ama gözü tabağında. Sana bakmadan, kızgınlığının arkasındaki merakı saklamaya çalışıyor.']],
+      [N, 'Sesi sert ama gözü tabağında. Sana bakmadan dolmasını kesiyor, sonra ikinci kez soruyor: “Kaç para?”']],
       ipucu: 'Annen kızmaya hazır. Neye kızacağını sen seçiyorsun.',
       choices: [
         { t: '“Yüz yirmi lira anne. Batabilirim. Ama ilk defa sabah kalkmak istedim.”', to: 'a6b', set: 'anne_gercek', guven: { kasa: +1 } },
@@ -274,7 +274,7 @@ export const bolum1 = {
       [N, '“Kasayı nereden biliyorsun?” diyorsun. Annen omuz silkiyor. “Rıza aradı” diyor. “Senden önce.”', 'anne_tatli'],
       [N, 'Annen bileziğini çıkarıp masaya, tabağının yanına koyuyor. Yıllardır bileğinden çıkardığını görmedin.'],
       ['anne', 'Bunu Rıza düğünümde taktı. O dükkânın ilk iyi yılında. “Bir gün lazım olursa boz” dedi. Hiç lazım olmadı.'],
-      [N, 'Bileziği geri takıyor ve konuyu kapatmak için çorbanın tuzunu soruyor. Ama bilezik bu akşam bir kez masaya kondu, bunu ikiniz de biliyorsunuz.'],
+      [N, 'Bileziği geri takıyor ve konuyu kapatmak için dolmaların tuzunu soruyor. Ama bilezik bu akşam bir kez masaya kondu, bunu ikiniz de biliyorsunuz.'],
       [N, 'Telefonun titriyor. Rıza Dayı yazmış: “Kapının altında bir zarf var. Ev sahibinden. Gel.”'],
       [N, 'Annenle göz göze geliyorsunuz. Annen dolma tabağını kenara itip ayağa kalkıyor. “Ben de geliyorum” diyor.']],
       next: 'a7' },
@@ -287,7 +287,7 @@ export const bolum1 = {
       ['riza', 'Hikmet böyle yapmazdı. Kırk yıl önce bu dükkânı beraber açtık biz. Bu onun eli değil.'],
       [N, '“Ortak mıydınız?” diye soruyorsun. Rıza Dayı başını sallıyor; ilk makinenin parasını beraber biriktirdiklerini, sonra bir kavgayla ayrıldıklarını anlatıyor.'],
       ['riza', 'Kavganın sebebini ikimiz de unuttuk. Ama küslüğü unutmadık. Otuz beş yıldır kirayı bankaya yatırırım, yüzünü görmem.'],
-      [N, 'Annen mektubu elinden alıp ikinci kez okuyor, gözlüğünü çıkarıp bir daha okuyor. Bankacı alışkanlığı.'],
+      [N, 'Annen mektubu elinden alıp okuyor, gözlüğünü çıkarıp bir daha okuyor. Otuz yıllık bankacı, imzaya bakmadan geçmiyor.'],
       ['anne', 'Hikmet bunu kendi yazmamış. Bu bir avukatın dili. Birisi bu dükkânı istiyor.'],
       [N, 'Kepengin dibinde, zarfın düştüğü yerde parlak turuncu bir çıkartma görüyorsun. Üstünde bir tost dilimi çizilmiş ve altında tek kelime var: “Yakında.”'],
       [N, 'Rıza Dayı çıkartmaya bakıyor, sonra zarfı katlayıp gömleğinin cebine koyuyor. Uzun süre karşı kaldırımdaki karanlığa bakıyor.']],

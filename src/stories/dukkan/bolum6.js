@@ -38,7 +38,7 @@ export const bolum6 = {
       [N, 'Gece on bir. Şişli Etfal’in acil koridorunda floresan ışıkları vızıldıyor; plastik sandalyelerde yorgun yüzler bekliyor.'],
       [N, 'Annen terlikleriyle koşarak geliyor. Saçları dağınık, hırkasını ters giymiş, bileziğini sıkıca tutuyor.'],
       ['anne', 'Nerede? Ne dediler? Konuştu mu?'],
-      [N, 'Doktor bir saat önce çıktı: kalp krizi, ikinci kez. Yoğun bakımdalar, sabaha kadar bir şey söylenemezmiş.'],
+      [N, 'Doktor bir saat önce çıktı: kalp krizi, ikinci kez. Yoğun bakıma almışlar, sabaha kadar bir şey söylenemezmiş.'],
       ['anne', 'Abim inatçıdır. Kırk yıl o dükkânı açtı, bu gece de gözünü açar. Açmak zorunda.'],
       [N, 'Avucunda hâlâ o kâğıt var. Ter içinde kalmış, kenarları yumuşamış. Rıza Dayı “oku” dedi ama annen yanında ve ikiniz de yorgunsunuz.']],
       ipucu: 'Rıza Dayı bu kâğıdı kırk yıl sakladı. Kiminle okuyacağın da bir karar.',
@@ -78,7 +78,7 @@ export const bolum6 = {
       [N, 'Beş dakika izin veriyorlar. Önlük, maske, galoş giyip giriyorsun. Rıza Dayı seni görünce “Kepenk?” diye soruyor.'],
       [N, '“Açık” diyorsun. Rıza Dayı gözlerini kapatıp bir süre öyle kalıyor. Monitördeki çizgi biraz yavaşlıyor.', '!kepenk_kapat'],
       [N, '“Bugün kapalı” diyorsun. Rıza Dayı gözlerini açıp tavana bakıyor. “Yarın açılsın” diyor. “Bir gün olur. İki gün olmaz.”', 'kepenk_kapat'],
-      [N, 'Sabah dokuzda telefonuna bir fotoğraf geliyor: dükkânın önünde kuyruk var ama kuyruk değil bu. Mahallenin yarısı orada.']],
+      [N, 'Sabah dokuzda telefonuna bir fotoğraf geliyor: dükkânın önü kalabalık ama bu müşteri kuyruğu değil. Mahallenin yarısı orada.']],
       next: 'f1c' },
 
     f1c: { set: 'hastane', on: ['anne'], lines: [
@@ -164,7 +164,7 @@ export const bolum6 = {
     g6sohbet_iyi: { set: 'kafe', mood: 'gece', lines: [
       [N, 'Menü tahtasına gidip tebeşirle yeniden yazıyorsun: “Emekli tostu 30.” Altını iki kez çiziyorsun.', 'k1_emekli_zam'],
       [N, 'Menü tahtasındaki “Emekli tostu 30” yazısının üstünden bir kez daha geçiyorsun. Tebeşir bitmek üzere.', '!k1_emekli_zam'],
-      [N, 'Ertesi sabah, bilmeden verdiğin bu söz yüzünden kasada bir delik daha açılacak. Ama bu gece bir monitör biraz daha yavaş atıyor.']],
+      [N, 'Bu söz yarın kasada bir delik daha açacak. Ama bu gece yoğun bakımda bir monitör biraz daha yavaş atıyor.']],
       next: 'f2e' },
 
     g6sohbet_kotu: { set: 'kafe', mood: 'gece', lines: [
@@ -196,7 +196,7 @@ export const bolum6 = {
       [N, 'Madde geçerliymiş. Satış bildirimi yazılı yapıldığı gün otuz günlük süre başlıyor; o süre içinde parayı bulursan dükkân senin.'],
       ['melis', 'Üç yol var. Kredi: yirmi yıl, faiz yüksek. Ortak: bir yatırımcı, ama hissesini ister. Bir de üçüncüsü.'],
       ['anne', 'Hisse. Mahalle hissesi. Her kapıdan biraz. Babanın zamanında kooperatif böyle kurulmuştu.'],
-      [N, 'Melis’in tablosunda üç sütun var. Üçüncü sütunun başında Cansu’nun adı yazıyor; ortak sütununu o doldurmuş.']],
+      [N, 'Melis’in tablosunda üç sütun var: kredi, mahalle, ortak. Ortak sütununun başına Cansu’nun adını yazmış.']],
       ipucu: 'Parayı kimden bulursan, dükkân biraz da onun olur.',
       choices: [
         { t: '“Mahalle hissesi. Bu dükkân zaten mahallenin, kâğıt üstünde de olsun.”', to: 'f3b', set: 'k6_plan_hisse', guven: { mahalle: +2 }, adim: 'd6_yan.plan',
@@ -234,7 +234,7 @@ export const bolum6 = {
 
     f4: { set: 'apartman', on: ['hikmet', 'ozan', 'anne'], lines: [
       [N, 'Bomonti, on dördüncü kat. Kapıyı bu kez Hikmet Bey açıyor: gri saçlı, gözlüklü, yeleği iliklenmiş bir emekli öğretmen.'],
-      [N, 'Annenizi görünce bir an duraksıyor. “Nuran” diyor. “Kırk yıl olmuş.” Sonra kenara çekiliyor.'],
+      [N, 'Anneni görünce bir an duraksıyor. “Nuran” diyor. “Kırk yıl olmuş.” Sonra kenara çekiliyor.'],
       [N, 'Salonda koltukta Ozan oturuyor. Seni görünce telefonunu bırakıp ayaklarını halının altına çekiyor.'],
       [N, 'Duvarda soğuk açılıştaki fotoğraf asılı: iki bıyıklı genç, bir dükkânın önünde. Biri Rıza, biri Hikmet.']],
       next: 'g6kanit' },
@@ -246,7 +246,7 @@ export const bolum6 = {
       oyun: { tur: 'kanit', kim: 'hikmet', soru: 'Hikmet Bey’e ne gösteriyorsun?', esyalar: [
         { id: 'fis', delil: 'fare', sonuc: 'dogru', tepki: 'Hikmet Bey fişi okuyor. “Bomonti şubesi” diyor. “Bizim sitenin karşısı.” Ozan’a dönmüyor ama sesi değişiyor.' },
         { id: 'anahtar', delil: 'anahtar', sonuc: 'dogru', tepki: 'Hikmet Bey yüzünü buruşturuyor. “Yedek anahtar evraklarımın arasındaydı” diyor. “Evraklarıma bir tek ben bakarım. Bir de...”' },
-        { id: 'bagcik', ad: 'Beyaz bağcık', t: 'Taburenin ayağına dolanmış bulduğun, ucu turuncu şeritli bağcık.', if: 'g5_bagcik', sonuc: 'dogru', tepki: 'Hikmet Bey bağcığa bakıyor, sonra yavaşça Ozan’ın ayaklarına. Kimse bir şey söylemiyor.' },
+        { id: 'bagcik', ad: 'Beyaz bağcık', t: 'Kanepenin ayağına dolanmış bulduğun, ucu turuncu şeritli bağcık.', if: 'g5_bagcik', sonuc: 'dogru', tepki: 'Hikmet Bey bağcığa bakıyor, sonra yavaşça Ozan’ın ayaklarına. Kimse bir şey söylemiyor.' },
         { id: 'tutanak', ad: 'Zabıta tutanağı', t: 'Kerem’in denetim tutanağının fotoğrafı. Tarih, saat, imza.', sonuc: 'dogru', tepki: 'Hikmet Bey tutanağı okurken dudakları kıpırdıyor. Okumayı bitirince gözlüğünü çıkarıyor.' },
         { id: 'anahtarim', ad: 'Kendi anahtarın', t: 'Dükkânın ön kapısının anahtarı.', sonuc: 'yanlis', tepki: 'Hikmet Bey anahtara bakıyor. “Bu ön kapının” diyor. “Ben ön kapıyı hiç sormadım.”' },
         { id: 'tost', ad: 'Sevgül’ün tostu', t: 'Sevgül Teyze’nin yolda eline tutuşturduğu, folyoya sarılı kekikli emekli tostu.', sonuc: 'komik', tepki: 'Hikmet Bey folyoyu açıp kokluyor. “Rıza hâlâ kekik koyuyor mu?” diyor. Bir an gülümsüyor.' }] },

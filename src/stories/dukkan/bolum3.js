@@ -34,8 +34,8 @@ export const bolum3 = {
       [N, 'Saat altı. Kepengi kaldırdığında gıcırtı bu kez alkışa karışıyor. Kaldırımda yüzü aşkın kişi var ve kuyruk köşedeki fırının önüne kadar uzanıyor.'],
       [N, 'Kuyrukta öğrenciler, takım elbiseliler, bebek arabalı bir çift, elinde selfie çubuğuyla bir turist var. Fırıncı kapısının önünde ağzı açık bekliyor.'],
       ['riza', 'Bu ne? Seçim mi var? Yoksa birisi mi öldü?'],
-      ['emre', 'Rıza Dede, siz öldürdünüz! İnternet sizi konuşuyor. “Avokado ne lan” tişörtü bile yapmışlar.', 'k2_emre_al'],
-      ['emre', 'Rıza Dede, sabah beşte geldim kuyruğa girmek için, ama ben de kuyruğun on üçüncüsüyüm. İnternet sizi konuşuyor.', 'k2_emre_yok'],
+      ['emre', 'Rıza Dede, ortalığı yıktınız! İnternet sizi konuşuyor. “Avokado ne lan” tişörtü bile yapmışlar.', 'k2_emre_al'],
+      ['emre', 'Rıza Dede, kuyruğa girmek için sabah beşte geldim, yine de on üçüncüyüm. İnternet sizi konuşuyor.', 'k2_emre_yok'],
       [N, 'Dükkânda kırk kişilik ekmek, otuz kiloluk kaşar ve bir tane makine var. Yüz kişiyi doyurmaya yetmeyeceği belli.'],
       ['sevgul', 'Yavrum, ne yapacaksan çabuk yap. Bu kalabalık sabırlı değil, bir saate kavga çıkar.']],
       ipucu: 'Kuyruğun nasıl yönetildiğini bütün internet izleyecek. Mahalle de.',
@@ -56,7 +56,7 @@ export const bolum3 = {
       next: 'c0c' },
 
     c0c: { set: 'sokak', on: ['sevgul'], lines: [
-      [N, 'Saat sekizde kuyruğun ortasından bir çığlık yükseliyor. Hayri Amca’nın köpeği tasmasından kurtulmuş, selfie çubuklu turistin elindeki tostu kapmış.'],
+      [N, 'Tam o sırada kuyruğun ortasından bir çığlık yükseliyor. Hayri Amca’nın köpeği tasmasından kurtulmuş, selfie çubuklu turistin elindeki tostu kapmış.'],
       [N, 'Turist bir elindeki çubuğa, bir köpeğe bakıyor. Hayri Amca nefes nefese yetişip tasmayı yakalıyor; utancından kıpkırmızı.'],
       ['sevgul', 'Paşa! Bu köpek on iki yıldır sade ekmekten başka bir şey yemedi. Sizin tost ona bile gitmiş.'],
       [N, 'Kuyruk gülüyor ama herkes kendi tostunu biraz daha sıkı tutuyor. Turist hâlâ ne diyeceğini bilmiyor.']],
@@ -70,7 +70,7 @@ export const bolum3 = {
       [N, 'Genç kuyruğu atlayıp tezgâha yaslanıyor. Telefonunu çevirip sana bir profil gösteriyor: bir milyon iki yüz bin takipçi.'],
       [N, 'Kuyruktan bir uğultu yükseliyor. Biri “Sıraya gir!” diye bağırıyor, genç duymamış gibi yapıyor.'],
       [N, 'Rıza Dayı’yla bir video çekmek istiyor: “Feriköy’ün efsane tostçusu”. Karşılığında tostlar bedava olacak, bir de dükkânı etiketleyecek.'],
-      ['emre', 'Patron, bu adam ciddi bir hesap. Bir paylaşımı bizim bir aylık cironuz eder.', 'k2_emre_al'],
+      ['emre', 'Patron, bu adam ciddi bir hesap. Tek paylaşımı bizim bir aylık ciromuzu eder.', 'k2_emre_al'],
       [N, 'Emre kuyruktan sana el kol işaretleri yapıyor: “Kabul et” mi, “Sakın” mı, anlaşılmıyor.', 'k2_emre_yok'],
       [N, 'Rıza Dayı taburesinden genci süzüyor. Bastonunu iki elinin arasında yavaşça çeviriyor.']],
       ipucu: 'Kuyruktakiler seni izliyor. Bir milyon kişi de bu çocuğu.',
@@ -94,7 +94,7 @@ export const bolum3 = {
       ['tuncay', 'Ortak aldığımız kaşardan bende on kilo fazla var. Bugün senin, hesabı sonra yaparız. Faturayı ben keserim zaten.', 'kasar_ortak'],
       [N, 'Kuyruk Tuncay’ı alkışlıyor. Tuncay kızarıp bıyığını düzeltiyor, Rıza Dayı başını sallıyor: “Gördün mü? Ortak kaşar böyle günde lazım olur.”', 'kasar_ortak'],
       [N, 'Tuncay kapının önünden geçerken başını uzatıyor. “Kaşar mı bitti?” diye soruyor. “Bende var ama iki kat fiyatına. Ticaret bu.”', '!kasar_ortak'],
-      [N, 'Rıza Dayı “Alma” diyor. “Kaşarı karşıdan alırsan kokoreç kokar.” Kuyruğa yarın sabah yediyi söylüyorsun; kuyruk söylenerek dağılmaya başlıyor.', '!kasar_ortak'],
+      [N, 'Rıza Dayı “Alma” diyor. “Kaşarı karşıdan alırsan kokoreç kokar.” Kuyruğa “Yarın sabah yedide” diyorsun; kuyruk söylene söylene dağılmaya başlıyor.', '!kasar_ortak'],
       [N, 'Kalabalığın yarısı gitse de yarısı kaldırımda kalıyor. Biri Rıza Dayı’yla fotoğraf çektirmek için taburenin yanına çömeliyor, arkasından üç kişi daha.'],
       ['riza', 'Bu fotoğraflar kimin eline geçiyor yeğenim? Benim yüzüm artık kimin?'],
       [N, 'Köşeden beyaz zabıta arabası dönüyor. Bu kez Kerem yalnız değil; yanında göbekli, yaşlıca bir zabıta daha var ve ikisinin de elinde metre var.']],
@@ -112,7 +112,7 @@ export const bolum3 = {
         { t: '“Kalabalığı karşıya, Tuncay’ın kaldırımına alırım. Orası daha geniş.”', to: 'c2b', set: 'kerem_karsiya', guven: { mahalle: -1 } }] },
 
     c2b: { set: 'sokak', on: ['kerem', 'tuncay'], lines: [
-      [N, 'Kerem’in yüzünde bir şaşkınlık beliriyor. Yaşlı zabıtaya dönüp “Ceza değil, uyarı” diyor. “Yarına plan istiyorum. Ben yazarım.”', 'kerem_yardim'],
+      [N, 'Kerem’in yüzünde bir şaşkınlık beliriyor. Yaşlı zabıtaya dönüp “Ceza değil, uyarı” diyor. “Planı ben yazarım, yarın sabah uygulandığını görmek istiyorum.”', 'kerem_yardim'],
       [N, 'Kerem cezayı yazıyor ama koçandan koparırken bir an duraksıyor. “Yarın da böyle olursa tekrar yazmak zorunda kalırım” diyor. “Lütfen olmasın.”', 'kerem_cezaal'],
       [N, 'Kalabalığı karşıya yönlendirdiğinde Tuncay önlüğünü fırlatıyor. “Benim kaldırımım otopark değil!” diye bağırıyor. Kerem bu kez iki dükkâna da ceza yazıyor.', 'kerem_karsiya'],
       ['tuncay', 'Ben sana kuyruğu yarı yarıya bölelim dedim, kaldırımımı al demedim!', 'kerem_karsiya'],
@@ -120,7 +120,7 @@ export const bolum3 = {
       next: 'g3kerem' },
 
     g3kerem: { set: 'sokak', on: ['kerem'], lines: [
-      [N, 'Zabıta arabası köşeyi döner dönmez telefonun titriyor. Kerem daha arabadan inmeden yazmaya başlamış.']],
+      [N, 'Zabıta arabası köşeyi döner dönmez telefonun titriyor. Kerem arabaya biner binmez yazmaya başlamış.']],
       ipucu: 'Kerem kuralı sever. Kuralın içinde bir yer de arıyor.',
       oyun: { tur: 'sohbet', kim: 'kerem', soru: 'Zabıta Kerem kuyruk planı yazıyor.', akis: [
         ['kerem', 'Yönetmeliğe göre kuyruk duvar dibinde, tek sıra olmalı. Kaldırımın yüzde yetmişi yayaya kalır.'],
@@ -163,16 +163,16 @@ export const bolum3 = {
       [N, 'Sabah yedide kaldırımda bir kameraman ve mikrofonlu bir muhabir bekliyor. Haber sitesinin başlığının altına “canlı” yazılmış.'],
       [N, 'Muhabir mikrofonu sana uzatmadan önce Sevgül Teyze taburesinden kalkıp kameranın önüne geçiyor.'],
       ['sevgul', 'Saç mı çıkmış? Kırk yıldır bu dükkânda tost yiyorum. Bende saç kalmadı, tostta nasıl kalsın?'],
-      [N, 'Muhabir gülmemek için dudağını ısırıyor. Kameraman kamerayı titretiyor. Sevgül Teyze bir şey daha ekliyor.'],
+      [N, 'Muhabir gülmemek için dudağını ısırıyor, kameramanın omzundaki kamera sarsılıyor. Sevgül Teyze bir şey daha ekliyor.'],
       ['sevgul', 'Kim yazdıysa gelsin, yüzüme söylesin. Ben buradayım, saat yediden akşam altıya kadar.'],
       ['emre', 'Teyze, bu yayın şu an elli bin kişide. Biraz daha konuşur musunuz?', 'k2_emre_al'],
       [N, 'Emre kuyruğun başında kendi telefonuyla da çekiyor. Sevgül Teyze kameraya göz kırpınca muhabir bile gülüyor.', 'k2_emre_yok'],
-      [N, 'Muhabir gidiyor ama kuyruğun bir kısmı tostunu ısırmadan önce içine bakıyor. Bu bakış, sahte yorumların işe yaradığını gösteriyor.']],
+      [N, 'Muhabir gidiyor ama kuyruğun bir kısmı tostunu ısırmadan önce içine bakıyor. Sahte yorumlar işini görmüş.']],
       next: 'c3' },
 
     c3: { set: 'kafe', on: ['melis', 'riza'], soru: 'Sahte yorumların peşine düşecek misin?', lines: [
-      [N, 'Ertesi sabah kuyruk daha kısa ama kuyruktakilerin bir kısmı tostun içine bakıyor. Öğlen Melis laptopuyla geliyor, yorumları ekrana diziyor.'],
-      ['melis', 'Bunlar gerçek değil. Kırk kişi gece birde aynı cümleyi, aynı yazım hatasıyla yazmaz.'],
+      [N, 'Muhabir gidince kuyruk yarıya iniyor; kalanlar tostlarını sessizce yiyor. Öğlen Melis laptopuyla geliyor, yorumları ekrana diziyor.'],
+      ['melis', 'Bunlar gerçek değil. Kırk kişi gece üçte aynı cümleyi, aynı yazım hatasıyla yazmaz.'],
       ['melis', 'Bir haftam olsa hesapların ne zaman açıldığını, hangi telefondan yazıldığını bulabilirim. Ama bir haftam yok, işim var.', '!melis_arastir'],
       ['melis', 'Zaten senin için zinciri araştırıyorum. Bu da aynı işin parçası olabilir.', 'melis_arastir'],
       ['riza', 'Saç mı? Ben kırk yıldır kasket takıyorum. Saç çıkacak olsa benim bıyığım çıkar.'],
@@ -211,7 +211,7 @@ export const bolum3 = {
       ['cansu', 'Videonuza bayıldık. Gerçekten. Bu otantiklik satın alınamaz. Biz de satın almak istemiyoruz, ortaklık konuşmak istiyoruz.'],
       ['riza', 'Ortaklık mı? Ben son ortaklığımı seksen yedide bitirdim. Hâlâ küsüz.'],
       [N, 'Cansu gülüyor ama gözleri gülmüyor. Bakışı tabelada, semaverlerde ve köşedeki tahta taburede geziniyor.'],
-      [N, 'Çekmeceden sakladığın çıkartmayı çıkarıp kartın yanına koyuyorsun. Logo birebir aynı. Cansu ikisine bakıyor ve ilk kez bir an duraksıyor.', 'cikartma_sakla'],
+      [N, 'Çekmecede sakladığın çıkartmayı çıkarıp kartın yanına koyuyorsun. Logo birebir aynı. Cansu ikisine bakıyor ve ilk kez bir an duraksıyor.', 'cikartma_sakla'],
       [N, 'Melis’in dün geceki mesajı aklına geliyor: “Logo bir yerden tanıdık.” Şimdi nereden tanıdık olduğu belli.', 'cikartma_melis']],
       tepki: [{ satir: 4, secenekler: [{ t: 'Ne ortaklığı?', y: 0, cevap: 'Yarın Maslak’ta anlatayım, yirminci kat.' }, { t: '(kartı çevir)', y: 0 }, { t: 'Siz kimsiniz ya?', y: -1, cevap: 'Sizi en çok büyütecek kişiyim.' }] }],
       next: 'c4' },
@@ -232,12 +232,12 @@ export const bolum3 = {
     c4b: { set: 'kafe', on: ['cansu', 'riza', 'anne'], lines: [
       [N, 'Kartı cebine koyuyorsun. Cansu başını sallayıp gülümsüyor. “Harika” diyor. “Yarın görüşürüz.”', 'k3_kart_al'],
       [N, 'Kartın yırtılma sesi küçük dükkânda beklenenden yüksek çıkıyor. Cansu bir an yerinden kıpırdamıyor, sonra yere düşen yarıyı alıp çantasına koyuyor. “Hatıra” diyor.', 'k3_kart_yirt'],
-      [N, 'Rıza Dayı kartı alıp gözlüğünü takıyor, uzun uzun okuyor. Sonra kartı katlayıp çay ocağının altına, sallanan ayağın altına sıkıştırıyor. Ocak artık sallanmıyor.', 'k3_kart_riza'],
+      [N, 'Rıza Dayı kartı alıp gözlüğünü takıyor, uzun uzun okuyor. Sonra kartı katlayıp çay ocağının sallanan ayağının altına sıkıştırıyor. Ocak artık sallanmıyor.', 'k3_kart_riza'],
       ['riza', 'Kırk yıldır bu ocak sallanıyordu. İlk işe yarayan kartvizit.', 'k3_kart_riza'],
       [N, 'Akşam annen geliyor. Bankacı gözlüğü burnunda, gelir gelmez kasanın başına geçiyor.'],
       ['anne', 'Bu ne? Fiş yok, defter yok. Kırk yıl nasıl vergi verdiniz siz?'],
-      ['riza', 'Verdik ya. Gözüm kapalı verdik. Muhasebeci Kemal hesaplardı, ben imzalardım.'],
-      ['anne', 'Kemal öleli on yıl oldu abi.'],
+      ['riza', 'Verdik ya. Gözüm kapalı verdik. Muhasebeci Fevzi hesaplardı, ben imzalardım.'],
+      ['anne', 'Fevzi öleli on yıl oldu abi.'],
       ['riza', 'Ondan beri de pek hesap tutmadım, doğru.'],
       [N, 'Annen gözlüğünün üstünden ağabeyine bakıyor, sonra sana. Bir şey demiyor ama ertesi gün eline bir fiş koçanıyla geleceği belli.'],
       [N, 'Annen bir saat boyunca bozuklukları sayıp deftere yazıyor. Bugünün cirosu kırk bin, ama kaşar, ekmek ve ceza düşünce elde yedi bin kalıyor. Yine de rekor.']],
@@ -245,7 +245,7 @@ export const bolum3 = {
 
     c4d: { set: 'sokak', mood: 'gece', on: ['riza', 'tuncay'], lines: [
       [N, 'Gece kepenk inmiş, annen ve Emre gitmiş. Kaldırımda Rıza Dayı’nın taburesi ve Rıza Dayı var.'],
-      [N, 'Tuncay karşıdan geçip Sevgül Teyze’nin boş taburesine oturuyor. Yirmi beş yıldır ilk kez bu tabureye oturduğunu söylüyor, Sevgül duymasın.'],
+      [N, 'Tuncay karşıdan geçip Sevgül Teyze’nin boş taburesine oturuyor. “Yirmi beş yılda ilk kez oturuyorum” diyor. “Sevgül duymasın.”'],
       ['tuncay', 'TostLab dedin, değil mi? Geçen ay bir kız gelmiş, benim dükkânı da sormuş. “Satılık mı?” diye. Kovdum.'],
       ['riza', 'Bizimkini sormadılar. Bizimkini Hikmet’e sordular.'],
       [N, 'İkisi bir süre konuşmadan sokağa bakıyor. Bir kedi rögar kapağının üstünde uzanmış, ikisini de izliyor.'],
@@ -276,7 +276,7 @@ export const bolum3 = {
     c5: { set: 'kafe', mood: 'gece', on: ['riza'], son: true, lines: [
       [N, 'Rıza Dayı kalkıp kepengin altından içeri giriyor. Elini her akşam yaptığı gibi tost makinesinin kapağına koyuyor, sonra hızla geri çekiyor.'],
       ['riza', 'Bu çok sıcak. Fişini çektin mi?'],
-      [N, 'Fişi çektiğinden eminsin. Bezle sarıp tezgâhın altına koydun. Eğilip bakıyorsun: fiş prizde, bez yerde.'],
+      [N, 'Fişin çekildiğinden eminsin; kepengi indirirken bezine sarılı hâlde tezgâhın altında duruyordu. Eğilip bakıyorsun: fiş prizde, bez yerde.'],
       [N, 'Makinenin içinden ince bir duman yükseliyor. Kaşar kokusu değil, plastik ve yanık tel kokusu.'],
       ['riza', 'Çek şunu! Çek!'],
       [N, 'Fişi çektiğin anda makinenin içinden bir kıvılcım sıçrıyor ve dükkânın bütün ışıkları bir anda sönüyor.'],
@@ -284,6 +284,6 @@ export const bolum3 = {
       ['riza', 'Bunu ben kapattım. Akşam fişini ben çektim, bezine sardım. Kırk yıldır her akşam yaparım.'],
       [N, 'Fener ışığında arka kapıya bakıyorsun. Kapı kapalı, ama sürgüsü açık. Akşam sürgüyü çektiğini hatırlıyorsun.'],
       [N, 'Kırk yıllık makine tezgâhta, karanlıkta soğurken tıkırdıyor. Rıza Dayı’nın nefesi hızlanıyor.']],
-      gelecek: 'Tost makinesiz bir sabah, çadırlı bir kuyruk ve Maslak’ta, eski şirketinin iki kat üstünde seni bekleyen bir teklif.' }
+      gelecek: 'Tost makinesiz bir sabah, çadırlı bir kuyruk ve Maslak’ta, eski şirketinin iki kat altında seni bekleyen bir teklif.' }
   }
 };

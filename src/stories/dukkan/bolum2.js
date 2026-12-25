@@ -36,7 +36,7 @@ export const bolum2 = {
       ['ozan', 'Buyurun? Ha, Rıza dayımın yeğeni. Ben Ozan, Hikmet Bey’in yeğeniyim. Dayım dinleniyor, kimseyi kabul etmiyor.'],
       [N, 'Ozan kapıyı yarım açık tutuyor. Elinde protein içeceği var, ceketinin cebinden turuncu bir yaka kartının ucu görünüyor.'],
       ['ozan', 'Zam meselesi için geldiyseniz, bölgede çok hareket var. Büyük markalar Feriköy’le ilgileniyor. Dayım da artık yaşlandı, garanti istiyor.'],
-      [N, '“Hangi büyük markalar?” diye sormadan önce Ozan saatine bakıyor. Kapıyı kapatmak için bir bahane arıyor.']],
+      [N, '“Hangi büyük markalar?” diye soracakken Ozan saatine bakıyor. Kapıyı kapatmak için bahane aradığı belli.']],
       ipucu: 'Ozan’ın cebindeki kart sana bir şey söylüyor. Ona ne kadar belli edeceğine karar ver.',
       choices: [
         { t: '“Dayınıza bir not bırakayım.” Kibarca git.', to: 'b0b', set: 'ozan_not', guven: { kasa: +1 } },
@@ -76,10 +76,10 @@ export const bolum2 = {
 
     b1: { set: 'kafe', on: ['emre', 'riza'], soru: 'Emre’yi işe alacak mısın?', lines: [
       [N, 'Saat onda kapıda sırık gibi uzun, saçını tepede topuz yapmış bir genç beliriyor. Elinde bir kahve makinesi, sırtında bir halka ışık var.'],
-      ['emre', 'Merhaba! Emre ben, mesaj atmıştım. Vay, burası çok gerçek. Şu semaver! Şu tabure! İzin verirseniz bir story atayım mı?'],
+      ['emre', 'Merhaba! Emre ben, mesaj atmıştım. Vay, burası çok gerçek. Şu semaver! Şu tabure! Bir story atabilir miyim?'],
       [N, 'Rıza Dayı taburesinden doğruluyor. “Story ne?” diye soruyor, Emre telefonunu çevirip gösteriyor: üç yüz bin takipçi.'],
       ['emre', 'Barista sertifikam var. Latte art yaparım. Şu an Atatürk silueti çalışıyorum, biraz zor ama oluyor.'],
-      [N, 'Makineyi tezgâha koyup fişini arıyor. Rıza Dayı’nın semaverinin yanında kahve makinesi tuhaf duruyor ama yer de açıyor.'],
+      [N, 'Makineyi tezgâha koyup priz arıyor. Parlak kahve makinesi, Rıza Dayı’nın kararmış semaverinin yanında misafir gibi duruyor.'],
       ['riza', 'Kahve mi satacağız şimdi? Bu dükkânda kırk yıl çay içildi.'],
       [N, 'Emre’nin asgari ücreti ve sigortası Melis’in tablosuna göre ayda otuz bin demek. Kira üç katına çıkmışken bu az para değil.']],
       ipucu: 'Emre’yi alırsan dükkânın bir eli daha olur. Almazsan bütün yük sende kalır.',
@@ -90,7 +90,7 @@ export const bolum2 = {
           buyuk: 'Emre’ye kapıyı kapattın. Dükkânın yükü sende.' }] },
 
     b1b: { set: 'kafe', on: ['emre', 'melis'], lines: [
-      [N, 'Emre sevinçten tezgâha vuruyor, sonra yanlışlıkla semaverin muslukunu açıyor. Rıza Dayı “Başladık” diye söyleniyor ama bıyığının altında gülüyor.', 'k2_emre_al'],
+      [N, 'Emre sevinçten tezgâha vuruyor, sonra yanlışlıkla semaverin musluğunu açıyor. Rıza Dayı “Başladık” diye söyleniyor ama bıyığının altında gülüyor.', 'k2_emre_al'],
       [N, 'Emre’nin yüzü bir an düşüyor, sonra toparlanıyor. “Tamam patron” diyor. “Ama her gün gelirim, bir tost yerim, çekerim.”', 'k2_emre_yok'],
       [N, 'Öğlen Melis geliyor. Bugün daha yorgun; laptopunu açmadan önce ayakkabılarını tezgâhın altında çıkarıyor.'],
       ['melis', 'Hesapladım. Kira kırk beş bin olursa, emekli tostu otuzda kalırsa ve kahve satmazsan üç ay sonra kasan sıfır.', '!k1_emekli_zam'],
@@ -102,10 +102,10 @@ export const bolum2 = {
 
     b2: { set: 'kafe', on: ['riza', 'melis', 'sevgul'], soru: 'Menüye avokado girecek mi?', lines: [
       [N, 'Rıza Dayı ekrana bakmak için gözlüğünü takıyor. Sonra “avokado” kelimesini sesli okuyor, iki kere, sanki yabancı bir hastalığın adıymış gibi.'],
-      ['riza', 'Kırk yıl bu dükkânda kaşar, sucuk, yumurta yapıldı. Bir kere ton balığı denedim, bir hafta kimse benimle konuşmadı.'],
+      ['riza', 'Kırk yıl bu dükkânda kaşar, sucuk, yumurta yapıldı. Ton balığını anlattım sana, mahalle bir hafta selamımı almadı.'],
       ['melis', 'Rıza Bey, ton balığı yanlış zamandı. Avokado tam zamanı.'],
       ['sevgul', 'Avokado ne? O yeşil, ortasında top olan şey mi? Kızım bir kere aldı, üç gün pencerede bekletti.'],
-      [N, 'Herkes sana dönüyor. Dışarıda Tuncay kaldırımda sigara içiyor, kulağı bu taraftaki.'],
+      [N, 'Herkes sana dönüyor. Dışarıda Tuncay kaldırımda sigara içiyor, kulağı bu tarafta.'],
       [N, 'Avokado kasayı doldurabilir. Ama menü tahtası Rıza Dayı’nın kırk yıllık el yazısıyla duruyor ve sen tebeşiri elinde tutuyorsun.']],
       ipucu: 'Bu tahtayı herkes okuyacak: emekliler, rezidanstakiler ve tabelanın sahibi.',
       choices: [
@@ -115,7 +115,7 @@ export const bolum2 = {
           buyuk: 'Menü tahtasına avokado yazıldı. Rıza Dayı kapıya çıkıp oturdu.' }] },
 
     b2b: { set: 'kafe', on: ['riza', 'melis'], lines: [
-      [N, 'Melis laptopunu kapatıyor, ama kızgın değil. “Tamam” diyor. “O zaman başka bir yerden keseriz. Kaşardan mesela.”', 'k2_menu_klasik'],
+      [N, 'Melis laptopunu kapatıp omuz silkiyor. “Tamam” diyor. “O zaman başka bir yerden keseriz. Kaşardan mesela.”', 'k2_menu_klasik'],
       ['riza', 'Kaşardan kesilmez. Kaşar bu dükkânın kalbidir. Kesilecekse benim ilaçlarımdan kesin.', 'k2_menu_klasik'],
       [N, 'Tahtanın en altına küçük harflerle “Avokadolu tost 180” yazıyorsun. Rıza Dayı kalkıp kapının önüne, taburesine gidiyor ve sırtını dükkâna dönüyor.', 'k2_menu_avokado'],
       ['melis', 'Bir hafta bekle. Kasaya bakınca o da yumuşar.', 'k2_menu_avokado'],
@@ -181,7 +181,7 @@ export const bolum2 = {
       [N, 'Mutfak tezgâhın arkası demek: kırk yıllık makine, iki semaver, bir buzdolabı ve bir lavabo. Kerem kasketini çıkarıp koltuğunun altına alıyor.'],
       ['kerem', 'Neden buzdolabının arkasına bakmayayım Rıza Amca?'],
       ['riza', 'Kırk yıldır kimse bakmadı. Ne çıkacağını ben de bilmiyorum.'],
-      [N, 'Kerem bunu bir şaka olarak mı yoksa bir itiraf olarak mı alacağını bilemiyor. Sana dönüyor, dosyasını açıyor.']],
+      [N, 'Kerem bunun şaka mı itiraf mı olduğunu çözemiyor. Sana dönüp dosyasını açıyor.']],
       ipucu: 'Kerem kurala bakar. Ama kuralı nasıl karşıladığına da bakar.',
       choices: [
         { t: '“Buyurun, mutfak sizin. Buzdolabının arkasına da bakın, ben de merak ediyorum.”', to: 'b4b', set: 'kerem_mutfak', guven: { kerem: +2 } },
@@ -235,7 +235,7 @@ export const bolum2 = {
       ['melis', 'Ama bir şartım var. Bulursam bir avokadolu tost hakkım olacak. Klasik menüde olmasa bile.', 'melis_arastir'],
       [N, 'Melis omuz silkiyor. “Sen bilirsin” diyor, ama tablosunda bir hücreyi sarıya boyuyor ve yanına küçük bir soru işareti koyuyor.', 'melis_birak'],
       [N, 'Rıza Dayı kepengin altından çıkıp eve giderken Melis arkasından bakıyor. “Senin dayın bir şey biliyor” diyor. “Zincir deyince eli titredi.”'],
-      [N, 'Sen de fark ettin. Rıza Dayı’nın elinde simit değil, gömleğinin cebinden çıkardığı sarı ruhsat vardı ve onu sıkıca tutuyordu.']],
+      [N, 'Sen de görmüştün. Rıza Dayı simidi bırakınca gömleğinin cebinden sarı ruhsatı çıkarmış, avucunda sıkı sıkı tutuyordu.']],
       next: 'b4n' },
 
     b4n: { set: 'sokak', mood: 'gece', on: [], lines: [
@@ -267,7 +267,7 @@ export const bolum2 = {
         { t: 'Emre videoyu kendi bildiği gibi yükledi.', to: 'b5', set: 'g2_video_kendi' }] },
 
     b5: { set: 'kafe', mood: 'gece', on: ['riza', 'emre'], son: true, lines: [
-      [N, 'Gece on bir. Evdesin, yatakta, ayakların zonkluyor. On iki saat ayakta kalmak plazadaki on iki saatlik toplantılara hiç benzemiyor.'],
+      [N, 'Gece on bir. Kepenk yarıya inik, dükkânda tek başınasın; zonklayan ayaklarını karşı tabureye uzatmışsın. On beş saat ayakta durmak plazadaki toplantılara hiç benzemiyor.'],
       [N, 'Melis’ten bir link geliyor, altında tek kelime: “Bak.” Linki açıyorsun.'],
       [N, 'On beş saniyelik video. Rıza Dayı tost makinesinin başında, kaşları çatık. Arkadan Emre’nin sesi: “Avokadolu tost yapar mısınız?” Rıza Dayı: “Avokado ne lan?”'],
       [N, 'Altında sayaç dönüyor: yüz bin, üç yüz bin, bir milyon. Yorumlar Türkçe, Almanca, İspanyolca. Biri “Bu adam benim dedem” yazmış.'],
@@ -278,7 +278,7 @@ export const bolum2 = {
       [N, 'Sevgül Teyze gruba bir şey yazmamış. Sana ayrıca yazmış: “Nuri bugün eve çaysız döndü.”', 'veresiye_yok'],
       [N, 'Melis’in linkinin altında bir mesaj daha var: “Çıkartmadaki logo bir yerden tanıdık. Yarın bakarım.”', 'cikartma_melis'],
       [N, 'Bir de bilinmeyen bir hesaptan özel mesaj gelmiş, turuncu bir profil resmiyle: “Harika içerik! Bir görüşme ayarlayalım mı?” Mesajı açmadan bırakıyorsun.'],
-      [N, 'Sayaç bir buçuk milyonu geçiyor. Yarın sabah altıda kepengi kaldırdığında karşında kaç kişi olacağını düşünüyorsun ve uyuyamıyorsun.']],
+      [N, 'Sayaç bir buçuk milyonu geçiyor. Yarın sabah altıda kepengi kaldırdığında karşında kaç kişi olacağını düşünüyorsun. Kalkıp eve gitmek aklına bile gelmiyor.']],
       gelecek: 'Kuyruk köşeyi dönüyor, kaşar bitiyor, Zabıta Kerem kaldırımı ölçüyor ve kalabalığın içinde siyah takım elbiseli bir kadın kartvizit dağıtıyor.' }
   }
 };

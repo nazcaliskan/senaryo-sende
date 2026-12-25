@@ -130,7 +130,7 @@ export const bolum10 = {
     j0d: { set: 'sokak', on: ['hikmet', 'riza'], lines: [
       [N, 'Kerem sireni açmıyor, “resmî değil” diyor ama Şişli’ye sekiz dakikada varıyorsunuz. Rıza Dayı yol boyunca camdan dışarı bakıp gülüyor.', 'yol_kerem'],
       [N, 'Sandalyeyi iterek kestirme sokaklardan koşuyorsunuz. Bir kurye motorunu durdurup başparmağını kaldırıyor; turuncu montunda TostLab yazıyor.', 'yol_kos'],
-      [N, 'Minibüs trafikte ağır ağır ilerliyor. Sevgül Teyze şoföre her kavşakta yol gösteriyor; ikisi de yanlış, ama sonunda varıyorsunuz. Saat ona iki var.', 'yol_minibus'],
+      [N, 'Minibüs trafikte ağır ağır ilerliyor. Sevgül Teyze her kavşakta şoföre yol tarif ediyor, hepsi yanlış; yine de sonunda varıyorsunuz. Saat ona iki var.', 'yol_minibus'],
       [N, 'Noterin kapısında Hikmet Bey bekliyor. Telefonunda görüntülü bir arama açık; ekranda bir hastane yatağında on bir yaşlarında bir çocuk var.'],
       ['hikmet', 'Torunum. Selin. Rıza Dede’yi görmek istedi.'],
       [N, 'Selin’in yastığının yanında dün gönderdiğiniz kutu duruyor. Kapağında Rıza Dayı’nın titrek el yazısı okunuyor: “Kaşar bol olacak.”', 'selin_kutu'],
@@ -202,7 +202,7 @@ export const bolum10 = {
       [N, 'İmzadan sonra Kerem’e dönüyorsun. Kasketi koltuğunun altında, makbuz koçanı elinde.'],
       [N, 'Denetimde her şeyi anlattığın gün Kerem tutanağa “ihbar asılsız” yazmıştı. O tutanak bugün hâkimin önündeydi.', 'k5_denetim_anlat'],
       [N, 'Denetimde sustuğun gün Kerem kapıda bir şey demeden bakmıştı. Bugün yine bakıyor, ama başka türlü.', 'k5_denetim_sus'],
-      [N, 'Fareyi saklayıp denetçilerin önüne kendin koyduğun sabah Kerem kalemini ilk kez başını kaldırarak tutmuştu.', 'k5_fare_sakla'],
+      [N, 'Fareyi saklayıp denetçilerin önüne kendin koyduğun sabah Kerem tutanağı yazarken ilk kez başını kaldırıp sana bakmıştı.', 'k5_fare_sakla'],
       [N, 'Hastane koridorunda onun simidini almıştın.', 'koridor_kerem'],
       [N, 'Son gece nöbetinin bitmediğini söylemişti.', 'gece_kerem'],
       [N, 'Kuyruk günü ondan bir plan istemiştin. Planı hâlâ cüzdanında taşıyor.', 'kerem_yardim']],
@@ -210,12 +210,12 @@ export const bolum10 = {
 
     ep_tuncay: { set: 'resmi_daire', on: ['tuncay', 'riza'], lines: [
       [N, 'Tuncay kalemi alıp adını yavaş yavaş, büyük harflerle yazıyor.'],
-      [N, 'İlk gün karşıya bir tepsi tostla geçmiştin. Tuncay o tepsiyi hâlâ geri vermedi.', 'tuncay_ziyaret'],
+      [N, 'İlk gün karşıya bir tepsi tostla geçmiştin. Tuncay o gün “Komşuya bedava olmaz, ikram olur” demişti.', 'tuncay_ziyaret'],
       [N, 'Kavanozu ortaklık olarak aldığın sabah Rıza Dayı ameliyattaydı. Şimdi ikisi aynı masada.', 'k7_kavanoz_ortak'],
       [N, 'Son gece kavanozun kapağını herkesin önünde açmıştınız.', 'k9_kampanya_tuncay'],
-      [N, 'Kaşarı ilk kez birlikte aldığınız gün Rıza Dayı “bu bana bile nasip olmadı” demişti.', 'kasar_ortak'],
+      [N, 'Kaşarı ilk kez birlikte aldığınız gün Tuncay “Bu Rıza abiye bile nasip olmadı” demişti.', 'kasar_ortak'],
       [N, 'Makine yandığı sabah Tuncay ızgarasının yarısını sana açmıştı.', 'makine_tuncay'],
-      [N, 'Fareyi parka bıraktığın gece Tuncay elinde boş bir ayakkabı kutusuyla gelmişti.', 'k5_fare_birak']],
+      [N, 'Fareyi parka bıraktığın sabah Tuncay elinde boş bir ayakkabı kutusuyla gelmişti.', 'k5_fare_birak']],
       next: 'e_tuncay' },
 
     ep_franchise: { set: 'resmi_daire', on: ['riza'], lines: [
@@ -223,7 +223,7 @@ export const bolum10 = {
       [N, 'Kırk yıllık tabelayı indirdiğin ilk sabah Rıza Dayı onu kucağına alıp duvara dayamıştı.', 'k1_tabela_yeni'],
       [N, 'Emekli tostuna zam yaptığın sabah Nuri Bey lokumunu cebine koymuştu.', 'k1_emekli_zam'],
       [N, 'Menüye avokado yazdığın gün Rıza Dayı sırtını dükkâna dönmüştü.', 'k2_menu_avokado'],
-      [N, 'Cansu’nun kartını cebine koyduğun gece bu kapı aralanmıştı.', 'k3_kart_al'],
+      [N, 'Cansu’nun kartını cebine koyduğun gün bu kapı aralanmıştı.', 'k3_kart_al'],
       [N, 'Cansu’yu kendin aradığın gün annen bir şey dememişti.', 'k6_plan_cansu'],
       [N, 'Turuncu dosyayı tezgâhın altına koyduğun günden beri her gece onu düşündün.', 'k7_cansu_dinle'],
       [N, 'Rıza Dayı sandalyesinden kalkmaya çalışıyor, kalkamıyor. Sana bir şey söylemiyor.']],
@@ -231,7 +231,7 @@ export const bolum10 = {
 
     ep_plaza: { set: 'resmi_daire', on: ['emre'], lines: [
       [N, 'Kalemi Emre’ye uzatıyorsun. Emre kalemi iki eliyle alıyor.'],
-      [N, 'Onu işe aldığın gün semaverin muslukunu yanlışlıkla açmıştı. Bugün mührün altına imza atıyor.', 'k2_emre_al'],
+      [N, 'Onu işe aldığın gün semaverin musluğunu yanlışlıkla açmıştı. Bugün mührün altına imza atıyor.', 'k2_emre_al'],
       [N, 'Selçuk Bey’e “düşüneceğim” dediğin gün Emre fincanda ilk düzgün kalbi yapmıştı.', 'k8_plaza_dusun'],
       [N, 'Denetimden önceki gece kamerasını kapalı tutmuştu.', 'g5_emre_kamerasiz'],
       [N, 'Mesajları onun yayınında okumuştun. Bütün Türkiye o gün Emre’nin telefonundan izledi.', 'k9_ifsa_yayin'],

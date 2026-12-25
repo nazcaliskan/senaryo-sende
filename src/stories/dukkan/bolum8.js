@@ -33,7 +33,7 @@ export const bolum8 = {
       next: 'h0' },
 
     h0: { set: 'sokak', bolum: 'Bölüm 8 · Elektrik Kesildi', on: ['sevgul', 'melis'], lines: [
-      [N, 'Yirmi dokuz gün, on milyon beş yüz bin lira. Melis’in sayacı iki milyon dört yüzde duruyor; kapıya bir kara tahta asmış, her akşam güncelliyor.'],
+      [N, 'Yirmi dokuz gün, on milyon beş yüz bin lira. Melis’in sayacı iki milyon dolayında duruyor; kapıya bir kara tahta asmış, her akşam güncelliyor.'],
       [N, 'Sevgül Teyze bir liste yapmış: Feriköy’ün bütün kapıları sokak sokak, apartman apartman. Yanına kimin ne kadar verebileceğini de yazmış, kurşun kalemle.'],
       ['sevgul', 'Bugün bir yerden başlayacağız. Her yere birden gidemeyiz, ayaklarım yetmez.'],
       ['melis', 'Rezidanslar büyük hisse alır, hızlı da. Emekliler az verir ama hepsi verir. Esnaf da birbirini çeker.']],
@@ -77,7 +77,7 @@ export const bolum8 = {
 
     h0e: { set: 'sokak', on: ['kerem', 'sevgul'], lines: [
       [N, 'Sevgül Teyze dilekçeyi o gece yazdırıyor; sabaha kırk iki imza toplanıyor. En altta Rıza Dayı’nın titrek imzası var.', 'kerem_dilekce'],
-      [N, 'Kerem bir süre direksiyona bakıyor. “Haklısınız” diyor, ama arabayı çalıştırırken sesi kırgın.', 'kerem_uzak'],
+      [N, 'Kerem bir süre direksiyona bakıyor. “Haklısınız” diyor; sesi kırgın. Arabayı çalıştırıp gidiyor.', 'kerem_uzak'],
       [N, 'Kerem gülmeye başlıyor. “Müdür kokoreççidir” diyor. “Tuncay’a giderse bizim tost unutulur.”', 'kerem_mudur'],
       [N, 'Araba köşeyi dönüyor. Sevgül Teyze bastonuna dayanıp “Hadi” diyor. “Daha bir sokak var, ayaklarım daha bitmedi.”']],
       next: 'h1' },
@@ -112,7 +112,7 @@ export const bolum8 = {
       [N, 'Selçuk Bey videoyu görmüş, festivali görmüş. “Esnaf deneyimi olan bir iletişim direktörü” arıyorlarmış. Maaş eskisinin iki katı, yirmi ikinci kat.'],
       [N, 'Melis tezgâhın öbür ucundan sana bakıyor. Kimin aradığını anlamış.'],
       ['emre', 'Patron, sen gidersen dükkânı ben mi açacağım?', 'k2_emre_al'],
-      [N, 'Selçuk Bey cevap bekliyor. Arkada bir toplantı odasından “sinerji” kelimesi duyuluyor.']],
+      [N, 'Selçuk Bey cevap bekliyor. Hattın arkasında, bir toplantı odasından “sinerji” kelimesi duyuluyor.']],
       ipucu: 'Bu kapı bir kez açıldı. Kapatırsan bir daha açılmayabilir.',
       choices: [
         { t: '“Düşüneceğim Selçuk Bey. Bir ay sonra arayın.”', to: 'h1d', set: 'k8_plaza_dusun', if: 'k2_emre_al', guven: { kasa: +1 },
@@ -124,13 +124,13 @@ export const bolum8 = {
       [N, 'Telefonu kapatınca Emre bir şey demiyor, latte’sini yapmaya devam ediyor. Fincanın içinde ilk kez düzgün bir kalp çıkıyor.', 'k8_plaza_dusun'],
       ['melis', 'Bir ay sonra mı? Bir ay sonra bu dükkân ya senin olur ya kimsenin.', 'k8_plaza_dusun'],
       [N, 'Melis başını eğip tablosuna dönüyor ama gülümsediğini görüyorsun. Emre semaverin yanında bir dans figürü yapıyor.', 'k8_plaza_red'],
-      ['melis', 'Elektrik meselesi. Geçen sefer makine yandı. Bu sefer Tuncay’ın jeneratörünü deneyelim, sonra da paniğe gerek yok.'],
+      ['melis', 'Elektrik meselesi. Geçen sefer makine yandı. Bu sefer Tuncay’ın jeneratörünü önceden deneyelim, gece panik yapmayalım.'],
       [N, 'Tam o sırada Emre’nin telefonu art arda titriyor. Emre ekrana bakıp yüzünü buruşturuyor.']],
       next: 'h1e' },
 
     h1e: { set: 'kafe', on: ['emre', 'melis'], lines: [
       ['emre', 'Videolarıma şikâyet gelmiş. “Marka ihlali.” “Rıza’nın Klasikleri” diye bir marka varmış, TostLab adına tescilli.'],
-      [N, 'Melis laptopunu açıp marka sorgusuna bakıyor. Başvuru tarihi, Rıza Dayı’nın videosunun yayınlandığı haftadan.'],
+      [N, 'Melis laptopunu açıp marka sorgusuna bakıyor. Başvuru, Rıza Dayı’nın videosunun yayınlandığı hafta yapılmış.'],
       ['melis', 'Rıza Dayı’nın adını tabelada kullanmaya devam edersen bir gün bize de yazarlar. Dükkânın adı hiç tescil edilmemiş.'],
       [N, 'Emre’nin üç videosu çoktan kaldırılmış. Rıza Dayı’nın “Avokado ne lan?” videosu da onların arasında.']],
       ipucu: 'Rıza Dayı’nın adı kırk yıldır tabelada. Kâğıt üstünde kimin olacağı bugün belli olacak.',
@@ -143,7 +143,7 @@ export const bolum8 = {
       [N, 'Melis formu yirmi dakikada dolduruyor. Başvuru numarası ekranda çıkınca çıktısını alıp tezgâhın camının altına koyuyor.', 'marka_basvuru'],
       [N, 'Emre yayını kepengin önünde açıyor. Bir saatte kırk bin kişi TostLab’in sayfasına “Rıza’nın adı Rıza’nındır” yazıyor.', 'marka_yayin'],
       [N, 'Emre başını sallıyor ama bir şey demiyor. Akşama kadar hiçbir şey paylaşmıyor; halka ışığı kapalı duruyor.', 'marka_sil'],
-      [N, 'Öğleden sonra dördü buçuk geçe iki dükkânın arasındaki dar arka avludasınız. Çamaşır ipleri, kırık bir sandalye, bir de brandanın altında Tuncay’ın jeneratörü.']],
+      [N, 'Öğleden sonra dört buçukta iki dükkânın arasındaki dar arka avludasınız. Çamaşır ipleri, kırık bir sandalye, bir de brandanın altında Tuncay’ın jeneratörü.']],
       next: 'g8sira' },
 
     g8sira: { set: 'sokak', on: ['tuncay'], lines: [
@@ -234,7 +234,7 @@ export const bolum8 = {
       oyun: { tur: 'ara', soru: 'Gaz vanasına kim dokundu? İzi bul.', gerek: 2, hak: 3,
         noktalar: [
           { yer: 'tezgah', ad: 'Gri sandalyenin arkası', t: 'Gri sandalyenin arkasından geçen gaz borusu tezgâhın altındaki vanaya iniyor. Vananın mührü kesilmiş ve yeniden yapıştırılmış. Yapıştırıcı daha kurumamış.' },
-          { yer: 'duvar', ad: 'Beyaz duvar', t: 'Beyaz duvardaki havalandırma deliğinden arka avluya bakılıyor. Vanaya dışarıdan, avludan bir uzun maşayla ulaşılabiliyor; duvarda taze çizikler var.' },
+          { yer: 'duvar', ad: 'Beyaz duvar', t: 'Beyaz duvardaki havalandırma deliğinden arka avluya bakılıyor. Vanaya dışarıdan, avludan uzun bir maşayla ulaşılabiliyor; duvarda taze çizikler var.' },
           { yer: 'raf', ad: 'Asma kattaki masa', bos: true, t: 'Asma kattaki masada yedek bir çakmak. Gaz yoksa çakmak da bir işe yaramıyor.' },
           { yer: 'menu', ad: 'Askılık', bos: true, t: 'Askılıktaki kara tahtada Melis’in dünkü rakamı. Biri gece altına bir şey eklememiş, şükür.' },
           { yer: 'tabure', ad: 'Kanepe', bos: true, t: 'Kanepenin altında Rıza Dayı’nın dün geceden kalan terliği. Taksiye tek ayakla binmiş.' }],
@@ -270,7 +270,7 @@ export const bolum8 = {
       ['cansu', 'Yüzü bir tost paketine çizilen adamın kalbi iki kere durdu. Ben o slaytı hazırladım. Bunu taşıyamıyorum.'],
       ['riza', 'Kızım, o bıyık sağa değil sola kıvrıktır. Bari onu düzelt.', 'k4_riza_anlat'],
       [N, 'Rıza Dayı taburesinden sana bakıyor, bekliyor. Kararı yine sana bırakıyor.'],
-      [N, 'Mesajlar ellerindeyse, mahkemede ya da Hikmet Bey’in salonunda her şeyi değiştirebilir. Ama Cansu bir hafta önce Rıza Dayı’yı bir pakete çizdi.']],
+      [N, 'Bu mesajlar mahkemede de Hikmet Bey’in salonunda da her şeyi değiştirebilir. Ama Cansu daha geçen hafta Rıza Dayı’yı bir pakete çizdi.']],
       ipucu: 'Cansu’ya güvenmek, onun da hikâyeye girmesi demek.',
       choices: [
         { t: '“Sana güveniyorum Cansu. Bu mesajları birlikte Hikmet Bey’e götürelim.”', to: 'h4b', set: 'k8_cansu_guven', guven: { kasa: +1 },
