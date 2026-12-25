@@ -40,7 +40,7 @@ export const bolum4 = {
       next: 'd0_r' },
 
     d0_r: { set: 'apartman', mood: 'safak', bolum: 'Bölüm 4 · Çatıdaki Misafir', on: ['ece'], lines: [
-      [N, 'Sabah altı buçuk. Çatı arasının eğik tavanının altında Ece, kardeşinin başında sabahı etmiş.', 'k3_cati_gir'],
+      [N, 'Sabah altı buçuk. Ece çatı arasında, kamp lambasının ışığında kardeşinin başında sabahı etmiş.', 'k3_cati_gir'],
       [N, 'Sabah yedi. Kapın üç kez çalınıyor. Açtığında Ece’yi görüyorsun; gözleri kızarmış, elinde boş bir ilaç kutusu.', 'k3_cati_sus'],
       ['ece', 'Dün gece kapının önüne ilaç bırakan sendin. Biliyorum. Yardım lazım. Lütfen.', 'k3_cati_sus']],
       next: 'd0' },
@@ -54,17 +54,17 @@ export const bolum4 = {
 
     // Mini oyun (ara): çatı arası.
     g4cati: { set: 'apartman', on: ['ece', 'kaan'], lines: [
-      [N, 'Ece Kaan’ı şilteye oturtuyor, ilaç poşetini karıştırıyor. Kamp lambası yanıyor, tavan eğik, kirişler alçak.'],
-      [N, 'Bir dakikan var. Kaan’ın üç haftası bu kirişlerin arasında. Bakarsan görürsün.']],
-      ipucu: 'Kaçan biri yanına az şey alır, ama aldığı her şey bir şey anlatır. Camdaki buğuya da bak.',
+      [N, 'Ece Kaan’ı şilteye oturtuyor, ilaç poşetini karıştırıyor. Çatı arası sandığından büyük: alçı süslemeli duvarlar, yıllardır yakılmamış bir şömine. Kamp lambası hepsini sarıya boyuyor.'],
+      [N, 'Bir dakikan var. Kaan üç haftadır bu odada yaşıyor; bakarsan görürsün.']],
+      ipucu: 'Kaçan biri yanına az şey alır, ama aldığı her şey bir şey anlatır. Pervazdaki toza da bak.',
       oyun: { tur: 'ara', soru: 'Kaan’ın çatısına bak. Üç haftayı oku.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'pencere', ad: 'Küçük pencere', t: 'Camda buğuya parmakla yazılmış, silinmeye yüz tutmuş bir kelime: “Eve.”' },
-          { yer: 'kalorifer', ad: 'Kalorifer borusu', t: 'Boruya sıkıştırılmış bir liste: “Yediklerim.” Reçel, yoğurt, iki dilim peynir, ekmek. Her satırın yanında: geri ödenecek.' },
-          { yer: 'telefon', ad: 'Çatlak telefon', t: 'Yerde çatlak bir telefon. Ekranda bir ses dosyası: “Kırk İki Basamak.” Otuz dokuzuncu saniyede bir nota bozuk.' },
-          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Işık, Ece’nin odasından çekilmiş bir uzatma kablosuna bağlı. Elektrik faturası buradan artıyormuş.' },
-          { yer: 'lambader', ad: 'Lambader', bos: true, t: 'Abajursuz eski bir lambader. Melahat Hanım’dan kalma olmalı.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının üstünde laleli mavi kadife bir yastık. Saniye Teyze’nin perdesinden artma.' }],
+          { yer: 'pencere', ad: 'Duvar pervazı', t: 'Pervazın tozuna parmakla yazılmış, silinmeye yüz tutmuş bir kelime: “Eve.”' },
+          { yer: 'kalorifer', ad: 'Şömine', t: 'Soğuk şöminenin ağzına bir liste sıkıştırılmış: “Yediklerim.” Reçel, yoğurt, iki dilim peynir, ekmek. Her satırın yanında: geri ödenecek.' },
+          { yer: 'telefon', ad: 'Şömine rafı', t: 'Şömine rafında çatlak bir telefon. Ekranda bir ses dosyası: “Kırk İki Basamak.” Otuz dokuzuncu saniyede bir nota bozuk.' },
+          { yer: 'isik', ad: 'Duvar süslemesi', bos: true, t: 'Alçı süslemeye bir uzatma kablosu dolanmış; Ece’nin odasından geliyor. Elektrik faturası buradan artıyormuş.' },
+          { yer: 'lambader', ad: 'Gümüş şamdan', bos: true, t: 'Kararmış gümüş bir şamdan, mumları yarıya kadar yanmış. Melahat Hanım’dan kalma olmalı.' },
+          { yer: 'hali', ad: 'Post halı', bos: true, t: 'Post halının üstünde laleli mavi kadife bir yastık. Saniye Teyze’nin perdesinden artma.' }],
         sonucMetni: { tamam: 'Ece arkasını dönmeden “Baktın mı?” diyor. Baktın.', eksik: 'Geri çekilirken ayağın bir basamağa takılıyor. Merdiven inliyor.' } },
       choices: [
         { t: 'Çatıyı okudun.', to: 'g4cati_iyi', sonuc: 'tamam', set: 'g4_kirk_iki', adim: 'e4_cati.cati' },
@@ -156,7 +156,7 @@ export const bolum4 = {
       ['ece', 'Selim’le aynı gruptaydık. Bir ara... neyse. Ben bırakınca o da beni bıraktı. Şimdi kapıyı tutuyor. Tuhaf.']],
       ipucu: 'Ece hayatının en büyük yalanını şimdi sana anlattı. İlk cümlen ona ne kadar yalnız olduğunu söyleyecek.',
       choices: [
-        { t: '“Fırın da bir hayat, Ece. Kimse sana borçlu olduğun bir hayat yaşatamaz.”', to: 'd5_r', set: 'ece_firin_hayat', guven: { ece: +1 }, adim: 'e4_cati.dinle' },
+        { t: '“Fırın da bir hayat, Ece. Kimseye borçlu değilsin.”', to: 'd5_r', set: 'ece_firin_hayat', guven: { ece: +1 }, adim: 'e4_cati.dinle' },
         { t: '“Selim haklı olabilir. Dönmek istemez misin?”', to: 'd5_r', set: 'ece_don', adim: 'e4_cati.dinle' },
         { t: 'Bir şey deme. Omzuna dokun.', to: 'd5_r', set: 'ece_omuz', guven: { ece: +1 }, adim: 'e4_cati.dinle' }] },
 
@@ -169,8 +169,8 @@ export const bolum4 = {
     d5: { set: 'hastane', on: ['ece', 'kaan'], lines: [
       [N, 'Kaan serumun yanında uyanmış, tavana bakıyor. Yanına oturuyorsun.'],
       ['kaan', 'Babam beni tıp dershanesine yazdırdı. Gitarımı sattı, parasını dershaneye verdi. Ben de Bursa’dan kaçtım. Abla burada diye.'],
-      ['kaan', 'Senin taşındığın günden bir gün önce geldim. Çatı anahtarı Melahat Hanım’ın defterindeydi. “Çatı” yazan bir zarfta. Abla kilidi kesip yenisini taktı.'],
-      ['kaan', 'Abla bana kapının kopyasını yaptırdı. Ben bir kez kilitliyorum, o iki kez. O gece mutfakta da ben vardım.']],
+      ['kaan', 'Senin taşınmandan üç hafta önce geldim. Çatının eski anahtarı Melahat Hanım’ın defterindeydi, “Çatı” yazan bir zarfta. Kilit paslıydı, dönmedi. Abla kesip yenisini taktı.'],
+      ['kaan', 'Abla bana dairenin anahtarını da kopyalattı. Ben bir kez kilitliyorum, o iki kez. O gece mutfakta da ben vardım.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Gitarını mı sattı?', y: 1, cevap: 'Sattı. Ben de onu. Aynı gün.' }, { t: '(başını salla)', y: 0 }] }],
       next: 'd5b' },
 
@@ -185,7 +185,7 @@ export const bolum4 = {
 
     // Mini oyun (sohbet): Umut yazıyor.
     g4umut: { set: 'hastane', on: [], lines: [
-      [N, 'Hemşire Kaan’ın kolundaki bandı çıkarırken telefonun titriyor. Umut. Duvarın öbür tarafı.']],
+      [N, 'Hemşire Kaan’ın kolundaki bandı çıkarırken telefonun titriyor. Mesaj Umut’tan.']],
       ipucu: 'Umut duvardan dinler ama bugün duvar susuyor. Ona ne kadarını anlatırsan, akşam kapında o kadar tencere olur.',
       oyun: { tur: 'sohbet', kim: 'umut', soru: 'Umut yazıyor. Cevap ver.', akis: [
         ['umut', 'üç saattir duvardan hiç ses yok'],
@@ -336,10 +336,10 @@ export const bolum4 = {
 
     // Ek sahne (karışıklık): Tolga arıyor, yarın sabah eve fotoğrafçı göndermek istiyor. Karşılığı d9'da.
     d7t: { set: 'ev', mood: 'gece', on: ['tolga'], soru: 'Tolga’ya ne diyeceksin?', lines: [
-      [N, 'Telefonun çalıyor. Kayıtlı olmayan bir numara, ama ilandaki numara. Mutfağa geçip açıyorsun.'],
+      [N, 'Telefonun çalıyor. Numara kayıtlı değil ama tanıyorsun: ilandaki numara. Mutfağa geçip açıyorsun.'],
       ['tolga', 'İyi akşamlar. Rahatsız etmiyorum umarım. Yarın on bir gibi bir fotoğrafçı arkadaş uğrayacak. Sigorta için, ışık ölçümü. On dakika sürmez.'],
       ['tolga', 'Siz okulda olursunuz zaten. Doktor hanım da uyur. Anahtar bende var, zahmet etmeyin.'],
-      [N, 'Salondan Kaan’ın öksürüğü geliyor. Telefonu göğsüne bastırıyorsun; çok geç mi kaldın, bilmiyorsun.']],
+      [N, 'Salondan Kaan’ın öksürüğü geliyor. Telefonu göğsüne bastırıyorsun. Tolga duydu mu?']],
       ipucu: 'Tolga bu evde kimin olduğunu bilmek istiyor. Cevabın ya kapıyı kapatır ya da ona yeni bir soru verir.',
       choices: [
         { t: '“Gelmeyin. Evde hasta var.”', to: 'd8', set: 'g4_tolga_hasta' },
@@ -363,12 +363,12 @@ export const bolum4 = {
       [N, 'Telefonu ters çevirip yatıyorsun. Yan odadan Ece’nin nefesi geliyor. Bilmiyor.', 'k4_hulya_yaz'],
       [N, 'Ece banyodan çıkıyor, telefonunu alıp odasına giriyor. Kapıyı kapatıyor, kilitlemiyor.', 'k4_hulya_sus'],
       [N, 'İlaç için kurduğun alarm çalıyor. Kaan’a antibiyotiğini veriyorsun. Gözlerini açmadan içiyor, “Sağ ol” diye mırıldanıp yine uyuyor.', 'g4_ilac_sen'],
-      [N, 'Ece’nin ilaç alarmı çalıyor. Salondan bir bardak su ve bir kaşık şurup sesi geliyor, sonra Ece’nin çıplak ayakları.', 'g4_ilac_ece'],
+      [N, 'Ece’nin ilaç alarmı çalıyor. Salondan bir bardak suyun, bir kaşığın sesi geliyor; sonra Ece’nin çıplak ayakları koridorda.', 'g4_ilac_ece'],
       [N, 'Gece üçte salondan çok alçak bir gitar sesi geliyor. Kaan Umut’un ödünç verdiği eski gitarı çalıyor.', 'g4_umut_haber'],
       [N, 'Gece üçte salondan çok alçak bir mırıltı geliyor. Kaan gitarsız, ağzıyla bir şarkı söylüyor.', '!g4_umut_haber'],
       [N, '“Kırk iki basamak, otuz dokuzu kırık.” Otuz dokuzuncu notada sesi bilerek bozuluyor.'],
-      [N, 'Gece yarısı Tolga’dan bir mesaj: “Geçmiş olsun. Hastanız kim, sorabilir miyim?” Cevap vermiyorsun. Mesaj ekranda “görüldü” olarak kalıyor.', 'g4_tolga_hasta'],
-      [N, 'Gece yarısı Tolga’dan bir mesaj: “Peki. Yazılı bildiririz.” Arkasından göz kırpan bir surat.', 'g4_tolga_ret'],
+      [N, 'Tolga’nın gece yarısı attığı mesaj hâlâ ekranda: “Geçmiş olsun. Hastanız kim, sorabilir miyim?” Cevap vermiyorsun; mesaj “görüldü” olarak kalıyor.', 'g4_tolga_hasta'],
+      [N, 'Tolga gece yarısı yazmış: “Peki. Yazılı bildiririz.” Arkasından göz kırpan bir surat.', 'g4_tolga_ret'],
       [N, 'Sabah buzdolabında beşinci kural yazıyor, yuvarlak harflerle: “Otuz dokuzuncu basamağa basılmaz.” Altına Ece kendi köşeli yazısıyla eklemiş: “Ateşi olan da kalkmaz.”', 'g4_kural_kaan'],
       [N, 'Sabah buzdolabında beşinci satır hâlâ boş. Kalemin kapağı açık kalmış; Ece bir şey yazmaya başlayıp vazgeçmiş.', 'g4_kural_ece'],
       [N, 'Sabah kapının altından kırmızı damgalı bir zarf giriyor. Üstünde “Noter” yazıyor.']],

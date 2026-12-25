@@ -53,7 +53,7 @@ export const bolum10 = {
       next: 'j0' },
 
     j0: { set: 'resmi_daire', mood: G, on: ['tolga', 'ece', 'hulya', 'nevzat?nevzat_gel'], lines: [
-      ['tolga', 'Amcam hasta. Ne yazdığını bilmiyor. Ben bu evi yıllardır ben yönetiyorum. Konu basit: kiracılar sözleşmenin dördüncü maddesini ihlal etti.']],
+      ['tolga', 'Amcam hasta. Ne yazdığını bilmiyor. Bu evi yıllardır ben yönetiyorum. Konu basit: kiracılar sözleşmenin dördüncü maddesini ihlal etti.']],
       tepki: [{ satir: 0, secenekler: [{ t: '(Leyla’ya bak)', y: 0 }, { t: 'Yönetiyor mu?', y: 0, cevap: 'Yönetiyorum. Evet.' }] }],
       next: 'j0b' },
 
@@ -81,7 +81,7 @@ export const bolum10 = {
     g10kanit: { set: 'resmi_daire', mood: G, on: ['tolga', 'ece', 'hulya'], lines: [
       [N, 'Kartvizitin iki yarısı masanın ortasında duruyor. Tolga’nın yüzü bir an kızarıyor, sonra yine gülümsüyor.', 'k10_imza_yirt'],
       [N, 'Gülten Hanım gözlüğünü düzeltiyor. “Kiracılar daireye izinsiz girildiğini iddia ediyor” diyor. “Peki bunu ne gösteriyor? Bana tek bir şey verin.”'],
-      [N, 'Leyla dosyayı sana itiyor. Bütün aylar bu dosyada. Kim, ne zaman, hangi anahtarla.']],
+      [N, 'Leyla dosyayı sana doğru itiyor. Bütün o haftalar bu dosyada: kim, ne zaman, hangi anahtarla.']],
       ipucu: 'Leyla’nın üç sorusu: kim, ne zaman, hangi anahtarla. Tolga’yı o salonda, o saatte gösteren şeyi seç. Çocuğu değil.',
       oyun: { tur: 'kanit', kim: 'tolga', soru: 'Gülten Hanım’a ne gösteriyorsun?', esyalar: [
         { id: 'ilan', delil: 'ilan', sonuc: 'dogru', tepki: 'İlanın dördüncü fotoğrafı ekranda: annenin börek tepsisi, köşede kira zarfı. Gülten Hanım fotoğrafın saatine bakıyor: salı, on biri yirmi. Ev sahibi Tolga.' },
@@ -149,7 +149,7 @@ export const bolum10 = {
     j5: { set: 'apartman', mood: G, on: ['ece', 'kaan', 'hulya', 'saniye'], lines: [
       [N, 'Öğleden sonra Lale Apartmanı’nın merdiveni insan dolu. Saniye Teyze ikinci kat sahanlığında çay dağıtıyor. Paşa basamakları teftiş ediyor.'],
       [N, 'Kaan basamakta oturuyor, elinde Arka Oda’nın gitaristinden ödünç bir kahon. Hülya Hanım telefonu kapatıp oğlunun yanına oturuyor.'],
-      ['hulya', 'Baban dershane parasını geri almış. Kendisi gidip. Bir şey daha söyledi: “Dönmek isterse dönsün. İstemezse...” Cümleyi bitiremedi.'],
+      ['hulya', 'Baban dershane parasını geri almış, kendisi gidip. Bir şey daha söyledi: “Dönmek isterse dönsün. İstemezse...” Cümleyi bitiremedi.'],
       ['kaan', 'Leman Hoca martta sınav var diyor. Müzik lisesi. Burada. İstanbul’da.']],
       tepki: [{ satir: 3, secenekler: [{ t: 'Gir o sınava!', y: 1, cevap: 'Giriyorum. Herhalde. Bakalım.' }, { t: '(gülümse)', y: 0 }] }],
       route: [['k6_kaan_inan', 'j5k'], ['', 'j5kx']] },
@@ -164,7 +164,7 @@ export const bolum10 = {
         { t: '“Annenle dön. Sınava Bursa’dan hazırlan, martta gel.”', to: 'j5s0', set: 'kaan_don' }] },
 
     j5kx: { set: 'apartman', mood: G, on: ['kaan', 'hulya'], soru: 'Kaan’a ne diyeceksin?', lines: [
-      [N, 'Kaan sana bakmıyor. O gece balkonda “Bilmiyorum” dediğini hatırlıyor; sen de hatırlıyorsun.'],
+      [N, 'Kaan sana bakmıyor. O gece balkonda ona “Bilmiyorum” dediğini o da unutmamış, sen de.'],
       ['kaan', 'Annem dön diyor. Ben de bilmiyorum. Sana sormuyorum bu sefer. Ama sen ne dersin?']],
       ipucu: 'Kaan sana bir kez inanmanı istemişti. Şimdi en azından ona bir yol gösterebilirsin.',
       choices: [
@@ -188,7 +188,7 @@ export const bolum10 = {
 
     // Mini oyun (sohbet): Nevzat Bey Şule'nin arabasından yazıyor.
     g10sohbet: { set: 'apartman', mood: G, lines: [
-      [N, 'Telefonun titriyor. Nevzat Bey. Şule’nin arabasında, hastaneye dönüyor. Harfleri yine tek tek seçilmiş.']],
+      [N, 'Telefonun titriyor; Nevzat Bey yazıyor. Şule’nin arabasında hastaneye dönüyor, harfleri yine tek tek seçilmiş.']],
       ipucu: 'Nevzat Bey bir ev sahibi gibi değil, bir dede gibi yazıyor. Ona bu evin hâlâ onun olduğunu hissettir.',
       oyun: { tur: 'sohbet', kim: 'nevzat', soru: 'Nevzat Bey yazıyor.', akis: [
         ['nevzat', 'evladim'],
@@ -200,13 +200,13 @@ export const bolum10 = {
         { secenek: [
           { t: 'Şimdi suluyorum. Fotoğrafını atarım.', y: 1, cevap: [['nevzat', 'at. bulanik olsun, olsun']] },
           { t: 'Ece sular bugün.', y: 0, cevap: [['nevzat', 'ece de sulasin. hepiniz sulayin']] }] }],
-        sonucMetni: { iyi: 'Nevzat Bey bulanık bir sardunya fotoğrafı yolluyor. Kendi çektiği, hastane penceresinden; ekranda bir yaprak.', orta: 'Nevzat Bey “tamam” yazıyor. Sonuna bir nokta koymuş.', kotu: 'Nevzat Bey bir süre yazmıyor.' } },
+        sonucMetni: { iyi: 'Nevzat Bey bulanık bir fotoğraf yolluyor: hastane odasının penceresinde, Şule’nin getirdiği tek bir sardunya.', orta: 'Nevzat Bey “tamam” yazıyor. Sonuna bir nokta koymuş.', kotu: 'Nevzat Bey bir süre yazmıyor.' } },
       choices: [
         { t: 'Nevzat Bey’i yalnız bırakmadın.', to: 'j6pre', sonuc: 'iyi', set: 'g10_nevzat_iyi', guven: { nevzat: +1 }, adim: 'e10_masa.nevzat' },
         { t: 'Nevzat Bey’le kısa yazıştın.', to: 'j6pre', set: 'g10_nevzat_kisa', adim: 'e10_masa.nevzat' }] },
 
     j6pre: { set: 'ev', mood: 'gece', on: ['ece'], lines: [
-      [N, 'Akşam. Balkonda sardunyaları suluyorsun; akşamüstü, Melahat Hanım’ın saatinde. Ece mutfakta, önünde iki kâğıt.']],
+      [N, 'Akşamüstü balkonda sardunyaları suluyorsun, Melahat Hanım’ın saatinde. Ece mutfakta, önünde iki kâğıt.']],
       route: [['k8_onluk_gercek', 'j6'], ['', 'j6x']] },
 
     j6: { set: 'ev', mood: 'gece', on: ['ece'], soru: 'Ece soruyor: “Hangisi?”', lines: [
@@ -236,7 +236,7 @@ export const bolum10 = {
       ['umut', 'Bugün masada konuştum. Hayatımda ilk kez bir odada, kulaklıksız, bu kadar insanın önünde.'],
       ['umut', 'Sesim titredi. Kaydetseydim keserdim. Ama kaydetmedim. Bırakıyorum, titremiş kalsın.'],
       [N, 'Bardağı bir karışın üstünden uzatıyor. Kulaklığı boynunda değil; içeride, masada kalmış.']],
-      ipucu: 'Umut aylardır duvarın öbür yanında. Bu gece o bir karış ya kapanır ya da öyle kalır.',
+      ipucu: 'Umut haftalardır duvarın öbür yanında. Bu gece o bir karış ya kapanır ya da öyle kalır.',
       choices: [
         { t: 'Bardağı al, bırakma: “Kal. Bu balkonda. Her gece.”', to: 'j8pre', if: 'umut>=4', set: ['umut_kal', 'kapi_balkon'], guven: { umut: +1, kp_balkon: +1 } },
         { t: 'Bardağı al: “Teşekkür ederim, Umut. Her şey için.”', to: 'j8pre', set: 'umut_tesekkur2', guven: { umut: +1 } }] },
@@ -263,7 +263,7 @@ export const bolum10 = {
       [N, 'Annen Burak’ın bankasından gelen teklifi soruyor; cevap bu akşama kadar bekleniyordu.', 'k9_izmir_evet'],
       [N, 'Annen “Odan mavi” diyor yine, ama bu sefer bir soru gibi değil. Bir hatırlatma gibi.', 'k9_izmir_hayir'],
       [N, 'Annen kayıp ilanını, kuzen yalanını hatırlatıyor. “Bir daha bana yalan söyleme” diyor. Sonra “Sardunyalar güzel” diyor.', 'k6_anne_yalan'],
-      [N, 'Kapattıktan sonra salonda yalnızsın. Kapıda bir çanta. Telefonunda mesajlar. Bu ev bu gece senin kararını bekliyor.']],
+      [N, 'Kapattıktan sonra salonda yalnız kalıyorsun. Telefonunda okunmamış mesajlar birikmiş. Bu ev bu gece senin kararını bekliyor.']],
       next: 'j9' },
 
     j9: { set: 'ev', mood: 'gece', on: [], soru: 'Bu gece nereye gideceksin?', adim: 'e10_masa.gece', lines: [
@@ -288,7 +288,7 @@ export const bolum10 = {
       [N, 'İlk gece dörtte duvara üç kez vurmuştun. Bir dakikada gelmişti.', 'k1_gece_umut'],
       [N, 'Duvar_1’i saklamasını istemiştin. Duvar senin tanığın olmuştu.', 'k2_kayit_sakla'],
       [N, 'Duvar_1’i sildirmiştin. Bir daha kimsenin evini dinlemedi.', 'k2_kayit_sil'],
-      [N, 'Merdivende Tolga’yı kayda almıştın; o kaydı masada Umut’un bilgisayarı çaldı.', 'k8_tolga_kayit'],
+      [N, 'Merdivende Tolga’yı kayda almıştın; o kayıt masada Leyla’nın telefonundan çaldı.', 'k8_tolga_kayit'],
       [N, 'Masada Tolga’dan şikâyetçi olmuştun.', 'k10_tolga_sikayet'],
       [N, 'Masada Nevzat Bey’in hatırına Tolga’yı affetmiştin.', 'k10_tolga_affet']],
       next: 'e_balkon' },

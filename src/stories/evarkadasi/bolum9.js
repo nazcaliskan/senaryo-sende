@@ -44,8 +44,8 @@ export const bolum9 = {
     i0: { set: 'ev', mood: 'safak', bolum: 'Bölüm 9 · Dolaptaki İmza', on: [], soru: 'Mülakata girecek misin?', lines: [
       [N, 'Cuma sabahı, saat sekiz. Bilgisayarında bir bağlantı açık: Burak’ın bankası, online mülakat, saat dokuz.'],
       [N, 'Annen sabah altıda mesaj atmış: “Bilet iptal ettim, mülakatı iptal etmedim. Dokuzda bağlan. Burak her şeyi ayarladı. Ben dua ediyorum.”'],
-      [N, 'Annen sana “kuzen” dediğini hatırlatarak yazmış: “Bana yalan söylediğin bir evde neden kalıyorsun, bilmiyorum.”', 'k6_anne_yalan'],
-      [N, 'Banka maaşı, İzmir’de kira yok, mavi oda. Burada ise bir ihtarname, bir arabuluculuk ve kirası belli olmayan bir ev.'],
+      [N, 'Altına bir satır daha eklemiş; “kuzen” yalanını unutmamış: “Bana yalan söylediğin bir evde neden kalıyorsun, bilmiyorum.”', 'k6_anne_yalan'],
+      [N, 'Bir yanda banka maaşı, kirasız bir hayat ve mavi oda. Öbür yanda bir ihtarname, bir arabuluculuk ve kirası belli olmayan bir ev.'],
       [N, 'Ekranın köşesinde saat dokuza yaklaşıyor. Mutfaktan Kaan’ın çay demlediği sesi geliyor.']],
       ipucu: 'Bu mülakat bir kaçış kapısı. Girersen kapı açık kalır. Girmezsen bu evle bağın biraz daha sıkılaşır.',
       choices: [
@@ -80,7 +80,7 @@ export const bolum9 = {
       ['ece', 'Ne oldu? Biri mi geldi? Tolga mı?'],
       ['ece', 'İzmir mi? Mülakat mı? Tamam. Anlarım. Burada her şey bu kadar karışıkken kim kalır ki.', 'k9_izmir_evet'],
       ['ece', 'Kaldın mı? Gerçekten mi? Bu evde mi? Biz... bu kadar şeyden sonra?', 'k9_izmir_hayir'],
-      [N, 'Ece buzdolabındaki listeye bakıyor. Dört kural, altında boşluk. Bir buçuk yıldır hiç değişmemiş bir kâğıt.']],
+      [N, 'Ece buzdolabındaki listeye bakıyor. Bir buçuk yıl önce yapıştırdığı kâğıdın köşeleri kıvrılmış.']],
       ipucu: 'Ece senin gidip gitmeyeceğini öğrendi. Ona ne söylediğin, pazartesi o masada ne kadar yanında duracağını gösterir.',
       choices: [
         { t: '“Pazartesiye kadar karar vermedim, Ece. Ama masada yanındayım. Bunu bil.”', to: 'i0h', set: 'ece_soz', guven: { ece: +1 } },
@@ -220,22 +220,22 @@ export const bolum9 = {
     // Mini oyun (ara): Fincan'da Ege'nin denemeleri.
     g9ara: { set: 'kafe', lines: [
       [N, 'Cumartesi sabahı Fincan. Ege arka odada, telefonda jüriyle konuşuyor. Kafe boş. Dede makinesi buhar üflüyor.'],
-      [N, 'Tezgâhın etrafında bir şeyler var. Ege bir şey deniyor; bütün gün denemiş belli.']],
-      ipucu: 'Ege başarısız denemeleri saklar ama atamaz. Notlarını kavanozlara koyar.',
-      oyun: { tur: 'ara', soru: 'Ege’nin bütün gün ne denediğini bul.', gerek: 2, hak: 3,
+      [N, 'Ortalıkta yarım kalmış bir uğraşın izleri var. Ege bütün sabah bir şey denemiş, belli.']],
+      ipucu: 'Ege başarısız denemelerini atamaz, bir kenara dizer. Aklına geleni de defterine yazar.',
+      oyun: { tur: 'ara', soru: 'Ege’nin bütün sabah ne denediğini bul.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Tezgâhın altında on iki kâğıt bardak. Her birinde süt köpüğünden bir şekil. Biri bulut, biri armut, biri neredeyse kalp.' },
-          { yer: 'raf', ad: 'Kavanoz rafı', t: 'Kahve çekirdeği kavanozunun arkasında bir not: “Süt altmış beş derece. Bilek. Cesaret.” Cesaretin altı iki kez çizili.' },
-          { yer: 'menu', ad: 'Menü tahtası', bos: true, t: 'Menü tahtasında “Bugünün kalbi:” yazıyor. Yanı boş. Silinmiş, yine yazılmış, yine silinmiş.' },
-          { yer: 'tabure', ad: 'Bar taburesi', bos: true, t: 'Taburede Sevim Abla’nın gözlüğü. Sevim Abla mutfakta, çok yavaş bulaşık yıkıyor.' },
-          { yer: 'tabela', ad: 'Neon tabela', bos: true, t: 'Neon tabelanın “i” harfi yanmıyor. “F ncan.”' }],
+          { yer: 'tezgah', ad: 'Gri sandalye', t: 'Gri sandalyenin üstüne on iki kâğıt bardak dizilmiş. Her birinde süt köpüğünden bir şekil. Biri bulut, biri armut, biri neredeyse kalp.' },
+          { yer: 'raf', ad: 'Asma kattaki masa', t: 'Asma kattaki masada Ege’nin defteri açık: “Süt altmış beş derece. Bilek. Cesaret.” Cesaretin altı iki kez çizili.' },
+          { yer: 'menu', ad: 'Askılık', bos: true, t: 'Askılıkta Ege’nin yedek önlüğü asılı; bunun da kuşağı ters düğümlenmiş.' },
+          { yer: 'tabure', ad: 'Kanepe', bos: true, t: 'Kanepede Sevim Abla’nın gözlüğü. Sevim Abla mutfakta, çok yavaş bulaşık yıkıyor.' },
+          { yer: 'tabela', ad: 'Asma kat korkuluğu', bos: true, t: 'Korkuluğa yıkanmış bir süt sürahisi asılmış, kurusun diye. O kadar.' }],
         sonucMetni: { tamam: 'On iki bardak, bir not. Ege bütün gün bir kalp için uğraşmış.', eksik: 'Ege arka odadan çıkıyor. Bir şey bulamadın.' } },
       choices: [
         { t: 'Ege’nin denemelerini buldun.', to: 'i3', sonuc: 'tamam', set: 'g9_kalp_gordu', adim: 'e9_dosya.kalp' },
         { t: 'Bir şey bulamadın.', to: 'i3', set: 'g9_kalp_yok' }] },
 
     i3: { set: 'kafe', on: ['ege'], soru: 'Ege sana bir fincan uzatıyor. Ne diyeceksin?', lines: [
-      [N, 'Ege’nin çöpteki on iki denemesi aklında. On üçüncüsü az sonra senin önüne gelecek, biliyorsun.', 'g9_kalp_gordu'],
+      [N, 'Sandalyedeki on iki deneme aklında. On üçüncüsünün az sonra senin önüne geleceğini biliyorsun.', 'g9_kalp_gordu'],
       [N, 'Ege arka odadan çıkıyor, elleri sütlü. Neden sütlü olduğunu sormuyorsun.', 'g9_kalp_yok'],
       [N, 'Fincanda bir kalp var. Gerçekten. Patates değil.'],
       ['ege', 'İlk kalbim. Dört yıl sürdü. Sana yapmak istedim. Yani... sana yapmak için dört yıl bekledim değil. Ama sana yaptım.'],
@@ -281,7 +281,7 @@ export const bolum9 = {
       ['umut', 'Bir şey daha. Altı numaraya taşındığın gün kavanozu tuttum ya. Bırakmadım hani. Bırakmak istemedim.'],
       ['umut', 'O günden beri duvardan senin sesini duyuyorum. Kahkahanı, telefonda annene söylediğin yalanları, gece üçte dolaba gidişini. Kaydetmeden.'],
       [N, 'Kulaklığını çıkarıp balkonun demirine asıyor. İki balkon arasında bir karışlık boşluk var.']],
-      ipucu: 'Umut duvarın öbür yanında aylardır senin sesini dinliyor. Cevabın o duvarı ya inceltir ya kalınlaştırır.',
+      ipucu: 'Umut duvarın öbür yanında haftalardır senin sesini dinliyor. Cevabın o duvarı ya inceltir ya kalınlaştırır.',
       choices: [
         { t: 'Elini bir karışın üstünden uzat.', to: 'i5', set: 'umut_ask', guven: { umut: +2 } },
         { t: '“Pazartesiden sonra. Her şey bitince.”', to: 'i5', set: 'umut_bekle', guven: { umut: +1 } },
@@ -297,7 +297,7 @@ export const bolum9 = {
       [N, 'Tolga’nın sesi yumuşak; bir müşteriye ev gösterir gibi konuşuyor. Aralıktan nane sakızı kokusu geliyor.'],
       ['tolga', 'Bir şartım var. Ece ve kardeşi gider. Pazartesi masada sen “anlaştık” dersin, o kadar.'],
       ['tolga', 'Bir kere imzaladın zaten. Ek protokolü. Bir daha imzalamak zor değil.', 'k3_kira_imza'],
-      [N, 'Anahtarı zincirin aralığından sana uzatıyor. “Bu senin olsun” diyor. “İyi niyetimin göstergesi.”']],
+      [N, 'Anahtarı ve altın kabartmalı bir kartviziti zincirin aralığından uzatıyor. “Anahtar senin olsun” diyor. “İyi niyetimin göstergesi.”']],
       sure: 15,
       ipucu: 'Bu teklif sana bir ev, bir iş ve para veriyor. Karşılığında Ece’yi ve Kaan’ı istiyor. Kartı alırsan bir kapı açık kalır.',
       choices: [
@@ -310,7 +310,7 @@ export const bolum9 = {
 
     i6: { set: 'ev', mood: 'gece', son: true, on: [], lines: [
       [N, 'Kapıyı kapatıyorsun. Zincir sallanıyor. Dışarıda Tolga bir süre duruyor, sonra makosenleri tık tık aşağı iniyor.', 'k9_teklif_ret'],
-      [N, 'Kartviziti alıyorsun. Altın kabartmalı. Tolga gülümsüyor: “Pazartesi sabah dokuza kadar. Benim numaram.” Kartvizit cebinde ağırlaşıyor.', 'k9_teklif_kart'],
+      [N, 'Kartviziti alıyorsun. Tolga gülümsüyor: “Pazartesi sabah dokuza kadar. Benim numaram.” Kartvizit cebinde ağırlaşıyor.', 'k9_teklif_kart'],
       [N, 'Tolga her şeyi bir daha söylüyor, daha yavaş, daha açık. “Ece ve kardeşi gider. Yüzde on beş senin.” Telefonunun ekranında kırmızı bir nokta yanıyor.', 'k9_teklif_kayit'],
       [N, 'Ece fırından dönüyor. Kapının önünde Tolga’nın kokusunu alıyor. Sana bakıyor. “Ne istedi?” diyor.'],
       [N, 'Ece’nin çantasının cebinden dekanlığın formu görünüyor. Fırına da götürmüş.', 'g9_ece_form'],

@@ -69,19 +69,19 @@ export const bolum3 = {
 
     // Mini oyun (ara): Tolga'nın dokunduğu yerler.
     g3ara: { set: 'ev', mood: G, lines: [
-      [N, 'Tolga amcasıyla balkona çıkınca salonda yalnız kalıyorsun. Az önce nerelere dokundu?']],
-      ipucu: 'Salı sabahı da biri bu salonda dolaştı. Aynı yerlere bak.',
-      oyun: { tur: 'ara', soru: 'Tolga salonda nereye dokundu?', gerek: 2, hak: 4,
+      [N, 'Tolga amcasıyla balkona çıkıyor. Şükrü Usta başını kombinin içinden kaldırmıyor; mutfakta bir bakıma yalnızsın. Tolga az önce burada nerelere dokundu?']],
+      ipucu: 'Salı sabahı da biri bu mutfakta dolaştı. Aynı yerlere bak.',
+      oyun: { tur: 'ara', soru: 'Tolga mutfakta nereye dokundu?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'perde', ad: 'Mavi perde', t: 'Perde yine bir karış aralanmış. Tolga’nın telefonu tam bu açıdan bakıyordu.' },
-          { yer: 'saksi', ad: 'Sardunya', t: 'Saksı yine sola çekilmiş, tozdaki eski dairenin yanına. Biri bu saksının kadrajda nerede durduğunu ezberlemiş.' },
-          { yer: 'balkon_kapi', ad: 'Balkon kapısı', t: 'Kolda taze bir parmak izi var, kremli. Salondaki iz de böyleydi.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda kombicinin ayakkabı izi. Şükrü Usta yalnızca kombiye baktı.' },
-          { yer: 'gunes', ad: 'Güneşli parke', bos: true, t: 'Güneş yine parkede. Tolga da az önce buraya bakıp “ışık güzel” dedi.' }],
-        sonucMetni: { tamam: 'Perde, saksı, kremli kol. Salı sabahı bu salonda dolaşan adam şu an balkonunda.', eksik: 'Tolga içeri dönüyor. Bakacak vaktin bitti.' } },
+          { yer: 'perde', ad: 'Tuğla duvar', t: 'Duvarın önündeki kavanozlar yine köşeye itilmiş. Tolga’nın telefonu tam bu açıdan bakıyordu.' },
+          { yer: 'saksi', ad: 'Saksı', t: 'Saksı yine sola çekilmiş, tozdaki eski dairenin yanına. Biri bu saksının kadrajda nerede durduğunu ezberlemiş.' },
+          { yer: 'balkon_kapi', ad: 'Davlumbaz', t: 'Davlumbazın çeliğinde taze bir parmak izi var, kremli. Salı günkü iz de böyleydi.' },
+          { yer: 'hali', ad: 'Mutfak adası', bos: true, t: 'Adanın dibinde kombicinin ayakkabı izi. Şükrü Usta yalnızca kombiye baktı.' },
+          { yer: 'gunes', ad: 'Ocaktaki tencere', bos: true, t: 'Tencerenin kapağı yamuk duruyor. Tolga içine bile bakmış ama bu merak, delil değil.' }],
+        sonucMetni: { tamam: 'Kavanozlar, saksı, kremli çelik. Salı sabahı bu mutfakta dolaşan adam şu an senin balkonunda.', eksik: 'Tolga içeri dönüyor. Bakacak vaktin bitti.' } },
       choices: [
         { t: 'Tolga’nın izlerini buldun.', to: 'c2', sonuc: 'tamam', set: 'g3_iz' },
-        { t: 'Salona kısa bir göz attın.', to: 'c2', set: 'g3_yarim' }] },
+        { t: 'Mutfağa kısa bir göz attın.', to: 'c2', set: 'g3_yarim' }] },
 
     c2: { set: 'ev', mood: G, on: ['tolga', 'nevzat'], soru: 'Zarftaki rakama ne cevap vereceksin?', delil: 'makosen', adim: 'e3_kira.iz', lines: [
       [N, 'Kremli iz, salı sabahının iziyle aynı. Artık bir tahmin değil bu.', 'g3_iz'],
@@ -131,8 +131,8 @@ export const bolum3 = {
       [N, 'Tolga belgeyi aramak için cebini yokluyor; o sırada Ece sessizce odasına çekiliyor. Kilit iki kez dönüyor.', 'ece_konu'],
       [N, 'Tolga “Arabada bekliyorum amca” deyip çıkıyor. Nevzat Bey bir süre balkonda, sardunyaların yanında kalıyor.'],
       ['nevzat', 'Ben otuz sekiz demedim. Tolga dedi. Rakamları o bilir. Ben bilmem, evladım. Ben yalnızca bu evi bilirim.'],
-      ['nevzat', 'Melahat bunları akşamüstü sulardı. Ben sabah derim ya, yalan. Akşamüstü sulardı, güneş çekilince. Ben unuttum. Kırk yılda unuttum.'],
-      [N, 'Kuru toprağa parmağını sokuyor. Parmağı ıslak çıkıyor. Bu sabah biri sulamış.']],
+      ['nevzat', 'Melahat bunları akşamüstü sulardı. Ben sabah derim ya, yalan. Akşamüstü sulardı, güneş çekilince. Otuz bir yıl yanında oturdum, yine de unuttum.'],
+      [N, 'Toprağa parmağını sokuyor. Parmağı ıslak çıkıyor. Bu sabah biri sulamış.']],
       ipucu: 'Nevzat Bey yalnız bir adam. Bu balkonda ona söyleyeceğin şey, ileride kimin tarafında duracağını etkileyebilir.',
       choices: [
         { t: '“Melahat Hanım’ın saatinde sularım. Akşamüstü.”', to: 'c2s', set: 'nev_melahat', guven: { nevzat: +1 } },
@@ -176,7 +176,7 @@ export const bolum3 = {
 
     // Mini oyun (sohbet): annen kiranın arttığını duymuş.
     g3anne: { set: 'sokak', mood: G, lines: [
-      [N, 'İskeleye yürürken telefon titriyor. Annen. Annen mesaj atmaz, sesli mesaj atar. Bu sefer yazmış.']],
+      [N, 'İskeleye yürürken telefonun titriyor. Annen hep sesli mesaj atar; bu sefer yazmış.']],
       ipucu: 'Annen her şeyi sorar ama asıl sorusu en sondadır.',
       oyun: { tur: 'sohbet', kim: 'anne', soru: 'Annen yazıyor. Kira lafını Saniye Teyze’den duymuş.', akis: [
         ['anne', 'kira artıyormuş. doğru mu'],
@@ -218,7 +218,7 @@ export const bolum3 = {
       [N, 'Banklardan birinde Umut oturuyor, kulaklığı takılı, elinde bir mikrofon. Seni görünce kulaklığın bir tarafını sana uzatıyor.'],
       ['umut', 'Dinle. Vapur düdükleri re bemol. Hepsi. Otuz yıldır aynı nota. Bunu kimse bilmez.'],
       [N, 'Ona sabahki zarfı anlatıyorsun. Otuz sekiz bini, notu, banyodaki izi.'],
-      ['umut', 'Beş numara, duvar sorunu, demek. Benim duvarım. Benim için de bir zarf hazırlıyordur.']],
+      ['umut', '“Beş numara, duvar sorunu” demek. Benim duvarım. Benim için de bir zarf hazırlıyordur.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Gerçekten mi?', y: 1, cevap: 'Gerçekten. Dinle bak.' }, { t: '(gülümse)', y: 1 }] }],
       next: 'c4' },
 
@@ -235,7 +235,7 @@ export const bolum3 = {
         { t: 'Bırak gitsin. Cebindeki yarım simidi düşün.', to: 'c4r', set: 'birak', guven: { kaan: +1 } }] },
 
     c4r: { set: 'iskele', mood: G, on: [], lines: [
-      [N, 'Koşuyorsun. Genç turnikeden atlayıp kalabalığa karışıyor. Yerde bir bilet kalıyor: Bursa-İstanbul, tek yön, tarihi senin taşınmandan bir gün önce.', 'kovala'],
+      [N, 'Koşuyorsun. Genç turnikeden atlayıp kalabalığa karışıyor. Yerde bir bilet kalıyor: Bursa-İstanbul, tek yön, tarihi senin taşınmandan üç hafta önce.', 'kovala'],
       [N, 'Fotoğrafta yalnızca sırtı ve beyaz ayakkabıları çıkıyor. Kapüşonun içinden bir tutam kıvırcık saç taşmış.', 'foto_cek'],
       [N, 'Genç vapura biniyor. Camın arkasından yarım simidi cebinden çıkarıp bir martıya atıyor, kalanını yiyor.', 'birak'],
       [N, 'Kayıt cihazında on dakikalık vapur sesi, bir simitçi bağırışı ve senin nefesin var.']],
@@ -270,11 +270,11 @@ export const bolum3 = {
       [N, 'Kitaplardan birinin arasından bir öğrenci kartı düşüyor. “Tıp Fakültesi, 5. sınıf, Ece Demir.” Kartın süresi iki yıl önce dolmuş.', 'oda_gir'],
       [N, 'Kartı yerine koyuyorsun ama yeri tam aynı olmuyor. Ece bunu fark edecek mi?', 'oda_gir'],
       [N, 'Kapıyı kapatıyorsun. Kilitlemiyorsun; zaten anahtarı yok sende. Ama içeride ne olduğunu artık az çok tahmin ediyorsun.', 'oda_kapat'],
-      [N, 'Tıp. İntern. Çağrı merkezi. Fırın. Ece’nin hangi hayatı gerçek? Ceketini alıp sokağa çıkıyorsun.']],
+      [N, 'Tıp mı, çağrı merkezi mi, fırın mı? Ece’nin hangi hayatı gerçek? Ceketini alıp kendini sokağa atıyorsun.']],
       next: 'c5' },
 
     c5: { set: 'sokak', mood: 'gece', on: [], soru: 'Gece Fırını’nın kapısında ne yapacaksın?', lines: [
-      [N, 'Gece on bir buçuk. Eve dönerken yolunu Gece Fırını’nın önünden geçiriyorsun.'],
+      [N, 'Gece on bir buçuk. İki saattir amaçsızca yürüyorsun; eve dönerken yolunu Gece Fırını’nın önünden geçiriyorsun.'],
       [N, 'Arka kapı yine açık. İçeride sırtı dönük biri hamur yoğuruyor. Hardal rengi bir mont askıda asılı.'],
       [N, 'Hamurcu dönüyor ve sen Ece’yi görüyorsun. Yüzünde un, saçları bonenin altında. Radyodaki şarkıya eşlik ediyor.'],
       [N, 'Çağrı merkezi yok. Kayıp kart hattı yok. Avuçlarındaki yanıklar tost makinesinden değil, fırının taşından.'],
@@ -292,7 +292,7 @@ export const bolum3 = {
       [N, 'Cemal Abi kapıya kadar gelip alçak sesle ekliyor: “Kardeşi hasta. Yani kuzeni. Neyse. Sen bilmiyor ol.”', 'firin_cemal'],
       [N, 'Sonra kapının yanındaki el yazısı bir ilanı gösteriyor: “Perşembe gecesi Arka Oda’da canlı müzik.” Altında küçük bir not: “Ece söylüyor.”', 'firin_cemal'],
       [N, 'Fırının camında Ece’nin yansıması kalıyor. Sen köşeyi dönüyorsun; o hamuru yoğurmaya devam ediyor, sana hiç bakmadan.', 'firin_yuru'],
-      [N, 'Apartmana girip merdiveni çıkıyorsun. Birinci katın sahanlığında Saniye Teyze’nin kapısı açık, ışık yanıyor.']],
+      [N, 'Apartmana girip merdiveni çıkıyorsun. İkinci katın sahanlığında Saniye Teyze’nin kapısı açık, ışık yanıyor.']],
       next: 'c5p' },
 
     // Ek sahne (yan karakter): Saniye Teyze'nin kedisi Paşa çatıya kaçtı. Karşılığı c6 ve c8'de.
@@ -308,7 +308,7 @@ export const bolum3 = {
 
     c5p_r: { set: 'apartman', mood: 'gece', on: [], lines: [
       [N, 'Mama kabını sallaya sallaya son kola çıkıyorsun. Paşa çatı kapısının önünde oturmuş, sana bakmıyor; kapıya bakıyor.', 'g3_pasa_al'],
-      [N, 'Kendi katına çıkmadan bir kat daha yukarı bakıyorsun. Paşa çatı kapısını tırmalıyor; seni görünce aşağı kaçıyor.', 'g3_pasa_birak']],
+      [N, 'Kendi katına varınca bir kat yukarı bakıyorsun. Paşa çatı kapısını tırmalıyor; seni görünce aşağı kaçıyor.', 'g3_pasa_birak']],
       next: 'c6' },
 
     c6: { set: 'apartman', mood: 'gece', on: ['ece', 'kaan'], lines: [
@@ -323,7 +323,7 @@ export const bolum3 = {
 
     c7: { set: 'apartman', mood: 'gece', on: [], soru: 'Kapı aralığındasın. Ne yapacaksın?', lines: [
       [N, 'İskeledeki çocuk bu. Ekmek kırıntıları, yıkanmış kavanoz, yuvarlak el yazısı, tavandaki gitar. Hepsi bu şiltede birleşiyor.'],
-      [N, 'Ece kardeşinin alnına elini koyuyor, sonra hızla geri çekiyor. Çok sıcak.']],
+      [N, 'Ece çocuğun alnına elini koyuyor, sonra hızla geri çekiyor. Çok sıcak.']],
       sure: 10,
       ipucu: 'Bu kapının arkasında Ece’nin bütün yalanları ve bütün korkusu var. Girersen yardım edersin ama onu yakalamış olursun.',
       choices: [

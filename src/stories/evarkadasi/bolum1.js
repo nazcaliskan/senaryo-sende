@@ -21,7 +21,7 @@ export const bolum1 = {
   start: 'g1soguk',
   gorevler: [
     { id: 'e1_ev', ad: 'Yeni evin ilk gecesi', alt: 'Yeni ev, yeni ev arkadaşı, buzdolabında kurallar. Bu evde bir şey senden önce yerleşmiş.',
-      adimlar: [{ id: 'anahtar', ad: 'Anahtarın kimlerde olduğunu sor' }, { id: 'salon', ad: 'Salonda bir tur at' }, { id: 'ece', ad: 'Ece’yle yazış' },
+      adimlar: [{ id: 'anahtar', ad: 'Anahtarın kimlerde olduğunu sor' }, { id: 'salon', ad: 'Mutfakta bir tur at' }, { id: 'ece', ad: 'Ece’yle yazış' },
         { id: 'recel', ad: 'Reçel meselesini aç' }], gerek: 3,
       odul: { guven: { ece: +1 }, not: 'Ece sana daha çok güveniyor · ipucu: bu evde bir kural silinmiş.' } },
     { id: 'e1_yan', ad: 'Kural 5', yan: true, alt: 'Buzdolabındaki listede silinmiş bir satır var.',
@@ -35,7 +35,7 @@ export const bolum1 = {
       next: 'a00' },
 
     a00: { set: 'apartman', mood: G, bolum: 'Bölüm 1 · Yeni Anahtar', on: [], soru: 'Bakkalın çayını içecek misin?', lines: [
-      [N, '{ad}, İzmir’den geldin. İletişim tasarımı son sınıftasın, Moda’da bir kafede yarı zamanlı çalışıyorsun ve bugün Kadıköy’de ilk evine taşınıyorsun.'],
+      [N, '{ad}, İzmir’den geldin. İletişim tasarımında son sınıftasın, Moda’da bir kafede yarı zamanlı çalışıyorsun ve bugün Kadıköy’de ilk evine taşınıyorsun.'],
       [N, 'Yani tam kendi evin değil. Kirası ayda on sekiz bin, yarısı sende, yarısı Ece diye bir kızda. İlandan buldun, yüzünü bile görmedin.'],
       [N, 'Planın basit: bitirme projesini ver, kirayı denkleştir, bu evde bir yıl sorunsuz yaşa.'],
       [N, 'Kamyonet Yeldeğirmeni’nde, dar bir sokakta duruyor. Şoför “Beş dakika abi, arkadan otobüs gelir” diyor, kutuları kaldırıma atıp basıyor gaza.'],
@@ -49,7 +49,7 @@ export const bolum1 = {
         { t: '“Sağ olun, ben kutuları çıkarayım.”', to: 'a0_r', set: 'bakkal_yok' }] },
 
     a0_r: { set: 'apartman', on: ['umut'], lines: [
-      [N, 'Bakkal tavlayı topluyor, “Ece kızın ev arkadaşı sensin demek” diyor. Bu sokakta sırrın beş dakika yaşıyor.', 'bakkal_cay']],
+      [N, 'Bakkal tavlayı toplarken “Ece kızın ev arkadaşı sensin demek” diyor. Daha adını söylemedin, sokak seni çoktan öğrenmiş.', 'bakkal_cay']],
       next: 'a0' },
 
     a0: { set: 'apartman', on: ['umut'], lines: [
@@ -59,7 +59,7 @@ export const bolum1 = {
       [N, 'Kavanozlarda annenin el yazısı: vişne, ayva, salça, yine vişne. Birinde iki kez altı çizili: “Bunu tek başına yeme.”'],
       [N, 'Kaçan kavanozu bağcığı çözük bir spor ayakkabı durduruyor. Boynunda kocaman kulaklık, elinde ekmek ve bir yumak kablo.'],
       ['umut', 'Vişne. Tek başına yeme diyor. Kural koyan bir kavanoz. Saygı duydum.'],
-      ['umut', 'Altı numaraya mı taşınıyorsun? Ben beşteyim. Aramızda bir duvar var. İnce bir duvar. Bunu ilk gün söylemem lazım, sonra ayıp oluyor.']],
+      ['umut', 'Altı numaraya mı taşınıyorsun? Ben beşteyim. Aramızda tek bir duvar var, o da ince. Bunu baştan söyleyeyim, sonra ayıp oluyor.']],
       tepki: [{ satir: 5, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Kavanozlar duyar.' }, { t: '(kavanozu al)', y: 0 }, { t: 'Ver onu.', y: -1, cevap: 'Tabii. Senin kavanozun.' }] }],
       next: 'a0b' },
 
@@ -148,7 +148,7 @@ export const bolum1 = {
       ['ece', 'Buzdolabında ne varsa ye. Alt raf senin ama üst raftan da alabilirsin. Yalnızca söyle. Söylersen sorun olmaz. Söylemezsen... kimse bilmez zaten. Neyse. İyi geceler.'],
       [N, 'Gece on bir. Ece çıktı, kapıyı dışarıdan iki kez kilitledi. Ev bu gece senin.'],
       [N, 'Telefondan müzik açıp nakarata katılıyorsun. Nasılsa kimse yok, di mi?'],
-      [N, 'Duvar bir kez vuruyor. Müziği kesince susuyor, açınca yine vuruyor.'],
+      [N, 'Duvara bir kez vuruluyor. Müziği kısınca vuruş kesiliyor, açınca yine geliyor.'],
       [N, 'Öbür taraf Umut’un odası. Sabırlı bir ses geliyor: “Bölüm on iki. Baştan alıyorum.”'],
       [N, 'Duvar susuyor. Sonra çok hafif bir tık. Soru gibi. Cevap bekliyor.']],
       ipucu: 'Duvarın öbür tarafında biri çalışıyor. Bu gece aranızdaki dil kurulacak.',
@@ -157,25 +157,25 @@ export const bolum1 = {
         { t: 'Müziği biraz daha aç. Burası senin evin de.', to: 'g1ara', set: 'duvar_inat', guven: { umut: -1 } },
         { t: 'Bir kâğıda “Pardon. Saat kaça kadar kayıt?” yaz, kapısının altından at.', to: 'g1ara', set: 'duvar_not' }] },
 
-    // Mini oyun (ara): ilk gece, salonda tur.
+    // Mini oyun (ara): ilk gece, mutfakta tur.
     g1ara: { set: 'ev', mood: 'gece', lines: [
-      [N, 'Duvarın öbür yanı susuyor. Ece’nin kapısı kapalı, altında ışık yok. Ev ilk kez tamamen senin.']],
-      ipucu: 'Bu evde senden önce yaşayanlar bir iz bırakmış olmalı. Toprağa, cama, pervaza bak.',
-      oyun: { tur: 'ara', soru: 'Salonu tanı. Bu ev senden önce kimi tanıyor?', gerek: 2, hak: 4,
+      [N, 'Duvarın öbür yanı susuyor. Ece’nin kapısı kapalı, altında ışık yok. Su içmek için mutfağa geçiyorsun; ev ilk kez tamamen senin.']],
+      ipucu: 'Bu evde senden önce yaşayanlar bir iz bırakmış olmalı. Toprağa, tezgâha, ocağın üstüne bak.',
+      oyun: { tur: 'ara', soru: 'Mutfağı tanı. Bu ev senden önce kimi tanıyor?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'saksi', ad: 'Sardunya saksısı', t: 'Sardunyanın toprağı ıslak. Bugün biri sulamış. Sen değil, Ece de saksı sulayacak birine benzemiyor.' },
-          { yer: 'perde', ad: 'Mavi kadife perde', t: 'Perdenin arkasında, pervazda bir avuç ekmek kırıntısı var. Bu evde ekmek yok.' },
-          { yer: 'balkon_kapi', ad: 'Balkon kapısı', t: 'Camda, dışarıdan bırakılmış bir avuç izi. Bir karış ötede Umut’un balkonu var.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının ortasında eski bir çay lekesi. Melahat Hanım’dan kalma olmalı.' },
-          { yer: 'gunes', ad: 'Parkedeki ışık', bos: true, t: 'Sokak lambası parkeye bir şerit çiziyor. Koridordaki tahta tam bu şeridin sonunda gıcırdıyor.' }],
-        sonucMetni: { tamam: 'Islak toprak, kırıntı, camda bir el. Bu ev senden önce de birini besliyor.', eksik: 'Yorgunluk bastırıyor. Gerisine sabah bakarsın.' } },
+          { yer: 'saksi', ad: 'Tezgâhtaki saksı', t: 'Saksının toprağı ıslak, tabağında su birikmiş. Bugün biri sulamış. Sen değilsin, Ece de çiçek sulayacak birine benzemiyor.' },
+          { yer: 'perde', ad: 'Tuğla duvarın dibi', t: 'Tuğla duvarın dibinde, tezgâhın kenarında bir avuç ekmek kırıntısı var. Bu evde ekmek yok.' },
+          { yer: 'balkon_kapi', ad: 'Davlumbaz', t: 'Davlumbazın çeliğinde yağlı bir avuç izi var, senin boyundan yüksekte. Mutfak penceresi balkona açılıyor; bir karış ötede Umut’un balkonu.' },
+          { yer: 'hali', ad: 'Mutfak adası', bos: true, t: 'Adanın tahtasında eski bir çay bardağı halkası. Melahat Hanım’dan kalma olmalı.' },
+          { yer: 'gunes', ad: 'Ocaktaki tencere', bos: true, t: 'Tencere boş ve soğuk. Ece bu ocakta yemek pişirmiyor besbelli.' }],
+        sonucMetni: { tamam: 'Islak toprak, tezgâhta kırıntı, çelikte bir el izi. Bu ev senden önce de birini besliyor.', eksik: 'Yorgunluk bastırıyor. Gerisine sabah bakarsın.' } },
       choices: [
-        { t: 'Salonu baştan sona taradın.', to: 'a3b', sonuc: 'tamam', set: 'g1_iz', adim: 'e1_ev.salon' },
-        { t: 'Salona bir göz attın.', to: 'a3b', set: 'g1_yarim', adim: 'e1_ev.salon' }] },
+        { t: 'Mutfağı baştan sona taradın.', to: 'a3b', sonuc: 'tamam', set: 'g1_iz', adim: 'e1_ev.salon' },
+        { t: 'Mutfağa bir göz attın.', to: 'a3b', set: 'g1_yarim', adim: 'e1_ev.salon' }] },
 
     a3b: { set: 'ev', mood: 'gece', on: [], soru: 'Pencereye bir daha bakacak mısın?', lines: [
-      [N, 'Kırıntıyı avucuna alıp çöpe atıyorsun. Ama sardunyayı kim suladı, bunu atamıyorsun.', 'g1_iz'],
-      [N, 'Halıya bakarken esniyorsun. Gerisine sabah bakarsın.', 'g1_yarim'],
+      [N, 'Kırıntıyı avucuna alıp çöpe atıyorsun. Saksıyı kimin suladığını ise hâlâ bilmiyorsun.', 'g1_iz'],
+      [N, 'Tezgâha yaslanıp esniyorsun. Gerisine sabah bakarsın.', 'g1_yarim'],
       [N, 'Buzdolabında Ece’nin listesinin altında silinmiş bir satır izi var. Işığa tutunca okunuyor: “Kural 5: Çatı kapısını aç”'],
       [N, 'Gerisini silgi yemiş. Hangi çatı kapısı? Bu binanın çatısı mı var?'],
       [N, 'Balkona çıkıyorsun. Bir karış ötede Umut’un balkonu. İki balkonun arası bir karış, altı üç katlık karanlık.'],
@@ -190,7 +190,7 @@ export const bolum1 = {
     a4_r: { set: 'kafe', on: ['ege'], lines: [
       [N, 'On dakika bekliyorsun. Işık yanmıyor. Ama içeri girerken yukarıdan tek bir öksürük duyuyorsun.', 'cati_bekle'],
       [N, 'İçeri girip balkon kapısını kilitliyorsun. İki kez.', 'cati_yat'],
-      [N, 'Sabah camında bantlı bir kâğıt. Kâğıtta: “İki tık: tamam. Üç tık: kayıttayım. Bir tık: iyi geceler.”', 'duvar_tik'],
+      [N, 'Sabah balkon camına bantlanmış bir kâğıt buluyorsun: “İki tık: tamam. Üç tık: kayıttayım. Bir tık: iyi geceler.”', 'duvar_tik'],
       [N, 'Sabah kapının altında cevap: “Kayıt gece birde biter, sabah onda başlar. Aradaki saatler senin. U.”', 'duvar_not'],
       [N, 'Sabah merdivende Umut’la karşılaşıyorsun. Başıyla selam verip geçiyor.', 'duvar_inat']],
       next: 'a4' },
@@ -211,7 +211,7 @@ export const bolum1 = {
       [N, 'Proje konusu bir defterin arkasına karalanmış: “Bir semtin sesleri: kulakla çizilmiş Kadıköy haritası.”'],
       ['ege', 'Sesleri kaydedeceğiz, sonra onları çizeceğiz. Vapurun düdüğü, çarşıdaki balıkçı, eski apartmanların merdivenleri. Sen düzenlersin, ben çizerim. Mükemmel bir evlilik.'],
       [N, 'Sevim Abla mutfaktan başını uzatıp “Evlilik mi?” diye soruyor. Ege “Akademik” diye cevap veriyor.'],
-      [N, 'Ortak proje demek, bütün dönem her akşam Ege’yle aynı masada oturmak demek. Notun da onun dağınıklığına bağlanır.']],
+      [N, 'Ortak olursan bütün dönem her akşam Ege’yle aynı masada oturacaksın. Notun da onun dağınıklığına bağlanacak.']],
       ipucu: 'Bitirme projesi bütün yılın. Kiminle yapacağın, kiminle vakit geçireceğini de belirler.',
       choices: [
         { t: '“Tamam, ortağız. Ama kayıtları ben saklarım.”', to: 'a5_r', set: 'k1_ege_ortak', guven: { ege: +1 },
@@ -259,7 +259,7 @@ export const bolum1 = {
 
     // Mini oyun (sohbet): Ece'den ilk mesaj.
     g1ece: { set: 'sokak', mood: 'gece', lines: [
-      [N, 'Eve yürürken telefon titriyor. Ekranda Ece. Ev arkadaşından ilk mesaj.']],
+      [N, 'Eve yürürken telefonun titriyor. Ekranda Ece’nin adı var; ev arkadaşından gelen ilk mesaj bu.']],
       ipucu: 'Ece kısa yazar, nokta koymaz. Ne sorarsan sor, cevabın yarısı gelir.',
       oyun: { tur: 'sohbet', kim: 'ece', soru: 'Ece yazıyor. Vardiyası erken başlamış.', akis: [
         ['ece', 'selam. erken çağırdılar, çıktım'],
@@ -319,7 +319,7 @@ export const bolum1 = {
       ['saniye', 'Ne bakıyorsun öyle? Herkesin bir hobisi var. Benimki merdiven.'],
       [N, 'Merdivenin yukarısına bakıyor. Senin katın da üstünde, paslı asma kilitli demir bir kapı.'],
       ['saniye', 'Orası çatı arası. Eskiden çamaşır asardık. Sonra Nevzat kilitledi; çocuklar çıkıp sigara içiyormuş. Anahtarı Nevzat’ta. Bir de... neyse. Kimse çıkmaz oraya artık.'],
-      ['saniye', 'Dün gece de biri çıktı yukarı. Dörde doğru. Hafif adım. Ece’nin adımı değildi. Belki de oydu, yorgundu.'],
+      ['saniye', 'Dün gece de biri çıktı yukarı, dörde doğru. Hafif adımlarla. Ece’nin adımı değildi ama... belki de oydu, yorgundu.'],
       [N, 'Paşa çöp torbanı müfettiş gibi kokluyor. Saniye Teyze de sana bakıyor. Sorulacak çok şey var.']],
       ipucu: 'Bu kadının defteri apartmanın hafızası. Hangi sayfayı açtırdığın önemli.',
       choices: [
@@ -329,7 +329,7 @@ export const bolum1 = {
 
     a8: { set: 'ev', mood: 'gece', on: [], soru: 'Mutfakta biri var. Ne yapacaksın?', lines: [
       [N, 'Saniye Teyze anlatıyor: Melahat’ten sonra ev iki yıl boş kalmış, sonra bir çift gelmiş, altı ay durmuş. Bu ev kimseyi tutmazmış.', 'saniye_eski'],
-      [N, 'Saniye Teyze anlatıyor: Ece sabahları ona sıcak ekmek getirirmiş. Hangi çağrı merkezi sıcak ekmek verir, bilmiyormuş. Sormamış, yazmış.', 'saniye_ece'],
+      [N, 'Saniye Teyze anlatıyor: Ece sabahları ona sıcak ekmek getirirmiş. Hangi çağrı merkezi sıcak ekmek dağıtır, bilmiyormuş. Sormamış, deftere yazmış.', 'saniye_ece'],
       [N, 'Saniye Teyze gözlüğünü çıkarıyor. “Pazartesi sekizde” diyor. “Gelirsen sana apartmanın bir sırrını söylerim.”', 'saniye_canta'],
       [N, 'Bir ses uyandırıyor seni. 04.07. Mutfaktan buzdolabının o emme sesi. Kapak açılıyor.'],
       [N, 'Kapının altından sarı bir ışık şeridi. Biri dolabın önünde. Bir kavanoz kapağı dönüyor.'],

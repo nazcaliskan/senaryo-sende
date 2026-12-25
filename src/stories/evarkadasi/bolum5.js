@@ -56,7 +56,7 @@ export const bolum5 = {
       [N, 'Ece bir an sana bakıyor. Sonra başını iki yana sallayıp unutmaya çalışıyor; şu an bunun zamanı yok.', 'k4_hulya_yaz'],
       [N, 'Bir haftanın üçüncü günü. Kaan hâlâ ailesine yazmadı. İlan ise çoktan herkese ulaştı.', 'k4_kaan_aile'],
       [N, 'Umut kapıda beliriyor; ihtarı duvardan duymuş. “Kuzenim avukat” diyor. “Leyla. Moda’da küçük bir büro. Bugün öğleden sonra bakabilir.”'],
-      [N, 'Ece uykusuz. Kaan evden çıkamaz. Umut kuzeninin yanında rahat konuşur. Biri gidecek, biri kalacak.']],
+      [N, 'Ece uykusuz, Kaan evden çıkamıyor; Umut ise kuzeninin yanında rahat konuşur. Biri gelecek, biri Kaan’la kalacak.']],
       ipucu: 'Avukata kiminle gittiğin, o masada hangi gerçeklerin konuşulacağını değiştirir.',
       choices: [
         { t: '“Ece, birlikte gidelim. Sözleşmede ikimizin adı var.”', to: 'e1k', set: 'avukat_ece', guven: { ece: +1 } },
@@ -76,7 +76,7 @@ export const bolum5 = {
       [N, 'Kaan başını sallıyor, battaniyeye biraz daha sarılıyor. “Tamam” diyor. Bu sefer inanmış gibi.', 'kaan_rahat'],
       [N, 'Kaan “Tamam” diyor ama gözü kapıda kalıyor. Arkandan kapıyı kendisi kilitliyor; bir kez.', 'kaan_dogru'],
       [N, 'Moda’da eski bir apartmanın birinci katında Av. Leyla Aksoy’un bürosu. Leyla kırkına yakın, kısa saçlı, hızlı konuşan bir kadın; masasının köşesinde turuncu bir kedi uyuyor.'],
-      [N, 'Ece hiç uyumadan gelmiş. Leyla unlu tırnaklarına bakıp bir şey sormadan önüne su koyuyor.', 'avukat_ece'],
+      [N, 'Ece hiç uyumadan gelmiş. Leyla onun unlu tırnaklarına bakıyor, bir şey sormadan önüne su koyuyor.', 'avukat_ece'],
       [N, 'Umut kuzenine sarılıyor. Leyla onun kulaklığını çekip “Hâlâ mı?” diyor. Umut kızarıyor.', 'avukat_umut'],
       [N, 'Tek başınasın. Leyla bir taburedeki dosyaları kaldırınca kedi homurdanıyor. “Otur” diyor. “Umut senden bahsetti. Duvar komşusu.”', 'avukat_tek']],
       next: 'e2' },
@@ -121,7 +121,7 @@ export const bolum5 = {
 
     // Mini oyun (sohbet): avukattan dönerken Kaan yazıyor.
     g5sohbet: { set: 'sokak', mood: G, lines: [
-      [N, 'Moda’dan yokuş aşağı yürürken telefonun titriyor. Kaan. Kaan hiç yazmaz, sesli mesaj atar. Bugün yazıyor.']],
+      [N, 'Moda’dan yokuş aşağı yürürken telefonun titriyor. Kaan sana ilk kez yazıyor.']],
       ipucu: 'Kaan kendi ilanını gördü. Ona ne yazarsan, bu akşam kapıyı kime açacağını o belirler.',
       oyun: { tur: 'sohbet', kim: 'kaan', soru: 'Kaan evden yazıyor. Cevap ver.', akis: [
         ['kaan', 'ilanı gördüm. iskelede simit alıyormuşum. doğru. susamlı'],
@@ -130,12 +130,12 @@ export const bolum5 = {
           { t: 'Değilsin. Ateşin düştü mü?', y: 1, cevap: [['kaan', 'otuz yedi sekiz. ablam iki saatte bir ölçüyor. doktor değilim diyor, ölçüyor']] },
           { t: 'İlana bakma. Kafana takma.', y: 0, cevap: [['kaan', 'bakmıyorum. ilan bana bakıyor']] },
           { t: 'Annene bir mesaj at artık.', y: -1, cevap: [['kaan', 'atacağım. bugün değil'], ['kaan', 'sen de mi babam gibisin']] }] },
-        ['kaan', 'bi şey diycem. sardunyanın yerini değiştirdim. sulamak için. pardon'],
+        ['kaan', 'bi şey diycem. mutfaktaki saksının yerini değiştirdim. sulamak için. pardon'],
         ['kaan', 'saksının altında toprağın dairesi var. biri hep oynatıyormuş. ben ilk değilim'],
         { secenek: [
           { t: 'Kapıyı kimseye açma. Ben gelene kadar.', y: 1, cevap: [['kaan', 'açmam. söz. tık tık gelirse hiç açmam']] },
-          { t: 'Sardunyayı bırak, uyu.', y: 0, cevap: [['kaan', 'uyuyamıyorum. buzdolabı fa diyor']] }] }],
-        sonucMetni: { iyi: 'Kaan eğri bir sardunya çiziyor. Altına: “söz.”', orta: 'Kaan bir başparmak atıyor. Kaan başparmak atmaz.', kotu: 'Kaan çevrimdışı. Sonra çevrimiçi. Sonra yine dışı.' } },
+          { t: 'Saksıyı bırak, uyu.', y: 0, cevap: [['kaan', 'uyuyamıyorum. buzdolabı fa diyor']] }] }],
+        sonucMetni: { iyi: 'Kaan eğri bir saksı çiziyor. Altına: “söz.”', orta: 'Kaan bir başparmak atıyor. Kaan başparmak atmaz.', kotu: 'Kaan çevrimdışı. Sonra çevrimiçi. Sonra yine dışı.' } },
       choices: [
         { t: 'Kaan’a evde yalnız olmadığını hissettirdin.', to: 'g5fatura', sonuc: 'iyi', set: 'g5_kaan_yazdi', guven: { kaan: +1 }, adim: 'e5_damga.kaan' },
         { t: 'Kaan’a sert yazdın.', to: 'g5fatura', sonuc: 'kotu', set: 'g5_kaan_kus' },
@@ -154,7 +154,7 @@ export const bolum5 = {
 
     // Mini oyun (kanıt): merdivende Saniye Teyze.
     g5kanit: { set: 'apartman', mood: G, on: ['saniye'], lines: [
-      [N, 'Apartmana girdiğinde Saniye Teyze ikinci kat sahanlığında, taburesinde oturuyor. Elindeki dosyaya bakıyor.'],
+      [N, 'Merdiveni çıkarken Saniye Teyze’yi ikinci kat sahanlığında, taburesinde buluyorsun. Gözü elindeki dosyada.'],
       ['saniye', 'Elinde ne var öyle sıkı sıkı? Göster bakayım. Kırk yıldır bu merdivende ne geçtiyse bilirim.'],
       [N, 'Saniye Teyze gözlüğünü topuzundan indirip burnuna takıyor. Paşa bir basamak yukarıda oturmuş, bekliyor.']],
       ipucu: 'Saniye Teyze yüzleri değil sesleri hatırlar. Ona bir ses gösterecek bir şey ver.',
@@ -191,9 +191,9 @@ export const bolum5 = {
       next: 'e4b' },
 
     e4b: { set: 'ev', mood: G, on: ['nevzat'], soru: 'Kırmızı ip boş. Nevzat Bey’e söyleyecek misin?', delil: 'anahtar', adim: 'e5_damga.anahtar', lines: [
-      [N, 'Kim, ne zaman, hangi anahtarla. Leyla’nın üç sorusunun cevabı bu masada duruyor. Salı ve perşembe. Sivri burunlu makosen. Kırmızı ip.'],
+      [N, 'Leyla’nın üç sorusunun cevabı bu masada duruyor: salı ve perşembe sabahları, sivri burunlu bir makosen ve kırmızı ipteki anahtar.'],
       [N, 'Nevzat Bey bir şey fark etmeden şişeden sardunyalara su döküyor. Mırıldanıyor; Melahat Hanım’ın bulaşık yıkarken uydurduğu bir şarkı.'],
-      [N, 'Bu adama yeğeninin evini, karısının evini gizlice gezdirdiğini söylemek bir cümle sürer. Etkisi çok daha uzun.']],
+      [N, 'Bu adama, yeğeninin Melahat Hanım’ın evini yabancılara gizlice gezdirdiğini söylemek tek cümle. Ama o cümle bir daha geri alınmaz.']],
       ipucu: 'Nevzat Bey gerçeği bilirse yeğeniyle yüzleşir, belki çok erken. Bilmezse bir süre daha Tolga’ya inanır, ama sen elinde bir koz tutarsın.',
       choices: [
         { t: '“Nevzat Bey, kırmızı ip boş. Altı numaranın anahtarı Tolga’da.”', to: 'e4r', set: 'k5_nevzat_anlat', guven: { nevzat: +1 },
@@ -211,7 +211,7 @@ export const bolum5 = {
 
     e4d: { set: 'ev', mood: 'gece', on: ['ece', 'kaan'], soru: 'Dosyayı nerede saklayacaksınız?', lines: [
       [N, 'Leyla’nın üç sorusunu bir kâğıda yazıyorsunuz: kim, ne zaman, hangi anahtarla. Altına bildiklerinizi diziyorsunuz.'],
-      [N, 'Banyodaki makosen izinin fotoğrafı. Saniye Teyze’nin salı on biri beşi. Zarfın arkasındaki not. Boş kırmızı ip. Tolga’nın öğlen çektiği salon fotoğrafı.'],
+      [N, 'Banyodaki makosen izinin fotoğrafı. Saniye Teyze’nin salı on biri beşi. Zarfın arkasındaki not. Boş kırmızı ip. Fincan’da duyduğun “günlüğü iki bin beş yüz” lafı.'],
       [N, 'Kaan masadaki elektrik faturasını görüp eline alıyor. Hiçbir şey demeden cebinden borç listesini çıkarıyor, en alta yazıyor: “Elektrik, iki bin sekiz yüz kırk.”', 'g5_fatura_goster'],
       [N, 'Çantanın dibindeki fatura aklına geliyor. Ece masanın öbür ucunda, bundan habersiz; Kaan da.', 'g5_fatura_sakla'],
       [N, 'Tarçın masanın ortasına, tam dosyanın üstüne yatıyor. Kaan bugün ilk kez gülüyor; kedi onun dizine geçip orada kalıyor.', 'g5_kedi_al'],
@@ -269,7 +269,7 @@ export const bolum5 = {
 
     e5: { set: 'kafe', mood: 'gece', on: ['ege'], soru: 'Ege’ye ne diyeceksin?', lines: [
       [N, 'Kâğıdı açıp tezgâha koyuyor. Babasından bir mesajın çıktısı: “Mezun olunca dükkâna dönüyorsun. Konuştuk.”'],
-      ['ege', 'Konuşmadık. O konuştu. Ben dönmeyeceğim. Bunu bugün karar verdim. Jüriden çıkarken.'],
+      ['ege', 'Konuşmadık. O konuştu. Ben dönmeyeceğim. Buna bugün karar verdim, jüriden çıkarken.'],
       [N, 'Ege kâğıdı buruşturup çöpe atıyor, ıskalıyor. Sonra eğilip yerden alıyor ve yine atıyor. Bu sefer giriyor.'],
       ['ege', 'Bu gece Arka Oda’da canlı müzik var. Gece Fırını’nın yanında. Ece söylüyormuş, Cemal Abi söyledi. Gelir misin?']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Aferin sana!', y: 1, cevap: 'Değil mi? Babama söylemedim daha ama.' }, { t: 'Emin misin?', y: -1, cevap: 'Değilim. Ama karar verdim.' }] }],
@@ -313,7 +313,7 @@ export const bolum5 = {
         { t: 'Ellerini kucağında tut. Şarkıyı dinle.', to: 'e7', set: 'el_yok' }] },
 
     e7: { set: 'sokak', mood: 'gece', son: true, on: [], lines: [
-      [N, 'Ege elini çekmiyor. Şarkı bitince bile çekmiyor. Sevim Abla’nın dede makinesi gibi, hiç beklenmedik bir anda ısınıyor.', 'ege_el'],
+      [N, 'Ege elini çekmiyor, şarkı bitince bile. Avucu Sevim Abla’nın dede makinesi gibi, hiç beklenmedik bir anda ısınıyor.', 'ege_el'],
       [N, 'Umut’un omzu bir an kaskatı kesiliyor, sonra gevşiyor. Şarkının sonuna kadar kımıldamıyor.', 'umut_el'],
       [N, 'Gece yarısına on var. Hep birlikte eve yürüyorsunuz. Kaan önde, kahonu varmış gibi parmaklarıyla kendi bacağına ritim tutuyor.'],
       [N, 'Apartmanın karşı kaldırımında siyah bir araba duruyor. Farları kapalı. Siz yaklaşınca bir flaş patlıyor ve araba hızla uzaklaşıyor.'],
@@ -324,7 +324,7 @@ export const bolum5 = {
       [N, 'Merdivende telefonundan elektrik faturasını ödüyorsun. İki bin sekiz yüz kırk lira. Ekranda kalan bakiyeye bakmamaya çalışıyorsun.', 'g5_fatura_sakla'],
       [N, 'Kaan’ın telefonu bir kez titriyor. Annesinden tek satır: “Neredesin?” Kaan cevap yazmıyor. Eve girince numarayı bir kâğıda yazıp buzdolabına asıyor.', 'g5_mesaj_gonder'],
       [N, 'Eve girince Kaan taslağı silmeden telefonunu kapatıyor. Annesinin numarasını bir kâğıda yazıp buzdolabına asıyor. “Yarın” diyor. “Belki.”', 'g5_mesaj_bekle'],
-      [N, 'Bir mesaj daha geliyor. Annenden: “Otobüsteyim. Salı sabah sekizde Harem’deyim. Börek yaptım. Beni karşıla.”']],
+      [N, 'Bir mesaj daha geliyor. Annenden: “Bilet aldım. Salı sabah sekizde Harem’deyim. Börek getiriyorum. Beni karşıla.”']],
       gelecek: 'Annen dört poşetle geliyor. Aynı gün kira zarfı çekmeceden kayboluyor. Ve evde kaybolan her şey için herkes aynı kişiye bakıyor: Kaan’a.' }
   }
 };

@@ -28,7 +28,7 @@ export const bolum7 = {
     ['Kaan’a inanamadın. Gece gitti: “İnanmazsan da almadım.”', 'k6_kaan_suphe']],
   gorevler: [
     { id: 'e7_ilan', ad: 'Gecelik kiralık', alt: 'Evinin ilanı internette. Kaan şehirde bir yerde. İkisini de bugün bulman lazım.',
-      adimlar: [{ id: 'foto', ad: 'İlanı salonla karşılaştır' }, { id: 'nevzat', ad: 'Nevzat Bey’e ilanı göster' }, { id: 'sabah', ad: 'Kaan’ın sabahını çöz' },
+      adimlar: [{ id: 'foto', ad: 'İlanı mutfakla karşılaştır' }, { id: 'nevzat', ad: 'Nevzat Bey’e ilanı göster' }, { id: 'sabah', ad: 'Kaan’ın sabahını çöz' },
         { id: 'kaan', ad: 'Kaan’ı bul' }], gerek: 3,
       odul: { guven: { kaan: +1 }, not: 'Kaan sana daha çok güveniyor.' } }],
   nodes: {
@@ -39,7 +39,7 @@ export const bolum7 = {
       next: 'g0' },
 
     g0: { set: 'ev', mood: 'safak', bolum: 'Bölüm 7 · Gecelik Kiralık', on: ['ece', 'ege'], delil: 'ilan', lines: [
-      [N, 'Sabah sekiz. Ece bütün gece Kaan’ı aradı. Sen de. Telefonu hâlâ kapalı.'],
+      [N, 'Sabah sekiz. Ece bütün gece Kaan’ı aradı, sen de. Telefonu hâlâ kapalı.'],
       [N, 'Kapı çalıyor. Ege, elinde telefonuyla, nefes nefese. Bisikletle yokuşu bir solukta çıkmış.'],
       ['ege', 'Kaan’ı ararken “Lale Apartmanı” yazdım. Kayıp ilanı çıkar diye. Bu çıktı. Bak. Hepsini kaydettim, ekran görüntüsü, link, her şey.'],
       [N, 'Fotoğraflar sırayla geçiyor. Balkonda sardunyalar kadraj dışına itilmiş, yerlerine bir şampanya kadehi konmuş.'],
@@ -62,24 +62,24 @@ export const bolum7 = {
       tepki: [{ satir: 1, secenekler: [{ t: 'Haklısınız.', y: 1, cevap: 'Haklıyım tabii. Ama ne fayda.' }, { t: '(çay koy)', y: 0, cevap: 'Koy, evladım. Koy.' }] }],
       next: 'g7ara' },
 
-    // Mini oyun (ara): ilanla salonu karşılaştır.
+    // Mini oyun (ara): ilanla mutfağı karşılaştır.
     g7ara: { set: 'ev', on: ['nevzat'], lines: [
-      [N, 'Nevzat Bey gözlüğünü siliyor, siliyor. Sen telefondaki fotoğrafları salonun kendisiyle karşılaştırıyorsun.']],
-      ipucu: 'İlandaki balkonda saksılar yoktu. Fotoğrafta güneş nereye vuruyordu? Perdeye de bak.',
-      oyun: { tur: 'ara', soru: 'İlanla salon arasındaki üç şeyi bul.', gerek: 3, hak: 3,
+      [N, 'Nevzat Bey gözlüğünü siliyor, siliyor. Sen ilandaki mutfak fotoğrafını açıp mutfağın kendisiyle karşılaştırıyorsun.']],
+      ipucu: 'İlanda saksı yoktu. Ocağın üstünde ne duruyordu? Duvarın tuğlalarına da bak.',
+      oyun: { tur: 'ara', soru: 'İlanla mutfak arasındaki üç şeyi bul.', gerek: 3, hak: 3,
         noktalar: [
-          { yer: 'saksi', ad: 'Balkondaki saksı', t: 'Sardunyalar yerinde. İlanda yoktular, kadraj dışına itilmişlerdi. Fotoğraftan sonra biri onları geri itmiş.' },
-          { yer: 'gunes', ad: 'Güneşli parke', t: 'İlandaki fotoğrafta parkeye güneş tam bu açıyla vuruyor. Bu salona güneş yalnızca sabah girer. Fotoğraf sabah çekilmiş.' },
-          { yer: 'perde', ad: 'Tül perde', t: 'Tül perdenin deseni fotoğraftakiyle aynı, ilmik ilmik. Fotoğraf bu salonda çekilmiş.' },
-          { yer: 'balkon_kapi', ad: 'Balkon kapısı', bos: true, t: 'Balkon kapısının kolu gevşek. İlanda yazmıyor tabii.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda bir börek kırıntısı. Annenin. Kanıt değil, kahvaltı.' }],
-        sonucMetni: { tamam: 'Saksı, güneş, perde. Fotoğraf bu salonda, bir sabah, sen yokken çekilmiş.', eksik: 'Fotoğrafla salon birbirine karışıyor. Nevzat Bey hâlâ gözlüğünü siliyor.' } },
+          { yer: 'saksi', ad: 'Saksı', t: 'Saksı yerinde. İlanda yoktu, kadraj dışına itilmişti. Fotoğraftan sonra biri onu geri koymuş.' },
+          { yer: 'gunes', ad: 'Ocaktaki tencere', t: 'İlanda ocağın üstünde annenin folyolu börek tepsisi duruyor. Tepsi dün öğlene kadar bitti. Fotoğraf dün sabah çekilmiş.' },
+          { yer: 'perde', ad: 'Tuğla duvar', t: 'Tuğla duvarın her derzi fotoğraftakiyle aynı; köşedeki kırık tuğla bile. Fotoğraf bu mutfakta çekilmiş.' },
+          { yer: 'balkon_kapi', ad: 'Davlumbaz', bos: true, t: 'Davlumbazın lambası yanmıyor. İlanda yazmıyor tabii.' },
+          { yer: 'hali', ad: 'Mutfak adası', bos: true, t: 'Adada bir börek kırıntısı. Annenin. Kanıt değil, kahvaltı.' }],
+        sonucMetni: { tamam: 'Saksı, börek, tuğlalar. Fotoğraf bu mutfakta, dün sabah, sen yokken çekilmiş.', eksik: 'Fotoğrafla mutfak birbirine karışıyor. Nevzat Bey hâlâ gözlüğünü siliyor.' } },
       choices: [
-        { t: 'İlanla salonu karşılaştırdın.', to: 'g1b', sonuc: 'tamam', set: 'g7_foto_tam', adim: 'e7_ilan.foto' },
+        { t: 'İlanı mutfakla karşılaştırdın.', to: 'g1b', sonuc: 'tamam', set: 'g7_foto_tam', adim: 'e7_ilan.foto' },
         { t: 'Karşılaştırma yarım kaldı.', to: 'g1b', set: 'g7_foto_eksik' }] },
 
     g1b: { set: 'ev', mood: G, on: ['nevzat'], soru: 'Kirayı ne yapacaksın?', adim: 'e7_ilan.nevzat', lines: [
-      [N, 'Nevzat Bey perdenin ucunu parmaklarının arasında tutuyor. “Melahat’in perdesi” diyor. “Fotoğrafa girdiğini bilse utanırdı.”', 'g7_foto_tam'],
+      [N, 'Nevzat Bey salona geçip perdenin ucunu parmaklarının arasına alıyor. “Melahat’in perdesi” diyor. “Fotoğrafa girdiğini bilse utanırdı.”', 'g7_foto_tam'],
       [N, 'Nevzat Bey cebinden bir kâğıt çıkarıp dizinin üstünde yazmaya başlıyor. El yazısı titrek ama okunaklı.'],
       [N, '“Bu evin balkonundaki saksılar bu balkonda kalacak. Kimse kaldıramaz. Nevzat Arslan.” Gözlüğünü takıp imzalıyor, tarihi atıyor.'],
       ['nevzat', 'Kira mı? Bu ay kira yok. Zarf benim evimde kaybolduysa, benim evimde kaybolmuştur. Ben kendimden kira almam.']],
@@ -97,7 +97,7 @@ export const bolum7 = {
       [N, 'Elleri titriyor. Bastonlu, yaşlı bir adam, borçlu ve öfkeli bir yeğenin karşısına tek başına çıkacak.']],
       ipucu: 'Nevzat Bey’in öfkesi gerçek ama dizleri yorgun. Kimi yanına aldığı, o kapıdan nasıl çıkacağını belirler.',
       choices: [
-        { t: '“Tek başınıza gitmeyin. Şule Hanım’ı arayın, birlikte gidin.”', to: 'g2', set: 'g7_nevzat_sule', guven: { nevzat: +1 } },
+        { t: '“Tek başınıza gitmeyin. Kızınızı arayın, birlikte gidin.”', to: 'g2', set: 'g7_nevzat_sule', guven: { nevzat: +1 } },
         { t: '“Önce Leyla Hanım’la konuşun. Hazırlıksız gitmeyin.”', to: 'g2', set: 'g7_nevzat_leyla' }] },
 
     g2: { set: 'ev', mood: G, on: ['nevzat', 'ece', 'ege'], soru: 'İlanı ne yapacaksın?', lines: [
@@ -169,7 +169,7 @@ export const bolum7 = {
       route: [['k4_hulya_yaz', 'g2y'], ['', 'g7sira']] },
 
     g2y: { set: 'sokak', mood: G, on: [], soru: 'Hülya Hanım’a ne yazacaksın?', lines: [
-      [N, 'Ekrana bakıyorsun. Bir yanda üç haftadır oğlunu arayan bir anne. Öbür yanda bir vapurda kavanozla para toplayan bir çocuk.']],
+      [N, 'Ekrana bakıyorsun. Bir yanda haftalardır oğlunu arayan bir anne. Öbür yanda bir vapurda kavanozla para toplayan bir çocuk.']],
       ipucu: 'Bir kelime bir anneyi rahatlatır. Ama o kelime Kaan’ı ve Ece’yi de bağlar.',
       choices: [
         { t: 'Yaz: “Karaköy vapurunda. İyi. Onu bugün eve getireceğim. Söz.”', to: 'g7sira', set: 'hulya_soz' },
@@ -187,7 +187,7 @@ export const bolum7 = {
         { t: 'Sıra karıştı.', to: 'g4_r', set: 'g7_sabah_yok' }] },
 
     g4_r: { set: 'vapur', on: ['kaan'], lines: [
-      [N, 'Simitçi kâğıdına bakıyor. “Doğru” diyor. “Ödediği saat tam on.”', 'g7_sabah_tam'],
+      [N, 'İskeleden geçerken simitçiye soruyorsun. “Doğru” diyor. “Borcunu tam onda ödedi.” Bir sonraki Karaköy vapuruna atlıyorsun.', 'g7_sabah_tam'],
       [N, 'Sıra karışık ama bir şey kesin: Kaan vapurda. Bir sonraki Karaköy vapuruna atlıyorsun.', 'g7_sabah_yok']],
       next: 'g4' },
 
@@ -231,8 +231,8 @@ export const bolum7 = {
     g4c: { set: 'vapur', on: ['kaan'], lines: [
       ['kaan', 'Bir de... Leman Hoca diye biri var. Arka Oda’daki gitaristin hocası. Müzik lisesine hazırlıyormuş. Sınav martta.'],
       ['kaan', 'Babam duysa güler. “Müzik meslek mi?” der. Ama ben sabahtan beri seksen yedi lira kazandım. Dershanede kimse bir lira kazanmadı.'],
-      [N, 'Gülüyor. Üç haftadır ilk kez gerçekten gülüyor.'],
-      [N, 'Annene söz verdin, Kaan’ı bugün eve getireceksin. Telefonun cebinde ağır.', 'hulya_soz'],
+      [N, 'Gülüyor. Haftalardır ilk kez gerçekten gülüyor.'],
+      [N, 'Hülya Hanım’a söz verdin: Kaan’ı bugün eve getireceksin. Telefon cebinde ağırlaşıyor.', 'hulya_soz'],
       [N, 'Kaan arada sana bakıp gülümsüyor. Görevliye söylediğin “kardeşim” lafını hâlâ aklında evirip çeviriyor gibi.', 'g7_gorevli_kardes'],
       [N, 'Kaan’ın gözü merdivende, üst salonda. Görevlinin sözünü ciddiye almış; bir dahaki şarkının yerini şimdiden seçiyor.', 'g7_gorevli_laf']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Haklısın.', y: 1, cevap: 'Biliyorum. Ama sen söyleyince başka.' }, { t: '(gül)', y: 1 }] }],

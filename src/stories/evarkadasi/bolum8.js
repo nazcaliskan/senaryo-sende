@@ -36,7 +36,7 @@ export const bolum8 = {
   nodes: {
     g8soguk: { set: 'ev', mood: 'safak', soguk: true, lines: [
       [N, 'Kapının önünde folyoyla örtülü kocaman bir tepsi. Folyonun altından içli köfte kokusu geliyor.'],
-      [N, 'Tepsiyi tutan eller titriyor ama bırakmıyor. Kadın üç haftadır uyumamış birinin yüzüyle bakıyor.'],
+      [N, 'Tepsiyi tutan eller titriyor ama bırakmıyor. Kadın haftalardır uyumamış birinin yüzüyle bakıyor.'],
       [N, '“Ben Hülya” diyor. “Ece’nin annesi. Kaan’ın da.”']],
       next: 'h0_r' },
 
@@ -101,8 +101,8 @@ export const bolum8 = {
       [N, 'Ece banyodan çıkıyor. Saçlarını sımsıkı topluyor, sonra çözüyor, sonra yine topluyor. Aynadaki yüzüne bakıp bir şeyler mırıldanıyor.'],
       ['ece', 'Anne, ben... Anne, sana bir şey... Yok. Böyle olmaz.', 'k8_onluk_gercek'],
       ['ece', 'Selim önlüğü kapıya bırakacakmış. Yakasında onun adı var. Kartı ters çeviririm. Kimse bakmaz.', 'k8_onluk_oyun'],
-      [N, 'Kaan kanepeden doğrulup ablasına bakıyor. Bir şey diyecek, ama annesi mutfaktan seslenince susuyor.'],
-      ['kaan', 'Abla. Ben bir gece kaçtım, herkes öldü sandı. Sen bir buçuk yıl kaçtın. Bence artık dönebilirsin.']],
+      [N, 'Kaan kanepeden doğrulup ablasına bakıyor. Bir şey diyecek, ama annesi mutfaktan seslenince susuyor.', 'k7_kaan_eve'],
+      ['kaan', 'Abla. Ben bir gece kaçtım, herkes öldü sandı. Sen bir buçuk yıl kaçtın. Bence artık dönebilirsin.', 'k7_kaan_eve']],
       ipucu: 'Ece’nin elleri yine titriyor. Bir cümle, bir dokunuş ya da susmak; hepsi bir cevap.',
       choices: [
         { t: 'Ece’nin saçını sen topla: “Hazırsın.”', to: 'h2_r', set: 'ece_sac', guven: { ece: +1 } },
@@ -111,7 +111,7 @@ export const bolum8 = {
     h2_r: { route: [['k8_onluk_gercek', 'h2g'], ['', 'h2o']] },
 
     h2g: { set: 'hastane', mood: G, on: ['ece', 'hulya'], lines: [
-      [N, 'Hastanenin bahçesi. Ece önlüksüz, annesinin örüp yolladığı yeşil hırkayla geliyor. Hülya Hanım kızının önlüğe değil hırkaya sarıldığını görüyor.'],
+      [N, 'Hastanenin bahçesi. Ece önlüksüz, senin annenin ördüğü yeşil hırkayla geliyor. Hülya Hanım kızının önlüğe değil hırkaya sarıldığını görüyor.'],
       ['ece', 'Anne. Ben burada çalışmıyorum. Hiç çalışmadım. Beşinci sınıfta bıraktım. Bir buçuk yıl oldu. Gece Fırını’nda hamurcuyum.'],
       ['ece', 'Fırından pişman değilim. Bunu da bil. Pişman olduğum tek şey sana söylemediğim.'],
       [N, 'Hülya Hanım bir banka oturuyor. Çantasından mavi kapaklı eski bir defter çıkarıyor.']],
@@ -154,7 +154,7 @@ export const bolum8 = {
       [N, 'Hülya Hanım çantasını dizine koyuyor, iki elini üstüne. Bekliyor.']],
       ipucu: 'Bir anne kızının ne kadar yorulduğunu değil, kimi koruduğunu görmek ister. Kaan’ın borç listesini hatırla.',
       oyun: { tur: 'kanit', kim: 'hulya', soru: 'Hülya Hanım’a ne gösteriyorsun?', esyalar: [
-        { id: 'liste', ad: 'Kaan’ın borç listesi', t: 'Kalorifer borusundaki liste: “Yediklerim. Reçel, yoğurt, peynir, ekmek. Geri ödenecek.”', sonuc: 'dogru', tepki: 'Hülya Hanım listeyi iki kere okuyor. “Reçel” diyor. “Kardeşini kırk gün beslemiş.” Kâğıdı katlayıp çantasına koyuyor.' },
+        { id: 'liste', ad: 'Kaan’ın borç listesi', t: 'Çatıdaki şömineye sıkıştırılmış liste: “Yediklerim. Reçel, yoğurt, peynir, ekmek. Geri ödenecek.”', sonuc: 'dogru', tepki: 'Hülya Hanım listeyi iki kere okuyor. “Reçel” diyor. “Kardeşini kırk gün beslemiş.” Kâğıdı katlayıp çantasına koyuyor.' },
         { id: 'kavanoz', delil: 'kavanoz', sonuc: 'dogru', tepki: 'Hülya Hanım kavanozun fotoğrafına bakıyor. “Gece dörtte yıkamışlar” diyor. “Ben ona bulaşık yıkatamazdım.”' },
         { id: 'ekmek', ad: 'Gece Fırını’nın ekmeği', t: 'Cemal Abi’nin fırınından, sabahın ilk somunu. Ece yoğurdu.', sonuc: 'dogru', tepki: 'Hülya Hanım ekmeği kokluyor. “Bunu o mu yaptı?” Başını sallıyorsun. Bir şey demiyor.' },
         { id: 'onluk', ad: 'Selim’in beyaz önlüğü', t: 'Ödünç. Bir günlük.', sonuc: 'yanlis', tepki: 'Hülya Hanım önlüğe bakıp yüzünü çeviriyor. “Bu ödünç” diyor. “Ben ödüncü değil, kızımı soruyorum.”' }] },
@@ -218,7 +218,7 @@ export const bolum8 = {
     h4r: { set: 'apartman', mood: G, on: ['tolga', 'saniye'], lines: [
       [N, 'Kaydı açıyorsun. “Çocuk polisi mi?” diye soruyorsun. “O fotoğrafları siz mi çektiniz? Evdeyken?”', 'k8_tolga_kayit'],
       ['tolga', 'Ben her şeyi çekerim. Amcamın evi. Anahtar bende. Kiracı gelir gider, ev kalır. Bunu yaz bir kenara.', 'k8_tolga_kayit'],
-      ['saniye', 'Salı, on biri beş. T. Tık tık. Sakız. Yukarı. On biri otuz sekiz. T. aşağı. Hızlı. Kapıyı açık bıraktı. Perşembe de aynı. Üç haftadır.', 'k8_tolga_yuzles'],
+      ['saniye', 'Salı, on biri beş. T. Tık tık. Sakız. Yukarı. On biri otuz sekiz. T. aşağı. Hızlı. Kapıyı açık bıraktı. Perşembe de aynı. Haftalardır.', 'k8_tolga_yuzles'],
       [N, 'Kapılar açılıyor. Bakkalın karısı, karşı dairedeki öğrenciler, en alttan bakkalın kendisi. Herkes ilanı gruptan biliyor.', 'k7_ilan_yayinla'],
       [N, 'Tolga dosyasını koltuğunun altına sıkıştırıyor. “Arabuluculukta görüşürüz” diyor. Basamakları ikişer ikişer iniyor; makosenleri tık tık.']],
       next: 'h4p' },
@@ -301,8 +301,8 @@ export const bolum8 = {
         { t: 'Sabah elden götür.', to: 'h6', set: 'g8_leyla_sabah' }] },
 
     h6: { set: 'apartman', mood: 'gece', on: [], soru: 'Çatıya kiminle çıkacaksın?', adim: 'e8_onluk.cati', lines: [
-      [N, 'Gece on bir. Çatı kapısının önündesin. Kilit Kaan’ın taktığı yeni kilit. Anahtar avucunda.'],
-      [N, 'İçeride şilte kaldırılmış, kamp lambası duruyor. Küçük pencerenin camında, buğunun içinde hâlâ o kelime: “Eve.”']],
+      [N, 'Gece yarısına doğru çatı kapısının önündesin. Kilit, Ece’nin taktığı yeni kilit. Anahtar avucunda.'],
+      [N, 'İçeride şilte kaldırılmış, kamp lambası duruyor. Pervazın tozunda hâlâ o kelime okunuyor: “Eve.”']],
       sure: 12,
       ipucu: 'Bu çatı bir buçuk ay boyunca bir çocuğun saklandığı yerdi. Bu gece kimi yanına aldığın, bu evin kimin evi olduğunu da söyler.',
       choices: [
@@ -316,9 +316,9 @@ export const bolum8 = {
       [N, 'Umut kulaklığın bir tarafını sana uzatıyor. Kaydın içinde uzaktan bir vapur düdüğü geçiyor; re bemol.', 'cati_umut'],
       [N, 'Ege elinde bir defterle geliyor. Pencerenin pervazına oturup Lale Apartmanı’nın kesitini çiziyor: kırk iki basamak, altı daire, bir çatı arası.', 'cati_ege'],
       ['ege', 'Projenin son paftası bu. Bir binanın kalbi. Kalbi çatıda, kimse bilmiyor.', 'cati_ege'],
-      [N, 'Ege çizimin köşesine iki küçük insan çiziyor, pencerenin önünde. Biri kulaklıklı değil. Biri sen.', 'cati_ege'],
+      [N, 'Ege çizimin köşesine, pencerenin önüne iki küçük insan çiziyor. Birinin önlüğü ters bağlı. Öbürü sen.', 'cati_ege'],
       [N, 'Pencerenin önüne oturuyorsun. Aşağıda Gece Fırını’nın ışığı yanıyor. Ece’yle annesi orada, bir hamurun başında.', 'cati_yalniz'],
-      [N, 'Parmağını cama koyup buğudaki “Eve” kelimesini siliyorsun. Kaan artık evde.'],
+      [N, 'Pervazın tozundaki “Eve” kelimesini parmağınla siliyorsun. Kaan artık evde.'],
       [N, 'Telefonun çalıyor. Bilmediğin bir numara. Bir kadın sesi: “Ben Şule. Nevzat Bey’in kızı. Babamın telefonunda adınız ‘Sardunya’ diye kayıtlı.”'],
       [N, 'Şule’nin sesi titriyor: “Babam Tolga’yla kavga etmiş. Kalbi sıkışmış, hastanede, gözlemde. Size bir şey söylememi istedi: kırmızı ip. Tolga getirmedi.”'],
       [N, 'Leyla’dan gece yarısı tek kelime geliyor: “Aldım.” Bir dakika sonra bir kelime daha: “Uyuyun.”', 'g8_leyla_simdi'],
