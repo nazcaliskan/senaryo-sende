@@ -171,8 +171,19 @@ export const bolum3 = {
       ['nermin', 'O zaman ya işinize geri dönmek için ya da hakkınız olanı almak için uğraşırız. İkisi ayrı yollar. Hangisini istiyorsunuz?']],
       ipucu: 'Geri dönmek de, hakkını alıp gitmek de bir zafer. Ama masada başka cümleler kurdurur.',
       choices: [
-        { t: '“İşimi geri istiyorum. Haksızlık olduğu yazılsın.”', to: 'c4', set: 'strateji_iade' },
-        { t: '“Geri dönmem. Hakkımı alıp çıkmak istiyorum.”', to: 'c4', set: 'strateji_para' }] },
+        { t: '“İşimi geri istiyorum. Haksızlık olduğu yazılsın.”', to: 'c3e', set: 'strateji_iade' },
+        { t: '“Geri dönmem. Hakkımı alıp çıkmak istiyorum.”', to: 'c3e', set: 'strateji_para' }] },
+
+    c3e: { set: 'sokak', soru: 'Eda’ya avukatı söylüyor musun?', lines: [
+      [N, 'Şişli’den metroya yürürken Eda arıyor. Sesi fısıltı; hâlâ ofiste, merdiven boşluğundan konuşuyor.'],
+      [N, '“Hakan bugün IT’yi odasına çağırdı,” diyor. “Senin gönderdiğin mailleri sordu. Tuna Bey ağzını açmamış ama yüzünden belli.”', 'k1_dosya_mail'],
+      [N, '“Hakan bugün Burcu’ya seni sordu,” diyor. “Eşyalarını kim topladı, masanda bir şey kaldı mı diye.”', '!k1_dosya_mail'],
+      [N, '“Bir de bordroya baktım,” diye ekliyor. “Son altı yılın değerlendirmeleri: hepsi beklentinin üstünde. Performans dedikleri yalan.”', 'eda_arastir'],
+      [N, '“Sen ne yapıyorsun? Bir avukata falan gittin mi?” Eda’nın sesi merdiven boşluğunda yankılanıyor; birisi duyabilir.']],
+      ipucu: 'Eda’ya söylediğin her şey bir merdiven boşluğunda yankılanabilir.',
+      choices: [
+        { t: '“Gittim. Nermin Tok. Kimseye söyleme.”', to: 'c4', set: 'eda_nermin', guven: { eda: +1 } },
+        { t: '“Telefonda olmaz Eda. Yarın kafede anlatırım.”', to: 'c4', set: 'eda_nermin_yok' }] },
 
     c4: { set: 'ev', mood: 'gece', soru: 'Annene söylüyor musun?', lines: [
       [N, 'Nermin Hanım kapıda tek bir şey tembihliyor: “Kimseye bir şey imzalamayın. Eski patronunuzla da telefonda konuşmayın.”'],
@@ -196,7 +207,9 @@ export const bolum3 = {
       ['hakan', '{ad}, geç saatte kusura bakma. Cumartesi sabah onda Beşiktaş iskelesinde olur musun? Vapurda bir çay içeriz, ikimiz.'],
       ['hakan', 'O paylaşımı da kaldırırsan iyi olur bu arada. Kimseye faydası yok.', 'k3_ilan_paylas'],
       ['hakan', 'Bir de... Avukatlarla uğraşma. Masraf, zaman, sinir. Biz bunu aramızda hallederiz.'],
-      [N, 'Telefonu kapatıyorsun. Nermin Hanım’ın bürosundan çıkalı beş saat olmuş. Hakan Bey avukattan nasıl haberdar oldu?']],
+      [N, 'Telefonu kapatıyorsun. Nermin Hanım’ın bürosundan çıkalı beş saat olmuş. Hakan Bey avukattan nasıl haberdar oldu?'],
+      [N, 'Eda’ya söylemiştin. Merdiven boşluğunda. Eda bunu kimseye anlatmaz; ama o merdivenden başkaları da iner.', 'eda_nermin'],
+      [N, 'Kimseye söylemedin. Demek Hakan Bey bir tahmin yürütüyor.', 'eda_nermin_yok']],
       son: true, gelecek: 'Cumartesi sabah onda, Beşiktaş vapurunda Hakan Bey seni bekleyecek.' }
   }
 };

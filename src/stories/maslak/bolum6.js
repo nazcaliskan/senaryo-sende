@@ -72,8 +72,18 @@ export const bolum6 = {
         'Prim, iptaller düşülmeden brüt satıştan hesaplanır',
         'Aralık başı: “müşteri vazgeçti”, hepsi iptal'] },
       choices: [
-        { t: 'Planı çözdün.', to: 'f2', sonuc: 'dogru', set: 'g6_plan_tam', adim: 'm6_duvar.plan' },
-        { t: 'Sıra biraz karıştı.', to: 'f2', set: 'g6_plan_karisik' }] },
+        { t: 'Planı çözdün.', to: 'f1s', sonuc: 'dogru', set: 'g6_plan_tam', adim: 'm6_duvar.plan' },
+        { t: 'Sıra biraz karıştı.', to: 'f1s', set: 'g6_plan_karisik' }] },
+
+    f1s: { set: 'kafe', on: ['sarp'], soru: 'Sarp’a söz veriyor musun?', lines: [
+      [N, 'Sarp masanın üstünden eğiliyor. Bir an etrafına bakıyor; kafede Nevzat Bey’den başka kimse yok.'],
+      ['sarp', 'Bunları sana anlattım ama bir şey isteyeceğim. Adımı kimseye söyleme. Avukatına bile.'],
+      ['sarp', 'Annem emekli olacak. Bu işi kaybedersem KYK borcunu o öder. Öğretmen maaşıyla.'],
+      [N, 'Nermin Hanım’ın her şeyi bilmek isteyeceğini biliyorsun. Ama Sarp sana bakıyor ve gözünü kaçırmıyor; ilk kez.']],
+      ipucu: 'Bir söz vermek kolaydır. Tutmak, avukatın sana soru sorduğunda zorlaşır.',
+      choices: [
+        { t: '“Söz. Adın benden çıkmaz.”', to: 'f2', set: 'sarp_soz', guven: { sarp: +1 } },
+        { t: '“Söz veremem Sarp. Ama elimden geleni yaparım.”', to: 'f2', set: 'sarp_soz_yok' }] },
 
     f2: { set: 'kafe', on: ['sarp'], soru: 'Fotoğrafı çekiyor musun?', lines: [
       [N, 'Sarp ekranı kaydırıyor. Bir tablo açılıyor: “Q3 Prim Dağılımı.”'],
@@ -125,6 +135,7 @@ export const bolum6 = {
     f4: { set: 'kafe', on: ['yusuf'], soru: 'Rıza Bey’e ne diyorsun?', lines: [
       [N, 'Nermin Hanım kısa bir sessizlikten sonra “Kaynağınızı koruyun,” diyor. “Ama tarihleri bana yazın.”', 'nermin_plan'],
       [N, 'Nermin Hanım “Yazdım,” diyor. Kalemin kâğıtta gezindiğini duyuyorsun. Sarp’ın adı artık bir dosyada.', 'nermin_sarp'],
+      [N, 'Sabah Sarp’a söz vermiştin. Daha öğlen olmadı.', 'sarp_soz'],
       [N, 'Öğleden sonra Nevzat Bey son kez takım elbiseyle geliyor. Pazartesi bir lojistik firmasında işe başlıyormuş, eski maaşının yarısına.'],
       [N, '“Eşime söyledim,” diyor. “Hiç kızmadı. Dört ay boşuna taşımışım.” Defterdeki adının üstünü kendi eliyle çiziyor.'],
       [N, 'Akşama doğru kafenin sabit telefonu çalıyor. Yusuf hoparlöre alıyor. Edremit’ten, bıyıklı sesiyle Rıza Bey.'],

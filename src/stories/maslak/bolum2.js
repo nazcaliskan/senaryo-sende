@@ -220,6 +220,8 @@ export const bolum2 = {
       ['sarp', 'Tamam. Alırım. Bir yerde dursun.', 'k2_iptal_sakla'],
       ['sarp', 'Peki. Haklısın galiba.', 'k2_iptal_sil'],
       [N, 'Sarp bir şey diyecek gibi oluyor, sonra “Peki,” deyip kapatıyor.', 'k2_sarp_kapat'],
+      [N, 'Deniz salonun kapısında duruyor, elinde iki fincan ıhlamur. “Kimdi?” diye soruyor. “Sarp,” diyorsun.', 'deniz_bilir'],
+      [N, 'Deniz salonun kapısında duruyor. “Kimdi o saatte?” diye soruyor. “İşten,” diyorsun, ve bu doğru bile değil.', '!deniz_bilir'],
       [N, 'Gece yarısına doğru Eda yazıyor: “Uyuma. Netra ilan açacakmış. Senin pozisyonuna. Yarın göreceksin.”'],
       [N, 'Pozisyonunuz kaldırılmıştır, demişlerdi. Kaldırılan bir pozisyona ilan açılmaz.'],
       [N, 'Deniz yatak odasından sesleniyor: “Perşembe Maslak’ta öğle yemeği, unutma!” Perşembe o binanın önünde ne söyleyeceğini hâlâ bilmiyorsun.', 'persembe_gel'],
