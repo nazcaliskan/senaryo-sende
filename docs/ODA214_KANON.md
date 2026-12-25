@@ -24,6 +24,42 @@ Oda arkadaşı Ekin (ikinci sınıf, Moleküler Biyoloji; cinsiyeti hiç belirti
 - Kırmızı ringalar: Ilgaz (bilgisayarcı; Barış onun laptopunu kullanıyor), Sarp (öğrenci işlerinde yarı zamanlı, Ekin'in
   dondurmasını biliyordu ama sakladı), Nurten Abla (turnike kayıtlarını bilir).
 
+## Karar omurgası (2026-12 yeniden yazım)
+Bütün bölümler yeni kurallarla baştan yazıldı (doğal Türkçe, az konuşma, bölüm başına en az 2 büyük karar). Büyük kararlar `buyuk` cümlesi taşır ve
+kalıcı `k<bölüm>_<konu>_<seçim>` bayrağı koyar. Eski küçük bayraklar (kendi_kural, haydar_dogru, zarf_tut, plan_*, hesap_sil...) artık yok; yerlerini
+k-bayrakları aldı. Aşağıdaki "Bölümler" ve "Görevler" ekleri olay örgüsü için hâlâ geçerli; bayrak adları ve sahne ayrıntıları için bölüm dosyalarının
+başındaki notlara bak. Kanon değişiklikleri: Ekin'in "kayıp" anahtarı hiç kaybolmamıştı (7. bölümde Nurten Abla oyuncuya verir); Haydar Bey'in gençken
+köyde taş fırında çalıştığı 6/8. bölümde söylenir; Su'nun teyzesi ve Moda Kahve 5-6. bölümde; Fısıltı Sarp'ın sırrını kafede arka masada duymuştur.
+
+| Bölüm | Büyük karar 1 | Büyük karar 2 | Sonra nerede görünür |
+|---|---|---|---|
+| 1 | k1_madde_imza / _sor / _yalan (anayasanın 4. maddesi) | k1_gece_durdur / _birak / _atki (04:12) | 2. not ve dördüncü madde, 6. Ekin'in mektubu, 7. iskelede atkı, 10. Ekin'in son gecesi, ep_firin / ep_bos |
+| 2 | k2_laptop_ver / _birlikte / _verme | k2_baba_yazma / _ekin / _ben (babaya cevap) | 3. Sarp'ın ilk sözü ve Haydar'ın telefonu, 4. danışmada Haydar'ın ilk cümlesi, 5. arka koridor, ep_sarp |
+| 3 | k3_fis_ilgaz / _sarp / _sakla (fırın fişi kiminle) | k3_denetim_ort / _dogru | 4. Moda'ya kiminle gidildiği (yol, fırın, arka oda), 10. Cengiz Bey ve yatak, ep_ilgaz |
+| 4 | k4_haydar_dogru / _ort / _yarim | k4_iz_ilgaz / _birak / _yalanla (fırın fotoğrafı) | 5. bankoda ve kantinde Haydar, 6. fırın kapısı, 5-8. "anonim_" ve pembe kılıf, ep_firin / ep_herkes |
+| 5 | k5_vakif_geciktir / _birak (Sarp vakıf yazısını bekletir mi) | k5_kutu_ac / _kapali (Ilgaz'ın kutusu) | 6. Ilgaz'la aradaki cam, 8. Sarp'ın uyarısı, 10. komisyon kararı, e_ilgaz kapısı, ep_sarp |
+| 6 | k6_zarf_hemen / _sakla ("Babama" zarfı) | k6_su_sir_tut / _gruba (Su'nun Moda Kahve sırrı) | 6. Haydar'ın telefonu, partide Su, 7. vapurda zarf, 10. e_su ve e_herkes kapıları, e_firin kapısı |
+| 7 | k7_kalp_sarp / _ilgaz / _kimse ("Sen kimi seçtin?") | k7_iskele_it / _birlikte / _kacir | 8. hastanede ilk karşılaşma, Sarp'ın eli, 9. şafak, 10. e_sarp kapısı, e_ilgaz kapısı, e_firin kapısı, ep_bos |
+| 8 | k8_su_yuzles / _bekle / _ekin | k8_sarp_gir / _birak (final) | 9. Moda Kahve'de Su'nun itirafı, Sarp'ın çantası, 10. radyo, e_sarp kapısı, ep_su |
+| 9 | k9_suc_baris / _ilgaz / _soru (mutfak; Barış'ı suçlarsan kanıt oyunu) | k9_hesap_sil / _itiraf / _devral / _yayinla | 9. Nurten Abla'nın gecesi, şafak, 10. koridor, kantin, e_fisilti kapısı, e_herkes ZORUNLU (yayinla) |
+| 10 | k10_su_kendisi / _ifsa / _koru | k10_tanik_konus / _defter / _sus | komisyon kararı, e_firin kapısı (susarsan kapanır), e_su kapısı (ifşa edersen kapanır), herkes_acik |
+
+## Sonlar ve açılma koşulları (2026-12)
+Kapılar 10. bölümün sahnelerinde konur (kapi_* bayrakları; düğüm koşulu tutarsa seçenek kapıyı da koyan "g" kopyasına gider). Son seçim (j6)
+yalnızca açılmış kapılar arasından yapılır.
+- e_herkes (karanlık): ZORUNLU k9_hesap_yayinla (j6z). Ayrıca açık: k6_su_gruba ve dekanlıkta Su'nun adını sen koyduysan (herkes_acik).
+- e_bos_yatak (buruk): her zaman (zorunlu son yoksa).
+- e_firin (sapma): ekin>=4, komisyonda susmadıysan ve (k6_zarf_sakla ya da k7_iskele_birlikte), Remzi Usta'ya "Gelirim".
+- e_sarp (klasik): sarp>=3 ve (k8_sarp_gir ya da k7_kalp_sarp), radyoda "Gelirim".
+- e_ilgaz (klasik): ilgaz>=4, k5_kutu_kapali, !k7_kalp_sarp, Ilgaz'a "Gönder".
+- e_fisilti (komik): baris>=3 ve (k9_hesap_itiraf ya da k9_hesap_devral), kantinde "Açalım".
+- e_su (klasik, yeni, "Esenyurt’tan İlk Otobüs", ödül Pembe Kılıf): su>=3, k6_su_sir_tut, dekanlıkta Su'nun adını sen koymadıysan.
+Her sondan önce bolum10.js'te bir ep_<son> düğümü oyuncunun büyük kararlarını adıyla anar. İpuçları sonlar.js'te.
+Mini oyunlar: 1 ara (Ekin'in köşesi) + sohbet (grup), 2 ara (Moda taşı) + sohbet (annen), 3 ara (odayı iki kişilik göster) + sohbet (Sarp),
+4 kanıt (Remzi Usta: Profesör) + sıra (simit) + sohbet (Sarp), 5 ara (Haydar'ın dosyası) + sohbet (annen), 6 sıra (Ekin'in yılı) + sohbet (Su),
+7 ara (vapurda düşenler), 8 ara (hastane koridoru) + sohbet (Ilgaz), 9 sıra (Su'nun kahvesi) + ara (Gülay Hoca'nın kâğıtları) + kanıt (Barış),
+10 sohbet (annen).
+
 ## Karakterler
 - ekin: Ekin, oda arkadaşı. Kaktüsü "Profesör". Gece dörtte kalkar. Gri kapüşonlu.
 - sarp: Sarp, son sınıf İşletme, Radyo Kuzey'in sesi ("Gece Yarısı Dersi"). Popüler. Sırrı: İstatistik'i dördüncü kez alıyor; mezun olamazsa burs/iş teklifi gider. Öğrenci işlerinde yarı zamanlı.
@@ -43,7 +79,7 @@ sarp, ilgaz (kalp); ekin, nurten, su, baris (güven).
 not_ayna, kart_saat, baba_mesaj, firin_fis, herkez, saat_317, kayit_dondurma, burs_defteri, sari_kilif, su_firin, dm_dil
 
 ## Sonlar (10. bölüm, sonlar.js)
-e_sarp (klasik), e_ilgaz (klasik), e_bos_yatak (buruk), e_firin (sapma), e_fisilti (komik), e_herkes (karanlik)
+e_sarp (klasik), e_ilgaz (klasik), e_bos_yatak (buruk), e_firin (sapma), e_fisilti (komik), e_herkes (karanlik), e_su (klasik, yeni). Koşullar: "Sonlar ve açılma koşulları (2026-12)".
 
 ## Bölümler
 

@@ -1,407 +1,311 @@
 import { N } from '../_ortak.js';
 
 // Oda 214’te Biri Eksik · Bölüm 6: "Işıklar Sönmeden"
-// Gece dörtte fırında Haydar Bey ve "214" yazılı zarf: Ekin'in oda arkadaşına mektubu ve içinde mühürlü "Babama" zarfı. Moda'da
-// şafak. 214'te mavi defter (düğüm delil: burs_defteri): vakıf bursu kuruşu kuruşuna, hiç harcanmamış, "Geri ödenecek". Grup Barış'ı
-// arar. Cuma gecesi kulüpte "Kuzey Gecesi" partisi, Sarp DJ kabininde. Fısıltı Kutusu ilk kez canlı yazar: Sarp'ın İstatistik sırrı.
-// Fotoğrafın camındaki sarı yansıma (delil sari_kilif). Kaldırımda Sarp, durakta Barış. Gece Ekin'in yeni numarasından mesaj.
-//
-// Mekânlar: kafe (Sabah Fırını), sokak (Moda'nın şafakta sokakları; kulübün önü, gece), oda (214), gazino (kulüp, mood disko).
-// Önceki bölümlerden okunan bayraklar: haydar_firin, haydar_kayit, haydar_sustu, soz_verdi, not_birakti, dokunmadi, foto_cekti,
-//   vakif_geciktir, vakif_dogru, vakif_kim, gulay_sor, gulay_ekin, su_sarildi, su_bastir, su_zaman, kavga_ilgaz, kavga_baris,
-//   telefon_iste, mektup_oku, mektup_itiraf, mektup_onemsiz, radyo_yakin, radyo_iddia, radyo_ayril, defter_gordu, gormezden.
-// Bu bölümün bayrakları:
-//   zarf_haydar / zarf_aldi / zarf_birlikte        fırında zarf
-//   moda_girdi / moda_foto / moda_gec              şafakta Moda Kahve'nin camında Su (barista)
-//   haydar_yurudu / haydar_remzi / babama_sakla    şafakta Haydar Bey ve "Babama" zarfı
-//   defter_foto / defter_kapali / defter_sarp      mavi defter
-//   baris_ara / baris_birak / baris_mesaj          Barış iki gündür yok
-//   dans_sarp / dans_ilgaz / bar_baris             partide
-//   foto_incele / sarp_pesinden / mikrofon         Fısıltı'nın canlı gönderisi (foto_incele: delil sari_kilif)
-//   sarp_teselli / sarp_not / sarp_yalniz          kaldırımda Sarp
-//   baris_durak / baris_foto / baris_git           durakta Barış
+// 2026-12 yeniden yazım (docs/YAZIM_REHBERI.md, yeni kurallar). Kanon ve karar omurgası: docs/ODA214_KANON.md
+// Salı şafağı fırında "214" zarfı: Ekin'in mektubu ve içinde bantlı "Babama" zarfı. Moda Kahve'de Su barista. Mavi defter:
+// "Yıldız" sütunu "Benim değil", "Geri ödenecek"; fırın parası Eve / Bana / Vakfa; kırk bir hafta. Barış iki gündür yok.
+// Cuma: Kuzey Gecesi; Fısıltı ilk kez canlı yazar (23:40: Sarp'ın dördüncü İstatistik'i); aynada sarı kılıf yansıması.
+// Durakta ağlayan Barış. 03:40 Ekin yeni numaradan yazar: "Yarın sabah altıda. Kadıköy iskelesi. İlk vapur. Yalnız gel."
+// Mekânlar: sokak (Moda, kulübün önü, durak), kafe (fırın, Moda Kahve, kantin), oda, gazino (disko: Kuzey Gecesi).
+// Okunan önceki bayraklar: k1_madde_yalan / _sor / _imza, k1_gece_durdur / _birak / _atki, g4_not_baba / _profesor / _burada,
+//   k4_haydar_dogru / _ort / _yarim, k5_kutu_ac, k5_vakif_geciktir, e7_tut (5. bölüm, Su'nun elini tuttun).
+// Büyük kararlar: k6_zarf_hemen / k6_zarf_sakla (f1b), k6_su_sir_tut / k6_su_gruba (f3b).
 
-// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g6soguk; görev o6_gece, yan o6_yan. f8 süreli karar (varsayılan baris_git).
-//   f3 bölündü: Moda Kahve f3’te, 214 ve mavi defter f3b’de (delil burs_defteri f3b’ye taşındı). Arada g6sohbet (sohbet): Su yazıyor,
-//     “kimseye söyleme, Fısıltı’ya hiç” -> g6_su_sir / g6_su_soguk (f5’te Su’nun bakışında anılır)
-//   f4b -> g6kuyruk: kulübün kapısında kuyruk (Su listede, Ilgaz değil; kapı görevlisi “Sekiz yıl?”) -> f5
-//   f5 bölündü: kulüp f5’te, Barış’ın görünmesi f5b’de. Arada g6ara (ara): Su’nun ezik altın bileziği pistte düştü ->
-//     g6_bilezik / g6_bilezik_yok (f9’da Su’nun gece mesajında anılır)
 export const cast = {};
 
 export const bolum6 = {
   start: 'g6soguk',
-  onceki: [
-    ['Gece dörtte Remzi Usta aradı: fırına üstünde 214 yazan bir zarf bırakılmış.'],
-    ['Haydar Bey’e Ekin’in fırında çalıştığını söyledin.', 'haydar_firin'],
-    ['Haydar Bey’e Ekin’in kaydını dondurduğunu söyledin.', 'haydar_kayit'],
-    ['Haydar Bey’den iki gün istedin. Perşembe akşamına kadar.', 'haydar_sustu'],
-    ['Su’ya sarıldın. “Ekin beni bir yerde gördü ve ben korktum” dedi.', 'su_sarildi'],
-    ['Gülay Hoca anlattı: ocak sonuna kadar bir dilekçe, kayıt komisyonu.', 'gulay_sor']],
   gorevler: [
-    { id: 'o6_gece', ad: 'Işıklar sönmeden', alt: 'Bir zarf, bir defter, iki gündür kayıp bir Barış ve bütün kampüsün gittiği bir gece.',
-      adimlar: [{ id: 'zarf', ad: 'Zarfı Haydar Bey’le aç' }, { id: 'babama', ad: '“Babama” zarfını Ekin’e sakla' }, { id: 'defter', ad: 'Mavi defteri belgele' }, { id: 'bilezik', ad: 'Su’nun bileziğini bul' }, { id: 'baris', ad: 'Barış’ı gece yalnız bırakma' }], gerek: 3,
-      odul: { set: 'o6_gece', guven: { baris: +1 }, not: 'Barış gece bir pilav fotoğrafı atacak. Altında tek kelime: “Herkese.” Doğru yazılmış.' } },
-    { id: 'o6_yan', ad: 'Sabahın sırları', yan: true, alt: 'Moda’da şafakta herkes başka biri.',
-      adimlar: [{ id: 'su', ad: 'Su’nun sırrını tut' }, { id: 'sarp', ad: 'Kaldırımda Sarp’ı bırakma' }], gerek: 1,
-      odul: { not: 'Remzi Usta sabah tezgâhın kenarına bir simit daha ayıracak. Kimin için olduğunu söylemeyecek.' } }],
+    { id: 'o6_gece', ad: 'Işıklar sönmeden', alt: 'Ekin bir mektup bıraktı. Mektubun içinde bir mektup daha var. Bir de bir defter.',
+      adimlar: [{ id: 'zarf', ad: 'Ekin’in mektubunu oku' }, { id: 'defter', ad: 'Mavi defteri anla' }, { id: 'kilif', ad: 'Fotoğraftaki yansımayı gör' }],
+      gerek: 2,
+      odul: { guven: { baris: +1 }, not: 'Barış bir şeyi fark ettiğini fark etti · ipucu: o fotoğrafı çeken, aynanın karşısındaydı.' } }],
+  onceki: [
+    ['Sarp’tan vakfın yazısını cumaya kadar bekletmesini istedin.', 'k5_vakif_geciktir'],
+    ['Sarp’ın işini korudun; vakfın yazısı işlenecek.', 'k5_vakif_birak'],
+    ['Ilgaz’ın “Açma. Ciddiyim.” yazan kutusunu açtın.', 'k5_kutu_ac'],
+    ['Ilgaz’ın kutusunu açmadın.', 'k5_kutu_kapali'],
+    ['Gece dördü iki geçe Remzi Usta aradı: “Zarf geldi. Kapıda Ekin’in babası oturuyor.”']],
   nodes: {
     g6soguk: { set: 'gazino', mood: 'disko', soguk: true, lines: [
-      [N, 'Bodrum bir kulüp. Disko topu duvarlara pembe ve mavi saçıyor. Bütün kampüs burada.'],
-      [N, 'Saat 23:40. Bütün telefonlar aynı anda titriyor. Fısıltı Kutusu ilk kez canlı yazıyor.'],
-      [N, 'Barın en ucunda sarı bir kapüşon. Önünde bir kola, elinde bir telefon.'],
-      [N, 'Bu titreşimden önce bir fırının kapısında bir zarf açılacak. Salı, sabaha karşı dört kırk.']],
+      [N, 'Cuma gecesi, on biri kırk geçe. Bir kulübün ışıkları mor ve turuncu dönüyor; hoparlörlerden bir tren sesi geliyor.'],
+      [N, 'Barın ucunda, aynanın önünde, biri telefonunu kaldırıyor. Telefonun kılıfı sarı.'],
+      [N, 'O ışıklardan önce bir mektup, bir kahve ve bir defter var. Salı şafağı, Moda.']],
       next: 'f0' },
 
-    f0: { set: 'kafe', mood: 'gece', bolum: 'Bölüm 6 · Işıklar Sönmeden', on: ['remzi', 'haydar'], lines: [
-      [N, '“Zarfı ona mı vereyim, sana mı saklayayım?” Remzi Usta’nın sorusu telefonda asılı kalıyor. Arkada hamur makinesi dönüyor. “Geliyorum” diyorsun. Başka cevabın yok.'],
-      [N, 'Yurdun kapısı kilitli, gece görevlisi uyuyor. Yangın merdiveninin bozuk kapısı yine sana sadık. Taksi, köprü, Kadıköy, Moda. Saat 04:40’ta fırının buğulu camının önündesin.'],
-      [N, 'Kapının çanı çalıyor, içerinin sıcağı yüzüne çarpıyor. Fırının ağzı kıpkırmızı, kedi Hamur bir un çuvalının yanında uyuyor.'],
-      [N, 'Tezgâhın önündeki tek taburede, ceketi omuzlarında, kareli çantası ayağının dibinde Haydar Bey oturuyor. Önünde dokunulmamış bir bardak çay ve bardağın yanında bir zarf duruyor.'],
-      [N, 'Beyaz, sade, kenarları biraz unlu bir zarf bu. Üstünde Ekin’in eğik el yazısıyla tek bir büyük sayı var: 214.'],
-      [N, 'Haydar Bey bir saattir zarfa dokunmamış. Ellerini avuçları aşağı bakacak şekilde dizlerine koymuş, tıpkı Nurten Abla’nın camın önündeki elleri gibi.'],
-      ['remzi', 'Geldin. Bak. Ben dokunmadım. Beyefendi de dokunmadı. Zarf senin adına. Ekin senin adını bilmiyor muydu? Bilmiyordu herhâlde. Oda numarası yazmış.'],
-      [N, 'Duvardaki saat dördü kırk beş geçiyor, camındaki çatlak tam on ikinin üstünden.'],
-      [N, 'Remzi Usta’nın gözlerinin altı kızarmış. Gece vardiyası, sabaha karşı gelen bir baba ve bir zarf, bir fırıncı için fazla yük. Önlüğünü iki eliyle sıkıyor.'],
-      [N, 'Haydar Bey başını kaldırıp sana bakıyor, bir şey diyecek gibi oluyor, sonra çay bardağını alıp bir yudum içiyor. Soğumuş. Bardağı bırakıyor.'],
-      ['haydar', 'Bütün gün Moda’yı dolaştım. Akşam bu kapının önünden geçtim. Camda simitler. Bir de bir takvim. Takvimde her güne bir E yazılmış. Durdum. Bir daha geçtim. Bir daha. Üçüncüde içeri girdim.'],
-      [N, 'Ona fırını sen söylemiştin ve Moda neresi diye sormuştu. Şimdi Moda’nın en ucunda, bir fırının içinde, bir taburede oturuyor.', 'haydar_firin'],
-      [N, 'Ona kaydı sen söylemiştin, iki kere gelen bursu. Bütün gün o cümleyi yürüyerek taşımış ve sonunda bir fırının takvimi onu buraya getirmiş.', 'haydar_kayit'],
-      [N, 'Ondan perşembeye kadar iki gün istemiştin, ama Haydar Bey beklememiş. Bir baba beklemeyi ancak bir yere kadar bilir.', 'haydar_sustu'],
-      ['haydar', 'Usta bana bir şey söylemedi. Ama arkada bir battaniye gördüm. Bir kitap. Ekin’in kitabı. Kenarında üç renk kalem. Ekin hep üç renk kalem kullanırdı. İlkokulda da.'],
-      [N, 'Remzi Usta yüzünü buruşturuyor. Bir şey açıklamak istiyor ama açıklayamıyor. Haydar Bey elini kaldırıyor, gerek yok der gibi.'],
-      [N, 'Kitabın arasına bıraktığın not geliyor aklına, “Baban burada.” Haydar Bey kitabı açtı mı, kendi varlığını başkasının el yazısından mı okudu?', 'not_birakti'],
-      ['haydar', 'Zarfı açmadım. Senin adına. Ben başkasının mektubunu açmam. Ama burada oturacağım. Açtığında yüzüne bakacağım. Yüzün bana ne derse, onu bileceğim.'],
-      [N, 'Tezgâhın üstündeki takvimde bugünün kutusuna biri, belki Remzi Usta, belki Haydar Bey, kurşun kalemle küçük, kapağı kapalı bir zarf çizmiş.'],
-      [N, 'Arka kapı aralığından on altılık bir çırak bakıyor, unlu elleriyle. Haydar Bey’i görünce kafasını çekiyor. Bu gece herkes birinden saklanıyor.'],
-      [N, 'Fırının ağzından gelen ışık zarfın içini aydınlatıyor. İçinde katlanmış bir kâğıt ve daha küçük bir şey seçiliyor. Bir zarfın içinde bir zarf.'],
-      [N, 'Remzi Usta, Haydar Bey ve kedi, üçü de sana bakıyor. Kedinin bakışı en az yargılayıcı olanı. Ne yapacaksın?']],
-      ipucu: 'Zarf sana yazıldı ama bu odada bir baba var. Onu kimin açtığı ve kimin önünde açıldığı, bundan sonra Haydar Bey’in sana ne kadar güveneceğini değiştirir.',
+    f0: { set: 'sokak', mood: 'safak', on: ['haydar', 'ilgaz'], bolum: 'Bölüm 6 · Işıklar Sönmeden', soru: 'Fırının kapısında ne yapacaksın?', lines: [
+      [N, 'İlk otobüsle Moda’ya iniyorsunuz. Ilgaz yol boyunca tek kelime etmiyor; sadece atkısını senin boynuna da dolamaya çalışıyor.'],
+      [N, 'Sabah Fırını’nın basamağında Haydar Bey oturuyor. Ceketi dizlerinde, elinde soğumuş bir simit.'],
+      ['haydar', 'Geldi mi bilmiyorum. Ben gece üçte geldim, kapı kapalıydı. Usta içeri al dedi, almadım. Burası onun yeri.'],
+      ['haydar', 'Fırın dedin. Ben de geldim. Kızma bana.', 'k4_haydar_dogru'],
+      ['haydar', 'Pansiyonun sahibi söyledi. Torunu bir fotoğraf göstermiş. Sen bu fırının önündeymişsin. Laboratuvar değil burası.', 'k4_haydar_ort'],
+      ['haydar', 'Bekleyecektim. Ama fotoğrafı gördüm. Bekleyemedim.', 'k4_haydar_yarim'],
+      [N, 'Kepenk yarıya kadar kalkıyor. Remzi Usta başını uzatıyor, önce Haydar Bey’e, sonra sana bakıyor.'],
+      [N, 'Remzi Usta’nın elinde bir zarf var. Üstünde tek bir şey yazıyor: 214.']],
+      ipucu: 'Bir baba kapıda, bir zarf içeride. Önce hangisine gideceğin, ikisine de bir şey söyler.',
       choices: [
-        { t: 'Zarfı Haydar Bey’e uzat: “Siz açın. Ekin sizin.”', to: 'f1', set: 'zarf_haydar', guven: { ekin: -1 }, adim: 'o6_gece.zarf' },
-        { t: 'Zarfı al, cebine koy: “Bunu yalnız açmam lazım. Özür dilerim.”', to: 'f1', set: 'zarf_aldi', guven: { ekin: +1 } },
-        { t: 'Tabureyi çek, Haydar Bey’in yanına otur, zarfı ikinizin arasında aç.', to: 'f1', set: 'zarf_birlikte', toast: 'Haydar Bey gözlüğünü çıkardı.', adim: 'o6_gece.zarf' }] },
+        { t: 'Haydar Bey’in yanına, basamağa otur.', to: 'f1', set: 'f0_otur', guven: { ekin: +1 } },
+        { t: 'Önce içeri gir, zarfı al.', to: 'f1', set: 'f0_gir' },
+        { t: 'Ilgaz’a bak: “Sen Haydar Bey’in yanında kal.”', to: 'f1', set: 'f0_ilgaz', guven: { ilgaz: +1 } }] },
 
-    f1: { set: 'kafe', mood: 'safak', on: ['haydar', 'remzi'], lines: [
-      [N, 'Haydar Bey zarfa bakıyor ama elini uzatmıyor. “Senin adına” diyor yine, sonra yavaşça alıyor, parmakları kenarında kalıyor, açmadan sana geri uzatıyor. “Oku. Sesli. Ben gözlerimle okuyamam şimdi.”', 'zarf_haydar'],
-      [N, 'Zarfı cebine koyuyorsun. Haydar Bey “Doğru. Benim çocuğum seni seçmiş” diyor ama gözü cebinde. Remzi Usta seni arka odaya, un çuvallarının arasına götürüyor: “Burada aç. O dışarıda beklesin.”', 'zarf_aldi'],
-      [N, 'Tabureyi çekip oturuyorsun ve dizlerin Haydar Bey’in dizine değiyor. Haydar Bey gözlüğünü çıkarıp ceketinin cebinden bir okuma gözlüğü takıyor. Zarfı açıyorsun ve ikiniz birden eğiliyorsunuz.', 'zarf_birlikte'],
-      [N, 'Kâğıt mavi defterden yırtılmış bir sayfa. Ekin’in eğik yazısı bu sefer çok düz. Her harf dikkatle, yazarken defalarca durmuş birinin eliyle yazılmış.'],
-      [N, '“214. Adını bilmediğimden değil, zarf başkasına geçerse diye yazmadım. Notunu okudum, kitabın arasında. Profesör iyiymiş. Baban burada demişsin. Biliyorum. İskelede gördüm. Martılara simit atıyordu.”', 'not_birakti'],
-      [N, '“214. Adını bilmediğimden değil, zarf başkasına geçerse diye yazmadım. Usta, Profesör’ü bilen biri geldi dedi. Sen olduğunu bildim. Babam da burada, biliyorum. İskelede gördüm. Martılara simit atıyordu.”', '!not_birakti'],
-      [N, '“Ona yaklaşamadım. İskelenin öbür ucundaydım. Üç metre. Üç metre yürüyemedim. Bir yıldır her pazar ona yalan söyledim, üç metreyi yürüyemedim.”'],
-      [N, '“Kaydımı dondurdum. Artık biliyorsundur, Fısıltı söyledi. Burs yatmaya devam etti, ben vakfa söylemedim. Ama o parayı hiç harcamadım. Mavi defterde yazıyor. Üçüncü maddeyi kaldırıyorum. Senin için.”'],
-      [N, '“İçindeki zarf babam için. Ona verme. Henüz. Ben vereceğim. Ama veremezsem, bir gün sen ver. Ne zaman, sen karar ver. Senin yüzüne güveniyorum, nedense. İlk gün bana bağcık bıraktın. Sen hatırlamazsın. Ben hatırlıyorum.”'],
-      [N, '“Beni arama. Ama Profesör’ü sula. E.”'],
-      [N, 'İlk gün, valizin kırık tekerleği ve Ekin’in kendi ayakkabısından çıkarıp bağladığı bağcık. O bağcığı sen bırakmadın, Ekin verdi. Ekin bunu tersinden hatırlıyor, belki de doğru hatırlıyor.'],
-      [N, 'Zarfın içindeki ikinci zarf daha küçük ve kahverengi. Ağzı yapıştırılmış, üstüne bant çekilmiş ve üstünde tek bir kelime yazıyor: “Babama.”'],
-      [N, 'Haydar Bey okuduklarını ya duydu ya da yüzünden okudu. Okuma gözlüğünü çıkarıp gözlerini ovuşturuyor. “Üç metre” diyor, “Ben de onu görmedim. Üç metre.”'],
-      [N, 'Remzi Usta sıcak bir tepsi simit çıkarıyor. Birini Haydar Bey’e, birini sana sarıyor. Bir tane fazladan sarıp kenara koyuyor. Her sabahki gibi.'],
-      [N, 'Haydar Bey simidin yarısını kediye uzatıyor. Hamur koklayıp yemiyor, onun da standartları var. Haydar Bey yarımı tezgâha bırakıyor: “Ekin de böyle yapardı. Hep yarısını birine verirdi. Kendine yarım kalırdı.”'],
-      [N, 'Radyoda gece programının tekrarı bitip sabah haberleri başlıyor ve Remzi Usta sesi kısıyor. Fırında yalnızca hamur makinesinin uğultusuyla kedinin mırlaması kalıyor.'],
-      [N, 'Kahverengi zarf elinde, üstünde “Babama.” Haydar Bey zarfı da, üstündeki kelimeyi de gördü. Hiçbir şey istemiyor, yalnızca bakıyor. Pencerenin dışında gökyüzü açılıyor. Ne yapacaksın?']],
-      ipucu: 'Ekin sana bir karar bıraktı: o zarfın ne zaman verileceği. Şimdi vermek, saklamak, ya da Haydar Bey’i başka bir yere götürmek. Ekin’e ve babasına farklı şeyler söyler.',
+    f1: { set: 'kafe', mood: 'safak', on: ['remzi'], lines: [
+      [N, 'Haydar Bey’in yanına oturuyorsun. Taş soğuk. Haydar Bey simidinin yarısını sana veriyor, hiçbir şey demeden.', 'f0_otur'],
+      [N, 'İçeri giriyorsun. Haydar Bey arkandan bakıyor ama kalkmıyor.', 'f0_gir'],
+      [N, 'Ilgaz basamağa oturuyor. Haydar Bey ona bakıp “Sen de mi Sivaslısın?” diyor. Ilgaz “Evet amca” diyor. İkisi aynı anda susuyor.', 'f0_ilgaz'],
+      ['remzi', 'Geldi. Gece ikide, arka kapıdan. Babasını görmüş, iskelede, simit atarken. Üç metre yürüyememiş. Arkasını dönüp gelmiş.'],
+      [N, 'Zarfı açıyorsun. İçinde iki kâğıt: biri katlanmış, Ekin’in yazısıyla sana. Öbürü bantlanmış ayrı bir zarf: “Babama.”'],
+      [N, 'Ekin’in mektubu: “Babamı gördüm. İskelede, martılara simit atıyordu, her simidi üçe bölerek. Küçükken de öyle yapardı. Üç metre yürüyemedim.”'],
+      [N, '“Burs parasına hiç dokunmadım. Bir kuruşunu bile. Defterde yazıyor. Üçüncü maddeyi kaldırıyorum: defterime bakabilirsin. Artık sen de bil.”']],
+      next: 'f1b' },
+
+    f1b: { set: 'kafe', mood: 'safak', on: ['remzi'], soru: '“Babama” zarfını ne zaman vereceksin?', lines: [
+      [N, '“Dördüncü maddeyi bozdum. Sana her gece yalan söyledim. Aynadaki o kelime buydu: özür.”', 'k1_madde_yalan'],
+      [N, '“İlk gün gece nereye gittiğimi sormuştun. ‘Kütüphane’ demiştim. Kütüphane değildi.”', 'k1_madde_sor'],
+      [N, '“İlk gün anayasayı hiçbir şey sormadan imzaladın. Bu yüzden sana yazıyorum.”', 'k1_madde_imza'],
+      [N, '“Atkın boynumda. Fırın sıcak ama ben yine de çıkarmıyorum.”', 'k1_gece_atki'],
+      [N, '“Kapının önüne geçtin. Biri ilk kez önüme geçti. Gittim ama aklımda kaldı.”', 'k1_gece_durdur'],
+      [N, '“Sulayacaksın dedim. Suluyorsun, biliyorum. Remzi Usta’ya sordum.”', 'k1_gece_birak'],
+      [N, '“Kesekâğıdını aldım. Babamı sordun. Ne yapacağını ben de bilmiyorum.”', 'g4_not_baba'],
+      [N, '“Kesekâğıdını aldım. Profesör iyiymiş. Üç günde bir, bir bardak. Gülümsedim.”', 'g4_not_profesor'],
+      [N, '“Kesekâğıdını aldım. Buradayım yazmışsın. Ben de buradayım. Ama henüz değil.”', 'g4_not_burada'],
+      [N, '“Babama zarfı ne zaman vereceğine sen karar ver. Ben veremem. Bugün de olur, bir ay sonra da. Sen bilirsin. E.”'],
+      [N, 'Kepengin aralığından Haydar Bey’in sırtı görünüyor. Ceketinin başka renk iplikle dikilmiş düğmesi.']],
+      ipucu: 'Bu zarfın içinde bir babanın duymak istediği ve duymaktan korktuğu her şey var. Zamanını sen seçiyorsun.',
       choices: [
-        { t: 'Zarfı cebine koy. Haydar Bey’e: “Sizi pansiyona yürüteyim.”', to: 'f2', set: 'haydar_yurudu', guven: { ekin: +1 } },
-        { t: 'Haydar Bey’i Remzi Usta’yla bırak: “Usta, bir çay daha. Ben gidiyorum.” Zarf cebinde.', to: 'f2', set: 'haydar_remzi' },
-        { t: '“Ekin bunu size kendisi verecek. Ben sadece taşıyorum. Söz.” Zarfı ona göster ama verme.', to: 'f2', set: 'babama_sakla', guven: { ekin: +1 }, toast: 'Haydar Bey başını salladı.', adim: 'o6_gece.babama' }] },
+        { t: 'Kapıya çık, zarfı Haydar Bey’in avucuna koy.', to: 'f2', set: 'k6_zarf_hemen', guven: { ekin: -1 }, adim: 'o6_gece.zarf',
+          buyuk: '“Babama” zarfını o sabah, fırının kapısında Haydar Bey’e verdin.' },
+        { t: 'Zarfı montunun iç cebine koy. Ekin hazır olana kadar.', to: 'f2', set: 'k6_zarf_sakla', guven: { ekin: +1 }, adim: 'o6_gece.zarf',
+          buyuk: '“Babama” zarfını sakladın. Ekin hazır olana kadar.' }] },
 
-    f2: { set: 'sokak', mood: 'safak', on: ['haydar?haydar_yurudu'], lines: [
-      [N, 'Moda’nın sokaklarından iskeleye yavaş yavaş yürüyorsunuz. Haydar Bey camlara, zillere bakıyor, bir ağaca elini koyuyor. Çocuğunun bir yıldır yaşadığı şehri ezberliyor.', 'haydar_yurudu'],
-      [N, 'Pansiyonun kapısında duruyor. “Benim de bir mektubum vardı. Ekin’e. Hiç yazmadım. Yazamam ki. Ama kafamda var. Her gün biraz değişiyor.” Kapıyı açıyor: “Sen git uyu. Senin de bir okulun var.”', 'haydar_yurudu'],
-      [N, 'Çıkarken arkana bakıyorsun. Camın arkasında iki yaşlı adam, iki bardak çay. Remzi Usta elleriyle hamur yoğurur gibi anlatıyor, Haydar Bey dinliyor. Kedi ortada.', 'haydar_remzi'],
-      [N, 'Haydar Bey kahverengi zarfa uzun uzun bakıyor, sonra elini zarfın değil, senin elinin üstüne koyuyor, bir saniyeliğine. “Taşı. İyi taşı. Ekin seni seçmiş” diyor ve elini çekiyor.', 'babama_sakla'],
-      [N, 'Cebindeki iki zarfın ağırlığı birbirinden farklı: “214” hafif, açılmış ve okunmuş. “Babama” ağır, kapalı ve bantlı. İkisi aynı kâğıttan, aynı elden, ama biri sana, öbürü bir ömre yazılmış.'],
-      [N, 'Sabahın altısında Moda’nın sokakları yeni uyanıyor. Bir çöp kamyonu geçiyor, bir köpek kaldırımın kenarında esniyor, bir balkonda pijamalı bir adam sigara içiyor. Deniz sokağın sonunda gri ve sakin.'],
-      [N, 'Bir hafta önce fırının kapısındaki bankta telefonunu kaldırıp tabelaya bakan biri oturuyordu, sen. Ve deniz tarafından biri seni çekmişti. Şimdi aynı sokaktasın ve gözün deniz tarafına kayıyor.'],
-      [N, 'Sokağın aşağısında, deniz kenarına inen merdivenlerin başında küçük bir kafe var. Kepengi yarı açık, içeride ışık yanıyor. Biri makineyi ısıtıp bardakları diziyor.'],
-      [N, 'Camdan önlüklü, saçları topuz bir siluet görüyorsun. Tezgâhın arkasında hızlı hızlı bir şeyler yapıyor. Bir an cama yaklaşıp bir tabelayı ters çeviriyor, sonra içeri dönüyor.'],
-      [N, 'Uzak, bulanık ve sabahın griliği içinde. Ama o hareket, o saç atılışı tanıdık. Kampüste bir ağacın altında, bir battaniyenin üstünde gördüğün bir hareket bu.'],
-      [N, 'Telefonunu çıkarıp kamerayı açıyorsun, sonra duruyorsun. Bir hafta önce biri sana bunu yapmıştı. Telefonu cebine koyuyorsun.'],
-      [N, 'Kafenin tabelasında “Moda Kahve. 06:00’da açılır” yazıyor. Kepengin önünde bir bisiklet var ve sepetinde pembe bir şey duruyor. Bir çanta, bir kılıf ya da bir şemsiye.'],
-      [N, 'Telefonun titriyor ve bildirimlere Su’nun hikâyesi düşüyor: “Günaydın Nişantaşı. İlk kahve.” Bir kahve fincanı, bir mermer masa. Konum Nişantaşı, saat 06:04.'],
-      [N, 'Kafenin içindeki siluet bir an telefonuna eğiliyor, sonra telefonu önlüğünün cebine koyup makinenin başına dönüyor.'],
-      [N, 'Cebinde “214” ve “Babama”, kafenin kapısı on adım ötede. Kepengin altından sıcak bir kahve kokusu sızıyor ve içerideki siluetin mırıldandığı şarkı sokağa kadar geliyor. Ne yapacaksın?']],
-      ipucu: 'Camın arkasındaki kişi bir sırrı her sabah altıda açıyor. Kapıyı itmek, uzaktan kanıt almak ya da hiç görmemiş gibi yürümek. O kişinin sana bakışını değiştirir.',
+    f2: { set: 'sokak', mood: 'safak', on: ['haydar'], soru: 'Haydar Bey’e ne diyeceksin?', lines: [
+      [N, 'Haydar Bey zarfa bakıyor, yazıyı tanıyor. Açmıyor. Göğsüne, ceketin iç cebine, kupürün yanına koyuyor.', 'k6_zarf_hemen'],
+      ['haydar', 'Pansiyonda okurum. Yalnız. Burada okursam ağlarım, usta görür.', 'k6_zarf_hemen'],
+      [N, 'Zarf montunun iç cebinde, kalbinin üstünde duruyor. Haydar Bey’e “Geldi, iyi” diyorsun. Bu yalan değil.', 'k6_zarf_sakla'],
+      ['haydar', 'İyi mi? Sen gördün mü?', 'k6_zarf_sakla'],
+      [N, 'Remzi Usta kapıdan iki sıcak simit uzatıyor, biri Haydar Bey’e. “Gençken fırında çalıştım” diyor Haydar Bey, simidi alırken. “Bizim köyde, taş fırında. Bilmezdi o.”'],
+      [N, 'Remzi Usta ona uzun uzun bakıyor. “Belli” diyor. “Simidi tutuşundan belli.”']],
+      ipucu: 'Haydar Bey’in sırrını da kimse bilmiyordu. Belki Ekin’e söylemenin bir yolu vardır.',
       choices: [
-        { t: 'Kapıyı it: “Açık mısınız? Bir kahve alabilir miyim?”', to: 'f3', set: 'moda_girdi', guven: { su: +1 } },
-        { t: 'Telefonunu kaldır. Bir kare. Sadece kanıt olsun diye.', to: 'f3', set: 'moda_foto', guven: { su: -1 } },
-        { t: 'Hiçbir şey görmemiş gibi yokuşu çık. Yurda dön.', to: 'f3', set: 'moda_gec' }] },
+        { t: '“Bunu Ekin’e kendiniz söylemelisiniz.”', to: 'f3', set: 'f2_soyle', guven: { ekin: +1 } },
+        { t: '“Ekin’in elleri hızlıymış. Usta öyle diyor. Sizden almış.”', to: 'f3', set: 'f2_eller' },
+        { t: 'Bir şey deme. Simidini ye.', to: 'f3', set: 'f2_sus' }] },
 
-    f3: { set: 'oda', on: [], lines: [
-      [N, 'Kapının çanı çalıyor. Tezgâhtaki kişi “Daha açmadık” diye dönüyor: Su. Önlüklü, topuzlu, elinde süt potu. Bir süre ikiniz de susuyorsunuz. Sonra bir fincan koyuyor: “Sade. Sen sade içersin.” Uzatırken elleri titriyor: “Kimseye. Lütfen.”', 'moda_girdi'],
-      [N, 'Su alçak sesle ekliyor: “Her sabah beşte. Esenyurt’tan. İki otobüs bir metrobüs. Altıda açarım, dokuzda çıkıp derse koşarım. Nişantaşı benim öğle arası hayalim.” Gülmeye çalışıyor. Kapıyı açıyor: “Git. Müşteri gelecek.”', 'moda_girdi'],
-      [N, 'Kepengin aralığından bir kare çekiyorsun: önlüklü bir siluet, bir süt potu. Deklanşör sesi sokakta yankılanıyor, siluet dönüyor. Sen çoktan yokuştasın. Kalbin ağzında. Bir hafta önce sana yapılanı, şimdi sen birine yaptın.', 'moda_foto'],
-      [N, 'Yokuşu çıkıyorsun ve arkana bakmıyorsun. Bir şeyi bilmekle bir şeyi görmek arasında ince bir fark var. Bu sabah yalnızca biliyorsun ve bu yetiyor.', 'moda_gec'],
-      ], next: 'g6sohbet' },
+    f3: { set: 'kafe', mood: 'safak', on: ['su'], soru: 'Tezgâhın arkasındaki Su’ya ne diyeceksin?', lines: [
+      [N, 'Haydar Bey başını sallıyor. “Söylerim” diyor. “Bir gün.”', 'f2_soyle'],
+      [N, 'Haydar Bey ellerine bakıyor. Nasırlı, geniş. “Benden almış” diyor. Gülümsüyor.', 'f2_eller'],
+      [N, 'Saat altı. Ilgaz okula, Haydar Bey pansiyona gidiyor. Sen bir kahveye ihtiyacın olduğunu fark ediyorsun.'],
+      [N, 'Fırının iki kapı ötesinde küçük bir kahveci var: Moda Kahve. Camı buğulu, içeride tek bir barista.'],
+      [N, 'Barista başını kaldırıyor. Siyah önlük, topuz, elinde süt potu. Su.'],
+      [N, 'Su’nun elindeki pot havada kalıyor. Bir süre ikiniz de kıpırdamıyorsunuz. Tezgâhın üstünde pembe kılıflı telefonu duruyor.'],
+      ['su', 'Kapalıyız. Yani açığız. Ne istiyorsun?']],
+      ipucu: 'Nişantaşı hikâyelerinin sahibi, sabahın altısında Moda’da süt köpürtüyor.',
+      choices: [
+        { t: '“Bir sade kahve. Ve bir açıklama.”', to: 'f3b', set: 'f3_aciklama' },
+        { t: 'Gülümse: “Ellerin çok hızlı.”', to: 'f3b', set: 'f3_gulumse', guven: { su: +1 } },
+        { t: '“Bütün o Nişantaşı fotoğrafları?”', to: 'f3b', set: 'f3_nisantasi', guven: { su: -1 } }] },
 
-    // Mini oyun (sohbet): yokuşu çıkarken Su yazıyor.
-    g6sohbet: { set: 'sokak', mood: 'safak', lines: [
-      [N, 'Yokuşun ortasında telefonun titriyor. Su. Hikâyesindeki “Nişantaşı” hâlâ ekranın üstünde duruyor.']],
-      ipucu: 'Su herkesin sırrını yayınlayan bir hesabın kampüsünde kendi sırrını saklıyor. Ona ne söylersen bu gece kulüpte nereye bakacağını o seçer.',
-      oyun: { tur: 'sohbet', kim: 'su', soru: 'Su yazıyor. Cevap ver.', akis: [
-        ['su', 'sabah gördüğün kişi bendim. biliyorum gördün', 'moda_girdi'],
-        ['su', 'sabah kepengin önünde bir flaş patladı. sen miydin', 'moda_foto'],
-        ['su', 'erken kalkmışsın bugün. modada biri seni görmüş', 'moda_gec'],
-        ['su', 'nişantaşında kahve içmedim bu sabah. kahve yaptım'],
+    f3b: { set: 'kafe', mood: 'safak', on: ['su'], soru: 'Su’nun sırrını ne yapacaksın?', lines: [
+      [N, 'Su kahveni yapıyor, çok dikkatli. Fincanı önüne koyunca önlüğünün ipini çözüp bağlıyor, sonra yine çözüyor.'],
+      ['su', 'Esenyurt’tan iki otobüs bir metrobüs. Her sabah dörtte kalkıyorum. Beşte burayı açıyorum. Dokuzda derse koşuyorum. Nişantaşı fotoğraflarını hafta sonu, bir kere gidip çekiyorum.'],
+      [N, 'Bunu zaten biliyordun. Çimlerde, gece. Ama gözünle görmek başka.', 'e7_tut'],
+      ['su', 'Annem babam Almanya’da. Ayrılar. Teyzem bakıyor bana. Kimseye söyleme. Lütfen. Bu kampüste ben biri olmak istiyorum, sadece bu.'],
+      [N, 'Tezgâhın üstündeki pembe telefonun kılıfında bir taş eksik. Fırının kapısındaki fotoğrafın köşesinde pembe bir bulanıklık vardı. Bu kafe fırına iki kapı uzaklıkta.'],
+      [N, 'Su sana bakıyor. Bir itirafı tamamlamış, bir başkasının sorulmamasını umuyor gibi.']],
+      ipucu: 'Su’nun bir sırrı var, belki iki. Birini korursan diğerini sormak zorlaşır.',
+      choices: [
+        { t: '“Söylemem. Kimseye.”', to: 'f3c', set: ['k6_su_sir_tut', 'f3b_tut'], guven: { su: +1 },
+          buyuk: 'Su’nun Esenyurt’unu ve Moda Kahve’yi kimseye söylemeyeceğine söz verdin.' },
+        { t: '“Söylemem. Ama o fotoğrafı, fırının kapısındakini, sen mi çektin?”', to: 'f3c', set: ['k6_su_sir_tut', 'f3b_sor'],
+          buyuk: 'Su’nun sırrını tuttun, ama fotoğrafı sordun.' },
+        { t: '“Herkes bilmeli. Ekin’in hayatını herkesin önüne attılar. Senin de sıran.”', to: 'f3c', set: 'k6_su_gruba', guven: { su: -2 },
+          buyuk: 'Su’nun sırrını grupla paylaşacağını söyledin.' }] },
+
+    f3c: { set: 'kafe', mood: 'safak', on: ['su'], lines: [
+      [N, 'Su başını sallıyor. Gözleri dolu ama ağlamıyor; burada ağlamıyor. Kahvenin parasını almıyor. “Bu benden” diyor. “Gerçekten.”', 'f3b_tut'],
+      [N, 'Su’nun yüzü bir anda kapanıyor. “Ben fotoğraf çekmem, hikâye çekerim” diyor. Sonra elleri sütü fazla köpürtüyor; pot taşıyor.', 'f3b_sor'],
+      ['su', 'Söylemeyeceksin, değil mi? En azından bunu?', 'f3b_sor'],
+      [N, 'Su’nun elinden pot düşüyor, süt tezgâha yayılıyor. “Yapma” diyor, çok alçaktan. Sonra sırtını dönüp bezi alıyor. “Kapıyı kapatırken çan çalar, dikkat et.”', 'k6_su_gruba'],
+      [N, 'Grupta o akşam bir mesaj: senin mesajın. “Su Nişantaşı’nda değil, Moda Kahve’de barista. Esenyurt’ta kalıyor. Fırının önündeki fotoğraf da o kahveden çekilmiş.” Bir saat içinde Su gruptan çıkıyor.', 'k6_su_gruba'],
+      [N, 'Kapıdaki çan çalıyor. Dışarıda Moda uyanıyor; fırının önünde iki kişi telefonlarıyla bekliyor.']],
+      next: 'f4' },
+
+    f4: { set: 'oda', on: [], lines: [
+      [N, 'Öğleden sonra 214’te, mavi defter dizlerinin üstünde. Lastiği çıkarırken üçüncü maddeyi düşünüyorsun; artık yok.'],
+      [N, 'İlk sayfada bir sütun: “Yıldız.” Her ay aynı rakam. Nisandan sonra her satırın yanına kırmızı kalemle yazılmış: “Benim değil.” Sayfanın başında: “Geri ödenecek.”'],
+      [N, 'Bir sonraki sayfada bir tablo: “Fırın.” Haftalık ücret, üç sütuna bölünmüş: “Eve”, “Bana”, “Vakfa”. “Vakfa” sütunu üç hafta önce başlamış. Altına not: “41 hafta.”'],
+      [N, 'Arka kapağın içinde katlanmış kâğıtlar: annesinin hastane çıkış belgesi, babasının işten çıkarılma yazısı, yarım kalmış bir dekanlık dilekçesi. Bir de bir polaroid: bir sofra, bir tabak çorba. Altında: “Annemin ilk yemeği. Nisan.”']],
+      ipucu: 'Bu defterde bir yılın sırası var. Neyin neden önce olduğunu anlarsan, Ekin’in neden gittiğini de anlarsın.',
+      oyun: { tur: 'sira', soru: 'Ekin’in yılını sırayla diz.', hata: 3, kartlar: [
+        'Annesi böbrek hastalığıyla hastaneye yatıyor', 'Babası fabrikadan çıkarılıyor', 'Ekin kaydını donduruyor, fırında işe başlıyor',
+        'Burs yatmaya devam ediyor, Ekin dokunmuyor', 'Vakfa haftalık geri ödeme başlıyor', 'Fısıltı Kutusu 03:17’de 214’ü yazıyor'] },
+      choices: [
+        { t: 'Ekin’in yılını sıraladın.', to: 'f4b', sonuc: 'dogru', set: 'f4_sira', guven: { ekin: +1 }, adim: 'o6_gece.defter', delil: 'burs_defteri' },
+        { t: 'Defteri okudun.', to: 'f4b', delil: 'burs_defteri', set: 'f4_okudu' }] },
+
+    f4b: { set: 'oda', soru: 'Defterle ne yapacaksın?', lines: [
+      [N, 'Şubat, mart, nisan. Sırayla dizince ortaya bir yokuş çıkıyor; Ekin o yokuşu her gece yürümüş.', 'f4_sira'],
+      [N, 'Rakamlar, tarihler, kırmızı kalem. Bir süre sonra okumayı bırakıp yalnızca Ekin’in el yazısına bakıyorsun.', 'f4_okudu'],
+      [N, 'Polaroidi ışığa tutuyorsun. Arkasında küçük harflerle bir not: “Doktorum benim. Annem böyle dedi.”'],
+      [N, 'Kırk bir hafta. Ocakta dekanlık. Bir vakıf, bir ihbar, bir baba. Bu defter bir gün bir masanın üstüne konursa, Ekin’in yalan söylemediğini söyleyen tek şey olacak.'],
+      [N, 'Telefonun kamerası açık. Sayfaların fotoğrafını çekebilirsin. Ya da defteri kapatıp lastiğini takabilirsin.']],
+      ipucu: 'Bir defterin fotoğrafı bir gün işe yarar. Ama fotoğraflar kaybolur, yayılır, yanlış ellere geçer.',
+      choices: [
+        { t: 'Her sayfanın fotoğrafını çek. Bir gün lazım olacak.', to: 'f5', set: 'f4b_foto' },
+        { t: 'Defteri kapat, lastiğini tak, masasına koy.', to: 'f5', set: 'f4b_kapat', guven: { ekin: +1 } }] },
+
+    f5: { set: 'kafe', on: ['ilgaz'], soru: 'Ilgaz’a ne diyeceksin?', lines: [
+      [N, 'Çarşamba öğlen. Barış iki gündür ne derste ne yurtta. Telefonu kapalı. Ilgaz kantinde, önünde bir kâğıt.'],
+      [N, 'Ilgaz sana zor bakıyor. Kutudan beri aranızda ince, görünmez bir cam var.', 'k5_kutu_ac'],
+      ['ilgaz', 'Yastığında buldum. Barış’ın yazısı.'],
+      [N, 'Kâğıtta: “Özür dilerim kanka. Laptop için. Ama asıl şey için değil, o daha büyük. Sonra söyleyeceğim. Pilavı ocakta unutma.”'],
+      ['ilgaz', 'Asıl şey ne? Benim laptopumda ne yapıyordu? Ben bir şey biliyorum ama bilmek istemiyorum.'],
+      [N, 'Ilgaz kâğıdı ikiye katlıyor, sonra dörde. Kaşındaki izi kaşıyor.']],
+      ipucu: 'Ilgaz bir şey biliyor ve korkuyor. Ondan ne istediğin, ne yapacağını değiştirecek.',
+      choices: [
+        { t: '“Bilmek istemiyorsan bilme. Ben bakarım.”', to: 'f5b', set: 'f5_ben', guven: { ilgaz: +1 } },
+        { t: '“Ne biliyorsan söyle, Ilgaz. Şimdi.”', to: 'f5b', set: 'f5_soyle' },
+        { t: 'Barış’ı ara. Telefon kapalı da olsa ara.', to: 'f5b', set: 'f5_ara', guven: { baris: +1 } }] },
+
+    f5b: { set: 'kafe', on: ['ilgaz'], lines: [
+      [N, 'Ilgaz başını kaldırıyor. “Sen bakarsın” diyor. “Sen hep bakardın. Ben de arkanda dururdum.”', 'f5_ben'],
+      ['ilgaz', 'Bilmiyorum ki. Sadece... Barış her gece üçü on beşte laptopumu açıyor. Fısıltı her gece üçü on yedide yazıyor. İki dakika. Ama bu bir şey kanıtlamaz.', 'f5_soyle'],
+      [N, 'Telefon kapalı. Yine de bir mesaj bırakıyorsun: “Pilav ocakta. Gel ye.” Bir saat sonra iki tik oluyor; okumuş.', 'f5_ara'],
+      [N, 'Kantinin televizyonunda kampüs duyuruları akıyor: “Cuma gecesi Kuzey Gecesi. DJ: Sarp, Radyo Kuzey.”'],
+      ['ilgaz', 'Gidecek misin? Ben gitmem. O tür yerlerde ne yapacağımı bilmem.']],
+      next: 'f5c' },
+
+    f5c: { set: 'oda', mood: 'gece', on: ['haydar'], soru: 'Haydar Bey’e ne diyeceksin?', lines: [
+      [N, 'Perşembe akşamı dokuzda telefonun çalıyor. Haydar Bey. Arkadan pansiyonun televizyonu, bir de martı sesi.'],
+      ['haydar', 'Okudum. Üç kere okudum. Sonra katladım, bir daha açmadım.', 'k6_zarf_hemen'],
+      ['haydar', 'Annesini, fırını, burs parasını yazmış. Bir de “Baba, utandım” yazmış. Ben ondan utanır mıyım evladım? Ben kendimden utandım.', 'k6_zarf_hemen'],
+      ['haydar', 'Bir şey var mı? Her akşam soruyorum, biliyorum. Annesi de her akşam bana soruyor.', 'k6_zarf_sakla'],
+      [N, 'Montun iç cebinde zarfın köşesi kalbine batıyor.', 'k6_zarf_sakla'],
+      [N, 'Haydar Bey bir süre konuşmuyor. Televizyonda hava durumu: “Hafta sonu poyraz, deniz kabarık.”'],
+      ['haydar', 'Ben pazartesi dönmeliyim. Tarla, ilaç, annesi. Dönmeden bir kere yüzünü görsem.']],
+      ipucu: 'Haydar Bey’in dört günü kaldı. Ona ne söz verdiğin, Ekin’e de bir söz olacak.',
+      choices: [
+        { t: '“Göreceksiniz. Söz veremem ama elimden geleni yapacağım.”', to: 'f6', set: 'f5c_soz', guven: { ekin: +1 } },
+        { t: '“Ekin hazır olunca gelecek. Zorlarsak kaçar.”', to: 'f6', set: 'f5c_bekle' },
+        { t: '“Pazartesi gitmeyin. Bir hafta daha kalın.”', to: 'f6', set: 'f5c_kal' }] },
+
+    f6: { set: 'oda', mood: 'gece', on: ['su'], lines: [
+      [N, 'Haydar Bey “Elinden geleni” diye tekrarlıyor. “Bu iyi bir laf. Benim babam da öyle derdi.” Telefonu kapatıyor.', 'f5c_soz'],
+      [N, 'Haydar Bey “Kaçar” diyor, “doğru. Hep kaçardı. Sonra kendisi dönerdi.” Telefonu kapatıyor.', 'f5c_bekle'],
+      [N, 'Haydar Bey gülüyor. “Tarla bekler mi evladım?” diyor. Sonra “Bekler belki” diyor. “Bir hafta.” Telefonu kapatıyor.', 'f5c_kal'],
+      [N, 'Gece yarısına doğru Su yazıyor. Gruba değil, sana.']],
+      ipucu: 'Su gece yarısı yazıyor. Kimseye söyleyemediklerini sana söylüyor, ya da söylemiyor.',
+      oyun: { tur: 'sohbet', kim: 'su', soru: 'Su yazıyor.', akis: [
+        ['su', 'uyanık mısın'],
+        ['su', 'nişantaşında kahve içmedim hiç. kahve yaptım. aynı şey sayılır mı', 'k6_su_sir_tut'],
+        ['su', 'gruptan çıktım. teyzem sordu ne oldu diye. bir şey olmadı dedim', 'k6_su_gruba'],
         { secenek: [
-          { t: 'Biliyorum Su. Sorun değil.', y: 1, cevap: [['su', 'sorun. benim için gerçekten çok kritik. ama sağ ol']] },
-          { t: 'Kahve güzel kokuyordu.', y: 0, cevap: [['su', 'iki otobüs bir metrobüsün kokusu o']] },
-          { t: 'Neden herkese yalan söylüyorsun?', y: -1, cevap: [['su', 'herkes söylüyor. ben sadece fotoğrafını çekiyorum']] }] },
-        ['su', 'kimseye söyleme. lütfen. fısıltıya hiç'],
+          { t: 'Sayılır. Daha iyisi sayılır.', y: 1, if: 'k6_su_sir_tut', cevap: [['su', 'gerçekten çok kritik bir cevaptı bu'], ['su', 'teşekkürler']] },
+          { t: 'Özür dilerim Su. Öfkeliydim.', y: 1, if: 'k6_su_gruba', cevap: [['su', 'biliyorum'], ['su', 'ben de öfkeliyim. kendime']] },
+          { t: 'Neden yazıyorsun bu saatte?', y: 0, cevap: [['su', 'dörtte kalkacağım. uyumanın anlamı yok']] }] },
+        ['su', 'fısıltıya hiç yazmadım ben. yani'],
+        ['su', 'boşver'],
         { secenek: [
-          { t: 'Söylemem. Söz.', y: 1, sonuc: 'sir', cevap: [['su', 'tamam. yarın kahven benden']] },
-          { t: 'Bakarız Su.', y: -1, sonuc: 'soguk', cevap: [['su', 'bakarız. tamam. ben de bakarım']] }] }],
-        sonucMetni: { sir: 'Su bir kahve fincanı atıyor. Fincanın yanında mermer masa değil, tahta bir tezgâh.', soguk: 'Su çevrimdışı. Hikâyesindeki Nişantaşı kayboluyor.' } },
+          { t: '“Yani” ne?', y: 0, cevap: [['su', 'yani hiçbir şey. iyi geceler']] },
+          { t: 'Tamam. İyi geceler Su.', y: 1, cevap: [['su', 'yarın kuzey gecesinde görüşürüz. listeye seni yazdırdım']] }] }],
+        sonucMetni: { iyi: 'Su bir kahve fincanı emojisi yolluyor.', orta: 'Su çevrimdışı oluyor.', kotu: 'Su’nun son mesajı “boşver”de kalıyor.' } },
       choices: [
-        { t: 'Su’nun sırrını tutacaksın.', to: 'g6sohbet_iyi', sonuc: 'sir', set: 'g6_su_sir', guven: { su: +1 }, adim: 'o6_yan.su' },
-        { t: 'Su’ya söz vermedin.', to: 'g6sohbet_kotu', set: 'g6_su_soguk' }] },
+        { t: 'Su’yla yazıştın.', to: 'f7', sonuc: 'iyi', guven: { su: +1 } },
+        { t: 'Su’yu dinledin.', to: 'f7', set: 'f6_kisa' }] },
 
-    g6sohbet_iyi: { set: 'sokak', mood: 'safak', lines: [
-      [N, 'Telefonu cebine koyuyorsun. Cebinde “214” ve “Babama” zaten var. Bir sır daha sığıyor. Ağırlaşıyor ama sığıyor.'],
-      [N, 'Yokuşun başında bir martı çöp kutusunun kapağında. Sana bakıyor. Bu şehirde martılar her şeyi bilir.']],
-      next: 'f3b' },
-
-    g6sohbet_kotu: { set: 'sokak', mood: 'safak', lines: [
-      [N, 'Telefonu cebine koyuyorsun. “Bakarız” bu kampüste bir tehdit gibi duruyor. Fark ediyorsun, geri alamıyorsun.'],
-      [N, 'Yokuşun başında bir martı çöp kutusunun kapağında. Sana bakıyor, sonra uçuyor.']],
-      next: 'f3b' },
-
-    f3b: { set: 'oda', on: [], delil: 'burs_defteri', lines: [
-      [N, 'Öğleden sonra 214’te birkaç saat uyuyup uyanıyorsun. Güneş pervazda, Profesör’ün gölgesi masanın üstünde uzamış ve mavi defterin kapağına düşüyor.'],
-      [N, 'Üçüncü madde, masamdaki mavi deftere dokunma. Ama Ekin mektubunda yazdı: “Senin için kaldırıyorum.”'],
-      [N, 'Bir gece defterin bir sütununu görmüştün, “Yıldız”, “Dokunulmadı”, ve Ekin’in avucu sayfanın üstündeydi. Şimdi o avuç yok.', 'defter_gordu'],
-      [N, 'O gece hiçbir şey görmemiş gibi yapıp çayını doldurmuştun. Ekin bunu unutmamış olmalı. Defteri sana bırakan biri o geceyi hatırlıyor.', 'gormezden'],
-      [N, 'Lastiği çekiyorsun, tık. Kapak yumuşak, köşeleri yıpranmış. İlk sayfada Ekin’in üç renkli yazısıyla bir başlık var: “Yıldız Vakfı bursu. Hesap: ayrı. Kart: yok. Kullanılmaz.”'],
-      [N, 'Altında ay ay ilerleyen bir tablo, geçen yılın eylülünden başlıyor. Her ayın yanında aynı rakam ve bir tik var. Nisana kadar siyah kalemle, nisandan sonra kırmızıyla.'],
-      [N, 'Nisanın yanında kırmızıyla bir not düşülmüş: “Kayıt donduruldu. Vakfa bildirilmedi. Bu aydan itibaren bu para benim değil.”'],
-      [N, 'Mayıs, haziran, temmuz... ekim. Hepsi kırmızı, yanlarında aynı not: “Benim değil.” En altta çift çizgi, toplam ve: “Geri ödenecek. Hepsi. Kuruşu kuruşuna.”'],
-      [N, 'Sonraki sayfada “Fırın” diye bir tablo. Haftalık ücret ve üç sütun: Eve, Bana, Vakfa. Eve giden hep en büyük. Bana giden hep en küçük, bazen sıfır. Vakfa her hafta biraz.'],
-      [N, 'Ekin kimse ondan istemeden, kendi kendine vakfa geri ödemeye başlamış. Fırın parasından, haftada birkaç yüz lira. Ödenen her taksitin yanında bir banka dekontu numarası yazılı.'],
-      [N, 'Bir hesap: kalan borç bölü haftalık ödeme. Kırk bir hafta. Yanına kurşun kalemle: “Mezuniyetten önce biter. Belki.” Belki’nin altı iki kere çizili.'],
-      [N, 'Arka kapakta yapışık bir zarf: annesinin hastane çıkışı, babasının işten çıkarılma yazısı ve yarım bir dilekçe. “Fen Fakültesi Dekanlığına. Kayıt yenileme ve yeniden başlama talebi.”'],
-      [N, 'Taslak yarım kalmış ve son cümle şöyle bitiyor: “Bu süreçte bursumla ilgili yaptığım hatayı da düzeltmek istiyorum ve...” Gerisi yok. Kalem tam orada durmuş.'],
-      [N, 'Sayfalardan bir polaroid kayıyor. Hastane odası, yatakta solgun ama gülen bir kadın, yanında elinde pasta tutan Ekin. Altında: “Annemin ilk yemeği. Nisan.” Ekin’in kayıp haftası buymuş.'],
-      [N, 'Fotoğrafın arkasında eğik, kıvrık, harfleri küçülerek giden başka bir yazı var, annenin yazısı olmalı: “Doktorum benim.” Pastadaki yazıyla aynı el.'],
-      [N, 'Fısıltı Kutusu bizim paramızla demişti ve altı bin kişi buna inanmıştı. Bu defterin her sayfası o cümleye verilmiş bir cevap, ama kimse bu defteri görmedi.'],
-      [N, 'Son sayfada tek satır: “Babama ne zaman söyleyeceğim? Borç bitince. Kayıt açılınca. Annem iyileşince. Hepsi aynı anda olunca.” Altına başka kalemle: “Hiçbir şey aynı anda olmaz.”'],
-      [N, 'Koridordan geçen biri kapının önünde bir an durup dinliyor gibi, sonra yürüyor. Bu kattaki herkes bu odanın içinde ne olduğunu merak ediyor. Oysa içeride yalnızca bir defter ve bir kaktüs var.'],
-      [N, 'Pencereden bahçe ve banktaki kedi görünüyor, masada açık defter duruyor. Kırk bir hafta. Ne yapacaksın?']],
-      ipucu: 'Bu defter Ekin’i hem suçlayabilir hem kurtarabilir. Onu belgeye dönüştürmek, kapalı tutmak ya da birine danışmak. İleride kimin elinde ne olacağını belirler.',
+    f7: { set: 'gazino', mood: 'disko', on: ['sarp', 'ilgaz', 'su'], soru: 'Kuzey Gecesi’nde ne yapacaksın?', lines: [
+      [N, 'Cuma gecesi kulübün önünde uzun bir kuyruk var. Kapıdaki görevli listeye bakıyor: “Su’nun misafiri mi?” Su seni içeri çekiyor.', 'k6_su_sir_tut'],
+      [N, 'Cuma gecesi kulübün önünde uzun bir kuyruk var. Su da kuyrukta, ama sana bakmıyor. Seni içeri Sarp’ın listesinden alıyorlar.', 'k6_su_gruba'],
+      [N, 'Ilgaz arkandan geliyor. Görevli kimliğine bakıyor: “Bilgisayar, ikinci sınıf. Hiç gelmemişsin.” Ilgaz “Sekiz yıl” diyor, “bekledim.” Görevli ne demek istediğini anlamadan geçiriyor.'],
+      [N, 'İçerisi mor, turuncu ve gürültü. Sahnede Sarp, kulaklığın biri kulağında, öbürü boynunda. Gece Yarısı Treni’nin hızlandırılmış bir hâli çalıyor ve bütün kampüs zıplıyor.'],
+      [N, 'Sarp seni kalabalığın içinde görüyor. Bir elini kaldırıyor; şarkının ortasında, bir saniyeliğine.'],
+      [N, 'Ilgaz duvarın dibinde, iki elinde iki bardak meyve suyu. Birini sana uzatmak için bekliyor.']],
+      ipucu: 'Bu gece herkes biraz daha yakın. Kime yaklaştığını herkes görüyor.',
       choices: [
-        { t: 'Her sayfanın fotoğrafını çek. Dekont numaralarıyla birlikte. Bir gün lazım olacak.', to: 'f4', set: 'defter_foto', adim: 'o6_gece.defter' },
-        { t: 'Defteri kapat, lastiğini tak, Ekin’in masasına, tam yerine koy.', to: 'f4', set: 'defter_kapali', guven: { ekin: +1 } },
-        { t: 'Sarp’ı ara: “Vakfa borcunu ödeyen biri için bir şey değişir mi?”', to: 'f4', set: 'defter_sarp', guven: { sarp: +1 } }] },
+        { t: 'Sahnenin önüne git. Sarp’ın çaldığı şarkıda dans et.', to: 'f7b', set: 'f7_sarp', guven: { sarp: +1 } },
+        { t: 'Ilgaz’ın yanına git, bardağı al.', to: 'f7b', set: 'f7_ilgaz', guven: { ilgaz: +1 } },
+        { t: 'Kalabalığın içinde Barış’ı ara. Belki buradadır.', to: 'f7b', set: 'f7_baris', guven: { baris: +1 } }] },
 
-    f4: { set: 'kafe', on: ['ilgaz', 'su'], lines: [
-      [N, 'Her sayfayı çekiyorsun ve elin bu sefer titremiyor: tablolar, kırmızı notlar, dekont numaraları, yarım dilekçe. Bir klasör açıp adını düşünüyorsun ve koyuyorsun: “Kırk Bir Hafta.”', 'defter_foto'],
-      [N, 'Defteri kapatıyorsun, lastik tık diye oturuyor. Tam eskisi gibi kalem kutusunun yanına koyuyorsun. Madde kalktı ama sen yine de uyuyorsun.', 'defter_kapali'],
-      [N, 'Sarp ilk çalışta açıyor. “Değişir. Vakıflar dava açmaz, para ister. Ödeyeni affeder, çoğu zaman. Bir mektup, bir plan, dekontlar. Ekin’de var mı?” Var. “O zaman Ekin suçlu değil. Borçlu. Çok farklı.”', 'defter_sarp'],
-      [N, 'Akşam kantinde grubun masasındaki dört sandalyeden ikisi dolu: Ilgaz ve Su. Barış’ın sandalyesi boş. Su’nun yanındaki sandalyede Barış’ın unuttuğu sarı bere duruyor, biri oraya koymuş.'],
-      [N, 'Barış iki gündür yok. Derse gelmedi, odaya dönmedi. Telefonu kapalı değil ama mesajlar tek tik, gruptaki son mesaj da hâlâ onun: başında kimse olmayan bir tencere pilav.'],
-      [N, 'Fısıltı Kutusu da iki gecedir hiçbir şey yazmadı. 03:17 iki kez gelip geçti ve altı bin kişi boşuna bekledi. Yorumlarda insanlar soruyor: “Öldü mü?” “Kapattılar mı?” “Bıktı mı?”'],
-      ['su', 'Annesini aradım. Barış’ın annesini. Numara grupta var, bir kere annesi yanlışlıkla gruba yazmıştı, hatırlıyor musunuz? “Barış iyi mi?” dedim. “İyi kızım, her akşam arıyor” dedi. Her akşam arıyormuş. Bize hiç yazmıyor.'],
-      [N, 'Su’nun gözlerinin altı mor, bugün rimel yok. Pembe kılıf masanın üstünde ve eksik taşın yerine biri küçük bir yıldız çıkartması yapıştırmış.'],
-      [N, 'Dün gece Su’ya sarılmıştın ve bugün Su sana daha yakın oturuyor, omzu omzuna değiyor. Hiçbir şey anlatmıyor, ama yakın.', 'su_sarildi'],
-      [N, 'Dün gece Su’ya ne yaptın diye sormuştun ve bugün masanın öbür ucunda oturuyor. Sana bakmıyor ama kalkmıyor da.', 'su_bastir'],
-      [N, 'Dün gece onu otobüse kadar yürütmüştün, Esenyurt, kimseye söyleme. Bugün Su sana bir şey sorar gibi bir kez bakıyor, söylemediğini anlıyor ve gözlerini indiriyor.', 'su_zaman'],
-      [N, 'Ilgaz laptopunu açmış, Barış’ın açık bıraktığı sekmeleri tek tek kapatıyor: bir dizi, bir pilav tarifi, bir burs başvuru formu, bir ders notu. Bir sekmede duruyor, onu kapatmıyor, ekranı kapatıyor.'],
-      [N, 'Kantinin televizyonunda haberler: “Üniversitelerde anonim itiraf hesapları yaygınlaşıyor. Uzmanlar uyarıyor.” Kimse bakmıyor. Herkes telefonda aynı hesaba bakıyor. Uyarı da bu kadar etkili.'],
-      [N, 'Su sarı bereyi eline alıp farkında olmadan kokluyor. Pilav ve şampuan. Hemen yerine bırakıyor, yüzü kızarıyor. Ilgaz görmüyor, sen görüyorsun.'],
-      ['ilgaz', 'Ben ona “git” dedim. Kantinde. Herkesin önünde. Sarı terlik yüzünden. O da gitti. İki gündür benim laptopuma dokunmadı. Laptopum hiç bu kadar temiz olmamıştı. Hiç bu kadar sinir bozucu olmamıştı.'],
-      [N, 'Kantinde Ilgaz’ın yanında durmuştun ve Barış git denince gitmişti.', 'kavga_ilgaz'],
-      [N, 'Kantinde Barış’ın yanında durmuştun ve Ilgaz gitmişti. Ama bugün aynı masadalar. Bir şey değişmiş.', 'kavga_baris'],
-      [N, 'Barış’tan telefonunu istemiştin ve o koşarak kaçmıştı. Telefon da Barış da gitti, ikisi bir yerde birlikte.', 'telefon_iste'],
-      [N, 'Masanın ortasında sarı bere duruyor, sahibini bekleyen bir kedi gibi. Ne yapacaksın?']],
-      ipucu: 'Barış kayıp. Onu aramak, bırakmak ya da ona yalnızca bir kapı aralamak. Barış’ın döndüğünde kime gideceğini belirler.',
+    f7b: { set: 'gazino', mood: 'disko', on: ['su'], soru: 'Su’nun yanına gidecek misin?', lines: [
+      [N, 'Dönen ışıkların arasında Su’yu görüyorsun. Bir grup kızla, telefonu yüzüne tutmuş, gülüyor. Seni görünce el sallıyor, yanındakilere bir şey söylüyor.', 'k6_su_sir_tut'],
+      ['su', 'Bu benim en yakın arkadaşım! Yani en yakın değil, ama yakın. Gerçekten çok kritik bir insan.', 'k6_su_sir_tut'],
+      [N, 'Dönen ışıkların arasında Su’yu görüyorsun. Duvarın dibinde, yalnız. İki kız yanından geçerken fısıldıyor: “Barista olan bu mu?” Su telefonuna bakıyor, ekran kapalı.', 'k6_su_gruba'],
+      [N, 'Müzik bir an yavaşlıyor. Sarp mikrofona eğilip “Bu gece uyuyamayanlara” diyor. Tren sesi geri geliyor.'],
+      [N, 'Su’nun eli bileziğinde, bileziği çeviriyor. Ezik tarafı ışıkta parlıyor.']],
+      ipucu: 'Su bu kalabalıkta kimin yanında durmak istiyor? Belki senin.',
       choices: [
-        { t: '“Arayalım. Bu gece. Kampüsü, yurdu, kantinin arkasını. Hep beraber.”', to: 'f4b', set: 'baris_ara', guven: { baris: +1, su: +1 } },
-        { t: '“Fısıltı iki gündür susuyor. Barış iki gündür yok. Bırakın, susması iyi.”', to: 'f4b', set: 'baris_birak', guven: { baris: -1 } },
-        { t: 'Telefonunu al, sadece Barış’a yaz: “Pilav soğuyor. Kimse kızgın değil. Ben değilim en azından.”', to: 'f4b', set: 'baris_mesaj', guven: { baris: +1 }, toast: 'Mesajın yanında ikinci tik belirdi.' }] },
+        { t: 'Su’nun yanına git, onun kadrajına gir.', to: 'f8', set: 'f7b_su', guven: { su: +1 } },
+        { t: 'Uzaktan başınla selam ver, olduğun yerde kal.', to: 'f8', set: 'f7b_uzak' }] },
 
-    f4b: { set: 'oda', mood: 'gece', on: [], next: 'g6kuyruk', lines: [
-      [N, 'O gece kantinin arkası, kütüphanenin bodrumu, spor salonu, her yeri geziyorsunuz. Barış yok. Tribünde boş bir tencere buluyorsunuz. Kapağında not: “Kimse yemedi.”', 'baris_ara'],
-      [N, 'Ilgaz sana bakıp “Susması iyi” diye tekrarlıyor, “Barış’ın mı, Fısıltı’nın mı?” Cevap vermiyorsun, Su laptopun kapağına bakıyor ve kimse bir şey demiyor. Bere masada kalıyor.', 'baris_birak'],
-      [N, 'Mesajının yanında ikinci tik beliriyor ve maviye dönüyor. Okudu, ama cevap yok. Bir saat sonra bir fotoğraf geliyor: bir otobüs camı ve camda yağmur. Hiçbir yazı yok, ama bir şey.', 'baris_mesaj'],
-      [N, 'Cuma akşamı 214, aynanın önü. Su’nun iki gün önceki daveti telefonda: “Kuzey Gecesi. Herkes gelir. Gelmeyen konuşulur.” O gün kimse cevap vermemişti. Bu akşam herkes “geliyorum” yazmış. Konuşulma korkusu en iyi davetiye.'],
-      [N, 'Ne giyeceğini bilmiyorsun. Valizinin dibinden annenin koyduğu, hiç giymediğin, katlanma izleri hâlâ üstünde bir gömlek çıkarıyorsun. Ütü yok. Ekin’in dolabında belki vardır, ama bakmıyorsun.'],
-      [N, 'Annen arıyor, hoparlöre alıyorsun. “Ilgaz’ın annesi bir şey anlattı. Mektup falan. Biliyor muydun?” Gömleğin düğmesi elinde kalıyor. “Anne, kapatmam lazım.” “Biliyordun” diyor annen, gülerek. “Ben de biliyordum. Sekiz yıldır.”'],
-      [N, 'Telefon kapanıyor. Aynada yüzün kızarmış, düğme hâlâ elinde. Profesör pervazdan sana bakıyor. Şapkası yamuk, ifadesi her zamanki gibi hafif alaycı.'],
-      [N, 'Haydar Bey yazıyor: “Remzi Usta’yla çay içtik. Bana hamur yoğurttu. Beceremedim. Ekin beceriyormuş.” Altında unlu iki el, bir hamur topağı. Biri yaşlı, öbürü daha da yaşlı.'],
-      [N, 'Sarp yazmış: “Bu gece DJ’im. Kuzey Gecesi. Gel. Sana bir şarkı ayırdım. Neden diye sorma.” Ilgaz da yazmış: “Su beni de sürüklüyor. Ben dans etmem. Ama sen gelirsen kenarda dururum.”'],
-      [N, 'Düğmeyi Ekin’in kalem kutusundan bir çengelli iğneyle içeriden tutturuyorsun. Çıkarken odaya bakıyorsun. Mavi defter, Profesör, boş yatak.']] },
-
-    // Kulübün kapısında kuyruk: Su listede, Ilgaz değil.
-    g6kuyruk: { set: 'sokak', mood: 'gece', on: ['ilgaz', 'su'], lines: [
-      [N, 'Cuma gecesi, Kadıköy. Kulübün önünde kuyruk köşeyi dönmüş. Kapı görevlisi listeye bakıyor, kimseye bakmıyor.'],
-      ['su', 'İsmim listede. Su. İki harf. Bulamıyorsa gerçekten çok kritik bir sorun var.'],
-      ['ilgaz', 'Benim ismim listede değil. Ben dönsem mi?'],
-      ['su', 'Dönmüyorsun. Seni ben sürükledim. Sürüklenen dönmez.'],
-      ['ilgaz', 'Ben dans etmem. Sekizinci sınıf gösterisinde bir kere ettim. Hâlâ konuşuluyor.'],
-      [N, 'Kapı görevlisi Ilgaz’a bakıyor. “Sekiz yıl?” diyor. Ilgaz’ın kulakları kızarıyor. Bütün kampüs o gönderiyi okumuş.'],
-      ['su', 'Bak, ünlüsün. Ünlüler sıra beklemez.'],
-      ['ilgaz', 'Ünlü değilim. Rezilim. Arada fark var.'],
-      ['su', 'Fark takipçi sayısı. O kadar.'],
-      [N, 'Görevli listenin altına bir şey yazıp kordonu kaldırıyor. Su içeri süzülüyor. Ilgaz kapıda durup sana dönüyor.'],
-      ['ilgaz', 'Sen girersen girerim. Girmezsen bu kaldırımda bir mektup daha yazarım.']],
-      tepki: [{ satir: 4, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. O gösteride sen de vardın.' }, { t: '(koluna gir)', y: 0 }, { t: 'Ne halin varsa gör.', y: -1, cevap: 'Görüyorum. Kaldırımda.' }] }],
-      next: 'f5' },
-    f5: { set: 'gazino', mood: 'disko', on: ['sarp', 'ilgaz', 'su', 'baris?bar_baris'], lines: [
-      [N, 'Cuma gecesi, Kadıköy’de bir bodrum kulüp. Neon: “Kuzey Gecesi. Dönem Ortası.” Kuyruk köşeyi dönmüş, bütün kampüs burada.'],
-      [N, 'İçerisi karanlık, sıcak, gürültülü. Disko topu duvarlara pembe ve mavi saçıyor, bas göğsünde atıyor. Herkes ya dans ediyor ya telefona bakıyor. Bazıları ikisini birden.'],
-      [N, 'Sahnenin yanındaki yükseltilmiş kabinde Sarp duruyor. Lacivert ceket yok, siyah bir tişört var, kulaklığın bir tarafı kulağında. Elleri mikserin üstünde ve kalabalık onun her geçişinde bağırıyor.'],
-      [N, 'Kalabalığın arasında kendine yer açmaya çalışırken tanımadığın biri gülümseyerek sana bir bardak uzatıyor. Almıyorsun, o da omuz silkip kendisi içiyor. Bu gece herkes herkese bir şey uzatıyor.'],
-      [N, 'Sarp kabinden seni görüp başıyla selam veriyor, müziği değiştiriyor: Gece Yarısı Treni’nin remiksi. Kalabalık tanımıyor. Sen tanıyorsun.'],
-      [N, 'Stüdyoda omzunun onun omzuna değdiği gece geliyor aklına, kitap dizlerinizin üstündeydi. Şimdi o omuz bir kabinin içinde, binlerce kişinin gözü önünde.', 'radyo_yakin'],
-      [N, 'İddianızı hatırlıyorsun, finalden yetmiş, bütün dönem kahve. Sarp kabinden sana bir bardak kaldırıyor. İçinde kahve değil su var, belli ki iddiayı ciddiye almış.', 'radyo_iddia'],
-      [N, 'Ilgaz barın yanında elinde bir şişe suyla duruyor. Etrafındakiler onu tanıyor, “sekiz yıl” diye fısıldayıp gülüyor, bakıyor. Ilgaz bakmıyor, suyunu içiyor. Seni görünce şişeyi indiriyor.'],
-      [N, 'Sabah çimlerde, kutunun yanında ona bir şey yazdığını, bir kere, göndermediğini söylemiştin. Ilgaz bütün hafta bunu sormadı, ama şimdi ışıkların arasında gözleri soruyor.', 'mektup_itiraf'],
-      [N, 'Kutudan sana bir mektup okumuştu. Bisiklet, kanayan diz. Ilgaz o sabahtan beri sana biraz daha yakın, biraz daha korkmuş.', 'mektup_oku'],
-      [N, 'Su dans pistinin ortasında telefonunu havaya kaldırıp kendini çekiyor, sonra indirip yalnızca dans ediyor, gözleri kapalı. İlk kez kimseye göstermeden.'],
-      [N, 'Tuvaletlerin önündeki kuyrukta iki kız Fısıltı Kutusu’nu konuşuyor. “İki gündür yazmıyor, sıkıldım” diyor biri, öbürü gülüyor, “Bağımlı olduk ya.” Biri seni tanıyıp susuyor, sonra fısıldıyor: “214.”'],
-      [N, 'Işık üstüne düşüyor: pembe, mavi, pembe. Gülay Hoca’nın asistanı kravatını kafasına bağlamış dans ediyor. Bütün kampüs bir bodruma sığmış.'],
-      ], next: 'g6ara' },
-
-    // Mini oyun (ara): pistte Su’nun bileziği düştü.
-    g6ara: { set: 'gazino', mood: 'disko', lines: [
-      [N, 'Şarkı değişirken Su bileğini yokluyor. Boş. Ezik altın bilezik yok. Su fark ediyor, kimseye bir şey demiyor, dans etmeye devam ediyor.'],
-      [N, 'Herkes ekranına bakarken sen yere bakıyorsun.']],
-      ipucu: 'Pistte düşen bir şey ayaklarla bir masanın dibine sürüklenir. Bir kart ise hep bir örtünün kenarında unutulur.',
-      oyun: { tur: 'ara', soru: 'Şarkı bitmeden Su’nun bileziğini bul.', gerek: 2, hak: 2,
-        noktalar: [
-          { yer: 'ayak', ad: 'Masanın ayağı', t: 'Masanın ayağının dibinde ezik altın bilezik. Biri basmış, biraz daha ezilmiş.' },
-          { yer: 'ortu', ad: 'Masa örtüsü', t: 'Örtünün kenarında Su’nun ulaşım kartı. Arkasında kalemle: “Esenyurt, aylık.” Bileziğin yanına koyuyorsun.' },
-          { yer: 'mum', ad: 'Masadaki mum', bos: true, t: 'Mum söndürülmüş. Fitilin yanında biri ağzından sakız çıkarıp yapıştırmış.' },
-          { yer: 'sandalye', ad: 'Sandalye', bos: true, t: 'Sandalyede bir ceket. Cebinden bir istatistik formülü çıkıyor. Kimin olduğunu tahmin ediyorsun.' },
-          { yer: 'duvar', ad: 'Kadife duvar', bos: true, t: 'Kadife duvara biri “herkez buradaydı” yazmış. Sonra “herkes” diye düzeltmiş.' },
-          { yer: 'zemin', ad: 'Parke', bos: true, t: 'Parkede bir parti bileti, ezilmiş. Üstünde bir ayakkabı izi, iki numara büyük.' }],
-        sonucMetni: { tamam: 'Bilezik avucunda, kart cebinde. Su gözlerini açıyor, seni görüyor.', eksik: 'Şarkı bitiyor. Işıklar maviye dönüyor. Bilezik hâlâ bir yerde.' } },
+    f8: { set: 'gazino', mood: 'disko', on: ['sarp'], soru: 'Sarp sana bakıyor. Ne yapacaksın?', lines: [
+      [N, 'Su’nun yanına gidiyorsun. Telefonunu kaldırıp ikinizi çekiyor; arkada ışıklar, önde iki yorgun yüz. Bu fotoğrafa filtre koymuyor.', 'f7b_su'],
+      [N, 'Sarp şarkıyı uzatıyor, sana doğru. Işıklar dönerken kalabalık bir an seninle onun arasından çekiliyor.', 'f7_sarp'],
+      [N, 'Ilgaz bardağı veriyor ve hiç konuşmuyor. Omzu omzuna yaslı, şarkının ritmini ayakkabısının ucuyla tutuyor. Yanlış ritim, ama tutuyor.', 'f7_ilgaz'],
+      [N, 'Kalabalıkta sarı bir bere arıyorsun. Bir kere görüyorsun sandın: barın ucunda, aynanın önünde. Sonra kayboluyor.', 'f7_baris'],
+      [N, 'On biri kırk geçe bütün telefonlar aynı anda titriyor. Fısıltı Kutusu ilk kez canlı yazıyor.'],
+      [N, 'Bir fotoğraf: sahnede Sarp, kollarını kaldırmış. Altında: “Kuzey Gecesi’nin DJ’i İstatistik’i dördüncü kez alıyor. Mezun olamayınca bu sahne de biter. Herkez dans etsin.”'],
+      [N, 'Müzik kesilmiyor ama Sarp’ın elleri duruyor. Telefonuna bakıyor, sonra kalabalığa, sonra sana. Bunu yalnızca sana söylemişti.']],
+      ipucu: 'Sarp bu sırrı tek bir kişiye söyledi. Ve o kişi sensin.',
       choices: [
-        { t: 'Su’nun bileziğini buldun.', to: 'g6ara_iyi', sonuc: 'tamam', set: 'g6_bilezik', adim: 'o6_gece.bilezik' },
-        { t: 'Bilezik bulunamadı.', to: 'g6ara_kotu', set: 'g6_bilezik_yok' }] },
+        { t: 'Kalabalığı yararak sahneye git: “Ben yazmadım. Yemin ederim.”', to: 'f9', set: 'f8_yemin', guven: { sarp: +1 } },
+        { t: 'Telefonunu aç, fotoğrafı büyüt. Kim çekti?', to: 'f9', set: 'f8_foto', adim: 'o6_gece.kilif', delil: 'sari_kilif' },
+        { t: 'Olduğun yerde kal. Gözlerini ondan ayırma.', to: 'f9', set: 'f8_kal' }] },
 
-    g6ara_iyi: { set: 'gazino', mood: 'disko', on: ['su'], lines: [
-      [N, 'Bileziği ve kartı Su’nun avucuna bırakıyorsun. Su karta bakıyor, sonra sana. Kartı hemen cebine sokuyor.'],
-      ['su', 'Teyzemin bileziği. Bunu kaybetseydim eve dönemezdim. İki otobüs, bir metrobüs.']],
-      next: 'f5b' },
+    f9: { set: 'gazino', mood: 'disko', on: ['sarp'], lines: [
+      [N, 'Sarp kulaklığını çıkarıp seni dinliyor. “Biliyorum” diyor, ama sesi emin değil. “Biliyorum ya.” Sonra sahneden iniyor.', 'f8_yemin'],
+      [N, 'Fotoğrafı büyütüyorsun. Sahnenin arkasındaki aynada, çekenin yansıması var: bir el, sarı bir telefon kılıfı. Kılıfın köşesi kırık.', 'f8_foto'],
+      [N, 'Sarp sana bakıyor, sen ona. Etrafta herkes telefonuna bakarken ikiniz birbirinize bakan tek iki kişisiniz. Sonra Sarp kulaklığını bırakıp arka kapıdan çıkıyor.', 'f8_kal'],
+      [N, 'Ilgaz yanına geliyor, telefonunu uzatıyor; aynı fotoğrafı büyütmüş. Aynadaki sarı kılıfı gösteriyor. Bir şey demiyor. Demesine gerek yok.'],
+      [N, 'Müzik başka biriyle devam ediyor. Kimse durmamış. Sarp’ın sırrı kampüsün cuma gecesine karışıp gidiyor.']],
+      next: 'f9b' },
 
-    g6ara_kotu: { set: 'gazino', mood: 'disko', on: ['su'], lines: [
-      [N, 'Su pistin ortasında durup bileğine bakıyor. Sonra yine dans ediyor, gözleri kapalı, bileği boş.'],
-      ['su', 'Önemli değil. Gerçekten. Çok kritik değil.']],
-      next: 'f5b' },
-
-    f5b: { set: 'gazino', mood: 'disko', on: ['sarp', 'ilgaz', 'su', 'baris?bar_baris'], lines: [
-      [N, 'Su sana pistin öbür ucundan bir an bakıyor. Sabahki söz ikinizin arasında, müziğin altında.', 'g6_su_sir'],
-      [N, 'Su seni görünce başını çeviriyor. Sabahki “bakarız” hâlâ aranızda.', 'g6_su_soguk'],
-      [N, 'Barın en ucunda sarı bir şey. Bere değil, o kantinde kaldı. Sarı kapüşonlu. Barış. Önünde kola, elinde telefon, yüzü ekranın ışığında.'],
-      [N, 'Kimse onu fark etmemiş, Ilgaz bile. Barış omuzlarını çökertmiş, bir şey okuyor ya da yazıyor. Parmakları duruyor, başlıyor, yine duruyor.'],
-      [N, 'Müzik bir an yavaşlıyor ve Sarp mikrofona eğiliyor: “Bu şarkı makinistler için.” Kalabalık anlamıyor ama yine de alkışlıyor. Ne yapacaksın?']],
-      ipucu: 'Gece kimin yanında geçecek? Sarp şarkısını sana çaldı, Ilgaz seni bekliyor, Barış ise kimsenin görmediği bir köşede.',
+    f9b: { set: 'gazino', mood: 'disko', on: ['ilgaz'], soru: 'Ilgaz’a ne diyeceksin?', lines: [
+      [N, 'Ilgaz seni kalabalıktan çekip çıkışın yanına götürüyor. Telefonunun ekranında fotoğraf büyütülmüş, aynadaki sarı kılıf piksel piksel.'],
+      ['ilgaz', 'Barış’ın kılıfı sarı. Geçen hafta merdivende düşürdü, köşesi kırıldı. Ben yapıştırmayı teklif ettim. İstemedi.'],
+      ['ilgaz', 'Bu bir şey kanıtlamaz. Kampüste yüz tane sarı kılıf vardır. Değil mi?'],
+      [N, 'Ilgaz sana bakıyor; “evet” demeni istiyor. Sekiz yıldır ilk kez senden bir yalan istiyor.'],
+      [N, 'Sarp’ın çıktığı arka kapı aralık kalmış. Soğuk hava içeri doluyor.']],
+      ipucu: 'Ilgaz’ın oda arkadaşı. Ilgaz’ın laptopu. Ilgaz’ın korkusu. Ona ne dediğin, yarın ne yapacağını belirleyecek.',
       choices: [
-        { t: 'Kabine doğru yürü. Sarp elini uzatırsa tut.', to: 'f6', set: 'dans_sarp', guven: { sarp: +1, ilgaz: -1 } },
-        { t: 'Ilgaz’ın elinden su şişesini al, onu pistin ortasına çek.', to: 'f6', set: 'dans_ilgaz', guven: { ilgaz: +1, sarp: -1 } },
-        { t: 'Barın en ucuna git. Barış’ın yanındaki tabureye otur. Hiçbir şey söyleme.', to: 'f6', set: 'bar_baris', guven: { baris: +1 }, adim: 'o6_gece.baris' }] },
+        { t: '“Belki tesadüf. Önce Barış’la konuşalım.”', to: 'f10', set: 'f9b_tesaduf', guven: { ilgaz: +1, baris: +1 } },
+        { t: '“Kanıtlamaz. Ama ikimiz de biliyoruz, Ilgaz.”', to: 'f10', set: 'f9b_biliyoruz' },
+        { t: '“Bunu kimseye söyleme. Sarp’a bile.”', to: 'f10', set: 'f9b_sakla' }] },
 
-    f6: { set: 'gazino', mood: 'disko', on: ['sarp', 'baris?bar_baris', 'ilgaz?dans_ilgaz'], lines: [
-      [N, 'Kabine çıkıyorsun. Sarp elini uzatıp seni içeri çekiyor. Aşağıda ışıklar yüzlerde dalga dalga. Kulağına eğiliyor: “Buradan herkes aynı görünüyor. Herkes bir şeyi unutmak için burada.”', 'dans_sarp'],
-      [N, 'Ilgaz önce şaşırıyor, sonra gülüyor. İkiniz de dans etmeyi bilmiyorsunuz, kollar çarpışıyor, tıpkı sekizinci sınıf gösterisi. Biri “Sekiz yıl!” diye bağırıyor. Ilgaz bu sefer dönüp gülerek “Evet. Sekiz” diyor.', 'dans_ilgaz'],
-      [N, 'Barış’ın yanındaki tabureye oturuyorsun. Başını çevirmiyor. Bir süre öyle. Sonra kolasını sana itiyor. Bir yudum alıyorsun. “Sağ ol” diyor. Neye, bilmiyorsun.', 'bar_baris'],
-      [N, 'Saat 23:40. Kulübün arkasındaki dev ekranda partiye gelenlerin etiketlediği fotoğraflar otomatik olarak akıyor. Herkesin yüzü bir saniyeliğine ekrana geliyor, sonra sıradakine yer açıyor.'],
-      [N, 'Su nefes nefese yanına gelip müziğin üstünden kulağına bağırıyor: “Barış’ı gördün mü? Kapıda gördüm sandım.” Başını sallıyorsun ya da sallamıyorsun. Su zaten cevabı beklemeden kalabalığa dönüyor.'],
-      [N, 'Ilgaz barın kenarından sana bakıyor. Bir elinde su şişesi, öbürü cebinde, cebinde de hâlâ o kâğıt. Kulübün gürültüsünün içinde o cep çok sessiz görünüyor.'],
-      [N, 'Ve ekran kararıyor. Kalabalıktan bir ıslık yükseliyor, sonra tanıdık bir yazı tipiyle beyaz harfler beliriyor. Biri kulübün akışına bir etiketle sızmış ve Fısıltı Kutusu’nun gönderisi düşüyor.'],
-      [N, 'Bütün telefonlar aynı anda titriyor. İlk kez 03:17 değil. İlk kez canlı.'],
-      [N, 'Fotoğraf yarım saat önce, bu kulüpte çekilmiş: kabinde gülen Sarp. Altında: “Kampüsün sesi bu gece burada. Ama finalde yine elli beş. Dördüncü kez İstatistik. Mezun olamayan yıldız. Herkez dans etsin, sesinin tadını çıkarsın. Şubatta yok.”'],
-      [N, 'Bir saniye içinde fotoğrafın altına yüzlerce kalp ve yüzlerce gülen surat yağıyor. Kulübün içi bir an telefon ekranlarının mavisiyle, disko topundan daha parlak bir ışıkla aydınlanıyor.'],
-      [N, 'Kalabalığın bir kısmı gülüyor, bir kısmı kime olduğu belirsiz bir “Yuh” çekiyor. Biri ıslık çalıyor, biri telefonunu kabine doğru kaldırıyor, sonra bir başkası, sonra yüz kişi.'],
-      [N, 'Sarp ekrana bakıyor, elleri mikserin üstünde donmuş. Müzik bir döngüye girmiş, aynı dört vuruş, aynı dört vuruş. Sarp’ın yüzünde hiçbir şey yok, tam bir radyo sessizliği.'],
-      [N, 'Sonra kulaklığı çıkarıp masaya bırakıyor ve kabinin merdiveninden iniyor. Kalabalık açılıyor, kimse ona dokunmuyor. Kapıya yürüyor ve arkasında döngü devam ediyor, aynı dört vuruş.'],
-      [N, 'Su pistin ortasında donmuş, telefon elinde ama kaldırmıyor. Kalabalıkta seni buluyor. Bu sefer bakışını kaçırmıyor. Çok hafif başını sallıyor: ben değilim.'],
-      [N, 'Fotoğrafa bakıyorsun. Kabinin arkasında duvara monte bir ayna var. Sağ üst köşede, aynanın içinde bulanık bir yansıma: fotoğrafı çeken. Yüzü yok, ama telefonu var.'],
-      [N, 'Barış’ın yanındaydın, telefonu elindeydi, ekranın ışığı yüzündeydi. Gönderi düştüğünde herkesin telefonu titredi, onunki titremedi.', 'bar_baris'],
-      [N, 'Barış barın ucundaki taburede artık yok. Kola bardağı yarım kalmış, tabure hâlâ yavaşça dönüyor.'],
-      [N, 'Ilgaz yanında, önce telefonuna, sonra kapıya bakıyor. “Bu Barış’ın yazımı. Herkez” diyor ve sesi çok düz.', 'dans_ilgaz'],
-      [N, 'Kulübün kapısı aralık, dışarıda bir sokak lambası yanıyor. Sarp’ın siyah tişörtü bir an kapının aralığında görünüp kayboluyor. Ne yapacaksın?']],
-      ipucu: 'Fotoğrafta bir iz var, kapıdan biri çıkıyor, mikrofon sahipsiz. Hangisine yöneldiğin, bu gecenin sende neyi bırakacağını belirler.',
+    f10: { set: 'sokak', mood: 'gece', on: ['sarp'], soru: 'Kaldırımda Sarp’a ne diyeceksin?', lines: [
+      [N, 'Ilgaz başını sallıyor. “Önce konuşalım” diyor. “Belki bir açıklaması vardır. Barış’ın her şeyin bir açıklaması vardır.”', 'f9b_tesaduf'],
+      [N, 'Ilgaz gözlerini kapatıyor. “Biliyoruz” diyor. Kelime ağzından ağır çıkıyor.', 'f9b_biliyoruz'],
+      [N, 'Ilgaz telefonunu cebine koyuyor. “Söylemem” diyor. “Ama sen de unutma.”', 'f9b_sakla'],
+      [N, 'Dışarıda, kulübün arkasındaki kaldırımda Sarp oturuyor. Lacivert ceketi yanında, kolları dizlerinde.'],
+      ['sarp', 'Ekin’in ilk isteğini hatırlıyorum. İki yıl önce. Altına bir not yazmıştı: “Kimse dinlemezken konuşuyorsun. Ben dinliyorum.”'],
+      ['sarp', 'Şimdi herkes dinliyor. Dördüncü kez. Komik değil mi?'],
+      [N, 'Uzaktan bir otobüs geçiyor. Sarp başını kaldırıp sana bakıyor; yorgun, ama kızgın değil.'],
+      ['sarp', 'Ben sana söyledim. Bir tek sana. Sen yazmadın, biliyorum. Ama kimse duymadı derken duymuş biri.']],
+      ipucu: 'Sarp’ın gecesi bitti. Seninki bitmedi.',
       choices: [
-        { t: 'Fotoğrafı büyüt. Aynanın içindeki yansımayı, telefonun rengini incele.', to: 'f7', set: 'foto_incele', delil: 'sari_kilif', toast: 'Defterine yeni bir şey eklendi.' },
-        { t: 'Kapıya koş. Sarp’ın peşinden.', to: 'f7', set: 'sarp_pesinden', guven: { sarp: +1 } },
-        { t: 'Kabine çık, mikrofonu al, döngüyü durdur: “Bu hesap bir korkak.”', to: 'f7', set: 'mikrofon', guven: { sarp: +1, baris: -1 } }] },
+        { t: 'Yanına otur. Omzunu onun omzuna yasla.', to: 'f11', set: 'f10_otur', guven: { sarp: +1 } },
+        { t: '“Kim yazdıysa bulacağım. Söz.”', to: 'f11', set: 'f10_soz', guven: { sarp: +1 } },
+        { t: '“Yetmiş alacaksın. O zaman kimse gülmez.”', to: 'f11', set: 'f10_yetmis', if: 'e4_iddia', guven: { sarp: +1 } },
+        { t: 'Ceketini omzuna koy, bir şey deme, içeri dön.', to: 'f11', set: 'f10_don' }] },
 
-    f7: { set: 'sokak', mood: 'gece', on: ['sarp'], lines: [
-      [N, 'Fotoğrafı sonuna kadar büyütüyorsun: ayna, bir el, bir telefon, kılıfı. Bulanık ama belli: okul otobüsü sarısı, köşesinde siyah bir çizgi, kırık. Sarı, köşesi kırık bir kılıf. Kantinde masada dönüp duruyordu.', 'foto_incele'],
-      [N, 'Ekran görüntüsünü alıp kaydediyorsun. Elinde artık bir yansıma ve bir renk var. Sonra kapıya koşuyorsun.', 'foto_incele'],
-      [N, 'Kalabalığın arasından kapıya koşuyorsun. Biri omzunu itiyor, biri içkisini döküyor. Kapı, soğuk hava, merdivenler ve sokak.', 'sarp_pesinden'],
-      [N, 'Kabine çıkıp müziği kesiyorsun. Kalabalık sana dönüyor. Sesin hoparlörde kocaman: “Bu hesap bir korkak. Kimsenin yüzüne bakmadan yazıyor. Sarp’ın notu kimseyi ilgilendirmez.” Sessizlik. Biri alkışlıyor, biri daha. Sen kapıya koşuyorsun.', 'mikrofon'],
-      [N, 'Merdivenleri çıkarken arkandan biri adını söylüyor ama dönüp bakmıyorsun. Kapıdaki görevli damga diye elini uzatıp seni durdurmak istiyor. Elindeki damga ıslanmış, okunmuyor ve görevli vazgeçiyor.'],
-      [N, 'İçerinin sıcağından sonra dışarının soğuğu bir tokat gibi çarpıyor, nefesin buğulanıyor. Sokağın iki ucuna bakıyorsun. Sağda bir dönerci, solda karanlık.'],
-      [N, 'Kadıköy’ün bu arka sokağında asfalt ıslak, dükkânlar kapalı, yalnızca dönerci hâlâ açık. Kaldırımın kenarında, bir elektrik direğinin dibinde ceketsiz, siyah tişörtlü biri soğukta oturuyor.'],
-      [N, 'Kulübün kapısından hâlâ aynı döngü sızıyor, aynı dört vuruş. Birileri onu durdurmayı unutmuş ya da durdurmak istememiş. Kaldırımda o dört vuruş bir kalp atışı gibi duyuluyor.'],
-      [N, 'Sarp dizlerini yukarı çekmiş, kollarını dizlerine dayamış oturuyor, tıpkı Ilgaz’ın çimlerdeki oturuşu gibi. Ama elinde kutu yok, elleri boş. Telefonu yanında, ekranı aşağı.'],
-      [N, 'Yanına, soğuk ve ıslak kaldırıma oturuyorsun. Sarp kıpırdamıyor. Dönercinin radyosundan bambaşka bir kanaldan bir şarkı geliyor. Radyo Kuzey değil.'],
-      ['sarp', 'Dört yıl. Dört yıl bu kampüsün en sevilen sesi oldum. Bir cümle. Bir cümleyle bitti. Hepsi bir cümleymiş.'],
-      [N, 'Sesi radyo sesi değil. Kısık, çatlak, burnunu çekiyor. Yüzüne bakmıyorsun, o da bunu istemiyor gibi.'],
-      ['sarp', 'Bunu kim bilebilir biliyor musun? Ekin. Bir de öğrenci işlerinden iki kişi. Bir de babam. Bir de... sen. Sana kafede söyledim.'],
-      [N, 'Kafede söylenen kafede kalır demiştin. Sarp şimdi sana bakıyor. Gözlerinde bir soru var, ama sormamaya çalışıyor.', 'sarp_sir'],
-      [N, 'Ama bunu kim yazdı? Fotoğraf bu gece bu kulüpte çekildi ve herkes buradaydı. Sırrı bilenler ise birkaç kişi. Ekin burada değildi, sen buradaydın.'],
-      [N, 'Telefonundaki ekran görüntüsünde ayna ve köşesi kırık sarı bir kılıf duruyor. Bunu Sarp’a gösterebilir, bir isim söyleyebilirsin.', 'foto_incele'],
-      [N, 'Mikrofonda söylediklerini ve kalabalığın alkışını Sarp kapıdan çıkarken duymuş. Başını hafifçe sana çeviriyor: “Korkak. İyi kelime.”', 'mikrofon'],
-      [N, 'Dönerci iki çay getirip tek kelime etmeden kaldırıma, aranıza bırakıyor. Sarp bardağa bakıyor: “Bu şehir bazen böyle yapıyor. Tam her şey bittiğinde bir çay.”'],
-      ['sarp', 'Babam yarın arayacak. Biri ona da yollamıştır bunu. Herkes herkese yollar. Babam “Ben demiştim” demeyecek. Daha kötüsünü yapacak. Hiçbir şey demeyecek.'],
-      ['sarp', 'Biliyor musun, ilk program gecemde kimse dinlemiyordu. Sıfır dinleyici. Bir saat konuştum. Sonra telefon çaldı. Bir istek. Gece Yarısı Treni. Neden diye sordum. “Çünkü sen kimse dinlemezken konuşuyorsun” dedi. Ekin’di.'],
-      [N, 'Elini kaldırıp yüzünü hızlıca siliyor, sonra dizine geri koyuyor. Tırnakları kemirilmiş, biri kanamış.'],
-      [N, 'Kulüpten çıkan bir grup geçiyor, biri Sarp’ı tanıyıp bağırıyor: “Abi, elli beş!” Arkadaşları susturuyor. Ama söylendi bir kere. Ne yapacaksın?']],
-      ipucu: 'Sarp’ın en kötü gecesi. Ona yanında olduğunu göstermek, ona bir şey hatırlatmak ya da onu yalnız bırakmak. Bu gecenin onda nasıl bir iz bırakacağını belirler.',
+    f11: { set: 'sokak', mood: 'gece', on: ['baris'], sure: 10, soru: 'Durakta Barış. Ne yapacaksın?', lines: [
+      [N, 'Sarp başını omzuna bırakıyor. “Bir dakika” diyor. “Sadece bir dakika.” Dakika uzuyor.', 'f10_otur'],
+      [N, 'Sarp gülüyor, kısa. “Söz verme” diyor. “Bulursan söylersin.”', 'f10_soz'],
+      [N, 'Sarp sana bakıyor. “Yetmiş” diyor. “İddiamız duruyor.” İlk kez bu gece gülümsüyor.', 'f10_yetmis'],
+      [N, 'İçeri dönerken arkanda Sarp’ın ceketini omzuna çektiğini duyuyorsun.', 'f10_don'],
+      [N, 'Yurda yürürken duraktan geçiyorsun. Bankta, beresi elinde, biri oturuyor. Barış. Ağlıyor; sessiz, omuzları titreyerek.'],
+      [N, 'Telefonu elinde, ekranı açık. Ekranda siyah, kare bir profil fotoğrafı. Seni görünce telefonu ters çeviriyor. Gözleri kırmızı.']],
+      ipucu: 'Barış iki gündür kayıp ve şimdi burada. Bu anı bir daha bulamayabilirsin.',
       choices: [
-        { t: 'Ceketini çıkar, omuzlarına koy: “Finale altı hafta var. Elli beş bir sayı. Sen bir sayı değilsin.”', to: 'f8', set: 'sarp_teselli', guven: { sarp: +1 }, adim: 'o6_yan.sarp' },
-        { t: '“Kitabının son sayfasında Ekin’in bir notu var. ‘Geçeceksin. Ben söylüyorum.’ Hatırla.”', to: 'f8', set: 'sarp_not', guven: { sarp: +1, ekin: +1 }, adim: 'o6_yan.sarp' },
-        { t: '“Bu gece yalnız kalmak istersin belki. Yarın ararım.” Kalk.', to: 'f8', set: 'sarp_yalniz', guven: { sarp: -1 } }] },
+        { t: 'Yanına otur: “Ben buradayım. Anlatmak zorunda değilsin.”', to: 'f12', set: 'f11_otur', guven: { baris: +1 } },
+        { t: '“O siyah kare ne, Barış?”', to: 'f12', set: 'f11_sor', guven: { baris: -1 } },
+        { t: 'Durma. Yürü. Onun gecesi, senin değil.', to: 'f12', set: 'f11_yuru', varsayilan: true }] },
 
-    f8: { set: 'sokak', mood: 'gece', on: ['baris'], sure: 10, lines: [
-      [N, 'Ceketini çıkarıp omuzlarına koyuyorsun. Sarp yakasını iki eliyle tutup “Bir sayı değilim” diye tekrarlıyor, ezberler gibi. Sonra başını bir, iki saniye omzuna dayayıp kaldırıyor: “Altı hafta. Tamam.”', 'sarp_teselli'],
-      [N, 'Sarp sana dönüyor. “Biliyorum. O sayfayı hiç açmıyorum. Açarsam geçmek zorundayım” diyor ve ağlarken gülünür gibi gülüyor. “Yarın açacağım. Belki.” Belki’nin altını iki kez çizer gibi söylüyor.', 'sarp_not'],
-      [N, 'Kalkıyorsun. Sarp “Haklısın” diye başını sallıyor. Köşede dönüp bakıyorsun: hâlâ kaldırımda, dönercinin ışığında, yalnız. Birini arıyor. Ulaşamıyor.', 'sarp_yalniz'],
-      [N, 'Gece yarısını yirmi geçe Kadıköy’ün otobüs durağındaki kalabalık dağılmış. Durağın camlı bölmesinde tek bir kişi oturuyor. Sarı kapüşonlu, başı öne eğik.'],
-      [N, 'Barış, elinde köşesi kırık sarı kılıflı telefonu, yüzünde ekranın ışığı. Sessizce, omuzları sarsılarak ağlıyor. Ekrana bir şey yazıyor, siliyor, yeniden yazıyor.'],
-      [N, 'Seni fark etmiyor. Durağın camında kendi yansıması var ve yansımada da bir telefon, sarı bir kılıf, kırık bir köşe. Kulübün aynasındaki yansımanın aynısı.'],
-      [N, 'Aynanın içindeki o küçük, bulanık, sarı yansıma telefonunda duruyor. Şimdi gerçeği önünde, bir otobüs durağında ağlıyor.', 'foto_incele'],
-      [N, 'Kantinde bu çocuktan telefonunu istemiştin ve “Benim annem var içinde” demişti. Şimdi o telefona bakıp ağlıyor.', 'telefon_iste'],
-      [N, 'Ona pilav soğuyor, kimse kızgın değil diye yazmıştın. İkinci tik maviye dönmüş ve bir otobüs camı fotoğrafı gelmişti. Bu durak, bu cam.', 'baris_mesaj'],
-      [N, 'Durağın reklam panosunda bir burs başvurusu ilanı asılı, “Geleceğine yatırım yap”, gülümseyen bir öğrenci ve bir mezuniyet kepi. Barış’ın başı tam o kepin altında duruyor, panonun ışığı titriyor.'],
-      [N, 'Barış telefonu kulağına götürüyor. Sesli mesaj dinliyor, gözleri kapalı. Uzak bir kadın sesi sızıyor: “Oğlum, yemek yedin mi?” Sonra bir kahkaha. Barış mesajı bir daha dinliyor.'],
-      [N, 'Yaklaşan bir otobüsün farları durağı aydınlatıyor. Barış başını kaldırıp numarasına bakıyor. Onunki değil, başını yeniden indiriyor.'],
-      [N, 'Ekrana ne yazdığını göremiyorsun, ama bir an bir uygulamanın simgesi seçiliyor: siyah bir kare, profil fotoğrafı siyah olan bir hesap.'],
-      [N, 'Telefonunu yarı yarıya kaldırıyorsun. Bir fotoğraf, bir kanıt. Ya da yalnızca birinin en kötü anının fotoğrafı, tam da bu hesabın yaptığı şey. Ne yapacaksın?']],
-      ipucu: 'Bir arkadaş bir durakta ağlıyor. Bir kanıt önünde duruyor. Yaklaşmak, kayda almak ya da gitmesine izin vermek. Barış’la sonraki konuşmanızın hangi tonda geçeceğini belirler.',
-      choices: [
-        { t: 'Durağa gir, yanına otur: “Benim otobüsüm de gelmedi.”', to: 'f9', set: 'baris_durak', guven: { baris: +1 }, adim: 'o6_gece.baris' },
-        { t: 'Bir fotoğraf çek. Ağlayan Barış, sarı kılıf, ekrandaki siyah kare.', to: 'f9', set: 'baris_foto', guven: { baris: -1 } },
-        { t: 'Hiçbir şey yapma. Bir sonraki otobüs onunki olsun. Bin, git.', to: 'f9', set: 'baris_git', varsayilan: true }] },
-
-    f9: { tel: { ad: 'Bilinmeyen numara', tur: 'dm' }, set: 'oda', mood: 'gece', on: [], son: true, lines: [
-      [N, 'Durağa girip yanına oturuyorsun. Barış irkiliyor, telefonu ters çevirip kucağına bastırıyor. “Benimki de gelmedi. Hiç gelmeyecek galiba.” Otobüsü geliyor, binmiyor. Bir sonrakini konuşmadan beraber bekliyorsunuz.', 'baris_durak'],
-      [N, 'Barış otobüse binerken sana dönüyor. “Sen iyisin. Sen çok iyisin. Bu yüzden...” Duruyor, kapı kapanıyor, elini cama koyuyor ve otobüs gidiyor.', 'baris_durak'],
-      [N, 'Fotoğrafı çekiyorsun. Flaş kapalı, ses açık. Barış seni ve telefonu görüyor, yüzünde bir şey kırılıyor. Kalkıp karanlığa yürüyor. Fotoğraf telefonunda. Kanıt mı, başka bir şey mi.', 'baris_foto'],
-      [N, 'Bir otobüs geliyor ve Barış seni görmeden biniyor. Camda bir an sarı bir kapüşon, sonra karanlık. Durak boş kalıyor, bankın üstünde bir kola kutusu.', 'baris_git'],
-      [N, 'Yurda dönen son otobüs neredeyse boş. Köprüde şehir aşağıda ışık ışık. Cebinde iki zarf.'],
-      [N, 'Saat 02:50’de yurttasın. Yangın merdiveninin bozuk kapısı bu sefer de alarm çalmıyor, karanlık koridorda sensörlü lambalar adımlarınla yanıp sönüyor.'],
-      [N, '214’te ışığı yakmadan yatağına oturuyorsun. Cebinde “214” ve “Babama”, iki zarf. Kenarları hâlâ biraz unlu.'],
-      [N, 'Ceketin üstünde değil, Sarp’ın omuzlarında kaldı. Bir kaldırımda, bir dönercinin ışığında. Sabah geri getirir mi bilmiyorsun, biraz da getirmesin istiyorsun.', 'sarp_teselli'],
-      [N, 'Haydar Bey’i pansiyonun kapısına kadar yürütmüştün. Benim de bir mektubum vardı demişti, kafasında, her gün biraz değişen.', 'haydar_yurudu'],
-      [N, 'Defterin fotoğrafları, Kırk Bir Hafta klasörü telefonunda duruyor. Belki Barış’ın fotoğrafı da, aynı galeride.', 'defter_foto'],
-      [N, 'Pervazdaki Profesör’ün toprağı kuru. Bir bardak su, fazla değil, ve su toprağın içinde kayboluyor.'],
-      [N, 'Üçe doğru Ilgaz: “Eve geldim. Barış’ın yatağı boş. Yastığında not var: Özür dilerim kanka. Her şey için. Ama asıl şey için değil, o daha büyük. Ne demek bu?” Cevap vermiyorsun. Bilmiyorsun. Ya da biliyorsun.'],
-      [N, 'Saat 03:17 ve ekran yanmıyor. Fısıltı Kutusu bu gece canlı yazdı, 03:17’ye ihtiyacı kalmadı. Ya da biri bu gece o alarmı kapattı.'],
-      [N, 'Pencerenin dışında bahçe karanlık ve banktaki kedi bu gece orada, kıvrılmış uyuyor, ya da uyuyor gibi yapıyor. Birinci madde.'],
-      [N, 'Saat 03:40’ta telefonun bir kez, kısa titriyor. Bilinmeyen bir numaradan bir mesaj.'],
-      [N, '“Profesör’ü suluyor musun?”'],
-      [N, 'Telefonu iki elinle tutuyorsun. Ekin. Bir hafta, iki hafta, kapalı bir numara, bir zarf, bir defter ve şimdi ekranında kendi kelimeleriyle bir soru.'],
-      [N, 'Nefesini tutarak ekrana bakıyorsun. Numaranın profil fotoğrafı yok, son görülmesi gizli. Bir mesaj daha düşüyor.'],
-      [N, 'Su gece yarısı yazmış: “Bilezik teyzemindi. Sağ ol. Kimseye söyleme bunu da.”', 'g6_bilezik'],
-      [N, 'Su gece yarısı yazmış: “Bileziğimi kaybettim. Teyzemin.” Başka bir şey yazmamış.', 'g6_bilezik_yok'],
-      [N, '“Usta zarfı verdi dedi. Babamın elinde değil, senin elinde olduğunu da söyledi. Teşekkür ederim. Kimseye söyleme. Yarın sabah altıda. Kadıköy iskelesi. İlk vapur. Yalnız gel. E.”'],
-      [N, 'Ekran kararıyor ve bir daha yanmıyor. Numara çevrimiçi değil, yazmıyor, gitmiş.'],
-      [N, 'Saat 03:42. Altıya iki saat on sekiz dakika: yangın merdiveni, taksi, köprü, Kadıköy, ilk vapur. Ve belki, Ekin’in kendisi.']],
-      gelecek: 'Sabah altıda Kadıköy iskelesinde, ilk vapurda, Ekin. Yalnız gelecek misin? Ve Ekin sana neyi anlatmaya hazır?' }
+    f12: { set: 'oda', mood: 'gece', son: true, lines: [
+      [N, 'Barış bir şey söylemiyor, sadece başını omzuna dayıyor. Bir otobüs geçiyor, sonra bir tane daha. “Ben çok kötü bir şey yaptım kanka” diyor sonunda. “Daha kötüsünü yapmadan durdurmam lazım.”', 'f11_otur'],
+      [N, 'Barış telefonu cebine sokup kalkıyor. “Hiçbir şey” diyor. “Bir oyun.” Ve son otobüse biniyor.', 'f11_sor'],
+      [N, 'Yürüyorsun. Arkanda bir otobüs duruyor, kapıları açılıp kapanıyor. Dönüp baktığında bank boş.', 'f11_yuru'],
+      [N, '214’e döndüğünde saat üç. Uyuyamıyorsun. Montunun iç cebinde bir zarf olabilir, olmayabilir; aklın orada.'],
+      [N, 'Saat 03:40’ta telefonun titriyor. Bilmediğin bir numara.'],
+      [N, '“Yarın sabah altıda. Kadıköy iskelesi. İlk vapur. Yalnız gel. E.”']],
+      gelecek: 'Kadıköy iskelesi, sabah altı. İlk vapur. Ekin bekliyor.' }
   }
 };
