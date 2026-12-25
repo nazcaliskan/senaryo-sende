@@ -1,206 +1,216 @@
 import { N } from '../_ortak.js';
 
 // Bu Dükkân Batmaz Abi · Sezonluk dizi · Bölüm 8: "Elektrik Kesildi"
-// Kanon: docs/DUKKAN_KANON.md
-// Mekânlar: sokak (Feriköy, kapı kapı), kafe (dükkân), sokak (gece festivali, karanlık), kafe (sabah).
-// KARAKTERLER: sevgul, tuncay, emre, melis, kerem, ozan, cansu, riza.
-// Okunan önceki bayraklar: ozan_af / ozan_polis / ozan_koz, cansu_dinle / cansu_red / cansu_karsi, kavanoz_ortak / kavanoz_borc / kavanoz_red,
-//   plan_hisse / plan_kredi / plan_cansu, koridor_melis / koridor_kerem, festival_*, kerem_gec, delil_fare, delil_anahtar.
-// Okunan (7. bölümden): panodaki yabancı (bayrak yok, sahne) Ozan’ın sözünde geri döner.
-// Akış: sokak (kapı kapı) → apartman (Şükrü Hoca) → sokak/gece (Ozan) → kafe (hazırlık) → sokak (avlu, kilit, jeneratör denemesi)
-//   → sokak/gece (festival, karanlık) → ev/gece (annenin kasası) → kafe/safak (vana) → kafe (Cansu).
-// Bu bölümün bayrakları:
-//   kapi_rezidans / kapi_emekli / kapi_esnaf       ilk kimin kapısını çaldın
-//   ozan_dinle / ozan_kov                          Ozan'ın uyarısı
-//   karanlik_jenerator / karanlik_mum / karanlik_kerem   elektrik kesilince
-//   vana_foto / vana_cagir                         sabah kapalı gaz vanası (ikisi de delil vana)
-//   cansu_guven / cansu_guvenme                    Cansu'nun itirafı
+// 2026-12 yeniden yazım; bu bölüme ilk kez görev ve mini oyunlar eklendi (g8sira, g8ara). Kanon: docs/DUKKAN_KANON.md
+// Mekânlar: sokak, apartman (Şükrü Hoca'nın merdiveni), kafe, ev (annenin evi).
+// KARAKTERLER: sevgul, melis, ozan, tuncay, kerem, emre, riza, anne, cansu.
+// Okunan önceki bayraklar: k7_kavanoz_ortak / borc / red, k7_cansu_dinle / k7_cansu_red, k2_emre_al, k6_plan_cansu, ozan_af,
+//   ozan_polis, k5_denetim_anlat.
+// Büyük kararlar: k8_plaza_dusun / k8_plaza_red (h1c), k8_cansu_guven / k8_cansu_guvenme (h4).
+// Sonraki bölümlerin okuduğu küçük bayraklar: ozan_dinle.
 
 export const cast = {};
 
 export const bolum8 = {
-  start: 'h0',
+  start: 'g8soguk',
+  gorevler: [
+    { id: 'd8_isik', ad: 'Gece festivali', alt: 'Yirmi dokuz günde on buçuk milyon. Bu gece festivalde ışıklar yanık kalmalı.',
+      adimlar: [{ id: 'kapi', ad: 'Kapı kapı hisse topla' }, { id: 'jenerator', ad: 'Tuncay’ın jeneratörünü çalıştır' }, { id: 'vana', ad: 'Gaz vanasındaki izi bul' }], gerek: 2,
+      odul: { guven: { kasa: +1 }, not: 'Kasan nefes aldı · sezon ipucu: vananın mührünü kesen, arka avluya anahtarla giriyor.' } }],
+  onceki: [
+    ['Rıza Dayı ameliyattan çıktı. İlk sorduğu şey dükkândı.'],
+    ['Tuncay’ın kavanozunu ortaklık olarak aldın. Tabelaya onun adı da yazılacak.', 'k7_kavanoz_ortak'],
+    ['Tuncay’ın kavanozunu borç olarak aldın.', 'k7_kavanoz_borc'],
+    ['Tuncay’ın kavanozunu geri verdin. Kapağı açık duruyor.', 'k7_kavanoz_red'],
+    ['TostLab’in sözleşmesi tezgâhının altında duruyor.', 'k7_cansu_dinle'],
+    ['Cansu’ya kapıyı kapattın. “Müdürüm kişisel alır” dedi.', 'k7_cansu_red'],
+    ['Satış bildirimi geldi: on milyon beş yüz bin. Yirmi dokuz gün.']],
   nodes: {
-    h0: { set: 'sokak', bolum: 'Bölüm 8 · Elektrik Kesildi', on: ['sevgul', 'emre'], lines: [
-      [N, 'Yirmi dokuz gün. On milyon beş yüz bin. Sayaç iki milyon dört yüz bin. Melis’in tablosunda yeni bir satır: “Günlük hedef: iki yüz yetmiş dokuz bin.” Kırmızı.'],
-      [N, 'Sevgül Teyze bir liste yapmış. Feriköy’ün bütün kapıları. Sokak sokak, apartman apartman. Kırk yıllık mahalle radyosu, şimdi bir bağış haritası. Her kapının yanında bir not: “Zengin.” “Cimri.” “Rıza’ya borcu var, seksen yedi.”'],
-      ['sevgul', 'Kapı kapı gideceğiz. Ben, sen, Emre. Herkes bir hisse alacak. Almayanın kapısına bir daha gitmeyeceğim, kırk yıl. Bunu da söyleyeceğim kapıda.'],
-      [N, 'Üç yol var. Sokağın sonundaki yeni rezidanslar. Genç çalışanlar, yüksek maaşlar, Emre’nin videolarını izleyenler. Bir hisse onlara bir akşam yemeği. Ya da emekliler. Kırk yıldır Rıza’nın tostunu yiyenler. Bir hisse onlara bir ayın kirası. Ya da esnaf. Berber, eczacı, fırıncı, manav. Bir hisse onlara bir yatırım.'],
-      [N, 'Emre’nin yayını açık. Yirmi bin kişi kapı kapı bağış toplama yayınını izleyecek. Sevgül Teyze rujunu sürüyor.', '!emre_yok']],
-      ipucu: 'Bir mahalleden para toplamak, bir mahalleyi tanımaktır. İlk çaldığın kapı, bu hikâyenin kimin hikâyesi olduğunu söyleyecek.',
-      choices: [
-        { t: 'Rezidanslar. Hızlı para, büyük hisseler.', to: 'h0b', set: 'kapi_rezidans', guven: { kasa: +1 } },
-        { t: 'Emekliler. Kırk yıllık müşteriler. Önce onların izni.', to: 'h0b', set: 'kapi_emekli', guven: { mahalle: +1, riza: +1 } },
-        { t: 'Esnaf. Berber, eczacı, fırıncı. Bir dükkân bir dükkâna yardım eder.', to: 'h0b', set: 'kapi_esnaf', guven: { mahalle: +1 } }] },
+    g8soguk: { set: 'sokak', mood: 'gece', soguk: true, lines: [
+      [N, 'Bir sokak boyunca iki kaldırımın arasına gerilmiş ampuller yanıyor ve yüzlerce kişi masalarda tost yiyor.'],
+      [N, 'Bir kadın megafonla rakamları okuyor; bir tahtada tebeşirle yazılmış bir sayı her saat büyüyor.'],
+      [N, 'Sonra bütün ampuller aynı anda sönüyor. Karanlıkta yalnızca birinin kahkahası duyuluyor, sonra o da kesiliyor.']],
+      next: 'h0' },
 
-    h0b: { set: 'sokak', on: ['sevgul', 'emre'], lines: [
-      [N, 'Rezidans. Lobide kapıcı değil, “concierge.” Asansörde müzik. Yirminci kat. Kapıyı genç bir kadın açıyor, yoga kıyafetiyle. Emre’nin videosunu görmüş. “Avokado ne lan!” diye bağırıyor, kahkahayla. Beş hisse alıyor. Telefonundan. Beş saniyede.', 'kapi_rezidans'],
-      [N, 'Bütün öğleden sonra rezidanslar. Hızlı. Kolay. Kapılar açılıyor, telefonlar çıkıyor, hisseler alınıyor. Ama kimse içeri buyur etmiyor. Kimse çay ikram etmiyor. Sevgül Teyze lobide oturup bekliyor. “Burası Feriköy değil” diyor. “Burası bir otel.”', 'kapi_rezidans'],
-      [N, 'İlk kapı Hüsnü Amca. Rıza Dayı’nın ilk müşterisi, seksen dört. Seksen dokuz yaşında. Kapıyı açıyor, terlikleriyle. Sizi içeri alıyor. Çay. Lokum. Bir saat Rıza Dayı’nın gençliğini anlatıyor. Sonra çekmeceden bir zarf çıkarıyor. Emekli ikramiyesinin kalanı. Bin lira. Bir hisse.', 'kapi_emekli'],
-      [N, 'Bütün gün emekliler. Her kapıda bir çay, bir hikâye, bir zarf. Bin lira. Beş yüz lira. Biri “bir hisse alamam ama yarım alırım” diyor. Biri bir çeyrek altın veriyor, düğününden kalma. Akşama kadar yirmi kapı. Yirmi bin lira. Yavaş. Ama her kapıda Rıza Dayı’nın kırk yılı.', 'kapi_emekli'],
-      [N, 'Berber Fikret. Rıza Dayı’nın kırk yıllık berberi. Seni koltuğa oturtuyor, saçını kesiyor, konuşa konuşa. Sonra “Hisse mi?” diyor. “On hisse. Ama bir şartla. Dükkânın duvarına benim tıraş fotoğrafımı asacaksın. Rıza’nınkini kestiğim gün.”', 'kapi_esnaf'],
-      [N, 'Eczacı beş hisse alıyor. Fırıncı Hasan bir yıllık ekmek veriyor, hisse yerine. Manav bir kasa domates ve iki hisse. Kuyumcu Kirkor bir şey söylemiyor, sadece bir zarf uzatıyor. İçinde yirmi hisse. “Rıza seksen yedide bana borç vermişti” diyor. “Hiç geri istemedi.”', 'kapi_esnaf'],
-      [N, 'Akşam. Sayaç: üç milyon iki yüz bin. Melis’in tablosunda günlük hedefin yarısı. Hâlâ kırmızı.'],
-      [N, 'Dükkânın önüne döndüğünde biri bekliyor. Kaldırımın kenarında, kapüşonlu, başı önde. Spor ayakkabıları beyaz, turuncu şeritli. Ama biraz kirlenmiş.']],
+    h0: { set: 'sokak', bolum: 'Bölüm 8 · Elektrik Kesildi', on: ['sevgul', 'melis'], lines: [
+      [N, 'Yirmi dokuz gün, on milyon beş yüz bin lira. Melis’in sayacı iki milyon dört yüzde duruyor; kapıya bir kara tahta asmış, her akşam güncelliyor.'],
+      [N, 'Sevgül Teyze bir liste yapmış: Feriköy’ün bütün kapıları sokak sokak, apartman apartman. Yanına kimin ne kadar verebileceğini de yazmış, kurşun kalemle.'],
+      ['sevgul', 'Bugün bir yerden başlayacağız. Her yere birden gidemeyiz, ayaklarım yetmez.'],
+      ['melis', 'Rezidanslar büyük hisse alır, hızlı da. Emekliler az verir ama hepsi verir. Esnaf da birbirini çeker.']],
+      ipucu: 'Kimin kapısını önce çaldığın, kimin dükkânı olacağını da belirler.',
+      choices: [
+        { t: 'Rezidanslar. Hızlı para, büyük hisseler.', to: 'h0b', set: 'kapi_rezidans', guven: { kasa: +1 }, adim: 'd8_isik.kapi' },
+        { t: 'Emekliler. Kırk yıllık müşteriler. Önce onların izni.', to: 'h0b', set: 'kapi_emekli', guven: { mahalle: +1, riza: +1 }, adim: 'd8_isik.kapi' },
+        { t: 'Esnaf. Berber, eczacı, fırıncı. Bir dükkân bir dükkâna yardım eder.', to: 'h0b', set: 'kapi_esnaf', guven: { mahalle: +1 }, adim: 'd8_isik.kapi' }] },
+
+    h0b: { set: 'apartman', on: ['sevgul'], lines: [
+      [N, 'Rezidansın lobisinde güvenlik görevlisi sizi içeri almıyor. Sevgül Teyze görevliye annesinin adını soruyor; annesi Feriköylü çıkıyor ve kapı açılıyor.', 'kapi_rezidans'],
+      [N, 'Emekliler kapıyı açınca önce Rıza Dayı’nın sağlığını soruyor, sonra çekmeceden zarf çıkarıyor. Kimi iki yüz lira veriyor, kimi bin.', 'kapi_emekli'],
+      [N, 'Berber Kâmil tıraş makinesini bırakıp kasasını açıyor. “Bin” diyor. “Ama ben Rıza’ya kırk yıl bedava tıraş ettim, onu da hisseye say.”', 'kapi_esnaf'],
+      [N, 'Akşama doğru son bir apartman kalıyor: asansörsüz, beş katlı. Sevgül Teyze her sahanlıkta bir dakika durup soluklanıyor.'],
+      [N, 'Dördüncü katta kapıda bir isim var: “Şükrü Kaya, emekli öğretmen.” Rıza Dayı’nın veresiye defterinde dört aydır bu ad yazıyor.'],
+      [N, 'Kapıyı açan adam seksenlerinde, hırkası düğmeli. Elinde bir zarf var ve zarfı uzatırken eli titriyor.'],
+      ['sevgul', 'Şükrü Hoca, sen dört aydır tost borçlusun. Rıza bilmiyor sanma, biliyor. Zarfı kendine sakla.']],
       next: 'h0c' },
 
-    h0c: { set: 'apartman', on: ['sevgul', 'emre'], tepki: [{ satir: 4, secenekler: [{ t: 'Teyze, yavaş!', y: 1, ifade: 'kahkaha', cevap: 'Yavaş olursa açmaz!' }, { t: '(zile bas)', y: 0 }, { t: 'Gidelim artık.', y: -1, cevap: 'Daha beşinci kat var!' }] }], lines: [
-      [N, 'Akşama doğru son bir apartman. Asansör yok. Beş kat. Sevgül Teyze her sahanlıkta bir mola veriyor, bir lokum yiyor.'],
-      [N, 'Dördüncü kat. Kapıda bir isim: “Şükrü Kaya. Emekli öğretmen.” Kapının altına bir paspas, üstünde “Hoş geldiniz” değil, “Zile basmayın.”'],
-      [N, 'Sevgül Teyze zile basıyor. Uzun uzun. Bir kere daha.'],
-      [N, 'Kapı açılıyor. Pijamalı, gözlüklü, kaşları çatık bir adam. “Ne var?” diyor. “Festival gürültüsünden şikâyet edeceğim zaten. Belediyeye yazdım. İki kere.”'],
-      ['sevgul', 'Şükrü! Elli sekizde Rıza sana tost veresiye vermedi mi? Üç ay! Maaşın yatmamıştı! Unuttun mu?'],
-      [N, 'Şükrü Bey bir süre Sevgül Teyze’ye bakıyor. Kaşları yavaş yavaş iniyor. Gözlüğünü çıkarıyor.'],
-      [N, '“Üç ay değil” diyor. “Dört ay. Ödemedim de. Rıza unuttu sanıyordum.” İçeri giriyor. Bir zarfla dönüyor. “Dört aylık tost” diyor. “Faiziyle. Bir hisse.”'],
-      [N, 'Emre yayında. Yorumlar akıyor: “Şükrü Hoca bizim matematik öğretmenimdi!” “Hocam hâlâ kızgın mı?” Şükrü Bey ekrana bakıyor. “Hâlâ kızgınım” diyor. “Ödev yapmadınız.” Kapıyı kapatıyor.'],
-      [N, 'Kapı bir daha açılıyor. Şükrü Bey başını uzatıyor. “Festivalde müziği kısın ama” diyor. “Saat on bire kadar.” Kapı kapanıyor. Paspas yerinde.']],
-      next: 'h1' },
-    h1: { set: 'sokak', mood: 'gece', on: ['ozan'], lines: [
-      [N, 'Ozan. Kapüşonunu indiriyor. Saçları dağınık, jöle yok. Bir haftada beş yaş yaşlanmış. Dayısının evinden çıkarılmış ya da hâlâ orada ama dayısı onunla konuşmuyor.'],
-      [N, 'Ozan bir hafta önce Rıza Dayı’nın kapısına çiçek bırakmıştı. Kartında “özür dilerim” yazıyordu.', 'ozan_af'],
-      [N, 'Ozan hakkında bir dosya açıldı. Savcılıkta. Kerem’in tutanağı, fiş, video. Ozan sana kızgın olmalı.', 'ozan_polis'],
-      [N, 'Ozan dayısının evinden çıkarıldı. Bir haftadır bir arkadaşının kanepesinde yatıyormuş. TostLab’deki işinden de uzaklaştırılmış, “soruşturma bitene kadar.”', 'ozan_koz'],
-      ['ozan', 'Bir şey söyleyeceğim. Sonra gideceğim. Beni bir daha görmezsin.'],
-      ['ozan', 'Yarın akşam festival yapacakmışsınız. Gece festivali. Emre’nin yayınında duyurdunuz. TostLab biliyor. Benim yerime biri daha var artık. Saha geliştirme. Yarın akşam elektriği kesecekler. Ana şalter avluda. Avlunun anahtarı...'],
-      [N, 'Ozan cebinden bir anahtar çıkarıyor. Eski, demir. Arka avlu kapısının anahtarı. Dayısının yedek anahtarı.'],
-      ['ozan', 'Bu bende kalmıştı. Dayıma vermedim. Utandım. Ama onlarda da bir kopyası var. Ben yaptırmıştım, ilk ay. Yarın akşam o kopyayla girecekler.'],
-      ['ozan', 'Festivalde panonun fotoğrafını çeken bir çocuk gördün mü? Turuncu askılı. Benim yerime gelen o. İlk iş, ilk hafta. Ben de öyle başlamıştım.'],
-      [N, 'Ozan anahtarı uzatıyor. Elinde titriyor. Bir sabotajcı, bir sabotajı ihbar ediyor. Neden? Prim mi kaybetti, vicdanı mı kıpırdadı, intikam mı? Bilmiyorsun.']],
-      ipucu: 'Ozan bir anahtar ve bir uyarı getirdi. Ona inanıp inanmamak, yarın akşam festivalde karanlığa ne kadar hazır olacağını belirler.',
+    h0c: { set: 'apartman', on: ['sevgul'], lines: [
+      [N, 'Şükrü Hoca zarfı geri çekmiyor. “Borcumu ödemiyorum” diyor. “Hisse alıyorum. Bir öğretmen borcunu hisseyle öder.”'],
+      [N, 'Zarfın içinden iki bin lira ve küçük bir not çıkıyor: “Rıza’nın Yeri’ne. Kırk yıldır her sabah. Şükrü.”'],
+      [N, 'Veresiye defterini çantandan çıkarıyorsun. Şükrü Hoca’nın sayfası dört aylık, toplam üç bin iki yüz lira.']],
+      ipucu: 'Rıza Dayı kırk yıl bu defteri tuttu, ama kimseye göstermedi.',
       choices: [
-        { t: 'Anahtarı al. “Teşekkürler Ozan. Neden yapıyorsun bunu?”', to: 'h1b', set: 'ozan_dinle', guven: { mahalle: +1 } },
-        { t: '“Sana inanmıyorum Ozan. Git.” Anahtarı alma.', to: 'h1b', set: 'ozan_kov' }] },
+        { t: 'Veresiye sayfasını Şükrü Hoca’nın önünde yırt: “Borç yok, hisse var.”', to: 'h1', set: 'veresiye_sil', guven: { mahalle: +1, kasa: -1 } },
+        { t: 'Zarfı al ve deftere yaz: “Borç kapandı, fazlası hisse.”', to: 'h1', set: 'veresiye_yaz', guven: { kasa: +1 } }] },
+
+    h1: { set: 'sokak', mood: 'gece', on: ['ozan'], lines: [
+      [N, 'Dükkânın önüne döndüğünde biri bekliyor: kaldırımın kenarında, kapüşonlu, başı önde. Ozan.'],
+      [N, 'Kapüşonunu indiriyor. Saçında jöle yok, bir haftada beş yaş yaşlanmış gibi.'],
+      ['ozan', 'Bir şey söyleyeceğim, sonra gideceğim. Şirketten çıkarıldım. Ama gitmeden önce bir mesaj gördüm.', '!ozan_polis'],
+      ['ozan', 'Savcılık ifademi aldı. Şirket beni hemen çıkardı. Ama gitmeden önce bir mesaj gördüm.', 'ozan_polis'],
+      ['ozan', 'Yarın gece festivaldeymişsiniz. Elektriği kesecekler. Pano yan duvarda, birini gönderdiler, fotoğrafını çekti.'],
+      [N, 'Ozan cebinden bir anahtar çıkarıyor. Arka avlunun yedek anahtarı; Hikmet Bey’in dosyasından aldığı.'],
+      ['ozan', 'Bunu da geri vermem lazım. Ama dayıma veremem. Size veriyorum.']],
+      ipucu: 'Ozan bir kez yalan söyledi. Bu kez doğru söylüyor olabilir.',
+      choices: [
+        { t: 'Anahtarı al: “Teşekkürler Ozan. Neden yapıyorsun bunu?”', to: 'h1b', set: 'ozan_dinle', guven: { mahalle: +1 } },
+        { t: '“Sana inanmıyorum Ozan. Git.” Anahtarı alma.', to: 'h1b', set: 'ozan_kov', guven: { riza: +1 } }] },
 
     h1b: { set: 'sokak', mood: 'gece', on: ['ozan', 'tuncay'], lines: [
-      [N, 'Anahtarı alıyorsun. Soğuk, ağır. Ozan bir an duruyor. Sonra omuz silkiyor.', 'ozan_dinle'],
-      ['ozan', 'Neden mi? Rıza Amca’yı hastanede gördüm. Çiçek bırakırken. Camdan. Bıyığı, makineler, kablolar. Sonra dayımla gençlik fotoğrafına baktım. Dayım ağlıyordu. Ben bir fareyle bunu yaptım. Bir fareyle. Neyse.', 'ozan_dinle'],
-      [N, 'Ozan kapüşonunu çekiyor. Gidiyor. Sokağın köşesinde dönüp bakıyor. Bir an. Sonra kayboluyor.', 'ozan_dinle'],
-      [N, 'Ozan elini indiriyor. Anahtarı cebine geri koyuyor. Bir şey söylemiyor. Başını sallıyor, yavaşça. “Haklısın” diyor. “Ben de inanmazdım.” Gidiyor. Ama anahtarı kaldırımın kenarına bırakıyor, sen görmeden. Sabah bulacaksın. Belki.', 'ozan_kov'],
-      [N, 'Tuncay karşıdan geliyor. Ozan’ı görmüş. “Bu çocuk mu?” diyor. “Fare çocuğu mu?” Anlatıyorsun. Tuncay bıyığını sıvazlıyor.'],
-      ['tuncay', 'Elektrik mi keseceklermiş? Benim bir jeneratörüm var. Doksan dokuzda aldım, deprem için. Hiç kullanmadım. Yağlarım, getiririm. Kesilirse kesilsin.'],
-      [N, 'Kerem’e de yazıyorsun. Cevap çabuk: “Yarın akşam etkinlik izni benim adıma. Kesinti olursa ben de oradayım. Resmi olarak. Bir de sivil olarak.”', 'kerem_gec'],
-      [N, 'Kerem’e de yazıyorsun. Cevap çabuk: “Yarın akşam etkinlik izni benim adıma. Kesinti olursa belediye adına tutanak tutarım. Oradayım.”', '!kerem_gec']],
+      ['ozan', 'Çünkü Rıza Amca bana tost yapardı. Ben küçükken. Parasını dayım öderdi ama Rıza Amca hep bir dilim fazla kaşar koyardı.', 'ozan_dinle'],
+      [N, 'Ozan anahtarı avucuna bırakıp karanlıkta uzaklaşıyor. Anahtar soğuk, ucu biraz eğri.', 'ozan_dinle'],
+      [N, 'Ozan anahtarı cebine geri koyuyor. Bir an bekliyor, sonra başını sallayıp gidiyor. Ama söyledikleri kafanda kalıyor: pano, yan duvar.', 'ozan_kov'],
+      [N, 'Tuncay karşıdan geliyor; Ozan’ı görmüş. “Bu çocuk mu?” diyor. “Fare çocuğu mu?” Anlattıklarını anlatıyorsun.'],
+      ['tuncay', 'Elektrik mi keseceklermiş? Benim bir jeneratörüm var. Doksan dokuzda deprem için aldım, bir kere bile çalıştırmadım.'],
+      ['tuncay', 'Yarın deneriz. Çalışırsa çalışır. Çalışmazsa mum yakarız, Rıza abinin annesi gibi.']],
       next: 'h1c' },
 
-    h1c: { set: 'kafe', on: ['melis', 'emre'], lines: [
-      [N, 'Ertesi sabah. Gece Tostu Festivali’ne on iki saat. Dükkânda bir operasyon merkezi. Melis laptopuyla tezgâhta. Emre telefonuyla kasada. Annen kapıda, bir liste. Albay sokakta, bir tebeşirle.'],
-      ['melis', 'Elektrik. Geçen sefer elektrik kesildi. Bu sefer jeneratör kiraladım. Annenin parasıyla. Annen sordu, “ne kadar?” Söyledim. Annen bayıldı neredeyse. Sonra “kirala” dedi.'],
-      [N, 'Jeneratör öğlen geliyor. Bir kamyonla. Sarı, kocaman, gürültülü. Kamyoncu “nereye?” diyor. Herkes bir yer gösteriyor. Sevgül Teyze taburesinin arkasını. Albay köşeyi. Tuncay kendi kaldırımını. Kamyoncu jeneratörü yolun ortasına bırakıyor. Kerem geliyor. Bakıyor. Bir şey demiyor. Makbuz koçanını cebine geri koyuyor.'],
-      ['emre', 'Gece için bir şey daha düşündüm. Işıklar. Tuncay abinin dükkânından benim dükkâna, yani bizim dükkâna. Bir ip. Ampuller. Düğün gibi.'],
-      [N, 'Emre ampulleri kendisi asıyor. Bir merdiven, bir ip, yüz ampul. Merdivenin üstünde, telefonu ağzında, yayında. Sevgül Teyze aşağıdan bağırıyor: “Düşeceksin! Telefonu bırak!” Emre telefonu bırakıyor. Telefon düşüyor. Albay havada yakalıyor. Askerî refleks.'],
-      [N, 'Öğleden sonra Melis bir mola veriyor. Kaldırımın kenarında, bir çay. Yanına oturuyorsun. Melis bir şey söylüyor, sokağa bakarak.'],
-      ['melis', 'Pazartesi plazaya gitmedim. İzin aldım. Hasta dedim. Hasta değilim. İlk defa altı yılda yalan söyledim. Müdürüm “geçmiş olsun” dedi. Ben de “sağ ol” dedim. Bir de... çok iyi hissettim.'],
-      ['melis', 'Bir şey düşünüyorum. Söylemeyeceğim. Henüz. Bu festival bitsin. Sonra söyleyeceğim. Sana. Belki.'],
-      [N, 'Melis çayını bitiriyor. Laptopuna dönüyor. Ama bir an elini senin omzuna koyuyor, kalkarken. Bir saniye. Sonra gidiyor. Omzunda bir sıcaklık kalıyor. Emre merdivenden bakıyor. Bir şey görmüş. Bir şey demiyor. Ama ampulleri asmaya devam ederken gülümsüyor.']],
-      next: 'h1d' },
-
-    h1d: { set: 'sokak', on: ['tuncay', 'kerem'], tepki: [{ satir: 1, secenekler: [{ t: 'Çek abi, çek!', y: 1, ifade: 'kahkaha', cevap: 'Doksan dokuz malı bu!' }, { t: '(kulaklarını kapat)', y: 0 }, { t: 'Bu ses ne abi?', y: -1, cevap: 'Güç sesi bu, güç!' }] }], lines: [
-      [N, 'Öğleden sonra dört. Arka avlu. İki dükkânın arasındaki dar bir avlu. Çamaşır ipleri, bir bisiklet, bir de duvarda gri bir kutu. Ana şalter.'],
-      ['tuncay', 'Bakın, doksan dokuzdan beri bekliyor. Bir kere bile çalıştırmadım. Bugün deneyeceğim. Üç deyince.'],
-      [N, 'Tuncay ipi çekiyor. Bir kere. İki kere. Üçüncüde jeneratör kükrüyor. Avludaki bütün kuşlar havalanıyor. Bir kedi duvardan düşüyor, ayakları üstüne.'],
-      [N, 'Avlu kapısının kilidi eski. Tuncay yenisini getirmiş, hırdavatçıdan. Takmaya çalışıyor. Olmuyor. Kapı altmışlardan, kilit bu yıldan. “Usta lazım” diyor. “Usta pazartesi gelir.” Bugün cuma.', 'ozan_dinle'],
-      [N, 'Avlu kapısının kilidi eski. Ozan’ın sözü aklının bir köşesinde. Tuncay’a söylüyorsun, yarım ağızla. Tuncay omuz silkiyor. “Kilit değiştirmek bedava değil” diyor. “Ama jeneratör bedava. Benim.”', 'ozan_kov'],
-      [N, 'Kerem sivil kıyafetle avlunun kapısında. Elinde bir defter. Jeneratörün etiketine bakıyor, bir şey yazıyor. “Ruhsatı var mı?” diyor. Tuncay jeneratörü kapatıyor. Sessizlik.'],
-      ['kerem', 'Şaka. Ruhsat istemez. Ama yarın akşam arada bir buraya bakarım. Sivil. Bir göz avluda.'],
-      [N, 'Kerem kapının yanına bir tabure koyuyor. Sevgül Teyze’nin taburelerinden biri. Deniyor. Oturuyor. “Yarın burası benim karakolum” diyor. Kimse gülmüyor. Sonra herkes gülüyor. Tabure bir bacağından aksıyor.']],
-      next: 'h2' },
-
-    h2: { set: 'sokak', mood: 'gece', on: ['sevgul', 'tuncay', 'emre'], lines: [
-      [N, 'Ertesi akşam. Gece Tostu Festivali. Sokak lambaların altında. Tuncay’ın hoparlöründen eski şarkılar. Masalar. Mumlar, süs olarak. Kaldırımlar dolu. Emre’nin yayınında otuz bin kişi. Sayaç üç buçuk milyon.'],
-      [N, 'Melis bir tahta kurmuş, kara tahta, kaldırımın ortasına. Saat başı rakamı güncelliyor, tebeşirle. Her rakam değiştiğinde kalabalık alkışlıyor.'],
-      [N, 'Rıza Dayı videoyla bağlanıyor. Hastaneden. Emre’nin telefonu bir masanın üstünde, ekranda Rıza Dayı, yatakta, bıyığı gür, yüzü solgun. “Feriköy!” diyor. “Bu dükkânı ben açtım, siz yaşattınız!” Kalabalık alkıştan yıkılıyor.', '!emre_yok'],
-      [N, 'Rıza Dayı videoyla bağlanıyor. Hastaneden. Melis’in telefonu bir masanın üstünde, ekranda Rıza Dayı, yatakta. “Feriköy!” diyor. “Bu dükkânı ben açtım, siz yaşattınız!” Kalabalık alkıştan yıkılıyor.', 'emre_yok'],
-      [N, 'Saat dokuz. Sayaç dört milyonu geçmek üzere. Tuncay tostları ızgarada çeviriyor. Sevgül Teyze megafonla hisse satıyor. Bir dede kalkıp dans ediyor. Ve tam o anda...'],
-      [N, 'Işıklar sönüyor. Bütün sokak. Sokak lambaları, dükkânın ışıkları, Tuncay’ın tabelası, hoparlör. Müzik kesiliyor. Kalabalık bir an susuyor. Sonra bir uğultu. Bir çocuk ağlıyor. Biri telefonunun fenerini açıyor.'],
-      [N, 'Sadece senin sokağın değil. Tuncay’ın tarafı da. İki dükkân, aynı avludan beslenen. Ana şalter avluda. Ozan söylemişti.', 'ozan_dinle'],
-      [N, 'Sadece senin sokağın değil. Tuncay’ın tarafı da. İki dükkân, aynı avludan beslenen. Ozan söylemişti. Sen inanmamıştın.', 'ozan_kov'],
-      [N, 'Kalabalık dağılmaya başlıyor. Karanlıkta, telefon ışıklarında. Sayaç Melis’in laptopunda, pil yüzde kırk. Emre’nin yayını hâlâ açık ama ekran kapkara.'],
-      [N, 'Bir festival, bir karanlık, bir kalabalık dağılmak üzere. Bir dakikan var.']],
-      ipucu: 'Karanlıkta bir kalabalık. Işığı nasıl geri getirdiğin, ya da getirmeden nasıl tuttuğun, bu gecenin sayacını belirleyecek.',
+    h1c: { set: 'kafe', on: ['melis', 'emre'], soru: 'Selçuk Bey’e ne diyeceksin?', lines: [
+      [N, 'Ertesi sabah dükkân bir operasyon merkezine dönmüş. Melis kasada, Emre tezgâhta, Albay kapıda nöbette.'],
+      [N, 'Telefonun çalıyor. Ekranda bir isim: Selçuk Bey. Eski müdürün.'],
+      [N, 'Selçuk Bey videoyu görmüş, festivali görmüş. “Esnaf deneyimi olan bir iletişim direktörü” arıyorlarmış. Maaş eskisinin iki katı, yirmi ikinci kat.'],
+      [N, 'Melis tezgâhın öbür ucundan sana bakıyor. Kimin aradığını anlamış.'],
+      ['emre', 'Patron, sen gidersen dükkânı ben mi açacağım?', 'k2_emre_al'],
+      [N, 'Selçuk Bey cevap bekliyor. Arkada bir toplantı odasından “sinerji” kelimesi duyuluyor.']],
+      ipucu: 'Bu kapı bir kez açıldı. Kapatırsan bir daha açılmayabilir.',
       choices: [
-        { t: '“Tuncay abi! Jeneratör!”', to: 'h2b', set: 'karanlik_jenerator', guven: { mahalle: +1 } },
-        { t: 'Masalardaki mumları yak. Tava al. “Rıza Dayı’nın annesi elektriksiz tost yapardı!”', to: 'h2b', set: 'karanlik_mum', guven: { mahalle: +2, riza: +1 } },
-        { t: 'Avluya koş, Kerem’le. Şalteri kaldırmaya.', to: 'h2b', set: 'karanlik_kerem', guven: { kerem: +1 } }] },
+        { t: '“Düşüneceğim Selçuk Bey. Bir ay sonra arayın.”', to: 'h1d', set: 'k8_plaza_dusun', if: 'k2_emre_al', guven: { kasa: +1 },
+          buyuk: 'Plazaya dönüş kapısını aralık bıraktın. Emre bunu duydu.' },
+        { t: '“Teşekkürler ama hayır. Benim yerim burası.”', to: 'h1d', set: 'k8_plaza_red', guven: { riza: +1, mahalle: +1 },
+          buyuk: 'Plazaya kesin olarak hayır dedin.' }] },
+
+    h1d: { set: 'kafe', on: ['melis', 'emre'], lines: [
+      [N, 'Telefonu kapatınca Emre bir şey demiyor, latte’sini yapmaya devam ediyor. Fincanın içinde ilk kez düzgün bir kalp çıkıyor.', 'k8_plaza_dusun'],
+      ['melis', 'Bir ay sonra mı? Bir ay sonra bu dükkân ya senin olur ya kimsenin.', 'k8_plaza_dusun'],
+      [N, 'Melis başını eğip tablosuna dönüyor ama gülümsediğini görüyorsun. Emre semaverin yanında bir dans figürü yapıyor.', 'k8_plaza_red'],
+      ['melis', 'Elektrik meselesi. Geçen sefer makine yandı. Bu sefer Tuncay’ın jeneratörünü deneyelim, sonra da paniğe gerek yok.'],
+      [N, 'Öğleden sonra dördü buçuk geçe iki dükkânın arasındaki dar arka avludasınız. Çamaşır ipleri, kırık bir sandalye, bir de brandanın altında Tuncay’ın jeneratörü.']],
+      next: 'g8sira' },
+
+    g8sira: { set: 'sokak', on: ['tuncay'], lines: [
+      [N, 'Tuncay brandayı kaldırıyor. Jeneratör yeşil boyalı, üstünde 1999 tarihli bir etiket var ve kullanım kılavuzu Almanca.'],
+      ['tuncay', 'Kılavuzu okuyamıyorum. Ama satıcı bana göstermişti. Bir sırası vardı. Sırayı şaşırırsan bir daha çalışmaz, öyle demişti.']],
+      ipucu: 'Önce yakıt, sonra hava. İp en son çekilir; şalter de makine ısındıktan sonra.',
+      oyun: { tur: 'sira', soru: 'Tuncay’ın jeneratörünü çalıştır.', hata: 3, kartlar: [
+        'Yakıt musluğunu aç', 'Jikle kolunu kapat', 'İpi sert ve kısa çek', 'Jikleyi yavaşça aç', 'Şalteri kaldır'],
+        sonucMetni: { dogru: 'Jeneratör öksürüyor, titriyor ve sonunda homurdanarak çalışıyor. Tuncay iki elini havaya kaldırıyor: “Yirmi beş yıl!”', yanlis: 'Jeneratör bir kez öksürüp susuyor. Tuncay bujiyi söküp kendisi uğraşıyor; akşama ancak yetişecek.' } },
+      choices: [
+        { t: 'Jeneratörü çalıştırdın.', to: 'h2', sonuc: 'dogru', set: 'g8_jenerator_hazir', adim: 'd8_isik.jenerator', guven: { mahalle: +1 } },
+        { t: 'Jeneratör inat etti.', to: 'h2', set: 'g8_jenerator_inat' }] },
+
+    h2: { set: 'sokak', mood: 'gece', on: ['sevgul', 'tuncay', 'kerem', 'melis'], lines: [
+      [N, 'Akşam sekiz. Gece festivali başlıyor. İki kaldırım arasına gerilmiş ampuller yanıyor, Tuncay’ın hoparlöründen eski bir düğün şarkısı çalıyor.'],
+      [N, 'Melis kara tahtayı kaldırımın ortasına kurmuş, her saat başı rakamı tebeşirle güncelliyor: üç milyon, üç buçuk, dört.'],
+      [N, 'Panonun yanında Kerem nöbet tutuyor. Üniformasını giymiş, bu gece görevde olduğunu söylüyor, ama kimse görevlendirmemiş.', 'ozan_dinle'],
+      [N, 'Saat on biri yirmi geçe bütün ampuller birden sönüyor. Hoparlör susuyor; karanlıkta bir bardak kırılıyor.'],
+      ['sevgul', 'Kimse yerinden kalkmasın! Rıza’nın annesi elektriksiz tost yapardı, biz de yaparız!'],
+      [N, 'Panonun yanında bir gölge kıpırdıyor ve arka sokağa doğru koşuyor. Elinde bir şey parlıyor; bir pense olabilir.']],
+      ipucu: 'Karanlık uzarsa kalabalık dağılır. Kalabalık dağılırsa sayaç durur.',
+      choices: [
+        { t: '“Tuncay abi! Jeneratör!”', to: 'h2b', set: 'karanlik_jenerator', if: 'g8_jenerator_hazir', guven: { mahalle: +1 } },
+        { t: '“Tuncay abi! Jeneratörü bir daha dene!”', to: 'h2b', set: 'karanlik_inat', if: '!g8_jenerator_hazir', guven: { kasa: -1 } },
+        { t: 'Masalardaki mumları yak, tavayı al: “Bu gece eski usul tost.”', to: 'h2b', set: 'karanlik_mum', guven: { mahalle: +2, riza: +1 } },
+        { t: 'Kerem’le birlikte gölgenin peşinden arka sokağa koş.', to: 'h2b', set: 'karanlik_kovala', guven: { kerem: +1 } }] },
 
     h2b: { set: 'sokak', mood: 'gece', on: ['tuncay', 'kerem', 'sevgul'], lines: [
-      [N, 'Tuncay dükkânının arkasına koşuyor. Bir dakika. İki. Bir motor öksürüyor. Bir kere. İki kere. Sonra çalışıyor. Hoparlör cızırdıyor. Bir lamba yanıyor, sarı, titrek. Sonra bir tane daha. Tost makinesi ısınıyor.', 'karanlik_jenerator'],
-      [N, 'Tuncay hoparlörden bağırıyor: “Doksan dokuzdan beri bekliyordu! Hiç çalışmadı! Bu gece çalıştı! Feriköy’ün jeneratörü!” Kalabalık geri dönüyor. Alkış. Sayaç kıpırdıyor.', 'karanlik_jenerator'],
-      [N, 'Masalardaki mumları yakıyorsun. Biri, iki, on. Kalabalık anlıyor, telefonlarının fenerlerini kapatıp mumlara dönüyor. Sokak sarı bir ışıkla doluyor. Tava. Gaz ocağı. Tüplü, elektriksiz. Tava tost.', 'karanlik_mum'],
-      [N, 'Sevgül Teyze megafonla anlatıyor: “Rıza’nın annesi elli yedide elektriksiz tost yapardı! Havanı üstüne koyardı!” Bir dede havan getiriyor evinden. Bir kadın bir tava daha. Sokağın ortasında on tava, on ocak, mum ışığında. Emre’nin yayını, karanlıkta mumlar, tavalar. Yüz bin kişi izliyor.', 'karanlik_mum'],
-      [N, 'Kerem’le avluya koşuyorsunuz. Karanlık. Kerem’in feneri. Avlu kapısı açık. Kilit kırılmamış. Biri anahtarla girmiş. Şalter kutusu açık. Ana şalter aşağıda.', 'karanlik_kerem'],
-      [N, 'Kerem şalteri kaldırıyor. Bir klik. Işıklar yanıyor. Sokaktan bir alkış kopuyor, sanki bir konser başladı. Ama Kerem şalter kutusuna feneri tutuyor. Kutunun içinde, şalterin hemen yanında, bir kâğıt sıkıştırılmış. Turuncu bir yapışkan not. Üstünde yazıyor: “Saat 21.00.”', 'karanlik_kerem'],
-      ['kerem', 'Bir talimat. Biri birine saati yazmış. Bunu tutanağa geçiriyorum. Bu artık bir sabotaj değil. Bu bir suç.', 'karanlik_kerem'],
-      [N, 'Festival devam ediyor. Gece yarısına kadar. Sayaç dört milyon, dört buçuk, beş. Melis tahtaya yazıyor, tebeşir kırılıyor, yenisini alıyor. Beş milyon iki yüz bin.'],
-      [N, 'Gece yarısı. Kalabalık dağılıyor. Sen, Tuncay, Sevgül Teyze, Melis, Emre, Kerem. Kaldırımın kenarına oturuyorsunuz. Yorgun. Mutlu. Beş milyon iki yüz bin. Yarı yol.']],
+      [N, 'Tuncay avluya koşuyor. Bir dakika sonra jeneratörün homurtusu duyuluyor ve ampuller birer birer yanıyor. Kalabalık tezahürat yapıyor.', 'karanlik_jenerator'],
+      [N, 'Tuncay avluya koşuyor ama jeneratör bir kez öksürüp susuyor. Kalabalık ampullerin altında, karanlıkta bekliyor. Sonra biri masadaki mumu yakıyor, ardından bir başkası.', 'karanlik_inat'],
+      [N, 'Mumlar masadan masaya yanıyor. Rıza Dayı’nın annesinin ütüsü yeniden tavanın üstünde; sokak bir anda seksenlerin bir yaz gecesine dönüyor.', 'karanlik_mum'],
+      [N, 'Kerem’le arka sokağa koşuyorsunuz. Gölge motosiklete atlayıp gidiyor, ama yere bir pense düşürüyor. Kerem penseyi mendiliyle alıp poşete koyuyor.', 'karanlik_kovala'],
+      ['kerem', 'Bunu tutanağa yazarım. Panonun kablosu kesilmiş. Pense de burada.', 'karanlik_kovala'],
+      [N, 'Festival gece yarısına kadar sürüyor. Melis’in tahtasında sayı beş milyona yaklaşıyor.'],
+      [N, 'Gece yarısı bir taksi duruyor. Kapısı açılıyor; önce bir baston, sonra bir terlik, sonra hastane önlüğünün üstüne giyilmiş bir yelek görünüyor.'],
+      ['sevgul', 'Rıza! Sen deli misin? Doktor ne dedi?']],
       next: 'h2c' },
 
-    h2c: { set: 'sokak', mood: 'gece', on: ['tuncay', 'riza'], lines: [
-      [N, 'Gece yarısı. Festivalin sonu. Ampuller hâlâ yanıyor. Jeneratör homurdanıyor. Tuncay hoparlörünü açmış, eski bir şarkı. Herkes yorgun, kimse gitmiyor.'],
-      [N, 'Ve bir taksi duruyor. Kapısı açılıyor. Bir baston. Bir terlik. Bir hastane önlüğünün üstüne bir yelek. Rıza Dayı. Hastaneden kaçmış. Gece yarısı.'],
-      ['riza', 'Bana bakmayın öyle. Bir saat. Bir saatliğine geldim. Hemşire uyuyordu. Ben de uyuyormuş gibi yaptım. Sonra kalktım. Taksiciye “Feriköy” dedim. Taksici beni tanıdı. Para almadı.'],
-      [N, 'Herkes donup kalıyor. Sonra Sevgül Teyze taburesinden kalkıyor, Rıza Dayı’ya koşuyor. Yetmiş iki yaşında. Koşuyor. “Deli misin sen?” diye bağırıyor. Rıza Dayı gülüyor. “Deli değilim” diyor. “Tostçuyum.”'],
-      [N, 'Rıza Dayı taburesine oturuyor. Kendi taburesine. Ampullere bakıyor. Elli metrelik masaya. Kalabalığa. Tuncay’ın hoparlörüne. Gözleri doluyor.'],
-      ['riza', 'Kırk yıl bu dükkânı açtım. Bir kere bile bu kadar insan görmedim. Bir kere bile bu kadar ışık. Ben yoğun bakımda yatarken siz burada... siz burada benim dükkânımı...'],
-      [N, 'Rıza Dayı cümleyi bitiremiyor. Tuncay yanına geliyor. Bir tost uzatıyor. Kaşarlı. Kekikli. Rıza Dayı tosta bakıyor. Doktor “kaşar yok” dedi. Rıza Dayı tostu alıyor. Bir ısırık. Gözlerini kapatıyor.'],
-      ['riza', 'Kekik. Tuncay’ın kekiği. Kırk yıl kekiksiz yaptım. Meğer kekik lazımmış.'],
-      [N, 'Bir saat sonra bir ambulans geliyor. Hemşire içinde. Kızgın. Rıza Dayı’yı alıyorlar. Rıza Dayı itiraz etmiyor. Ambulansa binerken dönüyor, herkese el sallıyor. Bir kral gibi. Bir tostçu gibi. Ambulans gidiyor. Kalabalık alkışlıyor. Sevgül Teyze ağlıyor. Tuncay da.']],
+    h2c: { set: 'sokak', mood: 'gece', on: ['riza', 'sevgul', 'tuncay'], lines: [
+      ['riza', 'Doktor uyu dedi. Uyuyamadım. Yayında gördüm, ışıklar söndü. Kalktım geldim.'],
+      [N, 'Rıza Dayı taburesine yürüyor, oturuyor ve sokağa bakıyor. Ampuller, masalar, yüzlerce kişi. Kırk yılda bu sokağı hiç bu kadar kalabalık görmemiş.'],
+      ['riza', 'Bu kadar insan benim için mi? Benim bir tost dükkânım var sadece.'],
+      [N, 'Annen arkadaki taksiden iniyor; hem kızgın hem gözleri dolu. “Yarım saat” diyor. “Sonra hastaneye geri dönüyor.”'],
+      [N, 'Yarım saat bir saate, bir saat iki saate dönüyor. Rıza Dayı taburesinden kalkmıyor.']],
       next: 'h2d' },
 
-    h2d: { set: 'ev', mood: 'gece', on: ['anne'], lines: [
-      [N, 'Gece iki. Annenin evi. Annen kasayı sayıyor. Festivalin kasası. Mutfak masasında. Bozukluklar, onluklar, yüzlükler, bir de sayaçtaki rakam, laptopta. Annen hesap makinesiyle. Bankacı titizliği.'],
-      ['anne', 'Beş milyon iki yüz bin. Yarı yol. On beş günde. Kırk yıl bankada çalıştım, böyle bir kampanya görmedim. Mahalle bir bankadan daha çok güveniyor birbirine.'],
-      [N, 'Annen hesap makinesini bırakıyor. Gözlüğünü çıkarıyor. Gözlerini ovuşturuyor. Sana bakıyor.'],
-      ['anne', 'Biliyor musun, sen istifa ettiğinde çok kızdım. Gece uyuyamadım. Babana söylendim, mezarına. “Bu çocuk aklını kaçırdı” dedim. “Altı yıllık maaşı, tost için bıraktı.”'],
-      ['anne', 'Şimdi bakıyorum. Bir dükkân. Bir mahalle. Bir festival. Beş milyon. Senin plazadaki maaşınla otuz yılda biriktiremezdin bunu. Bir ayda bir mahalle biriktirdi. Senin için. Rıza abim için.'],
-      [N, 'Annen bir şey daha söyleyecek. Söylemiyor. Kalkıyor. Mutfağa gidiyor. Çay koyuyor. Gece ikide. İki bardak. Birini sana uzatıyor.'],
-      ['anne', 'Baban olsa ne derdi biliyor musun? “Esnaf kendi patronudur.” Baban da esnaftı. Bir kırtasiye. Sen küçükken. Batırdı. Ben bankaya girdim. Sen hatırlamazsın. Ben o yüzden kızdım galiba. Esnaflıktan korkuyorum.'],
-      [N, 'Bunu ilk defa duyuyorsun. Babanın kırtasiyesi. Batırdığı. Annen çayını karıştırıyor. Şekersiz içer ama karıştırır. “Ama sen batırmayacaksın” diyor. “Ben kasadayım. Kırk yıl bankada çalıştım. Bir kasayı batırtmam.”']],
+    h2d: { set: 'ev', mood: 'gece', on: ['anne', 'melis'], lines: [
+      [N, 'Gece ikide annenin mutfağında festivalin kasası sayılıyor. Bozukluklar, onluklar, yüzlükler ve birkaç döviz; biri bir avuç euro bırakmış.'],
+      ['anne', 'Beş milyon iki yüz bin. Otuz yıl bankada çalıştım, bir gecede bu kadar bozukluk görmedim.'],
+      ['melis', 'Bir de havaleler var. Almanya’dan, Kars’tan, İzmir’den. Biri açıklamaya “emekli tostunun hatırına” yazmış.'],
+      [N, 'Annen sayıyı deftere yazıyor, altını iki kez çiziyor. Sonra gözlüğünü çıkarıp masaya bırakıyor.'],
+      ['anne', 'Abim bu gece hastaneden kaçtı. Doktor beni arayıp azarladı. Ben de “Ne yapayım, dükkânı orada” dedim.'],
+      [N, 'Melis gülüyor, annen de. Sabah altıda kepengi açman gerekiyor ve uyumak için iki saatin var.']],
       next: 'h3' },
 
-    h3: { set: 'kafe', mood: 'safak', on: ['tuncay'], lines: [
-      [N, 'Sabah altı. Kepengi açıyorsun. Az uyudun. İki saat. Gözlerin yanıyor. Tost makinesini açıyorsun. Makine ısınıyor. Semaveri dolduruyorsun. Ocağı yakmaya çalışıyorsun.'],
-      [N, 'Ocak yanmıyor. Çakmağı çakıyorsun. Bir kere, iki kere. Gaz yok. Hiç. Sessizlik. Semaver soğuk. Çay yok. Tava tost yok. Sadece elektrikli makine.'],
-      [N, 'Avluya çıkıyorsun. Gaz vanası. Sarı, eski, duvara monte. Kapalı. Sapı yatay. Biri kapatmış. Gece. Festivalden sonra.'],
-      [N, 'Vananın üstünde gaz şirketinin mührü. Kurşun bir mühür, bir telle. Mühür kesilmiş. Sonra tel yeniden bükülüp yapıştırılmış, uzaktan bakınca sağlam görünsün diye. Yakından bakınca kesik.'],
-      [N, 'Tuncay karşıdan geliyor. Onun da gazı yok. İki dükkân, aynı avlu, aynı vana. Emekliler yedide gelecek. Çay isteyecekler. Sevgül Teyze açık, iki şeker.'],
-      [N, 'Vanayı açabilirsin. Sapı çevirirsin, gaz gelir. Ama önce kesik mührü bir delil olarak saklamak lazım. Fotoğraf? Ya da gaz şirketini çağırırsın, resmi tutanak, ama iki saat sürer, emekliler çaysız kalır.']],
-      ipucu: 'Kesik bir mühür bir parmak izi. Ne kadar resmi yaptığın, bu delilin bir masada ne kadar ağır basacağını belirler.',
-      choices: [
-        { t: 'Mührün her açıdan fotoğrafını çek. Sonra vanayı aç. Emekliler çaysız kalmasın.', to: 'h3b', set: 'vana_foto', delil: 'vana', guven: { mahalle: +1 } },
-        { t: 'Gaz şirketinin acil hattını ara. Resmi tutanak. Vanaya kimse dokunmasın.', to: 'h3b', set: 'vana_cagir', delil: 'vana', guven: { kerem: +1, kasa: -1 } }] },
+    h3: { set: 'kafe', mood: 'safak', lines: [
+      [N, 'Sabah altı. İki saat uyumuşsun. Kepengi açıp semaverin altındaki ocağı yakmaya çalışıyorsun.'],
+      [N, 'Ocak yanmıyor. Çakmağı bir kez, iki kez çakıyorsun. Gaz yok, hiç. Semaver sessiz.'],
+      [N, 'Tezgâhın altındaki gaz vanasına bakıyorsun. Vana kapalı. Ama vanayı akşam sen açık bıraktın, eminsin.']],
+      next: 'g8ara' },
 
-    h3b: { set: 'kafe', mood: 'safak', on: ['tuncay', 'cansu'], lines: [
-      [N, 'Fotoğraflar. Yakından, uzaktan, kesik tel, yapıştırıcı izi. Sonra vanayı açıyorsun. Gaz geliyor. Semaver ısınıyor. Emekliler geldiğinde çay hazır. Kimse bir şey fark etmiyor. Ama telefonunda bir sabotajın on iki fotoğrafı.', 'vana_foto'],
-      [N, 'Gaz şirketinden iki teknisyen geliyor, bir buçuk saat sonra. Mührü inceliyorlar. Biri ıslık çalıyor. “Kesilmiş” diyor. “Bilerek. Bu suç. Tutanak tutuyoruz.” Emekliler çaysız bekliyor. Ama Tuncay karşıdan, jeneratörle çalışan su ısıtıcısıyla, herkese çay dağıtıyor. Kâğıt bardakta.', 'vana_cagir'],
-      [N, 'Saat on. Dükkânın önünde bir siyah araba duruyor. Cansu iniyor. Yalnız. Tableti yok elinde. Gülümsemesi de yok. Takım elbise yok. Kot, tişört, spor ceket. İlk defa başka biri gibi.'],
-      [N, 'Cansu tezgâha geliyor. Oturuyor. Bir çay istiyor. Sana bakıyor. Uzun uzun. Sonra çantasından bir telefon çıkarıyor. Kendi telefonu değil. Bir şirket telefonu.'],
-      ['cansu', 'Bunu size göstermemem lazım. Ama dün gece festivalin yayınını izledim. Karanlıkta mumları. Sonra bu sabah bunu gördüm.'],
-      [N, 'Telefonda bir mesaj zinciri. Bir “Saha Geliştirme” grubu. Ozan’ın yerine gelen biri, Cansu’nun müdürü, bir de bir “Yönetim” hesabı. Dün akşam saat sekizde: “21.00 şalter.” Gece ikide: “Vana tamam.” Sabah yedide: “Kiracı pes ederse fiyatı geri çekeriz.” Altında Cansu’nun müdürünün bir başparmak emojisi.'],
-      ['cansu', 'Ben büyüme müdürüyüm. Fare, şalter, vana. Bunlar benim işim değil. Ben slayt yaparım, teklif yaparım, pazarlık yaparım. Ama bu... bu benim şirketim. Ve ben bunu dün gece öğrendim. Yemin ederim. Fareyi de öğrenmemiştim.']],
+    g8ara: { set: 'kafe', mood: 'safak', lines: [
+      [N, 'Emekliler yedide gelecek. Çaysız bir sabah Feriköy’de bir dükkânın sonu olabilir. Ama önce vanaya kimin dokunduğunu anlamalısın.']],
+      ipucu: 'Gaz şirketinin vanalarında bir mühür olur. Mührün yanında da hep bir iz kalır.',
+      oyun: { tur: 'ara', soru: 'Gaz vanasına kim dokundu? İzi bul.', gerek: 2, hak: 3,
+        noktalar: [
+          { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Vananın üstündeki gaz şirketi mührü kesilmiş ve yeniden yapıştırılmış. Yapıştırıcı daha kurumamış.' },
+          { yer: 'duvar', ad: 'Tuğla duvar', t: 'Tuğla duvardaki havalandırma deliğinden arka avluya bakılıyor. Vanaya dışarıdan, avludan bir uzun maşayla ulaşılabiliyor; duvarda taze çizikler var.' },
+          { yer: 'raf', ad: 'Kavanoz rafı', bos: true, t: 'Kavanozların arasında yedek bir çakmak. Gaz yoksa çakmak da bir işe yaramıyor.' },
+          { yer: 'menu', ad: 'Menü tahtası', bos: true, t: 'Tahtada Melis’in dünkü rakamı. Biri gece altına bir şey eklememiş, şükür.' },
+          { yer: 'tabure', ad: 'Bar taburesi', bos: true, t: 'Taburenin altında Rıza Dayı’nın dün geceden kalan terliği. Taksiye tek ayakla binmiş.' }],
+        sonucMetni: { tamam: 'Kesik bir mühür ve avludan uzanan bir iz. Biri bu vanaya dışarıdan, gece dokundu.', eksik: 'Vanayı açıyorsun ve çay demleniyor. Ama mühre dikkatle bakmadın.' } },
+      choices: [
+        { t: 'Kesik mührü buldun.', to: 'h3b', sonuc: 'tamam', delil: 'vana', adim: 'd8_isik.vana', set: 'g8_muhur' },
+        { t: 'Vanayı açtın, çay demlendi.', to: 'h3b', set: 'g8_muhur_yok' }] },
+
+    h3b: { set: 'kafe', on: ['cansu'], lines: [
+      [N, 'Mührün her açısından fotoğraf çekip vanayı açıyorsun. Saat yedide emekliler geldiğinde çay demde; kimse bir şey fark etmiyor.', 'g8_muhur'],
+      [N, 'Vanayı açıyorsun, çay yetişiyor. Ama kafanın bir köşesinde vanayı kimin kapattığı sorusu duruyor.', 'g8_muhur_yok'],
+      [N, 'Saat onda dükkânın önünde siyah bir araba duruyor. Cansu iniyor; yalnız, elinde tablet yok, gözleri şiş.'],
+      [N, 'Tezgâha oturup bir çay istiyor. Bir süre sana bakıyor, sonra çantasından telefonunu çıkarıp ekranı sana çeviriyor.'],
+      ['cansu', 'Bunları görmeniz lazım. Müdürüm ile Ozan arasındaki yazışmalar. Fare, yorumlar, kablo, elektrik. Hepsi. Benim haberim yoktu, yemin ederim.'],
+      ['cansu', 'Bir şey daha. Fiyatı neden on buçuğa çıkardık, biliyor musunuz? Siz yetiştiremeyesiniz diye. Hikmet Bey’e başka bir şey söylemediler.']],
       next: 'h4' },
 
-    h4: { set: 'kafe', on: ['cansu', 'melis'], lines: [
-      [N, 'Cansu’nun elleri çayın etrafında. Titriyor. Bir büyüme müdürü, bir tost dükkânında, bir şirket telefonuyla, kendi şirketini ihbar ediyor.'],
-      ['cansu', 'Bir şey daha. Fiyatı neden on buçuğa çıkardık, biliyor musunuz? Siz yetiştirmeyesiniz diye. Gerçek değer sekiz. Hikmet Bey’e on buçuk ödeyecek değiliz aslında. Sizin önalım süreniz biterse, satış sözleşmesindeki bir maddeyle fiyatı yeniden pazarlık ederiz. Hikmet Bey bunu bilmiyor.'],
-      [N, 'Melis Cansu’nun yanına oturuyor. Telefona bakıyor. Mesajlara. Bir şey hesaplıyor. Sonra sana dönüyor.'],
-      ['melis', 'Bu bir şey değiştirir. Hikmet Bey bilmiyorsa, ve öğrenirse, on buçuk bir yalan. Önalım bedeli gerçek bedel olmalı. Avukat bey bunu bir mahkemede söyler. Ya da Hikmet Bey’e söyleriz, mahkemeye gerek kalmaz.'],
-      [N, 'Cansu bekliyor. Gözlerinde bir şey var. Bir korku. Bunu göstererek işini kaybedebilir. Ya da daha fazlasını.'],
-      [N, 'Ama Cansu bir hafta önce Rıza Dayı’nın yüzünü bir tost paketinin üstüne çizdi. Bir buçuk milyon teklif etti. On buçuk milyonu yazdırdı. Şimdi bir telefon uzatıyor. Neden şimdi?']],
-      ipucu: 'Cansu bir telefon uzatıyor. Ona güvenirsen elinde bir koz olur ama bir tuzak da olabilir. Güvenmezsen kendi yolunda yürürsün.',
+    h4: { set: 'kafe', on: ['cansu', 'riza'], soru: 'Cansu’ya güvenecek misin?', lines: [
+      [N, 'Cansu’nun elleri çay bardağının etrafında titriyor. Bir büyüme müdürü, bir tost dükkânında, sabahın onunda ağlamamaya çalışıyor.'],
+      ['cansu', 'Yüzü bir tost paketine çizilen adamın kalbi iki kere durdu. Ben o slaytı hazırladım. Bunu taşıyamıyorum.'],
+      ['riza', 'Kızım, o bıyık sağa değil sola kıvrıktır. Bari onu düzelt.', 'k4_riza_anlat'],
+      [N, 'Rıza Dayı taburesinden sana bakıyor, bekliyor. Kararı yine sana bırakıyor.'],
+      [N, 'Mesajlar ellerindeyse, mahkemede ya da Hikmet Bey’in salonunda her şeyi değiştirebilir. Ama Cansu bir hafta önce Rıza Dayı’yı bir pakete çizdi.']],
+      ipucu: 'Cansu’ya güvenmek, onun da hikâyeye girmesi demek.',
       choices: [
-        { t: '“Sana güveniyorum Cansu. Bu mesajları Hikmet Bey’e birlikte götürelim.”', to: 'h4b', set: 'cansu_guven', guven: { kasa: +1 } },
-        { t: '“Teşekkürler. Ama bir hafta önce Rıza Dayı’yı bir pakete çizdin. Mesajların fotoğrafını alayım, gerisini ben hallederim.”', to: 'h4b', set: 'cansu_guvenme', guven: { riza: +1 } }] },
+        { t: '“Sana güveniyorum Cansu. Bu mesajları birlikte Hikmet Bey’e götürelim.”', to: 'h4b', set: 'k8_cansu_guven', guven: { kasa: +1 },
+          buyuk: 'Cansu’ya güvendin. Artık senin tarafında.' },
+        { t: '“Teşekkürler. Mesajların fotoğrafını bırak ve git. Gerisini ben yaparım.”', to: 'h4b', set: 'k8_cansu_guvenme', guven: { riza: +1 },
+          buyuk: 'Cansu’ya güvenmedin. Mesajlar sende, Cansu yalnız.' }] },
 
-    h4b: { set: 'kafe', on: ['cansu', 'melis', 'riza'], son: true, lines: [
-      [N, 'Cansu bir an donuyor. Kimse ona güvendiğini söylememiş, belli, uzun zamandır. Gözleri doluyor. Sonra gülümsüyor, ilk defa kalibre edilmemiş bir gülümsemeyle. “Tamam” diyor. “Birlikte. Ama önce istifa mektubumu yazacağım.” Melis kahkahayı basıyor. “Kulübe hoş geldin” diyor.', 'cansu_guven'],
-      [N, 'Mesajların fotoğraflarını çekiyorsun. Tek tek. Cansu izin veriyor. Sonra telefonunu çantasına koyuyor. Kalkıyor. “Anlıyorum” diyor. “Ben de güvenmezdim.” Kapıda duruyor. “Ama bir gün bir tost yemeye gelirim. Pakette değil. Burada.” Gidiyor.', 'cansu_guvenme'],
-      [N, 'Akşam. Rıza Dayı hastaneden çıkıyor. Annen bir taksiyle getiriyor. Feriköy’e, dükkânın önüne. Rıza Dayı taksiden iniyor, yavaş, bastonla. Bastonu yeni. Doktor vermiş. Bıyığı yerinde.'],
-      [N, 'Sokak alkışlıyor. Emekliler, esnaf, Sevgül Teyze, Tuncay. Rıza Dayı taburesine yürüyor. Kırk yıllık tabure. Oturuyor. Derin bir nefes alıyor. Sokağa bakıyor.'],
-      ['riza', 'Bir hafta. Bir hafta bu taburede oturmadım. Kırk yılda en uzun. Annem öldüğünde bile üç gün.'],
-      [N, 'Melis tahtayı gösteriyor. Beş milyon iki yüz bin. Hedef on buçuk. Ya da sekiz, Cansu doğru söylüyorsa. Yirmi yedi gün.'],
-      [N, 'Rıza Dayı tahtaya bakıyor. Uzun uzun. Sonra gözlüğünü çıkarıyor. Siliyor. Takıyor.'],
-      ['riza', 'Bir şey söyleyeceğim. Kırk yıl kimseye söylemedim. Seksen dörtte bu dükkânı ben tek başıma açmadım. Bir ortağım vardı. Parayı o koydu yarısını. Sonra ayrıldık. Payını bana bıraktı, bir şey istemeden. “Rıza, sen kalırsan ben rahat ederim” dedi.'],
-      ['riza', 'Biliyor musun kimdi? Hikmet. Hikmet benim ortağımdı. Bu dükkânın yarısı kırk yıl önce Hikmet’indi.']],
+    h4b: { set: 'sokak', mood: 'gece', on: ['riza', 'anne', 'sevgul', 'tuncay'], son: true, lines: [
+      [N, 'Cansu ağlayarak gülüyor ve elini uzatıyor. Telefonundaki bütün yazışmaları sana gönderiyor, sonra Melis’e. “Mahkemede de söylerim” diyor.', 'k8_cansu_guven'],
+      [N, 'Cansu başını sallayıp fotoğrafları gönderiyor ve gidiyor. Kapıda bir an duruyor ama arkasına dönmüyor.', 'k8_cansu_guvenme'],
+      [N, 'Akşam Rıza Dayı hastaneden resmen taburcu oluyor. Annen taksiyle doğruca Feriköy’e, dükkânın önüne getiriyor.'],
+      [N, 'Sokak alkışlıyor; emekliler, esnaf, Sevgül Teyze, Tuncay. Rıza Dayı taburesine yürüyor, oturuyor ve telefonunu senden istiyor.'],
+      [N, 'Ekrandaki mesajları tek tek okuyor. Son mesajda Ozan’ın adı, Hikmet Bey’in evinin adresi ve “anahtar” kelimesi var.'],
+      ['riza', 'Hikmet bunları biliyor mu?'],
+      [N, '“Bilmiyor” diyorsun. Rıza Dayı telefonu geri veriyor ve bastonuna dayanarak kalkıyor.'],
+      ['riza', 'O zaman öğrenecek. Yarın sabah Bomonti’ye gidiyoruz. Kırk yıldır o kapıyı çalmadım. Yarın çalacağım.']],
       gelecek: 'Rıza Dayı kırk yıllık ortağının kapısını çalıyor; masada bir telefon dolusu mesaj, bir kesik mühür ve iki yaşlı adamın gençlik fotoğrafı var.' }
   }
 };

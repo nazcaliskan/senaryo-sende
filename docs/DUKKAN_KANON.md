@@ -69,3 +69,31 @@ Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayra
   f2c -> g6sohbet: Rıza Dayı hemşirenin telefonundan büyük harfle (“KEPENK AÇIK MI”, “EMEKLİ TOSTU KAÇ”) → g6_tost_otuz / g6_tost_kirk (f5’te tablonun
   köşesinde). f4 bölündü (anlatım f4k): g6kanit Hikmet Bey “Laf değil, kâğıt isterim” (pet shop fişi, yedek anahtar, bağcık doğru; kendi anahtarın yanlış;
   Sevgül’ün kekikli emekli tostu komik) → g6_hikmet_gordu (Ozan’ın sol ayakkabısında bağcık yok) / g6_hikmet_kibar (f4k’de).
+
+## Karar omurgası (2026-12 yeniden yazım)
+Bütün bölümler yeni kurallarla baştan yazıldı (doğal Türkçe, az konuşma, bölüm başına 2 büyük karar). Büyük kararlar `buyuk` cümlesi taşır
+ve kalıcı `k<bölüm>_<konu>_<seçim>` bayrağı koyar. Gizli ölçer `turuncu` (iliskiler'de yok, bildirim çıkmaz): TostLab'e kayış.
+5. bölümün saat hatası düzeltildi: 02.40 avlu → 03.00 Emre → 03.20 fare kararı → 06.00 kepenk → 07.30 Tuncay → 08.00 iz → 08.30 Rıza → 09.00 denetim → 12.00 Hikmet → 15.00 ayran.
+
+| Bölüm | Büyük karar 1 | Büyük karar 2 | Sonra nerede görünür |
+|---|---|---|---|
+| 1 | k1_tabela_eski / _yeni (turuncu+1) | k1_emekli_soz / _zam (turuncu+1) | 2. özet ve Melis'in tablosu, 6. Rıza'nın mesajı, 10. sabah tabelası, ep_esnaf/ep_kamyon/ep_franchise |
+| 2 | k2_emre_al / _yok | k2_menu_klasik / _avokado (turuncu+1) | 2. rezidans müşterisi, 3. kuyruk ve fenomen sahnesi, 8. plaza seçeneği yalnızca Emre varsa, ep_plaza/ep_melis |
+| 3 | k3_yorum_incele (delil yorum) / _bosver | k3_kart_al (turuncu+1) / _yirt (turuncu-1) / _riza | 4. Cansu'nun mesajı Melis'ten mi Cansu'dan mı geliyor, ocağın ayağındaki kart, ep_franchise |
+| 4 | k4_melis_git / _sus (süreli) | k4_riza_anlat / _sakla | 5. Rıza'nın sabah sözü, 6. Melis işsiz ve tam gün, 8. bıyık esprisi, ep_melis/ep_esnaf |
+| 5 | k5_fare_sakla / _birak | k5_denetim_anlat / _sus (süreli) | 5. tutanak metni, 10. hâkimin dosyasında tutanak, ep_kerem/ep_tuncay |
+| 6 | k6_yardim_kabul / _red | k6_plan_hisse / _kredi / _cansu (turuncu+2) | 6. masadaki rakam, 7. festival rakamı ve Cansu'nun teklifi, 10. j_buruk, ep_esnaf |
+| 7 | k7_kavanoz_ortak / _borc / _red | k7_cansu_dinle (turuncu+1) / _red (turuncu-1) | 9. kavanozun kapağı, 10. noterde turuncu dosya (yanlış belge), Tuncay sonu |
+| 8 | k8_plaza_dusun (yalnızca k2_emre_al) / _red | k8_cansu_guven / _guvenme | 9. Cansu'nun istifası, 10. Cansu tanık olabilir, plaza sonu |
+| 9 | k9_ifsa_yayin / _avukat / _hikmet | k9_kampanya_tuncay / _anne / _mahalle / _yok | 10. özet, j_buruk, Tuncay sonu |
+| 10 | k10_durusma_avukat / _sen / _cansu (k8_cansu_guven) / _ozan (ozan_dinle) | k10_son_* (açılmış sonlar arasından) | sonlar |
+
+## Sonlar ve açılma koşulları
+- e_kamyon (buruk): zorunlu, k9_kampanya_yok ya da mahalle<=1 (peşinat tamamlanmaz; noterde tek seçenek).
+- e_esnaf (klasik): kamyon değilse her zaman.
+- e_melis (klasik): melis>=4 (asansör, koridor, son gece, yorum araştırması).
+- e_kerem (klasik): kerem>=4 (ceza/plan, gece nöbeti, denetim, koridor, son gece).
+- e_tuncay (komik): k7_kavanoz_ortak ya da k9_kampanya_tuncay.
+- e_franchise (karanlık): turuncu>=4 (en az iki "turuncu" karar ya da Cansu planı).
+- e_plaza (sapma): k8_plaza_dusun (Emre işe alınmışsa açılabilen karar).
+Her sondan önce bolum10.js'te bir ep_<son> düğümü oyuncunun büyük kararlarını adıyla anar (en az üç koşullu satır). Sonların `ipucu`'su sonlar.js'te.
