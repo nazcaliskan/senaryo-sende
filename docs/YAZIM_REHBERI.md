@@ -106,8 +106,10 @@ varsa telefon türleri gösterilmez (telefon ekranı zaten açık). Dakikada en 
 Yazarın bir şey yapması gerekmez; motor kendisi yapar (`src/engine/yonetmen.js`, `src/engine/tepki.js`):
 - **Kuruluş planı:** düğüm yeni bir mekâna geçince kamera birkaç saniye mekânı gezer. Düğümün ilk anlatıcı cümlesi bir zaman
   bildiriyorsa ("Saat dört yirmi.", "Sabah sekiz.", "Ertesi gün.") alt yazı olarak da görünür: sahneyi böyle açmak iyi olur.
-- **Çekimler:** konuşan yakın planda; anlatıcı sahnedeki bir karakteri adıyla anınca o karakter tepki çekiminde; salt betimle
-  açılan anlatıda kamera mekânda gezinir (ara plan). Karakteri adıyla anmak ("Kenan kravatını gevşetiyor") kamerayı ona çevirir.
+- **Çekimler:** konuşan yakın planda. Anlatıcı satırında da karakterler kadrajda kalır: sahnedeki bir karakteri adıyla anmak
+  ("Kenan kravatını gevşetiyor") onu tepki çekimine, iki karakteri anmak ikili çekime alır; kimseyi anmayan anlatıda grup çekimi,
+  son konuşanın orta planı ve (üç kişi ve üstünde) son konuşan ikisinin ikili çekimi sırayla döner. Boş mekân (ara plan) yalnızca
+  sahnede kimse yokken ya da satırın her cümlesi salt mekân betimiyken ("Perdelerden loş bir ışık sızıyor.") gelir, art arda gelmez.
 - **Altyazı parçaları:** uzun satır ekranda en çok ~2 satırlık parçalar hâlinde akar; yine de satırlar 1-3 cümle kalsın.
 - **Araya girme:** karakter satırlarında arada bir 2-3 kısa tepki çipi çıkar (tavır: "Hahaha!", "Sakin ol.", "(göz devir)").
   İstenirse düğüme elle yazılır (satır: düğümün koşulu tutan satırları içindeki sıra; cevap: seçilince konuşanın kısa karşılığı):

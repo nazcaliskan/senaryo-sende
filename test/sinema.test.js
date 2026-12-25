@@ -62,14 +62,55 @@ test('yönetmen: konuşan yakın planda, anılan karakter tepki çekimi, betim a
     if (cekimSec(['selim', 'Satır ' + i + ' burada.'], { ...o, onceki: { odak: 'kenan' } }).kesme) kes++;
     if (cekimSec([N, 'Duvarlarda loş bir ışık, tavanda gölge ' + i + '.'], o).tur === 'ara') ara++;
   }
-  assert.ok(kes > 25 && kes < 60, 'kesme ' + kes); assert.ok(ara > 15 && ara < 60, 'ara ' + ara);
+  assert.ok(kes > 25 && kes < 60, 'kesme ' + kes); assert.equal(ara, 60, 'salt betim satırı ara plan');
   assert.deepEqual(cekimSec(['selim', 'Aynı satır.'], { ...o, onceki: { odak: 'kenan' } }), cekimSec(['selim', 'Aynı satır.'], { ...o, onceki: { odak: 'kenan' } }));
   assert.notEqual(cekimSec([N, 'Duvarlarda loş bir ışık, tavanda gölge 2.'], { ...o, ilk: true }).tur, 'ara', 'düğümün ilk satırı ara plan olmaz');
+  assert.notEqual(cekimSec([N, 'Duvarlarda loş bir ışık, tavanda gölge 2.'], { ...o, onceki: { tur: 'ara', odak: null } }).tur, 'ara', 'ara plan art arda gelmez');
   // hitapla anılan karakter ("annen") de tepki çekimi alır
   assert.deepEqual(karakterAdlari('anne', 'Annen'), ['annen']);
   assert.deepEqual(karakterAdlari('kenan', 'Kenan Bey'), ['kenan']);
   const a = cekimSec([N, 'Annen telefonu kapatıyor.'], { sahnede: ['anne'], adlar: { anne: karakterAdlari('anne', 'Annen') } });
   assert.equal(a.tur, 'tepki'); assert.equal(a.odak, 'anne');
+});
+
+test('yönetmen (dizi gibi): anlatıcı satırında karakterler kadrajda; boş mekân yalnız salt betimde ya da sahne boşken', () => {
+  const o = { sahnede: ['kenan', 'selim', 'hatice'], adlar: { kenan: 'kenan', selim: 'selim', hatice: 'hatice' } };
+  // iki karakter anılınca ikili çekim (metindeki sırayla)
+  const iki = cekimSec([N, 'Selim dosyayı kapatıyor, Kenan başını çeviriyor.'], o);
+  assert.equal(iki.tur, 'iki'); assert.equal(iki.odak, 'selim'); assert.equal(iki.ikinci, 'kenan');
+  // eylem anlatan, kimseyi anmayan satır: ara plan değil; son konuşan orta planda, grup ya da ikili
+  const S = ['Sesini alçaltıyor ve bir adım yaklaşıyor.', 'Kapı arkasından kapanıyor.', 'Bir süre kimse konuşmuyor.', 'Bardaklar tabağa bırakılıyor.'];
+  const turler = new Set();
+  let onceki = null;
+  for (let i = 0; i < 40; i++) {
+    const c = cekimSec([N, S[i % 4] + ' ' + i], { ...o, onceki, anlatiSayac: i % 5, sonKonusanlar: ['hatice', 'kenan'] });
+    assert.notEqual(c.tur, 'ara', S[i % 4]);
+    assert.ok(['genis', 'orta', 'iki'].includes(c.tur), c.tur);
+    if (c.tur === 'orta') assert.equal(c.odak, 'hatice', 'orta plan son konuşanda');
+    if (c.tur === 'iki') assert.deepEqual([c.odak, c.ikinci], ['hatice', 'kenan']);
+    if (onceki) assert.ok(!(onceki.tur === c.tur && onceki.odak === c.odak), 'aynı çekim art arda: ' + c.tur);
+    turler.add(c.tur); onceki = c;
+  }
+  assert.deepEqual([...turler].sort(), ['genis', 'iki', 'orta'], 'çeşitlilik');
+  // son konuşan sahnede değilse orta plan ona gitmez
+  for (let i = 0; i < 10; i++) { const c = cekimSec([N, 'Bir süre kimse konuşmuyor ' + i + '.'], { ...o, sonKonusanlar: ['yok'] }); assert.ok(c.tur === 'genis', c.tur); }
+  // tek kişi sahnede: o kişi orta planda ya da tek başına geniş planda; ara plan değil
+  for (let i = 0; i < 10; i++) { const c = cekimSec([N, 'Bir süre kimse konuşmuyor ' + i + '.'], { sahnede: ['kenan'], adlar: { kenan: 'kenan' }, anlatiSayac: i }); assert.ok(c.tur === 'orta' && c.odak === 'kenan' || c.tur === 'genis', c.tur); }
+  // betimle açılıp eylemle süren satır ara plan olmaz (yalnız baştan sona betim)
+  assert.notEqual(cekimSec([N, 'Perdelerden loş bir ışık sızıyor. Telefonunu cebinden çıkarıyorsun.'], o).tur, 'ara');
+  // sahnede kimse yoksa ara plan
+  assert.equal(cekimSec([N, 'Taksi yokuşun başında bekliyor.'], { ...o, sahnede: [] }).tur, 'ara');
+  // bütün hikâyelerde: sahnede biri varken anlatıcı satırlarının en çok %3'ü ara plan
+  let say = 0, araS = 0;
+  for (const w of WORLDS) for (const e of episodesOf(w)) {
+    const adlar = {}; for (const k in e.cast || {}) adlar[k] = karakterAdlari(k, e.cast[k].ad);
+    for (const n of Object.values(e.nodes || {})) {
+      const sahnede = (n.on || []).map(x => x.split('?')[0]).filter(k => e.cast && e.cast[k]); if (!sahnede.length) continue;
+      let onc = null, sayac = 0;
+      (n.lines || []).forEach((l, i) => { const c = cekimSec([l[0], l[1]], { sahnede, adlar, onceki: onc, anlatiSayac: sayac, ilk: i === 0 }); if (l[0] === N) { say++; if (c.tur === 'ara') araS++; } onc = c; sayac = l[0] === N ? sayac + 1 : 0; });
+    }
+  }
+  assert.ok(say > 100 && araS / say < 0.03, 'ara plan oranı ' + araS + '/' + say);
 });
 
 test('kuruluş planının alt yazısı: zaman bildiren ilk anlatıcı cümlesi', () => {

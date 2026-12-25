@@ -354,8 +354,21 @@ const Penaz = kk => (H * 0.93 - ufukY()) / Math.max(0.3, kk.KY - kk.Z0);
 function plan() {
   const n = sahnede.length, out = {};
   if (!n) return out;
+  // ikili çekim (anlatıcı satırı): iki karakter ortada, biraz yakın; diğerleri kenarlarda, odak dışı
+  const ik = !konusan && cekimTur === 'iki' && ikili && ikili.every(k => sahnede.includes(k)) ? ikili.slice().sort((a, b) => sahnede.indexOf(a) - sahnede.indexOf(b)) : null;
+  if (ik) {
+    const yakin = n === 2 ? 1.12 : 1.1, ara2 = W * (dikey ? 0.23 : 0.17);
+    ik.forEach((k, i) => { out[k] = { x: (i ? 1 : -1) * ara2, P: Pgenis() * yakin, z: 9 - i, rol: '' }; });
+    const sol = [], sag = [], i0 = sahnede.indexOf(ik[0]), i1 = sahnede.indexOf(ik[1]);
+    sahnede.forEach((k, i) => { if (ik.includes(k)) return; (i < i0 || (i < i1 && i - i0 < i1 - i) ? sol : sag).push(k); });
+    sol.reverse();
+    for (const [liste, y] of [[sol, -1], [sag, 1]]) liste.forEach((k, j) => {
+      out[k] = { x: y * W * (dikey ? 0.52 + j * 0.12 : 0.36 + j * 0.12), P: Pgenis() * (0.96 - j * 0.04), z: 5 - j, rol: 'sessiz' };
+    });
+    return out;
+  }
   const odak = konusan || (tepkiOdak && sahnede.includes(tepkiOdak) ? tepkiOdak : null) ||
-    (cekimTur !== 'genis' && sonKonusan && sahnede.includes(sonKonusan) ? sonKonusan : null);
+    (cekimTur !== 'genis' && cekimTur !== 'iki' && sonKonusan && sahnede.includes(sonKonusan) ? sonKonusan : null);
   const yan = i => (n === 1 ? 0 : i < (n - 1) / 2 ? -1 : i > (n - 1) / 2 ? 1 : 0);
   if (odak) {
     const oi = sahnede.indexOf(odak), oy = yan(oi) || (n > 1 ? -1 : 0);
@@ -464,7 +477,7 @@ export function fotoKadro(cast, dunyaId) {
   dunya = dunyaId || '';
   kadro = bolumEsle(S.world && S.world.id === dunya ? S.world : null, cast || {}, dunya);
   adlar = {}; for (const k in cast || {}) adlar[k] = cast[k].ad || k;
-  sahnede = []; konusan = null; sonKonusan = null; tepkiOdak = null; cekimTur = 'yakin'; aci.s = aci.x = aci.hs = aci.hx = 0;
+  sahnede = []; konusan = null; sonKonusan = null; tepkiOdak = null; ikili = null; cekimTur = 'yakin'; aci.s = aci.x = aci.hs = aci.hx = 0;
 }
 export function fotoSahne(on) {
   if (!kok) return;
@@ -534,12 +547,14 @@ function onYukle() {
 // ---------------------------------------------------------------- sinema: çekimler, kuruluş planı, ara plan
 // Yönetmen (src/engine/yonetmen.js) her altyazı satırı için bir çekim seçer, burada uygulanır:
 //   yakin / tepki  odaktaki karakter yakın planda (tepki: ağzı oynamaz; boy: 'orta' biraz daha geniş)
-//   genis          kimse öne çıkmaz, herkes görünür
+//   orta           anlatıcı satırında son konuşan orta planda (tepki gibi, biraz daha geniş)
+//   iki            ikili çekim: odak ve ikinci kadrajın ortasında, diğerleri kenarda
+//   genis          grup çekimi: kimse öne çıkmaz, herkes görünür
 //   kesme          geçiş animasyonu olmadan (sert kesme); plaka yakınlaşıp yana kayar: aynı mekânda başka açı
 //   ara / kurulus  mekânın geniş (yatay) plakası karakterlerin üstünde belirir ve kamera mekânda yavaşça gezinir
 //                  (dikey ekranda yatay plaka ekrandan ~4 kat geniştir: gerçek bir kaydırma). Kuruluş planı mekâna
 //                  girişte birkaç saniye, alt yazıyla ("Sabah sekiz"); ara plan bir anlatıcı satırı boyunca.
-let cekimTur = 'yakin', tepkiOdak = null, planBoy = 1, kesmeBekle = false, kesmeItme = false, aciSira = 0;
+let cekimTur = 'yakin', tepkiOdak = null, ikili = null, planBoy = 1, kesmeBekle = false, kesmeItme = false, aciSira = 0;
 let gezi = null, geziIstek = 0, baslikEl = null, baslikT = null;
 
 export function fotoCekim(c) {
@@ -547,7 +562,8 @@ export function fotoCekim(c) {
   if (c.tur === 'ara') { if (!gezi || gezi.tur !== 'ara') fotoGezinti(curSet, curMood, { tur: 'ara' }); }
   else if (gezi && gezi.tur === 'ara') geziBitir();
   cekimTur = c.tur === 'ara' ? 'genis' : c.tur;
-  tepkiOdak = c.tur === 'tepki' ? c.odak : null;
+  tepkiOdak = (c.tur === 'tepki' || c.tur === 'orta') && c.odak ? c.odak : null;
+  ikili = c.tur === 'iki' && c.odak && c.ikinci ? [c.odak, c.ikinci] : null;
   planBoy = c.boy === 'orta' ? 0.84 : 1;
   if (c.kesme && !azHareket()) {
     kesmeBekle = true; kesmeItme = true;
@@ -649,7 +665,10 @@ export function fotoKare(t, dt) {
   if (om !== oyuncuMod) { oyuncuMod = om; if (om && !kutular.__oyuncu) { kutular.__oyuncu = kutuOlustur('__oyuncu'); kutuKimlik(kutular.__oyuncu); } yerlestir(); }
   kok.classList.toggle('oyun', !!S.playing); kok.classList.toggle('karar', !!S.kararAni);
   // plaka: Ken Burns ve konuşana itme
-  const odakK = konusan || tepkiOdak, hedefItme = odakK ? (konusan ? 1 : 0.7) : cekimTur === 'genis' ? -0.8 : 0, hedefX = odakK && kutular[odakK] ? kutular[odakK].x / W : 0;
+  // ikili çekimde plaka ikisinin ortasına hafifçe iter; grup çekiminde biraz geri çekilir (eskisi kadar değil: mekân boş görünmesin)
+  const odakK = konusan || tepkiOdak, ikiK = !odakK && cekimTur === 'iki' && ikili && ikili.every(k => kutular[k] && kutular[k].gor) ? ikili : null;
+  const hedefItme = odakK ? (konusan ? 1 : cekimTur === 'orta' ? 0.45 : 0.7) : ikiK ? 0.35 : cekimTur === 'genis' ? -0.5 : 0;
+  const hedefX = odakK && kutular[odakK] ? kutular[odakK].x / W : ikiK ? (kutular[ikiK[0]].x + kutular[ikiK[1]].x) / 2 / W : 0;
   if (kesmeItme) { itme = hedefItme; itmeX = hedefX; kesmeItme = false; }
   itme += (hedefItme - itme) * Math.min(1, dt * 0.8); itmeX += (hedefX - itmeX) * Math.min(1, dt * 0.8);
   aci.s += (aci.hs - aci.s) * Math.min(1, dt * 0.25); aci.x += (aci.hx - aci.x) * Math.min(1, dt * 0.25);
@@ -688,6 +707,6 @@ export function fotoKare(t, dt) {
 
 // Testler ve hata ayıklama
 export const fotoDurum = () => ({ plaka: plaka && { anahtar: plaka.anahtar, yon: plaka.yon, ufukY: plaka.ufukY }, sahnede: sahnede.slice(), konusan,
-  cekim: { tur: cekimTur, odak: tepkiOdak, aci: +aci.s.toFixed(3) }, gezi: gezi && { tur: gezi.tur, anahtar: gezi.img && gezi.img.src.split('/plaka/')[1] }, baslik: !!(baslikEl && baslikEl.classList.contains('on')) && baslikEl.textContent,
+  cekim: { tur: cekimTur, odak: tepkiOdak, ikili: ikili && ikili.slice(), aci: +aci.s.toFixed(3) }, gezi: gezi && { tur: gezi.tur, anahtar: gezi.img && gezi.img.src.split('/plaka/')[1] }, baslik: !!(baslikEl && baslikEl.classList.contains('on')) && baslikEl.textContent,
   kutular: Object.fromEntries(Object.entries(kutular).map(([k, v]) => [k, { kimlik: v.kimlik, ifade: v.ifade, istek: v.istek, durum: v.durum, gor: v.gor, hazir: v.hazir, boy: v.boy, ayna: v.ayna }])) });
 export { IFADELER };

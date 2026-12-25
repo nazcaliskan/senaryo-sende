@@ -62,7 +62,7 @@ let lines = [], lineI = 0, full = '', shown = 0, typing = false, waitingChoice =
 // Altyazı parçaları: uzun satır gerçek altyazı gibi parça parça belirir (altyazi.js). parca: ekrandaki parça metni.
 let parcalar = [], pZaman = [], pI = 0, parca = '';
 // Sinema ve araya girme: önceki çekim, art arda anlatıcı satırı sayacı, kuruluş planı beklemesi, tepki sayaçları
-let cekimOnceki = null, anlatiSayac = 0, kurulusOldu = false, kurulusBitir = null, kurT = 0, adlarKucuk = {};
+let cekimOnceki = null, anlatiSayac = 0, sonKonusanlar = [], kurulusOldu = false, kurulusBitir = null, kurT = 0, adlarKucuk = {};
 let tepkiAralik = 99, tepkiDugumde = 0, tepkiPuan = {}, tepkiEtkilenen = new Set();
 const akiciMi = () => ayar.anlatim !== 'tam';
 
@@ -163,8 +163,10 @@ function showLine() {
   if (k !== N && !sesli) { agizVar = true; agizHiz = konusmaHizi(full, ayar.hiz); }
   els.dlg.classList.toggle('anlati', k === N);
   // Yönetmen: bu satırın çekimi (yakın, tepki, geniş, ara plan; konuşan değişince çoğu kez sert kesme)
-  const c = cekimSec([k, full], { sahnede: visibleCast(), adlar: adlarKucuk, onceki: cekimOnceki, anlatiSayac, ilk: lineI === 0 && kurulusOldu });
+  const sahnedekiler = visibleCast();
+  const c = cekimSec([k, full], { sahnede: sahnedekiler, adlar: adlarKucuk, onceki: cekimOnceki, anlatiSayac, ilk: lineI === 0 && kurulusOldu, sonKonusanlar });
   cekim(c); cekimOnceki = c; anlatiSayac = k === N ? anlatiSayac + 1 : 0;
+  if (k !== N && sahnedekiler.includes(k)) sonKonusanlar = [k, ...sonKonusanlar.filter(x => x !== k)].slice(0, 4);
   satirGoster(k === N ? null : k, full, S.node && S.node.mood);
   tepkiBak(k);
 }
@@ -384,7 +386,7 @@ function enterPlay(w, ei) {
   const ep = episodesOf(w)[ei];
   S.world = w; S.ep = ep; S.ei = ei; S.playing = true; busy = false; S.node = null; loadCast(ep.cast); S.lookX = 0; telKapat(); acilisKapat();
   adlarKucuk = {}; for (const k in ep.cast || {}) { const a = karakterAdlari(k, ep.cast[k].ad); if (a.length) adlarKucuk[k] = a; }
-  cekimOnceki = null; tepkiAralik = 99; tepkiPuan = {}; tepkiEtkilenen = new Set(); S.tepkiler = 0; tepkiKapat(true);
+  cekimOnceki = null; sonKonusanlar = []; tepkiAralik = 99; tepkiPuan = {}; tepkiEtkilenen = new Set(); S.tepkiler = 0; tepkiKapat(true);
   for (const id of ['menu', 'end', 'bolumler', 'bolumSonu']) $(id).classList.remove('on');
   els.toMenu.style.display = ''; $('restart').style.display = ''; $('otoBtn').style.display = ''; otoDuraklat(false); defterGoster(w); anlaticiHazirla(w);
   oyunKapat(); sureDur(); gorevGizle(); gorevKartiBekliyor = false; els.play.classList.remove('oyunda');
