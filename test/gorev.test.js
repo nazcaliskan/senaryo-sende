@@ -204,14 +204,14 @@ test('ara: plaka eşya kataloğu iki plakada da ekranın güvenli bölgesinde, m
 
 // Konuşma kuralları (görevli, yani dizi biçiminde yazılmış bölümler): karşılıklı konuşma serbest, tek kişilik monolog yok.
 //  - bir karakter art arda en çok üç (koşulsuz) satır konuşur
-//  - bölümde en az bir uzun karşılıklı konuşma: 8+ koşulsuz satır, en az 7 konuşmacı değişimi
+//  (uzun konuşma sahnesi zorunluluğu kullanıcının isteğiyle kaldırıldı: "fazla konuşma var")
 //  - anlatıcı yine sahneyi kurar: bölüm satırlarının en az dörtte biri anlatıcı
 for (const w of HEPSI) for (const ep of episodesOf(w).filter(playable)) {
   if (!ep.gorevler) continue;
-  test(`${w.id} / ${ep.no}. bölüm: karşılıklı konuşma var, monolog yok`, () => {
-    let anl = 0, top = 0, uzun = null;
+  test(`${w.id} / ${ep.no}. bölüm: monolog yok, anlatıcı sahneyi kuruyor`, () => {
+    let anl = 0, top = 0;
     for (const [id, n] of Object.entries(ep.nodes)) {
-      const L = n.lines || [], K = L.filter(l => !l[2]);
+      const L = n.lines || [];
       let k = null, say = 0;
       for (const l of L) {
         top++; if (l[0] === '*') anl++;
@@ -220,10 +220,7 @@ for (const w of HEPSI) for (const ep of episodesOf(w).filter(playable)) {
         say = l[0] === k ? say + 1 : 1; k = l[0];
         assert.ok(say <= 3, `${w.id} ${ep.no} ${id}: ${l[0]} art arda ${say} satır konuşuyor (monolog)`);
       }
-      let deg = 0; for (let i = 1; i < K.length; i++) if (K[i][0] !== K[i - 1][0]) deg++;
-      if (K.length >= 8 && deg >= 7 && K.some(l => l[0] !== '*')) uzun = id;
     }
-    assert.ok(uzun, `${w.id} ${ep.no}: 8+ satırlık karşılıklı bir konuşma sahnesi yok`);
     assert.ok(anl / top >= 0.25, `${w.id} ${ep.no}: anlatıcı satırı oranı ${(anl / top).toFixed(2)} (en az 0,25)`);
   });
 }
