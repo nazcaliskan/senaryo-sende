@@ -1,44 +1,23 @@
-import { N } from '../_ortak.js';
-
-// Yalı mı Yâr mı? sonları. İlk beşi eskiden 1. bölümün sonundaydı; hepsi 10. bölümde ("Mühür Kalkınca") kullanılır
-// (bolum10.js bunları aynı kimlik, ad ve ödülle, sezona göre yeniden yazılmış metinlerle genişletir). Koleksiyonda kilitli görünürler; eski oyuncuların bulduğu sonlar
-// (ve kazandığı Kaptan Şapkası) aynı anahtarla korunur.
-// Plan: Sofradaki Sandalye (s_hala), İki İmza (s_imza), Kalfa (s_kalfa), Küller (s_kuller),
-// gizli son Boğaz'ın Altında (s_deniz; yalnızca `anahtar` oyuncudaysa ve demir kapı görüldüyse), Yalnız Vâris (yazılacak).
+// Yalı mı Yâr mı? sonları (2026-12 yeniden yazım). Hepsi 10. bölümde ("Mühür Kalkınca") kullanılır; kimlik, ad ve ödül eski
+// kayıtlar için aynen korundu. Hangi sonların açılacağı 10 bölümün büyük kararlarıyla güven değerlerinden çıkar (bolum10.js, Karar
+// omurgası: docs/YALI_KANON.md). Her sondan önce oyuncunun kararlarını adıyla anan bir düğüm (x_*) okunur.
 export const sonlar = {
-  s_hala: { odul: { ad: 'Gümüş Sofra Takımı' }, end: 'klasik', ad: 'Sofradaki Sandalye', set: 'bahce', on: ['muzeyyen', 'hatice', 'kenan'], t: 'Hatice sofraya oturuyor; kırk yıldır servis yaptığı masada ilk kez kendi tabağı var. Tapu Rıfat Efendi adına olduğu için ipotek düşüyor, banka geri çekiliyor. Kenan’ın borcu yerinde duruyor ama artık tek başına taşımıyor: babaannen yüzüğünü, sen arabanı, Hatice halan birikimini masaya koyuyor. Müzeyyen Hanım o kışı çıkaramıyor. Vasiyetinde tek cümle var: “Yalı, sofrasında oturan herkesindir.”' },
-  s_imza: { odul: { ad: 'İmzalı İfade Tutanağı' }, end: 'klasik', ad: 'İki İmza', set: 'iskele', on: ['selim'], t: 'Savcılık koridorunda yan yana oturuyorsunuz. Selim ifadesini imzalıyor, sen tanık olarak. Nevzat Arslan’ın otel zinciri bir hafta içinde tekliften çekiliyor, banka dosyayı kapatıyor. Selim’in telefonu o günden sonra babasından hiç çalmıyor. Bir akşam iskelede, üç yıl önce seni bıraktığı yerde duruyor. “Bu sefer gitmeden önce soracağım” diyor. “Kalabilir miyim?” Cevabını sezon finaline saklıyorsun.' },
-  s_kalfa: { odul: { ad: 'Pirinç Anahtar' }, end: 'buruk', ad: 'Kalfa', set: 'bahce', on: ['hatice', 'muzeyyen'], t: 'Hatice Kalfa mektubu katlayıp göğsüne koyuyor, tapuyu ise sana geri veriyor: “Tapuyla bankayı durdur. Mektup bende kalsın. Ben kırk yıldır bu evin kızıyım zaten; bunu bir kâğıdın söylemesine ihtiyacım yok.” Yalı kurtuluyor. Hatice ertesi sabah yine herkesten önce kalkıp çayı demliyor. Babaannen fincanı alırken elini bir an fazla tutuyor. İkisi de tek kelime etmiyor. Bazı sırlar söylenmeden de biliniyor.' },
-  s_kuller: { odul: { ad: 'Bir Avuç Kül' }, end: 'karanlik', ad: 'Küller', set: 'mahzen', mood: 'gece', on: ['kenan'], t: 'Kâğıtlar avucunda kıvrılıp küle dönüyor. Hatice Kalfa hiçbir şey demiyor; boynundaki anahtarı çıkarıp sandığın üstüne bırakıyor. Yalı on gün sonra Arslan Otelleri’ne satılıyor, borç kapanıyor, hesabınıza sekiz haneli bir para yatıyor. Babaannen gerçeği hiç öğrenmiyor. Hatice bir sabah küçük bir valizle bahçe kapısından çıkıyor ve arkasına bakmıyor. Yıllar sonra o otelin lobisinde kahve içerken duvarda çerçevelenmiş eski bir pirinç anahtar görüyorsun. Altında “yalının hatırası” yazıyor.' },
-  s_deniz: { odul: { ad: 'Kaptan Şapkası', aks: 'kaptan' }, end: 'sapma', ad: 'Boğaz’ın Altında', set: 'mahzen', mood: 'sualti', on: ['hatice'], t: 'Demir kapı gıcırdayarak açılıyor. Arkasında dar bir tünel, tünelin ucunda da pirinç kaplama, küçük bir denizaltı var. Üstünde “Karahanlı I” yazıyor. Kaptan koltuğunda dedenin şapkası ve bir not duruyor: “Tapular, borçlar, kumar masaları... Hepsi yukarıda kalsın. Asıl miras bu.” Hatice Kalfa şapkayı başına takıp motoru çalıştırıyor. Aile draması burada bitiyor. Yeni sezonun adı: Boğaz’ın Altında Yirmi Bin Kulaç.' },
-  // 10. bölümde eklenen altıncı son (metni bolum10.js içinde).
-  s_varis: { end: 'buruk', ad: 'Yalnız Vâris', set: 'yali', mood: 'gece', odul: { ad: 'Tek Kişilik Fincan' }, t: '' },
-};
-
-// Eski 1. bölümde sonlara götüren sahneler. 10. bölüm yazılırken başvuru için duruyor; oyunda kullanılmıyor.
-export const taslak = {
-  b3c: { set: 'mahzen', on: ['kenan', 'hatice'], mood: 'gergin', lines: [
-    ['kenan', 'Demek öyle. Yalı bizim bile değilmiş. Ben kimin için batırdım kendimi?'],
-    ['kenan', '{ad}, dinle beni. O kâğıtlar ortaya çıkarsa babaannem bu gece ölür. Kocasının kırk yıllık yalanını kaldıramaz. İpotek düşerse banka dolandırıcılıktan peşime düşer. Ben hapse girerim.'],
-    [N, 'Kenan sehpadaki mumu alıp kâğıtlara doğru uzatıyor. Eli titriyor. Ağlıyor; çocukluğunuzdan beri onu ilk kez ağlarken görüyorsun.'],
-    ['kenan', 'Yak gitsin. Ne olur. Hiçbir şey olmamış gibi devam edelim.']],
-    ipucu: 'Üç yol, üç ayrı son. Babaannenin ne bildiğini görmek istiyorsan yalanı durdur.',
-    choices: [{ t: 'Bileğini tut: “Yeter ağabey. Bu ev yalanla ayakta durmayacak.”', to: 'b4', toast: 'Kenan mumu bıraktı.' },
-              { t: 'Kâğıtları Hatice Kalfa’ya uzat: “Karar senin. Bu senin hayatın.”', to: 's_kalfa' },
-              { t: 'Mumu ağabeyinin elinden al ve kâğıtları kendin yak', to: 's_kuller' }] },
-  b4: { set: 'bahce', bolum: 'Bölüm 4 · Sabah', on: ['muzeyyen', 'hatice', 'kenan'], lines: [
-    [N, 'Sabah. Babaannen bahçeye, kahvaltı masasına inmiş. Yüzü solgun ama sırtı dik. Tapuyu ve mektubu önüne koyuyorsun.'],
-    [N, 'Okuyor. Bitiriyor. Gözlüğünü çıkarıyor. Bahçede kuş sesinden başka ses yok.'],
-    ['muzeyyen', 'Kırk yıldır aynı çatının altında yaşadığım kadının kim olduğunu bilmediğimi mi sandınız?'],
-    ['muzeyyen', 'Gözleri onun gözleri. Yürüyüşü onun yürüyüşü. Ben onu bu evden göndermedim; yanımda tuttum. Affedemedim ama gönderemedim de.'],
-    ['hatice', 'Hanımım...'],
-    ['muzeyyen', 'Hanımım deme artık Hatice. Otur şu sofraya.']], next: 'b4r' },
-  b4r: { route: [['selim', 'b4s'], ['', 's_hala']] },
-  b4s: { set: 'bahce', on: ['selim', 'muzeyyen', 'kenan'], lines: [
-    [N, 'Bahçe kapısı açılıyor. Selim. Bir elinde babasının hazırlattığı satış sözleşmesi, öbür elinde sararmış bir kâğıt var.'],
-    ['selim', 'Müzeyyen Hanım, babamın 1984’teki o masada hile yaptığını gösteren senedi kasasından aldım. Bunu savcılığa götürürsem otel de banka da geri çekilir. Babam da beni evlatlıktan siler.'],
-    [N, 'Selim sana bakıyor. Karar yine sende.']],
-    ipucu: 'İkisi de yalıyı kurtarır. Fark, Selim’in ödeyeceği bedelde.',
-    choices: [{ t: '“Götür. Ben de seninle geliyorum.”', to: 's_imza' },
-              { t: '“Götürme. Babanla arandaki köprüyü ben yaktırmam. Tapu bize yeter.”', to: 's_hala' }] }
+  s_hala: { odul: { ad: 'Gümüş Sofra Takımı' }, end: 'klasik', ad: 'Sofradaki Sandalye', set: 'bahce', on: ['muzeyyen', 'hatice', 'kenan'],
+    ipucu: 'Herkes kendi hesabını verirse aynı sofraya oturabilir.',
+    t: 'Sabah altıda Hatice ateşi yakıp çaydanlığı taşın üstüne koyuyor. Bahçede Rıfat’ın masası kurulu, tabakların çatlak yanları yine Hatice’nin tarafında. Cuma günü hâkim “dur” diyor; ölü bir adamın vekâletiyle konmuş ipotek düşüyor. Kenan’ın borcu yerinde duruyor ama artık bir kişinin sırtında değil: Kandilli’deki pay, senin arabanın parası ve Hatice’nin yıllardır biriktirdiği zarf masaya konuyor. Kenan hepsini bir deftere yazıyor, her ayın biri, Rıfat’ın defteri gibi. Yalının çatısı bahara kadar branda altında kalıyor, sofra kış boyunca kulübede kuruluyor. Babaannen o kışı çıkaramıyor. Şubatta bir sabah çayını içip bardağı tabağına ters kapatıyor. Martta masada iki boş sandalye var ve Hatice ikisinin önüne de tabak koyuyor. Kimse artık yalı kimin diye sormuyor. Hatice bir kere söylüyor, çay koyarken: “Kâğıtta benim. Sofrada herkesin.”' },
+  s_imza: { odul: { ad: 'İmzalı İfade Tutanağı' }, end: 'klasik', ad: 'İki İmza', set: 'iskele', on: ['selim'],
+    ipucu: 'Babasına karşı duran birinin yanında durursan.',
+    t: 'Savcılık koridorunda Selim yanında oturuyor, dizinde deri dosya. Senet bilirkişide, kurutma kâğıdı bir poşette. Selim ifadesini imzalıyor, sonra sen tanık olarak. Nevzat Arslan karşı bankta oturuyor, bastonu dizinde; savcıya “Ben söyledim, o yazdı” diyor ve oğluna bakmıyor. Arslan Otelleri bir hafta içinde dosyadan çekiliyor, hâkim ipoteği düşürüyor. Selim’in telefonu o günden sonra babasından çalmıyor. Bir kere çalıyor, eylülün yirmi ikisinde; açmıyor, sonra geri arıyor. Bir akşam iskelede, üç yıl önce seni bıraktığı yerde duruyor. “Bu sefer gitmeden önce soracağım” diyor. “Kalabilir miyim?” Cevap vermiyorsun. Yanındaki halkaya bir ip dolayıp Rıfat’ın düğümünü bağlıyorsun.' },
+  s_kalfa: { odul: { ad: 'Pirinç Anahtar' }, end: 'buruk', ad: 'Kalfa', set: 'bahce', on: ['hatice', 'muzeyyen'],
+    ipucu: 'Hatice’nin kâğıdı yanmadıysa ve o sana güveniyorsa.',
+    t: 'Sabah kulübenin lambası hâlâ yanıyor. Altıda Hatice bahçede ateşi yakıyor; belinde kulübenin çivisinde bulduğu eski bir önlük var. Masaya iki kâğıt koyuyor: vasiyeti ve 1986’nın yarım imzalı evlatlık kâğıdını. Vasiyeti sana itiyor: “Bunu hâkime götür, bankayı bununla durdur. Adım tapuya yazılacak. Kâğıt bunun için.” Evlatlık kâğıdını dörde katlayıp önlüğünün cebine koyuyor. “Bu bende kalsın. İmzalamayacağım. Dedem haklıymış; bu evin kızı olduğumu bir kâğıdın söylemesine gerek yok.” Yalı kurtuluyor. Ev Hatice’nin, Hatice evin kalfası; ikisini de değiştirmiyor. Babaannen fincanını alırken Hatice’nin elini bir an fazla tutuyor. Hatice çekmiyor. Biri “kızım”, öbürü “anne” demiyor. Bazı şeyler söylenmeden de biliniyor.' },
+  s_kuller: { odul: { ad: 'Bir Avuç Kül' }, end: 'karanlik', ad: 'Küller', set: 'mahzen', mood: 'gece', on: ['kenan'],
+    ipucu: 'Bir kibrit ve bir fiyat yeterse.',
+    t: 'Vasiyetin iki sayfası mahzende, mumun üstünde kıvrılıp küle dönüyor. Kimse görmüyor. Hatice satışı Beşiktaş’ta imzalıyor; adını yazıyor, soyadı hanesinde kalemi duraksamıyor. Alıcı Arslan Otelleri. Hatice kalemi bırakıp boynundan pirinç bir şey çıkarıyor, masanın üstüne koyuyor. Parayı ailenin hesabına yatırtıyor, kendi payından tek kuruş almıyor. Banka da Bekir de kapanıyor; hesabınızda sekiz haneli bir para kalıyor. Babaannen bunu hastanede öğreniyor ve gözlüğünü çıkarıp bir daha takmıyor. Hatice bir sabah küçük bir valizle bahçe kapısından çıkıp Kuzguncuk’a gidiyor ve mavi kapıyı içeriden sürgülüyor. Yıllar sonra o otelin lobisinde şekersiz bir kahve içiyorsun. Duvarda, çerçevenin içinde paslı bir demir kilit var, ortasında pirinç bir çapa. Altındaki levhada “Yalının hatırası” yazıyor.' },
+  s_deniz: { odul: { ad: 'Kaptan Şapkası', aks: 'kaptan' }, end: 'sapma', ad: 'Boğaz’ın Altında', set: 'mahzen', mood: 'sualti', on: ['hatice'],
+    ipucu: 'Anahtar yalnızca sandığı açmıyordu.',
+    t: 'Fenerin ışığı suyun üstündeki şeye değiyor: pirinç kaplı, balina sırtı gibi kambur, küçük bir denizaltı. Perçinleri yeşillenmiş, lombozu kırk yıldır silinmemiş. Yanında tebeşirle yazılmış eğri harfler var: “Karahanlı I.” Kaptan koltuğunda dedenin şapkası ve bir not duruyor: “Tapular, borçlar, kumar masaları... Hepsi yukarıda kalsın. Asıl miras bu.” Yukarıda icra, banka, Nevzat, vasiyet; hepsi bir kat yukarıda. Hatice şapkanın tozunu üfleyip başına takıyor. Kırk yıl bir mutfağı yöneten eller dümene aynı dikkatle oturuyor. Motor öksürüyor, sonra tutuyor. “Otur {kh}” diyor. “Kapıyı kim kapatacak?” Aile draması burada bitiyor. Yeni sezonun adı: Boğaz’ın Altında.' },
+  s_varis: { end: 'buruk', ad: 'Yalnız Vâris', set: 'yali', mood: 'gece', odul: { ad: 'Tek Kişilik Fincan' },
+    ipucu: 'Herkesi gönderirsen ev sana kalır.',
+    t: 'Herkesi gönderiyorsun: babaanneni hastaneye, Kenan’ı Kandilli’ye, Hatice’yi Kuzguncuk’a, Selim’i yokuştan aşağı. Kimse itiraz etmiyor; en kötüsü de bu. Hatice noterde vekâletini sana veriyor, tek cümle kurmadan. Bankayla, Bekir’in avukatıyla, sigortacıyla, hâkimle, çatı ustasıyla sen konuşuyorsun. Tedbir çıkıyor, ipotek düşüyor, borç senin adına yeniden yazılıyor. Her ayın biri, Rıfat gibi. Yalının çatısı bir yılda kapanıyor ama salona yeni bir avize asılmıyor. Babaannen bahara kadar hastanede yaşıyor. Her pazar gidiyorsun. “Sofra kuruldu mu?” diye soruyor. “Kuruldu” diyorsun; yalan, o da biliyor. Akşamları kulübede, Rıfat’ın masasında tek bir fincanla çay içiyorsun. Bir gün Kuzguncuk’tan bir kartpostal geliyor, tek satır: “Kapı sıkışıyor. İtme, kaldır.” Ev kurtuldu. İçinde bir tek sen varsın.' }
 };

@@ -17,6 +17,20 @@ export default { id: 'yali', ad: 'Yalı mı Yâr mı?', tur: 'Yalı draması', s
   cast: { muzeyyen: { ad: 'Müzeyyen Hanım', renk: 0x6b3f8f, sac: 0xd9d6d0, ek: ['topuz'] }, kenan: { ad: 'Kenan', renk: 0x22355e, sac: 0x2a1c14, ek: ['kravat'] },
     hatice: { ad: 'Hatice Kalfa', renk: 0x3f7a5a, sac: 0x9a948c, ek: ['topuz', 'onluk'] }, selim: { ad: 'Selim', renk: 0x4a4f5c, sac: 0x1c1410, ek: ['kravat'] } },
   sonlar,
+  // 2026-12: deliller (defterde görünür). g_* olanlar 10. bölümde açılan sonların işaretleri.
+  deliller: {
+    senet_satir: { ad: 'Senedin satırı', t: '1984 senedinin imza boşluğuna sonradan yazılmış öncelik satırı.' },
+    vekalet: { ad: 'Ölü adamın vekâleti', t: 'İpotek, 2004’te ölen Rıfat Efendi’nin vekâletiyle, Perihan Sayar’ın imzasıyla verilmiş.' },
+    sumen: { ad: 'Kurutma kâğıdı', t: 'Tarabya’daki gazinoda bulundu. Aynada senedin satırı okunuyor.' },
+    dekont: { ad: 'P.S. Danışmanlık dekontları', t: 'Arslan Otelleri on bir ay boyunca Perihan Sayar’a para ödemiş. İlki ipotekten bir ay önce.' },
+    mor_mektup: { ad: 'Mor mektuplar', t: 'Babaannenin kırk yıl boyunca Nevzat’a yazdığı lavanta kokulu mektuplar.' },
+    cakmak: { ad: 'Kırmızı çakmak', t: 'Yangın gecesi iskelede, ışıksız bir motor gittikten sonra bulundu.' },
+    iz43: { ad: 'Kırk üç numara iz', t: 'Yangın gecesi mutfak kapısında. Sarıyer’deki izle aynı numara.' },
+    g_kalfa: { ad: 'Hatice’nin kâğıdı', t: 'Hatice’nin kim olduğunu söyleyen bir kâğıt hâlâ duruyor ve Hatice sana güveniyor.' },
+    g_hala: { ad: 'Kurulabilir sofra', t: 'Kenan kendi hesabını verdi, babaannen sana güveniyor. Herkes aynı sofraya oturabilir.' },
+    g_imza: { ad: 'Selim’in tanığı', t: 'Selim sana güveniyor ve elinizde Arslan’ı savcılığa götürecek kâğıt var.' },
+    g_kuller: { ad: 'Satılık yalı', t: 'Bu evde biri satmaya hazır. Kibrit de hazır.' }
+  },
   sezonlar: [{ ad: '1. Sezon', bolumler: [
     bolum1,
     { ad: 'Söz Verilmişti', ...bolum2, cast: cast2 },

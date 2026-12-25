@@ -3,7 +3,52 @@
 Yeni bölüm yazan herkes önce bunu, sonra SEZON1_YALIDAKI_SIR.md'yi ve önceki bölüm dosyalarını okur.
 Her bölüm bitince özetini, bayraklarını ve kanona eklediği ayrıntıları buraya ekler.
 
-## Güven ölçerleri
+
+## 2026-12 yeniden yazım · Karar omurgası (bu bölüm aşağıdaki eski bölüm özetlerinden önce gelir)
+1-2. bölümün düğüm yapısı test/yali.test.js için korundu (1. bölüm seslendirilmiş; metni değişmedi, yalnızca büyük karar eklendi).
+3-10. bölümler baştan yazıldı; eski bayrakların çoğu kalktı. Okunan kalıcı bayraklar ve etkileri:
+
+| Bölüm | Büyük karar | Bayraklar | Sonra ne değişir |
+|---|---|---|---|
+| 1 | Dedenin zarfı | k1_zarf_ac (acik) / k1_zarf_sakla (zarf_cebinde) | 2. bölüm mahzen ve salon satırları |
+| 1 | Selim'e inanmak | k1_selim_inan (selim) / k1_selim_kov | 2. bölümde hastaneye gelir ya da mesaj atar; 4-5. bölüm satırları; İki İmza son satırları |
+| 2 | Mahzendeki kâğıtlar | k2_kagit_sende / k2_kagit_hatice / k2_kagit_yak (kagit_*) | 5. bölümde tapuyu kim verir; kagit_kul Küller'i açar, Kalfa'yı kapatır (k3_rifat_mektup yoksa) |
+| 2 | Nevzat'ın kâğıdı | k2_nevzat_red / _oyala / _sor (nevzat_*) | 9. bölümde Nevzat'ın eşikteki ilk cümlesi |
+| 2 | Pirinç anahtar | k2_anahtar_al (anahtar) / k2_anahtar_birak | 4. bölümde ikiz sandık anahtarla ya da maşayla açılır; anahtar + demir_kapi gizli sonu açar |
+| 3 | Senedin boşluğu | k3_senet_ciz / k3_senet_bos | 5. bölümde satır çizginin üstüne biner (ek kanıt); İki İmza satırı |
+| 3 | Rıfat'ın teklifi | k3_rifat_mektup / k3_rifat_ret | mektup: 4. bölümde Kuzguncuk'ta mektubun ikinci nüshası; Kalfa sonu yakılan mektuba rağmen açılabilir |
+| 4 | Rıfat'ın zarfı | k4_zarf_ac / k4_zarf_kapali | Hatice o gece Kuzguncuk'ta kalır ya da hastaneye gider; 7. bölümde alibi; 10. bölümde vasiyetin okunuşu; Kalfa satırları |
+| 4 | Bekir'in senedi | k4_borc_ustlen / k4_borc_kenan | 7. ve 9. bölümde Kenan'ın ve Bekir'in satırları; sonlarda Kenan'ın defteri |
+| 5 | Tapunun aslı | k5_tapu_perihan / k5_tapu_aile | 7. bölümde tapu yangında kurtarılabilir mi (yalnızca aile); Perihan sabah tapuyla gelir |
+| 5 | Ölü adamın vekâleti | k5_perihan_ifsa / k5_perihan_sus | 6-7. bölümde Perihan'ın tavrı, 9. bölümdeki konuşması |
+| 6 | Selim'i dinlemek | k6_selim_dinle (Tarabya) / k6_selim_sil (yalıda gece) | 7. bölümde yangına nereden varılır; İki İmza yalnızca Tarabya yolundan açılır |
+| 6 | Kasa / gece | k6_kasa_dekont / k6_kasa_mektup; k6_gece_kulube (delil cakmak) / k6_gece_salon (delil iz43) | 7. bölümde komisere gösterilecek kanıt; 8-10. bölümde mektuplar |
+| 7 | Yangından kurtarılan | k7_kurtar_defter / _portre / _piyano / _tapu | 8. bölümde babaannenin ilk sözleri; sonlardaki satırlar |
+| 7 | Şüphe | k7_suphe_hatice / _perihan / _bekir / _yok (+ h_kanit) | Hatice'nin sana tavrı (7-10); 9. bölümde Şahin yakalanmış mı |
+| 8 | İkinci kapı | k8_kapi_izin / k8_kapi_red | babaannenin itirafı ve 9. bölüm özeti |
+| 8 | Cevdet'e | k8_cevdet_itiraf / k8_cevdet_yalan | babaannenin itirafındaki satır |
+| 9 | Kenan | k9_kenan_teslim / k9_kenan_sakla | Sofradaki Sandalye yalnızca teslimle açılır; komiserin satırları |
+| 9 | Perihan | k9_perihan_ihbar / _anlas / _kov | anlas: 10. bölümde Perihan'ın dilekçesi ve Küller'in kapısı |
+| 10 | Nevzat'ın 1984 kâğıdı | k10_kagit_yirt / k10_kagit_dosya | son satırları, güven |
+| 10 | Tedbir dilekçesi | k10_dilekce_hatice / _sen / _perihan | son satırları, güven |
+
+### Sonlar ve kilitleri (10. bölüm, n1-n4 düğümleri g_* delillerini koyar; son seçim yalnızca açılanlar arasından)
+- **Kalfa** (s_kalfa): (!kagit_kul ya da k3_rifat_mektup) ve hatice>=4.
+- **Sofradaki Sandalye** (s_hala): k9_kenan_teslim ve muzeyyen>=3.
+- **İki İmza** (s_imza): k6_selim_dinle ve selim>=4.
+- **Küller** (s_kuller): kagit_kul ya da k9_perihan_anlas ya da (10. bölümde Nevzat'a fiyat sormak) ya da hatice<=1.
+- **Yalnız Vâris** (s_varis): her zaman açık.
+- **Boğaz'ın Altında** (s_deniz, gizli): anahtar + demir_kapi; mahzende demir kapı seçeneği.
+Her sondan önce x_* düğümü oyuncunun büyük kararlarını adıyla anar.
+
+### Kanon değişiklikleri
+- Yangını Bekir'in adamı Şahin çıkardı (sigorta alacaklıya devredilmişti). Sarıyer'deki derin 43 numara iz Şahin'in; suyun kenarında biten iz Kenan'ın (Yaşar'ın teknesine yüzdü). Şahin vasiyet zarfını sandıktan aldı, Kenan Bekir'in çekmecesinden geri getirdi.
+- Hatice yangın gecesi Kuzguncuk'taydı (4. bölümde zarfı açtıysa hiç hastaneye dönmemişti).
+- Nevzat'a çocukken şekerli çayı veren, yalıya yeni gelin gelmiş Müzeyyen'di.
+- Kenan Bekir'den aldığı parayı şirketin kırk iki işçisinin maaşına harcadı.
+- 4. bölüm hatası giderildi: Rıfat'ın defteri artık anlatıcıdan okunur. 9. bölümde konuşan herkes sahnede.
+
+## (Eski) Güven ölçerleri
 selim, kenan, hatice, muzeyyen (0-5, değişmemişse 2). Koşul: 'hatice>=3'.
 
 ## 1. Bölüm · Boş Sandalye (bolum1.js)
