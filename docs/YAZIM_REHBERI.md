@@ -1,5 +1,42 @@
 # Senaryo Sende · hikâye yazım rehberi
 
+## 2026-12 YENİ KURALLAR (eski kurallarla çelişirse bunlar geçerli)
+Kullanıcı: "Türkçesi ve akıcılığı bozuk, fazla konuşma var, çok daha akıcı olmalı; daha fazla karar verebilmeliyim ve
+kararlarım hikâyenin sonunu bariz şekilde değiştirmeli."
+
+### Türkçe: anadili Türkçe olan biri yazmış gibi
+- Çeviri kokan, yapay cümle yok. Kendine sesli oku: bir İstanbullu böyle konuşur mu? Konuşmuyorsa yeniden yaz.
+- **Kesik kesik cümle yığını yok.** "Şişli. Kafesli asansör. Beşinci kat. Nane kokusu." gibi art arda isim cümleleri en çok
+  bölümde bir kez. Normal, akan cümleler kur: "Şişli'deki binanın kafesli asansörü seni beşinci kata çıkarıyor; koridor nane kokuyor."
+- **Her satıra benzetme / espri / hikmet sıkıştırma.** "Bir öğretmen kompozisyon okumuş gibi.", "Adliye, şehrin bütün dertlerinin
+  aynı kuyrukta beklediği yer.", "Bu odada nane şekeri sayısı bir öfke ölçeği." türü yorumlar bölümde en çok 2-3 tane. Espriyi
+  açıklama, tekrarlama ("Kerem üç sayfa yazdı, Nermin üç cümle." sonra yine "üç sayfada söyleyemezdi" → bir kez yeter).
+- Dilbilgisi: doğru hâl ekleri ("şablondan korkmak", "şablona korkmak" değil), doğru ek uyumu, "de/da" "ki" yazımı, Türkçe
+  tırnak “ ” ve kesme işareti. Devrik cümle yalnızca konuşmada ve doğal yerde.
+- Konuşmalar gerçek insan gibi: yarım cümle, "ya", "abi", "kanka", "hadi ya", "yok artık", "valla", "neyse" gibi doğal dolgular
+  ölçülü; herkes aynı esprili ağızla konuşmasın, her karakterin kendi ağzı olsun (teyze, plaza çalışanı, kurye, öğrenci farklı).
+- Anlatıcı yorum yapmaz, olayı ilerletir. Bir şeyi bir kez söyler.
+
+### Az konuşma, çok olay
+- Bölüm hedefi **2.500-3.500 kelime** (eskiden 5.000). Kesilen yer boş laf, tekrar, açıklama, yorum; olay örgüsü korunur.
+- Bir düğümde karardan ya da bir oyundan önce en çok **~8 satır**. Oyuncu en geç 8-10 satırda bir şey yapsın: karar, tepki çipi
+  ya da mini oyun.
+- "Uzun konuşma sahnesi" zorunluluğu (8+ satır, 7+ konuşmacı değişimi) **kaldırıldı**. Kişi başına art arda en çok 3 satır kuralı duruyor.
+- Bir karakter bir şeyi bir kez söyler; aynı bilgiyi iki karakter tekrar etmez.
+
+### Daha çok karar, ve kararlar sonu değiştirir
+- Bölüm başına **en az 6 karar** (tepki çipleri hariç), bunların **2'si büyük karar**.
+- **Büyük karar**: seçeneğe `buyuk: 'Deniz bunu unutmayacak.'` yazılır (her seçeneğe kendi cümlesi). Ekranda "bunu hatırlayacak"
+  bildirimi çıkar ve karar, hikâye sonundaki **"Senin hikâyen"** ekranında listelenir. Büyük karar mutlaka kalıcı bir bayrak koyar
+  (`set`), adı `k<bölüm>_<konu>_<seçim>` (ör. `k3_mail_sil`).
+- Büyük kararların sonuçları **sonraki bölümlerde görünür**: en az bir sahne, satır ya da seçenek ona göre değişir.
+- **Sonlar kararlardan çıkar**: her hikâyenin en az **5 belirgin farklı sonu** olsun (kim yanında kalıyor, işini/evini/ilişkisini
+  kaybediyor mu, kimin sırrı ortaya çıkıyor). Hangi sonların açılacağını son bölümdeki seçim değil, **10 bölüm boyunca verilen
+  büyük kararlar ve güven değerleri** belirler. Son bölümdeki son seçim yalnızca açılmış sonlar arasından yapılır.
+- Her son, oyuncunun en az 3 büyük kararına **adıyla** gönderme yapan koşullu satırlar içerir ("O gün maili silmeseydin...").
+- Var olan son kimlikleri (koleksiyon) korunur; yeni sonlar eklenebilir, koşulları değişebilir.
+
+
 Bu oyunda bir "hikâye", oyuncunun başrolde olduğu, kararlarla dallanan bir dizidir. Bu rehber hem kullanıcının
 kurallarını hem de veri biçimini anlatır. Örnek dosyalar: `src/stories/yali/bolum2.js` (biçim açıklaması başında),
 `src/stories/yali/bolum3.js` (uzun bölüm), `src/stories/yali/index.js` (sezonlu hikâye), `src/stories/yali/sonlar.js`.
