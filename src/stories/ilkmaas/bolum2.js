@@ -30,9 +30,9 @@ export const bolum2 = {
       next: 'b0' },
 
     b0: { set: 'ofis', bolum: 'Bölüm 2 · Üçüncü Fikir', on: ['kaan'], lines: [
-      [N, 'Salı sabahı, saat sekiz buçuk. Ofiste Kaan’dan başka kimse yok. Önünde bir fincan şekersiz duble espresso, elinde kırmızı kalem.'],
+      [N, 'Salı sabahı, saat sekiz buçuk. Ofiste Kaan’dan başka kimse yok; Brif bile yazıcının üstünde uyuyor. Önünde bir fincan şekersiz duble espresso, elinde kırmızı kalem.'],
       ['kaan', 'Üçüncü hâli.'],
-      [N, 'Gece üçe kadar uğraştın. Sabah vapurda bir cümle daha geldi aklına, ama ondan emin değilsin.']],
+      [N, 'Gece üçe kadar uğraştın. Sabah otobüste bir cümle daha geldi aklına, ama ondan emin değilsin.']],
       ipucu: 'Kaan cümleden çok, cümleyi nasıl savunduğuna bakar.',
       choices: [
         { t: '“Bu ocak bizi bekliyor.”', to: 'b0b', set: 'ucuncu_ocak', guven: { kaan: +1 }, adim: 'i2_fikir.cumle' },
@@ -43,13 +43,13 @@ export const bolum2 = {
       [N, 'Kaan cümleyi bir kez yüksek sesle okuyor. Kalemin kapağını kapatıyor, kâğıdı çekmeceye değil masanın üstüne bırakıyor.', 'ucuncu_ocak'],
       ['kaan', 'Kısa. Bekleyen bir şey var içinde. Tamam.', 'ucuncu_ocak'],
       ['kaan', 'Uzun. Ama ikinci yarısı iyi. İlk yarısını at.', 'ucuncu_uzun'],
-      [N, 'Kaan kaşını kaldırıyor. “İkinci fikrini bana sattın mı?” diye soruyor. Cevap vermeden kâğıdı Mezarlık’a atıyor. Sonra garip bir şekilde gülümsüyor.', 'ucuncu_yok'],
+      [N, 'Kaan kaşını kaldırıyor. “İkinci fikrini bana sattın mı?” diye soruyor. Cevap vermeden kâğıdı Mezarlık’a atıyor. Sonra hiç beklemediğin bir şekilde gülümsüyor.', 'ucuncu_yok'],
       ['kaan', 'Savunmak da bir şeydir. Çoğu kişi ilk itirazda bırakır.', 'ucuncu_yok'],
       [N, 'Kapıdan topuk sesleri geliyor. Defne, Tolga ve Nurten Abla aynı anda giriyor; arkalarından da lacivert ceketli bir kadın, kucağında bir karton kutu.']],
       next: 'b1' },
 
     b1: { set: 'ofis', on: ['feride', 'selma', 'tolga'], lines: [
-      [N, 'Kadın Feride Hanım, Yalınkat Çay’ın pazarlama müdürü. Kutuyu Demlik’in yuvarlak masasına koyup açıyor. İçinde, gazete kâğıdına sarılmış on iki ince belli bardak var.'],
+      [N, 'Kadın Feride Hanım, Yalınkat Çay’ın pazarlama müdürü. Kutuyu toplantı odasının, herkesin Demlik dediği yuvarlak masanın üstüne koyup açıyor. İçinde, gazete kâğıdına sarılmış on iki ince belli bardak var.'],
       ['feride', 'Bunlar dedemin bardakları. Rize’de, ocağın başında. Çayı demlerken pencereyi açardı, “Çay dışarıyı da içine almalı” derdi.'],
       ['feride', 'Gençler artık çay içmiyor değil, bekleyemiyor. Beş dakika demlenecek bir şeye kimsenin sabrı yok. Bana o beş dakikayı satın.'],
       [N, 'Selma Hanım başını sallıyor. Tolga not alıyor; kâğıda, her zamanki gibi. Feride Hanım kutudan bir bardak çıkarıp sana uzatıyor.'],
@@ -65,14 +65,14 @@ export const bolum2 = {
       [N, 'Feride Hanım bir an sana bakıyor. Kaan masanın öbür ucunda kalemini bırakıyor.', 'feride_genc'],
       ['feride', 'İşte bu. Bunu unutmayın.', 'feride_genc'],
       [N, 'Bardak avucuna sığıyor. Kenarında ince bir altın çizgi var, yer yer silinmiş.', 'feride_tesekkur'],
-      [N, 'Feride Hanım çıkarken kapıda duruyor. “Ön sunum gelecek cuma” diyor. “Sonra beş hafta daha. Final ondan sonra.”'],
+      [N, 'Feride Hanım çıkarken kapıda duruyor. “Ön sunum bu cuma” diyor. “Final de ayın on dokuzunda.”'],
       [N, 'Kapı kapanınca Kaan herkese tek tek bakıyor. “Cumaya kadar bir fikir” diyor. “Ve kimse kimseye fikrini dışarıda anlatmıyor.”']],
       next: 'b1c' },
 
     b1c: { set: 'ofis', on: ['nurten', 'tolga'], lines: [
-      [N, 'Öğleye doğru Nurten Abla seni masasına çağırıyor; maaş hesabın için bir imza daha lazımmış. İmzalarken sesini alçaltıyor.'],
+      [N, 'Öğleye doğru Nurten Abla seni masasına çağırıyor; maaş hesabın için bir imza daha lazımmış. Masasında bir kavanoz nane şekeri, bir de kızının mezuniyet fotoğrafı duruyor. İmzalarken sesini alçaltıyor.'],
       ['nurten', 'Sabah Kaan Bey’le Tolga merdivende atıştılar. Tolga “Bu müşteri benim de müşterim” dedi. Sesini hiç böyle duymamıştım.'],
-      ['nurten', 'On yıl önce Yalınkat’a bir reklam yazmıştı Tolga, ödül almıştı. Şimdi dosyayı Kaan Bey yönetiyor. Anlarsın.'],
+      ['nurten', 'On bir yıl önce Yalınkat’a bir reklam yazmıştı Tolga, ödül almıştı. Şimdi dosyayı Kaan Bey yönetiyor. Anlarsın.'],
       [N, 'Tolga’nın masasına bakıyorsun. Bilgisayarının yanında tozlu, gümüş bir plaket duruyor: “Yılın Metni 2015 · Yalınkat Çay · ‘Bir Bardak Yeter’ · Tolga Erdem.”'],
       [N, 'Tolga o sırada yanına geliyor, elinde iki simit. Birini sana uzatıp plakete senin baktığın yerden bakıyor.']],
       ipucu: 'Tolga’nın geçmişi bu dosyayla iç içe. Ona ne sorduğun, sana ne kadar açılacağını belirler.',
@@ -91,11 +91,11 @@ export const bolum2 = {
       next: 'b2' },
 
     b2: { set: 'sokak', on: ['tolga'], lines: [
-      [N, 'Öğleden sonra merdivenlerde oturmuş, telefonuna bakıyorsun. Kırk dakikadır elinde tek bir cümle yok.'],
+      [N, 'Biraz sonra kendini merdivende, telefonuna bakarken buluyorsun. Kırk dakikadır elinde tek bir cümle yok.'],
       [N, 'Sonra telefonun ekranı kararıyor. Pilin bitti. Feride Hanım’ın bardağını cebinden çıkarıp avucunda çeviriyorsun.'],
-      [N, 'Beş dakika. Telefonsuz. Bardakta yavaş yavaş koyulaşan bir renk. Bir cümle geliyor: “Demini bekle.”'],
+      [N, 'Beş dakika telefonsuz kalıyorsun. Aklında, bardakta yavaş yavaş koyulaşan bir renk var. Sonra bir cümle geliyor: “Demini bekle.”'],
       [N, 'Kâğıda yazdığın sırada yukarıdan Tolga iniyor, elinde sigara paketi. Omzunun üstünden kâğıda bakıyor.'],
-      ['tolga', 'Fikirler merdivende gelir, demedim mi? Göster bakayım çırak.']],
+      ['tolga', 'Fikirler merdivende gelir, bunu bil. Göster bakayım çırak.']],
       ipucu: 'Tolga on dört yıldır bu işi yapıyor. Bir fikri ilk kime gösterdiğin, onun kimin fikri sayılacağını da etkiler.',
       choices: [
         { t: 'Kâğıdı Tolga’ya göster.', to: 'b2b', set: 'fikir_tolga', adim: 'i2_fikir.fikir' },
@@ -107,7 +107,7 @@ export const bolum2 = {
       ['tolga', 'Telefonu ters çevir. Beş dakikalık sessizlik. Bunu da ekle. Bak, bu iyi çırak.', 'fikir_tolga'],
       [N, 'Tolga omuz silkiyor. “Olunca göster” deyip aşağı iniyor. Kâğıt cebinde, bir kenarı ıslanmış.', 'fikir_sakla'],
       [N, 'Defne kâğıdı okuyunca bir yapışkan notu alıp üstüne bir şey yazıyor: “Telefonu ters çevir.” Notu senin kâğıdının altına yapıştırıyor.', 'fikir_defne'],
-      [N, 'Ertesi sabah Demlik’te fikirler masaya konuyor. Tolga’nın üç fikri var, Defne’nin iki. Seninki en sonda.']],
+      [N, 'Ertesi sabah Demlik’te fikirler masaya konuyor; ortada bir demlik çay ve Tolga’nın getirdiği poğaçalar var. Tolga’nın üç fikri var, Defne’nin iki. Seninki en sonda.']],
       next: 'b3' },
 
     b3: { set: 'ofis', on: ['kaan', 'tolga', 'defne'], lines: [
@@ -133,11 +133,11 @@ export const bolum2 = {
       [N, 'Kaan bir süre sana bakıyor. Sonra kapağa tek bir kelime yazıyor: “Kavanoz.”', 'k2_kredi_ekip'],
       ['tolga', 'Doğrusu bu. Bu ofiste fikirler sahipsiz dolaşır.', 'k2_kredi_ekip'],
       ['kaan', 'Ön sunum cuma. Otuz iki sayfa. Yedinci sayfayı, sloganın sayfasını sen yazıyorsun.'],
-      [N, 'Toplantıdan çıkarken Tolga kolunu omzuna atıyor. “Akşam lahmacun bende” diyor. Nurten Abla masasından ikinize bakıyor, sonra hesap makinesine dönüyor.']],
+      [N, 'Toplantıdan çıkarken Tolga kolunu omzuna atıyor. “Perşembe akşamı lahmacun bende” diyor. Nurten Abla masasından ikinize bakıyor, sonra hesap makinesine dönüyor.']],
       next: 'b4' },
 
     b4: { set: 'kafe', on: ['arda'], lines: [
-      [N, 'Çarşamba öğlen Köşe Kahve’ye iniyorsun. Arda tezgâhta, ama tilki çizmiyor; elinde telefonu, kaşları çatık.'],
+      [N, 'Çarşamba öğlen Köşe Kahve’ye iniyorsun. Arda tezgâhta, yanında kalemle karalanmış bir peçete, ama bugün tilki çizmiyor; elinde telefonu, kaşları çatık.'],
       ['arda', 'Bak şuna. Parlak’tan, dün gece.'],
       [N, 'Ekranda bir e-posta: “Arda, gelecek hafta için bir çay markasına storyboard lazım olabilir. Müsait ol.” Gönderen Parlak Reklam’ın kreatif ekibi.'],
       ['arda', 'Hangi çay, demediler. Ama İstanbul’da çay markası kaç tane? Sizin müşteri değil mi bu?'],
@@ -158,7 +158,7 @@ export const bolum2 = {
     b4c: { set: 'ofis', on: ['defne'], lines: [
       [N, 'Yukarıda Defne fotokopi makinesinin başında, sunumun deneme baskılarını alıyor. Telefonu çalıyor; ekranda “Babam” yazıyor.'],
       [N, 'Defne telefonu açıp koridora çıkıyor. Kapı aralık kaldığı için konuşmanın yarısını duyuyorsun.'],
-      ['defne', 'Baba, cumartesi gelemem. Sunum var. Hayır, eczaneyi düşünmedim. Evet, biliyorum, kira.'],
+      ['defne', 'Baba, bu hafta sonu gelemem. Cuma sunum var. Hayır, eczaneyi düşünmedim. Evet, biliyorum, kira.'],
       [N, 'Geri döndüğünde gözleri kızarmış ama sesi aynı. Makineden çıkan kâğıtları toplayıp kenarlarını masaya vurarak düzeltiyor.'],
       ['defne', 'Babam Moda’da eczane işletiyor. Benim devralmamı istiyor. Üç ay sonra kadro çıkmazsa devralacağım. Anlaşma bu.'],
       [N, 'Bunu sana neden söylediğini kendisi de bilmiyor gibi. Bir an susuyor.']],
@@ -177,12 +177,12 @@ export const bolum2 = {
       next: 'b5' },
 
     b5: { set: 'ev', mood: 'gece', on: ['anne', 'baba'], lines: [
-      [N, 'Akşam yemeğinde annen bilgisayarı sofranın ucuna koymuş. Ekranda ÖSYM’nin başvuru sayfası açık.'],
+      [N, 'Akşam yemeğinde annen bilgisayarı sofranın ucuna koymuş. Ekranda ÖSYM’nin başvuru sayfası açık; yanında bir tencere taze fasulye ve bir sürahi ayran.'],
       ['anne', 'Yarın son gün. Başvuru ücretini ben yatırdım bile. Sen yalnızca şu düğmeye bas.'],
       ['anne', 'Biri kalacaksa öbürünün bir kapısı olmalı. Ben bunu düşünüyorum, başka bir şey değil.', 'k1_anne_dogru'],
       ['anne', 'Kadron var, biliyorum. Ama yine de bir kenarda dursun. Dayın da öyle diyor.', 'k1_anne_sakla'],
       [N, 'Baban çayını karıştırırken kaşığı bardağa çarptırmıyor. Bu evde en çok o susar, en çok da susarak konuşur.'],
-      [N, 'Sınav tarihi iki ay sonra, tapudaki mülakat ondan hemen sonra. Cuma günü de Kavanoz’da ön sunum var.']],
+      [N, 'Sınav iki hafta sonra, tapudaki mülakat da hemen ardından. Cuma günü de Kavanoz’da ön sunum var.']],
       ipucu: 'Bu düğme yalnızca bir başvuru değil. Final sabahı nerede olacağını da bugün seçiyorsun.',
       choices: [
         { t: 'Düğmeye bas. “Bir kenarda dursun anne.”', to: 'b5b', set: 'k2_kpss_basvur', guven: { anne: +1 },
@@ -232,11 +232,11 @@ export const bolum2 = {
 
     b5f: { set: 'ofis', on: ['tolga', 'kaan', 'defne'], lines: [
       [N, 'Tolga sana bir lahmacun daha uzatıyor, ikinci limonu da senin için sıkıyor. Ofiste ilk kez biri sana evdeki gibi davranıyor.', 'yemek_tolga'],
-      ['tolga', 'Kızım da böyle yer, limonsuz yemez. Sen de onun gibi açsın.', 'yemek_tolga'],
+      ['tolga', 'Kızım da… yeğenim yani. O da böyle yer, limonsuz yemez. Sen de onun gibi açmışsın.', 'yemek_tolga'],
       [N, 'Kaan yanına geldiğini görünce ekranı biraz sana çeviriyor. Sunumun yedinci sayfası açık, senin sayfan.', 'yemek_kaan'],
       ['kaan', 'Marka adını büyüt. Feride Hanım ilk onu arayacak.', 'yemek_kaan'],
       [N, 'Defne lahmacununu ikiye katlıyor, limonu dikkatle bir kenara koyuyor. “Babam limonun mideye zararlı olduğuna inanır” diyor. “Ben de inanıyormuş gibi yaparım.”', 'yemek_defne'],
-      [N, 'Tolga “Kızım” dedi, sonra hemen “yeğenim” diye düzeltti. Kimse fark etmedi; belki sen de yanlış duydun.', 'yemek_tolga'],
+      [N, 'Tolga az önce “kızım” dedi, sonra hemen “yeğenim” diye düzeltti. Kimse üstünde durmadı.', 'yemek_tolga'],
       [N, 'Kutular toplanıyor. Kaan sunumun son hâlini Demlik’in ekranına yansıtıyor.']],
       next: 'b6' },
 
@@ -283,7 +283,7 @@ export const bolum2 = {
       [N, 'Defne gülmemek için dudağını ısırıyor. Kaan gülmüyor, ama kalemini de çıkarmıyor.', 'hata_saka'],
       [N, 'Kaan dosyayı düzeltip adını değiştiriyor: Yalinkat_On_Sunum_v4. Basmıyor. “Sabah ekranda göstereceğiz” diyor.'],
       [N, 'Kopyaları birlikte sayıyorsunuz. Masada üç, Tolga’nın masasında bir. Dört tane, tam. Hepsini kâğıt öğütücüye veriyorsunuz.'],
-      [N, 'Saat on bir buçuk. Kaan bilgisayarını kapatıp ceketini alıyor. Defne çoktan çıktı. Merdivenin başında Kaan duruyor.'],
+      [N, 'Saat on buçuk. Ofiste yalnızca yazıcının bekleme ışığı yanıyor. Kaan bilgisayarını kapatıp ceketini alıyor. Defne çoktan çıktı. Merdivenin başında Kaan duruyor.'],
       ['kaan', 'İskeleye kadar yürüyorum. Geliyor musun?'],
       [N, 'Telefonun titriyor. Arda: “kafeyi kapatıyorum. ışığın yanıyordu. iyi misin”']],
       sure: 10,
@@ -295,11 +295,11 @@ export const bolum2 = {
 
     b8: { set: 'iskele', mood: 'gece', son: true, lines: [
       [N, 'Karaköy iskelesinde son vapuru bekleyen üç kişi var. Kaan elleri cebinde, sana bakmadan konuşuyor.', 'gece_kaan'],
-      ['kaan', 'Çocukken reklamlar yarıda kesilince ağlardım. Annem filmi değil, reklamı izlediğimi sanmazdı.', 'gece_kaan'],
+      ['kaan', 'Çocukken reklamlar bitince ağlardım. Annem film kesildi diye ağladığımı sanırdı.', 'gece_kaan'],
       [N, 'Arda kafenin kepengini yarıya kadar indirmiş, önünde iki tabure. Bir şey sormuyor; elinde iki bardak çay, birini sana uzatıyor.', 'gece_arda'],
       [N, 'Tramvayda camdan Haliç’e bakıyorsun. Feride Hanım’ın bardağı cebinde, ceketinin kumaşından ısınmış.', 'gece_ev'],
       ['kaan', 'Sonra büyüdüm, reklamı ben yazmaya başladım. Artık kimse yarıda kesemiyor. Ya da öyle sanıyorum.', 'gece_kaan'],
-      [N, 'Vapur yanaşınca Kaan bir adım geri çekiliyor. “Yarın dokuzda” diyor ve Kadıköy vapuruna değil, Beşiktaş’ınkine biniyor.', 'gece_kaan'],
+      [N, 'Kadıköy vapuru yanaşınca Kaan bir adım geri çekiliyor. “Yarın dokuzda” diyor ve arkasından gelen Beşiktaş vapuruna biniyor.', 'gece_kaan'],
       ['arda', 'Işığın yanıyordu. Eskiden de sınavdan önce böyle yanardı. Sonra sabah ilk sen çıkardın sınavdan.', 'gece_arda'],
       [N, 'Bir süre ikiniz de konuşmuyorsunuz. Galata Köprüsü’nün ışıkları suda kırılıyor. Arda kalemini kulağının arkasından alıp bardağının kenarına küçük bir tilki çiziyor.', 'gece_arda'],
       [N, 'Eve vardığında annen uyumuş, mutfakta senin için bir tabak bırakmış. Tabağın üstünde sarı bir not: “Isıt. Soğuk yeme.”', 'gece_ev'],

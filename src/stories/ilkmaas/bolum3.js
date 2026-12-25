@@ -52,7 +52,7 @@ export const bolum3 = {
       ['feride', 'Fikir sizin, bunu görüyorum. İki genç arkadaşın adı yazıyordu sunumda.', 'k2_kredi_defne'],
       [N, 'Kapı açılıyor. Tolga içeri giriyor, elinde simit poşeti, yüzü kızarmış. “Doktordaydım” diyor. Kimse simit almıyor.'],
       ['tolga', 'Bu ne şimdi? Bu fikri biz yazdık. Ben kendi elimle yazdım bu cümleleri.'],
-      ['feride', 'Sızıntısı olan bir ajansla çalışmam. Final sunumu altı hafta sonra. O güne kadar kim olduğunu bulun. Bulamazsanız Yalınkat ikinize de veda eder.'],
+      ['feride', 'Sızıntısı olan bir ajansla çalışmam. Final sunumu ayın on dokuzunda. O güne kadar kim olduğunu bulun. Bulamazsanız Yalınkat ikinize de veda eder.'],
       [N, 'Feride Hanım çıkarken kapıda sana dönüyor. “Bardağı sakla” diyor. “Bir şeyin başı olsun, sonu değil.”']],
       next: 's1' },
 
@@ -60,20 +60,20 @@ export const bolum3 = {
       [N, 'Feride Hanım gittikten sonra Selma Hanım yerinden kalkmıyor. Gözlüğünü başının üstünden alıp masaya koyuyor.'],
       ['selma', 'Kaan, bir haftan var. Bulamazsan Yalınkat dosyasını Tolga yönetecek.'],
       ['kaan', 'Anlaşıldı.'],
-      [N, 'Herkes dağılıyor. Kaan seni ve Defne’yi Demlik’te tutuyor. Camın üstüne siyah bir kalemle dört isim yazıyor: Kaan. Tolga. Defne. Stajyer.'],
+      [N, 'Herkes dağılıyor. Kaan seni ve Defne’yi Demlik’te tutuyor. Camın üstüne siyah bir kalemle dört isim yazıyor: Kaan, Tolga, Defne ve {ad}.'],
       [N, 'Sonra kendi adının yanına bir soru işareti koyuyor. Dürüst bir hareket, ya da öyle görünmek isteyen biri.'],
       ['kaan', 'Herkesten başlıyorum. Kendimden de. Telefonunu ver.']],
       ipucu: 'Kaan sana güvenmek istiyor ama bir kanıt istiyor. Ona ne verirsen karşılığında da bir şey alacaksın.',
       choices: [
-        { t: 'Telefonunu kilidini açıp ver.', to: 's1b', set: 'k3_telefon_ver', guven: { kaan: +1 },
+        { t: 'Telefonunun kilidini açıp ver.', to: 's1b', set: 'k3_telefon_ver', guven: { kaan: +1 },
           buyuk: 'Kaan’a telefonunu verdin. Listedeki adının üstünü çizdi.' },
         { t: '“Önce sizinkini görelim.”', to: 's1b', set: 'k3_telefon_verme', guven: { kaan: -1 },
           buyuk: 'Kaan’ın telefonunda bir mesaj gördün. Artık onun da bir sırrı olduğunu biliyorsun.' }] },
 
     s1b: { set: 'ofis', on: ['kaan', 'defne'], lines: [
       [N, 'Kaan mesajlarına göz gezdiriyor, galeriye bakıyor. Arda’yla yazışmanızda duruyor, bir saniye fazla. Sonra telefonu sana geri veriyor.', 'k3_telefon_ver'],
-      ['kaan', 'Barista. Tamam. Ben de üniversitede bir baristaya âşıktım, ondan değil.', 'k3_telefon_ver'],
-      [N, 'Kaan camdaki “Stajyer” yazısının üstünü elinin yanıyla siliyor.', 'k3_telefon_ver'],
+      ['kaan', 'Barista. Tamam. Ben de üniversitede bir baristaya âşıktım, merak etme.', 'k3_telefon_ver'],
+      [N, 'Kaan camdaki adının üstünü elinin yanıyla siliyor.', 'k3_telefon_ver'],
       [N, 'Kaan bir an duruyor. Sonra kendi telefonunu masaya koyuyor. Tam o sırada ekran yanıyor: “Teklif hâlâ açık. C.”', 'k3_telefon_verme'],
       [N, 'Kaan telefonu hemen ters çeviriyor. “Kişisel” diyor. Sesi sakin, eli değil.', 'k3_telefon_verme'],
       [N, 'Defne de telefonunu masaya bırakıyor. Kaan dokunmuyor bile.'],
@@ -137,7 +137,7 @@ export const bolum3 = {
       [N, 'Annen bir an susuyor. Sonra “Tamam” diyor. “Akşam dolma yaparım. Dolma her derde iyi gelir.”', 'anne_ac_dogru'],
       [N, 'Annen “İyi” diyor. “Öğlen yemeğini yedin mi?” Yemedin. “Yedim” diyorsun.', 'anne_ac_yalan'],
       [N, 'Telefon iki dakika sonra yeniden titriyor. Sonra bir mesaj: “Açmıyorsun. Toplantıdasın herhalde. Ye bir şeyler.”', 'anne_acma'],
-      [N, 'Tolga kulağındaki kalemi masaya bırakıp sana dönüyor. “Benim annem de her gün arardı” diyor. “Rahmetli. Şimdi kimse aramıyor, alışamadım.”'],
+      [N, 'Tolga kulağındaki kalemi masaya bırakıp sana dönüyor. “Benim annem de her gün arardı” diyor. “Şimdi haftada bir arıyor, o da bankayı sormak için.”'],
       [N, 'Ofis yavaş yavaş boşalıyor. Öğle arası.']],
       route: [['k3_defne_savun', 's3d'], ['', 's3t']] },
 
@@ -178,7 +178,7 @@ export const bolum3 = {
       [N, 'Arda seni arka masaya oturtuyor, sesini alçaltıyor.'],
       ['arda', 'Perşembe gece on bir buçukta Parlak aradı. Acil storyboard istediler, sabaha. Bir çay reklamı.'],
       ['arda', 'Referans diye fotoğraflar yolladılar. Bilgisayar ekranı değil, kâğıt. Bir masaya yayılmış sayfalar, telefonla çekilmiş. Gece ışığında.'],
-      [N, 'Kâğıt. Basılı kopya. Yedinci sayfadaki hata da kâğıttaydı.'],
+      [N, 'Demek ki ellerindeki basılı bir kopya. Yedinci sayfadaki hata da kâğıttaydı.'],
       ['arda', 'Fotoğraflar hâlâ bende değil, onların klasöründe. Şifrem var ama girersem ve biri görürse, kirayı ödeyemem.']],
       ipucu: 'Arda sana dürüst davrandı. Ona nasıl karşılık verdiğin, bir sonraki bilgiyi getirip getirmeyeceğini belirler.',
       choices: [
@@ -196,7 +196,7 @@ export const bolum3 = {
 
     // Ek sahne (gündelik, komik): turnike stajyer kartını tanımıyor. Karşılığı s6'da, Nurten Abla'nın masasında.
     s5t: { set: 'ofis', on: ['nurten'], soru: 'Nurten Abla’ya ne diyeceksin?', lines: [
-      [N, 'Ama önce hanın turnikesi. Kırmızı ışık, kısa bir bip. Stajyer kartın üç haftadır “tanımlanıyor”; her sabah turnikenin altından eğilip geçiyorsun.'],
+      [N, 'Ama önce hanın turnikesi. Kırmızı ışık, kısa bir bip. Stajyer kartın beş gündür “tanımlanıyor”; her sabah turnikenin altından eğilip geçiyorsun.'],
       [N, 'Arkanda kuyruk birikiyor. Bir kurye kolisinin üstünden sana bakıyor, bir avukat saatine. Merdivenden Nurten Abla iniyor, elinde örgü poşeti.'],
       ['nurten', 'Ben bir şey demiyorum ama o kartı ben tanımlarım evladım. Turnike her şeyi yazar: kim girdi, kim çıktı, dakikasıyla. Yirmi altı yıldır ben okurum.']],
       ipucu: 'Nurten Abla turnikenin dilini biliyor. Ne sorduğun, ondan ne öğreneceğini belirler.',
@@ -226,7 +226,7 @@ export const bolum3 = {
       ['nurten', 'Ben bir şey demiyorum ama Kaan Bey salı günü Levent’e taksiyle gitti. Fişi bana verdi, iki saat sürmüş.'],
       ['nurten', 'Bir de kim kaçta giriyor kaçta çıkıyor, ben tutarım. Turnikeden de gelir, herkesin kendi yazdığından da. Tolga her ay fazla mesai yazar mesela. Her ay.'],
       ['nurten', 'Az önce sordun ya, kayıtları kim görür diye. Ben görürüm, bir de Selma. Yirmi altı yılda bunu soran ilk kişi sensin.', 'g3_turnike_sor'],
-      [N, 'Cebindeki yeni kart hâlâ ılık; Nurten Abla öğlen tanımlamış. Turnike seni artık dakikasıyla tanıyor, herkesi tanıdığı gibi.', 'g3_turnike_kart'],
+      [N, 'Cebindeki yeni kart hâlâ ılık; Nurten Abla az önce tanımlamış. Turnike seni artık dakikasıyla tanıyor, herkesi tanıdığı gibi.', 'g3_turnike_kart'],
       [N, 'Lokum kutusunu açıp sana uzatıyor. Kutunun içinde lokumların yanında küçük, eski bir anahtar duruyor.']],
       ipucu: 'Nurten Abla bir şey biliyor ama ne kadarını söyleyeceği sana bağlı.',
       choices: [
@@ -236,7 +236,7 @@ export const bolum3 = {
 
     s6b: { set: 'ofis', on: ['nurten'], lines: [
       ['nurten', 'Ay sonunda puantajı kapatırım. O zaman gel. Şimdi açarsam herkes görür.', 'nurten_kayit'],
-      ['nurten', 'Onu bilmem. Ama döndüğünde kalemini masaya bıraktı ve bir hafta kullanmadı. Kaan Bey kalemsiz durmaz.', 'nurten_kaan_sor'],
+      ['nurten', 'Onu bilmem. Ama döndüğünden beri kırmızı kalemini kullanmıyor. Kaan Bey kalemsiz durmaz.', 'nurten_kaan_sor'],
       ['nurten', 'Ben mi? Yirmi altı yıldır bu ofiste bir kâğıt kaybolmadı evladım. Kim kâğıdı en çok severse ona bakarsın.', 'nurten_fikir'],
       [N, 'Nurten Abla anahtarı kutudan alıp yeleğinin cebine koyuyor. “Çekmecemin” diyor. “Yaşlandım, her şeyi unutuyorum.”'],
       [N, 'Saat beşte Kaan Demlik’ten çıkıp seni yanına çağırıyor.']],
@@ -244,7 +244,7 @@ export const bolum3 = {
 
     s6c: { set: 'ofis', on: ['kaan'], lines: [
       [N, 'Demlik’in camındaki liste değişmiş. Kaan kendi adının yanındaki soru işaretini kalınlaştırmış. Bilgisayarında yeni bir dosya açık: “Yalinkat_Final_Taslak.” İçi boş, başlığa tek kelime yazmış: “Baştan.”'],
-      ['kaan', 'Feride Hanım’ın altı haftası var, benim bir haftam. Fikri baştan yazmayacağım, fikir bizim. Ama her şeyi baştan kontrol edeceğim.'],
+      ['kaan', 'Feride Hanım’ın bir ayı var, benim bir haftam. Fikri baştan yazmayacağım, fikir bizim. Ama her şeyi baştan kontrol edeceğim.'],
       ['kaan', 'Yarın cumartesi. Ofise gelirim. Sen de gelirsen sevinirim. Gelmezsen de anlarım.'],
       [N, 'Kalemini arıyor; kırmızı keçeli kalem masada yok. Çekmeceyi açıp kapatıyor, sonra vazgeçip siyah bir kurşun kalem alıyor.'],
       [N, 'Kaan’ın telefonunda gördüğün mesaj aklına geliyor. “Teklif hâlâ açık. C.”', 'k3_telefon_verme']],
@@ -255,7 +255,7 @@ export const bolum3 = {
         { t: '“Defne’yi de çağıralım.”', to: 's6d', set: 'cumartesi_defne', guven: { defne: +1 } }] },
 
     s6d: { set: 'ofis', on: ['kaan'], lines: [
-      [N, 'Kaan başını sallıyor. Teşekkür etmiyor ama dosyanın adının yanına küçük bir harf ekliyor: “+1.”', 'cumartesi_evet'],
+      [N, 'Kaan başını sallıyor. Teşekkür etmiyor ama dosyanın adının yanına küçük bir not ekliyor: “+1.”', 'cumartesi_evet'],
       ['kaan', 'Bir yerde kaldı. Bulunca söylerim.', 'cumartesi_kalem'],
       [N, 'Kaan bunu söylerken gözlerini kaçırıyor. Bu ofiste ilk kez bir soruya kaçamak cevap veriyor.', 'cumartesi_kalem'],
       ['kaan', 'Çağır. Ama ona ne söylediğini bana da söyle.', 'cumartesi_defne'],
@@ -264,7 +264,7 @@ export const bolum3 = {
 
     // Ek sahne (gündelik): bakkalda ekmek hesabı. Karşılığı s7'de, sofrada.
     s6e: { set: 'sokak', mood: 'gece', on: [], soru: 'Kaç ekmek alacaksın?', lines: [
-      [N, 'Kurtuluş’ta köşedeki bakkal. Raf boşalmak üzere; son üç ekmek kaldı. Arkandaki teyze önce sepetine, sonra sana bakıyor; o da ekmek için gelmiş.'],
+      [N, 'Kurtuluş’ta, köşedeki bakkalda ekmek rafı boşalmak üzere; son üç ekmek kalmış. Arkandaki teyze önce sepetine, sonra sana bakıyor; o da ekmek için gelmiş.'],
       [N, 'Annen iki dedi. Ama dayın sofrada ekmeği çorbaya doğrar, sonra bir daha doğrar. Geçen bayram üç ekmek bitirmişti.'],
       [N, 'Bakkal Cevdet Amca elindeki kesekâğıdını açık tutuyor. “İki mi, üç mü?” diyor. “Bu saatte fırın kapanır.”']],
       ipucu: 'Annenin sözü mü, dayının iştahı mı? Bu evde ikisi de önemli.',
@@ -315,11 +315,11 @@ export const bolum3 = {
     s8: { set: 'ev', mood: 'gece', son: true, lines: [
       [N, 'Ekran görüntüsü geliyor. Ozan’ın patronuna yazdığı silinmiş bir mesaj, ekinde bir dosya: “Yalinkat_On_Sunum_v3_tarama.pdf.”'],
       [N, 'Mesajın altında tek cümle: “Sizin ajanstan biri bunu yolladı patronuma. Müşterinizi ilk günden biliyormuş.”'],
-      [N, 'Taranmış. Yani kâğıttan. Yani biri o gece basılan kopyalardan birini alıp evine götürmüş.'],
+      [N, 'Taranmış, yani kâğıttan. Biri o gece basılan kopyalardan birini alıp evine götürmüş.'],
       [N, 'Defne bir mesaj daha atıyor: “Yarın cumartesi. Ofiste kimse olmaz. Yazıcının hafızası var mı, biliyor musun?”', 'g3_defne_iyi'],
       [N, 'Ekran görüntüsünü bir kez daha açıyorsun. Dosyanın adı “v3”. Kaan dosyayı o gece düzeltmiş, v4 yapmıştı; v4 hiç basılmadı. Demek ki biri tam o akşam, o saatlerde bir kopyayı aldı.'],
       [N, 'Telefonun kenarında annenin mesajı duruyor: “Dolma yaptım. Dolapta. Biri kimseye.” Gülüyorsun, ilk kez bütün gün.', 'anne_ac_dogru'],
-      [N, 'Feride Hanım’ın bardağı komodinin üstünde duruyor. Altı hafta. Bir isim.']],
-      gelecek: 'Gelecek bölümde: cumartesi sabahı ofiste yalnızsın sanıyorsun. Ama Kaan oradadır, çorapları farklı renk, yazıcının başında.' }
+      [N, 'Feride Hanım’ın bardağı komodinin üstünde duruyor. Finale bir ay var, bir de bulunması gereken bir isim.']],
+      gelecek: 'Gelecek bölümde: cumartesi sabahı ofiste yalnızsın sanıyorsun. Ama Kaan orada: çorapları farklı renk, yazıcının başında.' }
   }
 };

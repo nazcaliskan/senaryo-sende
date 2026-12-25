@@ -34,7 +34,7 @@ export const bolum6 = {
     v0: { set: 'vapur', bolum: 'Bölüm 6 · Ödünç Bardaklar', on: ['kaan', 'tolga', 'defne', 'arda'], lines: [
       [N, 'Cumartesi sabahı, Karaköy-Kadıköy vapuru. Kucağında Feride Hanım’ın on iki bardağının durduğu karton kutu var. Ödünç verdi, “Hepsi dönecek” dedi.'],
       [N, 'Kaan lacivert bir kazak giymiş; siyah ceketsiz ilk kez görüyorsun. Arda karşı sırada, dizinde bir çizim defteri. Selma Hanım onu çekim için storyboard çizeri olarak tutmuş.'],
-      [N, 'Tolga kupasını getirmiş. “Şans getirir” diyor, simit poşetini Defne’ye uzatıyor.'],
+      [N, 'Tolga kupasını getirmiş; içindeki çay hâlâ buğulu. “Şans getirir” diyor, simit poşetini Defne’ye uzatıyor.'],
       ['tolga', 'Nurten Abla dün gece ağlıyormuş diye duydum. Bir dosya mı kaybolmuş? Yazık kadına.'],
       [N, 'Nurten Abla seni gece yarısı aradı ve kimseye söylemediğini söyledi. Bunu Tolga nereden duydu?', 'k5_nurten_gizli'],
       [N, 'Nurten Abla’nın derdini Selma Hanım’dan başka kimse bilmiyor olmalıydı. Selma Hanım bu tür şeyleri kimseye anlatmaz.', 'k5_nurten_selma']],
@@ -111,7 +111,7 @@ export const bolum6 = {
       [N, 'Beşinci dakikada Kemal Amca bardağı kaldırıp güneşe tutuyor. Kaan kameraya “Kesme” diye işaret ediyor; kayıt devam ediyor.', 'roportaj_tavla'],
       [N, 'Çift karşılıklı oturuyor, birbirine bakmıyor. İkinci dakikada kadın adamın bardağına şeker atıyor. Dördüncü dakikada adam gülüyor.', 'roportaj_cift'],
       [N, 'Beşinci dakikada kalkıp el ele gidiyorlar. Çaylarını bitirmeden. Kaan gülüyor; bütün gün ilk kez.', 'roportaj_cift'],
-      [N, 'Masanın başındaki balıkçı uyumuş. Kum saati bitiyor. Arda onu da çiziyor.'],
+      [N, 'Masanın başındaki balıkçı uyuyakalmış. Kum saati bitiyor; kimse onu uyandırmıyor.'],
       [N, 'Öğle sıcağında masanın önünde lacivert ceketli bir kadın duruyor. Feride Hanım. Haber vermeden gelmiş.']],
       next: 'v1c' },
 
@@ -180,7 +180,7 @@ export const bolum6 = {
     v2c: { set: 'sokak', on: ['arda', 'tolga'], lines: [
       [N, 'Fotoğrafı Kaan’a gönderiyorsun. Mesajın altında iki mavi tik beliriyor. Kaan masanın öbür ucunda telefonuna bakıyor, sonra Tolga’ya. Yüzünde hiçbir şey yok.', 'k6_kupa_kaan'],
       [N, 'Tolga’yı sahilin ucuna, iskele babalarının yanına çağırıyorsun. Fotoğrafı gösteriyorsun. Tolga uzun uzun bakıyor.', 'k6_kupa_tolga'],
-      ['tolga', 'Bu kupa bende yirmi yıldır var çırak. Her akşam eve götürürüm. Evimde çay içmek yasak mı?', 'k6_kupa_tolga'],
+      ['tolga', 'Bu kupa bende on yıldır var çırak. Her akşam eve götürürüm. Evimde çay içmek yasak mı?', 'k6_kupa_tolga'],
       [N, 'Tolga telefonu sana geri veriyor. Elleri titremiyor ama kupasını bir daha masaya getirmiyor; çantasına koyuyor.', 'k6_kupa_tolga'],
       [N, 'Telefonu cebine koyuyorsun. Masanın başında Tolga gülüyor, Kemal Amca’yla tavla oynuyor. Kupası yanında.', 'k6_kupa_sakla'],
       [N, 'Arda bir süre sana bakıyor. “Peki” diyor. “Çizime devam.”', 'arda_hayir'],
@@ -221,7 +221,7 @@ export const bolum6 = {
     v3: { set: 'vapur_guverte', mood: 'safak', on: ['kaan'], lines: [
       [N, 'Dönüş vapurunun güvertesinde Kaan korkuluğa yaslanmış. Kadıköy arkada kalıyor, Haydarpaşa’nın üstünde gökyüzü pembeleşiyor.'],
       ['kaan', 'Bugün iyiydi. Bir şey çektik. Gerçek bir şey.'],
-      ['kaan', 'Pazar menemene gittim. Annemin. Babam tabağımı doldurdu, bir şey demedi. Bu bizim evde konuşmak demek.', 'kaan_tava'],
+      ['kaan', 'Geçen pazar menemene gittim. Annemin. Babam tabağımı doldurdu, bir şey demedi. Bu bizim evde konuşmak demek.', 'kaan_tava'],
       [N, 'Kaan’ın eli korkuluğun üstünde, seninkinden bir karış uzakta. Vapur çalkalanıyor.']],
       sure: 8,
       ipucu: 'Bir karış. Ne yaptığın, yarın sabah Kaan’ın sana nasıl bakacağını belirler.',
@@ -241,7 +241,7 @@ export const bolum6 = {
       [N, 'Pazar akşamı. Annen balkonda çamaşır asıyor, sen yardım ediyorsun. Telefonun çalıyor: Nurten Abla.'],
       [N, 'Sesi bu sefer titremiyor. Anahtarı bulmuş; yeleğinin öbür cebindeymiş. Ama dosya hâlâ yok. “Anahtar buradaysa dosya nasıl gitti evladım?” diye soruyor.'],
       [N, 'Annen mandalları elinde tutarak seni dinliyor. Kim olduğunu sormuyor, ama yüzünden kimin aradığını anladığı belli.'],
-      [N, 'Telefonda bir de Almanya’dan mesaj var: “Dedemin videosu için teşekkürler. Yirmi yıldır onu böyle gülerken görmemiştim.” Altında bir kalp.', 'g6_kemal_video'],
+      [N, 'Telefonda bir de Almanya’dan mesaj var: “Dedemin videosu için teşekkürler. Onu hiç böyle gülerken görmemiştim.” Altında bir kalp.', 'g6_kemal_video'],
       [N, 'Telefonda Feride Hanım’dan bir mesaj var: “Kemal Bey’e videosunu verin. Dedem de isterdi.” Kemal Amca’nın numarası cebinde.', 'g6_kemal_izin']],
       ipucu: 'Nurten Abla bir soru soruyor. Cevabın onu korkutabilir de sakinleştirebilir de.',
       choices: [
@@ -253,7 +253,7 @@ export const bolum6 = {
       [N, 'Telefonun öbür ucunda uzun bir sessizlik oluyor. “O zaman biri ofiste” diyor Nurten Abla. “Bizden biri.”', 'nurten_gercek'],
       [N, 'Nurten Abla derin bir nefes alıyor. “Sağ ol evladım” diyor. “Örgüme döneyim, el oyalanınca akıl da oyalanıyor.”', 'nurten_teselli6'],
       [N, 'Nurten Abla “Tamam” diyor. “Ama sen de yanımda ol.” Telefonu kapatıyor.', 'nurten_yarin'],
-      [N, 'Mandalları bitince annen cebinden düşen kâğıdı açıyor: Arda’nın çizimi. Bir süre bakıyor. “Bu çocuk seni iyi çizmiş” diyor. “Hâlâ.”', 'g6_arda_cizim'],
+      [N, 'Mandalları bitince annen senin cebinden düşen kâğıdı açıyor: Arda’nın çizimi. Bir süre bakıyor. “Bu çocuk seni iyi çizmiş” diyor. “Hâlâ.”', 'g6_arda_cizim'],
       [N, 'Annen son mandalı takıp sana dönüyor. “Bu kadın seni seviyor” diyor. “İşyerinde seni seven biri olsun. Yeter.”']],
       next: 'v4a' },
 
@@ -282,7 +282,7 @@ export const bolum6 = {
       ['defne', 'Ben koymadım. O çekmece kilitli değil, herkes açabilir.'],
       ['selma', 'Biliyorum. Ama kuzenin Parlak’ta, dosya senin çekmecende. Feride Hanım bunu duyarsa ikinci soruyu sormaz.'],
       [N, 'Selma Hanım’da dosyanın kopyası zaten var. Asıl soru, aslını kimin buraya koyduğu.', 'k5_nurten_selma'],
-      [N, 'Defne sana bakıyor. Galata Köprüsü’nde senin için herkesin önünde yalan söylemeyen kişiye bakar gibi.', 'k3_defne_savun'],
+      [N, 'Defne sana bakıyor; Demlik’te onu herkesin önünde savunan kişiye bakar gibi.', 'k3_defne_savun'],
       [N, 'Defne sana bakmıyor. Demlik’teki soruyu unutmadı.', 'k3_defne_sor'],
       ['selma', 'Defne, bir hafta evde kal. Bu işi çözene kadar.']],
       ipucu: 'Bir haftalık bir uzaklaştırma, üç aylık bir denemede çok şey demek. Onu ancak birinin sözü durdurabilir.',

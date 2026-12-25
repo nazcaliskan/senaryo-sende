@@ -17,7 +17,7 @@ const k8Satir = [
       [N, 'Tolga dönüyor, seni görünce irkiliyor. Sonra gülüyor. “Kızım aradı” diyor. “Milano’dan.” Kızım dedi. Yeğenim değil.', 'teras_ac'],
       [N, 'Geri çekiliyorsun. Salona döndüğünde Selma Hanım sana bakıyor; terasın kapısına bakıyor; bir şey demiyor.', 'teras_cekil'],
       [N, 'Defne pistin öbür ucundan telefonuna bakıp başını kaldırıyor. Kaşlarını bir kez kaldırıyor. Anladı.', 'teras_defne'],
-      [N, 'Pazartesi sabahı Defne’nin telefonuna Ozan’dan bir fotoğraf geliyor. Parlak’ın cuma günü Feride Hanım’a gösterdiği final sunumunun son karesi.'],
+      [N, 'Pazartesi sabahı Defne’nin telefonuna Ozan’dan bir fotoğraf geliyor. Parlak’ın hafta sonu Feride Hanım’a gönderdiği final taslağının son karesi.'],
       [N, 'Ters çevrilmiş bir telefonun ekranı aydınlanıyor. Altında: “Beşinci dakika senin.” C. Yalnızca Tolga’ya verilen kare.', 'k8_tuzak_kur'],
       ['defne', 'Kanarya sustu.', 'k8_tuzak_kur'],
       [N, 'Kum saati. “Bekle. Gör.” Sizin gerçek son kareniz. Kimse tuzak kurmadığı için kimse bunun nereden gittiğini bilmiyor.', 'k8_tuzak_yok'],
@@ -47,8 +47,8 @@ export const bolum8 = {
       [N, 'Pazartesi sabahı. Defne masasında; bütün yapışkan notları turuncu olmuş. “Diğer renkler bitti” diyor, kimse sormadan.'],
       [N, 'Defne hiç gitmedi aslında. Kefil olduğun günden beri her sabah senden on dakika önce geliyor.', 'k6_defne_kefil'],
       [N, 'Defne bir haftalık uzaklaştırmadan döndü. İlk iş, Nurten Abla’ya bir kutu lokum bıraktı.', 'k6_defne_sus'],
-      [N, 'Tolga artık Kaan’ın masasında oturuyor. Kaan’ın bilgisayarı, Kaan’ın şifresi. Sabah herkese simit dağıttı ama kendi kupasını getirmedi.'],
-      ['tolga', 'Final perşembeye değil, gelecek pazartesiye. Selma Hanım son kareyi seçecek. Sizden dört kapanış istiyorum.'],
+      [N, 'Tolga artık Kaan’ın masasında oturuyor. Kaan’ın bilgisayarı, Kaan’ın şifresi. Sabah herkese simit dağıttı; kupasını da Kaan’ın masasına taşımış.'],
+      ['tolga', 'Final tarihi kesinleşti: ayın on dokuzu, pazartesi. Selma Hanım son kareyi seçecek. Sizden dört kapanış istiyorum.'],
       [N, 'Öğle arası Defne’yle merdiven boşluğundasınız. Defne bir kâğıda dört kare çizmiş.'],
       ['defne', 'A, kum saati: “Bekle. Gör.” B, Kemal Amca’nın tavlası: “Ömür beklemekle geçer.” C, ters telefonun ekranı aydınlanıyor: “Beşinci dakika senin.” D, bardağın yanında bir tilki: “Demini bekle, dostunu bekle.”'],
       ['defne', 'Gerçek dosya bir USB’de, sende. Ekranda “Final_Gercek_v9” görünecek, şifresi ikimizde. Herkese en yeni sürüm diye başka bir kare göndeririz. C’yi yalnızca Tolga’ya.'],
@@ -104,7 +104,7 @@ export const bolum8 = {
       ['tolga', 'Düşündün mü? Çarşamba akşam Levent’e çıkıyorum. Cem’le bir kahve. Gel, bir bak, sonra karar ver.', 'k7_tolga_oyna'],
       ['tolga', 'Hayır dedin, saygı duyarım. Ama çarşamba akşam beni bir saat idare et; Selma Hanım sorarsa ajanstaydım de.', 'k7_tolga_ret'],
       [N, 'Tolga kupasını masana koyuyor, kulpunu sana çeviriyor. Bunu ilk kez yapıyor.'],
-      [N, 'Çarşamba akşamı. Arda dükkânını boyayacağını söylemişti; yardım istemişti.']],
+      [N, 'Çarşamba akşamı Arda eski terzi dükkânını boyayacak. Yardıma ihtiyacı var, ama istemez.']],
       ipucu: 'Tolga seni bir yere çağırıyor. Ne cevap verdiğin, onun sana ne kadar güvendiğini değiştirir.',
       choices: [
         { t: '“Gelirim abi.”', to: 'k1d', set: 'levent_git' },
@@ -124,7 +124,7 @@ export const bolum8 = {
     k1u: { set: 'ofis', on: ['defne'], soru: 'USB’yi kaybettiğini Defne’ye söyleyecek misin?', lines: [
       [N, 'Perşembe sabahı çantanı açıyorsun. Gerçek dosyanın durduğu USB yok. Ceketin cepleri boş, masanın çekmecesi boş, annenin koyduğu saklama kabının altı bile boş.'],
       [N, 'Yazıcının üstünde Brif uyuyor; yazıcı sabah ısındığından beri yerinden kalkmamış. Kuyruğunun ucu bir şeyle oynuyor gibi kıpırdıyor.'],
-      [N, 'Defne Demlik’te, kapı aralık. Bir dakika sonra seni görecek. Pazartesiye üç gün var; o USB’de üç aylık iş var.']],
+      [N, 'Defne Demlik’te, kapı aralık. Bir dakika sonra seni görecek. Finale on bir gün var; o USB’de haftaların emeği var.']],
       ipucu: 'Bir USB, bir kedi ve bir ortak. Söylersen Defne’nin yüzü değişir; söylemezsen kendi yüzün.',
       choices: [
         { t: 'Defne’ye hemen söyle: “USB yok. Birlikte arayalım.”', to: 'k1v', set: 'g8_usb_defne' },
@@ -175,7 +175,7 @@ export const bolum8 = {
       [N, 'Eve döndüğünde mutfakta ışık yanıyor. Baban yalnız, gazetenin kenarına değil, boş bir kâğıda çiziyor. Seni görünce kâğıdı çevirmiyor.', 'k7_mektup_sakla'],
       ['baba', 'Annen uyudu. Ben de bir şey deniyorum. Kenar değil, ortası.', 'k7_mektup_sakla'],
       [N, 'Kâğıdın üstünde bir kırlangıç var. Annenin sakladığı mektubun pulundaki kırlangıç gibi. Baban onu nereden biliyor, soramıyorsun.', 'k7_mektup_sakla']],
-      ipucu: 'Baban otuz yıldır bir zarfı kapalı tuttu. Bu gece o zarfı sen de açabilirsin.',
+      ipucu: 'Baban kırk yıldır bir zarfı kapalı tuttu. Bu gece o zarfı sen de açabilirsin.',
       choices: [
         { t: '“Gönder baba. Yarın sabah postaneye ben götürürüm.”', to: 'k3b', set: 'baba_gonder', guven: { anne: +1 } },
         { t: '“Birlikte çizelim. Ben sloganını yazarım.”', to: 'k3b', set: 'baba_birlikte' },
@@ -205,18 +205,18 @@ export const bolum8 = {
       [N, 'Defne’nin boynunda ince bir zincir, ucunda USB. Arada bir eliyle yokluyor.', 'g8_usb_defne'],
       ['defne', 'Dün yazıcının altında ne arıyordun? Söyleme. Bulduysan yeter.', 'g8_usb_sessiz'],
       [N, 'Defne bir ara sayfaları bırakıp pencereye yürüyor. Köprünün üstünde balıkçılar, aşağıda bir vapur yanaşıyor.'],
-      ['defne', 'Bir şey soracağım. Pazartesi her şey iyi giderse Selma Hanım ikimizden birini alacak. Ben olursam bana kızar mısın?'],
+      ['defne', 'Bir şey soracağım. Finalde her şey iyi giderse Selma Hanım ikimizden birini alacak. Ben olursam bana kızar mısın?'],
       ['defne', 'Babam “Eczane seni bekler” diyor. Beklesin. Ama ben bu masada kalmak istiyorum. Bunu sana söylemek istedim, arkandan değil.']],
-      ipucu: 'Defne rakibin de, ortağın da. Ona ne söylediğin, pazartesi nasıl yan yana duracağınızı belirler.',
+      ipucu: 'Defne rakibin de, ortağın da. Ona ne söylediğin, final günü nasıl yan yana duracağınızı belirler.',
       choices: [
         { t: '“Kızmam. Sen olursan sevinirim.”', to: 'k4b', set: 'defne_sevinirim', guven: { defne: +1 } },
         { t: '“Ben de kalmak istiyorum Defne. Bunu da arkandan söylemiyorum.”', to: 'k4b', set: 'defne_ben_de' },
-        { t: '“Önce pazartesiyi atlatalım.”', to: 'k4b', set: 'defne_once' }] },
+        { t: '“Önce finali atlatalım.”', to: 'k4b', set: 'defne_once' }] },
 
     k4b: { set: 'ofis', on: ['defne'], lines: [
       [N, 'Defne bir an sana bakıyor, sonra gülüyor. “Yalancı” diyor. “Ama güzel yalan.”', 'defne_sevinirim'],
       [N, 'Defne başını sallıyor. “İyi” diyor. “Temiz rakip. Seksen altı basamaktaki gibi.”', 'defne_ben_de'],
-      [N, 'Defne sayfalarını topluyor. “Pazartesi” diyor. “Doğru. Önce o.”', 'defne_once'],
+      [N, 'Defne sayfalarını topluyor. “Final” diyor. “Doğru. Önce o.”', 'defne_once'],
       [N, 'Akşam annenin lacivert şalını omzuna alıp Karaköy’e iniyorsun. Gazinonun ışıkları sokağa vuruyor.']],
       next: 'k5' },
 
@@ -252,7 +252,7 @@ export const bolum8 = {
           { yer: 'mum', ad: 'Sahne ışıkları', bos: true, t: 'Sahne ışıklarından biri yanıp sönüyor. Kediyle bir ilgisi yok, ama güzel.' },
           { yer: 'duvar', ad: 'Sahne perdesi', bos: true, t: 'Perdeye Arda’nın afişi iğnelenmiş; kavanozun dibinde minik bir tilki var. Kimse fark etmemiş.' },
           { yer: 'zemin', ad: 'Pist', bos: true, t: 'Pistin ortasında bir terlik. Selma Hanım’ın. Sahibi yalınayak dans ediyor.' }],
-        sonucMetni: { tamam: 'Brif örtünün altında, hellimle. Nurten Abla onu kucaklıyor.', eksik: 'Brif kendisi çıkıyor, Selma Hanım’ın kucağına atlıyor.' } },
+        sonucMetni: { tamam: 'Brif perdenin dibinde, hellimle. Nurten Abla onu kucaklıyor.', eksik: 'Brif kendisi çıkıyor, Selma Hanım’ın kucağına atlıyor.' } },
       choices: [
         { t: 'Brif’i buldun.', to: 'k6', sonuc: 'tamam', set: 'g8_brif_bulundu', adim: 'i8_kafes.brif' },
         { t: 'Brif kendisi çıktı.', to: 'k6', set: 'g8_brif_kendi' }] },

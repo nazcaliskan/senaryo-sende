@@ -32,7 +32,7 @@ export const bolum4 = {
       next: 'm0' },
 
     m0: { set: 'ofis', mood: 'yagmur', bolum: 'Bölüm 4 · Yazıcıdaki İz', on: ['kaan'], lines: [
-      [N, 'Saat on. Ofisin kapısını itiyorsun; kilitli değil. İçeride yalnızca masa lambaları yanıyor.'],
+      [N, 'Saat on. Ofisin kapısını itiyorsun; kilitli değil. İçeride yalnızca masa lambaları yanıyor; kalorifer tıkırdıyor, aralık camdan yağmur kokusu giriyor.'],
       [N, 'Kaan Demlik’in halısına bağdaş kurmuş oturuyor. Üstünde gri bir kapüşonlu, ayaklarında farklı renkte iki çorap, ayakkabılarının yerinde Selma Hanım’ın yün terlikleri.'],
       ['kaan', 'Ayakkabılarım ıslandı. Selma Hanım’a söyleme.'],
       [N, 'Kaan’ı hiç böyle görmemiştin. Siyah ceketin içindeki adam bu kadar sıradan bir cumartesi geçirebiliyormuş.'],
@@ -47,7 +47,7 @@ export const bolum4 = {
         { t: '“Bunu Selma Hanım biliyor mu?”', to: 'm0b', set: 'corap_selma' }] },
 
     m0b: { set: 'ofis', mood: 'yagmur', on: ['kaan'], lines: [
-      ['kaan', 'Hafta ortası çorabı. Biri pazartesi, biri perşembe. Bugün cumartesi, ikisi de geçersiz.', 'corap_saka'],
+      ['kaan', 'Biri pazartesi çorabı, biri perşembe. Bugün cumartesi, ikisi de geçersiz.', 'corap_saka'],
       [N, 'Kaan bunu ciddi bir yüzle söylüyor. Sonra ilk kez, kısa bir an gülüyor.', 'corap_saka'],
       ['kaan', 'Perşembe gecesi o yazıcıdan kaç kopya çıktığını. Kim bastığını. Sıkışma olup olmadığını.', 'corap_is'],
       ['kaan', 'Henüz bilmiyor. Bir şey bulursam söyleyeceğim. Bulmazsam söyleyecek bir şey yok.', 'corap_selma'],
@@ -100,7 +100,7 @@ export const bolum4 = {
     m1c: { set: 'ofis', mood: 'yagmur', on: ['kaan'], lines: [
       ['kaan', 'Annem her pazar menemen yapar. İki tava, biri soğanlı biri soğansız. Soğansızı benim için. Üç yıldır gitmiyorum.', 'kaan_tava'],
       ['kaan', 'Babam bankacıdır. Ağabeyim Kanada’ya gitti, ben reklamcı oldum. Babam ikisini aynı şey sanıyor.', 'kaan_tava'],
-      ['kaan', 'Gitmek bir menemen değil. Gidersen her şeyi konuşmak gerekir. Ben konuşmayı satamıyorum.', 'kaan_git'],
+      ['kaan', 'Gitmek menemen yemekle bitmiyor. Gidersen her şeyi konuşmak gerekir. Ben konuşmayı satamıyorum.', 'kaan_git'],
       [N, 'Kaan başını sallıyor, sanki sorulmadığı için teşekkür ediyor. Yazıcının kapağını kapatıp Brif’i yerine geri koyuyor.', 'kaan_sorma'],
       [N, 'Öğleden sonra yağmur diniyor. Kaan ayakkabılarını kalorifere dayıyor, Selma Hanım’ın terliklerini yerine bırakıyor.'],
       ['kaan', 'Pazartesi görüşürüz. Bugünü kimseye anlatma. Çoraplar dahil.']],
@@ -174,8 +174,8 @@ export const bolum4 = {
     m3r: { route: [['k2_kpss_basvur', 'm4'], ['', 'm4n']] },
 
     m4: { set: 'resmi_daire', on: ['dayi'], lines: [
-      [N, 'Pazartesi öğle arası. Dayın ısrar etti: tapu müdürlüğüne beş dakikalığına uğrayacaksın. Koridor floresan ışığı ve mürekkep kokuyor.'],
-      [N, 'Dayın seni Hayati Bey’in kapısına kadar götürüyor. Müdür altmışlarında, sakin bir adam; masasında kızının fotoğrafı var. Berlin’de grafikermiş.'],
+      [N, 'Pazartesi öğle arası. Dayın ısrar etti: tapu müdürlüğüne beş dakikalığına uğrayacaksın. Koridor floresan ışığı ve mürekkep kokuyor; bekleyenlerin elinde sıra fişleri, dosyalar.'],
+      [N, 'Dayın seni Hayati Bey’in kapısına kadar götürüyor. Müdür altmışlarında, sakin bir adam; masasında genç bir kadının fotoğrafı duruyor.'],
       ['dayi', 'Şimdi bak Hayati Bey, bizim yeğen. Reklamda çalışıyor ama aklı burada.'],
       [N, 'Hayati Bey gözlüğünün üstünden sana bakıyor. “Gerçekten öyle mi?” diye soruyor.']],
       ipucu: 'Hayati Bey seni tartıyor. Ona ne söylediğin, o kapının sana ne kadar açık kalacağını belirler.',
@@ -275,8 +275,8 @@ export const bolum4 = {
     m5d: { set: 'ofis', on: ['defne'], lines: [
       [N, 'Salı sabahı erken geliyorsun. Defne senden önce gelmiş; Demlik’teki panonun arkasına yapışkan notlarla bir çizelge kurmuş.', 'k3_defne_savun'],
       [N, 'Salı sabahı erken geliyorsun. Defne senden önce gelmiş, masasında tek başına bir çizelge hazırlıyor. Seni görünce ekranını kapatmıyor ama sana da çevirmiyor.', 'k3_defne_sor'],
-      [N, 'Perşembe akşamının çıkış saatleri: Selma Hanım altı. Nurten Abla yedi buçuk. Tolga yedi elli. Defne ve sen dokuz buçuk. Kaan on bir buçuk.'],
-      ['defne', 'Yazıcı yediyi kırk ikide basmış. Sekiz dakika sonra Tolga çıkmış. Ondan sonra çıkanların hepsi elinde çanta yoktu, ben baktım.'],
+      [N, 'Perşembe akşamının çıkış saatleri: Selma Hanım altı. Nurten Abla yedi buçuk. Tolga yedi elli. Defne dokuz buçuk. Kaan’la sen on buçuk.'],
+      ['defne', 'Yazıcı yediyi kırk ikide basmış. Sekiz dakika sonra Tolga çıkmış, çantasıyla.'],
       ['defne', 'Ama Kaan son çıkan. Bir de Levent’e yemeğe giden o. Ben listeye ikisini de yazıyorum.'],
       [N, 'Defne kalemini sana uzatıyor. Listenin başına bir isim yazmanı bekliyor.']],
       ipucu: 'Bir listenin başına yazılan isim, aklında da başa geçer. Defne ne yazdığını görecek.',

@@ -25,11 +25,11 @@ export const bolum1 = {
 
     a0: { set: 'ev', bolum: 'Bölüm 1 · Seksen Altı Basamak', lines: [
       [N, 'Pazartesi sabahı, saat yedi. Bugün ilk iş günün: Karaköy’deki Kavanoz Reklam’a stajyer olarak başlıyorsun.'],
-      [N, 'Mutfaktan çaydanlığın sesi geliyor. Çantanı açtığında içinde kocaman, turuncu bir kitap buluyorsun: KPSS Genel Kültür.'],
+      [N, 'Mutfaktan çaydanlığın sesi ve kızaran ekmeğin kokusu geliyor. Çantanı açtığında içinde kocaman, turuncu bir kitap buluyorsun: KPSS Genel Kültür.'],
       ['anne', 'Ben koydum, bakma öyle. Öğle arası boş durursun, iki test çözersin.'],
       [N, 'Annen elinde bir saklama kabıyla kapıda duruyor. Kapağa sarı bir not yapıştırmış: “Altı dolma. Biri kimseye.”'],
       ['anne', 'Dayın aradı dün akşam. Tapuda sözleşmeli kadro açılacakmış, puanın tutarsa konuşurmuş. Ben bir şey demiyorum, aklında olsun.'],
-      [N, 'Baban koltukta gazetesini katlıyor. Otuz yıl postacılık yapmış, emekli olalı üç yıl oldu. Sana bakmıyor ama dinliyor.'],
+      [N, 'Baban koltukta gazetesini katlıyor; gözlüğü burnunun ucunda, terliğinin biri ayağından çıkmış. Kırk yıl postacılık yapmış, emekli olalı üç yıl oldu. Sana bakmıyor ama dinliyor.'],
       ['baba', 'Bırak hanım, çocuğun ilk günü.'],
       [N, 'Kabı sığdırmak için kitabı yerinden oynatman gerekiyor.']],
       ipucu: 'Bu kitap bu evde bir kitaptan fazlası. Nereye koyduğuna annen de baban da bakıyor.',
@@ -63,7 +63,7 @@ export const bolum1 = {
       next: 'a1' },
 
     a1: { set: 'sokak', on: ['defne'], lines: [
-      [N, 'Karaköy, sabah sekiz. Rıhtım Han dört katlı, taş bir bina; kapısının üstünde 1911 yazıyor.'],
+      [N, 'Karaköy, sabah sekiz. Rıhtım Han dört katlı, taş bir bina; kapısının üstünde 1911 yazıyor. Giriş katında bir hırdavatçı kepenk açıyor, kaldırımda simitçi tablasını kuruyor.'],
       [N, 'Asansörün kapısına sararmış bir kâğıt yapıştırılmış: “Bakımdadır. Mart 2019.” Kavanoz Reklam dördüncü katta.'],
       [N, 'Merdivene adım attığın anda arkandan hızlı topuk sesleri geliyor. Elinde çelik bir termos olan, saçını sıkı sıkı toplamış bir kız sana yetişiyor.'],
       ['defne', 'Kavanoz’a mı? Ben de. Defne. Stajyer.'],
@@ -87,9 +87,9 @@ export const bolum1 = {
       next: 'a2' },
 
     a2: { set: 'ofis', on: ['nurten'], lines: [
-      [N, 'İlk gördüğün şey resepsiyondaki kocaman cam kavanoz oluyor. İçi katlanmış kâğıtlarla dolu, önündeki tabelada “Fikir Kavanozu” yazıyor.'],
+      [N, 'İçeri girince ilk gözüne çarpan, resepsiyondaki kocaman cam kavanoz. İçi katlanmış kâğıtlarla dolu, önündeki tabelada “Fikir Kavanozu” yazıyor.'],
       [N, 'Tabelanın altında daha küçük harflerle bir not var: “Aklına geleni yaz, at. Kimse okumayacak. Ya da herkes okuyacak.”'],
-      [N, 'Ofis tek, uzun bir oda. Taş duvarlar, büyük pencereler, camın ardında Haliç. Köşedeki yazıcının üstünde gri, tombul bir kedi uyuyor.'],
+      [N, 'Ofis tek, uzun bir oda. Taş duvarlar, büyük pencereler, camın ardında Haliç. Pervazda kurumuş bir fesleğen, duvarlarda eski kampanyaların çerçeveli afişleri var. Köşedeki yazıcının üstünde gri, tombul bir kedi uyuyor.'],
       ['nurten', 'O Brif. Ofisin kedisi. Yazıcı ısınınca üstüne yatar, bir şey basacaksanız önce onu kaldırın.'],
       [N, 'Kapının dibindeki masada oturan kadın Nurten Abla. Yirmi altı yıldır burada muhasebeci; maaşlar, sigortalar, mesai çizelgesi onda. Önüne bir yığın kâğıt koyuyor.'],
       ['nurten', 'Sigorta, banka, gizlilik sözleşmesi. Hepsini imzalayacaksın evladım.'],
@@ -105,7 +105,7 @@ export const bolum1 = {
       ['nurten', 'Selma Hanım kurdu burayı, iki masayla. Ben üçüncü masaydım. Bu kavanozu yirmi beş yılda üç kere yıkadık, düşün.', 'nurten_dinle'],
       [N, 'Nurten Abla omuz silkiyor ama kutuyu geri çekmiyor. Defne öbür masadan sana küçük bir baş selamı veriyor.', 'nurten_lokum'],
       ['nurten', 'Bir gün çok iyi, bir gün kırmızı kalem. Ama kimseyi kayırmaz. Bu ofiste ondan başka öyle biri yok.', 'nurten_kaan'],
-      ['nurten', 'Bir de şunu yaz bir yere: yazıcıyı kendi adınla kullanamazsın daha, hesabın açılmadı. Misafir girişiyle basarsın, şifresi 1907.'],
+      ['nurten', 'Bir de şunu yaz bir yere: yazıcıyı daha kendi adınla kullanamazsın, hesabın açılmadı. Misafir girişiyle basarsın, şifresi 1907.'],
       [N, 'Kapı açılıyor, önce simit kokusu giriyor, sonra elinde koca bir poşetle bıyıklı bir adam. Kırk yaşlarında, gömleğinin kolları sıvalı.'],
       ['tolga', 'Günaydın Kavanoz! Simitler benden. Aa, yeni yüzler. Hoş geldiniz çıraklar, ben Tolga. Metin yazarıyım, on dört yıldır buradayım.'],
       [N, 'Tolga herkese simit dağıttıktan sonra kendi kupasına çay dolduruyor. Kupanın üstünde kırmızı harflerle “DÜNYANIN EN İYİ ABİSİ” yazıyor, kulpu kırılıp yapıştırılmış.'],
@@ -114,7 +114,7 @@ export const bolum1 = {
       next: 'a3' },
 
     a3: { set: 'ofis', on: ['kaan', 'defne'], lines: [
-      [N, 'İçeri giren adam otuz yaşlarında. Siyah ceket, siyah tişört, kolunun altında bir dizüstü bilgisayar. Kimseye bakmadan pencerenin önündeki masaya gidiyor.'],
+      [N, 'İçeri giren adam otuz yaşlarında. Siyah ceket, siyah tişört, boyası atmış spor ayakkabılar; kolunun altında bir dizüstü bilgisayar. Kimseye bakmadan pencerenin önündeki masaya gidiyor.'],
       ['kaan', 'Stajyerler. İkiniz de gelin.'],
       [N, 'Defne’yle masanın önünde ayakta duruyorsunuz. Adam cebinden kırmızı bir keçeli kalem çıkarıp kapağını dişleriyle açıyor.'],
       ['kaan', 'Kaan. Kreatif grup başkanıyım. Mutfakta bir çay ocağı var; kapağı kırık, bir gözü çalışmıyor.'],
@@ -161,7 +161,7 @@ export const bolum1 = {
       [N, 'Sıkışan kâğıdı birlikte çekiyorsunuz. Kâğıt Kaan’ın yarım kalmış bir taslağı. Defne hemen katlayıp makinenin üstüne koyuyor.'],
       ['defne', 'Okumadık. Bir kural bu.'],
       ['defne', 'İkinci kural, birbirimizin ayağına basmayacağız. Üç ay sonra kim kalırsa kalsın, temiz kalsın.'],
-      [N, 'Termosunun kapağını açıyor. Tarçınlı bir çay kokusu yayılıyor.'],
+      [N, 'Termosunun kapağını açıyor; termosun üstünde kenarı ezilmiş bir eczane logosu var. Tarçınlı bir çay kokusu yayılıyor.'],
       ['defne', 'Peki biz neyiz? Rakip mi, ortak mı? Söyle, ona göre çayı paylaşırım.']],
       ipucu: 'Defne ne cevap verirsen ona göre davranacak. Üç ay boyunca.',
       choices: [
@@ -180,8 +180,8 @@ export const bolum1 = {
 
     a5: { set: 'ofis', on: ['selma', 'kaan', 'tolga', 'nurten'], lines: [
       [N, 'İçeri giren kadın altmışlarında. Kısa, gümüş rengi saçları var, gözlüğü başının üstünde, ayağında yün terlikler. Herkes ayağa kalkıyor.'],
-      [N, 'Selma Hanım, Kavanoz’un kurucusu. Kavanozun önünde durup içinden rastgele bir kâğıt çekiyor, okuyup geri atıyor.'],
-      ['selma', 'Yeni müşterimiz Yalınkat Çay. Rizeli, altmış yıllık bir aile şirketi, gençlere ulaşmak istiyorlar. Final sunumu yedi hafta sonra.'],
+      [N, 'Selma Hanım, Kavanoz’un kurucusu. Elinde yarısı içilmiş bir bardak çay, bileğinde ince bir bilezik var. Kavanozun önünde durup içinden rastgele bir kâğıt çekiyor, okuyup geri atıyor.'],
+      ['selma', 'Yeni müşterimiz Yalınkat Çay. Rizeli, altmış yıllık bir aile şirketi, gençlere ulaşmak istiyorlar. Final sunumu beş hafta sonra, ayın on dokuzunda.'],
       ['selma', 'İki stajyerimiz var, deneme süresi bitince biri kalacak. Bunu saklamayacağım, siz de saklamayın.'],
       [N, 'Sonra gözlüğünü indirip sana bakıyor.'],
       ['selma', 'Sen neden buradasın?']],
@@ -201,7 +201,7 @@ export const bolum1 = {
       next: 'a6' },
 
     a6: { set: 'kafe', on: ['arda'], lines: [
-      [N, 'Köşe Kahve hanın tam altında. Küçük bir yer; dört masa, bir tezgâh, camda tebeşirle yazılmış bir menü.'],
+      [N, 'Köşe Kahve hanın tam altında. Küçük bir yer; dört masa, bir tezgâh, camda tebeşirle yazılmış bir menü. Kahve makinesinin buharı camı buğulamış.'],
       [N, 'Tezgâhın arkasındaki çocuğu tanıyorsun. Arda. Üniversitede iki yıl birlikteydiniz. Eskişehir’den sonra İstanbul’a birlikte gelecektiniz, otobüs kalkarken o peronda kalmıştı.'],
       [N, 'İki yıldır konuşmadınız. Şimdi elinde bir bardak, kulağının arkasında ucu kemirilmiş bir kalemle sana bakıyor.'],
       ['arda', 'Sütlü, şekersiz, çok sıcak. Hâlâ öyle mi?']],
@@ -220,7 +220,7 @@ export const bolum1 = {
       next: 'a6c' },
 
     a6c: { set: 'ofis', on: ['tolga', 'kaan'], lines: [
-      [N, 'Masana dönüp çantanı açtığın anda turuncu kitap kayıp yere düşüyor. Kapağı açılıyor, içindeki deneme sınavı kâğıtları yere dağılıyor.'],
+      [N, 'Masana dönüp çantanı açtığın anda turuncu kitap kayarak yere düşüyor. Kapağı açılıyor, içindeki deneme sınavı kâğıtları yere dağılıyor.'],
       [N, 'Tolga eğilip kitabı alıyor, kapağını yüksek sesle okuyor: “KPSS Genel Kültür.” Ofiste birkaç kafa kalkıyor.'],
       ['tolga', 'Vay, çırağın bir B planı var.'],
       [N, 'Kaan camlı odanın kapısında duruyor. Kitaba bir an bakıyor, sonra sana.']],
@@ -234,16 +234,16 @@ export const bolum1 = {
       ['tolga', 'Bizimki de hâlâ “Gel bankaya gir” diyor, kırk iki yaşındayım. Annelerin işi bu.', 'kitap_anne'],
       [N, 'Kaan kaşını kaldırıyor. “Dürüst” diyor ve kapıyı kapatıyor. Bunun iyi mi kötü mü olduğunu çıkaramıyorsun.', 'kitap_benim'],
       [N, 'Kitabı alt çekmecene koyuyorsun. Tolga omzuna bir kez vurup masasına dönüyor, kimse bir daha sormuyor.', 'kitap_sus'],
-      [N, 'Yerde kalan son kâğıdı Defne alıp sana uzatıyor. Annenin el yazısıyla bir deneme sınavı: “Türkiye’nin en uzun nehri?” Altına “Kızılırmak” yazılmış ve üç kere çizilmiş.'],
+      [N, 'Yerde kalan son kâğıdı Defne alıp sana uzatıyor. Annenin el yazısıyla bir soru kâğıdı: “Türkiye’nin en uzun nehri?” Altına “Kızılırmak” yazılmış ve üç kere çizilmiş.'],
       [N, 'Defne kâğıdı verirken gülmemek için dudağını ısırıyor.']],
       next: 'a7' },
 
     a7: { set: 'ofis', mood: 'gece', on: ['kaan'], lines: [
-      [N, 'Saat yedi. Ofis boşalmış. Kaan masanın başında, sabahki kâğıtları tek tek geri veriyor.'],
+      [N, 'Saat yedi. Ofiste Defne’yle senden başka kimse kalmamış. Kaan masasının başında, sabahki kâğıtları tek tek geri veriyor.'],
       [N, 'Seninkinin köşesine kırmızı kalemle iki satır yazmış: “Bana satamadın. K.”'],
       [N, 'Defne kendi kâğıdına bakıp çantasını topluyor. Onunkinde de aynı cümle var.'],
       ['kaan', 'İlk fikir herkesin fikridir. Yarın daha iyisini getirin.'],
-      [N, 'Kaan alt çekmeceyi açıp bugünkü kâğıtları içine bırakıyor. Sabah soğuk açılışta gördüğün yığın bu. Yüzlerce “Satmaz.”']],
+      [N, 'Kaan alt çekmeceyi açıp bugünkü kâğıtları içine bırakıyor. Çekmece tıka basa kâğıt dolu. Yüzlerce “Satmaz.”']],
       ipucu: 'Bu çekmecenin bir adı ve bir hikâyesi var. Sormak için geç saati beklemek gerekiyor.',
       choices: [
         { t: '“Kâğıtları neden atmıyorsunuz?”', to: 'a7b', set: 'mezarlik_sor', guven: { kaan: +1 } },
@@ -270,7 +270,7 @@ export const bolum1 = {
       next: 'a8' },
 
     a8: { set: 'ev', mood: 'gece', on: ['anne', 'baba'], lines: [
-      [N, 'Eve döndüğünde masa kurulmuş. Annen kabı açıp dolmaları sayıyor. Altı tane eksiksiz, çünkü yemeye vaktin olmadı.'],
+      [N, 'Eve döndüğünde masa kurulmuş: mercimek çorbası, bir tabak turşu, babanın sevdiği közlenmiş biber. Annen kabı açıp dolmaları sayıyor. Altı tane eksiksiz, çünkü yemeye vaktin olmadı.'],
       ['anne', 'Yemedin mi? Aç mı kaldın bütün gün?'],
       ['anne', 'Patron nasıl? Kadro konusu açıldı mı?', 'k1_anne_dogru'],
       ['anne', 'Kadro için bir kâğıt imzalattılar mı? Sigorta girişin yapıldı mı?', 'k1_anne_sakla'],
@@ -288,7 +288,7 @@ export const bolum1 = {
       [N, 'Odana geçiyorsun. Kapının arkasından annenin babana bir şeyler fısıldadığını duyuyorsun.', 'aksam_kisa'],
       [N, 'Kediyi anlatınca baban gazeteyi bırakıp dinliyor. Yazıcının üstünde uyuduğunu söyleyince gülüyor; bu sefer bıyığı da saklayamıyor.', 'aksam_brif'],
       ['baba', 'Bizim merkezde de bir kedi vardı. Mektup torbalarının üstünde uyurdu. Adı Pul’du.', 'aksam_brif'],
-      [N, 'Saat on bire kırk yedi geçe telefonun titriyor. Kaydetmediğin bir numara.'],
+      [N, 'Saat on biri kırk yedi geçe telefonun titriyor. Kaydetmediğin bir numara.'],
       [N, 'Kaan’dan bir mesaj: “Yarın 08.30. Üçüncü hâlini getir. K.”']],
       next: 'g1arda' },
 

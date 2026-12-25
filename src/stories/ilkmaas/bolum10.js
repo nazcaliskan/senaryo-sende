@@ -132,7 +132,7 @@ export const bolum10 = {
       [N, 'Yedinci sayfadaki “Yalnıkat.” Yazıcının kaydı: perşembe, on dokuz kırk iki, misafir, beş kopya.', 'delil_yazici_kaydi'],
       [N, 'Turnike: Tolga on dokuz ellide çıkmış, mesaiye gece onu yazmış.', 'delil_turnike'],
       [N, 'Kaynak_K’nin on sekizinci fotoğrafı: sızan sayfaların yanında “...EN İYİ ABİSİ.” Kulpta yapıştırıcı izi.', 'delil_kupa'],
-      [N, 'Kanarya: dört son kare. C yalnızca Tolga’ya verildi. Parlak’ın cuma günü gösterdiği son kare C.', 'delil_kanarya'],
+      [N, 'Kanarya: dört son kare. C yalnızca Tolga’ya verildi. Parlak’ın Feride Hanım’a gönderdiği son kare C.', 'delil_kanarya'],
       [N, 'Telefonunu sepetten alıp kaydı açıyorsun. Cem Parlak’ın sesi Demlik’i dolduruyor: “Tolga ucuzdur. Bir okul taksiti, bir bilet, on yıllık bir sessizlik.”', 'delil_cem_kaydi'],
       [N, 'Kimse kıpırdamıyor. Tolga kupasını masaya bırakıyor, kulpu Nurten Abla’ya dönük.'],
       ['tolga', 'Doğru. Bendim. On yıl önce Nurten’in kâğıdını da ben aldım.'],
@@ -181,7 +181,7 @@ export const bolum10 = {
       ipucu: 'Bir fikri sevmenin kanıtı bir dosyada değil, çantanda olabilir.',
       oyun: { tur: 'kanit', kim: 'feride', soru: 'Feride Hanım’a ne gösteriyorsun?', esyalar: [
         { id: 'bardak', ad: 'Dedesinin bardağı', t: 'İlk gün verdiği.', sonuc: 'dogru', tepki: 'Feride Hanım bardağı alıp kenarındaki silik altın çizgiye parmağını sürüyor. “Bir şeyin başı” diyor.' },
-        { id: 'cizim', ad: 'Babanın kuşlu çizimi', t: 'Çantasından kuşlar uçan bir postacı.', sonuc: 'dogru', tepki: 'Feride Hanım çizime uzun uzun bakıyor. “Dedem de postacıyı beklerdi” diyor. “Pencereyi o yüzden açardı belki.”' },
+        { id: 'cizim', ad: 'Babanın kuşlu çizimi', t: 'İnce belli bir bardaktan havalanan üç kuş.', sonuc: 'dogru', tepki: 'Feride Hanım çizime uzun uzun bakıyor. “Dedem de pencereden kuşlara bakardı” diyor. “Çayı soğurken.”' },
         { id: 'kap', ad: 'Annenin saklama kabı', t: 'Kapağında sarı not: “Hepsini ye.”', sonuc: 'dogru', tepki: 'Feride Hanım notu okuyup gülüyor. “Bekleyen bir anne” diyor. “Kampanya bu.”' },
         { id: 'usb', ad: 'USB bellek', t: 'Final_Gercek_v10.', sonuc: 'yanlis', tepki: 'Feride Hanım USB’ye bakıyor. “Bunu zaten gördüm” diyor.' },
         { id: 'kpss', ad: 'KPSS kitabı', t: 'Turuncu, hâlâ açılmamış.', sonuc: 'komik', tepki: 'Feride Hanım kahkahayı basıyor. “Benim annem de koyardı” diyor. “Rize’de.”' }] },
@@ -257,7 +257,7 @@ export const bolum10 = {
     x_cay: { set: 'ofis', on: ['feride', 'nurten', 'selma'], lines: [
       [N, 'Yazıcının kaydını ilk hafta Selma Hanım’a götürmüştün. Selma Hanım bugün bir isim beklemedi; çayı bekledi.', 'k4_kayit_selma'],
       [N, 'Kanarya kurmamıştın. Bu masada kimsenin adı yanmadı, kimsenin adı da temize çıkmadı.', 'k8_tuzak_yok'],
-      [N, 'Nurten Abla’nın dosyasını gizli tutmuştun. Nurten Abla bugün bileğine vurduğu adama bunu da söylemiyor.', 'k5_nurten_gizli'],
+      [N, 'Nurten Abla’nın dosyasını gizli tutmuştun. Nurten Abla bugün de kimseye bir şey demiyor; yalnızca lokum dağıtıyor.', 'k5_nurten_gizli'],
       [N, 'Nurten Abla’yı Selma Hanım’ın kapısına götürmüştün. Bugün ikisi aynı anda “Beş dakika” diyor.', 'k5_nurten_selma'],
       [N, 'Kanıtın yetmeyince geri çekilmiştin. Feride Hanım bunu gördü.', 'isim_geri'],
       [N, 'Kimse konuşmuyor. Demlik kaynıyor.']],
