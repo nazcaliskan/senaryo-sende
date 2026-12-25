@@ -25,7 +25,40 @@ import { N } from '../_ortak.js';
 //   kovaladi / kapiyi_tuttu / adini_seslendi      dehlizde yabancı (adini_seslendi: "Orhan Bey?" deyince bir an durdu)
 // Gizli sayaçlar: iz (defteri_okudu, ismaili_sordu, dokudu), sir (orhani_durdurdu, tayfuna_sus, yaklasti, tebesir_aldi, kovaladi, adini_seslendi).
 
-export const bolum6 = { start: 'f1', nodes: {
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış f0soguk (dehlizde delik, kubbe, kırmızı kurdele); görev g6_havuz, yan g6_yan.
+//   f1a bölündü (son satır f1b’de) -> g6sira (sıra, belgeden zaman çizelgesi): dikişi çözülen bahçe defterinin yedi gecesini sırala
+//     -> g6sira_iyi / g6sira_kotu -> f1b; g6_defter_sirali / g6_defter_karisik f3a’da Salih.
+//   f2a -> g6ara (ara, bahçe plakası): hastaneye dönmeden Salih’in eşyaları (gözlük, şapka, anahtar destesi) -> g6ara_iyi / _kotu -> f2b;
+//     g6_esya_tam / g6_esya_eksik f3’te Salih.
+//   f3a’ya Salih’in büyük harfli notu eklendi (“NERMİN. İYİYİM. BASMA.”; her yolda).
+//   f5 süreli karar (10 sn, varsayılan kerem_eve).
+//   f6 bölündü (ilk kısım f6’da) -> g6kanit (kanıt): Nermin “ondan bir şey getirdin mi?”: Salih’in notu her yolda doğru, hastane
+//     fotoğrafı yanlış, lavanta komik -> g6kanit_iyi / _kotu -> f6k; g6_nermin_inandi / g6_nermin_kaygili f6a’da.
+//   Bayraklar bölüm içinde kalır; Orhan’ın izlerine dokunulmaz, gizemin ipuçları değişmez.
+export const bolum6 = { start: 'f0soguk',
+  onceki: [
+    ['Gece yarısı ızgaranın altından sahte vuruşlar ve bir keski sesi geldi.'],
+    ['Feride’ye söyledin: annesi Leman’dı.', 'feride_soyledi'],
+    ['Feride annesinin adını kendi söyledi: Leman.', 'feride_bekledi'],
+    ['Dikiş kutusundaki yonca başlı pirinç anahtarı sen aldın.', 'anahtar_aldi'],
+    ['Nermin üçüncü basamağın üstünde durdu. Ayağı havada.']],
+  gorevler: [
+    { id: 'g6_havuz', ad: 'Havuzun altında', alt: 'Elli yıllık bir defter, bir kompresör, bir hastane odası. Bugün bahçenin altını kim açacak?',
+      adimlar: [{ id: 'defter', ad: 'İsmail’in defterini aç' }, { id: 'sira', ad: 'Defterin yedi gecesini sırala' }, { id: 'esya', ad: 'Salih’in eşyalarını topla' },
+        { id: 'tayfun', ad: 'Hastanede Tayfun’a bir şey yap' }, { id: 'kerem', ad: 'Kerem’e bir iş ver' }, { id: 'gece', ad: 'Nermin’le gece bir şey yap' },
+        { id: 'tebesir', ad: 'Basamaktaki tebeşire bir şey yap' }, { id: 'golge', ad: 'Dehlizdeki gölgeye bir şey yap' }], gerek: 5,
+      odul: { not: 'Sabah İsmail’in defterinin son sayfasına kurşun kalemle bir satır eklenmişti. Büyük harflerle: “BUGÜN DE BASMADIK.”' } },
+    { id: 'g6_yan', ad: 'Bahçıvanın oğlu', yan: true, alt: 'Salih yatakta. Onun yerine kim tepsi taşıyacak, kim kayık çekecek?',
+      adimlar: [{ id: 'ambulans', ad: 'Salih yere düşünce bir şey yap' }, { id: 'soz', ad: 'Salih’e bir söz ver ya da sor' }, { id: 'nermin', ad: 'Nermin’e Salih’ten bir şey götür' },
+        { id: 'kayik', ad: 'Denizde bir karar ver' }], gerek: 2,
+      odul: { not: 'Hastanede Salih gece hemşireden bir kâğıt istedi. Sabah tepside o kâğıt vardı: “HAVA AÇIK. BEN İYİYİM. SEN DE BASMA.”' } }],
+  nodes: {
+  f0soguk: { set: 'mahzen', mood: 'gergin', soguk: true, lines: [
+    [N, 'Gece yarısı. Dehlizin ortasında taze bir delik. Ötesinde bir kubbe ve kapkara su.'],
+    [N, 'Duvarda kireçle yazılmış bir cümle. Yanında yedi çentik.'],
+    [N, 'Suyun üstünde küçük, kırmızı bir şey yüzüyor.'],
+    [N, 'Bundan önce bir sabah var. Kulübenin kapısında elli yıllık bir defter.']],
+    next: 'f1' },
   f1: { set: 'bahce', bolum: 'Bölüm 6 · Havuzun Altında', mood: 'safak', on: ['salih'], delil: 'bahcivan_defteri', lines: [
     [N, 'Sabah Salih kulübesinin kapısında, elinde elli yıllık bir defterle seni bekliyor. Gece Nermin’in ayağı üçüncü basamağa inmedi; son anda geri çekildi.'],
     [N, 'Defter kalın, yeşil bez kaplı, köşeleri yumuşamış. Kapakta solmuş bir yazı: Bahçe. İsmail. Yani Salih’in babası, bu bahçenin eski bahçıvanı.'],
@@ -44,9 +77,9 @@ export const bolum6 = { start: 'f1', nodes: {
     [N, 'Rıza. Feride’nin babasının adı. Çengelköylü balıkçı Rıza. Bi dakka. Yani küçük hanım Leman, Feride’nin annesi mi?']],
     ipucu: 'Bu defter bir adamın kırk yıl sakladığı tek gece. Sen okursan bilgi, Salih okursa bir baba, fotoğraflarsan bir belge kazanırsın.',
     choices: [
-      { t: 'Defteri al, o haftanın her satırını tek tek oku.', to: 'f1a', set: 'defteri_okudu', guven: { iz: +1 } },
-      { t: '“Sen oku Salih Usta. Babanın sesiyle.”', to: 'f1a', set: 'salih_okudu', guven: { salih: +1 } },
-      { t: 'Sayfaları telefonla tek tek fotoğrafla. Bir avukata lazım olacak.', to: 'f1a', set: 'defteri_cekti' }] },
+      { t: 'Defteri al, o haftanın her satırını tek tek oku.', to: 'f1a', set: 'defteri_okudu', adim: 'g6_havuz.defter', guven: { iz: +1 } },
+      { t: '“Sen oku Salih Usta. Babanın sesiyle.”', to: 'f1a', set: 'salih_okudu', adim: 'g6_havuz.defter', guven: { salih: +1 } },
+      { t: 'Sayfaları telefonla tek tek fotoğrafla. Bir avukata lazım olacak.', to: 'f1a', set: 'defteri_cekti', adim: 'g6_havuz.defter' }] },
 
   f1a: { set: 'bahce', mood: 'safak', on: ['salih'], lines: [
     [N, 'Bir kızın yedi günü, bir bahçıvanın elinden. Yedinci günün kenarına sonradan minicik bir not eklenmiş: “Anahtarı küçük hanıma verdim. Bir gün dönerse.”', 'defteri_okudu'],
@@ -62,6 +95,34 @@ export const bolum6 = { start: 'f1', nodes: {
     ['salih', 'Havuzun kapağı. Babam menteşesini sökmüş. Sonra kapatmış, demirle, harçla. Kimse açmasın diye. Ben elli yıldır üstünden geçiyorum.'],
     [N, 'Gül ağacının tek goncası hâlâ kapalı. Salih dalı eğip bakıyor, bırakıyor. Gonca açılmıyor. Bekleyen gül, derdi Feride’nin annesi.'],
     [N, 'Gün yükseldikçe bahçe tuhaf bir sükûnete bürünüyor; martılar bile alçaktan uçuyor, sanki onlar da bir şeyin geleceğini biliyor.'],
+    [N, 'Salih defteri kapatırken dikişi çözülüyor. Sararmış yapraklar çakıla dağılıyor, rüzgâr birini havuzun kenarına kadar götürüyor.']],
+    next: 'g6sira' },
+
+  // Mini oyun (sıra, belgeden zaman çizelgesi): İsmail’in 1971 sayfaları. Hepsi f1a’da okunan satırlardan.
+  g6sira: { set: 'bahce', mood: 'safak', on: ['salih'], lines: [
+    ['salih', 'Topla. Topla şunları. Babam bunları kırk yıl dikişli tuttu, ben bir sabahta dağıttım.'],
+    [N, 'Yaprakları tek tek kaldırıyorsun. Tarihlerin çoğu silinmiş; kalan satırlar bir haftanın parçaları gibi.'],
+    ['salih', 'Babam her şeyi olduğu sırayla yazardı. Önce gördüğünü, sonra yaptığını. Ankara’yı en son duydu, ama ondan önce yazdı. Çünkü önce oldu.'],
+    [N, 'Salih nefesini topluyor. Göğsünü ovmuyor; ovmamak için ellerini dizlerine bastırıyor.']],
+    ipucu: 'Kız önce kayboluyor, sonra ızgaradan ekmek iniyor. Necdet Bey kâğıtla iniyor, sonra şehirden gidiyor. Kayık en son, yedinci gece.',
+    oyun: { tur: 'sira', soru: 'Bahçe defterinin 1971 sayfalarını sırala.', hata: 3,
+      kartlar: ['On dört kasım: “Küçük hanım yok. Havuzun kapağı kilitli.”', 'Izgaradan aşağıya ekmek iniyor', 'Necdet Bey kâğıtla iniyor, kız imzalamıyor', 'Necdet Bey Ankara’ya gidiyor', 'Yedinci gece: menteşe kesiliyor, kayık Çengelköy’e'],
+      sonucMetni: { dogru: 'Yapraklar sırayla Salih’in dizinde. Salih üstlerine şapkasını koyuyor, rüzgâr almasın diye.', yanlis: 'Kayık ekmekten önce gitmiş, Ankara kızdan önce. Salih yaprakları alıp kendi diziyor, elleri titreyerek.' } },
+    choices: [
+      { t: 'Defterin haftasını sıraladın.', to: 'g6sira_iyi', sonuc: 'dogru', set: 'g6_defter_sirali', adim: 'g6_havuz.sira' },
+      { t: 'Yapraklar karıştı.', to: 'g6sira_kotu', set: 'g6_defter_karisik' }] },
+
+  g6sira_iyi: { set: 'bahce', mood: 'safak', on: ['salih'], lines: [
+    ['salih', 'Yedi gece. Ben otuz yıl bir tepsiyle saydım. Babam yedi geceyle. Aynı hesap.'],
+    [N, 'Salih defteri bir ip parçasıyla bağlıyor; düğümü Nermin’inkine benziyor.']],
+    next: 'f1b' },
+
+  g6sira_kotu: { set: 'bahce', mood: 'safak', on: ['salih'], lines: [
+    [N, 'Salih yaprakları alıp kendi sıralıyor, dudakları kıpırdıyor. Bir yaprağı iki kere yerine koyuyor.'],
+    ['salih', 'Babam da kızardı. Defter karışırsa gün karışır, derdi.']],
+    next: 'f1b' },
+
+  f1b: { set: 'bahce', mood: 'safak', on: ['salih'], lines: [
     [N, 'Bahçe kapısından bir değil, iki motor sesi geliyor: bir kamyonet ve arka camında yelken çıkartması olan küçük, beyaz bir araba.']],
     next: 'f2' },
 
@@ -85,9 +146,9 @@ export const bolum6 = { start: 'f1', nodes: {
     [N, 'Kompresör susuyor ve bahçeye öyle büyük bir sessizlik çöküyor ki Salih’in hırıltılı nefesini duyabiliyorsun.']],
     ipucu: 'Herkes Salih’e koşuyor. Sen de koşacaksın. Ama birinin de bu havuzun başında kalması lazım. Kimin nerede olacağına sen karar ver.',
     choices: [
-      { t: 'Ambulansı ara, Salih’le birlikte hastaneye git.', to: 'f2a', set: 'salihle_gitti', guven: { salih: +1 } },
-      { t: 'Feride’yi Salih’in yanına gönder. Sen kal, havuzu Orhan’dan koru.', to: 'f2a', set: 'orhani_durdurdu', guven: { sir: +1 } },
-      { t: 'Feride’ye bağır: “Sen git onunla!” Sonra Kerem’i ara.', to: 'f2a', set: 'feride_hastane', guven: { feride: +1 } }] },
+      { t: 'Ambulansı ara, Salih’le birlikte hastaneye git.', to: 'f2a', set: 'salihle_gitti', adim: 'g6_yan.ambulans', guven: { salih: +1 } },
+      { t: 'Feride’yi Salih’in yanına gönder. Sen kal, havuzu Orhan’dan koru.', to: 'f2a', set: 'orhani_durdurdu', adim: 'g6_yan.ambulans', guven: { sir: +1 } },
+      { t: 'Feride’ye bağır: “Sen git onunla!” Sonra Kerem’i ara.', to: 'f2a', set: 'feride_hastane', adim: 'g6_yan.ambulans', guven: { feride: +1 } }] },
 
   f2a: { set: 'bahce', mood: 'gergin', on: ['orhan', 'feride'], lines: [
     [N, 'Ambulans on iki dakikada geliyor. On iki dakika Salih’in kocaman, nasırlı, soğuk elini tutuyorsun. Konuşamıyor ama bir ara elini sıkıyor.', 'salihle_gitti'],
@@ -102,6 +163,30 @@ export const bolum6 = { start: 'f1', nodes: {
     [N, 'Kerem’i arıyorsun, ikinci çalışta açıyor. Hiçbir şey sormadan “Geliyorum” diyor, on dakika sonra ambulansın peşinde.', 'feride_hastane'],
     [N, 'Orhan kamyonetin yanında, sırtı dönük, telefonda: “Olmadı. Bir şey oldu. Yaşlı adam. Hayır, hiçbir şey açılmadı.” Kapatıyor.', 'feride_hastane'],
     [N, 'Bahçe boşalıyor. Izgaranın üstünde, yaprakların arasında, kuş yuvası gibi ters dönmüş Salih’in şapkası kalıyor.', '!orhani_durdurdu']],
+    next: 'g6ara' },
+
+  // Mini oyun (ara): hastaneye dönmeden önce bahçede Salih’in eşyaları.
+  g6ara: { set: 'bahce', on: [], lines: [
+    [N, 'Bahçe boş. İşçiler kompresörü bırakıp gitmiş. Salih hastanede eşyasız yatıyor; gözlüğü bile yok.']],
+    ipucu: 'Salih gözlüğünü hep saksının kenarına koyar, şapkasını düştüğü yerde bırakır, anahtarlarını kapının çivisine asar.',
+    oyun: { tur: 'ara', soru: 'Hastaneye dönmeden Salih’in eşyalarını topla.', gerek: 2, hak: 4,
+      noktalar: [
+        { yer: 'sol_saksi', ad: 'Sol saksı', t: 'Saksının kenarında Salih’in gözlüğü. Bir sapı bantlı, camında toprak.' },
+        { yer: 'yol', ad: 'Bahçe yolu', t: 'Yolun ortasında Salih’in şapkası, ters dönmüş. İçinde bir dut yaprağı.' },
+        { yer: 'kapi', ad: 'Bahçe kapısı', t: 'Kapının iç tarafındaki çivide Salih’in anahtar destesi. Otuz anahtar. Hangisi neyi açar, bir o bilir.' },
+        { yer: 'sacak', ad: 'Saçak', bos: true, t: 'Saçakta bir serçe. Salih her sabah ona ekmek kırıntısı bırakırmış. Bugün kırıntı yok; serçe sana bakıyor.' },
+        { yer: 'sag_tarh', ad: 'Sağdaki tarh', bos: true, t: 'Gül fidanları. Salih’in dün budadığı yerde taze bir kesik. Gül bir şey söylemiyor.' }],
+      sonucMetni: { tamam: 'Gözlük cebinde, şapka elinde, anahtarlar avucunda şıkırdıyor. Bekçilik ağırmış.', eksik: 'Elinde yalnızca bir şapka. Gerisini Salih’in kendisi bilir.' } },
+    choices: [
+      { t: 'Salih’in eşyalarını topladın.', to: 'g6ara_iyi', sonuc: 'tamam', set: 'g6_esya_tam', adim: 'g6_havuz.esya' },
+      { t: 'Eşyaların yarısı bahçede kaldı.', to: 'g6ara_kotu', set: 'g6_esya_eksik' }] },
+
+  g6ara_iyi: { set: 'bahce', on: [], lines: [
+    [N, 'Anahtarları cebine koyarken biri ötekine çarpıp çınlıyor. Otuz yılın sesi bir avuçta.']],
+    next: 'f2b' },
+
+  g6ara_kotu: { set: 'bahce', on: [], lines: [
+    [N, 'Şapkayı koltuğunun altına alıyorsun. Gerisini aramaya vakit yok; kayıkhanede biri bekliyor.']],
     next: 'f2b' },
 
   f2b: { set: 'bahce', bolum: 'Öğle', on: ['nermin'], lines: [
@@ -126,6 +211,8 @@ export const bolum6 = { start: 'f1', nodes: {
     [N, 'Salih iki yastığa yaslanmış; burnunda hortum, kolunda serum, şapkası yok, beyaz saçları yastığa dağılmış. Bir anda hem küçülmüş hem yaşlanmış.', 'salihle_gitti'],
     [N, 'Salih iki yastığa yaslanmış. Feride yanında, şapka dizinde; seni görünce kalkıp yer veriyor ama çıkmıyor.', '!salihle_gitti'],
     ['salih', 'Geldin. Bahçe nasıl? Havuz?'],
+    ['salih', 'Gözlüğümü getirmişsin. Şapkamı da. Anahtarlar? Onlar da. Bekçi böyle olur.', 'g6_esya_tam'],
+    ['salih', 'Gözlüğüm yok. Doktoru bulanık görüyorum. İyi; öyle daha az korkutucu.', 'g6_esya_eksik'],
     [N, 'Havuzun kapalı olduğunu söylüyorsun. Salih gözlerini kapatıp bir nefes alıyor ve yüzüne biraz renk geliyor.'],
     ['salih', 'Yarın sabah tepsiyi sen indir. Mercimek. Ekmek. Lokum. Bir de kâğıt. Ne yazacağını sen bil. Ama havayı yaz. Mutlaka havayı yaz. Otuz yıldır bir sabah bile aksatmadım.'],
     ['salih', 'Bir de... üçüncüye basma. Ben yokken o basamak senin. Benim yerime atlayacaksın. Dizlerin iyi mi? İyi. Benimkiler kırk yaşında bitti.'],
@@ -134,9 +221,9 @@ export const bolum6 = { start: 'f1', nodes: {
     [N, 'Mektubu ona geri vermiştin. Şimdi yorganın altından çıkarıyor; hastaneye bile getirmiş, göğsünde tutuyor.', 'mektubu_verdi']],
     ipucu: 'Salih yorgun ve kalbi kırılmaya hazır. Ona ne söylersen, bu yatakta düşünecek; ne sorarsan, son gücüyle cevaplayacak.',
     choices: [
-      { t: 'Söz ver: “Her sabah. Havayı yazacağım. Üçüncüye basmayacağım.”', to: 'f3a', set: 'tepsi_sozu', guven: { salih: +1 } },
-      { t: 'Sor: “Baban Leman’ı nasıl çıkardı? Her şeyi anlat.”', to: 'f3a', set: 'ismaili_sordu', guven: { iz: +1 } },
-      { t: 'Söyle: “Feride’nin annesi Leman’dı. Babanın kurtardığı kız.”', to: 'f3a', set: 'saliha_feride', guven: { feride: +1 } }] },
+      { t: 'Söz ver: “Her sabah. Havayı yazacağım. Üçüncüye basmayacağım.”', to: 'f3a', set: 'tepsi_sozu', adim: 'g6_yan.soz', guven: { salih: +1 } },
+      { t: 'Sor: “Baban Leman’ı nasıl çıkardı? Her şeyi anlat.”', to: 'f3a', set: 'ismaili_sordu', adim: 'g6_yan.soz', guven: { iz: +1 } },
+      { t: 'Söyle: “Feride’nin annesi Leman’dı. Babanın kurtardığı kız.”', to: 'f3a', set: 'saliha_feride', adim: 'g6_yan.soz', guven: { feride: +1 } }] },
 
   f3a: { set: 'hastane', mood: 'hastane', on: ['salih'], lines: [
     [N, 'Salih’in uzattığı eli tutuyorsun ve bu sefer güçlü sıkıyor; doktorun yasakladığı heyecan parmaklarında.', 'tepsi_sozu'],
@@ -149,6 +236,9 @@ export const bolum6 = { start: 'f1', nodes: {
     ['salih', 'Feride Hanım. Leman’ın kızı. Babamın her bayram gül bıraktığı kapı. Ben otuz yıl o kapının önünden geçtim. Bir kere başımı kaldırıp bakmadım.', 'saliha_feride'],
     [N, 'Salih kapının yanında duran Feride’ye uzun uzun, bir şeyi tanır gibi bakıyor ve elini kaldırıp onu yanına çağırıyor.', 'saliha_feride'],
     ['salih', 'Annenin burnu. Gülerken kırışan. Babamın defterinde bir yerde yazıyor, “küçük hanım gülünce burnu kırışır”. Ben okudum, sana bakmadım. Kör müymüşüm?', 'saliha_feride'],
+    ['salih', 'Babamın yedi gecesini sabah sen sıraya koydun. Ben otuz yılda koyamamıştım.', 'g6_defter_sirali'],
+    [N, 'Salih yastığın altından bağladığı defteri çıkarıp bir yaprağın yerini değiştiriyor. Sabah karışmıştı; hâlâ düzeltiyor.', 'g6_defter_karisik'],
+    [N, 'Salih yastığının altından katlanmış bir kâğıt çıkarıp sana uzatıyor. Büyük, titrek harfler: “NERMİN. İYİYİM. BASMA.” “Tepsiye koy” diyor.'],
     [N, 'Pencerenin dışında otopark, ötesinde bir dilim Boğaz. Salih yalının buradan görünmediğini biliyor ama yine de o dilime bakıyor.'],
     [N, 'Hemşire kapıyı tıklatıyor; ziyaret saati bitti demek için değil, elinde çiçekle kibar bir beyin geldiğini söylemek için.']],
     next: 'f4' },
@@ -170,9 +260,9 @@ export const bolum6 = { start: 'f1', nodes: {
     [N, 'Kerem’e yabancının izini anlatmıştın ve o sabah arabada Kerem’in telefonu titremişti. Tayfun bu cümleyi kimden duydu?', 'kereme_iz']],
     ipucu: 'Tayfun bir şey biliyor ve bunu sana göstermekten çekinmiyor. Ona elindekini göstermek de bir hamle, susmak da.',
     choices: [
-      { t: 'Söyle: “İsmail’in defterini bulduk. Bin dokuz yüz yetmiş bir. Babanız.”', to: 'f4a', set: 'tayfuna_defter' },
-      { t: 'Sus. Kolundaki mavi tozu, ellerini, ayakkabılarını izle.', to: 'f4a', set: 'tayfuna_sus', guven: { sir: +1 } },
-      { t: 'Kapıyı aç: “Salih Usta’nın dinlenmesi lazım. Lütfen.”', to: 'f4a', set: 'tayfunu_kovdu', guven: { salih: +1 } }] },
+      { t: 'Söyle: “İsmail’in defterini bulduk. Bin dokuz yüz yetmiş bir. Babanız.”', to: 'f4a', set: 'tayfuna_defter', adim: 'g6_havuz.tayfun' },
+      { t: 'Sus. Kolundaki mavi tozu, ellerini, ayakkabılarını izle.', to: 'f4a', set: 'tayfuna_sus', adim: 'g6_havuz.tayfun', guven: { sir: +1 } },
+      { t: 'Kapıyı aç: “Salih Usta’nın dinlenmesi lazım. Lütfen.”', to: 'f4a', set: 'tayfunu_kovdu', adim: 'g6_havuz.tayfun', guven: { salih: +1 } }] },
 
   f4a: { set: 'hastane', mood: 'hastane', on: ['salih', 'tayfun'], lines: [
     [N, 'Tayfun’un yüzü kımıldamıyor, ama cebindeki çakmağı tutan eli kaskatı. Bir saniye, iki.', 'tayfuna_defter'],
@@ -189,7 +279,7 @@ export const bolum6 = { start: 'f1', nodes: {
     [N, 'Salih gözüyle buketi gösteriyor: atın. Feride krizantemleri çöpe götürürken aralarından boş bir kart düşüyor. Üstünde sadece mavi bir parmak izi.']],
     next: 'f5' },
 
-  f5: { set: 'hastane', mood: 'hastane', on: ['kerem'], lines: [
+  f5: { set: 'hastane', mood: 'hastane', on: ['kerem'], sure: 10, lines: [
     [N, 'Koridorda Kerem, elinde iki karton bardak çay ve kolunun altında evden getirdiği bir yastıkla bekliyor; hastanenin yastıkları sertmiş.'],
     ['kerem', 'Merdivende Tayfun Bey’le karşılaştım. Beni görünce gülümsedi. Hiç böyle gülümsememişti. Bana “Aferin” dedi. Neye aferin, bilmiyorum.'],
     [N, 'Kerem yine ilk günkü bol ceketinde; kolları ellerinin yarısını örtüyor. Babasının ceketini giymiş çocuk gibi.'],
@@ -201,9 +291,9 @@ export const bolum6 = { start: 'f1', nodes: {
     [N, 'Kerem bir gece kıskandığını söylemişti. Bu akşam yüzünde kıskançlık yok; bir şeyi düzeltmek isteyen birinin yüzü var.', 'kerem_disarida']],
     ipucu: 'Kerem bir şey yapmak istiyor. Ona bir iş verirsen bir ortak, bir nöbet verirsen bir dost kazanırsın; onu dinlenmeye gönderirsen, kendi başına ne yapacağını bilmezsin.',
     choices: [
-      { t: '“Teras Mimarlık’ı araştır. Kimin şirketi, kimin ortağı.”', to: 'f5a', set: 'kerem_arastir', guven: { kerem: +1 } },
-      { t: '“Bu gece Salih’in yanında sen kal. Ben yalıya döneyim.”', to: 'f5a', set: 'kerem_nobet', guven: { salih: +1 } },
-      { t: '“Eve git, dinlen. Yarın konuşuruz.”', to: 'f5a', set: 'kerem_eve' }] },
+      { t: '“Teras Mimarlık’ı araştır. Kimin şirketi, kimin ortağı.”', to: 'f5a', set: 'kerem_arastir', adim: 'g6_havuz.kerem', guven: { kerem: +1 } },
+      { t: '“Bu gece Salih’in yanında sen kal. Ben yalıya döneyim.”', to: 'f5a', set: 'kerem_nobet', adim: 'g6_havuz.kerem', guven: { salih: +1 } },
+      { t: '“Eve git, dinlen. Yarın konuşuruz.”', to: 'f5a', set: 'kerem_eve', adim: 'g6_havuz.kerem', varsayilan: true }] },
 
   f5a: { set: 'hastane', mood: 'hastane', on: ['kerem'], lines: [
     ['kerem', 'Teras. Kartviziti bende de var. Ticaret sicilini çekerim. Bir avukat arkadaşım var, Zeynep. Okuldan. Bana bir iyilik borçlu. Yani ben ona borçluyum ama o bunu bilmiyor.', 'kerem_arastir'],
@@ -242,14 +332,41 @@ export const bolum6 = { start: 'f1', nodes: {
     [N, 'Kâğıdı göğsüne bastırıyor, sonra tepsiyi alıp tezgâhın yanına bırakıyor ama dokunmuyor; elleri titriyor.'],
     ['nermin', 'Kompresörü duydum. Sabah. Tezgâhın telleri titredi. Sonra sustu. Sonra ambulans. Ambulansın sesini otuz yılda üç kez duydum. Her seferinde birinin öldüğünü öğrendim.'],
     ['nermin', 'Gitmek istiyorum. Onu görmek. Bir hastaneye. Işık, insanlar, koridorlar. Gidemem. Biliyorum gidemem. Ama bir yolu olmalı. Otuz yıldır her şeyin bir yolunu buldum. Bunun da olmalı.'],
+    [N, 'Nermin bir adım yaklaşıyor. Eşiğin çizgisine kadar, bir adım ötesine değil.']],
+    next: 'g6kanit' },
+
+  // Mini oyun (kanıt): Nermin Salih’ten bir işaret istiyor. Salih’in notu f3a’da her yolda verildi.
+  g6kanit: { set: 'mahzen', mood: 'gece', on: ['nermin'], lines: [
+    ['nermin', 'Ondan bir şey getirdin mi? Kâğıdını değil, senin kâğıdın bu. Onun bir şeyini. İyi olduğunu ben göreyim.']],
+    ipucu: 'Nermin otuz yıldır Salih’in iyi olup olmadığını yazısından okur.',
+    oyun: { tur: 'kanit', kim: 'nermin', soru: 'Nermin’e ne gösteriyorsun?', esyalar: [
+      { id: 'not', ad: 'Salih’in notu', t: 'Hastanede yastığının altından çıkardı. Büyük, titrek harfler: “NERMİN. İYİYİM. BASMA.”', sonuc: 'dogru', tepki: 'Nermin kâğıdı ışığa tutuyor. Harflerin üstünde parmağını gezdiriyor. “Titrek” diyor. “Ama büyük. Büyük yazıyorsa iyidir.”' },
+      { id: 'foto', ad: 'Salih’in hastane fotoğrafı', t: 'Telefonunda. Salih yastıklara yaslanmış, burnunda hortum, kolunda serum.', sonuc: 'yanlis', tepki: 'Nermin ekrana bakıp gözünü kapatıyor. “Kapat” diyor. “Görmek istediğim bu değildi.”' },
+      { id: 'lavanta', ad: 'Tepsideki lavanta', t: 'Salih gibi koydun. Gülün dibinden kopardın.', sonuc: 'komik', tepki: 'Nermin lavantayı kokluyor. “Bahçeden” diyor. “Ama lavanta Salih’in iyi olduğunu söylemez. Lavanta hep iyidir.”' }],
+      sonucMetni: { dogru: 'Nermin kâğıdı tezgâhın kenarına, kirkitin yanına koyuyor. Elleri titremiyor artık.', yanlis: 'Nermin sırtını dönüyor. Tezgâhın tellerine dokunuyor, çalmıyor.', komik: 'Nermin gülüyor; kısa, burnundan. Ama gözü hâlâ soru soruyor.' } },
+    choices: [
+      { t: 'Nermin Salih’in iyi olduğuna inandı.', to: 'g6kanit_iyi', sonuc: 'dogru', set: 'g6_nermin_inandi', adim: 'g6_yan.nermin' },
+      { t: 'Nermin’in içi rahatlamadı.', to: 'g6kanit_kotu', set: 'g6_nermin_kaygili' }] },
+
+  g6kanit_iyi: { set: 'mahzen', mood: 'gece', on: ['nermin'], lines: [
+    ['nermin', 'Basma. Otuz yıldır bana bunu yazan tek kişi. Hastaneden bile yazmış.'],
+    [N, 'Kâğıdı katlayıp göğsüne değil, bileğindeki düğümün altına sıkıştırıyor.']],
+    next: 'f6k' },
+
+  g6kanit_kotu: { set: 'mahzen', mood: 'gece', on: ['nermin'], lines: [
+    [N, 'Nermin tezgâhın başına dönüyor, kirkiti alıyor, bırakıyor. Bir kere, bir kere daha.'],
+    ['nermin', 'Bir hortum, bir serum. Ambulansın sesi gibi. Bunu da üç kere gördüm.']],
+    next: 'f6k' },
+
+  f6k: { set: 'mahzen', mood: 'gece', on: ['nermin'], lines: [
     [N, 'Senin ve Nermin’in bileğindeki söz düğümlerine ikiniz de bakıyorsunuz. Bir hafta, demişti; bugün üçüncü gün.', 'nermine_soz'],
     [N, 'Nermin tepsideki lavantayı kokluyor. “Salih her sabah getirirdi. Kokusundan bahçeden mi pazardan mı anlardım. Bu bahçeden, gülün dibinden.”'],
     [N, 'Tezgâhtaki yarım halıda, merdivenin başındaki fenerli figürün yanına son iki günde iri, şapkalı, bir bastona dayanmış bir gölge eklenmiş.']],
     ipucu: 'Nermin Salih’e ulaşmak istiyor. Gece onu denize çıkarabilir, sesini getirebilir ya da onunla kalıp bekleyebilirsin.',
     choices: [
-      { t: '“Kayıkla çıkalım. Hastaneyi denizden görürsün.”', to: 'f6a', set: 'nermin_kayik' },
-      { t: 'Telefonu çıkar, Salih’i ara, Nermin’e uzat.', to: 'f6a', set: 'telefon_salih', guven: { salih: +1 } },
-      { t: '“Bu gece seninle dokuyayım. Yirmi bir vuruşu bana da öğret.”', to: 'f6a', set: 'dokudu', guven: { iz: +1 } }] },
+      { t: '“Kayıkla çıkalım. Hastaneyi denizden görürsün.”', to: 'f6a', set: 'nermin_kayik', adim: 'g6_havuz.gece' },
+      { t: 'Telefonu çıkar, Salih’i ara, Nermin’e uzat.', to: 'f6a', set: 'telefon_salih', adim: 'g6_havuz.gece', guven: { salih: +1 } },
+      { t: '“Bu gece seninle dokuyayım. Yirmi bir vuruşu bana da öğret.”', to: 'f6a', set: 'dokudu', adim: 'g6_havuz.gece', guven: { iz: +1 } }] },
 
   f6a: { set: 'mahzen', mood: 'gece', on: ['nermin'], lines: [
     [N, 'Nermin kayıkhanenin karanlığında küreklere bakıyor. Otuz yıl bu kıyıdan öteye geçmedi. Hastane ise burnun ötesinde.', 'nermin_kayik'],
@@ -262,7 +379,9 @@ export const bolum6 = { start: 'f1', nodes: {
     [N, 'Nermin tezgâha oturup yanındaki tabureyi gösteriyor, kirkiti eline veriyor. Ağır, ahşap, ucu otuz yılın elleriyle parlamış.', 'dokudu'],
     ['nermin', 'Bir düğüm. Bir daha. Sıra bitince kirkiti al. Yirmi bir. Ama sayma. Say ama sayma. Nefes gibi. Eşit. Annem derdi ki acele eden halının deseni kayar.', 'dokudu'],
     [N, 'İlk vuruşun aceleci, ikincisi daha da. Nermin elini elinin üstüne koyuyor; üçüncüyü birlikte vuruyorsunuz. Dördüncü, beşinci, ritim oturuyor.', 'dokudu'],
-    [N, 'Yirmi birin sonunda Nermin kirkiti bırakıyor. “Şimdi farkı duyacaksın. O aceleci sesi bir daha duyunca benim olmadığını bileceksin.”', 'dokudu']],
+    [N, 'Yirmi birin sonunda Nermin kirkiti bırakıyor. “Şimdi farkı duyacaksın. O aceleci sesi bir daha duyunca benim olmadığını bileceksin.”', 'dokudu'],
+    ['nermin', 'Salih’in notu tezgâhta. Basma. Bu gece o kâğıda bakarak dokuyacağım.', 'g6_nermin_inandi'],
+    [N, 'Nermin bir an telefonuna, sonra kapıya bakıyor. Hastane fotoğrafı aklından çıkmıyor; yüzünden belli.', 'g6_nermin_kaygili']],
     route: [['nermin_kayik', 'f7k'], ['', 'f7p']] },
 
   f7k: { set: 'iskele', bolum: 'Gece, denizde', mood: 'gece', on: ['nermin'], lines: [
@@ -279,8 +398,8 @@ export const bolum6 = { start: 'f1', nodes: {
     [N, 'Teknenin adı kıç aynasına beyaz, köşeli, cetvelle çizilmiş gibi eşit aralıklı harflerle yazılmış: TERAS.']],
     ipucu: 'Işık bir deliğe girdi. Yaklaşırsan ne olduğunu görürsün; ama Nermin’i de oraya götürmüş olursun.',
     choices: [
-      { t: 'Kürekleri al. Sessizce yaklaş.', to: 'f8', set: 'yaklasti', guven: { sir: +1 } },
-      { t: 'Nermin’in yüzüne bak. Geri dön, onu odasına götür.', to: 'f8', set: 'nermin_icin_dondu', guven: { salih: +1 } }] },
+      { t: 'Kürekleri al. Sessizce yaklaş.', to: 'f8', set: 'yaklasti', adim: 'g6_yan.kayik', guven: { sir: +1 } },
+      { t: 'Nermin’in yüzüne bak. Geri dön, onu odasına götür.', to: 'f8', set: 'nermin_icin_dondu', adim: 'g6_yan.kayik', guven: { salih: +1 } }] },
 
   f7p: { set: 'mahzen', mood: 'gece', on: ['nermin'], lines: [
     [N, 'Taş duvarlar dünyanın seslerini yutmuş. Sadece sobanın nefesi ve çok uzakta denizin duvara vuruşu.'],
@@ -309,9 +428,9 @@ export const bolum6 = { start: 'f1', nodes: {
     [N, 'Aşağıdan, dehlizin ağzından taşın üstünde kayan bir ayakkabının sesi geliyor, sonra duruyor. Biri seni duymuş.']],
     ipucu: 'Basamakta bir kanıt, dehlizde bir insan. Kanıtı alırsan elinde kalır; beklersen yüzünü görebilirsin; birini çağırırsan yalnız olmazsın.',
     choices: [
-      { t: 'Bıçağın ucuyla tebeşirden kazı, bir zarfa koy.', to: 'f9', set: 'tebesir_aldi', guven: { sir: +1 } },
-      { t: 'Feneri söndür. Karanlıkta, merdivende bekle.', to: 'f9', set: 'pusu' },
-      { t: 'Kerem’e mesaj at: “Gel. Hemen. Mahzen.”', to: 'f9', set: 'tanik_cagirdi', guven: { kerem: +1 } }] },
+      { t: 'Bıçağın ucuyla tebeşirden kazı, bir zarfa koy.', to: 'f9', set: 'tebesir_aldi', adim: 'g6_havuz.tebesir', guven: { sir: +1 } },
+      { t: 'Feneri söndür. Karanlıkta, merdivende bekle.', to: 'f9', set: 'pusu', adim: 'g6_havuz.tebesir' },
+      { t: 'Kerem’e mesaj at: “Gel. Hemen. Mahzen.”', to: 'f9', set: 'tanik_cagirdi', adim: 'g6_havuz.tebesir', guven: { kerem: +1 } }] },
 
   f9: { set: 'mahzen', mood: 'gergin', on: [], lines: [
     [N, 'Mavi tozu bıçakla kazıyıp zarfa, Orhan’ın kartvizitinin yanına koyuyorsun. Zarf biraz ağırlaşıyor.', 'tebesir_aldi'],
@@ -324,9 +443,9 @@ export const bolum6 = { start: 'f1', nodes: {
     [N, 'Bir saniye ikiniz de kımıldamıyorsunuz. Arkada, Nermin’in kapısının ardında kirkit susmuş; Nermin de duymuş, o da bekliyor.']],
     ipucu: 'Bu saniye uzun sürmeyecek. Peşine düşersen bir iz, kapıyı tutarsan bir insan, adını söylersen bir yüz kazanabilirsin.',
     choices: [
-      { t: 'Üstüne yürü. Dehlize kadar kovala.', to: 'f9a', set: 'kovaladi', guven: { sir: +1 } },
-      { t: 'Nermin’in kapısının önüne geç. Sırtını kapıya daya.', to: 'f9a', set: 'kapiyi_tuttu', guven: { salih: +1 } },
-      { t: 'Sakin sesle seslen: “Orhan Bey?”', to: 'f9a', set: 'adini_seslendi', guven: { sir: +1 } }] },
+      { t: 'Üstüne yürü. Dehlize kadar kovala.', to: 'f9a', set: 'kovaladi', adim: 'g6_havuz.golge', guven: { sir: +1 } },
+      { t: 'Nermin’in kapısının önüne geç. Sırtını kapıya daya.', to: 'f9a', set: 'kapiyi_tuttu', adim: 'g6_havuz.golge', guven: { salih: +1 } },
+      { t: 'Sakin sesle seslen: “Orhan Bey?”', to: 'f9a', set: 'adini_seslendi', adim: 'g6_havuz.golge', guven: { sir: +1 } }] },
 
   f9a: { set: 'mahzen', mood: 'gergin', on: ['kerem?tanik_cagirdi'], lines: [
     [N, 'Merdivenden atlıyorsun, üçüncüyü atlamayı unutmadan. Gölge dönüp dehlize dalıyor ve feneri sallanıp duvarlara çarparak sönüyor.', 'kovaladi'],

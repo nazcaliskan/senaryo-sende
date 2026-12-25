@@ -23,7 +23,39 @@ import { N } from '../_ortak.js';
 // Gizli sayaçlar: sir (vurus_kaydi, plani_gordu, ayakkabiyi_sordu, hamdiye_sordu, kayikhaneye_kostu), iz (havuza_bakti, hamdiye_nermin,
 //   l_hali_aldi, feride_soyledi, tas_atti).
 
-export const bolum5 = { start: 'e1', nodes: {
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış e0soguk (mahzen kapısında havada bir ayak); görev g5_senet, yan g5_yan.
+//   e4 bölündü (ilk kısım e4’te) -> g5kanit (kanıt): Hamdi Salih’in yerine gelen yabancıya bir işaret soruyor; Nermin’in halıya koyduğu
+//     teşekkür düğümü her yolda doğru, l_notu yanlış, dut yaprağı komik -> g5kanit_iyi / g5kanit_kotu -> e4k; g5_hamdi_acik /
+//     g5_hamdi_temkinli e5a’da Hamdi.
+//   e6 -> g5salih (sohbet): dönüşte Salih kulübeden büyük harfle yazıyor -> g5salih_iyi / _kotu -> e6b; g5_salih_yat / _bekle / _sondur
+//     e9’da Salih.
+//   e7 süreli karar (10 sn, varsayılan feride_bekledi: bir şey dememek).
+//   e8a -> g5sira (sıra, koşullardan plan): gece yarısı nöbetinin sırası, Salih’in ve Nermin’in kurallarıyla (Salih oturmadan fener
+//     sönmez, fener sönmeden Nermin çıkmaz, Nermin yerine geçmeden ızgaraya eğilinmez) -> g5sira_iyi / _kotu -> e9; g5_nobet_dogru /
+//     g5_nobet_karisik e9’da. Bayraklar bölüm içinde kalır; gizemin ipuçlarına dokunulmaz.
+export const bolum5 = { start: 'e0soguk',
+  onceki: [
+    ['Gece yarısı, Nermin yanındayken bahçenin altından aceleci yirmi bir vuruş geldi.'],
+    ['Tapuda 1951 şerhi çıktı: yalı kız evlatta kalır, erkek evlat satamaz.'],
+    ['Nermin’e bir hafta söz verdin. Bileklerinizde kırmızı birer düğüm.', 'nermine_soz'],
+    ['Kutunun çift dibinde bir not: “İsmail, gidiyorum. Senet sarnıçta. L.”'],
+    ['Feride’nin annesinin kutusunda bir fotoğraf: “L. 1969.”']],
+  gorevler: [
+    { id: 'g5_senet', ad: 'Kayıp senet', alt: 'Bir kuru havuz, bir mimar, bir halıcı, bir kutu. Senet nerede, kim arıyor?',
+      adimlar: [{ id: 'havuz', ad: 'Havuz için bir şey yap' }, { id: 'orhan', ad: 'Mimarı karşıla' }, { id: 'hamdi', ad: 'Hamdi’ye Salih’in işaretini göster' },
+        { id: 'sevim', ad: 'Hamdi’ye bir şey sor' }, { id: 'meydan', ad: 'İskele meydanında bir şey yap' }, { id: 'anahtar', ad: 'Pirinç anahtara karar ver' },
+        { id: 'nobet', ad: 'Gece nöbetini kur' }, { id: 'ses', ad: 'Izgaranın altındaki sese bir şey yap' }], gerek: 4,
+      odul: { not: 'Sabah Hamdi Salih’e bir koli yolladı. İçinde kök boyalı bardak ve bir not: “Köşe senin. Boş durmasın.”' } },
+    { id: 'g5_yan', ad: 'Otuz yıl, iki kelime', yan: true, alt: 'Salih yerinden kalkamıyor. Onun yerine yürüdüğün yolda kim ne soracak?',
+      adimlar: [{ id: 'yol', ad: 'Çarşıya kiminle gideceğini seç' }, { id: 'selam', ad: 'Salih’in selamını götür' }, { id: 'salih', ad: 'Salih’e cevap yaz' },
+        { id: 'feride', ad: 'Feride’nin yanında dur' }], gerek: 3,
+      odul: { not: 'Gece kulübenin önünde Salih’in şapkası bir taburenin üstünde duruyordu. Altında kömürle iki kelime: “İYİ GİTTİN.”' } }],
+  nodes: {
+  e0soguk: { set: 'mahzen', mood: 'gergin', soguk: true, lines: [
+    [N, 'Gece. Bir mahzen kapısı. Otuz yıldır bu kapıdan inmeyen bir kadın eşikte duruyor.'],
+    [N, 'Üçüncü basamağın üstünde bir ayak. Havada. Bir saniye, iki, üç.'],
+    [N, 'Bundan önce kuru bir havuz var, ızgaranın kenarında taze taş tozu.']],
+    next: 'e1' },
   e1: { set: 'bahce', bolum: 'Bölüm 5 · Kayıp Senet', mood: 'safak', on: ['salih', 'nermin'], lines: [
     [N, 'Şafakta Salih’i kuru havuzun başında buluyorsun. Bütün gece orada oturmuş: sırtı taş kenarda, fener sönmüş, şapkası dizinde.'],
     [N, 'Havuz eski, sığ, yosunlu. Ortada paslı bir fıskiye borusu, dipte yaprakların altında demir bir ızgara. Lağım ağzı gibi. Ama bahçede lağım ne arar?'],
@@ -40,9 +72,9 @@ export const bolum5 = { start: 'e1', nodes: {
     ['salih', 'Bugün mimar gelecek. Tayfun Bey’in adamı. Kayıkhaneyi görmek istiyor. Ben görmesini istemiyorum. Ama bekçi artık sensin.']],
     ipucu: 'Bu ızgaranın altında bir oda var. Sesi kaydedersen bir kanıt, Salih’e sorarsan bir hatıra, eğilip bakarsan bir derinlik bulursun.',
     choices: [
-      { t: 'Telefonunu ayarla: bu gece vuruşları kaydedeceksin, saniyesi saniyesine.', to: 'e1a', set: 'vurus_kaydi', guven: { sir: +1 } },
-      { t: 'Salih’e sor: “Bu evin bir sarnıcı mı var?”', to: 'e1a', set: 'sarnici_sordu', guven: { salih: +1 } },
-      { t: 'Feneri yak, ızgaranın arasından aşağıya bak.', to: 'e1a', set: 'havuza_bakti', guven: { iz: +1 } }] },
+      { t: 'Telefonunu ayarla: bu gece vuruşları kaydedeceksin, saniyesi saniyesine.', to: 'e1a', set: 'vurus_kaydi', adim: 'g5_senet.havuz', guven: { sir: +1 } },
+      { t: 'Salih’e sor: “Bu evin bir sarnıcı mı var?”', to: 'e1a', set: 'sarnici_sordu', adim: 'g5_senet.havuz', guven: { salih: +1 } },
+      { t: 'Feneri yak, ızgaranın arasından aşağıya bak.', to: 'e1a', set: 'havuza_bakti', adim: 'g5_senet.havuz', guven: { iz: +1 } }] },
 
   e1a: { set: 'bahce', mood: 'safak', on: ['salih', 'nermin'], lines: [
     [N, 'Telefonunda bir ses kayıt uygulaması açıyorsun. Nermin ekrana uzaktan bakıyor ve ses dalgaları kıpırdayınca irkiliyor.', 'vurus_kaydi'],
@@ -74,9 +106,9 @@ export const bolum5 = { start: 'e1', nodes: {
     [N, 'İçeriden bakınca görünmüyor; bunu nereden biliyor? Mahzene hiç inmedi. Ya da inmediğini söylüyor.']],
     ipucu: 'Bu adam çok konuşuyor ve çok şey biliyor. Kâğıtlarına bakarsan ne bildiğini, ayakkabısını sorarsan nereden geldiğini görürsün. Onu yönlendirirsen, neyi görmeyeceğine sen karar verirsin.',
     choices: [
-      { t: '“Planınıza bakabilir miyim? Merak ettim.”', to: 'e2a', set: 'plani_gordu', delil: 'plan', guven: { sir: +1 } },
-      { t: 'Onu kayıkhaneden uzaklaştır: “Önce yalının içini gösteririm.”', to: 'e2a', set: 'orhani_yonlendirdi', guven: { salih: +1 } },
-      { t: 'Gülümse: “Güzel ayakkabılar. Denizci misiniz?”', to: 'e2a', set: 'ayakkabiyi_sordu', guven: { sir: +1 } }] },
+      { t: '“Planınıza bakabilir miyim? Merak ettim.”', to: 'e2a', set: 'plani_gordu', adim: 'g5_senet.orhan', delil: 'plan', guven: { sir: +1 } },
+      { t: 'Onu kayıkhaneden uzaklaştır: “Önce yalının içini gösteririm.”', to: 'e2a', set: 'orhani_yonlendirdi', adim: 'g5_senet.orhan', guven: { salih: +1 } },
+      { t: 'Gülümse: “Güzel ayakkabılar. Denizci misiniz?”', to: 'e2a', set: 'ayakkabiyi_sordu', adim: 'g5_senet.orhan', guven: { sir: +1 } }] },
 
   e2a: { set: 'bahce', on: ['orhan', 'salih'], lines: [
     ['orhan', 'Tabii, tabii. Mimarın planı herkese açıktır. Tasarı aşamasında yani.', 'plani_gordu'],
@@ -110,7 +142,7 @@ export const bolum5 = { start: 'e1', nodes: {
     [N, 'Bunu söyleyip duvardan iniyor ve sandalye sallanıyor. Duvarın arkasından, kendi söylediğine kendi kendine gülen bir ses geliyor.']],
     next: 'e3' },
 
-  e3: { set: 'bahce', bolum: 'Öğle', on: ['salih'], lines: [
+  e3: { set: 'bahce', bolum: 'Öğle', on: ['salih', 'nermin'], lines: [
     [N, 'Kulübede Salih Nermin’in son halısını katlıyor: lacivert zemin, kenarda yine dalgalar. Ortada bu sefer merdiven değil, içinde bir yüz olan bir pencere.'],
     ['salih', 'Mevsim halısı. Her mevsim bir tane. Hamdi Usta’ya götürürüm. Kapalıçarşı. Otuz yıldır. Bu mevsim gidemem. Kalbim değil. O adam. Bahçeyi o adama bırakamam.'],
     [N, 'Halıyı katlarken parmakları her düğümün üstünden ezberle geçiyor. Bu halıların hiçbirini o dokumadı ama hepsini o taşıdı.'],
@@ -132,11 +164,11 @@ export const bolum5 = { start: 'e1', nodes: {
     ['salih', 'Tek gitme. Çarşı kalabalık. O adamın arkadaşları olabilir. Kim olursa olsun, birini yanına al.']],
     ipucu: 'Çarşıya kimi götürürsen, Hamdi’nin anlatacakları ona da kalacak. Bazı hikâyeler bir kişiye fazla, iki kişiye az gelir.',
     choices: [
-      { t: 'Feride’yi çağır. Çarşıyı o bilir.', to: 'e4', set: 'carsi_feride', guven: { feride: +1 } },
-      { t: 'Kerem’i ara. Arabası var.', to: 'e4', set: 'carsi_kerem', guven: { kerem: +1 } },
-      { t: 'Tek git. Halı da sır da sende kalsın.', to: 'e4', set: 'carsi_yalniz', guven: { salih: +1 } }] },
+      { t: 'Feride’yi çağır. Çarşıyı o bilir.', to: 'e4', set: 'carsi_feride', adim: 'g5_yan.yol', guven: { feride: +1 } },
+      { t: 'Kerem’i ara. Arabası var.', to: 'e4', set: 'carsi_kerem', adim: 'g5_yan.yol', guven: { kerem: +1 } },
+      { t: 'Tek git. Halı da sır da sende kalsın.', to: 'e4', set: 'carsi_yalniz', adim: 'g5_yan.yol', guven: { salih: +1 } }] },
 
-  e4: { set: 'sokak', bolum: 'Kapalıçarşı', mood: 'normal', on: ['feride?carsi_feride', 'kerem?carsi_kerem'], lines: [
+  e4: { set: 'sokak', bolum: 'Kapalıçarşı', mood: 'normal', on: ['hamdi', 'feride?carsi_feride', 'kerem?carsi_kerem'], lines: [
     [N, 'Kapalıçarşı’nın kubbelerinin altı gündüz bile loş: lambalar, bakır tepsiler, kafanın üstünden uçan çay tepsisi. Bir haftalık sessizlikten sonra kulakların sersemliyor.'],
     [N, 'Feride önden yürüyor, dönüp dönüp bakıyor. Çocukken annesiyle gelirmiş. “Annem hep aynı sokağa saparsa ben o sokağa sapmazdım. Neden, hiç sormadım.”', 'carsi_feride'],
     [N, 'Kerem halıyı omzunda taşımakta ısrar ediyor; üç sokak sonra omuz değiştiriyor, beş sokak sonra sana veriyor. “Ben emlakçıyım, hamal değil. Ama bunu söylediğime utanıyorum.”', 'carsi_kerem'],
@@ -145,13 +177,40 @@ export const bolum5 = { start: 'e1', nodes: {
     [N, 'Halıcılar Çarşısı’nın dibinde, iki dükkân arasına sıkışmış dar bir kapı. Solmuş tabela: Hamdi Halı, 1961.'],
     [N, 'Taburede halıcı Hamdi oturuyor, Salih’in otuz yıldır halılarını sattığı adam: yetmişini geçmiş, bembeyaz bıyıklı, kalın gözlüklü, dizinde baston. Halının saçaklarını tarıyor; gözleri değil, elleri bakıyor.'],
     ['hamdi', 'Bu halıyı tanırım. Kapıdan girmeden tanırım. Kokusundan. Sobayla lavanta. Ama getiren Salih değil.'],
-    [N, 'Gözlüğünü indirip seni bir halının düğümlerini sayar gibi uzun uzun süzüyor.'],
+    [N, 'Gözlüğünü indirip seni bir halının düğümlerini sayar gibi uzun uzun süzüyor.']],
+    next: 'g5kanit' },
+
+  // Mini oyun (kanıt): Hamdi, Salih’in yerine gelen yabancıdan bir işaret istiyor. Nermin’in teşekkür düğümü e3’te her yolda halıda.
+  g5kanit: { set: 'sokak', mood: 'normal', on: ['hamdi', 'feride?carsi_feride', 'kerem?carsi_kerem'], lines: [
+    ['hamdi', 'Salih’in halısını getiren yabancıya ben halı almam evladım. Salih seni gönderdiyse bir işaret verir. Hep verir.'],
+    [N, 'Hamdi bastonunu dizine yatırıp bekliyor. Dükkânın önünden bir çay tepsisi uçarak geçiyor; kimse dökmüyor.']],
+    ipucu: 'Bu halıyı Salih taşıdı ama dokuyan başkası. Dokuyan bu mevsim halıya bir şey ekledi.',
+    oyun: { tur: 'kanit', kim: 'hamdi', soru: 'Hamdi’ye ne gösteriyorsun?', esyalar: [
+      { id: 'dugum', ad: 'Halının kenarındaki düğüm', t: 'Nermin bu sabah söyledi: kenarın altına küçük bir düğüm, bir harf. Teşekkür.', sonuc: 'dogru', tepki: 'Hamdi kenarı kaldırıp düğümü parmağıyla buluyor, uzun uzun okşuyor. “Otuz yılda dokuyan bana ilk kez bir şey söyledi” diyor. Sesi çatallaşıyor.' },
+      { id: 'not', delil: 'l_notu', sonuc: 'yanlis', tepki: 'Hamdi kâğıdı okumadan geri uzatıyor. “Bu benim işim değil evladım. Ben düğüm okurum, mektup değil.”' },
+      { id: 'yaprak', ad: 'Kulübeden bir dut yaprağı', t: 'Halının iplerinin arasına takılmış. Salih’in dutundan.', sonuc: 'komik', tepki: 'Hamdi yaprağı kokluyor. “Dut. Salih’in dutu” diyor. “Ama bir yaprakla kimse kefil olmaz. Dut ağacı da olmaz.”' }],
+      sonucMetni: { dogru: 'Hamdi gözlüğünü siliyor. Şimdi konuşacak.', yanlis: 'Hamdi bastonuna dayanıyor. Halıyı bırakmıyor, seni de.', komik: 'Hamdi gülüyor ama gözlüğünün üstünden bakmaya devam ediyor.' } },
+    choices: [
+      { t: 'Hamdi düğümü tanıdı.', to: 'g5kanit_iyi', sonuc: 'dogru', set: 'g5_hamdi_acik', adim: 'g5_senet.hamdi' },
+      { t: 'Hamdi temkinli kaldı.', to: 'g5kanit_kotu', set: 'g5_hamdi_temkinli' }] },
+
+  g5kanit_iyi: { set: 'sokak', mood: 'normal', on: ['hamdi', 'feride?carsi_feride', 'kerem?carsi_kerem'], lines: [
+    [N, 'Hamdi düğümün üstüne bir saniye avucunu koyuyor, bir sıcaklığı ölçer gibi.'],
+    ['hamdi', 'Salih bu düğümü bilmiyordur. Bilseydi getirmezdi, utanırdı.']],
+    next: 'e4k' },
+
+  g5kanit_kotu: { set: 'sokak', mood: 'normal', on: ['hamdi', 'feride?carsi_feride', 'kerem?carsi_kerem'], lines: [
+    [N, 'Hamdi halının saçaklarını taramaya devam ediyor; elleri bakıyor, gözleri sende.'],
+    ['hamdi', 'Halıyı tanıyorum. Seni tanımıyorum. İkisi aynı şey değil.']],
+    next: 'e4k' },
+
+  e4k: { set: 'sokak', mood: 'normal', on: ['hamdi', 'feride?carsi_feride', 'kerem?carsi_kerem'], lines: [
     ['hamdi', 'Otuz yıl. Her mevsim. Bir gün olsun aksatmadı. Şimdi kucağında halıyla bir yabancı. Salih nerede, evladım?']],
     ipucu: 'Hamdi bir yabancıya sırrını açmaz. Ona ne söylediğin, arka odanın kapısını açıp açmayacağını belirleyecek.',
     choices: [
-      { t: 'Doğruyu söyle: “Kalbi. Yatıyor. Beni o gönderdi.”', to: 'e5', set: 'hamdiye_dogru', guven: { salih: +1 } },
-      { t: 'Geçiştir: “İşi vardı. Selamı var.”', to: 'e5', set: 'hamdiye_yalan' },
-      { t: '“Bu halıları dokuyanı tanıyorum. Nermin’i.”', to: 'e5', set: 'hamdiye_nermin', guven: { iz: +1 } }] },
+      { t: 'Doğruyu söyle: “Kalbi. Yatıyor. Beni o gönderdi.”', to: 'e5', set: 'hamdiye_dogru', adim: 'g5_yan.selam', guven: { salih: +1 } },
+      { t: 'Geçiştir: “İşi vardı. Selamı var.”', to: 'e5', set: 'hamdiye_yalan', adim: 'g5_yan.selam' },
+      { t: '“Bu halıları dokuyanı tanıyorum. Nermin’i.”', to: 'e5', set: 'hamdiye_nermin', adim: 'g5_yan.selam', guven: { iz: +1 } }] },
 
   e5: { set: 'sokak', mood: 'normal', on: ['hamdi', 'feride?carsi_feride', 'kerem?carsi_kerem'], delil: 'l_dugumu', lines: [
     [N, 'Hamdi’nin elleri saçakların üstünde duruyor ve bir süre kımıldamıyor.', 'hamdiye_dogru'],
@@ -172,9 +231,9 @@ export const bolum5 = { start: 'e1', nodes: {
     ['hamdi', 'Sevim Hanım hep bir halı getirirdi, her mevsim, yirmi beş yıl. Sonra bir gün “Ellerim yoruldu Hamdi Bey” dedi. Gelmedi. Bunu satamadım. İlkiydi. Saklıyorum.']],
     ipucu: 'İki halı, iki harf, aynı merdiven. Hamdi sana birini emanet edebilir, bir yüz anlatabilir ya da son ziyaretçisini söyleyebilir.',
     choices: [
-      { t: '“Bu halıyı bana emanet eder misiniz? Birine göstermem lazım.”', to: 'e5a', set: 'l_hali_aldi', guven: { iz: +1 } },
-      { t: '“Sevim Hanım nasıl biriydi? Yüzünü hatırlıyor musunuz?”', to: 'e5a', set: 'sevimi_sordu' },
-      { t: '“Son zamanlarda başka biri bu halıları sordu mu?”', to: 'e5a', set: 'hamdiye_sordu', guven: { sir: +1 } }] },
+      { t: '“Bu halıyı bana emanet eder misiniz? Birine göstermem lazım.”', to: 'e5a', set: 'l_hali_aldi', adim: 'g5_senet.sevim', guven: { iz: +1 } },
+      { t: '“Sevim Hanım nasıl biriydi? Yüzünü hatırlıyor musunuz?”', to: 'e5a', set: 'sevimi_sordu', adim: 'g5_senet.sevim' },
+      { t: '“Son zamanlarda başka biri bu halıları sordu mu?”', to: 'e5a', set: 'hamdiye_sordu', adim: 'g5_senet.sevim', guven: { sir: +1 } }] },
 
   e5a: { set: 'sokak', mood: 'normal', on: ['hamdi', 'feride?carsi_feride', 'kerem?carsi_kerem'], lines: [
     [N, 'Hamdi halıyı bez torbaya geri sarıyor ve sana uzatırken bir an bırakmıyor.', 'l_hali_aldi'],
@@ -187,6 +246,8 @@ export const bolum5 = { start: 'e1', nodes: {
     [N, 'Feride bembeyaz; Hamdi “Sevim” dediğinden beri tek kelime etmedi. Dudakları kıpırdıyor: Sevim, Sevim.', 'carsi_feride'],
     [N, 'Kerem halıya, sonra sana bakıyor. Telefonu titriyor, bakmıyor bile. Beyaz basamağa parmağıyla dokunup çekiyor.', 'carsi_kerem'],
     [N, 'Hamdi Salih’in halısının parasını sayıp bir zarfa koyuyor ve üstüne her zamanki gibi tek bir harf yazıyor: N.'],
+    ['hamdi', 'Teşekkür düğümünü de söyle ona. Dokuyana. Ben de teşekkür ederim, de.', 'g5_hamdi_acik'],
+    [N, 'Hamdi zarfı uzatırken gözü hâlâ sende. Salih’in yerine gelen yabancıya otuz yıllık güvenin ancak yarısını veriyor.', 'g5_hamdi_temkinli'],
     ['hamdi', 'Salih’e söyle. Gelecek mevsim kendisi gelsin. Kalbi kalbimi düşünsün. Ben de yaşlandım.']],
     next: 'e6' },
 
@@ -202,6 +263,37 @@ export const bolum5 = { start: 'e1', nodes: {
     [N, '“Sevim. Neden sordun?” Bir dakika sonra bir mesaj daha geliyor: “Neden sordun? Gel. Hemen gel.”', 'carsi_yalniz'],
     [N, 'Hamdi’nin lafı kulağında: her halıda bir deniz. Feride’nin ilk gece masasındaki roman, kenara yazılmış tek kelime: dalga.'],
     [N, 'Kıyıya yaklaşırken yalının bahçesinde, kuru havuzun başında bir ışık sallanıyor; Salih mi başkası mı, buradan seçemiyorsun.']],
+    next: 'g5salih' },
+
+  // Mini oyun (sohbet): dönüşte Salih kulübeden yazıyor; büyük harfle.
+  g5salih: { set: 'sokak', mood: 'gece', on: [], lines: [
+    [N, 'Telefonun titriyor. Bütün harfler büyük. Salih yazmayı bilir ama küçük harfe güvenmez.']],
+    ipucu: 'Salih yatması gereken bir gece bahçede oturuyor. Ona ne yazarsan, gece yarısı onu öyle bulacaksın.',
+    oyun: { tur: 'sohbet', kim: 'salih', soru: 'Salih yazıyor.', akis: [
+      ['salih', 'HAMDİ NE DEDİ'],
+      ['salih', 'KALBİM İYİ. SORMA. SORDUN BİLİYORUM'],
+      { secenek: [
+        { t: 'Selamını söyledim. Gelecek mevsim kendin gel, dedi.', y: 1, cevap: [['salih', 'GELİRİM. SÖZ VERMEM. VERİRİM']] },
+        { t: 'Parayı zarfa koydu, üstüne N yazdı.', y: 0, cevap: [['salih', 'OTUZ YILDIR AYNI HARF']] },
+        { t: 'Uzun hikâye Salih Usta.', y: -1, cevap: [['salih', 'BEN UZUN HİKAYE SEVMEM. KISA YAZ']] }] },
+      ['salih', 'HAVUZUN BAŞINDA OTURUYORUM. YATMIYORUM. YATMAM'],
+      { secenek: [
+        { t: 'Yat Salih Usta. Ben geliyorum.', y: 1, sonuc: 'yat', cevap: [['salih', 'SEN GELİNCE YATARIM. GEL']] },
+        { t: 'Bekle. Bu gece birlikte dinleriz.', y: 0, sonuc: 'bekle', cevap: [['salih', 'BEKLERİM. OTUZ YIL BEKLEDİM. BİR GECE DAHA']] },
+        { t: 'Feneri söndür, kimseye görünme.', y: -1, sonuc: 'sondur', cevap: [['salih', 'SÖNDÜRDÜM. ŞİMDİ SENİ DE GÖREMİYORUM']] }] },
+      ['salih', 'NERMİN BUGÜN GÜNEŞE BİR ADIM KALDI. GÖRDÜN MÜ. GÖRDÜN']],
+      sonucMetni: { yat: 'Salih tek kelime daha yazıyor: “GEL.” Sonra hiçbir şey.', bekle: 'Salih bir şapka resmi yolluyor. Kendi şapkasının fotoğrafı. Bulanık.', sondur: 'Ekranın son satırı: “KARANLIK İYİ.”' } },
+    choices: [
+      { t: 'Salih’e yatmasını söyledin.', to: 'g5salih_iyi', sonuc: 'yat', set: 'g5_salih_yat', adim: 'g5_yan.salih' },
+      { t: 'Salih’le birlikte dinleyeceksiniz.', to: 'g5salih_iyi', sonuc: 'bekle', set: 'g5_salih_bekle', adim: 'g5_yan.salih' },
+      { t: 'Salih’i karanlıkta bıraktın.', to: 'g5salih_kotu', set: 'g5_salih_sondur' }] },
+
+  g5salih_iyi: { set: 'sokak', mood: 'gece', on: [], lines: [
+    [N, 'Kıyıda havuzun başındaki ışık bir kere sallanıp yerinde duruyor. Bir el feneri, bir selam.']],
+    next: 'e6b' },
+
+  g5salih_kotu: { set: 'sokak', mood: 'gece', on: [], lines: [
+    [N, 'Kıyıda havuzun başındaki ışık sönüyor. Bahçe karanlık. Salih’in nerede oturduğunu artık yalnızca sen biliyorsun.']],
     next: 'e6b' },
 
   e6b: { set: 'sokak', bolum: 'İskele meydanı', mood: 'gece', on: ['tayfun', 'orhan'], lines: [
@@ -213,11 +305,11 @@ export const bolum5 = { start: 'e1', nodes: {
     [N, 'Orhan kalabalığa bakıyor, gözü seninkinin hemen yanından geçiyor. Görmüyor. Ya da görmemiş gibi yapıyor.']],
     ipucu: 'İki adam seni henüz fark etmedi. Bir kanıt alabilir, bir yalanı yüzlerine söyletebilir ya da görünmeden geçebilirsin.',
     choices: [
-      { t: 'Telefonunu çıkar, ikisini birlikte fotoğrafla.', to: 'e6c', set: 'ikisini_cekti', guven: { sir: +1 } },
-      { t: 'Yanlarına git: “İyi akşamlar. Mimarımızla mı çalışıyorsunuz?”', to: 'e6c', set: 'ikisine_selam' },
-      { t: 'Görünmeden geç. Yalıya, Salih’in yanına koş.', to: 'e6c', set: 'eve_kostu', guven: { salih: +1 } }] },
+      { t: 'Telefonunu çıkar, ikisini birlikte fotoğrafla.', to: 'e6c', set: 'ikisini_cekti', adim: 'g5_senet.meydan', guven: { sir: +1 } },
+      { t: 'Yanlarına git: “İyi akşamlar. Mimarımızla mı çalışıyorsunuz?”', to: 'e6c', set: 'ikisine_selam', adim: 'g5_senet.meydan' },
+      { t: 'Görünmeden geç. Yalıya, Salih’in yanına koş.', to: 'e6c', set: 'eve_kostu', adim: 'g5_senet.meydan', guven: { salih: +1 } }] },
 
-  e6c: { set: 'sokak', mood: 'gece', on: ['tayfun', 'orhan'], lines: [
+  e6c: { set: 'sokak', mood: 'gece', on: ['tayfun', 'orhan', 'salih?eve_kostu'], lines: [
     [N, 'Telefon sessizde, flaş kapalı. Buz parıltısının arkasından bir kare, bir kare daha. İkincisinde Tayfun’un eli Orhan’ın göğsünde.', 'ikisini_cekti'],
     [N, 'Telefonu cebine koyuyorsun. Cebinde artık bir ayak izi değil, iki adam var: bir satışın iki tarafı, tek bir karede.', 'ikisini_cekti'],
     [N, 'Yürüyorsun, ikisi aynı anda dönüyor. Orhan’ın gülüşü düğmeye basılmış gibi yüzüne geri geliyor.', 'ikisine_selam'],
@@ -231,7 +323,7 @@ export const bolum5 = { start: 'e1', nodes: {
     [N, 'Siyah araba yalının önünden geçerken yavaşlıyor ama durmuyor. Farları bir an Feride’nin penceresini aydınlatıyor.']],
     next: 'e7' },
 
-  e7: { set: 'kuzguncuk_oda', bolum: 'Akşam', mood: 'gece', on: ['feride'], lines: [
+  e7: { set: 'kuzguncuk_oda', bolum: 'Akşam', mood: 'gece', on: ['feride'], sure: 10, lines: [
     [N, 'Feride’nin evinde bütün kutular yere dökülmüş: fotoğraflar, mektuplar, faturalar, düğme kavanozu. Feride ortalarında bağdaş kurmuş.'],
     [N, 'Bez torbayı halının yanına bırakıyorsun. Feride L düğümlü halıyı kendi N düğümlüsünün yanına seriyor. İki merdiven, iki beyaz basamak yan yana.', 'l_hali_aldi'],
     ['feride', 'İki halı. Bir annenin ve... kimin? İkisi aynı merdiveni dokumuş. Aynı basamağı beyaz bırakmış. Bu bir aile alışkanlığı değil de nedir?', 'l_hali_aldi'],
@@ -249,9 +341,9 @@ export const bolum5 = { start: 'e1', nodes: {
     [N, 'Pencereden yalının karanlık gövdesi görünüyor. Feride’nin annesi otuz yıl bu pencereden kendi doğduğu eve, kendi kapısına bakmış.']],
     ipucu: 'Feride gerçeği bir yerinden tutmuş. Ona tamamını sen verebilirsin, birlikte arayabilirsiniz ya da onun kendi bulmasını bekleyebilirsin.',
     choices: [
-      { t: 'Söyle: “Annen Leman’dı, Feride. Nermin’in halası.”', to: 'e7a', set: 'feride_soyledi', guven: { iz: +1, feride: -1 } },
-      { t: 'Yanına otur: “Birlikte bakalım. Kutuların hepsine.”', to: 'e7a', set: 'birlikte_aradi', guven: { feride: +1 } },
-      { t: 'Bir şey deme. Bekle. O söylesin.', to: 'e7a', set: 'feride_bekledi', guven: { feride: +1 } }] },
+      { t: 'Söyle: “Annen Leman’dı, Feride. Nermin’in halası.”', to: 'e7a', set: 'feride_soyledi', adim: 'g5_yan.feride', guven: { iz: +1, feride: -1 } },
+      { t: 'Yanına otur: “Birlikte bakalım. Kutuların hepsine.”', to: 'e7a', set: 'birlikte_aradi', adim: 'g5_yan.feride', guven: { feride: +1 } },
+      { t: 'Bir şey deme. Bekle. O söylesin.', to: 'e7a', set: 'feride_bekledi', adim: 'g5_yan.feride', varsayilan: true, guven: { feride: +1 } }] },
 
   e7a: { set: 'kuzguncuk_oda', mood: 'gece', on: ['feride'], lines: [
     [N, 'Cümle odanın ortasına düşüyor. Feride önce donuyor, sonra kızarıyor, sonra kızıyor. Sana değil, ama sana dönük.', 'feride_soyledi'],
@@ -282,9 +374,9 @@ export const bolum5 = { start: 'e1', nodes: {
     [N, 'Feride anahtarı avucuna alıp tartıyor ve sana bakıyor; uzatacak mı saklayacak mı, henüz karar vermemiş.']],
     ipucu: 'Bu anahtar bir kapıyı açacak. Kimin cebinde durursa, o kapının önünde o duracak.',
     choices: [
-      { t: '“Ben alayım. Kapıyı bulunca senin için açarım.”', to: 'e8a', set: 'anahtar_aldi', guven: { salih: +1 } },
-      { t: '“Sende kalsın. Annen sana bıraktı.”', to: 'e8a', set: 'anahtar_feridede', guven: { feride: +1 } },
-      { t: '“Kutuya geri koy. Yerini ikimiz biliyoruz.”', to: 'e8a', set: 'anahtar_kutuda' }] },
+      { t: '“Ben alayım. Kapıyı bulunca senin için açarım.”', to: 'e8a', set: 'anahtar_aldi', adim: 'g5_senet.anahtar', guven: { salih: +1 } },
+      { t: '“Sende kalsın. Annen sana bıraktı.”', to: 'e8a', set: 'anahtar_feridede', adim: 'g5_senet.anahtar', guven: { feride: +1 } },
+      { t: '“Kutuya geri koy. Yerini ikimiz biliyoruz.”', to: 'e8a', set: 'anahtar_kutuda', adim: 'g5_senet.anahtar' }] },
 
   e8a: { set: 'kuzguncuk_oda', mood: 'gece', on: ['feride'], lines: [
     [N, 'Feride anahtarı avucuna bırakıyor, ipin ucunu bir an parmağına dolayıp tutuyor, sonra bırakıyor.', 'anahtar_aldi'],
@@ -298,10 +390,41 @@ export const bolum5 = { start: 'e1', nodes: {
     [N, 'Feride bu gece kapıyı çabuk kapatmıyor; bahçeyi geçene kadar seni gözüyle izliyor.', 'kerem_disarida'],
     [N, 'Dün Kerem’i kapıdan göndermiştin. Feride bu gece kapıda “Yarın da gel” diyor, sonra dudağını ısırıyor: “Yani... işler için.”', 'keremi_gonderdi'],
     ['feride', 'Gece yarısı uyuma. Ben de uyumayacağım. Annem... Leman... o havuza bakardı, biliyor musun? Pencereden. Hep havuza. Ben sanırdım çiçek ekmek istiyor.']],
+    next: 'g5sira' },
+
+  // Mini oyun (sıra, koşullardan plan): gece yarısı nöbeti. Salih ve Nermin kurallarını söylüyor.
+  g5sira: { set: 'bahce', mood: 'gece', on: ['salih', 'nermin'], lines: [
+    [N, 'Gece yarısına yirmi var. Kuru havuzun başında üç kişi ve bir fener. Kimse kimseye nerede duracağını söylemedi henüz.'],
+    ['salih', 'Fener yanarsa aşağıdaki görür. Ama ben oturmadan söndürme. Karanlıkta düşerim, sonra iki kişiyi kaldırırsın.'],
+    ['nermin', 'Ben servinin altında dururum. Fener yanarken çıkmam. Otuz yıldır ışığa çıkmadım, bu gece de çıkmam.'],
+    [N, 'Nermin bunu söylerken bir adım geri, kayıkhanenin gölgesine çekiliyor. Salih ona bakmıyor; bakmadan biliyor.'],
+    ['salih', 'Sen de ızgaraya eğileceksin. Kulağını taşa ver. Taş her şeyi söyler.'],
+    ['nermin', 'Ama sen eğilmeden ben yerimde olayım. Aşağıdan biri yukarı bakarsa önce beni görmesin.'],
+    ['salih', 'Battaniye de bende. Taburede. Önce battaniye, sonra ben. Ben yaşlıyım, sırayı ben koyarım.'],
+    [N, 'Bir tabure, bir battaniye, bir fener, bir servi, bir ızgara. Sıraya koy.']],
+    ipucu: 'Salih oturmadan fener sönmez. Fener sönmeden Nermin çıkmaz. Nermin yerine geçmeden sen ızgaraya eğilmezsin.',
+    oyun: { tur: 'sira', soru: 'Gece yarısı nöbetini sırayla kur.', hata: 3,
+      kartlar: ['Salih’i tabureye oturt, battaniyeyi ver', 'Feneri söndür', 'Nermin servinin altına geçsin', 'Izgaranın yanına diz çök, kulağını taşa ver'],
+      sonucMetni: { dogru: 'Bahçe karanlık ve yerli yerinde. Servinin altında bir nefes. Taş soğuk.', yanlis: 'Fener söndüğünde Salih daha ayakta; tabureyi el yordamıyla buluyor. Nermin servinin altına koşarken bir dal çatırdıyor.' } },
+    choices: [
+      { t: 'Nöbeti kurdun.', to: 'g5sira_iyi', sonuc: 'dogru', set: 'g5_nobet_dogru', adim: 'g5_senet.nobet' },
+      { t: 'Nöbet karışık başladı.', to: 'g5sira_kotu', set: 'g5_nobet_karisik' }] },
+
+  g5sira_iyi: { set: 'bahce', mood: 'gece', on: ['salih', 'nermin'], lines: [
+    ['salih', 'Babam da böyle dururdu. Her on dört kasım. Şimdi anlıyorum neyi beklediğini.'],
+    [N, 'Nermin servinin altında başını sallıyor. Karanlıkta bile görüyorsun.']],
+    next: 'e9' },
+
+  g5sira_kotu: { set: 'bahce', mood: 'gece', on: ['salih', 'nermin'], lines: [
+    [N, 'Salih nefesini toparlıyor. Nermin servinin dibinde, bir eli ağaçta, bir eli göğsünde.'],
+    ['salih', 'Olsun. Ben de ilk gece tepsiyi düşürmüştüm. Otuz yıl önce. Kimse duymadı. O duydu.']],
     next: 'e9' },
 
   e9: { set: 'bahce', bolum: 'Gece yarısı', mood: 'gece', on: ['salih', 'nermin'], lines: [
     [N, 'Gece yarısına on var, kuru havuzun başındasın. Salih yanında tabureye oturmuş, battaniyeye sarınmış. Kalbi zayıf, yatması lazım. Dinler mi? Dinlemez.'],
+    ['salih', 'Gel dedin, geldin. Yatmadım ama. Sen gelince yatarım demiştim; yalan söyledim.', 'g5_salih_yat'],
+    ['salih', 'Birlikte dinleriz demiştin. Dinliyoruz. Ben dinlemeyi bilirim. Konuşmayı sen bil.', 'g5_salih_bekle'],
+    ['salih', 'Feneri söndür demiştin. Söndürdüm. İki saattir karanlıkta oturuyorum. Kalbim karanlığı seviyor.', 'g5_salih_sondur'],
     [N, 'Nermin servinin altında. Bu gece tezgâhına inmedi: “Bu gece ben vurmayacağım” dedi, “bu gece onu dinleyeceğim.”'],
     [N, 'Telefonun ekranı avucunda yanıyor; kayıt düğmesi kırmızı, saniyeler akıyor.', 'vurus_kaydi'],
     [N, 'Bahçe sessiz. Feride’nin penceresinde ışık var ve yokuşun başında farları kapalı bir araba duruyor; Kerem mi, başkası mı?'],
@@ -312,13 +435,15 @@ export const bolum5 = { start: 'e1', nodes: {
     [N, 'Tak. Tak. Aralar yine eşit değil. Nermin servinin altında havayı sayıyor, her vuruşta başını sallıyor: yanlış, yanlış.'],
     [N, 'On iki, on üç ve vuruşların altında tek, keskin bir keski sesi; bir parmaklığın taşa girdiği yere vuran bir demir.'],
     ['salih', 'Parmaklık. Söküyor.'],
+    ['salih', 'Bizi görmedi. Fener doğru söndü. Biz onu duyuyoruz, o bizi duymuyor.', 'g5_nobet_dogru'],
+    [N, 'Fener söndürülürken bir kere parlamıştı. Aşağıdaki gördü mü? Keski bir an duruyor, sonra yeniden başlıyor.', 'g5_nobet_karisik'],
     [N, 'Salih kalkmaya çalışıyor, dizleri izin vermiyor; elini göğsüne bastırıp oturuyor. Gözünde tek cümle: bunu ben yapamam, sen yap.'],
     [N, 'Yirmi, yirmi bir, ve vuruşlar duruyor. Keski bir kez daha iniyor, sonra aşağıda bir şeyin sürtündüğü uzun, metalik bir ses geliyor.']],
     ipucu: 'Aşağıdaki seni duymadı. Henüz. Ses yaparsan kaçar, ölçersen öğrenirsin, koşarsan belki yüzünü görürsün.',
     choices: [
-      { t: 'Bağır: “Kim var orada?”', to: 'e9a', set: 'bagirdi', guven: { salih: -1 } },
-      { t: 'Sessizce ızgaraya bir taş bırak, düşüşünü say.', to: 'e9a', set: 'tas_atti', guven: { iz: +1 } },
-      { t: 'Kayıkhaneye koş. Çıkışını kes.', to: 'e9a', set: 'kayikhaneye_kostu', guven: { sir: +1 } }] },
+      { t: 'Bağır: “Kim var orada?”', to: 'e9a', set: 'bagirdi', adim: 'g5_senet.ses', guven: { salih: -1 } },
+      { t: 'Sessizce ızgaraya bir taş bırak, düşüşünü say.', to: 'e9a', set: 'tas_atti', adim: 'g5_senet.ses', guven: { iz: +1 } },
+      { t: 'Kayıkhaneye koş. Çıkışını kes.', to: 'e9a', set: 'kayikhaneye_kostu', adim: 'g5_senet.ses', guven: { sir: +1 } }] },
 
   e9a: { set: 'bahce', mood: 'gece', on: ['salih', 'nermin'], lines: [
     [N, 'Sesin bahçede çınlıyor ve aşağıda her şey bir anda susuyor. Sonra koşan adımlar, su ve uzaklaşan bir motor.', 'bagirdi'],
