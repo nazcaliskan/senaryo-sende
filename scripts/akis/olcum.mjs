@@ -10,7 +10,7 @@
 // Bölüm bitince "Sonraki bölüm"e geçilir ve sonraki bölümün ilk altyazısı görünene kadar ölçülür (bölüm geçişi).
 // Seçimler rastgele (tohumlu), hızlı (0,3-0,8 sn). Dokunma modunda "hızlı okur": parça yazıldıktan sonra
 // 0,3 sn + kelime başına 0,2 sn bekler ve dokunur; ekranda okunacak bir şey yokken 1,2 sn'den sonra sabırsızca dokunur.
-import { tarayiciAc, sunucuAc, playwright } from '../../test/yardim/tarayici.js';
+import { tarayiciAc, sunucuAc, uretimSunucuAc, playwright } from '../../test/yardim/tarayici.js';
 import { bolumBaslat } from '../../test/yardim/oynat.js';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { execSync } from 'node:child_process';
@@ -25,6 +25,12 @@ const SONDAN = bayrak('sondan', '0') === '1';
 // öğeleri, blob adresleri, DOM sayaçları ve chromium memory-infra dökümünden çizim sürecinin ayırıcıları (malloc, skia,
 // partition_alloc, blink_gc, v8, cc, discardable ...). Tek işte (--esz 1) anlamlıdır.
 const AYRINTI = bayrak('ayrinti', '0') === '1';
+// --uretim 1: derlenmiş site (vite build + vite preview; yayındaki gibi) ölçülür, geliştirme sunucusu değil
+const URETIM = bayrak('uretim', '0') === '1';
+// --dpr 3: iPhone kimliğinin piksel oranı (varsayılan 1; gerçek iPhone 13: 3)
+const DPR = +bayrak('dpr', '1');
+// --muzik 1: müzik ve efektler varsayılan düzeyde (0,6 / 0,8; varsayılan ölçüm: kapalı)
+const MUZIK = bayrak('muzik', '0') === '1';
 // --ag 4g | 3g: ağ gecikmesi ve hızı öykünülür (CDP Network.emulateNetworkConditions; yerel sunucu gerçek telefondan
 // çok hızlıdır: ses dosyasının satır başında indirilmesi gibi beklemeler ancak böyle görünür)
 const AG = bayrak('ag', ''), AGLAR = { '4g': { latency: 120, downloadThroughput: 9e6 / 8, uploadThroughput: 3e6 / 8 }, '3g': { latency: 300, downloadThroughput: 1.6e6 / 8, uploadThroughput: 750e3 / 8 } };
@@ -34,7 +40,7 @@ const isler = (argv.length ? argv : VARSAYILAN).map(s => { const [wid, b, cihaz,
 
 const IPHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
 const CIHAZ = {
-  iphone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, userAgent: IPHONE_UA },   // iPhone 13 kadrajı (piksel oranı 1: ölçüm makinesinin belleği kısıtlı; zamanlamayı etkilemez)
+  iphone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: DPR, isMobile: true, hasTouch: true, userAgent: IPHONE_UA },   // iPhone 13 kadrajı (piksel oranı varsayılan 1: ölçüm makinesinin belleği kısıtlı; gerçek oran 3 için --dpr 3)
   masa: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }
 };
 const ESIK = 1.2;                         // ölü zaman eşiği (sn)
@@ -99,6 +105,10 @@ function bellekIzci() {
   window.Image.prototype = OImage.prototype;
   const ce = Document.prototype.createElement;
   Document.prototype.createElement = function (t, ...a) { const x = ce.call(this, t, ...a); const k = String(t).toLowerCase(); if (k === 'img') im.push(new WeakRef(x)); else if (k === 'canvas') cv.push(new WeakRef(x)); else if (k === 'audio') au.push(new WeakRef(x)); return x; };
+  // createImageBitmap ile çözülen görüntüler (kapatılan ImageBitmap'in boyu 0'dır)
+  const bm = []; const ocib = window.createImageBitmap;
+  if (ocib) window.createImageBitmap = function (...a) { return ocib.apply(this, a).then(x => { bm.push(new WeakRef(x)); return x; }); };
+  window.__bitmaplar = () => bm.map(r => r.deref()).filter(x => x && x.width);
   const OAudio = window.Audio; window.Audio = function (...a) { const x = new OAudio(...a); au.push(new WeakRef(x)); return x; }; window.Audio.prototype = OAudio.prototype;
   const cou = URL.createObjectURL, rou = URL.revokeObjectURL;
   URL.createObjectURL = function (o) { const u = cou.call(URL, o); blob.add(u); return u; };
@@ -110,6 +120,7 @@ function bellekIzci() {
     return { img: I.length, imgDom: I.filter(x => x.isConnected).length, imgMB: mb(I.reduce((a, x) => a + (x.complete ? x.naturalWidth * x.naturalHeight * 4 : 0), 0)),
       imgDomMB: mb(I.filter(x => x.isConnected).reduce((a, x) => a + (x.complete ? x.naturalWidth * x.naturalHeight * 4 : 0), 0)),
       canvas: C.length, canvasDom: C.filter(x => x.isConnected).length, canvasMB: mb(C.reduce((a, x) => a + x.width * x.height * 4, 0)),
+      bitmap: window.__bitmaplar().length, bitmapMB: mb(window.__bitmaplar().reduce((a, x) => a + x.width * x.height * 4, 0)),
       audio: A.length, blob: blob.size };
   };
 }
@@ -166,7 +177,7 @@ const rastgele = (() => { let s = TOHUM; return () => ((s = Math.imul(s ^ (s >>>
 async function calistir(tarayici, sv, is) {
   const ctx = await tarayici.newContext({ ...CIHAZ[is.cihaz], locale: 'tr-TR' });
   await ctx.addInitScript(([a]) => { try { localStorage.setItem('senaryo_profil', JSON.stringify({ ad: 'Deniz', hitap: 'h' })); localStorage.setItem('senaryo_ayar', JSON.stringify(a)); } catch (e) { /* yok */ } },
-    [{ muzik: 0, efekt: 0, seslendirme: SES, oto: is.mod === 'oto', hiz: HIZ }]);
+    [{ muzik: MUZIK ? 0.6 : 0, efekt: MUZIK ? 0.8 : 0, seslendirme: SES, oto: is.mod === 'oto', hiz: HIZ }]);
   await ctx.addInitScript(kayitci);
   if (AYRINTI) await ctx.addInitScript(bellekIzci);
   const p = await ctx.newPage(); const hatalar = []; p.on('pageerror', e => hatalar.push(e.message));
@@ -374,7 +385,7 @@ function yazdir(sonuclar) {
   }
 }
 const pw = await playwright(); if (!pw) { console.error('Playwright yok'); process.exit(1); }
-const sv = await sunucuAc(); const tarayici = await tarayiciAc(['--disable-webgl', '--disable-3d-apis']);
+const sv = URETIM ? await uretimSunucuAc() : await sunucuAc(); const tarayici = await tarayiciAc(['--disable-webgl', '--disable-3d-apis']);
 if (AYRINTI) { try { tarayiciCdp = await tarayici.newBrowserCDPSession(); } catch (e) { tarayiciCdp = null; } }
 const sonuclar = []; let sira = 0;
 if (GUNLUK) mkdirSync(GUNLUK, { recursive: true });

@@ -8,7 +8,9 @@ import { MUZIK_KAYITLARI, ORTAM_KAYITLARI, MUZIK_KLASOR, UZANTI } from './kayitl
 const BEKLE = 4;          // ilk parça bu kadar saniyede gelmezse sentez başlar (gelince kayda geçilir)
 const XF = 3;             // parçalar arası çapraz geçiş (sn); dosyaların sonunda zaten fade var
 const ON_YUKLE = 20;      // sıradaki parça, şimdikinin bitmesine bu kadar kala indirilmeye başlar
-const EN_COK_TAMPON = 3;  // bellekte tutulan çözülmüş tampon sayısı
+// Bellekte tutulan çözülmüş tampon sayısı. Çözülmüş bir müzik parçası büyüktür (2 dk, 48 kHz stereo float: ~47 MB);
+// çalan parçalar katmanın kendisinde tutulur, buradaki sınır yalnızca çalmayanları (bir önceki tema) bırakır.
+const EN_COK_TAMPON = 2;
 export const MUZIK_KAZANC = 0.5, ORTAM_KAZANC = 0.5;   // kayıtları sentez düzeyine oturtan çarpanlar (-18 LUFS dosyalar)
 
 export const kayitDurum = { istek: 0, cozuldu: 0, hata: 0, son: null, sonHata: null };

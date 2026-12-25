@@ -145,7 +145,10 @@ function istenenOrtam() {
 // İstenen durumu çalan duruma uygular. Tema değişimi bir süre beklenir (hızlı düğüm geçişlerinde müzik zıplamasın).
 function uygula() {
   if (!ctx) return;
-  const now = ctx.currentTime, tema = istenenTema();
+  // Bellek: düzeyi sıfır olan katman hiç kurulmaz (çözülmüş bir müzik kaydı ~47 MB); düzey açılınca 100 ms içinde
+  // yumuşakça başlar, sıfırlanınca söner ve tamponu bırakılır. Müzik müzik kaydırıcısına, ortam ve hava efekte bağlı.
+  const muzikVar = sinir(ayar.muzik, 0.6) > 0, ortamVar = sinir(ayar.efekt, 0.8) > 0;
+  const now = ctx.currentTime, tema = muzikVar ? istenenTema() : null;
   if (tema !== istek.istenen) { istek.istenen = tema; istek.istenenT = now; }
   const akt = aktif.tema && aktif.tema.ad;
   if (tema !== akt) {
@@ -155,7 +158,7 @@ function uygula() {
       aktif.tema = tema ? temaKatmani(ctx, mix, tema, GECIS.tema) : null;
     }
   }
-  const { mekan, hava } = istenenOrtam();
+  const { mekan, hava } = ortamVar ? istenenOrtam() : { mekan: null, hava: null };
   if ((aktif.mekan && aktif.mekan.ad) !== mekan) {
     if (aktif.mekan) katmanKapat(aktif.mekan, GECIS.mekan);
     aktif.mekan = mekan ? mekanKatmani(ctx, mix, mekan, GECIS.mekan) : null;

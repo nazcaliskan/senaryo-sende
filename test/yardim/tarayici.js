@@ -33,6 +33,21 @@ export async function sunucuAc() {
   return { adres, kapat: () => s.close() };
 }
 
+// Yayındaki gibi derlenmiş site (vite build + vite preview). public/ kopyalanmaz (700 MB): içindekiler derleme
+// klasörüne bağlantı olarak konur. Bellek ölçümü için: geliştirme sunucusunun yüzlerce kaynak modülü ve kaynak
+// metinleri sayfanın belleğine eklenmez.
+export async function uretimSunucuAc(cikti) {
+  const { build, preview } = await import('vite');
+  const { mkdtempSync, readdirSync, symlinkSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const dir = cikti || mkdtempSync(join(tmpdir(), 'senaryo-uretim-'));
+  await build({ root: KOK, configFile: join(KOK, 'vite.config.js'), logLevel: 'warn', build: { outDir: dir, emptyOutDir: true, copyPublicDir: false } });
+  for (const ad of readdirSync(join(KOK, 'public'))) { try { symlinkSync(join(KOK, 'public', ad), join(dir, ad)); } catch (e) { /* var */ } }
+  const s = await preview({ root: KOK, configFile: join(KOK, 'vite.config.js'), logLevel: 'silent', build: { outDir: dir }, preview: { port: 0, host: '127.0.0.1' } });
+  const adres = s.resolvedUrls.local[0];
+  return { adres, kapat: async () => { await new Promise(r => s.httpServer.close(r)); if (!cikti) rmSync(dir, { recursive: true, force: true }); } };
+}
+
 export const CIHAZLAR = {
   masaustu: { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 },
   telefon: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true,

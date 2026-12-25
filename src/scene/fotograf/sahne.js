@@ -20,6 +20,7 @@ import { YAZILI_AVATAR, bildirimler, kisiBildirim, plakaBildirim, plakaBul, plak
 import { sonrakiDugumler } from './sonraki.js';
 import { boyaTarifi, boya, maskeIstatistik } from './boya.js';
 import { AVATARLAR } from '../../insan/katalog3d.js';
+import { tuvalOlcu, dikdortgenOlc, resimAnahtari, seritOlcu as seritOlcusu, plakaOlcu as plakaOlcusu } from './olcek.js';
 
 const doc = typeof document !== 'undefined' ? document : null;
 let kok = null, plakaK = null, kadroK = null;
@@ -56,26 +57,40 @@ function boyut() { W = Math.max(1, innerWidth); H = Math.max(1, innerHeight); di
 // ---------------------------------------------------------------- plaka
 let plaka = null;             // { anahtar, yon, el, img, pw, ph, ufuk, t0, yonX }
 let plakaIstek = 0;
-const hazirPlakalar = new Map();   // adres -> { p: Promise<Image>, im }
-function plakaYukle(url) {
-  const v = hazirPlakalar.get(url);
-  if (v) { hazirPlakalar.delete(url); hazirPlakalar.set(url, v); return v.p; }   // en son kullanılan sona
-  const im = new Image(); im.decoding = 'async';
-  const p = new Promise((ok, no) => { im.onload = () => ok(im); im.onerror = no; });
-  im.src = url;
-  const x = { im, p: p.then(() => (im.decode ? im.decode().catch(() => {}) : null)).then(() => im).catch(e => { if (hazirPlakalar.get(url) === x) hazirPlakalar.delete(url); throw e; }) };
-  hazirPlakalar.set(url, x);
-  // bellek: en çok 6 plaka tutulur (çözülmüş: dikey 888x1920 ~7 MB, yatay 1920x1080 ~8 MB); en eski kullanılan bırakılır,
-  // ekranda değilse adresi boşaltılır (çözülmüş verisi çöp toplamayı beklemeden serbest kalsın)
-  if (hazirPlakalar.size > 6) {
-    const [u0, x0] = hazirPlakalar.entries().next().value; hazirPlakalar.delete(u0);
-    x0.p.then(i => { if (!i.isConnected && !hazirPlakalar.has(u0) && !(plaka && plaka.img === i)) i.removeAttribute('src'); }, () => {});
+const hazirPlakalar = new Map();   // anahtar (adres + boy) -> { p: Promise<ImageBitmap|Image>, im }
+// Plakalar da createImageBitmap ile, ekranda gereken boyda (olcek.js: en büyük Ken Burns / açı / gezinti ölçeği x piksel
+// oranı) çözülür ve sahnede bir <canvas>a bir kez çizilir. <img> ile tarayıcı çözülmüş plakaları kendi önbelleklerinde
+// (görüntü kaynağı + birleştiricinin çözme önbelleği) JS'in bıraktığından çok daha uzun tutuyordu (ölçüm: iPhone
+// kimliğinde ~20 çözülmüş plaka, ~140 MB). Önbellekte en çok PLAKA_EN_COK çözülmüş plaka tutulur; en eski kullanılan
+// kapatılır (close). Sahneden kalkan plakanın tuvali hemen boşaltılır.
+const PLAKA_EN_COK = 4, PLAKA_PAY = 1.5;   // pay: s0 x ek (1,22) x Ken Burns + itme (1,115) x açı (1,1) ~ 1,5
+const plakaOlcu = p => plakaOlcusu(p.pw, p.ph, W, H, typeof devicePixelRatio === 'number' ? devicePixelRatio : 1, PLAKA_PAY);
+// p: plakaBilgi / plakaBilgiYon sonucu ({ url, pw, ph })
+function plakaYukle(p) {
+  const o = plakaOlcu(p), w = o.k < 1 ? o.w : 0, h = o.k < 1 ? o.h : 0, a = resimAnahtari(p.url, w, h);
+  const v = hazirPlakalar.get(a);
+  if (v) { hazirPlakalar.delete(a); hazirPlakalar.set(a, v); return v.p; }   // en son kullanılan sona
+  const x = { im: null, p: null };
+  x.p = coz(p.url, w, h).then(im => { x.im = im; return im; }, e => { if (hazirPlakalar.get(a) === x) hazirPlakalar.delete(a); throw e; });
+  hazirPlakalar.set(a, x);
+  // çözülmekte olan (birinin beklediği) plaka atılmaz; sınır geçici olarak aşılabilir
+  for (const [u0, x0] of [...hazirPlakalar]) {
+    if (hazirPlakalar.size <= PLAKA_EN_COK) break;
+    if (!x0.im || u0 === a) continue;
+    hazirPlakalar.delete(u0); resimBirak(x0.im);
   }
   return x.p;
 }
-// Çözülmüş görüntünün kendisi sahneye konur (kopyası yeniden çözülebilir: geçişte ana iş parçacığı takılır); görüntü zaten
-// ekrandaysa (ör. masaüstünde plaka ve ara plan aynı yatay plaka) kopyası.
-const goruntuOf = im => (im.isConnected ? im.cloneNode() : im);
+// Sahneye konacak plaka: önbellekten çıkıp kapatılmışsa (aynı anda gelen önden yüklemeler) yeniden çözülür
+const plakaAl = p => plakaYukle(p).then(im => (resimGen(im) ? im : plakaYukle(p)));
+// Sahneye konan plaka: kendi tuvali (çözülmüş görüntü önbellekte kalabilir; tuval sahneden kalkınca boşaltılır)
+function plakaTuvali(im, p) {
+  const cv = doc.createElement('canvas'); cv.width = resimGen(im); cv.height = resimYuk(im);
+  try { cv.getContext('2d').drawImage(im, 0, 0); } catch (e) { /* çizilemedi: boş kalır */ }
+  cv.style.width = p.pw + 'px'; cv.style.height = p.ph + 'px';
+  return cv;
+}
+const tuvalBosalt = cv => { try { cv.width = 0; cv.height = 0; } catch (e) { /* yok */ } };
 const yonAdi = () => (dikey ? 'd' : 'y');
 function plakaBilgi(set, mood) {
   const B = plakaBildirim(); if (!B) return null;
@@ -85,31 +100,31 @@ function plakaBilgi(set, mood) {
 }
 // Mekânın plakasını hazırlar (dialog.js setHazirla: geçişten önce en çok ~350 ms beklenir)
 export function fotoSetHazirla(set, mood) {
-  return bildirimler().then(() => { const p = plakaBilgi(set, mood); return p ? plakaYukle(p.url).catch(() => null) : null; });
+  return bildirimler().then(() => { const p = plakaBilgi(set, mood); return p ? plakaYukle(p).catch(() => null) : null; });
 }
 function plakaYenile() {
   const p = plakaBilgi(curSet, curMood); if (!p) return;
   if (plaka && plaka.anahtar === p.anahtar && plaka.yon === p.yon) return;
   const istek = ++plakaIstek;
-  plakaYukle(p.url).then(im => {
+  plakaAl(p).then(im => {
     if (istek !== plakaIstek) return;
     const el = doc.createElement('div'); el.className = 'fplaka yeni';
-    const img = goruntuOf(im); img.alt = ''; img.draggable = false; el.appendChild(img);
+    const img = plakaTuvali(im, p); el.appendChild(img);
     plakaK.appendChild(el);
     const eski = plaka;
-    plaka = Object.assign(p, { el, img, t0: performance.now() / 1000, yonX: Math.random() < 0.5 ? -1 : 1, isikK: plakaIsik(im) });
+    plaka = Object.assign(p, { el, img, t0: performance.now() / 1000, yonX: Math.random() < 0.5 ? -1 : 1, isikK: plakaIsik(im, p.url) });
     tonUygula();
     plakaKonum(performance.now() / 1000, true);
     yerlestir(true);
     void el.offsetWidth; el.classList.remove('yeni');
-    if (eski) { eski.el.classList.add('giden'); setTimeout(() => eski.el.remove(), 1200); }
+    if (eski) { eski.el.classList.add('giden'); setTimeout(() => { eski.el.remove(); tuvalBosalt(eski.img); }, 1200); }
   }, () => {});
 }
 // (3. tur) Plakanın ışığı: karakterin kenar ışığı (rim) için en parlak bölgenin yanı, rengi ve gücü. Küçük bir
 // örnekten (48x27) ölçülür: göz hizasının üstündeki en parlak %8 pikselin ortalaması ve yatay ağırlık merkezi.
 const isikOnbellek = new Map();
-function plakaIsik(im) {
-  if (isikOnbellek.has(im.src)) return isikOnbellek.get(im.src);
+function plakaIsik(im, url) {
+  if (isikOnbellek.has(url)) return isikOnbellek.get(url);
   let o = null;
   try {
     const c = doc.createElement('canvas'); c.width = 48; c.height = 27; const x = c.getContext('2d', { willReadFrequently: true });
@@ -122,7 +137,7 @@ function plakaIsik(im) {
     // güç: ışık kaynağı ortamdan ne kadar parlaksa (pencere önü, lamba) o kadar belirgin; yanı: -1 sol, +1 sağ
     o = { yan: cx < 0.5 ? -1 : 1, merkez: Math.abs(cx - 0.5) * 2, renk: rgb, guc: Math.max(0, Math.min(1, (lu - ort) / 120)) };
   } catch (e) { o = null; }
-  isikOnbellek.set(im.src, o); return o;
+  isikOnbellek.set(url, o); return o;
 }
 // Ken Burns: plaka 40 sn'de %4'ten %9'a yaklaşır ve hafifçe kayar; konuşan varsa ona doğru biraz itilir (paralaks)
 let itme = 0, itmeX = 0;
@@ -172,42 +187,72 @@ const pozSec = k => pozAnahtari(S.dugum || (S.node && S.node.id) || sahneNo, k);
 let sahneNo = 0;
 
 // ---------------------------------------------------------------- görüntü önbelleği (karakter gövdesi ve ifade şeritleri)
-// Aynı adres bir kez indirilip çözülür (img.decode(): çözme ana iş parçacığının dışında); önceden yükleme (onYukle) ile
-// kutular aynı sözü paylaşır: sahneye giren karakterin görüntüsü çoğu kez hazırdır, geçişte boş kare görünmez.
-// Bellek (Aralık 2026 ölçümü: iPhone kimliğinde çizim süreci bir bölümde 1,2-1,4 GB'a çıkıyordu; iOS Safari böyle
-// sekmeyi kapatır): önbellek görüntü sayısıyla değil çözülmüş boyutla sınırlıdır. Ekranda kullanılan (bir kutunun gövdesi
-// ya da ifade şeridi) görüntüler sayılmaz ve atılmaz; kullanılmayanlar en çok RESIM_BUTCE (gövde 1472x2048: 12 MB,
-// şerit 1392x420: 2,3 MB) ve RESIM_EN_COK adet tutulur, en eski kullanılan önce bırakılır. Bırakılan görüntünün adresi
-// boşaltılır: çözülmüş ve indirilmiş verisi çöp toplamayı beklemeden serbest kalır.
-const resimler = new Map(), RESIM_EN_COK = 24, RESIM_BUTCE = 72 * 1048576;
+// Aynı adres bir kez indirilip çözülür; önceden yükleme (onYukle) ile kutular aynı sözü paylaşır: sahneye giren
+// karakterin görüntüsü çoğu kez hazırdır, geçişte boş kare görünmez.
+// Çözme createImageBitmap ile (ana iş parçacığının dışında): gövde, tuvalin boyuna küçültülerek çözülür (olcek.js) ve
+// görüntünün tek bir çözülmüş kopyası olur (<img> + decode() ile tarayıcı aynı görüntüyü kendi önbelleğinde ve tuvale
+// çizerken birleştiricinin çözme önbelleğinde ayrıca tutuyordu). createImageBitmap yoksa ya da çözemezse <img>.
+// Bellek: önbellek görüntü sayısıyla değil çözülmüş boyutla sınırlıdır. Ekranda kullanılan (bir kutunun gövdesi ya da
+// ifade şeridi) görüntüler sayılmaz ve atılmaz; kullanılmayanlar en çok resimButce() bayt ve RESIM_EN_COK adet tutulur, en
+// eski kullanılan önce bırakılır. Bırakılan görüntü kapatılır (ImageBitmap.close) ya da adresi boşaltılır: çözülmüş
+// verisi çöp toplamayı beklemeden serbest kalır.
+// Bütçe: ekran boyundaki ~6 gövde (kaynak boyunda 6 x 12 MB = 72 MB; iPhone 1x / masaüstünde gövde küçük, bütçe de
+// küçülür), en az 24 MB (ifade şeridi kaynak boyunda ~2,3 MB; gövdeyle aynı oranda küçülür).
+const resimler = new Map(), RESIM_EN_COK = 24, RESIM_ALT = 24 * 1048576;
+let govdeBayt = 1472 * 2048 * 4;
+const resimButce = () => Math.max(RESIM_ALT, 6 * govdeBayt);
 function kullanilanResimler() {
   const s = new Set();
   for (const k in kutular) { const u = kutular[k]; if (u.govde) s.add(u.govde); for (const f in u.seritler) s.add(u.seritler[f]); }
   return s;
 }
+function resimBirak(im) {
+  try { if (typeof im.close === 'function') im.close(); else im.removeAttribute('src'); } catch (e) { /* yok */ }
+}
 function resimBuda(haric) {
   const kul = kullanilanResimler(), L = [];
   let top = 0;
   for (const [u, x] of resimler) if (x.im && !kul.has(x.im)) { top += x.b; if (u !== haric) L.push([u, x]); }
-  if (top <= RESIM_BUTCE && resimler.size <= RESIM_EN_COK) return;
+  const butce = resimButce();
+  if (top <= butce && resimler.size <= RESIM_EN_COK) return;
   L.sort((a, b) => a[1].t - b[1].t);
   for (const [u, x] of L) {
-    if (top <= RESIM_BUTCE && resimler.size <= RESIM_EN_COK) break;
+    if (top <= butce && resimler.size <= RESIM_EN_COK) break;
     resimler.delete(u); top -= x.b;
-    try { x.im.removeAttribute('src'); } catch (e) { /* yok */ }
+    resimBirak(x.im);
   }
+}
+const resimGen = im => (im ? im.naturalWidth || im.width || 0 : 0);
+const resimYuk = im => (im ? im.naturalHeight || im.height || 0 : 0);
+function imgYukle(url) {
+  const im = new Image(); im.decoding = 'async';
+  return new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = url; })
+    .then(() => (im.decode ? im.decode().catch(() => {}) : null)).then(() => im);
+}
+// w, h: istenen çözülmüş boyut (verilmezse kaynağın kendi boyu)
+const bitmapVar = () => typeof createImageBitmap === 'function' && typeof fetch === 'function' && typeof Blob === 'function';
+function coz(url, w, h) {
+  if (!bitmapVar()) return imgYukle(url);
+  const sec = w && h ? { resizeWidth: w, resizeHeight: h, resizeQuality: 'high' } : undefined;
+  return fetch(url).then(r => { if (!r.ok) throw new Error('foto ' + r.status); return r.blob(); })
+    .then(b => createImageBitmap(b, sec))
+    .catch(() => imgYukle(url).then(im => {
+      // createImageBitmap bloba (ya da boyut seçeneğiyle) çalışmadı: görüntüden küçültülür, olmazsa görüntünün kendisi
+      if (!sec || (im.naturalWidth === w && im.naturalHeight === h)) return im;
+      return createImageBitmap(im, sec).then(bm => { im.removeAttribute('src'); return bm; }, () => im);
+    }));
 }
 // sira: önden yükleme sırasındaki yeri (0 = şimdi gerekiyor). Sırada geride olan daha önce bırakılır (daha uzak bir
 // olasılık); böylece bütçe dolarken bir sonraki düğümün görüntüleri, sonrakilerin önden yüklemesine kurban gitmez.
-function resimAl(url, sira = 0) {
-  const t = performance.now() - sira * 1000;
-  const v = resimler.get(url); if (v) { v.t = Math.max(v.t, t); return v.p; }
-  const im = new Image(); im.decoding = 'async';
+function resimAl(url, sira = 0, w = 0, h = 0) {
+  const t = performance.now() - sira * 1000, a = resimAnahtari(url, w, h);
+  const v = resimler.get(a); if (v) { v.t = Math.max(v.t, t); return v.p; }
   const x = { p: null, t, im: null, b: 0 };
-  x.p = new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = url; })
-    .then(() => (im.decode ? im.decode().catch(() => {}) : null)).then(() => { x.im = im; x.b = (im.naturalWidth || 0) * (im.naturalHeight || 0) * 4; if (resimler.get(url) === x) resimBuda(url); return im; });
-  resimler.set(url, x);
-  x.p.catch(() => { if (resimler.get(url) === x) resimler.delete(url); });
+  x.p = coz(url, w, h).then(im => {
+    x.im = im; x.b = resimGen(im) * resimYuk(im) * 4; if (resimler.get(a) === x) resimBuda(a); return im;
+  });
+  resimler.set(a, x);
+  x.p.catch(() => { if (resimler.get(a) === x) resimler.delete(a); });
   return x.p;
 }
 // Sahneden çıkan karakterin tuvali (gövde boyunda: ~12 MB, birleştirmede kopyalarıyla birkaç katı) ve görüntü
@@ -217,8 +262,8 @@ const KUTU_BIRAK = 2500;
 function kutuBirak(kutu) {
   if (kutu.k === '__oyuncu' || kutu.gor || sahnede.includes(kutu.k)) return;
   kutu.birakildi = true;
-  try { kutu.cv.width = 0; kutu.cv.height = 0; } catch (e) { /* yok */ }
-  Object.assign(kutu, { ctx: null, govde: null, govdeP: null, seritler: {}, hazir: false, kimlik: null, bilgi: null, boy: 0, aile: null, pozY: null, cizDurum: '', rim: null, maskeV: null, kirli: true });
+  tuvalBosalt(kutu.cv); tuvalBosalt(kutu.yz);
+  Object.assign(kutu, { ctx: null, yctx: null, yR: null, govde: null, govdeP: null, seritler: {}, hazir: false, kimlik: null, bilgi: null, boy: 0, olcu: null, aile: null, pozY: null, cizDurum: '', rim: null, maskeV: null, kirli: true });
   resimBuda();
 }
 function kutulariBirak() {
@@ -237,10 +282,15 @@ function kutulariBirak() {
 function kutuOlustur(k) {
   const el = doc.createElement('div'); el.className = 'fk gizli'; el.dataset.k = k;
   const ic = doc.createElement('div'); ic.className = 'fic';
-  const cv = doc.createElement('canvas'); cv.className = 'fcv';
+  // gövde tuvali (ışık, kişi ya da yön değişince çizilir) ve üstünde baş bölgesinin küçük tuvali (ifade, göz kırpma,
+  // ağız: her karede bu çizilir). Bellek: her karede değişen tuval birleştiricide birkaç kopya tutulur; büyük gövde
+  // tuvali artık durgun, kopyaları yalnızca küçük baş tuvalinde. İkisi aynı sarmalayıcıda: nefes ve ışık süzgeci ortak.
+  const sar = doc.createElement('div'); sar.className = 'fcv';
+  const cv = doc.createElement('canvas'); cv.className = 'fgv';
+  const yz = doc.createElement('canvas'); yz.className = 'fyuz';
   const gol = doc.createElement('i'); gol.className = 'fgolge';   // ayak altında temas gölgesi
-  ic.appendChild(cv); el.append(gol, ic); kadroK.appendChild(el);
-  const kutu = { k, el, ic, cv, ctx: null, kimlik: null, bilgi: null, boy: 0, govde: null, seritler: {}, ifade: 'notr', istek: 'notr', durum: '0', cizDurum: '',
+  sar.append(cv, yz); ic.appendChild(sar); el.append(gol, ic); kadroK.appendChild(el);
+  const kutu = { k, el, ic, cv, yz, ctx: null, yctx: null, yR: null, kimlik: null, bilgi: null, boy: 0, govde: null, seritler: {}, ifade: 'notr', istek: 'notr', durum: '0', cizDurum: '',
     kirpT: 1 + Math.random() * 3, kirpBit: 0, agiz: 0, agizT: 0, hece: -1, gor: false, x: 0, ayna: false, _bekle: 0, kirli: true, hazir: false, faz: Math.random() * 6 };
   el.style.setProperty('--fnefes', (4 + Math.random() * 1.2).toFixed(2) + 's');
   el.style.setProperty('--fgecik', (-Math.random() * 4).toFixed(2) + 's');
@@ -259,6 +309,17 @@ function boySec(bil) {
   const gerek = Pyakin() * (kk.Z1 - kk.Z0) * Math.min(2, devicePixelRatio || 1) * 0.85;
   return L.find(b => b >= gerek) || L[L.length - 1];
 }
+// Tuvalin (ve çözülmüş gövdenin) boyu: karakterin bu ekranda alabileceği en büyük boy (konuşanın yakın planı, tek
+// karakterin geniş planı, alt kenarın ekranın altında kalması için gereken en küçük ölçek) x piksel oranı (olcek.js).
+// Oyuncu kaynak boyunda kalır (düzenleyicide yüze yaklaşılır).
+function govdeOlcu(bil, boy, oyuncu) {
+  const kw = Math.round(bil.w * boy / bil.h);
+  if (oyuncu) return { w: kw, h: boy, k: 1 };
+  const kk = kadrajOf(bil), P = Math.max(Pyakin(), Pgenis() * 1.25, H * 0.63 / Math.max(0.3, kk.KY - kk.Z0));
+  const o = tuvalOlcu(P * (kk.Z1 - kk.Z0), kw, boy, typeof devicePixelRatio === 'number' ? devicePixelRatio : 1);
+  govdeBayt = o.w * o.h * 4;   // önbellek bütçesi buna göre (resimButce)
+  return o;
+}
 function kutuKimlik(kutu) {
   if (kutu.birakildi) return;   // sahneye dönünce (fotoSahne) yeniden kurulur
   const B = kisiBildirim(); if (!B) return;
@@ -266,23 +327,24 @@ function kutuKimlik(kutu) {
   kutu.yazili = YAZILI_AVATAR.includes(kb.avatar);
   const kim = kisiBul(B, kb.kimlik, kb.avatar);
   if (!kim) { kutu.kimlik = null; return; }
-  const bil = B[kim], boy = boySec(bil);
+  const bil = B[kim], boy = boySec(bil), olcu = govdeOlcu(bil, boy, kutu.k === '__oyuncu');
   const aileler = bil.aileler || [''], aile = aileler.includes(simdikiAile()) ? simdikiAile() : aileler[0];
   const poz = (bil.pozlar || ['A']).includes(kutu.poz) ? kutu.poz : 'A';
   // oyuncu: üst + alt giysi parçaları (parca.js); imza değişince gövde yeniden birleştirilir
   const secim = kutu.k === '__oyuncu' && oyuncuGor && B._parca ? parcaSecimi(oyuncuGor.cins, oyuncuGor.ustK, oyuncuGor.altK) : null;
   const pimza = secim ? secim.imza : '';
-  if (kutu.kimlik === kim && kutu.boy === boy && kutu.aile === aile && kutu.pozY === poz && (kutu.pimza || '') === pimza) return;
+  const ayniOlcu = !!kutu.olcu && kutu.olcu.w === olcu.w && kutu.olcu.h === olcu.h;
+  if (kutu.kimlik === kim && kutu.boy === boy && ayniOlcu && kutu.aile === aile && kutu.pozY === poz && (kutu.pimza || '') === pimza) return;
   const ayniKisi = kutu.kimlik === kim && kutu.boy === boy && (kutu.pimza || '') === pimza;
   kutu.pimza = pimza;
   // ayak görüntünün içindeyse (eski tam boy görüntüler) temas gölgesi; yeni kadrajda ayak ekranın altında
   const ayakIc = bil.ayak && bil.ayak[1] < bil.h * 0.99;
   kutu.el.classList.toggle('ayaksiz', !ayakIc);
   if (ayakIc) kutu.el.style.setProperty('--fayak', (bil.ayak[1] / bil.h * 100).toFixed(2) + '%');
-  kutu.kimlik = kim; kutu.bilgi = bil; kutu.boy = boy; kutu.aile = aile; kutu.pozY = poz; kutu.seritler = {}; kutu.cizDurum = '';
+  kutu.kimlik = kim; kutu.bilgi = bil; kutu.boy = boy; kutu.olcu = olcu; kutu.aile = aile; kutu.pozY = poz; kutu.seritler = {}; kutu.cizDurum = ''; kutu.kirli = true;
   if (!ayniKisi) kutu.hazir = false;   // aynı kişinin ışık/duruş değişiminde eski görüntü yenisi gelene kadar kalır
-  const s = boy / kutu.bilgi.h;
-  kutu.cv.width = Math.round(kutu.bilgi.w * s); kutu.cv.height = boy;
+  // tuval ekranda gereken boyda (olcek.js); oyuncunun tuvali kaynak boyunda (düzenleyicide yüze yaklaşılır, boyanır)
+  if (!kutu.bos && (kutu.cv.width !== olcu.w || kutu.cv.height !== olcu.h)) { kutu.cv.width = olcu.w; kutu.cv.height = olcu.h; }
   kutu.ctx = kutu.cv.getContext('2d');
   if (secim) {
     // parçalı gövde: katmanlar birleştirilir; maske ve sınıf ortalamaları birleşik görüntüden
@@ -296,7 +358,7 @@ function kutuKimlik(kutu) {
     return;
   }
   kutu.parcaRef = null;
-  kutu.govdeP = resimAl(kisiAdresi(kim, aile, poz === 'B' ? 'gB' : 'g', boy, kutu.bilgi.v)).then(im => { if (kutu.kimlik !== kim || kutu.aile !== aile || kutu.pozY !== poz) return; kutu.govde = im; kutu.hazir = true; kutu.kirli = true; seritAl(kutu, kutu.istek || 'notr'); seritAl(kutu, 'notr'); }, () => {});
+  kutu.govdeP = resimAl(kisiAdresi(kim, aile, poz === 'B' ? 'gB' : 'g', boy, kutu.bilgi.v), 0, olcu.k < 1 ? olcu.w : 0, olcu.k < 1 ? olcu.h : 0).then(im => { if (kutu.kimlik !== kim || kutu.aile !== aile || kutu.pozY !== poz) return; kutu.govde = im; kutu.hazir = true; kutu.kirli = true; seritAl(kutu, kutu.istek || 'notr'); seritAl(kutu, 'notr'); }, () => {});
   // oyuncu: boyama maskesi (düzenleyicide renk değişince tuvalde boyanır)
   if (!ayniKisi) kutu.maskeV = null;
   if (kutu.k === '__oyuncu' && kutu.bilgi.maske && !ayniKisi) {
@@ -315,16 +377,21 @@ function kutuKimlik(kutu) {
     }, () => {});
   }
 }
+// İfade şeridinin çözülmüş boyu: gövdeyle aynı oranda küçültülür (olcek.js seritOlcu)
+const seritOlcu = (bil, boy, k) => seritOlcusu(bil && bil.dik && bil.dik[boy], k);
 function seritAl(kutu, ifade) {
   if (!kutu.bilgi) return null;
   if (!kutu.bilgi.ifade.includes(ifade)) ifade = 'notr';
   const v = kutu.seritler[ifade];
-  if (v) return v instanceof Image ? v : null;
+  // (kapatılmış görüntü: önbellekten atılırken başka bir yerden alınmıştı; yeniden istenir)
+  if (v && typeof v.then !== 'function' && !resimGen(v)) delete kutu.seritler[ifade];
+  else if (v) return typeof v.then !== 'function' ? v : null;
   // kıyafet görüntüleri ifade şeritlerini avatarın kendisiyle paylaşır (bildirimde 'serit')
   const sk = kutu.bilgi.serit, sb = sk && kisiBildirim() && kisiBildirim()[sk];
   const url = sb ? kisiAdresi(sk, kutu.aile, ifade, kutu.boy, sb.v) : kisiAdresi(kutu.kimlik, kutu.aile, ifade, kutu.boy, kutu.bilgi.v);
   const kim = kutu.kimlik, aile = kutu.aile, liste = kutu.seritler;
-  liste[ifade] = resimAl(url)
+  const [sw, sh] = seritOlcu(kutu.bilgi, kutu.boy, kutu.olcu && kutu.olcu.k);
+  liste[ifade] = resimAl(url, 0, sw, sh)
     .then(im => { if (kutu.kimlik === kim && kutu.aile === aile && kutu.seritler === liste) { liste[ifade] = im; kutu.kirli = true; } }, () => { delete liste[ifade]; });
   return null;
 }
@@ -332,6 +399,8 @@ function seritAl(kutu, ifade) {
 // Kutunun tuvaline çizim: gövde + ifade karesi + (göz kırpma ya da ağız) karesi, ardından ton.
 function ciz(kutu) {
   if (!kutu.hazir || !kutu.ctx) return;
+  // gövde önbellekten atılıp kapatıldıysa (yarış: başka bir istekle aynı anda) yeniden yüklenir; o sırada tuval kalır
+  if (!resimGen(kutu.govde)) { if (kutu.govde && kutu.k !== '__oyuncu') { kutu.govde = null; kutu.olcu = null; kutuKimlik(kutu); } return; }
   // istenen ifadenin şeridi hazır değilse önceki ifade (ya da nötr) gösterilmeye devam eder
   const istek = kutu.istek || 'notr';
   if (istek !== kutu.ifade && seritAl(kutu, istek)) kutu.ifade = istek;
@@ -342,46 +411,69 @@ function ciz(kutu) {
   if (imza === kutu.cizDurum) return;
   const c = kutu.ctx, B = kutu.bilgi, d = B.dik[kutu.boy], cw = kutu.cv.width, ch = kutu.cv.height;
   const tam = kutu.kirli;
-  const [bx, by, bw, bh] = d[0];
-  c.globalCompositeOperation = 'source-over';
-  if (tam) { c.clearRect(0, 0, cw, ch); c.drawImage(kutu.govde, 0, 0, cw, ch); }
-  else { c.clearRect(bx, by, bw, bh); c.drawImage(kutu.govde, bx, by, bw, bh, bx, by, bw, bh); }
-  if (serit) {
-    let ox = 0;
-    for (let i = 0; i < DURUMLAR.length; i++) {
-      const [x, y, w, h] = d[i];
-      if ((i === 0 && kutu.ifade !== 'notr') || (i > 0 && DURUMLAR[i] === durum)) c.drawImage(serit, ox, 0, w, h, x, y, w, h);
-      ox += w;
-    }
-  }
-  // oyuncunun seçtiği ten / saç / giysi renkleri (boya.js)
-  if (by_) {
-    const [rx, ry, rw, rh] = tam ? [0, 0, cw, ch] : [bx, by, bw, bh];
-    try { const v = c.getImageData(rx, ry, rw, rh); boya(v, kutu.maskeV.data, kutu.maskeV.width, rx, ry, by_); c.putImageData(v, rx, ry); } catch (e) { /* tuval okunamıyor */ }
-  }
-  // ton: plakanın rengiyle çarpım (yalnızca karakterin piksellerinde)
-  if (kutu.k === '__oyuncu') { kutu.kirli = false; kutu.cizDurum = imza.replace('K', ''); return; }
-  const ton = plaka && plaka.ton;
-  if (ton) {
-    const [rx, ry, rw, rh] = tam ? [0, 0, cw, ch] : [bx, by, bw, bh];
-    c.save(); c.beginPath(); c.rect(rx, ry, rw, rh); c.clip();
-    // mekân ışığı yukarıdan gelir: baştan dizlere doğru hafifçe kararan bir çarpan (stüdyo ışığının düzlüğünü kırar)
-    if (!kutu.tonG || kutu.tonG.ton !== ton || kutu.tonG.h !== ch) {
-      // açık bir ton (beyazlar %85-90 parlaklıkta kalsın), aşağıya doğru en çok %12 kararma
-      const acik = karis(ton, '#ffffff', 0.55), g = c.createLinearGradient(0, 0, 0, ch), k = koyu(acik, 0.9);
-      g.addColorStop(0, acik); g.addColorStop(0.3, acik); g.addColorStop(1, k);
-      kutu.tonG = { ton, h: ch, g };
-    }
-    c.globalCompositeOperation = 'multiply'; c.fillStyle = kutu.tonG.g; c.fillRect(rx, ry, rw, rh);
-    // kenar ışığı: mekânın parlak yanından gelen ince, yumuşak ışık şeridi (karakteri mekâna oturtur)
-    const rim = rimAl(kutu);
-    if (rim) { c.globalCompositeOperation = 'screen'; c.globalAlpha = rim.a; c.drawImage(rim.cv, 0, 0, rim.cv.width, rim.cv.height, 0, 0, cw, ch); c.globalAlpha = 1; }
-    // (2. tur) plakanın renginden 'screen' ile eklenen yansıma kaldırıldı: siyahları griye açıyordu
-    c.globalCompositeOperation = 'destination-in'; c.drawImage(kutu.govde, 0, 0, cw, ch);
-    c.restore(); c.globalCompositeOperation = 'source-over';
+  // k: tuval pikseli / kaynak pikseli (ekran boyunda tuval, olcek.js); sg: gövde görüntüsünün tuvale oranı (çoğu kez 1:
+  // gövde tuval boyunda çözülür; eski boyda bir görüntü yenisi gelene kadar ölçeklenerek çizilir)
+  const k = cw / Math.round(B.w * kutu.boy / B.h), sg = resimGen(kutu.govde) / cw;
+  const R = dikdortgenOlc(d[0], k, cw, ch);
+  const g = { kutu, k, sg, cw, ch, d, by_ };
+  // gövde tuvali: yalnızca ışık / kişi / yön değişince (baş bölgesi nötr; üstünü baş tuvali kaplar)
+  if (tam) bolgeCiz(c, g, [0, 0, cw, ch], null, '0', 0, 0);
+  // baş tuvali: gövde tuvalinin R dikdörtgeninin tam üstünde, aynı çözünürlükte; gövde koordinatlarında çizilir
+  if (R[2] > 0 && R[3] > 0) {
+    const yc = yuzKur(kutu, R, cw, ch);
+    yc.setTransform(1, 0, 0, 1, -R[0], -R[1]);
+    bolgeCiz(yc, g, R, serit, durum, R[0], R[1]);
+    yc.setTransform(1, 0, 0, 1, 0, 0);
   }
   kutu.kirli = false;
   kutu.cizDurum = imza.replace('K', '');
+}
+function yuzKur(kutu, R, cw, ch) {
+  const y = kutu.yR;
+  if (!y || y[0] !== R[0] || y[1] !== R[1] || y[2] !== R[2] || y[3] !== R[3] || y[4] !== cw || y[5] !== ch || !kutu.yctx) {
+    const yz = kutu.yz; yz.width = R[2]; yz.height = R[3];
+    const st = yz.style, yuz = v => (v * 100).toFixed(4) + '%';
+    st.left = yuz(R[0] / cw); st.top = yuz(R[1] / ch); st.width = yuz(R[2] / cw); st.height = yuz(R[3] / ch);
+    kutu.yctx = yz.getContext('2d'); kutu.yR = [R[0], R[1], R[2], R[3], cw, ch];
+  }
+  return kutu.yctx;
+}
+// Bir bölgeyi (gövde koordinatlarında r = [x, y, w, h]) çizer: gövde + ifade karesi + (göz kırpma ya da ağız) karesi,
+// oyuncunun renkleri, ton, kenar ışığı. c gövde koordinatlarına çevrilmiş olabilir (baş tuvali: ox, oy kadar kayık).
+function bolgeCiz(c, g, r, serit, durum, ox, oy) {
+  const { kutu, k, sg, cw, ch, d, by_ } = g, [rx, ry, rw, rh] = r;
+  c.globalCompositeOperation = 'source-over';
+  c.clearRect(rx, ry, rw, rh); c.drawImage(kutu.govde, rx * sg, ry * sg, rw * sg, rh * sg, rx, ry, rw, rh);
+  if (serit) {
+    // şerit gövdeyle aynı oranda çözülür (seritOlcu); kx, ky: şeridin kaynak boyuna oranı
+    const sw = d.reduce((a, q) => a + q[2], 0), sh = Math.max(...d.map(q => q[3])), kx = resimGen(serit) / sw, ky = resimYuk(serit) / sh;
+    let sx = 0;
+    for (let i = 0; i < DURUMLAR.length; i++) {
+      const [x, y, w, h] = d[i];
+      if ((i === 0 && kutu.ifade !== 'notr') || (i > 0 && DURUMLAR[i] === durum)) c.drawImage(serit, sx * kx, 0, w * kx, h * ky, x * k, y * k, w * k, h * k);
+      sx += w;
+    }
+  }
+  // oyuncunun seçtiği ten / saç / giysi renkleri (boya.js); getImageData dönüşümden etkilenmez: tuvalin kendi pikseli
+  if (by_) {
+    try { const v = c.getImageData(rx - ox, ry - oy, rw, rh); boya(v, kutu.maskeV.data, kutu.maskeV.width, rx, ry, by_); c.putImageData(v, rx - ox, ry - oy); } catch (e) { /* tuval okunamıyor */ }
+  }
+  // ton: plakanın rengiyle çarpım (yalnızca karakterin piksellerinde)
+  if (kutu.k === '__oyuncu') return;
+  const ton = plaka && plaka.ton;
+  if (!ton) return;
+  c.save(); c.beginPath(); c.rect(rx, ry, rw, rh); c.clip();
+  // mekân ışığı yukarıdan gelir: baştan dizlere doğru hafifçe kararan bir çarpan (stüdyo ışığının düzlüğünü kırar)
+  // açık bir ton (beyazlar %85-90 parlaklıkta kalsın), aşağıya doğru en çok %12 kararma
+  const acik = karis(ton, '#ffffff', 0.55), gr = c.createLinearGradient(0, 0, 0, ch);
+  gr.addColorStop(0, acik); gr.addColorStop(0.3, acik); gr.addColorStop(1, koyu(acik, 0.9));
+  c.globalCompositeOperation = 'multiply'; c.fillStyle = gr; c.fillRect(rx, ry, rw, rh);
+  // kenar ışığı: mekânın parlak yanından gelen ince, yumuşak ışık şeridi (karakteri mekâna oturtur)
+  const rim = rimAl(kutu);
+  if (rim) { c.globalCompositeOperation = 'screen'; c.globalAlpha = rim.a; c.drawImage(rim.cv, 0, 0, rim.cv.width, rim.cv.height, 0, 0, cw, ch); c.globalAlpha = 1; }
+  // (2. tur) plakanın renginden 'screen' ile eklenen yansıma kaldırıldı: siyahları griye açıyordu
+  c.globalCompositeOperation = 'destination-in'; c.drawImage(kutu.govde, 0, 0, cw, ch);
+  c.restore(); c.globalCompositeOperation = 'source-over';
 }
 
 // Kenar ışığı katmanı (kutu başına, gövde ve ışık değişince yeniden): siluetin ışığa bakan kenarında içe doğru ince
@@ -524,6 +616,12 @@ function yerlestir(boyutDegisti) {
       o.el.style.zIndex = karar ? 20 : '';
       o.istek = karar ? varsayilan(curMood) : oyuncuIfadeAd;
     } else if (o.gor) girCik(o, null, -1, false);
+    // bellek: oynarken oyuncu çoğu zaman görünmez (yalnızca karar anında); tuvali (kaynak boyunda, ~12 MB ve
+    // birleştirme kopyaları) KUTU_BIRAK ms sonra boşaltılır. Gövde ve boyama maskesi tutulur: görünce yeniden çizilir.
+    if (gor) {
+      clearTimeout(o.birakT); o.birakT = 0;
+      if (o.bos) { o.bos = false; if (o.olcu) { o.cv.width = o.olcu.w; o.cv.height = o.olcu.h; } o.ctx = o.cv.getContext('2d'); o.kirli = true; o.cizDurum = ''; }
+    } else if (!o.bos && !o.birakT) o.birakT = setTimeout(() => { o.birakT = 0; if (!o.gor) { o.bos = true; tuvalBosalt(o.cv); tuvalBosalt(o.yz); o.yR = null; o.cizDurum = ''; } }, KUTU_BIRAK);
     o.el.classList.toggle('gizli', !gor); o.gor = gor;
   }
 }
@@ -548,7 +646,7 @@ export function fotoRuh(mood) {
 export const fotoCurrentSet = () => curSet;
 
 export function fotoKadro(cast, dunyaId) {
-  for (const k in kutular) if (k !== '__oyuncu') { const u = kutular[k]; clearTimeout(u.birakT); u.el.remove(); try { u.cv.width = 0; u.cv.height = 0; } catch (e) { /* yok */ } delete kutular[k]; }
+  for (const k in kutular) if (k !== '__oyuncu') { const u = kutular[k]; clearTimeout(u.birakT); u.el.remove(); tuvalBosalt(u.cv); tuvalBosalt(u.yz); delete kutular[k]; }
   dunya = dunyaId || '';
   kadro = bolumEsle(S.world && S.world.id === dunya ? S.world : null, cast || {}, dunya);
   adlar = {}; for (const k in cast || {}) adlar[k] = cast[k].ad || k;
@@ -633,15 +731,17 @@ function dugumKisileri(d, ep, kd, isler) {
     const g = gorunum3d(kd[k], dunya + '.' + k), kim = kisiBul(B, kisiKimligi(dunya, k), g.avatar); if (!kim) continue;
     const bil = B[kim], boy = boySec(bil), aileler = bil.aileler || [''], aile = aileler.includes(ai) ? ai : aileler[0];
     const p0 = pozAnahtari(d.id, k), poz = (bil.pozlar || ['A']).includes(p0) ? p0 : 'A', sk = bil.serit, sb = sk && B[sk];
-    isler.push(n => resimAl(kisiAdresi(kim, aile, poz === 'B' ? 'gB' : 'g', boy, bil.v), n).catch(() => {}));
+    const o = govdeOlcu(bil, boy, false);
+    isler.push(n => resimAl(kisiAdresi(kim, aile, poz === 'B' ? 'gB' : 'g', boy, bil.v), n, o.k < 1 ? o.w : 0, o.k < 1 ? o.h : 0).catch(() => {}));
+    const [sw, sh] = seritOlcu(bil, boy, o.k);
     for (const f of [...ifade[k]].slice(0, 4)) if ((bil.ifade || []).includes(f))
-      isler.push(n => resimAl(sb ? kisiAdresi(sk, aile, f, boy, sb.v) : kisiAdresi(kim, aile, f, boy, bil.v), n).catch(() => {}));
+      isler.push(n => resimAl(sb ? kisiAdresi(sk, aile, f, boy, sb.v) : kisiAdresi(kim, aile, f, boy, bil.v), n, sw, sh).catch(() => {}));
   }
 }
 function plakaIsi(set, mood, isler, genisDe) {
-  isler.push(() => { const p = plakaBilgi(set, mood); if (p) plakaYukle(p.url).catch(() => {}); });
+  isler.push(() => { const p = plakaBilgi(set, mood); if (p) plakaYukle(p).catch(() => {}); });
   // dikey ekranda mekân değişince kuruluş planının geniş (yatay) plakası da gerekir
-  if (genisDe && dikey) isler.push(() => { const p = plakaBilgiYon(set, mood, 'y'); if (p) plakaYukle(p.url).catch(() => {}); });
+  if (genisDe && dikey) isler.push(() => { const p = plakaBilgiYon(set, mood, 'y'); if (p) plakaYukle(p).catch(() => {}); });
 }
 function onYukle() {
   const ep = S.ep, n = S.node; if (!ep || !n || !doc) return;
@@ -653,7 +753,7 @@ function onYukle() {
     dugumKisileri(d, ep, kadro, isler);
   }
   // bu mekânın geniş plakası (ara plan)
-  if (dikey) isler.push(() => { const p = plakaBilgiYon(curSet, curMood, 'y'); if (p) plakaYukle(p.url).catch(() => {}); });
+  if (dikey) isler.push(() => { const p = plakaBilgiYon(curSet, curMood, 'y'); if (p) plakaYukle(p).catch(() => {}); });
   sirayaKoy(isler);
 }
 // Bölüm sonunda sıradaki bölümün başı (açılış düğümü ve soğuk açılıştan sonraki düğüm) önceden yüklenir.
@@ -714,7 +814,7 @@ function plakaBilgiYon(set, mood, yon) {
 }
 // Mekânın geniş plakası (kuruluş planı için önceden indirilir)
 export function fotoGeziHazirla(set, mood) {
-  return bildirimler().then(() => { const p = plakaBilgiYon(set, mood, 'y'); return p ? plakaYukle(p.url).catch(() => null) : null; });
+  return bildirimler().then(() => { const p = plakaBilgiYon(set, mood, 'y'); return p ? plakaYukle(p).catch(() => null) : null; });
 }
 let geziSayac = 0;
 // Kuruluş planı kısa tutulur (dizi gibi akış: mekânı tanıtır, bekletmez); ilk altyazı planın ortasında gelir (dialog.js).
@@ -727,16 +827,16 @@ export function fotoGezinti(set, mood, o = {}) {
   if (o.tur === 'kurulus' && azHareket()) return 0;
   const istek = ++geziIstek, tur = o.tur || 'ara', sure = o.sure || (tur === 'kurulus' ? KURULUS_SURE : 10), no = geziSayac++, bas0 = performance.now();
   if (gezi) geziBitir();
-  plakaYukle(p.url).then(im => {
+  plakaAl(p).then(im => {
     if (istek !== geziIstek || !S.playing) return;
     if (tur === 'kurulus' && performance.now() - bas0 > 700) return;
     // kuruluş planı ekran açılırken hazırsa birden, biraz geç geldiyse yumuşakça belirir
     const el = doc.createElement('div'); el.className = 'fgezi' + (tur === 'kurulus' && performance.now() - bas0 < 150 ? ' hemen' : '');
-    const img = goruntuOf(im); img.alt = ''; img.draggable = false; el.appendChild(img);
+    const img = plakaTuvali(im, p); el.appendChild(img);
     kok.insertBefore(el, kadroK.nextSibling);
     // yön ve başlangıç: dönüşümlü (bir soldan, bir sağdan); ara planda rastgele bir köşe
     const yon = no % 2 ? -1 : 1, bas = tur === 'kurulus' ? (yon > 0 ? 0.12 : 0.88) : 0.2 + Math.random() * 0.6;
-    gezi = { el, img, pw: p.pw, ph: p.ph, ufuk: p.ufuk, t0: performance.now() / 1000, sure, tur, yon, bas };
+    gezi = { el, img, anahtar: p.url.split('/plaka/')[1], pw: p.pw, ph: p.ph, ufuk: p.ufuk, t0: performance.now() / 1000, sure, tur, yon, bas };
     geziKonum(gezi.t0);
     void el.offsetWidth; el.classList.add('on');
   }, () => {});
@@ -747,7 +847,7 @@ function geziBitir() {
   geziIstek++;
   const g = gezi; gezi = null; if (!g) return;
   g.el.classList.remove('hemen', 'on');
-  setTimeout(() => g.el.remove(), 700);
+  setTimeout(() => { g.el.remove(); tuvalBosalt(g.img); }, 700);
 }
 export const fotoGeziBitir = () => { geziBitir(); baslikGizle(); };
 const yumusak = g => g * g * (3 - 2 * g);
@@ -841,6 +941,6 @@ export function fotoKare(t, dt) {
 
 // Testler ve hata ayıklama
 export const fotoDurum = () => ({ plaka: plaka && { anahtar: plaka.anahtar, yon: plaka.yon, ufukY: plaka.ufukY }, sahnede: sahnede.slice(), konusan,
-  cekim: { tur: cekimTur, odak: tepkiOdak, ikili: ikili && ikili.slice(), aci: +aci.s.toFixed(3) }, gezi: gezi && { tur: gezi.tur, anahtar: gezi.img && gezi.img.src.split('/plaka/')[1] }, baslik: !!(baslikEl && baslikEl.classList.contains('on')) && baslikEl.textContent,
+  cekim: { tur: cekimTur, odak: tepkiOdak, ikili: ikili && ikili.slice(), aci: +aci.s.toFixed(3) }, gezi: gezi && { tur: gezi.tur, anahtar: gezi.anahtar }, baslik: !!(baslikEl && baslikEl.classList.contains('on')) && baslikEl.textContent,
   kutular: Object.fromEntries(Object.entries(kutular).map(([k, v]) => [k, { kimlik: v.kimlik, ifade: v.ifade, istek: v.istek, durum: v.durum, gor: v.gor, hazir: v.hazir, boy: v.boy, ayna: v.ayna }])) });
 export { IFADELER };

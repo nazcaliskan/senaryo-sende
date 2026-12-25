@@ -591,7 +591,7 @@ html.foto #gl { display: none; }
 .fplaka { position: absolute; inset: 0; transition: opacity 1.1s ease; }
 .fplaka.yeni { opacity: 0; transition: none; }
 .fplaka.giden { opacity: 0; }
-.fplaka img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform; user-select: none; -webkit-user-select: none; }
+.fplaka canvas, .fplaka img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform; user-select: none; -webkit-user-select: none; }
 .fk { position: absolute; left: 0; top: 0; width: 300px; height: 600px; transform-origin: 50% var(--fu, 43%);
   transition: transform .8s cubic-bezier(.25, .8, .25, 1), opacity .45s ease, translate .5s ease; }
 .fk.ayaksiz .fgolge { display: none; }
@@ -624,6 +624,9 @@ html.foto #gl { display: none; }
 .fk.sessiz .fcv { filter: brightness(var(--fparlak, 1)) brightness(.8) blur(1.6px); }
 #foto.karar .fk:not([data-k="__oyuncu"]) .fcv { filter: brightness(var(--fparlak, 1)) brightness(.86); }
 .fk[data-k="__oyuncu"] .fcv { filter: none; }
+/* .fcv: gövde tuvali (.fgv) ve baş bölgesinin küçük tuvali (.fyuz; konumu JS'ten, gövde tuvalinin pikseline oturur) */
+.fgv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fyuz { position: absolute; }
 @keyframes fnefes { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.004, 1.012); } }
 @media (prefers-reduced-motion: reduce) { .fcv { animation: none; } .fk { transition: opacity .3s; } .fk.gizli { translate: 0 0; } }
 /* avatar galerisi (fotogerçekçi biçim): oyuncu görüntüsünün baş ve omuzları */
@@ -657,7 +660,7 @@ html.foto #gl { display: none; }
 .fgezi { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .55s ease; z-index: 2; }
 .fgezi.on { opacity: 1; }
 .fgezi.hemen { transition: none; }
-.fgezi img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform; user-select: none; -webkit-user-select: none; }
+.fgezi canvas, .fgezi img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform; user-select: none; -webkit-user-select: none; }
 #foto .fkadro { z-index: 1; }   /* karakterlerin z sırası kendi içinde kalır (gezinti plakası üstlerine çıkabilsin) */
 #foto .fvinyet, #foto .fgren { z-index: 3; }
 .fbaslik { position: absolute; left: max(22px, env(safe-area-inset-left)); bottom: 21%; z-index: 4; color: #fffaf1; opacity: 0; transform: translateY(8px);
