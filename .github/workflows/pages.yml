@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false   # sık push gelince yayın hiç bitmiyordu; çalışan iş biter, bekleyenlerden yalnızca en yenisi çalışır
 
 jobs:
   derle:
