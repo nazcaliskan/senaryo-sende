@@ -262,7 +262,7 @@ export const bolum7 = {
       ['deniz', 'Rahatsız ediyorum. Biliyorum. Ama bir harita çizdim. Kemeraltı. Stüdyonun olduğu pasaj.']],
       next: 'r5b' },
 
-    r5b: { set: 'kuzguncuk', on: ['toprak', 'deniz'], tepki: [{ satir: 1, secenekler: [{ t: 'Sen mi çizdin?', y: 1, cevap: 'Üç gece. Uyuyamıyordum zaten.' }, { t: '(haritaya eğil)', y: 0 }] }], lines: [
+    r5b: { set: 'kuzguncuk_oda', on: ['toprak', 'deniz'], tepki: [{ satir: 1, secenekler: [{ t: 'Sen mi çizdin?', y: 1, cevap: 'Üç gece. Uyuyamıyordum zaten.' }, { t: '(haritaya eğil)', y: 0 }] }], lines: [
       [N, 'Deniz haritayı sehpanın üstüne seriyor. El çizimi, bütün Kemeraltı; dar sokaklar, hanlar, bir pasajın içi, pasajın içinde küçük bir dükkân ve dükkânın vitrinine çizilmiş minicik bir gelin.'],
       ['deniz', 'Pasaj eski bir han. Koruma altında. Satın alacak kişi binaya dokunamaz; bu yüzden fiyat düşer. Ev sahibine bunu söyle.'],
       [N, 'Kenarlarda küçük notlar var: “Köşede simitçi. Çatı yağmurda akıyor. Karşıdaki saatçi babanı tanıyor olabilir.”'],
