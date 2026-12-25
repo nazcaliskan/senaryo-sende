@@ -19,8 +19,33 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum5 = {
-  start: 'e0',
+  // GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g5soguk; görev e5_marka, yan e5_yan. e4 süreli karar (varsayılan kanit_yok).
+  //   e0c -> g5sohbet (sohbet): metroda Müjgan Hanım “otuz yedinci maddeye bakın” -> g5_mujgan_uyardi / g5_mujgan_sustu (e2’de sözleşmede anılır) -> e1
+  //   e5 bölündü: marka ofisi e5’te, itiraz formu e5m’de. Arada g5kanit (kanıt): Memur Bey “Bir şey gösterebilir misiniz?” ->
+  //     g5_memur_not / g5_memur_bos (e5d’de annen anar)
+  start: 'g5soguk',
+  onceki: [
+    ['Tuna’dan bir video geldi: senin mutfağın, annen ocağın başında, sırtı dönük.'],
+    ['Reklamda kendi cümleni söyledin: “Ekmek almaya çıktım. Yatağa döndüm.”', 'sahne_kendi'],
+    ['Annene “Devam et hocam” dedin. Edebiyat hesabı büyüyor.', 'anne_destek'],
+    ['Müjgan Hanım’ın gizli mizah sayfasını kimseye söylemedin.', 'mujgan_sir'],
+    ['Doruk’un odasında Berk’in kablolu kulaklığını buldun.', 'g4_kulaklik'],
+    ['Doruk’la yarın Maslak’a beraber gidecektiniz.', 'doruk_birlikte']],
+  gorevler: [
+    { id: 'e5_marka', ad: 'Cümlenin sahibi', alt: 'Biri “Ucunu da yedim”i tescil ettirmeye çalışıyor. Kat on dört, Maslak.',
+      adimlar: [{ id: 'video', ad: 'Annene videoyu göster' }, { id: 'sozlesme', ad: 'Sözleşmeyi imzalamadan çık' }, { id: 'kanit', ad: 'Kat on dörtten bir kanıt al' }, { id: 'memur', ad: 'Memura delil göster' }, { id: 'itiraz', ad: 'İtirazı annenle yap' }], gerek: 3,
+      odul: { set: 'e5_marka', guven: { hamdi: +1 }, not: 'Hamdi Usta fırının camına bir kâğıt yapıştıracak: “Ucunu da yedim. Tescilsiz. Bizim.”' } },
+    { id: 'e5_yan', ad: 'Taklitler', yan: true, alt: 'Bir dublör, bir dürümcü, bir ekmek kostümü. Herkes senin cümleni söylüyor.',
+      adimlar: [{ id: 'ufuk', ad: 'Ufuk’a kendi cümlesini buldur' }, { id: 'mujgan', ad: 'Müjgan Hanım’ın uyarısını dinle' }, { id: 'gamze', ad: 'Fırına bir yol göster' }], gerek: 2,
+      odul: { not: 'Ufuk günlüğüne yeni bir cümle yazacak: “Ucunu ben bıraktım.” Kendi cümlesi. Kötü ama onun.' } }],
   nodes: {
+    g5soguk: { set: 'avukat_burosu', mood: 'gergin', soguk: true, lines: [
+      [N, 'Bir masa, bir dönen sandalye. Ekranda senin yüzün, pijamayla, bir ekmekle.'],
+      [N, 'Yerde altı karton kutu. Birinin ağzı açık. İçinde lacivert tişörtler, sarı ördekler.'],
+      [N, 'Koridorun ucundan ayak sesleri. Bir kahve bardağı, bir yaka kartı. On saniye.'],
+      [N, 'Bu on saniyeden önce bir annenin poşetinden bir tişört çıkacak. Sabah yedi, mutfak.']],
+      next: 'e0' },
+
     e0: { set: 'ev', mood: 'safak', bolum: 'Bölüm 5 · Sekiz On İki', on: ['anne'], lines: [
       [N, 'Sabah yedi. Mutfak. Annen ocağın başında, sırtı dönük. Aynı yer. Aynı hırka. Dün gece telefonda gördüğün kare, şimdi gerçek.'],
       [N, 'Pencereye bakıyorsun. Karşı apartman. Dördüncü kat. Perdeler kapalı. Üçüncü katta bir pencere aralık, içi karanlık. Bir şey parlıyor mu? Parlamıyor mu?'],
@@ -29,7 +54,7 @@ export const bolum5 = {
       ['anne', 'Yüzün sarı. Dün de sarıydı. Ne oldu? Anlat. Kısa anlat, uzun anlat, ama anlat.']],
       ipucu: 'Bir video, bir anne, bir pencere. Ne söylediğin, annenin bu hikâyede seyirci mi oyuncu mu olacağını belirler.',
       choices: [
-        { t: 'Telefonu uzat. Videoyu göster. Her şeyi anlat.', to: 'e0b', set: 'video_soyle', guven: { anne: +1 } },
+        { t: 'Telefonu uzat. Videoyu göster. Her şeyi anlat.', to: 'e0b', set: 'video_soyle', guven: { anne: +1 }, adim: 'e5_marka.video' },
         { t: '“Bir şey yok anne. Yorgunum.” Videoyu sil.', to: 'e0b', set: 'video_sakla' }] },
 
     e0b: { set: 'ev', mood: 'safak', on: ['anne'], lines: [
@@ -53,8 +78,38 @@ export const bolum5 = {
       [N, '“Kim bunlar? Adres ver” diyor. “O köpeğe ben ad koydum. Bunları da deftere yazarım. Kırk yıllık defter. Kapıcı Recep’i bile bu defter emekli etti.”'],
       [N, '“Maslak” diyorsun. “Kat on dört.” Şükran Teyze harf harf yazıyor, dilinin ucu dışarıda. Defteri kapatıyor. “Tamam” diyor. “Artık onlar da benim defterimde. Yandılar.”'],
       [N, 'Kedi tişörtün içine geri giriyor. Kapı kapanıyor. Sen çöple merdivende kalıyorsun. Biraz daha cesur. Biraz daha kolonya kokulu.']],
+      next: 'g5sohbet' },
+
+    // Mini oyun (sohbet): metroda Müjgan Hanım yazıyor.
+    g5sohbet: { set: 'sokak', lines: [
+      [N, 'Metroda telefonun titriyor. Müjgan Hanım. Müjgan Hanım mesaj atmaz, fiş ister. Bugün yazıyor.']],
+      ipucu: 'Müjgan Hanım fişleri de şakaları da sayar. Onun bir uyarısı, sözleşmenin bir sayfası kadar ağırdır.',
+      oyun: { tur: 'sohbet', kim: 'mujgan', soru: 'Müjgan Hanım yazıyor.', akis: [
+        ['mujgan', 'günaydın. bugün maslaka gidiyormuşsunuz. kulağıma geldi'],
+        ['mujgan', 'sözleşme verirlerse otuz yedinci maddeye bakın. muhasebeci olarak söylüyorum, mizahçı olarak değil'],
+        { secenek: [
+          { t: 'Sağ olun. Neden otuz yedi?', y: 1, cevap: [['mujgan', 'kimse otuz altıdan sonrasını okumaz. sayfamın en çok beğenilen şakası buydu']] },
+          { t: 'Siz nereden biliyorsunuz?', y: 0, cevap: [['mujgan', 'fiş toplayan her şeyi bilir']] },
+          { t: 'Gerek yok, okumayacağım zaten.', y: -1, cevap: [['mujgan', 'okumayan imzalar. imzalayan öder']] }] },
+        ['mujgan', 'sayfamı kimseye söylemediniz. teşekkür ederim', 'mujgan_sir'],
+        ['mujgan', 'bugün okuyun. satır satır'],
+        { secenek: [
+          { t: 'Okuyacağım. Satır satır.', y: 1, sonuc: 'oku', cevap: [['mujgan', 'güzel. bir de fişini saklayın. her şeyin fişi var']] },
+          { t: 'Bakarız.', y: -1, sonuc: 'bak', cevap: [['mujgan', 'bakarız diyenin fişi olmaz']] }] }],
+        sonucMetni: { oku: 'Müjgan Hanım bir fiş fotoğrafı atıyor. Üstünde yazıyor: “Bir uyarı. Ücretsiz.”', bak: 'Müjgan Hanım çevrimdışı. Bir yerde bir fiş defteri kapanıyor.' } },
+      choices: [
+        { t: 'Müjgan Hanım’ın uyarısını dinledin.', to: 'g5sohbet_iyi', sonuc: 'oku', set: 'g5_mujgan_uyardi', guven: { mujgan: +1 }, adim: 'e5_yan.mujgan' },
+        { t: 'Müjgan Hanım’ın uyarısını geçtin.', to: 'g5sohbet_kotu', set: 'g5_mujgan_sustu' }] },
+
+    g5sohbet_iyi: { set: 'sokak', lines: [
+      [N, 'Telefonu cebine koyuyorsun. Otuz yedi. Avucuna tükenmez kalemle yazıyorsun, ilkokuldaki gibi.'],
+      [N, 'Metro Levent’e giriyor. Karşındaki kadın telefonunda senin videonu izliyor. Sesi kapalı.']],
       next: 'e1' },
 
+    g5sohbet_kotu: { set: 'sokak', lines: [
+      [N, 'Telefonu cebine koyuyorsun. Mesajın yarısı ekranda kalıyor: “otuz yedinci...”'],
+      [N, 'Metro Levent’e giriyor. Karşındaki kadın telefonunda senin videonu izliyor. Sesi kapalı.']],
+      next: 'e1' },
     e1: { set: 'sokak', on: ['doruk?doruk_birlikte'], lines: [
       [N, 'Sabah on. Levent. Metro. Merdivenlerden çıkıyorsun, yukarıda Maslak’ın camdan kuleleri. Her biri kendi yansımasına bakıyor.'],
       [N, 'Doruk metro çıkışında bekliyor. Pamuk yok. İlk defa Pamuk yok. “Bugün dinlemeye değil, okumaya geldim” diyor. Elinde bir kalem. Bir de cetvel.', 'doruk_birlikte'],
@@ -79,7 +134,7 @@ export const bolum5 = {
       ipucu: 'Bir dublör, bir plastik ekmek, altı kat. Ona verdiğin cevap, bir gün sahnede senin cümleni kimin nasıl söyleyeceğini değiştirir.',
       choices: [
         { t: '“Sabah aç olacaksın. Ekmek sıcak. Elin kendisi koparır.”', to: 'e1c', set: 'ufuk_ders' },
-        { t: '“Bu benim cümlem. Sen kendi cümleni bul.”', to: 'e1c', set: 'ufuk_kendi' }] },
+        { t: '“Bu benim cümlem. Sen kendi cümleni bul.”', to: 'e1c', set: 'ufuk_kendi', adim: 'e5_yan.ufuk' }] },
 
     e1c: { set: 'avukat_burosu', on: ['doruk?doruk_birlikte'], lines: [
       [N, 'Ufuk gözlerini kapatıyor. Aç olduğunu düşünüyor. Karnı guruldıyor, gerçekten. Plastik ekmeğe bakıyor. “Bu sıcak değil ki” diyor, üzgün. Çok yakın. Bir milim.', 'ufuk_ders'],
@@ -102,12 +157,14 @@ export const bolum5 = {
       [N, 'Salı sabahı. Salı sabahı Tuna seni tanımıyordu. Salı akşamı iskelede tanıştınız.'],
       ['tuna', 'Üç yıl sonra cümle senin olur. Sözleşmenin otuz yedinci maddesi. Yazıyor. Bak.'],
       [N, 'Otuz yedinci madde. “Taraflar uygun görürse.” Taraflar uygun görürse. Bir de otuz sekizinci madde, küçük harflerle: “Yüz, ses, kıyafet ve evcil hayvan dahil.” Evcil hayvan.', 'doruk_birlikte'],
+      [N, 'Müjgan Hanım’ın sabahki mesajı aklında: “Otuz yedinci madde. Kimse otuz altıdan sonrasını okumaz.”', 'g5_mujgan_uyardi'],
+      [N, 'Müjgan Hanım’ın sabahki mesajını yarım okumuştun. Otuz bir şey. Otuz kaç?', 'g5_mujgan_sustu'],
       [N, 'Sözleşmenin son sayfasında bir boşluk. İmza yeri. Tuna kalemi uzatıyor. Altın bir kalem. Ağır. Ne yapacaksın?']],
       ipucu: 'Kırk üç sayfa, altın bir kalem, yedi yüz elli bin. Ne yaptığın, bu dalganın sonunda kimin sahilde duracağını belirler.',
       choices: [
         { t: 'İmzala. Yedi yüz elli bin. Kira, annen, fırın. Ne olacak ki?', to: 'e3', set: 'sozlesme_imza', guven: { doruk: -1 } },
-        { t: '“Eve götürüp okuyacağım. Kırk sekiz saat.”', to: 'e3', set: 'sozlesme_oku' },
-        { t: 'Kalemi masaya bırak. “Hayır.”', to: 'e3', set: 'sozlesme_yok', guven: { doruk: +1 } }] },
+        { t: '“Eve götürüp okuyacağım. Kırk sekiz saat.”', to: 'e3', set: 'sozlesme_oku', adim: 'e5_marka.sozlesme' },
+        { t: 'Kalemi masaya bırak. “Hayır.”', to: 'e3', set: 'sozlesme_yok', guven: { doruk: +1 }, adim: 'e5_marka.sozlesme' }] },
 
     e3: { set: 'avukat_burosu', on: ['tuna', 'doruk?doruk_birlikte'], lines: [
       [N, 'Kalem kâğıdın üstünde kayıyor. Adın. Soyadın. Tuna sözleşmeyi kendine çekiyor, imzayı üflüyor, mürekkep kurusun diye. “Hoş geldin” diyor. “Dalgaya.”', 'sozlesme_imza'],
@@ -116,7 +173,7 @@ export const bolum5 = {
       [N, 'Tuna kapıyı açıyor. “Asansör sağda” diyor. Sağa dönüyorsun. Koridorun sonunda asansör. Asansörün önünde bir masa. Masada bir ekran.']],
       next: 'e4' },
 
-    e4: { set: 'avukat_burosu', mood: 'gergin', on: [], lines: [
+    e4: { set: 'avukat_burosu', mood: 'gergin', on: [], sure: 8, lines: [
       [N, 'Masada kimse yok. Çalışan kahve almaya gitmiş, sandalyesi hâlâ dönüyor. Ekran açık. Bir sosyal medya paneli.'],
       [N, 'Ekranın sol üstünde bir profil fotoğrafı. Sen. Pijama, ördekler, ekmek. “@ucunudayedim.resmi · Yönetici: VM-Sosyal.” Gelen mesajlar: dört bin. Satışlar: bin iki yüz on bir.'],
       [N, 'Masanın yanında karton kutular. Üst üste. Altı tane. Birinin ağzı açık. İçinde lacivert tişörtler, sarı ördekler, yamuk. Biri ters.'],
@@ -124,9 +181,9 @@ export const bolum5 = {
       [N, 'Koridorun ucundan ayak sesleri. Bir kahve bardağı, bir el, bir yaka kartı. On saniye. Belki sekiz. Ne yapacaksın?']],
       ipucu: 'On saniye, bir ekran, bir kutu. Ne aldığın, bir gün herkesin önünde neyi gösterebileceğini belirler.',
       choices: [
-        { t: 'Telefonunu çıkar. Ekranın fotoğrafını çek.', to: 'e4b', set: 'kanit_foto' },
-        { t: 'Kutudan bir tişört al, ceketinin içine sok.', to: 'e4b', set: 'kanit_tisort' },
-        { t: 'Hiçbir şeye dokunma. Asansöre bin.', to: 'e4b', set: 'kanit_yok' }] },
+        { t: 'Telefonunu çıkar. Ekranın fotoğrafını çek.', to: 'e4b', set: 'kanit_foto', adim: 'e5_marka.kanit' },
+        { t: 'Kutudan bir tişört al, ceketinin içine sok.', to: 'e4b', set: 'kanit_tisort', adim: 'e5_marka.kanit' },
+        { t: 'Hiçbir şeye dokunma. Asansöre bin.', to: 'e4b', set: 'kanit_yok', varsayilan: true }] },
 
     e4b: { set: 'avukat_burosu', mood: 'gergin', on: [], lines: [
       [N, 'Çek. Bir. İki. Ekranın parlaması fotoğrafın yarısını kapatıyor. Üçüncüde net. “Yönetici: VM-Sosyal.” Ayak sesleri köşede. Telefonu cebine.', 'kanit_foto'],
@@ -156,11 +213,40 @@ export const bolum5 = {
       [N, 'Sekiz on iki. Videonun ertesi sabahı. Sen o saatte uyuyordun. Tuna seninle ondan on bir saat sonra tanıştı. İskelede, beyaz ayakkabılarla, sörf tahtası satarak.'],
       [N, 'Memur Bey bir satır aşağı iniyor. “Bir başvuru daha var aynı şirketten. Çarşamba. UCU. Sınıf otuz bir. Evcil hayvan maması.”'],
       ['anne', 'Köpeği de mi? Köpeğin adını da mı? O köpeğin adını Şükran koydu! Kurşun kalemle!'],
+      ], next: 'g5kanit' },
+
+    // Mini oyun (kanıt): Memur Bey bir delil istiyor.
+    g5kanit: { set: 'resmi_daire', on: ['anne'], lines: [
+      [N, 'Memur Bey gözlüğünü indiriyor. “İtiraz edecekseniz” diyor, “bir şey gösterin. Laf değil. Tarih, adres, ne varsa.”'],
+      ['anne', 'Göster evladım. Ödevini getirdin mi?']],
+      ipucu: 'Memur tarihe ve adrese bakar. Başvurunun adresiyle aynı adresi taşıyan bir şey, ya da başvurudan önceki bir tarih.',
+      oyun: { tur: 'kanit', soru: 'Memur Bey’e ne gösteriyorsun?', esyalar: [
+        { id: 'adres', delil: 'adres', sonuc: 'dogru', tepki: 'Memur kargo etiketine bakıyor. “Kat on dört. Başvuru da kat on dört.” Kaşını kaldırıyor.' },
+        { id: 'video', ad: 'İskele videosu', t: 'Telefonunda. Dört milyon izlenme. Altında tarih.', sonuc: 'dogru', tepki: 'Memur videonun tarihine, sonra başvurunun tarihine bakıyor. “Video önce.” Bir şey not ediyor.' },
+        { id: 'tisort', ad: 'Ördekli tişört', t: 'Kat on dörtteki kutudan. Ceketinin içinde.', if: 'kanit_tisort', sonuc: 'dogru', tepki: 'Memur tişörtün etiketine bakıyor: “UDY Mağaza.” Başvurudaki firma adına bakıyor. Aynı harfler.' },
+        { id: 'kravat', ad: 'Babanın kravatı', t: 'Boynunda. Bugün ilk kez taktın.', sonuc: 'yanlis', tepki: '“Güzel kravat” diyor Memur Bey. “Delil değil.”' },
+        { id: 'uc', ad: 'Bir ekmeğin ucu', t: 'Cebinde. Sabahtan kalma.', sonuc: 'komik', tepki: 'Memur Bey ekmeğin ucuna bakıyor. “Bunu tescil edemeyiz” diyor. “Ama yiyebilirim.” Yiyor.' }],
+        sonucMetni: { dogru: 'Memur Bey bir şey not ediyor. Altını çiziyor. Annen bunu görüyor ve dikleşiyor.', yanlis: 'Memur Bey kalemini bırakıyor. “Başka bir şey var mı?”', komik: 'Memur Bey ucu bitiriyor. “Formu vereyim” diyor. “Gerisi size kalmış.”' } },
+      choices: [
+        { t: 'Memur Bey delili not aldı.', to: 'g5kanit_iyi', sonuc: 'dogru', set: 'g5_memur_not', adim: 'e5_marka.memur' },
+        { t: 'Memur Bey’e bir şey kanıtlayamadın.', to: 'g5kanit_kotu', set: 'g5_memur_bos' }] },
+
+    g5kanit_iyi: { set: 'resmi_daire', on: ['anne'], lines: [
+      ['anne', 'Gördün mü? Altını çizdi. Bir öğretmen altını çiziyorsa iş bitmiştir.'],
+      [N, 'Annen çantasındaki defterde aynı satırın altını kendisi de çiziyor. Bir kere de senin için.']],
+      next: 'e5m' },
+
+    g5kanit_kotu: { set: 'resmi_daire', on: ['anne'], lines: [
+      ['anne', 'Ödevini getirmemişsin. Olsun. Ben getirdim.'],
+      [N, 'Annen defterini açıp memura uzatıyor. Memur Bey deftere bakıyor, bir şey anlamıyor, kibarca geri veriyor.']],
+      next: 'e5m' },
+
+    e5m: { set: 'resmi_daire', on: ['anne'], lines: [
       [N, 'Memur Bey annene bakıyor. Bir şey söylemiyor. Bir kâğıt çıkarıyor. “Marka İtiraz Formu.” “Yayından sonra iki ay içinde itiraz edilebilir” diyor. “Ama itiraz edenin elinde delil olmalı. Cümlenin size ait olduğunu, onlardan önce kullandığınızı gösteren bir şey.”'],
       [N, 'Delil. Cümlenin ilk söylendiği an. O an iskelede iki kamerada kaldı. Biri Doruk’ta. Biri, kesilmemiş hâliyle, bir başkasında. Ne yapacaksın?']],
       ipucu: 'Bir form, bir saat, bir dava. Ne zaman başladığın, bu cümlenin bir gün kimin ağzında kalacağını belirler.',
       choices: [
-        { t: 'Formu şimdi doldur. Annen imzalasın tanık olarak.', to: 'e5b', set: 'itiraz_anne', guven: { anne: +1 } },
+        { t: 'Formu şimdi doldur. Annen imzalasın tanık olarak.', to: 'e5b', set: 'itiraz_anne', guven: { anne: +1 }, adim: 'e5_marka.itiraz' },
         { t: 'Formu al, katla. Önce delili bul. Kesilmemiş kayıt.', to: 'e5b', set: 'itiraz_bekle' }] },
 
     e5b: { set: 'resmi_daire', on: ['anne'], lines: [
@@ -174,6 +260,8 @@ export const bolum5 = {
       [N, 'Dairenin önünde bir merdiven. Annen bir basamağa oturuyor. Çantasından bir ayran, bir de kâğıda sarılı iki poğaça çıkarıyor. “Savaş bitti” diyor. “Şimdilik. Yemek vakti.”'],
       ['anne', 'İlk öğretmenlik yılımda bir öğrencim bir şiir getirdi. Çok güzel bir şiir. Okudum, ağladım. Sonra bir kitapta buldum aynısını. Başka birinin şiiri.'],
       ['anne', 'Çocuğu çağırdım. Kızmadım. Sordum: “Neden?” Dedi ki: “Hocam, benimki kimsenin umurunda olmaz.” Otuz yıl o cümleyi düşündüm.'],
+      [N, 'Annen defterine bakıyor: “Memur not aldı. Not alan memur unutmaz. Ben öğretmenim, bilirim.”', 'g5_memur_not'],
+      [N, 'Annen defterini kapatıyor: “Delilsiz itiraz, ödevsiz derse girmek gibi. Ama girdik.”', 'g5_memur_bos'],
       [N, 'Annen ayranı açıyor, kapağını yalamıyor, ilk defa. Sana uzatıyor. “Senin cümlen herkesin umurunda oldu” diyor. “Bu yüzden çaldılar. Sen değerli bir şey söyledin. Kendi haberin olmadan.”'],
       ['anne', 'O çocuk sonra kendi şiirini yazdı. Çok kötü bir şiirdi. Ama onundu. Ben ona tam not verdim. Müdür kızdı. Yine verdim.']],
       next: 'e5f' },
@@ -212,8 +300,8 @@ export const bolum5 = {
       [N, 'Gamze sana bakıyor. Bu sefer kaşında un yok. Ne diyeceksin?']],
       ipucu: 'Altı milyon, titreyen bir el, kırk beş yıllık bir tabela. Ne önerdiğin, bu fırının kapısının bir yıl sonra açık olup olmayacağını belirler.',
       choices: [
-        { t: '“Dayanın. Bir hafta. Bu adamı ben tanıyorum. Bir hafta.”', to: 'e6b', set: 'gamze_dayan', guven: { hamdi: +1 } },
-        { t: '“Önce siz tescil edin. Yarın sabah. Hamdi Fırını adını, kendi adınıza.”', to: 'e6b', set: 'gamze_tescil', guven: { gamze: +1 } },
+        { t: '“Dayanın. Bir hafta. Bu adamı ben tanıyorum. Bir hafta.”', to: 'e6b', set: 'gamze_dayan', guven: { hamdi: +1 }, adim: 'e5_yan.gamze' },
+        { t: '“Önce siz tescil edin. Yarın sabah. Hamdi Fırını adını, kendi adınıza.”', to: 'e6b', set: 'gamze_tescil', guven: { gamze: +1 }, adim: 'e5_yan.gamze' },
         { t: '“Satın. Altı milyon. Ustanın eli için. Kimse sizi suçlayamaz.”', to: 'e6b', set: 'gamze_sat', guven: { hamdi: -1 } }] },
 
     e6b: { set: 'kafe', mood: 'gece', on: ['gamze', 'hamdi'], lines: [

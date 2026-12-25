@@ -77,3 +77,21 @@ Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrınt�
   g2berk: “biri sana senin olmayan bir şey için para teklif etse” (g2_berk_satamam / _anne / _kim).
 - 3: soğuk açılış (taş fırın). Görev `e3_firin` (maya / ekmek / ucu / gamze). Yan `e3_yan`. c4c süreli karar (varsayılan ucu_git).
   g3ara: maya kavanozunda “Dokunma. Saniye.”, fotoğraf “Saniye’yle, 1979.” c2 ve c4 bölündü (c2c, c4c). g3kanit görevliye. g3doruk (g3_doruk_video / _pamuk / _cay).
+
+## Görevler ve mini oyunlar (4-6. bölüm eki)
+Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; o bayrak aynı ya da sonraki bölümde bir satırda anılır.
+- 4: soğuk açılış (Sarıyer’de havaya uçan yastıklar, “Bu bir mucize!”). Görev `e4_cekim` (sahne = sahne_kendi, mujgan = mujgan_sir / mujgan_yuzles,
+  anne = anne_destek, oda = g4ara, berk = berk_dinle; 3 yeter; ödül anne +1). Yan `e4_yan` (gamze = g4sohbet, doruk = doruk_birlikte / doruk_destek).
+  d8 süreli karar (varsayılan berk_dinle). d4b -> g4sohbet: dönüş minibüsünde Gamze (Ucu üç kere simitçiye kaçmış; Hamdi Usta “ekmek yatakta yenmez”) →
+  g4_gamze_yakin / g4_gamze_uzak (d5b’de vapurda). d6 -> g4ara: Doruk çay koymaya inince çatı odası; sandıkta Berk’in ucu ezik, bantlı kablolu kulaklığı
+  (Doruk kablosuz kullanır), çerçevede ilk iskele videosu ve kadrajın kenarında kamerayı tutan el → g4_kulaklik / g4_oda_bos (d7’de videodaki gölgeyle).
+- 5: soğuk açılış (kat on dörtte dönen sandalye, ördekli tişört kutuları). Görev `e5_marka` (video = video_soyle, sozlesme = sozlesme_oku / sozlesme_yok,
+  kanit = kanit_foto / kanit_tisort, memur = g5kanit, itiraz = itiraz_anne; ödül hamdi +1). Yan `e5_yan` (ufuk = ufuk_kendi, mujgan = g5sohbet, gamze =
+  gamze_tescil / gamze_dayan). e4 süreli karar (varsayılan kanit_yok). e0c -> g5sohbet: metroda Müjgan Hanım “otuz yedinci maddeye bakın; kimse otuz
+  altıdan sonrasını okumaz” → g5_mujgan_uyardi / g5_mujgan_sustu (e2’de sözleşmenin son sayfasında). e5 bölündü (form e5m): g5kanit Memur Bey (kargo
+  etiketi, iskele videosunun tarihi, ördekli tişört doğru; babanın kravatı yanlış; ekmeğin ucu komik: memur yer) → g5_memur_not / g5_memur_bos (e5d’de).
+- 6: soğuk açılış (canlı yayında “Video kurgu mu?”). Görev `e6_canli` (uyar = uyar_doruk, akis = g6ara, canli = canli_dogru / canli_doruk, halay =
+  halay_yardim; ödül doruk +1). Yan `e6_yan` (gamze = g6sohbet, vapur = vapur_el). f6 süreli karar (varsayılan halay_gec). f0c -> g6sohbet: Gamze “ne
+  sorarlarsa sor, ucunu söyle” → g6_gamze_izler (Hamdi Usta ağladı) / g6_gamze_kus (f6’da). f2c -> g6ara: kulisin yan odası; çuha masada yayın akışı
+  “Soru: Video kurgu mu? Cevap: Tuna’dan”, Tuna’nın ceketinde imzasız sözleşme → g6_akis / g6_akis_yok (f4b’de). f3c -> g6makyaj: Doruk’un parlayan
+  burnu, Tuna “Planlı sürpriz”.
