@@ -182,7 +182,6 @@ export const bolum2 = {
       ['hakan', '{ad}! Geçmiş olsun, gerçekten. Bir ihtiyacın olursa ara, tamam mı? Kapım açık.'],
       [N, 'Bariyer kalkıyor ve araba Büyükdere’ye karışıyor. Arkasındaki plakada hâlâ bayi folyosu duruyor.'],
       [N, 'Yeşil çerçeveyi gören eski bir müşterin yazmış: “Senin gibisini bırakmışlar, ayıp etmişler.”', 'yesil_cerceve']],
-      tepki: [{ satir: 2, secenekler: [{ t: 'Sağ olun.', y: 0, cevap: 'Ne demek, aileyiz.' }, { t: '(sus)', y: 0 }, { t: 'Kapınız açık mı?', y: -1, cevap: 'Her zaman.' }] }],
       next: 'b5b' },
 
     b5b: { set: 'ev', on: ['deniz'], soru: 'Deniz’e ne diyorsun?', lines: [

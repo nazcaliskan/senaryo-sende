@@ -118,7 +118,6 @@ export const bolum6 = {
       ['hakan', 'Tebligat geldi bu arada, arabulucudan. Avukatın Nermin Tok’muş. Eski toprak, iyidir. Pahalıdır da.'],
       ['hakan', 'Pınar Hanım’la da konuştum, merak etme. Hakkında iyi şeyler söyledim. Gerçekten.', 'k5_ref_hakan'],
       [N, 'Cam yukarı çıkıyor ve araba rampadan aşağı iniyor. Sarp’ın biraz önce bu kapıdan çıktığını görüp görmediğini bilmiyorsun.']],
-      tepki: [{ satir: 3, secenekler: [{ t: 'Pahalı ama iyi.', y: 0, cevap: 'Göreceğiz.' }, { t: '(sus)', y: 0 }, { t: 'Siz de pahalısınız.', y: -1, cevap: 'Hah!' }] }],
       next: 'f3b' },
 
     f3b: { set: 'sokak', soru: 'Nermin Hanım’a Sarp’ı anlatıyor musun?', lines: [

@@ -85,7 +85,6 @@ export const bolum8 = {
       [N, '“Bu tezgâh gider,” diyor metreli olan. “Şu saat de gider. Yedi dakika geri, atarız onu.”'],
       [N, 'Yusuf tezgâhın arkasında, elindeki bezi sıkıyor. Adamlar çıkınca sana dönüyor.'],
       ['yusuf', 'Zincircilermiş. Dayım ölçmelerine izin vermiş. Ben buna dayanamıyorum hocam.']],
-      tepki: [{ satir: 4, secenekler: [{ t: 'Daha bitmedi.', y: 1, cevap: 'İnşallah.' }, { t: '(omzuna dokun)', y: 1 }, { t: 'Belki satmak iyidir.', y: -1, cevap: 'Siz de mi?' }] }],
       next: 'g8ara' },
 
     g8ara: { set: 'kafe', lines: [
