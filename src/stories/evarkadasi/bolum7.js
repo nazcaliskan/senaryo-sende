@@ -185,10 +185,17 @@ export const bolum7 = {
       ['kaan', 'Eve dönersem herkes yine bana bakar. Dönmezsem ablam ağlar. Sen söyle. Ben bilmiyorum.']],
       ipucu: 'Kaan’ı eve götürürsen ablasına kavuşur ama yine o kanepeye döner. Bırakırsan kendi ayakları üstünde durur, ama yalnız.',
       choices: [
-        { t: '“Bu akşam eve dönüyoruz. Ablan bekliyor. Kimse sana bakmayacak, ben bakmayacağım.”', to: 'g6', set: 'k7_kaan_eve', guven: { kaan: +1, ece: +1 }, adim: 'e7_ilan.kaan',
+        { t: '“Bu akşam eve dönüyoruz. Ablan bekliyor. Kimse sana bakmayacak, ben bakmayacağım.”', to: 'g5b', set: 'k7_kaan_eve', guven: { kaan: +1, ece: +1 }, adim: 'e7_ilan.kaan',
           buyuk: 'Kaan’ı vapurdan eve getirdin.' },
-        { t: '“Sen bilirsin. Paranı topla, kararını ver. Ama beni ara, telefonunu açık tut.”', to: 'g6', set: 'k7_kaan_birak', guven: { kaan: +1 }, adim: 'e7_ilan.kaan',
+        { t: '“Sen bilirsin. Paranı topla, kararını ver. Ama beni ara, telefonunu açık tut.”', to: 'g5b', set: 'k7_kaan_birak', guven: { kaan: +1 }, adim: 'e7_ilan.kaan',
           buyuk: 'Kaan’ı vapurda bıraktın. Eve kendi ayağıyla dönecek ya da dönmeyecek.' }] },
+
+    g5b: { set: 'vapur', on: ['kaan'], lines: [
+      ['kaan', 'Bir şey soracağım. Babam... sence babam beni hiç anlar mı? Yani müzik. Gitar. Kahon.'],
+      [N, 'Vapurun camından Karaköy’ün ışıkları yaklaşıyor. Kaan kavanozdaki paraları sayıyor, saymıyor; elleri bir şey yapsın diye.'],
+      ['kaan', 'Gitarımı sattığı gün ağlamadım. Sonra çatıda ağladım. Ablam duymasın diye yastığa. Mavi yastık, laleli.']],
+      tepki: [{ satir: 0, secenekler: [{ t: 'Anlar. Zamanla.', y: 1, cevap: 'Zaman. Bizde zaman hep uzun sürer.' }, { t: 'Bilmiyorum.', y: 0, cevap: 'Ben de. İyi, ikimiz de bilmiyoruz.' }] }],
+      next: 'g6' },
 
     g6: { set: 'iskele', mood: G, on: ['umut', 'ege'], soru: 'Gün batıyor. Kimin yanında duracaksın?', lines: [
       [N, 'Kaan başını omzuna yaslıyor. “Tamam” diyor. Kavanozu kucağına alıyor. Karaköy’de inip Kadıköy’e dönen ilk vapura biniyorsunuz.', 'k7_kaan_eve'],

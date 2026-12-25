@@ -101,9 +101,24 @@ export const bolum6 = {
       ['ece', 'Ben uyuyacağım. Gece vardiyası. Kimse kapıyı çalmasın.']],
       ipucu: 'Bu evde bir yabancının anahtarı var. Zarfı sakladığın yer, onu kimin bulacağını değiştirmez belki, ama nasıl bulduğunu değiştirir.',
       choices: [
-        { t: 'Mutfak çekmecesine koy. Her zamanki yerine.', to: 'f3', set: 'zarf_cekmece' },
-        { t: 'Buzdolabının üstüne, mıknatısın altına.', to: 'f3', set: 'zarf_dolap' },
-        { t: 'Kendi odanda, kitaplığın arkasına.', to: 'f3', set: 'zarf_oda' }] },
+        { t: 'Mutfak çekmecesine koy. Her zamanki yerine.', to: 'f2b', set: 'zarf_cekmece' },
+        { t: 'Buzdolabının üstüne, mıknatısın altına.', to: 'f2b', set: 'zarf_dolap' },
+        { t: 'Kendi odanda, kitaplığın arkasına.', to: 'f2b', set: 'zarf_oda' }] },
+
+    f2b: { set: 'apartman', mood: G, on: ['kaan', 'umut'], soru: 'Kaan kapıda. Ne vereceksin?', lines: [
+      [N, 'Kaan Umut’un arkasından merdivene çıkıyor. Kapüşonunu iki kez kapatıp açıyor; dışarı çıkmaya alışık değil.'],
+      ['umut', 'Akşam beşte buradayız. İskeleler, vapur, martılar. Bir de... bir şey soracağım sana. Sonra. Yüz yüze.'],
+      ['kaan', 'Simit alırım. Kendi parama. Seksen lira biriktirdim, çatıda, bir çorabın içinde.'],
+      [N, 'Kaan çorabı cebinden çıkarıp gösteriyor. İçinde bozuk paralar şıngırdıyor. Umut gülmemek için dudağını ısırıyor.']],
+      ipucu: 'Kaan bir buçuk aydır ilk kez gün ışığına çıkıyor. Ona verdiğin şey küçük ama akşama kadar cebinde kalacak.',
+      choices: [
+        { t: 'Atkını Kaan’ın boynuna dola: “Vapurda rüzgâr olur.”', to: 'f2c', set: 'kaan_atki', guven: { kaan: +1 } },
+        { t: 'Umut’a göz kırp: “Ona göz kulak ol.”', to: 'f2c', set: 'umut_goz', guven: { umut: +1 } }] },
+
+    f2c: { set: 'apartman', mood: G, on: ['kaan', 'umut'], lines: [
+      [N, 'Kaan atkıyı iki kez dolayıp burnuna kadar çekiyor. “Seninki kokuyor” diyor. “Kahve.” Sonra koşarak merdiveni iniyor.', 'kaan_atki'],
+      [N, 'Umut başparmağını kaldırıyor. Kaan önden, o arkadan; otuz dokuzuncu basamağı ikisi de atlıyor.', 'umut_goz']],
+      next: 'f3' },
 
     f3: { set: 'sokak', mood: G, on: ['anne'], lines: [
       [N, 'Saat ona doğru annenle Kadıköy çarşısına iniyorsun. Ece odasında uyuyor. Kaan Umut’la vapurda.'],
