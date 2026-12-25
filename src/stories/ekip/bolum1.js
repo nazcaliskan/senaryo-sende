@@ -325,7 +325,7 @@ export const bolum1 = { ad: 'Yarım Simit', set: 'sokak', start: 'e1soguk',
     [N, 'Yokuşun tepesinde bir motor çalışıyor; farı kapalı. Yalnızca kırmızı bir stop lambası yanıp sönüyor.'],
     ['nuri', 'Çekmece! Kapının yanındaki dolapta, çekmecede! Saffet’in kâğıdı orada! Saniye’nin fotoğrafı orada!', '!k1_nuri_kelepce'],
     [N, 'Nuri Amca bu gece karakolda; kendi evinin yandığını bir demirin arkasından duyacak. Çekmecedeki kâğıdı aklına getiren yalnızca sensin.', 'k1_nuri_kelepce'],
-    [N, 'Kalabalık kapıya doğru itiyor, motor yokuşun öbür yanına inmeye başlıyor. Üç şey aynı anda oluyor ve senin yalnızca iki ayağın var.']],
+    [N, 'Kalabalık kapıya doğru itiyor, motor yokuşun öbür yanına inmeye başlıyor. Üç şey aynı anda oluyor; ancak birine yetişebilirsin.']],
     tepki: [{ satir: 2, secenekler: [{ t: 'Hüsnü Abi, çekil!', y: 1, cevap: 'Çekilemem evlat, Nuri’nin evi bu!' }, { t: '(koş)', y: 0 }] }],
     ipucu: 'Bu gece ya bir kâğıdı ya bir izi ya da birkaç kişiyi kurtaracaksın. Hepsini birden değil.',
     choices: [

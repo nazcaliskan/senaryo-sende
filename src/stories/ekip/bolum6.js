@@ -56,7 +56,7 @@ export const bolum6 = {
 
   g1x: { set: 'resmi_daire', on: ['zeynep'], soru: 'Dilekçeyi ne yapacaksın?', lines: [
     ['zeynep', 'Bu dosyada ağabeyimin adı geçiyorsa ben bu dosyada olamam. Kural bu. Dilekçeyi müdüre ben götürmeyeceğim. Sen götüreceksin. Ya da götürmeyeceksin.'],
-    [N, 'Dilekçe masada. Zeynep yeşil kalemini kapağını dişlemeden tutuyor.']],
+    [N, 'Dilekçe masada. Zeynep yeşil kalemini, kapağını dişlemeden tutuyor.']],
     ipucu: 'Bu kâğıt Zeynep’in kendi elinden çıktı ama kararı sana bıraktı. Kâğıdı ne yaparsan, onu da öyle tutarsın.',
     choices: [
       { t: 'Dilekçeyi al, ikiye yırt: “Size inanıyorum komiserim. Kalın.”', to: 'g1b', set: 'zeynep_guven', guven: { zeynep: +1 }, adim: 'e6_kuslik.dilekce' },
@@ -71,7 +71,7 @@ export const bolum6 = {
     next: 'g1c' },
 
   g1c: { set: 'resmi_daire', on: ['zeynep', 'leyla'], soru: 'Leyla’ya bugün nereye gittiğini söyleyecek misin?', lines: [
-    [N, 'Dolap. Melahat Teyze’nin çekmecesini sen gördün, Ilgaz gördü. Bir de Selin. Leyla nereden biliyor?'],
+    [N, 'Dolap. Melahat Teyze’nin evinde sen vardın, Ilgaz vardı, bir de Selin. Leyla dolaptan nereden haberdar?'],
     ['leyla', 'Sigortanın da bir dosyası var, anlarsın. Birbirimize yardım edersek iş çabuk biter. Bugün nereye gidiyorsunuz? Belki ben de gelirim.'],
     [N, 'Zeynep kaşlarını kaldırıp seni izliyor. Telefon kulağında, bir saniye.']],
     ipucu: 'Bu kadın her şeyi senden önce duyuyor. Ona söylediğin yer, gittiğinde nasıl bulacağını belirler.',
@@ -81,8 +81,8 @@ export const bolum6 = {
       { t: '“Sarıyer’de bir şey yoktu. Yaşlı bir kadın, bir fincan çay. Bugün masa başıyım.”', to: 'g2', set: 'k6_leyla_yalan', guven: { zeynep: +1 },
         buyuk: 'Leyla’ya yalan söyledin. Noter bu sabah seni beklemiyor.' }] },
 
-  g2: { set: 'resmi_daire', on: ['zeynep', 'cemil'], lines: [
-    ['leyla', 'Cengiz Bey mi? Tanırım tabii. Yaşlı, kibar bir adam. Kolay gelsin ortak.', 'k6_leyla_soyle'],
+  g2: { set: 'resmi_daire', on: ['zeynep', 'leyla'], lines: [
+    ['leyla', 'Cengiz Bey mi? Tanırım tabii. Yaşlı, kibar bir adam. Kolay gelsin.', 'k6_leyla_soyle'],
     ['leyla', 'Masa başı. Anlıyorum. Ben de bugün masa başıyım. Kolay gelsin.', 'k6_leyla_yalan']],
     next: 'g2b' },
 
@@ -106,7 +106,7 @@ export const bolum6 = {
 
   // Ek sahne (gündelik, komik): Karaköy'ün değnekçisi. Karşılığı g5e'de, kovalamacadan sonra.
   g2d: { set: 'sokak', on: ['cemil'], soru: 'Değnekçiye ne yapacaksın?', lines: [
-    [N, 'Karaköy’de park yeri yok. Bir boşluğa burnunu sokar sokmaz önüne turuncu yelekli bir değnekçi atlıyor. “Abi elli lira, akşama kadar. Camını da silerim.”'],
+    [N, 'Karaköy’de park yeri yok. Bir boşluğa burnunu sokar sokmaz önüne turuncu yelekli bir değnekçi atlıyor. “Elli lira, akşama kadar. Camını da silerim.”'],
     ['cemil', 'Ben bu adamı tanırım. Doksan sekizde bisiklet çalardı. Şimdi kaldırım satıyor. Terfi etmiş demek.'],
     [N, 'Değnekçi önce Cemil Amir’in alçısına, sonra sana bakıyor. “Polis misiniz?” diyor. “Polise kırk. Alçılıya otuz beş.” Arkada bir taksi korna çalıp duruyor; şoför camdan başını çıkarmış, ikinize birden söyleniyor.']],
     ipucu: 'Elli lira mı, bir kimlik mi? Bu sokakta ikisi de bir şey satın alır.',
@@ -166,7 +166,7 @@ export const bolum6 = {
       { t: 'Taslağı ışığa tut, harflere bak, fotoğrafını çek', to: 'g4', set: 'zarf_harf', delil: 'egri_s', guven: { zeynep: +1 }, adim: 'e6_kuslik.zarf' }] },
 
   g4: { set: 'avukat_burosu', on: ['cengiz'], lines: [
-    [N, 'Lavanta. Ilgaz’ın dediği koku. Melahat Teyze’nin annesinin çamaşır dolabı. Rıza Reis’in anası.', 'zarf_kokla'],
+    [N, 'Lavanta. Dönüş vapurunda Ilgaz’ın anlattığı, Melahat Teyze’nin evi gezen hanımdan hatırladığı koku.', 'zarf_kokla'],
     [N, 'Taslakta bir satış vaadinin ilk satırları. Her ş satırdan bir saç teli yukarıda. Altında üstü çizilmiş tek bir kelime: Fenerkapı.', 'zarf_harf'],
     [N, 'Cengiz döndüğünde zarfın elinde olduğunu görüyor. Yüzü bembeyaz oluyor.'],
     ['cengiz', 'O... O benim değil. Bir müvekkilin. Bırakın onu. Lütfen.'],
@@ -194,7 +194,7 @@ export const bolum6 = {
     [N, 'Araba gidiyor. Cengiz çantasıyla kaldırımda kalıyor; bir taksiye atlayıp kayboluyor.', 'k6_noter_takip']],
     next: 'g5e' },
 
-  g5e: { set: 'sokak', on: ['cemil', 'zeynep'], lines: [
+  g5e: { set: 'sokak', on: ['cemil', 'zeynep', 'cengiz?k6_noter_yakala'], lines: [
     ['cemil', 'Söyle bana bir şey kaçırmadın. Bacağım kırık, kalbim değil.'],
     [N, 'Zeynep on dakikada geliyor. Cengiz’i ekip arabasının arka koltuğuna oturtuyor; noter ağlıyor, mendiliyle bıyığını siliyor.', 'k6_noter_yakala'],
     ['cengiz', 'Bana hep “Cengiz Bey, efendim” der. Hiç sesini yükseltmez. Bir kere bile. En çok ondan korkuyorum.', 'k6_noter_yakala'],
@@ -202,7 +202,8 @@ export const bolum6 = {
     ['zeynep', 'Çantayı almadı mı? Emin misin?', 'k6_noter_takip'],
     ['zeynep', 'Altı yıldır bir şey bekliyordum. Ne beklediğimi bilmiyordum. Galiba buydu.', 'k6_noter_takip'],
     ['zeynep', 'Taşı delil odasına kendim götüreceğim. Müdürün haberi olmadan.', 'k6_noter_yakala'],
-    [N, 'Minibüsün yanında değnekçi bekliyor. “Abi, o şişman adam taksiye bindi, plakasını aldım” diyor, bir kâğıt uzatıyor. Elli liranın en iyi elli lirası.', 'g6_degnek_ode'],
+    [N, 'Minibüsün yanında değnekçi bekliyor; camı pırıl pırıl silmiş. “Gözüm minibüsteydi” diyor. “Kimse yaklaşmadı.”', 'g6_degnek_ode'],
+    [N, 'Değnekçi bir kâğıt uzatıyor: “O şişman adam taksiye bindi, plakasını da aldım.” Elli liranın en iyi elli lirası.', 'g6_degnek_ode&k6_noter_takip'],
     [N, 'Minibüsün ön camında bir park cezası. Değnekçi uzaktan el sallıyor; Cemil Amir cezayı katlayıp boş bardağın içine koyuyor.', 'g6_degnek_rozet']],
     tepki: [{ satir: 0, secenekler: [{ t: 'Kaçırmadım amirim.', y: 1, cevap: 'İyi. Kalbim de rahat.' }, { t: '(nefes al)', y: 0 }] }],
     next: 'g5s' },
@@ -264,7 +265,7 @@ export const bolum6 = {
     [N, 'Ilgaz karşında. Gözlüğü yerinde, elleri masanın altında, dizinin üstünde birbirine kenetli.'],
     ['ilgaz', 'Burada bir bardak su bizim eczanede bir kutu ilaç parası. Biliyor musun?'],
     [N, 'Ceketin etiketini koparmayı unutmuş; yakasından sarkıyor. Uzanıp koparıyorsun. Ilgaz kızarıyor ama gözünü kaçırmıyor.', 'g6_ilgaz_ceket'],
-    [N, 'Gri kazağıyla lokantada kravatsız tek kişi o ve hiç umursamıyor. Garson ona iki kez “Efendim?” diye bakıyor.', 'g6_ilgaz_kazak'],
+    [N, 'Gri kazağıyla lokantada takım giymeyen tek kişi o ve hiç umursamıyor. Garson ona iki kez “Efendim?” diye bakıyor.', 'g6_ilgaz_kazak'],
     [N, 'İki masa ötede iri, kır saçlı, pahalı takımlı bir adam: inşaat patronu Behram Tuna. Karşısında Müdür Hikmet, kravatını gevşetmiş.'],
     [N, 'Müdür bir an sana bakıyor. Gözünü kırpmadan, soğuk. Sonra yine Behram’a dönüyor.', 'k4_mudur_karsi'],
     [N, 'Müdür bir an sana bakıyor ve hafifçe göz kırpıyor. Benim çaylak, der gibi. Sonra yine Behram’a dönüyor.', 'k4_mudur_sus'],
@@ -283,7 +284,7 @@ export const bolum6 = {
     ipucu: 'Bir bahane bul, ama söylediğin bahaneyi bütün lokanta duyacak.',
     choices: [
       { t: '“Sevgilimle yemekteyiz müdürüm. İlk yemeğimiz.”', to: 'g6m', set: 'g6_mudur_sevgili' },
-      { t: '“Ilgaz Hanım’ın doğum günü müdürüm. Pasta birazdan gelir.”', to: 'g6m', set: 'g6_mudur_dogum' }] },
+      { t: '“Ilgaz’ın doğum günü müdürüm. Pasta birazdan gelir.”', to: 'g6m', set: 'g6_mudur_dogum' }] },
 
   g6m: { set: 'kafe', on: ['ilgaz', 'behram', 'mudur'], soru: 'Ilgaz’ın elini tutacak mısın?', lines: [
     ['ilgaz', 'Bizi izliyor. Müdürün yanındaki. Sevgili gibi görünmemiz lazım galiba.'],
@@ -311,7 +312,7 @@ export const bolum6 = {
 
   g7: { set: 'kafe', on: ['kerem'], lines: [
     [N, 'Koridor dar, ayna kenarlı. Kerem lavabonun önünde, ellerini yıkıyor. Aynada seni görüyor ama dönmüyor.'],
-    ['kerem', 'Zeynep’in çaylağı. Mesajımı okumadınız galiba. Bu dosyadan çekilin.'],
+    ['kerem', 'Zeynep’in çaylağı. Ona yazdığım mesajı okumuşsunuzdur. Bu dosyadan çekilin.'],
     ['kerem', 'Behram yalnızca alıcı. Talimatlar ona daktilolu mektuplarla gelir, kokulu zarflarla. Ben kâğıtları hazırlarım. Kim yazıyor, bilmiyorum.'],
     [N, 'Aynada kaşlarının arasındaki çizgi derinleşiyor. Doğru söylüyor.', 'g6_zeynep_cizgi'],
     ['kerem', 'Kız kardeşimi bu dosyadan çekin. Bunu bir kere söylüyorum. Babamız da bir dosyada yandı.'],
@@ -337,9 +338,9 @@ export const bolum6 = {
     [N, 'Telefonun çalıyor. Leyla Aksoy. Açıyorsun ve bir kadın ağlıyor, nefes nefese.'],
     ['leyla', 'Büro yanıyor. Arşivim yanıyor. İtfaiye geldi ama... Elim. Elim yandı.'],
     [N, 'Ilgaz yüzüne bakıyor. Ne olduğunu sormuyor; yalnızca ceketini çıkarıp sana uzatıyor. “Git” diyor.', 'g6_ilgaz_ceket'],
-    [N, 'Taksiye binerken arkana bakıyorsun. Ilgaz kaldırımda, ceketsiz, ellerini önlüğü olmayan ceplerine sokmaya çalışıyor. Ceketin etiketi hâlâ senin elinde.', 'g6_ilgaz_ceket'],
-    [N, 'Ilgaz yüzüne bakıyor. Ne olduğunu sormuyor; kazağının yakasından atkısını çıkarıp boynuna doluyor. “Git” diyor.', 'g6_ilgaz_kazak'],
-    [N, 'Taksiye binerken arkana bakıyorsun. Ilgaz kaldırımda, atkısız, ellerini önlüğü olmayan ceplerine sokmaya çalışıyor.', 'g6_ilgaz_kazak']],
+    [N, 'Taksiye binerken arkana bakıyorsun. Ilgaz kaldırımda, ceketsiz, kollarını göğsünde kavuşturmuş. Ceketin koparılmış etiketi hâlâ senin cebinde.', 'g6_ilgaz_ceket'],
+    [N, 'Ilgaz yüzüne bakıyor. Ne olduğunu sormuyor; boynundaki atkıyı çözüp senin boynuna doluyor. “Git” diyor.', 'g6_ilgaz_kazak'],
+    [N, 'Taksiye binerken arkana bakıyorsun. Ilgaz kaldırımda, atkısız, kazağının yakasını çenesine kadar çekmiş.', 'g6_ilgaz_kazak']],
     gelecek: 'Leyla Aksoy’un bürosu yanıyor. Yirmi iki yıllık arşiv kül oluyor. Ve merdivende kurtulan tek şey, Leyla’nın ayakkabıları.' }
   }
 };

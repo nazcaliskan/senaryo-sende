@@ -38,7 +38,7 @@ export const bolum5 = {
     [N, 'Sekiz ay önce bu evde bir kadın uyurken kapısı yandı. O kadın hâlâ her sabah çiçeklerini suluyor.']],
     next: 'f1' },
 
-  f1: { set: 'sariyer_barinak', mood: 'safak', bolum: 'Bölüm 5 · Yanık Evler', on: ['mudur', 'zeynep'], lines: [
+  f1: { set: 'kuzguncuk', mood: 'safak', bolum: 'Bölüm 5 · Yanık Evler', on: ['mudur', 'zeynep'], lines: [
     [N, 'Sabah yedi. Sermet’in siyah arabası çekiciye yükleniyor. Müdür Hikmet kaldırımda, paltosunun yakası kalkık, telefonu kulağında.'],
     ['mudur', 'Sermet Karan kaçtı. Arama kararı çıktı, sınır kapılarına bildirdik. Bu dosyanın kaçağı belli.'],
     ['mudur', 'Raporsuz konuşmayı seven çaylak da buradaymış. Bu sefer bir şey söylemeden önce bana yazılı getir.', 'k4_mudur_karsi'],
@@ -46,7 +46,7 @@ export const bolum5 = {
     tepki: [{ satir: 1, secenekler: [{ t: 'Kaçmadı müdürüm.', y: 1, cevap: 'Kaçtı. Ben öyle diyorsam kaçtı.' }, { t: '(sus)', y: 0 }] }],
     next: 'f1x' },
 
-  f1x: { set: 'sariyer_barinak', mood: 'safak', on: ['mudur', 'zeynep'], soru: 'Kadife keseyi ne yapacaksın?', lines: [
+  f1x: { set: 'kuzguncuk', mood: 'safak', on: ['mudur', 'zeynep'], soru: 'Kadife keseyi ne yapacaksın?', lines: [
     ['zeynep', 'Defterdeki altı adresi sabaha kadar taradım. Altısında da yangın çıkmış. Son iki yılda. Altısı da “kaza”.'],
     ['zeynep', 'Altısının da sahibi yalnız yaşayan bir yaşlı. Altı ev de yandıktan sonra Sermet’e satılmış.'],
     [N, 'Cebindeki kadife kese ağır. Sermet’in koltuğundan çıkan cam taş içinde. Müdür telefonu kapatıp sana dönüyor.'],
@@ -56,7 +56,7 @@ export const bolum5 = {
       { t: 'Taşı müdüre uzat: “Sermet kaçmadı müdürüm. Ona bunu bırakan biri var.”', to: 'f1b', set: 'sermet_kacmadi', guven: { cemil: +1 } },
       { t: '“Bir şey yok müdürüm.” Taşı cebinde tut, sonra Zeynep’e ver.', to: 'f1b', set: 'sessiz_arama', guven: { zeynep: +1 } }] },
 
-  f1b: { set: 'sariyer_barinak', mood: 'safak', on: ['mudur', 'zeynep'], lines: [
+  f1b: { set: 'kuzguncuk', mood: 'safak', on: ['mudur', 'zeynep'], lines: [
     ['mudur', 'Cam taş. Kaçan adam koltuğunda cam taş bırakır mı? Bırakır. Kaçanın aklı başında olmaz. Kaçak, nokta.', 'sermet_kacmadi'],
     [N, 'Müdür arabasına binerken Zeynep yanına geliyor, avucunu açıyor. Taşı bırakıyorsun. Zeynep bir saniye bakıp cebine koyuyor.', 'sessiz_arama'],
     ['zeynep', 'Ben tapuya gidiyorum. Altı evin kâğıtları orada. Sen Sarıyer’e. Yalıboyu on dört. Ev sahibi yaşıyor; Melahat Doğan, yetmiş sekiz yaşında.'],
@@ -79,7 +79,7 @@ export const bolum5 = {
     [N, 'Vapurun alt salonu. Çay ocağından demlik sesi, camlarda tuz. Ilgaz yanına oturuyor, poşeti dizlerinde.'],
     ['ilgaz', 'Sarıyer’e mi? Ben de. Melahat Teyze’ye ilaç götürüyorum. Babaannemin okul arkadaşıydı. Her ayın on dördünde giderim.'],
     ['ilgaz', 'Bugün on dördü değil ama. Bir polis Sarıyer’e gidiyor dediler, ben de ilaçları erken hazırladım.'],
-    ['ilgaz', 'Yalıboyu on dört mü? Evi yandı onun. Sekiz ay önce. Bir komşu kızın yanında kalıyor şimdi. Kızı demek. Kendi kızı.'],
+    ['ilgaz', 'Yalıboyu on dört mü? Evi yandı onun. Sekiz ay önce. Şimdi kızının yanında kalıyor, iki sokak ötede.'],
     [N, 'Bir simitçi salonda dolaşıyor. Ilgaz bir simit alıp ikiye bölüyor, yarısını sana uzatıyor.'],
     ['ilgaz', 'Bir şey soracağım. Neden polis oldun? Herkes bir şey olur, sen neden bunu seçtin?']],
     tepki: [{ satir: 2, secenekler: [{ t: 'Benim için mi?', y: 1, ifade: 'gulumse', cevap: 'Teyzem için. Biraz da senin için.' }, { t: '(poşete bak)', y: 0 }] }, { satir: 5, secenekler: [{ t: 'Tesadüf.', y: 0, cevap: 'Bu dosyada tesadüf kalmadı.' }, { t: '(simidi al)', y: 1 }] }],
@@ -117,24 +117,24 @@ export const bolum5 = {
       { t: 'İlaçların hepsini topladın.', to: 'f3', sonuc: 'tamam', set: 'g5_ilac_tam', guven: { ilgaz: +1 }, adim: 'e5_yanik.ilac' },
       { t: 'Bir kutu vapurda kaldı.', to: 'f3', set: 'g5_ilac_eksik' }] },
 
-  f3: { set: 'sariyer_sahil', on: ['melahat', 'ilgaz'], lines: [
+  f3: { set: 'kuzguncuk_oda', on: ['melahat', 'ilgaz'], lines: [
     [N, 'Yalıboyu’nun arkasında küçük bir apartman dairesi. Melahat Teyze pencerenin önünde, beyaz saçı topuz, bastonu dizinde. Pencereden yanık evinin duvarı görünüyor.'],
     ['melahat', 'Ilgaz’cığım, geldin mi? İlaçlarımı da getirdin. Bir kutu eksik ama olsun, sen geldin ya.', 'g5_ilac_eksik'],
     ['melahat', 'Ilgaz’cığım, geldin mi? Hepsini getirmişsin. Babaannen gibisin, hiçbir şeyi unutmazsın.', 'g5_ilac_tam']],
     next: 'f3m' },
 
-  f3m: { set: 'sariyer_sahil', on: ['melahat', 'ilgaz'], lines: [
+  f3m: { set: 'kuzguncuk_oda', on: ['melahat', 'ilgaz'], lines: [
     [N, 'Ilgaz seni tanıştırıyor: polis. Melahat Teyze gözlüğünü takıp sana uzun uzun bakıyor.'],
     ['melahat', 'Polis. Sekiz aydır bir polis bekliyorum. Kimse gelmedi. Kaza dediler. Kaza olsa ben bilmez miyim evladım?'],
     [N, 'Pencerenin önünde bir saksı sardunya. Melahat Teyze parmağını toprağa sokup bakıyor, sonra eteğine siliyor.'],
     ['melahat', 'Bunlar evden kaldı. Yanmadılar. Kocam ekmişti, otuz yıl önce. Her sabah gidip suluyorum. Ev yok ama çiçek var.'],
     ['ilgaz', 'Teyze her sabah yürüyor oraya. Doktor yürü dedi, o da evine yürüyor.'],
-    ['melahat', 'Başka nereye yürüyeyim kızım? Yetmiş sekiz yaşındayım. Yeni bir yol öğrenecek halim yok.']],
+    ['melahat', 'Başka nereye yürüyeyim evladım? Yetmiş sekiz yaşındayım. Yeni bir yol öğrenecek halim yok.']],
     tepki: [{ satir: 1, secenekler: [{ t: 'Geldim teyze.', y: 1, cevap: 'Geldin. Geç, ama geldin.' }, { t: '(yanına otur)', y: 0 }] }, { satir: 5, secenekler: [{ t: 'Çiçekler güzel.', y: 0, cevap: 'Güzel. Kocam gibi. İnatçı.' }, { t: '(saksıya bak)', y: 0 }] }],
     next: 'f3x' },
 
-  f3x: { set: 'sariyer_sahil', on: ['melahat', 'ilgaz'], soru: 'Melahat Teyze’ye ne soracaksın?', lines: [
-    ['melahat', 'Kocamın küpelerini Kuyumcu Fikret’e rehin bıraktım. Ameliyat parası. Fikret iki kâğıt imzalattı. Biri rehin, biri “formalite”.'],
+  f3x: { set: 'kuzguncuk_oda', on: ['melahat', 'ilgaz'], soru: 'Melahat Teyze’ye ne soracaksın?', lines: [
+    ['melahat', 'Annemden kalan küpeleri Kuyumcu Fikret’e rehin bıraktım. Ameliyat parası. Fikret iki kâğıt imzalattı. Biri rehin, biri “formalite”.'],
     ['melahat', 'Bir hafta sonra kibar bir hanım geldi. Topuzlu, gözlüklü. Sigortadan dedi. Evi gezdi, fotoğraf çekti, “değeri” sordu. Çok kibardı.'],
     ['melahat', 'İki hafta sonra kapım yandı. Gece. Ertesi gün bir emlakçı geldi, kucağında beyaz lilyumlarla. Zambak sevmem ben.'],
     [N, 'Ilgaz’la göz göze geliyorsunuz. Lilyum. Sermet.']],
@@ -143,7 +143,7 @@ export const bolum5 = {
       { t: '“Sigortadan gelen hanımın bir kâğıdı kaldı mı teyze?”', to: 'f3b', set: 'melahat_sigorta', delil: 'eksper_imza', guven: { zeynep: +1 }, adim: 'e5_yanik.melahat' },
       { t: '“Kuyumcu Fikret şimdi nerede teyze?”', to: 'f3b', set: 'melahat_kuyumcu', guven: { cemil: +1 }, adim: 'e5_yanik.melahat' }] },
 
-  f3b: { set: 'sariyer_sahil', on: ['melahat', 'ilgaz', 'selin'], lines: [
+  f3b: { set: 'kuzguncuk_oda', on: ['melahat', 'ilgaz', 'selin'], lines: [
     [N, 'Melahat Teyze çekmeceden kenarı yanık bir dosya çıkarıyor: ekspertiz raporu. “Konut oturulamaz durumdadır.” Altta imza: L. Aksoy.', 'melahat_sigorta'],
     [N, 'Raporun tarihi yangından bir gün sonra. Ama dosyanın içindeki fotoğraf, yanık kapıyı değil, sağlam kapıyı gösteriyor.', 'melahat_sigorta'],
     ['melahat', 'Fikret mi? Fikret öldü evladım. Sekiz ay önce, benden bir hafta sonra, dükkânı yandı. İçindeydi.', 'melahat_kuyumcu'],
@@ -151,7 +151,7 @@ export const bolum5 = {
     [N, 'Kapı açılıyor. İçeri kırmızı montlu, saçı dağınık, elinde kayıt cihazı bir kadın giriyor. Gazeteci Selin Doğan; Melahat Teyze’nin kızı.']],
     next: 'f3c' },
 
-  f3c: { set: 'sariyer_sahil', on: ['selin', 'melahat'], soru: 'Selin’e ne kadarını anlatacaksın?', lines: [
+  f3c: { set: 'kuzguncuk_oda', on: ['selin', 'melahat'], soru: 'Selin’e ne kadarını anlatacaksın?', lines: [
     ['selin', 'Polis mi? Sekiz ay sonra? Annemin evi için mi geldiniz, yoksa kendi yangınınız için mi?'],
     ['selin', 'Sizi televizyonda gördüm. Barınak, helikopter. Takım bulundu dediler. Takım cam çıktı, değil mi? Ben de duydum.', 'k3_baskin_ekip'],
     [N, 'Selin yan odanın kapısını açıyor. Duvar baştan aşağı kâğıt: gazete kupürleri, haritalar, kırmızı iplerle birbirine bağlanmış yedi fotoğraf. En üstte kalın harflerle: Yedi Taş.'],
@@ -165,18 +165,18 @@ export const bolum5 = {
       { t: 'Cihazı kapat: “Bu bir soruşturma Selin Hanım. Haber değil. Henüz.”', to: 'f4', set: 'k5_selin_sus', guven: { zeynep: +1 },
         buyuk: 'Gazeteci Selin’i dosyanın dışında tuttun. Kendi yolunu bulacak.' }] },
 
-  f4: { set: 'sariyer_sahil', on: ['selin', 'melahat'], lines: [
-    [N, 'Selin defterin fotoğrafını görünce bir süre konuşmuyor. Sonra kendi duvarındaki yedi fotoğrafı tek tek gösteriyor. Altısı aynı adres; yedincisi boş.', 'k5_selin_ortak'],
+  f4: { set: 'kuzguncuk_oda', on: ['selin', 'melahat'], lines: [
+    [N, 'Selin defterin fotoğrafını görünce bir süre konuşmuyor. Sonra kendi duvarındaki yedi fotoğrafı tek tek gösteriyor. Altısı defterdeki adreslerle aynı; yedincisi boş.', 'k5_selin_ortak'],
     ['selin', 'Yedinci sizin Nuri Amca. Söz, siz söylemeden tek satır yazmayacağım. Ama siz de söz verin: ilk ben bileceğim.', 'k5_selin_ortak'],
     ['selin', 'Henüz mü? Peki. Ben beklemeyi bilmem ama öğrenirim. Kartım burada. Bir gün ararsınız.', 'k5_selin_sus'],
     [N, 'Selin kayıt cihazını cebine koyuyor ama kapıyı senin için açık tutmuyor.', 'k5_selin_sus'],
     ['selin', 'Bir şey daha. Vedat’ı arıyorsanız iskeledeki Rıza Reis’e sorun. Vedat yıllarca onun teknesinde çalıştı.']],
     next: 'f4a' },
 
-  f4a: { set: 'sariyer_sahil', on: ['selin', 'melahat', 'ilgaz'], lines: [
+  f4a: { set: 'kuzguncuk_oda', on: ['selin', 'melahat', 'ilgaz'], lines: [
     [N, 'Duvarın en altında sararmış bir gazete kupürü: “Eksper, kundaklanan depodaki sahte faturayı ortaya çıkardı.” Yirmi yıllık. Fotoğraftaki genç kadın gülüyor.'],
     ['selin', 'O kupür benim ilk sevdiğim haber. On beş yaşındaydım. Bir kadın tek başına bir yangının yalanını bulmuş. Ben de gazeteci oldum.'],
-    [N, 'Fotoğraftaki kadının saçı topuz. Bu kupürü bir yerde daha gördün; bir büronun kapısının yanında, çerçevede.'],
+    [N, 'Fotoğraftaki kadının saçı topuz, gözlüğü burnunun ucunda. Bu yüzü bir yerden tanıyorsun.'],
     ['melahat', 'Rıza’ya simit götürün. Simitsiz konuşmaz o.'],
     ['ilgaz', 'Ben teyzenin ilaçlarını düzene koyayım. Dönüş vapurunda buluşuruz.']],
     tepki: [{ satir: 1, secenekler: [{ t: 'Kim o kadın?', y: 0, cevap: 'Bir eksper. Adını yazmamışlar. O zamanlar kadınların adını az yazarlardı.' }, { t: '(kupüre bak)', y: 1 }] }],
@@ -200,14 +200,14 @@ export const bolum5 = {
     [N, 'Leyla’dan da bir mesaj var: “Sarıyer nasıldı? Haber ver ortak.”', 'k4_leyla_ortak']],
     next: 'f4e' },
 
-  f4e: { set: 'vapur', on: ['ilgaz'], lines: [
+  f4e: { set: 'vapur_guverte', on: ['ilgaz'], lines: [
     [N, 'Dönüş vapuru. Ilgaz güvertede, korkuluğa yaslanmış. Rüzgâr gözlüğünü burnunun ucuna itiyor.'],
     ['ilgaz', 'Melahat Teyze bir şey daha anlattı sen çıkınca. O sigortacı hanım evi gezerken çok güzel kokuyormuş. Lavanta.'],
     ['ilgaz', 'Teyze dedi ki “Annemin çamaşır dolabı gibi kokuyordu, sevdim onu.” Sevmiş. Evi yanmadan bir hafta önce.'],
     [N, 'Ilgaz bir şey daha söyleyecek gibi oluyor, söylemiyor. Denize bakıyor.'],
     ['ilgaz', 'Ben eczacıyım. İsim vermem. Ama kokuları bilirim.'],
     ['ilgaz', 'Bu arada dönüş senden. Kartıma yirmi lira yüklersin. Faizsiz.', 'g5_kart_ilgaz'],
-    [N, 'İnerken aynı görevli seni tanıyor; turnikeyi eliyle açıp “Buyur memur bey, görevdeyiz” diyor. Ilgaz kahkahayı zor tutuyor.', 'g5_kart_kimlik']],
+    [N, 'İnerken aynı görevli seni tanıyor; turnikeyi eliyle açıp “Buyur polisim, görevdeyiz” diyor. Ilgaz kahkahayı zor tutuyor.', 'g5_kart_kimlik']],
     tepki: [{ satir: 2, secenekler: [{ t: 'Lavanta mı dedin?', y: 1, cevap: 'Lavanta. Haftada bir şişe. Söylemiştim.' }, { t: '(sus)', y: 0 }, { t: 'Herkes lavanta sürer.', y: -1, cevap: 'Herkes sürmez. Ama sen bilirsin.' }] }],
     next: 'f5' },
 
@@ -291,7 +291,7 @@ export const bolum5 = {
   // Ek sahne (yan karakter): Tarık'ın dayısına mektubu. Açarsan f6'da, açmazsan f6b'de karşılık bulur.
   f5t: { set: 'kuzguncuk', mood: 'safak', on: ['tarik'], soru: 'Tarık’ın mektubunu ne yapacaksın?', lines: [
     [N, 'Arabaya yürürken arkandan biri koşuyor: Tarık, Hüsnü’nün önlüğüyle, elinde katlanmış bir zarf.'],
-    ['tarik', 'Abla, dayıma bir mektup yazdım. Cezaevine sen götürür müsün? Ben gidersem ağlarım, rezil olurum.'],
+    ['tarik', 'Dayıma bir mektup yazdım. Cezaevine sen götürür müsün? Ben gidersem ağlarım, rezil olurum.'],
     [N, 'Zarfın ağzı yapıştırılmış. Üstünde Tarık’ın yamuk harfleriyle tek kelime: DAYI. Bir köşesi yağlı; simit tezgâhında yazmış.']],
     ipucu: 'Bir çocuk sana mektubunu verdi. Ya postacı olursun ya polis.',
     choices: [
@@ -311,7 +311,7 @@ export const bolum5 = {
     next: 'f6x' },
 
   f6x: { set: 'sokak', mood: 'gece', on: ['zeynep'], soru: 'Zeynep’e soracak mısın?', lines: [
-    [N, 'Fotoğrafın altında bir not: “Avukat Kerem Kaya ve kız kardeşi Zeynep Kaya. On iki yıl önce.”'],
+    [N, 'Fotoğrafın altında bir not: “Avukat Kerem Kaya ve kız kardeşi Zeynep Kaya. On üç yıl önce.”'],
     [N, 'Zeynep telefonunu ters çeviriyor. Işık yeşile dönüyor ama araba kıpırdamıyor.']],
     sure: 10, ipucu: 'Zeynep sana bir şey söylemedi. Şimdi sorarsan söyler mi, yoksa bir daha hiçbir şey söylemez mi?',
     choices: [

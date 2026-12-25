@@ -76,20 +76,20 @@ export const bolum9 = {
       { t: '“Selin’i içeri alın. Bu oda yanarsa bir şahidimiz olsun.”', to: 'j1b', set: 'selin_ekip', guven: { zeynep: -1 }, adim: 'e9_rozetsiz.ekip' },
       { t: '“Selin dışarıda beklesin. Henüz değil.”', to: 'j1b', set: 'selin_disarda', guven: { zeynep: +1 }, adim: 'e9_rozetsiz.ekip' }] },
 
-  j1b: { set: 'kafe', on: ['cemil', 'zeynep', 'tarik'], lines: [
+  j1b: { set: 'kafe', on: ['cemil', 'zeynep', 'selin'], lines: [
     [N, 'Selin bir sandalye çekip oturuyor, kayıt cihazını masaya koyup kapatıyor. “Şahit” diyor. “Gazeteci değil.”', 'selin_ekip'],
     [N, 'Selin dosyayı masaya bırakıp çıkıyor. “Kapıdayım” diyor. “Bir gün açarsınız.”', 'selin_disarda']],
     next: 'j1b2' },
 
   j1b2: { set: 'kafe', on: ['cemil', 'zeynep', 'tarik'], lines: [
     [N, 'Arka kapıdan Tarık giriyor. Deri ceketi yok; Hüsnü’nün önlüğü üstünde.'],
-    ['tarik', 'Abla, bir şey hatırladım. Dayım bir kere beni Karaköy’e yolladı. Eski bir apartman, üçüncü kat, isimsiz bir posta kutusu. Bir zarf bıraktım.'],
+    ['tarik', 'Bir şey hatırladım. Dayım bir kere beni Karaköy’e yolladı. Eski bir apartman, üçüncü kat, isimsiz bir posta kutusu. Bir zarf bıraktım.'],
     ['tarik', 'Merdivende bir kadına çarptım. Topuzlu. Lavanta kokuyordu. “Teşekkürler oğlum” dedi. Çok kibar.']],
     tepki: [{ satir: 2, secenekler: [{ t: 'Yüzünü gördün mü?', y: 0, cevap: 'Gözlüğü vardı. Koyu. Ama sesini hatırlarım.' }, { t: '(Zeynep’e bak)', y: 0 }] }],
     next: 'j1c' },
 
   j1c: { set: 'kafe', on: ['tarik', 'cemil'], lines: [
-    ['tarik', 'Bir de bu. Dayımın dükkânının bodrum anahtarı. Han avlusuna açılan kapının. Sana borcum var abla. Sen bana bir el uzatmıştın.', 'k3_tarik_dayi'],
+    ['tarik', 'Bir de bu. Dayımın dükkânının bodrum anahtarı. Han avlusuna açılan kapının. Sana borcum var. Sen bana bir el uzatmıştın.', 'k3_tarik_dayi'],
     [N, 'Tarık masaya kırmızı etiketli bir anahtar bırakıyor. Etikette Saffet’in el yazısıyla tek kelime: BODRUM.', 'k3_tarik_dayi'],
     [N, 'Tarık bir şey daha diyecek gibi oluyor, vazgeçiyor. O gece sorgu odasında ona delilleri dizmiştin; bunu unutmamış.', 'k3_tarik_delil'],
     ['cemil', 'Karaköy, üçüncü kat. Vedat da aynı yeri söyledi. Zarflar oraya geliyor, oradan gidiyor.', 'k8_vedat_yakala'],
@@ -109,9 +109,9 @@ export const bolum9 = {
   // Ek sahne (gizem): Karaköy'deki isimsiz posta kutusu. Zarf j2'de, Leyla'nın masasında (j4x) karşılık bulur.
   j1k: { set: 'apartman', on: ['tarik'], soru: 'Zarfı ne yapacaksın?', lines: [
     [N, 'Öğleden sonra üç. Karaköy’de eski bir apartman. Tarık önden çıkıyor; üçüncü katta, merdiven başında isimsiz, pirinç bir posta kutusu.'],
-    ['tarik', 'Bu. Dayım bir kere anahtarını vermişti, ben de kopyasını yaptırdım. Kızma abla. Kuryeyim ben, her şeyin kopyası bende.'],
-    [N, 'Kutuda tek bir zarf var: kahverengi, pulsuz, isimsiz, ağzı kapalı. Kâğıdın içinden lavanta kokusu sızıyor. Tarık burnunu çekiyor: “Bu koku işte abla.”'],
-    [N, 'Zarfın köşesine kurşun kalemle tek kelime yazılmış: “Perşembe.” Bugün çarşamba. Aşağıdan kapının gıcırtısı geliyor; biri merdivene adım atıyor.']],
+    ['tarik', 'Bu. Dayım bir kere anahtarını vermişti, ben de kopyasını yaptırdım. Kızma. Kuryeyim ben, her şeyin kopyası bende.'],
+    [N, 'Kutuda tek bir zarf var: kahverengi, pulsuz, isimsiz, ağzı kapalı. Kâğıdın içinden lavanta kokusu sızıyor. Tarık burnunu çekiyor: “İşte bu koku.”'],
+    [N, 'Zarfın köşesine kurşun kalemle tek kelime yazılmış: “Salı.” Bugün pazar. Aşağıdan kapının gıcırtısı geliyor; biri merdivene adım atıyor.']],
     ipucu: 'Zarfı alırsan içini okursun ama sahibi postasının gelmediğini anlar. Bırakırsan o bilmez, sen de az bilirsin.',
     choices: [
       { t: 'Zarfı al, cebine koy, Tarık’la çatı katına çık, adımlar geçene kadar bekle', to: 'j1s', set: 'g9_zarf_aldi' },
@@ -119,7 +119,7 @@ export const bolum9 = {
 
   // Ek sahne (komplikasyon + yan karakter): rozetsiz cezaevi görüşü. Saffet'in dayılığı j8'de karşılık bulur.
   j1s: { set: 'resmi_daire', on: ['saffet', 'tarik'], soru: 'Saffet’ten ne isteyeceksin?', lines: [
-    [N, 'Saat beş. Cezaevinin görüş salonu. Rozetin olmadığı için kapıdaki deftere Tarık’ın “ablası” diye yazıldın. Tarık gülmemek için dudağını ısırıyor.'],
+    [N, 'Saat beş. Cezaevinin görüş salonu. Rozetin olmadığı için kapıdaki deftere Tarık’ın kuzeni diye yazıldın. Tarık gülmemek için dudağını ısırıyor.'],
     [N, 'Camın arkasında Saffet. Gömleği ilk kez ütüsüz. Ahizeyi kaldırıyor, sana değil Tarık’a bakıyor.'],
     ['saffet', 'Rozetsiz gelmişsin. Demek seni de yaktılar. Hoş geldin.'],
     ['saffet', 'Dükkânın bodrumunun iki anahtarı vardı. Biri bu çocukta. Ötekini geçen ay bir hanıma verdim. Dükkânı benim yerime “değerlendirecekmiş”.'],
@@ -139,7 +139,7 @@ export const bolum9 = {
     ['zeynep', 'Yirmi yıl önce Fenerkapı’da bir depo yangını. Babamın dosyası. Karakol arşivinde, bodrumda. Kurala göre ben giremem.'],
     ['cemil', 'Kurala göre ben de giremem. Ama anahtarım var. Otuz bir yıldır kimse benden geri istemedi.'],
     ['zeynep', 'Ya da sabah yedide Halit Bey açar. Babamın eski arkadaşı, arşiv memuru. Usulüyle.'],
-    [N, 'Zeynep zarfı eldivenle açıyor. İçinde daktiloyla tek satır: “Saffet’in bodrumu perşembeye temizlensin.” Ş’ler kayık.', 'g9_zarf_aldi'],
+    [N, 'Zeynep zarfı eldivenle açıyor. İçinde daktiloyla tek satır: “Saffet’in bodrumu salıya temizlensin.” Ş’ler kayık.', 'g9_zarf_aldi'],
     [N, 'Zarfın fotoğrafını büyütüyorsunuz. Işıkta içerideki satırın yalnızca gölgesi seçiliyor; bir kelime, belki “bodrum”.', 'g9_zarf_birakti']],
     ipucu: 'Gece girersen kimse bilmez; sabah girersen biri bilir ama sorun olmaz.',
     choices: [
@@ -158,7 +158,7 @@ export const bolum9 = {
       { t: '“Cemil Amir’in ilaçlarını almaya geldim. Dolabında unutmuş.”', to: 'j3', set: 'g9_cem_yalan' }] },
 
   j3: { set: 'resmi_daire', mood: 'gece', delil: 'eski_rapor', on: ['cemil', 'zeynep'], lines: [
-    [N, 'Gece iki. Karakolun bodrumu. Cemil Amir koltuk değneğiyle merdivenin başında bekliyor; anahtarı sana atıyor.', 'cemil_yol'],
+    [N, 'Karakolun bodrumu. Cemil Amir koltuk değneğiyle merdivenin başında bekliyor; anahtarı sana atıyor.', 'cemil_yol'],
     [N, 'Sabah yedi. Halit Bey, beyaz bıyıklı, gözlüklü, arşivin kapısını açıyor. “Necati’nin kızı” diyor Zeynep’e. “Büyümüşsün.”', 'zeynep_yol'],
     [N, 'Halit Bey rafların arasında yol gösteriyor. “Necati bu dosyayı kapatmak istemezdi” diyor. “Kapatan o değildi.”', 'zeynep_yol'],
     [N, 'Merdivenin başında Cem tostunu bitirip nöbete geçiyor. Biri gelirse öksürecek; söz verdi.', 'g9_cem_dogru'],
@@ -200,7 +200,7 @@ export const bolum9 = {
       { t: 'Kartın fotoğrafını sakla, müdürü sonraya bırak', to: 'j3c', set: 'mudur_bekle', guven: { cemil: +1 } }] },
 
   j3c: { set: 'resmi_daire', mood: 'gece', on: ['mudur'], lines: [
-    ['mudur', 'Sen mi? Rozetsiz bir çaylak gece yarısı beni arıyor. Peki. Bir hanımefendi istedi. Kariyerimde çok yardımı oldu. Okusun diye değil, saklasın diye istedi.', 'mudur_ara'],
+    ['mudur', 'Sen mi? Rozetsiz bir çaylak beni arıyor. Peki. Bir hanımefendi istedi. Kariyerimde çok yardımı oldu. Okusun diye değil, saklasın diye istedi.', 'mudur_ara'],
     ['mudur', 'Ben geri koydum. Ben ev yakmam çaylak. Golf oynarım, terfi isterim, torunumun okulunu öderim. Ev yakmam.', 'mudur_ara'],
     ['mudur', 'Bana bir kere karşı geldin, kameraya bakıp. Şimdi bir kere daha geliyorsun. Peki. Bilmek istemiyorum. Ama bilmem lazım galiba.', 'k4_mudur_karsi'],
     [N, 'Fotoğrafı saklıyorsun. Müdür bu dosyayı bir hanımefendi için istedi ve geri koydu. Bu bir hata mı, bir vicdan mı, sonra öğrenirsin.', 'mudur_bekle'],
@@ -215,7 +215,8 @@ export const bolum9 = {
     ['kirkor', 'On yıldır ölüyüm evlat. Ölü adamın reçetesi olmaz. Kalp hapım dün bitti.'],
     ['nuri', 'Eczaneye git diyorum, gitmiyor. Ölü adam eczaneye girerse kayda geçer, diyor.'],
     [N, 'Kirkor zarı atıyor, düşeş geliyor; gülmüyor. Avucunda boş bir ilaç şeridi, katlanıp açılmaktan yumuşamış.'],
-    ['nuri', 'Kırk yıl önce de böyleydi. Hasta olur, söylemezdi. Taşın tozu ciğerine dolar, o yine keserdi.']],
+    ['nuri', 'Kırk yıl önce de böyleydi. Hasta olur, söylemezdi. Taşın tozu ciğerine dolar, o yine keserdi.'],
+    [N, 'Kirkor bu tavla için karakoldaki odasından izin koparıp gelmiş; nöbetçi memur kapıda çay içiyor.', 'kirkor_koru']],
     tepki: [{ satir: 1, secenekler: [{ t: 'Ölü değilsiniz usta.', y: 1, cevap: 'Kâğıtta ölüyüm. Bu memlekette kâğıt kazanır.' }, { t: '(şeride bak)', y: 0 }] }],
     ipucu: 'Bu adam yarından sonra tanık olacak. Ama önce bu geceyi çıkarması lazım.',
     choices: [
@@ -226,7 +227,7 @@ export const bolum9 = {
     [N, 'Akşam sekiz. Cihangir, eski bir apartmanın dördüncü katı. Her sahanlıkta küçük bir vazo, içinde kuru lavanta dalları.'],
     [N, 'Kapının paspasında bir çift ayakkabı: boyalı, bağcıkları bağlı. Leyla kapıyı açıyor; eli hâlâ sargılı, topuzu yerinde.'],
     ['leyla', 'Hoş geldin. Enginar yaptım. Babamın sevdiği yemek. Otur.'],
-    [N, 'Salonda sarkaçlı bir saat, kitap dolu raflar. Köşedeki çalışma masasının üstü boş; ahşabın üstünde otuz iki santime yirmi sekizlik soluk bir dikdörtgen.'],
+    [N, 'Salonda sarkaçlı bir saat, kitap dolu raflar. Köşedeki çalışma masasının üstü bomboş; ne bir kâğıt var ne bir kalem.'],
     ['leyla', 'Sana bir teklifim var. Sigortada bir yer açılıyor; benim yanımda. Polislik sana yazık. Rozetini de geri vermeyecekler.'],
     ['leyla', 'Ortaklığımız güzel gitti. Bunu resmîleştirelim.', 'k4_leyla_ortak'],
     ['leyla', 'Yangın gecesi yanımda oturan tek kişi sendin. Bunu unutmam.', 'k7_yangin_teselli']],
@@ -235,8 +236,8 @@ export const bolum9 = {
 
   j4x: { set: 'apartman', on: ['leyla'], soru: 'Leyla’ya ne diyeceksin?', lines: [
     [N, 'Leyla enginarı tabağına koyuyor. Çatalın sapını parmaklarının arasında çeviriyor, sana bakıyor.'],
-    ['leyla', 'Bugün postam gelmedi. Olur bazen, değil mi? Mektuplar da kaybolur.', 'g9_zarf_aldi'],
-    [N, 'Konsolun üstünde kahverengi, pulsuz bir zarf duruyor; ağzı açılmış. Öğleden sonra Karaköy’de fotoğrafını çektiğin zarf.', 'g9_zarf_birakti'],
+    ['leyla', 'Dünden beri postam gelmedi. Olur bazen, değil mi? Mektuplar da kaybolur.', 'g9_zarf_aldi'],
+    [N, 'Konsolun üstünde kahverengi, pulsuz bir zarf duruyor; ağzı açılmış. Dün Karaköy’de fotoğrafını çektiğin zarf.', 'g9_zarf_birakti'],
     ['leyla', 'Bir de bir şey merak ediyorum. Bu dosyada senden başka kim kaldı? Zeynep Hanım izinde, Cemil Bey alçıda. Sen ve...?']],
     ipucu: 'Bu kadın sana bir kapı açıyor. Ya kapıdan girer gibi yaparsın, ya da elindeki tek ismi masaya koyarsın.',
     choices: [
@@ -266,7 +267,7 @@ export const bolum9 = {
         { yer: 'telefon', ad: 'Raftaki telefon', t: 'Şömine rafının yanındaki prizde ikinci bir telefon şarj oluyor. Ucuz, eski bir model. Ön ödemeli bir hat.' },
         { yer: 'pencere', ad: 'Duvar pervazı', bos: true, t: 'Pervazın üstünde bir kedi heykelciği duruyor; bir çatıdan ötekine atlamaya hazır.' },
         { yer: 'hali', ad: 'Post halı', bos: true, t: 'Post halının tüyleri tarakla taranmış gibi düz. Bu evde hiçbir şey yamuk durmuyor.' }],
-      sonucMetni: { tamam: 'Bir masada bir daktilonun yeri, bir fotoğrafta çarşı çocuğu, prizde ikinci bir telefon.', eksik: 'Mutfakta kaşık sesi kesiliyor. Leyla dönüyor.' } },
+      sonucMetni: { tamam: 'Şöminede bir daktilonun yeri, bir fotoğrafta çarşı çocuğu, prizde ikinci bir telefon.', eksik: 'Mutfakta kaşık sesi kesiliyor. Leyla dönüyor.' } },
     choices: [
       { t: 'Salonu taradın.', to: 'j5', sonuc: 'tamam', set: 'g9_salon_tam', guven: { zeynep: +1 }, adim: 'e9_rozetsiz.salon' },
       { t: 'Salona şöyle bir baktın.', to: 'j5', set: 'g9_salon_yarim' }] },
@@ -278,7 +279,7 @@ export const bolum9 = {
     [N, 'Helvanın tadı tatlı ve ağır. Leyla kendi tabağına dokunmuyor.'],
     ['leyla', 'Zeynep Hanım’ın babasını tanırdım. Necati Bey. İyi bir polisti. Çok soru sorardı.'],
     [N, 'Leyla bunu söylerken gülümsüyor. Sarkaçlı saat dokuzu vuruyor.']],
-    tepki: [{ satir: 1, secenekler: [{ t: 'Başınız sağ olsun.', y: 0, cevap: 'Otuz yıl oldu. Sağ oldu baş.' }, { t: '(sus, dinle)', y: 1 }] }],
+    tepki: [{ satir: 1, secenekler: [{ t: 'Başınız sağ olsun.', y: 0, cevap: 'Kırk yıl oldu. Sağ oldu baş.' }, { t: '(sus, dinle)', y: 1 }] }],
     next: 'j5c' },
 
   // Ek sahne: kapıdaki çöp torbası. j5b'de Ilgaz'ın sorusu buna göre değişir.
@@ -297,7 +298,7 @@ export const bolum9 = {
     [N, 'Bir tablet alıyorsun. Birlikte yokuşa doğru yürüyorsunuz; konuşmadan, aynı adımla.'],
     ['ilgaz', 'Yüzün beyaz. Lavantadan değil. Ne gördün orada?'],
     [N, 'Mavi evin önündeki taş kuyunun kenarına oturuyorsunuz. Yokuş karanlık; yalnızca Hüsnü’nün evinin penceresinde ışık var.'],
-    [N, 'Torbada üç boş kolonya şişesi var. Ilgaz birini lambaya tutuyor. “Bizim eczanenin etiketi” diyor. “Üçü de bu ay.”', 'g9_cop_bakti'],
+    [N, 'Torbada üç boş kolonya şişesi var. Ilgaz birini lambaya tutuyor. “Bizim eczanenin etiketi” diyor. “Üçü de bu hafta.”', 'g9_cop_bakti'],
     ['ilgaz', 'Konteynerden cam sesi geldi. Şişe miydi o? Neyse. Bakmadıysan bakmamışsındır.', 'g9_cop_atti'],
     ['ilgaz', 'Kirkor Usta’nın ilacını bıraktım. Ölü bir adama ilk kez ilaç verdim. Defterime “misafir” yazdım.', 'g9_kirkor_ilac'],
     ['ilgaz', 'Bu arada Nuri Amca uğradı, bir arkadaşı için reçetesiz kalp ilacı istedi. Verdim. Kime olduğunu sormadım.', 'g9_kirkor_sonra'],
@@ -345,7 +346,7 @@ export const bolum9 = {
     [N, '“Yedi gerçek taşı buldum. Saffet’in bodrumunda. Behram’ın adamları saklamış. Yarın gece on bir. Nuri Bey’i de getir, taşları tanısın. Yalnız gel.”'],
     [N, 'Ilgaz mesajı omzunun üstünden okuyor. Bir şey söylemiyor. Yalnızca kuyunun kenarındaki gözlüğünü takıyor.'],
     [N, 'Telefonun yine titriyor. Zeynep: “Ben de gördüm. Yalnız gitmeyeceksin. Babamın telsizleri bende.”'],
-    [N, 'Bir mesaj daha, Tarık’tan: “Abla, dayım cezaevinden aradı. İlk kez ‘oğlum’ dedi. Yarın ne yapacaksan ben de varım.”', 'g9_saffet_tarik']],
+    [N, 'Bir mesaj daha, Tarık’tan: “Dayım cezaevinden aradı. İlk kez ‘oğlum’ dedi. Yarın ne yapacaksan ben de varım.”', 'g9_saffet_tarik']],
     gelecek: 'Yarın gece on bir. Bir bodrum, yedi taş, bir eksper. Rozetin yok ama bu mahallenin bir parolası var.' }
   }
 };
