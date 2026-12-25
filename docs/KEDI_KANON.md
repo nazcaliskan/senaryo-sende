@@ -28,3 +28,27 @@ Kanonu değiştirmez; deliller verilmez, ipuçları fair-play ipuçlarıyla ayn�
 - 3: soğuk açılış (Rumelikavağı’nda uykusuz hemşire, ışıksız bot). Görev `k3_mama` (grup / ihbar / kamera). g3fikriye talimat ve
   Kar (Sultan’ın kardeşi olabilir), g3ihbar üç ihbardan hemşirenin sesli mesajı, g3tolga kedi alerjili komiser yardımcısı
   (“gayriresmî hapşırık”). c4 süreli (varsayılan bekle ve izle = nihat_izle).
+
+## Görevler ve mini oyunlar (4-6. bölüm eki)
+Kanonu değiştirmez; yeni delil verilmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; o bayrak aynı bölümün sonraki bir sahnesinde ya da sonraki bölümde anılır. İpuçları yalnızca görülmüş delillerden; Nihat'ın rolü daha açık hâle getirilmedi.
+- 4: soğuk açılış (gece, altı bavul, boş yatak, DXB). Görev `k4_barinak` (kaz = g4kaz, cip = cip_sorgu / cip_gec, ameliyat = ali_yardim / ali_izle,
+  dosya = g4ara, form = g4sira; 3 yeter; ödül ali +1). Yan `k4_yan` (tolga = g4sohbet, kaptan = g4sira, yem = g4yem). d0c bölündü -> g4kaz süreli karar
+  (Hatice’ye simit / tıslama / taş kesil; varsayılan g4_kaz_don) -> g4kaz2 (d3c’de Hatice uğurlarken). g4ara muayene koridoru (hastane plakası): ilan panosunda
+  Kar’ın giriş kâğıdı (“Kilyos yolu, sabah yedi, belediye ekibi, kulak ucu kesik, Seçici”), kapı arkasında Kaptan’ın battaniyesi -> g4_kar_dosya / g4_dosya_yok
+  (g4yem’de Dr. Ali). g4sohbet Tolga yazıyor (Necmi’nin adresi) -> g4_tolga_plan / g4_tolga_tek (5. bölüm e0). d2d bölündü -> g4sira: Dr. Ali’nin karışık
+  kurallarından Kaptan’ın sahiplenme adımları (form, ev ziyareti, yürüyüş, deneme haftası, çip) -> g4_form_dogru / g4_form_karisik (6. bölüm f2y). d3 bölündü ->
+  g4yem avluda Dr. Ali, Tolga, Fikriye Teyze kavgası (Tolga artık her yolda barınağa gelir; !tolga_anlat: “barınak kontrolü”); kar_yem / kar_hayir orada.
+  d3b’de Nihat’ın telefon satırı anlatıcıya alındı.
+- 5: soğuk açılış (CAN 1, fermuarda tüy). Görev `k5_necmi` (necmi = e1, sira = g5sira, iz = g5ara, bufe = g5kanit, tuy = tuy_al / tuy_birak; ödül fikriye +1).
+  Yan `k5_yan` (lara = g5lara, video = e4x). e0: Tolga her yolda köyde (g4_tolga_plan / _tek satırları; “Tek başına gidiyorsun” cümlesi çıkarıldı).
+  g5sira sözleşme (“dört gece”), takvim (“Y.B. 23.00”) ve teslim notu (01.30) ile mahzen geceleri -> g5_sira_dogru / _karisik (e4y). g5ara Rumelifeneri
+  iskelesi: gişede yedi yıllık ilan “Beyaz yavru bulundu, Hasan Reis’e sorun”, taburede beyaz tüylü ağ, fener direğinde paslı kedi kabı -> g5_iz_tam / _eksik
+  (e2y). e2w bölündü -> g5kanit büfeciye DM (DXB, her yolda) ya da kamera doğru; Begüm’ün kartı yanlış, Necmi komik -> g5_bufe_acik / _kapali (e2v); karar
+  g5bufe’de. e3 süreli karar (varsayılan tuy_don: delil yok). e3c -> g5lara otoparkta Lara ile Necmi (Fıstık kiralık mı, “sağ profil”, Fıstık Sultan’ın
+  kokusunu Necmi’nin hırkasında tanır) -> g5_lara_kayit_yok / g5_fistik_dugun / g5_dondurma (6. bölüm f1).
+- 6: soğuk açılış (asansörde düdük, iki heceli miyav). Görev `k6_sigorta` (police = f0, odeme = g6kanit, kilyos = f0y, plan = g6sira; ödül begum +1). Yan
+  `k6_yan` (sofra = g6sofra, ali = g6sohbet, lara = lara_baris). g6kanit sigorta müdürü: DM (fidye ve poliçe aynı 72 saat; her yolda), sigorta, tüy doğru;
+  altın tasma yanlış, Kar komik -> g6_odeme_dondu / _acik (f2z’de Can “inceleme” der ya da “otomatik öder”). f1d süreli (varsayılan bir şey deme =
+  gulf_sessiz + g6_lara_kendi). g6sira Dr. Ali’nin kısıtlarından plan (kayalık, yağ, kapı, çip, havlu) -> g6_plan_dogru / _karisik (f2x, g6sohbet).
+  g6sofra yalıda yemek: Begüm, Tolga, Nihat (tarçınsız çorba, “şapka kutusu”) -> g6_para_hazir / g6_para_yok / g6_corba. f3 bölündü -> g6sohbet Dr. Ali
+  gece yazıyor (“sen gidiyorsun değil mi”) -> g6_ali_kal / _belirsiz (f3b) -> g6gece (f3’ün kararı).

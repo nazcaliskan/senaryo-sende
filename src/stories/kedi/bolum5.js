@@ -10,17 +10,50 @@ import { N } from '../_ortak.js';
 //   paylasim_kar / paylasim_yok        (kar_yem) sahte Sultan paylaşımı
 //   bufe_ode / bufe_numara             Kilyos Kumsal Büfe (3 numaralı şamandıra): Can'ın 14 kokteylini öde (teknesi Şans, geceleri karşıya) / numaranı bırak (büfeci gece arar; 6'da hikâyeyi bildirir)
 // İpuçları (yeni): Necmi'nin takvimi 'Y.B. 23.00' (Nihat her gece), N. harfli mendil, soğuk mahzen; fenerci: iki fenerin sis düdüğü (Anadolu Feneri'ninki kalın) — 6'daki eksper kaydına bağlanır.
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g5soguk (fermuarda tüy, otuz saniye); görev k5_necmi, yan k5_yan.
+//   e0: 4. bölümdeki g4_tolga_plan / g4_tolga_tek okunur (Tolga sabah Rumelifeneri’nde).
+//   e1d -> g5sira (sıra): sözleşme, takvim ve teslim saatinden Sultan’ın mahzendeki gecelerini sırala -> g5_sira_dogru / g5_sira_karisik (e4y’de)
+//   e2 -> g5ara (ara, iskele plakası): kırmızı teknenin iskelesinde yedi yıllık izler -> g5_iz_tam / g5_iz_eksik (e2y’de Hasan Reis)
+//   e2w bölündü -> g5kanit (kanıt): büfeciye ne gösteriyorsun (DM her yolda elde) -> g5_bufe_acik / g5_bufe_kapali (g5bufe ve e2v’de); e2w’nin kararı g5bufe’de
+//   e3 süreli karar (10 sn, varsayılan tuy_don: donup kalmak; delil yok)
+//   e3c -> g5lara: otoparkta Lara ile Necmi, “kiralık mı, marka mı” (uzun konuşma) -> g5_lara_kayit_yok / g5_fistik_dugun / g5_dondurma (6. bölüm f1’de)
 
 export const cast = {};
 
 export const bolum5 = {
-  start: 'e0',
+  start: 'g5soguk',
+  onceki: [
+    ['Begüm Hanım Paris’ten habersiz döndü. İlk sorusu: “Can nerede?”'],
+    ['Ona her şeyi anlattın: bot, saat, kasket, iPhone. İnanmadı.', 'begum_durust'],
+    ['Ona özür diledin ve bir söz verdin: bulacağım.', 'begum_ozur'],
+    ['Tolga’yla sabah altıya sözleştin. Rumelifeneri, mahzenli bir taş ev.', 'g4_tolga_plan'],
+    ['Kar’ı yalıya götürdün. Sultan’ın ikizi bir tuzak olacak.', 'kar_yem'],
+    ['Kar’ı barınakta bıraktın: “Kar bir oyuncak değil.”', 'kar_hayir'],
+    ['Çip sorgusu: Sultan’ı “Gulf Pets” diye bir firma okutmuş.', 'cip_sorgu'],
+    ['Gece bir DM: kafesin üstünde bir kargo etiketi. DXB.']],
+  gorevler: [
+    { id: 'k5_necmi', ad: 'Kiralık kedinin izi', alt: 'Bir kedi hırsızı, bir balıkçı köyü, bir plaj büfesi. Sultan’ın dört gecesini çöz.',
+      adimlar: [{ id: 'necmi', ad: 'Necmi’yi konuştur' }, { id: 'sira', ad: 'Mahzendeki geceleri sırala' }, { id: 'iz', ad: 'Kırmızı teknenin izini bul' },
+        { id: 'bufe', ad: 'Büfeciyi konuştur' }, { id: 'tuy', ad: 'CAN 1’in arka koltuğu' }], gerek: 3,
+      odul: { set: 'k5_necmi', guven: { fikriye: +1 }, not: 'Necmi mahzenin kapısına bir kâğıt astı: “Kiralık değil: Sultan Bey. Eve dönüyor.”' } },
+    { id: 'k5_yan', ad: 'Kedi annesi, kedi kiracısı', yan: true, alt: 'Lara ile Necmi aynı otoparkta. Biri kayıtta, biri kaçakta.',
+      adimlar: [{ id: 'lara', ad: 'Lara ile Necmi’yi ayır' }, { id: 'video', ad: 'Begüm Hanım’la eski videoları izle' }], gerek: 2,
+      odul: { not: 'Lady Fıstık’ın hikâyesine bir kasket emojisi düştü. Altında Necmi’nin üç kalbi.' } }],
   nodes: {
+    g5soguk: { set: 'sokak', soguk: true, lines: [
+      [N, 'Öğle. Bir plaj otoparkı. Üstü açık beyaz bir araba. Plakası tek kelime.'],
+      [N, 'Arka koltukta boş bir taşıma çantası. Fermuarın dişlerinde uzun, beyaz bir tüy.'],
+      [N, 'Denize doğru yürüyen bir adamın sırtı. Otuz saniye. Belki kırk.'],
+      [N, 'Bundan önce bir mahzen dolusu kiralık kedi var. Sabah altı. Rumelifeneri.']],
+      next: 'e0' },
+
     e0: { set: 'sokak', mood: 'safak', bolum: 'Bölüm 5 · Pire Necmi', on: ['tolga'], lines: [
       [N, 'Sabah altı. Rumelifeneri. Boğaz’ın Karadeniz’e açıldığı yer. Bir deniz feneri, bir balıkçı köyü, rüzgâr.'],
       [N, 'Tolga direksiyonda. Sivil araba. Burnunda iki mendil. Torpidoda bir kutu antihistaminik. Yarısı bitmiş.', 'tolga_anlat'],
       ['tolga', 'Resmi bir baskın değil. Bir “ziyaret.” Necmi’yi tanırım. Kaçmaz. Kaçacak yeri yok. Kediler var.', 'tolga_anlat'],
-      [N, 'Fikriye Teyze’nin gruptan bir teyzesi adresi atmış. Taş bir ev. Mavi kapılı. “Kedi sesi gelir, gece gündüz.” Tek başına gidiyorsun. Dolmuş, yürüyüş, rüzgâr.', '!tolga_anlat'],
+      [N, 'Fikriye Teyze’nin gruptan bir teyzesi adresi atmış. Taş bir ev. Mavi kapılı. “Kedi sesi gelir, gece gündüz.”', '!tolga_anlat'],
+      [N, 'Tolga sözünü tutmuş. Altıda kapındaydı. Torpidoda iki antihistaminik kabı, ikisi de boş.', 'g4_tolga_plan'],
+      [N, 'Dün “tek giderim” demiştin. Tolga yine de geldi. Köyün girişinde motoru kapatıyor. “Ben arabadayım” diyor. “Kedi yoksa ben varım.”', 'g4_tolga_tek'],
       [N, 'Taş ev. Mavi kapı. Kapının önünde bir tabela, el yazısı: “Necmi’nin Kedileri · Kiralık Kedi · Düğün, Fotoğraf, Kedi Kafe.”'],
       [N, 'Kapıyı çalıyorsun. İçeriden yüz kedi sesi. Miyav, miyav, miyav. Bir koro.']],
       next: 'e0x' },
@@ -46,8 +79,8 @@ export const bolum5 = {
       ['necmi', 'Sonra dün gece Can Bey geldi. Kafesi aldı. “Havalimanı” dedi. Benim işim bitti. Param verilmedi. Can Bey hiç kimseye para vermez.']],
       ipucu: 'Pire Necmi bir hırsız mı, bir kiracı mı, bir tanık mı? Ona nasıl davrandığın, bundan sonra sana ne kadar yardım edeceğini belirler.',
       choices: [
-        { t: '“Necmi Bey. Sultan’ı bulmama yardım et. Polis yok. Söz.”', to: 'e1b', set: 'necmi_anlas', guven: { fikriye: +1 } },
-        { t: 'Tolga’yı ara ya da işaret et. “Bu adamın ifadesi alınmalı.”', to: 'e1b', set: 'necmi_polis', guven: { tolga: +2 } }] },
+        { t: '“Necmi Bey. Sultan’ı bulmama yardım et. Polis yok. Söz.”', to: 'e1b', set: 'necmi_anlas', guven: { fikriye: +1 }, adim: 'k5_necmi.necmi' },
+        { t: 'Tolga’yı ara ya da işaret et. “Bu adamın ifadesi alınmalı.”', to: 'e1b', set: 'necmi_polis', guven: { tolga: +2 }, adim: 'k5_necmi.necmi' }] },
 
     e1b: { set: 'mahzen', on: ['necmi'], lines: [
       [N, 'Necmi bir an düşünüyor. Sonra kasketini çıkarıyor. “Söz mü?” diyor. “Bir kedi hırsızına söz mü veriyorsun?” Gülüyor. “Tamam. Yardım ederim. Çünkü Can Bey bana borçlu. Bir de Sultan Bey iyi kediydi. Kraliyet ama iyi.”', 'necmi_anlas'],
@@ -71,6 +104,29 @@ export const bolum5 = {
       [N, 'Mahzen soğuk. Taş, nemli. Nefesin görünüyor neredeyse. Kafeslerin hepsinde battaniye. Bir köşede bir ısıtıcı, kapalı. Necmi “Kediler soğuğu sever” diyor. “Mama sevmez. Mama burada iki günde bozulur. O yüzden yaşlı bey her gece taze getirirdi.”'],
       ['necmi', 'Ben bu işte yirmi yıl. Bir sürü sahip gördüm. Kedisini çekime getiren, kedisini unutan, kedisini satan. Ama gece on birde, fırtınada, başkasının kedisine mama getiren adam görmedim.'],
       [N, 'Necmi boş kafesin önünde duruyor. Kafesin tabanında bir mendil. Beyaz, keten, köşesinde işlenmiş tek bir harf. N. Necmi mendili alıyor, sana uzatıyor. “Yaşlı beyin” diyor. “Unuttu. Ben yıkadım. Ütüleyemedim.”']],
+      next: 'g5sira' },
+
+    // Mini oyun (sıra): Necmi karışık anlattı; sözleşme, takvim ve teslim saatinden zaman çizelgesini kur.
+    g5sira: { set: 'mahzen', on: ['necmi'], lines: [
+      [N, 'Necmi her şeyi anlattı. Ama sırayla değil. Kediler gibi: önce sonu, sonra ortayı, en son başı.'],
+      [N, 'Elinde üç şey var. Sözleşme: “Rezerve, dört gece.” Takvim: dört gece üst üste “Y.B. 23.00.” Sözleşmenin altında da Necmi’nin notu: “Teslim alındı, 01.30.”'],
+      ['necmi', 'Kâseyi döktüğü gece ilk geceydi. Ondan sonra hiç dökmedi. Sultan Bey öğrendi.']],
+      ipucu: 'Rezerve önce yapılır, teslim en son. Arada dört gece var; ilk gece bir kâse döküldü. Saatlere bak: on bir, bir buçuktan önce gelir.',
+      oyun: { tur: 'sira', soru: 'Sultan’ın mahzendeki gecelerini sırayla not et.', hata: 3,
+        kartlar: ['Can “Özel” kafesi dört geceliğine tutuyor', 'Fırtına gecesi Sultan botla mahzene geliyor', 'Yaşlı bey ilk kâseyi yere döküyor', 'Dördüncü gece, saat on bir: son kâse', 'Gece bir buçuk: Can kafesi alıp çıkıyor'],
+        sonucMetni: { dogru: 'Notun tertemiz. Dört gece, dört kâse. Sultan bir gece bile aç kalmamış.', yanlis: 'Not birbirine girdi. Can kafesi almadan önce kediyi mi getirdi, sonra mı? Ekrandaki oklar bir yumak.' } },
+      choices: [
+        { t: 'Mahzendeki geceleri doğru sıraladın.', to: 'g5sira_iyi', sonuc: 'dogru', set: 'g5_sira_dogru', adim: 'k5_necmi.sira' },
+        { t: 'Gecelerin sırası karıştı.', to: 'g5sira_kotu', set: 'g5_sira_karisik' }] },
+
+    g5sira_iyi: { set: 'mahzen', on: ['necmi'], lines: [
+      [N, 'Notu Necmi’ye okuyorsun. Necmi her satırda başını sallıyor. Son satırda kasketini çıkarıyor.'],
+      ['necmi', 'Polis gibi yazdın. Polisler bu kadar düzgün yazmaz ama. Tolga Bey bile.']],
+      next: 'e2' },
+
+    g5sira_kotu: { set: 'mahzen', on: ['necmi'], lines: [
+      [N, 'Notu Necmi’ye okuyorsun. Necmi ikinci satırda kaşını kaldırıyor, dördüncüde kasketini.'],
+      ['necmi', 'Yok, yok. Sen kediyi kafesten önce teslim ettin. Kedi böyle bir şeyi affetmez.']],
       next: 'e2' },
 
     e2: { set: 'iskele', on: ['necmi'], lines: [
@@ -79,6 +135,33 @@ export const bolum5 = {
       [N, 'Teknenin altında bir kâse. Porselen. Altın şeritli. Dolu. Taze mama. Japon. Bir saat önce konmuş.'],
       [N, 'Necmi kâseye bakıyor. Sonra sana. “Yaşlı bey” diyor. “Her sabah buraya bir kâse bırakıyor. Üç gündür. Sultan Bey kaçarsa buraya gelir diye. Kediler doğdukları yere döner.”'],
       [N, 'Bir martı kâseye iniyor. Necmi kovalıyor. Martı gidiyor. Necmi kâseyi teknenin altına, daha derine itiyor. Martı göremesin.']],
+      next: 'g5ara' },
+
+    // Mini oyun (ara): Necmi martılarla uğraşırken iskele.
+    g5ara: { set: 'iskele', on: [], lines: [
+      [N, 'Necmi martılarla savaşta. Martılar kazanıyor. Sen iskeleye dönüyorsun.'],
+      [N, 'Yedi yıl önce bir yavru bu tahtaların üstünde bir gözüyle bakmış. Bir iskele bir şey unutur mu?']],
+      ipucu: 'Bir köyde kayıp ilanı en çok bakılan yere asılır. Bir de balıkçılar hiçbir şeyi atmaz, katlayıp bir yere koyar.',
+      oyun: { tur: 'ara', soru: 'Kırmızı teknenin iskelesinde yavru Sultan’ın izini ara.', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'gise', ad: 'İskele gişesi', t: 'Gişenin camında sararmış bir ilan: “Beyaz yavru bulundu. Bir gözü hasta. Hasan Reis’e sorun.” Yedi yıl önceki bir tarih.' },
+          { yer: 'tabure', ad: 'Tabure', t: 'Taburenin üstünde katlanmış eski bir ağ. Gözlerine uzun, beyaz tüyler takılmış. Tuz tutmuş, yedi yıllık.' },
+          { yer: 'fener', ad: 'Fener direği', t: 'Direğe paslı bir kedi kabı çivilenmiş. İçinde yağmur suyu. Kimse sökmemiş. Kimse sökmeye kıyamamış.' },
+          { yer: 'can', ad: 'Can simidi', bos: true, t: 'Simidin üstünde silik bir yazı: “Can.” Bir an kalbin hızlanıyor. Sonra hatırlıyorsun: can simidi.' },
+          { yer: 'paspas', ad: 'İskele tahtaları', bos: true, t: 'Tahtaların arasından deniz görünüyor. Bir yengeç sana el sallıyor. Ya da sallamıyor, yengeç bu.' }],
+        sonucMetni: { tamam: 'İlanın fotoğrafını çekiyorsun. Ağdaki tüylerden birini peçeteye alıyorsun. Necmi uzaktan “Martı kazandı” diye bağırıyor.', eksik: 'Martılar iskeleyi senden iyi biliyor. Necmi uzaktan “Martı kazandı” diye bağırıyor.' } },
+      choices: [
+        { t: 'Yedi yıllık izi buldun.', to: 'g5ara_iyi', sonuc: 'tamam', set: 'g5_iz_tam', adim: 'k5_necmi.iz' },
+        { t: 'İskele sana bir şey söylemedi.', to: 'g5ara_kotu', set: 'g5_iz_eksik' }] },
+
+    g5ara_iyi: { set: 'iskele', on: ['necmi'], lines: [
+      [N, 'Necmi yanına geliyor, elinde martının bıraktığı yarım bir simit. İlanın fotoğrafına bakıyor.'],
+      ['necmi', 'Hasan Reis. Bunu ben de unutmuştum. Köyde kimse unutmaz ama ben şehirliyim artık.']],
+      next: 'e2u' },
+
+    g5ara_kotu: { set: 'iskele', on: ['necmi'], lines: [
+      [N, 'Necmi yanına geliyor, elinde martının bıraktığı yarım bir simit. Sana uzatıyor. Almıyorsun.'],
+      ['necmi', 'Fenere gidelim. Fenerci her şeyi bilir. Bilmediğini de bilir gibi anlatır.']],
       next: 'e2u' },
 
     e2u: { set: 'sariyer_sahil', on: ['necmi'], tepki: [{ satir: 3, secenekler: [{ t: 'Düüüt! Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme, ciddi iş bu.' }, { t: '(denize bak)', y: 0 }, { t: 'Bu bize ne anlatır?', y: -1, ifade: 'saskin', cevap: 'Her şey bir şey anlatır.' }] }], lines: [
@@ -91,6 +174,8 @@ export const bolum5 = {
 
     e2y: { set: 'iskele', on: ['necmi'], lines: [
       [N, 'Kırmızı teknenin yanında bir ağ kulübesi. Ahşap, eğri, kapısı bir taşla tutturulmuş. İçinden yaşlı bir balıkçı çıkıyor. Necmi “Hasan Reis” diyor. Hasan Reis seksenlerinde. Bir gözü bulutlu.'],
+      [N, 'Gişedeki ilanı hatırlıyorsun: “Hasan Reis’e sorun.” Yedi yıl sonra biri gerçekten soruyor.', 'g5_iz_tam'],
+      [N, 'Necmi sana dönüyor. “İskelede adı yazıyordu” diyor. “Gişede. Bakmadın mı?” Bakmadın.', 'g5_iz_eksik'],
       [N, 'Hasan Reis kâseyi görüyor. Gülümsüyor. Dişleri eksik. “Takım elbiseli yine gelmiş” diyor. “Her sabah. Balıkçı için.”'],
       [N, 'Balıkçı. Nihat Bey’in Sultan’a verdiği ilk ad. Hasan Reis de biliyor. “Yavru o kulübede uyurdu” diyor. “Ağların üstünde. Sonra o bey aldı götürdü. Ben ‘Balıkçı’ derdim, o da ‘Balıkçı’ dedi. Sonra zengin oldu, adı değişti.”'],
       [N, 'Hasan Reis kulübenin kapısındaki taşı kaldırıyor. İçeride ağların arasında küçük bir oyuk. Tüylerle dolu. Yedi yıllık tüyler. Beyaz.'],
@@ -111,6 +196,34 @@ export const bolum5 = {
       [N, 'Büfeci bir defter tutuyor. Tezgâhın üstünde. Açık. Bir sayfanın başında büyük harflerle: “CAN 1.” Altında çentikler. On dört kokteyl. Hiçbiri ödenmemiş. “Akşam öderim abi” diyor her seferinde, büfeci öyle diyor.'],
       [N, 'Büfeci seni süzüyor. Necmi’yi tanıyor. “Necmi, yine ne kiralıyorsun?” Necmi “Bu sefer ben kiralanmışım” diyor. Büfeci gülüyor. Sonra sana dönüyor. “Bu Can Bey senin neyin?”'],
       [N, 'Büfeci bir şey biliyor. Gözlerinden belli. Ama bir büfeci bedavaya konuşmaz. Kumda Can’ın şezlongu, yirmi metre ötede.']],
+      next: 'g5kanit' },
+
+    // Mini oyun (kanıt): büfeciye ne gösteriyorsun? DM her yolda telefonunda.
+    g5kanit: { set: 'sokak', on: ['necmi'], lines: [
+      [N, 'Büfeci kollarını kavuşturuyor. “Bu Can Bey senin neyin?” Soruyu ikinci kez soruyor. Üçüncüde dondurma dolabını kapatır.']],
+      ipucu: 'Büfeci Can’ı borcundan tanıyor. Ona bir zenginlik değil, bir yolculuk göster.',
+      oyun: { tur: 'kanit', soru: 'Büfeciye ne gösteriyorsun?', esyalar: [
+        { id: 'dm', ad: 'Fidyecinin DM’i', t: '“Madam döndü.” Kafesin üstünde bir kargo etiketi: DXB.', sonuc: 'dogru', tepki: 'Büfeci ekrana eğiliyor. “DXB” diye okuyor. “Dubai. Can Bey ‘Dubai’den sana kokteyl getireceğim’ derdi.” Defterini sana çeviriyor.' },
+        { id: 'kamera', delil: 'kamera', sonuc: 'dogru', tepki: 'Gece üç on iki. Bot, kucakta çanta, kolda pahalı bir saat. Büfeci saati büyütüyor. “Bu saatle imza atıyor” diyor. “Kokteyl defterime.”' },
+        { id: 'kart', ad: 'Begüm Hanım’ın kartı', t: 'Altın yaldızlı, kabartma armalı. Bakıcı olarak cebinde taşıyorsun.', sonuc: 'yanlis', tepki: 'Büfeci karta bakıyor. “Zengin teyze” diyor. “Zengin teyzenin yeğeni borç ödemez.” Kartın üstüne bir bardak koyuyor.' },
+        { id: 'necmi', ad: 'Necmi', t: 'Kasketli, bıyıklı, hırkasında kedi tüyü. Arkanda dondurma bekliyor.', sonuc: 'komik', tepki: 'Necmi’yi öne itiyorsun. Büfeci Necmi’ye bakıyor. “Bu adamın kedisi bütün dondurmalarımı yaladı” diyor. Necmi dondurmadan vazgeçiyor.' }],
+        sonucMetni: { dogru: 'Büfeci tezgâhı siliyor. Yavaşlıyor. Konuşacak.', yanlis: 'Büfeci dondurma dolabının kapağını kapatıyor. Tık.', komik: 'Büfeci gülüyor ama defterini kapatıyor.' } },
+      choices: [
+        { t: 'Büfeciye Dubai’yi gösterdin.', to: 'g5kanit_iyi', sonuc: 'dogru', set: 'g5_bufe_acik', adim: 'k5_necmi.bufe' },
+        { t: 'Büfeci seni tartıp kapandı.', to: 'g5kanit_kotu', set: 'g5_bufe_kapali' }] },
+
+    g5kanit_iyi: { set: 'sokak', on: ['necmi'], lines: [
+      [N, 'Büfeci defterdeki “CAN 1” sayfasının köşesini kıvırıyor. “Kızım bu kediyi takip ediyor” diyor. “Bir kedi Dubai’ye gitmez. Gitmesin.”'],
+      ['necmi', 'Ben de takip ediyorum. Kimse sormuyor ama.']],
+      next: 'g5bufe' },
+
+    g5kanit_kotu: { set: 'sokak', on: ['necmi'], lines: [
+      [N, 'Büfeci tezgâhı siliyor. Aynı yeri dördüncü kez. Gözü hâlâ sende ama ağzı kapalı.'],
+      ['necmi', 'Büfeciler kalabalıkta konuşmaz. Bir şey ısmarla. Ya da bir şey bırak.']],
+      next: 'g5bufe' },
+
+    g5bufe: { set: 'sokak', on: ['necmi'], lines: [
+      [N, 'Kumda Can’ın şezlongu, yirmi metre ötede. Şezlongun yanında bir kokteyl, buzu erimiş.']],
       ipucu: 'Bir borç bir dili çözer; bir numara bir gözü açık tutar. Büfeci ya bugün konuşur ya da yarın arar.',
       choices: [
         { t: 'Can’ın on dört kokteylini öde. “Şimdi anlat.”', to: 'e2v', set: 'bufe_ode', guven: { tolga: +1 } },
@@ -119,6 +232,8 @@ export const bolum5 = {
     e2v: { set: 'sokak', on: ['necmi'], lines: [
       [N, 'On dört kokteyl. Kartın inliyor. Büfeci çentiklerin üstünü çiziyor. Mutlu. “Can Bey her gece bir tekneyle çıkıyor” diyor. “Gece yarısı. Karşıya. Anadolu tarafına. Teknenin adı Şans. Dönüşte hep kızgın. Bir de üstü başı kedi tüyü.”', 'bufe_ode'],
       [N, 'Necmi sana bakıyor. “Bunu ben de bilmiyordum” diyor. “On dört kokteyl. Benden pahalı çıktın.”', 'bufe_ode'],
+      [N, 'Büfeci DM’in ekran görüntüsünü istiyor. “Kızım görsün” diyor. “Bir kedi için on beşinci kokteyli de ben ısmarlarım.”', 'g5_bufe_acik'],
+      [N, 'Büfeci konuşurken hep Can’ın şezlonguna bakıyor. Sana değil. Sana hâlâ güvenmiyor.', 'g5_bufe_kapali'],
       [N, 'Numaranı yazıyorsun. Defterin arka sayfasına. Büfeci okuyor. “Sultan’ın bakıcısı mı?” diyor birden. Yüzü değişiyor. “Benim kızım takip ediyor. Ararım. Gece de ararım. Bu adam bana on dört kokteyl borçlu, bir kedi de mi kaçırdı?”', 'bufe_numara'],
       [N, 'Büfeci bir dondurma uzatıyor. Külah. “Büfenin ikramı” diyor. Necmi de bir tane istiyor. Büfeci vermiyor. “Sen geçen yaz kedini kumda bıraktın” diyor. “Fotoğraf çekiminde. Kedi bir saat güneşte kaldı.” Necmi itiraz etmiyor.']],
       next: 'e3' },
@@ -128,13 +243,16 @@ export const bolum5 = {
       [N, 'Araba orada. Beyaz, üstü açık, plaka gerçekten “CAN 1.” Can yok. Plajda biri. Bir şezlong, bir kokteyl, bir telefon. Can. Güneş gözlüklü. Bir fidyecinin tatili.'],
       [N, 'Arabanın arka koltuğu. Bir taşıma çantası. Boş. Fermuarı açık. Fermuarın dişlerine bir şey takılmış. Uzun, beyaz bir tüy.'],
       [N, 'Can şezlongdan kalkıyor. Denize doğru yürüyor. Sırtı sana dönük. Otuz saniyen var. Belki kırk.']],
+      sure: 10,
       ipucu: 'Bir tüy bir delildir. Ama bir arabaya uzanmak da bir şeydir.',
       choices: [
-        { t: 'Arabaya eğil. Tüyü bir peçeteye al. Cebine koy.', to: 'e3b', set: 'tuy_al', delil: 'tuy', guven: { takip: +1 } },
-        { t: 'Fotoğrafını çek. Dokunma. Uzaklaş.', to: 'e3b', set: 'tuy_birak', guven: { tolga: +1 } }] },
+        { t: 'Arabaya eğil. Tüyü bir peçeteye al. Cebine koy.', to: 'e3b', set: 'tuy_al', delil: 'tuy', guven: { takip: +1 }, adim: 'k5_necmi.tuy' },
+        { t: 'Fotoğrafını çek. Dokunma. Uzaklaş.', to: 'e3b', set: 'tuy_birak', guven: { tolga: +1 }, adim: 'k5_necmi.tuy' },
+        { t: 'Donup kal. Elin cebinde, gözün tüyde.', to: 'e3b', set: 'tuy_don', varsayilan: true }] },
 
     e3b: { set: 'sokak', on: ['can'], lines: [
       [N, 'Tüy peçetede. Peçete cebinde. Can denize giriyor. Hiç dönmüyor. Bir dalga. Can bağırıyor, soğuk. Kahkaha atıyor. Bir fidyeci, Karadeniz’de, mutlu.', 'tuy_al'],
+      [N, 'Kıpırdayamıyorsun. Otuz saniye geçiyor. Kırk. Can denizden çıkıyor, havlusunu omzuna atıyor. Tüy hâlâ fermuarda. Artık çok uzak.', 'tuy_don'],
       [N, 'Fotoğraf. Fermuar, tüy, plaka. Can denizden çıkıyor. Arabaya doğru bakıyor. Sen bir dondurma büfesinin arkasındasın. Can bir şey fark etmiyor. Şezlonga dönüyor. Telefonunu alıyor. Biriyle konuşuyor. Gülüyor.', 'tuy_birak'],
       [N, 'Can’ın telefonu. Sesi rüzgârla geliyor. Parça parça. “...yarın akşam... havalimanı kargo... teyzem öder... sigorta da öder... iki kere...” Kahkaha.'],
       [N, 'Can sana doğru dönüyor. Bir an. Güneş gözlüğünün arkasından. Seni görüyor mu? Gülümsüyor. Bir el sallıyor. Kime, belli değil. Sonra şezlonga uzanıyor.'],
@@ -149,6 +267,35 @@ export const bolum5 = {
       [N, 'Lara seni süzüyor. “Sultan iyi demiştin” diyor. “Sanat demiştin. Sanat Kilyos otoparkında mı?” Telefonunu kaldırıyor. Bir fotoğraf. Senin. Paylaşmıyor. Saklıyor.', 'lara_sus'],
       [N, 'Lara çekimine dönüyor. Işık ayarı. Fıstık yine şezlongda. Ama Lara bir kere daha CAN 1’e bakıyor. Bir influencer bir hikâye sezdi. Hikâye kimseyi beklemez.'],
       [N, 'Lady Fıstık şezlongdan inip otoparkın kumuna patisini koyuyor. Hemen geri çekiyor. Sıcak. Lara onu kucağına alıyor. “Prenses” diyor. “Kum sevmez. Ama kumda güzel çıkar.” Fotoğraf. Fıstık yüzünü buruşturuyor. En güzel karesi bu oluyor.']],
+      next: 'g5lara' },
+
+    // Uzun karşılıklı konuşma: otoparkta Lara ile Necmi. Komik yanlış anlaşılma: Necmi Lady Fıstık’ı kiralamak istiyor.
+    g5lara: { set: 'sokak', on: ['lara', 'necmi'],
+      tepki: [{ satir: 5, secenekler: [{ t: 'Hahaha, sağ profil!', y: 1, ifade: 'kahkaha', cevap: 'Bak, sen anlıyorsun.' }, { t: '(Fıstık’ı sev)', y: 0 }, { t: 'Ciddi ol Necmi.', y: -1, cevap: 'Ciddiyim. Sağ profil.' }] }], lines: [
+      [N, 'Necmi kamyonetten iniyor. Kasketini düzeltiyor. Lady Fıstık’ı görünce gözleri bir kumarhane gibi yanıyor.'],
+      ['necmi', 'Bu hanım kızım kiralık mı? Cumartesi Nişantaşı’nda düğün var. Gelinin yanına tombul bir kedi lazım.'],
+      ['lara', 'Tombul mu? Kemikli! Kiralık da değil! Lady Fıstık bir marka!'],
+      ['necmi', 'Marka da kiralanır. Geçen ay bir buzdolabı markasının kedisini kiraladım. Bir haftada üç düğün.'],
+      ['lara', 'Sen o adamsın. Pire Necmi. Bütün kedi annelerinin grubunda fotoğrafın var. Kırmızı çarpıyla.'],
+      ['necmi', 'O fotoğrafta kötü çıkmışım. Sağ profilim daha iyidir.'],
+      [N, 'Lara Fıstık’ı göğsüne bastırıyor. Fıstık Necmi’nin hırkasını kokluyor. Tıslamıyor. Hırkada yüz kedinin kokusu var.'],
+      ['lara', 'Fıstık niye tıslamıyor? Fıstık herkese tıslar. Anneme bile.'],
+      ['necmi', 'Hırkamda Sultan Bey var. Dört gece aynı mahzen. Hanım kızım rakibini tanıdı.'],
+      ['lara', 'Sultan sendeydi? Dört gece? Ve sen kimseye söylemedin?'],
+      ['necmi', 'Söyledim ya. Bakıcıya. Bir de şimdi sana. Bugün çok konuşuyorum.'],
+      [N, 'İkisi birden sana dönüyor. Lara’nın parmağı telefonda, kayıt tuşunun üstünde. Necmi kasketini çıkarmış, kafasını kaşıyor.']],
+      ipucu: 'Bir kedi annesi bir kayıt, bir kedi kiracısı bir iş istiyor. Kimin istediğini tuttuğun, yarın Lara’nın sana neyi anlatacağını belirler.',
+      choices: [
+        { t: '“Lara, kaydetme. Necmi bize lazım.”', to: 'g5lara2', set: 'g5_lara_kayit_yok', guven: { takip: +1 }, adim: 'k5_yan.lara' },
+        { t: '“Fıstık kiralık değil. Ama düğüne fotoğrafı gider.”', to: 'g5lara2', set: 'g5_fistik_dugun', adim: 'k5_yan.lara' },
+        { t: '“Siz anlaşın. Ben dondurma alıyorum.”', to: 'g5lara2', set: 'g5_dondurma' }] },
+
+    g5lara2: { set: 'sokak', on: ['lara', 'necmi'], lines: [
+      [N, 'Lara parmağını tuştan çekiyor. Telefonu çantasına atıyor. “Bir kere” diyor. “Bir kere susuyorum. Not edin.”', 'g5_lara_kayit_yok'],
+      ['necmi', 'Not ettim. Hanım kızım, sen iyi bir insansın. Kedin tombul ama.', 'g5_lara_kayit_yok'],
+      [N, 'Lara bir an düşünüyor. “Fotoğraf” diyor. “İmzalı. Gelin Fıstık’ın hayranıysa.” Necmi elini uzatıyor. Lara sıkmıyor. Fıstık sıkıyor, patisiyle.', 'g5_fistik_dugun'],
+      [N, 'Dondurma alıp dönüyorsun. Lara ile Necmi aynı şezlonga oturmuş, telefondan kedi fotoğraflarına bakıyor. Biri “Bu kiralık mı?” diyor, öbürü “Bu benim!”', 'g5_dondurma'],
+      [N, 'Kumda, otoparkın ucunda, CAN 1 hâlâ duruyor. Üstü açık. Güneşin altında.']],
       route: [['kar_yem', 'e4k'], ['', 'e4']] },
 
     e4k: { set: 'yali', mood: 'gece', on: ['begum', 'nihat'], lines: [
@@ -178,13 +325,15 @@ export const bolum5 = {
       [N, 'Tolga: “Gulf Pets diye bir firma var, kayıtlı değil. Havalimanı kargoda bir rezervasyon buldum. Yarın gece. Bir kafes, canlı hayvan. İsim yok, numara var.”', 'necmi_polis'],
       [N, 'Necmi: “Can Bey’in botu Kilyos iskelesinde. Adı ŞANS. Ne şansı, bilmem. Benim adamlarım bakıyor. Benim adamlarım dediğim iki kedi ve bir balıkçı.”', 'necmi_anlas'],
       [N, 'Necmi: “Bir de yaşlı beye söyle. Kâse koymaya devam etsin. Can Bey ne derse desin. Kedi kâseyi bilir.”', 'necmi_anlas'],
+      [N, 'Telefonundaki not açık: dört gece, dört kâse, bir buçukta teslim. Sultan bir gece bile aç kalmamış. Biri buna dikkat etmiş.', 'g5_sira_dogru'],
+      [N, 'Telefonundaki not açık. Oklar birbirine girmiş. Bir şeyi kaçırıyorsun, ama neyi?', 'g5_sira_karisik'],
       [N, 'İskelenin ucunda Nihat Bey’in sandalı. Bağlı. Küreklerin biri ıslak. Bu gece de çıkmış. Rumelifeneri’ne mi? Bu kadar yol kürekle? Yetmiş yaşında?'],
       [N, 'Sandalın dibinde bir kâse. Porselen. Altın şeritli. Boş. Yalanmış. Kenarında beyaz bir tüy. Martı tüyü mü, kedi tüyü mü? Karanlıkta belli değil.'],
       [N, 'Telefonun bir daha titriyor. Bilinmeyen bir numara. “Ben büfeci. Kilyos. Can Bey şimdi tekneye bindi. Şans. Karşıya gidiyor. Kokteylini yine ödemedi. Kızım sana selam söylüyor.”', 'bufe_numara'],
       [N, 'Büfecinin sözü kulağında. Şans adlı bir tekne. Gece yarısı. Anadolu tarafı. Karanlıkta, karşı yakada bir fener yanıp sönüyor. Kırmızı. Beyaz.', 'bufe_ode']],
       next: 'e4x' },
 
-    e4x: { set: 'yali', mood: 'gece', on: ['begum'], tepki: [{ satir: 3, secenekler: [{ t: 'Çok tatlıymış!', y: 1, ifade: 'kahkaha', cevap: 'Değil mi? Kraliyet.' }, { t: '(videoyu durdur)', y: 0 }, { t: 'Biraz şımarık ama.', y: -1, ifade: 'kizgin', cevap: 'Şımarık değil. Bilinçli.' }] }], lines: [
+    e4x: { set: 'yali', mood: 'gece', on: ['begum'], adim: 'k5_yan.video', tepki: [{ satir: 3, secenekler: [{ t: 'Çok tatlıymış!', y: 1, ifade: 'kahkaha', cevap: 'Değil mi? Kraliyet.' }, { t: '(videoyu durdur)', y: 0 }, { t: 'Biraz şımarık ama.', y: -1, ifade: 'kizgin', cevap: 'Şımarık değil. Bilinçli.' }] }], lines: [
       [N, 'Salon. Begüm Hanım telefonunu sana uzatıyor. “Eski videolar” diyor. “Bunları ben hiç izlemedim. Nihat çekerdi. Ben paylaşırdım. Hiç izlemedim.”'],
       [N, 'Video. Sultan yavru. Bir yün kazağın içinde. Bir göz mavi, bir göz sarı. Kameraya tıslıyor. Arkadan Nihat Bey’in sesi: “Balıkçı Bey, bakar mısınız?” Sultan bakmıyor.'],
       [N, 'Video. Sultan bir yaşında. Begüm Hanım’ın şapka kutusuna girmiş. Çıkmıyor. Kutunun içinden bir pati uzanıyor, bir şapkayı içeri çekiyor. Arkadan Nihat Bey kıkırdıyor. Nihat Bey kıkırdamaz. Kıkırdıyor.'],
