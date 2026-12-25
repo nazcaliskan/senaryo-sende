@@ -165,3 +165,22 @@ Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrınt�
   annesinin büyük lacivert elbisesi, eksik düğme, “gösteride bana bakma”; f3_ece_soz / _bak / _dugme) -> c3c. c4 süreli karar (varsayılan
   ece_habersiz). c4b -> f3sira (provadaki program: koro, şiir, skeç, kapanış) -> c4a -> f3ara (perde arkası: sigorta panosu, şifresiz
   projeksiyon, yangın alarmı; c5’in üç yolu) -> c5.
+
+## Görevler ve mini oyunlar (4-6. bölüm eki)
+Kanonu değiştirmez; kural eklenmez (sıra oyunları var olan pirinç kuralını ve gündelik işleri kullanır). Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; o bayrak aynı bölümün sonraki bir sahnesinde ya da sonraki bölümde anılır.
+- 4: soğuk açılış (gazinoda raflar, cam şişeler). Görev `t4_ocak` (sabah = g4ara, kart = d1m, kural = g4sira, lal = d6, ocak = d7; 3 yeter; ödül anne +1). Yan `t4_yan`
+  (ece = d2, kaan = g4kaan, defne = d5). d1 bölündü -> g4ara pazar sabahı odanda (cezvenin dibinde O gibi telve, pervazda dışarıdan buğu halkaları, mor perdede
+  silinmeyen gümüş toz) -> g4_iz_gumus / _yok (d6’da Lâl’in raflarında aynı parıltı) -> d1m. d2 süreli (varsayılan ece_sarildin). d3b bölündü -> g4sira Arda pirinç
+  kuralını sondan anlatır (dilek, erteleme, “yeter”, bitiş, kelime) -> g4_kural_dogru / _karisik (5. bölüm f5m) -> d3k. d4b -> g4kaan: akşam yediden önce Kaan
+  (“Ocak’ta yanımda mı, cezvenin yanında mı?”) -> g4_kaan_yan / _cezve / _yalniz (5. bölüm f1). d5b’de anneannen sahnede.
+- 5: soğuk açılış (yokuşta korkuluk). Görev `t5_kelime` (hoca = g5kanit, foto = f3, koli = g5ara, yeter = f5b, anne = f7; ödül ece +1). Yan `t5_yan` (kaan = f1,
+  defne = g5defne, nermin = f6). f1 süreli (varsayılan alin_alina). f2 bölündü -> g5kanit Nurhan Hoca’ya söyleyemediğin kelime (“olmaz”) ya da anneannenin
+  şişesi doğru, ödev yanlış, Kaan’ın nane şekeri komik -> g5_hoca_dur / _israr (f2b) -> f2k. f3b -> g5defne: derste Defne kronometreyle (Ece üç kere sustu)
+  -> g5_defne_ece / _ben / _sus (6. bölüm g3b). f5 bölündü -> g5ara Ece’nin kolileri (halıda lacivert elbisenin çengelli iğnesi, lambaderde “iki kısa bir uzun”,
+  kaloriferin arkasında yedi yaşınızın fotoğrafı) -> g5_ece_foto / _eksik (6. bölüm g1) -> f5m.
+- 6: soğuk açılış (telvede beliren harfler). Görev `t6_sayfa` (kahve = g6sira, kuzen = g6kanit, defter = g4, anne = g5, telve = g6; ödül defne +1). Yan `t6_yan`
+  (kaan = g2b, arda = g6arda). g1 süreli (varsayılan ece_yaninda). g3b -> g6sira Köpük’te dört kişilik orta kahve (soğuk su, kahveyle şeker birlikte, bir kere
+  karıştır, köpürt, köpüğü paylaştır, bir kere daha ateş; Kaan sade ister, “köpüksüz kahve sözsüz şarkı”; bölümün uzun konuşması) -> g6_kahve_dogru / _karisik
+  (g6) -> g3c. g3c bölündü -> g6kanit iki kuzenin arasına Kaan’ın boş bileği (boncuk pazartesi babaanneye gitti) ya da üç kız fotoğrafı doğru, kronometre
+  yanlış, Arda’nın zili komik -> g6_kuzen_bag / _uzak (g4) -> g3k. g5b -> g6arda: Ece nakaratı bir kere çatlatmadan söyledi; cumartesi pirinç cezveyi kim
+  taşısın -> g6_arda_ben / _sen / _ece (g7). g2’de Kaan monoloğu bölündü; g6’da anneannen sahnede.

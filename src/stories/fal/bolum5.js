@@ -39,11 +39,41 @@ export const cast = {
   nermin: { ad: 'Nermin Hanım', renk: 0x3d5a6b, sac: 0xe0ddd6, ek: ['topuz', 'baston'] }
 };
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g5soguk (yokuşta korkuluk, bir alın bir alına); görev t5_kelime, yan t5_yan.
+//   f1 süreli karar (8 sn, varsayılan alin_alina); f1’de 4. bölümün g4_kaan_* sonuçları okunur.
+//   f2 bölündü -> g5kanit (kanıt): Nurhan Hoca’ya unutmamaya değer bir şey göster (söyleyemediğin kelime her yolda doğru) -> g5_hoca_dur / g5_hoca_israr (f2b’de) -> f2k (f2’nin kararı)
+//   f3b -> g5defne (sohbet): derste Defne kronometreyle yazıyor -> g5_defne_ece / g5_defne_ben / g5_defne_sus (6. bölüm g3’te) -> f4
+//   f5 bölündü -> g5ara (ara, apartman plakası): Ece’nin kolileri arasında -> g5_ece_foto / g5_ece_eksik (6. bölüm g1’de) -> f5m; f5m’de 4. bölümün g4_kural_* sonuçları
 export const bolum5 = {
-  start: 'f1',
+  start: 'g5soguk',
+  onceki: [
+    ['Gümüş Fincan Gazinosu’nda Ocak toplandı. Döküm cezveli temsilci şapkasını çıkardı: Nurhan Hoca. Yedi gün süre.'],
+    ['Lâl Hanım anneannenin şişesini gösterdi. Üstünde tek kelime: özür.', 'sise_gordu'],
+    ['Ocak’ın önünde ayağa kalktın: “Suç benim.”', 'suc_bende'],
+    ['Ocak’ın önünde Defne’nin önüne geçtin.', 'defneyi_korudu'],
+    ['Ocak’a doğruyu söyledin: cezveyi Defne aldı.', 'defneyi_gosterdi'],
+    ['Pirinç kuralını sırasıyla öğrendin: yeter, bitiş, en son kelime.', 'g4_kural_dogru']],
+  gorevler: [
+    { id: 't5_kelime', ad: 'Söylenmeyen kelime', alt: 'Yedi günün ilk günü. Döküm unutturur, pirinç bekletir, gümüş saklar. Hangi kelimeyi kimden kurtaracaksın?',
+      adimlar: [{ id: 'hoca', ad: 'Nurhan Hoca’ya cevap ver' }, { id: 'foto', ad: 'Üç kızın fotoğrafına bak' }, { id: 'koli', ad: 'Ece’nin kolilerine bak' },
+        { id: 'yeter', ad: 'Ece’nin “yeter”ine karar ver' }, { id: 'anne', ad: 'Anneanneye bir şey söyle' }], gerek: 3,
+      odul: { set: 't5_kelime', guven: { ece: +1 }, not: 'Ece kolilerden birinin üstüne keçeli kalemle yazdı: “İzmir’e değil. Senin.”' } },
+    { id: 't5_yan', ad: 'Yokuşun gecesi', yan: true, alt: 'Bir korkuluk, bir kronometre, bir babaanne. Herkes bir şeyi bekliyor.',
+      adimlar: [{ id: 'kaan', ad: 'Korkulukta Kaan’ın yanında dur' }, { id: 'defne', ad: 'Defne’nin mesajına cevap ver' }, { id: 'nermin', ad: 'Nermin Hanım’ın çayına uğra' }], gerek: 2,
+      odul: { not: 'Nermin Hanım yeşil kapının önüne iki bardak çay bıraktı. Birinin tabağında bir nane şekeri.' } }],
   nodes: {
-    f1: { set: 'sokak', bolum: 'Bölüm 5 · Söylenmeyen Kelime', mood: 'gece', on: ['kaan'], lines: [
+    g5soguk: { set: 'sokak', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece. Bir yokuşun korkuluğu. Aşağıda deniz, yukarıda yeşil bir kapı.'],
+      [N, 'Biri tek kulaklığını çıkarmış, bileğindeki boş ipi çeviriyor. Saat yönünde.'],
+      [N, 'Bir teklif yarım kalmış. Söylenmemiş bir kelime havada asılı.'],
+      [N, 'Bundan önce bir gazino, bir döküm cezve ve yedi gün var.']],
+      next: 'f1' },
+
+    f1: { set: 'sokak', bolum: 'Bölüm 5 · Söylenmeyen Kelime', mood: 'gece', on: ['kaan'], sure: 8, lines: [
       [N, 'Yedi gün. Ocak sana yedi gün verdi: ya borcu kapatırsın ya cezve gümüşe gider. Birinci gün şu an, sahil yolunda bitiyor.'],
+      [N, 'Dün akşam Kaan’a “Senin yanında” demiştin. Ocak boyunca yanında oturdu, defterine bir kelime bile yazmadan.', 'g4_kaan_yan'],
+      [N, 'Dün akşam anneannenin cezvesinin yanında oturdun. Kaan bir adım arkanda durdu, bütün gece.', 'g4_kaan_cezve'],
+      [N, 'Dün akşam kimsenin yanına oturmadın. Kaan karşıdan baktı, boş bileğindeki ipi çevirdi.', 'g4_kaan_yalniz'],
       [N, 'Deniz kapkara. İskelenin ucunda tek lamba. Bir balıkçı oltasını toplayıp gidiyor, sahilde ikiniz kalıyorsunuz.'],
       [N, 'Kaan gazinodan beri tek kelime etmedi. Elleri cepte, omuzları kulaklarında. Rüzgâr soğuk ama sebep rüzgâr değil.'],
       [N, 'Anneannenin yeleği hâlâ üstünde. Son düğme açık, kaçmak gerekirse diye. Kaçmadın.'],
@@ -62,9 +92,9 @@ export const bolum5 = {
       [N, 'Kaan sana dönüyor. Yüzünün yarısı lambanın ışığında, yarısı denizin karanlığında. Gözlerini kaçırmadan bekliyor, sanki sen ne dersen o olacakmış gibi.']],
       ipucu: 'Kaan’ın sırrının yarısı burada, öbür yarısı kendi zamanını bekliyor. Zorlarsan bugün gelir. Beklersen bir gün kendi gelir. Yaklaşırsan ikisi de biraz ertelenir.',
       choices: [
-        { t: 'Korkuluğa onun yanına yaslan: “Hazır olunca anlat. Bekleyebilirim.”', to: 'f1b', set: 'kaan_bekle', guven: { kaan: +1 } },
-        { t: 'Sert sor: “Teklif neydi Kaan? Şimdi.”', to: 'f1b', set: 'kaan_zorla', guven: { kaan: -1, anne: +1 } },
-        { t: 'Bir şey söyleme. Alnını onun alnına daya.', to: 'f1b', set: 'alin_alina', guven: { kaan: +1 }, toast: 'Kaan gözlerini kapattı.' }] },
+        { t: 'Korkuluğa onun yanına yaslan: “Hazır olunca anlat. Bekleyebilirim.”', to: 'f1b', set: 'kaan_bekle', adim: 't5_yan.kaan', guven: { kaan: +1 } },
+        { t: 'Sert sor: “Teklif neydi Kaan? Şimdi.”', to: 'f1b', set: 'kaan_zorla', adim: 't5_yan.kaan', guven: { kaan: -1, anne: +1 } },
+        { t: 'Bir şey söyleme. Alnını onun alnına daya.', to: 'f1b', set: 'alin_alina', adim: 't5_yan.kaan', varsayilan: true, guven: { kaan: +1 }, toast: 'Kaan gözlerini kapattı.' }] },
 
     f1b: { set: 'sokak', mood: 'gece', on: ['kaan'], lines: [
       [N, 'Korkuluğa yaslanıyorsun ve kolların neredeyse değiyor. Deniz önünüzde aynı lambanın yolunu çizmeye devam ediyor ve Kaan uzun uzun nefes veriyor.', 'kaan_bekle'],
@@ -99,6 +129,32 @@ export const bolum5 = {
       [N, 'Nurhan Hoca bunu söylerken sesi değişmiyor, bir teoremi anlatır gibi konuşuyor. Yalnızca elindeki kâğıdın kenarı parmaklarının arasında ince ince kıvrılıyor.'],
       ['hoca', 'Annem Ocak’ın defterini tutardı. Şimdi ben tutuyorum. Döküm hatırlar ki herkes unutabilsin. 1974’ün sayfası da bende. Saniye’nin dileği orada. Bir de… başka bir şey.'],
       ['hoca', 'Bu yüzden sana bir teklif yaptım. Bakır cezveyi bana ver. Dökümün yanında dursun, kimse ondan bir şey dilemesin. İstersen sana bir fincan da veririm. Bütün bu haftayı unutursun.'],
+      ['hoca', 'Ama bana bir sebep göster. Unutmamaya değer bir şey. Varsa cezve sende kalsın.']],
+      next: 'g5kanit' },
+
+    // Mini oyun (kanıt): Nurhan Hoca’ya unutmamaya değer bir şey göster. Söyleyemediğin kelime her yolda sende.
+    g5kanit: { set: 'okul', on: ['hoca'], lines: [
+      [N, 'Nurhan Hoca kâğıdını katlıyor. Elinde unuttuğu bir şiir var; kime yazıldığını bilmiyor.']],
+      ipucu: 'Unutmak isteyen biri, bir şeyi kaybetmenin ne demek olduğunu bilmez. Sen bir şey kaybettin; onu göster.',
+      oyun: { tur: 'kanit', kim: 'hoca', soru: 'Nurhan Hoca’ya ne gösteriyorsun?', esyalar: [
+        { id: 'kelime', ad: 'Söyleyemediğin kelime', t: 'Hayır. Bir haftadır ağzına gelmiyor. Yerine “olmaz” diyorsun.', sonuc: 'dogru', tepki: 'Hocaya “olmaz” diyorsun. Hoca kalemini bırakıyor. “Kelimesini kaybetmiş biri unutmak istemez” diyor. “Haklısın.”' },
+        { id: 'sise', delil: 'sise_ozur', sonuc: 'dogru', tepki: 'Anneannenin şişesini anlatıyorsun: elli yıldır rafta duran bir özür. Hoca bir an gözlerini kapatıyor. “Döküm bunu silemezdi” diyor.' },
+        { id: 'odev', ad: 'Matematik ödevin', t: 'Yarısı boş. Diğer yarısı yanlış.', sonuc: 'yanlis', tepki: 'Hoca ödeve bakıyor. “Bunu unutabilirsin” diyor. “Zaten yapmamışsın.”' },
+        { id: 'nane', ad: 'Kaan’ın nane şekeri', t: 'Cebinde unutulmuş, kâğıdı yapışmış.', sonuc: 'komik', tepki: 'Şekeri masaya koyuyorsun. Hoca bakıyor, alıyor, ağzına atıyor. “Bunu da unuturum” diyor. Unutmuyor; gülümsüyor.' }],
+        sonucMetni: { dogru: 'Nurhan Hoca döküm fincanı kendine geri çekiyor. Teklif masada ama artık sana doğru değil.', yanlis: 'Nurhan Hoca teklifini masada, sana doğru bırakıyor.', komik: 'Nurhan Hoca şekeri çiğniyor. Teklif hâlâ masada.' } },
+      choices: [
+        { t: 'Nurhan Hoca unutmamaya değer bir şey gördü.', to: 'g5kanit_iyi', sonuc: 'dogru', set: 'g5_hoca_dur', adim: 't5_kelime.hoca' },
+        { t: 'Nurhan Hoca teklifinde ısrarlı.', to: 'g5kanit_kotu', set: 'g5_hoca_israr' }] },
+
+    g5kanit_iyi: { set: 'okul', on: ['hoca'], lines: [
+      ['hoca', 'Teklifim duruyor. Ama sana değil artık, cezveye. Cezve isterse gelir.']],
+      next: 'f2k' },
+
+    g5kanit_kotu: { set: 'okul', on: ['hoca'], lines: [
+      ['hoca', 'Düşün. Bir hafta unutmak, elli yıl hatırlamaktan hafiftir. Ben bilirim.']],
+      next: 'f2k' },
+
+    f2k: { set: 'okul', on: ['hoca'], lines: [
       [N, 'Bütün bu haftayı unutmak: hayır kelimesini, Ece’nin adını, yokuşu, termosu, Kaan’ın alnını. Bir an çok kolay geliyor, sonra çok korkunç.']],
       ipucu: 'Döküm sana bir unutuş satıyor, ama bir kapı da tutuyor: elli yıl önceki sayfa. Ona güvenirsen kapı açılır, şiirini sorarsan bir sır, kaçarsan özgürlüğün.',
       choices: [
@@ -108,6 +164,8 @@ export const bolum5 = {
 
     f2b: { set: 'okul', on: ['hoca'], lines: [
       [N, 'Nurhan Hoca bir öğrencinin yarım doğru bir cevabına sallar gibi başını sallıyor. Yarım puan.', 'hocaya_guven'],
+      [N, 'Nurhan Hoca kapıda sana bir kere daha bakıyor. Bir teklif değil artık, bir merak.', 'g5_hoca_dur'],
+      [N, 'Nurhan Hoca kapıda döküm fincanını parmağıyla bir kere çeviriyor. Teklif hâlâ duruyor.', 'g5_hoca_israr'],
       ['hoca', 'Belki. Belki iyi bir kelime. Ocak belkiyle dönmez ama hayat belkiyle döner. Cumartesiye kadar düşün. Cuma sınavın var, onu da düşün.', 'hocaya_guven'],
       [N, 'Nurhan Hoca elindeki kâğıdı katlamayı bırakıp bir süre pencereden bahçeye bakıyor. Çınarın dalında Ece’nin kâğıt uçağı hâlâ asılı.', 'hoca_siir'],
       ['hoca', 'Merak etmek. Döküm merakı da alır, sanıyordum. Almamış. Kırk yıldır her sınav kâğıdına dört dize yazıyorum. Hepsi bir yokuşa, bir kapıya, bir fincana. Kim için bilmiyorum.', 'hoca_siir'],
@@ -158,9 +216,9 @@ export const bolum5 = {
       [N, 'Ece’nin yüzü bir an kızarıyor. O cümleyi kulisteki aynanın önünde kendisi söylemişti ve Defne duymuş olmalı.', 'ece_her_sey']],
       ipucu: 'İki kız bir pervazın iki ucunda. Onları buluşturursan bir köprü kurarsın. Ece’yi seçersen bir duvar örersin. Fotoğrafa odaklanırsan bir sırra bir adım daha yaklaşırsın.',
       choices: [
-        { t: 'Pervazda yer aç: “Defne, otur. Simit yarım ama üçe de bölünür.”', to: 'f3b', set: 'eceyle_defne', guven: { defne: +1, ece: +1 }, toast: 'Defne oturdu. Kitabını dizine koydu.' },
-        { t: 'Ece’nin koluna gir: “Biz biraz yalnız kalalım Defne.”', to: 'f3b', set: 'eceyi_sec', guven: { ece: +1, defne: -1 } },
-        { t: 'Fotoğrafı kaldır, ışığa tut, üçüncü kızın bileğine bak', to: 'f3b', set: 'uc_kiz_foto', delil: 'uc_kiz', guven: { defne: +1 } }] },
+        { t: 'Pervazda yer aç: “Defne, otur. Simit yarım ama üçe de bölünür.”', to: 'f3b', set: 'eceyle_defne', adim: 't5_kelime.foto', guven: { defne: +1, ece: +1 }, toast: 'Defne oturdu. Kitabını dizine koydu.' },
+        { t: 'Ece’nin koluna gir: “Biz biraz yalnız kalalım Defne.”', to: 'f3b', set: 'eceyi_sec', adim: 't5_kelime.foto', guven: { ece: +1, defne: -1 } },
+        { t: 'Fotoğrafı kaldır, ışığa tut, üçüncü kızın bileğine bak', to: 'f3b', set: 'uc_kiz_foto', adim: 't5_kelime.foto', delil: 'uc_kiz', guven: { defne: +1 } }] },
 
     f3b: { set: 'okul', on: ['ece', 'defne'], lines: [
       [N, 'Defne pervazın ucuna, kenara oturuyor. Simidi üçe bölüyorsun, Ece’nin yarısını ikiye, kendininkini ikiye. Defne’ye uzatıyorsun. Defne alıyor ama yemiyor, tutuyor.', 'eceyle_defne'],
@@ -177,7 +235,29 @@ export const bolum5 = {
       [N, 'Defne pervazdan kalkarken fotoğrafı almıyor. “Sende kalsın. Bu kişi… ben… her gece ona bakıyordum. Bir gece de sen bak. Belki başka bir şey görürsün.”'],
       [N, 'Zil çalıyor ve Ece kalkarken sana fısıldıyor: “Okuldan sonra Köpük’e gidelim. Arda’ya bir şey sormam lazım. Yalnız gidemem. Gidersem ağlarım. Ağlarsam bir şey dilerim.”'],
       [N, 'Ece bunu şaka gibi söylüyor, ama gözleri şaka yapmıyor.']],
-      next: 'f4' },
+      next: 'g5defne' },
+
+    // Mini oyun (sohbet): son derste Defne arka sıradan yazıyor.
+    g5defne: { set: 'okul', on: [], lines: [
+      [N, 'Son ders. Telefonun sıranın altında titriyor. Defne. Arka sıradan, kronometreli.']],
+      ipucu: 'Defne her şeyi saniyesiyle sayar ama bir şeyi saymaktan korkar. Ona ne dediğin, plan masasında kimin yanında oturacağını belirler.',
+      oyun: { tur: 'sohbet', kim: 'defne', soru: 'Defne yazıyor.', akis: [
+        ['defne', 'ece bugün üç kere sustu. saydım. ortalama dört saniye'],
+        ['defne', 'nakaratın yüksek yerinde susuyor. dileğin tersine'],
+        { secenek: [
+          { t: 'Saymayı bırak Defne.', y: -1, cevap: [['defne', 'bırakamam. saymazsam korkarım']] },
+          { t: 'Dört saniye çok mu?', y: 0, cevap: [['defne', 'bir şarkıda çok. bir hayatta az']] },
+          { t: 'Sen de mi korkuyorsun?', y: 1, cevap: [['defne', 'evet. yedi gün. altı kaldı']] }] },
+        ['defne', 'cumartesi gösteride ece’nin yanında biri durmalı. sahnenin kenarında. sen mi ben mi'],
+        { secenek: [
+          { t: 'Sen. Saniyeleri sen sayarsın.', y: 1, sonuc: 'defne', cevap: [['defne', 'ben. tamam. kronometreyi cebime koyarım']] },
+          { t: 'Ben. Ece benim.', y: 0, sonuc: 'ben', cevap: [['defne', 'senin. biliyorum. ben arkada sayarım']] },
+          { t: 'Kimse. Ece tek başına söyler.', y: -1, sonuc: 'sus', cevap: [['defne', 'tek başına. bu kelimeyi sevmiyorum']] }] }],
+        sonucMetni: { defne: 'Defne bir kronometre emojisi atıyor. Sonra durduruyor.', ben: 'Defne bir başparmak atıyor. Sonra bir kalp, sonra kalbi siliyor.', sus: 'Defne çevrimdışı. Son görülme: dört saniye önce.' } },
+      choices: [
+        { t: 'Gösteride Defne Ece’nin yanında duracak.', to: 'f4', sonuc: 'defne', set: 'g5_defne_ece', guven: { defne: +1 }, adim: 't5_yan.defne' },
+        { t: 'Gösteride Ece’nin yanında sen duracaksın.', to: 'f4', sonuc: 'ben', set: 'g5_defne_ben', adim: 't5_yan.defne' },
+        { t: 'Ece sahnede yalnız olacak.', to: 'f4', set: 'g5_defne_sus' }] },
 
     f4: { set: 'kafe', bolum: 'Okul çıkışı · Köpük', on: ['arda', 'ece'], lines: [
       [N, 'Köpük’ün camındaki bulutu biri düzeltmiş. Arda tezgâhta, saçı lastikle toplu. Sizi görünce lastiği çekiyor, saç dağılıyor. Dağınık saç da silahlarından biri belli.'],
@@ -228,7 +308,39 @@ export const bolum5 = {
       [N, 'Arda sevinçle tezgâha bir kez vuruyor, sonra kendinden utanıp bezi alıyor. “Perşembe. Orta. Unutmam. Unutsam bile pirinç beni bekletir.”', 'arda_randevu'],
       [N, 'Arda bir süre sana bakıp başını sallıyor. “Dost. Dost iyi bir kelime. Pirinç onu hiç almadı. Herkes söylüyor çünkü.”', 'arda_dost'],
       [N, 'Arda bir an donup kalıyor, sonra kulakları Kaan’ınkiler gibi kızarıyor ve gözü lavabodan dönen Ece’ye gidiyor. “Saçmalama” diyor. Sesi saçmalamadığını söylüyor.', 'ece_arda'],
-      [N, 'Akşam Ece’nin apartmanında kolilerin yarısı kaldırımdan merdiven boşluğuna taşınmış. Merdivenden çıkarken her basamakta bir koli var: Kitap, Kış, Mert oyuncak.'],
+      [N, 'Akşam Ece’nin apartmanında kolilerin yarısı kaldırımdan merdiven boşluğuna taşınmış. Merdivenden çıkarken her basamakta bir koli var: Kitap, Kış, Mert oyuncak.']],
+      next: 'g5ara' },
+
+    // Mini oyun (ara): Ece’nin kolileri arasında.
+    g5ara: { set: 'apartman', on: [], lines: [
+      [N, 'Salon koli dolu. Ece mutfakta annesiyle bardakları gazeteye sarıyor. “İzmir’e gitmeyecek bir şey bulursan bana söyle” diye bağırıyor.']],
+      ipucu: 'Bir evden ayrılırken en önemli şeyler halının saçaklarında, bir lambanın şapkasında ve kaloriferin arkasında kalır.',
+      oyun: { tur: 'ara', soru: 'Ece’nin kolileri arasında İzmir’e gitmemesi gerekenleri bul.', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'hali', ad: 'Halı', t: 'Halının saçaklarında bir çengelli iğne. Lacivert elbisenin iğnesi. Cumartesi lazım.' },
+          { yer: 'lambader', ad: 'Lambader', t: 'Lambaderin şapkasına iliştirilmiş bir kâğıt: “İki kısa, bir uzun.” Kapı zilinin şifresi, yedi yaşınızda yazılmış.' },
+          { yer: 'kalorifer', ad: 'Kalorifer', t: 'Kaloriferin arkasına düşmüş bir fotoğraf: siz ikiniz, yedi yaşında, ellerinizde yarım simit. Büyüğü sende.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Camda bir yapışkan yıldız. Ece’nin annesi onu kazımaya çalışmış, vazgeçmiş.' },
+          { yer: 'fincan', ad: 'Yerdeki fincan', bos: true, t: 'Yerde bir fincan, içinde unutulmuş çay. Koliye girmemek için direniyor.' },
+          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Işık zincirini çekiyorsun. Lamba yanmıyor. Ampul de koliye girmiş.' }],
+        sonucMetni: { tamam: 'Bulduklarını avucunda mutfağa götürüyorsun. Ece gazete kâğıdını bırakıyor.', eksik: 'Koliler bant sesiyle kapanıyor. Ne kaldığını bilmiyorsun.' } },
+      choices: [
+        { t: 'İzmir’e gitmemesi gerekenleri buldun.', to: 'g5ara_iyi', sonuc: 'tamam', set: 'g5_ece_foto', adim: 't5_kelime.koli' },
+        { t: 'Koliler kapandı.', to: 'g5ara_kotu', set: 'g5_ece_eksik' }] },
+
+    g5ara_iyi: { set: 'apartman', on: ['ece'], lines: [
+      ['ece', 'Bu fotoğraf. Bunu nereden buldun? Ben bunu dokuz yaşımda kaybetmiştim.'],
+      [N, 'Ece fotoğrafı koliye koymuyor. Cebine koyuyor. Çengelli iğneyi de yakasına takıyor, şimdiden.']],
+      next: 'f5m' },
+
+    g5ara_kotu: { set: 'apartman', on: ['ece'], lines: [
+      ['ece', 'Neyse. İzmir’de de çengelli iğne satıyorlardır. Değil mi? Satıyorlardır.'],
+      [N, 'Ece son koliyi bantlıyor. Bant sesi bir şeyin kapandığını söylüyor.']],
+      next: 'f5m' },
+
+    f5m: { set: 'apartman', on: ['ece'], lines: [
+      [N, 'Pirinç kuralı aklında: önce yeter, sonra bitiş, en son kelime. Ece de biliyor. Sana bakıyor.', 'g4_kural_dogru'],
+      [N, 'Pirinç kuralı aklında karışık. Kelime önce mi gidiyor, yeterden sonra mı? Ece de bilmiyor.', 'g4_kural_karisik'],
       [N, 'Ece’nin evi yarı boş. Duvarlarda resimlerden kalan açık renk kareler. Mutfakta tek tencere, tek tava. Annesi kolileri kapatmış, sonra yeniden açmış.'],
       [N, 'Ece’nin sekiz yaşındaki kardeşi Mert salonun ortasında, iki kolinin arasında kapısı bir terlik olan bir kale yapmış. Seni görünce kalenin içinden “Parola?” diye bağırıyor.'],
       [N, '“İki kısa bir uzun” diyorsun ve Mert terliği kenara çekiyor. Ece bugün ilk kez sesli gülüyor, Mert de gülüyor. Mutfaktan annesinin sesi geliyor: “Yemek!”'],
@@ -246,9 +358,9 @@ export const bolum5 = {
       [N, 'Demezse ne olur. Yokuşun sonundaki beyaz çizgi, elli yıl, bir bahçe, bir pencere. Ece bunu biliyor, ya sen anlattın ya kendi gördü. Bir hiç ile bir ertelensin arasındaki fark ne kadar?']],
       ipucu: 'Ece kararı sana bırakıyor. Hemen dersen bir kelime gider. Beklersen zaman gider. Önce söylenmeyenleri söylersen pirince az şey kalır ama her söz bir cesaret ister.',
       choices: [
-        { t: '“De. Şimdi. Kelimeyi birlikte buluruz sonra.”', to: 'f5b', set: 'yeter_simdi', guven: { ece: -1, anne: +1 } },
-        { t: '“Bekle. Hangi kelime olduğunu bilmeden deme.”', to: 'f5b', set: 'yeter_bekle', guven: { ece: +1 } },
-        { t: '“Önce söyle. Söylemediğin ne varsa, bu gece. Pirince bir şey bırakma.”', to: 'f5b', set: 'soylenmeyen', guven: { ece: +1 }, toast: 'Ece derin bir nefes aldı.' }] },
+        { t: '“De. Şimdi. Kelimeyi birlikte buluruz sonra.”', to: 'f5b', set: 'yeter_simdi', adim: 't5_kelime.yeter', guven: { ece: -1, anne: +1 } },
+        { t: '“Bekle. Hangi kelime olduğunu bilmeden deme.”', to: 'f5b', set: 'yeter_bekle', adim: 't5_kelime.yeter', guven: { ece: +1 } },
+        { t: '“Önce söyle. Söylemediğin ne varsa, bu gece. Pirince bir şey bırakma.”', to: 'f5b', set: 'soylenmeyen', adim: 't5_kelime.yeter', guven: { ece: +1 }, toast: 'Ece derin bir nefes aldı.' }] },
 
     f5b: { set: 'apartman', on: ['ece'], lines: [
       [N, 'Ece ağzını açıyor: “Ye…” Duruyor ve bir daha deniyor: “Ye…” Dili kelimenin ilk hecesinde, bir fincanın dibine yapışmış telve gibi takılıp kalıyor.', 'yeter_simdi'],
@@ -284,7 +396,7 @@ export const bolum5 = {
       ['kaan', 'Gelirsen babaannem sevinir. Gelmezsen anlar. Ben de… sevinirim. Ya da anlarım. İkisini de yapabilirim, ama birini daha çok isterim.']],
       ipucu: 'Nermin Hanım’ın penceresinde bir çay bekliyor, anneannenin penceresi karanlık. Kaan’la deniz kenarı da bir seçenek. Hangi pencereye gidersen, o gece orada bir şey öğrenirsin.',
       choices: [
-        { t: 'Kalk: “Hadi. Babaannen çayı soğutmasın.”', to: 'f6b', set: 'nermine_ugra', guven: { kaan: +1 }, toast: 'Kaan defterini koltuğunun altına sıkıştırdı.' },
+        { t: 'Kalk: “Hadi. Babaannen çayı soğutmasın.”', to: 'f6b', set: 'nermine_ugra', adim: 't5_yan.nermin', guven: { kaan: +1 }, toast: 'Kaan defterini koltuğunun altına sıkıştırdı.' },
         { t: 'Anneannenin karanlık penceresine bak: “Bu gece eve gitmem lazım.”', to: 'f6b', set: 'eve_don', guven: { anne: +1 } },
         { t: 'Elini uzat: “Önce biraz yürüyelim. Deniz tarafına. Sonra çay.”', to: 'f6b', set: 'kaanla_yuru', guven: { kaan: +1, arda: -1 } }] },
 
@@ -326,8 +438,8 @@ export const bolum5 = {
       ['anne', 'Her şeyi söyle bana. Ya da söyleme. Ben sana elli yıl bir şeyi söylemedim. Hakkım yok. Ama soruyorum. Yaşlı bir kadının hakkı olmayan şeyleri sorma hakkı var.']],
       ipucu: 'Anneannen her şeyi bilmek istiyor ama bilmenin bedelini de biliyor. Söylersen yükü paylaşırsın. Korursan yükü sen taşırsın, o da seni seyreder.',
       choices: [
-        { t: 'Her şeyi anlat: Ocak’ı, yedi günü, borcu, Kaan’ın yarım sırrını', to: 'f8', set: 'anneye_ocak', guven: { anne: +1 } },
-        { t: 'Elini tut, yalnızca “Hallederim anneanne” de', to: 'f8', set: 'anneyi_koru', guven: { anne: -1, ece: +1 } }] },
+        { t: 'Her şeyi anlat: Ocak’ı, yedi günü, borcu, Kaan’ın yarım sırrını', to: 'f8', set: 'anneye_ocak', adim: 't5_kelime.anne', guven: { anne: +1 } },
+        { t: 'Elini tut, yalnızca “Hallederim anneanne” de', to: 'f8', set: 'anneyi_koru', adim: 't5_kelime.anne', guven: { anne: -1, ece: +1 } }] },
 
     f8: { set: 'sokak', mood: 'gece', on: ['anne'], son: true, lines: [
       [N, 'Anlatıyorsun: gazinoyu, yedi masayı, şişeleri, Nurhan Hoca’yı, yedi günü ve Kaan’ın sahil yolunda yarım bıraktığı cümleyi. Anneannen karanlıkta kıpırdamadan dinliyor.', 'anneye_ocak'],

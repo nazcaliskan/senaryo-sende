@@ -37,11 +37,39 @@ export const cast = {
   hoca: { ad: 'Nurhan Hoca', renk: 0x6b6f5a, sac: 0x4a3a2a, ek: ['ceket', 'topuz'] }
 };
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g6soguk (telvede kendi kendine beliren harfler); görev t6_sayfa, yan t6_yan.
+//   g1’de 5. bölümün g5_ece_*, g3b’de g5_defne_* sonuçları okunur. g1 süreli karar (8 sn, varsayılan ece_yaninda).
+//   g3b -> g6sira (sıra, iş adımları): plandan önce Arda’nın orta kahvesi -> g6_kahve_dogru / g6_kahve_karisik (g6’da telve) -> g3c
+//   g3c bölündü -> g6kanit (kanıt): iki kuzenin arasına ne koyuyorsun (Kaan’ın boş bileği her yolda doğru) -> g6_kuzen_bag / g6_kuzen_uzak (g4’te) -> g3k (g3c’nin kararı)
+//   g5b -> g6arda (sohbet): gece Arda yazıyor, cumartesi pirinç cezveyi kim taşısın -> g6_arda_ben / g6_arda_sen / g6_arda_ece (g7’de) -> g6
 export const bolum6 = {
-  start: 'g1',
+  start: 'g6soguk',
+  onceki: [
+    ['Ece “yeter” demeye hazırlanıyor. Pirinç, söylenmemiş en önemli kelimeyi alacak.'],
+    ['Ece’nin kolilerinden yedi yaşınızın fotoğrafı çıktı. Ece cebine koydu.', 'g5_ece_foto'],
+    ['Anneannene her şeyi anlattın: Ocak’ı, yedi günü, borcu.', 'anneye_ocak'],
+    ['Anneannenin elini tuttun: “Hallederim anneanne.”', 'anneyi_koru'],
+    ['Kaan’la deniz tarafına yürüdünüz. Çay soğudu.', 'kaanla_yuru']],
+  gorevler: [
+    { id: 't6_sayfa', ad: 'Elli yıllık sayfa', alt: 'Ocak’ın defterinde yırtık bir sayfa, bir babaanne, iki kuzen. Cumartesiye dört gün.',
+      adimlar: [{ id: 'kahve', ad: 'Arda’nın orta kahvesini pişir' }, { id: 'kuzen', ad: 'İki kuzenin arasına bir şey koy' }, { id: 'defter', ad: 'Defterden bir kapı aç' },
+        { id: 'anne', ad: 'Anneanne yokuşta' }, { id: 'telve', ad: 'Telveye karar ver' }], gerek: 3,
+      odul: { set: 't6_sayfa', guven: { defne: +1 }, not: 'Defne kronometresini ilk kez durdurdu ve bir daha başlatmadı.' } },
+    { id: 't6_yan', ad: 'Ekip', yan: true, alt: 'Bir kamyonet, bir öpücük ya da bir el sıkışma, bir barista. Kim kiminle?',
+      adimlar: [{ id: 'kaan', ad: 'Kaan’a cevap ver' }, { id: 'arda', ad: 'Arda’nın mesajına cevap ver' }], gerek: 2,
+      odul: { not: 'Köpük’ün tahtasına Arda yazmış: “Bugün orta. Herkes orta. Sade isteyene nane şekeri.”' } }],
   nodes: {
-    g1: { set: 'sokak', bolum: 'Bölüm 6 · Elli Yıllık Sayfa', mood: 'safak', on: ['ece'], lines: [
+    g6soguk: { set: 'oda', mood: 'sihir', soguk: true, lines: [
+      [N, 'Gece. Kurumuş bir telvenin ortasında bir damla ıslaklık.'],
+      [N, 'Islaklık kıpırdıyor, bir harf oluyor. Sonra bir harf daha.'],
+      [N, 'Bir kalem masada bekliyor. Söylenen olur, yazılan gider.'],
+      [N, 'Bundan önce bir kamyonet, bir itiraf ve bir yokuş var. Salı sabahı.']],
+      next: 'g1' },
+
+    g1: { set: 'sokak', bolum: 'Bölüm 6 · Elli Yıllık Sayfa', mood: 'safak', on: ['ece'], sure: 8, lines: [
       [N, 'Salı, sabah yedi, yokuşun dibi. Bir bagaj kapanıyor. Ece’nin annesi Mert’i alıp İzmir’e gidiyor.'],
+      [N, 'Ece’nin cebinden bir fotoğrafın köşesi görünüyor. Yedi yaşınız, iki yarım simit. Koliye girmemiş.', 'g5_ece_foto'],
+      [N, 'Ece’nin yakası boş. Çengelli iğne bir kolinin dibinde, İzmir yolunda.', 'g5_ece_eksik'],
       [N, 'Teyzenin kocasının beyaz, İzmir plakalı arabası gece yarısı gelmiş. Bagajda iki bavul, bir koli, üstünde Mert yazan bir sırt çantası.'],
       [N, 'Ece’nin annesi ön koltukta. Camı açık ama dışarı bakmıyor. Kucağındaki termosun kapağını açıp kapatıyor, açıp kapatıyor.'],
       [N, 'Ece kaldırımda, babasının yanında. Babası bir şey diyecek, demiyor. Bu ailede bu hafta kimse bir şey demiyor.'],
@@ -59,7 +87,7 @@ export const bolum6 = {
       choices: [
         { t: 'Mert’in camına eğil: “Parola?”', to: 'g1b', set: 'mert_parola', guven: { ece: +1 }, toast: 'Mert gülmemek için dudağını ısırdı.' },
         { t: 'Ece’nin annesinin camına git: “Gitmeden önce Ece’yle bir kere daha konuşun.”', to: 'g1b', set: 'ece_anne_konus', guven: { ece: +1, anne: +1 } },
-        { t: 'Hiçbir şey yapma. Ece’nin yanına geç, omzunu omzuna değdir.', to: 'g1b', set: 'ece_yaninda', guven: { ece: +1 } }] },
+        { t: 'Hiçbir şey yapma. Ece’nin yanına geç, omzunu omzuna değdir.', to: 'g1b', set: 'ece_yaninda', varsayilan: true, guven: { ece: +1 } }] },
 
     g1b: { set: 'sokak', mood: 'safak', on: ['ece'], lines: [
       [N, 'Camın önüne eğilip “Parola?” diyorsun. Mert bir an düşünüyor, sonra iki eliyle cama vuruyor: tık tık, tıııık. İki kısa, bir uzun. Sonra bunu yaptığına kendisi de inanamıyormuş gibi gülüyor.', 'mert_parola'],
@@ -90,6 +118,7 @@ export const bolum6 = {
       ['kaan', 'Okul yolunda vitrinlere bakıyordum ya. Yansımalara. Fark etmişsindir. Lâl Hanım’ın arabasını arıyordum. Siyah, uzun burunlu. Her köşede bekliyor sanıyordum. Bir kere bile görmedim. Ama hep aradım.'],
       ['kaan', 'Defterimin ilk sayfası. Kelimesi kelimesine ne demek. Onu da Lâl Hanım’ın bir cümlesinden yazdım. Bakır kelimesi kelimesine yapar, dedi. Ben de anlamak istedim. Anlayınca da korktum.'],
       ['kaan', 'Sonra seni gördüm. Simitçinin camında saçını düzeltiyordun. İlk gün. Bunu sana söyledim. O kısmı yalan değildi. Hiçbir kısmı yalan değildi aslında. Sadece eksikti.'],
+      [N, 'Kaan bileğindeki boş ipi saat yönünde çeviriyor.'],
       ['kaan', 'Gerisi şu. Provada. Kabindeydim. Telefonuma bir mesaj geldi. Lâl Hanım’dan. Tek satır: Işıkları yarım saniye söndür. Söndürdüm. Yarım saniye. Aşağıda Defne senin çantana uzandı.'],
       [N, 'Provanın o anı kafanda yerine oturuyor. Işıklar yarım saniye sönüp yanmıştı ve aşağıda kim vardı diye sormuştun kendine. Cevap kabindeymiş. Senin yanında, merdivenin başında.', 'kabin'],
       [N, 'Provanın o anı kafanda yerine oturuyor. Işıklar yarım saniye sönüp yanmıştı ve herkes bir sigorta sandı, sen de. Sigortanın adı Kaan’mış.', '!kabin'],
@@ -117,9 +146,9 @@ export const bolum6 = {
       [N, 'Kaan’ın yüzü yakın ve öğle zili çalmak üzere. Bir şey yapman ya da yapmaman gerekiyor. Kaan bekliyor, ama bu sefer beklemeye razı biri gibi değil, beklemeyi seçmiş biri gibi.']],
       ipucu: 'Bu merdivende bir şey başlayabilir ya da bir anlaşma imzalanabilir. Yürüyüp gidersen Kaan’a düşünme zamanı bırakırsın, ama ikinize de.',
       choices: [
-        { t: 'Eğil, yanağına küçük, kısa bir öpücük kondur', to: 'g2c', set: 'yanak', guven: { kaan: +1 }, toast: 'Kaan’ın kulakları yandı.' },
-        { t: 'Elini uzat: “Ortak mıyız? Lâl’e karşı. Bundan sonra her mesajı bana göstereceksin.”', to: 'g2c', set: 'el_sik', guven: { kaan: +1, anne: +1 } },
-        { t: 'Kâğıdı katla, cebine koy, merdivenden in. Arkana bakma.', to: 'g2c', set: 'yuru_git', guven: { kaan: -1 } }] },
+        { t: 'Eğil, yanağına küçük, kısa bir öpücük kondur', to: 'g2c', set: 'yanak', adim: 't6_yan.kaan', guven: { kaan: +1 }, toast: 'Kaan’ın kulakları yandı.' },
+        { t: 'Elini uzat: “Ortak mıyız? Lâl’e karşı. Bundan sonra her mesajı bana göstereceksin.”', to: 'g2c', set: 'el_sik', adim: 't6_yan.kaan', guven: { kaan: +1, anne: +1 } },
+        { t: 'Kâğıdı katla, cebine koy, merdivenden in. Arkana bakma.', to: 'g2c', set: 'yuru_git', adim: 't6_yan.kaan', guven: { kaan: -1 } }] },
 
     g2c: { set: 'okul', bolum: 'Okul çıkışı · Kapı', on: ['ece', 'arda', 'kaan?!yuru_git'], lines: [
       [N, 'Eğiliyorsun. Yanağı sıcak, nane şekeri kokuyor. Bir saniye. Tam o an zil çalıyor, bütün okul bağırıyor, sanki hepsi gördü. Kaan kıpırdamıyor. Arkandan: “Bekle. Hayır, gitme. Yani git. Ama bekle.” Dil bilgisi duygularına yetişemiyor.', 'yanak'],
@@ -162,6 +191,9 @@ export const bolum6 = {
 
     g3b: { set: 'kafe', on: ['arda', 'ece', 'defne', 'kaan'], lines: [
       [N, 'Masanın başına geçiyorsun. Sandalye öbürlerinden biraz daha yüksek, babaanne usulü, ve oturunca herkes biraz aşağıda kalıyor. Bunu sevmiyorsun, ama oturuyorsun.', 'ekip_sen'],
+      [N, 'Defne kronometresini cebine koyuyor, Ece’ye bakarak. Cumartesi sahnenin kenarında o duracak, söz vermişti.', 'g5_defne_ece'],
+      [N, 'Defne sana bakıp başını sallıyor. Cumartesi sahnenin kenarında sen duracaksın; o arkada sayacak.', 'g5_defne_ben'],
+      [N, 'Defne “tek başına” kelimesini bir kâğıda yazıp üstünü çiziyor. Sana göstermeden.', 'g5_defne_sus'],
       [N, 'Ece masanın altından ayağını ayağına değdiriyor, Kaan defterinde boş bir sayfa çeviriyor, Arda kalemini kulağının arkasından alıyor. Defne kronometreyi kurmuyor, bekliyor.', 'ekip_sen'],
       [N, 'Defne kronometresini masaya koyup bir düğmeye basıyor ve sayılar akmaya başlıyor. Defne’nin yüzü bu hafta ilk kez rahatlıyor. Bir program, saat, kural, onun dili.', 'ekip_defne'],
       ['defne', 'Çarşamba: defter. Nurhan Hoca’nın 1974 sayfası. Perşembe: ne bulursak. Cuma: Hoca’nın sınavı, gerçek, büyüsüz, bunu unutmayın. Cumartesi: Ocak. Bu kişi… ben… her şeyi yazarım.', 'ekip_defne'],
@@ -174,7 +206,28 @@ export const bolum6 = {
       [N, 'Defne’nin dolabındaki fotoğrafı hatırlıyorsun. Üç kız, biri yarım. Kendi gözünle görmedin ama Defne’nin anlatırken çıkan sesi hâlâ kulağında.', '!uc_kiz_foto'],
       [N, 'Pazar gecesinden beri kesende iki fincan taşıyorsun. Toplantı bitince Defne’ninkini ona uzatıyorsun. “Cumartesiye kadar demiştin. Daha salı.” Ama iki eliyle alıyor.', '!fincan_defneye'],
       [N, 'Toplantı bitiyor. Ece son kurabiyeyi ikiye bölüyor, büyüğünü kime vereceğini bir an bilemiyor. Sonra Arda’ya uzatıyor. Kendisi de şaşırıyor.']],
-      next: 'g3c' },
+      next: 'g6sira' },
+
+    // Mini oyun (sıra, iş adımları): plandan önce Arda herkese orta kahve pişirtiyor.
+    g6sira: { set: 'kafe', on: ['arda', 'ece', 'defne', 'kaan'], lines: [
+      ['arda', 'Plan bitti, kahve başlıyor. Bugün herkes orta içecek. Sen pişir, ben söylerim.'],
+      ['kaan', 'Ben sade içerim.'],
+      ['arda', 'Bugün orta. Sade isteyene nane şekeri.'],
+      ['ece', 'Şeker ne zaman giriyor? Ben hep sonradan atarım.'],
+      ['arda', 'Şeker kahveyle beraber girer, sonradan değil. Ama sudan önce hiçbir şey girmez. Su soğuk olacak.'],
+      ['defne', 'Karıştırmak kaç saniye?'],
+      ['arda', 'Köpürmeden önce bir kere. Sonra asla. Kısık ateş.'],
+      ['kaan', 'Köpük ne olacak?'],
+      ['arda', 'Ateşten alınca köpüğü fincanlara paylaştırırsın, sonra bir kere daha ateşe. Köpüksüz kahve, sözsüz şarkı.'],
+      ['ece', 'Bu cümleyi tahtaya yaz Arda.'],
+      [N, 'Arda kalemini kulağının arkasından alıyor ama tahtaya değil, sana uzatıyor. Cezve senin elinde.']],
+      ipucu: 'Önce soğuk su, sonra kahveyle şeker birlikte, sonra karıştır, sonra kısık ateşte köpür, köpüğü paylaştır, en son bir kere daha ateş.',
+      oyun: { tur: 'sira', soru: 'Dört orta kahveyi sırayla pişir.', hata: 3,
+        kartlar: ['Cezveye soğuk su koy', 'Kahveyle şekeri birlikte ekle', 'Bir kere karıştır', 'Kısık ateşte köpürt', 'Köpüğü fincanlara paylaştır', 'Bir kere daha ateşe koy'],
+        sonucMetni: { dogru: 'Dört fincan, dördünde köpük. Arda bir fincanı ışığa tutuyor. “Bunu bakır öğretmiş” diyor.', yanlis: 'Köpük cezvede kalıyor. Arda “Köpüksüz kahve, sözsüz şarkı” diyor ve yine de içiyor.' } },
+      choices: [
+        { t: 'Orta kahveyi doğru pişirdin.', to: 'g3c', sonuc: 'dogru', set: 'g6_kahve_dogru', adim: 't6_sayfa.kahve' },
+        { t: 'Köpük kaçtı.', to: 'g3c', set: 'g6_kahve_karisik' }] },
 
     g3c: { set: 'kafe', bolum: 'Köpük’ün önü', on: ['defne', 'kaan'], lines: [
       [N, 'Köpük’ün önüne akşam serinliği denizden geliyor. Kaldırım çalışmasının bariyerleri sokak lambasının altında kırmızı beyaz parlıyor. Arda kapıyı kilitliyor ve “Tadilat” yazısı camda sallanıyor.'],
@@ -183,7 +236,24 @@ export const bolum6 = {
       ['kaan', 'Sorsaydım ne derdin? Babaannem bakmıyor diye dilek tutacağım mı derdin? Demezdin. Ben de sormadım. İkimiz de bir şey sormadık. Bizim aile böyle.'],
       [N, 'Defne’nin çenesi titriyor. Kurdelesiz saçı rüzgârda yüzüne geliyor, itmiyor. Kaan bileğini saat yönünün tersine ovuşturuyor.'],
       ['defne', 'Babaannem bugün bana baktı. Mutfakta. Bir kere. Bunu sana söylemeyecektim. Şimdi söyledim. Gördün mü, bu kişi… ben… her şeyi sonunda söylüyorum. Sen söylemiyorsun.'],
-      [N, 'Kaan bir şey diyecek ama diyemiyor. Bariyerin kırmızı beyaz çizgileri ikisinin yüzüne bir yanıp bir sönerek vuruyor. İki kuzen, iki torun, bir yeşil kapının iki yanı.'],
+      [N, 'Kaan bir şey diyecek ama diyemiyor. Bariyerin kırmızı beyaz çizgileri ikisinin yüzüne bir yanıp bir sönerek vuruyor. İki kuzen, iki torun, bir yeşil kapının iki yanı.']],
+      next: 'g6kanit' },
+
+    // Mini oyun (kanıt): iki kuzenin arasına ne koyuyorsun? Kaan’ın boş bileği her yolda orada.
+    g6kanit: { set: 'kafe', on: ['defne', 'kaan'], lines: [
+      [N, 'Bariyer ikisinin arasında. İkisi de sana bakmıyor ama ikisi de senin bir şey yapmanı bekliyor.']],
+      ipucu: 'Bir babaanne bugün bir kere baktı. Kaan’ın bileğindeki boncuk pazartesiden beri nerede?',
+      oyun: { tur: 'kanit', soru: 'İki kuzenin arasına ne koyuyorsun?', esyalar: [
+        { id: 'bilek', ad: 'Kaan’ın boş bileği', t: 'Kahverengi ip yok, mavi boncuk yok. Pazartesi babaannesine verdi.', sonuc: 'dogru', tepki: 'Kaan’ın bileğini tutup Defne’ye çeviriyorsun. Kaan “Boncuğu ona verdim” diyor. “Pazartesi.” Defne bileğe bakıyor. Babaannesi bugün baktı.' },
+        { id: 'foto', delil: 'uc_kiz', sonuc: 'dogru', tepki: 'Fotoğrafı bariyerin üstüne koyuyorsun. Üç kız, biri yarım. İki kuzen aynı anda eğilip bakıyor. Aynı anda.' },
+        { id: 'kronometre', ad: 'Defne’nin kronometresi', t: 'Hâlâ sayıyor. Bu hafta hiç durmadı.', sonuc: 'yanlis', tepki: 'Kronometreyi uzatıyorsun. Defne elinden kapıyor. “Bunu sayma” diyor. “Bunu ben bile saymıyorum.”' },
+        { id: 'zil', ad: 'Arda’nın bisiklet zili', t: 'Bisikletin gidonunda, paslı, sesi hâlâ gür.', sonuc: 'komik', tepki: 'Zili çalıyorsun. İki kuzen aynı anda irkilip sana bakıyor. Arda bisikletini senden uzağa çekiyor.' }],
+        sonucMetni: { dogru: 'Bariyer hâlâ orada ama ikisi de ona yaslanmıyor artık.', yanlis: 'Defne bir adım geri çekiliyor. Bariyer biraz daha uzun görünüyor.', komik: 'İkisi de aynı anda “Ne yapıyorsun?” diyor. İlk kez bir şeyi aynı anda söylüyorlar.' } },
+      choices: [
+        { t: 'İki kuzen aynı şeye baktı.', to: 'g3k', sonuc: 'dogru', set: 'g6_kuzen_bag', adim: 't6_sayfa.kuzen' },
+        { t: 'Bariyer yerinde kaldı.', to: 'g3k', set: 'g6_kuzen_uzak' }] },
+
+    g3k: { set: 'kafe', on: ['defne', 'kaan'], lines: [
       [N, 'Ece arkanda, Arda’nın bisikletinin yanında sana bakıyor ve gözleriyle bir şey söylüyor: sen bir şey yap, ya da sen bir şey yapma. Ece’nin gözleri bu hafta iki şeyi aynı anda söylüyor.']],
       ipucu: 'İki kuzenin arasında bir bariyer var. Kaldırırsan ikisi de seni hatırlar. Defne’nin yanına geçersen Defne yalnız olmadığını bilir. Geri çekilirsen bu kavga onların olur.',
       choices: [
@@ -193,6 +263,8 @@ export const bolum6 = {
 
     g4: { set: 'okul', bolum: 'Çarşamba · Boş sınıf', on: ['hoca'], lines: [
       [N, 'Bariyeri kenara çekiyorsun, demir gıcırdıyor. Defne bir adım atıyor, Kaan da. Arada artık bir şey yok. Kaan elini uzatıyor. Defne bir süre bakıp tutuyor, çocukken tuttuğu gibi, serçe parmağından.', 'kuzen_baris'],
+      [N, 'Kaan ile Defne’yi bütün gün koridorda yan yana gördün. Bir kere Kaan’ın boş bileğine bakıp güldüler.', 'g6_kuzen_bag'],
+      [N, 'Kaan ile Defne koridorda birbirini görünce yol değiştirdi. Bariyer okula kadar gelmiş.', 'g6_kuzen_uzak'],
       [N, 'Defne’nin yanına geçip omzuna dokunuyorsun. Defne irkiliyor ama omzunu çekmiyor. Kaan ikinize bakıp anlamış gibi başını sallıyor ve ellerini ceplerine sokarak sahil yoluna, yalnız yürüyor.', 'defne_yaninda'],
       [N, 'Geri çekilip Ece’nin yanına gidiyorsun ve Ece koluna giriyor. Arkanızda iki kuzen bir süre daha konuşuyor, sesleri rüzgârda dağılıyor. Dönüp baktığında ikisi de ayrı yönlere gitmiş.', 'kuzen_kendi'],
       [N, 'Ertesi gün çarşamba. Bütün gün Kaan’la Defne’yi koridorda bazen yan yana, bazen uzak görüyorsun. Bütün gün Ece’nin babasından mesaj gelmesini bekliyorsunuz, sen ve Ece. Gelmiyor.'],
@@ -213,9 +285,9 @@ export const bolum6 = {
       ['hoca', 'Bir de benim sayfam var. Bu defterde. 1984. Hiç okumadım. Okuyamam. Döküm, dileyenin kendi kaydını okumasına izin vermez; harfler gözümün önünde kayar. Ama sen okuyabilirsin.']],
       ipucu: 'Defterde üç kapı var: yırtık sayfa elli yıllık bir sırra, Saniye’nin kaydı anneannene, Nurhan Hoca’nın kaydı ona çıkar. Hangisine eğilirsen, öbürleri bir süre bekler.',
       choices: [
-        { t: 'Yırtığın kenarındaki gümüş lekeye dokun, ışığa tut', to: 'g4b', set: 'yirtik_sayfa', delil: 'ocak_defteri', guven: { anne: +1 } },
-        { t: 'Anneannenin kaydını bir kere daha oku, kelime kelime', to: 'g4b', set: 'anne_kaydi', guven: { anne: +1 } },
-        { t: 'Hocanın sayfasını bul: “1984. Bakalım.”', to: 'g4b', set: 'hoca_kaydi', guven: { anne: -1 } }] },
+        { t: 'Yırtığın kenarındaki gümüş lekeye dokun, ışığa tut', to: 'g4b', set: 'yirtik_sayfa', adim: 't6_sayfa.defter', delil: 'ocak_defteri', guven: { anne: +1 } },
+        { t: 'Anneannenin kaydını bir kere daha oku, kelime kelime', to: 'g4b', set: 'anne_kaydi', adim: 't6_sayfa.defter', guven: { anne: +1 } },
+        { t: 'Hocanın sayfasını bul: “1984. Bakalım.”', to: 'g4b', set: 'hoca_kaydi', adim: 't6_sayfa.defter', guven: { anne: -1 } }] },
 
     g4b: { set: 'okul', on: ['hoca'], lines: [
       [N, 'Yırtığı pencereye tutuyorsun. Gümüş leke ışıkta parlıyor, bir harfin parçası gibi. Liflerin arasında bir şey daha: kahverengi, elli yıllık bir saç teli.', 'yirtik_sayfa'],
@@ -259,9 +331,9 @@ export const bolum6 = {
       [N, 'İki kadın yokuşun iki ucunda. Aralarında on dört lamba, bir bakkal, bir fırın ve elli yıl var. Biri iniyor, biri bekliyor. Biri bir çizgi, biri bir basamak.']],
       ipucu: 'Anneannen yokuşun ilk taşında. Koluna girersen yolu kısaltırsın. Eve döndürürsen onu korursun. Yalnızca izlersen bu yürüyüşü ona bırakırsın.',
       choices: [
-        { t: 'Koluna gir: “Fırın yolda, değil mi? Ben de ekmek alacaktım.”', to: 'g5b', set: 'anneyi_indir', guven: { anne: +1 }, toast: 'Anneannen kolunu sıktı.' },
-        { t: 'Önüne geç: “Anneanne, bugün değil. Hava soğuk. Eve dönelim.”', to: 'g5b', set: 'anneyi_cikar', guven: { anne: -1 } },
-        { t: 'Yaklaşma. Bakkalın taburesinin yanında dur, izle.', to: 'g5b', set: 'anneyi_izle', guven: { anne: +1 } }] },
+        { t: 'Koluna gir: “Fırın yolda, değil mi? Ben de ekmek alacaktım.”', to: 'g5b', set: 'anneyi_indir', adim: 't6_sayfa.anne', guven: { anne: +1 }, toast: 'Anneannen kolunu sıktı.' },
+        { t: 'Önüne geç: “Anneanne, bugün değil. Hava soğuk. Eve dönelim.”', to: 'g5b', set: 'anneyi_cikar', adim: 't6_sayfa.anne', guven: { anne: -1 } },
+        { t: 'Yaklaşma. Bakkalın taburesinin yanında dur, izle.', to: 'g5b', set: 'anneyi_izle', adim: 't6_sayfa.anne', guven: { anne: +1 } }] },
 
     g5b: { set: 'sokak', on: ['anne'], lines: [
       [N, 'Koluna giriyorsun ve anneannen kolunu sıkıyor. Yokuşu birlikte iniyorsunuz, bir lamba, iki lamba. Bakkal çay bardağını tabağına koyup ne yapacağını bilmeden ayağa kalkıyor.', 'anneyi_indir'],
@@ -278,9 +350,33 @@ export const bolum6 = {
       [N, 'Eve dönüyorsunuz ve anneannen yokuşu çıkarken bir kez bile dönüp bakmıyor. Ama kapının önündeki basamakta durup ekmeğin ucundan bir parça daha koparıyor ve basamağa bırakıyor. Kuşlara, ya da birine.'],
       [N, 'Eve girince anneannen ayakkabılarını çıkarıyor. Elli yıldır en alt rafta parlayan ayakkabılar. Bugün tabanlarında yokuşun tozu var. Silmiyor. Ucu dışarı bakacak şekilde kapının dibine diziyor. Bir gün daha giyecek gibi.'],
       [N, 'Akşam yemeğinde annen anneannene bakıp “Anne, yanakların kızarmış” diyor. “Soğuk” diyor anneannen. Annen bir şey sormuyor, ama tabağına sıcak olanlardan iki dilim ekmek koyuyor.']],
-      next: 'g6' },
+      next: 'g6arda' },
 
-    g6: { set: 'oda', bolum: 'Gece · Oda', mood: 'sihir', on: [], lines: [
+    // Mini oyun (sohbet): gece Arda yazıyor.
+    g6arda: { set: 'oda', mood: 'gece', on: [], lines: [
+      [N, 'Gece odanda telefonun titriyor. Arda. Köpük’ü kapatmış olmalı; mesajında kahve yok, sadece kelime var.']],
+      ipucu: 'Arda bir cezveden söz ediyor ama aslında bir yük soruyor. Ona ne dediğin, cumartesi kimin elinde neyin olacağını belirler.',
+      oyun: { tur: 'sohbet', kim: 'arda', soru: 'Arda yazıyor.', akis: [
+        ['arda', 'ece bugün nakaratı bir kere çatlatmadan söyledi. kafede. kimse yokken'],
+        ['arda', 'ben vardım ama. ben kimse sayılmam'],
+        { secenek: [
+          { t: 'Sayılırsın Arda.', y: 1, cevap: [['arda', 'sayılırım. tamam. bunu tahtaya yazmam ama']] },
+          { t: 'Ece’ye söyledin mi?', y: 0, cevap: [['arda', 'söylemedim. pirinç bekletir, ben de bekliyorum']] },
+          { t: 'Bunu bana neden anlatıyorsun?', y: -1, cevap: [['arda', 'çünkü başka kime anlatayım']] }] },
+        ['arda', 'cumartesi ocak’ta pirinç cezveyi biri taşımalı. ailede kimse kalmadı. ben mi, sen mi, ece mi'],
+        { secenek: [
+          { t: 'Sen taşı. Senin ailen.', y: 1, sonuc: 'ben', cevap: [['arda', 'benim ailem. evet. ellerim titrerse tut']] },
+          { t: 'Ben taşırım. Bakır pirinci taşır.', y: 0, sonuc: 'sen', cevap: [['arda', 'bakır pirinci taşır. bunu babaannem de derdi']] },
+          { t: 'Ece taşısın. Dilek onun.', y: 0, sonuc: 'ece', cevap: [['arda', 'dilek onun. cezve de onun olsun bir gece']] }] }],
+        sonucMetni: { ben: 'Arda bir cezve emojisi atıyor. Sonra bir el.', sen: 'Arda bir fincan emojisi atıyor. Orta.', ece: 'Arda bir mikrofon emojisi atıyor. Sonra siliyor, yerine nota koyuyor.' } },
+      choices: [
+        { t: 'Pirinç cezveyi Arda taşıyacak.', to: 'g6', sonuc: 'ben', set: 'g6_arda_ben', guven: { arda: +1 }, adim: 't6_yan.arda' },
+        { t: 'Pirinç cezveyi sen taşıyacaksın.', to: 'g6', sonuc: 'sen', set: 'g6_arda_sen', adim: 't6_yan.arda' },
+        { t: 'Pirinç cezveyi Ece taşıyacak.', to: 'g6', set: 'g6_arda_ece', adim: 't6_yan.arda' }] },
+
+    g6: { set: 'oda', bolum: 'Gece · Oda', mood: 'sihir', on: ['anne'], lines: [
+      [N, 'Ağzında hâlâ Köpük’teki orta kahvenin tadı. Doğru pişirmiştin; Arda fincanı ışığa tutup “bakır öğretmiş” demişti.', 'g6_kahve_dogru'],
+      [N, 'Ağzında hâlâ köpüğü kaçmış kahvenin acısı. Arda yine de sonuna kadar içmişti.', 'g6_kahve_karisik'],
       [N, 'Gece odanda kese masanın üstünde, kurumuş telveli fincan yuvasında duruyor. Ya bir, ya iki. Bu hafta kaç fincan taşıdığını saymaktan yoruldun, fincan taşımacılığında uzmanlaştın.'],
       [N, 'Kesende bir fincan ve bir boş yuva var. Defne’nin fincanı, pazar akşamı kapıda avucuna koyduğundan beri Defne’de. İkiz kuralı kafanda: birine söylenen, ötekinin telvesinde görünür.', 'fincan_defneye'],
       [N, 'Kesende bir fincan ve bir boş yuva var. Defne’nin fincanı salıdan, Köpük’te uzattığından beri yine Defne’de. İkiz kuralı kafanda: birine söylenen, ötekinin telvesinde görünür.', '!fincan_defneye'],
@@ -300,11 +396,14 @@ export const bolum6 = {
       [N, 'Pencerenin dışında yokuş sessiz. Anneannenin penceresinde radyo kısık ve bu gece haber değil, şarkı çalıyor, nakarat. Yokuşun sonunda da aynı şarkı. İki radyo yine konuşuyor.']],
       ipucu: 'Telve sana bir sevinç getirdi. Cevap yazarsan Defne yalnız olmadığını bilir ama yazdığın gider. Yalnızca bakarsan bu sevinç onun kalır.',
       choices: [
-        { t: 'Parmağınla telveye yaz: “Gördüm.”', to: 'g7', set: 'telveye_yaz', guven: { defne: +1 }, toast: 'Telve bir an parladı.' },
-        { t: 'Yazma. Fincanı yuvasına koy, ışığı söndür.', to: 'g7', set: 'telveye_bak', guven: { anne: +1 } }] },
+        { t: 'Parmağınla telveye yaz: “Gördüm.”', to: 'g7', set: 'telveye_yaz', adim: 't6_sayfa.telve', guven: { defne: +1 }, toast: 'Telve bir an parladı.' },
+        { t: 'Yazma. Fincanı yuvasına koy, ışığı söndür.', to: 'g7', set: 'telveye_bak', adim: 't6_sayfa.telve', guven: { anne: +1 } }] },
 
     g7: { set: 'oda', mood: 'sihir', on: [], son: true, lines: [
       [N, 'Parmağınla yazıyorsun: Gördüm. Telve parmağının altında ıslak ve ılık. Harfler bir an parlayıp kayboluyor. Gitti. Yazılan gider ve şimdi Defne’nin fincanında görünüyor olmalı.', 'telveye_yaz'],
+      [N, 'Cumartesi pirinç cezveyi Arda taşıyacak. Elleri titrerse tutacaksın; söz verdin.', 'g6_arda_ben'],
+      [N, 'Cumartesi pirinç cezveyi sen taşıyacaksın. Bakır pirinci taşır. Kesenin ağırlığı şimdiden omzunda.', 'g6_arda_sen'],
+      [N, 'Cumartesi pirinç cezveyi Ece taşıyacak. Bir gece, bir dilek, bir cezve. Onun.', 'g6_arda_ece'],
       [N, 'Bir dakika sonra telefonun titriyor. Defne, tek kelime, noktasız: “gördüm.” Küçük harfle. Defne her şeyi büyük harfle başlatır, bu sefer başlatmamış.', 'telveye_yaz'],
       [N, 'Fincanı yuvasına koyuyorsun ve telvedeki yazı kendi kendine kuruyup siliniyor. Defne’nin sevinci Defne’ye kalıyor. Işığı söndürüyorsun ve karanlıkta telvenin hâlâ ılık olduğunu hissediyorsun.', 'telveye_bak'],
       [N, 'Uyumak üzereyken pencerenin camına bir şey vuruyor: tık, bir çakıl taşı. Biri, on altı yaşındaki biri gibi, cama taş atıyor.'],

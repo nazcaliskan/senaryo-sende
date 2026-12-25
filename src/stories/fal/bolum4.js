@@ -38,13 +38,61 @@ export const cast = {
   hoca: { ad: 'Nurhan Hoca', renk: 0x6b6f5a, sac: 0x4a3a2a, ek: ['ceket', 'topuz'] }
 };
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g4soguk (gazinoda raflar, cam şişeler); görev t4_ocak, yan t4_yan.
+//   d1 bölündü -> g4ara (ara, oda plakası): pazar sabahı odanda dünkü geceden kalanlar -> g4_iz_gumus / g4_iz_yok (d6’da Lâl’in rafları) -> d1m
+//   d2 süreli karar (8 sn, varsayılan ece_sarildin).
+//   d3b bölündü -> g4sira (sıra, kuraldan sıra): Arda’nın karışık anlattığı pirinç kuralı -> g4_kural_dogru / g4_kural_karisik (5. bölüm f5’te “yeter”) -> d3k
+//   d4b -> g4kaan (sohbet): akşam yediden önce Kaan yazıyor -> g4_kaan_yan / g4_kaan_cezve / g4_kaan_yalniz (5. bölüm f1’de) -> d5
 export const bolum4 = {
-  start: 'd1',
+  start: 'g4soguk',
+  onceki: [
+    ['Defne’nin dileğini çözmeye çalıştınız. Olmadı. İki fincan dün geceden beri buz gibi.'],
+    ['Anneanneni Nermin Hanım’ın kapısına götürdün. Elli yıl sonra.', 'anne_geliyor'],
+    ['Ece’ye her şeyi anlattın: fincanı, dilekleri, kaybettiğin kelimeleri.', 'ece_her_sey'],
+    ['Boncuğun bağcığını kendi bileğine bağladın, bir şey demeden.', 'boncuk'],
+    ['Fincana Ece için dilek tuttun: “Sesi gösteride hiç titremesin.”', 'dilek_titreme'],
+    ['Tabağın altından yaldızlı bir kart çıktı. Üstünde bir kadın adı.']],
+  gorevler: [
+    { id: 't4_ocak', ad: 'Raftaki şişeler', alt: 'Şehirde yedi cezve ailesi var ve bu gece toplanıyorlar. Kuralları öğren, kelimelerin nereye gittiğini bul.',
+      adimlar: [{ id: 'sabah', ad: 'Odanda dünkü geceyi oku' }, { id: 'kart', ad: 'Anneanneye kartı sor' }, { id: 'kural', ad: 'Pirinç kuralını sırala' },
+        { id: 'lal', ad: 'Lâl Hanım’a cevap ver' }, { id: 'ocak', ad: 'Ocak’ın önünde dur' }], gerek: 3,
+      odul: { set: 't4_ocak', guven: { anne: +1 }, not: 'Anneannen zeytin çekirdeklerini bu sabah dokuz değil, on dizdi. “Biri daha var artık” dedi.' } },
+    { id: 't4_yan', ad: 'Pazar', yan: true, alt: 'Gelmeyen bir kamyonet, bir kafe, bir kese. Kim kimin yanında oturacak?',
+      adimlar: [{ id: 'ece', ad: 'Ece’nin yanında dur' }, { id: 'kaan', ad: 'Kaan’ın sorusuna cevap ver' }, { id: 'defne', ad: 'Defne’nin fincanına karar ver' }], gerek: 2,
+      odul: { not: 'Köpük kafenin tahtasına biri yazmış: “Bugün orta kahve yok. Bugün herkes sade içiyor.” Altında küçük bir boncuk çizimi.' } }],
   nodes: {
+    g4soguk: { set: 'gazino', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece. Sahil yolunda bir gazino. Duvarlar baştan sona raf.'],
+      [N, 'Raflarda binlerce küçük cam şişe. Her birinin içinde bir parça telve. Her birinin üstünde bir kelime.'],
+      [N, 'Bir kadın şarkı söylüyor. Nakaratın yüksek yerinde susuyor; şişeler titriyor.'],
+      [N, 'Bundan önce bir pazar sabahı var. Dokuz zeytin çekirdeği ve buz gibi iki fincan.']],
+      next: 'd1' },
+
     d1: { set: 'oda', bolum: 'Bölüm 4 · Raftaki Şişeler', mood: 'safak', on: ['anne'], delil: 'kartvizit', lines: [
       [N, 'İki fincanın dibinde simsiyah, kupkuru telve. Dün gece Defne’nin dileğini çözmeye çalıştınız, olmadı. Kurumuş.'],
       [N, 'Pazar sabahı. Kese yastığının yanında. Cezve yuvasında, iki mineli fincan yan yana. Elli yıl sonra ilk kez aynı kadifede, ev arkadaşı gibi.'],
       [N, 'Fincanları dün gece eve kadar avucunda taşıdın, bir kere bile ısınmadılar. Şimdi de buz gibi.'],
+      [N, 'Kalkıp odana bakıyorsun. Dün gece bir şey bu odaya seninle girmiş olmalı.']],
+      next: 'g4ara' },
+
+    // Mini oyun (ara): pazar sabahı odada dünkü geceden kalanlar.
+    g4ara: { set: 'oda', mood: 'safak', on: [], lines: [
+      [N, 'Sabah ışığı mor perdeden süzülüyor. Her şey yerinde. Ama her şey biraz soğuk.']],
+      ipucu: 'Soğuk fincanlar bir yerde dinlendi, kurumuş telve bir şey çizdi. Bir de dün gece bir şey eline bulaştı.',
+      oyun: { tur: 'ara', soru: 'Odanda dünkü geceden kalanları bul.', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'cezve', ad: 'Bakır cezve', t: 'Cezvenin dibinde kurumuş telve. Bir harfe benziyor: O. Bir kelimenin başı gibi.' },
+          { yer: 'pervaz', ad: 'Pencere pervazı', t: 'Pervazda iki küçük buğu halkası. Fincanları gece buraya koymuşsun. Cam buğulanmış ama dışarıdan, içeriden değil.' },
+          { yer: 'perde', ad: 'Mor perde', t: 'Perdenin kıvrımında ince bir gümüş toz. Parmağına bulaşıyor. Silmeye çalışıyorsun, silinmiyor.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Yokuş sessiz. Fırının bacası tütüyor. Pazar, herkesten önce uyanmış.' },
+          { yer: 'sehpa', ad: 'Sehpanın ayağı', bos: true, t: 'Sehpanın ayağında dokuz küçük çentik. Anneannen burada da saymış.' },
+          { yer: 'hali', ad: 'Yuvarlak halı', bos: true, t: 'Halının ortasında dünkü çamur. Yokuşun çamuru eve kadar gelmiş, ayakkabını çıkarmamışsın.' }],
+        sonucMetni: { tamam: 'Gümüş toz parmağında, O harfi aklında. Mutfaktan anneannenin sesi geliyor: “İn kuzum.”', eksik: 'Odada bir şey var ama yakalayamıyorsun. Mutfaktan anneannenin sesi geliyor: “İn kuzum.”' } },
+      choices: [
+        { t: 'Dünkü gecenin izlerini buldun.', to: 'd1m', sonuc: 'tamam', set: 'g4_iz_gumus', adim: 't4_ocak.sabah' },
+        { t: 'Oda sana bir şey söylemedi.', to: 'd1m', set: 'g4_iz_yok' }] },
+
+    d1m: { set: 'oda', mood: 'safak', on: ['anne'], lines: [
       [N, 'Dün gece anneannen yokuşu senin kolunda, her adımda bir kez durarak çıktı. Kapıya gelince dönüp yokuşun sonuna, yeşil kapıya baktı, sonra tek kelime etmeden yattı.', 'anne_geliyor'],
       [N, 'Dün gece eve döndüğünde anneannenin penceresi hâlâ aydınlıktı ve kapısını çalmadın. Sabaha karşı radyonun sesi kesildi ve ancak o zaman uyuyabildin.', 'tek_basina'],
       [N, 'Defne dün gece yokuşun başında senden ayrılırken kesenin ipine, kendi fincanının durduğu yere bir kez dokundu. Sonra kurdelesini düzeltip karanlığa yürüdü.', 'defne_ortak'],
@@ -59,9 +107,9 @@ export const bolum4 = {
       [N, 'Kartın cebinde durduğunu biliyorsun, anneannen de biliyor. Gözü bir an cebine kayıyor, sonra dokuz çekirdeğe dönüyor.']],
       ipucu: 'Anneannen bildiklerini sıraya koyuyor. Kartı gösterirsen sıra değişir. Saklarsan o sırayı o seçer. Doğrudan sorarsan cevabın en büyüğünü alırsın.',
       choices: [
-        { t: 'Kartı masaya, dokuz çekirdeğin yanına koy', to: 'd1b', set: 'anneye_kart', guven: { anne: +1 }, toast: 'Anneannen kartın arkasını çevirdi.' },
-        { t: 'Kartı cebinde tut: “Kim o kadın anneanne?”', to: 'd1b', set: 'karti_sakla', guven: { anne: -1 } },
-        { t: 'Kadını bırak, asıl kelimeyi sor: “Ocak ne demek?”', to: 'd1b', set: 'ocak_soru', guven: { anne: +1 } }] },
+        { t: 'Kartı masaya, dokuz çekirdeğin yanına koy', to: 'd1b', set: 'anneye_kart', adim: 't4_ocak.kart', guven: { anne: +1 }, toast: 'Anneannen kartın arkasını çevirdi.' },
+        { t: 'Kartı cebinde tut: “Kim o kadın anneanne?”', to: 'd1b', set: 'karti_sakla', adim: 't4_ocak.kart', guven: { anne: -1 } },
+        { t: 'Kadını bırak, asıl kelimeyi sor: “Ocak ne demek?”', to: 'd1b', set: 'ocak_soru', adim: 't4_ocak.kart', guven: { anne: +1 } }] },
 
     d1b: { set: 'oda', mood: 'safak', on: ['anne'], lines: [
       [N, 'Anneannen kartı parmağının ucuyla çevirip arkasındaki çizik kalbe bakıyor. Elleri durmuyor ama yüzü bir fotoğraf gibi donup kalıyor.', 'anneye_kart'],
@@ -86,7 +134,7 @@ export const bolum4 = {
       [N, 'Telefonun titriyor: bu sabah üçüncü kez Ece. Dün geceki cümlesi hâlâ kulağında çınlıyor. Kamyonet gelmeyecek, ben bir şey yaptım.']],
       next: 'd2' },
 
-    d2: { set: 'apartman', bolum: 'Pazar sabahı · Ece’nin apartmanı', on: ['ece'], lines: [
+    d2: { set: 'apartman', bolum: 'Pazar sabahı · Ece’nin apartmanı', on: ['ece'], sure: 8, lines: [
       [N, 'Ece’nin apartmanının önü bir pazar yeri gibi. Kaldırımda üstlerine keçeli kalemle yazı yazılmış koliler dizili: Mutfak, Kitap, Ece kırılır.'],
       [N, 'Son koliye bakıp bir an duruyorsun: Ece kırılır. Annesi mutfak eşyaları için yazmış olmalı, ama yazı Ece’nin. Kimseye söylemeden bir koliye kendini yazmış.'],
       [N, 'Kamyonet yok, yerinde Ece’nin babasının kaputu açık eski arabası var. Babası kolları dirseğine kadar sıvalı, motorun içine eğilmiş. Bir şeyleri sökmüş ve yerine takamıyor.'],
@@ -108,9 +156,9 @@ export const bolum4 = {
       ['ece', 'Bir şey söyle. Kız, sarıl, ne yaparsan yap. Ama bir şey yap. Bu sessizlik kolilerden ağır.']],
       ipucu: 'Ece’nin dileği senin dileklerine benziyor. Ona nasıl bakarsan, o da kendine öyle bakacak.',
       choices: [
-        { t: 'Kız: “Ne yaptığını biliyor musun? Yokuşun sonunda elli yıllık bir hiç var!”', to: 'd2b', set: 'ece_kizdin', guven: { ece: -1 }, toast: 'Ece simidi yere bıraktı.' },
-        { t: 'Hiçbir şey söyleme, kolunu omzuna at', to: 'd2b', set: 'ece_sarildin', guven: { ece: +1 } },
-        { t: 'Elini tut: “Ben de yaptım. Sen de yaptın. Bunu ikimiz çözeceğiz.”', to: 'd2b', set: 'ece_ortak', guven: { ece: +1, anne: +1 }, toast: 'Ece serçe parmağını serçe parmağına doladı.' }] },
+        { t: 'Kız: “Ne yaptığını biliyor musun? Yokuşun sonunda elli yıllık bir hiç var!”', to: 'd2b', set: 'ece_kizdin', adim: 't4_yan.ece', guven: { ece: -1 }, toast: 'Ece simidi yere bıraktı.' },
+        { t: 'Hiçbir şey söyleme, kolunu omzuna at', to: 'd2b', set: 'ece_sarildin', adim: 't4_yan.ece', varsayilan: true, guven: { ece: +1 } },
+        { t: 'Elini tut: “Ben de yaptım. Sen de yaptın. Bunu ikimiz çözeceğiz.”', to: 'd2b', set: 'ece_ortak', adim: 't4_yan.ece', guven: { ece: +1, anne: +1 }, toast: 'Ece serçe parmağını serçe parmağına doladı.' }] },
 
     d2b: { set: 'apartman', on: ['ece'], lines: [
       [N, 'Sesin merdiven boşluğunda yankılanıyor. Ece’nin babası kaputun altından başını kaldırıp ikinize bakıyor, sonra yine motora dönüyor. Ece yanakları al al, simidi basamağa bırakıyor.', 'ece_kizdin'],
@@ -166,7 +214,24 @@ export const bolum4 = {
       ['arda', 'Dilek de dileyen yeter deyince biter. Kendi ağzıyla. Kimse onun yerine diyemez. Ben diyemem, sen diyemezsin, annesi diyemez. Ece yeter der, kamyonet gelir. Ve bedel gelir.'],
       ['arda', 'Demezse? Babaannem bir adam bilirdi. Düğününü ertelemek için içmiş. Kırk yıl sonra hâlâ nişanlıydı. Nişanlısı da kırk yıl bekledi. Sonra bekleme işini bıraktı, ölüm geldi.'],
       [N, 'Arda bunu söylerken eli tezgâhın üstündeki bezde, lekesiz bir yeri durmadan siliyor.'],
-      ['arda', 'Ece’ye bir söz verdim. Dün. Ağlarken. Ona dedim ki: bir şey olursa senin arkadaşını bulurum. Bakırlı olanı. O sana yardım eder.'],
+      ['arda', 'Ece’ye bir söz verdim. Dün. Ağlarken. Ona dedim ki: bir şey olursa senin arkadaşını bulurum. Bakırlı olanı. O sana yardım eder.']],
+      next: 'g4sira' },
+
+    // Mini oyun (sıra, kuraldan sıra): Arda pirinç kuralını karışık anlatır.
+    g4sira: { set: 'kafe', on: ['arda'], lines: [
+      ['arda', 'Pirinç kuralı basit ama herkes sırasını karıştırır. Ben de karıştırırım, dinle.'],
+      ['arda', 'Kelimeyi en son alır. Dilek bitmeden almaz. Dilek de dileyen “yeter” demeden bitmez.'],
+      ['arda', 'Yeter demek için önce bir şeyin ertelenmiş olması lazım. Erteleyen de dilektir, pirinçte tutulmuş dilek.'],
+      [N, 'Arda fincanı tabağına kapatıyor. “Ece’nin kamyoneti gelmedi” diyor. “Erteleme bu.”']],
+      ipucu: 'Arda kuralı sondan anlattı. Kelime en son, ondan önce bitiş, ondan önce “yeter”, ondan önce erteleme, en başta dilek.',
+      oyun: { tur: 'sira', soru: 'Pirinç kuralını baştan sona sırala.', hata: 3,
+        kartlar: ['Dilek pirinç cezvede tutulur', 'Bir şey ertelenir', 'Dileyen kendi ağzıyla “yeter” der', 'Dilek biter', 'Pirinç, söylenmemiş en önemli kelimeyi alır'],
+        sonucMetni: { dogru: 'Arda fincanı açmadan sana bakıyor. “Bunu bilen biri pirinçten korkar” diyor. “İyi.”', yanlis: 'Arda gülüyor. “Ben de ilk duyduğumda kelimeyi başa koymuştum” diyor. “Kelime hep sona kalır.”' } },
+      choices: [
+        { t: 'Pirinç kuralını doğru sıraladın.', to: 'd3k', sonuc: 'dogru', set: 'g4_kural_dogru', adim: 't4_ocak.kural' },
+        { t: 'Kuralın sırası karıştı.', to: 'd3k', set: 'g4_kural_karisik' }] },
+
+    d3k: { set: 'kafe', on: ['arda'], lines: [
       ['arda', 'Bir de sana söylenmesi gereken bir şey var. Bu gece Ocak toplanıyor. Kartı aldın, biliyorum. Bütün Ocak biliyor. Dün gece dört yüz kişinin önünde bir dilek tutuldu.'],
       [N, 'Kafenin kapısının zili çınlıyor. İçeri soğuk bir hava giriyor, arkasından da tanıdık bir nane kokusu.']],
       next: 'd3c' },
@@ -225,7 +290,29 @@ export const bolum4 = {
       [N, 'Köpük’ten çıkarken Arda kapıda sana yetişip kâğıda sarılmış bir kurabiye ve küçük bir fiş uzatıyor. Fişin arkasında bir telefon numarası ve iki kelime var: “Bu gece. Dikkat.”'],
       [N, 'Kaan yokuşta yarım metre yanında yürüyor. Vitrinlerde senin yansımana değil, arkanıza bakıyor. Biri geliyor mu diye. Bugün ilk kez neden diye merak ediyorsun.'],
       [N, 'Yokuşun ortasında Kaan duruyor. “Akşam yedide seni alırım” deyip yeşil kapıya doğru yürüyor. Arkasından bakıyorsun ve bir kez bile dönmüyor. Yalan söyleyemeyen biri dönmez.']],
-      next: 'd5' },
+      next: 'g4kaan' },
+
+    // Mini oyun (sohbet): akşam yediden önce Kaan yazıyor.
+    g4kaan: { set: 'oda', on: [], lines: [
+      [N, 'Akşam altı. Telefonun titriyor. Kaan. Mesajın başında yine o soru: kelimesi kelimesine.']],
+      ipucu: 'Kaan bir yer soruyor ama asıl sorduğu bir yan. Ona verdiğin cevap, bu gece ve yarın gece nerede duracağını belirler.',
+      oyun: { tur: 'sohbet', kim: 'kaan', soru: 'Kaan yazıyor.', akis: [
+        ['kaan', 'yedide kapındayım. ceket al. sahil yolu üşütür'],
+        ['kaan', 'bir şey soracağım. kelimesi kelimesine cevap ver'],
+        { secenek: [
+          { t: 'Sor. Kelimesi kelimesine.', y: 1, cevap: [['kaan', 'tamam. defterime yazıyorum']] },
+          { t: 'Yine mi defter?', y: 0, cevap: [['kaan', 'defter benim hafızam. kahve lekeli ama']] },
+          { t: 'Soru sorma Kaan, gel.', y: -1, cevap: [['kaan', 'gelirim. soruyu da getiririm']] }] },
+        ['kaan', 'bu gece ocak’ta ne olursa olsun. benim yanımda mı oturursun, anneannenin cezvesinin yanında mı'],
+        { secenek: [
+          { t: 'Senin yanında.', y: 1, sonuc: 'yan', cevap: [['kaan', 'not ettim. kelimesi kelimesine']] },
+          { t: 'Cezvenin yanında. Ama sen de orada ol.', y: 0, sonuc: 'cezve', cevap: [['kaan', 'cezveyle yarışamam. yanında dururum']] },
+          { t: 'Bu gece kimsenin yanında oturmam.', y: -1, sonuc: 'yalniz', cevap: [['kaan', 'anladım. boncuğum olsa çevirirdim']] }] }],
+        sonucMetni: { yan: 'Kaan bir nane şekeri emojisi arıyor, bulamıyor. “nane şekeri emojisi yok” yazıyor.', cezve: 'Kaan bir fincan emojisi atıyor. Sade olduğunu yazıyor.', yalniz: 'Kaan “tamam” yazıyor. Kelimesi kelimesine.' } },
+      choices: [
+        { t: 'Kaan’ın yanında oturacaksın.', to: 'd5', sonuc: 'yan', set: 'g4_kaan_yan', guven: { kaan: +1 }, adim: 't4_yan.kaan' },
+        { t: 'Cezvenin yanında oturacaksın, Kaan da orada olacak.', to: 'd5', sonuc: 'cezve', set: 'g4_kaan_cezve', adim: 't4_yan.kaan' },
+        { t: 'Kimsenin yanında oturmayacaksın.', to: 'd5', set: 'g4_kaan_yalniz' }] },
 
     d5: { set: 'oda', bolum: 'Akşamüstü · Kapı', on: ['defne'], lines: [
       [N, 'Akşamüstü odanda keseyi açıp fincanlara bakıyorsun. Telve hâlâ kupkuru. Parmağını dibine değdirince toz gibi kalkıyor, sonra yeniden yerine çöküyor.'],
@@ -242,11 +329,11 @@ export const bolum4 = {
       ['defne', 'Babaannem bütün gün pencerede oturdu. Bu kişiye bir şey söylemedi. Ama bir kere, yalnızca bir kere, dönüp baktı. Bu kişiye. Sonra yine pencereye döndü.']],
       ipucu: 'Fincan Defne’nin, ama çift senin elinde. Verirsen bir güven kazanırsın ama çifti bölersin. Tutarsan Defne’yi kapıda bırakırsın. Üçüncü yol ikisinin arasında.',
       choices: [
-        { t: 'Fincanını keseden çıkar, avucuna koy', to: 'd5b', set: 'fincan_defneye', guven: { defne: +1 }, toast: 'Defne fincanı iki eliyle tuttu.' },
-        { t: 'Keseyi kapat: “Bu gece bitene kadar ikisi bende kalacak.”', to: 'd5b', set: 'fincan_bende', guven: { defne: -1, anne: +1 } },
-        { t: 'Kapıyı ardına kadar aç: “Bu gece benimle gel. Fincanını orada kendi elinle tutarsın.”', to: 'd5b', set: 'defne_davet', guven: { defne: +1 } }] },
+        { t: 'Fincanını keseden çıkar, avucuna koy', to: 'd5b', set: 'fincan_defneye', adim: 't4_yan.defne', guven: { defne: +1 }, toast: 'Defne fincanı iki eliyle tuttu.' },
+        { t: 'Keseyi kapat: “Bu gece bitene kadar ikisi bende kalacak.”', to: 'd5b', set: 'fincan_bende', adim: 't4_yan.defne', guven: { defne: -1, anne: +1 } },
+        { t: 'Kapıyı ardına kadar aç: “Bu gece benimle gel. Fincanını orada kendi elinle tutarsın.”', to: 'd5b', set: 'defne_davet', adim: 't4_yan.defne', guven: { defne: +1 } }] },
 
-    d5b: { set: 'oda', on: ['defne'], lines: [
+    d5b: { set: 'oda', on: ['defne', 'anne'], lines: [
       [N, 'Fincanı Defne’nin avucuna koyuyorsun, soğuk. Defne onu iki eliyle, bir kuş tutar gibi tutuyor ve kurumuş telveye, kendi dileğinin izine bakıyor.', 'fincan_defneye'],
       ['defne', 'Teşekkür ederim. Bu kişi… ben… teşekkür ederim. Gördün mü, kayıyor. İyi bir şey olunca kayıyor.', 'fincan_defneye'],
       [N, 'Kesende artık bir fincan ve bir boş yuva var, elli yıl önce anneannenin kesesi nasılsa öyle. Kadifenin çukuruna bakıyorsun. Bu boşluğu sen yaptın.', 'fincan_defneye'],
@@ -265,6 +352,8 @@ export const bolum4 = {
 
     d6: { set: 'gazino', bolum: 'Gece · Gümüş Fincan Gazinosu', mood: 'gece', on: ['lal'], lines: [
       [N, 'Sahil yolu kapkara. Yolun sonunda iki palmiye arasında yarı yanık bir neon: GÜMÜŞ FİNCAN. Son harf yanıp sönüyor, o da emin değil.'],
+      [N, 'Parmağındaki gümüş toz hâlâ silinmedi. Lâl Hanım’ın raflarındaki şişelerin kapaklarında aynı parıltı var.', 'g4_iz_gumus'],
+      [N, 'Rafların parıltısı gözünü alıyor. Bu parıltıyı bir yerde gördün mü? Hatırlamıyorsun.', 'g4_iz_yok'],
       [N, 'Kaan yanında, ceketinin önü ilikli. Arabadan beri tek kelime etmedi. Kapının önünde durup tabelaya bir şeyi hatırlar gibi bakıyor.', 'kaanla_otur'],
       [N, 'Kaan yanında. Dakikası dakikasına gelip kapıda bekledi ve “Gidelim” dedi. Kafede masasına oturmadığını hiç anmadı ve anmamasının ağırlığı ceketinde.', 'arda_kalsin'],
       [N, 'Defne arkanda, kronometresi bileğinde. Gazinonun kapısını görünce saatini durduruyor: “Bu kişi buraya hiç gelmedi. Ama yolu biliyordu.”', 'defne_davet'],
@@ -285,9 +374,9 @@ export const bolum4 = {
       [N, 'Masanın üstündeki mum titriyor. Yeleğinin altında, çantanda, kesenin içinde cezve elinin altında duruyor. Hayır diyemezsin. Lâl Hanım da bunu biliyor, gülümsemesinden belli.']],
       ipucu: 'Hayır diyemezsin. Ama reddetmenin başka yolları var. Zaman istersen kapıyı açık tutarsın. Bir şişeyi görmek istersen bir delil kazanırsın.',
       choices: [
-        { t: 'Gülümse: “Olmaz.” Hayır yok ama olmaz var.', to: 'd6b', set: 'lal_olmaz', guven: { anne: +1 }, toast: 'Lâl Hanım bir an gözlerini kırptı.' },
-        { t: 'Zaman iste: “Düşüneceğim.”', to: 'd6b', set: 'lal_sure', guven: { kaan: -1 } },
-        { t: 'Önce görmek iste: “Anneannemin şişesini göster.”', to: 'd6b', set: 'sise_gordu', delil: 'sise_ozur', guven: { anne: +1 } }] },
+        { t: 'Gülümse: “Olmaz.” Hayır yok ama olmaz var.', to: 'd6b', set: 'lal_olmaz', adim: 't4_ocak.lal', guven: { anne: +1 }, toast: 'Lâl Hanım bir an gözlerini kırptı.' },
+        { t: 'Zaman iste: “Düşüneceğim.”', to: 'd6b', set: 'lal_sure', adim: 't4_ocak.lal', guven: { kaan: -1 } },
+        { t: 'Önce görmek iste: “Anneannemin şişesini göster.”', to: 'd6b', set: 'sise_gordu', adim: 't4_ocak.lal', delil: 'sise_ozur', guven: { anne: +1 } }] },
 
     d6b: { set: 'gazino', mood: 'gece', on: ['lal'], lines: [
       [N, 'Olmaz kelimesi masanın üstünde bir fincan gibi duruyor. Lâl Hanım bir an gözlerini kırpıyor, sonra bir kahkaha atıyor ve salondaki otuz fincan aynı anda tabaklarında titriyor.', 'lal_olmaz'],
@@ -327,9 +416,9 @@ export const bolum4 = {
       ['lal', 'Sorumu yineliyorum. Bakır ne der? Suç kimin?']],
       ipucu: 'Ocak bir suçlu arıyor. Suçu üstlenirsen cezveyi riske atarsın. Defne’yi korursan bir düşman kazanırsın. Defne’yi gösterirsen kendini kurtarırsın, belki.',
       choices: [
-        { t: 'Ayağa kalk: “Cezve benim. Suç da benim. Ben koruyamadım.”', to: 'd7b', set: 'suc_bende', guven: { defne: +1, anne: +1 }, toast: 'Yarım daire bir an sustu.' },
-        { t: 'Defne’nin önüne geç: “Kimse onu yargılayamaz. Siz elli yıldır neredeydiniz?”', to: 'd7b', set: 'defneyi_korudu', guven: { defne: +1, kaan: +1 } },
-        { t: 'Doğruyu söyle: “Cezveyi benden Defne aldı. Dileği o tuttu.”', to: 'd7b', set: 'defneyi_gosterdi', guven: { defne: -2 } }] },
+        { t: 'Ayağa kalk: “Cezve benim. Suç da benim. Ben koruyamadım.”', to: 'd7b', set: 'suc_bende', adim: 't4_ocak.ocak', guven: { defne: +1, anne: +1 }, toast: 'Yarım daire bir an sustu.' },
+        { t: 'Defne’nin önüne geç: “Kimse onu yargılayamaz. Siz elli yıldır neredeydiniz?”', to: 'd7b', set: 'defneyi_korudu', adim: 't4_ocak.ocak', guven: { defne: +1, kaan: +1 } },
+        { t: 'Doğruyu söyle: “Cezveyi benden Defne aldı. Dileği o tuttu.”', to: 'd7b', set: 'defneyi_gosterdi', adim: 't4_ocak.ocak', guven: { defne: -2 } }] },
 
     d7b: { set: 'gazino', mood: 'gergin', on: ['lal', 'arda', 'hoca'], lines: [
       [N, 'Ayağa kalkıyorsun ve yeleğin omzundan kayıyor ama düzeltmiyorsun. Yarım daire bir an susuyor. Hiçbir fincan tabağına dokunmuyor.', 'suc_bende'],
