@@ -17,16 +17,20 @@ diye kışkırtır.
 ## Karakterler (cast anahtarı)
 - nebahat: Babaannen Nebahat, 79, emekli terzi. Hazırcevap, inatçı, lila hırka, inci küpe, kocaman siyah el çantası.
 - husnu: Hüsnü Kaptan, 81, emekli Ayvalık-Midilli vapuru kaptanı. Beyaz bıyık, lacivert ceket, kasket. Yavaş konuşur, hep fıkra.
-- baba: Baban Necati, 58, emekli gümrük memuru. Kuralcı, navigasyona küs, "bu yolu kırk yıldır bilirim". Ehliyeti askıda.
+- baba: Baban Necati, 56 (1968 doğumlu), emekli gümrük memuru. Kuralcı, navigasyona küs, "bu yolu kırk yıldır bilirim". Ehliyeti askıda.
 - anne: Annen Sevda, 55. Ordu doyuracak kadar yemek, kardeşi Saniye Teyze'yle sürekli telefonda, panik ama pratik.
 - gonul: Gönül Hala, 52, babanın kız kardeşi, boşanmış. Komplo teorileri, yüksek ses, kızıl boya saç.
 - efe: Efe, 17, Gönül'ün oğlu. Her şeyi canlı yayınlar. "#BabaanneFirarda" etiketini o bulur.
 - baris: Barış, 31, Hüsnü'nün torunu, kabin memuru (izinde). Kuru espri, düzenli, arabası çalındı (dedesi aldı). Kalp ölçeri.
 - nehir: Nehir Muhtar, 29, Kozluca'nın genç muhtarı, traktör kullanır, ziraat mühendisi. Babaanneyle gizli anlaşmalı. Kalp ölçeri.
-- turan: Turan Amca, 61, babanın abisi, köyde kalmış, zeytinyağcı. Güler yüzlü, sırtını sıvazlar, borç batağında.
+- turan: Turan Amca, 58 (1966 doğumlu), babanın abisi, köyde kalmış, zeytinyağcı. Güler yüzlü, sırtını sıvazlar, borç batağında.
 - haluk: Haluk Bey, 57, Barış'ın babası, Hüsnü'nün oğlu. Cunda'daki ev yüzünden evliliğe karşı.
 - doktor: Dr. Sinan, köy sağlık ocağı, Turan'ın arkadaşı. (8. bölüm)
 - memur: Nikâh Memuru Fikret Bey, Edremit evlendirme. (9-10. bölüm)
+
+Kronoloji: hikâye 2024'te geçer. Nebahat 1945 doğumlu; 14 Mart 1965'te Ayvalık iskelesinde 19 yaşında, aynı yıl
+20 yaşında evlenir (Hüsnü'nün mektubundan sonra). Turan 1966, Necati 1968, Gönül 1972 doğumlu. Dede 1985'te ölür:
+Nebahat 40, Necati 17 yaşında.
 
 ## Ölçerler
 nebahat (güven, "Babaannen"), baba (güven, "Baban"), efe (güven), baris (kalp), nehir (kalp).

@@ -23,13 +23,13 @@ babaanne (Nebahat) gülüyor; önde kaptan kasketli Hüsnü direksiyonda. Işık
 |---|---|---|---|---|---|---|
 | nebahat | Babaannen (Nebahat) | 79 · kadın | beyaz saç topuz, ince gözlük, inci küpe | lila hırka / lila elbise; nikâhta krem, papatyalı yakalı gelinlik | emekli terzi, hazırcevap, inatçı, naftalin çeker | k22 |
 | husnu | Hüsnü Kaptan | 81 · erkek | beyaz saç, beyaz pala bıyık, güneş yanığı | lacivert kaptan ceketi, kaptan kasketi | emekli vapur kaptanı, yavaş konuşur, fıkra anlatır | e32 |
-| baba | Baban (Necati) | 58 · erkek | kırlaşmış saç, bıyık, gözlük | düz gömlek, yelek; finalde kahverengi eski ceket | emekli gümrük memuru, kuralcı, navigasyona küs | e23 |
+| baba | Baban (Necati) | 56 · erkek | kırlaşmış saç, bıyık, gözlük | düz gömlek, yelek; finalde kahverengi eski ceket | emekli gümrük memuru, kuralcı, navigasyona küs | e23 |
 | anne | Annen (Sevda) | 55 · kadın | koyu saç topuz | balıkçı yaka kazak, önlük | ordu doyuracak kadar yemek yapar, sessiz ağlar | k02 |
 | gonul | Gönül Hala | 52 · kadın | kızıl boyalı uzun saç, koyu rimel | yeşil bluz | boşanmış, yüksek sesli, komplo teorisyeni, kalbi yumuşak | k05 |
 | efe | Efe | 17 · erkek | koyu saç, ince | siyah kapüşonlu | her şeyi canlı yayınlar | e07 |
 | baris | Barış | 31 · erkek | koyu saç, düzgün tıraş | ütülü beyaz gömlek, ceket | kabin memuru, kuru espri, titiz | e25 |
 | nehir | Nehir Muhtar | 29 · kadın | koyu kumral, topuz ya da açık saç, güneş yanığı | kot tulum, lastik çizme; kına gecesinde elbise | genç muhtar, ziraat mühendisi, traktör kullanır | k17 |
-| turan | Turan Amca | 61 · erkek | gri saç, kalın bıyık, göbekli | takım elbise | zeytinyağcı, güleç, borç batağında | e03 |
+| turan | Turan Amca | 58 · erkek | gri saç, kalın bıyık, göbekli | takım elbise | zeytinyağcı, güleç, borç batağında | e03 |
 | haluk | Haluk Bey | 57 · erkek | jöleli koyu-gri saç | takım elbise, kravat | sigorta bölge müdürü, sert ama kırılgan | e24 |
 | doktor | Dr. Sinan | 40 · erkek | koyu saç, gözlük | beyaz önlük | köy sağlık ocağı doktoru, vicdanıyla Turan arasında | e30 |
 | memur | Nikâh Memuru Fikret Bey | 60 · erkek | gri saç, gözlük | gri takım elbise | resmî ama gülümser | e27 |

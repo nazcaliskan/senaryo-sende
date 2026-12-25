@@ -85,7 +85,7 @@ export const bolum5 = {
       ['baba', 'Bu kaptan nasıl biri? Sen gördün. Ben bir kere, karanlıkta gördüm.', 'gece_baba'],
       ['baba', 'Bu kaptan nasıl biri? Sen gördün. Ben görmedim.', '!gece_baba'],
       [N, 'Baban sorarken camdan dışarı bakıyor. Cevabı yüzünde görmek istemiyor.'],
-      ['baba', 'Babam öldüğünde annem otuz yedi yaşındaydı. Ben on yedi. Annem dikiş makinesinin başına oturdu, bir daha kalkmadı.'],
+      ['baba', 'Babam öldüğünde annem kırk yaşındaydı. Ben on yedi. Annem dikiş makinesinin başına oturdu, bir daha kalkmadı.'],
       ['baba', 'Kırk yıl. Kimseye bakmadı. Ben de bakmasın istedim galiba. Bencilce.'],
       [N, 'Bunu söyledikten sonra torpidoya dokunuyor; kapağın kapalı olduğundan emin olmak ister gibi.']],
       ipucu: 'Baban Hüsnü’yü senin gözünle görecek. Ona nasıl anlattığın, yarın kaptanın elini sıkıp sıkmayacağını belirler.',
