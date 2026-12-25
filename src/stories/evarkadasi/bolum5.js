@@ -65,22 +65,23 @@ export const bolum5 = {
       [N, 'Yerdeki halının kenarını ayağıyla düzeltiyor. Cevabı biliyor gibi; yine de senden duymak istiyor.']],
       ipucu: 'Kaan kendini bir yük gibi görüyor. Ne dersen onu bu evde ya tutar ya da kapıya doğru iter.',
       choices: [
-        { t: '“Senin yüzünden değil. O adam bu evi zaten otel yapacaktı.”', to: 'e2', set: 'kaan_rahat', guven: { kaan: +1 } },
-        { t: '“Evet, madde o. Ama çözeceğiz. Sen yalnızca iyileş.”', to: 'e2', set: 'kaan_dogru' }] },
+        { t: '“Senin yüzünden değil. O adam bu evi zaten otel yapacaktı.”', to: 'e2_r', set: 'kaan_rahat', guven: { kaan: +1 } },
+        { t: '“Evet, madde o. Ama çözeceğiz. Sen yalnızca iyileş.”', to: 'e2_r', set: 'kaan_dogru' }] },
 
-    e2: { set: 'avukat_burosu', mood: G, on: ['ece?avukat_ece', 'umut?avukat_umut'], lines: [
+    e2_r: { set: 'avukat_burosu', mood: G, on: ['ece?avukat_ece', 'umut?avukat_umut'], lines: [
       [N, 'Kaan başını sallıyor, battaniyeye biraz daha sarılıyor. “Tamam” diyor. Bu sefer inanmış gibi.', 'kaan_rahat'],
       [N, 'Kaan “Tamam” diyor ama gözü kapıda kalıyor. Arkandan kapıyı kendisi kilitliyor; bir kez.', 'kaan_dogru'],
       [N, 'Moda’da eski bir apartmanın birinci katında Av. Leyla Aksoy’un bürosu. Leyla kırkına yakın, kısa saçlı, hızlı konuşan bir kadın; masasının köşesinde turuncu bir kedi uyuyor.'],
       [N, 'Ece hiç uyumadan gelmiş. Leyla unlu tırnaklarına bakıp bir şey sormadan önüne su koyuyor.', 'avukat_ece'],
       [N, 'Umut kuzenine sarılıyor. Leyla onun kulaklığını çekip “Hâlâ mı?” diyor. Umut kızarıyor.', 'avukat_umut'],
-      [N, 'Tek başınasın. Leyla bir taburedeki dosyaları kaldırınca kedi homurdanıyor. “Otur” diyor. “Umut senden bahsetti. Duvar komşusu.”', 'avukat_tek'],
+      [N, 'Tek başınasın. Leyla bir taburedeki dosyaları kaldırınca kedi homurdanıyor. “Otur” diyor. “Umut senden bahsetti. Duvar komşusu.”', 'avukat_tek']],
+      next: 'e2' },
+
+    e2: { set: 'avukat_burosu', mood: G, on: ['ece?avukat_ece', 'umut?avukat_umut'], lines: [
       [N, 'Leyla ihtarı okurken kaşları yavaş yavaş kalkıyor. Sonra kâğıdı masaya bırakıp parmağıyla üç yere vuruyor.'],
-      [N, '“Bir: kira artışı yasal sınırı geçemez, o otuz sekiz bin hayal” diyor. “İki: ihtiyaç samimi olmalı. Bu adamın kendi evi nerede?”'],
-      [N, 'Telefonundan bakıyor: Fenerbahçe’de havuzlu bir site. “Üç: önce arabuluculuk. Dava şartı. Masaya oturmadan kimse kimseyi çıkaramaz.”'],
+      [N, '“Kira artışı yasal sınırı geçemez” diyor. “İhtiyaç da samimi olmalı; bu adamın evi Fenerbahçe’de havuzlu bir sitede. Bir de önce arabuluculuk var, masaya oturmadan kimse kimseyi çıkaramaz.”'],
       ['ece', 'Ya dördüncü madde? Üçüncü kişi?', 'avukat_ece'],
       ['umut', 'Leyla, dördüncü madde ne demek tam olarak?', 'avukat_umut']],
-      tepki: [{ satir: 6, secenekler: [{ t: 'Fenerbahçe mi?', y: 0, cevap: 'Havuzlu. İhtiyacı varmış, öyle mi?' }, { t: '(not al)', y: 1 }] }],
       next: 'e2b' },
 
     e2b: { set: 'avukat_burosu', mood: G, on: ['ece?avukat_ece', 'umut?avukat_umut'], soru: 'Leyla soruyor: “Evde başka biri kalıyor mu?”', lines: [
@@ -200,18 +201,21 @@ export const bolum5 = {
       [N, 'Saniye Teyze dosyayı dikiş makinesinin çekmecesine koyuyor, üstüne bir kumaş topu bırakıyor. “Kırk yıllık çekmece” diyor. “Benden başkası açamaz.”', 'dosya_saniye'],
       [N, 'Dosyayı çantana koyup çantayı omzuna asıyorsun. Ağır değil ama omzunda hissediyorsun.', 'dosya_sende'],
       [N, 'Akşam Fincan’a uğruyorsun. Kapanışa yarım saat var. Ege tezgâhta, önlüğünün cebinde katlanmış bir kâğıt.']],
-      next: 'e5' },
+      next: 'e5_r' },
 
-    e5: { set: 'kafe', mood: 'gece', on: ['ege'], soru: 'Ege’ye ne diyeceksin?', lines: [
+    e5_r: { set: 'kafe', mood: 'gece', on: ['ege'], lines: [
       [N, 'Bugün öğlen ön jüri vardı. Sen avukattaydın; Ege ikinizin paftasını tek başına sundu.', 'k1_ege_ortak'],
       [N, 'Bugün öğlen ön jüri vardı. Ege kendi projesini tek başına sundu. Sen de kendininkini, sabah, aceleyle.', 'k1_ege_ret'],
       ['ege', 'Nuran Hoca gözlüğünü taktı. Sonra çıkardı. Sonra yine taktı. Ne demek bu bilmiyorum. Geçtik galiba.', 'k1_ege_ortak'],
-      ['ege', 'Nuran Hoca bana “Ortağın nerede?” dedi. Ortağım yok dedim. Gözlüğünü taktı.', 'k1_ege_ret'],
+      ['ege', 'Nuran Hoca bana “Ortağın nerede?” dedi. Ortağım yok dedim. Gözlüğünü taktı.', 'k1_ege_ret']],
+      next: 'e5' },
+
+    e5: { set: 'kafe', mood: 'gece', on: ['ege'], soru: 'Ege’ye ne diyeceksin?', lines: [
       [N, 'Kâğıdı açıp tezgâha koyuyor. Babasından bir mesajın çıktısı: “Mezun olunca dükkâna dönüyorsun. Konuştuk.”'],
       ['ege', 'Konuşmadık. O konuştu. Ben dönmeyeceğim. Bunu bugün karar verdim. Jüriden çıkarken.'],
       [N, 'Ege kâğıdı buruşturup çöpe atıyor, ıskalıyor. Sonra eğilip yerden alıyor ve yine atıyor. Bu sefer giriyor.'],
       ['ege', 'Bu gece Arka Oda’da canlı müzik var. Gece Fırını’nın yanında. Ece söylüyormuş, Cemal Abi söyledi. Gelir misin?']],
-      tepki: [{ satir: 3, secenekler: [{ t: 'Aferin sana!', y: 1, cevap: 'Değil mi? Babama söylemedim daha ama.' }, { t: 'Emin misin?', y: -1, cevap: 'Değilim. Ama karar verdim.' }] }],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Aferin sana!', y: 1, cevap: 'Değil mi? Babama söylemedim daha ama.' }, { t: 'Emin misin?', y: -1, cevap: 'Değilim. Ama karar verdim.' }] }],
       ipucu: 'Ege bugün hayatıyla ilgili bir karar verdi. Bu gece kiminle nerede olacağın da bir karar.',
       choices: [
         { t: '“Gelirim. Birlikte gidelim.”', to: 'e6', set: 'ege_birlikte', guven: { ege: +1 } },

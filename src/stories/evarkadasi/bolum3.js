@@ -91,20 +91,23 @@ export const bolum3 = {
       [N, 'Masada bir kâğıt ve bir kalem duruyor. Altın renkli, ağır bir kalem.']],
       ipucu: 'İmza bugünü kurtarır, yarını bağlar. Ret bugünü zorlaştırır. Nevzat Bey ikisini de görüyor.',
       choices: [
-        { t: 'İmzala: “Otuz iki. Ama bir daha zam yok, yazın oraya.”', to: 'c2r', set: 'k3_kira_imza', guven: { nevzat: +1 },
+        { t: 'İmzala: “Otuz iki. Ama bir daha zam yok, yazın oraya.”', to: 'c2r_r', set: 'k3_kira_imza', guven: { nevzat: +1 },
           buyuk: 'Tolga’nın ek protokolünü imzaladın. Kira otuz ikide sabit, ama imzan onda.' },
-        { t: '“Kira artışı yasal sınırı geçemez. Bunu imzalamam.”', to: 'c2r', set: 'k3_kira_ret', guven: { nevzat: -1 },
+        { t: '“Kira artışı yasal sınırı geçemez. Bunu imzalamam.”', to: 'c2r_r', set: 'k3_kira_ret', guven: { nevzat: -1 },
           buyuk: 'Tolga’nın kâğıdını imzalamadın. Artık onunla açıkça karşı karşıyasın.' }] },
 
-    c2r: { set: 'ev', mood: G, on: ['tolga', 'nevzat'], lines: [
+    c2r_r: { set: 'ev', mood: G, on: ['tolga', 'nevzat'], lines: [
       [N, 'İmzanı atıyorsun. Tolga kâğıdı hemen alıp katlıyor. “Ece Hanım da imzalar” diyor. “Doktor hanım nöbetten gelince.”', 'k3_kira_imza'],
       [N, 'Nevzat Bey derin bir nefes veriyor. “İyi” diyor. “İyi oldu, evladım. Kavga etmeyelim.”', 'k3_kira_imza'],
       [N, 'Tolga’nın sakızı bir an duruyor. Sonra yine çiğnemeye başlıyor. “Yasal sınır” diyor, gülerek. “Bakın, bir de ihtiyaç var. Ev sahibinin ihtiyacı olursa tahliye olur.”', 'k3_kira_ret'],
-      [N, 'Nevzat Bey bastonuna dayanıp kalkıyor. “Tolga” diyor yalnızca. Sesi yorgun.', 'k3_kira_ret'],
+      [N, 'Nevzat Bey bastonuna dayanıp kalkıyor. “Tolga” diyor yalnızca. Sesi yorgun.', 'k3_kira_ret']],
+      next: 'c2r' },
+
+    c2r: { set: 'ev', mood: G, on: ['tolga', 'nevzat'], lines: [
       [N, 'Tolga zarfı sana uzatıyor. Zarfın arkasında kurşun kalemle, aceleyle yazılmış bir not var. Galiba yanlış zarfı vermiş.'],
       [N, '“6 numara fotolar tamam. 5 numara? Duvar sorunu.”'],
       ['tolga', 'Doktor hanım hep gece mi çalışıyor? Kefil annesi öyle yazmış. “Kızım tıp altıncı sınıf, intern.” Maşallah. Bizim ailede doktor yok.']],
-      tepki: [{ satir: 6, secenekler: [{ t: 'Doktor mu?', y: 0, cevap: 'Bilmiyor muydunuz? Bakın, ev arkadaşınızı da tanımıyorsunuz.' }, { t: '(sus)', y: 0 }, { t: 'Sizi ilgilendirmez.', y: -1, cevap: 'Kefil benim ilgimi her zaman ilgilendirir.' }] }],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Doktor mu?', y: 0, cevap: 'Bilmiyor muydunuz? Bakın, ev arkadaşınızı da tanımıyorsunuz.' }, { t: '(sus)', y: 0 }, { t: 'Sizi ilgilendirmez.', y: -1, cevap: 'Kefil benim ilgimi her zaman ilgilendirir.' }] }],
       next: 'c2b' },
 
     c2b: { set: 'ev', mood: G, on: ['ece', 'tolga', 'nevzat'], soru: 'Ece köşeye sıkıştı. Ne yapacaksın?', lines: [
@@ -180,20 +183,28 @@ export const bolum3 = {
           { t: 'Bu binada herkes zaten öyle yapıyor.', y: 0, cevap: [['anne', 'herkes yapıyorsa bir sebebi vardır']] }] }],
         sonucMetni: { iyi: 'Annen bir kalp atıyor. Sonra bir vişne fotoğrafı.', orta: 'Annen “tamam” yazıyor. Annenin “tamam”ı on dakika sürer.', kotu: 'Annen sesli mesaj atıyor. Dinlemiyorsun. Ne dediğini biliyorsun.' } },
       choices: [
-        { t: 'Annene içini döktün.', to: 'c3i', sonuc: 'iyi', set: 'g3_anne_iyi', adim: 'e3_kira.anne' },
-        { t: 'Annenle kısa yazıştın.', to: 'c3i', set: 'g3_anne_kisa', adim: 'e3_kira.anne' }] },
+        { t: 'Annene içini döktün.', to: 'c3i_r', sonuc: 'iyi', set: 'g3_anne_iyi', adim: 'e3_kira.anne' },
+        { t: 'Annenle kısa yazıştın.', to: 'c3i_r', set: 'g3_anne_kisa', adim: 'e3_kira.anne' }] },
 
-    c3i: { set: 'iskele', mood: G, on: ['ege?k1_ege_ortak', 'umut?k1_ege_ret'], lines: [
+    c3i_r: { set: 'iskele', mood: G, on: [], lines: [
       [N, 'Annene yazdıkların içini biraz rahatlatıyor. Mavi oda yine de aklından çıkmıyor.', 'g3_anne_iyi'],
-      [N, 'Telefonu cebine koyuyorsun. Mavi bir oda seni İzmir’de bekliyor.', 'g3_anne_kisa'],
-      [N, 'Ege iskelenin korkuluğuna oturmuş, kayıt cihazını bir martıya doğru tutuyor. Martı tam o anda bağırıyor; Ege zafer kazanmış gibi bakıyor.', 'k1_ege_ortak'],
-      ['ege', 'Bunu duydun mu? Bu martı la diyezde bağırıyor. Umut’a dinleteceğim, o anlar.', 'k1_ege_ortak'],
-      [N, 'Banklardan birinde Umut oturuyor, kulaklığı takılı, elinde bir mikrofon. Seni görünce kulaklığın bir tarafını sana uzatıyor.', 'k1_ege_ret'],
-      ['umut', 'Dinle. Vapur düdükleri re bemol. Hepsi. Otuz yıldır aynı nota. Bunu kimse bilmez.', 'k1_ege_ret'],
+      [N, 'Telefonu cebine koyuyorsun. Mavi bir oda seni İzmir’de bekliyor.', 'g3_anne_kisa']],
+      route: [['k1_ege_ortak', 'c3e'], ['', 'c3u']] },
+
+    c3e: { set: 'iskele', mood: G, on: ['ege'], lines: [
+      [N, 'Ege iskelenin korkuluğuna oturmuş, kayıt cihazını bir martıya doğru tutuyor. Martı tam o anda bağırıyor; Ege zafer kazanmış gibi bakıyor.'],
+      ['ege', 'Bunu duydun mu? Bu martı la diyezde bağırıyor. Umut’a dinleteceğim, o anlar.'],
       [N, 'Ona sabahki zarfı anlatıyorsun. Otuz sekiz bini, notu, banyodaki izi.'],
-      ['ege', 'Otuz sekiz mi? Benim babam Eskişehir’de bu paraya dükkân kiralıyor. Bu adam evinizi otel yapacak, bak gör.', 'k1_ege_ortak'],
-      ['umut', 'Beş numara, duvar sorunu, demek. Benim duvarım. Benim için de bir zarf hazırlıyordur.', 'k1_ege_ret']],
-      tepki: [{ satir: 2, secenekler: [{ t: 'Gerçekten mi?', y: 1, cevap: 'Gerçekten. Dinle bak.' }, { t: '(gülümse)', y: 1 }] }],
+      ['ege', 'Otuz sekiz mi? Benim babam Eskişehir’de bu paraya dükkân kiralıyor. Bu adam evinizi otel yapacak, bak gör.']],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Gerçekten mi?', y: 1, cevap: 'Gerçekten. Dinle bak.' }, { t: '(gülümse)', y: 1 }] }],
+      next: 'c4' },
+
+    c3u: { set: 'iskele', mood: G, on: ['umut'], lines: [
+      [N, 'Banklardan birinde Umut oturuyor, kulaklığı takılı, elinde bir mikrofon. Seni görünce kulaklığın bir tarafını sana uzatıyor.'],
+      ['umut', 'Dinle. Vapur düdükleri re bemol. Hepsi. Otuz yıldır aynı nota. Bunu kimse bilmez.'],
+      [N, 'Ona sabahki zarfı anlatıyorsun. Otuz sekiz bini, notu, banyodaki izi.'],
+      ['umut', 'Beş numara, duvar sorunu, demek. Benim duvarım. Benim için de bir zarf hazırlıyordur.']],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Gerçekten mi?', y: 1, cevap: 'Gerçekten. Dinle bak.' }, { t: '(gülümse)', y: 1 }] }],
       next: 'c4' },
 
     c4: { set: 'iskele', mood: G, on: [], soru: 'Kapüşonlu genç yürüyor. Ne yapacaksın?', delil: 'kapusonlu', lines: [
@@ -255,7 +266,7 @@ export const bolum3 = {
       [N, 'Apartmana girip merdiveni çıkıyorsun. Üçüncü katı geçince yukarıdan bir öksürük geliyor. Bu sefer uzun, boğuk, bitmeyen bir öksürük.']],
       next: 'c6' },
 
-    c6: { set: 'apartman', mood: 'gece', on: [], lines: [
+    c6: { set: 'apartman', mood: 'gece', on: ['ece', 'kaan'], lines: [
       [N, 'Son kolu çıkıyorsun. Çatı kapısının yeni asma kilidi açık, kapı bir parmak aralık. İçeride kamp lambasının sarı ışığında bir şilte, bir termos, bir gitar var.'],
       [N, 'Merdivenden hızlı adımlar geliyor. Ece, montu yarım giyilmiş, nefes nefese. Fırından koşarak gelmiş.'],
       [N, 'Seni fark etmeden kapıyı itip içeri giriyor. Şiltenin üstünde kıvrılmış biri var; senin gri kapüşonlunla.'],

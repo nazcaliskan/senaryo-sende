@@ -31,18 +31,21 @@ export const bolum2 = {
       [N, 'Salı sabahı, saat on biri on iki geçiyor. Duvarın öbür yanında bir mikrofonun kırmızı ışığı yanıyor.'],
       [N, 'Boş olması gereken bir evde ayak sesleri var. Bir erkek alçak sesle telefonda konuşuyor.'],
       [N, 'Sonra çok kısa, çok tanıdık bir ses geliyor: deklanşör. O boş ev senin evin.']],
-      next: 'b0' },
+      next: 'b0_r' },
 
-    b0: { set: 'ev', mood: 'safak', bolum: 'Bölüm 2 · Yabancı El Yazısı', on: [], lines: [
+    b0_r: { set: 'ev', mood: 'safak', bolum: 'Bölüm 2 · Yabancı El Yazısı', on: [], lines: [
       [N, 'Sabah altı. Buzdolabında sarı bir post-it var ve yazı Ece’nin yazısı değil.'],
       [N, 'Büyük, yuvarlak, eğri harflerle yazılmış: “Yoğurdu da ben yedim. Özür dilerim. Yenisini aldım.”'],
       [N, 'Alt rafta yeni bir yoğurt duruyor. Senin aldığın marka değil; bakkalın en ucuzu, fiyat etiketi hâlâ üstünde.'],
       [N, 'Dün gece mutfağa attığın üç adımı düşünüyorsun. Biri senden birkaç saniye önce çıkmıştı.', 'k1_gece_ac'],
       [N, 'Umut dün gece bir saat kapında oturdu. Giderken “Bir şey olursa üç tık” dedi.', 'k1_gece_umut'],
-      [N, 'Gece dördün kaydını beş kez dinledin. Bir kapı, hafif adımlar, bir fısıltı: “Şşş.” Sonra hiçbir şey.', 'k1_gece_kayit'],
+      [N, 'Gece dördün kaydını beş kez dinledin. Bir kapı, hafif adımlar, bir fısıltı: “Şşş.” Sonra hiçbir şey.', 'k1_gece_kayit']],
+      next: 'b0' },
+
+    b0: { set: 'ev', mood: 'safak', on: ['ece'], lines: [
       [N, 'Altıyı on geçe anahtar iki kez dönüyor. Ece. Alnında bone izi, yakasında beyaz bir toz var.'],
       ['ece', 'Günaydın. Erken kalktın. Ben... sana yoğurt aldım. Yani biri aldı. Gördün herhalde.']],
-      tepki: [{ satir: 5, secenekler: [{ t: 'Biri mi?', y: 0, cevap: 'Ben. Yani... ben de olabilir.' }, { t: '(post-it’e bak)', y: 0 }] }],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Biri mi?', y: 0, cevap: 'Ben. Yani... ben de olabilir.' }, { t: '(post-it’e bak)', y: 0 }] }],
       next: 'b0b' },
 
     b0b: { set: 'ev', mood: 'safak', on: ['ece'], soru: 'Ece’ye ne diyeceksin?', lines: [
@@ -53,20 +56,23 @@ export const bolum2 = {
       [N, 'Ne anlattığı belli değil. Ya yazanı biliyor ya da bilmemek için uğraşıyor.']],
       ipucu: 'Ece bir şeyi saklarken kibarlaşıyor. Onu köşeye sıkıştırmak da rahatlatmak da senin elinde.',
       choices: [
-        { t: 'Kavanozu göster: “Bunu da biri yıkadı. Kapağına teşekkür yazdı.”', to: 'b1', set: 'kavanoz_goster', adim: 'e2_iz.yazi' },
-        { t: '“Yazıyı tanıyor musun?”', to: 'b1', set: 'yazi_sor', adim: 'e2_iz.yazi' },
-        { t: 'Bir şey sorma. İki bardak çay demle.', to: 'b1', set: 'cay_demle', guven: { ece: +1 } }] },
+        { t: 'Kavanozu göster: “Bunu da biri yıkadı. Kapağına teşekkür yazdı.”', to: 'b1_r', set: 'kavanoz_goster', adim: 'e2_iz.yazi' },
+        { t: '“Yazıyı tanıyor musun?”', to: 'b1_r', set: 'yazi_sor', adim: 'e2_iz.yazi' },
+        { t: 'Bir şey sorma. İki bardak çay demle.', to: 'b1_r', set: 'cay_demle', guven: { ece: +1 } }] },
 
-    b1: { set: 'apartman', mood: G, on: ['umut'], lines: [
+    b1_r: { set: 'apartman', mood: G, on: ['umut'], lines: [
       [N, 'Ece kapağın içindeki yazıya uzun uzun bakıyor. “Kibar bir hırsız” diyor. Sesi titremiyor ama kavanozu sana geri verirken gözlerini kaçırıyor.', 'kavanoz_goster'],
       [N, 'Ece başını iki yana sallıyor. “Tanımıyorum” diyor. Sonra post-it’i buzdolabından söküp katlıyor ve cebine koyuyor.', 'yazi_sor'],
-      [N, 'Çayı önüne koyunca Ece bir şey diyecek gibi oluyor. Demeden içiyor. Bardağı yıkayıp ters çeviriyor, “Sağ ol” diyor ve odasına giriyor.', 'cay_demle'],
+      [N, 'Çayı önüne koyunca Ece bir şey diyecek gibi oluyor. Demeden içiyor. Bardağı yıkayıp ters çeviriyor, “Sağ ol” diyor ve odasına giriyor.', 'cay_demle']],
+      next: 'b1' },
+
+    b1: { set: 'apartman', mood: G, on: ['umut'], lines: [
       [N, 'Dokuzda merdivende Umut’la karşılaşıyorsun. Elinde “En iyi baba” yazan bir kupa var.'],
       ['umut', 'Babamın. Kupası bende kaldı, babam kalmadı. Kötü espri. Kahve ister misin?'],
       ['umut', 'Dün gece duvardan bir şey duydum. Kapıdan önce bir kavanoz sesi. Sonra tek klik. Senin evden.', 'k1_gece_kayit'],
       ['umut', 'Dün geceki üç tık hâlâ kulağımda. Bir daha olursa bir dakika sürmez, gelirim.', 'k1_gece_umut'],
       ['umut', 'Dün gece mutfakta biri koşturdu. Sen miydin? Parkeden anladım, iki kişi yürüdü.', 'k1_gece_ac']],
-      tepki: [{ satir: 2, secenekler: [{ t: 'Başın sağ olsun.', y: 1, cevap: 'Sağ ol. Üç yıl oldu. Kupa hâlâ sıcak tutuyor.' }, { t: 'Kahve iyi olur.', y: 0, cevap: 'Duvardan uzatırım.' }] }],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Başın sağ olsun.', y: 1, cevap: 'Sağ ol. Üç yıl oldu. Kupa hâlâ sıcak tutuyor.' }, { t: 'Kahve iyi olur.', y: 0, cevap: 'Duvardan uzatırım.' }] }],
       next: 'b1b' },
 
     b1b: { set: 'apartman', mood: G, on: ['umut'], soru: 'Umut’la ne yapacaksın?', lines: [
@@ -77,39 +83,45 @@ export const bolum2 = {
       [N, 'Merdivenin yukarısına, çatı arasının kapısına doğru bakıyor. Sonra omuz silkiyor, kupasından bir yudum alıyor.']],
       ipucu: 'Umut duvarın öbür yanındaki tek tanığın. Ona ne kadar yaklaşırsan o kadar çok duyar.',
       choices: [
-        { t: '“Akşam çay içmeye gel. Sen duyduklarını anlat, ben gördüklerimi.”', to: 'b2', set: 'umut_cay', guven: { umut: +1 } },
-        { t: '“Sağ ol. Ama bu benim evim, ben hallederim.”', to: 'b2', set: 'umut_mesafe', guven: { umut: -1 } }] },
+        { t: '“Akşam çay içmeye gel. Sen duyduklarını anlat, ben gördüklerimi.”', to: 'b2_r', set: 'umut_cay', guven: { umut: +1 } },
+        { t: '“Sağ ol. Ama bu benim evim, ben hallederim.”', to: 'b2_r', set: 'umut_mesafe', guven: { umut: -1 } }] },
 
-    b2: { set: 'okul', mood: G, on: ['ege'], lines: [
+    b2_r: { set: 'okul', mood: G, on: ['ege'], lines: [
       [N, 'Umut kupasını kaldırıyor: “Saat sekizde. Çayı ben getiririm, senin bardakların çatlak.”', 'umut_cay'],
       [N, 'Umut başını sallıyor, “Tabii” diyor. Kapısını kapatırken kulaklığını takıyor.', 'umut_mesafe'],
       [N, 'Öğlen fakültede proje ön sunumu var. Nuran Hoca ön sırada oturuyor; gözlüğünü takarsa iş kötü demektir.'],
       [N, 'Ege masaya iki kişilik bir pafta yayıyor: Kadıköy haritası, üstünde vapur düdükleri, merdivenler, balıkçı bağırışları. Sunumu sen başlatıyorsun, o devam ediyor.', 'k1_ege_ortak'],
-      [N, 'Ege tek başına sunuyor. Paftası yarım, kayıtları eksik. Arka sıradan ona bakıyorsun; elleri titriyor.', 'k1_ege_ret'],
+      [N, 'Ege tek başına sunuyor. Paftası yarım, kayıtları eksik. Arka sıradan ona bakıyorsun; elleri titriyor.', 'k1_ege_ret']],
+      next: 'b2' },
+
+    b2: { set: 'okul', mood: G, on: ['ege'], lines: [
       [N, 'Nuran Hoca gözlüğünü çıkarıp masaya bırakıyor. Bu iyiye işaret. “Ses güzel fikir” diyor. “Ama haritanız boş. Bir bina seçin, onu dinleyin.”'],
       [N, 'Sonra paftaya eğilip bir yeri kalemle daire içine alıyor: Yeldeğirmeni. “Eski binalar konuşur” diyor. “Siz yeter ki susun.”'],
       ['ege', 'Bir bina! Hangi bina? Benim ev dört kişilik, buzdolabının sesinden başka bir şey duyulmuyor. Kurbağalıdere’de bir bodrum.'],
       ['ege', 'Babam Eskişehir’de beyaz eşya dükkânı işletiyor. Mezun olamazsam dükkâna dönüyorum. Buzdolabı satıyorum. Ömür boyu.']],
-      tepki: [{ satir: 4, secenekler: [{ t: 'Olmaz öyle şey.', y: 1, cevap: 'Değil mi? Ben buzdolabının sesine dayanamam.' }, { t: 'Buzdolabı da güzel.', y: -1, cevap: 'Sen de mi babam gibi düşünüyorsun?' }] }],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Olmaz öyle şey.', y: 1, cevap: 'Değil mi? Ben buzdolabının sesine dayanamam.' }, { t: 'Buzdolabı da güzel.', y: -1, cevap: 'Sen de mi babam gibi düşünüyorsun?' }] }],
       next: 'b2b' },
 
     b2b: { set: 'okul', mood: G, on: ['ege'], soru: 'Ege’ye ne önereceksin?', lines: [
       [N, 'Ege paftayı rulo yapıp koltuğunun altına sıkıştırıyor. Bir bina lazım. Kırk iki basamaklı, duvarları ince bir bina.']],
       ipucu: 'Bir binanın sesi bütün projeyi değiştirebilir. Ama o bina senin evin.',
       choices: [
-        { t: '“Benim apartmanı kaydet. Kırk iki basamak, ince duvarlar.”', to: 'b2c', set: 'proje_ev', guven: { ege: +1 } },
-        { t: '“Moda iskelesini seç. Benim apartmanda zaten yeterince ses var.”', to: 'b2c', set: 'proje_iskele' }] },
+        { t: '“Benim apartmanı kaydet. Kırk iki basamak, ince duvarlar.”', to: 'b2c_r', set: 'proje_ev', guven: { ege: +1 } },
+        { t: '“Moda iskelesini seç. Benim apartmanda zaten yeterince ses var.”', to: 'b2c_r', set: 'proje_iskele' }] },
+
+    b2c_r: { set: 'kafe', mood: 'gece', on: ['ege', 'umut'], lines: [
+      [N, 'Ege sevinçten paftayı yere düşürüyor. “Perşembe gelirim” diyor. “Merdivenlerinizi kaydedeceğim. Hepsini.”', 'proje_ev'],
+      [N, 'Ege biraz bozuluyor ama yazıyor: “İskele. Martılar.” Altına küçük bir patates çiziyor, nedense.', 'proje_iskele']],
+      next: 'b2c' },
 
     b2c: { set: 'kafe', mood: 'gece', on: ['ege', 'umut'], lines: [
-      [N, 'Ege sevinçten paftayı yere düşürüyor. “Perşembe gelirim” diyor. “Merdivenlerinizi kaydedeceğim. Hepsini.”', 'proje_ev'],
-      [N, 'Ege biraz bozuluyor ama yazıyor: “İskele. Martılar.” Altına küçük bir patates çiziyor, nedense.', 'proje_iskele'],
       [N, 'Akşam vardiyası. Fincan’ın camları buğulanmış, Sevim Abla mutfakta poğaça sayıyor.'],
       [N, 'Kapı açılıyor ve Umut giriyor. Kolunun altında dizüstü, boynunda kulaklık. Seni görünce duraksıyor, sanki yanlış kafeye girmiş gibi.'],
       ['umut', 'Evde internet gitti. Burada çalışabilir miyim? Bir çay. Bir de... sessiz bir masa.'],
       [N, 'Ege tezgâhın arkasından onu baştan aşağı süzüyor. Sonra çaya bir latte köpüğü ekleyip üstüne kalp çiziyor. Yine patates çıkıyor.'],
       ['ege', 'Hoş geldiniz. Bu kalp. İnanmazsanız siz bilirsiniz. Sesçi misiniz? Kulaklıktan belli.'],
       ['umut', 'Ses montajı. Bu kafenin sesi güzel bu arada. Makineniz re bemolde homurdanıyor.']],
-      tepki: [{ satir: 4, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Ciddiyim. Kaydetsem albüm olur.' }, { t: '(Ege’ye bak)', y: 0 }] }],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Ciddiyim. Kaydetsem albüm olur.' }, { t: '(Ege’ye bak)', y: 0 }] }],
       next: 'b2d' },
 
     b2d: { set: 'kafe', mood: 'gece', on: ['ege', 'umut'], soru: 'Molada kimin yanına oturacaksın?', lines: [
@@ -118,19 +130,22 @@ export const bolum2 = {
       [N, 'On dakikalık molan var. Ege süt sürahisini sana uzatmış, “Bana kalbi öğret” diyor. Umut köşede, karşısındaki sandalye boş.']],
       ipucu: 'İki kişi aynı anda sana bakıyor. Bir mola bile bir şey söyler.',
       choices: [
-        { t: 'Umut’un masasına otur, çayını tazele.', to: 'b3', set: 'mola_umut', guven: { umut: +1 } },
-        { t: 'Tezgâhta kal, Ege’ye kalp çizmeyi öğret.', to: 'b3', set: 'mola_ege', guven: { ege: +1 } },
-        { t: 'İkisini aynı masaya oturt: “Siz ikiniz konuşun, ben kahve getiriyorum.”', to: 'b3', set: 'mola_ikisi' }] },
+        { t: 'Umut’un masasına otur, çayını tazele.', to: 'b3_r', set: 'mola_umut', guven: { umut: +1 } },
+        { t: 'Tezgâhta kal, Ege’ye kalp çizmeyi öğret.', to: 'b3_r', set: 'mola_ege', guven: { ege: +1 } },
+        { t: 'İkisini aynı masaya oturt: “Siz ikiniz konuşun, ben kahve getiriyorum.”', to: 'b3_r', set: 'mola_ikisi' }] },
 
-    b3: { set: 'apartman', mood: 'gece', on: ['saniye'], lines: [
+    b3_r: { set: 'apartman', mood: 'gece', on: ['saniye'], lines: [
       [N, 'Umut sana dizüstündeki bir ses dalgasını gösteriyor: “Bu senin kahkahan. Az önce. Sakladım, kusura bakma.”', 'mola_umut'],
       [N, 'Ege’nin onuncu denemesi nihayet kalbe benziyor. Bardağı havaya kaldırıp bütün kafeye gösteriyor; Umut bile alkışlıyor.', 'mola_ege'],
-      [N, 'Döndüğünde ikisi aynı masada, aynı kulaklığı paylaşıp vapur düdüklerini dinliyorlar. Seni görünce ikisi birden susuyor.', 'mola_ikisi'],
+      [N, 'Döndüğünde ikisi aynı masada, aynı kulaklığı paylaşıp vapur düdüklerini dinliyorlar. Seni görünce ikisi birden susuyor.', 'mola_ikisi']],
+      next: 'b3' },
+
+    b3: { set: 'apartman', mood: 'gece', on: ['saniye'], lines: [
       [N, 'Eve dönüp merdiveni çıkarken burnuna bir koku çarpıyor. Nane sakızı ve keskin, biberli bir parfüm.'],
       [N, 'Koku ikinci katta, Saniye Teyze’nin kapısında yoğunlaşıyor, sonra yukarı, senin kapına doğru gidiyor.'],
       ['saniye', 'Sen de mi aldın kokuyu? Ben sabahtan beri alıyorum. Pencere açtım, gitmedi.'],
       ['saniye', 'Bu koku Tolga’nın. Nevzat’ın yeğeni. Çocukken bir taşla camımı kırdı. Melahat’in cenazesinde de tabutu kim taşıyacak diye duvara vurdu. Taşıyıcı mı, mirasçı mı, belli değildi.']],
-      tepki: [{ satir: 4, secenekler: [{ t: 'Ne zaman geldi?', y: 1, cevap: 'Defterime bakarım. Bekle.' }, { t: '(kokla)', y: 0 }] }],
+      tepki: [{ satir: 3, secenekler: [{ t: 'Ne zaman geldi?', y: 1, cevap: 'Defterime bakarım. Bekle.' }, { t: '(kokla)', y: 0 }] }],
       next: 'b3b' },
 
     b3b: { set: 'apartman', mood: 'gece', on: ['saniye'], soru: 'Saniye Teyze’den ne isteyeceksin?', delil: 'koku', lines: [
@@ -182,12 +197,15 @@ export const bolum2 = {
           { yer: 'gunes', ad: 'Güneşli parke', bos: true, t: 'Güneş parkede bir şerit çiziyor. Şeridin içinde toz uçuşuyor, o kadar.' }],
         sonucMetni: { tamam: 'Aralanmış perde, kremli bir el, kaydırılmış saksı. Bu yabancı odanı değil, evin fotoğrafını istiyor.', eksik: 'Salon sana bir şey söylemiyor. Ama bir şeyler değişmiş, bunu hissediyorsun.' } },
       choices: [
-        { t: 'Salondaki izleri buldun.', to: 'b5', sonuc: 'tamam', set: 'g2_foto', adim: 'e2_iz.salon' },
-        { t: 'Salona göz attın.', to: 'b5', set: 'g2_his' }] },
+        { t: 'Salondaki izleri buldun.', to: 'b5_r', sonuc: 'tamam', set: 'g2_foto', adim: 'e2_iz.salon' },
+        { t: 'Salona göz attın.', to: 'b5_r', set: 'g2_his' }] },
+
+    b5_r: { set: 'ev', mood: 'gece', on: ['ece'], lines: [
+      [N, 'Fotoğraf. Biri bu salonu fotoğraflamış. Ama kim, ne için?', 'g2_foto'],
+      [N, 'Bir şeyler değişmiş ama ne olduğunu çıkaramıyorsun.', 'g2_his']],
+      next: 'b5' },
 
     b5: { set: 'ev', mood: 'gece', on: ['ece'], lines: [
-      [N, 'Fotoğraf. Biri bu salonu fotoğraflamış. Ama kim, ne için?', 'g2_foto'],
-      [N, 'Bir şeyler değişmiş ama ne olduğunu çıkaramıyorsun.', 'g2_his'],
       [N, 'Saat dokuz. Ece işe çıkmadan önce mutfakta tost yapıyor. Telefonu tezgâhta titriyor; ekranda “Annem” yazıyor.'],
       ['ece', 'Efendim anne. Evet, nöbetteyim. Hayır, yemek yedim. Hastanedeyim, tabii ki hastanedeyim.'],
       [N, 'Ece telefonu kapatıp sana dönüyor. Gözleri bir an büyüyor, sonra toparlanıyor.'],
@@ -196,7 +214,7 @@ export const bolum2 = {
       [N, 'Telefonun ekranı yeniden açılıyor. Duvar kâğıdında gri kapüşonlu, bisikletli bir çocuk gülüyor. Üstündeki kapüşonlu seninkine çok benziyor.'],
       [N, 'Ekranın üstünde yeni bir mesaj beliriyor, gönderen yalnızca “K.”: “Abla, bugün de yukarıdayım.”'],
       ['ece', 'Kuzenim. Bursa’da. On yedi yaşında. Biraz... dağınık bir çocuk.']],
-      tepki: [{ satir: 4, secenekler: [{ t: 'Mantıklı.', y: 1, cevap: 'Değil mi? Herkes mutlu.' }, { t: 'Annen bilmiyor mu?', y: -1, cevap: 'Annem çok şey bilmiyor.' }] }],
+      tepki: [{ satir: 3, secenekler: [{ t: 'Mantıklı.', y: 1, cevap: 'Değil mi? Herkes mutlu.' }, { t: 'Annen bilmiyor mu?', y: -1, cevap: 'Annem çok şey bilmiyor.' }] }],
       next: 'b6' },
 
     b6: { set: 'ev', mood: 'gece', on: ['ece'], soru: 'Ece’nin yalanı karşısında ne yapacaksın?', lines: [
@@ -258,16 +276,19 @@ export const bolum2 = {
       [N, 'Kilit sağlam, kapı kımıldamıyor. Ama elini çekince içeriden bir nefes sesi duyuyorsun; biri kapının hemen arkasında duruyor.', 'cati_kilit'],
       [N, 'Parmak uçlarına basarak iniyorsun. Otuz dokuzuncu basamağı atlıyorsun. Arkandan gitar yeniden, daha da alçak sesle çalmaya başlıyor.', 'cati_in'],
       [N, 'Daireye girip kapıyı iki kez kilitliyorsun. Ece’nin kuzeni Bursa’daydı. Peki yukarıdaki kim?']],
+      next: 'b7_r' },
+
+    b7_r: { set: 'ev', mood: 'gece', on: ['umut'], lines: [
+      [N, 'Saat sekizde Umut kapıda. Elinde termos, kolunun altında dizüstü bilgisayar.', 'umut_cay'],
+      [N, 'Saat on. Duvardan üç tık geliyor. Sonra kapın çalıyor; Umut elinde dizüstü bilgisayarıyla duruyor.', 'umut_mesafe']],
       next: 'b7' },
 
     b7: { set: 'ev', mood: 'gece', on: ['umut'], lines: [
-      [N, 'Saat sekizde Umut kapıda. Elinde termos, kolunun altında dizüstü bilgisayar.', 'umut_cay'],
-      [N, 'Saat on. Duvardan üç tık geliyor. Sonra kapın çalıyor; Umut elinde dizüstü bilgisayarıyla duruyor.', 'umut_mesafe'],
       ['umut', 'Sana bir şey dinletmem lazım. Kayıt bugün sabah alındı. Salı, saat on biri on iki.'],
       ['umut', 'Mikrofon benim odamda ama aynı priz kutusunu paylaşıyoruz. Duvarın içinden senin salonu da alıyor. Bilmiyordum. Bugün öğrendim.'],
       [N, 'Dosyanın adı “Duvar_1.” Umut sesi açıyor. Önce ayak sesleri, sonra bir erkek sesi: “Perdeler eski, atarız. Kız gece yok, öbürü okulda. Salı ve perşembe ev boş.”'],
       [N, 'Arkada art arda deklanşör sesleri. Biri senin salonunda fotoğraf çekiyor.']],
-      tepki: [{ satir: 3, secenekler: [{ t: 'Ne?!', y: 0, cevap: 'Dinle. Daha bitmedi.' }, { t: '(nefesini tut)', y: 0 }] }],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Ne?!', y: 0, cevap: 'Dinle. Daha bitmedi.' }, { t: '(nefesini tut)', y: 0 }] }],
       next: 'b8' },
 
     b8: { set: 'ev', mood: 'gece', on: ['umut'], soru: 'Umut kaydı silsin mi?', lines: [

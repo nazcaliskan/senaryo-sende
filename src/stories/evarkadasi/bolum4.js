@@ -34,16 +34,19 @@ export const bolum4 = {
       [N, 'Acilin ışığı insanın yüzünü griye boyuyor. Bir hemşire röntgen filmini ışıklı panoya asıyor.'],
       [N, 'Panonun önünde hardal rengi montlu bir kadın duruyor. Filme bir saniye bakıyor ve hiç düşünmeden konuşuyor: “Sağ alt lob. Başlangıç.”'],
       [N, 'Elleri titremiyor. Hemşire şaşkınlıkla ona dönüyor: “Siz doktor musunuz?”']],
-      next: 'd0' },
+      next: 'd0_r' },
 
-    d0: { set: 'apartman', mood: 'safak', bolum: 'Bölüm 4 · Çatıdaki Misafir', on: ['ece'], lines: [
+    d0_r: { set: 'apartman', mood: 'safak', bolum: 'Bölüm 4 · Çatıdaki Misafir', on: ['ece'], lines: [
       [N, 'Sabah altı buçuk. Çatı arasının eğik tavanının altında Ece, kardeşinin başında sabahı etmiş.', 'k3_cati_gir'],
       [N, 'Sabah yedi. Kapın üç kez çalınıyor. Açtığında Ece’yi görüyorsun; gözleri kızarmış, elinde boş bir ilaç kutusu.', 'k3_cati_sus'],
-      ['ece', 'Dün gece kapının önüne ilaç bırakan sendin. Biliyorum. Yardım lazım. Lütfen.', 'k3_cati_sus'],
+      ['ece', 'Dün gece kapının önüne ilaç bırakan sendin. Biliyorum. Yardım lazım. Lütfen.', 'k3_cati_sus']],
+      next: 'd0' },
+
+    d0: { set: 'apartman', mood: 'safak', on: ['ece'], lines: [
       ['ece', 'Ateş düşmüyor. Kırk. Kırkı bir kere gördüm, iki kere gördüm. Bu sefer düşmüyor.'],
       [N, 'Sesi ilk kez titriyor. Bir an seni değil, kendini ikna etmeye çalışıyor gibi.'],
       ['ece', 'Hastaneye götürürsem veli isterler. Veli Bursa’da. Annem duyarsa... her şey biter.']],
-      tepki: [{ satir: 3, secenekler: [{ t: 'Sakin ol.', y: 1, cevap: 'Sakinim. Değilim. Tamam.' }, { t: '(elini tut)', y: 1, ifade: 'gulumse' }] }],
+      tepki: [{ satir: 0, secenekler: [{ t: 'Sakin ol.', y: 1, cevap: 'Sakinim. Değilim. Tamam.' }, { t: '(elini tut)', y: 1, ifade: 'gulumse' }] }],
       next: 'g4cati' },
 
     // Mini oyun (ara): çatı arası.
@@ -82,20 +85,23 @@ export const bolum4 = {
       [N, 'Kaan ayağa kalkmaya çalışıyor, dizleri tutmuyor. Kırk iki basamak var aşağıya. Ece tek başına taşıyamaz.']],
       ipucu: 'Kaan’ı aşağı indirmek için birinin yardımı lazım. Kimi çağırdığın, sırrı kimin bileceğini de belirler.',
       choices: [
-        { t: 'Kaan’ın koluna gir: “Ben taşırım. Hadi.”', to: 'd3', set: 'tasi_ben', guven: { kaan: +1 }, adim: 'e4_cati.acil' },
-        { t: 'Duvara üç tık: Umut’u çağır.', to: 'd3', set: 'tasi_umut', guven: { umut: +1 }, adim: ['e4_cati.acil', 'e4_cati.umut'] },
-        { t: '“Taksi çağırıyorum. Ece, sen montunu giy.”', to: 'd3', set: 'tasi_taksi', guven: { ece: +1 }, adim: 'e4_cati.acil' }] },
+        { t: 'Kaan’ın koluna gir: “Ben taşırım. Hadi.”', to: 'd3_r', set: 'tasi_ben', guven: { kaan: +1 }, adim: 'e4_cati.acil' },
+        { t: 'Duvara üç tık: Umut’u çağır.', to: 'd3_r', set: 'tasi_umut', guven: { umut: +1 }, adim: ['e4_cati.acil', 'e4_cati.umut'] },
+        { t: '“Taksi çağırıyorum. Ece, sen montunu giy.”', to: 'd3_r', set: 'tasi_taksi', guven: { ece: +1 }, adim: 'e4_cati.acil' }] },
 
-    d3: { set: 'hastane', on: ['ece', 'kaan'], lines: [
+    d3_r: { set: 'hastane', on: ['ece', 'kaan'], lines: [
       [N, 'Kaan’ın kolunu omzuna alıp basamak basamak iniyorsun. Otuz dokuzuncuyu atlıyorsun. Kaan bunu görünce, ateşin içinden, gülümsüyor.', 'tasi_ben'],
       [N, 'Umut pijamasıyla, kulaklık boynunda, otuz saniyede kapıda. Hiçbir şey sormadan Kaan’ı sırtlıyor. “Sonra anlatırsın” diyor. “Şimdi merdiven.”', 'tasi_umut'],
-      [N, 'Taksi beş dakikada geliyor. Kaan’ı ikiniz indiriyorsunuz. Ece taksinin arka koltuğunda kardeşinin başını dizine koyuyor.', 'tasi_taksi'],
+      [N, 'Taksi beş dakikada geliyor. Kaan’ı ikiniz indiriyorsunuz. Ece taksinin arka koltuğunda kardeşinin başını dizine koyuyor.', 'tasi_taksi']],
+      next: 'd3' },
+
+    d3: { set: 'hastane', on: ['ece', 'kaan'], lines: [
       [N, 'Acilde triyaj hemşiresi bir form uzatıyor. “Hastanın yakını? Velisi? On yedi yaşında, değil mi?”'],
       [N, 'Ece formu alıyor. Kalemi tutuyor ama yazmıyor. Arkadan beyaz önlüklü genç bir adam geçerken duruyor.'],
       [N, 'Adam Ece’ye bakıyor, sonra bir daha bakıyor. “Ece? Ece Demir?” Önlüğünün yakasında “Dr. Selim Kaya” yazıyor.'],
       ['ece', 'Selim. Merhaba. Kardeşim. Zatürre başlangıcı olabilir. Sağ alt lob. Nefes dakikada otuz iki.'],
       [N, 'Selim bir saniye Ece’ye, bir saniye forma bakıyor. Sonra formu hemşireden alıp kendi koltuğunun altına sıkıştırıyor. “Ben bakarım” diyor.']],
-      tepki: [{ satir: 6, secenekler: [{ t: '(Ece’ye bak)', y: 0 }, { t: 'Tanışıyor musunuz?', y: 0, cevap: 'Sınıf arkadaşıydık. Bir zamanlar.' }] }],
+      tepki: [{ satir: 3, secenekler: [{ t: '(Ece’ye bak)', y: 0 }, { t: 'Tanışıyor musunuz?', y: 0, cevap: 'Sınıf arkadaşıydık. Bir zamanlar.' }] }],
       next: 'd3b' },
 
     d3b: { set: 'hastane', on: ['ece'], soru: 'Hemşire sana dönüyor: “Siz kimsiniz?”', lines: [
@@ -104,18 +110,21 @@ export const bolum4 = {
       [N, 'Hemşire bu sefer sana dönüyor. Formda bir boşluk kalmış: “Refakatçi, yakınlık derecesi.”']],
       ipucu: 'Bir form boşluğu. Doğruyu yazarsan sorular başlar, yalan yazarsan sen de bu sırrın içindesin.',
       choices: [
-        { t: 'Doğruyu yaz: “Ev arkadaşı.”', to: 'd4', set: 'form_dogru' },
-        { t: 'Yaz: “Kuzeni.” Ece’ye bak, başını salla.', to: 'd4', set: 'form_yalan', guven: { ece: +1 } },
-        { t: 'Kalemi Ece’ye uzat: “Sen yaz.”', to: 'd4', set: 'form_ece' }] },
+        { t: 'Doğruyu yaz: “Ev arkadaşı.”', to: 'd4_r', set: 'form_dogru' },
+        { t: 'Yaz: “Kuzeni.” Ece’ye bak, başını salla.', to: 'd4_r', set: 'form_yalan', guven: { ece: +1 } },
+        { t: 'Kalemi Ece’ye uzat: “Sen yaz.”', to: 'd4_r', set: 'form_ece' }] },
 
-    d4: { set: 'hastane', on: ['ece'], lines: [
+    d4_r: { set: 'hastane', on: ['ece'], lines: [
       [N, 'Hemşire “Ev arkadaşı” yazısına bakıp kaşını kaldırıyor. Selim araya giriyor: “Ablası da burada, sorun yok.” Bir sorun var ama şimdilik kimse açmıyor.', 'form_dogru'],
       [N, 'Kuzeni yazıyorsun. Hemşire formu alıp gidiyor. Ece sana bakıyor; yalanı ilk kez başkasının ağzından duymuş gibi.', 'form_yalan'],
-      [N, 'Ece kalemi alıyor. “Ablası” yazıyor, altına adını. Sonra bir süre o kelimeye bakıyor.', 'form_ece'],
+      [N, 'Ece kalemi alıyor. “Ablası” yazıyor, altına adını. Sonra bir süre o kelimeye bakıyor.', 'form_ece']],
+      next: 'd4' },
+
+    d4: { set: 'hastane', on: ['ece'], lines: [
       [N, 'Kaan’a serum takılıyor. Ece ile sen bekleme salonunda, plastik sandalyelerde oturuyorsunuz. Makineden iki çay alıyorsun; ikisi de çok tatlı.'],
       ['ece', 'Tıp fakültesi. Beşinci sınıf. Ameliyathanede iki kez bayıldım. Ellerim titredi. Üçüncü gün gitmedim. Bir daha da gitmedim.'],
       ['ece', 'Babam eczacı. Dedem doktordu. Annem beni herkese “Bizim doktorumuz” diye tanıtır. Hâlâ öyle biliyor.']],
-      tepki: [{ satir: 4, secenekler: [{ t: '(dinle)', y: 1 }, { t: 'İki yıl mı?', y: 0, cevap: 'Bir buçuk. İki olacak.' }] }],
+      tepki: [{ satir: 1, secenekler: [{ t: '(dinle)', y: 1 }, { t: 'İki yıl mı?', y: 0, cevap: 'Bir buçuk. İki olacak.' }] }],
       next: 'd4b' },
 
     d4b: { set: 'hastane', on: ['ece'], soru: 'Ece’ye ne diyeceksin?', lines: [
@@ -128,19 +137,22 @@ export const bolum4 = {
       ['ece', 'Selim’le aynı gruptaydık. Bir ara... neyse. Ben bırakınca o da beni bıraktı. Şimdi kapıyı tutuyor. Tuhaf.']],
       ipucu: 'Ece hayatının en büyük yalanını şimdi sana anlattı. İlk cümlen ona ne kadar yalnız olduğunu söyleyecek.',
       choices: [
-        { t: '“Fırın da bir hayat, Ece. Kimse sana borçlu olduğun bir hayat yaşatamaz.”', to: 'd5', set: 'ece_firin_hayat', guven: { ece: +1 }, adim: 'e4_cati.dinle' },
-        { t: '“Selim haklı olabilir. Dönmek istemez misin?”', to: 'd5', set: 'ece_don', adim: 'e4_cati.dinle' },
-        { t: 'Bir şey deme. Omzuna dokun.', to: 'd5', set: 'ece_omuz', guven: { ece: +1 }, adim: 'e4_cati.dinle' }] },
+        { t: '“Fırın da bir hayat, Ece. Kimse sana borçlu olduğun bir hayat yaşatamaz.”', to: 'd5_r', set: 'ece_firin_hayat', guven: { ece: +1 }, adim: 'e4_cati.dinle' },
+        { t: '“Selim haklı olabilir. Dönmek istemez misin?”', to: 'd5_r', set: 'ece_don', adim: 'e4_cati.dinle' },
+        { t: 'Bir şey deme. Omzuna dokun.', to: 'd5_r', set: 'ece_omuz', guven: { ece: +1 }, adim: 'e4_cati.dinle' }] },
 
-    d5: { set: 'hastane', on: ['ece', 'kaan'], lines: [
+    d5_r: { set: 'hastane', on: ['ece', 'kaan'], lines: [
       [N, 'Ece başını kaldırıp sana bakıyor. “Cemal Abi de öyle diyor” diyor. “Hamurun da bir hayat olduğunu.”', 'ece_firin_hayat'],
       [N, 'Ece omuz silkiyor. “Bilmiyorum” diyor. “Bazen istiyorum. Sonra ellerim aklıma geliyor.”', 'ece_don'],
-      [N, 'Omzu bir an gerginleşiyor, sonra gevşiyor. Başını senin omzuna yaslamıyor ama çekip gitmiyor da.', 'ece_omuz'],
+      [N, 'Omzu bir an gerginleşiyor, sonra gevşiyor. Başını senin omzuna yaslamıyor ama çekip gitmiyor da.', 'ece_omuz']],
+      next: 'd5' },
+
+    d5: { set: 'hastane', on: ['ece', 'kaan'], lines: [
       [N, 'Kaan serumun yanında uyanmış, tavana bakıyor. Yanına oturuyorsun.'],
       ['kaan', 'Babam beni tıp dershanesine yazdırdı. Gitarımı sattı, parasını dershaneye verdi. Ben de Bursa’dan kaçtım. Abla burada diye.'],
       ['kaan', 'Senin taşındığın günden bir gün önce geldim. Çatı anahtarı Melahat Hanım’ın defterindeydi. “Çatı” yazan bir zarfta. Abla kilidi kesip yenisini taktı.'],
       ['kaan', 'Abla bana kapının kopyasını yaptırdı. Ben bir kez kilitliyorum, o iki kez. O gece mutfakta da ben vardım.']],
-      tepki: [{ satir: 4, secenekler: [{ t: 'Gitarını mı sattı?', y: 1, cevap: 'Sattı. Ben de onu. Aynı gün.' }, { t: '(başını salla)', y: 0 }] }],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Gitarını mı sattı?', y: 1, cevap: 'Sattı. Ben de onu. Aynı gün.' }, { t: '(başını salla)', y: 0 }] }],
       next: 'd5b' },
 
     d5b: { set: 'hastane', on: ['kaan'], lines: [
@@ -192,18 +204,21 @@ export const bolum4 = {
       [N, 'Kaan simitçiye bakıyor. Cebini yokluyor; boş. Yine de bakmaya devam ediyor.']],
       ipucu: 'Kaan üç haftadır yarım simitle yaşıyor. Küçük bir şey ona büyük bir şey söyleyebilir.',
       choices: [
-        { t: 'Üç simit al. Birini bütün olarak Kaan’a ver.', to: 'd5g', set: 'simit_ver', guven: { kaan: +1 } },
-        { t: '“Eve gidince yemek var, sabret.”', to: 'd5g', set: 'simit_yok' }] },
+        { t: 'Üç simit al. Birini bütün olarak Kaan’a ver.', to: 'd5g_r', set: 'simit_ver', guven: { kaan: +1 } },
+        { t: '“Eve gidince yemek var, sabret.”', to: 'd5g_r', set: 'simit_yok' }] },
+
+    d5g_r: { set: 'sokak', mood: G, on: ['ece', 'kaan'], lines: [
+      [N, 'Kaan simidi bu kez bölmüyor. Bütün yiyor, ilk kez yarısını saklamadan. Simitçi bir dördüncüyü sarıp uzatıyor: “Hastaya.”', 'simit_ver'],
+      [N, 'Kaan başını sallıyor. Simitçinin önünden geçerken gözünü kaçırıyor.', 'simit_yok']],
+      next: 'd5g' },
 
     d5g: { set: 'sokak', mood: G, on: ['ece', 'kaan'], lines: [
-      [N, 'Kaan simidi bu kez bölmüyor. Bütün yiyor, ilk kez yarısını saklamadan. Simitçi bir dördüncüyü sarıp uzatıyor: “Hastaya.”', 'simit_ver'],
-      [N, 'Kaan başını sallıyor. Simitçinin önünden geçerken gözünü kaçırıyor.', 'simit_yok'],
       [N, 'Yol Yeldeğirmeni’nden geçiyor. Gece Fırını’nın kepengi yarıya inik, altından Cemal Abi’nin ayakları görünüyor.'],
       [N, 'Kepenk kalkıyor. Cemal Abi Ece’yi, Kaan’ı, koldaki bandı görüyor. Tek kelime etmeden içeri dönüp bir torba getiriyor.'],
       [N, 'İki somun, bal, pekmez. “Pekmez kan yapar” diyor. Kaan’ın saçını baba gibi karıştırıyor. Kaan donup kalıyor.'],
       ['kaan', 'Babam hiç böyle yapmadı. Saçıma dokunmadı yani. Saçımı kestirdi bir kere, zorla.'],
       [N, 'Ece bir adım önde yürüyor. Durup bekliyor, sonra yine bir adım önde. Kaan’ın elini tutmuyor ama hiç de uzaklaşmıyor.']],
-      tepki: [{ satir: 4, secenekler: [{ t: '(Kaan’ın omzuna vur)', y: 1, cevap: 'Tamam. Tamam. İyiyim.' }, { t: '(sus)', y: 0 }] }],
+      tepki: [{ satir: 3, secenekler: [{ t: '(Kaan’ın omzuna vur)', y: 1, cevap: 'Tamam. Tamam. İyiyim.' }, { t: '(sus)', y: 0 }] }],
       next: 'd6' },
 
     d6: { set: 'ev', mood: 'gece', on: ['ece', 'kaan', 'umut?g4_umut_haber'], soru: 'Kaan nerede, nasıl kalacak?', lines: [
@@ -216,20 +231,23 @@ export const bolum4 = {
       [N, 'Ece sana bakıyor. Bu ev ikinizin. Kaan’ın kalıp kalmayacağına ikiniz karar vereceksiniz.']],
       ipucu: 'Kaan’ı saklarsan Ece’nin yanında durursun ama bir madde ihlal edilir. Ailesine haber verirsen Kaan’ın güveni sınanır.',
       choices: [
-        { t: '“Kalsın. Salonda. Kimseye söylemeyiz. İyileşene kadar biz bakarız.”', to: 'd6r', set: 'k4_kaan_sakla', guven: { ece: +1, kaan: +1 },
+        { t: '“Kalsın. Salonda. Kimseye söylemeyiz. İyileşene kadar biz bakarız.”', to: 'd6r_r', set: 'k4_kaan_sakla', guven: { ece: +1, kaan: +1 },
           buyuk: 'Kaan’ı evde saklamaya karar verdin. Ece’nin sırrı artık senin de sırrın.' },
-        { t: '“Kalsın. Ama bir hafta. Bir hafta içinde ailesi Kaan’ın iyi olduğunu öğrenecek.”', to: 'd6r', set: 'k4_kaan_aile', guven: { kaan: -1 },
+        { t: '“Kalsın. Ama bir hafta. Bir hafta içinde ailesi Kaan’ın iyi olduğunu öğrenecek.”', to: 'd6r_r', set: 'k4_kaan_aile', guven: { kaan: -1 },
           buyuk: 'Kaan’a bir hafta verdin. Ailesi onun iyi olduğunu öğrenecek.' }] },
 
-    d6r: { set: 'ev', mood: 'gece', on: ['ece', 'kaan'], lines: [
+    d6r_r: { set: 'ev', mood: 'gece', on: ['ece', 'kaan'], lines: [
       [N, 'Ece’nin omuzları iniyor. “Teşekkür ederim” diyor. Kaan kanepeden başını kaldırıp senin için bir kaşık mercimek ayırıyor.', 'k4_kaan_sakla'],
       ['kaan', 'Ses çıkarmam. Salı sabahları da çatıya çıkarım. Kimse bilmez.', 'k4_kaan_sakla'],
       [N, 'Kaan battaniyeyi başına çekiyor. Ece bir süre susuyor, sonra “Haklısın” diyor. “Bir hafta.” Sesinde kırgınlık var ama kızgınlık yok.', 'k4_kaan_aile'],
-      ['kaan', 'Bir haftada babam değişmez. Ama tamam. Söz verdim sayılır.', 'k4_kaan_aile'],
+      ['kaan', 'Bir haftada babam değişmez. Ama tamam. Söz verdim sayılır.', 'k4_kaan_aile']],
+      next: 'd6r' },
+
+    d6r: { set: 'ev', mood: 'gece', on: ['ece', 'kaan'], lines: [
       [N, 'Kapı çalıyor. Saniye Teyze, elinde Paşa’nın mama kabıyla duruyor. Kanepedeki Kaan’ı görüyor ve hiç şaşırmıyor.'],
       [N, 'Saniye Teyze anlatıyor: Paşa bir hafta önce kapı önündeki mamayı kaybetmiş. Defterine “pıt pıt adımlar, gece üç” yazmış. Şimdi o adımların sahibini görüyor.'],
       ['kaan', 'Bir kere. Bir kere mamasını yedim. Çok açtım. Paşa kızmadı ama.']],
-      tepki: [{ satir: 6, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme ama. Ciddiyim.' }, { t: '(Saniye Teyze’ye bak)', y: 0 }] }],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme ama. Ciddiyim.' }, { t: '(Saniye Teyze’ye bak)', y: 0 }] }],
       next: 'd6k' },
 
     d6k: { set: 'ev', mood: 'gece', on: ['ece', 'kaan'], soru: 'Kardeşler kavga ediyor. Ne yapacaksın?', lines: [

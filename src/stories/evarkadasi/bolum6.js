@@ -141,18 +141,21 @@ export const bolum6 = {
           { t: 'Ne soracaksın?', y: 0, cevap: [['umut', 'yüz yüze dedim. duvardan sorulmaz bazı şeyler']] }] }],
         sonucMetni: { iyi: 'Umut bir martı fotoğrafı atıyor. Martının ağzında bir simit. Annen fotoğrafa bakıp gülümsüyor.', orta: 'Umut bir başparmak atıyor. Annen hiçbir şey sormuyor.', kotu: 'Umut görüldü bırakıyor. Annen “Kim o?” diyor. Sen “Komşu” diyorsun.' } },
       choices: [
-        { t: 'Umut’a sıcak yazdın.', to: 'f4', sonuc: 'iyi', set: 'g6_umut_sicak', guven: { umut: +1 }, adim: 'e6_zarf.umut' },
-        { t: 'Umut’a kısa kestin.', to: 'f4', sonuc: 'kotu', set: 'g6_umut_soguk' },
-        { t: 'Umut’a sonra yazarım dedin.', to: 'f4', set: 'g6_umut_sonra' }] },
+        { t: 'Umut’a sıcak yazdın.', to: 'f4_r', sonuc: 'iyi', set: 'g6_umut_sicak', guven: { umut: +1 }, adim: 'e6_zarf.umut' },
+        { t: 'Umut’a kısa kestin.', to: 'f4_r', sonuc: 'kotu', set: 'g6_umut_soguk' },
+        { t: 'Umut’a sonra yazarım dedin.', to: 'f4_r', set: 'g6_umut_sonra' }] },
+
+    f4_r: { set: 'apartman', mood: G, on: ['anne', 'saniye'], lines: [
+      ['anne', 'Komşu mu? Ses işi yapan komşu. Duvar ortak. Hıh. Gözlerin parlıyor ama, söyleyeyim.', 'g6_umut_sicak']],
+      next: 'f4' },
 
     f4: { set: 'apartman', mood: G, on: ['anne', 'saniye'], delil: 'defter', adim: 'e6_zarf.defter', lines: [
-      ['anne', 'Komşu mu? Ses işi yapan komşu. Duvar ortak. Hıh. Gözlerin parlıyor ama, söyleyeyim.', 'g6_umut_sicak'],
       [N, 'Öğlen bire doğru apartmana dönüyorsunuz. Merdivende yine o koku var. Nane sakızı, biberli parfüm.'],
       [N, 'Saniye Teyze ikinci katta, kapısında. Elinde kareli defter. Annenle birbirlerine sarılıyorlar; telefonda o kadar konuşmuşlar ki ilk kez görüşmüyorlar gibi.'],
       ['saniye', 'Bugün yine geldi. Sen çıktıktan sonra. Okuyayım mı? Okuyorum.'],
       [N, 'Defterde iki satır: “11.05: T. Tık tık. Sakız. Yukarı.” Altında: “11.38: T. aşağı. Hızlı. Çok hızlı. Kapıyı açık bıraktı.”'],
       ['saniye', 'Otuz üç dakika. Hiç bu kadar uzun kalmamıştı. Kız uyuyordu, biliyorum; kızın odasından ses gelmedi.']],
-      tepki: [{ satir: 3, secenekler: [{ t: 'Okuyun.', y: 1, cevap: 'Okuyorum ya, sabırsız.' }, { t: '(deftere bak)', y: 0 }] }],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Okuyun.', y: 1, cevap: 'Okuyorum ya, sabırsız.' }, { t: '(deftere bak)', y: 0 }] }],
       next: 'g6ara' },
 
     // Mini oyun (ara): evde ne değişmiş.
@@ -169,19 +172,22 @@ export const bolum6 = {
           { yer: 'gunes', ad: 'Güneşli parke', bos: true, t: 'Parkede bir terlik izi. Senin. Sabah iki kere mutfağa gitmişsin.' }],
         sonucMetni: { tamam: 'Gümüş kâğıdı avucuna alıyorsun. Annen arkandan bakıyor, bir şey demiyor.', eksik: 'Annen eğiliyor, halının kenarından bir şey alıyor. Senden önce.' } },
       choices: [
-        { t: 'Evdeki izleri buldun.', to: 'f5', sonuc: 'tamam', set: 'g6_iz_sen', adim: 'e6_zarf.iz' },
-        { t: 'Annen izi senden önce buldu.', to: 'f5', set: 'g6_iz_anne' }] },
+        { t: 'Evdeki izleri buldun.', to: 'f5_r', sonuc: 'tamam', set: 'g6_iz_sen', adim: 'e6_zarf.iz' },
+        { t: 'Annen izi senden önce buldu.', to: 'f5_r', set: 'g6_iz_anne' }] },
 
-    f5: { set: 'ev', mood: G, on: ['anne'], lines: [
+    f5_r: { set: 'ev', mood: G, on: ['anne'], lines: [
       ['anne', 'O kâğıdı atma. Hastanede öğrendim, yerde ne bulursan sakla. Bazen hikâyeyi o anlatır.', 'g6_iz_sen'],
       [N, 'Annen yerden aldığı gümüş kâğıdı avucunda sıkıyor, sana göstermiyor. “Çöp” diyor. “Sen bak, ben bakmadım.”', 'g6_iz_anne'],
       [N, 'Mutfak çekmecesini açıyorsun. Kalemler, faturalar, bir pil. Zarf yok.', 'zarf_cekmece'],
       [N, 'Buzdolabının üstüne uzanıyorsun. Kuşadası mıknatısı yere düşmüş. Zarf yok.', 'zarf_dolap'],
-      [N, 'Kitaplığın arkasına bakıyorsun. Kitaplar çekilmiş, sonra yerine itilmiş; biri bakmış. Zarf yok.', 'zarf_oda'],
+      [N, 'Kitaplığın arkasına bakıyorsun. Kitaplar çekilmiş, sonra yerine itilmiş; biri bakmış. Zarf yok.', 'zarf_oda']],
+      next: 'f5' },
+
+    f5: { set: 'ev', mood: G, on: ['anne'], lines: [
       [N, 'Melahat Hanım’ın Ev Defteri tezgâhta açık duruyor, sayfaları karışmış. Ece’nin kapı kolunda yağlı, kremli bir iz var.'],
       ['anne', 'Para mı? Ne kadar? On sekiz bin mi? Allah’ım. O çocuk. Kanepedeki. O almıştır.'],
       [N, 'Telefonun çalıyor. Nevzat Bey: “Yarın öğleden sonra kira için uğrarım, evladım. Simit de getiririm.” Bir şey diyemeden kapatıyor.']],
-      tepki: [{ satir: 3, secenekler: [{ t: 'Anne, dur.', y: 0, cevap: 'Durmam. Para bu.' }, { t: '(çekmeceye bak)', y: 0 }] }],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Anne, dur.', y: 0, cevap: 'Durmam. Para bu.' }, { t: '(çekmeceye bak)', y: 0 }] }],
       next: 'f6' },
 
     f6: { set: 'ev', mood: 'gece', on: ['anne', 'ece', 'kaan', 'umut?g6_umut_sicak'], soru: 'Annen parasını uzatıyor. Ne yapacaksın?', lines: [

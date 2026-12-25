@@ -41,20 +41,22 @@ export const bolum7 = {
       ['ege', 'Kaan’ı ararken “Lale Apartmanı” yazdım. Kayıp ilanı çıkar diye. Bu çıktı. Bak. Hepsini kaydettim, ekran görüntüsü, link, her şey.'],
       [N, 'Fotoğraflar sırayla geçiyor. Balkonda sardunyalar kadraj dışına itilmiş, yerlerine bir şampanya kadehi konmuş.'],
       [N, 'Dördüncü fotoğrafta mutfak tezgâhı. Annenin folyolu börek tepsisi. Yanında, köşede, beyaz bir zarf: “Kira, Ekim.”'],
-      ['ece', 'Börek. Annenin böreği. Bu dün sabah çekilmiş. Zarf da orada. Kaan o saatte vapurdaydı.'],
-      [N, 'Ece’nin kapısının fotoğrafı da var. Kapalı. Altında açıklama: “İkinci yatak odası, misafirlere hazırlanacak.”']],
+      ['ece', 'Börek. Annenin böreği. Bu dün sabah çekilmiş. Zarf da orada. Kaan o saatte vapurdaydı.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Ege, sen bir harikasın.', y: 1, cevap: 'Biliyorum. Ama şimdi değil, sonra söyle.' }, { t: '(ekrana bak)', y: 0 }] }],
-      next: 'g1' },
+      next: 'g1_r' },
 
-    g1: { set: 'ev', mood: G, on: ['nevzat', 'ece', 'ege'], lines: [
+    g1_r: { set: 'ev', mood: G, on: ['nevzat', 'ece', 'ege'], lines: [
       [N, 'Öğlen Nevzat Bey geliyor; elinde simit torbası, cebinde anahtarlığı. Kira günü.'],
       [N, 'Nevzat Bey içeri girer girmez Ece’nin yüzüne, sonra boş kanepeye bakıyor. Bir şey olduğunu anlıyor.'],
       ['nevzat', 'Tolga’yı iki gündür arıyorum. Kırmızı ipi sordum. “Posta kutusu amca” dedi, kapattı. Bir daha açmadı.', 'k5_nevzat_anlat'],
-      ['nevzat', 'Kira günü. Ama önce bir çay içelim. Yüzünüz düşmüş.', 'k5_nevzat_sakla'],
+      ['nevzat', 'Kira günü. Ama önce bir çay içelim. Yüzünüz düşmüş.', 'k5_nevzat_sakla']],
+      next: 'g1' },
+
+    g1: { set: 'ev', mood: G, on: ['nevzat', 'ece', 'ege'], lines: [
       [N, 'Ege telefonu Nevzat Bey’e uzatıyor. Nevzat Bey gözlüğünü takıp ilana bakıyor. Bir dakika. İki dakika.'],
       ['nevzat', 'Benim evim. Bu benim evim. Melahat’in perdesi bu. Gecelik mi? Ne demek gecelik?'],
       [N, 'Kira zarfının kaybolduğunu, Saniye Teyze’nin defterini, dördüncü fotoğrafı anlatıyorsun. Nevzat Bey gözlüğünü çıkarıp silmeye başlıyor.']],
-      tepki: [{ satir: 2, secenekler: [{ t: 'Haklısınız.', y: 1, cevap: 'Haklıyım tabii. Ama ne fayda.' }, { t: '(çay koy)', y: 0, cevap: 'Koy, evladım. Koy.' }] }],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Haklısınız.', y: 1, cevap: 'Haklıyım tabii. Ama ne fayda.' }, { t: '(çay koy)', y: 0, cevap: 'Koy, evladım. Koy.' }] }],
       next: 'g7ara' },
 
     // Mini oyun (ara): ilanla salonu karşılaştır.
@@ -137,31 +139,37 @@ export const bolum7 = {
         kartlar: ['Gece üç: çatı kapısı açılır, bir şarkı uzaklaşır', 'Sabah yedi: ilk vapura biner', 'Simitçiye iki simit borcunu bozuk parayla öder', 'On dakika önce: Karaköy vapurunda görülür'],
         sonucMetni: { dogru: 'Dört satır. Kaan şu an ya gidiyor ya dönüyor. Yirmi dakikada bir.', yanlis: 'Borcu vapura binmeden ödemiş olamaz. Simitçi “sabah yediden beri” dedi.' } },
       choices: [
-        { t: 'Kaan’ın sabahı kâğıtta.', to: 'g4', sonuc: 'dogru', set: 'g7_sabah_tam', adim: 'e7_ilan.sabah' },
-        { t: 'Sıra karıştı.', to: 'g4', set: 'g7_sabah_yok' }] },
+        { t: 'Kaan’ın sabahı kâğıtta.', to: 'g4_r', sonuc: 'dogru', set: 'g7_sabah_tam', adim: 'e7_ilan.sabah' },
+        { t: 'Sıra karıştı.', to: 'g4_r', set: 'g7_sabah_yok' }] },
+
+    g4_r: { set: 'vapur', on: ['kaan'], lines: [
+      [N, 'Simitçi kâğıdına bakıyor. “Doğru” diyor. “Ödediği saat tam on.”', 'g7_sabah_tam'],
+      [N, 'Sıra karışık ama bir şey kesin: Kaan vapurda. Bir sonraki Karaköy vapuruna atlıyorsun.', 'g7_sabah_yok']],
+      next: 'g4' },
 
     g4: { set: 'vapur', on: ['kaan'], lines: [
-      [N, 'Simitçi kâğıdına bakıyor. “Doğru” diyor. “Ödediği saat tam on.”', 'g7_sabah_tam'],
-      [N, 'Sıra karışık ama bir şey kesin: Kaan vapurda. Bir sonraki Karaköy vapuruna atlıyorsun.', 'g7_sabah_yok'],
       [N, 'Karaköy vapurunun alt salonu. Çay ocağının yanında gri kapüşonlu biri duruyor. Önünde annenin vişne reçelinin boş kavanozu.'],
       [N, 'Kaan şarkı söylüyor. “Kırk iki basamak, otuz dokuzu kırık.” Kavanozun dibinde bozuk paralar birikmiş.'],
       [N, 'Bir teyze elli lira atıyor. Çay ocağındaki adam bir bardak çay uzatıyor. Kaan şarkıyı bitirince başını eğip teşekkür ediyor.'],
       [N, 'Sonra seni görüyor. Kavanozu kucaklıyor. Kaçacak gibi oluyor; vapurda kaçacak yer yok.'],
       ['kaan', 'Seksen yedi lira. Sabahtan beri. Simitçiye borcumu ödedim. Bu kavanozu da geri vereceğim, yıkayıp.']],
-      tepki: [{ satir: 6, secenekler: [{ t: 'Güzel söylüyorsun.', y: 1, cevap: 'Biliyorum. Ama sağ ol.' }, { t: 'Kaan...', y: 0, cevap: 'Biliyorum. Ablam ağlıyor.' }] }],
-      next: 'g4b' },
+      tepki: [{ satir: 4, secenekler: [{ t: 'Güzel söylüyorsun.', y: 1, cevap: 'Biliyorum. Ama sağ ol.' }, { t: 'Kaan...', y: 0, cevap: 'Biliyorum. Ablam ağlıyor.' }] }],
+      next: 'g4b_r' },
 
-    g4b: { set: 'vapur', on: ['kaan'], lines: [
+    g4b_r: { set: 'vapur', on: ['kaan'], lines: [
       [N, 'Yanına oturuyorsun. Kaan cebinden katlanmış bir kâğıt çıkarıyor. Borç listesi. En alta yeni bir satır eklemiş.'],
       [N, '“Zarf: almadım. Ödenmeyecek.” Altı iki kez çizilmiş.'],
       ['kaan', 'Dün gece sen inandın. Ben yine de gittim. Çünkü ben buradayken herkes bana bakacaktı. Sana da bakacaklardı.', 'k6_kaan_inan'],
-      ['kaan', 'Dün gece inanmadın. Kızmadım. Ben de kendime inanmıyorum bazen. Ama almadım.', 'k6_kaan_suphe'],
+      ['kaan', 'Dün gece inanmadın. Kızmadım. Ben de kendime inanmıyorum bazen. Ama almadım.', 'k6_kaan_suphe']],
+      next: 'g4b' },
+
+    g4b: { set: 'vapur', on: ['kaan'], lines: [
       [N, 'Vapur Haydarpaşa’nın önünden geçiyor. Kaan camdan dışarı bakıyor, sonra sesini alçaltıyor.'],
       ['kaan', 'Bir şey söyleyeceğim. Dün sabah çatıdaydım. Sen annenle çıktıktan sonra. Umut abi gelmeden önce.'],
       ['kaan', 'Biri merdiveni çıktı. Tık tık. Çatı kapısının aralığından baktım. Sivri burunlu ayakkabı. Elinde anahtar, kırmızı ipli. Gümüş yüzüğüyle kapına tık diye vurdu.'],
       ['kaan', 'Sonra ablamın kapısının kolunu indirdi. Telefonda biriyle konuşuyordu: “Kız uyuyor, hiçbir şey duymaz.” Ben duydum.'],
       [N, 'Kaan kavanozu dizlerinin arasında çeviriyor. Bir süre ikiniz de denize bakıyorsunuz.']],
-      tepki: [{ satir: 2, secenekler: [{ t: 'Biliyorum.', y: 1, cevap: 'Bilmiyorsun ama sağ ol.' }, { t: '(dinle)', y: 0 }] }],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Biliyorum.', y: 1, cevap: 'Bilmiyorsun ama sağ ol.' }, { t: '(dinle)', y: 0 }] }],
       next: 'g4c' },
 
     g4c: { set: 'vapur', on: ['kaan'], lines: [
@@ -192,21 +200,37 @@ export const bolum7 = {
       [N, 'İkisi de sana bakıyor. Bir an kimse konuşmuyor.']],
       ipucu: 'İki kişi aynı günü seninle geçirdi. Bu iskelede kimin yanında durduğunu ikisi de görecek.',
       choices: [
-        { t: 'Umut’un yanına geç, kulaklığın bir tarafını iste.', to: 'g7', set: 'iskele_umut', guven: { umut: +1 } },
-        { t: 'Ege’nin çizimini al, “Bunu saklıyorum” de.', to: 'g7', set: 'iskele_ege', guven: { ege: +1 } },
-        { t: 'İkisinin arasında dur, denize bak.', to: 'g7', set: 'iskele_deniz' }] },
+        { t: 'Umut’un yanına geç, kulaklığın bir tarafını iste.', to: 'g7_r', set: 'iskele_umut', guven: { umut: +1 } },
+        { t: 'Ege’nin çizimini al, “Bunu saklıyorum” de.', to: 'g7_r', set: 'iskele_ege', guven: { ege: +1 } },
+        { t: 'İkisinin arasında dur, denize bak.', to: 'g7_r', set: 'iskele_deniz' }] },
 
-    g7: { set: 'ev', mood: 'gece', on: ['ece', 'kaan?k7_kaan_eve'], lines: [
+    g7_r: { set: 'ev', mood: 'gece', on: [], lines: [
       [N, 'Umut kulaklığın bir tarafını sana uzatıyor. Martılar, vapur düdüğü, senin nefesin. “Bu kaydı kimseye vermeyeceğim” diyor.', 'iskele_umut'],
       [N, 'Ege çizimi katlamadan, düz tutarak sana veriyor. “Katlarsan kalbe benzemez” diyor. Hiçbir şey kalbe benzemiyor ama yine de kızarıyor.', 'iskele_ege'],
-      [N, 'Denize bakıyorsun. İkisi de bir süre senin baktığın yere bakıyor. Sonra Ege bir martıya laf atıyor, Umut gülüyor.', 'iskele_deniz'],
-      [N, 'Kapı açılınca Ece koridorda donup kalıyor. Kaan kavanozu uzatıyor: “Yıkadım.” Ece kavanozu almıyor, kardeşini alıyor.', 'k7_kaan_eve'],
-      ['kaan', 'Ödeştik. Sen bir saniye şüphelendin, ben bir gece kaçtım. Ödeştik.', 'k7_kaan_eve'],
-      [N, 'Ece’nin telefonuna Kaan’dan bir sesli mesaj düşüyor. Ece hoparlörü açıyor: “Abla. Ödeştik. Yarın dönüyorum. Ağlama.” Ece ağlıyor.', 'k7_kaan_birak'],
+      [N, 'Denize bakıyorsun. İkisi de bir süre senin baktığın yere bakıyor. Sonra Ege bir martıya laf atıyor, Umut gülüyor.', 'iskele_deniz']],
+      route: [['k7_kaan_eve', 'g7e'], ['', 'g7b']] },
+
+    g7e: { set: 'ev', mood: 'gece', on: ['ece', 'kaan'], soru: 'Ece’yle Kaan sarılıyor. Ne yapacaksın?', lines: [
+      [N, 'Kapı açılınca Ece koridorda donup kalıyor. Kaan kavanozu uzatıyor: “Yıkadım.” Ece kavanozu almıyor, kardeşini alıyor.'],
+      ['kaan', 'Ödeştik. Sen bir saniye şüphelendin, ben bir gece kaçtım. Ödeştik.'],
       [N, 'Annen valizini hazırlamış. Bir gün erken dönüyor. Buzdolabına, Ece’nin listesinin altına kendi numarasını yazmış: “Annen. Gece de ara.”', 'k6_anne_dogru'],
-      [N, 'Annen valizini hazırlamış. Saniye Teyze ona kayıp ilanını göstermiş. “Kuzen” diyor yalnızca, sana bakmadan. “Bana kuzen dedin.”', 'k6_anne_yalan']],
-      tepki: [{ satir: 4, secenekler: [{ t: '(gülümse)', y: 1 }, { t: 'Ödeştiniz.', y: 1, cevap: 'Ödeştik. Yazıyorum listeye.' }] }],
-      next: 'g8' },
+      [N, 'Annen valizini hazırlamış. Saniye Teyze ona kayıp ilanını göstermiş. “Kuzen” diyor yalnızca, sana bakmadan. “Bana kuzen dedin.”', 'k6_anne_yalan'],
+      [N, 'Annen kapıda sana sarılıyor, uzun uzun. “Bileti iptal etmedim” diyor kulağına. “Cumaya kadar düşün. Mavi oda bekliyor.”']],
+      tepki: [{ satir: 1, secenekler: [{ t: '(gülümse)', y: 1 }, { t: 'Ödeştiniz.', y: 1, cevap: 'Ödeştik. Yazıyorum listeye.' }] }],
+      ipucu: 'Bu gece iki kardeş kavuştu, bir anne gidiyor. Kimin yanında durduğun küçük ama görünür.',
+      choices: [
+        { t: 'Annenin valizini aşağı sen taşı.', to: 'g8', set: 'anne_valiz' },
+        { t: 'Ece’yle Kaan’ı yalnız bırak, mutfağa geçip çay koy.', to: 'g8', set: 'kardes_yalniz', guven: { ece: +1 } }] },
+
+    g7b: { set: 'ev', mood: 'gece', on: ['ece'], soru: 'Ece ağlıyor. Ne yapacaksın?', lines: [
+      [N, 'Ece’nin telefonuna Kaan’dan bir sesli mesaj düşüyor. Ece hoparlörü açıyor: “Abla. Ödeştik. Yarın dönüyorum. Ağlama.” Ece ağlıyor.'],
+      [N, 'Annen valizini hazırlamış. Bir gün erken dönüyor. Buzdolabına, Ece’nin listesinin altına kendi numarasını yazmış: “Annen. Gece de ara.”', 'k6_anne_dogru'],
+      [N, 'Annen valizini hazırlamış. Saniye Teyze ona kayıp ilanını göstermiş. “Kuzen” diyor yalnızca, sana bakmadan. “Bana kuzen dedin.”', 'k6_anne_yalan'],
+      [N, 'Annen kapıda sana sarılıyor, uzun uzun. “Bileti iptal etmedim” diyor kulağına. “Cumaya kadar düşün. Mavi oda bekliyor.”']],
+      ipucu: 'Ece’nin kardeşi yarın dönecek. Bu gece onun yanında kim kalacak?',
+      choices: [
+        { t: 'Annenin valizini aşağı sen taşı.', to: 'g8', set: 'anne_valiz' },
+        { t: 'Ece’nin yanına otur, mesajı bir daha dinleyin.', to: 'g8', set: 'ece_dinle', guven: { ece: +1 } }] },
 
     g8: { set: 'ev', mood: 'gece', son: true, on: ['ece'], lines: [
       [N, 'Gece on bir. Ece’nin telefonu çalıyor. Annesi. Ece bu sefer açıyor; hoparlörde değil ama sesi bütün salona yayılıyor.'],
@@ -218,7 +242,6 @@ export const bolum7 = {
       [N, 'Gece yarısı ilan siteden siliniyor. Tolga’nın profili de. Ama Ege her şeyi kaydetti.', 'k7_ilan_yayinla'],
       [N, 'Gece yarısı ilan hâlâ yayında. Takvimde Ocak ayı boş görünüyor. Tolga hiçbir şeyden haberi yokmuş gibi bir yorum yazmış: “Yakında hizmetinizdeyiz.”', 'k7_ilan_sakla'],
       [N, 'Tolga’dan bir mesaj: “Arabuluculuk başvurusu yapıldı. İki hafta sonra pazartesi, saat onda. Avukatınız da gelsin.”'],
-      [N, 'Annen kapıda sana sarılıyor, uzun uzun. “Bileti iptal etmedim” diyor kulağına. “Cumaya kadar düşün. Mavi oda bekliyor.”'],
       [N, 'Sabah yediyi on geçe kapı çalıyor. Kapıda kahverengi mantolu, topuzlu bir kadın duruyor. Elinde folyoyla örtülü kocaman bir tepsi.']],
       gelecek: 'Hülya Hanım kızını beyaz önlükle görmek istiyor. Ece’nin ya bir önlük bulması ya da bir buçuk yıllık yalanı annesinin yüzüne söylemesi lazım.' }
   }

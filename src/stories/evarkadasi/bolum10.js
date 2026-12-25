@@ -41,17 +41,20 @@ export const bolum10 = {
       [N, 'Uzun bir masanın altında bir el, dizinin üstünde bir kartviziti çeviriyor. Altın kabartmalı harfler.'],
       [N, 'Masanın öbür ucunda bir başka el, bir dosyanın köşesini sıkıca tutuyor. Dosyanın üstünde kalın harflerle tek kelime var: “Tolga.”'],
       [N, 'Duvardaki saat on. Arabulucu boğazını temizliyor.']],
-      next: 'j0' },
+      next: 'j0_r' },
 
-    j0: { set: 'resmi_daire', mood: G, bolum: 'Bölüm 10 · Masanın İki Ucu', on: ['tolga', 'ece', 'hulya', 'nevzat?nevzat_gel'], lines: [
+    j0_r: { set: 'resmi_daire', mood: G, bolum: 'Bölüm 10 · Masanın İki Ucu', on: ['tolga', 'ece', 'hulya', 'nevzat?nevzat_gel'], lines: [
       [N, 'Arabuluculuk Bürosu, dördüncü oda. Arabulucu Gülten Hanım masanın başında, gözlüğü burnunun ucunda. Pencereden Kadıköy’ün çatıları görünüyor.'],
       [N, 'Tolga ve genç avukatı bir uçta oturuyor. Tolga’nın takımı yeni, makosenleri parlak. Sakız çiğnemiyor; bugün çiğnemiyor.'],
       [N, 'Öbür uçta sen, Leyla, Ece ve Hülya Hanım. Saniye Teyze kapının yanında bir sandalyede, defteri dizlerinde. Umut onun yanında.'],
       [N, 'Kapı açılıyor. Şule, Nevzat Bey’i tekerlekli sandalyeyle içeri itiyor. Nevzat Bey yeğenine bakmıyor; masanın ortasına bakıyor.', 'nevzat_gel'],
       [N, 'Leyla dosyadan noter onaylı bir kâğıt çıkarıyor: vekâletin iptali. “Bu masada Tolga Bey’in amcası adına konuşma yetkisi yok” diyor.', 'noter_hastane'],
-      [N, 'Leyla, Nevzat Bey’in mavi tükenmezle yazdığı notu masaya koyuyor. Gülten Hanım notu yüksek sesle okuyor: “Benim evim, benim kiracılarım.”', 'saglik'],
+      [N, 'Leyla, Nevzat Bey’in mavi tükenmezle yazdığı notu masaya koyuyor. Gülten Hanım notu yüksek sesle okuyor: “Benim evim, benim kiracılarım.”', 'saglik']],
+      next: 'j0' },
+
+    j0: { set: 'resmi_daire', mood: G, on: ['tolga', 'ece', 'hulya', 'nevzat?nevzat_gel'], lines: [
       ['tolga', 'Amcam hasta. Ne yazdığını bilmiyor. Ben bu evi yıllardır ben yönetiyorum. Konu basit: kiracılar sözleşmenin dördüncü maddesini ihlal etti.']],
-      tepki: [{ satir: 4, secenekler: [{ t: '(Leyla’ya bak)', y: 0 }, { t: 'Yönetiyor mu?', y: 0, cevap: 'Yönetiyorum. Evet.' }] }],
+      tepki: [{ satir: 0, secenekler: [{ t: '(Leyla’ya bak)', y: 0 }, { t: 'Yönetiyor mu?', y: 0, cevap: 'Yönetiyorum. Evet.' }] }],
       next: 'j0b' },
 
     j0b: { set: 'resmi_daire', mood: G, on: ['tolga', 'ece', 'hulya'], lines: [
@@ -89,7 +92,7 @@ export const bolum10 = {
         { id: 'pasa', ad: 'Paşa’nın fotoğrafı', t: 'Saniye Teyze’nin kedisi, bir patisi havada.', sonuc: 'komik', tepki: 'Saniye Teyze kapının yanından “O da tanık” diyor. Gülten Hanım gülmemek için dudağını ısırıyor.' }],
         sonucMetni: { dogru: 'Gülten Hanım kalemini bırakıyor. Tolga ilk kez cevap vermiyor.', yanlis: 'Tolga’nın avukatı gülümsüyor. Masa bir an onların tarafına kayıyor.', komik: 'Oda bir saniye gülüyor. Sonra yine susuyor.' } },
       choices: [
-        { t: 'Tolga’yı gösterdin.', to: 'j2', sonuc: 'dogru', set: 'k10_suc_dogru', guven: { ece: +1, kaan: +1, umut: +1 }, adim: 'e10_masa.kanit' },
+        { t: 'Tolga’yı gösterdin.', to: 'j2_r', sonuc: 'dogru', set: 'k10_suc_dogru', guven: { ece: +1, kaan: +1, umut: +1 }, adim: 'e10_masa.kanit' },
         { t: 'Masa Tolga’nın tarafına kaydı.', to: 'j2b', set: 'j_yanlis' }] },
 
     j2b: { set: 'resmi_daire', mood: 'gergin', on: ['tolga', 'ece', 'hulya'], soru: 'Bir şansın daha var. Ne yapacaksın?', lines: [
@@ -97,19 +100,22 @@ export const bolum10 = {
       [N, 'Ece’nin elleri masanın altında titriyor. Hülya Hanım dudağını ısırıyor. Leyla dosyanın en önündeki sayfayı parmağıyla sana gösteriyor: salı sabahının saatleri.']],
       ipucu: 'Leyla’nın parmağı bir sayfanın üstünde. Bu masada çocuk değil, saatler konuşmalı.',
       choices: [
-        { t: 'İlanın dördüncü fotoğrafını Gülten Hanım’ın önüne koy: “Salı, on biri yirmi.”', to: 'j2', set: 'k10_suc_dogru', guven: { ece: +1, kaan: +1, umut: +1 }, adim: 'e10_masa.kanit' },
+        { t: 'İlanın dördüncü fotoğrafını Gülten Hanım’ın önüne koy: “Salı, on biri yirmi.”', to: 'j2_r', set: 'k10_suc_dogru', guven: { ece: +1, kaan: +1, umut: +1 }, adim: 'e10_masa.kanit' },
         { t: 'Bir şey diyemiyorsun. Başını eğ.', to: 'ep_bavul', set: 'k10_suc_yok', guven: { ece: -1 } }] },
 
-    j2: { set: 'resmi_daire', mood: G, on: ['tolga', 'ece', 'nevzat?nevzat_gel'], lines: [
+    j2_r: { set: 'resmi_daire', mood: G, on: ['tolga', 'ece', 'nevzat?nevzat_gel'], lines: [
       [N, 'Leyla telefonunu masaya koyuyor. “Bir kayıt daha var” diyor. Umut’un Duvar_5’i: zarfın yırtılma sesi, ıslık, kapı.', 'k2_kayit_sakla'],
       [N, 'Umut ayağa kalkıyor. “Kaydetmedim” diyor. “Ama duydum. Salı on biri yirmi, bir zarf yırtıldı, biri ıslık çaldı. Duvar incedir.”', 'k2_kayit_sil'],
       [N, 'Leyla bir kayıt daha açıyor. Merdivende Tolga’nın sesi: “Ben her şeyi çekerim. Anahtar bende.”', 'k8_tolga_kayit'],
-      [N, 'Leyla son kaydı açıyor. Gece yarısı, zincirli kapı: “Ece ve kardeşi gider. Yüzde on beş senin.” Tolga’nın avukatı müvekkiline bakıyor.', 'k9_teklif_kayit'],
+      [N, 'Leyla son kaydı açıyor. Gece yarısı, zincirli kapı: “Ece ve kardeşi gider. Yüzde on beş senin.” Tolga’nın avukatı müvekkiline bakıyor.', 'k9_teklif_kayit']],
+      next: 'j2' },
+
+    j2: { set: 'resmi_daire', mood: G, on: ['tolga', 'ece', 'nevzat?nevzat_gel'], lines: [
       [N, 'Tolga uzun süre susuyor. Sonra elini ceketinin iç cebine sokuyor ve masaya beyaz bir zarf koyuyor. Üstünde senin el yazın: “Kira, Ekim.”'],
       ['tolga', 'Güvende dursun diye aldım. Kayboluyordu evde. Ben de... bir borç ödedim. Geri koyacaktım.'],
       [N, 'Sonra öbür cebinden kırmızı ipli bir anahtar çıkarıp amcasının önüne bırakıyor. Nevzat Bey anahtara bakıyor, yeğenine bakmıyor.', 'nevzat_gel'],
       [N, 'Sonra öbür cebinden kırmızı ipli bir anahtar çıkarıp masanın ortasına bırakıyor. Leyla anahtarın fotoğrafını çekip Şule’ye yolluyor.', '!nevzat_gel']],
-      tepki: [{ satir: 5, secenekler: [{ t: 'Güvende mi?!', y: 0, cevap: 'Güvende. Evet.' }, { t: '(zarfa bak)', y: 0 }] }],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Güvende mi?!', y: 0, cevap: 'Güvende. Evet.' }, { t: '(zarfa bak)', y: 0 }] }],
       next: 'j3' },
 
     j3: { set: 'resmi_daire', mood: G, on: ['tolga', 'ece'], soru: 'Tutanağa ne eklensin?', lines: [
@@ -130,19 +136,22 @@ export const bolum10 = {
       ['hulya', 'Oğlumun fotoğraflarını çekti. Ama bir de Nevzat Bey var. O adam bu çocuğun amcası.']],
       ipucu: 'Şikâyet Tolga’yı hesaba çeker ama bir aileyi mahkemeye taşır. Affetmek Nevzat Bey’i korur, ama Tolga’nın yaptığı yanına kalabilir.',
       choices: [
-        { t: '“Şikâyetçiyim. Konut dokunulmazlığı. Savcılık baksın.”', to: 'j5', set: 'k10_tolga_sikayet', guven: { ece: +1 },
+        { t: '“Şikâyetçiyim. Konut dokunulmazlığı. Savcılık baksın.”', to: 'j5_r', set: 'k10_tolga_sikayet', guven: { ece: +1 },
           buyuk: 'Tolga’dan şikâyetçi oldun. Yaptığı yanına kalmayacak.' },
-        { t: '“Şikâyet etmeyeceğim. Nevzat Bey’in hatırına. Ama bir daha bu binaya gelmesin.”', to: 'j5', set: 'k10_tolga_affet', guven: { nevzat: +1 },
+        { t: '“Şikâyet etmeyeceğim. Nevzat Bey’in hatırına. Ama bir daha bu binaya gelmesin.”', to: 'j5_r', set: 'k10_tolga_affet', guven: { nevzat: +1 },
           buyuk: 'Nevzat Bey’in hatırına Tolga’yı şikâyet etmedin.' }] },
 
-    j5: { set: 'apartman', mood: G, on: ['ece', 'kaan', 'hulya', 'saniye'], lines: [
+    j5_r: { set: 'apartman', mood: G, on: ['ece', 'kaan', 'hulya', 'saniye'], lines: [
       [N, 'Leyla dilekçeyi akşam veriyor. Tolga’nın avukatı çantasını toplarken Tolga’ya bakmıyor bile.', 'k10_tolga_sikayet'],
-      [N, 'Tolga çıkarken kapıda duraksıyor. “Teşekkür ederim” diyor, amcasına değil sana. Sonra gidiyor; makosenleri bu sefer ses çıkarmıyor.', 'k10_tolga_affet'],
+      [N, 'Tolga çıkarken kapıda duraksıyor. “Teşekkür ederim” diyor, amcasına değil sana. Sonra gidiyor; makosenleri bu sefer ses çıkarmıyor.', 'k10_tolga_affet']],
+      next: 'j5' },
+
+    j5: { set: 'apartman', mood: G, on: ['ece', 'kaan', 'hulya', 'saniye'], lines: [
       [N, 'Öğleden sonra Lale Apartmanı’nın merdiveni insan dolu. Saniye Teyze ikinci kat sahanlığında çay dağıtıyor. Paşa basamakları teftiş ediyor.'],
       [N, 'Kaan basamakta oturuyor, elinde Arka Oda’nın gitaristinden ödünç bir kahon. Hülya Hanım telefonu kapatıp oğlunun yanına oturuyor.'],
       ['hulya', 'Baban dershane parasını geri almış. Kendisi gidip. Bir şey daha söyledi: “Dönmek isterse dönsün. İstemezse...” Cümleyi bitiremedi.'],
       ['kaan', 'Leman Hoca martta sınav var diyor. Müzik lisesi. Burada. İstanbul’da.']],
-      tepki: [{ satir: 5, secenekler: [{ t: 'Gir o sınava!', y: 1, cevap: 'Giriyorum. Herhalde. Bakalım.' }, { t: '(gülümse)', y: 0 }] }],
+      tepki: [{ satir: 3, secenekler: [{ t: 'Gir o sınava!', y: 1, cevap: 'Giriyorum. Herhalde. Bakalım.' }, { t: '(gülümse)', y: 0 }] }],
       route: [['k6_kaan_inan', 'j5k'], ['', 'j5kx']] },
 
     j5k: { set: 'apartman', mood: G, on: ['kaan', 'hulya'], soru: 'Kaan sana soruyor: “Kalayım mı?”', lines: [

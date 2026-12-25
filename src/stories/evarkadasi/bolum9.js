@@ -151,20 +151,22 @@ export const bolum9 = {
       [N, 'Ege’nin elleri tezgâhta, bir parmak ötede. Kahve ve kurşun kalem kokuyor. Köpükteki kalp yavaşça dağılıyor.']],
       ipucu: 'Ege sana dört yılın kalbini yaptı. Ne dediğin, pazartesiden sonra hangi kapının açık kalacağını da belirler.',
       choices: [
-        { t: 'Elini onun elinin üstüne koy: “Ben de bekliyordum.”', to: 'i4', set: 'ege_ask', guven: { ege: +2 } },
-        { t: '“Pazartesiden sonra konuşalım. Söz.”', to: 'i4', set: 'ege_bekle', guven: { ege: +1 } },
-        { t: '“Sen benim en iyi arkadaşımsın, Ege.”', to: 'i4', set: 'ege_dost' }] },
+        { t: 'Elini onun elinin üstüne koy: “Ben de bekliyordum.”', to: 'i4_r', set: 'ege_ask', guven: { ege: +2 } },
+        { t: '“Pazartesiden sonra konuşalım. Söz.”', to: 'i4_r', set: 'ege_bekle', guven: { ege: +1 } },
+        { t: '“Sen benim en iyi arkadaşımsın, Ege.”', to: 'i4_r', set: 'ege_dost' }] },
 
-    i4: { set: 'ev', mood: 'gece', on: ['umut'], adim: 'e9_dosya.duvar', lines: [
+    i4_r: { set: 'ev', mood: 'gece', on: ['umut'], lines: [
       [N, 'Ege kızarıyor, sonra gülüyor. Önlüğünü ilk kez doğru bağlıyor. “Bunu yazmam lazım” diyor. “Peçeteye değil.”', 'ege_ask'],
       [N, 'Ege başını sallıyor. “Pazartesi” diyor. “Dört saat sonra.” Fincanı yıkarken ıslık çalıyor.', 'ege_bekle'],
       [N, 'Ege bir an duruyor. Sonra gülümsüyor; biraz geç ama gerçek. “En iyi arkadaş” diyor. “Bu da bir kalp. Başka türlü.”', 'ege_dost'],
       [N, 'Gece. Balkondasın. Bir karış ötede Umut, elinde dizüstüyle. Ekranda yedi dosya: Duvar_1’den Duvar_7’ye.', 'k2_kayit_sakla'],
-      ['umut', 'Duvar_5. Salı, on biri yirmi. Dinle. Bir zarfın yırtılma sesi. Sonra ıslık. Sonra kapı.', 'k2_kayit_sakla'],
+      ['umut', 'Duvar_5. Salı, on biri yirmi. Dinle. Bir zarfın yırtılma sesi. Sonra ıslık. Sonra kapı.', 'k2_kayit_sakla']],
+      next: 'i4' },
+
+    i4: { set: 'ev', mood: 'gece', on: ['umut'], adim: 'e9_dosya.duvar', lines: [
       [N, 'Gece. Balkondasın. Bir karış ötede Umut, elinde boş bir kupa. Dizüstü kapalı.', 'k2_kayit_sil'],
       ['umut', 'Kaydetmedim. Sen istemedin. Ama salı sabahı duydum. Bir zarfın yırtılması, ıslık, kapı. Masada bunu kendi ağzımla söylerim.', 'k2_kayit_sil'],
       ['umut', 'Babam radyoda ses teknisyeniydi. Derdi ki insan en çok kaydetmediği sesleri hatırlar. Haklıymış.']],
-      tepki: [{ satir: 4, secenekler: [{ t: '(dinle)', y: 1 }, { t: 'Teşekkür ederim.', y: 1, cevap: 'Daha bitmedi. Bir şey daha söyleyeceğim.' }] }],
       next: 'i4b' },
 
     i4b: { set: 'ev', mood: 'gece', on: ['umut'], soru: 'Umut’a ne diyeceksin?', lines: [
