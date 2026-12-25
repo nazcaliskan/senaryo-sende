@@ -24,11 +24,35 @@ import { N } from '../_ortak.js';
 //   kamera_kapat / kamera_yuzles / kamera_bos      vapurda Ekin'i çekmeye çalışan öğrenci
 //   sarp_yanak / sarp_plak / sarp_sonra            çarşıda Sarp (babasıyla toplantıya gidiyor)
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g7soguk (gişenin önünde gri kapüşon); görev o7_vapur, yan o7_yan.
+//   g1b süreli karar (varsayılan kamera_bos). g2 bölündü (g2b: Ekin anlatıyor). g7ara (ara): vapur yalpalayınca Ekin'in cebinden düşenler -> g7_cep_tam / g7_cep_eksik (g3'te anılır)
+//   g3 bölündü (g3b: martılar, zarf). g7sira (sıra): Remzi Usta'nın hamur usulü, Ekin'in ilk gecesinden -> g7_hamur_tam / g7_hamur_yarim (g5'te anılır)
+//   g7c -> g7sohbet (sohbet): akşam Haydar Bey tek parmakla yazıyor -> g7_haydar_yakin / g7_haydar_kisa (g8'de anılır)
+//   g7'deki Nurten Abla telefonu anlatıcıya alındı. Gizeme yeni delil eklenmedi; oyunların içeriği tarafsız.
 export const cast = {};
 
 export const bolum7 = {
-  start: 'g00',
+  start: 'g7soguk',
+  onceki: [
+    ['Ekin’in “Babama” zarfı hâlâ ortada.'],
+    ['Kuzey Gecesi’nde Sarp’ın kabinine çıktın.', 'dans_sarp'],
+    ['Kuzey Gecesi’nde Ilgaz’ı pistin ortasına çektin.', 'dans_ilgaz'],
+    ['Su’nun sırrı: Nişantaşı değil, Esenyurt. Kahve içmiyor, kahve yapıyor.', 'g6_su_sir'],
+    ['Gece Ekin yazdı: “Altıda iskele. Yalnız gel.”']],
+  gorevler: [
+    { id: 'o7_vapur', ad: 'İlk vapur', alt: 'Ekin bir vapurluk zaman verdi. Karaköy’e gidip gelene kadar.',
+      adimlar: [{ id: 'kamera', ad: 'Ekin’i kameradan koru' }, { id: 'cep', ad: 'Ekin’in düşürdüklerini topla' }, { id: 'hamur', ad: 'Usta’nın usulünü dinle' }, { id: 'zarf', ad: '“Babama” zarfına karar ver' }], gerek: 3,
+      odul: { set: 'o7_vapur', not: 'Ekin’in telefonunda yeni bir kişi: “214.”' } },
+    { id: 'o7_yan', ad: 'İskeledeki baba', yan: true, alt: 'Haydar Bey her sabah martılara simit atıyor. Bugün de.',
+      adimlar: [{ id: 'haydar', ad: 'Haydar Bey’e bir şey söyle' }, { id: 'aksam', ad: 'Akşam Haydar Bey’in mesajına cevap ver' }],
+      odul: { not: 'Haydar Bey’in telefonunda senin adın: “Ekin’in arkadaşı.”' } }],
   nodes: {
+    g7soguk: { set: 'iskele', mood: 'safak', soguk: true, lines: [
+      [N, 'Saat altıya dört var. İskelenin gişesinin önünde biri duruyor, bilet almıyor.'],
+      [N, 'Gri kapüşonlu, elinde iki kâğıt bardak çay. Birinin üstünde kalemle bir kaktüs çizili.'],
+      [N, 'Üç adım kala dönüyor.']],
+      next: 'g00' },
+
     g00: { set: 'sokak', mood: 'gece', bolum: 'Bölüm 7 · Şafak Seferi', on: [], next: 'g0', lines: [
       [N, 'Saat 04:50. Ekin “altıda iskele, yalnız gel” dedi ve sen taksi arıyorsun. Uygulama dönüp duruyor. Bu saatte kimse kimseyi almak istemiyor.'],
       [N, 'Yangın merdiveninden çıkarken arkana bakıyorsun. Danışmanın camında Nurten Abla’nın topuzu. Başını kaldırmıyor, ama kalemi bulmacanın üstünde bir an duruyor.'],
@@ -93,16 +117,21 @@ export const bolum7 = {
       [N, 'Ekin hâlâ görmüyor, uzaklaşan Kadıköy’e bakıyor. Elleri çay bardağının etrafında, babasının pastayı tuttuğu gibi.'],
       [N, 'Bir hafta önce Moda’da bir banka oturmuştun ve deniz tarafından biri seni çekmişti. Altı bin kişi gördü, fırının adresi yayıldı. Bir deklanşör sesi bir hayatı ne kadar değiştirebilir?'],
       [N, 'Öğrencinin parmağı ekranın üstünde bekliyor. Ne yapacaksın?']],
+      sure: 8,
       ipucu: 'Bir kamera, bir yüz, bir saniye. Ekin’i korumanın birden fazla yolu var. Her biri bir başkasıyla da bir şey yapar.',
       choices: [
-        { t: 'Kalk, öğrenciyle Ekin’in arasına otur. Sırtını kameraya ver.', to: 'g2', set: 'kamera_kapat', guven: { ekin: +1 } },
-        { t: 'Öğrencinin yanına git: “Bir saniye. Çekmeden önce: sen de bir şey saklıyor musun?”', to: 'g2', set: 'kamera_yuzles' },
-        { t: 'Hiçbir şey yapma. Belki çekmeyecek.', to: 'g2', set: 'kamera_bos', guven: { ekin: -1 } }] },
+        { t: 'Kalk, öğrenciyle Ekin’in arasına otur. Sırtını kameraya ver.', to: 'g2', set: 'kamera_kapat', guven: { ekin: +1 }, adim: 'o7_vapur.kamera' },
+        { t: 'Öğrencinin yanına git: “Bir saniye. Çekmeden önce: sen de bir şey saklıyor musun?”', to: 'g2', set: 'kamera_yuzles', adim: 'o7_vapur.kamera' },
+        { t: 'Hiçbir şey yapma. Belki çekmeyecek.', to: 'g2', set: 'kamera_bos', guven: { ekin: -1 }, varsayilan: true, adim: 'o7_vapur.kamera' }] },
 
     g2: { set: 'vapur', mood: 'safak', on: ['ekin'], lines: [
       [N, 'Yer değiştirip Ekin’in önüne, kameranın açısına oturuyorsun. Ekin anlıyor. Masanın altında elini bulup bir kere sıkıyor. Öğrenci telefonu indirip iç çekiyor.', 'kamera_kapat'],
       [N, 'Öğrencinin yanına oturup soruyorsun. Çocuk kızarıyor: “Ne? Ben sadece...” Susuyor. “Benim de var. Herkesin var.” Telefonu çantaya koyuyor ve bir sonraki iskelede, inmesi gerekmezken iniyor.', 'kamera_yuzles'],
       [N, 'Hiçbir şey yapmıyorsun. Öğrencinin parmağı ekrana dokunuyor. Ekin bir şey sezip dönüyor, telefonu görüyor. Kapüşonu geçirip pencereye dönüyor. Yeniden konuşması uzun sürüyor.', 'kamera_bos'],
+      [N, 'Vapur iskeleden çıkarken bir dalgaya bindiriyor. Salon yalpalıyor, Ekin’in cebinden bir şeyler sıralara saçılıyor.']],
+      next: 'g7ara' },
+
+    g2b: { set: 'vapur', mood: 'safak', on: ['ekin'], lines: [
       [N, 'İlk vapurun salonu neredeyse boş. Sıralar soğuk, camlar buğulu. Çaycı önce kendi çayını içiyor. Adalet.'],
       [N, 'En arkadaki sıraya oturuyorsunuz, Ekin pencere tarafında. Kapüşonunu indirdiğinde saçlarının gerçekten kısa olduğunu görüyorsun. Makas izleri, bir yerde neredeyse kafa derisine kadar inmiş.'],
       ['ekin', 'Kendim kestim. Ayna yoktu. Usta’nın fırınında bir teneke vardı, ona baktım. Sen gelmeden önce bir kuaföre gidecektim. Gitmedim. Para.'],
@@ -126,6 +155,33 @@ export const bolum7 = {
         { t: '“Vakıf bunu öğrendi. Belge istedi. Ne yapacaksın?”', to: 'g3', set: 'ekin_borc', guven: { ekin: +1 } },
         { t: '“Baban. Ona ne zaman söyleyeceksin?”', to: 'g3', set: 'ekin_baba', guven: { ekin: -1 } }] },
 
+    // Mini oyun (ara): vapur yalpalayınca Ekin'in cebinden düşenler.
+    g7ara: { set: 'vapur', mood: 'safak', lines: [
+      [N, 'Ekin eğilmeye çalışıyor ama öğrenci hâlâ salonda, kapüşonunu indirmek istemiyor. Sana bakıyor.'],
+      [N, 'Üç şey düştü. Biri yuvarlandı, biri kaydı, biri uçtu.']],
+      ipucu: 'Yuvarlanan şey sıraların altına gider, kayan şey kırmızı halıda kalır, uçan şey cama yapışır.',
+      oyun: { tur: 'ara', soru: 'Ekin’in cebinden düşen üç şeyi bul.', gerek: 3, hak: 3,
+        noktalar: [
+          { yer: 'sol_sira', ad: 'Ahşap sıra', t: 'Sıranın altında küçük, plastik bir kaktüs: Profesör anahtarlığı. Şapkası yamuk.' },
+          { yer: 'koridor', ad: 'Kırmızı halı', t: 'Halıda bir vapur bileti, iki kere katlanmış. Dönüş bileti. Ekin dönmeyi düşünmüş.' },
+          { yer: 'sag_sira', ad: 'Sağdaki sıra', t: 'Sıranın kenarında bir mandalina. Kabuğunda tükenmezle yazılmış: “S.H.” Saniye Hanım koymuş olmalı.' },
+          { yer: 'can', ad: 'Can simidi', bos: true, t: 'Can simidinin üstünde “Kadıköy-Karaköy” yazıyor. Kimse cebine sığdıramaz.' },
+          { yer: 'saat', ad: 'Duvar saati', bos: true, t: 'Saat altıyı iki geçiyor. Saat düşmez, ama zaman kayıyor.' }],
+        sonucMetni: { tamam: 'Anahtarlık, bilet, mandalina. Ekin üçünü avucuna alıp bir süre bakıyor.', eksik: 'Bir şey eksik. Ekin “Boş ver” diyor, ama gözü sıraların altında.' } },
+      choices: [
+        { t: 'Ekin’in düşürdükleri toplandı.', to: 'g7ara_iyi', sonuc: 'tamam', set: 'g7_cep_tam', adim: 'o7_vapur.cep' },
+        { t: 'Bir şey kayıp kaldı.', to: 'g7ara_kotu', set: 'g7_cep_eksik' }] },
+
+    g7ara_iyi: { set: 'vapur', mood: 'safak', on: ['ekin'], lines: [
+      ['ekin', 'Dönüş bileti. Gördün. Tamam, aldım. Dönebilirim diye.'],
+      [N, 'Ekin mandalinayı ikiye bölüp yarısını sana uzatıyor. Saniye Hanım’ın harfleri ikiye ayrılıyor: S ve H.']],
+      next: 'g2b' },
+
+    g7ara_kotu: { set: 'vapur', mood: 'safak', on: ['ekin'], lines: [
+      ['ekin', 'Boş ver. Bir şey eksik olsun. Alışkınım.'],
+      [N, 'Ekin kapüşonunu biraz daha indiriyor. Vapurun motoru sıraların içinden geçiyor.']],
+      next: 'g2b' },
+
     g3: { set: 'vapur_guverte', mood: 'safak', on: ['ekin'], lines: [
       [N, 'Ekin uzun süre pencereye bakıyor. “Kim yazdı bilmiyorum. Ama kim gördü, biliyorum. Bir sabah, saat beşte biri fırına dünden kalan ucuz ekmekten almaya geldi. Üstümde önlük vardı. Bana baktı. Ben ona baktım.”', 'ekin_ihbar'],
       [N, '“Elinde telefon vardı, bir hikâye çekiyordu galiba. Beni görünce hemen indirdi. Korktu. Ben sadece günaydın dedim. Cevap vermedi. Bir hafta sonra Fısıltı yazdı.”', 'ekin_ihbar'],
@@ -133,6 +189,10 @@ export const bolum7 = {
       [N, 'Ekin başını sallıyor. “Biliyorum, Sarp söyledi. Sorma.” Cebinden bir hesap kâğıdı çıkarıyor: “Kalan borç. Fırınla kırk bir hafta. İki işle yirmi. Ocakta dilekçe verirsem, vakıf beklerse, mezun olmadan biter. Beklemezse...” Kâğıdı katlıyor: “Beklemez.”', 'ekin_borc'],
       [N, 'Ekin’in yüzü kapanıyor. “Ne zaman mı? Üç metre. İskelede üç metre yürüyemedim. Bir yıl her pazar ‘burs yattı baba’ dedim. Bilmiyorum. Belki hiç.” Pencereye dönüyor: “Sorduğun için kızmıyorum. Cevabım yok sadece.”', 'ekin_baba'],
       [N, 'İçerisi çok sıcak geldiği için Ekin dışarı çıkmak istiyor ve güvertede, vapurun kıç tarafında korkuluğun yanında duruyorsunuz. Martılar dümen suyunda dönüyor, köpüğün içine dalıp çıkıyor.'],
+      [N, 'Ekin korkuluğa yaslanıp ellerine bakıyor. “Fırında ilk gece Usta bana bir şey öğretti” diyor.']],
+      next: 'g7sira' },
+
+    g3b: { set: 'vapur_guverte', mood: 'safak', on: ['ekin'], lines: [
       [N, 'Ekin cebinden yarım bir simit çıkarıp bir parça koparıyor ve havaya atıyor. Bir martı havada kapıyor. Ekin gülümsüyor, babasının iskeledeki gülüşünün aynısıyla, ve ikisi de bunu bilmiyor.'],
       ['ekin', 'Babam da martılara simit atıyordu. İskelede. Gördüm. Bir parçayı atmadan önce bir saniye bekliyordu. Hep öyle yapar. Tavuklara yem atarken de. Yere düşmesin diye.'],
       [N, 'Cebindeki kahverengi zarfın, bandı hâlâ yapışık “Babama”nın köşesi ceketinin içinden seni dürtüyor.'],
@@ -143,13 +203,37 @@ export const bolum7 = {
       [N, 'Güvertenin öbür ucunda bir adam balık yemi atınca martılar ona dönüyor, sonra yine size. Biri korkuluğa, Ekin’in elinin yanına konup parmaklarına bakıyor. Ekin kıpırdamıyor ve martı havalanıyor.'],
       ['ekin', 'Köyde bir karga vardı. Kanadı kırık. Ona Profesör dedim. Gözlüklü gibi bakıyordu. İyileşince gitti. Hiç dönmedi. Kaktüse aynı adı koydum çünkü kaktüs gidemez. Saçma.'],
       [N, 'Rüzgâr Ekin’in kısa saçlarını dağıtıyor. Elini cebine sokup bir şey arıyor, bulamıyor. Belki bir kalem, üç renkli kalemlerinden biri.'],
+      [N, 'Sonra salonda topladığın anahtarlığı hatırlayıp cebine dokunuyor. Profesör orada. Bir şey kaybolmamış.', 'g7_cep_tam'],
+      [N, 'Vapurda düşenlerden biri hâlâ salonda bir sıranın altında. Ekin aramaktan vazgeçiyor.', 'g7_cep_eksik'],
       [N, 'Ekin korkuluğun üstüne parmağıyla bir çan eğrisi çiziyor, ortasına bir nokta, en ucuna bir nokta koyuyor. “Sarp en uçta. Ben ortada sanıyordum kendimi. Meğer ben de uçtaymışım. Öbür uçta.”'],
       [N, 'Vapur Karaköy’e yaklaşırken Galata Kulesi grinin içinden beliriyor. Ekin zarfın durduğu cebine bakıyor. Ne yapacaksın?']],
       ipucu: 'Ekin sana bir karar bırakmıştı. Şimdi karşında. Zarfı ona geri vermek, sözüne sadık kalıp saklamak ya da onu bugün babasına doğru itmek. Hepsi Ekin’le aranızdaki bağı değiştirir.',
       choices: [
-        { t: 'Zarfı çıkar, Ekin’in eline koy: “Bu senin. Sen ver. Ne zaman istersen.”', to: 'g4', set: 'zarf_geri', guven: { ekin: +1 } },
-        { t: 'Zarfı cebinde tut: “Bana bıraktın. Zamanı gelince ben vereceğim. Söz.”', to: 'g4', set: 'zarf_tut' },
-        { t: '“Bugün ver. Baban iskelede. Üç metre. Ben yanında yürürüm.”', to: 'g4', set: 'baba_bugun', guven: { ekin: -1 } }] },
+        { t: 'Zarfı çıkar, Ekin’in eline koy: “Bu senin. Sen ver. Ne zaman istersen.”', to: 'g4', set: 'zarf_geri', guven: { ekin: +1 }, adim: 'o7_vapur.zarf' },
+        { t: 'Zarfı cebinde tut: “Bana bıraktın. Zamanı gelince ben vereceğim. Söz.”', to: 'g4', set: 'zarf_tut', adim: 'o7_vapur.zarf' },
+        { t: '“Bugün ver. Baban iskelede. Üç metre. Ben yanında yürürüm.”', to: 'g4', set: 'baba_bugun', guven: { ekin: -1 }, adim: 'o7_vapur.zarf' }] },
+
+    // Mini oyun (sıra): Remzi Usta'nın hamur usulü.
+    g7sira: { set: 'vapur_guverte', mood: 'safak', on: ['ekin'], lines: [
+      ['ekin', 'Usta ilk gece hiçbir şey sormadı. Neden geldin, nerelisin. Sadece usulü anlattı. Bir kere.'],
+      [N, 'Ekin parmaklarıyla korkuluğa görünmez bir hamur yoğuruyor. Sanki bir kere daha anlatırsa usul yerine oturacak.']],
+      ipucu: 'Usta der ki: önce maya uyanır, ılık suda. Sonra un. Yoğrulur. Hamur dinlenirken kimse konuşmaz. Sonra şekil, sonra fırın. En son “Kolay gelsin.”',
+      oyun: { tur: 'sira', soru: 'Usta’nın usulünü sırala.', hata: 2,
+        kartlar: ['Mayayı ılık suda uyandır', 'Unu ekle, yoğur', 'Hamur dinlenirken konuşma', 'Şekil ver', 'Fırına sür', 'Kapıdan çıkana “Kolay gelsin” de'],
+        sonucMetni: { dogru: 'Altı adım. Ekin son adımda gülüyor: “Usta bunu bana söyletmek için iki gece bekledi.”', yanlis: 'Hamur dinlenmeden şekil verilmez. Ekin başını sallıyor: “Usta duysa fırından atardı.”' } },
+      choices: [
+        { t: 'Usta’nın usulü tamam.', to: 'g7sira_iyi', sonuc: 'dogru', set: 'g7_hamur_tam', adim: 'o7_vapur.hamur' },
+        { t: 'Usul karıştı.', to: 'g7sira_kotu', set: 'g7_hamur_yarim' }] },
+
+    g7sira_iyi: { set: 'vapur_guverte', mood: 'safak', on: ['ekin'], lines: [
+      ['ekin', 'Hamur dinlenirken kimse konuşmaz. Ben bir haftadır dinleniyorum galiba.'],
+      [N, 'Ekin bunu bir şaka gibi söylüyor ama gülmüyor. Martılar vapurun peşinde.']],
+      next: 'g3b' },
+
+    g7sira_kotu: { set: 'vapur_guverte', mood: 'safak', on: ['ekin'], lines: [
+      ['ekin', 'Olsun. Ben de ilk gece karıştırdım. Usta bir şey demedi, sadece hamuru baştan yoğurdu.'],
+      [N, 'Ekin ellerini cebine sokuyor. Usulün yarısı rüzgârda kalıyor.']],
+      next: 'g3b' },
 
     g4: { set: 'vapur_guverte', mood: 'safak', on: ['ekin'], lines: [
       [N, 'Zarfı Ekin’in avucuna koyuyorsun. Ekin bir süre ona bakıp kapüşonlunun cebine sokuyor ve elini cebin üstüne bastırıyor. “Ağır. Senin cebinde daha hafifti galiba.”', 'zarf_geri'],
@@ -179,6 +263,8 @@ export const bolum7 = {
       [N, 'Vapur Kadıköy iskelesine yanaşırken güneş çoktan doğmuş. İskele artık kalabalık. İşe gidenler, okula gidenler ve simitçinin tablasının önünde uzayan bir kuyruk var.'],
       [N, 'Ekin vapurun kapısının önünde, inen kalabalığın arasında kapüşonunu başına geçiriyor. Sen yanındasın. Halatlar bağlanıyor, rampa iniyor.'],
       [N, 'Ekin’in elleri kapüşonlunun cebinde bir şeyi sıkıyor, ya zarfı ya kendi yumruğunu. Rampanın demirleri ayaklarınızın altında takırdıyor.'],
+      [N, 'Usta’nın usulü aklına geliyor: hamur dinlenirken kimse konuşmaz. Ekin de konuşmuyor. Dinleniyor belki.', 'g7_hamur_tam'],
+      [N, 'Usta’nın usulünün yarısını hatırlıyorsun. Ekin’in yüzünde öbür yarısı var: korku.', 'g7_hamur_yarim'],
       [N, 'Ve iskelenin ucunda, her sabahki gibi, kahverengi ceket ve kır bıyık. Haydar Bey. Martılara simit atıyor, her parçadan önce bir saniye bekliyor.'],
       [N, 'Ona pansiyonda kalmasını yazmıştın, o da hep beklerim demişti. Beklememiş. Ya da beklemeyi her sabahki gibi iskelede yapmayı seçmiş.', 'haydar_haber'],
       [N, 'Simitçinin tablasının önündeki kuyrukta bir çocuk annesinin elini çekiştirip martıları gösteriyor. Bir vapur daha yanaşıyor ve düdüğü iskelenin bütün tahtalarını titretiyor.'],
@@ -214,9 +300,9 @@ export const bolum7 = {
       [N, 'Zarf artık Ekin’in cebinde, seninkinde yalnızca bir simit parçası var. Haydar Bey’in gözleri senin yüzünde, Ekin’den haber bekliyor. Ne diyeceksin?', '!zarf_tut']],
       ipucu: 'Haydar Bey bir şey sezdi. Ona doğruyu söylemek, susmak ya da Ekin’in mektubunu şimdi vermek. Bu babanın bu haftayı nasıl bitireceğini değiştirir.',
       choices: [
-        { t: '“Ekin’i gördüm. Az önce. İyi. Saçlarını kesmiş. Size gelecek.”', to: 'g7b', set: 'haydar_gordum', guven: { ekin: -1 } },
-        { t: '“Haber yok. Ama yakın. Hissediyorum.”', to: 'g7b', set: 'haydar_soyleme', guven: { ekin: +1 } },
-        { t: 'Kahverengi zarfı çıkar, uzat: “Ekin bunu size yazdı.”', to: 'g7b', set: 'babama_verdi', if: 'zarf_tut', guven: { ekin: -1 }, toast: 'Haydar Bey zarfı iki eliyle aldı.' }] },
+        { t: '“Ekin’i gördüm. Az önce. İyi. Saçlarını kesmiş. Size gelecek.”', to: 'g7b', set: 'haydar_gordum', guven: { ekin: -1 }, adim: 'o7_yan.haydar' },
+        { t: '“Haber yok. Ama yakın. Hissediyorum.”', to: 'g7b', set: 'haydar_soyleme', guven: { ekin: +1 }, adim: 'o7_yan.haydar' },
+        { t: 'Kahverengi zarfı çıkar, uzat: “Ekin bunu size yazdı.”', to: 'g7b', set: 'babama_verdi', if: 'zarf_tut', guven: { ekin: -1 }, toast: 'Haydar Bey zarfı iki eliyle aldı.', adim: 'o7_yan.haydar' }] },
 
     g7b: { set: 'sokak', on: ['sarp'], lines: [
       [N, 'Haydar Bey elini ağzına götürüyor. “Gördün mü? Şimdi mi? Burada mı?” Her yüze bakıyor. “Saçını mı kesmiş?” Hem gülüyor hem ağlıyor. “Gelecek. Gelecek. Tamam. Ben beklerim.”', 'haydar_gordum'],
@@ -246,17 +332,17 @@ export const bolum7 = {
       [N, 'Bir kahvecinin önündeki taburede, duvarın dibinde oturuyorsun. Önünde dokunulmamış bir Türk kahvesi, elinde telefonun.'],
       [N, 'Arayacağın numara danışmanınki değil, Nurten Abla’nın kendi numarası. Kayıtlı değil, ama ilk günün akşamı, annenin isteğiyle, yemek yiyip yemediğini sormak için bir kez aramıştı.'],
       [N, 'Bir, iki kez çalıyor ve üçüncüde açılıyor. Arkada bir televizyonda bir dizi oynuyor, bir kadın ağlıyor. Nurten Abla sesi kısıyor.'],
-      ['nurten', 'Efendim yavrum. Yemek yedin mi? Yemedin. Sesinden belli.'],
+      [N, 'Nurten Abla: “Efendim yavrum. Yemek yedin mi? Yemedin. Sesinden belli.”'],
       [N, 'Annenin cümlesi bu. Nurten Abla annenle konuşuyor olmalı, belki her gün. Annelerin Fısıltı Kutusu, Ilgaz haklıydı.'],
       [N, 'Ekin’i gördüğünü, vapuru, Saniye Hanım’ı, Kuzguncuk’u anlatıyorsun ve hattın öbür ucunda bir sessizlik oluyor. Televizyondaki kadın ağlamayı bırakıyor, biri onu teselli ediyor.'],
-      ['nurten', 'Söyledi demek. İyi. Ben söyleyemezdim. Söz verdim.'],
+      [N, 'Nurten Abla: “Söyledi demek. İyi. Ben söyleyemezdim. Söz verdim.”'],
       [N, 'Sesi bulmaca çözerken kullandığı ses. Sakin, dikkatli, her harfi yerine koyarak.'],
-      ['nurten', 'O gece kapıdaydım. Uyumuyordum. 03:17’de telefonum titredi. Okudum. Sonra merdivenden ayak sesi. Kart okuttu. Bana baktı. Ben ona baktım. “Git” dedim. “Ama bir yere gidersen beni ara.” İki gün aramadı. Üçüncü gece aradı. Kardeşimin anahtarı hep çantamda. Yıllardır. Kimse kullanmadı.'],
-      ['nurten', 'Saniye on yıldır kimseyle konuşmuyordu. Kocası öldü, kapandı. Ekin gitti, iki gün sonra beni aradı Saniye. “Bu çocuk sabah beşte kalkıp benim mutfağımı temizliyor” dedi. On yıl sonra ilk kez güldü telefonda.'],
+      [N, 'Nurten Abla: “O gece kapıdaydım. Uyumuyordum. 03:17’de telefonum titredi. Okudum. Sonra merdivenden ayak sesi. Kart okuttu. Bana baktı. Ben ona baktım. “Git” dedim. “Ama bir yere gidersen beni ara.” İki gün aramadı. Üçüncü gece aradı. Kardeşimin anahtarı hep çantamda. Yıllardır. Kimse kullanmadı.”'],
+      [N, 'Nurten Abla: “Saniye on yıldır kimseyle konuşmuyordu. Kocası öldü, kapandı. Ekin gitti, iki gün sonra beni aradı Saniye. “Bu çocuk sabah beşte kalkıp benim mutfağımı temizliyor” dedi. On yıl sonra ilk kez güldü telefonda.”'],
       [N, 'Denetimde Cengiz Bey’e otuz yıl önceki oda arkadaşını hatırlatıp bir hafta kazandırmıştı. Kimin için kazandığını o zaman da biliyordu.', 'denetim_sure'],
       [N, 'İlk kez nöbetini bırakıp pastayı ikinci kata taşımıştı. Ekin’in olmadığı bir doğum günü, Ekin’in nerede olduğunu bile bile.', 'kat_pasta'],
       [N, 'Pastadan bir dilimi peçeteye sarıp üstüne “E.” yazmış ve buzluğa koymuştu. O dilim belki Kuzguncuk’a, Saniye Hanım’ın buzluğuna gitti.', 'dilim_sakla'],
-      ['nurten', 'Kızdın mı bana? Kızabilirsin. Sana her gün çay verdim, her gün sustum. Ama sen de sustun, değil mi? Herkes bu hikâyede bir şey sustu.'],
+      [N, 'Nurten Abla: “Kızdın mı bana? Kızabilirsin. Sana her gün çay verdim, her gün sustum. Ama sen de sustun, değil mi? Herkes bu hikâyede bir şey sustu.”'],
       [N, 'Hattın öbür ucunda Nurten Abla’nın nefesi ve bir çay kaşığının bardağa çarpma sesi duyuluyor. Bir danışmanın arka odasında, öğle arasında, on iki yıldır aynı bardak.'],
       [N, 'Kahvenin köpüğü sönmüş, çarşı uğulduyor. Bir martı balıkçı tezgâhına konuyor ve balıkçı onu bir bezle kovalıyor. Ne diyeceksin?']],
       ipucu: 'Nurten Abla bir haftadır seninle aynı sırrı taşıyordu. Ona ne söylediğin, bundan sonra bu yurtta kimin yanında duracağını belirler.',
@@ -265,7 +351,7 @@ export const bolum7 = {
         { t: '“Bir hafta boyunca beni izledin. Her şeyi bildin. Ve hiçbir şey demedin.”', to: 'g7c', set: 'nurten_kizgin', guven: { nurten: -1 } },
         { t: '“Bu ikimizin arasında kalsın. Haydar Bey’e de, Cengiz Bey’e de.”', to: 'g7c', set: 'nurten_sir', guven: { nurten: +1, ekin: +1 } }] },
 
-    g7c: { set: 'sokak', mood: 'gece', on: ['ilgaz'], next: 'g8', lines: [
+    g7c: { set: 'sokak', mood: 'gece', on: ['ilgaz'], next: 'g7sohbet', lines: [
       [N, 'Nurten Abla televizyonu kapatmış. “Ben kimseyi kurtarmadım. Bir anahtar verdim. Kurtulmak Ekin’in işi. Sen de bir anahtarsın, bilmiyor musun?” Kapatıyor. Kahven soğuk ama iyi.', 'nurten_tesekkur'],
       [N, 'Nurten Abla uzun süre susuyor. “Haklısın. İzledim. Bildim. Demedim. Benim işim bu. Camın arkasında oturmak” diyor. Sesi kırılmıyor ama inceliyor. “Akşam çay yine var. Gelmezsen anlarım.” Kapatıyor.', 'nurten_kizgin'],
       [N, 'Nurten Abla burnundan güler. “Bu kampüste bir Fısıltı Kutusu var, bir de bizim kutumuz. Bizimki küçük ama sağlam.” Kapatmadan: “Saniye’ye söyleyeyim, Ekin’e bir yorgan daha versin. Kuzguncuk soğuktur.”', 'nurten_sir'],
@@ -281,6 +367,39 @@ export const bolum7 = {
       [N, 'Güneş batıyor ve rıhtımda biri gitarında yanlış akorlarla Gece Yarısı Treni’ni çalmaya başlıyor. Ilgaz şarkıyı tanımıyor, sen tanıyorsun. Bir şey söylemeden şarkı bitene kadar dinliyorsunuz.'],
       [N, 'Ilgaz salebin son yudumunu içip bardağı ezip cebine koyuyor, çöp bulana kadar. Hep öyleydi. “Beraber dönelim. Bu sefer kapıda iyi geceler demeyeceğim. Merdivenin başına kadar yürüyeceğim. Kurallar ne kadar izin verirse.”']] },
 
+    // Mini oyun (sohbet): akşam Haydar Bey tek parmakla yazıyor.
+    g7sohbet: { set: 'sokak', mood: 'gece', lines: [
+      [N, 'Kampüse dönen otobüste telefonun titriyor. Haydar Bey. Her harf ayrı bir dokunuş, her kelime bir dakika.']],
+      ipucu: 'Haydar Bey bir şey sezdi ama soramıyor. Ona yalan söyleme, ama Ekin’in sözünü de bozma.',
+      oyun: { tur: 'sohbet', kim: 'haydar', soru: 'Haydar Bey yazıyor. Cevap ver.', akis: [
+        ['haydar', 'yavrum'],
+        ['haydar', 'bugun iskelede martilara iki poset attim. biri senin yerine'],
+        { secenek: [
+          { t: 'Martılar tok yatacak bu gece Haydar Bey.', y: 1, cevap: [['haydar', 'tok yatsinlar. ben de yemek yedim. pansiyonun corbasi']] },
+          { t: 'Siz yediniz mi?', y: 0, cevap: [['haydar', 'yedim yedim. sen ye']] },
+          { t: 'Yorgunum, sonra yazayım.', y: -1, cevap: [['haydar', 'tamam yavrum']] }] },
+        ['haydar', 'zarfi actim. okudum. ekin yazmis', 'babama_verdi'],
+        ['haydar', 'sabah bir an onu gordum sandim. gri bir sey. gozlerim'],
+        { secenek: [
+          { t: 'Gözleriniz iyi Haydar Bey. Yarın da iskelede olun.', y: 1, cevap: [['haydar', 'olurum. her sabah olurum']] },
+          { t: 'Belki gerçekten gördünüz.', y: 0, cevap: [['haydar', 'belki. allah buyuk']] },
+          { t: 'Her gri şey Ekin değil.', y: -1, cevap: [['haydar', 'biliyorum yavrum. biliyorum']] }] },
+        ['haydar', 'iyi geceler yavrum. yarin da iskeledeyim']],
+      sonucMetni: { iyi: 'Haydar Bey bir martı fotoğrafı gönderiyor. Bulanık. Martı mı simit mi belli değil.', orta: 'Haydar Bey “peki” yazıyor. Sonra “iyi geceler”.', kotu: 'Haydar Bey yazmayı bırakıyor. Ekranda “çevrimiçi” yazısı uzun süre kalıyor.' } },
+      choices: [
+        { t: 'Haydar Bey’i akşam yalnız bırakmadın.', to: 'g7sohbet_iyi', sonuc: 'iyi', set: 'g7_haydar_yakin', adim: 'o7_yan.aksam' },
+        { t: 'Haydar Bey’le yazışma kısa kaldı.', to: 'g7sohbet_kotu', set: 'g7_haydar_kisa' }] },
+
+    g7sohbet_iyi: { set: 'sokak', mood: 'gece', lines: [
+      [N, 'Telefonu cebine koyuyorsun. Otobüs köprüye çıkıyor, aşağıda bir vapurun ışıkları.'],
+      [N, 'Bir pansiyonda bir baba, Kuzguncuk’ta bir oda arkadaşı. İkisi de aynı denize bakıyor olabilir.']],
+      next: 'g8' },
+
+    g7sohbet_kotu: { set: 'sokak', mood: 'gece', lines: [
+      [N, 'Telefonu ters çeviriyorsun. Bütün gün bir sırrı taşıdın, bir mesajı daha taşıyamadın.'],
+      [N, 'Otobüsün camına başını yaslıyorsun. Cam soğuk, deniz karanlık.']],
+      next: 'g8' },
+
     g8: { set: 'sokak', mood: 'gece', on: [], son: true, lines: [
       [N, 'Akşam kampüse dönüyorsun ve kantinde grubun masası boş. Ilgaz derste, Su işte, Barış yok, Sarp öğrenci işlerinde. Dört boş sandalyeden birinde sarı bere hâlâ duruyor.'],
       [N, 'Gece 214’te Profesör’ü suluyorsun, bir bardak, fazla değil. Mavi defter masada. Bugün Ekin’in yüzünü, kısa saçlarını, bir martıya simit atışını ve babasının gülüşünü gördün.'],
@@ -290,6 +409,9 @@ export const bolum7 = {
       [N, 'Ilgaz’la merdivenin başına kadar, kuralların izin verdiği kadar yürümüştünüz. Ilgaz orada durup iyi geceler dememiş, yalnızca “Yarın” demişti.'],
       [N, 'On birde annen arıyor, açmıyorsun. Mesaj: “Yorgunsun, biliyorum. Ilgaz’ın annesi dedi ki Ilgaz bugün çok mutluymuş. Neden acaba?” Üç gülen surat. Telefonu ters çeviriyorsun. Ama gülüyorsun.'],
       [N, 'Bütün akşam Ekin’den mesaj gelmiyor. Son görülme gizli. “Saçların güzel olmuş” yazıp gönderiyorsun, tek tik. Gece yarısına doğru iki tik oluyor. Mavi değil, ama iki.'],
+      [N, 'Haydar Bey’in akşamki son mesajı hâlâ ekranda: “iyi geceler yavrum. yarın da iskeledeyim.”', 'g7_haydar_yakin'],
+      [N, 'Haydar Bey’e akşam kısa yazmıştın. Ekranda onun cevabı: “peki yavrum.” Tek parmakla, dört harf.', 'g7_haydar_kisa'],
+      [N, 'Bütün gün bir vapurla Ekin’in hayatına gidip geldin. Mavi defterin arasına vapur biletini koyuyorsun.', 'o7_vapur'],
       [N, 'Saat 03:17’de ekran yanıyor. Üç gecedir susan Fısıltı Kutusu yeniden 03:17’de. Eski bir alışkanlık geri dönmüş.'],
       [N, 'Fotoğraf yerel bir gazete sayfası: cüppeli Ekin, yanında takım elbiseli bir adam. Başlık: “Yıldız Vakfı’ndan Köyümüzün Gururuna Tam Burs.” Haydar Bey’in cebindeki kupürün aynısı.'],
       [N, 'Altında: “214’ün eski sakini. Köyünün gururu. Tam burslu. Aslında bahardan beri okumayan. Babası bu hafta Kadıköy’de bir pansiyonda. Öğrenci işlerinde ağladı diyorlar. Herkez ona selam söylesin.”'],

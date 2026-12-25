@@ -198,3 +198,31 @@ Gizem kuralı: oyunlar çözüme yeni delil eklemez; yalnızca oyuncunun bildiğ
   “fısıltıya hiç”) → g6_su_sir / g6_su_soguk (f5b’de). f4b -> g6kuyruk: kulüp kuyruğu; Su listede (“İki harf”), Ilgaz değil; kapı görevlisi “Sekiz yıl?”.
   f5 bölündü (Barış f5b): g6ara pistte Su’nun ezik altın bileziği masanın ayağında, örtünün kenarında “Esenyurt, aylık” ulaşım kartı → g6_bilezik /
   g6_bilezik_yok (f9’da Su’nun gece mesajı).
+
+## Görevler ve mini oyunlar (7-10. bölüm eki)
+Kanonu değiştirmez. Oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; bayrak aynı bölümde bir satırda anılır (bölüm sınırını geçmez; test süresi için). Görev ödüllerinde güven yok; sonların kimlikleri, koşulları ve ödülleri aynı.
+Gizem kuralı: oyunlar yeni delil eklemez, içerikleri tarafsızdır (vapurda düşenler, hamur usulü, hastane koridoru, kahve, Gülay Hoca’nın kâğıtları, yatak); mutfaktaki
+suçlama (i4/i5) ve dekanlık koridorundaki isim düğümleri (j0r, j0s, j0k, j0z) değişmedi; 9. bölümün soğuk açılışı kimin mutfakta olduğunu söylemez.
+- 7: soğuk açılış (gişenin önünde gri kapüşon, kaktüs çizili bardak). Görev `o7_vapur` (kamera = g1b kararı, cep = g7ara, hamur = g7sira, zarf = g3b kararı; 3 yeter; ödül
+  o7_vapur: g8’de vapur bileti mavi defterin arasına). Yan `o7_yan` (haydar = g6 kararı, aksam = g7sohbet). g1b süreli (varsayılan kamera_bos). g2 bölündü (g2b): g7ara (vapur:
+  sıranın altında Profesör anahtarlığı, kırmızı halıda dönüş bileti, sağ sırada “S.H.” yazılı mandalina) → g7_cep_tam / _eksik (g3b). g3 bölündü (g3b): g7sira (Remzi Usta’nın
+  usulü: maya ılık suda → un, yoğur → hamur dinlenirken konuşma → şekil → fırın → “Kolay gelsin”) → g7_hamur_tam / _yarim (g5). g7c -> g7sohbet: Haydar Bey tek parmakla (“martılara
+  iki poşet attım, biri senin yerine”; babama_verdi ise “zarfı açtım”) → g7_haydar_yakin / _kisa (g8’de 04:31’den önce son mesajı). g7’deki Nurten Abla telefonu anlatıcıya.
+- 8: soğuk açılış (yedinci perde, kapıda gri kapüşon). Görev `o8_perde` (esya = g8ara, baba = g8kanit, koy = h2b kararı, su = h3 kararı; 3 yeter; ödül o8_perde: h7’de çay fişi).
+  Yan `o8_yan` (dm = h4b kararı, ilgaz = g8sohbet). h0 bölündü (h0b, süreli, varsayılan bekle_hastane): g8ara (koridor: ıslak zemin levhasında Haydar Bey’in telefonu, şeritte
+  çatlak gözlük, ilan panosunda çocuk Ekin ile kanadı sarılı karga) → g8_esya_tam / _eksik (h1c’de gözlük). h1 iki kez bölündü (h1c, h1d): g8kanit (kim haydar; gazetedeki
+  fotoğrafın üstüne başka bir şey: Profesör’ün fotoğrafı ya da mavi defterin fotoğrafı (defter_foto) doğru, Fısıltı gönderisi yanlış, simit poşeti komik) → g8_baba_gordu / _bos (h2).
+  h2’deki annenin telefonu anlatıcıya; h3’te 6. bölümün g6_su_sir’i. h5 bölündü (h5c): g8sohbet (gece Ilgaz: “haydar bey nasıl”, “barış yarın tencereyle geliyormuş”) →
+  g8_ilgaz_yakin / _uzak (h5c’de iki çay).
+- 9: soğuk açılış (gece üç, mutfak, taslak, iki gölge; kim olduğu yok). Görev `o9_gece` (kahve = g9sira, kagit = g9ara, plan = i1c kararı, mutfak = i4 kararı; 3 yeter; ödül
+  o9_gece: i8’de üstü çizili 03:17). Yan `o9_yan` (bitis = g9kanit, sabah = i7b kararı). i0 bölündü (i0b): g9sira (Su tezgâhı sana bırakır: telve at → öğüt, bastır → ilk shot
+  içilmez → süt soğuk pot → ısınmış fincan → “Günaydın”) → g9_kahve_iyi / _aci (i0b). i1 bölündü (i1c): g9ara (bahçe: rüzgâr Gülay Hoca’nın vize kâğıdını tarha, yoklamayı saksıya,
+  “Perşembe: sabır” notunu yola atar) → g9_gulay_yardim / _kacti (i2). i2’de g5_anne_dogru; i2 süreli (varsayılan bekle9); i2b’deki Ekin telefonu anlatıcıya. i7 bölündü (i7b):
+  g9kanit (kim ilgaz, “Bir şey bitince insan ne yapar?”: Profesör’ün yavrusu ya da Ekin’in “Ocakta” sözü (ekin_kal) doğru, Fısıltı sayfası ve şifreli peçete (sifre_aldi) yanlış,
+  pilavın yanığı komik) → g9_bitis_baslar / _bos (i8).
+- 10: soğuk açılış (dekanlık koridoru, pembe kılıf). Görev `o10_kapi` (tanik = j2 kararı, anne = g10sohbet, foto = g10kanit, yatak = g10sira; 3 yeter; ödülü yalnızca j6’da
+  son karardan önce “kimse senin adına fısıldamıyor” ipucu satırı). Yan `o10_yan` (yatak = j2b kararı, firin = j3 kararı). j3 süreli (varsayılan firin_kal). j4 bölündü (j4b):
+  g10sohbet (vapurda annen: “ekinin günü”, “ilk haftadan beri sesin başka”) → g10_anne_bilir / _bekler (j6). j5’te g6_bilezik; j5 bölündü (j5d): g10masa (Barış, Su, Ilgaz:
+  “Su nokta Esenyurt mu?”) -> g10kanit (kim su, ilk fotoğraf: Moda Kahve’nin panosu ya da Su’nun yaptığı sade kahvenin fotoğrafı (moda_girdi) doğru, brunch yanlış, pilav komik) → g10_su_gercek /
+  _bekle (j6). j5b bölündü (j5c): g10sira (Nurten Abla’nın yatak usulü: çarşaf → üçgen köşe → yorgan bir karış içeride → yastık pencereye → üstüne bir şey konmaz) →
+  g10_yatak_tam / _yarim (j6).
