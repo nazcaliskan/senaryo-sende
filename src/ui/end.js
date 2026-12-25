@@ -1,35 +1,56 @@
 import { S } from '../engine/state.js';
-import { found, saveFound, endsOf, realEnds } from '../engine/progress.js';
-import { endKey, allEnds, isSeason } from '../engine/episodes.js';
+import { found, saveFound, realEnds, saves } from '../engine/progress.js';
+import { sonEkrani, hikayeKararlari } from '../engine/karar.js';
+import { endKey, isSeason } from '../engine/episodes.js';
 import { replayLosesProgress } from '../engine/sezon.js';
 import { startEpisode, startWorld } from '../engine/dialog.js';
 import { fmt } from '../avatar/profil.js';
 import { els, $ } from './dom.js';
 import { sesOdul } from '../audio/ses.js';
 
-// Son ekranı: son türü, adı, metni, ödülü; bu hikâyenin bütün sonları (bulunmayanlar kilitli silüet);
+// Son ekranı: son türü, adı, metni, ödülü; "Senin hikâyen" (büyük kararlar); bu hikâyenin bütün sonları (bulunmayanlar
+// kilitli silüet ve ipucu) ve bulunan sonların yüzdesi;
 // "Başka son ara" (son bölümü yeniden oynar) ve "Baştan oyna".
 export const TIP = { klasik: 'Klasik son', karanlik: 'Karanlık son', sapma: 'Raydan çıktı', komik: 'Komik son', buruk: 'Buruk son' };
 
-function sonlarCiz(world, key) {
+// Sonlar: bulunanlar adıyla, kilitliler silüet ve ipucuyla (son düğümündeki `ipucu`, yoksa türüne göre; engine/karar.js).
+function sonlarCiz(v) {
   const box = $('endSonlar'); box.textContent = '';
-  const mine = new Set(realEnds(world));
-  for (const e of allEnds(world)) {
-    const has = mine.has(e.key), d = document.createElement('div');
-    d.className = 'son' + (has ? '' : ' kilit') + (e.key === key ? ' bu' : '');
-    if (has) {
-      d.dataset.t = e.node.end || 'klasik';
-      const t = document.createElement('small'); t.textContent = e.key === key ? 'Bu son' : (TIP[e.node.end] || 'Son');
-      const b = document.createElement('b'); b.textContent = e.node.ad || 'Son';
+  for (const e of v.sonlar) {
+    const d = document.createElement('div');
+    d.className = 'son' + (e.bulundu ? '' : ' kilit') + (e.bu ? ' bu' : '');
+    if (e.bulundu) {
+      d.dataset.t = e.end;
+      const t = document.createElement('small'); t.textContent = e.bu ? 'Bu son' : (TIP[e.end] || 'Son');
+      const b = document.createElement('b'); b.textContent = e.ad;
       d.append(t, b);
-      if (e.node.odul) { const o = document.createElement('span'); o.className = 'od'; o.textContent = e.node.odul.ad; d.appendChild(o); }
+      if (e.odul) { const o = document.createElement('span'); o.className = 'od'; o.textContent = e.odul.ad; d.appendChild(o); }
     } else {
       const sil = document.createElement('i'); sil.className = 'silu'; sil.setAttribute('aria-hidden', 'true');
       const b = document.createElement('b'); b.textContent = 'Kilitli son';
-      d.append(sil, b); d.setAttribute('aria-label', 'Henüz bulunmamış son');
+      const ip = document.createElement('span'); ip.className = 'ip'; ip.textContent = fmt(e.ipucu);
+      d.append(sil, b, ip); d.setAttribute('aria-label', 'Henüz bulunmamış son. İpucu: ' + fmt(e.ipucu));
     }
     box.appendChild(d);
   }
+}
+
+// "Senin hikâyen": bu oyunda verilen büyük kararlar, bölüm sırasıyla (hiç yoksa bölüm gizlenir: eski kayıtlar, büyük kararı
+// olmayan hikâyeler).
+function hikayeCiz(world) {
+  const sezonlu = isSeason(world), kayit = saves[world.id] || null;
+  const list = hikayeKararlari(world, kayit, S.k, S.ei), ol = $('endKararlar'); ol.textContent = '';
+  $('endHikaye').style.display = list.length ? '' : 'none';
+  let son = -1;
+  list.forEach((k, i) => {
+    const li = document.createElement('li'); li.style.setProperty('--i', i);
+    if (sezonlu && k.ei !== son) { const e = document.createElement('small'); e.className = 'sh-bolum'; e.textContent = k.no + '. Bölüm' + (k.bolum ? ' · ' + k.bolum : ''); li.appendChild(e); son = k.ei; }
+    if (k.soru) { const q = document.createElement('span'); q.className = 'sh-soru'; q.textContent = k.soru; li.appendChild(q); }
+    const b = document.createElement('b'); b.textContent = k.t;
+    const c = document.createElement('i'); c.textContent = k.buyuk;
+    li.append(b, c); ol.appendChild(li);
+  });
+  return list.length;
 }
 
 export function showEnd(id) {
@@ -40,9 +61,12 @@ export function showEnd(id) {
   if (n.odul) { $('endOdulAd').textContent = n.odul.ad; $('endOdulNot').textContent = (yeni ? 'Koleksiyonuna eklendi' : 'Koleksiyonunda zaten var') + (n.odul.aks ? ' · Avatarına takabilirsin' : ''); }
   els.endTip.textContent = TIP[n.end] || 'Son'; els.endTip.dataset.t = n.end; els.endAd.textContent = n.ad; els.endText.textContent = fmt(n.t);
   $('endDizi').textContent = world.ad;
-  const total = endsOf(world).length, got = realEnds(world).length;
-  els.endCount.textContent = 'Bulduğun sonlar: ' + got + ' / ' + total + (got < total ? '. Başka kararlar başka sonlara çıkıyor.' : '. Hepsini buldun!');
-  sonlarCiz(world, key);
+  const v = sonEkrani(world, realEnds(world), key), total = v.toplam, got = v.bulunan;
+  els.endCount.textContent = got < total ? 'Başka kararlar başka sonlara çıkıyor. Kilitli sonların altındaki ipuçlarına bak.' : 'Bu hikâyenin bütün sonlarını buldun!';
+  $('endYuzdeS').innerHTML = ''; const ys = document.createElement('span'); ys.textContent = 'Bulduğun sonlar'; const yn = document.createElement('em'); yn.textContent = '%' + v.yuzde + ' · ' + got + ' / ' + total; $('endYuzdeS').append(ys, yn);
+  $('endYuzdeBar').style.width = v.yuzde + '%';
+  $('endYuzde').setAttribute('aria-label', 'Bulduğun sonlar: ' + got + ' / ' + total + ', yüzde ' + v.yuzde);
+  sonlarCiz(v); hikayeCiz(world);
   const sezonlu = isSeason(world);
   els.again.textContent = sezonlu || got < total ? 'Başka son ara' : 'Baştan oyna';
   $('bastan').style.display = sezonlu ? '' : 'none';

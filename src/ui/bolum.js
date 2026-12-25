@@ -120,6 +120,19 @@ function ozet(box, kararlar) {
 
 // ---------------------------------------------------------------- bölüm sonu
 
+// Bölüm sonu özetinde "Büyük kararlar": seçilen seçenek ve "bunu hatırlayacak" cümlesi (son ekranındaki listeyle aynı görünüm).
+function buyukOzet(box, list) {
+  box.textContent = ''; box.style.display = list.length ? '' : 'none'; if (!list.length) return;
+  const sec = document.createElement('section'); sec.className = 'sh';
+  const h = document.createElement('h3'); h.textContent = 'Büyük kararlar';
+  const p = document.createElement('p'); p.className = 'sh-alt'; p.textContent = 'Bunlar hikâyenin sonunu değiştirecek';
+  const ol = document.createElement('ol'); ol.className = 'sh-list';
+  list.forEach((k, i) => { const li = document.createElement('li'); li.style.setProperty('--i', i);
+    if (k.soru) { const q = document.createElement('span'); q.className = 'sh-soru'; q.textContent = k.soru; li.appendChild(q); }
+    const b = document.createElement('b'); b.textContent = k.t; const c = document.createElement('i'); c.textContent = k.buyuk; li.append(b, c); ol.appendChild(li); });
+  sec.append(h, p, ol); box.appendChild(sec);
+}
+
 // Güven/ilişki göstergesi: ●●●○○ ya da ♥♥♥♡♡
 const olcek = (v, tur) => tur === 'guven' ? '●'.repeat(v) + '○'.repeat(5 - v) : '♥'.repeat(v) + '♡'.repeat(5 - v);
 const KARAR_EN_COK = 6;
@@ -145,9 +158,12 @@ export function showBolumSonu() {
 function ozetDoldur(w, ep) {
   const eps = episodesOf(w), next = eps[ep.ei + 1];
   $('bsEtiket').textContent = ep.no + '. Bölüm bitti'; $('bsAd').textContent = ep.ad;
-  // Kararlar: en etkili altısı, oynandığı sırayla.
-  const k = S.k || [], sec = k.length > KARAR_EN_COK ? enOnemliler(k, KARAR_EN_COK) : k;
-  ozet($('bsList'), sec);
+  // Büyük kararlar (buyuk; engine/karar.js) ayrı bir listede, cümleleriyle; ötekiler: en etkili altısı, oynandığı sırayla.
+  const tum = S.k || [], buyuk = tum.filter(x => x && typeof x.buyuk === 'string' && x.buyuk);
+  buyukOzet($('bsBuyuk'), buyuk);
+  const k = buyuk.length ? tum.filter(x => !buyuk.includes(x)) : tum, sec = k.length > KARAR_EN_COK ? enOnemliler(k, KARAR_EN_COK) : k;
+  if (buyuk.length && !k.length) { $('bsList').textContent = ''; $('bsList').previousElementSibling.style.display = 'none'; }
+  else { const h = $('bsList').previousElementSibling; h.style.display = ''; h.textContent = buyuk.length ? 'Diğer kararlar' : 'Verdiğin kararlar'; ozet($('bsList'), sec); }
   if (k.length > sec.length) { const d = document.createElement('div'); d.className = 'k daha'; d.textContent = 've ' + (k.length - sec.length) + ' küçük karar daha'; $('bsList').appendChild(d); }
   // Değişen göstergeler ve yeni deliller
   const fark = bolumFarki(w, bolumBasi(w, ep.ei), flags, guven);
