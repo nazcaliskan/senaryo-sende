@@ -74,7 +74,7 @@ export const bolum3 = {
       [N, 'Elektrik faturası bankadan otomatik ödeniyor, dün toplantıda Necdet Bey söylemişti. Remzi Efendi yüzüne bakmıyor.'],
       ['remzi', 'Tamam, yalan. Aidatlar. Necdet Bey öldü, banka hesabı kime kaldı bilmiyorum. Yatırırsam kaybolur diye korktum. Kimseye söyleme, para bende güvende.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Söylemem, makbuz kes.', y: 1, cevap: 'Kesiyorum. Hepsini kestim.' }, { t: '(başını salla)', y: 0 }, { t: 'Bu çok kötü görünür.', y: -1, cevap: 'Görünür. Ben ne yapayım?' }] }],
-      next: 'c1' },
+      next: 'g3z' },
 
     c1: { set: 'apartman', mood: 'bahce', on: ['gulseren', 'lal'], lines: [
       [N, 'Bahçede iki görevli kafes kuruyor. Gülseren Hanım penceresinin ardından bağırıyor: “Onlar kayıtlı! Kısır! Aşılı!” Kediler çamların altına kaçmış.'],
@@ -249,9 +249,9 @@ export const bolum3 = {
       ['lal', 'Sen söyler misin? Onu iki gün tanıdın, biliyorum. Ama seni seçmiş. Şahidim olsun demiş.']],
       ipucu: 'Bir cenazede kimin konuştuğunu herkes hatırlar. Kimin arkada durduğunu da.',
       choices: [
-        { t: '“Söylerim Lal. Kısa ve doğru.”', to: 'c5', set: 'cenaze_konus', guven: { lal: +1 } },
-        { t: '“Gülseren Hanım konuşsun. Onu kırk yıldır tanıyor.”', to: 'c5', set: 'cenaze_gulseren', guven: { gulseren: +1, lal: +1 } },
-        { t: '“Ben arkada dururum. Ama yanında olurum.”', to: 'c5', set: 'cenaze_arka' }] },
+        { t: '“Söylerim Lal. Kısa ve doğru.”', to: 'c5k', set: 'cenaze_konus', guven: { lal: +1 } },
+        { t: '“Gülseren Hanım konuşsun. Onu kırk yıldır tanıyor.”', to: 'c5k', set: 'cenaze_gulseren', guven: { gulseren: +1, lal: +1 } },
+        { t: '“Ben arkada dururum. Ama yanında olurum.”', to: 'c5k', set: 'cenaze_arka' }] },
 
     c5: { set: 'apartman', on: ['burak'], lines: [
       [N, 'Apartmana döndüğünde lobide Burak’ı görüyorsun. Elinde moloz dolu bir çuval var, üstü başı toz. Seni görünce çuvalı bırakmadan duruyor.'],
@@ -267,7 +267,38 @@ export const bolum3 = {
       [N, 'Ezgi’den bir mesaj geliyor: “Yükselen Asansör Ltd. Şti. Tek ortak, S. A. Tam adı yarın sabah. Kuruluş tarihinden bir hafta sonra Lale Apartmanı’yla bakım sözleşmesi imzalamışlar. Sözleşmede onay: F.”'],
       [N, 'Bir şirket, bir sözleşme ve iki harf: S. A. ve F. Yukarıdan, on bir numaradan, pipo kokusu merdiven boşluğuna iniyor.'],
       [N, 'Kulaklığını takıp bodrumdan gelen uğultuyu kaydediyorsun. Dalga formunda düzenli, ince bir çizgi var; bir motorun değil, bir sürü küçük fanın sesi.'],
+      [N, 'Sarı kedi kolilerin üstünde uyuyor. Uğultu yükselince başını kaldırıyor, kulaklarını merdivene doğru çeviriyor ve bir süre öyle kalıyor.', 'kedi_ev'],
+      [N, 'Gülseren Hanım’ın penceresinde sarı bir gölge oturuyor. Necdet, merdivene bakıyor. Gülseren Hanım ışığı söndürmüş ama perdesini kapatmamış.', 'kedi_gulsere'],
+      [N, 'Lal’den bir mesaj: “Necdet nasıl? Mama kabını mutfağın köşesine koy, kapının önüne değil.”', 'kedi_ev'],
+      [N, 'Masanın çekmecesinde Remzi Efendi’yle imzaladığınız zarf duruyor. On bir daire, elli beş bin lira.', 'zarf_tutanak'],
+      [N, 'Tavandan, on bir numaradan, bir sandalyenin sürüklendiğini duyuyorsun; sonra yine sessizlik.'],
+      [N, 'Uğultu bir an kesilip yeniden başlıyor.'],
       [N, 'Yarın sabah dokuzda sığınağın mührü açılacak. Bodrumdaki uğultu gece boyunca hiç susmuyor.']],
-      gelecek: 'Sığınağın kapısı yarın açılıyor. İçinde bir klasörün boşluğu, bir uğultunun kaynağı ve bir anahtarın izi var.' }
+      gelecek: 'Sığınağın kapısı yarın açılıyor. İçinde bir klasörün boşluğu, bir uğultunun kaynağı ve bir anahtarın izi var.' },
+
+    // ---- genişletme (2026-12): Remzi'nin zarfına tutanak, eve gelen sarı kedi
+    g3z: { set: 'apartman', on: ['remzi'], soru: 'Zarfı ne yapıyorsun?', lines: [
+      [N, 'Remzi Efendi zarfı yarım çıkarıp gösteriyor. İçinde katlanmış banknotlar ve bir kâğıt: daire numaraları, yanlarında tikler. On iki dairenin on biri ödemiş.'],
+      [N, '“Necdet Bey her ayın beşinde bankaya yatırırdı,” diyor. “Bu ay beşi gelmedi.”'],
+      [N, 'Merdivenden bir kapının açıldığını duyuyorsunuz. Remzi Efendi zarfı hemen geri sokuyor.']],
+      ipucu: 'Bu para Remzi Efendi’nin elinde güvende. Ama bir gün “nerede” diye sorulursa, cevabı kâğıtta olmalı.',
+      choices: [
+        { t: '“Bir tutanak yazalım. Kaç para, hangi daireler. İkimiz imzalayalım.”', to: 'g3z2', set: 'zarf_tutanak', guven: { remzi: +1 } },
+        { t: '“Kimseye söylemem Remzi Efendi. Sende dursun.”', to: 'g3z2', set: 'zarf_sir' }] },
+
+    g3z2: { set: 'apartman', on: ['remzi'], lines: [
+      [N, 'Posta kutularının üstünde, bir zarfın arkasına yazıyorsunuz: “On bir daire, elli beş bin lira, Remzi Efendi’de. Tarih, iki imza.” Remzi Efendi imzasını üç kere atıyor; elleri titriyor.', 'zarf_tutanak'],
+      [N, 'Remzi Efendi başını sallıyor. “Allah razı olsun,” diyor. Ceketinin iç cebini iki kere sıvazlıyor, sonra bahçeye bakıyor.', 'zarf_sir'],
+      [N, 'Bahçeden Gülseren Hanım’ın sesi yükseliyor. Belediye görevlileri kafes kuruyor.']],
+      next: 'c1' },
+
+    c5k: { set: 'apartman', on: ['lal'], soru: 'Kediyi ne yapıyorsun?', lines: [
+      [N, 'Apartmanın kapısında sarı kedi Necdet seni bekliyor. Sabah sana tıslamıştı; şimdi bacaklarına sürünüyor ve seninle birlikte içeri giriyor.'],
+      [N, 'Lal arkandan geliyor. “Dedemin adını taşıyan kedi,” diyor yorgun bir gülümsemeyle. “Kimseye gitmez. Sana geldi.”'],
+      [N, '“Bu gece bende kalabilir mi?” diye soruyor Lal. “Kliniğe götürsem korkar. Gülseren Hanım’ın da on dört kedisi var zaten.”']],
+      ipucu: 'Bir kedi bir gece kalır. Ama bu apartmanda kediler insanlardan çok şey duyar.',
+      choices: [
+        { t: 'Kapıyı aç. “Gir bakalım Necdet.”', to: 'c5', set: 'kedi_ev', guven: { lal: +1 } },
+        { t: '“Gülseren Hanım’a götürelim. Orada daha rahat eder.”', to: 'c5', set: 'kedi_gulsere' }] }
   }
 };

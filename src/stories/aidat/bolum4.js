@@ -60,6 +60,7 @@ export const bolum4 = {
     d1: { set: 'mahzen', on: ['nalan', 'remzi'], lines: [
       [N, 'Fotoğrafı cetvelle çekiyorsun. Komiser “Bunu adli tıbba yollarım” diyor, “başındaki köşeli darbeyle karşılaştırsınlar.”', 'dolap_foto'],
       [N, 'Diğer klasörlerin hepsi iki parmak. Boşluk ise tam dört parmak. Remzi Efendi “Bakım klasörü kalındı” diyor, “her ay bir fatura.”', 'dolap_olc'],
+      [N, 'Dolabın kapağının içine iğnelenmiş bir not var, Necdet Bey’in yazısıyla: “Yedek anahtarlar Remzi’de. Emlakçıya anahtar verilmez. N.”'],
       [N, 'Kapının yanındaki dolapta yeşil kaplı bir zimmet defteri duruyor: apartmanın bütün anahtarlarının kime verildiği yazılı.'],
       [N, 'Komiser defteri açıyor ve bir an duruyor. Sığınak sayfası yerinde yok; biri onu düzgünce koparmış, kesik kenarı taze.', 'k2_mesaj_herkes'],
       ['remzi', 'Sayfa yoksa da ben bilirim. Karbon kopyası bende, Necdet Bey öyle isterdi. Birinci anahtar yöneticide. İkincisi 2019’dan beri denetim başkanında. Ferruh Bey imzaladı.', 'k2_mesaj_herkes'],
@@ -147,14 +148,16 @@ export const bolum4 = {
       ['nalan', 'Ses etmeyen baston, ses eden baston. Güzel. Kayıttaki ses eden. O zaman listede bir kişi kalıyor.', 'supheli_iki'],
       ['nalan', 'Erken. Doğru. Ama ben erken kalkan bir kadınım.', 'supheli_yok'],
       [N, 'Komiser merdivenden inerken arkasını dönmeden el sallıyor. Remzi Efendi’nin dairesinin kapısı bodrumda aralık duruyor.']],
-      next: 'd3' },
+      next: 'd2h' },
 
     d3: { set: 'apartman', on: ['remzi', 'nalan'], lines: [
       [N, 'Öğleden sonra komiser Remzi Efendi’nin bodrum katındaki dairesine giriyor. İki oda, bir mutfak; duvarda anahtar panosu, kırk yıllık her anahtar bir çivide.'],
+      [N, 'Panoda on iki numaranın çivisi boş. Yedek anahtarın durması gereken yer orası.'],
       [N, 'Remzi Efendi’nin karısı Hatice Hanım ocakta çay demliyor. Elinde bir zarf tutarak oturan kocasına bakıyor, bir şey söylemiyor.'],
       ['nalan', 'Remzi Efendi, bu zarf ne? Gülseren Hanım ceketinizin cebinden taşan parayı görmüş.'],
       ['remzi', 'Aidatlar komiserim. On bir daire. Necdet Bey ölünce banka hesabı kime geçecek bilmedim. Yatırırsam kaybolur diye korktum.'],
       [N, 'Remzi Efendi zarfı sana yaklaştırıyor; bunu daha önce de duymuştun.', 'zarf_sor'],
+      [N, 'Remzi Efendi zarfın arkasını çeviriyor: dün ikinizin imzaladığı tutanak. “On bir daire, elli beş bin lira.” Komiser kaşlarını kaldırıyor.', 'zarf_tutanak'],
       ['nalan', 'Bir kapıcı, ölen yöneticinin aidatlarını saklıyor, sığınağın anahtarı da panosunda. Bunu amirime nasıl anlatayım?'],
       [N, 'Hatice Hanım’ın elindeki demlik titriyor. Remzi Efendi başını kaldırıp sana bakıyor.']],
       ipucu: 'Remzi Efendi o zarfı bir korkuyla sakladı. Bu korkunun bir gün onu nereye götüreceğini senin sesin belirleyebilir.',
@@ -209,7 +212,7 @@ export const bolum4 = {
       ['lal', 'Gülseren Hanım bugün bana kek getirdi. Kedilerin hepsini kliniğe yazdım. “Sözünü tutan bir komşu var” dedi.', 'k3_kedi_koru'],
       [N, 'Papağan uyanıp bir kez kanat çırpıyor.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Yaz. Gece de olsa.', y: 1, cevap: 'Gece de yazarım. Uyumam zaten.' }, { t: '(başını salla)', y: 0 }, { t: 'Kapıyı kimseye açma.', y: 0, cevap: 'Açmam. Dedem de açmazdı.' }] }],
-      next: 'd4' },
+      next: 'd3l' },
 
     d4: { set: 'ev', mood: 'gece', on: ['kaya'], lines: [
       [N, 'Gece on bir. Kaya’dan bir mesaj: “Teyzem aradı. Şifre geldi. Gel. Yalnız gel.” Dört numaranın kapısı aralık.'],
@@ -241,7 +244,47 @@ export const bolum4 = {
       [N, 'Gece iki. Bodrumdaki uğultu artık yok. Apartman ilk kez bu kadar sessiz; kulağın sessizliğin içinde tek tek sesleri buluyor.'],
       [N, 'Bir buzdolabı, bir damlayan musluk, uzaktan bir vapur düdüğü. Sonra yukarıdan, tavanın da üstünden, bir oda boyunca gidip gelen bir ses.'],
       [N, 'Tık, tık. Tık, tık. Birisi gece ikide evinin içinde bastonla volta atıyor.'],
+      [N, 'Paspastaki pipo külü aklına geliyor. Lal’in kapısının önünde biri durmuş, tütün silkelemiş, yukarı çıkmıştı.', 'lal_git'],
+      [N, 'Hulusi’nin halkasındaki “12 · yedek” etiketi aklına geliyor. O anahtarı Hulusi’ye kim vermişti?'],
       [N, 'Telefonunda Lal’den bir mesaj beliriyor: “Biri on iki numaranın kapısına bir şey bıraktı. Bir zarf. İçinde dedemin kasasının anahtarı.”']],
-      gelecek: 'Necdet Bey’in kasasının anahtarını biri geri getirdi. Kim, neden, ve kasada ne var?' }
+      gelecek: 'Necdet Bey’in kasasının anahtarını biri geri getirdi. Kim, neden, ve kasada ne var?' },
+
+    // ---- genişletme (2026-12): Hulusi'nin müşterileri, on iki numaradaki ses
+    d2h: { set: 'apartman', on: ['hulusi'], soru: 'Ne yapıyorsun?', lines: [
+      [N, 'Lobiye indiğinde Hulusi yanında genç bir çiftle merdivenin başında duruyor. Elinde bir anahtar demeti var.'],
+      [N, '“Deniz manzaralı, dört artı bir, yaşlı bir beyin evi,” diyor çifte, sesini alçaltmadan. “Sahibi yakında satacak. Şimdi görürseniz fiyat konuşuruz.”'],
+      [N, 'On iki numara. Necdet Bey’in dairesi. Lal üst katta, dedesinin evinde.'],
+      [N, 'Çiftten kadın sana bakıyor. “Burada biri mi öldü?” diye fısıldıyor. Hulusi gülümsüyor: “Eski binalarda herkes bir gün ölür hanımefendi.”']],
+      ipucu: 'Hulusi’yi kapıdan çevirmek kolay. Zor olan, Lal’in bunu duyup duymayacağı.',
+      choices: [
+        { t: 'Merdivenin önüne geç. “Bugün değil Hulusi Bey. Cenaze bile kalkmadı.”', to: 'd2h2', set: 'hulusi_cevir', guven: { lal: +1 } },
+        { t: 'Çifte dön: “Bu binada sığınakta polis var. Bilginiz olsun.”', to: 'd2h2', set: 'hulusi_polis' },
+        { t: 'Bir şey deme. Lal’e mesaj at: “Hulusi kapına geliyor.”', to: 'd2h2', set: 'hulusi_lal' }] },
+
+    d2h2: { set: 'apartman', on: ['hulusi'], lines: [
+      [N, 'Hulusi bir sana bir çifte bakıyor, anahtarı cebine koyuyor. “Haklısınız,” diyor. “Ben de duygusal bir adamım.” Çift kapıdan çıkarken kadın sana teşekkür ediyor.', 'hulusi_cevir'],
+      [N, 'Çiftin yüzü değişiyor. “Polis mi?” diyor adam. Hulusi “Rutin,” diyor, ama çift çoktan sokaktadır. Hulusi arkandan homurdanıyor: “Komisyonumu yaktın.”', 'hulusi_polis'],
+      [N, 'İki dakika sonra merdivenin yukarısından Lal’in sesi geliyor: “Hulusi Bey! O anahtarı kim verdi size?” Hulusi anahtarı Lal’e uzatıp geri geri iniyor.', 'hulusi_lal'],
+      [N, 'Anahtar demetinin halkasında küçük bir etiket sallanıyor: “12 · yedek.” Necdet Bey’in el yazısı değil.']],
+      next: 'd3' },
+
+    d3l: { set: 'ev', on: ['lal'], soru: 'Lal’e ne diyorsun?', lines: [
+      [N, 'Lal görüntülü aramayı kapatmadan önce susuyor, kulağını kapıya veriyor.'],
+      [N, '“Az önce merdivende biri durdu,” diyor alçak sesle. “Kapımın önünde. Zile basmadı. Sonra yukarı çıktı.”'],
+      [N, '“Belki Remzi Efendi’dir,” diyor. Sesinden kendisinin de inanmadığı belli.']],
+      ipucu: 'Lal yalnız. Yanına gitmek bir şey; kapısını kilitletmek başka bir şey.',
+      choices: [
+        { t: '“Geliyorum.” Merdivenden çık.', to: 'd3l2', set: 'lal_git', guven: { lal: +1 } },
+        { t: '“Kapıyı kilitle, zinciri tak. Komisere ben yazıyorum.”', to: 'd3l2', set: 'lal_kilit', guven: { nalan: +1 } }] },
+
+    d3l2: { set: 'apartman', mood: 'gece', on: ['lal?lal_git'], lines: [
+      [N, 'On iki numaranın kapısının önünde kimse yok. Paspasın üstünde bir pipo külü duruyor, yeni silkelenmiş. Lal kapıyı açınca ikiniz de küle bakıyorsunuz.', 'lal_git'],
+      [N, 'Lal seni içeri alıp kapıyı kilitliyor. Bir saat dedesinin koltuğunda oturuyorsunuz; kimse konuşmuyor, papağan bile.', 'lal_git'],
+      [N, 'Komiser hemen cevap veriyor: “devriye geçirtiyorum.” On dakika sonra sokaktan bir polis arabası yavaşça geçiyor. Lal mesaj atıyor: “zincir takılı.”', 'lal_kilit'],
+      [N, 'Lal’in eli önlüğünün cebinde; mama paketinin hışırtısı geliyor.', 'lal_git'],
+      [N, 'Lal’in kapısının dürbününde kendi yüzünü görüyorsun, kocaman ve tuhaf.', 'lal_git'],
+      [N, 'Sokaktan bir motosiklet geçiyor; uzaklaşınca sessizlik daha derin.'],
+      [N, 'Merdiven boşluğunda bir an vişneli tütün kokusu dolaşıyor, sonra kayboluyor.']],
+      next: 'd4' }
   }
 };

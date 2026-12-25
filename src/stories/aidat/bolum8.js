@@ -66,7 +66,7 @@ export const bolum8 = {
       ['gulseren', 'Karakola kendim gittim, defteri kendim okudum. Bu akşam da kendim okurum.', 'k3_kedi_ikna'],
       [N, 'Merdivenin akustiği tuhaf; ses aşağıdan yukarı tırmanırken her sahanlıkta bir kez daha yankılanıyor. Mikrofonun yerini iyi seçmen lazım.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Halit Bey bilge adammış.', y: 1, cevap: 'Bilge değil, vapur kaptanı. Aynı şey.' }, { t: '(bastonu dinle)', y: 0 }, { t: 'Sessizi ürkütücü.', y: -1, cevap: 'Asıl ürkütücü sesli olanı.' }] }],
-      next: 'g8ara' },
+      next: 'h_d' },
 
     g8ara: { set: 'apartman', lines: [
       [N, 'Lal merdivenden bir anahtar düşürüyor, sen her sahanlıkta sesi dinliyorsun. Akşam mikrofonu koyacağın yeri bulman lazım.']],
@@ -104,17 +104,23 @@ export const bolum8 = {
 
     h0: { set: 'apartman', mood: 'gece', on: ['nalan', 'ferruh'], lines: [
       ['nalan', 'Önce mikrofonlar. İki tane getirmişsin. Nereye koyuyorsun?'],
+      [N, 'Kaya kapı zilinin kamerasını sahanlığa çevirmiş; kırmızı ışığı bu akşam kimseden saklanmıyor.'],
       [N, 'Kapı zili kamerası salı gecesi ikinci kat sahanlığından kaydetmişti. Aynı yerden kaydedersen iki ses birebir karşılaştırılabilir.'],
       [N, 'Pervazdaki vazo da aklında. Öğleden sonra en temiz sesi oradan almıştın.', 'g8_prova_tamam']],
       ipucu: 'Bir sesi bir sesle karşılaştırmak için ikisini de aynı kulakla, aynı yerden dinlemek gerekir.',
       choices: [
-        { t: 'Birini Kaya’nın kapı zilinin yanına, ikincisini vazoya.', to: 'h1', set: 'deney_kaya', guven: { nalan: +1, kaya: +1 } },
-        { t: 'Biri birinci katta, biri giriş katında. İki noktadan karşılaştır.', to: 'h1', set: 'deney_iki' },
-        { t: 'İkisini de dokuzuncu basamağa. Sesin en net olduğu yer.', to: 'h1', set: 'deney_merdiven' }] },
+        { t: 'Birini Kaya’nın kapı zilinin yanına, ikincisini vazoya.', to: 'h0k', set: 'deney_kaya', guven: { nalan: +1, kaya: +1 } },
+        { t: 'Biri birinci katta, biri giriş katında. İki noktadan karşılaştır.', to: 'h0k', set: 'deney_iki' },
+        { t: 'İkisini de dokuzuncu basamağa. Sesin en net olduğu yer.', to: 'h0k', set: 'deney_merdiven' }] },
 
     h1: { set: 'apartman', mood: 'gece', on: ['nalan', 'ferruh', 'burak'], lines: [
+      [N, 'İkinci denemede saat tutanağa yazılıyor: yirmi bir on dört. Avukat bir şey diyemiyor.', 'kedi_bastan'],
+      [N, 'Kayıtta Paşa’nın tırnakları duruyor. Kulaklıkta onları bir kenara ayırıyorsun; avukat seni izliyor.', 'kedi_ayir'],
+      [N, 'Gülseren Hanım iki kediyi koltuğunun altına alıp kapısına götürüyor, sonra geri gelip ikinci basamağa oturuyor.', 'kedi_iceri'],
       [N, 'Mikrofonlar yerinde. Önce Gülseren Hanım yürüyor; kauçuk uç basamaklarda sessiz, kayıtta düz bir çizgi.'],
       ['nalan', 'İkinci baston. Ferruh Bey’in bastonu. Kim yürüyecek?'],
+      [N, 'Lobinin köşesinde Hulusi bile susmuş; dosyasını göğsüne bastırmış, bir kez bile “komisyon” demiyor.'],
+      [N, 'Avukatın kol saatinin tiktakı bile kayda giriyor; sonradan onu da ayıklayacaksın.'],
       [N, 'Avukat bastonu masaya bırakıyor. Ferruh Bey bastonuna bakıyor; yüzünde hiçbir şey kıpırdamıyor.'],
       [N, 'Burak sahanlıkta, Ezgi’nin elini tutuyor. O gece bu sesi bir duvarın arkasından duymuştu.', 'burak_tanik']],
       ipucu: 'Bastonu kimin yürüttüğü, avukatın neye itiraz edeceğini belirler.',
@@ -128,6 +134,7 @@ export const bolum8 = {
       [N, 'Genç bir memur bastonu alıyor. “Daha yavaş” diyorsun, “acele etmeyen biri gibi.” Memur yavaşlıyor, ritim oturuyor.', 'yuru_polis'],
       [N, 'Burak bastonu titreyen elleriyle alıyor. İlk basamakta duruyor, gözlerini kapatıyor. Sonra çıkmaya başlıyor; tam o gecenin ritmiyle.', 'yuru_burak'],
       ['burak', 'Bu. Bu ses. Duvarın arkasından aynen böyleydi.', 'yuru_burak'],
+      [N, 'Lobide kimse nefes almıyor gibi; mikrofonlar yalnızca bastonu duyuyor.'],
       [N, 'Tık, ve on bir milisaniye sonra ikinci tık. Kulaklığında salı gecesi yeniden yaşıyor.'],
       ['ferruh', 'Bir ses benzerliği. Benim bastonum bu merdivende kırk yıldır yürür. Elbette aynı ses çıkar.']],
       next: 'h2' },
@@ -135,6 +142,7 @@ export const bolum8 = {
     h2: { set: 'apartman', mood: 'gergin', on: ['nalan', 'ferruh'], lines: [
       ['nalan', 'Avukat bey haklı. Bir sesin benzemesi aynı olması değildir. Yedi numara, elinde başka bir şey var mı?'],
       [N, 'Avukat sana dönüp kibarca soruyor: “Mesleğiniz nedir?” Söylüyorsun. Avukat gülümsüyor. “Ses kurgucusu. Yani sesleri değiştiren biri.”'],
+      [N, 'Savcı yardımcısı not defterine “ses kurgucusu” yazıp altını çiziyor, yanına bir soru işareti koyuyor.'],
       [N, 'Lobi bir an susuyor. Avukat iyi bir hamle yaptı. Şimdi sıra sende; savcı yardımcısına bir şey göstermen lazım.']],
       next: 'g8kanit' },
 
@@ -153,11 +161,13 @@ export const bolum8 = {
 
     h2b: { set: 'apartman', mood: 'gergin', on: ['nalan', 'ferruh', 'gulseren'], lines: [
       [N, 'Savcı yardımcısı bir süre ekrana bakıyor, sonra komisere başını sallıyor. “Bastona el konulsun” diyor. “Laboratuvar ucun içine baksın.”'],
+      [N, 'Komiser cebinden şeffaf bir delil torbası çıkarıp ağzını açıyor, bekliyor.'],
       [N, 'Avukat itiraz edecek gibi oluyor ama Ferruh Bey elini kaldırıp onu durduruyor. Bastonu kendi eliyle komisere uzatıyor.'],
       ['ferruh', 'Alın. Otuz bir yıl başkalarının eşyalarına el koydum. Bir kere de benimkine konsun.'],
       ['gulseren', 'Salı gecesi on biri yirmide bahçedeydim. On biri kırk beşte sığınağın penceresinde ışık vardı. On biri elli ikide merdivende tık tık, aşağıdan yukarı.', 'k3_kedi_koru'],
       ['gulseren', 'Salı gecesi on biri yirmide bahçedeydim. On biri kırk beşte sığınakta ışık. On biri elli ikide tık tık. Kırk yıldır yazarım, bu gece de okurum.', 'k3_kedi_ikna'],
       [N, 'Komiser dosyadan Gülseren Hanım’ın defterinin fotokopisini çıkarıp yüksek sesle okuyor. Gülseren Hanım yere bakıyor, tek kelime etmiyor.', 'k3_kedi_soyle'],
+      [N, 'Merdivenin başında Defne duruyor. Babasının bastonunu komiserin elinde görünce elini ağzına götürüyor.', 'defne_dogru'],
       [N, 'Ferruh Bey bastonsuz kalkıyor. Avukatının koluna girmeden, duvara tutunarak merdivene yürüyor.']],
       next: 'h2c' },
 
@@ -175,6 +185,7 @@ export const bolum8 = {
       ['ferruh', 'Işığı yakmayın lütfen. Kırk yıl bu merdiveni bastonla çıktım. Bastonsuz çıkamıyorum. Oturdum.'],
       ['ferruh', 'Size bir anahtar vermiştim. Siz de aldınız. Demek ki boşunaymış.', 'k5_teklif_kabul'],
       ['ferruh', 'O gece kapınız açıldı, ışık yandı. Siz beni gördünüz, ben de sizi gördüm. Yalnızca bir hırka, değil mi? Bir hırka bir insanı asmaya yetmez.', 'k1_kapi_ac'],
+      [N, 'Işık düğmesinin turuncu lambası karanlıkta yanıp sönüyor; tam Ferruh Bey’in omzunun hizasında.'],
       [N, 'Ferruh Bey’in nefesi karanlıkta duyuluyor. Cebinde telefonun var. Işık düğmesi elinin altında.']],
       ipucu: 'Bir hâkim karanlıkta konuşmak istiyor. Onu ne kadar konuşturacağın, ne kadarını kanıta çevireceğin senin elinde.',
       choices: [
@@ -202,12 +213,14 @@ export const bolum8 = {
       ['nalan', 'Gizli kayıt. Mahkemede kullanılmaz, biliyorsun. Ama bir savcı dinler ve aklına yazar. Bana yolla, kimseye söyleme.', 'k8_merdiven_kayit'],
       [N, 'Komiser arabasına dönüyor. Kapıyı açmadan dönüp sana el sallıyor.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Umarım.', y: 0, cevap: 'Umut etme. Bekle.' }, { t: '(başını salla)', y: 0 }, { t: 'Siz uyuyacak mısınız?', y: 1, cevap: 'Ben arabada uyurum. Alıştım.' }] }],
-      next: 'h3d' },
+      next: 'h3p' },
 
     h3d: { set: 'apartman', mood: 'gece', on: ['remzi'], lines: [
       [N, 'Gece yarısı. Bodrum katında Remzi Efendi’nin dairesinin ışığı yanıyor. Merdivenden inerken kapısını açıp seni çağırıyor.', 'k7_remzi_kefil'],
       ['remzi', 'Ferruh Bey akşam kazan dairesinin anahtarını istedi. “Üşüyorum Remzi” dedi. Ekimde kalorifer yanmaz. Verdim, ama sana söylüyorum.', 'k7_remzi_kefil'],
       [N, 'Bodrum katında Remzi Efendi’nin dairesinin ışığı yanıyor ama kapı kapalı. İçeriden komiserle telefonda konuşan sesini duyuyorsun. Sana bir şey söylemiyor.', 'k7_tutun_git'],
+      [N, 'Ferruh Bey’in kapısının önünde Defne’nin siyah gözlüğü duruyor, katlanmış, paspasın üstünde. Kızı gitmiş, babası kapıyı açmamış.', 'defne_dogru'],
+      [N, 'Kapıcı dairesinin önünde Hatice Hanım’ın terlikleri yan yana duruyor, burunları kapıya dönük.'],
       [N, 'Merdivenden yukarı çıkarken pipo kokusu yok. Ferruh Bey’in kapısının altından ışık sızmıyor. Bina sessiz, fazla sessiz.']],
       next: 'h4' },
 
@@ -215,6 +228,10 @@ export const bolum8 = {
       [N, 'Saat bir. Uyuyamıyorsun. Telefonun titriyor: Lal yukarıdan yazıyor, “Dedemin evinde uyuyamıyorum. Merdivende misin?”'],
       [N, 'Aynı anda balkondan bir ses: Kaya bir kat aşağıdaki balkonunda, elinde iki kadeh. “Uyumuyorsun, biliyorum” diyor. “Işığın yanıyor.”'],
       [N, 'Bir yanda Lal’in boş merdiveni, öbür yanda Kaya’nın balkonu. Bir de kulaklığın ve iki dalga formu.'],
+      [N, 'Kulaklıkta salı gecesinin kaydı durdurulmuş duruyor; imleç dalganın üstünde yanıp sönüyor.'],
+      [N, 'Aşağıda bahçede Paşa bir çamın dibinde oturmuş, kulakları dik, yukarı, senin balkonuna doğru bakıyor.'],
+      [N, 'Balkonun demirinde gece nemi var; elini çekince avucun ıslanıyor.'],
+      [N, 'Masada kendi el yazınla bir not: “Laboratuvar yarın öğlen. Uç.”'],
       [N, 'Bu gece kiminle olduğun, bir sonraki sabahı kiminle karşılayacağın demek.']],
       ipucu: 'Bu gece kimin yanında olduğun, bu hikâyenin sonunda kimin yanında kalacağını belirleyebilir.',
       choices: [
@@ -231,7 +248,52 @@ export const bolum8 = {
       [N, 'Kaya’nın balkonu seninkinden bir kat aşağıda. Kadehi uzanıp alıyorsun, parmakların bir an değiyor. Kaya gülmüyor bu sefer.', 'k8_gece_kaya'],
       ['kaya', 'Ay sonunda bu binadan gidiyorum belki. Gitmeden bir kere doğru dürüst konuşmak istedim seninle. Yalan söylemeden.', 'k8_gece_kaya'],
       [N, 'Kulaklığında iki ses üst üste biniyor. Bir şey daha buluyorsun: salı gecesinin kaydında, tıkırtıların arasında, kâğıt hışırtısı. Kalın bir klasörün sayfaları.', 'k8_gece_yalniz'],
+      [N, 'Telefonun titriyor. Burak’ın uygulamasından yönlendirilen bildirim: “Kazan dairesi prizi: tüketim başladı. 02.04.”', 'priz_acik'],
+      [N, 'Komiserin cevabı sabaha karşı geliyor: “gördüm. sabah konuşuruz. kazana yaklaşma.”', 'priz_nalan'],
       [N, 'Saat ikiyi geçiyor. Aşağıdan, bahçeden bir koku yükseliyor; yanan kâğıt ve ıslak kül. Ekim ayında kazan dairesinin bacasından duman çıkıyor.']],
-      gelecek: 'Ekim ayında kazan yanmaz. Biri bodrumda bir şey yakıyor. Ve bu gece komiser apartmanın önünde uyuyor.' }
+      gelecek: 'Ekim ayında kazan yanmaz. Biri bodrumda bir şey yakıyor. Ve bu gece komiser apartmanın önünde uyuyor.' },
+
+    // ---- genişletme (2026-12): Defne'nin sorusu, keşifte merdivene fırlayan kedi
+    h_d: { set: 'apartman', on: ['lal'], soru: 'Defne’ye ne diyorsun?', lines: [
+      [N, 'Provadan sonra lobinin kapısı açılıyor. Siyah gözlüklü, otuzlarında bir kadın giriyor: Defne, Ferruh Bey’in kızı. Cenazede bir adım geride duran.'],
+      [N, 'Seni posta kutularının önünde buluyor. “Babam telefonlarımı açmıyor,” diyor. “Selim de iki gündür eve gelmedi. Bu akşam burada bir keşif varmış.”'],
+      [N, 'Gözlüğünü çıkarıyor; gözleri babasınınkiler gibi açık renk ve uykusuz. “Siz yedi numarasınız,” diyor. “Herkes sizi söylüyor. Babamın başı belada mı?”'],
+      [N, 'Lal merdivenin başında duruyor, Defne’yi tanıyor. Bir şey söylemiyor.']],
+      ipucu: 'Defne’nin kocası da babası da bu işin içinde. Ona ne söylediğin, bu akşam kimin lobide oturacağını değiştirmez; ama Defne’nin geceyi nasıl geçireceğini değiştirir.',
+      choices: [
+        { t: '“Evet. Bu akşam bastonunu inceleyecekler.”', to: 'h_d2', set: 'defne_dogru' },
+        { t: '“Bunu babanıza sormanız lazım Defne Hanım.”', to: 'h_d2', set: 'defne_kacin' },
+        { t: '“Selim Bey’in şirketini biliyor muydunuz?”', to: 'h_d2', set: 'defne_selim', guven: { nalan: +1 } }] },
+
+    h_d2: { set: 'apartman', on: ['lal'], lines: [
+      [N, 'Defne bir an gözlerini kapatıyor. “Biliyordum,” diyor. “Bir şey olacağını. Babam düğünümüzde bile kimseye gülmedi, Selim’e güldü.” Gözlüğünü takıp merdivene yürüyor.', 'defne_dogru'],
+      [N, 'Defne başını sallıyor. “Sordum,” diyor. “Bana ‘Usulen her şey yolunda’ dedi. Babam usulen konuşunca korkarım.”', 'defne_kacin'],
+      [N, 'Defne’nin yüzü bir anda değişiyor. “Asansör mü?” diyor. “Selim sigortacıydı. Babam ‘bir iş kurdum ona’ dedi. Ne işi olduğunu hiç sormadım.” Elleri titriyor.', 'defne_selim'],
+      [N, 'Defne’nin parfümü lobide bir süre kalıyor; vişne değil, yasemin.'],
+      [N, 'Lal Defne’nin arkasından bakıyor. “Onun da dedesi bu merdiveni çıkardı,” diyor sonra. “Çocukken burada oynardık.”']],
+      next: 'g8ara' },
+
+    h0k: { set: 'apartman', mood: 'gece', on: ['gulseren', 'nalan'], soru: 'Ne yapıyorsun?', lines: [
+      [N, 'İlk deneme kaydı başlıyor. Gülseren Hanım ikinci basamağa varmadan merdivenin yukarısından sarı bir şey fırlıyor: Paşa.'],
+      [N, 'Kedi basamaklardan iniyor, avukatın ayakkabısının üstünden atlıyor ve lobinin ortasında durup herkese bakıyor. Kayıtta tırnak sesleri, bir de avukatın “Aman!” diye bağırışı var.'],
+      [N, 'Gülseren Hanım bastonunu kaldırıp “Paşa!” diyor; kedi umursamıyor, kuyruğunu sallayıp yalanıyor.'],
+      [N, 'Avukat gülümsemeden kravatını düzeltiyor. “Kayıt bozuldu,” diyor. “Keşfin geçerliliğini tartışırız.”']],
+      ipucu: 'Bir kedi bir keşfi bozmaz. Ama bozulan kaydı nasıl düzelttiğin, avukatın elinde bir koz olur ya da olmaz.',
+      choices: [
+        { t: '“Baştan alıyoruz. Kayıt yeniden, saat de tutanağa.”', to: 'h1', set: 'kedi_bastan', guven: { nalan: +1 } },
+        { t: '“Kediyi kayıtta bırakın. Ben sesini ayırırım.”', to: 'h1', set: 'kedi_ayir' },
+        { t: 'Gülseren Hanım’a dön: “Kedileri bu akşam içeri alabilir misiniz?”', to: 'h1', set: 'kedi_iceri', guven: { gulseren: +1 } }] },
+
+    h3p: { set: 'apartman', mood: 'gece', on: ['burak'], soru: 'Burak’a ne diyorsun?', lines: [
+      [N, 'Komiserin arabası köşeyi dönerken Burak merdivenden iniyor, eşofmanının üstüne Ezgi’nin hırkasını geçirmiş. Elinde telefonu.'],
+      ['burak', 'Akıllı priz uygulamam hâlâ açık. Makineleri söktüler ama prizler duruyor. Kazan dairesindeki eski prizi de ben bağlamıştım.'],
+      ['burak', 'Az önce bir bildirim geldi. Kazan dairesinde biri bir şey taktı, iki dakika, sonra çıkardı. Gece yarısı.'],
+      [N, 'Ezgi yukarıdan, kapının aralığından sesleniyor: “Burak, gel yat.” Burak duymuyor.'],
+      [N, 'Ekranda küçük bir sıçrama var: yirmi üç elli sekiz. Sonra yine düz çizgi.']],
+      ipucu: 'Burak’ın prizi bu binada kimsenin bilmediği bir göz. Açık kalırsa her şeyi görür.',
+      choices: [
+        { t: '“Uygulamayı kapatma. Bildirimleri bana da yönlendir.”', to: 'h3d', set: 'priz_acik', guven: { nalan: +1 } },
+        { t: 'Ekranın görüntüsünü al, komisere yolla.', to: 'h3d', set: 'priz_nalan' },
+        { t: '“Remzi Efendi’dir Burak. Yat uyu.”', to: 'h3d', set: 'priz_kapat' }] }
   }
 };

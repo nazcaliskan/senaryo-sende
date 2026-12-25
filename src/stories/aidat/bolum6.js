@@ -49,6 +49,7 @@ export const bolum6 = {
       [N, 'Lal başını omzuna yaslıyor. Ağırlığının hepsini bırakıyor, sanki bir haftadır ayakta duruyormuş gibi.', 'k5_lal_yakin'],
       [N, 'Lal mezar taşına bakıp “Bu akşam bitireceğiz dede” diyor. Sesi sert, ama elleri ceplerinde titriyor.', 'k5_lal_is'],
       [N, 'Lal cebinden eski bir simit fişi çıkarıp toprağın üstüne koyuyor. “Bunu sakla” diyor dedesine. Sonra gülüyor ve ağlıyor, aynı anda.', 'k5_lal_ani'],
+      [N, 'Mezarlığın kapısında Remzi Efendi bekliyor, şapkası elinde. İçeri girmiyor; “Ben buradan dua ederim,” diyor.'],
       ['lal', 'Dedem her pazar Moda’daki kahvecide kahvaltı ederdi. Ben de bazen giderdim. Bu pazar kimse gitmeyecek o masaya.'],
       ['lal', 'Biri gitmeli bence. Masa boş kalmasın.']],
       ipucu: 'Bir pazar sabahı için söz vermek küçük bir şey gibi görünür. Ama Lal sözleri saklar.',
@@ -65,12 +66,13 @@ export const bolum6 = {
       ['nalan', 'Toplantıyı kaydetme diyeceğim. Yasal değil. Demedim say. Ben bir şey demedim.'],
       [N, 'Komiser kapatıyor. Banyoda mikrofonunu test ediyorsun; fayans ve ayna en iyi akustiği veriyor. Mikrofon küçük, siyah ve bir saksı yaprağının arkasına sığacak kadar.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Orada olacak.', y: 1, cevap: 'İyi. Ben de telefonun başında olacağım.' }, { t: '(iç çek)', y: 0 }, { t: 'Neden ben?', y: -1, cevap: 'Ben bir şey yaptırmıyorum. Sen yapıyorsun.' }] }],
-      next: 'f0' },
+      next: 'f0e' },
 
     f0: { set: 'apartman', mood: 'gece', on: ['kaya'], lines: [
       [N, 'Saat sekiz buçuk. Lobi boş. Plastik sandalyeler iki sıra dizilmiş, masanın üstünde Necdet Bey’in zili. Kaya kapıda nöbet tutuyor.'],
       [N, 'Geçen salı bu lobide Necdet Bey’in sesini telefonuna kaydetmiştin. Bu akşam başka bir ses kaydedeceksin.', 'k1_kayit_ac'],
       ['kaya', 'Çabuk ol. Ferruh Bey merdivende. Bastonunu duymadan duyuyorum artık, rüyamda bile.'],
+      [N, 'Saksının dibinde Gülseren Hanım’ın kedilerinden biri uyuyor; mikrofonu görürse oynar.'],
       [N, 'Mikrofonu nereye koyacağına karar vermen gerek. Merdivendeki saksı sesi en temiz alır ama uzak. Yaka yakın ama görünebilir.']],
       ipucu: 'Bir mikrofon ya en iyi sesi alır ya en güvenli yerde durur. İkisi nadiren aynı yerdir.',
       choices: [
@@ -80,6 +82,8 @@ export const bolum6 = {
 
     f0b: { set: 'apartman', mood: 'gece', on: ['ferruh', 'gulseren'], lines: [
       [N, 'Lobi doluyor. Gülseren Hanım bir tepsi baklavayla geliyor; “kırk kat, kendi ellerimle” diyor herkese. Remzi Efendi çay dağıtıyor, Burak ve Ezgi en arkada oturuyor.'],
+      [N, 'Duvarda “Hulusi Emlak · Moda’nın Anahtarı” afişi asılı. Gülseren Hanım ona bakıp yüksek sesle “Tövbe” diyor.', 'afis_as'],
+      [N, 'Masanın altında ters çevrilmiş bir afiş, ucundan kırmızı bir “Hulusi” görünüyor.', 'afis_ters'],
       [N, 'Ferruh Bey masanın başına geçiyor, Necdet Bey’in koltuğuna değil, yanındakine. Zili önüne çekiyor ama basmadan önce sıraların arasından senin önüne yürüyor.'],
       ['ferruh', 'Yedi numara, telefonunuz açık mı? Bu toplantı yalnızca kat maliklerine aittir. Kayıt alınamaz, biliyorsunuz.'],
       [N, 'Ferruh Bey’in gözü telefonunda, cebinde, yakanda. Saygı duruşuna bir dakika var. Onun dikkatini başka yere çekmen lazım.']],
@@ -102,6 +106,8 @@ export const bolum6 = {
       ['ferruh', 'Komşularım. Necdet’in ölümü hepimizi sarstı. Ama gerçeği bilin: o gece sığınakta bir kiracımız apartmanın elektriğini çalıyordu. Polise kendisi de söyledi.'],
       ['ferruh', 'Necdet bunu öğrenmiş olabilir. Aşağı inmiş, karanlıkta düşmüş. Kaza. Ama sorumlusu bu apartmanın içinde.'],
       [N, 'Bütün başlar en arkaya, Burak’a dönüyor. Burak beyaza dönmüş, Ezgi’nin eli onun kolunda.'],
+      [N, 'Arka sırada Burak’ın dizi titriyor. Elini onun omzuna koyuyorsun; titreme durmuyor, ama Burak başını kaldırıyor.', 'burak_yan'],
+      [N, 'Ön sıradan Ferruh Bey’in yüzünü görüyorsun: “kiracı” derken dudağının kenarı bir an kıpırdıyor.', 'burak_yan_yok'],
       [N, 'Burak’ın ifadesini yalnızca polis biliyordu. Ferruh Bey bunu nereden biliyor?']],
       ipucu: 'Ferruh Bey bir şeyi bilmemesi gereken bir yerden biliyor. Bunu herkesin önünde sormanın da bir bedeli var.',
       choices: [
@@ -177,6 +183,7 @@ export const bolum6 = {
       ['lal', 'Gözünün önünde olsun diye mi seçtin onu? Dedemin zili onun elinde şimdi. Bunu nasıl yaptın?', 'k6_oy_ferruh'],
       ['lal', 'Beni seçtirdin. Korkuyorum. Ama dedemin koltuğuna başkası oturmadı. Bunu sana borçluyum.', 'k6_oy_lal'],
       ['lal', 'Kendini seçtirdin. İki haftalık kiracı. Dedem duysa gülerdi, sonra sana bir defter verirdi.', 'k6_oy_sen'],
+      [N, 'Posta kutularının üstünde mama yasağı kâğıdını kimse yeniden asmamış.'],
       [N, 'Lal anahtarlığını parmaklarının arasında çeviriyor. Anahtarlıkta küçük bir pirinç zil asılı; dedesinin zilinin minyatürü.'],
       [N, 'Sonra iyi geceler deyip merdivene yürüyor. Üçüncü kata geldiğinde durup aşağı bakıyor, ama bir şey demiyor.']],
       next: 'f3c' },
@@ -187,7 +194,7 @@ export const bolum6 = {
       ['remzi', 'Kırk yıldır gece birde kimseyi aramaz o adam. Ben söyledim, sen de bil.'],
       [N, 'Remzi Efendi koltuğu duvara yaslıyor ve bir süre ona bakıyor. Sonra ışığı söndürmeden bodruma iniyor.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Bunu komisere de söyle.', y: 1, cevap: 'Söylerim. Sen yanımda olursan.' }, { t: '(sandalye katla)', y: 0 }, { t: 'Belki uyuyamamıştır.', y: -1, cevap: 'Uyuyamayan adam anahtar sormaz.' }] }],
-      next: 'g6sira' },
+      next: 'f3y' },
 
     g6sira: { set: 'apartman', mood: 'gece', on: ['lal', 'kaya'], lines: [
       [N, 'Merdivende, ikinci katla üçüncü kat arasında Lal ve Kaya’yla oturuyorsunuz. Mikrofonu çıkarmışsın; iki saatlik kayıt telefonunda.'],
@@ -214,18 +221,78 @@ export const bolum6 = {
       [N, 'Saat on bir. Lobiye su almaya iniyorsun. Masa boş; Necdet Bey’in zili yerinde değil.'],
       [N, 'Kaya telefonundan kapı zili kaydını açıyor. On buçukta lobiye biri giriyor, zili alıp paltosunun cebine sokuyor ve sokağa çıkıyor. Hulusi.'],
       ['hulusi', 'Komşu! Ben aldım, evet, korkma. Yeni yöneticiye teslim edecektim. Değerli bir zil, antika. Kaybolmasın dedim.'],
+      [N, 'Kapı zili kaydında Hulusi zili paltosuna sokarken bir an etrafına bakıyor, sonra gülümsüyor.'],
       [N, 'Hulusi arkandan, kapıdan giriyor, elinde zil. Cebinden zilin fotoğrafını çektiği telefonunu çıkarıp hemen geri koyuyor.'],
       ['hulusi', 'Bir de bir antikacı arkadaş fiyat soruyordu, sordum sadece. Satmadım! Sadece sordum.']],
       ipucu: 'Hulusi her şeyin fiyatını sorar. Ona neyin satılık olmadığını sen söyleyeceksin.',
       choices: [
-        { t: 'Zili Hulusi’nin elinden al, yerine koy: “Bu zil satılmaz.”', to: 'f5', set: 'zil_al', guven: { lal: +1, remzi: +1 } },
-        { t: 'Gül. “Hulusi, yarın sabah yöneticiye kendin ver.”', to: 'f5', set: 'zil_birak', guven: { kaya: +1 } }] },
+        { t: 'Zili Hulusi’nin elinden al, yerine koy: “Bu zil satılmaz.”', to: 'f4z', set: 'zil_al', guven: { lal: +1, remzi: +1 } },
+        { t: 'Gül. “Hulusi, yarın sabah yöneticiye kendin ver.”', to: 'f4z', set: 'zil_birak', guven: { kaya: +1 } }] },
 
     f5: { set: 'ev', mood: 'gece', son: true, lines: [
       [N, 'Gece yarısı. Kulaklığında toplantının kaydı. Ferruh Bey merdivenden çıkarken bastonunun sesini büyütüyorsun.'],
       [N, 'Her vuruşta iki tıkırtı. İlkinden on bir milisaniye sonra ikincisi. Kapı zili kaydındaki salı gecesini yan yana açıyorsun.'],
       [N, 'İki dalga formu üst üste biniyor. Aynı ritim, aynı sekme, aynı on bir milisaniye.'],
+      [N, 'Dokuzuncu dakikada, kaydın ortasında, Kaya’nın dediği yerde: Ferruh Bey “Necdet” derken sesi kırılıyor, sonra hemen toparlanıyor.', 'kaya_gece'],
+      [N, 'Kulaklıkta Hulusi’nin afişinin bir kez hışırdadığını bile duyuyorsun.', 'afis_as'],
       [N, 'Bunu bir komiserin, bir savcının ve bir avukatın önünde ispatlaman gerekecek. Kulağın emin. Ama bir mahkeme kulak istemez.']],
-      gelecek: 'Ses aynı. Ama bunu bir mahkemeye kanıtlamak için bastonun kendisine ihtiyacın var. Ve Ferruh Bey bastonunu kimseye vermez.' }
+      gelecek: 'Ses aynı. Ama bunu bir mahkemeye kanıtlamak için bastonun kendisine ihtiyacın var. Ve Ferruh Bey bastonunu kimseye vermez.' },
+
+    // ---- genişletme (2026-12): Ezgi'nin ricası, Hulusi'nin sandalyeleri, bodrumdan gelen yanık kokusu
+    f0e: { set: 'apartman', mood: 'gece', on: ['ezgi'], soru: 'Ezgi’ye ne diyorsun?', lines: [
+      [N, 'Merdivende Ezgi seni bekliyor, ceketinin düğmelerini ilikleyip açıyor. Burak yukarıda, kapının arkasında.'],
+      ['ezgi', 'Burak bu akşam gelmek istemiyor. Herkes ona bakacak. Ben de istemiyorum gelmesini, ama gelmezse daha kötü olur.'],
+      ['ezgi', 'Yanına oturur musun? Arka sırada. Bir şey demene gerek yok. Sadece yalnız oturmasın.'],
+      [N, 'Ön sırada oturursan Ferruh Bey’in yüzünü görürsün. Arka sırada oturursan yalnızca sesini duyarsın.']],
+      ipucu: 'Nerede oturduğun kimseyi kurtarmaz. Ama kimin yanında oturduğun herkesin gözüne çarpar.',
+      choices: [
+        { t: '“Otururum. Arka sıra benim.”', to: 'f0h', set: 'burak_yan' },
+        { t: '“Ön sırada olmam lazım Ezgi. Ferruh Bey’i görmeliyim.”', to: 'f0h', set: 'burak_yan_yok' }] },
+
+    f0h: { set: 'apartman', mood: 'gece', on: ['hulusi', 'kaya'], soru: 'Hulusi’ye ne diyorsun?', lines: [
+      [N, 'Lobinin kapısından Hulusi elinde üç katlanır sandalyeyle giriyor. Sandalyelerin arkasında kırmızı harfler: “Hulusi Emlak · Moda’nın Anahtarı.”'],
+      [N, '“Sandalye eksikmiş, getirdim,” diyor. Koltuğunun altında rulo yapılmış bir afiş daha var. “Bunu da şuraya asarız, kimse fark etmez.”'],
+      [N, 'Kaya kapıdan kıkırdıyor. Necdet Bey’in koltuğu masanın başında boş duruyor.']],
+      ipucu: 'Hulusi her yerde reklam yapar. Bu akşam lobide kimin adının asılı duracağı ise başka bir mesele.',
+      choices: [
+        { t: '“Sandalyeler kalsın, afiş kalmaz.”', to: 'f0', set: 'afis_yok' },
+        { t: 'Afişi al, ters çevirip masanın altına koy.', to: 'f0', set: 'afis_ters' },
+        { t: 'Omuz silk. “As Hulusi Bey. Necdet Bey olsa güler miydi?”', to: 'f0', set: 'afis_as' }] },
+
+    f3y: { set: 'apartman', mood: 'gece', on: ['remzi'], soru: 'Ne yapıyorsun?', lines: [
+      [N, 'Remzi Efendi bodrum merdiveninin başında duruyor ve burnunu çekiyor. Sen de duyuyorsun: aşağıdan, kazan dairesinin tarafından taze bir vişneli tütün kokusu geliyor.'],
+      ['remzi', 'Aşağıda kimse olmaz bu saatte. Kazan dairesinin kapısı kilitli. Anahtarı bende, bir de yönetimde.'],
+      [N, 'Merdivenin aşağısı karanlık. Kazan dairesinin kapısının önündeki paspas yerinden oynamış; biri kapının önünde durmuş.'],
+      [N, 'Telefonunda iki saatlik kayıt duruyor; şarjı azalmış.']],
+      ipucu: 'Bir koku bir şey kanıtlamaz. Ama o kokunun saatini kimin bildiği önemli.',
+      choices: [
+        { t: 'Saati not et, kokuyu tarif eden bir mesajı komisere yolla.', to: 'f3y2', set: 'koku_nalan', guven: { nalan: +1 } },
+        { t: '“Remzi Efendi, kazan dairesinin anahtarını bu hafta kimseye verme.”', to: 'f3y2', set: 'koku_remzi', guven: { remzi: +1 } },
+        { t: '“Biri sigara içmeye inmiştir.” Yukarı çık.', to: 'f3y2', set: 'koku_gec' }] },
+
+    f3y2: { set: 'apartman', mood: 'gece', on: ['remzi'], lines: [
+      [N, 'Komiser bir dakika içinde cevap veriyor: “saat 23.06 pipo kokusu bodrum. yazdım.”', 'koku_nalan'],
+      [N, 'Remzi Efendi anahtarlığını avucunda sıkıyor. “Kimseye,” diyor. Sonra bir an duraksıyor: “Yönetim isterse ne derim?”', 'koku_remzi'],
+      [N, 'Merdiven ışığı sönüyor. Yukarı çıkarken koku bir kat daha peşinden geliyor, sonra kayboluyor.', 'koku_gec'],
+      [N, 'Merdivenin altındaki saksının yaprakları kıpırdıyor; bir kedi geçmiş olmalı.'],
+      [N, 'Remzi Efendi bodrumun ışığını söndürmüyor.'],
+      [N, 'Üçüncü katta Lal’in kapısının altından ışık sızıyor. Kaya’nın sesi geliyor: “Merdivende oturalım mı? Kayıt sende.”']],
+      next: 'g6sira' },
+
+    f4z: { set: 'apartman', mood: 'gece', on: ['kaya'], soru: 'Kaya’ya ne diyorsun?', lines: [
+      [N, 'Kaya seni üçüncü kata kadar geçiriyor. Kapının önünde duruyor, elleri ceplerinde.'],
+      ['kaya', 'O kaydı bu gece dinleyeceksin, biliyorum. İki saat Ferruh Bey’in sesi. Kulaklıkla. Tek başına.'],
+      ['kaya', 'Ben de geleyim mi? Bir şey anlamam ses dalgasından. Ama ara sıra “dur, geri al” derim. İnsan sesi lazım bu gece.'],
+      [N, 'Merdivenin yukarısından Lal’in kapısının kapandığını duyuyorsunuz.']],
+      ipucu: 'Bu gece yalnız kalmak işini kolaylaştırır. Ama Kaya bu soruyu bir kez sorar.',
+      choices: [
+        { t: '“Gel. Ama sessiz ol, nefesini bile kaydeder.”', to: 'f4z2', set: 'kaya_gece', guven: { kaya: +1 } },
+        { t: '“Bu gece tek başıma dinlemem lazım Kaya. Yarın anlatırım.”', to: 'f4z2', set: 'kaya_gece_yok' }] },
+
+    f4z2: { set: 'ev', mood: 'gece', on: ['kaya?kaya_gece'], lines: [
+      [N, 'Kaya kolilerin birinin üstüne bağdaş kurup oturuyor. Kulaklığın bir tekini o takıyor. İlk yarım saatte üç kez “dur” diyor; üçünde de bir şey yok, ama dördüncüsünde var.', 'kaya_gece'],
+      [N, 'Kaya başını sallıyor. “Yarın kahvaltıda,” diyor ve merdivenden iniyor. Dört numaranın kapı zilinin kırmızı ışığı bir kez yanıp sönüyor.', 'kaya_gece_yok'],
+      [N, 'Kulaklığı takıyorsun. Lobinin uğultusu, çay kaşıkları, Gülseren Hanım’ın “Tövbe”si, sonra merdivende bir baston.']],
+      next: 'f5' }
   }
 };

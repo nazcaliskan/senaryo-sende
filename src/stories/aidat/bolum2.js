@@ -122,7 +122,7 @@ export const bolum2 = {
       ['gulseren', 'Ben kedilere bakarım, insanlara bakmam. Ama bu apartmanda kim ne zaman iner çıkar, kediler bilir. Onlar hiç uyumaz.'],
       [N, 'Sonra kolunu bırakıp kapısına yürüyor. Arkasından bakarken kapının üstündeki pirinç “2” rakamının yamuk durduğunu fark ediyorsun.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Kimseye söylemem.', y: 1, cevap: 'Biliyordum. Yüzün iyi.' }, { t: '(başını salla)', y: 0 }, { t: 'Neden yalan söylediniz?', y: -1, cevap: 'Yalan değil. Eksik.' }] }],
-      next: 'b2k' },
+      next: 'b2c' },
 
     b2k: { set: 'apartman', on: ['kaya'], lines: [
       [N, 'Merdivende Kaya seni kolundan tutup bir kat yukarı çekiyor. Arkasında iki Norveçli, bavullarıyla kapının önünde bekliyor.'],
@@ -166,7 +166,7 @@ export const bolum2 = {
       [N, 'Kapıdan emlakçı Hulusi giriyor, elinde bir dosya, yüzünde yas tutmaya çalışan bir ifade.'],
       ['hulusi', 'Başımız sağ olsun. Lal Hanım, çok üzgünüm. Bu arada on iki numarayı satmayı düşünürseniz, şimdi değil tabii, ilerde, ben buradayım.'],
       [N, 'Lal ona bakıyor, sonra bana bakar gibi sana bakıyor. Hulusi dosyasını göğsüne bastırıp geri çekiliyor.']],
-      next: 'b3c' },
+      next: 'b3h' },
 
     b3c: { set: 'apartman', on: ['burak', 'ezgi'], lines: [
       [N, 'Yukarı çıkarken ikinci kat sahanlığında Burak’la karşılaşıyorsun. Eşofmanını değiştirmemiş, elinde soğumuş bir çay var. Ezgi kapının aralığından onu izliyor.'],
@@ -228,6 +228,7 @@ export const bolum2 = {
       [N, 'Eve dönünce apartman grubunu açıyorsun. Gülseren Hanım bir Fatiha paylaşmış, altında on bir kişi “Amin” yazmış.'],
       [N, 'Kaya bir siyah kalp bırakmış. Burak “Başımız sağ olsun” yazıp silmiş, yerine yine aynısını yazmış. Remzi Efendi bir karanfil fotoğrafı atmış.'],
       [N, 'Sonra Ferruh Bey’in mesajı geliyor: “Yöneticimizin vefatı nedeniyle yönetim görevini geçici olarak üstleniyorum. Cuma akşamı olağan toplantı yapılacaktır. Tutanaklar tarafımdan tutulacaktır. F.”'],
+      [N, 'Biraz önce Gülseren Hanım bir fotoğraf daha atmış: Paşa, pencerenin önünde, tüyleri yağ lekeli. Altında: “Yedi numaraya teşekkür ederiz.”', 'pasa_kurtar'],
       [N, 'Mesajın altında kimse bir şey yazmıyor. Grup bir dakika kadar susuyor; ekranda yalnızca “Ferruh Bey yazıyor” uyarısı yanıp sönüyor, sonra o da kayboluyor.']],
       ipucu: 'Bir apartman grubunda kimse bir şey yazmadığında, ilk yazan çok şey söyler.',
       choices: [
@@ -240,6 +241,7 @@ export const bolum2 = {
       [N, 'Mesajı lobide çaldığını hatırlıyorsun. Bütün apartman duydu, o da duydu.', 'k2_mesaj_herkes'],
       ['ferruh', 'Dün gece kapınız açıldı, ışık yandı. Ben uyumadım aslında, yaşlılık. Siz bir şey gördünüz mü?', 'k1_kapi_ac'],
       ['ferruh', 'Dün gece bir şey duydunuz mu? Ben hiçbir şey duymadım, uykum ağırdır.', '!k1_kapi_ac'],
+      [N, 'Gümüş saç, kravat, baston. Hulusi’nin “hafızası” kapının önünde duruyor.', 'hulusi_ode'],
       [N, 'Bastonunun pirinç ucu kapının eşiğinde duruyor. Sabah komisere “uykum hafiftir” dediğini hatırlıyorsun.']],
       ipucu: 'Ferruh Bey sorduğu sorunun cevabını zaten biliyor olabilir. Asıl merak ettiği, senin ne kadar bildiğin.',
       choices: [
@@ -264,6 +266,42 @@ export const bolum2 = {
       ['lal', 'F. kim? Yükselen Asansör ne? Bana bunu sen söyleyeceksin, değil mi? Dedem seni şahit istemiş.'],
       [N, 'Cevap vermeden önce merdiven boşluğundan bir ses geliyor. Yukarı kattan, çok uzaktan: tık.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Gel, içeri gir.', y: 1, cevap: 'Koliye oturabilir miyim?' }, { t: '(defteri al)', y: 0 }, { t: 'Komisere vermeliyiz.', y: 0, cevap: 'Önce sen bak.' }] }],
-      gelecek: 'Bir defter, bir harf, dört yüz bin lira. Bu apartmanda biri sesini çıkarmadan merdiven çıkıyor.' }
+      gelecek: 'Bir defter, bir harf, dört yüz bin lira. Bu apartmanda biri sesini çıkarmadan merdiven çıkıyor.' },
+
+    // ---- genişletme (2026-12): polis arabasının altındaki kedi, Hulusi'nin komisyonu
+    b2c: { set: 'sokak', on: ['gulseren'], soru: 'Ne yapıyorsun?', lines: [
+      [N, 'Apartmanın önünde Gülseren Hanım polis arabasının yanında diz çökmüş, bastonunu tampona dayamış. “Paşa,” diye fısıldıyor. “Paşa, gel kuzum.”'],
+      [N, 'Sarman bir kedi arabanın altına, motorun içine kadar girmiş. Şoför koltuğundaki polis kontağa uzanıyor.'],
+      [N, '“Çalıştırırsa ölür,” diyor Gülseren Hanım, sana bakmadan. “Benim dizim yere inmiyor artık.”']],
+      ipucu: 'Gülseren Hanım insanlara değil kedilere bakar. Kedisine bakanı ama unutmaz.',
+      choices: [
+        { t: 'Yere yat, kolunu motora uzat.', to: 'b2c2', set: 'pasa_kurtar', guven: { gulseren: +1 } },
+        { t: 'Polise el salla: “Bir dakika, çalıştırmayın!”', to: 'b2c2', set: 'pasa_polis' },
+        { t: 'Başını çevir. Bugün yeterince şey oldu.', to: 'b2c2', set: 'pasa_birak' }] },
+
+    b2c2: { set: 'sokak', on: ['gulseren'], lines: [
+      [N, 'Kolunu motorun arkasına sokuyorsun. Paşa önce tıslıyor, sonra kendiliğinden elinin üstüne çıkıyor. Pijamanın dizi kapkara oluyor.', 'pasa_kurtar'],
+      ['gulseren', 'Bak, sana geldi. Bu kedi kimseye gelmez. Sen iyi insansın, kediler bilir.', 'pasa_kurtar'],
+      [N, 'Polis kontaktan elini çekip iniyor, homurdanarak eğiliyor. Paşa onun eline değil, Gülseren Hanım’ın bastonuna doğru kaçıyor.', 'pasa_polis'],
+      [N, 'Merdivene döndüğünde arkandan motorun çalıştığını duyuyorsun. Sonra Gülseren Hanım’ın sesini: “Paşa!” Kedi son anda kaldırıma fırlıyor.', 'pasa_birak'],
+      [N, 'Gülseren Hanım kediyi kucağına alıp kapısına yürüyor. Madalyonu kedinin tüylerine takılıyor.']],
+      next: 'b2k' },
+
+    b3h: { set: 'apartman', on: ['hulusi'], soru: 'Hulusi’ye ne diyorsun?', lines: [
+      [N, 'Hulusi lobinin kapısında seni yakalıyor, sesini alçaltıyor. “Daireyi beğendiniz mi? Kontratta bir anahtar teslim bedeli unutmuşuz, iki bin lira. Acelesi yok.”'],
+      [N, '“Bu arada,” diye ekliyor, “sizden önce o daireyi bir bey daha gezdi. Kiralamadı. Bastonlu bir bey. Daireye değil, sığınağın anahtar panosuna baktı.”'],
+      [N, 'Hulusi dosyasını açıyor, sonra kapatıyor. “Adını şimdi hatırlayamadım,” diyor. “İki bin lira olunca hafızam açılır gibi oluyor.”']],
+      ipucu: 'Hulusi her şeyi satar, bilgiyi de. Ama sattığı her şey doğru değildir.',
+      choices: [
+        { t: 'İki bini havale et. “Hatırla bakalım.”', to: 'b3h2', set: 'hulusi_ode' },
+        { t: '“Kontratta öyle bir madde yok Hulusi Bey. Ama komiser sorar, ona söylersiniz.”', to: 'b3h2', set: 'hulusi_komiser', guven: { nalan: +1 } },
+        { t: 'Gül, geç git.', to: 'b3h2', set: 'hulusi_gec' }] },
+
+    b3h2: { set: 'apartman', on: ['hulusi'], lines: [
+      [N, 'Telefon “Havale gerçekleşti” diye titriyor. Hulusi gülümsüyor. “Bastonlu, gümüş saçlı, kravatlı. On bir numaradan olabilir. Ya da olmayabilir. Hafıza bu.”', 'hulusi_ode'],
+      [N, 'Hulusi’nin yüzü bir an soluyor. “Komiser mi? Yok canım, ben şaka yaptım,” diyor. “Bastonlu biri. Bu binada iki baston var zaten.” Dosyasını alıp çıkıyor.', 'hulusi_komiser'],
+      [N, 'Hulusi arkandan sesleniyor: “İki bin! Unutmayın!” Lobinin kapısı yavaşça kapanıyor.', 'hulusi_gec'],
+      [N, 'Sığınağın anahtar panosu. Sabah çivinin altındaki etiketi görmüştün: “İkinci anahtar: Denetim.”']],
+      next: 'b3c' }
   }
 };

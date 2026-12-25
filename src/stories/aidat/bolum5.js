@@ -51,6 +51,7 @@ export const bolum5 = {
       [N, 'Damadın yüzü sana tanıdık geliyor. Kahvecideki gazete ilanında bir isim yırtılmıştı, ama Ezgi “S. A.” demişti. Selim A.', 'ev_foto'],
       [N, 'Mektup Necdet Bey’in el yazısıyla: “Sayın komşularım. Yedek akçemizden dört yüz bin lira…” İkinci paragrafın ortasında kesiliyor. Lal mektubu okumak istemiyor, “Sonra” diyor.', 'ev_mektup'],
       [N, 'Dekontlar altı yıl boyunca her ay aynı hesaba gitmiş: Yükselen Asansör Ltd. Şti. Her birinin köşesinde Necdet Bey kırmızı kalemle “onay: F.” yazmış.', 'ev_dosya'],
+      [N, 'Kasanın kapağının iç yüzüne bir kâğıt yapıştırılmış: “Lal’e. Yeşil defterlerin hepsi senin. Para üstünü iki kere say.”'],
       [N, 'Kasanın en dibinde, yeşil kadife bir kılıfın içinde bir de pirinç zil duruyor. Toplantı zilinin eski, ilk hâli. Lal zile dokununca küçük bir “ding” çıkıyor.'],
       ['lal', 'Bu zili ben çocukken çalardım. Dedem “toplantı açıldı” derdi. Sonra bana para üstü verirdi. İki kere sayarak.']],
       next: 'e1' },
@@ -59,6 +60,7 @@ export const bolum5 = {
       [N, 'Lal dedesinin koltuğuna oturuyor. Kahverengi, kolları aşınmış bir koltuk; tam Necdet Bey’in kollarının durduğu yerde deri incelmiş.'],
       ['lal', 'Son konuşmamızda ona bağırdım. Dört yüz bin lirayı polise söyle dedim, kendin uğraşma. “Önce kendim bakarım” dedi. Ben de “inatçı ihtiyar” dedim.'],
       ['lal', 'Son sözüm buydu. İnatçı ihtiyar. Sonra telefonunu açmadım.'],
+      [N, 'Sehpanın üstünde Necdet Bey’in okuma gözlüğü duruyor; camları silinmiş, sapları katlanmış.'],
       [N, 'Lal koltuğun kollarını sıkıyor. Ağlamıyor; ağlamamak için bütün gücünü kullandığı belli.'],
       [N, 'Kasadaki fotoğraf, mektup ve dekontlar kucağında duruyor. Lal’e şimdi ne söyleyeceğin, bundan sonra ona nasıl yaklaşacağını belirleyecek.']],
       ipucu: 'Lal sana iki şey verebilir: güvenini ve yasını. Hangisini istediğini seç.',
@@ -125,11 +127,15 @@ export const bolum5 = {
     e2o: { set: 'apartman', on: ['nalan'], lines: [
       ['nalan', 'Düğün mü? Kimin düğünü? Tamam, söyleme, fotoğrafı yolla. Ben bakarım. Sen de bak.', 'kasa_nalan'],
       ['nalan', 'Bir isim. Güzel. Getiremezsen akşam sekizde ben gelirim, kapını çalarım.', 'kasa_sonra'],
+      [N, 'Komiserin sesinin arkasında telsiz bir plaka okuyor, sonra susuyor.'],
+      [N, 'Komiserin arabasından yükselen simitçi sesi bir an telefonu dolduruyor: “Taze simit!”'],
+      [N, 'Lal kapının eşiğinde ayakkabılarını bağlıyor, iki kere, dedesi gibi sıkı.'],
       [N, 'Telefon kapanıyor. Sokağın köşesinde, Moda’daki kahvecinin camında Hulusi’nin el salladığını görüyorsun.']],
       next: 'e3' },
 
     e3: { set: 'kafe', on: ['hulusi', 'ezgi'], lines: [
       [N, 'Öğleden sonra Moda’daki kahvecide bir masada oturuyorsun. Bir yanında Hulusi çayına üçüncü şekeri atıyor, öbür yanında Ezgi dizüstüsünü açmış.'],
+      [N, 'Kahvecinin radyosunda haber bülteni bitip bir türkü başlıyor. Hulusi türküye eşlik ediyor, yanlış sözlerle.'],
       [N, 'Ezgi’nin gözlerinin altı mor. Burak dün gece uyumamış, o da uyumamış.'],
       ['ezgi', 'Ticaret sicilinde tam adı var ama büronun sistemi yarına kadar kapalı. Nüfus kaydından bakabilirim, biraz sürer.'],
       ['hulusi', 'Bırak nüfusu. Bana fotoğrafı göster, ben yüzünden tanırım. Bu semtte ev alan, kiralayan, düğün yapan herkesi tanırım.'],
@@ -152,13 +158,14 @@ export const bolum5 = {
       ['ezgi', 'Bir damat, kayınpederinin denetlediği bir apartmana hiç yapılmamış bakımlar için fatura kesiyor. Kayınpeder de imzalıyor. Bu dolandırıcılık. Bu ağır.'],
       ['ezgi', 'Ve Necdet Bey bunu açıklayacağı gecenin sabahında ölü bulunuyor. Burak o gece aşağıdaydı. Burak’ı bu işten çıkarmamız lazım.'],
       [N, 'Kartal’daki adresi düşünüyorsun. Kepengi kapalı bir dükkân ve dolu bir posta kutusu. Kaya’dan mesaj geliyor: “Teyzemin arabası bende. Kartal mı? Geliyorum.”']],
-      next: 'e3d' },
+      next: 'e3k' },
 
     e3d: { set: 'sokak', on: ['kaya', 'ezgi'], lines: [
       [N, 'Kartal’daki ara sokak. Kaya’nın teyzesinin küçük kırmızı arabası iki kez stop ettikten sonra kaldırıma yanaşıyor. Arka koltukta Airbnb çarşafları yığılı.'],
       ['kaya', 'Teyzem arabayı “sadece pazar alışverişi” diye verdi. Bu pazar alışverişi sayılır mı sence?'],
       [N, 'Kaya bugün sana bakarken gözünü kaçırmıyor. Kaydı olduğu gibi komisere yolladığını biliyor ve sana yine de geldi.', 'k4_kamera_nalan'],
       [N, 'Kaya kesilmiş kayıttan hiç bahsetmiyor ama sana uzattığı simitten belli. Borcunu ödemeye başlamış.', 'k4_kamera_kes'],
+      [N, 'Kaya park ederken kaldırımdaki bir kedi kaputa atlıyor. “Bu da mı Gülseren Hanım’ın?” diyor Kaya.'],
       [N, 'Yükselen Asansör’ün kepengi inik, tabelası yarım. Yan tarafta bir çaycı ocağı var; çaycı yetmişlerinde, kalın camlı gözlüklü bir adam.'],
       ['ezgi', 'Amca, şu dükkânın sahibini tanır mısınız? Posta kutusunu kim boşaltıyor?'],
       [N, 'Çaycı gözlüklerini alnına kaldırıyor. “Yüz okurum ben” diyor. “Göster bana bir yüz, söyleyeyim.”']],
@@ -172,13 +179,14 @@ export const bolum5 = {
         { id: 'fatura', delil: 'fatura', sonuc: 'yanlis', tepki: 'Çaycı kâğıda bakıp başını sallıyor. “Ben yazı okumam evladım. Yüz okurum.”' },
         { id: 'kedi', ad: 'Kaya’nın kedi fotoğrafı', t: 'Kaya’nın ekran kilidindeki sarı kedi.', sonuc: 'komik', tepki: 'Çaycı kediye uzun uzun bakıyor. “Bu kedi buraya hiç gelmedi” diyor ciddi ciddi. Kaya kahkahayı basıyor.' }] },
       choices: [
-        { t: 'Çaycı damadı tanıdı.', to: 'e3e', sonuc: 'dogru', set: 'g5_cayci_tanidi', adim: 'a5_defter.cayci', guven: { nalan: +1 } },
-        { t: 'Çaycı kediyi tanımadı.', to: 'e3e', sonuc: 'komik', set: 'g5_cayci_kedi', guven: { kaya: +1 } },
-        { t: 'Çaycıya bir yüz gösteremedin.', to: 'e3e', set: 'g5_cayci_tanimadi' }] },
+        { t: 'Çaycı damadı tanıdı.', to: 'e3p', sonuc: 'dogru', set: 'g5_cayci_tanidi', adim: 'a5_defter.cayci', guven: { nalan: +1 } },
+        { t: 'Çaycı kediyi tanımadı.', to: 'e3p', sonuc: 'komik', set: 'g5_cayci_kedi', guven: { kaya: +1 } },
+        { t: 'Çaycıya bir yüz gösteremedin.', to: 'e3p', set: 'g5_cayci_tanimadi' }] },
 
     e3e: { set: 'sokak', on: ['kaya'], lines: [
       ['kaya', 'Demek bu adam altı yıldır buraya posta kutusu boşaltmaya geliyor. Benim Airbnb’den daha kârlı bir iş.', 'g5_cayci_tanidi'],
       [N, 'Dönüş yolunda E-5 kilitleniyor. Ezgi arka koltukta Burak’la telefonda; sen ön koltukta, camdan Marmara’ya bakıyorsun.'],
+      [N, 'Kaya arada bir “Building management speaking” diye taklit ediyor, sonra kendi kendine gülüyor.', 'kombi_yonetici'],
       [N, 'Kaya radyoyu kısıyor. Bir süre konuşmuyor, sonra direksiyona bakarak soruyor.'],
       ['kaya', 'Lal’le aranız ne? Yani merak ediyorum. Bu hafta hep onun yanındasın. Ben de buradayım ama, onu da söyleyeyim.']],
       ipucu: 'Kaya sorusunu bir kez sorar. Cevabı da bir kez duyar.',
@@ -195,6 +203,8 @@ export const bolum5 = {
       ['ferruh', 'Yedi numara. Bir dakikanızı alayım. Yarın denetim kurulu da yeniden kurulacak. Gülseren Hanım yaşlandı. Genç, dikkatli bir kulağa ihtiyacımız var.'],
       ['ferruh', 'Sığınağın ikinci anahtarı denetim kurulunda durur. Altı yıl bende durdu. Artık sizde dursun.'],
       [N, 'Masanın üstüne küçük, pirinç bir anahtar koyuyor. Kapı zili kaydındaki adam bu anahtarla sığınağı açmış olabilir. Ferruh Bey bunu sana veriyor.'],
+      [N, 'Kartal’daki zarf aklına geliyor: “F. Bey, Denetim Kurulu Başkanı.” Moda’da oturan bir adamın mektupları Kartal’da bir kepengin arkasına gidiyor.', 'zarf_foto'],
+      [N, 'Zarfın içinde ışıkta okunan tek satır aklında: “Poliçe yenileme: asansör sorumluluk sigortası.” Hiç yapılmamış bir bakımın sigortası.', 'zarf_isik'],
       [N, 'Telefonun cebinde. Ferruh Bey’in gözleri seninkilerde. Cevap bekliyor.']],
       ipucu: 'Bir anahtarı almak bir şeye ortak olmak demek olabilir. Almamak da bir düşman edinmek.',
       choices: [
@@ -210,6 +220,7 @@ export const bolum5 = {
       [N, 'Ferruh Bey anahtarı alıp cebine koyuyor. Gülümsemesi bozulmuyor. “Peki” diyor. “Teklifim her zaman geçerli.” Sesinde bir şey soğuyor.', 'k5_teklif_red'],
       ['ferruh', 'Neden mi? Çünkü bu binada sizi tanımayan bir ben kaldım. Tanımak istiyorum. Necdet de sizi tanımak istemişti. Erken gitti.', 'k5_teklif_kayit'],
       [N, 'Ferruh Bey anahtarı masada bırakıp kalkıyor. Kayıt çalışıyor. “Düşünün” diyor. “Anahtar burada kalacak, kimse almaz.” Anahtarı almadan uzaklaşıyorsun.', 'k5_teklif_kayit'],
+      [N, 'Kayıt telefonda dört dakika on bir saniye. Ferruh Bey’in sesi hiç yükselmiyor; yalnızca “Necdet” derken bir an duruyor.', 'k5_teklif_kayit'],
       [N, 'Merdivenin başında Gülseren Hanım’ın kapısı aralık duruyor. Kauçuk uçlu bastonun ucu eşikte görünüyor.']],
       next: 'e4c' },
 
@@ -229,6 +240,37 @@ export const bolum5 = {
       [N, 'Lal mektubu yüksek sesle okumaya başlıyor, sonra ikinci cümlede duruyor. “Yarın” diyor. “Bunu yarın okumalıyım. Ya da birisi okumalı.”'],
       [N, 'Duvardaki kâğıtta ortada bir isim yok, bir soru işareti var. Mektubun son satırı yarım: “Ve kimin imzası varsa, ben dahil, hesap…”']],
       tepki: [{ satir: 3, secenekler: [{ t: 'Korkuyorum aslında.', y: 1, cevap: 'Korkuyorsun ama yine de soruyorsun. O başka.' }, { t: '(dürümü al)', y: 0 }, { t: 'Ben korkmam.', y: 0, cevap: 'Biliyorum. O yüzden sana dürüm aldım.' }] }],
-      gelecek: 'Yarın cenaze, akşam toplantı. Necdet Bey’in koltuğuna kim oturacak ve yarım mektubu kim okuyacak?' }
+      gelecek: 'Yarın cenaze, akşam toplantı. Necdet Bey’in koltuğuna kim oturacak ve yarım mektubu kim okuyacak?' },
+
+    // ---- genişletme (2026-12): arabada Norveçli misafirin kombisi, Kartal'daki posta kutusu
+    e3k: { set: 'sokak', on: ['kaya', 'ezgi'], soru: 'Ne yapıyorsun?', lines: [
+      [N, 'Kaya’nın teyzesinin arabası Kadıköy çıkışında ikinci kez stop ediyor. Tam o sırada Kaya’nın telefonu çalıyor; hoparlöre alıyor.'],
+      [N, 'Dört numaradaki yeni misafirler, iki Alman. Kombi çalışmıyormuş, sıcak su yokmuş. Kadın İngilizce, çok hızlı ve çok kızgın konuşuyor.'],
+      [N, 'Kaya telefonu sana uzatıyor. “Sen yöneticiymiş gibi konuş,” diye fısıldıyor. “Ciddi ses. Ben gülerim, belli olur.”'],
+      [N, 'Ezgi arka koltukta kaşlarını kaldırıyor. Arabanın arkasında biri korna çalıyor.']],
+      ipucu: 'Bir telefon. Kaya’nın derdi küçük, ama bu hafta kimin yalanına ortak olduğunu herkes sayıyor.',
+      choices: [
+        { t: 'Telefonu al. En resmî sesinle: “Building management speaking.”', to: 'e3k2', set: 'kombi_yonetici', guven: { kaya: +1 } },
+        { t: '“Kombinin düğmesi solda, mavi olan. Basılı tutsunlar.” Sadece bunu söyle.', to: 'e3k2', set: 'kombi_tarif' },
+        { t: '“Kendi misafirin Kaya.” Telefonu geri it.', to: 'e3k2', set: 'kombi_ret' }] },
+
+    e3k2: { set: 'sokak', on: ['kaya', 'ezgi'], lines: [
+      [N, '“Building management speaking.” Kadın bir an susuyor, sonra çok kibarlaşıyor. Kombinin mavi düğmesini tarif ediyorsun; arkadan suyun aktığını duyuyorsunuz.', 'kombi_yonetici'],
+      [N, 'Kaya direksiyona kapanıp gülüyor. “Yönetici seçimi yarın,” diyor. “Ben sana oy veririm.”', 'kombi_yonetici'],
+      [N, 'Kaya senin dediğini İngilizceye çeviriyor. Kombi çalışıyor. Kadın “thank you” diyor, kime dediği belli olmadan.', 'kombi_tarif'],
+      [N, 'Kaya telefonu kulağına alıp on dakika özür diliyor. Kartal’a varana kadar bir daha konuşmuyor.', 'kombi_ret'],
+      [N, 'Ezgi arkadan “Burak bunu yapamazdı,” diyor, kimseye bakmadan. “Kombiyi bile.”']],
+      next: 'e3d' },
+
+    e3p: { set: 'sokak', on: ['kaya', 'ezgi'], soru: 'Zarfı ne yapıyorsun?', lines: [
+      [N, 'Çaycı gidince posta kutusunun önünde kalıyorsunuz. Kutunun ağzından bir zarf yarıya kadar sarkıyor.'],
+      [N, 'Zarfın üstünde daktiloyla yazılmış bir ad: “Sayın F. Bey, Lale Apt. Denetim Kurulu Başkanı.” Gönderen bir sigorta şirketi. Adres Moda değil, burası.'],
+      [N, 'Ezgi zarfa bakıp başını sallıyor. “Başkasının mektubunu açmak suç,” diyor. “Ben hukuk bürosunda çalışıyorum, bunu söylemek zorundayım.”'],
+      [N, 'Kaya ise elini çoktan uzatmış.']],
+      ipucu: 'Bir zarfın içinde ne yazdığını bilmek bir şeyi değiştirir. Ama zarfı kimin açtığını bilmek de bir şeyi değiştirir.',
+      choices: [
+        { t: 'Açma. Zarfın üstünün fotoğrafını çek, komisere yolla.', to: 'e3e', set: 'zarf_foto', guven: { nalan: +1 } },
+        { t: 'Kaya’nın elini tut. “Dokunma.” Zarfı kutuya geri it.', to: 'e3e', set: 'zarf_geri' },
+        { t: 'Zarfı ışığa tut. Açmadan içini okumaya çalış.', to: 'e3e', set: 'zarf_isik' }] }
   }
 };

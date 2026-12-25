@@ -86,3 +86,16 @@ Her sondan önce bolum10.js'te bir ep_<son> düğümü büyük kararları adıyl
 Mini oyunlar: 1 ara (lobi) + sohbet (grup), 2 ara (sığınak) + kanıt (Nalan), 3 ara (kahveci) + sohbet (Nalan), 4 sıra (salı gecesi) + ara (kapıcı
 dairesi), 5 kanıt (çaycı), 6 kanıt (baklava) + sıra (toplantı kaydı), 7 kanıt (savcı; kefil yolu) + sohbet (Nalan), 8 ara (prova) + kanıt (keşif),
 9 sıra (yarının sırası), 10 kanıt (avukat).
+
+## 2026-12 genişletme (bölüm 2-9 → 2.200+ kelime)
+Her bölüme 2-4 yeni sahne; her birinde gerçek bir karar, sonucu aynı bölümde görünüyor (yol testi hızlı kalsın diye bayraklar çoğunlukla
+bölüm içi). Omurga, sonlar, kapılar ve büyük kararlar değişmedi; tepki çipli düğümlerin satırlarına dokunulmadı (yalnızca i1c'nin sonuna,
+çipin satırından sonra). Yeni konuşmayan figürler (anlatıcı ağzından): Ferruh'un kızı Defne (8. bölümde ilk kez konuşur), bir muhabir.
+- 2: b2c polis arabasının motoruna giren kedi Paşa (pasa_kurtar / _polis / _birak; gulseren) · b3h Hulusi'nin "anahtar teslim bedeli" ve daireyi önce gezen bastonlu bey (hulusi_ode / _komiser / _gec).
+- 3: g3z Remzi'nin aidat zarfına tutanak (zarf_tutanak → 4. bölümde Remzi komisere tutanağı gösterir; "on bir daire, elli beş bin") · c5k sarı kedi Necdet bir gece sende (kedi_ev / kedi_gulsere).
+- 4: d2h Hulusi on iki numarayı cenazeden önce gösteriyor; "12 · yedek" etiketli anahtar (hulusi_cevir / _polis / _lal) · d3l Lal'in kapısında duran biri, paspasta pipo külü (lal_git / lal_kilit).
+- 5: e3k arabada Airbnb misafirinin kombisi, "Building management speaking" (kombi_*) · e3p Kartal'daki posta kutusunda F. Bey'e gelen sigorta zarfı (zarf_foto / zarf_geri / zarf_isik → Ferruh'un anahtar teklifinde).
+- 6: f0e Ezgi Burak'ın yanında oturmanı istiyor (burak_yan) · f0h Hulusi'nin reklamlı sandalyeleri ve afişi (afis_*) · f3y bodrumdan gelen vişneli tütün kokusu, kazan dairesinin kapısı (koku_*) · f4z Kaya kaydı birlikte dinlemek istiyor (kaya_gece).
+- 7: g1t4 tütüncü yolunda Remzi'ye şöbiyet (sobiyet_*) · g1a3 kefil yolunda Hatice Hanım'ın kapıcı dairesi korkusu (hatice_*) · g2s Selim'in cipinde çakmak gazı ve "Lale Ap." kutusu (cip_*) · g2e yalnızca k4_kamera_nalan: Kaya'nın taşınması (kaya_kanepe / _teyze / _sert).
+- 8: h_d Defne babasını soruyor (defne_dogru / _kacin / _selim) · h0k keşifte Paşa merdivene fırlıyor (kedi_bastan / _ayir / _iceri) · h3p Burak'ın akıllı prizi kazan dairesinde tüketim gösteriyor (priz_*).
+- 9: i0c sığınak ampulü yine gevşek (ampul_yak / ampul_karanlik) · i1y şafakta muhabir (muhabir_*) · i2k Lal on iki numarayı satsın mı (lal_satma / lal_sen / lal_sat) · i2m belediye kedileri geri getiriyor, kim imzalar (kedi_imza_*; yönetici yoluna göre) · i2z Burak'ın kravatı (kravat_*).
