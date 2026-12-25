@@ -48,7 +48,7 @@ export const bolum8 = {
 
     h0b: { set: 'sokak', mood: 'sokak', on: ['baran', 'haldun?ofis_herkes'], lines: [
       [N, 'Metroda Baran hiç konuşmuyor. Mecidiyeköy’de inince durup bir simit alıyor, yemiyor, cebine koyuyor.', 'ofis_baranla'],
-      [N, 'Haldun’un taksisine beş kişi sığıyorsunuz: Gülşen, Necati Bey, Baran, sen ve bagajda teyzenin taburesi.', 'ofis_herkes'],
+      [N, 'Haldun’un taksisine sıkış tıkış beş kişi biniyorsunuz: Haldun, Gülşen, Necati Bey, Baran ve sen.', 'ofis_herkes'],
       ['haldun', 'Kimse bir şey söylemesin. Ben söylerim. Ben taksiciyim, kapıyı ben açarım.', 'ofis_herkes'],
       [N, 'Baran’ı yarım saat önden gönderiyorsun. Sen bir sonraki metroya biniyorsun; vagonda herkes bir yere geç kalmış gibi.', 'ofis_ayri'],
       [N, 'Plazanın girişinde güvenlik görevlisi Tuncer Yapı’yı sorunca omuz silkiyor: “On dördüncü kat. Hâlâ oradalarsa.”'],
@@ -81,7 +81,7 @@ export const bolum8 = {
 
     h1b: { set: 'ofis', mood: 'gergin', on: ['tuncay', 'hayriye', 'baran'], lines: [
       [N, 'Pınar Hanım sesini alçaltıyor: şirketin üç projesi durmuş, Nilüfer’den gelecek ön satış parasıyla eski borçlar kapanacakmış. “Sizin bina bir kredi gibi” diyor.', 'pinar_konus'],
-      [N, 'Pınar Hanım arkandan bir şey söylemiyor. Bu ofisin iç mimarisini Baran’ın yirmi iki yaşında çizdiğini sonra öğreneceksin.', 'kapi_daldir'],
+      [N, 'Pınar Hanım arkandan bir şey söylemiyor; yalnızca bandı yeniden eline alıyor.', 'kapi_daldir'],
       [N, 'Baran geliyor. Duvardaki boş çerçevelere bakıyor. “Bu ofisi ben çizmiştim” diyor. “Yirmi iki yaşında. Masaları bile.”', 'baran_bekle'],
       [N, 'Toplantı odasında uzun bir cam masa var. Masanın bir ucunda Hayriye Teyze, önünde iki tapu. Öbür ucunda Tuncay Bey; kravatsız.'],
       [N, 'Masanın ortasında avukatın hazırladığı bir muvafakatname duruyor. Teyzenin adı yanlış yazılmış: “Hacıoğulları.”'],
@@ -111,7 +111,7 @@ export const bolum8 = {
 
     h2_t: { set: 'ofis', mood: 'ofis', on: ['tuncay', 'hayriye', 'baran'], lines: [
       [N, 'Teyze uzun uzun ona bakıyor. Sonra çantasından katlanmış lacivert bir kumaş çıkarıp masaya koyuyor: yarım ceketin öbür kolu.'],
-      ['hayriye', 'Ölçün Nevin’in aldığı ölçü. Göğüs yüz iki. Sen küçülmüşsün Tuncay. Ceket sana artık büyük.'],
+      ['hayriye', 'Ölçünü Nevin almıştı. Göğüs yüz iki. Sen küçülmüşsün Tuncay. Ceket sana artık büyük.'],
       ['tuncay', 'Teminatı veremem. Ama büyük bir ortak bulabilirim. Ayaz. Benim eski çırağım. Teminat verir. Ben de onun yanında dururum.'],
       [N, 'Tuncay Bey masanın altından bir çerçeve çıkarıyor: baretli, elinde yara bandı olan çocuk. Fotoğrafı ters çevirip Baran’a uzatıyor.'],
       [N, 'Arkasında mavi mürekkeple bir kadın yazısı var: “Oğlum, bir gün kendi binanı yap. N.”'],
@@ -126,7 +126,7 @@ export const bolum8 = {
           buyuk: 'Baran’a babasının borcunu taşımak zorunda olmadığını söyledin.' }] },
 
     h3: { set: 'ofis', mood: 'ofis', on: ['tuncay', 'baran'], lines: [
-      [N, 'Baran fotoğrafı göğsüne bastırıyor. “Melek Teyzem için” diyor. “Senin için değil.” Tuncay Bey başını eğiyor; bu kez bir oğula.', 'k8_baba_konus'],
+      [N, 'Baran fotoğrafı göğsüne bastırıyor. “Melek Teyzem için” diyor. “Senin için değil.” Tuncay Bey başını eğiyor; bu kez oğlunun önünde.', 'k8_baba_konus'],
       [N, 'Baran fotoğrafı cebine koyuyor. “Fotoğrafı alıyorum” diyor. “Gerisini değil.” Tuncay Bey bir şey demiyor, yalnızca başını sallıyor.', 'k8_baba_birak'],
       [N, 'Teyze tapularını çantasına koyup kalkıyor. Muvafakatnameyi masada bırakıyor; adının yanlış yazıldığı kâğıt orada kalıyor.'],
       ['hayriye', 'Akşam yedide bahçede toplantı var. Gel Tuncay. Bu sefer herkes konuşacak, sen dinleyeceksin.'],
@@ -195,7 +195,7 @@ export const bolum8 = {
       choices: [
         { t: 'Defteri al. “Ama altına siz imza atacaksınız.”', to: 'h5', set: 'defter_al', guven: { komsu: +1 } },
         { t: '“Siz yazın. Elinizin titremesini kimse dert etmez.”', to: 'h5', set: 'defter_necati', guven: { komsu: +1 } },
-        { t: 'Defteri Serkan’a uzat: “Kâğıt senin işin demiştin.”', to: 'h5', set: 'defter_serkan' }] },
+        { t: 'Defteri Serkan’a uzat: “Kâğıt işi sende.”', to: 'h5', set: 'defter_serkan' }] },
 
     h5: { set: 'bahce', mood: 'gece', on: ['hayriye', 'gulsen', 'haldun', 'necati', 'dogan?!k7_dogan_sat'], lines: [
       [N, 'Defter dizinde. İlk boş sayfaya tarihi yazıyorsun; altında yirmi sekiz yıllık Necati Bey el yazısı bitiyor, seninki başlıyor.', 'defter_al'],
@@ -276,7 +276,7 @@ export const bolum8 = {
       ['tulay', 'Sonucu söyle. Rakamla. Kaç oy?'],
       [N, 'Sayıyı söylüyorsun. Ablan tabloya bir şey yazıyor, sonra kalemi bırakıp ekrana yaklaşıyor.'],
       ['tulay', 'Annem bu bahçede kahve içerdi, biliyor musun? Ben hiç inmedim. Hep yukarıdan baktım.'],
-      ['tulay', 'Yarın son gece. Gelmemi ister misin?']],
+      ['tulay', 'Son gece geldiğinde gelmemi ister misin?']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Üçte iki abla.', y: 1, cevap: 'Üçte iki. Yazdım. Altını çizdim.' }, { t: '(gülümse)', y: 0 }] }],
       ipucu: 'Ablan ilk kez gelmek için izin istiyor. Ona ne dediğin, son gecede masada kaç tabak olacağını belirler.',
       choices: [
@@ -289,7 +289,7 @@ export const bolum8 = {
       [N, 'Ablan başını sallıyor. “Kamyon günü” diyor. “Hesap günü. Bana uyar.”', 'abla_kamyon'],
       [N, 'Ablan “Peki” diyor ve kapatıyor. Ekranda bir an kendi yüzün kalıyor.', 'abla_sen_bil'],
       [N, 'Gece yarısı çatı katının kapısı açık. Baran eşikte oturuyor, elinde annesinin yazısı olan fotoğraf.'],
-      ['baran', 'Pazartesi İzmir’e bilet var. Dönüşü açık. Bir hafta gidip bakacağım, sonra karar.', 'k6_izmir_git'],
+      ['baran', 'Boşaltmadan sonraki pazartesi İzmir’e bilet var. Dönüşü açık. Bir hafta gidip bakacağım, sonra karar.', 'k6_izmir_git'],
       ['baran', 'İzmir’i reddettim ya. Şimdi babam Yenibosna diyor, sen bina diyorsun. Bir kapı kapandı, iki kapı açıldı.', 'k6_izmir_kal'],
       ['baran', 'Mühendis olacakmışım. Yarım bıraktığım okul. Babam da istiyor, kooperatif de. İlk kez ikisi aynı şeyi istiyor.', 'k8_yol_koop']],
       next: 'h7_t' },
@@ -324,7 +324,7 @@ export const bolum8 = {
       [N, 'Muhtar’ı teyzeye götürüyorsun. Teyze kediyi alıp “Annenin battaniyesini biliyor” diyor. “Perşembeleri onun dizinde uyurdu.”', 'v8_koli_teyze'],
       [N, 'Necati Bey defterine bakıyor, sonra kediye. “Kedi aidat ödemiyor” diyor. Ama kalemiyle “+1” yazıyor ve gülümsüyor.', 'v8_koli_espri'],
       [N, 'Elli dokuzuncu gün. Yarın gece yarısı elektrik, su ve doğalgaz kesilecek. Ertesi sabah kamyonlar gelecek.'],
-      [N, 'Tuncay Bey’in kırk sekiz saati doldu; grupta bir şey yazmadı.', 'k8_yol_tuncay'],
+      [N, 'Tuncay Bey’in kırk sekiz saati çoktan doldu; o günden beri grupta tek satır yazmadı.', 'k8_yol_tuncay'],
       [N, 'Ayaz Yapı’dan bir mail geldi: devir belgesi hazır, imza bekliyor. Bir eksik var, ama ne olduğu yazmıyor.', 'k8_yol_ayaz'],
       [N, 'Serkan bankadan yazdı: kooperatif kredisi için bir belge eksik. “Yarın akşam hallederim” diyor.', 'k8_yol_koop'],
       [N, 'Grupta Necati Bey küçük harflerle yazıyor: “yarın son gece. bahçede yemek. hayriye abla dolma yapıyor. ben de kırk yıldır saklanan bir şişeyi açacağım.”']],

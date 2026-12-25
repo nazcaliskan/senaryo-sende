@@ -29,7 +29,7 @@ export default { id: 'donusum', ad: 'Biz de Riskliyiz', kategori: 'gundelik', tu
   guven: { baran: 2, tulay: 2, komsu: 2 },
   iliskiler: { baran: { ad: 'Baran' }, tulay: { ad: 'Tülay', tur: 'guven' }, komsu: { ad: 'Komşular', tur: 'guven' } },
   deliller: {
-    brut: { ad: 'Brüt metrekare', t: 'Taslak sözleşmenin yedinci maddesi yeni daireyi brüt doksan beş metrekare, ortak alan payı dahil diye yazıyor. Bugünkü dairenin neti doksan.' },
+    brut: { ad: 'Brüt metrekare', t: 'Taslak sözleşmenin yedinci maddesi yeni daireyi brüt doksan beş metrekare, ortak alan payı dahil diye yazıyor. Bugünkü dairenin neti doksan bir.' },
     ruhsat: { ad: 'Ruhsattan başlayan süre', t: 'Otuz aylık teslim süresi yıkımdan değil, yapı ruhsatının alındığı günden başlıyor. Ruhsat için hiçbir tarih yazılmamış.' },
     kira18: { ad: 'On sekiz ay', t: 'Müteahhidin kira yardımı on sekiz ayla sınırlı. Gecikme cezası maddesi yok, teminat da yok.' },
     protokol: { ad: 'Ek protokol', t: 'Necati Bey ile Tuncer Yapı arasında bir sayfa: yeni binanın zemin katındaki dükkân, yönetim hizmetleri karşılığı Necati Bey’e verilecek.' },

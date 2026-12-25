@@ -195,7 +195,7 @@ export const bolum6 = {
       [N, 'Ablan peçetenin arkasına iki sütun çiziyor: “Önce” ve “Sonra.” “Sonra” sütunu boş kalıyor, ama çizgiyi silmiyor.', 'abla_tablo'],
       [N, 'Öğleden sonra İpek’in bulduğu bir ilana bakmaya Kuzguncuk’a gidiyorsun. İnşaat sürerken kirada kalabileceğin, iki odalı ahşap bir ev.'],
       [N, 'Ev sahibi Sabahattin Hoca emekli bir öğretmen. Beş yıl önce kendi binası yıkılmış; elinde on iki tane eski anahtar var, hiçbirini atamamış.'],
-      [N, 'Baran vardiyadan çıkıp gelmiş. Arka bahçedeki eski fırının kapağını açıp içine bakıyor, “Hâlâ çeker bu” diyor.', 'baran>=3'],
+      [N, 'Baran da uyanıp peşinden gelmiş. Arka bahçedeki eski fırının kapağını açıp içine bakıyor, “Hâlâ çeker bu” diyor.', 'baran>=3'],
       [N, 'Sabahattin Hoca sana evin içini gösterirken “Kedi olabilir” diyor. “Önceki kiracının kedisi vardı, bahçe ona alıştı.”']],
       ipucu: 'Hoca bu evi kime vereceğini tartıyor. Ona ne dediğin, otuz ayı nerede geçireceğini belirleyebilir.',
       choices: [
@@ -204,7 +204,7 @@ export const bolum6 = {
         { t: '“Kira yardımı ne kadar sürer bilmiyorum hocam, açık konuşayım.”', to: 'f5b', set: 'hoca_acik' }] },
 
     f5b: { set: 'kuzguncuk', mood: 'kuzguncuk', on: [], lines: [
-      [N, 'Hoca anahtarlardan birini alıp sana gösteriyor. “Bu benim dairenin” diyor. “Bina yok ama anahtar duruyor. Bazı kapılar böyle açılır.”', 'hoca_anahtar'],
+      [N, 'Hoca anahtarlardan birini alıp sana gösteriyor. “Bu benim dairemin” diyor. “Bina yok ama anahtar duruyor. Bazı kapılar böyle açılır.”', 'hoca_anahtar'],
       [N, 'Hoca gülüyor. “Muhtar mı? Gelsin. Bu bahçenin de bir muhtarı olsun.”', 'hoca_kedi'],
       [N, 'Hoca başını sallıyor. “Benimki de bilinmiyordu” diyor. “Otuz ay dediler, kırk iki oldu. Siz rahat olun, ben sizi sokağa atmam.”', 'hoca_acik'],
       [N, 'Hoca mutfağa çay koymaya gidiyor. Bahçede bir incir ağacı var; dalları evin çatısına uzanıyor.']],
@@ -226,7 +226,7 @@ export const bolum6 = {
         { t: 'Evin dışına doğru dürüst bakamadın.', to: 'f6', set: 'g6_ev_bakilmadi' }] },
 
     f6: { set: 'iskele', mood: 'iskele', on: ['baran'], lines: [
-      [N, 'Hoca anahtarı veriyor: “Ne zaman isterseniz.” Evin sağlam olduğunu biliyorsun; içinin rahat olması buna bağlı değil, ama yardım ediyor.', 'g6_ev_saglam'],
+      [N, 'Hoca anahtarı veriyor: “Ne zaman isterseniz.” Evin sağlam olduğunu artık biliyorsun. İçin tam rahat değil, ama bu da bir şey.', 'g6_ev_saglam'],
       [N, 'Hoca anahtarı veriyor. Bir dahaki sefere evin dışına da bakacaksın; bugün aklın başka yerdeydi.', 'g6_ev_bakilmadi'],
       [N, 'Grupta onu savunduğun günden beri Baran her şeyi önce sana söylüyor. Bunu da önce sana söyleyecek; yüzünden belli.', 'k5_baran_savun'],
       [N, 'Pastanenin kapısında ona soru sorduğun günden beri Baran cevaplarını hazırlayıp geliyor. Bugün de bir kâğıda not almış, cebinden ucu görünüyor.', 'k5_baran_sor']],
@@ -250,7 +250,7 @@ export const bolum6 = {
       ['baran', 'Gideceğim o zaman. Ama gitmeden önce bu binanın temeline bakacağım. Söz.', 'k6_izmir_git'],
       [N, 'Baran simidin son lokmasını martıya atıyor. “Kalıyorum” diyor. “Ustama yarın söylerim.” Sesi hafiflemiş.', 'k6_izmir_kal'],
       [N, 'Karaköy’e dönen vapurun güvertesindesiniz. Rüzgâr saçındaki unu dağıtıyor, hava kararmış.'],
-      ['baran', 'Annem bu vapurla gelirdi Feriköy’e, Hayriye Teyze’ye çıraklığa. On altı yaşında. Hep en arkada otururmuş, martılara bakmak için.'],
+      ['baran', 'Annem vapuru çok severdi. Hayriye Teyze’nin yanında çırakken pazarları bir tur atarmış. Hep en arkada otururmuş, martılara bakmak için.'],
       [N, 'Baran cebinden Melek Teyze’nin verdiği kırmızı düğmeyi çıkarıp avucunda çeviriyor.'],
       ['baran', 'Bunu sana versem saçma mı olur?']],
       ipucu: 'Baran sana küçük bir şey uzatıyor. Ne yaptığın, aranızdaki şeyin adını koyabilir.',
@@ -264,7 +264,7 @@ export const bolum6 = {
       [N, 'Baran düğmeyi cebine koyuyor. “Haklısın” diyor. “Ama bir gün yine soracağım.”', 'dugme_ver'],
       [N, 'Baran şaşırıyor, sonra gülüyor. Düğme avucunda kalıyor, senin elin de onun elinde.', 'dugme_el'],
       [N, 'Feriköy’e döndüğünde yedi kapının yedisinde de sarı bir kâğıt var: tahliye tebligatı. Altmış gün sonra elektrik, su ve doğalgaz kesilecek.'],
-      [N, 'Gülşen kendi kapısının önünde, tebligatı okuyor. Saçı bugün hiç boyanmamış; doğal rengi kahverengiymiş, ilk kez görüyorsun.'],
+      [N, 'Gülşen kendi kapısının önünde, tebligatı okuyor. Saçı bugün hiç boyanmamış; diplerindeki beyazları ilk kez görüyorsun.'],
       ['gulsen', 'Boyamadım. Neyi boyayayım? Altmış gün sonra ayna bile kalmayacak.'],
       [N, 'Haldun kendi tebligatını katlayıp cebine koyuyor. Kapıda kâğıt kalmıyor.'],
       ['haldun', 'Görmezsem olmamış sayılır. Taksicilik böyle öğretti bana.']],
@@ -307,7 +307,7 @@ export const bolum6 = {
       [N, 'Öğrenciler formları alıp üçü birden sarılıyor. Baran’ın formunu kapısının altından itiyorsun.', 'form_kiraci'],
       [N, 'Kendi formunu bitiriyorsun. Yukarıdan, aşağıdan, yan daireden kalem sesleri geliyor; herkes kendi formunu dolduruyor.', 'form_kendin'],
       [N, 'Gece bire doğru kapın çalıyor. Hayriye Teyze sabahlığıyla eşikte; arkasında kendi kapısı ardına kadar açık.'],
-      ['hayriye', 'Muhtar yok. Tebligatı okurken kapıyı açık bırakmışım. Bu binadan hiç çıkmamıştı, yavrum. On iki yıl.']],
+      ['hayriye', 'Muhtar yok. Tebligatı okurken kapıyı açık bırakmışım. Kendi başına bu binadan hiç çıkmamıştı, yavrum. On iki yıl.']],
       soru: 'Muhtar kayıp. Nereye bakıyorsun?',
       ipucu: 'Kediler saklanır. Asıl mesele, o gece kimin teyzenin yanında olduğu.',
       choices: [
@@ -336,7 +336,7 @@ export const bolum6 = {
       [N, 'Doğan Bey kaşlarını kaldırıyor. “Kiminle?” diye soruyor. Sen birinci kattaki kapıya bakıyorsun. Doğan Bey de bakıyor.', 'dogan_bekle'],
       [N, 'Fotoğraftaki Hayriye Teyze gülüyor; elindeki makas güneşte parlıyor. Doğan Bey’in genç yüzü ona dönük, objektife değil.', 'dogan_foto'],
       [N, 'Hayriye Teyze kapısının eşiğinde, kucağında Muhtar, sabahlığıyla Doğan Bey’e bakıyor.'],
-      ['hayriye', 'Elli yıl sonra gece yarısı mı gelinir Doğan?'],
+      ['hayriye', 'Yedi yıl sonra gece yarısı mı gelinir Doğan?'],
       [N, 'Doğan Bey ilk kez büyük harfle konuşmuyor. “Geldim işte Hayriye” diyor, alçak sesle.']],
       gelecek: 'Sabah dokuzda Doğan Bey Hayriye Teyze’nin kapısını çalıyor. Elinde 1972’den kalma bir pantolon var.' }
   }

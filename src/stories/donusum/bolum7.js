@@ -34,7 +34,7 @@ export const bolum7 = {
     g0: { set: 'apartman', mood: 'apartman', bolum: 'Bölüm 7 · Yarım Hisse', on: ['dogan', 'hayriye'], lines: [
       [N, 'Sabah dokuz. Doğan Bey Hayriye Teyze’nin kapısını çalıyor. Elinde katlanmış lacivert bir pantolon var, naftalin kokuyor.'],
       ['dogan', 'Bunu sen dikmiştin. 1972. Hiç giymedim. Düğünde giyecektim.'],
-      ['hayriye', 'Hangi düğünde? Senin düğünün olmadı Doğan. Benim de.'],
+      ['hayriye', 'Hangi düğün? Bizim düğünümüz olmadı ki Doğan.'],
       [N, 'Teyze pantolonu alıyor, dikişlerine bakıyor. Bir paçanın içinde hâlâ teyzenin teyelleri duruyor.'],
       ['hayriye', 'Çık bahçeye. Sen de gel yavrum. Şahit lazım bu adama.']],
       tepki: [{ satir: 2, secenekler: [{ t: '(gülümse)', y: 0 }, { t: 'Teyze!', y: 0, cevap: 'Ne teyze? Doğru söylüyorum.' }] }],
@@ -43,7 +43,7 @@ export const bolum7 = {
     g0b: { set: 'bahce', mood: 'bahce', on: ['dogan', 'hayriye'], lines: [
       [N, 'Dut ağacının altında Doğan Bey gövdeye eğilip bir yeri gösteriyor. Kabuğun içinde, yıllarla genişlemiş iki harf: D ve H.'],
       ['dogan', '1973’te burada evlenme teklif ettim. Bu ağacın altında. Babası duydu, pencereden bağırdı.'],
-      ['hayriye', 'Babam bostancıya kız vermem demedi. Kalfaya güvendim, aldandım, seni de istemem dedi. Sonra o da öldü, ben de kaldım.'],
+      ['hayriye', 'Babam ona “Kalfaya bir kere güvendim, aldandım. Kızımı sana da vermem” dedi. Sonra o öldü, ben de öyle kaldım.'],
       [N, 'Doğan Bey şapkasını çıkarıyor. Saçı bembeyaz, ama ağacın gölgesinde genç görünüyor.'],
       ['dogan', 'Karım sekiz yıl önce öldü. Daireyi hiç satmadım, “belki dönerim” dedim. Şimdi dizlerim yok. Asansörlü bir yer lazım. Tuncay Bey peşin veriyor.']],
       ipucu: 'Doğan Bey bir karar vermeden önce bir şey bekliyor. Belki bir cümle, belki bir isim.',
@@ -99,7 +99,7 @@ export const bolum7 = {
     g0h: { set: 'bahce', mood: 'bahce', on: ['hayriye'], lines: [
       [N, 'Fotoğrafı İpek’e atıyorsun. Cevap bir dakikada geliyor: “Projede yedi daire yazıyor. Makette altı. İlginç.”', 'v7_maket_foto'],
       [N, 'Tuncay Bey maketin üstüne ceketini atıyor. “Maket maket işte” diyor. “Çatıyı sonra koyarlar.” Gülümsemesi bu sefer de gecikiyor.', 'v7_maket_sor'],
-      [N, 'Arabanın arka camında iki plastik şezlong sallanıyor.', 'v7_maket_sus'],
+      [N, 'Arka camın ardında maketin iki plastik şezlongu sallanıyor.', 'v7_maket_sus'],
       [N, 'Tuncay Bey gülümsüyor, gecikmeden. “Gelirim” diyor. “Ben her davete gelirim.” Sonra arabasına binip gidiyor.', 'tuncay_davet_bahce'],
       [N, 'Tuncay Bey’in yüzü bir an geriliyor. “İpek Hanım’a selam” diyor, arabanın kapısını biraz sert kapatıyor.', 'tuncay_ipek'],
       [N, 'Doğan Bey’in koluna giriyorsun. Arkanızdan Tuncay Bey’in arabasının motoru çalışıyor ama araba bir süre gitmiyor.', 'tuncay_sus'],
@@ -140,7 +140,7 @@ export const bolum7 = {
       ['ipek', 'Bak, bu yolların hepsi sonunda aynı yere çıkıyor: bahçeye. Üçte ikiyi bahçede toplarsınız. Ben bahçeye gelemem, Tazminat tırmalar.'],
       [N, 'Tazminat adını duyunca kuyruğunu sallıyor. İpek dosyayı kapatıyor.']],
       ipucu: 'İpek sana bir yol haritası çizdi. Neyi alıp götürdüğün, bahçede elinde ne olacağını belirler.',
-      tepki: [{ satir: 0, secenekler: [{ t: 'Bahçe mi?', y: 0, cevap: 'Bahçe. Dut ağacının altında karar verilir, bunu siz öğrettiniz bana.' }, { t: '(not al)', y: 0 }] }],
+      tepki: [{ satir: 0, secenekler: [{ t: 'Bahçe mi?', y: 0, cevap: 'Bahçe. Dut ağacının altında karar verilir, bunu sen öğrettin bana.' }, { t: '(not al)', y: 0 }] }],
       next: 'g1c' },
 
     g1c: { set: 'apartman', mood: 'apartman', on: ['dogan'], lines: [
@@ -178,7 +178,7 @@ export const bolum7 = {
           buyuk: 'Dükkânı binaya verdiniz. Kirası herkesin, borcun bir kısmı da.' }] },
 
     g3: { set: 'apartman', mood: 'apartman', on: ['necati', 'gulsen', 'haldun'], lines: [
-      [N, 'Necati Bey sayfayı sahanlıkta, Gülşen’in kapısının önünde dörde bölüyor. Parçaları Yönetim Defteri’nin arasına koyuyor. “Hatıra” diyor.', 'k7_protokol_yirt'],
+      [N, 'Necati Bey sayfayı sahanlıkta, Gülşen’in kapısının önünde dörde yırtıyor. Parçaları Yönetim Defteri’nin arasına koyuyor. “Hatıra” diyor.', 'k7_protokol_yirt'],
       [N, 'Necati Bey sayfayı katlayıp defterin kapağının iç cebine sokuyor. Eli bir süre cebin üstünde kalıyor.', 'k7_protokol_koz'],
       [N, 'Necati Bey sayfanın arkasına kendi el yazısıyla yazıyor: “Dükkân binanındır.” İmzalayıp sana uzatıyor: “Şahit ol.”', 'k7_protokol_ortak'],
       [N, 'Gülşen kapısını açmış, her şeyi duymuş. Arkasında Haldun, iki elinde çay.'],
@@ -290,8 +290,8 @@ export const bolum7 = {
 
     g6: { set: 'apartman', mood: 'gece', on: ['baran'], lines: [
       [N, 'Herkes kapısına dağıldıktan sonra merdivenin üçüncü basamağında Baran’la yan yana kalıyorsunuz. Aranızda pirinç şamdandan kalma tek bir mum var.'],
-      ['baran', 'Bilet aldım. Ay sonu, İzmir. Dönüşü açık.', 'k6_izmir_git'],
-      ['baran', 'Ustama kalıyorum dedim. Adam ağladı, inanır mısın. Arşak ağlarmış.', 'k6_izmir_kal']],
+      ['baran', 'Bilet aldım. İzmir, binayı boşalttığımız hafta. Dönüşü açık.', 'k6_izmir_git'],
+      ['baran', 'Ustama kalıyorum dedim. Adam ağladı, inanır mısın. Arşak Usta da ağlarmış meğer.', 'k6_izmir_kal']],
       next: 'g6_t' },
 
     g6_t: { set: 'apartman', mood: 'gece', on: ['baran'], lines: [
@@ -340,14 +340,14 @@ export const bolum7 = {
         { t: 'Gülşen’e özelden yaz: “Sil abla, çabuk.”', to: 'g8', set: 'yanlis_grup_sil' }] },
 
     g8: { set: 'apartman', mood: 'safak', on: ['baran'], son: true, lines: [
-      [N, 'Grupta bir sessizlik. Sonra Doğan Bey büyük harflerle gülüyor: “HAHAHA TUNCAY RENGİ.” Tuncay Bey hâlâ yazmıyor.', 'yanlis_grup_espri'],
+      [N, 'Grupta bir sessizlik. Sonra Doğan Bey büyük harflerle gülüyor: “HAHAHA TUNCAY RENGİ.” Tuncay Bey başka bir şey yazmıyor.', 'yanlis_grup_espri'],
       [N, 'Mesajın altına başparmaklar diziliyor: Haldun, Necati Bey, öğrencilerden biri. Tuncay Bey çevrimdışı oluyor.', 'yanlis_grup_sahiplen'],
       [N, 'Gülşen siliyor, ama dokuz kişi görmüş. Sana özelden yazıyor: “Ben bir salağım.” Sonra: “Ama doğru söyledim.”', 'yanlis_grup_sil'],
       [N, 'Sabah 06.05. Merdivenden inerken teyzenin kapısında bir not görüyorsun. Kâğıda kurşun kalemle, iri harflerle yazılmış.'],
       [N, '“Tuncay Bey’le görüşmeye gittim. Tapularımı da aldım, ikisini. Muhtar’a mama verin. Akşam dönerim. Belki. H.”'],
       [N, 'Notu iki kez okuyorsun. “Belki” kelimesinin altı çizilmiş, sonra silinmeye çalışılmış.'],
-      [N, 'Muhtar kapının önünde oturuyor, mama kabının yanında. Kab boş; teyze mamayı koymayı unutmuş, ilk kez.'],
-      [N, 'Kapının altında bir not var: “Mum için teşekkürler. Sınav dokuzda. 2 numara.” Notun yanında yarısı yanmış “3” mumu.', 'v7_mum_ver'],
+      [N, 'Muhtar kapının önünde oturuyor, mama kabının yanında. Kap boş; teyze mamayı koymayı ilk kez unutmuş.'],
+      [N, 'Kendi kapının altında da bir not buluyorsun: “Mum için teşekkürler. Sınav dokuzda. 2 numara.” Notun yanında yarısı yanmış “3” mumu.', 'v7_mum_ver'],
       [N, 'Merdivende unutulmuş bir anatomi kitabı duruyor. İlk sayfasına biri kurşun kalemle “Merdiven Kütüphanesi” yazmış.', 'v7_mum_merdiven'],
       [N, 'Merdivenin başında Baran duruyor, elinde telefon. Ekranda bir isim: “Tuncay Tuncer.” Son arama on yıl önce.'],
       ['baran', 'Teyzem babama gitmiş. Tek başına. Ben de gidiyorum. Ama önce onu arayacağım. On yıl sonra.']],

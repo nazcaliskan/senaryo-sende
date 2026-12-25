@@ -24,17 +24,17 @@ export const bolum3 = {
       odul: { guven: { komsu: +1 }, not: 'Komşular sana daha çok güveniyor.' } }],
   nodes: {
     g3soguk: { set: 'kafe', mood: 'kafe', soguk: true, lines: [
-      [N, 'Köşedeki kafede bir adam kravatını çıkarıp ceketinin cebine koyuyor. Yetmiş dört yılda bunu ilk kez dışarıda yapıyor.'],
+      [N, 'Köşedeki kafede bir adam kravatını çıkarıp ceketinin cebine koyuyor. Yetmiş dört yıllık ömründe bunu dışarıda ilk kez yapıyor.'],
       [N, 'Önündeki dosyada tek bir sayfa var, altında iki imza. Sayfanın başlığı büyük harflerle yazılmış: “PROTOKOL.”'],
       [N, 'Adam sayfayı ters çevirip kapıya bakıyor. Birini bekliyor.']],
       next: 'c0' },
 
     c0: { set: 'apartman', mood: 'safak', bolum: 'Bölüm 3 · Dört Dakikalık Sesli Mesaj', on: ['baran'], lines: [
       [N, 'Sabah 06.20. Zil iki kez, kısa çalıyor. Kapıyı açtığında Baran elinde kâğıt bir poşetle duruyor.', 'baran>=3'],
-      [N, 'Sabah 06.20. Kapının önünden ayak sesleri geçiyor, duruyor, sonra yukarı çıkıyor. Kapıyı açtığında kolda bir poşet asılı.', 'baran<3'],
+      [N, 'Sabah 06.20. Kapının önünden ayak sesleri geçiyor, duruyor, sonra yukarı çıkıyor. Kapıyı açtığında kapı kolunda bir poşet asılı.', 'baran<3'],
       ['baran', 'Uyuyorsun diye basmayacaktım. Sonra bastım.', 'baran>=3'],
       [N, 'Poşette zeytinli açma var, hâlâ sıcak. Üstüne kalemle bir not yazılmış: “Usta keyifliydi. B.”'],
-      ['baran', 'Dün geceyi kimseye anlatmamışsın. Teşekkür ederim.', 'k1_gece_cik'],
+      [N, 'Notun altında bir satır daha var: “O geceyi kimseye anlatmamışsın. Sağ ol.”', 'k1_gece_cik'],
       [N, 'Baran merdivenin başında, bir sonraki basamağa basmadan duruyor. Bir şey daha söyleyecek gibi.', 'baran>=3']],
       sure: 8,
       ipucu: 'Baran bir kapı aralığında bekliyor. Kısa bir an.',
@@ -113,7 +113,7 @@ export const bolum3 = {
     c2: { set: 'kafe', mood: 'kafe', on: ['necati'], lines: [
       [N, 'Necati Bey kravatsız. Yakası açık, sanki üstünden bir yük kalkmış da altında başka bir yük çıkmış.'],
       ['necati', 'Oğlum Serkan’ın Ataşehir’de lokantası vardı. Battı. Kredisine ben kefil oldum. Banka şimdi benim evime bakıyor.'],
-      [N, 'Cüzdanından küçük bir fotoğraf çıkarıp masaya koyuyor: genç bir kadın ve önlüklü bir çocuk, bir lokanta tabelasının önünde. “Fatma ölmeden açtık” diyor.'],
+      [N, 'Cüzdanından küçük bir fotoğraf çıkarıp masaya koyuyor: başörtülü bir kadın ve önlüklü genç bir adam, bir lokanta tabelasının önünde. “Fatma ölmeden açtık” diyor.'],
       ['necati', 'Tuncay Bey çıktı geldi. Beş imzayı toplarsam yeni binanın altındaki dükkân benim olacak. Dükkânı kiraya verirsem borç kapanır.'],
       [N, 'Dosyayı sana doğru itiyor. Tek sayfa, iki imza: Necati Abacı ve Tuncer Yapı. “Yönetim ve koordinasyon hizmetleri karşılığı.”', 'g3_kafe_bos'],
       [N, 'Kanepede gördüğün sayfa bu. Necati Bey senin baktığını bilmiyor; dosyayı yine de sana doğru itiyor.', 'g3_kafe'],
@@ -182,7 +182,7 @@ export const bolum3 = {
       ipucu: 'Gülşen korkuyor ama göstermiyor. Burada ne dediğin, ona yalnız olmadığını gösterebilir.',
       choices: [
         { t: '“Sokağa kimse çıkmayacak abla. Bunu şartlara yazdıracağız.”', to: 'c5', set: 'murat_soz', guven: { komsu: +1 } },
-        { t: '“Murat Bey, bir de kiracı devlet yardımı var, değil mi?”', to: 'c5', set: 'murat_soru' },
+        { t: '“Murat Bey, devletin kira yardımı da var, değil mi?”', to: 'c5', set: 'murat_soru' },
         { t: 'Gülşen’i kolundan tutup dışarı çıkar.', to: 'c5', set: 'murat_cik' }] },
 
     c5: { set: 'sokak', mood: 'sokak', on: ['gulsen'], lines: [
@@ -199,7 +199,7 @@ export const bolum3 = {
         { t: 'Bakkal Şükrü’den ona bir çay söyle.', to: 'c5b', set: 'remzi_cay' }] },
 
     c5b: { set: 'sokak', mood: 'sokak', on: ['gulsen'], lines: [
-      [N, 'Remzi Amca vinci gösteriyor. “Bize de baklava getirdiler” diyor. “Otuz ay dediler. Otuz ay ruhsat bekledik, sonra bir otuz daha.”', 'remzi_sor'],
+      [N, 'Remzi Amca vinci gösteriyor. “Bize de baklava getirdiler” diyor. “Otuz ay dediler. On sekiz ay ruhsat bekledik; inşaat daha yeni başladı.”', 'remzi_sor'],
       [N, 'Remzi Amca sana bir şey daha söylüyor, Gülşen duymasın diye alçak sesle: “İmzayı atmadan bir kere daha oku. Ben okumadım.”', 'remzi_sor'],
       [N, 'Remzi Amca arkanızdan bakıyor. Gülşen yürürken iki kez dönüp ona el sallıyor.', 'remzi_gec'],
       [N, 'Şükrü’nün çırağı bir tepsiyle koşuyor. Remzi Amca bardağı alıp sana kaldırıyor; şerefe der gibi.', 'remzi_cay'],
@@ -210,13 +210,13 @@ export const bolum3 = {
       [N, 'Haldun’un sarı taksisi köşede bekliyor. Ön koltuğa oturuyorsun; taksimetre kapalı, radyoda eski bir şarkı çalıyor.'],
       [N, 'Haldun Kurtuluş’tan yukarı çıkıp Dolapdere’ye iniyor. Bir süre hiç konuşmuyor; boynundaki anahtarı parmaklarıyla çeviriyor.'],
       ['haldun', 'Gülşen’le iki sene önce boşandık. Kimse bilmiyor. Ev yarı yarıya, ikimizin.'],
-      ['haldun', 'Dokuzdaki kavgalar var ya. Normal görünsün diye. İnsanlar evli sansın diye. Sonra alıştık, bıraktıramadık.'],
+      ['haldun', 'Dokuzdaki kavgalar var ya. Normal görünsün diye. İnsanlar evli sansın diye. Sonra alıştık, bırakamadık.'],
       [N, 'Bunu söylerken gülüyor ama gözü yolda.'],
       [N, 'Kırmızı ışıkta duruyor, direksiyona yaslanıyor. 2004’ten kalma bir düğün fotoğrafı güneşliğe sıkıştırılmış.'],
       ['haldun', 'Tuncay Bey bize iki ayrı daire teklif etti. Bir artı bir, bir artı bir. İkisini toplasan bugünkünden küçük. Ama ayrı.'],
       ['haldun', 'İmzayı bu yüzden attım. Gülşen’e söylemedim. Ayrı eve geçince belki unuturum dedim.'],
       [N, 'Işık yeşile dönüyor. Haldun gaza basmadan sana bakıyor: “Ne yapayım?”']],
-      tepki: [{ satir: 2, secenekler: [{ t: 'Ne?!', y: 0, cevap: 'Evet. İki sene. Kimse fark etmedi, sen de etmedin.' }, { t: '(yutkun)', y: 0 }] }],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Ne?!', y: 0, cevap: 'Evet. İki sene. Annenden başka fark eden olmadı.' }, { t: '(yutkun)', y: 0 }] }],
       ipucu: 'Haldun iki sır taşıyor. Senin cümlen, Gülşen’in bunları kimden ve nasıl öğreneceğini belirler.',
       choices: [
         { t: '“Gülşen Abla’ya bu hafta sen söyle. Hepsini. Ben yanında olurum.”', to: 'c7', set: 'k3_haldun_soyle', guven: { komsu: +1 }, adim: 'd3_mesaj.haldun',
@@ -233,7 +233,7 @@ export const bolum3 = {
       next: 'c7n' },
 
     c7n: { set: 'apartman', mood: 'gece', on: ['necati'], lines: [
-      ['necati', 'Ayın on beşi bugün. Annen gelirdi. Ben kendim takamıyorum bu bileziği.', 'k3_necati_yardim'],
+      ['necati', 'Ayın on beşi geçti. Annen olsa kaçırmazdı. Ben bu bileziği kendim takamıyorum.', 'k3_necati_yardim'],
       ['necati', 'Kafede söylediklerini düşündüm. Belki haklısın. Belki de ben çok yaşlıyım haklı olmak için.', 'k3_necati_birak'],
       [N, 'Necati Bey merdivenin ilk basamağına oturuyor. Yüzü sararmış, alnında ter var.'],
       ['necati', 'Başım dönüyor biraz. Geçer.']],
@@ -296,7 +296,7 @@ export const bolum3 = {
       next: 'c9t' },
 
     c9t: { set: 'ev', mood: 'gece', on: ['tulay'], lines: [
-      [N, 'Telefonu daha bırakmadan ablan arıyor. Ankara’da da gece biri geçmiş.'],
+      [N, 'Telefonu daha bırakmadan ablan arıyor; o da uyumamış.'],
       ['tulay', 'Hakan’a bir mail gelmiş. Tuncay Bey’in avukatından. Tam metin. Bana göstermedi, ben kendi telefonuma attım.'],
       ['tulay', 'Yirmi üçüncü sayfa yok. Ben de saydım. Kırk iki sayfa, bir eksik.'],
       ['tulay', 'Bekle demiştin. İyi ki beklemişim. Bunu sana söylemek istedim, o kadar.', 'k2_abla_bekle'],

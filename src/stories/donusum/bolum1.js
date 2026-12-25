@@ -21,7 +21,7 @@ export const bolum1 = {
       [N, 'Gece yarısı, Feriköy. Bir çöp konteynerinin arkasında çömelmişsin; elindeki poşet sızdırıyor.'],
       [N, 'Sokak lambasının altında iki adam konuşuyor. Biri lacivert takım elbiseli, öbürünün saçı un içinde.'],
       [N, 'Takım elbiseli olan sesini hiç yükseltmeden söylüyor: “Yaşlı kadın imzalamazsa başka yolları var.”'],
-      [N, 'Bu gece buraya nasıl geldiğini anlamak için sabaha dönmen gerekiyor. Sabah yediyi kırk geçeye.']],
+      [N, 'Buraya nasıl geldiğini anlamak için sabaha dönmen lazım: yediyi kırk geçeye.']],
       next: 'a0' },
 
     a0: { set: 'ev', mood: 'ev', bolum: 'Bölüm 1 · Kat Malikleri Kurulu', lines: [
@@ -49,7 +49,7 @@ export const bolum1 = {
       [N, 'Merdiven boşluğu her sabahki gibi: rutubet, çamaşır suyu, bir yerden kızaran soğan. Giriş kapısında riskli yapı yazısı hâlâ asılı.'],
       [N, 'Birinci kattaki sahanlıkta tabure var. Taburede Hayriye Teyze. Seksen bir yaşında, kucağında tekir kedi, elinde telefon.'],
       ['hayriye', 'Günaydın yavrum. Dur geçme, Bot Mehmet yine taş saklıyor. Bak bak, yedi okeyi tutuyor şerefsiz.'],
-      [N, 'Telefonunda okey oynuyor. Rakipleri bilgisayar; teyze hepsine birer isim koymuş.'],
+      [N, 'Telefonda okey oynuyor. Rakipleri bilgisayar ama teyze hepsine birer isim koymuş. Kucağındaki kedinin adı da Muhtar.'],
       ['hayriye', 'Toplantıya gelecen mi akşam? Gel. Annen olsa gelirdi. En önde otururdu, Necati’nin yüzüne bakardı böyle.'],
       [N, 'Teyze gözlerini kısıp gösteriyor. Annenin bakışı bu, tıpatıp. Tam o sırada aşağıdan ayak sesleri geliyor.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Gelirim teyze.', y: 1, cevap: 'Gel. Ben de en arkada otururum.' }, { t: '(gülümse)', y: 0 }] }],
@@ -76,7 +76,7 @@ export const bolum1 = {
       [N, 'Birinci katta, 4 numaranın kapısının arkasından bağırışlar geliyor. Gülşen ile Haldun normalde akşam dokuzda kavga eder; bugün sabahtan başlamışlar.'],
       ['haldun', 'İmzalıcam Gülşen! Otuz senelik bina bu, çökecek başımıza!'],
       ['gulsen', 'Elli beş senelik! Senin gibi! O da çökmedi!'],
-      [N, 'Kapı açılıyor. Gülşen elinde fön makinesiyle çıkıyor; mahallenin kuaförü, saçı bugün bordo. Arkasından atletiyle Haldun geliyor, boynunda araba anahtarı.'],
+      [N, 'Kapı açılıyor. Gülşen elinde fön makinesiyle çıkıyor; mahallenin kuaförü, saçı bugün bordo. Arkasından atletiyle Haldun geliyor; boynunda ipe geçirilmiş bir anahtar sallanıyor.'],
       ['gulsen', 'Ben o adamı tanıyorum. Benim müşterimin ablasının binasını yaptı. Üç sene dedi, beş sene oldu. Kadın hâlâ kirada.'],
       [N, 'Haldun sana dönüyor, Gülşen de. İkisi aynı anda “Sen söyle” diyor.']],
       sure: 8,
@@ -106,9 +106,9 @@ export const bolum1 = {
       [N, '“Ölçelim” diyor Necati Bey, sesi kısık. “Annen her ayın on beşinde gelirdi. On dört aydır kimse ölçmedi.” Sonra bandı sana uzatıyor: “Şu köşeyi tut.”', 'tansiyon'],
       [N, '“Beni o buldu” diyor Necati Bey. “Yani… biz birbirimizi bulduk.” Duyuruyu bakkalın camına ikinci kez yapıştırıyor. İkinci kez de yamuk.', 'necati_sor'],
       [N, 'Selam verip geçiyorsun. Arkandan bandın kopma sesi geliyor. Sonra bir iç çekiş.', 'necati_gec'],
-      [N, 'Eve döndüğünde telefon çalıyor. Arayan ablan Tülay; Ankara’da yaşıyor, muhasebeci. Cenazeden beri altı kez konuştunuz, beşinde vergi konuştunuz.'],
+      [N, 'Eve döndüğünde telefon çalıyor. Arayan ablan Tülay; Ankara’da yaşıyor, muhasebeci. Cenazeden beri altı kez konuştunuz; beşinde konu vergiydi.'],
       ['tulay', 'Günaydın. Uyanıktın, değil mi? Grubu gördüm, beni de eklemişler. Kısa konuşacağım.'],
-      ['tulay', 'Tuncay Bey dün beni aradı. Bizim yarıya nakit teklif verdi, hemen. Sözleşmeyi bile beklemeden.'],
+      ['tulay', 'Tuncay Bey dün beni aradı. Benim yarıma nakit teklif verdi, hem de hemen. Sözleşmeyi bile beklemeden.'],
       [N, 'Arkadan bir erkek sesi geliyor: “Rakamı söyle, rakamı.” Ablan telefonu kapatıyor gibi yapıp mikrofonu eliyle örtüyor. Örtmüyor tabii, duyuyorsun.'],
       ['tulay', 'Bir de annemin eşyaları var. Dikiş makinesini ben isterim. Kalanı sen bilirsin.'],
       [N, 'Dikiş makinesi. Annenin Singer’ı, hâlâ odada, üstünde bir dantel örtü. Ablan on beş yıldır dikiş dikmedi. Ama makineyi istiyor. Belki dikiş için değil.']],
@@ -217,7 +217,7 @@ export const bolum1 = {
       choices: [
         { t: '“Bostan ne oldu teyze? Bu bina buraya nasıl dikildi?”', to: 'a7b', set: 'bostan_sor', adim: 'd1_kurul.bostan', guven: { komsu: +1 } },
         { t: '“Sen imza verecek misin teyze? Senin oyun ne?”', to: 'a7b', set: 'hayriye_oy_sor', adim: 'd1_kurul.bostan' },
-        { t: 'Bir şey sorma. Muhtar’ı kucağına al, otur.', to: 'a7b', set: 'muhtar_tut' }] },
+        { t: 'Bir şey sorma. Muhtar’ı kucağına al, otur yanına.', to: 'a7b', set: 'muhtar_tut' }] },
 
     a7b: { set: 'bahce', mood: 'gece', on: ['hayriye'], lines: [
       ['hayriye', 'Bostanı babam bir kalfaya verdi. Kat karşılığı. Üç daire söz verdi, iki verdi. Gerisini sorma, yüreğim kalkar.', 'bostan_sor'],

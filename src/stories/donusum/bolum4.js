@@ -58,7 +58,7 @@ export const bolum4 = {
       [N, 'Saat dokuzda Haldun’un taksisi kapıda; İpek’in bürosuna gidiyorsunuz. Hayriye Teyze taburesini de getirmiş, tabure bagaja giriyor.'],
       [N, 'Gülşen ile Haldun aynı anda ön kapıyı açıyor. Bir süre kapının iki yanında birbirlerine bakıyorlar.'],
       [N, 'Gülşen sessizce arkaya geçiyor, Haldun’un elini bir an sıkıp bırakıyor. Dün gece konuşmuşlar.', 'k3_haldun_soyle'],
-      ['gulsen', 'Ön koltuk benim. Yirmi iki yıldır benim. Ayrı daire istiyorsan ön koltuğu da ayır.', 'k3_haldun_sakla'],
+      ['gulsen', 'Ön koltuk benim. Yirmi iki yıldır benim. İmzayı benden sakladın, koltuğu da mı saklayacaksın?', 'k3_haldun_sakla'],
       ['hayriye', 'Ben önde otururum. Seksen bir yaşındayım. Kimse bana hayır diyemez.'],
       ['haldun', 'Abla, Muhtar’ı da getirmişsin. Kedi taksiye binmez.'],
       ['hayriye', 'Bu kedi senden çok taksiye bindi, Haldun.']],
@@ -72,7 +72,7 @@ export const bolum4 = {
       [N, 'Yol boyu teyze Haldun’a hangi sokaktan döneceğini söylüyor. Haldun hiçbirini dinlemiyor ama hepsine “Tamam abla” diyor.', 'taksi_teyze'],
       [N, 'Gülşen öne oturuyor, emniyet kemerini takıyor, Haldun’a bakmadan radyoyu kendi istasyonuna çeviriyor. Haldun gülümsüyor.', 'taksi_gulsen'],
       [N, 'Muhtar yol boyu kucağında mırlıyor. Dikiz aynasında Haldun ile Gülşen’in gözleri iki kez karşılaşıyor.', 'taksi_orta'],
-      [N, 'İpek’in bürosunun duvar saati yarım saat ileri. Köpeği Tazminat kapıda karşılıyor, teyzenin taburesinin altına yatıyor.'],
+      [N, 'İpek’in bürosunun duvar saati yarım saat ileri; yanında bir baro takvimi asılı. Köpeği Tazminat kapıda karşılıyor, teyzenin taburesinin altına yatıyor.'],
       [N, 'İpek beyaz tahtaya iki sayı yazıyor: 95 ve 91. Altına çizgi çekiyor.'],
       ['ipek', 'Sözleşme diyor ki yeni daireniz brüt doksan beş, ortak alan dahil. Merdiven, asansör, otopark payı. Onları çıkarın, elinize net yetmiş sekiz kalır.'],
       ['ipek', 'Bugün oturduğunuz daire net doksan bir. Yani yeni binada her daire bir oda kaybediyor. Kâğıtta “aynı metrekare” yazıyor ama.'],
@@ -104,8 +104,8 @@ export const bolum4 = {
         { t: '“İpek, konuya dönelim. Şartlar.”', to: 'd3', set: 'bosanma_konu' }] },
 
     d3: { set: 'avukat_burosu', mood: 'avukat_burosu', on: ['ipek', 'haldun', 'hayriye'], lines: [
-      [N, 'Haldun başını sallıyor. Gözleri dolmuş ama ağlamıyor; kapıya, Gülşen’in çıktığı yere bakıyor.', 'bosanma_destek'],
-      [N, 'Haldun gülüyor, Gülşen kapıdan dönüp bakıyor. Bir an hepiniz gülüyorsunuz; sonra Gülşen yine yüzünü çeviriyor.', 'bosanma_espri'],
+      [N, 'Haldun başını sallıyor. Gözleri dolmuş ama ağlamıyor; gözünü kapıdan ayırmıyor.', 'bosanma_destek'],
+      [N, 'Haldun gülüyor, teyze de. Bir an oda gevşiyor; sonra herkes yine tahtaya dönüyor.', 'bosanma_espri'],
       [N, 'İpek kalemini tahtaya vuruyor. Herkes yeniden tahtaya dönüyor, Haldun da.', 'bosanma_konu'],
       ['ipek', 'Üç şart. Bir: teminat mektubu. Müteahhit bitiremezse banka öder. İki: gecikme cezası, süre yıkımdan başlasın, ruhsattan değil.'],
       [N, 'İpek her şartı tahtaya ayrı bir renkle yazıyor. Haldun telefonuna not alıyor; harflerin yarısını yanlış yazıyor ama yazıyor.'],
@@ -120,8 +120,8 @@ export const bolum4 = {
 
     d4: { set: 'resmi_daire', mood: 'resmi_daire', on: ['hayriye'], lines: [
       [N, 'Şişli Belediyesi’nin kentsel dönüşüm masası ikinci katta. Sıra makinesi sana 247 numarayı veriyor; ekranda 212 yanıyor.'],
-      [N, 'Teyze taburesini bekleme salonunun ortasına koyup oturuyor. Kimse ona bir şey demiyor; görevli bile.'],
-      [N, 'Haldun taksiyi park edemediği için aşağıda bekliyor. Gülşen telefonunu açmıyor.'],
+      [N, 'Teyze taburesini bekleme salonunun ortasına koyup oturuyor. Kimse ona bir şey demiyor; görevli bile. Teyze çantasından bir paket leblebi çıkarıp yanındaki adama da uzatıyor.'],
+      [N, 'Haldun taksiyi park edemediği için aşağıda bekliyor. Gülşen’e yazdığın mesaj okunmamış.'],
       ['hayriye', 'Ben burada bekliyorum. Sen dolaş. Gençler beklerken dolaşır.']],
       next: 'g4ara' },
 
@@ -144,7 +144,7 @@ export const bolum4 = {
     d5: { set: 'resmi_daire', mood: 'gergin', on: ['hayriye'], lines: [
       [N, 'Masadaki memurun önünde küçük bir kaktüs var. Dosyanızı açıp ekranına bakıyor, sonra size.'],
       [N, 'Memur okuyor: riskli yapı tespitini Tuncer Yapı yaptırmış, ücretini de o ödemiş. Ruhsat başvurusu yok; henüz hiç yapılmamış.'],
-      [N, 'Sonra sesini alçaltıyor: aynı şirketin 2021’de Yenibosna’da başladığı bir inşaatın ruhsatı iptal edilmiş. Dava sürüyor, kırk iki hak sahibi beş yıldır kirada.'],
+      [N, 'Sonra sesini alçaltıyor: aynı şirketin 2021’de Bahçelievler’de başladığı bir inşaatın ruhsatı iptal edilmiş. Dava sürüyor, kırk iki hak sahibi beş yıldır kirada.'],
       [N, 'Kiracılara da devletin kira yardımı olduğunu söylüyor, masaya iki form koyuyor. Sonra tapu kayıtlarını açıyor.'],
       [N, 'Ekranda yedi satır. Üçüncü satırda “Hayriye Hacıoğlu” yazıyor. Yedinci satırda da. Çatı katı, Baran’ın oturduğu daire.'],
       ['hayriye', 'Evet. İkisi de benim. Kimseye söylemedim, sen de söyleme demeyeceğim. Ama soracaksan şimdi sor.']],
@@ -163,7 +163,7 @@ export const bolum4 = {
     d6_t: { set: 'sokak', mood: 'sokak', on: ['hayriye', 'haldun'], lines: [
       [N, 'Aşağıda Haldun taksinin kapısını açık tutuyor. Gülşen arka koltukta oturuyor; telefonuna bakıyor ama gelmiş.'],
       ['haldun', 'Bulduk mu bir şey?'],
-      ['hayriye', 'Bulduk. Çok buldunuz. Hadi eve, akşam herkes duyacak.'],
+      ['hayriye', 'Bulduk, bulduk. Hadi eve, akşam herkes duyacak.'],
       [N, 'Taksi Feriköy’e dönerken teyze camdan dışarı bakıyor. Bir ara “Bu çatı katını kime verdiğimi de bilecekler” diye mırıldanıyor.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Bulduk abi.', y: 1, cevap: 'Hayırlısıyla. Bağlayın kemerlerinizi.' }, { t: '(teyzeye bak)', y: 0 }] }],
       next: 'd6d' },
@@ -184,9 +184,9 @@ export const bolum4 = {
       [N, 'Doğan Bey dinliyor, bir kez bile bağırmıyor. Sonunda “Sen ne dersen” diyor, kısık sesle. “Ben buradan imza atmam artık.”', 'dogan_anlat'],
       [N, 'Doğan Bey kahkahayı basıyor, ekran sallanıyor. “ASANSÖR GELSİN, ODA GİTSİN, BEN DE GİDERİM O ZAMAN” diye bağırıyor ve kapatıyor.', 'dogan_espri'],
       [N, 'Doğan Bey “PEKİ” yazıp kapatıyor. Büyük harfle bile kırıldığı belli oluyor.', 'dogan_sonra'],
-      [N, 'Akşam altı. Masanda sözleşmenin fotokopisi, İpek’in şartları, belediyeden aldığın kâğıtlar ve tapunun ekran görüntüsü var.'],
+      [N, 'Akşam altı. Masanda sözleşmenin fotokopisi, İpek’in şartları, belediyeden aldığın kâğıtlar ve tapunun ekran görüntüsü var. Yanlarında soğumuş bir bardak çay ve sepetten kalan yarım bir lokum.'],
       [N, 'Herkes ne öğrendiğinizi bekliyor. Grupta Doğan Bey üç kez “NE OLDU” yazmış. Gülşen yazmıyor ama çevrimiçi.'],
-      [N, 'Hayriye Teyze’nin kapısı aşağıda aralık. Teyze taburesini sahanlığa çıkarmamış; bu, kapının sana açık olduğunu gösteriyor.'],
+      [N, 'Hayriye Teyze’nin kapısı aşağıda aralık. Taburesi sahanlıkta değil, içeride; teyze birini bekliyor.'],
       [N, 'Tuncay Bey de bir saat önce sana yazmış: “Belediyeye gitmişsiniz. Akşam bir uğrayayım, kafanızdaki soruları çözeriz.”'],
       [N, 'Ya hepsini bir kerede binaya anlatacaksın ya da önce iki oyu olan kadınla oturacaksın.']],
       ipucu: 'Bilgiyi önce kime verdiğin, Tuncay Bey’in karşısına kiminle çıkacağını belirler.',
@@ -255,7 +255,7 @@ export const bolum4 = {
       next: 'd9_t' },
 
     d9_t: { set: 'apartman', mood: 'gece', on: ['tuncay'], lines: [
-      [N, 'Gece on bir. Kapı çalıyor. Tuncay Bey eli boş; sepet yok, baklava yok, tablet yok.'],
+      [N, 'Gece on bir. Kapı çalıyor. Tuncay Bey eli boş; sepet yok, baklava yok, tablet yok. Kravatını gevşetmiş, gözlerinin altı şişmiş.'],
       ['tuncay', 'İçeri girmeyeceğim, merak etme. Kapıda konuşalım. Bu binada kapılar her şeyi duyar, biliyorum.'],
       [N, 'Pervaza yaslanıyor. Ayakkabılarının kenarında yine çamur var; bu sefer gerçekten bir şantiyeden gelmiş gibi.'],
       ['tuncay', 'Bak, seninle açık konuşacağım. Sen bu binanın aklısın. Herkes sana bakıyor.'],
@@ -280,7 +280,7 @@ export const bolum4 = {
       [N, 'Kâğıt cebinde. Tuncay Bey omzuna hafifçe vurup iniyor. Kapıyı kapattıktan sonra uzun süre kapının arkasında duruyorsun.', 'k4_rusvet_kabul'],
       [N, 'Telefon çalıyor. Ablan.'],
       ['tulay', 'Pazartesi saat onda noterdeyim. Şişli. Kararımı verdim, senin dediğin gibi, benim payım benim kararım.', 'k2_abla_serbest'],
-      ['tulay', 'Hakan pazartesi saat ona noter randevusu almış. Benim haberim yoktu. Bir ay demiştin; ancak iki hafta oldu.', 'k2_abla_bekle'],
+      ['tulay', 'Hakan pazartesi saat ona noter randevusu almış. Benim haberim yoktu. Bir ay demiştin; daha iki gün oldu.', 'k2_abla_bekle'],
       ['tulay', 'Hesabı kocam yapıyor. Ben imzalıyorum. Hep böyleydi.']],
       ipucu: 'Ablan notere gidiyor. Bu gece ona ne anlattığın, pazartesi o masada kimin yanında oturacağını belirler.',
       choices: [
@@ -292,7 +292,7 @@ export const bolum4 = {
       [N, 'Ablan uzun süre susuyor. “Gece mi geldi sana?” diye soruyor. “Eli boş mu? Kâğıt mı verdi?” Her soruyu tabloya yazar gibi soruyor.', 'abla_hile_anlat'],
       [N, 'Ablan “Gel” diyor. Yalnızca “Gel.” Sonra telefonu kapatıyor; yine de kapatmadan önce bir saniye bekliyor.', 'abla_noter_gel'],
       [N, 'Telefonu kapatıyorsun. Ekranda ablanın adı birkaç saniye daha duruyor, sonra kararıyor.', 'abla_kapat'],
-      [N, 'Gece yarısı merdivende Baran’la karşılaşıyorsun. Vardiyaya gitmemiş; çatı katının kapısının önünde oturuyor, elinde sigara yok ama yakacak gibi.'],
+      [N, 'Gece yarısı merdivende Baran’la karşılaşıyorsun. Vardiyaya gitmemiş; çatı katının kapısının önünde oturuyor, parmaklarında yakılmamış bir sigara.'],
       ['baran', 'Bugün bir şey söyleyecektim sana. Söyleyemedim. Yarın söylerim. Ya da biri benden önce söyler.'],
       ['baran', 'Ne olursa olsun, poğaçalar yalan değildi. Bunu bil.']],
       ipucu: 'Baran bir itirafın eşiğinde. Bu gece onu ne kadar zorladığın, yarın sana mı yoksa başkasına mı açılacağını belirler.',

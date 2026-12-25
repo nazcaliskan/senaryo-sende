@@ -38,7 +38,7 @@ export const bolum5 = {
       [N, 'Gülşen yazıyor: “Babası müteahhit, oğlu çatıda. Bu çocuk iki yıldır bizi mi dinliyor?” Biri altına tek kelime eklemiş: “Casus.”'],
       [N, 'Haldun “Ayıp” yazıyor ama hemen siliyor. Necati Bey yazmıyor; profil fotoğrafı hâlâ gri.', 'k3_necati_birak'],
       [N, 'Necati Bey yazıyor: “Arkadaşlar, çocuk iki yıldır bizim kapımıza poğaça bıraktı. Biraz sakin.”', 'k3_necati_yardim'],
-      [N, 'O gece sokakta ona “Kimseye anlatmam” demiştin. Şimdi herkes anlatıyor.', 'k1_gece_cik'],
+      [N, 'O gece sokakta Baran senden kimseye anlatmamanı istemişti. Şimdi herkes anlatıyor.', 'k1_gece_cik'],
       [N, 'Baran hariç herkes bir şey yazmış. Baran gruptan çıkmamış; son görülmesi dün gece 01.12.']],
       ipucu: 'Grup bir hüküm vermek üzere. Senin cümlen ya Baran’ın yanında duracak ya da önce ondan bir cevap bekleyecek.',
       choices: [
@@ -95,7 +95,7 @@ export const bolum5 = {
 
     e1x: { set: 'kafe', mood: 'kafe', on: [], lines: [
       [N, 'Öğlen Kurtuluş’taki pastanenin arka kapısındasın. Un çuvalları kapının önüne dizilmiş, içeriden fırının uğultusu geliyor.'],
-      [N, 'Usta Arşak kapıyı açıyor; yetmişlerinde, kollarına kadar un. Seni tepeden tırnağa süzüyor: “Ha, demek bu.”'],
+      [N, 'Arşak Usta kapıyı açıyor; yetmişlerinde, kollarına kadar un. Seni tepeden tırnağa süzüyor: “Ha, demek bu.”'],
       [N, '“Baran tepsiyi bitirmeden çıkmaz. Sen de boş durma. Yıka elini, gel.” Önüne bir tepsi hamur bezesi, bir kâse de peynir koyuyor.'],
       [N, 'Arşak Usta bir bezeyi avucunda açıp peyniri koyuyor, kenarlarını üç hareketle kapatıyor. Sonra sana bakıp bekliyor.']],
       soru: 'Arşak Usta bekliyor. Poğaçaları nasıl kapatıyorsun?',
@@ -128,9 +128,9 @@ export const bolum5 = {
     e2b: { set: 'kafe', mood: 'kafe', on: ['baran'], lines: [
       [N, 'Oturuyorsun. Un pantolonuna bulaşıyor. Baran şarkının ilk iki dizesini mırıldanıyor, sonra kesiyor.', 'baran_dinle'],
       ['baran', 'Yalan söylemedim. Sadece söylemedim. Ama haklısın, ikisi bazen aynı şey.', 'baran_kiz'],
-      [N, 'Baran ilk kez kahkaha atıyor; içeriden Usta Arşak “Hamur sönüyor!” diye bağırıyor.', 'baran_gul'],
+      [N, 'Baran ilk kez kahkaha atıyor; içeriden Arşak Usta “Hamur sönüyor!” diye bağırıyor.', 'baran_gul'],
       ['baran', 'Tuncay bu binayı istiyor, çünkü batmak üzere. Ben bu binada oturuyorum, çünkü annem öyle istedi. İkisi aynı anda doğru.'],
-      ['baran', 'Vardiyam bitti. Seni bir yere götürmek istiyorum. Yenibosna. Melek Teyzem orada.'],
+      ['baran', 'Tepsi bitti. Seni bir yere götürmek istiyorum. Yenibosna. Melek Teyzem orada.'],
       [N, 'Teyzenin göndermediği mesaj aklına geliyor: “Gel yavrum. Kapı açık.”', 'g5_teyze_mesaj']],
       ipucu: 'Baran seni geçmişine götürmek istiyor. Ona ne söylediğin, oraya hangi yükle gideceğinizi belirler.',
       choices: [
@@ -165,8 +165,8 @@ export const bolum5 = {
       next: 'e3b' },
 
     e3b: { set: 'sokak', mood: 'gergin', on: ['melek', 'baran'], lines: [
-      ['melek', 'Enişten geldi, “Biz aileyiz” dedi. Ben de imzaladım. Kardeşimin kocası, imzalamaz mıyım?'],
-      [N, 'Melek Teyze dolaptan bir dosya çıkarıyor. Aynı kırk iki sayfa; bu kopyada yirmi üçüncü sayfa da var.'],
+      ['melek', 'Eniştem geldi, “Biz aileyiz” dedi. Ben de imzaladım. Kardeşimin kocası, imzalamaz mıyım?'],
+      [N, 'Melek Teyze dolaptan bir dosya çıkarıyor. Aynı sözleşme, ama bu kopyada yirmi üçüncü sayfa da var.'],
       [N, 'Yirmi üçüncü sayfada tek bir madde: “Sözleşmeden dönen malik, müteahhidin masraflarını ve kâr kaybını öder. Masraflar müteahhit tarafından hesaplanır.”'],
       ['melek', 'Biz dönmek istedik. Hesap geldi. Hepimizin evinden pahalı. O yüzden hâlâ buradayız, karşısında oturuyoruz.'],
       ['baran', 'Teyzem bunu beş yıldır anlatıyor. Ben dinlemiyordum. Şimdi dinliyorum.'],
@@ -245,7 +245,7 @@ export const bolum5 = {
       [N, 'Okuyorsun: Rıfat Hacıoğlu ile kalfa Cevat Altan arasında bir kat karşılığı sözleşme. Bostan karşılığında üç daire. Altında iki imza.'],
       ['hayriye', 'Üç dedi, iki verdi. Üçüncüsü “ortak alana gitti” dedi. Babam o gün bir şey demedi. Dut ağacının altına oturdu, kalkmadı.'],
       ['hayriye', 'Üç numara ile yedi numara benim. İki oyum var. Bir kere kullanacağım. Doğru kullanacağım.'],
-      ['hayriye', 'Sen bana önce geldin geçen gün, herkesten önce. Bunu unutmam.', 'k4_duyuru_hayriye'],
+      ['hayriye', 'Dün herkesten önce bana geldin. Bunu unutmam.', 'k4_duyuru_hayriye'],
       [N, 'Bahçe susuyor. Gülşen çay tepsisini yere bırakıyor. Balkondan sarkan lamba rüzgârda sallanıyor.'],
       ['hayriye', 'Sen söyle yavrum. Annen olsa ne derdi? Bu bina ne yapmalı?']],
       ipucu: 'Teyze iki oyunu kullanacağı yolu senden duymak istiyor. Bugün söylediğin, sezonun sonunda bu binanın nasıl yükseleceğini belirler.',
@@ -263,7 +263,7 @@ export const bolum5 = {
       ['hayriye', 'Sevmez. Sevmesin. Cevat da sevmezdi. Babam şartı yazdırsaydı üçüncü daire gelirdi.', 'k5_fikir_sart'],
       [N, 'Gülşen sandalyesini Haldun’unkine biraz yaklaştırıyor. Sonra eğilip sana fısıldıyor.'],
       ['gulsen', 'Yeni binada tek bir daire istiyoruz. Üç artı bir. Belki iki kapılı. Haldun’la konuştuk. Bir oy, ama bizim oyumuz.', 'k3_haldun_soyle'],
-      ['gulsen', 'Haldun’la hâlâ konuşmuyoruz. Ama oyumuzu ayrı ayrı vermeyeceğiz, ona söz verdim. Kırk yaşında kız gibi söz verdim.', 'k3_haldun_sakla']],
+      ['gulsen', 'Haldun’la hâlâ konuşmuyoruz. Ama oyumuzu ayrı ayrı vermeyeceğiz, ona söz verdim. Bu yaşta genç kız gibi söz verdim.', 'k3_haldun_sakla']],
       next: 'e6_t' },
 
     e6_t: { set: 'bahce', mood: 'gece', on: ['hayriye', 'gulsen', 'haldun'], lines: [
