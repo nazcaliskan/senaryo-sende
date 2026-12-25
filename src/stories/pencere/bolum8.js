@@ -62,7 +62,7 @@ export const bolum8 = {
       next: 'i1d' },
 
     i1b: { set: 'hastane', mood: 'hastane', on: ['nermin'], lines: [
-      [N, 'Nermin Hanım yılbaşından beri ilk kez dışarıda. Ege onu arabayla getirmiş; Paşa’yı kucağında bir sepette.'],
+      [N, 'Nermin Hanım yılbaşından beri ilk kez dışarıda. Ege onu arabayla getirmiş; Paşa kucağında, bir sepetin içinde.'],
       [N, 'Defteri sana geri itiyor. “Ben açmam” diyor. “Kırk yıldır yanındayım, bir kere bile açmadım. Sen de açma. Ya da aç. Sana kalmış.”']],
       next: 'i1d' },
 
@@ -98,7 +98,7 @@ export const bolum8 = {
 
     i2b: { set: 'hastane', mood: 'hastane', on: ['nermin'], lines: [
       [N, 'Nermin Hanım’ın ayağının dibindeki sepetin kapağı açılıyor. Paşa bir sıçrayışta koridorun ortasında.'],
-      [N, 'Hastane kedisi görmemiş. Bir hemşire çığlık atıyor, bir hasta yakını sandalyeye çıkıyor; Paşa kuyruğunu dikip göğüs servisine doğru yürüyor.'],
+      [N, 'Hastane hiç kedi görmemiş. Bir hemşire çığlık atıyor, bir hasta yakını sandalyeye çıkıyor; Paşa kuyruğunu dikip göğüs servisine doğru yürüyor.'],
       ['nermin', 'Paşa! On dört yaşında kedi, hastanede rezil etti beni.'],
       [N, 'Güvenlik görevlisi telsizine bir şey söylüyor. Paşa servisin kapısının önünde oturmuş, yüzünü yalıyor.'],
       [N, 'Nermin Hanım ayağa kalkmıyor. Gözü servisin kapısındaki tabelada: “Göğüs Hastalıkları.” Muammer Bey orada yatıyor.']],
@@ -111,7 +111,7 @@ export const bolum8 = {
     g8ara: { set: 'hastane', mood: 'hastane', lines: [
       [N, 'Paşa göğüs servisinin kapısını burnuyla itip içeri giriyor. Arkasından gidiyorsun; bir odanın önünde duruyor, miyavlıyor.', 'p8_pasa_takip'],
       [N, 'Görevli kaşlarını kaldırıyor, sonra Paşa’nın başını okşuyor. “Terapi kedisi” diye tekrarlıyor, inanmış gibi.', 'p8_pasa_terapi'],
-      [N, 'Nermin Hanım cevap vermiyor. Muammer Bey’in servisine yürüyorsunuz; uzun, beyaz bir koridor.', 'nermin_bayram'],
+      [N, 'Nermin Hanım cevap vermiyor. Kalkıp önden yürüyor.', 'nermin_bayram'],
       [N, 'Göğüs servisine doğru uzun, beyaz bir koridor. Muammer Bey zatürreyle yatıyor. Aras üç gecedir başında.'],
       [N, 'Paşa sepetinde homurdanıyor. Görevli arkanızdan bakıyor ama bir şey demiyor; özrünü kabul etmiş.', 'p8_pasa_sepet']],
       ipucu: 'Hastane koridorlarında herkes bir şey unutur.',
@@ -195,7 +195,7 @@ export const bolum8 = {
       ['deniz', 'Beni durdurdun. Biliyor musun, o gece vapur kalktığında içimden bir şey de kalktı. Ama ben burada kaldım. Karar mı, korku mu, bilmiyorum.', 'k7_deniz_dur'],
       ['deniz', 'Benimle o vapura bindin. Kerem’in kapısını açmadım. Bunu sana borçluyum, ya da sen bana.', 'k7_deniz_vapur'],
       [N, 'Deniz çentikli cezveyi duvardaki çivisine asıyor. Boş çivi doluyor.'],
-      ['deniz', 'Bülent’in suyunu her akşam değiştirmişsin. Hüsnü Efendi söyledi. Bülent bir ay boyunca kimseyi yakmamış.', 'p7_bulent_su'],
+      ['deniz', 'Bülent’in suyunu o gece sen değiştirmişsin. Hüsnü Efendi söyledi. Bülent o günden beri kimseyi yakmadı.', 'p7_bulent_su'],
       ['deniz', 'Yarın on dört şubat. Bir şey yok. Sadece söylüyorum.']],
       ipucu: 'Deniz bir şey söylemeden söyledi. Nasıl karşılık verdiğin, yarın kapına ne geleceğini değiştirebilir.',
       choices: [
@@ -215,7 +215,7 @@ export const bolum8 = {
         { t: '“Sonuna adını yaz, Hüsnü Efendi. Saadet Hanım tahmin etmesin.”', to: 'g8sohbet', set: 'p8_husnu_imza' }] },
 
     g8sohbet: { set: 'apartman', mood: 'gece', on: ['deniz'], lines: [
-      [N, 'Annen ağlıyor, sessizce, kaşığı çay bardağında saat yönünde çevirerek. Sonra telefonun titriyor.']],
+      [N, 'Akşam annen mutfakta ağlıyor, sessizce, kaşığı çay bardağında saat yönünde çevirerek. Sonra telefonun titriyor.']],
       ipucu: 'Deniz bir şey soracak. Cevabını dikkatli ver; bu sokak her şeyi duyar.',
       oyun: { tur: 'sohbet', kim: 'deniz', soru: 'Deniz yazıyor.', akis: [
         ['deniz', 'karaköyden döndüm. kerem iyi adam. ama tahtaya yazacak kimse yoktu orada', 'k7_deniz_git'],
@@ -271,7 +271,7 @@ export const bolum8 = {
 
     i7c: { set: 'apartman', mood: 'gece', on: ['ege'], lines: [
       [N, 'İki numarada masa iki kişilik kurulmuş. Ege makarnayı fazla pişirmiş; yine de gülüyor.'],
-      ['ege', 'Babam dün beni aradı. Konuşabiliyor artık, biraz. İlk sorusu “Kızı buldun mu?” oldu. Senin adını bilmez; ama sorduğu sendin.'],
+      ['ege', 'Babam dün beni aradı. Konuşabiliyor artık, biraz. İlk sorusu “O pencereyi buldun mu?” oldu. Senin adını bilmez; ama sorduğu sendin.'],
       [N, 'Ege masaya iki anahtar koyuyor. Biri Lizbon’daki evin, biri iki numaranın. “Seç demiyorum” diyor. “Yalnızca bil.”'],
       ['ege', 'Lizbon’a giderken bıraktığım anahtarı geri getirdin. Bir hafta dedin, bir hafta tuttun.', 'p7_ege_anahtar']],
       next: 'i7e' },
@@ -285,7 +285,7 @@ export const bolum8 = {
       next: 'i7e' },
 
     i7e: { set: 'sokak', mood: 'gece', lines: [
-      [N, 'Gece yarısını geçe sokağa dönüyorsun. Üç pencere var ve üçü de yanıyor: karşı bina, Telve’nin üstündeki çatı, iki numara.'],
+      [N, 'Gece yarısı geçerken sokağa dönüyorsun. Üç pencere var ve üçü de yanıyor: karşı bina, Telve’nin üstündeki çatı, iki numara.'],
       [N, 'Karşıda bir lamba bir kere yanıp sönüyor. Çatıdan bir battaniyenin ucu sarkıyor. İki numaranın perdesi bir karış aralık.', '!k8_davet_yok'],
       [N, 'Kapıcı dairesinin çayı hâlâ sıcak avucunda. Üç pencere sana bakıyor ama hiçbiri seni çağırmıyor artık.', 'k8_davet_yok'],
       [N, 'Bu gece gitmediğin kapılar da seni bekledi. Sabah sokakta herkes kimin nereye gittiğini bilecek.'],

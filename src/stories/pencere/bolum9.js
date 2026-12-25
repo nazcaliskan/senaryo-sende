@@ -34,12 +34,12 @@ export const bolum9 = {
       [N, 'Moda iskelesinde bir bank. Tahtasına yıllar önce bir çakıyla iki harf kazınmış: B ve N.'],
       [N, 'Yaşlı bir kaptan bankta oturuyor; kucağında tuzlu suyla kararmış bir defter.'],
       [N, '“Yedi kırk” diyor. “Belediye. Yapıldı.”'],
-      [N, 'Bir ay önce bu adamın kalbi üç dakika durmuştu.']],
+      [N, 'İki ay önce bu adamın kalbi üç dakika durmuştu.']],
       next: 'j1' },
 
     j1: { set: 'apartman', mood: 'safak', bolum: 'Bölüm 9 · Erguvanlar Açarken', on: ['aras'], lines: [
-      [N, 'Mart sonu. Bayram Bey üç dakikalık bir kalp durmasından döndü; haftalardır neredeyse hiç konuşmuyor. Yokuşun başındaki erguvanlar tomurcuklanıyor.'],
-      [N, 'Hüsnü Efendi kaptanı her sabah iskeleye kadar koluna girerek götürüyor. Dönüşte simit alıyorlar; biri Saadet Hanım’ın.'],
+      [N, 'Mart başı. Bayram Bey üç dakikalık bir kalp durmasından döndü; haftalardır neredeyse hiç konuşmuyor. Yokuşun başındaki erguvanlar tomurcuklanıyor.'],
+      [N, 'Hüsnü Efendi her sabah hastaneye gidip kaptanın yanında bir saat oturuyor. Dönüşte simit alıyor; biri Saadet Hanım’ın.'],
       [N, 'Sabah ipte bir not: “Viyana sözleşmesi bugün. Karar senin değil, benim. Ama lambana bakacağım. Bir kere yanarsa imzalarım. Üç kere yanarsa yırtarım. Karşıdan.”'],
       [N, 'On dört şubat gecesi lambanı üç kere yakıp perdeni çekmiştin. Aras o günden beri her gece perdeye bakıyor.', 'p8_lamba'],
       [N, 'Lamba elinin altında. Aras’ın penceresinde perde açık; o da elinde bir kalemle bekliyor.']],
@@ -160,7 +160,7 @@ export const bolum9 = {
         { t: 'Satırlar karıştı.', to: 'j4b', set: 'defter_karisik' }] },
 
     j4b: { set: 'iskele', mood: 'safak', on: ['bayram'], delil: 'seyir_defteri', lines: [
-      ['bayram', 'Ben yaptım. Başvuruyu. Sabah yedi kırkta, elden. İkizler için, Hüsnü için, Nermin için. Senin için de; o zaman seni tanımıyordum.'],
+      ['bayram', 'Ben yaptım. Başvuruyu. Sabah yedi kırkta, elden. İkizler için, Hüsnü için, Nermin için. Senin için de; o zaman seni pek tanımıyordum.'],
       ['bayram', '1999’da bir bina ayakta kalmadı. Ben denizdeydim. Bu sefer karadaydım. Söylemedim, çünkü herkes evini kaybedecek diye bana kızacaktı.'],
       ['bayram', 'Nermin benim için yalan söyledi. Kırk yıldır beni koruyor. Bunu bilen bir sen var, bir de o.'],
       [N, 'Bayram Bey defteri kapatıp sana uzatıyor. “Hıdrellez’de toplantı var” diyor. “Ne yapacağıma sen karar ver, tayfa. Ben karar vermekten yoruldum.”']],
@@ -257,7 +257,7 @@ export const bolum9 = {
       ['aras', 'Lale Viyana’ya gitti. Giderken bunu bıraktı. On yıl önce kaydettiğimiz düet. Sonunda benim sesim var; ben unutmuşum.'],
       [N, 'Kaseti eski teyp çalara takıyorsun. Bir piyano, bir kadın sesi, sonra durgunluk. Sonra yirmi yaşında bir erkek sesi, utangaç.'],
       [N, 'Aras dedesinin takımını giymiş halini telefonda gösteriyor: hırkayla, gülerek. “Senin fikrin” diyor.', 'p9_takim_hirka'],
-      [N, '“Bir gün karşıdaki dönerse, bunu ona çalacağım. Sonunu o bilir.” Kayıt bitiyor.'],
+      [N, 'Kayıttaki genç ses: “Bir gün karşıdaki dönerse, bunu ona çalacağım. Sonunu o bilir.” Kayıt bitiyor.'],
       ['aras', 'Viyana’yı imzaladım. 10 Mayıs. Hıdrellez’den beş gün sonra.', 'aras_imza'],
       ['aras', 'Viyana’yı yırttım. Lale bana kızmadı; “Biliyordum” dedi.', 'aras_yirt'],
       ['aras', 'Viyana’ya daha karar vermedim. Hıdrellez’de vereceğim. Bir dilekle.', 'aras_kendi']],

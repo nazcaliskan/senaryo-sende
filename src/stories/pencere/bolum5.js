@@ -33,17 +33,17 @@ export const bolum5 = {
     ['Belediyede öğrendin: başvuru fırtınanın ertesi sabahı yedi kırkta, bir malik tarafından yapılmış.']],
   nodes: {
     e0: { set: 'kafe', mood: 'gece', soguk: true, lines: [
-      [N, 'Telve’nin duvarındaki küçük televizyonda bir banka reklamı başlıyor.'],
-      [N, 'Reklamın müziği bir piyano. Hüzünlü ama inatçı bir ezgi; sanki birini çağırıyor.'],
-      [N, 'Kafede herkes susuyor. Deniz elindeki fincanı bırakıyor.'],
-      [N, 'Bir ay önce bu şarkının sonu bir teneke kutudaydı.']],
+      [N, 'Gece. Telve’nin camında Deniz’in yansıması var; elinde yarım kalmış bir bardak.'],
+      [N, 'Karşı binanın üçüncü katında bir lamba bir kez yanıp sönüyor.'],
+      [N, 'Bir daha. Bir daha. Deniz elindeki bardağı bırakıyor.'],
+      [N, 'Bir ay önce bir şarkının sonu bir teneke kutudaydı.']],
       next: 'e1' },
 
     e1: { set: 'apartman', mood: 'safak', bolum: 'Bölüm 5 · Kasım Ayazı', on: ['ege'], lines: [
       [N, 'Kasım. Sabahları cam buğulanıyor. Kapın çalıyor; Ege, elinde bir havlu, saçları dağınık.'],
       ['ege', 'İki numaranın kombisi bozuk. Bir aydır soğuk suyla yıkanıyorum. Senin banyonu kullanabilir miyim? Beş dakika.'],
       [N, 'Annen mutfaktan başını uzatıyor. Ege onu görünce havluyu omzuna atıp toparlanıyor.'],
-      ['ege', 'Nuran Hanım. Günaydın. Eskiden size böyle derdim, hatırlıyor musunuz?'],
+      ['ege', 'Nuran Teyze. Günaydın. Eskiden size böyle derdim, hatırlıyor musunuz?'],
       [N, 'Annen bir şey demiyor. Çaydanlığı ocağa koyuyor ve bir bardak daha çıkarıyor.'],
       [N, 'Ege tezgâhtaki son çiğ böreğe bakıyor. Annen tabağı ona doğru bir parmak itiyor, başka bir şey yapmadan.', 'p4_borek_husnu'],
       ['ege', 'Mektupları okumuşsun. Biliyorum. Bir şey sorma. Ben de sormayacağım.', 'k4_mektup_ac']],
@@ -54,7 +54,7 @@ export const bolum5 = {
         { t: '“Hüsnü Efendi’ye söyle, kombini yaptırsın.”', to: 'e1b', set: 'ege_havlu', guven: { ege: -1 } }] },
 
     e1b: { set: 'apartman', mood: 'safak', on: ['ege', 'anne'], lines: [
-      [N, 'Ege kahvaltıda annenin peynir dilimlemesini izliyor. Annen ona bir dilim fazla koyuyor. Kimse bir şey söylemiyor; kimse de bir şey söylemeye ihtiyaç duymuyor.', 'ege_kahvalti'],
+      [N, 'Ege kahvaltıda annenin peynir dilimlemesini izliyor. Annen ona bir dilim fazla koyuyor. Kimse bir şey söylemiyor, gerek de yok.', 'ege_kahvalti'],
       [N, 'Ege başını sallayıp aşağı iniyor. Birazdan Telve’nin camından Deniz’le tartıştığını görüyorsun; Deniz yine de ona sade bir kahve koyuyor.', 'ege_telve'],
       [N, 'Ege havluyu omzuna atıp merdivenden iniyor. “Hüsnü Efendi’ye üç kere söyledim” diyor arkasını dönmeden.', 'ege_havlu'],
       [N, 'Öğle üzeri Hüsnü Efendi kapını çalıyor; elinde kocaman bir el feneri ve bir tomar anahtar var.'],
@@ -94,13 +94,13 @@ export const bolum5 = {
 
     e2b: { set: 'mahzen', mood: 'mahzen', on: ['husnu'], lines: [
       [N, 'Fotoğraf bulanık çıkıyor, ikincisi net. Tarih, çapa, çatlak. Biri bu çatlağı senden önce görmüş ve kaydetmiş.', 'catlak_foto'],
-      ['husnu', 'Bir numarada. Çivisinde. Kaptan anahtarlara dokunmaz derdim. Bu çizimi görünce emin değilim.', 'anahtar_sordu'],
-      [N, 'Desen dalga gibi. Bu sokakta lastik çizme giyen tek bir kişi var, o da kasımda bile her sabah beşte iskeleye yürüyor.', 'iz_bakti'],
-      [N, 'Yukarıdan bir düdük sesi geliyor. Kısa. Hüsnü Efendi feneri hemen söndürüyor; ikiniz karanlıkta bir an bekliyorsunuz.']],
+      ['husnu', 'Bir numarada olmalı, çivisinde. Ama hâlâ orada mı, bilmiyorum; kimse bakmadı.', 'anahtar_sordu'],
+      [N, 'Desen dalga gibi; balıkçıların, denizcilerin giydiği türden bir lastik çizme. Hüsnü Efendi’nin terliklerine hiç benzemiyor.', 'iz_bakti'],
+      [N, 'Yukarıdan bir kapının kapandığı duyuluyor. Hüsnü Efendi feneri hemen söndürüyor; ikiniz karanlıkta bir an bekliyorsunuz.']],
       next: 'e2c' },
 
     e2c: { set: 'apartman', mood: 'apartman', on: ['husnu'], lines: [
-      [N, 'Bodrumdan çıkarken Hüsnü Efendi’nin telefonu çalıyor. Ekrana bakıp yüzünü buruşturuyor, sonra hoparlörü açıp telefonu iki eliyle tutuyor.'],
+      [N, 'Bodrumdan çıkarken ikinizin de üstüne nem kokusu sinmiş, ayakkabılarınız çamurlu. Merdivenin başında Hüsnü Efendi’nin telefonu çalıyor. Ekrana bakıp yüzünü buruşturuyor, sonra hoparlörü açıp telefonu iki eliyle tutuyor.'],
       [N, 'Fenerbahçe’deki siteden arıyorlar. Pazartesi işe başlarsa kapıcı dairesi onun; yoksa başkasını alacaklar. Bugün akşama kadar cevap istiyorlar.'],
       ['husnu', 'Ben kolileri açtım. Ama site de beni bekliyormuş. Bu yaşta iki yerin beklemesi tuhaf.', 'p4_husnu_kal'],
       ['husnu', 'Numarayı sakla demiştin. Sakladım. Şimdi onlar beni aradı.', 'p4_husnu_numara'],
@@ -116,7 +116,7 @@ export const bolum5 = {
       [N, 'Telve’nin tentesi yamalı ama yerinde; lodos gecesi birlikte çevirdiğiniz kolun üstünde hâlâ pas izi var.', 'p4_tente_yardim'],
       [N, 'Telve’nin tentesi hâlâ cama iple bağlı. Hüsnü Efendi’nin düğümüne kimse dokunmaya cesaret edemiyor.', 'p4_tente_husnu'],
       [N, 'Telve’nin camında tente yok; yerine Deniz tebeşirle bir tente çizmiş, altına “Yenisi yolda” yazmış.', 'p4_tente_birak'],
-      [N, 'Telve’de tanımadığın biri tezgâhın önünde oturuyor; sakallı, kolları dövmeli, önlüğünde Karaköy’ün kahve kokusu. Deniz’le aynı fincandan tadım yapıyorlar.'],
+      [N, 'Telve’de tanımadığın biri tezgâhın önünde oturuyor; sakallı, kolları dövmeli, önlüğünde Karaköy’ün kahve kokusu. Deniz’le aynı fincandan tadım yapıyorlar. Tezgâhta küçük kâğıt torbalar dizili, her birinin üstünde bir ülke adı.'],
       ['kerem', 'Kerem. Karaköy’de kavurucuyum, Kavruk. Deniz’in kahvesini bir arkadaşım içmiş, bir haftadır uyumuyormuş. Ben de geldim.'],
       ['kerem', 'İlk koku herkesindir. İkinci koku asıl kokudur. Deniz’in ikinci kokusu çok iyi.'],
       [N, 'Deniz kızarmıyor ama cezveyi bir tur fazla sallıyor. Kerem tezgâha bir anahtarlık bırakıyor; ucunda küçük, bakır bir cezve.'],
@@ -178,7 +178,7 @@ export const bolum5 = {
       [N, 'Aras sözleşmeyi Lale’ye geri uzatıyor. Lale şaşırmıyor; yalnızca bir kaşını kaldırıyor.'],
       ['lale', 'On yıl önce de böyle yapmıştın. Bir şarkıyı birine saklıyordun. Hâlâ aynı şarkı mı?'],
       ['aras', 'Aynı şarkı.'],
-      [N, 'Lale gidiyor. Aras pencereye yürüyüp karşıya, senin pencerene bakıyor. “Bir yol bulacağız” diyor. “Bulamazsak ben bulamam, sen bulursun.”']],
+      [N, 'Lale gidiyor. Aras pencereye yürüyüp karşıya, senin pencerene bakıyor. “Bir yol bulacağız” diyor. “Ben bulamazsam sen bulursun.”']],
       next: 'e4z' },
 
     e4z: { set: 'sokak', mood: 'gece', on: ['lale'], lines: [
@@ -199,7 +199,7 @@ export const bolum5 = {
       [N, 'Aras pantolonunun paçasını hafifçe çekiyor. Sağ ayak bileğinde soluk, uzun bir ameliyat izi var.'],
       ['aras', 'Sinemada şarkıyı bitirdiğinde salonda bir saniye kimse nefes almadı. Ben de. O dört notayı on yedi yıl aradım.', 'k3_nota_ver'],
       ['aras', 'Sinemada şarkı yine sustu. Salonda herkes sana baktı. Ben de baktım. Sonu sendeyse, bir gün verirsin. Beklerim. Ben beklemeyi bilirim.', 'k3_nota_sakla'],
-      ['aras', 'Festival akşamı gelmedin. Ege’yle vapura binmişsin. Kimse bana söylemedi; Hüsnü Efendi’nin defterinde gördüm.', 'k3_ege_git']],
+      ['aras', 'Festival akşamı gelmedin. Ege’yle vapura binmişsin. Hüsnü Efendi söyledi; ben sormadım.', 'k3_ege_git']],
       ipucu: 'Aras o yazı anlattı. Ne söylediğin, o yazın bugüne ne kadar taşınacağını belirler.',
       choices: [
         { t: '“O sabah ben de seni bekledim. Annem beni götürdü.”', to: 'e5', set: 'p5_aras_yaz', guven: { aras: +1 } },
@@ -269,11 +269,11 @@ export const bolum5 = {
       [N, 'Ege kestane gecesine elinde bir zarfla geliyor ve onu Nermin Hanım’a uzatıyor. “Şirketten değil” diyor. “Benden.”', 'p5_para_ege'],
       [N, 'Çatının bir köşesinde annenin böreklerinden kalanlar duruyor. Kermes masası öğleden sonra iki saatte boşalmış; Deniz kasadaki parayı Nermin Hanım’a saymış.', 'p5_para_kermes'],
       [N, 'Annen başını sallıyor. “Bugün değil” diyor yeniden. Gözü karşı pencerede.', 'anne_saniye'],
-      [N, 'Annen ertesi sabah otobüse biniyor. Yolcu ederken paltosunu yanlış iliklemiş; düzeltmiyorsun.', 'anne_git'],
+      [N, 'Annen yarın sabah otobüse binecek. Çatıya paltosunu yine yanlış ilikleyip çıkmış; düzeltmiyorsun.', 'anne_git'],
       [N, 'Kasımın son cuma akşamı çatıda kestane gecesi. Hüsnü Efendi mangalı yakmış, Nermin Hanım battaniyeleri dağıtıyor. Bayram Bey korkuluğun başında, elinde bir dürbün.'],
-      ['bayram', '1999’da Yalova seferindeydim. Deprem gecesi. Karım Gölcük’teydi, kız kardeşinde. Ben denizdeydim. Vapur sallandı, ben anlamadım.'],
+      ['bayram', '1999’da, deprem gecesi, Yalova’da gemideydim. Karım Gölcük’teydi, kız kardeşinde. Ben denizdeydim. Vapur sallandı, ben anlamadım.'],
       ['bayram', 'Sabah limana yanaştığımda Gölcük yoktu. Bir bina ayakta kalmamış. Kaptan en son iner; ben de en son indim. Çok geç.'],
-      [N, 'Bayram Bey dürbünü aşağı, bodrumun penceresine çeviriyor. Şapkasındaki sırma çapa mangalın ışığında parlıyor.'],
+      [N, 'Bayram Bey dürbünü aşağı, sokağa çeviriyor. Şapkasındaki sırma çapa mangalın ışığında parlıyor.'],
       [N, 'Paltosunun cebinden katlanmış bir kâğıdın ucu görünüyor. Senin bodrum kapısına bıraktığın kâğıt; köşesindeki el yazını tanıyorsun.', 'p5_bodrum_not'],
       [N, 'Bayram Bey’in parmak uçlarında beyaz bir toz var. Kestane soyarken toz kabuklara bulaşıyor.', 'p5_bodrum_foto'],
       ['husnu', 'Kaptanım, kestaneler yanıyor.']],
@@ -287,7 +287,7 @@ export const bolum5 = {
       ['bayram', 'Bir binaya bakmak suç mu, tayfa? Ben her binaya bakarım. Ayakta mı diye.', 'bayram_sordu'],
       [N, 'Bayram Bey dürbünü indirip sana bir kestane uzatıyor. “Sıcak” diyor. “Dikkat et.”', 'bayram_sessiz'],
       [N, 'Bayram Bey bir an kıpırdamıyor. Sonra dürbünü indirip “Kestaneler yanıyor” diyor ve mangalın başına gidiyor. Cevap vermiyor.', 'bayram_catlak'],
-      [N, 'Gece yarısına doğru çatı boşalıyor. Bayram Bey en son iniyor; merdivenin başında durup bir kez daha aşağıya, bodrumun karanlık penceresine bakıyor.']],
+      [N, 'Gece yarısına doğru çatı boşalıyor. Bayram Bey en son iniyor; merdivenin başında durup bir kez daha aşağıya, karanlık sokağa bakıyor.']],
       next: 'e7c' },
 
     e7c: { set: 'bahce', mood: 'gece', on: ['husnu'], lines: [

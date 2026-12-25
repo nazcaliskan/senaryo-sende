@@ -24,7 +24,7 @@ export const bolum1 = {
       [N, 'Gece üç. İki pencerenin arasında gerilmiş bir çamaşır ipi. İpin ortasında sarı bir mandal.'],
       [N, 'Mandalda katlanmış bir kâğıt, rüzgârda bir sağa bir sola.'],
       [N, 'Karşı pencerede bir metronom tıklıyor. Sonra duruyor.'],
-      [N, 'Bu sabah daha taşınma kamyonu bu sokağa girmemişti. Kimseyi tanımıyordun. Ya da öyle sanıyordun.']],
+      [N, 'Dün sabah daha taşınma kamyonu bu sokağa girmemişti. Kimseyi tanımıyordun. Ya da öyle sanıyordun.']],
       next: 'a1' },
 
     a1: { set: 'sokak', mood: 'sokak', bolum: 'Bölüm 1 · İpteki Not', on: ['husnu', 'deniz'], lines: [
@@ -153,7 +153,7 @@ export const bolum1 = {
       [N, 'Sabah dokuzda kapıdan çıktığında sokak bambaşka. Güneş iki binanın arasından ince bir şerit hâlinde iniyor.'],
       [N, 'Köşeyi dönerken bir rüzgâr kalkıyor ve havada beyaz kâğıtlar uçuşmaya başlıyor. Bir nota kâğıdı bu: elle çizilmiş porteler, silinip yeniden yazılmış notalar.'],
       [N, 'Yokuşun aşağısında biri kâğıtların peşinden koşuyor. Lacivert, dirsekleri yamalı bir hırkayla. Saçları dağınık, bir elinde iki ekmek ve bir şişe süt taşıyan bir file.'],
-      ['aras', 'Sağ ol. Bunlar bir şarkının on bir yıllık bütün yanlışları. Kaybolsalar belki daha iyi olurdu. Ama yine de teşekkür ederim.'],
+      ['aras', 'Dur, dur, bırakma onları! Bunlar bir şarkının on bir yıllık bütün yanlışları. Kaybolsalar belki daha iyi olurdu ama yine de.'],
       ['aras', 'Dün geceki alkış sendin. Bir yıldır ilk alkış.', 'alkis'],
       ['aras', 'Dün gece karanlıkta pervazda oturan sendin. Bir yerde mırıldandın. Doğru notaydı. Kimse o notayı bilmez.', 'karanlikta'],
       ['aras', 'Dün gece perdeni çektin. Çok iyi yaptın. Herkes çekmeli.', 'perde'],
@@ -171,7 +171,7 @@ export const bolum1 = {
       ['aras', 'Elindeki lekeden söyledim. Solakların lekesi hep oradadır.', 'hala_sordu'],
       [N, 'Ama Aras’ın elinde tek bir leke bile yok. Sen bunu görüyorsun ve Aras da senin gördüğünü görüyor.', 'hala_sordu'],
       [N, 'Sayfaların köşesinde tarihler var. Hepsinin en üstünde kurşun kalemle aynı başlık yazıyor: Karşı.'],
-      ['aras', 'Bu sende kalsın. Sileceğe takılandı. Bir şarkının en çok rüzgâr yiyen sayfası, kurtaranın hakkıdır.'],
+      ['aras', 'Bu sende kalsın. Bir arabanın sileceğine takılmıştı. Rüzgârın en çok sevdiği sayfa, kurtaranın hakkıdır.'],
       [N, 'Aras karşı binanın kapısına yürüyüp anahtarını arıyor. Sonra başını kaldırıp ipteki sarı mandala bakıyor. Sana değil. Mandala.'],
       ['aras', 'O mandal yıllardır orada. Kimse dokunmaz. Hoş geldin, yedi numara.']],
       next: 'p1nermin' },
@@ -183,7 +183,7 @@ export const bolum1 = {
       [N, '“Çöp dokuzdan önce çıkmaz” diyorsun. “Kediler dağıtır.”'],
       ['nermin', 'Aferin. Hüsnü Efendi on yıldır ezberleyemedi. Siz bir günde.'],
       [N, 'Gözü bir an ipe, ortadaki sarı mandala kayıyor. Sonra sana dönüyor, yönetici yüzüyle.'],
-      ['nermin', 'Ben kırk bir yıldır bu apartmanın yöneticisiyim. Her kiracıya aynı şeyi sorarım. Siz kuralları neden soruyorsunuz?']],
+      ['nermin', 'Kuralları ilk gün ezberleyen kiracı az olur. Siz neden bu kadar merak ediyorsunuz?']],
       ipucu: 'Nermin Hanım kurallarıyla yaşıyor. Hangisini çiğnediğin, sana ne kadarını anlatacağını belirler.',
       choices: [
         { t: 'Simitten bir parçayı arkandan Paşa’ya uzat. Kural kural ama.', to: 'p1nermin2', set: 'p1_nermin_pasa' },
@@ -193,7 +193,7 @@ export const bolum1 = {
     p1nermin2: { set: 'sokak', mood: 'safak', on: ['nermin'], lines: [
       [N, 'Paşa simidi bir lokmada yutuyor. Nermin Hanım görmüyor. Ya da görüyor ve bu sefer kayda geçirmiyor.', 'p1_nermin_pasa'],
       ['nermin', 'Efendim mi? Ne kibar. Bu sokakta kimse bana efendim demez.', 'p1_nermin_kural'],
-      ['nermin', 'Mandal mandaldır. Çamaşır asmak için. Siz kahvenizi için, soğuyacak.', 'p1_nermin_mandal'],
+      ['nermin', 'Mandal mandaldır. Çamaşır asmak için. Siz simidinizi yiyin, soğuyacak.', 'p1_nermin_mandal'],
       [N, 'Sepeti öbür koluna alıp merdivene dönüyor. Paşa sepetin içinden son bir kez sana bakıyor.']],
       next: 'a8' },
 
@@ -263,7 +263,7 @@ export const bolum1 = {
       [N, 'Bardakların altında, gazeteye sarılı, kapağında eski bir lokum markası olan paslı bir teneke kutu var. İçinde kâğıtlar var: onlarca, belki yüzlerce küçük kâğıt ve çocuk el yazısı.'],
       [N, 'En üsttekini açıyorsun ve kendi el yazını görüyorsun: on bir yaşındaki, solak, yamuk el yazın. “Biraz daha yavaş çal. Hızlı çalınca hüzünlü olmuyor. Karşıdan.”'],
       [N, 'Bir yaz. Babaannenin dairesi, karşı pencere ve yüzünü hiç görmediğin, piyano çalan bir çocuk. O çocuğun notlarının altında hep tek bir kelime vardı, tıpkı seninki gibi: Karşıdan.'],
-      [N, 'Bir notta senin cevabın: “Bir taşın altında yengeç buldum, adını Bülent koydum. Karşıdan.” Bülent. Bu ismi bu gece bir yerde daha duydun: bir kahve makinesinin üstündeki etikette.'],
+      [N, 'Bir notta senin cevabın: “Bir taşın altında yengeç buldum, adını Bülent koydum. Karşıdan.” Bülent. Bu ismi dün gece bir yerde daha gördün: bir kahve makinesinin üstündeki etikette.'],
       [N, 'Kâğıtları karıştırmaya başladığın anda piyano çalmaya başlıyor. Aynı şarkı. Saat on biri yirmi geçiyor ve kural belli: on birden sonra ipe dokunulmaz.']],
       soru: 'Teneke kutuyu ne yapacaksın?',
       ipucu: 'İpe bir not takarsan karşıdaki kişi seni hatırlayacak. Kutuyu kapatırsan o yaz kutuda kalacak.',

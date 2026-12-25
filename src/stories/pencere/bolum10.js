@@ -51,13 +51,14 @@ export const bolum10 = {
       [N, 'Gece yarısı. Bir gül ağacının dallarında kırmızı kurdeleler ve katlanmış kâğıtlar sallanıyor.'],
       [N, 'Ağacın dibinde biri toprağı eşeliyor. Sarı bir şey parlıyor.'],
       [N, 'Kâğıtlardan birinin üstünde senin el yazın var.'],
-      [N, 'On iki saat önce bir binanın kaderi oylanıyordu.']],
+      [N, 'Dört saat önce bir binanın kaderi oylanıyordu.']],
       next: 'k1' },
 
     k1: { set: 'apartman', mood: 'safak', bolum: 'Bölüm 10 · Gül Ağacına Dilek', on: ['bayram'], lines: [
       [N, '5 Mayıs, sabah beş. Merdiven boşluğunda düdük sesi yok. Kapını açtığında Bayram Bey karşında; elinde pirinç düdüğü.'],
       ['bayram', 'Bugün çalamam. Nefesim yetmiyor. Sen çal, tayfa. Kırk yıldır bu bina sabah beşte uyanır.'],
-      [N, 'Düdüğü avucuna bırakıyor. Kenarına kazınmış küçük bir çapa parmağının altında.']],
+      [N, 'Düdüğü avucuna bırakıyor. Kenarına kazınmış küçük bir çapa parmağının altında.'],
+      [N, 'Merdivenin camından yokuş görünüyor. Erguvanlar açmış; fırının ışığı yanıyor, Saadet Hanım ilk tepsiyi çıkarıyor.']],
       ipucu: 'Bir kaptan düdüğünü sana verdi. Ne yaptığın, bu sabahın nasıl başlayacağını belirler.',
       choices: [
         { t: 'Düdüğü çal. Uzun ve kısa.', to: 'k2', set: 'sabah_bayram', guven: { nermin: +1 } },
@@ -65,8 +66,9 @@ export const bolum10 = {
 
     k2: { set: 'bahce', mood: 'sihir', on: ['husnu', 'anne'], lines: [
       [N, 'Düdüğün sesi yokuşa yayılıyor. Pencereler tek tek açılıyor; ikizler, Nermin Hanım, karşıda Aras.', 'sabah_bayram'],
+      [N, 'Düdüğü birlikte tutuyorsunuz. Bayram Bey üflüyor; ses kısa ve titrek çıkıyor. Yine de yokuşta bir pencere açılıyor, sonra bir tane daha.', 'sabah_birlikte'],
       [N, 'İkindi vakti fırının yanındaki bahçede gül ağacının dibindesin. Hüsnü Efendi kurdeleleri düzeltiyor, annen bir sepet dolusu kâğıt kesiyor.'],
-      ['husnu', 'Saniye Hanım her Hıdrellez ağacın dibine bir şey gömerdi. Bir yıl sarı bir mandal gömdü. İkincisini. Bulunca sevinirdi.'],
+      ['husnu', 'Saniye Hanım’ın mandalı bu toprağın bir yerinde. Yerini hiç söylemedi; bulana sevinirdi.'],
       ['anne', 'Saniye’nin adına sen bir şey göm. Ben de bir şey gömeceğim; baban için değil. Kendim için.']],
       next: 'g10ara' },
 
@@ -88,11 +90,13 @@ export const bolum10 = {
     k2b: { set: 'bahce', mood: 'sihir', on: ['anne'], lines: [
       [N, 'İki sarı mandalı avucunda yan yana tutuyorsun. İkisi aynı ağaçtan oyulmuş; biri yıllarca ipteydi, biri toprakta.', 'emanet_kutu'],
       [N, 'Annen de toprağa bir şey gömüyor: babanın tek kelimelik son mektubu. “Geliyorum.” Üstünü kapatıp elini toprağa bastırıyor.'],
+      [N, 'Toprağın kokusu ellerine siniyor. Bahçenin duvarında Paşa uyukluyor, kuyruğunun ucu bir sağa bir sola gidiyor.'],
       ['anne', 'Bu sefer ben gidiyorum. Bir yere değil; bu mektuptan.']],
       next: 'k3' },
 
     k3: { set: 'kafe', mood: 'gergin', on: ['nermin', 'ege', 'kamil', 'defne'], lines: [
       [N, 'Akşam sekiz. Telve’de son toplantı. Masalar birleştirilmiş; bu sefer bütün sandalyeler dolu. Bayram Bey kapının yanında, şapkası elinde.'],
+      [N, 'Masanın ortasında Deniz’in demlediği çaydanlık, yanında annenin son tepsi böreği duruyor. İkizler bu sefer en ön sırada; ellerinde birer not defteri.'],
       [N, 'Kapının zili çalıyor. Yeşil fötr şapkalı, şapkasında küçük bir tüy olan yaşlı bir adam giriyor: Kâmil Bey. Almanya’dan gelmiş; yedi numaranın sahibi.'],
       ['kamil', 'Kiracım ne derse o. Ama önce bu binada biri gerçeği söylesin. Başvuruyu kim yaptı? Nermin Hanım dedi, inanmadım. Kırk yıldır tanırım onu; yalanı beceremez.'],
       [N, 'Herkes Nermin Hanım’a bakıyor. Nermin Hanım ise Bayram Bey’e.']],
@@ -111,7 +115,7 @@ export const bolum10 = {
 
     k3s: { set: 'kafe', mood: 'gergin', on: ['kamil'], lines: [
       ['kamil', 'Kimse mi? O zaman siz söyleyin, kiracım. Bir bildiğiniz varsa.'],
-      [N, 'Bayram Bey’in seyir defteri ceketinin iç cebinde. Ona söz verdin; ya da vermedin. Nermin Hanım’ın yalanı masada.'],
+      [N, 'Bayram Bey’in seyir defteri ceketinin iç cebinde. Bayram Bey kapının yanında, gözü yerde. Nermin Hanım’ın yalanı masada.'],
       [N, 'Bodrumdaki tebeşirli çatlak, başvuru formundaki “daire bir.” Bir de yaşlı bir kaptanın bankta söyledikleri.']],
       soru: 'Başvuruyu kim yaptı?',
       ipucu: 'Gerçeği söylersen bir kaptan bir yükten kurtulur, belki bir sözünü bozarsın. Yanlış kişiyi söylersen bir yalan masada kalır.',
@@ -166,7 +170,7 @@ export const bolum10 = {
       [N, 'Ege şirketteki hissesinden vazgeçmiş; Defne bu yüzden dört oyu güçlendirmeye veriyor. İkisi birbirine bakmıyor ama biliyorlar.', 'k9_ege_halletsin'],
       [N, 'Kâmil Bey de elini kaldırıyor. “Gerçek söylendi” diyor. “Bina yaşasın.”', 'gercek'],
       [N, 'Kâmil Bey çekimser kalıyor. Ama itiraz sayesinde bilirkişinin süresi uzamış; belediye güçlendirmeyi kabul ediyor.', '!gercek'],
-      [N, 'Telve’de alkış. Hüsnü Efendi tahmin defterine kocaman harflerle bir şey yazıyor: “Kalıyoruz.”']],
+      [N, 'Telve’de alkış. Hüsnü Efendi tahmin defterine kocaman harflerle bir şey yazıyor: “Kalıyoruz.” İkizler sandalyelerin üstüne çıkıp alkışlıyor.']],
       ipucu: 'Bina yaşayacak. Şimdi bu gecenin geri kalanı senin.',
       choices: [
         { t: 'Deniz’in tezgâhına yaslan, bir kahve iste.', to: 'k5', set: ['bina_guclendir', 'cik_deniz'], guven: { deniz: +1 } },
@@ -174,7 +178,7 @@ export const bolum10 = {
         { t: 'Ege’ye teşekkür et.', to: 'k5', set: ['bina_guclendir', 'cik_ege'], guven: { ege: +1 } }] },
 
     k4y: { set: 'kafe', mood: 'gergin', on: ['ege', 'nermin'], lines: [
-      [N, 'Oylama dörde dört biter. Belediye yasaya göre kararı kendisi verecek; riskli bir bina için karar hep aynıdır. Yıkım.'],
+      [N, 'Oylama dörde dört bitiyor. Kâmil Bey şapkasını çıkarıp dizine koyuyor; şapkanın tüyü titriyor, kendisi kıpırdamıyor. Belediye yasaya göre kararı kendisi verecek; riskli bir bina için karar hep aynıdır. Yıkım.'],
       ['ege', 'Yeniden yapım bizim kararımız olur. Ama yeni bina aynı bina olmaz. Ben bunu biliyorum, siz de.'],
       [N, 'Nermin Hanım Paşa’yı kucağına alıp kalkıyor. Kapıda duruyor ve bir şey söylemeden çıkıyor. Kırk bir yıl.'],
       [N, 'Telve’de kimse konuşmuyor. Deniz tahtayı silip tek bir kelime yazıyor: “Son.”']],
@@ -220,7 +224,7 @@ export const bolum10 = {
     g_nermin: { route: [['nermin<=3', 'g_cop'], ['k10_nermin', 'g_cop'], ['k7_zarf_nermin', 'gn'], ['k7_zarf_muammer', 'gn'], ['', 'g_cop']] },
 
     gn: { set: 'bahce', mood: 'sihir', on: ['nermin', 'muammer'], lines: [
-      [N, 'Nermin Hanım sana dönüyor. Elinde altmış bir yıllık, pullu ama damgasız zarf.'],
+      [N, 'Nermin Hanım sana dönüyor. Elinde altmış iki yıllık, pullu ama damgasız zarf.'],
       ['nermin', 'Bunu açıp okuyacağım. Yüksek sesle. Yanımda dur.']],
       ipucu: 'Nermin Hanım altmış bir yıl bekledi.',
       choices: [
@@ -237,7 +241,8 @@ export const bolum10 = {
 
     k8: { set: 'bahce', mood: 'sihir', soru: 'Gül ağacına kimin adını asacaksın?', adim: 'p10_hidrellez.dilek', lines: [
       [N, 'Gece yarısı. Herkes dileğini dala asıyor. Kurdeleler rüzgârda sallanıyor; yokuşun başında bir vapur düdüğü yankılanıyor.'],
-      [N, 'Kâğıt elinde, kalem elinde. Bu sokağa bir yıl önce kimseyi tanımadan gelmiştin.']],
+      [N, 'Kâğıt elinde, kalem elinde. Bu sokağa sekiz ay önce kimseyi tanımadan gelmiştin.'],
+      [N, 'Fırının önünde Saadet Hanım’la Hüsnü Efendi yan yana duruyor. Hüsnü Efendi’nin kravatı bu gece düzgün; kimse ona dokunmamış.']],
       ipucu: 'Bir yıl boyunca verdiğin her karar bu ağacın altında bir kapı açtı ya da kapattı.',
       choices: [
         { t: 'Kâğıda dört nota çiz, altına Aras’ın adını yaz.', to: 'ep_aras', if: 'aras_acik', set: 'k10_son_aras',

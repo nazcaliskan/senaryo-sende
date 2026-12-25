@@ -34,12 +34,12 @@ export const bolum4 = {
       [N, 'Gece yarısı. Kapının önünde bir kadın duruyor; paltosunu yanlış iliklemiş.'],
       [N, 'Elinde lastikle bağlı on iki zarf var. Hepsinin üstünde senin adın.'],
       [N, 'Hiçbiri açılmamış.'],
-      [N, 'Üç hafta önce de bu kapının önüne kadar gelmiş, zile basamamıştı.']],
+      [N, 'Geçen hafta da bu kapının önüne kadar gelmiş, zile basamamıştı.']],
       next: 'd1' },
 
     d1: { set: 'apartman', mood: 'gece', bolum: 'Bölüm 4 · Açılmamış Mektuplar', on: ['anne'], lines: [
       [N, 'Annen kapıda. Eskişehir’den dört saat yol yapmış; elinde bir bavul, bir de lastikle bağlı on iki zarf.'],
-      ['anne', 'Üç hafta önce de geldim. Merdivende durdum, zile basamadım. Döndüm. Bu sefer döndürmesinler diye gece geldim.'],
+      ['anne', 'Geçen hafta da geldim. Merdivende durdum, zile basamadım. Döndüm. Bu sefer döndürmesinler diye gece geldim.'],
       ['anne', 'Ege’nin mektupları. Dört yıl boyunca bizim adrese geldi. Hepsini sakladım. Açmadım.'],
       [N, 'Annen zarfları sana uzatmıyor; göğsüne bastırıyor. Gözlüğünün arkasında gözleri kırmızı.'],
       ['anne', 'Baban Almanya’dan dokuz yıl mektup yazdı. Her birinde “bir yıl daha” dedi. Gelmedi. Ben bir daha bir mektubun seni bekletmesini istemedim.'],
@@ -53,7 +53,7 @@ export const bolum4 = {
     d2: { set: 'apartman', mood: 'gece', on: ['anne'], lines: [
       [N, 'Annen bir an kıpırdamıyor, sonra kollarını sana dolayıp sırtına iki kere vuruyor. Yıllardır yapmadığı bir şey.', 'anne_sarildi'],
       ['anne', 'Kutuyu Saniye bana verdi, ölmeden önce. “Bir gün gelirse eşyalarının arasına koy” dedi. Ben de koydum. Açmadım onu da.', 'anne_kutu'],
-      ['anne', 'Biliyorum. Dört yıl. Ben de dokuz yıl bekledim. Bekletmek bekletmekten iyidir sandım.', 'anne_soguk'],
+      ['anne', 'Biliyorum. Dört yıl. Ben de dokuz yıl bekledim. Bilmemek beklemekten iyidir sandım.', 'anne_soguk'],
       [N, 'Annen zarfları sonunda masaya bırakıyor. Lastik eskimiş; en üstteki zarfın köşesinde Lizbon damgası var.'],
       [N, 'Ege şimdi bu binada, aşağıda bir yerde. Dört yıl önce ne yazdığını hiç öğrenmedin. Şimdi elinin altında.']],
       soru: 'On iki mektubu ne yapacaksın?',
@@ -74,7 +74,7 @@ export const bolum4 = {
       next: 'd2z' },
 
     d2b: { set: 'apartman', mood: 'gece', on: ['ege'], lines: [
-      [N, 'Sabah yedide iki numaranın kapısını çalıyorsun. Ege uykulu, elinde bir kahve. Zarfları görünce kahve elinde donuyor.'],
+      [N, 'Sabah yedide Ege’yi arıyorsun. On dakika sonra Telve’nin önünde, elinde karton bir kahveyle bekliyor; uykulu. Zarfları görünce kahve elinde donuyor.'],
       ['ege', 'Açmamışsın. Hiçbirini.'],
       [N, '“Annem saklamış” diyorsun. “Ben bugün öğrendim. Ne yazdığını senden duymak istiyorum.”'],
       ['ege', 'Babam konuşamıyordu. Ben de konuşamadım. Hepsi bu. On iki kere “bekle” yazdım, bir kere bile “gel” yazamadım.']],
@@ -103,7 +103,7 @@ export const bolum4 = {
       [N, 'Hüsnü Efendi annenin böreğini ağzına atıp bıyığını siliyor. Bayram Bey tabağı iki eliyle tutuyor, kimseye vermiyor.', 'p4_borek_husnu'],
       ['nermin', 'Herkes sakin olsun. Altmış gün var. İtiraz hakkımız on beş gün. Bugün bir defter açıyorum; itiraz edecek olan imzalasın.'],
       [N, 'Bayram Bey kapının yanında, şapkası elinde. Gözü merdivenin altındaki bodrum penceresinde. Pencerenin camı fırtınadan beri çatlak.'],
-      ['bayram', 'Gemi su alıyorsa önce mürettebat bilir. Ama mürettebat susarsa yolcu boğulur.'],
+      ['bayram', 'Susan mürettebat gemiyi batırır. Bunu denizde öğrendim.'],
       [N, 'Bayram Bey kalabalığın arasından geçip senin sıcak su torbanı eline tutuşturuyor. Yıkanmış, katlanmış. Bir şey söylemiyor.', 'p3_bayram_torba'],
       ['ege', 'Şirket bu mühürden ancak dün haberdar oldu. Başvuruyu kim yaptıysa, bizden önce davranmış.']],
       ipucu: 'Herkes başka bir yere bakıyor. Kime soru sorduğun, kimin sana ne söyleyeceğini belirler.',
@@ -138,7 +138,7 @@ export const bolum4 = {
 
     d4: { set: 'kafe', mood: 'gergin', on: ['defne', 'deniz'], lines: [
       [N, 'Hüsnü Efendi başını iki yana sallıyor. “Kaptana soru sorulmaz” diyor. “Kaptan anlatır.”', 'p4_husnu_bayram'],
-      [N, 'Bayram Bey cevap vermiyor. Şapkasını takıp kapısına dönüyor; bodrumun anahtarı belinde şıngırdıyor.', 'bodrum_sordu'],
+      [N, 'Bayram Bey cevap vermiyor. Şapkasını takıp kapısına dönüyor; anahtarları belinde şıngırdıyor.', 'bodrum_sordu'],
       [N, 'Ege omuz silkiyor. “Belediye söylemez” diyor. “Ama bina için yapılmış. Tek bir daire için değil.”', 'ege_sorgu'],
       [N, 'Annenin böreği Telve’nin vitrininde, küçük bir kartla: “Eskişehir’den. Satılık değil.”', 'p4_borek_deniz'],
       [N, 'Öğle üzeri Telve’de krem takım elbiseli, elinde tablet olan bir kadın oturuyor. Siyah saçları sıkı bir topuz; Deniz’e bir sütlü kahve söylemiş.'],
@@ -260,7 +260,7 @@ export const bolum4 = {
       ['memur', 'Başvuranın adını veremem. Kanun. Ama size bunu söyleyebilirim: başvuru fırtınanın ertesi sabahı yedi kırkta yapılmış. Elden. Bütün bina için.'],
       ['memur', 'Ekinde bir fotoğraf var. Bodrumun dibinden çekilmiş bir kolon. Fotoğrafı çeken kişi bodruma girebilen biri.'],
       [N, 'Fırtınanın ertesi sabahı yedi kırk. Gece bodrumun penceresinde bir el feneri görmüştün. Bodrumun anahtarı üç kişide; Hüsnü Efendi öyle demişti.', 'g4_liste_tam'],
-      [N, 'Festival sabahı birini basamakta, koltuğunun altında ıslak bir dosyayla görmüştün. Plastiğin altında belediyenin logosu vardı.', 'p3_bayram_dosya'],
+      [N, 'Festival sabahı merdivende kayan o plastik dosya aklına geliyor: antetli bir köşe, bir kere ıslanıp kurumuş kâğıtlar.', 'p3_bayram_dosya'],
       ['memur', 'Bir şey daha. Başvuran malik. Kiracı değil. Bunu söylediğimi kimseye söylemeyin.'],
       ['memur', 'Teyzeye yardım ettiniz, ben de bir şey söyleyeyim. Form önce kurşun kalemle doldurulmuş, sonra üstünden mürekkeple geçilmiş. Eski usul biri.', 'p4_teyze_yardim']],
       ipucu: 'Memur kuralı biraz esnetti. Ona nasıl karşılık verdiğin, bir dahaki sefere ne kadar yardım edeceğini belirler.',
@@ -281,7 +281,7 @@ export const bolum4 = {
         { t: 'Mandal Deniz’de kalsın. “Sende dursun bir süre.”', to: 'd8a', set: 'ip_kopuk', guven: { deniz: +1 } }] },
 
     d8a: { set: 'kafe', mood: 'gece', on: ['deniz'], lines: [
-      [N, 'Lodos Telve’nin tentesini bir yelken gibi şişiriyor. Sabah Paşa’nın sarkıttığı köşe yırtılmış; bez her rüzgârda cama vuruyor.', 'p3_pasa_sen'],
+      [N, 'Lodos Telve’nin tentesini bir yelken gibi şişiriyor. Festival günü Paşa’nın sarkıttığı köşe yırtılmış; bez her rüzgârda cama vuruyor.', 'p3_pasa_sen'],
       [N, 'Lodos Telve’nin tentesini bir yelken gibi şişiriyor. Köşesinden yırtılmış bez her rüzgârda cama vuruyor.', '!p3_pasa_sen'],
       ['deniz', 'On bir yıllık tente. Bu gece giderse yarın sabah kahveye yağmur yağar.'],
       [N, 'Deniz tentenin kolunu çevirmeye çalışıyor ama kol sıkışmış. Saçları yüzüne yapışıyor, elleri kayıyor.'],
@@ -329,7 +329,7 @@ export const bolum4 = {
 
     d9: { set: 'apartman', mood: 'gece', son: true, on: ['ege'], lines: [
       [N, 'Merdivende bir bavul tekerleği takırdıyor. Kapını aralayıp bakıyorsun: Ege, iki numaranın kapısında, anahtarı kilide sokuyor.'],
-      ['ege', 'Şirket iki numarayı iki ay önce almış. Bana söylemediler. Bundan sonra burada oturacağım. Komşuyuz.'],
+      ['ege', 'Şirket iki numarayı geçen ay aldı. Dairenin bana kalacağını bu sabah söylediler. Bundan sonra burada oturacağım. Komşuyuz.'],
       ['ege', 'Dün gece ölçtüğümüz duvarı yazdım. On iki santim. Bunu bilirkişiye ben götüreceğim.', 'p4_ege_olcum'],
       [N, 'Telefonun titriyor. Aras: “Toplantı bitti. Dedem seni sordu. Gelmedin dedim, ‘Gelir’ dedi.”', 'p4_bakimevi_yok'],
       [N, 'Ege kapıyı açmadan önce sana dönüyor. Mektuplar elinde.', 'k4_mektup_ege'],

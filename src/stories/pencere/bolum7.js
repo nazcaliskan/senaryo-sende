@@ -38,7 +38,7 @@ export const bolum7 = {
       next: 'h1' },
 
     h1: { set: 'apartman', mood: 'apartman', bolum: 'Bölüm 7 · Piyanodaki Zarf', on: ['husnu', 'bayram'], lines: [
-      [N, 'Ocak. Gerçek kar yağıyor; yokuş buz tutmuş. Bina yöneticisiz bir hafta geçirdi. Merdiven ampulü yanık, kimse değiştirmedi.'],
+      [N, 'Ocak. Gerçek kar yağıyor; yokuş buz tutmuş. Bina yöneticisiz bir hafta geçirdi. Merdiven ampulü yanık, kimse değiştirmedi. Posta kutularının üstünde okunmamış ilanlar birikiyor.'],
       [N, 'Annen karanlık basamakta bileğini burkmuş; bir bezle sarıp çay demliyor, şikâyet etmiyor.'],
       ['husnu', 'Bir yönetici lazım. Aidat defteri bende kaldı. Nermin Hanım son sayfaya bir şey yazmış, açamadım.'],
       [N, 'Hüsnü Efendi kırmızı kapaklı defteri uzatıyor. Son sayfada Nermin Hanım’ın dik yazısı: “Bu binada son yalanım.”'],
@@ -55,7 +55,7 @@ export const bolum7 = {
       ['husnu', 'Yöneticinin ilk işi ampuldür. Nermin Hanım kırk bir yıl her ocakta kendisi değiştirdi.', 'yonetici_sen'],
       ['anne', 'Ben tutarım sandalyeyi. Bileğim burkuk ama ellerim sağlam.'],
       [N, 'Annen yeni ampulü Hüsnü Efendi’nin elinden alıp mendiliyle siliyor. “Tozlu ampul az yanar” diyor, kimse sormadan.'],
-      [N, 'Annen bezle sardığı bileğiyle merdivenin başında dikiliyor. Hüsnü Efendi elinde yeni ampul, tavana bakıp duruyor; boyu yetmiyor.']],
+      [N, 'Annen ampulü Hüsnü Efendi’ye geri veriyor. Hüsnü Efendi tavana bakıp duruyor; boyu yetmiyor.']],
       ipucu: 'Karanlık bir merdiven herkesin derdi. Nasıl çözdüğün, bu binada kimin kimi taşıdığını gösterir.',
       choices: [
         { t: 'Telve’nin uzun taburesini getir, ampulü kendin tak.', to: 'h1c', set: 'p7_ampul_sen', guven: { deniz: +1 } },
@@ -107,9 +107,9 @@ export const bolum7 = {
       [N, 'Kapının altından bir kâğıt kayıyor; üstünde bir telefon numarası ve “Ali Usta. Salıdan sonra arama” yazıyor. Kazan bir saat sonra yeniden tıkırdıyor.', 'p7_kazan_nermin'],
       [N, 'Ege telefonda seni kazanın başına kadar yürütüyor. Bir vana, bir düğme; radyatörler ısınınca Ege “Lizbon’a gitmeden bir iş yaptım” diyor.', 'p7_kazan_ege'],
       [N, 'Bütün bina iki saat Telve’de oturuyor. Bülent ilk kez kimseyi yakmadan çalışıyor; kazan akşama Hüsnü Efendi’nin tekmesiyle düzeliyor.', 'p7_kazan_telve'],
-      [N, 'Öğleden sonra Telve’de Defne oturuyor. Karda yokuşu yürüyerek çıkmış; çizmeleri ıslak, topuzu dağılmış. Önünde bir sütlü kahve ve bir dosya.'],
+      [N, 'Öğleye doğru Telve’de Defne oturuyor. Karda yokuşu yürüyerek çıkmış; çizmeleri ıslak, topuzu dağılmış. Önünde bir sütlü kahve ve bir dosya.'],
       ['defne', 'Ege benden ültimatom istedi; ya proje ya ortaklık. Ben de ona bunu getirdim. Sen de bak.'],
-      [N, 'Dosyada fiyat listesi ve bir e-posta zinciri var. Defne haberi emlakçıdan almış; mühürden iki gün sonra, sabah dokuzda.']],
+      [N, 'Dosyada fiyat listesi ve bir e-posta zinciri var. İlk e-posta mührün asıldığı akşam, gece on birde gönderilmiş.']],
       ipucu: 'Defne bir dosya uzatıyor. Bakmak bir ismi aklar, bakmamak bir şüpheyi korur.',
       choices: [
         { t: 'Dosyayı oku, tarihlerini not al.', to: 'h3b', set: 'liste_bak', delil: 'defne_listesi', adim: 'p7_kar.liste' },
@@ -117,24 +117,24 @@ export const bolum7 = {
         { t: 'Dosyayı kapat: “Sana inanıyorum.”', to: 'h3b', set: 'liste_yok' }] },
 
     h3b: { set: 'kafe', mood: 'kafe', on: ['defne'], lines: [
-      [N, 'Tarihler açık: fiyat listesi mühürden iki gün sonra hazırlanmış. Şirket haberi herkesle aynı anda, kapıdaki mühürden öğrenmiş.', 'liste_bak'],
+      [N, 'Tarihler açık: şirket haberi herkesle aynı anda, kapıdaki mühürden öğrenmiş. Fiyat listesi ertesi gün hazırlanmış.', 'liste_bak'],
       ['defne', 'Gösterdim. İnanmadı. Bana değil, kendine inanmıyor. Bir pencere çiziyor ve pencerenin öbür ucunda biri var.', 'liste_ege'],
       ['defne', 'İnanıyorsun. İlginç. Ben kendime bu kadar inanmazdım.', 'liste_yok'],
-      ['defne', 'Babası dün “Ege” dedi. Felçten beri ilk kez. Ege bir haftalığına Lizbon’a dönecek. Belki dönmeyecek.']],
+      ['defne', 'Ege bir haftalığına Lizbon’a dönecek, babası için. Belki dönmeyecek.']],
       next: 'h3c' },
 
     h3c: { set: 'apartman', mood: 'apartman', on: ['bayram'], lines: [
       [N, 'Telve’den dönerken bir numaranın kapısı aralık. Bayram Bey masasının başında oturuyor; önünde deri kaplı, kararmış küçük bir defter açık.'],
-      [N, 'Seni görünce defteri kapatıp elini üstüne koyuyor. Masada bir bardak soğumuş çay ve yarım bir simit var; sabahtan beri yememiş.'],
+      [N, 'Seni görünce defteri kapatıp elini üstüne koyuyor. Masada bir bardak soğumuş çay ve yarım bir simit var; sabahtan beri yememiş. Duvarda çerçeveli eski bir vapur fotoğrafı asılı; camının köşesinde parmak izleri var.'],
       ['bayram', 'Kapı rüzgârdan açıldı, tayfa. Kapat giderken.'],
       [N, 'İkizlerin pusulası masanın kenarında. Kızlar ona geri getirmiş; yanına bir kâğıt koymuşlar: “Kuzey sizde kalsın.”', 'p6_pusula_kendi'],
       [N, 'Defterin kapanmadan önceki sayfasında bir tarih okuyabiliyorsun: fırtına gecesi. Altındaki satırları Bayram Bey’in eli örtüyor.'],
-      [N, 'Pencerenin pervazında bir kutu beyaz tebeşir duruyor. Kutunun yarısı boş.']],
+      [N, 'Pervazda bir dürbün, bir şişe limon kolonyası ve açılmış bir tebeşir kutusu duruyor.']],
       ipucu: 'Kaptan bir şey okuyordu. Ne yaptığın, o defterin bir gün kimin eline geçeceğini değiştirebilir.',
       choices: [
         { t: 'Kapıyı kapatma. İçeri gir, çayını tazele.', to: 'h4', set: 'p7_bayram_cay', guven: { nermin: +1 } },
         { t: '“O defterde ne yazıyor, kaptanım?”', to: 'h4', set: 'p7_bayram_defter' },
-        { t: 'Kapıyı kapat. Tebeşiri unutma.', to: 'h4', set: 'p7_bayram_kapat' }] },
+        { t: 'Kapıyı kapat, yoluna devam et.', to: 'h4', set: 'p7_bayram_kapat' }] },
 
     h4: { set: 'apartman', mood: 'apartman', on: ['aras', 'lale'], lines: [
       [N, 'Karşı binada büyük bir taşıma var. Aras dedesinin 1931 yapımı piyanosunu Kadıköy’de, denizi gören yeni bir bakımevine götürüyor.'],
@@ -173,7 +173,7 @@ export const bolum7 = {
       [N, 'Hamallar piyanoyu kapıya kadar sürürken Lale seni merdivenin başında kenara çekiyor. Paltosunun yakasını kaldırmış, sesini alçaltıyor.'],
       ['lale', 'Viyana’daki iş gerçek. Mayıs başı. Aras’a bir kere söyledim, bir daha söylemeyeceğim.'],
       ['lale', 'Sana söylersem sen ona söylersin diye düşündüm. Ya da söylemezsin. Senin kararın.'],
-      [N, 'Lale telefonunda teklif mektubunu gösteriyor. İmza yeri boş; son cevap tarihi şubatın sonu.'],
+      [N, 'Lale telefonunda teklif mektubunu gösteriyor. İmza yeri boş; son cevap tarihi mart başı.'],
       [N, 'Aşağıda Aras hamallara piyanonun ayaklarını gösteriyor. Bir an yukarı, size bakıyor; Lale telefonu hemen cebine koyuyor.']],
       ipucu: 'Lale bir şeyi sana yükledi. Ne yaptığın, Aras’ın bu teklifi kimden ve nasıl duyacağını belirler.',
       choices: [
@@ -269,7 +269,7 @@ export const bolum7 = {
       [N, 'Moda iskelesi. Son vapur kalkmak üzere. Deniz bankta oturuyor; kucağında bir bez çanta, çantanın ağzından çentikli bakır cezvenin kulpu görünüyor.'],
       ['deniz', 'Geldin. Gelmemeni istemiştim. Ya da istememiştim.'],
       ['deniz', 'Bülent’in suyunu değiştirmişsin. Kokusundan anladım, ellerin kireç kokuyor.', 'p7_bulent_su'],
-      ['deniz', 'Bülent’in sesini gönderdin. Vapurda dinleyip ağlayacaktım, iyi ki gelmedin. Geldin ama.', 'p7_bulent_kayit'],
+      ['deniz', 'Bülent’in sesini gönderdin. Vapurda dinleyip ağlayacaktım. Sonra sen geldin.', 'p7_bulent_kayit'],
       [N, 'Kasımda ona “kal” demiştin. Anahtarlığı kahve çekirdeklerinin arkasına saklamıştı. Şimdi o anahtarlık parmağında.', 'k5_deniz_kal'],
       ['deniz', 'On bir yıl bu sokakta kaldım. Herkes gitti, ben kaldım. Aras kaldı ama hep gitmek istedi. Ege gitti, geri geldi. Bir kere ben gideyim.'],
       [N, 'Vapurun düdüğü çalıyor. Kaptan kalası çekmek için işaret veriyor. Deniz ayağa kalkıp çantasını omzuna alıyor.'],
@@ -325,8 +325,8 @@ export const bolum7 = {
       [N, 'Merdiven ampulü yanıyor; ambulansın sedyesi karanlıkta tökezlemeden iniyor.', 'p7_ampul_sen'],
       [N, 'Hüsnü Efendi’nin omzunda taktığınız ampul yanıyor; ambulansın sedyesi karanlıkta tökezlemeden iniyor.', 'p7_ampul_omuz'],
       [N, 'Telve’nin kepengi yarıya kadar inik; içeriden Bülent’in alçak, sakin uğultusu geliyor. Suyunu değiştirdiğin için susmuş.', 'p7_bulent_su'],
-      [N, 'Kazan bodrumda tıkırdıyor. Bina sıcak; Bayram Bey’in buz gibi elleri o sıcaklığa çıkarılıyor.', 'p7_kazan_nermin'],
-      [N, 'Öğleden sonra çayını tazelediğin adam bu. Masasındaki yarısı boş tebeşir kutusu aklına geliyor.', 'p7_bayram_cay'],
+      [N, 'Kazan bodrumda tıkırdıyor. Bina sıcak; Bayram Bey’i o sıcaklığa, içeri taşıyorsunuz.', 'p7_kazan_nermin'],
+      [N, 'Öğleden sonra çayını tazelediğin adam bu. Pervazındaki tebeşir kutusu aklına geliyor.', 'p7_bayram_cay'],
       [N, 'Yılbaşı gecesinin cevabını hâlâ vermedin. Bekleyen biri bu gece de bekledi.', 'p7_yb_bekle'],
       [N, 'Defteri sormuştun. Bayram Bey cevap vermemişti; şimdi defter karın içinde, elinin yanında.', 'p7_bayram_defter'],
       [N, 'Bayram Bey’i kaldırırken iç cebinden bir şey düşüyor: tuzlu suyla kararmış, deri kaplı küçük bir defter. Kapağında bir vapur adı ve bir yıl: 1983.']],

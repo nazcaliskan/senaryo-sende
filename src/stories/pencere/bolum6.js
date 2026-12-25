@@ -57,7 +57,7 @@ export const bolum6 = {
       [N, 'Akşamüstü kapında Aras duruyor. Perdeyi çektiğini görmüş. Elinde iki bardak çay var.', 'aras_kirgin'],
       ['aras', 'Lale’yle on yıl önce bir otobüs durağında öpüşmüştük. Bir kere. Ona hiç şarkı yazmadım. Bunu bilmeni istedim, başkasından duymadan.'],
       ['aras', 'Lale sözleri sana dinletmiş. “Bu şarkının sözü yok” demişsin. Lale bana bunu aynen söyledi, kızmadan.', 'p5_lale_sozsuz'],
-      ['aras', 'Lale sözleri sana dinletmiş. Bana sen söyle demişsin. Söyledi. Sözleri çıkardık.', 'p5_lale_iyi'],
+      ['aras', 'Lale sözleri sana dinletmiş. Önce bana dinletmesini söylemişsin. Dinletti. Sözleri çıkardık.', 'p5_lale_iyi'],
       [N, 'Aras çay bardağını pervaza koyuyor. Buzdolabının kapağındaki kâğıt kuştan söz etmiyor, ama eli bir an oraya gidiyor.']],
       next: 'f2c' },
 
@@ -92,7 +92,7 @@ export const bolum6 = {
     f3a: { set: 'kafe', mood: 'kafe', on: ['nermin', 'ege', 'deniz'], lines: [
       [N, 'Akşam Telve’de Ege dosyayı masaya koyuyor. Nermin Hanım vekâletnameye bakıyor, sonra sana. Gözlüğünü çıkarmıyor.'],
       ['nermin', 'Evet. Kâmil Bey bana vekâlet verdi. Almanya’dan gelemiyor; kirayı ben alırım, aidatı ben öderim. Yedi numarayı altı yıldır ben yönetiyorum.'],
-      ['nermin', 'Bunu bana herkesin önünde mi soracaktın, {kh}? Kırk bir yıldır bu binanın yöneticisiyim. Bir kere bile kimse bana bir şeyi herkesin önünde sormadı.'],
+      ['nermin', 'Bunu bana herkesin önünde mi soracaktın, {kh}? Bu binada kırk bir yıl geçirdim; kimse bana bir şeyi herkesin önünde sormadı.'],
       [N, 'Deniz cezveyi bırakıyor. Nermin Hanım ayağa kalkıp Paşa’yı kucağına alıyor ve çıkıyor. Kapının zili arkasından bir kere çalıyor.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Haklısınız.', y: 1, cevap: 'Biliyorum.' }, { t: '(sus)', y: 0 }, { t: 'Neden söylemediniz?', y: -1, cevap: 'Kimse sormadı.' }] }],
       next: 'f3c' },
@@ -107,7 +107,7 @@ export const bolum6 = {
 
     f3c: { set: 'apartman', mood: 'apartman', on: ['husnu'], lines: [
       [N, 'Ertesi sabah posta kutunda belediyeden bir zarf var. Hüsnü Efendi merdivende, aynı zarfın bir kopyası elinde, bekliyor.'],
-      [N, 'İtiraz kabul edilmiş. Bilirkişi şubatta gelecek; o güne kadar tahliye durdu. Zarfın içinde bir de ücret makbuzu var, “ödendi” damgalı.', 'k4_itiraz'],
+      [N, 'İtiraz kabul edilmiş. Bilirkişi baharda gelecek; o güne kadar tahliye durdu. Zarfın içinde bir de ücret makbuzu var, “ödendi” damgalı.', 'k4_itiraz'],
       [N, 'Tahliye hatırlatması. İtiraz edilmediği için süre işliyor; bilirkişi baharda, ama ocak sonunda elektrik ve su kesilebilir.', 'k4_itiraz_yok'],
       ['husnu', 'Makbuzu kim ödedi, yazmıyor. Bilirkişi zarfı öyle tamamlanmış.', 'p5_para_ver'],
       ['husnu', 'Makbuz Ege Bey’in adına kesilmiş. Şirketin değil, kendi adına.', 'p5_para_ege'],
@@ -122,7 +122,7 @@ export const bolum6 = {
     f4: { set: 'sokak', mood: 'sihir', on: ['husnu', 'deniz'], lines: [
       [N, 'Ertesi gün bir banka ekibi sokağa geliyor. Reklamın devam filmini burada, gerçek ipte çekmek istiyorlar. Bir makine bütün sokağa yapay kar yağdırıyor.', 'k5_sarki_sat'],
       [N, 'Ertesi gün Hüsnü Efendi sokağın iki ucuna yılbaşı ışıkları asıyor. Telve’nin camından fırına kadar sarı ampuller, ipin üstünde bile.', 'k5_sarki_tut'],
-      [N, 'Telve’nin kapısındaki mühür plastik bir çelengin arkasında kalmış. Hüsnü Efendi bilerek oraya asmış.'],
+      [N, 'Telve’nin kapısındaki mühür plastik bir çelengin arkasında kalmış. Hüsnü Efendi bilerek oraya asmış. Çelengin kurdelesi rüzgârda mührün kırmızı köşesini bir açıp bir kapatıyor.'],
       ['husnu', 'Mührü görmeyen yeni yılı görür. Annemin sözü. Ben uydurdum aslında, ama annem de derdi.'],
       ['deniz', 'Karaköy’e her sabah gidip geliyorum. Kerem’in dükkânı denize bakıyor. Bülent burada yalnız kalıyor, kızıyor bana.', 'k5_deniz_git'],
       ['deniz', 'Kerem bana bir şal örmüş. Kırmızı. Ortağım diyor. Ben ortak değil, komşu diyorum.', 'k5_deniz_kal']],
@@ -179,8 +179,8 @@ export const bolum6 = {
     f5: { set: 'apartman', mood: 'gece', on: ['defne'], lines: [
       [N, 'Gece kapın çalıyor. Defne, elinde iki sütlü kahve, topuzu dağılmış. Bugün tableti yok.'],
       ['defne', 'Başvuruyu benim yaptırdığımı düşünüyorsun. Ege de düşünüyordu bir ara. Bak.'],
-      [N, 'Defne telefonunda bir uçuş kartı gösteriyor: Lizbon-İstanbul, fırtınanın ertesi sabahı. Kalkış 4.10, iniş 8.15.'],
-      ['defne', 'Yedi kırkta havadaydım. Fiyat listesini mühürden iki gün sonra hazırladım. Haberi emlakçıdan öğrendik. Hesap makineleri incinmez, ama ben incindim.'],
+      [N, 'Defne telefonunda bir uçuş kartı gösteriyor: Lizbon-İstanbul, fırtınanın ertesi sabahı. Kalkış 1.40, iniş 8.15.'],
+      ['defne', 'Yedi kırkta havadaydım. Fiyat listesini mührün ertesi günü hazırladım. Haberi herkesle aynı anda, kapıdaki mühürden öğrendik. Hesap makineleri incinmez, ama ben incindim.'],
       ['defne', 'Ege’yi seviyorum. O bir pencere çiziyor ve pencerenin öbür ucunda sen varsın. Bunu da bil.']],
       ipucu: 'Defne bir şeyi kanıtladı, bir şeyi itiraf etti. Ona nasıl karşılık verdiğin, onun bu binaya nasıl bakacağını belirler.',
       choices: [
@@ -201,7 +201,7 @@ export const bolum6 = {
         { t: '“Kimin için, Ege?”', to: 'g6sira', set: 'p6_ege_kim' }] },
 
     g6sira: { set: 'apartman', mood: 'apartman', on: ['anne', 'nermin'], lines: [
-      [N, 'Defne kahvesini bırakıp gidiyor. Ertesi gün annen Eskişehir’den yine geliyor; bu sefer elinde bir file ayva var.', 'anne_git'],
+      [N, 'Ertesi gün annen Eskişehir’den yine geliyor; bu sefer elinde bir file ayva var.', 'anne_git'],
       [N, 'Yılbaşından bir gün önce annen ve Nermin Hanım senin mutfağında ayva tatlısı yapıyor. Nermin Hanım annene “Nuran” diyor, annen ona “Nermin Abla”.'],
       ['nermin', 'Sırası var bu işin. Sırasız tatlı olmaz. Sen de yardım et, dur bakma.'],
       [N, 'Annen ayvaları soyarken telefonundan Nermin Hanım’a bir gül resmi gösteriyor. Nermin Hanım bu kez gülüyor.', 'p5_anne_gul'],
