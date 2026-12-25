@@ -37,7 +37,7 @@ export const bolum8 = {
       [N, 'Annen buzdolabına bir kelime asıyor. Her sabah bir kelime asmaya başladı; bugün “NİKÂH”.'],
       ['anneanne', 'Defterde yer dar mı? Benim harflerim büyük.'],
       ['anne', 'Dar değil anne. Sana yer açarlar.'],
-      [N, 'Sağ gözünde beyaz bir bant var. Ameliyat iki gün önceydi. “Harfler kıpırdamıyor artık” diyor.', 'ameliyat_simdi'],
+      [N, 'Sağ gözünde beyaz bir bant var. Ameliyat geçen perşembeydi. “Harfler kıpırdamıyor artık” diyor.', 'ameliyat_simdi'],
       [N, 'Gözlüğünü burnunun ucuna indirmiş, kâğıda iyice eğilmiş. Her harfte biraz duruyor.', '!ameliyat_simdi']],
       tepki: [{ satir: 4, secenekler: [{ t: 'Yer açarız.', y: 1, cevap: 'Açın. Ben geldim.' }, { t: '(kâğıda bak)', y: 0 }] }],
       next: 'h0e' },
@@ -73,14 +73,14 @@ export const bolum8 = {
       ipucu: 'Bir yabancının en önemli günü senin elinin altında. Bugün senin ablanın da günü.',
       choices: [
         { t: '“Ablamın nikâhından sonra ben olurum şahidin. Kalemim de var.”', to: 'h2', set: 'h1_melis_sahit' },
-        { t: 'Çantandan mendil ve aynanı çıkarıp ver.', to: 'h2', set: 'h1_melis_ayna' },
+        { t: 'Ona bir mendil uzat, telefonunu da ayna gibi tut.', to: 'h2', set: 'h1_melis_ayna' },
         { t: 'Gülümse ve Selin’in yanına dön. Bugün senin işin orada.', to: 'h2', set: 'h1_melis_don' }] },
 
     h2: { set: 'resmi_daire', on: ['onur', 'baba', 'kemal'], lines: [
       [N, 'Füsun Hanım bir kâğıdı ayırıyor. “Damadın nüfus kayıt örneği yedi ay önce alınmış” diyor. “Altı ayı geçmeyecek.”'],
       [N, 'Onur kâğıda bakıyor. Teklif haftasında almış; o kadar heyecanlıymış ki.'],
       ['onur', 'Özür dilerim efendim. Ben… çok erken davrandım.'],
-      [N, 'Ekranda kırk dört. Kırk yedi’ye üç numara var.'],
+      [N, 'Ekranda kırk dört. Kırk yediye üç numara var.'],
       [N, 'Kemal Bey koridorun ucunda, babanın yanında. Kolunun altında taşınabilir bir yazıcı var; neden getirdiğini kimse bilmiyor.']],
       ipucu: 'Üç numara. Bir kâğıt. Herkesin bir çözümü var ama birini seçmen lazım.',
       sure: 12,
@@ -99,7 +99,7 @@ export const bolum8 = {
 
     h3: { set: 'resmi_daire', on: ['anneanne', 'ege', 'selin'], soru: 'Şahitler kim olacak?', lines: [
       [N, 'İki şahit lazım. Selin seni gösteriyor; birini daha seçmesi gerekiyor.'],
-      [N, 'Anneannen koridorda, elinde kalem, sırasını bekleyen bir öğrenci gibi dimdik oturuyor. Bandı yüzünde parlıyor.', 'ameliyat_simdi'],
+      [N, 'Anneannen koridorda, elinde kalem, sırasını bekleyen bir öğrenci gibi dimdik oturuyor. Gözündeki bant floresanın altında parlıyor.', 'ameliyat_simdi'],
       [N, 'Anneannen koridorda dimdik oturuyor, elinde kalem. Yazmak için yirmi kez çalıştı.', '!ameliyat_simdi'],
       [N, 'Ege kapının yanında. Kulaklığı boynunda değil; bugün takmamış.'],
       [N, 'Füsun Hanım saatine bakıyor. “Hızlı olalım” diyor. “Kırk sekizin damadı geldi.”'],
@@ -141,7 +141,7 @@ export const bolum8 = {
       [N, 'SANİYE. Anneannen kalemi bırakıp ellerini dizine koyuyor. Füsun Hanım defteri kapatmadan önce bir süre o ada bakıyor.'],
       [N, 'Merdivende Kemal Bey avucundan bir tutam pirinç atıyor. Belediyenin kedisi pirincin üstünde kayıyor. Panodaki uyarı haklı çıkıyor.'],
       [N, 'Kapıda Kemal Bey arabasının anahtarını babanın sağlam eline bırakıyor. “Elin iyileşene kadar” diyor. “Ben yürürüm.”'],
-      [N, 'Alaz tek bir fotoğraf çekiyor. Herkes aynı anda gülüyor; anneannen bile, bandına rağmen.']],
+      [N, 'Alaz tek bir fotoğraf çekiyor. Herkes aynı anda gülüyor; anneannen de.']],
       next: 'h5f' },
 
     h5f: { set: 'resmi_daire', on: ['anneanne'], lines: [
@@ -151,14 +151,14 @@ export const bolum8 = {
       [N, 'Masasının üstünde kendi nikâh fotoğrafı var, siyah beyaz. Fotoğrafın camı çatlak.']],
       ipucu: 'Bir memur bugün son nikâhlarından birini kıydı. Ona bir şey vermek gerekmez ama verebilirsin.',
       choices: [
-        { t: 'Alaz’dan bugünün anlık fotoğrafını iste, Füsun Hanım’a ver.', to: 'h6', set: 'h5_fusun_foto' },
+        { t: 'Alaz’dan bugünün şipşak fotoğrafını iste, Füsun Hanım’a ver.', to: 'h6', set: 'h5_fusun_foto' },
         { t: 'Anneannenin yirmi kez SANİYE yazdığı kâğıdı ona hediye et.', to: 'h6', set: 'h5_fusun_kagit' },
         { t: '“Emekliliğiniz hayırlı olsun.” El sıkış ve çık.', to: 'h6', set: 'h5_fusun_el' }] },
 
     h6: { set: 'resmi_daire', on: ['selin', 'onur'], lines: [
       [N, 'Belediyenin önündeki merdivenlerde herkes dağılırken Selin seni kenara çekiyor. Elinde nikâh cüzdanı, öbüründe telefonu.'],
       [N, 'Kapıda Melis’in damadı nefes nefese beliriyor. Kırk sekiz çağrılıyor. Defterde bir şahit eksik; Melis sana bakıyor, sen de içeri giriyorsun. Kendi adını ikinci kez yazıyorsun.', 'h1_melis_sahit'],
-      [N, 'Kırk sekizin damadı nefes nefese geliyor. Melis aynayı sana geri verirken yanağına bir öpücük konduruyor. Şahitlerden biri koridordaki bir temizlik görevlisi oluyor.', 'h1_melis_ayna'],
+      [N, 'Kırk sekizin damadı nefes nefese geliyor. Melis telefonunu sana geri verirken yanağına bir öpücük konduruyor. Şahitlerden biri koridordaki bir temizlik görevlisi oluyor.', 'h1_melis_ayna'],
       [N, 'Kırk sekizin damadı nefes nefese geliyor. Melis’in şahidi için koridorda bağırıyorlar; bir temizlik görevlisi elini kaldırıyor. Melis ağlayarak gülüyor.', 'h1_melis_don'],
       [N, 'Telefonunda tablo açık. En alttaki satırda “Kardeşim” yazıyor. Durum hücresi boş.'],
       ['selin', 'Bu akşam ne yapıyorsun? Benimle fırına gel istersen. Bir şey söyleyeceğim.', 'k7_selin_affet'],
@@ -185,7 +185,7 @@ export const bolum8 = {
       [N, 'Ekran kararıyor. Sevim Hanım telefonu iki eliyle alıp göğsüne bastırıyor. “Teşekkür ederim” diyor. “Bunu kimse görmedi say.”', 'h6_kapat'],
       [N, 'Yorumlar bir anda patlıyor. Sevim Hanım önce bembeyaz kesiliyor, sonra gülmeye başlıyor. Annen yanında, gözleri kocaman.', 'h6_salla'],
       [N, 'Annen Sevim Hanım’ın koluna giriyor. İki dünür merdivenleri birlikte iniyor; aralarındaki çanta artık ortak.'],
-      [N, 'Pencereden Füsun Hanım’ı görüyorsun. Anlık fotoğrafı çatlak camın önüne, kendi nikâh fotoğrafının yanına sıkıştırmış.', 'h5_fusun_foto'],
+      [N, 'Pencereden Füsun Hanım’ı görüyorsun. Şipşak fotoğrafı çatlak camın önüne, kendi nikâh fotoğrafının yanına sıkıştırmış.', 'h5_fusun_foto'],
       [N, 'Pencereden Füsun Hanım’ı görüyorsun. Anneannenin SANİYE’li kâğıdını katlayıp mühür kutusunun içine koyuyor.', 'h5_fusun_kagit'],
       [N, 'Pencereden Füsun Hanım’ı görüyorsun. Mühür kutusunu kapatıp çantasına koyuyor ve bir süre masada öylece oturuyor.', 'h5_fusun_el']],
       next: 'h6e' },
@@ -286,7 +286,7 @@ export const bolum8 = {
     h8k: { set: 'ev', mood: 'gece', on: [], lines: [
       [N, 'Aile grubuna anneannenden bir mesaj düşüyor. Yazılı, büyük harflerle.'],
       [N, 'Anneannenden bir mesaj: “BUGÜN ADIMI YAZDIM. YARIN NE YAZAYIM?”'],
-      [N, 'Grupta herkes yazıyor gibi görünüyor ama kimse göndermiyor. Üç nokta bir belirip bir kayboluyor. İlk cevabı bekliyor.']],
+      [N, 'Grupta herkes yazıyor gibi görünüyor ama kimse göndermiyor. Üç nokta bir belirip bir kayboluyor. Herkes ilk cevabı bekliyor.']],
       ipucu: 'Anneannenin yarın yazacağı kelime belki bir hayatın ikinci kelimesi olacak.',
       choices: [
         { t: 'Yaz: “HİKMET.”', to: 'h9', set: 'h8_kelime_hikmet' },
@@ -306,7 +306,7 @@ export const bolum8 = {
       [N, 'Arda’dan özel bir mesaj geliyor: “Bütün belediye listeyi senden dinledi. Defne üç saattir gülüyor. Teşekkürler.”', 'h6_arda_dalga'],
       [N, 'Arda’dan özel bir mesaj geliyor: “Defne göz kırptığını görmüş. Sağ ol. Galiba.”', 'h6_arda_sus'],
       [N, 'Bilinmeyen bir numaradan bir fotoğraf geliyor: kırmızı elbiseli Melis, damadı ve defterde senin imzan. Altında: “Şahidimize. İlk çocuğumuzun adını sen koyacaksın.”', 'h1_melis_sahit'],
-      [N, 'Belediyenin sayfasında günün nikâh fotoğrafları paylaşılmış. Kırmızı elbiseli Melis’in rimeli kusursuz; elinde senin aynan.', 'h1_melis_ayna'],
+      [N, 'Belediyenin sayfasında günün nikâh fotoğrafları paylaşılmış. Kırmızı elbiseli Melis’in rimeli kusursuz; elinde senin mendilin.', 'h1_melis_ayna'],
       [N, 'Belediyenin sayfasında günün nikâh fotoğrafları paylaşılmış. Kırmızı elbiseli Melis, şahidi temizlik görevlisinin koluna girmiş, kahkahayla gülüyor.', 'h1_melis_don'],
       [N, 'Buzdolabında annenin kelimesi değişmiş: “ALTMIŞ BEŞ.”'],
       [N, 'Cüzdanının iç gözünde anneannenin emaneti duruyor. Uyumadan önce bir kez çıkarıp bakıyorsun, sonra yerine koyuyorsun.', 'h0_emanet_cuzdan'],

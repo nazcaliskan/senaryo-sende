@@ -18,7 +18,7 @@ export const bolum2 = {
       adimlar: [{ id: 'defter', ad: 'Alt katta saklanan şeyi bul' }, { id: 'okey', ad: 'Okey masasından sağ çık' }, { id: 'selin', ad: 'Selin’in gece mesajına cevap ver' }], gerek: 2,
       odul: { guven: { selin: +1 }, not: 'Selin sana daha çok güveniyor · ipucu: Ege yedi yıl önce birine bir zarf verdi.' } }],
   onceki: [
-    ['Babanın fırın mesajını sildin. Annen hâlâ bilmiyor.', 'k1_baba_ort'],
+    ['Babanın fırın mesajını sildin. Annen fırını iki aydır biliyormuş ama o mesajı hiç görmedi.', 'k1_baba_ort'],
     ['Annene babanın mesajını gösterdin. Evde bayram soğuk başladı.', 'k1_baba_soyle'],
     ['Düğünün fotoğrafçısı Alaz oldu.', 'k1_foto_alaz'],
     ['Fethi Bey’i seçtin; Alaz onun ikinci makinesi.', 'k1_foto_fethi'],
@@ -87,7 +87,7 @@ export const bolum2 = {
       [N, 'Anneannen erikleri saymaya başlıyor. Kimse bir şey sormuyor ama herkes babana bakıyor.', 'b1_degistir'],
       ['turgut', 'Fırın ha? Nihat enişte, sen bu işlere girdiysen biz de bir şeyler konuşuruz, değil mi?'],
       [N, 'Kapının önünden bir motor sesi geliyor. Ardından bir kadının yüksek sesle konuştuğu duyuluyor: “Evet canlarım, şu an dünürlerdeyiz!”'],
-      [N, 'Sevim Hanım, Onur’un annesi, elinde çubuğa takılı bir telefonla bahçe kapısından giriyor. Arkasında Onur ve onun arkasında Ege var.']],
+      [N, 'Sevim Hanım, Onur’un annesi, elinde çubuğa takılı bir telefonla bahçe kapısından giriyor. Arkasından Onur, onun arkasından da Ege giriyor.']],
       next: 'b2' },
 
     b2: { set: 'kuzguncuk', on: ['sevim', 'onur', 'ege'], lines: [
@@ -201,7 +201,7 @@ export const bolum2 = {
     b4u: { set: 'kuzguncuk', on: ['turgut', 'arda'], lines: [
       [N, 'Turgut Dayı bir an duraksıyor. “Benim de bir evim var” diyor, “o da kalsın istiyorum.” Daha fazlasını söylemeden içeri giriyor.', 'b4_dayi_sor'],
       [N, 'Turgut Dayı başını sallıyor. “Sen de annene çekmişsin” diyor ve arkasını dönüyor.', 'b4_dayi_red'],
-      [N, 'Turgut Dayı omzuna vurup “Akıllı çocuk” diyor. Ağzındaki lokum şekerini silmeyi unutmuş.', 'b4_dayi_dusun'],
+      [N, 'Turgut Dayı omzuna vurup “Akıllı çocuk” diyor. Dudağındaki pudra şekerini silmeyi unutmuş.', 'b4_dayi_dusun'],
       [N, 'Bahçe duvarının üstünden Arda’nın başı görünüyor. Elinde telefon, yüzünde aptal bir gülümseme.'],
       ['arda', 'Defne bu evi biliyormuş. Kemal Bey’in kuzeninin karısı Nurten Teyze varmış ya, o karşı sokakta oturuyormuş.'],
       [N, 'Arda bunu söyler söylemez dilini ısırıyor. Defne’nin adını yüksek sesle ilk kez söylüyor.'],
@@ -213,7 +213,7 @@ export const bolum2 = {
       [N, 'Mutfakta annen bulaşık yıkıyor, baban kurulamak için havluyu almış. Aynı tezgâhın iki ucundalar.'],
       [N, 'Annen bir tabağı babana uzatıyor ama bırakmıyor. Baban tabağı çekiyor, annen bırakmıyor.', 'k1_baba_soyle'],
       ['anne', 'Kırk yıl önce kapanan fırını açmak için bana sormadın. Ben neymişim bu evde?', 'k1_baba_soyle'],
-      [N, 'Annen bir tabağı babana uzatıyor. “Bu sabah gruba ne attın da sildin?” diyor. “Bir daha soruyorum Nihat.”', 'k1_baba_ort'],
+      [N, 'Annen bir tabağı babana uzatıyor. “Fırını iki aydır biliyorum” diyor. “İkramiyeyi bilmiyordum. Dün sabah gruba ne attın da sildin Nihat?”', 'k1_baba_ort'],
       [N, 'Baban havluyla aynı tabağı üçüncü kez kuruluyor. Sana bakıyor.'],
       ['baba', 'Çocuk bir şey bilmez Gülten.']],
       ipucu: 'İki kişi aynı tezgâhta ama ayrı yerlerde duruyor. Araya girersen birinin tarafını tutmuş olursun.',
@@ -300,7 +300,7 @@ export const bolum2 = {
     b9: { set: 'kuzguncuk', mood: 'gece', on: ['anneanne'], lines: [
       [N, 'Anneannen kapıyı sen çalmadan açıyor. Sırtında hırka, elinde kalın camlı gözlüğü var. Gözlüğü takmıyor, yalnızca elinde tutuyor.'],
       ['anneanne', 'Gelsene. Ayakta durma. Bu merdivenler bana artık bir çukur gibi görünüyor, sana nasıl görünüyor bilmem.'],
-      [N, 'Mutfak masasının üstünde bir şey var ama anneannen önce davranıp üstüne bir bayram örtüsü örtüyor. Örtünün altından mavi bir köşe görünüyor.'],
+      [N, 'Mutfak masasının üstünde bir şey var ama anneannen senden önce davranıp üstüne bir bayram örtüsü örtüyor. Örtünün altından mavi bir köşe görünüyor.'],
       [N, 'Kolonya şişesini çıkarıp avucuna döküyor, sonra senin avucuna. Dedenin kolonyası; tütün kokuyor.'],
       [N, 'Buzdolabındaki kâğıt yerinde yok. Gündüz bahçede sorduğunda anneannen “Muhtarlığın kâğıdı” demiş, kâğıdı önlüğünün cebine sokmuştu.', 'g2_bros_sor'],
       [N, 'Telefonundaki fotoğrafta “Çarşamba, 19.00” hâlâ duruyor. Anneannen buzdolabına bakıyor, sonra sana; kâğıdın yerinin değiştiğini fark etmiş.', 'g2_bros_foto'],
@@ -315,7 +315,7 @@ export const bolum2 = {
 
     b8: { set: 'kuzguncuk', mood: 'gece', on: ['anneanne'], son: true, lines: [
       [N, 'Divanda kolonya kokan bir yorganın altına giriyorsun. Anneannen ışığı söndürmeden önce bir süre kapıda durup sana bakıyor.', 'b9_kal'],
-      [N, 'Anneannen elini yanağına koyuyor. “Biliyorum” diyor. “Hep tek elini verirsin ama verirsin.”', 'b9_yanindayim'],
+      [N, 'Anneannen elini yanağına koyuyor. “Biliyorum” diyor. “Sen sözünü az verirsin ama verdin mi tutarsın.”', 'b9_yanindayim'],
       [N, 'Anneannen örtüyü daha sıkı çekiyor. “Bir gün” diyor. “O da bir gün.” Gülümsüyor ama gözleri gülmüyor.', 'b9_defter_sor'],
       [N, 'Onur’dan bir mesaj geliyor: “Kedi için teşekkür ederim efendim. Siz anlamadınız ama yine de.”', 'g2_onur_kedi'],
       [N, 'Sevim Hanım’ın yayınının kaydı gruba düşüyor. Onur kayıtta hiç yok; anneannen on dakika boyunca yayının yıldızı. Onur kayda bir gül atıyor.', 'g2_onur_yayin'],
@@ -326,7 +326,7 @@ export const bolum2 = {
       [N, 'Parmaklıktaki levha yerinde değil. Turgut Dayı onu ceketinin altında götürdü.', 'k2_tabela_sok'],
       [N, 'Parmaklıktaki levha hâlâ orada. Rüzgâr esince mandal çıtırdıyor.', 'k2_tabela_birak'],
       [N, 'Bir dakika sonra grupta bir kalp beliriyor. Babandan. Hayatında ilk kez gruba kalp atıyor.'],
-      [N, 'Annen kalbin altına bir şey yazmıyor ama dakikalar sonra o da bir kalp atıyor. Mutfakta havluyu babana bıraktığın an aklına geliyor.', 'g2_mutfak_anlat'],
+      [N, 'Annen kalbin altına bir şey yazmıyor ama dakikalar sonra o da bir kalp atıyor. Mutfakta babanın elinden havluyu aldığın an aklına geliyor.', 'g2_mutfak_anlat'],
       [N, 'Annen yazıyor: “Dedenin fırını. Biliyorum.” Sonra siliyor. Ama sen okudun.', 'g2_mutfak_savun'],
       [N, 'Annen kalbe hiçbir şey yazmıyor. Mutfakta duymamış gibi çıktığın an hâlâ aklında.', 'g2_mutfak_cik']],
       gelecek: 'Ertesi gün Moda’da gelinlik provası var. Annen dünürüyle kavga etmemeye yemin etti ve bu yemin öğlene kadar dayanmayacak.' }

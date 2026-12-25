@@ -108,7 +108,7 @@ export const bolum9 = {
           { yer: 'duvar', ad: 'Saksıların dibi', t: 'Duvar dibindeki saksıların arasında bir kutu: Selin’in beyaz spor ayakkabıları. Bağcıklarına birisi küçük mavi boncuklar dizmiş.' },
           { yer: 'kapi', ad: 'Kemerli kapı', t: 'Kemerli kapının arkasında anneannenin mavi defteri. Son sayfada yarım bir konuşma var.' },
           { yer: 'pencere', ad: 'Pencere kepengi', bos: true, t: 'Kepenk aralanıyor, Hayriye Hanım ikinci tencereyi uzatıyor. “Bu da limonlu” diyor. “Az.”' },
-          { yer: 'zemin', ad: 'Taş döşeme', bos: true, t: 'Taş basamakta bir yığın kiraz çekirdeği. Kemal Bey ile baban sabahtan beri burada oturuyormuş.' }],
+          { yer: 'zemin', ad: 'Taş döşeme', bos: true, t: 'Taş basamakta bir yığın çekirdek kabuğu. Kemal Bey ile baban sabahtan beri burada oturuyormuş.' }],
         sonucMetni: { tamam: 'Işık, ayakkabı ve defter. Yarın için üç şey yerinde.', eksik: 'Akşam oluyor. Bir şey eksik ama ne olduğunu ancak yarın anlayacaksın.' } },
       choices: [
         { t: 'Eksikleri buldun.', to: 'i0f', sonuc: 'tamam', adim: 'a9_gece.hazirlik', set: 'g9_hazir' },
@@ -259,13 +259,13 @@ export const bolum9 = {
       next: 'i5' },
 
     i5: { set: 'kuzguncuk', mood: 'gece', on: ['alaz'], soru: 'Alaz’a ne diyeceksin?', lines: [
-      [N, 'Yokuşun tepesinde Alaz ışıldağın direğine bir anlık fotoğraf asıyor. Fotoğrafın altına bir kâğıt: “Yarın altıyı on iki geçe. Benim yerime bak.”'],
+      [N, 'Yokuşun tepesinde Alaz ışıldağın direğine bir şipşak fotoğraf asıyor. Fotoğrafın altına bir kâğıt: “Yarın altıyı on iki geçe. Benim yerime bak.”'],
       ['alaz', 'Kapadokya. Kapak. Balonlar, şafak. Yarın gece on biri kırk geçe. Fethi Bey’e her şeyi gösterdim, yarın ışığı o tutar.'],
       [N, 'Yokuşta Fethi Bey’le yaptığın provayı yukarıdan izlemiş. “Gelin sendin” diyor. “Işık kusursuzdu. Yüzüne değil, yürüyüşüne.”', 'i0_fethi_prova'],
       [N, 'Reflektöre bağladığın ipi görmüş. “Bankada kasa kapağını böyle bağlardık” diyor. “Fethi Bey bunu hiç unutmayacak.”', 'i0_fethi_ip'],
-      [N, 'Fethi Bey’in ellerini ona söyledin. Alaz bir saat onunla çalışmış. “Benim gitmem onu korkutuyor” diyor. “Bunu bilmiyordum.”', 'i0_fethi_alaz'],
+      [N, 'Fethi Bey’in titreyen ellerini ona sen söyledin. Alaz bir saat onunla çalışmış. “Benim gitmem onu korkutuyor” diyor. “Bunu bilmiyordum.”', 'i0_fethi_alaz'],
       [N, 'Cebinden sekizinci bir fotoğraf çıkarıyor. Arkasında kısa bir kelime yazıyor ama elini üstünden çekmiyor.'],
-      ['alaz', 'Bu benim ilk büyük işim. Kendime bir şey almamı istemiştin. Bunu mu alayım, yoksa…'],
+      ['alaz', 'Bu benim ilk büyük işim. Hep başkasına verdim, ilk kez kendime bir şey alacağım. Bunu mu alayım, yoksa…'],
       [N, 'Alaz cümlesini bitirmiyor. Kulakları kızarmış.', 'alaz>=4'],
       [N, 'Alaz cümlesini bitirmeden fotoğrafı cebine geri koyuyor.', 'alaz<=3']],
       ipucu: 'Alaz ilk kez kendine bir şey almak üzere. Sen de o şeylerden biri olabilirsin.',
@@ -287,7 +287,7 @@ export const bolum9 = {
 
     i6: { set: 'kuzguncuk', mood: 'gece', on: ['anneanne'], son: true, lines: [
       [N, 'Yanına oturuyorsun. Anneannen erik ağacına bakıyor, çiviye, kovaya.'],
-      ['anneanne', 'Dedeniz bu çiviyi annen doğduğu gün çaktı. Salıncak için. Salıncak çürüdü, çivi kaldı.'],
+      ['anneanne', 'Deden bu çiviyi annen doğduğu gün çaktı. Salıncak için. Salıncak çürüdü, çivi kaldı.'],
       [N, 'Ama çivide yeni bir salıncak sallanıyor. Turgut Dayı akşam sana “Boya benim, halat benim, söyleme” demişti. Anneannen salıncağa bakıp gülüyor: “Turgut. Eli yeşil.”', 'i2_salincak_sor'],
       [N, 'Ama çivide yeni bir salıncak sallanıyor. Akşam üstüne oturduğun için oturak hafif yamuk. Anneannen ona bakıp “Kimse sallanmadan bilemez” diyor.', 'i2_salincak_otur'],
       [N, 'Çivide yeni bir salıncak sallanıyor, etiketi ters. Anneannen onu henüz fark etmedi; karanlıkta yalnızca bir gölge.', 'i2_salincak_sakla'],
@@ -297,7 +297,7 @@ export const bolum9 = {
       [N, 'Telefonun cebinde ağır. Bu yaz biriktirdiğin bütün sırlar orada: kimin ne sakladığı, kimin neyi bilmediği.'],
       [N, 'Öğleden sonraki provada söylediğin şey hâlâ yokuşta asılı gibi. Ege mikrofonu kapatmayı unutmuştu; Hayriye Hanım pencereden alkışlamıştı.', 'i0_prova_gercek'],
       [N, 'Öğleden sonraki provada “Bir iki” demiştin. Yarın mikrofon eline geldiğinde bunu diyemeyeceksin.', 'i0_prova_saka'],
-      [N, 'Yokuşun aşağısında Sevim Hanım’ın dronu bir sandalyenin üstünde şarjda. Kırmızı ışığı karanlıkta yanıp sönüyor; yarın her şeyi yukarıdan görecek.']],
+      [N, 'Yokuşun aşağısında Sevim Hanım’ın dronu bir sandalyenin üstünde şarjda. Kırmızı ışığı karanlıkta yanıp sönüyor; kimse fişini çekmeyi akıl etmemiş.']],
       gelecek: 'Yarın altıyı on iki geçe bir gelin yokuştan inecek. Mikrofon eline geldiğinde ne söyleyeceğini sen seçeceksin.' }
   }
 };

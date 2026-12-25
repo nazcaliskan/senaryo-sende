@@ -34,7 +34,7 @@ export const bolum5 = {
       [N, 'Ege yazdı: Kuzguncuk’ta, iskelede. Son otobüs yirmi dakika sonra kalkıyor. Hava serin, rüzgâr denizden geliyor.'],
       [N, 'Sevim Hanım’ın son mesajı hâlâ grupta: “Bu sefer yayın yok. Sadece anneyim.” Altında hiç kalp yok.'],
       [N, 'Ege sana yazdı, annesine değil. Ama annesi şu an Moda’da, iki sokak ötede, oğlunun nerede olduğunu bilmeden oturuyor.', 'd4_ege_kal'],
-      [N, 'Ege sana yazdı. Annesinin bildiğini söyledi ama nerede olduğunu kimseye söylemedi.', '!d4_ege_kal']],
+      [N, 'Ege sana yazdı: annesi her şeyi öğrenmiş. Nerede olduğunu ise yalnızca sana söyledi.', '!d4_ege_kal']],
       ipucu: 'Ege’ye bu gece kim ulaşırsa, onun yanında o kalacak. Sen mi, annesi mi?',
       choices: [
         { t: 'Son otobüse koş. Kuzguncuk’a git.', to: 'e1g', set: 'k5_iskele_git', guven: { ege: +1 },
@@ -85,7 +85,7 @@ export const bolum5 = {
       [N, 'Ege sedirde uyumuş. Saçı dağınık, yüzünde yastığın izi; anneannenin ona verdiği dedenin hırkası üstünde.', 'ege_anneanne'],
       [N, 'Ege babasıyla gelmiş. Babası kapıda anneannenin elini öpüyor, sonra oğluna dönüp “Bir çay koyayım mı oğlum?” diyor. Yedi yıldır sorduğu ilk soru bu.', 'ege_anne'],
       [N, 'Ege iskeleden doğruca gelmiş, gözleri uykusuz. Anneannen ona bir şey sormadan iki yumurta kırıyor.', 'ege_iskele'],
-      ['anneanne', 'Bu çocuk lokum sevmiyor, biliyorum. Reçel ye.'],
+      ['anneanne', 'Sen lokum sevmezsin kuzum, biliyorum. Reçel ye.'],
       [N, 'Ege reçeli ekmeğine sürerken sana bakıyor. Bahçe kapısından Selin’in sesi geliyor; vedanın listesini getirmiş.'],
       ['ege', 'Cumartesi çalarım. Ama bir şartla: ilk şarkıyı sen seçeceksin?']],
       ipucu: 'Cumartesi gecesi kimin şarkısıyla başlarsa, o gece onun gecesi olur.',
@@ -128,7 +128,7 @@ export const bolum5 = {
       [N, 'Kapıdan otuz kişilik bir kalabalık giriyor. Önlerinde beyaz pelerinli, başında tüylü şapka olan yedi yaşında bir çocuk.'],
       [N, 'Necla Abla defterini açıp bakıyor ve bileziklerini şakırdatarak alnına vuruyor. Salonu aynı geceye iki kere vermiş: bir veda, bir sünnet eğlencesi.'],
       ['selin', 'Bu tabloda yoktu. Bu hiçbir tabloda yoktu.'],
-      [N, 'Sünnet çocuğunun babası davul zurnayı kapıda bekletiyor. Annen seninle Selin’in arasında bakıp duruyor.']],
+      [N, 'Sünnet çocuğunun babası davul zurnayı kapıda bekletiyor. Annen bir sana, bir Selin’e bakıyor.']],
       ipucu: 'İki kutlama, bir salon. Kimin gecesinin küçüleceğine sen karar veriyorsun.',
       choices: [
         { t: '“Salonu ikiye bölelim. Ortaya bir paravan, müzik ortak.”', to: 'g5ara', set: 'e3_salon_bol' },
@@ -174,8 +174,8 @@ export const bolum5 = {
 
     e4: { set: 'gazino', mood: 'disko', on: ['ege', 'anne', 'sevim', 'selin'], lines: [
       [N, 'Ege ses masasında. Necla Abla’nın rahmetli kocasının gitarını akort ediyor; kulaklığı boynunda.'],
-      [N, 'İlk şarkıyı annenle Sevim Hanım düet söylüyor. İkisi de sözleri yanlış biliyor ve ikisi de aynı yerleri yanlış biliyor.'],
-      [N, 'Sonra doğruluk mu cesaret mi başlıyor. Şişe dönüyor, Selin’de duruyor. Selin doğruluk diyor ve hepsi sana bakıyor; soru senin.'],
+      [N, 'İlk şarkıyı annenle Sevim Hanım düet söylüyor. İkisi de sözleri yanlış biliyor; hem de aynı yerlerde.'],
+      [N, 'Sonra doğruluk mu cesaret mi başlıyor. Şişe önce Gizem’de, sonra annende duruyor; ikisi de cesareti seçip birer şarkı söylüyor.'],
       [N, 'Selin şişeyi bir daha çeviriyor ve bu sefer şişe sende duruyor.'],
       ['selin', 'Doğruluk. Ege mi, Alaz mı?'],
       [N, 'Masada çıt çıkmıyor. Ses masasında Ege’nin elindeki pena duruyor. Kapının yanında, kimsenin fark etmediği bir anda Alaz belirmiş; Sevim Hanım onu gizlice davet etmiş.']],
@@ -208,7 +208,7 @@ export const bolum5 = {
         { t: 'Babasına seslen: “Burada!”', to: 'e5', set: 'e4_emir_baba' }] },
 
     e5: { set: 'gazino', mood: 'disko', on: ['alaz', 'ege'], lines: [
-      [N, 'Gece yarısına doğru pist doluyor. Alaz sana bir anlık fotoğraf uzatıyor: Ege’nin çaldığı an, sen de kenarda.'],
+      [N, 'Gece yarısına doğru pist doluyor. Alaz sana bir şipşak fotoğraf uzatıyor: Ege’nin çaldığı an, sen de kenarda.'],
       ['alaz', 'Sevim Hanım beni çağırdı. Bir fotoğraf diye. Ben fotoğrafçı değilim bu gece, misafirim. Dans eder misin?'],
       [N, 'Ses masasında Ege gitarı bırakıp sana doğru bakıyor. Elinde ikinci bir pena var, onu parmaklarının arasında çeviriyor.'],
       [N, 'Pistin kenarında Selin tek başına oturuyor. Telefonu sepetin dışında, dizinin üstünde ters duruyor.']],
@@ -235,7 +235,7 @@ export const bolum5 = {
       [N, 'Selin’den bir mesaj: “Gizem, ona söylemem lazım. Yedi yıldır o mektup bende. Ege’nin mektubu. Açmadım bile. Kutunun içinde, eski odamda.”'],
       [N, 'Bir saniye sonra mesajın yerinde gri bir satır beliriyor: “Bu mesaj silindi.”'],
       [N, 'Pistin öbür ucunda Selin telefonuna bakıyor. Yüzü bembeyaz. Başını kaldırıyor ve gözleri seni buluyor.'],
-      [N, 'Yedi yıl önceki gece aklına geliyor. Ege’nin gittiği sabah Selin hayatında bir kez kahvaltı hazırlamıştı. Yumurtalar fazla pişmişti.']],
+      [N, 'Yedi yıl önceki o sabah aklına geliyor. Ege’nin gittiği gün Selin hayatında ilk ve son kez kahvaltı hazırlamıştı; yumurtalar fazla pişmişti.']],
       ipucu: 'Selin her şeyi gördüğünü biliyor. Şimdi mi konuşacaksınız, yoksa ona söz verdiği günü mü bekleyeceksin?',
       choices: [
         { t: 'Pisti geç, Selin’in kolundan tut: “Hangi mektup abla? Şimdi.”', to: 'e6b', set: 'k5_mektup_sor', guven: { selin: -1, ege: +1, koz: +1 },
@@ -272,14 +272,14 @@ export const bolum5 = {
       [N, 'Camdan içeri bakıyorsun. Baban ile Kemal Bey un çuvallarının üstüne oturmuşlar, ellerinde çay bardağı. Kemal Bey bir şey anlatıyor, baban gülüyor.', 'oy_kemal'],
       [N, 'Camdan bakıyorsun. Baban tek başına hamurun başında. Tezgâhta bir kâğıt duruyor: “Bedava. Bu seferlik. K.” Yanında bir çuval un.', '!oy_kemal'],
       [N, 'Baban ikisinin de yarı fiyata anlaştığını sana sonradan anlatacak. Kemal Bey tam fiyat istemiyor, baban bedava istemiyor.', 'k4_kemal_soyle'],
-      [N, 'Defterdeki satırın yanında yeni bir işaret var: “Selin’in salon kaporası” yazısının yanına bir tik atılmış. Ödendi.'],
+      [N, 'Tezgâhta açık duran defter camdan seçiliyor. “Selin’in salon kaporası” satırının yanına bir tik atılmış: ödendi.'],
       [N, 'Telefonuna Turgut Dayı’dan bir mesaj düşüyor: “Bülent Bey’in numarasını sildim. Sandalye için sağ ol.” Saat beşte uyanık olan tek kişi o değil.', 'e2_dayi_otur'],
       [N, 'Telefonuna Turgut Dayı’dan bir mesaj düşüyor: “Bülent Bey’i aramadım. Ama o beni aradı. Açmadım.” Sonunda bir nokta var, başka bir şey yok.', 'e2_dayi_sert'],
       [N, 'Telefonuna Turgut Dayı’dan bir mesaj düşüyor; bir simit fotoğrafı, yarısı yenmiş. Altında yazı yok.', 'e2_dayi_sus']],
       next: 'g5sohbet' },
 
     g5sohbet: { set: 'ev', lines: [
-      [N, 'Sabah altıda daha yatağa girmişken telefonun titriyor. Annen yazıyor; büyük harflerle değil ama üç ünlemle.']],
+      [N, 'Sabah altıda, yatağa yeni girmişken telefonun titriyor. Annen yazıyor; büyük harflerle değil ama üç ünlemle.']],
       ipucu: 'Annenin bu sabah bir planı yok. Senin olabilir.',
       oyun: { tur: 'sohbet', kim: 'anne', soru: 'Annen sabah altıda yazıyor.', akis: [
         ['anne', 'uyandın mı!!!'],

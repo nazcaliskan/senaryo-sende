@@ -60,7 +60,7 @@ export const bolum3 = {
       [N, 'Annen bir adım öne çıkıyor. Cam bezini katlayıp çantasına koyuyor.', 'k3_mesaj_ozur'],
       ['anne', 'Sevim Hanım, o mesaj benim. Sinirle söyledim. Kusura bakmayın.', 'k3_mesaj_ozur'],
       [N, 'Sevim Hanım bir süre susuyor. Sonra telefonunu çevirip annene gösteriyor: yayın kapalı. “Ben de sizi Nurten’e anlattım” diyor. “Yazılı. Okumak ister misiniz?”', 'k3_mesaj_ozur'],
-      [N, 'Selin gelinliğin içinde aynaya dönüyor. Kalem kapağını dişlerinin arasına almış; gelinlikle bile çiğniyor.'],
+      [N, 'Selin gelinliğin içinde aynaya dönüyor. Kalem kapağını dişlerinin arasına almış; gelinliğin içinde bile çiğnemeden duramıyor.'],
       [N, 'Kapı zili çalıyor. İki kişi birden içeri girmeye çalışıyor ve kapı pervazında omuz omuza sıkışıyor.']],
       next: 'c2' },
 
@@ -86,7 +86,7 @@ export const bolum3 = {
         { t: 'Sevim Hanım’a göz kırp: “Siz çözün, ben görmedim.”', to: 'c3', set: 'c2_ruj_sevim' }] },
 
     c3: { set: 'apartman', on: ['ege', 'alaz'], lines: [
-      [N, 'Sıra nedime elbisesinde. Yeşil, ipek ve sırtında upuzun bir fermuar var. Melahat Hanım iğnelerini toplarken “Birisi çeksin şunu” diyor.'],
+      [N, 'Sıra senin düğün kıyafetinin provasında. Yeşil ipek, sırtında upuzun bir fermuar var. Melahat Hanım iğnelerini toplarken “Birisi çeksin şunu” diyor.'],
       [N, 'Ege bir adım atıyor. Alaz da bir adım atıyor. İkisi de duruyor.'],
       [N, 'Aynanın içinden ikisine bakıyorsun. Selin arkadan kaşlarını kaldırmış, olanları tabloya yazacakmış gibi izliyor.']],
       ipucu: 'Bir fermuar sadece bir fermuar. Ama odadaki herkes kimin elini uzattığını görecek.',
@@ -109,7 +109,7 @@ export const bolum3 = {
       [N, 'Sevim Hanım telefonunu indiriyor. Yayın kapalı; sadece dinliyor.'],
       ['sevim', 'Benim gelinliğim kiralıktı. Annem alamadı. Fotoğraflarda bile bir yerinden iğne görünüyor.'],
       [N, 'İki kadın bir süre birbirine bakıyor. Sonra ikisi birden Selin’in sade gelinliğine dönüyor; kimse prensesten söz etmiyor.'],
-      [N, 'Melahat Hanım makineyi çalıştırıyor. Pedalın tıkırtısı odayı dolduruyor ve sana bir makas uzatıyor: “Şu ipliği kes, kuzum.”']],
+      [N, 'Melahat Hanım makineyi çalıştırıyor. Pedalın tıkırtısı odayı dolduruyor. Sonra sana bir makas uzatıyor: “Şu ipliği kes, kuzum.”']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Sen de mi diktin?', y: 1, cevap: 'Ben ipliği tuttum. O da bir iş.' }, { t: '(makası al)', y: 0 }] }],
       ipucu: 'İki anne bir an aynı yere baktı. Bu anı uzatabilir ya da bozabilirsin.',
       choices: [
@@ -125,7 +125,7 @@ export const bolum3 = {
 
     c4: { set: 'oda', on: ['selin'], soru: 'Selin’e ne diyeceksin?', lines: [
       [N, 'Melahat Hanım’ın yatak odasında Selin yatağın kenarına oturuyor. Gelinlik etrafına bir bulut gibi yayılıyor.'],
-      [N, 'Omzundaki talk izi aynada beyaz bir bulut gibi duruyor. Selin bakmadan omzunu silkeliyor; ruj çoktan solmuş.', 'c2_ruj_talk'],
+      [N, 'Omzundaki talk izi aynada beyaz bir leke gibi duruyor. Selin bakmadan omzunu silkeliyor; ruj çoktan solmuş.', 'c2_ruj_talk'],
       [N, 'Omzundaki ruj izi gitmiş. Melahat Hanım sirkeli bir bezle çıkardı; Selin bunu tabloya “Kriz yönetildi” diye yazdı.', 'c2_ruj_soyle'],
       [N, 'Omzunda hâlâ soluk pembe bir iz var. Sevim Hanım iki kez “Ben hallederim” dedi, iki kez de unuttu.', 'c2_ruj_sevim'],
       ['selin', 'Ben Onur’u istiyorum. Ama bu düğünü istemiyorum.'],
@@ -208,7 +208,7 @@ export const bolum3 = {
     c6: { set: 'kafe', on: ['sevim', 'anne', 'onur'], lines: [
       [N, 'Ege başını öne eğip gülümsüyor. Kulaklığını boynundan çıkarıp masaya koyuyor, sanki şarkı oradan çalmaya başlayacak.', 'sarki_ege'],
       [N, 'Alaz masaya vurup bir kemençe sesi taklit ediyor. Kafedeki iki teyze dönüp bakıyor; biri ona katılıyor.', 'sarki_alaz'],
-      [N, 'Annen bir şey demiyor. Ama elini masanın üstünden uzatıp babanın elinin üstüne koyuyor; baban kahvesini dökmemeye çalışıyor.', 'sarki_aile'],
+      [N, 'Annen bir şey demiyor. Ama telefonunu çıkarıp babana tek satır yazıyor: “Ayağıma bastığın şarkı. Hatırladın mı?”', 'sarki_aile'],
       [N, 'Akşamüstü barış yemeği. Kazandibi geliyor ve garson yanlışlıkla tek tabakla iki kaşık getiriyor. Annenle Sevim Hanım aynı tabağa bakıyor.'],
       [N, 'Sevim Hanım tabağı ortaya itiyor. Annen ilk kaşığı alıyor. Sevim Hanım ikincisini.', 'k3_mesaj_ozur'],
       [N, 'Sevim Hanım tabağı annenin önüne itiyor ve kendisi yemiyor. Sana bakmadan konuşuyor.', 'k3_mesaj_ustlen'],
@@ -292,7 +292,7 @@ export const bolum3 = {
       [N, 'Annen hamuru tezgâha vuruyor. “Kardeşim çocuğuma mesaj atıyor, bana atmıyor” diyor. Turgut Dayı’nın mesajını gördüğünden beri hamuru dövüyor.', 'c6_dayi_goster'],
       [N, 'Turgut Dayı cevabına bir başparmak atmış, başka bir şey yazmamış. Anneannenin izin vermeyeceğini o da biliyor.', 'c6_dayi_cevap'],
       [N, 'Annen hamurun başında bir kez sana dönüyor. “Bayram mesajı” diyor. “Turgut kırk yıldır bayram mesajı atmadı.”', 'c6_dayi_sakla'],
-      [N, 'Annen ona dönüp bakmıyor ama ellerini çekmiyor.'],
+      [N, 'Annen babana dönüp bakmıyor ama ellerini de çekmiyor.'],
       [N, 'Telefonun titriyor. Ege yazıyor: “Kulaklıkta eski kayıtlar var. Bir tanesi Selin’in sesi. Yedi yıl önceki. Dinlemek ister misin?”'],
       [N, 'Yukarıdan, kalorifer borusuna bir kez vuruluyor. Sonra Defne’nin odasından bir plak sesi geliyor.']],
       ipucu: 'Selin’in yedi yıl önceki sesi. Dinlemek mi, beklemek mi?',
@@ -301,9 +301,9 @@ export const bolum3 = {
         { t: 'Ege’ye yaz: “Gönder.”', to: 'c9', set: 'c8_dinle', guven: { ege: +1, koz: +1 } }] },
 
     c9: { set: 'ev', mood: 'gece', on: [], son: true, lines: [
-      [N, 'Ege bir kalp atıyor. Sonra bir kelime: “Tamam. Beklerim. Yedi yıl bekledim, bir hafta daha beklerim.”', 'c8_bekle'],
+      [N, 'Ege bir kalp atıyor. Sonra yazıyor: “Tamam. Beklerim. Yedi yıl bekledim, bir hafta daha beklerim.”', 'c8_bekle'],
       [N, 'Bir ses dosyası geliyor. Beş saniye. Açıyorsun ve yedi yıl önceki Selin’in sesini duyuyorsun: “Ege, vereceğim. Söz.” Kayıt kesiliyor.', 'c8_dinle'],
-      [N, 'Neyi vereceğini söylemiyor. Ama Ege’nin iskelede söylediği zarfı düşünmeden edemiyorsun.', 'c8_dinle'],
+      [N, 'Neyi vereceğini söylemiyor. Yedi yıl önce Ege, Selin’e bir şey mi emanet etti?', 'c8_dinle'],
       [N, 'Selin’in odasının ışığı hâlâ yanıyor. Kapının altından gelen ışıkta bir gölge bir aşağı bir yukarı yürüyor.'],
       [N, 'Kapının altından bir not kayıyor: “Kahve için sağ ol. Bir gün anlatırım.” Selin’in el yazısı, ama madde işareti yok.', 'c5_kahve_al'],
       [N, 'Kafede “İyi misin?” diye sorduğunda Selin “Tablom iyi” demişti. Şimdi mutfaktan bir bardak ıhlamurla geçerken yüzü hâlâ beyaz.', 'c5_kahve_sor'],

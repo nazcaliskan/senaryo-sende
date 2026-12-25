@@ -199,7 +199,7 @@ export const bolum10 = {
       [N, 'Gece yarısı iskeleye sen gitmiştin. Ege o gece kimseyi beklemiyordu.', 'k5_iskele_git'],
       [N, 'Hastane bahçesinde ona “yarım kaldım” demiştin. On dokuz kişi duymuştu.', 'k6_ses_ege'],
       [N, 'Yokuşun duvarına “Kal” yazmıştın. Tebeşir hâlâ duruyor.', 'duvar_kal'],
-      [N, 'Dün gece iskelede “Kal” dedin. Bileti suya attı.', 'k9_ege_kal']],
+      [N, 'Dün gece iskelede “Kal” dedin. Bileti oracıkta yırttı.', 'k9_ege_kal']],
       next: 'e_ege' },
 
     ep_alaz: { set: 'kuzguncuk', mood: 'gece', on: ['alaz'], lines: [

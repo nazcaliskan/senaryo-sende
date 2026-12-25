@@ -35,7 +35,7 @@ export const bolum4 = {
       [N, 'Hemen altına ikinci bir mesaj geliyor: “Zafer Abi bana ilk unumu veresiye vermişti. Kırk yıl önce.”'],
       [N, 'Bir dakika sonra yukarıdan bir tabak kırılma sesi geliyor. Defne gruba yazıyor: “Babamın telefonu çorbaya düştü. Pirince koyduk.”'],
       [N, 'Baban mutfakta gazetesini okuyor. Apartman grubunda değil; yıllardır “Kemal’in grubuna girmem” diyor.'],
-      [N, 'Annen sana bakıyor. O da okudu ve iki elini birden ağzına götürmüş.']],
+      [N, 'Annen sana bakıyor. O da okumuş; iki elini birden ağzına götürmüş.']],
       ipucu: 'Kemal Bey yıllardır babana sessizce bir iyilik yapıyor. Bu iyiliğin adını koymak onu bitirir mi, büyütür mü?',
       choices: [
         { t: 'Telefonu babana uzat: “Baba, bunu okuman lazım.”', to: 'd0b', set: 'k4_kemal_soyle', guven: { aile: +1, koz: +1 },
@@ -113,7 +113,7 @@ export const bolum4 = {
       [N, 'Nebahat Hanım kalemini kaldırmış bekliyor. Gürültünün kaynağını birinin göstermesi lazım.']],
       ipucu: 'Gerçeği göstermek kardeşini satmak demek değil. Bir boru kendi başına vurmaz ama bir sebebi olabilir.',
       oyun: { tur: 'kanit', kim: 'kemal', soru: 'Kemal Bey’e gece gürültüsünün kaynağı olarak ne gösteriyorsun?', esyalar: [
-        { id: 'boru', ad: 'Kalorifer borusu', t: 'Eski demir boru, gece soğuyunca tıkırdıyor.', sonuc: 'dogru', tepki: 'Kemal Bey eski tesisatçı. Boruya kulağını dayıyor, “Hava yapmış bu” diyor. “Yarın açarım.” Arda nefesini bırakıyor.' },
+        { id: 'boru', ad: 'Kalorifer borusu', t: 'Eski demir boru, gece soğuyunca tıkırdıyor.', sonuc: 'dogru', tepki: 'Kemal Bey gençliğinde kalorifercilik yapmış. Boruya kulağını dayıyor, “Hava yapmış bu” diyor. “Yarın açarım.” Arda nefesini bırakıyor.' },
         { id: 'arda', ad: 'Arda', t: 'Kardeşin. Gece boruya vuran o.', sonuc: 'yanlis', tepki: 'Arda’yı gösterince Kemal Bey kaşlarını çatıyor. Defne arkada başını eğiyor. Arda sana bir daha bakmıyor.' },
         { id: 'pasa', ad: 'Hasan Efendi’nin kedisi', t: 'Üç yıldır kayıp. Belki de değil.', sonuc: 'komik', tepki: 'Tam o sırada boru tıkırdıyor ve kalorifer peteğinin arkasından bir kedi çıkıyor. Hasan Efendi “Paşa!” diye bağırıyor. Üç yıldır bodrumun borularında yaşıyormuş.' }] },
       choices: [
@@ -128,8 +128,8 @@ export const bolum4 = {
       ['kemal', 'Gündem maddesi son: yönetici seçimi. Adaylar ben ve Nihat Bey. Oylar kavanoza.'],
       [N, 'Defne elini kaldırıyor: “Ben de adayım. Hukuk okuyorum, tutanakları ben düzenlerim.” Nebahat Hanım memnun memnun başını sallıyor.'],
       [N, 'Kemal Bey kızına bakıyor, sonra babana. Baban bıyığını sıvazlıyor.'],
-      [N, 'Ortada oturduğun için iki börekten de yiyorsun. Annen sana, Kemal Bey’in karısı sana bakıyor; ikisi de “Hangisi?” diye soruyor ama sesli değil.', 'd1_otur_orta'],
-      [N, 'Defne yanında fısıldıyor: “Arda’nın oyunu bende. Babamı yazacakmış, söyleme ona.” Sonra gülüyor, kendi adını yazmış.', 'd1_otur_defne'],
+      [N, 'Ortada oturduğun için iki börekten de yiyorsun. Annen de Kemal Bey’in karısı da sana bakıyor; ikisinin de gözü “Hangisi daha güzel?” diye soruyor.', 'd1_otur_orta'],
+      [N, 'Defne yanında fısıldıyor: “Arda oy pusulasını bana verdi, babamı yazmamı istedi.” Sonra gülerek kâğıdı gösteriyor: kendi adını yazmış.', 'd1_otur_defne'],
       [N, 'Nebahat Hanım tutanağın kenarına senin için bir not düşüyor: “Genç, düzgün yazı.” Sonra kalemini sana veriyor; oyları sen sayacaksın.', 'd1_otur_nebahat'],
       [N, 'Nebahat Hanım sana bir kâğıt uzatıyor. Kalemi ağzında, gözü sende.']],
       ipucu: 'Bir oy, bir apartmanın on iki yılı. Kimin adını yazarsan o kapı açılır.',
@@ -168,14 +168,14 @@ export const bolum4 = {
 
     d4s: { set: 'iskele', on: ['selin'], lines: [
       [N, 'Pazartesi sabahı, Üsküdar vapuru. Kuzguncuk’a giderken telefonun çalıyor. Selin; saat dokuzda, iş yerinden.'],
-      ['selin', 'Perşembe randevusu onaylandı. Saat on. Nüfus cüzdanını getir, fotokopi değil, aslı.', 'k3_selin_kac'],
-      ['selin', 'Onur’a söylemedim. Sen de söyleme. Bir de… bugün dayının işine karışma. Perşembeye kadar olay istemiyorum.', 'k3_selin_kac'],
+      ['selin', 'Belediyeye başvurdum. Perşembe sabahına yer açılınca haber verecekler. Nüfus cüzdanını hazır tut; fotokopi değil, aslı.', 'k3_selin_kac'],
+      ['selin', 'Onur’a söylemedim. Sen de söyleme. Bir de… bugün dayının işine karışma. Bu hafta olay istemiyorum.', 'k3_selin_kac'],
       ['selin', 'Salon menüyü değiştirmiş. Zeytinyağlı yaprak sarma çıkmış, yerine “füzyon başlangıç” gelmiş. Ne demek bu?', 'k3_selin_dur'],
       ['selin', 'Annem sinirden cam siliyor. Sevim Hanım füzyonu sevdi. Bugün dayının işi de var, biliyorum. Sen hangisine yetişirsin?', 'k3_selin_dur'],
-      [N, 'Vapurun arkasında bir martı simit kapmak için bir çocuğun elinin üstünde bekliyor. Kuzguncuk iskelesi göründü bile.']],
+      [N, 'Vapurun arkasında bir martı simit kapmak için bir çocuğun elinin üstünde bekliyor. Kuzguncuk iskelesi görünüyor bile.']],
       ipucu: 'Selin bugün kendi işini düşünüyor. Ona ne söz vereceğin, akşam sofrasında yüzüne bakışını değiştirir.',
       choices: [
-        { t: '“Perşembe orada olacağım abla. Söz.”', to: 'd5', set: 'd4_selin_soz', if: 'k3_selin_kac' },
+        { t: '“Hangi perşembe olursa orada olacağım abla. Söz.”', to: 'd5', set: 'd4_selin_soz', if: 'k3_selin_kac' },
         { t: '“Sarmayı ben hallederim. Salonu akşam ararım.”', to: 'd5', set: 'd4_selin_soz', if: 'k3_selin_dur' },
         { t: '“Abla, şu an dayımla anneannem var. Sonra konuşalım mı?”', to: 'd5', set: 'd4_selin_sonra' }] },
 
@@ -249,11 +249,11 @@ export const bolum4 = {
       [N, 'Heceyi bitirince sana bakıyor. Utanmıyor; gururlu bir şey var yüzünde.', 'd7_sen_oku'],
       [N, 'Sayfaları çeviriyorsun. Anneannen başını sallıyor ama elleri dizinde kenetli.', 'd7_atla'],
       ['anneanne', 'Bir yıldır çarşamba akşamları okula gidiyorum. Kuzguncuk İlkokulu. Halk eğitim kursu. On iki kişiyiz, ben sondan ikinciyim.'],
-      ['anneanne', 'Dedeniz okurdu. Bana hep o okurdu. Kırk yıldır kimse okumadı.'],
+      ['anneanne', 'Deden okurdu. Bana hep o okurdu. Kırk yıldır kimse okumadı.'],
       [N, 'Cebindeki kâğıdı çıkarıp ona uzatıyorsun. Anneannen kâğıdı tanıyor. “İlk düzgün yazdığım cümle” diyor. “Kime göstereceğimi bilemedim, kuşlara verdim.”', 'd5_kagit_cep'],
       [N, 'Anneannen erik ağacına bakıyor. “Kuşlar benim kâğıdımı sakladı” diyor. “Sen de geri verdin. İkiniz de iyi ettiniz.”', 'd5_kagit_yuva'],
       [N, 'Anneannen gülümsüyor. “Bülent Bey’in yüzünü gördün mü?” diyor. “Kırk yıldır kimse benim yazdığımı yüksek sesle okumadı.”', 'd5_kagit_oku'],
-      [N, 'Bahçenin kapısında Alaz duruyor. Kovayı ve içindeki yuvayı çekmiş, anlık fotoğrafı sallaya sallaya kurutuyor. Fotoğrafı sana veriyor.', 'k1_foto_alaz'],
+      [N, 'Bahçenin kapısında Alaz duruyor. Kovayı ve içindeki yuvayı çekmiş, şipşak fotoğrafı sallaya sallaya kurutuyor. Fotoğrafı sana veriyor.', 'k1_foto_alaz'],
       [N, 'Telefonun titriyor. Selin yazıyor: “Cumartesi bekârlığa veda. Organizatör sensin. Şart: kimse telefona dokunmayacak. Özellikle ben.”']],
       next: 'd7c' },
 
@@ -263,7 +263,7 @@ export const bolum4 = {
       [N, 'Annen kaşığını bırakıyor. “Turgut bugün beni aradı” diyor. “Ağladı. Turgut hiç ağlamaz.”', 'k4_dayi_sakla'],
       ['anne', 'Bir şey biliyorsan söyle. Annemle ilgiliyse benim de bilmem lazım.'],
       [N, 'Selin tabağının kenarına bir liste yazıyor gibi çatalıyla çizgiler çekiyor. Baban ekmeği bölüyor, yarısını sana uzatıyor.'],
-      [N, 'Selin masanın altından ayağıyla ayağına dokunuyor. Sabahki sözünü hatırlatıyor; teşekkür ediyor.', 'd4_selin_soz'],
+      [N, 'Selin masanın altından ayağıyla ayağına dokunuyor; sabahki sözün için teşekkür ediyor.', 'd4_selin_soz'],
       [N, 'Selin sabah telefonu kapattığından beri sana tek kelime söylemedi. Tuzu bile annenden istiyor.', 'd4_selin_sonra'],
       ['baba', 'Gülten, çocuğun üstüne gitme. Ne bildiyse kendisi söyler.'],
       ['anne', 'Bu ailede herkes kendisi söyleyecek diye bekliyoruz. Kimse söylemiyor.']],

@@ -25,7 +25,7 @@ export const bolum1 = {
       next: 'a0' },
 
     a0: { set: 'ev', bolum: 'Bölüm 1 · Arife Mesajı', on: ['baba'], soru: 'Annenin telefonundaki mesajı ne yapacaksın?', lines: [
-      [N, 'Arife sabahı, saat yedi on iki. Mutfağa su içmeye kalktın ve koridorda şarjdaki telefonun ekranı yanıyor. Annenin telefonu.'],
+      [N, 'Arife sabahı, saat yedi on iki. Su içmek için mutfağa kalkmışsın; koridorda şarjdaki bir telefonun ekranı yanıyor. Annenin telefonu.'],
       [N, 'Ekranda “Karacalar Resmi” grubundan bir bildirim var. Gönderen baban.'],
       [N, 'Babandan bir mesaj: “Rıza Usta, hamur yine oturdu. İkramiyenin yarısı fırına gitti zaten. Gülten duymasın. Sabah dörtte oradayım.”'],
       [N, 'Grupta on dokuz kişi var. Mesajın altında şimdiden iki “görüldü” işareti çıkmış.'],
@@ -72,7 +72,7 @@ export const bolum1 = {
       ['selin', 'Tamam. Herkes nefes alsın.', 'a1_anlat'],
       [N, 'Selin masanın altından elini bir an senin dizine koyuyor. Sonra yine Excel dosyasına dönüyor.', 'a1_anlat'],
       ['selin', 'Herkes dinlesin. Düğün dosyası: “Düğün_SON_son3”. Bugün öğlen fotoğrafçı görüşmesi var. Gelecek olan gelsin.'],
-      [N, 'Telefonu titriyor. Aile grubu kaynıyor ve herkes aynı şeyi soruyor.']],
+      [N, 'Masadaki bütün telefonlar aynı anda titriyor. Aile grubu kaynıyor ve herkes aynı şeyi soruyor.']],
       next: 'g1grup' },
 
     g1grup: { set: 'ev', on: ['anne'], lines: [
@@ -101,7 +101,7 @@ export const bolum1 = {
       ['arda', 'Ne var? Ben fırın falan bilmiyorum, söyleyeyim.'],
       [N, 'Tam o sırada kalorifer borusuna yukarıdan üç kez vuruluyor. Arda kıpkırmızı kesiliyor.'],
       [N, 'Yastığın altındaki telefon titriyor. Ekranda “Defter” adıyla bir mesaj beliriyor: “Balkona çık.”'],
-      [N, 'Üst katta Kayalar oturuyor. On iki yıldır babanla Kemal Bey küs ve Kemal Bey’in bir kızı var: Defne.']],
+      [N, 'Üst katta Kayalar oturuyor. Babanla Kemal Bey on iki yıldır küs; Kemal Bey’in bir de kızı var: Defne.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Fırını soran mı oldu?', y: 0, cevap: 'Herkes soruyor zaten.' }, { t: '(kaşını kaldır)', y: 0 }] }],
       ipucu: 'Bir kardeşin sırrını bilmek iki şekilde işe yarar: onu korumaya ya da bir gün kullanmaya.',
       choices: [
@@ -113,7 +113,7 @@ export const bolum1 = {
       [N, 'Arda balkona çıkıyor. Yukarıdan sarkıtılmış bir iple küçük bir sepet iniyor; içinde iki bayram şekeri var.', 'arda_sir'],
       ['arda', 'Ama bil ki ben de bu evde bir şeyler görüyorum. Sen de bir gün bana borçlanacaksın.', 'arda_koz'],
       [N, 'Gülüyorsun ama cevap vermiyorsun. Arda balkona çıkarken dönüp sana bir kez daha bakıyor.', 'arda_koz'],
-      [N, 'Öğlene doğru Selin kapıda ayakkabılarını giyiyor. “Fotoğrafçı” diyor. “Moda’daki kafede. Sen de geliyorsun, oyun lazım.”']],
+      [N, 'Öğlene doğru Selin kapıda ayakkabılarını giyiyor. “Fotoğrafçı” diyor. “Moda’daki kafede. Sen de geliyorsun, oy lazım.”']],
       next: 'a3' },
 
     a3: { set: 'kafe', on: ['selin', 'alaz'], soru: 'Düğünün fotoğrafçısı kim olacak?', lines: [
@@ -123,7 +123,7 @@ export const bolum1 = {
       ['alaz', 'Kusura bakmayın! Minibüs Kurbağalıdere’de durdu, şoför simit aldı, ben de aldım, ayıp olmasın diye.'],
       ['alaz', 'Rize. Çay içmem, sormayın.'],
       [N, 'Alaz eskiden bankada kredi dosyası hazırlıyormuş. İstifa edip fotoğrafa geçmiş; annesi hâlâ bankada çalıştığını sanıyormuş.'],
-      [N, 'Krem rengi anlık makinesiyle sizi çekip fotoğrafı Selin’e uzatıyor. Kendine saklamıyor.'],
+      [N, 'Krem rengi şipşak makinesiyle sizi çekip fotoğrafı Selin’e uzatıyor. Kendine saklamıyor.'],
       ['selin', 'Sözleşmede on dört madde var. On dördüncüsü şu: Fotoğrafçı aile bireyleriyle duygusal ilişkiye girmez.'],
       ['selin', 'Karar senin. Ben iki gecedir uyumadım, benim kararım güvenilmez.']],
       ipucu: 'Bu düğünde kim objektifin arkasında durursa, doksan bir gün boyunca senin de yanında duracak.',
@@ -181,7 +181,7 @@ export const bolum1 = {
       next: 'g1ara' },
 
     g1ara: { set: 'ev', mood: 'gece', lines: [
-      [N, 'Gece yarısına doğru salon karanlık. Herkes uyudu. Baban “fırın yok” diyor ama bir şeyin izini silmek o kadar kolay değil.']],
+      [N, 'Gece yarısına doğru salon karanlık. Herkes uyudu. Baban “fırın falan yok” diyor ama insan bir sırrın bütün izlerini silemez.']],
       ipucu: 'Un her yere yapışır. Saklanan şey de çoğu zaman göz önünde, duvarın dibinde durur.',
       oyun: { tur: 'ara', soru: 'Babanın sırrı salonda nerede iz bırakmış?', gerek: 2, hak: 4,
         noktalar: [
@@ -235,7 +235,7 @@ export const bolum1 = {
       ['baba', 'Yarısı burada. Yarısı Selin’in salon kaporasında.'],
       [N, 'Çekmecede bir defter duruyor. İlk sayfada babanın yazısı: “Selin’in salon kaporası. Dokunma.”'],
       ['baba', 'Kendi babam bu fırında öldü, biliyor musun? Ben de bankada ölmek istemedim.'],
-      [N, 'Baban hiçbir şey demiyor. Önlüğün yanık köşesini parmaklarıyla düzeltiyor.'],
+      [N, 'Baban başka bir şey demiyor. Önlüğün yanık köşesini parmaklarıyla düzeltiyor.'],
       [N, 'Rıza Usta bir hamur parçasını tezgâhın üstünde sana doğru itiyor ve sana bakıyor.']],
       tepki: [{ satir: 3, secenekler: [{ t: 'Neden söylemedin?', y: 0, cevap: 'Söyleyecektim. Hep yarın diyordum.' }, { t: '(sus)', y: 0 }] }],
       ipucu: 'Babanın en çok neye ihtiyacı var: bir sırdaşa mı, bir yardımcıya mı, yoksa birinin ona “söyle” demesine mi?',
@@ -250,9 +250,9 @@ export const bolum1 = {
       [N, 'Baban bıyığının altından gülümsüyor. “Bu evde hiçbir sır uzun sürmez” diyor. “Bizim aile grubu var.”', 'a7_sir'],
       [N, 'Altıda fırından ilk tepsi çıkıyor. Rıza Usta’nın yüzü ilk kez gülüyor: “Kabardı. Kırk yıl sonra ilk kez kabardı.”'],
       [N, 'Annenin dün gece buzdolabına koyduğu çiğ baklava tepsisi de raflardan birinde duruyor. Baban onu da gizlice getirmiş ve baklava şimdi altın gibi pişmiş.', 'k1_baba_soyle'],
-      [N, 'Telefonun titriyor. Profil fotoğrafı eski bir kaset olan bir numara yazıyor.'],
+      [N, 'Telefonun titriyor. Yazan numaranın profil fotoğrafı eski bir kaset.'],
       [N, 'Ege’den bir mesaj geliyor: “Uçağa biniyorum. Hâlâ Görüldü mü atıyorsun?”']],
-      ipucu: 'Yedi yıl önce bir mesajı cevapsız bıraktın. Şimdi aynı ekran önünde.',
+      ipucu: 'Yedi yıl önce bir mesajı cevapsız bıraktın. Şimdi aynı ekran yine önünde.',
       choices: [
         { t: 'Yaz: “Hoş geldin. Lokum getirme, hâlâ sevmiyorum.”', to: 'a8', set: 'a8_ege_yaz', guven: { ege: +1 } },
         { t: 'Mesajı aç ve cevap verme. Yine Görüldü.', to: 'a8', set: 'g1_gorudu', guven: { ege: -1 } },
