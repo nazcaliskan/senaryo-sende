@@ -41,6 +41,7 @@ export default { id: 'kurye', ad: 'Dört Dakikada Kapındayım', kategori: 'gund
     altin: { ad: 'Ankara', t: 'Saadet Hanım zarfı ve Rauf’un yirmi dokuz bileziğini sana uzattı, “Ankara” dedi. Dolandırıcılar ona görevlinin kurye kılığında geleceğini söylemiş: kurbanın gözünde her kurye görevli olabilir.' },
     liste: { ad: 'Çöpteki liste', t: 'Annenin Kapıda plazasında çöpte bulduğu tablo: “Topluluk Katılımı Yüksek Kuryeler. Devre Dışı Bırakma Önceliği.” Birinci sırada Cemal D., üstü çizili. Senin adın da bir yerde, bir kalem darbesinin ucunda.' },
     telegram: { ad: 'VIP Özel Teslimat', t: 'Volkan’ın Telegram kanalı: on iki kurye, bir yılda altı “paket”, her kurbana bir şehir şifresi. Son iş: “Perşembe 14.40. Kurtuluş. Sarı apartman, kat 4. Şifre Ankara. Paketi Feriköy Mezarlığı yanında gri araca ver.”' },
+    toplanti: { ad: 'Aile toplantısı', t: 'Burak’la görüşmenin kırk iki dakikalık kaydı: “Bana ikinci halkayı lazım. Kim konuşuyor, kim örgütlüyor. Salı gecesi toplanıyorlarmış, oradan isimleri istiyorum.”' },
     kayit: { ad: 'On dört dakika', t: 'Mert’in ve polisin cihazıyla alınan kayıt: “Savcı Kemal” on dört dakika iki saniye konuşuyor, sahte bir sicil numarası sayıyor, arkada bir metrobüs anonsu. Kibar ses bir metinmiş.' }
   },
   // Sonlar 10. bölümde (sonlar.js): e_ayni_yagmur, e_yedinci, e_nobet (klasik), e_mahalle (sapma), e_kapicik (komik), e_bes_yildiz (karanlık), e_kayit (buruk).
