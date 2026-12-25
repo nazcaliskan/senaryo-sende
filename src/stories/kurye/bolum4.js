@@ -122,7 +122,7 @@ export const bolum4 = {
 
     d3b: { set: 'sokak', mood: 'yagmur', lines: [
       [N, 'Selin yavruya bakıp “Yağmur” diye tekrarlıyor. “İlk defa birinin koyduğu ada itiraz etmiyorum” diyor.', 'selin_yagmur'],
-      [N, 'Selin montuna bakıyor, sonra sana. Geri vermiyor. “Yarın kliniğe gelip alırsın” diyor ve kapıyı kapatıyor. Montun onda kaldı.', 'selin_ceket'],
+      [N, 'Selin montuna bakıyor, sonra sana. Geri vermiyor. “Yarın kliniğe gelip alırsın” diyor ve kapıyı kapatıyor. Kapı kapanırken montunun yakasını burnuna kadar çektiğini görüyorsun.', 'selin_ceket'],
       [N, 'Mert dinlerken kaydı kapatıyor. Sonunda “O kadına kimse kapıyı açmasın” diyor. “Senden başka. Bir şeye ihtiyacın olursa ben buradayım. Kayıt cihazım da.”', 'mert_anlat'],
       [N, 'Mert gülümsüyor. “Sahnenin sonunda kapı açılacak” diyor. “Bir kedi miyavlayacak, kadın teşekkür edecek. Söz.”', 'mert_kapi'],
       [N, 'Islak montunu sıkıp yola çıkıyorsun. Akşama kadar yirmi iki teslimat. Parmakların artık soğuğu hissetmiyor.', 'yagmur_devam'],
@@ -131,7 +131,7 @@ export const bolum4 = {
 
     d4: { set: 'apartman', mood: 'yagmur', on: ['saadet'], lines: [
       [N, 'Saadet Hanım bu sefer kapıyı zincirli açmıyor. Seni bekliyormuş, salonda iki fincan çay hazır.'],
-      [N, 'Saadet Hanım sana hâlâ küskün, ama kimseyi bulamamış. “Polis bir daha gelmedi” diyor. “Gelmesinler de.”', 'k2_savci_polis'],
+      [N, 'Saadet Hanım sana hâlâ küskün, ama çağıracak başka kimsesi yok. “Polis bir daha gelmedi” diyor. “Gelmesinler de.”', 'k2_savci_polis'],
       [N, 'Cengiz yine aramış. “Cuma gelmeye çalışırım” demiş. Saadet Hanım bunu söylerken masanın örtüsünü düzeltiyor, düzeltilecek bir şey yokken.', 'k2_savci_cengiz'],
       ['saadet', 'Yarın sabah dokuz buçukta bankaya gideceğim. Savcı Bey her şeyi hazırlamış. Kimse sormayacakmış.'],
       ['saadet', 'Ama ben yine de korkuyorum yavrum. Yaşlı bir kadın, o kadar para, sokakta…'],
@@ -148,14 +148,14 @@ export const bolum4 = {
       ['saadet', 'Savcı Bey “Sizi kandırmaya çalışan olacak” dedi. Sen de mi onlardansın şimdi?', 'banka_gitme'],
       [N, 'Saadet Hanım ellerini dizlerine koyup bir süre susuyor. Sonra “Yine de gel” diyor. “Gel de gör, ben deli değilim.”', 'banka_gitme'],
       [N, 'Saadet Hanım kaşlarını çatıyor. “Memura ne soracaksın?” “Göreceksiniz” diyorsun. Bir süre sana bakıyor, sonra başını sallıyor.', 'banka_sart'],
-      [N, 'Merdivenlerden inerken saat dokuz. İskele toplantısına iki saat var. Telefonun kırk kurye adına titremeye başlıyor.']],
+      [N, 'Merdivenlerden inerken saat dokuz. İskele toplantısına iki saat var. Grup mesajları art arda düşüyor, telefon cebinde bir an bile susmuyor.']],
       next: 'd5x' },
 
     d5x: { set: 'sokak', mood: 'yagmur', on: ['volkan'], lines: [
       [N, 'Bomonti ışıklarında yanına kırmızı ceketli biri yanaşıyor. Volkan. Kaskının camını kaldırıyor, yağmur yüzüne vuruyor.'],
       ['volkan', 'Sen de mi iskeleye? Ben gelmiyorum. Perşembe öğleden sonra büyük iş var, kafam orada.', 'k3_volkan_sus'],
       ['volkan', 'Dünkü lafın kafamdan çıkmadı, haberin olsun. Yine de perşembe için bir iş aldım. Son kez.', 'k3_volkan_uyar'],
-      [N, 'Volkan’ın telefonu gidonda, ekranı açık. Bir Telegram sohbetinde tek bir kelime seçiyorsun: “Kurtuluş.”'],
+      [N, 'Volkan’ın telefonu gidonda, ekranı açık. Bir Telegram sohbetinden gözüne tek bir kelime çarpıyor: “Kurtuluş.”'],
       [N, 'Işık yeşile dönmek üzere.']],
       ipucu: 'Volkan’a ne sorarsan sor, perşembeye kadar bir şey hatırlayacaksın.',
       choices: [
@@ -188,7 +188,7 @@ export const bolum4 = {
 
     d6x: { set: 'iskele', mood: 'gece', lines: [
       [N, 'Bir direğin dibinde Rahim’i görüyorsun. İki yıldır Kapıda’da çalışıyor. Kaskını çıkarmamış, camı bile kapalı.'],
-      [N, 'Seni görünce camı kaldırıp alçak sesle anlatıyor: ikamet kartının yenilemesi bekliyormuş. Yüzü bir haberde görünürse önce Kapıda hesabını kapatır, sonra dosyası uzar.'],
+      [N, 'Seni görünce camı kaldırıp alçak sesle anlatıyor: ikamet izninin yenilenmesini bekliyormuş. Yüzü bir haberde görünürse önce Kapıda hesabını kapatır, sonra dosyası uzar.'],
       [N, '“Cemo abi için geldim” diyor. “Ama kalsam mı gitsem mi, bilmiyorum.”']],
       ipucu: 'Rahim’in bu gece burada olması onun için bir risk. Ne kadarını senin taşıyacağını seç.',
       choices: [
@@ -201,11 +201,11 @@ export const bolum4 = {
       ipucu: 'Aramızda kulak var demişti Cemo. Kulaklar da bazen bir şey düşürür.',
       oyun: { tur: 'ara', soru: 'Toplantı başlamadan iskeleye bak. Kapıda burada mı?', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'fener', ad: 'Fener direği', t: 'Direğin dibinde ıslak bir yaka kartı: “Kapıda · Saha Operasyon · Ozan K.” Biri bunu buraya yeni düşürmüş.' },
-          { yer: 'paspas', ad: 'İskele tahtaları', t: 'Tahtaların arasına sıkışmış bir kâğıt: Kurtuluş haritası, üstünde kırmızı kalemle halkalar. Bir halkanın yanında “C.D.”, bir başkasında senin mahallenin adı.' },
-          { yer: 'gise', ad: 'İskele gişesi', bos: true, t: 'Gişe kapalı. Camda bir kâğıt: “Son vapur 23.45.” Kimse vapura binmeyi düşünmüyor.' },
-          { yer: 'can', ad: 'Can simidi', bos: true, t: 'Can simidinin ipine bir çocuk ayakkabısı bağlanmış. Kimin olduğunu kimse bilmiyor.' },
-          { yer: 'mavi_kova', ad: 'Mavi kova', bos: true, t: 'Kovada üç istavrit. Balıkçı “Dokunma” diyor, dokunmadan.' }],
+          { yer: 'fener', ad: 'Yelken direği', t: 'Bir yelkenlinin direğinin dibinde, iskele tahtasında ıslak bir yaka kartı: “Kapıda · Saha Operasyon · Ozan K.” Biri bunu buraya yeni düşürmüş.' },
+          { yer: 'paspas', ad: 'Deniz', t: 'İskelenin ayağına takılmış bir kâğıt suda sallanıyor: Kurtuluş haritası, kırmızı halkalı. Bir halkanın yanında “C.D.”, bir başkasında senin mahallenin adı.' },
+          { yer: 'gise', ad: 'Kıyıdaki bina', bos: true, t: 'Kıyıdaki binanın camına bir kâğıt yapıştırılmış: “Son vapur 23.45.” Kimse vapura binmeyi düşünmüyor.' },
+          { yer: 'can', ad: 'Beyaz tekne', bos: true, t: 'Beyaz teknenin halatına bir çocuk ayakkabısı bağlanmış. Kimin olduğunu kimse bilmiyor.' },
+          { yer: 'mavi_kova', ad: 'Teknelerin arkası', bos: true, t: 'Teknelerin arkasında bir balıkçı kovası, içinde üç istavrit. Balıkçı “Dokunma” diyor, dönüp bakmadan.' }],
         sonucMetni: { tamam: 'Yaka kartı, harita. Kapıda bu gece burada.', eksik: 'Cemo bidona çıkıyor. Toplantı başlıyor.' } },
       choices: [
         { t: 'Kapıda’nın burada olduğunu gördün.', to: 'd7', sonuc: 'tamam', set: 'g4_kulak', adim: 'k4_yagmur.iskele' },
@@ -233,7 +233,7 @@ export const bolum4 = {
       [N, 'Telefonun titriyor. Burak: “Bu ne şimdi Kaptan?” Rıhtımın ucundaki iki adam çekimi bitirip uzaklaşıyor.', 'k4_sozcu_evet'],
       [N, 'Cemo bir an duruyor, sonra başını sallıyor. “Ali” diyor. Ali alçılı koluyla bidona çıkarken kalabalık alkışlıyor.', 'k4_sozcu_hayir'],
       [N, 'Sen kalabalığın arasına karışıyorsun. Cemo dönüp sana bir kere bakıyor. Bakışında kırgınlık yok, sadece yorgunluk var.', 'k4_sozcu_hayir'],
-      [N, 'Arka sırada senin kaskınla biri alkışlıyor: Rahim. Rıhtımın ucundaki iki adam kalabalığı çekerken kaskın camını indiriyor. Sana kalan kaskın çene kayışı kopuk.', 'rahim_kask'],
+      [N, 'Arka sırada senin kaskınla biri alkışlıyor: Rahim. Rıhtımın ucundaki iki adam kalabalığı çekerken kaskın camını indiriyor. Rahim’in sana bıraktığı kaskın çene kayışı kopuk.', 'rahim_kask'],
       [N, 'Telefonunda Rahim’den bir mesaj var: “Eve vardım. Ne dediler?” Ona Cemo’nun üç şartını tek tek yazıyorsun.', 'rahim_git'],
       [N, 'Cemo Rahim’i balıkçı kulübesinin saçağının altına oturtmuş. Rahim oradan, kameralara görünmeden, her şeyi dinliyor.', 'rahim_cemo'],
       [N, 'Rıhtımın ucunda kırmızı bir ceket görüyorsun. Volkan gelmiş, motorundan inmemiş. Bir süre dinliyor, sonra kimseye görünmeden gidiyor.', 'volkan_cagir'],
@@ -256,7 +256,7 @@ export const bolum4 = {
         { t: 'Mesajı okundu bırak.', to: 'g4sohbet', set: 'isim_sus', guven: { puan: -1 } }] },
 
     g4sohbet: { set: 'sokak', mood: 'gece', lines: [
-      [N, 'Ali’yle Rahim’in adlarını yazıp gönderiyorsun. Mesajın yanında iki mavi tık beliriyor. Midenin üstünde bir ağırlık.', 'isim_ver'],
+      [N, 'Ali’yle Rahim’in adlarını yazıp gönderiyorsun. Mesajın yanında iki mavi tık beliriyor. Midene bir ağırlık çöküyor.', 'isim_ver'],
       [N, 'Burak yalnızca “Hmm” yazıyor. Sonra “Cumaya görüşürüz” ekliyor.', 'isim_yalan'],
       [N, 'Burak üç nokta yazıyor, sonra siliyor, sonra yine yazıyor. Hiçbir şey göndermiyor.', 'isim_sus'],
       [N, 'Annen gece üçte Maslak’tan yazıyor. Ofis temizliğinin ikinci gecesi.']],
@@ -275,7 +275,7 @@ export const bolum4 = {
 
     d8m: { set: 'ev', on: ['anne'], lines: [
       [N, 'Sabah yedide annen Maslak’tan dönüyor. Tulumu kolunda, gözleri kızarmış. Seni mutfakta uyanık bulunca şaşırıyor.'],
-      ['anne', 'Sen hiç yatmadın mı? Dokuz buçukta ne işin var, yüzünden belli bir işin var.'],
+      ['anne', 'Sen hiç yatmadın mı? Yüzünden belli, bir işin var.'],
       [N, 'Annen çaydanlığı ocağa koyup sandalyeye çöküyor. Bütün gece yirmi ikinci katın camlarını silmiş; elleri deterjandan kırış kırış.']],
       ipucu: 'Annene ne kadar anlatırsan, sırtındaki yük o kadar bölünür.',
       choices: [
@@ -283,19 +283,19 @@ export const bolum4 = {
         { t: '“Erken sipariş var anne.”', to: 'd8n', set: 'anne_siparis' }] },
 
     d8n: { set: 'ev', on: ['anne'], lines: [
-      ['anne', 'Yanından ayrılma. Bankada bu yaşta kadınları ben de görüyorum, hastanede. Hep birinin yanında gelirler, yalnız gelenler sonra acile gelir.', 'anne_banka'],
+      ['anne', 'Yanından ayrılma. O yaştaki kadınları ben hastanede görüyorum. Bankaya birinin koluna girip gidenler sağ salim döner, yalnız gidenler sonra acile gelir.', 'anne_banka'],
       [N, 'Annen başını sallıyor, ama inanmadığını görüyorsun. Çayını uzatırken “Kaskını tak” diyor, her zamankinden yavaş.', 'anne_siparis'],
       [N, 'Dokuzu çeyrek geçe Saadet Hanım’ın kapısındasın. En güzel mantosunu giymiş, seni merdivenin başında bekliyor.']],
       next: 'd9' },
 
     d9: { set: 'resmi_daire', on: ['saadet'], lines: [
-      [N, 'Çarşamba sabahı dokuz buçuk. Şişli’deki banka şubesi yeni açılmış, içeride sadece iki müşteri var. Saadet Hanım en güzel mantosunu giymiş, çantasını iki eliyle göğsüne bastırıyor.'],
+      [N, 'Çarşamba sabahı dokuz buçuk. Şişli’deki banka şubesi yeni açılmış, içeride sadece iki müşteri var. Saadet Hanım çantasını iki eliyle göğsüne bastırmış, kapıdan gözünü ayırmıyor.'],
       [N, 'Gişedeki genç memurun yaka kartında “Elif” yazıyor. Saadet Hanım “Dört yüz bin lira çekeceğim, nakit” diyor. Elif bir an duraksıyor.'],
       [N, 'Elif ekrana bakıyor, sonra Saadet Hanım’a. “Hanımefendi, bu paranın ne için çekildiğini sorabilir miyim?”'],
       ['saadet', 'Torunuma ev alıyorum.'],
       [N, 'Elif’in gözü bir an sana kayıyor. Yaşlı bir kadın, yanında turuncu montlu bir kurye. Ne düşündüğünü biliyorsun.'],
       [N, 'Elif sesini alçaltıyor: “Son üç ayda bu şubeden aynı cümleyle para çeken dört kişi oldu. Siz de emin misiniz?”'],
-      [N, 'Saadet Hanım’ın çantayı tutan parmakları beyazlıyor. Memurun yanına gidip bir şey söylemek için şimdi tam zamanı. Ya da susup Saadet Hanım’ın arkasında durmak için.']],
+      [N, 'Saadet Hanım’ın çantayı tutan parmakları beyazlıyor. Elif’e bir şey söyleyeceksen zamanı şimdi. Yoksa susup Saadet Hanım’ın arkasında durursun.']],
       ipucu: 'Bankada parayı durdurursan Saadet Hanım sana kızar. Durdurmazsan o paranın nereye gittiğini bilen tek kişi sen olursun.',
       choices: [
         { t: 'Elif’e eğil: “Lütfen müdürünüzü çağırın. Biri ona savcıyım diyor.”', to: 'd9b', set: 'k4_banka_memur', guven: { saadet: -1 },
@@ -306,7 +306,7 @@ export const bolum4 = {
     d9b: { set: 'resmi_daire', on: ['saadet'], lines: [
       [N, 'Şube müdürü geliyor, Saadet Hanım’ı bir odaya alıyor. Yirmi dakika sonra çıktıklarında Saadet Hanım iki yüz bin lira çekmiş, kalanı hesabında. Müdür “Kalanı için bir hafta düşünün” demiş.', 'k4_banka_memur'],
       ['saadet', 'Beni çocuk yerine koydun. Herkesin önünde.', 'k4_banka_memur'],
-      [N, 'Kapıdan çıkarken Saadet Hanım koluna giriyor yine de. Merdivenleri tek başına inemiyor.', 'k4_banka_memur'],
+      [N, 'Yine de kapıdan çıkarken koluna giriyor; bankanın merdivenlerini tek başına inemiyor.', 'k4_banka_memur'],
       [N, 'Elif üç kere “Emin misiniz?” diye soruyor. Saadet Hanım üçünde de “Eminim” diyor. Kalın, banka logolu bir zarf, sonra bir tane daha, sonra bir tane daha. Dört yüz bin lira, Rauf’un emekli ikramiyesi.', 'k4_banka_izle'],
       ['saadet', 'Rauf’la Paris’e gidecektik bu parayla. Hiç gitmedik. Hep seneye dedik.', 'k4_banka_izle'],
       [N, 'Sokağa çıkıyorsunuz. Saadet Hanım çantasını göğsüne bastırıyor ve sana sıkıca tutunuyor. Bir taksi çeviriyorsunuz.']],

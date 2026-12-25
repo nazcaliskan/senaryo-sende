@@ -51,7 +51,7 @@ export const bolum7 = {
       ['volkan', 'Tamam. Ama sen de yanımda ol o zaman.', 'volkan_sonra'],
       [N, 'Volkan gülümsüyor, ilk defa. “Sarı bir kasktı” diyor. “Üstünde acemi yazıyordu. Hâlâ dolapta duruyor.”', 'volkan_cemo'],
       [N, 'Annen mutfaktan iki bardak çayla geliyor. Volkan bardağı iki eliyle alıp “Sağ ol teyze” diyor, sesi bir çocuğun sesi gibi incelmiş.'],
-      [N, 'Kanalın son mesajlarından biri kalbini hızlandırıyor: “Kurtuluş işi ertelendi. Yeni eleman alınıyor. Yeni tarih yakında.”']],
+      [N, 'Kanalın son mesajlarından birinde gözün takılıyor: “Kurtuluş işi ertelendi. Yeni eleman alınıyor. Yeni tarih yakında.”']],
       next: 'g0c' },
 
     g0c: { set: 'sokak', on: ['cemo', 'volkan'], lines: [
@@ -87,10 +87,10 @@ export const bolum7 = {
     g1: { set: 'apartman', on: ['saadet', 'cengiz?k2_savci_cengiz'], lines: [
       [N, 'Pazar sabahı Saadet Hanım’ın salonu. Çay masasında Cengiz oturuyor; kırklarında, kravatlı, Ankara’da bir bakanlıkta şube müdürü. Halasının elini tutuyor.', 'k2_savci_cengiz'],
       ['cengiz', 'Halam bana her şeyi anlattı. Kusura bakma, ilk aradığında abartıyor sandım.', 'k2_savci_cengiz'],
-      [N, 'Saadet Hanım bugün eski Saadet Hanım. Saçları sıkı bir topuz, dudağında ruj. “Bu adamlar beni kandırmaya çalıştı” diyor. “Şimdi ben onları kandıracağım.”', 'k5_ankara_soyle'],
+      [N, 'Saadet Hanım bugün eski hâline dönmüş: saçları sıkı bir topuz, dudağında ruj. “Bu adamlar beni kandırmaya çalıştı” diyor. “Şimdi ben onları kandıracağım.”', 'k5_ankara_soyle'],
       [N, 'Saadet Hanım seni kapıda karşılamıyor. Salonda oturmuş, önünde Nazmi Usta’nın kasasından getirdiği çanta duruyor. Usta bu sabah ona her şeyi anlatmış.', 'k5_ankara_oyna'],
       ['saadet', 'Ankara dedim sana. Sen de Ankara dedin. Beni de mi kandırdın yavrum?', 'k5_ankara_oyna'],
-      [N, 'Polisi çağırdığın günden beri Saadet Hanım’la aranda ince bir buz var. Bugün o buz biraz incelmiş; fincanını sana kendi doldurup uzatıyor.', 'k2_savci_polis'],
+      [N, 'Polisi çağırdığın günden beri Saadet Hanım’la aranızda bir soğukluk var. Bugün o soğukluk biraz kırılmış; fincanını sana kendi doldurup uzatıyor.', 'k2_savci_polis'],
       ['saadet', 'Yarın Lezzet Durağı’na gideceğim. On yıldır gitmedim. Rauf öldükten sonra bir kere gittim, bir daha gidemedim.']],
       ipucu: 'Saadet Hanım sana bir şey söylemiyor, bir şey soruyor. Cevabın onun yarın kapıdan çıkıp çıkmayacağını belirler.',
       choices: [
@@ -100,12 +100,12 @@ export const bolum7 = {
         { t: '“Gidin Saadet Hanım. Nazmi Usta’nın sizin için sakladığı bir şey var.”', to: 'g1b', set: 'saadet_tabak' }] },
 
     g1b: { set: 'apartman', on: ['saadet'], lines: [
-      [N, 'Saadet Hanım bir süre seni süzüyor. Sonra çantayı açıp bileziklerden birini çıkarıyor, 1987’yi, ve bileğine takıyor. “Rauf da yanlış yapardı” diyor. “Hatayı saklamak utanılacak şey, hatanın kendisi değil.”', 'saadet_ozur'],
+      [N, 'Saadet Hanım bir süre seni süzüyor. Sonra çantayı açıp bileziklerin arasından 1987’yi çıkarıyor ve bileğine takıyor. “Rauf da yanlış yapardı” diyor. “Hatayı saklamak utanılacak şey, hatanın kendisi değil.”', 'saadet_ozur'],
       [N, 'Saadet Hanım gözlüğünü düzeltiyor. “Paramı korudun, kalbimi korumadın” diyor. “İkisi aynı şey değil.” Yine de çayını uzatıyor.', 'saadet_savun'],
       [N, 'Saadet Hanım gülüyor, sesli. Pamuk bile şaşırıp kafasını kaldırıyor. “Alçılı bir kurye, bastonsuz bir hoca” diyor. “Mahalle bize bakacak.”', 'saadet_gotur'],
       ['saadet', 'Ne saklamış? Ne saklayabilir ki bir aşçı?', 'saadet_tabak'],
       [N, 'Cengiz dönüş biletini cebinden çıkarıp yırtıyor. “Bir hafta daha kalıyorum” diyor. “Halamı bir daha yalnız bırakmam.”', 'k2_savci_cengiz'],
-      [N, 'Mutfakta buzdolabının kapağı bomboş. Eyfel Kuleli mıknatıs duruyor, not yok.']],
+      [N, 'Mutfakta buzdolabının kapağında yalnızca Eyfel Kuleli mıknatıs kalmış. Not yok.']],
       next: 'g1c' },
 
     g1c: { set: 'sokak', lines: [
@@ -119,7 +119,7 @@ export const bolum7 = {
         { t: '“Sorularınızı yazılı gönderin.” Kapat.', to: 'g1d', set: 'destek_kapat', guven: { puan: -1 } }] },
 
     g1d: { set: 'sokak', lines: [
-      [N, 'Kadın teşekkür ediyor. “Değerlendirme süreci on dört iş günü sürer” diyor. On dört iş günü, alçının çıkmasından bir gün önce.', 'destek_dogru'],
+      [N, 'Kadın teşekkür ediyor. “Değerlendirme süreci on dört iş günü sürer” diyor. On dört iş günü. O zamana kadar bileğin hâlâ alçıda olacak.', 'destek_dogru'],
       [N, 'Hat bir an sessizleşiyor. Sonra kadın “Elbette” diyor, sesi biraz daha resmi. Görüşme iki dakika sonra bitiyor; son soruyu sormuyor.', 'destek_kayit'],
       [N, 'Telefonu kapatıyorsun. Bir dakika sonra bir e-posta geliyor: “Görüşme talebinize yanıt veremediğiniz için değerlendirme ertelenmiştir.”', 'destek_kapat'],
       [N, 'Pazartesi sabahı Lezzet Durağı’na gidiyorsun. Mutfağın kapısından içeri girer girmez telefon sesleri duyuyorsun.']],
@@ -132,7 +132,7 @@ export const bolum7 = {
       ['nazmi', 'Dün bir müşteriye üç kere aynı pideyi götürdük. Adam üçünü de yedi ama.'],
       [N, 'Cemo sana dönüyor. Alçılı bileğine bakıyor, sonra yüzüne.'],
       ['cemo', 'Sen motor süremezsin, altı hafta. Ama kafan çalışıyor. Santrale geç. Telefonları sen aç, siparişleri sen dağıt. Sonra da şu işi bir yazılıma dök, yarım mühendis.'],
-      [N, 'Kapıda’ya dönme şansın daha yok, Fıstık da sanayide.', 'k6_fon_ret'],
+      [N, 'Kapıda’ya dönmen şimdilik imkânsız, Fıstık da hâlâ sanayide.', 'k6_fon_ret'],
       [N, 'Fıstık beş bin lirayla tamire girdi, haftaya dönüyor. Kapıda’nın kapısı da hâlâ açık.', 'k6_fon_imza']],
       ipucu: 'Santral sandalyesi bir sandalyeden fazlası. O sandalyeye oturan, bu mahallenin hafızası olur.',
       choices: [
@@ -145,7 +145,7 @@ export const bolum7 = {
       [N, 'Cemo sana bir defter ve bir kalem uzatıyor. Tuba duvara bir kâğıt yapıştırıyor: “Santral. Kibar konuşun.” Altına bir de kristal küre çizmiş.', 'k7_santral_evet'],
       [N, 'İlk telefonu açıyorsun. Yaşlı bir adam “Az pişmiş ama biraz yanık bir pide” istiyor. Defterine yazıyorsun, Rahim kahkahayla çıkıyor.', 'k7_santral_evet'],
       [N, 'İkinci telefonda bir kadın yarım saattir aynı siparişi değiştiriyor: önce lahmacun, sonra pide, sonra “Siz ne önerirsiniz?” Sonunda “Kurye çorbası” diyorsun. Kadın “O ne?” diyor. “Gelince görürsünüz.”', 'k7_santral_evet'],
-      [N, 'Cemo omuz silkiyor. “Anlarım” diyor. “Ama alçı çıkana kadar bir haftan var. Bir hafta otur, sonra git.” Sandalyeyi kimse almıyor; boş duruyor.', 'k7_santral_hayir'],
+      [N, 'Cemo omuz silkiyor. “Anlarım” diyor. “Ama alçı çıkana kadar zaten boştasın. Otur, sonra gidersin.” Sandalyeyi kimse almıyor; boş duruyor.', 'k7_santral_hayir'],
       [N, 'Öğleye doğru lokantanın kapısı açılıyor. İçeri Saadet Hanım giriyor, mantosunu giymiş, koluna da Cengiz girmiş.', 'k2_savci_cengiz'],
       [N, 'Öğleye doğru lokantanın kapısı açılıyor. İçeri Saadet Hanım giriyor, tek başına, mantosunu giymiş.', '!k2_savci_cengiz'],
       [N, 'Mutfakta bütün sesler bir an kesiliyor. Nazmi Usta kepçeyi bırakıp önlüğünü düzeltiyor.']],
@@ -156,7 +156,7 @@ export const bolum7 = {
       ['nazmi', 'Rauf Bey’in tabağı. Her gün bu tabakta yerdi. On yıldır kimseye vermedim.'],
       [N, 'Saadet Hanım tabağa dokunuyor. Önce kenarına, sonra ortasına. Nazmi Usta tabağa mercimek koyuyor, bir dilim de limon.'],
       ['saadet', 'Limonu siz mi koyuyordunuz? On yıldır? Ben kurye çocuk koyuyor sanıyordum.'],
-      ['nazmi', 'Limonsuz mercimek olmaz hocam. Sevgi de bölünmez.'],
+      ['nazmi', 'Limonsuz mercimek olmaz hocam. Rauf Bey de limonsuz yemezdi.'],
       [N, 'Saadet Hanım kaşığını bırakıp sana dönüyor. “Karakola gideceğim” diyor. “Korkunun çaresi, onu söylemektir. Bunu çocuklara kırk yıl ben öğrettim.”']],
       next: 'g3x' },
 
@@ -175,7 +175,7 @@ export const bolum7 = {
       [N, 'Şişli Emniyeti, dolandırıcılık bürosu. Hülya Aydın kırklarında, saçı sıkı bir topuz, masasında küçük bir kaktüs var. Bu ay on yedinci dosyası olduğunu söylüyor.'],
       [N, 'Hülya Komiser kaktüsün yanından bir dosya çekiyor. “Bu adres bende var” diyor. “İki hafta önce biri 155’i aramış, ekip gitmiş, hanımefendi kapıyı kapatmış. O arayan sendin.”', 'k2_savci_polis'],
       [N, 'Hülya Komiser Volkan’ın ifadesinin dosyasını açıyor. “Arkadaşın iyi bir şey yaptı” diyor. “Geç yaptı ama iyi yaptı.”', 'k6_volkan_polis'],
-      [N, 'Termosunu açıp içer. Lezzet Durağı’nın çorbası, limonsuz.'],
+      [N, 'Termosunu açıp bir yudum alıyor. Lezzet Durağı’nın çorbası, limonsuz.'],
       ['hulya', 'Gri araç üç dosyada var. Ama plakasını hiç alamadık. Kontrollü teslimat yapmamız lazım.'],
       [N, 'Lokantaya gelen siparişi anlatıyorsun. Adam “Kemal Bey adına” demişti. Hülya not alıyor: “Kapıya bırakılan çorba duruyorsa evde kimse yok demektir. Seni de kullanmış.”', 'ses_ad'],
       [N, 'Saadet Hanım Hülya’nın masasına eğiliyor. “O sesi bir saat önce yine duydum” diyor. “Lokantanın telefonundan. Bu sefer korkmadım.”', 'ses_saadet'],
@@ -202,7 +202,7 @@ export const bolum7 = {
       [N, 'Saadet Hanım çantasını dizine koyup dikleşiyor. “Mağdur benim” diyor. “Ama bundan sonra mağdur değil, tanığım.”'],
       ['hulya', 'Kurye onların kuryesi olacak. Sen kapıda olamazsın, yüzünü biliyorlar. Kayıt ise savcının sesi. Telefonunu bizim cihazla kaydedeceğiz.'],
       [N, 'Karakoldan çıkınca telefonuna Kapıda’dan bir duyuru düşüyor: “Cuma akşamı 20.00-22.00 arası üç kat bonus! Çevrimdışı olan iş ortaklarımızın hesapları değerlendirmeye alınacaktır.”'],
-      [N, 'Grupta Rahim yazıyor: “Ben bir kat istiyorum. Ama sigortalı bir kat.” Tuba hemen altına bir slogan atıyor: “Uygulamayı kapat, kapıyı aç.”'],
+      [N, 'Grupta Rahim yazıyor: “Üç kat bonus mu? Biz sigorta istiyoruz, bonus değil.” Tuba hemen altına bir slogan atıyor: “Uygulamayı kapat, kapıyı aç.”'],
       [N, 'Saadet Hanım’ı otobüs durağına kadar götürüyorsun. Bankta yan yana oturuyorsunuz, otobüs gecikiyor.']],
       next: 'g5c' },
 
@@ -219,7 +219,7 @@ export const bolum7 = {
     g5d: { set: 'sokak', on: ['saadet'], lines: [
       ['saadet', 'Nasılını bilmemek, yolun yarısıdır. Öbür yarısı birine sormaktır. Bana sordun bak.', 'hoca_dogru'],
       [N, 'Saadet Hanım başını iki yana sallıyor. “Benim işim bitti yavrum” diyor. “Ben kırk yıl önce mezun oldum. Sıra sende.”', 'hoca_sonra'],
-      [N, 'Saadet Hanım bir süre susuyor. “Rauf da öyle derdi” diyor. “Sonra bir gün kira bitti, kendisi de bitti. Okumayı hiç bırakmadı ama.”', 'hoca_kira'],
+      [N, 'Saadet Hanım bir süre susuyor. “Rauf da gençken öyle derdi” diyor. “Sonra hem kirayı ödedi hem okulu bitirdi. Gece derse gider, gündüz dershanede ders verirdi.”', 'hoca_kira'],
       [N, 'Otobüse binerken arkasını dönüp sesleniyor: “Cuma günü bir şey göstereceğim sana. Unutma.”'],
       [N, 'Cemo cuma akşamı için sana bir plan yazmanı istiyor. Sırası önemli.']],
       next: 'g7sira' },
@@ -290,7 +290,7 @@ export const bolum7 = {
       [N, 'Selin kalıyor. Annen üçünüze çay koyuyor, Yağmur annenin kucağında uyuyor.', 'selin_kal'],
       [N, 'Annen sana bakıp gülümsüyor. “Yazın güzel olsun” diyor. “Bütün Mecidiyeköy okuyacak.”', 'anne_pankart'],
       [N, 'Önce Esra’dan bir mesaj geliyor: “Hülya Hanım’la konuştum. Dökümleri verdim. Bebek tekmeledi bütün gün, o da kızgın.”', 'esra_hulya'],
-      [N, 'Önce Volkan yazıyor: “Esra her şeyi benden duydu. Kanepede yatıyorum ama evdeyim. Sağ ol abi.”', 'esra_volkan'],
+      [N, 'Önce Volkan yazıyor: “Esra her şeyi benden duydu. Kanepede yatıyorum ama evdeyim. Sağ ol kardeşim.”', 'esra_volkan'],
       [N, 'Önce Esra’dan tek bir mesaj geliyor: “Öğrendim. Senden değil.”', 'esra_yalan'],
       [N, 'Gece yarısı telefonuna iki mesaj daha düşüyor.'],
       [N, 'Volkan kanaldan bir ekran görüntüsü yolluyor: “Kurtuluş işi. Yeni tarih salı, saat on beş. Şifre Ankara. Görevli: K.” Kanala dün katılmış biri, adı yalnızca K.', 'k6_volkan_icerde'],

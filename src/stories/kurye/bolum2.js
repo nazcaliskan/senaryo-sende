@@ -75,7 +75,7 @@ export const bolum2 = {
     b1c: { set: 'apartman', mood: 'gece', on: ['saadet'], lines: [
       [N, 'Saadet Hanım bir süre susuyor. Gözlüğünü çıkarıp hırkasının ucuyla siliyor, sonra yeniden takıyor.', 'g2_kurt'],
       [N, 'Saadet Hanım gözlüğünü çıkarıp sehpaya bırakıyor. “Gençler her şeyden şüphelenir” diyor.', 'g2_kurt_yok'],
-      ['saadet', 'Yavrum, ne olur kimseye söyleme. Bunlar devlet. Bana bir şey olursa kimse bilmesin istemem.'],
+      ['saadet', 'Yavrum, ne olur kimseye söyleme. Bunlar devlet. Başıma bir iş gelirse de kimse duymasın.'],
       ['saadet', 'Bir hafta idare et. Bir hafta sonra her şey düzelecekmiş.'],
       [N, 'Pencereden sabahın ilk ışığı giriyor. Saadet Hanım’ın gözlerinin altı mor; bütün gece uyumamış.']],
       ipucu: 'Saadet Hanım senden bir söz istiyor. O sözü tutmak da bozmak da bir yerden geri dönecek.',
@@ -115,7 +115,7 @@ export const bolum2 = {
         { t: '“Tuba, annenin aldığı mesaj neydi tam olarak?”', to: 'b3b', set: 'tuba_ogren' }] },
 
     b3b: { set: 'kafe', on: ['nazmi', 'tuba'], lines: [
-      [N, 'Nazmi Usta dinledikçe kepçeyi tutan eli sıkılaşıyor. Sonunda kepçeyi tencereye bir kere vuruyor. Bu, onun “tamam” demesi.', 'nazmiye_soyle'],
+      [N, 'Nazmi Usta dinledikçe kepçenin sapını daha sıkı kavrıyor. Sonunda kepçeyi tencereye bir kere vuruyor. Bu, onun “tamam” demesi.', 'nazmiye_soyle'],
       ['nazmi', 'Ben bu kadının çorbasına on yıldır limon koyuyorum. Kimse onu korkutamaz. Mahalleye söylerim, gözümüz üstünde olur.', 'nazmiye_soyle'],
       ['nazmi', 'Yaşlılık zor iş aslanım. Ama yalnızlık daha zor. Sen yine de gözünü ayırma.', 'nazmiye_sakla'],
       ['tuba', 'Önce e-Devlet mesajı geldi. Sonra biri aradı, “Bankadan arıyoruz” dedi. Annem sesinden polis sandı. Bu adamlar kibar konuşuyor, mesele bu.', 'tuba_ogren'],
@@ -174,7 +174,7 @@ export const bolum2 = {
       [N, 'Poşeti panonun üstüne yerleştirip fotoğrafını çekiyorsun. Kedi arkandan miyavlıyor. Merdivenlerin başında telefonun yine titriyor, bu sefer sesi kısık.', 'bebek_pano'],
       [N, 'On iki dakika kapının dibinde oturuyorsun. Kedi kucağına çıkıyor. Sonunda kapı aralanıyor, uykusuz bir baba poşeti alıp başparmağını kaldırıyor. Hiçbir şey demiyor.', 'bebek_bekle'],
       [N, 'Notu kapının altından itiyorsun. İçeriden kâğıdın hışırtısı geliyor, sonra küçük bir kıkırtı. Bir kalem sesi. Not geri geliyor: “Teşekkürler. Kedi bizim değil.”', 'bebek_not'],
-      [N, 'Yine de bir saat sonra uygulamaya düşen bildirim aynı: müşteri “teslim edilmedi” işaretlemiş. Belki bebeği uyurken telefona yanlış dokundular.', '!bebek_bekle'],
+      [N, 'Yine de bir saat sonra uygulamaya düşen bildirim aynı: müşteri “teslim edilmedi” işaretlemiş. Belki bebek uyurken biri telefona yanlış dokundu.', '!bebek_bekle'],
       [N, 'Bir saat sonra uygulamaya düşen bildirim seni şaşırtmıyor: “Kurye bekletti.” Bebek uyusun diye beklediğin on iki dakika sistemde gecikme sayılmış.', 'bebek_bekle']],
       next: 'b3e' },
 
@@ -243,10 +243,10 @@ export const bolum2 = {
       [N, 'Kliniğin camında yine o kelime var: “Gerçekten.” Selin seni kafeslerin olduğu odaya götürüyor. Kuyruğu yarım kedi ayağa kalkmış, mamasını yiyor.', 'cuma_selin'],
       ['selin', 'Doktorlar sabaha çıkmaz demişti. Ben de doktorum, onlara inat ettim. Şimdi ad lazım.', 'cuma_selin'],
       [N, 'Selin serumu kontrol ederken bir yandan simidini yiyor. Kahve makinesi köşede hırıldıyor; Selin ona bir tekme atıyor, makine susuyor.', 'cuma_selin'],
-      [N, 'Volkan’la Şişli’den Beşiktaş’a, oradan Ortaköy’e iniyorsunuz. Yağmur başlıyor. Volkan kırmızı ışıkları sana göre daha cesur yorumluyor.', 'cuma_prim'],
+      [N, 'Volkan’la Şişli’den Beşiktaş’a, oradan Ortaköy’e iniyorsunuz. Yağmur başlıyor. Volkan kırmızı ışıkları senden çok daha cesur yorumluyor.', 'cuma_prim'],
       ['volkan', 'Bak, bu hafta Esra’ya bebek arabası alacağım. Sen de iki yüzü gör, kimse sana ders vermesin.', 'cuma_prim'],
       [N, 'Bir benzinlikte mola veriyorsunuz. Volkan telefonunda bir Telegram bildirimine bakıp ekranı hemen kapatıyor. Kanalın adı bir saniye görünüyor: “VIP Özel Teslimat.”', 'cuma_prim'],
-      [N, 'Gecenin yarısında bir şey soruluyor sana. Cevabın kısa olacak.']],
+      [N, 'Saat gece yarısını geçiyor. Bir şey söylemenin tam sırası.']],
       ipucu: 'Gece yarısı verilen cevaplar sabah unutulmaz.',
       choices: [
         { t: 'Mert’e: “Benim nefesimi de kaydet. Susmuyor ama gerçek.”', to: 'b7', set: 'mert_nefes', guven: { mert: +1 }, if: 'cuma_mert' },
@@ -261,7 +261,7 @@ export const bolum2 = {
       [N, 'Mert bir an bakıp kayıt tuşuna basıyor. İkiniz de bir şey demiyorsunuz. Kayıtta yalnızca yağmur ve senin nefesin var.', 'mert_nefes'],
       [N, 'Sustuğun bir dakika boyunca Mert kayıt yapmıyor, sadece dinliyor. Sonra “İlk defa oldu” diyor, sesi kısık.', 'mert_sus'],
       [N, 'Selin gözlerini deviriyor ama kafesin üstüne bir bant yapıştırıp yazıyor: “Fıstık İki.” Sonra bandı düzeltiyor, iki kere.', 'selin_fistik'],
-      [N, 'Selin bir süre kediye bakıyor. “Yaşar” diyor sonunda. “Yaşasın diye.” Sonra sana dönüp ilk kez gülümsüyor.', 'selin_sen'],
+      [N, 'Selin bir süre kediye bakıyor. “Yaşar” diyor sonunda. “Yaşasın diye.” Sonra sana dönüp gülümsüyor; bu sefer hemen başını çevirmiyor.', 'selin_sen'],
       [N, 'Volkan bir ışıkta duruyor. “Abi dediğin şey evrak” diyor. “Bir avukat bürosu. Adresi veriyorlar, zarfı alıyorum, arabaya veriyorum. Sormuyorum. Esra’ya mama lazım.”', 'prim_sor'],
       [N, 'Sabaha karşı yüz doksan yedide kalıyorsun. Volkan iki yüz otuz bire ulaşmış, kaskının içinden kahkaha atıyor.', 'cuma_prim'],
       [N, 'Gece üç buçukta eve dönüyorsun. Cumartesi bütün gün yağmur yağıyor, sen de bütün gün sipariş taşıyorsun.']],
@@ -283,7 +283,7 @@ export const bolum2 = {
         { t: '“Abi, belki beni hiç çağırmamışlardır, karıştırmışlardır.”', to: 'b7d', set: 'cemo_saka' }] },
 
     b7d: { set: 'sokak', mood: 'yagmur', on: ['cemo'], lines: [
-      ['cemo', 'Tamam. Sana inanıyorum. Bak, inanmak bu işte kask gibi bir şey, takmazsan bir gün lazım olur.', 'cemo_soz'],
+      ['cemo', 'Tamam. Sana inanıyorum. Bu işte güven kask gibidir kardeşim; takmazsan, lazım olduğu gün yanında olmaz.', 'cemo_soz'],
       [N, 'Cemo bir an susuyor, sonra “Bakarız iyidir” diyor. “Bakmayan kuryeyi minibüs görür.” Yine de gözü bir süre üstünde kalıyor.', 'cemo_bakariz'],
       [N, 'Cemo gülüyor. “Kapıda hiçbir şeyi karıştırmaz kardeşim” diyor. “Ne zaman yağmur yağacağını bile senden önce bilir.”', 'cemo_saka'],
       [N, 'Cemo giderken Fıstık’ın koltuğunu kaldırıp akünün kablosunu anahtarıyla sıkıyor. “İterek yaşayan motor bir gün yolda bırakır” diyor.', 'fistik_it'],
@@ -298,7 +298,7 @@ export const bolum2 = {
       [N, 'Demek ki Cengiz’in araması bir işe yaramamış. Savcı Cengiz’den önce davranmış.', 'k2_savci_cengiz'],
       [N, 'Söz verdin, kimseye söylemedin. Saadet Hanım da sana söylüyor, ama gelmemeni istiyor.', 'k2_savci_sus'],
       [N, 'Telefonundaki fotoğrafa bir daha bakıyorsun. Avukat dediği adamın elinde evrak yoktu, ama telefonunda bu apartmanın bütün zilleri vardı.', 'adam_foto'],
-      [N, 'Takım elbiseli adama Saadet Hanım’ın taşındığını söyledin. Ama o adam bankanın gününü senden iyi biliyor.', 'adam_yalan'],
+      [N, 'Takım elbiseli adama Saadet Hanım’ın taşındığını söyledin. Adam inanmadı; bu kapıya yine gelecek.', 'adam_yalan'],
       [N, 'Gri arabanın mezarlığın yanında durduğu an gözünün önünden gitmiyor.', 'adam_takip'],
       [N, 'Buzdolabının kapağında annenin yeni notu var: “Pazartesi akşam beraber yemek. Sana anlatacaklarım var.”'],
       [N, 'Pazartesi saat onda Maslak’ta Burak, öğlen Saadet Hanım bankada. Aynı gün, aynı saatler.']],

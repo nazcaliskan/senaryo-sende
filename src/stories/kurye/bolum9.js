@@ -65,7 +65,7 @@ export const bolum9 = {
         { t: 'Grubun adına bir kelime ekle: “Kurtuluş, salı, Ankara.”', to: 'i0d', set: 'grup_ankara' }] },
 
     i0d: { set: 'sokak', on: ['cemo'], lines: [
-      [N, 'Cemo’nun kaskının iç yüzündeki yazının aynısı. Altına herkes birer başparmak bırakmış, Nazmi Usta bile.', 'grup_kural'],
+      [N, 'Cemo’nun kaskının içindeki yazıdan bir parça. Altına herkes birer başparmak bırakmış, Nazmi Usta bile.', 'grup_kural'],
       [N, 'Cemo omuz silkiyor. “Uzağız zaten” diyor. “Mahalle dediğin uzaktan bakar. Yakına gelmeye gerek yok.”', 'grup_uzak'],
       [N, 'Cemo grubun adına bakıp gülüyor. “Şifreyi bilen biz de olalım” diyor.', 'grup_ankara'],
       [N, 'Saadet Hanım’ın apartmanına giriyorsun. Merdivenlerde boya kokusu var; boyacılar gerçekten de bir duvarı boyamışlar.']],
@@ -105,13 +105,13 @@ export const bolum9 = {
       ipucu: 'Görevli içeri girmeyecek ama kapı aralanınca salonu görecek. Her şey yerli yerinde olmalı.',
       oyun: { tur: 'ara', soru: 'Telefondan önce salonu hazırla: bilezikler, kutu, telefon.', gerek: 3, hak: 3,
         noktalar: [
-          { yer: 'vazo', ad: 'Pervazdaki vazo', t: 'Vazonun dibinde kadife kese. Rauf’un yirmi dokuz bileziği burada; sahte kutuya hiçbiri girmeyecek.' },
-          { yer: 'kalorifer', ad: 'Kalorifer', t: 'Kaloriferin üstünde işaretli kâğıtlarla dolu kutu ısınmış. Kapının yanındaki sehpaya taşıyorsun.' },
-          { yer: 'telefon', ad: 'Ev telefonu', t: 'Telefon şarjda, kayıt cihazının kablosu arkasından dolanıyor. Kabloyu halının altına itiyorsun.' },
-          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencereden sokak görünüyor. Karşı balkonda Nermin Teyze bigudileriyle oturmuş, elinde bir dürbün.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının köşesi kalkık. Pamuk kalkık köşenin altına saklanmış.' },
-          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Pencerenin üstündeki minik ampuller. Hâlâ biri yanmıyor.' }],
-        sonucMetni: { tamam: 'Bilezikler, kutu, telefon. Salon hazır.', eksik: 'Telefon çalıyor. Kutu hâlâ kaloriferin üstünde.' } },
+          { yer: 'vazo', ad: 'Aslan kabartması', t: 'Aslan kabartmasının altındaki rafta kadife kese duruyor, boş. Rauf’un yirmi dokuz bileziği yatak odasında, kilitli; sahte kutuya hiçbiri girmeyecek.' },
+          { yer: 'kalorifer', ad: 'Şömine', t: 'İşaretli kâğıtlarla dolu kutu şöminenin önünde bekliyor. Kapının yanındaki sehpaya taşıyorsun.' },
+          { yer: 'telefon', ad: 'Şömine rafı', t: 'Ev telefonu şömine rafında, kayıt cihazının kablosu mumların arkasından dolanıyor. Kabloyu post halının altına itiyorsun.' },
+          { yer: 'pencere', ad: 'Duvar pervazı', bos: true, t: 'Pervazın hizasından pencereye bakınca sokak görünüyor. Karşı balkonda Nermin Teyze bigudileriyle oturmuş, elinde bir dürbün.' },
+          { yer: 'hali', ad: 'Post halı', bos: true, t: 'Post halının köşesi kalkık. Pamuk kalkık köşenin altına saklanmış.' },
+          { yer: 'isik', ad: 'Duvar süslemesi', bos: true, t: 'Alçı çiçeğin kırık yaprağı hâlâ yerinde değil. Kimse yapıştırmamış.' }],
+        sonucMetni: { tamam: 'Bilezikler, kutu, telefon. Salon hazır.', eksik: 'Telefon çalıyor. Kutu hâlâ şöminenin önünde.' } },
       choices: [
         { t: 'Salon hazır.', to: 'i1c', sonuc: 'tamam', set: 'g9_salon_hazir', adim: 'k9_teslim.salon' },
         { t: 'Telefon erken çaldı.', to: 'i1c', set: 'g9_salon_eksik' }] },
@@ -132,7 +132,7 @@ export const bolum9 = {
 
     i1d: { set: 'apartman', on: ['saadet', 'hulya'], lines: [
       ['hulya', 'Benim kızım da mühendislik okuyor. İkinci sınıfta bırakmak istedi. Bırakmadı ama, ben bıraktırmadım.', 'hulya_okul'],
-      ['hulya', 'Bu işi yapan kooperatif kuran ilk kuryeyi görmedim. Görürsem çorbasını ısmarlarım.', 'hulya_santral'],
+      ['hulya', 'Kooperatif kuran bir kurye daha görmedim. Görürsem çorbasını ben ısmarlarım.', 'hulya_santral'],
       [N, 'Hülya başını sallayıp kulaklığını düzeltiyor. “Doğru cevap” diyor.', 'hulya_sus'],
       [N, 'Saat bire bir var. Saadet Hanım fincanını tabağa bırakıp ellerini dizine koyuyor.']],
       next: 'i2' },
@@ -254,7 +254,7 @@ export const bolum9 = {
       ['hulya', 'Tamam. Kurallar bilmesin diye yazılmış. Bu çocuk bir halka, ama zincir değil.', 'g9_kerem_kurallar'],
       ['hulya', 'Bilmediğine inanabilirim. Ama savcıya inanç götüremem.', 'g9_kerem_yok'],
       [N, 'Kerem başını kaldırıp sana bakıyor. Seni tanıyor; turuncu montunu, alçını.'],
-      [N, 'Kerem’in ağzından tek bir cümle çıkıyor: “Kira vardı abi.”'],
+      [N, 'Kerem’in ağzından tek bir cümle çıkıyor: “Kira vardı.”'],
       [N, 'Hülya sana dönüyor. “Bir tanık ifadesi yazacağım” diyor. “Sen ne diyorsun?”']],
       ipucu: 'Kerem’in yarını bu koridorda yazılıyor. Senin cümlen de o kâğıda girecek.',
       choices: [
@@ -265,7 +265,7 @@ export const bolum9 = {
 
     i6b: { set: 'resmi_daire', mood: 'gece', on: ['hulya'], lines: [
       [N, 'Kerem başını ellerinin arasına alıyor. Hülya ifadeni yazarken bir kere bile kalemini durdurmuyor.', 'k9_kerem_savun'],
-      [N, 'Kerem başını sallıyor. Koridordan çıkarken arkandan “Haklısın abi” diyor. Sesi çok küçük.', 'k9_kerem_kanun'],
+      [N, 'Kerem başını sallıyor. Koridordan çıkarken arkandan “Haklısın” diyor. Sesi çok küçük.', 'k9_kerem_kanun'],
       [N, 'Koridorun ucunda bir kapı açılıyor. Başörtüsü aceleyle bağlanmış, ayağında ev terliği olan bir kadın koşarak geliyor. Kerem’in annesi; mahallesindeki bakkaldan duymuş.'],
       [N, 'Kadın oğluna sarılmadan önce sana dönüyor. Turuncu montundan, alçından seni tanıyor gibi. “Sen de mi kuryesin evladım?” diyor. “Benim oğlum ne yaptı?”']],
       ipucu: 'Bir annenin sorusunu cevaplarken kendi anneni de düşünürsün.',
@@ -295,8 +295,8 @@ export const bolum9 = {
       [N, 'Annen bebeğin adını duyunca elini ağzına götürüyor. Sonra bebeğin alnına dokunuyor. “Fırıncı olsun” diyor. “Sıcak ekmek gibi.”', 'bebek_osman'],
       [N, 'Esra “Umut” diyor. Volkan başını sallıyor. “Umut” diye tekrarlıyor, sanki ilk kez duyduğu bir kelime gibi.', 'bebek_volkan'],
       [N, 'Sabah sekizde Saadet Hanım’ın apartmanına uğruyorsun. Merdivenin ikinci katında, basamağa oturmuş iki kadın görüyorsun: Saadet Hanım ve bigudileriyle Nermin Teyze. Aralarında iki fincan kahve.'],
-      [N, 'Kırk yıldır konuşmuyorlarmış. Dün gece Nermin Teyze balkondan bütün operasyonu izlemiş, sabah olunca kahveyi pişirip karşıya geçmiş, zili iki kere çalmış.'],
-      ['saadet', 'Rauf’un cenazesine gelmedi diye kırk yıl küstüm. Meğer hastanedeymiş. Kimse bana söylememiş, ben de sormamışım.'],
+      [N, 'On iki yıldır konuşmuyorlarmış. Dün gece Nermin Teyze balkondan bütün operasyonu izlemiş, sabah olunca kahveyi pişirip karşıya geçmiş, zili iki kere çalmış.'],
+      ['saadet', 'Rauf’un cenazesine gelmedi diye on iki yıl küstüm. Meğer hastanedeymiş. Kimse bana söylememiş, ben de sormamışım.'],
       [N, 'Nermin Teyze fincanını kaldırıp sana uzatıyor. “Sen de iç” diyor. “Bu sokakta kahve ikiyle değil, üçle içilir.”']],
       ipucu: 'İki eski komşunun arasına oturmak bir davettir. Ne kadar kalacağın sana kalmış.',
       choices: [
@@ -307,7 +307,7 @@ export const bolum9 = {
     i8: { set: 'ev', son: true, lines: [
       [N, 'Basamağa oturuyorsun. Kahve acı ve sıcak. Nermin Teyze Rauf Bey’in her akşam elinde çiçekle eve girişini anlatıyor; Saadet Hanım her cümlede düzeltiyor, ikisi de gülüyor.', 'kahve_otur'],
       [N, 'Fırıncı Rıza’dan üç simit alıp dönüyorsun. Merdivende iki kadın hâlâ konuşuyor; senin geldiğini bile fark etmiyorlar.', 'kahve_simit'],
-      [N, 'Saadet Hanım bir an sana, sonra Nermin Teyze’ye bakıyor. “Merci” diyor, sesli. Kırk yıldır zarflara yazdığı kelimeyi ilk kez birine söylüyor.', 'kahve_merci'],
+      [N, 'Saadet Hanım bir an sana, sonra Nermin Teyze’ye bakıyor. “Merci” diyor, sesli. Zarflara yazdığı kelimeyi bu sefer Nermin Teyze’nin yüzüne söylüyor.', 'kahve_merci'],
       [N, 'Çarşamba sabahı telefonunda dört mesaj var.'],
       [N, 'Saadet Hanım: “Cuma akşamı herkesi Lezzet Durağı’na yemeğe çağırıyorum. Bir şey açıklayacağım.”'],
       [N, 'Üniversite: “Kayıt yenileme için son gün cuma, saat 17.00.”'],

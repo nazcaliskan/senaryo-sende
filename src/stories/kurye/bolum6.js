@@ -48,9 +48,9 @@ export const bolum6 = {
       [N, 'Annen başını iki yana sallıyor. “Senin o kenardaki paran Fıstık’ın taksiti” diyor. Faturayı kendi kartıyla ödüyor; makineye şifreyi girerken parmağı bir kere yanlış tuşa basıyor.', 'fatura_ben'],
       [N, 'Annen elini çekmiyor. Gözleri doluyor ama ağlamıyor; hastanede ağlamaz, bunu bilirsin.', 'fatura_ozur'],
       [N, 'Görevli kadın gülmemek için dudağını ısırıyor. Annen bile bir an gülümsüyor, sonra kartını uzatıyor.', 'fatura_saka'],
-      ['anne', 'Babanın adı Osman’dı. Ergenekon’daki fırında otuz yıl ekmek çıkardı. Her sabah Nazmi’ye ekmek götürürdü, lokantanın kedisine de bir tane fazladan.', 'k2_anne_yalan'],
+      ['anne', 'Baban Ergenekon’daki fırında otuz yıl ekmek çıkardı. Her sabah Nazmi’ye ekmek götürürdü, lokantanın kedisine de bir tane fazladan.', 'k2_anne_yalan'],
       ['anne', '“Benim çocuk köprü yapacak” derdi. Köprü yapmasan da olur. Ama bana yalan söyleme bir daha.', 'k2_anne_yalan'],
-      [N, 'Annen hayatında ilk kez nöbetini arayıp “Bu gece gelemem” diyor. Yirmi yılda ilk kez.'],
+      [N, 'Annen nöbetini arayıp “Bu gece gelemem” diyor. Yirmi yılda ilk kez.'],
       [N, 'Koridora çıkıyorsunuz.']],
       next: 'f0c' },
 
@@ -73,7 +73,7 @@ export const bolum6 = {
 
     f1: { set: 'hastane', on: ['mert?mert>=3', 'selin?selin>=3', 'tuba'], lines: [
       [N, 'Mert elinde bir poşetle bekliyor. Poşetten yedi limon ve bir kavanoz bal çıkıyor. “Mercimeği yasakladılar” diyor, “ben de çorbanın geri kalanını getirdim.”', 'mert>=3'],
-      [N, 'Selin nöbet önlüğüyle gelmiş, elinde bir kahve. Alçına bakıp “Kedilerin ki daha güzel oluyor” diyor. Sonra alçının üstüne küçük bir kedi çiziyor.', 'selin>=3'],
+      [N, 'Selin nöbet önlüğüyle gelmiş, elinde bir kahve. Alçına bakıp “Kedilerinki daha güzel oluyor” diyor. Sonra alçının üstüne küçük bir kedi çiziyor.', 'selin>=3'],
       [N, 'Tuba görüntülü arıyor, arkada Lezzet Durağı’nın mutfağı. Ekranı Nazmi Usta’ya çeviriyor, Usta kepçeyi kameraya üç kere vuruyor.'],
       ['tuba', 'Dükkâna bir kumbara koyduk! Üstüne “Fıstık” yazdık. Hamza ilk yirmi lirayı attı, sonra ağladı.'],
       [N, 'Annen Tuba’yı ekranda görüp “Bu kız arkadaşın mı?” diye fısıldıyor. Tuba duyuyor. “Teyze, benim burcum akrep, ben kimsenin kız arkadaşı olmam” diyor.'],
@@ -96,7 +96,7 @@ export const bolum6 = {
     f1c: { set: 'sokak', on: ['cemo', 'anne'], lines: [
       [N, 'Kâğıthane sanayisi öğlen saatinde gürültülü; kaynak makinesi, kompresör, bir radyoda arabesk. Fıstık bir dükkânın önünde, ön çatalı eğri, aynası kırık, farı yerinde yok.'],
       [N, 'Usta ellerini bir beze silerek geliyor. “Altı bin” diyor. “Çatal, ayna, far, bir de fren hortumu. Parça bulursam beş bine iner, bulamazsam yedi.”'],
-      [N, 'Annen Fıstık’ın selesine dokunuyor. Babanın ölümünden üç ay sonra bu motoru eve getirdiğin gün annen pencereden bakıp ağlamıştı; bunu sana hiç söylemedi, sen balkondan görmüştün.'],
+      [N, 'Annen Fıstık’ın selesine dokunuyor. Babanın ölümünden üç ay sonra bu motoru eve getirdiğin gün annen pencereden bakıp ağlamıştı; bunu sana hiç söylemedi, sen aşağıdan, sokaktan görmüştün.'],
       [N, 'Usta sana bakıyor. “Ne yapalım? Bekletirsem yer kirası işler. Satarsan parçasına üç bin veririm.”']],
       ipucu: 'Bir motor bir araç. Ama bazı araçların adı vardır.',
       choices: [
@@ -136,7 +136,7 @@ export const bolum6 = {
       [N, 'Yanındaki koltukta yetmişlerinde bir teyze telefonla konuşuyor. Sesi titrek ama saygılı: “Evet Savcı Bey. Kimseye söylemiyorum. Yarın bankaya gideceğim.”'],
       [N, 'Teyze telefonu kapatınca camdan dışarı bakıyor. Kucağındaki çantanın sapını iki eliyle sıkıyor.'],
       [N, 'Hoparlörden anons geliyor: “Sıradaki durak Zincirlikuyu.” Teyze inmek için doğrulmaya başlıyor.']],
-      ipucu: 'Saadet Hanım’a söylemesi bir haftanı aldı. Bu teyzeye bir durağın var.',
+      ipucu: 'Saadet Hanım’a söylemen bir haftanı aldı. Bu teyze için tek bir durağın var.',
       choices: [
         { t: 'Yanına eğil: “Teyze, savcı telefonla para istemez. Benim de bir tanıdığımı aradılar.”', to: 'f2y', set: 'metro_konus' },
         { t: 'Alçının üstüne kocaman yaz, teyzeye göster: “SAVCI TELEFONLA PARA İSTEMEZ.”', to: 'f2y', set: 'metro_alci' },
@@ -150,7 +150,7 @@ export const bolum6 = {
       next: 'f3' },
 
     f3: { set: 'ofis', on: ['burak'], lines: [
-      [N, 'Yirmi ikinci kat, akşam altı. Lobideki şelale hâlâ akıyor. Burak bu sefer seni toplantı odasına değil, kendi odasına alıyor; masada bir dosya, bir çek, bir kalem.'],
+      [N, 'Yirmi ikinci kat, akşam altı. Lobide yapay bir şelale akıyor. Burak bu sefer seni toplantı köşesine değil, kendi odasına alıyor; masada bir dosya, bir çek, bir kalem.'],
       ['burak', 'Geçmiş olsun. Gerçekten. Bandajlı Kapıcık işi bizi çok zor durumda bıraktı. Üç gazete yazdı. Bir milletvekili soru önergesi verecekmiş.', 'k5_kaza_paylas'],
       ['burak', 'Geçmiş olsun. Çok olgun davrandın. Bu tip durumlarda bazı arkadaşlar sosyal medyaya koşuyor, sen koşmadın.', 'k5_kaza_sus'],
       ['burak', 'Sözleşmenin on dördüncü maddesi açık: iş kazası riski iş ortağına aittir. Ama biz bir aileyiz. O yüzden bir dayanışma fonu kurduk.'],
@@ -224,7 +224,7 @@ export const bolum6 = {
         { t: '“Cemo abi istemez Tuba. Gururuna dokunur.”', to: 'f5', set: 'dilan_birak' }] },
 
     f5: { set: 'ev', on: ['anne'], lines: [
-      [N, 'Annen mutfak masasında, önünde buruşmuş bir kâğıt. Plazadaki temizlik işinden bu öğleden sonra çıkarılmış. Kamerada çöp kutusuna bakarken görülmüş.'],
+      [N, 'Annen mutfak masasında, önünde buruşmuş bir kâğıt. Temizlik şirketi bu öğleden sonra onu işten çıkarmış: kamerada çöp kutusunu karıştırırken görülmüş.'],
       ['anne', 'Bunu çöpte buldum. Yirmi ikinci kat. Masasında burk yazan bardak olan adamın çöpü.'],
       [N, 'Kâğıdın başlığı: “Topluluk Katılımı Yüksek Kuryeler. Devre Dışı Bırakma Önceliği.” İlk satırda Cemal D., üstü çizili. Dördüncü satırda Ali.'],
       [N, 'Annen kâğıdı sana uzatıyor. Parmağı bir satırın üstünde duruyor.']],
@@ -264,9 +264,9 @@ export const bolum6 = {
       ['cemo', 'Eylemi gelecek cumaya erteledik. Kaza yüzünden herkes korktu. Bir hafta toparlanırız.', 'k5_kaza_sus'],
       [N, 'Tuba ağzını açıyor, Nazmi Usta ona bakınca kapatıyor. Sonra yine açıyor: “Biberonlu motoru Kasımpaşa’da gördüm. Volkan’ın kapısının önünde.”'],
       [N, 'Cengiz bugün İstanbul’a gelmiş. Halasının yanında kalıyor, pazar akşamı Ankara’ya dönecek. Saadet Hanım ona “Kurye çocuk” diye seni anlatmış.', 'k2_savci_cengiz'],
-      [N, 'Herkes gittikten sonra annen babanın sandalyesini masanın başına çekiyor. Bu sandalyeye iki yıldır kimse oturmadı.'],
+      [N, 'Herkes gittikten sonra annen babanın sandalyesini masanın başına çekiyor. Babanın ölümünden beri bu sandalyeye kimse oturmadı.'],
       ['anne', 'Otur. Babanın yeri artık senin. Ama bana bir şey söyle. Sen ne istiyorsun? Benim için değil, baban için değil.'],
-      [N, 'Annen gençken terzi olmak istemişti. Bunu sana hiç söylemedi. Mutfağın köşesindeki eski dikiş makinesinin üstünde hâlâ bir örtü duruyor.']],
+      [N, 'Annen gençken terzi olmak istemiş; bunu sana yıllar önce teyzen söylemişti. Mutfağın köşesindeki eski dikiş makinesinin üstünde hâlâ bir örtü duruyor.']],
       ipucu: 'Bu soruya bu gece verdiğin cevap kesin değil. Ama annen onu hatırlayacak.',
       choices: [
         { t: '“Okula dönmek istiyorum anne. Ama yolu da bırakmak istemiyorum.”', to: 'f6', set: 'okul_don', guven: { anne: +1 } },

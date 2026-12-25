@@ -40,7 +40,7 @@ const j6Satirlar = [
   [N, 'Gece yarısına doğru herkes dağılıyor. Volkan bebeği Esra’ya verip Cemo’ya sarılıyor, Hülya Komiser kaktüsünü koltuğunun altına alıyor.'],
   [N, 'Lokantanın önüne çıkıyorsun. Kurtuluş Caddesi’nden turuncu çantalı bir kurye geçiyor; kırmızı ışıkta duruyor, kaldırıma çıkmıyor.'],
   [N, 'Annen yanına gelip buzdolabından söktüğü notu çıkarıyor: “Kaskını tak, aklını da tak.” Altına yeni bir satır eklemiş: “Ve kalbini.”'],
-  [N, 'Cemo’nun kaskındaki yazı aklında: Yavaş git. Bu masadakiler bir telefon uzağında, ama bazı kapılar ancak gerçekten yakın olduğun birine açılır.', 'gorev_k10_son'],
+  [N, 'Cemo’nun kaskındaki yazı aklında: Yavaş git. Bu masadakilerin hepsi bir telefon uzağında; hangisinin kapısına gideceğin sana kalmış.', 'gorev_k10_son'],
   [N, 'Son bir teslimat kaldı. Kendine. Nereye götüreceksin?']];
 const j6Ipucu = 'Hangi kapıların açık olduğunu bu gece değil, bütün sezon boyunca verdiğin kararlar belirledi.';
 const j6Secenek = yagmur => [
@@ -108,7 +108,7 @@ export const bolum10 = {
       [N, 'Saadet Hanım başını sallıyor. “Söz verme” diyor. “Rauf hiç söz vermezdi. Sadece bitirirdi.” Defteri çantana koyarken Pamuk itiraz edercesine miyavlıyor.', 'defter_al'],
       [N, 'Saadet Hanım gülümsüyor. “O zaman her gün gelmek zorundasın” diyor. “Çorba bahanesi bitti, defter bahanesi başladı.”', 'defter_kalsin'],
       [N, 'Sayfada beş kuş var. Altında Rauf’un el yazısıyla tek bir satır: “Bugün çözemedim. Yarın.” Saadet Hanım satırı ezbere biliyor; sen okumadan söylüyor.', 'defter_kus'],
-      [N, 'Kapıdan çıkarken Saadet Hanım zarfı uzatıyor. Üstünde “À demain” yazıyor. Merdivenin başında Cemo’nun kornası çalıyor; öğlen Kapıda’da bir toplantın var.']],
+      [N, 'Kapıdan çıkarken Saadet Hanım zarfı uzatıyor. Üstünde “À demain” yazıyor. Aşağıdan Cemo’nun kornası geliyor; öğlen Kapıda’da bir toplantın var.']],
       next: 'j1' },
 
     j1: { set: 'ofis', on: ['burak'], lines: [
@@ -154,7 +154,7 @@ export const bolum10 = {
       next: 'g10sohbet' },
 
     g10sohbet: { set: 'sokak', lines: [
-      [N, 'Tuba bir yandan yanında duruyor, bir yandan sana mesaj atıyor.']],
+      [N, 'Tuba yanında duruyor, ama konuşmak yerine sana mesaj atıyor.']],
       ipucu: 'Tuba’nın her oylaması bir şakadır. Bu seferki değil.',
       oyun: { tur: 'sohbet', kim: 'tuba', soru: 'Tuba yazıyor.', akis: [
         ['tuba', 'kooperatifin adı için oylama yapıyorum'],
@@ -178,7 +178,7 @@ export const bolum10 = {
     j3x_y: j3Dugum(false, false),
 
     j3b: { set: 'kafe', on: ['cemo', 'nazmi', 'tuba'], lines: [
-      [N, 'Turuncu Kapıda kalemiyle yedinci satıra adını yazıyorsun. Nazmi Usta kepçeyi tencereye üç kere vuruyor, Cemo ilk kez gülümseyerek sana bakıyor.', 'k10_koop'],
+      [N, 'Turuncu Kapıda kalemiyle yedinci satıra adını yazıyorsun. Nazmi Usta kepçeyi tencereye üç kere vuruyor, Cemo gülümseyerek sana bakıyor.', 'k10_koop'],
       [N, 'Kalemi bırakıp kapıya koşuyorsun. Cemo arkandan bağırıyor: “Koş kardeşim! Kırmızıda geçme ama!”', 'k10_okul'],
       [N, 'İmzanı atıyorsun. Annen dilekçeyi çantasına koyup çıkıyor; Rahim onu motorunun arkasına alıyor. Annen kaskı kendi takıyor, bu sefer kimse ona yardım etmiyor.', 'k10_ikisi'],
       [N, 'Saat beşe yedi var. Öğrenci işlerinin önündesin, nefes nefese. Memur “Son gün, son saat” diyor.', 'k10_okul'],
@@ -218,7 +218,7 @@ export const bolum10 = {
       [N, 'Volkan kanaldan gelen son mesajla beyaz Doblo’yu yakalatmış. Hülya Komiser ona “kahramanımız” diyor, Volkan kızarıyor.', 'k6_volkan_icerde'],
       ['saadet', 'Rauf’un ikramiyesinin yarısıyla bir sandık kuruyorum: Rauf Bey Dayanışma Sandığı. Kazaya uğrayan mahalle kuryeleri için.'],
       [N, 'Bankadan çektiği iki yüz binin yarısı bu; kalanı hâlâ hesabında. “O gün bankada beni durduran olmasa bu sandığa bir kuruş kalmazdı” diyor ve sana bakıyor.', 'k4_banka_memur'],
-      ['saadet', 'Öbür yarısıyla Nermin’le Paris’e gidiyoruz. Kırk yıldır konuşmuyorduk, şimdi bavul hazırlıyoruz.'],
+      ['saadet', 'Öbür yarısıyla Nermin’le Paris’e gidiyoruz. On iki yıl küs kaldık, şimdi beraber bavul hazırlıyoruz.'],
       [N, 'Nermin Teyze ağlıyor. Nazmi Usta kepçeyi tencereye üç kere vuruyor; bu sefer ne demek olduğunu herkes biliyor.']],
       ipucu: 'Sandığın anahtarı birine verilecek. Anahtarı kim taşırsa sandık onun eliyle açılır.',
       choices: [

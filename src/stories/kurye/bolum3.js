@@ -55,7 +55,7 @@ export const bolum3 = {
     c0c: { set: 'sokak', lines: [
       [N, 'Kurye girişinin önündeki bankta on dokuz yaşlarında bir çocuk oturuyor. Kucağında turuncu bir Kapıda çantası, elinde katlanmış bir kâğıt. Kâğıdı açıp kapatıyor, yine açıyor.'],
       [N, 'Göz göze geliyorsunuz. Çocuk kâğıdı uzatıyor, sanki sen bir şey yapabilirmişsin gibi: “Kabul oranınız yüzde doksanın altına düştüğü için hesabınız kapatılmıştır.”'],
-      [N, '“Üç sipariş reddettim abi” diyor. “Biri Sarıyer’di, biri yağmurdaydı. Bir de annem hastanedeydi o gün. Kira var.”'],
+      [N, '“Üç sipariş reddettim” diyor. “Biri Sarıyer’di, biri yağmurdaydı. Bir de annem hastanedeydi o gün. Kira var.”'],
       [N, 'Güvenlik görevlisi saatine bakıp sana kapıyı işaret ediyor. Toplantına beş dakika var.']],
       ipucu: 'Bir kapının önünde bekleyen birine ne dersen, o da bir gün bir kapının önünde senin sözünü hatırlar.',
       choices: [
@@ -64,27 +64,27 @@ export const bolum3 = {
         { t: '“Kolay gelsin.” Kapıdan gir.', to: 'c0d', set: 'cocuk_gec' }] },
 
     c0d: { set: 'ofis', lines: [
-      [N, 'Çocuk kâğıdı alıp cebine koyuyor. “Sağ ol abi” diyor. Adını sormayı unutuyorsun; o da söylemiyor.', 'cocuk_numara'],
-      [N, 'Çocuk suyu iki dikişte bitiriyor. “Sorma abi” diyor. “Seni de kapatırlar.” Gülmeye çalışıyor, olmuyor.', 'cocuk_su'],
+      [N, 'Çocuk kâğıdı alıp cebine koyuyor. “Sağ ol” diyor. Adını sormayı unutuyorsun; o da söylemiyor.', 'cocuk_numara'],
+      [N, 'Çocuk suyu iki dikişte bitiriyor. “Sorma” diyor. “Seni de kapatırlar.” Gülmeye çalışıyor, olmuyor.', 'cocuk_su'],
       [N, 'Kapı arkandan kapanırken çocuğun yeniden kâğıdı açtığını görüyorsun.', 'cocuk_gec'],
       [N, 'Asansörde yanındaki adam beyaz spor ayakkabılarına bakıp duruyor. Yirmi ikinci katın kapısı açılınca duvarda kocaman harflerle yazıyı görüyorsun: “Biz bir aileyiz.”'],
-      [N, 'Resepsiyondaki kız seni camlı bir toplantı odasına alıp “Burak Bey beş dakikaya geliyor” diyor. Beş dakika yalnızsın.']],
+      [N, 'Resepsiyondaki kız seni koridorun ucundaki toplantı köşesine alıp “Burak Bey beş dakikaya geliyor” diyor. Beş dakika yalnızsın.']],
       next: 'g3ara' },
 
     g3ara: { set: 'ofis', lines: [
-      [N, 'Odada uzun bir masa, iki saksı, bir de silinmeyi unutmuş bir yazı tahtası var. Kapının camından koridoru görüyorsun.']],
+      [N, 'Toplantı köşesi dediği yer, koridorun mutfakla birleştiği açık bir alan: beyaz sandalyeler, uzun bir tezgâh, tezgâhta unutulmuş kâğıtlar.']],
       ipucu: 'Bir şirket seni ne kadar tanıyor? Duvarlarına bak.',
       oyun: { tur: 'ara', soru: 'Burak gelmeden odaya bak. Kapıda seni ne kadar tanıyor?', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'cam_oda', ad: 'Yazı tahtası', t: 'Tahtada yarım silinmiş bir yazı: “Dayanışma grubu. On bir aktif. Lider: C.D.” Altına bir ok, okun ucunda “Salı?”' },
-          { yer: 'pencere', ad: 'Pencere pervazı', t: 'Pervazda bir çıktı unutulmuş: kabul oranı yüzde doksanın altına düşen kuryelerin listesi. Senin satırın sarıyla boyanmış.' },
-          { yer: 'saksi', ad: 'Saksı', t: 'Saksıya iliştirilmiş bir kart: “Cuma: Kaptan Kurye adayları.” Üç isim var, biri senin.' },
+          { yer: 'cam_oda', ad: 'Mutfak tezgâhı', t: 'Tezgâhta bir toplantı notu unutulmuş: “Dayanışma grubu. On bir aktif. Lider: C.D.” Altına bir ok çizilmiş, okun ucunda “Salı?” yazıyor.' },
+          { yer: 'pencere', ad: 'Koridorun ucu', t: 'Koridorun ucundaki yazıcıda bir çıktı unutulmuş: kabul oranı yüzde doksanın altına düşen kuryelerin listesi. Senin satırın sarıyla boyanmış.' },
+          { yer: 'saksi', ad: 'Sarkıt lamba', t: 'Sarkıt lambanın altındaki masada bir kart duruyor: “Cuma: Kaptan Kurye adayları.” Üç isim var, biri senin.' },
           { yer: 'kolon', ad: 'Beton kolon', bos: true, t: 'Kolonun üstündeki “Biz bir aileyiz” harflerinden biri düşmüş. Şimdilik “Biz bir ailey z” yazıyor.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının üstünde turuncu, peluş bir Kapıcık duruyor. Kanatlarından biri sökülmüş.' }],
-        sonucMetni: { tamam: 'Tahta, liste, kart. Bu odada senin hakkında senden çok şey biliniyor.', eksik: 'Kapı açılıyor. Elin hâlâ peluş Kapıcık’ın kanadında.' } },
+          { yer: 'hali', ad: 'Fayans zemin', bos: true, t: 'Fayansın üstünde turuncu, peluş bir Kapıcık yatıyor. Kanatlarından biri sökülmüş.' }],
+        sonucMetni: { tamam: 'Not, liste, kart. Bu şirket senin hakkında senden çok şey biliyor.', eksik: 'Koridordan ayak sesi geliyor. Elin hâlâ peluş Kapıcık’ın kanadında.' } },
       choices: [
-        { t: 'Odayı gördün.', to: 'c1', sonuc: 'tamam', set: 'g3_oda_gordu', adim: 'k3_not.ofis' },
-        { t: 'Kapı açılırken pencereye dönmüştün.', to: 'c1', set: 'g3_oda_bos' }] },
+        { t: 'Etrafı gördün.', to: 'c1', sonuc: 'tamam', set: 'g3_oda_gordu', adim: 'k3_not.ofis' },
+        { t: 'Burak gelirken koridora bakıyordun.', to: 'c1', set: 'g3_oda_bos' }] },
 
     c1: { set: 'ofis', on: ['burak'], lines: [
       [N, 'Burak Bey otuzlarının ortasında, beyaz spor ayakkabılı, üstünde “Hustle” yazan bir tişört ve ceket. Elinde yulaf sütlü bir latte var, bardağın üstüne birisi “Burk” yazmış.'],
@@ -92,7 +92,7 @@ export const bolum3 = {
       ['burak', 'Kabul oranın yüzde seksen altı. Puanın 4,74. İyi bir kuryesin ama son haftada bir şeyler olmuş. Neler oluyor?'],
       [N, 'Masaya bir dosya bırakıyor. Dosyanın içinde Cemo’nun dilekçesinin fotokopisi var. On beşinci satırda senin imzan, sarı kalemle boyanmış.', 'k1_dilekce_imza'],
       [N, 'Masaya bir dosya bırakıyor. İçinde Cemo’nun dilekçesinin fotokopisi var. Burak parmağıyla imzaları gösteriyor: “Seninki yok. Bunu takdir ettim.”', 'k1_dilekce_ret'],
-      [N, 'Tahtadaki “Lider: C.D.” yazısı hâlâ Burak’ın arkasında duruyor. Burak bunu fark etmemiş.', 'g3_oda_gordu'],
+      [N, 'Tezgâhtaki “Lider: C.D.” notu hâlâ Burak’ın arkasında duruyor. Burak bunu fark etmemiş.', 'g3_oda_gordu'],
       ['burak', 'Algoritma kimseyi cezalandırmaz. Sadece optimize eder. Ama bazen ona yardım etmek gerekir.']],
       ipucu: 'Burak’la konuşurken nasıl durduğun, birazdan ne teklif edeceğini değiştirmez. Ama ne kadar açık konuşacağını değiştirir.',
       choices: [
@@ -119,9 +119,9 @@ export const bolum3 = {
           buyuk: 'Burak’ın sesi telefonunda. Bir gün o kayda ihtiyacın olacak.' }] },
 
     c2: { set: 'ofis', on: ['burak'], lines: [
-      [N, 'Burak elini sıkıyor. Avucu soğuk, sıkışı sıkı. “Salı gecesi bir şey olacakmış, duydun mu?” diyor. “İlk raporunu oradan bekliyorum.”', 'k3_kaptan_evet'],
+      [N, 'Burak elini sıkıyor. Avucu soğuk, eli sıkı. “Salı gecesi bir şey olacakmış, duydun mu?” diyor. “İlk raporunu oradan bekliyorum.”', 'k3_kaptan_evet'],
       [N, 'Burak başını yana eğip bir süre sana bakıyor. “Saygı duyarım” diyor. “Ama algoritma saygı duymaz. Bunu da bil.”', 'k3_kaptan_ret'],
-      ['burak', 'Lider kim belli zaten, C.D. Bana ikinci halkayı lazım. Kim konuşuyor, kim örgütlüyor. Salı gecesi toplanıyorlarmış, oradan isimleri istiyorum.', 'k3_kaptan_kayit'],
+      ['burak', 'Lider kim belli zaten, C.D. Bana ikinci halka lazım. Kim konuşuyor, kim örgütlüyor. Salı gecesi toplanıyorlarmış, oradan isimleri istiyorum.', 'k3_kaptan_kayit'],
       [N, 'Telefonun cebinde ısınıyor. Kayıt sürüyor: kırk iki dakika. “Düşüneyim” diyorsun. Burak gülümsüyor, “Düşünmek iyidir” diyor.', 'k3_kaptan_kayit'],
       [N, 'Çıkarken asansör kapısında telefonun titriyor. Bir sipariş: yirmi ikinci kat, yulaf sütlü latte. Alıcı: Burak Y.'],
       [N, 'Aşağıdaki kafeden latteyi alıp yirmi iki kat yeniden çıkıyorsun. Barista bardağın üstüne isim yazmanı istiyor, kalemi sana uzatıyor.']],
@@ -143,7 +143,7 @@ export const bolum3 = {
       [N, 'Plazanın önünden çıkarken telefonun çalıyor. Arayan Cemo. Arkadan benzinliğin kompresör sesi geliyor, yanında birileri konuşuyor.'],
       ['cemo', 'Kardeşim, çıktın mı? Ne dedi o beyaz ayakkabılı? Ali’ye ceza kesmişler, Rahim’e uyarı. Sana ne dedi?'],
       [N, 'Burak’ın haritasındaki kırmızı halka gözünün önünde. Cemal D. Cemo bunun farkında değil.'],
-      [N, 'Cemo’nun sesi neşeli ama sabırsız. Sana cumartesi gecesi söz verdirdiğini ikiniz de hatırlıyorsunuz.']],
+      [N, 'Cemo’nun sesi neşeli ama sabırsız. Cumartesi gecesi benzinlikte konuştuklarınızı ikiniz de hatırlıyorsunuz.']],
       ipucu: 'Cemo’ya söylediğin şey, ondan sakladığın şey kadar önemli.',
       choices: [
         { t: 'Her şeyi anlat. Teklifi de, haritadaki kırmızı halkayı da.', to: 'c2d', set: 'cemo_hepsi', guven: { cemo: +1 } },
@@ -162,12 +162,12 @@ export const bolum3 = {
     c2e: { set: 'sokak', lines: [
       [N, 'Saadet Hanım’ın sokağına girdiğinde karşı apartmanın balkonunda bigudili bir teyze sana el sallıyor. Adı Nermin; kırk yıldır bu sokakta oturuyor ve sokakta olan her şeyi biliyor.'],
       [N, 'Nermin Teyze balkondan sarkıp sesleniyor: “Kurye! Hocanın kuryesi sen misin? Bu sabah takım elbiseli bir çocuk geldi, hocayı koluna takıp taksiye bindirdi. Avukatmış.”'],
-      [N, '“Ben sordum, kimsiniz diye. Bana bakmadı bile. Hoca da bana bakmadı. Kırk yıldır bakmıyor zaten, o ayrı mesele.”'],
+      [N, '“Ben sordum, kimsiniz diye. Bana bakmadı bile. Hoca da bana bakmadı. On iki yıldır bakmıyor zaten, o ayrı mesele.”'],
       [N, 'Nermin Teyze’nin elinde bir kâğıt parçası var, sallıyor. “Taksinin plakasını yazdım” diyor. “Kimse istemedi ama yazdım.”']],
       ipucu: 'Bu sokakta balkonlar konuşur. Ne kadar dinlersen o kadar duyarsın.',
       choices: [
         { t: 'Balkonun altına git: “Teyze, o kâğıdı bana verir misin?”', to: 'c2f', set: 'nermin_plaka', guven: { saadet: +1 } },
-        { t: '“Kırk yıl neden bakmıyor teyze?”', to: 'c2f', set: 'nermin_kirk' },
+        { t: '“Hoca size neden bakmıyor teyze?”', to: 'c2f', set: 'nermin_kirk' },
         { t: 'El salla, apartmana gir.', to: 'c2f', set: 'nermin_gec' }] },
 
     c2f: { set: 'sokak', lines: [
@@ -197,7 +197,7 @@ export const bolum3 = {
       ['saadet', 'O mu? Savcı Bey’in dediklerini unutmayayım diye yazdım. Yaşlandım, aklımda durmuyor.', 'not_sor'],
       [N, 'Notu ezberliyorsun. Saadet Hanım arkandan gelip kapağı kapatıyor, notun üstüne bir alışveriş listesi yapıştırıyor.', 'not_birak'],
       [N, 'Saadet Hanım yatak odasından kadife bir kutu getiriyor. İçinde sıra sıra bilezikler var.'],
-      ['saadet', 'Rauf her yıldönümünde bir tane alırdı. Bin dokuz yüz seksen yediden iki bin on ikiye kadar. Bazılarını bozdurduk, bazılarını hastalığına harcadım. Yirmi dokuz tane kaldı.'],
+      ['saadet', 'Rauf her yıldönümünde bir tane alırdı, bazen doğum günümde de. Bin dokuz yüz seksen yediden ölene kadar. Bazılarını bozdurduk, bazılarını hastalığına harcadım. Yirmi dokuz tane kaldı.'],
       ['saadet', 'Savcı Bey bunları da koruma altına alacakmış. Kimse dokunamasın diye.'],
       [N, 'Saadet Hanım bileziklerden birini çıkarıp ışığa tutuyor. İçine minicik harflerle bir tarih kazınmış: 1987. Bileziği bileğine geçirip bir süre öyle bakıyor.'],
       [N, 'Notu bir kez daha düşünüyorsun. Sırası önemli.']],

@@ -61,7 +61,7 @@ export const bolum8 = {
       [N, 'Koridora çıktığınızda bankta Volkan oturuyor, yanında karnı burnunda Esra. Hülya Komiser Volkan’ı da çağırmış; kanaldaki her mesajı tek tek anlatacak.'],
       [N, 'Volkan Saadet Hanım’ı görünce ayağa kalkıyor. Ne yapacağını bilemiyor; elleri bir cebine, bir kaskına gidiyor. Bomonti’de zarfını taşıdığı amca da bu yaşlardaydı.'],
       [N, 'Saadet Hanım çantasından bir akide şekeri çıkarıp Volkan’ın avucuna koyuyor. “Bilmemek suç değil evladım” diyor. “Öğrenmemek suç.”'],
-      [N, 'Esra kocasına bakıyor, sonra sana. Gözlerinde bir soru var ve o soruyu sana soruyor: “O kadının zarfını taşıyan kocam mıydı?”']],
+      [N, 'Esra kocasına bakıyor, sonra sana. Soruyu ona değil, sana soruyor: “O kadının zarfını taşıyan kocam mıydı?”']],
       ipucu: 'Bir sorunun cevabını bilen tek kişi sensin. Ne kadarını söyleyeceğin, bir evin içine ne gireceğini belirler.',
       choices: [
         { t: '“Hayır. Volkan o kapıyı hiç çalmadı. Çalmadan döndü.”', to: 'h0d', set: 'esra_hayir' },
@@ -69,7 +69,7 @@ export const bolum8 = {
         { t: 'Volkan’a bak, cevabı ona bırak.', to: 'h0d', set: 'esra_volkan', guven: { cemo: +1 } }] },
 
     h0d: { set: 'resmi_daire', on: ['volkan'], lines: [
-      [N, 'Esra derin bir nefes alıp karnına dokunuyor. Volkan sana dönüp minnetle değil, utançla bakıyor; yalanın değil, gerçeğin yarısını söylediğini ikiniz de biliyorsunuz.', 'esra_hayir'],
+      [N, 'Esra derin bir nefes alıp karnına dokunuyor. Volkan sana utançla bakıyor. Söylediğin şey yalan değil, ama gerçeğin ancak yarısı; bunu ikiniz de biliyorsunuz.', 'esra_hayir'],
       [N, 'Esra başını sallıyor ve Volkan’ın elini tutuyor. “Eve gidince” diyor. “Hepsini.” Volkan “Hepsini” diye tekrarlıyor.', 'esra_sor'],
       [N, 'Volkan uzun süre konuşmuyor. Sonra “Üç tane taşıdım” diyor, sesi koridorda yankılanıyor. “Bu kadınınkini değil. Ama üç tane.” Esra elini çekmiyor.', 'esra_volkan'],
       [N, 'Volkan ifade odasına girerken sarı acemi kaskını Esra’nın kucağına bırakıyor.']],
@@ -107,7 +107,7 @@ export const bolum8 = {
       [N, 'Hülya’nın cevabı kısa: “Biliyoruz artık. Salı ona da bir ekip ayırdım. Teyzeye teşekkür et.”', 'gozcu_hulya'],
       [N, 'Öğleden sonra Nermin Teyze bir fotoğraf yolluyor: bulanık, ama takım elbiseli çocuk fırının önünde, telefonunda bir harita açık. Fotoğrafı Hülya’ya iletiyorsun.', 'gozcu_foto'],
       [N, 'Öğleden sonra Nermin Teyze lokantayı arayıp santrale bağırıyor: “O çocuk yine geldi! Kimse beni dinlemiyor!” Tuba telefonu kulağından uzak tutuyor.', 'gozcu_gec'],
-      [N, 'Perşembe akşamı Lezzet Durağı’nın mutfağı bir harekât merkezine dönmüş. Cemo’nun haritası tuğla duvara iğnelenmiş, mandallı ipte yüze yakın sipariş kâğıdı var.'],
+      [N, 'Perşembe akşamı Lezzet Durağı’nın mutfağı bir harekât merkezine dönmüş. Cemo’nun haritası beyaz duvara iğnelenmiş, mandallı ipte yüze yakın sipariş kâğıdı var.'],
       [N, 'Santralin başındasın. Telefonlar susmuyor. Biri az pişmiş ama yanık bir pide istiyor, biri sadece konuşmak istiyor. Ona ikram bir kâse mercimek yolluyorsun.', 'k7_santral_evet'],
       [N, 'Santralde Cemo’nun kuzeni oturuyor, telefonlar birbirine giriyor. Cemo üç kere seni arayıp “Şu adres nereydi?” diye soruyor.', 'k7_santral_hayir'],
       [N, 'Annen köşede dikiş makinesinin başında, eylemin pankartını dikiyor. Mahallede adı “kuryelerin terzisi” olmuş.'],
@@ -137,12 +137,12 @@ export const bolum8 = {
       ipucu: 'Cuma akşamı telefonlar kapalıyken mahalle sesini, ışığını ve yolunu kendi bulacak.',
       oyun: { tur: 'ara', soru: 'Santralden cuma için üç şeyi topla.', gerek: 3, hak: 3,
         noktalar: [
-          { yer: 'duvar', ad: 'Tuğla duvar', t: 'Cemo’nun haritası. İğneleri tek tek çıkarıp haritayı katlıyorsun. Mecidiyeköy’e giden yol kırmızıyla çizilmiş.' },
-          { yer: 'raf', ad: 'Kavanoz rafı', t: 'Turşu kavanozunun arkasında iki yedek pil. Tuba saklamış, “Kriz anına” diye.' },
-          { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Tezgâhın altında bir megafon. Nazmi Usta’nın doksanlardan kalma megafonu, hâlâ çalışıyor.' },
-          { yer: 'menu', ad: 'Menü tahtası', bos: true, t: 'Menü tahtasında “Kurye çorbası: cuma akşamı herkese” yazıyor. Altına biri bir kalp çizmiş.' },
-          { yer: 'tabela', ad: 'Neon tabela', bos: true, t: 'Neon tabelanın fişi sarkıyor. Cuma akşamı belki onu da kapatırlar.' },
-          { yer: 'tabure', ad: 'Bar taburesi', bos: true, t: 'Taburenin üstünde Rahim’in kaskı. İçinde bir paket kraker var.' }],
+          { yer: 'duvar', ad: 'Beyaz duvar', t: 'Cemo’nun haritası beyaz duvara iğnelenmiş. İğneleri tek tek çıkarıp haritayı katlıyorsun. Mecidiyeköy’e giden yol kırmızıyla çizilmiş.' },
+          { yer: 'raf', ad: 'Asma kattaki masa', t: 'Asma kattaki masada, peçetelik arkasında iki yedek pil. Tuba saklamış, “Kriz anına” diye.' },
+          { yer: 'tezgah', ad: 'Gri sandalye', t: 'Gri sandalyenin altında bir megafon. Nazmi Usta’nın doksanlardan kalma megafonu, hâlâ çalışıyor.' },
+          { yer: 'menu', ad: 'Askılık', bos: true, t: 'Askılıkta Nazmi Usta’nın önlüğü asılı. Cebinden bir kâğıt sarkıyor: “Kurye çorbası: cuma akşamı herkese.” Altına biri bir kalp çizmiş.' },
+          { yer: 'tabela', ad: 'Asma kat korkuluğu', bos: true, t: 'Korkuluğa dolanmış ışık zincirinin fişi sarkıyor. Cuma akşamı belki onu da kapatırlar.' },
+          { yer: 'tabure', ad: 'Kanepe', bos: true, t: 'Kanepenin üstünde Rahim’in kaskı. İçinde bir paket kraker var.' }],
         sonucMetni: { tamam: 'Harita, pil, megafon. Cuma hazır.', eksik: 'Tuba elinde bir pille koşarak geliyor. “Ben buldum!”' } },
       choices: [
         { t: 'Santrali hazırladın.', to: 'h1c', sonuc: 'tamam', set: 'g8_santral_hazir', adim: 'k8_kapat.santral' },
@@ -219,7 +219,7 @@ export const bolum8 = {
       [N, 'En altta, kocaman harflerle: “Uygulamayı kapat, kapıyı aç.”', 'pankart_tuba'],
       [N, 'En altta, kocaman harflerle: “Yavaş git. Yalnız gitme.”', 'pankart_cemo'],
       [N, 'En altta, kocaman harflerle: “Kaskını tak, aklını da tak.”', 'pankart_anne'],
-      [N, 'Tuba’nın “Çorbaya ruhsat” videosu da dönmüş. Kalabalıktan biri “Ruhsatın var mı abi?” diye bağırıyor, herkes gülüyor.', 'zabita_kayit'],
+      [N, 'Tuba’nın “Çorbaya ruhsat” videosu da dönmüş. Kalabalıktan biri “Ruhsatın var mı usta?” diye bağırıyor, herkes gülüyor.', 'zabita_kayit'],
       [N, 'Kalabalığın arasında Kapıcık kostümü giymiş biri dolaşıyor. Kafayı çıkarınca on dokuz yaşında bir üniversiteli çıkıyor; bir ajans ona günlüğü üç yüz lira vermiş, sigortasız.'],
       [N, 'Kapıcık kostümlü öğrenci kafayı koltuğunun altına alıp yanına oturuyor. “Bana hiç kimse sigortan var mı diye sormadı” diyor. “Sizin pankartı görünce aklıma geldi.”'],
       [N, 'Saat sekiz. Cemo elini kaldırıyor. Dört yüz telefonun ekranı aynı anda kararıyor.'],
@@ -256,7 +256,7 @@ export const bolum8 = {
       next: 'h4c' },
 
     h4c: { set: 'sokak', mood: 'gece', lines: [
-      [N, 'Kamera gittikten sonra Kapıcık kostümlü öğrenci yanına geliyor. Kostümün kafası koltuğunun altında, yüzü ter içinde. “Abi, ajans beni aradı” diyor. “Kostümü burada çıkarırsam paramı vermeyeceklermiş.”'],
+      [N, 'Kamera gittikten sonra Kapıcık kostümlü öğrenci yanına geliyor. Kostümün kafası koltuğunun altında, yüzü ter içinde. “Ajans beni aradı” diyor. “Kostümü burada çıkarırsam paramı vermeyeceklermiş.”'],
       [N, 'Etrafta yüzlerce telefon kamerası var. Öğrencinin turuncu kanatları rüzgârda kıpırdıyor; arkasında pankart, önünde kalabalık.'],
       [N, 'Çocuk sana bakıyor; ne yapacağını senin söylemeni bekliyor.']],
       ipucu: 'Bu meydanda en zor durumdaki kişi kostümün içindeki. Ona ne dersen o gece onun da kararı olur.',
@@ -266,7 +266,7 @@ export const bolum8 = {
         { t: '“Git abi. Bu senin kavgan değil.”', to: 'h5', set: 'kostum_git' }] },
 
     h5: { set: 'kafe', mood: 'gece', on: ['mert?k7_aksam_mert', 'selin?k7_aksam_selin', 'anne?k7_aksam_yalniz', 'nazmi'], lines: [
-      [N, 'Gece yarısı Lezzet Durağı’nda kutlama var. Santral eylem saatinde seksen dört sipariş almış; altmış yedisinin notunda “Allah razı olsun” yazıyor.', 'k7_santral_evet'],
+      [N, 'Santral o iki saatte seksen dört sipariş almış; altmış yedisinin notunda “Allah razı olsun” yazıyor.', 'k7_santral_evet'],
       [N, 'Öğrenci kostümün kafasını yere bırakıyor. Kalabalık alkışlıyor; biri kafayı alıp pankartın direğine geçiriyor. Bandajlı Kapıcık’ın yanına bir de başsız Kapıcık ekleniyor.', 'kostum_cikar'],
       [N, 'Öğrenci kafayı takıp meydanın ortasında dans etmeye başlıyor; dört yüz kurye kornayla ritim tutuyor. Video gece yarısına kadar bir milyon kez izleniyor.', 'kostum_dans'],
       [N, 'Öğrenci başını sallayıp kalabalığın arasında kayboluyor. Bir saat sonra onu metroda, kostümün kafası kucağında, uyurken gören biri fotoğrafını paylaşıyor.', 'kostum_git'],
@@ -299,7 +299,7 @@ export const bolum8 = {
         { t: '“Yazmayacağım anne. Bir kâğıt daha yeter.”', to: 'h6', set: 'vekil_yok' }] },
 
     h6: { set: 'ev', mood: 'gece', son: true, lines: [
-      [N, 'İki gece boyunca yazıyorsun. Üç sayfa çıkıyor. Annen yazım hatalarını kırmızı kalemle düzeltiyor; hemşire el yazısıyla.', 'vekil_ben'],
+      [N, 'İki gece boyunca yazıyorsun. Üç sayfa çıkıyor. Annen yazım hatalarını kırmızı kalemle, hastane formlarına yazdığı o düzgün el yazısıyla düzeltiyor.', 'vekil_ben'],
       [N, 'Cemo pazar akşamı geliyor. Sen yazıyorsun, o anlatıyor. Hakan’ın adı ilk sayfanın ilk satırında.', 'vekil_cemo'],
       [N, 'Annen başını sallıyor, e-postayı kapatıyor. “Sen yeterince yazdın zaten” diyor. “Alçının üstüne.”', 'vekil_yok'],
       [N, 'Pazartesi gece. Kapıda eyleme katılan otuz iki sözcü ve organizatörün hesabını kapatıyor. Senin hesabın da onların arasında.', '!k8_kamera_askiya'],

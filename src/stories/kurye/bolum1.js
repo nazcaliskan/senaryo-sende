@@ -82,24 +82,24 @@ export const bolum1 = {
       next: 'g1ara' },
 
     g1ara: { set: 'apartman', on: ['saadet'], lines: [
-      [N, 'İçeriden çekmecelerin açılıp kapandığını duyuyorsun. Salon küçük, tertemiz ve bir şekilde gergin.']],
+      [N, 'İçeriden çekmecelerin açılıp kapandığını duyuyorsun. Şömineli eski salon tertemiz, ama her şey olması gereken yerden biraz kaymış gibi.']],
       ipucu: 'Yalnız yaşayan biri korkunca evi de korkar. Kapıya, telefona, takvime bak.',
       oyun: { tur: 'ara', soru: 'Saadet Hanım gözlüğünü arıyor. Salona bak, bu evde ne değişmiş?', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'telefon', ad: 'Ev telefonu', t: 'Arayanlar listesinde aynı numara var: üç günde on dört kere. Hiçbiri yeğeni Cengiz değil.' },
-          { yer: 'pencere', ad: 'Pencerenin kilitleri', t: 'Pencerenin koluna iki yeni kilit takılmış, vidaları daha parlıyor. Dördüncü kattaki bir pencereye.' },
-          { yer: 'kalorifer', ad: 'Kaloriferin üstü', t: 'Kaloriferin üstünde bir takvim duruyor. Ayın on beşine “Cengiz arar” yazılmış, yanına da bir soru işareti konmuş.' },
-          { yer: 'lambader', ad: 'Lambader', bos: true, t: 'Lambaderin dibinde bir kâse akide şekeri. Bir tane alıyorsun, Pamuk seni görüyor.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Pamuk halının ortasına oturmuş, gözünü senden ayırmıyor. Bakışma yarışını o kazanıyor.' },
-          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Pencerenin üstündeki minik ampullerden biri yanmıyor. Kimse değiştirmemiş.' }],
-        sonucMetni: { tamam: 'Telefon, kilitler, takvim. Bu ev bir şeyden korkuyor.', eksik: 'Saadet Hanım gözlüğüyle dönüyor, sen hâlâ akide kâsesinin başındasın.' } },
+          { yer: 'telefon', ad: 'Şömine rafındaki telefon', t: 'Ev telefonu şömine rafında, mumların arasında duruyor. Arayanlar listesinde aynı numara var: üç günde on dört kere. Hiçbiri yeğeni Cengiz değil.' },
+          { yer: 'pencere', ad: 'Duvar pervazı', t: 'Pervazın üstüne iki kilit ambalajı sıkıştırılmış, fişi dünden. İkisi de pencere kilidi. Dördüncü kattaki bir pencere için.' },
+          { yer: 'kalorifer', ad: 'Şömine', t: 'Şöminenin ağzına bir takvim dayanmış. Ayın on beşine “Cengiz arar” yazılmış, yanına da bir soru işareti konmuş.' },
+          { yer: 'lambader', ad: 'Gümüş şamdan', bos: true, t: 'Gümüş şamdanın dibinde bir kâse akide şekeri. Bir tane alıyorsun, Pamuk seni görüyor.' },
+          { yer: 'hali', ad: 'Post halı', bos: true, t: 'Pamuk post halının ortasına oturmuş, gözünü senden ayırmıyor. Bakışma yarışını o kazanıyor.' },
+          { yer: 'isik', ad: 'Duvar süslemesi', bos: true, t: 'Duvardaki alçı çiçeğin bir yaprağı kırılmış, tozu hâlâ altında. Kimse süpürmemiş.' }],
+        sonucMetni: { tamam: 'Telefon, kilitler, takvim: bu evde biri korkuyor.', eksik: 'Saadet Hanım gözlüğüyle dönüyor, sen hâlâ akide kâsesinin başındasın.' } },
       choices: [
         { t: 'Evdeki tuhaflıkları gördün.', to: 'a3', sonuc: 'tamam', set: 'g1_ev_gordu', adim: 'k1_goz.ev' },
         { t: 'Salonda oyalandın.', to: 'a3', set: 'g1_ev_bos' }] },
 
     a3: { set: 'apartman', on: ['saadet'], lines: [
       [N, 'Saadet Hanım gözlüğünü takıp telefonu uzatıyor. Ekranda bir mesaj: “e-Devlet hesabınız askıya alınmıştır. Hesabınızı aşağıdaki bağlantıdan doğrulayınız.” Altında bir bağlantı, “hesabınız” da iki kere yanlış yazılmış.'],
-      [N, 'Kapıda iki yeni zincir, telefonda on dört arama, şimdi de bu mesaj. Hepsi aynı haftaya düşüyor.', 'g1_ev_gordu'],
+      [N, 'Pencereye yeni kilitler, telefonda on dört arama, şimdi de bu mesaj. Hepsi aynı haftada olmuş.', 'g1_ev_gordu'],
       ['saadet', 'Dün de bir bey aradı. Çok kibar biriydi. “Hanımefendi, adınıza bir işlem yapılmış, sizi koruyacağız” dedi. Ben de korktum tabii.'],
       ['saadet', 'Ama devlet adamı, yalan söyleyecek değil ya.'],
       [N, 'Ekrandaki bağlantıya bakıyorsun. Bu mesajın aynısını geçen ay Tuba’nın annesi de almıştı; tıklamış, kartından üç bin lira çekilmişti.'],
@@ -131,7 +131,7 @@ export const bolum1 = {
       ['volkan', 'Bunu kim okuyacak abi? Plazadakiler bizi haritada nokta olarak görüyor.'],
       ['cemo', 'Geçen ay Ali Bomonti’de düştü, kolu kırıldı. Kapıda ona geçmiş olsun bildirimi attı. Bandajlı Kapıcık resmiyle. Tek kuruş ödemediler.'],
       [N, 'Kimse gülmüyor. Cemo kalemi sana uzatıyor. Volkan da telefonunu.'],
-      ['volkan', 'Ben sana bir şey söyleyeyim mi? İmza atan herkesin puanı düşüyor. Ben sendika yemem, mama yerim. Esra hamile.']],
+      ['volkan', 'Sana bir şey diyeyim mi? İmza atan herkesin puanı düşüyor. Sendikayla karın doymuyor kardeşim. Esra hamile, mama parası lazım.']],
       ipucu: 'Bu kâğıdın bir kopyası mutlaka plazaya gidecek. Adının nerede durduğunu herkes bilecek.',
       choices: [
         { t: 'Kalemi al, imzanı at.', to: 'a4b', set: 'k1_dilekce_imza', guven: { cemo: +1, puan: -1 }, adim: 'k1_goz.cemo',
@@ -226,7 +226,7 @@ export const bolum1 = {
       ['selin', 'İnatçı olmasa çoktan ölmüştü. Bu mahallede inatçı olmayan yaşamıyor.', 'selin_laf'],
       [N, 'Selin ilk kez gülümsüyor, sonra hemen kediye dönüyor.', 'selin_laf'],
       [N, 'Selin şekere bakıyor, sonra sana. Kâğıdını açıp ağzına atıyor. “Bunu bir yaşlı teyzeden aldın” diyor. “Kokusundan belli.”', 'selin_seker'],
-      [N, 'Kapıdan çıkarken Selin arkandan sesleniyor: “Mamanın parasını unuttun.” Dönüyorsun, parayı uzatıyor, eli bir an elinde kalıyor.', 'selin_kac'],
+      [N, 'Kapıdan çıkarken Selin arkandan sesleniyor: “Mamanın parasını unuttun.” Dönüyorsun, parayı uzatıyor; parmakları bir an parmaklarına değiyor.', 'selin_kac'],
       [N, 'Fıstık’a binerken kliniğin camındaki kelimeye bir kez daha bakıyorsun. Gerçekten.']],
       next: 'a6' },
 
@@ -247,10 +247,10 @@ export const bolum1 = {
       ['anne', 'Yoğun olsun. Babanın istediği buydu.', 'anne_yalan'],
       [N, 'Annen kapıyı çekip çıkıyor. Kuru fasulye boğazında kalıyor.', 'anne_yalan'],
       ['anne', 'Zorlanırsın tabii. Kolay olsa herkes mühendis olurdu.', 'anne_yarim'],
-      [N, 'Annen saçını okşayıp çıkıyor. Bir şey söylemeye yaklaştın, o da bunu hissetti ama sormadı.', 'anne_yarim'],
+      [N, 'Annen saçını okşayıp kapıya gidiyor. Eşikte bir an duruyor, bir şey soracak gibi oluyor; sormuyor.', 'anne_yarim'],
       ['anne', 'Belim beni bırakmaz. Sen konuyu değiştirme ama, yakalarım.', 'anne_konu'],
       [N, 'Annen gülerek çıkıyor. Konu değişti ama kapanmadı.', 'anne_konu'],
-      [N, 'Buzdolabının kapağında annenin notu duruyor: “Kaskını tak, aklını da tak.” Gece vardiyası birde başlıyor.']],
+      [N, 'Buzdolabının kapağında annenin notu duruyor: “Kaskını tak, aklını da tak.” Annenin nöbeti sabaha kadar sürecek.']],
       next: 'a7' },
 
     a7: { set: 'apartman', mood: 'gece', on: ['mert'], lines: [
@@ -292,12 +292,12 @@ export const bolum1 = {
 
     a8: { set: 'sokak', mood: 'gece', lines: [
       [N, 'Uygulamayı açıyorsun. Puanın 4,87’den 4,79’a düşmüş. Gerekçe kısmında tek satır var: “Çorba soğuktu.”'],
-      [N, 'Kurtuluş’tan Cihangir’e kadar çorba sıcak gitti, bunu biliyorsun. Mert’in mikrofonu bile buharı duymuştur.'],
+      [N, 'Kurtuluş’tan Cihangir’e kadar çorba sıcak gitti, bunu biliyorsun. Gece ikide Mert’in kapısında bile kabın kapağı buğuluydu.'],
       [N, 'Kuryeler grubunda mesajlar art arda düşüyor. Herkesin puanı aynı gece, aynı saatte düşmüş; çoğu da dilekçeye imza atan isimler.'],
       [N, 'Sonra bir e-posta geliyor. Gönderen: Burak Yılmaz, Kapıda Bölge Operasyon. Konu: “Performansınız hakkında görüşmemiz gerekiyor.”'],
-      [N, 'Tuba’nın mesajı aklına geliyor: herkesin puanı düşmüş. Tuba, yine haklı çıktı.', 'g1_tuba_iyi'],
+      [N, 'Tuba’nın mesajı aklına geliyor: herkesin puanı düşmüş. Tuba yine haklı çıktı.', 'g1_tuba_iyi'],
       [N, 'İmzanı attığın gün, aynı gece. Tesadüf olamayacak kadar hızlı.', 'k1_dilekce_imza'],
-      [N, 'İmza atmadığın hâlde puanın düştü. Demek ki sistem kimin tarafında olduğuna bakmıyor, kimin yanında durduğuna bakıyor.', 'k1_dilekce_ret']],
+      [N, 'İmza atmadığın hâlde senin puanın da düştü. Demek ki liste imzaya göre yapılmamış; benzinlikte kiminle oturduğuna bakılmış.', 'k1_dilekce_ret']],
       ipucu: 'Algoritmaya itiraz etmek bir formdur. Kime yazdığın ise bir karardır.',
       choices: [
         { t: 'İtiraz formunu doldur. “Çorba sıcaktı.”', to: 'a9', set: 'itiraz_et', guven: { puan: +1 } },
@@ -308,7 +308,7 @@ export const bolum1 = {
       [N, 'İtiraz formuna “Çorba sıcaktı” yazıp gönderiyorsun. Otomatik cevap anında geliyor: “Geri bildiriminiz için teşekkürler şampiyon!”', 'itiraz_et'],
       [N, 'Grup bir dakika susuyor. Sonra Cemo yazıyor: “Hepimizde düştü. Cumartesi konuşacağız. Kimse tek başına itiraz etmesin.”', 'cemoya_yaz'],
       [N, 'Bir sipariş daha alıyorsun, sonra bir tane daha. Eve döndüğünde saat dört.', 'sus_devam'],
-      [N, 'Saat dördü on geçe yatağa uzanırken telefonun yeniden titriyor. Lezzet Durağı’nın sipariş sisteminden bir not düşmüş; siparişi veren Saadet Hanım.'],
+      [N, 'Saat dördü on geçe yatağa uzanırken telefonun yeniden titriyor. Lezzet Durağı’nın sipariş sisteminden bir not düşmüş, siparişi veren Saadet Hanım.'],
       [N, 'Telefonu yatağın kenarına bırakıp tavana bakıyorsun. Feriköy sessiz; aşağıda bir çöp kamyonu geçiyor, sonra bir martı bağırıyor.'],
       [N, 'Sipariş boş, not kısmında büyük harflerle tek bir satır var.'],
       [N, '“SAVCI OLDUĞUNU SÖYLEDİ. KORKTUM.”']],

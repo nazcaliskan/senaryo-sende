@@ -47,10 +47,10 @@ export const bolum5 = {
     e0b: { set: 'apartman', on: ['saadet'], lines: [
       [N, 'Saadet Hanım uzun süre bir şey demiyor. Sonra gözlüğünü çıkarıp masaya bırakıyor ve ellerini yüzüne kapatıyor.', 'k5_ankara_soyle'],
       ['saadet', 'Kırk yıl çocuklara yalanı nasıl anlarsınız diye ders verdim. Bir ses beni bir haftada aldı götürdü.', 'k5_ankara_soyle'],
-      [N, 'Cebinden harcamadığın zarfları çıkarıp masaya diziyorsun. Yirmi üç tane, hepsinin üstünde “Merci” yazıyor. Saadet Hanım zarflara bakıp ağlarken bir yandan gülüyor.', 'k5_ankara_soyle'],
+      [N, 'Cebinden harcamadığın zarfları çıkarıp masaya diziyorsun. Yirmi üç tane, hepsinin üstünde “Merci” yazıyor. Saadet Hanım zarflara bakıyor; hem ağlıyor hem gülüyor.', 'k5_ankara_soyle'],
       [N, 'Parayı ve bilezikleri birlikte gardırobun üst rafına, çarşafların arasına koyuyorsunuz. Saadet Hanım kapıyı kilitleyip zinciri takıyor. “Yarın kimseye açmayacağım” diyor.', 'k5_ankara_soyle'],
       ['saadet', 'Merci. Teşekkür ederim. Yolun açık olsun. Dikkat et, Ankara uzak.', 'k5_ankara_oyna'],
-      [N, 'Kutuyu ve zarfları çantana koyuyorsun. Çanta hiç bu kadar ağır olmamıştı. Seksen iki basamağı inerken her adımda bir yalanın daha ağırlığını hissediyorsun.', 'k5_ankara_oyna'],
+      [N, 'Kutuyu ve zarfları çantana koyuyorsun. Çanta hiç bu kadar ağır olmamıştı. Seksen iki basamağı inerken çantanın kayışı omzuna gömülüyor.', 'k5_ankara_oyna'],
       [N, 'Nazmi Usta mutfağın arkasındaki eski çelik kasayı açıyor, hiçbir şey sormadan çantayı içine koyuyor. “Kimin?” bile demiyor. Kepçeyi tencereye bir kere vuruyor.', 'k5_ankara_oyna'],
       [N, 'Akşam eve dönerken yarın saat üçü düşünüyorsun. Kırmızı ceketli biri, bir zil, bir şifre.']],
       next: 'e0c' },
@@ -70,13 +70,13 @@ export const bolum5 = {
       [N, 'Bir saat konuşuyorsunuz. Saadet Hanım sana Rauf’la tanıştıkları vapuru anlatıyor, sonra bir Fransız şarkısının ilk iki dizesini mırıldanıyor. Bir yerde sesi kesiliyor; uyumuş. Telefonu kapatmıyorsun.', 'gece_kal'],
       [N, 'Telefonun öbür ucundan terliklerin sesi geliyor, sonra zincirin şıkırtısı. “İkisi de takılı” diyor Saadet Hanım. “Ama kalbimin zinciri yok yavrum.”', 'gece_kilit'],
       [N, 'Saadet Hanım “Peki” diyor, ama sesinden uyumayacağını anlıyorsun. Telefonu kapatınca uzun süre tavana bakıyorsun.', 'gece_uyu'],
-      [N, 'Sabah annen nöbetten dönmeden evden çıkıyorsun. Kapının önünde, buzdolabının notu hâlâ duruyor: “Kaskını tak, aklını da tak.”']],
+      [N, 'Sabah annen nöbetten dönmeden evden çıkıyorsun. Buzdolabındaki not hâlâ yerinde: “Kaskını tak, aklını da tak.”']],
       next: 'e1' },
 
     e1: { set: 'kafe', on: ['nazmi', 'tuba', 'mert?yagmur_mert', 'selin?yagmur_selin'], lines: [
       [N, 'Perşembe sabahı Lezzet Durağı. Tuba elinde sabahın ilk çay tepsisi, sana bakıp “Venüs ikizlerde” diyor. “Kaos günü.”'],
       [N, 'Nazmi Usta tezgâhın arkasından seni süzüyor. Dün akşam kasasına koyduğu çantayı hâlâ sormadı.', 'k5_ankara_oyna'],
-      [N, 'Saat üçü Nazmi Usta’ya anlatmak için kendini zorluyorsun. Usta mahalleyi tanıyor, polisi de tanıyor; ama inanması için bir şey görmesi gerek.'],
+      [N, 'Saat üçü Nazmi Usta’ya anlatman lazım. Usta mahalleyi tanıyor, polisi de tanıyor; ama inanması için bir şey görmesi gerek.'],
       ['nazmi', 'Hoca’nın derdi neyse söyle aslanım. Ama ispatıyla söyle. Mahallede laf çok, ispat az.']],
       next: 'g5kanit' },
 
@@ -138,7 +138,7 @@ export const bolum5 = {
       [N, 'Kadın bir an duraksıyor, sonra “Haklı!” diye bağırıyor. Yorumlar ikiye bölünüyor. Dört yıldız, bir de “cesur kurye” notu.', 'yayin_laf'],
       [N, 'Kadın arkandan “Utangaç kuryemiz!” diye sesleniyor. İki bin kişi seni sırtından görüyor.', 'yayin_git'],
       [N, 'Sıradaki kapıda bir papağan karşılıyor seni. Kafesinden “Kurye geldi! Bahşiş yok!” diye bağırıyor. Ev sahibi utanıp yirmi lira uzatıyor; papağan yine “Bahşiş yok!” diyor.'],
-      [N, 'Saat yarım. Benzinliğin önünden geçerken tanıdık bir kahkaha duyuyorsun.']],
+      [N, 'Saat on iki buçuk. Lezzet Durağı’nın önünden geçerken içeriden tanıdık bir kahkaha duyuyorsun.']],
       next: 'e1e' },
 
     e1e: { set: 'kafe', on: ['cemo', 'nazmi'], lines: [
@@ -228,7 +228,7 @@ export const bolum5 = {
         { t: '“Cemo’yu arayın. Rehberde Kardeşim diye kayıtlı.”', to: 'e6', set: 'ilk_cemo', guven: { cemo: +1 } }] },
 
     e6: { set: 'hastane', on: ['anne'], lines: [
-      [N, 'Kadın annenin numarasını çeviriyor. Annen telefonda tek bir şey soruyor: “Kafası nasıl?” Sonra “Geliyoruz” diyen ambulansın sesi.', 'ilk_anne'],
+      [N, 'Kadın annenin numarasını çeviriyor. Annen telefonda tek bir şey soruyor: “Kafası nasıl?” Sonra uzaktan bir ambulans sireni yaklaşıyor.', 'ilk_anne'],
       [N, 'Kadın Saadet Hanım’ı arıyor. Saadet Hanım’ın sesi telefondan bile duyuluyor: “Açmayacağım! Kimseye açmayacağım! Sen iyi misin yavrum?”', 'ilk_saadet'],
       [N, 'Kadın Cemo’yu arıyor. Cemo yedi dakikada geliyor; kaskını çıkarmadan yanına diz çöküp Fıstık’ı kaldırıyor, sonra seni.', 'ilk_cemo'],
       [N, 'Şişli’deki devlet hastanesinin acili. Sol bileğinde çatlak, dizinde altı dikiş. Altı hafta alçı, motor yok. Fıstık’ın ön çatalı eğrilmiş, bir çekici onu Kâğıthane’ye götürüyor.'],
@@ -271,7 +271,7 @@ export const bolum5 = {
       [N, 'Akşam dokuza doğru koridorda topuklu ayakkabı sesleri duyuluyor. Kırklarında, saçı sıkı bir topuz, elinde Lezzet Durağı’nın termosu olan bir kadın kapıda duruyor.', 'g5_usta_ikna'],
       [N, 'Akşam dokuza doğru kapıda sivil giyimli bir kadın beliriyor. Nazmi Usta yine de aramış; kadın kendini Şişli Emniyeti’nden Hülya Aydın diye tanıtıyor.', 'g5_usta_suphe'],
       ['hulya', 'Nazmi Usta’nın çorbasını on yıldır içerim, ilk defa bir ricası oldu. Kısa konuşacağım. Saat üçte o kapıya gelen kuryeyi gördün mü?'],
-      [N, 'Annen sandalyesinden kalkıp kadının önünde duruyor. “Çocuğum ameliyattan yeni çıktı” diyor. Hülya başını sallıyor, ama gitmiyor.']],
+      [N, 'Annen sandalyesinden kalkıp kadının önünde duruyor. “Çocuğumun kolu daha yeni alçıya alındı” diyor. Hülya başını sallıyor, ama gitmiyor.']],
       ipucu: 'Bir polise bir isim söylemek, o ismin sahibinin hayatını değiştirir. Söylememek de.',
       choices: [
         { t: '“Görmedim. Ama motoru biliyorum: siyah, arkası kutulu, çamurluğunda mavi bir biberon.”', to: 'e7', set: 'hulya_motor' },
