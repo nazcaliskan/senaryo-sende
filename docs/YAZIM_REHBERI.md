@@ -36,6 +36,23 @@ kararlarım hikâyenin sonunu bariz şekilde değiştirmeli."
 - Her son, oyuncunun en az 3 büyük kararına **adıyla** gönderme yapan koşullu satırlar içerir ("O gün maili silmeseydin...").
 - Var olan son kimlikleri (koleksiyon) korunur; yeni sonlar eklenebilir, koşulları değişebilir.
 
+### Ses arşivi: ElevenLabs kayıtları boşa gitmez
+- Üretilmiş hiçbir ses dosyası silinmez, manifestten çıkarılmaz (test denetler). Hikâyeyi baştan yazınca eski satırın
+  kaydı **arşivde** kalır: `scripts/ses_arsivi.json` her kaydın sesini (voice_id), anlatıcı/karakter türünü, metnini,
+  süresini ve cümlelerinin dosya içindeki başlangıç-bitiş saniyesini tutar (cümle araları ffmpeg sessizlikleriyle bulunur).
+- Oyun bir satırı şöyle seslendirir: **aynı sesle** normalleştirilmiş metni aynı kayıt varsa (herhangi bir hikâyeden) o
+  dosya; yoksa satırın **her cümlesi** aynı sesle arşivde varsa cümleler sırayla. Tek cümlesi bile eksik satır sessizdir
+  (yarım ses yok, kelime birleştirme yok). Büyük/küçük harf, tırnak, kesme işareti, virgül ve boşluk farkı önemsizdir;
+  soru (?), ünlem (!) ve düz cümle sonu ayrıdır; `{ad}` gibi yer tutuculu cümle hiçbir kayda eşleşmez.
+- Anlatıcı kaydı, anlatıcısı aynı sesle olan bütün hikâyelerde (ör. Gündelik Hayat'ın hepsi GÖZDE) kullanılır; karakter
+  kaydı aynı ses verilmiş her karakterde.
+- **Eski seslendirilmiş bir cümle yerine uyuyorsa, onun ifadesini aynen kullan.** Satır ücretsiz sesli olur. Yakın
+  arşiv cümlelerini görmek için: `node scripts/ses-kapsam.mjs --oneri <hikâye> [--bolum N]`.
+- Kapsam: `node scripts/ses-kapsam.mjs [--bolum] [hikâye]` (bölüm başına satır/cümle düzeyinde sesli satır),
+  `node scripts/ses-kapsam.mjs --eksik [--liste]` (hâlâ üretilmesi gereken satırlar; yalnızca kullanıcı onay verince
+  `node scripts/seslendir.mjs <hikâye> --uret` bunları üretir ve arşive ekler). Metin değişince 🎧 dizini:
+  `node scripts/sesli-dizin.mjs`.
+
 
 Bu oyunda bir "hikâye", oyuncunun başrolde olduğu, kararlarla dallanan bir dizidir. Bu rehber hem kullanıcının
 kurallarını hem de veri biçimini anlatır. Örnek dosyalar: `src/stories/yali/bolum2.js` (biçim açıklaması başında),

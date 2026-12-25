@@ -5,6 +5,9 @@
 //                                        node scripts/seslendir.mjs --sira --uret     (öncelik sırasındaki bütün hikâyeler)
 // Anlatıcı sesi: src/audio/anlatici_sesleri.js (türe göre profil). Karakter sesi: src/audio/karakter_sesleri.js (ESLEME).
 // Çıktı: public/ses/<hikâye>/<kimlik>.mp3 ve manifest.json { kimlik: dosya }. Var olan dosyalar yeniden üretilmez.
+// Ses arşivi (src/audio/ses_arsivi.js): aynı sesle satırın tamamı ya da her cümlesi arşivde varsa (başka hikâyeden,
+// eski metinden) satır üretilmez; "eksik" yalnızca arşivle karşılanamayan satırlardır (node scripts/ses-kapsam.mjs --eksik).
+// Üretimden sonra yeni kayıtlar arşive eklenir (scripts/ses-arsivi.mjs --kur) ve 🎧 dizini yenilenir (sesli-dizin.mjs).
 // Kimlik: anlatıcı satırında satirKimligi(metin), karakter satırında satirKimligi(anahtar + '|' + metin) (src/audio/anlatici.js).
 // Seslendirilmeyenler: {ad} gibi oyuncuya göre değişen yer tutuculu satırlar (tarayıcı TTS'e kalır) ve telefon
 // ekranındaki (n.tel) karakter mesajları (yazışma; balon olarak görünür).
@@ -19,6 +22,7 @@ import { N } from '../src/stories/_ortak.js';
 import { profilAnahtari, PROFILLER } from '../src/audio/anlatici_sesleri.js';
 import { karakterSesi, karakterAyari } from '../src/audio/karakter_sesleri.js';
 import { satirKimligi, ttsTemizle } from '../src/audio/anlatici.js';
+import { satirDurumu } from './ses-kapsam.mjs';
 
 export const MODEL = 'eleven_turbo_v2_5';
 export const BICIM = 'mp3_22050_32';
@@ -61,7 +65,7 @@ async function main() {
   for (const w of dunyalar) {
     const satirlar = seslenecekSatirlar(w, bolum), dir = path.join('public/ses', w.id), mf = path.join(dir, 'manifest.json');
     const manifest = oku(mf, {});
-    const eksik = [...satirlar].filter(([id]) => !manifest[id] || !fs.existsSync(path.join(dir, manifest[id])));
+    const eksik = [...satirlar].filter(([id, x]) => (!manifest[id] || !fs.existsSync(path.join(dir, manifest[id]))) && !satirDurumu(w, [x.k, x.t], manifest).plan);
     const harf = eksik.reduce((s, [, x]) => s + x.metin.length, 0); topEksik += harf;
     const anl = [...satirlar.values()].filter(x => x.k === N).length;
     console.log(`${w.id.padEnd(10)}${bolum ? ' b' + bolum : ''}: ${satirlar.size} satır (${anl} anlatıcı, ${satirlar.size - anl} karakter), eksik ${eksik.length} satır / ${harf} karakter (~${Math.round(harf * 0.2)} kredi)`);
@@ -110,5 +114,10 @@ async function main() {
     kaydet();
     console.log(`${w.id}: ${n} dosya, ${kredi} kredi · toplam ${harcama.toplam}`);
   }
+  // yeni kayıtlar arşive (metin, ses, süre, cümle sınırları) ve 🎧 dizinine
+  const { kur, dizinleriYaz } = await import('./ses-arsivi.mjs');
+  dizinleriYaz(await kur());
+  const { sesliDizin, dosyaMetni } = await import('./sesli-dizin.mjs');
+  fs.writeFileSync('src/audio/sesli_dizin.js', dosyaMetni(sesliDizin()));
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) await main();

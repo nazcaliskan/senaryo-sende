@@ -52,6 +52,68 @@ test('seslendirme: mp3 dosyaları çalar (iOS: <audio>, masaüstü: Web Audio), 
   } finally { await tarayici.close(); await sv.kapat(); }
 });
 
+// Ses arşivi (cümle düzeyi): satırın iki cümlesi iki ayrı kayıttan, sırayla çalar. iOS kimliğinde <audio> (parçanın
+// başına sarar, sonunda durur, sonraki dosyaya geçer), masaüstünde Web Audio (AudioBufferSource.start(t, baş, süre)).
+async function cumleDuzeyi(tarayici, sv, cihaz, metin) {
+  const sayfa = await sayfaAc(tarayici, cihaz, { ayar: { muzik: 0, efekt: 0 }, initScript: tts });
+  const mp3 = [];
+  sayfa.on('response', r => { if (/\/ses\/[^/]+\/[0-9a-f]{8}\.mp3/.test(r.url())) mp3.push([r.url(), r.status()]); });
+  // Oyun yüklenmeden, yalnızca ses modülüyle boş bir sayfa: oyunun yükleme işi zamanlayıcıları geciktirmesin.
+  await sayfa.goto(sv.adres + 'sw.js');
+  await sayfa.evaluate(async () => { window.__m = await import('/src/audio/anlatici.js'); });
+  await (cihaz === 'masaustu' ? sayfa.mouse.click(5, 5) : sayfa.touchscreen.tap(5, 5));   // ses kilidi
+  const r = await sayfa.evaluate(async metin => {
+    const m = window.__m;
+    await m.anlaticiHazirla('yali');
+    const plan = m.satirPlani('yali', '*', metin), once = Object.assign({}, m.sesIstatistik), t0 = performance.now();
+    const caldi = m.anlaticiOku('yali', metin, metin);
+    let konusma = 0, orangor = 0;
+    while (performance.now() - t0 < 25000) {
+      await new Promise(r => setTimeout(r, 50));
+      const k = m.okumaKonumu(); if (k && k.oran > 0 && k.oran < 1) orangor++;
+      if (m.anlaticiKonusuyor()) konusma = performance.now() - t0; else if (performance.now() - t0 > 600) break;
+    }
+    return { plan, caldi, konusma, orangor, once, sonra: Object.assign({}, m.sesIstatistik), tts: window.__tts };
+  }, metin);
+  await sayfa.context().close();
+  return { ...r, mp3 };
+}
+
+test('ses arşivi: kaydı olmayan satır, cümleleri başka kayıtlarda varsa cümle cümle çalar (iOS ve masaüstü)', async t => {
+  const tarayici = await tarayiciAc();
+  if (!tarayici) { t.skip('Playwright/chromium yok'); return; }
+  const { readFileSync } = await import('node:fs');
+  const { satirAnahtar, cumleAnahtari } = await import('../src/audio/ses_arsivi.js');
+  const { konusanSesi } = await import('../src/audio/anlatici.js');
+  // yali anlatıcısının arşivinden, iki farklı kayıttan, cümle bölmeli iki cümle: birlikte hiçbir kayıtta yok
+  const d = JSON.parse(readFileSync(new URL('../public/ses/dizin/' + konusanSesi('yali', '*') + '.json', import.meta.url), 'utf8'));
+  const kayitlar = JSON.parse(readFileSync(new URL('../scripts/ses_arsivi.json', import.meta.url), 'utf8')).kayitlar;
+  const adaylar = kayitlar.filter(k => k.tur === 'a' && k.hikaye === 'yali' && k.cumleler && k.cumleler.length > 1)
+    .map(k => [k.cumleler[1][0], k.dosya]).filter(([c]) => { const x = d.c[cumleAnahtari(c)]; return x && x[1] > 0.3 && c.length > 25; });
+  const [a, b] = [adaylar[0], adaylar.find(x => x[1] !== adaylar[0][1])];
+  const metin = a[0] + ' ' + b[0];
+  assert.equal(d.s[satirAnahtar(metin)], undefined);
+  const sv = await sunucuAc();
+  try {
+    for (const cihaz of ['telefon', 'masaustu']) {
+      const r = await cumleDuzeyi(tarayici, sv, cihaz, metin);
+      t.diagnostic(cihaz + ': ' + JSON.stringify({ plan: r.plan, konusma: Math.round(r.konusma), orangor: r.orangor, ist: r.sonra, mp3: r.mp3.length }));
+      assert.equal(r.plan && r.plan.tur, 'cumle');
+      assert.equal(r.plan.parcalar.length, 2);
+      assert.equal(r.caldi, true);
+      assert.equal(r.sonra.cumle - r.once.cumle, 1, 'cümle düzeyinde çalındı');
+      const beklenen = r.plan.parcalar.reduce((t, p) => t + p.son - p.bas, 0.3) / (cihaz === 'telefon' ? 1.25 : 1) * 1000;
+      assert.ok(r.konusma > beklenen * 0.7 && r.konusma < beklenen + 1500, `iki parça da çaldı (${Math.round(r.konusma)} ms, beklenen ~${Math.round(beklenen)})`);
+      assert.equal(r.sonra.zamanAsimi, r.once.zamanAsimi, 'güvenlik zaman aşımına düşmedi (parçalar kendiliğinden bitti)');
+      assert.equal(r.sonra.hata, r.once.hata);
+      assert.ok(r.orangor > 3, 'ağız için okuma konumu ilerledi');
+      if (cihaz === 'telefon') assert.equal(r.sonra.html - r.once.html, 1); else assert.equal(r.sonra.webaudio - r.once.webaudio, 1);
+      assert.ok(new Set(r.mp3.map(([u]) => u.split('/').pop())).size >= 2 && r.mp3.every(([, s]) => s === 200 || s === 206), JSON.stringify(r.mp3));
+      assert.equal(r.tts, 0);
+    }
+  } finally { await tarayici.close(); await sv.kapat(); }
+});
+
 test('kaynak: tarayıcı konuşma sentezi kodda kullanılmıyor', async () => {
   const { readFileSync } = await import('node:fs');
   for (const f of ['../src/audio/anlatici.js', '../src/engine/dialog.js', '../src/audio/ses.js']) {

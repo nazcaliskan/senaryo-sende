@@ -1,10 +1,14 @@
 import { ayar } from '../engine/progress.js';
 import { fmt } from '../avatar/profil.js';
+import { planBul, sesAnahtari, OZEL_SES, CUMLE_ARASI, DIZIN_KLASOR, planSuresi } from './ses_arsivi.js';
+import { PROFILLER, profilAnahtari } from './anlatici_sesleri.js';
+import { karakterSesi, ESLEME } from './karakter_sesleri.js';
 
 // Seslendirme: anlatıcı ve karakter satırlarının önceden üretilmiş (ElevenLabs) ses dosyaları çalınır.
-// Dosyalar public/ses/<hikâye id>/ altında; manifest.json { satır kimliği: dosya adı } (scripts/seslendir.mjs üretir).
-// Kimlik: anlatıcı satırında satirKimligi(metin), karakter satırında satirKimligi(anahtar + '|' + metin).
-// Dosyası olmayan satır sessiz kalır (altyazı + ağız hareketi). Tarayıcının konuşma sentezi (speechSynthesis, robotik
+// Dosyalar public/ses/<hikâye id>/ altında. Hangi satırın hangi kayıtla çalınacağını ses arşivi belirler
+// (src/audio/ses_arsivi.js): bölüm açılırken hikâyenin anlatıcı ve karakter seslerinin dizinleri (public/ses/dizin/)
+// yüklenir; satır, aynı sesle aynı metni taşıyan bir kayıtla (herhangi bir hikâyeden) ya da her cümlesi aynı sesle
+// arşivde varsa cümle cümle çalınır. Kaydı olmayan satır sessiz kalır (altyazı + ağız hareketi). Tarayıcının konuşma sentezi (speechSynthesis, robotik
 // ses) hiç kullanılmaz.
 // Ayarlar: ayar.seslendirme === false ya da ayar.anlatici (düzey) 0 ise hepsi susar.
 //
@@ -12,13 +16,13 @@ import { fmt } from '../avatar/profil.js';
 // zil düğmesi sessizde Web Audio susar, decodeAudioData hatası, yavaş ağ) anlatıcı satırı tarayıcı TTS'ine düşüyordu;
 // seslendirilmemiş bölümlerde (2-10) bütün anlatım TTS idi. TTS kaldırıldı. Şimdi:
 //   - iOS'ta dosyalar <audio> öğesiyle çalınır (medya oturumu zil düğmesinden etkilenmez); diğerlerinde Web Audio,
-//   - manifest bölüm açılırken yüklenir; satır manifestten önce gelirse en çok MANIFEST_BEKLE kadar beklenir,
+//   - ses dizinleri bölüm açılırken yüklenir; satır dizinden önce gelirse en çok MANIFEST_BEKLE kadar beklenir,
 //   - ilk dokunuşta AudioContext açılır, sessiz tampon ve sessiz <audio> çalınır (iOS kilidi), Safari'de
 //     navigator.audioSession 'playback' yapılır (zil düğmesi sessizdeyken de duyulur),
 //   - Web Audio çözemezse ya da bağlam açılmazsa aynı dosya <audio> ile çalınır; o da olmazsa satır sessiz akar,
 //   - her çalmanın güvenlik zaman aşımı vardır (süre + 1,5 sn; süre bilinmiyorsa metin uzunluğundan): ses bitti
 //     olayı gelmese de satır asla sonsuza dek beklemez.
-const manifestler = {}, hazir = {};
+const dizinSoz = {}, dizinler = {}, hazir = {}, planlar = new Map();
 const MANIFEST_BEKLE = 2500, GUVENLIK_PAYI = 1.5;
 
 // Satır kimliği: metnin FNV-1a özeti (betik de aynısını kullanır).
@@ -37,20 +41,37 @@ export const SES_HIZI = 1.25;
 export const sesHizi = () => (ayar.anlatim === 'tam' ? 1 : SES_HIZI);
 
 // Testler ve tanı için: hangi yolla kaç satır çalındı.
-export const sesIstatistik = { webaudio: 0, html: 0, hata: 0, sessiz: 0, zamanAsimi: 0, son: null, sonYol: null };
+// satir: satır düzeyinde (bütün kayıt), cumle: cümle düzeyinde (arşivden cümle cümle) çalınan satır sayısı.
+export const sesIstatistik = { webaudio: 0, html: 0, hata: 0, sessiz: 0, zamanAsimi: 0, satir: 0, cumle: 0, son: null, sonYol: null };
 
-// Hikâyenin manifestini yükler (bölüm açılırken çağrılır); söz, manifest geldiğinde (ya da yoksa boş) çözülür.
+// Konuşanın ses dizini anahtarı: anlatıcıda hikâyenin anlatıcı sesi, karakterde kadrodaki sesi (yoksa null).
+export function konusanSesi(w, k) {
+  const id = idOf(w); if (!id) return null;
+  if (k === '*') { const p = PROFILLER[profilAnahtari(w)]; return p ? sesAnahtari('a', p.elevenlabs.id) : null; }
+  const v = karakterSesi(id, k); return v ? sesAnahtari('k', v, OZEL_SES[id + '.' + k]) : null;
+}
+function dizinYukle(a) {
+  if (!dizinSoz[a]) dizinSoz[a] = fetch('./' + DIZIN_KLASOR + '/' + a + '.json').then(r => (r.ok ? r.json() : null)).catch(() => null).then(d => (dizinler[a] = d || { d: [], s: {}, c: {} }));
+  return dizinSoz[a];
+}
+// Hikâyenin ses dizinlerini yükler (bölüm açılırken çağrılır); söz, hepsi geldiğinde (ya da yoksa boş) çözülür.
 export function anlaticiHazirla(w) {
   const id = idOf(w); if (!id) return Promise.resolve({});
   kilitHazirla();
-  if (!manifestler[id]) manifestler[id] = fetch('./ses/' + id + '/manifest.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(m => (hazir[id] = m || {}));
-  return manifestler[id];
+  const anahtarlar = new Set([konusanSesi(w, '*'), ...Object.keys(ESLEME[id] || {}).map(k => konusanSesi(w, k))].filter(Boolean));
+  const soz = Promise.all([...anahtarlar].map(dizinYukle)).then(() => (hazir[id] = true));
+  return soz;
 }
-// Satırın ses dosyasının adresi (yoksa null). k: konuşan ('*' anlatıcı), metin: ham satır metni.
-export function satirSesi(w, k, metin) {
-  const id = idOf(w), m = hazir[id], dosya = m && metin && m[satirAnahtari(k, metin)];
-  return dosya ? './ses/' + id + '/' + dosya : null;
+// Satırın çalma planı (src/audio/ses_arsivi.js planBul): { tur: 'satir'|'cumle', parcalar: [{ url, bas, son }] } ya da null.
+export function satirPlani(w, k, metin) {
+  const a = konusanSesi(w, k), d = a && dizinler[a]; if (!d || !metin) return null;
+  const an = a + '|' + metin; if (planlar.has(an)) return planlar.get(an);
+  const p = planBul(d, metin), plan = p && { tur: p.tur, parcalar: p.parcalar.map(x => ({ url: './ses/' + x.dosya, bas: x.bas, son: x.son })) };
+  planlar.set(an, plan); if (planlar.size > 400) planlar.delete(planlar.keys().next().value);
+  return plan;
 }
+// Satırın (ilk) ses dosyasının adresi (yoksa null). k: konuşan ('*' anlatıcı), metin: ham satır metni.
+export function satirSesi(w, k, metin) { const p = satirPlani(w, k, metin); return p ? p.parcalar[0].url : null; }
 
 // ---- Web Audio çalıcı ----
 const webAudio = typeof window !== 'undefined' && !!(window.AudioContext || window.webkitAudioContext);
@@ -65,7 +86,7 @@ function baglam() {
   document.addEventListener('visibilitychange', () => {
     if (!sctx) return;
     if (document.hidden) { sctx.suspend().catch(() => {}); if (calan && calan.el && !calan.el.paused) { calan.el.pause(); calan.gizliDurdu = true; } }
-    else { sctx.resume().catch(() => {}); if (calan && calan.el && calan.gizliDurdu) { calan.gizliDurdu = false; calan.el.play().catch(() => {}); } }
+    else { sctx.resume().catch(() => {}); if (calan && calan.el && calan.gizliDurdu) { calan.gizliDurdu = false; if (calan.devam) calan.devam(); else calan.el.play().catch(() => {}); } }
   });
   return sctx;
 }
@@ -118,12 +139,14 @@ function yukle(url) {
   if (tamponlar.size > EN_COK) { const eski = [...tamponlar.entries()].sort((a, b) => a[1].t - b[1].t)[0]; if (eski[0] !== url) tamponlar.delete(eski[0]); }
   return p;
 }
-// Sonraki satırın sesini önceden indir (satır: [konuşan, metin]).
+// Sonraki satırın sesini (cümle planında bütün parçaların dosyalarını) önceden indir (satır: [konuşan, metin]).
 export function seslendirmeOnYukle(w, satir) {
   if (!satir || !duzey()) return;
-  const url = satirSesi(w, satir[0], satir[1]); if (!url) return;
-  if (elTercih()) { if (!onIndirilen.has(url)) { onIndirilen.add(url); fetch(url).then(r => r.arrayBuffer()).catch(() => onIndirilen.delete(url)); } return; }   // HTTP önbelleği ısınsın
-  if (sctx) yukle(url).catch(() => {});
+  const plan = satirPlani(w, satir[0], satir[1]); if (!plan) return;
+  for (const url of new Set(plan.parcalar.map(p => p.url))) {
+    if (elTercih()) { if (!onIndirilen.has(url)) { onIndirilen.add(url); fetch(url).then(r => r.arrayBuffer()).catch(() => onIndirilen.delete(url)); } continue; }   // HTTP önbelleği ısınsın
+    if (sctx) yukle(url).catch(() => {});
+  }
 }
 
 // Metin uzunluğundan konuşma süresi tahmini (sn): süre bilinmeyen çalmalarda güvenlik zaman aşımı için.
@@ -145,69 +168,106 @@ function guvenlikKur(no, sn) {
   };
   calan.gT = setTimeout(bak, (sn + GUVENLIK_PAYI) * 1000);
 }
-// <audio> ile çal (Web Audio yoksa, çözülemediyse ya da bağlam açılamadıysa).
-function elCal(no, url, v, vazgec) {
+// <audio> ile çal (Web Audio yoksa, çözülemediyse ya da bağlam açılamadıysa). Cümle planında parçalar sırayla:
+// parçanın başına sarılır, sonuna gelince durulur, kısa bir aradan sonra sonraki parça (gerekirse başka dosya) çalınır.
+function elCal(no, plan, v, vazgec) {
   if (!calan || calan.no !== no) return;
   const el = yedekOge(); if (!el) { vazgec(); return; }
   clearInterval(solmaT);
-  const bitti = () => { if (calan && calan.no === no) { clearTimeout(calan.gT); calan = null; } };
+  const P = plan.parcalar, hiz = sesHizi();
+  const bitti = () => { if (calan && calan.no === no) { clearTimeout(calan.gT); clearInterval(calan.izT); calan = null; } };
   try {
-    el.onended = bitti; el.onerror = () => { if (calan && calan.no === no) vazgec(); };
-    const hiz = sesHizi();
-    el.onloadedmetadata = () => { if (calan && calan.no === no && isFinite(el.duration) && el.duration > 0) { calan.sure = el.duration / hiz; guvenlikKur(no, el.duration / hiz); } };
+    el.onerror = () => { if (calan && calan.no === no) vazgec(); };
     try { el.preservesPitch = true; el.webkitPreservesPitch = true; el.defaultPlaybackRate = hiz; } catch (e) { /* eski tarayıcı */ }
-    el.muted = false; el.volume = v; el.src = url; el.currentTime = 0;
-    try { el.playbackRate = hiz; } catch (e) { /* eski tarayıcı */ }
-    calan.el = el; calan.bas = 0; calan.yol = 'html';
-    guvenlikKur(no, sureTahmini(calan.metin) + YUKLE_SINIR / 1000);
-    const p = el.play();
-    const basladi = () => { if (calan && calan.no === no) { sesIstatistik.html++; sesIstatistik.son = url; sesIstatistik.sonYol = 'html'; } };
-    if (p && p.then) p.then(basladi, () => { if (calan && calan.no === no) vazgec(); }); else basladi();
+    el.muted = false; el.volume = v;
+    Object.assign(calan, { el, bas: 0, yol: 'html', pi: 0, gecen: 0 });
+    if (plan.tur === 'cumle') { calan.toplam = planSuresi(plan); calan.sure = calan.toplam / hiz; }
+    guvenlikKur(no, (plan.tur === 'cumle' ? calan.sure : sureTahmini(calan.metin)) + YUKLE_SINIR / 1000);
+    let ilk = true;
+    const baslat = i => {
+      if (!calan || calan.no !== no) return;
+      if (document.hidden) { calan.gizliDurdu = true; calan.devam = () => { calan.devam = null; baslat(i); }; return; }
+      const p = P[i], tam = new URL(p.url, location.href).href;
+      calan.pi = i;
+      const sar = () => { try { if (p.bas > 0 && Math.abs(el.currentTime - p.bas) > 0.05) el.currentTime = p.bas; } catch (e) { /* metadata yok */ } };
+      el.onloadedmetadata = () => {
+        if (!calan || calan.no !== no) return;
+        sar();
+        if (plan.tur === 'satir' && isFinite(el.duration) && el.duration > 0) { calan.toplam = el.duration; calan.sure = el.duration / hiz; guvenlikKur(no, el.duration / hiz); }
+      };
+      el.onended = () => { if (!calan || calan.no !== no) return; if (i + 1 < P.length) sonraki(i); else bitti(); };
+      // Başka dosyaya geçilirken parçanın başı medya parçası adresiyle (#t=) de verilir: Safari ilk karede sarmayı beklemesin.
+      if (el.src.split('#')[0] !== tam) { el.src = p.bas ? tam + '#t=' + p.bas : tam; if (!p.bas) el.currentTime = 0; } else { if (p.bas) sar(); else el.currentTime = 0; }
+      if (el.readyState >= 1) sar();
+      try { el.playbackRate = hiz; } catch (e) { /* eski tarayıcı */ }
+      clearInterval(calan.izT);
+      if (p.son !== null) calan.izT = setInterval(() => {
+        if (!calan || calan.no !== no) return;
+        if (!el.paused && el.currentTime >= p.son - 0.015) { clearInterval(calan.izT); el.pause(); if (i + 1 < P.length) sonraki(i); else bitti(); }
+      }, 25);
+      const pr = el.play();
+      const basladi = () => { if (ilk && calan && calan.no === no) { ilk = false; sesIstatistik.html++; sesIstatistik.son = p.url; sesIstatistik.sonYol = 'html'; } };
+      if (pr && pr.then) pr.then(basladi, () => { if (calan && calan.no === no) vazgec(); }); else basladi();
+    };
+    const sonraki = i => {
+      const p = P[i]; calan.gecen += (p.son === null ? (el.duration || 0) : p.son) - p.bas;
+      calan.araT = setTimeout(() => baslat(i + 1), CUMLE_ARASI / hiz * 1000); calan.gecen += CUMLE_ARASI;
+    };
+    baslat(0);
   } catch (e) { vazgec(); }
 }
-function dosyaCal(url, metin, k, yedek) {
+function dosyaCal(plan, metin, k, yedek) {
   const no = ++calmaNo, v = Math.min(1, duzey());
-  calan = { no, metin, k, bas: null, sure: 0, istek: performance.now(), url };
+  calan = { no, metin, k, bas: null, sure: 0, istek: performance.now(), url: plan.parcalar[0].url, plan };
+  sesIstatistik[plan.tur === 'cumle' ? 'cumle' : 'satir']++;
   const vazgec = () => {
     if (!calan || calan.no !== no) return;
-    clearTimeout(calan.gT); calan = null; sesIstatistik.hata++;
+    clearTimeout(calan.gT); clearInterval(calan.izT); clearTimeout(calan.araT); calan = null; sesIstatistik.hata++;
     if (yedek) yedek(); else sesIstatistik.sessiz++;
   };
   guvenlikKur(no, sureTahmini(metin) + YUKLE_SINIR / 1000);
-  if (elTercih()) { elCal(no, url, v, vazgec); return true; }
+  if (elTercih()) { elCal(no, plan, v, vazgec); return true; }
   const c = baglam();
-  if (!c) { elCal(no, url, v, vazgec); return true; }
+  if (!c) { elCal(no, plan, v, vazgec); return true; }
   if (c.state !== 'running' && !document.hidden) c.resume().catch(() => {});
   // Dosya YUKLE_SINIR içinde gelmezse vazgeçilir.
   const zaman = setTimeout(() => { if (calan && calan.no === no && calan.bas === null) vazgec(); }, YUKLE_SINIR);
   // Bağlam açılamazsa (kullanıcı hareketi yok, iOS'ta kesinti) saat ilerlemez: kısa bekleyip <audio>'ya geç.
   const acik = () => (c.state === 'running' ? Promise.resolve(true) : Promise.race([c.resume().then(() => c.state === 'running', () => false), new Promise(r => setTimeout(() => r(c.state === 'running'), 400))]));
-  yukle(url).then(b => acik().then(ok => ({ b, ok })), () => ({ b: null, ok: false })).then(({ b, ok }) => {
+  const urller = [...new Set(plan.parcalar.map(p => p.url))];
+  Promise.all(urller.map(yukle)).then(bs => acik().then(ok => ({ bs, ok })), () => ({ bs: null, ok: false })).then(({ bs, ok }) => {
     clearTimeout(zaman);
     if (!calan || calan.no !== no) return;
-    if (!b || !ok) { elCal(no, url, v, vazgec); return; }   // çözülemedi ya da bağlam kapalı: aynı dosya <audio> ile
+    if (!bs || !ok) { elCal(no, plan, v, vazgec); return; }   // çözülemedi ya da bağlam kapalı: aynı plan <audio> ile
     try {
-      const s = c.createBufferSource(), g = c.createGain(), t = c.currentTime + 0.02;
-      g.gain.value = v; s.buffer = b; s.connect(g); g.connect(sCikis); s.start(t);
-      Object.assign(calan, { kaynak: s, g, bas: t, sure: b.duration, yol: 'webaudio' });
-      s.onended = () => { if (calan && calan.no === no) { clearTimeout(calan.gT); calan = null; } };
-      guvenlikKur(no, b.duration);
-      sesIstatistik.webaudio++; sesIstatistik.son = url; sesIstatistik.sonYol = 'webaudio';
-    } catch (e) { elCal(no, url, v, vazgec); }
+      const tampon = new Map(urller.map((u, i) => [u, bs[i]]));
+      const g = c.createGain(), t0 = c.currentTime + 0.02; let t = t0; const kaynaklar = [];
+      g.gain.value = v; g.connect(sCikis);
+      plan.parcalar.forEach((p, i) => {
+        const b = tampon.get(p.url), bas = Math.min(p.bas || 0, b.duration), sure = Math.max(0.01, (p.son === null ? b.duration : Math.min(p.son, b.duration)) - bas);
+        if (i) t += CUMLE_ARASI;
+        const s = c.createBufferSource(); s.buffer = b; s.connect(g); s.start(t, bas, sure); t += sure; kaynaklar.push(s);
+      });
+      const son = kaynaklar[kaynaklar.length - 1];
+      Object.assign(calan, { kaynak: son, kaynaklar, g, bas: t0, sure: t - t0, yol: 'webaudio' });
+      son.onended = () => { if (calan && calan.no === no) { clearTimeout(calan.gT); calan = null; } };
+      guvenlikKur(no, t - t0);
+      sesIstatistik.webaudio++; sesIstatistik.son = plan.parcalar[0].url; sesIstatistik.sonYol = 'webaudio';
+    } catch (e) { elCal(no, plan, v, vazgec); }
   });
   return true;
 }
 function calaniDurdur() {
   const x = calan; calan = null; calmaNo++;
   if (!x) return;
-  clearTimeout(x.gT);
+  clearTimeout(x.gT); clearInterval(x.izT); clearTimeout(x.araT);
   if (x.el) {
     const a = x.el, v0 = a.volume; let i = 0; clearInterval(solmaT);
     a.onended = null; a.onerror = null; a.onloadedmetadata = null;
     solmaT = setInterval(() => { i++; try { a.volume = Math.max(0, v0 * (1 - i / 5)); } catch (e) { /* iOS */ } if (i >= 5) { clearInterval(solmaT); a.pause(); } }, 24);
     return;
   }
-  if (x.kaynak && sctx) { const t = sctx.currentTime; try { x.kaynak.onended = null; x.g.gain.setTargetAtTime(0, t, 0.03); x.kaynak.stop(t + 0.15); } catch (e) { /* durmuş */ } }
+  if (x.kaynak && sctx) { const t = sctx.currentTime; try { x.kaynak.onended = null; x.g.gain.setTargetAtTime(0, t, 0.03); for (const k of x.kaynaklar || [x.kaynak]) k.stop(t + 0.15); } catch (e) { /* durmuş */ } }
 }
 
 // Manifest henüz gelmediyse satır en çok MANIFEST_BEKLE kadar bekler (çalıyor sayılır), sonra dosyası varsa çalınır.
@@ -220,14 +280,14 @@ function satirCal(w, k, metin, oku, yedek) {
     const sonra = () => {
       if (!calan || calan.no !== no) return;
       clearTimeout(calan.gT); calan = null;
-      const url = satirSesi(w, k, metin);
-      if (url) dosyaCal(url, oku, k, yedek); else if (yedek) yedek(); else sesIstatistik.sessiz++;
+      const plan = satirPlani(w, k, metin);
+      if (plan) dosyaCal(plan, oku, k, yedek); else if (yedek) yedek(); else sesIstatistik.sessiz++;
     };
     Promise.race([anlaticiHazirla(w), new Promise(r => setTimeout(r, MANIFEST_BEKLE))]).then(sonra);
     return true;
   }
-  const url = satirSesi(w, k, metin);
-  if (url) return dosyaCal(url, oku, k, yedek);
+  const plan = satirPlani(w, k, metin);
+  if (plan) return dosyaCal(plan, oku, k, yedek);
   if (yedek) return yedek();
   sesIstatistik.sessiz++;
   return false;
@@ -327,10 +387,16 @@ export function okumaParcalari(t, enCok = 170) {
 // oran 1 döner ki ağız kapansın (karakter2d/sahne2d.js ve scene/stage.js oran < 1 iken ağzı oynatır). Çalan yoksa null.
 export function okumaKonumu() {
   if (!calan) return null;
-  if (calan.el) { const a = calan.el; return { metin: calan.metin, oran: a.duration > 0 && !a.paused ? Math.min(1, a.currentTime / a.duration) : 1, genlik: 0 }; }
+  if (calan.el) { const a = calan.el; return { metin: calan.metin, oran: !a.paused ? elOran(calan) : 1, genlik: 0 }; }
   if (calan.bas === null || !sctx) return { metin: calan.metin, oran: 1, genlik: 0 };
   const g = konusmaGenligi(), oran = Math.min(1, Math.max(0, (sctx.currentTime - calan.bas) / (calan.sure || 1)));
   return { metin: calan.metin, oran: g < 0.03 ? 1 : oran, genlik: g };
+}
+// <audio> yolunda okumanın neresinde olunduğu (0..1): cümle planında geçen parçalar + çalan parçanın içi.
+function elOran(x) {
+  const a = x.el, p = x.plan && x.plan.parcalar[x.pi || 0];
+  if (!p || x.plan.tur === 'satir') return a.duration > 0 ? Math.min(1, a.currentTime / a.duration) : 1;
+  return x.toplam > 0 ? Math.min(1, Math.max(0, (x.gecen + a.currentTime - p.bas) / x.toplam)) : 1;
 }
 // Ducking ve otomatik akış için (ses.js, dialog.js): biri (anlatıcı ya da karakter) şu an konuşuyor mu.
 // Dosya yüklenirken de true (satır sesi bekler); güvenlik zaman aşımı en geç süre + 1,5 sn'de bitirir.
@@ -339,7 +405,9 @@ export function anlaticiKonusuyor() {
   if (!calan) return false;
   const a = calan.el;
   if (ayar.anlatim === 'tam') return true;
-  if (a) { if (a.duration > 0 && !a.paused && a.currentTime >= a.duration - 0.32) return false; }
+  if (a) { const p = calan.plan && calan.plan.parcalar[calan.pi || 0], sonP = !calan.plan || calan.pi === calan.plan.parcalar.length - 1;
+    const bitis = p && p.son !== null ? p.son : a.duration;
+    if (sonP && bitis > 0 && !a.paused && a.currentTime >= bitis - 0.32) return false; }
   else if (calan.kaynak && sctx && calan.bas !== null && calan.sure > 0.5 && sctx.currentTime >= calan.bas + calan.sure - 0.32) return false;
   return true;
 }
