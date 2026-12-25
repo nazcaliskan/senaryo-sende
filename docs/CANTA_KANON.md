@@ -62,3 +62,23 @@ Kanonu değiştirmez; deliller verilmez, sezdirilir (Serkan’ın sızıntısı 
 - 3: soğuk açılış (saat kulesinde teslim). Görev `c3_teslim` (izin / meydan / kart). g3fusun gerçek kargocuyu soruyor, söylemiyor
   (iki yıl önceki kırk bini sezdirir), g3rustem talimat (“kahramanlık yok”), g3ara meydanda Rüstem’in adamları (ters gazete, yemsiz
   olta, yeni kamera). c7b süreli (varsayılan sarıl = gece_saril).
+
+## Görevler ve mini oyunlar (4-6. bölüm eki)
+Kanonu değiştirmez; Serkan’ın sızıntısı hâlâ kanıtlanmaz (Rüstem’in “bir on telefonu” yalnızca sorulur). Mini oyun sonuçları kısa bir ara düğüme
+ve bir bayrağa gider; bayrak sonraki bir sahnede ya da sonraki bölümde anılır.
+- 4: soğuk açılış (bilgi işlem ekranında sayaç). Görev `c4_muzik` (kart = kart_rustem / kart_sende, oyalama = üçü, panel = panel_foto, serkan =
+  serkan_kulaklik / serkan_duru, anlat = g4sira; 3 yeter; ödül rustem +1). Yan `c4_yan` (kuzey = g4sohbet, masa = masa_orta). d1c süreli karar
+  (varsayılan kart_rustem). d3e -> g4sohbet Kadıköy vapurunda Kuzey (“gölgesi sol yanakta”) → g4_kuzey_golge / g4_kuzey_plan (d6’da). d4b -> g4sira
+  Kuzey ve Duru’yla uzun karşılıklı konuşma (“kendi sesim sıkıcı”), sonra günün altı sahnesi (turnike “9”, mor hırka, yemekhane, oyalama,
+  bilgi işlem, asansör) → g4_gun_sira / g4_gun_karisik (5. bölüm e3’te sette).
+- 5: soğuk açılış (bordo kese, dişlenen çeyrek, zil). Görev `c5_gun` (karar = gun_itiraf / gun_sahte, set = g5ara, teyzeler = g5kanit, fusun =
+  fusun_saril / fusun_soru, kapi = kapi_sen / kapi_sabahat; ödül sabahat +1). Yan `c5_yan` (hat = hat_kur / hat_duru). e5c süreli karar (varsayılan
+  fusun_saril). e3 bölündü (e3x): g5ara set dibi; ışık çantasında mor fener ve “Sahte altın: S. Mor ışıkta” bandı (9. bölümdeki UV “S”yi önceden
+  sezdirir), yerde diş izi tutan pirinç çeyrek → g5_set_uv / g5_set_bos (e5’te). e4 bölündü (e4b): g5kanit Saadet Hanım “manevi torun mu?”; rehberdeki
+  “Sabahat Teyze” doğru, Kargoyol yaka kartı yanlış (sahte kargocu), Duru’nun yırtık yufkası komik → g5_teyzeler_kabul / g5_teyzeler_kusku (e5’te).
+  e6c -> g5sahanlik: tutuklamadan sonra sahanlıkta Rüstem, Füsun, Sabahat (kırk bin dosyada, “seksen altı, yaz dosyaya”).
+- 6: soğuk açılış (öğütücüler, kaktüslü yazıcı). Görev `c6_dokuz` (savci = g6kanit, liste = liste_foto / liste_al, serkan = serkan_kuzey /
+  serkan_takip, nevin = nevin_sen / nevin_kod, sira = g6sira; ödül duru +1). Yan `c6_yan` (duru = duru_saril / duru_sus). f8 süreli karar (varsayılan
+  duru_sus). f0 -> g6kanit Rüstem, Duru, Kuzey (“final on dörtte”), savcıya santral videosu ya da Tayfun’un kartı doğru, metin yanlış, kanaryalı
+  peçete komik → g6_savci_ikna / g6_savci_bos (f6’da kararın öne alınması). f7 -> g6sira Rüstem’in tutanağı (yazıcı on, USB on bir buçuk, Nevin
+  Hanım araması, bir on telefonu, merdiven, beyaz araba) → g6_rustem_saat / g6_rustem_karisik (f9’da Rüstem’in mesajı).

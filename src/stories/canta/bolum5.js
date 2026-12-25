@@ -17,8 +17,36 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum5 = {
-  start: 'e0',
+  // GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g5soguk; görev c5_gun, yan c5_yan. e5c süreli karar (varsayılan fusun_saril).
+  //   e3 bölündü -> g5ara (ara): Kuzey “gölge!” diye çağrılınca setin dibi; ışık çantasında mor fener ve “sahte altın: S” bandı, yerde
+  //     ısırınca iz kalan çeyrek -> g5_set_uv / g5_set_bos (e5’te altın gününde) -> e3x
+  //   e4 bölündü -> g5kanit (kanıt): merdivende Saadet Hanım hâlâ “sen kimsin?” diyor; telefondaki “Sabahat Teyze” kaydı ->
+  //     g5_teyzeler_kabul / g5_teyzeler_kusku (e5’te) -> e4b
+  start: 'g5soguk',
+  onceki: [
+    ['Bilgi işlemin ekranında bir satır: “Kat 9 · Netiş · 1 hat beklemede.”'],
+    ['Ekranın videosunu çektin. Sayaç, satır, müzik.', 'panel_foto'],
+    ['Ekranı yalnızca ezberledin. Hakan’ı yakmadın.', 'panel_bak'],
+    ['Günü Kuzey’e sırayla anlattın. Peçeteyi cebine koydu.', 'g4_gun_sira'],
+    ['Kuryenin kartını Rüstem’de bıraktın.', 'kart_rustem'],
+    ['Kuryenin kartını kendine aldın. Bir gün geri vereceksin.', 'kart_sende'],
+    ['Savcı Bey gece tuşlu telefona tek bir soru yazdı.']],
+  gorevler: [
+    { id: 'c5_gun', ad: 'Altın günü', alt: 'Cumartesi saat iki. On iki kadın, otuz altı börek, bir kese. Bir de kapıda biri.',
+      adimlar: [{ id: 'karar', ad: 'Sabahat Teyze’ye bir yol göster' }, { id: 'set', ad: 'Setin altınlarını tanı' }, { id: 'teyzeler', ad: 'Merdivende teyzeleri ikna et' },
+        { id: 'fusun', ad: 'Füsun Hanım’ı yalnız bırakma' }, { id: 'kapi', ad: 'Kapıdaki kuryeyi Rüstem’e teslim et' }], gerek: 3,
+      odul: { set: 'c5_gun', guven: { sabahat: +1 }, not: 'Sabahat Teyze kesenin kurdelesine bir düğüm daha attı. “Bu düğüm senin” dedi. “Çözülmez.”' } },
+    { id: 'c5_yan', ad: 'Teyzelerin hattı', yan: true, alt: 'On iki kadın, on iki telefon. Bir zincir.',
+      adimlar: [{ id: 'hat', ad: 'Zincirin ucuna bir numara yaz' }], gerek: 1,
+      odul: { not: 'Nermin Hanım hattın ilk deneme mesajını attı: “ALO.” Hepsi büyük harf. Hepsi aynı anda.' } }],
   nodes: {
+    g5soguk: { set: 'ev', soguk: true, lines: [
+      [N, 'Bir masa. Üstünde bordo bir kese. Ağzı kurdeleyle bağlı.'],
+      [N, 'Yetmiş iki yaşında bir kadın bir çeyreği dişine götürüyor. Bir an. Yüzü değişiyor.'],
+      [N, 'Kapıda bir zil. Bir kere. Kısa. Kibar.'],
+      [N, 'Bu zilden önce yetmiş dört yaşında bir kadın sabaha kadar dikiş dikecek. Perşembe. Şafak.']],
+      next: 'e0' },
+
     e0: { set: 'ev', mood: 'safak', bolum: 'Bölüm 5 · Altın Günü', on: ['sabahat', 'kuzey'], lines: [
       [N, 'Perşembe. Sabah yedi. Huzur Apartmanı, üçüncü kat. Sabahat Teyze’nin masasında yine dokuz kişilik bir kahvaltı. Üç kişiye.'],
       [N, 'Dikiş makinesinin üstünde lacivert bir elbise. Askıda. Etek boyu ölçülmüş, toplu iğneler hâlâ kenarında. Füsun Hanım’ın cumartesi elbisesi.'],
@@ -38,8 +66,8 @@ export const bolum5 = {
       [N, 'Sabahat Teyze bekliyor. Kuzey de. Lacivert elbise askıda, toplu iğneleriyle.']],
       ipucu: 'On iki kadın, bir boş kese, bir cumartesi. Hangi yolu önerdiğin, bu salondaki dokuz yıllık güvenin ne olacağını belirler.',
       choices: [
-        { t: '“Doğruyu söyleyin teyze. Hepsine. Bir kere. Siz değil, bir dolandırıcı utansın.”', to: 'e0c', set: 'gun_itiraf', guven: { sabahat: +2 } },
-        { t: '“Setin altınları. Bir gün idare eder. Sonra gerçeklerini buluruz.”', to: 'e0c', set: 'gun_sahte', guven: { kuzey: +1 } },
+        { t: '“Doğruyu söyleyin teyze. Hepsine. Bir kere. Siz değil, bir dolandırıcı utansın.”', to: 'e0c', set: 'gun_itiraf', adim: 'c5_gun.karar', guven: { sabahat: +2 } },
+        { t: '“Setin altınları. Bir gün idare eder. Sonra gerçeklerini buluruz.”', to: 'e0c', set: 'gun_sahte', adim: 'c5_gun.karar', guven: { kuzey: +1 } },
         { t: '“Erteleyin. Su kesintisi. Rüstem rahat çalışsın.”', to: 'e0c', set: 'gun_ertele', guven: { rustem: +2, sabahat: -1 } }] },
 
     e0c: { set: 'ev', mood: 'safak', on: ['sabahat', 'kuzey'], lines: [
@@ -80,8 +108,40 @@ export const bolum5 = {
       [N, 'Sette bir yalı dizisi çekiliyor. Bir gelin sahnesi. Bir gelinlik, bir gelin, bir de gelinin üstüne yağan yapay yağmur. Yağmur makinesi bir vinçte, yirmi metre yukarıda.'],
       [N, 'Kuzey bir ışık direğinin tepesinde. Siyah tişört, belinde gri bant. Bir lambayı çeviriyor, bir milim. Bir daha. Aşağıdan biri bağırıyor: “Kuzey, gölge!” Kuzey bir milim daha çeviriyor. Gölge gidiyor.'],
       [N, 'Kuzey seni görüyor. Direkten iniyor. Bir merdivenden değil, bir halattan, eldivenlerle. Yere indiğinde bir an sendeliyor. Gülüyor.'],
+      [N, 'Kuzey dünkü peçeteyi sette birine gösteriyor: “Altı sahne. Son sahne asansör.” Kendi dizisi sanıyor.', 'g4_gun_sira'],
+      [N, 'Kuzey’in cebinden dünkü peçete sarkıyor. Oklar düzeltilmiş. Onun el yazısıyla.', 'g4_gun_karisik'],
       ['kuzey', 'Hoş geldin. Burası benim dünyam. Hiçbir şey gerçek değil. Yağmur, gelinlik, gelin, yalı. Yalı gerçek ama sahibi Londra’da. Biz kiraladık. Altın da gerçek değil, bak.'],
-      [N, 'Kuzey bir kutu açıyor. Kadife. İçinde kırk çeyrek. Sarı, parlak, bir düğün gibi. Birini alıp ışığa tutuyor. Gerçeğinden daha gerçek.'],
+      [N, 'Kuzey bir kutu açıyor. Kadife. İçinde kırk çeyrek. Sarı, parlak, bir düğün gibi. Birini alıp ışığa tutuyor. Gerçeğinden daha gerçek.']],
+      next: 'g5ara' },
+
+    // Mini oyun (ara): Kuzey çağrılınca setin dibi.
+    g5ara: { set: 'kuzguncuk', mood: 'gece', on: [], lines: [
+      [N, 'Aşağıdan biri bağırıyor: “Kuzey! Gölge!” Kuzey kutuyu kapatıp sana uzatıyor. “Beş dakika. Bir şeye dokunma.”'],
+      [N, 'Elinde kırk sahte çeyrek. Etrafında bir dizinin bütün yalanları. Dokunmadan bakmak serbest.']],
+      ipucu: 'Bir sette sahte olan her şeyin bir işareti vardır; yoksa gerçeğiyle karışır. Işıkçının çantasına, bir de yere bak.',
+      oyun: { tur: 'ara', soru: 'Kuzey dönmeden setin dibine bak.', gerek: 2, hak: 3,
+        noktalar: [
+          { yer: 'duvar', ad: 'Duvar dibi', t: 'Kuzey’in ışık çantası. İçinde mor camlı bir fener. Kutunun kapağına bant: “Sahte altın: S. Mor ışıkta.”' },
+          { yer: 'zemin', ad: 'Toprak zemin', t: 'Yere düşmüş bir çeyrek. Dişine götürüyorsun. Bir iz kalıyor. Pirinç. Altın diş izi tutmaz.' },
+          { yer: 'kapi', ad: 'Ahşap kapı', bos: true, t: 'Kapının arkasında bir gelinlik askıda. Etiket: “Kostüm üç. Yıkama yok.” Kimse sormamış.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencerede yapay yağmurun damlaları. Işık vurunca her damla bir çeyrek gibi parlıyor.' },
+          { yer: 'sacak', ad: 'Saçak', bos: true, t: 'Saçaktan gerçek su damlıyor. Ensene. Dizide bu sahne yok.' }],
+        sonucMetni: { tamam: 'Feneri çantaya geri koyuyorsun. Çeyreği kutuya. Kuzey halattan iniyor, eldivenleri dumanlı.', eksik: 'Kuzey dönüyor. “Dokunmadın değil mi?” Dokunmadın. Görmedin de.' } },
+      choices: [
+        { t: 'Setin altınlarının işaretini gördün.', to: 'g5ara_iyi', sonuc: 'tamam', set: 'g5_set_uv', adim: 'c5_gun.set' },
+        { t: 'Setin dibinde bir şey görmedin.', to: 'g5ara_kotu', set: 'g5_set_bos' }] },
+
+    g5ara_iyi: { set: 'kuzguncuk', mood: 'gece', on: ['kuzey'], lines: [
+      ['kuzey', 'Fenere mi baktın? Aksesuarcı her sahte çeyreğe S yazar. Bir gece biri gerçek sanıp eve götürmüş, o günden beri.'],
+      [N, 'Kuzey feneri yakıp kutuya tutuyor. Kırk çeyreğin hepsinde mor bir S. Sonra feneri cebine koyuyor.']],
+      next: 'e3x' },
+
+    g5ara_kotu: { set: 'kuzguncuk', mood: 'gece', on: ['kuzey'], lines: [
+      ['kuzey', 'Islanmışsın. Saçaktan damlıyor, değil mi? O gerçek. Burada tek gerçek o.'],
+      [N, 'Kuzey kutuyu senden alıyor, kapağını bantlıyor. Bandın üstünde bir şey yazıyor, okuyamıyorsun.']],
+      next: 'e3x' },
+
+    e3x: { set: 'kuzguncuk', mood: 'gece', on: ['kuzey'], lines: [
       [N, 'Yağmur makinesi bir an sana doğru dönüyor. Bir operatör hata yapmış. Su yağmaya başlıyor. Gelin “Kesin!” diye bağırıyor. Kimse kesmiyor.'],
       [N, 'Kuzey bir an sana bakıyor. Yağmurun altında, ışıkların ortasında. Islanmışsın. O da.']],
       ipucu: 'Sahte bir yağmur, gerçek bir ıslaklık. Bu anda ne yaptığın, Kuzey’in sana nasıl bakacağını değiştirebilir.',
@@ -114,7 +174,34 @@ export const bolum5 = {
     e4: { set: 'apartman', on: ['fusun', 'duru'], lines: [
       [N, 'Cumartesi. Saat bir buçuk. Huzur Apartmanı. Merdiven boşluğu kızarmış tereyağı kokuyor. Sigara böreği, su böreği, bir de birinin kek denemesi, biraz yanık.'],
       [N, 'Kadınlar geliyor. Birer birer. Her biri bir tabakla. Nermin Hanım, tülbentli, bir tepsi poğaça. Saadet Hanım, bastonlu, bir kavanoz vişne. İki kız kardeş, Neriman ve Nesrin, aynı hırkayla, farklı renklerde.'],
-      [N, 'Her biri merdivende seni görüyor. Her biri aynı soruyu soruyor. “Sen kimsin?” Her birine başka bir şey söylüyorsun. Bir yeğen. Bir komşu. Bir kargocu. Sonunda Duru seni kurtarıyor. “Sabahat Teyze’nin manevi torunları” diyor. Bu herkesi tatmin ediyor.'],
+      [N, 'Her biri merdivende seni görüyor. Her biri aynı soruyu soruyor. “Sen kimsin?” Her birine başka bir şey söylüyorsun. Bir yeğen. Bir komşu. Bir kargocu. Sonunda Duru seni kurtarıyor. “Sabahat Teyze’nin manevi torunları” diyor. Bu herkesi tatmin ediyor.']],
+      next: 'g5kanit' },
+
+    // Mini oyun (kanıt): Saadet Hanım ikna olmadı.
+    g5kanit: { set: 'apartman', on: ['duru'], lines: [
+      [N, 'Saadet Hanım bastonunu merdivenin korkuluğuna dayıyor. İkna olmamış. “Manevi torun mu?” diyor. “Benim manevi torunlarımın hepsi dolandırıcı çıktı.”'],
+      ['duru', 'Bir şey göster. Bu kadın kırk yıldır her gelini kapıda sorguya çeker.']],
+      ipucu: 'Saadet Hanım kimseye inanmaz ama Sabahat’e inanır. Sabahat’le bir bağını göster. Bir kargo kartı bu merdivende iyi karşılanmaz.',
+      oyun: { tur: 'kanit', soru: 'Saadet Hanım’a ne gösteriyorsun?', esyalar: [
+        { id: 'rehber', ad: 'Telefon rehberin', t: 'Çarşamba öğlen yemekhaneye arayan sabit hat. Kaydettin: “Sabahat Teyze.”', sonuc: 'dogru', tepki: 'Saadet Hanım ekrana eğiliyor. “Sabahat Teyze. Kalp yok ama. Neyse. Sabahat kimseye numara vermez. Sen bizdensin.”' },
+        { id: 'yaka', ad: 'Kargoyol yaka kartı', t: 'Cebinde. Fotoğrafında saçın kötü.', sonuc: 'yanlis', tepki: 'Saadet Hanım karta bakıyor. Bastonunu kaldırıyor. “Kargocu! Bu merdivene kargocu girmez. İki yıl önce biri girdi.” Füsun Hanım’ın kapısına bakıyor.' },
+        { id: 'yufka', ad: 'Duru’nun yırtık yufkası', t: 'Duru sabah üç yufka açtı. İkisi yırtıldı.', sonuc: 'komik', tepki: 'Saadet Hanım yufkayı ışığa tutuyor. “Bunu sen mi açtın? Sen kimseyi dolandıramazsın evladım. Yufkayı bile.”' }],
+        sonucMetni: { dogru: 'Saadet Hanım vişne kavanozunu sana tutuşturuyor. “Taşı.” Bu apartmanda bir kavanoz taşımak bir vizedir.', yanlis: 'Saadet Hanım bastonuyla merdiveni çıkıyor. Her basamakta bir kere dönüp bakıyor.', komik: 'Saadet Hanım gülüyor. Sonra gülmesine kızıyor. Kavanozu kendisi taşıyor.' } },
+      choices: [
+        { t: 'Saadet Hanım seni içeri aldı.', to: 'g5kanit_iyi', sonuc: 'dogru', set: 'g5_teyzeler_kabul', adim: 'c5_gun.teyzeler' },
+        { t: 'Saadet Hanım hâlâ kuşkulu.', to: 'g5kanit_kotu', set: 'g5_teyzeler_kusku' }] },
+
+    g5kanit_iyi: { set: 'apartman', on: ['duru'], lines: [
+      ['duru', 'Vize aldın. Ben üç yufkayla alamadım.'],
+      [N, 'Vişne kavanozu ağır. Kapağında el yazısı bir etiket: “1998. Açılmaz.”']],
+      next: 'e4b' },
+
+    g5kanit_kotu: { set: 'apartman', on: ['duru'], lines: [
+      ['duru', 'Kargo kartı mı? Burada mı? Füsun Hanım’ın kapısının önünde mi?'],
+      [N, 'Duru elini alnına götürüyor. Sabahat Teyze’nin sesiyle bir şey mırıldanıyor. “Kızım, aklını kargoya mı verdin?”']],
+      next: 'e4b' },
+
+    e4b: { set: 'apartman', on: ['fusun', 'duru'], lines: [
       [N, 'Duru bir önlükle merdivenin başında. Kendi sesiyle. Saçında un. Sabahtan beri Sabahat Teyze’nin mutfağında. “Yufka açtım” diyor sana. “Üç tane. İkisi yırtıldı. Biri Füsun’un tabağına gidecek.”'],
       [N, 'Rüstem’in ekibi komşu dairede. İkinci katın karşı dairesi, boş, kiralık. Rüstem kapının aralığından sana bir baş selamı veriyor. Elinde bir poğaça. Nermin Hanım vermiş, kim olduğunu sormadan.'],
       [N, 'İkinci kat. Füsun Hanım’ın kapısı açılıyor. Füsun Hanım lacivert elbiseyle. Sabahat Teyze’nin diktiği elbise. Bel tam oturmuş.'],
@@ -125,6 +212,9 @@ export const bolum5 = {
     e5: { set: 'ev', on: ['sabahat', 'fusun', 'duru', 'kuzey'], lines: [
       [N, 'Saat ikiye on var. Sabahat Teyze’nin salonu. On iki kadın, on iki fincan, otuz altı börek. Bir de sen, Duru, Kuzey. Pencerenin önündeki dikiş makinesi bir örtüyle kapalı.'],
       [N, 'Sabahat Teyze ayakta. Herkes oturmuş. Masanın ortasında bordo bir kese. Ağzı kurdeleyle bağlı.'],
+      [N, 'Kuzey’in cebinde setteki mor fener. Neden getirdiğini sormadın. O da söylemedi.', 'g5_set_uv'],
+      [N, 'Saadet Hanım sana bir poğaça uzatıyor. Merdivendeki vize hâlâ geçerli.', 'g5_teyzeler_kabul'],
+      [N, 'Saadet Hanım masanın öbür ucundan seni izliyor. Bastonu dizinin üstünde. Hâlâ kuşkulu.', 'g5_teyzeler_kusku'],
       [N, 'Kese boş. Sabahat Teyze ellerini kesenin iki yanına koyuyor. Bir kere derin nefes alıyor. Kadınlar susuyor. Biri çayını karıştırmayı bırakıyor.', 'gun_itiraf'],
       [N, 'Kese dolu. Kırk sahte çeyrek. Setin çeyrekleri. Işığa tutulursa gerçek. Sabahat Teyze keseyi açıyor. Altınları masaya döküyor. Kadınlar alkışlıyor.', 'gun_sahte'],
       [N, 'Kese boş. Sabahat Teyze erteleme bahanesini bulamadı. Ama bir şey daha bulamadı: keseyi doldurmanın yolunu. Bekliyor. Kadınlar bekliyor.', 'gun_ertele'],
@@ -145,7 +235,7 @@ export const bolum5 = {
       [N, 'Bütün salon nefesini tutuyor. Dokuz yıllık rakip. Dokuz yılın bütün geç getirilmiş çeyrekleri. Bütün “Füsun yine geç getirdi” notları.']],
       next: 'e5c' },
 
-    e5c: { set: 'ev', on: ['sabahat', 'fusun'], lines: [
+    e5c: { sure: 12, set: 'ev', on: ['sabahat', 'fusun'], lines: [
       ['fusun', 'İki yıl önce. Beni de aradılar. Polisim dediler. Hesabın terör soruşturmasında dediler. Bankaya gittim. Kırk bin lira çektim. Kapıya gelen bir çocuğa verdim. Bir kargo elemanı kılığında.'],
       [N, 'Füsun Hanım bunu söylerken sesi hiç titremiyor. Ama elleri titriyor. Lacivert elbisenin eteğini tutuyor.'],
       ['fusun', 'Kimseye söylemedim. İki yıl. Size de. Kızıma da. O yüzden geç getiriyordum çeyrekleri, Sabahat. Bir aylık maaşımı ödünç alıyordum her seferinde. Sen de defterine yazıyordun. “Füsun yine geç getirdi.”'],
@@ -155,8 +245,8 @@ export const bolum5 = {
       [N, 'Salon bekliyor. Senden bir şey beklemiyor. Ama sen buradasın. İki kadının arasında bir sessizlik var ve bir cümle o sessizliği bir yöne itebilir.']],
       ipucu: 'İki kadın iki utancı aynı masaya koydu. Senin bir cümlen, bu salonun bir mahkeme mi yoksa bir sofra mı olacağını belirleyebilir.',
       choices: [
-        { t: 'Bir şey söyleme. Sabahat Teyze’nin elini Füsun Hanım’ın eline koy.', to: 'e5d', set: 'fusun_saril', guven: { sabahat: +1 } },
-        { t: '“Füsun Hanım, o kargo elemanının yüzünü hatırlıyor musunuz?”', to: 'e5d', set: 'fusun_soru', guven: { rustem: +2 } }] },
+        { t: 'Bir şey söyleme. Sabahat Teyze’nin elini Füsun Hanım’ın eline koy.', to: 'e5d', set: 'fusun_saril', varsayilan: true, adim: 'c5_gun.fusun', guven: { sabahat: +1 } },
+        { t: '“Füsun Hanım, o kargo elemanının yüzünü hatırlıyor musunuz?”', to: 'e5d', set: 'fusun_soru', adim: 'c5_gun.fusun', guven: { rustem: +2 } }] },
 
     e5d: { set: 'ev', on: ['sabahat', 'fusun', 'duru'], lines: [
       [N, 'Sabahat Teyze’nin elini alıyorsun. Füsun Hanım’ın eline koyuyorsun. İki el. Biri iğne izli, biri halka izli. Bir an hiçbir şey olmuyor. Sonra Füsun Hanım sıkıyor. Sabahat Teyze de.', 'fusun_saril'],
@@ -169,8 +259,8 @@ export const bolum5 = {
       [N, 'Sayfanın başına yazıyor: “Altın Günü Hattı.” Altına on iki isim. Her ismin yanına bir telefon numarası.']],
       ipucu: 'On iki kadın bir sayfa açtı. Bu sayfaya senin de bir satırın olsun mu?',
       choices: [
-        { t: 'Kalemi al. Kendi numaranı yaz. “Zincirin ucunda bir çağrı merkezi olsun.”', to: 'e6', set: 'hat_kur', guven: { duru: +1, sabahat: +1 } },
-        { t: 'Kalemi Duru’ya uzat. “Bu senin fikrin.”', to: 'e6', set: 'hat_duru', guven: { duru: +2 } }] },
+        { t: 'Kalemi al. Kendi numaranı yaz. “Zincirin ucunda bir çağrı merkezi olsun.”', to: 'e6', set: 'hat_kur', adim: 'c5_yan.hat', guven: { duru: +1, sabahat: +1 } },
+        { t: 'Kalemi Duru’ya uzat. “Bu senin fikrin.”', to: 'e6', set: 'hat_duru', adim: 'c5_yan.hat', guven: { duru: +2 } }] },
 
     e6: { set: 'apartman', mood: 'gergin', on: ['rustem'], lines: [
       [N, 'Saat ikiyi bir geçe. Zil çalıyor. Bir kere. Kısa. Kibar.'],
@@ -183,8 +273,8 @@ export const bolum5 = {
       [N, 'Kapının arkasında dört el. Senin, Sabahat Teyze’nin, Füsun Hanım’ın, Kuzey’in. Kulaklıkta Rüstem: “Açmayın.” Ama adam bir adım geri atıyor. Kaçacak gibi.']],
       ipucu: 'Bir kapı, bir zil, bir yara izi. Kapıyı kimin açtığı, bu adamın neyi göreceğini ve ne kadar konuşacağını belirler.',
       choices: [
-        { t: 'Kapıyı sen aç. Kargoyol’dansın. “Hangi şubeden geldin arkadaşım?”', to: 'e6b', set: 'kapi_sen', guven: { rustem: +1 } },
-        { t: 'Sabahat Teyze açsın. Kendi kapısı.', to: 'e6b', set: 'kapi_sabahat', guven: { sabahat: +2 } },
+        { t: 'Kapıyı sen aç. Kargoyol’dansın. “Hangi şubeden geldin arkadaşım?”', to: 'e6b', set: 'kapi_sen', adim: 'c5_gun.kapi', guven: { rustem: +1 } },
+        { t: 'Sabahat Teyze açsın. Kendi kapısı.', to: 'e6b', set: 'kapi_sabahat', adim: 'c5_gun.kapi', guven: { sabahat: +2 } },
         { t: 'Füsun Hanım’a bak. İki yıl bekledi.', to: 'e6b', set: 'kapi_fusun', guven: { sabahat: +1, rustem: -1 } }] },
 
     e6b: { set: 'apartman', mood: 'gergin', on: ['rustem', 'fusun'], lines: [
@@ -207,8 +297,22 @@ export const bolum5 = {
       ['rustem', 'Savcı “ilginç” derse bu sefer ben de “ilginç” derim. Ama bir arama kararı da isterim. Pazartesi.'],
       [N, 'Adamı aşağı indiriyorlar. Merdivende Huzur Apartmanı’nın bütün kapıları açık. Bir çocuk, bir dede, bir kedi. Hepsi bakıyor. İkinci kattan bir sardunya kokusu.'],
       [N, 'Füsun Hanım merdivenin başında duruyor. Adam yanından geçerken başını eğiyor. Füsun Hanım eğmiyor.']],
-      next: 'e7' },
+      next: 'g5sahanlik' },
 
+    // Uzun karşılıklı konuşma: tutuklamadan sonra sahanlıkta kırk bin ve bel ölçüsü.
+    g5sahanlik: { set: 'apartman', mood: 'gergin', on: ['rustem', 'fusun', 'sabahat'], lines: [
+      [N, 'Merdiven boşalıyor. Sahanlıkta Rüstem, Füsun Hanım, Sabahat Teyze. Bir de yarım kalmış bir börek tepsisi.'],
+      ['fusun', 'Başkomiser Bey, kırk binim ne olacak?'],
+      ['rustem', 'Dosyaya girecek Füsun Hanım.'],
+      ['fusun', 'Dosyaya girince geri mi gelecek?'],
+      ['rustem', 'Dosyada kalacak. Ama adam da içeride kalacak.'],
+      ['sabahat', 'Adam içeride, para dosyada, Füsun burada. Börek de soğuyor.'],
+      ['fusun', 'Sen sus Sabahat. Bel seksen iki yazmışsın. Ben her şeyi biliyorum.'],
+      ['sabahat', 'Seksen iki yakıştı ama. Ayna yalan söylemez.'],
+      ['rustem', 'Hanımlar. Bir başkomiserin önünde bel ölçüsü konuşulmaz.'],
+      ['fusun', 'Konuşulur. Seksen altı. Yaz dosyaya.'],
+      [N, 'Rüstem defterine bir şey yazıyor. Füsun Hanım eğilip bakıyor. “Seksen altı” yazmış. Altını çizmiş. Sabahat Teyze tepsiyi kaldırıp içeri yürüyor.']],
+      next: 'e7' },
     e7: { set: 'ev', mood: 'gece', on: ['sabahat', 'fusun', 'kuzey', 'duru'], son: true, lines: [
       [N, 'Akşam. Kadınlar gitmedi. Börekler bitti. İkinci demlik. Üçüncü. Füsun Hanım’ın kızı herkesin numarasını telefonuna kaydediyor. “Almanya’dan da ararım” diyor. “Zincire uluslararası bir halka.”'],
       [N, 'Sabahat Teyze defteri kapatmıyor. “Altın Günü Hattı” sayfası açık, masanın ortasında. On iki isim.', '!hat_kur'],

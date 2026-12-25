@@ -16,8 +16,35 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum4 = {
-  start: 'd0',
+  // GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g4soguk; görev c4_muzik, yan c4_yan. d1c süreli karar (varsayılan kart_rustem).
+  //   d3e -> g4sohbet (sohbet): kafeye giderken Kuzey yazıyor; Duru kim, sol yanaktaki gölge -> g4_kuzey_golge / g4_kuzey_plan (d6’da) -> d4
+  //   d4b -> g4sira (sıra): Kuzey “baştan anlat, ben sette her sahneyi sırayla çekerim” der; günün sırası ->
+  //     g4_gun_sira / g4_gun_karisik (5. bölüm e3’te sette) -> d5
+  start: 'g4soguk',
+  onceki: [
+    ['Cumartesi altın günü. Savcı Bey on iki kadının altınını bekliyor.'],
+    ['Saat kulesinde kuryeye kodu söyletmeye çalıştın.', 'teslim_kod'],
+    ['Vapurdan atlayan kuryeye numaranı verdin.', 'teslim_numara'],
+    ['Kuryenin yaşını sordun. Yirmi üç.', 'teslim_yas'],
+    ['Serkan Bey’den izni doğruyu söyleyerek aldın.', 'izin_dogru'],
+    ['İzni Duru senin sesinle aldı. Migren.', 'izin_duru'],
+    ['Gece Kuzey’e sarıldın. Merdivenin ışığı söndü.', 'gece_saril']],
+  gorevler: [
+    { id: 'c4_muzik', ad: 'Bekleme müziği', alt: 'Dört nota, on dördüncü saniyede bir hıçkırık. Bu müzik hangi kattan çalıyor?',
+      adimlar: [{ id: 'kart', ad: 'Kuryenin kartını doğru ele bırak' }, { id: 'oyalama', ad: 'Duru’ya bir oyalama ver' }, { id: 'panel', ad: 'Santral ekranını kayda geçir' },
+        { id: 'serkan', ad: 'Serkan Bey’i kuşkulandırma' }, { id: 'anlat', ad: 'Günü Kuzey’e sırayla anlat' }], gerek: 3,
+      odul: { set: 'c4_muzik', guven: { rustem: +1 }, not: 'Rüstem gece bir dürüm fotoğrafı attı. Altında: “Acılı. Seninki.”' } },
+    { id: 'c4_yan', ad: 'Üç kişilik masa', yan: true, alt: 'Bir ışıkçı, bir oyuncu, bir çağrı merkezi temsilcisi. Bir de saz akort eden bir adam.',
+      adimlar: [{ id: 'kuzey', ad: 'Kuzey’in mesajına cevap ver' }, { id: 'masa', ad: 'Masada ikisini de karşına al' }], gerek: 1,
+      odul: { not: 'Duru peçeteye kanaryanın yanına iki küçük çöp adam daha çizdi. Biri merdivenli.' } }],
   nodes: {
+    g4soguk: { set: 'ofis', mood: 'gergin', soguk: true, lines: [
+      [N, 'Dar, soğuk, uğuldayan bir oda. Duvarda bir ekran, satır satır katlar.'],
+      [N, 'Bir satırın yanında bir sayaç dönüyor. On iki dakika kırk saniye. Kırk bir.'],
+      [N, 'Kulaklıkta dört nota. On dördüncü saniyede bir hıçkırık.'],
+      [N, 'Bu sayaçtan önce topallayan bir çocuk bir turnikeden geçecek. Sabah altı. Altın gününe üç gün.']],
+      next: 'd0' },
+
     d0: { set: 'ev', mood: 'safak', bolum: 'Bölüm 4 · Bekleme Müziği', on: [], lines: [
       [N, 'Çarşamba. Sabah altı. Altın gününe üç gün.'],
       [N, 'Telefonda gece gelen mesajlar. Kuzey’den bir mesaj: “Babaannem uyumadı. Sabaha kadar makinenin başında. Füsun’a bir elbise dikiyor. Sinirden. Bel seksen altı.”'],
@@ -48,13 +75,13 @@ export const bolum4 = {
       [N, 'Rüstem kartı bir zarfa koyuyor. Zarfı çekmecesine. “Bulursam söylerim” diyor. “Sen de bulursan söyle. Mecidiyeköy kalabalık.”', '!delil_kart']],
       route: [['delil_kart', 'd1c'], ['', 'd1e']] },
 
-    d1c: { set: 'resmi_daire', on: ['rustem'], lines: [
+    d1c: { sure: 10, set: 'resmi_daire', on: ['rustem'], lines: [
       [N, 'Rüstem’in elinde kart. Masanın üstünde bir zarf. Panoda kırk bir fotoğraf ve bir soru işareti.'],
       [N, 'Kartı kimin tuttuğu, yarın sabah dokuzu çeyrek geçe Mecidiyeköy’de o çocuğa kimin yaklaşacağı demek.']],
       ipucu: 'Bir çocuğun kartı masada. Kimin cebinde kaldığı, o çocuğa bir kapı mı yoksa bir kelepçe mi uzatılacağını belirler.',
       choices: [
-        { t: '“Kart sizde kalsın. Siz bulun onu.”', to: 'd1e', set: 'kart_rustem', guven: { rustem: +1 } },
-        { t: '“Kartı bana verin. Bir gün ona kendim geri vermek istiyorum.”', to: 'd1e', set: 'kart_sende', guven: { tayfun: +1 } }] },
+        { t: '“Kart sizde kalsın. Siz bulun onu.”', to: 'd1e', set: 'kart_rustem', varsayilan: true, adim: 'c4_muzik.kart', guven: { rustem: +1 } },
+        { t: '“Kartı bana verin. Bir gün ona kendim geri vermek istiyorum.”', to: 'd1e', set: 'kart_sende', adim: 'c4_muzik.kart', guven: { tayfun: +1 } }] },
 
     d1e: { set: 'sokak', on: ['tayfun'], lines: [
       [N, 'Dokuzu on geçe. Mecidiyeköy. Metrobüs durağının üst geçidi. Aşağıda turnikeler, bir insan nehri, kahve bardakları, kulaklıklar.'],
@@ -103,9 +130,9 @@ export const bolum4 = {
       [N, 'Duru oyalayacak. Nasıl oyalayacağını da sen seçtin, sabah, üst geçitte, ona fısıldarken.']],
       ipucu: 'Bir teyze, bir dolandırıcıyı ne kadar oyalayabilir? Oyalamanın tarzı, bu adamın kendini ne kadar ele vereceğini belirler.',
       choices: [
-        { t: 'Fasulye. Ocakta bir tencere, bitmeyen bir tarif.', to: 'd2c', set: 'oyalama_fasulye', guven: { duru: +1 } },
-        { t: 'Kanarya. Kafesten kaçan bir kuş, bütün evde bir kovalamaca.', to: 'd2c', set: 'oyalama_kanarya', guven: { duru: +2 } },
-        { t: 'Tansiyon. “Başım dönüyor oğlum, ilacımı içeyim.” Ses ona acıyacak mı?', to: 'd2c', set: 'oyalama_hasta', guven: { rustem: +1 } }] },
+        { t: 'Fasulye. Ocakta bir tencere, bitmeyen bir tarif.', to: 'd2c', set: 'oyalama_fasulye', adim: 'c4_muzik.oyalama', guven: { duru: +1 } },
+        { t: 'Kanarya. Kafesten kaçan bir kuş, bütün evde bir kovalamaca.', to: 'd2c', set: 'oyalama_kanarya', adim: 'c4_muzik.oyalama', guven: { duru: +2 } },
+        { t: 'Tansiyon. “Başım dönüyor oğlum, ilacımı içeyim.” Ses ona acıyacak mı?', to: 'd2c', set: 'oyalama_hasta', adim: 'c4_muzik.oyalama', guven: { rustem: +1 } }] },
 
     d2c: { set: 'ofis', on: ['duru'], lines: [
       [N, 'Duru fasulyeyi anlatıyor. Kuru fasulye. Akşamdan ıslatmış. Soğanı yemeklik yağda öldürmüş. “Öldürmek” diyor. “Soğan ölecek oğlum, yoksa fasulye küser.” Savcı Bey bir an susuyor.', 'oyalama_fasulye'],
@@ -130,7 +157,7 @@ export const bolum4 = {
       [N, 'Hakan kapıdan başını uzatıyor. “On sekiz dakika” diyor. “İki dakikan var.”']],
       ipucu: 'Bir ekran, bir satır, bir sayaç. Onu nasıl kayda geçirdiğin, bir başkomiserin bir savcının karşısında ne kadar güçlü olacağını belirler.',
       choices: [
-        { t: 'Telefonla ekranın videosunu çek. Sayaç, satır, kulağındaki müzik aynı anda.', to: 'd3b', set: 'panel_foto', delil: 'muzik', guven: { rustem: +2 } },
+        { t: 'Telefonla ekranın videosunu çek. Sayaç, satır, kulağındaki müzik aynı anda.', to: 'd3b', set: 'panel_foto', adim: 'c4_muzik.panel', delil: 'muzik', guven: { rustem: +2 } },
         { t: 'Sadece bak. Ezberle. Hakan’ı yakmayalım.', to: 'd3b', set: 'panel_bak', guven: { duru: +1 } }] },
 
     d3b: { set: 'ofis', mood: 'gergin', on: ['serkan'], lines: [
@@ -143,9 +170,9 @@ export const bolum4 = {
       [N, 'Kulaklığında hâlâ müzik. Duru beklemede. Kulaklığını çıkarsan kablo sarkacak. Çıkarmasan Serkan Bey görecek.']],
       ipucu: 'Bir takım lideri seni yanlış yerde yakaladı. Ona ne dediğin, bu adamın bu geceden sonra kimi arayacağını belirleyebilir.',
       choices: [
-        { t: '“Kulaklığım bozuldu. Hakan’dan yenisini istiyordum.”', to: 'd3c', set: 'serkan_kulaklik' },
+        { t: '“Kulaklığım bozuldu. Hakan’dan yenisini istiyordum.”', to: 'd3c', set: 'serkan_kulaklik', adim: 'c4_muzik.serkan' },
         { t: '“Dokuzuncu katı tanıyor musunuz Serkan Bey?”', to: 'd3c', set: 'serkan_soru', guven: { rustem: -1 } },
-        { t: 'Kulaklığa fısılda: “Duru, imdat.”', to: 'd3c', set: 'serkan_duru', guven: { duru: +1 } }] },
+        { t: 'Kulaklığa fısılda: “Duru, imdat.”', to: 'd3c', set: 'serkan_duru', adim: 'c4_muzik.serkan', guven: { duru: +1 } }] },
 
     d3c: { set: 'ofis', mood: 'gergin', on: ['serkan', 'duru'], lines: [
       [N, '“Kulaklığım bozuldu” diyorsun. Kablonun ucunu gösteriyorsun. Serkan Bey kabloya bakıyor. Sonra ekrana. Sonra yine kabloya. “Kulaklık için bilgi işleme gelinmez” diyor. “Form doldurulur.” Kapıyı tutuyor. Çık.', 'serkan_kulaklik'],
@@ -178,6 +205,33 @@ export const bolum4 = {
       [N, 'Zemin kat. Kapı açılıyor. Adam önce iniyor. Turnikeden kart okutmadan geçiyor. Güvenlik görevlisi kapıyı kendisi açıyor.'],
       [N, 'Duru asansörden inmiyor. Kapı kapanmak üzere. Kolundan çekiyorsun. Duru’nun eli buz gibi.'],
       [N, 'Dışarıda, plazanın önünde Duru durup derin bir nefes alıyor. “O ses” diyor. “Kırk yedi dakika kulağımdaydı. O ses.”']],
+      next: 'g4sohbet' },
+    // Mini oyun (sohbet): kafeye giderken Kuzey yazıyor.
+    g4sohbet: { set: 'vapur', on: [], lines: [
+      [N, 'Kadıköy vapurunda Duru camdan dışarı bakıyor, dudakları kıpırdıyor. Asansördeki sesi taklit etmeye çalışıyor, yapamıyor. Telefonun titriyor. Kuzey.']],
+      ipucu: 'Kuzey sana plan değil, bir gölge soruyor. Ona gölgeyi mi planı mı verdiğin, masada nasıl oturacağını değiştirir.',
+      oyun: { tur: 'sohbet', kim: 'kuzey', soru: 'Kuzey yazıyor.', akis: [
+        ['kuzey', 'masa tuttum. köşede. ışığı iyi olan'],
+        ['kuzey', 'duru da geliyor mu. babaannemi oynayan duru'],
+        { secenek: [
+          { t: 'Geliyor. Kırk yedi dakika babaanneni oynadı.', y: 1, cevap: [['kuzey', 'kırk yedi dakika. babaannem kendini o kadar oynayamaz']] },
+          { t: 'Geliyor. Korkma, ısırmaz.', y: 0, cevap: [['kuzey', 'babaannem de ısırmaz derdi. ısırırdı']] },
+          { t: 'Bilmiyorum. Yorgunuz.', y: -1, cevap: [['kuzey', 'tamam. üç çay söylerim']] }] },
+        ['kuzey', 'bugün sette biri sordu metrobüsteki kim diye. dedim gölgesi sol yanakta'],
+        { secenek: [
+          { t: 'Sol yanak mı? Ezberlemişsin.', y: 1, sonuc: 'golge', cevap: [['kuzey', 'ışıkçıyım. gölge ezberlerim. bir tek seninkini']] },
+          { t: 'Gölgeyle uğraşma Kuzey. Plan lazım.', y: -1, sonuc: 'plan', cevap: [['kuzey', 'plan. tamam. bir merdiven getiririm']] }] }],
+        sonucMetni: { golge: 'Kuzey bir ampul emojisi atıyor. Sonra bir tane daha. İkincisi sönük.', plan: 'Kuzey bir merdiven emojisi arıyor. Bulamıyor. Bir çit atıyor.' } },
+      choices: [
+        { t: 'Kuzey’e gölgesini ezberlediğini söyledin.', to: 'g4sohbet_iyi', sonuc: 'golge', set: 'g4_kuzey_golge', guven: { kuzey: +1 }, adim: 'c4_yan.kuzey' },
+        { t: 'Kuzey’den bir plan istedin.', to: 'g4sohbet_kotu', set: 'g4_kuzey_plan' }] },
+
+    g4sohbet_iyi: { set: 'vapur', on: [], lines: [
+      [N, 'Telefonu cebine koyuyorsun. Duru sana bakıyor. “Niye gülüyorsun?” diyor. Gülmüyorsun. Gülüyorsun.']],
+      next: 'd4' },
+
+    g4sohbet_kotu: { set: 'vapur', on: [], lines: [
+      [N, 'Telefonu cebine koyuyorsun. Duru sana bakıyor. “Planlı adamsın” diyor. “Planlı adamlara kimse merdiven getirmez.” Getirecek ama.']],
       next: 'd4' },
     d4: { set: 'kafe', mood: 'gece', on: ['kuzey', 'duru'], lines: [
       [N, 'Akşam dokuz. Kadıköy. Bir meyhaneyle bir kahvenin arasında bir yer. Masalarda mumlar, duvarlarda eski plaklar. Arka tarafta bir adam saz akort ediyor, bir saattir.'],
@@ -192,7 +246,7 @@ export const bolum4 = {
       choices: [
         { t: 'Kuzey’in yanına otur.', to: 'd4b', set: 'masa_kuzey', guven: { kuzey: +1 } },
         { t: 'Duru’nun yanına otur.', to: 'd4b', set: 'masa_duru', guven: { duru: +1 } },
-        { t: 'Masanın başına geç. İkisi de karşında.', to: 'd4b', set: 'masa_orta', guven: { kuzey: +1, duru: +1 } }] },
+        { t: 'Masanın başına geç. İkisi de karşında.', to: 'd4b', set: 'masa_orta', adim: 'c4_yan.masa', guven: { kuzey: +1, duru: +1 } }] },
 
     d4b: { set: 'kafe', mood: 'gece', on: ['kuzey', 'duru'], tepki: [{ satir: 4, secenekler: [{ t: 'Bu plan çılgınca.', y: 1, ifade: 'kahkaha', cevap: 'Çılgınca ama ışıklı.' }, { t: '(ilana bak)', y: 0 }, { t: 'Rüstem izin vermez.', y: -1, cevap: 'Rüstem’e sormayacağız.' }] }], lines: [
       [N, 'Masaya bir tabak geliyor. Patlıcan, haydari, bir de sigara böreği. Kuzey sigara böreğine bakıp gülüyor. “Babaannemin böreği değil” diyor. “Ama olur.”'],
@@ -205,8 +259,42 @@ export const bolum4 = {
       [N, 'Duru krokiye bir kanarya çiziyor. Çarpının yanına. “Uğur için” diyor. Kuzey kanaryaya bakıyor. Bir şey demiyor. Ama peçeteyi katlayıp cebine koyuyor.'],
       [N, 'İkisi de sana bakıyor. Bir oyuncu ve bir ışıkçı. Bir ses ve bir merdiven. Sen de bir çağrı merkezi temsilcisisin. Bir binanın içindeki her hattı tanıyorsun.'],
       [N, 'Arka masadaki adam sazını sonunda akort ediyor. Bir türkü başlıyor. Kimse dinlemiyor. Sonra herkes dinliyor.']],
+      next: 'g4sira' },
+
+    // Mini oyun (sıra): Kuzey günü baştan istiyor.
+    g4sira: { set: 'kafe', mood: 'gece', on: ['kuzey', 'duru'], lines: [
+      ['kuzey', 'Dur. Baştan anlat. Ben sette her sahneyi sırayla çekerim, yoksa gölgeler karışır.'],
+      ['duru', 'Ben anlatırım. Bir teyze sesiyle.'],
+      ['kuzey', 'Teyze sesiyle değil. Kendi sesinle.'],
+      ['duru', 'Kendi sesim sıkıcı. Kırk yedi dakika teyzeydim, şimdi kendime nasıl döneyim?'],
+      ['kuzey', 'Babaannem de öyle der. Kırk yıl gelinlik diktim, şimdi kendime nasıl döneyim.'],
+      ['duru', 'Babaannen haklı. Tamam. O söylesin, ben yazayım.'],
+      ['kuzey', 'O söylesin, sen sesleri yap.'],
+      ['duru', 'Anlaştık. Ben müzik olurum. Dört nota.'],
+      [N, 'Duru dört notayı mırıldanıyor, on dördüncü saniyede hıçkırıyor. Garson dönüp bakıyor. Peçete sana doğru kayıyor, kalem kanaryanın yanında.']],
+      ipucu: 'Sabah dokuzu çeyrek geçe bir turnike, ondan sonra üst geçit. Öğlen yemekhane. Bilgi işlem oyalamadan sonra, asansör en son.',
+      oyun: { tur: 'sira', soru: 'Bugünü Kuzey’e sırayla anlat.', hata: 3, kartlar: [
+        'Topallayan çocuk asansöre biniyor: “9.”',
+        'Duru üst geçitte mor hırkayı giyiyor.',
+        'Öğlen Sabahat Teyze yemekhaneye arıyor.',
+        'Duru Savcı Bey’i oyalıyor, dört nota.',
+        'Bilgi işlemde Serkan Bey kapıda.',
+        'Asansörde: “Hırkanız çok güzel.”'] },
+      choices: [
+        { t: 'Günü Kuzey’e sırayla anlattın.', to: 'g4sira_iyi', sonuc: 'dogru', set: 'g4_gun_sira', adim: 'c4_muzik.anlat' },
+        { t: 'Gün peçetede birbirine girdi.', to: 'g4sira_kotu', set: 'g4_gun_karisik' }] },
+
+    g4sira_iyi: { set: 'kafe', mood: 'gece', on: ['kuzey', 'duru'], lines: [
+      ['kuzey', 'Tamam. Altı sahne. Son sahnede asansör. Asansörlerde ışık hep kötüdür.'],
+      ['duru', 'Işık kötüydü ama ses çok iyiydi. Kibar. Limon kolonyası gibi bir ses.'],
+      [N, 'Kuzey peçeteyi katlayıp cebine koyuyor. Krokinin yanına.']],
       next: 'd5' },
 
+    g4sira_kotu: { set: 'kafe', mood: 'gece', on: ['kuzey', 'duru'], lines: [
+      ['duru', 'Hayır, Sabahat Teyze öğlen aradı, ben hırkayı sabah giydim. Hırka önce. Kostüm her zaman önce.'],
+      ['kuzey', 'Kurguda düzeltiriz. Sette her şey kurguda düzelir.'],
+      [N, 'Kuzey peçeteyi alıp okları düzeltiyor. Bir ışıkçı titizliğiyle.']],
+      next: 'd5' },
     d5: { set: 'sokak', mood: 'gece', on: ['kuzey', 'duru'], lines: [
       [N, 'Gece yarısı. Kadıköy’ün arka sokakları. Kuzey’le Duru önden yürüyor. İkisi bir şey konuşuyor, birbirine eğilerek. Duru bir şey söylüyor, Kuzey kahkahayı basıyor.'],
       [N, 'Sen biraz arkada. Telefonunda bir video. Bilgi işlemin ekranı. “Kat 9 · Netiş · 1 hat beklemede.” Kulağında dört nota.', 'panel_foto'],
@@ -224,6 +312,8 @@ export const bolum4 = {
       [N, 'Kendi telefonun titriyor. Bir mesaj. Kargoyol’un iç sisteminden. Otomatik.', '!teslim_numara'],
       [N, 'Otomatik bir mesaj: “Sayın çalışanımız, kayıtlı müşteri dosyalarına erişim yetkiniz yarından itibaren takım lideri onayına bağlanmıştır. Bilgi Güvenliği.”', '!teslim_numara'],
       [N, 'Tuşlu telefon da titriyor. Savcı Bey’den bir mesaj: “Sabahat Hanım, bugün çok güzel sohbet ettik. Kırk yedi dakika. Hepsi kayıtlı. Bir şey fark ettim ama. Sabahat Hanım’ın sesi bugün otuz yıl gençti.”'],
+      [N, 'Kuzey ayrılırken sol yanağına bakmıştı. Bir saniye. Bir ışıkçı gölgesini kontrol eder gibi.', 'g4_kuzey_golge'],
+      [N, 'Kuzey ayrılırken “merdiven getiririm” demişti. Bir planın da gölgesi olur, ama ilk gece görünmez.', 'g4_kuzey_plan'],
       [N, 'Elin telefonun üstünde donuyor. Bir mesaj daha düşüyor. Tek satır.'],
       [N, '“Kanaryanızın adı ne, Sabahat Hanım?”', 'oyalama_kanarya'],
       [N, '“Fasulyeyi kaç saat ıslattınız, Sabahat Hanım? Bir kere bir gece dediniz, bir kere iki saat.”', 'oyalama_fasulye'],
