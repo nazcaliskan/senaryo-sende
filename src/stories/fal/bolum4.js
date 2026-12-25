@@ -65,10 +65,11 @@ export const bolum4 = {
         { t: 'Odaya şöyle bir baktın.', to: 'd1b', guven: { anne: +1 } }] },
 
     d1b: { set: 'oda', on: ['anne'], soru: 'Kartı anneannene gösterecek misin?', lines: [
-      [N, 'Mutfakta anneannen zeytin çekirdeklerini diziyor. Dokuz tane. Dün gece yokuştan ilk kez inmiş, ayakkabıları kapının önünde çamurlu.'],
+      [N, 'Mutfakta anneannen zeytin çekirdeklerini diziyor. Dokuz tane.'],
+      [N, 'Dün gece elli yıl sonra ilk kez yokuştan inmiş; ayakkabıları kapının önünde, çamurlu.', 'anne_geliyor'],
       [N, 'Parmağındaki gümüş tozu görünce eli duruyor.', 'g4_iz_gumus'],
       ['anne', 'Dün gece gelen kadını ben de gördüm. Elli yıl olmuş. Yürüyüşü hiç değişmemiş.'],
-      [N, 'Anneannen bir şey söylemiyor ama sana bakmıyor da. Dün gece yokuşta onun yanında olmadın.', 'k2_anne_kiz'],
+      [N, 'Anneannen bir şey söylemiyor ama sana bakmıyor da. Kızgınlığın hâlâ aranızda duruyor.', 'k2_anne_kiz'],
       [N, 'Cebindeki kart ağırlaşıyor. Ona göstermek, bir kapıyı açmak demek.']],
       ipucu: 'Anneannen o kadını tanıyor. Ama ne kadarını söyleyecek?',
       choices: [
@@ -116,8 +117,8 @@ export const bolum4 = {
         { t: '“Tamam. Birlikte çözeriz.”', to: 'd2b', guven: { ece: +1 }, set: 'ece_ortak4' }] },
 
     d2b: { set: 'apartman', on: ['ece'], lines: [
-      ['ece', 'Sana sormadım çünkü sen de bana sormadan dilek tuttun. Cezveni benden sakladın.', 'ece_kizdin'],
-      ['ece', 'Sana sormadım. Çünkü gece yarısı sen de bana sormadan fincana eğildin.', 'k1_ece_anlat'],
+      ['ece', 'Sana sormadım çünkü sen de bana sormadan dilek tuttun. Cezveni benden sakladın.', 'ece_kizdin&k1_ece_sakla'],
+      ['ece', 'Sana sormadım. Çünkü gece yarısı sen de bana sormadan fincana eğildin.', 'ece_kizdin&k1_ece_anlat'],
       [N, 'Ece’nin elleri titriyor. Dilek dün akşam bitti; bugün yine kendi elleri.', 'k2_ece_dile'],
       [N, 'Ece başını omzuna koyuyor. Kolilerin arasında bir süre öyle oturuyorsunuz.', '!ece_kizdin'],
       ['ece', 'Babam pazartesi İzmir’de işe başlayacaktı. Şimdi telefonda bağırıyor. Annem ağlıyor. Mert her gece kolilerin arasında uyuyor.'],
@@ -139,7 +140,7 @@ export const bolum4 = {
 
     d3: { set: 'kafe', on: ['arda', 'ece'], lines: [
       [N, 'Kalenin içinde dizlerini karnına çekip oturuyorsun. Mert el fenerini yüzünün altına tutup korkunç bir ses çıkarıyor. Ece dışarıda gülüyor.', 'mert_kale'],
-      [N, 'Köpük, sahil yolunun çarşıya döndüğü köşede. Camında bir köpük bulutu çizili. İçeride beş masa, duvarda on biri yedi geçe durmuş bir saat.'],
+      [N, 'Yarım saat sonra Köpük’tesiniz: sahil yolunun çarşıya döndüğü köşede. Camında bir köpük bulutu çizili. İçeride beş masa, duvarda on biri yedi geçe durmuş bir saat.'],
       [N, 'Rafta yüzlerce fincan. Tezgâhın ortasında sapında kırmızı kurdele olan bir pirinç cezve.'],
       [N, 'Tezgâhın arkasında kıvırcık saçlı bir çocuk. Kızıl kahverengi önlüğünün bileğinde kahve lekesi. Gülüşü bir yana kayıyor.'],
       ['arda', 'Ece. Geldin. Bunu da getirdin. Sen bakırsın, değil mi? Kokundan belli.'],
@@ -160,7 +161,7 @@ export const bolum4 = {
 
     d3k: { set: 'kafe', on: ['arda', 'ece'], soru: 'Arda’ya nasıl karşılık vereceksin?', lines: [
       ['arda', 'Karıştırdın ama olsun. Kısaca: Ece “yeter” diyene kadar taşınma ertelenir. Yeter dediği gün, o güne kadar söylemediği en önemli kelimeyi kaybeder.', 'kural_karisik'],
-      ['arda', 'Yeter dediği gün dilek biter. Pirinç o gün, o güne kadar söylenmemiş en önemli kelimeyi alır. Geri vermez.'],
+      ['arda', 'Yeter dediği gün dilek biter. Pirinç o gün, o güne kadar söylenmemiş en önemli kelimeyi alır. Geri vermez.', '!kural_karisik'],
       [N, 'Ece fincanını tabağa bırakıyor. Yüzü bembeyaz.'],
       ['arda', 'Babaannemin bildiği bir adam düğününü ertelemişti. Kırk yıl nişanlı kaldı. Hâlâ her gün şu masada oturur.'],
       [N, 'Köşedeki masada yaşlı bir adam gazetesini okuyor. Ceketinin cebinde solmuş bir çiçek.'],
@@ -176,7 +177,7 @@ export const bolum4 = {
       [N, 'Ece masanın altından ayağına vuruyor. Arda gülüşünü saklamıyor.', 'arda_flort'],
       ['arda', 'Biter. Ece “yeter” derse. Ama ne zaman diyeceğine Ece karar verir. Kimse onun yerine diyemez.', '!arda_flort'],
       [N, 'Ece bir şey demiyor. Pencereden sahile bakıyor.'],
-      ['arda', 'Bu akşam sahil yolunun sonuna gidiyorsunuz, değil mi? Kartın sende. Kokusundan belli.'],
+      ['arda', 'Bu akşam sahil yolunun sonuna gidiyorsunuz, değil mi? Cebindeki kartın kenarı görünüyor.'],
       ['arda', 'Gümüş Fincan. Oraya giden ya bir şey kaybetmiştir ya kaybedecektir. Dikkatli ol.']],
       next: 'f4amca' },
 
@@ -199,7 +200,7 @@ export const bolum4 = {
       [N, 'Kartı ona uzatıyorsun. “Bu kadını tanıyor musun?” diyorsun.'],
       ['kaan', 'Hayır. Hiç duymadım. Gümüş Fincan mı? Hiç.'],
       [N, 'Bileğini saat yönünde ovuşturuyor. Boncuğu yok artık, ipi var. Gözleri vitrindeki yansımada.'],
-      [N, 'Kaan’ı iki gündür tanıyorsun ve şunu biliyorsun: hiç iyi yalan söyleyemiyor.'],
+      [N, 'Kaan’ı beş gündür tanıyorsun ve şunu biliyorsun: hiç iyi yalan söyleyemiyor.'],
       ['kaan', 'Neden öyle bakıyorsun?']],
       ipucu: 'Bir yalanı şimdi yakalayabilirsin ya da onu izleyip neden söylendiğini öğrenebilirsin.',
       choices: [
@@ -260,7 +261,7 @@ export const bolum4 = {
       [N, 'Defne gidince perde yeniden aralanıyor. Nermin Hanım pencereyi açıyor.'],
       ['nermin', 'Bakırın torunu. Bu akşam sahil yoluna gideceksin.'],
       ['nermin', 'O kadın kimseyi unutmaz. Unutmak onun ailesinin işi değil. Saklamak onların işi.'],
-      [N, 'Nermin Hanım bileğindeki mavi boncuğu çeviriyor. Kaan’ın boncuğu bu. Dün gece ona vermiş olmalı.'],
+      [N, 'Nermin Hanım bileğindeki mavi boncuğu çeviriyor. Kaan’ın boncuğu bu. Kaan dün gece ona vermiş olmalı.'],
       ['nermin', 'Bir şey teklif ederse hemen cevap verme. Ama düşünüyorum da deme. Gümüş düşünmeyi sever.'],
       [N, 'Pencerenin pervazında yarım kalmış mavi örgü duruyor. Örgünün ucu bahçeye sarkmış, çizgiye değmiyor.']],
       ipucu: 'Nermin Hanım bir şey biliyor. Sormak bir kapı, susmak başka bir kapı.',
@@ -303,7 +304,7 @@ export const bolum4 = {
 
     d6t: { set: 'gazino', mood: 'gece', on: ['lal'], lines: [
       [N, 'Kadın sahneden inip doğruca masana geliyor. Saçının topuzunda beyaz bir orkide.'],
-      ['lal', 'Bakırın kızı. Geleceğini biliyordum. Saniye’nin gözleri sende.'],
+      ['lal', 'Bakırın torunu. Geleceğini biliyordum. Saniye’nin gözleri sende.'],
       [N, 'Alkışın hâlâ salonda tek başına çınlıyor. Bütün başlar sana dönmüş.', 'f4_alkis'],
       [N, 'Masalardan tık sesleri hâlâ geliyor. Seninki de onlarınkine karışmıştı.', 'f4_tik'],
       ['lal', 'Burada alkışlanmaz. Alkış ses yapar, ses de kelime kaçırır.', 'f4_alkis'],
@@ -368,14 +369,14 @@ export const bolum4 = {
         { t: 'Cezveyi yerden al. “Yedi gün. Kapatacağım.”', to: 'd8', guven: { anne: +1, kaan: +1 } },
         { t: 'Nurhan Hoca’ya dön: “Unutturmak bir çözüm değil.”', to: 'd8', guven: { anne: +1 }, set: 'hocaya_cikis' }] },
 
-    d8: { set: 'sokak', mood: 'gece', on: ['kaan?k4_kaan_izle'], son: true, lines: [
+    d8: { set: 'sokak', mood: 'gece', on: ['kaan?k4_kaan_izle', 'hoca?hocaya_cikis'], son: true, lines: [
       ['hoca', 'Değil. Ama bazen tek çözüm odur. Pazartesi konuşuruz.', 'hocaya_cikis'],
       [N, 'Gazinodan çıkıyorsun. Sahil yolu bomboş. Cezve yeleğinin cebinde, ağır.'],
       [N, 'Gazinonun saati dokuzu vuruyor. Cebindeki fişin arkasında da aynı saat yazıyordu.', 'f4_fis'],
       [N, 'Palmiyelerin altında biri duruyor. Kaan. Gelmeyeceğini söylemişti.', 'k4_kaan_izle'],
       [N, 'Kaan gazinonun kapısına bakıyor. İçeri bakmak istemiyor gibi, yine de bakıyor. Seni görünce arkasını dönüp gidiyor.', 'k4_kaan_izle'],
       [N, 'Yolun sonunda gazinonun neonu sönüyor. Yalnızca iki harf yanık kalıyor: G ve F.'],
-      [N, 'Yedi gün. Elli yıllık bir hiç. Bir gösteri. Bir bahçe kapısı.'],
+      [N, 'Yedi gün: elli yıllık bir borcu, yarım kalmış bir şarkıyı ve bir bahçe kapısını kapatmak için.'],
       [N, 'Cebinde telefon titriyor. Ece: “Yarın okula birlikte gidelim mi? Mert sana bir şey çizdi.”']],
       gelecek: 'Gelecek bölümde: Söylenmeyen Kelime. Ece’nin söylemediği bir kelime var. Ve kime söylenmediğini biliyorsun.' }
   }

@@ -29,7 +29,7 @@ export const sonlar = {
     t: 'Cezveyi anneannenin kucağına bırakıp masadan kalkıyorsun. Ocak arkandan bir şey söylüyor; duymuyorsun. Ece kaldırımda, babasının yanında, yüzü ıslak. Elini tutuyorsun ve yokuşu birlikte çıkıyorsunuz, fenerlerin ışığından uzağa. Bütün gece balkonda, Mert’in kalesinin önünde, kolilerin arasında oturuyorsunuz. Ona söylemediğin her şeyi söylüyorsun: doğum günü gecesini, telveyi, hayır kelimesini. Ece bir kere bile sözünü kesmiyor. Sonra yedinci kelimeyi bir kere daha söylüyor, bu sefer yeter’siz, yalnızca söylemek için: kardeşim. Pazar sabahı kamyonet geliyor; lastiği patlamıyor, motoru stop etmiyor. “Gitme demeyeceğim” diyorsun. “Git. Ama bil.” Ece pencereden sıradan, beyaz, kulpu biraz eğri bir fincan uzatıyor. “Bunun büyüsü yok. Her pazar aynı saatte kahve içelim diye.” Her pazar saat on birde telefon çalıyor. İki kısa, bir uzun. Ocak’ın o gece ne karar verdiğini Kaan’dan öğreniyorsun: bakır cezve anneannene geri verilmiş, kimse bir şey dilememiş. Bazı dilekler bir gece daha bekleyebilir. Bazı arkadaşlıklar bekleyemez.' },
   e2: { end: 'klasik', ad: 'Kelimesi Kelimesine', set: 'oda', mood: 'normal', on: ['anne'], odul: { ad: 'Kırk Beşlik Karne' },
     ipucu: 'Elinde son bir dilek varken dilememeyi seçersen.',
-    t: 'Cezvedeki kahveyi yeşil kapının önündeki toprağa döküyorsun. Buhar bir an yükseliyor, limon ağacının yapraklarına değiyor, sonra kayboluyor. Yedi masada kimse kıpırdamıyor. Sonra Nurhan Hoca defterine bir şey yazıp yüksek sesle okuyor: “Bakır bu gece dilemedi. Borç dileyerek değil, dilemeyerek kapanır.” Lâl Hanım fincanını tabağına vuruyor. Tık. Ocak kapanıyor. Ertesi sabah cezveyi anneannene geri veriyorsun. Anneannen onu camlı dolabın en üst rafına, üstü çizili programın yanına koyuyor; sonra programı alıp çiziği silgiyle siliyor. Pazartesi Nurhan Hoca büyüsüz sınavın sonuçlarını dağıtıyor. Kırk beş. Kırk beşin hepsi senin. Anneannen karneye bakıp göz kırpıyor: “Büyünün en zoru, kullanmamaktır.” Kuzum diyemiyor; adınla sesleniyor, her gün biraz daha kolay. Yokuşun sonundaki yeşil kapı hâlâ kapalı ama her sabah önünden geçerken Nermin Hanım’a el sallıyorsun; çizginin üstünde, yanında artık bir hasır sandalye daha var. Bir gün anneannen sana kapalı bir zarf veriyor: “Bunu ona sen götür.” Zarfın arkasında anneannenin titrek yazısıyla tek bir kelime: Özür. En zoru.' },
+    t: 'Cezvedeki kahveyi yeşil kapının önündeki toprağa döküyorsun. Buhar bir an yükseliyor, limon ağacının yapraklarına değiyor, sonra kayboluyor. Yedi masada kimse kıpırdamıyor. Sonra Nurhan Hoca defterine bir şey yazıp yüksek sesle okuyor: “Bakır bu gece dilemedi. Borç dileyerek değil, dilemeyerek kapanır.” Lâl Hanım fincanını tabağına vuruyor. Tık. Ocak kapanıyor. Ertesi sabah cezveyi anneannene geri veriyorsun. Anneannen onu camlı dolabın en üst rafına, üstü çizili programın yanına koyuyor; sonra programı alıp çiziği silgiyle siliyor. Pazartesi Nurhan Hoca büyüsüz sınavın sonuçlarını dağıtıyor. Kırk beş. Kırk beşin hepsi senin. Anneannen kâğıda bakıp göz kırpıyor: “Büyünün en zoru, kullanmamaktır.” Kuzum diyemiyor; adınla sesleniyor, her gün biraz daha kolay. Yokuşun sonundaki yeşil kapı hâlâ kapalı ama her sabah önünden geçerken Nermin Hanım’a el sallıyorsun; çizginin üstünde, yanında artık bir hasır sandalye daha var. Bir gün anneannen sana kapalı bir zarf veriyor: “Bunu ona sen götür.” Zarfın arkasında anneannenin titrek yazısıyla tek bir kelime: Özür. En zoru.' },
   e3: { end: 'sapma', ad: 'Müzikal', set: 'sokak', mood: 'disko', on: ['ece'], odul: { ad: 'Nota Tacı', aks: 'tac' },
     ipucu: 'İlk dileğin bir ses olursa ya da bir kafede bir yürüyüşe evet dersen.',
     t: 'Fincanı bakır kahveyle dolduruyor, yokuşa dönüp bağırıyorsun: “Bu gece bütün mahalle şarkı söylesin, Ocak hiç bitmesin!” Kelimesi kelimesine. Yokuşun bütün pencereleri açılıyor ve mahalle nakarata giriyor. Bakkal, simitçi, karşı apartmanın huysuz teyzesi, hepsi aynı koreografide. Yedi masa dans eden yedi masaya dönüşüyor; Arda pirinç cezveyi tef gibi çalıyor, Nurhan Hoca döküm cezveyle ritim tutuyor, Lâl Hanım ilk defa birinci sesi bırakıp ikinci sesi tutuyor. Nermin Hanım çizginin içinde, bastonunu havaya kaldırarak dans ediyor; çizgiyi geçmiyor ama artık umursamıyor. Ocak bitmiyor. Pazar bitmiyor. Defne her sabah mahalleye günün programını şarkıyla anons ediyor. Kimse düz konuşamıyor, sen de. Hayır diyebiliyorsun ama yalnızca bir nakaratın içinde, ve bu yetiyor. Nurhan Hoca’nın sınavını şarkı söyleyerek çözüyorsun; doksan alıyorsun. Ece İzmir’e taşınmıyor; taşınamadığından değil, bir müzikalin ortasında kimse sahneden inmediği için. Bir gece Kaan seni bir şarkının ortasında öpmeye kalkıyor; tam o anda bütün mahalle yüksek yere giriyor ve ikiniz de gülmekten devam edemiyorsunuz.' },
@@ -83,8 +83,8 @@ export const bolum10 = {
 
     m2: { set: 'sokak', mood: 'gece', on: ['defne', 'hoca', 'nermin'], soru: 'Defne için ne istiyorsun?', adim: 't10_ocak.defne', lines: [
       [N, 'Defne yedinci masadan kalkıyor. Kronometreyi masaya koyuyor: iki dakika kırk bir saniye.'],
-      ['defne', 'Bu kişi bir dilek tuttu. Herkes yalnızca beni dinlesin. Babaannem bir kere bana baksın diye.'],
-      ['defne', 'Bu kişi bir salonu susturdu. Bir arkadaşın şarkısını aldı. Kendi “ben”ini kaybetti.'],
+      ['defne', 'Bu kişi bir dilek tuttu. Herkes yalnızca bu kişiyi dinlesin. Babaannem bir kere bana baksın diye.'],
+      ['defne', 'Bu kişi bir salonu susturdu. Bir arkadaşın şarkısını aldı. Kendi kelimesini kaybetti.'],
       [N, 'Kulisteki ortaklık teklifin aklında. Defne sana bakıyor; bir ortağa bakar gibi.', 'k3_defne_ortak'],
       [N, 'Kuliste kesenin ipi parmağını kesmişti. Defne o parmağı şimdi kronometrenin üstüne bastırıyor.', 'k3_defne_zorla'],
       [N, 'Nermin Hanım örgüyü kucağına bırakıyor. Torununa bakıyor. Pencereye değil.'],
@@ -154,7 +154,7 @@ export const bolum10 = {
     m4g: { set: 'sokak', mood: 'gece', on: ['ece'], soru: 'Ece’ye ne diyeceksin?', lines: [
       [N, 'Ece’nin eli hâlâ elinde. Yarın sabah kamyonet gelecek ve bu sefer kimse onu durdurmayacak.'],
       [N, 'Doğum günü gecesi ona cezveyi anlatmıştın. Bir hafta boyunca bu sırrı birlikte taşıdınız.', 'k1_ece_anlat'],
-      [N, 'Doğum günü gecesi ona cezveyi saklamıştın. Bu gece her şeyi biliyor.', 'k1_ece_sakla'],
+      [N, 'Doğum günü gecesi cezveyi ondan saklamıştın. Bu gece her şeyi biliyor.', 'k1_ece_sakla'],
       ['ece', 'Bir şey söyle. Ne olursa.']],
       ipucu: 'Ece’ye ne dersen, bu gecenin sonu onunla biter.',
       choices: [
@@ -179,7 +179,7 @@ export const bolum10 = {
     // Kapı: e5 (Telvede İki Harf)
     m5g: { set: 'bahce', mood: 'gece', on: ['kaan'], soru: 'Kaan’a ne diyeceksin?', lines: [
       [N, 'Kaan bakır masanın yanına geliyor. Bileğinde boş ip, cebinde Ece’nin bağcığının bir yarısı. Öbür yarısı sende.'],
-      [N, 'Arka merdivende onu affetmiştin. Bir hafta boyunca sana Orta dedi.'],
+      [N, 'Arka merdivende onu affetmiştin. O günden beri sana Orta diyor.'],
       [N, 'İskelede onu öpmüştün.', 'k7_kaan_opucuk'],
       [N, 'İskelede ona cevabını bu geceye bırakmıştın.', 'k7_kaan_bekle'],
       [N, 'İskelede ona hayır demiştin.', 'k7_kaan_hayir'],
@@ -282,7 +282,7 @@ export const bolum10 = {
       [N, 'Yeter derken elini sen tuttun.', 'k9_ece_ben']],
       next: 'e1' },
 
-    ep_e2: { set: 'oda', mood: 'normal', on: ['anne'], lines: [
+    ep_e2: { set: 'bahce', mood: 'gece', on: ['anne'], lines: [
       [N, 'Kahve toprağa akıyor. Buhar limon ağacına değiyor.'],
       [N, 'İlk dileğinde kelimelerini tartmıştın. Bu gece hiç kelime kullanmıyorsun.', 'k1_dilek_dikkatli'],
       [N, 'İlk dileğinle sınavın bütün cevaplarını istemiştin. Bu sınavın cevabı dilememek.', 'k1_dilek_sinav'],

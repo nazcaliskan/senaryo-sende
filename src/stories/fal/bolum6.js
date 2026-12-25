@@ -140,7 +140,7 @@ export const bolum6 = {
     g3: { set: 'okul', on: ['arda', 'ece'], lines: [
       [N, 'Okul çıkışında kapının önünde bir bisiklet. Arda, sepetinde bir termos ıhlamur.'],
       ['arda', 'Ece için. Sabah veda vardı, duydum. Ihlamur iyi gelir. Büyüsüz.'],
-      [N, 'Ece termosu alıyor. Arda’nın kulakları kızarıyor. Pazartesi ona yönlendirdiğin bakış bu.', 'k5_arda_ece'],
+      [N, 'Ece termosu alıyor. Arda’nın kulakları kızarıyor. Dün ona yönlendirdiğin bakış bu.', 'k5_arda_ece'],
       [N, 'Ece termosu alıyor. Arda göz ucuyla sana bakıyor; perşembe sözü aklında.', 'k5_arda_evet'],
       ['arda', 'Köpük’te toplanıyoruz. Kapıya “Tadilat” yazdım. Defne de geliyor. Kaan da.'],
       ['ece', 'Ne için toplanıyoruz?'],
@@ -199,14 +199,14 @@ export const bolum6 = {
     f6zabita2: { set: 'kafe', on: ['arda', 'ece', 'defne', 'kaan'], lines: [
       [N, 'Zabıta seni duvarın önünde, kuru fırçayla görünce bir süre bakıyor. Sonra kâğıda bir şey yazıyor: “Tadilat sürüyor.” Gidiyor.', 'f6_boya'],
       [N, 'Ece kahkahayı tutamıyor. Duvarda fırçanın bıraktığı tek gri çizgi kalıyor, Arda onu silmeye kıyamıyor.', 'f6_boya'],
-      [N, 'Zabıta içeri bakıyor: beş genç, altı sandalye, dört fincan. Başını sallıyor, kâğıdı kapıdan söküp Arda’ya veriyor.', '!f6_boya'],
+      [N, 'Zabıta içeri bakıyor: beş genç, altı sandalye, beş fincan. Başını sallıyor, kâğıdı kapıdan söküp Arda’ya veriyor.', '!f6_boya'],
       ['arda', 'Doğruyu söyleyince kâğıt da gitti. Babaannem bunu görse gülerdi.', '!f6_boya']],
       next: 'g3c' },
 
     g3c: { set: 'kafe', on: ['arda', 'ece', 'defne', 'kaan'], soru: 'Ekibi kim toparlayacak?', lines: [
       [N, 'Köpük fincanların kenarından taşıyor. Arda bir şey demiyor, bezle siliyor.', 'kopuk_kacti'],
       ['kaan', 'Köpüksüz kahve sözsüz şarkı gibidir. Babaannem öyle der.'],
-      ['ece', 'Peki ne yapacağız? Cumartesiye beş gün var.'],
+      ['ece', 'Peki ne yapacağız? Cumartesiye dört gün var.'],
       ['defne', 'Bu kişi bir plan yapabilir. Kronometreyle.'],
       [N, 'Herkes sana bakıyor. Altıncı sandalye hâlâ boş.']],
       ipucu: 'Bir ekibi kimin yönettiği, kimin konuştuğunu belirler.',
@@ -244,7 +244,7 @@ export const bolum6 = {
       [N, 'Defne sahile, Kaan yokuşa yürüyor. İkisi de arkasına bakmıyor.', '!kuzen_baris'],
       [N, 'Arda bisikletini senin yanında itiyor. Zil arada bir kendi kendine çınlıyor.'],
       [N, 'Önlüğünün cebinde katlanmış “Tadilat” kâğıdı duruyor. Atmamış.', '!f6_boya'],
-      [N, 'Elinde hâlâ fırçadan kalma gri bir leke var. Arda bakıp bakıp gülüyor: “Usta,” diyor sana. “Yarın gel, duvarın kalanını da boya.”', 'f6_boya'],
+      [N, 'Elinde hâlâ fırçadan kalma gri bir leke var. Arda bakıp bakıp gülüyor: “Usta” diyor sana. “Yarın gel, duvarın kalanını da boya.”', 'f6_boya'],
       ['arda', 'Bir şey soracağım. Büyüsüz bir soru. Bu iş bitince ne olacak? Cezve, Ocak, hepsi.'],
       ['arda', 'Ben pirinçle büyüdüm. Babaannem hep “Pirinç bekletir, insan beklemesin” derdi. Ben hep bekledim.'],
       [N, 'Arda gülüyor ama gözleri sahile, Köpük’ün camına kayıyor. Orada Ece’nin bıraktığı ıhlamur termosu duruyor.']],
@@ -297,7 +297,7 @@ export const bolum6 = {
 
     g5: { set: 'sokak', on: ['anne'], soru: 'Anneannene yardım edecek misin?', lines: [
       [N, 'Eve dönerken yokuşun başında anneannen duruyor. Ayağında tozunu sildiği eski ayakkabılar.'],
-      ['anne', 'Fırına ineceğim. Ekmek. Elli yıldır karşı kaldırımdan giderim, bugün bu kaldırımdan.'],
+      ['anne', 'Fırına ineceğim. Elli yıldır ekmeği kapıya getirtiyorum; bugün kendim alacağım.'],
       [N, 'İlk basamağa adım atıyor. Bir an duruyor; dizleri titriyor.'],
       ['anne', 'Kolumu tutma. Bunu kendim yapmam lazım. Ama sen yanımda yürü.', 'k2_anne_saril'],
       ['anne', 'Bana kızgındın. Biliyorum. Ama şimdi yanımda yürür müsün?', 'k2_anne_kiz'],
@@ -333,7 +333,7 @@ export const bolum6 = {
     g5c: { set: 'sokak', mood: 'gece', on: ['anne'], lines: [
       [N, 'Akşam. Anneannen pencerenin önünde radyoyu açıyor. Nakarat başlıyor.'],
       [N, 'Birkaç saniye sonra yokuşun sonundan başka bir radyo aynı nakaratı çalmaya başlıyor. Biraz gecikmeli, biraz kısık.'],
-      ['anne', 'Pazar akşamı açmamıştım. Nermin de bekledi. Elli yıl. Bir akşam açmadım diye bütün gece beklemiş.'],
+      ['anne', 'Pazartesi akşamı açmamıştım. Nermin de bekledi. Elli yıl. Bir akşam açmadım diye bütün gece beklemiş.'],
       [N, 'İki radyo aynı anda yüksek yere geliyor. Anneannen sesini açmıyor; dudakları kıpırdıyor.'],
       ['anne', 'Leman da dinlerdi bu şarkıyı. Kuliste. Bize bakarak.'],
       [N, 'Cebindeki kuru yaprağı çıkarıp gösteriyorsun. Anneannen dokunmuyor. “Saçına orkide takardı” diyor. “Bir tek o.”', 'f6_orkide'],
@@ -343,8 +343,8 @@ export const bolum6 = {
 
     // Eklenen sahne (4. bölümün kararı): Lâl cevap istiyor.
     f6mesaj: { set: 'oda', mood: 'gece', on: [], soru: 'Lâl Hanım’a ne yazacaksın?', lines: [
-      [N, 'Odana çıkınca telefonuna kayıtsız bir numaradan mesaj geliyor: “Düşündün mü, bakırın kızı? Düşünmek bedava demiştim.”', 'k4_lal_dusun'],
-      [N, 'Odana çıkınca telefonuna kayıtsız bir numaradan mesaj geliyor: “Olmaz demiştin. Hâlâ olmaz mı, bakırın kızı?”', 'k4_lal_ret'],
+      [N, 'Odana çıkınca telefonuna kayıtsız bir numaradan mesaj geliyor: “Düşündün mü, bakırın torunu? Düşünmek bedava demiştim.”', 'k4_lal_dusun'],
+      [N, 'Odana çıkınca telefonuna kayıtsız bir numaradan mesaj geliyor: “Olmaz demiştin. Hâlâ olmaz mı, bakırın torunu?”', 'k4_lal_ret'],
       [N, 'Altında bir satır daha: “Cumartesiden önce bir cevap. Evet ya da hayır.”'],
       [N, 'Parmakların klavyede “hayır” yazmaya kalkıyor. Harfler ekrana düşmüyor; telefon her seferinde kelimeyi siliyor.'],
       [N, 'Bir haftadır ağzından çıkmayan kelime, parmağından da çıkmıyor.']],

@@ -101,7 +101,7 @@ export const bolum2 = {
       [N, 'Anneannen önce kaskatı duruyor. Sonra başını omzuna yaslıyor. Hırkası lavanta ve kahve kokuyor.', 'k2_anne_saril'],
       ['anne', 'Kusura bakma demeyeceğim. Peki. Başka ne denir, bilmiyorum.', 'k2_anne_saril'],
       [N, 'Anneannen çekirdeklerden birini parmağıyla itiyor, sekiz kalıyor. Geri koymuyor.', 'k2_anne_kiz'],
-      ['anne', 'Haklısın. Kusura bakma. Görüyor musun? Yine diyemedim.', 'k2_anne_kiz'],
+      ['anne', 'Haklısın. Kusura bakma. Görüyor musun? Asıl kelimeyi yine diyemedim.', 'k2_anne_kiz'],
       ['anne', 'Kesendeki boş yuvanın fincanı Nermin’deydi. O gece fincanını bana fırlattı, havada döndü, geri ona düştü. O fincan şimdi bir başkasında.'],
       [N, 'Defne’nin mineli fincanı geliyor gözünün önüne. Kulbun dibindeki aşınmış yaldız.']],
       next: 'b2d' },
@@ -122,7 +122,7 @@ export const bolum2 = {
     b2e: { set: 'oda', mood: 'gece', on: ['anne'], soru: 'Annene ne diyeceksin?', lines: [
       ['anne', 'Bazı sorulara cevap verirsem ağzımdan kelime gider gibi gelir. Sorma.', 'cizik_soru'],
       [N, 'Gece on bire doğru annen geliyor. Ayakkabılarını kapının önünde çıkarıp mutfağa giriyor, buzdolabının ışığında bir dilim ekmek yiyor.'],
-      [N, 'Seni görünce gülümsüyor. “Doğum günü kızı uyumamış” diyor, sonra “Doğum günü çocuğu” diye düzeltiyor, sonra ikisini de bırakıp sarılıyor.'],
+      [N, 'Seni görünce gülümsüyor. “Doğum günü çocuğu uyumamış” diyor ve sarılıyor; saçları dışarının soğuğunu getiriyor.'],
       [N, '“Anneannen sana cezveyi vermiş” diyor. “Bana da on altımda verecekti. Vermedi.”'],
       [N, 'Ekmeğin kırıntısını avucuna topluyor. “Ben sormadım da” diyor. “Sormayınca vermiyormuş.”'],
       [N, 'Annen hiçbir zaman kahve içmez. Bunu da şimdi fark ediyorsun.'],
@@ -146,7 +146,7 @@ export const bolum2 = {
     b3h: { set: 'bahce', mood: 'normal', on: ['ece', 'hoca?k1_dilek_sinav'], lines: [
       [N, 'Okulun kapısında Nurhan Hoca seni bekliyor. Elinde katlanmış bir kâğıt, senin kâğıdın.', 'k1_dilek_sinav'],
       ['hoca', 'Bütün dönem dördüncü sorunun tipini bir kere bile çözemedin. Bugün üç farklı yoldan çözmüşsün. Üçüncü yolu ben de bilmiyordum. Açıklar mısın?', 'k1_dilek_sinav'],
-      [N, 'Açıklayamıyorsun. Bildiğin şey, bildiğin bir şey değil, kafanda duruyor ama kökü yok.', 'k1_dilek_sinav'],
+      [N, 'Açıklayamıyorsun. Cevap kafanda duruyor ama kökü yok; nereden bildiğini bilmiyorsun.', 'k1_dilek_sinav'],
       [N, 'Nurhan Hoca kâğıdı çantasına koyuyor. “Bazı şeyler bilinmez, hatırlanır” diyor ve gidiyor.', 'k1_dilek_sinav'],
       [N, 'Kafandaki cevaplar sabaha kadar silindi. Geriye yalnızca dilinin ucundaki o karıncalanma kaldı.', '!k1_dilek_sinav'],
       [N, 'Bahçede bir kalabalık var. Panonun önünde herkes birbirini itiyor.']],
@@ -238,7 +238,7 @@ export const bolum2 = {
       [N, 'Ece seni koridorda “Sen” diye çağırıyor, şakayla. Gülüyorsun. Gülmek, adını söylemekten kolay.', 'k2_ece_dile'],
       [N, 'Cuma sabahı. Ece koridorda tek başına prova yapıyor. Yüksek yerde sesi yine çatlıyor, ama başka bir yerinden. Kendi yerinden.', 'k2_ece_dileme'],
       [N, 'Merdivende Kaan yanına geliyor. Bugün kulaklığı iki kulağında da yok.'],
-      ['kaan', 'Dün babaanneme gittin. Bana anlattı. Elli yılda kapıya gelen ilk misafir.'],
+      ['kaan', 'Babaannem dün akşam seni sordu. Elli yıldır kimseyi sormaz.'],
       ['kaan', 'Bu akşam provada ışıklar bende. Sigorta panosunun yanında olacağım. Bir şey olursa...'],
       [N, 'Cümleyi bitirmiyor. Boncuğu saat yönünde dönüyor. Hızlı.'],
       [N, 'Ne olursa? Kaan bir şey biliyor ve söylemiyor.']],
@@ -254,7 +254,7 @@ export const bolum2 = {
       [N, 'Ağzını açıyorsun. Dilin damağına değiyor ve orada kalıyor. Defne başını yana eğip bekliyor.'],
       ['defne', 'Demek doğru. Babaannem anlatırdı: bakırın ilk dileği en çok söylenen kelimeyi alır. Seninki hayırmış.'],
       [N, 'Sesinde alay yok. Bir deftere not düşer gibi konuşuyor.'],
-      ['defne', 'Peki. O zaman bu kişi de sana bir şey sorayım. Cezveyi bana bir akşamlığına verir misin?'],
+      ['defne', 'Peki. O zaman bu kişi de sana bir şey sorsun. Cezveyi bana bir akşamlığına verir misin?'],
       [N, 'Koridorun ucunda Ece’nin kahkahası duyuluyor. Defne gözünü senden ayırmıyor.']],
       ipucu: '“Hayır” yoksa başka bir kelime bul. Ya da Defne’nin sorusuna bir soruyla karşılık ver.',
       choices: [
@@ -323,7 +323,7 @@ export const bolum2 = {
       [N, 'Eve dönerken yokuşun sonundaki yeşil kapının önünde duruyorsun. Bahçede limon ağacı, ağacın altında hasır bir sandalye.'],
       [N, 'Kapının önündeki taşlarda beyaz bir çizgi var. Boyayla değil, kireçle değil. Kendiliğinden.'],
       [N, 'Sandalyede yaşlı bir kadın yarım kalmış mavi bir örgüyü örüyor. Kaan arkasında, kapının içinde.'],
-      ['nermin', 'Saniye’nin torunu. Sen geleceksin biliyordum. Gözlerin onun gözleri.'],
+      ['nermin', 'Saniye’nin torunu. Geleceğini biliyordum. Gözlerin onun gözleri.'],
       ['nermin', 'Kızgın değilim, yoruldum. Elli yıl uzun bir zaman.'],
       [N, 'Kadın çizgiye bakıyor, sonra sana. Gülümsüyor.', 'foto_sende'],
       ['nermin', 'Ona söyle, kapı hep açık. Ben çıkamıyorum. O girebilir.']],
@@ -334,10 +334,10 @@ export const bolum2 = {
 
     b6b: { set: 'bahce', mood: 'gece', on: ['nermin', 'kaan'], soru: 'Nermin Hanım’a fincanı soracak mısın?', lines: [
       ['nermin', 'Söz verme. Sözler de kelimedir. Bu evde kelimeler pahalı.', 'nermine_soz'],
-      ['nermin', 'Haklısın. Elli yıldır ikimiz de birini aracı bekledik. Sen olmamalısın.', '!nermine_soz'],
+      ['nermin', 'Haklısın. Elli yıldır ikimiz de araya birinin girmesini bekledik. O kişi sen olmamalısın.', '!nermine_soz'],
       [N, 'Örgünün şişlerini kucağına bırakıyor. Yün mavi, yarısı örülmüş, yarısı hâlâ yumak.'],
       ['nermin', 'O gece kulisteydik. Saniye cezveyi getirdi, ben fincanı. İkimiz de aynı kahveden içtik. Sonra o bir şey diledi, ben bir şey.'],
-      ['nermin', 'Ertesi sabah bavulum açılmadı. Ben de fincanımı ona fırlattım. Kızgınlıktan değil. Ona ulaşsın diye.'],
+      ['nermin', 'Ertesi sabah bavulum açılmadı. O akşam ben de fincanımı ona fırlattım. Kızgınlıktan değil. Ona ulaşsın diye.'],
       [N, 'Kaan babaannesinin arkasında duruyor. Bu hikâyeyi ilk kez duyuyor gibi.'],
       ['kaan', 'Babaanne, sen de mi bir şey diledin?'],
       [N, 'Nermin Hanım cevap vermiyor. Şişleri yeniden eline alıp bir sıra örüyor.']],
@@ -347,7 +347,7 @@ export const bolum2 = {
         { t: 'Sorma. “İyi geceler Nermin Hanım.”', to: 'b7', guven: { anne: +1 } }] },
 
     b7: { set: 'oda', mood: 'gece', son: true, lines: [
-      [N, 'Nermin Hanım başını kaldırıyor. “Biliyorum” diyor. “Torunum bana hiç bakmadığımı düşünüyor. Ben de ona bakamıyorum. Saniye’nin fincanı onun elinde.”', 'defne_soyledi'],
+      [N, 'Nermin Hanım başını kaldırıyor. “Biliyorum” diyor. “Torunum bana hiç bakmadığımı düşünüyor. Ben de ona bakamıyorum. Elli yıl önce Saniye’ye fırlattığım fincan şimdi onun elinde.”', 'defne_soyledi'],
       [N, 'Eve gelip çantanı masaya boşaltıyorsun. Kadife kese, ağzı açık.'],
       [N, 'Fincan yerinde. Cezvenin yuvası boş.'],
       [N, 'Kulisteki termos geliyor aklına. Sıcak, bakır kokulu.', 'kulis_gordu'],

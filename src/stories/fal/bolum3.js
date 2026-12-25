@@ -35,7 +35,7 @@ export const bolum3 = {
       odul: { guven: { ece: +1 }, not: 'Ece sana daha çok güveniyor · ipucu: kahve soğuyana kadar cezvenindir.' } }],
   nodes: {
     f3soguk: { set: 'gazino', mood: 'gergin', soguk: true, lines: [
-      [N, 'Kırmızı perde açılıyor. Salonda üç yüz kişi var.'],
+      [N, 'Perde açılıyor. Salonda üç yüz kişi var.'],
       [N, 'Sahnede bir kız konuşuyor ve üç yüz kişi yalnızca onu duyuyor. Koro şarkı söylüyor, kimse duymuyor.'],
       [N, 'Kulisin karanlığında biri bir fincanı ters çeviriyor. Telve kıpırdamıyor.']],
       next: 'c1' },
@@ -77,7 +77,7 @@ export const bolum3 = {
       [N, 'Simit poşetini uzatıyor. İçinde iki simit var; birinin ortası koparılmış.'],
       ['kaan', 'Bu akşam ön sırada olacağım. Defne bir şey yaparsa, ben de bir şey yaparım. Ne yapacağımı bilmiyorum ama.'],
       [N, 'Kapının arkasından anneannenin terlik sesi geliyor. Duruyor. Dinliyor.'],
-      ['kaan', 'Bir de... dün gece ışıklar söndüğünde çantana bakan ben değildim. Bunu bil.'],
+      ['kaan', 'Bir de... dün akşam ışıklar söndüğünde çantana uzanan ben değildim. Bunu bil.'],
       [N, 'Neden bunu söylüyor? Kimse ona sormadı.']],
       ipucu: 'Kaan bir şeyi söylemeden önce söylüyor. Bu bazen itiraftır.',
       choices: [
@@ -170,7 +170,7 @@ export const bolum3 = {
     // Mini oyun (sıra): Defne'nin programı.
     f3sira: { set: 'gazino', lines: [
       [N, 'Saat yediye çeyrek var. Salonun kapısında Defne’nin elle yazdığı program asılı. Kronometreyle çizilmiş gibi düzgün.'],
-      [N, 'Defnenin dileği programın neresinde tutulacak? Sırayı bilirsen zamanı bilirsin.']],
+      [N, 'Defne’nin dileği programın neresinde tutulacak? Sırayı bilirsen zamanı bilirsin.']],
       ipucu: 'Sunucu her şeyi açar ve kapatır. Kapanış her zaman en sonda.',
       oyun: { tur: 'sira', soru: 'Bu akşamın programını sırala.', hata: 3,
         kartlar: ['Sunucunun açılış konuşması', 'Koro', 'Şiir dinletisi', 'Skeç', 'Kapanış şarkısı'] },
@@ -205,7 +205,7 @@ export const bolum3 = {
     c3b: { set: 'gazino', mood: 'gergin', on: ['defne', 'kaan'], lines: [
       [N, 'Şiir dinletisinde çocuklar mikrofona eğilip sessizce ağlıyor. Skeçte bir çocuk düşüyor ve kimse gülmüyor; düşüşü duyan yok.'],
       [N, 'Ardından kapanış geliyor. Ece mikrofonun önünde değil. Salonda yok.'],
-      [N, 'Defne mikrofona “Kapanış şarkısı” diyor. Kendi sesi salonda çınlıyor. Ece’nin adını söyleyemiyor; ağzı ardı ardına “bu kişi” diyor.'],
+      [N, 'Defne mikrofona “Kapanış şarkısı” diyor. Kendi sesi salonda çınlıyor. Elindeki kâğıtta Ece’nin adı yazıyor; Defne kâğıda bakıyor, sonra boş mikrofona.'],
       [N, 'Kronometreye bakıyorsun. Kapanıştan önce dört dakika var. Ece dört dakika istemişti.', 'program_bildi'],
       ['kaan', 'Ece nerede? Saat beşte yokuştaydı.'],
       [N, 'Defne kulise doğru dönüyor. Yüzü bembeyaz. Dileğin ne kadar büyük olduğunu şimdi anlamış gibi.'],
@@ -351,7 +351,7 @@ export const bolum3 = {
         { t: 'Termosu al, göğsüne bastır.', to: 'c7', guven: { anne: +1 } },
         { t: '“Birlikte taşıyalım.” Termosun bir kulpunu ona ver.', to: 'c7', guven: { kaan: +1 } }] },
 
-    c7: { set: 'bahce', mood: 'gece', on: ['nermin', 'kaan', 'anne?anne_geliyor'], soru: 'Fincanları kim tutacak?', lines: [
+    c7: { set: 'bahce', mood: 'gece', on: ['nermin', 'kaan', 'anne?anne_geliyor', 'defne?k3_defne_ortak'], soru: 'Fincanları kim tutacak?', lines: [
       [N, 'Yeşil kapının önü. Limon ağacının altında Nermin Hanım hasır sandalyesinde oturuyor. Önündeki beyaz çizgi ay ışığında parlıyor.'],
       [N, 'Anneannen yokuşun ortasında duruyor. Elli yıldır inmediği yokuşu kolunda senin elinle inmiş.', 'anne_geliyor'],
       [N, 'Anneannen burada değil. Yokuşun başındaki evin penceresinde bir ışık yanıyor.', 'tek_basina'],
@@ -366,7 +366,7 @@ export const bolum3 = {
       choices: [
         { t: 'Birini Kaan’a ver, birini kendin tut.', to: 'c8', guven: { kaan: +1 }, set: 'fincan_kaan' },
         { t: 'Birini anneanneme, birini Nermin Hanım’a ver.', to: 'c8', if: 'anne_geliyor', guven: { anne: +1 }, set: 'fincan_iki_kadin' },
-        { t: 'Birini Defne’ye ver. Dilek onun da.', to: 'c8', guven: { defne: +1 } }] },
+        { t: 'Birini Defne’ye ver. Dilek onun da.', to: 'c8', guven: { defne: +1 }, if: 'k3_defne_ortak' }] },
 
     c8: { set: 'sokak', mood: 'sihir', on: ['nermin', 'kaan', 'lal'], son: true, lines: [
       [N, 'Anneannen fincanı iki eliyle alıyor. Nermin Hanım’ınki çizginin içinden uzanıyor. Elli yıl sonra ilk kez aynı kahveye bakıyorlar.', 'fincan_iki_kadin'],

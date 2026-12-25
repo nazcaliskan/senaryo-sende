@@ -120,7 +120,7 @@ export const bolum9 = {
         { t: '“Dağıtın. Mahalle bu kadarını taşıyamaz.”', to: 'j2', set: 'f9_unut' }] },
 
     j2: { set: 'kafe', on: ['arda'], lines: [
-      [N, 'Annen ceketini çıkarmıyor. “Gelirim” diyor. “Bu sefer kapının dışında kalmayacağım.”', 'annen_gelsin'],
+      [N, 'Annenin sözü hâlâ kulağında: “Gelirim. Bu sefer kapının dışında kalmayacağım.”', 'annen_gelsin'],
       [N, 'Köpük. Duvardaki saat yürüyor. On biri yedi geçe durmuş saat kırk yıl sonra işliyor.', 'amca_soyle'],
       [N, 'Köpük. Duvardaki saat tezgâhın üstünde. Arda indirmiş; “Durduğu yerde kalsın” diyor.', '!amca_soyle'],
       [N, 'Arda’nın annesi tezgâhın arkasında. Aynı yana kayan gülüş, bileğinde aynı kahve lekesi. Sana bir fiş uzatıyor.'],
@@ -284,7 +284,7 @@ export const bolum9 = {
       ['lal', 'Sen dün gece adımı söyledin. Elli yılda ilk kez.', 'k8_lal_leman'],
       ['lal', 'Sen bana hayır dedin. Doğru yaptın. Yine de soruyorum.', 'k8_lal_hayir'],
       ['lal', 'Mektubumu da okudun. Elli yıldır yazıyorum. Hiçbirini yollamadım.', 'f9_mektup'],
-      [N, 'Bu kadın elli yıl önce iki arkadaşı birbirinden ayırdı. Bir hafta önce senin hayırını aldı. Şimdi adını istiyor.']],
+      [N, 'Bu kadın elli yıl önce iki arkadaşı birbirinden ayırdı. Bir hafta önce senin hayırını rafına koydu. Şimdi adını istiyor.']],
       ipucu: 'Bakırın tek bir dileği kaldı bu gece. Kimin için harcayacaksın?',
       choices: [
         { t: '“Söz. Bu gece Ocak’ta adını söyleyeceğim.”', to: 'j4d', set: 'k9_lale_soz', guven: { defne: +1 },
@@ -376,7 +376,7 @@ export const bolum9 = {
       [N, 'Yeşil kapının önünde iki hasır sandalye yan yana. Biri çizginin içinde, biri dışında.', 'f9_iki'],
       ['nermin', 'Fincan ailesi adına. Elli yıl sonra. Ocak açılsın.'],
       [N, 'Yokuştaki pencereler birer birer açılıyor. Bütün mahalle kaşıkla bardağa vuruyor. Tık. Ece babasıyla kaldırımda; telefonda Mert, hoparlörde.'],
-      [N, 'Ece’nin babası kızının elini tutuyor. Öğleden sonra ona hiç sormadığı şeyi sormuş olmalı.', 'f9_baba']],
+      [N, 'Ece’nin babası kızının elini tutuyor. Öğleden sonra ona söylediğin cümle hâlâ yüzünde: Ece istemiyor ama onun için gidecek.', 'f9_baba']],
       gelecek: 'Sezon finali: Telve Kurumadan. Bu gece kim konuşacak, kim susacak? Ve son fincanı kim çevirecek?' }
   }
 };

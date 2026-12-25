@@ -49,7 +49,7 @@ export const bolum7 = {
       ['kaan', 'Günaydın, Orta.'],
       [N, 'Herkesin adını söyleyebiliyor. Ece’yi, Defne’yi, simitçiyi. Bir tek seninkini değil.'],
       ['kaan', 'Her gece yatmadan önce “İyi geceler” deyip adını söylerdim. Kimse duymazdı. Şimdi o da yok.'],
-      [N, 'Kaan senden bir adım geride yürüyor. Dün merdivende söylediklerin aranızda duruyor.', 'k6_kaan_kiz']],
+      [N, 'Kaan senden bir adım geride yürüyor. Salı günü merdivende söylediklerin aranızda duruyor.', 'k6_kaan_kiz']],
       ipucu: 'Kaan senin için bir kelime verdi. Ona ne vereceksin?',
       choices: [
         { t: '“Adımı geri alacağız. Cumartesi.”', to: 'h1b', guven: { kaan: +1 }, set: 'adimi_geri' },
@@ -157,7 +157,7 @@ export const bolum7 = {
         { t: '“Kaan gelsin. Ece, sen bu akşama sesini sakla.”', to: 'h3', guven: { kaan: +1, ece: -1 } }] },
 
     h3: { set: 'mahzen', on: ['defne', 'kaan', 'ece?arsiv_ece'], lines: [
-      [N, 'Kaan merdivenin başında, kapının eşiğinde bekliyor. Hayır dediğin için gülüyor; bir hafta önce bunu diyemezdin.', 'arsiv_ece'],
+      [N, 'Kaan merdivenin başında, kapının eşiğinde bekliyor. Ona hayır dedin ve buna gülüyor; bir hafta önce bunu diyemezdin.', 'arsiv_ece'],
       [N, 'Öğleden sonra bodrumun kapısında “Girmeyiniz / Arşiv” yazıyor. Defne üçüncü anahtarı çeviriyor.'],
       [N, 'Raflarda eski gösterilerin kutuları. 1989’un afişi duvarda: “Sahne tasarımı ve fotoğraflar, L. S. Misafir sanatçı.”'],
       ['defne', 'L. S. Leman Sarraf. Babaannemin fotoğrafındaki kenardaki kız.'],
@@ -289,7 +289,7 @@ export const bolum7 = {
       next: 'h5c' },
 
     h5c: { set: 'sokak', mood: 'gece', on: ['anne'], soru: 'Annene ne diyeceksin?', lines: [
-      [N, 'Annen işten erken gelmiş. Kapıda ceketini çıkarırken seni görüyor. “Bu akşam evdesin” diyor. “Bir haftadır her gece dışarıdasın.”'],
+      [N, 'Annen işten erken gelmiş. Kapıda ceketini çıkarırken seni görüyor. “Bu akşam evde kalıyorsun” diyor. “Bir haftadır her gece dışarıdasın.”'],
       [N, 'Bir hafta önce bu cümleye “tamam”dan başka bir şey diyemezdin.'],
       ['anne', 'Kızım, bırak gitsin. Bu gece iskelede arkadaşları var. Ben de giderdim.'],
       [N, 'Annen anneannene bakıyor. “Sen mi diyorsun bunu?” diyor. “Bana on altımda sokak lambasından öteye izin vermezdin.”']],
@@ -360,7 +360,7 @@ export const bolum7 = {
       ['kaan', 'Cumartesiden sonra. Peki. Ben beklerim. Pirinç değilim ama beklerim.', 'k7_kaan_bekle'],
       [N, 'Kaan bir an kıpırdamıyor. Sonra başını sallıyor. “Doğru kelime” diyor. “Bir hafta önce diyemezdin.”', 'k7_kaan_hayir'],
       [N, 'Kaan çakıl taşını geri istemiyor. Ateşe dönerken bileğinde boş ip sallanıyor.', 'k7_kaan_hayir'],
-      [N, 'Telefonun titriyor. Kaan’ın babaannesinin evinden bir mesaj, Kaan’ın telefonundan değil: “Gel. Babaannem kapının önünde.”']],
+      [N, 'Telefonun titriyor; bilmediğin bir numara: “Nermin Hanım’ın komşusuyum. Kaan’a ulaşamadım. Gelin, kadın kapının önünde.”']],
       next: 'f7annen' },
 
     // Eklenen sahne (komplikasyon): annenin araması, verdiğin söz.
@@ -390,7 +390,7 @@ export const bolum7 = {
     h8: { set: 'bahce', mood: 'gece', on: ['nermin', 'kaan'], son: true, lines: [
       [N, 'Nermin Hanım elini sıkıyor ve bir adım atıyor. Çizginin öbür yanı. Bir saniye. Sonra dizleri boşalıyor; senin elini tutarak yere çöküyor.', 'nermine_el'],
       [N, 'Nermin Hanım geri çekiliyor. Hasır sandalyesine oturuyor. Kaan’la sen gidiyorsunuz.', '!nermine_el'],
-      [N, 'Gece üçte telefon çalıyor. Kaan: “Kapı açık. Anahtar cebimden kaybolmuş. Babaannem çizginin öbür yanında, yerde.”', '!nermine_el'],
+      [N, 'Gece bire doğru telefon çalıyor. Kaan: “Kapı açık. Anahtar cebimden kaybolmuş. Babaannem çizginin öbür yanında, yerde.”', '!nermine_el'],
       [N, 'Ambulansın ışıkları limon ağacının yapraklarında dönüyor. Nermin Hanım’ın avucunda bir şey parlıyor: anneannenin yeleğinden eksik gümüş düğme.', '!nermine_el'],
       ['nermin', 'Leman dün gece geldi. Geç dedi. Saniye yarı yolda seni bekliyor dedi.'],
       [N, 'Telefonuna bir mesaj düşüyor, numarasız: “Bir adım. Gördün mü, gümüş bir çizgiyi silebilir. Cumartesi gerisini konuşuruz. L.”'],

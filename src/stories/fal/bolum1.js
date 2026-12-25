@@ -31,7 +31,7 @@ export const bolum1 = {
       [N, 'Akşamüstü. Bir okul bahçesi, bir çınar, bir bank. Biri senden bir şey istiyor.'],
       [N, 'Cevap çok kolay. İki hece. Ağzını açıyorsun.'],
       [N, 'Kelime gelmiyor. Dilinin ucunda bile değil. Hiç olmamış gibi.'],
-      [N, 'Yirmi saat önce on altı yaşına girdin. Ve anneannen sana bir cezve verdi.']],
+      [N, 'Dün gece yarısı on altı yaşına girdin. Ve anneannen sana bir cezve verdi.']],
       next: 'a1' },
 
     a1: { set: 'oda', bolum: 'Bölüm 1 · Bakır Cezve', on: ['anne'], lines: [

@@ -36,7 +36,7 @@ export const bolum5 = {
       gerek: 3,
       odul: { guven: { ece: +1 }, not: 'Ece sana daha çok güveniyor · ipucu: söylenen kelime söylenmemiş sayılmaz.' } }],
   nodes: {
-    g5soguk: { set: 'sokak', mood: 'gece', soguk: true, lines: [
+    g5soguk: { set: 'sokak', mood: 'safak', soguk: true, lines: [
       [N, 'Sabah yedi. Yokuşun dibinde beyaz bir araba. Bagajı açık.'],
       [N, 'Arka camın arkasında küçük bir el cama vuruyor: iki kısa, bir uzun.'],
       [N, 'Korkuluğa yaslanmış bir kız ağlamamaya çalışıyor.']],
@@ -45,7 +45,8 @@ export const bolum5 = {
     f1: { set: 'sokak', mood: 'gece', bolum: 'Bölüm 5 · Söylenmeyen Kelime', on: ['kaan'], sure: 10, soru: 'Kaan’a ne yapacaksın?', lines: [
       [N, 'Pazar gecesi. Gazinodan dönerken iskelenin tek lambasının altında Kaan oturuyor. Bir balıkçı oltasını topluyor.'],
       [N, 'Kaan palmiyelerin altında seni gördüğünü biliyor. Sen de onun gördüğünü biliyorsun.', 'k4_kaan_izle'],
-      ['kaan', 'Geçen kış Ankara’daki evimize geldi. Gümüş saçlı, siyah arabalı. Babaannemi tanıdığını söyledi.'],
+      ['kaan', 'Geçen kış Ankara’daki evimize geldi. Gümüş saçlı, siyah arabalı. Babaannemi tanıdığını söyledi.', 'k4_kaan_izle'],
+      ['kaan', 'Ankara’yı sana anlatmıştım. Yarım anlattım. Gümüş saçlı kadın babaannemi tanıdığını söyledi.', 'k4_kaan_yuzles'],
       ['kaan', 'Bir teklif yaptı. Ondan sonra annemler beni babaanneme yolladı. “Ona iyi gelirsin” dediler.'],
       ['kaan', 'Bakır cezveyi getirirsem babaannemi bahçeden çıkaracaktı. Gümüş bir çizgiyi silebilirmiş.', 'k4_kaan_yuzles'],
       ['kaan', 'Gerisi daha kötü. Gerisini anlatamam. Henüz.', 'k4_kaan_yuzles'],
@@ -66,7 +67,7 @@ export const bolum5 = {
 
     f1c: { set: 'oda', mood: 'safak', on: ['anne'], soru: 'Annene ne diyeceksin?', lines: [
       [N, 'Pazartesi sabahı mutfakta üç kuşak. Annen ayakta çay içiyor, anneannen çekirdekleri diziyor, sen ekmeğine peynir sürüyorsun.'],
-      [N, 'Annen bir anneannene bir sana bakıyor. “Siz ikiniz bir şey saklıyorsunuz” diyor. “Bir haftadır.”'],
+      [N, 'Annen bir anneannene bir sana bakıyor. “Siz ikiniz bir şey saklıyorsunuz” diyor. “Günlerdir.”'],
       ['anne', 'Saklamıyoruz. Söylemiyoruz. Ayrı şeyler.'],
       [N, 'Annen gülmüyor. Çantasını omzuna atıp kapıda duruyor. “Ben bu evde hep dışarıda kaldım” diyor. “Bari bu sefer söyleyin.”'],
       [N, 'Anneannen sana bakıyor. Karar senin, der gibi.'],
@@ -270,7 +271,7 @@ export const bolum5 = {
 
     f4c: { set: 'kafe', on: ['arda', 'ece'], lines: [
       ['arda', 'Perşembe. Saat altıda iskelede. Kahve benden, yürüyüş senden.', 'k5_arda_evet'],
-      [N, 'Ece lavabodan dönüyor, ikinizin yüzüne bakıyor. Bir şey anlamış gibi gülümsüyor, sonra gülüşü biraz geç geliyor.', 'k5_arda_evet'],
+      [N, 'Ece lavabodan dönüyor, ikinizin yüzüne bakıyor. Bir şey anlamış gibi gülümsüyor ama gülüşü bir saniye geç geliyor.', 'k5_arda_evet'],
       [N, 'Arda’nın kulakları kızarıyor. Bir şey diyecek, vazgeçiyor. “Belli oluyor mu?” diye fısıldıyor.', 'k5_arda_ece'],
       ['arda', 'O zaman perşembe iskelede ateş yakarız. Herkes gelir. Ece de.', 'k5_arda_ece'],
       [N, 'Köşedeki nişanlı amca kalkıyor. Kapıda duruyor, gözünü duvardaki durmuş saate dikiyor.']],
@@ -357,10 +358,10 @@ export const bolum5 = {
 
     f6c: { set: 'bahce', mood: 'gece', on: ['kaan', 'nermin'], lines: [
       [N, 'Kapının içinde Kaan duruyor. Elinde bir bardak su, babaannesinin ilacı.'],
-      ['kaan', 'Yarın sabah yedide Ece’nin annesi gidiyormuş. Ece bana da yazdı.'],
+      ['kaan', 'Yarın sabah yedide Ece’nin annesi gidiyormuş. Ece bana yazdı; sana da yazacakmış.'],
       ['kaan', 'Gelirim. Ama arkada dururum. Bu senin ve onun vedası.'],
       [N, 'Nermin Hanım ilacını içip bardağı torununa uzatıyor. “Vedasız gidilmez” diyor, kendi kendine. Kaan anlamıyor. Sen de anlamıyorsun.'],
-      [N, 'Kaan kapıyı kapatırken çizginin üstünde bir an duruyor. Geçiyor. Hiçbir şey olmuyor. Ona da bir şey olmuyor.']],
+      [N, 'Kaan kapıyı kapatırken çizginin üstünde bir an duruyor. Geçiyor; ona da bir şey olmuyor.']],
       next: 'f7' },
 
     f7: { set: 'sokak', mood: 'gece', on: ['anne'], soru: 'Anneannene Ocak’ı anlatacak mısın?', lines: [
@@ -377,7 +378,7 @@ export const bolum5 = {
 
     f8: { set: 'sokak', mood: 'gece', on: ['anne'], son: true, lines: [
       [N, 'Anneannen uzun süre susuyor. Sonra yünü cebine koyuyor. “Bu sefer ben ödeyeceğim” diyor. Kime söylediği belli değil.', 'anneye_ocak'],
-      [N, 'Anneannen başını başına yaslıyor. Radyo içeride kapalı. Bu gece ilk defa nakarat yok.', '!anneye_ocak'],
+      [N, 'Anneannen başını senin başına yaslıyor. Radyo içeride kapalı. Bu gece ilk defa nakarat yok.', '!anneye_ocak'],
       [N, 'Yokuşun sonunda yeşil kapının önündeki radyo da susuyor.'],
       [N, 'Telefonun titriyor. Ece: “Annem yarın sabah Mert’i alıp İzmir’e gidiyor. Teyzemin yanına. Babamla ben kalıyoruz.”'],
       [N, 'Bir mesaj daha: “Mert bavulun anahtarını anneme kendi verdi. Ağlamadı. Ben ağladım.”', 'f5_anahtar'],

@@ -136,7 +136,7 @@ export const bolum8 = {
 
     // Eklenen sahne (yan karakter): iki sandalyeyi koyan hemşire.
     f8hemsire: { set: 'hastane', mood: 'safak', on: [], soru: 'Hemşireye telefonunu verecek misin?', lines: [
-      [N, 'Camı açan hemşire odaya iki sandalyeyi koyan hemşire. Yirmi dört saattir ayakta; gözleri kızarmış.'],
+      [N, 'Camı açan, odaya iki sandalye koyan hemşire. Yirmi dört saattir ayakta; gözleri kızarmış.'],
       [N, 'Telefonunun şarjı bitmiş. Kızının bugün okulda gösterisi varmış, arayıp “Yetişemiyorum” diyemiyormuş.'],
       [N, 'Kızının adını iki kere söylüyor, sonra susuyor. Senin telefonuna bakıyor, istemeye utanıyor. Az sonra okula gitmen lazım; bu akşam Lâl’in bir mesaj yollayabileceğini biliyorsun.']],
       ipucu: 'Bir telefon bir dakikalığına herkesindir. Ama bugün seninki çok önemli.',
@@ -159,7 +159,7 @@ export const bolum8 = {
     f8sinav: { set: 'okul', mood: 'gergin', on: ['hoca'], lines: [
       [N, 'Arka sıradan bir kalem hızla gıcırdıyor. Sonra rahat bir nefes.', 'f8_kopya'],
       [N, 'Arka sıradaki çocuk kafasını sıraya koyup dördüncüyü boş bırakıyor.', '!f8_kopya'],
-      [N, 'Sınav bitince salon boşalıyor. En arka sıralara bakıyorsun; geçen hafta Lâl Hanım’ın arabası okulun önündeydi.']],
+      [N, 'Sınav bitince salon boşalıyor. En arka sıralara bakıyorsun; pazartesi Lâl Hanım’ın arabası okulun önündeydi.']],
       next: 'i2ara' },
 
     // Mini oyun (ara): sınav salonu.
@@ -241,7 +241,7 @@ export const bolum8 = {
       [N, 'Hemşire masaya bir kart bırakıyor. “Biri size bıraktı” diyor. Siyah, kenarları gümüş.'],
       [N, 'Sabahki hemşire bu. Kızına yetişememiş ama telefonda konuşmuş. Kartı bırakanı anlatıyor: gümüş saçlı, saçında çiçek yok, Nermin Hanım’ın kapısında on dakika durmuş, girmemiş.', 'f8_hemsire'],
       [N, 'Hemşire kim bıraktı diye sormana fırsat vermeden koridorda kayboluyor.', '!f8_hemsire'],
-      [N, 'Kartın arkasında: “Bakırın kızı, bu akşam yedide. Yalnız gel ya da gelme. L.”']],
+      [N, 'Kartın arkasında: “Bakırın torunu, bu akşam yedide. Yalnız gel ya da gelme. L.”']],
       ipucu: 'Ece’nin yanında kim olacağını yarın sen değil, Ece seçecek. Ama bugün ona bir şey söyleyebilirsin.',
       choices: [
         { t: '“Yarın senin yanındayım. Ne dersen de.”', to: 'i4', guven: { ece: +1 } },
@@ -341,11 +341,11 @@ export const bolum8 = {
       [N, 'Kapıdan çıkarken arkandan sesleniyor: “Yarın. Yokuşta. Ocak sana gelecek.”']],
       next: 'i5d' },
 
-    i5d: { set: 'sokak', mood: 'gece', on: ['kaan'], soru: 'Kaan’a ne anlatacaksın?', lines: [
+    i5d: { set: 'sokak', mood: 'gece', on: ['kaan', 'arda?!f8_yalniz'], soru: 'Kaan’a ne anlatacaksın?', lines: [
       [N, 'Palmiyelerin altında Kaan bekliyor. Hastaneden koşarak gelmiş; nefesi düzensiz.'],
       [N, 'Arda da orada, saatine bakıyor. “Yirmi sekiz dakika” diyor. “İki dakika sonra girecektim.”', '!f8_yalniz'],
-      [N, 'Kaan’a seni Arda söylemiş. Hastanenin önünde karşılaşmışlar.', 'f8_yalniz'],
-      ['kaan', 'Yalnız gitme demiştim. Yine yalnız gittin.'],
+      [N, 'Kaan’a nerede olduğunu Arda söylemiş; hastanenin önünde karşılaşmışlar.', 'f8_yalniz'],
+      ['kaan', 'Yalnız gitmeni istemedim. O kadına yine yalnız gittin.'],
       [N, 'Bileğine bağladığın ip parmaklarının arasında, saat yönünde dönüyor. Bütün gün durmamış.', 'f8_ip'],
       [N, 'Avucunda sabah verdiğin nane şekerinin kâğıdı, buruşmuş. Atmamış.', 'f8_nane'],
       [N, 'İskeledeki öpücüğü düşünüyor. Elini tutmak istiyor, tutmuyor.', 'k7_kaan_opucuk'],
