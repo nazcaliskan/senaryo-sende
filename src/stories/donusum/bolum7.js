@@ -81,14 +81,27 @@ export const bolum7 = {
       ['tuncay', 'Sen her şeye bir cevap buluyorsun 5 numara. Bakalım bu binanın bir cevabı var mı.']],
       ipucu: 'Tuncay Bey ilk kez sana açıkça meydan okuyor. Ona nasıl cevap verdiğin binada konuşulacak.',
       choices: [
-        { t: '“Binanın cevabı bahçede, akşam yedide. Siz de gelin.”', to: 'g1', set: 'tuncay_davet_bahce', guven: { komsu: +1 } },
-        { t: '“Cevabı İpek Hanım yazacak, Tuncay Bey.”', to: 'g1', set: 'tuncay_ipek' },
-        { t: 'Cevap verme. Doğan Bey’in koluna gir, içeri götür.', to: 'g1', set: 'tuncay_sus' }] },
+        { t: '“Binanın cevabı bahçede, akşam yedide. Siz de gelin.”', to: 'g0h', set: 'tuncay_davet_bahce', guven: { komsu: +1 } },
+        { t: '“Cevabı İpek Hanım yazacak, Tuncay Bey.”', to: 'g0h', set: 'tuncay_ipek' },
+        { t: 'Cevap verme. Doğan Bey’in koluna gir, içeri götür.', to: 'g0h', set: 'tuncay_sus' }] },
+
+    g0h: { set: 'bahce', mood: 'bahce', on: ['hayriye'], lines: [
+      [N, 'Tuncay Bey gülümsüyor, gecikmeden. “Gelirim” diyor. “Ben her davete gelirim.” Sonra arabasına binip gidiyor.', 'tuncay_davet_bahce'],
+      [N, 'Tuncay Bey’in yüzü bir an geriliyor. “İpek Hanım’a selam” diyor, arabanın kapısını biraz sert kapatıyor.', 'tuncay_ipek'],
+      [N, 'Doğan Bey’in koluna giriyorsun. Arkanızdan Tuncay Bey’in arabasının motoru çalışıyor ama araba bir süre gitmiyor.', 'tuncay_sus'],
+      [N, 'Öğle sonrası teyzeyi bahçede, dut ağacının altında yalnız buluyorsun. Pantolonu dizine sermiş, teyelleri tek tek söküyor.'],
+      ['hayriye', 'Elli yıl yavrum. Elli yıl bir teyel. Ben bunu hiç bitirmedim, o da hiç giymedi. İkimiz de bekledik, ne beklediğimizi bilmeden.'],
+      ['hayriye', 'Şimdi bitireceğim. Seksen bir yaşında bir pantolon bitireceğim. Gülme.']],
+      ipucu: 'Teyze elli yıllık bir işi bitirmek üzere. Ona eşlik etmen, kendi bitiremediklerini de hatırlatabilir.',
+      choices: [
+        { t: 'Yanına otur, iğneye iplik geçir.', to: 'g1', set: 'teyel_yardim', guven: { komsu: +1 } },
+        { t: '“Gülmüyorum teyze. Annem de takvimi hiç bitirmedi.”', to: 'g1', set: 'teyel_anne' },
+        { t: '“Doğan Bey’e söyleyeyim mi?”', to: 'g1', set: 'teyel_dogan' }] },
 
     g1: { set: 'avukat_burosu', mood: 'avukat_burosu', on: ['ipek'], lines: [
-      [N, 'Tuncay Bey gülümsüyor, gecikmeden. “Gelirim” diyor. “Ben her davete gelirim.” Sonra arabasına binip gidiyor.', 'tuncay_davet_bahce'],
-      [N, 'Tuncay Bey’in yüzü bir an geriliyor. “İpek Hanım’a selam” diyor, kapıyı biraz sert kapatıyor.', 'tuncay_ipek'],
-      [N, 'Doğan Bey’in koluna giriyorsun. Arkanızdan Tuncay Bey’in arabasının motoru çalışıyor ama araba bir süre gitmiyor.', 'tuncay_sus'],
+      [N, 'İğneye ipliği geçiriyorsun, teyze dikmeye başlıyor. Bir saat boyunca ikiniz de konuşmuyorsunuz; dut yaprakları omzunuza düşüyor.', 'teyel_yardim'],
+      [N, 'Teyze başını kaldırıyor. “Takvim bitmez yavrum” diyor. “Takvim yaşanır. Pantolon biter.” Sonra dikmeye devam ediyor.', 'teyel_anne'],
+      [N, 'Teyze iğneyi havada tutuyor. “Söyleme” diyor. “Giydiğinde görsün.”', 'teyel_dogan'],
       [N, 'Öğleden sonra İpek’in bürosundasın. Tazminat ayaklarının dibinde, İpek tahtaya üç sütun çiziyor.'],
       ['ipek', 'Bir: Ayaz Yapı. Kurtuluş’ta iki bina yaptılar, ikisi de zamanında bitti. Teminat mektubu veriyorlar. Sahibi Tuncay’ın eski çırağıymış, ilginç.'],
       ['ipek', 'İki: kooperatif. Bina kendi müteahhidini tutar, götürü bedelle, krediyle. Zor ama sizin olur. Bir de mühendis lazım.'],
@@ -270,7 +283,8 @@ export const bolum7 = {
       [N, 'Tuncay Bey de grupta. Mesajın altında “görüldü” yazıyor, dokuz kişi. Tuncay Bey bir şey yazmıyor.'],
       [N, 'Necati Bey yazıyor: “Ben sızdırmam. Artık.”', 'k7_protokol_yirt'],
       [N, 'Necati Bey yazıyor: “Ben sızdırmam. Artık.”', 'k7_protokol_ortak'],
-      [N, 'Necati Bey hiçbir şey yazmıyor. Çevrimiçi, ama yazmıyor.', 'k7_protokol_koz']],
+      [N, 'Necati Bey hiçbir şey yazmıyor. Çevrimiçi, ama yazmıyor.', 'k7_protokol_koz'],
+      [N, 'Bir dakika sonra Tuncay Bey tek bir kelime yazıyor: “Görüldü.” Sonra gruptan çıkmıyor.']],
       ipucu: 'Gülşen bir mesajı yanlış yere attı. Senin ilk cevabın ya onu kurtaracak ya gülünç duruma düşürecek.',
       choices: [
         { t: 'Gruba yaz: “Gülşen Abla saç boyası diyor arkadaşlar, Tuncay diye bir renk var.”', to: 'g8', set: 'yanlis_grup_espri' },

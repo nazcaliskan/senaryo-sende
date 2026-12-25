@@ -115,5 +115,6 @@ kararlarını aynı güven durumundaki öbür yollarla birleştirip budamasın d
   (süreli), son kalem ve yedi son.
 
 ## Ölçümler (2026-12, bolum-ozet)
-Kelime: 1. 2.250, 2. 2.110, 3. 2.200, 4. 2.180, 5. 2.060, 6. 2.050, 7. 1.830, 8. 1.740, 9. 1.430, 10. 2.720.
-Her bölümde 10-16 karar, 2 büyük karar, 2 mini oyun ve bir süreli karar.
+Kelime: 1. 2.330, 2. 2.110, 3. 2.200, 4. 2.180, 5. 2.060, 6. 2.050, 7. 1.940, 8. 1.920, 9. 1.960, 10. 2.730.
+Her bölümde 12-16 karar, 2 büyük karar, 2 mini oyun ve bir süreli karar. 7-9. bölümlere ikinci turda sahneler eklendi
+(Tuncay Bey'in teyzenin pantolonu, Tuncay'ın koridordaki ricası, son poğaça, grubun adı, Melek Teyze'nin içli köftesi, Haldun'un zarfı).

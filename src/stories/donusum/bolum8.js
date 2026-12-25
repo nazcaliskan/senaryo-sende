@@ -115,6 +115,25 @@ export const bolum8 = {
       [N, 'Baran fotoğrafı cebine koyuyor. “Fotoğrafı alıyorum” diyor. “Gerisini değil.” Tuncay Bey bir şey demiyor, yalnızca başını sallıyor.', 'k8_baba_birak'],
       [N, 'Teyze tapularını çantasına koyup kalkıyor. Muvafakatnameyi masada bırakıyor; adının yanlış yazıldığı kâğıt orada kalıyor.'],
       ['hayriye', 'Akşam yedide bahçede toplantı var. Gel Tuncay. Bu sefer herkes konuşacak, sen dinleyeceksin.'],
+      [N, 'Teyzeyle Baran asansöre yürürken Tuncay Bey seni koridorda durduruyor. Sesini alçaltıyor.']],
+      next: 'h3t' },
+
+    h3t: { set: 'ofis', mood: 'gergin', on: ['tuncay'], lines: [
+      ['tuncay', 'O gece kapında sana bir kâğıt vermiştim. Sende duruyor. Onu bana geri ver, olmamış sayalım.', 'k4_rusvet_kabul'],
+      ['tuncay', 'O gece beni kaydettin, biliyorum. Silmeni istemeyeceğim. Ama Baran’a dinletme. Ondan rica ediyorum.', 'k4_rusvet_kayit'],
+      ['tuncay', 'O gece kapında bana hayır demiştin. Haklıydın. Bunu kimseye söylemeyeceğim ama sana söyleyeyim.', 'k4_rusvet_ret'],
+      [N, 'Kravatsız, ceketsiz, ilk kez kendi yaşında görünüyor. Koridorun ucunda Pınar Hanım koli bantlıyor, duymamış gibi yapıyor.'],
+      ['tuncay', 'Oğlum sana bakıyor. Bana değil. Bunu da kabul ettim.']],
+      ipucu: 'Tuncay Bey ilk kez senden bir şey istiyor. Ona ne verdiğin, sonunda onun nerede duracağını etkileyebilir.',
+      choices: [
+        { t: '“Baran’a bir şey anlatacaksam, onu siz anlatın. Ben değil.”', to: 'h3u', set: 'tuncay_sen_anlat', guven: { baran: +1 } },
+        { t: '“O gece olanlar o gece kaldı Tuncay Bey.”', to: 'h3u', set: 'tuncay_kapat' },
+        { t: 'Cevap vermeden asansöre yürü.', to: 'h3u', set: 'tuncay_yuru' }] },
+
+    h3u: { set: 'ofis', mood: 'ofis', on: ['tuncay'], lines: [
+      [N, 'Tuncay Bey başını sallıyor. “Anlatırım” diyor. “Bir gün. Bir şey yapmadan önce değil, sonra.”', 'tuncay_sen_anlat'],
+      [N, 'Tuncay Bey bir an bekliyor, sonra elini uzatıyor. Sıkıyorsun. Eli ilk kez soğuk değil.', 'tuncay_kapat'],
+      [N, 'Arkandan bir şey söylemiyor. Asansörün kapısı kapanırken onu koridorda, boş duvarların önünde tek başına görüyorsun.', 'tuncay_yuru'],
       [N, 'Asansörün kapısı kapanmadan Pınar Hanım koşarak geliyor, elinde bir kutu.']],
       next: 'h3p' },
 
@@ -229,6 +248,7 @@ export const bolum8 = {
       [N, 'Sayıyı söylüyorsun. Ablan tabloya bir şey yazıyor, sonra kalemi bırakıp ekrana yaklaşıyor.'],
       ['tulay', 'Annem bu bahçede kahve içerdi, biliyor musun? Ben hiç inmedim. Hep yukarıdan baktım.'],
       ['tulay', 'Yarın son gece. Gelmemi ister misin?']],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Üçte iki abla.', y: 1, cevap: 'Üçte iki. Yazdım. Altını çizdim.' }, { t: '(gülümse)', y: 0 }] }],
       ipucu: 'Ablan ilk kez gelmek için izin istiyor. Ona ne dediğin, son gecede masada kaç tabak olacağını belirler.',
       choices: [
         { t: '“Gel abla. Bu sefer bahçeye in.”', to: 'h7', set: 'abla_gel', guven: { tulay: +1 } },
@@ -260,6 +280,8 @@ export const bolum8 = {
       [N, 'Baran seni alnından öpüyor. “Tamam” diyor. “Seçerim. Ama sen de orada ol.”', 'baran_birlikte'],
       [N, 'Baran başını sallıyor. “Ben de bilmiyorum” diyor. “İki kişi bilmezse bir şey olur belki.”', 'baran_bilmem'],
       [N, 'Günler koliler arasında geçiyor. Mutfakta annenin tabakları gazete kâğıdına sarılmış, duvarda yalnızca takvim kalmış.'],
+      [N, 'Teyze mankeni sökmüyor; “O en son gider” diyor. Gülşen aynasını üç ayrı battaniyeye sarıyor, Haldun bunu her gün yeniden kontrol ediyor.'],
+      [N, 'Necati Bey her akşam kapı kapı dolaşıp koli sayısını deftere yazıyor. Sizinki yirmi iki.'],
       [N, 'Elli dokuzuncu gün. Yarın gece yarısı elektrik, su ve doğalgaz kesilecek. Ertesi sabah kamyonlar gelecek.'],
       [N, 'Tuncay Bey’in kırk sekiz saati doldu; grupta bir şey yazmadı.', 'k8_yol_tuncay'],
       [N, 'Ayaz Yapı’dan bir mail geldi: devir belgesi hazır, imza bekliyor. Bir eksik var, ama ne olduğu yazmıyor.', 'k8_yol_ayaz'],

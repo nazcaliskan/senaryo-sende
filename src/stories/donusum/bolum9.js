@@ -9,7 +9,9 @@ import { N } from '../_ortak.js';
 //   k3_haldun_soyle / k3_haldun_sakla, k3_necati_yardim.
 // Mini oyunlar: g9ara annenin boş evi (ara) · i8 süreli karar (gece yarısı kaldırımda).
 
-export const cast = {};
+export const cast = {
+  melek: { ad: 'Melek Teyze', renk: 0x5a6a8a, sac: 0x8a8680, ek: [] }
+};
 
 export const bolum9 = {
   start: 'g9soguk',
@@ -56,8 +58,26 @@ export const bolum9 = {
           { yer: 'gunes', ad: 'Pencereden giren güneş', bos: true, t: 'Güneş boş duvara düşüyor. Takvimin durduğu yer daha açık renk kalmış.' }],
         sonucMetni: { tamam: 'Pervazdaki çizgilerin fotoğrafını çekiyorsun. Notu cebine koyuyorsun. Kapı çalıyor.', eksik: 'Kapı çalıyor. Evin son kez dolaşılmayan köşelerine bakmadan kapıya gidiyorsun.' } },
       choices: [
-        { t: 'Annenin evinde son kez dolaştın.', to: 'i1', sonuc: 'tamam', set: 'g9_ev_tamam', adim: 'd9_bosalt.esya' },
-        { t: 'Kapıya koştun.', to: 'i1', set: 'g9_ev_yarim' }] },
+        { t: 'Annenin evinde son kez dolaştın.', to: 'i0b', sonuc: 'tamam', set: 'g9_ev_tamam', adim: 'd9_bosalt.esya' },
+        { t: 'Kapıya koştun.', to: 'i0b', set: 'g9_ev_yarim' }] },
+
+    i0b: { set: 'apartman', mood: 'safak', on: ['baran'], lines: [
+      [N, 'Kapıyı açtığında karşında Baran var. Elinde son bir poşet; pastanede son vardiyası bu sabah bitmiş.'],
+      ['baran', 'Son poğaça. Bu binaya. Usta Arşak üstüne şekerden bir yedi yazdı, gör diye.'],
+      [N, 'Poşette tek bir poğaça var, üstünde pudra şekerinden bir “7”. Baran merdivenin üçüncü basamağına bakıyor.'],
+      ['baran', 'İki yıl her sabah bu kapıya bıraktım. Zile hep basmak istedim. Bugün basmadım, kapı zaten açıktı.']],
+      ipucu: 'Son poğaça. Onu nasıl aldığın, Baran’ın bu sabahı nasıl hatırlayacağını belirler.',
+      choices: [
+        { t: 'Poğaçayı ikiye böl, yarısını ona ver.', to: 'i0c', set: 'pogaca_bol', guven: { baran: +1 } },
+        { t: '“Bunu yemeyeceğim. Saklayacağım.”', to: 'i0c', set: 'pogaca_sakla' },
+        { t: '“Yarın da gelecek misin? Yeni adrese?”', to: 'i0c', set: 'pogaca_yarin', guven: { baran: +1 } }] },
+
+    i0c: { set: 'ev', mood: 'ev', on: [], lines: [
+      [N, 'Poğaçayı ikiye bölüyorsun. Yedi yarıya bölünüyor; Baran kendi yarısındaki şekere bakıp gülüyor.', 'pogaca_bol'],
+      [N, 'Baran kaşlarını kaldırıyor. “Bayatlar” diyor. “Ama sakla. Bayat poğaça da poğaçadır.”', 'pogaca_sakla'],
+      [N, 'Baran bir süre cevap vermiyor. “Yeni adresin nerede, onu bile bilmiyorum” diyor. Telefonunu uzatıyor; adresini yazıyorsun.', 'pogaca_yarin'],
+      [N, 'Baran yukarı çıkıyor, kendi kolilerine. Az sonra kapı yeniden çalıyor.']],
+      next: 'i1' },
 
     i1: { set: 'ev', mood: 'ev', on: ['tulay'], lines: [
       [N, 'Kapıda ablan. Elinde bir valiz ve boş bir koli; makineyi almaya gelmiş.'],
@@ -110,14 +130,28 @@ export const bolum9 = {
       ['necati', 'Yeni binanın bir yöneticisi lazım. Bu akşam seçeceğiz. Benim aday olmam doğru mu, sen söyle.']],
       ipucu: 'Bu binayı kimin yöneteceği bu akşam belli olacak. Senin önerin, yeni binada kimin defteri tutacağını belirler.',
       choices: [
-        { t: '“Ben aday olacağım Necati Bey. Siz de yardımcım olun.”', to: 'i3', set: 'k9_aday_ol', guven: { komsu: +1 }, adim: 'd9_bosalt.secim',
+        { t: '“Ben aday olacağım Necati Bey. Siz de yardımcım olun.”', to: 'i2c', set: 'k9_aday_ol', guven: { komsu: +1 }, adim: 'd9_bosalt.secim',
           buyuk: 'Yeni binanın yöneticiliğine adaysın. Bina sana oy verecek mi?' },
-        { t: '“Gülşen Abla olsun. Bu binayı en iyi o tanıyor.”', to: 'i3', set: 'k9_aday_gulsen', guven: { komsu: +1 }, adim: 'd9_bosalt.secim',
+        { t: '“Gülşen Abla olsun. Bu binayı en iyi o tanıyor.”', to: 'i2c', set: 'k9_aday_gulsen', guven: { komsu: +1 }, adim: 'd9_bosalt.secim',
           buyuk: 'Yöneticiliğe Gülşen’i önerdin.' },
-        { t: '“Siz devam edin. Ama defter herkesin önünde açık olsun.”', to: 'i3', set: 'k9_aday_necati', adim: 'd9_bosalt.secim',
+        { t: '“Siz devam edin. Ama defter herkesin önünde açık olsun.”', to: 'i2c', set: 'k9_aday_necati', adim: 'd9_bosalt.secim',
           buyuk: 'Necati Bey yönetici kalacak, defteri herkesin önünde.' }] },
 
+    i2c: { set: 'apartman', mood: 'apartman', on: ['necati', 'gulsen'], lines: [
+      [N, 'Necati Bey telefonunu çıkarıyor, grubun ayarlarını açıyor. “Grubun adını da değiştirelim” diyor. “Yeni bina, yeni ad.”'],
+      ['gulsen', 'Ben bir şey önereyim: “Saç Bitirme Kooperatifi.” Bu binada kimsenin saçı kalmadı, benim boyalarım dahil.'],
+      ['necati', 'Ciddi bir şey olsun. “Nilüfer Yeniden” mesela.'],
+      [N, 'İkisi de sana bakıyor. Girişteki belediye kâğıdının altındaki kurşun kalem yazı aklına geliyor.']],
+      ipucu: 'Grubun adı yeni binada her sabah ekrana düşecek. Ne koyduğun, binanın kendini nasıl gördüğünü söyleyecek.',
+      choices: [
+        { t: '“Nilüfer Yeniden.”', to: 'i3', set: 'grup_yeniden' },
+        { t: '“Biz de Riskliyiz.”', to: 'i3', set: 'grup_riskli', guven: { komsu: +1 } },
+        { t: '“Saç Bitirme Kooperatifi.”', to: 'i3', set: 'grup_sac' }] },
+
     i3: { set: 'bahce', mood: 'gece', on: ['hayriye', 'gulsen', 'haldun', 'necati'], lines: [
+      [N, 'Necati Bey grubun adını değiştiriyor. Doğan Bey anında yazıyor: “NİLÜFER YENİDEN! GÜZEL!”', 'grup_yeniden'],
+      [N, 'Necati Bey bir an duraksıyor, sonra yazıyor. Grubun yeni adı ekranda beliriyor; Gülşen alkışlıyor.', 'grup_riskli'],
+      [N, 'Necati Bey iç çekip yazıyor. Doğan Bey büyük harflerle soruyor: “BEN DE Mİ DAHİLİM?” Gülşen “Sen en başta” diyor.', 'grup_sac'],
       [N, 'Necati Bey defterin yeni bir sayfasına yazıyor: “Aday: 5 numara. Yardımcı: N.A.” Altını bir kez çiziyor.', 'k9_aday_ol'],
       [N, 'Necati Bey defterin yeni bir sayfasına yazıyor: “Aday: Gülşen Kaya.” Sonra düzeltiyor: “Gülşen Yılmaz Kaya.”', 'k9_aday_gulsen'],
       [N, 'Necati Bey başını sallıyor. Defterin kapağını açıp herkesin görebileceği şekilde sehpaya bırakıyor.', 'k9_aday_necati'],
@@ -128,14 +162,28 @@ export const bolum9 = {
       ['hayriye', 'Konuşma yapsın biri. Yaşlılar ağlar, gençler konuşsun.']],
       ipucu: 'Bu sofrada söyleyeceğin birkaç cümle, bu binanın son gecesinde kalacak.',
       choices: [
-        { t: 'Kadehini kaldır: “Anneme. Bu bahçede her perşembe kahve içen kadına.”', to: 'i4', set: 'konusma_anne', guven: { komsu: +1 } },
-        { t: '“Bu binaya. Riskliydik ama birbirimize yaslanmayı bildik.”', to: 'i4', set: 'konusma_bina', guven: { komsu: +1 } },
-        { t: '“Ben konuşamam. Muhtar konuşsun.” Kediyi kaldır.', to: 'i4', set: 'konusma_muhtar' }] },
+        { t: 'Kadehini kaldır: “Anneme. Bu bahçede her perşembe kahve içen kadına.”', to: 'i3m', set: 'konusma_anne', guven: { komsu: +1 } },
+        { t: '“Bu binaya. Riskliydik ama birbirimize yaslanmayı bildik.”', to: 'i3m', set: 'konusma_bina', guven: { komsu: +1 } },
+        { t: '“Ben konuşamam. Muhtar konuşsun.” Kediyi kaldır.', to: 'i3m', set: 'konusma_muhtar' }] },
 
-    i4: { set: 'bahce', mood: 'gece', on: ['hayriye', 'dogan?!k7_dogan_sat', 'gulsen'], lines: [
+    i3m: { set: 'bahce', mood: 'gece', on: ['melek', 'hayriye'], lines: [
       [N, 'Teyze kadehini kaldırıyor ama içmiyor. “Perşembe” diyor. “Az şekerli.” Bütün sofra bir an susuyor.', 'konusma_anne'],
       [N, 'Haldun “Yaslanmayı bildik!” diye bağırıyor, kadehini Gülşen’inkine çarpıyor. Herkes kadeh tokuşturuyor.', 'konusma_bina'],
       [N, 'Muhtar havaya kalkınca miyavlıyor. Bütün sofra kahkahaya boğuluyor; Necati Bey bile.', 'konusma_muhtar'],
+      [N, 'Bahçe kapısı gıcırdıyor. Melek Teyze elinde bir tencereyle duruyor; Yenibosna’dan iki otobüs değiştirip gelmiş.'],
+      ['melek', 'Baran söyledi, son geceniz diye. Bizim binanın son gecesini kimse kutlamadı. Sizinkini kutlayalım bari.'],
+      [N, 'Tencerede içli köfte var. Hayriye Teyze ayağa kalkıp Melek Teyze’ye kendi taburesini veriyor; bunu ilk kez yapıyor.'],
+      ['melek', 'Kuzum, sen bana bir söz vermiştin. Peçeteyi hatırlıyor musun?']],
+      ipucu: 'Melek Teyze’nin beş yılı bu sofraya oturdu. Ona ne söylediğin, iki binanın hikâyesini birbirine bağlayabilir.',
+      choices: [
+        { t: '“Hatırlıyorum teyze. Bu bina o kâğıdı böyle imzalamayacak.”', to: 'i4', set: 'melek_soz_tut', guven: { komsu: +1 } },
+        { t: '“Bu gece kimse imza konuşmasın. Otur teyze, ye.”', to: 'i4', set: 'melek_otur' },
+        { t: 'Baran’ı çağır: “Teyzen geldi.”', to: 'i4', set: 'melek_baran', guven: { baran: +1 } }] },
+
+    i4: { set: 'bahce', mood: 'gece', on: ['hayriye', 'dogan?!k7_dogan_sat', 'gulsen'], lines: [
+      [N, 'Melek Teyze başını sallıyor, içli köfteleri tabaklara dağıtmaya başlıyor. “Yemeden imza da olmaz zaten” diyor.', 'melek_soz_tut'],
+      [N, 'Melek Teyze gülüyor. Hayriye Teyze’yle yan yana oturup ilk lokmayı birlikte alıyorlar; iki kadın aynı anda “Tuzu az” diyor.', 'melek_otur'],
+      [N, 'Baran çatıdan koşarak iniyor. Teyzesine sarılınca Melek Teyze’nin tenceresi neredeyse devriliyor; Haldun son anda tutuyor.', 'melek_baran'],
       [N, 'Doğan Bey dut ağacının altında teyzenin yanına oturuyor. Cebinden 1972’nin pantolonunu değil, bir kâğıt çıkarıyor.', '!k7_dogan_sat'],
       [N, 'Doğan Bey Antalya’dan görüntülü arıyor. Telefonu teyzenin elinde, dut ağacına dayalı.', 'k7_dogan_sat'],
       [N, 'Doğan Bey teyzeye bir komşuluk teklifi okuyor: yeni binada aynı kata, yan yana iki daire. “Bu sefer evlenme teklifi değil” diyor. “Komşuluk.”'],
@@ -172,9 +220,27 @@ export const bolum9 = {
       ['hayriye', 'Baran’ın tapusunu zarfla mı vereceksin Tuncay? Nevin’in oğlunu bir zarfa mı koydun?'],
       [N, 'Tuncay Bey bir an teyzeye bakıyor. Sonra zarfları değil, dosyasını alıp bahçe kapısına yürüyor. Kapıda duruyor.'],
       ['tuncay', 'Sabah sekiz. Kaldırımda olacağım.']],
-      next: 'i6' },
+      next: 'i5c' },
 
-    i6: { set: 'apartman', mood: 'gece', on: ['baran'], lines: [
+    i5c: { set: 'bahce', mood: 'gece', on: ['haldun', 'gulsen'], lines: [
+      [N, 'Tuncay Bey gittikten sonra Haldun dut ağacının altında tek başına kalıyor. Elinde bir zarf var; üstünde “4” yazıyor.', 'k9_zarf_serbest'],
+      [N, 'Tuncay Bey gittikten sonra Haldun dut ağacının altında tek başına kalıyor. Zarfı geri vermiş, ama eli hâlâ cebinde.', 'k9_zarf_ret'],
+      [N, 'Tuncay Bey gittikten sonra Haldun dut ağacının altında tek başına kalıyor. Senin zarfını aldığını görmüş; kendi zarfına bakıyor.', 'k9_zarf_al'],
+      ['haldun', 'Yirmi yıl başkasının plakasında. Bir zarf, bir imza. Kendi taksim. Sen olsan ne yapardın?'],
+      [N, 'Gülşen balkondan seslenmiyor, ama ışığı yanık. Bekliyor.']],
+      ipucu: 'Haldun’un yirmi yıllık hayali bir zarfın içinde. Ona söyleyeceğin, sabah kimin elinde kalem olacağını etkileyebilir.',
+      choices: [
+        { t: '“Plakayı zarfla değil, kooperatifin dükkânından alırız abi. Bekle.”', to: 'i6', set: 'haldun_bekle', guven: { komsu: +1 } },
+        { t: '“Gülşen Abla’ya sor. Yüzük takarken sormadın, şimdi sor.”', to: 'i6', set: 'haldun_gulsen' },
+        { t: '“Sen bilirsin abi.”', to: 'i6', set: 'haldun_sen' }] },
+
+    i6: { set: 'bahce', mood: 'gece', on: ['haldun', 'gulsen?haldun_gulsen'], lines: [
+      [N, 'Haldun başını sallıyor, zarfı ağacın kovuğuna sokuyor. “Sabaha kadar burada dursun” diyor. “Ağaç karar versin.”', 'haldun_bekle'],
+      [N, 'Haldun balkona bakıyor. “Gülşen!” diye sesleniyor. Gülşen iniyor. İkisi zarfı aralarına alıp konuşuyor; sesleri yükselmiyor.', 'haldun_gulsen'],
+      [N, 'Haldun omuz silkiyor. Zarfı cebine koyup içeri giriyor; kapıyı yavaşça kapatıyor.', 'haldun_sen']],
+      next: 'i6_t' },
+
+    i6_t: { set: 'apartman', mood: 'gece', on: ['baran'], lines: [
       [N, 'Gece yarısına yarım saat var. Çatı katına çıkıyorsun; Baran’ın kapısı açık, oda neredeyse boş.'],
       [N, 'Pencerenin pervazına bıçakla küçük harflerle kazınmış: “B. 2024.” Köşede ahşap bir hamur teknesi duruyor; Nevin’in teknesi.'],
       ['baran', 'Teknenin içinde annemin elinin izi var, bak. Hamuru hep aynı yerden yoğururmuş.'],
@@ -210,7 +276,10 @@ export const bolum9 = {
       [N, 'Yaprağı takvimin bugünkü sayfasına koyuyorsun. Teyze “Babam o ağacı bunun için dikti herhalde” diyor.', 'son_yaprak'],
       [N, 'Teyze taburesine oturuyor, kaldırımın ortasına. “Sabaha kadar buradayım” diyor. Kimse ona hayır demiyor.', 'son_tabure'],
       [N, 'Gece kaldırımda geçiyor. Kimse içeri girmiyor; girilecek bir içerisi kalmadı.'],
+      [N, 'Doğan Bey gitarı akort ediyor, bu sefer doğru. Muhtar teyzenin kucağından inip kaldırımın ortasında uyuyor.'],
+      [N, 'Saat üçte Şükrü kepengi tamamen indiriyor, sonra geri dönüp bir termos çay bırakıyor.'],
       [N, 'Sabah 07.50. Sokağın başında iki kamyon beliriyor, arkalarında siyah bir araba.'],
+      [N, 'Kaldırımda insanlar birer birer doğruluyor. Teyze taburesinden kalkmıyor; Muhtar kucağında, gözleri açık.'],
       [N, 'Tuncay Bey arabadan iniyor. Gece uyumamış; kravatı yok, ceketi koluna asılı.'],
       ['tuncay', 'Bugün imza ya da hiç.']],
       gelecek: 'Kaldırımda iki kamyon, bir siyah araba ve bir taksi. Kalem kimin elinde?' }
