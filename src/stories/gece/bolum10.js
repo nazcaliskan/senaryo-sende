@@ -104,7 +104,7 @@ export const bolum10 = { start: 'g10soguk',
     [N, 'Nermin gölgede kalıyor. Ama elini uzatıp parmak uçlarını güneşe koyuyor; avucu ışıkla doluyor.', 'golgede_kal'],
     [N, 'Feride’yi Nermin’in yanına götürüyorsun. Kuzenler gül ağacının iki yanında duruyor; biri güneşte, biri gölgede.', 'kuzenler_gul'],
     ['feride', 'Annem burada dururdu. Ben pencereden görürdüm. Şimdi anlıyorum.', 'kuzenler_gul'],
-    [N, 'Öğlene dört saat var.']],
+    [N, 'Öğlene üç saat var.']],
     next: 'j2' },
 
   j2: { set: 'yali', mood: 'gergin', bolum: 'Öğle', on: ['feride', 'kerem'], soru: 'Levhayı nasıl açacaksın?', lines: [
@@ -170,7 +170,7 @@ export const bolum10 = { start: 'g10soguk',
       { t: 'Nazan Hanım’ı ve Kerem’i kapıda karşıla.', to: 'j4', set: 'nazan_geldi', guven: { kerem: +1 } },
       { t: 'Aşağı in, Nermin’in yanına otur.', to: 'j4', set: 'nermin_yaninda10', guven: { nermin: +1 } }] },
 
-  j4: { set: 'yali', mood: 'gece', bolum: 'Saat dokuz', on: ['tayfun', 'orhan', 'kerem', 'salih'], soru: 'Kimi göstereceksin?', lines: [
+  j4: { set: 'yali', mood: 'gece', bolum: 'Saat dokuz', on: ['tayfun', 'orhan', 'kerem', 'salih', 'nazan?nazan_geldi'], soru: 'Kimi göstereceksin?', lines: [
     [N, 'Saat dokuz. Tayfun salona bir noterle giriyor. Arkasında Orhan; yüzü solgun, sana bakmıyor.', 'k9_orhan_kurtar'],
     [N, 'Saat dokuz. Tayfun salona bir noterle giriyor. Arkasında Orhan; alnında bir yara bandı.', '!k9_orhan_kurtar'],
     [N, 'Kerem’in koluna girmiş, oksijen tüpünü tekerlekli bir çantada çeken Nazan Hanım da kapıda.', 'nazan_geldi'],
@@ -206,7 +206,8 @@ export const bolum10 = { start: 'g10soguk',
   j4zayif: { set: 'yali', mood: 'gece', on: ['tayfun', 'orhan'], lines: [
     ['orhan', 'Ben mimarım. Ölçü aldım. Bu kadar.', 'k10_suc_orhan'],
     ['tayfun', 'İddia güzel. Delil? Noter Bey, devam edelim.', 'k10_suc_orhan'],
-    [N, 'Kerem’in yüzü bembeyaz. Bir şey diyemiyor. Nazan Hanım oğlunun koluna yapışıyor.', 'k10_suc_kerem'],
+    [N, 'Kerem’in yüzü bembeyaz. Bir şey diyemiyor.', 'k10_suc_kerem'],
+    [N, 'Nazan Hanım oğlunun koluna yapışıyor.', 'k10_suc_kerem&nazan_geldi'],
     ['kerem', 'Doğru. Anlattım. Ama ben... Peki. Doğru.', 'k10_suc_kerem'],
     [N, 'Salih başını kaldırmıyor. Otuz yıl önce de böyle durmuştu, karakolda.', 'k10_suc_salih'],
     ['salih', 'İndirdim. Kapıda bekledim. Gerisini kimseye söylemem.', 'k10_suc_salih'],
@@ -353,7 +354,7 @@ export const bolum10 = { start: 'g10soguk',
   // ---- Sonlardan önce: büyük kararların adıyla anıldığı kısa düğümler
   ep_gunisigi: { set: 'bahce', mood: 'safak', on: ['nermin', 'feride', 'salih'], lines: [
     [N, 'Mahzen kapısını ardına kadar açıyorsun. Aşağıdan ince bir zil sesi geliyor.'],
-    [N, 'Kerem’i dinlemeseydin, Kerem bu sabah orada olmazdı; o gün ona doğruyu söylemiştin.', 'k3_tapu_dur'],
+    [N, 'O pazar Kerem’e doğruyu söylemiştin; söylemeseydin Kerem bu sabah burada bile olmazdı.', 'k3_tapu_dur'],
     [N, 'Orhan’ın planını o gün gizlice çekmeseydin, Zeynep’in dosyasında sarnıç olmazdı.', 'k5_plan_foto'],
     [N, 'Fırtınada Orhan’ı denizden çekmiştin. Tayfun’un adını o gece o söyledi.', 'k9_orhan_kurtar'],
     [N, 'Levhayı zorlamamıştın. Aşağıdaki kızın açmasını bekledin.', 'k10_levha_bekle'],
@@ -405,7 +406,7 @@ export const bolum10 = { start: 'g10soguk',
   ep_basamak: { set: 'mahzen', mood: 'gece', on: ['salih'], lines: [
     [N, 'Üçüncü basamağın önündesin. Bütün ağırlığını vermeye hazırlanıyorsun.'],
     [N, 'İlk gece de bu basamağa basmıştın. Aşağıda biri bütün gece tezgâhın altında saklanmıştı.', 'k1_basamak_bas'],
-    [N, 'İlk gün Salih’in kuralına gülmüştün. “Hayalet olsa iyiydi” demişti.', 'k1_soz_alay'],
+    [N, 'İlk gün Salih’in kuralına gülmüştün. “Hayalet arıyorsan yanlış yerdesin” demişti.', 'k1_soz_alay'],
     [N, 'Kutuya boş bir kâğıt göndermiştin. Aşağıdan bir soru işareti dönmüştü.', 'k2_cevap_bos'],
     [N, 'Levhayı yukarıdan zorlamıştın. Bu evde bir şey kırılmışsa, bari gülerek kırılsın.', 'k10_levha_zorla'],
     [N, 'Tayfun’un parasını almıştın. Bunu da kimse unutmayacak.', 'k4_tayfun_al']],
