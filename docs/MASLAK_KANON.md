@@ -19,7 +19,7 @@ Yeni bölüm yazan önce bunu, sonra docs/YAZIM_REHBERI.md, docs/MANTIK_VE_SOKAK
   Eda'nın duyumu: oyuncunun adı listeye sonradan, en sona eklenmiş. Aynı gece Sarp "Satış Operasyon Ekip Lideri" oldu; Hakan "Gurur duyuyoruz 👏".
 - Sıfırıncı Kat: Kristal Kule'nin karşısında, 12 katlı eski beton plazanın altında küçük kafe. 6 masa, saat 7 dakika geri. Yusuf işletiyor, dükkân dayısının (Rıza). Yusuf herkese "hocam" der. "Kahve mesai içindir, çay mesaiden sonra." 07.30'da açar.
 - Ev: Kadıköy Hasanpaşa, kiralık; kira 38 bin, ayın beşinde. Ev sahibi Cevdet Bey (1. katta oturur). Yol: Uzunçayır metrobüs → Zincirlikuyu → M2 → İTÜ-Ayazağa.
-- Para: kart limiti 100 bin; Deniz 2 Kasım sabahı düğün salonu kaporası 60 bini oyuncunun kartından çekti. Düğün 14 Haziran, cumartesi, avizeli salon.
+- Para: kart limiti 100 bin; Deniz 2 Kasım sabahı düğün salonu kaporası 60 bini oyuncunun kartından çekti. Düğün 14 Haziran, cumartesi, avizeli salon. Ortak hesap ("düğün kumbarası", iki yıldır her ay biriken): 2. bölümün başında 137 bin; kartın tamamını kapatmak üçte ikisini götürür.
 - Annen Bursa'da, babanla; her akşam 20.00'de arar. Kuzen Selin bankada müdür yardımcısı oldu (teyzenin gururu).
 
 ## Karakterler
