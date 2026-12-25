@@ -203,6 +203,8 @@ export const bolum8 = {
         { t: 'Görmemiş gibi yap. Selin’in yanına git.', to: 'h6a', set: 'h6_ege_gor' }] },
 
     h6a: { set: 'resmi_daire', on: ['arda', 'defne'], lines: [
+      [N, 'Ege başını sallıyor. “Söylerim” diyor. “Bugün değilse yarın.” Sonra içeri giriyor.', 'h6_ege_bekle'],
+      [N, 'Ege telefona bakıyor, sonra sana. “Bir uçak” diyor. “Daha karar vermedim.” Başka bir şey sormana fırsat vermeden içeri giriyor.', 'h6_ege_sor'],
       [N, 'Arda belediyenin panosunun önünde dikiliyor. “Evlenme başvurusu için gerekli belgeler” listesini telefonuyla fotoğraflıyor.'],
       [N, 'Seni görünce telefonu cebine sokmaya çalışıyor, düşürüyor. Ekranda listenin fotoğrafı ve altında Defne’ye yazılmış bir mesaj: “Kaç yaşında olunca?”'],
       ['arda', 'Merak. Sadece merak. Hukuk öğrencisine soru sordum, o kadar.'],
@@ -284,6 +286,7 @@ export const bolum8 = {
         { t: 'Onur’a kısa cevap verdin.', to: 'h8k', set: 'g8_kisa' }] },
 
     h8k: { set: 'ev', mood: 'gece', on: [], lines: [
+      [N, 'Karacalar Resmi bugün büyüdü. Nikâhtan çıkınca annen Onur’un bütün ailesini gruba ekledi: “Artık dünür değil, aile.” Sabah on dokuz kişiydiniz, şimdi otuz dört.'],
       [N, 'Aile grubuna anneannenden bir mesaj düşüyor. Yazılı, büyük harflerle.'],
       [N, 'Anneannenden bir mesaj: “BUGÜN ADIMI YAZDIM. YARIN NE YAZAYIM?”'],
       [N, 'Grupta herkes yazıyor gibi görünüyor ama kimse göndermiyor. Üç nokta bir belirip bir kayboluyor. Herkes ilk cevabı bekliyor.']],

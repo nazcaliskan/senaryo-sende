@@ -21,6 +21,7 @@ export const bolum1 = {
     g1soguk: { set: 'sokak', mood: 'safak', soguk: true, lines: [
       [N, 'Şafak sökerken Moda’da bir fırının camı buğulanmış. İçeride iki adam hamur yoğuruyor; biri iri yarı, öbürü bıyıklı.'],
       [N, 'Bıyıklı olanın kolları dirseğine kadar un içinde. Yoğururken bir yandan da gülüyor.'],
+      [N, 'Camın önünden bir kedi geçiyor, durup içeri bakıyor. İri yarı olan ona bir parça hamur atıyor; kedi koklayıp almıyor.'],
       [N, 'O adam senin baban. Evdekilere sorarsan şu an yatağında uyuyor.']],
       next: 'a0' },
 
@@ -30,6 +31,7 @@ export const bolum1 = {
       [N, 'Babandan bir mesaj: “Rıza Usta, hamur yine oturdu. İkramiyenin yarısı fırına gitti zaten. Gülten duymasın. Sabah dörtte oradayım.”'],
       [N, 'Grupta on dokuz kişi var. Mesajın altında şimdiden iki “görüldü” işareti çıkmış.'],
       [N, 'Buzdolabında Selin’in el yazısıyla bir kâğıt asılı: “Düğüne doksan bir gün. Panik yok.”'],
+      [N, 'Kâğıdın altına biri kurşun kalemle küçücük bir not eklemiş: “Panik var.” Arda’nın el yazısı.'],
       [N, 'Banyodan annenin sesi geliyor; şarkı söylüyor. Su sesi her an kesilebilir.']],
       ipucu: 'Bu evde bir sır ya bugün patlar ya da birkaç gün daha ömür biçilir. İkisinin de bedeli var.',
       choices: [
@@ -53,6 +55,7 @@ export const bolum1 = {
       [N, 'Sekizde kahvaltı sofrası kuruluyor. Selin erkenden gelmiş, yanında nişanlısı Onur var; elinde bir poşet sıcak simit.'],
       ['onur', 'Günaydın efendim. Ben simit aldım efendim.'],
       [N, 'Onur her cümlesine “efendim” ekliyor; annene de, babana da, Arda’nın ayakkabılarına da. Cebinden bir mendil çıkarıp burnunu siliyor.'],
+      [N, 'Baban simidi ikiye bölüyor, yarısını tabağına koyuyor, öbür yarısına dokunmuyor. Sabahtan beri bir şey yemediği belli ama iştahı da yok.'],
       [N, 'Annen peyniri her zamankinden kalın kesiyor. Babanın çay bardağını önüne değil, bir karış uzağına koyuyor.', 'k1_baba_soyle'],
       [N, 'Annen sofrada telefonuna bakıyor. Gruptaki gri satır gözüne takılıyor.', 'k1_baba_ort'],
       ['anne', 'Nihat, bu sabah gruba ne attın da sildin?', 'k1_baba_ort'],
@@ -77,7 +80,8 @@ export const bolum1 = {
 
     g1grup: { set: 'ev', on: ['anne'], lines: [
       [N, 'Annen telefonu sana uzatıyor. “Sen hallet” diyor. “Benim parmaklarım titriyor.”'],
-      [N, 'Grupta Turgut Dayı, iki teyze, Adana’daki kuzenler ve anneannenin sesli mesaj simgesi var. Herkes bir fırın soruyor.']],
+      [N, 'Grupta Turgut Dayı, iki teyze, Adana’daki kuzenler ve anneannenin sesli mesaj simgesi var. Herkes bir fırın soruyor.'],
+      [N, 'Nermin Teyze aynı soruyu üç kez yazmış; üçüncüsünde soru işaretini unutmuş. Adana’daki kuzenlerden biri yalnızca bir ekmek emojisi atmış.']],
       ipucu: 'Aile grubunda en iyi cevap kısa olandır. Bir de kimseyi kırmayanı.',
       oyun: { tur: 'sohbet', kim: 'anne', soru: 'Aile grubunu idare et.', akis: [
         ['anne', 'Turgut Dayı: Nihat enişte fırın mı açtı? Ortak lazımsa ben varım'],
@@ -101,7 +105,8 @@ export const bolum1 = {
       ['arda', 'Ne var? Ben fırın falan bilmiyorum, söyleyeyim.'],
       [N, 'Tam o sırada kalorifer borusuna yukarıdan üç kez vuruluyor. Arda kıpkırmızı kesiliyor.'],
       [N, 'Yastığın altındaki telefon titriyor. Ekranda “Defter” adıyla bir mesaj beliriyor: “Balkona çık.”'],
-      [N, 'Üst katta Kayalar oturuyor. Babanla Kemal Bey on iki yıldır küs; Kemal Bey’in bir de kızı var: Defne.']],
+      [N, 'Üst katta Kayalar oturuyor. Babanla Kemal Bey on iki yıldır küs; Kemal Bey’in bir de kızı var: Defne.'],
+      [N, 'Arda telefonu yastığın altından çekip ekrana bakıyor, sonra sana. “Komşuluk” diyor. Sesi inandırmaya çalışıyor, inandıramıyor.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Fırını soran mı oldu?', y: 0, cevap: 'Herkes soruyor zaten.' }, { t: '(kaşını kaldır)', y: 0 }] }],
       ipucu: 'Bir kardeşin sırrını bilmek iki şekilde işe yarar: onu korumaya ya da bir gün kullanmaya.',
       choices: [
@@ -122,6 +127,7 @@ export const bolum1 = {
       [N, 'İkinci aday Alaz. Kurbağalıdere minibüsünden inip koşarak geliyor; elinde yarım simit, boynunda iki makine.'],
       ['alaz', 'Kusura bakmayın! Minibüs Kurbağalıdere’de durdu, şoför simit aldı, ben de aldım, ayıp olmasın diye.'],
       ['alaz', 'Rize. Çay içmem, sormayın.'],
+      [N, 'Fethi Bey Alaz’ın makinelerine uzun uzun bakıyor. “Benimki film yakardı” diyor. “Sizinkiler pil yakıyor.” Kimse gülmüyor; Fethi Bey kendi kendine gülüyor.'],
       [N, 'Alaz eskiden bankada kredi dosyası hazırlıyormuş. İstifa edip fotoğrafa geçmiş; annesi hâlâ bankada çalıştığını sanıyormuş.'],
       [N, 'Krem rengi şipşak makinesiyle sizi çekip fotoğrafı Selin’e uzatıyor. Kendine saklamıyor.'],
       ['selin', 'Sözleşmede on dört madde var. On dördüncüsü şu: Fotoğrafçı aile bireyleriyle duygusal ilişkiye girmez.'],
@@ -143,7 +149,8 @@ export const bolum1 = {
       ['onur', 'Bu arada efendim, iyi haber. Kardeşim Ege dönüyor.'],
       ['onur', 'Düğünde müzik onda. Biliyorsunuz değil mi, Ege’yi?'],
       [N, 'Yedi yıl önce Ege Berlin’e gitti. Son mesajına cevap vermedin; altında hâlâ “Görüldü” yazıyor.'],
-      [N, 'Selin tablosuna bir satır ekliyor: “Müzik: Ege. Durum:” ve yanını boş bırakıyor. Alaz önce sana, sonra o boş hücreye bakıyor.']],
+      [N, 'Selin tablosuna bir satır ekliyor: “Müzik: Ege. Durum:” ve yanını boş bırakıyor. Alaz önce sana, sonra o boş hücreye bakıyor.'],
+      [N, 'Kafenin hoparlöründe eski bir şarkı çalıyor. Kimse fark etmiyor; sen ediyorsun. Yedi yıl önce Ege bu şarkıyı bir kasete üç kez üst üste kaydetmişti.']],
       ipucu: 'Bir isim yedi yıl sonra masaya düştü. Herkes senin yüzüne bakıyor.',
       choices: [
         { t: 'Selin’e dön: “Bunu biliyordun, değil mi?”', to: 'a4', set: 'a3_selin_sor', guven: { selin: -1 } },
@@ -176,12 +183,14 @@ export const bolum1 = {
       [N, 'Alaz gülüyor. “Ablana sorarsam bana bir form doldurtur” diyor ve bir sonraki minibüse koşuyor.', 'a4_alaz_selin'],
       [N, 'Akşam ezanından sonra baban erkenden yatıyor. Annen salonda dolma sarıyor, bir yandan da gruba dört dakikalık sesli mesaj atıyor: “Nihat’ın telefonu bozuk, kimse bir şey sormasın.”'],
       [N, 'Yanına oturup sen de yaprak sarmaya başlıyorsun. Annen senin sardıklarını tek tek açıp yeniden sarıyor ama bir şey demiyor.'],
+      [N, 'Annen tencerenin dibine birkaç dilim domates diziyor, anneannenden öğrendiği gibi. “Dibi tutmasın” diyor. Otuz iki yıldır her bayram aynı cümle.'],
       ['anne', 'Baban otuz iki yıldır bana yalan söylemedi. Bu yaşta mı başlayacak?'],
       [N, 'Annen yaprağı tencereye diziyor. Cevap bekliyor gibi değil; yalnızca söylemek istemiş.']],
       next: 'g1ara' },
 
     g1ara: { set: 'ev', mood: 'gece', lines: [
-      [N, 'Gece yarısına doğru salon karanlık. Herkes uyudu. Baban “fırın falan yok” diyor ama insan bir sırrın bütün izlerini silemez.']],
+      [N, 'Gece yarısına doğru salon karanlık. Herkes uyudu. Baban “fırın falan yok” diyor ama insan bir sırrın bütün izlerini silemez.'],
+      [N, 'Buzdolabının motoru bir çalışıp bir susuyor. Koridorda babanın terlikleri her zamanki gibi kapıya dönük değil; ters bırakılmış, aceleyle.']],
       ipucu: 'Un her yere yapışır. Saklanan şey de çoğu zaman göz önünde, duvarın dibinde durur.',
       oyun: { tur: 'ara', soru: 'Babanın sırrı salonda nerede iz bırakmış?', gerek: 2, hak: 4,
         noktalar: [
@@ -202,7 +211,8 @@ export const bolum1 = {
       ['anneanne', 'Evi bayramdan sonra gösterelim. Pazartesi.'],
       ['anneanne', 'Benim gözüm artık o merdivenleri görmüyor oğlum. Bir de Turgut sıkıştırıyor.'],
       [N, 'Mesaj on saniye sonra kendiliğinden kesiliyor. Grupta kimse çevrim içi değil. Şimdilik bunu duyan tek kişi sensin.'],
-      [N, 'Kuzguncuk’taki mavi ahşap ev. Yedi yaşında merdiveninde dizini yardığın, dedenin gitarının durduğu ev.']],
+      [N, 'Kuzguncuk’taki mavi ahşap ev. Yedi yaşında merdiveninde dizini yardığın, dedenin gitarının durduğu ev.'],
+      [N, 'Ekranı kapatıyorsun, sonra yeniden açıyorsun. Mesajın altındaki ses dalgası hâlâ orada, gri; dinlendi ama cevapsız.']],
       ipucu: 'Gecenin bu saatinde kimi arayacağın, yarın kimin yanında duracağını belirler.',
       choices: [
         { t: 'Anneanneni ara.', to: 'a5b', set: 'anneanne_ara', guven: { aile: +1 } },
@@ -223,6 +233,7 @@ export const bolum1 = {
       [N, 'Baban anahtarı çıkarırken arkasını dönüyor ve seni görüyor.', 'g1_iz'],
       [N, 'Baban kepengi kaldırırken arkasını dönüp seni görüyor.', '!g1_iz'],
       ['baba', 'Gel. Madem geldin, gel. Üşüme orada.'],
+      [N, 'Köşede bir simitçi tablasını kuruyor. Babanı görünce elini kaldırıyor; baban da kaldırıyor. Demek her sabah görüşüyorlar.'],
       [N, 'Kepengin altından eğilip içeri giriyorsunuz. Baban ışığı yakmadan önce bir an duruyor, elini duvarda bir yere koyuyor.'],
       ['baba', 'Babam burada elini duvara koyardı. Ben de koyuyorum. Ne işe yarıyor bilmiyorum.']],
       next: 'a7' },
@@ -236,7 +247,8 @@ export const bolum1 = {
       [N, 'Çekmecede bir defter duruyor. İlk sayfada babanın yazısı: “Selin’in salon kaporası. Dokunma.”'],
       ['baba', 'Kendi babam bu fırında öldü, biliyor musun? Ben de bankada ölmek istemedim.'],
       [N, 'Baban başka bir şey demiyor. Önlüğün yanık köşesini parmaklarıyla düzeltiyor.'],
-      [N, 'Rıza Usta bir hamur parçasını tezgâhın üstünde sana doğru itiyor ve sana bakıyor.']],
+      [N, 'Rıza Usta bir hamur parçasını tezgâhın üstünde sana doğru itiyor ve sana bakıyor.'],
+      [N, 'Dışarıda sabah ezanı okunuyor. Rıza Usta hamuru çevirmeyi bir an bırakıp dinliyor, sonra kaldığı yerden devam ediyor.']],
       tepki: [{ satir: 3, secenekler: [{ t: 'Neden söylemedin?', y: 0, cevap: 'Söyleyecektim. Hep yarın diyordum.' }, { t: '(sus)', y: 0 }] }],
       ipucu: 'Babanın en çok neye ihtiyacı var: bir sırdaşa mı, bir yardımcıya mı, yoksa birinin ona “söyle” demesine mi?',
       choices: [
@@ -263,11 +275,13 @@ export const bolum1 = {
       [N, 'Mesajın altında iki mavi tik beliriyor. Bir dakika sonra Ege’nin profil fotoğrafı değişiyor: kaset gidiyor, yerine boş bir gri daire geliyor.', 'g1_gorudu'],
       [N, 'Baban sana ikinci tepsiyi uzatıyor. Telefon cebinde iki kez daha titriyor ama bakmıyorsun.', 'a8_baba'],
       [N, 'Eve dönerken baban bayram ekmeğini kâğıda sarıp koltuğunun altına alıyor. Bıyığında un, kaşında un.'],
+      [N, 'Yolda iki kişi babana “Kolay gelsin usta” diyor. Baban ikisine de başıyla selam veriyor; birinin adını bile biliyor.'],
       [N, 'Apartmanın kapısında annen bekliyor. Elinde cam bezi, gözü babanın koltuğunun altındaki kâğıtta.']],
       next: 'a9' },
 
     a9: { set: 'apartman', on: ['anne', 'baba'], lines: [
       [N, 'Saat yedi. Merdiven boşluğunda üst kattan bir plak sesi geliyor; Kayalar’ın kızı yine erkenden kalkmış.'],
+      [N, 'Plak bir an takılıyor, sonra aynı yerden yine başlıyor. Yukarıdan Kemal Bey’in “Defne, sabahın yedisi!” diye seslendiği duyuluyor.'],
       ['anne', 'Ayakkabılarına un bulaşmış, değil mi? Biliyorum.', 'k1_baba_ort'],
       ['anne', 'İki aydır biliyorum. Saçı fırın kokuyor.', 'k1_baba_ort'],
       ['anne', 'Bayram sabahı ekmek kuyruğuna mı girdiniz? Saat dörtte?', 'k1_baba_soyle'],
@@ -283,6 +297,7 @@ export const bolum1 = {
       [N, 'Annen derin bir nefes alıyor ve kenara çekiliyor. Ekmeği babanın elinden alıp kokluyor ama hiçbir şey söylemiyor.', 'a9_yanindaydim'],
       [N, 'Mutfakta çaydanlığı ocağa koyuyorsun. Arkandan kapının kapandığını, sonra annenle babanın yatak odasına geçtiğini duyuyorsun.', 'a9_kac'],
       [N, 'Yarım saat sonra annen mutfağa giriyor ve ekmekten bir dilim kesiyor. Yiyor. Bir dilim daha kesiyor.'],
+      [N, 'Baban mutfak kapısında duruyor, içeri girmiyor. Annen ekmeğin kabuğundan bir parça koparıp ona uzatıyor; baban alıyor.'],
       ['anne', 'Bayramdan sonra konuşacağız. Hepimiz.'],
       [N, 'Buzdolabındaki kâğıda bir satır eklenmiş. Annenin yazısıyla: “Bayram. Sakin ol, Gülten.”']],
       gelecek: 'Bayramın ilk günü Kuzguncuk’taki evin parmaklığına kırmızı bir levha asılmış olacak. Ve Ege yedi yıl sonra o evin kapısından girecek.' }
