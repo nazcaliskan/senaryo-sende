@@ -203,7 +203,18 @@ export const bolum3 = {
       [N, 'Emre gülüyor. “Nişantaşı’nda insanlar kendileri simit yer, kedileri somon” diyor. “Ama o yaşlı bey kendine hiçbir şey almadı.”'],
       [N, 'Eve dönüş üç vasıta, bir saat kırk dakika sürüyor. Dolmuşta Sultan’ın hesabında yeni bir hikâye görüyorsun.'],
       [N, 'Siyah bir ekranın üstünde tek satır: “Gün 2. Mama güzel.”'],
-      [N, 'Kaçıranlar Sultan’ın hangi mamayı yediğini biliyor. Ya da Sultan’ı besleyen biri onlara getiriyor.']],
+      [N, 'Kaçıranlar Sultan’ın hangi mamayı yediğini biliyor. Ya da Sultan’ı besleyen biri onlara getiriyor.'],
+      [N, 'Dolmuştan inerken cebinde Emre’nin hediye ettiği bir kutu mama var. Sahildeki bankın başında, karanlıkta Fikriye Teyze’nin kedilerinden üçü seni bekliyor.']],
+      ipucu: 'Bir kutu mama bir kedinin akşamı olur; bir sözün de.',
+      choices: [
+        { t: 'Kutuyu aç, üç kediye paylaştır.', to: 'c3x', set: 'mama_kedilere', guven: { fikriye: +1 } },
+        { t: 'Kutuyu sakla. Sultan dönünce ilk bunu yesin.', to: 'c3x', set: 'mama_sultana', guven: { begum: +1 } }] },
+
+    c3x: { set: 'sariyer_sahil', mood: 'gece', on: [], lines: [
+      [N, 'Kutuyu açar açmaz Tarkan, Sezen ve Barış sıraya giriyor; Fikriye Teyze’nin öğrettiği sırayla. Kimse kavga etmiyor.', 'mama_kedilere'],
+      [N, 'Telefonun titriyor. Fikriye Teyze: “Kızlardan biri seni görmüş. Aferin. Sırayı da bozmamışsın.”', 'mama_kedilere'],
+      [N, 'Kutuyu çantana koyuyorsun. Üç kedi bir süre arkandan geliyor, sonra vazgeçip bankın altına dönüyor.', 'mama_sultana'],
+      [N, 'Yalıya doğru yürürken Boğaz’ın üstünden soğuk bir rüzgâr esiyor. Kuzeyden.']],
       next: 'c3y' },
 
     c3y: { set: 'yali', mood: 'gece', on: ['nihat', 'begum'], lines: [

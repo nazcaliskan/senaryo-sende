@@ -47,9 +47,22 @@ export const bolum4 = {
       [N, 'Nihat Bey çaydanlığı masaya bırakıyor. “Sandal eskidir” diyor. “Bazen kendi kendine iskeleden kayar. Gece bağladım.” Sesinde tek bir çatlak yok.', 'sandal_soyle'],
       [N, 'Nihat Bey hafifçe başını eğiyor. “Demlik kırk yaşında” diyor. “Begüm Hanım’ın çeyizinden.” Gözlerindeki yorgunluk bir anlığına geçiyor.', 'sandal_sus'],
       [N, 'Kapının önünde Fikriye Teyze bastonuyla kaldırımı tıkırdatıyor. “Dolmuş kaçıyor evladım!”']],
-      next: 'd0' },
+      next: 'd0m' },
+
+    d0m: { set: 'sokak', mood: 'safak', on: ['fikriye'], lines: [
+      [N, 'Bahçeköy dolmuşunda Fikriye Teyze cam kenarına oturuyor, alışveriş arabası ikinizin dizlerinin arasında.'],
+      [N, 'Dün Rıfat Usta’nın teknesinin adını sorduğunda kızardığını anlatıyorsun. Fikriye Teyze camdan dışarı bakıyor.'],
+      ['fikriye', 'Kırk yıl önce bana evlenme teklif etti. Ben öğretmendim, o balıkçı. Annem “Balıkçıya kız verilmez” dedi.'],
+      ['fikriye', 'Ben de vermedim kendimi. Kimseye. Kediler geldi sonra. Rıfat da tekneye benim adımı koydu. Ahmak.'],
+      [N, 'Dolmuş bir virajı dönüyor. Fikriye Teyze’nin gözleri gülüyor ama ağzı gülmüyor.']],
+      ipucu: 'Kırk yıllık bir hikâyeye ne söylediğin, bir teyzenin sana neyi anlatacağını belirler.',
+      choices: [
+        { t: '“Ahmak değil. Bekliyor.”', to: 'd0', set: 'rifat_bekliyor', guven: { fikriye: +1 } },
+        { t: '“Kediler daha iyi teyzeciğim.”', to: 'd0', set: 'rifat_kedi' }] },
 
     d0: { set: 'sokak', on: ['fikriye'], lines: [
+      [N, 'Fikriye Teyze bir süre susuyor. “Kırk yıl beklenir mi?” diyor sonunda, kendi kendine. Dolmuş son durakta duruyor.', 'rifat_bekliyor'],
+      [N, 'Fikriye Teyze kahkahayı basıyor. “Kediler cevap vermez” diyor. “En iyisi o.” Dolmuş son durakta duruyor.', 'rifat_kedi'],
       [N, 'Sabah dokuz. Dolmuşun son durağında inip Bahçeköy ormanına çıkan yolu Fikriye Teyze’yle yürüyorsunuz. Çam kokusu, uzaktan köpek havlamaları geliyor.'],
       [N, 'Bir virajda çalıların arasından üç köpek fırlıyor: sarı, benekli ve kocaman. Sana doğru koşuyorlar, olduğun yerde kalıyorsun.'],
       ['fikriye', 'Kontes, Bey, Ufaklık! Yavaş. Misafirimiz var.'],

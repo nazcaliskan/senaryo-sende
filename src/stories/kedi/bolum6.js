@@ -142,10 +142,17 @@ export const bolum6 = {
       [N, 'Lara parmağını çekiyor. Telefonu karanlık ekranıyla kucağına bırakıyor. “Peki” diyor. “Ama ANF-04 ne demek, onu bulacağız.”', 'k6_gulf_sessiz'],
       [N, 'Lara bir süre sana bakıyor, sonra kendisi karar veriyor ve telefonunu kapatıyor. “Sen susunca ben de susarım” diyor. “Bir kere.”', 'g6_lara_kendi'],
       [N, 'Telefonun çalıyor. Fikriye Teyze arabanın hoparlörüne bağlanıyor: “Evladım, gruptan Saadet Hanım Yeniköy’de beyaz bir kedi gördü!”'],
-      [N, 'Yeniköy’deki kedi bir Ankara kedisi çıkıyor; iki gözü de yeşil. Lara arabada ağlıyor, bu sefer kendine.']],
-      next: 'f2' },
+      [N, 'Yeniköy’deki kedi bir Ankara kedisi çıkıyor; iki gözü de yeşil. Lara arabada ağlıyor, bu sefer kendine.'],
+      ['lara', 'Sana bir şey itiraf edeyim mi? Fıstık’ın ilk yüz bin takipçisini satın aldım. Herkes alıyordu. Sultan’ınki gerçekti, ben kıskandım.'],
+      ['lara', 'Kimse bilmiyor. Bilsinler mi sence?']],
+      ipucu: 'Bir sırrı tutmak birini korur; açıklamak onu özgür bırakabilir.',
+      choices: [
+        { t: '“Sende kalsın. Önemli olan şimdi ne yaptığın.”', to: 'f2', set: 'lara_sir_tut', guven: { takip: +1 } },
+        { t: '“Söyle. Bu gece herkes dürüst olsun.”', to: 'f2', set: 'lara_sir_ac', guven: { takip: +1 } }] },
 
     f2: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], lines: [
+      [N, 'Lara gözlerini silip burnunu çekiyor. “Teşekkür ederim” diyor. “Kimseye söylemedim, bir tek sana.” Seni barınağın kapısında bırakıyor.', 'lara_sir_tut'],
+      [N, 'Lara arabada bir video kaydedip paylaşıyor: “Ben de yalan söyledim.” Bir saatte takipçisi düşüyor, sonra iki katına çıkıyor. Seni barınağın kapısında bırakıyor.', 'lara_sir_ac'],
       [N, 'Akşamüstü barınakta Ali kafeslerin arasında. Ona eksperin kaydını dinletiyorsun: sis düdüğü, sürgü, iki heceli miyav.'],
       ['ali', 'O sürgüyü tanıyorum. Anadolu Feneri’nde eski bir karantina binası var, otuzlarda yapılmış. Stajımı orada yaptım. Kapıları metal, sürgülü.'],
       ['ali', 'Bina kapalı görünür ama arkasında bir iskele var. Gemiden indirilen hayvanları oraya alırlardı. Kaçakçılar için mükemmel.'],
@@ -218,7 +225,17 @@ export const bolum6 = {
       [N, 'Begüm Hanım kaşığını tabağa bırakıyor. “Polis haklıysa bir kere de polis haklı olsun” diyor. “Bir kere.”', 'k6_para_yok'],
       ['tolga', 'Teşekkür ederim. Bir de çorba için. Tarçın yoktu, değil mi?', 'k6_para_yok'],
       [N, 'Nihat Bey başını eğiyor. “Tarçına alerjiniz var efendim. Dün mendilinizden anladım.”']],
-      next: 'f3' },
+      next: 'f2m' },
+
+    f2m: { set: 'yali', mood: 'gece', on: ['nihat'], lines: [
+      [N, 'Yemekten sonra mutfakta Nihat Bey bulaşıkları elde yıkıyor. Makine var ama kullanmıyor; kırk yıldır kullanmamış.'],
+      [N, 'Kurulamak için havluyu alıyorsun. Bir süre ikiniz de konuşmuyorsunuz; yalnızca tabakların sesi.'],
+      ['nihat', 'Bir şey rica edebilir miyim? Sultan Bey’i bulursanız… bana ilk siz söyler misiniz? Hanımefendiden önce değil. Ama kimseden sonra da değil.'],
+      [N, 'Elleri köpüklü suyun içinde duruyor. Sana bakmıyor.']],
+      ipucu: 'Bir söz, kimin önce bileceğini belirler.',
+      choices: [
+        { t: '“Söz Nihat Bey. İlk siz duyacaksınız.”', to: 'f3', set: 'nihat_ilk', guven: { nihat: +1 } },
+        { t: '“İlk Begüm Hanım duymalı. Kusura bakmayın.”', to: 'f3', set: 'nihat_ikinci', guven: { begum: +1 } }] },
 
     f3: { set: 'yali', mood: 'gece', on: ['begum', 'nihat'], lines: [
       [N, 'Gece. Begüm Hanım salonda, önünde çerçevesinden çıkardığı kırk maddelik liste. Yüksek sesle okuyor, madde madde.'],

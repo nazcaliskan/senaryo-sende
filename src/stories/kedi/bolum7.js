@@ -73,8 +73,20 @@ export const bolum7 = {
       [N, 'Altında bir kelime daha var, üstü iki kez çizilmiş ama okunuyor: “Affedin.”'],
       ['begum', 'Tasma tamir. Sultan’ın tasması kopmuştu, sabah merdivende tokasını bulmuştun, değil mi?'],
       ['begum', 'Nihat bir şey biliyor. Bildiği için gitti. Bulursa döner.'],
+      [N, 'Begüm Hanım’ın telefonu çalıyor; bir sabah programının yapımcısı. Begüm Hanım’ı canlı yayına, Sultan için çağırıyorlar.'],
+      ['begum', 'Çıkayım mı? Kırk yıldır kameraya Sultan’la çıktım. Yalnız hiç çıkmadım.'],
       [N, 'Telefonun titriyor. Lara yazmış: “Can bugün kedi şovunda. Harbiye. Dubai’den biriyle buluşacak. Ben de oradayım. Kılık lazım.”']],
       tepki: [{ satir: 4, secenekler: [{ t: 'Döner.', y: 1, guven: { begum: +1 }, cevap: 'Döner. Hiç gitmedi ki.' }, { t: '(defteri kapat)', y: 0 }, { t: 'Belki kaçtı.', y: -1, guven: { begum: -1, nihat: -1 }, cevap: 'Nihat mı? Nihat kaçmaz. Nihat bekler.' }] }],
+      ipucu: 'Bir kameranın önünde ağlayan bir teyze, bir yeğenin kalbini de, planını da sarsabilir.',
+      choices: [
+        { t: '“Çıkın. Can da izlesin.”', to: 'g0w', set: 'begum_tv', guven: { begum: +1, takip: +1 } },
+        { t: '“Çıkmayın. Bugün kamera bizim işimize yaramaz.”', to: 'g0w', set: 'begum_tv_yok', guven: { tolga: +1 } }] },
+
+    g0w: { set: 'yali', on: ['begum'], lines: [
+      [N, 'Begüm Hanım bir saat sonra makyajsız, gözlüksüz, canlı yayında. “Kim aldıysa” diyor, “bana kızgın olabilir. Ama kedime kızmasın.” Stüdyo susuyor.', 'begum_tv'],
+      [N, 'Yayından beş dakika sonra Can’ın numarasından tek kelimelik bir mesaj düşüyor Begüm Hanım’ın telefonuna: “Teyze.” Başka hiçbir şey.', 'begum_tv'],
+      [N, 'Begüm Hanım yapımcıya kibarca hayır diyor. Telefonu kapatıp aynaya bakıyor. “Kırk yılda ilk kez hayır dedim” diyor. “İyi geldi.”', 'begum_tv_yok'],
+      [N, 'Sonra seni giyinme odasına çağırıyor. “Gel” diyor. “Kedi şovuna böyle gidemezsin.”']],
       next: 'g0x' },
 
     g0x: { set: 'yali', on: ['begum'], lines: [

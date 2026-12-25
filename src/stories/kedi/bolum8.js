@@ -87,7 +87,11 @@ export const bolum8 = {
     h1e: { set: 'iskele', mood: 'gece', on: ['nihat', 'necmi'], lines: [
       [N, 'Hasan Reis kulübeden eski, camlı bir gaz lambası çıkarıp kırmızı teknenin pruvasına asıyor. “Yedi yıl önce de bunu yakmıştım” diyor. “O gece de bir yavru geldi.”', 'reis_lamba'],
       [N, 'Hasan Reis teknesinin motorunu iki kez çalıştırıp susturuyor. “Yarın gece ağızda olurum” diyor. “Bir beyaz baş görürsem alırım.”', 'reis_motor'],
-      [N, 'Necmi Nihat Bey’in koluna girip onu kulübeye taşımaya yardım ediyor. Nihat Bey, “Necmi Bey” diyor, “sizin mahzeninizde çok iyi bakıldı ona.” Necmi kızarıyor.']],
+      [N, 'Necmi Nihat Bey’in koluna girip onu kulübeye taşımaya yardım ediyor. Nihat Bey, “Necmi Bey” diyor, “sizin mahzeninizde çok iyi bakıldı ona.” Necmi kızarıyor.'],
+      ['necmi', 'Ben kedi hırsızıyım Nihat Bey. Ama kediyi aç bırakan hırsız değilim. Ayrı kategori.'],
+      [N, 'Hasan Reis sobanın üstüne bir çaydanlık koyuyor. Necmi’ye bakıp gülüyor; yedi yıl önce Necmi’nin bu iskeleden bir kedi aşırdığını, sonra utanıp geri getirdiğini anlatıyor.'],
+      ['necmi', 'Reis, o eski hikâye. Kimse hatırlamıyor onu.'],
+      [N, 'Hasan Reis “Ben hatırlıyorum” diyor. Necmi kasketini yüzüne indiriyor.']],
       next: 'h2' },
 
     h2: { set: 'hastane', on: ['nihat', 'ali'], lines: [
@@ -141,11 +145,26 @@ export const bolum8 = {
       [N, 'Su, çay, bekleme. Fikriye Teyze’den öğrendiği gibi. İki ince belli bardağı üst rafın solundan alıyor.'],
       [N, 'Birini Nihat Bey’e uzatıyor. Nihat Bey bardağa bakıyor. Kırk yılda ona bir kez bile çay uzatılmamış.'],
       ['nihat', 'Hanımefendi… çay demlenmemiş.'],
-      ['begum', 'İç Nihat. Kırk yıl sen demledin, bir gece de ben demlemeyeyim.']],
+      ['begum', 'İç Nihat. Kırk yıl sen demledin, bir gece de ben demlemeyeyim.'],
+      [N, 'Begüm Hanım ceketinin iç cebinden açılmamış zarfı çıkarıp Nihat Bey’in dizine bırakıyor.', 'k7_zarf_ver'],
+      [N, 'Nihat Bey zarfa uzun uzun bakıyor, sonra açmadan ikiye yırtıyor. “Döndüm” diyor. “Artık gerek yok.”', 'k7_zarf_ver'],
+      [N, 'Begüm Hanım katlanmış mektubu çantasından çıkarıp masaya koyuyor. “Okudum” diyor. “İki kere. Üçüncüsünü sen oku bana.”', 'k7_zarf_ac']],
       tepki: [{ satir: 4, secenekler: [{ t: '(gülümse)', y: 1, ifade: 'gulumse', guven: { begum: +1 } }, { t: 'Ben demleyeyim mi?', y: 0, cevap: 'Hayır. Bu gece bana ait.' }, { t: 'Gerçekten demlenmemiş.', y: -1, cevap: 'Biliyorum. Sus, iç.' }] }],
-      next: 'h3c' },
+      next: 'h3m' },
+
+    h3m: { set: 'yali', on: ['nihat'], lines: [
+      [N, 'Cuma sabahı kahvaltı masasında telefonun titriyor. Bilinmeyen bir numara, ama yazış tarzını tanıyorsun.'],
+      [N, '“Bakıcı. Kilyos’ta gördüm seni, Harbiye’de de. Bu akşam vapura sen gel. Teyzem değil, polis değil. Sen. Kedin olsun istiyorsan.”'],
+      [N, 'Nihat Bey turuncu sargılı ayağıyla masanın başında oturuyor. Mesajı okuyunca kaşığını bırakıyor.'],
+      ['nihat', 'Can Bey yalnız insanlara güvenir. Kalabalıktan korkar. Çocukken de öyleydi.']],
+      ipucu: 'Bir hırsıza cevap vermek onu yanına çeker; susmak onu meraklandırır.',
+      choices: [
+        { t: 'Cevap yaz: “Geleceğim. Kediyi getir.”', to: 'h3c', set: 'can_cevap', guven: { begum: +1 } },
+        { t: 'Cevap verme. Ekran görüntüsünü Tolga’ya gönder.', to: 'h3c', set: 'can_sessiz', guven: { tolga: +1 } }] },
 
     h3c: { set: 'yali', on: ['begum', 'tolga'], lines: [
+      [N, 'Mesajın altında iki mavi tik beliriyor. Bir dakika sonra Can yazıyor: “Aferin.” Midende bir şey düğümleniyor.', 'can_cevap'],
+      [N, 'Tolga’nın cevabı hemen geliyor: “Numara Kilyos’ta açılmış. Şans adlı teknenin kaptanı adına. Aferin, cevap verme.”', 'can_sessiz'],
       [N, 'Cuma sabahı “sultan_bizde_72” son kez yazıyor: “Bu akşam 19.45, Sarıyer’den son vapur. Arka bank. Çantayı bırak, in. Polis görürsek kedi uçar.”'],
       [N, 'Banka para hazırlamış; Begüm Hanım’ın çekmecesinde destelerle iki milyon duruyor.', 'k6_para_hazir'],
       [N, 'Para hazırlanmadı; Tolga’nın planı buydu. Ama Begüm Hanım sabah bankayı yine de aramış, çekmecede destelerle iki milyon duruyor.', 'k6_para_yok'],
@@ -193,13 +212,24 @@ export const bolum8 = {
       ['tolga', 'Sen nerede olmak istiyorsun?']],
       ipucu: 'Vapurda Can’ın yüzünü görürsün; karantinada Sultan’ın.',
       choices: [
-        { t: '“Vapurdayım. Çanta bende. Can’ın yüzünü göreceğim.”', to: 'h5', set: 'plan_vapur', guven: { begum: +1 } },
-        { t: '“Karantinadayım. Sultan’ı ben alacağım.”', to: 'h5', set: 'plan_karantina', guven: { ali: +1 } }] },
+        { t: '“Vapurdayım. Çanta bende. Can’ın yüzünü göreceğim.”', to: 'h4b', set: 'plan_vapur', guven: { begum: +1 } },
+        { t: '“Karantinadayım. Sultan’ı ben alacağım.”', to: 'h4b', set: 'plan_karantina', guven: { ali: +1 } }] },
+
+    h4b: { set: 'yali', mood: 'gece', on: ['tolga', 'ali'], lines: [
+      [N, 'Herkes hazırlanmaya dağılınca salonda Ali ile Tolga yalnız kalıyor; sen de kapının yanında.'],
+      ['ali', 'Karantinadaki kapıları ben bilirim. Bir veteriner lazım oraya.'],
+      ['tolga', 'Vapurda bir polis lazım. Benim sıram.'],
+      [N, 'İkisi aynı anda sana bakıyor, sonra birbirine. Tolga hapşırıyor; Ali cebinden bir mendil uzatıyor. Tolga alıyor.'],
+      ['tolga', 'Sağ ol. İyi bir doktor olduğunu kabul ediyorum. Veteriner olarak.'],
+      ['ali', 'Sen de iyi bir polissin. Alerjik olarak.']],
+      tepki: [{ satir: 5, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme, ciddi bir an bu.' }, { t: '(ikisine de bak)', y: 0 }, { t: 'Odaklanın.', y: -1, cevap: 'Odaklıyız. Birbirimize.' }] }],
+      next: 'h5' },
 
     h5: { set: 'yali', mood: 'gece', son: true, on: ['lara', 'begum'], lines: [
       [N, 'Yalının önünde pembe bir korna. Lara iniyor ama pembe ceket yok; siyah bir eşofman, toplanmış saçlar.'],
       [N, 'Lady Fıstık arka koltukta, sırtında küçük bir yelek: “K9.” Lara “Kedi yeleği bulamadım” diyor. “Fıstık umursamıyor.”'],
       [N, 'Begüm Hanım çantasından kırmızı, sade, deri bir tasma çıkarıp sana uzatıyor. Nişantaşı’ndan aldığı. Elleri buz gibi.'],
+      [N, 'Fikriye Teyze’nin verdiği eski metal fener çantanda, ağır. Rıfat Usta’nın fenerini yakmayı öğreniyorsun: önce gaz, sonra fitil, sonra sabır.'],
       [N, 'Begüm Hanım sana sarılıyor. Kısa, sıkı, parfüm kokulu.'],
       ['begum', 'Dikkat et. Bir kedi için insan ölmez. Ölmesin.']],
       gelecek: 'Son vapur: 19.45, mor bir spor çantası, arka bank, Boğaz’ın en kuzeyinde bir karantina binası ve aynı anda iki yerde olmak zorunda kalan dört kişi.' }

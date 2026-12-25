@@ -154,7 +154,9 @@ export const bolum10 = {
       ['fikriye', 'Protokol bitti.'],
       [N, 'Necmi kayaların arasından boş bir reçel kavanozuna Sultan’ın bastığı kumu dolduruyor, kapağına kurşun kalemle yazıyor: “Sultan’ın Kumu.” Fikriye Teyze kavanozu alıp kumu denize döküyor.'],
       ['fikriye', 'Necmi’nin vicdanı. Denize.'],
-      [N, 'Begüm Hanım’ı aramak lazım. Telefon Nihat Bey’in elinde, ekranda numarası açık.']],
+      [N, 'Begüm Hanım’ı aramak lazım. Telefon Nihat Bey’in elinde, ekranda numarası açık.'],
+      [N, 'Mutfakta, bulaşıkların başında ona söz vermiştin: ilk o duyacaktı. Duydu.', 'nihat_ilk'],
+      [N, 'Mutfakta ona ilk Begüm Hanım’ın duyması gerektiğini söylemiştin. Nihat Bey telefonu sana uzatıyor.', 'nihat_ikinci']],
       ipucu: 'Bir müjdeyi kimin verdiği, kimin affedildiğini gösterir.',
       choices: [
         { t: '“Siz arayın Nihat Bey. Bu sizin haberiniz.”', to: 'j3d', set: 'haber_nihat', guven: { nihat: +1, begum: +1 } },

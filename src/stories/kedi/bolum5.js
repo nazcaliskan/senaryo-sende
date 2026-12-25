@@ -41,11 +41,21 @@ export const bolum5 = {
       ipucu: 'Bir hırsızın kapısını çalmadan önce penceresine bakmak, onu ürkütmeden tanımaktır.',
       choices: [
         { t: 'Doğrudan kapıyı çal.', to: 'e0b', set: 'necmi_kapi' },
-        { t: 'Önce pencereden içeri bak.', to: 'e0b', set: 'necmi_pencere', guven: { takip: +1 } }] },
+        { t: 'Önce pencereden içeri bak.', to: 'e0b', set: 'necmi_pencere', guven: { takip: +1 } },
+        { t: 'Önce köyün kahvesine uğra, Necmi’yi soruştur.', to: 'e0x', set: 'necmi_kahve', guven: { fikriye: +1 } }] },
+
+    e0x: { set: 'kafe', mood: 'safak', on: [], lines: [
+      [N, 'Köyün kahvesinde sabahın altı buçuğunda balıkçılar çay içiyor. Köşede kasım olmasına rağmen yanmayan bir soba var; orada olsun diye.'],
+      [N, 'Necmi’yi sorunca herkes gülüyor. “Kedici Necmi” diyor biri. “Kendine çay almaz, kedisine somon alır.”'],
+      [N, 'Mavi tulumlu, beyaz sakallı bir adam söze giriyor; fenerin bekçisi. Cuma gecesi fırtınada fener kulesinden bir botun Necmi’nin evinin altına yanaştığını görmüş.'],
+      [N, '“Bir de şunu bil” diyor fenerci. “Boğaz’ın iki ağzında iki fener var, ikisinin de sis düdüğü var. Bizimki ince öter. Karşıdakininki, Anadolu Feneri’ninki kalın. Gemiciler sesinden bilir hangi taraftasın.”'],
+      [N, 'Fenerci çayını bitirip kalkıyor. “Necmi şimdi uyanıktır” diyor. “Kedileri altıda kahvaltı eder.”']],
+      next: 'e0b' },
 
     e0b: { set: 'sokak', mood: 'safak', on: ['tolga?g4_tolga_plan'], lines: [
       [N, 'Pencereden bakınca mahzene inen merdiveni ve üst üste dizili kafesleri görüyorsun. Kafeslerin birinin önünde altın şeritli, porselen bir kâse duruyor. Boş.', 'necmi_pencere'],
       [N, 'Kapıyı üç kez çalıyorsun. İçeride bir şey devriliyor, birisi küfrediyor, sonra bir kedi miyavlıyor.', 'necmi_kapi'],
+      [N, 'Kahveden dönüp kapıyı çalıyorsun. Fenercinin dediği gibi, içeriden kâse tıkırtıları geliyor.', 'necmi_kahve'],
       [N, 'Kapı aralanıyor. Ellilerinde, kasketli, bıyıklı, hırkası kedi tüyüyle kaplı bir adam seni süzüyor, sonra arkana bakıyor.'],
       ['necmi', 'Polis. Polis getirmişsin. Sabahın altısında. Ayıp.', 'g4_tolga_plan'],
       ['necmi', 'Sen telefonu kapatan değil misin? Sultan’ın bakıcısı. Gel, gel. Ayakkabı çıkarma, burası yalı değil.', 'necmi_ara'],
@@ -216,7 +226,17 @@ export const bolum5 = {
       [N, 'Begüm Hanım başını omzuna yaslıyor. Ekranda yavru Sultan ikinci bağcığa saldırıyor; Begüm Hanım ağlayarak gülüyor.', 'video_begum'],
       [N, 'Nihat Bey tepsiyi bırakıp kırk yılda ilk kez salondaki koltuğa oturuyor. Ekrandaki kendi gülüşünü duyunca başını öne eğiyor.', 'video_nihat'],
       ['nihat', 'O gün ayakkabımın bağcığını yedi. Begüm Hanım’a söylemedim. Yeni bağcık aldım.', 'video_nihat']],
-      next: 'e5' },
+      next: 'e4c' },
+
+    e4c: { set: 'yali', mood: 'gece', on: ['nihat'], lines: [
+      [N, 'Mutfakta mahzenden getirdiğin altın şeritli kâseyi tezgâha bırakıyorsun. Nihat Bey kâseyi görünce elindeki havluyu yere düşürüyor.'],
+      [N, 'Eğilip havluyu alıyor, katlıyor, tezgâha koyuyor. Kâseye dokunmuyor.'],
+      ['nihat', 'On ikinci kâse. Bulmuşsunuz. Nerede, diye sormayacağım.'],
+      [N, 'Kâsenin dibindeki kurşun kalem yazısı ışıkta parlıyor: “Balıkçı.” Bu el yazısını ilk günkü listeden tanıyorsun.']],
+      ipucu: 'Bir kâseyi sahibine geri vermek bir soruyu ertelemek, rafa koymak ise onu ortada bırakmaktır.',
+      choices: [
+        { t: 'Kâseyi ona uzat. “Sizin, Nihat Bey.”', to: 'e5', set: 'kase_nihat', guven: { nihat: +1 } },
+        { t: 'Kâseyi rafa, on ikinci yere koy. Bir şey söyleme.', to: 'e5', set: 'kase_raf', guven: { takip: +1 } }] },
 
     e5: { set: 'iskele', mood: 'gece', son: true, on: [], lines: [
       [N, 'Gece yalının iskelesinde telefonun titriyor. “sultan_bizde_72” yazmış.'],
@@ -224,7 +244,8 @@ export const bolum5 = {
       [N, '“Yarın akşam son gün. Sonra kedi uçar.”', '!paylasim_kar'],
       [N, 'Bir mesaj daha geliyor, bu sefer bilinmeyen bir numaradan. Büfeci: “Can Bey bu gece Şans’la yine karşıya geçti. Bu sefer yanında iki kişi var.”', 'bufe_numara'],
       [N, 'Uçar. Gulf Pets. Anadolu tarafı. Mahzende tartılan, dişlerine bakılan bir kedi.'],
-      [N, 'Arkanda mutfağın ışığı yanıyor. Nihat Bey elinde porselen bir kâseyle pencerenin önünde duruyor; kâsenin altında, senin getirdiğin kâsede yazan kelimeyi okuyor.']],
+      [N, 'Arkanda mutfağın ışığı yanıyor. Nihat Bey kâseyi iki eliyle tutmuş, pencerenin önünde duruyor.', 'kase_nihat'],
+      [N, 'Arkanda mutfağın ışığı yanıyor. Nihat Bey rafın önünde duruyor, on ikinci kâseye bakıyor; elini uzatıyor, dokunmadan geri çekiyor.', 'kase_raf']],
       gelecek: 'Beş milyonluk kedi: bir avukat bürosu, bir sigorta poliçesi, bir yeğenin imzası ve Begüm Hanım’ın kırk maddeyi yırttığı gece.' }
   }
 };

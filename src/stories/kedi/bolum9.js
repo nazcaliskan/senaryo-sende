@@ -57,6 +57,7 @@ export const bolum9 = {
       [N, 'Mor çantayı arka banka bırakıp bir sıra öne oturuyorsun. Tolga salonun içinde sivil, elinde bir gazete, burnu kızarmış; sana bakmıyor, ama bakıyor.'],
       [N, 'Yanındaki koltuğa pazar arabalı teyze oturuyor, seni süzüyor. “Sen o bakıcısın” diye fısıldıyor. “Gruptayım. Merak etme, kimseye söylemem.” Sonra yüksek sesle simit teklif ediyor.'],
       [N, 'Anadolu Kavağı’na yaklaşırken kasketli adam gazetesini katlıyor, kalkıyor ve geçerken çantayı omzuna alıyor. Hiç durmadan.'],
+      [N, 'Tolga salonun camının arkasından sana bakıyor ve gazetesinin kenarına bir şey yazıp camın önüne bırakıyor: “Yanındayım.” Sonra hapşırıyor.'],
       [N, 'Vapur iskeleye yanaşıyor. Adam ilk inenlerden biri.']],
       ipucu: 'Çantanın peşinden gidersen Can’a ulaşırsın; bırakırsan Sultan’a bir adım yaklaşırsın.',
       choices: [
@@ -156,6 +157,7 @@ export const bolum9 = {
       [N, 'Uzaktan bir tekne motorunun çalıştığı duyuluyor.'],
       ['lara', 'Ne yapıyoruz? Bu hayvanları burada mı bırakıyoruz?'],
       [N, 'Kafeslerin birinde bir tilki yavrusu Lara’nın parmağını yalıyor. Lara ağlamamak için dudağını ısırıyor.'],
+      [N, 'Papağan kafesinin parmaklıklarına tutunup bir kez daha bağırıyor. Ali “Bu kelimeyi bir gemici öğretmiş” diyor. “Burada çok gemi geçmiş.”'],
       [N, 'Ali kafeslere bakıyor, sonra sana. Kafesleri açmak dakikalar sürer. Sultan’ın dakikası yok.']],
       ipucu: 'Bu kafeslerdeki her hayvan bir başka Sultan. Ama senin Sultan’ın iskelede.',
       choices: [
