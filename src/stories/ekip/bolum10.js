@@ -153,7 +153,7 @@ export const bolum10 = { set: 'sokak', start: 'z0',
     [N, 'Arka kapıyı ittiğinde o uzun, yaşlı gıcırtı yükseliyor. Arka odadan taş merdiven aşağı iniyor.', 'giris_arka'],
     [N, 'Han avlusunda toprağa gömülmüş gibi alçak bir demir kapı. Tarık’ın anahtarı bir takılıp dönüyor. Kapı gıcırdamıyor; biri yakın zamanda yağlamış.', 'giris_han'],
     [N, 'Fırının kırık penceresi, boş karton, duvarın dibinde kedi boyunda karanlık bir delik. Feneri ağzına alıp sürünüyorsun; önünde iki yeşil göz yol gösteriyor.', 'giris_kedi'],
-    [N, 'Bodrum: kemerli taş tavan, fıçılar, raflarda kırmızı etiketli rehin kutuları. Ortadaki sandıkta bir gaz lambası ve açık, yeşil bir kadife kutu; içinde altı büyük, sisli taş.'],
+    [N, 'Bodrum: kemerli taş tavan, fıçılar, raflarda kırmızı etiketli rehin kutuları. Taş basamağın üstünde bir gaz lambası ve açık, yeşil bir kadife kutu; içinde altı büyük, sisli taş.'],
     [N, 'Sandığın başında Leyla: lacivert pardösü, yakasında lale broş, sargılı eli fuların içinde, topuzu yerinde. Fıçıların arasında gri bir örtüyle örtülü ağır, dikdörtgen bir şey.'],
     [N, 'Sandığın dibinde yeşil plastik bir bidon. Kapağı açık. Benzin kokusu lavantanın altından sızıyor.', 'k9_leyla_kirkor'],
     [N, 'Sandığın dibinde yeşil plastik bir bidon. Kapağı kapalı.', 'k9_leyla_oyna']],
@@ -257,7 +257,7 @@ export const bolum10 = { set: 'sokak', start: 'z0',
 
   z5x: { set: 'mahzen', mood: 'yangin', on: ['leyla', 'nuri?k10_nuri_asagi'], soru: 'Ne yapacaksın?', lines: [
     [N, 'Nuri Amca alevle senin arandaki tek adımda, bastonunu kaldırmış duruyor. Bir adım arkanda, demiştin.', 'k10_nuri_asagi'],
-    [N, 'Kutu sandıkta, daktilo fıçıların arasında. Kedi bir fıçının üstünde, tüyleri kabarmış. Leyla’nın pardösüsü merdivende bir kanat gibi açılıyor.']],
+    [N, 'Kutu basamakta, daktilo fıçıların arasında. Kedi bir fıçının üstünde, tüyleri kabarmış. Leyla’nın pardösüsü merdivende bir kanat gibi açılıyor.']],
     sure: 8, ipucu: 'Leyla merdivende, taşlar alevin içinde. İkisine birden koşamazsın.',
     choices: [
       { t: 'Merdivene atıl, Leyla’nın pardösüsüne yapış', to: 'z6', set: 'k10_leyla_yakala', guven: { cemil: +1 },

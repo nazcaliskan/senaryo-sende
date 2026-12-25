@@ -104,14 +104,14 @@ export const bolum5 = {
   g5ara: { set: 'vapur', on: [], lines: [
     [N, 'Vapur Sarıyer’e yanaşırken bir dalga iskeleyi oynatıyor. Ilgaz’ın eczane poşeti elinden kayıyor; kutular salona saçılıyor.'],
     [N, '“Tansiyon, kalp, uyku” diyor Ilgaz, yere eğilirken. “Üçü de lazım.” Kalas atılmadan topla.']],
-    ipucu: 'Kutular sallanan bir salonda hep aşağı kayar: sıraların altına, ayaklarının dibine ve koridorun ortasına.',
+    ipucu: 'Kutular sallanan bir salonda hep aşağı kayar: koltukların altına, saksıların dibine ve merdivenin ortasına.',
     oyun: { tur: 'ara', soru: 'Kalas atılmadan Melahat Teyze’nin ilaçlarını topla.', gerek: 2, hak: 4,
       noktalar: [
-        { yer: 'sol_sira', ad: 'Ahşap sıra', t: 'Sıranın altında tansiyon ilacı. Kutunun üstünde Ilgaz’ın yazısı: “Melahat Doğan, her ayın on dördü.”' },
-        { yer: 'sag_sira', ad: 'Sağdaki sıra', t: 'Sıranın ayağının dibinde kalp ilacı, simit susamına bulanmış. Susamı üfleyip cebine koyuyorsun.' },
-        { yer: 'koridor', ad: 'Kırmızı halı', t: 'Halının ortasında uyku ilacı. Bir yolcu üstüne basmamak için ayağını havada tutmuş, bekliyor.' },
-        { yer: 'saat', ad: 'Duvar saati', bos: true, t: 'Saat beş dakika geri. Vapurda zaman da biraz sallanıyor.' },
-        { yer: 'can', ad: 'Can simidi', bos: true, t: 'Can simidinin üstünde bir martı tüyü. Martılar her yerde, bir de buraya uğramış.' }],
+        { yer: 'sol_sira', ad: 'Saksıların dibi', t: 'Saksıların dibinde tansiyon ilacı. Kutunun üstünde Ilgaz’ın yazısı: “Melahat Doğan, her ayın on dördü.”' },
+        { yer: 'sag_sira', ad: 'Koltuklar', t: 'Koltuğun ayağının dibinde kalp ilacı, simit susamına bulanmış. Susamı üfleyip cebine koyuyorsun.' },
+        { yer: 'koridor', ad: 'Merdiven', t: 'Merdivenin ortasında uyku ilacı. Bir yolcu üstüne basmamak için ayağını havada tutmuş, bekliyor.' },
+        { yer: 'saat', ad: 'Hoparlör', bos: true, t: 'Hoparlörden bir anons geliyor, yarısı cızırtı. Vapurda zaman da biraz sallanıyor.' },
+        { yer: 'can', ad: 'Mor lamba', bos: true, t: 'Mor lambanın üstüne bir martı tüyü yapışmış. Martılar her yerde, buraya da uğramış.' }],
       sonucMetni: { tamam: 'Kutuları Ilgaz’ın poşetine geri koyuyorsun. Kalas tam o an atılıyor. Ilgaz poşeti göğsüne bastırıyor.', eksik: 'Kalas atılıyor, yolcular iniyor. Bir kutu hâlâ bir yerlerde. Ilgaz arkasına bakarak iniyor.' } },
     choices: [
       { t: 'İlaçların hepsini topladın.', to: 'f3', sonuc: 'tamam', set: 'g5_ilac_tam', guven: { ilgaz: +1 }, adim: 'e5_yanik.ilac' },

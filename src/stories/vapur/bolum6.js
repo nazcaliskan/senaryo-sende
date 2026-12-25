@@ -277,11 +277,11 @@ export const bolum6 = {
       ipucu: 'Kaptan her akşam bu iskeleye geliyordu. Bugün de gelmiş olabilir.',
       oyun: { tur: 'ara', soru: 'Kaptan bugün de buraya geldi mi? İskeleye bak.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'fener', ad: 'Fener direği', t: 'Direğin dibinde bugünden bir izmarit. Kaptan bugün de gelmiş, vapur yokken bir saat boş suya bakmış.' },
-          { yer: 'gise', ad: 'İskele gişesi', t: 'Camdaki tarifenin köşesine yuvarlak bir el yazısıyla kurşun kalem: “Hasköy. Bakım. Son.” Kaptanın yazısı.' },
-          { yer: 'tabure', ad: 'Tabure', t: 'Kemal Usta’nın taburesinin altında bir kibrit kutusu. Üstünde bir damga: Hasköy Tersanesi.' },
-          { yer: 'can', ad: 'Can simidi', bos: true, t: 'Simidin üstünde “Nilüfer Hanım” yazıyor. Vapur gitmiş, simidi kalmış.' },
-          { yer: 'paspas', ad: 'İskele tahtaları', bos: true, t: 'Tahtalarda kalasın her gece durduğu yerde iki solgun iz var. Kalas yok. İzler bekliyor.' }],
+          { yer: 'fener', ad: 'Yelken direği', t: 'Direğin dibinde bugünden bir izmarit. Kaptan bugün de gelmiş, vapur yokken bir saat boş suya bakmış.' },
+          { yer: 'gise', ad: 'Kıyıdaki bina', t: 'Binanın camındaki tarifenin köşesine yuvarlak bir el yazısıyla kurşun kalem: “Hasköy. Bakım. Son.” Kaptanın yazısı.' },
+          { yer: 'tabure', ad: 'Zincir', t: 'Kemal Usta’nın oturduğu babanın dibinde, zincirin yanında bir kibrit kutusu. Üstünde bir damga: Hasköy Tersanesi.' },
+          { yer: 'can', ad: 'Beyaz tekne', bos: true, t: 'Beyaz teknenin kıçında “Nilüfer Hanım” yazıyor. Vapur gitmiş, adı bir teknede kalmış.' },
+          { yer: 'paspas', ad: 'Deniz', bos: true, t: 'Suda, kalasın her gece durduğu yerde yosun tutmuş iki kazık var. Kalas yok. Kazıklar bekliyor.' }],
         sonucMetni: { tamam: 'İzmarit, bir kurşun kalem, bir kibrit kutusu. Kaptanın aklı bütün gün Hasköy’deymiş.', eksik: 'İskele bomboş. Balıkçı oltasını bir kez kaldırıp indiriyor.' } },
       choices: [
         { t: 'Kaptan’ın izini buldun.', to: 'f6b', sonuc: 'tamam', set: 'g6_iz_haskoy', adim: 'v6_kaptan.iz' },

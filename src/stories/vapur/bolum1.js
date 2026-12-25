@@ -288,11 +288,11 @@ export const bolum1 = {
       ipucu: 'İnsanlar susar, eşyalar susmaz. Kimin nerede oturduğuna, neyi nerede unuttuğuna bak.',
       oyun: { tur: 'ara', soru: 'Sorgudan önce salonda ne var, ne yok?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'sol_sira', ad: 'Ahşap sıra', t: 'Sobanın yanındaki sırada dosya, defter ve dolma kalemden bir kule. En üst sayfanın sonunda tek, kararlı bir nokta.' },
-          { yer: 'can', ad: 'Can simidi', t: 'Can simidinin dibinde ıslak bir izmarit var. Filtresinde koyu kırmızı ruj. Biri güverteden döndü ve bunu attı.' },
-          { yer: 'koridor', ad: 'Kırmızı halı', t: 'Islak halının ortasında gümüş bir matara kapağı duruyor. Matara Bora’nın cebinde, kapağı burada. Acelesi varmış.' },
-          { yer: 'saat', ad: 'Duvar saati', bos: true, t: 'Duvar saatinin camı buğulanmış, akrebi görünmüyor. Bu gece herkes saate telefonundan bakıyor.' },
-          { yer: 'sag_sira', ad: 'Sağdaki sıra', bos: true, t: 'Sıranın altında bir mandalina var. Fehime Teyze’nin. Bu gece kaybolan tek şey bu olsaydı keşke.' }],
+          { yer: 'sol_sira', ad: 'Saksıların yanı', t: 'Saksıların yanındaki koltukta dosya, defter ve dolma kalemden bir kule. En üst sayfanın sonunda tek, kararlı bir nokta.' },
+          { yer: 'can', ad: 'Mor lambanın altı', t: 'Mor lambanın altındaki küllükte ıslak bir izmarit var. Filtresinde koyu kırmızı ruj. Biri güverteden döndü ve bunu attı.' },
+          { yer: 'koridor', ad: 'Merdiven', t: 'Islak merdivenin ortasında gümüş bir matara kapağı duruyor. Matara Bora’nın cebinde, kapağı burada. Acelesi varmış.' },
+          { yer: 'saat', ad: 'Hoparlör', bos: true, t: 'Hoparlör cızırdıyor ama anons yok. Bu gece herkes saate telefonundan bakıyor.' },
+          { yer: 'sag_sira', ad: 'Koltuklar', bos: true, t: 'Koltuğun altında bir mandalina var. Fehime Teyze’nin. Bu gece kaybolan tek şey bu olsaydı keşke.' }],
         sonucMetni: { tamam: 'Bir nokta, bir ruj, bir matara kapağı. Herkes bu salonda bir iz bırakmış.', eksik: 'Kaptan öksürüyor: “Gazeteci, otur artık.” Turun yarım kalıyor.' } },
       choices: [
         { t: 'Salona baktın.', to: 'hub1', sonuc: 'tamam', set: 'v1_salon_tam', adim: 'v1_iz.salon' },

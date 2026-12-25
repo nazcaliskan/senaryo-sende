@@ -100,14 +100,14 @@ export const bolum2 = {
   // Mini oyun (ara): karakola gitmeden yanık kapıya bir daha bak.
   e2ara: { set: 'kuzguncuk', lines: [
     [N, 'Minibüse binmeden yanık kapıya bir daha bakıyorsun. Sabahın ışığında gece görmediğin şeyler var.']],
-    ipucu: 'Not gitmiş ama notu kim asmışsa iz bırakmış. Kapıya, duvara, toprağa bak.',
+    ipucu: 'Not gitmiş ama notu kim asmışsa iz bırakmış. Kapıya, duvara, taşlara bak.',
     oyun: { tur: 'ara', soru: 'Yanık kapının önünde ne var?', gerek: 2, hak: 4,
       noktalar: [
         { yer: 'kapi', ad: 'Yanık kapı', t: 'Notun çivisi yerinde, kömür tahtanın ortasında pırıl pırıl. Çivi yangından sonra çakılmış.' },
-        { yer: 'zemin', ad: 'Toprak zemin', t: 'Toprakta küçük, derin bir çukur: bir motorun yan ayağı. Gani’nin motorunun ayağı bantlı ve yassı; bu çukur sivri.' },
-        { yer: 'pencere', ad: 'Pencere', t: 'İsli camın ardında duvarda boş bir çerçeve çivisi. Nuri Amca’nın fotoğrafı orada asılıydı.' },
-        { yer: 'sacak', ad: 'Saçak', bos: true, t: 'Saçakta bir güvercin. Gece olanları o da gördü, ama o da konuşmayacak.' },
-        { yer: 'duvar', ad: 'Duvar dibi', bos: true, t: 'Duvarın dibinde bir yığın ıslak kül. Bir de bir tek çorap. Bu yokuşta çorap da kaybolur.' }],
+        { yer: 'zemin', ad: 'Taş döşeme', t: 'Taşların arasındaki toprakta küçük, derin bir çukur: bir motorun yan ayağı. Gani’nin motorunun ayağı bantlı ve yassı; bu çukur sivri.' },
+        { yer: 'pencere', ad: 'Pencere kepengi', t: 'İsli kepengin aralığından içerisi görünüyor: duvarda boş bir çerçeve çivisi. Nuri Amca’nın fotoğrafı orada asılıydı.' },
+        { yer: 'sacak', ad: 'Balkon', bos: true, t: 'Balkonun demirinde bir güvercin. Gece olanları o da gördü, ama o da konuşmayacak.' },
+        { yer: 'duvar', ad: 'Saksıların dibi', bos: true, t: 'Saksıların dibinde bir yığın ıslak kül. Bir de bir tek çorap. Bu yokuşta çorap da kaybolur.' }],
       sonucMetni: { tamam: 'Yangından sonra çakılmış bir çivi, sivri ayaklı yeni bir motor. Kapıyı yakan, notunu asmak için geri dönmüş.', eksik: 'Cemil Amir korna çalıyor. Kapı bekler; karakol beklemez.' } },
     choices: [
       { t: 'Yanık kapıda iz buldun.', to: 'm3a', sonuc: 'tamam', set: 'e2_iz', adim: 'e2_takim.iz' },

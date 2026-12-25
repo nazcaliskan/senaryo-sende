@@ -55,15 +55,15 @@ export const bolum9 = {
       next: 'g9ara' },
 
     g9ara: { set: 'yali', mood: 'gece', lines: [
-      [N, 'Telefonunun ışığını açıp odaya giriyorsun. Ayak izlerin halının tozunda kalıyor.']],
+      [N, 'Telefonunun ışığını açıp odaya giriyorsun. Ayak izlerin parkenin tozunda kalıyor.']],
       ipucu: 'Yirmi yıldır kapalı bir odada her şey bir yerde durur. Asıl şey, birinin her gün baktığı yerdedir.',
       oyun: { tur: 'ara', soru: 'Cemal’in odasında yirmi iki yıl ne saklanmış?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'sandalye', ad: 'Deri koltuk', t: 'Koltuğun oturağında kahverengi, deri kaplı kalın bir defter var. Kapağına bir çapa kazınmış. Etrafında tozun olmadığı bir halka: biri onu sık sık eline almış.' },
-          { yer: 'parke', ad: 'Parke', t: 'Koltuğun dibinde lastikle bağlı bir deste zarf. Yirmi iki tane. Hepsinin üstünde büyük harflerle aynı ad: NAZLI ERK.' },
-          { yer: 'sol_pencere', ad: 'Pencere pervazı', t: 'Pervazda yüzüstü kapatılmış bir çerçeve. Çeviriyorsun: genç, uzun paltolu bir adam bir vapurun kalasında; arkada, köşkte, bir kaptanın bulanık yüzü.' },
-          { yer: 'avize', ad: 'Avize', bos: true, t: 'Avizenin ampullerinden biri yanık. Yirmi yıldır kimse değiştirmemiş.' },
-          { yer: 'mum', ad: 'Şamdan', bos: true, t: 'Şamdandaki mum hiç yakılmamış. Fitili hâlâ beyaz.' }],
+          { yer: 'sandalye', ad: 'Kordon direği', t: 'Kordon direğinin dibinde deri kaplı, kalın bir defter. Kapağına bir çapa kazınmış. Çevresinde tozsuz bir halka var: biri onu sık sık eline almış.' },
+          { yer: 'parke', ad: 'Parke', t: 'Kapının dibinde, parkenin üstünde lastikle bağlı bir deste zarf. Yirmi iki tane. Hepsinin üstünde büyük harflerle aynı ad: NAZLI ERK.' },
+          { yer: 'sol_pencere', ad: 'Karşı odadaki perde', t: 'Karşı odadaki perdenin önünde yüzüstü bir çerçeve. Çeviriyorsun: uzun paltolu genç bir adam bir vapurun kalasında; arkada bir kaptanın bulanık yüzü.' },
+          { yer: 'avize', ad: 'Perde saçağı', bos: true, t: 'Perde saçağının tozu yirmi yıldır alınmamış. Kimse uzanmamış.' },
+          { yer: 'mum', ad: 'Kırmızı kordon', bos: true, t: 'Kırmızı kordon odanın girişini kapatıyor, müze gibi. Yirmi yıldır kimse içeri adım atmamış.' }],
         sonucMetni: { tamam: 'Bir defter, yirmi iki zarf, yüzüstü bir fotoğraf. Cemal Ulubay yirmi iki yıl bu odada aynı geceyle yaşamış.', eksik: 'Sevim Hanım kapıdan “Bir şey var mı?” diye soruyor. Işığını koltuğa çeviriyorsun.' } },
       choices: [
         { t: 'Odadakileri buldun.', to: 'i2', sonuc: 'tamam', set: 'g9_oda_tam', adim: 'v9_oda.oda' },

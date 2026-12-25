@@ -67,14 +67,14 @@ export const bolum5 = {
 
     g5ara: { set: 'mahzen', mood: 'mahzen', on: ['husnu'], lines: [
       [N, 'Bodrum soğuk ve nemli. Fenerin ışığı tavandaki borularda, eski kavanozlarda, bir köşedeki kömürlükte geziniyor.']],
-      ipucu: 'Bir bodrum bütün binanın sırlarını taşır. Raflara, kemere, zemine bak.',
+      ipucu: 'Bir bodrum bütün binanın sırlarını taşır. Korkuluğa, kemere, zemine bak.',
       oyun: { tur: 'ara', soru: 'Fenerle bodrumu gez. Bina burada neler saklıyor?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'sol_raf', ad: 'Sol raf', t: 'Rafta tozlu kavanozlar. Birinin kapağına kurşun kalemle bir yıl yazılmış: bin dokuz yüz seksen yedi.' },
+          { yer: 'sol_raf', ad: 'Korkuluğun dibi', t: 'Korkuluğun dibinde tozlu kavanozlar. Birinin kapağına kurşun kalemle bir yıl yazılmış: bin dokuz yüz seksen yedi.' },
           { yer: 'kemer_yani', ad: 'Kemerin yanı', t: 'Kemerin dibinde çürümüş bir kömürlük kapısı. İçinde paslı bir çocuk bisikleti. İkizlerin değil, daha eski.' },
           { yer: 'zemin', ad: 'Taş zemin', t: 'Tavandaki borudan bir damla düşüyor, bir kovaya. Hüsnü Efendi’nin kovası. Fırtına gecesinden beri orada.' },
-          { yer: 'mum', ad: 'Mum', bos: true, t: 'Yarısına kadar erimiş bir mum. Biri burada elektrik kesilince beklemiş.' },
-          { yer: 'sandik', ad: 'Sandık', bos: true, t: 'Sandığın içinde eski gazeteler ve tek bir terlik. Öbürünü bina yemiş.' }],
+          { yer: 'mum', ad: 'Işık giren kemer', bos: true, t: 'Kemerin altında yarısına kadar erimiş bir mum. Biri burada elektrik kesilince beklemiş.' },
+          { yer: 'sandik', ad: 'Taş basamaklar', bos: true, t: 'Basamakta eski gazeteler ve tek bir terlik. Öbürünü bina yemiş.' }],
         sonucMetni: { tamam: 'Kavanoz, bisiklet, kova. Bodrum bu binanın yaşını biliyor.', eksik: 'Fener titriyor. Hüsnü Efendi “Pil bitti” diyor.' } },
       choices: [
         { t: 'Bodrumu gezdin.', to: 'e2', sonuc: 'tamam', set: 'g5_bodrum_tam', adim: 'p5_ayaz.bodrum' },

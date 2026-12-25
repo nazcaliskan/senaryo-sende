@@ -121,10 +121,10 @@ export const bolum8 = {
     ipucu: 'Bir usta her şeyi saklar. Kadının bıraktığı bir şey bu odada olmalı.',
     oyun: { tur: 'ara', soru: 'Kirkor’un atölyesinde ne var?', gerek: 2, hak: 4,
       noktalar: [
-        { yer: 'sol_raf', ad: 'Sol raf', t: 'Rafta yedi küçük cam taslağı; her birinin bir kenarı bilerek eğik. Gerdanlıktaki camların ikizleri.' },
-        { yer: 'sandik', ad: 'Sandık', t: 'Sandığın içinde bir deri eldiven teki. Kadın eldiveni, ince. Burnuna yaklaştırıyorsun: lavanta.' },
+        { yer: 'sol_raf', ad: 'Korkuluğun dibi', t: 'Korkuluğun dibine dizilmiş yedi küçük cam taslağı; her birinin bir kenarı bilerek eğik. Gerdanlıktaki camların ikizleri.' },
+        { yer: 'sandik', ad: 'Taş basamaklar', t: 'Basamağın kenarında bir deri eldiven teki. Kadın eldiveni, ince. Burnuna yaklaştırıyorsun: lavanta.' },
         { yer: 'kemer_yani', ad: 'Kemerin yanı', t: 'Kemerin yanında çerçevesiz eski bir fotoğraf: Zincirli Han, üç genç usta. Birinin dizinin dibinde topuzlu küçük bir kız.' },
-        { yer: 'mum', ad: 'Mum', bos: true, t: 'Mum yarıya kadar erimiş. Kirkor elektriğe güvenmiyor.' },
+        { yer: 'mum', ad: 'Işık giren kemer', bos: true, t: 'Kemerin altında yarıya kadar erimiş bir mum. Kirkor elektriğe güvenmiyor.' },
         { yer: 'zemin', ad: 'Taş zemin', bos: true, t: 'Zeminde cam tozu. Ayakkabının altında kum gibi gıcırdıyor.' }],
       sonucMetni: { tamam: 'Yedi taslak, lavanta kokan bir eldiven, bir fotoğrafta topuzlu bir kız. Kadın burada bir iz bırakmış.', eksik: 'Kirkor dönüyor, elinde çaydanlık. Tur yarım kalıyor.' } },
     choices: [

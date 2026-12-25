@@ -126,11 +126,11 @@ export const bolum8 = {
       ipucu: 'Bir sahafta en eski şey en arkadadır. En önemli şey ise en göz önünde.',
       oyun: { tur: 'ara', soru: 'Sahafta 2004’ten ne kalmış?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'raf', ad: 'Camlı raf', t: 'Sırtı boş, koyu yeşil bir cilt. İçinde hiç sayfa yok; bir romanın kapağı için ciltletilmiş ve hiç doldurulmamış.' },
-          { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Lastikle bağlı bir dosya: “İlk Roman Yarışması 2004.” En üstte bir e-posta çıktısı var. Gönderen: sonvapur2004.' },
-          { yer: 'duvar', ad: 'Tuğla duvar', t: 'Duvara iğnelenmiş eski bir kartpostal: Karaköy iskelesi, 1960’lar. Arkasında küçük, dik bir yazı var.' },
-          { yer: 'tablo', ad: 'Küçük tablo', bos: true, t: 'Bir yayınevi logosu: rüzgârda eğilmiş bir mum. Altında “1998-2006” yazıyor.' },
-          { yer: 'tabure', ad: 'Tabure', bos: true, t: 'Taburenin üstünde bir kedi uyuyor. Lale Hanım “Müşteri değil, ortak” diyor.' }],
+          { yer: 'raf', ad: 'Asma kattaki masa', t: 'Asma kattaki masada sırtı boş, koyu yeşil bir cilt. İçinde hiç sayfa yok; bir romanın kapağı için ciltletilmiş ve hiç doldurulmamış.' },
+          { yer: 'tezgah', ad: 'Gri sandalye', t: 'Gri sandalyenin üstünde lastikle bağlı bir dosya: “İlk Roman Yarışması 2004.” En üstte bir e-posta çıktısı var. Gönderen: sonvapur2004.' },
+          { yer: 'duvar', ad: 'Beyaz duvar', t: 'Beyaz duvara iğnelenmiş eski bir kartpostal: Karaköy iskelesi, 1960’lar. Arkasında küçük, dik bir yazı var.' },
+          { yer: 'tablo', ad: 'Duvardaki çerçeve', bos: true, t: 'Çerçevede bir yayınevi logosu: rüzgârda eğilmiş bir mum. Altında “1998-2006” yazıyor.' },
+          { yer: 'tabure', ad: 'Kanepe', bos: true, t: 'Kanepenin üstünde bir kedi uyuyor. Lale Hanım “Müşteri değil, ortak” diyor.' }],
         sonucMetni: { tamam: 'Bir boş cilt, bir e-posta adresi, bir kartpostal. Yirmi iki yıl önce burada bir roman doğmuş ve gömülmüş.', eksik: 'Lale Hanım gözlüğünü indiriyor. “Yeter” diyor. “Gel, ben anlatayım.”' } },
       choices: [
         { t: 'Sahafta 2004’ü buldun.', to: 'h4b', sonuc: 'tamam', set: 'g8_sahaf_tam', delil: 'eposta_2004', adim: 'v8_iz.sahaf' },

@@ -96,11 +96,11 @@ export const bolum7 = {
     ipucu: 'Yanan bir odada yanmamış olan şey konuşur. Rafa, yere, duvara bak.',
     oyun: { tur: 'ara', soru: 'Yanık büroda ne var?', gerek: 2, hak: 4,
       noktalar: [
-        { yer: 'kalorifer', ad: 'Kaloriferin üstündeki raf', t: 'Rafın isinin ortasında temiz, dikdörtgen bir iz. Otuz iki santime yirmi sekiz. Yangından önce buradan ağır bir şey kaldırılmış.' },
-        { yer: 'hali', ad: 'Halı', t: 'Halının ortası yanmış, kenarları ıslak. Ama kapıdan rafa giden yolda tek bir ayak izi yok; kimse dumanın içinde yürümemiş.' },
-        { yer: 'vazo', ad: 'Pervazdaki vazo', t: 'Vazonun arkasındaki çivi boş. Yirmi yıllık o gazete kupürünün çerçevesi yangından önce indirilmiş.' },
-        { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencereden sokak görünüyor. Bir kedi itfaiye aracının altına girmiş, uyuyor.' },
-        { yer: 'fincan', ad: 'Yerdeki fincan', bos: true, t: 'Yerde kırık bir kahve fincanı. Leyla Hanım’ın değil; sekreterin, kenarında ruj izi var.' }],
+        { yer: 'kalorifer', ad: 'Şöminenin rafı', t: 'Şömine rafının isinin ortasında temiz, dikdörtgen bir iz. Otuz iki santime yirmi sekiz. Yangından önce buradan ağır bir şey kaldırılmış.' },
+        { yer: 'hali', ad: 'Post halı', t: 'Post halının ortası yanmış, kenarları ıslak. Ama kapıdan şömineye giden yolda tek bir ayak izi yok; kimse dumanın içinde yürümemiş.' },
+        { yer: 'vazo', ad: 'Aslan kabartması', t: 'Aslan kabartmasının yanındaki çivi boş. Yirmi yıllık o gazete kupürünün çerçevesi yangından önce indirilmiş.' },
+        { yer: 'pencere', ad: 'Duvar pervazı', bos: true, t: 'Pervaz isten simsiyah olmuş. Sokaktan itfaiye aracının motoru hâlâ duyuluyor.' },
+        { yer: 'fincan', ad: 'Şöminedeki mumlar', bos: true, t: 'Erimiş mumların arasında kırık bir kahve fincanı. Leyla Hanım’ın değil; sekreterin, kenarında ruj izi var.' }],
       sonucMetni: { tamam: 'Bir raftan bir şey, bir duvardan bir kupür. İkisi de yangından önce gitmiş.', eksik: 'Zeynep seni çağırıyor. Kül sabaha kadar bekler, Leyla beklemez.' } },
     choices: [
       { t: 'Yanık büroyu taradın.', to: 'h2n', sonuc: 'tamam', set: 'g7_buro_tam', guven: { zeynep: +1 }, adim: 'e7_kul.buro' },

@@ -202,10 +202,10 @@ export const bolum3 = {
       oyun: { tur: 'ara', soru: 'Güvertede yağmurun silemediği ne kaldı?', gerek: 2, hak: 4,
         noktalar: [
           { yer: 'guverte', ad: 'Islak güverte', t: 'Tahtalarda ince bir topuğun izleri var, sürgülü kapıdan kıç taraftaki sandallara. Biri buradan koşmuş.' },
-          { yer: 'bank', ad: 'Bank', t: 'Bankın altında üç izmarit, üçünde de ruj var. Biri iki sigara içtim demişti.' },
-          { yer: 'sol_pencere', ad: 'Kamara penceresi', t: 'Sürgülü kapının rayında ıslak, beyaz bir kâğıt parçası var. Peçete. Hamur olmuş ama hâlâ katlı.' },
-          { yer: 'baca', ad: 'Baca', bos: true, t: 'Bacanın dibinde Fikret sıcağı bulmuş. Bu gece en akıllı yolcu yine o.' },
-          { yer: 'sag_pencere', ad: 'Sağdaki pencere', bos: true, t: 'Salonun penceresinde herkes birbirine bakıyor. Camdaki yansımana kimse bakmıyor.' }],
+          { yer: 'bank', ad: 'Korkuluk', t: 'Korkuluğun dibinde üç izmarit, üçünde de ruj var. Biri iki sigara içtim demişti.' },
+          { yer: 'sol_pencere', ad: 'Korkuluk çaprazı', t: 'Korkuluğun çaprazına ıslak, beyaz bir kâğıt parçası takılmış. Peçete. Hamur olmuş ama hâlâ katlı.' },
+          { yer: 'baca', ad: 'Ufuktaki ışıklar', bos: true, t: 'Ufukta şehrin ışıkları titriyor. Fikret bacanın dibinde sıcağı bulmuş; bu gece en akıllı yolcu yine o.' },
+          { yer: 'sag_pencere', ad: 'Deniz', bos: true, t: 'Deniz kapkara. Bakınca kendi yansımanı bile göremiyorsun.' }],
         sonucMetni: { tamam: 'Bir topuk izi, üç izmarit, katlı bir peçete. Güverte bu gece kimin geçtiğini unutmamış.', eksik: 'Köşkten Kaptan’ın sesi geliyor. Turu yarıda bırakıyorsun.' } },
       choices: [
         { t: 'Güvertede izleri buldun.', to: 'c4', sonuc: 'tamam', set: 'v3_pecete', adim: 'v3_kalas.guverte' },

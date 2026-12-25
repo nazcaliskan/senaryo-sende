@@ -117,11 +117,11 @@ export const bolum8 = {
       ipucu: 'Hastane koridorlarında herkes bir şey unutur.',
       oyun: { tur: 'ara', soru: 'Koridorda Muammer Bey’in odasına giderken.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'tabela', ad: 'İlan panosu', t: 'Panoda bir bakımevi ilanı: “Kadıköy, deniz manzaralı.” Biri kenarına kalemle bir nota çizmiş.' },
-          { yer: 'kapi', ad: 'Oda kapısı', t: 'Kapının koluna sarı bir kurdele bağlanmış. Muammer Bey’in yürüteçinden çözülmüş olmalı.' },
+          { yer: 'tabela', ad: 'Koridordaki afiş', t: 'Koridordaki afişlerden biri bir bakımevi ilanı: “Kadıköy, deniz manzaralı.” Biri kenarına kalemle bir nota çizmiş.' },
+          { yer: 'kapi', ad: 'Yan kapının kolu', t: 'Yan kapının koluna sarı bir kurdele bağlanmış. Muammer Bey’in yürüteçinden çözülmüş olmalı.' },
           { yer: 'zemin', ad: 'Koridor', t: 'Yerde katlanmış bir mendil. Köşesinde iki harf işlenmiş: N ve M.' },
-          { yer: 'serit', ad: 'Yer şeridi', bos: true, t: 'Yerde mavi bir şerit. Takip edince yine aynı yere dönüyorsun.' },
-          { yer: 'islak', ad: 'Islak zemin levhası', bos: true, t: '“Dikkat, ıslak zemin.” Hiçbir yer ıslak değil.' }],
+          { yer: 'serit', ad: 'Mavi şerit', bos: true, t: 'Duvarda mavi bir şerit. Takip edince yine aynı yere dönüyorsun.' },
+          { yer: 'islak', ad: 'Turuncu desenli zemin', bos: true, t: 'Yerdeki turuncu desen ıslak gibi parlıyor. Basıyorsun: kupkuru.' }],
         sonucMetni: { tamam: 'Bir kurdele, bir mendil, bir nota. Nermin Hanım mendili görünce elini ağzına götürüyor.', eksik: 'Hemşire “Ziyaret saati” diyor. Odaya giriyorsunuz.' } },
       choices: [
         { t: 'Koridorda mendili buldun.', to: 'i3', sonuc: 'tamam', set: 'g8_mendil', adim: 'p8_davet.koridor' },

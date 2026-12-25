@@ -109,10 +109,10 @@ export const bolum3 = {
     ipucu: 'İlk gece kalabalıktın. Şimdi yalnızsın; sokağın sana söylediklerini duyabilirsin.',
     oyun: { tur: 'ara', soru: 'İlk gecenin sokağında ne değişti?', gerek: 2, hak: 4,
       noktalar: [
-        { yer: 'araba', ad: 'Brandalı araba', t: 'Brandanın altında bu sefer kedi yok. Ama asfaltta, tekerleğin dibinde minicik bir yeşil cam kırıntısı parlıyor.' },
-        { yer: 'rogar', ad: 'Rögar kapağı', t: 'Rögarın kenarında yeni bir lastik izi. Bu akşam da biri arka sokaktan ışıksız geçmiş.' },
-        { yer: 'golge', ad: 'Duvarın gölgesi', t: 'Duvarın gölgesinde fırının kırık arka penceresine uzanan bir pati izi dizisi. Çamurlu, taze.' },
-        { yer: 'pencere', ad: 'Karşı pencere', bos: true, t: 'Karşı pencerede yine aynı teyze, yine elinde çay. Saat ikide. Bu kadın hiç uyumuyor.' },
+        { yer: 'araba', ad: 'Park etmiş araba', t: 'Arabanın altında bu sefer kedi yok. Ama asfaltta, tekerleğin dibinde minicik bir yeşil cam kırıntısı parlıyor.' },
+        { yer: 'rogar', ad: 'Yerdeki gazete', t: 'Yerdeki gazetede yeni bir lastik izi. Bu akşam da biri arka sokaktan ışıksız geçmiş.' },
+        { yer: 'golge', ad: 'Kepenkler', t: 'Kepenklerin dibinden fırının kırık arka penceresine uzanan bir pati izi dizisi. Çamurlu, taze.' },
+        { yer: 'pencere', ad: 'Karşı balkon', bos: true, t: 'Karşı balkonda yine aynı teyze, yine elinde çay. Saat ikide. Bu kadın hiç uyumuyor.' },
         { yer: 'kaldirim', ad: 'Kaldırım', bos: true, t: 'Kaldırımdaki terlik teki hâlâ orada. Sahibi aramamış.' }],
       sonucMetni: { tamam: 'Yeşil bir kırıntı, taze pati izleri, ışıksız bir motor daha. Kedi parlak şeyleri bir yere taşıyor.', eksik: 'Cemil Amir öksürüyor. Sokak sana bu gecelik bu kadarını söyleyecek.' } },
     choices: [

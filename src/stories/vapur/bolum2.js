@@ -115,11 +115,11 @@ export const bolum2 = {
       ipucu: 'Karanlıkta bir şey alınmış, bir şey yer değiştirmiş. Işıklar sönmeden önceki salonu hatırla.',
       oyun: { tur: 'ara', soru: 'Karanlıkta salonda ne değişti?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'sise', ad: 'Büfedeki çivi', t: 'Büfenin arkasındaki pirinç çivi boş. Yedek anahtar karanlıkta gitmiş, şimdi başka bir cepte.' },
-          { yer: 'koridor', ad: 'Kırmızı halı', t: 'Halıda güverteye koşan bir iz var: bir çizme topuğu, bir çorap, bir çizme, bir çorap. Biri tek çizmeyle kaçmış.' },
-          { yer: 'sol_sira', ad: 'Ahşap sıra', t: 'Sobanın yanındaki kule yerinde: dosya, defter, kalem. Ama sırası değişmiş. Kalem artık en altta.' },
-          { yer: 'can', ad: 'Can simidi', bos: true, t: 'Can simidi yerinde. Bu gece yerinde duran tek şey o. Bir de Fikret.' },
-          { yer: 'sag_sira', ad: 'Sağdaki sıra', bos: true, t: 'Fehime Teyze karanlığı uyuyarak geçirmiş. Kucağında mandalina kabukları var.' }],
+          { yer: 'sise', ad: 'Raftaki vazo', t: 'Raftaki vazonun arkasındaki pirinç çivi boş. Yedek anahtar karanlıkta gitmiş, şimdi başka bir cepte.' },
+          { yer: 'koridor', ad: 'Merdiven', t: 'Merdivende güverteye koşan bir iz var: bir çizme topuğu, bir çorap, bir çizme, bir çorap. Biri tek çizmeyle kaçmış.' },
+          { yer: 'sol_sira', ad: 'Saksıların yanı', t: 'Saksıların yanındaki kule yerinde: dosya, defter, kalem. Ama sırası değişmiş. Kalem artık en altta.' },
+          { yer: 'can', ad: 'Mor lamba', bos: true, t: 'Mor lamba yanmaya devam ediyor. Bu gece yerinde duran tek şey o. Bir de Fikret.' },
+          { yer: 'sag_sira', ad: 'Koltuklar', bos: true, t: 'Fehime Teyze karanlığı uyuyarak geçirmiş. Kucağında mandalina kabukları var.' }],
         sonucMetni: { tamam: 'Anahtar yok, biri tek çizmeyle kaçmış, biri eşyalarını yeniden dizmiş. Karanlıkta salon boş durmamış.', eksik: 'Sevim Hanım’ın sesi yükseliyor. Turun yarıda kalıyor.' } },
       choices: [
         { t: 'Salonda değişenleri gördün.', to: 'b4', sonuc: 'tamam', set: 'v2_kule', adim: 'v2_yalan.salon' },

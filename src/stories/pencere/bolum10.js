@@ -72,14 +72,14 @@ export const bolum10 = {
 
     g10ara: { set: 'bahce', mood: 'sihir', lines: [
       [N, 'Ağacın dibi yumuşak toprak. Bir yerde Saniye Hanım’ın gömdüğü bir şey olmalı.']],
-      ipucu: 'Bir bahçenin sırları saksıların ve yolun kenarında saklanır.',
+      ipucu: 'Bir bahçenin sırları çiçeklerin ve yolun kenarında saklanır.',
       oyun: { tur: 'ara', soru: 'Gül ağacının dibinde Saniye’nin gömdüğünü bul.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'sol_tarh', ad: 'Sol tarh', t: 'Toprağın altında paslı bir teneke. İçinde sarı bir ahşap mandal; senin anahtarlığındakinin ikizi.' },
-          { yer: 'sag_saksi', ad: 'Sağdaki saksı', t: 'Saksının dibinde katlanmış bir kâğıt. Saniye’nin yazısı: “Geri döndün. Biliyordum.”' },
-          { yer: 'kapi', ad: 'Bahçe kapısı', t: 'Bahçe kapısının menteşesine kırmızı bir kurdele bağlanmış. Hüsnü Efendi’nin düğümü.' },
-          { yer: 'yol', ad: 'Taş yol', bos: true, t: 'Taş yolun arasından bir kedi çıkıyor. Paşa, diyete rağmen bir simit parçasıyla.' },
-          { yer: 'sacak', ad: 'Saçak', bos: true, t: 'Saçağın altında bir kırlangıç yuvası. Boş, ama bekliyor.' }],
+          { yer: 'sol_tarh', ad: 'Çiçek tarhı', t: 'Toprağın altında paslı bir teneke. İçinde sarı bir ahşap mandal; senin anahtarlığındakinin ikizi.' },
+          { yer: 'sag_saksi', ad: 'Kırmızı çiçekler', t: 'Kırmızı çiçeklerin dibinde katlanmış bir kâğıt. Saniye’nin yazısı: “Geri döndün. Biliyordum.”' },
+          { yer: 'kapi', ad: 'Taş duvar', t: 'Taş duvarın demir halkasına kırmızı bir kurdele bağlanmış. Hüsnü Efendi’nin düğümü.' },
+          { yer: 'yol', ad: 'Toprak yol', bos: true, t: 'Toprak yolun kenarından bir kedi çıkıyor. Paşa, diyete rağmen bir simit parçasıyla.' },
+          { yer: 'sacak', ad: 'Ağaç', bos: true, t: 'Ağacın dalında bir kırlangıç yuvası. Boş, ama bekliyor.' }],
         sonucMetni: { tamam: 'Bir mandal, bir not, bir kurdele. Saniye seni burada da beklemiş.', eksik: 'Hüsnü Efendi “Toplantı” diyor. Elini topraktan çekiyorsun.' } },
       choices: [
         { t: 'Saniye’nin gömdüğünü buldun.', to: 'k2b', sonuc: 'tamam', set: 'emanet_kutu', adim: 'p10_hidrellez.agac' },

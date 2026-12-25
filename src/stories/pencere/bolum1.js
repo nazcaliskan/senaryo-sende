@@ -74,15 +74,15 @@ export const bolum1 = {
 
     p1ara: { set: 'apartman', mood: 'apartman', lines: [
       [N, 'Koliler daha kapıda. Önce daireye bir bak. On yedi yıl önce burada bir yaz geçirdin. Ne kalmış o yazdan?']],
-      ipucu: 'Bir ev boşaltılınca bile bir şey kalır. Duvarlara, pervazlara, tavana bak.',
+      ipucu: 'Bir ev boşaltılınca bile bir şey kalır. Duvarlara, pervazlara, süslemelere bak.',
       oyun: { tur: 'ara', soru: 'Babaannenin dairesinden geriye ne kalmış?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'kalorifer', ad: 'Kalorifer', t: 'Kaloriferin arkasında, duvarda kurşun kalemle çizgiler ve tarihler. Birinin boyu ölçülmüş. En üstteki: on bir yaş.' },
-          { yer: 'vazo', ad: 'Pervazdaki vazo', t: 'Vazoda kurumuş bir fesleğen dalı. Babaannen her yaz pervaza fesleğen koyardı. Kimse atmaya kıyamamış.' },
-          { yer: 'isik', ad: 'Işık zinciri', t: 'Tavandan sarkan zincirin ucuna sarı bir mandal takılmış. Anahtarlığındaki mandalın ikizi.' },
-          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Karşı pencerenin yeşil perdesi kıpırdıyor gibi. Rüzgârdır. Kesin rüzgârdır.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halı senin değil. Kimin olduğunu kimse bilmiyor. Hüsnü Efendi’ye göre apartmanın halısı.' },
-          { yer: 'telefon', ad: 'Yerdeki telefon', bos: true, t: 'Annenden bir sesli mesaj. Hâlâ dinlemedin. Bugün de dinlemeyeceksin.' }],
+          { yer: 'kalorifer', ad: 'Şöminenin yanı', t: 'Şöminenin yanında, duvarda kurşun kalemle çizgiler ve tarihler. Birinin boyu ölçülmüş. En üstteki: on bir yaş.' },
+          { yer: 'vazo', ad: 'Aslan kabartması', t: 'Aslan kabartmasının dibinde kurumuş bir fesleğen dalı. Babaannen her yaz pervaza fesleğen koyardı. Kimse atmaya kıyamamış.' },
+          { yer: 'isik', ad: 'Duvar süslemesi', t: 'Duvardaki alçı süslemeye sarı bir mandal takılmış. Anahtarlığındaki mandalın ikizi.' },
+          { yer: 'pencere', ad: 'Duvar pervazı', bos: true, t: 'Pervazın gölgesi kıpırdıyor gibi. Rüzgârdır. Kesin rüzgârdır.' },
+          { yer: 'hali', ad: 'Post halı', bos: true, t: 'Post halı senin değil. Kimin olduğunu kimse bilmiyor. Hüsnü Efendi’ye göre apartmanın halısı.' },
+          { yer: 'telefon', ad: 'Raftaki telefon', bos: true, t: 'Şömine rafında telefonun titriyor: annenden bir sesli mesaj. Hâlâ dinlemedin. Bugün de dinlemeyeceksin.' }],
         sonucMetni: { tamam: 'Boy çizgileri, kuru fesleğen, sarı bir mandal. Babaannen hiçbir şeyi atmamış. Seni de.', eksik: 'Hüsnü Efendi kapıda bir koliyle soluyor. Tur sonra.' } },
       choices: [
         { t: 'Daireyi tanıdın.', to: 'a3b', sonuc: 'tamam', set: 'p1_daire_tam', adim: 'p1_ev.daire' },

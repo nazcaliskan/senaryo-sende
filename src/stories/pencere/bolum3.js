@@ -229,14 +229,14 @@ export const bolum3 = {
     p3ara: { set: 'gazino', mood: 'gazino', on: ['husnu'], lines: [
       [N, 'Eski Yıldız Sineması’nın kulisi tozlu ve sıcak. Kırk sandalye dizilmiş; perdenin önünde Muammer Bey’in getirdiği eski bir piyano duruyor.'],
       ['husnu', 'Bir şeyler kaybolmuş burada. Bayram Bey düdüğünü düşürmüş, Nermin Hanım’ın kedisi tasmasını. Ben de ikinci kalemimi.']],
-      ipucu: 'Kulis karanlık. Kaybolan şeyler genelde sandalyelerin dibinde ya da örtülerin altında olur.',
+      ipucu: 'Kulis karanlık. Kaybolan şeyler genelde basamakların dibinde ya da sahnenin kenarında olur.',
       oyun: { tur: 'ara', soru: 'Konserden önce kulisi topla.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'sandalye', ad: 'Sandalye', t: 'Bir sandalyenin altında pirinç bir düdük. Bayram Bey’in. Kenarına bir çapa kazınmış.' },
-          { yer: 'ortu', ad: 'Masa örtüsü', t: 'Örtünün altında küçük, kırmızı bir kedi tasması. Paşa sinemaya da gelmiş demek.' },
-          { yer: 'mum', ad: 'Şamdan', t: 'Şamdanın dibinde yeşil bir kurşun kalem. Hüsnü Efendi’nin ikinci kalemi; ucu tahmin defterini çok yazmış.' },
-          { yer: 'duvar', ad: 'Afiş duvarı', bos: true, t: 'Duvarda solmuş bir afiş: 1971, bir aşk filmi. Başrolde kimse tanımadığın biri.' },
-          { yer: 'zemin', ad: 'Sahne', bos: true, t: 'Sahnenin tahtaları gıcırdıyor. Elli yıllık bir ses.' }],
+          { yer: 'sandalye', ad: 'Basamaklar', t: 'Basamağın altında pirinç bir düdük. Bayram Bey’in. Kenarına bir çapa kazınmış.' },
+          { yer: 'ortu', ad: 'Sahne', t: 'Sahnenin kenarında küçük, kırmızı bir kedi tasması. Paşa sinemaya da gelmiş demek.' },
+          { yer: 'mum', ad: 'Sahne ışıkları', t: 'Sahne ışıklarının dibinde yeşil bir kurşun kalem. Hüsnü Efendi’nin ikinci kalemi; ucu tahmin defterini çok yazmış.' },
+          { yer: 'duvar', ad: 'Sahne perdesi', bos: true, t: 'Perdenin yanında solmuş bir afiş: 1971, bir aşk filmi. Başrolde kimse tanımadığın biri.' },
+          { yer: 'zemin', ad: 'Parke', bos: true, t: 'Parke gıcırdıyor. Elli yıllık bir ses.' }],
         sonucMetni: { tamam: 'Düdük, tasma, kalem. Hüsnü Efendi kalemini görünce seni defterine yazıyor: “Kaybolanı bulur.”', eksik: 'Işıklar kararıyor. Konser başlıyor.' } },
       choices: [
         { t: 'Kulisi topladın.', to: 'c5k', sonuc: 'tamam', set: 'p3_kulis_tam', adim: 'p3_festival.salon' },

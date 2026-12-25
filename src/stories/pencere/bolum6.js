@@ -243,11 +243,11 @@ export const bolum6 = {
       ipucu: 'Telve’de her şeyin bir yeri var. Sadece Deniz’in bildiği yerler.',
       oyun: { tur: 'ara', soru: 'Gece yarısından önce Deniz’in listesi.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Tezgâhın altında bir tirbuşon. Yanında bakır cezveli bir anahtarlık; Kerem’in.' },
-          { yer: 'tabure', ad: 'Tabure', t: 'Taburenin üstünde bir kutu mum. Hepsi sarı.' },
-          { yer: 'fanus', ad: 'Pasta fanusu', t: 'Pasta fanusunun içinde bir plak iğnesi. Neden orada, kimse bilmiyor.' },
-          { yer: 'tablo', ad: 'Küçük tablo', bos: true, t: 'Küçük bir resim: on bir yıl önce Telve’nin açılışı. Deniz on dokuz yaşında, kaşları yine çatık.' },
-          { yer: 'duvar', ad: 'Cezve duvarı', bos: true, t: 'Yüzlerce cezve. Bir çivi boş; en küçüğünün çivisi.' }],
+          { yer: 'tezgah', ad: 'Gri sandalye', t: 'Gri sandalyenin üstünde bir tirbuşon. Yanında bakır cezveli bir anahtarlık; Kerem’in.' },
+          { yer: 'tabure', ad: 'Kanepe', t: 'Kanepenin üstünde bir kutu mum. Hepsi sarı.' },
+          { yer: 'fanus', ad: 'Paşa kılıcı saksısı', t: 'Saksının toprağına bir plak iğnesi saplanmış. Neden orada, kimse bilmiyor.' },
+          { yer: 'tablo', ad: 'Duvardaki fotoğraf', bos: true, t: 'Küçük bir fotoğraf: on bir yıl önce Telve’nin açılışı. Deniz on dokuz yaşında, kaşları yine çatık.' },
+          { yer: 'duvar', ad: 'Beyaz duvar', bos: true, t: 'Beyaz duvarda bir sıra çivi, her birinde bir cezve. Bir çivi boş; en küçüğünün çivisi.' }],
         sonucMetni: { tamam: 'Tirbuşon, mumlar, plak iğnesi. Deniz listeyi buruşturup cebine koyuyor.', eksik: 'Misafirler geliyor. Liste yarım kalıyor.' } },
       choices: [
         { t: 'Listeyi tamamladın.', to: 'f6', sonuc: 'tamam', set: 'g6_telve_hazir', adim: 'p6_aralik.telve', guven: { deniz: +1 } },

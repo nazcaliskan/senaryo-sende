@@ -225,12 +225,12 @@ export const bolum4 = {
       ipucu: 'Manşet her yerde. Ama tebeşirle yazılmış olanı silebilirsin.',
       oyun: { tur: 'ara', soru: 'Çay bahçesindeki manşetlerini topla.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Tezgâhın altında katlı bir gazete var. Çaycı kenarına “şüpheli” yazıp çay hesabı tutmuş.' },
-          { yer: 'tabure', ad: 'Bar taburesi', t: 'Taburenin üstünde açık bir gazete. Fotoğrafının üstünde bir simit halkası; yüzün susamlı.' },
-          { yer: 'menu', ad: 'Menü tahtası', t: 'Tebeşirle yazılmış: “Bugün: simit, çay, şüpheli.” Elinle siliyorsun. Geriye “simit, çay” kalıyor.' },
-          { yer: 'tablo', ad: 'Küçük tablo', bos: true, t: 'Eski bir vapur resmi. Bacasından çıkan duman bir martıya benziyor.' },
-          { yer: 'fanus', ad: 'Pasta fanusu', bos: true, t: 'Fanusun içinde dünkü revani duruyor. O da seni tanıyor gibi bakıyor.' },
-          { yer: 'duvar', ad: 'Tuğla duvar', bos: true, t: 'Duvarda bir afiş: “Kayıp kedi: Pamuk.” Bugün kayıp olan sadece sen değilsin.' }],
+          { yer: 'tezgah', ad: 'Gri sandalye', t: 'Gri sandalyenin üstünde katlı bir gazete var. Çaycı kenarına “şüpheli” yazıp çay hesabı tutmuş.' },
+          { yer: 'tabure', ad: 'Kanepe', t: 'Kanepenin üstünde açık bir gazete. Fotoğrafının üstünde bir simit halkası; yüzün susamlı.' },
+          { yer: 'menu', ad: 'Askılıktaki tahta', t: 'Askılığa asılı kara tahtaya tebeşirle yazılmış: “Bugün: simit, çay, şüpheli.” Elinle siliyorsun. Geriye “simit, çay” kalıyor.' },
+          { yer: 'tablo', ad: 'Duvardaki fotoğraf', bos: true, t: 'Eski bir vapur fotoğrafı. Bacasından çıkan duman bir martıya benziyor.' },
+          { yer: 'fanus', ad: 'Paşa kılıcı saksısı', bos: true, t: 'Saksının kenarına biri dünkü revaninin tabağını bırakmış. Revani de seni tanıyor gibi bakıyor.' },
+          { yer: 'duvar', ad: 'Beyaz duvar', bos: true, t: 'Beyaz duvarda bir afiş: “Kayıp kedi: Pamuk.” Bugün kayıp olan sadece sen değilsin.' }],
         sonucMetni: { tamam: 'Manşetler koltuğunun altında. Çaycı sana bir bardak fazladan koyuyor.', eksik: 'Sen topladıkça biri yeni bir gazete açıyor.' } },
       choices: [
         { t: 'Manşetleri topladın.', to: 'd7', sonuc: 'tamam', set: 'g4_gazete_toplandi', adim: 'v4_sorgu.manset' },

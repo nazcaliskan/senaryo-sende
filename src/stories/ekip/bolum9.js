@@ -258,14 +258,14 @@ export const bolum9 = {
   // Mini oyun (ara): Leyla mutfaktayken salona bak.
   g9ara: { set: 'apartman', lines: [
     [N, 'Mutfaktan kaşık sesi. Saat sekiz kırk.']],
-    ipucu: 'Bir evde insanın en çok sakladığı şey en göz önündedir. Pervaza, kalorifere, kapının dibine bak.',
+    ipucu: 'Bir evde insanın en çok sakladığı şey en göz önündedir. Şömineye, kabartmaya, rafa bak.',
     oyun: { tur: 'ara', soru: 'Leyla mutfaktayken salonda ne var?', gerek: 2, hak: 4,
       noktalar: [
-        { yer: 'kalorifer', ad: 'Kaloriferin yanındaki masa', t: 'Masanın üstündeki soluk dikdörtgen. Otuz iki santime yirmi sekiz. Yanık bürodaki rafta da aynısı vardı.' },
-        { yer: 'vazo', ad: 'Pervazdaki vazo', t: 'Vazonun arkasında çerçeveli eski bir fotoğraf: Zincirli Han, bir ustanın dizinin dibinde topuzlu bir kız. Altında: “Babamla, Zincirli, 1979.”' },
-        { yer: 'telefon', ad: 'Yerdeki telefon', t: 'Prizde ikinci bir telefon şarj oluyor. Ucuz, eski bir model. Ön ödemeli bir hat.' },
-        { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencereden Cihangir’in çatıları. Bir yerde bir kedi bir çatıdan ötekine atlıyor.' },
-        { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının püskülleri tarakla taranmış gibi düz. Bu evde hiçbir şey yamuk durmuyor.' }],
+        { yer: 'kalorifer', ad: 'Şömine', t: 'Şöminenin mermerinde soluk bir dikdörtgen. Otuz iki santime yirmi sekiz. Yanık bürodaki rafta da aynısı vardı.' },
+        { yer: 'vazo', ad: 'Aslan kabartması', t: 'Aslan kabartmasının arkasında çerçeveli eski bir fotoğraf: Zincirli Han, bir ustanın dizinin dibinde topuzlu bir kız. Altında: “Babamla, Zincirli, 1979.”' },
+        { yer: 'telefon', ad: 'Raftaki telefon', t: 'Şömine rafının yanındaki prizde ikinci bir telefon şarj oluyor. Ucuz, eski bir model. Ön ödemeli bir hat.' },
+        { yer: 'pencere', ad: 'Duvar pervazı', bos: true, t: 'Pervazın üstünde bir kedi heykelciği duruyor; bir çatıdan ötekine atlamaya hazır.' },
+        { yer: 'hali', ad: 'Post halı', bos: true, t: 'Post halının tüyleri tarakla taranmış gibi düz. Bu evde hiçbir şey yamuk durmuyor.' }],
       sonucMetni: { tamam: 'Bir masada bir daktilonun yeri, bir fotoğrafta çarşı çocuğu, prizde ikinci bir telefon.', eksik: 'Mutfakta kaşık sesi kesiliyor. Leyla dönüyor.' } },
     choices: [
       { t: 'Salonu taradın.', to: 'j5', sonuc: 'tamam', set: 'g9_salon_tam', guven: { zeynep: +1 }, adim: 'e9_rozetsiz.salon' },

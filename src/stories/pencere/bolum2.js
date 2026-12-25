@@ -223,14 +223,14 @@ export const bolum2 = {
 
     p2ara: { set: 'apartman', mood: 'gece', lines: [
       [N, 'Önce mum lazım. Daire zifiri karanlık; telefonunun şarjı yüzde üç.']],
-      ipucu: 'Babaannen bir mumu hep aynı yere koyardı. Çekmeceler, pervaz, dolap.',
+      ipucu: 'Babaannen bir mumu hep aynı yere koyardı. Şömineye, şamdana, rafa.',
       oyun: { tur: 'ara', soru: 'Karanlıkta mumu, kibriti, bir de battaniyeyi bul.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'lambader', ad: 'Lambader', t: 'Lambaderin dibinde yarım bir mum. Babaannenin, eski bir bayram mumu.' },
-          { yer: 'fincan', ad: 'Fincan', t: 'Fincanın içinde üç kibrit çöpü. İkisi nemli, biri yanıyor.' },
-          { yer: 'kalorifer', ad: 'Kalorifer', t: 'Kaloriferin üstünde katlanmış bir battaniye. Babaannenin kokusunu hâlâ taşıyor.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının üstünde Paşa’nın bir tüyü. Kedi buraya da gelmiş.' },
-          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Karşıda tek bir mum yanıyor. Kimin, bilmiyorsun.' }],
+          { yer: 'lambader', ad: 'Gümüş şamdan', t: 'Şamdanın dibinde yarım bir mum. Babaannenin, eski bir bayram mumu.' },
+          { yer: 'fincan', ad: 'Şöminedeki mumlar', t: 'Mumların arasında bir fincan, içinde üç kibrit çöpü. İkisi nemli, biri yanıyor.' },
+          { yer: 'kalorifer', ad: 'Şömine', t: 'Şöminenin önünde katlanmış bir battaniye. Babaannenin kokusunu hâlâ taşıyor.' },
+          { yer: 'hali', ad: 'Post halı', bos: true, t: 'Post halının içinde Paşa’nın bir tüyü. Kedi buraya da gelmiş.' },
+          { yer: 'pencere', ad: 'Duvar pervazı', bos: true, t: 'Pervaza karşı binadan bir mum ışığı vuruyor. Kimin, bilmiyorsun.' }],
         sonucMetni: { tamam: 'Mum yanıyor, battaniye omzunda. Kapıdan çıkabilirsin.', eksik: 'Telefonun ışığıyla kapıyı buluyorsun. Şarj bitiyor.' } },
       choices: [
         { t: 'Karanlıkta yolunu buldun.', to: 'b9', sonuc: 'tamam', set: 'p2_mum', adim: 'p2_oy.karanlik' },
