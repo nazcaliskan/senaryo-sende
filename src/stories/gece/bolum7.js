@@ -112,11 +112,25 @@ export const bolum7 = { start: 'g7soguk',
     ['nermin', 'Halam yedi gün burada kaldı, ben otuz yıl. Ona bir hafta yetmiş, bana yetmedi.'],
     ['feride', 'Annem çıktı ama hiç çıkmadı. Her on dört kasım pencerede saydı. Sen içeride saydın, o dışarıda.'],
     [N, 'Sahanlıktan çıkarken Nermin duvardaki yedi çentiğe elini koyuyor. Sonra iskele tahtasına basıp hiç durmadan yürüyor.']],
-    next: 'g4' },
+    next: 'g3d' },
 
-  g4: { set: 'yali', bolum: 'Öğle', on: ['kerem'], soru: 'Kerem’e ne diyeceksin?', delil: 'kerem_mesaji',
-    tepki: [{ satir: 1, secenekler: [{ t: 'Söyle Kerem.', y: 1, cevap: 'Söyleyeceğim. Bir dakika.' }, { t: '(otur)', y: 0 }, { t: 'Yine ne oldu?', y: -1, cevap: 'Ben oldum. Ben.' }] }],
-    lines: [
+  g3d: { set: 'bahce', bolum: 'Sabah', on: [], lines: [
+    [N, 'Bahçeye çıkınca telefonun titriyor. Salih hastaneden arıyor; sesi dünden güçlü.'],
+    [N, '“Odayı açtınız mı?” diyor. “Babam o odaya yedi gün ekmek attı. Izgaranın arasından. Hiç anlatmadı bana.”'],
+    [N, '“Tayfun Bey sabah yine aradı. Defteri sordu. Ben de “hangi defter” dedim. Kapattı.”', 'k6_tayfun_tehdit'],
+    [N, '“Tayfun Bey dün çıkarken kapıda bir şey söyledi: “kâğıt evin içinde.” Ben duymamış gibi yaptım.”', 'k6_tayfun_dinle'],
+    [N, '“Krizantemler çöpte duruyor hâlâ. Hemşire atmaya kıyamamış. Ben de bakıyorum, gülüyorum.”', 'k6_tayfun_kov'],
+    [N, '“Yarın taburcu olurum. Ben gelene kadar Nermin Hanım’ı yalnız bırakma.”']],
+    ipucu: 'Salih hastanede, aklı yalıda. Ona ne kadarını anlatacağın, onu nasıl dinlendireceğini değiştirir.',
+    choices: [
+      { t: 'Odayı, defteri, kireçle yazılmış adı anlat.', to: 'g4', set: 'salihe_anlat7', guven: { salih: +1 } },
+      { t: '“Her şey yolunda. Sen dinlen.”', to: 'g4', set: 'salihe_yalan7' },
+      { t: 'Telefonu Nermin’e uzat.', to: 'g4', set: 'salih_nermin7', guven: { salih: +1, nermin: +1 } }] },
+
+  g4: { set: 'yali', bolum: 'Öğle', on: ['kerem'], soru: 'Kerem’e ne diyeceksin?', delil: 'kerem_mesaji', lines: [
+    [N, 'Anlatıyorsun. Salih bir süre susuyor, sonra “kireçle” diyor, “adını yazmış.” Sesi kırılıyor.', 'salihe_anlat7'],
+    [N, '“Yolunda” diyorsun. Salih inanmıyor ama “peki” diyor. Peki, otuz yıldır onun en uzun cümlesi.', 'salihe_yalan7'],
+    [N, 'Nermin telefonu alıyor. “Halamın odası” diyor yalnızca. Salih’in hıçkırığını telefonun öbür ucunda duyuyorsun.', 'salih_nermin7'],
     [N, 'Öğlen Kerem salona giriyor. Telefonunu masaya bırakıp elleriyle yüzünü kapatıyor.'],
     ['kerem', 'Sana bir şey göstermem lazım. Daha önce göstermem lazımdı.'],
     [N, 'Telefonda Tayfun’dan Kerem’e eski mesajlar. İlk haftadan: “Kutuyu ve tepsiyi anlattığın için sağ ol. Aramızda.”'],
@@ -143,9 +157,26 @@ export const bolum7 = { start: 'g7soguk',
     ['kerem', 'Ne yazayım? Söyle. Bu sefer düşünerek yazacağım.', 'k7_kerem_ajan'],
     [N, '“Bekçi bir şey bulamadı, moralleri bozuk” yazdırıyorsun. Gönder tuşuna basarken Kerem’in parmağı bir saniye duruyor.', 'k7_kerem_ajan'],
     [N, 'Pencereden Feride’nin evine bakıyorsun. Perdeler kapalı. Feride sabahtan beri yalıda; evi boş.']],
-    next: 'g5' },
+    next: 'g4c' },
+
+  g4c: { set: 'yali', bolum: 'Öğleden sonra', on: ['feride', 'nermin'],
+    tepki: [{ satir: 1, secenekler: [{ t: 'Çal, dinliyoruz.', y: 1, cevap: 'Dinleyin. Ama gülmeyin.' }, { t: '(kapıda dur)', y: 0 }, { t: 'Gündüz gündüz mü?', y: -1, cevap: 'Gündüz de çalınır. Annem öyle derdi.' }] }],
+    lines: [
+    [N, 'Öğleden sonra salonda Feride piyanonun başında. Nermin arkasında duruyor; ilk kez gündüz, ilk kez bu salonda biriyle.'],
+    ['feride', 'Şarkıyı birlikte çalalım mı? Sen bana öğretmiştin. Ben unutmadım.'],
+    [N, 'Nermin taburenin ucuna oturuyor. İki çift el tuşların üstünde; biri otuz yıldır dokuyan, biri otuz yıldır çeviri yazan.'],
+    [N, 'Çalıyorlar. Son notaya gelince ikisi de aynı anda sessiz tuşa basıyor. Ses yok. Aşağıda, mahzende, tel geriliyor.'],
+    ['nermin', 'Bu notayı halam yazmış. Şimdi anlıyorum. Bu nota hiçbirimizin değildi. Kâğıdındı.']],
+    ipucu: 'İki kuzen bir şarkıda buluştu. Bu ana katılmak da, uzaktan bakmak da bir şey söyler.',
+    choices: [
+      { t: 'Alkışla.', to: 'g5', set: 'alkis7', guven: { feride: +1 } },
+      { t: 'Sessizce çık, onları yalnız bırak.', to: 'g5', set: 'cik7', guven: { feride: +1, nermin: +1 } },
+      { t: '“Bir daha çalın. Ben piyanonun içine bakacağım.”', to: 'g5', set: 'icine_bak7', guven: { iz: +1 } }] },
 
   g5: { set: 'kuzguncuk', mood: 'kuzguncuk', bolum: 'Bakkal', on: [], lines: [
+    [N, 'Feride kızarıyor, Nermin gülüyor. Alkış bu salonda tuhaf yankılanıyor; ikisi de ellerini tuşlardan çekmiyor.', 'alkis7'],
+    [N, 'Kapıdan çıkarken arkandan şarkının baştan başladığını duyuyorsun. Bu kez daha yavaş.', 'cik7'],
+    [N, 'Şarkı yeniden çalarken piyanonun içine bakıyorsun. Son notada çekiç kalkıyor ve levhanın kenarında ince bir boşluk açılıp kapanıyor.', 'icine_bak7'],
     [N, 'İkindi vakti Kuzguncuk’un dar yokuşunda, kırk yıllık bir bakkal. Bakkal Hayri gazetesini katlayıp gözlüğünü indiriyor.'],
     [N, '“Sevim Hanım mı?” diyor. “Seksen yılıydı. Rıza’yla kayıkla geldiler, Çengelköy’den. Saçı kısacıktı. Bir yıl kimseyle konuşmadı.”'],
     [N, '“İlk sözü bana oldu. Bir demet lavanta istedi. Sonra her on dört kasım, bir demet lavanta. Ölene kadar.”'],
