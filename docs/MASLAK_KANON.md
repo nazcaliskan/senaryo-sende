@@ -81,3 +81,27 @@ Her sonsöz düğümü (s_*) oyuncunun en az üç büyük kararını koşullu sa
 2 b1 (süreli), g2anne (sohbet) · 3 g3sira, g3kanit · 4 g4ara (Hakan'ın montu, g4_iki_telefon), d3 (süreli) · 5 g5 sohbet (e1, Deniz Pınar'ı oynar), e4 (süreli) ·
 6 f1 (sıra: kasım planı), f6 (süreli) · 7 g7ara (çanta), g2 (süreli) · 8 g8ara (satılık olmayanlar), g8sohbet · 9 g9sohbet, g9kanit (fiş ya da paylaşım her yolda doğru) ·
 10 g10sohbet, g10sira. Tarayıcı testinin kullandığı 1. bölüm düğümleri (g1ara, g1eda, a3) korundu.
+
+## 2026-12 genişletme (bölüm 2-9 → 2.200+ kelime)
+Her bölüme 3-6 yeni sahne eklendi; her birinde gerçek bir karar var ve sonucu aynı ya da sonraki bölümde görünüyor. Omurga, sonlar ve
+kapıları değişmedi. Yeni yan karakterler yalnızca anlatıcı ağzından konuşur (cast değil): gündüz güvenliği Şükrü Abi, pazarlamadan
+Ayla Hanım, Kadıköy’de manav Gül Hanım (iptal listesindeki imzasız sözleşmelerden biri), stajyer Kaan, Deniz’in annesi Gönül Hanım,
+Sarp’ın annesi Hülya Hanım. (Tülin Hanım 5. bölümde dört yıl önce ayrılmış muhasebeci olarak kalır; 23. kattaki çalışan Ayla’dır.)
+- 2: b2c turnike ve Şükrü Abi (sukru_dost / kart_iade / sukru_yok → 2 Hakan’ın arabası, 3 Deniz turnikede, 6 Sarp’ı görmezden gelir, 9 Ramazan Abi) ·
+  b3d Nevzat Bey’in eşi arıyor (nevzat_yalan / _soyle / _uzak → 2 akşam, 3 mülakat, 6 son gün) · b4e Ayla Hanım kafede (selam_ver / menu_saklan → 3 Eda, 6 plaket) ·
+  b4c değerleme kartı (degerleme_soyle / _sakla / _birak → 3 ekspertiz, 4, 5 Yusuf) · b5c IT’nin kişisel cihaz beyanı (beyan_imza / beyan_yok → 3 Hakan’ın telefonu, 7 ihtarname ve Nermin, 9).
+- 3: c1d Nevzat Bey’e Excel (nevzat_ders / _kisayol / _ders_yok → 4 mesaj, 6 kravat sahnesi) · c2w ekspertiz günü (degerleme_tablo / _oyun / _karisma → 4 Rıza’nın fiyatı) ·
+  c2z asansörde lahmacun (lahmacun_tasi / asansor_bekle → 3, 7 Nermin) · c3c santralin araması (numara_ara: takvim Netra hesabına bağlıymış; numara_birak → 3 son, 4 vapurda “kimseden duymadım”).
+- 4: d0t turnikede Hakan (hakan_bip / hakan_makine) · d2c peçeteci kız (kiz_koru: Hakan “listeye bu yüzden kolay girdin” der; kiz_sus → 9) · d4g manav Gül Hanım, yalnızca k3_ilan_paylas
+  (gul_numara → 4 Nermin, 5, 7 dosya, 10 koridor) · d5b banka ya da Gönül Hanım (yapilandir / kayinvalide_para / _ret → 4 düğün masası) · d6y Yusuf’un pazar kalabalığı (yusuf_pazar, deniz_kasa → 5 Pınar seni tanır) · d6z Sarp’ın paylaşımı (sarp_begen / sarp_yorum → 4, 6).
+- 5: e0c annen ve Cevdet Bey (annen_cevdet → 5, 6, 7, 8) · e1l lobide Kaan (kaan_yardim / _ciz / _yok → 5, 8) · e4k tuzlu kurabiye (kurabiye_durust → 5, 7, 8) · e5p Pınar Hanım pazarı hatırlar (pinar_kafe_durust → 7, 8) ·
+  e8a annen Çapa’da (capa_git / capa_taksi: Eda “Risk” klasörünü anlatır) · e8k vapur dökümü (vapur_doku → 6 Nermin) · e9d davetli listesinde Hakan (davet_hakan_sil / _bos / _kal → 5, 8, 10).
+- 6: f2r Sarp’ı arka kapıdan çıkar (sarp_arka / sarp_on → 6 Hakan, Sarp’ın mesajı) · f3k Hakan’ın arabasında Fırat dosyaları (firat_koli → 6 duvar, 8) · f4k Nevzat Bey’in kravatı (nevzat_kravat → 7, 9, 10) ·
+  f5c Ayla Hanım’ın getirdiği plaket (plaket_nermin / plaket_kafe → 6, 7, 9, 10) · f5e Eda’dan prim tablosunu açanların listesi istendi (eda_liste_dogru / _bekle / _yalniz; eda ve sarp ±) · f6b duvarın fotoğrafı (duvar_foto → 7) ·
+  f6m davetiyede “Deiz” (davetiye_duzelt / _hata / _sor → 8) · f7d Hakan’a kod adı (kod_tilki / kod_spiker / kod_yok → 7, 8).
+- 7: g1k Kerem Sayın kafede (kerem_dinle: masada yeni seçenek “ertelemeyi mi düşünüyorsunuz”, kerem_tanis, kerem_tuz → 8) · g1d Yusuf’un kredi dosyası (yusuf_kredi → 7, 8, 9) ·
+  g7d Deniz Çağlayan’a gelsin mi (deniz_caglayan) · g2b annen babanın sözünü iletir (baba_konus → masada).
+- 8: h0b Orhan Bey’in masasında “H. Akın, Ocak” dosyası (dosya_sor / dosya_foto → 8 gece, 9 Hakan’a yeni cevap, 10 makinenin önü) · h2c davetiyeler geldi (davetiye_anne / _cevdet) ·
+  h3m kıdem yattı (kidem_kart / kidem_kumbara / kidem_bekle → kapora sahnesi) · h4c Sarp’ın annesi Hülya Hanım (sarp_anne_dogru / _soz / _kacin → 8, 9) · h4e Pınar Hanım’ın rekabet maddesi ya da sorusu (firat_madde / firat_imza / firat_ret_*).
+- 9: i0g asansörde Burcu Hanım (gir; burcu_gece_sor: “Fesih Listeleri, Eylül”) · i0w Ramazan Abi: Kerem Sayın 23.15’te yukarıda (dışarıda; ramazan_foto) · i4 Hakan’a “Ocakta Fırat” (hakan_firat_vur, dosya_foto gerekir) ·
+  i4h Hülya Hanım’ın gece telefonu (hulya_iyi / hulya_zor / hulya_kisa → 9, 10).

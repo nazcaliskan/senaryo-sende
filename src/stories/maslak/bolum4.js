@@ -37,16 +37,18 @@ export const bolum4 = {
       [N, 'Kendi katıldığın bir konuşmayı kaydetmek yasak değil. Ama mahkemede tartışılır; Hakan Bey öğrenirse de bir daha seninle yüz yüze konuşmaz.']],
       ipucu: 'Söylenen söz uçar. Kaydedilen söz kalır, ama seni de bağlar.',
       choices: [
-        { t: 'Kaydı başlat, telefonu iç cebine koy.', to: 'd1', set: 'k4_kayit_ac', adim: 'm4_vapur.kayit',
+        { t: 'Kaydı başlat, telefonu iç cebine koy.', to: 'd0t', set: 'k4_kayit_ac', adim: 'm4_vapur.kayit',
           buyuk: 'Hakan Bey’in her kelimesi artık telefonunda.' },
-        { t: 'Kaydetme. Bu konuşma ikinizin arasında kalsın.', to: 'd1', set: 'k4_kayit_yok',
+        { t: 'Kaydetme. Bu konuşma ikinizin arasında kalsın.', to: 'd0t', set: 'k4_kayit_yok',
           buyuk: 'Hakan Bey’in sözleri yalnızca senin hafızanda.' }] },
 
     d1: { set: 'vapur', on: ['hakan'], soru: 'Hakan Bey’e nasıl konuşuyorsun?', lines: [
+      [N, 'Hakan Bey merdivende hâlâ makinenin yuttuğu iki yüz liraya söyleniyor. “Bu şehirde her şey para yiyor,” diyor.', 'hakan_makine'],
       [N, 'Vapurun alt salonunda, cam kenarında oturuyorsunuz. Hakan Bey simitlerden birini sana uzatıyor, kendi simidinin susamlarını parmağıyla topluyor.'],
       ['hakan', 'Ben Moda’da otururum. Kızım on yedi yaşında, Hollanda’da üniversite istiyor. Biliyor musun yıllığı ne kadar? Sorma.'],
       ['hakan', 'Avukat meselesine gelince... Kimseden duymadım, merak etme. Herkes ilk hafta avukata gider. Ben de gitmiştim, yirmi yıl önce.'],
-      [N, 'Demek blöftü. Kimse sana söylememiş, sadece tahmin etmiş.'],
+      [N, 'Demek blöftü. Kimse sana söylememiş, sadece tahmin etmiş.', '!numara_ara'],
+      [N, 'Kimseden duymadığı doğru. Senin telefonundaki takvimden okudu. Ama bunu ona söylemiyorsun.', 'numara_ara'],
       ['hakan', 'Eylülde bana bir mail atmıştın, hatırladım sonra. Cevap yazamadım, kusura bakma. Yoğundu.', 'mail_ima'],
       [N, 'Vapur Üsküdar’a doğru dönerken Hakan Bey çayını yudumluyor ve sana bakıyor. Senin söze girmeni bekliyor.']],
       ipucu: 'Hakan Bey konuşmayı sever. Ne kadar dinlersen o kadar çok şey söyler.',
@@ -91,11 +93,11 @@ export const bolum4 = {
       ['hakan', 'O paylaşım da hâlâ duruyor, gördüm. Hollanda da görmüş.', 'k3_ilan_paylas'],
       [N, 'Sonra çayını masaya bırakıp sesini alçaltıyor.'],
       ['hakan', 'Bu iptal hikâyesini büyütmezsen referansın benden. Büyütürsen ben de büyütürüm.']],
-      route: [['k4_kayit_ac', 'd2k'], ['', 'd2b']] },
+      route: [['k4_kayit_ac', 'd2k'], ['', 'd2c']] },
 
     d2k: { set: 'vapur', delil: 'kayit', lines: [
       [N, 'İç cebindeki telefon hâlâ kayıtta. Ekranına bakmadan bile süresini tahmin ediyorsun: yirmi dört dakika, belki biraz daha.']],
-      next: 'd2b' },
+      next: 'd2c' },
 
     d2b: { set: 'vapur', on: ['hakan'], soru: 'Hakan Bey’e ne diyorsun?', lines: [
       [N, 'Tam o sırada Hakan Bey’in telefonu çalıyor. Ekrana bakınca yüzü değişiyor; sesi bir anda incelip yumuşuyor.'],
@@ -123,9 +125,10 @@ export const bolum4 = {
       ['hakan', 'Hayır mı? Peki. Ben de düşünürüm o zaman.', 'hakan_ret'],
       ['hakan', 'Dört. Gözün büyük. Ama gözü büyük olanı severim.', 'hakan_pazar'],
       ['hakan', 'Düşün tabii. Düşünmek güzel şey.', 'hakan_dusun'],
+      [N, 'Hakan Bey iskeleye çıkarken cüzdanından bir yirmilik çıkarıp sana uzatıyor. “Vapur borcum,” diyor. Almazsan ayıp, alırsan daha tuhaf.', 'hakan_bip'],
       [N, 'Kadıköy iskelesinde ayrılıyorsunuz. Hakan Bey dönüş vapurunun kuyruğuna giriyor, Moda’ya yürümüyor.'],
       [N, 'Kaydı durduruyorsun. Yirmi dört dakika on yedi saniye. Dosyaya “Vapur” diye ad veriyorsun.', 'k4_kayit_ac']],
-      next: 'd4n' },
+      route: [['k3_ilan_paylas', 'd4g'], ['', 'd4n']] },
 
     d4n: { set: 'iskele', on: ['nermin'], soru: 'Nermin Hanım’a vapuru anlatıyor musun?', lines: [
       [N, 'Rıhtımdan Moda’ya doğru yürürken telefonun çalıyor. Nermin Hanım, cumartesi sabahı.'],
@@ -140,6 +143,7 @@ export const bolum4 = {
     d4m: { set: 'iskele', lines: [
       [N, 'Nermin Hanım sözünü kesmeden dinliyor. Sonunda “Büyütürsen ben de büyütürüm,” cümlesini iki kez tekrarlatıyor ve yazıyor.', 'nermin_vapur'],
       [N, '“Bir daha gitmeden beni arayın,” diyor. “Gitmeyin demiyorum. Arayın diyorum.”', 'nermin_vapur'],
+      [N, '“Bir de iskelede biriyle tanıştım,” diyorsun ve Gül Hanım’ı anlatıyorsun. Nermin Hanım ilk kez gülüyor: “İmzası olmadan sözleşmesi açılmış bir esnaf. Bunu severim.”', 'gul_numara'],
       [N, 'Nermin Hanım bir süre susuyor. “Peki,” diyor. Sesinden sana inanmadığı belli, ama üstelemiyor.', 'nermin_vapur_yok'],
       [N, 'Telefonu kapatıyorsun. Moda’nın arka sokaklarında bir yerde Hakan Bey’in evi var; sen dönüp iskelenin yolunu tutuyorsun.']],
       route: [['deniz_bilir', 'd4a'], ['', 'd4y']] },
@@ -173,12 +177,14 @@ export const bolum4 = {
       [N, 'Haziran. Düğün de haziranda. Aynı ayda hem ev hem iş hem düğün.']],
       ipucu: 'Evden çıkmak bir yük, kalmak için yalvarmak başka bir yük.',
       choices: [
-        { t: '“Anladım Cevdet Bey. Haziranda çıkarız.”', to: 'd6', set: 'kira_cikis' },
-        { t: '“Biraz zaman tanıyın. Bir ay sonra konuşalım.”', to: 'd6', set: 'kira_erte' }] },
+        { t: '“Anladım Cevdet Bey. Haziranda çıkarız.”', to: 'd5b', set: 'kira_cikis' },
+        { t: '“Biraz zaman tanıyın. Bir ay sonra konuşalım.”', to: 'd5b', set: 'kira_erte' }] },
 
     d6: { set: 'ev', on: ['deniz'], soru: 'Düğün ne olacak?', lines: [
       [N, 'Gece mutfakta oturuyorsunuz. Masada salonun sözleşmesi, yanında kumbaranın son durumu.'],
-      ['deniz', 'Annem kırk bin koydu. Haberin olsun, bunu teyzeme de söylemiş. Artık bütün Ataşehir biliyor.'],
+      ['deniz', 'Annem kırk bin koydu. Haberin olsun, bunu teyzeme de söylemiş. Artık bütün Ataşehir biliyor.', '!kayinvalide_ret'],
+      ['deniz', 'Annem kırk bin vermek istemiş, sen geri çevirmişsin. Teyzeme “gururlu bunlar” demiş. Artık bütün Ataşehir biliyor.', 'kayinvalide_ret'],
+      [N, 'Bankanın mesajı telefonda duruyor: “Yapılandırma talebiniz onaylandı. İlk taksit 15 Aralık.”', 'yapilandir'],
       ['deniz', 'Salona kalan yüz yirmi bin lira. Kıdemin yatarsa çıkar. Yatmazsa çıkmaz. Ben de bilmiyorum ne yapacağımızı.'],
       [N, 'Kumbarada elli bin var. Kartın borcu kapalı ama birikim de gitti.', 'k2_kumbara_bozdur'],
       [N, 'Kumbarada yüz on bin var. Kartın borcu ise her gün faiz yiyor.', 'k2_kumbara_dokunma'],
@@ -197,11 +203,12 @@ export const bolum4 = {
       [N, 'Salonun müdürü takım elbiseli, sürekli gülümseyen bir adam. “İkinci taksit ocakta,” diyor. “Altmış bin. Kaporadan sonra hep ikinci taksitte sorun çıkar.”', 'k4_dugun_ayni'],
       [N, 'Müdür sözleşmeyi masaya koyuyor. “Ertelemede kaporanın yarısı yanar,” diyor. “Otuz bin. Ama nisan sonuna bir boşluğum var, isterseniz.”', 'k4_dugun_ertele'],
       [N, 'Müdür arka salonu gösteriyor. “Küçük salonda avize yok ama aynı gün boş,” diyor. “Fark iade edilmez, sonraki ödemelerden düşülür.”', 'k4_dugun_kucuk'],
+      [N, 'Deniz’in annesinin kırk bini sabah hesaba geçmiş. Müdür bunu bir yerden duymuş gibi daha geniş gülümsüyor.', 'kayinvalide_para'],
       [N, 'Deniz bir tavana bakıyor, bir sana. Pazarlığı sana bırakıyor; bunu hiç yapmazdı.']],
       ipucu: 'Pazarlık bir kâğıt üstünde biter. Ama Deniz kimin pazarlık ettiğini hatırlar.',
       choices: [
-        { t: '“Bu şartlarla olmaz. Kıdemim yatınca konuşalım, yazılı olarak.”', to: 'd7', set: 'salon_pazarlik' },
-        { t: 'İmzala. Deniz’in yüzü gülsün.', to: 'd7', set: 'salon_imza', guven: { deniz: +1 } }] },
+        { t: '“Bu şartlarla olmaz. Kıdemim yatınca konuşalım, yazılı olarak.”', to: 'd6y', set: 'salon_pazarlik' },
+        { t: 'İmzala. Deniz’in yüzü gülsün.', to: 'd6y', set: 'salon_imza', guven: { deniz: +1 } }] },
 
     d7: { set: 'ev', mood: 'gece', on: ['deniz'], lines: [
       [N, 'Müdürün gülümsemesi bir an kayboluyor, sonra “Tabii,” diyor. Deniz dönüş yolunda “Sen eskiden pazarlık yapamazdın,” diyor.', 'salon_pazarlik'],
@@ -210,10 +217,104 @@ export const bolum4 = {
       [N, 'Gece Deniz telefonunda nisan sonunun takvimine bakıyor. “Yağmur yağar o zaman,” diyor, kendi kendine.', 'k4_dugun_ertele'],
       [N, 'Gece Deniz telefonundaki avize fotoğrafına bakıyor, sonra siliyor. “Tarih aynı ya,” diyor. “O yeter.”', 'k4_dugun_kucuk'],
       [N, 'Ece Hanım’dan mesaj geliyor: Fırat Ödeme’deki görüşme çarşamba saat onda. Pınar Hanım ve operasyon direktörü Selim Bey seni bekleyecek.'],
+      [N, 'Gül Hanım’dan da bir mesaj var, bir mandalina emojisiyle: “Çarşıdaki üç dükkânın adını yazdım. İsterseniz onlar da konuşur.”', 'gul_numara'],
       [N, 'Annen de yazmış: “Çarşamba sabah oradayım kuzum. Tarhana, biber salçası ve babanın bir notu geliyor.”', 'k3_anne_soyle'],
       [N, 'Annen de yazmış: “Çarşamba Çapa’dayım, teyzen de geliyor. Akşam size uğrarız. Sürpriz yapacaktım ama dayanamadım.”', 'k3_anne_sakla'],
+      [N, 'Yusuf’tan bir fotoğraf geliyor: kasanın üstüne yapıştırılmış bir peçete. “Pazar kasası: sıfır açık. Hocam siz bu işi biliyorsunuz.”', 'yusuf_pazar'],
+      [N, 'Nevzat Bey’den bir mesaj var: “Mülakat iyi geçti. Pivot tabloyu sordular! Size bir çay borçluyum.”', 'nevzat_ders'],
+      [N, 'Nevzat Bey’den bir mesaj var: “Mülakat bitti. Excel’i sordular, idare ettim. Pazartesi haber verecekler.”', '!nevzat_ders'],
+      [N, 'Sarp’ın cevabı bir dakikada geliyor: “Biliyorum. Ödeyeceğim. Bir gün.” Yanında bir çay bardağı emojisi.', 'sarp_yorum'],
+      [N, 'Beğenini bıraktıktan bir dakika sonra Sarp çevrim içi oluyor, sonra çıkıyor. Bir şey yazmıyor.', 'sarp_begen'],
       [N, 'Gece yarısı kayıtlı olmayan bir numaradan tek satırlık bir mesaj düşüyor: “Cumartesi güzeldi. Düşün. H.”'],
       [N, 'Vapurdaki o çizik kapaklı telefon geliyor aklına.', 'g4_iki_telefon']],
-      son: true, gelecek: 'Çarşamba sabah onda Fırat Ödeme’de mülakatın var. Annen de aynı sabah kapında olacak.' }
+      son: true, gelecek: 'Çarşamba sabah onda Fırat Ödeme’de mülakatın var. Annen de aynı sabah kapında olacak.' },
+
+    // ---- genişletme (2026-12): turnike, iskelede eski Netralı, kumbara telefonu, Yusuf'un pazarı
+    d0t: { set: 'iskele', on: ['hakan'], soru: 'Ne yapıyorsun?', lines: [
+      [N, 'Hakan Bey turnikeye cüzdanını okutuyor. Turnike kırmızı yanıyor. Bir daha deniyor; yine kırmızı.'],
+      ['hakan', 'Bunda kart vardı ama. Ben en son ne zaman vapura bindim, onu da bilmiyorum açıkçası.'],
+      [N, 'Arkanızda kuyruk uzuyor. Bilet makinesi yan tarafta; üstüne birisi “Para yutuyor” diye yazmış.'],
+      [N, 'Senin İstanbulkart’ın cebinde. Altı yıldır her sabah Uzunçayır’da okuttuğun kart.']],
+      ipucu: 'Küçük bir iyilik. Hakan Bey küçük iyilikleri sayar; sen de saymalısın.',
+      choices: [
+        { t: 'Kartını iki kere okut. “Benden olsun Hakan Bey.”', to: 'd0t2', set: 'hakan_bip' },
+        { t: 'Bilet makinesini göster. “Şurada var.”', to: 'd0t2', set: 'hakan_makine' }] },
+
+    d0t2: { set: 'vapur', lines: [
+      [N, 'Hakan Bey turnikeden geçerken omzuna dokunuyor. “Bunu da unutmam,” diyor. Ne demek istediğini tam anlamıyorsun.', 'hakan_bip'],
+      [N, 'Makine Hakan Bey’in iki yüz lirasını yutuyor ve bilet vermiyor. Hakan Bey makineye bir yumruk atıp görevliye gidiyor. Vapura son anda yetişiyorsunuz.', 'hakan_makine']],
+      next: 'd1' },
+
+    d4g: { set: 'iskele', soru: 'Gül Hanım’ın numarasını alıyor musun?', lines: [
+      [N, 'Kadıköy iskelesinin önünde, manav tezgâhının arkasından bir kadın seni çağırıyor. Elli yaşlarında, elinde bir file mandalina.'],
+      [N, '“Kusura bakmayın,” diyor. “Siz o ilanı paylaşan değil misiniz? Netra’nın? Oğlum gösterdi telefondan.”'],
+      [N, 'Adı Gül. Eylülün sonunda dükkânına Netra’dan bir POS cihazı gelmiş. İstememiş, imza da atmamış. İki hafta sonra cihazı geri almışlar: “Müşteri vazgeçti.”'],
+      [N, '“Ben hiç başlamadım ki vazgeçeyim,” diyor. “Çarşıda üç dükkâna daha olmuş. Bir şahit lazım olursa ararsınız.”'],
+      [N, 'Telefonunu çıkarıp numarasını uzatıyor. Mandalinalardan biri fileden kaçıp merdivenden yuvarlanıyor.']],
+      ipucu: 'İptal listesindeki otuz sekiz isimden biri karşında duruyor. Masaya taşınırsa ağırlaşır, taşınmazsa yalnızca bir mandalina olur.',
+      choices: [
+        { t: 'Numarayı kaydet. “Sizi Nermin Hanım’a anlatacağım.”', to: 'd4n', set: 'gul_numara' },
+        { t: 'Mandalinayı yakalayıp ver. “Sağ olun, ama sizi bu işe karıştırmayayım.”', to: 'd4n', set: 'gul_yok' }] },
+
+    d5b: { set: 'ev', soru: 'Ne diyorsun?', lines: [
+      [N, 'Merdivenden inerken telefonun çalıyor. Bankanın numarası. Kibar bir ses kart borcunun yapılandırılabileceğini söylüyor: on iki taksit, aylık faiz biraz daha düşük.', 'k2_kumbara_dokunma'],
+      [N, '“Toplamda biraz daha fazla ödersiniz,” diyor ses, “ama ayları rahatlar.” Arkada bir klavye takırdıyor.', 'k2_kumbara_dokunma'],
+      [N, 'Merdivenden inerken telefonun çalıyor. Deniz’in annesi. Seni hiç doğrudan aramaz.', 'k2_kumbara_bozdur'],
+      [N, '“Kumbarayı bozduğunuzu Deniz söyledi,” diyor. “Ben kırk bin koyacağım, itiraz istemem. Yeter ki düğünü küçültmeyin. Teyzelere ne derim sonra?”', 'k2_kumbara_bozdur']],
+      ipucu: 'Bugün rahatlatan her teklifin bir bedeli ileride çıkar.',
+      choices: [
+        { t: 'Yapılandırmayı kabul et. On iki taksit.', to: 'd6', set: 'yapilandir', if: 'k2_kumbara_dokunma' },
+        { t: '“Gerek yok. Kıdemim yatınca kapatacağım.”', to: 'd6', set: 'yapilandir_yok', if: 'k2_kumbara_dokunma' },
+        { t: 'Teşekkür et, parayı kabul et.', to: 'd6', set: 'kayinvalide_para', if: 'k2_kumbara_bozdur' },
+        { t: '“Sağ olun ama bu parayı alamayız.”', to: 'd6', set: 'kayinvalide_ret', if: 'k2_kumbara_bozdur' }] },
+
+    d6y: { set: 'sokak', on: ['deniz'], soru: 'Yusuf’a ne diyorsun?', lines: [
+      [N, 'Salondan çıkarken telefonun titriyor. Yusuf arıyor; arkada süt köpürtücünün sesi ve bir kalabalık.'],
+      ['yusuf', 'Hocam, pazar açtım. Fırat’tan bir ekip doğum günü için kafeyi tutmuş, otuz kişi. Kasada kimse yok, ben de tezgâhtayım.'],
+      ['yusuf', 'Bir de dayım aradı. Değerlemeci “işletme düzenli” yazmış, fiyatı yükseltmiş. İyi mi kötü mü, bilmiyorum.', 'degerleme_tablo'],
+      ['yusuf', 'Bir saatliğine gelebilir misiniz? Ayıp oluyor biliyorum. Dayım duyarsa “bir kişiyle otuz kişi mi alınır” der.'],
+      [N, 'Deniz arabanın kapısını açmış, seni bekliyor. Öğleden sonrayı birlikte geçireceğinizi söylemiştin.']],
+      ipucu: 'Bir saat. Bir yanda Yusuf’un kalabalığı, öbür yanda Deniz’in pazarı. İkisi de hatırlanır.',
+      choices: [
+        { t: '“Geliyorum Yusuf.” Deniz’e özür dile, Maslak’a git.', to: 'd6y2', set: 'yusuf_pazar', guven: { yusuf: +1 } },
+        { t: 'Deniz’e sor: “Bir saatliğine Maslak’a gelir misin? Kasaya geçeriz.”', to: 'd6y2', set: ['yusuf_pazar', 'deniz_kasa'], guven: { yusuf: +1 } },
+        { t: '“Bugün olmaz Yusuf. Kusura bakma.”', to: 'd6y2', set: 'yusuf_pazar_yok' }] },
+
+    d6y2: { set: 'kafe', on: ['yusuf', 'deniz?deniz_kasa'], lines: [
+      [N, 'Bir saat değil, üç saat kasada duruyorsun. Doğum günü pastası taşıyor, karton bardaklara isim yazıyor, bir kere de yanlış kişiye yanlış latte veriyorsun.', 'yusuf_pazar'],
+      [N, 'Deniz kasada para üstü veriyor, bir yandan da Yusuf’a raflarını nasıl dizmesi gerektiğini anlatıyor. Yusuf her dediğini peçeteye yazıyor.', 'deniz_kasa'],
+      [N, 'Kalabalığın içinde bir kadın sana uzun uzun bakıyor. Sarı bir yaka kartı var: “Fırat Ödeme.” Pastasını alıp bir şey demeden masasına dönüyor.', 'yusuf_pazar'],
+      ['yusuf', 'Hocam, size önlük yakıştı. Söylemem gerekiyordu.', 'yusuf_pazar'],
+      [N, 'Yusuf “Tamam hocam,” diyor, sesi ağır. Telefonu kapatmadan önce bir bardağın yere düşüp kırıldığını duyuyorsun.', 'yusuf_pazar_yok'],
+      [N, 'Deniz’le Moda’da yürüyorsunuz. Deniz bir vitrinin önünde durup bir avizeye bakıyor, sonra hiçbir şey demeden yürümeye devam ediyor.', 'yusuf_pazar_yok']],
+      next: 'd6z' },
+
+    d2c: { set: 'vapur', on: ['hakan'], soru: 'Ne yapıyorsun?', lines: [
+      [N, 'Sıraların arasından bir görevli geçiyor, peçeteci kızı kolundan tutmuş. “Kaç kere söyledim, vapurda satış yok!”'],
+      [N, 'Kız peçeteleri göğsüne bastırıyor. Gözleri salonda dolaşıyor, kimsenin yüzüne bakmadan herkese bakıyor.'],
+      [N, 'Hakan Bey çayını karıştırmaya devam ediyor. Az önce ondan iki paket almıştı.']],
+      ipucu: 'Hakan Bey seni izliyor. Ne yaptığını değil, nasıl biri olduğunu not ediyor.',
+      choices: [
+        { t: 'Kalk. “Ben çağırdım onu. Peçeteleri ben aldım.”', to: 'd2c2', set: 'kiz_koru' },
+        { t: 'Bir şey deme. Hakan Bey’in yüzüne bak.', to: 'd2c2', set: 'kiz_sus' }] },
+
+    d2c2: { set: 'vapur', on: ['hakan'], lines: [
+      [N, 'Görevli bir sana bir kıza bakıyor, sonra kolunu bırakıyor. Kız Kadıköy’e kadar arka sırada oturuyor.', 'kiz_koru'],
+      ['hakan', 'Sen hep böyleydin. Herkesi korursun. Ekipte de öyleydin.', 'kiz_koru'],
+      [N, 'Bir an duruyor, sonra ekliyor: “Listeye bu yüzden kolay girdin.” Söylediğine pişman olmuş gibi çayına eğiliyor.', 'kiz_koru'],
+      [N, 'Görevli kızı salonun kapısından çıkarıyor. Hakan Bey kaşığı bardağın kenarına vuruyor; ilk kez ses çıkıyor.', 'kiz_sus'],
+      ['hakan', 'Kurallar, {ad}. Kural olmasa bu vapur batar.', 'kiz_sus'],
+      [N, 'Kız inerken masanın köşesine bir paket peçete bırakıp koşuyor. Parasını almadan.', 'kiz_koru']],
+      next: 'd2b' },
+
+    d6z: { set: 'ev', mood: 'gece', soru: 'Sarp’ın paylaşımına ne yapıyorsun?', lines: [
+      [N, 'Gece yatakta LinkedIn’e bakıyorsun. Sarp yine yazmış: “Bu hafta öğrendiğim beş şey.”'],
+      [N, 'Üçüncü madde: “Bazı insanların yerini doldurmak sandığınızdan zor. Masada bıraktıkları not bile.”'],
+      [N, 'Altında on iki beğeni var. Hakan Bey beğenmemiş. Paylaşımın saati gece bir buçuk.']],
+      ipucu: 'Sarp bunu kime yazdı, ikiniz de biliyorsunuz.',
+      choices: [
+        { t: 'Beğen. Başka bir şey yazma.', to: 'd7', set: 'sarp_begen' },
+        { t: 'Yorum yaz: “Not hâlâ geçerli. Çay borcun var.”', to: 'd7', set: 'sarp_yorum', guven: { sarp: +1 } },
+        { t: 'Kaydırıp geç.', to: 'd7', set: 'sarp_gec' }] }
   }
 };

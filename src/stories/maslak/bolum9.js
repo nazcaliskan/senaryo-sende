@@ -59,6 +59,8 @@ export const bolum9 = {
       [N, 'Deniz bir tabure çekip cama en yakın masaya oturuyor. Dürümünü açmıyor bile.', 'deniz_gece_kal'],
       [N, 'Deniz dürümleri masaya bırakıp seni öpüyor ve çıkıyor. Kepengin altından eğilirken “Dikkat et,” diyor.', 'deniz_gece_git'],
       [N, 'Saat on biri yirmi geçiyor. Yusuf on iki latte hazırlıyor; bardakları tepsiye dizerken her birinin kapağını iki kez bastırıyor.'],
+      [N, 'Nevzat Bey’in kravatı evde, çekmecede. Çarşambayı bekliyor.', 'nevzat_kravat'],
+      [N, 'Kasanın üstünde bankanın kredi onayı duruyor, çerçevesiz. Para ocakta gelecek ama kâğıt bugün geldi.', 'yusuf_kredi'],
       ['yusuf', 'Hakan Bey’inki duble, sütü az. Kenarına bir şey yazayım mı, diye düşündüm. Yazmadım.'],
       [N, 'Siyah önlük senin üstünde. Kapora yattığından beri tezgâhın arkasına geçmek sana tuhaf gelmiyor.', 'k8_kapora_ver'],
       [N, 'Siyah önlük senin üstünde. Deniz sabah “Yakışıyor,” demişti.', 'k8_kapora_deniz'],
@@ -76,8 +78,8 @@ export const bolum9 = {
       [N, 'Lobide Ramazan Abi defteri sana çeviriyor. Tam adını yazıyorsun. Altı yıl boyunca bir kez bile “iyi akşamlar” dememişti; bu gece diyor.', 'k9_gece_gir'],
       [N, 'Asansörün aynasında önlüklü hâlini görüyorsun. Elin titrediği için bardaklar tepside tıkırdıyor.', 'k9_gece_gir'],
       [N, 'Yusuf tepsiyle karşıya geçiyor. Sen kafenin camının önüne bir tabure çekip yirmi üçüncü katın ışığına bakıyorsun.', 'k9_gece_disarida'],
-      [N, 'Telefonun titriyor. Eda yazıyor.']],
-      next: 'g9sohbet' },
+      [N, 'Bardaklardan birinin kapağı açılıyor; köpük tepsiye damlıyor.']],
+      next: 'i0c' },
 
     g9sohbet: { set: 'sokak', mood: 'gece', lines: [
       [N, 'Eda yirmi üçüncü kattan, masasının altından yazıyor.']],
@@ -112,6 +114,7 @@ export const bolum9 = {
       [N, 'Hakan Bey bir dilim pizzayı kâğıt tabağa koyup sana uzatıyor. Mantarlı. Sucuklu söylemişlermiş, yanlış gelmiş.'],
       ['hakan', 'Bak ne diyeceğim. Netra her ay yüz kişilik toplantılar yapıyor. Kahveyi sizden alalım. Kurumsal sipariş, her hafta.'],
       ['hakan', 'Kafeye iyi gelir. Sana da iyi gelir. Çarşambaya kadar düşünürsün.'],
+      [N, 'Önlüğün cebinden bir paket peçete sarkıyor; vapurdaki kızın bıraktığı. Hakan Bey bir an ona bakıyor.', 'kiz_koru'],
       [N, 'Hakan Bey bunu herkesin önünde, yüksek sesle söylüyor. Eda masasında başını kaldırıyor; Sarp ekranından gözünü ayırmıyor.']],
       ipucu: 'Hakan Bey sana bir müşteri veriyor. Karşılığında çarşamba günü bir şey isteyecek.',
       choices: [
@@ -161,16 +164,19 @@ export const bolum9 = {
     i4: { set: 'kafe', mood: 'gece', on: ['yusuf', 'hakan'], soru: 'Hakan Bey’e ne diyorsun?', lines: [
       [N, 'Saat on ikiye yirmi kala kepengin altından bir el uzanıyor. Hakan Bey eğilip içeri giriyor; ceketi omzunda, kravatı gevşek.'],
       ['hakan', 'Hesabı yukarı yollamayın, ben öderim. Kendi kartımla. Şirket kartı bu gece çok yoruldu.'],
+      [N, 'Kapının önünde Müdür başını kaldırıyor. Hakan Bey eğilip köpeğin başını okşuyor; Müdür hırlamıyor ama kuyruğunu da sallamıyor.'],
       [N, 'Yusuf’a kartını uzatıyor. Sonra sana dönüyor; bir aydır ilk kez seni ofisin dışında, bu kadar yakından görüyor.'],
       ['hakan', 'Biliyor musun, bu çeyrek bitti. Yarından sonra her şey normale döner. Sen de dönersin. Herkes döner.'],
       [N, 'Yusuf’un kasası fişi basıyor. Kâğıdın üstünde Hakan Bey’in adı ve saat: 23.40.']],
       ipucu: 'Hakan Bey bu gece kendini kazanmış sanıyor. Ona bunu düşündürmek de bir hamledir.',
       choices: [
         { t: '“Görüşürüz çarşamba Hakan Bey.” Başka bir şey deme.', to: 'i4b', set: 'hakan_gece_sus' },
-        { t: '“Siz dönersiniz Hakan Bey. Ben dönmeyeceğim.”', to: 'i4b', set: 'hakan_gece_soz' }] },
+        { t: '“Siz dönersiniz Hakan Bey. Ben dönmeyeceğim.”', to: 'i4b', set: 'hakan_gece_soz' },
+        { t: '“Ocakta Fırat’taki ilk kapanışınız da böyle mi olacak?”', to: 'i4b', set: ['hakan_gece_soz', 'hakan_firat_vur'], if: 'dosya_foto' }] },
 
     i4b: { set: 'kafe', mood: 'gece', on: ['yusuf'], lines: [
       [N, 'Hakan Bey gülümsüyor, fişi almadan çıkıyor. Yusuf fişi katlayıp sana uzatıyor: “Hakan Akın, 23.40.”', 'hakan_gece_sus'],
+      [N, 'Hakan Bey’in yüzünden renk çekiliyor. “Kim söyledi?” diyor, sesi spiker sesi değil. Cevap beklemeden kepengin altından çıkıyor.', 'hakan_firat_vur'],
       [N, 'Hakan Bey bir an kapıda duruyor. “Göreceğiz,” diyor. Fişi almayı unutuyor. Yusuf fişi sana uzatıyor: “Hakan Akın, 23.40.”', 'hakan_gece_soz'],
       [N, 'Kapanıştan yarım saat sonra Hakan Bey LinkedIn’de bir fotoğraf paylaşıyor: “Gece yarısı bile birlikteyiz! Rekor kapanış.” Saati kendi yazmış.'],
       [N, 'Fotoğrafın köşesinde siyah bir önlüğün yarısı görünüyor. Senin önlüğün.', 'k9_gece_gir'],
@@ -181,14 +187,18 @@ export const bolum9 = {
       [N, 'Büyükdere’de, durağın önünde biri arkandan koşuyor. Sarp. Ceketini koluna atmış, kravatı yine cebinde.'],
       ['sarp', 'Hakan Bey çıkarken bana “Yarın konuşuruz,” dedi. Yarın konuşuruz ne demek biliyorsun.', 'sarp_red'],
       ['sarp', 'Girdim. Altmışını da girdim. Eda ağladı, ben ağlamadım. Bilmiyorum bu iyi mi kötü mü.', 'sarp_girdi'],
+      [N, '“Annem seninle konuşmuş,” diyor. “Doğruyu söylemişsin. Bu akşam evden çıkarken bana ‘Kendi adınla yalan yazma’ dedi.”', 'sarp_anne_dogru'],
       [N, 'Sarp’ın elleri titriyor. Bir sigara yakmak istiyor ama sigarası yok; hiç olmamış.'],
       ['sarp', 'Çarşamba sen o masaya oturacaksın. Ben ne yapayım? Ofiste oturup bekleyeyim mi?']],
       ipucu: 'Sarp’ı çarşambaya çağırırsan Hakan Bey onu da orada görür.',
       choices: [
-        { t: '“Gel. Koridorda dur, yeter. Yalnız olmadığımı görsünler.”', to: 'g9kanit', set: 'sarp_gelsin', guven: { sarp: +1 } },
-        { t: '“Ofiste ol Sarp. Bunu senin yerine ben taşıyacağım.”', to: 'g9kanit', set: 'sarp_kalsin' }] },
+        { t: '“Gel. Koridorda dur, yeter. Yalnız olmadığımı görsünler.”', to: 'i4h', set: 'sarp_gelsin', guven: { sarp: +1 } },
+        { t: '“Ofiste ol Sarp. Bunu senin yerine ben taşıyacağım.”', to: 'i4h', set: 'sarp_kalsin' }] },
 
     g9kanit: { set: 'ev', mood: 'gece', on: ['deniz'], lines: [
+      [N, 'Hülya Hanım “Sağ olun,” diyor ve kapatıyor. Telefon ekranında çaydanlığın sesi kesilmeden önceki son saniye kalıyor.', 'hulya_kisa'],
+      [N, 'Hülya Hanım bir süre susuyor, sonra ağlamaya başlıyor; ama sesi gülüyor gibi. “Biliyordum,” diyor. “Benim oğlum.”', 'hulya_iyi'],
+      [N, 'Hülya Hanım derin bir nefes alıyor. “Kızmam,” diyor. “Ben de bir müdürün dediğini yaptım bir kere. Sonra kendime kızdım. Ona kızmam.”', 'hulya_zor'],
       [N, 'Gece yarısını yirmi geçe eve giriyorsun. Deniz uyumamış, mutfak masasında seni bekliyor.'],
       ['deniz', 'Ne oldu? Bana bir şey göster. Bu geceden elinde ne var?']],
       ipucu: 'Bu gecenin delili Hakan Bey’in kendi eliyle yazdığı saat.',
@@ -205,6 +215,10 @@ export const bolum9 = {
       [N, 'Saat yarımda Nermin Hanım arıyor. Uyumadığını söylüyor; “Kapanış gecesi uyuyan avukat, ertesi gün uyanmaz,” diyor.'],
       [N, '“Elinizde ne varsa şimdi bana gönderin. Sabaha kadar beklerseniz, siz de kendinize bir şey söylemeye başlarsınız.”'],
       [N, 'Fişin fotoğrafını, Hakan Bey’in paylaşımını ve gecenin notlarını hazırlıyorsun. Bir de içeride gördüklerini.', 'k9_gece_gir'],
+      [N, 'Ramazan Abi’nin defterinin fotoğrafı da var: “Av. K. Sayın, 23.15.” Netra’nın avukatı kapanış gecesi yukarıdaymış.', 'ramazan_foto'],
+      [N, 'Burcu Hanım’ın asansördeki dosyası aklına geliyor: “Fesih Listeleri, Eylül.” Bunu fotoğraflamadın; ama gördün.', 'burcu_gece_sor'],
+      [N, 'İhtarnameye eklenen o beyan aklına geliyor; kendi imzanla. Bu gece çekilen her fotoğraf, o cümleyi biraz daha yalanlıyor.', 'beyan_imza'],
+      [N, 'Ramazan Abi’nin iki parmağı aklında: on bir on beş. Fotoğraf yok, ama saat sende.', 'ramazan_unut'],
       [N, 'Eda’nın fotoğrafları da telefonunda. Eda’nın adı fotoğrafların üstünde yazmıyor, ama dizinin göründüğü bir kare var.', 'delil_kasim']],
       ipucu: 'Nermin Hanım her şeyi ister. Ama bir dostunun dizinin göründüğü bir fotoğraf, bir avukatın dosyasında da durur.',
       choices: [
@@ -269,7 +283,55 @@ export const bolum9 = {
       [N, 'Baban bir süre susuyor. Sonra “Hadi,” diyor ve telefonu annene veriyor.'],
       [N, 'Gece Kerem Sayın’dan bir mail geliyor: “Hakan Akın yarınki toplantıya bizzat katılacaktır. Yeni bir önerimiz olacak.”'],
       [N, '“Paylaşımınızın ekran görüntüleri dosyaya eklenmiştir,” diye bitiyor mail.', 'k9_ifsa_yayinla'],
+      [N, 'Sarp’tan gece üçte tek satır geliyor: “Annem sarıldı.”', 'hulya_iyi'],
+      [N, 'Sarp’tan gece üçte tek satır geliyor: “Annem kızmadı. Bu daha zor.”', 'hulya_zor'],
+      [N, 'Telefonunun şarjı yüzde dörde inmiş. Fişe takmıyorsun.'],
       [N, 'Deniz ışığı kapatırken soruyor: “Uyuyabilecek misin?” Cevap vermiyorsun. Pencerenin önünde tomurcuk açılmak üzere.']],
-      son: true, gelecek: 'Yarın sabah on. Çağlayan, dört numaralı oda. Hakan Bey de orada olacak.' }
+      son: true, gelecek: 'Yarın sabah on. Çağlayan, dört numaralı oda. Hakan Bey de orada olacak.' },
+
+    // ---- genişletme (2026-12): asansörde Burcu Hanım, Ramazan Abi'nin defteri, Hülya Hanım'ın telefonu
+    i0c: { route: [['k9_gece_gir', 'i0g'], ['', 'i0w']] },
+
+    i0g: { set: 'ofis', mood: 'gece', soru: 'Burcu Hanım’a ne diyorsun?', lines: [
+      [N, 'Asansörün kapısı on beşinci katta açılıyor. Burcu Hanım biniyor, elinde bir dosya. Topuzu dağınık, gözlüğü alnında.'],
+      [N, 'Seni önlükle, elinde on iki latteyle görünce dosyayı göğsüne bastırıyor. Kapı kapanıyor.'],
+      [N, '“Ben bu gece burada değilim,” diyor, düğmelere bakarak. “İK kapanışa katılmaz. Bir kâğıt unutmuştum, o kadar.”'],
+      [N, 'Ekranda kat numaraları değişiyor: on altı, on yedi, on sekiz.']],
+      ipucu: 'Burcu Hanım bu gece kendini görünmez sanıyor. Onu görmüş olmak da bir şeydir.',
+      choices: [
+        { t: '“Ben de burada değilim Burcu Hanım.”', to: 'i0g2', set: 'burcu_gece_sus' },
+        { t: '“Siz de mi görmeye geldiniz?”', to: 'i0g2', set: 'burcu_gece_sor' }] },
+
+    i0g2: { set: 'ofis', mood: 'gece', lines: [
+      [N, 'Burcu Hanım ilk kez sana bakıp gülümsüyor. Yirmi birinci katta iniyor; kapı kapanırken “İyi geceler,” diyor, noktalı virgülsüz.', 'burcu_gece_sus'],
+      [N, 'Burcu Hanım cevap vermiyor. Yirmi birinci katta iniyor. Kapı kapanmadan dosyanın sırtını görüyorsun: “Fesih Listeleri, Eylül.”', 'burcu_gece_sor'],
+      [N, 'Asansör yirmi üçüncü katta duruyor. İçeriden pizza kokusu ve Hakan Bey’in kahkahası geliyor.']],
+      next: 'g9sohbet' },
+
+    i0w: { set: 'kafe', mood: 'gece', on: ['yusuf'], soru: 'Ramazan Abi’ye ne diyorsun?', lines: [
+      [N, 'Yusuf tepsiyle karşıya geçtikten on dakika sonra Ramazan Abi kafenin camını tıklatıyor. Termosu boş, gözü kepenkte.'],
+      [N, '“Yukarıda kalabalık,” diyor. “Hakan Bey, Sarp Bey, finanstan iki kız. Bir de avukat geldi, genç olan. Kerem Bey. On biri on beş geçe.”'],
+      [N, '“Avukat kapanışa gelir mi?” diye soruyor kendi kendine. “Yirmi yıldır görmedim.”'],
+      [N, 'Ramazan Abi defterini koltuğunun altına sıkıştırmış. Kapağında çay lekesi var.']],
+      ipucu: 'Bir saat ve bir isim. Ramazan Abi bunu kime söyleyeceğini sana bırakıyor.',
+      choices: [
+        { t: '“Abi, o satırın fotoğrafını çekebilir miyim?”', to: 'i0w2', set: 'ramazan_foto' },
+        { t: '“Sağ ol abi. Sen bunu bilmiyorsun, ben de duymadım.”', to: 'i0w2', set: 'ramazan_unut' }] },
+
+    i0w2: { set: 'kafe', mood: 'gece', on: ['yusuf'], lines: [
+      [N, 'Ramazan Abi defteri açıp tezgâhın üstüne koyuyor ve arkasını dönüyor. Satır net: “Av. K. Sayın, Netra, 23.15, kat 23.”', 'ramazan_foto'],
+      [N, 'Ramazan Abi başını sallıyor, termosunu alıp gidiyor. Ama kapıda dönüp iki parmağını kaldırıyor: on bir on beş.', 'ramazan_unut'],
+      [N, 'Yusuf nefes nefese geri geliyor. “Hocam yukarısı pizza kokuyor,” diyor. “Bir de korku.”']],
+      next: 'g9sohbet' },
+
+    i4h: { set: 'sokak', mood: 'gece', soru: 'Hülya Hanım’a ne diyorsun?', lines: [
+      [N, 'Sarp metrobüse biniyor. Kapı kapanır kapanmaz telefonun çalıyor; kayıtlı olmayan bir numara.'],
+      [N, '“Ben Hülya,” diyor bir ses. “Sarp’ın annesi. Numaranızı Yusuf Bey’den aldım. Sarp telefonunu açmıyor.”'],
+      [N, '“Bir şey oldu mu? Size ne soracağımı bile bilmiyorum.” Arkada bir çaydanlık ötüyor.']],
+      ipucu: 'Bu gece Sarp’ın ne yaptığını annesine ilk sen anlatacaksın. Ya da anlatmayacaksın.',
+      choices: [
+        { t: '“Sarp bu gece doğru olanı yaptı. Gelince sarılın.”', to: 'g9kanit', set: 'hulya_iyi', if: 'sarp_red' },
+        { t: '“Sarp bu gece zor bir şey yaptı. Ona kızmayın.”', to: 'g9kanit', set: 'hulya_zor', if: 'sarp_girdi' },
+        { t: '“Metrobüste, eve geliyor. Gerisini o anlatsın.”', to: 'g9kanit', set: 'hulya_kisa' }] }
   }
 };

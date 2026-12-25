@@ -45,7 +45,8 @@ export const bolum10 = {
       [N, 'İki Aralık, çarşamba, sabah altı buçuk. Pencerenin önünde Bütçe çiçek açmış. Altı yılda bir kez bile açmamıştı; tepesinde pembe, küçük bir çiçek.'],
       [N, 'Deniz yatak odasında uyuyor. Bodrum’a gitmesine bir ay var.', 'deniz_bodrum_git'],
       [N, 'Yusuf kafeyi yedi buçukta açacak. Bugün kafeye uğramayacaksın; ilk kez.'],
-      [N, 'Annenin bıraktığı tarhananın son kaşığı tencerenin dibinde duruyor.']],
+      [N, 'Annenin bıraktığı tarhananın son kaşığı tencerenin dibinde duruyor.'],
+      [N, 'Nevzat Bey’in lacivert kravatını çekmeceden çıkarıyorsun. Düğümü bu sefer ilk denemede oluyor.', 'nevzat_kravat']],
       ipucu: 'Bu sabah kimi uyandırdığın, akşam kimin yanında olacağını değiştirir.',
       choices: [
         { t: 'Deniz’i uyandır, çiçeği göster.', to: 'g10sohbet', set: 'son_cicek', guven: { deniz: +1 } },
@@ -72,6 +73,8 @@ export const bolum10 = {
       [N, 'Çağlayan Adliyesi. Koridorlar insanlarla, ellerinde dosyalarla dolu. Bir köşede simit satan adam bağırmıyor, sadece bekliyor.'],
       [N, 'Hasan Bey seni tanıyor ve tepsisinden bir simit uzatıyor. “Ne istediğini biliyor musun bu sefer?” diye soruyor.', 'simit_hasan'],
       [N, 'Sarp da koridorda, duvara yaslanmış. Gece söz vermişti; gelmiş.', 'sarp_gelsin'],
+      [N, 'Sarp’ın elinde folyoya sarılı bir paket var. “Annem gönderdi,” diyor. “Börek. Masada aç kalmasın diye.”', 'hulya_iyi'],
+      [N, 'Kapının yanında Gül Hanım oturuyor, kucağında bir file mandalina. Nermin Hanım onu da çağırmış.', 'gul_numara'],
       [N, 'Dört numaralı odanın önünde Eda bekliyor. Sarp kravatsız; gözleri uykusuz.', 'sarp_red'],
       ['eda', 'Bak, düşündüm. Ben içeri girip konuşurum. Listenin üç hafta önce hazır olduğunu, adının sonradan eklendiğini söylerim. Bordroda tarihi var.'],
       ['eda', 'Hakan zaten biliyor senin yanında olduğumu. Kaybedecek bir şeyim kalmadı.', 'k5_ref_eda'],
@@ -90,6 +93,7 @@ export const bolum10 = {
       [N, 'Seni görünce elini cebinden çıkarmıyor. “Bu makine hiç çalışmıyor mu?” diyor.'],
       ['hakan', 'Kızım kabul aldı. Amsterdam. Dün gece haber geldi.'],
       [N, 'Vapurda kızından bahsederken sesi aynı şekilde incelmişti.', 'hakan_kiz_iyi'],
+      [N, 'Hakan Bey sana bakmadan ekliyor: “Ocakta ben de yeni bir yere geçiyorum. Duymuşsundur.” Duydun; Orhan Bey’in masasında okudun.', 'hakan_firat_vur'],
       [N, 'Makinenin tam nereye vurulursa çay verdiğini bir aydır biliyorsun. Burcu Hanım göstermişti.']],
       ipucu: 'Bir bardak çay kimseyi affettirmez. Ama masanın havasını değiştirir.',
       choices: [
@@ -208,7 +212,9 @@ export const bolum10 = {
       [N, 'Sarp ekip lideri kalıyor. İlk iş İptaller sayfasını pazartesi raporunun en önüne koyuyor.', 'sarp_red'],
       [N, 'Yedi Aralık’ta Fırat’ın turnikesinden geçiyorsun. Kartın yeşil kordonlu.', 'k8_firat_kabul'],
       [N, 'Fırat’ı reddetmiştin. Ocakta Pınar Hanım bir kez daha arıyor; bu kez Orhan Bey’in notu yok.', 'k8_firat_ret'],
-      [N, 'Haziranda düğün var. Deniz avizeyi kendisi seçiyor.', 'k4_dugun_ayni']],
+      [N, 'Haziranda düğün var. Deniz avizeyi kendisi seçiyor.', 'k4_dugun_ayni'],
+      [N, 'Masa üçte Yusuf oturacak. Hakan Bey’in satırını o gece metrobüste silmiştin.', 'davet_hakan_sil'],
+      [N, 'Nevzat Bey’in kravatını ona geri götürüyorsun. Lojistik firmasının kapısında, iş önlüğüyle karşılıyor seni. “Takın,” diyor, “bir dahakine.”', 'nevzat_kravat']],
       next: 'e_hak' },
 
     s_eda: { set: 'resmi_daire', on: ['eda'], lines: [
@@ -252,7 +258,8 @@ export const bolum10 = {
       [N, 'Kaporayı Deniz’le birlikte göndermiştiniz. Tuğla duvarı Deniz kendi elleriyle temizliyor.', 'k8_kapora_deniz'],
       [N, 'Fırat’ı reddetmiştin. Her sabah yedi buçukta kepengi Yusuf’la birlikte kaldırıyorsun.', 'k8_firat_ret'],
       [N, 'Fırat’ı kabul etmiştin. Bir hafta sonra Pınar Hanım’a istifa mektubunu kendi elinle götürüyorsun; kurabiyesinden bir tane alıyorsun.', 'k8_firat_kabul'],
-      [N, 'Rıza Bey Edremit’ten devir için geliyor. Saati yedi dakika geri bırakmanızı şart koşuyor.']],
+      [N, 'Rıza Bey Edremit’ten devir için geliyor. Saati yedi dakika geri bırakmanızı şart koşuyor.'],
+      [N, 'Askıda çay kavanozunda kırk bir fiş vardı. Devirden sonraki ilk sabah kırk ikinci fişi sen bırakıyorsun.', 'riza_soz']],
       next: 'e_kafe' },
 
     s_imza: { set: 'iskele', lines: [
