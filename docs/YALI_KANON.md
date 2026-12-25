@@ -48,6 +48,64 @@ Her sondan önce x_* düğümü oyuncunun büyük kararlarını adıyla anar.
 - Kenan Bekir'den aldığı parayı şirketin kırk iki işçisinin maaşına harcadı.
 - 4. bölüm hatası giderildi: Rıfat'ın defteri artık anlatıcıdan okunur. 9. bölümde konuşan herkes sahnede.
 
+### Genişletme (2026-12, ikinci geçiş: 2-10. bölümler 2.200+ kelime)
+Omurga, büyük kararlar, sonlar ve kilitleri değişmedi. 1. bölüm hiç değişmedi (seslendirilmiş). 2. bölümün karar yapısı test/yali.test.js'e
+sabit olduğu için ona yalnızca 1. bölüm bayraklarına bağlı anlatıcı satırları eklendi (k3y, k5a, k5b, k5h, k2, k6b, k7b); yeni seçim yok.
+Yeni yan kişiler yalnızca anlatıcı satırında geçer: Ferit Bey (yan yalının sahibi), yan yalının çocuğu, vapurdaki teyze, postacı,
+Çağlayan'daki genç kadın. 8. bölüme hatice_kucuk cast'ı eklendi (3. bölümdeki tanım).
+Kanon eklemeleri: 1984'te Müzeyyen kasaya Cevdet'e “açma” diye bir zarf koymuştu (içinde cumartesi için tek kişilik Edirne bileti);
+genç garson Yaşar'ı o gece Cevdet kurtarmış olabilir (Balıkçı Yaşar'ın borcu); Rıfat 1984 baskınının küpürünü saklamış (krupiye Vahap Ş.,
+bugün Nevzat'ın şoförü); Nadide Hanım'ın kapısının arkasında “Saliha ve Hatice, 1967” fotoğrafı; Hatice'nin boynundaki ince zincir
+1984'te Müzeyyen'in (i_kiz_zincir ile); Kenan denizden bir şişeyle “Ben yakmadım” yazdı; Perihan'ın elindeki kredi dosyası sigortanın
+devrinin on ay önce Bekir'e yapıldığını gösterir; Nevzat j_nevzat_vahap ile satırı Vahap'a yazdırdığını itiraf eder.
+
+| Bölüm | Yeni sahne (düğüm) | Bayraklar | Nerede karşılık bulur |
+|---|---|---|---|
+| 3 | c1s Selim Kuzguncuk'taki kapıda | c3_selim_bekle / _birak / _not | c1t, c7m, 4. d4 Nadide'nin anlattığı |
+| 3 | c2 kasadaki “açma” zarfı | c_kasa_ac / _birak / _al | c2l, c10, 4. d1b Kenan, 8. i8 babaanne |
+| 3 | c3c taksici lavantalı hanımı anlatır | c_taksi_sor / _sus / _bekle | c3d, c6t, c10 |
+| 3 | c5y garson Yaşar ve kayıp fiş | c_yasar_kefil / _sus / _bahsis | 6. y1 ve f9 Yaşar, 8. i5 Müzeyyen camın ardından görür |
+| 3 | c7h babaannenin eşyaları, menekşeli mendil | c_bugun_mendil / _komodin / _kokla | c7m, 4. d1 |
+| 4 | d1v hastanenin veznesi | d_hastane_ode / _kenan / _sure | d1w, 5. e1e |
+| 4 | d2c icra tebligatı | d_teblig_imza / _kapi / _cay | d2d, d7 Kenan |
+| 4 | d3k Rıfat'ın sakladığı küpür | d_kupur_al / _selim / _birak | d3l, d9 Selim'in cevabı, 6. t1v, 7. h4n Vahap |
+| 4 | d5f kapının arkasındaki fotoğraf | d_saliha_sor / _ver / _sus | d5g, d6b, 8. i8c |
+| 4 | d6v vapurdaki teyze | d_vapur_ilan / _sor / _inkar | d6w, d9, 5. e6a, 9. j2m kazıklar |
+| 4 | d6x Nevzat'ın orkidesi | d_orkide_iade / _salon / _deniz | d6y, d8 Kenan, 5. e6a, 8. i9 |
+| 5 | e1e refakatçi kartı | e_refakat_hatice / _selim / _sen | e1f, e5b, 6. f1 |
+| 5 | e1g kumda Kenan'ın kol düğmesi | e_dugme_komiser / _cep / _foto | e1h, e8, 6. f0b, 7. h4m, 9. j3 |
+| 5 | e2c Çağlayan'da ağlayan kadın | e_kadin_yardim / _perihan / _gec | e2d, e3 sıra, e5b |
+| 5 | e4c Bekir'in telefonu | e_bekir_soyle / _komiser / _kapat | e4d |
+| 5 | e5c Hatice gümüşleri kulübeye saklamak ister | e_gumus_sakla / _birak / _bardak | e5d, e6 Nurten Hanım, e8, 6. f0b, 7. h8 |
+| 5 | e6a Nevzat bahçe kapısında | e_nevzat_esik / _selim / _el | e6b0, 7. h4n, 8. i9 |
+| 6 | f0n Kuzguncuk'taki kilit (Nadide Hanım) | f_nadide_polis / _bekle / _tasi | f0p, f10, 7. h8y |
+| 6 | t1v barın arkasında krupiye fotoğrafı | f_krupiye_sor / _foto / _cevir | t4b, 7. h4n, 9. j2m |
+| 6 | y1b Yaşar iskelede nöbet (yalnızca f_yasar_sor) | f_yasar_nobet / _git | y2, y4, 7. h4m |
+| 6 | y3u Perihan'ın arabası sahil yolunda | f_perihan_cam / _ara / _bos | y3v, 7. h6, 9. j6 |
+| 7 | h4x yan yalının çocuğunun videosu | h_video_al / _komiser / _yok | h4y, h6, h7 |
+| 7 | h4z denizden şişe: “Ben yakmadım” | h_not_cep / _komiser / _su | h5, h6, 8. i8h, 9. j3b ve j5b |
+| 7 | h5k Pamuk (Hatice'nin kedisi) | h_kedi_komsu / _sende / _foto | h5l, h8b, 9. j8p |
+| 7 | h8x doktor babaanneye ne söylesin | h_dr_soyle / _bekle / _yalan | h8y, h10, 8. i1 |
+| 7 | h8k Ferit Bey'in duvarı | h_komsu_police / _soz / _avukat | h8l, 9. j5f |
+| 7 | h9x kurtarılanın yeri (k7 kararının karşılığı) | h_esya_goster / _emanet / _hatice | h10, 8. i1 |
+| 8 | i0h koridorda Hatice (k7 şüphe kararının karşılığı) | i_hatice_ozur / _sor / _otur | i0i, 9. j4c |
+| 8 | i2h Müzeyyen ve on yedi yaşındaki Hatice | i_kiz_palto / _kilit / _zincir | i2i, i8c, 9. j9, 10. m3b |
+| 8 | i3t aynı taksi, Müzeyyen'in gözünden | i_esarp / i_sofor_para / i_sofor_acik | i3u, i7 |
+| 8 | i6v Vahap ikinci kapının bedelini ister | i_vahap_ode / _red / _soz | i8 babaanne |
+| 8 | i8h yangından babaanneye ne getirdin | i_ver_not (h_not_cep) / _defter / _kedi / _yok | i8i |
+| 8 | i8k komiser kırk üç numarayı sorar | i_komiser_numara / _yok / _pazarlik | i8l, 9. j5b |
+| 8 | i8m Selim bahçe kapısında | i_selim_yanimda / _araba / _git | i8n, i9, 9. j1 |
+| 9 | j2m Nevzat giderken | j_nevzat_olcu / _vahap / _davet / _iyi | j2n, j9, 10. m4s ve m5 |
+| 9 | j3h Rıfat'ın hırkası | j_hirka_rifat / _sen / _yok | j3i, j5 babaanne, j9 |
+| 9 | j4c şafakta Hatice ve Kenan | j_hatice_once / _sofra / _kenan | j4d, j9 |
+| 9 | j5d tekerlekli sandalyeyi kim itecek | j_iten_kenan / _hatice / _sen | j9 |
+| 9 | j5f sofranın masası | j_ferit_davet / j_masa_mahzen / j_masa_tezgah | j5g, j9 |
+| 9 | j7p Perihan'ın kredi dosyası | j_devir_kenan / _komiser / _neden | j7q |
+| 9 | j8p Pamuk sofrada | j_kedi_cim / _tabak / _sandalye | j9 |
+| 10 | m2e kurtarılan şeyin yeri (vasiyet okunduktan sonra) | m_esya_salon / _hatice / _mahzen / _yak | m2f, m3b |
+| 10 | m4s Vahap'ın yazılı ifadesi | m_sayfa_selim / _dosya / _sakla | m4t, m5 |
+10. bölümdeki yeni seçimler güven değiştirmez (sonların kilitleri olduğu gibi kalsın diye).
+
 ## (Eski) Güven ölçerleri
 selim, kenan, hatice, muzeyyen (0-5, değişmemişse 2). Koşul: 'hatice>=3'.
 

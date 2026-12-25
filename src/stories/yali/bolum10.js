@@ -78,10 +78,31 @@ export const bolum10 = {
       [N, 'Kâğıt mahkemede Nevzat’ın aleyhine kullanılabilir. Ya da burada, bu sofrada bitebilir.']],
       ipucu: 'Yırtarsan kırk yıl burada kapanır. Dosyaya koyarsan bir mahkeme onu okuyacak.',
       choices: [
-        { t: 'Kâğıdı ikiye yırt ve Nevzat’ın önüne koy.', to: 'm3', set: 'k10_kagit_yirt', guven: { muzeyyen: +1, hatice: +1 }, toast: 'Nevzat iki yarıyı katlayıp cebine koydu.',
+        { t: 'Kâğıdı ikiye yırt ve Nevzat’ın önüne koy.', to: 'm2e', set: 'k10_kagit_yirt', guven: { muzeyyen: +1, hatice: +1 }, toast: 'Nevzat iki yarıyı katlayıp cebine koydu.',
           buyuk: 'Babaannenin kırk yıllık kâğıdını yırttın. O hesap bu sofrada kapandı.' },
-        { t: 'Kâğıdı dosyaya koy: “Bunu bir hâkim okusun.”', to: 'm3', set: 'k10_kagit_dosya', guven: { selim: +1, kenan: +1 }, toast: 'Nevzat başını salladı. Şaşırmadı.',
+        { t: 'Kâğıdı dosyaya koy: “Bunu bir hâkim okusun.”', to: 'm2e', set: 'k10_kagit_dosya', guven: { selim: +1, kenan: +1 }, toast: 'Nevzat başını salladı. Şaşırmadı.',
           buyuk: 'Babaannenin kâğıdını mahkeme dosyasına koydun. Nevzat’ın kırk yılı bir hâkimin önüne gidecek.' }] },
+
+    m2e: { set: 'bahce', mood: 'normal', on: ['hatice', 'kenan'], lines: [
+      [N, 'Sofra kalkarken yangından kurtardığın şeye bakıyorsun. Vasiyet okundu; artık neyin kime ait olduğu belli, ama kimse ilk adımı atmıyor.'],
+      [N, 'Babaannenin defterleri çimenin üstünde kurumuş. Vasiyet açık: “Defterlerim yakılsın.” Ateşten kurtardığın şeyi şimdi ateşe vermen isteniyor.', 'k7_kurtar_defter'],
+      [N, 'Dedenin portresi bahçe duvarına dayalı. Yüzü kararmış tuvalin ortasında hâlâ sakin.', 'k7_kurtar_portre'],
+      [N, 'Piyano çimenin üstünde. Vasiyete göre Hatice’nin: çalmasın, tozunu alsın.', 'k7_kurtar_piyano'],
+      [N, 'Tapu cebinde. Malik hanesinde Rıfat’ın adı; vasiyetten sonra Hatice’nin olacak.', 'k7_kurtar_tapu'],
+      [N, 'Hatice tabakları topluyor, Kenan sandalyeleri. İkisi de bir an durup sana bakıyor.']],
+      ipucu: 'Yangından kurtulan tek şeyin bu evde nerede duracağı, evin yeniden nasıl kurulacağını da gösterir.',
+      choices: [
+        { t: 'Yanmış salonun duvarına, eski yerine koy.', to: 'm2f', set: 'm_esya_salon' },
+        { t: 'Hatice’ye ver: “Bu evin ilk eşyası senden başlasın.”', to: 'm2f', set: 'm_esya_hatice' },
+        { t: 'Mahzene indir. Yangının uğramadığı tek yer orası.', to: 'm2f', set: 'm_esya_mahzen' },
+        { t: 'Defterleri sobaya at. Vasiyet vasiyettir.', to: 'm2f', if: 'k7_kurtar_defter', set: 'm_esya_yak' }] },
+
+    m2f: { set: 'bahce', mood: 'normal', on: ['hatice', 'kenan'], lines: [
+      [N, 'Kenan’la birlikte kurumuş duvarın önüne taşıyorsunuz. Kül kokan salonda kırk yıllık tek şey o; odanın bütün boşluğu ona bakıyor.', 'm_esya_salon'],
+      [N, 'Hatice bir an duraksıyor, sonra iki eliyle alıyor. “Bunu ben taşırım” diyor. Kimse ona yardım etmeye kalkmıyor.', 'm_esya_hatice'],
+      [N, 'Mahzenin serinliği yüzüne vuruyor. Düğün şaraplarının yanına bırakıyorsun; kırk yıl orada bekleyen şeylerin arasına bir tane daha.', 'm_esya_mahzen'],
+      [N, 'Defterler kulübenin sobasında tek tek tutuşuyor. Babaannen pencereden duman görmüyor; görse de bir şey demezdi.', 'm_esya_yak'],
+      [N, 'Saat üçe geliyor, güneş karşı kıyıya dönmüş. Yokuştan icra memurunun arabası çıkıyor.']], next: 'm3' },
 
     m3: { set: 'yali', bolum: 'Yanmış yalı · 15.00', mood: 'gece', on: ['memur'], lines: [
       [N, 'Öğleden sonra icra memuru Nurten Hanım yanmış salonda, avizenin iskeletinin yanında duruyor.'],
@@ -104,6 +125,8 @@ export const bolum10 = {
 
     m3b: { set: 'yali', mood: 'gece', on: ['memur', 'hatice'], lines: [
       [N, 'Hatice salonun kapısında duruyor. Önlüğü yok, elleri ne yapacağını bilmiyor.'],
+      [N, 'Elleri sonunda boynundaki ince zincire gidiyor. Kırk yıl önce bir gece Hanımının onun avucuna bıraktığı zincir.', 'i_kiz_zincir'],
+      [N, 'Kurtardığın şey Hatice’nin kollarında; bırakacak yer arıyor ama bırakmıyor.', 'm_esya_hatice'],
       [N, 'Perihan’ın akşam yazdığı dilekçe dosyanın en üstünde. İlk sayfada ölü adamın vekâleti ve Kenan’ın fotoğrafları var.', 'k9_perihan_anlas'],
       ['memur', 'Kim imzalıyor?']],
       ipucu: 'Hatice imzalarsa ev onun olur, kâğıtta da. Sen imzalarsan yük senin olur.',
@@ -132,22 +155,41 @@ export const bolum10 = {
       [N, 'İki kâğıt elinde. Hatice’nin gözü kâğıtta, babaannen yukarıda, kulübede bekliyor.']],
       ipucu: 'Bu kâğıdı kime verirsen kırk yılın sözü ona geçer.',
       choices: [
-        { t: 'Hatice’ye ver.', to: 'm5', set: 'm_evlat_hatice', adim: 'y10_miras.sandik', guven: { hatice: +1 } },
-        { t: 'Babaanneye götür.', to: 'm5', set: 'm_evlat_babaanne', adim: 'y10_miras.sandik', guven: { muzeyyen: +1 } },
-        { t: 'İkinci dibe geri koy.', to: 'm5', set: 'm_evlat_sandik', adim: 'y10_miras.sandik', guven: { kenan: +1 } }] },
+        { t: 'Hatice’ye ver.', to: 'm4s', set: 'm_evlat_hatice', adim: 'y10_miras.sandik', guven: { hatice: +1 } },
+        { t: 'Babaanneye götür.', to: 'm4s', set: 'm_evlat_babaanne', adim: 'y10_miras.sandik', guven: { muzeyyen: +1 } },
+        { t: 'İkinci dibe geri koy.', to: 'm4s', set: 'm_evlat_sandik', adim: 'y10_miras.sandik', guven: { kenan: +1 } }] },
 
     m4d: { set: 'mahzen', mood: 'gergin', on: ['hatice'], lines: [
       [N, 'Boynundaki anahtar sıcak. Mahzenin dibindeki demir kapının çapası, anahtarın başındaki çapayla aynı.'],
       [N, 'Kapının ardından hafif bir uğultu geliyor. Kırk yıldır bir motor rölantide bekliyor gibi.']],
       ipucu: 'Bu kapı yukarıdaki hiçbir hesabı kapatmaz. Ama başka bir şey açar.',
       choices: [
-        { t: 'Hatice’ye ver.', to: 'm5', set: 'm_evlat_hatice', adim: 'y10_miras.sandik', guven: { hatice: +1 } },
-        { t: 'Babaanneye götür.', to: 'm5', set: 'm_evlat_babaanne', adim: 'y10_miras.sandik', guven: { muzeyyen: +1 } },
+        { t: 'Hatice’ye ver.', to: 'm4s', set: 'm_evlat_hatice', adim: 'y10_miras.sandik', guven: { hatice: +1 } },
+        { t: 'Babaanneye götür.', to: 'm4s', set: 'm_evlat_babaanne', adim: 'y10_miras.sandik', guven: { muzeyyen: +1 } },
         { t: 'Anahtarı demir kapının kilidine sok.', to: 'x_deniz', set: 'k10_son_deniz', guven: { hatice: +1 },
           buyuk: 'Demir kapıyı açtın. Yukarıdaki her şey yukarıda kaldı.' }] },
 
+    m4s: { set: 'bahce', mood: 'gece', on: ['selim'], lines: [
+      [N, 'Mahzenden çıktığında hava kararmış; bahçe kapısında Selim bekliyor. Elinde katlanmış, mavi mürekkeple yazılmış bir sayfa var.'],
+      [N, 'Vahap’ın el yazısı. Bilirkişinin önünde söylediklerini kendi eliyle yazmış, altını imzalamış.', 'f_vahap_soz'],
+      [N, 'Selim’in eline bakıyorsun; sayfanın altında babasının imzası da var. “Satırı ben yazdırdım. N. A.”', 'j_nevzat_vahap'],
+      ['selim', 'Babam bu akşam iskelede seni bekliyor. Bunu ona göstermeden önce sana göstermek istedim.']],
+      ipucu: 'Bu sayfa Selim’in babasını da bağlıyor. Onunla ne yapacağın Selim’e kim olduğunu da söyler.',
+      choices: [
+        { t: 'Sayfayı Selim’in eline geri koy: “Bunu baban görsün, sen ver.”', to: 'm4t', set: 'm_sayfa_selim' },
+        { t: 'Sayfayı al, Perihan’ın dosyasına ekle.', to: 'm4t', set: 'm_sayfa_dosya' },
+        { t: '“Bunu kimse görmesin Selim. Babanı bir kâğıtla yenmek istemiyorum.”', to: 'm4t', set: 'm_sayfa_sakla' }] },
+
+    m4t: { set: 'bahce', mood: 'gece', on: ['selim'], lines: [
+      [N, 'Selim sayfayı dikkatle katlayıp gömleğinin cebine koyuyor. “Veririm” diyor. “Hayatımda ilk kez ona bir şey vereceğim.”', 'm_sayfa_selim'],
+      [N, 'Sayfa Perihan’ın dosyasının en üstünde. Selim dosyaya bakıyor, sonra sana; gözlerinde bir rahatlama var, bir de yorgunluk.', 'm_sayfa_dosya'],
+      [N, 'Selim bir süre susuyor. Sonra sayfayı ikiye katlayıp senin ceketinin cebine koyuyor. “Sende dursun” diyor. “Kimse görmesin ama dursun.”', 'm_sayfa_sakla'],
+      [N, 'İskelede bir bastonun tahtaya vuruşu duyuluyor. Selim babasının sesini tanıyıp başını o yana çeviriyor.']], next: 'm5' },
+
     m5: { set: 'iskele', bolum: 'İskele · Akşam', mood: 'gece', on: ['nevzat'], lines: [
       [N, 'Akşam iskelede Nevzat seni bekliyor. Babaya, çakıyla kazınmış küçük bir N harfinin üstüne mor bir mektup destesi bırakmış.'],
+      [N, 'Nevzat’ın elinde Selim’in verdiği mavi mürekkepli sayfa var. Katlarını açıp kapatıyor; oğlundan aldığı ilk şey.', 'm_sayfa_selim'],
+      [N, 'Bu öğlen sofraya bahçeden gelmişti. Şimdi iskelede, yalının en uç tahtasında duruyor.', 'j_nevzat_davet'],
       ['nevzat', 'Siz verin. Ben veremem.'],
       [N, 'Destenin ipini tanıyorsun; gazinonun kasasında görmüştün.', 'k6_kasa_mektup'],
       ['nevzat', 'Bir şey soracağım, sonra bir daha bu iskeleye gelmeyeceğim. Bu ev satılacak mı?']],

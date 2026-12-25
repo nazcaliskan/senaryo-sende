@@ -71,7 +71,8 @@ export const bolum2 = {
       ['hatice', 'Bakacaksın Kenan Bey. Ben kırk yıl baktım, sen de bakarsın.'],
       [N, 'Kenan bir şey diyecek gibi oluyor ama diyemiyor. Selim merdivenin başında yukarıyı dinliyor.', 'selim'],
       [N, 'Tam o sırada yukarıdan önce bir sandalyenin devrildiği, sonra ağır bir şeyin parkeye düştüğü duyuluyor.'],
-      ['hatice', 'Hanımım!']], next: 'k2b' },
+      ['hatice', 'Hanımım!'],
+      [N, 'Fener yine senin elinde. Işığı on dokuz basamağı tek tek sayıyor; üçüncüsü hâlâ ayağının altında oynuyor.', 'fener_sende']], next: 'k2b' },
 
     k2b: { set: 'mahzen', mood: 'gergin', on: ['kenan', 'hatice'], lines: [
       [N, 'Hatice basamakları ikişer ikişer çıkıyor. Peşinden atılıyorsun; üçüncü basamakta ayağın kayınca dönüp aşağı bakıyorsun.'],
@@ -119,7 +120,10 @@ export const bolum2 = {
       [N, 'Hatice’yle bir taksinin arka koltuğundasınız. Hatice zinciri avucunda sıkıyor, dudakları kıpırdıyor.', 'duydu_kenan'],
       [N, 'Taksici radyoyu kısıyor ve hiçbir şey sormuyor. Önünüzde ambulansın mavi ışığı bir görünüp bir kayboluyor.', 'duydu_kenan'],
       [N, 'Sahil yolu bomboş. Yağmur dinmiş, asfalt sokak lambalarını yansıtıyor.'],
-      [N, 'Hastanenin acil kapısına vardığınızda saat ikiyi geçmiş.']], next: 'k4' },
+      [N, 'Hastanenin acil kapısına vardığınızda saat ikiyi geçmiş.'],
+      [N, 'Acilin kapısında Kenan’ın telefonu titriyor. Sofrada gördüğün mesajın devamı ekranda: “Biz unutmadık. Yarın.” Kenan telefonu hemen ters çeviriyor, ekranı dizine bastırıyor.', 'ekrani_gordun'],
+      [N, 'Acilin kapısında Kenan’ın telefonu titriyor. Ekrana bakıp parmaklarını iki kere sıkıyor; sofrada “Banka” dediği andaki gibi.', 'kenana_sordun'],
+      [N, 'Kenan’ın ceketinin altından, çalışma odasındaki dolaptan aldığı levyenin ucu görünüyor. Hâlâ yanında taşıyor.', 'kapiyi_dinledin']], next: 'k4' },
 
     k4: { set: 'hastane', bolum: 'Gece 02.40 · Yoğun bakım koridoru', on: ['doktor', 'kenan'], lines: [
       [N, 'Babaannen yol boyunca elini bırakmadı ve aynı cümleyi üç kere söyledi: “Masayı ben kurdurdum. Nevzat söz vermişti.”', 'duydu_sen'],
@@ -138,7 +142,9 @@ export const bolum2 = {
       [N, 'Gelen Selim. Ceketinin omzu ıslak, elinde iki karton bardak var. Birini sana uzatıyor: sade, şekersiz. Unutmamış.'],
       ['selim', 'Babam da yolda. Çiçekle gelecek, çok kibar konuşacak ve sana bir kâğıt uzatacak. O kâğıdı bu gece imzalama.'],
       ['selim', 'Kırk yıldır bu ailenin en zayıf gecesini bekliyor. Bu gece o gece.'],
-      ['kenan', 'Bu adam burada ne arıyor?']], next: 'k5d' },
+      ['kenan', 'Bu adam burada ne arıyor?'],
+      [N, 'Selim’e kapıda “Selim Bey” demiştin. Şimdi elinde iki kahveyle, o soğukluğu unutmuş gibi duruyor.', 'soguk_selam'],
+      [N, 'İskelede tek başına okuduğun mektup hâlâ ceketinin cebinde. Kimseye göstermedin; Selim’e de.', 'zarf_cebinde']], next: 'k5d' },
 
     k5d: { set: 'hastane', mood: 'hastane', on: ['selim', 'hatice'], tepki: [
       { satir: 1, secenekler: [{ t: 'Hatice!', y: 1, ifade: 'gulumseme', cevap: 'Ne var? Sofradan aç kalktı adam.' }, { t: '(gülümse)', y: 0 }, { t: 'Sırası mı şimdi?', y: -1, cevap: 'Karnı tok olan daha iyi düşünür.' }] }],
@@ -155,7 +161,9 @@ export const bolum2 = {
     k5b: { set: 'hastane', on: [], lines: [
       [N, 'Kapıdan kimse girmiyor. Telefonun kayıtlı olmayan bir numarayla titriyor ama numarayı ezbere biliyorsun.'],
       [N, 'Selim yazmış: “Kovdun, haklıydın. Yine de bil: babam hastaneye geliyor. Sana bir kâğıt uzatacak. Bu gece imzalama.”'],
-      [N, 'Hatice yanına oturuyor. Telefonuna bakmıyormuş gibi yapıyor, sonra elini bir an dizine koyup kalkıyor.']], next: 'k5e' },
+      [N, 'Hatice yanına oturuyor. Telefonuna bakmıyormuş gibi yapıyor, sonra elini bir an dizine koyup kalkıyor.'],
+      [N, 'Salonda Kenan’la Selim’in kavgasını dinlemiştin: “Ben anlaşma yapmadım, babam yaptı.” O cümle hâlâ kulağında.', 'salonda_kaldin'],
+      [N, 'Mutfakta Hatice’ye mektuptaki Rıfat cümlesinden hiç söz etmemiştin. Sandığa kadar sustun; şimdi susmak daha zor.', 'sandiga_kadar']], next: 'k5e' },
 
     k5e: { set: 'hastane', mood: 'hastane', on: ['kenan'], lines: [
       [N, 'Mesajın altında üç nokta beliriyor, kayboluyor, yeniden beliriyor. Selim bir şey daha yazmaya çalışıyor ama yazamıyor.'],
@@ -188,7 +196,10 @@ export const bolum2 = {
       [N, 'Bilmiyorsun. Mektupta “Müzeyyen bilmez” yazıyordu ama babaannen merdivende bir kumar masası için “ben” dedi.'],
       ['hatice', 'Rıfat Efendi hep “yarın evime giderim” derdi, hiç gidemedi. O ev hâlâ onu bekliyor mu acaba?'],
       [N, 'Avucuna mahzenden kalan bir kibrit kutusu bırakıyor. “Lazım olur” diyor ama ne için lazım olacağını söylemiyor.'],
-      [N, 'Sandalyene dönerken arkana bakıyorsun. Hatice alnını cama dayamış, zincir avucunda.']], next: 'g2ara' },
+      [N, 'Sandalyene dönerken arkana bakıyorsun. Hatice alnını cama dayamış, zincir avucunda.'],
+      [N, 'Mutfakta ona mektuptaki Rıfat cümlesini sen anlatmıştın. Şimdi o cümle camın önünde, ikinizin arasında duruyor.', 'rifati_anlattin'],
+      [N, 'Bahçede, kulübenin önünde “Babam derdim, dedemmiş aslında” demişti. Bu gece o cümlenin öbür yarısını öğreniyor.', 'rifat_soruldu'],
+      [N, 'Sofrada kırk yılda ilk kez Hanımının sağına oturmuştu. O sandalyeden kalkıp bu camın önüne geldi.', 'kalfa_sandalye']], next: 'g2ara' },
 
     k5k: { set: 'hastane', mood: 'hastane', on: ['kenan'], tepki: [
       { satir: 3, secenekler: [{ t: 'Sevinmekte haklıydın.', y: 1, cevap: 'Haklı mıydım? Bilmiyorum artık.' }, { t: '(omzuna dokun)', y: 0 }, { t: 'Ayıp ettin.', y: -1, cevap: 'Biliyorum. Söyleme, biliyorum.' }] }],
@@ -274,7 +285,8 @@ export const bolum2 = {
       [N, 'Lavanta. Babaannenin odası, çekmeceleri, mendilleri kırk yıldır lavanta kokar.'],
       ['nevzat', 'Büyükannene sor. Uyanırsa.'],
       ['selim', 'Baba, yeter.', 'selim'],
-      [N, 'Nevzat orkideleri hemşire bankosuna bırakıp asansöre yürüyor. Bastonunun sesi koridorda yankılanıyor.']], next: 'k6c' },
+      [N, 'Nevzat orkideleri hemşire bankosuna bırakıp asansöre yürüyor. Bastonunun sesi koridorda yankılanıyor.'],
+      [N, 'Kâğıttaki tarih 1984. Selim “Babam o yılı hiç anmaz” demişti; babası şimdi o yılı elinde tutuyor.', 'yuz_1984']], next: 'k6c' },
 
     k6c: { set: 'hastane', mood: 'gece', on: ['nevzat'], lines: [
       [N, 'Nevzat düğmeye basıyor. Kat göstergesi yavaş yavaş iniyor: sekiz, yedi, altı.'],
@@ -309,7 +321,12 @@ export const bolum2 = {
       [N, 'Selim gece babasının asansörü kapanınca kalkmış. “Onun ne yapacağını bilmem lazım” demişti. Telefonun sessiz.', 'selim'],
       [N, 'Selim’den yeni bir mesaj yok. Gece yazdığı son satır ekranda duruyor.', '!selim'],
       [N, 'Gündüz hemşireleri dinç ve gürültülü geliyor. Biri bankodaki orkidelere bir bardak su koyup “Ne güzel” diyor.'],
-      [N, 'Kenan’ın ceketini katlayıp sandalyenin arkasına asıyorsun. Dönerse bulsun diye.']], next: 'k8' },
+      [N, 'Kenan’ın ceketini katlayıp sandalyenin arkasına asıyorsun. Dönerse bulsun diye.'],
+      [N, 'Cebinde dün geceki fener duruyor. Pili bitmek üzere; mahzendeki demir kapıyı ilk o fenerin titrek ışığında görmüştün.', 'fener_sende'],
+      [N, 'Mahzende önce sandığı açmıştın. Demir kapıya bakmadın; ardındaki uğultuyu yalnızca Hatice duydu.', 'sandik_once'],
+      [N, 'Selim’in “Babam o yılı hiç anmaz” dediği yıl, 1984, bu gece üçüncü kez karşına çıkıyor.', 'yuz_1984'],
+      [N, 'Babaannenin “Bir şey sor bana” dediği akşamı düşünüyorsun. Sorduğun sorunun cevabını hâlâ alamadın.', 'dede_soruldu'],
+      [N, 'Merdivende gördüğün deri defter babaannenin göğsünde, sedyede gitmişti. Şimdi yoğun bakımda, bir komodinin üstünde.', 'merdivende']], next: 'k8' },
 
     k8: { set: 'hastane', mood: 'safak', on: ['doktor'], son: true, lines: [
       [N, 'Yoğun bakımın kapısı açılıyor. Dr. Aylin maskesini indiriyor; yüzünden bir şey okunmuyor.'],

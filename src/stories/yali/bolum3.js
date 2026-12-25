@@ -57,7 +57,7 @@ export const bolum3 = {
       [N, 'Telefonun titriyor. Kenan yazıyor. Defteri nerede okuyacaksın?']],
       ipucu: 'Yalnız okursan defter sana konuşur. Kenan’la okursan o da bir şey anlatır.',
       choices: [
-        { t: 'Camın önündeki sandalyeye otur. Babaannenin yanında oku.', to: 'c2', set: 'c_basucu', guven: { muzeyyen: +1 }, toast: 'Camın ardında yeşil bir ışık yanıp sönüyor.' },
+        { t: 'Camın önündeki sandalyeye otur. Babaannenin yanında oku.', to: 'c1s', set: 'c_basucu', guven: { muzeyyen: +1 }, toast: 'Camın ardında yeşil bir ışık yanıp sönüyor.' },
         { t: 'Kenan’a cevap yaz. Defteri ona da oku.', to: 'c1k', set: 'c_kenan' }] },
 
     c1k: { set: 'hastane', mood: 'safak', lines: [
@@ -77,8 +77,25 @@ export const bolum3 = {
         ['kenan', 'bi şey daha. kimse sorarsa beni görmedin']],
         sonucMetni: { iyi: 'Kenan bir fotoğraf atıyor: mahzen merdiveninde iki çocuk, flaşta parlayan gözler.', orta: 'Kenan “sonra konuşuruz” yazıp çevrimdışı oluyor.', kotu: 'Son mesajın okunmadan kalıyor.' } },
       choices: [
-        { t: 'Kenan’a defteri anlattın.', to: 'c2', sonuc: 'iyi', adim: 'y3_masa.kenan', guven: { kenan: +1 } },
-        { t: 'Kenan’la kısa yazıştın.', to: 'c2', set: 'c_kenan_kisa' }] },
+        { t: 'Kenan’a defteri anlattın.', to: 'c1s', sonuc: 'iyi', adim: 'y3_masa.kenan', guven: { kenan: +1 } },
+        { t: 'Kenan’la kısa yazıştın.', to: 'c1s', set: 'c_kenan_kisa' }] },
+
+    c1s: { set: 'hastane', mood: 'safak', on: [], lines: [
+      [N, 'Bir mesaj daha düşüyor. Selim yazmış: “Hatice’yi Kuzguncuk’ta buldum, babasının evinde. Kapıyı açmıyor ama perdenin arkasında ışık var.”', 'selim'],
+      [N, 'Bir mesaj daha düşüyor. Selim yazmış: “Bana kızgın olduğunu biliyorum. Ama Hatice Kuzguncuk’ta, babasının evinde. Kapıyı açmıyor.”', '!selim'],
+      [N, 'Saat altı buçuk. Selim o kapının önünde, senden bir cevap bekliyor.']],
+      ipucu: 'Hatice kapıyı kimseye açmıyor. Kapının önünde kimin, ne kadar beklediği onun aklında kalacak.',
+      choices: [
+        { t: '“Orada bekle. Kapıyı zorlama, yalnızca bekle.”', to: 'c1t', set: 'c3_selim_bekle', guven: { selim: +1 } },
+        { t: '“Onu rahat bırak Selim. Kendisi gelir.”', to: 'c1t', set: 'c3_selim_birak', guven: { hatice: +1, selim: -1 } },
+        { t: '“Kapının altından bir not at: Babaannem iyi, defter bende.”', to: 'c1t', set: 'c3_selim_not', guven: { hatice: +1 } }] },
+
+    c1t: { set: 'hastane', mood: 'safak', on: [], lines: [
+      [N, 'Selim bir başparmak gönderiyor. Yarım saat sonra bir fotoğraf geliyor: kapının önündeki basamakta oturuyor, dizinde iki simit.', 'c3_selim_bekle'],
+      [N, 'Selim uzun süre yazmıyor. Sonra tek kelime geliyor: “Tamam.”', 'c3_selim_birak'],
+      [N, 'Selim notu kapının altından itiyor. On dakika sonra yazıyor: “Perde aralandı. Sonra yine kapandı.”', 'c3_selim_not'],
+      [N, 'Telefonu cebine koyup defteri açıyorsun. İlk sayfanın köşesi babaannenin parmaklarından kıvrılmış.']],
+      next: 'c2' },
 
     c2: { set: 'yali', bolum: '21 Eylül 1984 · Yalı', mood: 'gece', on: [], lines: [
       [N, 'İlk sayfayı çeviriyorsun ve satırlar seni içine çekiyor. Artık defteri okuyan değil, yazan adamsın.'],
@@ -86,6 +103,18 @@ export const bolum3 = {
       [N, 'Kumkapı’daki Halim Efendi’ye olan borcun üç ayda ikiye katlandı. Adamları geçen hafta bahçe kapısına kadar geldi; Rıfat onları sessizce yolladı.'],
       [N, 'Bu gece Tarabya’da bir masa kurulacak. Bir gecede hepsini kapatırsın, ya da hiçbir şeyin kalmaz.'],
       [N, 'Tapuyu dörde katlayıp ceketinin iç cebine koyuyorsun. Duvardaki portrende ressam yüzünü olduğundan daha sakin çizmiş.'],
+      [N, 'Kasanın en dibinde, tapunun altında bir zarf daha var. Üstünde Müzeyyen’in yuvarlak el yazısı: “Cevdet, bunu açma.”']],
+      ipucu: 'Müzeyyen bu zarfı kasaya kendisi koymuş. Açarsan bu geceyi başka gözle yaşarsın.',
+      choices: [
+        { t: 'Zarfı aç.', to: 'c2l', set: 'c_kasa_ac', guven: { muzeyyen: -1 } },
+        { t: 'Zarfı yerine koy, kasayı kapat.', to: 'c2l', set: 'c_kasa_birak', guven: { muzeyyen: +1 } },
+        { t: 'Açmadan tapuyla birlikte ceketinin cebine koy.', to: 'c2l', set: 'c_kasa_al' }] },
+
+    c2l: { set: 'yali', mood: 'gece', on: [], lines: [
+      [N, 'İçinden bir tren bileti çıkıyor: Sirkeci’den Edirne’ye, cumartesi sabahı, tek kişilik. Biletin arkasında bir şey yazmıyor.', 'c_kasa_ac'],
+      [N, 'Zarfı tapunun eski yerine bırakıyorsun. Kasanın kapağı kapanırken içinde bir şeyin kaydığını duyuyorsun.', 'c_kasa_birak'],
+      [N, 'Zarf tapunun yanında, göğsünde ikinci bir ağırlık gibi duruyor. Açmamak, açmaktan daha ağır geliyor.', 'c_kasa_al'],
+      [N, 'Kasanın kapağını kapatıyorsun; kilidin sesi boş odada uzun süre yankılanıyor.'],
       [N, 'Koridordan topuk sesleri geliyor.']], next: 'c2b' },
 
     c2b: { set: 'yali', mood: 'gece', on: ['muzeyyen84'], lines: [
@@ -116,7 +145,24 @@ export const bolum3 = {
       [N, 'Rıfat hiç gece balığına çıkmaz. Ama soru sormayan adama soru sorulmaz; bu evin kuralı bu.'],
       ['rifat', 'Kapıyı kilitlemeyin. Hatice mutfakta bekler, uyumaz.'],
       [N, 'Taksi yokuşun başında bekliyor. Şoföre “Tarabya” diyorsun. Dikiz aynasında yalının ışıkları bir bir sönüyor.'],
-      [N, 'Yolda cebindeki tapuyu iki kere yokluyorsun. Bir kâğıt, bütün bir ev, bütün bir aile. Hepsi bir ceket cebinde.']], next: 'c4' },
+      [N, 'Yolda cebindeki tapuyu iki kere yokluyorsun. Bir kâğıt, bütün bir ev, bütün bir aile. Hepsi bir ceket cebinde.']], next: 'c3c' },
+
+    c3c: { set: 'sokak', mood: 'gece', on: [], lines: [
+      [N, 'Bebek’i geçerken şoför sigarasını yakıyor. “Bu gece Tarabya’ya ikinci seferim” diyor. “Bir saat önce bir hanımı bıraktım, aynı gazinoya.”'],
+      [N, 'Dikiz aynasından sana bakıyor. “Hanım yol boyu mendilini elinden bırakmadı. Araba lavanta kokuyordu, hâlâ kokuyor.”'],
+      [N, 'Camı biraz aralıyorsun. Koku gerçekten arabada.']],
+      ipucu: 'Şoför bu gece iki kişiyi aynı kapıya bıraktı. Ondan ne alacağına sen karar ver: bir tarif, bir sessizlik ya da bir bekleyiş.',
+      choices: [
+        { t: '“Nasıl bir hanımdı? Ne giymişti, nerede indi?”', to: 'c3d', set: 'c_taksi_sor', guven: { muzeyyen: -1 } },
+        { t: 'Bir banknot uzat: “Bu gece ne beni gördün ne o hanımı.”', to: 'c3d', set: 'c_taksi_sus', guven: { muzeyyen: +1 } },
+        { t: '“Gazinonun önünde bekle. Sabaha kadar paran benden.”', to: 'c3d', set: 'c_taksi_bekle' }] },
+
+    c3d: { set: 'sokak', mood: 'gece', on: [], lines: [
+      [N, 'Şoför omuz silkiyor. “Başında bir eşarp vardı. Sesini hiç duymadım, yolu parmağıyla gösterdi. Arka kapıda indi, mutfak tarafında.”', 'c_taksi_sor'],
+      [N, 'Şoför banknotu alıp torpidoya koyuyor. “Ben kimseyi görmem beyim” diyor. “Gece taksisi böyledir.”', 'c_taksi_sus'],
+      [N, 'Şoför başını sallıyor. Gazinonun önünde motoru kapatıp radyoyu açıyor; bir Zeki Müren şarkısı başlıyor.', 'c_taksi_bekle'],
+      [N, 'Gazinonun ışıkları suya vuruyor. Kapıdaki adam seni tanıyor ve hiçbir şey sormadan kenara çekiliyor. Merdivenden orkestranın sesi iniyor.']],
+      next: 'c4' },
 
     c4: { set: 'gazino_ust', bolum: 'Tarabya · 22.30', mood: 'gece', on: ['nevzat84', 'krupiye'], tepki: [
       { satir: 3, secenekler: [{ t: 'Ben de sevinemedim.', y: 0, cevap: 'Göreceğiz Cevdet Bey.' }, { t: '(sigarasını yak)', y: 1, ifade: 'gulumseme' }, { t: 'Kes şunu.', y: -1, ifade: 'kizgin', cevap: 'Sinirli oynayan kaybeder.' }] }],
@@ -152,7 +198,24 @@ export const bolum3 = {
       [N, 'Nevzat kaybettikçe gülüyor. Kaybetmek ona dokunmuyor; sanki masada başka bir şey kazanıyor.'],
       ['nevzat84', 'Çocukken sizin yalıya simit getirirdim Cevdet Bey. Arka kapıdan, sepetle. Bir gün mutfakta biri bana şekerli çay verdi.'],
       ['nevzat84', 'O günden beri çayımı şekersiz içerim. Bir daha o tadı başka yerde aramayayım diye.'],
-      [N, 'Ne anlatmak istediğini çıkaramıyorsun. Vahap yeni eli dağıtıyor.']], next: 'c5' },
+      [N, 'Ne anlatmak istediğini çıkaramıyorsun. Vahap yeni eli dağıtıyor.']], next: 'c5y' },
+
+    c5y: { set: 'gazino_ust', mood: 'gece', on: ['nevzat84', 'krupiye'], lines: [
+      [N, 'Elin arasında genç bir garson kadehini tazelemeye geliyor. On altısında var yok; tepsideki bardaklar elinde şıngırdıyor.'],
+      [N, 'Nevzat’ın adamlarından biri çocuğun kolunu yakalıyor: masadan bir fiş eksikmiş. Çocuk “Ben almadım” diyor, sesi çatallanıyor.'],
+      [N, 'Yakasındaki isimlikte “Yaşar” yazıyor. Fiş senin önünden kaybolmuş; herkes sana bakıyor.']],
+      ipucu: 'Bu çocuk bu geceyi unutmayacak. Senin ne dediğini de.',
+      choices: [
+        { t: '“Fişi ben düşürdüm. Masanın altına bakın.”', to: 'c5z', set: 'c_yasar_kefil' },
+        { t: '“Benim fişlerim tam. Bana sormayın.”', to: 'c5z', set: 'c_yasar_sus' },
+        { t: 'Bir fişini çocuğun tepsisine bırak: “Al. Bahşiş. Kimse sormasın.”', to: 'c5z', set: 'c_yasar_bahsis' }] },
+
+    c5z: { set: 'gazino_ust', mood: 'gece', on: ['nevzat84', 'krupiye'], lines: [
+      [N, 'Adam masanın altına eğiliyor. Fiş orada değil, ama adam aramaktan vazgeçiyor. Yaşar sana bir kez bakıp aşağı iniyor.', 'c_yasar_kefil'],
+      [N, 'Adam çocuğu merdivene doğru çekiyor. Aşağıdan bir tokat sesi geliyor, sonra orkestranın davulu.', 'c_yasar_sus'],
+      [N, 'Nevzat kaşını kaldırıyor ama bir şey demiyor. Çocuk fişi cebine koyup merdivene koşuyor; adam peşinden gitmiyor.', 'c_yasar_bahsis'],
+      [N, 'Vahap desteyi kesiyor. Nevzat garsonun arkasından bakıyor, sonra sana; dokuzuncu el dağıtılıyor.']],
+      next: 'c5' },
 
     c5: { set: 'gazino_ust', mood: 'gece', on: ['nevzat84', 'krupiye'], lines: [
       [N, 'Dokuzuncu elde Vahap’ın başparmağı yine destenin köşesinde duruyor. Kart sana düşüyor; tam istediğin kart.'],
@@ -184,6 +247,8 @@ export const bolum3 = {
 
     c6t: { set: 'gazino', bolum: 'Gazinonun koridoru · 02.30', mood: 'gece', on: [], lines: [
       [N, 'Merdivenin dibinde, vestiyerin yanında bir telefon var. Jetonu atarken elin titriyor; kime ne diyeceğini bilmiyorsun.'],
+      [N, 'Şoförün torpidosuna koyduğun banknot aklına geliyor. Bu gece susturduğun tek kişi o değil.', 'c_taksi_sus'],
+      [N, 'Vestiyerin camından taksinin hâlâ beklediğini görüyorsun. Şoför direksiyonun üstünde uyuyakalmış, radyo hâlâ açık.', 'c_taksi_bekle'],
       [N, 'Yalının numarasını çeviriyorsun. Üçüncü çalışta açılıyor ama karşıdaki ses Müzeyyen’in değil.'],
       [N, 'Hatice’nin ince sesi geliyor: “Beyim siz misiniz? Hanım evde değil. Akşam siz çıktıktan sonra o da çıktı.”'],
       [N, '“Kandilli’ye, ablasına gidiyorum dedi. Ama taksiye binerken şoföre başka bir yer söyledi, duyamadım.”'],
@@ -205,6 +270,25 @@ export const bolum3 = {
       ['kenan', 'Bir dakika uğradım. Babaannemi gördüm, gidiyorum. Defteri kimseye verme.', 'c_kenan'],
       [N, 'Kenan’ın adımları koridorda hızlı hızlı uzaklaşıyor. Arkasından bakarken defterin sayfası parmaklarının arasında kıvrılıyor.', 'c_kenan'],
       [N, 'Camın ardında babaannenin monitörü düzenli ötüyor. Onun yanında okumak, onun duymadığı bir sırrı yüksek sesle söylemek gibi.', 'c_basucu'],
+      [N, 'Koridorda çay arabası yeniden geçiyor. Defteri dizine kapatıp bir an gözlerini yumuyorsun.']], next: 'c7h' },
+
+    c7h: { set: 'hastane', mood: 'safak', on: [], lines: [
+      [N, 'Bir hemşire yanına gelip naylon bir torba uzatıyor: babaannenin ambulanstaki eşyaları. Bir terlik, bir tespih, bir de köşesine menekşe işlenmiş yıpranmış bir mendil.'],
+      [N, 'Hemşire “Bunları siz mi alırsınız?” diye soruyor. Mendil torbanın ağzından sarkıyor.'],
+      [N, 'Tespihin taneleri sedef; biri eksik, yerine bir düğüm atılmış. Babaannen bu tespihi hiç elinden bırakmazdı.']],
+      ipucu: 'Bu mendil kırk yıldır babaannenin yanında. Nerede duracağına sen karar ver.',
+      choices: [
+        { t: 'Mendili al, defterin arasına koy.', to: 'c7m', set: 'c_bugun_mendil' },
+        { t: '“Komodinine koyun. Uyanınca yanında olsun.”', to: 'c7m', set: 'c_bugun_komodin', guven: { muzeyyen: +1 } },
+        { t: 'Mendili burnuna götür.', to: 'c7m', set: 'c_bugun_kokla' }] },
+
+    c7m: { set: 'hastane', mood: 'safak', on: [], lines: [
+      [N, 'Mendili defterin 1984 sayfasının arasına koyuyorsun. Sayfalar hafifçe kabarıyor.', 'c_bugun_mendil'],
+      [N, 'Hemşire torbayı alıp gidiyor. Camın ardında mendili özenle katlayıp komodinin üstüne koyduğunu görüyorsun.', 'c_bugun_komodin'],
+      [N, 'Mendil lavanta kokuyor. Kırk yıl geçmiş; babaannen hâlâ aynı lavantayı kullanıyor.', 'c_bugun_kokla'],
+      [N, 'Telefonun titriyor. Selim yazmış: “Kapı açıldı. Bana bir çay verdi, içeri almadı. Yine de bir şey.”', 'c3_selim_bekle'],
+      [N, 'Selim’den bir mesaj daha: “Notu okumuş. Kapının altından geri itti, arkasına tek kelime yazmış: Sağ ol.”', 'c3_selim_not'],
+      [N, 'Selim’den yeni bir mesaj yok. Hatice’nin numarası hâlâ kapalı.', 'c3_selim_birak'],
       [N, 'Sayfayı çeviriyorsun. Defterin sonraki satırı bir bahçede, deniz kenarında başlıyor.']], next: 'c8' },
 
     c8: { set: 'gazino_bahce', bolum: 'Gazinonun arka bahçesi · 02.50', mood: 'gece', on: ['rifat'], tepki: [
@@ -259,7 +343,7 @@ export const bolum3 = {
         'Rıfat bahçede yalıyı geri almayı teklif etti.'] },
       choices: [
         { t: 'Geceyi sıraya koydun.', to: 'c10', sonuc: 'dogru', adim: 'y3_masa.sira', set: 'c_sira' },
-        { t: 'Saatler birbirine karıştı.', to: 'c10' }] },
+        { t: 'Saatler birbirine karıştı.', to: 'c10', set: 'c_sira_yok' }] },
 
     c10: { set: 'gazino_ust', bolum: 'Tarabya · 03.20', mood: 'gergin', on: ['nevzat84', 'krupiye'], son: true, lines: [
       [N, 'Üst katın kapısını itiyorsun. Bir saniye önce konuşan oda aynı anda susuyor.'],
@@ -272,6 +356,9 @@ export const bolum3 = {
       [N, 'Elin göğüs cebine gidiyor. Mendil orada; koku cebinden mi geliyor odadan mı, ayırt edemiyorsun.', 'c_mendil'],
       [N, 'Akşam ona doğruyu söylemiştin. “Geç kalma” demişti.', 'gercegi_soyledi'],
       [N, 'Akşam ona yalan söylemiştin. “Tarabya yolunda dikkat et” demişti.', 'yalan_soyledi'],
+      [N, 'Şoförün sözleri aklına geliyor: başında bir eşarp, arka kapı, mutfak tarafı.', 'c_taksi_sor'],
+      [N, 'Kasadaki bilet aklına geliyor. Cumartesi sabahı, tek kişilik. Bu gece gitmek için bir provaymış belki.', 'c_kasa_ac'],
+      [N, 'Ceketinin cebinde Müzeyyen’in açmadığın zarfı duruyor. Şimdi açmak için çok geç.', 'c_kasa_al'],
       [N, 'Masada üçüncü bir sandalye var ve o sandalyede Müzeyyen oturuyor.']],
       gelecek: 'Gelecek bölümde: Hatice’nin izi Kuzguncuk’taki eski bahçıvan evine çıkıyor. O evin kapısı kırk yıldır ilk kez içeriden sürgülü.' }
   }

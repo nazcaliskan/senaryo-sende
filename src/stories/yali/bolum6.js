@@ -47,11 +47,29 @@ export const bolum6 = {
       [N, 'Yalı hiç bu kadar sessiz olmamıştı. Hatice hastanede, babaannen yoğun bakımda, Kenan iki gündür yok.'],
       [N, 'Selim’in imzası listenin altında duruyor: “Ekleme yoktur. Selim Arslan.” Harfleri tek tek, yavaş yavaş atılmış.'],
       [N, 'Listeyi katlayıp cebine koyuyorsun. Mutfakta Hatice’nin sabah bıraktığı demlik soğumuş.'],
+      [N, 'Bahçenin ucundaki kulübe karanlık. Döşemenin altındaki çarşafta Hanımın gümüşleri yatıyor; listede yoklar.', 'e_gumus_sakla'],
+      [N, 'Cebindeki kol düğmesini çıkarıp bir süre avucunda tutuyorsun. Kenan’ın odasının kapısı aralık.', 'e_dugme_cep'],
       [N, 'Kenan’ın odasının kapısı aralık. Komiser Tuncay öğleden sonra aramış, sesli mesaj bırakmış: “Yeni bir şey yok. Siz de bir şey duyarsanız arayın.”']],
       ipucu: 'Kenan’ın izini polisten de odasından da sürebilirsin.',
       choices: [
-        { t: 'Komiseri geri ara.', to: 'f0c', set: 'f_komiser_ara', guven: { kenan: -1 }, toast: 'Komiser ikinci çalışta açtı.' },
-        { t: 'Kenan’ın odasına gir.', to: 'f0c', set: 'f_kenan_oda', guven: { kenan: +1 }, toast: 'Oda Kenan’ın kolonyası kokuyor.' }] },
+        { t: 'Komiseri geri ara.', to: 'f0n', set: 'f_komiser_ara', guven: { kenan: -1 }, toast: 'Komiser ikinci çalışta açtı.' },
+        { t: 'Kenan’ın odasına gir.', to: 'f0n', set: 'f_kenan_oda', guven: { kenan: +1 }, toast: 'Oda Kenan’ın kolonyası kokuyor.' }] },
+
+    f0n: { set: 'yali', mood: 'gece', on: [], lines: [
+      [N, 'Saat dokuz. Hatice hastaneden arıyor, sesi fısıltı. Hanımı uyuyormuş, monitörün sesi arkadan duyuluyor; asıl derdi başka.'],
+      [N, 'Nadide Hanım onu aramış: biri akşam ezanından sonra Kuzguncuk’taki mavi kapının kilidini kurcalamış. Nadide Hanım pencereden bağırınca kaçmış.'],
+      [N, 'Hatice “Ben gidemem {kh}, Hanımı bırakamam” diyor. “Nadide Hanım ne yapsın?”']],
+      ipucu: 'Rıfat’ın sandığı o evde. Nadide Hanım kırk yıldır o kapıya bakıyor.',
+      choices: [
+        { t: '“Nadide Hanım polisi arasın. Komiser Tuncay’ın adını versin.”', to: 'f0p', set: 'f_nadide_polis', guven: { kenan: -1 } },
+        { t: '“Kapının arkasına bir sandalye dayasın, ışığı açık bıraksın. Sabah ben giderim.”', to: 'f0p', set: 'f_nadide_bekle', guven: { hatice: +1 } },
+        { t: '“Sandığı bu gece Nadide Hanım’ın evine taşısınlar. Komşular yardım etsin.”', to: 'f0p', set: 'f_nadide_tasi', guven: { hatice: +1, muzeyyen: -1 } }] },
+
+    f0p: { set: 'yali', mood: 'gece', on: [], lines: [
+      [N, 'Hatice Nadide Hanım’ı arayıp söylüyor. On dakika sonra yazıyor: “Ekip geliyormuş. Nadide Hanım sabahlığını değiştirmiş, misafir bekler gibi.”', 'f_nadide_polis'],
+      [N, 'Hatice yazıyor: “Sandalyeyi dayamış. Işığı da açık. Bir de bastonunu kapının yanına koymuş, ‘Gelsinler’ diyormuş.”', 'f_nadide_bekle'],
+      [N, 'Hatice yazıyor: “Bakkalın oğluyla berber taşımışlar. Sandık Nadide Hanım’ın salonunda, üstüne dantel örtmüş.”', 'f_nadide_tasi'],
+      [N, 'Telefonu bırakıyorsun. Yalının duvar saati dokuzu çeyrek geçiyor; Hatice’nin fısıltısı hâlâ kulağında.']], next: 'f0c' },
 
     f0c: { set: 'yali', mood: 'gece', on: [], lines: [
       [N, 'Komiser Sarıyer’deki balıkçılarla konuşmuş. “Biri ağabeyinizi o gece bir teknede görmüş olabilir” diyor. “Kim olduğunu söylemiyorlar.”', 'f_komiser_ara'],
@@ -62,6 +80,7 @@ export const bolum6 = {
 
     f1: { set: 'bahce', bolum: 'Bahçe kapısı · 21.30', mood: 'gece', on: ['selim'], lines: [
       [N, 'Saat dokuz buçuk. Tespit bitmiş, herkes gitmiş. Bahçe kapısının önünde bir arabanın farları yanıp sönüyor.'],
+      [N, 'Selim bugün öğleden sonra hastanedeydi, babaannenin yanında. Yüzünde o odanın yorgunluğu hâlâ duruyor.', 'e_refakat_selim'],
       [N, 'Selim arabadan inip kapının demirine yaslanıyor. Ceketini çıkarmış, gömleğinin kolları sıvalı.'],
       ['selim', 'Biliyorum, şu an yüzüme bakmak istemiyorsun. O imzayı neden attığımı bu akşam göstermem lazım.'],
       ['selim', 'Tarabya’ya gidiyoruz. Babamın kırk yıldır kimseyi sokmadığı bir yere.'],
@@ -101,8 +120,20 @@ export const bolum6 = {
       [N, 'Fotoğrafın altında kurşun kalemle bir tarih yazılı: Ağustos 1984. Masadan bir ay önce.']],
       ipucu: 'Fotoğrafı alırsan babaannenin o yazını yanında taşırsın. Bırakırsan Nevzat’ın duvarında kalır.',
       choices: [
-        { t: 'Fotoğrafı çerçevesinden çıkarıp cebine koy.', to: 't2', set: 'f_foto_al', guven: { muzeyyen: -1, selim: +1 }, toast: 'Selim bir şey demedi.' },
-        { t: 'Fotoğrafı yerinde bırak.', to: 't2', set: 'f_foto_birak', guven: { muzeyyen: +1 }, toast: 'Kadın duvarda gülümsemeden kaldı.' }] },
+        { t: 'Fotoğrafı çerçevesinden çıkarıp cebine koy.', to: 't1v', set: 'f_foto_al', guven: { muzeyyen: -1, selim: +1 }, toast: 'Selim bir şey demedi.' },
+        { t: 'Fotoğrafı yerinde bırak.', to: 't1v', set: 'f_foto_birak', guven: { muzeyyen: +1 }, toast: 'Kadın duvarda gülümsemeden kaldı.' }] },
+
+    t1v: { set: 'gazino_bugun', mood: 'gece', on: ['selim'], lines: [
+      [N, 'Barın arkasındaki duvarda daha küçük bir fotoğraf var: yeşil çuhanın başında bir krupiye, uzun parmakları destenin köşesinde.'],
+      [N, 'Rıfat’ın küpüründeki adam. Kelepçesiz, gülümsüyor.', 'd_kupur_al'],
+      [N, 'Sana Selim’in yazdığı ad geliyor aklına: Vahap. Babasının şoförü.', 'd_kupur_selim'],
+      [N, 'Bu yüzü bir yerde gördün. Rıfat’ın kulübesinde, faturaların altına geri bıraktığın küpürde.', 'd_kupur_birak'],
+      [N, 'Selim fotoğrafa senin baktığın kadar uzun bakmıyor. Gözü kapıda; dışarıda bir araba sesi var mı diye dinliyor.']],
+      ipucu: 'Bu krupiye kırk yıl önce de oradaydı. Bu gece nerede olduğunu Selim biliyor olabilir.',
+      choices: [
+        { t: '“Selim, bu adam kim?”', to: 't2', set: 'f_krupiye_sor', guven: { selim: +1 } },
+        { t: 'Telefonunla fotoğrafın fotoğrafını çek. Bir şey sorma.', to: 't2', set: 'f_krupiye_foto' },
+        { t: 'Fotoğrafı ters çevir, duvara dayalı bırak.', to: 't2', set: 'f_krupiye_cevir', guven: { selim: -1 } }] },
 
     t2: { set: 'gazino_bugun', mood: 'gece', on: ['selim'], tepki: [
       { satir: 1, secenekler: [{ t: 'Neden bana söylemedin?', y: 0, cevap: 'Söyleseydim imza atabilir miydim?' }, { t: '(dinle)', y: 1 }, { t: 'Yalan söylüyorsun.', y: -1, cevap: 'Göreceksin.' }] }],
@@ -132,7 +163,7 @@ export const bolum6 = {
         sonucMetni: { tamam: 'Kurutma kâğıdı ve Vahap’ın kartı. Satırı yazan el belli.', eksik: 'Bir tek kurutma kâğıdını buluyorsun. Yine de bir şey.' } },
       choices: [
         { t: 'Kurutma kâğıdını buldun.', to: 't4', sonuc: 'tamam', adim: 'y6_imza.iz', delil: 'sumen', set: 'f_sumen' },
-        { t: 'Kurutma kâğıdının bir parçasını aldın.', to: 't4', delil: 'sumen' }] },
+        { t: 'Kurutma kâğıdının bir parçasını aldın.', to: 't4', delil: 'sumen', set: 'f_sumen_yarim' }] },
 
     t4: { set: 'gazino_ust', bolum: 'Gazinonun üst katı · 23.10', mood: 'gece', on: ['selim'], lines: [
       [N, 'Üst kat kırk yıl önceki gibi duruyor. Çarşaflı bir masa, üç sandalye, sırrı dökülmüş bir ayna.'],
@@ -154,7 +185,8 @@ export const bolum6 = {
     t4b: { set: 'gazino_ust', mood: 'gergin', on: ['selim'], lines: [
       [N, 'Merdivenden ağır ayak sesleri geliyor. Bir fenerin ışığı kapının altından süzülüyor.'],
       [N, 'Selim kasanın kapağını sessizce kapatıyor. Odada saklanacak bir tek perde var, bir de pencere.'],
-      [N, 'Şoförün sesi merdivenin başında: “Selim Bey? Siz misiniz?”']],
+      [N, 'Şoförün sesi merdivenin başında: “Selim Bey? Siz misiniz?”'],
+      [N, 'Selim dudaklarıyla bir ad söylüyor, sesi çıkmadan: Vahap. Barın arkasındaki fotoğraftaki adam bu kapının önünde.', 'f_krupiye_sor']],
       ipucu: 'Saklanırsan şoför bir şey görmez. Karşısına çıkarsan Nevzat bu gece öğrenir.',
       sure: 8,
       choices: [
@@ -180,15 +212,27 @@ export const bolum6 = {
       [N, 'Gece iskelede oturuyorsun. Su siyah ve sakin. Bir motor ışıklarını yakıp iskeleye yanaşıyor.'],
       [N, 'Motorun içinde kasketli, yaşlı bir balıkçı var. Halatı babaya atıp sana bakıyor.'],
       ['balikci', 'Ben Yaşar. Sarıyer’den. Kenan Bey’in kardeşisiniz, değil mi? Yüzünüz benziyor.'],
+      ['balikci', 'Deden bir gece bana kefil olmuştu. Tarabya’da, ben on altı yaşında bir garsondum. Onun torununa bir borcum var.', 'c_yasar_kefil'],
+      ['balikci', 'Deden bir gece tepsime bir fiş bırakmıştı. Tarabya’da. O fişle annemin kirasını ödedim.', 'c_yasar_bahsis'],
       ['balikci', 'İki gece önce Kenan Bey denizden çıktı geldi teknemin yanına. Sırılsıklam. Karşıya geçirdim.'],
       ['balikci', 'Bir şey bırakmamı istedi. Size verecekmişim, başkasına değil.'],
       [N, 'Yaşar’ın ellerinde balık ağı yaraları var. Cebinden ıslanmış, katlanmış bir kâğıt çıkarıyor.']],
       ipucu: 'Yaşar bildiğinden fazlasını söylemez. Ama sorarsan bir şey daha söyler.',
       choices: [
-        { t: '“Kenan nereye gitti Yaşar Usta?”', to: 'y2', set: 'f_yasar_sor', adim: 'y6_imza.dinle', guven: { kenan: +1 } },
+        { t: '“Kenan nereye gitti Yaşar Usta?”', to: 'y1b', set: 'f_yasar_sor', adim: 'y6_imza.dinle', guven: { kenan: +1 } },
         { t: 'Kâğıdı al, teşekkür et ve Yaşar’ı gönder.', to: 'y2', set: 'f_yasar_gonder', adim: 'y6_imza.dinle' }] },
 
+    y1b: { set: 'iskele', mood: 'gece', on: ['balikci'], lines: [
+      [N, 'Yaşar halatı elinde tutup yalıya bakıyor. Bütün pencereler karanlık, bir tek mutfağın küçük lambası yanıyor.'],
+      ['balikci', 'Bu gece burada tek misiniz? Motorumu iskelenin önüne demirleyebilirim. Uyumam zaten, ağ örerim.']],
+      ipucu: 'Yaşar denizden bakar. Karadan bakamadığın bir şeyi görebilir.',
+      choices: [
+        { t: '“Demirle Yaşar Usta. Sağ ol.”', to: 'y2', set: 'f_yasar_nobet', guven: { kenan: +1 } },
+        { t: '“Gerek yok. Kapıları kilitledim.”', to: 'y2', set: 'f_yasar_git' }] },
+
     y2: { set: 'iskele', mood: 'gece', on: ['balikci'], lines: [
+      [N, 'Yaşar başını sallayıp motorunu iskelenin on metre açığına demirliyor. Halatı bağlarken alçak sesle bir türkü mırıldanıyor, sözlerini yutarak.', 'f_yasar_nobet'],
+      [N, 'Yaşar omuz silkiyor. “Siz bilirsiniz” diyor ama motorunu çalıştırmadan önce yalıya uzun uzun bakıyor.', 'f_yasar_git'],
       ['balikci', 'Söylemedi. Sadece “Bekir’in adamı beni bulmasın” dedi. Kumdaki büyük ayak izi o adamınmış.', 'f_yasar_sor'],
       [N, 'Yaşar halatı çözüp gidiyor. Motorunun ışığı Rumeli kıyısına doğru küçülüyor.', 'f_yasar_gonder'],
       [N, 'Katlanmış kâğıtta Kenan’ın aceleyle yazılmış satırı var: “Bekir’in senedini oku. Sigorta.”'],
@@ -243,13 +287,30 @@ export const bolum6 = {
       [N, 'Şahin gülümseyip ellerini kaldırıyor. “Arayın” diyor. “Ben bir şey yapmadım ki.” Sonra yokuştan iniyor.', 'f_sahin_polis'],
       [N, 'Şahin başını sallıyor. “Geçmiş olsun” diyor. Sonra kapının önünde biraz daha duruyor.', 'f_sahin_yalan'],
       [N, 'Yokuşun dibinde bir motor çalışıyor ama far yanmıyor.'],
-      [N, 'Bahçe kapısını kilitleyip zinciri iki kez dolaştırıyorsun. Ellerin buz gibi.']], next: 'y4' },
+      [N, 'Bahçe kapısını kilitleyip zinciri iki kez dolaştırıyorsun. Ellerin buz gibi.']], next: 'y3u' },
+
+    y3u: { set: 'bahce', mood: 'gece', on: [], lines: [
+      [N, 'Bahçe duvarının üstünden sahil yoluna bakıyorsun. Otobüs durağının yanında gri bir araba park etmiş; farları kapalı, içinde bir sigara ateşi.'],
+      [N, 'Plakanın yanındaki baro çıkartmasını sabah Nişantaşı’nda görmüştün. Perihan “dışarıdayım” demişti; bu kadar yakında olduğunu söylememişti.'],
+      [N, 'Sigaranın ateşi bir parlıyor, bir sönüyor. Araba hiç kıpırdamıyor.']],
+      ipucu: 'Perihan bu gece neyi bekliyor? Sormak da, sormamak da bir şey anlatır.',
+      choices: [
+        { t: 'Yokuşu in, arabanın camına vur.', to: 'y3v', set: 'f_perihan_cam', guven: { kenan: +1 } },
+        { t: 'Perihan’ı ara. Arabanın içinde telefonun yanıp yanmadığına bak.', to: 'y3v', set: 'f_perihan_ara' },
+        { t: 'Perdeyi çek. Görmemiş ol.', to: 'y3v', set: 'f_perihan_bos', guven: { hatice: +1 } }] },
+
+    y3v: { set: 'bahce', mood: 'gece', on: [], lines: [
+      [N, 'Perihan camı yarısına kadar indiriyor. Yüzü yorgun. “Bekir’in adamı yokuşta” diyor. “Gitmesini bekliyorum. Gidince ben de giderim.”', 'f_perihan_cam'],
+      [N, 'Arabanın içinde bir ekran yanıyor ama Perihan açmıyor. Telefon susunca araba çalışıyor ve Rumeli Hisarı’na doğru gidiyor.', 'f_perihan_ara'],
+      [N, 'Perdeyi çekiyorsun. Kumaşın arkasında sigaranın ateşi bir süre daha görünüyor, sonra kayboluyor.', 'f_perihan_bos'],
+      [N, 'Saat on bire on var. Yokuşun dibindeki motor da susmuş.']], next: 'y4' },
 
     y4: { set: 'bahce', mood: 'gece', on: [], lines: [
       [N, 'Saat on biri geçiyor. Yalının bütün ışıkları sönük; bir tek senin telefonunun ekranı yanıyor.'],
       [N, 'Mutfakta ocağın düğmesine bakıyorsun; gerçekten gevşek. Sıkıştırıp kapatıyorsun.'],
       [N, 'Kenan’ın odasındaki poliçeyi hatırlıyorsun; ilk sayfasında “Teminat: menkuller” yazıyordu.', 'f_kenan_oda'],
       [N, 'Bahçede rüzgâr çıkıyor, manolya hışırdıyor. İskelede bir halat babaya sürtünüp gıcırdıyor.'],
+      [N, 'İskelenin önünde Yaşar’ın motorunun küçük ışığı yanıp sönüyor. Suyun üstünde bir kibrit çakılıyor, sonra sönüyor.', 'f_yasar_nobet'],
       [N, 'Uyku gözünden akıyor. Bu gece nerede yatacaksın?']],
       ipucu: 'Kulübeden iskele görünür. Salondan mutfak kapısı duyulur.',
       choices: [
@@ -299,13 +360,16 @@ export const bolum6 = {
       ['selim', 'O sizin yalı.'],
       [N, 'Selim arabayı ters yöne çeviriyor. Karşıya geçmek için köprüye değil, Yeniköy iskelesine sürüyor; oradan bir motor bulacak.'],
       [N, 'Telefonunla 112’yi arıyorsun. Ses adresi tekrar ettiriyor, sonra “Ekip yolda” diyor.'],
-      [N, 'İskelede yaşlı bir balıkçı motorunu çalıştırıyor. Selim ona para uzatıyor, adam almıyor: “Yangına para alınmaz.”']], next: 'f10' },
+      [N, 'İskelede yaşlı bir balıkçı motorunu çalıştırıyor. Selim ona para uzatıyor, adam almıyor: “Yangına para alınmaz.”'],
+      [N, 'Fenerin ışığında balıkçının yüzünü görüyorsun. “Ben Yaşar” diyor. “Deden bir gece bana kefil olmuştu. Binin.”', 'c_yasar_kefil'],
+      [N, 'Fenerin ışığında balıkçının yüzünü görüyorsun. “Ben Yaşar” diyor. “Deden bir gece tepsime bir fiş bırakmıştı. Binin.”', 'c_yasar_bahsis']], next: 'f10' },
 
     f10: { set: 'iskele', mood: 'gece', on: [], son: true, lines: [
       [N, 'Gece yarısını bir dakika geçiyor.'],
       [N, 'Yalının üst katından kalın, siyah bir duman yükseliyor. Babaannenin odasının penceresi turuncu.'],
       [N, 'Karşı kıyıdaki evlerin ışıkları bir bir yanıyor. Sudan bir motorun sesi uzaklaşıyor.'],
       [N, 'İçeride kırk yıllık her şey var: babaannenin defterleri, dedenin portresi, piyano.'],
+      [N, 'Rıfat’ın sandığı ise bu gece Kuzguncuk’ta, Nadide Hanım’ın salonunda, dantel bir örtünün altında.', 'f_nadide_tasi'],
       [N, 'Tapu da içeride. Çalışma odasının çekmecesinde, sen koydun.', 'k5_tapu_aile']],
       gelecek: 'Gelecek bölümde: Alev Gecesi. Yanan evden yalnızca bir şey kurtarabileceksin.' }
   }
