@@ -49,7 +49,7 @@ export const bolum5 = {
         { t: 'Yatağın ortasına bir yastık koy: “Bu sınır. Haritacı saygı duyar.”', to: 's0b', set: 'koltuk_sinir', guven: { deniz: +1 } }] },
 
     s0b: { set: 'oda', on: ['deniz'], soru: 'Zarfı ne yapacaksın?', lines: [
-      [N, 'Deniz kedi boyundaki çiçekli kanepeye uzanıyor. Ayakları dizlerinden itibaren havada kalıyor. “Mükemmel” diyor, gözlerini kapatarak.', 'koltuk_deniz'],
+      [N, 'Deniz küçücük, çiçekli kanepeye uzanıyor. Ayakları dizlerinden itibaren havada kalıyor. “Mükemmel” diyor, gözlerini kapatarak.', 'koltuk_deniz'],
       [N, 'Kanepeye oturuyorsun; yayları gıcırdıyor. Deniz “Olmaz” diyor ama sen çoktan battaniyeyi üstüne çekmişsin.', 'koltuk_sen'],
       [N, 'Yastığı yatağın ortasına koyuyorsun. Deniz yastığa ciddi ciddi bakıyor. “Sınır” diyor. “Tamam. Ben sınırlara saygı duyarım.”', 'koltuk_sinir'],
       [N, 'Yastıkların birinin üstünde bej bir zarf duruyor. Üstünde kurşun kalemle çizilmiş, gagası boş bir martı.'],
@@ -67,7 +67,7 @@ export const bolum5 = {
       [N, 'Zarfı valizinin dibine koyuyorsun. Kokusu ellerinde kalıyor: naftalin, bir de kuru bir çiçek.', 'zarf_sakla'],
       [N, 'Zarf gece boyunca aklından çıkmıyor. Kanepenin yayları her dönüşte gıcırdıyor; ikiniz de uyumuyorsunuz, ikiniz de uyuyor gibi yapıyorsunuz.'],
       [N, 'Sabah altıda balkondan bir kalem sesi geliyor. Deniz balkonda, dizinin üstünde bir defter, adanın kıyısını çiziyor.'],
-      ['deniz', 'Uyandırdım mı? Sabah ışığında kıyılar daha net görünüyor. Gün doğmadan çizersen yalan söylemezler.'],
+      ['deniz', 'Uyandırdım mı? Sabah ışığında kıyılar daha net görünüyor. Güneş doğarken çizersen yalan söylemezler.'],
       [N, 'Defterde adanın kıyısı, iskele, otel. Otelin üst katındaki bir pencerenin yanına minicik bir nokta koymuş.'],
       ['deniz', 'Bu nokta biz. Yani bu oda. Haritacılar her yeri işaretler, demiştim. Bunu da işaretledim.'],
       [N, 'Bir an ikiniz de noktaya bakıyorsunuz. Aşağıda bir fayton geçiyor, atın nalları taşlarda tıkırdıyor.']],
@@ -149,7 +149,7 @@ export const bolum5 = {
         { t: 'Melis’e dön: “Gemiyi anlat. Ben de merak ediyorum.”', to: 's4d', set: 'melis_sor', guven: { durust: +1 } }] },
 
     s4d: { set: 'bahce', mood: 'bahce', on: ['deniz', 'toprak', 'nermin'], lines: [
-      [N, 'Sandalyeni çekip Deniz’in öbür yanına oturuyorsun. Deniz iki haritacı ve bir sen arasında kalıyor; masanın altında dizi seninkine değiyor ve çekmiyor.', 'melis_katil'],
+      [N, 'Sandalyeni çekip Deniz’in öbür yanına oturuyorsun. Deniz bir haritacıyla senin aranda kalıyor; masanın altında dizi seninkine değiyor ve çekmiyor.', 'melis_katil'],
       [N, 'Toprak’ın yanına geçiyorsun. Toprak bir şey demiyor, sana ekmek uzatıyor. Masanın öbür ucunda Deniz bir an susup sana bakıyor.', 'melis_birak'],
       [N, 'Melis gemiyi anlatıyor: yirmi metrelik eski bir araştırma teknesi, dört kişilik bir ekip, bir yıl. “Deniz gelirse beş” diyor. Deniz tabağına bakıyor.', 'melis_sor'],
       [N, 'Yemeğin sonunda teyzen kalkıp kadehini kaldırıyor. “Balayımıza” diyor. “Bir de doğru masaya.” Şükran Hanım uzaktan aynı kadehi kaldırıyor.'],
@@ -192,7 +192,7 @@ export const bolum5 = {
         { t: '“Önce Ezgi’yle otur. Özgeçmiş bekler.”', to: 's2', set: 'g5_bora_ezgi' }] },
 
     s2: { set: 'bahce', mood: 'bahce', on: ['toprak'], delil: 'parlama', tepki: [{ satir: 2, secenekler: [{ t: 'Peki kimin?', y: 0, cevap: 'Bilmiyorum. Ama eski. Çok eski.' }, { t: '(objektife bak)', y: 1 }] }], lines: [
-      [N, 'Yemekten önce Toprak’ı bahçenin dibinde, bir bankta buluyorsun. Objektiflerini tek tek bir beze sarıyor.'],
+      [N, 'Lobiden çıkınca Toprak’ı bahçenin dibinde, bir bankta buluyorsun. Objektiflerini tek tek bir beze sarıyor.'],
       [N, 'Martı Hesabı’nın karelerini ona gösteriyorsun: düğün, vapur, iskele. Hepsinin sol üst köşesinde aynı çizgi.'],
       ['toprak', 'Bu çizgi parlama. Mercekte bir çatlak olunca ışık böyle kırılır. Sol üstten aşağı, çapraz.'],
       ['toprak', 'Benim objektiflerim temiz. Bak. Telefonumunki bile. Bunu çeken eski bir telefon; camı çatlamış ve yıllardır kimse değiştirmemiş.'],
@@ -216,7 +216,7 @@ export const bolum5 = {
       [N, 'Toprak gülümsüyor ve anlatıyor: babası her sabah vitrinin camını kendisi silermiş, kimse görmeden. “Ben de onun gibi kimseye görünmeden çalışırım” diyor.', 'toprak_dinle'],
       [N, 'Toprak başını sallıyor. “Bir yolu vardır” diye tekrarlıyor. “Bunu bana kimse söylememişti.”', 'toprak_izmir'],
       [N, 'Toprak fötrünü başına geçiriyor. “Biliyorum” diyor. “Bu yüzden söyledim zaten. Bilmeyen birine söylemek kolay.”', 'toprak_sinir'],
-      [N, 'Öğleden sonra Deniz otelin önünde iki pembe kiralık bisikletle bekliyor. “Aya Yorgi’ye çıkalım” diyor. “Tepede bir dilek ağacı varmış.”'],
+      [N, 'İkindiye doğru Deniz otelin önünde iki pembe kiralık bisikletle bekliyor. “Aya Yorgi’ye çıkalım” diyor. “Tepede bir dilek ağacı varmış.”'],
       [N, 'Cebinden katlanmış bir şehir haritası çıkarıyor. Düğün salonu bir yıldızla, senin evin bir daireyle işaretli.'],
       ['deniz', 'Senin evini haritama ben işaretledim. Haritacılar her yeri işaretler. Bir anlamı yok.'],
       [N, 'Bunu söylerken haritayı hemen katlıyor.'],
@@ -239,10 +239,10 @@ export const bolum5 = {
       oyun: { tur: 'ara', soru: 'Aya Yorgi’nin yolunu ne gösteriyor?', gerek: 2, hak: 4,
         noktalar: [
           { yer: 'kaldirim', ad: 'Kaldırım', t: 'Taşın üstünde tebeşirle bir ok: “AYA YORGİ.” Yanında bir çocuk eliyle çizilmiş bir güneş.' },
-          { yer: 'golge', ad: 'Duvarın gölgesi', t: 'Gölgede bir dala takılmış kırmızı bir bez. Dilek ağacından uçmuş. Rüzgâr yukarıdan esiyor.' },
-          { yer: 'pencere', ad: 'Karşı pencere', t: 'Bir teyze perdeyi aralayıp parmağıyla yukarıyı gösteriyor. “Hep yukarı yavrum. Yorulunca da yukarı.”' },
-          { yer: 'rogar', ad: 'Rögar kapağı', bos: true, t: 'Kapakta bir tarih: 1912. Ada da yaşlı, rögar da. Yol göstermiyor.' },
-          { yer: 'araba', ad: 'Brandalı araba', bos: true, t: 'Adada araba yasak. Brandayı kaldırıyorsun: bir fayton. Atı yok. Fayton da yolu bilmiyor.' }],
+          { yer: 'golge', ad: 'Kepenkler', t: 'Kapalı bir dükkânın kepengine kırmızı bir bez takılmış. Dilek ağacından uçmuş. Rüzgâr yukarıdan esiyor.' },
+          { yer: 'pencere', ad: 'Karşı balkon', t: 'Bir teyze balkondan sarkıp parmağıyla yukarıyı gösteriyor. “Hep yukarı yavrum. Yorulunca da yukarı.”' },
+          { yer: 'rogar', ad: 'Yerdeki gazete', bos: true, t: 'Yerde ıslak bir gazete; ilk sayfasında vapur saatleri var. Yol göstermiyor.' },
+          { yer: 'araba', ad: 'Park etmiş araba', bos: true, t: 'Adada araba yasak ama bu bir belediye aracı. Şoförü uyuyor; yolu ona soramazsın.' }],
         sonucMetni: { tamam: 'Bir ok, bir bez, bir teyze. Hepsi aynı yönü gösteriyor: yukarı.', eksik: 'Bir fayton yanınızda duruyor. Arabacı gülerek “Binin” diyor.' } },
       choices: [
         { t: 'Yolu birlikte buldunuz.', to: 's4', sonuc: 'tamam', set: 'yol_buldu', adim: 'm5_suit.yol', guven: { deniz: +1 } },
@@ -272,7 +272,7 @@ export const bolum5 = {
       [N, 'Yukarı çıktığında koridorda Bora’yla karşılaşıyorsun. Gözleri kızarmış, kravatı yok; ilk kez kravatsız görüyorsun.'],
       ['bora', 'Ezgi konuşmuyor. Vapurdan beri. Söyledim, iyi ki söyledim. Ama bir gün lazımmış ona. Ben de bir gün daha güvercinlerle konuşacağım galiba.', 'k4_bora_soyle'],
       ['bora', 'Bu gece söyleyeceğim. Az önce kendime söz verdim. Sana söylediğim gibi, ona da.', 'k4_bora_sakla'],
-      [N, 'Elinde öğlen birlikte düzelttiğiniz özgeçmişin çıktısı var, dört katlanmış. Kenarında senin el yazınla bir not: “Hobiler kalsın.”', 'g5_bora_cv'],
+      [N, 'Elinde öğleden sonra birlikte düzelttiğiniz özgeçmişin çıktısı var, dört katlanmış. Kenarında senin el yazınla bir not: “Hobiler kalsın.”', 'g5_bora_cv'],
       [N, 'Telefonunu gösteriyor: bir e-posta. “Hobileriniz ilgimizi çekti. Perşembe görüşelim.” Bora bunu okurken ilk kez gülüyor.', 'g5_bora_satir'],
       [N, '“Ezgi’nin yanına oturdum” diyor Bora. “Bir şey demedim. O da demedi. Bu da bir şeydir herhalde.”', 'g5_bora_ezgi'],
       [N, 'Bora odasına giriyor. Koridorun ucunda Nermin Teyze, kulağını Ezgi’lerin duvarına dayadığı bir su bardağına bastırmış.'],
@@ -295,7 +295,7 @@ export const bolum5 = {
       [N, 'İskelede son vapurun ışıkları yanıyor. Ezgi rampanın başında, yağmurdan sırılsıklam, valizi elinde. Rampanın demirinden su damlıyor, iskele görevlisi düdüğünü ağzına götürmüş.'],
       ['ezgi', 'Bir gece lazım bana. Annemin evinde, kendi odamda. Bora’ya kızgın değilim. Kendime kızgınım; üç hafta görmedim.', 'k4_bora_soyle'],
       ['ezgi', 'Sen biliyordun. Vapurda biliyordun. Bora söyledi: “O da biliyordu, ona söz verdirdim.” Bir sen kalmıştın bana.', 'k4_bora_sakla'],
-      [N, 'Saadet Hanım şemsiyesini açıp rampaya yürüyor: “Gelinim yalnız gitmesin.” Arkasından yeğensiz, yeşil şemsiyesiyle Şükran Hanım.'],
+      [N, 'Saadet Hanım şemsiyesini açıp rampaya yürüyor: “Gelinim yalnız gitmesin.” Arkasından, bu kez yeğeni olmadan, yeşil şemsiyesiyle Şükran Hanım geliyor.'],
       [N, 'Deniz iskelenin başında, yağmurun altında, sana bakıyor. Bir şey demiyor; gitme de demiyor, kal da.'],
       ['ezgi', 'Benimle gelir misin? Bir gece. Sadece bir gece.']],
       ipucu: 'Ezgi bu gece yalnız kalırsa unutmaz. Deniz de bu iskelede yalnız kalırsa.',

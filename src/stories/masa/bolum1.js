@@ -146,12 +146,12 @@ export const bolum1 = {
       ipucu: 'Kanatlı bir hırsız yerde iz bırakmaz sanılır. Ama tüyü, kırıntısı, sesi vardır.',
       oyun: { tur: 'ara', soru: 'Martı bahçeden geçerken ne bırakmış?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'yol', ad: 'Çakıllı yol', t: 'Çakılların arasında beyaz bir tüy. Yanında kırmızı kadifeden minicik bir parça. Kutunun astarından.' },
-          { yer: 'sag_saksi', ad: 'Sağdaki saksı', t: 'Saksının toprağında simit susamları. Biri burada kahvaltı etmiş. Biri ya da bir şey.' },
-          { yer: 'sacak', ad: 'Saçak', t: 'Saçaktan bir martı çığlığı. Görünmüyor ama sesi iskeleye doğru uzaklaşıyor.' },
-          { yer: 'kapi', ad: 'Kapı', bos: true, t: 'Kapının önünde Nermin Teyze’nin rugan çantası. İçinde üç ruj, iki kartvizit, yüzük yok.' },
+          { yer: 'yol', ad: 'Toprak yol', t: 'Toprak yolun ortasında beyaz bir tüy. Yanında kırmızı kadifeden minicik bir parça. Kutunun astarından.' },
+          { yer: 'sag_saksi', ad: 'Kırmızı çiçekler', t: 'Kırmızı çiçeklerin dibinde simit susamları. Biri burada kahvaltı etmiş. Biri ya da bir şey.' },
+          { yer: 'sacak', ad: 'Ağaç', t: 'Ağacın tepesinden bir martı çığlığı. Görünmüyor ama sesi iskeleye doğru uzaklaşıyor.' },
+          { yer: 'kapi', ad: 'Taş duvar', bos: true, t: 'Taş duvarın üstünde Nermin Teyze’nin rugan çantası. İçinde üç ruj, iki kartvizit, yüzük yok.' },
           { yer: 'sol_tarh', ad: 'Çiçek tarhı', bos: true, t: 'Tarhta boş bir lokum kutusu. Masa 9’un çocuğu iş başında.' },
-          { yer: 'sol_saksi', ad: 'Soldaki saksı', bos: true, t: 'Saksıda biri bir oturma kartı gömmüş: “Masa 7.” Senin kartın değil. Ama aynı masa.' }],
+          { yer: 'sol_saksi', ad: 'Mor çiçekler', bos: true, t: 'Mor çiçeklerin arasına biri bir oturma kartı sıkıştırmış: “Masa 7.” Senin kartın değil. Ama aynı masa.' }],
         sonucMetni: { tamam: 'Bir tüy, kadife bir parça, susamlar, bir çığlık. Hepsi aynı yönü gösteriyor: iskele.', eksik: 'Nermin Teyze çantasını aramaya geliyor. Uzaklaşıyorsun.' } },
       choices: [
         { t: 'Yüzüklerin izini sürdün.', to: 'b_oda', sonuc: 'tamam', adim: 'm1_yuzuk.iz' },

@@ -51,7 +51,7 @@ export const bolum10 = {
 
     y0a: { set: 'oda', on: ['ezgi', 'nermin'], soru: 'Kutuyu bu gece kim taşıyacak?', lines: [
       ['nermin', 'Kırk yıl önce de yüzükleri ben saklamıştım. Bir düğünde, yanlış bir masada. Ondan sonra bütün yüzükleri hep ben taşıdım.'],
-      [N, 'Ezgi aynadan annesine değil, annesinin yüzüne dönüyor. Kulisin kapısının ardında orkestra akort ediyor.']],
+      [N, 'Ezgi aynadan dönüp annesinin yüzüne bakıyor. Kulisin kapısının ardında orkestra akort ediyor.']],
       ipucu: 'Kutu bu gece bir martının da hedefi. Kimin elinde olursa olsun.',
       choices: [
         { t: 'Kutuyu Ezgi’ye ver: “Senin törenin. Senin yüzüklerin.”', to: 'y0b', set: 'kutu_ezgi', adim: 'e10_toren.kulis', guven: { nermin: +1 } },
@@ -80,7 +80,7 @@ export const bolum10 = {
       [N, 'Masa 7’ye oturuyorsun. Mimar sana ayran dolduruyor, dişçi gülüşünü puanlıyor: dokuz buçuk. İkisi de el sallıyor; Deniz de, Toprak da.', 'selam_masa'],
       [N, 'Saadet Hanım ile Şükran Hanım yan yana oturuyor; Şükran’ın şemsiyesi ikisinin sandalyesinin arasına dayanmış. Hilmi Bey Masa 12’de, tek başına.'],
       [N, 'Teyzen kürsüye çıkıyor ve mikrofonu iki eliyle, bir ödül gecesinin sunucusu gibi tutuyor.'],
-      ['nermin', 'Sevgili misafirler. Bu gece iki şey olacak. Biri yüzükler. Öbürü, bir aydır hepimizi çeken o hesap. Kim olduğunu söylemeyeceğim. Söz verdim.'],
+      ['nermin', 'Sevgili misafirler. Bu gece iki şey olacak. Biri yüzükler. Öbürü, bir aydır hepimizin fotoğrafını çeken o hesap. Kim olduğunu söylemeyeceğim. Söz verdim.'],
       ['nermin', 'Ama yeğenim biliyor. Söyle yavrum. Martı Hesabı kim?']],
       next: 'g10kanit' },
 
@@ -127,7 +127,7 @@ export const bolum10 = {
       [N, 'Teyzen mikrofonu kürsüye bırakıyor. Sana değil, Şükran’a yürüyor. Bir aydır bu ailede söylediğin her şey teyzenin yüzünden bir kere daha geçiyor.']],
       next: 'ep_sahte' },
 
-    y3: { set: 'gazino', on: ['saadet', 'nermin', 'deniz'], tepki: [{ satir: 1, secenekler: [{ t: 'Anlatın.', y: 1, cevap: 'Anlatıyorum kızım. Kırk yıl sonra.' }, { t: '(Deniz’e bak)', y: 0 }] }], lines: [
+    y3: { set: 'gazino', on: ['saadet', 'nermin', 'deniz'], tepki: [{ satir: 1, secenekler: [{ t: 'Anlatın.', y: 1, cevap: 'Anlatıyorum yavrum. Kırk yıl sonra.' }, { t: '(Deniz’e bak)', y: 0 }] }], lines: [
       [N, 'Saadet Hanım masasından kalkıp örgü çantasını koluna takıyor ve kürsüye yürüyor. Teyzen mikrofonu ona uzatıyor; Saadet Hanım gözlüğünü takıyor.'],
       ['saadet', 'Bin dokuz yüz seksen dokuz. Bir düğün. Şükran beni Masa 12’nin ikinci sandalyesine oturtacaktı. Karşımda bir adam oturacaktı.'],
       ['saadet', 'Geç kaldım. Geldiğimde o sandalyede Nermin oturuyordu. Ben de boş kalan Masa 4’e oturdum. Karşımda Deniz’in babası vardı.'],
@@ -282,7 +282,7 @@ export const bolum10 = {
     // ---- Sonlardan önce: büyük kararların adıyla anıldığı kısa düğümler
     ep_dans: { set: 'iskele', mood: 'gece', on: ['deniz'], lines: [
       [N, 'Nişan sabahı cebine attığın yarım simit, bu sefer iki tane.'],
-      [N, 'Nişanda Deniz’e organizatör olduğunu söylemiştin. Bir ay sonra gerçekten organizatör oldun.', 'k1_yalan_evet'],
+      [N, 'Nişanda Deniz’e organizatör olduğunu söylemiştin. Sonunda gerçekten organizatör oldun.', 'k1_yalan_evet'],
       [N, 'Nişanda Deniz’e en baştan doğruyu söylemiştin; sen de davetliydin.', 'k1_yalan_hayir'],
       [N, 'Kınada avucunu ona uzatmıştın; bir “buradasınız” işareti çizmişti.', 'k2_kina_deniz'],
       [N, 'Düğünde “Sözleşme bitti ama ben bitmedim” demiştin.', 'k3_soz_devam'],
@@ -306,13 +306,13 @@ export const bolum10 = {
 
     ep_pusula: { set: 'iskele', mood: 'gece', on: ['deniz'], lines: [
       [N, 'Sözleşmenin en altında, Deniz’in imzasının yanında boş bir satır.'],
-      [N, 'Ada’da dilek ağacının yanında sana sormadan karar vermeyeceğini söylemişti. Sordu.'],
+      [N, 'Adada, dilek ağacının yanında sana sormadan karar vermeyeceğini söylemişti. Sordu.'],
       [N, 'Cumartesi sabahı ona “İmzala, git” demiştin. Bir yıl kısa, demiştin.', 'k8_gemi_git'],
       [N, 'Kınada avucunu ona uzatmıştın.', 'k2_kina_deniz'],
       [N, 'Vapurda güvertede onun yanında kalmıştın.', 'k4_guverte_kal'],
       [N, 'Vapurda fotoğrafın peşinden koşmuştun; Deniz güvertede yalnız kalmıştı. Bu sefer kalmayacak.', 'k4_guverte_kos'],
       [N, 'Yüzükleri çatıda ona geri vermiştin: “Bu sefer kaybetmeyeceksin.”', 'k6_yuzuk_deniz'],
-      [N, 'Yüzükleri çatıda sen almıştın; bir ay boyunca her sabah cebine baktın.', 'k6_yuzuk_sen'],
+      [N, 'Yüzükleri çatıda sen almıştın; yirmi gün boyunca her sabah cebine baktın.', 'k6_yuzuk_sen'],
       [N, 'Annesinin telefonunu ona göstermiştin. Bu gece annesi her şeyi anlattı.', 'k9_tel_deniz']],
       next: 'e_pusula' },
 

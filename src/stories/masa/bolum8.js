@@ -41,7 +41,7 @@ export const bolum8 = {
     y0: { set: 'apartman', mood: B, bolum: 'Bölüm 8 · Martının Yuvası', on: ['deniz'], lines: [
       [N, 'Cumartesi sabahı Deniz’in evindesin. Duvarlarda boya görünmüyor; her yer harita: şehir planları, eski vapur hatları, elle çizilmiş kıyılar. Pencereden gazinonun bacası görünüyor, arada bir martı.'],
       [N, 'Masanın üstünde imzasız bir sözleşme duruyor. Kenarına yeşil mürekkeple bir not iliştirilmiş: “Bugün saat beşe kadar. M.”'],
-      ['deniz', 'Kahve yapıyorum. Şekerli mi? Sade mi? Bilmiyorum, bunu da bilmiyorum. Bir ay oldu ve kahveni bilmiyorum.'],
+      ['deniz', 'Kahve yapıyorum. Şekerli mi? Sade mi? Bilmiyorum, bunu da bilmiyorum. Neredeyse iki ay oldu ve kahveni bilmiyorum.'],
       [N, 'Deniz mutfağa geçerken kutuyu çekmeceden çıkarıp sana gösteriyor: yerinde. Sonra çekmeceye geri koyuyor, kapatıyor, bir daha açıp bakıyor.', 'k6_yuzuk_deniz']],
       next: 'm8ara' },
 
@@ -51,11 +51,11 @@ export const bolum8 = {
       ipucu: 'Deniz’in evinde her şey bir yere iğnelenmiş. Kimin iğnelediğine bak.',
       oyun: { tur: 'ara', soru: 'Deniz’in evinde ne buluyorsun?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'pencere', ad: 'Pencere', t: 'Pencerenin önünde bir dürbün, yanında kareli bir defter. Son satır: “Yuvaya döndü. 23.40. Gagasında beyaz bir şey.”' },
-          { yer: 'kalorifer', ad: 'Kalorifer', t: 'Kaloriferin üstündeki duvara otuz yıllık bir vapur bileti iğnelenmiş: Kabataş-Büyükada. Kenarında bir kadın el yazısı: “Annen buldu. Sakla.”' },
-          { yer: 'fincan', ad: 'Fincan', t: 'Masada yarım kalmış bir fincanın altında katlanmış bir peçete. Kırk birinci taslak: “Madde 4. Eğer biri...” Gerisi boş.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının üstünde bir harita, yarısı katlanmış. Deniz üstüne basmamak için her sabah etrafından dolaşıyor olmalı.' },
-          { yer: 'lambader', ad: 'Lambader', bos: true, t: 'Lambaderin ayağında bir çift yeşil çorap. Yıkanmış, kurumaya bırakılmış.' }],
+          { yer: 'pencere', ad: 'Duvar pervazı', t: 'Pervazda pencereye dönük bir dürbün, yanında kareli bir defter. Son satır: “Yuvaya döndü. 23.40. Gagasında beyaz bir şey.”' },
+          { yer: 'kalorifer', ad: 'Şömine', t: 'Şöminenin üstündeki duvara otuz yıllık bir vapur bileti iğnelenmiş: Kabataş-Büyükada. Kenarında bir kadın el yazısı: “Annen buldu. Sakla.”' },
+          { yer: 'fincan', ad: 'Şöminedeki mumlar', t: 'Mumların yanında yarım kalmış bir fincan, altında katlanmış bir peçete. Kırk birinci taslak: “Madde 4. Eğer biri...” Gerisi boş.' },
+          { yer: 'hali', ad: 'Post halı', bos: true, t: 'Post halının üstünde bir harita, yarısı katlanmış. Deniz üstüne basmamak için her sabah etrafından dolaşıyor olmalı.' },
+          { yer: 'lambader', ad: 'Gümüş şamdan', bos: true, t: 'Gümüş şamdanın koluna bir çift yeşil çorap asılmış. Yıkanmış, kurumaya bırakılmış.' }],
         sonucMetni: { tamam: 'Bir dürbün, otuz yıllık bir bilet, kırk birinci taslak. Deniz bu evde hiçbir şeyi atmıyor.', eksik: 'Deniz iki fincanla salona dönüyor.' } },
       choices: [
         { t: 'Deniz’in evine iyice baktın.', to: 'y0b', sonuc: 'tamam', set: 'ev_bakti', adim: 'm8_yuva.ev', guven: { deniz: +1 } },
@@ -89,7 +89,7 @@ export const bolum8 = {
       ['deniz', 'Saat dörtte kaptana gideceğim. İmzalarsam bir yıl. Ege kıyıları, internet yok. Törenden bir hafta sonra kalkış.'],
       ['deniz', 'Madde 3 “pazartesi ayrılık” diyordu. Gemi pazartesi kalkıyor. Komik, değil mi? Haritacılar tesadüfe inanmaz.', 'k3_soz_bitir'],
       ['deniz', 'Hayatım boyunca başkalarının gittiği yerlerin haritasını çizdim. Bir kere de ben gideyim istiyorum. Ama...'],
-      [N, 'Cümlesini bitirmiyor. Gözü kalorifer duvarındaki otuz yıllık bilette.'],
+      [N, 'Cümlesini bitirmiyor. Gözü şöminenin üstündeki otuz yıllık bilette.'],
       ['deniz', 'Adada sana sormadan karar vermeyeceğimi söylemiştim. Soruyorum.']],
       ipucu: 'Bir yıl uzun bir zaman. Ama bir hayat boyu iskelede kalmak daha uzun.',
       choices: [
@@ -143,7 +143,7 @@ export const bolum8 = {
       next: 'y2' },
 
     y2: { set: 'kafe', on: ['ezgi', 'bora'], tepki: [{ satir: 1, secenekler: [{ t: 'Herkese mi?', y: 0, cevap: 'İki yüz on dört kişiye. Martı Hesabı dahil.' }, { t: '(iç çek)', y: 0 }] }], soru: 'Ezgi’nin teklifine ne diyeceksin?', lines: [
-      [N, 'Sahil yolundaki kafede Ezgi ve Bora bir masada. Bora bu pazartesi mimarın şirketinde başlamış; yakasında yeni bir kart, elinde dördüncü taksitin zarfı.'],
+      [N, 'Sahil yolundaki kafede Ezgi ve Bora bir masada. Bora bu pazartesi mimarın şirketinde başlamış; yakasında yeni bir kart, elinde dördüncü taksidin zarfı.'],
       ['ezgi', 'Annem töreni aile grubunda iptal etti. Herkese yazdı. “Defter kapandı, tören yok.” Ben iptal etmiyorum.'],
       ['ezgi', 'Annemin töreni değil bu. Benim yüzüklerim. Kaporayı da ben verdim, düğünün ertesi günü. Makbuz çantamda.'],
       [N, 'Ezgi çantasından buruşuk bir makbuz çıkarıp masaya koyuyor. Gazino, yüzük töreni, kapora ödendi. Bora makbuza bakıp “Ben vermek istemiştim” diyor; Ezgi “Biliyorum” diyor, ilk kez gülümseyerek.'],
@@ -162,7 +162,7 @@ export const bolum8 = {
       [N, 'Ezgi makbuzu katlayıp çantasına koyuyor. “Ben yaparım” diyor. “Annemin kızıyım; nasıl yapılacağını biliyorum. Sadece yanımda dur.”', 'ezgi_kendi'],
       [N, 'Kafenin öbür ucunda tanıdık iki yüz: Melis ve dişçi. Masanın üstünde el ele. Dişçi bir şey söylüyor, Melis gülüyor; gülüşü dişçiden on üzerinden on bir alıyor olmalı.'],
       [N, 'Şükran Hanım’ın bahsi bir kafede, bir dişçinin elinde çökmüş. Şükran Hanım’ın bundan haberi var mı, bilmiyorsun.'],
-      [N, 'Ezgi lavaboya kalkınca Bora masada seninle yalnız kalıyor. Dördüncü taksitin zarfını iki parmağıyla masada çeviriyor.']],
+      [N, 'Ezgi lavaboya kalkınca Bora masada seninle yalnız kalıyor. Dördüncü taksidin zarfını iki parmağıyla masada çeviriyor.']],
       next: 'y2bb' },
 
     y2bb: { set: 'kafe', on: ['bora'], soru: 'Bora’ya ne diyeceksin?', tepki: [{ satir: 0, secenekler: [{ t: 'Sekiz taksit mi?', y: 0, cevap: 'Sekiz. Mimar bey iyi maaş veriyor ama sekiz sekizdir.' }, { t: '(zarfa bak)', y: 0 }] }], lines: [
@@ -334,8 +334,8 @@ export const bolum8 = {
     y8: { set: 'sokak', mood: 'gece', son: true, on: ['deniz'], lines: [
       [N, 'Telefonun öbür ucunda uzun bir sessizlik. “Annem mi?” diyor Deniz. “Annem telefonu bile... Peki. Yarın sorarım. Bugün soramam.”', 'deniz_suphe'],
       [N, 'Deniz “Belki” diyor. “Belki bir komşudadır.” İkiniz de inanmıyorsunuz; ikiniz de inanıyormuş gibi yapıyorsunuz.', 'deniz_teselli'],
-      [N, 'Yarım saat sonra Deniz’in kapısındasın. Pencerenin önünde, dürbünle gazinonun bacasına bakıyorsunuz; omuz omuza, bir şey demeden.', 'deniz_gel'],
-      [N, 'Gazinonun önünden geçiyorsunuz. Bacanın ağzında beyaz bir şey rüzgârda kıpırdıyor: bir peçete. Madde 4. Martı onu yuvasına götürmüş.'],
+      [N, 'Yarım saat sonra Deniz’le sahil yolundasınız; omuz omuza, bir şey demeden gazinonun bacasına bakıyorsunuz.', 'deniz_gel'],
+      [N, 'Gazinonun bacasının ağzında beyaz bir şey rüzgârda kıpırdıyor: bir peçete. Madde 4. Martı onu yuvasına götürmüş.'],
       [N, 'Sahil yolundaki bankta, bir taşla tutturulmuş bir peçete kuğu duruyor. Kuğunun altında gazeteden kesilmiş harflerle bir not: “Tören gecesi her şey yerine oturur.”'],
       [N, 'Telefonun bir daha titriyor. Toprak: “Otoportre yoksa sergi yok. Açılış törenden bir gece önce. Bir de İzmir; ev sahibi tören sabahı yüz yüze cevap istiyor. Uçak sabah yedide.”'],
       [N, 'Kuğuyu bankın üstünden alıyorsun. Kâğıdı naftalin ve kuru lavanta kokuyor. Kuğunun kanadının içinde, kurşun kalemle tek bir harf var: S.']],

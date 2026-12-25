@@ -38,10 +38,10 @@ export const bolum3 = {
       next: 'd0' },
 
     d0: { set: 'oda', bolum: 'Bölüm 3 · Madde Dört', on: ['ezgi'], soru: 'Bugün ne istiyorsun?', lines: [
-      [N, 'Düğün sabahı. Kına gecesinden beri Deniz’den tek bir peçete gelmedi; akşam dokuz iki kere geldi, geçti.'],
+      [N, 'Düğün sabahı. Kına gecesinden beri Deniz’den tek bir peçete gelmedi; dün akşam saat dokuz geldi, geçti.'],
       [N, 'Gazinonun üst katındaki gelin odasında Ezgi aynanın karşısında. Gelinliğin eteği odanın yarısını kaplıyor, saçında tel tokalar kalmış.'],
       ['ezgi', 'Kısa konuşacağız. Saçım bitmeden. Deniz sana yazdı mı?'],
-      [N, '“Yazmadı” diyorsun. “İki gündür tek peçete yok.”'],
+      [N, '“Yazmadı” diyorsun. “Kınadan beri tek peçete yok.”'],
       ['ezgi', 'Bora’ya yazmış. Gece üçte. “Uçak katlıyorum” demiş. Bora bunun ne demek olduğunu bilmiyor, ben de bilmiyorum, ama iyi bir şey değil.'],
       ['ezgi', 'Bir şey daha var. Perdedeki peçetenin dördüncü maddesini kimse okuyamadı. Bir başparmak kapatıyordu. Sen ne istiyorsun bugün?']],
       tepki: [{ satir: 4, secenekler: [{ t: 'Uçak mı?', y: 0, ifade: 'saskin', cevap: 'Uçak. Kuğudan iyi, değil mi? Değil mi?' }, { t: '(iç çek)', y: 0 }] }],
@@ -61,7 +61,7 @@ export const bolum3 = {
       next: 'd0x' },
 
     d0x: { set: 'oda', on: ['ezgi', 'nermin'], soru: 'Teyzene ne diyeceksin?', lines: [
-      [N, 'Nermin Teyze giriyor; topuzu alçak, rugan çanta kolunda değil elinde. İki gündür ilk kez seninle aynı odada.'],
+      [N, 'Nermin Teyze giriyor; topuzu alçak, rugan çanta kolunda değil elinde. Kınadan beri ilk kez seninle aynı odada.'],
       ['nermin', 'Yüz on iki kişi aradı beni. Yüz on iki. Hepsi aynı şeyi sordu: “Nermin, sen de mi bilmiyordun?”'],
       ['nermin', 'Kırk yıldır bu ailede kim kiminle evlendi, ben bilirim. Bir tek kendi yeğenimi bilmemişim.'],
       [N, 'Teyzen bordo defteri çıkarıp senin sayfanı açıyor. En altta senin el yazın: “Plan B: Gerek yok.” “Bunu da bilmiyordum” diyor.', 'defter_yazdi'],
@@ -119,10 +119,10 @@ export const bolum3 = {
       ipucu: 'Bu salonu bu sabah senden önce birileri dolaştı. Her biri bir şey bıraktı.',
       oyun: { tur: 'ara', soru: 'Salonda kim ne bırakmış?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'mum', ad: 'Masadaki mum', t: 'Mumun dibinde bir peçete kuğu. Saadet Hanım’ın. Kanadının içinde kurşun kalemle tek kelime: “Bugün.”' },
-          { yer: 'sandalye', ad: 'Sandalye', t: 'Oymalı sandalyenin oturağında bir kese pirinç ve bir not: “Gelin geçerken. Nermin.” Teyzen küs ama her şeyi düşünmüş.' },
-          { yer: 'ortu', ad: 'Masa örtüsü', t: 'Örtünün altında katlanmış bir uçak. Peçeteden. Kanadında küçük, dümdüz, haritacı harfleriyle: “4.”' },
-          { yer: 'duvar', ad: 'Kadife duvar', bos: true, t: 'Kadife duvarda avizenin gölgesi. Elli yıllık bir gazino, elli yıldır aynı gölge.' },
+          { yer: 'mum', ad: 'Sahne ışıkları', t: 'Sahne ışıklarının dibinde bir peçete kuğu. Saadet Hanım’ın. Kanadının içinde kurşun kalemle tek kelime: “Bugün.”' },
+          { yer: 'sandalye', ad: 'Basamaklar', t: 'Sahnenin basamağında bir kese pirinç ve bir not: “Gelin geçerken. Nermin.” Teyzen küs ama her şeyi düşünmüş.' },
+          { yer: 'ortu', ad: 'Sahne', t: 'Sahnenin ortasında katlanmış bir uçak. Peçeteden. Kanadında küçük, dümdüz, haritacı harfleriyle: “4.”' },
+          { yer: 'duvar', ad: 'Sahne perdesi', bos: true, t: 'Sahne perdesinde avizenin gölgesi. Elli yıllık bir gazino, elli yıldır aynı gölge.' },
           { yer: 'zemin', ad: 'Parke', bos: true, t: 'Parke yeni cilalanmış. Kayarsan nikâh masasına kadar gidersin.' }],
         sonucMetni: { tamam: 'Bir kuğu, bir kese, bir uçak. Deniz bu sabah buradaymış.', eksik: 'Garsonlar masaları kurmaya geliyor. Salondan çıkıyorsun.' } },
       choices: [
@@ -130,7 +130,7 @@ export const bolum3 = {
         { t: 'Salona şöyle bir göz attın.', to: 'd1x', set: 'ucak_yok' }] },
 
     d1x: { set: 'gazino', on: ['toprak'], soru: 'Toprak’ın fotoğrafını ne yapacaksın?', lines: [
-      [N, 'Uçağı cebine koyuyorsun. Kanadındaki dört rakamı avucunun içinde.', 'ucak_buldu'],
+      [N, 'Uçağı cebine koyuyorsun. Kanadındaki “4” avucunun içinde.', 'ucak_buldu'],
       [N, 'Arkandan tanıdık bir deklanşör sesi geliyor. Toprak: fötr, iki makine, elinde kahverengi bir zarf.'],
       ['toprak', 'Kınadan sonra uyumadım. Karanlık odada sabahladım. Sana bir şey getirdim. Bir de bir özür.'],
       ['toprak', 'Ceren’e bütün dosyayı ben verdim. Filmden taradıklarımı ayırmadım. Peçeteyi perdede görünce midem düştü.'],
@@ -149,7 +149,7 @@ export const bolum3 = {
       [N, 'Toprak başıyla bahçeyi gösteriyor. “Orada” diyor. “Yarım saattir aynı üç kartı okuyor.” Sesinde kırgınlık yok; yorgunluk var.', 'deniz_sordu'],
       [N, 'Gazinonun bahçesinde, zakkumların dibinde Deniz. Elinde üç küçük kart; birini bir ağaca okuyor.'],
       [N, 'Seni görünce susuyor. Kartları cebine koymaya çalışıyor, biri yere düşüyor. Kartta tek kelime var: “Söyle.” Kartı almıyor; sen de almıyorsun.'],
-      ['deniz', 'İki gündür yazmadım. Her akşam dokuzda bir peçete aldım, katlayamadım. Elimde kuğu oldu hepsi.'],
+      ['deniz', 'Dün akşam yazmadım. Dokuzda bir peçete aldım, katlayamadım; elimde buruşup kuğuya döndü.'],
       ['deniz', 'Perdedeki dördüncü maddeyi başparmağımla ben kapattım. Herkes okurken bir tek onu okumasınlar istedim.'],
       [N, 'Bir an susuyor. Gözü cebindeki kartta, kartın üstündeki tek kelimede.'],
       ['deniz', 'Sözleşme bitti mi sence? Herkes öğrendi. Teyzen biliyor, Ceren biliyor. Bir sebebi kalmadı.'],
@@ -312,7 +312,7 @@ export const bolum3 = {
 
     d6: { set: 'gazino', son: true, on: ['nermin', 'deniz', 'ezgi', 'saadet'], tepki: [{ satir: 0, secenekler: [{ t: 'Ne müjdesi?', y: 0, cevap: 'Sabret yavrum. Müjde sabredene verilir.' }, { t: '(Deniz’e bak)', y: 0 }] }], lines: [
       ['nermin', 'Sevgili misafirler! Yüzüklerimizi bir martı aldı. Ama ben pes etmem. İki müjdem var.'],
-      ['nermin', 'Bir: yüzükler bulununca bu salonda bir yüzük töreni yapacağız. Aynı salon, aynı masalar, aynı martı yoksa.'],
+      ['nermin', 'Bir: yüzükler bulununca bu salonda bir yüzük töreni yapacağız. Aynı salon, aynı masalar. Martısız.'],
       ['nermin', 'İki: pazartesi sabahı hepinize Büyükada’ya balayı bileti aldım. Gelin, damat, sağdıç, şahit, fotoğrafçı. Bir de ben.'],
       [N, 'Teyzen bunu söylerken sana bakıyor. Gözünde kırgınlık var ama altında bir plan da var.', 'k3_teyze_ozur'],
       [N, 'Teyzen bunu söylerken sana bakmıyor. Martı lafını hâlâ unutmadı.', 'k3_teyze_koz'],

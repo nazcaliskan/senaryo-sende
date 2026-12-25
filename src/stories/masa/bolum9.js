@@ -71,9 +71,9 @@ export const bolum9 = {
         { t: '“Hiçbiri. Ben çay içerim.”', to: 'z0d', set: 'kahve_cay', guven: { durust: +1 } }] },
 
     z0d: { set: 'kuzguncuk', on: ['deniz', 'toprak'], lines: [
-      [N, 'Sadeyi alıyorsun. Deniz cebinden kurşun kalemini çıkarıp bardağın üstüne küçük bir işaret koyuyor. “Not ettim” diyor. “Sade. Bir ay sürdü.”', 'kahve_sade'],
+      [N, 'Sadeyi alıyorsun. Deniz cebinden kurşun kalemini çıkarıp bardağın üstüne küçük bir işaret koyuyor. “Not ettim” diyor. “Sade. Neredeyse iki ay sürdü.”', 'kahve_sade'],
       [N, 'Şekerliyi Toprak’a uzatıyorsun. Toprak alıp “Doğru tahmin” diyor. Deniz sütlü bardağa bakıyor; demek senin kahven bu, diye düşündüğü yüzünden belli.', 'kahve_paylas'],
-      [N, '“Çay” diyor Deniz, kalemini indirerek. “Çay. Tabii. Bir ay, ve çay.” Toprak gülmemek için kahvesine eğiliyor.', 'kahve_cay'],
+      [N, '“Çay” diyor Deniz, kalemini indirerek. “Çay. Tabii. İki ay, ve çay.” Toprak gülmemek için kahvesine eğiliyor.', 'kahve_cay'],
       [N, 'Deniz kapıdan çıkarken Toprak arkasından bakıyor. “Akşam sergide görüşürüz” diyor sana. “Gelirsen.” Sonra bir şey eklemiyor; eklemiyor ama bekliyor.']],
       next: 'g9pasta' },
 
@@ -93,7 +93,7 @@ export const bolum9 = {
       [N, 'Teras kapısının dışına numarasız bir masa çizilmiş. Yanına teyzenin yazısıyla: “Martı.” Altında: “Bir tabak simit. Pazarlık masası.”'],
       [N, 'Kenarda iki not var. Birincisi: “Simit yasak.” İkincisi, hemen altında: “Martı görülürse ses yapılmayacak. Ya da yapılacak.”'],
       ['nermin', 'Şükran’ı Saadet Hanım’ın yanına oturttum. Kırk yıllık bir şey var aralarında. Ben de yeni öğrendim.'],
-      ['nermin', 'Bana hâlâ kızgınım deme. Kızgınım. Ama bu masa planını yalnız bitiremem.', 'k8_iskele_izle'],
+      ['nermin', 'Hâlâ kızgın mısın deme bana. Kızgınım. Ama bu masa planını yalnız bitiremem.', 'k8_iskele_izle'],
       ['nermin', 'Dün gece bankta beklediğin için sağ ol. Kırk yıldır ilk kez biri benim yerime bekledi.', 'k8_iskele_saygi'],
       [N, 'Pasta iki saat sonra gelecek; pastacı “Ezgi & Bora”yı bu sefer harf harf okuyarak yazıyormuş. Teyzen saatine bakıp planına bir not ekliyor: “Pasta 14.00.”', 'g9_pasta_duzelt'],
       [N, 'Teyzen kutuyu açıyor: kremanın üstünde yalnızca “Ezgi &” kalmış. “Yarım kalmış bir isim” diyor. “Bu aileye yakışır.” Gülmemeye çalışıyor.', 'g9_pasta_kazi'],
@@ -153,7 +153,7 @@ export const bolum9 = {
       next: 'z3' },
 
     z3: { set: 'kafe', mood: G, on: ['ceren', 'nermin', 'hilmi'], lines: [
-      [N, 'Akşam altıda sahil yolundaki kafede sergi açılıyor. Mermer masalar duvarlara çekilmiş, duvarlara üç yüz düğünün kenar yüzleri asılmış: masa altında uyuyan çocuklar, mutfak kapısındaki garsonlar, ağlayan dayılar.'],
+      [N, 'Akşam altıda sahil yolundaki kafede sergi açılıyor. Mermer masalar kenara çekilmiş; duvarlarda üç yüz düğünün kenar yüzleri asılı: masa altında uyuyan çocuklar, mutfak kapısındaki garsonlar, ağlayan dayılar.'],
       [N, 'Ceren girişte, elinde bir liste, kulağının arkasında bir kalem. Seni görünce elini sallıyor; kalemi düşüyor, gülüyor.', '!k2_ceren_inkar'],
       [N, 'Ceren girişte, elinde bir liste. Seni görünce başıyla selam veriyor; kınadan beri ilk kez. “Gelmene sevindim” diyor, kısa ama doğru.', 'k2_ceren_inkar'],
       [N, 'Teyzen kafeye girerken yakasında gümüş bir kuğu broş parlıyor. Hilmi Bey kapıda; teyzenin paltosunu alıyor, bir şey demeden askıya asıyor.'],
@@ -166,18 +166,18 @@ export const bolum9 = {
       ipucu: 'Bir kare iki kez çekilmişse iki fotoğrafçı vardır. Açıya bak; ne kadar alçaktan çekildiğine.',
       oyun: { tur: 'ara', soru: 'Sergide tuhaf olan ne?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'tablo', ad: 'Büyük kare', t: 'Nişan sabahı, Masa 7’nin altında yüzük arayan Deniz. Toprak çekmiş, ayaktan, yukarıdan.' },
-          { yer: 'raf', ad: 'Raftaki kare', t: 'Aynı an, aynı Deniz, aynı masa. Ama bu kare alçaktan çekilmiş; masanın hizasından. Sol üst köşede ince, çapraz bir çizgi.' },
-          { yer: 'menu', ad: 'Kartlar', t: 'Kartta yazıyor: “Bu kareyi sergiye kimse vermedi. Kapının altından geldi. T.” Toprak bunu da asmış.' },
-          { yer: 'tezgah', ad: 'Tezgâh', bos: true, t: 'Tezgâhta kafenin börek tepsisi. Nişandaki börek garsonu burada da çalışıyor; sana göz kırpıyor.' },
-          { yer: 'tabure', ad: 'Tabure', bos: true, t: 'Taburenin üstünde kurumuş bir gül. Ceren’in buketinden, nişandan. Kimse sormuyor.' }],
+          { yer: 'tablo', ad: 'Duvardaki fotoğraf', t: 'Duvardaki büyük kare: nişan sabahı, Masa 7’nin altında yüzük arayan Deniz. Toprak çekmiş, ayaktan, yukarıdan.' },
+          { yer: 'raf', ad: 'Asma kattaki masa', t: 'Asma katta aynı anın bir karesi daha. Ama bu kare alçaktan, masanın hizasından çekilmiş. Sol üst köşede ince, çapraz bir çizgi.' },
+          { yer: 'menu', ad: 'Askılık', t: 'Askılığa bir kart iliştirilmiş: “Bu kareyi sergiye kimse vermedi. Kapının altından geldi. T.” Toprak bunu da asmış.' },
+          { yer: 'tezgah', ad: 'Gri sandalye', bos: true, t: 'Gri sandalyenin üstünde kafenin börek tepsisi. Nişandaki börek garsonu burada da çalışıyor; sana göz kırpıyor.' },
+          { yer: 'tabure', ad: 'Kanepe', bos: true, t: 'Kanepenin üstünde kurumuş bir gül. Ceren’in buketinden, nişandan. Kimse sormuyor.' }],
         sonucMetni: { tamam: 'Aynı an, iki açı. Biri Toprak. Öbürü masa hizasından, sol üst köşesinde bir çizgiyle.', eksik: 'Galerici seni çağırıyor; otoportre zamanı gelmiş.' } },
       choices: [
         { t: 'İki açıyı fark ettin.', to: 'z4', sonuc: 'tamam', set: 'iki_aci', adim: 'm9_cerceve.sergi', guven: { toprak: +1 } },
         { t: 'Duvarlara şöyle bir baktın.', to: 'z4', set: 'aci_yok' }] },
 
     z4: { set: 'kafe', mood: G, on: ['toprak'], soru: 'Otoportrede ne yapacaksın?', lines: [
-      [N, 'Raftaki kareye bir kere daha bakıyorsun. Aynı an, iki fotoğrafçı. Biri Toprak. Öbürü kim? Masanın hizasında duran, kısa boylu biri.', 'iki_aci'],
+      [N, 'Asma kattaki kareye bir kere daha bakıyorsun. Aynı an, iki fotoğrafçı. Biri Toprak. Öbürü kim? Masanın hizasında duran, kısa boylu biri.', 'iki_aci'],
       [N, 'Galerici çerçevenin önünde. “Yarım saat” diyor. “Otoportre yoksa sergi yok, sergi yoksa satış yok.”'],
       ['toprak', 'Makineyi kurdum. Zamanlayıcı on saniye. Bu sefer kalkmayacağım. Galiba.'],
       ['toprak', 'Bir söz vermiştin. Otoportrede yanımda olacağına. Yanımdasın.', 'k6_toprak_sergi'],
@@ -205,7 +205,7 @@ export const bolum9 = {
       [N, 'Kalabalık bir an dalgalanıyor. Bora bir tepsi börekle geçerken Saadet Hanım’ın koluna çarpıyor; örgü çantası yere düşüyor, içindekiler saçılıyor.'],
       [N, 'Eğilip topluyorsun. Bir yumak, bir mendil, yarım katlanmış bir kuğu ve eski, kapaklı bir telefon. Bora özür dileyip börekleri kurtarmaya çalışıyor.'],
       [N, 'Telefonun kapağı açılmış: arka kameranın camı sol üstten aşağı çapraz çatlamış, üstüne sararmış, şeffaf bir bant yapıştırılmış. Bant eski; kenarları kararmış, biri bu kamerayı uzun zamandır bu çatlakla kullanıyor.'],
-      ['saadet', 'Ver kızım, ver. Düğün sabahı çatladı. Eski telefon, ne olacak.'],
+      ['saadet', 'Ver yavrum, ver. Düğün sabahı çatladı. Eski telefon, ne olacak.'],
       [N, 'Bunu biraz fazla hızlı söylüyor. Elini uzatmış, bekliyor; eli titremiyor ama gözlüğü zincirinde sallanıyor.']],
       ipucu: 'Bir çatlak, bir bant, bir zincir. Elindeki telefonla ne yaparsan yarın gecenin nasıl geçeceğini o belirler.',
       choices: [
@@ -217,17 +217,17 @@ export const bolum9 = {
           buyuk: 'Saadet Hanım’ın çatlak telefonunu Deniz’e gösterdin.' }] },
 
     z5b: { set: 'kafe', mood: G, on: ['saadet', 'deniz'], lines: [
-      [N, 'Saadet Hanım telefonu alıyor, ama elini bir an senin elinin üstünde tutuyor. “Yarın” diyor, çok alçak sesle. “Yarın söyleyeceğim. Bir gün daha ver bana kızım.”', 'k9_tel_sor'],
+      [N, 'Saadet Hanım telefonu alıyor, ama elini bir an senin elinin üstünde tutuyor. “Yarın” diyor, çok alçak sesle. “Yarın söyleyeceğim. Bir gün daha ver bana yavrum.”', 'k9_tel_sor'],
       [N, 'Telefonu kapatıp avucuna koyuyorsun. Saadet Hanım telefona değil, sana bakıyor. Sonra eğilip yarım kuğuyu yerden alıyor ve senin cebine koyuyor.', 'k9_tel_sus'],
       [N, 'Deniz telefona bakıyor, sonra annesine. Bir şey söyleyecek, söyleyemiyor. Saadet Hanım oğlunun yanağına dokunuyor.', 'k9_tel_deniz'],
       ['saadet', 'Yarın bir şey söyleyeceğim oğlum. Kızma bana. Kırk yıl bekledim; bir gece daha beklersin.', 'k9_tel_deniz'],
       [N, 'Saadet Hanım çantasını toplayıp kafenin en uzak masasına, Şükran Hanım’ın yanına oturuyor. İkisi bir süre konuşmuyor.'],
-      [N, 'Şükran Hanım’ın sesini duyuyorsun, kimseye değil, yanındakine: “Yarın sen söyle. Ben kırk yıl sustum.”']],
+      [N, 'Şükran Hanım’ın alçak sesi kulağına çalınıyor; yalnızca yanındakine söylüyor: “Yarın sen söyle. Ben kırk yıl sustum.”']],
       next: 'z5c' },
 
     z5c: { set: 'kafe', mood: G, on: ['nermin', 'hilmi'], soru: 'Teyzenle Hilmi Bey için ne yapacaksın?', tepki: [{ satir: 1, secenekler: [{ t: 'Dans edin teyze.', y: 1, cevap: 'Sen karışma. Ben karışmam diyen bensem, sen hiç karışma.' }, { t: '(müziği aç)', y: 0 }] }], lines: [
       [N, 'Ceren kafenin hoparlöründen eski bir plak açıyor; nişandaki orkestranın çaldığı şarkı. Kimse dans etmiyor ama herkes ayaklarıyla tempo tutuyor.'],
-      ['nermin', 'Bu şarkıyı bilirim. Eniştenin düğününde çalmıştı. Masa 12’de otururken.'],
+      ['nermin', 'Bu şarkıyı bilirim. Eniştenle tanıştığım düğünde çalmıştı. Masa 12’de otururken.'],
       [N, 'Hilmi Bey teyzenin paltosunu askıdan alıp kolunda tutuyor; teyzen gitmek istemiyor, o da tutmaktan vazgeçmiyor.'],
       [N, 'Hilmi Bey bir adım atıyor, sonra duruyor. Bir adım daha. Elini uzatmaya cesaret edemiyor; eli ceketinin cebinde, kırmızı kadife kutunun üstünde.']],
       ipucu: 'Bir adım daha atılırsa bir dans olur. Kimin adım atacağını sen seçebilirsin.',
@@ -276,7 +276,7 @@ export const bolum9 = {
         { t: '“Toprak, ben... başka birini bekliyorum galiba.”', to: 'z6d', set: 'pazartesi_ret', guven: { toprak: -1, durust: +1 } }] },
 
     z6d: { set: 'sokak', mood: G, on: ['toprak'], lines: [
-      [N, 'Toprak gülümsüyor. “Sade” diyor. “Not ettim.” Deniz’in sabah söylediğini aynen tekrarladığını bilmiyor.', 'pazartesi_kahve'],
+      [N, 'Toprak gülümsüyor. “Sade” diyor. “Not ettim.”', 'pazartesi_kahve'],
       [N, 'Toprak başını sallıyor. “Bakarız” diyor. “İyi bir kelime. Fotoğrafçıların kelimesi.”', 'pazartesi_bekle'],
       [N, 'Toprak bir süre susuyor. “Biliyorum” diyor. “Kadrajda hep belliydi. Ben sadece bakmak istemedim.” Elini omzuna koyup gidiyor.', 'pazartesi_ret'],
       [N, 'Eve yürürken sahil yolunun lambaları birer birer sönüyor.']],
@@ -298,13 +298,13 @@ export const bolum9 = {
       [N, 'Gece yarısı Deniz arıyor. Sesi titriyor. “Çekmece” diyor. “Kutu orada ama içi boş. Yerinde bir kâğıt var. Menekşe kokuyor.”', 'k6_yuzuk_deniz'],
       [N, 'Gece yarısı teyzen arıyor. Sakin. “Yüzükleri çantamdan ben aldım” diyor. “Kutuya da bir kâğıt koydum. Merak etme; kendi kendime yazdım.”', 'k6_yuzuk_teyze'],
       [N, 'Kâğıtta nişan sabahı boş kutuda bulduğun yuvarlak, süslü el yazısı var: “Yüzükler bende. Merak etmeyin. Yarın akşam yerlerinde olacaklar. Kırk yıl önce de böyle yapmıştım. Ben karışmam. N.”'],
-      ['deniz', 'Teyzen. Tabii ki teyzen. Kırk yıl önce de böyle yapmışmış. Neyi?'],
+      [N, 'Teyzen. Tabii ki teyzen. Kırk yıl önce de böyle yapmış; ama neyi?'],
       [N, 'Pencereden bakıyorsun. Gazinonun bacasından bir martı havalanıyor, gagasında beyaz bir şey, ve teyzenin apartmanına doğru uçuyor.']],
       next: 'z8' },
 
     z8: { set: 'sokak', mood: G, on: ['nermin'], soru: 'Teyzene ne diyeceksin?', tepki: [{ satir: 1, secenekler: [{ t: 'Neyi saklıyorsun?', y: 0, cevap: 'Yüzükleri yavrum. Sadece yüzükleri. Şimdilik.' }, { t: '(sus)', y: 0 }] }], lines: [
       [N, 'Teyzeni arıyorsun. İlk çalışta açıyor; uyumuyormuş. Arkada bir radyo, eski bir şarkı.'],
-      ['nermin', 'Biliyorum, kızgınsın. Kırk yıl önce eniştenin düğününde de yüzükleri ben saklamıştım. Yanlış masaya oturduğum gece. Bir kere işe yaradı; bir kere daha yarar diye düşündüm.'],
+      ['nermin', 'Biliyorum, kızgınsın. Kırk yıl önce, eniştenle tanıştığım düğünde de yüzükleri ben saklamıştım. Yanlış masaya oturduğum gece. Bir kere işe yaradı; bir kere daha yarar diye düşündüm.'],
       ['nermin', 'Yarın akşam yerlerinde olacaklar. Söz. Yalnızca bu gece bende kalsınlar. Bir kere de ben bir şeyi taşıyayım; kırk yıl başkalarının yüzüğünü taşıdım.'],
       [N, 'Radyodaki şarkı bitiyor. Teyzen bir şey daha diyecek gibi, demiyor.']],
       ipucu: 'Teyzen bir planın ortasında. Ona güvenmek de, onu sıkıştırmak da bir cevap.',

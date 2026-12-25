@@ -81,10 +81,10 @@ export const bolum4 = {
 
     p1: { set: 'iskele', on: ['ezgi', 'bora'], soru: 'Ezgi’ye ne diyeceksin?', lines: [
       [N, 'Kabataş iskelesi sabahın sekizinde martı, simit ve egzoz kokuyor. Ezgi taksiden iniyor; güneş gözlüğü takmış ama gözlüğün altından uykusuzluğu belli.'],
-      ['ezgi', 'Bora bu sabah üç kere telefonunu kapattı. Üç kere. Ben uyuyor sanıyordu. Kiminle konuşuyor bu adam sabahın altısında?'],
+      ['ezgi', 'Bora bu sabah üç kere telefonunu kapattı. Üç kere. Beni uyuyor sanıyordu. Kiminle konuşuyor bu adam sabahın altısında?'],
       [N, 'Bora arkada, iki valizi birden taşıyor. Takım elbise giymiş; balayına takım elbiseyle gelen ilk damat.'],
       ['ezgi', 'Annem “Ünlemsiz yazıyorsa tehlikelidir” der. Bora bugün bana üç mesaj attı. Üçü de ünlemsiz.'],
-      [N, 'Ezgi gözlüğünü indirip sana bakıyor. Bir şey biliyor musun diye soruyor; sormadan.']],
+      [N, 'Ezgi gözlüğünü indirip sana bakıyor. Ağzını açmadan bir şey bilip bilmediğini soruyor.']],
       ipucu: 'Ezgi bir şey seziyor. Bildiğin bir şey yok; ama bir şeyler hissediyorsun.',
       choices: [
         { t: '“Bilmiyorum. Ama vapurda ona sorarım.”', to: 'p1b', set: 'ezgi_sor', guven: { durust: +1 } },
@@ -186,14 +186,14 @@ export const bolum4 = {
       [N, 'Bora derin bir nefes alıp Sıra 8’e dönüyor. Ezgi’yi uyandırıyor, zarfı kucağına koyuyor. Sen iki sıra geride duruyorsun, söz verdiğin gibi.', 'k4_bora_soyle'],
       [N, 'Ezgi kâğıdı okuyor. Bir şey demiyor. Kâğıdı katlıyor, Bora’ya geri veriyor ve pencereden denize bakıyor.', 'k4_bora_soyle'],
       ['ezgi', 'Üç hafta. Üç hafta her sabah kravat bağladın. Ben de sana kahvaltı hazırladım.', 'k4_bora_soyle'],
-      [N, 'Ezgi’nin elini tutmuyor ama elini çekmiyor da. Bora başını öne eğmiş, bekliyor.', 'k4_bora_soyle'],
+      [N, 'Bora Ezgi’nin elini tutmaya cesaret edemiyor; Ezgi de elini çekmiyor. Bora başını öne eğmiş, bekliyor.', 'k4_bora_soyle'],
       [N, 'Bora zarfı iç cebine koyup başparmağını kaldırıyor; sana teşekkür, kendine bir gün daha. Sıra 8’e dönüp Ezgi’nin başını omzuna geri koyuyor.', 'k4_bora_sakla'],
       [N, 'Ezgi uykusunda gülümsüyor. Sen de gülümsüyorsun ama midende bir şey düğümleniyor.', 'k4_bora_sakla'],
       [N, 'Deniz yanına gelip “Açık güverteye çıkalım mı?” diyor. “Burada teyzen beni sorguya çekecek.”']],
       next: 'p4' },
 
     p4: { set: 'vapur_guverte', mood: 'bahce', on: ['deniz'], soru: 'Fotoğrafın peşinden mi gideceksin, Deniz’in yanında mı kalacaksın?', lines: [
-      [N, 'Açık güvertede rüzgâr saçlarını dağıtıyor. Deniz korkuluğa yaslanmış, Haydarpaşa’nın arkasından ada siluetleri görünüyor.'],
+      [N, 'Açık güvertede rüzgâr saçlarını dağıtıyor. Deniz korkuluğa yaslanmış; ufukta adaların silueti beliriyor.'],
       ['deniz', 'Madde 3’ü düşünüyordum. Pazartesi ayrılık. Bugün pazartesi.'],
       ['deniz', 'Zarfı yazarken bir şey fark ettim: olgun ve medeni bir ayrılık için önce olgun ve medeni bir buluşma gerekir. Bizde hiç olmadı.', 'k3_soz_bitir'],
       ['deniz', 'Sence olgun ve medeni bir buluşma nasıl olur? Benim hiç olmadı. Ceren’le bir sinema kuyruğunda tanıştık, ikimiz de yanlış filme girmiştik.', '!k3_soz_bitir'],
@@ -247,7 +247,7 @@ export const bolum4 = {
 
     // Ek sahne (büyük kararın karşılığı, k4_bora_*): adaya yaklaşırken Ezgi seni çağırıyor. Karşılığı p4f'de, rampada.
     g4ezgi: { set: 'vapur', on: ['ezgi', 'bora'], soru: 'Ezgi’ye ne diyeceksin?', lines: [
-      [N, 'Heybeli’den sonra Ezgi seni pencere kenarına çağırıyor. Elinde kâğıt bardakta yarısı soğumuş bir çay.'],
+      [N, 'Ezgi seni pencere kenarına çağırıyor. Elinde kâğıt bardakta yarısı soğumuş bir çay.'],
       ['ezgi', 'Üç hafta. Sen biliyor muydun? Bana doğru söyle, bugün herkes doğru söylesin.', 'k4_bora_soyle'],
       ['ezgi', 'Bora’nın gözleri kıpkırmızı. Rüzgâr dedi. Rüzgâr kimsenin gözünü o kadar kızartmaz.', 'k4_bora_sakla'],
       [N, 'Bora iki sıra arkada oturuyor, iki eliyle valizinin sapını tutuyor. Bu tarafa bakmıyor.']],
@@ -259,7 +259,7 @@ export const bolum4 = {
 
     p4f: { set: 'iskele', mood: 'bahce', on: ['ezgi', 'bora'], tepki: [{ satir: 1, secenekler: [{ t: 'Ne güzel, değil mi?', y: 1, cevap: 'Güzel. Güzel olmasa daha kolaydı.' }, { t: '(sus)', y: 0 }] }], lines: [
       [N, 'Vapur iskeleye yanaşıyor. Halatlar atılıyor, rampanın demiri tahtalara çarpıyor.'],
-      ['ezgi', 'Adaya ilk kez on yaşında gelmiştim. Annem beni bir faytona bindirdi, “Bir gün balayına burada geleceksin” dedi. Haklı çıktı. Annem hep haklı çıkıyor.'],
+      ['ezgi', 'Adaya ilk kez on yaşında gelmiştim. Annem beni bir faytona bindirdi, “Bir gün balayına buraya geleceksin” dedi. Haklı çıktı. Annem hep haklı çıkıyor.'],
       [N, 'Ezgi valizini kendisi taşıyor; Bora’nın uzattığı eli görmüyor. Bora iki adım arkasından yürüyor.', 'k4_bora_soyle'],
       [N, 'Ezgi Bora’nın koluna giriyor, rampadan birlikte iniyorlar. Bora’nın iç cebindeki zarf her adımda biraz daha ağırlaşıyor.', 'k4_bora_sakla'],
       [N, 'Ezgi son on dakikayı Bora’nın yanında oturarak geçirdi. Konuşmadılar ama Ezgi kalkmadı da.', 'g4_ezgi_bora'],
@@ -337,7 +337,7 @@ export const bolum4 = {
       [N, 'Kayık biraz yamuk çıkıyor. Deniz onu avucuna alıp balkonun demirine, denize bakacak şekilde koyuyor. “İyi gün” diyor. “Bugün iyi gündü.”', 'pecete_kayik'],
       [N, 'Uçağın kanadına yazıyorsun. Deniz okuyunca burnundan kısa bir gülüşle gülüyor. “Nişandaki” diyor. “Hatırlıyorsun.” Uçağı cebine koyuyor.', 'pecete_ucak'],
       [N, 'Deniz peçeteyi alıp ellerini senin ellerinin üstüne koyuyor ve ilk katı birlikte yapıyorsunuz. Bir kuğu çıkıyor; kötü gün kuğusu, ama iki kişinin.', 'pecete_ogret'],
-      [N, 'İçeride kedi boyundaki kanepe, gül yapraklarından kalp ve iki şişe ayran bekliyor. Deniz kanepeye bakıp derin bir nefes alıyor.'],
+      [N, 'İçeride küçücük bir kanepe, yatağın üstünde gül yapraklarından bir kalp ve iki şişe ayran bekliyor. Deniz kanepeye bakıp derin bir nefes alıyor.'],
       [N, 'Yastığın üstünde bej bir zarf duruyor. Odaya girdiğinizde orada değildi.']],
       gelecek: 'Gelecek bölüm: İki Kişilik Süit. Zarfın gönderen adresi yok, kokusu var; Şükran Hanım’ın da teyzene bir teklifi.' }
   }

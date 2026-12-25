@@ -27,7 +27,7 @@ export default { id: 'masa', ad: 'Yüzüğü Martı Kaptı', tur: 'Romantik kome
   iliskiler: { deniz: { ad: 'Deniz' }, toprak: { ad: 'Toprak' } },
   // Sezonun gizemi: aile grubuna "Martı Hesabı"ndan düşen gizli fotoğraflar (çözüm 10. bölümde).
   deliller: {
-    ust_guverte: { ad: 'Üst güverte', t: 'Vapurdaki gizli fotoğraf yukarıdan, üst güvertenin kıçından çekildi. O sırada orada Toprak, Bora ve Saadet Hanım vardı.' },
+    ust_guverte: { ad: 'Üst güverte', t: 'Vapurdaki gizli fotoğraf yukarıdan, üst güvertenin kıçından çekildi. O sırada orada Bora ve Saadet Hanım vardı; bir de Toprak’ın boş kahve bardağı.' },
     parlama: { ad: 'Köşedeki parlama', t: 'Martı Hesabı’nın bütün fotoğraflarının sol üst köşesinde aynı ince ışık çizgisi var. Çatlak bir mercek bırakır bunu. Toprak’ın objektifleri temiz.' },
     cati_kugu: { ad: 'Çatıdaki kuğu', t: 'Gazinonun çatısında, bacanın dibinde nemli bir peçete kuğu. Yuvayı ilk fotoğraflayan oraya bizden önce çıktı ve bunu düşürdü.' },
     gozluk: { ad: 'Camdaki yansıma', t: 'Çatı gecesinin karesinde, sahil yolundaki otobüs durağının camına çekenin yansıması düşmüş: ufak tefek biri, boynunda zincirli bir gözlük parlıyor.' },

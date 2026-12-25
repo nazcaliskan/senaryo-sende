@@ -33,7 +33,7 @@ export const bolum2 = {
       odul: { guven: { toprak: +1 }, not: 'Toprak bunu fark etti · ipucu: bu gece perdede ne gösterileceğini kimse sormadı.' } }],
   nodes: {
     m2soguk: { set: 'bahce', mood: Y, soguk: true, lines: [
-      [N, 'Gece. Gümüş bir tepside kına, etrafında mumlar. Bir türkü, yüz kişinin ağzında.'],
+      [N, 'Gece. Gümüş bir tepside kına, çevresinde mumlar; yüz kişi aynı türküyü söylüyor.'],
       [N, 'Teyzen tepsiyi tutuyor ve sana bakıyor. Avucunu uzatman gerekiyor.'],
       [N, 'Sağında biri, solunda biri. İkisi de bekliyor.'],
       [N, 'Arkada beyaz bir perde gerili. Henüz boş.']],
@@ -99,11 +99,11 @@ export const bolum2 = {
       ipucu: 'Kalabalık bir gecede kaybolan şey çoğu zaman bir el boşalsın diye bırakılmıştır.',
       oyun: { tur: 'ara', soru: 'Kına kesesi nerede?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'sol_saksi', ad: 'Soldaki saksı', t: 'Saksının dibinde yeşil kadife bir kese. İçinde kına. Biri halaya katılmak için ellerini boşaltmış.' },
-          { yer: 'kapi', ad: 'Kapı', t: 'Kapının kulpunda kırmızı bir tül. Kına tepsisinin örtüsü. Rüzgâr mı taşımış, biri mi?' },
-          { yer: 'sag_saksi', ad: 'Sağdaki saksı', t: 'Saksıya yaslanmış bir paket mum. Fenerlerin yedeği. Yarısı eksik, kına için ayrılmış.' },
-          { yer: 'sacak', ad: 'Saçak', bos: true, t: 'Saçakta bir martı. Necdet mi? Değil. Bu daha şişman, daha az kibar.' },
-          { yer: 'sag_tarh', ad: 'Sağdaki tarh', bos: true, t: 'Tarhta bir kravat. Kimin olduğu birazdan belli olur. Belki hiç olmaz.' }],
+          { yer: 'sol_saksi', ad: 'Mor çiçekler', t: 'Mor çiçeklerin dibinde yeşil kadife bir kese. İçinde kına. Biri halaya katılmak için ellerini boşaltmış.' },
+          { yer: 'kapi', ad: 'Taş duvar', t: 'Taş duvarın üstüne kırmızı bir tül takılmış. Kına tepsisinin örtüsü. Rüzgâr mı taşımış, biri mi?' },
+          { yer: 'sag_saksi', ad: 'Kırmızı çiçekler', t: 'Kırmızı çiçeklerin arasına bırakılmış bir paket mum. Fenerlerin yedeği. Yarısı eksik, kına için ayrılmış.' },
+          { yer: 'sacak', ad: 'Ağaç', bos: true, t: 'Ağacın dalında bir martı. Necdet mi? Değil. Bu daha şişman, daha az kibar.' },
+          { yer: 'sag_tarh', ad: 'Sarı yapraklar', bos: true, t: 'Sarı yaprakların arasında bir kravat. Kimin olduğu birazdan belli olur. Belki hiç olmaz.' }],
         sonucMetni: { tamam: 'Kese, örtü, mumlar. Teyzen üçünü de görünce seni yanağından öpüyor.', eksik: 'Keseyi Ezgi’nin halası buluyor. Teyzen ona sarılıyor.' } },
       choices: [
         { t: 'Kına kesesini buldun.', to: 'k2a', sonuc: 'tamam', set: 'kese_buldu', adim: 'm2_kina.kese', guven: { nermin: +1 } },
@@ -117,7 +117,7 @@ export const bolum2 = {
       ['saadet', 'Sıkı tutarsan buruşur, gevşek tutarsan uçar. Oğlum da böyledir.'],
       [N, 'Deniz arkadan “Anne, lütfen” diyor. Saadet Hanım ona dönmeden “Sen sus, ben gelinimle konuşuyorum” diyor; sonra gelin lafına kendisi de gülüyor.'],
       [N, 'Kuğuyu avucuna alıyorsun. Saadet Hanım gülümsüyor ve bir şey daha söyleyecekken teyzen onu kolundan çekip götürüyor. Saadet Hanım giderken bir kere dönüp bakıyor.']],
-      tepki: [{ satir: 4, secenekler: [{ t: 'Nasıl tutmalı?', y: 1, cevap: 'Onu sen bulacaksın kızım. Ben kuğu katlarım, gerisini bilmem.' }, { t: '(kuğuya bak)', y: 0 }] }],
+      tepki: [{ satir: 4, secenekler: [{ t: 'Nasıl tutmalı?', y: 1, cevap: 'Onu sen bulacaksın yavrum. Ben kuğu katlarım, gerisini bilmem.' }, { t: '(kuğuya bak)', y: 0 }] }],
       next: 'g2bebek' },
 
     // Ek sahne (komik, yan karakter): Masa 7'deki bebek Saadet Hanım'ın kuğusunu istiyor. Karşılığı k8'de ve k9b'de.
@@ -297,7 +297,7 @@ export const bolum2 = {
       [N, 'Ceren iki adım ötede, elleri boş. Bütün akşamı bu ana göre ayarlamış; saçını bile duvağın rengine göre toplamış.'],
       [N, 'Bora gelinin arkasında, kınalı serçe parmağını havada tutuyor. Kimse ona bakmıyor; o da bundan memnun.'],
       [N, 'Bora sana bakıp başını hafifçe eğiyor. Zarf artık ceketinin iç cebinde, cebin düğmesi ilikli.', 'g2_zarf_bora'],
-      [N, 'Deniz, Bora’nın yanında duruyor, eli kardeşinin omzunda. Zarfı ona verdin; ikisi de bir şey demiyor.', 'g2_zarf_deniz'],
+      [N, 'Deniz, Bora’nın yanında duruyor, eli kardeşinin omzunda. Zarfı Deniz’e vermiştin; iki kardeş de bir şey demiyor.', 'g2_zarf_deniz'],
       [N, 'Zarf hâlâ senin cebinde. Kâğıdın kenarındaki iki kelime aklından çıkmıyor: “İnsan Kaynakları.”', 'g2_zarf_bak']],
       ipucu: 'Bir duvağın ucu küçük bir şey gibi görünür. Ceren için değil.',
       choices: [
@@ -318,7 +318,7 @@ export const bolum2 = {
       [N, 'Sağında Deniz, elleri cebinde, gözü tepsideki adında. Solunda Toprak, makinesini indirmiş, bekliyor.'],
       [N, 'Bütün bahçe susmuş. Bir mum sönüyor, biri hemen yeniden yakıyor.'],
       [N, 'Masa 7’de mimar telefonunu bırakıyor. Dişçi bile bıçağını masaya koymuş.'],
-      [N, 'Mama sandalyesindeki bebek senin verdiğin kuğuyu ağzına sokmuş; bütün bahçede susan tek o değil, ilk o.', 'g2_kugu_bebek'],
+      [N, 'Mama sandalyesindeki bebek senin verdiğin kuğuyu ağzına sokmuş; bahçede ilk susan o olmuş.', 'g2_kugu_bebek'],
       [N, 'Omzunda bebeğin bıraktığı küçük bir kına lekesi var. Bebek dayı oğlunun kucağında uyuyakalmış.', 'g2_kugu_kucak'],
       [N, 'Cebinde kuğu, avucunda bulduğun emzik. Dayı oğlu uzaktan yüz lirayı sallıyor.', 'g2_kugu_emzik']],
       ipucu: 'Kınanın izi bir haftada geçer. Bu gece kime el uzattığını ise kimse unutmaz.',
@@ -351,6 +351,6 @@ export const bolum2 = {
       [N, 'Toprak makinesini indirmiş, yüzü bembeyaz. Saadet Hanım masasında bir peçeteyi katlayıp açıyor, katlayıp açıyor.'],
       [N, 'Masa 7’de bebek Saadet Hanım’ın kuğusunu hâlâ bırakmıyor. Saadet Hanım ona bakıyor, sonra sana.', 'g2_kugu_bebek'],
       [N, 'Deniz perdeye değil, sana bakıyor. Perdenin köşesinde, peçetenin en altında, bir başparmağın kapattığı dördüncü bir satır var.']],
-      gelecek: 'Gelecek bölüm: Madde Dört. Düğün sabahı Nermin Teyze seninle konuşmuyor, Deniz iki gündür peçete yollamıyor ve o dördüncü madde hâlâ okunmadı.' }
+      gelecek: 'Gelecek bölüm: Madde Dört. Düğün sabahı Nermin Teyze seninle konuşmuyor, Deniz kınadan beri peçete yollamıyor ve o dördüncü madde hâlâ okunmadı.' }
   }
 };

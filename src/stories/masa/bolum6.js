@@ -52,7 +52,7 @@ export const bolum6 = {
 
     m0b: { set: 'apartman', on: ['ezgi'], lines: [
       ['ezgi', 'Affedeyim. Ama bir hafta sonra. Ona bir hafta kravatsız sabah borçluyum.', 'ezgi_affet'],
-      ['ezgi', 'Bekleyeyim. Ama ne kadar? Annem babam ölünce otuz bir yıl bekledi, bir gün bile kimseye bakmadı.', 'ezgi_bekle'],
+      ['ezgi', 'Bekleyeyim. Ama ne kadar? Annem babam öldüğünden beri bekliyor; bir gün bile kimseye bakmadı.', 'ezgi_bekle'],
       ['ezgi', 'Ben karar vereyim. Doğru. Annemin kızıyım ama annem değilim.', 'ezgi_kendin'],
       [N, 'Ezgi telefonunu yatağa atıyor. Ekranı çatlak; ama arka kameranın camı pırıl pırıl, üstünde tek bir çizik bile yok.'],
       [N, 'Martı Hesabı’nın karelerindeki çapraz çizgiyi bu telefon bırakamaz. Ezgi’nin telefonu temiz.'],
@@ -116,7 +116,7 @@ export const bolum6 = {
 
     m2: { set: 'apartman', on: ['nermin', 'deniz', 'bora', 'ceren'], soru: 'Açılış kadehini kime kaldıracaksın?', lines: [
       [N, 'Kapıyı Bora açıyor: beyaz gömlek, siyah önlük, kolunda bir peçete. Teyzen onu bu gece garson tutmuş. “İşsiz damat evde oturmaz” demiş.'],
-      [N, 'Masa 7 dolup taşıyor. Mimar, dişçi, dayı oğlu, Ceren. Deniz en son geliyor; paçasının altından yeşil çorabı görünüyor. Davetiyede “Kıyafet: yeşil çorap” yazıyormuş.'],
+      [N, 'Masa 7 dolup taşıyor: mimar, dişçi, dayı oğlu, Ceren. Deniz masanın ucunda oturuyor; yeşil çorapları herkesin gözü önünde.'],
       [N, 'Ceren masada senin karşına oturuyor. Bileziği bileğinde yok. “Mimar sordu, neden takıyorsun diye” diyor. “Bir cevap bulamadım, çıkardım.”'],
       [N, 'Sen ayaktasın, elinde tepsi, masanın çevresinde dönüyorsun. Mimar sana iki kere yerini vermeye kalkıyor, dişçi bir kere.', 'g6_sandalye_ayak'],
       [N, 'Karşı komşunun sandalyesi masanın başında; komşu da peşinden gelip oturmuş. Teyzen onu hemen Masa 7 Kulübü’ne yazıyor.', 'g6_sandalye_komsu'],
@@ -132,7 +132,7 @@ export const bolum6 = {
       [N, 'Kadehini kaldırıyorsun. Mutfak kapısında Ezgi duruyor; Bora’ya bakıyor ve ilk kez gülümsüyor. Bora elindeki tepsiyi neredeyse düşürüyor.', 'kadeh_ezgi'],
       [N, 'Masa 7 hep birlikte kadeh kaldırıyor. Mimar “Yanlış masaya” diye tekrarlıyor, dişçi gülüyor; bebek bile kaşığını masaya vuruyor.', 'kadeh_masa7'],
       [N, 'Teyzen kadehini kaldırmıyor; elini göğsüne bastırıyor. “Ben karışmam” diyor, sesi titreyerek. Kimse gülmüyor.', 'kadeh_teyze'],
-      [N, 'Mimar tatlıdan önce Bora’yı köşeye çekip bir kartvizit uzatıyor. Bora karta bakıyor, sonra mimara; başını sallıyor, sonra bir daha.'],
+      [N, 'Kadehlerden sonra mimar Bora’yı köşeye çekip bir kartvizit uzatıyor. Bora karta bakıyor, sonra mimara; başını sallıyor, sonra bir daha.'],
       [N, 'Çorbanın ortasında herkesin telefonu aynı anda titriyor. Martı Hesabı aile grubuna bir fotoğraf atmış.'],
       [N, 'Gece, bir çatı, eski tuğla bir baca. Bacanın ağzında dallardan bir yuva ve yuvanın içinde lacivert, kadife bir şey. Altında: “Yuva burada. Bu gece martı denizde.”'],
       ['deniz', 'Bu baca... Gazinonun çatısı. Toprak haklıymış. Yarın gece çıkıyoruz. Bekçiyi bulmam lazım.']],
@@ -191,7 +191,7 @@ export const bolum6 = {
         { t: '“Pastalar çok beğenildi.” Konuyu kapat.', to: 'm3', set: 'g6_saadet_pasta' }] },
 
     m3: { set: 'kafe', on: ['toprak'], soru: 'Toprak soruyor: “Bu kahve gerçek mi?”', lines: [
-      [N, 'Ertesi sabah sahil yolundaki kafede mermer masalar, hasır sandalyeler ve camın arkasında Boğaz var. Toprak bir köşede; makinesi yanında değil. Elleri boş kalınca ne yapacağını bilmiyor; fincanı iki eliyle tutuyor.'],
+      [N, 'Saat ona doğru sahil yolundaki kafedesin; mermer masalar, hasır sandalyeler, camın arkasında Boğaz. Toprak bir köşede; makinesi yanında değil. Elleri boş kalınca ne yapacağını bilmiyor; fincanı iki eliyle tutuyor.'],
       ['toprak', 'Bir sergi açıyorum. Ceren küratör. Adı “Kadrajın Arkası.” Üç yüz düğünün kenar yüzleri: kimsenin bakmadığı insanlar.'],
       ['toprak', 'Sergi satarsa Kemeraltı’ndaki stüdyoyu alabilirim. Galeri bir şart koydu: bir otoportre. Giriş kapısının karşısındaki duvar boş.'],
       [N, 'Toprak kahvesini karıştırıyor; şekeri yok, karıştıracak bir şey yok, yine de karıştırıyor.'],
@@ -294,7 +294,7 @@ export const bolum6 = {
           buyuk: 'Yüzükleri törene kadar teyzene emanet ettin.' }] },
 
     m5c: { set: 'sokak', mood: 'gece', on: ['deniz'], soru: 'Madde 4’ü soracak mısın?', lines: [
-      [N, 'Kutuyu cebine koyup fermuarı çekiyorsun. Deniz cebine iki kez vuruyor; sanki kendi cebiymiş gibi.', 'k6_yuzuk_sen'],
+      [N, 'Kutuyu cebine koyup fermuarı çekiyorsun. Deniz senin cebine iki kez vuruyor; sanki kendi cebiymiş gibi.', 'k6_yuzuk_sen'],
       [N, 'Deniz kutuyu alıp bir süre elinde tutuyor. Sonra iç cebine koyuyor ve cebinin üstüne elini bastırıyor. “Kaybetmeyeceğim” diyor.', 'k6_yuzuk_deniz'],
       [N, 'Deniz başını sallıyor. “Teyzen” diyor. “Doğru. Teyzen hiçbir şey kaybetmez. Bir tek planlarını bazen.”', 'k6_yuzuk_teyze'],
       [N, 'Merdivenden inip sahil yoluna çıkıyorsunuz. Gece yarısı, yol boş; bir simitçi tezgâhını topluyor, bir kedi bankın altında uyuyor.'],

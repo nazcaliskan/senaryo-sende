@@ -104,7 +104,7 @@ export const bolum7 = {
       ['nermin', 'Bu ne biçim form? Onaylı suret için mevsim mi sorulur?'],
       [N, 'Hilmi Bey gözlüğünün bantlı sapını düzeltip öksürüyor. Teyzen kâğıdı alıp pencerenin önüne geçiyor; okuyor, kızarıyor, yine okuyor.'],
       [N, 'Sonra “Bir bardak su içeyim” deyip koridora çıkıyor. Kâğıt masada, kalem kâğıdın üstünde.'],
-      ['hilmi', 'Kızım. Bir şey soracağım, ayıp olmasın. Teyzeniz neyi sever? Ben otuz dokuz yıldır başkalarının formunu doldurdum. Kendiminkini bilmiyorum.']],
+      ['hilmi', 'Bakın, bir şey soracağım, ayıp olmasın. Teyzeniz neyi sever? Ben otuz dokuz yıldır başkalarının formunu doldurdum. Kendiminkini bilmiyorum.']],
       next: 'r1b' },
 
     r1b: { set: 'resmi_daire', on: ['hilmi'], soru: 'Hilmi Bey’e yardım edecek misin?', lines: [
@@ -210,11 +210,11 @@ export const bolum7 = {
       ipucu: 'Fotoğraf yalnızca çekileni göstermez. Bazen cam olan her yer çekeni de gösterir.',
       oyun: { tur: 'ara', soru: 'Çatı gecesinin karesinde çekenin izi nerede?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'kiris', ad: 'İpteki kare', t: 'Çatı gecesinin büyütülmüş karesi. Sahil yolundaki otobüs durağının camında bir yansıma var: çekenin kendisi.' },
-          { yer: 'tablo', ad: 'Büyüteç', t: 'Büyüteçle bakıyorsun: kısa boylu, dar omuzlu biri, elinde telefon. Boynunda parlayan ince bir zincir.' },
-          { yer: 'sandik', ad: 'Sandığın üstü', t: 'Sandığın üstünde aynı karenin bir kopyası daha. Yansımadaki kişinin göğsünde katlanmış beyaz bir şey var.' },
-          { yer: 'afis', ad: 'Eski afiş', bos: true, t: 'Duvarda eski bir film afişi. Toprak’ın babasının stüdyosundan kalma; köşesi yanık.' },
-          { yer: 'kilim', ad: 'Kilim', bos: true, t: 'Kilimde bir kahve lekesi. Toprak burada uyuyakalmış olmalı, birkaç kere.' }],
+          { yer: 'kiris', ad: 'Duvar lambası', t: 'Duvar lambasının altına çatı gecesinin büyütülmüş karesi asılmış. Sahil yolundaki otobüs durağının camında bir yansıma var: çekenin kendisi.' },
+          { yer: 'tablo', ad: 'Duvardaki tablo', t: 'Tablonun çerçevesinde bir büyüteç asılı. Alıp kareye bakıyorsun: kısa boylu, dar omuzlu biri, elinde telefon. Boynunda parlayan ince bir zincir.' },
+          { yer: 'sandik', ad: 'Ahşap raf', t: 'Ahşap rafta aynı karenin bir kopyası daha var. Yansımadaki kişinin göğsünde katlanmış beyaz bir şey var.' },
+          { yer: 'afis', ad: 'Lambader', bos: true, t: 'Lambaderin dibine eski bir film afişi yaslanmış. Toprak’ın babasının stüdyosundan kalma; köşesi yanık.' },
+          { yer: 'kilim', ad: 'Kırmızı abajur', bos: true, t: 'Kırmızı abajurun altında dibi kurumuş bir fincan. Toprak burada birkaç gece uyuyakalmış olmalı.' }],
         sonucMetni: { tamam: 'Durak camında bir yansıma: kısa boylu biri, telefon, göğsünde beyaz bir şey, boynunda zincir.', eksik: 'Toprak büyüteci alıp durak camını parmağıyla gösteriyor.' } },
       choices: [
         { t: 'Yansımayı sen buldun.', to: 'r4', sonuc: 'tamam', set: 'yansima_sen', adim: 'm7_isik.yansima', guven: { toprak: +1 } },
