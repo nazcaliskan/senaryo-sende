@@ -11,7 +11,7 @@ import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
 // Aşk-ı Kombi · sezonluk dizi. Kanon: docs/KOMBI_KANON.md
-// Sonlar 10. bölümde (sonlar.js): e_ceren, e_arda, e_sicak (klasik), e_kanal (komik), e_kalem (sapma), e_selin (buruk), e_soguk (karanlık).
+// Sonlar 10. bölümde (sonlar.js): e_ceren, e_arda, e_kal, e_sicak (klasik), e_kanal (komik), e_kalem (sapma), e_selin (buruk), e_soguk (karanlık).
 export default { id: 'kombi', ad: 'Aşk-ı Kombi', kategori: ['Romantik', 'gundelik'], tur: 'Romantik komedi', sure: 'sezonluk dizi · 10 bölüm', renk: '#d84a3a', set: 'ev',
   ozet: 'Ocakta kombin ölüyor, kapına gelen kadın usta tam sekiz ay önce anonim hesabından dalga geçip dükkânını batırdığın kişi ve üst kattaki çellist tavanına su damlatıyor.',
   cast: {

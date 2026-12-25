@@ -1,145 +1,265 @@
 import { N } from '../_ortak.js';
 import { sonlar } from './sonlar.js';
 
-// Aşk-ı Kombi · Sezonluk dizi · Bölüm 10 (final): "Sıcak Su"
-// Biçim: yali/bolum2.js'in başındaki açıklamayla aynı. Bu bölümde `son: true` yok; bölüm sonlarla (`end`) biter (sonlar.js).
-// Kanon: docs/KOMBI_KANON.md
-// Mekânlar: sokak (Tophane, sabah), ev (dükkânın içi), apartman (akşam); sonlar: ev, okul, sokak, kafe, apartman.
-// KARAKTERLER: ceren, yigit, arda, selin.
-// Okunan önceki bayraklar: heyet_isim / heyet_tanik / heyet_disari, kitap_evet, maske_kapat, kaan_yuz / kaan_affet, nadir_kombi.
-// Bu bölümün bayrakları: sabah_dukkan / sabah_arda (son sabah), son_* (son karar).
-// Akış: sokak/safak (son sabah, Arda) → apartman/safak (yeni kombinin kutusu) → sokak (yokuş, taksi radyosu) → sokak (kuyruk, Hatice
-//   Teyze’nin terliği) → ev (dükkân, son sayfa) → ev (yeni defterin ilk satırı) → sokak (eşik) → ev (Yiğit’in contası, dört bardak) → son karar.
-// heyet_disari yolunda Ceren yeni defteri sensiz açar: j1 → j2s.
+// Aşk-ı Kombi · Sezonluk dizi · Bölüm 10: "Sıcak Su" (sezon finali)
+// 2026-12 yeniden yazım (docs/YAZIM_REHBERI.md, yeni kurallar). Kanon ve karar omurgası: docs/KOMBI_KANON.md
+// Mekânlar: ev (dairen; Ceren'in dükkânının içi için ev plakası), apartman, sokak (Tophane, kuyruk).
+// KARAKTERLER: arda, bulent, ceren, yigit, kaan, selin (telefonda).
+// Okunan önceki bayraklar: bütün k<n>_ büyük kararları, heyet_kapida, kaan_affet / kaan_yuz, nadir_kombi, g6_eldiven, nota_sen,
+//   k1_tweet_at, g9_kazan, ölçerler ceren, arda, selin, yigit, hesap.
+// Büyük kararlar: k10_sabah_dukkan / k10_sabah_arda (j0), k10_son_* (j2; yalnızca açılmış sonlar arasından).
+// Hangi sonların açıldığı: sonlar.js'in başındaki tablo. Her sondan önce bir ep_ düğümü büyük kararları adıyla anar.
+
+const SON_SATIRLAR = [
+      [N, 'Telefonun cebinde titriyor. Arda: “Bilet aldım. Bir ay sonra, salı. Gelmeden önce bir kahve borcun var.”', 'k9_viyana_git'],
+      [N, 'Telefonun cebinde titriyor. Arda: “Viyana’ya cevap yazdım. Hayır dedim. Akşam merdivende misin?”', 'k9_viyana_kal'],
+      [N, 'Telefonun cebinde titriyor. Selin: “Bir ajans kuruyorum. Adımız yan yana. Gel konuşalım.”', 'selin>=4'],
+      [N, 'Yiğit telefonunu kaldırmış, kamerası açık. “Bir fikrim var” diyor. “Ustam tamir etsin, siz anlatın, ben çekeyim.”', 'k8_maske_cikar'],
+      [N, 'Kapının dışında kuyruk büyüyor. Ceren’in eli çay bardağının üstünde duruyor. Bu kış sana çok şey söyledi; şimdi sıra sende.']];
+const SON_SECENEK = [
+        { t: 'Ceren’in elini tut, çay bardağının üstünden. “Dinliyorum. Babanın dediği gibi.”', to: 'ep_ceren', if: 'ceren>=4', set: 'k10_son_ceren',
+          buyuk: 'Ceren’in elini tuttun.' },
+        { t: '“Ceren, bir fikrim var. Sen tamir et, ben anlatayım. Yiğit çeksin.”', to: 'ep_kanal', if: 'k8_maske_cikar', set: 'k10_son_kanal',
+          buyuk: 'Yüzünle, Ceren’le bir kanal açtın.' },
+        { t: 'Selin’e yaz: “Evet. Kendi adımla. Kitabı bitiriyorum.”', to: 'ep_kalem', if: 'k8_kitap_evet', set: 'k10_son_kalem',
+          buyuk: 'Kendi adınla yazmaya karar verdin.' },
+        { t: 'Selin’e yaz: “Ajansı kuralım. Hesap büyüsün.”', to: 'ep_selin', if: 'selin>=4', set: 'k10_son_selin',
+          buyuk: 'Selin’le ajans kurdun.' },
+        { t: 'Çayı iç. “Bu akşam apartmanda bir sofra kuralım. Herkesi çağıralım.”', to: 'ep_sicak', set: 'k10_son_sicak',
+          buyuk: 'Bütün apartmanı bir sofraya çağırdın.' }];
+const SECENEK_ARDA = { t: 'Telefonu çıkar, Arda’yı ara. “Git. Ama mektup yaz.”', to: 'ep_arda', if: 'arda>=4', set: 'k10_son_arda',
+          buyuk: 'Arda’yı Viyana’ya uğurladın.' };
+const SECENEK_KAL = { t: 'Arda’ya yaz: “Akşam merdivendeyim. Tavanımın sahibini bekliyorum.”', to: 'ep_kal', if: 'arda>=4', set: 'k10_son_kal',
+          buyuk: 'Arda kaldı, sen de merdivene oturdun.' };
 
 export const cast = {};
 
 export const bolum10 = {
-  start: 'j0',
+  start: 'g10soguk',
+  gorevler: [
+    { id: 'k10_sicak', ad: 'Sıcak su', alt: 'Kışın son sabahı. Bir dükkân, bir kuyruk, bir zarf ve bir defterin son satırı.',
+      adimlar: [{ id: 'kuyruk', ad: 'Kuyruğa yardım et' }, { id: 'satir', ad: 'Yeni defterin ilk satırını yaz' }],
+      gerek: 1,
+      odul: { guven: { ceren: +1 }, not: 'Ceren yeni defterin ilk sayfasına senin adını yazacak.' } }],
+  onceki: [
+    ['Heyete kendi adınla, hesabın sahibi olarak girdin.', 'k9_heyet_isim'],
+    ['Heyete yalnızca gaz gecesinin tanığı olarak girdin.', 'k9_heyet_tanik'],
+    ['Heyetin kapısında kaldın.', 'heyet_kapida'],
+    ['Kaan Bey’in teklifini kabul ettin. Ceren “Bana sordun mu?” dedi.', 'k9_teklif_kabul'],
+    ['Kaan Bey Ceren’e “Usta, yanlış yaptım” dedi.', 'kaan_yuz'],
+    ['Arda’ya “git” dedin. Viyana bir ay sonra.', 'k9_viyana_git'],
+    ['Arda’ya kalmasını istediğini söyledin.', 'k9_viyana_kal'],
+    ['Arda’nın sorusunu cevapsız bıraktın.', 'k9_viyana_sus']],
   nodes: {
-    j0: { set: 'sokak', mood: 'safak', bolum: 'Bölüm 10 · Sıcak Su', on: ['arda'], lines: [
-      [N, 'Kışın son sabahı. Takvim mart diyor. Pencerede kar yok artık. Cihangir’in çatılarında güneş. Ev sıcak. Kombi çalışıyor. Bir öksürüyor, bir vınlıyor.'],
-      [N, 'Nadir Bey kanepende uyuyor, horluyor. Gece Antalya hikâyeleri anlattı, üç saat. Ya da kendi dairesinde, bavulunu açmadan.', 'nadir_kombi'],
-      [N, 'Nadir Bey mutfakta. Hasır şapkası başında, pijamasıyla. Kombinin önünde durmuş, kulağını kapağına dayamış. “Bir öksürüyor” diyor. “Ben de sabahları öksürürüm. Yaşlandı. Ama şimdi yeni bir kombi geliyor.”', 'nadir_kombi'],
-      [N, 'Nadir Bey bir not bırakmış masaya, gitmeden. Kâğıdın üstünde titrek bir yazı: “Kiracım beni yazmış. Okudum. Güldüm. Bu ay kira yüzde on eksik. Bir kerelik. Nadir.”', 'nadir_gazeteci'],
-      [N, 'Masada Arda’nın zarfı. Viyana. Bir orkestra. Bir yıl. Bir ay sonra. Arda dün gece kapıda “Gitmeli miyim?” diye sordu. Cevap vermedin. Arda bekliyor.'],
-      [N, 'Telefonda Ceren’in mesajı. “Yarın sabah dükkâna gelir misin? Babamın defterinin son sayfasının arkasına bir şey yazmış.” Saat dokuzda. Tophane.'],
-      [N, 'Kapının altından bir kâğıt girmiş. Apartmanın yönetim duyurusu, Bülent Abi’nin el yazısı: “Bu akşam saat yedide merdiven boşluğunda toplantı. Gündem: Kombiler. Ve yemek. Herkes bir şey getirsin. Doğalgaz şirketi davetli değil.”'],
-      [N, 'Merdivenin başında, dördüncü katta, Arda. Kapısının önünde, bir basamakta, çello yok. Bir kahve fincanı. Seni bekliyor. Seni görünce kalkıyor.'],
-      ['arda', 'Bir cevap istemiyorum. Sadece... gitmeden önce bir kahve. Ya da gitmeden önce bir şey. Bilmiyorum. Bir kahve.'],
-      [N, 'Saat sekiz buçuk. Tophane yarım saat. Arda’nın kahvesi beş dakika. Ya da on. Ya da bir sabah.']],
-      ipucu: 'Kışın son sabahı. Önce kimin kapısına gittiğin, bu hikâyenin hangi kapıda biteceğini belirleyebilir.',
-      choices: [
-        { t: '“Önce Tophane. Sonra kahve. Söz.” Dükkâna git.', to: 'j0a', set: 'sabah_dukkan', guven: { ceren: +1 } },
-        { t: 'Arda’nın yanına otur, basamağa. “Kahve. Şimdi.”', to: 'j0a', set: 'sabah_arda', guven: { arda: +1 } }] },
+    g10soguk: { set: 'ev', soguk: true, lines: [
+      [N, 'Bir banyonun kapısında iki kişi buharın içinde duruyor. Musluktan bir ay sonra ilk kez sıcak su akıyor.'],
+      [N, 'Ya da bir koridorda, bir plastik sandalyede biri tek başına oturuyor. Ya da bir havaalanında bir çello kılıfı bir bankoya yaslanıyor.'],
+      [N, 'Bu kışın nasıl bittiği, on bölümdür verdiğin kararlarda yazılı. Bugün yalnızca okunacak.']],
+      next: 'j0' },
 
-    j0a: { set: 'apartman', mood: 'safak', on: ['bulent'], tepki: [{ satir: 2, secenekler: [{ t: 'Kutuda ne var abi?', y: 1, ifade: 'saskin', cevap: 'Kombi. Belki. Belki değil.' }, { t: '(kenara çekil)', y: 0 }, { t: 'Abi, adamlar yoruldu.', y: -1, cevap: 'Yorulsunlar. Ben de yoruldum.' }] }], lines: [
-      [N, 'Merdiven boşluğunda bir gürültü. İki adam, kocaman bir karton kutu. Kutunun üstünde bir kombi resmi ve kırmızı harflerle: “Bu taraf yukarı.”'],
-      [N, 'Kutu ters. Bülent Abi sahanlıkta, kollarını açmış, trafik polisi gibi. “Sola! Sola! Benim solum değil, sizin solunuz!”'],
-      ['bulent', 'Nadir Bey yeni kombi almış. Bu sabah gelmiş. Ama ben açmadan girmez bu kutu. İçinde dinleme cihazı olabilir. Doğalgaz şirketinin.'],
-      [N, 'Adamlardan biri kutuyu bırakıyor. Alnını siliyor. “Abi, biz kargocuyuz” diyor. “Doğalgazla işimiz yok.” Bülent Abi gözlerini kısıyor. “Kargo şirketi de onların” diyor.'],
-      [N, 'Kutunun yan tarafında bir etiket. “Montaj: Usta Kemal Isı. Yetkili servis değildir.” Biri kalemle yazmış. Yiğit’in yazısı. Ters “s”leri var.'],
-      [N, 'Bülent Abi etiketi görünce yumuşuyor. Kutuyu okşuyor. “Bunu bizim kız takacak” diyor, adamlara. “Dikkatli taşıyın. Kızın elleri değerli.”'],
-      [N, 'Adamlar kutuyu bir daha kaldırıyor. Bu sefer düz. Bir basamak. İki. Kutu senin kapının önüne iniyor. Kapıyı açık bırakıp çıkıyorsun.']],
+    j0: { set: 'apartman', mood: 'safak', bolum: 'Bölüm 10 · Sıcak Su', on: ['arda'], soru: 'Bu sabah nereye gideceksin?', lines: [
+      [N, 'Kışın son sabahı. Takvim mart diyor; pencerede kar yok, Cihangir’in çatılarında güneş var.'],
+      [N, 'Kapını açınca Arda’yı merdivende buluyorsun, elinde iki kahve. Viyana zarfı cebinden görünüyor.', 'k9_viyana_git'],
+      [N, 'Kapını açınca Arda’yı merdivende buluyorsun, elinde iki kahve. Zarfı cebinde değil; dün gece katlayıp çekmeceye koymuş olmalı.', 'k9_viyana_kal'],
+      [N, 'Kapını açınca Arda’yı merdivende buluyorsun, elinde iki kahve. Zarf hâlâ elinde, sanki bir cevap bekliyor.', 'k9_viyana_sus'],
+      ['arda', 'Bir kahve içelim mi? Basamakta. Son kış sabahı.'],
+      [N, 'Telefonunda Ceren’in dün geceki mesajı duruyor: “Yarın sabah dükkâna gel.”', '!heyet_kapida'],
+      [N, 'Telefonunda Ceren’den bir mesaj yok. Ama Tophane’de bugün bir kuyruk olacağını herkes biliyor.', 'heyet_kapida']],
+      ipucu: 'İki kapı da açık. Hangisinden önce geçeceğin, hangisinin bugün seni hatırlayacağını belirler.',
+      choices: [
+        { t: '“Önce Tophane Arda. Sonra kahve, söz.”', to: 'j0a', set: 'k10_sabah_dukkan', guven: { ceren: +1 },
+          buyuk: 'Son sabah önce dükkâna gittin.' },
+        { t: 'Arda’nın yanına, basamağa otur. “Kahve. Şimdi.”', to: 'j0a', set: 'k10_sabah_arda', guven: { arda: +1 },
+          buyuk: 'Son sabah önce Arda’nın yanına oturdun.' }] },
+
+    j0a: { set: 'apartman', mood: 'safak', on: ['bulent', 'arda'], lines: [
+      [N, 'Arda başını sallıyor. Kahvelerden birini eline tutuşturuyor: “Yolda iç. Soğumasın.”', 'k10_sabah_dukkan'],
+      [N, 'Basamakta yan yana kahve içiyorsunuz. Arda hiçbir şey anlatmıyor; yalnızca bir ara başını omzuna yaslıyor, sonra sanki hiç yaslamamış gibi doğruluyor.', 'k10_sabah_arda']],
+      next: 'j0a2' },
+
+    j0a2: { set: 'apartman', mood: 'safak', on: ['bulent', 'arda'], lines: [
+      [N, 'Merdiven boşluğunda bir gürültü kopuyor. İki kargocu kocaman bir karton kutuyu yukarı taşıyor; kutunun üstünde bir kombi resmi ve “Bu taraf yukarı” yazıyor. Kutu ters.'],
+      [N, 'Bülent Abi sahanlıkta kollarını açmış, trafik polisi gibi yön veriyor: “Sola! Benim solum değil, sizin solunuz!”'],
+      ['bulent', 'Nadir Bey yeni kombi almış. Ama ben açmadan girmez bu kutu. İçinde dinleme cihazı olabilir.'],
+      [N, 'Kutunun yanına kurşun kalemle bir etiket yazılmış: “Montaj: Usta Kemal Isı.” Yiğit’in yazısı; s’leri ters.', 'nadir_kombi'],
+      [N, 'Kutunun yanında IsıPlus’ın turuncu montaj etiketi var. Nadir Bey kataloğu kendisi seçmiş, ustayı da.', '!nadir_kombi'],
+      [N, 'Kargocular kutuyu senin kapının önüne bırakıyor. Kapıyı açık bırakıp Tophane’ye iniyorsun.']],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Abi, kargocu bunlar.', y: 0, cevap: 'Kargo şirketi de onların.' }, { t: '(gül)', y: 1 }, { t: 'Açalım o zaman abi.', y: 1, cevap: 'Ben açarım. Sen tut.' }] }],
       next: 'j0b' },
-    j0b: { set: 'sokak', mood: 'safak', on: ['arda'], lines: [
-      [N, 'Arda başını sallıyor. “Tamam” diyor. “Sonra.” Fincanını kaldırıyor, bir kadeh gibi. Merdivenden inerken arkandan bir ses: çello değil, bir ıslık. Aynı parça. Sonu olan parça. Arda ıslıkla çalıyor, yanlış notalarla, gülerek.', 'sabah_dukkan'],
-      [N, 'Basamağa oturuyorsun. Arda ikinci fincanı uzatıyor, zaten hazırmış. Türk kahvesi. Köpüklü. “Annemden öğrendim” diyor. “Konservatuvarda tek öğrendiğim şey bu değil ama en işe yarayanı bu.”', 'sabah_arda'],
-      ['arda', 'Biliyor musun, altı ay boyunca o parçayı çalarken hep aynı şeyi düşündüm. Alttaki komşu kim acaba. Duyuyor mu. Kızıyor mu. Bir gün kapımı çalacak mı. Sonra bir petek patladı ve sen çaldın. Kızgın. Bereli. Çok komiktin.', 'sabah_arda'],
-      [N, 'Kahveni bitiriyorsun. Arda fincanını ters çeviriyor, tabağın üstüne. “Falına bakayım mı?” diyor. Bakıyor. “Bir yol görüyorum” diyor. “Bir de bir kombi. Bir de... bir çello mu bu, bir boru anahtarı mı? Bilemedim.” Gülüyorsun. Arda da gülüyor, ama gözleri gülmüyor tam.', 'sabah_arda'],
-      [N, 'Sokak. Cihangir’in yokuşu. Kar erimiş, kaldırımlarda su birikintileri. Köşedeki bakkal kepengi açıyor, seni görünce el sallıyor: “Kombi düzeldi mi abi/abla? Bülent anlattı, usta kız mı yaptı?” Bakkal bile biliyor.'],
-      [N, 'Yokuşun dibinde bir taksi. Taksici radyoyu açmış, bir sabah programı. Spiker bir şey okuyor: “Bir tüketici hakem heyeti dün bir yetkili servis zincirinin başvurusunu reddetti. Sosyal medyada ‘Usta Kemal’in Defteri’ etiketi gündemde.” Taksici dönüp bakıyor: “Bunu duydun mu? Kırk yıllık defter, kız ortaya çıkarmış. Helal.”'],
-      [N, 'Tophane’ye iniyorsun. Dükkânın önünde bir kuyruk var. Beş kişi. Ellerinde kâğıtlar, faturalar, telefon ekranları. Biri Hatice Teyze’nin komşusu. Biri Bülent Abi’nin kuzeni. Hepsi kombilerine “bitti” denmiş insanlar. Yiğit kuyruğu düzenliyor, bir deftere isim yazıyor. Babasının defteri gibi değil. Spiralli, yeni.']],
+
+    j0b: { set: 'sokak', mood: 'safak', on: [], lines: [
+      [N, 'Yokuşta kar erimiş, kaldırımlarda su birikintileri var. Bakkal kepengini açarken sana el sallıyor: “Kombin düzeldi mi? Bülent anlattı!”'],
+      [N, 'Yokuşun dibindeki taksinin radyosunda bir sabah programı var. Spiker okuyor: “Dün bir hakem heyeti bir yetkili servis zincirinin başvurusunu reddetti. Davayı açan anonim hesabın sahibi heyete kendi adıyla katıldı.”', 'k9_heyet_isim'],
+      [N, 'Yokuşun dibindeki taksinin radyosunda bir sabah programı var. Spiker okuyor: “Bir hakem heyeti dün bir yetkili servis hakkında suç duyurusu kararı verdi.”', 'g9_sahte'],
+      [N, 'Telefonuna Selin’den bir mesaj geliyor: “Yayınevi kapağı yolladı. Adın büyük harflerle. Bak, ağlama.”', 'k8_kitap_evet'],
+      [N, 'Tophane’deki dükkânın önünde bir kuyruk var. Elinde poşetle bekleyen insanlar; poşetlerin içinde anakartlar, faturalar.']],
       next: 'j0c' },
 
-    j0c: { set: 'sokak', mood: 'safak', on: ['yigit'], tepki: [{ satir: 4, secenekler: [{ t: 'Sıra sıra, teyzeler!', y: 1, ifade: 'kahkaha', cevap: 'Ben de onu diyorum!' }, { t: '(kuyruğa gir)', y: 0 }, { t: 'Bu ne kalabalık?', y: -1, cevap: 'Bizim kalabalık bu.' }] }], lines: [
-      [N, 'Kuyruğun başında bir adam. Elinde bir poşet, poşetin içinde bir anakart. Ondan sonraki kadının elinde iki anakart. “Biri annemin” diyor. “Bir de kayınvalidemin. O gelemedi, küs.”'],
-      [N, 'Kuyruğun ortasında bir genç, telefonundan bir faturayı herkese gösteriyor. “Yirmi iki bin” diyor. “Eskisi bir sigortaymış, öyle diyorlar.” Herkes başını sallıyor. Bir sigorta.'],
-      [N, 'Kuyruğun sonunda tanıdık bir hırka. Mor. Hatice Teyze. Bastonuyla, dördüncü kattan inmiş, yokuşu inmiş. Kolunun altında bir paket. Baklava.'],
-      [N, 'Hatice Teyze’nin öbür elinde bir terlik. Kırk iki numara. Sallıyor.'],
-      ['yigit', 'Teyzeler, amcalar, sıra sıra! Ustam bir tane! Ben yarım! Herkese bakılacak!'],
-      [N, 'Yokuştan turuncu bir servis aracı iniyor. Yavaşlıyor. Kapısında yeni bir yazı: “Ücretsiz kontrol kampanyası!” Kuyruk dönüp bakıyor. Bir kişi. İki. Bütün kuyruk.'],
-      [N, 'Hatice Teyze terliği kaldırıyor. Atmıyor. Sadece kaldırıyor. Araç hızlanıyor. Yokuşun dibinde ters yöne dönüyor. Bu sefer doğru yöne.'],
-      [N, 'Kuyrukta bir alkış. Hatice Teyze terliği koltuğunun altına geri koyuyor, baklavanın yanına. “Kırk iki numara” diyor sana, göz kırparak. “Sesi uzaktan duyulur.”'],
-      [N, 'Yiğit seni kuyruğun başına çekiyor. “Sen sıraya girme” diyor. “Senin kombin zaten bizim. İçeri gir. Ustam bekliyor.”']],
-      next: 'j1' },
+    j0c: { set: 'sokak', mood: 'safak', on: ['yigit', 'kaan'], lines: [
+      [N, 'Kuyruğun başında bir adam elindeki poşette bir anakart tutuyor. Arkasındaki kadının iki kartı var: “Biri annemin, biri kayınvalidemin.”'],
+      [N, 'Kuyruğun sonunda mor bir hırka görüyorsun. Hatice Teyze bastonuyla dördüncü kattan inmiş, yokuşu inmiş; kolunun altında bir paket baklava, öbür elinde kırk iki numara bir terlik.'],
+      ['yigit', 'Teyzeler, amcalar, sıra sıra! Ustam bir tane, ben yarım! Herkese bakılacak!'],
+      [N, 'Yokuştan bir adam iniyor: Kaan Bey. Takım elbise yok; eski bir mont, elinde paslı bir alet çantası. Kuyruğun en sonunda duruyor.', 'kaan_yuz'],
+      [N, 'Yokuştan bir adam iniyor: Kaan Bey. Takım elbise yok; eski bir mont, elinde paslı bir alet çantası. Kuyruğun en sonunda duruyor.', 'kaan_affet'],
+      [N, 'Hatice Teyze terliğini kaldırıyor. Atmıyor, yalnızca kaldırıyor. Kaan Bey ona bakıp başını eğiyor; teyze terliği yavaşça indiriyor.', 'kaan_yuz'],
+      [N, 'Hatice Teyze terliğini kaldırıyor. Atmıyor, yalnızca kaldırıyor. Kaan Bey ona bakıp başını eğiyor; teyze terliği yavaşça indiriyor.', 'kaan_affet'],
+      [N, 'Yokuştan turuncu bir servis aracı iniyor, kapısında “Ücretsiz kontrol!” yazıyor. Hatice Teyze terliğini kaldırıyor; araç hızlanıp yokuşun dibinde geri dönüyor.', '!kaan_yuz'],
+      [N, 'Yiğit seni kuyruğun başına çekiyor. “Siz sıraya girmeyin” diyor. “Önce şu teyzeye bir sandalye bulalım.”']],
+      ipucu: 'Bir kuyruk bir dükkânın en iyi reklamı. Ve en yorgun müşterisi.',
+      choices: [
+        { t: 'Hatice Teyze’ye bir sandalye getir, kuyruğa çay dağıt.', to: 'j0d', set: 'j0_kuyruk', guven: { yigit: +1 }, adim: 'k10_sicak.kuyruk' },
+        { t: 'Yiğit’e yardım et: kartları test için sıraya koy.', to: 'j0d', set: 'j0_kart', guven: { ceren: +1 }, adim: 'k10_sicak.kuyruk' }] },
+
+    j0d: { set: 'sokak', mood: 'safak', on: ['yigit'], lines: [
+      [N, 'Fırından ödünç bir tabure getirip Hatice Teyze’yi oturtuyorsun. Kahveci tepsiyle iniyor, kuyruğa çay dağıtıyorsun; Hatice Teyze baklavayı açıp herkese uzatıyor.', 'j0_kuyruk'],
+      [N, 'Yiğit’le kartları tezgâhın kenarına diziyorsunuz; her birinin poşetine bir sıra numarası yazıyorsun. Yiğit’in s’leri ters, seninkiler düz.', 'j0_kart'],
+      [N, 'Kaan Bey kuyruğun sonunda, alet çantasını iki eliyle tutuyor. Kimse ona bir şey söylemiyor; kimse onu kovmuyor da.', 'kaan_yuz'],
+      [N, 'Yiğit kapıyı aralayıp içeriye sesleniyor: “Ustam, geldi!” Sonra sana dönüyor: “Girin. Ustam sizi bekliyor.”']],
+      route: [['heyet_kapida', 'j1s'], ['ceren<=1', 'j1s'], ['', 'j1']] },
+
     j1: { set: 'ev', on: ['ceren', 'yigit'], lines: [
-      [N, 'Tophane. Dört metrekarelik dükkân. Kepenk açık, tamamen. Camda kırmızı harfler. İçeride Ceren tezgâhın arkasında, defter önünde. Yiğit rafları diziyor. Seni görünce Ceren defteri çeviriyor, sana doğru, son sayfasının arkası.', 'sabah_dukkan'],
-      [N, 'Arda’yla basamakta bir kahve. Konuşmadan. Mart güneşi merdivenin penceresinden. Sonra Tophane. Dükkân. Kepenk açık. Ceren tezgâhın arkasında. Seni görünce saatine bakıyor, bir şey demiyor. Defteri çeviriyor, son sayfasının arkası.', 'sabah_arda'],
-      [N, 'Kurşun kalem. Kemal Usta’nın yatık, düzgün el yazısı. Bir satır. “Ceren’e: Kombiler susunca dinle. Bir şey anlatırlar. İnsanlar da.”'],
-      ['ceren', 'Dün gece buldum. Hakem heyetinden sonra. Defteri ters çevirdim, bir kere daha okumak için. Arkasında bu. Babam bunu bana yazmış. Ölmeden önce. Hiç söylemedi.'],
-      [N, 'Ceren sana bakıyor. Gözlerinde bir şey değişmiş. Bir kış boyunca bir arızaya bakar gibi baktı sana. Şimdi başka.'],
-      ['ceren', 'Kombiler susunca dinle. Senin kombin bir ay önce sustu. Ben geldim. Dinledim. Sonra sen konuştun. Geç konuştun. Ama konuştun.', 'heyet_isim'],
-      ['ceren', 'Kombiler susunca dinle. Senin kombin bir ay önce sustu. Ben geldim. Dinledim. Sen bir şeyler söyledin, bir şeyler söylemedin. Heyette yanımdaydın ama. Tanık olarak.', 'heyet_tanik'],
-      ['ceren', 'Kombiler susunca dinle. Senin kombin sustu, ben geldim. Sonra heyette sen sustun. Kapının önünde. Ben dinledim. Hiçbir şey duymadım.', 'heyet_disari'],
-      [N, 'Yiğit rafların arasından bakıyor. Bir şey söylemiyor. Ama serçe parmağını kaldırıyor, Ceren görmeden.'],
-      [N, 'Kapının camına bir yüz yapışıyor. Kuyruktaki amca. Elinde anakart, burnu camda. “Usta Hanım” diyor, cam buğulanarak. “Bu yeşil ışık iyi bir şey mi?” Ceren başını kaldırmadan bağırıyor: “Yeşil iyidir amca! Bekle!”'],
-      [N, 'Amca camdan çekiliyor. Anakartı göğsüne bastırıyor. Kuyruktakilere dönüp sevinçle sesleniyor: “Yeşil iyiymiş!” Bütün kuyruk kendi anakartının ışığına bakıyor.'],
-      [N, 'Telefonun titriyor. Selin. “Yayınevi bugün imza istiyor. Ya da hayır. Ya da... sen bilirsin. Bu sefer soruyorum.”', 'kitap_evet'],
-      [N, 'Kışın son günü. Bir dükkân. Bir defter. Bir zarf, Viyana. Bir hesap, dört yüz bin. Ve sen.']],
-      route: [['heyet_disari', 'j2s'], ['', 'j1b']] },
+      [N, 'Ceren tezgâhın arkasında, önünde babasının defteri ters çevrilmiş duruyor. Son sayfanın arkasında, kurşun kalemle, yatık bir satır var.'],
+      [N, '“Ceren’e: Kombiler susunca dinle. Bir şey anlatırlar. İnsanlar da.”'],
+      ['ceren', 'Dün gece buldum. Defteri bir kere daha okumak için ters çevirdim. Babam bunu bana yazmış, hiç söylemedi.'],
+      [N, 'Ceren sana bakıyor. Bir kış boyunca sana bir arızaya bakar gibi baktı; şimdi bakışı başka.', 'ceren>=4'],
+      [N, 'Ceren sana bakıyor. Hâlâ bir şeyi tartıyor; ama tartarken gülümsüyor.', 'ceren<=3'],
+      [N, 'Kapının camına kuyruktaki amca yapışıyor, elinde anakart. “Usta Hanım, bu yeşil ışık iyi bir şey mi?” Ceren başını kaldırmadan “İyi” diyor. Amca dönüp kuyruğa sesleniyor: “Yeşil iyiymiş!”']],
+      next: 'j1b' },
 
-    j1b: { set: 'ev', on: ['ceren', 'yigit'], tepki: [{ satir: 1, secenekler: [{ t: '“Kombi öldü.”', y: 1, ifade: 'gulumse', cevap: 'Klasik. Ama doğru.' }, { t: '(kalemi al)', y: 0 }, { t: 'Ben yazamam.', y: -1, cevap: 'Yazarsın. İşin bu.' }] }], lines: [
-      [N, 'Ceren babasının defterini rafın en üstüne koyuyor. Kemal Usta’nın fotoğrafının yanına.'],
-      ['ceren', 'Yeni defter lazım. Babamınki doldu. Yiğit spiralli bir şey almış, kuyruk için. O olmaz. Bunu sen yaz. İlk satırı. Sen yazarsın ya.'],
-      [N, 'Yanına sararmış bir kâğıt tomarı. Lastikle bağlı. Kaan Bey’in on beş yıllık fotokopileri. İkiz defterler, yan yana.', 'kaan_yuz'],
-      [N, 'Yanına sararmış bir kâğıt tomarı. Lastikle bağlı. Kaan Bey’in on beş yıllık fotokopileri. İkiz defterler, yan yana.', 'kaan_affet'],
-      [N, 'Ceren tezgâhın çekmecesinden yeni bir defter çıkarıyor. Kahverengi, deri kapaklı. Babasınınkinin aynısı. Kapağı daha sert, köşeleri sivri.'],
-      [N, 'Kalemi sana uzatıyor. Kurşun kalem. Ucu Ceren’in maket bıçağıyla açılmış, babasının yaptığı gibi.'],
-      [N, 'İlk sayfa. Bir tarih yazıyorsun. Sonra bir adres. Senin adresin. Tavşan Apartmanı, Daire 3. Sonra bir arıza. “Kombi öldü. Ocakta. En soğuk gece.”'],
-      [N, 'Ceren omzunun üstünden okuyor. Nefesi ensende. Kalemi elinden alıyor, satırın yanına kendi yazısıyla ekliyor: “Tamir edildi. Para alındı. Altı yüz lira.” Sonra bir şey daha. “Kiracı fener tutamıyor.”'],
-      [N, 'Yiğit arkadan gülüyor. Ceren de gülüyor. Kalemi defterin arasına koyup kapatıyor. “Bir defter böyle başlar” diyor. “Bir arızayla. Kırk yıl sonra bir yalanla bitmesin yeter.”'],
-      [N, 'Dışarıdan kuyruğun sesi. Biri kapıyı tıklatıyor. “Usta Hanım, sıra bizde mi?” Ceren bağırıyor: “Bir dakika!” Sonra sana dönüyor. Bir dakika. Belki daha az.']],
-      next: 'j1c' },
+    j1b: { set: 'ev', on: ['ceren', 'yigit'], lines: [
+      [N, 'Ceren babasının defterini rafın en üstüne, Kemal Usta’nın fotoğrafının yanına koyuyor. Çekmeceden yeni bir defter çıkarıyor; kahverengi, deri kapaklı, babasınınkinin aynısı.'],
+      ['ceren', 'Yeni defter lazım. İlk satırı sen yaz. Sen yazarsın ya.'],
+      [N, 'Kalemi sana uzatıyor. Kurşun kalem; ucu maket bıçağıyla açılmış, babasının yaptığı gibi. İlk sayfaya bir tarih ve bir adres yazıyorsun: Tavşan Apartmanı, Daire 3.']],
+      next: 'g10kanit' },
 
-    j1c: { set: 'sokak', mood: 'safak', on: ['ceren'], lines: [
-      [N, 'Ceren seni kapının önüne çıkarıyor. Kuyruğun yanından. “Bir dakika” diyor kuyruğa. “Nefes.”'],
-      [N, 'Dükkânın eşiği. Tophane’nin yokuşu güneşte. Aşağıda deniz, bir vapur, bir martı. Ceren eşiğe oturuyor. Sen de.'],
-      [N, 'Telefonun titriyor. Arda’dan bir mesaj: “Uçak biletine bakıyorum. Ya da bakmıyorum. Ekran açık, parmağım havada. Senin gibi.”'],
-      [N, 'Bir bildirim daha. Hesabın bildirimi. “@KiraciGunlugu · Bu sabah 9.412 yeni takipçi.” Dört yüz bin artık dört yüz otuz bin.', '!maske_kapat'],
-      [N, 'Bir bildirim daha. Kapalı hesabın e-postası: “Hesabınızı otuz gün içinde yeniden etkinleştirebilirsiniz.” Yirmi sekiz gün kaldı.', 'maske_kapat'],
-      [N, 'Selin’den bir mesaj: “Bugün ne karar verirsen ver, ben buradayım. Bu sefer sorarak. Bir de, Kaan istifa etmiş. Haberi okudun mu?”', 'selin_duzelt'],
-      [N, 'Selin’den bir mesaj: “Bugün ne karar verirsen ver, ben buradayım. Bu sefer sorarak.”', 'selin_affet'],
-      [N, 'Selin’den bir mesaj, haftalar sonra ilk: “Tebrikler. Heyeti okudum. Hepsi bu.” Altında bir kalp. Silinmemiş.', 'selin_kopar'],
-      [N, 'Annenden bir fotoğraf. İzmir’deki kombi. Üstündeki dantel örtü kaldırılmış. Fesleğen pencerenin önüne taşınmış. Altında tek bir cümle: “Örtüyü kaldırdım. Usta kıza saygımdan.”', 'anne_soyle'],
-      [N, 'Ceren telefonuna bakmıyor. Yokuşa bakıyor. Kuyruktaki bir çocuk bir anakartı güneşe tutmuş, içinden bakıyor. Yeşil, delikli, bir harita gibi.'],
-      ['ceren', 'Babam bu eşikte otururdu. Her sabah. Bir çay, bir sigara. Sigarayı ben bıraktırdım. Çayı bırakmadı.'],
-      ['ceren', 'Sana bir şey soracağım. Şimdi ne yapacaksın? Hesap, kitap, Viyana, apartman. Bir kış bitti. Sen ne yapacaksın?'],
-      [N, 'Ceren cevabı beklemeden kalkıyor. Tulumunun dizini silkeliyor. “İçeride söyle” diyor. “Çayla. Babamın usulü. Önemli şey ayakta söylenmez.”']],
-      next: 'j1d' },
-
-    j1d: { set: 'ev', on: ['yigit', 'ceren'], tepki: [{ satir: 2, secenekler: [{ t: 'Çok güzel Yiğit.', y: 1, ifade: 'utangac', cevap: 'Conta ama. Sıradan.' }, { t: '(anahtarlığı tak)', y: 0 }, { t: 'Bu bir conta mı?', y: -1, cevap: 'Evet. Değerli bir conta.' }] }], lines: [
-      [N, 'İçeride Yiğit seni bekliyor. Tezgâhın köşesinde, elleri arkasında. Ceren çaydanlığı ocağa koyuyor, arkası dönük.'],
-      [N, 'Yiğit elini uzatıyor. Avucunda bir anahtarlık. Halkaya bir kombi contası geçirilmiş. Siyah, yuvarlak, küçük. Bir de minicik bir etiket, elle yazılmış: “Daire 3.”'],
-      ['yigit', 'Senin kombinden çıkan conta. Ustam o gece değiştirdi, eskisini atacaktı, ben sakladım. Sen de sakla. Hatıra.'],
-      [N, 'Anahtarlığı alıyorsun. Conta yumuşak, biraz yağlı. Kokusu bir kışın kokusu. Gaz değil. Çay ve demir.'],
-      ['yigit', 'Ben bu kış çok şey öğrendim. Boru anahtarı tutmayı öğrenmedim hâlâ. Ama bir hesabın arkasında bir insan olduğunu öğrendim. Bir de ustamın gülünce babası gibi öksürdüğünü.'],
-      [N, 'Ceren arkasını dönmeden “Öksürmüyorum” diyor. Sonra öksürüyor. Yiğit kahkahayı basıyor. Ceren dönüp elindeki bezi Yiğit’e fırlatıyor. Bez Yiğit’in berenine konuyor. Bere düşmüyor.'],
-      [N, 'Çaydanlık ötüyor. Ceren iki bardak çıkarıyor. Sonra bir tane daha. Yiğit için. Sonra bir an duruyor, rafın en üstündeki fotoğrafa bakıyor. Bir bardak daha çıkarıyor. Dördüncü. Boş bırakıyor, babasının yerine.']],
-      next: 'j2' },
-    j2: { set: 'ev', on: ['ceren', 'yigit'], lines: [
-      [N, 'Ceren defteri kapatıyor. Tezgâhın üstünde bir çay. İki şeker. Kemal Usta’nın usulü. Sana uzatıyor.'],
-      [N, 'Dükkânın radyosu açık. Klasik. Kemal Usta’nın radyosu, otuz yıllık, anteni bir kombi borusuyla uzatılmış.'],
-      [N, 'Yiğit kuyruktan birini içeri alıyor, sonra vazgeçip çıkarıyor. “Bir dakika teyzeciğim” diyor. “Ustamın önemli bir çayı var.” Teyze camdan bakıyor. Bekliyor. Herkes bekliyor.'],
-      [N, 'Bir kış bitiyor. Bir kombi, bir petek, bir gaz gecesi, bir kar fırtınası, bir merdiven konseri, bir defter, bir hakem heyeti. Şimdi bir çay ve bir seçim.']],
-      ipucu: 'Bu hikâye bitiyor. Kimin yanında, hangi adla, hangi kapıda duracağına sen karar veriyorsun.',
+    g10kanit: { set: 'ev', on: ['ceren'], lines: [
+      ['ceren', 'Arıza ne yazıyoruz? Babam her satırın sonuna bir şey koyardı. Sen de bir şey koy. Bu kıştan bir şey.']],
+      ipucu: 'Bu kışta kalan her şey bir satır olabilir. Ama biri o satırın sahibine yakışır.',
+      oyun: { tur: 'kanit', kim: 'ceren', soru: 'Yeni defterin ilk satırının yanına ne koyuyorsun?', esyalar: [
+        { id: 'conta', ad: 'Daire 3 contası', t: 'İlk gün kombinden sökülen eski conta. Yiğit saklamış.', sonuc: 'dogru', tepki: 'Ceren contayı defterin ilk sayfasına bantlıyor. “Kombi öldü. Ocakta. En soğuk gece.” Altına kendi yazısıyla ekliyor: “Tamir edildi. Altı yüz lira.”' },
+        { id: 'eldiven', ad: 'Ceren’in delik eldiveni', t: 'Karanlık merdivende kaloriferin üstünde bulduğun eldiven.', if: 'g6_eldiven', sonuc: 'dogru', tepki: 'Ceren eldiveni görünce gülüyor. “Bunu arıyordum” diyor. “Bir aydır.” Eldiveni giymiyor, defterin yanına koyuyor.' },
+        { id: 'nota', ad: 'Nota kâğıdı', t: 'Arda’nın verdiği kâğıt: “Sonu bir merdivende bulundu.”', if: 'nota_sen', sonuc: 'komik', tepki: 'Ceren kâğıda bakıyor. “Bu benim defterime girmez” diyor. “Ama bir kopyasını isterim.”' },
+        { id: 'otzi', ad: 'Ötzi tweet’i', t: 'Her şeyin başladığı gece.', if: 'k1_tweet_at', sonuc: 'komik', tepki: 'Ceren okuyup kahkahayı basıyor. “Ötzi” diyor. “O gece kapına ben geldim, biliyor musun? Buzun içinden çıkardım seni.”' },
+        { id: 'tuz', ad: 'Bir avuç tuz', t: 'Bülent Abi’nin kar günü cebine koyduğu tuz.', sonuc: 'komik', tepki: 'Ceren tuzu tezgâhın üstüne döküyor ve parmağıyla bir kombi çiziyor. “Bülent Abi’nin tuzu” diyor. “Her şeyi o kurtardı.”' }] },
       choices: [
-        { t: 'Ceren’in elini tut, çay bardağının üstünden. “Dinliyorum. Babanın dediği gibi.”', to: 'e_ceren', set: 'son_ceren', if: 'ceren>=4' },
-        { t: 'Telefonu çıkar, Arda’yı ara. “Git. Ama mektup yaz.”', to: 'e_arda', set: 'son_arda', if: 'arda>=4' },
-        { t: '“Ceren, bir fikrim var. Sen tamir et, ben anlatayım. Yiğit çeksin.”', to: 'e_kanal', set: 'son_kanal', if: 'ceren>=3' },
-        { t: 'Selin’e yaz: “Evet. Kendi adımla.”', to: 'e_kalem', set: 'son_kalem', if: 'kitap_evet' },
-        { t: 'Selin’e yaz: “Ajansı kuralım. Hesap büyüsün.”', to: 'e_selin', set: 'son_selin', if: 'selin>=4' },
-        { t: 'Çayı iç. “Bu akşam apartmanda bir sofra kuralım. Herkesi çağıralım.”', to: 'e_sicak', set: 'son_sicak' }] },
+        { t: 'İlk satırın yanına doğru şeyi koydun.', to: 'j1d', sonuc: 'dogru', guven: { ceren: +1 }, adim: 'k10_sicak.satir' },
+        { t: 'İlk satırın yanına bu kıştan bir şey koydun.', to: 'j1d', set: 'g10_satir_komik', adim: 'k10_sicak.satir' }] },
 
-    j2s: { set: 'ev', on: ['ceren'], lines: [
-      [N, 'Ceren defteri kapatıyor. Çay koymuyor. Tezgâhın arkasından sana bakıyor. Bir usta, bir müşteriye bakar gibi. Bir arıza var, biliyor, ama tamir etmek onun işi değil.'],
-      [N, 'Tezgâhın üstünde yeni bir defter. Kahverengi. Ceren ilk sayfayı kendi yazmış. Senin adresin yok içinde. Bir tarih, bir adres, bir arıza. Başkasının.'],
-      ['ceren', 'Faturan yok. Kombin çalışıyor. Bir şey lazım olursa yetkili servisi ara. Dokuz gün sürer ama. Garantili.'],
-      [N, 'Yiğit rafların arasında, sana bakmıyor. Serçe parmağı yok bu sefer. Dükkânın camından Tophane’nin yokuşu. Bir kış bitti. Bir kapının önünde.']],
-      ipucu: 'Bazı kapılar kapandığında anahtar senin cebinde kalır. Ama kapıyı açmak artık başka bir kış ister.',
+    j1d: { set: 'ev', on: ['yigit', 'ceren'], lines: [
+      [N, 'Yiğit tezgâhın köşesinde, elleri arkasında bekliyor. Sonra elini uzatıyor; avucunda bir anahtarlık var, halkasına eski bir kombi contası geçirilmiş. Üstüne keçeli kalemle “Daire 3” yazmış.'],
+      ['yigit', 'Sizin kombinizden. İlk gün. Ustam atacaktı, ben sakladım. Bir gün lazım olur diye.'],
+      [N, 'Dışarıdan biri kapıyı tıklatıyor: “Usta Hanım, sıra bizde mi?” Ceren “Bir dakika!” diye sesleniyor. Sonra sana dönüyor.'],
+      [N, 'Tezgâhın üstünde bir çay. Ceren iki şeker atıyor; babasının usulü. Dükkânın otuz yıllık radyosu kendi kendine açılıp bir klasik müzik kanalına takılıyor.']],
+      route: [['k9_viyana_git', 'j2g'], ['k9_viyana_kal', 'j2k'], ['', 'j2']] },
+
+    j2: { set: 'ev', on: ['ceren', 'yigit'], soru: 'Bu kış nasıl bitecek?', lines: SON_SATIRLAR,
+      ipucu: 'Buraya kadar verdiğin her karar bu masada bir sandalye açtı ya da kapattı.', choices: SON_SECENEK },
+    j2g: { set: 'ev', on: ['ceren', 'yigit'], soru: 'Bu kış nasıl bitecek?', lines: SON_SATIRLAR,
+      ipucu: 'Buraya kadar verdiğin her karar bu masada bir sandalye açtı ya da kapattı.', choices: [SECENEK_ARDA, ...SON_SECENEK] },
+    j2k: { set: 'ev', on: ['ceren', 'yigit'], soru: 'Bu kış nasıl bitecek?', lines: SON_SATIRLAR,
+      ipucu: 'Buraya kadar verdiğin her karar bu masada bir sandalye açtı ya da kapattı.', choices: [SECENEK_KAL, ...SON_SECENEK] },
+
+    // ---- Heyetin kapısında kaldıysan ya da Ceren’in güvenini tamamen yitirdiysen: yeni defter sensiz açılır
+    j1s: { set: 'ev', on: ['ceren', 'yigit'], lines: [
+      [N, 'İçeride Ceren tezgâhın arkasında. Babasının defteri ters çevrilmiş, son sayfanın arkasında kurşun kalemle bir satır var; Ceren onu sana okumuyor.'],
+      [N, 'Tezgâhın üstünde yeni, kahverengi bir defter duruyor. İlk sayfayı Ceren kendisi yazmış. Senin adresin orada değil.'],
+      ['ceren', 'Sıra numarası on yedi. Kombinle ilgili bir şey varsa Yiğit bakar.'],
+      [N, 'Yiğit kapıda duruyor, elinde bir anahtarlık; halkasına eski bir conta geçirilmiş, üstünde “Daire 3” yazıyor. Bir an sana uzatacak gibi oluyor, sonra cebine koyuyor.']],
+      next: 'j2s' },
+
+    j2s: { set: 'ev', on: ['ceren'], soru: 'Bir şey söyleyecek misin?', lines: [
+      [N, 'Ceren başka bir müşterinin anakartını test cihazına bağlıyor. Yeşil ışık yanıyor. Sana bakmıyor.'],
+      [N, 'Bir kış boyunca her şeyi sonraya bıraktın. Şimdi sonrası bu.']],
+      ipucu: 'Bazı kapılar bir kere kapanınca, ancak çok uzun bir kışın sonunda açılır.',
       choices: [
-        { t: 'Bir şey söyleme. Çık. Yokuştan yürü.', to: 'e_soguk', set: 'son_soguk' },
-        { t: '“Bu akşam apartmanda bir sofra kuruluyor. Gelmezsen anlarım. Ama kapı açık.”', to: 'e_sicak', set: 'son_sicak' }] },
+        { t: 'Bir şey söyleme. Çık. Yokuştan yürü.', to: 'ep_soguk', set: 'k10_son_soguk',
+          buyuk: 'Dükkândan bir şey söylemeden çıktın.' }] },
+
+    // ---- Sonlardan önce: büyük kararların adıyla anıldığı kısa düğümler (her son için en az üç koşullu satır)
+    ep_ceren: { set: 'ev', on: ['ceren'], lines: [
+      [N, 'Ceren’in elini tutuyorsun. Eli yağlı ve sıcak; çekmiyor.'],
+      [N, 'Gaz gecesinde ilk onu aramıştın. O da beş dakikada gelmişti.', 'k4_ara_ceren'],
+      [N, 'Kar gecesinde, karanlıkta, ona her şeyi söylemiştin. Sabah kapının altında “Neden sen” yazıyordu.', 'k5_ceren_soyle'],
+      [N, 'Defter açılmadan önce ondan özür dilemiştin. “Bir yere yazılır” demişti.', 'k7_ozur_gercek'],
+      [N, 'Defteri ona bırakmıştın. Heyette kendisi açtı.', 'k7_defter_ozel'],
+      [N, 'Heyetin kapısından kendi adınla girmiştin.', 'k9_heyet_isim'],
+      [N, 'Kaan Bey’in teklifine hayır demiştin. Dükkânı yalanla değil, defterle kurtardınız.', 'k9_teklif_red'],
+      [N, 'İlk gün banyonun kapısında iki kahve yapmıştın. O kahveyi hâlâ anıyor.', 'ceren_kahve']],
+      next: 'e_ceren' },
+
+    ep_arda: { set: 'apartman', on: ['arda'], lines: [
+      [N, 'Arda telefonu ilk çalışta açıyor. “Git” dediğinde bir süre susuyor, sonra gülüyor.'],
+      [N, 'İlk gece tavanından su damlarken ana vanayı birlikte bulmuştunuz.', 'arda_yardim'],
+      [N, 'Merdivende, mum ışığında parçanın sonunu sen mırıldanmıştın.', 'nota_sen'],
+      [N, 'O gece bütün sırrını ona anlatmıştın; hiç sözünü kesmemişti.', 'arda_anlat'],
+      [N, 'Konserin arasında kulise gitmiştin. “Ön sıraya baktım” demişti.', 'ara_kulis'],
+      [N, 'Zarfı getirdiği gece ona “git, ama mektup yaz” demiştin.', 'k9_viyana_git'],
+      [N, 'Son sabah, Tophane’den önce onun yanına, basamağa oturmuştun.', 'k10_sabah_arda']],
+      next: 'e_arda' },
+
+    ep_kal: { set: 'apartman', on: ['arda'], lines: [
+      [N, 'Akşam merdivene çıkıyorsun. Arda basamakta oturuyor, çellosu dizlerinin arasında.'],
+      [N, 'Zarfı getirdiği gece “kalsan sevinirim” demiştin. Arda bunu bir söz gibi taşıdı.', 'k9_viyana_kal'],
+      [N, 'İlk gece ana vanayı birlikte bulmuştunuz. Tavandaki leke hâlâ duruyor.', 'arda_yardim'],
+      [N, 'Kar gecesinde parçanın sonunu sen mırıldanmıştın.', 'nota_sen'],
+      [N, 'Kar gecesinde mum sönene kadar yanında oturmuştun.', 'arda_merdiven'],
+      [N, 'O gece bütün sırrını ona anlatmıştın.', 'arda_anlat'],
+      [N, 'Son sabah önce onun yanına oturmuştun.', 'k10_sabah_arda']],
+      next: 'e_kal' },
+
+    ep_kanal: { set: 'ev', on: ['ceren', 'yigit'], lines: [
+      [N, 'Yiğit kamerayı açıyor, Ceren tulumunun kollarını sıvıyor. Sen kameranın karşısına geçiyorsun; ilk kez kendi yüzünle.'],
+      [N, 'İhtarname geldiği sabah maskeyi çıkarmaya karar vermiştin.', 'k8_maske_cikar'],
+      [N, 'Heyete hesabın sahibi olarak, kendi adınla girmiştin.', 'k9_heyet_isim'],
+      [N, 'Yiğit’e o gece gerçeği söylemiştin. Kamerayı şimdi o tutuyor.', 'k5_yigit_itiraf'],
+      [N, 'Yiğit’in yazdığı konuşmanın ilk cümlesini kendi konuşmana almıştın.', 'yigit_konusma'],
+      [N, 'Gaz gecesini hesabına yazmamıştın. Bu sefer Ceren kendisi anlatacak.', 'k4_post_yok'],
+      [N, 'Kaan Bey’e “söyleyin” demiştin. Şimdi kuyruğun sonunda alet çantasıyla bekliyor.', 'kaan_yuz']],
+      next: 'e_kanal' },
+
+    ep_kalem: { set: 'kafe', on: ['selin'], lines: [
+      [N, 'Selin’e “evet” yazıyorsun. Bir dakika sonra yalnızca bir kalp geliyor; kırmızı.'],
+      [N, 'Kitap teklifine kendi adınla evet demiştin.', 'k8_kitap_evet'],
+      [N, 'İhtarname sabahı hesabı kapatmıştın: “Ötzi uyandı.”', 'k8_maske_kapat'],
+      [N, 'İhtarname sabahı maskeyi çıkarmaya karar vermiştin.', 'k8_maske_cikar'],
+      [N, 'Selin’i o kahvecide affetmiştin. Şifreyi birlikte değiştirmiştiniz.', 'k6_selin_affet'],
+      [N, 'Selin’le yollarını ayırmıştın. Kitabı sana yine de o önermişti.', 'k6_selin_kopar'],
+      [N, 'Sekiz aydır taslaklarda duran özrü sonunda bir kitabın son bölümüne koyuyorsun.', 'k7_ozur_gercek'],
+      [N, 'Her şeyin başladığı gece Ötzi tweet’ini atmıştın. Kitabın ilk cümlesi o.', 'k1_tweet_at']],
+      next: 'e_kalem' },
+
+    ep_selin: { set: 'kafe', on: ['selin'], lines: [
+      [N, 'Selin’e “kuralım” yazıyorsun. Selin üç ünlem işaretiyle cevap veriyor.'],
+      [N, 'IsıPlus teklifine bir hafta istemiştin. Selin takvimine yazmıştı.', 'k2_teklif_dusun'],
+      [N, 'IsıPlus metnini yumuşatmaya çalışmıştın. Selin o gün ilk kez seni pazarlıkçı görmüştü.', 'k2_teklif_metin'],
+      [N, 'Kar günü merdivende Selin’in telefonunu açmıştın.', 'selin_kar_ara'],
+      [N, 'Selin’i affetmiştin. Şifreyi birlikte değiştirmiştiniz.', 'k6_selin_affet'],
+      [N, 'Düzeltmeyi birlikte yazmıştınız. Hesabın ilk kez geri adım attığı gün.', 'k6_selin_duzelt'],
+      [N, 'Kaan Bey’in teklifini kabul etmiştin. Selin bunu bir iş zekâsı saydı, Ceren saymadı.', 'k9_teklif_kabul'],
+      [N, 'Gaz gecesini IsıPlus’ın adıyla yazmıştın. Hesabı o gece büyüten paylaşım oydu.', 'k4_post_isimli']],
+      next: 'e_selin' },
+
+    ep_sicak: { set: 'apartman', on: ['bulent'], lines: [
+      [N, 'Bülent Abi sofra fikrini duyunca düdüğünü çalıyor. “Bina toplantısı” diyor. “Gündem: sofra.”'],
+      [N, 'İlk gece apartman grubuna ilk sen yazmıştın.', 'grup_yaz'],
+      [N, 'Gaz gecesi Bülent Abi’ye “önce Ceren’e soralım” demiştin.', 'bulent_sor'],
+      [N, 'Bina Ceren’in arkasında durmuştu: on iki daire, on iki imza.', 'g6_imza'],
+      [N, 'Kar günü Paşa’yı çello kutusunda sen bulmuştun.', 'g5_pasa_iz'],
+      [N, 'Nadir Bey’e kanunu madde madde yazmıştın. Bu akşam o da sofrada.', 'k2_nadir_kanun'],
+      [N, 'Nadir Bey’i tatlı dille idare etmiştin. Bu akşam tatlıyı o getiriyor.', 'k2_nadir_tatli'],
+      [N, 'Annene söylemiştin. Bu akşam İzmir’den boyozla geliyor.', 'anne_soyle']],
+      next: 'e_sicak' },
+
+    ep_soguk: { set: 'sokak', on: [], lines: [
+      [N, 'Tophane’nin yokuşunu yalnız çıkıyorsun. Kuyruk arkanda kalıyor.'],
+      [N, 'Heyetin kapısında, plastik sandalyede oturmuştun. Kapı bir karış aralıktı.', 'heyet_kapida'],
+      [N, 'Kaan Bey’in teklifini kabul etmiştin. Ceren “Bana sordun mu?” demişti.', 'k9_teklif_kabul'],
+      [N, 'Defter açılırken susmuştun.', 'k7_ozur_yok'],
+      [N, 'Ceren gerçeği senden değil, Kaan’ın e-postasından öğrenmişti.', 'ceren_haberden'],
+      [N, 'Yiğit’e “panel açık kalmış” demiştin.', 'k5_yigit_inkar'],
+      [N, 'Yiğit’in mesajını cevapsız bırakmıştın. O video hâlâ bir yerlerde.', 'k3_dm_yok'],
+      [N, 'Tweet’i silip yine susmuştun.', 'k6_sakla']],
+      next: 'e_soguk' },
 
     ...sonlar
   }

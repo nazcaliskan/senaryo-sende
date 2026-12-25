@@ -32,8 +32,9 @@ ceren, arda (kalp); selin, yigit, hesap (güven; hesap = “Takipçilerin”).
 defter (Usta Kemal'in defteri), fatura (IsıPlus'ın gereksiz parça faturası), kayit (Kaan'ın ses kaydı), sikayet (sahte şikâyetler tek IP'den).
 
 ## Sonlar
-e_ceren · e_arda (klasik, kalp) · e_kalem (sapma: hesabı kapatıp kendi adınla yazarsın) · e_kanal (komik: Ceren'le “Kombi & Kalem”)
-· e_soguk (karanlık: herkes gider, hesap kalır) · e_selin (buruk: Selin'le ajans, hesap büyür, ilişkiler küser) · e_sicak (klasik: herkes barışır, apartman ısınır)
+e_ceren · e_arda · e_kal (klasik, kalp) · e_kalem (sapma: kendi adınla kitap) · e_kanal (komik: Ceren'le “Kombi & Kalem”)
+· e_soguk (karanlık: herkes gider, hesap kalır) · e_selin (buruk: Selin'le ajans, hesap büyür, ilişkiler küser) · e_sicak (klasik: apartman sofrası).
+Koşullar için aşağıdaki "Karar omurgası" bölümüne bak (eski koşullar geçersiz).
 
 ## Bölümler
 1 Kombi Öldü · 2 Ev Sahibi Antalya’da · 3 Petek Temizliği · 4 Gaz Kokusu (Kaan'ın servisi rakoru gevşek bırakır; Ceren binayı kurtarır,
@@ -42,46 +43,37 @@ Yiğit hesabın sahibini bulur) · 5 Kar Tatili (kar fırtınası, merdiven boş
 (yirmi üç kırmızı adres, Kaan'ın çıraklık fotoğrafı, Hatice Teyze tanık) · 8 Maske (ihtarname, kitap teklifi, Arda'nın konseri, annen)
 · 9 Hakem Heyeti (adınla mı gireceksin; delil zinciri; Kaan “Usta, yanlış yaptım”; Nadir Bey Antalya'dan gelir; Viyana teklifi)
 · 10 Sıcak Su (defterin son sayfası: “Kombiler susunca dinle”; son seçim).
-Son koşulları: e_ceren ceren>=4 · e_arda arda>=4 · e_kanal ceren>=3 · e_kalem kitap_evet · e_selin selin>=4 · e_soguk yalnız heyet_disari
-yolunda · e_sicak her zaman açık.
+Son koşulları: aşağıdaki "Sonlar ve açılma koşulları".
 
-## Genişletme notu (5-10. bölümler)
-Yeni ara sahneler ve geri dönen kararlar: 5. bölümde `selin_kar_ara` / `selin_kar_sessiz` (sabah merdivende Selin'in mesajı; 5. bölüm sonunda ve
-6. bölümde kafede geri döner), kahvecide @KiraciGunlugu bildirimi, kayıp kedi Paşa çello kutusunda, kardan adam usta. 6. bölümde IsıPlus bayisinin
-“IsiPlus_Misafir · şifre yok” çıkartması (sahte şikâyetlerin IP'sine ipucu), sağlam anakartlı amca, Nadir Bey'in sesli mesajı ve annenin dantel
-örtülü kombisi. 7. bölümde `neden_gercek` / `neden_espri` (Ceren biliyorsa) ve `bul_soz` / `bul_kac` (bilmiyorsa) kahvecide; Hatice Teyze'nin
-albümü ve terliği; Kemal Usta'nın defterinde Bülent'in babası ve Nadir Bey (2003). 8. bölümde bakkalın gazetesi, Bülent Abi'nin panosu, Arda'nın
-iki siyah gömleği, dükkânda tanık listesi ve ütü, Maçka'da Yiğit'in kravatı. 9. bölümde Bülent Abi'nin tanıklığı, Kaan'ın on beş yıllık fotokopileri
-(yalnız kaan_yuz / kaan_affet), köşedeki kahvecide zafer çayı. 10. bölümde yeni kombinin kutusu, kuyruk ve Hatice Teyze'nin terliği, yeni defterin
-ilk satırı, Yiğit'in “Daire 3” contalı anahtarlığı; heyet_disari yolunda Ceren yeni defteri sensiz açar (j1 → j2s).
+## Karar omurgası (2026-12 yeniden yazım)
+Bütün bölümler yeni kurallarla baştan yazıldı (doğal Türkçe, az konuşma, bölüm başına 2-3 büyük karar). Büyük kararlar `buyuk` cümlesi taşır ve
+kalıcı `k<bölüm>_<konu>_<seçim>` bayrağı koyar. Eski küçük bayraklar (tweet_at, maske_cikar, kitap_evet, heyet_disari...) artık yok; yerlerini k-bayrakları aldı.
+"Ceren biliyor mu" ekseni: `ceren_bilir` bayrağı k5_ceren_soyle, k6_itiraf, k7_ozur_gercek / k7_ozur_yigit ya da (en kötüsü) 8. bölümde Kaan'ın
+e-postasıyla (`ceren_haberden`, ceren -2/-3) konur. 4. bölümde 187 tutanağı her yolda Ceren'e verilir: 9. bölümdeki iki kanıt oyunu her yolda kazanılabilir.
 
-## Görevler ve mini oyunlar (1-3. bölüm eki)
-Kanonu değiştirmez; yeni bayrak yok (yalnızca görev bayrakları).
-- 1: soğuk açılış (sekiz ay önceki video). Görev `k1_sicak` (vana / usta / alet). g1selin gece üçte (marka iş birliği sezdirilir),
-  g1arda merdivende: parçanın sonunu “birine çalmadan bitirme” sözü, on iki yıl; g1sira Ceren’in sırası (gaz, fiş, kapak, fener,
-  yedilik). a6 süreli (varsayılan perdeyi çek = minibus_sus).
-- 2: soğuk açılış (Antalya’dan sesli mesaj). Görev `k2_ev` (nadir / bulent / arda). g2yigit KiraciGunlugu hayranlığı ve videodan
-  sonra müşterilerin yarıya düşmesi (dramatik ironi); g2arda konser daveti yazıyla; g2kanit Bülent Abi’ye Ceren’in dört yüz liralık
-  fişi (IsıPlus yirmi iki bin). b4 süreli (varsayılan bir hafta düşün = selin_zaman).
-- 3: soğuk açılış (kovada siyah su). Görev `k3_petek` (hirdavat / is / selin). g3hirdavat doğru ilaç, g3ceren babasının defteri
-  (“takım elbiselileri kırmızı kalemle yazardı”; defter delili sonraki bölümlerde), g3selin iki yüz elli bin teklif. c3 süreli
-  (varsayılan bırak = anakart_birak).
+| Bölüm | Büyük karar 1 | Büyük karar 2 | Sonra nerede görünür |
+|---|---|---|---|
+| 1 | k1_tweet_at / _sil (Ötzi) | k1_video_bul / _unut (süreli) | 2. Yiğit'in sözü ve ustanın ilanı, 3. gece videoyu "iki gece önce de açmıştın", 5. Yiğit'in suçlaması, 10. kanıt eşyası, ep_kalem |
+| 2 | k2_nadir_kanun / _tatli / _tehdit | k2_teklif_red / _dusun / _metin (süreli) | 3. petek parası ve Selin, 4. Nadir'in telefonu, 5. "Bugün salı", 6. Selin'in itirafı üç türlü, 9. Nadir'in ilk cümlesi, ep_sicak / ep_selin |
+| 3 | k3_dm_ozur / _sil / _yok | k3_anakart_al / _birak (süreli) | 3. Yiğit'in sevinci/hayal kırıklığı, 5. Yiğit'in sorusu, 6. anakart testi (fatura delili), 8. ihtarnamede video, 9. avukat videoyu açar, ep_soguk |
+| 4 | k4_ara_ceren / _187 | k4_post_isimli / _isimsiz / _yok | 4. Ceren'in geliş zamanı, 5. kahvecide televizyon, 6. Bülent'in mesajı, 8. ihtarname paragrafları, ep_ceren / ep_kanal / ep_selin |
+| 5 | k5_yigit_itiraf / _sir / _inkar | k5_ceren_soyle / _sakla | 6. sabahın iki ayrı hâli (mutfak/telefon) ve Yiğit'in mesajı, 7. dürümcüde Yiğit, ep_ceren / ep_kanal / ep_soguk |
+| 6 | k6_itiraf / _sakla (Ceren biliyorsa: üstlen / Selin'e at) | k6_selin_affet / _duzelt / _kopar | 7. Kaan'ın telefonu, 8. kitabı getiren Selin ya da editör, konserde Selin, 9. kahveci, 10. e_selin |
+| 7 | k7_ozur_gercek / _yigit / _yok | k7_defter_foto (delil) / _ozel | 8. dükkân ve heyet gömleği, 9. defter fotokopisi ya da Ceren'in kendi açtığı asıl defter, ep_ceren / ep_kalem / ep_soguk |
+| 8 | k8_maske_cikar / _avukat / _kapat | k8_kitap_evet / _hayir | 9. heyet başkanının sözü, 10. radyo ve kapak mesajı, e_kanal (maske_cikar), e_kalem (kitap_evet) |
+| 9 | k9_heyet_isim / _tanik / _disari (+ i0z: Ceren ceren>=3 ise kapıya gelip çağırır) · k9_teklif_kabul / _red (Kaan'ın koridor teklifi) | k9_viyana_git / _kal / _sus | 9. kabul yolunda heyet düşer, Ceren "Bana sordun mu?"; 10. heyet_kapida ise yeni defter sensiz, Arda'nın mesajı, e_arda / e_kal |
+| 10 | k10_sabah_dukkan / _arda | k10_son_* (açılmış sonlar arasından) | sonlar |
 
-## Görevler ve mini oyunlar (4-6. bölüm eki)
-Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; o bayrak aynı ya da sonraki bölümde bir satırda anılır.
-- 4: soğuk açılış (karda pijamalı on iki daire, kayan minibüs). Görev `k4_gaz` (ara = ara_ikisi / ara_ceren, vana = g4ara, fener = yukari_ceren / yukari_cek,
-  kaan = kaan_savun / kaan_kayit; 3 yeter; ödül ceren +1). Yan `k4_yan` (komsu = yukari_komsu, ceren = g4sohbet). d2 süreli karar (varsayılan kaan_sus2).
-  d0b -> g4ara: karanlık bina girişinde ışığa dokunmadan kaloriferin arkasındaki sarı ana vana (çeyrek tur) ve pencere → g4_vana (Ceren “Doğru yön”) /
-  g4_vana_yok (d1’de). d2c -> g4salon: sabaha karşı dört, Bülent Abi “Bu binanın ustası bundan sonra Ceren”, Arda dörtte çello konseri ister, Yiğit
-  kediyle uykuda “rakor... yarım tur...”. d2d -> g4sohbet: minibüs yokuşun dibinde kaldı, Ceren “adımı yazmasın, şirket görür” → g4_ceren_gizli /
-  g4_ceren_acik (d3’te tweet kutusunun başında).
-- 5: soğuk açılış (mumlu merdivende yarım nota). Görev `k5_kar` (yigit = yigit_itiraf, soz = g5sohbet, defter = defter_cesaret, nota = nota_sen / nota_ceren,
-  pasa = g5ara; ödül yigit +1). Yan `k5_yan` (selin = selin_kar_ara, kar = kar_ceren / kar_ucu). e2 süreli karar (varsayılan nota_sus).
-  e1a -> g5kizak: Bülent Abi düdükle (“O tepsi Fırıncı Hasan’ın!”), Arda tepsiyle iki metre kayar, Ceren “Minibüs kimseyi sevmez”. -> g5sohbet: Yiğit
-  “ustama bugün söyleyecek misin” → g5_yigit_soz / g5_yigit_bekle (e1b’de). e2d bölündü (bulunuş e2f): g5ara kedi tüyleri üçüncü kata, buz gibi kalorifer
-  → g5_pasa_iz / g5_pasa_yok (e2f’de).
-- 6: soğuk açılış (merdivende şarap ve iki bardakla Arda). Görev `k6_hesap` (itiraf = sabah_itiraf, duzelt = selin_duzelt, ip = sikayet_ip, imza = g6sohbet,
-  arda = arda_anlat; ödül hesap +1). Yan `k6_yan` (eldiven = g6ara). f3 süreli karar (varsayılan arda_sakla). f0c -> g6sohbet: Bülent Abi “hesabın sahibi bu
-  binada olabilir” → g6_imza (on iki daire on iki imza) / g6_imzasiz (g6dukkan’da). f2b -> g6dukkan: Yiğit otuz şikâyeti sesli okur (“Ustam tekme atmaz”),
-  Ceren “Arızaya bağırma, arıza duyar”; otuzunun cümlesi aynı. f2d -> g6ara: karanlık merdivende kaloriferin üstünde Ceren’in delik eldiveni, vazoda
-  “Üçüncü kat. İki tur.” yazılı conta kutusu → g6_eldiven / g6_eldivensiz (f3’te).
+## Sonlar ve açılma koşulları
+- e_soguk (karanlık): ZORUNLU, heyet_kapida (heyetin kapısında kaldın: k9_heyet_disari ve ya Ceren çağırmadı ya da girmedin) ya da ceren<=1.
+- e_sicak (klasik): zorunlu son yoksa her zaman.
+- e_ceren (klasik): ceren>=4.
+- e_arda (klasik): k9_viyana_git ve arda>=4.
+- e_kal (klasik, yeni): k9_viyana_kal ve arda>=4. Arda kalır, tavandaki leke boyanmaz.
+- e_kanal (komik): k8_maske_cikar.
+- e_kalem (sapma): k8_kitap_evet.
+- e_selin (buruk): selin>=4.
+Her sondan önce bolum10.js'te bir ep_<son> düğümü oyuncunun büyük kararlarını adıyla anar. İpuçları sonlar.js'te.
+Mini oyunlar: 1 sohbet (Selin) + sıra (aletler), 2 sohbet (Arda) + kanıt (Bülent), 3 kanıt (hırdavat) + sohbet (Selin), 4 ara (vana) + sohbet (Ceren),
+5 sohbet (Yiğit) + ara (Paşa), 6 sohbet (grup) + ara (eldiven), 7 sıra (Kaan'ın hikâyesi) + ara (Hatice Teyze'nin albümü), 8 sohbet (annen) + sıra
+(gaz gecesi), 9 iki kanıt (gaz gecesi, sahte şikâyetler), 10 kanıt (yeni defterin ilk satırı).
