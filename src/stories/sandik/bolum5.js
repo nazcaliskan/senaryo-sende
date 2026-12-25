@@ -13,8 +13,36 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum5 = {
-  start: 'e0',
+  // GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g5soguk; görev s5_bostan, yan s5_yan. e3 süreli karar (varsayılan baba_bilmesin).
+  //   e1d bölündü -> g5kanit (kanıt): kafenin arka kapısında Deniz’e ofisten ne getirdiğini göster (plan fotoğrafı doğru) ->
+  //     g5_deniz_gordu / g5_deniz_inanmadi (6. bölüm f1e’de) -> e1d2
+  //   e2 bölündü -> g5ara (ara): bostanda fenerle kazıklar; etiketli kazık “Kuzguncuk Yapı · aplikasyon · 3 Kasım”, tarhta “havuz köşesi” ->
+  //     g5_kazik_etiket / g5_kazik_bos (e3’te babanın mutfağında) -> e2r
+  start: 'g5soguk',
+  onceki: [
+    ['Münazarada Hayriye Teyze sordu: “Bostan ne olacak?”'],
+    ['Babana fısıldadın: “Bilmiyorum de. Ama öğreneceğim de.”', 'mun_durust'],
+    ['Babana fısıldadın: “Cevdet’e sor. Tel örgüyü kim imzaladı?”', 'mun_saldiri'],
+    ['Babana fısıldadın: “İnciri anlat.” Kahvehane rezidans kelimesini duydu.', 'mun_espri'],
+    ['Semih münazarayı senin sıranla kurguladı. Son kare siyah: “Şimdi değil Murat Bey.”', 'g4_kurgu_dogru'],
+    ['Oğuz’a bostana geleceğini yazdın.', 'g4_oguz_gel'],
+    ['Cevdet’e tespihinin kayıp tanesini geri verdin.', 'tane_ver']],
+  gorevler: [
+    { id: 's5_bostan', ad: 'Bostan', alt: 'Bir kedinin tasması, otuz ikinci katta bir maket, gece yarısı yirmi turuncu kazık.',
+      adimlar: [{ id: 'kamera', ad: 'Bülbül’ün tasma kamerasını al' }, { id: 'plan', ad: 'Murat Bey’in planını kayda geçir' }, { id: 'deniz', ad: 'Deniz’e planı göster' },
+        { id: 'kazik', ad: 'Kazıkların sahibini bul' }, { id: 'baba', ad: 'Babana anlat' }], gerek: 3,
+      odul: { set: 's5_bostan', guven: { baba: +1 }, not: 'Baban defterine yeni bir sayfa açtı. Başlık: “Teslim edilecek.” Altında tek satır: “Bostan.”' } },
+    { id: 's5_yan', ad: 'İncirin dibi', yan: true, alt: 'Yüz yirmi yıllık bir ağaç, bir marangoz, bir şişe çay.',
+      adimlar: [{ id: 'oguz', ad: 'Oğuz’u bostanda yalnız bırakma' }], gerek: 1,
+      odul: { not: 'Oğuz Atina’ya giden incir kutusuna bir not ekledi: “Bu yıl iki kişi topladı.”' } }],
   nodes: {
+    g5soguk: { set: 'bahce', mood: 'gece', soguk: true, lines: [
+      [N, 'Bir fenerin ışığında turuncu bir kazık. Sonra bir tane daha. Sonra on sekiz tane daha.'],
+      [N, 'Yüz yirmi yıllık bir incirin dibinde bir kazık. Bir el onu bir hamlede söküyor.'],
+      [N, 'Ay incirin üstünde. İki kişinin elleri toprak.'],
+      [N, 'Bu kazıklardan önce bir kedinin tasması bir pencereden uzanacak. Cumartesi, şafak. Kuzguncuk.']],
+      next: 'e0' },
+
     e0: { set: 'kuzguncuk', mood: 'safak', bolum: 'Bölüm 5 · Bostan', on: ['hayriye'], lines: [
       [N, 'Sabah yedi. Hayriye Teyze’nin penceresi. Bir çay, bir tablet. Torununun tableti.'],
       [N, 'Hayriye Teyze seni camdan çağırmıyor. Bir sepet sarkıtıyor. İple. Sepette bir not: “Yukarı gel. Kimseye söyleme. Bülbül bir şey çekmiş.”'],
@@ -26,7 +54,7 @@ export const bolum5 = {
       ['hayriye', 'Bu Cevdet’in tespihi. Kırk yıldır o tespihi bilirim. Annesinden kaldı. İstersen al bu videoyu. Ama Bülbül’ün adını koy bir yere. Hak etti.']],
       ipucu: 'Bir kedinin gözünden çekilmiş bir gece. Bir delil, bir sır, ya da bir komşunun emaneti.',
       choices: [
-        { t: '“Alıyorum Hayriye Teyze. Bülbül’ün adıyla.”', to: 'e0f', set: 'kamera_al', delil: 'foto', guven: { oy: +1 } },
+        { t: '“Alıyorum Hayriye Teyze. Bülbül’ün adıyla.”', to: 'e0f', set: 'kamera_al', adim: 's5_bostan.kamera', delil: 'foto', guven: { oy: +1 } },
         { t: '“Kediyi bu işe karıştırmayalım. Sizde kalsın.”', to: 'e0f', set: 'kamera_birak' }] },
 
     e0f: { set: 'kuzguncuk', mood: 'safak', on: ['hayriye'], tepki: [{ satir: 3, secenekler: [{ t: 'Çok romantik teyze.', y: 1, ifade: 'gulumse', cevap: 'Romantik değil. İncir yapışkandı.' }, { t: '(fotoğrafa bak)', y: 0 }, { t: 'İncir mi yüzük mü?', y: -1, ifade: 'kahkaha', cevap: 'İkisi de. Biri yenir, biri kalır.' }] }], lines: [
@@ -75,7 +103,7 @@ export const bolum5 = {
       [N, 'Masada bir dosya. Açık. Bir kâğıt. Bir harita. Kuzguncuk. Bostanın yeri kırmızıyla çizilmiş. Üstünde: “48 daire · otopark · onay: muhtarlık kaşesi.” Kaşe yeri boş.']],
       ipucu: 'Bir kâğıt, bir masa, bir sırt. Ne yapacağın, ileride bu kâğıdın kimin elinde olacağını belirler.',
       choices: [
-        { t: 'Telefonu çıkar. Sessiz. Bir fotoğraf.', to: 'e1b', set: 'plan_foto', delil: 'plan', guven: { oy: +1 } },
+        { t: 'Telefonu çıkar. Sessiz. Bir fotoğraf.', to: 'e1b', set: 'plan_foto', adim: 's5_bostan.plan', delil: 'plan', guven: { oy: +1 } },
         { t: 'Dokunma. Baklavadan bir tane al. Gülümse.', to: 'e1b', set: 'plan_birak' }] },
 
     e1b: { set: 'ofis', mood: 'gergin', on: ['murat', 'cevdet'], lines: [
@@ -117,7 +145,41 @@ export const bolum5 = {
     e1d: { set: 'kafe', mood: 'gece', on: ['deniz'], lines: [
       [N, 'Akşam. Rota Coffee’nin arka kapısı. Deniz kapıyı açıyor. Mutfak. Bir espresso makinesi, bir bulaşık yığını. Deniz önlüklü. Kendi kafesinde bulaşık yıkıyor.'],
       ['deniz', 'Elemanlarım istifa etti. Yatırımcı “maliyet” dedi. Ben de bulaşıkçıyım artık. Ve adayım. İkisi birden.'],
-      [N, 'Ofisi anlatıyorsun. Maket. Palmiye. Kırk sekiz daire. Murat Bey’in telefonu. “Cevdet abi.”'],
+      [N, 'Ofisi anlatıyorsun. Maket. Palmiye. Kırk sekiz daire. Murat Bey’in telefonu. “Cevdet abi.”']],
+      next: 'g5kanit' },
+
+    // Mini oyun (kanıt): Deniz’e ofisten ne getirdin?
+    g5kanit: { set: 'kafe', mood: 'gece', on: ['deniz'], lines: [
+      ['deniz', 'Dur. Anlatma. Göster. Ben bir influencer’ım, anlatılana değil gösterilene inanırım.'],
+      [N, 'Deniz önlüğünü çıkarıp tezgâha atıyor. Bulaşık suyu damlıyor.'],
+      ['deniz', 'Bir dakika. Murat Bey’in ofisine mi gittin? Ne diye girdin?'],
+      [N, '“Yazılımcı” diyorsun. “Emlak uygulaması.” Deniz bir kahkaha atıyor, sonra kahkahasına kızıyor.'],
+      ['deniz', 'Bana da aynısını söylemişti. “Uygulama.” Benim kafemin uygulaması bile yok. Menüsü bile yok.'],
+      [N, '“Senin kafenin parası nereden?” diyorsun. Deniz bulaşık süngerini sıkıyor. Köpük yere damlıyor.'],
+      ['deniz', 'Sorma. Önce göster. Sonra sorarsın. Belki sormana gerek kalmaz.'],
+      [N, 'Deniz bekliyor. Sünger hâlâ elinde.']],
+      ipucu: 'Deniz bir maket hikâyesine değil, kaşe yerine inanır. Telefonunda çektiğin bir şey varsa onu göster.',
+      oyun: { tur: 'kanit', kim: 'deniz', soru: 'Deniz’e ne gösteriyorsun?', esyalar: [
+        { id: 'plan', delil: 'plan', sonuc: 'dogru', tepki: 'Fotoğrafı büyütüyor. “Onay: muhtarlık kaşesi.” Kaşe yeri boş. Deniz parmağını boş kareye koyuyor. “Seçimden sonra” diyor. “Kim kazanırsa onun kaşesi.”' },
+        { id: 'foto', delil: 'foto', sonuc: 'dogru', tepki: 'Bülbül’ün tasmasından gece görüntüsü. İki adam, bir ölçüm aleti, bir tespih. Deniz tespihi tanıyor. “On sekiz yıldır o tespihi duyuyorum” diyor.' },
+        { id: 'baklava', ad: 'Murat Bey’in baklavası', t: 'Ofisten çıkarken cebine koydun. Fıstıklı. Biraz ezik.', if: 'plan_birak', sonuc: 'komik', tepki: 'Deniz baklavaya bakıyor. Sonra ısırıyor. “Rezidansın baklavası” diyor. “Fıstıklı. Bunu da benim kafemden mi aldılar?”' },
+        { id: 'kartvizit', ad: 'Sekreterin kartviziti', t: 'Lobide uzattı. “Murat Bey uygulama sever.”', sonuc: 'yanlis', tepki: 'Deniz kartı çeviriyor. “Kuzguncuk Yapı. Geleceği İnşa Ediyoruz.” Kartı tezgâhın üstüne bırakıyor. “Bunu ben de aldım. Lansmanımda dağıttılar.”' }],
+        sonucMetni: { dogru: 'Deniz telefonunu çıkarıyor, sonra geri koyuyor. “Paylaşmayacağım” diyor. “Önce kendi sloganımı sileceğim.”', yanlis: 'Deniz tezgâha yaslanıyor. “Kartvizit herkeste var” diyor. “Bir maket de herkeste var.”', komik: 'Deniz baklavayı bitiriyor. “Delil yedim” diyor. Gülmüyor. Sonra gülüyor.' } },
+      choices: [
+        { t: 'Deniz planı gördü.', to: 'g5kanit_iyi', sonuc: 'dogru', set: 'g5_deniz_gordu', guven: { deniz: +1 }, adim: 's5_bostan.deniz' },
+        { t: 'Deniz’e bir şey gösteremedin.', to: 'g5kanit_kotu', set: 'g5_deniz_inanmadi' }] },
+
+    g5kanit_iyi: { set: 'kafe', mood: 'gece', on: ['deniz'], lines: [
+      ['deniz', 'Benim kafemin kirası bu kaşeye bağlıymış. Ben de seçilsem bu kaşeyi basmamı bekliyorlarmış.'],
+      [N, 'Deniz neon tabelanın fişini çekiyor. “Kuzguncuk’u Kuzguncuklulara” sönüyor. Mutfakta bir tek bulaşık makinesinin ışığı kalıyor.']],
+      next: 'e1d2' },
+
+    g5kanit_kotu: { set: 'kafe', mood: 'gece', on: ['deniz'], lines: [
+      ['deniz', 'Maket, palmiye. Herkes bir maket görmüştür. Ben bir kaşe görmek isterdim.'],
+      [N, 'Deniz bulaşığa geri dönüyor. Su sıcak. Elleri kızarıyor. Bir şey düşünüyor, söylemiyor.']],
+      next: 'e1d2' },
+
+    e1d2: { set: 'kafe', mood: 'gece', on: ['deniz'], lines: [
       [N, 'Deniz bulaşığı bırakıyor. Ellerini önlüğüne siliyor. Duvara yaslanıyor. Neon tabelası kapalı. “Kuzguncuk’u Kuzguncuklulara.” Karanlıkta harfler gri.'],
       ['deniz', 'Bu kafenin parasını onlar verdi. Benim sloganımın altında onların rezidansı. Ben bir reklam panosuymuşum.'],
       [N, 'Deniz bir fincan uzatıyor. Kahve değil. Ihlamur. “Kafede ıhlamur satmıyoruz” diyor. “Ben kendime yapıyorum. Gece. Kimse görmeden.”']],
@@ -146,15 +208,48 @@ export const bolum5 = {
       [N, 'Gece. Bostan. Tel örgünün deliği. Oğuz içeride. Bir fener, bir kazma, bir şişe çay.'],
       [N, 'Ona anlatıyorsun. Ofis. Maket. Palmiye. Kırk sekiz daire.'],
       [N, 'Oğuz bir şey demiyor. İncir ağacına yürüyor. Gövdesine elini koyuyor.'],
+      [N, 'Dün gece ona “Gelirim, bardak getiririm” yazmıştın. Annenin çeyiz bardaklarından biri cebinde. Annen sabah sayacak.', 'g4_oguz_gel'],
+      [N, 'Dün gece ona söz vermemiştin. Oğuz yine de iki bardak getirmiş. Biri boş, bekliyor.', 'g4_oguz_uzak'],
       ['oguz', 'Bu ağaç yüz yirmi yıllık. Bir Rum bahçıvan dikmiş. Adı Yorgo. Torunu hâlâ Atina’da, her yıl bir incir istiyor. Ben kargoyla gönderiyorum.'],
-      [N, 'Fenerin ışığında toprağa çakılmış kazıklar. Turuncu. Ölçüm kazıkları. Yirmi tane. Biri incirin dibinde.'],
+      [N, 'Fenerin ışığında toprağa çakılmış kazıklar. Turuncu. Ölçüm kazıkları. Yirmi tane. Biri incirin dibinde.']],
+      next: 'g5ara' },
+
+    // Mini oyun (ara): fenerle kazıklar.
+    g5ara: { set: 'bahce', mood: 'gece', on: [], lines: [
+      ['oguz', 'Fenerle dolaş. Ben su çekeyim. Kazıkların biri konuşur, hep biri konuşur.'],
+      [N, 'Oğuz kuyunun başına yürüyor. Fener sende. Bostan karanlık, kazıklar turuncu.']],
+      ipucu: 'Ölçüm kazıklarının çoğu dilsizdir. Biri etiketlidir, biri de üstüne ne olacağını yazar. Kapının ve tarhların yanına bak.',
+      oyun: { tur: 'ara', soru: 'Fenerle kazıkları dolaş.', gerek: 2, hak: 3,
+        noktalar: [
+          { yer: 'sag_saksi', ad: 'Sağdaki saksı', t: 'Saksının dibinde bir kazık, ipinde bir etiket: “Kuzguncuk Yapı · aplikasyon · kaşe bekleniyor.”' },
+          { yer: 'sol_tarh', ad: 'Çiçek tarhı', t: 'Tarhın ortasında bir kazık. Üstüne kalemle yazılmış: “Havuz köşesi.” Domatesler havuzun içinde kalacak.' },
+          { yer: 'kapi', ad: 'Kapı', bos: true, t: 'Bostanın eski kapısında bir kilit. Paslı. Anahtarı yüz yıl önce kaybolmuş, kapı yine de kapalı.' },
+          { yer: 'sol_saksi', ad: 'Soldaki saksı', bos: true, t: 'Saksıda bir kurbağa. Fenere bakıyor. Sen kurbağaya bakıyorsun. İkiniz de seçmen değilsiniz.' },
+          { yer: 'yol', ad: 'Çakıllı yol', bos: true, t: 'Çakılların üstünde ayak izleri. Biri lastik çizme, Oğuz’un. Biri parlak ayakkabı. Çamura batmış, çıkamamış.' },
+          { yer: 'sacak', ad: 'Saçak', bos: true, t: 'Kulübenin saçağında bir yarasa. Fenerden rahatsız. Haklı.' }],
+        sonucMetni: { tamam: 'Etiketi kazıktan çözüp cebine koyuyorsun. Oğuz su kovasıyla dönüyor.', eksik: 'Oğuz su kovasıyla dönüyor. “Konuşan yok mu?” diyor. Kazıklar susuyor.' } },
+      choices: [
+        { t: 'Kazıklardan biri konuştu.', to: 'g5ara_iyi', sonuc: 'tamam', set: 'g5_kazik_etiket', adim: 's5_bostan.kazik' },
+        { t: 'Kazıklar sustu.', to: 'g5ara_kotu', set: 'g5_kazik_bos' }] },
+
+    g5ara_iyi: { set: 'bahce', mood: 'gece', on: ['oguz'], lines: [
+      ['oguz', 'Kaşe bekleniyor. Kazığı kaşeden önce çakmışlar. Kaşeyi kimin basacağını biliyorlar demek.'],
+      [N, 'Oğuz kovayı incirin dibine boşaltıyor. Su toprağa çekiliyor, hızlı. Toprak susamış.']],
+      next: 'e2r' },
+
+    g5ara_kotu: { set: 'bahce', mood: 'gece', on: ['oguz'], lines: [
+      ['oguz', 'Kazık konuşmazsa sökülür. Sökülen kazık da bir şey söyler.'],
+      [N, 'Oğuz kovayı incirin dibine boşaltıyor. Fener elinde titriyor. Pil bitiyor.']],
+      next: 'e2r' },
+
+    e2r: { set: 'bahce', mood: 'gece', on: ['oguz'], lines: [
       [N, 'Oğuz o kazığı söküyor. Bir hamlede. Elinde tutuyor. Sonra sana uzatıyor.'],
       ['oguz', 'Bunu sök. Biri bunu söken ilk kişi olsun. Ben söktüm diye kimse yeniden çakmaz. Herkes söktü diye çakmazlar.'],
       [N, 'Kazıkları söküyorsunuz. Yirmi tane. Bir saat. Elleriniz toprak. Ay incirin üstünde.']],
       ipucu: 'Bir gece, bir bostan, bir marangoz. Oğuz’a ne kadar yaklaştığın, bu hikâyenin sonunda incirin altında kimin olacağını belirleyebilir.',
       choices: [
-        { t: 'İncirin dibine otur. Oğuz’un yanına. Omzun omzuna.', to: 'e2b', set: 'gece_yakin', guven: { oguz: +2 } },
-        { t: 'Kazıkları topla. “Yarın sabah bunları muhtarlığa götürelim.”', to: 'e2b', set: 'gece_dost', guven: { oguz: +1, oy: +1 } }] },
+        { t: 'İncirin dibine otur. Oğuz’un yanına. Omzun omzuna.', to: 'e2b', set: 'gece_yakin', adim: 's5_yan.oguz', guven: { oguz: +2 } },
+        { t: 'Kazıkları topla. “Yarın sabah bunları muhtarlığa götürelim.”', to: 'e2b', set: 'gece_dost', adim: 's5_yan.oguz', guven: { oguz: +1, oy: +1 } }] },
 
     e2b: { set: 'bahce', mood: 'gece', on: ['oguz'], lines: [
       [N, 'Oturuyorsun. Oğuz da. Omzun omzunda. Toprak kokusu. Oğuz bir şey söylemiyor. Bir incir yaprağı düşüyor. Oğuz alıyor, sana veriyor. “Hediye” diyor. “Bir yaprak. Pahalı bir şey değil.”', 'gece_yakin'],
@@ -191,16 +286,18 @@ export const bolum5 = {
       [N, 'Kediler kiliseden camiye doğru geliyor. Mama kabını görüyorlar. İmam kabı bırakıyor. Kediler mezhep tanımadan yiyor.']],
       next: 'e3' },
 
-    e3: { set: 'kuzguncuk_oda', mood: 'gece', on: ['tahsin'], lines: [
+    e3: { sure: 12, set: 'kuzguncuk_oda', mood: 'gece', on: ['tahsin'], lines: [
       [N, 'Gece ikide eve giriyorsun. Ellerin toprak. Mutfağın ışığı yanık. Baban masada. Defteri açık. Gözlüğü burnunda.'],
       ['tahsin', 'Neredeydin? Bostanda mı? Ellerin toprak.'],
+      [N, 'Cebinde kazığın etiketi: “Kuzguncuk Yapı · aplikasyon · kaşe bekleniyor.” Babanın defterinin kenarında da bir kaşe bekleyen zarf var.', 'g5_kazik_etiket'],
+      [N, 'Cebinde turuncu bir kazık parçası. Etiketsiz. Babanın defterine bakıyorsun. Bir postacı etiketsiz paketi ne yapar?', 'g5_kazik_bos'],
       [N, 'Babana bakıyorsun. Altmış dört yaşında. Bir hafta önce balkondan bağırdı. Şimdi bir rezidansla, bir müteahhitle, bir on sekiz yıllık muhtarla yarışıyor. Bilmeden.'],
       [N, 'Baban cebinden bir kartpostal çıkarıyor. Köln, 1991. Defterin arasına koyuyor. Sayfayı buluyor. Tarih aynı. Kendi el yazısı: “Teslim edildi. Annesi ağladı.”'],
       [N, 'Defterin kenarında o zarf. Tapu Müdürlüğü. Hâlâ açılmamış.']],
       ipucu: 'Babana her şeyi anlatmak onu bir savaşa sokar. Anlatmamak onu bir savaşın ortasında yalnız bırakır.',
       choices: [
-        { t: 'Anlat. Maketi, planı, kazıkları, palmiyeyi.', to: 'e3c', set: 'baba_bilsin', guven: { baba: +2 } },
-        { t: '“Oğuz’a yardım ettim, domates dikiyoruz.” Yat.', to: 'e3c', set: 'baba_bilmesin' }] },
+        { t: 'Anlat. Maketi, planı, kazıkları, palmiyeyi.', to: 'e3c', set: 'baba_bilsin', adim: 's5_bostan.baba', guven: { baba: +2 } },
+        { t: '“Oğuz’a yardım ettim, domates dikiyoruz.” Yat.', to: 'e3c', set: 'baba_bilmesin', varsayilan: true }] },
 
     e3c: { set: 'kuzguncuk_oda', mood: 'gece', on: ['tahsin', 'nuran'], lines: [
       [N, 'Mutfağın kapısında annen. Gecelikli. Saçı açık. Elinde iki bardak. Ihlamur. Kokusundan belli.'],

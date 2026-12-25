@@ -25,3 +25,21 @@ Kanonu değiştirmez; yeni bayrak yok (yalnızca görev bayrakları).
   b2d süreli (varsayılan bir şey deme = borc_sus), g2oguz bostanda masa (yalnızca masa_yardim yolunda; Cevdet’in domates küslüğü).
 - 3: soğuk açılış (yırtık afiş). Görev `s3_afis` (yer / intikam / tezgah). g3ara son afişin yeri, g3anne: otuz sekiz yıl yaslı
   evlere gizlice gözleme (“bu mahallede oy pusulası yok, gözleme tabağı var”). c4c süreli (varsayılan tezgâh kalkıyor = zabita_kapi).
+
+## Görevler ve mini oyunlar (4-6. bölüm eki)
+Kanonu değiştirmez; Tapu Müdürlüğü zarfı açılmaz. Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; bayrak sonraki bir sahnede ya da
+sonraki bölümde anılır.
+- 4: soğuk açılış (çay kaşığı, beş bin canlı izleyici, karanlık). Görev `s4_munazara` (prova = prova_kalp, minibus = minibus_it, cevap = mun_*,
+  kurgu = g4sira, tane = tane_ver; 3 yeter; ödül oy +1). Yan `s4_yan` (oguz = g4sohbet). d1 süreli karar (varsayılan tavla_yenil). d3’te Deniz
+  sahneye (on) eklendi (zaten konuşuyordu). d3w -> g4sira Semih’le Tahsin’in “kalp mi atıyorlar, mektup atsınlar” konuşması, münazaranın anları
+  (tın tın, veresiye defteri, QR kodlu çöp, Hayriye’nin sorusu, Oğuz, “Şimdi değil Murat Bey”) → g4_kurgu_dogru / g4_kurgu_karisik (d5’te).
+  d3z -> g4sohbet Oğuz bostandan (telin köşesi pense ile kesilmiş) → g4_oguz_gel / g4_oguz_uzak (5. bölüm e2r’de çeyiz bardağı).
+- 5: soğuk açılış (yirmi turuncu kazık). Görev `s5_bostan` (kamera = kamera_al, plan = plan_foto, deniz = g5kanit, kazik = g5ara, baba = baba_bilsin;
+  ödül baba +1). Yan `s5_yan` (oguz = gece_yakin / gece_dost). e3 süreli karar (varsayılan baba_bilmesin). e1d bölündü (e1d2): g5kanit Deniz
+  (“anlatma, göster”): plan ya da tasma kamerası doğru, sekreterin kartviziti yanlış, Murat’ın baklavası (plan_birak) komik → g5_deniz_gordu /
+  g5_deniz_inanmadi (6. bölüm f1e’de). e2 bölündü (e2r): g5ara fenerle kazıklar (“Kuzguncuk Yapı · aplikasyon · kaşe bekleniyor”, tarhta
+  “Havuz köşesi”) → g5_kazik_etiket / g5_kazik_bos (e3’te).
+- 6: soğuk açılış (arsadaki kedi, Paşa, dalış maskeli Hakan). Görev `s6_hayalet` (selcuk = selcuk_konus, dilekce = g6sira, itiraz = itiraz_resmi,
+  aysen = g6kanit, teklif = teklif_red). f4 süreli karar (varsayılan teklif_dusun). f1f -> g6sira kapıları dilekçeye (teyze, Mert, arsa, Paşa,
+  Bodrum, Hakan) → g6_dilekce_sira / g6_dilekce_karisik (f3’te ve f3b’de). f3 bölündü (f3r): g6kanit Ayşen Hanım: hayalet listesi ya da Hakan’ın
+  videosu doğru, babanın defteri yanlış (“kurul hatırayı mühürlemez”), arsadaki kedi komik → g6_aysen_ikna / g6_aysen_kusku (f3x’te).
