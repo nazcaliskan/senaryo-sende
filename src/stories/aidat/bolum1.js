@@ -104,7 +104,7 @@ export const bolum1 = {
         { t: '“Çekimserim. Yeni geldim, kedileri tanımıyorum.”', to: 'a2', set: 'kedi_cekimser' }] },
 
     a2: { set: 'apartman', mood: 'gece', on: ['necdet', 'kaya', 'gulseren'], lines: [
-      [N, 'Elini kaldırıyorsun. Oylama altıya altı bitiyor ve senin elin kediler lehine sayılıyor. Gülseren Hanım madalyonunu öpüyor.', 'kedi_evet'],
+      [N, 'Elini kaldırıyorsun. Oylama senin elinle yediye altı bitiyor; kediler kazanıyor. Gülseren Hanım madalyonunu öpüyor.', 'kedi_evet'],
       [N, 'Elin dizinde kalıyor. Kediler bir oyla kaybediyor. Gülseren Hanım sana bir şey demiyor ama kucağındaki mama paketini sıkıyor.', 'kedi_hayir'],
       [N, '“Çekimser” diyorsun. Gülseren Hanım “Kediler de seni tanımıyor zaten” diye mırıldanıyor. Oylama berabere kalıyor, Necdet Bey kurşun kalemle bir soru işareti koyuyor.', 'kedi_cekimser'],
       ['necdet', 'Üçüncü madde dört numara. Kaya Bey, teyzenizin dairesini gecelik kiraya veriyorsunuz. Yönetim planımız buna izin vermiyor. Bavul sesinden uyuyamayan komşularımız var.'],
@@ -139,14 +139,14 @@ export const bolum1 = {
       [N, 'Kayıt başlıyor. Necdet Bey defterini açıp okur gibi cevap veriyor.', 'k1_kayit_ac'],
       ['necdet', 'Denetim kurulu başkanı altı yıldır Ferruh Bey. Bakım faturalarını o onaylar, ben öderim. Kurul toplanmadı, imzaları tek başına attı. Yarın hepsini göstereceğim.', 'k1_kayit_ac'],
       [N, 'Necdet Bey kalemiyle tavanı, sonra yeri gösteriyor. “Aşağıda” diyor. “Sığınaktaki dolapta, kilit altında.” Ferruh Bey başını çevirip sana bakıyor.', 'k1_soru_sor'],
-      [N, 'Kimse bir şey sormuyor. Necdet Bey bir an bekliyor, sonra defterini kapatıyor. Sanki birinin ayağa kalkmasını ummuş gibi.', 'k1_sus'],
+      [N, 'Kimse bir şey sormuyor. Necdet Bey bir an bekliyor, sonra defterini kapatıyor; birinin ayağa kalkmasını ummuş gibi.', 'k1_sus'],
       ['ferruh', 'Necdet, bunu yarına bırakalım. Yeni komşumuzu ilk gecesinde korkutmayalım. Toplantıyı kapatıyorum, usulen.'],
       [N, 'Zile Necdet Bey değil Ferruh Bey basıyor. İnsanlar sandalyelerini toplarken Necdet Bey yeşil defteri koltuğunun altına sıkıştırıp merdivene yöneliyor.'],
       [N, 'Kapıda durup Remzi Efendi’ye bir şey söylüyor. Kulağın yalnızca son kelimeyi yakalıyor: “anahtar.” Remzi Efendi başını sallıyor, tepsiyi bırakmadan.']],
       next: 'a3c' },
 
     a3c: { set: 'apartman', mood: 'gergin', on: ['ferruh'], lines: [
-      [N, 'Asansör o gece tamir edilmiş. Üç kat yorgunluğuna kapıyı açıp biniyorsun, son anda Ferruh Bey de giriyor. Kabin vişneli tütün kokuyor.'],
+      [N, 'Asansör o gece nasılsa çalışıyor; Remzi Efendi akşamüstü elinde bir tornavidayla kabinin içindeydi. Üç kat merdivene üşenip biniyorsun, son anda Ferruh Bey de giriyor. Kabin vişneli tütün kokuyor.'],
       ['ferruh', 'Bir şey söyleyeyim mi? Otuz bir yıl kürsüde oturdum. Yalan söyleyen insanın sesi bir buçuk ton yükselir. Siz ses işi yapıyormuşsunuz, bilirsiniz.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Bilirim, evet.', y: 1, cevap: 'O hâlde iyi anlaşırız.' }, { t: '(sus)', y: 0 }, { t: 'Bunu neden bana dediniz?', y: -1, cevap: 'Sohbet ediyoruz, yedi numara.' }] }],
       next: 'a4' },
@@ -216,7 +216,7 @@ export const bolum1 = {
     a4e: { set: 'ev', mood: 'gece', on: ['gulseren'], lines: [
       [N, 'Sigara içmediğin hâlde balkona çıkıyorsun; yeni bir evde insan balkonsuz uyuyamıyor. Aşağıda bahçe karanlık, yalnızca bodrumun dar penceresinden sarı bir ışık sızıyor.'],
       [N, 'Çamların altında bir gölge kıpırdıyor. Gülseren Hanım, elinde mama kabıyla kedilerin arasında. Seni görünce başını kaldırıyor.'],
-      ['gulseren', 'Uyumadın mı evladım? Ben de uyuyamam bu saatte. Kediler belediye uyurken yer.'],
+      ['gulseren', 'Uyumadın mı evladım? Ben bu saatte hiç uyumam. On dört ağzı doyurmak kolay mı?'],
       ['gulseren', 'Bak, sığınakta ışık yanıyor. Necdet Bey yine hesap kitap yapıyor herhalde. O adam gece yarısı bile kuruş sayar.'],
       [N, 'Işık bir an titriyor, sonra sabit kalıyor. İçeri girip kapıyı kapatıyorsun.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Kolay gelsin.', y: 1, cevap: 'Sağ ol. Sen de üşüme.' }, { t: '(el salla)', y: 0 }, { t: 'Bu saatte bahçede mi?', y: -1, cevap: 'Senin balkonda ne işin var?' }] }],
@@ -239,7 +239,7 @@ export const bolum1 = {
       [N, 'Mesajın altında iki gri tik var. Cevap gelmiyor. Saat geç, Necdet Bey yatmıştır diye düşünüyorsun.', 'mesaj_cevap'],
       [N, 'Telefonu ters çevirip reklama dönüyorsun. Kadın yine nefes alıyor, sen yine siliyorsun.', 'mesaj_birak'],
       [N, 'Saat on bir elli iki. Merdiven boşluğundan bir ses geliyor: tık, tık. Biri aşağıdan yukarı, acele etmeden çıkıyor.'],
-      [N, 'Ses senin katına yaklaşıyor. Otomatik ışık yanmıyor; yürüyen kim ise karanlıkta yürüyor.']],
+      [N, 'Ses senin katına yaklaşıyor. Otomatik ışık yanmıyor; yürüyen her kimse karanlıkta yürüyor.']],
       ipucu: 'Bu sesin sahibi bir gün sana o gece ne gördüğünü soracak. Ne kadar gördüğün de önemli olacak.',
       choices: [
         { t: 'Kapıyı aç, ışık düğmesine bas.', to: 'a6', set: 'k1_kapi_ac', guven: { nalan: +1 },
@@ -255,7 +255,7 @@ export const bolum1 = {
       [N, 'Kapı deliğinin bombeli camında karanlıktan başka bir şey yok. Ses kapının önünden geçiyor, bir an duruyor, sonra yukarı devam ediyor.', 'k1_kapi_delik'],
       [N, 'Geçerken durduğunu fark ediyorsun. Biri senin kapının önünde bir saniye dinlemiş.', 'k1_kapi_delik'],
       [N, 'Kulaklıktaki reklam sesi merdiveni tamamen bastırıyor. Kadın nefes alıyor, sen siliyorsun. Saat yarımı geçiyor.', 'k1_kapi_kulaklik'],
-      [N, 'Saat bire doğru dördüncü kattaki Norveçliler bavullarını toplamaya başlıyor. Tekerlek sesleri, bir kahkaha, bir kapı. Sonra bina susuyor.'],
+      [N, 'Saat bire doğru dört numaradaki Norveçliler bavullarını toplamaya başlıyor. Tekerlek sesleri, bir kahkaha, bir kapı. Sonra bina susuyor.'],
       [N, 'Necdet Bey’in sesi kafanda dönüp duruyor: “Şahit ol.” Mesajı bir kez daha açıyorsun, sonra telefonu yastığın altına koyuyorsun.'],
       [N, 'Neye şahit olacağını bilmeden, kolilerin arasında, ışığı açık bırakarak uyuyakalıyorsun.']],
       next: 'a7' },

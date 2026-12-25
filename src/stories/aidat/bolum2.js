@@ -29,7 +29,7 @@ export const bolum2 = {
     g2soguk: { set: 'ev', mood: 'gece', soguk: true, lines: [
       [N, 'Bir ekranda yeşil bir ses dalgası var. Saat yirmi üç otuz sekiz, Necdet Bey’in sesi: “Şahit ol.”'],
       [N, 'Dalganın sonunda iki küçük diken duruyor. Biri bunları büyütüp dinleyene kadar sıradan bir cızırtıdan farksızlar.'],
-      [N, 'On saat sonra o sesi bir komisere dinletip dinletmeyeceğine karar vermen gerekecek.']],
+      [N, 'Birkaç saat sonra o sesi bir komisere dinletip dinletmeyeceğine karar vermen gerekecek.']],
       next: 'b00' },
 
     b00: { set: 'apartman', mood: 'safak', bolum: 'Bölüm 2 · Kaza Süsü', on: ['kaya'], lines: [
@@ -56,7 +56,7 @@ export const bolum2 = {
       [N, 'Sen bir hırkanın ucunu ve kolun altındaki kalın bir şeyi hatırlıyorsun. Ama yüz yoktu, hiçbir şey yoktu.', 'k1_kapi_ac'],
       [N, 'Kapının önünde bir an duran ayak seslerini hatırlıyorsun. Biri seni dinlemişti.', 'k1_kapi_delik'],
       [N, 'Hiçbir şey hatırlamıyorsun. Kulaklığında bir deterjan reklamı vardı, o kadar.', 'k1_kapi_kulaklik'],
-      [N, 'Ferruh Bey ön sırada, iki eli bastonunun başında. “Necdet yetmişine merdiven inmeyi öğrenemedi” diyor kimseye bakmadan.'],
+      [N, 'Ferruh Bey ön sırada, iki eli bastonunun başında. “Necdet bu yaşa geldi, merdiven inmeyi öğrenemedi” diyor kimseye bakmadan.'],
       [N, 'Cebindeki telefonda kırk iki saniyelik bir mesaj var: “Şimdi aşağı iniyorum, klasörü alacağım.” Komiser not defterini kapatmak üzere.']],
       ipucu: 'Bu kaydı kimin duyduğu çok şeyi değiştirir. Özellikle de duyan bir hâkimse.',
       choices: [
@@ -83,7 +83,7 @@ export const bolum2 = {
     b1: { set: 'mahzen', mood: 'gergin', on: ['nalan', 'remzi'], lines: [
       [N, 'Sandalyeye çıkıp ampulü saat yönünde bir tur çeviriyorsun. Ampul yanıyor; merdiven bir anda sarı bir ışıkla doluyor.', 'ampul_vida'],
       [N, 'Komiser eldivenini takıp ampulü kendisi çeviriyor. Bir tur dönünce merdiven aydınlanıyor.', 'ampul_nalan'],
-      ['nalan', 'Yanmamış. Gevşetilmiş. Bak, camın tozu bir yerden silinmiş, parmak gibi. Kimse ampule elini sürmesin.'],
+      ['nalan', 'Yanmamış. Gevşetilmiş. Bak, camın tozu bir yerden silinmiş, parmakla silinmiş gibi. Kimse ampule elini sürmesin.'],
       [N, 'Remzi Efendi’nin elindeki yeni ampul titriyor. “Ben dokunmadım” diyor. “Dün gece hep yanıyordu, on bire kadar ben baktım.”'],
       ['nalan', 'Olay yeri ekibini çağırıyorum. Sen kulak, gel bir dakika. Ekip gelene kadar aşağıda dur, hiçbir şeye dokunma. Ama bak.'],
       [N, 'Komiser telefonla merdivenin başına çıkıyor ve sen sığınağın açık kapısının önünde yalnız kalıyorsun. Kapının kilidi kırılmamış; biri onu anahtarla açmış.']],
@@ -143,9 +143,9 @@ export const bolum2 = {
       next: 'b3' },
 
     b3: { set: 'apartman', on: ['lal', 'nalan'], sure: 12, lines: [
-      ['lal', 'Dedem nerede? Necdet Kaya. Ben torunuyum. Dedem nerede?'],
+      ['lal', 'Dedem nerede? Necdet Aydın. Ben torunuyum. Dedem nerede?'],
       [N, 'Komiser ayağa kalkıp ona doğru yürüyor, bir şey söylüyor. Kadın merdivenin ilk basamağına oturup kalıyor, önlüğünün cebinden bir kedi maması paketi düşüyor.'],
-      [N, 'Adı Lal. Dedesi ondan bahsettiğinde, toplantıda, “torunum veteriner, kedileri o kısırlaştırdı” demişti.'],
+      [N, 'Adı Lal. Necdet Bey dün akşam toplantıda ondan bahsetmişti: “Torunum veteriner, bahçenin kedilerini o kısırlaştırdı.”'],
       [N, 'Lal başını kaldırıp sana bakıyor. Senin kim olduğunu bilmiyor ama yüzünde bir şey arıyor.'],
       ['lal', 'Merdivenden düşmüş diyorlar. Dedem bu merdiveni kırk yıl inip çıktı. Gözü kapalı inerdi.'],
       [N, 'Ampulün gevşetildiğini biliyorsun. Telefonundaki mesajı da. Lal’in elleri dizlerinin üstünde titriyor.']],
@@ -165,7 +165,7 @@ export const bolum2 = {
       [N, '“Başınız sağ olsun” diyorsun ve kalkıyorsun. Lal başını sallıyor. Gözleri seni merdivenin başına kadar takip ediyor.', 'k2_lal_sakla'],
       [N, 'Kapıdan emlakçı Hulusi giriyor, elinde bir dosya, yüzünde yas tutmaya çalışan bir ifade.'],
       ['hulusi', 'Başımız sağ olsun. Lal Hanım, çok üzgünüm. Bu arada on iki numarayı satmayı düşünürseniz, şimdi değil tabii, ilerde, ben buradayım.'],
-      [N, 'Lal ona bakıyor, sonra bana bakar gibi sana bakıyor. Hulusi dosyasını göğsüne bastırıp geri çekiliyor.']],
+      [N, 'Lal ona bakıyor, sonra yardım ister gibi sana dönüyor. Hulusi dosyasını göğsüne bastırıp geri çekiliyor.']],
       next: 'b3h' },
 
     b3c: { set: 'apartman', on: ['burak', 'ezgi'], lines: [
@@ -185,7 +185,7 @@ export const bolum2 = {
       [N, 'İçeri girmiyor, kapının eşiğinde kalıyor. Bir şey söylemek istediği ellerinden belli.'],
       ['remzi', 'Dün gece Necdet Bey bana bir şey sordu, toplantıdan sonra. “Sığınağın ikinci anahtarı kimde Remzi?” dedi.'],
       ['remzi', 'Ben de “denetimde beyim” dedim, “altı yıldır.” Başka bir şey demedi. Ben söyledim diye mi oldu bu iş?'],
-      [N, 'Remzi Efendi geçen ayın aidat parasını bir zarfta topluyor; ceketinin iç cebi şişkin. Gözü komşuların kapısında.', 'gece_remzi'],
+      [N, 'Remzi Efendi bu ayın aidatlarını bir zarfta topluyor; ceketinin iç cebi şişkin. Gözü komşuların kapısında.', 'gece_remzi'],
       [N, 'Komiserin sana karakoldan mesaj attığını görüyorsun: “Saat üçte ifadeye gel. Yalnız.”']],
       tepki: [{ satir: 3, secenekler: [{ t: 'Senin suçun değil.', y: 1, cevap: 'Allah razı olsun. Ama içim rahat değil.' }, { t: '(tabağı al)', y: 0 }, { t: 'Komisere söyledin mi?', y: 0, cevap: 'Sormadı ki. Sorsa söylerim.' }] }],
       next: 'b5' },
@@ -220,14 +220,14 @@ export const bolum2 = {
       ['nalan', 'Kurabiye için teşekkürler. Dosya yarın kapanıyor, elinde başka bir şey olursa getir.', 'g2_nalan_kurabiye'],
       ['nalan', 'Bir his yetmez. Ama ben de bir his taşıyorum. İki gün daha bekleyeceğim.', 'g2_nalan_bos'],
       [N, 'Çekmeceden bir kartvizit çıkarıp arkasına cep numarasını yazıyor.'],
-      ['nalan', 'Bir şey duyarsan bana söyle. Duyduğun her şeyi, kulak. Bundan sonra sana kulak diyeceğim, alışırsın.'],
+      ['nalan', 'Bir şey duyarsan bana söyle. Duyduğun her şeyi, kulak. Adın bende artık bu, alış.'],
       [N, 'Karakoldan çıkarken saat beşi geçiyor. Moda’nın sokaklarında insanlar sahile iniyor; Lale Apartmanı ise bütün ışıkları kapalı, susmuş bir bina gibi duruyor.']],
       next: 'b5c' },
 
     b5c: { set: 'ev', mood: 'gece', lines: [
       [N, 'Eve dönünce apartman grubunu açıyorsun. Gülseren Hanım bir Fatiha paylaşmış, altında on bir kişi “Amin” yazmış.'],
       [N, 'Kaya bir siyah kalp bırakmış. Burak “Başımız sağ olsun” yazıp silmiş, yerine yine aynısını yazmış. Remzi Efendi bir karanfil fotoğrafı atmış.'],
-      [N, 'Sonra Ferruh Bey’in mesajı geliyor: “Yöneticimizin vefatı nedeniyle yönetim görevini geçici olarak üstleniyorum. Cuma akşamı olağan toplantı yapılacaktır. Tutanaklar tarafımdan tutulacaktır. F.”'],
+      [N, 'Sonra Ferruh Bey’in mesajı geliyor: “Yöneticimizin vefatı nedeniyle yönetim görevini geçici olarak üstleniyorum. Pazar akşamı olağan toplantı yapılacaktır. Tutanaklar tarafımdan tutulacaktır. F.”'],
       [N, 'Biraz önce Gülseren Hanım bir fotoğraf daha atmış: Paşa, pencerenin önünde, tüyleri yağ lekeli. Altında: “Yedi numaraya teşekkür ederiz.”', 'pasa_kurtar'],
       [N, 'Mesajın altında kimse bir şey yazmıyor. Grup bir dakika kadar susuyor; ekranda yalnızca “Ferruh Bey yazıyor” uyarısı yanıp sönüyor, sonra o da kayboluyor.']],
       ipucu: 'Bir apartman grubunda kimse bir şey yazmadığında, ilk yazan çok şey söyler.',
@@ -256,7 +256,7 @@ export const bolum2 = {
       [N, 'Gitmeden kapının yanındaki masada duran toplantı davetine gözü takılıyor. Asansör teklifinin fotokopisi de arkasında.'],
       ['ferruh', 'Yüz seksen bin. Gereksiz. O asansör altı yıldır her ay bakımdan geçti, ben imzaladım. Necdet her şeyi yenilemek isterdi.'],
       [N, 'Kolonyayı eline tutuşturup merdivene dönüyor. Her basamakta pirinç uç mermere vuruyor ve sen sesi saymadan duramıyorsun.'],
-      [N, 'Asansör dün akşam tamir edilmişti. Remzi Efendi’nin elinde bir tornavidayla. Bakım ekibi gelmemişti.']],
+      [N, 'Asansör dün akşam tamir edilmişti: Remzi Efendi’nin elinde bir tornavidayla. Bakım ekibi hiç gelmemişti.']],
       next: 'b7' },
 
     b7: { set: 'ev', mood: 'gece', son: true, on: ['lal'], lines: [

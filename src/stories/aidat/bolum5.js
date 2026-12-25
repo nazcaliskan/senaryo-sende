@@ -74,7 +74,7 @@ export const bolum5 = {
 
     e1b: { set: 'ev', on: ['lal'], lines: [
       [N, 'Lal bir an şaşırıyor. Sonra parmakları seninkilerin arasına giriyor ve uzun süre öyle kalıyorsunuz. Sonra ağlıyor, sessizce, bir kez.', 'k5_lal_yakin'],
-      ['lal', 'Bir haftadır kimse bana dokunmadı. Herkes “başın sağ olsun” diyor ve elini cebine koyuyor.', 'k5_lal_yakin'],
+      ['lal', 'Üç gündür kimse bana dokunmadı. Herkes “başın sağ olsun” diyor ve elini cebine koyuyor.', 'k5_lal_yakin'],
       [N, 'Lal başını kaldırıyor. Gözleri kuru. “Tamam” diyor. “İnatçı ihtiyarın işini bitirelim.” Dekontları sırayla yere diziyor.', 'k5_lal_is'],
       ['lal', 'Sen ölçersin, ben sayarım. Dedem de öyle yapardı. Kuruşu kuruşuna.', 'k5_lal_is'],
       [N, 'Lal gülümsüyor, ilk kez. Dedesinin gençken Haydarpaşa’da bankacı olduğunu, her pazar onu vapura bindirip simit aldığını anlatıyor.', 'k5_lal_ani'],
@@ -99,17 +99,17 @@ export const bolum5 = {
       [N, 'Ferruh Bey bir an yüzünü kızının düğün fotoğrafına çeviriyor. Rengi değişmiyor ama bastonunu tutan eli sıkılaşıyor.', 'kapi_lal'],
       [N, 'Kapıyı açıp soruyu soruyorsun. Ferruh Bey hiç kıpırdamıyor. Sonra gülümsüyor, sabırlı bir öğretmen gibi.', 'kapi_soru'],
       ['ferruh', 'İkinci anahtar mı? Denetim kurulunun anahtarı benim. Bu bir sır değil yedi numara. Usulen bende durur. Size neden getireyim?', 'kapi_soru'],
-      ['ferruh', 'Lal Hanım, başınız sağ olsun. Cuma cenazede görüşürüz. Akşam da lobide kısa bir toplantı var, yönetici seçimi. Katılmanızı rica ederim.'],
+      ['ferruh', 'Lal Hanım, başınız sağ olsun. Pazar cenazede görüşürüz. Akşam da lobide kısa bir toplantı var, yönetici seçimi. Katılmanızı rica ederim.'],
       [N, 'Ferruh Bey merdivene dönüyor. Tık, tık. Lal kapıyı kapatıp sırtını kapıya yaslıyor.']],
       next: 'e2r' },
 
     e2r: { set: 'apartman', on: ['remzi'], lines: [
       [N, 'Merdivenden inerken Remzi Efendi’yi dördüncü katta, elinde bir paspasla görüyorsun. Seni görünce paspası bırakıp sesini alçaltıyor.'],
       ['remzi', 'Zarfı ben bıraktım. Kasanın anahtarını. O gece toplantıdan sonra Necdet Bey bana verdi. “Remzi, bana bir şey olursa bunu Lal’e ver” dedi.'],
-      ['remzi', 'Korktum. Bir gün sakladım. Polis zarfımı alınca bunu da alır diye. Sonra kapının önüne koydum. Lal Hanım’a söylemeye yüzüm olmadı.'],
+      ['remzi', 'Korktum. Üç gün sakladım. Polis zarfımı alınca bunu da alır diye. Sonra kapının önüne koydum. Lal Hanım’a söylemeye yüzüm olmadı.'],
       [N, 'Toplantı akşamı Necdet Bey’in Remzi Efendi’ye fısıldadığı kelimeyi hatırlıyorsun: “anahtar.” Kulağın yanılmamış.'],
       [N, 'Remzi Efendi makbuzların fotoğrafını çektiğini biliyor. “Sen de bana inandın” diyor, “şimdi ben sana bir şey vereyim.”', 'g4_makbuz']],
-      tepki: [{ satir: 1, secenekler: [{ t: 'Doğru yapmışsın.', y: 1, cevap: 'Geç yaptım ama.' }, { t: '(başını salla)', y: 0 }, { t: 'Neden bir gün bekledin?', y: -1, cevap: 'Korktum. Bu binada herkes korkuyor.' }] }],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Doğru yapmışsın.', y: 1, cevap: 'Geç yaptım ama.' }, { t: '(başını salla)', y: 0 }, { t: 'Neden bu kadar bekledin?', y: -1, cevap: 'Korktum. Bu binada herkes korkuyor.' }] }],
       next: 'e2n' },
 
     e2n: { set: 'apartman', on: ['nalan'], lines: [
@@ -117,7 +117,7 @@ export const bolum5 = {
       ['nalan', 'Kayıt laboratuvarda. Teşekkür ederim kulak, olduğu gibi gelmesi işimi kolaylaştırdı. Amirim bile bir şey diyemedi.', 'k4_kamera_nalan'],
       ['nalan', 'Kayıt bir gün geç geldi. Bir gün çok uzun bir süre kulak. Bir avukat o günü sorar. Bir daha yapma.', 'k4_kamera_sakla'],
       ['nalan', 'Gelen dosyanın adında “düzenlenmiş” yazıyor. Ne kestin? Bir avukat bunu görürse bütün kaydı çöpe atar. Aslını istiyorum.', 'k4_kamera_kes'],
-      ['nalan', 'Amirim pazartesi dosyayı kapatıyor. Dört günüm var. Elinde yeni bir şey var mı?'],
+      ['nalan', 'Amirim pazartesi dosyayı kapatıyor. İki günüm var. Elinde yeni bir şey var mı?'],
       [N, 'Kasadaki fotoğraf, dekontlar ve mektup cebinde değil ama aklında. Kartal’a gitmeden komisere söylersen, belki Kartal’a o gider.']],
       ipucu: 'Komisere şimdi söylemek onu da yola çıkarır. Sonra söylemek ise elinde daha çok şey olur.',
       choices: [
@@ -156,7 +156,7 @@ export const bolum5 = {
       ['ezgi', 'Yükselen Asansör Ltd. Şti. Tek ortağı Selim Aksoy. Altı yıl boyunca tek müşterisi var: Lale Apartmanı. Bakım faturalarını denetim kurulu başkanı onaylamış.'],
       [N, 'Ezgi ekranı kapatıp bir süre susuyor. Sonra sesini alçaltıyor.'],
       ['ezgi', 'Bir damat, kayınpederinin denetlediği bir apartmana hiç yapılmamış bakımlar için fatura kesiyor. Kayınpeder de imzalıyor. Bu dolandırıcılık. Bu ağır.'],
-      ['ezgi', 'Ve Necdet Bey bunu açıklayacağı gecenin sabahında ölü bulunuyor. Burak o gece aşağıdaydı. Burak’ı bu işten çıkarmamız lazım.'],
+      ['ezgi', 'Ve Necdet Bey bunu açıklayacağı sabah ölü bulunuyor. Burak o gece aşağıdaydı. Burak’ı bu işten çıkarmamız lazım.'],
       [N, 'Kartal’daki adresi düşünüyorsun. Kepengi kapalı bir dükkân ve dolu bir posta kutusu. Kaya’dan mesaj geliyor: “Teyzemin arabası bende. Kartal mı? Geliyorum.”']],
       next: 'e3k' },
 

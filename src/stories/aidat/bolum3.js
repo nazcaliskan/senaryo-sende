@@ -38,7 +38,7 @@ export const bolum3 = {
     c0: { set: 'ev', mood: 'safak', bolum: 'Bölüm 3 · Kediler Ne Gördü', on: ['lal'], lines: [
       [N, 'Lal gece kolilerin arasındaki koltukta, yeşil defter kucağında uyuyakalmış. Uyandığında bir an nerede olduğunu bilemiyor, sonra defteri görüp her şeyi hatırlıyor.'],
       ['lal', 'Rüyamda dedem bana para üstü veriyordu. İki kere saydı. Hep iki kere sayardı.'],
-      [N, 'Telefonda “Yükselen Asansör” diye arıyorsun. Bir internet sitesi yok, bir telefon numarası yok. Yalnızca bir adres çıkıyor: Kartal’da bir ara sokak.'],
+      [N, 'Telefonundan “Yükselen Asansör”ü aratıyorsun. Bir internet sitesi yok, bir telefon numarası yok. Yalnızca bir adres çıkıyor: Kartal’da bir ara sokak.'],
       ['lal', 'Bak, dedem kenarlara not almış. “Ocak bakımı yapıldı mı? Remzi’ye sor.” “Şubat bakımı yapıldı mı? Remzi’ye sor.” Altı yıl boyunca her ay.'],
       [N, 'Lal sayfaları çevirirken yüzü ciddileşiyor. Sana dönüyor.'],
       ['lal', 'Dün bana “kaza değil” dedin. Bütün gece bunu düşündüm. Haklısın.', 'k2_lal_dogru'],
@@ -61,7 +61,7 @@ export const bolum3 = {
       [N, 'Lobiden geçerken Remzi Efendi’yi posta kutularının önünde görüyorsun. Bir zarfı aceleyle ceketinin iç cebine sokuyor. Zarf dünkünden kalın.'],
       ['remzi', 'Günaydın. Belediye geldi, Gülseren Hanım kapısını açmıyor. Ben de açmam. Açarsam kediler gider.'],
       [N, '“Remzi Efendi, Necdet Bey asansör bakımını her ay sana sormuş. Bakımcılar geliyor muydu?” diye soruyorsun.'],
-      ['remzi', 'Asansörcü mü? Ben altı yılda bir asansörcü görmedim beyim. Asansörü ben tamir ederim, tornavidayla. Necdet Bey her ay sorardı, ben her ay aynısını derdim.'],
+      ['remzi', 'Asansörcü mü? Ben altı yılda bir tane asansörcü görmedim. Asansörü ben tamir ederim, tornavidayla. Necdet Bey her ay sorardı, ben her ay aynısını derdim.'],
       ['remzi', 'Toplantıda faturaları sen sordun ya. O geceden beri herkes seni konuşuyor.', 'k1_soru_sor'],
       [N, 'Elini yine ceketinin iç cebine götürüyor. Zarfın içinde kâğıt paralar var, onu hissedebiliyorsun.']],
       ipucu: 'Kapıcının zarfı ya bir sırdır ya bir yük. Sormak ikisini de açar.',
@@ -71,7 +71,7 @@ export const bolum3 = {
 
     g3remzi2: { set: 'apartman', on: ['remzi'], lines: [
       ['remzi', 'Elektrik, doğalgaz, su. Hepsi tek zarfta. Ben öderim, Necdet Bey öyle isterdi.'],
-      [N, 'Elektrik faturası bankadan otomatik ödeniyor, dün toplantıda Necdet Bey söylemişti. Remzi Efendi yüzüne bakmıyor.'],
+      [N, 'Elektrik faturası bankadan otomatik ödeniyor; salı akşamki toplantıda Necdet Bey söylemişti. Remzi Efendi yüzüne bakmıyor.'],
       ['remzi', 'Tamam, yalan. Aidatlar. Necdet Bey öldü, banka hesabı kime kaldı bilmiyorum. Yatırırsam kaybolur diye korktum. Kimseye söyleme, para bende güvende.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Söylemem, makbuz kes.', y: 1, cevap: 'Kesiyorum. Hepsini kestim.' }, { t: '(başını salla)', y: 0 }, { t: 'Bu çok kötü görünür.', y: -1, cevap: 'Görünür. Ben ne yapayım?' }] }],
       next: 'g3z' },
@@ -116,7 +116,7 @@ export const bolum3 = {
       [N, 'Gülseren Hanım derin bir nefes alıp defteri kapatıyor ve elini tutuyor. Eli kuru ve ince, avucunda kedi tüyü var.', 'k3_kedi_koru'],
       ['gulseren', 'Halit’ten sonra bana söz veren ilk insansın. Tutarsın, biliyorum.', 'k3_kedi_koru'],
       [N, 'Gülseren Hanım defteri göğsüne çekiyor. “Sen de onlardansın demek” diyor. Çayı daha içmeden kalkıp kapıyı gösteriyor.', 'k3_kedi_soyle'],
-      [N, 'Lal kapıda sana bakıyor; yüzünde “haklısın ama” diyen bir ifade var. Komiser’e mesaj yazarken parmakların ağırlaşıyor.', 'k3_kedi_soyle'],
+      [N, 'Lal kapıda sana bakıyor; yüzünde “haklısın ama” diyen bir ifade var. Komisere mesaj yazarken parmakların ağırlaşıyor.', 'k3_kedi_soyle'],
       [N, 'Gülseren Hanım uzun süre susuyor. Sonra bastonuna dayanıp kalkıyor. “Halit olsa sen haklısın derdi” diyor. “Yarın karakola giderim. Sen de gel.”', 'k3_kedi_ikna'],
       ['lal', 'Kedileri ben kliniğe yazarım Gülseren Hanım. Belediye artık dokunamaz.', 'k3_kedi_ikna'],
       [N, 'Çıkarken kapının yanındaki kediler sırayla sana bakıyor. Gülseren Hanım’ın sesi arkandan geliyor: “Dört numaranın kapısında kırmızı bir ışık yanar. O gece de yanıyordu.”']],
@@ -147,12 +147,12 @@ export const bolum3 = {
     c3: { set: 'apartman', on: ['kaya'], lines: [
       [N, 'Dört numaranın kapı zilinin üstünde küçük, siyah, yuvarlak bir kamera var. Kırmızı ışığı yanıp sönüyor. Zile basmadan kapı açılıyor; Kaya seni ekranında görmüş.'],
       ['kaya', 'Hoş geldin komşu. Kahve? Şarap? Sabah on bir ama ben yargılamam.'],
-      [N, 'Ona kamerayı soruyorsun. Kaya telefonundaki uygulamayı açıp salı gecesinin kayıtlarını gösteriyor. On bir otuzdan gece yarısına kadar boş.'],
+      [N, 'Ona kamerayı soruyorsun. Kaya telefonundaki uygulamayı açıp salı gecesinin kayıtlarını gösteriyor. On bir yirmiden gece yarısına kadar boş.'],
       ['kaya', 'Şarjı bitmiş. Olur öyle. Sabaha kadar kaydetmemiş.'],
       [N, 'Ekranın altında küçük bir satır var: “Silinen kayıtlar: 1.” Kaya’nın başparmağı tam o satırın üstünde duruyor.'],
       [N, 'Kaya sana kahveyi uzatırken gözlerini kaçırıyor. Dün Norveçliler için ona yardım ettin; bunu ikiniz de hatırlıyorsunuz.', 'kaya_yalan'],
       [N, 'Kaya dün komisere doğruyu söylediğini unutmamış. Sesinde bir mesafe var.', 'kaya_dogru'],
-      [N, 'Kırk dakikalık bir boşluk ve bir sildi işareti. Kaya kanepeye oturup bacak bacak üstüne atıyor.']],
+      [N, 'Kırk dakikalık bir boşluk ve bir silinme işareti. Kaya kanepeye oturup bacak bacak üstüne atıyor.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Kahve olsun.', y: 1, cevap: 'Kahve. Ciddi bir ziyaret yani.' }, { t: '(kameraya bak)', y: 0 }, { t: 'İkisi de olmasın.', y: -1, cevap: 'Peki. Su da yok o zaman.' }] }],
       ipucu: 'Kaya’dan bir şey alacaksan karşılığında ne vereceğini seç. Bu seçim onun sana nasıl bakacağını değiştirir.',
       choices: [
@@ -167,7 +167,7 @@ export const bolum3 = {
       ['kaya', 'Anlaştık. Ama bil ki bu binada bana ilk anlaşma teklif eden sensin. Necdet Bey bile pazarlık etmezdi.', 'k3_kaya_anlasma'],
       ['kaya', 'Komiser mi? Peki. Ben de sana bir şey söyleyeyim: bu binada herkesin bir kaydı var. Seninki de bir gün çıkar.', 'k3_kaya_tehdit'],
       [N, 'Kaya bir an duraksıyor, sonra gerçekten, gözleriyle gülüyor. “Tatlı mı?” diyor. “Bunu bana en son teyzem söylemişti. Sekiz yaşındaydım.”', 'k3_kaya_flort'],
-      ['kaya', 'O gece Norveçliler parti verdi. Sekiz kişi kalan bir eve on beş kişi geldi. Kayıt ortaya çıkarsa teyzem dairesini elimden alır. O yüzden sildim.'],
+      ['kaya', 'O gece Norveçliler parti verdi. İki kişinin kaldığı bir eve on beş kişi geldi. Kayıt ortaya çıkarsa teyzem dairesini elimden alır. O yüzden sildim.'],
       ['kaya', 'Ama telefondan silinen bulutta otuz gün durur. Bulutun şifresi teyzemde. Almanya’da. Yarın ararım.'],
       [N, 'Kapıdan çıkarken Kaya kolunu tutuyor. “Kırk dakikada partiden başka bir şey de olabilir, değil mi?” diye soruyor. Cevap vermeden merdivene yürüyorsun.']],
       next: 'c3d' },
@@ -243,7 +243,7 @@ export const bolum3 = {
 
     c4s: { set: 'sokak', on: ['lal'], lines: [
       [N, 'Moda sahilinde, bankların önünden yürüyorsunuz. Martılar, köpekler ve bisikletliler. Lal elini cebine sokmuş, bir taşa basıp duruyor.'],
-      ['lal', 'Cenaze cuma öğlen. Moda Camii. Sonra Karacaahmet. Herkes gelecek. Ferruh Bey de gelecek, değil mi?'],
+      ['lal', 'Cenaze pazar öğlen. Otopsi yüzünden geç kaldı. Moda Camii. Sonra Karacaahmet. Herkes gelecek. Ferruh Bey de gelecek, değil mi?'],
       [N, '“Gelir” diyorsun. “Kırk yıllık komşusu.” Lal başını sallıyor ama gözü denizde.'],
       ['lal', 'Dedem toplantılarda hep son sözü kendisi söylerdi. Cenazede de birinin bir şey söylemesi lazım. Ben söyleyemem, ağlarım.'],
       ['lal', 'Sen söyler misin? Onu iki gün tanıdın, biliyorum. Ama seni seçmiş. Şahidim olsun demiş.']],
@@ -255,7 +255,7 @@ export const bolum3 = {
 
     c5: { set: 'apartman', on: ['burak'], lines: [
       [N, 'Apartmana döndüğünde lobide Burak’ı görüyorsun. Elinde moloz dolu bir çuval var, üstü başı toz. Seni görünce çuvalı bırakmadan duruyor.'],
-      ['burak', 'Lal Hanım bir şey dedi mi? Dün gece beni gördüğünü söyledi mi? Yani ben molozu indiriyordum. Tadilat. Gece de iniyorum, gündüz olmuyor.'],
+      ['burak', 'Lal Hanım bir şey dedi mi? O gece beni gördüğünü söyledi mi? Yani ben molozu indiriyordum. Tadilat. Gece de iniyorum, gündüz olmuyor.'],
       [N, 'Bodrumdan, kazan dairesinin önünden boğuk bir uğultu geliyor. Kazan çalışmıyor; ekim ayında kalorifer yanmaz.'],
       ['burak', 'O uğultu kazan. Eski kazan. Gece de öyle öter. Sen ses işindesin, bilirsin.'],
       [N, 'Uğultunun bir kazanın sesi olmadığını biliyorsun. Bu ses daha ince, daha düzenli; vantilatör gibi. Burak yüzüne bakarak yalan söylemeyi beceremiyor.']],

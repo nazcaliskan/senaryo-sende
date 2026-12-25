@@ -40,7 +40,7 @@ export const bolum4 = {
       [N, 'Remzi Efendi elinde bir el feneriyle bekliyor. Sana bakıp başını eğiyor, sonra feneri komisere uzatıyor.'],
       ['nalan', 'Kahve getirme demiştim. Getirmedin, aferin. Lal Hanım getirmiş ama, o başka.'],
       [N, 'Lal merdivenin başında karton bir tepsiyle bekliyor; üç kahve, birinin üstüne kalemle “sade” yazılmış. Polis şeridinin önünde duruyor, geçmiyor.'],
-      ['nalan', 'Defterin fotoğraflarını gece okudum. Altı yıl, her ay aynı soru: “Bakım yapıldı mı?” Deden çok sabırlı bir adammış.', 'defter_nalan'],
+      ['nalan', 'Defterin fotoğraflarını gece okudum. Altı yıl, her ay aynı soru: “Bakım yapıldı mı?” Dedeniz çok sabırlı bir adammış.', 'defter_nalan'],
       [N, 'Sığınağın içi soğuk ve nemli. Bir uğultu var; kulağın onu duvarın arkasından, kazan dairesinin tarafından alıyor.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Ben kahveyi severim.', y: 0, cevap: 'Sev. Burada değil.' }, { t: '(gülümse)', y: 1 }, { t: 'Kahvesiz mi?', y: 0, cevap: 'Sakızla.' }] }],
       next: 'd0b' },
@@ -48,7 +48,7 @@ export const bolum4 = {
     d0b: { set: 'mahzen', on: ['nalan'], delil: 'klasor', adim: 'a4_dolap.dolap', lines: [
       [N, 'Camlı dolabın önüne geçiyorsunuz. Klasörler sırtlarında Necdet Bey’in el yazısıyla diziliyor: Aidat 2015, Aidat 2016, Kazan, Çatı, Deprem Raporu.'],
       [N, 'Alt rafta, “Asansör Teklifleri” ile “Sigorta” arasında bir klasörlük boşluk var. Tozun üstünde temiz, dikdörtgen bir iz kalmış.'],
-      ['nalan', 'Kayıp klasör. Deden mesajında “klasörü alacağım” demiş. Demek almış. Ya da almaya çalışmış.'],
+      ['nalan', 'Kayıp klasör. Dedeniz mesajında “klasörü alacağım” demiş. Demek almış. Ya da almaya çalışmış.'],
       [N, 'Boşluğun hemen yanındaki klasörün sırtında, aynı yazıyla küçük bir etiket var: “Yanındaki: Asansör Bakım 2019-2024.”'],
       ['nalan', 'Neyse ki dedeniz her şeye etiket yapıştırırmış. Ölü bir adamın titizliği, bizim şansımız.'],
       [N, 'Komiser fenerini toza tutuyor. İz dört parmak genişliğinde; ince bir klasör değil, kalın, ağır bir dosya.']],
@@ -88,7 +88,7 @@ export const bolum4 = {
       ['burak', 'Benim. Benim, tamam. Borcum var, kripto battı, bir yıldır kazanmaya çalışıyorum. Ama Necdet Bey’e bir şey yapmadım. Yemin ederim.'],
       ['burak', 'O gece buradaydım, on bir buçukta indim, ikinci makineyi bağlıyordum. Necdet Bey indi, saklandım. Sonra biri daha indi. Bir baston. “Necdet, ver şunu” dedi.'],
       ['burak', 'Korktum. Kazan dairesinin arka kapısından bahçeye kaçtım. Fişe takıldım, makine söndü. Arkama bakmadım. Bakmadım işte.'],
-      [N, 'Komiser kelepçesini cebinden çıkarmadan elini cebine götürüyor. Burak sana bakıyor; bu binada sana bakan ikinci insan.', 'burak_ihbar'],
+      [N, 'Komiser kelepçesini cebinden çıkarmadan elini cebine götürüyor. Burak sana bakıyor; komisere onu senin yazdığını biliyor gibi.', 'burak_ihbar'],
       ['nalan', 'Bu adam olay yerindeydi, kaçtı, kimseye söylemedi. Alıyorum. Kulak, söyleyeceğin bir şey var mı?']],
       ipucu: 'Burak o gece bir ses duydu. Ona bugün ne olduğu, o sesi bir gün tekrar edip etmeyeceğini belirler.',
       choices: [
@@ -188,7 +188,7 @@ export const bolum4 = {
         { t: 'Remzi Efendi döndü, bir şey bulamadın.', to: 'g4ara2', set: 'g4_remzi_bos' }] },
 
     g4ara2: { set: 'apartman', on: ['remzi'], lines: [
-      ['remzi', 'Kargo değilmiş. Hulusi. Cenazeye bir hafta var, komisyon soruyor.'],
+      ['remzi', 'Kargo değilmiş. Hulusi. Daha cenaze kalkmadı, adam komisyon soruyor.'],
       [N, 'Makbuz koçanının fotoğrafını çektiğini görüyor. Bir şey demeden başını sallıyor; gözlerinde bir parıltı var.', 'g4_makbuz'],
       [N, 'Kalkıp çay bardağını tezgâha bırakıyorsun. Remzi Efendi seni kapıya kadar geçiriyor; her basamakta durup soluklanıyor.', 'g4_remzi_bos'],
       ['remzi', 'Necdet Bey bana bir kere “Remzi, bu binada sana kimse inanmazsa ben inanırım” dedi. Şimdi kim inanacak?']],
@@ -205,12 +205,12 @@ export const bolum4 = {
       next: 'd3e' },
 
     d3e: { set: 'ev', on: ['lal'], lines: [
-      [N, 'Akşamüstü Lal görüntülü arıyor. Arkasında kafesler, bir köpek, iki kedi ve tünekte uyuklayan yaşlı bir papağan var.'],
+      [N, 'Akşamüstü Lal görüntülü arıyor. Arkasında dedesinin salonu var: kitap rafları, duvarda eski bir Haydarpaşa fotoğrafı, koltukta katlanmış bir battaniye.'],
       ['lal', 'Cenazeye kadar on iki numarada kalacağım. Dedemin evinde. Yalnız. Biri kapıyı çalarsa sana yazarım.'],
       ['lal', 'Gülseren Hanım bugün karakola gitmiş. Kendisi gitmiş, kimse götürmemiş. Komiser ona çay ısmarlamış. Defterini okumuş.', 'k3_kedi_ikna'],
       ['lal', 'Gülseren Hanım bugün bana ağladı. Komiser kapısına gelmiş, defterini istemiş. “Söz vermişti” dedi. Kimden bahsettiğini biliyorsun.', 'k3_kedi_soyle'],
       ['lal', 'Gülseren Hanım bugün bana kek getirdi. Kedilerin hepsini kliniğe yazdım. “Sözünü tutan bir komşu var” dedi.', 'k3_kedi_koru'],
-      [N, 'Papağan uyanıp bir kez kanat çırpıyor.']],
+      [N, 'Salondaki duvar saati bir kez çalıyor.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Yaz. Gece de olsa.', y: 1, cevap: 'Gece de yazarım. Uyumam zaten.' }, { t: '(başını salla)', y: 0 }, { t: 'Kapıyı kimseye açma.', y: 0, cevap: 'Açmam. Dedem de açmazdı.' }] }],
       next: 'd3l' },
 
@@ -219,7 +219,7 @@ export const bolum4 = {
       ['kaya', 'Anlaşma anlaşmadır. Al, ilk sen izle. Ben izledim, bir daha izleyemem.', 'k3_kaya_anlasma'],
       ['kaya', 'Gel, yanıma otur. Tek başıma izlemeye cesaretim yok. Seninle olur.', 'k3_kaya_flort'],
       ['kaya', 'Tehdit ettin, kazandın. Al bakalım. Bir daha bana komiser lafı etme.', 'k3_kaya_tehdit'],
-      [N, 'Telefonda bulut arşivi açılıyor. Salı gecesi, on bir otuz ile gece yarısı arası. Önce Norveçlilerin partisi: on beş kişi, bir hoparlör, merdivende sigara içen iki kişi.'],
+      [N, 'Telefonda bulut arşivi açılıyor. Salı gecesi, on bir yirmi ile gece yarısı arası. Önce Norveçlilerin partisi: on beş kişi, bir hoparlör, merdivende sigara içen iki kişi.'],
       [N, 'Sonra on bir elli iki. Merdiven karanlık. Biri aşağıdan yukarı çıkıyor. Yüzü görünmüyor; koltuğunun altında kalın bir klasör, elinde bir baston.'],
       [N, 'Kayıtta ses de var. Tık, ve hemen arkasından incecik ikinci bir tık. Tık, tık. Telefonu kulağına yaklaştırıyorsun.'],
       ['kaya', 'Bu kayıt şimdi sende. Partiyi görürlerse teyzem daireyi elimden alır. Ne yapacaksın?']],
@@ -263,7 +263,7 @@ export const bolum4 = {
 
     d2h2: { set: 'apartman', on: ['hulusi'], lines: [
       [N, 'Hulusi bir sana bir çifte bakıyor, anahtarı cebine koyuyor. “Haklısınız,” diyor. “Ben de duygusal bir adamım.” Çift kapıdan çıkarken kadın sana teşekkür ediyor.', 'hulusi_cevir'],
-      [N, 'Çiftin yüzü değişiyor. “Polis mi?” diyor adam. Hulusi “Rutin,” diyor, ama çift çoktan sokaktadır. Hulusi arkandan homurdanıyor: “Komisyonumu yaktın.”', 'hulusi_polis'],
+      [N, 'Çiftin yüzü değişiyor. “Polis mi?” diyor adam. Hulusi “Rutin,” diyor, ama çift çoktan sokağa çıkmış. Hulusi arkandan homurdanıyor: “Komisyonumu yaktın.”', 'hulusi_polis'],
       [N, 'İki dakika sonra merdivenin yukarısından Lal’in sesi geliyor: “Hulusi Bey! O anahtarı kim verdi size?” Hulusi anahtarı Lal’e uzatıp geri geri iniyor.', 'hulusi_lal'],
       [N, 'Anahtar demetinin halkasında küçük bir etiket sallanıyor: “12 · yedek.” Necdet Bey’in el yazısı değil.']],
       next: 'd3' },
@@ -279,7 +279,7 @@ export const bolum4 = {
 
     d3l2: { set: 'apartman', mood: 'gece', on: ['lal?lal_git'], lines: [
       [N, 'On iki numaranın kapısının önünde kimse yok. Paspasın üstünde bir pipo külü duruyor, yeni silkelenmiş. Lal kapıyı açınca ikiniz de küle bakıyorsunuz.', 'lal_git'],
-      [N, 'Lal seni içeri alıp kapıyı kilitliyor. Bir saat dedesinin koltuğunda oturuyorsunuz; kimse konuşmuyor, papağan bile.', 'lal_git'],
+      [N, 'Lal seni içeri alıp kapıyı kilitliyor. Bir saat dedesinin koltuğunda oturuyorsunuz; kimse konuşmuyor, duvar saati bile susmuş gibi.', 'lal_git'],
       [N, 'Komiser hemen cevap veriyor: “devriye geçirtiyorum.” On dakika sonra sokaktan bir polis arabası yavaşça geçiyor. Lal mesaj atıyor: “zincir takılı.”', 'lal_kilit'],
       [N, 'Lal’in eli önlüğünün cebinde; mama paketinin hışırtısı geliyor.', 'lal_git'],
       [N, 'Lal’in kapısının dürbününde kendi yüzünü görüyorsun, kocaman ve tuhaf.', 'lal_git'],

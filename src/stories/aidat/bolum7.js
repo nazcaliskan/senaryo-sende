@@ -22,7 +22,7 @@ export const bolum7 = {
   onceki: [
     ['Ferruh Bey’i yönetici seçtin.', 'k6_oy_ferruh'],
     ['Lal’i yönetici seçtirdin. Dedesinin zili artık onda.', 'k6_oy_lal'],
-    ['İki haftalık kiracıyken yönetici seçildin.', 'k6_oy_sen'],
+    ['Bir haftalık kiracıyken yönetici seçildin.', 'k6_oy_sen'],
     ['Necdet Bey’in mektubu lobide okundu: faturaları kesen şirket denetim başkanının damadının.', '!k6_mektup_bekle'],
     ['Necdet Bey’in mektubunu okutmadın. Lal’in cebinde bekliyor.', 'k6_mektup_bekle'],
     ['Toplantının kaydında Ferruh Bey’in bastonu salı gecesindeki sesle aynı: on bir milisaniye.']],
@@ -34,12 +34,12 @@ export const bolum7 = {
       next: 'g0' },
 
     g0: { set: 'resmi_daire', bolum: 'Bölüm 7 · Vişneli Tütün', on: ['nalan'], lines: [
-      [N, 'Cumartesi sabahı Moda Karakolu. Komiser Nalan’ın odasındaki sardunya hâlâ kurumuş, sakız paketi yarılanmış.'],
+      [N, 'Pazartesi sabahı Moda Karakolu. Komiser Nalan’ın odasındaki sardunya hâlâ kurumuş, sakız paketi yarılanmış.'],
       ['nalan', 'Kötü haber önce. Dün gece amirime isimsiz bir ihbar gelmiş: “Kapıcı o gece bodrumdaydı, parayı o aldı.” Remzi Efendi’yi sabah altıda aldılar. Aşağıda.'],
       ['nalan', 'İyi haber: sığınakta bir pipo ağızlığı bulundu. Kırık, diş izli, vişne kokulu. Moda’da vişneli tütünü tek bir yer satar.'],
       [N, 'Remzi Efendi’nin zarfını sayarken sustuğunu hatırlıyorsun. O gün bir şey söyleseydin bu ihbar bu kadar ağır gelmezdi.', 'remzi_sus'],
       [N, 'Remzi Efendi’yi o gün savunmuştun. Komiser bunu amirine de anlatmış ama ihbar daha yüksek sesle konuşmuş.', 'remzi_savun'],
-      ['nalan', 'Amirim pazartesi dosyayı kapatacak, ya kaza ya kapıcı. Bana bugün elindeki en sağlam şeyi göster.']],
+      ['nalan', 'Amirim yarın akşam dosyayı kapatacak, ya kaza ya kapıcı. Bana bugün elindeki en sağlam şeyi göster.']],
       ipucu: 'Komiserin amirine ne götüreceğini sen seçiyorsun. Bir hikâye değil, bir delil.',
       choices: [
         { t: 'Kapı zili kaydı: “Salı gecesinin tık sesi ile Ferruh Bey’in bastonu aynı.”', to: 'g0b', set: 'once_kamera', if: 'delil_kamera', adim: 'a7_tutun.komiser', guven: { nalan: +1 } },
@@ -55,7 +55,7 @@ export const bolum7 = {
       ['nalan', 'Tamam. Yarın akşam merdivende bir keşif istiyorum. Savcılıktan izin, Ferruh Bey’in bastonu, senin kulağın. Ama önce bugünü kurtarmamız lazım.'],
       [N, 'Pencerenin pervazında bir sakız paketi daha var, hiç açılmamış; belli ki o da yedek.'],
       [N, 'Komiser kurumuş sardunyanın toprağına bardağındaki suyu döküyor, düşünmeden.'],
-      [N, 'Telefonu çalıyor. Amiri. Komiser kalkıp pencereye gidiyor; konuşma kısa ve yüksek sesli. “Evet amirim. Pazartesi. Evet.”']],
+      [N, 'Telefonu çalıyor. Amiri. Komiser kalkıp pencereye gidiyor; konuşma kısa ve yüksek sesli. “Evet amirim. Yarın akşam. Evet.”']],
       next: 'g0l' },
 
     g0l: { set: 'resmi_daire', on: ['lal'], lines: [
@@ -70,13 +70,13 @@ export const bolum7 = {
     g0c: { set: 'resmi_daire', on: ['remzi'], lines: [
       [N, 'Karakolun alt katında nezarethane var: demir parmaklıklar, bir bank, gri bir battaniye. Remzi Efendi bankın ucunda, kasketi dizlerinin üstünde oturuyor.'],
       ['remzi', 'Geldin mi? Hatice’ye söyleme burada olduğumu. Kırk yıl kimsenin bir kuruşuna dokunmadım. Bunu Necdet Bey bilirdi.'],
-      ['remzi', 'Savcı bey on birde gelecekmiş. Biri benim için konuşursa belki akşam çıkarmışım. Kimse konuşmazsa pazartesiye kadar buradayım.'],
-      [N, 'Telefonun titriyor. Gülseren Hanım: “Tütüncü Hayri on ikide kapatır, cumartesi yarım gün. Ben kapıdayım. Gel.”']],
+      ['remzi', 'Savcı bey on birde gelecekmiş. Biri benim için konuşursa belki akşam çıkarmışım. Kimse konuşmazsa beni adliyeye sevk ederler.'],
+      [N, 'Telefonun titriyor. Gülseren Hanım: “Tütüncü Hayri bugün on ikide kapatır, mal almaya gidecek. Ben kapıdayım. Gel.”']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Biliyorum Remzi Efendi.', y: 1, cevap: 'Sen bilirsen yeter.' }, { t: '(parmaklığa dokun)', y: 0 }, { t: 'Hatice Hanım biliyor.', y: 0, cevap: 'Biliyordur. Kadın her şeyi bilir.' }] }],
       next: 'g1' },
 
     g1: { set: 'resmi_daire', on: ['remzi', 'nalan'], lines: [
-      [N, 'Saat on buçuk. Savcı yardımcısı on birde gelecek; tütüncü on ikide kapanacak. Moda’ya yürüyerek yirmi dakika.'],
+      [N, 'Saat on buçuk. Savcı yardımcısı on birde gelecek; tütüncü on ikide kapanacak. Tütüncüye yürüyerek yirmi dakika.'],
       [N, 'Komiser merdivenin başında duruyor. “Ben ikisine birden gidemem” diyor. “Biri ifade için burada kalmalı. Biri de tütüncüye.”'],
       [N, 'Remzi Efendi parmaklıkların arkasından sana bakıyor. Gülseren Hanım tütüncünün kapısında bekliyor.'],
       [N, 'Burada kalırsan Remzi Efendi bu akşam evine dönebilir. Gidersen elinde bir pipo hikâyesi olur, ama Remzi Efendi geceyi burada geçirir.']],
@@ -108,8 +108,8 @@ export const bolum7 = {
     g1a2: { set: 'resmi_daire', on: ['remzi'], lines: [
       [N, 'Akşam beşte Remzi Efendi’yi bırakıyorlar. Karakolun kapısında Hatice Hanım bekliyor; kocasını görünce bir şey söylemiyor, kasketini başına geri koyuyor.'],
       ['remzi', 'Kimse benim için konuşmazdı. Sen konuştun. Bunu ölene kadar unutmam.'],
-      [N, 'Telefonda Gülseren Hanım’dan bir mesaj: “Tütüncü kapattı. Hayri bana bir şey söylemedi, seni istedi. Pazartesiye.”'],
-      [N, 'Pazartesi dosya kapanacak. Ama Remzi Efendi evine gidiyor ve elinde Hatice Hanım’ın getirdiği bir poşet var: senin için kıymalı börek.']],
+      [N, 'Telefonda Gülseren Hanım’dan bir mesaj: “Tütüncü kapattı. Hayri bana bir şey söylemedi, seni istedi. Yarına.”'],
+      [N, 'Dosya yarın akşam kapanacak. Ama Remzi Efendi evine gidiyor ve elinde Hatice Hanım’ın getirdiği bir poşet var: senin için kıymalı börek.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Sen de konuşurdun.', y: 1, cevap: 'Konuşurum. Bundan sonra hep konuşurum.' }, { t: '(börekleri al)', y: 0 }, { t: 'İşim buydu.', y: 0, cevap: 'Değildi. Ama yaptın.' }] }],
       next: 'g1a3' },
 
@@ -166,7 +166,7 @@ export const bolum7 = {
       next: 'g2s' },
 
     g2c: { set: 'apartman', on: ['burak', 'ezgi'], lines: [
-      [N, 'İkinci katta, dokuz numaranın önündeki basamakta Burak’la Ezgi yan yana oturuyor. Burak’ın elinde bir priz, söküp söküp takıyor.'],
+      [N, 'Dokuz numaranın önündeki basamakta Burak’la Ezgi yan yana oturuyor. Burak’ın elinde bir priz, söküp söküp takıyor.'],
       ['ezgi', 'Komiser yarın akşam merdivende bir keşif yapacakmış. Bastonla. Ses için. Burak’ı tanık olarak çağırabilirler.'],
       ['burak', 'O sesi bir daha duymak istemiyorum. Ama Necdet Bey’in “bilirim” dediğini de unutmuyorum.', 'k4_burak_savun'],
       ['burak', 'Beni karakola sen gönderdin. Şimdi tanık mı olayım? Ezgi “belki” diyor. Ben bilmiyorum.', 'k4_burak_teslim'],
@@ -241,7 +241,7 @@ export const bolum7 = {
     g4: { set: 'ev', mood: 'gece', son: true, lines: [
       [N, 'Masada Hatice Hanım’ın sofrasından kalan bir kap pilav duruyor, üstüne bir kâğıt: “Sabah ısıt.”', 'hatice_soz'],
       [N, 'Kaya’nın kanepeye bıraktığı bavul kapının yanında duruyor; fermuarı yarıya kadar açık.', 'kaya_kanepe'],
-      [N, 'Masada yarım kalmış dürümler, üç kadeh ve Lal’in unuttuğu bir mama paketi duruyor. Kaya’nın bavulunun fermuarı açık, içinden bir Norveç bayrağı sarkıyor.'],
+      [N, 'Masada yarım kalmış dürümler, üç kadeh ve Lal’in unuttuğu bir mama paketi duruyor. Şarap şişesinin mantarı masanın kenarında yuvarlanıp duruyor.'],
       [N, 'Pencereden Moda’nın ışıkları görünüyor. Bir vapur Kadıköy’e dönüyor, düdüğünü çalmadan.'],
       [N, 'Gece bir. Uyuyamıyorsun. Kulaklığında iki dalga formu; biri salı gecesi, biri toplantı akşamı. Yan yana, aynı.'],
       [N, 'Yarın bu iki sesin yanına üçüncüsünü koyacaksın: bir savcının önünde, Ferruh Bey’in bastonuyla, aynı merdivende.'],
@@ -262,13 +262,13 @@ export const bolum7 = {
       [N, 'Komiser kutuyu görünce sakızını yanağına alıp başka yöne bakıyor. Remzi Efendi parmaklıkların arasından bir dilim alıyor, ama yemiyor; avucunda tutuyor.', 'sobiyet_git'],
       ['remzi', 'Gittin demek. Tütüncüye. Doğru yaptın. Ben burada otururum, sen orada ararsın. Necdet Bey de öyle derdi.', 'sobiyet_git'],
       [N, 'Lal’den akşam yedide bir fotoğraf geliyor: nezarethanenin bankında yarısı yenmiş bir şöbiyet kutusu. Altında: “Sana selam söyledi. Bir de ‘kızma’ dedi.”', 'sobiyet_lal'],
-      [N, 'Karakolun önünden geçen bir vapurun düdüğü Moda’ya kadar geliyor.']],
+      [N, 'Uzaktan, Kadıköy iskelesine yanaşan bir vapurun düdüğü karakola kadar geliyor.']],
       next: 'g2' },
 
     g2s: { set: 'sokak', on: ['kaya'], soru: 'Ne yapıyorsun?', lines: [
       [N, 'Selim’in arabası apartmanın önünde, iki tekeri kaldırımda. Siyah, temiz bir cip; arka camı film kaplı ama tam kapanmamış.'],
       [N, 'Aralıktan arka koltuk görünüyor: bir rulo çöp poşeti, bir şişe çakmak gazı ve “Lale Ap.” yazan karton bir kutunun kapağı.'],
-      [N, 'Kaya yanına gelip fısıldıyor: “Mangala mı gidiyorlar? Kasımda?”'],
+      [N, 'Kaya yanına gelip fısıldıyor: “Mangala mı gidiyorlar? Ekimde?”'],
       [N, 'Selim apartmanın kapısından çıkmak üzere. Hulusi’nin sesi lobide yankılanıyor.']],
       ipucu: 'Bir şişe çakmak gazı hiçbir şey değildir. Ama yarın neyin yanacağını bilen biri için çok şeydir.',
       choices: [
@@ -301,7 +301,7 @@ export const bolum7 = {
 
     g1a3: { set: 'apartman', on: ['remzi'], soru: 'Hatice Hanım’a ne diyorsun?', lines: [
       [N, 'Bodrum katındaki kapıcı dairesinde Hatice Hanım sofrayı kurmuş. Remzi Efendi duşta; suyun sesi koridora kadar geliyor.'],
-      [N, '“Bir şey soracağım,” diyor Hatice Hanım, sesini alçaltarak. “Bu ev kapıcının evi. Yeni yönetici bizi çıkarırsa kırk yıl sokakta kalırız. Ferruh Bey bize hiç selam vermez.”'],
+      [N, '“Bir şey soracağım,” diyor Hatice Hanım, sesini alçaltarak. “Bu ev kapıcının evi. Yeni yönetici bizi çıkarırsa kırk yıldan sonra sokakta kalırız. Ferruh Bey bize hiç selam vermez.”'],
       [N, 'Elleri önlüğünün cebinde. Gözü banyonun kapısında; Remzi Efendi’nin bu konuşmayı duymasını istemiyor.']],
       ipucu: 'Hatice Hanım bir söz istiyor. Verdiğin sözü tutmak, verdiğin sözden zor olabilir.',
       choices: [

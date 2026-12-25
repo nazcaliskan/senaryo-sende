@@ -77,7 +77,7 @@ export const bolum10 = {
       route: [['k6_mektup_bekle', 'j_m'], ['', 'j_c']] },
 
     j_m: { set: 'apartman', mood: 'gergin', on: ['lal', 'ferruh'], lines: [
-      [N, 'Sen kalkmadan önce Lal ayağa kalkıyor. Cebinden bir haftadır taşıdığı mektubu çıkarıyor. Senin “sona sakla” dediğin mektup.'],
+      [N, 'Sen kalkmadan önce Lal ayağa kalkıyor. Cebinden günlerdir taşıdığı mektubu çıkarıyor. Senin “sona sakla” dediğin mektup.'],
       ['lal', 'Dedemin son mektubu. Geçen toplantıda okumadım. Şimdi okuyorum, gündemde olsun olmasın.'],
       [N, '“Sayın komşularım. Yedek akçemizden dört yüz bin lira, altı yıl boyunca hiç yapılmamış asansör bakımlarına ödendi. Faturaları kesen şirketin sahibi denetim kurulu başkanımızın damadıdır.”'],
       [N, '“Kimin imzası varsa, ben dahil, hesap vereceğiz.” Lal mektubu katlıyor. Ferruh Bey ilk kez gözlerini yere indiriyor; mektubun yazıldığı geceyi hatırlıyor gibi.']],
@@ -95,7 +95,7 @@ export const bolum10 = {
         { t: 'Komiserin gözüne bak.', to: 'j1', set: 'bakis_nalan', guven: { nalan: +1 } }] },
 
     j1: { set: 'apartman', mood: 'gergin', on: ['nalan', 'ferruh', 'lal'], lines: [
-      [N, 'Lobide bir kapıcı var, yatağının altında bir zarfla. Bir kriptocu, sığınakta bir makineyle. Bir damat, kazanda bir klasörle. Bir hâkim, merdivende bir bastonla.'],
+      [N, 'Lobide bir kapıcı var, ceketinin iç cebinde bir zarfla. Bir kriptocu, sığınakta bir makineyle. Bir damat, kazanda bir klasörle. Bir hâkim, merdivende bir bastonla.'],
       [N, 'Necdet Bey önemli bir ismin etrafına kırmızı kalemle daire çizerdi. Şimdi sen çizeceksin.'],
       [N, 'Ferruh Bey sana bakmıyor, boş çay bardağına bakıyor. Avukatı kalemini açmış, not almaya hazır.']],
       ipucu: 'Bir isim söyleyeceksin. Delillerin o ismi taşıyabiliyorsa kapı kapanır. Taşıyamıyorsa ya da isim yanlışsa, kapı açık kalır.',
@@ -207,7 +207,7 @@ export const bolum10 = {
       [N, 'İkinci toplantıda mektubu okuması için ona cesaret vermiştin.', 'k6_mektup_lal'],
       [N, 'Onu dedesinin koltuğuna, yönetici masasına oturtmuştun.', 'k6_oy_lal'],
       [N, 'Keşif gecesi dedesinin kapısının önünde, basamakta yanına oturmuştun.', 'k8_gece_lal'],
-      [N, 'Pazar sabahı için söz vermiştin. Tuttun.', 'pazar_soz']],
+      [N, 'Dedesinin masasında kahvaltı için söz vermiştin. Tuttun.', 'pazar_soz']],
       next: 'e_lal' },
 
     ep_kaya: { set: 'apartman', on: ['kaya'], lines: [
@@ -235,7 +235,7 @@ export const bolum10 = {
 
     ep_yonetici: { set: 'apartman', on: ['gulseren', 'remzi'], lines: [
       [N, 'Zil bir kez çalıyor. Gülseren Hanım “Hah” diyor, “işte yönetici.”'],
-      [N, 'İkinci toplantıda iki haftalık bir kiracı olarak elini kaldırmıştın.', 'k6_oy_sen'],
+      [N, 'İkinci toplantıda bir haftalık bir kiracı olarak elini kaldırmıştın.', 'k6_oy_sen'],
       [N, 'İlk toplantıda kedilere oy vermiştin. Kediler unutmaz.', 'kedi_evet'],
       [N, 'Belediyeyi yönetim adına aramıştın. Şimdi gerçekten yönetimsin.', 'kedi_telefon'],
       [N, 'Remzi Efendi için savcının karşısına oturmuştun.', 'k7_remzi_kefil'],

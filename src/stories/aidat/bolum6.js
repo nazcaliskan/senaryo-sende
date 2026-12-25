@@ -19,7 +19,7 @@ export const bolum6 = {
       adimlar: [{ id: 'mik', ad: 'Mikrofonu yerleştir' }, { id: 'gizle', ad: 'Mikrofonu Ferruh Bey’den gizle' }, { id: 'sira', ad: 'Kaydı işaretle' }], gerek: 2,
       odul: { guven: { kaya: +1 }, not: 'Kaya sana daha çok güveniyor · sezon ipucu: Ferruh Bey bastonunu her vuruşunda iki kez duyuruyor.' } }],
   onceki: [
-    ['Lal’in elini tuttun. Bir haftadır ona ilk dokunan sen oldun.', 'k5_lal_yakin'],
+    ['Lal’in elini tuttun. Üç gündür ona ilk dokunan sen oldun.', 'k5_lal_yakin'],
     ['Lal’e “onun işini bitirelim” dedin.', 'k5_lal_is'],
     ['Lal’e dedesini anlattırdın. Simitçiye bile fiş kesermiş.', 'k5_lal_ani'],
     ['Ferruh Bey’in ikinci anahtarını aldın.', 'k5_teklif_kabul'],
@@ -34,27 +34,27 @@ export const bolum6 = {
       next: 'f00' },
 
     f00: { set: 'sokak', bolum: 'Bölüm 6 · İkinci Toplantı', on: ['lal', 'ferruh'], lines: [
-      [N, 'Cuma öğlen, Moda Camii’nin avlusu. Bütün apartman burada: siyah paltolar, beyaz mendiller, bir de Gülseren Hanım’ın tek başına getirdiği koca bir karanfil çelengi.'],
+      [N, 'Pazar öğlen, Moda Camii’nin avlusu. Bütün apartman burada: siyah paltolar, beyaz mendiller, bir de Gülseren Hanım’ın tek başına getirdiği koca bir karanfil çelengi.'],
       [N, 'Ferruh Bey tabutun başında, bastonuna dayanmış duruyor. Yanında kızı Defne var, siyah gözlüklü, bir adım geride. Damadı Selim gelmemiş.'],
       ['ferruh', 'Kırk yıllık komşum. Kırk yıl aynı merdiveni çıktık. Allah rahmet eylesin.'],
-      [N, 'Namazdan sonra imam “Merhumu nasıl bilirdiniz?” diye soruyor. Lal sana bakıyor. Bir adım öne çıkıp “İyi bilirdik” diyorsun, sonra bir cümle daha: “Kuruşu kuruşuna, ve dürüst.”', 'cenaze_konus'],
+      [N, 'Namazdan sonra imam “Merhumu nasıl bilirdiniz?” diye soruyor. Lal sana bakıyor. Bir adım öne çıkıp “İyi bilirdik” diyorsun, sonra bir cümle daha: “Kuruşu kuruşuna ve dürüst.”', 'cenaze_konus'],
       [N, 'İmam “Merhumu nasıl bilirdiniz?” diye soruyor. Gülseren Hanım öne çıkıyor; sesi titremiyor. “Kediye kızar, kedi beslerdi. Dürüsttü” diyor.', 'cenaze_gulseren'],
       [N, 'İmam “Merhumu nasıl bilirdiniz?” diye soruyor. Avlu bir ağızdan “İyi bilirdik” diyor. Sen arkada, Lal’in omzunun hizasında duruyorsun.', 'cenaze_arka'],
-      [N, 'Ferruh Bey’in sesi taziyeleri kabul ederken bir an kalınlaşmıştı. Kulağın o farkı hâlâ hatırlıyor: tam bir buçuk ton.']],
+      [N, 'Ferruh Bey’in sesi “kırk yıllık komşum” derken bir an yükselmişti. Kulağın o farkı hâlâ hatırlıyor: tam bir buçuk ton.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Amin.', y: 0 }, { t: '(sesini dinle)', y: 0 }, { t: '(Lal’in koluna gir)', y: 1, guven: { lal: +1 } }] }],
       next: 'f00b' },
 
     f00b: { set: 'sokak', on: ['lal'], lines: [
       [N, 'Karacaahmet’te herkes gittikten sonra mezarın başında Lal kalıyor. Sen de kalıyorsun. Toprak yeni ve nemli, tahta bir levhada yalnızca bir isim yazıyor.'],
-      [N, 'Lal başını omzuna yaslıyor. Ağırlığının hepsini bırakıyor, sanki bir haftadır ayakta duruyormuş gibi.', 'k5_lal_yakin'],
+      [N, 'Lal başını omzuna yaslıyor. Ağırlığının hepsini bırakıyor; günlerdir ayakta duruyormuş gibi.', 'k5_lal_yakin'],
       [N, 'Lal mezar taşına bakıp “Bu akşam bitireceğiz dede” diyor. Sesi sert, ama elleri ceplerinde titriyor.', 'k5_lal_is'],
       [N, 'Lal cebinden eski bir simit fişi çıkarıp toprağın üstüne koyuyor. “Bunu sakla” diyor dedesine. Sonra gülüyor ve ağlıyor, aynı anda.', 'k5_lal_ani'],
       [N, 'Mezarlığın kapısında Remzi Efendi bekliyor, şapkası elinde. İçeri girmiyor; “Ben buradan dua ederim,” diyor.'],
-      ['lal', 'Dedem her pazar Moda’daki kahvecide kahvaltı ederdi. Ben de bazen giderdim. Bu pazar kimse gitmeyecek o masaya.'],
+      ['lal', 'Dedem her sabah Moda’daki kahvecide kahvaltı ederdi. Ben de bazen giderdim. Artık kimse gitmeyecek o masaya.'],
       ['lal', 'Biri gitmeli bence. Masa boş kalmasın.']],
-      ipucu: 'Bir pazar sabahı için söz vermek küçük bir şey gibi görünür. Ama Lal sözleri saklar.',
+      ipucu: 'Bir sabah kahvaltısı için söz vermek küçük bir şey gibi görünür. Ama Lal sözleri saklar.',
       choices: [
-        { t: '“Pazar sabahı o masada oluruz. İkimiz.”', to: 'f00c', set: 'pazar_soz', guven: { lal: +1 } },
+        { t: '“Bir sabah o masada oluruz. İkimiz.”', to: 'f00c', set: 'pazar_soz', guven: { lal: +1 } },
         { t: '“Gülseren Hanım’ı da çağıralım. Bütün apartmanı.”', to: 'f00c', set: 'pazar_herkes', guven: { gulseren: +1 } },
         { t: 'Bir şey söyleme. Lal’in yanında dur.', to: 'f00c', set: 'pazar_yok' }] },
 
@@ -165,7 +165,7 @@ export const bolum6 = {
           buyuk: 'Ferruh Bey’i yönetici seçtin.' },
         { t: '“Lal’i aday gösteriyorum. Necdet Bey’in torunu. Oyum onun.”', to: 'f3b', set: 'k6_oy_lal', guven: { lal: +2, gulseren: +1 },
           buyuk: 'Lal’i yönetici seçtirdin.' },
-        { t: 'Elini kaldır: “Ben adayım. İki haftalık kiracıyım ama kulağım iyidir.”', to: 'f3b', set: 'k6_oy_sen', guven: { kaya: +1, remzi: +1 },
+        { t: 'Elini kaldır: “Ben adayım. Bir haftalık kiracıyım ama kulağım iyidir.”', to: 'f3b', set: 'k6_oy_sen', guven: { kaya: +1, remzi: +1 },
           buyuk: 'Kendini aday gösterdin ve yönetici seçildin.' }] },
 
     f3b: { set: 'apartman', mood: 'gergin', on: ['ferruh', 'lal', 'gulseren'], lines: [
@@ -174,7 +174,7 @@ export const bolum6 = {
       [N, 'Lal’in adını söylüyorsun. Gülseren Hanım hemen el kaldırıyor, ardından Remzi Efendi, Kaya, Burak ve Ezgi. Lal yedi oyla seçiliyor.', 'k6_oy_lal'],
       ['lal', 'Ben mi? Ben kedileri kısırlaştırırım, apartman yönetmem. Ama dedemin zilini kimseye vermem.', 'k6_oy_lal'],
       [N, 'Kaya hemen elini kaldırıyor, ardından Gülseren Hanım, Remzi Efendi ve Lal. Burak bir an bekleyip o da kaldırıyor. Altıya beş; kazanıyorsun.', 'k6_oy_sen'],
-      ['gulseren', 'İki haftalık kiracı yönetici oldu. Halit duysa vapuru karaya oturturdu. Hayırlı olsun evladım.', 'k6_oy_sen'],
+      ['gulseren', 'Bir haftalık kiracı yönetici oldu. Halit duysa vapuru karaya oturturdu. Hayırlı olsun evladım.', 'k6_oy_sen'],
       [N, 'Ferruh Bey bastonunu alıp ayağa kalkıyor. Merdivene yürüyor ve her basamakta o ikiz tıkırtı lobiye kadar iniyor.']],
       next: 'f3l' },
 
@@ -182,7 +182,7 @@ export const bolum6 = {
       [N, 'Lobi dağılırken Lal seni posta kutularının önünde durduruyor. Gözleri hâlâ kızarık ama sesi sakin.'],
       ['lal', 'Gözünün önünde olsun diye mi seçtin onu? Dedemin zili onun elinde şimdi. Bunu nasıl yaptın?', 'k6_oy_ferruh'],
       ['lal', 'Beni seçtirdin. Korkuyorum. Ama dedemin koltuğuna başkası oturmadı. Bunu sana borçluyum.', 'k6_oy_lal'],
-      ['lal', 'Kendini seçtirdin. İki haftalık kiracı. Dedem duysa gülerdi, sonra sana bir defter verirdi.', 'k6_oy_sen'],
+      ['lal', 'Kendini seçtirdin. Bir haftalık kiracı. Dedem duysa gülerdi, sonra sana bir defter verirdi.', 'k6_oy_sen'],
       [N, 'Posta kutularının üstünde mama yasağı kâğıdını kimse yeniden asmamış.'],
       [N, 'Lal anahtarlığını parmaklarının arasında çeviriyor. Anahtarlıkta küçük bir pirinç zil asılı; dedesinin zilinin minyatürü.'],
       [N, 'Sonra iyi geceler deyip merdivene yürüyor. Üçüncü kata geldiğinde durup aşağı bakıyor, ama bir şey demiyor.']],
@@ -211,7 +211,7 @@ export const bolum6 = {
         { t: 'Lal’in defterinde saatler birbirine girdi.', to: 'g6sira2', set: 'g6_kayit_karisik' }] },
 
     g6sira2: { set: 'apartman', mood: 'gece', on: ['lal', 'kaya'], lines: [
-      ['lal', 'Dedem de böyle yazardı. Dokuz kırk ikide Ferruh Bey sesini yükseltmiş. Burada işaret var.', 'g6_kayit_isaret'],
+      ['lal', 'Bak, dokuz kırk ikide Ferruh Bey sesini yükseltmiş. Buraya bir işaret koyuyorum.', 'g6_kayit_isaret'],
       ['kaya', 'Mektup oylamadan önce miydi sonra mı? Ben oy verirken Lal ağlıyordu ama. Neyse, sen bulursun.', 'g6_kayit_karisik'],
       [N, 'Kaya bir basamak aşağıda, dizini senin dizine dayamış oturuyor. Lal bir basamak yukarıda, kalemini dişliyor.'],
       ['kaya', 'Bu apartmanda ilk kez bir toplantıdan sonra kimse kavga etmeden oturuyoruz. Necdet Bey görse şaşırırdı.']],
@@ -220,9 +220,9 @@ export const bolum6 = {
     f4: { set: 'apartman', mood: 'gece', on: ['kaya', 'hulusi'], lines: [
       [N, 'Saat on bir. Lobiye su almaya iniyorsun. Masa boş; Necdet Bey’in zili yerinde değil.'],
       [N, 'Kaya telefonundan kapı zili kaydını açıyor. On buçukta lobiye biri giriyor, zili alıp paltosunun cebine sokuyor ve sokağa çıkıyor. Hulusi.'],
+      [N, 'Tam o sırada lobinin kapısı açılıyor. Hulusi elinde zille giriyor; zilin fotoğrafını çektiği telefonu seni görünce hemen cebine sokuyor.'],
       ['hulusi', 'Komşu! Ben aldım, evet, korkma. Yeni yöneticiye teslim edecektim. Değerli bir zil, antika. Kaybolmasın dedim.'],
-      [N, 'Kapı zili kaydında Hulusi zili paltosuna sokarken bir an etrafına bakıyor, sonra gülümsüyor.'],
-      [N, 'Hulusi arkandan, kapıdan giriyor, elinde zil. Cebinden zilin fotoğrafını çektiği telefonunu çıkarıp hemen geri koyuyor.'],
+      [N, 'Kaya kaydı geri sarıp gösteriyor: Hulusi zili paltosuna sokarken bir an etrafına bakıyor, sonra gülümsüyor.'],
       ['hulusi', 'Bir de bir antikacı arkadaş fiyat soruyordu, sordum sadece. Satmadım! Sadece sordum.']],
       ipucu: 'Hulusi her şeyin fiyatını sorar. Ona neyin satılık olmadığını sen söyleyeceksin.',
       choices: [
@@ -276,7 +276,7 @@ export const bolum6 = {
       [N, 'Merdiven ışığı sönüyor. Yukarı çıkarken koku bir kat daha peşinden geliyor, sonra kayboluyor.', 'koku_gec'],
       [N, 'Merdivenin altındaki saksının yaprakları kıpırdıyor; bir kedi geçmiş olmalı.'],
       [N, 'Remzi Efendi bodrumun ışığını söndürmüyor.'],
-      [N, 'Üçüncü katta Lal’in kapısının altından ışık sızıyor. Kaya’nın sesi geliyor: “Merdivende oturalım mı? Kayıt sende.”']],
+      [N, 'Yukarıda, Lal’in kapısının altından ışık sızıyor. Kaya’nın sesi geliyor: “Merdivende oturalım mı? Kayıt sende.”']],
       next: 'g6sira' },
 
     f4z: { set: 'apartman', mood: 'gece', on: ['kaya'], soru: 'Kaya’ya ne diyorsun?', lines: [

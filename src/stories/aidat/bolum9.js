@@ -60,7 +60,7 @@ export const bolum9 = {
     i1: { set: 'mahzen', mood: 'gece', on: ['ferruh'], lines: [
       [N, 'Merdiven sarı bir ışıkla doluyor. Aşağıda bir an her şey duruyor; sonra biri daha hızlı kâğıt koparmaya başlıyor.', 'ampul_yak'],
       [N, 'Karanlıkta on üç basamak sayıyorsun. On dördüncüde ayağın boşluğa basıyor; duvara tutunup duruyorsun. Necdet Bey’in düştüğü basamak.', 'ampul_karanlik'],
-      [N, 'Kazanın önünde Selim Aksoy diz çökmüş, kucağındaki kalın bir klasörden sayfaları koparıp ateşe atıyor. Sırtında jöleli saçıyla uyumayan bir pijama üstü var.'],
+      [N, 'Kazanın önünde Selim Aksoy diz çökmüş, kucağındaki kalın bir klasörden sayfaları koparıp ateşe atıyor. Jöleli saçıyla hiç uyuşmayan, çizgili bir pijama üstü giymiş.'],
       [N, 'Kapının yanında Ferruh Bey duruyor. Bastonsuz, bir eli duvarda, öbüründe bir el feneri. Feneri sana çeviriyor.'],
       ['ferruh', 'Yedi numara. Siz uyumaz mısınız? Kızımın kocası kışlık hazırlık yapıyor. Eski kâğıtlar.'],
       [N, 'Selim seni görünce donuyor. Elindeki sayfa ateşin kenarında kıvrılmaya başlamış; köşesinde mavi mürekkep.'],
@@ -172,7 +172,7 @@ export const bolum9 = {
       next: 'i2m' },
 
     i2h: { set: 'apartman', on: ['hulusi'], lines: [
-      [N, 'Dördüncü katta Hulusi on bir numaranın kapısındaki “Satılık” ilanını söküyor. Bant inatçı; ilanın yarısı kapıda kalıyor.'],
+      [N, 'Yukarıda, Hulusi on bir numaranın kapısındaki “Satılık” ilanını söküyor. Bant inatçı; ilanın yarısı kapıda kalıyor.'],
       ['hulusi', 'Komşu! İlan iptal. Satıcı karakolda, alıcı belli değil, komisyon yandı. Kazanla birlikte.'],
       ['hulusi', 'Bir şey diyeyim mi? Yirmi yıldır bu semtte ev satarım. İlk kez bir evi satamadığıma seviniyorum. Garip.'],
       [N, 'Hulusi ilanın kalan yarısını katlayıp cebine koyuyor. Sonra on iki numaranın kapısına bakıp bir şey diyecek oluyor ve vazgeçiyor.']],
@@ -260,7 +260,7 @@ export const bolum9 = {
         { t: '“Bunu sen bilirsin Lal. Hangisini seçersen yanındayım.”', to: 'i2c', set: 'lal_sen' },
         { t: '“Sat. Her basamakta onu görürsün yoksa.”', to: 'i2c', set: 'lal_sat' }] },
 
-    i2m: { set: 'sokak', on: ['gulseren'], soru: 'Kağıdı kim imzalıyor?', lines: [
+    i2m: { set: 'sokak', on: ['gulseren'], soru: 'Kâğıdı kim imzalıyor?', lines: [
       [N, 'Belediye minibüsü bir kez daha apartmanın önünde. Bu sefer kafesler dolu değil, boşaltılmak üzere: içlerinde iki kedi.'],
       [N, 'Görevli bir kâğıt uzatıyor. “Şikâyet geri çekilmiş,” diyor. “Şikâyet eden kişi şu an karakoldaymış. Yönetimden biri imzalasın, teslim edelim.”'],
       [N, 'Görevli kalemi uzatırken soruyor: “Bu binada kaç kedi var, sayan var mı?” Pencereden Gülseren Hanım’ın sesi geliyor: “On dört!”'],

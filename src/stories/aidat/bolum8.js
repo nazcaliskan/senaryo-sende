@@ -34,7 +34,7 @@ export const bolum8 = {
       route: [['pazar_soz', 'h_a1'], ['pazar_herkes', 'h_a2'], ['', 'h_a3']] },
 
     h_a1: { set: 'kafe', bolum: 'Bölüm 8 · Metal Uç', on: ['lal'], lines: [
-      [N, 'Pazar sabahı Moda’daki kahvecide Necdet Bey’in masasındasınız. Lal sade kahve istiyor, dedesi gibi; garson menüdeki yıldıza bakıp gülümsüyor.'],
+      [N, 'Salı sabahı Moda’daki kahvecide Necdet Bey’in masasındasınız. Lal sade kahve istiyor, dedesi gibi; garson menüdeki yıldıza bakıp gülümsüyor.'],
       ['lal', 'Söz vermiştin. Tuttun. Dedem söz tutanları ayrı bir sayfaya yazardı, biliyor musun? Kırmızı kalemle değil, mavi.'],
       [N, 'Hesap gelince Lal para üstünü iki kez sayıyor ve kahkahayı basıyor. Kahvecideki emekliler dönüp bakıyor, sonra onlar da gülümsüyor.'],
       ['lal', 'Bu akşam keşif. Ferruh Bey’in bastonu. Ben de geleceğim. Dedemin merdiveninde olacak her şeyi görmek istiyorum.']],
@@ -42,15 +42,15 @@ export const bolum8 = {
       next: 'h_b' },
 
     h_a2: { set: 'ev', bolum: 'Bölüm 8 · Metal Uç', on: ['gulseren', 'burak', 'ezgi'], lines: [
-      [N, 'Pazar sabahı Gülseren Hanım bütün apartmanı kahvaltıya çağırmış. İki numaranın salonunda üç masa birleştirilmiş, her köşede bir kedi var.'],
-      ['gulseren', 'Necdet’in masası boş kalmasın dedin. Ben de dedim ki bütün apartman benim masama gelsin. Necdet de pazar kahvaltısını severdi.'],
+      [N, 'Salı sabahı Gülseren Hanım bütün apartmanı kahvaltıya çağırmış. İki numaranın salonunda üç masa birleştirilmiş, her köşede bir kedi var.'],
+      ['gulseren', 'Necdet’in masası boş kalmasın dedin. Ben de dedim ki bütün apartman benim masama gelsin. Necdet de kalabalık kahvaltıyı severdi.'],
       [N, 'Burak börek getirmiş, Ezgi zeytin. Remzi Efendi çay demliyor, Lal kedileri tek tek sayıyor. Ferruh Bey’in sandalyesi boş; davet edilmemiş.'],
       ['burak', 'Ben ilk kez bu apartmanda bir kahvaltıya çağrıldım. Dört yıldır burada oturuyorum.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Necdet Bey sevinirdi.', y: 1, cevap: 'Sevinirdi. Bir de hesabını tutardı.' }, { t: '(peynir al)', y: 0 }, { t: 'Ferruh Bey nerede?', y: -1, cevap: 'Çağırdım mı ki? Unuttum.' }] }],
       next: 'h_b' },
 
     h_a3: { set: 'kafe', bolum: 'Bölüm 8 · Metal Uç', on: ['kaya'], lines: [
-      [N, 'Pazar sabahı Moda’daki kahvecide tek başına oturuyorsun. Necdet Bey’in masası boş kalıyor; garson ona bir bardak su koyup geçiyor.'],
+      [N, 'Salı sabahı Moda’daki kahvecide tek başına oturuyorsun. Necdet Bey’in masası boş kalıyor; garson ona bir bardak su koyup geçiyor.'],
       [N, 'Kapıdan Kaya giriyor, saçları dağınık, montunun altında dünkü tişört. Masana oturup senin çayından bir yudum alıyor.'],
       ['kaya', 'Lal bu masaya gelmek istemiş ama yalnız gelmeye cesaret edememiş. Gülseren Hanım söyledi. Sen niye kimseyi çağırmadın?'],
       ['kaya', 'Neyse, ben geldim. Ben her yere davetsiz giderim, alışkınım.']],
@@ -95,10 +95,10 @@ export const bolum8 = {
 
     h_c2: { set: 'apartman', mood: 'gece', on: ['gulseren', 'lal'], lines: [
       [N, 'Keşif başlamadan Gülseren Hanım yanına gelip telefonundan eski bir fotoğraf gösteriyor: kahvecinin duvarındaki 1974 fotoğrafının aslı.'],
-      ['gulseren', 'Bu Necdet, bu Ferruh. Apartmanın temeli atılırken. Halit çekmişti. İkisi o gün kardeş gibiydi. Ferruh’un bastonu yoktu daha, Necdet’in gözlüğü yoktu.'],
+      ['gulseren', 'Bu Necdet, bu Ferruh. Apartmanın temeli atılırken. Halit çekmişti. İkisi o gün kardeş gibiydi. Ferruh’un bastonu yoktu daha, Necdet’in de saçı simsiyahtı.'],
       ['gulseren', 'Ferruh hâkim olunca biraz uzaklaştı. Necdet bankacı kaldı, burada kaldı. Kırk yıl aynı merdiveni çıktılar ama aynı yere değil.'],
       ['lal', 'Dedem bu fotoğrafı hiç göstermedi. Bir kere sordum, “eski bir arkadaş” dedi. Ferruh Bey olduğunu söylemedi.'],
-      [N, 'Fotoğraftaki iki genç adam inşaat iskelesinin önünde gülüyor. Biri ince ve gözlüklü olacak, öteki bastonlu. Ama o gün ikisi de yalnızca yirmi beş yaşında.']],
+      [N, 'Fotoğraftaki iki genç adam inşaat iskelesinin önünde gülüyor. Biri ince ve gözlüklü, öteki bastonsuz ama dimdik. Aralarında yedi yaş var; ikisi de gencecik.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Aynı yere değil, evet.', y: 1, cevap: 'Sen anlarsın. Kulaklısın.' }, { t: '(fotoğrafa bak)', y: 0 }, { t: 'Bu her şeyi değiştirmez.', y: 0, cevap: 'Değiştirmez. Ama bil.' }] }],
       next: 'h0' },
 
@@ -106,10 +106,10 @@ export const bolum8 = {
       ['nalan', 'Önce mikrofonlar. İki tane getirmişsin. Nereye koyuyorsun?'],
       [N, 'Kaya kapı zilinin kamerasını sahanlığa çevirmiş; kırmızı ışığı bu akşam kimseden saklanmıyor.'],
       [N, 'Kapı zili kamerası salı gecesi ikinci kat sahanlığından kaydetmişti. Aynı yerden kaydedersen iki ses birebir karşılaştırılabilir.'],
-      [N, 'Pervazdaki vazo da aklında. Öğleden sonra en temiz sesi oradan almıştın.', 'g8_prova_tamam']],
+      [N, 'Aslan kabartması da aklında. Öğleden sonra en temiz sesi oradan almıştın.', 'g8_prova_tamam']],
       ipucu: 'Bir sesi bir sesle karşılaştırmak için ikisini de aynı kulakla, aynı yerden dinlemek gerekir.',
       choices: [
-        { t: 'Birini Kaya’nın kapı zilinin yanına, ikincisini vazoya.', to: 'h0k', set: 'deney_kaya', guven: { nalan: +1, kaya: +1 } },
+        { t: 'Birini Kaya’nın kapı zilinin yanına, ikincisini aslanın ağzına.', to: 'h0k', set: 'deney_kaya', guven: { nalan: +1, kaya: +1 } },
         { t: 'Biri birinci katta, biri giriş katında. İki noktadan karşılaştır.', to: 'h0k', set: 'deney_iki' },
         { t: 'İkisini de dokuzuncu basamağa. Sesin en net olduğu yer.', to: 'h0k', set: 'deney_merdiven' }] },
 
@@ -130,7 +130,7 @@ export const bolum8 = {
         { t: '“Burak yürüsün. O gece o sesi duyan o.”', to: 'h1b', set: 'yuru_burak', adim: 'a8_kesif.yuru', if: 'burak_tanik', guven: { nalan: +1 } }] },
 
     h1b: { set: 'apartman', mood: 'gece', on: ['nalan', 'ferruh', 'burak'], lines: [
-      [N, 'Bastonu alıyorsun. Ağır; ahşap sıcak, gümüş sap soğuk. Beş basamak inip yukarı çıkıyorsun, salı gecesinin hızında.', 'yuru_sen'],
+      [N, 'Bastonu alıyorsun. Ağır; ceviz sap avucunda sıcak, pirinç uç soğuk. Beş basamak inip yukarı çıkıyorsun, salı gecesinin hızında.', 'yuru_sen'],
       [N, 'Genç bir memur bastonu alıyor. “Daha yavaş” diyorsun, “acele etmeyen biri gibi.” Memur yavaşlıyor, ritim oturuyor.', 'yuru_polis'],
       [N, 'Burak bastonu titreyen elleriyle alıyor. İlk basamakta duruyor, gözlerini kapatıyor. Sonra çıkmaya başlıyor; tam o gecenin ritmiyle.', 'yuru_burak'],
       ['burak', 'Bu. Bu ses. Duvarın arkasından aynen böyleydi.', 'yuru_burak'],
@@ -191,7 +191,7 @@ export const bolum8 = {
       choices: [
         { t: 'Işığı yakma. Bir şey söyleme. Bekle, o konuşsun.', to: 'h3b', set: 'k8_merdiven_sus', guven: { gulseren: +1 },
           buyuk: 'Karanlık merdivende Ferruh Bey’i dinledin.' },
-        { t: 'Işığı yak: “Sığınakta da öyle demiştiniz, değil mi? ‘Sen beni bilirsin Necdet.’”', to: 'h3b', set: 'k8_merdiven_sor', guven: { nalan: +1 },
+        { t: 'Işığı yak: “Sığınakta Necdet Bey size ‘Seni bilirim’ demişti, değil mi?”', to: 'h3b', set: 'k8_merdiven_sor', guven: { nalan: +1 },
           buyuk: 'Ferruh Bey’in yüzüne, ışığın altında, sığınaktaki cümleyi söyledin.' },
         { t: 'Cebindeki kaydı başlat. Sonra yanına otur.', to: 'h3b', set: 'k8_merdiven_kayit',
           buyuk: 'Karanlık merdivende Ferruh Bey’i gizlice kaydettin.' }] },
@@ -256,7 +256,7 @@ export const bolum8 = {
     // ---- genişletme (2026-12): Defne'nin sorusu, keşifte merdivene fırlayan kedi
     h_d: { set: 'apartman', on: ['lal'], soru: 'Defne’ye ne diyorsun?', lines: [
       [N, 'Provadan sonra lobinin kapısı açılıyor. Siyah gözlüklü, otuzlarında bir kadın giriyor: Defne, Ferruh Bey’in kızı. Cenazede bir adım geride duran.'],
-      [N, 'Seni posta kutularının önünde buluyor. “Babam telefonlarımı açmıyor,” diyor. “Selim de iki gündür eve gelmedi. Bu akşam burada bir keşif varmış.”'],
+      [N, 'Seni posta kutularının önünde buluyor. “Babam telefonlarımı açmıyor,” diyor. “Selim de dün akşamdan beri eve gelmedi. Bu akşam burada bir keşif varmış.”'],
       [N, 'Gözlüğünü çıkarıyor; gözleri babasınınkiler gibi açık renk ve uykusuz. “Siz yedi numarasınız,” diyor. “Herkes sizi söylüyor. Babamın başı belada mı?”'],
       [N, 'Lal merdivenin başında duruyor, Defne’yi tanıyor. Bir şey söylemiyor.']],
       ipucu: 'Defne’nin kocası da babası da bu işin içinde. Ona ne söylediğin, bu akşam kimin lobide oturacağını değiştirmez; ama Defne’nin geceyi nasıl geçireceğini değiştirir.',
