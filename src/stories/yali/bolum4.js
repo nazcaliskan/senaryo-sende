@@ -43,9 +43,40 @@ export const cast = {
   rifat: { ad: 'Rıfat Efendi', renk: 0x5a4a32, sac: 0xb9b6b0, ek: ['biyik'] }
 };
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış y4soguk (salonda çakıl tozu, Bekir); görev y4_vade, yan y4_yan.
+//   h2 -> y4kenan (sohbet): taksiden Kenan otoparktaki arabasından yazıyor (“babaanne uyanırsa ilk kimi sorar?”) -> y4kenan_iyi / _kotu
+//     -> y1; y4_kenan_sen / _hatice / _dede s3’te Kenan.
+//   y2 bölündü (Şahin kısmı y2’de) -> y4ara (ara, bahçe plakası): Hatice’nin aceleyle çıkışı (çakılda terlik izi, yarım sulanmış fesleğen,
+//     kapı mandalında önlük ipi) -> y4ara_iyi / _kotu -> y2k (kulübe); y4_iz_tam / y4_iz_eksik o1’de Hatice.
+//   k1 bölündü (Nadide’nin sorusu k1’de) -> y4kanit (kanıt): Nadide Hanım “sen kimsin?”: Rıfat’ın faturanın arkasındaki notu her yolda
+//     doğru, anahtar ve Bekir’in kartı yanlış, boş çay bardağı komik -> y4kanit_iyi / _kotu -> k1k; y4_nadide_acik / _suphe k2k, k2n, k2p’de.
+//   o3 süreli karar (10 sn, varsayılan hatice_bekle). k1’de Nadide’nin dört satırı bir anlatıcı vuruşuyla bölündü.
+//   Bayraklar bölüm içinde kalır; 8. bölüm ipuçlarına dokunulmaz.
 export const bolum4 = {
-  start: 'h1',
+  start: 'y4soguk',
+  onceki: [
+    ['Dedenin defteri: son el kaybedildi, senet imzalandı.'],
+    ['Hile vardı ama dedenin lehineydi. Biri onu önce kazandırıyordu.'],
+    ['Lavanta kokulu mendili cebine koydun.', 'mendil_cepte'],
+    ['“M. bilmemeli” yazan sayfa cüzdanında.', 'sayfa_cepte'],
+    ['Defterin son satırı: masada üçüncü bir sandalye var.']],
+  gorevler: [
+    { id: 'y4_vade', ad: 'Vadesi gelen', alt: 'Bir defter, bir tefeci, bir kapı. Hatice nereye gitti, Kenan kime borçlu?',
+      adimlar: [{ id: 'kenan', ad: 'Kenan’a son sayfayı söyle' }, { id: 'kapi', ad: 'Kapıdaki adama cevap ver' }, { id: 'iz', ad: 'Hatice’nin izini bul' },
+        { id: 'nadide', ad: 'Nadide Hanım’a kim olduğunu göster' }, { id: 'sandik', ad: 'İkiz sandığa bir şey yap' }, { id: 'karar', ad: 'Hatice’nin önlüğüne cevap ver' },
+        { id: 'defter', ad: 'Rıfat’ın defterine karar ver' }, { id: 'bekir', ad: 'Bekir’e cevap ver' }], gerek: 4,
+      odul: { not: 'Gece Nadide Hanım Kuzguncuk’taki evin bahçesini kendisi suladı. Kırk yıldır ilk kez, pazar olmadığı hâlde.' } },
+    { id: 'y4_yan', ad: 'Kenan’ın gecesi', yan: true, alt: 'Kenan bir arabada, bir salonda, bir piyanonun başında. Ona ne kadar yaklaşacaksın?',
+      adimlar: [{ id: 'mesaj', ad: 'Kenan’ın mesajına cevap ver' }, { id: 'soz', ad: 'Kenan’ın ricasına cevap ver' }, { id: 'gece', ad: 'Gece yarısı bir şey yap' }], gerek: 2,
+      odul: { not: 'Sabah Kenan’ın odasının kapısında bir not vardı: “Kahve yaptım. Soğumadan iç.” Kahve soğumuştu.' } }],
   nodes: {
+    y4soguk: { set: 'yali', mood: 'gergin', soguk: true, lines: [
+      [N, 'Akşamüstü. Yalının salonunda halının üstünde çakıl tozu. Kimse ayakkabısını silmemiş.'],
+      [N, 'Piyanonun yanında yaşlı bir adam, elinde kırk yıllık bir kâğıt.'],
+      [N, '“Kim konuşacak benimle?” diye soruyor. Sesi hiç yükselmiyor.'],
+      [N, 'Bundan önce bir hastane camı var. Bir defterin son sayfası.']],
+      next: 'h1' },
+
     // ---------- Hastane: soğuk açılış ----------
     h1: { set: 'hastane', bolum: 'Bölüm 4 · Vadesi Gelen', mood: 'hastane', on: ['muzeyyen?basucunda', 'kenan'], lines: [
       [N, 'Masada üçüncü bir sandalye var ve o sandalyede Müzeyyen oturuyor.'],
@@ -73,9 +104,9 @@ export const bolum4 = {
       ['kenan', 'Yüzün değişti {ad}. Son sayfayı çevirdiğin an değişti. Dedem kaybetti, bunu zaten biliyorduk. Başka ne var?']],
       ipucu: 'Kenan’a ne anlatırsan, akşam yalıda o bilgiyle konuşacak. Bir defter bir insanın cebinde ağırlaşabilir.',
       choices: [
-        { t: 'Doğruyu söyle: “Babaannem o masadaydı. Üçüncü sandalyede.”', to: 'h2', set: 'kenan_masayi_bildi', guven: { kenan: +1, muzeyyen: -1 }, toast: 'Kenan uzun süre camın ardındaki yatağa baktı.' },
-        { t: 'Sakla: “Dedem kaybetmiş. Başka bir şey yok.”', to: 'h2', set: 'kenan_bilmiyor', guven: { muzeyyen: +1 }, toast: 'Kenan sana inanmadı. Sormadı da.' },
-        { t: 'Defteri ona uzat: “Kendin oku. Ben bir daha okuyamam.”', to: 'h2', set: 'defter_kenanda', guven: { kenan: +1 }, toast: 'Defter artık Kenan’ın ceketinin iç cebinde.' }] },
+        { t: 'Doğruyu söyle: “Babaannem o masadaydı. Üçüncü sandalyede.”', to: 'h2', set: 'kenan_masayi_bildi', adim: 'y4_vade.kenan', guven: { kenan: +1, muzeyyen: -1 }, toast: 'Kenan uzun süre camın ardındaki yatağa baktı.' },
+        { t: 'Sakla: “Dedem kaybetmiş. Başka bir şey yok.”', to: 'h2', set: 'kenan_bilmiyor', adim: 'y4_vade.kenan', guven: { muzeyyen: +1 }, toast: 'Kenan sana inanmadı. Sormadı da.' },
+        { t: 'Defteri ona uzat: “Kendin oku. Ben bir daha okuyamam.”', to: 'h2', set: 'defter_kenanda', adim: 'y4_vade.kenan', guven: { kenan: +1 }, toast: 'Defter artık Kenan’ın ceketinin iç cebinde.' }] },
 
     h2: { set: 'hastane', mood: 'hastane', on: ['kenan'], lines: [
       [N, 'Kenan bir şey demeden camın önüne yürüyüp yatağa bakıyor. Elini cama koyup çekiyor ve camda avucunun buğusu kalıyor.', 'kenan_masayi_bildi'],
@@ -98,6 +129,37 @@ export const bolum4 = {
       [N, 'Hemşire bankosunda “Hatice Hanım’a” yazılı şeffaf bir zarf, içinde pirinç anahtar. Hemşire çekmeceye kaldırıyor: “Sahibi gelince.”', '!anahtar'],
       [N, 'Yoğun bakımın kapısında duruyorsun. Doktor “duyuyormuş gibi konuşun” demişti. Ağzını açıyorsun, ne diyeceğini bilemeyip kapatıyorsun.'],
       [N, 'Asansörle iniyorsun. Otoparkın ucunda Kenan’ın lacivert arabası duruyor; motor çalışmıyor ve Kenan içinde. Başı direksiyonun üstünde mi?']],
+      next: 'y4kenan' },
+
+    // Mini oyun (sohbet): yalıya dönen taksiden; Kenan otoparktaki arabasından yazıyor.
+    y4kenan: { set: 'sokak', on: [], lines: [
+      [N, 'Taksi sahil yoluna çıkarken telefonun titriyor. Kenan. Otoparktan, direksiyonun başından.']],
+      ipucu: 'Kenan bir şey sormuyor gibi yapıyor, ama soruyor. Cevabın gece salonda onu nasıl bulacağını belirler.',
+      oyun: { tur: 'sohbet', kim: 'kenan', soru: 'Kenan yazıyor.', akis: [
+        ['kenan', 'beni gördün. biliyorum. camdan baktın'],
+        ['kenan', 'şirkete gidiyorum dedim. gitmedim. bir saat oturacağım burada. sonra giderim. belki'],
+        { secenek: [
+          { t: 'Otur. Bir saat senin.', y: 1, cevap: [['kenan', 'sağ ol. kimse bana bir saat vermedi bu ay']] },
+          { t: 'Kenan, neler oluyor?', y: 0, cevap: [['kenan', 'hiçbir şey. her şey. ikisi aynı şey bu ara']] },
+          { t: 'Hastaneye dön.', y: -1, cevap: [['kenan', 'dönerim. yüzüm düzelsin önce']] }] },
+        ['kenan', 'bir şey soracağım. saçma. babaanne uyanırsa ilk kimi sorar sence'],
+        { secenek: [
+          { t: 'Seni.', y: 1, sonuc: 'sen', cevap: [['kenan', 'yalancı. ama iyi yalancı']] },
+          { t: 'Hatice’yi.', y: 0, sonuc: 'hatice', cevap: [['kenan', 'doğru. herkes hatice’yi sorar. hatice kimi sorar acaba']] },
+          { t: 'Dedemi.', y: -1, sonuc: 'dede', cevap: [['kenan', 'dedemi. tabii. ölüleri sormak kolay']] }] },
+        ['kenan', 'tamam. git sen. yalıya biri gelirse kapıyı açma. ya da aç. bilmiyorum']],
+        sonucMetni: { sen: 'Kenan bir süre yazıyor, siliyor. Sonra tek kelime: “belki.”', hatice: 'Kenan bir soru işareti atıyor. Sonra bir tane daha.', dede: 'Kenan “görüşürüz” yazıyor. Noktası var.' } },
+      choices: [
+        { t: 'Kenan’a “seni sorar” dedin.', to: 'y4kenan_iyi', sonuc: 'sen', set: 'y4_kenan_sen', adim: 'y4_yan.mesaj' },
+        { t: 'Kenan’a Hatice’yi söyledin.', to: 'y4kenan_iyi', sonuc: 'hatice', set: 'y4_kenan_hatice', adim: 'y4_yan.mesaj' },
+        { t: 'Kenan’a dedeni söyledin.', to: 'y4kenan_kotu', set: 'y4_kenan_dede' }] },
+
+    y4kenan_iyi: { set: 'sokak', on: [], lines: [
+      [N, 'Telefonu cebine koyuyorsun. Şoför radyonun sesini kısıyor; yolcusunun bir şey düşündüğünü fark eden şoförler yapar bunu.']],
+      next: 'y1' },
+
+    y4kenan_kotu: { set: 'sokak', on: [], lines: [
+      [N, 'Ekran kararıyor. Kenan çevrim dışı. Ölüleri sormak kolay; dirileri sormak, bir otoparkta bir saat oturmak gibi.']],
       next: 'y1' },
 
     // ---------- Yalının bahçesi ----------
@@ -116,9 +178,9 @@ export const bolum4 = {
       ['sahin', 'Kenan Bey nerede?']],
       ipucu: 'Bu adama ne söylersen akşam sana geri dönecek. Bazen bir isim, bir kapıdan çok şey açar.',
       choices: [
-        { t: 'Doğruyu söyle: “Hastanede. Babaannemizin yanında.”', to: 'y2', set: 'kapida_dogru', guven: { kenan: -1 }, toast: 'Adam başını salladı. Teşekkür eder gibi değil, not alır gibi.' },
-        { t: 'Yalan söyle: “Kenan yurt dışında. Bir hafta yok.”', to: 'y2', set: 'kapida_yalan', guven: { kenan: +1 }, toast: 'Adam gülümsedi. İnanmadığını saklamadı.' },
-        { t: 'Soruyu çevir: “Kim soruyor?”', to: 'y2', set: 'kartvizit', toast: 'Adam iç cebinden bir kartvizit çıkardı.' }] },
+        { t: 'Doğruyu söyle: “Hastanede. Babaannemizin yanında.”', to: 'y2', set: 'kapida_dogru', adim: 'y4_vade.kapi', guven: { kenan: -1 }, toast: 'Adam başını salladı. Teşekkür eder gibi değil, not alır gibi.' },
+        { t: 'Yalan söyle: “Kenan yurt dışında. Bir hafta yok.”', to: 'y2', set: 'kapida_yalan', adim: 'y4_vade.kapi', guven: { kenan: +1 }, toast: 'Adam gülümsedi. İnanmadığını saklamadı.' },
+        { t: 'Soruyu çevir: “Kim soruyor?”', to: 'y2', set: 'kartvizit', adim: 'y4_vade.kapi', toast: 'Adam iç cebinden bir kartvizit çıkardı.' }] },
 
     y2: { set: 'bahce', on: ['sahin'], lines: [
       ['sahin', 'Hastanede. Allah şifa versin. Hangi hastane, sormayacağım. Biz buluruz.', 'kapida_dogru'],
@@ -129,6 +191,34 @@ export const bolum4 = {
       [N, 'Arabanın kapısını açıyor ama binmeden önce yalıya, pencereden pencereye, çatıya, iskeleye bir şeyi ezberler gibi bakıyor.'],
       [N, 'Arka koltukta, koyu camın ardında biri daha var. Cam bir parmak iniyor, yaşlı bir adam öksürüyor, cam kapanıyor.'],
       [N, 'Araba çakılları sıçratıp geri çıkıyor. Kapının önünde ezilmiş, kahverengi filtreli bir izmarit kalıyor.'],
+      [N, 'Araba gidince bahçe birden çok sessiz. Hatice bu sabah buradan geçti. Hatice bir yerden geçtiyse, düzgün geçer. Bugün düzgün geçmemiş.']],
+      next: 'y4ara' },
+
+    // Mini oyun (ara): Hatice’nin sabah yalıdan aceleyle çıkışı.
+    y4ara: { set: 'bahce', on: [], lines: [
+      [N, 'Kırk yıl her şeyi yerli yerinde bırakan bir kadın, acele edince ne bırakır?']],
+      ipucu: 'Hatice her sabah fesleğeni sular, önlüğünü kapının mandalında çıkarır. Bir de çakıl her ayağı hatırlar.',
+      oyun: { tur: 'ara', soru: 'Hatice’nin bu sabah nereden, nasıl çıktığını bul.', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'yol', ad: 'Bahçe yolu', t: 'Çakılda küçük, düz tabanlı izler. Terlik. Hatice terlikle sokağa çıkmaz. Bu sabah çıkmış.' },
+          { yer: 'sag_saksi', ad: 'Sağdaki saksı', t: 'Fesleğenin toprağı yarısına kadar ıslak. Sulamaya başlamış, bitirmemiş. Kırk yılda ilk kez.' },
+          { yer: 'kapi', ad: 'Bahçe kapısı', t: 'Kapının mandalında bir önlük ipi. Önlük yok, ipi kopmuş. Çekip gitmiş.' },
+          { yer: 'sacak', ad: 'Saçak', bos: true, t: 'Saçakta bir kumru. Hatice ona her sabah ekmek ufalar. Bugün ufalamamış; kumru yalıya küs.' },
+          { yer: 'sol_tarh', ad: 'Soldaki tarh', bos: true, t: 'Lalelerin soğanları toprağın altında, kasımı bekliyor. Bir şey söylemiyorlar, kış uykusundalar.' }],
+        sonucMetni: { tamam: 'Terlik, yarım fesleğen, kopuk ip. Hatice bu sabah kaçmamış; kopmuş.', eksik: 'Bahçe toplu. Hatice’nin izleri kulübeye doğru gidiyor; o kadarını görüyorsun.' } },
+      choices: [
+        { t: 'Hatice’nin izini okudun.', to: 'y4ara_iyi', sonuc: 'tamam', set: 'y4_iz_tam', adim: 'y4_vade.iz' },
+        { t: 'Bahçe sana az şey söyledi.', to: 'y4ara_kotu', set: 'y4_iz_eksik' }] },
+
+    y4ara_iyi: { set: 'bahce', on: [], lines: [
+      [N, 'Önlük ipini mandaldan alıp cebine koyuyorsun. Kırk yılın bir ucu bu, Hatice’nin bıraktığı tek ucu.']],
+      next: 'y2k' },
+
+    y4ara_kotu: { set: 'bahce', on: [], lines: [
+      [N, 'Fesleğene bakıp geçiyorsun. Toprağının yarısı kuru; bunu ancak dönüşte fark edeceksin.']],
+      next: 'y2k' },
+
+    y2k: { set: 'bahce', on: [], lines: [
       [N, 'Hatice’nin izlerini manolyanın altından, iskeleye inen merdivenin yanından bahçenin dibine kadar takip ediyorsun. Kulübenin kapısı aralık.'],
       [N, 'Kulübe tek göz: sedir, soba, çivilerde makaslar, tırmıklar, bir kasket. Rıfat yirmi iki yıl önce öldü ama kasket hâlâ çivide, tozu alınmış.'],
       [N, 'Sobanın üstündeki cezvede bu sabah pişirilmiş, soğumuş kahve var ve yanında tek bir fincan. Ağzında ruj yok; Hatice ruj sürmez.'],
@@ -155,8 +245,37 @@ export const bolum4 = {
       [N, 'Ses yan bahçeden geliyor: Rıfat’ın eski komşusu, seksenini geçmiş, başında beyaz yazma, bir eli bastonda, duvarın üstünden bakıyor.'],
       ['nadide', 'Ben Nadide. Elli yıldır buradayım. Sabah ezanıyla geldi. Kapıyı içeriden sürgüledi. O kapı kırk yıldır hiç içeriden sürgülenmedi. Ben bilirim. Sürgünün sesini bilirim.'],
       ['nadide', 'Rıfat Efendi her pazar gelirdi. Bahçeyi sular, kuyunun kapağını yağlar, akşam ezanından önce dönerdi. Bir gece bile kalmadı. Kırk yıl.'],
+      [N, 'Nadide Hanım bastonunu duvarın taşına yaslıyor. Kırk yıldır bu duvarın üstünden konuşan biri; duvar ona alışmış.'],
       ['nadide', 'O öldükten sonra kızı gelmeye başladı. Her pazar. O da sular, döner. Kapıya hiç dokunmadı. Bugün pazar değil.'],
-      ['nadide', 'Sen kimsin {evlat}? Yalıdan mı? Yüzün tanıdık değil ama yürüyüşün tanıdık. Rıfat Efendi’nin beyi böyle yürürdü. Bir kere gelmişti buraya. Kapıya kadar. İçeri girmedi.'],
+      ['nadide', 'Sen kimsin {evlat}? Yalıdan mı? Yüzün tanıdık değil ama yürüyüşün tanıdık. Rıfat Efendi’nin beyi böyle yürürdü. Bir kere gelmişti buraya. Kapıya kadar. İçeri girmedi.']],
+      next: 'y4kanit' },
+
+    // Mini oyun (kanıt): Nadide Hanım yabancıya kapı göstermiyor. Rıfat’ın notu y2k’de her yolda faturanın arkasında.
+    y4kanit: { set: 'kuzguncuk', on: ['nadide'], lines: [
+      [N, 'Nadide Hanım gözlüğünü yazmasının altından çıkarıp takıyor. Bu sokakta yüz okumak için de gözlük gerekiyormuş.'],
+      ['nadide', 'Yürüyüş tanıdık ama yürüyüşle kapı açılmaz {evlat}. Bana bir şey göster.']],
+      ipucu: 'Nadide Hanım bu kapıyı kırk yıl Rıfat’la birlikte izledi. Rıfat’ın sözünü tanır.',
+      oyun: { tur: 'kanit', kim: 'nadide', soru: 'Nadide Hanım’a ne gösteriyorsun?', esyalar: [
+        { id: 'not', ad: 'Faturanın arkasındaki not', t: 'Kulübedeki en eski faturanın arkasında iri, eğri harfler: “Kapı sıkışıyor. İtme, kaldır.”', sonuc: 'dogru', tepki: 'Nadide notu görünce bastonunu duvara bırakıyor. “İtme, kaldır” diyor. “Rıfat Efendi bunu bu kapı için yazdı. Bana da her pazar söylerdi, sanki ben açacakmışım gibi.”' },
+        { id: 'anahtar', if: 'anahtar', ad: 'Pirinç anahtar', t: 'Boynunda. Başında küçük bir çapa kabartması.', sonuc: 'yanlis', tepki: 'Nadide anahtara bakıyor. “Anahtarın varsa aç evladım. Açamıyorsan anahtar değil, kolye.”' },
+        { id: 'kart', if: 'kartvizit', ad: 'Krem rengi kartvizit', t: 'Kapıdaki adamın verdiği. Tek bir ad ve bir semt.', sonuc: 'yanlis', tepki: 'Nadide kartı tutmuyor bile. “Ben kart okumam evladım. Yüz okurum. Kartını cebine koy.”' },
+        { id: 'bardak', ad: 'Boş bir çay bardağı', t: 'Duvarın üstünden uzatıyorsun, gözün semaverde.', sonuc: 'komik', tepki: 'Nadide bardağa bakıyor, sonra sana. “Çay istiyorsan iste evladım, bardak göstermek ayıp.” Bardağı dolduruyor ama soruyu unutmuyor.' }],
+        sonucMetni: { dogru: 'Nadide Hanım duvara yaslanıp bir süre perdeye bakıyor. Sonra sana.', yanlis: 'Nadide Hanım gözlüğünü çıkarıyor. Görmek istediğini görmedi.', komik: 'Çay tavşan kanı. Nadide Hanım hâlâ bekliyor.' } },
+      choices: [
+        { t: 'Nadide Hanım Rıfat’ın sözünü tanıdı.', to: 'y4kanit_iyi', sonuc: 'dogru', set: 'y4_nadide_acik', adim: 'y4_vade.nadide' },
+        { t: 'Nadide Hanım seni tartmaya devam ediyor.', to: 'y4kanit_kotu', set: 'y4_nadide_suphe' }] },
+
+    y4kanit_iyi: { set: 'kuzguncuk', on: ['nadide'], lines: [
+      ['nadide', 'Rıfat Efendi’nin notunu taşıyan bu sokakta yabancı sayılmaz. Otur dersem otur. Kalk dersem kalkma.'],
+      [N, 'Nadide Hanım gülüyor; ağzında iki altın diş parlıyor.']],
+      next: 'k1k' },
+
+    y4kanit_kotu: { set: 'kuzguncuk', on: ['nadide'], lines: [
+      [N, 'Nadide Hanım başını sallıyor; hayır mı evet mi, belli değil.'],
+      ['nadide', 'Yalıdan geleni kırk yılda bir gördüm. O da kapıdan döndü. Sen de dönersin belki.']],
+      next: 'k1k' },
+
+    k1k: { set: 'kuzguncuk', on: ['nadide'], lines: [
       [N, 'Dün gece Hatice sana değil mektubun külüne bakmıştı. Şimdi perdenin aralığından bakıyor; sana mı?', 'kagit_kul'],
       [N, 'Dün gece mahzende kâğıtları ona uzatıp “Karar senin” demiştin. Şimdi o kararı içeride, tek başına veriyor.', 'kagit_haticede'],
       [N, 'Perdenin aralığında bir gölge kıpırdıyor, sonra kıpırdamıyor.'],
@@ -169,14 +288,16 @@ export const bolum4 = {
 
     k2k: { set: 'kuzguncuk', on: [], lines: [
       [N, 'Kapıyı hafifçe üç kere çalıyorsun.'],
+      [N, 'Duvarın üstünden Nadide Hanım fısıldıyor: “İtme, kaldır demiş Rıfat Efendi. Sen de sesini kaldır.”', 'y4_nadide_acik'],
+      [N, 'Duvarın üstünden Nadide Hanım’ın gözlüğü parlıyor. Kim olduğuna hâlâ karar vermemiş; kapıya da.', 'y4_nadide_suphe'],
       [N, '“Hatice. Benim. {ad}.”'],
       [N, 'Cevap yok ve bekliyorsun. Nadide Hanım duvarın arkasından çekiliyor, bir pencere kapanıyor ve sokak susuyor.'],
       [N, 'Sırtını kapıya dayayıp önündeki taşa oturuyorsun; güneş bütün sabah ona vurduğu için tahta ılık.'],
       [N, 'Bir simitçi geçiyor, bir kadın balkondan sepet sarkıtıyor, ezan başlıyor. Kapının ardından ses yok.'],
       [N, 'Telefonun titriyor, bakmıyorsun. Bir daha titriyor, yine bakmıyorsun.'],
       [N, 'Sonra kapının ardında bir sandalye gıcırdıyor, ayak sesleri. Biri kapının hemen arkasında; nefesini duyacak kadar yakın.'],
-      ['hatice', 'Gelmeni istemedim {kh}. Notta yazıyordu.'],
-      ['hatice', 'Ama geldin. Kapının önüne oturdun. Babam da otururdu. Pazarları. Kapıyı açmadan, o taşın üstünde.'],
+      [N, 'Kapının ardından Hatice’nin sesi: “Gelmeni istemedim {kh}. Notta yazıyordu.”'],
+      [N, 'Bir nefes. Sonra yine o ses, daha alçak: “Ama geldin. Kapının önüne oturdun. Babam da otururdu. Pazarları. Kapıyı açmadan, o taşın üstünde.”'],
       [N, 'Sürgünün demirine bir el dokunuyor ve duruyor.']],
       route: [['hatice>=3', 'k3a'], ['', 'k3b']] },
 
@@ -185,11 +306,14 @@ export const bolum4 = {
       ['nadide', 'Rıfat Efendi’yi gelin geldiğim yıl tanıdım. O zaman bu evde karısıyla otururdu. Karısı erken gitti. Sonra kızıyla. Saliha. Güzel kızdı. Yalıda, mutfakta çalışmaya başladı.'],
       ['nadide', 'Saliha hastalandı. Rıfat Efendi bu yokuşu gece yarısı ilaç için kaç kere indi çıktı, ben saydım. Sonra bu eve bir bebek geldi. Saliha gelmedi.'],
       ['nadide', 'Rıfat Efendi bebeği alıp yalıya gitti. Bu evi kapattı ama satmadı. Seksen dörtte, bir sonbahar gecesi geldi. Sabaha kadar ışığı yandı. Sabah çıktı, kapıyı dışarıdan kilitledi. O günden sonra bir gece bile kalmadı.'],
+      [N, 'Nadide Hanım semaverin musluğunu açıp kapatıyor. Çay taşmıyor; elli yıllık el.'],
       ['nadide', 'Bir de... Söylesem mi bilmiyorum. Her yıl, eylülde, bir hanım gelirdi. Taksiyle. Yokuşun dibinde iner, yürüyerek çıkardı. Rıfat Efendi’yle bahçede otururlardı. Konuşmazlardı. Bir saat. Sonra giderdi.'],
       ['nadide', 'Hanım gittikten sonra bahçede bir koku kalırdı. Lavanta. Rıfat Efendi öldükten sonra bir daha gelmedi. Ondan sonra kimse gelmedi. Bugüne kadar.'],
       [N, 'Nadide Hanım çay bardağını tabağına koyup kaşığı kenarına iki kere vuruyor; bir şey daha söyleyecek, söylemiyor.'],
       [N, 'Lavanta; gazinonun bahçesindeki bank, üçüncü sandalyenin arkalığı. Nadide Hanım’a hiçbir şey söylemeden çayını bitiriyorsun.'],
       [N, 'Duvarın öbür yanında, evin içinde metal bir şey yere düşüyor. Nadide Hanım bardağını bırakıp kaşlarıyla kapıyı gösteriyor.'],
+      ['nadide', 'Rıfat Efendi’nin notunu taşıyan çocuğa çay ikinci bardaktan verilir. Kuralı ben koydum. Şimdi.', 'y4_nadide_acik'],
+      [N, 'Nadide Hanım bardağını doldururken gözü sende. Çay veriyor ama kapıyı göstermiyor henüz.', 'y4_nadide_suphe'],
       ['nadide', 'Ne bekliyorsun {evlat}?']],
       route: [['hatice>=3', 'k3a'], ['', 'k3b']] },
 
@@ -198,6 +322,8 @@ export const bolum4 = {
       [N, 'Macunu dökülmüş eski pencere kanadını omzunla itince mandal yerinden çıkıyor; cam titriyor ama kırılmıyor.'],
       [N, 'Mutfağa atlarken ayağın bir leğene çarpıyor ve ses bütün evde yankılanıyor. Gizlilik konusunda daha çok çalışman gerekecek.'],
       ['nadide', 'Hırsız gibi girdin {evlat}. Rıfat Efendi görse ne derdi?'],
+      ['nadide', 'Pencereden mi? Rıfat Efendi’nin notunu okuyan biri pencereden girmez {evlat}! Kaldır demiş, tırman dememiş!', 'y4_nadide_acik'],
+      ['nadide', 'Hırsız! Ya da değil. Bilmiyorum. Hatice kızım! Biri pencerende!', 'y4_nadide_suphe'],
       [N, 'Nadide Hanım’ın sesine cevap vermeden mutfaktan koridora çıkıyorsun. Koridorun ucundaki aralık kapıdan bir ışık sızıyor ve kapıyı itiyorsun.']],
       next: 'o1' },
 
@@ -223,6 +349,8 @@ export const bolum4 = {
     // ---------- Rıfat'ın evi ----------
     o1: { set: 'kuzguncuk_oda', bolum: 'Rıfat’ın evi', on: ['hatice'], lines: [
       [N, 'Oda tek pencereli, alçak tavanlı ve bütün eşyalar, dolap, masa, soba, kırk yılın tozunu taşıyan beyaz çarşafların altında. Biri hariç.'],
+      ['hatice', 'İzimi bulmuşsun. Önlüğümün ipini kapıda bıraktım, biliyorum. Kırk yıl o kapıdan önlüklü çıktım; bu sabah önlüksüz.', 'y4_iz_tam'],
+      [N, 'Hatice terliklerini sedirin altına itiyor. Terlikle yokuş çıkmış. Bunu ancak şimdi görüyorsun.', 'y4_iz_eksik'],
       [N, 'Duvarda yaprakları sararmış, Ekim 1984’te kalmış bir takvim asılı ve yanındaki çivide paslanmış bir anahtar demeti var.'],
       [N, 'Sedirin örtüsü kaldırılıp katlanarak yere konmuş ve Hatice sedirde oturuyor. Önünde, pencerenin altında bir sandık var.'],
       [N, 'Hatice’nin elinde Rıfat’ın bahçe makası; pencereden girdiğini duymuş, makası sana doğrultmuş. Seni tanıyınca hemen indirmiyor; bir süre tutup sedire bırakıyor.', 'pencereden'],
@@ -247,10 +375,10 @@ export const bolum4 = {
       ['hatice', 'Açalım mı {kh}? Açarsak geri kapanmaz. Biliyorum, kapanmaz.']],
       ipucu: 'Sandığı kimin elinin açtığı, Hatice’nin içindekini seninle nasıl paylaşacağını değiştirir.',
       choices: [
-        { t: 'Anahtarı boynundan çıkar, Hatice’nin avucuna koy.', to: 'o2', if: 'anahtar', set: 'hatice_acti', guven: { hatice: +1 }, toast: 'Hatice anahtarı avucunda bir süre tarttı.' },
-        { t: 'Anahtarı kendin çevir: “Senin elin titrer. Benimki de titrer ama ben çeviririm.”', to: 'o2', if: 'anahtar', set: 'sen_actin', toast: 'Kilit, kırk yıllık bir sesle açıldı.' },
-        { t: 'Mutfaktan Rıfat’ın keserini getir: “Kilidi kıralım. Baban bunu kilit için değil, içindeki için yaptırdı.”', to: 'o2', if: '!anahtar', set: 'kilit_kirildi', toast: 'Pirinç çapa yere yuvarlandı.' },
-        { t: 'Hiçbir şeye dokunma. Sor: “Sen açmak istiyor musun? Yoksa gideyim mi?”', to: 'o2s', set: 'hatice_sordun', guven: { hatice: +1 }, toast: 'Hatice ilk kez sana doğrudan baktı.' }] },
+        { t: 'Anahtarı boynundan çıkar, Hatice’nin avucuna koy.', to: 'o2', if: 'anahtar', set: 'hatice_acti', adim: 'y4_vade.sandik', guven: { hatice: +1 }, toast: 'Hatice anahtarı avucunda bir süre tarttı.' },
+        { t: 'Anahtarı kendin çevir: “Senin elin titrer. Benimki de titrer ama ben çeviririm.”', to: 'o2', if: 'anahtar', set: 'sen_actin', adim: 'y4_vade.sandik', toast: 'Kilit, kırk yıllık bir sesle açıldı.' },
+        { t: 'Mutfaktan Rıfat’ın keserini getir: “Kilidi kıralım. Baban bunu kilit için değil, içindeki için yaptırdı.”', to: 'o2', if: '!anahtar', set: 'kilit_kirildi', adim: 'y4_vade.sandik', toast: 'Pirinç çapa yere yuvarlandı.' },
+        { t: 'Hiçbir şeye dokunma. Sor: “Sen açmak istiyor musun? Yoksa gideyim mi?”', to: 'o2s', set: 'hatice_sordun', adim: 'y4_vade.sandik', guven: { hatice: +1 }, toast: 'Hatice ilk kez sana doğrudan baktı.' }] },
 
     o2s: { set: 'kuzguncuk_oda', on: ['hatice'], lines: [
       [N, 'Hatice sana bakıyor; bu evde ona bunu kimse sormamış gibi bir süre susuyor.'],
@@ -312,7 +440,7 @@ export const bolum4 = {
       [N, 'Hatice kalkıp pencereye gidiyor ve perdeyi bir parmak aralıyor. Yokuşta bisikletini iten bir çocuk köşeyi dönene kadar onu izliyor ve perdeyi bırakmıyor.']],
       next: 'o3' },
 
-    o3: { set: 'kuzguncuk_oda', on: ['hatice'], lines: [
+    o3: { set: 'kuzguncuk_oda', on: ['hatice'], sure: 10, lines: [
       [N, 'Hatice zarfı açmadan elbisesinin içine, göğsünün üstüne koyuyor ve bir süre elini üstünde tutuyor.'],
       ['hatice', 'Bunu burada açmayacağım. Babam kırk yıl sustu. Bir gün daha susabilir.'],
       [N, 'Kalkıp önlüğünün bağını çözüyor, önlüğü başından çıkarıyor. Kenan bir keresinde “Hatice uyurken bile önlüğünü çıkarmaz” demişti. Şakaydı. Belki değildi.'],
@@ -333,9 +461,9 @@ export const bolum4 = {
       [N, 'Önlük sandığın kenarında katlı duruyor. Hatice ona elini uzatıyor; içine mi koyacak, geri mi alacak?']],
       ipucu: 'Hatice kararını verdi; onu sen değiştiremezsin. Senin cevabın, babaannen gözünü açtığında odada kimin kimin yanında duracağını değiştirir.',
       choices: [
-        { t: '“Doğru. Kalfa değil, Hatice gitsin.” Önlüğü sandığa koymasına yardım et.', to: 'o4', set: 'onluk_sandikta', guven: { hatice: +1 }, toast: 'Önlük sandığın içinde, siyah defterin yanında.' },
-        { t: '“Babaannem uyanır uyanmaz bunu kaldıramaz. Biraz bekle.”', to: 'o4', set: 'hatice_bekle', guven: { hatice: -1, muzeyyen: +1 }, toast: 'Hatice önlüğü yeniden boynuna geçirdi. Bağlamadı.' },
-        { t: '“Uyandığında ben de orada olacağım. Bunu ona ikimiz soracağız.”', to: 'o4', set: 'birlikte_soracagiz', guven: { hatice: +1, muzeyyen: -1 }, toast: 'Hatice başını salladı. İmzası olmayan bir anlaşma.' }] },
+        { t: '“Doğru. Kalfa değil, Hatice gitsin.” Önlüğü sandığa koymasına yardım et.', to: 'o4', set: 'onluk_sandikta', adim: 'y4_vade.karar', guven: { hatice: +1 }, toast: 'Önlük sandığın içinde, siyah defterin yanında.' },
+        { t: '“Babaannem uyanır uyanmaz bunu kaldıramaz. Biraz bekle.”', to: 'o4', set: 'hatice_bekle', adim: 'y4_vade.karar', varsayilan: true, guven: { hatice: -1, muzeyyen: +1 }, toast: 'Hatice önlüğü yeniden boynuna geçirdi. Bağlamadı.' },
+        { t: '“Uyandığında ben de orada olacağım. Bunu ona ikimiz soracağız.”', to: 'o4', set: 'birlikte_soracagiz', adim: 'y4_vade.karar', guven: { hatice: +1, muzeyyen: -1 }, toast: 'Hatice başını salladı. İmzası olmayan bir anlaşma.' }] },
 
     o4: { set: 'kuzguncuk_oda', on: ['hatice'], lines: [
       [N, 'Önlüğü birlikte sandığa, siyah defterin yanına koyuyorsunuz. Hatice kapağı kapatmıyor: “Sen kapat. Benim elim gitmez.”', 'onluk_sandikta'],
@@ -347,14 +475,14 @@ export const bolum4 = {
       [N, 'Nadide Hanım koluna giriyor ve biri bastonlu, biri önlüksüz iki yaşlı kadın yokuştan iniyor. Yokuşun dibinde taksinin kapısı açılıp kapanıyor.'],
       [N, 'Rıfat’ın evinde, açık bir sandığın başında yalnızsın. Pencereden incirin camı sıyıran yaprakları görünüyor.'],
       [N, 'Telefonun titriyor: Kenan.'],
-      ['kenan', 'Neredesin? Yalıya gel. Şimdi. Burada... Adamlar var. Ben... Gel {ad}. Lütfen.'],
+      [N, 'Telefon. Kenan, nefes nefese: “Neredesin? Yalıya gel. Şimdi. Burada... Adamlar var. Ben... Gel {ad}. Lütfen.”'],
       [N, 'Kenan seni çocukken bile “lütfen” diye çağırmadı. Hat kesilmeden, arkada bir adamın güldüğünü duyuyorsun.'],
       [N, 'Geri arıyorsun, kapalı; bir daha, yine kapalı.'],
       [N, 'Sandığın içinde yirmi yıllık taksitlerin siyah defteri duruyor ve son sayfasında bir imza var: Bekir. Elin deftere uzanıyor; alacak mısın?']],
       ipucu: 'Bu defter akşam birinin karşısında kalkan olabilir. Ya da Hatice’nin kimseyle paylaşmak istemediği bir yara.',
       choices: [
-        { t: 'Rıfat’ın ödeme defterini al, ceketinin iç cebine koy. Sandığı kapat.', to: 'y3', set: 'odeme_defteri', toast: 'Yirmi yıllık taksit artık senin cebinde.' },
-        { t: 'Defteri yerine bırak. Kapağı kapat. Bu Rıfat’ın sırrı, Hatice’nin mirası.', to: 'y3', set: 'sandik_kapali', guven: { hatice: +1 }, toast: 'Sandık kapandı. İçinden kimse bir şey almadı.' }] },
+        { t: 'Rıfat’ın ödeme defterini al, ceketinin iç cebine koy. Sandığı kapat.', to: 'y3', set: 'odeme_defteri', adim: 'y4_vade.defter', toast: 'Yirmi yıllık taksit artık senin cebinde.' },
+        { t: 'Defteri yerine bırak. Kapağı kapat. Bu Rıfat’ın sırrı, Hatice’nin mirası.', to: 'y3', set: 'sandik_kapali', adim: 'y4_vade.defter', guven: { hatice: +1 }, toast: 'Sandık kapandı. İçinden kimse bir şey almadı.' }] },
 
     y3: { set: 'bahce', bolum: 'Yeniköy · Akşamüstü', mood: 'gergin', on: ['sahin'], lines: [
       [N, 'Taksi köprüden geri dönerken güneş Rumeli yakasının tepelerine inmiş ve su turuncu. Şoför radyoda maç dinliyor ve her golde direksiyona vuruyor.'],
@@ -400,6 +528,7 @@ export const bolum4 = {
       ['bekir', 'Bu evle bizim ailenin tanışıklığı eskidir. Babam Halim Efendi dedenizi bilirdi. Seksen dörtte iki adamını Tarabya’ya göndermişti; dedeniz arka kapıdan çıkmış. Sonra bahçıvanınızı tanıdık. Rıfat Efendi.'],
       ['bekir', 'Yirmi yıl. Her ayın birinde. Bir gün şaşmadan. Kumkapı’ya yürüyerek gelirdi. Babam ona çay ısmarlardı. İçmezdi.'],
       ['bekir', 'Ben o zaman yirmi yaşındaydım. Babamın yanında defter tutardım. Bir gün sordum: “Bu adam neden başkasının borcunu ödüyor?” Babam güldü. “Oğlum, o adam borç ödemiyor. Bir şey satın alıyor. Ne aldığını da bize söylemez.”'],
+      [N, 'Bekir sigarasını yakmadan parmaklarının arasında çeviriyor. Şahin kapıda kıpırdamıyor.'],
       ['bekir', 'Bir şey satın alıyordu. Yirmi yılda. Ben hâlâ ne aldığını bilmiyorum. Siz biliyor musunuz?'],
       [N, 'Kenan pencereden dönüyor: “Rıfat Efendi mi? Bizim Rıfat mı? Ne borcu?” Kimse cevap vermiyor; Kenan yine pencereye dönüyor.'],
       ['bekir', 'Bilmiyormuşsunuz. Olur. Bu evde kimse kimseye bir şey söylemiyor. Kumkapı’da derler: “Karahanlı Yalısı’nın duvarları kalındır.”'],
@@ -408,9 +537,9 @@ export const bolum4 = {
       ['bekir', 'Şimdi. Kim konuşacak benimle? Kenan Bey mi, siz mi?']],
       ipucu: 'Bekir’in asıl istediği para değil; bir isim. Kimin adını verirsen bu borç o adla anılacak.',
       choices: [
-        { t: 'Rıfat’ın defterini senedin üstüne koy: “Bu evin borcunu sizin aileniz bir kere tahsil etti. Yirmi yıl.”', to: 's2', if: 'odeme_defteri', set: 'bekir_sure', guven: { kenan: +1 }, toast: 'Bekir son sayfayı açtı ve kendi imzasını buldu.' },
-        { t: '“Benimle konuşun. Bu ailenin borcu.”', to: 's2', set: 'borc_sende', guven: { kenan: +1 }, toast: 'Kenan sana baktı. Sonra yere.' },
-        { t: '“Kenan’la konuşun. O senette benim imzam yok.”', to: 's2', set: 'kenan_yalniz', guven: { kenan: -1 }, toast: 'Kenan’ın omuzları bir parmak düştü.' }] },
+        { t: 'Rıfat’ın defterini senedin üstüne koy: “Bu evin borcunu sizin aileniz bir kere tahsil etti. Yirmi yıl.”', to: 's2', if: 'odeme_defteri', set: 'bekir_sure', adim: 'y4_vade.bekir', guven: { kenan: +1 }, toast: 'Bekir son sayfayı açtı ve kendi imzasını buldu.' },
+        { t: '“Benimle konuşun. Bu ailenin borcu.”', to: 's2', set: 'borc_sende', adim: 'y4_vade.bekir', guven: { kenan: +1 }, toast: 'Kenan sana baktı. Sonra yere.' },
+        { t: '“Kenan’la konuşun. O senette benim imzam yok.”', to: 's2', set: 'kenan_yalniz', adim: 'y4_vade.bekir', guven: { kenan: -1 }, toast: 'Kenan’ın omuzları bir parmak düştü.' }] },
 
     s2: { set: 'yali', mood: 'gergin', on: ['bekir', 'sahin', 'kenan'], lines: [
       [N, 'Bekir defteri açıp okumadan parmağıyla sayfaları geçiyor. Sona gelince yirmi iki yıl önceki kendi imzasına, kendi eline bakıyor.', 'bekir_sure'],
@@ -428,6 +557,9 @@ export const bolum4 = {
 
     s3: { set: 'yali', bolum: 'Gece', mood: 'gece', on: ['kenan'], lines: [
       [N, 'Hava kararıyor ama kimse salonun ışığını yakmıyor. Boğaz’ın öbür yakasında ışıklar birer birer yanıyor.'],
+      ['kenan', 'Sabah yazdın: ilk beni sorar. Yalan söyledin, biliyorum. Ama iyi bir yalandı. Bütün gün onunla durdum.', 'y4_kenan_sen'],
+      ['kenan', 'Sabah Hatice’yi sorar dedin. Haklısın. Ben de Hatice’yi sorardım. Hatice yok. Kimse yok.', 'y4_kenan_hatice'],
+      ['kenan', 'Sabah dedemi sorar dedin. Ölüleri. Bütün gün bunu düşündüm. Ben ölü müyüm bu evde?', 'y4_kenan_dede'],
       [N, 'Kenan piyanonun taburesine oturup kapağı açıyor ve bir tuşa basıyor; ses salonda uzun süre asılı kalıyor.'],
       ['kenan', 'Sekiz ay önce bankadan ilk mektup geldi. Babaannem mektupları açmaz; Hatice getirir, ben alırım. O sabah Hatice hastaydı. Mektubu babaannem aldı. Gözlüğünü aradı. Ben elinden aldım.'],
       ['kenan', 'O gün anladım: bir mektup daha gelirse ölür. Sonra Bekir’i buldum. Bulmak zor değil. Bekir’i herkes bulur.'],
@@ -457,9 +589,9 @@ export const bolum4 = {
       ['kenan', 'Babaanneme söyleme. Bekir’i. Senedi. Uyanınca ben söyleyeceğim. Kendi ağzımla. Söz verir misin?']],
       ipucu: 'Kenan bir şey istiyor ama asıl istediğini söylemiyor. Ona ne verirsen bu gece onunla birlikte gidecek.',
       choices: [
-        { t: 'Söz ver: “Senin borcun, senin ağzından.”', to: 's4', set: 'kenan_sozu', guven: { kenan: +1 }, toast: 'Kenan elini omzuna koydu. Bir an bıraktı.' },
-        { t: '“Söz yok. Bu evde herkes birbirine söz verdi. Bak ne oldu.”', to: 's4', set: 'soz_yok', guven: { kenan: -1 }, toast: 'Kenan bir şey diyecekti. Demedi.' },
-        { t: 'Tapuyu cebinden çıkar, piyanonun üstüne koy: “Bunu mu istiyorsun? Söyle.”', to: 's4', if: '!kagit_haticede', set: 'tapu_piyanoda', toast: 'Kenan tapuya baktı. Uzanmadı.' }] },
+        { t: 'Söz ver: “Senin borcun, senin ağzından.”', to: 's4', set: 'kenan_sozu', adim: 'y4_yan.soz', guven: { kenan: +1 }, toast: 'Kenan elini omzuna koydu. Bir an bıraktı.' },
+        { t: '“Söz yok. Bu evde herkes birbirine söz verdi. Bak ne oldu.”', to: 's4', set: 'soz_yok', adim: 'y4_yan.soz', guven: { kenan: -1 }, toast: 'Kenan bir şey diyecekti. Demedi.' },
+        { t: 'Tapuyu cebinden çıkar, piyanonun üstüne koy: “Bunu mu istiyorsun? Söyle.”', to: 's4', if: '!kagit_haticede', set: 'tapu_piyanoda', adim: 'y4_yan.soz', toast: 'Kenan tapuya baktı. Uzanmadı.' }] },
 
     s4: { set: 'yali', mood: 'gece', on: ['kenan'], lines: [
       ['kenan', 'Sağ ol. Ben söyleyeceğim. Ama önce...', 'kenan_sozu'],
@@ -485,13 +617,13 @@ export const bolum4 = {
       [N, 'Saat on bir. Salonun ışığını ne zaman söndürdüğünü hatırlamıyorsun. Piyanonun kapağında, tozun içinde Kenan’ın elinin izi var; ne yapıyorsun?']],
       ipucu: 'Bu gece bir haber gelecek. Şimdi kime uzandığın, o haberi kiminle karşılayacağını belirler.',
       choices: [
-        { t: 'Hastaneyi ara, Hatice’yi buldur: “Kenan sana bir şey söyledi mi?”', to: 's5', set: 'gece_hatice', guven: { hatice: +1 }, toast: 'Hatice telefona geldi. Fısıldıyordu.' },
-        { t: 'Selim’i ara: “Ne duydun?”', to: 's5', if: 'selim', set: 'gece_selim', guven: { selim: +1 }, toast: 'Selim ilk çalışta açtı.' },
-        { t: 'Kenan’ın odasına çık. Çekmecelerini aç.', to: 's5', set: 'kenan_cekmece', guven: { kenan: -1 }, toast: 'Kenan’ın çekmecesi kilitli değildi.' }] },
+        { t: 'Hastaneyi ara, Hatice’yi buldur: “Kenan sana bir şey söyledi mi?”', to: 's5', set: 'gece_hatice', adim: 'y4_yan.gece', guven: { hatice: +1 }, toast: 'Hatice telefona geldi. Fısıldıyordu.' },
+        { t: 'Selim’i ara: “Ne duydun?”', to: 's5', if: 'selim', set: 'gece_selim', adim: 'y4_yan.gece', guven: { selim: +1 }, toast: 'Selim ilk çalışta açtı.' },
+        { t: 'Kenan’ın odasına çık. Çekmecelerini aç.', to: 's5', set: 'kenan_cekmece', adim: 'y4_yan.gece', guven: { kenan: -1 }, toast: 'Kenan’ın çekmecesi kilitli değildi.' }] },
 
     s5: { set: 'yali', mood: 'gece', on: [], son: true, lines: [
       [N, 'Hatice babaannenin odasından fısıldıyor: “Bir şey demedi {kh}. Sadece Hanımımın yastığını düzeltti. Kenan Bey hiç yastık düzeltmezdi.”', 'gece_hatice'],
-      ['hatice', 'Burada biri durmalı. Ben duruyorum. Sen Kenan Bey’i bul.', 'gece_hatice'],
+      [N, '“Burada biri durmalı” diyor Hatice telefonda. “Ben duruyorum. Sen Kenan Bey’i bul.”', 'gece_hatice'],
       [N, 'Selim arabada, arkada sinyal tıkırtısı. “Bir arkadaşım akşam Kenan’ın arabasını Sarıyer yolunda görmüş. Tek başınaymış. Belki bir şey değildir. Geliyorum.”', 'gece_selim'],
       [N, 'Kenan’ın yatağı bozulmamış. Çekmecede lastikle bağlı bir deste Sarıyer sahil otoparkı fişi. Her biri bir gece; giriş ikiyi geçiyor, çıkış sabaha karşı. Üç ay, hemen her gece.', 'kenan_cekmece'],
       [N, 'Destenin altında bir fotoğraf: iskelede iki çocuk, büyüğü küçüğün elini suya düşmesin diye tutuyor. Arkasında babaannenin yazısı: “Kenan ve {ad}. Bırakma.”', 'kenan_cekmece'],

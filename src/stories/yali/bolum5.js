@@ -47,9 +47,45 @@ export const cast = {
   memur: { ad: 'Nurten Hanım', renk: 0x5a5048, sac: 0x3a2a20, ek: ['topuz'] }
 };
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış y5soguk (tutanağın altında tanıdık bir imza); görev y5_kum, yan y5_yan.
+//   d3 -> y5hatice (sohbet): şafakta Hatice hastaneden yazmaya devam ediyor (“Hanımım gözünü açarsa ne diyeyim?”) -> y5hatice_iyi /
+//     _kotu -> d4; y5_hatice_dogru / _yalan / _el d9’da Hatice’nin mesajı.
+//   d4 bölündü (giriş satırları d4’te) -> y5kanit (kanıt): Perihan Kenan’ın yerine konuşabileceğini görmek istiyor; icra mesajı her yolda
+//     doğru, ıslak kart (kart_cepte) doğru, anahtar yanlış, ayakkabıdaki kum komik -> y5kanit_iyi / _kotu -> d4k; y5_perihan_ikna /
+//     y5_perihan_mesafe d5’te Perihan.
+//   d6 süreli karar (10 sn, varsayılan senet_sustun).
+//   d9 bölündü (d8’in tepkileri d9’da) -> y5sira (sıra, belgelerden zaman çizelgesi): tapu dökümü, ödeme defteri ve akit tablosundan
+//     tarihleri sırala (1984 ilk taksit, 1 Mart 2004 son makbuz, 2 Mart ipotek, Nisan ölüm, sekiz ay önce Kenan’ın borcu) ->
+//     y5sira_iyi / _kotu -> d9m; y5_tarih_dogru / y5_tarih_karisik d10’da Perihan.
+//   d9 bölündü -> y5ara (ara, yalı plakası): tespitten önce salonu kendin say (avize, babaannenin sandalyesi, pervazda dürbün) ->
+//     y5ara_iyi / _kotu -> d9k; y5_salon_tam / y5_salon_eksik d10’da memur Nurten Hanım.
+//   d5 ve d8’de Perihan’ın uzun satırları anlatıcı vuruşlarıyla bölündü; telefondaki Kenan, Hatice ve komiser satırları anlatıcıya alındı.
+//   Bayraklar bölüm içinde kalır; Perihan’ın gizlisine yeni ipucu eklenmez.
 export const bolum5 = {
-  start: 'd1',
+  start: 'y5soguk',
+  onceki: [
+    ['Kuzguncuk’ta ikiz sandık açıldı. Yirmi yıllık bir ödeme defteri.'],
+    ['Rıfat’ın ödeme defterini cebine koydun.', 'odeme_defteri'],
+    ['Bekir’e “Benimle konuşun” dedin. Borç artık sende.', 'borc_sende'],
+    ['Kenan’a söz verdin: borcunu kendi ağzıyla söyleyecek.', 'kenan_sozu'],
+    ['Gece Sarıyer sahilinde Kenan’ın arabası, kapısı açık. Kumda iki iz.']],
+  gorevler: [
+    { id: 'y5_kum', ad: 'Kumdaki izler', alt: 'Kenan kayıp, tahliyeye yedi gün. Bir avukat, bir icra dosyası, bir tapu kaydı. Bugün kâğıt kâğıt yürü.',
+      adimlar: [{ id: 'komiser', ad: 'Komisere bir şey söyle' }, { id: 'kart', ad: 'Sahildeki karta karar ver' }, { id: 'perihan', ad: 'Perihan’a kim olduğunu göster' },
+        { id: 'vekalet', ad: 'Vekâlete karar ver' }, { id: 'tapu', ad: 'Tapunun aslına karar ver' }, { id: 'senet', ad: 'İcra dosyasındaki satıra bir şey yap' },
+        { id: 'tapukayit', ad: 'Tapu müdürlüğünde bir şey yap' }, { id: 'salon', ad: 'Tespitten önce salonu say' }, { id: 'tutanak', ad: 'Tutanağa bir şey söylet' }], gerek: 5,
+      odul: { not: 'Gece Komiser Tuncay kısa bir mesaj attı: “Kırk üç numaralı ayakkabı satan dükkânları sayıyorum. Sarıyer’de üç tane var.”' } },
+    { id: 'y5_yan', ad: 'Tanıdık yüzler', yan: true, alt: 'Hatice hastanede, Selim bir kapının eşiğinde. Bugün kime ne söyleyeceksin?',
+      adimlar: [{ id: 'hatice', ad: 'Hatice’ye cevap yaz' }, { id: 'selim', ad: 'Koridorda Selim’e bir şey yap' }, { id: 'son', ad: 'Selim imzalamadan önce bir şey yap' }], gerek: 2,
+      odul: { not: 'Hatice gece hastane kantininden iki simit aldı, birini senin için ayırdı. Sabaha kadar çantasında taşıdı.' } }],
   nodes: {
+    y5soguk: { set: 'yali', mood: 'gece', soguk: true, lines: [
+      [N, 'Akşam. Yalının salonunda bir masa, bir tutanak, dört kişi.'],
+      [N, 'Kâğıdın en altında bir imza. Yavaş atılmış, harf harf.'],
+      [N, 'Tanıdık bir imza. Kimse ona bakmıyor; o da kimseye.'],
+      [N, 'Bundan önce bir sahil var. Kumda iki iz.']],
+      next: 'd1' },
+
     // ---------- Sarıyer sahili: soğuk açılış ----------
     d1: { set: 'sariyer_sahil', bolum: 'Bölüm 5 · Kumdaki İzler', mood: 'gece', on: ['komiser', 'selim?gece_selim'], lines: [
       [N, 'Kumda iki kişinin ayak izi var: biri yola çıkıyor, öbürü suyun kenarında bitiyor.'],
@@ -81,9 +117,9 @@ export const bolum5 = {
       ['komiser', 'Şimdi bana doğruyu söyleyin. Ağabeyinizin bir derdi var mıydı? Borç. Düşman. Kadın. Bir şey.']],
       ipucu: 'Komisere verdiğin her bilgi bugün birinin kapısını çaldıracak. Hangi kapı olduğu, ne söylediğine bağlı.',
       choices: [
-        { t: 'Bekir’in adını ver: “Kumkapı’dan bir tefeci. Bugün vadesi dolan bir senedi vardı.”', to: 'd2', set: 'sahil_bekir', guven: { kenan: -1 }, toast: 'Komiser adı iki kere sordu. İkinci kere yazdı.' },
-        { t: '“Derdi yoktu. Babaannemiz hasta, o kadar.”', to: 'd2', set: 'sahil_sustun', guven: { kenan: +1 }, toast: 'Komiser defterini kapattı. Kalemini kapatmadı.' },
-        { t: '“Üç aydır her gece buraya geliyordu. Gece ikiden sabaha.”', to: 'd2', set: 'sahil_otopark', toast: 'Komiser başını kaldırıp direkteki kameraya baktı.' }] },
+        { t: 'Bekir’in adını ver: “Kumkapı’dan bir tefeci. Bugün vadesi dolan bir senedi vardı.”', to: 'd2', set: 'sahil_bekir', adim: 'y5_kum.komiser', guven: { kenan: -1 }, toast: 'Komiser adı iki kere sordu. İkinci kere yazdı.' },
+        { t: '“Derdi yoktu. Babaannemiz hasta, o kadar.”', to: 'd2', set: 'sahil_sustun', adim: 'y5_kum.komiser', guven: { kenan: +1 }, toast: 'Komiser defterini kapattı. Kalemini kapatmadı.' },
+        { t: '“Üç aydır her gece buraya geliyordu. Gece ikiden sabaha.”', to: 'd2', set: 'sahil_otopark', adim: 'y5_kum.komiser', toast: 'Komiser başını kaldırıp direkteki kameraya baktı.' }] },
 
     d2: { set: 'sariyer_sahil', mood: 'gece', on: ['komiser', 'selim?gece_selim'], lines: [
       ['komiser', 'Bekir. Kumkapı. Soyadı yok. Tanıyorum aslında. Herkes tanır. Sabah çağırırız. Gelir; Bekir her çağrıldığında gelir. Ondan korkarım.', 'sahil_bekir'],
@@ -111,8 +147,8 @@ export const bolum5 = {
       [N, 'Arkandan komiserin sesi geliyor: “Bir şey mi buldunuz?” Kart avucunda ve ıslak kâğıt parmaklarına yapışıyor.']],
       ipucu: 'Bu kart sabah bir kapıyı açacak. Kapının ardındaki kişinin seni nasıl karşılayacağı, kartı kimin taşıdığına bağlı.',
       choices: [
-        { t: 'Kartı komisere ver: “Burada, suyun kenarındaydı.”', to: 'd3', set: 'kart_polise', toast: 'Komiser kartı bir poşete koydu ve numarayı yüksek sesle okudu.' },
-        { t: 'Kartı cebine koy: “Hayır. Bir midye kabuğu.”', to: 'd3', set: 'kart_cepte', guven: { kenan: +1 }, toast: 'Islak kart ceketinin cebinde. Komiser bilmiyor.' }] },
+        { t: 'Kartı komisere ver: “Burada, suyun kenarındaydı.”', to: 'd3', set: 'kart_polise', adim: 'y5_kum.kart', toast: 'Komiser kartı bir poşete koydu ve numarayı yüksek sesle okudu.' },
+        { t: 'Kartı cebine koy: “Hayır. Bir midye kabuğu.”', to: 'd3', set: 'kart_cepte', adim: 'y5_kum.kart', guven: { kenan: +1 }, toast: 'Islak kart ceketinin cebinde. Komiser bilmiyor.' }] },
 
     // ---------- Yalı: şafak ----------
     d3: { set: 'yali', bolum: 'Yeniköy · Şafak', mood: 'safak', on: ['selim?gece_selim'], lines: [
@@ -140,6 +176,35 @@ export const bolum5 = {
       [N, 'Hatice’den kısa bir mesaj geliyor: “Hanımım uyuyor. Doktor bugün de uyutacak. Kenan Bey’den haber var mı?”'],
       [N, 'Yazmaya başlıyor, siliyor, bir daha yazıyorsun: “Yok.” Gönderiyorsun.'],
       [N, 'Pencereden iskele görünüyor; halatlar gevşek, gece siyah olan su şimdi gri. Saat sekizi kırk geçiyor. Nişantaşı’na kaç dakika?']],
+      next: 'y5hatice' },
+
+    // Mini oyun (sohbet): şafakta Hatice hastaneden yazmayı sürdürüyor.
+    y5hatice: { set: 'yali', mood: 'safak', on: [], lines: [
+      [N, '“Yok” yazdın. Üç nokta beliriyor, kayboluyor, yine beliriyor. Hatice hastane koridorunda, tek parmakla yazıyor.']],
+      ipucu: 'Hatice kırk yıl Hanımına hiç yalan söylemedi. Ona ne dersen, Hanımı gözünü açınca onu söyleyecek.',
+      oyun: { tur: 'sohbet', kim: 'hatice', soru: 'Hatice yazıyor.', akis: [
+        ['hatice', 'yok mu'],
+        ['hatice', 'hanımım gözünü açarsa ne diyeyim. önce kenan beyi sorar. hep önce onu sorar'],
+        { secenek: [
+          { t: 'Doğruyu söyle. Arıyoruz de.', y: 1, sonuc: 'dogru', cevap: [['hatice', 'doğruyu. tamam. kırk yıl ona yalan söylemedim, bugün de söylemem']] },
+          { t: 'İşte de. Bir toplantıda.', y: 0, sonuc: 'yalan', cevap: [['hatice', 'toplantıda. peki. kenan bey toplantıda. ben de inanırım belki']] },
+          { t: 'Bir şey deme. Elini tut.', y: 1, sonuc: 'el', cevap: [['hatice', 'elini tutarım. elleri soğuk. ama tutarım']] }] },
+        ['hatice', 'sen de bir şey ye. biliyorum yemedin. çaydanlığın altını kapattın mı'],
+        { secenek: [
+          { t: 'Kapattım.', y: 0, cevap: [['hatice', 'yalan. ama kapat']] },
+          { t: 'Çay koydum, içmedim.', y: 1, cevap: [['hatice', 'iç. soğuk da olsa iç']] }] }],
+        sonucMetni: { dogru: 'Hatice tek kelime yazıyor: “tamam.” Noktası var.', yalan: 'Hatice “peki” yazıyor. Sonra bir daha: “peki.”', el: 'Hatice bir el fotoğrafı yolluyor: babaannenin eli, onun avucunda.' } },
+      choices: [
+        { t: 'Hatice’ye doğruyu söylemesini yazdın.', to: 'y5hatice_iyi', sonuc: 'dogru', set: 'y5_hatice_dogru', adim: 'y5_yan.hatice' },
+        { t: 'Hatice’ye babaannenin elini tutmasını yazdın.', to: 'y5hatice_iyi', sonuc: 'el', set: 'y5_hatice_el', adim: 'y5_yan.hatice' },
+        { t: 'Hatice’ye “Kenan işte” dedirttin.', to: 'y5hatice_kotu', set: 'y5_hatice_yalan' }] },
+
+    y5hatice_iyi: { set: 'yali', mood: 'safak', on: [], lines: [
+      [N, 'Soğumuş çayı bir dikişte içiyorsun. Hatice görse kızardı; görmese de kızar.']],
+      next: 'd4' },
+
+    y5hatice_kotu: { set: 'yali', mood: 'safak', on: [], lines: [
+      [N, 'Telefonu masaya ters koyuyorsun. Kenan toplantıda. Bu yalanı Hatice söyleyecek, sen değil. Bu daha mı kolay?']],
       next: 'd4' },
 
     // ---------- Avukat bürosu ----------
@@ -155,13 +220,39 @@ export const bolum5 = {
       [N, 'Klasörlerin sırtında soyadlar; birinde seninki: “Karahanlı. Kira. Vergi.” Yanında sırtı boş, ince bir klasör. Kadının gözü senin gözünü izleyip o boş sırta varıyor. Bir şey demiyor.'],
       [N, 'Duvardaki tek çerçevede bir fotoğraf: bir teknenin güvertesinde saçları uçuşan genç bir kadın, arkada Boğaz. Hangi yaz olduğunu sormuyorsun.'],
       [N, 'Masanın köşesindeki not kâğıtlarının her yaprağında kabartma tek bir harf var: A. Kadın desteyi bir dosyanın altına itiyor.'],
+      [N, 'Perihan Hanım seni süzüyor; önce yüzüne, sonra ayakkabılarındaki kuma.']],
+      next: 'y5kanit' },
+
+    // Mini oyun (kanıt): Perihan, Kenan’ın yerine konuşacak birini görmek istiyor. İcra mesajı d3’te her yolda telefonda.
+    y5kanit: { set: 'avukat_burosu', mood: 'oda', on: ['perihan'], lines: [
+      ['perihan', 'Kenan Bey gelmedi, siz geldiniz. Bu büroya gelen herkes bir şey getirir. Siz ne getirdiniz?']],
+      ipucu: 'Perihan bir avukat. Bir kâğıtta adınızın yazdığını görmek ister; tercihen resmî bir kâğıtta.',
+      oyun: { tur: 'kanit', kim: 'perihan', soru: 'Perihan Hanım’a ne gösteriyorsun?', esyalar: [
+        { id: 'mesaj', ad: 'İcra müdürlüğünün mesajı', t: 'Bu sabah geldi: “Taşınmazda bulunmanız rica olunur. Tahliyeye kalan süre: 7 gün.”', sonuc: 'dogru', tepki: 'Perihan ekrana eğiliyor, gözlüğünü indiriyor. “Taşınmazda bulunmanız rica olunur” diye okuyor. “Demek sizi de muhatap almışlar. Oturun.”' },
+        { id: 'kart', if: 'kart_cepte', ad: 'Islak kartvizit', t: 'Sahilde suyun kenarındaydı. Yeşil mürekkep: “Yarın 09.00. Aslını getirin.”', sonuc: 'dogru', tepki: 'Perihan kendi el yazısına bakıyor ve yüzü bir an kıpırdıyor. “Kenan Bey’e yazmıştım” diyor. “Size ulaşmış. Oturun.”' },
+        { id: 'anahtar', if: 'anahtar', ad: 'Pirinç anahtar', t: 'Boynunda. Başında küçük bir çapa.', sonuc: 'yanlis', tepki: 'Perihan anahtara bakıyor, dokunmuyor. “Anahtar kapı açar” diyor. “Dosya açmaz.”' },
+        { id: 'kum', ad: 'Ayakkabındaki kum', t: 'Sarıyer’den. Gece yarısından beri ayakkabının içinde.', sonuc: 'komik', tepki: 'Ayakkabını silkiyorsun. Perihan halısına dökülen kuma bakıyor, bir şey demiyor. Demesine gerek yok.' }],
+        sonucMetni: { dogru: 'Perihan kalemini kâğıda değdiriyor. Yeşil mürekkep.', yanlis: 'Perihan arkasına yaslanıyor. Saatine bakıyor.', komik: 'Perihan halıya bakıyor. Sonra sana. Saat dokuzu iki geçiyor.' } },
+      choices: [
+        { t: 'Perihan seni muhatap aldı.', to: 'y5kanit_iyi', sonuc: 'dogru', set: 'y5_perihan_ikna', adim: 'y5_kum.perihan' },
+        { t: 'Perihan seni tartmaya devam ediyor.', to: 'y5kanit_kotu', set: 'y5_perihan_mesafe' }] },
+
+    y5kanit_iyi: { set: 'avukat_burosu', mood: 'oda', on: ['perihan'], lines: [
+      [N, 'Perihan masanın öbür yanındaki sandalyeyi kalemle gösteriyor. Sandalye zaten çekilmiş; seni bekliyormuş.']],
+      next: 'd4k' },
+
+    y5kanit_kotu: { set: 'avukat_burosu', mood: 'oda', on: ['perihan'], lines: [
+      [N, 'Perihan bir süre susuyor. Sonra yine de oturmanı işaret ediyor; ayakta kalan müvekkil masraf çıkarır.']],
+      next: 'd4k' },
+
+    d4k: { set: 'avukat_burosu', mood: 'oda', on: ['perihan'], lines: [
       ['perihan', 'Ben Perihan Sayar. On beş yıldır Müzeyyen Hanım’ın işlerine bakarım. Kira, vergi, sigorta. Sizi ilk kez görüyorum. Müzeyyen Hanım sizi bu işlerden uzak tutardı. Kenan Bey’i de tutmak isterdi. Tutamadı.'],
       ['perihan', 'Kenan Bey dün öğlen geldi. Yirmi dakika oturdu. Kartımın arkasına saati ben yazdım. Bir şey getirmesini istedim. Gelmedi.'],
       [N, '“Ne konuştunuz?” diyorsun. Perihan masanın üstündeki kalemlerin yerini değiştirip yeşil olanı en sağa alıyor.'],
       ['perihan', 'Avukatla müvekkilin konuştuğu konuşulmaz. Ama size şu kadarını söyleyeyim: Kenan Bey bir çıkış yolu sordu. Ben de bir çıkış yolu olabilir dedim. O yolun bir kâğıda ihtiyacı vardı.'],
       ['perihan', 'Dün gece de aradı. Dokuzu elli iki geçe. Açmadım. Mesaj bıraktı. Polise söyledim. Size de dinleteyim; siz ailesiniz.'],
       [N, 'Telefonunu masaya koyup hoparlörü açıyor. Önce rüzgâr, sonra telefonun hemen dibinde kırılan bir dalga duyuluyor.'],
-      ['kenan', '“Perihan Hanım. Kenan. Aslını yarın getiremeyeceğim. Biri... Bir dakika.”'],
+      [N, 'Hoparlörden Kenan’ın sesi: “Perihan Hanım. Kenan. Aslını yarın getiremeyeceğim. Biri... Bir dakika.”'],
       [N, 'Bir araba kapısı; başka bir ses mi, rüzgâr mı? Sonra hat kapanıyor. On bir saniye.'],
       [N, 'Kadın mesajı bir daha açmıyor ve sen istemeden ikinci kere dinletmiyor; telefonu ters çevirip masaya koyuyor.'],
       [N, '“Bir kez daha.” Kadın açıyor: rüzgâr, dalga, Kenan, “Biri...” Bu sefer “biri”den sonra bir nefes duyuyorsun. Kenan’ın mı, değil mi? Bilmiyorsun.'],
@@ -176,11 +267,13 @@ export const bolum5 = {
       ['perihan', 'İmzalarsanız bugün dosyayı birlikte açarız. İmzalamazsanız ben açarım, siz koridorda beklersiniz.']],
       ipucu: 'Bir imza bir kapıyı açar. Bu kâğıdın açtığı kapıdan kimlerin geçeceğini şimdi bilemezsin; ama gün bitmeden aynı imzayı bir daha göreceksin.',
       choices: [
-        { t: 'İmzala. Bütün işler için.', to: 'd5', set: 'vekalet_tam', toast: 'Perihan kâğıdı mürekkebi kurumadan çekmeceye koydu.' },
-        { t: 'İmzala ama üstüne kendi elinle yaz: “Yalnızca bu icra dosyası için.”', to: 'd5', set: 'vekalet_dosya', toast: 'Perihan eklediğin satırı okudu. Bir şey demedi.' },
-        { t: 'İmzalama: “Önce dosyayı görelim.”', to: 'd5', set: 'vekalet_yok', toast: 'Perihan kalemi geri aldı ve kapağını kapattı.' }] },
+        { t: 'İmzala. Bütün işler için.', to: 'd5', set: 'vekalet_tam', adim: 'y5_kum.vekalet', toast: 'Perihan kâğıdı mürekkebi kurumadan çekmeceye koydu.' },
+        { t: 'İmzala ama üstüne kendi elinle yaz: “Yalnızca bu icra dosyası için.”', to: 'd5', set: 'vekalet_dosya', adim: 'y5_kum.vekalet', toast: 'Perihan eklediğin satırı okudu. Bir şey demedi.' },
+        { t: 'İmzalama: “Önce dosyayı görelim.”', to: 'd5', set: 'vekalet_yok', adim: 'y5_kum.vekalet', toast: 'Perihan kalemi geri aldı ve kapağını kapattı.' }] },
 
     d5: { set: 'avukat_burosu', mood: 'oda', on: ['perihan'], lines: [
+      ['perihan', 'Mesajı gösterdiniz; taşınmazda bulunacaksınız. O zaman bu kâğıdın altındaki ad da sizin.', 'y5_perihan_ikna'],
+      [N, 'Perihan kâğıdı sana çeviriyor ama kalemi elinden bırakmıyor. Kenan’ın yerine gelen birine yarım güveniyor.', 'y5_perihan_mesafe'],
       [N, 'Perihan kâğıdı çekmeceye koyup kilitliyor, anahtarı ceketinin cebine atıyor ve saatine bakıyor.', 'vekalet_tam'],
       ['perihan', 'Güzel. Artık sizin adınıza konuşabilirim. Her yerde.', 'vekalet_tam'],
       [N, 'Eklediğin satırı, “Yalnızca bu icra dosyası için,” dudakları kıpırdayarak bir daha okuyor ve kâğıdı dosyaya koyuyor.', 'vekalet_dosya'],
@@ -191,6 +284,7 @@ export const bolum5 = {
       ['perihan', 'Şimdi. Kenan Bey’e “aslını getirin” dedim. Tapunun aslını. Mahzende bulduğunuz kâğıdı. Kenan Bey bana dün anlattı. Rıfat Efendi adına bir tapu.'],
       ['perihan', 'O kâğıt bu dosyanın kalbi. Yalı kâğıtta kimin, ben bilmeliyim. Mahkemeden önce ben.'],
       ['perihan', 'Size kısaca anlatayım. Banka parasını istiyor; yalıyı satıp alacak. Yedi gün sonra kapıya bir çilingir, iki polis ve bir nakliye kamyonu gelir. Bu işin şakası yok. Kimse ağlayan yaşlı kadına bakıp vazgeçmez.'],
+      [N, 'Perihan saatine bakıyor; erkek saati bileğinde tıkırdıyor. Konuşurken bir an bile durmuyor, ama saati duruyor gibi.'],
       ['perihan', 'Yedi günde ya parayı bulursunuz ya da dosyada bir delik. Para yok, biliyorum. Kenan Bey’in şirketinin hesaplarını gördüm. Geriye delik kalıyor.'],
       [N, 'Delik. Kadın bu kelimeyi söylerken gözü bir an rafın en üstündeki sırtı boş klasöre kayıp sana dönüyor.'],
       [N, 'Sana “babaanneme söyleme” diyen Kenan dün öğlen buraya gelip mahzeni bu kadına anlatmış.'],
@@ -203,13 +297,13 @@ export const bolum5 = {
       [N, 'Kadın ellerini masanın üstünde birleştirip bekliyor; erkek saati bileğinde tıkırdıyor. Telefonu bir daha titriyor, “N.A.,” ve bu sefer ters çeviriyor.']],
       ipucu: 'Tapunun aslı kimin elindeyse, akşam yalıda o konuşacak. Bir kâğıdı emanet etmek, sesini de emanet etmektir.',
       choices: [
-        { t: 'Tapuyu iç cebinden çıkar, masaya koy.', to: 'd6', if: '!kagit_haticede', set: 'tapu_perihanda', guven: { hatice: -1 }, toast: 'Perihan tapuyu okumadı. Önce imzalarına baktı.' },
-        { t: '“Aslı bende kalacak. Fotokopisini çekin.”', to: 'd6', if: '!kagit_haticede', set: 'tapu_sakli', toast: 'Fotokopi makinesi ısınana kadar Perihan bir şey demedi.' },
-        { t: '“Tapu Hatice Kalfa’da. Ona sormadan bir şey söyleyemem.”', to: 'd6', if: 'kagit_haticede', set: 'tapu_haticeye', guven: { hatice: +1 }, toast: 'Perihan, Hatice’nin adını not etti.' },
-        { t: 'Yalan söyle: “Hangi tapu? Kenan size masal anlatmış.”', to: 'd6', set: 'tapu_inkar', guven: { kenan: -1 }, toast: 'Perihan gülümsedi. Bir sonraki soruyu sormadı.' }] },
+        { t: 'Tapuyu iç cebinden çıkar, masaya koy.', to: 'd6', if: '!kagit_haticede', set: 'tapu_perihanda', adim: 'y5_kum.tapu', guven: { hatice: -1 }, toast: 'Perihan tapuyu okumadı. Önce imzalarına baktı.' },
+        { t: '“Aslı bende kalacak. Fotokopisini çekin.”', to: 'd6', if: '!kagit_haticede', set: 'tapu_sakli', adim: 'y5_kum.tapu', toast: 'Fotokopi makinesi ısınana kadar Perihan bir şey demedi.' },
+        { t: '“Tapu Hatice Kalfa’da. Ona sormadan bir şey söyleyemem.”', to: 'd6', if: 'kagit_haticede', set: 'tapu_haticeye', adim: 'y5_kum.tapu', guven: { hatice: +1 }, toast: 'Perihan, Hatice’nin adını not etti.' },
+        { t: 'Yalan söyle: “Hangi tapu? Kenan size masal anlatmış.”', to: 'd6', set: 'tapu_inkar', adim: 'y5_kum.tapu', guven: { kenan: -1 }, toast: 'Perihan gülümsedi. Bir sonraki soruyu sormadı.' }] },
 
     // ---------- İcra dairesi ----------
-    d6: { set: 'resmi_daire', bolum: 'Çağlayan · İcra dairesi · 11.40', mood: 'hastane', on: ['perihan'], lines: [
+    d6: { set: 'resmi_daire', bolum: 'Çağlayan · İcra dairesi · 11.40', mood: 'hastane', on: ['perihan'], sure: 10, lines: [
       [N, 'Perihan tapuyu açıp okumadan önce alttaki imzalara bakıyor, sonra katlayıp çantasına koyuyor ve fermuarı çekiyor. “Akşam getiririm” diyor.', 'tapu_perihanda'],
       [N, 'Fotokopi makinesi tapuyu ağır ağır yutup geri veriyor ve aslı yine iç cebine giriyor. Perihan kopyayı çantasına koyarken köşesini kıvırıyor.', 'tapu_sakli'],
       [N, 'Perihan Hatice’nin adını defterine yazıp altını bir kere, sonra bir kere daha çiziyor.', 'tapu_haticeye'],
@@ -245,9 +339,9 @@ export const bolum5 = {
 
       ipucu: 'Bu satırın kimin elinden çıktığını akşam biri imzasıyla söyleyecek. Şimdi gördüğün ya da söylediğin, o anı değiştirecek.',
       choices: [
-        { t: 'Telefonunla fotokopinin fotoğrafını çek. Satırın harflerine yaklaş.', to: 'd7', set: 'senet_foto', toast: 'Fotoğrafta satırın mürekkebi imzanınkinden bir ton koyu.' },
-        { t: 'Perihan’a söyle: “O boşluğa bir çizgi çekilmişti. Biliyorum.”', to: 'd7', if: 'senet_cizdi', set: 'cizgi_soylendi', toast: 'Perihan sana uzun uzun baktı. “Nereden?” dedi.' },
-        { t: 'Bir şey söyleme. Dosyayı Perihan’a geri it.', to: 'd7', set: 'senet_sustun', guven: { kenan: +1 }, toast: 'Perihan dosyayı lastikledi. Fotokopi en üstte kaldı.' }] },
+        { t: 'Telefonunla fotokopinin fotoğrafını çek. Satırın harflerine yaklaş.', to: 'd7', set: 'senet_foto', adim: 'y5_kum.senet', toast: 'Fotoğrafta satırın mürekkebi imzanınkinden bir ton koyu.' },
+        { t: 'Perihan’a söyle: “O boşluğa bir çizgi çekilmişti. Biliyorum.”', to: 'd7', if: 'senet_cizdi', set: 'cizgi_soylendi', adim: 'y5_kum.senet', toast: 'Perihan sana uzun uzun baktı. “Nereden?” dedi.' },
+        { t: 'Bir şey söyleme. Dosyayı Perihan’a geri it.', to: 'd7', set: 'senet_sustun', adim: 'y5_kum.senet', varsayilan: true, guven: { kenan: +1 }, toast: 'Perihan dosyayı lastikledi. Fotokopi en üstte kaldı.' }] },
 
     d7: { set: 'resmi_daire', mood: 'hastane', on: ['perihan', 'selim'], lines: [
       [N, 'Telefonu fotokopiye yaklaştırınca ekranda harfler büyüyor: “Kabul ve taahhüt eder.” Satırın mürekkebi, fotokopide bile imzanınkinden bir ton koyu.', 'senet_foto'],
@@ -276,12 +370,12 @@ export const bolum5 = {
       [N, 'Avukatlar icra müdürünün odasına yürüyor ve Selim onların bir adım arkasında kapının eşiğinde duruyor. Dönüp bakacak mı?']],
       ipucu: 'Selim akşam bir kâğıt imzalayacak. Ona şimdi ne verdiğin, imzayı atarken aklından neyin geçeceğini değiştirebilir.',
       choices: [
-        { t: 'Kapının önüne yürü: “O satırı kim yazdı Selim?”', to: 'd8', set: 'selime_soru', toast: 'Avukatlardan biri araya girdi. Selim sözünü kesmesine izin verdi.' },
-        { t: 'Ona doğru yürü. Bir şey sorma. Yalnızca elini tut.', to: 'd8', if: 'selim', set: 'selim_el', guven: { selim: +1 }, toast: 'Selim elini çekmedi. Bırakan sen oldun.' },
-        { t: 'Arkanı dön. Asansöre yürü.', to: 'd8', set: 'selimden_kactin', guven: { selim: -1 }, toast: 'Asansörün kapısı kapanırken Selim hâlâ eşikteydi.' }] },
+        { t: 'Kapının önüne yürü: “O satırı kim yazdı Selim?”', to: 'd8', set: 'selime_soru', adim: 'y5_yan.selim', toast: 'Avukatlardan biri araya girdi. Selim sözünü kesmesine izin verdi.' },
+        { t: 'Ona doğru yürü. Bir şey sorma. Yalnızca elini tut.', to: 'd8', if: 'selim', set: 'selim_el', adim: 'y5_yan.selim', guven: { selim: +1 }, toast: 'Selim elini çekmedi. Bırakan sen oldun.' },
+        { t: 'Arkanı dön. Asansöre yürü.', to: 'd8', set: 'selimden_kactin', adim: 'y5_yan.selim', guven: { selim: -1 }, toast: 'Asansörün kapısı kapanırken Selim hâlâ eşikteydi.' }] },
 
     // ---------- Tapu müdürlüğü: bilgi kırılması ----------
-    d8: { set: 'resmi_daire', bolum: 'Beşiktaş · Tapu müdürlüğü · 14.10', mood: 'hastane', on: ['perihan'], lines: [
+    d8: { set: 'resmi_daire', bolum: 'Beşiktaş · Tapu müdürlüğü · 14.10', mood: 'hastane', on: ['perihan', 'selim?selime_soru'], lines: [
       ['selim', 'Ben yazmadım.', 'selime_soru'],
       [N, 'Selim bunu kapının eşiğinden, avukatın omzunun üstünden söylüyor ve kim yazdı diye sormana fırsat kalmadan kapı kapanıyor.', 'selime_soru'],
       [N, 'Selim’in soğuk eli bir an seninkini sıkıp gevşiyor ve bırakan sen oluyorsun. Kapı kapanıyor; arkasından Selim’e ait olmayan bir kahkaha geliyor.', 'selim_el'],
@@ -318,6 +412,7 @@ export const bolum5 = {
       ['perihan', 'Evet. Benim imzam.'],
       ['perihan', 'Rıfat Efendi 2004 martında büroma geldi. Ben o zaman yirmi beş yaşındaydım; levhamın pirinci daha kararmamıştı. Takım elbiseyle geldi. Ceketi ona büyüktü.'],
       ['perihan', '“Bir gün bu evin bir işi olur” dedi. “Ben olmam. Sen yaparsın.” Genel bir vekâlet. Kime, neden, söylemedi. Ücretini nakit ödedi. Bozuk paraya kadar.'],
+      [N, 'Gişedeki memur başını kaldırmıyor. Perihan’ın sesi bir kat alçalıyor; yeşil mürekkepli kalemi çantasının ağzında.'],
       ['perihan', 'Bir ay sonra öldü. Vekâlet ölümle biter. Bunu da biliyorum. On ay önce Kenan Bey geldi; banka on gün süre vermişti. Tapuda kimse nüfusa bakmadı. Ben de bakmalarını istemedim.'],
       ['perihan', 'Bu sabah size yalan söyledim. Kenan Bey’e söz vermiştim. Kimse bilmeyecekti.'],
       [N, 'Kenan’a söz vermiş, Kenan da senden söz istemişti. Bu evde herkes birine söz veriyor ve kimse kimseye bir şey söylemiyor; bir söz bankası kurulsa iflas etmezdi.'],
@@ -329,9 +424,9 @@ export const bolum5 = {
       [N, 'Cümleyi bitirmeden sana bakıyor. Sen kimin adını söyleyeceğini biliyorsun, o da biliyor; hangisi önce söyleyecek?']],
       ipucu: 'Bu imzayı bilen herkes artık seninle aynı yükü taşıyacak. Kime söylediğin, ya da söylemediğin, akşam masada kimin susacağını belirler.',
       choices: [
-        { t: '“Bu sabah bana yalan söylediniz. Başka neyi söylemediniz?”', to: 'd9', set: 'imza_soruldu', toast: 'Perihan saatine baktı. Cevap vermedi.' },
-        { t: 'Bir şey söyleme. Perihan lavaboya gidince akit tablosunun fotoğrafını çek.', to: 'd9', set: 'suret_alindi', toast: 'Gişedeki memur gördü. Görmemiş gibi yaptı.' },
-        { t: 'Koridora çık, Hatice’yi ara: “Mart 2004’te Rıfat Efendi şehre indi mi?”', to: 'd9', set: 'hatice_mart', guven: { hatice: +1 }, toast: 'Hatice uzun süre sustu. Sonra hatırladı.' }] },
+        { t: '“Bu sabah bana yalan söylediniz. Başka neyi söylemediniz?”', to: 'd9', set: 'imza_soruldu', adim: 'y5_kum.tapukayit', toast: 'Perihan saatine baktı. Cevap vermedi.' },
+        { t: 'Bir şey söyleme. Perihan lavaboya gidince akit tablosunun fotoğrafını çek.', to: 'd9', set: 'suret_alindi', adim: 'y5_kum.tapukayit', toast: 'Gişedeki memur gördü. Görmemiş gibi yaptı.' },
+        { t: 'Koridora çık, Hatice’yi ara: “Mart 2004’te Rıfat Efendi şehre indi mi?”', to: 'd9', set: 'hatice_mart', adim: 'y5_kum.tapukayit', guven: { hatice: +1 }, toast: 'Hatice uzun süre sustu. Sonra hatırladı.' }] },
 
     d9: { set: 'resmi_daire', bolum: 'Öğleden sonra', mood: 'hastane', on: ['perihan'], lines: [
       ['perihan', 'Siz bu dosyada müvekkilsiniz. Müvekkil sorar, avukat cevap verir. Ama her soruya değil. Bugün değil.', 'imza_soruldu'],
@@ -339,11 +434,37 @@ export const bolum5 = {
       [N, 'Perihan elleri ıslak, kâğıt havlu bulamamış, lavabodan dönüyor. Dosya gişede, aynı yerde ve senin telefonunda artık bir sayfa daha var.', 'suret_alindi'],
       [N, 'Memur dosyayı kaldırırken göz kırpmadan sana bakıyor, bir şey de demeden dosyayı rafa koyuyor.', 'suret_alindi'],
       [N, 'Koridorun tek penceresi bir otoparka bakıyor. Hatice ikinci çalışta, babaannenin odasından fısıldayarak açıyor.', 'hatice_mart'],
-      ['hatice', 'Mart. Evet. Bir sabah takım elbisesini giydi. Hiç giymezdi; düğünden kalmaydı. Kravatı bağlayamadı. Ben bağladım. “Şehre iniyorum” dedi. “Bir işim var.”', 'hatice_mart'],
-      ['hatice', 'Akşam döndü. Ayakkabıları çamurluydu. “Hallettim” dedi. Ne halletti, sormadım. Babam bir şey söylemediyse sorulmazdı. Neden soruyorsun {kh}?', 'hatice_mart'],
+      [N, 'Hatice telefonda: “Mart. Evet. Bir sabah takım elbisesini giydi. Hiç giymezdi; düğünden kalmaydı. Kravatı bağlayamadı. Ben bağladım. “Şehre iniyorum” dedi. “Bir işim var.””', 'hatice_mart'],
+      [N, 'Hatice telefonda: “Akşam döndü. Ayakkabıları çamurluydu. “Hallettim” dedi. Ne halletti, sormadım. Babam bir şey söylemediyse sorulmazdı. Neden soruyorsun {kh}?”', 'hatice_mart'],
       [N, 'Ne diyeceğini bilemeyip “Sonra anlatırım” diyorsun. Hatice bir süre susuyor: “Sen de mi?” Kapatmıyor, sen de kapatmıyorsun.', 'hatice_mart'],
-      ['hatice', 'Bir şey daha. Kenan Bey’in ayakkabıları. Kırk bir numara. Ben boyarım. Polis sorar diye düşündüm.', 'hatice_mart'],
+      [N, 'Hatice telefonda: “Bir şey daha. Kenan Bey’in ayakkabıları. Kırk bir numara. Ben boyarım. Polis sorar diye düşündüm.”', 'hatice_mart'],
       [N, 'Kırk bir. Yola çıkan izler derin ve büyüktü; peki suyun kenarında biten izler hangisiydi, hangisi kırk bir?', 'hatice_mart'],
+      [N, 'Perihan’ın arabası Beşiktaş’tan çıkarken konuşmuyor. Sen cebindeki buruşuk kâğıda tarihleri yazıyorsun; akşam bir memurun önünde ağzından doğru sırayla çıksınlar.']],
+      next: 'y5sira' },
+
+    // Mini oyun (sıra, belgelerden zaman çizelgesi): bugün görülen kâğıtlardaki tarihler.
+    y5sira: { set: 'sokak', on: ['perihan'], lines: [
+      [N, 'Tapu dökümünde bir satır, ödeme defterinde bir makbuz, akit tablosunda bir imza. Hepsinin bir tarihi var.'],
+      ['perihan', 'Tarih sayıyorsunuz. Dudaklarınız kıpırdıyor. Mahkemede tarihler sesli sayılır, bilmiş olun.'],
+      [N, 'Perihan bunu söylerken vitesi değiştiriyor; sana bakmıyor. Arabanın içi yeşil mürekkep ve deri kokuyor.']],
+      ipucu: 'Rıfat’ın yolu Kasım 1984’te başlıyor. Son makbuzla ipotek arasında bir gün var. Ölüm ondan bir ay sonra. Kenan’ın borcu en yakın olanı.',
+      oyun: { tur: 'sira', soru: 'Bugün gördüğün kâğıtlardaki tarihleri sırala.', hata: 3,
+        kartlar: ['Kasım 1984: Rıfat ilk taksiti Kumkapı’ya götürüyor', '1 Mart 2004: defterdeki son makbuz', '2 Mart 2004: ipotek, Rıfat’ın vekâletiyle', 'Nisan 2004: Rıfat kulübede ölüyor', 'Sekiz ay önce: Kenan Bekir’den borç alıyor'],
+        sonucMetni: { dogru: 'Kâğıtta beş satır, alt alta. Bir günlük boşluk iki satırın arasında parlıyor.', yanlis: 'Kâğıtta oklar birbirine giriyor. Ölüm ipotekten önce mi, sonra mı? Bir daha sayıyorsun.' } },
+      choices: [
+        { t: 'Tarihleri sıraladın.', to: 'y5sira_iyi', sonuc: 'dogru', set: 'y5_tarih_dogru', adim: 'y5_kum.tapukayit' },
+        { t: 'Tarihler karıştı.', to: 'y5sira_kotu', set: 'y5_tarih_karisik' }] },
+
+    y5sira_iyi: { set: 'sokak', on: ['perihan'], lines: [
+      [N, 'Kâğıdı katlıyorsun. Perihan göz ucuyla bakıyor; gördüğü satırlar onu güldürmüyor.'],
+      ['perihan', 'İyi saymışsınız. Keşke ben bu kadar iyi saymasaydım.']],
+      next: 'd9m' },
+
+    y5sira_kotu: { set: 'sokak', on: ['perihan'], lines: [
+      [N, 'Kâğıtta oklar birbirine giriyor. Perihan kırmızı ışıkta duruyor, bir şey söylemek istiyor, söylemiyor.']],
+      next: 'd9m' },
+
+    d9m: { set: 'yali', on: [], lines: [
       [N, 'Perihan seni yalının yokuşunda bırakıp “Altıda buradayım. Tapuyu getiririm” diyor ve arabası tapuyla birlikte gidiyor.', 'tapu_perihanda'],
       [N, 'Perihan seni yokuşta bırakıyor: “Altıda buradayım.” Motoru kapatmadan ekliyor: “Bugün gördüğünüzü kimseye söylemeyin. Kendi iyiliğiniz için.”', '!tapu_perihanda'],
       [N, 'Yalı boş ve holde ayakkabılarını çıkarmıyorsun. Salondaki masanın on iki sandalyesini sayıyorsun; akşam kaç tanesi dolacak?'],
@@ -352,13 +473,16 @@ export const bolum5 = {
       [N, 'Hatice’yi arıyorsun, banko açıyor: “Hatice Hanım hastanın yanında, telefonunu kapattı.” Not bırakmıyorsun.', 'hatice<3'],
       [N, 'Hatice arıyor, sesi yorgun: “Hanımım uyuyor. Elini tuttum, sıktı. Bir kere. Doktor ‘refleks’ dedi. Ben refleks bilmem.” Kenan’ı soruyor, söylüyorsun. Hatta sadece monitörün sesi kalıyor.', 'hatice>=3'],
       [N, 'Selim’i arıyorsun; çalıyor, çalıyor, açılmıyor. Sonra bir mesaj geliyor: “Toplantıdayım. Akşam görüşürüz.” Akşam, bir tutanağın başında.', 'selim'],
+      [N, 'Hatice’nin sabahki mesajı hâlâ ekranda: “Hanımım sorarsa arıyoruz diyeceğim. Doğruyu.” Bugün kimse sormadı.', 'y5_hatice_dogru'],
+      [N, 'Hatice’nin sabahki mesajı hâlâ ekranda: “Kenan Bey toplantıda diyeceğim.” Bütün gün süren bir toplantı.', 'y5_hatice_yalan'],
+      [N, 'Hatice öğlen bir fotoğraf daha atmış: aynı el, aynı avuç. Altında tek kelime: “Tutuyorum.”', 'y5_hatice_el'],
       [N, 'Saat dördü geçiyor ve telefonun çalıyor: Komiser Tuncay.'],
-      ['komiser', 'Bekir’i getirttik. Dün gece onda Kumkapı’da bir kahvedeymiş. Yirmi kişi görmüş. Yirmisi de aynı cümleyi kurdu. Kelimesi kelimesine. Bu beni rahatlatmadı.', 'sahil_bekir'],
-      ['komiser', 'Size selam söyledi. “Akşam gelmeyeceğim, söyleyin” dedi. “Evde misafir var, ayıp olur.” Hangi misafir, onu da biliyor.', 'sahil_bekir'],
-      ['komiser', 'Telefonunun dökümü geldi. Son aradığı numara bir avukatın. Ondan önce, akşam dokuzda, bir de kontörlü bir hat. Sahibi yok. Bana bir şey söylemediniz. Söyleyecek misiniz?', 'sahil_sustun'],
-      ['komiser', 'Kameraya baktım. Üç ay, hemen her gece. İkiyi on geçe geliyor. Hep aynı arabanın yanına park ediyor. Gri bir araba. Plakası çamurlu. Kimse inmiyor. Bir saat oturuyorlar. Sonra gri araba gidiyor.', 'sahil_otopark'],
-      ['komiser', 'Dün gece de geldi mi? Geldi. Ama dün gece saat onda. Kamera on biri çeyrek geçe kapanmış. Elektrik. Belediyeye dördüncü kere yazacağım.', 'sahil_otopark'],
-      ['komiser', 'Sahil güvenlik sabaha kadar taradı, öğlene kadar taradı. Bir şey yok. Bu iyi haber de olabilir. Bir şey daha: yola çıkan izler kırk üç numara. Ağabeyiniz kaç giyerdi, öğrendiniz mi?'],
+      [N, 'Komiser telefonda: “Bekir’i getirttik. Dün gece onda Kumkapı’da bir kahvedeymiş. Yirmi kişi görmüş. Yirmisi de aynı cümleyi kurdu. Kelimesi kelimesine. Bu beni rahatlatmadı.”', 'sahil_bekir'],
+      [N, 'Komiser telefonda: “Size selam söyledi. “Akşam gelmeyeceğim, söyleyin” dedi. “Evde misafir var, ayıp olur.” Hangi misafir, onu da biliyor.”', 'sahil_bekir'],
+      [N, 'Komiser telefonda: “Telefonunun dökümü geldi. Son aradığı numara bir avukatın. Ondan önce, akşam dokuzda, bir de kontörlü bir hat. Sahibi yok. Bana bir şey söylemediniz. Söyleyecek misiniz?”', 'sahil_sustun'],
+      [N, 'Komiser telefonda: “Kameraya baktım. Üç ay, hemen her gece. İkiyi on geçe geliyor. Hep aynı arabanın yanına park ediyor. Gri bir araba. Plakası çamurlu. Kimse inmiyor. Bir saat oturuyorlar. Sonra gri araba gidiyor.”', 'sahil_otopark'],
+      [N, 'Komiser telefonda: “Dün gece de geldi mi? Geldi. Ama dün gece saat onda. Kamera on biri çeyrek geçe kapanmış. Elektrik. Belediyeye dördüncü kere yazacağım.”', 'sahil_otopark'],
+      [N, 'Komiser telefonda: “Sahil güvenlik sabaha kadar taradı, öğlene kadar taradı. Bir şey yok. Bu iyi haber de olabilir. Bir şey daha: yola çıkan izler kırk üç numara. Ağabeyiniz kaç giyerdi, öğrendiniz mi?”'],
       [N, '“Kırk bir” diyorsun. Komiser bir süre susup “Peki” diyor ve kalemin kâğıda sürtündüğünü duyuyorsun.', 'hatice_mart'],
       [N, 'İkinci kere “Bilmiyorum” diyorsun ve komiser bu sefer hiçbir şey demiyor.', '!hatice_mart'],
       [N, 'Kenan’ın sesi kulağında: “Aslını yarın getiremeyeceğim. Biri...” Biri kim; kırk üç numara giyen biri mi?'],
@@ -367,6 +491,34 @@ export const bolum5 = {
       [N, 'Telefonu kapatıyorsun. Yokuşun başında, bahçe kapısının önünde motoru çalışan, camları koyu siyah bir araba duruyor; saat beşe on var.', 'borc_sende'],
       [N, 'Bahçe kapısında siyah bir araba. Bekir “yarın akşam” demişti: “Nerede olacağınızı ben bilirim.” Kenan’ın nerede olduğunu biliyor mu?', 'kenan_yalniz'],
       [N, 'Bahçe kapısı boş; Bekir bir hafta demişti ve bugün haftanın ikinci günü. Kapının önündeki çakıllarda dünkü izmarit hâlâ duruyor.', 'bekir_sure'],
+      [N, 'Saat beşi çeyrek geçiyor. Altıda bir yabancı bu salonu sayacak. Ondan önce sen say.']],
+      next: 'y5ara' },
+
+    // Mini oyun (ara): tespitten önce yalının salonu.
+    y5ara: { set: 'yali', mood: 'gergin', on: [], lines: [
+      [N, 'Salon boş. Tutanağa her şey bir satır olacak: avize, sandalye, perde. Ama her satırın bir hikâyesi var.']],
+      ipucu: 'Babaannen bu salonu sayarken avizeden başlardı. Sonra kendi sandalyesine, en son dedenin penceresine bakardı.',
+      oyun: { tur: 'ara', soru: 'Memur gelmeden salonun hatırasını kendin say.', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'avize', ad: 'Avize', t: 'Kırk sekiz mum. Her yılbaşı bir adam yakardı, babaannen sayardı. Tutanağa “avize, bir adet” yazılacak.' },
+          { yer: 'sandalye', ad: 'Babaannenin sandalyesi', t: 'Minderdeki çöküntü düzelmemiş. Sandalyeyi masaya bir parmak itiyorsun. Tutanakta on iki sandalyeden biri olacak.' },
+          { yer: 'sol_pencere', ad: 'Pencere', t: 'Pervazda dedenin pirinç dürbünü, iskeleye çevrili. Kimse çevirmemiş, kimse geri çevirmemiş.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının saçakları taranmış. Hatice tarar. Hatice yok; saçaklar yine de düz.' },
+          { yer: 'parke', ad: 'Parke', bos: true, t: 'Parkede dünden kalma çakıl tozu. Kimse silmemiş. Silersen bir gün daha geçmiş olacak.' }],
+        sonucMetni: { tamam: 'Kırk sekiz mum, bir minder, bir dürbün. Salonu sen saydın; memur ancak yazacak.', eksik: 'Salon sana sırtını dönmüş gibi. Saat beşe yirmi var.' } },
+      choices: [
+        { t: 'Salonu kendin saydın.', to: 'y5ara_iyi', sonuc: 'tamam', set: 'y5_salon_tam', adim: 'y5_kum.salon' },
+        { t: 'Salonun yarısını saydın.', to: 'y5ara_kotu', set: 'y5_salon_eksik' }] },
+
+    y5ara_iyi: { set: 'yali', mood: 'gergin', on: [], lines: [
+      [N, 'Dürbünü iskeleden çevirmiyorsun. Kenan dönerse oradan döner.']],
+      next: 'd9k' },
+
+    y5ara_kotu: { set: 'yali', mood: 'gergin', on: [], lines: [
+      [N, 'Avizenin altında durup yukarı bakıyorsun. Mumları saymaya başlıyorsun, on birde şaşırıyorsun.']],
+      next: 'd9k' },
+
+    d9k: { set: 'yali', mood: 'gergin', on: [], lines: [
       [N, 'Hol aynasında yüzün: dünkü gömlek, sabahki kum, öğlenki floresan. Sabah Kenan’a içinden “tıraşsız” demiştin. Şimdi sen öylesin.'],
       [N, 'Nevzat’ın imzasız teklifine bir daha bakıyorsun: bir yıl yalıda misafir olarak kalmak. Kâğıdın kenarı çantada yumuşamış.', 'nevzat_oyala'],
       [N, 'Babaannenin odasında yatağın kenarına oturuyorsun. Komodindeki mor, lavanta kokulu kâğıtlardan birini koklayıp yerine koyuyor, desteyi hizalıyorsun.'],
@@ -378,8 +530,12 @@ export const bolum5 = {
       [N, 'İcra müdürlüğünün beyaz arabası yokuşu çıkınca siyah araba geri geri gidiyor; Bekir icranın olduğu yerde durmaz.', 'borc_sende'],
       [N, 'Siyah araba beyaz arabayı görünce çakılları sıçratmadan yavaşça gidiyor. Camı bir parmak iniyor, bir öksürük geliyor ve cam kapanıyor.', 'kenan_yalniz'],
       [N, 'Önce dosyası ve çantasıyla küçük, tıknaz bir kadın geliyor: icra memuru. Ayakkabılarını kapıda çıkarmaya kalkıyor; “Gerek yok” diyorsun, yine de çıkarıyor.'],
+      ['perihan', 'Tarihleri sıraya koymuşsunuz, yüzünüzden belli. Memur sorarsa öyle söyleyin. Sesli.', 'y5_tarih_dogru'],
+      [N, 'Cebindeki kâğıtta tarihler hâlâ birbirine girmiş. Memur sorarsa hangisini önce söyleyeceksin?', 'y5_tarih_karisik'],
       ['memur', 'Nurten. İcra memuruyum. Korkmayın {Kh}, bugün kimseyi çıkarmıyoruz. Bakacağız, yazacağız. Kim oturuyor, hangi oda kimin. Sonra bir beyan alacağız. Sonra gideceğim.'],
       [N, 'Odaları birlikte geziyorsunuz; memur her kapıda bir adım girip çıkıyor. Babaannenin odasında komodindeki mor kâğıtlara dokunmadan bakıyor: “Hanımefendi hastanede mi? Geçmiş olsun.” Yazıyor.'],
+      ['memur', 'Avize, kristal, bir adet. Kaç mumu var? Kırk sekiz mi? Siz saymışsınız; ben de öyle yazıyorum.', 'y5_salon_tam'],
+      [N, 'Memur salonda “avize, bir adet” yazıyor. Kaç mumu olduğunu sormuyor; sen de bilmiyorsun.', 'y5_salon_eksik'],
       [N, 'Kenan’ın odasında: “Bu oda?” “Ağabeyimin.” “Kendisi nerede?” Cevap yok. Memur bekleyip “bulunmadı” yazıyor; kalemi o kelimede bir an duruyor.'],
       [N, 'Altıyı iki geçe iki araba arka arkaya yokuşu çıkıyor. Birinden Perihan, öbüründen bastonuyla Nevzat Arslan ve deri dosyası koltuğunun altında Selim.'],
       [N, 'İki araba aynı dakikada gelmiş; yokuşun dibinde birbirini mi beklediler, yoksa tesadüf mü? Perihan arabasını kilitlerken Nevzat ona başıyla selam veriyor.'],
@@ -415,10 +571,10 @@ export const bolum5 = {
       [N, 'Herkes sana bakıyor, Perihan bile; onun sana söylemesi gereken şeyi senden beklediği belli. Ne yapıyorsun?']],
       ipucu: 'Bu tutanağa ne geçerse yalının dosyasında yıllarca kalacak. Masaya koyduğun şey, Nevzat’ın yüzünde bir şeyi değiştirebilir; Perihan’ın yüzünde başka bir şeyi.',
       choices: [
-        { t: 'Rıfat’ın ödeme defterini memurun önüne koy: “Bu yalının parası yirmi yıl boyunca Kumkapı’ya ödendi. Size değil.”', to: 'd11', if: 'odeme_defteri', set: 'defter_tutanakta', guven: { hatice: -1, kenan: +1 }, toast: 'Memur defterin kapağını tutanağa “siyah muşamba defter” diye yazdı.' },
-        { t: 'Telefonu memura uzat: “Bu evin ipoteği ölü bir adamın vekâletiyle kurulmuş. Fotoğrafı bende.”', to: 'd11', if: 'suret_alindi', set: 'ipotek_tutanakta', toast: 'Perihan’ın kalemi masaya düştü.' },
-        { t: '“Avukatım konuşsun.” Perihan’a dön.', to: 'd11', set: 'perihan_konustu', toast: 'Perihan konuştu. Uzun konuştu. İpotek kelimesini bir kere bile söylemedi.' },
-        { t: 'Nevzat’a dön: “Bu satırı kim yazdı?”', to: 'd11', set: 'nevzata_soru', toast: 'Nevzat gülümsedi. Bu, cevaptan daha uzun sürdü.' }] },
+        { t: 'Rıfat’ın ödeme defterini memurun önüne koy: “Bu yalının parası yirmi yıl boyunca Kumkapı’ya ödendi. Size değil.”', to: 'd11', if: 'odeme_defteri', set: 'defter_tutanakta', adim: 'y5_kum.tutanak', guven: { hatice: -1, kenan: +1 }, toast: 'Memur defterin kapağını tutanağa “siyah muşamba defter” diye yazdı.' },
+        { t: 'Telefonu memura uzat: “Bu evin ipoteği ölü bir adamın vekâletiyle kurulmuş. Fotoğrafı bende.”', to: 'd11', if: 'suret_alindi', set: 'ipotek_tutanakta', adim: 'y5_kum.tutanak', toast: 'Perihan’ın kalemi masaya düştü.' },
+        { t: '“Avukatım konuşsun.” Perihan’a dön.', to: 'd11', set: 'perihan_konustu', adim: 'y5_kum.tutanak', toast: 'Perihan konuştu. Uzun konuştu. İpotek kelimesini bir kere bile söylemedi.' },
+        { t: 'Nevzat’a dön: “Bu satırı kim yazdı?”', to: 'd11', set: 'nevzata_soru', adim: 'y5_kum.tutanak', toast: 'Nevzat gülümsedi. Bu, cevaptan daha uzun sürdü.' }] },
 
     d11: { set: 'yali', mood: 'gergin', on: ['memur', 'nevzat', 'selim', 'perihan'], lines: [
       [N, 'Memur defteri açıp sayfaları çeviriyor; her sayfada bir tarih, bir rakam, bir imza. Sona gelince yazmayı bırakıp bir süre bakıyor.', 'defter_tutanakta'],
@@ -453,9 +609,9 @@ export const bolum5 = {
       [N, 'Selim bir an başını kaldırıyor. Sana bakacak mı?']],
       ipucu: 'Selim imzayı atacak. Ama bir imzanın neye atıldığını atan kişiden başka kimse bilmez. Ona şimdi bıraktığın şey, yarın onu bulup bulamayacağını belirler.',
       choices: [
-        { t: '“Selim. Bana bak. Sonra imzala.”', to: 'd12', set: 'selime_bak', guven: { selim: +1 }, toast: 'Selim baktı. Kalemi bırakmadı.' },
-        { t: 'Memura dön: “Satırın altındaki çizgiyi de tutanağa yazın.”', to: 'd12', if: 'senet_cizdi', set: 'cizgi_tutanakta', toast: 'Memur senedi lambanın ışığına tuttu.' },
-        { t: 'Pencereye dön. Arkanı ona ver.', to: 'd12', set: 'selime_sirt', guven: { selim: -1 }, toast: 'Kalemin kâğıda değdiğini sesinden duydun.' }] },
+        { t: '“Selim. Bana bak. Sonra imzala.”', to: 'd12', set: 'selime_bak', adim: 'y5_yan.son', guven: { selim: +1 }, toast: 'Selim baktı. Kalemi bırakmadı.' },
+        { t: 'Memura dön: “Satırın altındaki çizgiyi de tutanağa yazın.”', to: 'd12', if: 'senet_cizdi', set: 'cizgi_tutanakta', adim: 'y5_yan.son', toast: 'Memur senedi lambanın ışığına tuttu.' },
+        { t: 'Pencereye dön. Arkanı ona ver.', to: 'd12', set: 'selime_sirt', adim: 'y5_yan.son', guven: { selim: -1 }, toast: 'Kalemin kâğıda değdiğini sesinden duydun.' }] },
 
     d12: { set: 'yali', mood: 'gece', on: ['memur', 'nevzat', 'selim', 'perihan'], son: true, lines: [
       [N, 'Selim sana bir nefes kadar bakıyor. Gözlerinde bir şey söylemek isteyen birinin değil, bir şeyi söylememeye karar vermiş birinin bakışı var.', 'selime_bak'],
