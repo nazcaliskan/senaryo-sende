@@ -142,7 +142,7 @@ export const bolum10 = {
         { t: 'Defteri kapat. Elindekiyle gideceksin.', to: 'k3', set: 'zincir_eksik' }] },
 
     k3: { set: 'vapur', mood: 'gergin', on: ['komiser', 'nazli', 'kemal'], lines: [
-      [N, 'Vapur düdüğünü çalıp iskeleden ayrılıyor. Birinci Mevki’nin kapısı içeriden kilitleniyor; içeride kimse yok, kilidi Komiser’in memuru çeviriyor.'],
+      [N, 'Vapur düdüğünü çalıp iskeleden ayrılıyor. Birinci Mevki’nin kapısını Komiser’in memuru kilitliyor; içeride kimse yok.'],
       [N, 'On biri yirmi iki. Kemal Usta tepsiye ince belli bir bardak ve üç kesme şeker koyup koridora dönüyor, iki dakika sonra boş tepsiyle geri geliyor.'],
       [N, 'Aynı dakikada Komiser telefonundan bir numara arıyor. Sobanın yanında Nazlı’nın telefonu titriyor. Nazlı iki dakika dinliyor, sonra yalnızca “Tamam” diyor.'],
       [N, 'On biri yirmi sekiz. Fırtına yok; onun yerine köşkten tek, uzun bir düdük geliyor.'],
@@ -156,7 +156,7 @@ export const bolum10 = {
         { t: 'Köşke çık. Kaptan Hayri’nin camından bak.', to: 'k3c', set: 'koske_ciktin10' }] },
 
     k3a: { set: 'vapur_guverte', mood: 'gece', on: ['nazli'], lines: [
-      [N, 'Güverte ıslak ama yağmur yok. Nazlı şemsiyesiz, sürgülü kapıya yürüyor ve bir parmak aralık duran kapının bandına elini koyuyor.'],
+      [N, 'Güverte ıslak ama yağmur yok. Nazlı şemsiyesiz, sürgülü kapıya yürüyor ve bir parmak aralık duran kapının kenarına elini koyuyor.'],
       ['nazli', 'Telefonda “Güverteden gel” dedi. “Koridorda Sevim görür.” Ben de güverteden geldim.'],
       [N, 'Nazlı kapıyı itip içeri bakıyor. Birinci Mevki boş; masada yeşil abajur yanıyor. Bir süre kıpırdamadan duruyor.']],
       next: 'k3g' },
@@ -260,7 +260,7 @@ export const bolum10 = {
     n3: { set: 'vapur', mood: 'gergin', on: ['nazli', 'komiser', 'yusuf'], lines: [
       [N, 'Üç işareti yan yana koyuyorsun: 23.31, noktalı virgül, ilk cümle. Nazlı’nın parmakları dosyasının lastiğinde duruyor.'],
       [N, 'Komiser kalem izinin fotoğrafını masaya koyuyor: “23.29. Güvertede bir kadın. Rıza’nın kızı.” İki kere üstünden geçilmiş.', 'delil_kalem_izi'],
-      ['fehime', 'Arka kapıdan çıktı, kızım. Ben gördüm. Sırılsıklam döndün.', 'k8_fehime_tanik'],
+      ['fehime', 'Arka kapıdan çıktın, kızım. Ben gördüm. Sırılsıklam döndün.', 'k8_fehime_tanik'],
       [N, 'Yusuf Reis’e bakıyorsun. Yaşlı tayfa başını sallıyor.', 'k9_soyleme'],
       ['yusuf', 'Kızım. Baban köşkte elimi tuttu. “Söyle ona” dedi. “Son vapur kimseyi beklemez; ben bekledim. Söyle, bitmedi, durdu.”', 'k9_soyleme'],
       [N, 'Nazlı’nın yüzü ilk kez bütünüyle kırılıyor. Kalemi elinden kayıp yere düşüyor ve kimse almıyor.', 'k9_soyleme'],
@@ -298,8 +298,8 @@ export const bolum10 = {
     ep_tam: { set: 'vapur', mood: 'safak', on: ['nazli', 'komiser'], lines: [
       [N, 'Nazlı kalemini kaldırıp cümleyi yazıyor. Komiser kelepçeyi masaya koyuyor ama takmıyor; önce cümlenin bitmesini bekliyor.'],
       ...ANIM.dosya, ...ANIM.telefon, ...ANIM.komiser,
-      [N, 'Bora’nın parasını geri itmiştin. Bu sabah Bora herkesin önünde on biri kırkı anlattı.', 'k4_bora_ret'],
-      [N, 'Kaptan’ın sırrını tutmuştun. Komiser bunu biliyor ve yine de kasketini sana uzatıyor.', 'k5_hayri_sakla'],
+      [N, 'Bora’nın parasını geri itmiştin; babasının masalarından biri olmamıştın.', 'k4_bora_ret'],
+      [N, 'Kaptan’ın sırrını tutmuştun. Komiser bunu biliyor; bu gece yine de yanında durdu.', 'k5_hayri_sakla'],
       [N, 'Şehir Kaptan Hayri’yi katil diye yazarken sen bir soru sormuştun.', 'k7_haber_soru'],
       [N, 'Fehime Teyze’yi konuşturmuştun. Kaptan’ın hatırına, herkesin önünde konuştu.', 'k8_fehime_tanik']],
       next: 'v_tam' },

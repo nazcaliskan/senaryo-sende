@@ -27,7 +27,7 @@ export const bolum1 = {
     a1: { set: 'iskele', mood: 'gece', bolum: 'Bölüm 1 · Telsiz Sustu', on: ['metin'], delil: 'ihbar', lines: [
       [N, 'Bu gece son vapura yedi yolcu binecek, ama Kadıköy’e yalnızca altı kişi inecek.'],
       [N, 'Karaköy iskelesi. Kasım, saat on biri beş. Yağmur yatay yağıyor. Simitçi son iki simidi poşete atıp tezgâhı kapatıyor.'],
-      [N, 'Sen {ad}, Kıyı Haber’in muhabirisin. Buraya bir e-posta yüzünden geldin. Gönderen yok, imza yok.'],
+      [N, 'Sen {ad}, Kıyı Haber’in muhabirisin. Buraya bir e-posta yüzünden geldin. Gönderenin adı yok, altında imza yok.'],
       [N, 'Mesaj tek cümle: “Son vapur kimseyi beklemez; bu gece Cemal Ulubay her şeyi anlatacak. Karaköy, 23.15. Kapalı salon.”'],
       [N, 'Cemal Ulubay yirmi yıldır akşam dizilerinin patronu. Altı aydır setlerinde parası ödenmeyen ışıkçıların, sakatlanan işçilerin peşindesin; eksik olan tek şey onun ağzından çıkacak bir cümle.'],
       [N, 'Kalasın başında lacivert tulumlu genç bir adam halatı babaya sarıyor. Elleri gres içinde.'],
@@ -61,7 +61,7 @@ export const bolum1 = {
       ['nazli', 'Gazetecisin. Yüzünden belli. Gazeteciler yolcu gibi oturmaz; bir şey olacakmış gibi otururlar.'],
       ['nazli', 'Nazlı Erk. Senaristim. Yirmi yıldır Cemal Bey’in dizilerini yazarım.'],
       ['nazli', 'Jeneriklerde adımı ararsan bulamazsın. Küçük harflerle, en sonda, ışıkçıdan sonra.'],
-      [N, 'Gülümsüyor ama gözleri gülmüyor. Üstünden acımsı, limon kabuğuna benzeyen ama daha keskin bir koku geliyor: bergamot.']],
+      [N, 'Gülümsüyor, ama yalnızca ağzıyla. Paltosundan limon kabuğunu andıran, ondan da keskin bir koku geliyor: bergamot.']],
       ipucu: 'Nazlı adını yirmi yıldır kimseye söyletmemiş. Sana söyledi.',
       choices: [
         { t: '“Adınızı ben yazarım. Büyük harflerle.”', to: 'v1kemal', set: 'v1_nazli_ad', guven: { nazli: +1 } },
@@ -71,7 +71,7 @@ export const bolum1 = {
       [N, 'Karşısına oturuyorsun. Ece seni tanımaya çalışıyor, tanıyamıyor. Rahatlıyor.'],
       ['ece', 'Hayranı değilsin, değil mi? Hayranlar bu saatte vapura binmez. Gazetecisin.'],
       ['ece', 'Allahım. Bu gece olmaz.'],
-      [N, 'Tırnaklarını yemiş. Sol yüzük parmağında yeni çıkarılmış bir yüzüğün beyaz izi var, kulaklarında incecik gümüş damla küpeler.'],
+      [N, 'Tırnaklarını yemiş. Sol elinin yüzük parmağında yeni çıkarılmış bir yüzüğün beyaz izi var, kulaklarında incecik gümüş damla küpeler.'],
       [N, 'Senaryonun kapağında yeni dizinin adı: “Kırk Bir.” Altına biri el yazısıyla not düşmüş: “Sahne 41 perşembe gecesi, salonda.”']],
       ipucu: 'Ece bir şeyden korkuyor. Neyden korktuğunu sorarsan kaçabilir.',
       choices: [
@@ -94,9 +94,9 @@ export const bolum1 = {
       [N, 'Nazlı uzun süre camdan dışarı bakıyor. “Bazı insanlar bir vapuru kaçırır” diyor, “ben yirmi yıl önce birini kaçırdım. Hâlâ iskelede bekliyorum.”', 'v1_nazli_neden'],
       [N, 'Ece’nin omuzları biraz iniyor. Senaryoyu kucağına bırakıp ilk kez gözünün içine bakıyor.', 'v1_ece_soz'],
       [N, 'Ece senaryoyu kapatıp çantasına sokuyor. “Bir sahne” diyor, “o kadar.”', 'v1_ece_sahne'],
-      [N, 'Bora omuz silkiyor. “Biri görsün istedim” diyor. “Yarın her şey olursa, ben babamı böyle hatırlayacağım.”', 'v1_bora_neden'],
+      [N, 'Bora omuz silkiyor. “Biri görsün istedim” diyor. “Yarın ne olursa olsun, babamı böyle hatırlayacağım.”', 'v1_bora_neden'],
       [N, 'Bora bir an sana bakakalıyor, sonra gülüyor. Matarayı geri istemiyor.', 'v1_bora_matara'],
-      [N, 'Büfede semaver fokurduyor. Kemal Usta üç parmaklı eliyle demliği çeviriyor, damla düşürmüyor. Bardağı önüne sormadan, iki şekerle koyuyor.'],
+      [N, 'Büfede semaver fokurduyor. Kemal Usta üç parmaklı eliyle demliği çeviriyor, damla düşürmüyor. Sormadan önüne bir bardak koyuyor, yanına da iki şeker.'],
       ['kemal', 'İki. Biliyordum. Bir alan sinirlidir, üç alan Cemal Bey’dir. İki alan, işini yapan.'],
       ['kemal', 'Bu da onun. İnce belli, üç şeker. On altı yıldır aynı bardak. Bir gün de “eline sağlık” demedi.'],
       [N, 'Camın dışında, köşkün korkuluğunda tek ayaklı bir martı. Kemal Usta “Fikret yine bindi” diye mırıldanıp tezgâhın altından son simidi çıkarıyor.']],
@@ -114,7 +114,7 @@ export const bolum1 = {
       ['kemal', 'Telefonda. Bağırıyor. “Yirmi yıl oldu, kimse hatırlamıyor” diyor.'],
       ['kemal', 'Çayına bakmadı bile. Gece yarısı bir tane daha istedi.'],
       [N, 'Sobanın yanında Nazlı’nın telefonu titriyor. Ekranda isim yok, tek bir harf var. İki dakika hiç konuşmadan dinliyor, sonra yalnızca “Tamam” deyip kapatıyor.'],
-      [N, 'Birinci Mevki koridorun sonunda, on adım. E-posta “bu gece her şeyi anlatacak” diyordu. Adam ise kapısını kimseye açmayacağını söyledi.']],
+      [N, 'Birinci Mevki koridorun sonunda, on adım. E-posta “bu gece her şeyi anlatacak” diyordu. Adamın kendisi ise gece yarısına kadar kimseyi görmek istemediğini söyledi.']],
       ipucu: 'Kapıyı çalarsan bir ses duyarsın. Yazarsan bir iz bırakırsın.',
       choices: [
         { t: 'Koridora çık, kapıyı çal.', to: 'a4k', set: 'kapiyi_caldin' },
@@ -137,7 +137,7 @@ export const bolum1 = {
 
     a5: { set: 'vapur', mood: 'gergin', on: ['nazli'], lines: [
       [N, 'On biri yirmi sekiz. Fırtına vapurun böğrüne omuz atıyor, salon sağa yatıyor. Bardaklar kayıyor, Fehime Teyze’nin filesinden üç mandalina sıraların altına yuvarlanıyor.'],
-      [N, 'Nazlı ayağa kalkıp paltosunu düzeltiyor. Salonda uyumayan tek kişi sensin; dosyasını senin dizine bırakıyor.'],
+      [N, 'Nazlı ayağa kalkıp paltosunu düzeltiyor. Bir an etrafına bakınıyor, sonra dosyasını senin dizine bırakıyor.'],
       ['nazli', 'Midem. Bu vapurlar her seferinde. Lavaboya gidiyorum. Dosyama göz kulak olur musun?'],
       [N, 'Arkasından bakıyorsun. Önce lavabo koridoruna değil, salonun arka kapısına yürüyor. Sonra fikrini değiştirip koridora dönüyor. Belki de sana öyle geliyor.'],
       [N, 'Dosya dizinde ağır duruyor ve bergamot kokuyor. Lastiği gevşek; kenarından sararmış, daktiloyla yazılmış sayfalar taşıyor.']],
@@ -169,7 +169,7 @@ export const bolum1 = {
       [N, 'Dosyayı açıp sayfaları parmağıyla sayıyor. Bir sayfada duruyor, onu düzeltiyor. Sana bakmıyor.', 'k1_dosya_bak'],
       ['nazli', 'Teşekkür ederim. Bu vapurda emanete bakan son kişi sensin herhalde.', 'k1_dosya_kapali'],
       [N, 'On biri otuz sekiz. Ayağının altındaki o tanıdık titreşim, vapurun kalbi, bir kez takılıyor. İki kez. Ve duruyor. Floresanlar sönüp yanıyor.'],
-      [N, 'Metin elinde kocaman bir fenerle salondan koşarak geçiyor. “Kimse ayağa kalkmasın! Motor sustu, yakıt borusu olabilir!” Metin kapıda durup gözüyle seni buluyor.']],
+      [N, 'Metin elinde kocaman bir fenerle salondan koşarak geçiyor. “Kimse ayağa kalkmasın! Motor sustu, yakıt borusu olabilir!” Kapıda durup gözleriyle seni buluyor.']],
       ipucu: 'Fırtınada dışarıda olan görür. İçeride kalan dinler.',
       choices: [
         { t: 'Metin’in peşinden güverteye çık.', to: 'a7g', set: 'guvertede', guven: { metin: +1 } },
@@ -187,7 +187,7 @@ export const bolum1 = {
 
     a7s: { set: 'vapur', mood: 'gergin', on: ['sevim', 'bora', 'ece'], lines: [
       [N, 'Floresan her sönüşte salon başka bir fotoğrafa dönüyor. Sevim telefona fısıldıyor: “Yarın sabah dokuzda. Evet. İmzalamadan önce.”'],
-      [N, 'Bora kalkıp matarayı cebine sokuyor ve koridora yürüyor. Üç dakika sonra yüzü kireç gibi dönüyor; süet ayakkabılarının burnundan su damlıyor.'],
+      [N, 'Bora kalkıp matarayı cebine sokuyor ve koridora yürüyor. Üç dakika sonra bembeyaz bir yüzle geri geliyor; süet ayakkabılarının burnundan su damlıyor.'],
       [N, 'Koridor kupkuru. Ece camdan dışarı bakıyor, bir eli kulağında.']],
       next: 'a8' },
 
@@ -299,7 +299,7 @@ export const bolum1 = {
         { t: 'Salona şöyle bir göz attın.', to: 'hub1', set: 'v1_salon_yarim' }] },
 
     hub1: { set: 'vapur', mood: 'gece', lines: [
-      [N, 'Dört şüpheli, dört ayrı sessizlik. Jeneratör homurdanıyor; ışıklar her an gidebilir. Ancak ikisiyle konuşmaya vaktin var.']],
+      [N, 'Dört şüpheli salonun dört ayrı köşesine dağılmış. Jeneratör homurdanıyor; ışıklar her an gidebilir. Ancak ikisiyle konuşmaya vaktin var.']],
       soru: 'Kiminle başlayacaksın?',
       ipucu: 'Kime önce sorduğun, kimin hikâyesini ezberlemeye vakit bulacağını belirler.',
       choices: [
@@ -383,7 +383,7 @@ export const bolum1 = {
     a13: { set: 'oda', mood: 'gergin', on: ['hayri', 'metin'], son: true, lines: [
       [N, 'Işıklar yanıyor. Pirinç çivi boş, yedek anahtar yok. Cam kenarı da boş; Ece’nin senaryosu sırada açık duruyor.'],
       [N, 'Sobanın yanında Nazlı oturuyor, defteri dizinde. Saçı kurumuş, elleri kucağında.'],
-      [N, 'Kaptanla birlikte koridora koşuyorsun. Birinci Mevki’nin kapısı ardına kadar açık. Yedek anahtar kilitte sallanıyor. Masanın ortasındaki telefon yok.'],
+      [N, 'Kaptanla birlikte koridora koşuyorsun. Birinci Mevki’nin kapısı ardına kadar açık, kilitte anahtar yok. Masanın ortasındaki telefon da yok.'],
       [N, 'Güverteye açılan kapının dışında, ıslak tahtada ince topuklu tek bir çizme yan yatmış. Köşkün korkuluğunda Fikret gözünü kırpmadan sana bakıyor.', '!k1_metinle'],
       [N, 'Güverteye açılan kapının dışında, ıslak tahtada ince topuklu tek bir çizme yan yatmış. Arkanda Metin nefes nefese duruyor.', 'k1_metinle'],
       ['metin', 'Telefon. Telefon neredeydi?']],

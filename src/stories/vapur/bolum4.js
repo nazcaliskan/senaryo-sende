@@ -29,8 +29,8 @@ export const bolum4 = {
   nodes: {
     g4soguk: { set: 'apartman', mood: 'gece', soguk: true, lines: [
       [N, 'Gece yarısına on var. Kapının zili bir kez, kısa çalıyor.'],
-      [N, 'Duvardaki mantar pano bomboş; raptiyeler bir fincanın içinde bekliyor.'],
-      [N, 'Kapının aralığından içeri ince, acımsı bir koku giriyor. Limon kabuğu gibi ama daha keskin.'],
+      [N, 'Duvardaki mantar pano saatlerle, adlarla, iğnelenmiş kâğıtlarla dolu.'],
+      [N, 'Kapının aralığından içeri ince, acımsı bir koku giriyor; perşembe gecesinden tanıdığın bir koku.'],
       [N, 'On beş saat önce bir sorgu odasındaydın.']],
       next: 'd1' },
 
@@ -40,7 +40,7 @@ export const bolum4 = {
       ['komiser', 'Telefon raporu geldi. Ekranda Cemal’in, Sevim Hanım’ın ve sizin izleriniz var. Kaptan dün gece onu açtığınızı söylemişti.', 'k2_telefon_bak'],
       ['komiser', 'Telefon raporu geldi. Ekranda Cemal’in ve Sevim Hanım’ın izleri var. Sizinki yok. Kaptan haklıymış.', 'k2_telefon_teslim'],
       ['komiser', 'Bir de on biri yirmi dörtte Cemal’e yazdığınız mesaj var. Okunmuş, cevaplanmamış. Ölü bir adama son yazanlardan birisiniz.', 'mesaj_attin'],
-      ['komiser', 'Kaptan on biri yirmi dörtte sizi Cemal’in kapısında görmüş. Cemal size “Nazlı’ya söyle, cevabım aynı” demiş. Doğru mu?', 'kapiyi_caldin'],
+      ['komiser', 'Kemal Usta on biri yirmi dörtte sizi Cemal’in kapısında görmüş. Cemal kapının ardından size ne dedi?', 'kapiyi_caldin'],
       [N, 'Kıyı Haber’in avukatı yanında oturuyor; dün gece istediğin avukat. Komiser ona bir kez bile bakmıyor.', 'k3_sus'],
       ['komiser', 'Baştan anlatın. Bu sefer sırayla. Ben sırasız hikâye dinlemem.']],
       next: 'g4saat' },
@@ -71,7 +71,7 @@ export const bolum4 = {
       [N, 'Rapor üç sayfa. Telefonun ekran kilidi yıllardır kapalıymış. Son arama 23.22’de Nazlı Erk’e yapılmış, iki dakika on saniye sürmüş.'],
       [N, 'Üçüncü sayfada altı çizilmiş bir satır var: “23.50 mesajı, zamanlanmış gönderim. Oluşturulma: 23.31.” 23.31’den sonra ekran bir kez bile açılmamış.'],
       ['komiser', 'Yani on biri otuz birde biri bu mesajı kurdu, sonra telefonu bıraktı. Cemal o saatte ya öldü ya ölmek üzereydi.'],
-      ['komiser', 'On biri yirmi ikide son arama da Nazlı Hanım’a. Bunu da biliyor olun.']],
+      ['komiser', 'Kemal Usta çayı götürdüğünde Cemal telefondaymış. Kiminle konuştuğunu artık biliyoruz.']],
       next: 'd3' },
 
     d2b: { set: 'resmi_daire', mood: 'gergin', on: ['komiser'], lines: [
@@ -153,7 +153,7 @@ export const bolum4 = {
     d4: { set: 'resmi_daire', mood: 'gece', on: ['fehime', 'ece'], lines: [
       [N, 'Koridorun sonundan Ece geliyor. Topuksuz spor ayakkabılar giymiş; gözleri şiş, rimelsiz.'],
       ['ece', 'Anahtarı güvertede bulduğunu söyledim. Komiser yüzüme baktı, bir şey demedi. Ama inanmadı, biliyorum.', 'k2_ece_sakla'],
-      ['ece', 'Kaptana anlatmışsın. Komiser de her şeyi biliyordu, anahtarı da küpeyi de. Platform sözleşmemi askıya aldı bu sabah.', 'k2_ece_teslim'],
+      ['ece', 'Kaptana anlatmışsın. Komiser de her şeyi biliyordu, anahtarı da küpeyi de. Platform bu sabah sözleşmemi askıya aldı.', 'k2_ece_teslim'],
       [N, 'Ece yanından geçmek üzere. Durup durmayacağı senin bir sonraki cümlene bağlı.']],
       sure: 10, soru: 'Ece’ye ne diyorsun?',
       ipucu: 'Bir özür bazen bir delilden daha çok kapı açar.',
@@ -165,7 +165,7 @@ export const bolum4 = {
     d4a: { set: 'resmi_daire', mood: 'gece', on: ['ece'], lines: [
       [N, 'Ece duruyor. Gözlerini kırpıştırıp başını sallıyor; bir şey söyleyecek gibi oluyor ama yalnızca elini kolunda bir an tutuyor.', 'ece_ozur'],
       ['ece', 'Sen sokmadın. Ben o kapıyı on biri yirmide kendim açtım.', 'ece_ozur'],
-      ['ece', 'Çünkü emin değilim. Ve emin olmadan birinin hayatını yakmak, onun benim hayatımı yaktığı gibi olurdu.', 'ece_sordun4'],
+      ['ece', 'Çünkü emin değilim. Emin olmadan birinin adını vermek, Cemal Bey’in bana yaptığını yapmak olur.', 'ece_sordun4'],
       [N, 'Ece yanından geçip merdivenlere yürüyor. Bir an duruyor, sonra koşar adımlarla iniyor.', 'ece_gectin'],
       [N, 'Fehime Teyze filesinden bir mandalina çıkarıp çay makinesinin üstüne bırakıyor. “Biri unutmuş” diyor, kimse unutmamışken.', '!v4_fehime_duzelt'],
       [N, 'Fehime Teyze filesinden bir mandalina çıkarıp avucuna koyuyor. “Gözü açık olana” diyor. Mandalina on.', 'v4_fehime_duzelt']],
@@ -187,7 +187,7 @@ export const bolum4 = {
       [N, 'Bütün mikrofonlar bir anda Metin’e dönüyor. Metin poşeti göğsüne bastırıp donup kalıyor; flaşlar onun yüzünde patlıyor.', 'v4_simit_bagir'],
       [N, 'Öğle olmuş. Muhabirleri geride bırakıp karşıya geçiyorsun. Metin’in kucağında bir poşet simit, ayağının dibinde iki karton çay bardağı var.'],
       ['metin', 'Ne bağırıyorsun ya? Herkes bana baktı. Dört saattir buradayım, simitler soğudu tabii.', 'v4_simit_bagir'],
-      ['metin', 'Dört saattir buradayım. Simitler soğudu. Çaylar da. Ama ben hâlâ sıcağım, bilmem anlatabiliyor muyum.', '!v4_simit_bagir'],
+      ['metin', 'Dört saattir buradayım. Simitler soğudu, çaylar da. Ben gitmedim ama.', '!v4_simit_bagir'],
       [N, 'Kendi cümlesinden utanıp simit poşetini sana uzatıyor. Ellerinde gres yok bugün; tırnaklarının altını bile temizlemiş.'],
       ['metin', 'Vapuru polis mühürledi. Ben de işsiz kaldım iki günlüğüne. Yürüyelim mi biraz? Rıhtıma kadar.']],
       ipucu: 'Metin seni beklemiş. Onunla ne konuştuğun, ondan ne öğreneceğini belirler.',
@@ -199,7 +199,7 @@ export const bolum4 = {
     d5a: { set: 'sokak', mood: 'safak', on: ['metin'], lines: [
       [N, 'Rıhtım boyunca yürüyorsunuz. Metin simidin susamını parmağıyla toplayıp martılara atıyor; tek ayaklı bir martı en öne geçiyor.'],
       ['metin', 'Fikret bu. Bizimle Karaköy’den gelmiş. Vapur mühürlüyken bile peşimi bırakmaz.'],
-      ['metin', 'Bir şey söyleyeyim mi? Dün gece kapının arkasında otururken senin nefesini dinledim. Uyuyor musun, uyanık mısın, diye.'],
+      ['metin', 'Bir şey söyleyeyim mi? Dün gece seni o odaya kilitlediklerinde kapının önünden ayrılamadım. Uyuyor musun, uyanık mısın, diye dinledim.'],
       [N, 'Kızarıyor ve hemen başka bir şeye bakıyor. Haydarpaşa’nın saat kulesine.']],
       next: 'd6' },
 
@@ -253,7 +253,7 @@ export const bolum4 = {
       ['bora', 'Ama borçlarım var. Kötü insanlara. Mektup açılmadan ne yazdığını bilmem lazım. Mektupta adım geçiyor mu, beni bir şeyle suçluyor mu.'],
       [N, 'Zarfın ağzından kalın bir deste görünüyor. Bora parmağıyla zarfı biraz daha sana itiyor.'],
       ['bora', 'Yarısı şimdi, yarısı mektuptan sonra. Kimse bilmeyecek. Gazeteciler de kira öder, değil mi?'],
-      [N, 'Bora’nın elleri titriyor. Bu, babasının parayla her şeyi çözdüğü masalara oturup kalkan bir adamın, ilk kez parayla bir şey istediği masa.']],
+      [N, 'Bora’nın elleri titriyor. Babası her şeyi parayla çözerdi; Bora ilk kez aynısını deniyor.']],
       soru: 'Bora’nın zarfını alacak mısın?',
       ipucu: 'Para alırsan Bora sana borçlu olmaz; sen ona olursun. Almazsan bir dost kazanabilir ya da bir düşman.',
       choices: [
@@ -278,9 +278,9 @@ export const bolum4 = {
       next: 'd8c' },
 
     d8c: { set: 'kafe', mood: 'safak', on: [], lines: [
-      [N, 'Karşı kıyıda Karaköy iskelesinin önünde Nilüfer Hanım yatıyor. Kalasın başına sarı bir polis şeridi gerilmiş; bacasından duman çıkmıyor.'],
-      [N, 'Köşkün camında bir siluet var. Kaptan Hayri vapurundan inmemiş; polis şeridinin içinde, kendi köşkünde oturuyor.'],
-      [N, 'Kemal Usta iskelenin babasının dibine bir termos koymuş, bir bardak çay dolduruyor ve kimseye vermeden bekliyor.']],
+      [N, 'Öğleden sonra bir römorkör Nilüfer Hanım’ı iskeleden alıp Karaköy’e çekiyor. Kalasın başında sarı polis şeridi hâlâ gergin; bacasından duman çıkmıyor.'],
+      [N, 'Köşkün camında bir siluet var. Kaptan Hayri vapurundan inmemiş; çekilen vapurun köşkünde, kendi yerinde oturuyor.'],
+      [N, 'Kemal Usta iskele babasının dibinde, termosundan bir bardak çay doldurup vapurun gidişini izliyor. Bardağı kimseye vermiyor.']],
       ipucu: 'Akşam eve döndüğünde neyi panonun ortasına koyduğun, sonra neyi aradığını belirler.',
       choices: [
         { t: 'Eve dön, panonun ortasına Nazlı’nın adını yaz.', to: 'd8e', set: 'pano_nazli' },
@@ -292,7 +292,7 @@ export const bolum4 = {
       ['komiser', 'Yazınızı okudum. Katil de okudu. Bundan eminim. Bir şey soracağım ve sonra kapatacağım.', 'k4_yaz'],
       ['komiser', 'Sözünüzü tuttunuz. Bugün kimse sizden bir satır okumadı. Bu yüzden size bir şey söyleyeceğim.', 'k4_anlasma'],
       ['komiser', 'Kapıda kameraya konuşmuşsunuz. Tek cümleymiş, doğru bir cümle. Yine de bir daha olmasın.', 'v4_basina_konustun'],
-      ['komiser', 'Kaptan Hayri’nin seyir defterinden perşembeden sonraki sayfa yırtılmış. Sordum. “Çay döktüm, attım” dedi. Kırk yıllık kaptan defterine çay dökmez.'],
+      ['komiser', 'Kaptan Hayri’nin seyir defterinden perşembeden sonraki sayfa yırtılmış. Sordum. “Çay döktüm, attım” dedi. Kırk yıllık denizci defterine çay dökmez.'],
       [N, 'Kaptan perşembe gecesi köşkteydi. Güverteyi, sürgülü kapıyı, salonun arka kapısını oradan görüyordu.'],
       ['komiser', 'Siz o gece güvertedeydiniz. Köşkte Kaptan’ı gördünüz mü? Saat kaçtı?', 'guvertede'],
       ['komiser', 'Siz o gece salondaydınız. Kaptan’ı köşkte gören biri var mı, biliyor musunuz?', 'izledin']],
@@ -345,7 +345,7 @@ export const bolum4 = {
     d10c: { set: 'apartman', mood: 'gergin', on: ['nazli', 'komiser'], lines: [
       [N, 'Telefonu çıkarıp Komiser’in numarasını tuşluyorsun. Nazlı ekrana bakıyor ve hafifçe gülümsüyor.'],
       ['nazli', 'Arayabilirsin. Ben de ona bir roman getirdiğimi söylerim. Okumak suç değil.'],
-      ['komiser', 'Gece yarısı mı? Senaristle mi? Zarfı alın, kapıyı kapatın, sabah bana getirin. Kimse kimseye kahve yapmasın.'],
+      ['komiser', 'Gece yarısı mı? Senaristle mi? Zarfı alın, kapıyı kapatın, sabah bana getirin. Kimse kimseye çay koymasın.'],
       [N, 'Nazlı zarfı eline tutuşturup merdivenleri iniyor. Bir kat aşağıda duruyor: “Okuyunca bana bir cümle söyle” diyor, sesini yükseltmeden.']],
       next: 'd11' },
 
@@ -353,7 +353,7 @@ export const bolum4 = {
       [N, 'Zarfın içinde daktiloyla yazılmış, sararmış sayfalar var. İlk sayfada “Son Vapur. Roman. Nazlı Erk. Babama.” yazıyor.'],
       [N, 'Kenarında kurşun kalemle, yeni yazılmış bir not var. Küçük, dik harfler.'],
       [N, '“Bu romanın son bölümünü babam yaşadı. Ben hayal ettim. Biri ise gördü. O kişi hâlâ o vapurda.”'],
-      [N, 'Balkondan Karaköy’ün ışıkları görünüyor. Karşı kıyıda, polis şeridinin içinde, bir köşkün camı hâlâ yanıyor.']],
+      [N, 'Balkondan karşı kıyının ışıkları görünüyor. Oralarda bir yerde, polis şeridinin içinde, bir köşkün camı hâlâ yanıyordur.']],
       gelecek: 'Mühürlü zarf açılacak. Ölü bir adam, büyük harflerle, sana yirmi iki yıl önceki bir geceyi anlatacak.' }
   }
 };

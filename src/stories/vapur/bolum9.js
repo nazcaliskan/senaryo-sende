@@ -35,12 +35,12 @@ export const bolum9 = {
       next: 'i1' },
 
     i1: { set: 'yali', mood: 'gece', bolum: 'Bölüm 9 · Cenaze Vapuru', on: ['sevim'], lines: [
-      [N, 'Salı gecesi, saat bir. Bebek’teki Ulubay köşkünün ikinci katında, uzun bir koridorun sonunda koyu ceviz bir kapı var. Kapının önü pırıl pırıl; yirmi yıldır biri her gün silmiş.'],
+      [N, 'Salı gecesi, saat bir. Bebek’teki Ulubay köşkünün ikinci katında, uzun bir koridorun sonunda koyu ceviz bir kapı var. Kapının önü pırıl pırıl.'],
       [N, 'Sevim Hanım kapının önündeki sandalyede oturuyor. Kucağında mavi kurdeleli anahtar; açmamış, seni beklemiş.', 'sevim_oda_evet'],
       [N, 'Kapı aralık. Sevim Hanım eşikte duruyor, içeri bir adım bile atmamış.', '!sevim_oda_evet'],
       [N, 'Komiser Feride koridorun başında, elinde eldivenler. “Ben arkanızdayım” diyor. “Dokunmadan önce söyleyin.”', 'sevim_oda_komiser'],
       ['sevim', 'Otuz iki yıl bu kapının önünden geçtim. Bir kere bile kolunu tutmadım. Şimdi içinde ne varsa, sen bak. Ben buradan bakarım.'],
-      [N, 'Kapının önündeki halıda tek bir toz yok. Pirinç kolu elinin altında soğuk ve parlak.'],
+      [N, 'Pirinç kol elinin altında soğuk ve parlak.'],
       ['sevim', 'Gülsüm Hanım her sabah siler burayı. Yirmi yıldır. Cemal ona her ay ayrı bir zarf verirdi; “kapının önü parası” derdi.']],
       soru: 'Kapının önündesin. Ne yapıyorsun?',
       ipucu: 'Yirmi yıl her gün silinen bir eşik, içeride neyin beklediğini sezdirir.',
@@ -71,7 +71,7 @@ export const bolum9 = {
 
     i2: { set: 'yali', mood: 'gece', on: ['sevim'], lines: [
       [N, 'Defteri kucağına alıp deri koltuğun kenarına oturuyorsun. Kapağındaki çapa parmaklarının altında pürüzlü; biri onu bir çakıyla kazımış.'],
-      [N, 'Sevim Hanım kapıda, eldivenli eliyle pervazı tutuyor. Yirmi iki zarf dizinin dibinde, lastiği kopmak üzere.'],
+      [N, 'Sevim Hanım kapıda, eldivenli eliyle pervazı tutuyor. Yirmi iki zarf masanın üstünde, lastikleri kopmak üzere.'],
       ['sevim', 'Rıza Kaptan’ın defteri mi o? Cemal’in eve getirdiği? Oku. Sesli oku. Duymak istiyorum.']],
       ipucu: 'Bir defter bir ölünün sesi, mektuplar bir başka ölünün. Önce hangisini dinlediğin, neye inanacağını belirler.',
       choices: [
@@ -204,7 +204,7 @@ export const bolum9 = {
       next: 'i5m' },
 
     i5b: { set: 'vapur', mood: 'safak', on: ['metin'], lines: [
-      ['metin', 'On iki yaşımdaydım. Kaptan beni köşke çıkardı, ilk düdüğü bana çaldırdı. Sonra iskelede bir simit aldı. Babamın kovulduğu yıldı.'],
+      ['metin', 'Kaptan beni köşke ilk çıkardığında on iki yaşındaydım. Babam kovulduktan sonra bile beni köşkünden kovmadı.'],
       [N, 'Metin’in sargılı eli ceketinin cebinde. Diğer elini sana uzatıyor, avucu sıcak.', 'k6_opus']],
       next: 'i5m' },
 
@@ -236,7 +236,7 @@ export const bolum9 = {
 
     i5k: { set: 'vapur', mood: 'safak', on: ['kemal', 'sevim', 'bora'], lines: [
       [N, 'Kemal Usta tepsisinde bir bardak fazla taşıyor. Tabutun yanına gelip bardağı kasketin dibine bırakıyor; şekersiz, Kaptan’ın içtiği gibi.'],
-      ['kemal', 'Kırk yıl her akşam ona bir bardak koydum. İçmezdi, ama koyardım. Bugün de koydum.'],
+      ['kemal', 'Dört yıldır her akşam ona bir bardak koydum. İçmezdi, ama koyardım. Bugün de koydum.'],
       [N, 'Sevim Hanım ayağa kalkıp tabutun öbür yanına geçiyor. Eldivenini çıkarıp kurumuş kasketin siperine bir kez dokunuyor.'],
       ['sevim', 'Kocamın parasını almış bir adam. Kocamın yaptığını yirmi iki yıl taşımış bir adam. İkisi de bugün bu vapurda.'],
       ['bora', 'Anne. Otur. Herkes bakıyor.'],
@@ -251,7 +251,7 @@ export const bolum9 = {
       [N, 'Tepsiyi alıp salonda dolaşıyorsun. Kimseye şeker sormuyorsun; herkesinkini biliyorsun artık. Nazlı’nın önüne bir bardak koyduğunda başını kaldırıp sana bakıyor.', 'v9_kemal_tepsi'],
       [N, 'Sevim Hanım’ın yanına oturuyorsun. Bir süre sonra eldivenli eliyle senin elini buluyor ve Haydarpaşa’ya kadar bırakmıyor.', 'v9_sevim_yan'],
       [N, 'Haydarpaşa açığında motor saygıdan duruyor. Vapur dalgaların üstünde sessizce sallanıyor; herkes güverteye çıkıp karanfilleri suya atıyor.'],
-      [N, 'Nazlı korkuluğun başında. Yusuf Reis’i görünce “Yusuf Amca” diyor; kırk yıllık bir çocuk sesiyle.'],
+      [N, 'Nazlı korkuluğun başında. Yusuf Reis’i görünce “Yusuf Amca” diyor; çocukluğundan kalma bir sesle.'],
       [N, 'Yusuf Reis bastonunu sıkıyor. Rıza Kaptan’ın son sözlerini yirmi iki yıldır taşıyor: “Söyle ona: son vapur kimseyi beklemez; ben bekledim. Söyle, bitmedi, durdu.”', 'son_sozler'],
       ['yusuf', 'Gazeteci. Söyleyeyim mi ona? Babasının son sözünü? Şimdi mi, yoksa hiç mi?']],
       soru: 'Rıza Kaptan’ın son sözlerini Nazlı’ya kim söyleyecek?',
@@ -277,7 +277,7 @@ export const bolum9 = {
 
     i6c: { set: 'vapur_guverte', mood: 'safak', on: ['yusuf'], lines: [
       [N, 'Yusuf Reis bir süre sana bakıyor. Sonra başını sallayıp bastonunu güverteye vuruyor.'],
-      ['yusuf', 'Perşembe. Yirmi iki yıl bekledim, iki gün daha beklerim. Ama sen de onu bir şey için kullanma, gazeteci.']],
+      ['yusuf', 'Perşembe. Yirmi iki yıl bekledim, bir gün daha beklerim. Ama sen de onu bir şey için kullanma, gazeteci.']],
       next: 'i7' },
 
     i7: { set: 'vapur_guverte', mood: 'safak', on: ['nazli'], adim: 'v9_oda.cenaze', lines: [
@@ -285,7 +285,7 @@ export const bolum9 = {
       ['nazli', 'Romanın son bölümü. Yirmi iki yıldır kimse okumadı. Sen oku.'],
       [N, 'Montunun iç cebinden Rıza Kaptan’ın defterini çıkarıp ona uzatıyorsun. Nazlı kapağındaki çapaya dokunuyor; parmakları ilk kez titriyor.', 'k9_defter_nazli'],
       [N, 'Son sayfayı açıyor. Kenardaki “ÖZÜR”ü görüyor. Uzun süre bakıyor, sonra defteri kapatıp göğsüne bastırıyor.', 'k9_defter_nazli'],
-      ['nazli', 'Perşembe günü son sefer. Komiser herkesi geçen perşembeki yerine oturtacak. Ben de geleceğim. Gelmezsem neden gelmediğim belli olur.']],
+      ['nazli', 'Yarın gece son sefer. Komiser herkesi geçen perşembeki yerine oturtacak. Ben de geleceğim. Gelmezsem neden gelmediğim belli olur.']],
       ipucu: 'Nazlı sana bir şey açtı. Ne sorduğun, onun neyi saklamaktan vazgeçeceğini belirler.',
       choices: [
         { t: '“Kaptan’ın bileğini tuttun, değil mi?”', to: 'i7a', set: 'bilek_sordun' },
@@ -322,7 +322,7 @@ export const bolum9 = {
 
     i8b: { set: 'iskele', mood: 'safak', on: ['komiser'], lines: [
       [N, 'Kalabalık dağılırken Komiser seni iskelenin ucuna çağırıyor. Kasketini çıkarmış; saçının topuzu ilk kez dağılmış.'],
-      ['komiser', 'Defteri okudum. Son sayfasının kenarında “ÖZÜR” yazıyor. Yirmi iki yılda bir kelime. Savcıya gösterdim; ilk kez sustu.', 'k9_defter_komiser'],
+      ['komiser', 'Defteri okudum. Son sayfasının kenarında “ÖZÜR” yazıyor. Savcıya gösterdim; ilk kez bir şey demedi.', 'k9_defter_komiser'],
       ['komiser', 'Defteri senariste verdiniz. Biliyorum. Ondan bir şey bekliyorsunuz. Umarım haklısınız.', 'k9_defter_nazli'],
       ['komiser', 'Defter sizde. Biliyorum. Yarın gece o defter ya bir kanıt olacak ya bir silah. Hangisi olacağına siz karar vereceksiniz.', 'k9_defter_sende'],
       ['komiser', 'Yarın gece bir şey olacak. Ya biri kendi ağzıyla söyleyecek ya da biz bir kanıt zinciri kuracağız. Zincirin bir halkası eksik olursa kimse bir şey söylemez.'],
@@ -330,7 +330,7 @@ export const bolum9 = {
       ['komiser', 'Size bir kere soracağım. Bana her şeyi söylediniz mi?']],
       ipucu: 'Komiser son bir kez soruyor. Cevabın, yarın gece salonda kimin söz hakkı olacağını belirleyebilir.',
       choices: [
-        { t: '“Hayır. Nazlı’nın pazar gecesi mesajını size geç gösterdim. Özür dilerim.”', to: 'i8x', set: 'v9_komiser_itiraf', if: 'k7_sakla', guven: { komiser: +1 } },
+        { t: '“Hayır. Nazlı’nın pazar gecesi attığı mesajı sizden sakladım. Özür dilerim.”', to: 'i8x', set: 'v9_komiser_itiraf', if: 'k7_sakla', guven: { komiser: +1 } },
         { t: '“Söyledim. Söyleyeceğim her şeyi.”', to: 'i8x', set: 'v9_komiser_evet' },
         { t: '“Yarın gece söyleyeceğim.”', to: 'i8x', set: 'v9_komiser_yarin' }] },
 
@@ -353,7 +353,7 @@ export const bolum9 = {
     i9: { set: 'iskele', mood: 'gece', on: ['metin'], lines: [
       ['metin', 'Komiser yarın gece motoru on biri otuz sekizde durdurmamı istedi. Geçen perşembe gibi. Sonra şirket bana yeni bir vapur verecek; ekranlı, düğmeli. Nilüfer Hanım sökülecek.'],
       ['metin', 'Yarından sonra ne olacak bilmiyorum. Ama her sabah altıda Kadıköy’deki çay bahçesinde olacağım. Bir yer lazım insana.'],
-      [N, 'Rıhtımın ucunda tek ayaklı bir martı iniyor. Fikret. Dört gün sonra geri dönmüş.']],
+      [N, 'Rıhtımın ucunda tek ayaklı bir martı iniyor. Fikret. Üç gün sonra geri dönmüş.']],
       ipucu: 'Metin yarından sonrasını soruyor. Cevabın, son sefer bittiğinde kimin yanında uyanacağını belirler.',
       choices: [
         { t: '“Her sabah altı. İki şeker.”', to: 'i10', set: 'metine_soz', guven: { metin: +1 } },

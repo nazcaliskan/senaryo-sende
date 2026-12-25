@@ -37,7 +37,7 @@ export const bolum7 = {
       ['komiser', 'Karaköy iskelesinin kameraları. On birden on iki buçuğa kadar saçağın altında kimse yok. Bankta yalnızca siz varsınız; on ikiye yirmi kala oturmuşsunuz.'],
       ['komiser', 'Kaptan’ı bekliyordunuz. Size söz vermişti, değil mi? Ama bana söylemediniz.', 'k5_hayri_sakla'],
       ['komiser', 'Size evde kalın dedim, kalmadınız. Ama en azından bana söylemiştiniz; bunu unutmuyorum.', 'k5_hayri_komiser'],
-      [N, 'Telefonun cebinde. Ekranda Nazlı’nın gece on ikiyi elli iki geçe yazdığı mesaj duruyor: “Karaköy’de kalasın başında bekledim.”'],
+      [N, 'Telefonun cebinde. Ekranda Nazlı’nın gece biri sekiz kala yazdığı mesaj duruyor: “Karaköy’de kalasın başında bekledim.”'],
       [N, 'Kameralar saçağın altında kimseyi görmedi. Nazlı yalan söylüyor ve Komiser bunu bilmiyor.'],
       ['komiser', 'Bana göstermediğiniz bir şey var mı?']],
       sure: 12, soru: 'Nazlı’nın mesajını Komiser’e gösterecek misin?',
@@ -115,12 +115,12 @@ export const bolum7 = {
 
     g3c: { set: 'hastane', mood: 'gece', lines: [
       [N, '“Cüzdan, anahtar, kör bir kurşun kalem, bir mendil” diyor doktor. “Bir de sağ cebinde kurumuş bir mandalina vardı. Birkaç günlük.”'],
-      [N, '“Sol göğüs cebi suya düşmeden önce açılmış; düğmesi sağlam ama ilik değil. Cep boş.” Perşembe gecesi Fehime Teyze’nin eksik mandalinası Kaptan’ın cebine girmiş. Göğüs cebindeki her ne idiyse, biri onu almış.']],
+      [N, '“Sol göğüs cebi suya düşmeden önce açılmış; düğmesi sağlam ama ilik değil. Cep boş.” Perşembe gecesi Fehime Teyze’nin eksik mandalinası Kaptan’ın cebine girmiş. Göğüs cebinde ne vardıysa, biri onu almış.']],
       next: 'g3d' },
 
     g3d: { set: 'hastane', mood: 'gece', on: [], lines: [
       [N, 'Komiser doktorla odada kalıyor. Koridorda bir görevli elinde şeffaf bir poşetle sana yaklaşıyor; içinde ıslak bir kasket, bir cüzdan ve bir saat var.'],
-      [N, '“Hayri Kaya’nın yakını mısınız? Şuraya bir imza, eşyaları teslim edelim. Kimse gelmedi, poşet iki gündür bende.”'],
+      [N, '“Hayri Kaya’nın yakını mısınız? Şuraya bir imza, eşyaları teslim edelim. Kimse gelmedi, poşet dünden beri bende.”'],
       [N, 'Görevli kalemi uzatıp bekliyor. Poşetin içinde cüzdanın kenarından bir fotoğrafın köşesi görünüyor.']],
       soru: 'Görevli seni Kaptan’ın yakını sanıyor. Ne yapıyorsun?',
       ipucu: 'Bir ölünün eşyası kimin elinde kalırsa, onun hikâyesi de orada kalır.',
@@ -193,7 +193,7 @@ export const bolum7 = {
 
     g5a: { set: 'sokak', mood: 'gece', on: ['sevim'], lines: [
       ['sevim', 'Yarın gece. Önce cenaze işleri. Hayri’nin cenazesi çarşamba; Karaköy’den vapurla Kadıköy’e götürecekler.', 'sevim_oda_evet'],
-      ['sevim', 'Komiser. Peki. Belki haklısın. Polis olunca ağlamak daha kolay olur.', 'sevim_oda_komiser'],
+      ['sevim', 'Komiser. Peki. Belki haklısın. Polisin önünde ağlamam; belki iyi olur.', 'sevim_oda_komiser'],
       [N, 'Sevim anahtarı avucunda sıkıyor. “O zaman yalnız açarım” diyor. “Bir gün. Belki bu gece.”', 'sevim_oda_hayir'],
       [N, 'Sevim’in telefonu çalıyor. Dinliyor, kapatıyor ve sana dönüyor.'],
       ['sevim', 'Makinisti gözaltına almışlar. Metin’i. Kaptan’ın telefonunda parmak izleri çıkmış.']],
@@ -202,7 +202,7 @@ export const bolum7 = {
     g6: { set: 'resmi_daire', mood: 'gergin', on: ['komiser', 'yusuf'], lines: [
       [N, 'Emniyetin koridorunda Yusuf Reis bir sırada oturuyor; bastonu dizlerinin arasında, kasketi elinde. Seni görünce kalkmaya çalışıyor.'],
       ['yusuf', 'Oğlumu aldılar. Kaptan’ın telefonunu makine dairesinde şarj ederdi, izleri ondan. Ama pazar gecesi dokuzdan on ikiye nerede olduğunu söylemiyor.'],
-      ['yusuf', 'Akşam sekizde fırından iki simit aldı. “Birine götüreceğim” dedi ve kızardı. Yirmi dokuz yaşında adam kızardı.'],
+      ['yusuf', 'Akşam sekizde fırından iki simit aldı. “Birine götüreceğim” dedi ve kızardı. Otuz iki yaşında adam kızardı.'],
       [N, 'Yusuf Reis kalkarken bastonu kayıyor. Bir eliyle duvara tutunuyor; yüzü bembeyaz, dudakları mor.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Çıkaracağız onu.', y: 1, cevap: 'Allah razı olsun.' }, { t: '(sus)', y: 0 }, { t: 'Bir şey saklıyor.', y: -1, cevap: 'Oğlum bir şey saklıyorsa iyiliğinden saklar.' }] }],
       soru: 'Yusuf Reis’in başı dönüyor. Ne yapıyorsun?',
@@ -216,8 +216,8 @@ export const bolum7 = {
       [N, 'Komiser kapıyı açıp bir bakışta anlıyor. Kendi sandalyesini koridora çıkarıp Yusuf Reis’i oturtuyor, bir memuru revire koşturuyor.', 'v7_yusuf_doktor'],
       [N, 'Komiser kapıdan başını uzatıyor. Yüzü yorgun ve bir şeye kızgın.', 'v7_yusuf_su'],
       ['komiser', 'Makinistiniz konuşmuyor. Ya beni kızdırmak istiyor ya da birini koruyor. Hangisi olduğunu bilen var mı burada?'],
-      [N, 'Koridorun ucunda yaşlı bir adam öksürüyor; kapıcı üniforması, elinde bir flaş bellek. Sizin apartmanın kapıcısı Nurettin Efendi.'],
-      [N, '“Kendim geldim” diyor. “Oğlanın kapıda kamerası var. Pazar gecesi on bir on’dan on ikiyi on yediye kadar biri basamakta oturmuş. Zile basmamış.”']],
+      [N, 'Koridorun ucunda yaşlı bir adam öksürüyor; üstünde kapıcı önlüğü, elinde bir flaş bellek. Senin apartmanının kapıcısı Nurettin Efendi.'],
+      [N, '“Kendim geldim” diyor. “Apartmanın kapısında kamera var. Pazar gecesi on biri on geçe biri gelmiş, on ikiyi on yedi geçeye kadar basamakta oturmuş. Zile basmamış.”']],
       next: 'g7kanit' },
 
     g7kanit: { set: 'resmi_daire', mood: 'gergin', on: ['komiser'], lines: [
@@ -237,7 +237,7 @@ export const bolum7 = {
       [N, 'Bir saat sonra Metin koridora çıkıyor. Elindeki sargı yenilenmiş; babasının önünde durup başını eğiyor.'],
       ['yusuf', 'Kızardın diye mi söyleyemedin? Simit götürdüğünü?'],
       ['metin', 'Bazı şeyler haber olmasın istedim, baba.'],
-      ['metin', 'Pazar gecesi kapında oturdum. Basamağa bir şey çizdim. Zile basmadım; seni uyandırmak istemedim, ya da kapıyı açıp beni görmeni.', 'k6_opus'],
+      ['metin', 'Pazar gecesi kapında oturdum. Basamağa bir şey çizdim. Zile basmadım; seni uyandırmak istemedim. Belki de kapıyı açıp beni görmeni istemedim.', 'k6_opus'],
       ['metin', 'Pazar gecesi kapında oturdum. Kızgındın, biliyordum. Sana bir simit getirdim, o kadar. Zile basamadım.', 'k6_sor'],
       [N, 'Yusuf Reis bastonuyla oğlunun dizine hafifçe vuruyor. “Bir dahaki sefere basarsın zile” diyor.'],
       ['yusuf', 'Gazeteci bana şekerli su içirdi. Yetmiş yıldır kimse içiremedi.', 'v7_yusuf_su'],
@@ -249,7 +249,7 @@ export const bolum7 = {
 
     g7b: { set: 'sokak', mood: 'gece', on: ['metin', 'yusuf'], lines: [
       [N, 'Emniyetin önündeki çay ocağında üçünüz bir masaya oturuyorsunuz. Yusuf Reis tek şekerini tabağın kenarına diziyor, atmıyor.'],
-      ['yusuf', 'Hayri pazar sabahı beni bir daha aradı. “Yusuf” dedi, “bu gece Rıza’nın kızıyla konuşacağım. Sonra gazeteciyle.” Sesi iyiydi. Hafiflemiş gibiydi.'],
+      ['yusuf', 'Hayri pazar öğleden sonra beni bir daha aradı. “Yusuf” dedi, “bu gece Rıza’nın kızıyla konuşacağım. Sonra gazeteciyle.” Sesi iyiydi. Hafiflemiş gibiydi.'],
       ['yusuf', 'Yirmi iki yıl sonra hafiflemiş bir adam suya düşmez. Bunu kimse bana anlatamaz.'],
       [N, 'Metin sargılı elini masanın altına saklıyor. Babasının sözlerinin üstüne bir şey eklemiyor.'],
       ['metin', 'Kaptan’ı sudan ben çıkardım. Gözleri açıktı. Bir şeye kızgın gibi değildi. Şaşırmış gibiydi.'],
@@ -338,7 +338,7 @@ export const bolum7 = {
           buyuk: 'Savcının hikâyesini yazmadın.' }] },
 
     g10a: { set: 'apartman', mood: 'gece', lines: [
-      [N, 'Yazıyı yarım saatte bitiriyorsun. Tarık Abi tek kelimesine dokunmadan yayımlıyor; bir saat içinde sitenin bütün yılını geçiyor.'],
+      [N, 'Yazıyı yarım saatte bitiriyorsun. Tarık Abi tek kelimesine dokunmadan yayımlıyor; bir saat içinde sitenin yılın en çok okunan yazısı oluyor.'],
       [N, 'Telefon susmuyor. Biri seni tebrik ediyor, biri teşekkür ediyor. Kemal Usta’dan tek bir mesaj geliyor: “Kaptan kimseyi öldürmedi.” Sonra telefonunu kapatıyor.'],
       [N, 'Bir mesaj daha geliyor Kemal Usta’dan: “Eşyalarını bugün beni çağırdın diye ben aldım. Keşke çağırmasaydın.”', 'v7_esya_kemal']],
       next: 'g11' },

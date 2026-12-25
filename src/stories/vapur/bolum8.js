@@ -34,9 +34,9 @@ export const bolum8 = {
 
     h1: { set: 'apartman', mood: 'safak', bolum: 'Bölüm 8 · Kalem İzi', on: ['metin'], lines: [
       [N, 'Salı, sabah yedi. Kapıyı açtığında Metin karşında; elinde dumanı tüten bir poşet simit, sağ avucunda yeni bir sargı var.'],
-      [N, 'Basamağın kenarına tebeşirle bir şey çizilmiş: eğri bacalı küçük bir vapur ve yanında iki kısa çizgi. Düdüğün iki kısa çalışı; bir onun için.'],
+      [N, 'Basamağın kenarına tebeşirle bir şey çizilmiş: eğri bacalı küçük bir vapur ve yanında iki kısa çizgi: düdüğün iki kısa çalışı.'],
       ['metin', 'Bu sefer zile bastım. Gördün mü? Bir kere bastım, kaçmadım.'],
-      [N, 'Kendi cümlesine gülüyor ama gözü yerde. Pazar gecesi bu basamakta saatlerce oturan adam şimdi içeri girmeye cesaret edemiyor.']],
+      [N, 'Kendi cümlesine gülüyor ama gözü yerde. Pazar gecesi bu basamakta bir saat oturan adam şimdi içeri girmeye cesaret edemiyor.']],
       ipucu: 'Metin kapında. Onu içeri almak, aranızdaki şeyin adını koymak gibi.',
       choices: [
         { t: '“Gel içeri. Çay koyayım.”', to: 'h1a', set: 'metin_iceri', guven: { metin: +1 } },
@@ -51,8 +51,8 @@ export const bolum8 = {
       next: 'h2' },
 
     h1b: { set: 'apartman', mood: 'safak', on: ['metin'], lines: [
-      ['metin', 'Rıza Kaptan’ın düdüğü. İki kısa. Kızını iskelede görünce çalardı, “bir onun için” derdi. Babam anlatırdı.', 'tebesir_sordun'],
-      ['metin', 'Korkutmak istemedim. Bazı şeyler haber olmasın istedim. Bir dahaki sefere zile basarım, söz.', 'metin_kizdin'],
+      ['metin', 'Rıza Kaptan’ın düdüğü. İki kısa. Kızını iskelede görünce çalardı; biri iskeleye, biri ona. Babam anlatırdı.', 'tebesir_sordun'],
+      ['metin', 'Korkutmak istemedim. Kapında oturduğumu bilmeni istemedim, o kadar. Bir dahaki sefere zile basarım, söz.', 'metin_kizdin'],
       [N, 'Simitleri mutfak tezgâhına bırakıyor. Poşetin içinde, en dipte, bir de ince belli bardak var; Kemal Usta’nın büfesinden.']],
       next: 'h2' },
 
@@ -67,9 +67,9 @@ export const bolum8 = {
       next: 'h3' },
 
     h3: { set: 'iskele', mood: 'iskele', on: ['kemal'], lines: [
-      [N, 'Karaköy iskelesinde Kemal Usta yine babanın dibinde, termosuyla oturuyor. Nilüfer Hanım hâlâ Hasköy’de; kalasın yeri bomboş.'],
-      [N, 'Köşkün korkuluğunda her sabah duran Fikret pazardan beri yok. Kemal Usta’nın simit poşeti el değmemiş.'],
-      ['kemal', 'Manşeti gördüm. Kaptan kimseyi öldürmedi. Kırk yıl onunla aynı vapurda çay koydum, bir sinek öldürmedi.'],
+      [N, 'Karaköy iskelesinde Kemal Usta yine iskele babasının dibinde, termosuyla oturuyor. Nilüfer Hanım hâlâ Hasköy’de; kalasın yeri bomboş.'],
+      [N, 'Fikret pazardan beri ortada yok. Kemal Usta’nın simit poşeti el değmemiş.'],
+      ['kemal', 'Manşeti gördüm. Kaptan kimseyi öldürmedi. On altı yıl onunla aynı vapurda çalıştım, bir sinek öldürmedi.'],
       ['kemal', 'Senin yazdığını da gördüm. Otur yine de. Çay ayrı, haber ayrı.', 'k7_haber_hayri'],
       [N, 'Kemal Usta önlüğünün cebine elini sokuyor. Kaptan’ın zarfı hâlâ orada; düğmesi ilikli.', 'zarf_bekle'],
       ['kemal', 'Kaptan gelmedi. Artık açabiliriz.', 'zarf_bekle']],
@@ -88,7 +88,7 @@ export const bolum8 = {
     h3b: { set: 'iskele', mood: 'iskele', on: ['kemal'], lines: [
       ['kemal', 'Götürdüm. On bir yirmi beşte. Cemal Bey’in çayından sonra. Kaptan dümendeydi, telsizin başında. Bardağı aldı, teşekkür etti.'],
       ['kemal', 'O gece bardağını bana geri getirmedi. İlk kez. Köşkte kaldı. Pervazda, yanında seyir defteri açıktı.'],
-      [N, 'On bir yirmi beşte dümende olan bir adam, on bir otuzda salonda bir yapımcıyı öldüremez. Hele bardağını bile geri getirmediyse.']],
+      [N, 'On bir yirmi beşte dümende olan bir adam, on bir otuzda salonda bir yapımcıyı öldüremez.']],
       next: 'h3d' },
 
     h3c: { set: 'iskele', mood: 'iskele', on: ['kemal'], lines: [
@@ -110,15 +110,15 @@ export const bolum8 = {
     h3e: { set: 'iskele', mood: 'iskele', on: ['kemal'], lines: [
       [N, 'Afişi dört köşesinden bantlıyorsunuz. Kemal Usta uzaktan bakıp “Eğri oldu” diyor, ama yanına gelip bir bant da o yapıştırıyor.', 'v8_afis_as'],
       [N, 'Fotoğrafı çekiyorsun. Ekranda afiş ve camda kendi yüzün üst üste görünüyor; arkanda Kemal Usta termosunu kapatıyor.', 'v8_afis_foto'],
-      ['kemal', 'Son sefere ben de binerim. Çay ocağını kurarım. Kırk yılın son çayı.']],
+      ['kemal', 'Son sefere ben de binerim. Çay ocağını kurarım. On altı yılın son çayı.']],
       next: 'h4' },
 
     h4: { set: 'kafe', mood: 'safak', on: ['lale'], lines: [
-      [N, 'Cihangir’in dik bir sokağında, bir merdivenin dibinde küçük bir sahaf. Kapının üstünde solmuş harflerle “Lodos” yazıyor; içeride kâğıt ve toz kokusu var.'],
+      [N, 'Cihangir’in dik bir sokağında, bir merdivenin dibinde küçük bir sahaf. Kapının üstünde solmuş harflerle “Lodos” yazıyor; içeride kâğıt ve toz kokusu var. Tezgâhın üstünde tekir bir kedi uyuyor.'],
       [N, 'Tezgâhın arkasında altmışlarında, kızıla boyanmış kısa saçlı bir kadın kitap ciltliyor. Gözlüğünü burnunun ucuna indirip sana bakıyor.'],
       ['lale', 'Gazeteci. Seni bekliyordum. Kemal Usta aradı. Nazlı’yı soracaksın.'],
       ['lale', 'Ben Lale. Yirmi iki yıl önce Lodos Yayınları’nın editörüydüm. Şimdi kitapların cesetlerini satıyorum.'],
-      [N, 'Camlı bir rafın ortasında koyu yeşil, sırtı bomboş bir cilt duruyor. Üstünde ne ad var ne başlık.']],
+      [N, 'Camlı bir rafın ortasında koyu yeşil, sırtı bomboş bir cilt duruyor. Üstünde ne ad var ne başlık. Rafın yanındaki duvarda raptiyeyle tutturulmuş solgun bir kartpostal duruyor.']],
       next: 'g8ara' },
 
     g8ara: { set: 'kafe', mood: 'safak', on: ['lale'], lines: [
@@ -230,13 +230,13 @@ export const bolum8 = {
       soru: 'Fehime Teyze’ye ne diyorsun?',
       ipucu: 'Bir tanık bir dosyayı değiştirir. Ama yaşlı bir kadını bir davanın ortasına koymak da bir seçim.',
       choices: [
-        { t: '“Komiser’e anlatın. Perşembe günü son seferde de herkesin önünde.”', to: 'h5c', set: 'k8_fehime_tanik', delil: 'fehime_tanik', guven: { komiser: +1 },
+        { t: '“Komiser’e anlatın. Gerekirse herkesin önünde.”', to: 'h5c', set: 'k8_fehime_tanik', delil: 'fehime_tanik', guven: { komiser: +1 },
           buyuk: 'Fehime Teyze tanıklık etmeye razı oldu.' },
         { t: '“Kimseye anlatmayın. Bunu ben hallederim. Siz karışmayın.”', to: 'h5d', set: 'k8_fehime_birak', guven: { fikret: +1 },
           buyuk: 'Fehime Teyze’yi davanın dışında tuttun.' }] },
 
     h5c: { set: 'sokak', mood: 'safak', on: ['fehime'], lines: [
-      ['fehime', 'Peki. Kaptan’ın hatırına. Kırk yıl bana her perşembe “Hoş geldin Fehime Hanım” dedi. Bir kere de ben ona bir şey diyeyim.'],
+      ['fehime', 'Peki. Kaptan’ın hatırına. Yirmi yıl bana her perşembe “Hoş geldin Fehime Hanım” dedi. Bir kere de ben ona bir şey diyeyim.'],
       [N, 'Fehime Teyze önlüğünü çıkarıp katlıyor. Kızına seslenip tezgâhı ona bırakıyor; Komiser’e kendisi gidecekmiş.'],
       [N, 'Kızı itiraz etmiyor. Mandalina poşetini sana uzatırken “Annemi yalnız bırakmayın” diyor.', 'v8_kiz_aldin'],
       [N, 'Kızı arkandan bağırıyor: “Gazeteye çıkarsa sizi bulurum!” Fehime Teyze elini sallıyor, dönüp bakmıyor.', 'v8_kiz_dur']],
@@ -244,7 +244,7 @@ export const bolum8 = {
 
     h5d: { set: 'sokak', mood: 'safak', on: ['fehime'], lines: [
       [N, 'Fehime Teyze uzun uzun yüzüne bakıyor, sonra başını sallıyor. Bir mandalina alıp avucuna bırakıyor.'],
-      ['fehime', 'Al. Aradın ya. Martıya da ver birini, tek ayaklıya. O da benim gibi; her şeyi görür, kimseye söylemez.']],
+      ['fehime', 'Al. Bu da senin payın. Martıya da ver birini, tek ayaklıya. O da benim gibi; her şeyi görür, kimseye söylemez.']],
       next: 'h6' },
 
     h6: { set: 'iskele', mood: 'safak', on: ['nazli'], lines: [
@@ -252,10 +252,10 @@ export const bolum8 = {
       ['nazli', 'Yarın cenaze. Babamın cenazesine Hayri bir kucak beyaz karanfil getirmişti. Yirmi iki yıl önce. Ben de getireceğim.'],
       [N, 'Karanfillerin sapını dört kez katlanmış bir peçeteyle sarıyor. Siyah, ince kazağı yine paltosunun altında.'],
       [N, 'Lale Hanım’ın tezgâhında bıraktığın kuru karanfil aklına geliyor. Söylemiyorsun.', 'v8_karanfil_lale'],
-      ['nazli', 'Komiser seni seviyor. Bana bakarken hep seni düşünüyor gibi bakıyor. Yarın sen de gelecek misin?']],
+      ['nazli', 'Komiser sana güveniyor. Benimle konuşurken bile senin adını anıyor. Yarın sen de gelecek misin?']],
       ipucu: 'Nazlı sana karanfillerini gösteriyor. Ne söylediğin, onun yarın sana nasıl bakacağını belirler.',
       choices: [
-        { t: '“E-posta şifren ne, Nazlı? sonvapur2004’ün?”', to: 'h6a', set: 'nazliya_eposta', if: 'delil_eposta_2004', guven: { nazli: -1 } },
+        { t: '“sonvapur2004. Bu adresi hâlâ kullanıyor musun?”', to: 'h6a', set: 'nazliya_eposta', if: 'delil_eposta_2004', guven: { nazli: -1 } },
         { t: '“Bir tanık var. Perşembe gecesi güverteye çıktığını gören biri.”', to: 'h6b', set: 'fehimeyi_soyledin', if: 'k8_fehime_tanik', guven: { nazli: -2 } },
         { t: 'Bir karanfil al, onunkilerin arasına koy.', to: 'h6c', set: 'karanfil_aldin', guven: { nazli: +1 } },
         { t: 'Cebindeki kuru karanfili ona uzat.', to: 'h6d', set: 'v8_karanfil_verdin', if: 'v8_kuru_karanfil' }] },
@@ -268,7 +268,7 @@ export const bolum8 = {
 
     h6a: { set: 'iskele', mood: 'safak', on: ['nazli'], lines: [
       [N, 'Nazlı yüzünü kaldırıp gülümsüyor. İlk kez bu kadar uzun gülümsüyor.'],
-      ['nazli', 'Babamın vapurunun adı ve doğduğum yıl. Kimse tahmin etmezdi. Sen ettin mi?'],
+      ['nazli', 'Romanımın adı ve bitirdiğim yıl. O adresi yirmi iki yıldır açmadım. Biri açmış demek.'],
       [N, 'Cevap beklemiyor. Karanfilleri göğsüne bastırıp iskeleye yürüyor.']],
       next: 'h7' },
 
@@ -280,12 +280,12 @@ export const bolum8 = {
 
     h6c: { set: 'iskele', mood: 'safak', on: ['nazli'], lines: [
       [N, 'Bir karanfil alıp onunkilerin arasına koyuyorsun. Nazlı bir an duruyor, sonra çiçekçiden bir tane daha alıp seninkinin yanına ekliyor.'],
-      ['nazli', 'Biri senin için. Biri benim için. Kaptan ikisini de hak etti; bir tanesini belki etmedi.']],
+      ['nazli', 'Biri senin için, biri benim için. Kaptan hangisini hak etti, bilmiyorum.']],
       next: 'h7' },
 
     h7: { set: 'resmi_daire', mood: 'gergin', on: ['komiser'], adim: 'v8_iz.iz', delil: 'kalem_izi', lines: [
       [N, 'Akşam yedi. Komiser seni emniyetin laboratuvarına çağırıyor. Masa lambasının altında Kaptan’ın seyir defterinden boş bir sayfa duruyor; yırtılan sayfanın hemen altındaki.'],
-      ['komiser', 'Laborant fotoğrafını çekti, iki hafta diyordular, iki günde çıkardılar. Ama ben bir kere de eski usul görmek istiyorum.'],
+      ['komiser', 'Laborant fotoğrafını çekti, iki hafta demişlerdi, iki günde çıkardılar. Ama ben bir kere de eski usul görmek istiyorum.'],
       [N, 'Komiser bir kurşun kalemi yan yatırıp sana uzatıyor. Laborant masanın öbür ucunda, eldivenleriyle bekliyor.']],
       soru: 'Kalem izini nasıl okuyorsun?',
       ipucu: 'Bir yazıyı kendi elinle açmak, onu okumaktan başkadır.',
@@ -326,7 +326,7 @@ export const bolum8 = {
 
     h7c: { set: 'apartman', mood: 'gece', lines: [
       [N, 'Gece Moda’daki eve dönüyorsun. Panonun ortasına kalem izinin fotoğrafını iğneliyorsun; “Rıza’nın kızı” iki kere çizilmiş.'],
-      [N, 'Balkonda Metin oturuyor; sabah gitmemiş, akşam yine gelmiş. Elinde iki gazoz, omzunda bir battaniye.', 'metin_iceri'],
+      [N, 'Balkonda Metin oturuyor; sabah gitmiş, akşam yine gelmiş. Elinde iki gazoz, omzunda bir battaniye.', 'metin_iceri'],
       [N, 'Telefonun titriyor. Ece arıyor. Bir de Tarık Abi’den bir mesaj: “Yarın cenaze vapurunda ol. Yazmasan da ol.”']],
       ipucu: 'Bu gece yanında kim olduğu, yarın cenazede yanında kimin duracağını belirleyebilir.',
       choices: [

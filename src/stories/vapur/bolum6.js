@@ -121,7 +121,7 @@ export const bolum6 = {
       [N, 'Yokuşun ortasında solgun mavi bir ev var. Pencerede elde yapılmış, boyası dökülmüş bir vapur maketi duruyor; bacasına küçük, siyah bir kurdele bağlanmış.'],
       ['metin', 'Burada büyüdüm. Maketi on iki yaşında yaptım. Nilüfer Hanım. Kurdeleyi Rıza Kaptan için taktım, hiç çıkarmadım.'],
       ['metin', 'Sana bir şey söylemem lazım. O gece vapurda olduğumu, babamın o yumruğunu sana ilk günden söyleyebilirdim. Söylemedim.'],
-      [N, 'Rüzgâr saçını alnına itiyor. Elini kaldırıp itecek gibi oluyor; bu sefer elinde gres yok, ama yine de durup sana bakıyor.'],
+      [N, 'Rüzgâr Metin’in saçını alnına düşürüyor. Elini kaldırıp itecek gibi oluyor; bu sefer elinde gres yok, ama yine de durup sana bakıyor.'],
       ['metin', 'Bu kadar. Söyledim. Şimdi ne yaparsan yap.']],
       soru: 'Metin’e ne yapıyorsun?',
       ipucu: 'Metin bir şey sakladı ve sonra söyledi. Ona yakınlaşmak ya da sorgulamak, sonra kimin yanında duracağını belirler.',
@@ -139,13 +139,13 @@ export const bolum6 = {
       next: 'f4c' },
 
     f4b: { set: 'kuzguncuk', mood: 'kuzguncuk', on: ['metin'], lines: [
-      ['metin', 'Çünkü anlatsaydım o adamı ben öldürmüşüm gibi bakacaktın. On altı yıl onun salonunun kaloriferini yaktım. Her perşembe.'],
+      ['metin', 'Çünkü anlatsaydım bana o adamı ben öldürmüşüm gibi bakacaktın. Her perşembe onun vapurunda çalıştım, sesimi çıkarmadım.'],
       ['metin', 'Başka bir şey saklamıyorum. Ama bir gün bir şey daha olursa, sana yine söylemeyebilirim. Böyleyim. Babamdan.'],
       [N, 'Metin ellerini ceplerine sokup yokuştan iniyor. İki adım sonra durup seni bekliyor, dönmeden.']],
       next: 'f4c' },
 
     f4c: { set: 'kuzguncuk', mood: 'kuzguncuk', on: ['metin'], lines: [
-      [N, 'Balkondaki sepet bu kez tam önünde, burnunun hizasında duruyor. İçinde katlanmış bir yirmilik ve bir kâğıt var: “İki ekmek, bir gazete. Bayat getirme.”'],
+      [N, 'Balkondaki sepet bu kez tam önünde, burnunun hizasında duruyor. İçinde katlanmış bir yüzlük ve bir kâğıt var: “İki ekmek, bir gazete. Bayat getirme.”'],
       [N, 'Yukarıdan başörtülü bir kadın sesleniyor: “Sen kimsen evladım, sen al! Benim dizim tutmuyor, Metin’in de aklı başka yerde.”'],
       ['metin', 'Saliha Teyze. Bütün yokuşun ekmeğini bu sepetle alır. Kimseye hayır dedirtmez.']],
       soru: 'Sepet önünde sallanıyor. Ne yapıyorsun?',
@@ -175,7 +175,7 @@ export const bolum6 = {
     f5h: { set: 'vapur_guverte', mood: 'gergin', on: ['hayri'], lines: [
       [N, 'Kemal Usta’ya cevap veremeden römorkörün düdüğü çalıyor. Kaptan Hayri köşkün camını açıp sana el ediyor: “Gazeteci. Bir dakika. Yukarı.”'],
       [N, 'Kalas henüz kalkmamış. Koşup köşke çıkıyorsun. Kaptan dümenin başında; pervazda iki ince belli bardak duruyor, ikisi de boş.'],
-      ['hayri', 'Bu gece gece yarısı Karaköy demiştim. Değişmedi. Ama önce biriyle konuşacağım. Rıza’nın hatırına.', 'k5_hayri_sakla'],
+      ['hayri', 'Gece yarısı Karaköy demiştim. Değişmedi. Ama önce biriyle konuşacağım. Rıza’nın hatırına.', 'k5_hayri_sakla'],
       ['hayri', 'Komiser’e söylemişsin. Kızmadım. Akşam bir memur gelecekmiş. Gelsin. Ben yine de biriyle konuşacağım.', 'k5_hayri_komiser'],
       ['hayri', 'Kemal’e bir zarf bıraktım. İçinde bir kâğıt var. Yirmi iki yıl önce imzaladığım bir kâğıt. Gelmezsem aç.'],
       [N, 'Kaptan kasketini çıkarıp çerçeveye bakıyor: “Son sefer de bir seferdir. R. Erk.” Sonra kasketini yeniden takıyor.'],
@@ -269,7 +269,7 @@ export const bolum6 = {
       [N, 'Gece on bir buçuk. Karaköy iskelesine geri dönüyorsun. Kaptan’a söz vermiştin: gece yarısı, kalasın başı.', 'k5_hayri_sakla'],
       [N, 'Gece on bir buçuk. Komiser evde kalmanı söyledi ama Karaköy’e geri dönüyorsun. Kaptan gece yarısı demişti.', 'k5_hayri_komiser'],
       [N, 'İskele bomboş. Simitçinin tentesi kapalı, gişenin ışığı sönük. Kalasın durduğu yerde yalnızca su var.'],
-      [N, 'Kemal Usta’nın dün gösterdiği banka oturuyorsun. Tahtasında Kaptan’ın yıllar önce çakıyla çizdiği üç çizgi dumanlı vapur var. Saatin on biri kırk geçiyor.']],
+      [N, 'Kemal Usta’nın dün gösterdiği banka oturuyorsun. Tahtasında Kaptan’ın yıllar önce çakıyla çizdiği üç çizgi dumanlı vapur var. Saatin on biri kırk gösteriyor.']],
       next: 'g6ara' },
 
     g6ara: { set: 'iskele', mood: 'gece', lines: [
@@ -300,17 +300,17 @@ export const bolum6 = {
 
     f6c: { set: 'sokak', mood: 'gece', on: [], lines: [
       [N, 'Karaköy’ün köşesinde tek bir taksi bekliyor. Şoför camı indirip dinliyor, sonra başını iki yana sallıyor.'],
-      [N, '“Hasköy mü, bu saatte? Köprüde kaza var, trafik kilit. Yarım saatte gidemeyiz.”'],
-      [N, 'Telefonun ekranında harita kıpkırmızı. Atatürk Köprüsü yaya yolu ise bomboş görünüyor.']],
+      [N, '“Hasköy mü, bu saatte? Kasımpaşa’da kaza var, sahil yolu kilit. Yarım saatte gidemeyiz.”'],
+      [N, 'Telefonun ekranında harita kıpkırmızı. Kazanın ötesi açık; Kasımpaşa’ya koşarak on beş dakika.']],
       soru: 'Hasköy’e nasıl gidiyorsun?',
       ipucu: 'Hızlı olan yol her zaman kısa olan yol değil. Ne zaman vardığın, ne göreceğini belirler.',
       choices: [
-        { t: 'Köprüyü koşarak geç, karşıda başka bir taksi bul.', to: 'f7', set: 'v6_kopru_kostun' },
-        { t: '“Sahilden dolan. Ne yazarsa öderim.”', to: 'f7', set: 'v6_taksi_dolan' }] },
+        { t: 'Kasımpaşa’ya kadar koş, kazanın ötesinde taksi bul.', to: 'f7', set: 'v6_kopru_kostun' },
+        { t: '“Tepebaşı’ndan dolan. Ne yazarsa öderim.”', to: 'f7', set: 'v6_taksi_dolan' }] },
 
     f7: { set: 'iskele', mood: 'gergin', on: ['komiser', 'metin'], lines: [
-      [N, 'Köprüyü koşarak geçiyorsun; karşıda bir minibüs şoförü seni tersaneye kadar bırakmayı kabul ediyor. Ciğerlerin yanıyor. Komiser’in arabası kapıdan seninle aynı anda giriyor.', 'v6_kopru_kostun'],
-      [N, 'Taksi sahilden dolanıyor. Taksimetre dört yüzü geçerken şoför “Geçmiş olsun” deyip yarısını alıyor. Polis arabaları senden önce gelmiş.', 'v6_taksi_dolan'],
+      [N, 'Kasımpaşa’ya kadar koşuyorsun; kazanın ötesinde bir minibüs şoförü seni tersaneye kadar bırakmayı kabul ediyor. Ciğerlerin yanıyor. Komiser’in arabası kapıdan seninle aynı anda giriyor.', 'v6_kopru_kostun'],
+      [N, 'Taksi Tepebaşı’ndan dolanıyor. Taksimetre dört yüzü geçerken şoför “Geçmiş olsun” deyip yarısını alıyor. Polis arabaları senden önce gelmiş.', 'v6_taksi_dolan'],
       [N, 'Komiser ilk çalışta açıyor. “Biliyorum” diyor. “Yoldayım. Siz de gelin; ama hiçbir şeye dokunmayın.”', 'komisere_tersane'],
       [N, 'Hasköy tersanesinin projektörleri kara suyu bembeyaz yapıyor. Kalasla vapurun arasında bir örtü var, örtünün altından bir çift lastik ayakkabı görünüyor.'],
       [N, 'Metin sırılsıklam, kalasın dibinde oturuyor. Avucu kesilmiş, kan parmaklarının arasından damlıyor. Polis dalgıcı beklerken suya kendisi atlamış.'],
@@ -344,10 +344,10 @@ export const bolum6 = {
       next: 'f8' },
 
     f8: { set: 'iskele', mood: 'gergin', son: true, on: ['metin', 'komiser'], lines: [
-      [N, 'Otoparkta gri bir Alman arabası duruyor. Kaputu soğumuş; saatlerdir orada.'],
+      [N, 'Otoparkın çamurunda geniş lastik izleri var; biri arabasını buraya çekip sonra gitmiş. İzlerin içi çoktan suyla dolmuş.'],
       ['metin', 'Saat on bir buçukta buradaydım deseler inanma. Ben senin… Neyse. Ben başka yerdeydim.'],
       [N, 'Metin cümlesini bitirmeden avucunu sargıya bastırıyor. Gözünü kaçırıyor.'],
-      [N, 'Saat on ikiyi elli iki geçiyor. Telefonun titriyor; ekranda “N” yazıyor.'],
+      [N, 'Saat biri sekiz var. Telefonun titriyor; ekranda “N” yazıyor.'],
       [N, '“Karaköy’de kalasın başında bekledim; Kaptan gelmedi. Saat on bir buçuktan on ikiye kadar.”'],
       [N, 'Sen o saatte Karaköy’deydin. Kalasın başında, bankta, saçağın altında. İskele bomboştu.'],
       [N, 'Mesajı Komiser’e göstermek için başını kaldırıyorsun. Komiser örtünün başında diz çökmüş, Kaptan’ın kasketini sudan çıkarıyor.'],
