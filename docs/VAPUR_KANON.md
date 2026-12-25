@@ -344,3 +344,25 @@ Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrınt�
   c1 -> v3mesaj (kilitli odada Metin yazıyor; numarayı Kemal’den almış, kartvizit bardak altlığı olmuş) -> v3kapi -> c1m / c1k.
   c2a / c2b / c2c -> v3ara (vapur_guverte: topuk izi, ruj izli üç izmarit, sürgülü kapının rayında ıslak peçete) -> c2d. c4 süreli karar
   (varsayılan reddettin). c4a / c4b -> v3bora (büfede Bora ilk kez kendi çayını koyar, “ben bu hikâyede kimim?”; v3_bora_yaz / _cay / _sus) -> c4c.
+
+## Görevler ve mini oyunlar (4-6. bölüm eki)
+Kanonu değiştirmez; yeni delil verilmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; o bayrak aynı bölümün sonraki bir sahnesinde ya da sonraki bölümde anılır. İpuçları yalnızca görülmüş şeylerden; Nazlı daha açık hâle getirilmedi (oyunlarda Nazlı’ya özgü bir kart ya da eşya yok).
+- 4: soğuk açılış (gece yarısına on kala kapıda bergamot, boş pano). Görev `v4_sorgu` (saat = g4saat, dosya = d3 seçimi, manset = g4ara, tarik = d7t,
+  pano = d9p; 3 yeter; ödül komiser +1). Yan `v4_yan` (ece = ece_ozur / ece_sordun4, metin = metinle_yurudun, mesaj = g4ece). d1 bölündü -> g4saat:
+  Komiser’e perşembe gecesi (e-posta, kalkış, Kemal’in çayı, fırtına, motor, mesaj; saatsiz kartlar) -> g4_saat_dogru / _karisik (d3’te Komiser’in defteri)
+  -> g4d1 (d1’in kararı). d5 bölündü -> g4koridor: emniyetin çay makinesi (Kemal Usta sol eliyle vurur, Fehime Teyze “telsiz”, “Migros”, Ece “bir saat
+  fazladan ifade”; mandalina hâlâ eksik) -> d5x süreli karar (varsayılan ece_gectin). d7 bölündü -> g4ara çay bahçesinde manşetleri topla (tezgâh, tabure,
+  menü tahtası “Bugün: simit, çay, şüpheli”) -> g4_gazete_toplandi / _kaldi (d8’de Bora) -> d7t (Tarık Abi). d9 bölündü -> g4ece: Ece numarayı künyeden
+  bulmuş; bergamotu sordular (feride_anlattin’de dürüst cevap) -> g4_ece_iskele / _durust / _uzak (5. bölüm e8x) -> d9p. d8c’de Bora monoloğu bölündü;
+  d3, d5, d7 ruh hâli gündüze alındı.
+- 5: soğuk açılış (Kaptan’ın gece telefonu, panoda 2003). Görev `v5_mektup` (suat = g5kanit, soru = e3b, cay = g5cay, haber = e7m, metin = g5metin; ödül
+  komiser +1). Yan `v5_yan` (sevim = e4, bora = e5). e2 süreli (varsayılan basina_sustun). e3 bölündü -> g5kanit Suat Bey’e e-posta ya da Komiser doğru,
+  basın kartı yanlış, manşet komik -> g5_suat_inandi / _suphe (e3b) -> e3m (mektup). e7 bölündü -> g5cay Kemal Usta’nın karışık kurallarından demleme
+  (ısıt, kuru çay, kaynar su, on beş dakika, önce dem, sonra su) -> g5_cay_dogru / _karisik (6. bölüm f5’te iki termos) -> e7m. e8a/b/c -> g5metin Metin
+  yazıyor (Kuzguncuk, babası) -> g5_kuzguncuk_soz / _tedirgin (6. bölüm f2). e4, e8b, e8x, e9 monologları bölündü; e3b’de Sevim ve Bora sahnede.
+- 6: soğuk açılış (tersane, örtü, kasket). Görev `v6_kaptan` (yusuf = f3, komiser = g6sohbet, kemal = g6kanit, iz = g6ara, tersane = f7; ödül komiser +1).
+  Yan `v6_yan` (tavla = f2, yokus = f4, bora = f5x). f1 süreli (varsayılan nazli_cevapsiz). f3 / f3a-c Yusuf Reis monoloğu anlatıcı satırlarıyla bölündü,
+  sahneler gündüze alındı. g6sohbet Komiser yazıyor (vapur Hasköy’e çekiliyor; Kaptan aradı mı) -> g6_komiser_bilgi / _gizli (f7’de). f5 bölündü ->
+  g6kanit Kemal Usta zarfı vermeden önce: Kaptan’ın dünkü araması ya da Cemal’in mektubu doğru, basın kartı yanlış, iki şekerli çay komik ->
+  g6_zarf_emanet / _tereddut (f5z) -> f5k. f6 bölündü -> g6ara iskelede direğin dibinde bugünkü izmarit, gişede “Hasköy. Bakım. Son.”, taburenin altında
+  Hasköy Tersanesi kibriti -> g6_iz_haskoy / _yok (f6a) -> f6b. f5w (Nazlı) ve f6a (Metin) telefon satırları anlatıcıya alındı.
