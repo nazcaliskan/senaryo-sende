@@ -26,7 +26,7 @@ export default { id: 'kedi', ad: 'Kedi Gitti, Fidye Geldi', kategori: ['Gizem', 
   },
   iliskiler: {
     ali: { ad: 'Dr. Ali' }, tolga: { ad: 'Tolga' },
-    begum: { ad: 'Begüm Hanım', tur: 'guven' }, fikriye: { ad: 'Fikriye Teyze', tur: 'guven' }, takip: { ad: 'Sultan’ın Takipçileri', tur: 'guven' }
+    begum: { ad: 'Begüm Hanım', tur: 'guven' }, nihat: { ad: 'Nihat Bey', tur: 'guven' }, fikriye: { ad: 'Fikriye Teyze', tur: 'guven' }, takip: { ad: 'Sultan’ın Takipçileri', tur: 'guven' }
   },
   deliller: {
     fidye: { ad: 'Fidye notu', t: 'Yalının kendi kâğıdına basılmış fidye notu: ışığa tutunca köşede Begüm Hanım’ın arması, filigran. Not içeriden yazılmış.' },

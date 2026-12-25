@@ -1,372 +1,290 @@
 import { N } from '../_ortak.js';
 
 // Kedi Gitti, Fidye Geldi · Bölüm 4: "Barınak"
-// Mekânlar: sokak (orman yolu), sariyer_barinak/safak, hastane (barınağın muayene odası), sariyer_barinak/gece, yali/gece (Begüm'ün dönüşü).
-// KARAKTERLER: ali, fikriye, begum, nihat, tolga.
-// Okunan: nihat_izle / nihat_sor, delil_kamera, tolga_anlat.
-// Bu bölümün bayrakları:
-//   cip_sorgu / cip_gec                 ulusal çip sistemi sorgusu (sorgu: delil cip)
-//   ali_yardim / ali_izle               ameliyatta
-//   kar_yem / kar_hayir                 ikiz kediyi yem yapmak
-//   begum_durust / begum_ozur           Begüm Hanım'ın dönüşü
-// Okunan (yeni): tavsan_al / tavsan_ihbar (3). Yan: sahiplenme ailesi Kaptan'ı ister; iskelede Nihat'tan ton balığı kokusu, paçada kum.
-// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g4soguk (gece, bavullar, DXB); görev k4_barinak, yan k4_yan.
-//   d0c bölündü -> g4kaz süreli karar (8 sn, varsayılan g4_kaz_don): Hatice’ye simit / tıslama / taş kesil -> g4kaz2 (d3c’de Hatice uğurlarken anılır)
-//   d2e -> g4ara (ara, hastane plakası): Dr. Ali kazın peşindeyken koridorda Kar’ın giriş kâğıdı ve Kaptan’ın battaniyesi -> g4_kar_dosya / g4_dosya_yok (g4yem’de)
-//   d2c -> g4sohbet (sohbet): Tolga yazıyor, Necmi ve sabah altı -> g4_tolga_plan / g4_tolga_tek (5. bölüm e0’da)
-//   d2d bölündü -> g4sira (sıra): Dr. Ali’nin dağınık kurallarından Kaptan’ın sahiplenme adımları -> g4_form_dogru / g4_form_karisik (6. bölüm f2y’de)
-//   d3 bölündü -> g4yem: avluda Dr. Ali, Tolga ve Fikriye Teyze “Kar yem olur mu” kavgası (uzun konuşma); d3’ün kararı orada.
+// 2026-12 yeniden yazım. Kanon ve karar omurgası: docs/KEDI_KANON.md
+// Pazartesi: Fikriye Teyze'yle Bahçeköy ormanındaki barınağa; kaz Hatice, Dr. Ali, Sultan'a benzeyen Kar, çip okuyucu,
+// ameliyat, Tolga'nın mesajı, gece yalıda Paris'ten dönen Begüm Hanım.
+// Mekânlar: sokak, sariyer_barinak (safak, gece), hastane, yali/gece, iskele/gece.
+// Büyük kararlar: k4_kar_yali / k4_kar_kal (d3), k4_begum_gercek / k4_begum_soz (d4).
+// Sonraki bölümlerin okuduğu küçük bayraklar: cip_sorgu, ali_yardim, g4_tolga_plan / g4_tolga_tek, g4_kar_dosya.
 
 export const cast = {};
 
 export const bolum4 = {
   start: 'g4soguk',
   onceki: [
-    ['Sultan cuma gecesi botla gitti. Kapının altında: iki milyon, yetmiş iki saat, polis yok.'],
-    ['Balıkçının kamerasından kopyayı aldın: 03.12, iskeleden ayrılan bir bot.', 'kamera_kopya'],
-    ['Balıkçının kamerasını izledin ama kopyalamadın.', 'kamera_izle'],
-    ['Gece mutfakta Nihat Bey’e kâseyi sordun. “Begüm Hanım’a söylemeyin” dedi.', 'nihat_sor'],
-    ['Gece Nihat Bey’i izledin: iskelede bir sandal, cebinde bir saklama kabı.', 'nihat_izle'],
-    ['Beşiktaş bodrumundan “ikiz” tavşanı yanına aldın. Kutunun üstünde: Muz.', 'tavsan_al'],
-    ['Beşiktaş bodrumunu Tolga’ya ihbar ettin.', 'tavsan_ihbar'],
-    ['Tolga her şeyi biliyor. Hapşırarak da olsa yanında.', 'tolga_anlat']],
+    ['Rıfat Usta’nın kaydını Tolga’ya verdin.', 'k3_kamera_tolga'],
+    ['Rıfat Usta’nın kaydını Begüm Hanım’a gönderdin. Can’ı kendi gözleriyle gördü.', 'k3_kamera_begum'],
+    ['Rıfat Usta’nın kaydını kimseye göstermedin.', 'k3_kamera_sakla'],
+    ['Gece mutfakta Nihat Bey’e mamayı sordun. Yalan söyledi, sonra sandala bindi.', 'k3_nihat_sor'],
+    ['Gece Nihat Bey’in peşinden gittin. Sandalla kuzeye kürek çekti, sabaha karşı döndü.', 'k3_nihat_izle'],
+    ['Son fotoğraf: Sultan taş duvarlı bir mahzende, paslı bir kafeste.']],
   gorevler: [
-    { id: 'k4_barinak', ad: 'Barınaktaki ikiz', alt: 'Sarıyer’in ormanında bir barınak, bir beyaz Van, bir veteriner. Sultan değilse bile bir iz var.',
-      adimlar: [{ id: 'kaz', ad: 'Kapıdaki kazı geç' }, { id: 'cip', ad: 'Çip sorgusuna karar ver' }, { id: 'ameliyat', ad: 'Ameliyatta eli bırakma' },
-        { id: 'dosya', ad: 'Kar’ın dosyasını bul' }, { id: 'form', ad: 'Kaptan’ın formunu sırala' }], gerek: 3,
-      odul: { set: 'k4_barinak', guven: { ali: +1 }, not: 'Dr. Ali kafes kâğıdına senin adını yazdı. Altına: “Gönüllü. Kaçmadı.”' } },
-    { id: 'k4_yan', ad: 'Barınağın misafirleri', yan: true, alt: 'Bir kaz, üç bacaklı bir köpek, bir komiser yardımcısı. Herkes bir yer arıyor.',
-      adimlar: [{ id: 'tolga', ad: 'Tolga’yla sabahı planla' }, { id: 'kaptan', ad: 'Kaptan’a bir aile bul' }, { id: 'yem', ad: 'Avludaki kavgada taraf seç' }], gerek: 2,
-      odul: { not: 'Hatice’nin kapısına biri yeni bir tabela astı: “Kaz. Isırır. Severek.”' } }],
+    { id: 'k4_barinak', ad: 'Barınak', alt: 'Sultan’ın çipi bir yerde okunduysa barınağın cihazı bilir. Dr. Ali’yi yanına al.',
+      adimlar: [{ id: 'kaz', ad: 'Kapıdaki kazı geç' }, { id: 'ameliyat', ad: 'Dr. Ali’ye yardım et' }, { id: 'dosya', ad: 'Kar’ın dosyasını bul' }], gerek: 2,
+      odul: { guven: { ali: +1 }, not: 'Dr. Ali seni sevdi · ipucu: çipi okuyan cihaz bir veterinere ait değil.' } }],
   nodes: {
     g4soguk: { set: 'yali', mood: 'gece', soguk: true, lines: [
-      [N, 'Gece on. Bir salonda altı bavul ve bir şapka kutusu. Paris etiketleri hâlâ üstünde.'],
-      [N, 'Paltosunu çıkarmamış bir kadın boş bir kedi yatağına bakıyor. Elinde altın, taşlı bir tasma.'],
-      [N, 'Bir telefon titriyor. Bir fotoğraf, bir kafes, bir kargo etiketi. Üç harf: DXB.'],
-      [N, 'Bundan önce bir kaz, bir kaplumbağa ve iki renk gözlü bir sokak kedisi var. Sabah. Sarıyer’in ormanı.']],
+      [N, 'Gece on. Yalının salonunda altı bavul ve bir şapka kutusu duruyor; üstlerinde hâlâ Paris etiketleri var.'],
+      [N, 'Begüm Hanım paltosunu çıkarmamış. Sultan’ın kadife yatağının yanındaki sandalyede, elinde kırmızı bir tasma tokasıyla oturuyor.'],
+      [N, 'Sana bakmadan tek bir şey soruyor: “Kim?”'],
+      [N, 'Bu soruya cevap vermeden önce ormandaki bir barınakta bir kaza yenilmen gerekecek.']],
+      next: 'd00' },
+
+    d00: { set: 'yali', mood: 'safak', bolum: 'Bölüm 4 · Barınak', on: ['nihat'], lines: [
+      [N, 'Sabah yedi. Nihat Bey kahvaltı masasını her zamanki gibi kurmuş: bir fincan, bir peçete, bir de yerde boş bir kâse.'],
+      [N, 'Pantolonunun paçaları ütülü ama ayakkabılarının burnunda hâlâ kurumuş tuz izleri var.', 'k3_nihat_izle'],
+      [N, 'Dün gece mutfakta sorduğun soruyu hiç sormamışsın gibi davranıyor. Çayını koyarken eli bir an titriyor.', 'k3_nihat_sor'],
+      ['nihat', 'Begüm Hanım bu akşam geliyor. Altı bavulla. Bavulların biri yalnızca şapka.'],
+      ['nihat', 'Fikriye Hanım kapıda bekliyor. Sizi ormana götürecekmiş. Ben de… ben de yalıda olurum.'],
+      [N, 'Nihat Bey peçeteyi katlarken gözünü kaçırıyor.']],
+      ipucu: 'Bir adamın ne sakladığını sormak, ona sakladığını bildiğini söylemektir.',
+      choices: [
+        { t: '“Dün gece sandalı gördüm Nihat Bey.”', to: 'd00b', set: 'sandal_soyle', guven: { nihat: -1, takip: +1 } },
+        { t: '“Çay çok güzel olmuş.” Bir şey sorma.', to: 'd00b', set: 'sandal_sus', guven: { nihat: +1 } }] },
+
+    d00b: { set: 'yali', mood: 'safak', on: ['nihat'], lines: [
+      [N, 'Nihat Bey çaydanlığı masaya bırakıyor. “Sandal eskidir” diyor. “Bazen kendi kendine iskeleden kayar. Gece bağladım.” Sesinde tek bir çatlak yok.', 'sandal_soyle'],
+      [N, 'Nihat Bey hafifçe başını eğiyor. “Demlik kırk yaşında” diyor. “Begüm Hanım’ın çeyizinden.” Gözlerindeki yorgunluk bir anlığına geçiyor.', 'sandal_sus'],
+      [N, 'Kapının önünde Fikriye Teyze bastonuyla kaldırımı tıkırdatıyor. “Dolmuş kaçıyor evladım!”']],
       next: 'd0' },
 
-    d0: { set: 'sokak', bolum: 'Bölüm 4 · Barınak', on: ['fikriye'], lines: [
-      [N, 'Sabah. Sarıyer’in ormanına çıkan yol. Bir dolmuş. Son durak. Sonra yürüyüş. Çam kokusu, köpek havlamaları.'],
-      [N, 'Fikriye Teyze yanında. Alışveriş arabası yok bugün. Bir bastonu var. Ve bir torba. Torbada kırk kutu mama, barınak için.'],
-      ['fikriye', 'Dün gece bir kadın aradı. Gruptan. “Barınağa beyaz bir Van getirdiler” dedi. “Belediye ekibi. Kilyos yolunda bulmuşlar.”'],
-      [N, 'Kalbin hızlanıyor. Fikriye Teyze elini koluna koyuyor. “Hızlanma” diyor. “Barınakta her hafta bir beyaz Van olur. İstanbul’da Van kedisi çok. Sahipleri az.”'],
-      [N, 'Bir tabela. Yarısı paslı: “Sarıyer Belediyesi Geçici Hayvan Bakımevi.” Altına biri elle yazmış: “Geçici değil. Kalıcı. Sevgiyle.”'],
-      [N, 'Dolmuşun son durağında bir simitçi. Fikriye Teyze iki simit alıyor. Birini sana uzatıyor. Öbürünü ufalayıp poşete koyuyor. “Ormandakiler için” diyor. “Simit sevmezler ama ayıp olmasın.”']],
-      next: 'd0b' },
+    d0: { set: 'sokak', on: ['fikriye'], lines: [
+      [N, 'Sabah dokuz. Dolmuşun son durağında inip Bahçeköy ormanına çıkan yolu Fikriye Teyze’yle yürüyorsunuz. Çam kokusu, uzaktan köpek havlamaları geliyor.'],
+      [N, 'Bir virajda çalıların arasından üç köpek fırlıyor: sarı, benekli ve kocaman. Sana doğru koşuyorlar, olduğun yerde kalıyorsun.'],
+      ['fikriye', 'Kontes, Bey, Ufaklık! Yavaş. Misafirimiz var.'],
+      [N, 'Üçü de Fikriye Teyze’nin önünde durup kuyruk sallıyor. Kocaman olanın adı Ufaklık.'],
+      ['fikriye', 'Bunlar benim orman çocuklarım. Barınaktan kaçtılar, ben de onlara her sabah buraya ekmek getiriyorum.'],
+      [N, 'Ufaklık burnunu elinin içine sokuyor.']],
+      ipucu: 'Bir teyzenin köpeklerine ne yaptığın, teyzeye ne yaptığındır.',
+      choices: [
+        { t: 'Çömel, Ufaklık’ın kulaklarını kaşı.', to: 'd0b', set: 'kopek_sev', guven: { fikriye: +1 } },
+        { t: 'Ellerini cebine koy, yürümeye devam et.', to: 'd0b', set: 'kopek_gec' }] },
 
     d0b: { set: 'sokak', on: ['fikriye'], lines: [
-      [N, 'Orman yolu. Bir köşeden üç köpek çıkıyor. Sokak köpekleri. Biri sarı, biri benekli, biri kocaman. Sana doğru koşuyorlar. Duruyorsun.'],
-      [N, 'Fikriye Teyze durmuyor. “Kontes, Bey, Ufaklık” diyor. Üçü de kuyruk sallıyor. Kocaman olanın adı Ufaklık. Fikriye Teyze her birine bir bisküvi veriyor. Köpekler size eşlik etmeye başlıyor. Muhafız gibi.'],
-      [N, 'Rıfat Usta’nın sözünü hatırlıyorsun. Söylüyorsun. “Teknemde hâlâ onun adı yazıyor, dedi.”', 'kamera_kopya'],
-      [N, 'Fikriye Teyze yürümeye devam ediyor. Ama adımları yavaşlıyor. Bastonu toprağa bir kere fazla vuruyor. “Kırk iki yıl” diyor. “Adını silmedi mi hâlâ? Deli adam.”', 'kamera_kopya'],
-      ['fikriye', 'Gençken bir tekne adı bir yüzükten ağırdı. Neyse. Yürü. Barınak yokuşun başında.', 'kamera_kopya'],
-      ['fikriye', 'Bunlar benim ormandaki kızlarım, oğlanlarım. Kimse sahiplenmez. Ben de sahiplenmem. Beslerim. Ayrı şey.', '!kamera_kopya'],
-      [N, 'Fikriye Teyze bir şey daha söylemiyor. Ama bir dal kırıyor yoldan, bir çam dalı. Kokluyor. Cebine koyuyor. Bir hatıra gibi. Köpekler arkadan geliyor.'],
-      [N, 'Ufaklık bir ara poşete atlıyor. Simidin yarısını kapıp kaçıyor. Fikriye Teyze arkasından bakıyor. “Simit sevmez dedim” diyor. “Yalan söyledim. Herkes simit sever. Ben de severim.”']],
-      next: 'd0c' },
-
-    d0c: { set: 'sokak', on: ['fikriye'], lines: [
-      [N, 'Barınağın kapısı. Demir, yarı açık. Kapıda bir tabela: “Gönüllü aranıyor. Maaş: sevgi.” Altında kurşun kalemle biri eklemiş: “Bir de çay.”'],
-      [N, 'Kapının arkasında bir kaz. Beyaz, iri, kızgın. Boynunu uzatıyor. Tıslıyor. Bir kaz bir kediden daha iyi tıslıyor. Sana doğru geliyor. Kanatlarını açıyor.']],
+      [N, 'Ufaklık sırtüstü yere yatıyor. Fikriye Teyze gülüyor. “Seni seçti” diyor. “Bu köpek kimseyi seçmez.”', 'kopek_sev'],
+      [N, 'Ufaklık bir süre arkandan geliyor, sonra vazgeçip ağaçların arasına dönüyor. Fikriye Teyze bir şey demiyor.', 'kopek_gec'],
+      [N, 'Barınağın demir kapısı yarı açık. Kapıdaki tabelada “Gönüllü aranıyor. Maaş: sevgi” yazıyor; altına biri kurşun kalemle “Bir de çay” eklemiş.'],
+      [N, 'Kapının önünde koca, beyaz bir kaz dikiliyor. Boynunu uzatıp tıslıyor ve sana doğru yürümeye başlıyor.'],
+      ['fikriye', 'Hatice. Barınağın bekçisi. Kimseyi sevmez, beni bile.']],
       next: 'g4kaz' },
 
-    // Süreli karar: kapının bekçisi. Varsayılan: taş kesilmek.
     g4kaz: { set: 'sokak', on: ['fikriye'], sure: 8, lines: [
-      [N, 'Fikriye Teyze torbayla uğraşıyor. Bastonu koltuğunun altında, işe yaramıyor.'],
-      [N, 'Kazla aranda iki metre var. Sonra bir metre. Elinde yarım simit.']],
-      ipucu: 'Kapının bekçisi seni tartıyor. Ne yaptığın, akşam kapıdan çıkarken seni nasıl uğurlayacağını belirler.',
+      [N, 'Hatice kanatlarını açıyor. Fikriye Teyze torbasıyla uğraşıyor, bastonu koltuğunun altında işe yaramıyor.'],
+      [N, 'Cebinde sabahtan kalma yarım bir simit var.']],
+      ipucu: 'Bir kaz korkuyu da rüşveti de tanır.',
       choices: [
         { t: 'Simidi uzat: “Al, barış simidi.”', to: 'g4kaz2', set: 'g4_kaz_simit', adim: 'k4_barinak.kaz' },
-        { t: 'Sen de tısla. Kaz dilinde.', to: 'g4kaz2', set: 'g4_kaz_tisla', adim: 'k4_barinak.kaz' },
+        { t: 'Sen de tısla. Kaz dilinde.', to: 'g4kaz2', set: 'g4_kaz_tisla', guven: { fikriye: +1 }, adim: 'k4_barinak.kaz' },
         { t: 'Kıpırdama. Taş kesil.', to: 'g4kaz2', set: 'g4_kaz_don', varsayilan: true }] },
 
     g4kaz2: { set: 'sokak', on: ['fikriye'], lines: [
-      [N, 'Simidi uzatıyorsun. Hatice simide bakıyor, sonra sana. Simidi gagasıyla alıp yere atıyor. Üstüne basıyor. Kabul mü ret mi, belli değil.', 'g4_kaz_simit'],
-      [N, 'Tıslıyorsun. Hatice duruyor, başını yana yatırıyor. Bir daha tıslıyorsun. Hatice daha uzun tıslıyor. Kaybettin.', 'g4_kaz_tisla'],
-      [N, 'Taş kesiliyorsun. Hatice etrafında bir tur atıyor, paçanı kokluyor. Taş olmadığını biliyor.', 'g4_kaz_don'],
-      [N, 'Fikriye Teyze bastonunu yere vuruyor. Bir kere. Kaz duruyor. Kontes kazın önüne geçiyor. İkisi de geri çekilmiyor.'],
-      ['fikriye', 'Bu Hatice. Geçen kış bir düğünden kaçtı. Damat onu yemek yapacaktı.'],
-      ['fikriye', 'O günden beri kapıyı o bekler. Belediyeden maaş almıyor, ama kimseyi de içeri sokmuyor.'],
-      [N, 'Hatice sonunda yolu açıyor. Ama sen geçerken arkandan gelip paçanı bir kere çekiştiriyor. Fikriye Teyze gülüyor. “Seni sevdi” diyor. “Sevmeseydi ısırırdı.”']],
+      [N, 'Hatice simidi gagasıyla alıp yere atıyor ve üstüne basıyor. Kabul mü ret mi, belli değil; ama yolu açıyor.', 'g4_kaz_simit'],
+      [N, 'Tıslıyorsun. Hatice duruyor, başını yana eğiyor, sonra arkasını dönüp gidiyor. Fikriye Teyze ilk defa kahkaha atıyor.', 'g4_kaz_tisla'],
+      [N, 'Taş kesiliyorsun. Hatice paçanı çekiştiriyor, ayakkabını gagalıyor, sonra sıkılıp gidiyor. Paçan ıslak.', 'g4_kaz_don'],
+      [N, 'Avludan lastik çizmeli, elinde hortumlu bir adam koşarak geliyor. “Hatice! Misafire saldırılmaz!”']],
       next: 'd1' },
 
-    d1: { set: 'sariyer_barinak', mood: 'safak', on: ['ali', 'fikriye'], tepki: [{ satir: 2, secenekler: [{ t: 'Ben kaçmam!', y: 1, ifade: 'kahkaha', cevap: 'Tamam, sen kalırsın. Hortum sende.' }, { t: '(geri çekil)', y: 0 }, { t: 'Kedi arıyorum.', y: -1, cevap: 'Burada herkes bir şey arıyor.' }] }], lines: [
-      [N, 'Barınak. Kafesler. Köpekler bağırıyor, kediler bakıyor. Bir avlu, bir ağaç, bir hortum.'],
-      [N, 'Hortumun ucunda biri. Otuzlarında, yeşil önlük, lastik çizme, saçları ıslak. Bir köpeği yıkıyor. Köpek ona su sıçratıyor. İkisi de memnun.'],
-      ['ali', 'Fikriye abla! Mama mı getirdin? Bu kim? Gönüllü mü? Bugün üç gönüllü kaçtı, köpekler ıslattı.'],
-      [N, 'Dr. Ali. Barınağın tek veterineri. Fikriye Teyze seni tanıtıyor. Sultan. Fidye. Beyaz Van.'],
-      [N, 'Dr. Ali hortumu kapatıyor. Bir kafesin önüne götürüyor. İçeride beyaz bir kedi. Uzun tüylü. Bir gözü mavi. Bir gözü kehribar.'],
-      [N, 'Kalbin duruyor. Sultan. Sultan!'],
-      [N, 'Dr. Ali bir alet çıkarıyor. Küçük, el büyüklüğünde. Çip okuyucu. Kedinin ensesine tutuyor. Bip. Ekranda: “Çip bulunamadı.”'],
-      ['ali', 'Sultan’ın çipi var mı? Begüm Hanım gibi biri kesin taktırmıştır. Bu kızın çipi yok. Bu kız. Sultan erkek değil mi?'],
-      [N, 'Kedi sana bakıyor. Sultan değil. Ama aynı. Bir ikiz. Bir sokak ikizi.']],
-      next: 'd1x' },
-
-    d1x: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], tepki: [{ satir: 2, secenekler: [{ t: 'Kaptan çok yakışıklı!', y: 1, ifade: 'gulumse', cevap: 'Duydun mu Kaptan? İltifat.' }, { t: '(Kaptan’ı sev)', y: 1 }, { t: 'Üç bacaklı mı?', y: -1, cevap: 'Üç bacak, bin kalp.' }] }], lines: [
-      [N, 'Dr. Ali seni barınakta gezdiriyor. Köpek bölmesi. Elli köpek. Kedi bölmesi. Kırk kedi. Bir de bir kaplumbağa. Kimse almadı.'],
-      [N, 'Bir köpek üç bacaklı. Siyah, iri, bir gözü yok. Kuyruğu durmadan sallanıyor. Dr. Ali eğilip başını okşuyor.'],
-      ['ali', 'Bu Kaptan. Bir tekne pervanesi. Rumelifeneri’nde. Üç yıl önce. Kimse almıyor. Ben de vermiyorum.'],
-      [N, 'Bir grup çocuk geliyor. Okul gezisi. Öğretmenleri önde. Çocuklar kafeslere koşuyor. Bir kız kaplumbağayı görüyor. “Bunun adı ne?” Dr. Ali “yok” diyor. Kız “Şimşek” diyor. Kaplumbağanın adı oldu.'],
-      [N, 'Kaptan çocukların arasında. Üç bacakla koşuyor. Bir çocuk onu kucaklıyor. Kaptan çocuğun yüzünü yalıyor. Öğretmen fotoğraf çekiyor. Dr. Ali gülümsüyor. Gözleri ıslak.']],
-      next: 'd1a' },
-
-    d1a: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], tepki: [{ satir: 0, secenekler: [{ t: 'Hayvanat bahçesi!', y: 1, ifade: 'kahkaha', cevap: 'Biletsiz ama.' }, { t: '(kazı ara)', y: 0 }, { t: 'Abartma Ali.', y: -1, ifade: 'saskin', cevap: 'Kaz seni ısırsın, görürsün.' }] }], lines: [
-      ['ali', 'Barınakta bir kaplumbağa var, bir kaz var, üç bacaklı bir köpek var. Her gün biri bir şey getiriyor. Bu barınak artık bir hayvanat bahçesi. Belediyeye ben açıklarım.'],
-      [N, 'Karton kutu kollarının arasında. Üstünde “Muz” yazıyor. Dr. Ali kutuya bakıyor. Kutu kıpırdıyor. Bir kulak çıkıyor. Uzun. Bir kulak daha.', 'tavsan_al'],
-      [N, 'Dr. Ali kutuyu açıyor. Tavşan. Beyaz, Ankara. Burnunu oynatıyor. Dr. Ali bir sana bakıyor, bir tavşana. “Kedi arıyordun” diyor. “Biliyorum” diyorsun. “Bu Sultan’ın ikiziymiş.”', 'tavsan_al'],
-      [N, 'Dr. Ali tavşanı kucağına alıyor. Kulaklarını, dişlerini, tırnaklarını kontrol ediyor. Hızlı, usta. “Sağlıklı” diyor. “Bodrumda tutulmuş. Gün ışığı görmemiş. Biraz güneş, biraz marul.”', 'tavsan_al'],
-      [N, 'Telefonuna Tolga’dan bir mesaj. “Beşiktaş bodrumu. Şube arkadaşlar sabah gitmiş. Adam kaçmış. Kafesler duruyor. Kirpi, kuşlar, bir tavşan. Bir de kayıt defteri. Bir müşteri adı çok geçiyor: Gulf. Hapşu.”', 'tavsan_ihbar'],
-      [N, 'Mesajı Dr. Ali’ye gösteriyorsun. Dr. Ali’nin yüzü değişiyor. “Hayvanları buraya getirsinler” diyor. “Kirpiyi de. Kuşları da. Tavşanı da. Yerim yok. Ama yer açarım.” Bir kafesin kapısını şimdiden açıyor.', 'tavsan_ihbar']],
-      next: 'd1y' },
-
-    d1y: { set: 'sariyer_barinak', mood: 'safak', on: ['ali', 'fikriye'], lines: [
-      [N, 'Kar’ın kafesine dönüyorsunuz. Dr. Ali kediyi kucağına alıyor. Kar itiraz etmiyor. Sokak kedisi ama insan sever. Dr. Ali sol kulağını gösteriyor. Ucunda küçük bir kesik. Düz.'],
-      ['ali', 'Kısırlaştırılmış. Sokak kedilerine yapılır. Kulak ucu işaret. Biri bu kızı yakalamış, ameliyat etmiş, geri bırakmış. Biri ona bakmış.'],
-      [N, 'Fikriye Teyze gözlüğünü takıyor. Kar’ın yüzüne yaklaşıyor. Bir göz mavi. Bir göz kehribar. Uzun uzun bakıyor. Sonra gözlüğünü çıkarıyor.'],
-      ['fikriye', 'Bu kızı ben kısırlaştırttım. İki yıl önce. Kilyos’tan. Annesi beyazdı. O da Rumelifeneri’nden gelmişti. Kıyıdan kıyıya.'],
-      [N, 'Fikriye Teyze bir şey söyleyecek gibi. Bastonunu iki eliyle tutuyor. “Sultan’ın annesi de beyazdı” diyor. “Rumelifeneri’nde. Kırmızı teknenin orada. O kedi çok doğurdu.”'],
-      [N, 'Kar sana bakıyor. Sultan’ın gözleriyle. Bir sokak kedisi. Belki bir kız kardeş. Belki değil. Dr. Ali Kar’ı kafesine bırakıyor. Kapıyı kapatırken parmağını bir saniye parmaklıkta tutuyor.']],
-      next: 'd1b' },
-
-    d1b: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], lines: [
-      [N, 'Dr. Ali kızın kafesini kapatıyor. Adını kafesin üstündeki kâğıda yazmışlar: “Kar.”'],
-      ['ali', 'Bir şey yapabilirim. Ulusal çip sistemi. Her veteriner, her barınak, her pet shop’un okuyucusu sisteme bağlı. Sultan’ın çip numarasını bulursak son nerede okunduğunu görürüz.'],
-      ['ali', 'Ama bir sorun var. Sorgu yapınca kayıt kalır. Sistem çipin sahibine bildirim gönderir. Begüm Hanım’a. Ve Begüm Hanım’ın hesabını kim yönetiyorsa ona.'],
-      [N, 'Can. Can’ın iPhone’u Sultan’ın hesabına bağlı. Bildirimi Can da görür.'],
-      [N, 'Dr. Ali bekliyor. Bilgisayarı açık. Parmakları klavyenin üstünde.']],
-      ipucu: 'Bir sorgu bir iz gösterir ama bir iz de bırakır. Kaçıranlar izlerken mi bakacaksın, yoksa karanlıkta mı ilerleyeceksin?',
-      choices: [
-        { t: '“Sorgula. Ne olursa olsun.”', to: 'd2', set: 'cip_sorgu', delil: 'cip', guven: { ali: +1 }, adim: 'k4_barinak.cip' },
-        { t: '“Bekle. Bildirim gitmesin. Başka bir yol bulalım.”', to: 'd2', set: 'cip_gec', guven: { ali: +1 }, adim: 'k4_barinak.cip' }] },
-
-    d2: { set: 'hastane', on: ['ali'], lines: [
-      [N, 'Dr. Ali sorguyu gönderiyor. Bir dakika. Bir sonuç. Sultan Mahmut. Çip okunma kaydı: pazartesi, 01.20. Rumelifeneri yolu. Okutan cihaz: “Gulf Pets İthalat İhracat Ltd.”', 'cip_sorgu'],
-      ['ali', 'Bir ihracat firması. Pazartesi gecesi. Bir kediyi neden okutursun? Taşıma belgesi için. Yurt dışına. Biri Sultan’ı yurt dışına götürmeye hazırlanıyor.', 'cip_sorgu'],
-      [N, 'Dr. Ali bilgisayarı kapatıyor. “Başka bir yol” diyor. “Barınağa getirilen her kedinin fotoğrafı bir gruba gider. Veterinerlerin grubu. Sultan bir veterinere götürülürse... görürüm.”', 'cip_gec'],
-      [N, 'Kapıdan bir ses. Bir gönüllü. Kucağında bir kedi. Kanlı. Bir araba çarpmış. Dr. Ali bir saniyede değişiyor. Önlüğünü giyiyor. Muayene odası. Masaya. Işık.'],
-      ['ali', 'Bacağı kırık. İç kanama yok galiba. Bir el lazım. Gönüllüler köpek yıkıyor. Sen. Tut şunu.'],
-      [N, 'Kedinin başını tutuyorsun. Kedi titriyor. Dr. Ali bir iğne yapıyor. Bir pansuman. Elleri hızlı. Kan. Çok kan.']],
-      ipucu: 'Bir masada bir kedi, bir veteriner ve senin ellerin. Dayanabildiğin kadar dayan.',
-      choices: [
-        { t: 'Gözünü ayırma. Kedinin başını tut. Konuş onunla.', to: 'd2b', set: 'ali_yardim', guven: { ali: +2 }, adim: 'k4_barinak.ameliyat' },
-        { t: 'Bir an başın dönüyor. Duvara yaslan. Ama elini çekme.', to: 'd2b', set: 'ali_izle', guven: { ali: +1 }, adim: 'k4_barinak.ameliyat' }] },
-
-    d2b: { set: 'hastane', on: ['ali'], lines: [
-      [N, 'Kediye konuşuyorsun. Ne dediğini bilmiyorsun. Saçma şeyler. Sarıyer, mama, Fikriye Teyze. Kedi gözlerini kapatıyor. Sakinleşiyor. Dr. Ali bacağı sarıyor. Kırk dakika. Bitiyor. Dr. Ali sana bakıyor. “İyi bir elin var” diyor. “Titremiyor.”', 'ali_yardim'],
-      [N, 'Başın dönüyor. Duvar. Ama elin kedinin başında kalıyor. Dr. Ali bir an bakıyor, sonra devam ediyor. Bitince sana bir bardak su uzatıyor. “İlk ameliyatımda ben bayıldım” diyor. “Sen bayılmadın. İlerleme.”', 'ali_izle'],
-      [N, 'Kedi uyuyor. Bir kafeste. Battaniye. Dr. Ali kafesin üstüne bir isim yazıyor. Sana soruyor. Bir isim. Söylüyorsun. Ne söylersen. Dr. Ali yazıyor. Gülümsüyor.'],
-      [N, 'Dr. Ali eldivenlerini çıkarıyor. Ellerini yıkıyor. Lavabonun üstündeki aynada sana bakıyor. Bir şey söyleyecek. Söylemiyor. Önlüğünün cebinden bir şey çıkarıyor. Bir şeker. Kedi şeklinde. Uzatıyor.']],
+    d1x: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], lines: [
+      [N, 'Ali seni bölmelerin arasında gezdiriyor. Elli köpek, kırk kedi, bir kaplumbağa ve üç bacaklı, gözleri hep gülen bir köpek.'],
+      ['ali', 'Bu Kaptan. Bir yıldır burada. Herkes onu sever, kimse almaz. Üç bacak fotoğrafta iyi durmuyormuş.'],
+      ['ali', 'Bu da Şimşek. Kaplumbağa. Adını çocuklar koydu, ironiyi anlamadılar.'],
+      [N, 'Kaptan kafesinin kapısına dayanıp sana bakıyor. Kuyruğu bir saniye bile durmuyor.'],
+      ['ali', 'Çay ister misin? Barınakta her şey eksik ama çay hiç bitmez. Gönüllüler kaçar, çay kalır.']],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme, o duyuyor. Alınır.' }, { t: '(Şimşek’e bak)', y: 0 }, { t: 'Zavallı kaplumbağa.', y: -1, cevap: 'Zavallı değil. Burada herkesten mutlu o.' }] }],
       next: 'd2e' },
 
-    d2e: { set: 'hastane', on: ['ali'], tepki: [{ satir: 2, secenekler: [{ t: 'Yine de iyi ki varsın.', y: 1, ifade: 'utangac', cevap: 'Sen de... yani, iyi ki geldin.' }, { t: '(simidini böl)', y: 0 }, { t: 'Çok mu yalnızsın?', y: -1, ifade: 'endiseli', cevap: 'Yalnız değilim. Elli köpek var.' }] }], lines: [
-      [N, 'Muayene odası. Öğle. Dr. Ali bir simit buluyor çekmecede. Dünden. Ortadan bölüyor. Yarısını sana veriyor. Bir de bir kaşar, plastiğinde. “Barınak menüsü” diyor.'],
-      [N, 'Pencereden avlu. Köpekler uyuyor. Ameliyattaki kedi kafesinde uyuyor. Dr. Ali simidinden bir ısırık alıyor. Uzun süre çiğniyor. Sonra konuşuyor.'],
-      ['ali', 'Ben veteriner olmayacaktım aslında. Babam balıkçıydı. Rumelifeneri. Bir sabah ağa bir yunus takıldı. Babam ağı kesti. Bütün günün ağını. Yunus gitti. O gün karar verdim. Sonra staj. Anadolu Feneri’nde bir karantina binası. Orada öğrendim her şeyi.'],
-      [N, 'Dr. Ali susuyor. Kaşarın plastiğini katlıyor. Bir kere, iki kere. “Orayı sevmedim” diyor. “Hayvanlar bekletiliyordu. Bir yere gönderilmek için. Hiçbiri nereye gittiğini bilmiyordu. Ben de bilmiyordum.”'],
-      [N, 'Bir gönüllü kapıyı tıklatıyor. “Ali Abi, kaz yine bir postacıyı kovaladı.” Dr. Ali ayağa kalkıyor. Simidin son lokmasını ağzına atıyor. “Görev” diyor. Kapıda dönüp sana bakıyor. “Sen bekle. Bitmedi.”']],
+    d1: { set: 'sariyer_barinak', mood: 'safak', on: ['ali', 'fikriye'], lines: [
+      [N, 'Otuzlarında, kıvırcık saçlı, önlüğü çamurlu bir adam. Hortumu kapatıp elini önlüğüne siliyor ve sana uzatıyor.'],
+      ['ali', 'Ali. Buranın veterineri, temizlikçisi, şoförü, bazen de kazın avukatı. Fikriye Teyze dün gece aradı, her şeyi anlattı.'],
+      ['ali', 'Sultan’ın fotoğraflarına baktım. Bir şey göstermem lazım, gelin.'],
+      [N, 'Kedi bölmesinin en sonundaki kafeste beyaz, uzun tüylü bir dişi kedi yatıyor. Bir gözü mavi, bir gözü kehribar.'],
+      [N, 'Bir an kalbin duruyor. Sonra kedinin sol kulağının ucundaki düz kesiği görüyorsun: kısırlaştırılmış sokak kedisi işareti.'],
+      ['ali', 'Kar. Dün sabah Kilyos yolunda belediye ekibi getirdi. Sultan değil ama Sultan’ın kardeşi olabilir. Fikriye Teyze annesini Rumelifeneri’nden tanıyor.'],
+      [N, 'Ali masadaki çip okuyucuyu gösteriyor. “Sultan’ın çip numarasını verirsen ulusal kayda sorgu atarım” diyor. “Ama sorgu, son okuyan cihaza bir bildirim gönderir.”']],
+      ipucu: 'Bir soru sormak, soru sorduğunu da duyurmak demek olabilir.',
+      choices: [
+        { t: '“Sorgula. Ne olursa olsun.”', to: 'd1b', set: 'cip_sorgu', guven: { ali: +1 }, delil: 'cip' },
+        { t: '“Bekle. Kimse soru sorduğumuzu bilmesin.”', to: 'd1b', set: 'cip_gec', guven: { ali: +1, tolga: +1 } }] },
+
+    d1b: { set: 'hastane', on: ['ali'], lines: [
+      [N, 'Sonuç bir dakikada geliyor: Sultan’ın çipi cumartesi gece 01.20’de Rumelifeneri yolunda okunmuş. Okutan cihaz bir klinik değil: “Gulf Pets İthalat İhracat.”', 'cip_sorgu'],
+      ['ali', 'Gulf Pets. Bu firmanın adı geçen yıl kaçak papağan dosyasında geçmişti. Kediyi kaçıranlar onu satmak istiyor olabilir.', 'cip_sorgu'],
+      [N, 'Ali çip okuyucuyu çekmeceye geri koyuyor. “Akıllıca” diyor. “Ama bir gün bakmamız gerekecek.”', 'cip_gec'],
+      [N, 'Tam o sırada kapıdan bir adam koşarak giriyor, kucağında bir battaniye var. Battaniyenin içinde arka bacağı kanlar içinde bir tekir.'],
+      ['ali', 'Araba çarpmış. Hemen masaya. Sen, buraya gel. Başını tut, gözünü ayırma.'],
+      [N, 'Ameliyat masasının başındasın. Ali dikiş iğnesini alıyor; kedi titriyor, sen de.']],
+      ipucu: 'Bazen yapabileceğin tek şey yanında kalmaktır.',
+      choices: [
+        { t: 'Kedinin başını tut, onunla konuş.', to: 'd2b', set: 'ali_yardim', guven: { ali: +2 }, adim: 'k4_barinak.ameliyat' },
+        { t: 'Başın dönüyor. Duvara yaslan, ama elini çekme.', to: 'd2b', set: 'ali_izle', guven: { ali: +1 }, adim: 'k4_barinak.ameliyat' }] },
+
+    d2b: { set: 'hastane', on: ['ali'], lines: [
+      [N, 'Kediye ne dediğini bilmiyorsun. Sarıyer’i, mamayı, Fikriye Teyze’yi anlatıyorsun. Kedi gözlerini kapatıp sakinleşiyor.', 'ali_yardim'],
+      [N, 'Gözlerin kararıyor ama elin kedinin sırtında kalıyor. Ali ara ara “İyi gidiyorsun” diyor; sana mı kediye mi, belli değil.', 'ali_izle'],
+      [N, 'Kırk dakika sonra Ali eldivenlerini çıkarıyor. Kedi uyuyor, bacağı sarılı.'],
+      ['ali', 'İyi bir elin varmış. Barınakta böyle eller az bulunur.'],
+      ['ali', 'Bir ad lazım ona. Buraya gelen her hayvana ilk elini tutan ad koyar. Kural.']],
+      ipucu: 'Bir ad, bir hayvanı birine bağlar.',
+      choices: [
+        { t: '“Fırtına. O gece gibi.”', to: 'd2x', set: 'tekir_firtina', guven: { ali: +1 } },
+        { t: '“Simit. Cebimdeki simit gibi.”', to: 'd2x', set: 'tekir_simit', guven: { ali: +1 } }] },
+
+    d2x: { set: 'hastane', on: ['ali'], lines: [
+      [N, 'Ali kafesin üstüne bir kâğıt yapıştırıp “Fırtına” yazıyor. Kedi uykusunda bir kulağını oynatıyor.', 'tekir_firtina'],
+      [N, 'Ali kafesin üstüne bir kâğıt yapıştırıp “Simit” yazıyor. “Hatice bunu duymasın” diyor. “Kıskanır.”', 'tekir_simit'],
+      [N, 'Ali eldivenlerini çöpe atıp seni bölmelere götürüyor.']],
+      next: 'd1x' },
+
+    d2e: { set: 'hastane', on: ['ali'], lines: [
+      [N, 'Ali çekmecede dünden kalma bir simit buluyor, ikiye bölüp yarısını sana veriyor. Bir de plastiğinde bir dilim kaşar.'],
+      ['ali', 'Barınak menüsü. Bugünün spesiyali.'],
+      [N, 'Neden veteriner olduğunu soruyorsun. Ali simidini çiğnerken düşünüyor.'],
+      ['ali', 'Babam Rumelifeneri’nde balıkçıydı. Teknenin altında hep bir kedi olurdu. Babam ölünce o kedi bir hafta iskeleden ayrılmadı.'],
+      ['ali', 'Ben de o kediye bakmak için okudum galiba. O öldü, ben hâlâ bakıyorum.'],
+      [N, 'Avludan bir kaz çığlığı geliyor, arkasından bir postacının küfrü.'],
+      ['ali', 'Hatice yine iş başında. Bir dakika, kurtarmam lazım. Koridordaki panoya bak bu arada, Kar’ın kâğıdı orada bir yerde.']],
+      tepki: [{ satir: 4, secenekler: [{ t: 'Çok güzel.', y: 1, ifade: 'gulumse', cevap: 'Güzel değil, inatçı. Babamdan kalma.' }, { t: '(simidini uzat)', y: 0, cevap: 'Yok, sen ye. Ben kaşara razıyım.' }, { t: 'Biraz hüzünlü.', y: -1, cevap: 'Biraz. Barınak biraz hüzünlüdür.' }] }],
       next: 'g4ara' },
 
-    // Mini oyun (ara): Dr. Ali kazın peşindeyken koridor.
     g4ara: { set: 'hastane', on: [], lines: [
-      [N, 'Muayene odasının önündeki koridor. Avludan bir kaz çığlığı ve bir postacının küfrü geliyor.'],
-      [N, 'Ameliyatlı kedi kafesinde titriyor. Battaniyesi yere kaymış. Dr. Ali giderken bağırmıştı: “Kar’ın kâğıdı da koridorda bir yerde!”']],
-      ipucu: 'Barınakta her şeyin bir yeri vardır ama o yer hep yanlıştır. Ödünç alınan şeyler bir levhanın arkasında, kâğıtlar duvarda durur.',
-      oyun: { tur: 'ara', soru: 'Dr. Ali dönmeden bir battaniye ve Kar’ın kâğıdını bul.', gerek: 2, hak: 4,
-        noktalar: [
-          { yer: 'ilan', ad: 'Duvardaki ilan panosu', t: 'Panoda giriş kâğıtları. Biri “Kar” başlıklı: “Kilyos yolu, sabah yedi, belediye ekibi. Kulak ucu kesik.” Altında: “Seçici.”' },
-          { yer: 'islak', ad: 'Islak zemin levhası', t: 'Levhanın arkasında katlı bir battaniye. Üstünde Dr. Ali’nin yazısı: “Kaptan’ın. Sorarsa ödünç.” Levha battaniyenin bekçisi.' },
-          { yer: 'saat', ad: 'Duvar saati', bos: true, t: 'Saat on dakika ileri. Altında bir not: “Ali, ileri aldım ki yemek ye. Fikriye.”' },
-          { yer: 'serit', ad: 'Yerdeki şeritler', bos: true, t: 'Şeritler koridorun sonuna gidiyor. Sonunda bir kedi oturmuş, şeritlerin gelmesini bekliyor.' },
-          { yer: 'zemin', ad: 'Parlak zemin', bos: true, t: 'Parlak zeminde bir kaz tüyü. Hatice buraya da girmiş. Kimse ona hayır diyememiş.' }],
-        sonucMetni: { tamam: 'Battaniyeyi kafese seriyorsun. Kar’ın kâğıdını cebine katlıyorsun. Kedi titremeyi bırakıyor.', eksik: 'Koridorda dolanıp duruyorsun. Kedi titriyor. Avludan kaz sesi hâlâ geliyor.' } },
+      [N, 'Muayene odasının önündeki koridor bomboş. Avludan Hatice’nin sesi gelmeye devam ediyor.']],
+      ipucu: 'Panoda her kedinin bir kâğıdı var. Kâğıtlar nereden geldiklerini söyler.',
+      oyun: { tur: 'ara', soru: 'Ali dönmeden Kar’ın kâğıdını bul.', gerek: 2, hak: 4, noktalar: [
+        { yer: 'ilan', ad: 'Duvardaki ilan panosu', t: 'Kar’ın giriş kâğıdı: “Kilyos, cumartesi sabah yedi. Plaj otoparkında, beyaz, üstü açık bir arabanın yanında bulundu.”' },
+        { yer: 'islak', ad: 'Islak zemin levhası', t: 'Levhanın arkasına bir battaniye sıkıştırılmış. Üstünde uzun, beyaz tüyler ve tuz kokusu var.' },
+        { yer: 'saat', ad: 'Duvar saati', bos: true, t: 'Saat üç saattir dokuzu gösteriyor. Barınakta zaman da biraz yorgun.' },
+        { yer: 'serit', ad: 'Yerdeki şeritler', bos: true, t: 'Şeritler köpek bölmesine gidiyor. Bir köpek pati iziyle onları takip etmiş.' },
+        { yer: 'zemin', ad: 'Parlak zemin', bos: true, t: 'Zemin yeni silinmiş. Ali’nin çizme izleri kapıya kadar gidiyor.' }] },
       choices: [
-        { t: 'Battaniyeyi ve Kar’ın kâğıdını buldun.', to: 'g4ara_iyi', sonuc: 'tamam', set: 'g4_kar_dosya', adim: 'k4_barinak.dosya' },
-        { t: 'Koridorda eli boş kaldın.', to: 'g4ara_kotu', set: 'g4_dosya_yok' }] },
+        { t: 'Kar’ın kâğıdını buldun.', to: 'd2c', sonuc: 'tamam', set: 'g4_kar_dosya', adim: 'k4_barinak.dosya' },
+        { t: 'Koridorda eli boş kaldın.', to: 'd2c', set: 'g4_dosya_yok' }] },
 
-    g4ara_iyi: { set: 'hastane', on: ['ali'], lines: [
-      [N, 'Dr. Ali nefes nefese dönüyor. Saçında bir kaz tüyü. Önce battaniyeyi görüyor, sonra elindeki kâğıdı.'],
-      ['ali', 'Kaptan’ın battaniyesi. Kaptan duyarsa küser. Duymasın.'],
-      [N, 'Kâğıdı okuyor. “Seçici” kelimesinde parmağı duruyor. “Bunu ben yazdım” diyor. “Kar herkese gitmez.”']],
-      next: 'd2c' },
-
-    g4ara_kotu: { set: 'hastane', on: ['ali'], lines: [
-      [N, 'Dr. Ali dönüyor. Saçında bir kaz tüyü. Battaniyeyi levhanın arkasından alıp tek hareketle kafese seriyor.'],
-      ['ali', 'Kâğıtlar panoda. Kimse bulamaz, ben de bulamam. Sistem bu.']],
-      next: 'd2c' },
-
-    d2c: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], tepki: [{ satir: 2, secenekler: [{ t: 'Şimşek hızlıymış!', y: 1, ifade: 'kahkaha', cevap: 'Kaplumbağalar arasında Formula 1.' }, { t: '(marulu uzat)', y: 0 }, { t: 'Burada mı uyuyorsun?', y: -1, ifade: 'utangac', cevap: 'Bazen. Evde kimse beklemiyor.' }] }], lines: [
-      [N, 'Öğleden sonra. Avlu. Kaplumbağa Şimşek avlunun ortasında. Bir marul yaprağına doğru yürüyor. On dakikadır. Yarı yolda.'],
-      [N, 'Dr. Ali bir sandalye çekiyor. Bir tane de sana. İkiniz Şimşek’i izliyorsunuz. Bir dizi izler gibi. Köpekler bile susmuş.'],
-      ['ali', 'Gün içinde en sevdiğim an bu. Hiçbir şey acil değil. Şimşek’in bile acelesi yok.'],
-      [N, 'Muayene odasının kapısı açık. İçeride bir portatif yatak. Bir yastık, bir battaniye. Battaniyenin üstünde bir kedi uyuyor. Ameliyattaki kedi değil. Başka bir kedi. Yatağın sahibi gibi.'],
-      [N, 'Dr. Ali bakışını takip ediyor. Omuz silkiyor. Gülümsüyor. Bir şey açıklamıyor.'],
-      [N, 'Şimşek marula varıyor. Isırıyor. Dr. Ali alkışlıyor. Sen de alkışlıyorsun. Köpekler havlıyor. Bir kaplumbağanın zaferi bütün barınağı mutlu ediyor.'],
-      [N, 'Dr. Ali’nin telefonu titriyor. Gruptan. Fikriye Teyze bir fotoğraf atmış: sen ve Dr. Ali, avluda, iki sandalye, bir kaplumbağa. Altında: “Bakıcı barınakta. Gönüllü oldu galiba.” Altına otuz kalp.'],
-      [N, 'Dr. Ali fotoğrafa bakıyor. Kulakları kızarıyor. Telefonu cebine koyuyor. Sonra yeniden çıkarıyor. Fotoğrafı kaydediyor. Sana göstermeden. Görüyorsun.']],
+    d2c: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], lines: [
+      [N, 'Ali saçında bir kaz tüyüyle dönüyor. Elindeki kâğıdı görünce kaşlarını kaldırıyor.', 'g4_kar_dosya'],
+      ['ali', 'Kilyos’ta beyaz, üstü açık bir araba. Kar oradan geldiyse Sultan da oradan geçmiş olabilir. Burnu iyidir bu kızın.', 'g4_kar_dosya'],
+      [N, 'Ali saçında bir kaz tüyüyle dönüyor. “Panoda bir şey var mıydı?” diye soruyor, cevabını beklemeden Kar’ın kafesine gidiyor.', 'g4_dosya_yok'],
+      [N, 'Avlunun ortasında barınağın kaplumbağası Şimşek, on dakikadır bir marul yaprağına doğru yürüyor. Yarı yoldaki.'],
+      [N, 'Telefonun titriyor. Tolga yazıyor.']],
       next: 'g4sohbet' },
 
-    // Mini oyun (sohbet): Tolga yazıyor. Sonuç 5. bölümün sabahında.
     g4sohbet: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], lines: [
-      [N, 'Senin telefonun da titriyor. Tolga. Dr. Ali kaplumbağanın zafer fotoğrafını çekerken sen ekrana bakıyorsun.']],
-      ipucu: 'Tolga bir şey öğrenmiş ve kiminle paylaşacağını tartıyor. Ona nasıl cevap verdiğin, yarın sabah yanında kimin olacağını belirler.',
+      [N, 'Ali kaplumbağanın zafer fotoğrafını çekerken sen ekrana bakıyorsun.']],
+      ipucu: 'Tolga kısa yazar ama her kelimesini tartar.',
       oyun: { tur: 'sohbet', kim: 'tolga', soru: 'Tolga yazıyor.', akis: [
-        ['tolga', 'neredesin. hapşu'],
-        ['tolga', 'bana bot kontrolü dedin. ben de seni kontrol ediyorum. barınakta mısın', 'tolga_sakla'],
-        ['tolga', 'barınakta mısın. orası benim için olay yeri değil, cephe hattı', 'tolga_anlat'],
+        ['tolga', 'Necmi’nin adresini buldum. Rumelifeneri, fenerin arkasında taş bir ev.'],
+        ['tolga', 'Kayıt açtırdım ama sessiz. Begüm Hanım bilmiyor.', 'k2_tolga_anlat'],
+        ['tolga', 'Bana bot hikâyesi anlattın. Ben de bulduğumu söylüyorum. Ödeştik.', 'k2_tolga_sakla'],
         { secenek: [
-          { t: 'Barınaktayım. Sultan’ın ikizini buldum.', y: 1, cevap: [['tolga', 'ikiz mi. hapşu. mesajla bile']] },
-          { t: 'Yüz kedinin ortasındayım. Gel istersen.', y: 0, cevap: [['tolga', 'gelmem. gözüm şişer, ifade alamam']] },
-          { t: 'Sana ne Tolga?', y: -1, cevap: [['tolga', 'bana ne. doğru. ama yine de soruyorum']] }] },
-        ['tolga', 'pire necmi diye biri var. kiralık kedi işi. rumelifeneri’nde mahzenli bir taş ev'],
-        ['tolga', 'sabah giderim. tek mi gideyim, seninle mi'],
-        { secenek: [
-          { t: 'Sabah altıda. Birlikte. Antihistaminiğini al.', y: 1, sonuc: 'plan', cevap: [['tolga', 'altıda. iki tane alırım']] },
-          { t: 'Ben giderim. Sen hapşırırsın, adam kaçar.', y: -1, sonuc: 'tek', cevap: [['tolga', 'tamam. ama ben yine arabada beklerim']] }] }],
-        sonucMetni: { plan: 'Tolga bir alarm saati emojisi atıyor. Sonra bir mendil emojisi.', tek: 'Tolga “tamam” yazıyor. Tamam yazan polis tamam demek istemez.' } },
+          { t: 'Yarın sabah altıda oradayım. Gel.', y: 1, sonuc: 'plan', cevap: [['tolga', 'Altıda. Kahveyi ben getiririm.'], ['tolga', 'Antihistaminiği de.']] },
+          { t: 'Tek gitmek istiyorum.', y: -1, sonuc: 'tek', cevap: [['tolga', 'Tamam.']] }] },
+        ['tolga', 'Dikkatli ol.'] ] },
       choices: [
-        { t: 'Tolga’yla sabah altıya sözleştin.', to: 'g4sohbet_iyi', sonuc: 'plan', set: 'g4_tolga_plan', guven: { tolga: +1 }, adim: 'k4_yan.tolga' },
-        { t: 'Tolga’yı arabada bıraktın.', to: 'g4sohbet_kotu', set: 'g4_tolga_tek' }] },
+        { t: 'Tolga’yla sabah altıya sözleştin.', to: 'd2d', sonuc: 'plan', set: 'g4_tolga_plan', guven: { tolga: +1 } },
+        { t: 'Tolga’ya tek gideceğini yazdın.', to: 'd2d', set: 'g4_tolga_tek' }] },
 
-    g4sohbet_iyi: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], lines: [
-      [N, 'Telefonu cebine koyuyorsun. Dr. Ali kaşını kaldırıyor. “Komiser mi?” diyor. “Komiser yardımcısı” diyorsun.'],
-      ['ali', 'Alerjisi olan polis. Barınağa hiç girmedi. Kapıda hapşırır, gider.']],
-      next: 'd2d' },
+    d2d: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], lines: [
+      [N, 'Telefonu cebine koyuyorsun. Ali kaşını kaldırıyor. “Komiser mi?” “Komiser yardımcısı.” “Hı” diyor Ali. “Yardımcı olsun bakalım.”', 'g4_tolga_plan'],
+      [N, 'Telefonu cebine koyuyorsun. Ekranda hâlâ “Tamam” yazıyor. Tek kelimeyle bütün bir gece küsülebiliyor.', 'g4_tolga_tek'],
+      [N, 'Avlunun kapısında aynı marka montlarla bir aile beliriyor. Anne telefonunu uzatıyor; ekranda Sultan.'],
+      [N, '“Bu kediyi sahiplenmek istiyoruz” diyor. “Instagram’da gördük, kayıp diyorlar, belki buradadır.”'],
+      ['ali', 'Burada Sultan yok hanımefendi. Ama üç bacaklı bir köpeğimiz var, adı Kaptan. Sultan’dan daha iyi fotoğraf verir.'],
+      [N, 'Küçük çocuk Kaptan’ı görünce babasının bacağına sarılıyor, sonra Kaptan’ın boynuna. Anne formu imzalıyor.']],
+      next: 'd2y' },
 
-    g4sohbet_kotu: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], lines: [
-      [N, 'Telefonu cebine koyuyorsun. Ekranda hâlâ “tamam” yazıyor. Tek kelimeyle bütün bir gece küsülür.'],
-      ['ali', 'Kötü haber mi? Yüzün kaplumbağa gibi oldu.']],
-      next: 'd2d' },
-
-    d2d: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], tepki: [{ satir: 3, secenekler: [{ t: 'Haklısın Ali!', y: 1, ifade: 'gulumse', cevap: 'Kediler eşya değil.' }, { t: '(aileye bak)', y: 0 }, { t: 'Biraz sert oldu.', y: -1, ifade: 'kizgin', cevap: 'Sert değil. Doğru.' }] }], lines: [
-      [N, 'Avlunun kapısında bir aile. Anne, baba, iki çocuk. Hepsi aynı marka montla. Sahiplenmeye gelmişler. Anne telefonunu uzatıyor. Ekranda Sultan.'],
-      [N, '“Bunun gibi bir tane istiyoruz” diyor anne. “Beyaz. İki renk göz. Takipçisi olabilecek bir şey.” Dr. Ali ekrana bakıyor. Sonra anneye. Sonra çocuklara. Çocuklardan küçüğü Kaptan’ı seviyor. Kaptan onun ayakkabısını yalıyor.'],
-      [N, 'Dr. Ali bir form çıkarıyor. Soruları yüksek sesle okuyor. “Kedi tırmalarsa ne yaparsınız? Kedi hastalanırsa? Kedi on beş yıl yaşarsa? Kedi hiçbir zaman fotoğraf vermezse?” Baba son soruda duruyor.'],
-      ['ali', 'Burada takipçi yok. Burada kedi var. Fotoğraf vermeyen, kanepeyi tırmalayan, gece üçte sizi uyandıran kediler. Onu isterseniz buyurun. Ötekini Instagram’dan takip edin.'],
-      [N, 'Aile birbirine bakıyor. Küçük çocuk Kaptan’ın boynuna sarılmış, bırakmıyor. “Bunu istiyorum” diyor. “Bu köpek ama” diyor anne. “Üç bacaklı.” Çocuk dinlemiyor. Kaptan da dinlemiyor.']],
-      next: 'g4sira' },
-
-    // Mini oyun (sıra): Dr. Ali kurallarını karışık sayar; oyuncu sahiplenme adımlarını sıraya koyar.
-    g4sira: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], lines: [
-      [N, 'Dr. Ali formu sana uzatıyor. Eli titriyor biraz. “Sen yaz” diyor. “Ben yazarsam vazgeçerim.”'],
-      ['ali', 'Çipi en son geçiririm. Gönlüm rahat olunca. Deneme haftası tabii ki çipten önce.'],
-      ['ali', 'Evi görmeden Kaptan’la yürüyüş yok. Kaptan kapıdan bir çıkarsa geri dönmez, o evin kapısı olur.'],
-      ['ali', 'Ama imzasız kâğıtla da eve gitmem. Belediye önce imza ister. Belediye her şeyden önce imza ister.']],
-      ipucu: 'Dr. Ali sırayı tersinden ve karışık söyledi. Hangi adımın hangisinden önce geldiğini tek tek eşle.',
-      oyun: { tur: 'sira', soru: 'Kaptan’ın sahiplenme adımlarını forma sırayla yaz.', hata: 3,
-        kartlar: ['Formu doldur ve imzala', 'Ev ziyareti: kapı ve balkon', 'Kaptan’la tanışma yürüyüşü', 'Bir haftalık deneme', 'Çip kaydını aileye geçir'],
-        sonucMetni: { dogru: 'Dr. Ali formu okuyor. Bir şey düzeltmiyor. Bu, Dr. Ali için sarılmak demek.', yanlis: 'Dr. Ali formdaki okları siliyor. “Kaptan’ı önce çiple yollamışsın” diyor. “Kaptan’a ayıp.”' } },
+    d2y: { set: 'sariyer_barinak', mood: 'gece', on: ['ali', 'fikriye'], lines: [
+      [N, 'Akşamüstü Fikriye Teyze kırk kafese kırk kutu dağıtmış, torbası bomboş dönüyor. Ali’yi görünce kaşlarını çatıyor.'],
+      ['fikriye', 'Doktor, dün yine kedilere kuru mama vermişsin. Kırk yıldır söylüyorum, ıslak mama.'],
+      ['ali', 'Teyzeciğim, kırk yıl önce ben doğmamıştım.'],
+      ['fikriye', 'Ben doğmuştum. Islak mama.'],
+      [N, 'Ali sana dönüp çaresizce omuz silkiyor. Fikriye Teyze bastonunu bankın kenarına dayıyor.'],
+      ['fikriye', 'Sen söyle evladım. Kim haklı?']],
+      ipucu: 'İki inatçı arasında taraf tutmak, ikisinden birinin hafızasına yazılmak demek.',
       choices: [
-        { t: 'Kaptan’ın adımlarını doğru sıraladın.', to: 'g4sira_iyi', sonuc: 'dogru', set: 'g4_form_dogru', adim: ['k4_barinak.form', 'k4_yan.kaptan'] },
-        { t: 'Formu karıştırdın.', to: 'g4sira_kotu', set: 'g4_form_karisik' }] },
+        { t: '“Fikriye Teyze haklı. Islak mama.”', to: 'd3', set: 'mama_fikriye', guven: { fikriye: +1 } },
+        { t: '“Doktor haklı. O veteriner sonuçta.”', to: 'd3', set: 'mama_ali', guven: { ali: +1, fikriye: -1 } },
+        { t: '“Kediler karar versin.” Bir kâse kuru, bir kâse ıslak koy.', to: 'd3', set: 'mama_kedi', guven: { fikriye: +1, ali: +1 } }] },
 
-    g4sira_iyi: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], lines: [
-      [N, 'Anne formu imzalıyor. Küçük çocuk imzanın yanına bir köpek çiziyor. Üç bacaklı. Doğru sayıda bacak.'],
-      [N, 'Dr. Ali formu dosyaya koyuyor. Elini yüzüne götürüyor. Bir şey siliyor. “Toz” diyor. Avluda toz yok.']],
-      next: 'd3' },
-
-    g4sira_kotu: { set: 'sariyer_barinak', mood: 'safak', on: ['ali'], lines: [
-      [N, 'Dr. Ali formu baştan yazdırıyor. Anne iki kere imza atıyor. Baba üçüncüde saatine bakıyor.'],
-      [N, 'Yine de bir saat sonra form dosyada. Ön ziyaret, gelecek hafta. Dr. Ali elini yüzüne götürüyor. “Toz” diyor. Avluda toz yok.']],
-      next: 'd3' },
-
-    d3: { set: 'sariyer_barinak', mood: 'gece', on: ['ali', 'tolga'], lines: [
-      [N, 'Akşam. Barınağın avlusu. Köpekler susmuş. Ağacın altında bir bank. Dr. Ali, sen. Bir termos çay.'],
-      [N, 'Avlunun kapısında bir araba. Tolga iniyor. Sivil. Burnunda mendil. Barınağa bakıyor. Yüz kedi. Bir adım geri atıyor.', 'tolga_anlat'],
-      ['tolga', 'Hapşu! Pire Necmi’nin adresini buldum. Rumelifeneri’nde eski bir taş ev. Mahzenli. Yarın sabah. Ama bir fikrim var. Yem.', 'tolga_anlat'],
-      [N, 'Avlunun kapısında bir araba. Tolga. Sivil, burnunda mendil. “Bot kontrolü dedin” diyor. “Ben de barınak kontrolüne geldim.”', '!tolga_anlat'],
-      [N, 'Dr. Ali Kar’ın kafesine bakıyor. Beyaz. Bir göz mavi, bir göz kehribar. Sultan’ın ikizi.']],
-      next: 'g4yem' },
-
-    // Uzun karşılıklı konuşma: avluda üç kişi, bir kedi. d3’ün kararı burada.
-    g4yem: { set: 'sariyer_barinak', mood: 'gece', on: ['ali', 'tolga', 'fikriye'],
-      tepki: [{ satir: 7, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Travma o.' }, { t: '(Kar’a bak)', y: 0 }, { t: 'Konuya dön Tolga.', y: -1, cevap: 'Döndüm. Hapşu.' }] }], lines: [
-      [N, 'Fikriye Teyze avlunun öbür ucundan geliyor. Torbası boş. Akşama kadar kalmış, kırk kutuyu kırk kafese dağıtmış.'],
-      ['ali', 'Bir fikrim var. Belki kötü. Kar Sultan’a çok benziyor.'],
-      ['ali', 'Kaçıranlara bir Sultan göstersek? “Sultan eve döndü” desek? Panik yaparlar. Hata yaparlar.'],
-      ['tolga', 'Sahte kedi. Hapşu. Savcılığa ne yazarım? “Şüpheliler ikiz kediyle kandırıldı” mı?'],
-      ['fikriye', 'Kızımı yem mi yapacaksınız? İki yıl önce Kilyos’ta ben yakaladım onu. Kollarım çizik içinde kaldı.'],
-      ['ali', 'Yem değil abla. Rol. Kısa bir rol. Sonra ev.'],
-      ['fikriye', 'Senin rolün de kısaydı. Üç yıldır bu barınaktasın.'],
-      ['tolga', 'Kedi oyuncu olur mu? Teyzemin kedisi kameraya bakınca kusardı.'],
-      [N, 'Dr. Ali Tolga’ya bakıyor. Fikriye Teyze Tolga’ya bakıyor. Tolga mendiline bakıyor.'],
-      ['ali', 'Dosyasına “seçici” yazmıştım. Seçici kedi kameraya bakar. Bakmak istediği yere.', 'g4_kar_dosya'],
-      ['ali', 'Kâğıdını bulamadın ama ben bilirim. Kar kameraya bakmaz. Kameraya bakanı süzer.', 'g4_dosya_yok'],
-      ['fikriye', 'Bir yalıya girerse bir daha çıkmaz. Çıkmazsa iyi. Ama girmesi için bir yalan lazım.'],
-      [N, 'Kar kafesten bakıyor. Kocaman gözlerle. Üçü de sana dönüyor. Avluda bir köpek bile susuyor.']],
-      ipucu: 'Bir sokak kedisini bir kraliçenin yerine koymak bir tuzak olur. Ama bir kediyi bir oyuna koymak da bir şeydir.',
+    d3: { set: 'sariyer_barinak', mood: 'gece', on: ['ali', 'fikriye'], lines: [
+      [N, 'Fikriye Teyze zafer kazanmış gibi bastonunu yere vuruyor. Ali gülerek termosu açıyor.', 'mama_fikriye'],
+      [N, 'Fikriye Teyze “Gençler hep birbirini tutar” diye homurdanıyor. Ali sana göz kırpıyor.', 'mama_ali'],
+      [N, 'Kediler iki kâseye de koşuyor. Fikriye Teyze ile Ali aynı anda “Gördün mü?” diyor.', 'mama_kedi'],
+      [N, 'Köpekler susmuş. Ağacın altındaki bankta Ali termostan çay dolduruyor, Fikriye Teyze yanınıza oturuyor.'],
+      ['fikriye', 'Bir fikrim var. Kar’ı yalıya götürelim. Sultan’ın hesabından bir fotoğrafını paylaşalım: Sultan döndü.'],
+      ['fikriye', 'Takipçiler susar, gazeteler susar. Kaçıranlar da şaşırır. Şaşıran insan hata yapar.'],
+      ['ali', 'Kar bir oyuncak değil teyzeciğim. Daha iki gün önce sokaktaydı. Bir yalının avizesi onu korkutur.'],
+      [N, 'Kar kafesinden başını uzatıp ikisine de bakıyor. Sonra sana.'],
+      [N, 'Fikriye Teyze de Ali de cevabı senden bekliyor.']],
+      ipucu: 'Bir sokak kedisini bir yalıya götürmek bir yalan başlatır. Bir yalan ise kaçıranları şaşırtabilir.',
       choices: [
-        { t: '“Yapalım. Kar’ı yalıya götürelim. Fotoğrafını paylaşalım.”', to: 'd3b', set: 'kar_yem', guven: { takip: +1 }, adim: 'k4_yan.yem' },
-        { t: '“Kar bir oyuncak değil. Başka bir yol bulalım.”', to: 'd3b', set: 'kar_hayir', guven: { ali: +2 }, adim: 'k4_yan.yem' }] },
+        { t: '“Yapalım. Kar’ı yalıya götürelim.”', to: 'd3b', set: 'k4_kar_yali', guven: { fikriye: +1, takip: +1, ali: -1 },
+          buyuk: 'Kar, Sultan’ın yerine yalıya gitti.' },
+        { t: '“Kar burada kalsın. Başka bir yol buluruz.”', to: 'd3b', set: 'k4_kar_kal', guven: { ali: +2 },
+          buyuk: 'Kar’ı barınakta bıraktın; Sultan’ın yerine kimse geçmeyecek.' }] },
 
     d3b: { set: 'sariyer_barinak', mood: 'gece', on: ['ali'], lines: [
-      [N, 'Dr. Ali kafesi açıyor. Kar’ı kucağına alıyor. Bir taşıma çantası. Kar itiraz etmiyor. Çantanın içinde sana bakıyor. Bir sokak kedisi bir yalıya gidiyor.', 'kar_yem'],
-      ['ali', 'Bir şartım var. İşi bitince Kar’ı sahiplenecek bir ev. Gerçek bir ev. Yoksa getirmem.', 'kar_yem'],
-      [N, 'Dr. Ali başını sallıyor. Kafesi kapatıyor. Kar’ın başını okşuyor parmaklıkların arasından. “Haklısın” diyor. “Yorgunluktan saçmaladım.” Sana bakıyor. “Ama iyi ki saçmaladım. Hayır dediğin için.”', 'kar_hayir'],
-      [N, 'Telefonun titriyor. Nihat Bey. Hiç aramaz. Arıyor. Sesi titrek.'],
-      [N, 'Nihat Bey’in sesi: “Begüm Hanım geldi. Paris’ten. Habersiz. Salonda sizi bekliyor. Bir de Can Bey’i soruyor.”']],
-      next: 'd3c' },
-
-    d3c: { set: 'sariyer_barinak', mood: 'gece', on: ['ali'], lines: [
-      [N, 'Barınağın kapısında Hatice. Kaz. Karanlıkta beyaz bir gölge. Minibüse doğru yürüyorsun, Hatice arkandan geliyor. Bir adım geride. Bu sefer paçanı çekmiyor. Sadece yürüyor.'],
-      [N, 'Hatice’nin gagasında bir simit kırıntısı. Sabahki simit. Bütün gün saklamış.', 'g4_kaz_simit'],
-      [N, 'Hatice sana bir kere tıslıyor. Kısa. Bir selam gibi. Sabahki dersin devamı.', 'g4_kaz_tisla'],
-      [N, 'Hatice yanından geçerken etrafında bir tur atıyor. Sabahki taş heykeli hatırlıyor. Kıpırdamıyorsun yine.', 'g4_kaz_don'],
-      [N, 'Kar’ın taşıma çantası Dr. Ali’nin elinde. Kar içinde, ön kapağın ızgarasından bakıyor. Barınağa. Kafeslere. Kaptan’a. Kaptan çantanın önüne oturuyor. Kuyruğunu sallamıyor. Bir veda gibi.', 'kar_yem'],
-      [N, 'Kar kafesinde. Battaniyesi yeni. Dr. Ali kafesin kapısına küçük bir kâğıt yapıştırıyor. “Kar · ev arıyor · seçici.” Kaptan kafesin önüne yatıyor. Nöbet tutar gibi.', 'kar_hayir'],
-      [N, 'Dr. Ali minibüsün anahtarını çeviriyor. Motor bir öksürüyor. Bir daha. Üçüncüde çalışıyor. “Bu minibüs de barınaktan” diyor. “Kimse sahiplenmedi. Ben sahiplendim.”'],
-      [N, 'Hatice kapıda duruyor. Minibüs uzaklaşırken bir kere bağırıyor. Uzun, kızgın, kaz sesi. Dr. Ali aynadan bakıyor. “Seni sevdi” diyor. “Hatice kimseye bağırmaz. Sadece sevdiklerine.”']],
+      [N, 'Ali bir süre susuyor, sonra kafesi açıp Kar’ı bir taşıma çantasına koyuyor. Kar itiraz etmiyor, çantanın içinden sana bakıyor.', 'k4_kar_yali'],
+      ['ali', 'Onu korkutmayın. Avizenin altına koymayın. Bir şey olursa beni arayın, gece de olsa.', 'k4_kar_yali'],
+      [N, 'Ali bardağını sana uzatıyor, gözleri gülüyor. Fikriye Teyze homurdanıyor ama kendi bardağını da uzatıyor.', 'k4_kar_kal'],
+      ['ali', 'Teşekkür ederim. Herkes fotoğraf için gelir buraya. İlk defa biri bir kedi için hayır dedi.', 'k4_kar_kal'],
+      [N, 'Barınağın kapısında Hatice karanlıkta beyaz bir gölge gibi duruyor. Sen geçerken paçanı çekmiyor, yalnızca bir adım arkandan yürüyor.']],
       next: 'd3x' },
 
     d3x: { set: 'sokak', mood: 'gece', on: ['ali'], lines: [
-      [N, 'Barınağın minibüsü. Eski, beyaz, kapısında bir pati izi. Dr. Ali direksiyonda. Seni yalıya bırakıyor. Orman yolu. Karanlık.'],
-      [N, 'Radyo. Tek bir kanal çekiyor. Eski şarkılar. Dr. Ali eşlik ediyor. Kötü. Çok kötü. Kendisi de biliyor. Gülüyor.'],
-      ['ali', 'Barınaktaki köpekler şarkı söylediğimde susar. Ya beğeniyorlar ya korkuyorlar.'],
-      [N, 'Bir viraj. Farlarda bir tilki. Dr. Ali frene basıyor. Tilki bakıyor. Gidiyor. Dr. Ali bir şey diyor, kendi kendine: “Sağlıklı. Kuyruğu dolgun.” Veteriner gözü.'],
-      [N, 'Yalının kapısı. Dr. Ali motoru kapatmıyor. Bir an. Sana bakıyor. “Yarın da gel” diyor. “Sultan için değil. Kaptan seni sevdi.” Kaptan arka koltukta değil. Barınakta. Ama Dr. Ali öyle diyor.'],
-      [N, 'Minibüsün torpidosunda bir defter. Dr. Ali’nin. Açık. Her sayfada bir hayvan adı ve bir tarih. “Kaptan, geldi.” “Şimşek, geldi.” “Hatice, geldi, kimseyi ısırmadı, yalan.” Bugünün sayfasında: “Kar, geldi.” Altında boşluk.'],
-      [N, 'Dr. Ali defteri görüyor. Kapatıyor. “Gidenleri de yazıyorum” diyor. “Sahiplenilenleri. Arka sayfalarda. Arka sayfalar daha az.” Vitesi değiştiriyor. Minibüs bir inilti çıkarıyor.']],
+      [N, 'Ali seni barınağın eski, beyaz minibüsüyle yalıya bırakıyor. Kapısında bir pati izi var, her virajda arkadaki kafes askıları şıngırdıyor.'],
+      ['ali', 'Sultan’ı bulunca bir muayeneye getir. Fırtınada denize düşmediyse bile korkmuştur. Korku kedide yara gibi kalır.'],
+      [N, 'Radyoda eski bir şarkı çalıyor. Ali sesi biraz açıyor, sonra kısıyor, sonra yine açıyor.'],
+      ['ali', 'Bir de sen. Sen de muayeneye gel. Şaka. Ya da değil.'],
+      [N, 'Yalının kapısına vardığınızda Ali motoru durdurmuyor ama ellerini direksiyondan da çekmiyor.']],
+      tepki: [{ satir: 3, secenekler: [{ t: 'Gelirim.', y: 1, ifade: 'gulumse', cevap: 'Randevu defterime yazdım bile.' }, { t: '(gül)', y: 0, ifade: 'kahkaha' }, { t: 'Veteriner değil misin?', y: -1, cevap: 'İnsan da bir hayvan sayılır. Biyolojik olarak.' }] }],
       next: 'd3y' },
 
     d3y: { set: 'sokak', mood: 'gece', on: [], lines: [
-      [N, 'Yalının kapısı. Demir kapının önünde üç araba. Kameralar. Flaşlar. Bir mikrofon. Paparazzi.'],
-      [N, 'Bir muhabir seni görüyor. Koşuyor. “Bakıcı siz misiniz? Begüm Hanım neden habersiz döndü? Sultan nerede? Neden üç gündür fotoğraf yok?”'],
-      [N, 'Telefonuna bakıyorsun. Lara’nın hesabı. Bir hikâye. Yarım saat önce. Havalimanı. Begüm Hanım güneş gözlüğüyle. Başlık: “Kraliçe döndü. Ama Sultan nerede? 👀”', 'lara_sus'],
-      [N, 'Telefonuna bakıyorsun. Lara’dan bir mesaj. Yarım saat önce. “Havalimanında paparazziler Begüm’ü gördü. Ben paylaşmadım. Ama başkası paylaştı. Kapında kalabalık var. Arka kapıdan gir.”', 'lara_ortak'],
-      [N, 'Kapının yanındaki hoparlör cızırdıyor. Nihat Bey’in sesi: “Bakıcı. İskele kapısından buyurun. Ayakkabılarınızı çıkarınız.”'],
-      [N, 'Muhabirin mikrofonu yüzüne uzanıyor. Hiçbir şey demeden yürüyorsun. Duvarın dibinden, iskeleye. Arkanda flaşlar. Bir flaş bir ağacın dalında bir şeyi aydınlatıyor. Bir kamera. Küçük, siyah. Ağaca bağlı. Yalının kapısına bakan.']],
-      next: 'd3z' },
-
-    d3z: { set: 'iskele', mood: 'gece', on: ['nihat'], lines: [
-      [N, 'İskele kapısı. Nihat Bey bir fenerle bekliyor. Eldivenli. Bir eli fenerde, öbür eli arkasında. Seni görünce feneri yere doğru çeviriyor. Basamakları göstermek için.'],
-      [N, '“Hanımefendi salonda” diyor. Sesi alçak. “Bir şey bilmeniz lazım. Hanımefendi ağlarsa ıhlamur. Bağırırsa Mozart. Sessiz kalırsa hiçbir şey. Sessiz kalırsa çok kötü.”'],
-      [N, '“Şimdi ne yapıyor?” diyorsun. Nihat Bey bir an düşünüyor. “Üçünü sırayla” diyor. “Ihlamuru demledim. Mozart’ı açtım. Sessizliğe bir şey yapamıyorum.”'],
-      [N, 'Fenerin ışığı Nihat Bey’in ayakkabılarına düşüyor. Rugan. Burunları ıslak. Paçasında ince bir kum. Ceketinden bir koku geliyor. Ton balığı. Japon. Nihat Bey feneri hemen kaldırıyor.'],
-      [N, '“Buyurun” diyor. “Ayakkabılarınız.” Merdivenin başında duruyor. Bir an. Sanki bir şey söyleyecek. Söylemiyor. Kapıyı açıyor. İçeriden Mozart. Yüksek. Ağlamaklı bir keman.']],
+      [N, 'Yalının kapısının önünde üç araba, kameralar, flaşlar. Bir muhabir mikrofonunu camdan içeri uzatıyor: “Sultan nerede? Begüm Hanım neden döndü?”'],
+      [N, 'Başka bir muhabir bağırıyor: “Manolya kasımda açar mı?” Arkadaki kameraman gülüyor.', 'k2_foto_eski'],
+      [N, 'Başka bir muhabir telefonunu kaldırıyor: “Sultan dinleniyor yazmışsınız. Ne kadar dinlenecek?”', 'k2_foto_durust'],
+      [N, 'Kar’ın çantasını montunun altına saklayıp iskele kapısına koşuyorsun.', 'k4_kar_yali'],
+      [N, 'Başını eğip iskele kapısına koşuyorsun. Nihat Bey orada, elinde bir fenerle bekliyor.']],
       next: 'd4' },
 
     d4: { set: 'yali', mood: 'gece', on: ['begum', 'nihat'], lines: [
-      [N, 'Yalı. Gece on. Salonda bavullar. Altı tane. Louis Vuitton. Bir de bir şapka kutusu. Paris’ten.'],
-      [N, 'Begüm Hanım Sultan’ın portresinin önünde. Paltosunu çıkarmamış. Gözlükleri yok. Gözleri kırmızı. Elinde Sultan’ın tasması. Altın, taşlı. Pervazda bulmuşlar.'],
-      [N, 'Nihat Bey kapının yanında. Dimdik. Eldivenli. Bir heykel.'],
-      ['begum', 'Üç gün. Üç gün Paris’te uyumadım. Defileyi kaçırdım. Kırk yılda ilk defa. Sultan benim her şeyim. Kocam öldüğünde Sultan vardı. Kızım konuşmadığında Sultan vardı.'],
-      ['begum', 'Sana bir kedi emanet ettim. Kırk madde yazdım. Ve sen... ve sen...'],
-      [N, 'Begüm Hanım ağlıyor. Sessizce değil. Bir opera gibi. Nihat Bey bir mendil uzatıyor. Begüm Hanım alıyor. Ağlamaya devam ediyor.'],
-      [N, 'Sonra duruyor. Sana bakıyor. Bir soru. Tek bir soru.'],
-      ['begum', 'Can nerede? Can’ı aradım. Açmıyor. İzmir’e gitmiş dediler. Can İzmir’de kimseyi tanımaz.']],
-      ipucu: 'Begüm Hanım’a gerçeği söylemek onun yeğenini suçlamak demek. Saklamak onu bir yalanın içinde bırakmak.',
+      [N, 'Salonda Begüm Hanım altı bavulun arasında oturuyor. Sultan’ın yatağının yanındaki sandalyede, elinde kırmızı tasmanın tokası.'],
+      ['begum', 'Kim? Bana yalnızca bunu söyle. Kim?'],
+      ['begum', 'Dolabı kim biliyordu? Sultan’ın fırtınada dolaba girdiğini bu evden başka kim bilir?', 'k1_can_anlat'],
+      ['begum', 'Kayıttaki Can’dı, değil mi? Söyle. Benim yeğenim, benim kedim.', 'k3_kamera_begum'],
+      [N, 'Nihat Bey kapının yanında dimdik duruyor. Gözleri yerde.'],
+      [N, 'Can’ın iPhone’u, bot, altın saat, kasketli adam: hepsi dilinin ucunda. Begüm Hanım’ın elleri titriyor.']],
+      ipucu: 'Bir kadına bütün gerçeği söylemek onu yıkar; söylememek ise bir gün onu daha çok yıkar.',
       choices: [
-        { t: 'Gerçeği söyle. Bot, saat, kasket, iPhone. Hepsini.', to: 'd4b', set: 'begum_durust', guven: { begum: -1, takip: +1 } },
-        { t: '“Özür dilerim. Benim hatam. Bulacağım. Söz.”', to: 'd4b', set: 'begum_ozur', guven: { begum: +2 } }] },
+        { t: 'Gerçeği söyle. iPhone, bot, saat, kasket. Hepsini.', to: 'd4b', set: 'k4_begum_gercek', guven: { begum: -1, takip: +1 },
+          buyuk: 'Begüm Hanım, yeğeninin ne yaptığını senden öğrendi.' },
+        { t: '“Benim hatam Begüm Hanım. Bulacağım. Söz.”', to: 'd4b', set: 'k4_begum_soz', guven: { begum: +2 },
+          buyuk: 'Begüm Hanım’a Can’dan söz etmedin, yalnızca söz verdin.' }] },
 
-    d4b: { set: 'yali', mood: 'gece', on: ['begum', 'nihat'], son: true, lines: [
-      [N, 'Söylüyorsun. Begüm Hanım dinliyor. Yüzü değişmiyor. Bitince bir süre bir şey demiyor. Sonra gülüyor. Acı acı.', 'begum_durust'],
-      ['begum', 'Can mı? Can mı? Ben onu büyüttüm. Annesi öldüğünde sekiz yaşındaydı. Sultan’dan önce Can vardı. Can benim Sultan’ımdı. Hayır. Hayır. Yanılıyorsun.', 'begum_durust'],
-      [N, 'Begüm Hanım tasmayı göğsüne bastırıyor. Başını sallıyor. “Söz” diyor. “Bir söz bir şeydir. Kocam da söz verirdi. Tutmazdı. Sen tut.” Sonra Nihat Bey’e dönüyor. “Nihat, Can’ı bul. Bir de bu gece Sultan’ın mamasını hazırla. Dönerse aç olmasın.”', 'begum_ozur'],
-      [N, 'Nihat Bey başını eğiyor. Yirmi derece. Mutfağa gidiyor. Bir dolap. Bir kâse. Porselen. Altın şeritli.'],
-      [N, 'Begüm Hanım bavullarının arasına oturuyor. Paltosuyla. Sultan’ın boş yatağına bakıyor. İpek yastık. Bir tüy var üstünde. Beyaz.'],
-      [N, 'Telefonun titriyor. Bir DM. “sultan_bizde_72”: “Madam döndü. Hoş geldin madam. Yarın akşam sekiz. İki milyon. Yoksa Sultan uzun bir yolculuğa çıkar. Çok uzun.”'],
-      [N, 'Bir fotoğraf daha. Sultan’ın kafesi. Kafesin üstünde bir kâğıt. Bir etiket. Havayolu kargo etiketi. Varış: “DXB.”']],
-      gelecek: 'Pire Necmi: Rumelifeneri’nde taş bir ev, bir mahzen dolusu kiralık kedi, kasketli bir hırsızın itirafı ve bir sokak ikizinin büyük rolü.' }
+    d4b: { set: 'yali', mood: 'gece', on: ['begum', 'nihat'], lines: [
+      [N, 'Anlatıyorsun. Begüm Hanım dinliyor, yüzü hiç değişmiyor. Bitince uzun bir süre susuyor, sonra acı acı gülüyor.', 'k4_begum_gercek'],
+      ['begum', 'Kırk madde yazdım. Kedi için. Yeğen için bir tane bile yazmadım.', 'k4_begum_gercek'],
+      [N, 'Begüm Hanım elini uzatıp senin elini tutuyor. Avucu buz gibi.', 'k4_begum_soz'],
+      ['begum', 'Senin hatan değil. Fırtınaydı. Pencereydi. Bul onu, yeter.', 'k4_begum_soz'],
+      [N, 'Kar çantasından çıkıp halıyı koklamaya başlıyor. Begüm Hanım onu görünce nefesini tutuyor, sonra yavaşça bırakıyor.', 'k4_kar_yali'],
+      ['begum', 'Bu o değil. Ama… gelsin. Gelsin buraya.', 'k4_kar_yali'],
+      [N, 'Nihat Bey bir şey söylemeden salondan çıkıyor. Arka kapı açılıp kapanıyor.']],
+      next: 'd4c' },
+
+    d4c: { set: 'yali', mood: 'gece', on: ['begum'], lines: [
+      [N, 'Begüm Hanım bavullarından birini açıyor. İçinde elbise değil, Sultan’ın bütün oyuncakları var; Paris’e bile götürmüş.'],
+      ['begum', 'Can on yaşındayken bu yalıda saklambaç oynardık. Hep aynı dolaba saklanırdı. Ben de hep bulamamış gibi yapardım.'],
+      ['begum', 'Belki yine bulamamış gibi yapmamı istiyor. Ama bu sefer saklanan o değil.'],
+      [N, 'Tüylü bir fareyi alıp Sultan’ın boş yatağına koyuyor.'],
+      ['begum', 'Bu gece Sultan’ın odasında sen yat. Kapı aralık kalsın. Belki döner.']],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Bulacağız.', y: 1, guven: { begum: +1 }, cevap: 'Bulacaksın. Ben bulamam, ben ağlarım.' }, { t: '(fareyi düzelt)', y: 0 }, { t: 'Can’ı mı diyorsunuz?', y: -1, cevap: 'Can’ı demiyorum. Hiçbir şey demiyorum.' }] }],
+      next: 'd5' },
+
+    d5: { set: 'iskele', mood: 'gece', son: true, on: ['nihat'], lines: [
+      [N, 'İskelenin ucunda Nihat Bey fenerini söndürmüş, karanlıkta kuzeye bakıyor. Ceketinin cebinden bir saklama kabının kenarı görünüyor.'],
+      [N, 'Seni duyunca dönmüyor. “Bu gece rüzgâr poyraz” diyor. “Kuzeyden gelen her şeyi buraya getirir.”'],
+      [N, 'Telefonun titriyor. Tolga’dan bir fotoğraf: fenerin arkasında, rüzgârın yonttuğu taş bir ev. Kapısında boş bir kedi kafesi.', 'g4_tolga_plan'],
+      [N, 'Kartvizitin arkasındaki adresi bir kez daha okuyorsun: Rumelifeneri, taş ev, mahzen.', 'g4_tolga_tek']],
+      gelecek: 'Pire Necmi: Rumelifeneri’nde taş bir ev, bir mahzen dolusu kiralık kedi, kırmızı bir teknenin altındaki eski bir hikâye ve Kilyos’ta üstü açık beyaz bir araba.' }
   }
 };
