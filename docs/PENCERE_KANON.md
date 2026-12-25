@@ -26,6 +26,36 @@ Deliller: dilekce (4, her yolda), catlak (5, e2), vekalet (6, iki yolda), defne_
 | 9 | k9_defne_ikna / k9_kumbara / k9_ege_halletsin (dört oy) | k9_bayram_anlatsin / k9_bayram_sir (Bayram’ın sırrı) | 10 toplantı (k3b ya da k3s), oylamanın satırları, ep_lobi |
 | 10 | k10_bayram / k10_nermin / k10_kimse (k10_gercek: Bayram anlattı) | k10_son_* (k8: yalnızca açılmış sonlar) | sonlar |
 
+## Genişletme (2026-12, 3-9. bölüm)
+Bölümler 2.200+ kelimeye çıktı; her ek sahne en çok 8 satır, en az bir bayraklı karar ve sonucu aynı ya da sonraki bölümde görünür.
+Karar omurgası, sonlar ve koşulları değişmedi; yeni bayraklar sonları açmaz, yalnızca satırları değiştirir.
+- 3: c1b Paşa tentede (p3_pasa_*; 4’te tente yırtığı, 6’da Nermin’in hatırlaması); c2c Bayram’ın tutulan beli ve ıslak belediye dosyası
+  (p3_bayram_torba/bant/sandalye, p3_bayram_dosya; 4’te torba geri gelir, belediyede dosya hatırlanır); c3e şirketin standı ve ipsiz maket
+  (p3_maket_ip/brosur_ege/brosur_at; k2_oy_* satırları; c5’te Ege’nin cümlesi); c4d kavanozu saymak (p3_kavanoz_*; c7 mesajı);
+  c5k kuliste Muammer’in şapkası (p3_muammer_*; c6); c6f vapurda martı ve Aras’ın simidi (p3_simit_*; c7).
+- 4: d2z annenin börekleri (p4_borek_*); d3c Hüsnü’nün kolileri ve Fenerbahçe’deki site (p4_husnu_*; d5a, 5’te telefon); d4c Aras ve bakımevi
+  toplantısı (p4_bakimevi/_yok/p4_hirka; k3_* satırları; 5’te hastane fotoğrafı); d5d Ege merdivende duvar ölçüyor (p4_ege_*; d9, 5 bodrum);
+  d6c belediyede gözlüksüz teyze (p4_teyze_*; memur kurşun kalem ayrıntısını verir); d8a lodosta Telve’nin tentesi (p4_tente_*; 5’te Telve);
+  d8b bodrum penceresinde kırmızı kurdeleli anahtar (p4_anahtar_*; d9, 5’te bodrum ve tebeşir).
+- 5: e2c Hüsnü’ye siteden telefon (p5_husnu_*; e8, 6’da cam yazısı); e4z Lale’nin sözlü demosu (p5_lale_*; 6’da Aras); e5b bodrumda
+  taze tebeşir (p5_bodrum_*; e7, 6’da pusula sahnesi); e6b annen apartman grubunda (p5_anne_*; e7c, 6’da ayva); e6c bilirkişi parası
+  (p5_para_*; e7, 6’da makbuz); e7c Hüsnü’nün yılbaşı tahmin sayfası (p5_defter_*; 6’da gece yarısı).
+- 6: f2c Muammer’in yılbaşı kartı (p6_kart_*; f6b, 7’de Nermin); f3c belediyenin zarfı kime (p6_haber_*); f4c-f4d Paşa kayıp, bodrumda
+  tebeşir tozuyla bulunur (p6_pasa_*; g6sira, f7, 7’de Nermin’in kapısı); f5z Bayram’ın pusulası ikizlere (p6_pusula_*; f6, f7, 7’de masası);
+  f5b Ege paket yapamıyor (p6_ege_*; f6); f6x yılbaşı akşamı sigorta atar (p6_sigorta_*; g6ara).
+- 7: h1b merdiven ampulü (p7_ampul_*; h8); h1c yılbaşının sabah cevabı (k6_yb_* satırları, p7_yb_*; h5, h8); h2b kazan bozulur (p7_kazan_*;
+  h3, h8); h3c Bayram’ın açık defteri ve tebeşir kutusu (p7_bayram_*; h8); h4z Lale Viyana’yı sana açar (p7_lale_*; h5, 8’de Aras);
+  h5c kardan adam ve babaannenin atkısı (p7_kardan_*; h8’de Bayram’a sarılır, 8-9’da boynunda); h6b Bülent’in suyu (p7_bulent_*; h7, 8’de Deniz);
+  h7d Nermin pencereden arar (p7_kos/husnu_kaldir/nermin_neden; h8).
+- 8: i1d refakatçi kuralı (p8_refakat_*; i2, i9, 9’da “yeğenim”); i2b Paşa hastanede kaçar (p8_pasa_*; g8ara, i3); i3c kantinde Aras
+  (p8_dede_*; i4, i7a, 9’da Muammer); i4b annen ve yedi numara (p8_kamil_ara/anne_sat/anne_bekle; i9, 9’da j6); i5b Hüsnü’nün Saadet
+  Hanım’a notu (p8_husnu_*; i6, i7d, 9’da kravat); i7e üç pencere (p8_not_birak/tek_kapi/lamba; i9, 9’da j1); i8b Ege’nin imzası
+  (p8_ege_guclendir/cik/baba; i9, 9’da j2-j3).
+- 9: j2b Hüsnü’nün kravatı (p9_kravat_*/berber; j8); j3d gri takımlı yatırımcının peçetesi (p9_pecete_alti/kart_al/kapi_goster; j8);
+  j4d Nermin ne bekliyorsun diye sorar (p9_nermin_*; j4e, j8); j4e Bayram’ın kaptan ceketi (p9_ceket_*; j8); j5b Muammer’in 1965 takımı
+  (p9_takim_*; j6b, j8); j6c Kâmil Bey’in mesajı (p9_kamil_*; j8); j6d ikizlerin ateş provası (p9_atla/sondur/mum; j7, j8);
+  j7c kavgadan sonra çakıl taşı ya da kepenk (p9_tas_*/kepenk_deniz; j8).
+
 ## Sonlar ve açılma koşulları (10. bölüm k8)
 - p_aras Son Şarkı (klasik): aras>=4 ve (k8_davet_aras ya da k6_yb_aras) -> aras_acik.
 - p_deniz Telve (klasik): deniz>=4 ve (k8_davet_deniz ya da k6_yb_deniz) -> deniz_acik.
