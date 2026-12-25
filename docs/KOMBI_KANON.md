@@ -77,3 +77,23 @@ Her sondan önce bolum10.js'te bir ep_<son> düğümü oyuncunun büyük kararla
 Mini oyunlar: 1 sohbet (Selin) + sıra (aletler), 2 sohbet (Arda) + kanıt (Bülent), 3 kanıt (hırdavat) + sohbet (Selin), 4 ara (vana) + sohbet (Ceren),
 5 sohbet (Yiğit) + ara (Paşa), 6 sohbet (grup) + ara (eldiven), 7 sıra (Kaan'ın hikâyesi) + ara (Hatice Teyze'nin albümü), 8 sohbet (annen) + sıra
 (gaz gecesi), 9 iki kanıt (gaz gecesi, sahte şikâyetler), 10 kanıt (yeni defterin ilk satırı).
+
+## Genişletme (2026-12, 3-9. bölümler)
+Bölümler 2.200+ kelimeye çıkarıldı. Her ek sahnede bir karar var; karşılığı aynı bölümde görünür. Karar omurgası, sonlar ve
+büyük kararlar değişmedi. Ek bayraklar (g3_* ... g9_*) yalnızca kendi bölümünde okunur; 9. bölüm eklerinde güven değişmez.
+Yeni konuşan karakter yok: hırdavatçı Rüstem Amca, kahveci, dürümcü, Hatice Teyze, genç teknisyen Emre, bakkal anlatıcı ağzından.
+- 3: g3borc Rüstem Amca'nın veresiye defterinde Kemal Usta'nın 120 TL'lik son hortumu (sen ödersin / Ceren'e söylenir) · c3k videonun
+  kaderi Ceren'in telefonunda (k3_dm_yok ise müşteri vazgeçer, değilse iş gelir); apartman grubuna "Ceren Usta, Kemal Isı" önerisi.
+- 4: d0s karda altı numaradaki bebeğin maması (kahveciyi uyandır / Arda süt ısıtır; ertesi sabah kahve kahveciden) · d2t iki numaradaki
+  teyzenin takma dişleri lavabonun yanında (sen / Yiğit).
+- 5: e1t Tophane'deki teyzenin kombisi yine durdu; görüntülü tamir (telefonu sen tutarsın / Yiğit karda yürüyüp gider).
+- 6: f1d IsıPlus bayisinin camı: misafir Wi-Fi çıkartması ve ekranda yarım kalmış bir şikâyet sayfası (fotoğraf, 11.17 / broşür /
+  yürü geç).
+- 7: g1e dürümcü Kemal Usta'nın çırağından para almıyor, kombisini Yiğit'e emanet etmek istiyor · g2t Hatice Teyze dokuz gün önce
+  42 bin liralık bir IsıPlus sözleşmesi imzalamış (cayma hakkıyla iptal / sakla) · g2k turuncu araçtaki genç teknisyen Emre: "Sekiz
+  montaj, yarım saat. Kaan Bey ‘Hızlı ol’ dedi." (dükkânın kartı / git).
+- 8: h0c bakkala "O hesap benim" demek (bakkal Bülent Abi'ye bağırır) · h0e turuncu aracın "Kaçak usta, kaçak gaz" çıkartması (fotoğraf
+  ve plaka / yarısını sil) · h1n IsıPlus Nadir Bey'e bütün binanın kombilerini satmak istiyor (imzalamayın / siz bilirsiniz) · h2k
+  Yiğit'in dizine kadar inen kravatı (sen / Ceren iki turda / öyle kalsın).
+- 9: i0q annen kravat ısrar ediyor (Bülent Abi'nin trafik levhalı kravatı) · i0y arada Yiğit'in titreyen elleri ("Ben onun çırağıyım")
+  · i3n Nadir Bey on iki yıldır görmediği dairesinde kalmak istiyor (kanepe / Bülent Abi'nin misafir odası).

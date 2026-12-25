@@ -8,6 +8,7 @@ import { N } from '../_ortak.js';
 // Okunan önceki bayraklar: ceren_bilir, k5_ceren_sakla, k5_yigit_itiraf / _sir / _inkar, selin_kar_ara / _sessiz,
 //   k2_teklif_red / _dusun / _metin, k2_nadir_tehdit, k3_anakart_al, k3_dm_yok, k4_ara_ceren, bulent_dava, g4_ceren_gizli.
 // Büyük kararlar: k6_itiraf / k6_sakla (f0), k6_selin_affet / k6_selin_kopar / k6_selin_duzelt (f1).
+// Genişletme (2026-12): f1d IsıPlus bayisinin camı ve yarım kalmış şikâyet sayfası (g6_bayi_foto / g6_bayi_gir -> f2b).
 // Sonraki bölümlerin okuduğu küçük bayraklar: ceren_bilir (k6_itiraf ile), kaan_mesaj, sikayet_ip (delil sikayet) / sikayet_tweet /
 //   sikayet_arda, g6_imza, g6_eldiven, arda_anlat / arda_sakla, fatura delili (k3_anakart_al ise).
 
@@ -131,7 +132,18 @@ export const bolum6 = {
       [N, 'Bayinin camında küçük bir çıkartma dikkatini çekiyor: “Misafir Wi-Fi: IsiPlus_Misafir · şifre yok.” Kapının hemen içinde iki bilgisayar, önlerinde kimse yok.'],
       [N, 'Kaan Bey bardağından bir yudum alıp telefonuna bakıyor. Ekranda bir tüketici sitesinin sayfası açık; sayfanın başlığını uzaktan okuyamıyorsun.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Kombim iyi, sağ olun.', y: 0, cevap: 'Şimdilik. Kış uzun.' }, { t: '(yürü)', y: 0 }, { t: 'Gönlünüz rahat olsun.', y: -1, cevap: 'Teşekkürler, öyle.' }] }],
-      next: 'f2' },
+      next: 'f1d' },
+
+    // Ek sahne (gizem): bayinin ekranında yarım kalmış bir şikâyet. Karşılığı f2b'de, dükkânda.
+    f1d: { set: 'sokak', on: ['kaan'], soru: 'Bayinin önünde ne yapacaksın?', lines: [
+      [N, 'Kaan Bey bir müşteriyle içeri dönünce camın önünde yalnız kalıyorsun. Kar suyu saçaktan ensene damlıyor. Misafir Wi-Fi çıkartması tam göz hizanda, köşesi kalkmış.'],
+      [N, 'İçerideki iki bilgisayardan birinin ekranı açık kalmış, sandalyesi boş. Bir tüketici sitesinin “Şikâyet yaz” sayfası, yarısı doldurulmuş, imleç yanıp sönüyor.'],
+      [N, 'Kaan Bey müşteriye broşür gösterirken arada bir camdan dışarı bakıyor; seni görüp görmediği belli değil. Gülümsemesi hiç bozulmuyor.']],
+      ipucu: 'Bir ekran, bir çıkartma, bir saat. Bazı şeyleri bir kez görmek yetmez, saklamak gerekir.',
+      choices: [
+        { t: 'Camın, çıkartmanın ve ekranın fotoğrafını çek.', to: 'f2', set: 'g6_bayi_foto' },
+        { t: 'İçeri gir, bir broşür iste. Kaan Bey’in yüzüne bak.', to: 'f2', set: 'g6_bayi_gir' },
+        { t: 'Bir şey yapma. Başını eğ, yokuşa doğru yürü.', to: 'f2', set: 'g6_bayi_yuru' }] },
 
     f2: { set: 'sokak', on: ['ceren', 'yigit'], lines: [
       [N, 'Tophane’de bir yokuşun dibinde, bir apartmanın zemin katında dört metrekarelik bir dükkân. Kapının üstünde soluk bir tabela: “Usta Kemal Isı · 1987.” Kepenk yarıya kadar inik.'],
@@ -151,6 +163,9 @@ export const bolum6 = {
       [N, 'Metni tezgâhın üstünde yazıyorsun. Yiğit bayinin camındaki çıkartmayı anlatınca Ceren başını kaldırıyor. Akşama doğru siteden bir cevap geliyor: otuz şikâyetin hepsi aynı IP adresinden, bir misafir ağından yapılmış.', 'sikayet_ip'],
       [N, 'Arda telefonu ikinci çalışta açıyor, yarım saat sonra bir kadın avukatın numarasını yolluyor: Nur Hanım. Nur Hanım dosyayı alıyor; “Önce IP kayıtları” diyor. “Bana bir hafta verin.”', 'sikayet_arda'],
       [N, 'Paylaşımı yapıyorsun. Bir saat içinde yüz bin kişi görüyor; yorumlarda insanlar Usta Kemal Isı’yı savunuyor. Ama IsıPlus’ın avukatları da görüyor, ve hesabın ekran görüntüsü dosyaya giriyor.', 'sikayet_tweet'],
+      [N, 'Telefonundaki fotoğrafı Ceren’e gösteriyorsun: çıkartma ve yarım kalmış şikâyet sayfası. Ceren fotoğrafı büyütüp uzun uzun bakıyor. “Saatini de not et” diyor. “On bir on yedi.” Yiğit saati defterin kenarına yazıyor.', 'g6_bayi_foto'],
+      [N, 'Bayide aldığın broşürü tezgâha bırakıyorsun. Ceren arkasındaki küçük yazıyı yüksek sesle okuyup broşürü ikiye katlıyor. “Kaan Bey yüzüne baktığında ne yaptı?” diye soruyor. “Gülümsedi” diyorsun. “Hep gülümser” diyor Ceren.', 'g6_bayi_gir'],
+      [N, 'Bayinin önünden geçip gittiğini anlatıyorsun. Yiğit “Keşke bir fotoğraf çekseydiniz” diyor, sonra utanıp cezveye dönüyor. Ceren omuz silkip “Bir dahakine” diyor. “Bir dahaki her zaman olur.”', 'g6_bayi_yuru'],
       [N, 'Yiğit tezgâhın altındaki küçük tüpü yakıp bir cezve koyuyor. Üç bardak. Dükkânın içi demir, yağ ve kahve kokuyor.']],
       next: 'g6dukkan' },
 

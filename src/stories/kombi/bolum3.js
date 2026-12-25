@@ -7,6 +7,8 @@ import { N } from '../_ortak.js';
 // Okunan önceki bayraklar: k1_video_bul, k1_tweet_at, k2_nadir_kanun / _tatli / _tehdit, k2_teklif_red / _dusun / _metin,
 //   kaan_ceren / kaan_brosur, konser_evet / konser_ceren, form_foto.
 // Büyük kararlar: k3_dm_ozur / k3_dm_sil / k3_dm_yok (c0), k3_anakart_al / k3_anakart_birak (c3, süreli).
+// Genişletme (2026-12): g3borc hırdavatçı Rüstem Amca'nın Kemal Usta'dan alacağı (g3_borc_ode / g3_borc_ceren -> g3ceren) · c3k Ceren'e
+//   iptal ya da iş telefonu, apartman grubuna öneri (g3_grup_oneri / g3_grup_sus -> c4).
 // Sonraki bölümlerin okuduğu küçük bayraklar: is_hesap / is_reklam / is_roman, gece_ceren / gece_arda / gece_dost.
 
 export const cast = {};
@@ -78,7 +80,9 @@ export const bolum3 = {
       [N, 'Bir taksi duruyor. Şoför inip hortumu topluyor, sana uzatırken “Kombi mi?” diye soruyor. “Benimki de öldü. Bütün İstanbul’un kombisi bu hafta ölmüş.”'],
       ['yigit', 'KiraciGunlugu bunu yazsa ya. Bütün İstanbul’un kombisi aynı hafta ölür, ev sahiplerinin hepsi Antalya’da.'],
       [N, 'Hortumu omzuna atıyorsun ve bir şey demiyorsun. Yiğit kovaları bir elinden öbürüne geçirip sana bakıyor.'],
-      ['yigit', 'Siz de iyi yazarsınız bence. Yüzünüzden belli.']],
+      ['yigit', 'Siz de iyi yazarsınız bence. Yüzünüzden belli.'],
+      [N, 'Yokuşun başında Yiğit duruyor. “Rüstem Amca’nın borcunu ödediniz ya” diyor. “Ustama ben söyleyeceğim. Siz söylemezsiniz, belli.”', 'g3_borc_ode'],
+      [N, 'Yokuşun başında Yiğit duruyor. “Ustama borcu ben söylerim” diyor. “Babasının defterinde yazıyordur zaten. Her şey yazıyor orada.”', 'g3_borc_ceren']],
       tepki: [{ satir: 4, secenekler: [{ t: 'Yüzden mi anlaşılır?', y: 0, cevap: 'Ustam kombiyi sesinden anlıyor. Ben de yüzden.' }, { t: '(omuz silk)', y: 0 }, { t: 'Hadi, ustan bekliyor.', y: -1, cevap: 'Tamam, tamam.' }] }],
       next: 'c1' },
 
@@ -91,8 +95,18 @@ export const bolum3 = {
         { id: 'kola', ad: 'Bir şişe kola', t: 'İnternette “kola her şeyi açar” yazıyor.', sonuc: 'komik', tepki: 'Yiğit gülüp kolayı açıyor ve içiyor. Liste değişmiyor.' }],
         sonucMetni: { dogru: 'İki kova, bir hortum ve sarı bir kutu. Yiğit faturaya gururla “Usta Kemal Isı” yazdırıyor.', yanlis: 'Yiğit deterjanı rafa geri koyup ustasını arıyor.', komik: 'Kola bitti, ilaç hâlâ seçilmedi. Hırdavatçı sabırla bekliyor.' } },
       choices: [
-        { t: 'Hırdavatçıda doğru ilacı seçtin.', to: 'c0d', sonuc: 'dogru', guven: { yigit: +1 }, adim: 'k3_petek.hirdavat' },
-        { t: 'Hırdavatçıda Yiğit’i oyaladın.', to: 'c0d', set: 'g3_ilac_yanlis' }] },
+        { t: 'Hırdavatçıda doğru ilacı seçtin.', to: 'g3borc', sonuc: 'dogru', guven: { yigit: +1 }, adim: 'k3_petek.hirdavat' },
+        { t: 'Hırdavatçıda Yiğit’i oyaladın.', to: 'g3borc', set: 'g3_ilac_yanlis' }] },
+
+    // Ek sahne (yan karakter): hırdavatçı Rüstem Amca'nın Kemal Usta'dan alacağı. Karşılığı g3ceren'de.
+    g3borc: { set: 'sokak', on: ['yigit'], soru: 'Rüstem Amca’nın defterine ne yapacaksın?', lines: [
+      [N, 'Hırdavatçı faturayı keserken tezgâhın altından kenarları kıvrılmış bir veresiye defteri çıkarıyor. Bir sayfayı parmağıyla bulup çeviriyor.'],
+      [N, '“Kemal’in son hortumu” diyor. “Yüz yirmi lira. Cenazeden sonra Ceren’e söyleyemedim. Söylesem öder, ödeyemezse de üzülür.”'],
+      [N, 'Yiğit kıpkırmızı oluyor, cebini yokluyor. Cebinden bir toka, bir pul ve otuz lira çıkıyor. Parayı tezgâha koyup geri alıyor.']],
+      ipucu: 'Bu borç küçük. Ama kimin ödediği, bir dükkânın kime emanet olduğunu söyler.',
+      choices: [
+        { t: 'Yüz yirmi lirayı sen öde: “Kemal Usta’nın hesabı kapansın.”', to: 'c0d', set: 'g3_borc_ode' },
+        { t: '“Ceren’e söyleyelim. Babasının defteri onda, o bilsin.”', to: 'c0d', set: 'g3_borc_ceren' }] },
 
     c1: { set: 'ev', on: ['ceren'], soru: 'Ne iş yaptığını söyleyecek misin?', lines: [
       [N, 'Öğlene kadar üç petek duvardan sökülüp yere yatırılıyor. Hortumlar banyoya uzanıyor, kovalar kahverengi suyla doluyor.'],
@@ -112,6 +126,8 @@ export const bolum3 = {
       ['ceren', 'Sabahın en beyaz hâli mi? Annem o yoğurdu alıyor. Yalan, o kadar beyaz değil.', 'is_reklam'],
       [N, 'Ceren gülümsüyor, ilk kez. Sonra işine dönüyor ve gülümseme kombinin içinde kayboluyor.', 'is_reklam'],
       [N, 'Ceren bir süre sana bakıyor. “Kimseye söylemedim ama bana söylediniz” diyor. “Babam da hiç söylemediği bir şey yazardı. Defterine.”', 'is_roman'],
+      ['ceren', 'Bu arada, Rüstem Amca az önce aradı. Babamın hortum borcunu biri kapatmış. Siz miydiniz? Öyle bakmayın, belli.', 'g3_borc_ode'],
+      ['ceren', 'Yiğit söyledi, Rüstem Amca’ya babamdan yüz yirmi lira kalmış. İki yıldır söylememiş. Akşam uğrayıp ödeyeceğim.', 'g3_borc_ceren'],
       [N, 'Ceren tulumunun iç cebinden lastik bantla sarılmış, kapağı yağ lekeli küçük bir defter çıkarıyor.']],
       next: 'g3ceren' },
 
@@ -221,14 +237,24 @@ export const bolum3 = {
       [N, 'Siyah araba yokuştan iniyor. Birazdan bir hurdacı geçer, poşeti alır götürür. Ya da sen alırsın.']],
       ipucu: 'Bu poşet ya bir hurdacıda kaybolacak ya da bir gün bir masanın üstünde duracak.',
       choices: [
-        { t: 'Poşeti al. “Test et Ceren. Ben de merak ediyorum.”', to: 'c3b', set: 'k3_anakart_al', guven: { ceren: +1 },
+        { t: 'Poşeti al. “Test et Ceren. Ben de merak ediyorum.”', to: 'c3k', set: 'k3_anakart_al', guven: { ceren: +1 },
           buyuk: 'Bülent Abi’nin anakartını aldın. Bir gün lazım olacak.' },
-        { t: 'Bırak. “Bülent Abi’nin işi, karışmayalım.”', to: 'c3b', set: 'k3_anakart_birak', varsayilan: true,
+        { t: 'Bırak. “Bülent Abi’nin işi, karışmayalım.”', to: 'c3k', set: 'k3_anakart_birak', varsayilan: true,
           buyuk: 'Anakartı konteynerin yanında bıraktın.' }] },
 
-    c3b: { set: 'ev', mood: 'gece', on: ['ceren', 'arda'], lines: [
+    // Ek sahne (önceki karar): videonun kaderi Ceren'in telefonunda. Karşılığı c4'te, apartman grubunda.
+    c3k: { set: 'ev', mood: 'gece', on: ['ceren'], soru: 'Ceren için bir şey yazacak mısın?', lines: [
       [N, 'Poşeti alıp Ceren’e uzatıyorsun. Ceren poşeti alet çantasının en altına koyuyor. “Dükkânda test ederim” diyor. “Ama kimseye söylemeyin.”', 'k3_anakart_al'],
       [N, 'Poşet konteynerin yanında kalıyor. Yarım saat sonra pencereden bakınca orada olmadığını görüyorsun; bir hurdacı arabasının tıkırtısı yokuştan aşağı uzaklaşıyor.', 'k3_anakart_birak'],
+      [N, 'Ceren’in telefonu çalıyor. Kısa bir konuşma. Kapatınca yüzü düşmüş: “Yarınki müşteri vazgeçti. O videoyu yine biri göndermiş ona.”', 'k3_dm_yok'],
+      [N, 'Ceren’in telefonu çalıyor. Kısa bir konuşma. Kapatınca şaşkın: “Yarın için iki iş geldi. Bir haftadır telefon hiç çalmıyordu.”', '!k3_dm_yok'],
+      [N, 'Telefonunda apartman grubu açık. Otuz iki kişi, yarısı kombisinden şikâyetçi.']],
+      ipucu: 'Bir ustanın adı bazen bir paylaşımla batar, bazen bir paylaşımla çıkar. Bu sefer kendi adınla yazacaksın.',
+      choices: [
+        { t: 'Gruba yaz: “Ceren Usta, Kemal Isı. Peteklerim on beş yıl sonra ilk kez ısındı.”', to: 'c3b', set: 'g3_grup_oneri' },
+        { t: 'Bir şey yazma. Ceren’in işi Ceren’in.', to: 'c3b', set: 'g3_grup_sus' }] },
+
+    c3b: { set: 'ev', mood: 'gece', on: ['ceren', 'arda'], lines: [
       [N, 'Akşam oluyor ve kar başlıyor. Ceren alet çantasını toplarken Yiğit annesinin yemeğine gitmiş. Ceren pencerenin önünde durup karın düşüşünü izliyor.'],
       ['ceren', 'Babam karda hiç minibüsle çıkmazdı. “Kombiler bekler” derdi, “minibüs beklemez, kayar.”'],
       [N, 'Kapı çalıyor. Arda elinde buharı tüten bir tencereyle kapıda duruyor: “Mercimek çorbası, annemin tarifi. Tavanın için bir özür daha.”'],
@@ -255,6 +281,8 @@ export const bolum3 = {
     c4: { set: 'ev', mood: 'gece', son: true, lines: [
       [N, 'Gece yarısı yatağa giriyorsun. Petekler ilk kez ısıtıyor, bereni çıkarıyorsun. Gözlerin kapanmak üzereyken mutfaktan hafif bir koku geliyor.'],
       [N, 'Kalkıp koridora çıkınca koku ağırlaşıyor: çürük yumurta kokusu. Kapı aralığından içeri, merdiven boşluğundan sızıyor.'],
+      [N, 'Grubun yukarısında akşam attığın mesaj duruyor: “Ceren Usta, Kemal Isı.” Altında beş beğeni; biri dördüncü kattaki teyze.', 'g3_grup_oneri'],
+      [N, 'Grubun yukarısında Bülent Abi’nin akşamki mesajı duruyor: “IsıPlus yeni kombiyi taktı, maşallah.” Altında beş beğeni.', 'g3_grup_sus'],
       [N, 'Telefonun titriyor. Apartman grubunda Arda yazmış: “Koku alan var mı? Merdivende bir şey var. Işıkları yakmayın!”'],
       [N, 'Bülent Abi’nin yeni kombisi bugün takıldı. Turuncu tulumlu iki teknisyen işi yarım saatte bitirip gitti.'],
       [N, 'Telefonunda iki numara var: doğalgaz acil hattı ve Ceren.']],

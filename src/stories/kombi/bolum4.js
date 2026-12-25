@@ -7,6 +7,8 @@ import { N } from '../_ortak.js';
 // Okunan önceki bayraklar: k3_dm_ozur / _sil / _yok, k3_anakart_al, bulent_uyar, g2_bulent_ikna, kaan_ceren, form_foto,
 //   gece_ceren / gece_arda / gece_dost, k1_tweet_at.
 // Büyük kararlar: k4_ara_ceren / k4_ara_187 (d0), k4_post_isimli / k4_post_isimsiz / k4_post_yok (d3).
+// Genişletme (2026-12): d0s karda bebeğin maması (g4_mama_kahveci / g4_mama_arda -> d2c, d3) · d2t iki numaradaki teyzenin dişleri
+//   (g4_dis_sen / g4_dis_yigit -> d2c).
 // Sonraki bölümlerin okuduğu küçük bayraklar: kaan_kayit (delil kayit) / kaan_savun / kaan_sus2, yukari_cek, g4_ceren_gizli, bulent_dava.
 
 export const cast = {};
@@ -78,12 +80,22 @@ export const bolum4 = {
     g4ara_iyi: { set: 'apartman', mood: 'gece', on: ['arda'], lines: [
       ['arda', 'Kapattın mı? Nasıl bildin? Ben bunu çello derslerinde öğrenmedim.'],
       [N, 'Arda feneriyle elini aydınlatıyor. Elin sarı kolun üstünde ve titremiyor. Sonra ikiniz de dışarı, kara çıkıyorsunuz.']],
-      next: 'd1' },
+      next: 'd0s' },
 
     g4ara_kotu: { set: 'apartman', mood: 'gece', on: ['arda'], lines: [
       ['arda', 'Çık, hadi çık. Vanayı usta kapatır, biz çıkalım.'],
       [N, 'Arda kolundan çekiyor. Kapının eşiğinde kar yüzüne çarpıyor, arkanda koku hâlâ ağır.']],
-      next: 'd1' },
+      next: 'd0s' },
+
+    // Ek sahne (yan karakter): altı numaradaki kadının bebeği aç; mama yukarıda kaldı. Karşılığı d2c ve d3'te.
+    d0s: { set: 'sokak', mood: 'gece', on: ['arda'], soru: 'Bebeğin maması için ne yapacaksın?', lines: [
+      [N, 'Altı numaradaki kadının bebeği uyanmış, karın içinde ağlıyor. Kadın onu sallaya sallaya sana dönüyor: “Maması yukarıda kaldı. Biberonu da.”'],
+      [N, 'Yukarısı gaz dolu, kimse çıkamaz; Ceren gelene kadar da çıkmamalı. Köşedeki kahvecinin kepengi kapalı ama üstündeki pencerede bir ışık yanıyor; kahveci dükkânın üstünde oturuyor.'],
+      ['arda', 'Benim evde süt var. Ceren vanayı açınca ilk ben ısıtırım. Ama o ne zaman olur, bilmiyorum.']],
+      ipucu: 'Gece yarısı birinin kepengini çaldırmak ayıp sayılır. Bir bebeği karda bekletmek de.',
+      choices: [
+        { t: 'Kahvecinin penceresine seslen, onu uyandır.', to: 'd1', set: 'g4_mama_kahveci' },
+        { t: '“Arda, vana açılınca süt senden.” Kadına montunu ver.', to: 'd1', set: 'g4_mama_arda', guven: { arda: +1 } }] },
 
     d1: { set: 'sokak', mood: 'gece', on: ['ceren', 'arda'], lines: [
       [N, 'Sokakta on iki dairenin sakinleri karın içinde bekliyor. İki numaradaki teyze dişsiz ağzıyla “Dişlerim yukarıda kaldı” diye söyleniyor.'],
@@ -142,10 +154,23 @@ export const bolum4 = {
       [N, 'Bülent Abi apartmanın kapısında Paşa’yı kucaklamış, Ceren’e bakıyor. Elli beş yıllık bir trafik polisinin özür dilemeyi bilmediği yüzünden belli.'],
       ['bulent', 'Kızım. Sen bana söylemiştin. Ben dinlemedim.', 'bulent_uyar'],
       ['bulent', 'Kızım, bir çay içelim. Hepimiz. Benim evde, pencereler açık ama soba var.']],
-      next: 'd2c' },
+      next: 'd2t' },
+
+    // Ek sahne (gündelik): iki numaradaki teyzenin takma dişleri yukarıda. Karşılığı d2c'de.
+    d2t: { set: 'apartman', mood: 'gece', on: ['yigit'], soru: 'Teyzenin dişlerini kim getirecek?', lines: [
+      [N, 'Merdiven kapısında iki numaradaki teyze kolunu tutuyor. “Evladım” diyor, ağzını eliyle kapatarak. “Dişlerim. Lavabonun yanında, bardakta.”'],
+      [N, 'Yiğit uykulu gözlerle yanında duruyor, boru anahtarı hâlâ elinde. “Ben getiririm” diyor. “Ustamın işi bitti, benim işim başlasın.” Esneyerek söylüyor ama ciddi.']],
+      ipucu: 'Bu gece herkes bir şey kurtardı. Teyzenin dişleri de bir şey.',
+      choices: [
+        { t: '“Ben getiririm teyze. Bardağıyla.”', to: 'd2c', set: 'g4_dis_sen' },
+        { t: 'Yiğit’e bırak: “Koş, bardağı dökme.”', to: 'd2c', set: 'g4_dis_yigit', guven: { yigit: +1 } }] },
 
     d2c: { set: 'ev', mood: 'gece', on: ['bulent', 'ceren', 'arda'], lines: [
-      [N, 'Gece üç. Bülent Abi’nin salonunda on kişi var; pencereler hâlâ aralık, kar içeri giriyor ama soba yanıyor. İki numaradaki teyze dişlerini takmış, kurabiye dağıtıyor.'],
+      [N, 'Gece üç. Bülent Abi’nin salonunda on kişi var; pencereler hâlâ aralık, kar içeri giriyor ama soba yanıyor.'],
+      [N, 'İki numaradaki teyze senin getirdiğin bardaktan dişlerini takmış, kurabiye dağıtıyor. Sana iki tane veriyor.', 'g4_dis_sen'],
+      [N, 'İki numaradaki teyze dişlerini takmış, kurabiye dağıtıyor. Yiğit’e “Kemal’in çırağı bu, terbiyeli” diyor; Yiğit kızarıyor.', 'g4_dis_yigit'],
+      [N, 'Altı numaradaki bebek, kahvecinin yolladığı ılık sütü içip sobanın önünde uyumuş. Kahveci pijamasının üstüne montunu giyip kapıda çayını içiyor; terlikleri karda ıslanmış.', 'g4_mama_kahveci'],
+      [N, 'Arda bir tencerede süt ısıtıyor. Bebek bir yudum alıp uyuyor, Arda biberonu bir çellonun yayı gibi tutuyor.', 'g4_mama_arda'],
       ['bulent', 'Ben bu binanın on iki yıllık yöneticisiyim. Her şeyin arkasında doğalgaz şirketini aradım. Meğer kapıdan kendim almışım.'],
       [N, 'Kimse gülmüyor. Ceren çay bardağını iki eliyle tutuyor, gözleri yorgunluktan kızarmış.'],
       ['bulent', 'Bu Kaan’a dava açalım mı? Ben polislikten bilirim, tutanak elimizde.'],
@@ -198,6 +223,7 @@ export const bolum4 = {
 
     d3: { set: 'kafe', mood: 'safak', on: [], soru: 'Bu geceyi hesabında anlatacak mısın?', lines: [
       [N, 'Sabah sekiz, köşedeki kahveci. Hiç uyumadın, gözlerin kum dolu. Önündeki kahve çoktan soğumuş.'],
+      [N, 'Kahveci hesabı almıyor. “Gece beni uyandıran sendin” diyor. “İyi ki uyandırdın. Bu sabahın kahvesi benden.”', 'g4_mama_kahveci'],
       [N, 'Bu gece olanlar bir hikâye: yetkili bir servis rakoru yarım tur bırakmış, bağımsız bir usta binayı kurtarmış, satış müdürü de suçu ustaya atmaya çalışmış.'],
       [N, 'Elinde bir de video var: Ceren’in fener ışığında gevşek rakoru gösterdiği on saniye.', 'yukari_cek'],
       [N, 'Bu tam bir @KiraciGunlugu hikâyesi. Bir saatte bir milyon kişiye ulaşır, IsıPlus’ın adı da ağızdan ağıza dolaşır.'],

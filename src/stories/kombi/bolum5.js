@@ -7,6 +7,7 @@ import { N } from '../_ortak.js';
 // Okunan önceki bayraklar: k1_tweet_at, k3_dm_ozur / _sil / _yok, k4_post_isimli / _isimsiz / _yok, k4_ara_ceren,
 //   k2_teklif_red / _dusun / _metin, kaan_kayit, konser_evet / konser_hayir.
 // Büyük kararlar: k5_yigit_itiraf / k5_yigit_inkar / k5_yigit_sir (e0), k5_ceren_soyle / k5_ceren_sakla (e1b).
+// Genişletme (2026-12): e1t Tophane'deki teyzenin kombisi yine durdu, görüntülü tamir (g5_teyze_tut / g5_teyze_yigit -> e1b).
 // Sonraki bölümlerin okuduğu küçük bayraklar: ceren_bilir (k5_ceren_soyle ile), selin_kar_ara / selin_kar_sessiz,
 //   kar_ceren / kar_arda / kar_ucu, nota_sen / nota_sus / nota_ceren, g5_pasa_iz.
 
@@ -155,11 +156,25 @@ export const bolum5 = {
       [N, 'Kahvecinin televizyonunda haberler var, sesi kısık. Alt yazıda “Cihangir’de gaz kaçağı: yetkili servis mi, yetkisiz müdahale mi?” geçiyor. Ceren ekrana bakmıyor.', 'k4_post_isimli'],
       [N, 'Kahveci üç kurabiye bırakıyor, “Kar günü ikramı” diyor. Arda kurabiyesini ikiye bölüp yarısını Ceren’in tabağına koyuyor; Ceren fark ediyor ama bir şey demiyor.']],
       tepki: [{ satir: 4, secenekler: [{ t: 'Belki hiç hazır olunmaz.', y: 1, cevap: 'O zaman şimdi çalarım.', guven: { arda: +1 } }, { t: '(salebini iç)', y: 0 }, { t: 'Yine de çalarsın.', y: 0, cevap: 'Kolay söylüyorsun.' }] }],
-      next: 'e1b' },
+      next: 'e1t' },
+
+    // Ek sahne (yan karakter): Tophane'deki teyzenin kombisi yine durdu; Ceren gidemiyor. Karşılığı e1b'de.
+    e1t: { set: 'kafe', mood: 'safak', on: ['ceren'], soru: 'Teyzenin kombisi için ne yapacaksın?', lines: [
+      [N, 'Ceren’in telefonu çalıyor. Tophane’deki teyze; sabahki kombi yine durmuş. Arkada bir televizyon ve bir kanaryanın sesi.'],
+      ['ceren', 'Teyze, yol kapalı, gelemem. Görüntülü arayalım, siz telefonu kombiye tutun. Tutamıyor musunuz? Eliniz titriyor, tamam.'],
+      [N, 'Ceren telefonu sana çeviriyor. Ekranda bir kombinin alt kapağı görünüyor, sonra tavan, sonra bir kanarya kafesi. Teyze telefonu tutamıyor; kanarya her sallantıda biraz daha yüksek sesle ötüyor.'],
+      ['ceren', 'Birinin telefonu bu tarafta, düzgün tutması lazım. Ben ellerimle anlatacağım, o göstersin.'],
+      [N, 'Kahveci tezgâhın arkasından boynunu uzatıp ekrana bakıyor. Arda salebini bırakmış, bir kanaryaya bir Ceren’in ellerine bakıyor. Kimse konuşmuyor; yalnızca kanarya.']],
+      ipucu: 'Ceren’in elleri bugün bir başkasının telefonunda çalışacak. Kimin elinde, sen seçiyorsun.',
+      choices: [
+        { t: 'Telefonu sen tut. Ceren’in ellerini kadraja al.', to: 'e1b', set: 'g5_teyze_tut', guven: { ceren: +1 } },
+        { t: '“Yiğit Tophane’ye yakın oturuyor. Onu arayalım.”', to: 'e1b', set: 'g5_teyze_yigit', guven: { yigit: +1 } }] },
 
     e1b: { set: 'ev', mood: 'gece', on: ['ceren'], soru: 'Ceren’e söyleyecek misin?', lines: [
       [N, 'Akşam oluyor. Kar hâlâ yağıyor ve elektrik bir saattir yok. Ceren tulumunu çıkarmış, senin bir kazağını giymiş; kazak ona büyük, kollarını iki kez kıvırmış.', 'kar_ceren'],
       [N, 'Akşam oluyor. Arda’nın salonunda piyanonun yanında oturuyorsunuz. Elektrik bir saattir yok; Arda mum aramak için bütün çekmeceleri karıştırıyor, Ceren sobanın önünde ellerini ısıtıyor.', '!kar_ceren'],
+      [N, 'Öğlenki görüntülü aramadan sonra Tophane’deki teyze bir kanarya fotoğrafı yollamış: “Kombi yandı. Ellerine sağlık kızım, sana da, telefonu tutan eve de.” Ceren fotoğrafı sana gösterip gülüyor.', 'g5_teyze_tut'],
+      [N, 'Yiğit öğlen karın içinde Tophane’ye yürümüş. Bir saat önce yazmış: “Ustam, basıncı bir buçuğa getirdim. Kanarya da iyi.” Ceren mesajı üç kez okuyor. “Çırağım büyüyor” diyor, kendi kendine. Sonra telefonu ters çeviriyor.', 'g5_teyze_yigit'],
       [N, 'Ceren bir şeyden bahsediyor; kimseye değil, pencereden kara.'],
       ['ceren', 'Babamın defteri kırk yılı yazıyor. Her kombi, her adres. Ben ilk yılımda dükkânı batırdım. Bir video yüzünden. Bilmiyorum, belki video değil, ben batırdım.'],
       ['ceren', 'Babam olsa o gün parçayı bulurdu. Ben bulamadım. Bir de çekip koymuşlar internete, bütün şehir güldü.'],

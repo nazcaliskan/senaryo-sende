@@ -9,6 +9,9 @@ import { N } from '../_ortak.js';
 //   delil kayit / sikayet / defter / fatura.
 // Büyük kararlar: k9_heyet_isim / k9_heyet_tanik / k9_heyet_disari (i0), k9_teklif_kabul / k9_teklif_red (i0c),
 //   k9_viyana_git / k9_viyana_kal / k9_viyana_sus (i3b).
+// Genişletme (2026-12; yalnızca bayrak, güven değişmez): i0y arada Yiğit'in titreyen elleri (g9_yigit_konus / g9_yigit_sus -> i0d,
+//   i0k) · i3n Nadir Bey kendi evinde kalmak istiyor (g9_nadir_kanepe / g9_nadir_bulent -> i3b, i4).
+// · i0q annenin kravat ısrarı (g9_kravat_tak / g9_kravat_yok -> i0).
 // Sonraki bölümün okuduğu küçük bayraklar: heyet_kapida (10. bölümde e_soguk zorunlu), heyet_ceren_cagirdi, g9_gaz, g9_sahte,
 //   kaan_affet / kaan_yuz / kaan_birak, nadir_kombi / nadir_gazeteci.
 
@@ -34,7 +37,17 @@ export const bolum9 = {
       [N, 'Uzun bir koridor, duvara dizilmiş plastik sandalyeler ve kapısı aralık bir oda. İçeriden bir kadının dosya okuyan sesi geliyor.'],
       [N, 'Sandalyelerden birinde biri oturuyor, elleri dizlerinin arasında. Kapı bir karış aralık; içeri girmek için yalnızca kalkmak yeter.'],
       [N, 'O sandalyede oturan sen olabilirsin. Olmayabilirsin de. Saat ona on var.']],
-      next: 'i0p' },
+      next: 'i0q' },
+
+    // Ek sahne (gündelik): annen sabah görüntülü arıyor, kravat meselesi. Karşılığı i0'da, koridorda.
+    i0q: { set: 'ev', mood: 'safak', on: ['anne'], soru: 'Annene ne diyeceksin?', lines: [
+      [N, 'Sabah sekiz. Kapıdan çıkarken annen görüntülü arıyor. Kamerayı çenesinin altından tutuyor, arkada İzmir’in güneşi ve balkondaki fesleğenler.'],
+      ['anne', 'Mahkemeye mi gidiyorsun? Komşunun kızı söyledi. Kravat tak. Kravatlı insana kimse yalan demez.'],
+      ['anne', 'Bülent Bey’in kravatı vardır. Polis emeklisi, kesin vardır. Git iste.']],
+      ipucu: 'Annen İzmir’den bile kılık kıyafetine karışır. Bazen haklıdır.',
+      choices: [
+        { t: '“Tamam anne. Bülent Abi’den isterim.”', to: 'i0p', set: 'g9_kravat_tak' },
+        { t: '“Anne, heyet bu, düğün değil.”', to: 'i0p', set: 'g9_kravat_yok' }] },
 
     i0p: { set: 'sokak', mood: 'safak', on: ['arda'], lines: [
       [N, 'Saat dokuz buçukta İstiklal daha uyanıyor. Kepenkler yarıya kadar açık, bir çaycı tepsisiyle kalabalığın arasından kayıyor.'],
@@ -55,6 +68,8 @@ export const bolum9 = {
       [N, 'Koridorda Ceren’i görüyorsun. İlk kez tulumsuz: lacivert bir pantolon, babasının beyaz gömleği. Gömlek ona büyük, kollarını iki kez kıvırmış.'],
       [N, 'Gömleğin yakasının altında ütüden kalma ince bir yanık izi var. Ceren seni görünce başını çeviriyor ama yerinden kalkmıyor.', 'ceren_haberden'],
       [N, 'Ceren seni görünce başını sallıyor. Kısa, ama sallıyor.', '!ceren_haberden'],
+      [N, 'Boynunda Bülent Abi’den ödünç aldığın, üstünde küçük trafik levhaları olan bir kravat var. Ceren bir an kravata bakıyor; dudağının kenarı kıpırdıyor.', 'g9_kravat_tak'],
+      [N, 'Kravatsızsın. Annenden bir mesaj geliyor: “Taktın mı?” Telefonu cebine koyuyorsun.', 'g9_kravat_yok'],
       [N, 'Nur Hanım dosyaları kucaklamış, kapının önünde bekliyor. Yiğit Arda’nın kravatını yine takmış, Bülent Abi’yi bekliyor.'],
       [N, 'Kapıdaki görevli elinde bir listeyle sana dönüyor. “Siz kimsiniz? Tanık mı, izleyici mi?”']],
       ipucu: 'Bu kapıdan nasıl geçtiğin, bu hikâyenin nasıl biteceğinin yarısı.',
@@ -84,7 +99,17 @@ export const bolum9 = {
       [N, 'Avukat bir tablette sekiz ay önceki videoyu açıp heyete çeviriyor: Ceren bir mutfakta telefona bağırıyor. Ceren ekrana bakmıyor.', 'k3_dm_yok'],
       [N, 'Kaan Bey ön sırada, takım elbisesiyle oturuyor. Bir kez başını çevirip Ceren’e bakıyor, sonra gözlerini masaya indiriyor.'],
       [N, 'Başkan on dakika ara veriyor.']],
-      next: 'i0c' },
+      next: 'i0y' },
+
+    // Ek sahne (yan karakter): arada Yiğit heyete bir şey söylemek istiyor. Karşılığı i0d ve i0k'de.
+    i0y: { set: 'resmi_daire', on: ['yigit'], soru: 'Yiğit’e ne diyeceksin?', lines: [
+      [N, 'Koridorda Yiğit su sebilinin önünde duruyor; plastik bardak elinde titriyor, su yere damlıyor. Kravatı yine dizlerine kadar sarkmış.'],
+      ['yigit', 'İçeride ustamın adını söylediler, ben de sustum. Bir şey söylemem lazım. “Ben onun çırağıyım” bile yeter. Ama sesim çıkmazsa?'],
+      [N, 'Arda’nın kravatını gevşetiyor, sonra yeniden sıkıyor. Bardağı buruşturup cebine koyuyor. İçeride bir sandalye gıcırdıyor; Yiğit irkiliyor.']],
+      ipucu: 'Bir çırağın sesi bir heyette küçük kalabilir. Ama ustası onu duyar.',
+      choices: [
+        { t: '“Söyle. Tek cümle. Ustanın yanında dur.”', to: 'i0c', set: 'g9_yigit_konus' },
+        { t: '“Nur Hanım konuşsun. Sen ustanın yanında otur, yeter.”', to: 'i0c', set: 'g9_yigit_sus' }] },
 
     i0c: { set: 'resmi_daire', on: ['kaan'], soru: 'Kaan Bey’in teklifini kabul edecek misin?', lines: [
       [N, 'Koridorda Kaan Bey pencerenin önünde duruyor. Seni görünce telefonunu cebine koyup yanına geliyor; avukatları yok.'],
@@ -106,7 +131,9 @@ export const bolum9 = {
       [N, 'Ceren koridora çıkınca Kaan Bey ona gülümseyerek telefonunu gösteriyor. Ekranda senin düzeltmen var.'],
       ['ceren', 'Benim için mi yaptın bunu? Ben sana bir şey sordum mu?'],
       [N, 'Ceren babasının defterini çantasına koyup merdivenlere yürüyor. Yiğit bir sana bir ustasına bakıyor, sonra ustasının peşinden gidiyor.'],
-      [N, 'Kaan Bey asansörün önünde bir an duruyor. Ceren’in arkasından uzun uzun bakıyor, bir şey söyleyecek gibi oluyor, söylemiyor.']],
+      [N, 'Kaan Bey asansörün önünde bir an duruyor. Ceren’in arkasından uzun uzun bakıyor, bir şey söyleyecek gibi oluyor, söylemiyor.'],
+      [N, 'Yiğit merdivenin başında bir an duruyor. İçeride söylemeye hazırlandığı cümle ağzında kalmış; “Ben onun çırağıyım” diye fısıldıyor, kimseye.', 'g9_yigit_konus'],
+      [N, 'Yiğit ustasının yanında oturmuştu, sustu. Şimdi de susuyor; ama bu sefer sana bakmıyor.', 'g9_yigit_sus']],
       next: 'i2w' },
 
     i0d: { set: 'resmi_daire', on: ['bulent', 'yigit'], lines: [
@@ -115,7 +142,9 @@ export const bolum9 = {
       [N, 'Kapı açılıyor ve Bülent Abi giriyor: ceketli, kravatsız. Kravatın yerine boynunda trafik polisliğinden kalma bir düdük asılı.'],
       ['bulent', 'Ben otuz yıl trafik polisiydim. Hiç yalan tutanak yazmadım. O gece rakoru gördüm, kokuyu aldım, o kız binamı kurtardı.'],
       [N, 'Bülent Abi ceketinin iç cebinden katlanmış bir kâğıt çıkarıyor: “Ustamıza güveniyoruz.” On iki daire, on iki imza. İki numaradaki teyze iki kere imzalamış.', 'g6_imza'],
-      ['bulent', 'Bir de bunu söyleyeyim: ben her şeyin arkasında doğalgaz şirketini gördüm. Bu sefer arkasında bir yetkili servis vardı. Ben bile şaşırdım.']],
+      ['bulent', 'Bir de bunu söyleyeyim: ben her şeyin arkasında doğalgaz şirketini gördüm. Bu sefer arkasında bir yetkili servis vardı. Ben bile şaşırdım.'],
+      [N, 'Bülent Abi oturunca Yiğit ayağa kalkıyor. Sesi titriyor ama çıkıyor: “Ben onun çırağıyım. Dört yıldır. Hiç yarım tur bıraktığını görmedim.” Sonra oturup ellerini dizlerine bastırıyor.', 'g9_yigit_konus'],
+      [N, 'Yiğit ustasının yanında oturuyor, sırtı dimdik. Ceren masanın altından onun dizine bir kez dokunuyor.', 'g9_yigit_sus']],
       tepki: [{ satir: 3, secenekler: [{ t: 'Helal olsun Bülent Abi.', y: 1, cevap: 'Daha bitmedi.' }, { t: '(gülümse)', y: 0 }, { t: 'Düdüğü çalmayın abi.', y: 0, cevap: 'Çalmayacağım. Henüz.' }] }],
       next: 'g9gaz' },
 
@@ -221,11 +250,23 @@ export const bolum9 = {
       [N, 'Nadir Bey bavulundan bir kombi kataloğu çıkarıyor; sayfaların köşeleri kıvrılmış, en ucuzunun yanına kurşun kalemle “Kemal’in kızı ne derse” yazılmış.']],
       ipucu: 'Nadir Bey ilk kez bir şey veriyor. Ne istediğini düşün.',
       choices: [
-        { t: '“Teşekkürler Nadir Bey. Ceren’i yarın çağırırım, kombiyi o taksın.”', to: 'i3b', set: 'nadir_kombi', guven: { ceren: +1 } },
-        { t: '“Ben gazeteci değilim Nadir Bey, kiracıyım. Kiracılar için yazıyorum. Siz de bir gün okursunuz.”', to: 'i3b', set: 'nadir_gazeteci', guven: { hesap: +1 } }] },
+        { t: '“Teşekkürler Nadir Bey. Ceren’i yarın çağırırım, kombiyi o taksın.”', to: 'i3n', set: 'nadir_kombi', guven: { ceren: +1 } },
+        { t: '“Ben gazeteci değilim Nadir Bey, kiracıyım. Kiracılar için yazıyorum. Siz de bir gün okursunuz.”', to: 'i3n', set: 'nadir_gazeteci', guven: { hesap: +1 } }] },
+
+    // Ek sahne (gündelik): Nadir Bey kendi dairesinde kalmak istiyor; daire senin. Karşılığı i3b ve i4'te.
+    i3n: { set: 'apartman', on: ['nadir', 'bulent'], soru: 'Nadir Bey bu gece nerede kalacak?', lines: [
+      [N, 'Nadir Bey bavulunun sapını tutup senin kapına bakıyor. “Ben kendi evimde kalırım” diyor. “On iki yıldır görmedim.”'],
+      ['bulent', 'Nadir Bey, orada kiracı oturuyor. Kanun var. Benim evde misafir odası var, Paşa da size alışır.'],
+      [N, 'Paşa merdivenin başında oturmuş, Nadir Bey’in hasır şapkasına bakıyor. Şapkanın kenarında bir martı tüyü var; Paşa bunu çok yakından incelemek istiyor.'],
+      ['nadir', 'Atalarımız ne demiş, ev sahibi evinde misafir olmaz. Ama kiracı ne der, onu da bilmiyorum. Sen ne dersin evladım?']],
+      ipucu: 'On iki yıldır görmediği evinde bir gece. Kapıyı açmak da kapatmak da bir şey söyler.',
+      choices: [
+        { t: '“Kanepe sizin Nadir Bey. Bir gecelik.”', to: 'i3b', set: 'g9_nadir_kanepe' },
+        { t: '“Bülent Abi’de kalın. Kombiyi yarın birlikte görürüz.”', to: 'i3b', set: 'g9_nadir_bulent' }] },
 
     i3b: { set: 'apartman', mood: 'gece', on: ['arda'], soru: 'Arda gitmeli mi?', lines: [
-      [N, 'Nadir Bey bir anahtar istiyor, Bülent Abi kendi evine davet ediyor; ikisi otuz yıllık bir tartışmaya merdivende kaldıkları yerden devam ediyorlar.'],
+      [N, 'Nadir Bey salonuna girip uzun uzun etrafa bakıyor. Tavandaki lekeye, peteklere, kombiye. “Kemal kurmuştu bunu” diyor. Sonra kanepeye oturup ayakkabılarını çıkarıyor.', 'g9_nadir_kanepe'],
+      [N, 'Bülent Abi Nadir Bey’in bavulunu kapıyor; ikisi otuz yıllık bir tartışmaya merdivende kaldıkları yerden devam ederek yukarı çıkıyorlar.', 'g9_nadir_bulent'],
       [N, 'Gece tavandan çello sesi gelmiyor. Onun yerine kapı çalıyor. Arda elinde bir zarfla duruyor; yüzü hem mutlu hem korkmuş.'],
       ['arda', 'Konserden sonra biri kulise geldi. Viyana’dan, bir orkestradan. Bir yıllık sözleşme, solo çello. Sonu olan o parçayı duymuşlar.'],
       ['arda', 'Bir ay sonra gitmem lazım. Gitmeli miyim? Neden sana soruyorum bilmiyorum. Ama soruyorum.'],
@@ -245,6 +286,8 @@ export const bolum9 = {
       [N, 'Arda başını sallıyor. “Tabii” diyor. “Ben bilirim.” Zarfı cebine koyup merdivenden çıkıyor.', 'k9_viyana_sus'],
       [N, 'Kendi kapına girerken telefonun titriyor. Ceren yazmış, tek satır: “Yarın sabah dükkâna gel. Babamın defterinin arkasında bir şey buldum.”', '!heyet_kapida'],
       [N, 'Kendi kapına girerken telefonuna bakıyorsun. Ceren’den bir şey yok. Yiğit’ten de.', 'heyet_kapida'],
+      [N, 'Salondan Nadir Bey’in horultusu geliyor. Uykusunda bir şey mırıldanıyor: “Yirmi derece.” Kombi ona cevap verir gibi tıkırdıyor.', 'g9_nadir_kanepe'],
+      [N, 'Tavandan değil, bir üst kattan iki yaşlı adamın gülüşü geliyor. Bülent Abi ile Nadir Bey hâlâ uyumamış, hâlâ tartışıyor.', 'g9_nadir_bulent'],
       [N, 'Kombi tıkırdıyor. Bir ay sonra bahar gelecek. Bu kışın nasıl biteceği yarın sabaha kalmış.']],
       gelecek: 'Kışın son sabahı. Bir dükkânda bir defterin son satırı okunuyor, kapıda bir kuyruk var ve senin kararların bu hikâyenin hangi sonla biteceğini belirliyor.' }
   }

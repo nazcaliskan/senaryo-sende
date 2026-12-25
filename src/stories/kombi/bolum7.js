@@ -9,6 +9,9 @@ import { N } from '../_ortak.js';
 // Okunan önceki bayraklar: ceren_bilir, k6_itiraf / k6_sakla, k6_selin_kopar, k5_yigit_inkar, k6_selin_duzelt, sikayet_tweet,
 //   k4_post_isimli, g6_eldiven, k3_dm_ozur.
 // Büyük kararlar: k7_ozur_gercek / k7_ozur_yigit / k7_ozur_yok (g0a), k7_defter_foto / k7_defter_ozel (g1).
+// Genişletme (2026-12): g2t Hatice Teyze'nin imzaladığı IsıPlus sözleşmesi (g7_cayma_ara / g7_cayma_sakla -> g2e) · g2k turuncu
+//   araçtaki genç teknisyen (g7_teknisyen_kart / g7_teknisyen_git -> g3).
+// · g1e dürümcünün kombisi, Yiğit'in ilk tek başına işi (g7_durum_yigit / g7_durum_sor -> g2y).
 // Sonraki bölümlerin okuduğu küçük bayraklar: ceren_bilir (k7_ozur_gercek / _yigit ile), hatice_kayit / hatice_dinle,
 //   neden_gercek / neden_espri, bul_soz / bul_kac, g7_garanti.
 
@@ -127,7 +130,17 @@ export const bolum7 = {
       ['yigit', 'Siz bana yalan söylemiştiniz ya. Ben de size bir şey söyleyeyim: ben de bir kere ustama yalan söyledim. Okulu bırakmadım dedim, bırakmıştım. Babası bilmiş, susmuş.', 'k5_yigit_inkar'],
       ['yigit', 'Kaan Bey bir zamanlar benim yerimdeydi demek. Bu tuhaf. Ben hiç gitmem ama. Ustam kovsa bile kapının önünde otururum.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Bence iyi bir şey.', y: 1, cevap: 'Umarım.' }, { t: '(dürümünü ısır)', y: 0 }, { t: 'Ağlasa daha iyiydi.', y: -1, cevap: 'Siz ustamı tanımıyorsunuz.' }] }],
-      next: 'g2' },
+      next: 'g1e' },
+
+    // Ek sahne (yan karakter): dürümcünün kombisi ve Yiğit'in ilk tek başına işi. Karşılığı g2y'de.
+    g1e: { set: 'sokak', on: ['yigit'], soru: 'Dürümcüye ne diyeceksin?', lines: [
+      [N, 'Hesap istediğinde dürümcü elini sallıyor. “Kemal’in çırağından para almam” diyor. “Kemal bana yirmi yıl kombi baktı, bir kere para almadı. Ama bir ricam var.”'],
+      [N, '“Benim kombi üç gündür sabahları öksürüyor. Kemal olsa gelirdi. Kızı mahkemeyle uğraşıyor, duydum. Bu delikanlı bakar mı?” Yiğit dürümü elinde donup kalıyor.'],
+      ['yigit', 'Ben mi? Tek başıma mı? Ustam bana daha tek başıma kombi vermedi.']],
+      ipucu: 'Yiğit’in ilk tek başına işi bir dürümcünün kombisi olabilir. Ama izni ustası verir.',
+      choices: [
+        { t: '“Yiğit yarın sabah gelir. Ben ustasına söylerim.”', to: 'g2', set: 'g7_durum_yigit', guven: { yigit: +1 } },
+        { t: '“Önce ustasına soralım. Usta izin verirse gelir.”', to: 'g2', set: 'g7_durum_sor' }] },
 
     g2: { set: 'ev', on: ['ceren', 'yigit'], soru: 'Hatice Teyze’nin anlattıklarını ne yapacaksın?', lines: [
       [N, 'Sıraselviler 42, dördüncü kat. Kapıyı beyaz saçlı, mor hırkalı, doksan bir yaşında bir kadın açıyor; bir gözlüğü burnunda, öbürü boynunda bir zincirle sallanıyor.'],
@@ -156,6 +169,8 @@ export const bolum7 = {
       [N, 'Yiğit küçük mutfakta bardakları yıkıyor; suyu sonuna kadar açmış, sesi duyulmasın istiyor gibi.'],
       ['yigit', 'Kaan Bey de bir zamanlar bu bardakları yıkamış olabilir, değil mi? Kemal Usta’yla buraya gelip.'],
       ['yigit', 'Ben de bir gün öyle olur muyum? Biri bana üç katı maaş derse? Bilmiyorum. Bilmemek korkutuyor.'],
+      ['yigit', 'Yarın sabah dürümcünün kombisine tek başıma gideceğim. İlk kez. Ellerim şimdiden titriyor.', 'g7_durum_yigit'],
+      [N, 'Yiğit cebinden dürümcünün peçeteye yazdığı adresi çıkarıp bakıyor. “Ustama daha soramadım” diyor.', 'g7_durum_sor'],
       [N, 'Bardaklardan biri elinden kayıyor, lavabonun kenarına çarpıp kırılmadan duruyor. Yiğit bardağa uzun uzun bakıyor.']],
       ipucu: 'On dokuz yaşında bir çırak kendinden korkuyor. Ona bir cevap borçlusun.',
       choices: [
@@ -184,9 +199,21 @@ export const bolum7 = {
       [N, 'Ceren saksının altından çıkan garanti belgesini okuyor. “Ömür boyu” diye tekrarlıyor. “Babam ömür boyu garanti verirmiş. Ben bunu hiç bilmiyordum.”', 'g7_garanti'],
       [N, 'Hatice Teyze kapıda bir şey daha söylüyor: “Kemal’in çırağı vardı, uzun boylu bir oğlan. Çok severdi onu. Sonra gitti. Kemal ondan sonra kırmızı kalem aldı.”']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Terlik kimin için teyze?', y: 1, cevap: 'Göreceksin evladım.' }, { t: '(gül)', y: 0 }, { t: 'Atılmamış mı hâlâ?', y: -1, cevap: 'Bu evde hiçbir şey atılmaz.' }] }],
-      next: 'g2e' },
+      next: 'g2t' },
+
+    // Ek sahne (yan karakter): Hatice Teyze'nin imzaladığı sözleşme. Karşılığı g2e'nin başında.
+    g2t: { set: 'ev', on: ['ceren'], soru: 'Hatice Teyze’nin kâğıdını ne yapacaksın?', lines: [
+      [N, 'Kapıdan çıkarken Hatice Teyze hırkasının cebinden katlanmış bir kâğıt çıkarıp sana uzatıyor. Turuncu bir logo, minicik harfler, en altta titrek bir imza.'],
+      [N, '“Bunu imzaladım” diyor. “Okuyamadım, harfler küçük. Kırk iki bin yazıyor galiba. Kemal’in kızına gösterme, üzülür.”'],
+      [N, 'Kâğıdın tarihi dokuz gün önce; kaşesi IsıPlus Beyoğlu. Satıcının adı yazılmamış. Ceren koridorun ucunda Yiğit’le kombinin kapağını kapatıyor, duymuyor.']],
+      ipucu: 'Bu kâğıdın bir son günü var. Ya bugün bir telefonla biter ya da bir dosyada bekler.',
+      choices: [
+        { t: '“Cayma hakkınız var teyze. Şimdi arayıp iptal edelim.”', to: 'g2e', set: 'g7_cayma_ara' },
+        { t: 'Kâğıdı al: “Saklayalım. Bir gün lazım olur.”', to: 'g2e', set: 'g7_cayma_sakla' }] },
 
     g2e: { set: 'kafe', on: ['ceren'], lines: [
+      [N, 'Hatice Teyze’nin telefonundan müşteri hizmetlerini aradın; on dört gün dolmadan iptal edildi. Teyze telefonu kapatırken karşı tarafa “Pişt” dedi.', 'g7_cayma_ara'],
+      [N, 'Hatice Teyze’nin imzaladığı kâğıt cebinde, katlı. On dört günün dokuzu geçti. Ceren’e hâlâ söylemedin.', 'g7_cayma_sakla'],
       [N, 'Köşedeki kahveci. Kar gününün salepçisi, aynı masa. Bugün ortada salep yok, iki çay var.'],
       [N, 'Yiğit minibüsü almaya gitti; Ceren’le yalnızsınız. Ceren çayına şeker atıyor, bir, iki. Babasının usulü.'],
       ['ceren', 'Neden? Onu soracağım. Neden o videoyu paylaştın? Bir kadın bağırıyor diye mi, usta kadın diye mi?', 'ceren_bilir'],
@@ -211,7 +238,19 @@ export const bolum7 = {
       [N, 'Dar bir sokağın ortasında turuncu bir servis aracı yolu kesmiş. Kapısında genç bir teknisyen sigara içiyor; Ceren’i görünce sigarayı yere atıp ezip başını eğiyor.'],
       [N, 'Ceren camı indiriyor. “Bülent Abi’nin rakorunu sen mi taktın?” diye soruyor. Teknisyen başını kaldırmıyor. “Bize günde sekiz montaj veriyorlar abla” diyor. “Hedef.”'],
       [N, 'Ceren bir süre ona bakıyor. “Rakor iki tur” diyor. “Hedef ne derse desin.” Teknisyen başını sallıyor ve aracını kenara çekiyor.']],
-      route: [['sikayet_arda', 'g2nur'], ['', 'g3']] },
+      next: 'g2k' },
+
+    // Ek sahne (gizem): genç teknisyen o geceyi anlatmak istiyor. Karşılığı g3'te.
+    g2k: { set: 'sokak', mood: 'gece', on: ['ceren', 'yigit'], soru: 'Teknisyene ne diyeceksin?', lines: [
+      [N, 'Teknisyen aracına binmeden duruyor. Yirmi yaşında ya var ya yok; tulumunun kolunda yeni bir yanık izi.'],
+      [N, '“Abla” diyor Ceren’e. “Ben o gece Bülent Abi’deydim. Sekiz montaj, yarım saat. Kaan Bey ‘Hızlı ol’ dedi.” Sonra susup sana bakıyor.'],
+      [N, 'Ceren direksiyonu bırakmıyor, parmakları beyazlamış. Yiğit arka koltukta doğrulmuş, ağzı açık, uykusu kaçmış.']],
+      ipucu: 'Bu çocuk bir şey söylemek istiyor ama korkuyor. Ona bir kapı açabilir ya da onu gönderebilirsin.',
+      choices: [
+        { t: 'Ceren’in dükkânının kartını uzat: “Bir gün iş ararsan.”', to: 'g2r', set: 'g7_teknisyen_kart' },
+        { t: '“Git kardeşim. Bu gece seni kimse görmedi.”', to: 'g2r', set: 'g7_teknisyen_git' }] },
+
+    g2r: { route: [['sikayet_arda', 'g2nur'], ['', 'g3']] },
 
     g2nur: { set: 'sokak', mood: 'gece', on: ['ceren', 'yigit'], delil: 'sikayet', lines: [
       [N, 'Dükkânın önüne vardığınızda telefonun çalıyor. Arda’nın avukat arkadaşı Nur Hanım.'],
@@ -222,6 +261,8 @@ export const bolum7 = {
 
     g3: { set: 'sokak', mood: 'yagmur', son: true, on: ['ceren', 'kaan'], lines: [
       [N, 'Ceren minibüsü yokuşun kenarına çekiyor. Motoru kapatmıyor, kalorifer açık. Yiğit arkada alet çantasına yaslanmış uyuyor.'],
+      [N, 'Uyumadan önce dürümcüyü anlatmıştın. Ceren dikiz aynasından Yiğit’e bakıp “Yarın git” demişti. “Ama önce vana. Sonra kombi. Sonra çay.”', 'g7_durum_yigit'],
+      [N, 'Uyumadan önce Yiğit sormuştu: “Ustam, dürümcüye gidebilir miyim?” Ceren uzun süre düşünüp “Benimle” demişti. “Bu sefer benimle.”', 'g7_durum_sor'],
       [N, 'Ceren’in telefonu çalıyor. Bilinmeyen bir numara. Hoparlöre alıyor.'],
       ['kaan', 'Ceren Hanım, Kaan. Gelecek hafta hakem heyetinde görüşeceğiz. Ama bir şey söyleyeceğim önce. O hesap, KiraciGunlugu. Sizi savundu, düzeltme yaptı. Ahlaklı bir hesap.', 'k6_selin_duzelt'],
       ['kaan', 'Ceren Hanım, Kaan. Gelecek hafta hakem heyetinde görüşeceğiz. O hesap, KiraciGunlugu. Sizin minibüsünüzün fotoğrafını paylaştı. Yani bizim tarafımızda.', '!k6_selin_duzelt'],
@@ -231,6 +272,8 @@ export const bolum7 = {
       [N, 'Ne diyeceğini bilmiyorsun. Ceren cevap beklemiyor gibi; direksiyonu iki eliyle tutup ön camdan yokuşa bakıyor.', 'ceren_bilir'],
       ['ceren', 'O hesabın sahibini bulursam önce bir çay koyacağım. Sonra soracağım. Babam öyle yapardı.', '!ceren_bilir'],
       [N, 'Yiğit arkadan, fısıltıyla: “Ustam, dava açarlarsa bizim dükkân da mahkemeye çıkar mı?” Ceren cevap vermiyor.'],
+      [N, 'Ceren’in telefonu bir kez daha titriyor. Bir mesaj: “Abla ben Emre, turuncu araç. Kartınızı sakladım.” Ceren okuyor, silmiyor.', 'g7_teknisyen_kart'],
+      [N, 'Dikiz aynasında turuncu aracın farları yokuşun başında dönüp kayboluyor. Ceren aynaya bir kez bakıyor, bir şey demiyor.', 'g7_teknisyen_git'],
       [N, 'Telefonun titriyor: “IsıPlus Hukuk Müşavirliği sizi bir gönderide etiketledi.” Açmıyorsun. Yağmur başlıyor, damlalar camda birikiyor.']],
       gelecek: 'Bir ihtarname geliyor, Selin kitap teklifiyle kapında, annen hesabını okuyor ve Arda’nın konserinde ön sıra dolu.' }
   }
