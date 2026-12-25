@@ -146,7 +146,7 @@ export const bolum8 = {
       [N, 'Amca elini uzatıp avucuna vuruyor, anlaşma gibi. “Sekiz buçuk” diyor. “Postacının çocuğu geç kalmaz.”', 'amca_soz'],
       [N, 'Amca gülüyor. “Sedye olmaz, at arabası olsun” diyor. “Gençken hep at arabasıyla giderdik sandığa.”', 'amca_cocuklar'],
       [N, 'Amca yastığını sana fırlatıyor; isabet etmiyor. “Hanımım sana da oy verirdi” diyor. “Sana da kızardı.”', 'amca_takil'],
-      [N, 'Perdenin öbür yanında baban gülüyor. Doktorun yasakladığı heyecan buysa, çok az.']],
+      [N, 'Perdenin öbür yanında baban gülüyor. Doktorun yasakladığı heyecan buysa, bu kadarı zararsız.']],
       next: 'h2d' },
 
     h2d: { set: 'hastane', on: ['tahsin', 'nuran'], lines: [
@@ -275,9 +275,9 @@ export const bolum8 = {
     h3k: { set: 'kafe', on: ['semih'], lines: [
       [N, 'Akşam Rıza Abi’nin kahvehanesinde duvardaki tabela hâlâ asılı: “Siyaset konuşmak yasaktır.” Altındaki altı masada siyaset konuşuluyor.'],
       [N, 'Cevdet’in adamlarından Kemal Bey tavlasını açıp sana el ediyor. “Bir el” diyor. “Kazanırsan benim masa Tahsin’e. Kaybedersen sizinkiler Cevdet’e.”'],
-      ['semih', 'Abi bu çok yanlış ama çok iyi içerik.'],
+      ['semih', 'Bu çok yanlış ama çok iyi içerik.'],
       [N, 'Kemal Bey zarları avucunda sallıyor. Arkasındaki masada Cevdet’in iki adamı daha oturmuş, ikisi de çaylarını unutmuş.']],
-      tepki: [{ satir: 2, secenekler: [{ t: 'Semih!', y: 0, cevap: 'Abi ben sadece söylüyorum.' }, { t: 'Haha.', y: 1 }] }],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Semih!', y: 0, cevap: 'Ben sadece söylüyorum.' }, { t: 'Haha.', y: 1 }] }],
       ipucu: 'Oy bir tavla zarına bağlanır mı?',
       choices: [
         { t: 'Otur. “At bakalım Kemal Bey.”', to: 'h3l', set: 'tavla_oyna', guven: { oy: +1, baba: -1 } },
@@ -285,7 +285,7 @@ export const bolum8 = {
 
     h3l: { set: 'kafe', on: ['semih'], lines: [
       [N, 'Oynuyorsun. Dü şeş atıp kapıyı alıyorsun; Kemal Bey zarlarını tahtaya fırlatıyor. Masası kahvehanenin önünde “Tahsin” diye bağırıyor, şaka yollu.', 'tavla_oyna'],
-      [N, 'Kemal Bey bir süre sana bakıyor, sonra tavlasını kapatıp çayını alıyor. “Babanın oğlusun” diyor, ya da kızısın, fark etmiyor.', 'tavla_ret'],
+      [N, 'Kemal Bey bir süre sana bakıyor, sonra tavlasını kapatıp çayını alıyor. “Babana çekmişsin” diyor.', 'tavla_ret'],
       [N, 'Çıkarken Rıza Abi arkandan sesleniyor: “Tahsin’e söyle, otuz yıllık tavla borcu hâlâ duruyor. İyileşsin, gelsin ödesin.”']],
       next: 'g8sohbet' },
 
@@ -355,7 +355,7 @@ export const bolum8 = {
       [N, 'Çocuklar pankartı parmaklığa bağlayıp gidiyor. Akşama kadar hemşireler pankartın önünde fotoğraf çektiriyor.', 'cocuk_eve'],
       [N, 'Gece taburcu kâğıdı imzalanmış. Yarın sabah eve dönüyorsunuz; seçime dört gün var.'],
       [N, 'Baban yatağında oturmuş, kravatı komodinin üstünde. Cevdet’in portakalları kravatın yanında duruyor.', 'portakal_iceri'],
-      ['tahsin', 'Portakal kimden? Bu mahallede bir tek bir adam bu portakalı alır. Fırının yanındaki manavdan, en pahalısını.', 'portakal_iceri'],
+      ['tahsin', 'Portakal kimden? Bu mahallede bu portakalı bir tek bir adam alır. Fırının yanındaki manavdan, en pahalısını.', 'portakal_iceri'],
       ['tahsin', 'Dört gün. Yasak başlamadan bir gün. Bir kapı daha çalmam lazım.'],
       ['nuran', 'Çalamazsın Tahsin. Doktor dedi. Ben çalarım. Çocuk çalar.'],
       ['tahsin', 'Annen bir haftada seksen iki kapı çalmış. Ben otuz sekiz yılda ilk haftamda kırk çalmıştım.'],
@@ -372,10 +372,10 @@ export const bolum8 = {
       ['tahsin', 'Bilmemek iyidir. Bilen adam kapı çalmaz, bekler. Sen çal.', 'baba_bilmiyorum'],
       [N, 'Pencereden otoparkın ışıkları görünüyor. Baban uyurken bir eli yorganın üstünde, avucu açık; bir zarf bekler gibi.'],
       [N, 'Yan yataktaki amca da taburcu oluyor. Komodinine bir kâğıt bırakmış: “Pazar, sekiz buçuk. Beylerbeyi, iskelenin üstü. Unutma.”', 'amca_soz'],
-      [N, 'Semih yazmış: “Abi, Beylerbeyli amca için ekip toplantı yaptı. At arabası bulamadık. El arabası buldu en küçükleri.”', 'amca_cocuklar'],
+      [N, 'Semih yazmış: “Beylerbeyli amca için ekip toplantı yaptı. At arabası bulamadık. El arabası buldu en küçükleri.”', 'amca_cocuklar'],
       [N, 'Yan yatak boşalmış. Amca giderken babana bir not bırakmış: “Çocuğuna söyle, şakası iyi. Oyumu yine de vermem.”', 'amca_takil'],
       [N, 'Annen çantasını toplarken kendi kendine kapı numaralarını mırıldanıyor. İkizlerin kapısında söylediğin ninni aklında kalmış.', 'ikiz_ninni'],
-      [N, 'Telefonuna Semih’ten bir mesaj düşüyor: “Abi gazinodan haber var. Cevdet yarından sonra için Beylerbeyi’nde zafer kutlaması ayarlamış. Seçimden önce.”']],
+      [N, 'Telefonuna Semih’ten bir mesaj düşüyor: “Gazinodan haber var. Cevdet yarından sonra için Beylerbeyi’nde zafer kutlaması ayarlamış. Seçimden önce.”']],
       gelecek: 'Yasak başladı: seçimden önceki son gün, bir gazinoda erken bir zafer kutlaması, bir telefonda mahallenin bütün sırları ve sokağın sonunda brandalı bir kepçe.' }
   }
 };

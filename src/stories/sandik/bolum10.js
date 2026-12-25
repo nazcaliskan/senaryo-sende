@@ -48,11 +48,11 @@ export const bolum10 = {
       ipucu: 'Baban dün gece mektubu yazarken kâğıdı nereden almıştı?',
       oyun: { tur: 'ara', soru: 'Babanın kimliğini bul.', gerek: 1, hak: 3,
         noktalar: [
-          { yer: 'sandik', ad: 'Çeyiz sandığı', t: 'Annenin çeyiz sandığının içinde, dantelli kâğıtların arasında babanın kimliği duruyor. Dün gece mektup kâğıdını alırken bırakmış.' },
-          { yer: 'kilim', ad: 'Kilim', bos: true, t: 'Kilimin altında bir düğme ve Semih’in kâğıttan bıyığı.' },
+          { yer: 'sandik', ad: 'Ahşap raf', t: 'Ahşap rafta annenin küçük çeyiz sandığı duruyor. Dantelli kâğıtların arasında babanın kimliği var; dün gece mektup kâğıdını alırken bırakmış.' },
+          { yer: 'kilim', ad: 'Kırmızı abajur', bos: true, t: 'Kırmızı abajurun dibinde bir düğme ve Semih’in kâğıttan bıyığı.' },
           { yer: 'tablo', ad: 'Duvardaki tablo', bos: true, t: 'Tablonun arkasında yalnızca bir örümcek ağı. Örümcek de oy vermiyor.' },
-          { yer: 'afis', ad: 'Eski afiş', bos: true, t: 'Duvarda yamalı bir afiş, babanın yüzü. Kimlik değil ama kimlik kadar baban.' },
-          { yer: 'kiris', ad: 'Tavan kirişi', bos: true, t: 'Kirişin üstünde bir yılbaşı süsü. Kimse oraya kimlik koymaz.' }],
+          { yer: 'afis', ad: 'Lambader', bos: true, t: 'Lambaderin dibine yamalı bir afiş dayanmış, babanın yüzü. Kimlik değil ama kimlik kadar baban.' },
+          { yer: 'kiris', ad: 'Duvar lambası', bos: true, t: 'Duvar lambasının üstünde unutulmuş bir yılbaşı süsü. Kimse oraya kimlik koymaz.' }],
         sonucMetni: { tamam: 'Kimliği babana uzatıyorsun. Baban kimliğe, sonra sana bakıyor. “Postacı unutmaz” diyor. “Postacı bazen bırakır.”', eksik: 'Annen kimliği buzdolabının üstünde, şeker kavanozunun altında buluyor. “Her şey orada” diyor.' } },
       choices: [
         { t: 'Kimliği buldun.', to: 'j0a', sonuc: 'tamam', adim: 's10_sandik.kimlik', set: 'g10_kimlik_sen', guven: { baba: +1 } },
@@ -153,12 +153,12 @@ export const bolum10 = {
     j2: { set: 'okul', mood: 'bahce', on: ['deniz', 'oguz', 'semih'], lines: [
       [N, 'Öğleden sonra oy kullanan herkes bahçede kalıyor; kimse eve gitmiyor. Bütün mahalle bir okul bahçesinde bekleşiyor.'],
       [N, 'Semih ilk kez telefonuna bakmıyor. Oğuz bahçe duvarına oturmuş, elinde bir incir. Deniz bankta, megafonu yok.'],
-      ['semih', 'Abi, ilk kez bir şeyi çekmiyorum. Garip bir his. Ellerim ne yapacağını bilmiyor.'],
+      ['semih', 'İlk kez bir şeyi çekmiyorum. Garip bir his. Ellerim ne yapacağını bilmiyor.'],
       [N, 'Oğuz duvardan iniyor ve yanına geliyor. Sabaha kadar uyumadığı gözlerinden belli; senin de.', 'k9_gece_oguz'],
       [N, 'Deniz yanına gelip bankta yer açıyor. Elinde iki karton bardak ıhlamur var; biri senin.', 'k9_gece_deniz'],
       ['deniz', 'Yarıştan çekildim ama oyumu verdim. Kime verdiğimi söylemem, yasak. Ama bıyıklıydı.', 'k7_ittifak_evet'],
       [N, 'Bahçede herkes birbirine sırayla çay uzatıyor. Kimse sonucu konuşmuyor.']],
-      tepki: [{ satir: 2, secenekler: [{ t: 'Alışırsın.', y: 1, cevap: 'Alışmak istemiyorum abi.' }, { t: 'Haha!', y: 1 }] }],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Alışırsın.', y: 1, cevap: 'Alışmak istemiyorum.' }, { t: 'Haha!', y: 1 }] }],
       next: 'j2b' },
 
     j2b: { set: 'okul', mood: 'bahce', on: ['tahsin', 'cevdet'], lines: [
@@ -173,7 +173,7 @@ export const bolum10 = {
     j2c: { set: 'okul', on: ['semih'], lines: [
       [N, 'Okulun kapısında afiş ekibinin üç çocuğu bir sırayı dışarı taşımış. Sıranın üstünde kareli bir defter var; kapağında “Çıkış Anketi. Gizli.” yazıyor.'],
       [N, 'Oy verip çıkan herkese naneli şeker uzatıyorlar: sağ elden alan Tahsin, sol elden alan Cevdet, cebine koyan Deniz.'],
-      ['semih', 'Abi gün sonu raporunu yazıyorlar. Saatleri karıştırmışlar, yardım et. Ben çekmiyorum, söz.']],
+      ['semih', 'Gün sonu raporunu yazıyorlar. Saatleri karıştırmışlar, yardım et. Ben çekmiyorum, söz.']],
       next: 'g10sira' },
 
     g10sira: { set: 'okul', on: ['semih'], lines: [
@@ -305,7 +305,7 @@ export const bolum10 = {
       [N, 'Münazarada babana inciri anlattırmıştın. Oğuz o gece kapıda başparmağını kaldırmıştı.', 'k4_cevap_incir'],
       [N, 'Kazıkları söktüğünüz gece omzun omzundaydı.', 'gece_yakin'],
       [N, 'Hastanenin bahçesinde onun inciriyle babanın yanına oturmuştun.', 'ziyaret_oguz'],
-      [N, 'Kura çekilirken buraya koştun. Sonucu Hayriye Teyze telefonla haber verecek.', 'k10_son_oguz']],
+      [N, 'Okulun kalabalığını arkanda bıraktın. Gerisini Hayriye Teyze telefonla haber verecek.', 'k10_son_oguz']],
       next: 'e_oguz' },
 
     ep_kura: { set: 'okul', mood: 'gece', on: ['hayriye', 'tahsin', 'cevdet'], lines: [

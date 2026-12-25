@@ -48,7 +48,7 @@ export const bolum5 = {
     e0g: { set: 'kuzguncuk', mood: 'safak', on: ['hayriye'], lines: [
       [N, 'Hayriye Teyze tabletin ekranına parmağıyla iki kez dokunuyor ve telefonun titriyor. Dosyanın adı “Bülbül gece.”', 'kamera_al'],
       [N, 'Hayriye Teyze tableti kucağına alıyor. “Peki” diyor. “Ama silmem.”', 'kamera_birak'],
-      [N, 'Fener tutan adamın yürüyüşü sana tanıdık geliyor. Kehribar taneyi geri verdiğin akşam aynı adım sesini kahvehanenin kapısında duymuştun.', 'k4_tane_ver'],
+      [N, 'Fener tutan adamın yürüyüşü sana tanıdık geliyor. Kehribar taneyi geri verdiğin akşam Cevdet kahvehanenin kapısından tam böyle, omzu düşük çıkmıştı.', 'k4_tane_ver'],
       [N, 'Cebindeki kehribar tane parmaklarının arasında ılık duruyor.', 'k4_tane_sakla']],
       next: 'e0f' },
 
@@ -276,12 +276,12 @@ export const bolum5 = {
       ipucu: 'Etiketi olan kazık, kimin kazığı olduğunu söyler.',
       oyun: { tur: 'ara', soru: 'Fenerle kazıkları dolaş.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'sag_saksi', ad: 'Sağdaki saksı', t: 'Saksının dibinde bir kazık var, ipinde bir etiket: “Kuzguncuk Yapı · aplikasyon · kaşe bekleniyor.”' },
+          { yer: 'sag_saksi', ad: 'Kırmızı çiçekler', t: 'Kırmızı çiçeklerin arasına bir kazık çakılmış, ipinde bir etiket: “Kuzguncuk Yapı · aplikasyon · kaşe bekleniyor.”' },
           { yer: 'sol_tarh', ad: 'Çiçek tarhı', t: 'Tarhın ortasında bir kazık. Üstüne kalemle yazılmış: “Havuz köşesi.” Domatesler havuzun içinde kalacak.' },
-          { yer: 'kapi', ad: 'Eski kapı', bos: true, t: 'Bostanın eski kapısında paslı bir kilit. Anahtarı yüz yıl önce kaybolmuş, kapı yine de kapalı.' },
-          { yer: 'sol_saksi', ad: 'Soldaki saksı', bos: true, t: 'Saksıda bir kurbağa fenere bakıyor. İkiniz de seçmen değilsiniz.' },
-          { yer: 'yol', ad: 'Çakıllı yol', bos: true, t: 'Çakılların üstünde ayak izleri. Biri lastik çizme, Oğuz’un. Biri parlak bir ayakkabı, çamura batmış.' },
-          { yer: 'sacak', ad: 'Saçak', bos: true, t: 'Kulübenin saçağında bir yarasa var. Fenerden rahatsız oluyor; haklı.' }],
+          { yer: 'kapi', ad: 'Taş duvar', bos: true, t: 'Taş duvarın dibinde eski bir bahçe kapısının paslı kilidi duruyor. Kapı çoktan yok, kilit hâlâ kilitli.' },
+          { yer: 'sol_saksi', ad: 'Mor çiçekler', bos: true, t: 'Mor çiçeklerin arasından bir kurbağa fenere bakıyor. İkiniz de seçmen değilsiniz.' },
+          { yer: 'yol', ad: 'Toprak yol', bos: true, t: 'Toprak yolda ayak izleri. Biri lastik çizme, Oğuz’un. Biri parlak bir ayakkabı, çamura batmış.' },
+          { yer: 'sacak', ad: 'Ağaç', bos: true, t: 'Ağacın dalında bir yarasa asılı. Fenerden rahatsız oluyor; haklı.' }],
         sonucMetni: { tamam: 'Etiketi kazıktan çözüp cebine koyuyorsun. Oğuz su kovasıyla dönüyor.', eksik: 'Oğuz su kovasıyla dönüyor. “Konuşan yok mu?” diyor. Kazıklar susuyor.' } },
       choices: [
         { t: 'Kazıklardan biri konuştu.', to: 'g5ara_iyi', sonuc: 'tamam', adim: 's5_bostan.kazik', set: 'g5_kazik_etiket', guven: { oguz: +1 } },
@@ -348,7 +348,7 @@ export const bolum5 = {
 
     e2w: { set: 'kuzguncuk', mood: 'gece', lines: [
       [N, 'Yokuşu çıkarken bakkalın yanındaki dar kapının önünde bir sigaranın ucu yanıyor. Selçuk merdivene oturmuş.'],
-      [N, 'Seni görünce sigarayı söndürmüyor. “Dayım bu gece bostana gitti” diyor. “Bana gelme dedi. Hep beni götürürdü.”'],
+      [N, 'Seni görünce sigarayı söndürmüyor. “Amcam bu gece bostana gitti” diyor. “Bana gelme dedi. Hep beni götürürdü.”'],
       [N, 'Sesi yorgun. Ellerine bakıyor; senin ellerinde de toprak var, onunkilerde makine yağı.']],
       ipucu: 'Selçuk sana ilk kez kendiliğinden bir şey söylüyor. Ne sorarsan, o kadarını söyleyecek.',
       choices: [
@@ -393,7 +393,7 @@ export const bolum5 = {
       [N, 'Mahalle grubunda Necati amcanın sesli mesajı hâlâ duruyor. Altında kırk gülen yüz ve Cevdet’in tek satırı: “Ekmek taze Necati abi.”', 'necati_birak'],
       [N, 'Gece üçte Semih’ten bir ekran görüntüsü geliyor: seçmen listesinin Kuzguncuk sayfası.'],
       [N, 'Kurulda çektiğin fotoğraftan büyütmüş. Bakkalın adresi kırmızıyla işaretli.', 'liste_foto'],
-      [N, 'Semih altına yazmış: “Abi saydım. Bakkalın üstüne kırk bir kişi kayıtlı. Orada tek bir oda var.”'],
+      [N, 'Semih altına yazmış: “Saydım. Bakkalın üstüne kırk bir kişi kayıtlı. Orada tek bir oda var.”'],
       [N, 'Bir mesaj daha: “Geçen seçimde Cevdet kırk iki oyla kazanmıştı. Kırk bir hayalet artı bir Cevdet.”']],
       gelecek: 'Kırk bir hayalet: bir bakkalın deposunda yaşayan tek gerçek kişi, Karacaahmet’te üç mezar taşı, bir kangal ve itiraz için yalnızca üç gün.' }
   }

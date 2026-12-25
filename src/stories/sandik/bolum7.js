@@ -45,7 +45,7 @@ export const bolum7 = {
       [N, 'Hayriye Teyze hasır bir sepetle geliyor. Sepetin kapağı kıpırdıyor, içinden bir kuyruk sarkıyor.'],
       ['hayriye', 'Bülbül de geliyor. Bu kedi kırk bir hayaleti buldu, mitinge de gelir.'],
       [N, 'Arkasından Rüştü Bey ve Paşa beliriyor. Paşa vapurun rampasının önünde oturuyor ve kımıldamıyor.'],
-      ['semih', 'Abi, köpek binerse yayın patlar. Binmezse de rampayı kapatıyor zaten.']],
+      ['semih', 'Köpek binerse yayın patlar. Binmezse de rampayı kapatıyor zaten.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Kedi de mi?', y: 0, cevap: 'Kedi de. Seçmen değil ama tanık.' }, { t: 'Hoş geldin Bülbül.', y: 1 }] }],
       ipucu: 'Vapura kimin bindiği, mitingi kimin hatırlayacağını belirler.',
       choices: [
@@ -88,7 +88,7 @@ export const bolum7 = {
 
     g0e: { set: 'vapur', on: ['semih'], lines: [
       [N, 'Kısa boylu çocuk bir şapkayı sana uzatıyor. “Kampanya müdürü takacak” diyor. “Kural.”'],
-      ['semih', 'Abi takarsan yayın patlar. Takmazsan çocuklar küser, ikisi de patlar.'],
+      ['semih', 'Takarsan yayın patlar. Takmazsan çocuklar küser, ikisi de patlar.'],
       [N, 'Şapkanın içine biri kurşun kalemle “gözleme” yazmış. Ödeme hatırlatması.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Patlasın.', y: 1, cevap: 'Tamam, sen dedin.' }, { t: 'Semih!', y: 0 }] }],
       ipucu: 'Kâğıt bir şapka bir kampanyanın yüzü olabilir.',
@@ -99,19 +99,19 @@ export const bolum7 = {
     g0f: { set: 'vapur', on: ['semih'], lines: [
       [N, 'Şapkayı takıyorsun. Çocuklar alkışlıyor; biri telefonunla bir fotoğraf çekip “Profil yap” diyor.', 'sapka_tak'],
       [N, 'Baban şapkayı ciddi ciddi düzeltiyor. Kâğıt şapka 1994’ün kravatıyla tuhaf bir biçimde uyuşuyor.', 'sapka_baba'],
-      [N, 'Telefonun titriyor. Semih yukarıdan yazıyor: “Abi canlı yayına troller geldi.”']],
+      [N, 'Telefonun titriyor. Semih yukarıdan yazıyor: “Canlı yayına troller geldi.”']],
       next: 'g7sohbet' },
 
     g7sohbet: { set: 'vapur', on: ['nuran'], lines: [
       [N, 'Semih güvertede yayını açmış. Yorumlar akıyor; bir kısmı aynı cümleyi aynı saniyede yazıyor.']],
       ipucu: 'Aynı saniyede aynı cümleyi yazanlar insan değildir. İnsanlara cevap ver.',
       oyun: { tur: 'sohbet', kim: 'semih', soru: 'Semih canlı yayındaki yorumları soruyor.', akis: [
-        ['semih', 'abi bak. "cevdet yine cevdet" yazan otuz hesap. hepsi bugün açılmış'],
+        ['semih', 'bak. "cevdet yine cevdet" yazan otuz hesap. hepsi bugün açılmış'],
         ['semih', 'bir de gerçek biri soruyor: "kiralar ne olacak, ben kuzguncuk’tan taşınmak üzereyim"'],
         { secenek: [
           { t: 'Gerçek olana cevap ver. Trolleri boş ver.', y: 1, cevap: [['semih', 'tamam. "deniz abla birazdan kirayı konuşacak" yazdım'], ['semih', 'troller sustu bile, kimse onlara bakmıyor']] },
-          { t: 'Trolleri tek tek engelle.', y: 0, cevap: [['semih', 'otuz tane abi… tamam. yirmi dokuz. biri cevdet abinin yeğeninin hesabı']] },
-          { t: 'Sen de yaz: “TAHSİN YİNE TAHSİN.”', y: -1, cevap: [['semih', 'abi bu çok cringe'], ['semih', 'yazdım ama']] }] },
+          { t: 'Trolleri tek tek engelle.', y: 0, cevap: [['semih', 'otuz tane… tamam. yirmi dokuz. biri cevdet abinin yeğeninin hesabı']] },
+          { t: 'Sen de yaz: “TAHSİN YİNE TAHSİN.”', y: -1, cevap: [['semih', 'bu çok cringe'], ['semih', 'yazdım ama']] }] },
         ['semih', 'bir yorum daha: "postacı amca benim dedemin mektubunu getirmişti. 1998, beylerbeyi"'],
         { secenek: [
           { t: 'Babama göster. Okusun.', y: 1, cevap: [['semih', 'gösterdim. amca gözlüğünü taktı. "Çamlıca sokağı" dedi. adres bile doğru']] },
@@ -133,7 +133,7 @@ export const bolum7 = {
 
     g1a: { set: 'vapur_guverte', on: ['tahsin', 'deniz'], lines: [
       [N, 'Baban megafonu kepçe gibi tutuyor ve bir an kendi sesinden ürküyor. Sonra konuşmaya başlıyor.', 'konusma_baba'],
-      [N, 'Deniz kirayı anlatıyor: kafelerin, influencer’ların mahalleyi nasıl pahalılaştırdığını, kendisinin de bunun bir parçası olduğunu. Kalabalık şaşırıyor.', 'konusma_deniz'],
+      [N, 'Deniz kirayı anlatıyor: kafelerin, influencer’ların mahalleyi nasıl pahalılaştırdığını, rakamlarıyla. Kalabalık sessizce dinliyor.', 'konusma_deniz'],
       [N, 'Deniz megafonu babana uzatıyor. Baban megafonu kepçe gibi tutuyor.', 'konusma_deniz'],
       ['tahsin', 'Kırk bir kişi bakkalın üstüne kayıtlı. Kurul inceliyor. Ölüler bu sefer oy vermeyecek.', 'k6_itiraz_resmi'],
       ['tahsin', 'Kırk bir hayaleti haberlerde gördünüz. Ama hâlâ listedeler. Sandıkta gözünüzü açın.', 'k6_itiraz_basin']],
@@ -186,7 +186,7 @@ export const bolum7 = {
       ['semih', 'Amca, kaptan köşkü! Bu içerik değil, tarih!'],
       [N, 'Kaptan babanın elini sıkıyor. “Babamın mektuplarını sen getirirdin” diyor. “Bağlarbaşı, doksanlar. Babam seni pencereden beklerdi.”'],
       [N, 'Kaptan düdüğün ipini babana uzatıyor.']],
-      tepki: [{ satir: 1, secenekler: [{ t: 'Sakin Semih.', y: 0, cevap: 'Sakinim abi, çok sakinim.' }, { t: 'Çek çek!', y: 1 }] }],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Sakin Semih.', y: 0, cevap: 'Sakinim, çok sakinim.' }, { t: 'Çek çek!', y: 1 }] }],
       ipucu: 'Bir vapur düdüğünü bir kere çalarsın.',
       choices: [
         { t: '“Çal baba. Bir kere, uzun.”', to: 'g1h', set: 'duduk_baba', guven: { baba: +1 }, adim: 's7_vapur.kaptan' },
@@ -240,11 +240,11 @@ export const bolum7 = {
       ipucu: 'Aceleyle kalkan adam ya cebinden ya da elinden bir şey düşürür.',
       oyun: { tur: 'ara', soru: 'Murat’ın bıraktığı izi bul.', gerek: 1, hak: 3,
         noktalar: [
-          { yer: 'sag_sira', ad: 'Sağdaki sıra', t: 'Sıranın altına düşmüş bir kartvizit: “Murat Kaya.” Arkasında Cevdet’in el yazısı: “41 · tamam · seçimden sonra.”' },
-          { yer: 'sol_sira', ad: 'Soldaki sıra', bos: true, t: 'Turuncu bir kravat iğnesi. Ucunda bir ev ve bir vinç. Güzel ama bir şey anlatmıyor.' },
-          { yer: 'koridor', ad: 'Koridor', bos: true, t: 'Koridorda baklava kırıntıları. Bir martı içeri girmiş, topluyor.' },
-          { yer: 'saat', ad: 'Salon saati', bos: true, t: 'Saat on biri yirmi geçiyor. Vapur tarifeden iki dakika geç.' },
-          { yer: 'can', ad: 'Can simidi', bos: true, t: 'Can simidinin üstünde “Kuzguncuk” yazıyor. Kimseyi kurtarmıyor, bekliyor.' }],
+          { yer: 'sag_sira', ad: 'Koltuklar', t: 'Koltukların arasına düşmüş bir kartvizit: “Murat Kaya.” Arkasında Cevdet’in el yazısı: “41 · tamam · seçimden sonra.”' },
+          { yer: 'sol_sira', ad: 'Saksı yeşilliği', bos: true, t: 'Saksının yapraklarına turuncu bir kravat iğnesi takılmış. Ucunda bir ev ve bir vinç. Güzel ama bir şey anlatmıyor.' },
+          { yer: 'koridor', ad: 'Merdiven', bos: true, t: 'Merdivenin basamaklarında baklava kırıntıları. Bir martı içeri girmiş, topluyor.' },
+          { yer: 'saat', ad: 'Hoparlör', bos: true, t: 'Hoparlörden anons geliyor: “Vapurumuz Kuzguncuk iskelesine yanaşmaktadır.” Tarifeden iki dakika geç.' },
+          { yer: 'can', ad: 'Mor lamba', bos: true, t: 'Tavandaki mor lamba yanıp sönüyor. Kimseyi aydınlatmıyor, bekliyor.' }],
         sonucMetni: { tamam: 'Kartı cebine koyuyorsun: “41 · tamam · seçimden sonra.” Cevdet’in el yazısı.', eksik: 'Çaycı salonu süpürmeye başlıyor. Ne kaldıysa küreğe gidiyor.' } },
       choices: [
         { t: 'Cevdet’in el yazısını buldun.', to: 'g2x', sonuc: 'tamam', adim: 's7_vapur.iz', set: 'g7_kart41', guven: { oy: +1 } },
@@ -252,7 +252,7 @@ export const bolum7 = {
 
     g2x: { set: 'iskele', on: ['semih'], lines: [
       [N, 'Kuzguncuk iskelesinde Semih telefonunu kaldırmış, Murat Bey’in arabasını çekiyor. Selçuk kapıyı kapatıp direksiyona geçiyor.'],
-      ['semih', 'Abi bu ne şimdi? Cevdet’in yeğeni müteahhidin şoförü. Atayım mı bunu?'],
+      ['semih', 'Bu ne şimdi? Cevdet’in yeğeni müteahhidin şoförü. Atayım mı bunu?'],
       ['semih', 'Selçuk’un yüzünü geçen sefer kapattık ama. Hatırlatayım dedim.', 'selcuk_koru'],
       [N, 'Araba yokuşu dönüp gözden kayboluyor.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Bekle Semih.', y: 0, cevap: 'Bekliyorum. Ama hep bekliyoruz.' }, { t: 'Vay be.', y: 1 }] }],
@@ -265,8 +265,8 @@ export const bolum7 = {
       [N, 'Akşamüstü iskeleye döndüğünde siyah araba yine orada. Selçuk bir bezle kaputu siliyor, hep aynı yeri, tekrar tekrar.'],
       [N, 'Seni görünce bezi bırakıyor. Etrafına bakınıp yanına geliyor ve sesini alçaltıyor.'],
       [N, '“Amcam yarın gazeteye ilan verecek” diyor. “Tahsin amcanın sağlığı hakkında. Murat Bey yazdırdı. Ben okudum, araba kullanırken.”'],
-      ['semih', 'Abi bu ne demek? Sağlığı mı? Amca turp gibi.']],
-      tepki: [{ satir: 3, secenekler: [{ t: 'Turp gibi, evet.', y: 1, cevap: 'Turp gibi abi.' }, { t: '(sus)', y: 0 }] }],
+      ['semih', 'Bu ne demek? Sağlığı mı? Amca turp gibi.']],
+      tepki: [{ satir: 3, secenekler: [{ t: 'Turp gibi, evet.', y: 1, cevap: 'Turp gibi.' }, { t: '(sus)', y: 0 }] }],
       ipucu: 'Selçuk sana bir şey veriyor. Karşılığında ne istiyor?',
       choices: [
         { t: '“Sağ ol Selçuk. Bunu kimseye senin söylediğini söylemem.”', to: 'g2y', set: 'selcuk_ilan_sir', guven: { cevdet: +1 } },
@@ -283,7 +283,7 @@ export const bolum7 = {
       [N, 'Annenin telefonuna Ayşen Hanım’dan bir mesaj gelmiş: “Vapurda beni bütün salona tanıttınız. Pazar günü gözlemeyi uzaktan yiyeceğim.”', 'aysen_selam'],
       [N, 'Annen gülüyor. “Ayşen Hanım vapurdaymış” diyor. “Büfeciye ‘Kimse görmesin beni’ demiş, büfeci de herkese söylemiş.”', 'aysen_gorme'],
       [N, 'Annenin telefonunda Ayşen Hanım’dan tek satır var: “Çay için teşekkürler. Tarafsız bir çaydı.”', 'aysen_cay'],
-      [N, 'Baban sütü yudumlayıp sana bakıyor. Kısık sesle soruyor.'],
+      [N, 'Baban sütü yudumlarken gözünü senden ayırmıyor.'],
       ['nuran', 'Bir de bütün gözlemeler bitti. Büfeci benim tarifimi aldı, adam artık rakibim.'],
       ['tahsin', 'Alt salonda kiminle konuştun? Semih lacivert bir takım gördüğünü söyledi.'],
       [N, 'Kutu senin odanda.', 'k7_rusvet_al'],
@@ -317,7 +317,7 @@ export const bolum7 = {
           buyuk: 'Deniz’in ittifak teklifini geri çevirdin; üç aday sandığa kadar gidecek.' }] },
 
     g3b: { set: 'iskele', mood: 'gece', on: ['deniz'], lines: [
-      [N, 'Deniz gülümsüyor ve elini uzatıyor. Tokalaşıyorsunuz; eli soğuk, sıkışı sıkı.', 'k7_ittifak_evet'],
+      [N, 'Deniz gülümsüyor ve elini uzatıyor. Tokalaşıyorsunuz; eli soğuk ama sıkı tutuyor.', 'k7_ittifak_evet'],
       ['deniz', 'Kafemi kurtaramadım ama mahalleyi kurtarabilirim belki. İkisi aynı şey değilmiş.', 'k7_ittifak_evet'],
       [N, 'Deniz bir süre denize bakıyor. “Haklısın” diyor. “Ben de kendi başıma kaybederim o zaman.” Gülüyor, ama gözleri gülmüyor.', 'k7_ittifak_hayir'],
       [N, 'Uzaktan bir çekiç sesi geliyor. Bostanın tarafından.'],
@@ -371,7 +371,7 @@ export const bolum7 = {
       [N, 'Tabelayı tutuyorsun, Oğuz çiviyi çakıyor. Çekicin her vuruşunda tabela biraz titriyor, sonra duruyor.'],
       ['oguz', 'Vapurdan sesiniz buraya geliyordu. Bir de bir düdük. Baban çaldı, değil mi? O çalar.'],
       ['oguz', 'Deniz’le el sıkıştınız mı? İskeleden çekiç sesi duyulur da el sıkışma duyulmaz sanıyorsun.', 'k7_ittifak_evet'],
-      [N, 'Oğuz son çiviyi çakarken elin elinin üstünde kalıyor. Çekmiyorsun.', 'gece_yakin']],
+      [N, 'Oğuz son çiviyi çakarken eli elinin üstüne geliyor. Çekmiyorsun.', 'gece_yakin']],
       ipucu: 'Bostan kurtulursa ilk ne ekileceği, kimin bostanı olacağını da söyler.',
       choices: [
         { t: '“Bostan kurtulursa ilk ne ekeriz?”', to: 'g4b', set: 'oguz_ekim', guven: { oguz: +1 } },

@@ -37,7 +37,7 @@ export const bolum6 = {
       ['tahsin', 'Nebahat Sarıkaya. Bu adres. Duisburg’da, otuz yıldır. Her bayram kart atar, ben getirirdim.'],
       ['semih', 'Amca, bunların hepsini ezbere mi biliyorsun?'],
       ['tahsin', 'Ezbere değil. Kapı kapı biliyorum. Ezber unutulur, kapı unutulmaz.']],
-      tepki: [{ satir: 4, secenekler: [{ t: 'Biliyor Semih.', y: 1, cevap: 'Abi bu adam bir veritabanı.' }, { t: '(say)', y: 0 }] }],
+      tepki: [{ satir: 4, secenekler: [{ t: 'Biliyor Semih.', y: 1, cevap: 'Bu adam bir veritabanı.' }, { t: '(say)', y: 0 }] }],
       next: 'f0b' },
 
     f0b: { set: 'kuzguncuk', mood: 'safak', on: ['tahsin', 'semih'], lines: [
@@ -71,7 +71,7 @@ export const bolum6 = {
     f0d: { set: 'kuzguncuk', mood: 'safak', on: ['tahsin', 'semih'], lines: [
       [N, 'Merdivenden iniyorsunuz. Selçuk kapıyı yavaşça kapatıyor ama perdenin arkasından sizi izlediğini görüyorsun.'],
       [N, 'Semih kapının yanındaki posta kutusuna bakıyor. Kutunun üstünde tek bir isim yazıyor: Selçuk Sarıkaya.'],
-      ['semih', 'Abi bu adam listede yok. Burada yaşayan tek kişi listede yok, hayaletler var.']],
+      ['semih', 'Bu adam listede yok. Burada yaşayan tek kişi listede yok, hayaletler var.']],
       next: 'f1' },
 
     f1: { set: 'apartman', on: ['tahsin', 'semih'], lines: [
@@ -90,7 +90,7 @@ export const bolum6 = {
       [N, 'Kapıyı Rüştü Bey açıyor. Listede adını görünce kızarıyor: “Bakkalın üstünde mi kayıtlıyım? Ben elli yıldır bu evdeyim!”'],
       ['semih', 'Amca, sen bu köpeği nereden tanıyorsun?'],
       ['tahsin', 'Postacının en iyi arkadaşı köpektir Semih. Önce düşman, sonra arkadaş.']],
-      tepki: [{ satir: 4, secenekler: [{ t: 'Ben de sordum.', y: 0, cevap: 'Söyle abi, ben ısırılmadım bir.' }, { t: '(Paşa’yı sev)', y: 1 }] }],
+      tepki: [{ satir: 4, secenekler: [{ t: 'Ben de sordum.', y: 0, cevap: 'Sen söyle, ben daha ısırılmadım.' }, { t: '(Paşa’yı sev)', y: 1 }] }],
       ipucu: 'Rüştü Bey öfkeli. Öfkesi bir imzaya dönüşebilir.',
       choices: [
         { t: '“Rüştü Bey, bunu bir kâğıda yazar mısınız? İmzanızla.”', to: 'f1d', set: 'rustu_imza', guven: { oy: +1 } },
@@ -233,7 +233,7 @@ export const bolum6 = {
 
     f3b: { set: 'kuzguncuk', on: ['semih', 'cevdet'], lines: [
       [N, 'Semih videoyu kurguluyor: kapılar, ölüler, Bodrum’daki dalgıç, arsadaki kedi. Bir yerde duruyor.'],
-      ['semih', 'Abi, Selçuk’un yüzü var bir karede. Merdivende, diş fırçasıyla. Kapatayım mı?']],
+      ['semih', 'Selçuk’un yüzü var bir karede. Merdivende, diş fırçasıyla. Kapatayım mı?']],
       ipucu: 'Bir videoda kimin yüzü kalırsa bütün mahalle onu konuşur.',
       choices: [
         { t: '“Kapat. Selçuk hayalet değil, burada yaşayan tek kişi.”', to: 'f3e', set: 'selcuk_koru', guven: { cevdet: +1 } },
@@ -281,7 +281,7 @@ export const bolum6 = {
 
     f4: { set: 'kuzguncuk', mood: 'gece', on: ['cevdet', 'tahsin'], sure: 9, soru: 'Cevdet’e ne cevap vereceksin?', lines: [
       [N, 'Gece baban ekmek almak için fırına çıkıyor, sen de yanında. Fırının önünde bir gölge bekliyor: Cevdet. Tek başına, tespihsiz.'],
-      [N, 'Telefonun titriyor. Mezarlık bekçisi yazmış: “Cevdet Bey az önce geldi abi. Gece. Taşı sildi, yalnızdı.”', 'bekci_haber'],
+      [N, 'Telefonun titriyor. Mezarlık bekçisi yazmış: “Cevdet Bey az önce geldi. Gece. Taşı sildi, yalnızdı.”', 'bekci_haber'],
       [N, 'Cevdet’in elinde ağzı açık bir pet şişe var. Mezarlıktan geliyor olmalı; Saime Hanım’ın taşı bugün iki kez sulandı.', 'bekci_su'],
       [N, 'Cevdet’in ayakkabılarında taze çamur var. Nereden geldiğini sormuyorsun.', 'bekci_gec'],
       ['cevdet', 'Tahsin. Bir dakika. İki eski komşu olarak.'],
@@ -323,10 +323,10 @@ export const bolum6 = {
     f4c: { set: 'kafe', mood: 'gece', on: ['semih', 'hayriye'], lines: [
       [N, 'Eve dönmeden kahvehaneye uğruyorsunuz. Kepenk yarıda; içeride Semih ve Hayriye Teyze tavla oynuyor.'],
       [N, 'Hayriye Teyze kazanıyor. Semih telefonuna bakmaktan zar atmayı unutuyor.'],
-      ['semih', 'Abi, tabloya hayalet sütunu ekledim. Kırk bir oy düşerse fark kapanıyor. Düşmezse yine Cevdet.'],
+      ['semih', 'Tabloya hayalet sütunu ekledim. Kırk bir oy düşerse fark kapanıyor. Düşmezse yine Cevdet.'],
       ['hayriye', 'Düşer. Ayşen Hanım’ı tanırım, yeğenimin sınıf arkadaşı. Düşmezse ben düşürürüm.', 'k6_itiraz_resmi'],
       ['hayriye', 'Haberlerde gördüm. Ama listeden kimse silmedi. Haber silmez evladım, kurul siler.', 'k6_itiraz_basin']],
-      tepki: [{ satir: 2, secenekler: [{ t: 'Düşecek.', y: 1, cevap: 'İnşallah abi.' }, { t: '(zarı at)', y: 0 }] }],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Düşecek.', y: 1, cevap: 'İnşallah.' }, { t: '(zarı at)', y: 0 }] }],
       ipucu: 'Bir masada rakamlar, öbüründe tavla. İkisi de sana bir şey söyleyecek.',
       choices: [
         { t: 'Semih’in yanına otur, tabloya bak.', to: 'f4f', set: 'excel_semih', guven: { oy: +1 } },
@@ -336,7 +336,7 @@ export const bolum6 = {
       [N, 'Semih’in bilgisayarının yanında açık bir matematik kitabı duruyor. Bir saattir denklem çözüyorsunuz; Rıza Abi ocağın başından “Bir sayfa daha!” diye bağırıyor.', 'semih_ders'],
       [N, 'Semih tablosunun yanındaki test kitabına bakıp iç çekiyor. “Babam haklı” diyor. “Ama bunu ona söyleme.”', 'semih_baba'],
       [N, 'Rıza Abi ocağın başından Semih’e bakıyor, sonra sana. “Sabah altıda kitabın başında” diyor. Semih başparmağını kaldırıyor; sesi çıkmıyor.', 'semih_kurtar'],
-      [N, 'Semih tabloya bir satır daha ekliyor: kararsızlar. Sayı iki yüz on. “Bunlar kapı ister abi” diyor. “Video değil.”', 'excel_semih'],
+      [N, 'Semih tabloya bir satır daha ekliyor: kararsızlar. Sayı iki yüz on. “Bunlar kapı ister” diyor. “Video değil.”', 'excel_semih'],
       [N, 'Hayriye Teyze zarları sallarken konuşuyor. “Ayşen’in annesi de seçimde hep beni arardı” diyor. “Kime vereyim diye. Ben de hep söylerdim.”', 'tavla_hayriye'],
       ['hayriye', 'Kızımın kızı Ankara’dan oy vermeye gelecek. Sırf benim için. Sen de babanın kapısını unutma.']],
       next: 'f5' },

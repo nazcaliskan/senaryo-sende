@@ -97,8 +97,8 @@ export const bolum4 = {
       [N, 'Cevdet’in seçim minibüsü dar sokağa girmiş ve iki ahşap evin arasında sıkışmış. Ne ileri gidebiliyor ne geri.'],
       [N, 'Direksiyonda Selçuk var, kapüşonu bu sefer inik. Camdan size bakıp gözünü kaçırıyor.'],
       [N, 'Evlerden birinin balkonundan bir teyze “Hizmet sürekli ama sokak dar Cevdet!” diye bağırıyor. Hoparlör susmuyor.'],
-      ['semih', 'Abi bunu çekmezsem kendimi affetmem.']],
-      tepki: [{ satir: 4, secenekler: [{ t: 'Çekme Semih.', y: 0, cevap: 'Abi tarih bu, tarih.' }, { t: 'Çek çek.', y: 1 }] }],
+      ['semih', 'Bunu çekmezsem kendimi affetmem.']],
+      tepki: [{ satir: 4, secenekler: [{ t: 'Çekme Semih.', y: 0, cevap: 'Tarih bu, tarih.' }, { t: 'Çek çek.', y: 1 }] }],
       ipucu: 'Rakibin minibüsü sıkıştığında herkes seni izliyor.',
       choices: [
         { t: 'Babanla minibüsün arkasına geç: “Üç deyince!”', to: 'd1e', set: 'minibus_it', guven: { baba: +1, cevdet: +1 }, adim: 's4_munazara.minibus' },
@@ -147,7 +147,7 @@ export const bolum4 = {
 
     d1v: { set: 'kafe', on: ['semih', 'tahsin', 'deniz'], lines: [
       [N, 'Kahvehanede herkes yerini alırken Semih yüzü bembeyaz yanına geliyor. Telefonunun şarjı yüzde dört.'],
-      ['semih', 'Abi, şarj aletini evde unuttum. Yayın on dakikaya başlıyor. Beş bin kişi bekliyor.'],
+      ['semih', 'Şarj aletini evde unuttum. Yayın on dakikaya başlıyor. Beş bin kişi bekliyor.'],
       [N, 'Kahvehanede tek bir priz var, o da semaverin. Deniz köşede halka ışığını kuruyor; ışığın altında kocaman bir taşınabilir şarj var.'],
       [N, 'Yokuşun başındaki bakkalın ışığı hâlâ yanıyor.']],
       ipucu: 'Bu gece kimin şarjıyla yayına çıktığını herkes görecek. Kimseden bir şey almamak da bir seçim.',
@@ -213,7 +213,7 @@ export const bolum4 = {
 
     d3: { set: 'kafe', mood: 'gergin', on: ['tahsin', 'hayriye', 'cevdet', 'deniz'], soru: 'Babana ne fısıldayacaksın?', lines: [
       ['hayriye', 'Benim sorum bir tane. Bostan. Tel örgü çekildi. Kim çekti? Neden?'],
-      ['hayriye', 'Bu bostanda kocam bana evlenme teklif etti. Kırk yıl önce, incirin altında. Şimdi o incire numara vurmuşlar.'],
+      ['hayriye', 'Bu bostanda kocam bana evlenme teklif etti. Kırk iki yıl önce, incirin altında. Şimdi o incire numara vurmuşlar.'],
       [N, 'Cevdet tespihini çevirmeyi bırakıyor. Deniz telefonuna bakıyor.'],
       [N, 'Baban kâğıda bakmıyor. Sana bakıyor; bir fısıltı bekliyor.']],
       ipucu: 'Bu sorunun cevabı bu odada kimin neyi sakladığını gösterecek.',
@@ -277,7 +277,7 @@ export const bolum4 = {
 
     d3y: { set: 'kafe', mood: 'gece', on: ['cevdet'], soru: 'Taneyi ne yapacaksın?', lines: [
       [N, 'Kapı açılıyor; Cevdet geri gelmiş. Gözleri masada.'],
-      [N, 'Tespihi alıp tanelerini parmaklarıyla sayıyor. Otuz bire gelince duruyor, bir daha sayıyor.'],
+      [N, 'Tespihi alıp tanelerini parmaklarıyla sayıyor. Otuz ikiye gelince duruyor, bir daha sayıyor.'],
       ['cevdet', 'Annemin tespihi. Otuz üç taneydi. Birini kaybettim, yerini de bilmiyorum.'],
       ['cevdet', 'Annem bu tespihle kırk yıl dua etti. Bana kaldı, ben dua etmeyi bilmem, sallarım sadece.'],
       [N, 'Elin cebinde. Bostanda, fenerin söndüğü yerde bulduğun tane parmaklarının arasında.']],
@@ -329,7 +329,7 @@ export const bolum4 = {
 
     d4w: { set: 'kuzguncuk', mood: 'gece', on: ['deniz', 'oguz'], lines: [
       ['deniz', 'Çünkü sen gidersen bir müteahhit görürsün. Ben gidersem bir sponsor görürüm. Fark bu.', 'kart_sor'],
-      [N, 'Kartı alıp cebine koyuyorsun. Deniz başını sallıyor ve kartı bıraktığın eli bir an fazla tutuyor.', 'kart_al'],
+      [N, 'Kartı alıp cebine koyuyorsun. Deniz başını sallıyor ve kartı alan elini bir an fazla tutuyor.', 'kart_al'],
       [N, 'Köşede bir fener yanıyor. Oğuz duvara yaslanmış, bostandan dönmüş. Sana bakıyor, sonra Deniz’e.'],
       [N, 'Deniz büfeye doğru başını eğiyor. “Yarım kokoreç?” diyor. “Rakip kokoreçi.” Oğuz fenerini söndürüyor.']],
       ipucu: 'Bu gece kiminle yürüdüğünü ikisi de görecek.',

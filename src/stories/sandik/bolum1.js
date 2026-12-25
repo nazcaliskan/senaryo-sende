@@ -44,15 +44,15 @@ export const bolum1 = {
 
     g1ara: { set: 'apartman', mood: 'safak', lines: [
       [N, 'Boş salon sana bambaşka bir yer gibi geliyor. Taşınırken hep bir şey unutursun; bu sefer unutmamaya karar veriyorsun.']],
-      ipucu: 'Taşınırken en son prize, pervaza ve kaloriferin arkasına bakılır.',
+      ipucu: 'Taşınırken en son rafa, pervaza ve şöminenin içine bakılır.',
       oyun: { tur: 'ara', soru: 'Eski evden çıkmadan unuttuğunu bul.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'telefon', ad: 'Prizdeki şarj aleti', t: 'Kablosu bantlı şarj aleti hâlâ prizde. Üç yıl bununla idare ettin; cebine atıyorsun.' },
-          { yer: 'pencere', ad: 'Pervazdaki fesleğen', t: 'Annenin verdiği fesleğen kurumuş ama bir dalı hâlâ yeşil. Annen bunu görünce bir şey demeyecek, ama görecek.' },
-          { yer: 'kalorifer', ad: 'Kaloriferin arkası', t: 'Kaloriferin arkasına düşmüş bir zarf. Üstünde babanın el yazısı var: “Yeni evin hayırlı olsun.” Hiç açmamışsın.' },
-          { yer: 'lambader', ad: 'Lambader', bos: true, t: 'Ferhat Bey’in lambaderi. Üstünde “demirbaş” yazan bir etiket var.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının altında toz ve sana ait olmayan bir küpe. Bu da Ferhat Bey’in sorunu.' },
-          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Bir yılbaşı taktığın minik ampuller. Sökmeye üşeniyorsun; depozitodan kessinler.' }],
+          { yer: 'telefon', ad: 'Şömine rafı', t: 'Kablosu bantlı şarj aleti şömine rafında, mumların arasında kalmış. Üç yıl bununla idare ettin; cebine atıyorsun.' },
+          { yer: 'pencere', ad: 'Duvar pervazı', t: 'Pervazın üstünde annenin verdiği fesleğen. Kurumuş ama bir dalı hâlâ yeşil. Annen bunu görünce bir şey demeyecek, ama görecek.' },
+          { yer: 'kalorifer', ad: 'Şömine', t: 'Şöminenin ızgarasının arkasına düşmüş bir zarf. Üstünde babanın el yazısı var: “Yeni evin hayırlı olsun.” Hiç açmamışsın.' },
+          { yer: 'lambader', ad: 'Gümüş şamdan', bos: true, t: 'Ferhat Bey’in gümüş şamdanı. Altında “demirbaş” yazan bir etiket var.' },
+          { yer: 'hali', ad: 'Post halı', bos: true, t: 'Post halının altında toz ve sana ait olmayan bir küpe. Bu da Ferhat Bey’in sorunu.' },
+          { yer: 'isik', ad: 'Duvar süslemesi', bos: true, t: 'Bir yılbaşı alçı süslemeye doladığın minik ampuller hâlâ orada. Sökmeye üşeniyorsun; depozitodan kessinler.' }],
         sonucMetni: { tamam: 'Şarj aleti cebinde, fesleğen kolunun altında, babanın zarfı çantanda. Kapıyı çekiyorsun.', eksik: 'Aşağıdan korna geliyor. Ne unuttuysan Ferhat Bey’e kaldı.' } },
       choices: [
         { t: 'Eski evde unuttuklarını buldun.', to: 'a1', sonuc: 'tamam', adim: 's1_donus.son_tur', set: 'g1_ev_tamam' },
@@ -259,7 +259,7 @@ export const bolum1 = {
         ['hayriye', 'Tahsin’in çocuğu da orada mı? Söylesin bakalım, babası ne yapıyor?'],
         { secenek: [
           { t: 'Babam sadece mahalleyi anlattı Hayriye Teyze.', y: 1, cevap: [['hayriye', 'Mahalleyi ben de anlatırım. Ama kahvede bağırmam.']] },
-          { t: 'Bilmiyorum, ben de şimdi gördüm.', y: 0, cevap: [['semih', 'abi sen oradaydın ya']] },
+          { t: 'Bilmiyorum, ben de şimdi gördüm.', y: 0, cevap: [['semih', 'ama sen de oradaydın ya']] },
           { t: 'Emeklilik işte teyzeciğim, geçer.', y: -1, cevap: [['hayriye', 'Emeklilik geçmez evladım. Ben yirmi yıldır emekliyim.']] }] },
         ['semih', 'gruba yeni biri katıldı'],
         ['cevdet', 'Hayırlı akşamlar komşular. Bakkal dokuza kadar açık. Taze ekmek var.'],

@@ -31,7 +31,7 @@ export const bolum9 = {
       route: [['k8_zarf_iade', 'i0z'], ['', 'i0']] },
 
     i0z: { set: 'kuzguncuk', mood: 'safak', bolum: 'Bölüm 9 · Yasak Başladı', on: ['cevdet'], lines: [
-      [N, 'Sabah yedide bakkalın kepengi yeni kalkmış. Cevdet tezgâhta, gözleri kızarık; uyumamış belli.'],
+      [N, 'Sabah yedide bakkalın kepengi yeni kalkmış. Cevdet tezgâhta, gözleri kızarık; uyumadığı belli.'],
       [N, 'Zarfı tezgâha koyuyorsun. Kapalı, üç yıllık, köşesinde babanın kırmızı notu: “Teslim edilmedi. T.”'],
       [N, 'Cevdet zarfa bakıyor. Gönderen satırında kendi el yazısını tanıyor ve bir adım geri çekiliyor.'],
       ['cevdet', 'Bu… Bunu Tahsin’e ben verdim. Üç yıl önce. Gitti sanıyordum. Tapu da gelmedi diye ikinci kez istemedi.'],
@@ -86,7 +86,7 @@ export const bolum9 = {
       [N, 'Domatesleri tek tek eline alıp kokluyor. “Bu domates Kuzguncuk bostanının domatesi değil” diyor pazarcıya. “Bostanınki gibi kokmuyor.”'],
       ['nuran', 'Seçim bitince Oğuz’dan alacağım domatesi. Bostan kalırsa.'],
       [N, 'Telefonun titriyor. Bilinmeyen bir numara: “Beylerbeyi, gazino. Bu akşam zafer kutlaması. Garson eksik. Selçuk.”', 'selcuk_konus'],
-      [N, 'Semih yazıyor: “Abi Cevdet Beylerbeyi’nde gazino tutmuş, zafer kutlaması. Yarın seçim, bugün kutluyor. Garson arıyorlarmış.”', 'selcuk_birak']],
+      [N, 'Semih yazıyor: “Cevdet Beylerbeyi’nde gazino tutmuş, zafer kutlaması. Yarın seçim, bugün kutluyor. Garson arıyorlarmış.”', 'selcuk_birak']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Kalacak anne.', y: 1, cevap: 'İnşallah.' }, { t: '(domatesi kokla)', y: 0 }] }],
       ipucu: 'Cevdet’in kutlamasına garson olarak girmek. Annen ne der?',
       choices: [
@@ -105,7 +105,7 @@ export const bolum9 = {
         { t: '“Pazartesi öğlen geleyim Kaan. Sabah sayım var.”', to: 'i1d', set: 'kaan_oglen', if: 'k8_is_git' }] },
 
     i1d: { set: 'gazino', lines: [
-      [N, 'Annen gözlerini kısıyor. “Önlüğü düzgün bağla” diyor. “Garson önlüğü yamuk bağlanmaz.”', 'gazino_soyle'],
+      [N, 'Annenin sözü aklında: “Önlüğü düzgün bağla. Garson önlüğü yamuk bağlanmaz.”', 'gazino_soyle'],
       [N, 'Beylerbeyi’nde gazinonun önünde asmalar, fenerler ve beyaz örtülü masalar var. Kapıda kırmızı yelekli bir vale duruyor: Selçuk.'],
       [N, 'Selçuk seni görünce bir an duraksıyor, sonra mutfak kapısını gösterip başını eğiyor.', 'selcuk_konus'],
       [N, 'Selçuk seni görünce gözünü kaçırıyor ama durdurmuyor. Mutfak kapısı açık.', 'selcuk_birak'],
@@ -117,11 +117,11 @@ export const bolum9 = {
       ipucu: 'Bir zafer kutlamasında en önemli bilgi, kimin nerede oturacağıdır.',
       oyun: { tur: 'ara', soru: 'Tepsiyi taşırken masa planını bul.', gerek: 1, hak: 3,
         noktalar: [
-          { yer: 'ortu', ad: 'Uzun masanın örtüsü', t: 'Örtünün üstünde isim kartları: “Murat Kaya · Cevdet Bey · İmar Müdürü.” Üçü yan yana, sahnenin önünde.' },
-          { yer: 'mum', ad: 'Mumlar', bos: true, t: 'Mumların hepsi turuncu. Kuzguncuk Yapı’nın rengi. Biri tesadüf olmadığını söylesin.' },
-          { yer: 'sandalye', ad: 'Sandalye', bos: true, t: 'Sandalyelere kurdele bağlanmış. Kurdelelerin ucunda küçük, plastik palmiyeler.' },
-          { yer: 'duvar', ad: 'Duvar', bos: true, t: 'Duvarda Boğaz manzaralı bir tablo ve bir yangın tüpü. Tablo yamuk, yangın tüpü düz.' },
-          { yer: 'zemin', ad: 'Zemin', bos: true, t: 'Zeminde bir peçete. Üstünde bir telefon numarası ve bir kalp. Başka bir hikâye.' }],
+          { yer: 'ortu', ad: 'Sahne', t: 'Sahneye kurulan uzun masanın örtüsünde isim kartları: “Murat Kaya · Cevdet Bey · İmar Müdürü.” Üçü yan yana, en önde.' },
+          { yer: 'mum', ad: 'Sahne ışıkları', bos: true, t: 'Sahne ışıklarının hepsine turuncu jelatin geçirilmiş. Kuzguncuk Yapı’nın rengi. Tesadüf olduğuna kimse inanmaz.' },
+          { yer: 'sandalye', ad: 'Basamaklar', bos: true, t: 'Sahnenin basamaklarına kurdele bağlanmış. Kurdelelerin ucunda küçük, plastik palmiyeler.' },
+          { yer: 'duvar', ad: 'Sahne perdesi', bos: true, t: 'Perdenin kenarında bir yangın tüpü asılı. Perde yamuk, yangın tüpü düz.' },
+          { yer: 'zemin', ad: 'Parke', bos: true, t: 'Parkede bir peçete. Üstünde bir telefon numarası ve bir kalp. Başka bir hikâye.' }],
         sonucMetni: { tamam: 'Kartların fotoğrafını çekip tepsiyi masaya bırakıyorsun. Murat, Cevdet ve İmar Müdürü aynı masada.', eksik: 'Şef garson tepsiyi elinden alıp seni mutfağa geri yolluyor.' } },
       choices: [
         { t: 'Masa planını buldun.', to: 'i0p', sonuc: 'tamam', adim: 's9_yasak.gazino', set: 'g9_masa_plani', guven: { oy: +1 } },
@@ -155,7 +155,7 @@ export const bolum9 = {
     i1b: { set: 'gazino_ust', mood: 'gece', on: ['cevdet'], lines: [
       [N, 'Akşamüstü bir garson sana katlanmış bir kâğıt uzatıyor: “Balkona gel.” Üst kattaki balkonda Cevdet yalnız, Boğaz’a bakıyor.'],
       ['cevdet', 'Garson olmuşsun. Yakışmış. Baban da yakışırdı, her şey yakışır ona.'],
-      ['cevdet', 'Kırk bir isim annemin köyündendi. Ben yazmadım. Ama on sekiz yıl sildirmedim de. Ben bunu biliyordum, sen öğrendin, ödeştik.', 'cevdet>=4'],
+      ['cevdet', 'Kırk bir ismi sana bir kere söyledim, bir daha söylemem. On sekiz yıl sildirmedim; ben biliyordum, sen öğrendin. Ödeştik.', 'cevdet>=4'],
       ['cevdet', 'Zarfı getirdin bu sabah. Murat bilmiyor. Bilmeyecek de.', 'k8_zarf_iade'],
       ['cevdet', 'Ne arıyorsun burada? Yarın sandık var. Git, babanın yanında ol.', 'cevdet<=3'],
       [N, 'Cevdet tespihini korkuluğun üstüne bırakıyor. Aşağıda orkestra yine notayı kaçırıyor.'],
@@ -209,7 +209,7 @@ export const bolum9 = {
       [N, 'Bakkalın köşesinde bir bisiklet zili çalıyor. Baban eski postacı bisikletinin üstünde, ter içinde; kravatı gevşek, doktorun yasakladığı her şeyi yapıyor.'],
       [N, 'Bisikletin sepetinde bir kavanoz reçel, iki paket çay ve bir fesleğen saksısı var. Hepsi kapılardan.'],
       ['tahsin', 'Son tur. Postacı emekli olurken son turunu atar. Benimki kırk gün gecikti.'],
-      ['tahsin', 'Ayten Hanım fesleğen verdi. Kocasının ölüm haberini bir gün geç getirmiştim, kırk yıl önce. Şimdi söyledi, biliyormuş.']],
+      ['tahsin', 'Ayten Hanım fesleğen verdi. Oğlunun ağzından yazdığım o mektubu biliyormuş, kırk yıldır. Bugün söyledi.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Baba, doktor!', y: 0, cevap: 'Doktor da postacı değil.' }, { t: 'Helal baba.', y: 1 }] }],
       ipucu: 'Babanın son turu. Doktor ne derse desin.',
       choices: [
@@ -224,10 +224,10 @@ export const bolum9 = {
 
     i2: { set: 'kuzguncuk', mood: 'gece', on: ['semih'], soru: 'Semih’in videosunu ne yapacaksın?', lines: [
       [N, 'Afişler duvarlarda son kez duruyor: babanın yüzü, Cevdet’in yüzü, Deniz’in QR kodu.'],
-      ['semih', 'Abi hazır. Her şey bir videoda. Yarım saat sonra yasak, sonra hiçbir şey atamayız.'],
+      ['semih', 'Hazır. Her şey bir videoda. Yarım saat sonra yasak, sonra hiçbir şey atamayız.'],
       [N, 'Videoda kırk bir hayalet, Ataşehir’deki plan, gazinodaki masa kartları var.'],
       [N, 'Murat’ın vapurdaki sesi de var: “Seçimden sonra bostan bizim.”', 'k7_rusvet_kayit'],
-      ['semih', 'Bir tık abi. Mahalle bu gece görür, yarın sandığa gider. Ya da hiç görmez.']],
+      ['semih', 'Bir tık. Mahalle bu gece görür, yarın sandığa gider. Ya da hiç görmez.']],
       ipucu: 'Bir video bir gecede bir seçimi değiştirebilir. Ya da bir savcılığı.',
       choices: [
         { t: '“Gönder. Hepsini. Şimdi.”', to: 'i2b', set: 'k9_yayin_hepsi', guven: { oy: +1, baba: -1 },

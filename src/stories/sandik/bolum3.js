@@ -31,10 +31,10 @@ export const bolum3 = {
     c0: { set: 'sokak', bolum: 'Bölüm 3 · Afiş Gecesi', on: ['semih', 'tahsin'], lines: [
       [N, 'Üsküdar’ın arka sokaklarından birinde Doğan Matbaa’nın camında “Düğün Davetiyesi · Kartvizit · Seçim” yazıyor.'],
       [N, 'Matbaacı Doğan Bey seçimleri seviyor; seçim zamanı makineleri gece gündüz çalışıyor. Duvarda yirmi yılın afişleri asılı.'],
-      ['semih', 'Abi, mor fon. Yazı sarı. Bıyık ortada. Ben tasarladım, telefonda.'],
+      ['semih', 'Bak, mor fon. Yazı sarı. Bıyık ortada. Ben tasarladım, telefonda.'],
       [N, 'Doğan Bey hesap makinesine bakıyor. Bütçe ya beş yüz kötü kâğıda ya yüz iyi kâğıda yetiyor.'],
       ['tahsin', 'Yüz yeter. Ben hangi duvara kimin baktığını bilirim.']],
-      tepki: [{ satir: 2, secenekler: [{ t: 'Güzel olmuş.', y: 1, cevap: 'Biliyorum abi.' }, { t: 'Mor mu?', y: 0, cevap: 'Mor asil renk abi.' }] }],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Güzel olmuş.', y: 1, cevap: 'Biliyorum.' }, { t: 'Mor mu?', y: 0, cevap: 'Mor asil renktir.' }] }],
       ipucu: 'Çok afiş çok göz demek. Doğru duvar doğru göz demek.',
       choices: [
         { t: '“Beş yüz basın. Kuzguncuk’ta boş duvar kalmasın.”', to: 'c0b', set: 'afis_cok', guven: { oy: +1 } },
@@ -74,7 +74,7 @@ export const bolum3 = {
 
     c0g: { set: 'kafe', mood: 'gece', on: ['semih', 'tahsin'], lines: [
       [N, 'Rıza Abi ocağın başından bağırıyor: “Islak kâğıdı sobaya yaklaştırmayın, kahvehaneyi yakacaksınız!”'],
-      ['semih', 'Bunlar mahallenin bütün duvarlarını biliyor abi. Hangisi yağmur alır, hangisine güneş vurur.'],
+      ['semih', 'Bunlar mahallenin bütün duvarlarını biliyor. Hangisi yağmur alır, hangisine güneş vurur.'],
       ['tahsin', 'Ben de bilirim. Ama ben artık tırmanamıyorum.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Tırmanırsın baba.', y: 1, cevap: 'Tırmanırım da inemem.' }, { t: '(gül)', y: 0 }] }],
       next: 'c0x' },
@@ -82,7 +82,7 @@ export const bolum3 = {
     c0x: { set: 'kafe', on: ['semih', 'tahsin'], lines: [
       [N, 'Tam o sırada ipteki bir afiş kayıp sobanın borusuna değiyor. Kâğıt kıvrılıyor; babanın bıyığından ince bir duman yükseliyor.'],
       [N, 'Rıza Abi “Dedim ben!” diye bağırıyor. Okey masasındakiler ayağa kalkıyor, kimse ne yapacağını bilmiyor.'],
-      ['semih', 'Abi dur, söndürmeden bir saniye çekeyim. Bu içerik.']],
+      ['semih', 'Dur, söndürmeden bir saniye çekeyim. Bu içerik.']],
       ipucu: 'Bir afiş yanıyor. Ne yaparsan yap, yarın birileri bunu anlatacak.',
       choices: [
         { t: 'Masadaki çay bardağını afişin üstüne boşalt.', to: 'c0y', set: 'afis_cay' },
@@ -117,7 +117,7 @@ export const bolum3 = {
 
     c1c: { set: 'kuzguncuk', mood: 'gece', on: ['cevdet'], lines: [
       [N, 'Kepengin altından içerisi görünüyor. Cevdet tezgâhın başında gözlüklerini takmış, kehribar tespihinin tanelerini bir ipe diziyor.'],
-      [N, 'Taneleri tek tek sayıyor, dudakları kıpırdıyor. Otuz bire gelince duruyor ve tezgâhın altına bakıyor.'],
+      [N, 'Taneleri tek tek sayıyor, dudakları kıpırdıyor. Otuz ikiye gelince duruyor ve tezgâhın altına bakıyor.'],
       [N, 'Elin cebine gidiyor. Bostanda bulduğun tane parmaklarının arasında.']],
       ipucu: 'Bir tespihin eksik tanesi kimin cebindeyse, o kişinin elinde bir soru vardır.',
       choices: [
@@ -128,23 +128,23 @@ export const bolum3 = {
       [N, 'Cevdet başını kaldırıp tespihi avucunda kapatıyor. “İyi geceler” diyor. “Afişler güzel olmuş, bıyık hariç.”', 'gece_cevdet_selam'],
       [N, 'Yokuşu çıkıyorsun. Arkanda kepenk birden sonuna kadar iniyor.', 'gece_cevdet_gec'],
       [N, 'Sokağın köşesinde bir gölge, telefonu kulağında, sizi izliyor: Selçuk. Her afişten sonra fısıldıyor.'],
-      ['semih', 'Abi, Selçuk bizi rapor ediyor. Ben öbür sokağa geçiyorum, oradan yazarım.']],
+      ['semih', 'Selçuk bizi rapor ediyor. Ben öbür sokağa geçiyorum, oradan yazarım.']],
       next: 'g3sohbet' },
 
     g3sohbet: { set: 'kuzguncuk', mood: 'gece', on: ['nuran'], lines: [
       [N, 'Semih öbür sokaktan yazmaya başlıyor.']],
       ipucu: 'Gece yarısı bir mahallede kimin nerede olduğunu bilmek afişten önemlidir.',
       oyun: { tur: 'sohbet', kim: 'semih', soru: 'Semih öbür sokaktan yazıyor.', akis: [
-        ['semih', 'abi buradayım. fırının arkası'],
+        ['semih', 'buradayım. fırının arkası'],
         ['semih', 'selçuk telefonda. "fırının camı, hayriye teyzenin duvarı" diyor. bizi sayıyor'],
         { secenek: [
           { t: 'Kimi arıyor?', y: 1, cevap: [['semih', 'bilmiyorum. ama karşıdaki "tamam, üçte" dedi'], ['semih', 'hoparlör açık, sesini duydum']] },
           { t: 'Bırak saysın. Biz asmaya devam.', y: 0, cevap: [['semih', 'tamam ama biri üçte bir şey yapacak']] },
-          { t: 'Git önüne çık, ne yaptığını sor.', y: -1, cevap: [['semih', 'abi o benden iki kafa uzun'], ['semih', 'ben video çekerim, kavga etmem']] }] },
+          { t: 'Git önüne çık, ne yaptığını sor.', y: -1, cevap: [['semih', 'o benden iki kafa uzun'], ['semih', 'ben video çekerim, kavga etmem']] }] },
         ['semih', 'bantımız bitiyor. elli metre kaldı'],
         { secenek: [
           { t: 'Yokuşun dibindeki büfeye git, bant al.', y: 1, cevap: [['semih', 'büfede deniz ablanın afişi var ama. turuncu']] },
-          { t: 'Annemin koli bandını kullan.', y: 0, cevap: [['semih', 'kahverengi bant mı? mor afişe? estetik abi estetik']] }] }],
+          { t: 'Annemin koli bandını kullan.', y: 0, cevap: [['semih', 'kahverengi bant mı? mor afişe? estetik diye bir şey var']] }] }],
         sonucMetni: { iyi: 'Semih Selçuk’un telefonunu duymuş: saat üçte bir şey olacak.', orta: 'Semih yazmaya devam ediyor, bant azalıyor.', kotu: 'Semih “ben çekiyorum” deyip susuyor.' } },
       choices: [
         { t: 'Semih’ten saat üçü öğrendin.', to: 'c1d', sonuc: 'iyi', set: 'g3_uc_biliyor', guven: { oy: +1 } },
@@ -195,7 +195,7 @@ export const bolum3 = {
 
     c2b: { set: 'iskele', mood: 'gece', on: ['deniz'], lines: [
       [N, 'Son vapur gitmiş. Deniz merdivenin basamağına oturup tutkallı ellerine bakıyor.'],
-      ['deniz', 'Ben Kuzguncuk’ta doğmadım, biliyorsun. Beş yıl önce geldim, kira ucuzdu. Şimdi pahalı. Belki biraz da benim yüzümden.'],
+      ['deniz', 'Ben Kuzguncuk’ta doğmadım, biliyorsun. Geldiğimde bu sokakta tek bir kafe yoktu. Şimdi altı tane var, biri benim.'],
       ['deniz', 'Kafeler, influencer’lar, yulaf sütü. Muhtar olursam bunu düzeltirim diye düşünüyorum. Saçma mı?'],
       [N, 'İskelenin ışığı yüzüne vuruyor. Bu soruyu kameraya değil sana soruyor.'],
       ['deniz', 'O sponsoru reddettim bu arada. Kirayı nasıl ödeyeceğimi bilmiyorum ama reddettim.', 'deniz_sponsor_ret'],
@@ -208,12 +208,12 @@ export const bolum3 = {
       ipucu: 'Gece söken eller alçak duvarlara uzanır. Yüksek ve aydınlık bir yer düşün.',
       oyun: { tur: 'ara', soru: 'Son afişi asacak yeri bul.', gerek: 1, hak: 3,
         noktalar: [
-          { yer: 'pencere', ad: 'Fırının üst penceresi', t: 'Hamdi’nin üst penceresi. Merdivensiz kimse uzanamaz; sabah fırın kuyruğu tam karşısında durur.' },
-          { yer: 'golge', ad: 'Karanlık köşe', bos: true, t: 'Burası çok karanlık. Afiş asılır, sabaha kadar biri söker, kimse görmez.' },
+          { yer: 'pencere', ad: 'Karşı balkon', t: 'Hamdi’nin balkonu, fırının tam üstünde. Merdivensiz kimse uzanamaz; sabah fırın kuyruğu tam karşısında durur.' },
+          { yer: 'golge', ad: 'Kepenkler', bos: true, t: 'Kapalı kepenkler. Buraya asılan afişi sabah dükkân açılınca kepenkle birlikte yukarı sararlar.' },
           { yer: 'araba', ad: 'Park etmiş araba', bos: true, t: 'Arabanın camına afiş asılmaz. Sahibi Hamdi’nin kayınbiraderi; bir de kızar.' },
-          { yer: 'rogar', ad: 'Rögar kapağı', bos: true, t: 'Rögarın üstüne afiş. Semih “sanat” diyor, sen “hayır” diyorsun.' },
-          { yer: 'kaldirim', ad: 'Kaldırım taşı', bos: true, t: 'Yere asılan afişin üstünden geçerler. Babanın yüzüne basılmasın.' }],
-        sonucMetni: { tamam: 'Son afiş fırının üst penceresinde. Sabah kuyruk ona bakacak.', eksik: 'Son afiş çuvalda kaldı. Sabah ona da bir yer bulursun.' } },
+          { yer: 'rogar', ad: 'Yerdeki gazete', bos: true, t: 'Yerde ıslak bir gazete. Semih afişi gazetenin üstüne yapıştırıp “sanat” diyor, sen “hayır” diyorsun.' },
+          { yer: 'kaldirim', ad: 'Kaldırım', bos: true, t: 'Yere asılan afişin üstünden geçerler. Babanın yüzüne basılmasın.' }],
+        sonucMetni: { tamam: 'Son afiş fırının balkonunda. Sabah kuyruk ona bakacak.', eksik: 'Son afiş çuvalda kaldı. Sabah ona da bir yer bulursun.' } },
       choices: [
         { t: 'Son afişi doğru yere astın.', to: 'c3', sonuc: 'tamam', adim: 's3_afis.yer', set: 'g3_son_afis', guven: { oy: +1 } },
         { t: 'Son afiş çuvalda kaldı.', to: 'c3', set: 'g3_afis_cuval' }] },
@@ -223,7 +223,7 @@ export const bolum3 = {
       [N, 'Yokuşta kapüşonlu üç gölge, ellerinde maket bıçakları, duvardan duvara koşuyor. Babanın yüzü yere düşüyor; bir kere, on kere.'],
       [N, 'Semih köşeden bağırınca gölgeler dağılıyor. Biri düşüp kalkıyor ve kaçarken bir maket bıçağı düşürüyor.'],
       [N, 'Bıçağın sapına beyaz bir etiket yapıştırılmış: “Cevdet Market.”'],
-      ['semih', 'Abi, bakkalın camındaki afişi de biz keselim. Bir tane. Eşit olsun.'],
+      ['semih', 'Bakkalın camındaki afişi de biz keselim. Bir tane. Eşit olsun.'],
       [N, 'Baban elinde yırtık bir afiş yarısıyla köşeden çıkıyor. Kendi yüzü ortadan bölünmüş. Sana bakıyor.']],
       ipucu: 'Yırtılan bir afişe yırtarak cevap vermek kolaydır. Mahalle hangisini konuşur?',
       choices: [
@@ -241,12 +241,12 @@ export const bolum3 = {
 
     c3x: { set: 'kuzguncuk', mood: 'gece', lines: [
       [N, 'Yokuşun dibindeki merdivenin altında biri oturuyor. Kapüşonu inmiş, dizi kanıyor: Selçuk. Kaçarken düşen oymuş.'],
-      [N, 'Elindeki telefonda “Dayı” yazan cevapsız bir arama var. Seni görünce kalkmaya çalışıyor, kalkamıyor.'],
-      [N, '“Ben kesmedim” diyor. “Ben sadece kovayı tuttum. Dayım kampanya böyle olur dedi.”']],
+      [N, 'Elindeki telefonda “Amca” yazan cevapsız bir arama var. Seni görünce kalkmaya çalışıyor, kalkamıyor.'],
+      [N, '“Ben kesmedim” diyor. “Ben sadece kovayı tuttum. Amcam kampanya böyle olur dedi.”']],
       ipucu: 'Selçuk bu gece kimin tarafında olduğunu bilmiyor. Senin ne yaptığını ise hatırlayacak.',
       choices: [
         { t: 'Dizine mendilini bağla: “Kalk, seni kapına kadar götüreyim.”', to: 'c3h', set: 'selcuk_yara' },
-        { t: 'Fotoğrafını çek: “Bunu dayına sen mi anlatırsın, ben mi?”', to: 'c3h', set: 'selcuk_foto' },
+        { t: 'Fotoğrafını çek: “Bunu amcana sen mi anlatırsın, ben mi?”', to: 'c3h', set: 'selcuk_foto' },
         { t: 'Görmemiş gibi yap, yürü.', to: 'c3h', set: 'selcuk_gec' }] },
 
     c3h: { set: 'kuzguncuk', mood: 'safak', on: ['hayriye'], lines: [
@@ -357,7 +357,7 @@ export const bolum3 = {
     c4e: { set: 'kuzguncuk', on: ['semih', 'tahsin'], lines: [
       [N, 'Öğleye doğru afiş ekibi merdivende bir rapor okuyor. Kısa boylu çocuk kâğıdı açıyor.'],
       [N, '“Seksen iki afiş ayakta. On sekizi yamuk. Üçünü köpek yedi. Bir tanesini Hamdi abi fırının içine aldı, ekmeklerin başına astı.”'],
-      ['semih', 'Profesyonel rapor abi. Ben bunları işe alırım.'],
+      ['semih', 'Profesyonel rapor bu. Ben bunları işe alırım.'],
       ['tahsin', 'Köpek hangi afişi yedi? Bıyıklı olanı mı?'],
       [N, 'Kısa boylu çocuk raporu katlayıp elini uzatıyor. Annen avucuna sıcak bir gözleme bırakıyor; anlaşma tamam.'],
       [N, 'Raporun en altında bir satır daha var: “Kahvehanedeki çaylı afiş kurudu. Kahverengi, ama ayakta.”', 'afis_cay'],
@@ -367,7 +367,7 @@ export const bolum3 = {
       next: 'c4h' },
 
     c4h: { set: 'kuzguncuk', on: ['tahsin'], lines: [
-      [N, 'Kahvehaneye yürürken baban yokuşun ortasında duruyor ve fırının üst penceresindeki afişe bakıyor. Kendi yüzüne bakmayı hâlâ beceremiyor.'],
+      [N, 'Kahvehaneye yürürken baban yokuşun ortasında duruyor ve fırının balkonundaki afişe bakıyor. Kendi yüzüne bakmayı hâlâ beceremiyor.'],
       ['tahsin', 'Bu kadar insan bu kadar afişe bakıyor. Bakan oy verir mi sence? Doğru söyle.'],
       [N, 'Yanından iki genç geçiyor, afişe bakıp gülüyorlar. Biri “Kapını bilen muhtar” diye okuyor, öbürü “Benimkini bilmez” diyor.']],
       ipucu: 'Babanın sorusuna verdiğin cevap, onun seni dinleyip dinlemeyeceğini belirler.',
