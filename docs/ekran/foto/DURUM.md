@@ -285,3 +285,11 @@ karakterler plakadan parlak. Düzeltmeler:
   (gece blue_lagoon_night); kuzguncuk palermo_sidewalk (gece vignaioli_night); bahçe killesberg_park; vapur güvertesi
   shark_rock_pier; sarıyer barınak simons_town_harbour; gazino bahçe/bugün golden_bay. Önce/sonra:
   `docs/ekran/foto/tur6/mekan_once_sonra_2.webp`, `_3.webp`.
+- 3. parti (inceleme düzeltmeleri): her mekânın bütün ruh hâlleri aynı fotoğraf ve açı (ton farklı; gece iç mekânda sıcak
+  ve az doygun lamba ışığı, dış mekânda alacakaranlık); açılar telefonun dikey kırpımında (ortadaki şerit) arkada derinlik
+  kalacak biçimde yeniden seçildi (duvara bakan açılar elendi). Değişen fotoğraflar: oda relax_inn_seaview_suite (balkon,
+  deniz), kuzguncuk_oda lythwood_lounge, gazino dancing_hall (sahne), avukat bürosu reading_room, ofis poly_haven_studio
+  (koridor açısı), hastane hospital_room_2 (koridora açılan kapı), kafe (asma kat), ev (mutfak), sokak bütün ruh hâllerinde
+  urban_alley_01. "Ara" mini oyununun noktaları (`src/engine/plaka_yerleri.js`) yeni fotoğraflardaki gerçek eşyalara
+  yeniden yerleştirildi (kimlikler aynı); doğrulama ekran görüntüleri `docs/ekran/foto/tur6/ara_noktalari_*.webp`
+  (`scripts/foto/ekran6-ara.mjs`). Not: hikâyelerdeki nokta metinleri eski eşyaları anabilir (ör. "Islak zemin levhası").

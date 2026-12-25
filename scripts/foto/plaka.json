@@ -412,27 +412,28 @@
     "ad": "comfy_cafe",
     "cozunurluk": "8k"
    },
-   "hdriDon": 315
+   "hdriDon": 320
   },
   "gece": {
    "hdriPlaka": {
     "ad": "comfy_cafe",
     "cozunurluk": "8k"
    },
-   "hdriDon": 315,
+   "hdriDon": 320,
    "hdriRenk": [
-    0.62,
-    0.66,
-    0.85
+    0.95,
+    0.8,
+    0.62
    ],
-   "pozEk": -0.7
+   "pozEk": -0.8,
+   "hdriDoygun": 0.85
   },
   "safak": {
    "hdriPlaka": {
     "ad": "comfy_cafe",
     "cozunurluk": "8k"
    },
-   "hdriDon": 315,
+   "hdriDon": 320,
    "hdriRenk": [
     1.08,
     0.88,
@@ -444,7 +445,7 @@
     "ad": "comfy_cafe",
     "cozunurluk": "8k"
    },
-   "hdriDon": 315,
+   "hdriDon": 320,
    "hdriDoygun": 0.72,
    "hdriRenk": [
     0.92,
@@ -458,14 +459,14 @@
     "ad": "comfy_cafe",
     "cozunurluk": "8k"
    },
-   "hdriDon": 315
+   "hdriDon": 320
   },
   "disko": {
    "hdriPlaka": {
     "ad": "comfy_cafe",
     "cozunurluk": "8k"
    },
-   "hdriDon": 315,
+   "hdriDon": 320,
    "hdriRenk": [
     1.1,
     0.72,
@@ -578,10 +579,17 @@
   },
   "gece": {
    "hdriPlaka": {
-    "ad": "lythwood_lounge",
+    "ad": "photo_studio_london_hall",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45
+   "hdriDon": 180,
+   "hdriRenk": [
+    0.95,
+    0.8,
+    0.62
+   ],
+   "pozEk": -0.8,
+   "hdriDoygun": 0.85
   },
   "gergin": {
    "hdriPlaka": {
@@ -623,11 +631,11 @@
    },
    "hdriDon": 180,
    "hdriRenk": [
-    0.75,
-    0.8,
-    0.9
+    0.78,
+    0.82,
+    0.92
    ],
-   "pozEk": -0.4,
+   "pozEk": -0.5,
    "hdriDoygun": 0.8
   }
  },
@@ -704,29 +712,43 @@
   "_": {
    "hdriPlaka": {
     "ad": "urban_alley_01",
-    "cozunurluk": "16k"
+    "cozunurluk": "8k"
    },
    "hdriDon": 270,
    "pozEk": -0.35
   },
   "gece": {
    "hdriPlaka": {
-    "ad": "cobblestone_street_night",
-    "cozunurluk": "16k"
+    "ad": "urban_alley_01",
+    "cozunurluk": "8k"
    },
-   "hdriDon": 205
+   "hdriDon": 270,
+   "hdriRenk": [
+    0.45,
+    0.55,
+    0.85
+   ],
+   "pozEk": -1.4,
+   "hdriDoygun": 0.7
   },
   "yagmur": {
    "hdriPlaka": {
-    "ad": "vignaioli_night",
-    "cozunurluk": "16k"
+    "ad": "urban_alley_01",
+    "cozunurluk": "8k"
    },
-   "hdriDon": 270
+   "hdriDon": 270,
+   "hdriRenk": [
+    0.7,
+    0.76,
+    0.88
+   ],
+   "pozEk": -0.7,
+   "hdriDoygun": 0.7
   },
   "bahce": {
    "hdriPlaka": {
     "ad": "urban_alley_01",
-    "cozunurluk": "16k"
+    "cozunurluk": "8k"
    },
    "hdriDon": 270,
    "pozEk": -0.35
@@ -734,7 +756,7 @@
   "safak": {
    "hdriPlaka": {
     "ad": "urban_alley_01",
-    "cozunurluk": "16k"
+    "cozunurluk": "8k"
    },
    "hdriDon": 270,
    "hdriRenk": [
@@ -747,16 +769,42 @@
   "gergin": {
    "hdriPlaka": {
     "ad": "urban_alley_01",
-    "cozunurluk": "16k"
+    "cozunurluk": "8k"
    },
    "hdriDon": 270,
-   "hdriDoygun": 0.75,
+   "hdriDoygun": 0.72,
    "hdriRenk": [
-    0.9,
     0.92,
+    0.93,
     1.0
    ],
-   "pozEk": -0.35
+   "pozEk": -0.6499999999999999
+  },
+  "disko": {
+   "hdriPlaka": {
+    "ad": "urban_alley_01",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 270,
+   "hdriRenk": [
+    1.1,
+    0.72,
+    1.0
+   ],
+   "pozEk": -0.4
+  },
+  "sihir": {
+   "hdriPlaka": {
+    "ad": "urban_alley_01",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 270,
+   "hdriRenk": [
+    0.85,
+    0.75,
+    1.1
+   ],
+   "pozEk": -0.3
   }
  },
  "mahzen": {
@@ -830,7 +878,7 @@
     "ad": "castle_zavelstein_cellar",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45,
+   "hdriDon": 40,
    "hdriDoygun": 0.72,
    "hdriRenk": [
     0.92,
@@ -844,27 +892,28 @@
     "ad": "castle_zavelstein_cellar",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45,
+   "hdriDon": 40,
    "hdriRenk": [
-    0.62,
-    0.66,
-    0.85
+    0.95,
+    0.8,
+    0.62
    ],
-   "pozEk": -0.7
+   "pozEk": -0.8,
+   "hdriDoygun": 0.85
   },
   "_": {
    "hdriPlaka": {
     "ad": "castle_zavelstein_cellar",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45
+   "hdriDon": 40
   },
   "yangin": {
    "hdriPlaka": {
     "ad": "castle_zavelstein_cellar",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45,
+   "hdriDon": 40,
    "hdriRenk": [
     1.15,
     0.8,
@@ -876,13 +925,13 @@
     "ad": "castle_zavelstein_cellar",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45,
+   "hdriDon": 40,
    "hdriRenk": [
-    0.75,
-    0.8,
-    0.9
+    0.78,
+    0.82,
+    0.92
    ],
-   "pozEk": -0.4,
+   "pozEk": -0.5,
    "hdriDoygun": 0.8
   },
   "sualti": {
@@ -890,7 +939,7 @@
     "ad": "castle_zavelstein_cellar",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45,
+   "hdriDon": 40,
    "hdriRenk": [
     0.6,
     0.85,
@@ -902,7 +951,7 @@
     "ad": "castle_zavelstein_cellar",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45,
+   "hdriDon": 40,
    "hdriRenk": [
     1.1,
     0.72,
@@ -952,7 +1001,7 @@
     "ad": "music_hall_02",
     "cozunurluk": "8k"
    },
-   "hdriDon": 225,
+   "hdriDon": 200,
    "hdriDoygun": 0.72,
    "hdriRenk": [
     0.92,
@@ -966,20 +1015,21 @@
     "ad": "music_hall_02",
     "cozunurluk": "8k"
    },
-   "hdriDon": 225,
+   "hdriDon": 200,
    "hdriRenk": [
-    0.62,
-    0.66,
-    0.85
+    0.95,
+    0.8,
+    0.62
    ],
-   "pozEk": -0.7
+   "pozEk": -0.8,
+   "hdriDoygun": 0.85
   },
   "_": {
    "hdriPlaka": {
     "ad": "music_hall_02",
     "cozunurluk": "8k"
    },
-   "hdriDon": 225
+   "hdriDon": 200
   }
  },
  "gazino": {
@@ -998,10 +1048,10 @@
   },
   "gergin": {
    "hdriPlaka": {
-    "ad": "colorful_studio",
+    "ad": "dancing_hall",
     "cozunurluk": "8k"
    },
-   "hdriDon": 90,
+   "hdriDon": 135,
    "hdriDoygun": 0.72,
    "hdriRenk": [
     0.92,
@@ -1012,30 +1062,31 @@
   },
   "_": {
    "hdriPlaka": {
-    "ad": "colorful_studio",
+    "ad": "dancing_hall",
     "cozunurluk": "8k"
    },
-   "hdriDon": 90
+   "hdriDon": 135
   },
   "gece": {
    "hdriPlaka": {
-    "ad": "colorful_studio",
+    "ad": "dancing_hall",
     "cozunurluk": "8k"
    },
-   "hdriDon": 90,
+   "hdriDon": 135,
    "hdriRenk": [
-    0.62,
-    0.66,
-    0.85
+    0.95,
+    0.8,
+    0.62
    ],
-   "pozEk": -0.7
+   "pozEk": -0.8,
+   "hdriDoygun": 0.85
   },
   "disko": {
    "hdriPlaka": {
-    "ad": "colorful_studio",
+    "ad": "dancing_hall",
     "cozunurluk": "8k"
    },
-   "hdriDon": 90,
+   "hdriDon": 135,
    "hdriRenk": [
     1.1,
     0.72,
@@ -1045,10 +1096,10 @@
   },
   "safak": {
    "hdriPlaka": {
-    "ad": "colorful_studio",
+    "ad": "dancing_hall",
     "cozunurluk": "8k"
    },
-   "hdriDon": 90,
+   "hdriDon": 135,
    "hdriRenk": [
     1.08,
     0.88,
@@ -1118,11 +1169,12 @@
    },
    "hdriDon": 180,
    "hdriRenk": [
-    0.62,
-    0.66,
+    0.45,
+    0.55,
     0.85
    ],
-   "pozEk": -0.7
+   "pozEk": -1.4,
+   "hdriDoygun": 0.7
   },
   "safak": {
    "hdriPlaka": {
@@ -1223,36 +1275,46 @@
   },
   "gece": {
    "hdriPlaka": {
-    "ad": "lythwood_lounge",
+    "ad": "brown_photostudio_04",
     "cozunurluk": "8k"
    },
-   "hdriDon": 0
+   "hdriDon": 120,
+   "hdriRenk": [
+    0.95,
+    0.8,
+    0.62
+   ],
+   "pozEk": -0.4,
+   "hdriDoygun": 0.85
   },
   "_": {
    "hdriPlaka": {
     "ad": "brown_photostudio_04",
     "cozunurluk": "8k"
    },
-   "hdriDon": 90
+   "hdriDon": 120,
+   "pozEk": 0.4
   },
   "safak": {
    "hdriPlaka": {
     "ad": "brown_photostudio_04",
     "cozunurluk": "8k"
    },
-   "hdriDon": 90,
+   "hdriDon": 120,
    "hdriRenk": [
     1.08,
     0.88,
     0.72
-   ]
+   ],
+   "pozEk": 0.4
   },
   "bahce": {
    "hdriPlaka": {
     "ad": "brown_photostudio_04",
     "cozunurluk": "8k"
    },
-   "hdriDon": 90
+   "hdriDon": 120,
+   "pozEk": 0.4
   }
  },
  "ofis": {
@@ -1275,27 +1337,28 @@
     "ad": "poly_haven_studio",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45
+   "hdriDon": 240
   },
   "gece": {
    "hdriPlaka": {
     "ad": "poly_haven_studio",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45,
+   "hdriDon": 240,
    "hdriRenk": [
-    0.62,
-    0.66,
-    0.85
+    0.95,
+    0.8,
+    0.62
    ],
-   "pozEk": -0.7
+   "pozEk": -0.8,
+   "hdriDoygun": 0.85
   },
   "gergin": {
    "hdriPlaka": {
     "ad": "poly_haven_studio",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45,
+   "hdriDon": 240,
    "hdriDoygun": 0.72,
    "hdriRenk": [
     0.92,
@@ -1309,13 +1372,13 @@
     "ad": "poly_haven_studio",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45,
+   "hdriDon": 240,
    "hdriRenk": [
-    0.75,
-    0.8,
-    0.9
+    0.78,
+    0.82,
+    0.92
    ],
-   "pozEk": -0.4,
+   "pozEk": -0.5,
    "hdriDoygun": 0.8
   }
  },
@@ -1385,13 +1448,13 @@
     "ad": "simons_town_harbour",
     "cozunurluk": "8k"
    },
-   "hdriDon": 180,
-   "pozEk": -1.4,
+   "hdriDon": 160,
    "hdriRenk": [
     0.45,
     0.55,
     0.85
    ],
+   "pozEk": -1.4,
    "hdriDoygun": 0.7
   },
   "safak": {
@@ -1399,7 +1462,7 @@
     "ad": "simons_town_harbour",
     "cozunurluk": "8k"
    },
-   "hdriDon": 180,
+   "hdriDon": 160,
    "hdriRenk": [
     1.08,
     0.88,
@@ -1411,35 +1474,35 @@
     "ad": "simons_town_harbour",
     "cozunurluk": "8k"
    },
-   "hdriDon": 180
+   "hdriDon": 160
   },
   "bahce": {
    "hdriPlaka": {
     "ad": "simons_town_harbour",
     "cozunurluk": "8k"
    },
-   "hdriDon": 180
+   "hdriDon": 160
   },
   "yagmur": {
    "hdriPlaka": {
     "ad": "simons_town_harbour",
     "cozunurluk": "8k"
    },
-   "hdriDon": 180,
+   "hdriDon": 160,
    "hdriRenk": [
-    0.75,
-    0.8,
-    0.9
+    0.7,
+    0.76,
+    0.88
    ],
-   "pozEk": -0.4,
-   "hdriDoygun": 0.8
+   "pozEk": -0.7,
+   "hdriDoygun": 0.7
   },
   "gergin": {
    "hdriPlaka": {
     "ad": "simons_town_harbour",
     "cozunurluk": "8k"
    },
-   "hdriDon": 180,
+   "hdriDon": 160,
    "hdriDoygun": 0.72,
    "hdriRenk": [
     0.92,
@@ -1453,7 +1516,7 @@
     "ad": "simons_town_harbour",
     "cozunurluk": "8k"
    },
-   "hdriDon": 180,
+   "hdriDon": 160,
    "hdriRenk": [
     1.15,
     0.8,
@@ -1465,7 +1528,7 @@
     "ad": "simons_town_harbour",
     "cozunurluk": "8k"
    },
-   "hdriDon": 180,
+   "hdriDon": 160,
    "hdriRenk": [
     0.85,
     0.75,
@@ -1478,7 +1541,7 @@
     "ad": "simons_town_harbour",
     "cozunurluk": "8k"
    },
-   "hdriDon": 180,
+   "hdriDon": 160,
    "hdriRenk": [
     1.1,
     0.72,
@@ -1517,20 +1580,21 @@
     "ad": "combination_room",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45,
+   "hdriDon": 40,
    "hdriRenk": [
-    0.62,
-    0.66,
-    0.85
+    0.95,
+    0.8,
+    0.62
    ],
-   "pozEk": -0.7
+   "pozEk": -0.8,
+   "hdriDoygun": 0.85
   },
   "gergin": {
    "hdriPlaka": {
     "ad": "combination_room",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45,
+   "hdriDon": 40,
    "hdriDoygun": 0.72,
    "hdriRenk": [
     0.92,
@@ -1544,14 +1608,14 @@
     "ad": "combination_room",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45
+   "hdriDon": 40
   },
   "safak": {
    "hdriPlaka": {
     "ad": "combination_room",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45,
+   "hdriDon": 40,
    "hdriRenk": [
     1.08,
     0.88,
@@ -1563,13 +1627,13 @@
     "ad": "combination_room",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45,
+   "hdriDon": 40,
    "hdriRenk": [
-    0.75,
-    0.8,
-    0.9
+    0.78,
+    0.82,
+    0.92
    ],
-   "pozEk": -0.4,
+   "pozEk": -0.5,
    "hdriDoygun": 0.8
   },
   "yangin": {
@@ -1577,7 +1641,7 @@
     "ad": "combination_room",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45,
+   "hdriDon": 40,
    "hdriRenk": [
     1.15,
     0.8,
@@ -1615,27 +1679,28 @@
     "ad": "hospital_room_2",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135
+   "hdriDon": 220
   },
   "gece": {
    "hdriPlaka": {
     "ad": "hospital_room_2",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135,
+   "hdriDon": 220,
    "hdriRenk": [
-    0.62,
-    0.66,
-    0.85
+    0.95,
+    0.8,
+    0.62
    ],
-   "pozEk": -0.7
+   "pozEk": -0.8,
+   "hdriDoygun": 0.85
   },
   "safak": {
    "hdriPlaka": {
     "ad": "hospital_room_2",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135,
+   "hdriDon": 220,
    "hdriRenk": [
     1.08,
     0.88,
@@ -1647,14 +1712,14 @@
     "ad": "hospital_room_2",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135
+   "hdriDon": 220
   },
   "gergin": {
    "hdriPlaka": {
     "ad": "hospital_room_2",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135,
+   "hdriDon": 220,
    "hdriDoygun": 0.72,
    "hdriRenk": [
     0.92,
@@ -1691,17 +1756,17 @@
   },
   "_": {
    "hdriPlaka": {
-    "ad": "photo_studio_loft_hall",
+    "ad": "reading_room",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135
+   "hdriDon": 240
   },
   "gergin": {
    "hdriPlaka": {
-    "ad": "photo_studio_loft_hall",
+    "ad": "reading_room",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135,
+   "hdriDon": 240,
    "hdriDoygun": 0.72,
    "hdriRenk": [
     0.92,
@@ -1712,30 +1777,31 @@
   },
   "gece": {
    "hdriPlaka": {
-    "ad": "photo_studio_loft_hall",
+    "ad": "reading_room",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135,
+   "hdriDon": 240,
    "hdriRenk": [
-    0.62,
-    0.66,
-    0.85
+    0.95,
+    0.8,
+    0.62
    ],
-   "pozEk": -0.7
+   "pozEk": -0.8,
+   "hdriDoygun": 0.85
   },
   "bahce": {
    "hdriPlaka": {
-    "ad": "photo_studio_loft_hall",
+    "ad": "reading_room",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135
+   "hdriDon": 240
   },
   "yangin": {
    "hdriPlaka": {
-    "ad": "photo_studio_loft_hall",
+    "ad": "reading_room",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135,
+   "hdriDon": 240,
    "hdriRenk": [
     1.15,
     0.8,
@@ -1744,10 +1810,10 @@
   },
   "safak": {
    "hdriPlaka": {
-    "ad": "photo_studio_loft_hall",
+    "ad": "reading_room",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135,
+   "hdriDon": 240,
    "hdriRenk": [
     1.08,
     0.88,
@@ -1792,30 +1858,31 @@
   },
   "_": {
    "hdriPlaka": {
-    "ad": "hotel_room",
+    "ad": "relax_inn_seaview_suite",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135
+   "hdriDon": 215
   },
   "gece": {
    "hdriPlaka": {
-    "ad": "hotel_room",
+    "ad": "relax_inn_seaview_suite",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135,
+   "hdriDon": 215,
    "hdriRenk": [
-    0.62,
-    0.66,
-    0.85
+    0.95,
+    0.8,
+    0.62
    ],
-   "pozEk": -0.7
+   "pozEk": -0.8,
+   "hdriDoygun": 0.85
   },
   "safak": {
    "hdriPlaka": {
-    "ad": "hotel_room",
+    "ad": "relax_inn_seaview_suite",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135,
+   "hdriDon": 215,
    "hdriRenk": [
     1.08,
     0.88,
@@ -1824,10 +1891,10 @@
   },
   "sihir": {
    "hdriPlaka": {
-    "ad": "hotel_room",
+    "ad": "relax_inn_seaview_suite",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135,
+   "hdriDon": 215,
    "hdriRenk": [
     0.85,
     0.75,
@@ -1837,10 +1904,10 @@
   },
   "gergin": {
    "hdriPlaka": {
-    "ad": "hotel_room",
+    "ad": "relax_inn_seaview_suite",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135,
+   "hdriDon": 215,
    "hdriDoygun": 0.72,
    "hdriRenk": [
     0.92,
@@ -1889,11 +1956,12 @@
    },
    "hdriDon": 180,
    "hdriRenk": [
-    0.62,
-    0.66,
-    0.85
+    0.95,
+    0.8,
+    0.62
    ],
-   "pozEk": -0.7
+   "pozEk": -0.8,
+   "hdriDoygun": 0.85
   },
   "bahce": {
    "hdriPlaka": {
@@ -1937,27 +2005,28 @@
     "ad": "aft_lounge",
     "cozunurluk": "8k"
    },
-   "hdriDon": 0,
+   "hdriDon": 300,
    "hdriRenk": [
-    0.62,
-    0.66,
-    0.85
+    0.95,
+    0.8,
+    0.62
    ],
-   "pozEk": -0.7
+   "pozEk": -0.8,
+   "hdriDoygun": 0.85
   },
   "_": {
    "hdriPlaka": {
     "ad": "aft_lounge",
     "cozunurluk": "8k"
    },
-   "hdriDon": 0
+   "hdriDon": 300
   },
   "gergin": {
    "hdriPlaka": {
     "ad": "aft_lounge",
     "cozunurluk": "8k"
    },
-   "hdriDon": 0,
+   "hdriDon": 300,
    "hdriDoygun": 0.72,
    "hdriRenk": [
     0.92,
@@ -1971,7 +2040,7 @@
     "ad": "aft_lounge",
     "cozunurluk": "8k"
    },
-   "hdriDon": 0,
+   "hdriDon": 300,
    "hdriRenk": [
     1.08,
     0.88,
@@ -2009,21 +2078,28 @@
     "ad": "point_beach_promenade",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135
+   "hdriDon": 200
   },
   "gece": {
    "hdriPlaka": {
-    "ad": "blue_lagoon_night",
+    "ad": "point_beach_promenade",
     "cozunurluk": "8k"
    },
-   "hdriDon": 180
+   "hdriDon": 200,
+   "hdriRenk": [
+    0.45,
+    0.55,
+    0.85
+   ],
+   "pozEk": -1.4,
+   "hdriDoygun": 0.7
   },
   "gergin": {
    "hdriPlaka": {
     "ad": "point_beach_promenade",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135,
+   "hdriDon": 200,
    "hdriDoygun": 0.72,
    "hdriRenk": [
     0.92,
@@ -2037,7 +2113,7 @@
     "ad": "point_beach_promenade",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135,
+   "hdriDon": 200,
    "hdriRenk": [
     1.15,
     0.8,
@@ -2115,21 +2191,28 @@
     "ad": "palermo_sidewalk",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45
+   "hdriDon": 140
   },
   "gece": {
    "hdriPlaka": {
-    "ad": "vignaioli_night",
+    "ad": "palermo_sidewalk",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135
+   "hdriDon": 140,
+   "hdriRenk": [
+    0.45,
+    0.55,
+    0.85
+   ],
+   "pozEk": -1.4,
+   "hdriDoygun": 0.7
   },
   "safak": {
    "hdriPlaka": {
     "ad": "palermo_sidewalk",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45,
+   "hdriDon": 140,
    "hdriRenk": [
     1.08,
     0.88,
@@ -2141,7 +2224,7 @@
     "ad": "palermo_sidewalk",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45,
+   "hdriDon": 140,
    "hdriRenk": [
     1.15,
     0.8,
@@ -2152,51 +2235,54 @@
  "kuzguncuk_oda": {
   "gece": {
    "hdriPlaka": {
-    "ad": "lythwood_room",
+    "ad": "lythwood_lounge",
     "cozunurluk": "8k"
    },
-   "hdriDon": 90,
+   "hdriDon": 0,
    "hdriRenk": [
-    0.62,
-    0.66,
-    0.85
+    0.95,
+    0.8,
+    0.62
    ],
-   "pozEk": -0.7
+   "pozEk": -1.1,
+   "hdriDoygun": 0.8
   },
   "_": {
    "hdriPlaka": {
-    "ad": "lythwood_room",
+    "ad": "lythwood_lounge",
     "cozunurluk": "8k"
    },
-   "hdriDon": 90
+   "hdriDon": 0,
+   "hdriDoygun": 0.8,
+   "pozEk": -0.3
   },
   "yagmur": {
    "hdriPlaka": {
-    "ad": "lythwood_room",
+    "ad": "lythwood_lounge",
     "cozunurluk": "8k"
    },
-   "hdriDon": 90,
+   "hdriDon": 0,
    "hdriRenk": [
     0.75,
     0.8,
     0.9
    ],
-   "pozEk": -0.4,
+   "pozEk": -0.7,
    "hdriDoygun": 0.8
   },
   "gergin": {
    "hdriPlaka": {
-    "ad": "lythwood_room",
+    "ad": "lythwood_lounge",
     "cozunurluk": "8k"
    },
-   "hdriDon": 90,
+   "hdriDon": 0,
    "hdriDoygun": 0.72,
    "hdriRenk": [
     0.92,
     0.93,
     1.0
    ],
-   "pozEk": -0.3
+   "pozEk": -0.6
   }
  },
  "vapur_guverte": {
@@ -2205,51 +2291,49 @@
     "ad": "shark_rock_pier",
     "cozunurluk": "8k"
    },
-   "hdriDon": 90,
-   "pozEk": -1.0
+   "hdriDon": 140,
+   "pozEk": -1.3,
+   "hdriDoygun": 0.8
   },
   "safak": {
    "hdriPlaka": {
     "ad": "shark_rock_pier",
     "cozunurluk": "8k"
    },
-   "hdriDon": 90,
+   "hdriDon": 140,
    "hdriRenk": [
     1.08,
     0.88,
     0.72
-   ],
-   "pozEk": -1.0
+   ]
   },
   "_": {
    "hdriPlaka": {
     "ad": "shark_rock_pier",
     "cozunurluk": "8k"
    },
-   "hdriDon": 90,
-   "pozEk": -1.0
+   "hdriDon": 140
   },
   "gergin": {
    "hdriPlaka": {
     "ad": "shark_rock_pier",
     "cozunurluk": "8k"
    },
-   "hdriDon": 90,
+   "hdriDon": 140,
    "hdriDoygun": 0.72,
    "hdriRenk": [
     0.92,
     0.93,
     1.0
    ],
-   "pozEk": -1.0
+   "pozEk": -0.3
   },
   "bahce": {
    "hdriPlaka": {
     "ad": "shark_rock_pier",
     "cozunurluk": "8k"
    },
-   "hdriDon": 90,
-   "pozEk": -1.0
+   "hdriDon": 140
   }
  },
  "sariyer_barinak": {
@@ -2258,7 +2342,7 @@
     "ad": "simons_town_harbour",
     "cozunurluk": "8k"
    },
-   "hdriDon": 315,
+   "hdriDon": 320,
    "hdriRenk": [
     1.08,
     0.88,
@@ -2270,20 +2354,21 @@
     "ad": "simons_town_harbour",
     "cozunurluk": "8k"
    },
-   "hdriDon": 315,
+   "hdriDon": 320,
    "hdriRenk": [
-    0.62,
-    0.66,
+    0.45,
+    0.55,
     0.85
    ],
-   "pozEk": -0.7
+   "pozEk": -1.4,
+   "hdriDoygun": 0.7
   },
   "gergin": {
    "hdriPlaka": {
     "ad": "simons_town_harbour",
     "cozunurluk": "8k"
    },
-   "hdriDon": 315,
+   "hdriDon": 320,
    "hdriDoygun": 0.72,
    "hdriRenk": [
     0.92,
@@ -2299,7 +2384,7 @@
     "ad": "golden_bay",
     "cozunurluk": "8k"
    },
-   "hdriDon": 135
+   "hdriDon": 160
   }
  },
  "gazino_bugun": {
@@ -2308,7 +2393,7 @@
     "ad": "golden_bay",
     "cozunurluk": "8k"
    },
-   "hdriDon": 45
+   "hdriDon": 0
   }
  }
 }
