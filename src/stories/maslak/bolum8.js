@@ -17,11 +17,37 @@ import { N } from '../_ortak.js';
 //   eda_kasim / eda_iptal / eda_koru           Eda'nın teklifi (eda_iptal: delil iptal)
 //   baba_kafe / baba_firat / baba_sor          babanla telefonda
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g8soguk (şemsiyesiz iskele); görev m8_hafta, yan m8_yan.
+//   h1 bölündü (h1b: kapora kararı). g8ara (ara): zincirciler çıkınca kafenin değeri (kavanoz, saat, defter) -> g8_deger / g8_deger_yok (h1b'de anılır);
+//   h1b'de 5. bölümün g5_eda_finans'ı anılır. g8sohbet (sohbet): Kadıköy vapurunda Deniz yazıyor -> g8_deniz_yumusak / g8_deniz_sert (h4'te anılır).
+//   h4 süreli karar (varsayılan kavga_sus). h7 bölündü (h7b: Kerem'in maili, bölüm sonu). g8sira (sıra): önündeki haftayı takvime diz -> g8_takvim / g8_takvim_karisik (h7b).
+//   h3'teki "akşam altı" telefonu beşe alındı (Sarp beş buçukta geliyor).
 export const cast = {};
 
 export const bolum8 = {
-  start: 'h0',
+  start: 'g8soguk',
+  onceki: [
+    ['Arabulucu masasında Kerem Sayın üçe çıktı. İkinci toplantı iki Aralık.'],
+    ['Çay makinesinin önünde Burcu Hanım fısıldadı: “Senin adın yoktu. Hakan ekledi.”'],
+    ['Deniz’e “Git, Bodrum senin işin” dedin.', 'deniz_yuru'],
+    ['Deniz’e “Kal” dedin. Bencilce ama dürüst.', 'deniz_dur'],
+    ['Okun ucuna Hakan Bey’in imzası asıldı.', 'g7_imza'],
+    ['Gece Fırat’ın teklif mektubu geldi. Altında bir not: “İki Aralık’tan önce.”']],
+  gorevler: [
+    { id: 'm8_hafta', ad: 'Haftayı ayakta bitir', alt: 'Fırat’ın şartı, Yusuf’un kaporası, Deniz’in yağmuru. Bir hafta, bir sürü kapı.',
+      adimlar: [{ id: 'pinar', ad: 'Pınar Hanım’ı asansörde dinle' }, { id: 'deger', ad: 'Kafenin değerini say' }, { id: 'deniz', ad: 'Vapurda Deniz’e doğruyu yaz' }, { id: 'takvim', ad: 'Haftayı takvime diz' }], gerek: 3,
+      odul: { set: 'm8_hafta', not: 'Buzdolabındaki takvimin köşesine küçük bir yıldız düştü.' } },
+    { id: 'm8_yan', ad: 'Tezgâhın arkası', yan: true, alt: 'Yusuf sana bir önlük uzatıyor. Eda akşam pizzayla geliyor.',
+      adimlar: [{ id: 'onluk', ad: 'Önlüğü bağla, bir sipariş al' }, { id: 'eda', ad: 'Eda’nın teklifini dinle' }],
+      odul: { not: 'Takım elbise defterinin sekizinci satırına Yusuf kurşun kalemle bir önlük çizdi.' } }],
   nodes: {
+    g8soguk: { set: 'iskele', mood: 'yagmur', soguk: true, lines: [
+      [N, 'Kadıköy iskelesi. Yağmur yandan vuruyor. Saat kulesinin altında biri kapüşonunu sıkıyor.'],
+      [N, 'Telefonunda yarım bir mesaj: “şemsiye getir.” Gönderilmiş, okunmuş.'],
+      [N, 'Bir simitçi tablasını naylonla örtüyor. Martılar bile çatının altında.'],
+      [N, 'Şemsiye o sırada bir kafenin askısında asılı. Sabah on, Fırat’ın yirminci katından önce.']],
+      next: 'h0' },
+
     h0: { set: 'ofis', bolum: 'Bölüm 8 · Kapora', on: ['pinar'], lines: [
       [N, 'Perşembe, sabah on. Fırat Ödeme, yirminci kat, genel müdürün odası. Karşında Hakan Bey’in arkadaşı oturuyor ve ilk cümlesi “Hakan iyi çocuktur” oluyor.'],
       [N, 'Orhan Bey. Genel müdür. Altmış yaşlarında, saçları bembeyaz, kravatı yok, gömleğinin kolları kıvrık. Masasında bir golf topu, bir çerçevede torunu, bir de sıfır kâğıt. Kâğıtsız bir masa, güçlü bir adam demek.'],
@@ -59,8 +85,8 @@ export const bolum8 = {
       [N, 'Pınar Hanım’ın söyledikleri kayıtlı değil. Bir asansörde, yirmi saniyede söylendi. Burcu Hanım’ınki gibi. Bu şehirde gerçekler hep bir makinenin önünde ya da bir asansörün içinde söyleniyor. Kayıt dışı.']],
       ipucu: 'Bir insan sana kapalı bir kapının arkasından yardım ediyorsa, onu kapının önüne çağırmak yardımı bitirebilir.',
       choices: [
-        { t: '“Bunu bir mail olarak yazar mısınız? Sadece ‘teklifimiz şartsızdır’ diye.”', to: 'h1', set: 'pinar_yazi' },
-        { t: '“Teşekkür ederim Pınar Hanım. Gerçekten.” Başka bir şey isteme.', to: 'h1', set: 'pinar_tesekkur' }] },
+        { t: '“Bunu bir mail olarak yazar mısınız? Sadece ‘teklifimiz şartsızdır’ diye.”', to: 'h1', set: 'pinar_yazi', adim: 'm8_hafta.pinar' },
+        { t: '“Teşekkür ederim Pınar Hanım. Gerçekten.” Başka bir şey isteme.', to: 'h1', set: 'pinar_tesekkur', adim: 'm8_hafta.pinar' }] },
 
     h1: { set: 'kafe', on: ['yusuf'], lines: [
       [N, 'Pınar Hanım bir an düşünüyor. Asansör beşinci katta duruyor, biri biniyor, iniyor. Kapı kapanınca Pınar Hanım “olur” diyor. “Standart bir mail. ‘Teklifimiz hukuki süreçlerinizden bağımsızdır.’ Bu benim cümlem. Bunu yazarım.”', 'pinar_yazi'],
@@ -70,7 +96,13 @@ export const bolum8 = {
       [N, 'Yusuf tezgâhın arkasında, süt köpürtücüyü tutuyor ama çalıştırmıyor. Yüzü bembeyaz. Seni görünce bir şey diyemiyor. Sadece başıyla adamları gösteriyor.'],
       ['yusuf', 'Dayım gönderdi. “Sadece ölçecekler” dedi. Sadece ölçecekler. İki haftadır bu lafı duyuyorum. Önce senin ev, şimdi benim kafe. Bu şehirde herkes metreyle geziyor.'],
       [N, 'Adamlardan biri sana dönüyor. “Siz müşteri misiniz?” diyor. “Burası bir ay sonra kapanıyor, haberiniz olsun. Yeni yerimizde mobil uygulamamız olacak. Puan biriktirebilirsiniz.”'],
-      [N, 'Puan. Yusuf’un askıda çay kavanozu, takım elbise defteri, yedi dakika geri saati. Hepsinin yerine puan. Adamlar ölçmeyi bitirip çıkıyor. Kapının çanı. Yusuf çanın sesine bile bakmıyor.'],
+      [N, 'Puan. Yusuf’un askıda çay kavanozu, takım elbise defteri, yedi dakika geri saati. Hepsinin yerine puan. Adamlar ölçmeyi bitirip çıkıyor. Kapının çanı. Yusuf çanın sesine bile bakmıyor.']],
+      next: 'g8ara' },
+
+    h1b: { set: 'kafe', on: ['yusuf'], lines: [
+      [N, 'Kavanoz, saat, defter. Hiçbiri tablete girmedi. Yusuf üçüne de bir kere bakıyor, sonra sana.', 'g8_deger'],
+      [N, 'Tablette “Tezgâh sökülecek” yazıyordu. Senin aklında daha kısa bir liste yok. Yusuf tezgâhı siliyor, siliyor.', 'g8_deger_yok'],
+      [N, 'Telefonun titriyor. Eda: “peçete v2 hazır. kapora diye bir satır ekledim. sarı hücre. sarı hücreye dokunma.”', 'g5_eda_finans'],
       ['yusuf', 'Dayım yarın akşama kadar elli bin kapora istiyor. Elli bin verirsek zincirciye “hayır” diyecek. Bir ay süre. Bir ayda gerisini bulursak bizim. Bulamazsak kapora yanar. Ama zincirci gider.'],
       [N, 'Elli bin. Kıdem tazminatın hesabına yattı. Pazartesi. Burcu Hanım söz verdiği gibi. Hesapta bir rakam var ve o rakam bu sabahtan beri çok büyük görünüyor. Kart borcu, kira, düğün. Bir de şimdi bu.'],
       [N, 'Dayınla telefonda iki hafta konuştunuz. Rıza Bey sözünü tuttu. On beşinci gün bugün. Zincirci de geldi. Kim önce gelirse.', 'kafe_bekle'],
@@ -84,6 +116,67 @@ export const bolum8 = {
         { t: '“Elli bini veriyorum. Kıdemden. Dayına söyle, zincirciye hayır desin.”', to: 'h2', set: 'kafe_kapora', guven: { yusuf: +1 } },
         { t: '“Yusuf, yapamam. Kira, kart, düğün. Gerçekten yapamam.”', to: 'h2', set: 'kafe_hayir2', guven: { yusuf: -1 } },
         { t: '“Akşama kadar bekle. Deniz’le konuşmam lazım. Bu ikimizin parası.”', to: 'h2', set: 'kafe_deniz', guven: { deniz: +1 } }] },
+
+    // Mini oyun (ara): zincirciler çıktı; kafenin tablete girmeyen değeri.
+    g8ara: { set: 'kafe', lines: [
+      [N, 'Yusuf tezgâhın arkasında donup kalmış. Tablette “stok” diye bir liste vardı. Sen başka bir liste tutuyorsun.'],
+      [N, 'Rıza Bey birazdan arayacak. Ona “bir kafe” demek yetmez. Ne olduğunu saymak lazım.']],
+      ipucu: 'Zincircinin “atarız” dediği şeye bak. Kâğıtlar kavanozda birikir. Defterler tezgâhın altında durur.',
+      oyun: { tur: 'ara', soru: 'Tablete girmeyen üç şeyi bul. Rıza Bey’e sayacaksın.', gerek: 3, hak: 3,
+        noktalar: [
+          { yer: 'raf', ad: 'Kavanoz rafı', t: 'Askıda çay kavanozu. İçinde yedi kâğıt. Yedi kişi, kimin içeceğini bilmeden bir çay ödemiş.' },
+          { yer: 'tablo', ad: 'Küçük tablo', t: 'Tablonun yanında yedi dakika geri saat. Zincirci “atarız” dedi. Yirmi yıldır kimse atamadı.' },
+          { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Takım elbise defteri. Sekiz satır. Üçüncü satırda Nevzat Bey. Sekizincide sen, yanında bir soru işareti.' },
+          { yer: 'menu', ad: 'Menü tahtası', bos: true, t: 'Menü tahtasında “Günün çorbası: yok.” Yusuf hiç çorba yapmadı. Tahta yine de soruyor.' },
+          { yer: 'duvar', ad: 'Tuğla duvar', bos: true, t: 'Tuğla duvarda boş bir çivi. Zincirci oraya bir ekran asacakmış. Çivi şimdiden utanıyor.' },
+          { yer: 'tabure', ad: 'Bar taburesi', bos: true, t: 'Taburenin altında bir metre. Zincircininki. Unutmuşlar. Demek geri gelecekler.' }],
+        sonucMetni: { tamam: 'Kavanoz, saat, defter. Hiçbiri bir tablete sığmaz. Rıza Bey’e sayacak bir şeyin var.', eksik: 'Elinde bir çivi ve bir metre kaldı. Rıza Bey bunlarla ikna olmaz.' } },
+      choices: [
+        { t: 'Kafenin değerini saydın.', to: 'g8ara_iyi', sonuc: 'tamam', set: 'g8_deger', adim: 'm8_hafta.deger' },
+        { t: 'Liste yarım kaldı.', to: 'g8ara_kotu', set: 'g8_deger_yok' }] },
+
+    g8ara_iyi: { set: 'kafe', on: ['yusuf'], lines: [
+      ['yusuf', 'Hocam ne yazıyorsun öyle? Envanter mi? Kavanoz, saat, defter. Bunlar satılık değil ki.'],
+      [N, 'Kâğıdın başına bir başlık atıyorsun: “Satılık olmayanlar.” Yusuf okuyor, bir şey demiyor, burnunu çekiyor.']],
+      next: 'h1b' },
+
+    g8ara_kotu: { set: 'kafe', on: ['yusuf'], lines: [
+      ['yusuf', 'Metreyi buldun, çiviyi buldun. Hocam, zincirci olsan işe alırlardı seni.'],
+      [N, 'Metreyi taburenin üstüne bırakıyorsun. Yusuf onu tutup çöpe atıyor, sonra çöpten geri alıp kapının yanına koyuyor.']],
+      next: 'h1b' },
+
+    // Mini oyun (sohbet): Kadıköy vapurunda Deniz yazıyor.
+    g8sohbet: { set: 'vapur', mood: 'gece', lines: [
+      [N, 'Karaköy’den Kadıköy vapuru. Camlar buğulu, dışarısı yağmur. Şemsiyen kafenin askısında kaldı.'],
+      [N, 'Telefonun titriyor. Deniz. Üç nokta beliriyor, kayboluyor, yine beliriyor.']],
+      ipucu: 'Deniz bir şemsiye sormuyor. Bugün sana doğruyu söyleyip söylemeyeceğini soruyor.',
+      oyun: { tur: 'sohbet', kim: 'deniz', soru: 'Deniz yazıyor. Vapur yanaşmadan cevap ver.', akis: [
+        ['deniz', 'iskeledeyim'],
+        ['deniz', 'şemsiye aldın mı'],
+        { secenek: [
+          { t: 'Unuttum. Islanırız.', y: 1, cevap: [['deniz', 'biliyordum'], ['deniz', 'kapüşonum var. ikimize yetmez']] },
+          { t: 'Aldım tabii.', y: -1, cevap: [['deniz', 'yalan'], ['deniz', 'yusuf az önce fotoğrafını attı. askıda']] },
+          { t: 'Sarp geldi, sonra anlatırım.', y: 0, cevap: [['deniz', 'sarp şemsiye mi'], ['deniz', 'tamam. sonra']] }] },
+        ['deniz', 'bugün yusufa ne dedin'],
+        { secenek: [
+          { t: 'Gelince yüzüne söyleyeceğim. Mesajla değil.', y: 1, cevap: [['deniz', 'tamam. yüzüme']] },
+          { t: 'Önemli bir şey değil.', y: -1, cevap: [['deniz', 'yusuf ağlamaklı bir kalp attı bana. önemli bir şey']] },
+          { t: 'Rakam konuştuk.', y: 0, cevap: [['deniz', 'rakamı da konuşuruz']] }] },
+        ['deniz', 'vapur görünüyor. el sallıyorum. görmezsin ama sallıyorum']],
+      sonucMetni: { iyi: 'Vapur yanaşıyor. Deniz’in son mesajında bir şemsiye emojisi var. Üstü çizili.', orta: 'Vapur yanaşıyor. Deniz son mesajına bir şey eklemiyor.', kotu: 'Deniz yazmayı bırakıyor. Vapur yanaşıyor, iskele ıslak, ekran kara.' } },
+      choices: [
+        { t: 'Deniz’e doğruyu yazdın.', to: 'g8sohbet_iyi', sonuc: 'iyi', set: 'g8_deniz_yumusak', adim: 'm8_hafta.deniz' },
+        { t: 'Mesajlar yarım kaldı.', to: 'g8sohbet_kotu', set: 'g8_deniz_sert' }] },
+
+    g8sohbet_iyi: { set: 'vapur', mood: 'gece', lines: [
+      [N, 'Telefonu cebine koyuyorsun. Yanındaki teyze sana bakıyor. “Gülüyorsun” diyor. “Vapurda kimse gülmez.”'],
+      [N, 'Vapur iskeleye sürtünüyor. Halat atılıyor. Saat kulesinin altında kapüşonlu biri, el sallıyor.']],
+      next: 'h4' },
+
+    g8sohbet_kotu: { set: 'vapur', mood: 'gece', lines: [
+      [N, 'Son mesaj okunmuş. Cevap yok. Deniz’in iki gri tiki, bir yargıç kadar sessiz.'],
+      [N, 'Vapur iskeleye sürtünüyor. Herkes kapıya yığılıyor. Sen en sona kalıyorsun, nedenini bilerek.']],
+      next: 'h4' },
 
     h2: { set: 'kafe', on: ['yusuf'], lines: [
       [N, 'Yusuf bir saniye donuyor. Sonra tezgâhın üstünden atlıyor. Gerçekten atlıyor, tezgâhın üstünden, bir film sahnesi gibi. Sana sarılıyor. Un ve kahve kokuyor. Önlüğü yüzüne yapışıyor.', 'kafe_kapora'],
@@ -101,8 +194,8 @@ export const bolum8 = {
       [N, 'Kapının çanı. Bir müşteri. Plazadan biri, mavi kordonlu, kulaklıklı. Netra’dan değil, başka bir şirketten. “Bir latte” diyor, telefonuna bakarak. Yusuf sana bakıyor. Kaşlarını kaldırıyor. Senin sıran.']],
       ipucu: 'Bir tezgâhın arkasında durmak bir karar değil. Ama orada ne yaptığın, bir gün nerede durmak istediğini söyler.',
       choices: [
-        { t: 'Latteyi yap. Üstüne bir şey çizmeye çalış. Bir kalp. Ya da kalbe benzeyen bir şey.', to: 'h3', set: 'barista_dene', guven: { yusuf: +1 } },
-        { t: '“Ben kasaya bakayım Yusuf. Sen yap. Ben rakamları tutarım.”', to: 'h3', set: 'kasa_bak' }] },
+        { t: 'Latteyi yap. Üstüne bir şey çizmeye çalış. Bir kalp. Ya da kalbe benzeyen bir şey.', to: 'h3', set: 'barista_dene', guven: { yusuf: +1 }, adim: 'm8_yan.onluk' },
+        { t: '“Ben kasaya bakayım Yusuf. Sen yap. Ben rakamları tutarım.”', to: 'h3', set: 'kasa_bak', adim: 'm8_yan.onluk' }] },
 
     h3: { set: 'kafe', on: ['yusuf'], lines: [
       [N, 'Latteyi yapıyorsun. Espresso yirmi altı saniye, bir fazla. Süt biraz taşıyor. Sonra bardağa döküyorsun ve bileğini sallamaya çalışıyorsun. Ortaya bir şey çıkıyor. Kalp değil. Bir kaktüs belki. Bir bulut.', 'barista_dene'],
@@ -116,7 +209,7 @@ export const bolum8 = {
       [N, 'Nevzat Bey’in eşi sana dönüyor. “Siz misiniz?” diyor. “Söyle diyen? Teşekkür ederim. Bu kek sizin. Bir de Yusuf’un. Dört ay bu çocuk benim kocama çay vermiş, ben bilmiyormuşum.”', 'nevzat_yardim'],
       [N, 'Nevzat Bey. Eşiyle. Kravatı bağlı. Sana bakıp başını bir kere eğiyor. Bir şey söylemiyor. Ama eşi Yusuf’a kek kutusunu veriyor. “Dört ay çay” diyor. “Hesabı bu.” Demek söylemiş. Kendi başına.', 'nevzat_karisma'],
       [N, 'Kafede bir an herkes duruyor. Bir takım elbise, bir kek kutusu, bir kadının gülüşü. Yusuf’un takım elbise defterinde ilk defa bir hikâye mutlu bitiyor.'],
-      [N, 'Akşam altı. Telefon. Deniz. “Kadıköy iskelesinde buluşalım mı? Konuşmamız lazım. Yağmur yağıyor, şemsiye getir.”'],
+      [N, 'Akşam beş. Telefon. Deniz. “Kadıköy iskelesinde buluşalım mı? Konuşmamız lazım. Yağmur yağıyor, şemsiye getir.”'],
       [N, 'Konuşmamız lazım. Deniz bu iki kelimeyi pazartesi akşamı da söylemişti, mercimeğin başında. O zamandan beri “konuşmamız lazım” bu evde bir alarm sesi.']],
       next: 'h3b' },
 
@@ -130,14 +223,24 @@ export const bolum8 = {
       ['sarp', 'Ben Hollanda’ya yazdım. Etik hattına. Dün gece. İngilizce. Üç kere okudum, gönderdim. Anonim. Ama kimse cevap vermedi daha. Belki vermez. Belki pazartesiye kadar okumazlar.', 'sarp_etik'],
       ['sarp', 'Eda Hanım bana bir şey söyledi. Sen “etik hattı” demişsin. Kapanıştan önce. Ben de... düşünüyorum. Yazdım ama göndermedim. Taslakta duruyor. Bir tuş.', 'kapanis_etik'],
       ['sarp', 'Telefonuma her şeyi yazıyorum. Senin dediğin gibi. Saat, kim, ne dedi. Bugün Hakan Bey “otuzunda kimse hasta olmaz” dedi. Onu da yazdım. Saat on dört yirmi iki.', 'sarp_kaydet'],
+      ['yusuf', 'Sarp Bey, siz ne içiyorsunuz? Gece on bir için soruyorum. Listede on ikinci bardak sizin.'],
+      ['sarp', 'Yağsız latte. Ama gece on birde içersem sabaha kadar uyumam.'],
+      [N, 'Yusuf kaşlarını kaldırıyor, kalemi kulağının arkasından alıyor.'],
+      ['yusuf', 'Uyumayacaksın zaten. Hakan Bey duble içiyor, sütü az. Sen onunkini içersen sabaha kadar titrersin.'],
+      ['sarp', 'Zaten titriyorum.'],
+      [N, 'Sarp ellerini ceplerine sokuyor. Kravat bir cepte, eller öbüründe.'],
+      ['yusuf', 'Yağsız yazıyorum. Altına da bir kaktüs çizerim. Kimse anlamaz, sen anlarsın.'],
+      ['sarp', 'Kaktüs. Tamam. Bütçe’ye selam söyle.'],
       [N, 'Sarp saatine bakıyor. “Gitmem lazım” diyor. Kapıda duruyor, cebinden kravatını çıkarıp takıyor. Bir zırh daha. “Pazartesi gece” diyor. “Camdan bakarsın, değil mi?” Sonra koşarak gidiyor, yağmurun altında, ceketi hâlâ kolunda.'],
       [N, 'Yusuf bir süre kapıya bakıyor. Sonra sana dönüyor. “Hocam” diyor. “On iki latte için iki kişi lazım. Tepsiler ağır. Bir de önlüğün var artık.” Gülmüyor. Ciddi.'],
       [N, 'Siyah önlük, tezgâhın üstünde, katlanmış. Yusuf’un verdiği. Pazartesi gece on bir. Bir tepsi kahve. Yirmi üçüncü kat. Bunu düşünmek bile kalbini hızlandırıyor. Ama düşünüyorsun.']],
-      next: 'h4' },
+      next: 'g8sohbet' },
 
     h4: { set: 'iskele', mood: 'yagmur', on: ['deniz'], lines: [
       [N, 'Kadıköy iskelesi. Yağmur yandan geliyor, Maslak yağmuru gibi ama tuzlu. Martılar çatıların altına sığınmış. Deniz saat kulesinin altında, şemsiyesiz, kapüşonlu.'],
       [N, 'Şemsiyeyi unuttun. Deniz söylemişti. Unuttun. Deniz şemsiyesiz sana bakıyor ve “tabii ki” der gibi başını sallıyor.'],
+      [N, 'Vapurda yazdığın “unuttum, ıslanırız” Deniz’in yüzünde duruyor. Kızgın ama dudağının ucu kıpırdıyor.', 'g8_deniz_yumusak'],
+      [N, 'Vapurdaki mesajlarına Deniz “tamam” bile yazmamıştı. Kızgınlığını iskeleye kadar taşımış, kapüşonun altında.', 'g8_deniz_sert'],
       ['deniz', 'Pınar Hanım’ın teklifi. Orhan Bey’in şartı. Yusuf’un kaporası. Eda’nın kapanışı. Nermin Hanım’ın arabulucusu. Bir de Bodrum. Bütün bunlar aynı haftada. Ben artık takip edemiyorum.'],
       [N, 'Deniz kapüşonunu çıkarıyor. Saçları ıslanıyor. Umursamıyor. Deniz iç mimar ama yağmurda bir bina gibi duruyor. Taşıyıcı.'],
       ['deniz', 'Bugün Yusuf’a elli bin verdin. Kıdemden. Bana sormadan. Kira beş Aralık’ta. Kart borcu. Annemin kırk bini. Bir de Fırat varken, maaş varken, sen bir kafeye kapora veriyorsun.', 'kafe_kapora'],
@@ -151,11 +254,12 @@ export const bolum8 = {
       [N, 'Bir adam iskelenin bankında oturuyor, elinde bir poşet, poşette ekmek. Martılara atıyor. Martılar yağmurda bile geliyor. Martılar bu şehirde hiçbir şeyden ama hiçbir şeyden korkmaz. Ne yağmurdan, ne direktörden.'],
       [N, 'Yağmur hızlanıyor. İskelenin çatısından su şırıl şırıl akıyor. Bir simitçi tablasını naylonla kapatıyor. Deniz sana bakıyor. Gözleri kırmızı. Yağmurdan mı, değil mi, bilemiyorsun.'],
       ['deniz', 'Bir şey söyle. Ama gerçek bir şey. Bu sefer ne istediğini söyle. Sadece ne yapacağını değil.']],
+      sure: 10,
       ipucu: 'Bir kavgada ne söylediğin değil, kavgadan sonra kimin yanında yürüdüğün önemlidir.',
       choices: [
         { t: '“Fırat. Güvenli. Kira, kart, annenin parası. Önce bunları kapatalım.”', to: 'h4b', set: 'kavga_firat' },
         { t: '“Kafe. Biliyorum delice. Ama altı yıldır ilk defa bir sabah uyanmak istiyorum.”', to: 'h4b', set: 'kavga_kafe', guven: { yusuf: +1 } },
-        { t: 'Bir şey söyleme. Deniz’in ıslak saçlarını alnından çek.', to: 'h4b', set: 'kavga_sus' }] },
+        { t: 'Bir şey söyleme. Deniz’in ıslak saçlarını alnından çek.', to: 'h4b', set: 'kavga_sus', varsayilan: true }] },
 
     h4b: { set: 'iskele', mood: 'yagmur', on: ['deniz'], lines: [
       [N, 'Deniz başını sallıyor. “Fırat” diyor. Sonra bir daha: “Fırat.” Sanki kelimeyi tadına bakıyor. Tadı tuzlu. Yağmurdan. “Peki ya Hakan?” diyor. “Orhan Bey’in şartı? Davayı kapatırsan Hakan kazanır.”', 'kavga_firat'],
@@ -186,9 +290,9 @@ export const bolum8 = {
       ['eda', 'Benim de kiram var. Biliyorsun. Bunu çok söyledim. Ama bugün bir şey düşündüm. Ben altı yıl bordroyu gördüm, kimseye söylemedim. Kiram yüzünden. Kira hep vardı. Ben hep sustum. Ne zamana kadar?']],
       ipucu: 'Eda bir şey teklif ediyor. Kabul etmek Eda’yı senin yanına koyar. Reddetmek Eda’yı korur. İkisi de bir tür sevgi.',
       choices: [
-        { t: '“Kasım listesini al. Pazartesi gece. Ama sadece güvendeysen.”', to: 'h6', set: 'eda_kasim', guven: { eda: +1 }, if: 'delil_iptal' },
-        { t: '“O kâğıdı ver Eda. Çantandaki.”', to: 'h6', set: 'eda_iptal', delil: 'iptal', guven: { eda: +1 }, if: '!delil_iptal' },
-        { t: '“Hiçbir şey alma. Senin kiran, senin hayatın. Bende yeterince var.”', to: 'h6', set: 'eda_koru' }] },
+        { t: '“Kasım listesini al. Pazartesi gece. Ama sadece güvendeysen.”', to: 'h6', set: 'eda_kasim', guven: { eda: +1 }, if: 'delil_iptal', adim: 'm8_yan.eda' },
+        { t: '“O kâğıdı ver Eda. Çantandaki.”', to: 'h6', set: 'eda_iptal', delil: 'iptal', guven: { eda: +1 }, if: '!delil_iptal', adim: 'm8_yan.eda' },
+        { t: '“Hiçbir şey alma. Senin kiran, senin hayatın. Bende yeterince var.”', to: 'h6', set: 'eda_koru', adim: 'm8_yan.eda' }] },
 
     h6: { set: 'ev', on: ['eda'], lines: [
       [N, 'Eda başını sallıyor. “Pazartesi” diyor. “Gece on bir civarı. Pizza geldikten sonra. Herkes pizzaya bakarken.” Pizzadan bir dilim alıyor. Kapanışa prova, gerçekten.', 'eda_kasim'],
@@ -226,14 +330,42 @@ export const bolum8 = {
       [N, 'Pazar akşam Nermin Hanım’dan kısa bir mesaj: “Çarşamba saat dokuzda büroda ol. Her şeyi bir daha konuşacağız. Pazartesi gece bir şey yapma. Bir şey yapacaksan bana sormadan yapma. N.” Nermin Hanım bir şey seziyor. Avukatlar sezer.'],
       [N, 'Pazar gecesi. Yarın otuz Kasım. Pazartesi. Kapanış gecesi. İki gün sonra arabulucu. Beş gün sonra kira. Yedi gün sonra Fırat. Takvim bir şelale gibi akıyor, Pazartesi.xlsm gibi.'],
       [N, 'Buzdolabının kapağında annenin tarhana kavanozu. Kapağında “Sınavdan önce.” Bir kaşık kalmış. Son kaşık. Yarın değil, çarşamba için saklıyorsun. Arabulucu bir sınav. Annen de öyle derdi.'],
-      [N, 'Kıdem hesabına bakıyorsun. Kart borcu, kira, kapora ya da kapora değil. Rakam her seferinde biraz daha küçük. Bir hesap makinesi gibi düşünüyorsun ama kalbin hesap makinesi değil. Kalbin bir kafe saati: yedi dakika geri.'],
+      [N, 'Kıdem hesabına bakıyorsun. Kart borcu, kira, kapora ya da kapora değil. Rakam her seferinde biraz daha küçük. Bir hesap makinesi gibi düşünüyorsun ama kalbin hesap makinesi değil. Kalbin bir kafe saati: yedi dakika geri.']],
+      next: 'g8sira' },
+
+    h7b: { set: 'ev', mood: 'gece', on: ['deniz?yagmur_saril'], lines: [
+      [N, 'Takvimin köşesinde küçük bir yıldız. Kimin çizdiğini hatırlamıyorsun. Sen çizdin.', 'm8_hafta'],
       [N, 'Telefon titriyor. Mail. Gönderen: Av. Kerem Sayın. Konu: “Nihai Teklif.” Kibar, kısa, kalın harfli bir mail.'],
+      [N, 'Takvimde iki Aralık’ın kutusu zaten dolu. Kerem’in maili oraya sığmıyor, kenara taşıyor.', 'g8_takvim'],
+      [N, 'Takvimde iki Aralık’ı perşembeye yazmışsın. Kerem’in maili düzeltiyor: çarşamba. Avukatlar tarihi şaşırmaz.', 'g8_takvim_karisik'],
       [N, '“Müvekkil şirket, iki Aralık tarihli toplantıda imzalanmak kaydıyla, dört brüt maaş iyi niyet ödemesini kabul etmektedir. Teklif, gizlilik ve karşılıklı ibra hükümlerini içermektedir. Bu teklif nihaidir.”'],
       [N, 'Dört maaş. Gizlilik. Karşılıklı ibra. Yani: dört maaş al, bir daha hiçbir şey söyleme, hiçbir şey sorma. Nihai. Nermin Hanım ne demişti? Son teklif hiçbir zaman son değildir. Ta ki gerçekten son olana kadar.', 'alti_maas'],
       [N, 'Dört maaş. Gizlilik. Karşılıklı ibra. Yani: al, sus, unut. Hakan Bey vapurda üç demişti. Kerem dört diyor. Hakan Bey’in sessizliği her hafta bir maaş daha pahalı.', '!alti_maas'],
       [N, 'Bir mesaj daha. WhatsApp. Sarp. Gece on bir on dört. Yine. “Yarın gece. Liste masamda. Altmış isim. Ne yaparsam yapayım, sana yazacağım. Uyuyamıyorum. Sen de uyuma.”'],
       [N, 'Sarp “sen de uyuma” diyor. Uyumuyorsun zaten. Pencerede Bütçe. Dışarıda yağmur dinmiş, sokak lambası parlıyor, kaktüsün gölgesi duvara, yapışkan notların üstüne düşüyor. Yarın gece Kristal Kule’nin yirmi üçüncü katında ışıklar sabaha kadar yanacak.']],
       son: true,
-      gelecek: 'Gelecek bölüm: Kapanış Gecesi. Otuz Kasım. Hakan Bey on iki pizza söylüyor, Yusuf on iki latte. Bir tepsi kahve, bir siyah önlük ve yirmi üçüncü kata çıkan bir asansör. Sarp’ın parmağı bir tuşun üstünde. Ve gece yarısı, telefonunda yazılmış ama gönderilmemiş bir paylaşım.' }
+      gelecek: 'Gelecek bölüm: Kapanış Gecesi. Otuz Kasım. Hakan Bey on iki pizza söylüyor, Yusuf on iki latte. Bir tepsi kahve, bir siyah önlük ve yirmi üçüncü kata çıkan bir asansör. Sarp’ın parmağı bir tuşun üstünde. Ve gece yarısı, telefonunda yazılmış ama gönderilmemiş bir paylaşım.' },
+
+    // Mini oyun (sıra): önündeki haftayı buzdolabındaki takvime diz.
+    g8sira: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Buzdolabının kapağına boş bir takvim yaprağı yapıştırıyorsun. Deniz’in yapışkan notlarından beş tane kalmış.'],
+      [N, 'Pazartesi kapanış. Çarşamba sabahı Nermin Hanım. Kira beşinde. Fırat yedisinde. Hepsi kafanda, hiçbiri yerinde.']],
+      ipucu: 'Nermin Hanım’ın bürosu masadan önce, aynı sabah. Kira cumartesi, Fırat pazartesi. Kapanış hepsinden önce.',
+      oyun: { tur: 'sira', soru: 'Notları takvime diz. Pazartesiden başla.', hata: 2,
+        kartlar: ['Yusuf’un on iki lattesi, yirmi üçüncü kat', 'Nermin Hanım’ın bürosu, sabah dokuz', 'Levent Bey’in çayı, oda dört', 'Cevdet Bey’in kapısında kira zarfı', 'Fırat’ın turnikesi, ilk gün'],
+        sonucMetni: { dogru: 'Beş not, beş kutu. Takvim bir şelale gibi değil, bir merdiven gibi duruyor.', yanlis: 'Kira Fırat’tan sonraya kaydı. Cevdet Bey bunu görse sulama kabını bırakırdı.' } },
+      choices: [
+        { t: 'Haftayı takvime dizdin.', to: 'g8sira_iyi', sonuc: 'dogru', set: 'g8_takvim', adim: 'm8_hafta.takvim' },
+        { t: 'Takvim karıştı.', to: 'g8sira_kotu', set: 'g8_takvim_karisik' }] },
+
+    g8sira_iyi: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Geri çekilip bakıyorsun. Çarşambanın kutusu en kalabalığı. Pembe bir notun yanına bir nane şekeri yapıştırıyorsun, bantla.'],
+      [N, 'Tarhana kavanozu takvimin altında. “Sınavdan önce.” İkisi aynı haftayı gösteriyor.']],
+      next: 'h7b' },
+
+    g8sira_kotu: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Notlar birbirinin üstüne binmiş. Kira zarfı Fırat’ın turnikesinin altında kalmış. Düzeltmeye üşeniyorsun.'],
+      [N, 'Buzdolabının motoru çalışıyor, kapak titriyor. Bir not yere düşüyor. Almıyorsun.']],
+      next: 'h7b' }
   }
 };

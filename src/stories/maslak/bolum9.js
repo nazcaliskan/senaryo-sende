@@ -15,11 +15,38 @@ import { N } from '../_ortak.js';
 //   ifsa / ifsa_taslak / ifsa_sil              gece yarısı LinkedIn paylaşımı
 //   etik_bildir / etik_bekle                   Hollanda'ya kendin yazar mısın
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g9soguk (titreyen tepsi); görev m9_gece, yan m9_yan.
+//   i0 bölündü (i0b: Nermin'in mesajı ve karar). g9sohbet (sohbet): Eda yirmi üçüncü kattan yazıyor; 6. bölümün g6_plan_tam'ı akışta anılır
+//   -> g9_eda_yakin / g9_eda_gergin (i5b'de Eda'nın gece mesajı). i1n'de telefondaki Nermin ve Eda satırları anlatıcıya alındı.
+//   i5 bölündü (i5b: paylaşım kararı). g9ara (ara): gece birde karanlık salonda şarj ve battaniye -> g9_battaniye / g9_uyandi (i6'da anılır).
+//   i6 bölündü (i6b: Hollanda kararı, süreli; varsayılan etik_bekle). g9kanit (kanıt): Deniz’e gecenin en önemli şeyini göster
+//   -> g9_paylasim / g9_paylasim_yok (i7'de Nermin Hanım anar).
 export const cast = {};
 
 export const bolum9 = {
-  start: 'i0',
+  start: 'g9soguk',
+  onceki: [
+    ['Orhan Bey “şart değil ama iki Aralık’ta kapansa güzel olur” dedi.'],
+    ['Yusuf’a elli bin kapora verdin. Kıdemden.', 'kafe_kapora'],
+    ['Yusuf’a “yapamam” dedin. Süt köpürtücü bütün kafeyi doldurdu.', 'kafe_hayir2'],
+    ['Kadıköy iskelesinde, yağmurda Deniz’e sarıldın.', 'yagmur_saril'],
+    ['Yağmurda Deniz’le ayrı yürüdün. Deniz annesine gitti.', 'yagmur_ayri'],
+    ['Kerem Sayın’dan “Nihai Teklif”: dört maaş, gizlilik, ibra.']],
+  gorevler: [
+    { id: 'm9_gece', ad: 'Kapanış gecesini atlat', alt: 'Yirmi üçüncü katta altmış sözleşme. Aşağıda bir kafe, eve dönen bir yol.',
+      adimlar: [{ id: 'eda', ad: 'Eda’yla yukarısı arasında hat kur' }, { id: 'karanlik', ad: 'Deniz’i uyandırmadan eve gir' }, { id: 'deniz', ad: 'Deniz’e gecenin delilini göster' }], gerek: 2,
+      odul: { set: 'm9_gece', not: 'Telefonunun not defterinde yeni bir başlık: “30 Kasım. Saat saat.”' } },
+    { id: 'm9_yan', ad: 'Pimi çekme', yan: true, alt: 'Bir paylaşım taslağı, bir tepsi kahve. İkisi de elinden kayabilir.',
+      adimlar: [{ id: 'yusuf', ad: 'Yusuf’u yukarıda yalnız bırakma' }, { id: 'taslak', ad: 'Paylaşımı yayınlama' }],
+      odul: { not: 'Yusuf’tan bir fotoğraf: ince belli bir bardak, ters çevrilmiş. Altında “Sağ salim.”' } }],
   nodes: {
+    g9soguk: { set: 'ofis', mood: 'gece', soguk: true, lines: [
+      [N, 'Bir tepsi titriyor. On iki ince belli bardak birbirine değiyor, bir nota çıkıyor.'],
+      [N, 'Yirmi üçüncü katta halıya bir peynir damlası düşüyor. Kimse fark etmiyor. Herkes asansörün kapısına bakıyor.'],
+      [N, 'Kapı açılmak üzere. Kapıda kimin duracağı bir saat önce belli değil.'],
+      [N, 'Bir saat önce karşıdaki kafede biri üçüncü çayını içiyor ve bir önlüğe bakıyor.']],
+      next: 'i0' },
+
     i0: { set: 'kafe', mood: 'gece', bolum: 'Bölüm 9 · Kapanış Gecesi', on: ['yusuf'], lines: [
       [N, 'Otuz Kasım, pazartesi, gece on bire yirmi var. Sıfırıncı Kat’ın kepengi yarıya kadar inik. İçeride Yusuf on iki ince belli bardağı tepsiye diziyor. Hakan Bey’in kapanış kahvesi.'],
       [N, 'Kristal Kule karşıda. Otuz iki kat, çoğu karanlık. Ama yirmi üçüncü kat ışıl ışıl. Bütün pencereler. Bir gemi gibi. Bir gece vardiyası gibi.'],
@@ -34,13 +61,51 @@ export const bolum9 = {
       [N, 'Siyah önlük tezgâhın üstünde. Yusuf’un verdiği. Katlanmış. Bekliyor. Yusuf ona bakmıyor ama orada olduğunu biliyor.'],
       ['yusuf', 'Hocam, ben tek başıma da götürürüm. İki tepsi, bir asansör, yirmi üç kat. Zor değil. Ama sen gelirsen... Bilmiyorum. Sen bilirsin. Ben sormuyorum.'],
       [N, 'Yusuf bir an duruyor. Elindeki süt sürahisini bırakıyor. “Hocam” diyor. “Biliyor musun, dayım bu kafeyi yirmi yıl önce açtığında bu plazalar yoktu. Karşıda tarla vardı. Şimdi yirmi üç kat. Kafe hep aynı kaldı. Plazalar değişti, insanlar değişti, kahve aynı kaldı hocam.”'],
-      [N, 'Telefon titriyor. Eda: “Pizza geldi. Hakan bağırıyor, peynirli yerine sucuklu gelmiş. Sarp ekranda. Liste açık. Saat on birde başlıyor diyor.” Sonra bir mesaj daha: “Kahve nerde?”'],
+      [N, 'Telefon titriyor. Eda: “Pizza geldi. Hakan bağırıyor, peynirli yerine sucuklu gelmiş. Sarp ekranda. Liste açık. Saat on birde başlıyor diyor.” Sonra bir mesaj daha: “Kahve nerde?”']],
+      next: 'g9sohbet' },
+
+    i0b: { set: 'kafe', mood: 'gece', on: ['yusuf'], lines: [
+      [N, 'Yusuf telefonuna bakan yüzünü görüyor. “Eda Abla mı?” diyor. “Kahveyi soruyorsa söyle, köpük sönmeden çıkıyoruz.”', 'g9_eda_yakin'],
+      [N, 'Yusuf bardakları bir daha sayıyor. On iki. Bir daha. On iki. Sen telefonu ters çevirmişsin, ekran masaya bakıyor.', 'g9_eda_gergin'],
       [N, 'Telefon bir daha titriyor. Nermin Hanım. Gece on bire on beş var. “Ne yapıyorsun?” Sadece bu. Nermin Hanım gece on birde neden yazar? Sezer. Avukatlar sezer.']],
       ipucu: 'Bir binaya kahve taşımak suç değil. Ama o binada kimin seni gördüğü, iki gün sonra masada kimin ne söyleyeceğini değiştirir.',
       choices: [
-        { t: 'Önlüğü bağla. Tepsinin birini al. “Hadi Yusuf.”', to: 'i1', set: 'teslimat_gir', guven: { yusuf: +1 } },
+        { t: 'Önlüğü bağla. Tepsinin birini al. “Hadi Yusuf.”', to: 'i1', set: 'teslimat_gir', guven: { yusuf: +1 }, adim: 'm9_yan.yusuf' },
         { t: 'Yusuf’a git de. Sen camda kal, Eda’nın işaretini bekle.', to: 'i1c', set: 'camdan_bak' },
         { t: 'Nermin Hanım’ı ara. Ne derse onu yap.', to: 'i1n', set: 'nermin_gece' }] },
+
+    // Mini oyun (sohbet): Eda yirmi üçüncü kattan yazıyor.
+    g9sohbet: { set: 'kafe', mood: 'gece', lines: [
+      [N, 'Telefon bir daha titriyor. Eda yazıyor, siliyor, yine yazıyor. Yirmi üçüncü katta bir parmak klavyede koşuyor.']],
+      ipucu: 'Eda yukarıda yalnız. Ona söz verirsen tutman gerekir. Ona yalan söylersen bunu camdan görür.',
+      oyun: { tur: 'sohbet', kim: 'eda', soru: 'Eda yukarıdan yazıyor. Cevap ver.', akis: [
+        ['eda', 'kahve nerde dedim'],
+        ['eda', 'hakan üç kere sordu. sarpın kravatı çözük. ilk defa'],
+        ['eda', 'liste ekranda. 60 satır. 27-30 kasım dedin ya. aynen o', 'g6_plan_tam'],
+        { secenek: [
+          { t: 'Geliyor. Köpük sönmeden.', y: 1, cevap: [['eda', 'iyi. sucuklu bir dilim saklıyorum. kimseye söyleme']] },
+          { t: 'Bilmiyorum Eda. Belki hiç gelmez.', y: -1, cevap: [['eda', 'gelmezse hakan kendi yapar. kimse içemez onu']] },
+          { t: 'Sarp nasıl?', y: 0, cevap: [['eda', 'terliyor. klima on sekizde. terliyor']] }] },
+        ['eda', 'üç kere el sallarsam bir şey var. unutma'],
+        { secenek: [
+          { t: 'Unutmam. Camdayım.', y: 1, cevap: [['eda', 'tamam. ben de camdayım. ikimiz de camız bu gece']] },
+          { t: 'Film gibi.', y: 0, cevap: [['eda', 'film değil. pizza var']] },
+          { t: 'El sallama Eda. Biri görür.', y: -1, cevap: [['eda', 'biri görsün diye sallıyorum zaten']] }] },
+        ['eda', 'hakan geliyor. kapatıyorum']],
+      sonucMetni: { iyi: 'Eda’nın son mesajının altında küçük bir kalp. Finansçı kalbi: gri, ölçülü.', orta: 'Eda çevrimdışı. Son mesaj okunmuş.', kotu: 'Eda son mesajı yazıp çıkıyor. Yukarıda bir pencere, aşağıda bir ekran, ikisi de soğuk.' } },
+      choices: [
+        { t: 'Eda’yla hat kuruldu.', to: 'g9sohbet_iyi', sonuc: 'iyi', set: 'g9_eda_yakin', adim: 'm9_gece.eda' },
+        { t: 'Eda’yla aranızda bir cam kaldı.', to: 'g9sohbet_kotu', set: 'g9_eda_gergin' }] },
+
+    g9sohbet_iyi: { set: 'kafe', mood: 'gece', on: ['yusuf'], lines: [
+      ['yusuf', 'Gülümsüyorsun hocam. Gece on birde. Plazanın karşısında. Bu da bir şey.'],
+      [N, 'Karşıda yirmi üçüncü katın camında bir siluet bir an duruyor, sonra çekiliyor.']],
+      next: 'i0b' },
+
+    g9sohbet_kotu: { set: 'kafe', mood: 'gece', on: ['yusuf'], lines: [
+      ['yusuf', 'Ne yazdı? Yüzün sütten beyaz oldu hocam. Süt benim işim.'],
+      [N, 'Telefonun ekranı kararıyor. Karşıda yirmi üçüncü kat hâlâ ışıl ışıl. Bir pencere fazla parlak.']],
+      next: 'i0b' },
 
     i1: { set: 'sokak', mood: 'gece', on: ['yusuf'], lines: [
       [N, 'Önlüğü bağlıyorsun. Yusuf arkadan iki kere dolayıp düğümlüyor, sıkı. “Gevşek önlük, gevşek kahve” diyor. Tepsiyi alıyorsun. Altı bardak. Ağır. Ellerin titrerse altı bardak birden titrer.'],
@@ -103,6 +168,8 @@ export const bolum9 = {
       ['hakan', 'Sen ne dediğinin farkında mısın Sarp? Bu senin terfin. Senin ekibin. Senin borcun. KYK borcun. Kim ödeyecek onu?'],
       [N, 'KYK borcu. Hakan Bey bunu biliyor. Sarp ona anlatmış olmalı, ilk hafta, bir kahve molasında. Hakan Bey her şeyi not alır. Kaldıraçları.'],
       ['sarp', 'Ben öderim. Yavaş öderim. Ama benim adımla yalan ödemem.'],
+      ['hakan', 'Yavaş. Bu şehirde yavaş ödeyeni bekleyen yok Sarp.'],
+      ['sarp', 'Ben beklerim. Altı yıl bekleyen biri bekledi, ben de beklerim.'],
       [N, 'Sarp bunu bir LinkedIn cümlesi gibi söylemiyor. Annesinin bir öğretmen olduğunu bilen biri gibi söylüyor. Eda masasında, iki ekranının arkasında, sessizce ağlıyor. Ya da gülüyor. İkisi aynı anda.'],
       [N, 'Sarp telefonunu cebinden çıkarıyor. Ekranda bir mail. Gönderilmiş. Saat 21.47. Alıcı: Netra Global Ethics. Konu: “Year-end closing, Istanbul.” Sarp telefonu Hakan Bey’e göstermiyor. Sadece masaya koyuyor. Ekran yukarı.', 'sarp_etik'],
       [N, 'Sarp telefonunu cebinden çıkarıyor. Ekranda bir mail. Taslaktaydı. Sarp sana bakıyor. Sonra Gönder’e basıyor. Saat 23.04. Alıcı: Netra Global Ethics. Hakan Bey bunu görmüyor. Eda görüyor.', 'kapanis_etik'],
@@ -145,7 +212,7 @@ export const bolum9 = {
       ipucu: 'Camın bu tarafında kalmak da bir karar. Ama camın öbür tarafındakiler senden bir şey bekliyor.',
       choices: [
         { t: 'Eda’yı ara. Hoparlörü açmasını iste. Dinle. Bir şey söyle.', to: 'i3c', set: 'eda_isaret', guven: { eda: +1 } },
-        { t: 'Yusuf’a yaz: “Sarp’ın yanında dur. Bir şey deme, sadece dur.”', to: 'i3c', set: 'yusuf_yolla', guven: { yusuf: +1 } }] },
+        { t: 'Yusuf’a yaz: “Sarp’ın yanında dur. Bir şey deme, sadece dur.”', to: 'i3c', set: 'yusuf_yolla', guven: { yusuf: +1 }, adim: 'm9_yan.yusuf' }] },
 
     i3c: { set: 'kafe', mood: 'gece', route: [['sarp_yapma', 'i4cr'], ['sarp_etik', 'i4cr'], ['kapanis_etik', 'i4cr'], ['sarp_kaydet', 'i4cr'], ['eda_isaret', 'i4cr'], ['', 'i4cg']] },
 
@@ -179,27 +246,32 @@ export const bolum9 = {
 
     i1n: { set: 'kafe', mood: 'gece', on: ['yusuf'], lines: [
       [N, 'Nermin Hanım’ı arıyorsun. İlk çalışta açıyor. Arkasında televizyon yok. Sessizlik. Nermin Hanım da uyumuyor.'],
-      ['nermin', 'Biliyordum. Kafedesin. Karşıdasın. Bak beni dinle. O binaya girme. Kahve de taşıma. Bir hafta sonra bir avukat “müvekkil gece yarısı eski işyerine izinsiz girdi” der. İzinli de olsa der. Girme.'],
-      ['nermin', 'Ne olacaksa, olacak. Sen görmesen de olacak. Kayıtlar kalır. Sistemler yazar. Sen evine git. Çarşamba sabah dokuzda büromdasın. Bu gece bir şey yaparsan, çarşamba elimiz zayıflar.'],
+      [N, '“Biliyordum” diyor Nermin Hanım. “Kafedesin. Karşıdasın. O binaya girme. Kahve de taşıma. Bir hafta sonra bir avukat ‘müvekkil gece yarısı eski işyerine girdi’ der. Girme.”'],
+      [N, '“Ne olacaksa olacak” diyor. “Kayıtlar kalır, sistemler yazar. Sen evine git. Bu gece bir şey yaparsan çarşamba elimiz zayıflar.”'],
       [N, 'Nermin Hanım’ın sesi sert ama yorgun. Bir avukat gece on birde bir müvekkili binadan uzak tutmak için konuşuyor. Bu da bir tür savunma.'],
       [N, 'Yusuf iki tepsiyle karşıya geçiyor. Lobide Ramazan Abi. Altı yıl “iyi akşamlar” dediğin gece güvenliği. Yusuf asansörde kayboluyor.'],
       [N, 'Kafede beklemiyorsun. Nermin Hanım’ın dediği gibi. Kepengin altından çıkıyorsun, metroya yürüyorsun. Son metro. Arkana bakmıyorsun. Yirmi üçüncü kat ışıl ışıl arkanda.'],
       [N, 'Metroda telefon titriyor. Eda: “Kahve geldi. Yusuf çok tatlı. Hakan bağırıyor. Sarp ekranın başında. Bekliyor.” Sonra bir mesaj daha, on dakika sonra.'],
       [N, 'Zincirlikuyu’da aktarma. Metrobüs. Gece yarısı metrobüsü boş. Bir kişi uyuyor, bir kişi telefonla konuşuyor. Bir de sen. Telefon bir daha titriyor.'],
-      ['eda', 'Hakan bağırıyor. Sarp ekranın başında. Her giriş benim ekranıma düşüyor, altında “talimat veren: hakan.akin” yazıyor. Sistem yazıyor. Kimse bilmiyordu. Ben biliyorum. Saat saat.'],
-      ['eda', 'Sonra anlatırım. Şimdi yazamam. Hakan arkamda.'],
+      [N, 'Eda yazıyor: “Hakan bağırıyor. Sarp ekranın başında. Her giriş benim ekranıma düşüyor, altında ‘talimat veren: hakan.akin’ yazıyor. Saat saat.”'],
+      [N, 'Bir mesaj daha: “Sonra anlatırım. Şimdi yazamam. Hakan arkamda.”'],
       [N, 'Telefonu cebine koyuyorsun. Köprüden geçerken Boğaz’a bakıyorsun. Karanlık. Bir vapur, ışıklı, karşıya geçiyor. Bu saatte kimin vapuru? Gece vardiyasının.']],
       ipucu: 'Uzakta durmak, olan biteni durdurmaz. Ama sana ne kadarının kalacağını belirler.',
       choices: [
         { t: 'Eda’ya yaz: “Kendini koru. Ama gördüğünü unutma.”', to: 'i5', set: 'eda_isaret', guven: { eda: +1 } },
-        { t: 'Yusuf’a yaz: “Kahveyi bırak, Sarp’ın yanında bir dakika dur. Sonra çık.”', to: 'i5', set: 'yusuf_yolla', guven: { yusuf: +1 } }] },
+        { t: 'Yusuf’a yaz: “Kahveyi bırak, Sarp’ın yanında bir dakika dur. Sonra çık.”', to: 'i5', set: 'yusuf_yolla', guven: { yusuf: +1 }, adim: 'm9_yan.yusuf' }] },
 
     i5: { set: 'ev', mood: 'gece', on: ['deniz?yagmur_saril'], lines: [
       [N, 'Gece birde eve giriyorsun. Önlük hâlâ üstünde. Çıkarmayı unutmuşsun. Deniz kanepede uyuyakalmış, laptop dizinde, ekranda bir otel çizimi. Bodrum değil. Bir kafe. Sıfırıncı Kat’ın planı. Yeni versiyonu.', 'teslimat_gir'],
       [N, 'Gece birde eve giriyorsun. Deniz kanepede uyuyakalmış, laptop dizinde. Bir kafe planı ekranda. Kenarında küçük bir yazı: “v3. Sadece hayal. Belki.”', '!teslimat_gir'],
       [N, 'Önlüğü çıkarıp sandalyenin üstüne asıyorsun. Takım elbisenin yanına. Takım elbise ve önlük, yan yana, aynı sandalyede. İki hayat. Bir sandalye.', 'teslimat_gir'],
       [N, 'Gece metrobüsüyle gelmişsin. Uzunçayır’dan eve yürüdün. Hasanpaşa yokuşu gece yarısı boş. Bir fırın açık, ertesi günün ekmeği pişiyor. Sıcak ekmek kokusu, soğuk kasım havası. Bir gecenin sonu, bir sabahın başı.'],
-      [N, 'Apartmanın kapısında Cevdet Bey’in ışığı yanıyor. Cevdet Bey de uyumuyor. Merdivendeki saksılar karanlıkta. Fesleğen hâlâ orada, Deniz’in fesleğeni. Kasımda bile yeşil, inatla, kirasız.'],
+      [N, 'Apartmanın kapısında Cevdet Bey’in ışığı yanıyor. Cevdet Bey de uyumuyor. Merdivendeki saksılar karanlıkta. Fesleğen hâlâ orada, Deniz’in fesleğeni. Kasımda bile yeşil, inatla, kirasız.']],
+      next: 'g9ara' },
+
+    i5b: { set: 'ev', mood: 'gece', on: ['deniz?yagmur_saril'], lines: [
+      [N, 'Telefonun titriyor. Eda: “eve vardın mı. sucuklu dilimi sana sakladım. çantamda. iğrenç ama senin.”', 'g9_eda_yakin'],
+      [N, 'Telefonun titriyor. Eda: “vardın mı.” Sadece bu. Noktalı. Eda nokta koyuyorsa kızgındır.', 'g9_eda_gergin'],
       [N, 'Mutfakta bir bardak su. Sonra masaya oturuyorsun. Telefonunu açıyorsun. LinkedIn. Ana sayfa. Hakan Bey üç saat önce bir şey paylaşmış. “Yıl sonu kapanışında ekibimle gurur duyuyorum. Gece yarısı bile birlikteyiz. 🚀”'],
       [N, 'Paylaşımın altına Sarp yorum yazmamış. Ama Sarp’ın profiline bakıyorsun. Kapak fotoğrafı değişmiş. Eskiden Kristal Kule’nin bir fotoğrafıydı. Şimdi düz siyah. Hiçbir şey yazmıyor.', 'sarp_red'],
       [N, 'Altında bir fotoğraf. Pizza kutuları, gülen yüzler, büyük ekran. Fotoğrafın köşesinde, eğer dikkatli bakarsan, bir tepsi. İnce belli bardaklar. Ve bir siyah önlüğün yarısı. Senin önlüğün. Hakan Bey bunu fark etmeden paylaşmış.', 'teslimat_gir'],
@@ -214,8 +286,56 @@ export const bolum9 = {
       ipucu: 'Bir paylaşım gerçeği söyleyebilir. Ama bir masada söylenmesi gereken bir gerçeği önceden söylemek, masayı devirebilir.',
       choices: [
         { t: 'Yayınla. Herkes bilsin.', to: 'i6', set: 'ifsa' },
-        { t: 'Taslağa kaydet. Belki sonra. Belki hiç.', to: 'i6', set: 'ifsa_taslak' },
-        { t: 'Sil. Hepsini. Bu bir paylaşım değil. Bu bir dava.', to: 'i6', set: 'ifsa_sil' }] },
+        { t: 'Taslağa kaydet. Belki sonra. Belki hiç.', to: 'i6', set: 'ifsa_taslak', adim: 'm9_yan.taslak' },
+        { t: 'Sil. Hepsini. Bu bir paylaşım değil. Bu bir dava.', to: 'i6', set: 'ifsa_sil', adim: 'm9_yan.taslak' }] },
+
+    // Mini oyun (ara): gece bir, karanlık salon; Deniz kanepede.
+    g9ara: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Salonun ışığını yakmıyorsun. Sokak lambası perdeden süzülüyor. Kanepede Deniz’in nefesi.'],
+      [N, 'Telefonun şarjı yüzde dört. Deniz’in üstünde örtü yok, ayakları açıkta. İkisini de karanlıkta bulman lazım.']],
+      ipucu: 'Deniz her şeyi prize takıp bırakır. Battaniyeler gündüz güneş alan yerde katlanır. Gıcırdayan kapıdan uzak dur.',
+      oyun: { tur: 'ara', soru: 'Deniz’i uyandırmadan şarjı ve battaniyeyi bul.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'perde', ad: 'Tül perde', t: 'Perdenin dibinde şarj kablosu, prizde. Deniz takıp bırakmış. Bu gece Deniz’in dağınıklığı seni kurtarıyor.' },
+          { yer: 'gunes', ad: 'Güneşli parke', t: 'Gündüz güneşin vurduğu yerde katlanmış battaniye. Deniz’in üstüne örtüyorsun. Kıpırdamıyor.' },
+          { yer: 'saksi', ad: 'Balkondaki saksı', bos: true, t: 'Bütçe’nin tepesinde minicik bir şey. Pembe mi? Karanlıkta seçemiyorsun. Sabah bakarsın.' },
+          { yer: 'balkon_kapi', ad: 'Balkon kapısı', bos: true, t: 'Kapının kolu gıcırdıyor. Deniz bir şey mırıldanıyor. Donup bekliyorsun.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda Deniz’in terliği. Basıyorsun. Ses yok. Bu gece ilk şansın bu.' }],
+        sonucMetni: { tamam: 'Telefon şarjda, Deniz battaniyenin altında. Salon yine karanlık, ama doğru karanlık.', eksik: 'Bir gıcırtı. Deniz’in nefesi değişiyor. Uyumuyor artık, uyuyor gibi yapıyor.' } },
+      choices: [
+        { t: 'Deniz’i uyandırmadın.', to: 'g9ara_iyi', sonuc: 'tamam', set: 'g9_battaniye', adim: 'm9_gece.karanlik' },
+        { t: 'Deniz yarı uyandı.', to: 'g9ara_kotu', set: 'g9_uyandi' }] },
+
+    g9ara_iyi: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Telefonun ekranında şimşek işareti. Yüzde beş. Mutfağa parmak uçlarında yürüyorsun.']],
+      next: 'i5b' },
+
+    g9ara_kotu: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Deniz yüzünü kanepenin sırtına çeviriyor. Sen mutfağa yürüyorsun, parmak uçlarında, artık gereksiz yere.']],
+      next: 'i5b' },
+
+    // Mini oyun (kanıt): Deniz “anlat” diyor. Bu gecenin delilini göster.
+    g9kanit: { set: 'ev', mood: 'gece', on: ['deniz'], lines: [
+      [N, 'Deniz çenesini omzuna koymuş, gözü telefonunda. Bir şey göster der gibi.']],
+      ipucu: 'Bu gece kimin ne yazdığına bak. Bazen en iyi delili karşı taraf kendi eliyle yayınlar.',
+      oyun: { tur: 'kanit', kim: 'deniz', soru: 'Deniz’e bu gecenin en önemli şeyini göster.', esyalar: [
+        { id: 'paylasim', ad: 'Hakan Bey’in paylaşımı', t: '“Gece yarısı bile birlikteyiz.” Altında saat ve bir fotoğraf.', sonuc: 'dogru', tepki: 'Deniz ekrana eğiliyor. “Kendi eliyle saat vermiş. Gece yarısı, altmış sözleşme, ekibimle gurur. Ekran görüntüsü al. Şimdi.”' },
+        { id: 'prim', delil: 'prim', sonuc: 'dogru', tepki: 'Deniz tabloyu duvardaki pembe notun yanına tutuyor. “Hâlâ aynı hesap. Bu gece de aynı.”' },
+        { id: 'onluk', ad: 'Siyah önlük', t: 'Sandalyenin üstünde, katlı. Yusuf’un.', sonuc: 'komik', tepki: 'Deniz önlüğü alıp boynuna asıyor. “Yakışmış. Ama delil değil. Delil olsa sen tutuklanırdın.”' },
+        { id: 'kayit', delil: 'kayit', sonuc: 'yanlis', tepki: 'Deniz başını sallıyor. “Bu vapurdaydı. Ben bu geceyi soruyorum.”' }] },
+      choices: [
+        { t: 'Deniz’e gecenin delilini gösterdin.', to: 'g9kanit_iyi', sonuc: 'dogru', set: 'g9_paylasim', adim: 'm9_gece.deniz' },
+        { t: 'Deniz bir şey anlamadı.', to: 'g9kanit_kotu', set: 'g9_paylasim_yok' }] },
+
+    g9kanit_iyi: { set: 'ev', mood: 'gece', on: ['deniz'], lines: [
+      ['deniz', 'Bunu yarın Nermin Hanım’a gönder. Şimdi değil. Şimdi uyu. Yok, önce anlat.'],
+      [N, 'Ekran görüntüsü galeride. Hakan Bey’in gülen yüzü, ekibi, büyük ekran. Saat de orada.']],
+      next: 'i6b' },
+
+    g9kanit_kotu: { set: 'ev', mood: 'gece', on: ['deniz'], lines: [
+      ['deniz', 'Tamam. Bunu gördüm. Ama bu gece ne oldu, onu anlat. Kâğıt değil, sen.'],
+      [N, 'Telefonu masaya bırakıyorsun. Hakan Bey’in paylaşımı ekranda açık kalıyor, kimse bakmadan.']],
+      next: 'i6b' },
 
     i6: { set: 'ev', mood: 'gece', on: ['deniz'], lines: [
       [N, 'Yayınla. Mavi düğme bir an griye dönüyor, sonra yeşil bir tik. “Paylaşımınız yayında.” Saat 01.15. Bir dakika. İki beğeni. Beş dakika. On dört. Biri “cesur” yazmış. Biri “avukatın var mı?” yazmış.', 'ifsa'],
@@ -223,17 +343,23 @@ export const bolum9 = {
       [N, 'Siliyorsun. Ama Nermin Hanım haklı. Birileri ekran görüntüsü almıştır. Bir paylaşım internette bir kere yaşar, ama hiç ölmez. Kerem Sayın’ın bürosunda bir klasör daha açılacak.', 'ifsa'],
       [N, 'Taslağa kaydediyorsun. Ekranın altında küçük bir yazı: “Taslaklar (1).” Bir sayı. Bir ihtimal. Bir bomba, pimi çekilmemiş.', 'ifsa_taslak'],
       [N, 'Siliyorsun. Harf harf değil. Hepsini seçip siliyorsun. Ekran boş. Bir boş ekran, bir dolu ekrandan daha ağır olabilir. Ama doğru ağır.', 'ifsa_sil'],
+      [N, 'Deniz battaniyenin altında kıpırdıyor. Battaniyeyi omzundan kaydırıp sana bakıyor. “Sen mi örttün?”', 'g9_battaniye'],
+      [N, 'Deniz zaten yarım saattir yarı uyanık. Balkon kapısının gıcırtısıyla başlamış, telefonunun ışığıyla bitmiş.', 'g9_uyandi'],
       [N, 'Deniz uyanıyor. Gözlerini ovuyor. Seni masada görüyor. Telefonun ışığı yüzünde. “Saat kaç?” diyor. “Bir buçuk.” Deniz kalkıp yanına geliyor, omzuna çenesini koyuyor.'],
-      ['deniz', 'Ne oldu? Anlat. Ama kısa. Uykum var. Ama anlat.'],
+      ['deniz', 'Ne oldu? Anlat. Ama kısa. Uykum var. Ama anlat.']],
+      next: 'g9kanit' },
+
+    i6b: { set: 'ev', mood: 'gece', on: ['deniz'], lines: [
       [N, 'Anlatıyorsun. Kısa. Kahve. Ramazan Abi. Sarp. Eda. Hakan Bey’in pizzası, halıya düşen peynir. Deniz peynir kısmında gülüyor. Uykulu bir gülüş.'],
       [N, 'Sonra Deniz bir şey soruyor. “Hollanda?” diyor. “Etik hattı? Sarp yazdı mı? Sen yazdın mı?” Deniz duvardaki yapışkan notlara bakıyor. Bir not boş. Deniz o notu iki gün önce yapıştırmıştı. Üstünde: “Hollanda?”'],
       [N, 'Deniz yapışkan notu duvardan alıyor. “Hollanda?” Soru işareti büyük. Deniz’in el yazısı gece yarısı bile düzgün. Notu sana uzatıyor. Kararı sana bırakıyor. Bu ay Deniz’in en çok yaptığı şey bu oldu: kararı sana bırakmak, ama yanında durmak.'],
       [N, 'Netra’nın etik hattı. Herkesin bildiği, kimsenin aramadığı numara. Bir mail adresi. İngilizce. Anonim olabilir ya da adını yazabilirsin. Sarp yazdıysa, ikinci bir mail güç olur. Sarp yazmadıysa, ilk mail sen olursun.'],
       [N, 'Ama yazarsan, bu artık senin davan olmaz. Netra’nın meselesi olur. Hollanda’nın. Bir soruşturma. Belki aylar. Belki hiç. Belki Hakan Bey’in arabasından bir lastik eksilir. Belki hiçbir şey olmaz.']],
+      sure: 10,
       ipucu: 'Bir şirkete onun kendi kurallarıyla seslenmek, bir masada pazarlık etmekten farklıdır. Biri dava kazanır, öbürü bir şeyi değiştirir. Belki ikisi birden.',
       choices: [
         { t: 'Yaz. Kendi adınla. İngilizce. Kısa. Rakamlarla.', to: 'i7', set: 'etik_bildir', guven: { deniz: +1 } },
-        { t: 'Bekle. Önce çarşamba. Masa. Sonra Hollanda.', to: 'i7', set: 'etik_bekle' }] },
+        { t: 'Bekle. Önce çarşamba. Masa. Sonra Hollanda.', to: 'i7', set: 'etik_bekle', varsayilan: true }] },
 
     i7: { set: 'ev', mood: 'gece', on: ['deniz'], lines: [
       [N, 'Yazıyorsun. Deniz İngilizceni düzeltiyor. “Prim değil, bonus” diyor. “Hollandalılar bonus der.” Altı paragraf. Kırk bir, otuz sekiz, altmış. Tarihler. Kimse. Hakan Bey’in adını yazıyorsun. Kendi adını yazıyorsun. Gönder. Saat 02.04.', 'etik_bildir'],
@@ -243,6 +369,9 @@ export const bolum9 = {
       [N, 'Deniz uykusunda bir şey mırıldanıyor. “Avize” gibi bir şey. Gülümsüyorsun. Deniz rüyasında bile bir mekân çiziyor. Sen rüyanda bir tablo görüyorsun. Sütun A, sütun B, sütun C. Hepsi doğru.'],
       [N, 'Salı geçiyor. Bir gün. Kimse aramıyor. Sarp yazmıyor. Eda bir kere “iyiyim” yazıyor. Yusuf kafenin fotoğrafını atıyor, boş, sabah yedide. Annen “yarın dua ediyorum” yazıyor. Baban yazmıyor. Baban “hadi” der.'],
       [N, 'Salı öğlen Nermin Hanım’la telefonda konuşuyorsun. Her şeyi anlatıyorsun. Kahveyi, Sarp’ı, Eda’yı. Nermin Hanım uzun süre susuyor. Sonra “peki” diyor. “Yarın dokuzda gel. Kahvaltı yapma. Bu sefer aç karnına gel. Açlık insanı keskin yapar.”'],
+      [N, 'Nermin Hanım Hakan Bey’in paylaşımının ekran görüntüsünü istiyor. “Gece yarısı bile birlikteyiz” diye sesli okuyor. “Kendi eliyle saat vermiş. Avukatı bunu bilmiyor.”', 'g9_paylasim'],
+      [N, 'Nermin Hanım “o gece tam olarak ne gördün” diye soruyor. Anlatıyorsun. Bir ekran görüntüsü olsa daha kısa sürerdi.', 'g9_paylasim_yok'],
+      [N, 'Telefonunun not defterinde “30 Kasım. Saat saat.” başlıklı bir sayfa. Nermin Hanım onu da istiyor. “Gönder” diyor. “Bir gece, bir sayfa. Güzel.”', 'm9_gece'],
       [N, 'Nermin Hanım “Hollanda” kelimesini duyunca bir şey söylemiyor. Sonra “Kerem bunu biliyorsa yarın başka bir Kerem gelir” diyor. “Korkmuş bir Kerem. Korkmuş Kerem daha iyi teklif verir. Ya da daha kötü bir şey yapar.”', 'etik_bildir'],
       [N, 'Yusuf’tan bir mesaj: “Rıza dayım aradı. Zincirci yine gelmiş, ‘kapora alındı’ demiş dayım. Zincirci gitmiş. Hocam. Saat hâlâ yedi dakika geri. Dokunmadım.”', 'kafe_kapora'],
       [N, 'Yusuf’tan bir mesaj: “Dayım bugün son kez sordu. Zincirci cuma imza atacak. Yani... Hocam. Bir gün daha var. Saat hâlâ yedi dakika geri.”', '!kafe_kapora'],

@@ -182,3 +182,25 @@ Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayra
   g6sira: Kasım planı (27-30 Kasım giriş → 30 Kasım kapanış → brüt prim → aralıkta iptal) → g6_plan_tam / g6_plan_karisik (f6 duvarında ortadaki boşluk dolar ya da boş kalır).
   g6yusuf: Eda kafenin sabit telefonunu arar, Yusuf hoparlöre alır; oyuncu susar, tepkiyle katılır. g6ara: gece apartman önünde Deniz’in anahtarı (kaktüslü anahtarlık)
   → g6_anahtar (f6 duvarında “Bütçe’nin ikizi”) / g6_cevdet_gece (Cevdet Bey pijamayla yedek anahtar verir; f5’te göz kırpar, Murat’a söylememiştir). f5 süreli karar (varsayılan murat_kibar).
+
+## Görevler ve mini oyunlar (7-10. bölüm eki)
+Kanonu değiştirmez. Oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; bayrak aynı bölümde bir satırda anılır. Görev ödüllerinde güven yok; sonların koşulları aynı.
+- 7: soğuk açılış (adliyede para yiyen çay makinesi, “senin adın yoktu”). Görev `m7_masa` “İlk masaya eli dolu otur” (zarf / sira / canta / burcu, 3 yeter). Yan `m7_yan` (deniz / eda).
+  g0’da 6. bölümün g6_cevdet_gece’si (Cevdet Bey’in hırkası). g7sira: Nermin’in bürosunda kronoloji (soru maili → fesih → ilan → iki maaş → ihtarname) → g7_kronoloji / _yok (g4’te Nermin’in dosyası).
+  g7ara: salı akşamı çanta (kopya güneşli parkede, şarj perde dibinde, nane şekeri saksıda) → g7_hazir / g7_daginik (g3’te X-ray kuyruğu). g5 süreli (varsayılan burcu_insan).
+  g7kanit: Deniz’in duvarında okun ucu boş (“Hakan’ın imzası lazım”); kayıt, eylül maili ya da Burcu’nun cümlesi doğru, fesih yanlış (imza Burcu’nun) → g7_imza / _yok. g6 bölündü (g6c).
+  g7’deki Eda cevapları anlatıcıya alındı; g3’te Kerem ve Burcu sahnede.
+- 8: soğuk açılış (şemsiyesiz iskele). Görev `m8_hafta` “Haftayı ayakta bitir” (pinar / deger / deniz / takvim). Yan `m8_yan` (onluk / eda).
+  h1 bölündü (h1b). g8ara: zincirciler çıkınca satılık olmayanlar (askıda çay kavanozu, yedi dakika geri saat, takım elbise defteri) → g8_deger / _yok; h1b’de 5. bölümün g5_eda_finans’ı (peçete v2, sarı hücre).
+  h3’teki Deniz telefonu akşam beşe alındı (Sarp beş buçukta geliyor). h3b’ye Yusuf–Sarp konuşması (Sarp yağsız latte; bardağın altına kaktüs). g8sohbet: Kadıköy vapurunda Deniz (“şemsiye aldın mı”)
+  → g8_deniz_yumusak / _sert (h4). h4 süreli (varsayılan kavga_sus). h7 bölündü (h7b, bölüm sonu). g8sira: buzdolabı takvimi (latteler → Nermin’in bürosu 09.00 → oda dört → kira → Fırat) → g8_takvim / _karisik.
+- 9: soğuk açılış (titreyen tepsi, yolu belli etmeden). Görev `m9_gece` (eda / karanlik / deniz, 2 yeter). Yan `m9_yan` (yusuf / taslak).
+  i0 bölündü (i0b). g9sohbet: Eda yirmi üçüncü kattan; g6_plan_tam ise “27-30 kasım dedin ya” → g9_eda_yakin / _gergin (i0b, i5b’de Eda’nın gece mesajı).
+  i1n’deki Nermin ve Eda satırları anlatıcıya alındı. i4r’ye Hakan–Sarp iki satır (“yavaş ödeyeni bekleyen yok”). i5 bölündü (i5b). g9ara: gece bir, karanlık salon (şarj perde dibinde, battaniye parkede;
+  saksıda Bütçe’nin tomurcuğu seçilmiyor) → g9_battaniye / g9_uyandi (i6). i6 bölündü (i6b, süreli, varsayılan etik_bekle). g9kanit: Deniz’e gecenin delili; Hakan Bey’in “gece yarısı bile birlikteyiz” paylaşımı
+  (kendi eliyle saat) ya da prim tablosu doğru → g9_paylasim / _yok (i7’de Nermin ekran görüntüsünü ister).
+- 10: soğuk açılış (masada mavi kalem). Görev `m10_masa` “Masaya kendin otur” (eda / sira / nermin / levent, 3 yeter; ödül: j2’de Nermin’in “hangi kapıdan çıkacağını sen seçiyorsun” sözü, sonlara ipucu).
+  Yan `m10_yan` (sabah / cay). g10sohbet: metrobüste Eda (“çağlayanda bir diş hekimi var. oda dört”; g4_sarp_kopya ise flaş bellek hâlâ çorabında) → g10_eda_iyi / _orta (j1’de sipariş).
+  j1 bölündü (j1n). g10sira: Nermin’in kuralları (önce onların cümlesi, sonra yıkan kâğıt, sonra neden, sonra kim, rakam en son) → g10_sira_tam / _yok (j3g, j3z).
+  j1b süreli (varsayılan cay_yok); g4_iki_telefon ise Hakan’ın cebinde iki telefon. j1c bölündü (j1d). g10kanit: Levent Bey’e seni getireni göster (Bütçe’nin çiçeği ya da simitli Hasan Bey’in simidi)
+  → g10_levent_bilir / _yok (j2’de defterde kaktüs). Sonlar, kimlikleri ve ödülleri değişmedi.

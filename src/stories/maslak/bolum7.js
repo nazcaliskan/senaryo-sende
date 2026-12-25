@@ -17,11 +17,37 @@ import { N } from '../_ortak.js';
 //   deniz_dur / deniz_yuru                     akşam Deniz'le
 //   kapanis_dis / kapanis_uzak / kapanis_etik  30 Kasım planı
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g7soguk (adliyede çay makinesi); görev m7_masa, yan m7_yan.
+//   g0'da 6. bölümün g6_cevdet_gece'si anılır. g7sira (sıra): ihtarnamenin kâğıtlarından kronoloji -> g7_kronoloji / g7_kronoloji_yok (g4'te Nermin'in dosyasında)
+//   g7ara (ara): salı akşamı çanta (ihtarname kopyası, nane şekeri, şarj) -> g7_hazir / g7_daginik (g3'te X-ray kuyruğunda)
+//   g5 süreli karar (varsayılan burcu_insan). g7kanit (kanıt): Deniz'in duvarındaki "imza" boşluğu -> g7_imza / g7_imza_yok (g6c ve g7'de anılır)
+//   g6 ikiye bölündü (g6c: Bodrum konuşması). g7'deki Eda cevapları anlatıcıya alındı (telefon ekranı yok).
 export const cast = {};
 
 export const bolum7 = {
-  start: 'g0',
+  start: 'g7soguk',
+  onceki: [
+    ['Sarp kravatsız geldi. Hakan Bey’in prim tablosunun ekran görüntüsünü aldın.', 'sarp_guven'],
+    ['Sarp prim tablosunu gösterdi. Ona telefonunu ters çevirttin.', 'sarp_supheli'],
+    ['Sarp’a tabloyu Hollanda’daki etik hattına göndermesini söyledin.', 'sarp_etik'],
+    ['Cevdet Bey’in oğlu Murat salonu ölçtü. Nişanlısı sordu: “Siz ne zaman çıkıyorsunuz?”'],
+    ['Deniz duvarın ortasına bir not yapıştırdı: “30 Kasım.”', 'm6_duvar'],
+    ['Gece anahtarı Cevdet Bey’den aldın. Pijamayla verdi.', 'g6_cevdet_gece']],
+  gorevler: [
+    { id: 'm7_masa', ad: 'İlk masaya eli dolu otur', alt: 'Noterden zarf geldi, çarşamba arabulucu var. Hazırlıksız oturma.',
+      adimlar: [{ id: 'zarf', ad: 'Zarfı kimle açacağını seç' }, { id: 'sira', ad: 'İhtarnamenin kronolojisini çıkar' }, { id: 'canta', ad: 'Salı akşamı çantanı hazırla' }, { id: 'burcu', ad: 'Burcu Hanım’ı kaçırma' }], gerek: 3,
+      odul: { set: 'm7_masa', not: 'Nermin Hanım dosyasının kapağına küçük bir artı koydu. Kırmızı kalemle.' } },
+    { id: 'm7_yan', ad: 'Evdekiler', yan: true, alt: 'Deniz’in bir haberi var. Eda gece yazacak.',
+      adimlar: [{ id: 'deniz', ad: 'Deniz’in Bodrum’unu dinle' }, { id: 'eda', ad: 'Eda’ya otuz Kasım için bir cevap ver' }],
+      odul: { not: 'Buzdolabının kapağına iki mıknatıs daha geldi. Biri Bodrum’dan, biri hiçbir yerden.' } }],
   nodes: {
+    g7soguk: { set: 'resmi_daire', soguk: true, lines: [
+      [N, 'Bir çay makinesi bozuk parayı yutuyor. Hiçbir şey vermiyor.'],
+      [N, 'Bir kadın makineye vuruyor. Önce hafif, sonra sert. Kolundaki saat camına çarpıyor.'],
+      [N, 'Plastik bir bardağın arkasından fısıldıyor: “Senin adın yoktu.”'],
+      [N, 'O fısıltıya iki gün var. Önce kapına bir noter zarfı gelecek.']],
+      next: 'g0' },
+
     g0: { set: 'apartman', bolum: 'Bölüm 7 · Noterden Gelen Zarf', on: ['cevdet', 'deniz'], lines: [
       [N, 'Pazartesi, sabah dokuz. Kapının önünde, terlikle, bir noter zarfını yırtıyorsun. Cevdet Bey bir basamak aşağıda. Deniz arkanda. İki kişi zarfın içine bakıyor.'],
       [N, 'İçinden üç sayfa çıkıyor. Kalın kâğıt. Başlık büyük ve kalın: “İHTARNAME.” Altında: “Keşideci: Netra Ödeme Sistemleri A.Ş. Vekili: Av. Kerem Sayın. Muhatap: {ad}.”'],
@@ -36,12 +62,13 @@ export const bolum7 = {
       [N, 'Son paragraf: “Muhatabın yedi gün içinde söz konusu bilgileri iade ve imha etmesi, aksi halde her türlü hukuki ve cezai yola başvurulacağı ihtar olunur.” Altında, küçük harfle: “Müvekkilin 16 Kasım tarihli teklifi ayrıca hatırlatılır.”'],
       [N, 'Hem tehdit, hem teklif. Bir elinde sopa, bir elinde havuç. Aynı kâğıtta. Kerem Sayın verimli bir avukat.'],
       ['cevdet', 'Ne yazıyor? Kötü bir şey mi? Ben kırk yıl öğretmenlik yaptım, bir kere bile noterden kâğıt almadım. Bir kere veliden ihtar aldım, o da notla ilgiliydi.'],
+      [N, 'Cevdet Bey’in sırtında cuma gecesinin hırkası. Pijamalı yedek anahtar aranızda bir sır gibi duruyor. Kimse anmıyor.', 'g6_cevdet_gece'],
       [N, 'Cevdet Bey merakla bakıyor. Deniz arkanda nefesini tutuyor. Bir apartman merdiveni, iki meraklı, bir kâğıt. Bu kâğıdın ne olduğunu kime, nasıl söyleyeceksin?']],
       ipucu: 'Bir ev sahibine söylenen “noter” kelimesi nisanda bir kira sözleşmesine dönüşür. Ama sır olarak taşınan bir zarf da ağırdır.',
       choices: [
-        { t: '“Eski şirketim beni korkutmaya çalışıyor, Cevdet Bey. Avukatım halledecek.”', to: 'g0b', set: 'cevdet_ihtar' },
-        { t: '“Banka işi. Önemli değil. Teşekkürler.” Kapıyı kapat.', to: 'g0b', set: 'cevdet_kapat' },
-        { t: 'Zarfı Deniz’e ver: “Sen oku. Ben okuyamıyorum.”', to: 'g0b', set: 'deniz_oku', guven: { deniz: +1 } }] },
+        { t: '“Eski şirketim beni korkutmaya çalışıyor, Cevdet Bey. Avukatım halledecek.”', to: 'g0b', set: 'cevdet_ihtar', adim: 'm7_masa.zarf' },
+        { t: '“Banka işi. Önemli değil. Teşekkürler.” Kapıyı kapat.', to: 'g0b', set: 'cevdet_kapat', adim: 'm7_masa.zarf' },
+        { t: 'Zarfı Deniz’e ver: “Sen oku. Ben okuyamıyorum.”', to: 'g0b', set: 'deniz_oku', guven: { deniz: +1 }, adim: 'm7_masa.zarf' }] },
 
     g0b: { set: 'apartman', on: ['cevdet', 'deniz'], lines: [
       [N, 'Cevdet Bey gözlüğünü indiriyor. Bir süre bakıyor. Sonra başını sallıyor. “Korkutmak” diyor. “Korkutan korkmuştur. Fizikte de öyle. Etki tepki.”', 'cevdet_ihtar'],
@@ -99,9 +126,9 @@ export const bolum7 = {
       [N, 'İptal listesi. Kırk birin otuz sekizi. Bir de eylül maili, gülen yüzlü.', 'delil_iptal']],
       ipucu: 'İlk toplantıda gösterdiğin kart, ikinci toplantıda karşı tarafın hazırlanacağı karttır.',
       choices: [
-        { t: '“Hiçbir şey göstermeyelim. Dinleyelim. Ne istediklerini görelim.”', to: 'g2b', set: 'koz_sakla' },
-        { t: '“Sadece ilanı gösterelim. Yeniden yapılanma yalanını yıkalım. Gerisi kalsın.”', to: 'g2b', set: 'koz_ilan' },
-        { t: '“Hepsini koyalım. Bir kerede. Korksunlar.”', to: 'g2b', set: 'koz_hepsi' }] },
+        { t: '“Hiçbir şey göstermeyelim. Dinleyelim. Ne istediklerini görelim.”', to: 'g7sira', set: 'koz_sakla' },
+        { t: '“Sadece ilanı gösterelim. Yeniden yapılanma yalanını yıkalım. Gerisi kalsın.”', to: 'g7sira', set: 'koz_ilan' },
+        { t: '“Hepsini koyalım. Bir kerede. Korksunlar.”', to: 'g7sira', set: 'koz_hepsi' }] },
 
     g2b: { set: 'ev', mood: 'gece', on: ['deniz'], lines: [
       [N, 'Salı gecesi. Toplantıdan önceki gece. Dolabın önündesin. Deniz yatağın üstünde oturmuş, sana kıyafet seçtiriyor. Bir iç mimar için bir arabuluculuk toplantısı bir sunumdur. Sunumun da bir dekoru olur.'],
@@ -118,8 +145,10 @@ export const bolum7 = {
       [N, 'Işığı kapatıyorsun. Deniz’in nefesi yavaşlıyor. Senin kalbin hızlanıyor. Yarın saat ikide bir masada oturacaksın ve karşında, bir dosyanın arkasında, gülümseyen biri olacak.']],
       next: 'g3' },
 
-    g3: { set: 'resmi_daire', on: ['nermin', 'levent'], lines: [
+    g3: { set: 'resmi_daire', on: ['nermin', 'levent', 'kerem', 'burcu'], lines: [
       [N, 'Çarşamba. Çağlayan Adliyesi. Bina devasa. Cam, beton, kuyruk. Girişte X-ray cihazı. Kemerini çıkarıyorsun, telefonunu sepete koyuyorsun, anahtarlarını. Bir havalimanı gibi, ama kimse tatile gitmiyor.'],
+      [N, 'Ceketinin cebinden nane şekeri çıkıyor, X-ray bandında yuvarlanıyor. Görevli bir tanesini alıyor. “Ceza” diyor, ağzına atıyor.', 'g7_hazir'],
+      [N, 'Telefonun yüzde on dört. Şarj aleti evde, kanepenin kolunda. Deniz’den mesaj: “Kopya da masada kaldı. Koşma. Nermin Hanım’da var.”', 'g7_daginik'],
       [N, 'Önündeki adam bir dosyayı X-ray’e sokuyor. Dosya kalın. Adamın yüzü dosyadan daha yorgun. Arkandaki kadın telefonda ağlıyor, “boşanma değil anne, nafaka” diyor. Adliye, şehrin bütün dertlerinin aynı kuyrukta beklediği yer.'],
       [N, 'Arabuluculuk bürosu. Uzun bir koridor. Kapılar numaralı. Önlerinde plastik sandalyeler. Her sandalyede bir hikâye. Biri kira, biri miras, biri işten çıkarma. Senin gibi.'],
       [N, 'Nermin Hanım’ın topukları koridorda tak tak ses çıkarıyor. Siyah ceket, gri saç, elinde tek bir dosya. İnce. Kerem Sayın’ınki kalındır, bilirsin. Nermin Hanım ince dosyayı sever. “Kalın dosya, korkak avukat” der.'],
@@ -162,6 +191,8 @@ export const bolum7 = {
       [N, 'Levent Bey bir şey yazmıyor, sadece dinliyor. Bir ara gözlüğünü çıkarıp siliyor. Gözlüğü silerken herkesin yüzüne bakıyor. Gözlüksüz bir arabulucu, gözlüklü olandan daha çok görür.'],
       [N, 'Kerem Sayın’ın telefonu titriyor. Bakıyor. Bir mesaj. Kalkıyor, “bir dakika” diyor, koridora çıkıyor. Kapı kapanıyor. Masada Levent Bey, Nermin Hanım, Burcu Hanım ve sen.'],
       [N, 'Kerem dönüyor. Oturuyor. Kravatını bir milim düzeltiyor. “Müvekkilim üç maaşa kadar çıkabileceğini söyledi” diyor. “Şirket bilgisi meselesi saklı kalmak kaydıyla.” Üç. Hakan Bey koridordan, telefonla, bir maaş daha eklemiş.'],
+      [N, 'Nermin Hanım’ın dosyasının en üstünde senin kronolojin. Beş satır, beş tarih. Kerem Sayın kâğıdı ters okumaya çalışıyor.', 'g7_kronoloji'],
+      [N, 'Nermin Hanım tarihleri ezberden söylüyor. Senin karaladığın kronoloji çantasında duruyor. Ezberi senin kâğıdından iyi.', 'g7_kronoloji_yok'],
       ['levent', 'Güzel. Hareket var. Hareket iyidir. Bir sonraki toplantıyı belirleyelim. İki Aralık, çarşamba. Saat on. Bu arada herkes düşünsün. Çay da tazelensin.']],
       ipucu: 'Bir teklif yükseldiğinde ya bir kapı aralanmıştır ya bir tuzak kurulmuştur. Masadan kalkarken ne dediğin, iki hafta boyunca Kerem’in kulağında kalır.',
       choices: [
@@ -187,11 +218,12 @@ export const bolum7 = {
       [N, 'Eylülün sonunda. Senin mailin 12 Eylül. İki hafta sonra, adın listeye. Burcu Hanım bunu biliyor. Burcu Hanım bunu söylüyor. Bir çay makinesinin önünde, plastik bir bardağın arkasından.'],
       ['burcu', 'Bunu bir yere yazmam. Yazamam. Benim de kızım var, okul taksidi var. Ama bilmeni istedim. Peçete... Peçeteyi ben koymadım. Hakan Bey koydu. “Ağlarsa lazım olur” dedi.'],
       [N, 'Peçete. Hakan Bey koymuş. Ağlarsan diye. Burcu Hanım bardağı bırakıp gidiyor, hızlı adımlarla, Kerem Sayın’a doğru. Arkasından bakıyorsun. Plastik bardak makinenin üstünde, dolu, buharı tütüyor.']],
+      sure: 8,
       ipucu: 'Bir itiraf kâğıda geçmediği sürece bir sırdır. Kâğıda geçerse bir delil. Ama itiraf eden kişi bir daha konuşmayabilir.',
       choices: [
-        { t: 'Burcu Hanım’ın arkasından git: “Bunu arabulucuya söyler misiniz? Sadece bir cümle.”', to: 'g6', set: 'burcu_bask' },
-        { t: 'Bırak gitsin. Bir insanın bir kere dürüst olmasına izin ver.', to: 'g6', set: 'burcu_insan' },
-        { t: 'Hemen Nermin Hanım’ın yanına git. Her şeyi anlat.', to: 'g6', set: 'burcu_nermin' }] },
+        { t: 'Burcu Hanım’ın arkasından git: “Bunu arabulucuya söyler misiniz? Sadece bir cümle.”', to: 'g6', set: 'burcu_bask', adim: 'm7_masa.burcu' },
+        { t: 'Bırak gitsin. Bir insanın bir kere dürüst olmasına izin ver.', to: 'g6', set: 'burcu_insan', varsayilan: true },
+        { t: 'Hemen Nermin Hanım’ın yanına git. Her şeyi anlat.', to: 'g6', set: 'burcu_nermin', adim: 'm7_masa.burcu' }] },
 
     g6: { set: 'ev', on: ['deniz'], lines: [
       [N, 'Burcu Hanım’a yetişiyorsun. Koluna dokunuyorsun. Burcu Hanım dönüyor, yüzü bembeyaz. “Hayır” diyor. “Asla. Ben bir şey söylemedim. Siz de bir şey duymadınız.” Sonra Kerem Sayın’ın yanına geçiyor ve bir daha sana bakmıyor.', 'burcu_bask'],
@@ -203,7 +235,12 @@ export const bolum7 = {
       [N, 'Akşam. Ev. Deniz’in duvarına yeni bir yapışkan not ekliyorsun. Mavi. Deniz maviyi “insanlar” için ayırmış. Üstüne yazıyorsun: “Burcu. Adın sonradan eklendi. Hakan.”'],
       [N, 'Deniz notu okuyor. Sonra bir ok çiziyor, eylül mailinin notundan Burcu’nun notuna. İki not arasında iki hafta. Bir ok. Sebep ve sonuç. Duvar artık bir hikâye anlatıyor.'],
       [N, 'Duvarda artık bir sıra var. Eylül maili, Burcu’nun notu, fesih yazısı, ilan. Soldan sağa. Bir zaman çizelgesi. Deniz bir ara geri çekilip bakıyor, başını yana eğiyor. Bir iç mimarın en tehlikeli bakışı: “Bu duvarda bir şey eksik.”'],
-      ['deniz', 'Eksik. Bir şey eksik. Bu duvarda bir ok var ama oku çeken kişinin imzası yok. Hakan’ın imzası. Bir yerde onun “evet, bunu ben yaptım” dediği bir şey lazım.'],
+      ['deniz', 'Eksik. Bir şey eksik. Bu duvarda bir ok var ama oku çeken kişinin imzası yok. Hakan’ın imzası. Bir yerde onun “evet, bunu ben yaptım” dediği bir şey lazım.']],
+      next: 'g7kanit' },
+
+    g6c: { set: 'ev', on: ['deniz'], lines: [
+      [N, 'Deniz kırmızı kalemin kapağını takıyor. Okun ucunda artık bir şey var. Eğri ama var.', 'g7_imza'],
+      [N, 'Deniz okun ucuna bir soru işareti koyuyor. Kalemi duvarın dibine bırakıyor. Yarın bakarız der gibi.', 'g7_imza_yok'],
       [N, 'Vapur kaydında söylemişti. “Büyütürsen ben de büyütürüm.” Ama bu bir itiraf değil. Bir tehdit. Tehdit de bir imzadır belki. Eğri bir imza.', 'delil_kayit'],
       ['deniz', 'Bunu kimse yazmayacak, değil mi? Burcu Hanım? Söylemeyecek?'],
       [N, 'Söylemeyecek. Ama sen biliyorsun. Bilmek, bazen kanıttan daha fazla şey değiştirir. Uykunu mesela.'],
@@ -213,8 +250,84 @@ export const bolum7 = {
       ['deniz', 'Gidersem sen yalnız kalırsın. Gitmezsem... Ben de bir gün bir kutuyla çıkarım belki. Sen ne dersen. Sen ne dersen ama dürüst de.']],
       ipucu: 'Deniz sana sormuyor aslında. Senin ne kadar alan bırakabileceğini öğrenmek istiyor.',
       choices: [
-        { t: '“Git. Bu senin işin. Ben buradayım, bir yere gitmiyorum.”', to: 'g6b', set: 'deniz_yuru', guven: { deniz: +1 } },
-        { t: '“Kalsan... Şu an seni yanımda istiyorum. Bencilce ama dürüst.”', to: 'g6b', set: 'deniz_dur' }] },
+        { t: '“Git. Bu senin işin. Ben buradayım, bir yere gitmiyorum.”', to: 'g6b', set: 'deniz_yuru', guven: { deniz: +1 }, adim: 'm7_yan.deniz' },
+        { t: '“Kalsan... Şu an seni yanımda istiyorum. Bencilce ama dürüst.”', to: 'g6b', set: 'deniz_dur', adim: 'm7_yan.deniz' }] },
+
+    // Mini oyun (sıra): ihtarnamenin ve dosyanın kâğıtlarından kronoloji.
+    g7sira: { set: 'avukat_burosu', on: ['nermin'], lines: [
+      [N, 'Nermin Hanım ihtarnameyi, fesih yazısını ve ilanın çıktısını masaya karışık atıyor. Bilerek.'],
+      ['nermin', 'Kerem tarihleri karışık yazmış. Bunu da bilerek yapar. Sen düz yaz. Hangisi önce oldu?'],
+      [N, 'Önünde boş bir kâğıt. Nermin Hanım kırmızı kalemi uzatıyor, kapağını kendisi açıyor.']],
+      ipucu: 'Önce soru, sonra ceza. İlan cezadan iki gün sonra. Teklif ilandan sonra geldi, zarf bu sabah.',
+      oyun: { tur: 'sira', soru: 'Kâğıtları olduğu sırayla diz. En eskisinden başla.', hata: 2,
+        kartlar: ['Hakan Bey’e soru maili: “Prime dahil mi?”', 'Fesih yazısı: “Pozisyonunuz kaldırılmıştır.”', 'LinkedIn: “Satış Operasyon Uzmanı aranıyor.”', 'Kerem Sayın’dan iki maaşlık teklif', 'Kapıda noter zarfı: “İhtarname.”'],
+        sonucMetni: { dogru: 'Beş satır. Soru, ceza, ilan, havuç, sopa. Nermin Hanım kâğıdı katlayıp dosyanın en üstüne koyuyor.', yanlis: 'İlan fesihten önceye düştü. Öyle olsa yalan olmazdı. Nermin Hanım kâğıdı çeviriyor.' } },
+      choices: [
+        { t: 'Kronolojiyi çıkardın.', to: 'g7sira_iyi', sonuc: 'dogru', set: 'g7_kronoloji', adim: 'm7_masa.sira' },
+        { t: 'Tarihler birbirine girdi.', to: 'g7sira_kotu', set: 'g7_kronoloji_yok' }] },
+
+    g7sira_iyi: { set: 'avukat_burosu', on: ['nermin'], lines: [
+      ['nermin', 'Soru eylülde, ceza kasımda. Arada yedi hafta. Bu kâğıt konuşuyor, sen konuşma.'],
+      [N, 'Nermin Hanım bir nane şekerini ikiye kırıyor. Yarısını sana veriyor. Ödül bu.']],
+      next: 'g7ara' },
+
+    g7sira_kotu: { set: 'avukat_burosu', on: ['nermin'], lines: [
+      ['nermin', 'İlanı fesihten önce yazmışsın. Kerem bunu görse sevinçten kravatını çıkarır.'],
+      [N, 'Nermin Hanım satırları kendi eliyle düzeltiyor. Kâğıt kırmızıya boğuluyor. Yine de çantasına koyuyor.']],
+      next: 'g7ara' },
+
+    // Mini oyun (ara): salı akşamı, yarın için çanta.
+    g7ara: { set: 'ev', mood: 'gece', on: ['deniz'], lines: [
+      [N, 'Salı akşamı, saat dokuz. Nermin Hanım’ın listesi telefonunda: kopya, şarj, sakinlik.'],
+      ['deniz', 'Sakinliği ben veremem. Gerisi bu salonda bir yerde. Ben ararsam bulurum ama sen bul. Alışkanlık olsun.'],
+      [N, 'Deniz banyoya giriyor. Salonda sen, bir çanta ve dağınık bir hafta kalıyorsunuz.']],
+      ipucu: 'Deniz kâğıtları güneş alan yere koyar. Nermin Hanım’ın şekerini cebinden çıkardığın yeri hatırla.',
+      oyun: { tur: 'ara', soru: 'Yarın için üç şeyi bul: kopya, şarj, şeker.', gerek: 3, hak: 3,
+        noktalar: [
+          { yer: 'gunes', ad: 'Güneşli parke', t: 'Parkede, gündüz güneşin vurduğu yerde ihtarnamenin kopyası. Deniz kenarına kurşun kalemle yazmış: “Az konuş.”' },
+          { yer: 'perde', ad: 'Tül perde', t: 'Tül perdenin dibinde şarj aleti. Prizde unutulmuş, ısınmış. Adliyede priz yok, Nermin Hanım öyle dedi.' },
+          { yer: 'saksi', ad: 'Balkondaki saksı', t: 'Saksının dibinde bir nane şekeri. Nermin Hanım’ın kâsesinden cebine atmıştın, buraya düşmüş. Yarın lazım.' },
+          { yer: 'balkon_kapi', ad: 'Balkon kapısı', bos: true, t: 'Kapının kolunda Deniz’in ıslak havlusu. Yarına kurumaz. Yarına bir şey kurumaz.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının altında tek bir terlik. Öteki yok. Yarın adliyeye bununla gidilmez.' }],
+        sonucMetni: { tamam: 'Kopya, şarj, şeker. Çanta kapanıyor. Fermuar ilk defa takılmıyor.', eksik: 'Çanta yarım. Deniz banyodan çıkıyor, yüzündeki kremle sana bakıyor.' } },
+      choices: [
+        { t: 'Çantan hazır.', to: 'g7ara_iyi', sonuc: 'tamam', set: 'g7_hazir', adim: 'm7_masa.canta' },
+        { t: 'Bir şey eksik kaldı.', to: 'g7ara_kotu', set: 'g7_daginik' }] },
+
+    g7ara_iyi: { set: 'ev', mood: 'gece', on: ['deniz'], lines: [
+      ['deniz', 'Hepsini buldun mu? Şekeri de mi? Tamam. Nermin Hanım seni evlat edinecek.'],
+      [N, 'Çantayı kapının yanına koyuyorsun. Deniz çantanın sapını bir kere düzeltiyor. Gereksiz ama yapıyor.']],
+      next: 'g2b' },
+
+    g7ara_kotu: { set: 'ev', mood: 'gece', on: ['deniz'], lines: [
+      ['deniz', 'Şarj nerede? Kopya nerede? Sen yarın masaya “hafızamda var” diye mi oturacaksın?'],
+      [N, 'Sabah bakarsın diyorsun. Deniz bir şey demiyor. Sabahları ikiniz de bakmazsınız, ikiniz de biliyorsunuz.']],
+      next: 'g2b' },
+
+    // Mini oyun (kanıt): duvardaki oku kim çekti? Deniz’e bir imza göster.
+    g7kanit: { set: 'ev', on: ['deniz'], lines: [
+      [N, 'Deniz kırmızı kalemi parmaklarının arasında çeviriyor. Okun ucu boş.'],
+      ['deniz', 'Bana bir şey göster. Onun ağzından, onun elinden çıkmış bir şey. Ok oraya gidecek.']],
+      ipucu: 'İmza her zaman kâğıdın altında olmaz. Bir tehdit de, gülen bir yüz de birinin elinden çıkar. Fesih yazısının altında kimin adı vardı?',
+      oyun: { tur: 'kanit', kim: 'deniz', soru: 'Deniz okun ucuna ne asacak? Göster.', esyalar: [
+        { id: 'kayit', delil: 'kayit', sonuc: 'dogru', tepki: 'Deniz notu okun ucuna yapıştırıyor. “Büyütürsen ben de büyütürüm. Tehdit de imza. Eğri ama onun.”' },
+        { id: 'soru', delil: 'soru_maili', sonuc: 'dogru', tepki: 'Deniz gülen yüzü kırmızıyla daire içine alıyor. “Yüz yüze konuşalım. Bunu ondan başkası yazmaz.”' },
+        { id: 'burcu', ad: 'Burcu Hanım’ın cümlesi', t: 'Çay makinesinin önünde: “Bir isim çıkardı, seninkini ekledi.”', sonuc: 'dogru', tepki: 'Deniz cümleyi mavi bir nota yazıp okun ucuna asıyor. “Kâğıtta yok ama sende var. Şimdilik yeter.”' },
+        { id: 'fesih', delil: 'fesih', sonuc: 'yanlis', tepki: 'Deniz fesih yazısının altına bakıyor. “İmza Burcu Hanım’ın. Bu okun yanlış ucu.”' },
+        { id: 'kaktus', ad: 'Bütçe', t: 'Pencerenin kenarındaki kaktüs. Altı yıl masandaydı.', sonuc: 'komik', tepki: 'Deniz Bütçe’yi duvarın dibine koyuyor. “Tanık. Konuşmuyor ama hep oradaydı.”' }] },
+      choices: [
+        { t: 'Okun ucuna Hakan Bey’in imzası asıldı.', to: 'g7kanit_iyi', sonuc: 'dogru', set: 'g7_imza' },
+        { t: 'Ok boşta kaldı.', to: 'g7kanit_kotu', set: 'g7_imza_yok' }] },
+
+    g7kanit_iyi: { set: 'ev', on: ['deniz'], lines: [
+      ['deniz', 'Tamam. Şimdi duvar bir cümle kuruyor. Özne Hakan, yüklem ekledi.'],
+      [N, 'Deniz iki adım geri çekiliyor, başını yana eğiyor. Bu sefer bir şey eksik demiyor.']],
+      next: 'g6c' },
+
+    g7kanit_kotu: { set: 'ev', on: ['deniz'], lines: [
+      ['deniz', 'Bu olmaz. Bu kâğıt onun değil. Ok yine havada.'],
+      [N, 'Deniz kalemi kulağının arkasına sıkıştırıyor. Kulağının arkasında kalem varsa iş bitmemiştir.']],
+      next: 'g6c' },
 
     g6b: { tel: { ad: 'Eda', tur: 'dm' }, set: 'ev', mood: 'gece', on: ['deniz'], lines: [
       [N, 'Deniz bir an duruyor. Sonra gülümsüyor. Gözleri dolu. “Biliyordum böyle diyeceğini” diyor. “Ama duymak istedim.” Bodrum’dan bir otel, üç ay ve bir “git.” Bu evde iki kişi aynı anda büyüyebilir.', 'deniz_yuru'],
@@ -233,15 +346,17 @@ export const bolum7 = {
       [N, 'Kafede Yusuf hep diyordu: plazanın ışıkları gece de yanar. Kim çalışıyor, kim çalışıyormuş gibi yapıyor, buradan belli olmaz. O gece o ışıklardan biri Hakan Bey’in ışığı olacak.']],
       ipucu: 'Otuz Kasım gecesi bir binanın içinde olacaklar. Dışında olmak, uzak durmak ya da başka birine haber vermek, her biri iki Aralık sabahını başka türlü kurar.',
       choices: [
-        { t: '“O gece karşıdaki kafede olacağım. Yusuf’la. Bir şey olursa yazın.”', to: 'g7', set: 'kapanis_dis', guven: { yusuf: +1 } },
+        { t: '“O gece karşıdaki kafede olacağım. Yusuf’la. Bir şey olursa yazın.”', to: 'g7', set: 'kapanis_dis', guven: { yusuf: +1 }, adim: 'm7_yan.eda' },
         { t: '“Ben uzak duracağım. Siz de karışmayın. Kendinizi yakmayın.”', to: 'g7', set: 'kapanis_uzak', guven: { eda: -1 } },
-        { t: '“Etik hattı. Hollanda. Kapanıştan önce. Kim bildirirse.”', to: 'g7', set: 'kapanis_etik', guven: { eda: +1 } }] },
+        { t: '“Etik hattı. Hollanda. Kapanıştan önce. Kim bildirirse.”', to: 'g7', set: 'kapanis_etik', guven: { eda: +1 }, adim: 'm7_yan.eda' }] },
 
     g7: { set: 'ev', mood: 'gece', on: ['deniz'], lines: [
-      ['eda', 'tamam. ben camdan el sallarım. üç kere sallarsam bişey var demek. film gibi ama gerçek', 'kapanis_dis'],
-      ['eda', 'peki. ama ben karışırım. sen karışma, ben karışırım. benim de bir sınırım var', 'kapanis_uzak'],
-      ['eda', 'tamam. hollanda. ingilizcem iyi değil ama google çeviri iyi. sarpınki iyi. konuşurum onunla', 'kapanis_etik'],
+      [N, 'Eda yazıyor: “tamam. ben camdan el sallarım. üç kere sallarsam bişey var demek. film gibi ama gerçek”', 'kapanis_dis'],
+      [N, 'Eda yazıyor: “peki. ama ben karışırım. sen karışma, ben karışırım. benim de bir sınırım var”', 'kapanis_uzak'],
+      [N, 'Eda yazıyor: “tamam. hollanda. ingilizcem iyi değil ama google çeviri iyi. sarpınki iyi. konuşurum onunla”', 'kapanis_etik'],
       [N, 'Telefonu bırakıyorsun. Deniz uyumuş. Duvarda yapışkan notlar, karanlıkta renkleri seçilmiyor. Ama hepsinin orada olduğunu biliyorsun. Bir dedektif panosu, bir iç mimar duvarı, bir hayatın son on altı günü.'],
+      [N, 'Karanlıkta yalnızca kırmızı ok seçiliyor. Ucunda Hakan Bey’in kendi cümlesi.', 'g7_imza'],
+      [N, 'Dosyanın kapağındaki kırmızı artı aklına geliyor. Nermin Hanım artıyı kolay koymaz.', 'm7_masa'],
       [N, 'Mutfağa gidip bir bardak su içiyorsun. Buzdolabının üstünde annenin bıraktığı tarhana kavanozu. Yarısı bitmiş. Kapağında annenin el yazısı: “Sınavdan önce.” Annen her kavanoza bir talimat yazar.'],
       [N, 'Balkon kapısını açıp dışarı bakıyorsun. Hasanpaşa’nın damları, uzakta bir martı, aşağıda Cevdet Bey’in salonunun ışığı. Cevdet Bey de uyumuyor. Belki o da bir şeyi düşünüyor. Murat’ın nisanını, senin kirasını, bir noter zarfını.'],
       [N, 'Bir mail daha geliyor. Gece on bir kırk. Pınar Hanım. Konu: “Teklif Mektubu.”'],
