@@ -23,11 +23,36 @@ import { N } from '../_ortak.js';
 //   kagit_sordu / kagit_bekle / el_tuttu          Ilgaz'ın cebindeki kâğıt
 //   su_hikaye / baris_cevrimici / sarp_mesaj      03:17 fotoğrafından sonra kime bakıldığı
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g4soguk; görev o4_iz, yan o4_yan. d5 süreli karar (varsayılan saklandi).
+//   d7 bölündü: Ilgaz’ın kâğıdı d7’de, gece danışma d7b’de. Arada g4sohbet (sohbet): akşam Sarp yazıyor, “Gece Yarısı Dersi”, istek kâğıdı ->
+//     g4_sarp_istek / g4_sarp_sessiz (d7b’de danışmanın radyosunda anılır)
+//   d7b -> g4ara (ara): pasta kesilmeden Nurten Abla “mumsuz olmaz” der; vazoda mum, kaloriferde kibrit -> g4_mum / g4_mumsuz (d8’de anılır) -> d8
 export const cast = {};
 
 export const bolum4 = {
-  start: 'd0',
+  start: 'g4soguk',
+  onceki: [
+    ['Ilgaz kırk iki gönderiyi basmış. Hepsi 03:17’de.'],
+    ['On dokuz gönderide aynı yazım hatası: “herkez.”', 'herkez_buldu'],
+    ['Montunun cebinde bir fırın fişi çıktı: “Aferin çocuğum. R.” Arkasında: “Eve.”'],
+    ['Nurten Abla denetimde bir hafta süre kopardı.', 'denetim_sure'],
+    ['Su kütüphanede ağzından kaçırdı: Esenyurt.'],
+    ['Cumartesi sabahı danışmada bir adam, elinde pasta kutusu: “Ekin nerede?”']],
+  gorevler: [
+    { id: 'o4_iz', ad: 'Ekin’in izini sür', alt: 'Ekin’in babası danışmada, elinde pasta. Moda’da bir fırın, bir fiş, bir “R.”',
+      adimlar: [{ id: 'dogru', ad: 'Haydar Bey’e doğruyu söyle' }, { id: 'remzi', ad: 'Remzi Usta’nın güvenini kazan' }, { id: 'kose', ad: 'Ekin’in köşesine bir not bırak' }, { id: 'pasta', ad: 'Ekin’in payını sakla' }], gerek: 3,
+      odul: { set: 'o4_iz', guven: { nurten: +1 }, not: 'Nurten Abla buzluğa bir peçete daha koydu: “E. Kimse dokunmasın.”' } },
+    { id: 'o4_yan', ad: 'Doğum günü geçmesin', yan: true, alt: 'Ekin yok ama günü var. Gece yarısına az kaldı.',
+      adimlar: [{ id: 'haydar', ad: 'Haydar Bey’e numaranı bırak' }, { id: 'sarp', ad: 'Sarp’a içini aç' }, { id: 'mum', ad: 'Pastaya bir mum bul' }], gerek: 2,
+      odul: { not: 'Danışmanın camına biri buğuyla “E.” yazdı. Sabaha kadar silinmedi.' } }],
   nodes: {
+    g4soguk: { set: 'iskele', soguk: true, lines: [
+      [N, 'Kadıköy iskelesi. Martılar bir adamın tepesinde halka çiziyor.'],
+      [N, 'Adam simit atıyor. Her atışta dudakları bir isim söylüyor gibi kıpırdıyor.'],
+      [N, 'Bir bank ötede biri elindeki fırın poşetini çantasına sokmaya çalışıyor. Poşet sığmıyor.'],
+      [N, 'Bu iskeleden önce danışmaya bir pasta kutusu girecek. Cumartesi, sabah beşi otuz yedi geçe.']],
+      next: 'd0' },
+
     d0: { set: 'apartman', mood: 'safak', bolum: 'Bölüm 4 · Sabaha Karşı', on: ['haydar', 'nurten'], lines: [
       [N, '“Ekin nerede?” İki kelime. Adam bunu söylerken pasta kutusunu göğsüne biraz daha çekiyor.'],
       [N, 'Camın arkasında Nurten Abla nefesini tutmuş. Kalemi topuzunda, elleri tezgâhta, kıpırdamıyor.'],
@@ -53,7 +78,7 @@ export const bolum4 = {
       choices: [
         { t: '“Ekin hastanede. Staj. Gece nöbeti. Akşama döner.”', to: 'd1', set: 'haydar_yalan', guven: { ekin: +1 } },
         { t: '“Ekin erken çıktı. Bir işi vardı. Ben şimdi onun yanına gidiyorum, söylerim.”', to: 'd1', set: 'haydar_erken' },
-        { t: '“Haydar Bey, Ekin bir haftadır yurtta değil. Nerede olduğunu bilmiyorum. Ama arıyorum.”', to: 'd1', set: 'haydar_dogru', guven: { ekin: -1, nurten: +1 } }] },
+        { t: '“Haydar Bey, Ekin bir haftadır yurtta değil. Nerede olduğunu bilmiyorum. Ama arıyorum.”', to: 'd1', set: 'haydar_dogru', guven: { ekin: -1, nurten: +1 }, adim: 'o4_iz.dogru' }] },
 
     d1: { set: 'apartman', mood: 'safak', on: ['haydar', 'nurten'], lines: [
       [N, 'Haydar Bey’in yüzü bir an aydınlanıyor. “Hastanede. Staj” diyor ve kelimeyi ağzında tutup tadına bakıyor. “Doktor oluyor yani. Daha şimdiden.” Camın arkasında Nurten Abla gözlerini kapatıyor.', 'haydar_yalan'],
@@ -77,7 +102,7 @@ export const bolum4 = {
       ipucu: 'Bu adamla bir bağ kurabilirsin ya da ondan uzak durabilirsin. Ona bir söz vermek, sözünü tutamazsan ağır olur.',
       choices: [
         { t: 'Pasta kutusunu al: “Ben saklarım. Ekin’in dolabında değil. Kendi elimde.”', to: 'd2', set: 'pasta_aldi', guven: { nurten: +1 } },
-        { t: 'Kartı al, kendi numaranı da arkasına yaz, geri ver: “Bir şey olursa beni arayın.”', to: 'd2', set: 'numara_verdi' },
+        { t: 'Kartı al, kendi numaranı da arkasına yaz, geri ver: “Bir şey olursa beni arayın.”', to: 'd2', set: 'numara_verdi', adim: 'o4_yan.haydar' },
         { t: '“Ekin’i size getireceğim. Söz veriyorum. Bu hafta.”', to: 'd2', set: 'soz_verdi', guven: { ekin: -1 }, toast: 'Haydar Bey elini kalbine koydu.' }] },
 
     d2: { set: 'sokak', mood: 'safak', on: ['ilgaz?bekledi'], lines: [
@@ -125,9 +150,9 @@ export const bolum4 = {
       [N, 'Remzi Usta bekliyor. Bir müşteri girip iki simit alıp çıkıyor, kapının çanı çalıyor, sonra yine sessizlik ve radyo. Ne yapacaksın?']],
       ipucu: 'Remzi Usta Ekin’i koruyor. Kapıyı aralatmanın birkaç yolu var. Ama hepsi farklı bir kapıyı aralar.',
       choices: [
-        { t: 'Fişi tezgâhın üstüne koy: “Aferin çocuğum. R. Bunu siz yazdınız.”', to: 'd4', set: 'remzi_fis', guven: { ekin: +1 } },
+        { t: 'Fişi tezgâhın üstüne koy: “Aferin çocuğum. R. Bunu siz yazdınız.”', to: 'd4', set: 'remzi_fis', guven: { ekin: +1 }, adim: 'o4_iz.remzi' },
         { t: '“Ekin’in babası İstanbul’da. Pastayla geldi. Ekin’i arıyor.”', to: 'd4', set: 'remzi_baba' },
-        { t: '“Profesör iyi. Üç günde bir, bir bardak. Fazla değil.”', to: 'd4', set: 'remzi_profesor', guven: { ekin: +1 }, toast: 'Remzi Usta’nın bıyığı kıpırdadı.' }] },
+        { t: '“Profesör iyi. Üç günde bir, bir bardak. Fazla değil.”', to: 'd4', set: 'remzi_profesor', guven: { ekin: +1 }, toast: 'Remzi Usta’nın bıyığı kıpırdadı.', adim: 'o4_iz.remzi' }] },
 
     d4: { set: 'kafe', on: ['remzi', 'ilgaz?bekledi'], lines: [
       [N, 'Fişi tezgâha koyuyorsun. Remzi Usta kendi el yazısına uzun uzun bakıyor, sonra fişi parmağıyla sana geri itiyor. “Ben her çocuğa aferin derim” diyor, ama sesi artık aynı ses değil.', 'remzi_fis'],
@@ -151,11 +176,11 @@ export const bolum4 = {
       [N, 'Fırının ağzındaki kızıl ışık battaniyenin üstüne düşüyor ve kitabın sayfaları bu sıcakta hafifçe kıvrılmış. Ne yapacaksın?']],
       ipucu: 'Ekin’in köşesi önünde. Bir iz bırakmak, bir iz almak ya da hiç dokunmamak. Ekin buraya döndüğünde neyi bulacağını sen seçiyorsun.',
       choices: [
-        { t: 'Kitabın arasına bir not bırak: “Profesör iyi. Baban burada. Ben de buradayım. 214.”', to: 'd5', set: 'not_birakti', guven: { ekin: +1 } },
+        { t: 'Kitabın arasına bir not bırak: “Profesör iyi. Baban burada. Ben de buradayım. 214.”', to: 'd5', set: 'not_birakti', guven: { ekin: +1 }, adim: 'o4_iz.kose' },
         { t: 'Telefonunla köşenin, kitabın ve defterin fotoğrafını çek.', to: 'd5', set: 'foto_cekti', guven: { ekin: -1 } },
         { t: 'Hiçbir şeye dokunma. Battaniyeye bak ve çık.', to: 'd5', set: 'dokunmadi', guven: { ekin: +1 }, toast: 'Remzi Usta sana bir simit uzattı.' }] },
 
-    d5: { set: 'iskele', on: ['haydar', 'ilgaz?bekledi'], lines: [
+    d5: { set: 'iskele', on: ['haydar', 'ilgaz?bekledi'], sure: 10, lines: [
       [N, 'Kitabı açıp kendi notunu yeşil yapışkan notların arasına sıkıştırıyorsun. Remzi Usta bir şey demiyor, ama çıkarken notun dışarı taşan köşesini kimse görmesin diye sayfaların arasına itiyor.', 'not_birakti'],
       [N, 'Üç kare çekiyorsun: battaniye, kitap, defter. Remzi Usta dönüyor: “Bunu ne yapacaksın?” Sert değil, yumuşak da değil. Cevabın yok. Telefonu cebine koyuyorsun.', 'foto_cekti'],
       [N, 'Hiçbir şeye dokunmuyorsun. Bir süre bakıp dönüyorsun. Kapıda Remzi Usta sana sıcak bir simit uzatıyor: “Ekin her sabah bir tane fazla alırdı. Birine götürürdü. Sen misin o?”', 'dokunmadi'],
@@ -178,7 +203,7 @@ export const bolum4 = {
       ipucu: 'Elindeki poşet bir ipucu. Haydar Bey onu görürse bir şey anlar. Saklanmak da, yüzleşmek de, başka bir yol bulmak da mümkün.',
       choices: [
         { t: 'Poşeti çantana koy, kalk, ona doğru yürü: “Günaydın Haydar Bey.”', to: 'd6', set: 'haydar_iskele', guven: { nurten: +1 } },
-        { t: 'Ilgaz’ın koluna gir, vapur gişesinin arkasına geç. Bekle.', to: 'd6', set: 'saklandi', guven: { ilgaz: +1 } },
+        { t: 'Ilgaz’ın koluna gir, vapur gişesinin arkasına geç. Bekle.', to: 'd6', set: 'saklandi', guven: { ilgaz: +1 }, varsayilan: true },
         { t: 'Ekin’in numarasını ara, kapalı olduğunu bilerek bir sesli mesaj bırak.', to: 'd6', set: 'sesli_mesaj', guven: { ekin: +1 } }] },
 
     d6: { set: 'iskele', on: ['haydar?haydar_iskele', 'ilgaz'], lines: [
@@ -209,7 +234,43 @@ export const bolum4 = {
       [N, 'Ilgaz omzunun üstünden sana bakıyor ve yüzü kızarıyor. “Beklersin. Tamam” diyor, sonra dudağının yalnızca bir kenarıyla, sekizinci sınıftaki gibi gülümsüyor ve bu sefer yavaş yavaş gidiyor.', 'kagit_bekle'],
       [N, 'Elini tutuyorsun. Ilgaz durmuyor, dönmüyor, ama elini de çekmiyor. D Blok’un kapısına kadar birkaç adım öyle yürüyorsunuz. Kapıda elini bırakıp kapıya bakarak “İyi geceler” diyor ve sesi titriyor.', 'el_tuttu'],
       [N, 'C Blok’a dönerken avucun hâlâ sıcak. Nurten Abla danışmanın camından seni görüyor, bir şey demiyor, yalnızca bulmacasına altı harfli bir kelime yazıyor.'],
+      ], next: 'g4sohbet' },
+
+    // Mini oyun (sohbet): akşam on bir, Sarp yazıyor.
+    g4sohbet: { set: 'oda', mood: 'gece', lines: [
+      [N, 'Akşam on bir. Odadasın. Ekin’in yatağı yine düz, yine soğuk. Telefonun titriyor. Sarp.']],
+      ipucu: 'Sarp gece yayında herkese konuşur, sana yazarken kısa yazar. Ona ne kadar açılırsan, radyo o kadar sana çalar.',
+      oyun: { tur: 'sohbet', kim: 'sarp', soru: 'Sarp yayından önce yazıyor.', akis: [
+        ['sarp', 'bu gece yayın var. gece yarısı dersi. konuk yok'],
+        ['sarp', 'istek kâğıdı yazarsan okurum. adsız'],
+        { secenek: [
+          { t: 'Bir şarkı istiyorum. Bir doğum günü için.', y: 1, cevap: [['sarp', 'tamam. ad geçmeden. sadece oda numarası derim']] },
+          { t: 'Sen seç. Ben dinlerim.', y: 0, cevap: [['sarp', 'ben seçersem yine tren şarkısı olur']] },
+          { t: 'Bu gece radyo dinlemeyeceğim.', y: -1, cevap: [['sarp', 'peki. ben yine de çalarım. dinleyen biri olur']] }] },
+        ['sarp', 'öğrenci işlerinde bir şey duydum. söyleyemem'],
+        ['sarp', 'ama sen iyi misin'],
+        { secenek: [
+          { t: 'İyi değilim. Ama ayaktayım.', y: 1, sonuc: 'acik', cevap: [['sarp', 'ayakta olmak iyidir. ben dört yıldır ayaktayım. istatistikte']] },
+          { t: 'İyiyim. Neden sordun?', y: -1, sonuc: 'kapali', cevap: [['sarp', 'hiç. iyi geceler. on birde yayındayım']] }] }],
+        sonucMetni: { acik: 'Sarp bir şey yazıyor, siliyor. Sonra: “23.00. Aç radyoyu.”', kapali: 'Sarp çevrimdışı. Yayın on dakika sonra başlıyor.' } },
+      choices: [
+        { t: 'Sarp’a içini açtın.', to: 'g4sohbet_iyi', sonuc: 'acik', set: 'g4_sarp_istek', guven: { sarp: +1 }, adim: 'o4_yan.sarp' },
+        { t: 'Sarp’a kısa kestin.', to: 'g4sohbet_kotu', set: 'g4_sarp_sessiz' }] },
+
+    g4sohbet_iyi: { set: 'oda', mood: 'gece', lines: [
+      [N, 'Bir kâğıda bir şarkı adı yazıp telefonla fotoğrafını çekiyorsun. Altına sadece: “214’e.”'],
+      [N, 'Ekin’in kaktüsü pencerenin önünde. Profesör. Ona da bir bardak su veriyorsun. Üç günde bir, fazla değil.']],
+      next: 'd7b' },
+
+    g4sohbet_kotu: { set: 'oda', mood: 'gece', lines: [
+      [N, 'Telefonu yastığın altına koyuyorsun. Ekran bir süre yastığın altından yanıyor, sonra sönüyor.'],
+      [N, 'Koridordan biri “Pilav var!” diye bağırıyor. Barış. Gece yarısı olmadan pilav, yeni bir rekor.']],
+      next: 'd7b' },
+
+    d7b: { set: 'apartman', mood: 'gece', on: ['nurten'], lines: [
       [N, 'Gece yarısı danışmada Nurten Abla gece nöbetinde, buzdolabının kapağını açmış içine bakıyor. Kurdelesi yamuk pasta kutusu orada.'],
+      [N, 'Danışmanın radyosunda Sarp’ın sesi: “İki yüz on dörde. Doğum günün kutlu olsun. Kim olduğunu biliyor.” Nurten Abla sesi açıyor.', 'g4_sarp_istek'],
+      [N, 'Danışmanın radyosu açık. Sarp bu gece istek okumuyor. Sadece uzun bir tren şarkısı.', 'g4_sarp_sessiz'],
       ['nurten', 'Bugün Ekin’in doğum günü. Bitmesine on dakika var. Kimse kesmezse günü geçer. Pasta da geçer. Bir pasta kesilmeden geçerse uğursuzluktur derdi annem. Ben inanmam. Ama yine de.'],
       [N, 'Kutuyu çıkarıp tezgâha koyuyor, kurdeleyi çözüp kapağı açıyor. Krema soğuyup sertleşmiş ve yazı şimdi daha net görünüyor: “Doktor Ekin’e.”'],
       [N, 'Çekmeceden tırtıklı bir ekmek bıçağı çıkarıp pastanın üstünde tutuyor ama kesmiyor. Sana bakıyor.'],
@@ -226,14 +287,42 @@ export const bolum4 = {
       [N, 'Bıçak Nurten Abla’nın elinde, yazının tam ortasında, D ile O’nun arasında duruyor. Saat 23:54. Ne yapacaksın?']],
       ipucu: 'Bu pasta bir babanın eli, bir annenin kreması. Onunla ne yaptığın, Ekin’in yokluğunu nasıl karşıladığını gösterir.',
       choices: [
-        { t: 'Bıçağı al, yazıya dokunmadan kenardan bir dilim kes, buzluğa kaldır: “Ekin’in payı.”', to: 'd8', set: 'dilim_sakla', guven: { ekin: +1, nurten: +1 } },
-        { t: '“Bütün kat yesin. Ekin’in doğum günü kutlansın. Kimse bilmeden.”', to: 'd8', set: 'kat_pasta', guven: { nurten: +1 } },
-        { t: 'Pastanın fotoğrafını çek; yarısını kes ki yenmiş gibi dursun. Haydar Bey’e yollamak için.', to: 'd8', set: 'pasta_foto', guven: { nurten: -1 } }] },
+        { t: 'Bıçağı al, yazıya dokunmadan kenardan bir dilim kes, buzluğa kaldır: “Ekin’in payı.”', to: 'g4ara', set: 'dilim_sakla', guven: { ekin: +1, nurten: +1 }, adim: 'o4_iz.pasta' },
+        { t: '“Bütün kat yesin. Ekin’in doğum günü kutlansın. Kimse bilmeden.”', to: 'g4ara', set: 'kat_pasta', guven: { nurten: +1 } },
+        { t: 'Pastanın fotoğrafını çek; yarısını kes ki yenmiş gibi dursun. Haydar Bey’e yollamak için.', to: 'g4ara', set: 'pasta_foto', guven: { nurten: -1 } }] },
 
+    // Mini oyun (ara): pasta kesilmeden Nurten Abla bıçağı bırakıyor: mumsuz olmaz.
+    g4ara: { set: 'apartman', mood: 'gece', on: ['nurten'], lines: [
+      ['nurten', 'Dur. Mumsuz olmaz. Mumsuz pasta ekmektir. Bir yerde mum vardı. Yılbaşından kalma.'],
+      [N, 'Nurten Abla bıçağı tezgâha bırakıp gözlüğünü takıyor. Saat 23:56. Dört dakika.']],
+      ipucu: 'Nurten Abla hiçbir şeyi atmaz, çiçeklerin arasına saklar. Kibrit ise hep ılık bir yerde durur.',
+      oyun: { tur: 'ara', soru: 'Gece yarısından önce bir mum ve kibrit bul.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'vazo', ad: 'Pervazdaki vazo', t: 'Vazodaki kuru çiçeklerin dibinde bir paket doğum günü mumu. Yarısı eksik. Nurten Abla saklamış.' },
+          { yer: 'kalorifer', ad: 'Kalorifer', t: 'Kaloriferin üstünde bir kibrit kutusu. Ilık. İçinde üç kibrit. Biri yanık, ikisi sağlam.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Bahçe karanlık. Bank boş. Kedi bu gece de yok.' },
+          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Zincirdeki bir ampul cızırdıyor. Nurten Abla on yıldır “yarın değiştiririm” diyor.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının altında geçen dönemden bir öğrenci kartı. Fotoğraftaki çocuk uykusuz. Herkes gibi.' }],
+        sonucMetni: { tamam: 'Mum pastanın kenarına, yazıya değmeden. Kibrit bir kerede tutuyor. Saat 23:58.', eksik: 'Saat 23:59. Mum yok. Nurten Abla çantasından çakmağını çıkarıyor.' } },
+      choices: [
+        { t: 'Mumu ve kibriti buldun.', to: 'g4ara_iyi', sonuc: 'tamam', set: 'g4_mum', adim: 'o4_yan.mum' },
+        { t: 'Mum bulunamadı.', to: 'g4ara_kotu', set: 'g4_mumsuz' }] },
+
+    g4ara_iyi: { set: 'apartman', mood: 'gece', on: ['nurten'], lines: [
+      ['nurten', 'Ekin’in yaşı kadar yok ama bir tane yeter. Bir tane, bir dilek.'],
+      [N, 'Mum yanıyor. Merdivenin başındaki öğrenci boş şişesini indiriyor. Kimse üflemiyor.']],
+      next: 'd8' },
+
+    g4ara_kotu: { set: 'apartman', mood: 'gece', on: ['nurten'], lines: [
+      ['nurten', 'Olsun. Çakmak da ateştir. Ateş ateştir.'],
+      [N, 'Nurten Abla çakmağı bir saniye pastanın üstünde tutuyor. Alev titriyor, sönüyor. Gece yarısı.']],
+      next: 'd8' },
     d8: { set: 'apartman', mood: 'gece', on: [], delil: 'saat_317', lines: [
       [N, 'Yazıya dokunmadan kenardan bir dilim kesiyorsun. Nurten Abla onu bir peçeteye sarıp üstüne kalemle “E.” yazıyor ve buzluğa koyuyor. Gerisini kutuya kapatıp kurdeleyi bu sefer düzgünce bağlıyor.', 'dilim_sakla'],
       [N, 'Pastayı ikinci kata çıkarıyorsunuz. Nurten Abla ilk kez nöbeti bırakıp merdiveni çıkıyor. Kapılar açılıyor, biri mum, biri gitar buluyor. Gece yarısı 214’ün önünde, Ekin’siz bir doğum günü.', 'kat_pasta'],
       [N, 'Pastanın yarısını kesip fotoğrafını çekiyorsun: yarım pasta, bir çatal, bir çay. Nurten Abla kalan yarıyı buzdolabına kaldırıyor. Fotoğraf telefonda. Yollamıyorsun. Henüz.', 'pasta_foto'],
+      [N, 'Pastanın tepesinde tek bir mum yanmıştı. Kimse üflemedi. Mum kendi kendine söndü.', 'g4_mum'],
+      [N, 'Mum bulunamamıştı. Nurten Abla çakmağını yakıp pastanın üstünde bir saniye tuttu, sonra kapattı.', 'g4_mumsuz'],
       [N, 'Saat 03:10, bilerek uyumuyorsun. Bir parmak kronometrede, öbürü yenile tuşunda. Amatör dedektif, profesyonel uykusuz.'],
       [N, 'Ilgaz’ın kâğıtlarını düşünüyorsun. Kırk iki gönderi, hepsi 03:17. Ilgaz biri her gece alarm kuruyor demişti ve bu gece o alarmı kendi kulağınla duymak istiyorsun.'],
       [N, 'Ekran görüntülerini koyduğun 03:17 klasöründe iki gönderi daha var. Bu gece üçüncüsü gelecek.', 'dm_ekran'],

@@ -178,3 +178,23 @@ Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrınt�
 - 3: soğuk açılış (kırk iki çıktı, 03:17’ye daire). Görev `o3_iz` (barisi = baris_savun / firin = firin_aradi / oda / denetim = denetim_sure; ödül ekin +1).
   c3 süreli karar (varsayılan kapi_kimse). c4b -> g3nurten (denetim sabahı Nurten Abla: Ekin her gece yarısı çıktı, altıyı yirmi geçe simitle döndü;
   defteri müdüre vermez) -> g3ara (denetimden önce 214’ü iki kişilik göster) -> c5.
+
+## Görevler ve mini oyunlar (4-6. bölüm eki)
+Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; o bayrak aynı ya da sonraki bölümde bir satırda anılır.
+Gizem kuralı: oyunlar çözüme yeni delil eklemez; yalnızca oyuncunun bildiği şeyleri (Esenyurt, pembe kılıf, “herkez”) yeniden gösterir.
+- 4: soğuk açılış (iskelede martılara simit atan adam, sığmayan fırın poşeti). Görev `o4_iz` (dogru = haydar_dogru, remzi = remzi_profesor / remzi_fis,
+  kose = not_birakti, pasta = dilim_sakla; 3 yeter; ödül nurten +1). Yan `o4_yan` (haydar = numara_verdi, sarp = g4sohbet, mum = g4ara; 2 yeter).
+  d5 süreli karar (varsayılan saklandi). d7 bölündü (gece danışma d7b). g4sohbet: akşam on bir Sarp yazar, istek kâğıdı, “öğrenci işlerinde bir şey
+  duydum, söyleyemem” → g4_sarp_istek (d7b’de danışmanın radyosunda “İki yüz on dörde”) / g4_sarp_sessiz. g4ara: pasta kesilmeden Nurten Abla “Mumsuz
+  pasta ekmektir”; vazodaki kuru çiçeklerin dibinde yılbaşından kalma mumlar, kaloriferde kibrit → g4_mum / g4_mumsuz (d8’de).
+- 5: soğuk açılış (gece dört, fırının kapısında Haydar Bey, tezgâhta 214). Görev `o5_kayit` (vakif = vakif_geciktir, dosya = g5ara, haydar = haydar_firin /
+  haydar_kayit, gulay = gulay_sor / gulay_ekin; ödül ekin +1). Yan `o5_yan` (anne = g5sohbet, sarp = radyo_yakin / radyo_iddia, su = su_zaman).
+  e3b süreli karar (varsayılan su_not). e2 bölündü (kantin e2k): g5ara bekleme salonunda Haydar Bey’in dosyası (birinci sınıf karnesi “Ekin okumayı çok
+  sever”, gözlüklü karga çizimi “Profesör”) → g5_dosya_topla / g5_dosya_eksik (e2k’de). e3 bölündü (çimler e3b): g5sohbet annen kuzenin attığı fırın
+  fotoğrafını görmüş (“ben senin enseni tanırım”) → g5_anne_dogru / g5_anne_yalan (e7b’de Su’nun teyzesiyle yan yana).
+- 6: soğuk açılış (kulüpte 23:40, barın ucunda sarı kapüşon). Görev `o6_gece` (zarf = zarf_birlikte / zarf_haydar, babama = babama_sakla, defter = defter_foto,
+  bilezik = g6ara, baris = baris_durak / bar_baris; ödül baris +1). Yan `o6_yan` (su = g6sohbet, sarp = sarp_teselli / sarp_not). f8 süreli karar
+  (varsayılan baris_git). f3 bölündü (214 f3b; delil burs_defteri f3b’ye taşındı): g6sohbet yokuşta Su yazar (“nişantaşında kahve içmedim, kahve yaptım”,
+  “fısıltıya hiç”) → g6_su_sir / g6_su_soguk (f5b’de). f4b -> g6kuyruk: kulüp kuyruğu; Su listede (“İki harf”), Ilgaz değil; kapı görevlisi “Sekiz yıl?”.
+  f5 bölündü (Barış f5b): g6ara pistte Su’nun ezik altın bileziği masanın ayağında, örtünün kenarında “Esenyurt, aylık” ulaşım kartı → g6_bilezik /
+  g6_bilezik_yok (f9’da Su’nun gece mesajı).

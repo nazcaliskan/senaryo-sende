@@ -23,11 +23,37 @@ import { N } from '../_ortak.js';
 //   gulay_sor / gulay_teselli / gulay_ekin        Gülay Hoca bankta (kayıt komisyonu; ocakta dilekçe)
 //   su_sarildi / su_bastir / su_zaman             gece çimlerde Su'nun yarım itirafı
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g5soguk; görev o5_kayit, yan o5_yan. e3b süreli karar (varsayılan su_not).
+//   e2 bölündü: vakıf kararı e2’de, kantin e2k’de. Arada g5ara (ara): bekleme salonunda Haydar Bey’in dosyası yere saçılmış; birinci sınıf karnesi
+//     ve “Profesör” çizimi -> g5_dosya_topla / g5_dosya_eksik (e2k’de Haydar Bey anar)
+//   e3 bölündü: Gülay Hoca e3’te, çimler e3b’de. Arada g5sohbet (sohbet): annen kuzenin attığı fırın fotoğrafını görmüş ->
+//     g5_anne_dogru / g5_anne_yalan (e7b’de Su’nun teyzesiyle yan yana anılır)
 export const cast = {};
 
 export const bolum5 = {
-  start: 'e0',
+  start: 'g5soguk',
+  onceki: [
+    ['03:17’de Fısıltı Kutusu bir fotoğraf attı: fırın kapısında, bankta sen.'],
+    ['Haydar Bey’e doğruyu söyledin: Ekin bir haftadır yurtta değil.', 'haydar_dogru'],
+    ['Haydar Bey’e Ekin’in hastanede stajda olduğunu söyledin.', 'haydar_yalan'],
+    ['Ekin’in kitabının arasına bir not bıraktın: “214.”', 'not_birakti'],
+    ['Gece yarısı pastaya tek bir mum diktiniz.', 'g4_mum'],
+    ['Pazartesi sabahı Haydar Bey aradı: Öğrenci İşleri “söyleyemem” demiş.']],
+  gorevler: [
+    { id: 'o5_kayit', ad: 'Ekin’in kaydı', alt: 'Öğrenci İşleri bir şey söylemiyor, vakıf belge istiyor. Ocak sonuna kadar bir kapı var.',
+      adimlar: [{ id: 'vakif', ad: 'Vakfa zaman kazan' }, { id: 'dosya', ad: 'Haydar Bey’in dosyasını topla' }, { id: 'haydar', ad: 'Haydar Bey’e bir gerçeği söyle' }, { id: 'gulay', ad: 'Gülay Hoca’dan yolu öğren' }], gerek: 3,
+      odul: { set: 'o5_kayit', guven: { ekin: +1 }, not: 'Gülay Hoca bir kâğıdın kenarına küçük bir E yazdı. Ocak sonu. Komisyon.' } },
+    { id: 'o5_yan', ad: 'Kimse yalnız eve dönmesin', yan: true, alt: 'Gece çimlerde, stüdyoda, durakta. Herkesin bir otobüsü var.',
+      adimlar: [{ id: 'anne', ad: 'Annene doğruyu yaz' }, { id: 'sarp', ad: 'Stüdyoda Sarp’ın yanında kal' }, { id: 'su', ad: 'Su’yu durağa kadar bırakma' }], gerek: 2,
+      odul: { not: 'Su gece yarısı tek kelime yazacak: “Vardım.” Kimseye yazmadığı bir kelime.' } }],
   nodes: {
+    g5soguk: { set: 'kafe', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece dört. Bir fırının kapısında bir adam. Ceketli, bıyıklı, dizlerinin arasında kareli bir çanta.'],
+      [N, 'İçeride bir telefon çalıyor. Fırıncı ahizeyi eliyle kapatıyor, fısıldıyor.'],
+      [N, 'Tezgâhın üstünde bir zarf. Üstünde üç rakam: 214.'],
+      [N, 'Bu zarftan önce bir sıra numarası yanacak: kırk yedi. Pazartesi sabahı, Öğrenci İşleri.']],
+      next: 'e0' },
+
     e0: { set: 'resmi_daire', bolum: 'Bölüm 5 · Adressiz Zarf', on: ['haydar', 'sarp'], lines: [
       [N, 'Pazartesi sabahı Öğrenci İşleri. Ekranda kırmızı rakamlar: “47, Banko 3.” Altında insanın sabrını ölçen tabela: “Lütfen sıranızı bekleyiniz.”'],
       [N, 'Ve en arka sırada Haydar Bey. Ekin’in babası, dosya kucağında, buraya kızının izini sürmeye gelmiş.'],
@@ -74,7 +100,7 @@ export const bolum5 = {
       [N, 'Kapının dışından Haydar Bey’in kuru, uzun öksürüğü geliyor. Sarp tableti göğsüne bastırıyor. Ne yapacaksın?']],
       ipucu: 'Vakfa gidecek cevap Ekin’in borcunu, belki geleceğini belirleyecek. Sarp sana bir yetki verdi. Onu nasıl kullandığın, Sarp’ı da etkiler.',
       choices: [
-        { t: '“Girişi birkaç gün geciktir. Ekin’e zaman lazım. Sadece birkaç gün.”', to: 'e2', set: 'vakif_geciktir', guven: { ekin: +1, sarp: +1 } },
+        { t: '“Girişi birkaç gün geciktir. Ekin’e zaman lazım. Sadece birkaç gün.”', to: 'e2', set: 'vakif_geciktir', guven: { ekin: +1, sarp: +1 }, adim: 'o5_kayit.vakif' },
         { t: '“Doğrusunu gir. Ne zaman gerekiyorsa. Senin işin seni korusun.”', to: 'e2', set: 'vakif_dogru', guven: { sarp: +1 } },
         { t: '“Vakfa Ekin’i kim söyledi? Yazıda bir isim var mı?”', to: 'e2', set: 'vakif_kim' }] },
 
@@ -82,7 +108,39 @@ export const bolum5 = {
       [N, 'Sarp tableti indiriyor, uzun bir nefes. “Birkaç gün. Cumaya kadar. Sonra sistem kendi düşürür.” Başını kaldırıyor: “Bu artık ikimizin cürmü. Ortak.” Gülümsemeye çalışıyor, neredeyse beceriyor.', 'vakif_geciktir'],
       [N, 'Sarp sana uzun uzun bakıyor. “Senin işin seni korusun. Bunu bana kimse söylemedi” diyor ve tableti kapatıyor. “Doğrusunu gireceğim. Ama ne zaman gireceğimi sana söylemeyeceğim. O kadarı benim.”', 'vakif_dogru'],
       [N, 'Sarp yazıyı büyütüyor. İsim yok ama altta bir not var: “Vakfımıza ulaşan bir ihbar üzerine.” Tarih, Ekin’in gittiği sabah. “Biri Fısıltı’yla aynı gece vakfa da yazmış” diyor Sarp. “Aynı kişi olabilir.”', 'vakif_kim'],
+      ], next: 'g5ara' },
+
+    // Mini oyun (ara): bekleme salonunda Haydar Bey’in dosyası yere saçılmış.
+    g5ara: { set: 'resmi_daire', lines: [
+      [N, 'Bekleme salonuna dönüyorsun. Haydar Bey öksürük nöbetiyle su içmeye gitmiş. Dosyası sandalyeden kaymış, kâğıtlar yerde.'],
+      [N, 'Numaratör kırk dokuzu gösteriyor. Haydar Bey dönmeden topla. “Ekin, belgeler.” Her şey burada, Ekin hariç.']],
+      ipucu: 'Bir dosyadan düşen kâğıt yere yakın bir şeyin dibinde kalır. En değerlisi de en çok katlanmış olandır.',
+      oyun: { tur: 'ara', soru: 'Haydar Bey dönmeden dosyanın kâğıtlarını topla.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'sira', ad: 'Sıra makinesi', t: 'Makinenin dibinde bir karne. Birinci sınıf. “Ekin okumayı çok sever.” Öğretmen kırmızıyla altını çizmiş.' },
+          { yer: 'zemin', ad: 'Parlak zemin', t: 'Zeminde dört kere katlanmış bir çocuk çizimi. Gözlüklü bir karga. Altında yamuk harflerle: “Profesör.”' },
+          { yer: 'islak', ad: 'Islak zemin levhası', bos: true, t: 'Levhanın yanında biri zaten kaymış, kalkıyor. Levha geç kalmış.' },
+          { yer: 'tabela', ad: 'Yön tabelası', bos: true, t: '“Öğrenci İşleri, sağ.” Sağda duvar var.' },
+          { yer: 'panjur', ad: 'Vezne panjuru', bos: true, t: 'Panjur iniyor. Saat on iki, öğle arası. Kırk yedi numara hâlâ bekliyor.' }],
+        sonucMetni: { tamam: 'Karne de çizim de dosyada, en üstte. Haydar Bey koridorun ucunda, mendiliyle ağzını siliyor.', eksik: 'Haydar Bey koridorun ucunda beliriyor. Elinde boş bir su bardağı.' } },
+      choices: [
+        { t: 'Dosyayı Haydar Bey dönmeden topladın.', to: 'g5ara_iyi', sonuc: 'tamam', set: 'g5_dosya_topla', adim: 'o5_kayit.dosya' },
+        { t: 'Dosya eksik kaldı.', to: 'g5ara_kotu', set: 'g5_dosya_eksik' }] },
+
+    g5ara_iyi: { set: 'resmi_daire', on: ['haydar'], lines: [
+      ['haydar', 'Karnesini buldun mu? Birinci sınıf. Hep yanımda taşırım. Okumayı çok sever, yazıyor orada.'],
+      [N, 'Haydar Bey karneyi dosyanın en üstüne, çizimin üstüne koyuyor. Bir karga, bir karne. Kızı bu kadar.']],
+      next: 'e2k' },
+
+    g5ara_kotu: { set: 'resmi_daire', on: ['haydar'], lines: [
+      ['haydar', 'Bir şey düştü galiba. Neyse. Ekin bulur. Ekin her şeyi bulur.'],
+      [N, 'Haydar Bey dosyayı kapatıp kucağına alıyor. Sıra makinesinin dibinde katlanmış bir kâğıt kalıyor. Görmüyor.']],
+      next: 'e2k' },
+
+    e2k: { set: 'kafe', on: ['haydar'], lines: [
       [N, 'Öğle saatinde kantin kalabalık, semaverin önünde kuyruk var. Haydar Bey’i köşedeki masaya oturtmuşsun. Önünde bir çay ve ikiye bölüp yarısını sana ittiği bir poğaça duruyor, kendisi yemiyor.'],
+      [N, 'Haydar Bey dosyayı açıp karneyi bir kere daha düzeltiyor. “Ekin okumayı çok sever” satırı en üstte.', 'g5_dosya_topla'],
+      [N, 'Haydar Bey dosyayı karıştırıyor. “Karnesi yok. Birinci sınıf karnesi.” Sonra kapatıyor. “Ekin bulur.”', 'g5_dosya_eksik'],
       [N, 'Kantinin televizyonunda sesi kısık bir yemek programı oynuyor ve Haydar Bey bir şefin hamur yoğurmasını izliyor. “Ekin hamuru iyi yoğurur” diyor birden, “Annesinden öğrendi. Pide. Bayramlarda.”'],
       [N, 'Remzi Usta’nın sesi kafanda yankılanıyor: hamuru benden iyi yoğurur, bunu ona söylemedim, şımarmasın. Haydar Bey hiçbir şey bilmeden doğruyu söylüyor.'],
       [N, 'Yandan geçen bir öğrenci telefonundaki fırın fotoğrafını arkadaşına gösteriyor. Bankta sen. Seni tanıyınca telefonu hemen indiriyor. Haydar Bey fark etmiyor.'],
@@ -97,8 +155,8 @@ export const bolum5 = {
       [N, 'Haydar Bey çay bardağını iki eliyle tutup bekliyor. Kantinin gürültüsü bir an çekiliyor, sanki bütün masalar bu masaya kulak vermiş. Ne yapacaksın?']],
       ipucu: 'Bir babaya ne kadar söylersen o kadar ağır taşır. Ne kadar saklarsan, Ekin o kadar yalnız kalır. Ekin’in kendi ağzından duyması mümkün mü?',
       choices: [
-        { t: '“Ekin geceleri Moda’da bir fırında çalışıyor. Size para yollamak için.”', to: 'e2b', set: 'haydar_firin', guven: { ekin: -1 } },
-        { t: '“Ekin baharda kaydını dondurmuş. Annesi hastalandığında. Kimseye söyleyememiş.”', to: 'e2b', set: 'haydar_kayit', guven: { ekin: -1 } },
+        { t: '“Ekin geceleri Moda’da bir fırında çalışıyor. Size para yollamak için.”', to: 'e2b', set: 'haydar_firin', guven: { ekin: -1 }, adim: 'o5_kayit.haydar' },
+        { t: '“Ekin baharda kaydını dondurmuş. Annesi hastalandığında. Kimseye söyleyememiş.”', to: 'e2b', set: 'haydar_kayit', guven: { ekin: -1 }, adim: 'o5_kayit.haydar' },
         { t: '“Biliyorum. Ama Ekin’e söz verdim. Size Ekin’in kendisini getireceğim. Bana iki gün verin.”', to: 'e2b', set: 'haydar_sustu', guven: { ekin: +1 } }] },
 
     e2b: { set: 'bahce', on: ['gulay'], lines: [
@@ -120,14 +178,47 @@ export const bolum5 = {
       [N, 'Gülay Hoca kırmızı kalemi yeniden alıp bir kâğıda dönüyor, ama gözü kâğıtta değil. Ne yapacaksın?']],
       ipucu: 'Gülay Hoca yalnızca bir hoca değil. Bir kapının anahtarı olabilir. Ona ne sorduğun, o kapının kime açılacağını belirler.',
       choices: [
-        { t: '“Bir arkadaşım için soruyorum. Ocakta dönmek isteyen biri ne yapmalı?”', to: 'e3', set: 'gulay_sor', guven: { ekin: +1 } },
+        { t: '“Bir arkadaşım için soruyorum. Ocakta dönmek isteyen biri ne yapmalı?”', to: 'e3', set: 'gulay_sor', guven: { ekin: +1 }, adim: 'o5_kayit.gulay' },
         { t: '“O fotoğraf için üzgünüm. Kimse onu görmemeliydi.”', to: 'e3', set: 'gulay_teselli' },
-        { t: '“O öğrencinin adı Ekin. Bir fırında çalışıyor. Hâlâ ders çalışıyor.”', to: 'e3', set: 'gulay_ekin', guven: { ekin: -1 } }] },
+        { t: '“O öğrencinin adı Ekin. Bir fırında çalışıyor. Hâlâ ders çalışıyor.”', to: 'e3', set: 'gulay_ekin', guven: { ekin: -1 }, adim: 'o5_kayit.gulay' }] },
 
     e3: { set: 'bahce', on: ['su', 'baris'], lines: [
       [N, 'Gülay Hoca kalemi bırakıyor. “Dilekçe. Tek sayfa. Gerekçe açık. Belge varsa iyi: hastane, iş, ne varsa. Ocak sonuna kadar. Komisyona gelir, ben okurum.” Bir an duruyor: “İyi bir dilekçe yazsın. Kötülerini de okurum ama.”', 'gulay_sor'],
       [N, 'Gülay Hoca bir şey söylemiyor. Koluna bir kez, çok hafif dokunup çekiyor. “Kaktüsü sulamayı unutma.” İlk kâğıda kırmızıyla yazıyor: elli sekiz.', 'gulay_teselli'],
       [N, 'Gülay Hoca’nın yüzü kıpırdamıyor. “Ekin” diyor, kâğıdın kenarına küçük bir E yazıyor. “Dilekçesi gelirse, önüme geldiğini fark etmeyecek kadar dikkatli okurum.” Ne demek? Belki o da tam bilmiyor.', 'gulay_ekin'],
+      ], next: 'g5sohbet' },
+
+    // Mini oyun (sohbet): çime yürürken annen yazıyor. Kuzenin fırın fotoğrafını görmüş.
+    g5sohbet: { set: 'bahce', lines: [
+      [N, 'Çime yürürken telefonun titriyor. Annen. Sivas’tan. Annen yazmaz, arar. Bugün yazıyor, büyük harfle başlıyor.']],
+      ipucu: 'Annen ensenden tanır. Ona ne kadar doğru söylersen, bu hafta Sivas’tan o kadar az telefon gelir.',
+      oyun: { tur: 'sohbet', kim: 'annen', soru: 'Annen fırın fotoğrafını görmüş.', akis: [
+        ['annen', 'kuzenin bir fotoğraf attı. fırının önünde sen'],
+        ['annen', 'sabah yedide fırında ne işin var. okul nerede'],
+        { secenek: [
+          { t: 'Anne, bir arkadaşımı arıyordum. Kayıp gibi.', y: 1, cevap: [['annen', 'kayıp mı? polise gittiniz mi? ben şimdi otobüse binerim']] },
+          { t: 'Fotoğraftaki ben değilim.', y: 0, cevap: [['annen', 'ben senin enseni tanırım. o ense senin']] },
+          { t: 'Simit aldım anne. Sadece simit.', y: -1, cevap: [['annen', 'yedide simit. sen dokuzdan önce kalkmazdın']] }] },
+        ['annen', 'bak. bir şey olursa önce bana söyle. haberden duymayayım'],
+        { secenek: [
+          { t: 'Söz anne. Önce sana.', y: 1, sonuc: 'dogru', cevap: [['annen', 'tamam. atkını tak. boynun açık geziyorsun']] },
+          { t: 'Haberlik bir şey yok anne.', y: -1, sonuc: 'yalan', cevap: [['annen', 'haberlik bir şey olmayınca ben zaten haberden duyuyorum']] }] }],
+        sonucMetni: { dogru: 'Annen bir dua yazıyor, uzun. Sonunda bir kalp. Annen kalp atmaz.', yalan: 'Annen “tamam” yazıyor. Annenin “tamam”ı hiçbir zaman tamam değildir.' } },
+      choices: [
+        { t: 'Annene doğruyu söyledin.', to: 'g5sohbet_iyi', sonuc: 'dogru', set: 'g5_anne_dogru', adim: 'o5_yan.anne' },
+        { t: 'Annene geçiştirdin.', to: 'g5sohbet_kotu', set: 'g5_anne_yalan' }] },
+
+    g5sohbet_iyi: { set: 'bahce', lines: [
+      [N, 'Telefonu cebine koyuyorsun. Boynun gerçekten açık. Yakanı kaldırıyorsun.'],
+      [N, 'Ekin de babasına bir kere böyle bir söz verebilseydi. Belki bu çimlere hiç gelmezdin.']],
+      next: 'e3b' },
+
+    g5sohbet_kotu: { set: 'bahce', lines: [
+      [N, 'Telefonu cebine koyuyorsun. Ekin’in babasına söylediği “burs” ile senin “simit”in arasında ne fark var?'],
+      [N, 'Bir frizbi ayağının dibine düşüyor. Atan kişi özür dilemiyor. Bu kampüste kimse özür dilemiyor.']],
+      next: 'e3b' },
+
+    e3b: { set: 'bahce', on: ['su', 'baris'], sure: 10, lines: [
       [N, 'Akşamüstü büyük çim. Kasım güneşi alçak, turuncu. Battaniyeler, kitaplar, termoslar. Bir frizbi inatla hep bir çantanın üstüne düşüyor.'],
       [N, 'Grubun battaniyesi her zamanki ağacın altında serili. Su sırtını ağaca yaslamış, telefonu elinde. Barış yanında sırtüstü yatmış, beresi gözlerinin üstünde. Ilgaz derste.'],
       [N, 'Su seni görünce telefonunu hemen ters çeviriyor ve kılıfı görünüyor: soluk pembe, kenarları biraz aşınmış, köşesinde küçük bir taş eksik.'],
@@ -145,7 +236,7 @@ export const bolum5 = {
       ipucu: 'Bir renk, bir sabah, bir telaş. Su’ya şimdi yüklenmek de, susup not almak da, ondan yardım istemek de. Su’nun sana ne kadar yakın kalacağını belirler.',
       choices: [
         { t: '“Su, o fotoğrafın köşesinde pembe bir şey var. Senin kılıfın gibi.”', to: 'e4', set: 'su_yuzles', guven: { su: -1 } },
-        { t: 'Hiçbir şey deme. Kılıfın rengini, eksik taşı, Su’nun parmağını aklına yaz.', to: 'e4', set: 'su_not' },
+        { t: 'Hiçbir şey deme. Kılıfın rengini, eksik taşı, Su’nun parmağını aklına yaz.', to: 'e4', set: 'su_not', varsayilan: true },
         { t: '“Remzi Usta’nın fırınına kötü yorumlar yağıyor. Bana yardım et, düzeltelim.”', to: 'e4', set: 'su_yardim', guven: { su: +1 }, toast: 'Su telefonunu hemen açtı.' }] },
 
     e4: { set: 'okul', mood: 'gece', on: ['sarp'], lines: [
@@ -171,8 +262,8 @@ export const bolum5 = {
       [N, 'Stüdyonun camından koridorun karanlığı görünüyor, saat yarımı geçiyor. Bir kitap, iki kupa ve bir çan eğrisi. Ne yapacaksın?']],
       ipucu: 'Sarp ilk kez yalnızca yorgun. Ona yaklaşmak, onu güldürmek ya da buradan çıkmak. Her biri onunla aranızdaki eğriyi kaydırır.',
       choices: [
-        { t: 'Sandalyeni ona yaklaştır, kitabı aranıza koy: “En uçtakiyle başlayalım.”', to: 'e5', set: 'radyo_yakin', guven: { sarp: +1 } },
-        { t: '“İddiaya girelim. Finalden yetmiş alırsan bana bütün dönem kahve. Alamazsan ben sana.”', to: 'e5', set: 'radyo_iddia', guven: { sarp: +1 }, toast: 'Sarp elini uzattı. Sıkıştınız.' },
+        { t: 'Sandalyeni ona yaklaştır, kitabı aranıza koy: “En uçtakiyle başlayalım.”', to: 'e5', set: 'radyo_yakin', guven: { sarp: +1 }, adim: 'o5_yan.sarp' },
+        { t: '“İddiaya girelim. Finalden yetmiş alırsan bana bütün dönem kahve. Alamazsan ben sana.”', to: 'e5', set: 'radyo_iddia', guven: { sarp: +1 }, toast: 'Sarp elini uzattı. Sıkıştınız.', adim: 'o5_yan.sarp' },
         { t: 'Kupayı bırak: “Geç oldu. Ilgaz’a söz verdim, yarın sabah erken kalkacağım.”', to: 'e5', set: 'radyo_ayril', guven: { ilgaz: +1, sarp: -1 } }] },
 
     e5: { set: 'okul', mood: 'gece', on: ['sarp?!radyo_ayril'], lines: [
@@ -265,12 +356,14 @@ export const bolum5 = {
       [N, 'Duruyor ve ağzını kapatıyor. Çimen yaprağı parmaklarının arasında ezilmiş, yeşil bir leke bırakmış. Su o lekeye bakıyor.'],
       ['su', 'Hiçbir şey. Unut. Gerçekten. Çok kritik değil. Yorgunum sadece. Teyzem bekliyor. Uzak oturuyor, gitmem lazım. İki otobüs, bir metrobüs.'],
       [N, 'İki otobüs, bir metrobüs. Oysa Nişantaşı yürüme mesafesi. Su bunu söylediğini fark ediyor ve bu sefer düzeltmiyor, düzeltmeye gücü yok.'],
+      [N, 'Annenin öğleden sonraki mesajı aklına geliyor: “Önce bana söyle.” Su’nun teyzesi bu gece ne biliyor?', 'g5_anne_dogru'],
+      [N, 'Annene “sadece simit” demiştin. Su da teyzesine her akşam bir şey diyor olmalı. İki otobüs, bir metrobüs boyunca.', 'g5_anne_yalan'],
       [N, 'Telefonunu çimenden alıyor, başparmağı yine eksik taşın yerinde. Kalkmak için dizlerini bırakıyor ama kalkmıyor. Ne yapacaksın?']],
       ipucu: 'Su bir şey itiraf etmenin eşiğinde. Onu tutmak, zorlamak ya da bırakmak. O itirafın ne zaman ve kime yapılacağını değiştirir.',
       choices: [
         { t: 'Ona sarıl. Hiçbir şey sorma.', to: 'e8', set: 'su_sarildi', guven: { su: +1 } },
         { t: '“Ne yaptın Su? Ekin’e ne yaptın? Söyle.”', to: 'e8', set: 'su_bastir', guven: { su: -1 } },
-        { t: '“Hazır olduğunda. Ben buradayım. Otobüse kadar yürüyelim.”', to: 'e8', set: 'su_zaman', guven: { su: +1 } }] },
+        { t: '“Hazır olduğunda. Ben buradayım. Otobüse kadar yürüyelim.”', to: 'e8', set: 'su_zaman', guven: { su: +1 }, adim: 'o5_yan.su' }] },
 
     e8: { set: 'kafe', mood: 'gece', on: ['remzi'], son: true, lines: [
       [N, 'Su’ya sarılıyorsun. Önce kaskatı, sonra bütün ağırlığıyla omzuna çöküyor. Ağlamıyor, uzun uzun nefes alıyor. “Teşekkür ederim. Bunu kimse yapmadı.” Hangisini kastediyor, söylemiyor.', 'su_sarildi'],
