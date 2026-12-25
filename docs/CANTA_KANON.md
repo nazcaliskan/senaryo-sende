@@ -47,38 +47,32 @@ merkezi olur, 121 oyalama, kurye kız Füsun'un mutfağında, Sabahat Savcı'yı
 (gelinin annesi, Cüneyt'in anahtar teklifi, ışıklar, bodrum, Tayfun kapıda, tutuklama, UV “S” harfli altınlar, Sabahat'in atkısı)
 · 10 Son Durak (metrobüs, Tayfun okula döner, Kargoyol'da savcı, Rüstem'in “bir ses lazım”ı, gerçek altın günü, son seçim).
 
-## Sonlar
-e_kuzey (klasik, kuzey>=4) · e_duru (klasik, duru>=4) · e_altin (klasik, varsayılan) · e_hat (komik, hat_kur) · e_ses (sapma: metrobüs anonsu,
-rustem>=4) · e_terfi (buruk, serkan_kabul) · e_dokuzuncu (karanlık: masa_anlasma ve serkan_kabul; 10. bölümde j2k → j_kara).
+## Karar omurgası (2026-12 yeniden yazım)
+Bütün bölümler yeni kurallarla baştan yazıldı (doğal Türkçe, az konuşma, bölüm başına 2 büyük karar, ~2 mini oyun). Büyük kararlar `buyuk`
+cümlesi taşır ve kalıcı `k<bölüm>_<konu>_<seçim>` bayrağı koyar. Eski görev/mini oyun ekleri geçersiz. Zaman çizelgesi: salı akşamı çanta
+(1), çarşamba (2), perşembe saat kulesi (3), cuma bekleme müziği (4), cumartesi altın günü (5), pazartesi dokuzuncu kat (6), salı teklif (7),
+perşembe emekli maaşı günü ve cuma kıyafet (8), cumartesi Altın Saray (9), pazartesi son durak (10). Sabahat'in altınları 3. bölümde her yolda
+gider (Savcı Bey bilezik yazısını sormuştu); 9. bölümde Cüneyt'in çantasından çıkar. Cüneyt'in "anlaşma" anahtarı sahte, S harfli set
+altınlarının kasasını açar (5. bölümdeki mor fener ipucu).
 
-## Görevler ve mini oyunlar (1-3. bölüm eki)
-Kanonu değiştirmez; deliller verilmez, sezdirilir (Serkan’ın sızıntısı kanıtlanmaz, bekleme müziği yalnızca “tanıdık”).
-- 1: soğuk açılış (mutfak masasında kese ve “SAVCI BEY ARARSA AÇ”). Görev `c1_canta` (masa / an / cagri). g1ara mesai sonu
-  (Serkan’ın cam bölmesinde “Kampanya_65üstü” dosyası, Duru’nun post-it’i ve yarım tiyatro bileti, kolonda “üç dakika elli”),
-  g1kuzey metrobüste gölge ve ses (sol yanaktaki gölge), g1sira çantaların karıştığı an. a4 süreli (varsayılan eşikte değiş = kapi_esik).
-- 2: soğuk açılış (dört nota, on dördüncü saniyede hıçkırık). Görev `c2_savci` (fusun / not / rustem). g2sabahat dört yüz on iki
-  gelinlik, biri yarım; “kibarlık da bir kumaş”. b6 süreli (varsayılan yanında otur = vapur_sus). g2kanit Rüstem’e tuşlu telefon ya da
-  yazdığın metin, g2duru: Duru senin sesinle migren dedi, bekleme müziği ona da tanıdık.
-- 3: soğuk açılış (saat kulesinde teslim). Görev `c3_teslim` (izin / meydan / kart). g3fusun gerçek kargocuyu soruyor, söylemiyor
-  (iki yıl önceki kırk bini sezdirir), g3rustem talimat (“kahramanlık yok”), g3ara meydanda Rüstem’in adamları (ters gazete, yemsiz
-  olta, yeni kamera). c7b süreli (varsayılan sarıl = gece_saril).
+| Bölüm | Büyük karar 1 | Büyük karar 2 | Sonra nerede görünür |
+|---|---|---|---|
+| 1 | k1_cagri_kisa / k1_cagri_uzun (Nevin Hanım) | k1_tel_oyna / k1_tel_gercek / k1_tel_155 | 2. sabah mesajı, 4. asansörde "kanarya", 6. Cüneyt "yedi dakika kırk iki saniye", Nevin Hanım seni tanır ya da tanımaz, ep_duru / ep_ses / ep_terfi |
+| 2 | k2_teyze_teselli / k2_teyze_dogru / k2_teyze_soru | k2_yem_sen / k2_yem_kuzey / k2_yem_yok | 3. Sabahat'in gizli dikiş sahnesi üç türlü, saat kulesinde kim teslim eder, Rüstem'in talimatı, 5. Saadet önceden bilir, ep_altin / ep_ses |
+| 3 | k3_izin_dogru / k3_izin_yalan / k3_izin_duru | k3_teslim_kod / k3_teslim_yas / k3_teslim_numara | 3. Rüstem'in sorusu, 4. gece mesajı ve Serkan'ın şüphesi, 6. "Temizlik" ihbarı, 7. Tayfun'un mesajı, ep_duru / ep_terfi |
+| 4 | k4_kart_rustem / k4_kart_sende (süreli) | k4_panel_foto (delil muzik) / k4_panel_bak | 5. savcı izni, 6. kanıt oyunu, 7. kartı Tayfun'a geri verme seçeneği (k7_tayfun_kart), ep_ses |
+| 5 | k5_gun_itiraf / k5_gun_sahte / k5_gun_ertele | k5_hat_kur / k5_hat_duru / k5_hat_yok (Altın Günü Hattı) | 5. salon üç türlü, 6./7./8. hattın ucunda kim, 10. çiğ köftecideki fotoğraf, e_hat (hat_kur) |
+| 6 | k6_liste_foto / k6_liste_al / k6_liste_rustem (delil liste) | k6_nevin_sen / k6_nevin_kod / k6_nevin_kotu | 6. baskında son sayfa, 7. önceki bölümde, 9. kanıt oyunu, ep_duru |
+| 7 | k7_serkan_kabul / k7_serkan_red / k7_serkan_oyna | k7_tayfun_rustem / k7_tayfun_kart / k7_tayfun_anne | 7. denetim, Duru'nun sorusu, 8. Serkan'ın mesajları, Bayrampaşa'da Tayfun, 10. metrobüste Tayfun, Serkan'ın cam bölmesi, e_terfi / e_dokuzuncu |
+| 8 | k8_kiz_eve / k8_kiz_rustem / k8_kiz_ajan | k8_sabahat_nasihat / k8_sen_cuneyt | 9. Cüneyt'in masadaki ilk cümlesi, ep_altin / ep_ses / ep_dokuzuncu |
+| 9 | k9_masa_anlasma / k9_masa_oyala / k9_masa_kayit | k9_bodrum_sen / k9_bodrum_kuzey / k9_bodrum_bekle | 9. kasada sahte S altınlar, 10. cebindeki anahtar, j_kara, ep_kuzey / ep_ses |
+| 10 | (zorunlu yolda) k10_kara_sakla / k10_kara_ver | k10_son_* (yalnızca açılmış sonlar arasından) | sonlar |
 
-## Görevler ve mini oyunlar (4-6. bölüm eki)
-Kanonu değiştirmez; Serkan’ın sızıntısı hâlâ kanıtlanmaz (Rüstem’in “bir on telefonu” yalnızca sorulur). Mini oyun sonuçları kısa bir ara düğüme
-ve bir bayrağa gider; bayrak sonraki bir sahnede ya da sonraki bölümde anılır.
-- 4: soğuk açılış (bilgi işlem ekranında sayaç). Görev `c4_muzik` (kart = kart_rustem / kart_sende, oyalama = üçü, panel = panel_foto, serkan =
-  serkan_kulaklik / serkan_duru, anlat = g4sira; 3 yeter; ödül rustem +1). Yan `c4_yan` (kuzey = g4sohbet, masa = masa_orta). d1c süreli karar
-  (varsayılan kart_rustem). d3e -> g4sohbet Kadıköy vapurunda Kuzey (“gölgesi sol yanakta”) → g4_kuzey_golge / g4_kuzey_plan (d6’da). d4b -> g4sira
-  Kuzey ve Duru’yla uzun karşılıklı konuşma (“kendi sesim sıkıcı”), sonra günün altı sahnesi (turnike “9”, mor hırka, yemekhane, oyalama,
-  bilgi işlem, asansör) → g4_gun_sira / g4_gun_karisik (5. bölüm e3’te sette).
-- 5: soğuk açılış (bordo kese, dişlenen çeyrek, zil). Görev `c5_gun` (karar = gun_itiraf / gun_sahte, set = g5ara, teyzeler = g5kanit, fusun =
-  fusun_saril / fusun_soru, kapi = kapi_sen / kapi_sabahat; ödül sabahat +1). Yan `c5_yan` (hat = hat_kur / hat_duru). e5c süreli karar (varsayılan
-  fusun_saril). e3 bölündü (e3x): g5ara set dibi; ışık çantasında mor fener ve “Sahte altın: S. Mor ışıkta” bandı (9. bölümdeki UV “S”yi önceden
-  sezdirir), yerde diş izi tutan pirinç çeyrek → g5_set_uv / g5_set_bos (e5’te). e4 bölündü (e4b): g5kanit Saadet Hanım “manevi torun mu?”; rehberdeki
-  “Sabahat Teyze” doğru, Kargoyol yaka kartı yanlış (sahte kargocu), Duru’nun yırtık yufkası komik → g5_teyzeler_kabul / g5_teyzeler_kusku (e5’te).
-  e6c -> g5sahanlik: tutuklamadan sonra sahanlıkta Rüstem, Füsun, Sabahat (kırk bin dosyada, “seksen altı, yaz dosyaya”).
-- 6: soğuk açılış (öğütücüler, kaktüslü yazıcı). Görev `c6_dokuz` (savci = g6kanit, liste = liste_foto / liste_al, serkan = serkan_kuzey /
-  serkan_takip, nevin = nevin_sen / nevin_kod, sira = g6sira; ödül duru +1). Yan `c6_yan` (duru = duru_saril / duru_sus). f8 süreli karar (varsayılan
-  duru_sus). f0 -> g6kanit Rüstem, Duru, Kuzey (“final on dörtte”), savcıya santral videosu ya da Tayfun’un kartı doğru, metin yanlış, kanaryalı
-  peçete komik → g6_savci_ikna / g6_savci_bos (f6’da kararın öne alınması). f7 -> g6sira Rüstem’in tutanağı (yazıcı on, USB on bir buçuk, Nevin
-  Hanım araması, bir on telefonu, merdiven, beyaz araba) → g6_rustem_saat / g6_rustem_karisik (f9’da Rüstem’in mesajı).
+## Sonlar ve açılma koşulları
+- e_dokuzuncu (karanlık): ZORUNLU yol, k7_serkan_kabul ve k9_masa_anlasma; j_kara'da imzalayıp anahtarı saklarsan.
+- e_terfi (buruk): k7_serkan_kabul (j_kara'da anahtarı Rüstem'e verirsen ya da son seçimde).
+- e_kuzey (klasik): kuzey>=4. e_duru (klasik): duru>=4. e_hat (komik): k5_hat_kur. e_ses (sapma): rustem>=4. e_altin (klasik): her zaman.
+Her sondan önce bolum10.js'te bir ep_<son> düğümü büyük kararları adıyla anar. İpuçları sonlar.js'te.
+Mini oyunlar: 1 ara (mesai sonu) + sıra (çantalar), 2 kanıt (Rüstem) + sohbet (Duru), 3 sohbet (Rüstem) + ara (meydan), 4 sohbet (Kuzey) + sıra
+(gün), 5 ara (set) + kanıt (Saadet), 6 kanıt (savcı) + sıra (tutanak), 7 ara (kayıt) + sohbet (Tayfun), 8 sohbet (Serkan) + ara (Altın Saray),
+9 sohbet (Duru) + kanıt (Cüneyt), 10 sohbet (Sabahat).

@@ -1,302 +1,210 @@
 import { N } from '../_ortak.js';
 
 // Yanlış Çanta, Doğru Durak · Sezonluk dizi · Bölüm 1: "Söğütlüçeşme’ye Kadar Ayakta"
-// Kanon: docs/CANTA_KANON.md
-// Mekânlar: ofis/gece (Mecidiyeköy, Kargoyol çağrı merkezi), sokak/gece (metrobüs durağı), sokak/yagmur (Söğütlüçeşme, Yeldeğirmeni),
-//   kafe/gece (köşedeki büfe), ev/gece (dairen), apartman/gece (merdiven boşluğu).
-// KARAKTERLER: duru, serkan, kuzey, sabahat (telefonda), cuneyt (telefonda "Savcı Bey").
-// Bu bölümün bayrakları:
-//   cagri_kisa / cagri_uzun                     son çağrı: Nevin Hanım (7-8. bölümde geri döner)
-//   durak_gulumse / durak_sor / durak_kulaklik  durakta telefonla konuşan adam (Kuzey)
-//   tel_oyna / tel_gercek / tel_155             çantadaki telefon çalınca (2. bölümde geri döner)
-//   kapi_iceri / kapi_esik / kapi_duru          kapıdaki adam
+// 2026-12 yeniden yazım (docs/YAZIM_REHBERI.md, yeni kurallar). Kanon ve karar omurgası: docs/CANTA_KANON.md
+// Mekânlar: ofis (Kargoyol, 12. kat; asansör), sokak (Mecidiyeköy durağı, metrobüs, Söğütlüçeşme), kafe (büfe), ev (dairen), apartman (kapı).
+// KARAKTERLER: duru, serkan, cuneyt (asansördeki kibar adam), kuzey, sabahat (telefonda).
+// Büyük kararlar: k1_cagri_kisa / k1_cagri_uzun (a0b), k1_tel_oyna / k1_tel_gercek / k1_tel_155 (a3).
+// Küçük bayraklar: durak_gulumse / durak_sor / durak_kulaklik, duru_yaz / duru_yazma, kapi_iceri / kapi_esik / kapi_duru (süreli).
 
 export const cast = {};
 
 export const bolum1 = {
   start: 'g1soguk',
   gorevler: [
-    { id: 'c1_canta', ad: 'Yanlış çanta', alt: 'Bir mesai, bir metrobüs, iki aynı siyah çanta. Bu gece kimin neyi taşıdığını öğren.',
-      adimlar: [{ id: 'masa', ad: 'Mesai sonu masanı topla' }, { id: 'an', ad: 'Çantaların ne zaman karıştığını hatırla' }, { id: 'cagri', ad: 'Yaşlı bir müşteriyi dinle' }], gerek: 2,
-      odul: { guven: { sabahat: +1 }, not: 'Sabahat Teyze sana daha çok güveniyor · sezon ipucu: Serkan Bey’in tabletinde “65 üstü” diye bir dosya var.' } }],
+    { id: 'c1_canta', ad: 'Yanlış çanta', alt: 'Mesai bitti. Metrobüs dolu. Çantan aynı ama içi başka.',
+      adimlar: [{ id: 'masa', ad: 'Mesai sonu masanı topla' }, { id: 'an', ad: 'Çantaların ne zaman karıştığını bul' }, { id: 'cagri', ad: 'Son çağrını bitir' }], gerek: 2,
+      odul: { guven: { duru: +1 }, not: 'Duru sana daha çok güveniyor · sezon ipucu: bekleme müziği on dördüncü saniyede hıçkırıyor.' } }],
   nodes: {
-    // GÖREVLER VE MİNİ OYUNLAR: soğuk açılış (g1soguk, mutfak masasında kese), mesai sonu masa (g1ara, ofis plakası),
-    // metrobüste Kuzey'le uzun konuşma (g1kuzey), çantalar ne zaman karıştı (g1sira), kapı çalınca süreli karar (a4).
     g1soguk: { set: 'ev', mood: 'gece', soguk: true, lines: [
-      [N, 'Gece on bir. Kırk beş metrekarelik bir mutfak. Masada bordo bir kese. İçinden çeyrekler, bilezikler, bir de bir not taşıyor: “Saadet’e, kırkıncı yılımızda.”'],
-      [N, 'Kesenin yanında tuşlu, eski bir telefon. Arkasına bant yapıştırılmış, üstüne keçeli kalemle: “SAVCI BEY ARARSA AÇ.”'],
-      [N, 'Telefon titriyor. Ekranda tek kelime: Savcı.'],
-      [N, 'Bu masaya varmak için önce bir çağrı merkezinde günün son çağrısını kapatman gerekecek.']],
+      [N, 'Gece on bir. Kırk beş metrekarelik bir evin mutfak masasında bordo bir kese duruyor. İçinden taşan çeyrekler lambanın altında parlıyor.'],
+      [N, 'Kesenin yanında eski, tuşlu bir telefon var. Arkasına titrek bir el yazısıyla bir kâğıt yapıştırılmış: “SAVCI BEY ARARSA AÇ.”'],
+      [N, 'Telefon titremeye başlıyor. Ekranda tek bir kelime yanıp sönüyor: Savcı.']],
       next: 'a0' },
 
-    g1ara: { set: 'ofis', mood: 'gece', lines: [
-      [N, 'Mesai bitti. On ikinci kat boşalıyor. Kulaklığını çıkarıyorsun. Masanı topluyorsun. Gözlerin, her zamanki gibi, başkasının masasında.']],
-      ipucu: 'Çağrı merkezinde herkes kulaklığına bakar. Sen pencereye, cama ve kolona bak.',
-      oyun: { tur: 'ara', soru: 'Mesai sonu. Masanı topla, etrafa bak.', gerek: 2, hak: 3,
-        noktalar: [
-          { yer: 'cam_oda', ad: 'Serkan Bey’in cam bölmesi', t: 'Camın ardında Serkan Bey’in tableti açık kalmış. Bir dosya adı: “Kampanya_65üstü.” İmleç yanıp sönüyor.' },
-          { yer: 'saksi', ad: 'Duru’nun saksısı', t: 'Duru’nun saksısında bir post-it: “Sesini değiştir, gülümse, yine de gülümse.” Altında bir tiyatro bileti, yarım yırtılmış.' },
-          { yer: 'kolon', ad: 'Beton kolon', t: 'Kolonda bir pano: “Ortalama çağrı süresi: üç dakika elli.” Senin adının yanında kırmızı bir nokta. Bugün yedi dakika konuştun.' },
-          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Aşağıda metrobüs kuyruğu. Yüzlerce siyah çanta. Hepsi birbirine benziyor. Bunu aklına yazmıyorsun. Yazman gerekirdi.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda bir kulaklık süngeri. Kimin olduğu belli değil. Çağrı merkezinde süngerler sahipsizdir.' },
-          { yer: 'buyuk_saksi', ad: 'Büyük saksı', bos: true, t: 'Plastik bir ficus. Yapraklarında toz. Altı yıldır kimse sulamamış, o yüzden hâlâ yaşıyor.' }],
-        sonucMetni: { tamam: 'Bir dosya adı, bir post-it, kırmızı bir nokta. Asansöre yürürken üçü birden kafanda dönüyor.', eksik: 'Temizlik görevlisi ışıkları söndürüyor. “Hadi” diyor. “Metrobüs kaçar.”' } },
-      choices: [
-        { t: 'Mesai sonu masanı topladın, etrafa baktın.', to: 'a0e', sonuc: 'tamam', adim: 'c1_canta.masa' },
-        { t: 'Masanı aceleyle topladın.', to: 'a0e' }] },
-
-    g1kuzey: { set: 'sokak', mood: 'gece', on: ['kuzey'], tepki: [
-      { satir: 3, secenekler: [{ t: 'Çok güzel bir iş.', y: 1, ifade: 'gulumse', cevap: 'Güzel değil. Gölge işi.' }, { t: '(gül)', y: 0, ifade: 'kahkaha' }, { t: 'Garip bir iş.', y: -1, cevap: 'Garip. Ama birinin yapması lazım.' }] },
-      { satir: 9, secenekler: [{ t: 'Bence yakışmış.', y: 1, ifade: 'utangac', cevap: 'Gölgen de güzel.' }, { t: '(sus)', y: 0 }, { t: 'Bu bir iltifat mı?', y: -1, ifade: 'saskin', cevap: 'Işıkçı iltifatı. Biraz teknik.' }] }], lines: [
-      [N, 'Kauçuk ağacının bir yaprağı Kuzey’in kulağına değiyor. Kuzey yaprağı nazikçe kenara itiyor. Yaprak geri geliyor.'],
-      ['kuzey', 'Bu ağaç da babaanneme benziyor. Ne kadar itersen o kadar geri geliyor.'],
-      [N, '“Ne iş yapıyorsun?” diyorsun. Metrobüs bir virajda yatıyor, ikiniz aynı direğe tutunuyorsunuz.'],
-      ['kuzey', 'Dizi setinde ışıkçıyım. Oyuncuların yüzüne ışık değil, gölge koyarım. Işığı herkes koyar. Gölgeyi doğru yere koymak zor.'],
-      [N, '“Benim yüzüme nereden gölge koyardın?” diyorsun. Neden sorduğunu sen de bilmiyorsun.'],
-      ['kuzey', 'Sol yanağına. Yorgunsun ama göstermek istemiyorsun. Gölge bunu söylerdi. Sen söylemezdin.'],
-      [N, 'Bir an konuşmuyorsun. Metrobüsün camında yüzün yansıyor. Sol yanağında, gerçekten de, bir gölge var.'],
-      ['kuzey', 'Pardon. Meslek hastalığı. Herkese bakıp gölgesini düşünüyorum. Kauçuk ağacının gölgesi bile var aklımda.'],
-      [N, '“Ben de herkesi sesinden tanırım” diyorsun. “Çağrı merkezi. Bir “alo”dan yaşını, şehrini, korkusunu bilirim.”'],
-      ['kuzey', 'O zaman benim sesimden ne anladın? Dürüst ol.'],
-      [N, '“Yorgunsun” diyorsun. “Bir de biri için korkuyorsun. Yaşlı biri. Telefonunu iki dakikada bir kontrol ediyorsun.”'],
-      ['kuzey', 'Babaannem. Doğru. Gölgesiz bir cümle oldu bu. Tebrik ederim.']],
-      next: 'a1c' },
-
-    g1sira: { set: 'kafe', mood: 'gece', lines: [
-      [N, 'Büfenin floresanında ıslak çantaya bakıyorsun. Fermuarı aynı, rengi aynı, ama sapında gri bir bant var. Bu senin çantan değil. Ne zaman karıştı?']],
-      ipucu: 'Duraktan başla. Ağaç, fren, mandalinalar. Çantalar en son yere düştü.',
-      oyun: { tur: 'sira', soru: 'Çantalar ne zaman karıştı? Akşamı sırayla hatırla.', hata: 3, kartlar: [
-        'Durakta Kuzey’in yanında bekledin', 'Kauçuk ağacının yaprağı yüzüne değdi', 'Köprüde sert bir fren', 'Mandalinalar yere saçıldı', 'İki çanta yere düştü, aynı anda kaldırıldı'],
-        sonucMetni: { dogru: 'Mandalinalar. Eğildin, bir çanta aldın. Kuzey de eğildi, bir çanta aldı. Gri bant onun.', yanlis: 'Akşam bir mandalina gibi dağıldı. Ama çanta hâlâ senin değil.' } },
-      choices: [
-        { t: 'Çantaların ne zaman karıştığını hatırladın.', to: 'a3', sonuc: 'dogru', adim: 'c1_canta.an' },
-        { t: 'Akşamı karıştırdın.', to: 'a3' }] },
-
     a0: { set: 'ofis', mood: 'gece', bolum: 'Bölüm 1 · Söğütlüçeşme’ye Kadar Ayakta', on: ['duru', 'serkan'], lines: [
-      [N, 'Saat on sekiz yirmi beş. Mecidiyeköy. On dokuz katlı bir plazanın on ikinci katı.'],
-      [N, 'Yüz yirmi masa, yüz yirmi kulaklık, yüz yirmi kere aynı cümle: “Kargoyol Müşteri Hizmetleri, size nasıl yardımcı olabilirim?”'],
-      [N, 'Kulaklığın kulağını ısıtmış. Bugün yüz kırk yedi çağrı. Kırk biri “kargom nerede”, otuzu “kargom neden kapıya gelmedi”, biri “kargocu bana kötü baktı.”'],
-      [N, 'Ekranın köşesinde şirketin sloganı dönüyor: “Kargoyol · Yolunuz Bizim Yolumuz.” Birisi altına kurşun kalemle yazmış: “Maaşımız da sizin maaşınız.”'],
-      [N, 'Senin masan pencereye üç masa uzak. Pencereden metrobüs yolu görünüyor. Kırmızı stop lambaları, bir nehir gibi.'],
-      [N, 'Yan masada Duru. Kulaklığı bir kulağında, öbürü boynunda. Ekranın kenarına bir yapışkan not yapıştırmış: “Sabır. Nefes. İstifa yok.”'],
-      [N, 'Duru bir müşteriyi beklemeye alıyor. Sana dönüyor. Sesini kalınlaştırıyor, takım liderinizin sesi.'],
-      ['duru', 'Arkadaşlar, ortalama görüşme süresi üç dakikanın altına inecek. Gülümseyerek konuşun. Karşı taraf duyar. Gülümseme kulaktan girer.'],
-      [N, 'Arkandan bir öksürük. Duru’nun yüzü donuyor. Serkan Bey. Takım lideri. Lacivert kravat, elinde bir tablet, tabletin üstünde kırmızı rakamlar.'],
-      ['serkan', 'Çok güzel taklit Duru. Ama ortalaman dört dakika on iki saniye. Taklit süreyi kısaltmıyor.']],
+      [N, 'Beş saat önce, Mecidiyeköy’de on dokuz katlı bir plazanın on ikinci katındasın. Kargoyol’un çağrı merkezi; yüz yirmi masa, yüz yirmi kulaklık, pencereye üç masa uzakta bir sen.'],
+      [N, 'Yan masada Duru kulaklığını bir kulağına kaydırmış, monitörüne yapışık post-it’e bir şey yazıyor. Post-it’te üç kelime var: “Sabır. Nefes. İstifa yok.”'],
+      ['duru', 'Bugün bir amca beni kızı sandı, yarım saat okulunu anlattı. Ortalamam patladı. Serkan Bey’in yüzünü görmen lazım.'],
+      [N, 'Takım liderin Serkan Bey cam bölmesinden çıkıp sıraların arasında yürüyor. Elinde tablet; ekranda yeşil ve kırmızı rakamlar.'],
+      ['serkan', 'Arkadaşlar, ortalama görüşme süresi üç dakika elli. Hedef iki buçuk. Müşteriyle sohbet etmiyoruz, sorunu çözüp kapatıyoruz.'],
+      ['serkan', 'Senin ortalaman da üç elli, biliyorsun. Son çağrını kısa tut, rekor kır.']],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Gördüm yüzünü.', y: 1, cevap: 'Kırmızı. Tablet gibi.' }, { t: '(gül)', y: 0 }, { t: 'Kısa tutsaydın.', y: -1, cevap: 'Sen de mi Serkan oldun?' }] }],
       next: 'a0b' },
 
-    a0b: { set: 'ofis', mood: 'gece', on: ['serkan', 'duru'], tepki: [{ satir: 0, secenekler: [{ t: 'Gülümsüyorum zaten.', y: 1, ifade: 'gulumse', cevap: 'Daha geniş. Dişler görünsün.' }, { t: '(tablete bak)', y: 0 }, { t: 'Karşı taraf yaşlı ama.', y: -1, cevap: 'Yaşlı da üç dakika.' }] }], lines: [
-      ['serkan', 'Senin ortalaman da üç dakika elli. Bugün son çağrın. Bir rekor kır bari. İki buçuk. Ben de müdüre güzel bir tablo gönderirim.'],
-      [N, 'Serkan Bey tablete bir şey yazıyor. Kırmızı bir rakam yeşile dönmüyor. Gidiyor. Kravatı her adımda bir sağa, bir sola.'],
-      [N, 'Duru sandalyesini sana yaklaştırıyor. Fısıltıyla: “Kravatına bir gün bekleme müziği bağlayacağım.”'],
-      [N, 'Kulaklığında bir bip. Son çağrı. Ekranda bir isim: “Nevin Hanım · 78 yaş · Teslim edilmeyen gönderi.”'],
-      [N, 'Ekranın köşesinde bir sayaç başlıyor. Sıfır, sıfır, bir. Sıfır, sıfır, iki.']],
-      next: 'a0c' },
-
-    a0c: { set: 'ofis', mood: 'gece', on: ['duru'], lines: [
-      [N, '“Alo? Kızım? Oğlum? Kimsin sen?” Titrek bir ses. Arkada bir televizyon, bir de bir kanarya.'],
-      [N, 'Nevin Hanım’ın torununa gönderdiği kazak bir haftadır Ankara’ya gitmiyor. Kendisi örmüş. Yeşil. Bir kolu öbüründen kısa olmuş, olsun.'],
-      [N, 'Ekranda gönderi duruyor. Aktarma merkezinde, raf numarası belli. Yarın yola çıkacak. Bunu söylemek on beş saniye.'],
-      [N, 'Ama Nevin Hanım bir şey daha söylüyor. “Torunum askerde. Kazağı kokusu çıkmasın diye lavanta kesesiyle koydum. Kese de gider mi kızım, oğlum? Lavantayı çıkarmazlar değil mi?”'],
-      [N, 'Nevin Hanım bir de kazağın rengini anlatıyor. “Haki yeşil olacaktı” diyor. “Mağazada çimen yeşili vardı. Askerde göze batar mı acaba? Komutanı kızar mı?”'],
-      [N, 'Sayaç: bir dakika kırk. Serkan Bey’in tableti cam bölmenin arkasında parlıyor.'],
-      [N, 'Duru kendi ekranının arkasından sana bakıyor. Bir kaşını kaldırıyor. Ne yapacaksın?']],
-      ipucu: 'Üç dakikalık bir kural ve yetmiş sekiz yaşında bir ses. Hangisine göre konuştuğun, bir gün bu sesin seni hatırlayıp hatırlamayacağını belirler.',
+    a0b: { set: 'ofis', mood: 'gece', on: ['duru', 'serkan'], lines: [
+      [N, 'Saat altıyı yirmi beş geçe son çağrın düşüyor. Kulaklıkta titrek bir ses, arkada bir televizyon ve bir kanarya.'],
+      [N, '“Alo? Kızım mı, oğlum mu? Kimsin sen?” Nevin Hanım, yetmiş sekiz yaşında, Moda. Torununa yolladığı lavanta kokulu kazak üç gündür yoldaymış.'],
+      [N, 'Kargo yarın gidecek; bunu söyleyip kapatmak otuz saniye sürer. Ama Nevin Hanım kanaryasının adını söylemek istiyor, torununun boyunu, kazağın rengini.'],
+      [N, 'Serkan Bey’in tableti cam bölmede bir kez öttü. Duru sana bakıp başını iki yana sallıyor: kapatma, der gibi.']],
+      ipucu: 'Bir teyzeyle kaç dakika konuştuğun bir gün senin sesini tanıyıp tanımayacağını belirler.',
       choices: [
-        { t: 'Metne dön. “Gönderiniz yarın yola çıkacak, başka bir isteğiniz var mı?” Kapat.', to: 'a0d', set: 'cagri_kisa', guven: { duru: -1 } },
-        { t: 'Lavantayı konuş. Torunu sor. Sayaca bakma.', to: 'a0d', set: 'cagri_uzun', adim: 'c1_canta.cagri', guven: { duru: +1 } }] },
+        { t: 'Metne dön: “Gönderiniz yarın yola çıkacak. Başka bir isteğiniz var mı?”', to: 'a0c', set: 'k1_cagri_kisa', guven: { duru: -1 },
+          buyuk: 'Nevin Hanım’ın çağrısını kısa kestin.' },
+        { t: 'Sayaca bakma. Kanaryayı, torunu, kazağı sor.', to: 'a0c', set: 'k1_cagri_uzun', adim: 'c1_canta.cagri', guven: { duru: +1, sabahat: +1 },
+          buyuk: 'Nevin Hanım’la yedi dakika konuştun. Kanaryasının adını öğrendin.' }] },
 
-    a0d: { set: 'ofis', mood: 'gece', on: ['duru', 'serkan'], lines: [
-      [N, '“Başka bir isteğiniz var mı?” Nevin Hanım bir an susuyor. “Yok kızım, oğlum. Yok. Sağ ol.” Hat kapanıyor. Sayaç: iki dakika on bir saniye. Yeşil.', 'cagri_kisa'],
-      [N, 'Ekranda bir bildirim: “Tebrikler! Günün en kısa son çağrısı.” Yanında bir kupa simgesi. Duru ekranına dönüyor. Bir şey demiyor.', 'cagri_kisa'],
-      [N, 'Lavantayı konuşuyorsunuz. Torununu. Askerde, Kars’ta, soğukta. Nevin Hanım gülüyor. “Sen de üşüme kızım, oğlum” diyor. “Çorap giy.”', 'cagri_uzun'],
-      [N, 'Sayaç: yedi dakika kırk iki saniye. Kırmızı. Kırmızının yanında bir ünlem. Cam bölmenin arkasında Serkan Bey’in kaşları birleşiyor.', 'cagri_uzun'],
-      [N, 'Duru masasının altından elini uzatıyor. Avucunda bir lokum. Fıstıklı. “Sabır lokumu” diyor. “Bugün hak ettin.”', 'cagri_uzun'],
-      [N, 'Kulaklığı çıkarıyorsun. Kulağın sıcak. Yüz yirmi masa aynı anda boşalıyor. Sandalyeler, montlar, asansör kuyruğu.'],
-      [N, 'Ekranında bir anket beliriyor, otomatik: “Müşterimiz görüşmeyi beş üzerinden kaç puanla değerlendirdi?” Nevin Hanım puan vermemiş. Yaşlılar hiç puan vermez. Telefonu kapatıp gider, bir şey diledikleri için teşekkür ederler.'],
-      ['serkan', 'Yarın dokuzda herkes yerinde. Yarın bir denetim var. Merkezden. Bir şey sorarlarsa “müşteri memnuniyeti” deyin. Başka bir şey demeyin.'],
-      [N, 'Siyah sırt çantanı omzuna alıyorsun. İçinde laptopun, şirket kartın, bir de anneannenden kalma bir lokum kutusu. Bugün öğlen yemeğin oydu.']],
-      next: 'g1ara' },
+    a0c: { set: 'ofis', mood: 'gece', on: ['duru', 'serkan'], lines: [
+      [N, 'Nevin Hanım bir an susup “Yok kızım, oğlum, sağ ol” diyor. Hat kapanıyor. Sayaç kırk bir saniye gösteriyor; Serkan Bey cam bölmeden başparmağını kaldırıyor.', 'k1_cagri_kisa'],
+      [N, 'Kanaryanın adı Paşa. Torun bu yıl üniversiteye başlamış, kazak mor. Yedi dakika kırk iki saniye sonra Nevin Hanım “Allah razı olsun” diyerek kapatıyor.', 'k1_cagri_uzun'],
+      ['serkan', 'Yedi dakika mı? Bu bir müşteri hizmeti, terapi değil. Yarın konuşacağız.', 'k1_cagri_uzun'],
+      [N, 'Duru kulaklığını çıkarıp sandalyesine yaslanıyor. “Bir gün o teyzeler bizi arayıp teşekkür edecek” diyor. “O gün Serkan Bey’e bir tablet daha alırız.”']],
+      next: 'a0s' },
 
-    a0e: { set: 'ofis', mood: 'gece', on: ['serkan', 'cuneyt'], tepki: [{ satir: 5, secenekler: [{ t: 'İyi akşamlar.', y: 1, ifade: 'gulumse', cevap: 'Size de. Kolay gelsin.' }, { t: '(başını salla)', y: 0 }, { t: '(kulaklığını tak)', y: -1 }] }], lines: [
-      [N, 'Asansör kuyruğu. Altı asansör, üçü bozuk, biri yalnızca yöneticilere. Kalan ikisi her katta duruyor.'],
-      [N, 'Sonunda biri geliyor. İçine on iki kişi sığıyor. On üç kişi biniyorsunuz. Serkan Bey de. Tableti göğsüne bastırmış.'],
-      [N, 'Asansör inerken dokuzuncu katta duruyor. Kapı açılıyor. Koridorun sonunda cam bir kapı, cam kapının üstünde bir tabela: “Netiş Çağrı Hizmetleri.”'],
-      [N, 'İçeri bir adam biniyor. Kırklarının sonu. Kömür grisi takım, ince kravat, saçlarının kenarı kırlaşmış. Kolonyası asansörü dolduruyor. Limon.'],
-      [N, 'Adam Serkan Bey’e kısa bir baş selamı veriyor. Serkan Bey de ona. Tanışıyorlar ama konuşmuyorlar. İki yabancı gibi. Çok iyi tanışan iki yabancı gibi.'],
-      ['cuneyt', 'İyi akşamlar. Kolay gelsin hepinize. Bu saatte çıkan herkes kahramandır.'],
-      [N, 'Sesi çok düzgün. Çok kibar. Bir radyo spikerinin sesi gibi, her kelime yerine oturuyor.'],
-      [N, 'Zemin kat. Adam önce iniyor. Turnikeden geçerken kartını okutmuyor. Güvenlik görevlisi ona kapıyı kendisi açıyor.'],
-      [N, 'Serkan Bey adamın arkasından bakıyor. Sonra sana. “Dokuzuncu kat yeni kiracı” diyor, sormadığın halde. “Bizim gibi. Çağrı merkezi. Rakip değil. Komşu.”']],
+    a0s: { set: 'ofis', mood: 'gece', on: ['serkan'], lines: [
+      [N, 'Serkan Bey seni cam bölmesine çağırıyor. Masasında dört yaşında bir kızın fotoğrafı ve bir banka zarfı var; zarfın köşesinde “kredi” yazıyor.'],
+      ['serkan', 'Bak, sana bir şey diyeceğim. Altmış beş yaş üstü müşterilerle iyi anlaşıyorsun. Bunu herkes beceremez. Teyzeler seni seviyor.'],
+      ['serkan', 'Yeni bir kampanya geliyor, yaşlı müşterilere özel. Belki seni oraya veririm. Ortalaman da düzelir, kimse saymaz.'],
+      [N, 'Serkan Bey bunu söylerken ekranındaki bir dosyayı küçültüyor. Gözü bir an kapıya, bir an sana kayıyor.']],
+      ipucu: 'Serkan Bey sana bir kapı aralıyor. O kapının ardında ne olduğunu henüz bilmiyorsun.',
+      choices: [
+        { t: '“Olur Serkan Bey. Teyzelerle konuşmayı severim.”', to: 'g1ara', set: 'serkan_evet', guven: { duru: -1 } },
+        { t: '“Ne kampanyası? Ne satacağız onlara?”', to: 'g1ara', set: 'serkan_soru', guven: { rustem: +1 } }] },
+
+    g1ara: { set: 'ofis', mood: 'gece', lines: [
+      [N, 'Mesai bitti; on ikinci kat boşalıyor. Kulaklığını çıkarıp masanı topluyorsun. Gitmeden etrafa bir göz atıyorsun.']],
+      ipucu: 'Bir takım liderinin masasında ne açık kalır, bir arkadaşın masasında ne yazılıdır, bir kolonda ne asılıdır.',
+      oyun: { tur: 'ara', soru: 'Mesai sonu masanı topla, etrafa bak.', gerek: 2, hak: 3,
+        noktalar: [
+          { yer: 'cam_oda', ad: 'Serkan Bey’in cam bölmesi', t: 'Serkan Bey’in ekranı açık kalmış. Masaüstünde bir dosya: “Kampanya_65üstü.xlsx.” Kampanya mı, liste mi, anlamıyorsun.' },
+          { yer: 'saksi', ad: 'Duru’nun saksısı', t: 'Duru’nun saksısının dibinde yarım yırtılmış bir tiyatro bileti. “Hamlet, öğrenci gösterisi, 2019.” Arkasında “sonra” yazıyor.' },
+          { yer: 'kolon', ad: 'Beton kolon', t: 'Kolonda asılı bir afiş: “Ortalama görüşme süresi: 3:50. Hedef: 2:30. Gülümseyin, sesinizden anlaşılır.”' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencereden Mecidiyeköy’ün trafiği görünüyor. Kırmızı stop lambaları köprüye kadar uzanıyor.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda bir kahve lekesi. Biri üstüne “Duru değil” yazan bir post-it yapıştırmış.' },
+          { yer: 'buyuk_saksi', ad: 'Büyük saksı', bos: true, t: 'Büyük saksıda plastik bir ficus. Yaprağında “Sulamayın, gerçek değil” yazıyor.' }] },
+      choices: [
+        { t: 'Masanı topladın, etrafa baktın.', to: 'a0e', sonuc: 'tamam', adim: 'c1_canta.masa', set: 'g1_masa_tamam' },
+        { t: 'Masanı aceleyle topladın.', to: 'a0e', set: 'g1_masa_yarim' }] },
+
+    a0e: { set: 'ofis', mood: 'gece', on: ['cuneyt', 'duru'], lines: [
+      [N, 'Asansör kuyruğu. Altı asansörden üçü bozuk, biri yalnızca yöneticilere. Kalan ikisi her katta duruyor.'],
+      [N, 'Kabine sığışıyorsunuz. Önünde kömür grisi takımlı, kırlaşmış şakaklı bir adam var; limon kolonyası kokuyor. Dokuzuncu katın düğmesine basılı.'],
+      ['cuneyt', 'Uzun bir gün mü? Yüzünüzden belli. Kulaklığın izi kalmış kulağınızda.'],
+      [N, 'Sesi alçak, kibar, bir radyo spikeri gibi. Dokuzuncu katta kapı açılıyor; cam kapının üstünde “Netiş Çağrı Hizmetleri” yazıyor.'],
+      ['cuneyt', 'İyi akşamlar. Kendinize iyi bakın. İnsanlar telefonda ne kadar yorulduğunuzu bilmez.'],
+      [N, 'Kapı kapanıyor. Duru kulağına eğilip “Bu adamın sesi radyodan çıkmış gibi” diyor. “Ben bu sesi bir yerden tanıyorum.”']],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Belli mi?', y: 0, cevap: 'Bellidir. Hepimizde belli.' }, { t: '(gülümse)', y: 0 }, { t: 'Siz de mi çağrı?', y: 0, cevap: 'Bir nevi. Başka bir hat.' }] }],
+      next: 'a0d' },
+
+    a0d: { set: 'sokak', mood: 'gece', on: ['duru'], lines: [
+      [N, 'Plazanın önünden durağa yürüyorsunuz. Duru montunun fermuarını çenesine kadar çekmiş, ellerini cebine sokmuş.'],
+      ['duru', 'Serkan Bey ne dedi sana? Dur, söyleme. Tahmin edeyim.'],
+      [N, 'Duru bir anda omuzlarını dikleştiriyor, sesini kalınlaştırıyor ve Serkan Bey oluyor: “Arkadaşlar, müşteriyle sohbet etmiyoruz.” Aynı ton, aynı burun sesi.'],
+      ['duru', 'Tiyatro okulunda bir yıl okudum. Sonra kira geldi, Kargoyol geldi. Ama sesler kaldı. Bütün müdürlerin sesini yapabilirim, bir de teyzelerin.'],
+      [N, 'Sonra bir teyzenin sesine geçiyor, titrek ve tatlı: “Kızım, oğlum, kargom nerede?” Durakta iki kişi dönüp bakıyor.']],
+      tepki: [{ satir: 3, secenekler: [{ t: 'Neden bıraktın?', y: 1, cevap: 'Bırakmadım. Ara verdim.' }, { t: '(alkışla)', y: 1 }, { t: 'Serkan duymasın.', y: 0, cevap: 'Duysun. Kendini tanımaz bile.' }] }],
       next: 'a1' },
+
     a1: { set: 'sokak', mood: 'gece', on: ['kuzey', 'duru'], lines: [
-      [N, 'Mecidiyeköy metrobüs durağı. Saat yedi. İstanbul’un yarısı bir köprünün üstüne sığmaya çalışıyor.'],
-      [N, 'Turnikede bip sesi. Bip. Bip. Bip. Bir kartın bakiyesi yetmiyor, arkadaki dört kişi aynı anda iç çekiyor.'],
-      [N, 'Duru seninle peronda. Onun yönü Avcılar. Seninki Söğütlüçeşme. Ayrılmadan önce elindeki simidi ikiye bölüyor. “Yarın denetim” diyor. “Ben hasta olabilirim. Bil.”'],
-      [N, 'Duru’nun metrobüsü geliyor. Kapılar açılıyor. Duru içeri itiliyor, kendi isteğiyle değil. Camdan el sallıyor. Gidiyor.'],
-      [N, 'Yanında bir adam. Otuzlarında. Siyah bir sırt çantası, seninkinin aynısı. Askısının birine gri bir bant dolanmış. Telefonla konuşuyor, sesi gergin.'],
-      ['kuzey', 'Babaanne, kimseye kapıyı açmıyorsun. Kim olursa. Savcı da olsa, vali de olsa. Ben geliyorum. Kırk dakika. Hayır, çantayı götürmüyorum, bende. Bende diyorum.'],
-      [N, 'Adam telefonu kapatıyor. Gözleri bir an seninle karşılaşıyor. Kırmızı, uykusuz gözler. Alnında bir ter damlası, kasım ayında.']],
-      ipucu: 'Bir yabancı, bir telefon, bir siyah çanta. Ona nasıl baktığın, bu adamın yüzünü bu gece bir kapıda hatırlayıp hatırlamayacağını belirleyebilir.',
+      [N, 'Mecidiyeköy metrobüs durağı, saat yedi. İstanbul’un yarısı aynı köprüye sığmaya çalışıyor. Duru Zincirlikuyu’da inecek, sen Söğütlüçeşme’ye kadar ayaktasın.'],
+      [N, 'Önünde, kuyrukta, otuzlarında, gri ceketli bir adam telefonla konuşuyor. Omzunda seninkinin aynısı siyah bir çanta var; parmağında gri bir bant sarılı.'],
+      ['kuzey', 'Babaanne, kimseye açma. Savcı mı dedin? Hangi savcı? Ben geliyorum, kimseye bir şey verme. Tamam mı? Söz ver.'],
+      [N, 'Adam telefonu kapatıp bir an gözlerini kapatıyor. Sonra fark ediyor ki ona bakıyorsun.']],
+      ipucu: 'Bir yabancıya söylediğin ilk cümle, onun sana ikinci kez bakıp bakmayacağını belirler.',
       choices: [
         { t: 'Gülümse. “Babaanneler zordur.”', to: 'a1b', set: 'durak_gulumse', guven: { kuzey: +1 } },
         { t: '“Bir sorun mu var? Savcı mı dediniz?”', to: 'a1b', set: 'durak_sor', guven: { kuzey: +1, sabahat: +1 } },
-        { t: 'Kulaklığını tak. Bir şarkı aç. İstanbul’u kapat.', to: 'a1b', set: 'durak_kulaklik' }] },
+        { t: 'Kulaklığını tak. Bir şarkı aç.', to: 'a1b', set: 'durak_kulaklik' }] },
 
-    a1b: { set: 'sokak', mood: 'gece', on: ['kuzey'], tepki: [{ satir: 0, secenekler: [{ t: 'Benimki de gümüş.', y: 1, ifade: 'gulumse', cevap: 'Hepsi gümüş. Bizimki altın.' }, { t: '(başını salla)', y: 0 }, { t: 'Tanışıyor muyuz?', y: -1, cevap: 'Yok. Pardon. Yorgunum.' }] }], lines: [
-      ['kuzey', 'Babaannem kendini otuz yaşında sanıyor. Ben de onu yetmiş dört. Hangimiz haklı, bilmiyorum.'],
-      [N, 'Adam bunu sana mı söyledi, kendine mi, belli değil. Bir an gülümsüyor. Yorgun bir gülümseme. Sonra telefonuna dönüyor.', 'durak_gulumse'],
-      [N, 'Adam sana bakıyor. Bir saniye düşünüyor. “Savcı değil” diyor. “Savcı olsa iyiydi.” Başka bir şey söylemiyor. Çantasının askısını sıkıyor.', 'durak_sor'],
-      [N, 'Kulağında bir şarkı. Adamın dudakları kıpırdıyor, ne dediğini duymuyorsun. Bir şey soruyor sanki. Sen başını sallıyorsun. Ne için salladığını bilmeden.', 'durak_kulaklik'],
-      [N, 'Metrobüs geliyor. Söğütlüçeşme. Kapılar açılıyor ve kalabalık bir dalga gibi seni içeri taşıyor. Adam da aynı dalgada.'],
-      [N, 'İçerisi bir konserve. Bir kolun bir yabancının omzunda. Bir yabancının şemsiyesi senin ayakkabında. Sırt çantanı çıkarıp ayaklarının arasına koyuyorsun. Herkes öyle yapıyor.'],
-      [N, 'Adam da çantasını indiriyor. Ayaklarının dibine. Seninkinin yanına. İki siyah çanta, yan yana, bir metrobüs zemininde.']],
+    a1b: { set: 'sokak', mood: 'gece', on: ['kuzey'], lines: [
+      ['kuzey', 'Babaannem kendini otuz yaşında sanıyor, ben de onu yetmiş dört. Hangimiz haklıyız, bilmiyorum.', 'durak_gulumse'],
+      ['kuzey', 'Biri onu arıyor, savcıyım diyor. Babaannem inanıyor. Ben inanmıyorum ama ne yapacağımı da bilmiyorum.', 'durak_sor'],
+      [N, 'Kulaklığında bir şarkı başlıyor. Adam bir an sana bakıp başını çeviriyor. Metrobüs geliyor ve ikiniz de aynı kapıdan biniyorsunuz.', 'durak_kulaklik']],
       next: 'a1d' },
 
-    a1d: { set: 'sokak', mood: 'gece', on: ['kuzey'], tepki: [{ satir: 3, secenekler: [{ t: 'Bant iyi fikir.', y: 1, ifade: 'gulumse', cevap: 'Işıkçılar her şeyi bantlar.' }, { t: '(cama bak)', y: 0 }, { t: 'Telefonunuz çalıyor.', y: -1, cevap: 'Biliyorum. Açmıyorum.' }] }], lines: [
-      [N, 'Metrobüsün içi. Bir adam kucağında dev bir kauçuk ağacıyla. Yaprakları üç kişinin yüzünde. Kimse bir şey demiyor. Ağaç da demiyor.'],
-      [N, 'Bir öğrenci ayakta ders çalışıyor. Bir eliyle tutamak, öbüründe fotokopi. “Mitokondri hücrenin enerji santralidir” diye fısıldıyor. Üç kere.'],
-      [N, 'Yanındaki adamın çantası ayağına değiyor. Askısındaki gri bant. Bant iki kat sarılmış, kopmuş bir tokanın yerine. Özenli bir tamir.'],
-      ['kuzey', 'Askı koptu geçen hafta. Setten bant aldım. Bant her şeyi tutar. Bir askıyı, bir dekoru, bir aileyi.'],
-      [N, 'Adamın telefonu yine titriyor. Ekranda bir kelime görüyorsun, istemeden: “Babaanne.” Adam açmıyor. Telefonu ters çeviriyor.'],
-      [N, 'Camın dışında Boğaz. Köprünün ışıkları mor, sonra yeşil, sonra mor. Aşağıda bir vapur, ışıkları suda kırık kırık.'],
-      [N, 'Köprünün ortasında metrobüs yavaşlıyor. Önde bir şey var. Bir kaza ya da bir yavaşlık. İstanbul’da ikisi aynı şey.']],
-      next: 'g1kuzey' },
+    a1d: { set: 'sokak', mood: 'gece', on: ['kuzey'], lines: [
+      [N, 'Metrobüsün içinde bir adam kucağında dev bir kauçuk ağacı taşıyor. Yapraklar üç kişinin yüzüne değiyor; biri gri ceketli adamın yanağına.'],
+      [N, 'Adam yaprağı nazikçe kenara itip sana dönüyor. “Kuzey” diyor. “Dizi setinde ışıkçıyım. Gölgelerle uğraşırım.” Sol yanağında yaprağın gölgesi duruyor.'],
+      ['kuzey', 'Mesela şu an sol yanağımda bir gölge var, değil mi? Söyleme, biliyorum. Mesleki hastalık.']],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Var, evet.', y: 1, cevap: 'Biliyordum. Kauçuk ağacı.' }, { t: '(gölgeye bak)', y: 0 }, { t: 'Gölge mi? Görmedim.', y: -1, cevap: 'Kimse görmez. Ben görürüm.' }] }],
+      next: 'a1c' },
+
     a1c: { set: 'sokak', mood: 'gece', on: ['kuzey'], lines: [
-      [N, 'Sonra birden fren. Sert. Bütün metrobüs öne doğru bir adım atıyor.'],
-      [N, 'Önündeki yaşlı bir kadının pazar arabası devriliyor. Mandalina. Yüzlerce mandalina. Metrobüsün zemininde turuncu bir halı.'],
-      [N, 'Herkes eğiliyor. Sen de. Adam da. Mandalinalar ayakkabıların arasında, koltukların altında, bir çocuğun kucağında.'],
-      [N, 'Yaşlı kadın “Kızım, oğlum, bırakın” diyor. Kimse bırakmıyor. Bir öğrenci üç mandalinayı birden yakalıyor. Bir amca bir tanesini soyup yiyor. Kadın amcaya bakıyor. Amca omuz silkiyor.'],
-      [N, 'Altunizade. Kapılar açılıyor. Adam başını kaldırıyor, tabelaya bakıyor. “Benim durak!” Çantayı kapıyor. Bir siyah çanta. İniyor. Kalabalığın içinde kayboluyor.'],
-      [N, 'Mandalinaların ortasında sen kalıyorsun. Bir de bir siyah çanta, ayaklarının dibinde. Alıp omzuna atıyorsun.'],
-      [N, 'Çanta biraz ağır. Bugün laptopunu eve getirdin, ondan herhalde. Söğütlüçeşme. Son durak. İniyorsun.']],
+      [N, 'Köprünün ortasında metrobüs sert bir fren yapıyor. Bütün yolcular bir adım öne savruluyor; bir teyzenin pazar arabası devriliyor ve mandalinalar her yere saçılıyor.'],
+      [N, 'Herkes eğiliyor. Senin çantan da Kuzey’inki de yere düşüyor. İkiniz aynı anda uzanıp aynı anda kaldırıyorsunuz, mandalinaların arasından.'],
+      [N, 'Kuzey bir sonraki durakta, Altunizade’de iniyor. Kapı kapanırken el sallıyor. Sen Söğütlüçeşme’ye kadar ayakta, elinde siyah bir çanta.']],
       next: 'a2' },
 
-    a2: { set: 'sokak', mood: 'yagmur', on: [], lines: [
-      [N, 'Söğütlüçeşme. Yağmur başlıyor. İnce, yan yan, İstanbul yağmuru. Şemsiyen çantada. Çantayı açmaya üşeniyorsun.'],
-      [N, 'Yeldeğirmeni’ne yürüyorsun. Duvarlarda grafitiler, bir balina, bir kedi, bir de dev bir göz. Göz seni izliyor gibi.'],
-      [N, 'Bir bakkalın tentesinden su boşalıyor. Bir kedi tentenin altına sığınmış, seni süzüyor. Bir motokurye yanından geçiyor, kaskında bir lamba, sırtında bir pizza.'],
-      [N, 'Telefonun titriyor. Duru’dan bir mesaj: “Metrobüste biri ayağıma bastı, özür diledi, sonra bir daha bastı. Bu şehirde aşk böyle mi başlıyor?”'],
-      [N, 'Gülüyorsun. Cevap yazacakken bir şey fark ediyorsun. Çantanın askısı. Sağ askıda gri bir bant. Senin çantanda bant yok.'],
-      [N, 'Duruyorsun. Yağmurun altında. Bir apartmanın saçağının altına geçiyorsun. Çantanın fermuarına elini götürüyorsun.']],
-      next: 'a2b' },
-
-    a2b: { set: 'kafe', mood: 'gece', on: [], lines: [
-      [N, 'Köşedeki büfe. Tostçu, çaycı, gazeteci, hepsi bir arada. Büfeci Hamdi Abi seni görünce çay bardağını dolduruyor, sormadan.'],
-      [N, 'Çantayı tezgâhın kenarına koyuyorsun. Fermuar. İlk göz.'],
-      [N, 'Laptop yok. Bir rulo gri bant. Bir el feneri. Bir yaka kartı, dizi setlerinin kartı: “Işık · Kuzey A.” Fotoğraf yok, sadece bir barkod.'],
-      [N, 'Hamdi Abi çayı uzatıyor. “Ne o, çanta mı karıştı?” diyor. “Geçen ay da biri şemsiye karıştırdı. Adam evlendi sonra. Şemsiyenin sahibiyle.”'],
-      [N, 'Büyük gözü açmıyorsun. Burada değil. Çayı bir dikişte içiyorsun, dilin yanıyor. Çantayı göğsüne bastırıp çıkıyorsun.'],
-      [N, 'Hamdi Abi arkandan sesleniyor: “Paranı vermedin!” Geri dönüp bir yirmilik bırakıyorsun. Üstünü beklemiyorsun.']],
+    a2: { set: 'sokak', mood: 'yagmur', lines: [
+      [N, 'Söğütlüçeşme’de yağmur başlıyor; ince, yan yan bir İstanbul yağmuru. Şemsiyeni çıkarmak için çantayı açınca elin bir kumaşa değiyor. Senin çantanda kumaş yok.'],
+      [N, 'Fermuarı kapatıp köşedeki büfenin saçağına koşuyorsun. Büfeci Hamdi Abi seni tanıyor; “Çay mı?” diyor, cevap beklemeden koyuyor.'],
+      [N, 'Hamdi Abi gazetesini katlayıp “Bu yağmur gece yarısına kadar sürer” diyor. “Radyo öyle dedi. Radyo hiç doğru söylemez ama bugün söyler.”'],
+      [N, 'Büfenin floresanında çantaya bakıyorsun. Fermuarı aynı, rengi aynı, ama sapında gri bir bant var.']],
       next: 'g1sira' },
 
-    a3: { set: 'ev', mood: 'gece', on: [], lines: [
-      [N, 'Ev. Kırk beş metrekare. Bir kedi yok, bir bitki var, o da yarı ölü. Kapıyı iki kere kilitliyorsun. Hayatında ilk defa.'],
-      [N, 'Çantayı mutfak masasına koyuyorsun. Büyük göz. Fermuar.'],
-      [N, 'İçinde bordo kadife bir kese. Ağır. Kesenin ağzı bir kurdeleyle bağlı. Kurdeleyi çözüyorsun.'],
-      [N, 'Altın. Çeyrek altınlar, yarımlar, tamlar. Kırmızı kurdeleli bilezikler. Burgu, hasır, Trabzon örgü. Mutfak lambasının altında, masanın üstünde, sarı sarı parlıyorlar.'],
-      [N, 'Bir bileziğin iç yüzünde kazınmış bir yazı: “Saadet’e, kırkıncı yılımızda.” Bir çeyreğin üstünde bir diş izi. Biri ısırıp gerçek mi diye bakmış. Gerçek.'],
-      [N, 'Kesenin yanında bir defter. Küçük, kareli, kapağında el yazısıyla: “Yeldeğirmeni Hanımlar Altın Günü · 2017’den beri.” İçinde on iki isim, tarihler, gramlar.'],
-      [N, 'Bir de bir telefon. Eski, tuşlu, kapaklı. Arkasına bir kâğıt bantlanmış. Titrek bir el yazısı, büyük harflerle: “SAVCI BEY ARARSA AÇ.”'],
-      [N, 'Bir an hiçbir şey olmuyor. Kombi tıkırdıyor. Dışarıda yağmur.'],
-      [N, 'Defterin arka kapağına bir dikiş ölçüsü yazılmış, aynı el: “Füsun’un elbisesi · bel 82.” Yanına küçük harflerle eklenmiş: “Yalan. 86.”'],
-      [N, 'Sonra tuşlu telefon çalmaya başlıyor. Eski bir melodi, bir marş gibi. Ekranında tek bir kelime: “SAVCI BEY.”']],
-      ipucu: 'Bir telefon çalıyor ve kimin aradığını yazıyor. Açarsan bir oyuna girersin; açmazsan oyun seni arar.',
+    g1sira: { set: 'kafe', mood: 'gece', lines: [
+      [N, 'Çantaların ne zaman karıştığını bulmak için akşamı baştan düşünüyorsun.']],
+      ipucu: 'Önce durak, sonra ağaç, sonra fren. Çantalar en son, mandalinaların arasında.',
+      oyun: { tur: 'sira', soru: 'Çantaların karıştığı anı sırala.', hata: 3, kartlar: [
+        'Durakta Kuzey’in yanında bekledin.',
+        'Kauçuk ağacının yaprağı yüzüne değdi.',
+        'Köprüde sert bir fren.',
+        'Mandalinalar yere saçıldı.',
+        'İki çanta aynı anda kaldırıldı.'] },
       choices: [
-        { t: 'Aç. Yaşlı bir sesle konuş: “Buyurun Savcı Bey.”', to: 'a3b', set: 'tel_oyna', guven: { duru: +1 } },
-        { t: 'Aç. “Ben bu telefonun sahibi değilim. Çanta karıştı.”', to: 'a3b', set: 'tel_gercek', guven: { sabahat: +1 } },
-        { t: 'Açma. Kendi telefonunla 155’i ara.', to: 'a3b', set: 'tel_155', guven: { rustem: +1 } }] },
+        { t: 'Çantaların ne zaman karıştığını buldun.', to: 'a3', sonuc: 'dogru', adim: 'c1_canta.an', set: 'g1_an_buldu', guven: { kuzey: +1 } },
+        { t: 'Akşamı karıştırdın.', to: 'a3', set: 'g1_an_karisik' }] },
 
-    a3b: { set: 'ev', mood: 'gece', on: [], tel: { ad: 'SAVCI BEY', tur: 'dm' }, lines: [
-      [N, 'Sesini titretiyorsun. Anneannenin sesi. “Buyurun Savcı Bey.” Hattın öbür ucunda kısa bir sessizlik. Sonra çok kibar, çok düzgün bir erkek sesi.', 'tel_oyna'],
-      ['cuneyt', 'Sabahat Hanım, iyi akşamlar. Görüşmemiz kayıt altındadır. Torununuz emanetinizi teslim etmedi. Bu soruşturmayı tehlikeye atıyor. Yarın sabah yeni teslimat noktasını bildireceğim. Kimseye söylemeyin. Torununuza da.', 'tel_oyna'],
-      [N, 'Hat kapanıyor. “Görüşmemiz kayıt altındadır.” Bu cümleyi bugün yüz kere söyledin. Kulaklığınla, Kargoyol adına.', 'tel_oyna'],
-      [N, '“Ben bu telefonun sahibi değilim” diyorsun. Hattın öbür ucunda bir nefes. Sonra çok kibar bir erkek sesi.', 'tel_gercek'],
-      ['cuneyt', 'Anlıyorum. O zaman çok dikkatli dinleyin. Elinizdeki emanet bir terör soruşturmasının delilidir. Görüşmemiz kayıt altındadır. Emaneti saklarsanız suç ortağı sayılırsınız. Sizi yeniden arayacağım.', 'tel_gercek'],
-      [N, 'Hat kapanıyor. Telefonu masaya bırakıyorsun. Elin hafifçe titriyor. “Görüşmemiz kayıt altındadır.” Bu cümleyi bugün yüz kere sen söyledin.', 'tel_gercek'],
-      [N, 'Tuşlu telefon çalmaya devam ediyor. Sen kendi telefonundan 155’i arıyorsun. Bir memur. Anlatıyorsun. Memur dinliyor. Sonra sesi değişiyor.', 'tel_155'],
-      [N, 'Memur seni Dolandırıcılık Büro’ya bağlıyor. Yorgun bir erkek sesi: “Başkomiser Rüstem. Telefonu açmayın. Altına dokunmayın. Yarın sabah dokuzda Vatan’a gelin. Çantayla.”', 'tel_155'],
-      [N, 'Tuşlu telefon bir süre daha çalıyor. Sonra susuyor. Ekranda bir mesaj beliriyor: “SABAHAT HANIM AÇMAMANIZ SORUŞTURMAYI ZORLAŞTIRIR.”', 'tel_155']],
+    a3: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Evin kırk beş metrekare; bir kedi yok, yarı ölü bir bitki var. Kapıyı iki kez kilitleyip çantayı mutfak masasına boşaltıyorsun.'],
+      [N, 'Önce maydanoz çıkıyor, sonra iki demet dereotu. Sonra bordo kadife bir kese. Ağzı kurdeleyle bağlı; içinde çeyrekler, yarımlar, iki bilezik ve bir zarf.'],
+      [N, 'Zarfın üstünde “Saadet’e, kırkıncı yılımızda” yazıyor. Kesenin altında kareli bir defter, onun altında da eski, tuşlu bir telefon.'],
+      [N, 'Telefonun arkasında titrek bir yazı: “SAVCI BEY ARARSA AÇ.” Ve telefon tam o anda titremeye başlıyor. Ekranda tek kelime: Savcı.']],
+      ipucu: 'Bu telefonu nasıl açtığın, karşıdaki adamın seni kim sanacağını belirler.',
+      choices: [
+        { t: 'Aç. Yaşlı bir sesle konuş: “Buyurun Savcı Bey.”', to: 'a3b', set: 'k1_tel_oyna', guven: { duru: +1 },
+          buyuk: 'Savcı Bey’in telefonunu bir teyzenin sesiyle açtın.' },
+        { t: 'Aç. “Ben bu telefonun sahibi değilim. Çanta karıştı.”', to: 'a3b', set: 'k1_tel_gercek', guven: { sabahat: +1 },
+          buyuk: 'Savcı Bey’e çantanın karıştığını söyledin.' },
+        { t: 'Açma. Kendi telefonunla 155’i ara.', to: 'a3b', set: 'k1_tel_155', guven: { rustem: +1 },
+          buyuk: 'Savcı Bey’in telefonunu açmayıp polisi aradın.' }] },
+
+    a3b: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Sesini titretiyorsun; anneannenin sesi. Hattın öbür ucunda kısa bir sessizlik oluyor, sonra kibar, ezberlenmiş bir ses başlıyor.', 'k1_tel_oyna'],
+      [N, '“Sabahat Hanım, görüşmemiz kayıt altındadır. Altınlar hazır mı? Kuryemiz yarın gelecek.” Bir çağrı merkezi metni gibi; karşılama, doğrulama, kapanış.', 'k1_tel_oyna'],
+      [N, '“Çanta karıştı” diyorsun. Hat bir an susuyor. Sonra aynı kibar ses: “Anlıyorum. Bir dakika bekleyin lütfen.” Bir bekleme müziği başlıyor.', 'k1_tel_gercek'],
+      [N, 'Telefon titremeye devam ediyor. 155’te bir memur seni dinleyip “Yarın Dolandırıcılık Büro’ya gidin” diyor. Sonra tuşlu telefona bir mesaj düşüyor: “Bekliyoruz.”', 'k1_tel_155'],
+      [N, 'Dört nota, sonra yine aynı dört nota. On dördüncü saniyede küçük bir cızırtı, bir hıçkırık gibi. Bu müziği tanıyorsun. Her gün dinliyorsun.', '!k1_tel_155'],
+      [N, 'Kargoyol’un bekleme müziği bu. Aynı nota, aynı hıçkırık. Hat kapanıyor.', '!k1_tel_155']],
       next: 'a3c' },
 
-    a3c: { set: 'ev', mood: 'gece', on: [], lines: [
-      [N, 'Defteri açıyorsun. Kareli sayfalar. On iki kadın. Her ay biri altın alıyor, kalanlar altın getiriyor. Dokuz yıl.'],
-      [N, 'Her ismin yanında küçük bir not. “Füsun · çeyrek · geç getirdi yine.” “Saadet · yarım · torunu doğdu.” “Nermin · bilezik · Allah razı olsun.”'],
-      [N, 'Son sayfa. Bu ayın satırı. “Kasım · Füsun alacak. Kasa: Sabahat.” Altında aynı titrek el yazısı, bu sefer kırmızı kalemle: “Savcı Bey dedi ki emanete vermezsem hepsi gider.”'],
-      [N, 'Bir defter dolusu kadın. Bir kese altın. Bir yaşlı el. Bir de kibar bir ses.'],
-      [N, 'Çantanın yan cebinde bir kâğıt daha. Senin. Sabah çantana koyduğun kargo fişi. Kendi evine gelen bir paketin fişi, adresinle.'],
-      [N, 'Bu çanta senin değil. Ama o fiş senin. Yani o adamın elindeki çanta da senin.'],
-      [N, 'Kendi çantanın içinde neler vardı? Laptop. Şirket kartı. Anneannenin lokum kutusu. Bir de, ön cepte, adresinin yazılı olduğu bir zarf.']],
-      next: 'a3d' },
+    a3c: { set: 'ev', mood: 'gece', on: ['duru'], lines: [
+      [N, 'Kareli defteri açıyorsun. On iki kadının adı, her ayın yanında bir isim ve bir rakam. Yeldeğirmeni Hanımlar Altın Günü. Kasa: Sabahat.'],
+      [N, 'Defterin son sayfasında bir adres var: Huzur Apartmanı, Yeldeğirmeni, üçüncü kat. Bir de bir telefon numarası, altında “Kuzey” yazıyor.'],
+      [N, 'Tuşlu telefonun arama geçmişinde üç günde yirmi üç “Savcı” var. Mesaj kutusunda tek bir mesaj: “Polise giderseniz bilin ki polis de bizim ekipte, hanımefendi.”'],
+      [N, 'Elinde başkasının babaannesinin altınları ve kırk yıllık bir altın günü var. Duru hâlâ çevrimiçi.']],
+      ipucu: 'Duru bir sırrı ilk duyan olmayı sever. Ama bir sırrı taşımak da yorar.',
+      choices: [
+        { t: 'Duru’ya yaz: “Metrobüste çanta karıştı, içinde altın var.”', to: 'a3d', set: 'duru_yaz', guven: { duru: +1 } },
+        { t: 'Kimseye yazma. Defterdeki numarayı ara.', to: 'a3d', set: 'duru_yazma', guven: { kuzey: +1 } }] },
 
-    a3d: { set: 'ev', mood: 'gece', on: ['duru'], tel: { ad: 'Duru', tur: 'dm' }, lines: [
-      [N, 'Duru’ya yazıyorsun. Tek cümle: “Metrobüste çanta karıştı, içinde altın var.”'],
-      ['duru', 'Ne kadar altın? Bir bilezik mi, bir kuyumcu mu? Fotoğraf at. Hayır atma. At. Hayır, sakın atma, telefonlar dinleniyor.'],
-      [N, 'Kesenin fotoğrafını çekiyorsun. Duru’ya gönderiyorsun. Üç nokta. Uzun süre üç nokta.'],
-      ['duru', 'Bu bir altın günü. Annemin de var. Ayda bir toplanırlar, börek yerler, birbirlerinin gelinlerini çekiştirirler, bir kişi altınları alır. Bu, on iki kadının dokuz yılı.'],
-      [N, 'Telefonun “SAVCI BEY ARARSA AÇ” yazan arkasının da fotoğrafını atıyorsun. Duru’nun cevabı bir saniyede geliyor. Tek kelime: “Dolandırıcı.”'],
-      ['duru', 'Annemin arkadaşını da aradılar geçen yıl. Savcıyım dediler. Hesabınız terör soruşturmasında dediler. Kadın bankadan bütün parasını çekti, kapıya gelen bir çocuğa verdi. Çocuk “Allah razı olsun teyzeciğim” dedi, gitti.'],
-      [N, 'Duru bir şey daha yazıyor. Siliyor. Yazıyor. “Kapını kilitle” diyor sonunda. “İki kere. Ben uyumuyorum. Telefon açık.”'],
-      [N, 'Kapını zaten iki kere kilitledin. Üçüncü kere kilitlemeye çalışıyorsun. Kilit üçüncüyü bilmiyor.']],
+    a3d: { set: 'ev', mood: 'gece', on: ['duru'], lines: [
+      [N, 'Duru otuz saniyede cevap veriyor: “NE?” Sonra: “Polise git.” Sonra: “Bekle, önce bana fotoğraf at.” Sonra: “Polise git ama önce fotoğraf.”', 'duru_yaz'],
+      [N, 'Numara çalıyor ama açılmıyor. Telesekreterde bir erkek sesi: “Kuzey. Sette olabilirim. Işıklar yanıyorsa beni arama.”', 'duru_yazma'],
+      [N, 'Saat on bir kırk. Zil çalıyor; bir kez, uzun.']],
       next: 'a4' },
-    a4: { sure: 10, set: 'apartman', mood: 'gece', on: ['kuzey'], lines: [
-      [N, 'Saat on bir kırk. Zil çalıyor. Bir kere. Uzun.'],
-      [N, 'Gözetleme deliği. Merdivenin otomatik ışığı yanık. Sahanlıkta bir adam. Sırılsıklam. Elinde siyah bir sırt çantası. Askıları bantsız.'],
-      [N, 'Kapının dibinde bir an duruyorsun. Elin kilitte. Mutfakta, masanın üstünde, on iki kadının dokuz yılı. Kapının öbür yanında bir nefes sesi.'],
-      [N, 'Metrobüsteki adam. Yüzü yağmurdan ya da terden ıslak. Bir elinde senin çantan, öbüründe telefonu. Telefonun ekranında bir harita.'],
-      ['kuzey', 'Kusura bakmayın. Gece yarısı. Çanta. Sizin çantanız bende. Benimki sizde. Ön cepte bir zarf vardı, adresiniz. Ben açmadım, zarf kendisi açıldı. Yemin ederim.'],
-      [N, 'Adam bir adım geri atıyor. Sahanlığın ışığı sönüyor. Karanlıkta elini sallıyor, ışık yeniden yanıyor.'],
-      ['kuzey', 'Kuzey. Adım Kuzey. O çantada babaannemin... ya da babaannemin arkadaşlarının... Açtınız mı? Açtınız. Yüzünüzden belli.'],
-      [N, 'Mutfak masasında altın. Açık. Kapının arkasında bir yabancı. Bu yabancı o altının sahibi mi, hırsızı mı?']],
-      ipucu: 'Gece yarısı bir kapı. Bu yabancıyı nasıl karşıladığın, yarından itibaren yanında kimin duracağını belirleyebilir.',
+
+    a4: { set: 'apartman', mood: 'gece', on: ['kuzey'], sure: 10, lines: [
+      [N, 'Kapı deliğinden bakıyorsun. Metrobüsteki adam, Kuzey; sırılsıklam, gri ceketi ıslak, elinde senin çantan. Yüzü bembeyaz.'],
+      ['kuzey', 'Özür dilerim, bu saatte. Çantanızdaki kartvizitten buldum. Bizimkiler karıştı. Sizdeki çanta babaannemin altın günü kasası.'],
+      [N, 'Kapı zincirli. Elinde bir yabancının ıslak omuzları ve senin çantan. Arkasında koridorun ışığı sönmek üzere.']],
+      ipucu: 'Bir yabancıyı içeri almak, ona bir şey anlatma fırsatı vermek demek. Zincir ise bir güvence.',
       choices: [
         { t: 'Kapıyı aç. “Girin. Islanmışsınız.”', to: 'a4b', set: 'kapi_iceri', guven: { kuzey: +2 } },
-        { t: 'Kapıyı zincirle arala. Çantaları eşikten değiş.', to: 'a4b', set: 'kapi_esik', varsayilan: true },
-        { t: 'Duru’yu görüntülü ara. “Bir tanık lazım.” Sonra kapıyı aç.', to: 'a4b', set: 'kapi_duru', guven: { duru: +2 } }] },
+        { t: 'Zinciri bırakma. Çantaları eşikten değiş.', to: 'a4b', set: 'kapi_esik', varsayilan: true },
+        { t: 'Duru’yu görüntülü ara: “Bir tanık lazım.” Sonra kapıyı aç.', to: 'a4b', set: 'kapi_duru', guven: { duru: +2 } }] },
 
-    a4b: { set: 'ev', mood: 'gece', on: ['kuzey', 'duru?kapi_duru'], tepki: [{ satir: 0, secenekler: [{ t: 'Altın günü mü?!', y: 1, ifade: 'saskin', cevap: 'Dokuz yıllık. On iki teyze.' }, { t: '(keseye bak)', y: 0 }, { t: 'Kanıtlayın bakalım.', y: -1, cevap: 'Defterde adı var. Sabahat.' }] }], lines: [
-      ['kuzey', 'Babaannem altın gününün kasası. Dokuz yıldır. Üç gündür biri onu arıyor. Savcıyım diyor. Babaannem bu akşam altınları bir kuryeye verecekti. Ben elinden aldım. Karakola götürüyordum.'],
-      [N, 'Kuzey içeri giriyor. Kapının önündeki paspasa basıyor, sonra kendi çamurlu ayakkabılarına bakıyor, çıkarıyor. Çorabının birinde bir delik.', 'kapi_iceri'],
-      [N, 'Kuzey mutfağa bakıyor. Keseye. Defterine. Tuşlu telefona. Bir sandalyeye çöküyor. “Karakola gidiyordum” diyor bir daha. “Sonra mandalinalar.”', 'kapi_iceri'],
-      [N, 'Zincir. Bir karışlık aralık. Kuzey senin çantanı aralıktan sokmaya çalışıyor. Sığmıyor. Laptop takılıyor. Kuzey çantayı yan çeviriyor. Yine olmuyor.', 'kapi_esik'],
-      [N, 'Bir süre ikiniz de çantayla uğraşıyorsunuz, zincirin iki yanında. Sonunda Kuzey gülüyor. Sen de. Zinciri çözüyorsun. Eşikte, kapı açık, çantaları değiştiriyorsunuz.', 'kapi_esik'],
-      [N, 'Duru ekranda, pijamalı, yüzünde yeşil bir maske. “Tanık hazır” diyor. Kuzey ekrana bakıyor. Duru Kuzey’e bakıyor. “Hmm” diyor Duru. “Tanık olarak söylüyorum, güzel çocuk.”', 'kapi_duru'],
-      [N, 'Kuzey kızarıyor. Duru maskesinin altından sırıtıyor. “Kimliğini göster bakalım” diyor ekrandan. Kuzey yaka kartını kameraya tutuyor. “Işık · Kuzey A.” Duru başını sallıyor. “Işıkçı. Dizici. Güvenilir değil ama kötü değil.”', 'kapi_duru'],
-      [N, 'Çantalar yerine dönüyor. Senin çantanda laptop, kart, lokum kutusu. Kuzey kutuyu görünce gülümsüyor. “Bir tane aldım” diyor. “Açlıktan. Gülsuyu. Kusura bakmayın.”'],
-      [N, 'Tam o anda tuşlu telefon yeniden çalıyor. Kuzey’in elinde. Ekranda: “SAVCI BEY.”']],
-      next: 'a4d' },
-
-    a4d: { set: 'ev', mood: 'gece', on: ['kuzey'], tepki: [{ satir: 2, secenekler: [{ t: 'Memur lokumu mu yedi?!', y: 1, ifade: 'kahkaha', cevap: 'İki tane. Ben de bir.' }, { t: '(kutuya bak)', y: 0 }, { t: 'Lokumu öderseniz.', y: -1, cevap: 'Haklısınız. Öderim.' }] }], lines: [
-      [N, 'Kuzey anlatıyor. Hızlı, cümleleri birbirine çarparak.'],
-      [N, 'Üç gün önce bir telefon. Babaannesine. “Savcı Bey.” Kimliği bir terör soruşturmasında kullanılmış. Altınlar da “şüpheli mal” olabilirmiş. Bir kuryeye verilecek, devlet emanete alacak, soruşturma bitince geri verecek.'],
-      ['kuzey', 'Ben karakola götürüyordum. Altunizade. Masadaki memura çantayı açtım. İçinden laptop çıktı. Bir de bir lokum kutusu. Memur kutuyu açtı. Bana baktı. Ben ona baktım. Memur bir lokum aldı.'],
-      [N, 'Kuzey bunu anlatırken gülmüyor. Ama gözlerinin kenarı kıpırdıyor. Sen gülmeye başlıyorsun. Sonra o da.'],
-      ['kuzey', 'Babaannem bu akşam yedide kapının önünde bekliyordu. Elinde kese. Kurye gelecekti. Ben son anda yetiştim. Keseyi elinden aldım. Bana bir tokat attı. Yetmiş dört yaşında. Hâlâ yanıyor.'],
-      [N, 'Kuzey yanağını gösteriyor. Bir şey görünmüyor. Ama eli yanağında duruyor bir süre.'],
-      ['kuzey', 'Altın gününe on gün var. Füsun Hanım alacak. Füsun Hanım babaannemin dokuz yıllık rakibi. Altınlar eksik çıkarsa babaannem o apartmanda bir daha merdivenden inmez.'],
-      [N, 'Kuzey keseyi kucağına alıyor. Bir bebeği tutar gibi değil. Bir bomba tutar gibi.']],
-      next: 'a4e' },
-
-    a4e: { set: 'ev', mood: 'gece', on: ['kuzey', 'sabahat'], tel: { ad: 'Babaanne', tur: 'dm' }, lines: [
-      [N, 'Kuzey’in telefonu çalıyor. Ekranda bir fotoğraf: bembeyaz topuzlu, mor hırkalı bir kadın, elinde bir dikiş makinesi. “Babaanne.”'],
-      [N, 'Kuzey hoparlöre alıyor. İstemeden. Parmağı kayıyor.'],
-      ['sabahat', 'Kuzey! Saat gece yarısı! Neredesin? O altınlar benim değil, on iki kadının! Bir yabancının evinde mi? Kimin evi? Annesi babası kim?'],
-      [N, 'Kuzey sana bakıyor. Çaresiz. Telefonu sana doğru uzatıyor. Bir sesin sana uzatılması. Ne diyeceksin?'],
-      [N, '“İyi akşamlar Sabahat Hanım” diyorsun. “Çantalar karıştı. Altınlar burada. Hepsi. Defter de.”'],
-      ['sabahat', 'Defteri okudun mu? Okudun. Füsun’un geç getirdiğini de okudun. Allah’ım. Okumasaydın keşke. Neyse. Kimin evladısın sen?'],
-      [N, 'Sabahat Teyze anneannenin adını soruyor. Söylüyorsun. Bir sessizlik. Sonra: “Tanımıyorum. Ama adı güzel. Evladım, o altınları Kuzey’e ver. Kuzey’e de söyle, polise gitmeyecek.”'],
-      ['sabahat', 'Polise gidersen bütün apartman duyar. Bütün apartman duyarsa Füsun duyar. Füsun duyarsa Kadıköy duyar. Ben dokuz yıldır kasayım. Bir kere bile bir çeyrek eksik olmadı.'],
-      [N, 'Sabahat Teyze kapatıyor. Kuzey telefonu indiriyor. “Gördün mü?” diyor. “Üç gündür böyle. Bana kızıyor, dolandırıcıya kızmıyor.”']],
-      next: 'a4c' },
-    a4c: { set: 'ev', mood: 'gece', on: ['kuzey'], son: true, lines: [
-      [N, 'Kuzey telefonu açmıyor. Telefon susuyor. Bir saniye sonra bir mesaj düşüyor.'],
-      [N, 'Savcı Bey’den bir mesaj: “Sabahat Hanım, torununuz şu an bir yabancının evinde. Bu bizi çok üzer. Yeldeğirmeni, Karakolhane Caddesi, dördüncü kat.”'],
-      [N, 'Karakolhane Caddesi, dördüncü kat. Senin adresin.'],
-      [N, 'Kuzey pencereye koşuyor. Perdeyi aralıyor. Sen de yanına geçiyorsun.'],
-      [N, 'Aşağıda, yağmurun altında, sokağın karşısında beyaz bir araba. Motoru çalışıyor. Farları kapalı.'],
-      [N, 'Sonra farlar iki kere yanıp sönüyor. Yavaşça. Selam verir gibi.'],
-      [N, 'Kuzey perdeyi bırakıyor. Sana dönüyor. Bir elinde kese, öbüründe tuşlu telefon. “Metrobüse” diyor, “hiç binmeyecektim bugün.”'],
-      [N, 'Telefon bir daha titriyor. Tek kelime: “Yarın.”']],
-      gelecek: 'Sabah Yeldeğirmeni’nde yetmiş dört yaşında bir kasa, utancından kapıyı açmıyor; Savcı Bey’in telefonu her saat başı çalıyor ve sen o sesteki bir cümleyi çok iyi tanıyorsun.' }
+    a4b: { set: 'ev', mood: 'gece', son: true, on: ['kuzey', 'duru?kapi_duru', 'sabahat'], lines: [
+      ['kuzey', 'Üç gündür biri babaannemi arıyor, savcıyım diyor. “Hesabınız terör soruşturmasında, altınları emanete verin” diyor. Bugün teslim edecekti. Keseyi elinden kaptım.'],
+      ['kuzey', 'Sonra metrobüste çanta karıştı. Babaannem şu an kapıda oturuyor, bir kurye bekliyor. Kuryeye ne vereceğini bilmiyor.'],
+      [N, 'Kuzey içeri girip havluyu alıyor ama kurulanmıyor. Masadaki keseyi görünce bir nefes veriyor; bütün akşam tuttuğu nefesi.', 'kapi_iceri'],
+      [N, 'Çantalar zincirin arasından el değiştiriyor. Kuzey keseyi kontrol etmek için kapının önünde diz çöküyor; ıslak saçlarından eşiğe su damlıyor.', 'kapi_esik'],
+      [N, 'Duru ekranda pijamasıyla, gözleri kocaman. “Merhaba, ben tanık” diyor. Kuzey ekrana el sallıyor, Duru da ona.', 'kapi_duru'],
+      [N, 'Kuzey’in telefonu çalıyor. Ekranda bembeyaz topuzlu, mor hırkalı bir kadın: Sabahat Teyze. Kuzey hoparlöre alıyor.'],
+      ['sabahat', 'Kuzey, oğlum, neredesin? Kurye gelmedi. Savcı Bey aradı, “altınlar torunda mı” dedi. Ben de “bilmem” dedim. Yalan söyledim oğlum, kırk yılda ilk kez.'],
+      [N, 'Kuzey “Geliyorum babaanne” deyip kapatıyor. Bir saniye sonra bir mesaj düşüyor.'],
+      [N, 'Bilinmeyen bir numaradan: “Kuzey Bey, babaannenizin emanetini getirirseniz kimse üzülmez.” Pencereden aşağıda, sokak lambasının altında, farları kapalı beyaz bir araba duruyor.']],
+      tepki: [{ satir: 0, secenekler: [{ t: 'İyi ki kaptın.', y: 1, cevap: 'Kaptım ama sonra kaybettim.' }, { t: '(keseye bak)', y: 0 }, { t: 'Polise gitmeliydin.', y: -1, cevap: 'Gidecektim. Metrobüs geldi.' }] }],
+      gelecek: 'Savcı Bey Kuzey’in adını biliyor. Sokakta farları kapalı bir araba bekliyor. Ve bekleme müziği senin işyerinin müziği.' }
   }
 };
