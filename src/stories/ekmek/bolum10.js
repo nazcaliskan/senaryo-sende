@@ -10,6 +10,7 @@ import { sonlar } from './sonlar.js';
 
 const SON_SATIRLAR = [
   [N, 'Rıhtımda biri bir ekmek uzatıyor, biri bir çay. Doruk Pamuk’u tutuyor, Gamze kaşındaki unu silmeyi yine unutmuş.'],
+  [N, 'Martılar rıhtımın üstünde dönüyor. Bir vapur düdük çalıp iskeleye yanaşıyor; her sabahki gibi, tam saatinde.'],
   [N, 'Ucu ayaklarının dibinde, künyesinde senin numaran.', 'k7_ucu_sahiplen'],
   [N, 'Gamze cebinden katlanmış bir kâğıt çıkarıyor: Uççu diye bir dükkânın tabelası, kendi çizimi.', 'uc_fikir'],
   [N, 'Bir ay önce bir pazartesi sabahı ekmek almaya çıkmıştın. Bu sabah nereye döneceğine sen karar veriyorsun.']];
@@ -43,7 +44,8 @@ export const bolum10 = {
   nodes: {
     z0: { set: 'ev', mood: 'safak', soguk: true, lines: [
       [N, 'Sabah yedi on iki. Alarm üçüncü kez çalıyor.'],
-      [N, 'Tavandaki çatlak hâlâ yerinde. Komodinin üstündeki telefon kıpırdamıyor.']],
+      [N, 'Tavandaki çatlak hâlâ yerinde. Komodinin üstündeki telefon kıpırdamıyor.'],
+      [N, 'Perdenin aralığından sabahın ilk ışığı giriyor. Sokakta simitçi “Taze!” diye bağırıyor; sesi her sabahki gibi tam zamanında.']],
       next: 'z1' },
 
     z1: { set: 'ev', mood: 'safak', bolum: 'Bölüm 10 · Ekmek Almaya Çıkmıştım', on: ['anne'], soru: 'Bu sabah önce nereye gideceksin?', lines: [
@@ -70,6 +72,7 @@ export const bolum10 = {
       [N, 'Kapının camında Şükran Teyze’nin kareli defterinden yırtılmış bir sayfa asılı: “Fırınımıza dokunma. Mahalle.” İki yüz on iki imza.', '!tuna_imzali'],
       [N, 'Duvarda yeni bir çerçeve asılı: binanın tapusu, Hamdi Fırını adına. Altında Altın Başak’ın logolu bir teşekkür kartı.', 'tuna_imzali'],
       ['hamdi', 'Geldin mi? Ekmek sıcak. Ucu yolda yenir, biliyorsun.'],
+      [N, 'Fırının içi her zamanki gibi sıcak. Raflarda sıra sıra ekmek, tezgâhta Gamze’nin kareli defteri, kenarında kırmızı kalem.'],
       [N, 'Telefonundaki e-postayı açıyorsun. Gamze tezgâhın üstünden eğiliyor, Hamdi Usta gözlüğünü takıyor.']],
       next: 'z3' },
 
@@ -102,7 +105,8 @@ export const bolum10 = {
       [N, 'Kalabalığın arkasında beyaz spor ayakkabılar görüyorsun. Tuna elinde bir kahveyle uzaktan bakıyor. Bu sefer altın kalemi yanında değil.'],
       ['tuna', 'Tebrik etmeye geldim. Gerçekten. Bir gün dokuz dakika; bunu ben de hesaplamamıştım.'],
       ['tuna', 'Mezarlık duvarındaki boş çerçeveyi indirdim bu sabah. İlk kez birinin fotoğrafını asmadan indirdim.'],
-      [N, 'Doruk mikrofonu indirip izliyor. Gamze kollarını kavuşturmuş.']],
+      [N, 'Doruk mikrofonu indirip izliyor. Gamze kollarını kavuşturmuş.'],
+      [N, 'Rüzgâr pastanın mumunu iki kez söndürüyor; Doruk iki kez yeniden yakıyor.']],
       ipucu: 'Kaybeden bir adama ne verdiğin, senin nasıl kazandığını söyler.',
       choices: [
         { t: 'Ona pastadan bir dilim uzat.', to: 'z5', set: 'tuna_pasta', guven: { anne: +1 } },

@@ -30,7 +30,8 @@ export const bolum1 = {
       [N, 'Dün gece ikiye kadar Merter’deydin. Uykum Yatak’ın muhasebe katında çeyrek kapanışı vardı; dört yüz on iki faturanın arasında kaybolan tek bir kuruşu gece bir elli sekizde sen buldun, katın ışıklarını da sen kapattın.'],
       [N, 'Telefona “Muhasebe Katı” grubundan bir mesaj düşüyor. Müjgan Hanım: “Kapanışın ikinci günü. Herkes sekiz buçukta masasında. İstisna yok.”'],
       [N, 'Altına üç kişi hemen “Tamam Müjgan Hanım” yazmış. Tavana bakıyorsun; gözlerin yanıyor, sırtın tutulmuş. Bugün olmaz.'],
-      [N, 'Parmakların özel mesaj kutusunu açıyor.']],
+      [N, 'Parmakların özel mesaj kutusunu açıyor.'],
+      [N, 'Ekranda Müjgan Hanım’ın profil fotoğrafı var: bir hesap makinesi, yanında bir kupa. Fotoğraf dört yıldır hiç değişmedi.']],
       ipucu: 'Bugün yazdığın cümle, bu akşam dört milyon kişinin gördüğü bir videonun yanında okunacak.',
       choices: [
         { t: '“Sabah migrenim tuttu, gelemeyeceğim. Kusura bakmayın.”', to: 'a1b', set: 'k1_bahane_yalan',
@@ -53,7 +54,8 @@ export const bolum1 = {
     a2: { set: 'apartman', lines: [
       [N, 'İkinci katta Şükran Teyze’nin kapısı aralık. Teyze paspasını silkelerken seni görüyor, gözü önce terliğine, sonra ördeklere gidiyor.'],
       [N, '“Ördekli pijamayla mı ekmeğe gidiyorsun?” diye soruyor. “Ben de yarım ekmek isterim, bayatından olsun. Sıcak midemi bozuyor.”'],
-      [N, 'Merdivenin altındaki posta kutusundan bir zarfın ucu sarkıyor: Uykum Yatak’ın yıllık “En İyi Çalışan” anketi. Seçenekler arasında senin adın yok.']],
+      [N, 'Merdivenin altındaki posta kutusundan bir zarfın ucu sarkıyor: Uykum Yatak’ın yıllık “En İyi Çalışan” anketi. Seçenekler arasında senin adın yok.'],
+      [N, 'Zarfın üstünde adının bir harfi eksik yazılmış. Her yıl aynı harf eksik oluyor, her yıl aynı anket geliyor.']],
       ipucu: 'Şükran Teyze mahallede her şeyi duyar. Ne duyacağına sen karar veriyorsun.',
       choices: [
         { t: '“Getiririm teyze. Bir de aramızda kalsın, ben bugün hastayım.”', to: 'a3', set: 'sukran_sir' },
@@ -100,7 +102,8 @@ export const bolum1 = {
       [N, 'Gamze kaşını kaldırıyor. “Sen önce cüzdanını göster” diyor, ama defteri çekmeceye kaldırmıyor, tezgâhın üstünde bırakıyor.', 'g1_gamze_defter'],
       [N, 'Gamze aynaya bakmadan alnını siliyor; un bu sefer burnuna geçiyor. “Hadi git” diyor. “Menemenin soğuyacak.”', 'g1_gamze_un'],
       [N, 'Dışarıda çarşı yeni uyanıyor; balıkçı tezgâhını suluyor, simitçi tablasını kuruyor. Koltuğunun altındaki ekmek hâlâ sıcak.'],
-      [N, 'Hamdi Usta’nın dediğini yapıp ucunu koparıyorsun. Kabuğu çıtırdıyor, içinden buhar çıkıyor. Kartal heykelinin önünden iskeleye doğru yürürken bir ısırık daha alıyorsun.']],
+      [N, 'Hamdi Usta’nın dediğini yapıp ucunu koparıyorsun. Kabuğu çıtırdıyor, içinden buhar çıkıyor. Kartal heykelinin önünden iskeleye doğru yürürken bir ısırık daha alıyorsun.'],
+      [N, 'Kabuğun kırıntıları montunun yakasına dökülüyor. Bir martı tepende dönüyor, sonra vazgeçip simitçinin tablasına süzülüyor.']],
       next: 'a5' },
 
     a5: { set: 'iskele', mood: 'safak', on: ['doruk', 'berk'], lines: [
@@ -220,7 +223,8 @@ export const bolum1 = {
       [N, '“Manav Selçuk seni iskelede görmüş” diyor. “Bir köpek, bir kamera, bir de bağıran bir çocuk varmış. Doğru mu?”'],
       ['anne', 'Şükran Abla, gel bir çay iç. Ekmek yok ama çay var.'],
       [N, 'Teyze içeri girmiyor, eşikte bekliyor; bir şey öğrenmeden gitmeyeceği belli. Merdivenden ayak sesleri geliyor, üst kattaki kapı da aralanmış.'],
-      [N, 'Aklına iskeledeki sarı köpek geliyor. Teyze bu mahallenin bütün sokak köpeklerini tanır.']],
+      [N, 'Aklına iskeledeki sarı köpek geliyor. Teyze bu mahallenin bütün sokak köpeklerini tanır.'],
+      [N, 'Şükran Teyze’nin elinde üstü örtülü bir tabak var. Belli ki haberi almadan tabağı vermeyecek.']],
       ipucu: 'Şükran Teyze’ye ne anlatırsan, akşama kadar apartmanın bütün kapılarından geçer.',
       choices: [
         { t: 'Her şeyi anlat, köpek dahil. “Sarı, küpeli. Tanır mısın?”', to: 'a7e', set: 'sukran_anlat', guven: { anne: +1 } },
@@ -258,7 +262,8 @@ export const bolum1 = {
       ['gamze', 'Bu her gece burada uyur. Sabah ilk tepsiden bir uç alır, sonra kaybolur. Babam ona “müşteri” diyor.'],
       ['gamze', 'Senin ekmeğini o mu aldı? Bu sabah ucunu almaya gelmedi, ondan anladım.'],
       [N, 'Köpek başını kaldırıp sana bakıyor, kuyruğunu bir kez yere vuruyor. Gamze kepengi yarıya kadar çekip duruyor; paslı demir gıcırdayarak takılıyor, Gamze bir tekme atıp bırakıyor.'],
-      ['gamze', 'Sen normalde bu saatte işte olmaz mıydın? Muhasebe, Merter, öyle bir şey demiştin geçen ay.']],
+      ['gamze', 'Sen normalde bu saatte işte olmaz mıydın? Muhasebe, Merter, öyle bir şey demiştin geçen ay.'],
+      [N, 'Köpek soruyu duymamış gibi başını yeniden patilerinin üstüne koyuyor. Gamze cevabını bekliyor, elinde kepengin zinciri.']],
       ipucu: 'Gamze seni geçen ay da hatırlamış. Sen onu hatırlıyor musun?',
       choices: [
         { t: '“Bugün kaçtım. Sen de bir gün kaç, beraber kaçalım.”', to: 'a9', set: 'gamze_kac', guven: { gamze: +1 } },
@@ -294,6 +299,7 @@ export const bolum1 = {
       [N, 'Gece yarısından sonra kapıda bir hışırtı duyuyorsun. Açıyorsun: paspasın üstünde sarı köpek yatıyor, kulağında belediyenin küpesi. Ağzında bir ekmek ucu var.'],
       [N, 'Ucu ayağının dibine bırakıp kuyruğunu sallıyor. Şükran Teyze kapısını aralayıp “Gece gece köpek mi?” diye fısıldıyor.'],
       [N, 'Ucu yerden alıyorsun. Kabuğu soğumuş, bir tarafında diş izleri var; köpek onu çarşıdan buraya kadar ağzında taşımış.'],
+      [N, 'Şükran Teyze’nin kapısı kapanıyor ama ışığı sönmüyor.'],
       [N, 'Telefonun bir kez daha titriyor. Bu sefer patronundan, Necdet Bey’den: “Migreniniz geçti mi? Videonuzu izledim. Yarın sabah dokuzda odama gelin.”', 'k1_bahane_yalan'],
       [N, 'Telefonun bir kez daha titriyor. Bu sefer patronundan, Necdet Bey’den: “Dinlendiniz mi? Videonuzu izledim. Yarın sabah dokuzda odama gelin.”', 'k1_bahane_durust']],
       gelecek: 'Dört milyon kişi pijamanı gördü. Yarın sabah dokuzda Necdet Bey’in yatağının ayakucunda duracaksın ve ikinci bir açının peşine düşeceksin.' }
