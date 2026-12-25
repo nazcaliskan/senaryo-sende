@@ -56,17 +56,22 @@ function boyut() { W = Math.max(1, innerWidth); H = Math.max(1, innerHeight); di
 // ---------------------------------------------------------------- plaka
 let plaka = null;             // { anahtar, yon, el, img, pw, ph, ufuk, t0, yonX }
 let plakaIstek = 0;
-const hazirPlakalar = new Map();   // adres -> Promise<Image>
+const hazirPlakalar = new Map();   // adres -> { p: Promise<Image>, im }
 function plakaYukle(url) {
-  if (!hazirPlakalar.has(url)) {
-    const im = new Image(); im.decoding = 'async';
-    const p = new Promise((ok, no) => { im.onload = () => ok(im); im.onerror = no; });
-    im.src = url;
-    hazirPlakalar.set(url, p.then(() => (im.decode ? im.decode().catch(() => {}) : null)).then(() => im).catch(e => { hazirPlakalar.delete(url); throw e; }));
-    // bellek: en çok 6 plaka tutulur (iPhone: çözülmüş görüntü başına ~7 MB) (en eskiler bırakılır)
-    if (hazirPlakalar.size > 6) hazirPlakalar.delete(hazirPlakalar.keys().next().value);
+  const v = hazirPlakalar.get(url);
+  if (v) { hazirPlakalar.delete(url); hazirPlakalar.set(url, v); return v.p; }   // en son kullanılan sona
+  const im = new Image(); im.decoding = 'async';
+  const p = new Promise((ok, no) => { im.onload = () => ok(im); im.onerror = no; });
+  im.src = url;
+  const x = { im, p: p.then(() => (im.decode ? im.decode().catch(() => {}) : null)).then(() => im).catch(e => { if (hazirPlakalar.get(url) === x) hazirPlakalar.delete(url); throw e; }) };
+  hazirPlakalar.set(url, x);
+  // bellek: en çok 6 plaka tutulur (çözülmüş: dikey 888x1920 ~7 MB, yatay 1920x1080 ~8 MB); en eski kullanılan bırakılır,
+  // ekranda değilse adresi boşaltılır (çözülmüş verisi çöp toplamayı beklemeden serbest kalsın)
+  if (hazirPlakalar.size > 6) {
+    const [u0, x0] = hazirPlakalar.entries().next().value; hazirPlakalar.delete(u0);
+    x0.p.then(i => { if (!i.isConnected && !hazirPlakalar.has(u0) && !(plaka && plaka.img === i)) i.removeAttribute('src'); }, () => {});
   }
-  return hazirPlakalar.get(url);
+  return x.p;
 }
 // Çözülmüş görüntünün kendisi sahneye konur (kopyası yeniden çözülebilir: geçişte ana iş parçacığı takılır); görüntü zaten
 // ekrandaysa (ör. masaüstünde plaka ve ara plan aynı yatay plaka) kopyası.
@@ -169,17 +174,62 @@ let sahneNo = 0;
 // ---------------------------------------------------------------- görüntü önbelleği (karakter gövdesi ve ifade şeritleri)
 // Aynı adres bir kez indirilip çözülür (img.decode(): çözme ana iş parçacığının dışında); önceden yükleme (onYukle) ile
 // kutular aynı sözü paylaşır: sahneye giren karakterin görüntüsü çoğu kez hazırdır, geçişte boş kare görünmez.
-// Bellek: en son kullanılan RESIM_EN_COK görüntü tutulur (gövde ~10 MB çözülmüş, şerit ~1 MB).
-const resimler = new Map(), RESIM_EN_COK = 24;
-function resimAl(url) {
-  const v = resimler.get(url); if (v) { v.t = performance.now(); return v.p; }
+// Bellek (Aralık 2026 ölçümü: iPhone kimliğinde çizim süreci bir bölümde 1,2-1,4 GB'a çıkıyordu; iOS Safari böyle
+// sekmeyi kapatır): önbellek görüntü sayısıyla değil çözülmüş boyutla sınırlıdır. Ekranda kullanılan (bir kutunun gövdesi
+// ya da ifade şeridi) görüntüler sayılmaz ve atılmaz; kullanılmayanlar en çok RESIM_BUTCE (gövde 1472x2048: 12 MB,
+// şerit 1392x420: 2,3 MB) ve RESIM_EN_COK adet tutulur, en eski kullanılan önce bırakılır. Bırakılan görüntünün adresi
+// boşaltılır: çözülmüş ve indirilmiş verisi çöp toplamayı beklemeden serbest kalır.
+const resimler = new Map(), RESIM_EN_COK = 24, RESIM_BUTCE = 72 * 1048576;
+function kullanilanResimler() {
+  const s = new Set();
+  for (const k in kutular) { const u = kutular[k]; if (u.govde) s.add(u.govde); for (const f in u.seritler) s.add(u.seritler[f]); }
+  return s;
+}
+function resimBuda(haric) {
+  const kul = kullanilanResimler(), L = [];
+  let top = 0;
+  for (const [u, x] of resimler) if (x.im && !kul.has(x.im)) { top += x.b; if (u !== haric) L.push([u, x]); }
+  if (top <= RESIM_BUTCE && resimler.size <= RESIM_EN_COK) return;
+  L.sort((a, b) => a[1].t - b[1].t);
+  for (const [u, x] of L) {
+    if (top <= RESIM_BUTCE && resimler.size <= RESIM_EN_COK) break;
+    resimler.delete(u); top -= x.b;
+    try { x.im.removeAttribute('src'); } catch (e) { /* yok */ }
+  }
+}
+// sira: önden yükleme sırasındaki yeri (0 = şimdi gerekiyor). Sırada geride olan daha önce bırakılır (daha uzak bir
+// olasılık); böylece bütçe dolarken bir sonraki düğümün görüntüleri, sonrakilerin önden yüklemesine kurban gitmez.
+function resimAl(url, sira = 0) {
+  const t = performance.now() - sira * 1000;
+  const v = resimler.get(url); if (v) { v.t = Math.max(v.t, t); return v.p; }
   const im = new Image(); im.decoding = 'async';
-  const p = new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = url; })
-    .then(() => (im.decode ? im.decode().catch(() => {}) : null)).then(() => im);
-  resimler.set(url, { p, t: performance.now() });
-  p.catch(() => resimler.delete(url));
-  if (resimler.size > RESIM_EN_COK) { let en = null; for (const [u, x] of resimler) if (u !== url && (!en || x.t < en[1].t)) en = [u, x]; if (en) resimler.delete(en[0]); }
-  return p;
+  const x = { p: null, t, im: null, b: 0 };
+  x.p = new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = url; })
+    .then(() => (im.decode ? im.decode().catch(() => {}) : null)).then(() => { x.im = im; x.b = (im.naturalWidth || 0) * (im.naturalHeight || 0) * 4; if (resimler.get(url) === x) resimBuda(url); return im; });
+  resimler.set(url, x);
+  x.p.catch(() => { if (resimler.get(url) === x) resimler.delete(url); });
+  return x.p;
+}
+// Sahneden çıkan karakterin tuvali (gövde boyunda: ~12 MB, birleştirmede kopyalarıyla birkaç katı) ve görüntü
+// başvuruları KUTU_BIRAK ms sonra bırakılır (sonraki düğümlerde yine sahnede olacaksa tutulur). Geri gelirse
+// görüntüleri önbellekten (çoğu kez hazır) yeniden çizilir.
+const KUTU_BIRAK = 2500;
+function kutuBirak(kutu) {
+  if (kutu.k === '__oyuncu' || kutu.gor || sahnede.includes(kutu.k)) return;
+  kutu.birakildi = true;
+  try { kutu.cv.width = 0; kutu.cv.height = 0; } catch (e) { /* yok */ }
+  Object.assign(kutu, { ctx: null, govde: null, govdeP: null, seritler: {}, hazir: false, kimlik: null, bilgi: null, boy: 0, aile: null, pozY: null, cizDurum: '', rim: null, maskeV: null, kirli: true });
+  resimBuda();
+}
+function kutulariBirak() {
+  const yakin = new Set();
+  try { for (const d of sonrakiDugumler(S.node, S.ep)) for (const k of d.n.on || []) yakin.add(String(k).split('?')[0]); } catch (e) { /* yok */ }
+  for (const k in kutular) {
+    const u = kutular[k];
+    if (k === '__oyuncu' || sahnede.includes(k)) { clearTimeout(u.birakT); u.birakT = 0; continue; }
+    if (u.birakildi || u.birakT || yakin.has(k)) continue;
+    u.birakT = setTimeout(() => { u.birakT = 0; if (kutular[k] === u) kutuBirak(u); }, KUTU_BIRAK);
+  }
 }
 
 // ---------------------------------------------------------------- karakter kutuları
@@ -210,6 +260,7 @@ function boySec(bil) {
   return L.find(b => b >= gerek) || L[L.length - 1];
 }
 function kutuKimlik(kutu) {
+  if (kutu.birakildi) return;   // sahneye dönünce (fotoSahne) yeniden kurulur
   const B = kisiBildirim(); if (!B) return;
   const kb = kimlikBul(kutu.k); if (!kb) return;
   kutu.yazili = YAZILI_AVATAR.includes(kb.avatar);
@@ -497,7 +548,7 @@ export function fotoRuh(mood) {
 export const fotoCurrentSet = () => curSet;
 
 export function fotoKadro(cast, dunyaId) {
-  for (const k in kutular) if (k !== '__oyuncu') { kutular[k].el.remove(); delete kutular[k]; }
+  for (const k in kutular) if (k !== '__oyuncu') { const u = kutular[k]; clearTimeout(u.birakT); u.el.remove(); try { u.cv.width = 0; u.cv.height = 0; } catch (e) { /* yok */ } delete kutular[k]; }
   dunya = dunyaId || '';
   kadro = bolumEsle(S.world && S.world.id === dunya ? S.world : null, cast || {}, dunya);
   adlar = {}; for (const k in cast || {}) adlar[k] = cast[k].ad || k;
@@ -506,8 +557,9 @@ export function fotoKadro(cast, dunyaId) {
 export function fotoSahne(on) {
   if (!kok) return;
   sahnede = (on || []).filter(k => kadro[k]); sahneNo++;
-  for (const k of sahnede) { if (!kutular[k]) kutular[k] = kutuOlustur(k); kutular[k].poz = pozSec(k); kutuKimlik(kutular[k]); }
+  for (const k of sahnede) { if (!kutular[k]) kutular[k] = kutuOlustur(k); const u = kutular[k]; u.birakildi = false; u.poz = pozSec(k); kutuKimlik(u); }
   yerlestir();
+  kutulariBirak();
 }
 export function fotoGizle() { sahnede = []; konusan = null; konusMetin = ''; yerlestir(); }
 export const fotoGorunen = () => sahnede.filter(k => kutular[k] && kutular[k].kimlik);
@@ -560,7 +612,7 @@ export function fotoKameraKay() { if (plaka && !azHareket()) { plaka.yonX = -pla
 let onYukleNo = 0;
 function sirayaKoy(isler, ilk = 120, ara = 90) {
   const no = ++onYukleNo; let i = 0;
-  const adim = () => { if (no !== onYukleNo || i >= isler.length) return; try { isler[i++](); } catch (e) { /* yok say */ } setTimeout(adim, ara); };
+  const adim = () => { if (no !== onYukleNo || i >= isler.length) return; try { isler[i](i + 1); } catch (e) { /* yok say */ } i++; setTimeout(adim, ara); };
   setTimeout(adim, ilk);
 }
 // Bir düğümde sahnede olacak karakterlerin görüntüleri: gövde (duruş düğüm kimliğinden) ve satırlarından tahmin edilen ifadeler.
@@ -581,9 +633,9 @@ function dugumKisileri(d, ep, kd, isler) {
     const g = gorunum3d(kd[k], dunya + '.' + k), kim = kisiBul(B, kisiKimligi(dunya, k), g.avatar); if (!kim) continue;
     const bil = B[kim], boy = boySec(bil), aileler = bil.aileler || [''], aile = aileler.includes(ai) ? ai : aileler[0];
     const p0 = pozAnahtari(d.id, k), poz = (bil.pozlar || ['A']).includes(p0) ? p0 : 'A', sk = bil.serit, sb = sk && B[sk];
-    isler.push(() => resimAl(kisiAdresi(kim, aile, poz === 'B' ? 'gB' : 'g', boy, bil.v)).catch(() => {}));
+    isler.push(n => resimAl(kisiAdresi(kim, aile, poz === 'B' ? 'gB' : 'g', boy, bil.v), n).catch(() => {}));
     for (const f of [...ifade[k]].slice(0, 4)) if ((bil.ifade || []).includes(f))
-      isler.push(() => resimAl(sb ? kisiAdresi(sk, aile, f, boy, sb.v) : kisiAdresi(kim, aile, f, boy, bil.v)).catch(() => {}));
+      isler.push(n => resimAl(sb ? kisiAdresi(sk, aile, f, boy, sb.v) : kisiAdresi(kim, aile, f, boy, bil.v), n).catch(() => {}));
   }
 }
 function plakaIsi(set, mood, isler, genisDe) {

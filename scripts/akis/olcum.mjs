@@ -21,6 +21,13 @@ const ESZ = +bayrak('esz', 2), JSON_CIKTI = bayrak('json', ''), GUNLUK = bayrak(
 const TOHUM = +bayrak('tohum', 7), ENCOK_DK = +bayrak('dk', 30);
 // --sondan 1: bölümün son (son: true) düğümünden başlar: yalnızca bölüm sonu → sonraki bölüm geçişi ölçülür
 const SONDAN = bayrak('sondan', '0') === '1';
+// --ayrinti 1: bellek ayrıntısı (her örnekte): canlı <img>/Image ve <canvas> sayısı ve çözülmüş piksel tahmini, <audio>
+// öğeleri, blob adresleri, DOM sayaçları ve chromium memory-infra dökümünden çizim sürecinin ayırıcıları (malloc, skia,
+// partition_alloc, blink_gc, v8, cc, discardable ...). Tek işte (--esz 1) anlamlıdır.
+const AYRINTI = bayrak('ayrinti', '0') === '1';
+// --ag 4g | 3g: ağ gecikmesi ve hızı öykünülür (CDP Network.emulateNetworkConditions; yerel sunucu gerçek telefondan
+// çok hızlıdır: ses dosyasının satır başında indirilmesi gibi beklemeler ancak böyle görünür)
+const AG = bayrak('ag', ''), AGLAR = { '4g': { latency: 120, downloadThroughput: 9e6 / 8, uploadThroughput: 3e6 / 8 }, '3g': { latency: 300, downloadThroughput: 1.6e6 / 8, uploadThroughput: 750e3 / 8 } };
 const VARSAYILAN = ['maslak:1:iphone:oto', 'dukkan:1:iphone:oto', 'kurye:1:iphone:dokun', 'yali:1:iphone:dokun', 'maslak:5:iphone:oto',
   'maslak:1:masa:dokun', 'dukkan:1:masa:dokun', 'kurye:1:masa:oto', 'yali:1:masa:oto', 'maslak:5:masa:dokun'];
 const isler = (argv.length ? argv : VARSAYILAN).map(s => { const [wid, b, cihaz, mod] = s.split(':'); return { wid, ei: +b - 1, cihaz: cihaz || 'iphone', mod: mod || 'oto', ad: s }; });
@@ -65,7 +72,85 @@ function kayitci() {
   };
   setInterval(ornek, 50);
   window.__akisCek = () => L.splice(0, L.length);
+  // Ses başlama gecikmesi: satırın ekrana geldiği an (altyazı/konuşan değişimi, MutationObserver: değişikliği yapan
+  // betikle aynı görevde) ile sesin gerçekten başladığı an ('playing' olayı: <audio>; AudioBufferSourceNode.start'ın
+  // zamanı: Web Audio) arası. Sessiz (muted) kilit açma çalmaları ve kısa tamponlar sayılmaz.
+  const G = window.__sesOlc = { satir: [], ses: [], cagri: [] }; let sonSatir = '';
+  const satirBak = () => {
+    const s = window.__senaryo; if (!s || !s.S || !s.S.playing) return;
+    const st = s.state(), n = st.node ? Object.keys(s.S.ep.nodes).find(k => s.S.ep.nodes[k] === st.node) : '', k = s.S.ei + '|' + n + '|' + st.lineI;
+    if (k !== sonSatir) { sonSatir = k; G.satir.push({ t: performance.now(), k }); }
+  };
+  const izle = () => { const a = document.getElementById('text'), b = document.getElementById('who'); if (!a || !b) { setTimeout(izle, 200); return; } const mo = new MutationObserver(satirBak); for (const e of [a, b]) mo.observe(e, { childList: true, characterData: true, subtree: true }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', izle); else izle();
+  try {
+    const P = HTMLMediaElement.prototype, oPlay = P.play;
+    P.play = function () { const el = this; try { const u = el.currentSrc || el.src || ''; if (!el.muted && /\.mp3/.test(u)) G.cagri.push({ t: performance.now(), rs: el.readyState }); } catch (e) { /* yok */ } if (!el.__olc) { el.__olc = 1; el.addEventListener('playing', () => { const u = el.currentSrc || el.src || ''; if (!el.muted && /\.mp3/.test(u)) G.ses.push({ t: performance.now(), yol: 'html', u: u.split('/').pop() }); }); } return oPlay.apply(this, arguments); };
+    const B = window.AudioBufferSourceNode && AudioBufferSourceNode.prototype, oStart = B && B.start;
+    if (B) B.start = function (when = 0) { try { if (this.buffer && this.buffer.duration > 0.4) { const c = this.context; G.ses.push({ t: performance.now() + Math.max(0, when - c.currentTime) * 1000, yol: 'webaudio' }); } } catch (e) { /* yok */ } return oStart.apply(this, arguments); };
+  } catch (e) { /* yok */ }
+  window.__sesCek = () => ({ satir: G.satir.splice(0), ses: G.ses.splice(0), cagri: G.cagri.splice(0) });
 }
+// Bellek izci (sayfa içi): oluşturulan görüntü, tuval ve ses öğelerini WeakRef ile izler.
+function bellekIzci() {
+  const im = [], cv = [], au = [], blob = new Set();
+  const OImage = window.Image;
+  window.Image = function (...a) { const x = new OImage(...a); im.push(new WeakRef(x)); return x; };
+  window.Image.prototype = OImage.prototype;
+  const ce = Document.prototype.createElement;
+  Document.prototype.createElement = function (t, ...a) { const x = ce.call(this, t, ...a); const k = String(t).toLowerCase(); if (k === 'img') im.push(new WeakRef(x)); else if (k === 'canvas') cv.push(new WeakRef(x)); else if (k === 'audio') au.push(new WeakRef(x)); return x; };
+  const OAudio = window.Audio; window.Audio = function (...a) { const x = new OAudio(...a); au.push(new WeakRef(x)); return x; }; window.Audio.prototype = OAudio.prototype;
+  const cou = URL.createObjectURL, rou = URL.revokeObjectURL;
+  URL.createObjectURL = function (o) { const u = cou.call(URL, o); blob.add(u); return u; };
+  URL.revokeObjectURL = function (u) { blob.delete(u); return rou.call(URL, u); };
+  window.__bellekSay = () => {
+    const canli = L => L.map(r => r.deref()).filter(Boolean);
+    const I = canli(im), C = canli(cv), A = canli(au);
+    const mb = n => Math.round(n / 1048576);
+    return { img: I.length, imgDom: I.filter(x => x.isConnected).length, imgMB: mb(I.reduce((a, x) => a + (x.complete ? x.naturalWidth * x.naturalHeight * 4 : 0), 0)),
+      imgDomMB: mb(I.filter(x => x.isConnected).reduce((a, x) => a + (x.complete ? x.naturalWidth * x.naturalHeight * 4 : 0), 0)),
+      canvas: C.length, canvasDom: C.filter(x => x.isConnected).length, canvasMB: mb(C.reduce((a, x) => a + x.width * x.height * 4, 0)),
+      audio: A.length, blob: blob.size };
+  };
+}
+// chromium memory-infra dökümü: çizim (renderer) süreçlerinin üst düzey ayırıcıları (MB)
+let tarayiciCdp = null;
+async function ayiriciDokum() {
+  try {
+    if (!tarayiciCdp) return null;
+    const olaylar = []; const al = e => olaylar.push(...e.value);
+    tarayiciCdp.on('Tracing.dataCollected', al);
+    const bitti = new Promise(r => tarayiciCdp.once('Tracing.tracingComplete', r));
+    await tarayiciCdp.send('Tracing.start', { traceConfig: { includedCategories: ['disabled-by-default-memory-infra'], memoryDumpConfig: { triggers: [] } }, transferMode: 'ReportEvents' });
+    await tarayiciCdp.send('Tracing.requestMemoryDump', { deterministic: false, levelOfDetail: 'detailed' });
+    await tarayiciCdp.send('Tracing.end'); await bitti; tarayiciCdp.off('Tracing.dataCollected', al);
+    const sonuc = {};
+    for (const e of olaylar) {
+      const d = e.ph === 'v' && e.args && e.args.dumps; if (!d || !d.allocators || !d.allocators.blink_gc) continue;   // yalnızca çizim süreçleri (blink var)
+      const A = d.allocators, mb = n => Math.round(parseInt(n, 16) / 1048576), top = {};
+      for (const ad in A) { if (ad.includes('/')) continue; const sz = A[ad].attrs && A[ad].attrs.size; if (sz) top[ad] = mb(sz.value); }
+      // ayrıntı: skia ve cc altındaki görüntü önbellekleri, malloc içinde görüntü çözümleri
+      for (const ad of ['skia/sk_glyph_cache', 'skia/sk_resource_cache', 'cc/image_memory', 'cc/tile_memory', 'blink_objects', 'malloc/allocated_objects', 'partition_alloc/partitions/buffer', 'partition_alloc/partitions/array_buffer']) if (A[ad] && A[ad].attrs && A[ad].attrs.size) top[ad] = mb(A[ad].attrs.size.value);
+      if (d.process_totals && d.process_totals.resident_set_bytes) top.rss = mb(d.process_totals.resident_set_bytes);
+      sonuc[e.pid] = top;
+    }
+    return sonuc;
+  } catch (e) { return { hata: String(e.message || e).slice(0, 80) }; }
+}
+// Satır başı -> ilk ses (bir sonraki satır başından önce) gecikmeleri (ms)
+// yol: iPhone'da seslendirme <audio> ('html'), masaüstünde Web Audio ('webaudio') ile çalar; öbür yoldaki çalmalar
+// (efekt, müzik) sayılmaz. cagriMs: satır başından play() çağrısına; rs: çağrı anında öğenin readyState'i (>= 3: tamponda).
+function sesGecikmeleri(G, yol) {
+  const S = G.satir.slice().sort((a, b) => a.t - b.t), A = G.ses.filter(x => !yol || x.yol === yol).sort((a, b) => a.t - b.t), C = (G.cagri || []).slice().sort((a, b) => a.t - b.t), out = [];
+  for (let i = 0; i < S.length; i++) {
+    const bas = S[i].t, son = S[i + 1] ? S[i + 1].t : Infinity, s = A.find(x => x.t >= bas - 30 && x.t < son);
+    if (!s) continue;
+    const c = yol === 'html' ? C.find(x => x.t >= bas - 30 && x.t <= s.t + 1) : null;
+    out.push({ k: S[i].k, ms: Math.max(0, Math.round(s.t - bas)), yol: s.yol, cagriMs: c ? Math.max(0, Math.round(c.t - bas)) : null, rs: c ? c.rs : null });
+  }
+  return out;
+}
+const yuzde = (L, q) => { if (!L.length) return null; const s = L.slice().sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(q * (s.length - 1) + 0.5))]; };
 
 // Bu sürecin altındaki chromium çizim (renderer) süreçlerinin bellek toplamı (MB). Tek iş çalışırken (--esz 1) sayfanın belleğidir.
 function rendererMB() {
@@ -83,19 +168,24 @@ async function calistir(tarayici, sv, is) {
   await ctx.addInitScript(([a]) => { try { localStorage.setItem('senaryo_profil', JSON.stringify({ ad: 'Deniz', hitap: 'h' })); localStorage.setItem('senaryo_ayar', JSON.stringify(a)); } catch (e) { /* yok */ } },
     [{ muzik: 0, efekt: 0, seslendirme: SES, oto: is.mod === 'oto', hiz: HIZ }]);
   await ctx.addInitScript(kayitci);
+  if (AYRINTI) await ctx.addInitScript(bellekIzci);
   const p = await ctx.newPage(); const hatalar = []; p.on('pageerror', e => hatalar.push(e.message));
   const olay = [], log = [], dokunuslar = [], bellek = [];
   let cdp = null; try { cdp = await ctx.newCDPSession(p); await cdp.send('Performance.enable'); } catch (e) { cdp = null; }
-  let bellekT = 0;
+  let bellekT = 0, sesT = 0;
   const dokun = async (x, y, neden) => {
     const t = await p.evaluate(() => performance.now());
     if (is.cihaz === 'iphone') await p.touchscreen.tap(x, y); else await p.mouse.click(x, y);
     dokunuslar.push({ t, neden });
   };
-  const sonucla = cokme => { const r = cozumle(is, log, olay, dokunuslar); if (r) { r.cokme = !!cokme; r.bellek = bellek; r.bellekEnCok = bellek.reduce((a, b) => Math.max(a, b.renderer), 0); r.jsEnCok = bellek.reduce((a, b) => Math.max(a, b.js), 0); } return { is, sonuc: r, hatalar, log, olay, dokunuslar }; };
+  const sesG = { satir: [], ses: [], cagri: [] };
+  const sesTopla = async () => { try { const x = await p.evaluate(() => window.__sesCek ? window.__sesCek() : { satir: [], ses: [] }); sesG.satir.push(...x.satir); sesG.ses.push(...x.ses); sesG.cagri.push(...(x.cagri || [])); } catch (e) { /* kapandı */ } };
+  const sonucla = cokme => { const r = cozumle(is, log, olay, dokunuslar); if (r) { const g = sesGecikmeleri(sesG, is.cihaz === 'iphone' ? 'html' : 'webaudio'), ms = g.map(x => x.ms); r.sesSatir = g.length; r.sesMedyan = yuzde(ms, 0.5); r.sesP90 = yuzde(ms, 0.9); r.sesEnCok = ms.length ? Math.max(...ms) : null; r.ses500 = ms.filter(x => x > 500).length; r.sesGecikme = g; const rs = g.filter(x => x.rs !== null); r.sesHazir = rs.length ? +(rs.filter(x => x.rs >= 3).length / rs.length * 100).toFixed(0) : null; } if (r) { r.cokme = !!cokme; r.bellek = bellek; r.bellekEnCok = bellek.reduce((a, b) => Math.max(a, b.renderer), 0); r.jsEnCok = bellek.reduce((a, b) => Math.max(a, b.js), 0); } return { is, sonuc: r, hatalar, log, olay, dokunuslar }; };
   try {
     await p.goto(sv.adres);
     await bolumBaslat(p, is.wid, is.ei);
+    // ağ öykünmesi bölüm açıldıktan sonra (geliştirme sunucusunun yüzlerce modülü yayındaki sitede birkaç dosyadır)
+    if (AG && cdp && AGLAR[AG]) { try { await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, ...AGLAR[AG] }); } catch (e) { /* yok */ } }
     p.on('crash', () => olay.push({ t: (log[log.length - 1] || { t: 0 }).t, tip: 'COKME' }));
     if (SONDAN) { await p.waitForFunction(() => window.__senaryo.S.playing, null, { timeout: 60000 }); await p.evaluate(() => { const s = window.__senaryo, n = s.S.ep.nodes; const id = Object.keys(n).find(k => n[k].son); s.goNode(id); }); }
     const W = CIHAZ[is.cihaz].viewport.width, H = CIHAZ[is.cihaz].viewport.height;
@@ -104,9 +194,13 @@ async function calistir(tarayici, sv, is) {
       if (Date.now() - bellekT > 10000) {
         bellekT = Date.now(); let js = 0;
         try { const m = await cdp.send('Performance.getMetrics'); js = Math.round((m.metrics.find(x => x.name === 'JSHeapUsedSize') || { value: 0 }).value / 1048576); } catch (e) { /* yok */ }
-        bellek.push({ sn: Math.round((Date.now() - bas) / 1000), js, renderer: ESZ === 1 ? rendererMB() : 0 });
+        const ornek = { sn: Math.round((Date.now() - bas) / 1000), js, renderer: ESZ === 1 ? rendererMB() : 0 };
+        if (AYRINTI) { try { ornek.sayfa = await p.evaluate(() => window.__bellekSay && window.__bellekSay()); ornek.dom = await cdp.send('Memory.getDOMCounters'); } catch (e) { /* yok */ } ornek.ayirici = await ayiriciDokum(); }
+        bellek.push(ornek);
+        if (AYRINTI) console.error('  bellek ' + JSON.stringify(ornek));
       }
       const yeni = await p.evaluate(() => window.__akisCek ? window.__akisCek() : []);
+      if (Date.now() - sesT > 3000) { sesT = Date.now(); await sesTopla(); }
       for (const v of yeni) { log.push(v); if (!v.uzunGorev) son = v; }
       const now = await p.evaluate(() => performance.now());
       if (!son) { await p.waitForTimeout(80); continue; }
@@ -180,6 +274,7 @@ async function calistir(tarayici, sv, is) {
       await p.waitForTimeout(70);
     }
     log.push(...(await p.evaluate(() => window.__akisCek ? window.__akisCek() : [])));
+    await sesTopla();
     return sonucla();
   } catch (e) {
     // sayfa çöktüyse (bellek) o ana kadarki kayıt yine çözümlenir
@@ -270,7 +365,7 @@ if (YENIDEN) {
   process.exit(0);
 }
 function yazdir(sonuclar) {
-  console.table(sonuclar.map(({ bosluklar, uzun, bosDokunuslar, bellek, ...r }) => r));
+  console.table(sonuclar.map(({ bosluklar, uzun, bosDokunuslar, bellek, sesGecikme, ...r }) => r));
   for (const s of sonuclar) {
     console.log('\n## ' + s.ad);
     for (const b of s.bosluklar) console.log(`  ölü ${String(b.sure).padStart(5)} sn @${b.t}s  ${b.neden}  → ${b.sonra}`);
@@ -280,6 +375,7 @@ function yazdir(sonuclar) {
 }
 const pw = await playwright(); if (!pw) { console.error('Playwright yok'); process.exit(1); }
 const sv = await sunucuAc(); const tarayici = await tarayiciAc(['--disable-webgl', '--disable-3d-apis']);
+if (AYRINTI) { try { tarayiciCdp = await tarayici.newBrowserCDPSession(); } catch (e) { tarayiciCdp = null; } }
 const sonuclar = []; let sira = 0;
 if (GUNLUK) mkdirSync(GUNLUK, { recursive: true });
 const isci = async () => {
@@ -290,7 +386,7 @@ const isci = async () => {
       sonuclar.push(r.sonuc);
       if (GUNLUK) writeFileSync(join(GUNLUK, is.ad.replace(/:/g, '_') + '.json'), JSON.stringify({ sonuc: r.sonuc, olay: r.olay, dokunuslar: r.dokunuslar, hatalar: r.hatalar, log: r.log }, null, 0));
       const s = r.sonuc; if (!s) { console.error(is.ad + ': kayıt yok ' + r.hatalar.join(' | ')); continue; }
-      console.error(`${is.ad}${s.cokme ? ' (ÇÖKTÜ)' : ''}: ${Math.round((Date.now() - b) / 1000)} sn · bellek ${s.bellekEnCok} MB (js ${s.jsEnCok}) · bölüm ${s.bolumSn} sn · ölü ${s.oluSn} sn (${s.oluSayi}) · uzun ${s.uzunSatir} · dokunuş ${s.dokunus} (boşa ${s.bosDokunus}) · geçiş ${s.gecisSn} sn · ${s.sn1000} sn/1000k · hata ${r.hatalar.length}`);
+      console.error(`${is.ad}${s.cokme ? ' (ÇÖKTÜ)' : ''}: ${Math.round((Date.now() - b) / 1000)} sn · bellek ${s.bellekEnCok} MB (js ${s.jsEnCok}) · bölüm ${s.bolumSn} sn · ölü ${s.oluSn} sn (${s.oluSayi}) · uzun ${s.uzunSatir} · dokunuş ${s.dokunus} (boşa ${s.bosDokunus}) · geçiş ${s.gecisSn} sn · ${s.sn1000} sn/1000k · ses başı medyan ${s.sesMedyan} ms p90 ${s.sesP90} (${s.sesSatir} satır, >500 ms: ${s.ses500}, play() anında tamponda %${s.sesHazir}) · hata ${r.hatalar.length}`);
     } catch (e) { console.error(is.ad + ': HATA ' + e.message); }
   }
 };

@@ -179,7 +179,7 @@ function showLine() {
 // Düğümün son satırlarındayken sonraki düğümlerin ilk satırının sesi de indirilir (geçişte ses beklemesi olmasın).
 function sesOnYukleSonraki(n) {
   if (!n || !S.ep) return;
-  for (const d of sonrakiDugumler(n, S.ep, 3)) { const l = (d.n.lines || []).find(x => Array.isArray(x) && !x[2]); if (l) seslendirmeOnYukle(S.world, l); }
+  for (const d of sonrakiDugumler(n, S.ep, 3)) { const l = (d.n.lines || []).find(x => Array.isArray(x) && !x[2]); if (l) seslendirmeOnYukle(S.world, l, true); }
 }
 
 // Araya girme: bu satırda tepki çipleri çıksın mı (yazarın koyduğu ya da kurallardan)
@@ -405,6 +405,9 @@ function enterPlay(w, ei) {
   adlarKucuk = {}; for (const k in ep.cast || {}) { const a = karakterAdlari(k, ep.cast[k].ad); if (a.length) adlarKucuk[k] = a; }
   cekimOnceki = null; sonKonusanlar = []; tepkiAralik = 99; tepkiPuan = {}; tepkiEtkilenen = new Set(); S.tepkiler = 0; tepkiKapat(true);
   for (const id of ['menu', 'end', 'bolumler', 'bolumSonu']) $(id).classList.remove('on');
+  // bellek: menünün kapak görüntüleri (1000x1500, çözülmüş ~6 MB) oyun boyunca tutulmaz; menüye dönünce yeniden kurulur
+  for (const im of els.worlds.querySelectorAll('img')) im.removeAttribute('src');   // çözülmüş veri çöp toplamayı beklemeden bırakılsın
+  els.worlds.textContent = '';
   els.toMenu.style.display = ''; $('restart').style.display = ''; $('otoBtn').style.display = ''; otoDuraklat(false); defterGoster(w); anlaticiHazirla(w);
   oyunKapat(); sureDur(); gorevGizle(); gorevKartiBekliyor = false; els.play.classList.remove('oyunda');
   els.topAd.textContent = w.ad; els.topTur.textContent = isSeason(w) ? w.tur + ' · Bölüm ' + ep.no : w.tur;

@@ -223,7 +223,7 @@ function ozetDoldur(w, ep) {
   const ib = $('bsIleri'); ib.querySelector('b').textContent = next.no + '. Bölüm · ' + next.ad;
   ib.onclick = e => { e.stopPropagation(); git(); };
   // sıradaki bölümün ilk mekânı, karakterleri ve ilk satırının sesi şimdiden indirilsin (geçişte bekleme olmasın)
-  try { bolumOnYukle(w, next); const st0 = next.nodes && next.nodes[next.start]; const l = st0 && (st0.lines || []).find(x => Array.isArray(x) && !x[2]); if (l) seslendirmeOnYukle(w, l); } catch (e) { /* yok say */ }
+  try { bolumOnYukle(w, next); const st0 = next.nodes && next.nodes[next.start]; const l = st0 && (st0.lines || []).find(x => Array.isArray(x) && !x[2]); if (l) seslendirmeOnYukle(w, l, true); } catch (e) { /* yok say */ }
   return git;
 }
 
