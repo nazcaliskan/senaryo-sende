@@ -374,3 +374,33 @@ Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayra
   boş “Karaca N. Kişisel eşya” zarfı, ıslak zemin levhasının dibinde yüzük → g6_yuzuk (annen yüzüğü kendi yüzüğünün üstüne takar; f7’de anılır) /
   g6_yuzuk_yok. g6sohbet: Arda evden, kırk dolmanın on ikisi, “babam iyi mi” → g6_arda_dogru (f10’da sabah altıda Defne’nin mercimeğiyle fırına ilk o
   gelir) / g6_arda_iyi_dedi. f2, f3, f4, f4b, f7, f9’daki dörtten uzun konuşmalar bölündü.
+
+## Görevler ve mini oyunlar (7-10. bölüm eki)
+Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; bayrak aynı bölümde bir satırda anılır. Görev ödüllerinde güven yok; sonların kimlikleri, koşulları ve ödülleri aynı.
+- 7: soğuk açılış (parmaklıkta “SATILIK DEĞİL”, yokuşta kırk santim tutmayan iki ölçü). Görev `a7_kutu` “Yedi yılın kutusu” (kaset = g1b kararı, yokus = g7ara,
+  alaz = g6 kararı, selin = g7kanit; 3 yeter; ödül a7_kutu: g9’da Selin’in tablosunda “Kutu. Durum: açıldı” sayfası). Yan `a7_yan` (anneanne = g7sohbet, turgut = g4 kararı).
+  g1b -> g7sohbet: gece birde anneannen büyük harflerle yazıyor (“TURGUT GELDİ. AĞLADI. BEN ÇAY KOYDUM”, “YARIN KAFEDE HOPARLÖRÜ AÇIN”) → g7_anneanne_yakin / _kisa (g3’te telefonu sınıfa gösterir ya da cebine sokar).
+  g2’de 6. bölümün g6_yuzuk’u (annenin parmağında iki yüzük). g3 -> g7ara (kuzguncuk: saçakta Hikmet dedenin “BAHÇE” prizi, anneannenin kapısı, taş duvar; Selin’in elektrik /
+  gelinin kapısı / müzik hücreleri) → g7_yokus_tam / _eksik (g4) -> g7olcu (Alaz 114,2, Ege 113,8; anneanne: “Yüz on dört. Adım adım.”). g6 süreli (varsayılan alaz_sonra,
+  seçenek metni “Bir şey diyemiyorsun. Sonunda: …”). g7 bölündü (g7b); g7kanit: Selin’in “bulanık fotoğraf” korkusu; kafedeki gülmeyen gelin ya da babanın elleri
+  (alaz_firin_davet) doğru, yedi fotoğraf yanlış, Ankara kartpostalı komik → g7_madde_net / _bulanik (g8’de sözleşmeye “Gelinin fotoğrafları net olacak” eki).
+- 8: soğuk açılış (şahit satırında S, A, N; kalem İ’nin üstünde). Görev `a8_nikah` (harf = g8sira, kapi = h1 kararı, kalem = g8ara, anneanne = h5 kararı; 3 yeter;
+  ödül a8_nikah: h8b’de kırk yedi numaralı kâğıt, arkasında “Herkes içerideydi”). Yan `a8_yan` (aksam = h6 kararı, selin = g8sohbet).
+  h0 bölündü (h0b); g8sira: SANİYE harf harf, anneannenin benzetmeleriyle (yılan, çatı, merdiven, şapkalı çubuk, erik dalı, tarak) → g8_harf_tam / _ters (h2’de yakadaki kâğıt).
+  h3’te Onur sahnede. h4 bölündü (h4b): g8cekirdek (baban ile Kemal Bey: “Siz kaç numaraydınız?”, otuz iki yıl önce sıra, Kemal Bey’in kırk dakikası, çay ocağına kaçış) ->
+  g8ara (resmi_daire: saksının dibinde kalem, sıra makinesinin yanında Arda’nın kalemtıraşı, zeminde gözlük) → g8_kalem_tam / _yok (Füsun Hanım’ın dolma kalemi; h5’te anılır).
+  h5 süreli (varsayılan yaz_bekle). h7e’de 5. bölümün g5_ege_liste’si (sandığın üstünde şarkı listesi). h8 bölündü (h8b, bölüm sonu); g8sohbet: evlendiği gece Selin
+  (“evet derken bir saniye sana baktım”, selin_sir ise “kimseye söylemedin di mi”) → g8_selin_gece / _kisa (h8b).
+- 9: soğuk açılış (iki uçağın ışığı, peçetede okunmayan ad). Görev `a9_yokus` (limon = g9kanit, kelime = g9ara, plan = g9sira, soz = i6 kararı; 3 yeter; ödül a9_yokus:
+  i9’da sayfanın altında “Panik yok. Ama güzel.”). Yan `a9_yan` (turgut = i5 kararı, sevim = i5b kararı). i1 bölündü (i1b): g9sarma (annen ile Sevim Hanım Hayriye Hanım’ın
+  tenceresinde: “Limon az dedik”, “Ben yazdım. Bir yere.”) -> g9kanit (kim anne): buzdolabı çıktısının fotoğrafı ya da Selin’in tablosu (selin_hediye) doğru; tutanak, grup
+  yanlış; Alaz’ın limonu (aksam_alaz) komik → g9_limon_az / _cok (i7’de sarmalar). i3 bölündü (i3b); g9ara (kuzguncuk_oda: tabloda Hikmet dede, kirişte gelinliğin çivisi,
+  sandıkta tapu; HİKMET, ÇİVİ, EV) → g9_kelime_tam / _eksik (i4; iyi sonuçta “BAŞPARMAK”). i5b -> g9sira: yarının sayfası (giyinme → 18.12 iniş → buket → anneanne → ilk dans)
+  → g9_plan_tam / _karisik (i7). i6’da 4. bölümün g4_arda_cay’ı; i6 süreli (varsayılan soz_yok).
+- 10: soğuk açılış (altıya çeyrek, ip ışıkları söner). Görev `a10_kapi` “Bu gece hangi kapıdan?” (onur = g10sohbet, duvak = j0 kararı, sira = g10sira, cep = g10kanit;
+  3 yeter; ödülü yalnızca j6e, j6a, j6b, j6y’de son karardan önce “Bu yaz ilk kere kimse senin yerine karar vermiyor” ipucu satırı). Yan `a10_yan` (isik = j1, buket = j2b).
+  j0 bölündü (j0b): g10sohbet (damat: “kravat mı papyon mu”, “aksırırsam ne olur”) → g10_onur_sakin / _panik (j2) -> g10gelin (annen ile anneannen gelinliğin beli: “Sen giydin,
+  ben diktim”, “Üç tabak yedim.” “Dört.”). j2’de g6_yuzuk; j2 süreli (varsayılan yokus_onur). j3 iki kez bölündü: g10sira (Necla Abla’nın mikrofon listesi: anneanne → Turgut →
+  Kemal Bey → baban → sen) → g10_mik_sira / _karisik (j3b), g10kanit (mikrofondan önce cep: belediyedeki papatya ya da kırk yedi numara (a8_nikah) doğru, peçete yanlış, çekirdek
+  ve Alaz’ın limonu (gece_alaz) komik) → g10_cep_tamam / _bos (j4). j4’te g5_sevim_cubuk. Sonlar değişmedi.
+- 7-10’da dörtten uzun tek kişi konuşmaları (Selin g1/g7, anneanne g4/j3, Alaz g6/h7a/i2, Ege i1, Sevim i5b, Kemal i6, baban j6b) birer anlatıcı satırıyla bölündü.

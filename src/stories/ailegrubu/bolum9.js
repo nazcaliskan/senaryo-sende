@@ -25,11 +25,37 @@ import { N } from '../_ortak.js';
 //   selin_kalip / selin_ters / selin_uyku        düğünden önceki gece Selin'le
 //   gece_ege / gece_alaz / gece_yalniz           gece yarısı iskelede (10. bölüm okur)
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g9soguk (iki uçak, bir peçete); görev a9_yokus, yan a9_yan.
+//   i1 bölündü (i1b: Ege'nin uçağı). g9sarma: annen ile Sevim Hanım Hayriye Hanım'ın tenceresinin başında (uzun karşılıklı konuşma).
+//   g9kanit (kanıt): annenin “Limon az”ı yazılı nerede? -> g9_limon_az / g9_limon_cok (i7'de anılır)
+//   i3 bölündü (i3b: konuşmayı kim yazacak). g9ara (ara): alt katta anneannenin kelimelerinin eşyaları -> g9_kelime_tam / g9_kelime_eksik (i4'te anılır)
+//   g9sira (sıra): yarının sayfası, Selin'in satırları sıraya -> g9_plan_tam / g9_plan_karisik (i7'de anılır). i6 süreli karar (varsayılan soz_yok).
+//   Geri çağrı: g4_arda_cay (i6'da Arda'nın önünde Kemal Bey'in çayı).
 export const cast = {};
 
 export const bolum9 = {
-  start: 'i0',
+  start: 'g9soguk',
+  onceki: [
+    ['Selin ile Onur belediyede evlendi. Anneannen deftere adını kendi eliyle yazdı.'],
+    ['Akşamı alt katta Ege’yle geçirdin. Dedenin gitarı kırk yıl sonra çaldı.', 'aksam_ege'],
+    ['Akşamı sahilde Alaz’la geçirdin. Makinesiz.', 'aksam_alaz'],
+    ['Akşamı fırında Selin’le geçirdin. Tablosu artık sende.', 'aksam_selin'],
+    ['Sevim Hanım’ın çantası kırk dakika canlı yayında kaldı.'],
+    ['Ege’ye Berlin’den, Alaz’a Kapadokya’dan teklif geldi. İkisi de düğün günü.']],
+  gorevler: [
+    { id: 'a9_yokus', ad: 'Düğünden önceki gün', alt: 'Elli iki masa, yüz on dört metre. Yarın hiçbir şey ters gitmesin. Ya da gitsin, ama güzel.',
+      adimlar: [{ id: 'limon', ad: 'Sarmanın limonunu çöz' }, { id: 'kelime', ad: 'Anneannenin kelimelerini bul' }, { id: 'plan', ad: 'Yarının sayfasını sırala' }, { id: 'soz', ad: 'Arda ile Defne için bir söz söyle' }], gerek: 3,
+      odul: { set: 'a9_yokus', not: 'Yarının sayfasının en altına bir satır eklendi: “Panik yok. Ama güzel.”' } },
+    { id: 'a9_yan', ad: 'Mikrofon ve yayın', yan: true, alt: 'Yarın iki kişi bir şey söylemek istiyor: biri mikrofondan, biri telefondan.',
+      adimlar: [{ id: 'turgut', ad: 'Dayına cevap ver' }, { id: 'sevim', ad: 'Sevim Hanım’ın yayınına karar ver' }],
+      odul: { not: 'Turgut Dayı kırk mumu saydı. Bu sefer kırk bir çıktı. Biri senin için.' } }],
   nodes: {
+    g9soguk: { set: 'iskele', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece on bir. Bir iskele, bir fener, bir gitar kılıfı.'],
+      [N, 'Gökyüzünde iki uçağın ışığı. Biri on biri yirmi geçe kalkacak, biri on biri kırk geçe.'],
+      [N, 'Cebinde bir peçete. Üstünde senin adın, bir de okuyamadığın bir ad.']],
+      next: 'i0' },
+
     i0: { set: 'kuzguncuk', bolum: 'Bölüm 9 · Kararsız Gece', on: ['selin', 'anne', 'baba', 'kemal'], lines: [
       [N, 'İki ay sonra. Düğünden önceki gün, sabah sekiz.'],
       [N, 'Kuzguncuk yokuşunda bir kamyonet elli iki masa ile dört yüz sandalye boşaltıyor. Sayan kim?'],
@@ -87,7 +113,53 @@ export const bolum9 = {
       [N, 'Apartmanın emekli öğretmeni Nebahat Hanım Moda’dan gelmiş, elinde bir defter. Tutanak tutacak.'],
       [N, 'Kimse istemedi, tabii ki.'],
       [N, 'Yokuşun başında oturup gelenleri yazıyor: “Saat on iki. Berber geldi. Bakkal gazoz getirdi. Kedi Paşa da burada.”'],
-      [N, 'Paşa gerçekten burada. Hasan Efendi getirmiş.'],
+      [N, 'Paşa gerçekten burada. Hasan Efendi getirmiş.']],
+      next: 'g9sarma' },
+
+    // Hayriye Hanım'ın tenceresinin başında iki dünür (uzun karşılıklı konuşma).
+    g9sarma: { set: 'kuzguncuk', on: ['anne', 'sevim'], lines: [
+      [N, 'Öğle. Hayriye Hanım’ın kocaman tenceresinin başında iki dünür. Hayriye Hanım limon sıkıyor, annen kapağı kapatıyor.'],
+      ['anne', 'Hayriye Hanım, limon az dedik.'],
+      [N, 'Hayriye Hanım kapağı açıp bir limon daha sıkıyor. Cevabı bu.'],
+      ['sevim', 'Gülten Hanım, bence biraz limon iyidir. Benim annem sarmaya hep limon koyardı.'],
+      ['anne', 'Sizin anneniz Hayriye Hanım’la anlaşırdı o zaman.'],
+      ['sevim', 'Ege bayılırdı ama.'],
+      ['anne', 'Ben Selin’i limonsuz büyüttüm. Bakın ne oldu. Tablo.'],
+      [N, 'Sevim Hanım gülmemek için nane limonunun bardağına eğiliyor.'],
+      ['sevim', 'Peki kim dedi limon az? Yazılı bir şey var mı?'],
+      ['anne', 'Var. Ben yazdım.'],
+      ['sevim', 'Nereye?'],
+      ['anne', 'Bir yere. Hatırlamıyorum. Ama yazdım.'],
+      [N, 'Hayriye Hanım tencerenin başından “Göster” diyor. İki dünür birden sana dönüyor.']],
+      next: 'g9kanit' },
+
+    // Mini oyun (kanıt): annenin "Limon az"ı nerede yazılı?
+    g9kanit: { set: 'kuzguncuk', on: ['anne', 'sevim'], lines: [
+      [N, 'Annen “Göster şuna” diyor gözleriyle. Hayriye Hanım limonu havada tutuyor, bekliyor.']],
+      ipucu: 'Annen iki ay önce Selin’in tablosuna kendi notunu eklemişti. O tablonun çıktısı buzdolabına asıldı. Tablo şimdi kimde?',
+      oyun: { tur: 'kanit', kim: 'anne', soru: 'Annenin notunu Hayriye Hanım’a göster.', esyalar: [
+        { id: 'cikti', ad: 'Buzdolabının fotoğrafı', t: 'Telefonunda: buzdolabı, mıknatıs, Selin’in tablo çıktısı.', sonuc: 'dogru', tepki: 'Fotoğrafı büyütüyorsun. Sarma satırında annenin el yazısı: Limon az. Hayriye Hanım gözlüğünü takıyor.' },
+        { id: 'tablo', ad: 'Selin’in tablosu', t: 'Fırında Selin sana verdi. Bütün satırlar, bütün notlar.', if: 'selin_hediye', sonuc: 'dogru', tepki: 'Tabloyu açıyorsun. Sarma: karşı ev. Not: Limon az. Annenin adı yanında.' },
+        { id: 'tutanak', ad: 'Nebahat Hanım’ın tutanağı', t: 'Yokuşun başında, saat saat: kim geldi, kim ne getirdi.', sonuc: 'yanlis', tepki: '“Saat on iki. Berber geldi. Bakkal gazoz dizdi.” Limondan tek kelime yok.' },
+        { id: 'grup', ad: 'Aile grubu', t: 'Karacalar Resmi. Bugün dört yüz mesaj.', sonuc: 'yanlis', tepki: 'Dört yüz mesajın hiçbiri limon değil. Biri Paşa’nın fotoğrafı.' },
+        { id: 'limon', ad: 'Alaz’ın limonu', t: 'Sahilde cebine koymuştu. Hâlâ duruyor.', if: 'aksam_alaz', sonuc: 'komik', tepki: 'Hayriye Hanım limonu elinden kapıp tencereye sıkıyor. Kanıt sarmaya gitti.' }] },
+      choices: [
+        { t: 'Annenin notu ortaya çıktı.', to: 'g9kanit_iyi', sonuc: 'dogru', set: 'g9_limon_az', adim: 'a9_yokus.limon' },
+        { t: 'Limon kazandı.', to: 'g9kanit_kotu', set: 'g9_limon_cok' }] },
+
+    g9kanit_iyi: { set: 'kuzguncuk', on: ['anne', 'sevim'], lines: [
+      [N, 'Hayriye Hanım yazıya uzun uzun bakıyor. Sonra son limonu önlüğünün cebine koyuyor.'],
+      ['anne', 'Az, Hayriye Hanım. Az.'],
+      ['sevim', 'Yazılı belge. Gülten Hanım’la tartışılmıyor artık.']],
+      next: 'i1b' },
+
+    g9kanit_kotu: { set: 'kuzguncuk', on: ['anne', 'sevim'], lines: [
+      [N, 'Hayriye Hanım zafer kazanmış bir komutan gibi son limonu da tencereye sıkıyor.'],
+      ['sevim', 'Bence güzel olacak Gülten Hanım. Ekşi ama güzel.'],
+      [N, 'Annen kapağı kapatıp bir şey demiyor. Cam bezi olsa şimdi silerdi.']],
+      next: 'i1b' },
+
+    i1b: { set: 'kuzguncuk', on: ['ege'], lines: [
       [N, 'Ege yokuşun tepesinde, anneannenin bahçe duvarına iki büyük hoparlör, bir ses masası ve kablolar kuruyor.'],
       [N, 'Arda kabloları yokuşun aşağısına seriyor. Ege bir kabloyu bağlarken telefonu cebinde titriyor, ama bakmıyor.'],
       [N, 'İki aydır o telefon her gün aynı saatte titriyor.'],
@@ -109,6 +181,7 @@ export const bolum9 = {
       ['ege', 'Uçak on biri yirmi geçe. Bu gece.'],
       ['ege', 'Gidersem yarın akşam Berlin’de bir stüdyonun anahtarını alırım.'],
       ['ege', 'Kalırsam yarın akşam bu yokuşta bir ablanın düğününde müzik çalarım. İkisi de benim işim.'],
+      [N, 'Ege kablonun ucunu parmağına doluyor.'],
       ['ege', 'İkisi de benim şarkım.'],
       [N, 'Ege kulaklığını çıkarıp ses masasının üstüne koyuyor.'],
       [N, 'Kulak yastığında kaset çıkartmasının yerinde artık sadece yapışkanın bıraktığı ince bir çerçeve var.'],
@@ -157,6 +230,7 @@ export const bolum9 = {
       ['alaz', 'Kapadokya. Bir kapak.'],
       ['alaz', 'Benim adım bir derginin kapağının köşesinde, küçük harflerle. Annem görse bankadan istifa ettiğimi komşulara söylerdi.'],
       ['alaz', 'İlk kere. Ama yarın burada bir gelin yokuşu inecek ve güneş tam arkasından batacak.'],
+      [N, 'Alaz ellerini kaldırıp parmaklarıyla bir kadraj yapıyor.'],
       ['alaz', 'Bu kareyi yüz yıl ararsın.'],
       [N, 'Alaz cüzdanını çıkarıyor. Bantlı fotoğraf hâlâ orada, annesinin yanındaki bantla.'],
       [N, '“O boşluğa bir düğün koyacaktım” diyor.'],
@@ -204,7 +278,10 @@ export const bolum9 = {
       [N, 'Karalamaların altından birkaç kelime okunuyor: HİKMET. EV.'],
       [N, 'ÇİVİ. KOVA.'],
       [N, 'Bir de GÖRÜLDÜ. Anneannen bu kelimeyi nereden öğrendi, bilmiyorsun.'],
-      [N, 'Belki her gece merdivenin başında dinlediği şarkıdan, belki de gruptan.'],
+      [N, 'Belki her gece merdivenin başında dinlediği şarkıdan, belki de gruptan.']],
+      next: 'g9ara' },
+
+    i3b: { set: 'kuzguncuk_oda', on: ['anneanne'], lines: [
       ['anneanne', 'Yetmiş sekiz yaşındayım ve ilk kere bir şey yazıyorum ki bir kalabalık dinleyecek. Bir sayfa.'],
       ['anneanne', 'Ne yazayım? Dedeni mi yazayım, evi mi yazayım, Selin’i mi?'],
       ['anneanne', 'Hepsini yazarsam sabaha kadar sürer. Harflerim yavaş.'],
@@ -215,6 +292,34 @@ export const bolum9 = {
         { t: '“Kendi kelimelerin, kendi harflerin. Ben dokunmuyorum.”', to: 'i4', set: 'konusma_kendi', toast: 'Anneannen kalemi aldı. Bir satır yazdı. Sonra bir tane daha.' },
         { t: '“Kâğıtsız konuş, anneanne. Kırk yıldır sesli mesaj atıyorsun.”', to: 'i4', set: 'konusma_kagitsiz', toast: 'Anneannen güldü. “Sesli mesaj. Doğru.”' }] },
 
+    // Mini oyun (ara): alt katta anneannenin kelimelerinin eşyaları.
+    g9ara: { set: 'kuzguncuk_oda', on: ['anneanne'], lines: [
+      ['anneanne', 'Kelimeleri yazdım. Hikâyeleri kaçıyor. Bir eşyaya bakarsam gelir.'],
+      [N, 'Anneannen gözlüğünü düzeltiyor. Odada kırk yılın eşyası var. Kelimelerin üçünü bulsan yeter.']],
+      ipucu: 'HİKMET, ÇİVİ, EV. Bir yüz duvarda asılı, bir çivi yukarıda, bir ev kâğıtta durur.',
+      oyun: { tur: 'ara', soru: 'Anneannenin üç kelimesinin eşyasını bul.', gerek: 3, hak: 3,
+        noktalar: [
+          { yer: 'tablo', ad: 'Küçük tablo', t: 'Duvardaki küçük çerçevede Hikmet dede, gençken, kasketli. HİKMET.' },
+          { yer: 'kiris', ad: 'Tavan kirişi', t: 'Kirişte paslı bir çivi. Hikmet dede elli iki yıl önce gelinliği buraya asmış. ÇİVİ.' },
+          { yer: 'sandik', ad: 'Sandık', t: 'Sandığın dibinde evin sararmış tapusu. Köşesinde anneannenin parmak izi. EV.' },
+          { yer: 'kilim', ad: 'Kilim', bos: true, t: 'Kilimin üstünde Arda’nın kablolarından biri. Konuşmaya girmez, yokuşa girer.' },
+          { yer: 'afis', ad: 'Eski afiş', bos: true, t: 'Eski bir gazino gecesinin afişi. Konuşmaya girerse Necla Abla mikrofonu bırakmaz.' },
+          { yer: 'zemin', ad: 'Ahşap zemin', bos: true, t: 'Tahta gıcırdıyor. Bunun da bir hikâyesi var ama başka bir güne.' }],
+        sonucMetni: { tamam: 'Hikmet, çivi, ev. Anneannen üç eşyaya bakıp üç kere gülümsüyor.', eksik: 'Kelimeler kâğıtta duruyor, hikâyeleri hâlâ kaçak.' } },
+      choices: [
+        { t: 'Üç kelimenin eşyası bulundu.', to: 'g9ara_iyi', sonuc: 'tamam', set: 'g9_kelime_tam', adim: 'a9_yokus.kelime' },
+        { t: 'Eşyalar sustu.', to: 'g9ara_kotu', set: 'g9_kelime_eksik' }] },
+
+    g9ara_iyi: { set: 'kuzguncuk_oda', on: ['anneanne'], lines: [
+      ['anneanne', 'Bu çivi. Deden çakarken başparmağına vurdu. Bir hafta bana el sallayamadı.'],
+      [N, 'Anneannen gülüp defterin kenarına bir şey daha yazıyor: BAŞPARMAK.']],
+      next: 'i3b' },
+
+    g9ara_kotu: { set: 'kuzguncuk_oda', on: ['anneanne'], lines: [
+      ['anneanne', 'Kafam bugün kalabalık. Yokuş kadar.'],
+      [N, 'Anneannen defteri kapatıp yine açıyor. Kelimeler yerinde, gerisi yarına kalmış.']],
+      next: 'i3b' },
+
     i4: { set: 'kuzguncuk_oda', on: ['anneanne', 'turgut'], lines: [
       [N, 'Anneannenin yanına oturuyorsun. Anneannen konuşuyor, sen yazıyorsun: dede, ev, erik ağacı, kova, bir çivi, Selin’in doğduğu gece.', 'konusma_yardim'],
       [N, 'Sonra anneannen kalemi alıp senin yazdıklarını kendi büyük, titrek ama düz harfleriyle temize çekiyor. Sayfa doluyor.', 'konusma_yardim'],
@@ -224,6 +329,8 @@ export const bolum9 = {
       [N, '“Kâğıtsız konuş.”', 'konusma_kagitsiz'],
       [N, 'Anneannen gülüyor: “Sesli mesaj. Doğru. Ben kırk yıl sesli mesaj attım, hepsini yanlış kişiye. Yarın bir kere doğru kişiye atacağım. Hepsine birden.”', 'konusma_kagitsiz'],
       [N, 'Defteri kapatıyor ama kalemi elinde tutuyor: “Yine de yazacağım. Cebime koyacağım. Unutursam bakarım.”', 'konusma_kagitsiz'],
+      [N, 'Defterin kenarında üç kelime büyük harfle, altları çizili: HİKMET, ÇİVİ, EV. Her birinin yanında bir eşyanın adı.', 'g9_kelime_tam'],
+      [N, 'Defterde hâlâ karalamalar. Anneannen kalemin ucunu ısırıyor, tıpkı Selin gibi.', 'g9_kelime_eksik'],
       [N, 'Anneannen telefonunu alıyor. İki aydır kendine ait, Arda’nın kurduğu, yazıları kocaman bir telefonu var.'],
       [N, 'Konuşmasının fotoğrafını çekip düzeltmen için sana yollayacak ve altına bir not yazıyor: “Torunum düzelt.”'],
       [N, 'Ekranda anneannenin sohbetleri büyük harflerle sıralı: en üstte Karacalar Resmi, hemen altında senin adın.'],
@@ -279,9 +386,9 @@ export const bolum9 = {
       [N, 'Ya da hiç. Ne diyorsun?']],
       ipucu: 'Bir dayı bir mikrofon istiyor. Ona izin vermek, vermemek ya da sözlerini önceden yazdırmak; yarın bir düğünde bir ailenin nasıl barışacağını değiştirir.',
       choices: [
-        { t: '“Konuş dayı. Mikrofon senin.”', to: 'i5b', set: 'turgut_konus', toast: 'Turgut Dayı mumları yeniden saydı. Kırk.' },
-        { t: '“Yarın değil, dayı. Bu gece. Annene. Baş başa.”', to: 'i5b', set: 'turgut_sus', guven: { selin: +1 }, toast: 'Turgut Dayı annesinin elini tuttu.' },
-        { t: '“Konuş ama önce yaz. Anneannemin defterine.”', to: 'i5b', set: 'turgut_yaz', toast: 'Anneannen mavi defteri oğluna uzattı.' }] },
+        { t: '“Konuş dayı. Mikrofon senin.”', to: 'i5b', set: 'turgut_konus', toast: 'Turgut Dayı mumları yeniden saydı. Kırk.', adim: 'a9_yan.turgut' },
+        { t: '“Yarın değil, dayı. Bu gece. Annene. Baş başa.”', to: 'i5b', set: 'turgut_sus', guven: { selin: +1 }, toast: 'Turgut Dayı annesinin elini tuttu.', adim: 'a9_yan.turgut' },
+        { t: '“Konuş ama önce yaz. Anneannemin defterine.”', to: 'i5b', set: 'turgut_yaz', toast: 'Anneannen mavi defteri oğluna uzattı.', adim: 'a9_yan.turgut' }] },
 
     i5b: { set: 'kuzguncuk', on: ['sevim', 'anne'], lines: [
       [N, '“Konuş dayı.” Turgut Dayı mumları yeniden sayıyor.', 'turgut_konus'],
@@ -301,6 +408,7 @@ export const bolum9 = {
       ['sevim', 'Yarın. Düğün.'],
       ['sevim', 'Bir yayın yapabilir miyim? Bir tane.'],
       ['sevim', 'Kısa. Ben yüz on dört kişiye söz verdim, iki ay önce, bir oğlum düğünde müzik çalacak, görün diye.'],
+      [N, 'Annen Sevim Hanım’ın kaşığını tutup durduruyor.'],
       ['sevim', 'Bir de Rize’de bir kadın var. Alaz’ın annesi.'],
       ['sevim', 'Bana yazdı. Oğlunun çektiği bir düğünü görmek istiyormuş.'],
       ['sevim', 'Hiç görmemiş.'],
@@ -317,9 +425,31 @@ export const bolum9 = {
       [N, 'Altında bir fotoğraf: bantlı bir gelin fotoğrafı. Ne diyorsun?']],
       ipucu: 'Bir anne bir yayın istiyor; bir başka anne bir oğlu görmek istiyor. Yayına izin vermek, vermemek ya da yalnızca birkaç kişiye açmak: yarın kimlerin bu yokuşu uzaktan izleyeceğini belirler.',
       choices: [
-        { t: '“Yapın, Sevim Hanım. Ama çubuksuz.”', to: 'i6', set: 'yayin_evet', toast: 'Sevim Hanım çubuğu yere bıraktı. Ayağıyla itti.' },
-        { t: '“Yarın yayın yok. Bir video çekin, sonra yollayın.”', to: 'i6', set: 'yayin_hayir', guven: { selin: +1 }, toast: 'Sevim Hanım başını salladı. Rahatladı bile.' },
-        { t: '“Sadece iki kişiye. Rize’ye ve... gerekirse Berlin’e.”', to: 'i6', set: 'yayin_ozel', guven: { alaz: +1 }, toast: 'Sevim Hanım iki numarayı yeni bir gruba ekledi.' }] },
+        { t: '“Yapın, Sevim Hanım. Ama çubuksuz.”', to: 'g9sira', set: 'yayin_evet', toast: 'Sevim Hanım çubuğu yere bıraktı. Ayağıyla itti.', adim: 'a9_yan.sevim' },
+        { t: '“Yarın yayın yok. Bir video çekin, sonra yollayın.”', to: 'g9sira', set: 'yayin_hayir', guven: { selin: +1 }, toast: 'Sevim Hanım başını salladı. Rahatladı bile.', adim: 'a9_yan.sevim' },
+        { t: '“Sadece iki kişiye. Rize’ye ve... gerekirse Berlin’e.”', to: 'g9sira', set: 'yayin_ozel', guven: { alaz: +1 }, toast: 'Sevim Hanım iki numarayı yeni bir gruba ekledi.', adim: 'a9_yan.sevim' }] },
+
+    // Mini oyun (sıra): yarının sayfası.
+    g9sira: { set: 'kuzguncuk', lines: [
+      [N, 'Akşamüstü. Selin’in tablosu sende ve yarının sayfası karışık. Biri satırları kesip yapıştırmış, sırasız.'],
+      [N, 'Yarın akşam yüz on dört metrelik bir yokuşta her şey bir sırayla olacak. Ya da olmayacak.']],
+      ipucu: 'Gelin önce hazırlanır. Alaz’ın güneşi altıyı on iki geçe. Buket gelin indikten sonra atılır. Konuşmalar dans başlamadan biter.',
+      oyun: { tur: 'sira', soru: 'Yarının sayfasını sırala.', hata: 2,
+        kartlar: ['Gelin alt katta giyinir, duvak takılır', 'Altıyı on iki geçe gelin yokuşu iner, güneş arkasında', 'Gelin buketini atar', 'Anneannen mikrofona çıkar', 'İlk dans'],
+        sonucMetni: { dogru: 'Beş satır, beş saat. Tablo ilk kere senin elinden düzgün çıkıyor.', yanlis: 'Buket gelin inmeden atılmaz. Selin görse kalem kapağını yerdi.' } },
+      choices: [
+        { t: 'Yarının sayfası sıralı.', to: 'g9sira_iyi', sonuc: 'dogru', set: 'g9_plan_tam', adim: 'a9_yokus.plan' },
+        { t: 'Sayfa karışık kaldı.', to: 'g9sira_kotu', set: 'g9_plan_karisik' }] },
+
+    g9sira_iyi: { set: 'kuzguncuk', lines: [
+      [N, 'Sayfayı katlayıp çantana koyuyorsun. Annen ip ışığının ucundan bakıyor: “Selin’in kızı gibi oldun.”'],
+      [N, 'Selin’in kızı. Bunun bir iltifat olup olmadığını yarın anlayacaksın.']],
+      next: 'i6' },
+
+    g9sira_kotu: { set: 'kuzguncuk', lines: [
+      [N, 'Sayfayı olduğu gibi katlıyorsun. Satırlar içeride birbirine giriyor.'],
+      [N, 'Yarın bir yokuş, kendi sırasını kendisi bulacak. Umarım.']],
+      next: 'i6' },
 
     i6: { set: 'kuzguncuk', mood: 'gece', on: ['baba', 'kemal', 'arda', 'defne'], lines: [
       [N, 'Akşam olunca yokuşun ışıkları yanıyor. Annenin gerdiği ip ışıkları erik ağacından iskeleye kadar uzanıyor.'],
@@ -337,6 +467,7 @@ export const bolum9 = {
       [N, 'Saksının altında yepyeni bir altlık duruyor. On iki yıllık savaşın sonu bir saksı altlığı.'],
       [N, 'Tarih kitapları bunu yazmaz.'],
       [N, 'Bir masa ötede Arda ile Defne el ele oturuyor. Apartman toplantısından beri kimse saklamıyor.'],
+      [N, 'Arda’nın önünde iki çay bardağı. Biri Kemal Bey’in. Apartman toplantısından beri sabahları ona da koyuyor.', 'g4_arda_cay'],
       [N, 'Kemal Bey kızının elinin nerede olduğunu biliyor, baban da oğlununkinin.'],
       [N, 'İki baba iki aydır bunu her sabah dörtte, fırında konuşuyor.'],
       [N, 'Apartman toplantısında Arda’yı ayağa kaldıran sendin.', 'gurultu_arda'],
@@ -351,6 +482,7 @@ export const bolum9 = {
       ['kemal', 'Nihat ile karar verdik. Arda ile Defne’ye bir söz keselim.'],
       ['kemal', 'Yarın. Düğünde.'],
       ['kemal', 'Ama yarın Selin’in günü. Belki bu gece.'],
+      [N, 'Baban bıyığını sıvazlıyor, bir şey demiyor.'],
       ['kemal', 'Burada. Bu masada.'],
       ['kemal', 'Ya da hiç. Çocuklar karar versin.'],
       ['kemal', 'Sen ne dersin? Sen bu apartmanın en çok şey bilen insanısın.'],
@@ -362,11 +494,12 @@ export const bolum9 = {
       [N, 'Arda masadan sana bakıyor ve gözleri bir şey söylüyor: yardım et. Ya da: karışma.'],
       [N, 'Ya da ikisi birden. Defne Arda’nın elini sıkıyor.'],
       [N, 'Ne diyorsun?']],
+      sure: 10,
       ipucu: 'İki baba iki gence bir söz kesmek istiyor. Bunun zamanını sen söyleyebilirsin; ama asıl karar kimin, onu da hatırlatabilirsin.',
       choices: [
-        { t: '“Bu gece. Burada. Yokuş şahit olsun.”', to: 'i7', set: 'soz_bugece', toast: 'Kemal Bey şapkasını çıkardı. Baban bıyığını sıvazladı.' },
-        { t: '“Yarın, düğünün sonunda. Selin’in gününden sonra.”', to: 'i7', set: 'soz_yarin', guven: { selin: +1 }, toast: 'Arda sana başını salladı. Rahatladı.' },
-        { t: '“Hiç. Onlar karar versin. Söz bizim değil.”', to: 'i7', set: 'soz_yok', toast: 'Defne sana bir kalp yaptı. Parmaklarıyla.' }] },
+        { t: '“Bu gece. Burada. Yokuş şahit olsun.”', to: 'i7', set: 'soz_bugece', toast: 'Kemal Bey şapkasını çıkardı. Baban bıyığını sıvazladı.', adim: 'a9_yokus.soz' },
+        { t: '“Yarın, düğünün sonunda. Selin’in gününden sonra.”', to: 'i7', set: 'soz_yarin', guven: { selin: +1 }, toast: 'Arda sana başını salladı. Rahatladı.', adim: 'a9_yokus.soz' },
+        { t: 'Bir şey deme. Sonunda omuz silk: “Hiç. Onlar karar versin. Söz bizim değil.”', to: 'i7', set: 'soz_yok', toast: 'Defne sana bir kalp yaptı. Parmaklarıyla.', varsayilan: true, adim: 'a9_yokus.soz' }] },
 
     i7: { set: 'kuzguncuk', mood: 'gece', on: ['selin'], lines: [
       [N, '“Bu gece. Burada.” Kemal Bey şapkasını çıkarıyor, baban bıyığını sıvazlıyor, Rıza Usta bir tepsi çörek getiriyor.', 'soz_bugece'],
@@ -400,10 +533,15 @@ export const bolum9 = {
       ['selin', 'Bugün tablo sendeydi. Hiç açmadım.'],
       ['selin', 'Biliyor musun, hayatımda ilk kere bir günü tablosuz geçirdim. Masalar yine dizildi.'],
       ['selin', 'Işıklar yine yandı. Kimse ölmedi.'],
+      [N, 'Selin bir erik koparıp avucunda çeviriyor.'],
       ['selin', 'Ben bunu otuz bir yıl bilmeden yaşamışım.'],
+      [N, 'Yarının sayfası çantanda, satır satır sıralı. Selin bakmıyor bile. Bakmadığı için rahat.', 'g9_plan_tam'],
+      [N, 'Yarının sayfası çantanda, satırları hâlâ karışık. Selin sormuyor, sen de söylemiyorsun.', 'g9_plan_karisik'],
       [N, 'Selin gözlerini kapatıp erik dallarının arasından gökyüzüne bakıyor.'],
       [N, 'Yokuştan aşağıdan, masaların arasından, Hayriye Hanım’ın sesi geliyor: “Sarmalar hazır! Limon az!”'],
       [N, 'Selin gülüyor: “Annem söylemiş. Limon az. Annem her şeye karışıyor. İyi ki karışıyor.”'],
+      [N, 'Ama sarmalar limonlu. Hayriye Hanım kazandı. Selin yine de bir tane yiyip yüzünü buruşturuyor.', 'g9_limon_cok'],
+      [N, 'Gerçekten de az. Hayriye Hanım son limonu önlüğünün cebinde taşıyor. Yarın için.', 'g9_limon_az'],
       [N, 'Çantanda iki aydır taşıdığın bir şey var: Melahat Hanım’ın çekmecesinden çıkan, annenin gelinlik kalıbı.', 'kalip_surpriz'],
       [N, '“Bel iki parmak daralt. Gelin heyecandan zayıfladı.” Bir de anneannenin parmak izi.', 'kalip_surpriz'],
       [N, 'Düğün sabahı sürpriz olacaktı. Ama bu gece de olabilir.', 'kalip_surpriz'],
@@ -491,6 +629,7 @@ export const bolum9 = {
       [N, 'Ege sana bakmıyor. Ama şarkı Görüldü.', 'gece_ege'],
       [N, 'Ayrılırken Alaz limonu senin cebine koyuyor: “Elinde bir şey olsun. Yarın gelin yokuşu inerken ellerin titreyecek. Limonu sık.”', 'gece_alaz'],
       [N, 'Gülüp yokuştan yukarı çıkıyor ve ışıldağın direğine kadar bir kere dönüp bakıyor.', 'gece_alaz'],
+      [N, 'Çantandaki sayfanın en altında kendi yazın: “Panik yok. Ama güzel.” Selin’in cümlesi, senin elinden.', 'a9_yokus'],
       [N, 'Saat gece yarısını gösterdiği anda telefonun titriyor: Karacalar Resmi, anneanne, yazılı ve büyük harflerle: “DÜĞÜN GÜNÜ. HERKES UYUSUN. BEN UYUMAYACAĞIM.”'],
       [N, 'Altına annen “Ben de” yazıyor, baban “Ben de.” Selin, minderin üstünden ya da yukarıdan: “Ben uyuyorum.”'],
       [N, 'Bir dakika sonra: “Uyuyamıyorum.” Arda: “Defne de uyumuyor.”'],

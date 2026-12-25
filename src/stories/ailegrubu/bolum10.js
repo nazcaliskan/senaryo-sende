@@ -18,11 +18,40 @@ import { sonlar } from './sonlar.js';
 // Bu bölümün bayrakları: duvak_anne / duvak_anneanne / duvak_sen; isik_kemal / isik_mum / isik_mahalle;
 //   yokus_yan / yokus_on / yokus_onur; buket_tut / buket_defne / buket_anneanne; mik_kisa / mik_selin; dans_ege / dans_alaz / dans_baba / dans_yok.
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g10soguk (ip ışıkları söner); görev a10_kapi, yan a10_yan.
+//   j0 bölündü (j0b: duvak). g10sohbet (sohbet): damat Onur iki sokak öteden yazıyor -> g10_onur_sakin / g10_onur_panik (j2'de anılır)
+//   g10gelin: annen ile anneannen gelinliğin beli için atışıyor, Selin ortada (uzun karşılıklı konuşma). j2 süreli karar (varsayılan yokus_onur).
+//   j3 iki kez bölündü (j3b: konuşmalar, j3c: mikrofon sende). g10sira (sıra): Necla Abla'nın mikrofon listesi -> g10_mik_sira / g10_mik_karisik (j3b'de anılır)
+//   g10kanit (kanıt): mikrofona çıkmadan cebinden ne çıkarıyorsun -> g10_cep_tamam / g10_cep_bos (j4'te anılır)
+//   Görev ödülü yalnızca j6e, j6a, j6b, j6y'de son karardan önce bir ipucu satırı; sonlar, koşulları ve ödülleri değişmedi.
+//   Geri çağrılar: g6_yuzuk (j2'de annenin iki yüzüğü), g5_sevim_cubuk (j4'te masanın altındaki çubuk).
 export const cast = {};
 
 export const bolum10 = {
-  start: 'j0',
+  start: 'g10soguk',
+  onceki: [
+    ['Düğünden önceki gün yokuşa elli iki masa kuruldu.'],
+    ['Ege’ye “Git” dedin. Uçağı on biri yirmi geçeydi.', 'berlin_git'],
+    ['Ege’ye “Kal” dedin.', 'berlin_kal'],
+    ['Ege’ye “Sen karar ver” dedin.', 'berlin_sen'],
+    ['Alaz’a “Kapağı çek” dedin.', 'kapak_git'],
+    ['Alaz’a “Düğünü çek” dedin.', 'kapak_kal'],
+    ['Alaz’a “Sen karar ver” dedin.', 'kapak_sen'],
+    ['Gece yarısı anneannen yazdı: “DÜĞÜN GÜNÜ. HERKES UYUSUN.”']],
+  gorevler: [
+    { id: 'a10_kapi', ad: 'Bu gece hangi kapıdan?', alt: 'Bugün Selin’in günü. Gecenin sonunda bir kapıyı sen seçeceksin.',
+      adimlar: [{ id: 'onur', ad: 'Damadı sakinleştir' }, { id: 'duvak', ad: 'Duvağı birine ver' }, { id: 'sira', ad: 'Mikrofon listesini yaz' }, { id: 'cep', ad: 'Mikrofonda bir şeye tutun' }], gerek: 3,
+      odul: { set: 'a10_kapi', not: 'Gecenin sonunda bir ipucu seni bekliyor.' } },
+    { id: 'a10_yan', ad: 'Yokuşun ışığı', yan: true, alt: 'Işıklar sönecek, bir buket uçacak.',
+      adimlar: [{ id: 'isik', ad: 'Karanlıkta yokuşa ışık bul' }, { id: 'buket', ad: 'Buketle bir şey yap' }],
+      odul: { not: 'Nebahat Hanım’ın tutanağına bir satır: “Saat altıya çeyrek. Işığı biri buldu.”' } }],
   nodes: {
+    g10soguk: { set: 'kuzguncuk', soguk: true, lines: [
+      [N, 'Altıya çeyrek var. Yokuşun bütün ip ışıkları bir anda sönüyor.'],
+      [N, 'Dört yüz kişi birbirine bakıyor. Yokuşun tepesinde bir gelin, bir duvak, bir bahçe kapısı.'],
+      [N, 'Gelin tek kelime etmiyor. Sadece sana bakıyor.']],
+      next: 'j0' },
+
     j0: { set: 'kuzguncuk_oda', bolum: 'Bölüm 10 · Yokuştan İnen Gelin', on: ['selin', 'anne', 'anneanne'], lines: [
       [N, 'Düğün günü, saat dört. Anneannenin alt katında Selin gelinliğiyle duruyor, ağlamamak için tavana bakıyor.'],
       [N, 'İki saat sonra yokuştan inecek.'],
@@ -31,7 +60,60 @@ export const bolum10 = {
       [N, 'Açık kepenkten yokuşun sesi giriyor: tabak, çatal, kahkaha. Hayriye Hanım bağırıyor: “Sarmalar soğumasın!”'],
       [N, 'Hoparlör deneniyor: bir, iki, bir, iki.'],
       [N, 'Odaya sadece sen, annen ve anneannen girebiliyorsunuz. Kapıda Selin’in kankası Gizem nöbette.'],
-      [N, 'Sevim Hanım iki kere denedi: “Gelin meşgul.”'],
+      [N, 'Sevim Hanım iki kere denedi: “Gelin meşgul.”']],
+      next: 'g10sohbet' },
+
+    // Mini oyun (sohbet): damat iki sokak öteden yazıyor.
+    g10sohbet: { set: 'kuzguncuk_oda', lines: [
+      [N, 'Telefonun titriyor. Onur. Sevim Hanım’ın evinden, iki sokak öteden yazıyor. Her mesajın sonunda bir “efendim”.']],
+      ipucu: 'Onur bugün karar vermek istemiyor, birinin ona söylemesini istiyor. Net ol, kısa ol, mendili unutma.',
+      oyun: { tur: 'sohbet', kim: 'onur', soru: 'Damat yazıyor. Cevap ver.', akis: [
+        ['onur', 'efendim'],
+        ['onur', 'kravat mı papyon mu. tabloda yazıyordu. tablo sizde efendim'],
+        { secenek: [
+          { t: 'Kravat. Lacivert. Papyon Selin’in kâbusu.', y: 1, cevap: [['onur', 'kravat. tamam efendim. çok teşekkür ederim efendim']] },
+          { t: 'İkisini birden tak.', y: 0, cevap: [['onur', 'denedim efendim. olmuyor']] },
+          { t: 'Bilmem, Selin’e sor.', y: -1, cevap: [['onur', 'gelin meşgul diyorlar efendim. annem iki kere denedi']] }] },
+        ['onur', 'bir şey daha. aksırırsam ne olur'],
+        { secenek: [
+          { t: 'Mendil sol cebinde. Aksırırsan Selin güler. O kadar.', y: 1, cevap: [['onur', 'sol cep. sağa da bir tane koydum efendim. yedek']] },
+          { t: 'Belediyede aksırdın, yine evlendin.', y: 0, cevap: [['onur', 'doğru efendim. kediden de özür dilemiştim']] },
+          { t: 'Aksırma.', y: -1, cevap: [['onur', 'elimde değil efendim. yokuşta kedi var mı']] }] },
+        ['onur', 'altıyı on iki geçe yokuşun dibindeyim. söz']],
+      sonucMetni: { iyi: 'Onur bir aksırık resmi gönderiyor. Bu sefer sevinçten.', orta: 'Onur “tamam efendim” yazıyor. Sonra bir daha. Sonra bir daha.', kotu: 'Onur yazmayı bırakıyor. Ekranda “çevrimiçi” yazısı titriyor.' } },
+      choices: [
+        { t: 'Damat sakinleşti.', to: 'g10sohbet_iyi', sonuc: 'iyi', set: 'g10_onur_sakin', adim: 'a10_kapi.onur' },
+        { t: 'Damat hâlâ panikte.', to: 'g10sohbet_kotu', set: 'g10_onur_panik' }] },
+
+    g10sohbet_iyi: { set: 'kuzguncuk_oda', on: ['selin'], lines: [
+      [N, 'Telefonu cebine koyuyorsun. Kapının arkasından Sevim Hanım’ın sesi: “Oğlum sakinleşmiş! Kim ne dedi?”'],
+      [N, 'Kimse cevap vermiyor. Selin aynadan sana bakıp gülümsüyor.']],
+      next: 'g10gelin' },
+
+    g10sohbet_kotu: { set: 'kuzguncuk_oda', on: ['selin'], lines: [
+      [N, 'Telefonu cebine koyuyorsun. İki sokak ötede bir damat, kravatla papyon arasında kalmış.'],
+      ['selin', 'Onur mu? Kravat. Söyle ona kravat.'],
+      [N, 'Selin gözlerini kapatıyor. Tablosuz gününün ilk tablosu bu.']],
+      next: 'g10gelin' },
+
+    // Annen ile anneannen gelinliğin beli için atışıyor, Selin ortada (uzun karşılıklı konuşma).
+    g10gelin: { set: 'kuzguncuk_oda', on: ['selin', 'anne', 'anneanne'], lines: [
+      [N, 'Selin aynanın önünde bir dönüyor. Etek alt katın tozunu kaldırıyor.'],
+      ['anne', 'Bel. Bel iki parmak dar olmuş.'],
+      ['anneanne', 'Dar olmamış. Senin gözün dar.'],
+      ['anne', 'Anne, ben bu gelinliği giydim. Bilirim.'],
+      ['anneanne', 'Sen giydin, ben diktim. Ben daha iyi bilirim.'],
+      [N, 'Selin ikisinin arasında, kollarını iki yana açmış, bir korkuluk gibi duruyor.'],
+      ['selin', 'Nefes alabiliyorum. Bu yeter.'],
+      ['anne', 'Nefes almak yetmez kızım. Oturacaksın, yiyeceksin.'],
+      ['anneanne', 'Sarma yiyecek. Limonu az.'],
+      ['selin', 'Kimse bana sarma yedirmeyecek. Duvak var.'],
+      [N, 'Annen ile anneannen aynı anda gülüyor. Aynı gülüş, otuz iki yıl arayla.'],
+      ['anne', 'Ben de böyle demiştim. Üç tabak yedim.'],
+      ['anneanne', 'Dört.']],
+      next: 'j0b' },
+
+    j0b: { set: 'kuzguncuk_oda', on: ['selin', 'anne', 'anneanne'], lines: [
       [N, 'Masada tablonun çıktısı. Bütün satırlar yeşil, biri hariç: Mektup.'],
       [N, 'Bu sabah sarıya döndü. Yeşile çevirmeye Selin’in daha cesareti yok.'],
       [N, 'Askının yanında annenin eski gelinlik kalıbı mandalla asılı: “Bel iki parmak daralt.” Yanında anneannenin mavi parmak izi.', 'selin_kalip'],
@@ -58,9 +140,9 @@ export const bolum10 = {
       [N, 'Napıyosun?']],
       ipucu: 'Bir duvak, üç kadın, bir kardeş. Duvağı kimin taktığı, yokuştan inerken Selin’in kimin elini arayacağını belirler.',
       choices: [
-        { t: 'Annene uzat: “Senin dantelin, anne.”', to: 'j1', set: 'duvak_anne', guven: { selin: +1 }, toast: 'Annen bandı bıraktı. İlk kez elleri boştu.' },
-        { t: 'Anneanneye uzat: “Bu danteli sen diktin.”', to: 'j1', set: 'duvak_anneanne', guven: { selin: +1 }, toast: 'Anneannen duvağı el yordamıyla değil, gözleriyle taktı.' },
-        { t: 'Kendin tak. Arkasından, aynada.', to: 'j1', set: 'duvak_sen', guven: { selin: +1 }, toast: 'Aynada iki kardeş. Biri gelin.' }] },
+        { t: 'Annene uzat: “Senin dantelin, anne.”', to: 'j1', set: 'duvak_anne', guven: { selin: +1 }, toast: 'Annen bandı bıraktı. İlk kez elleri boştu.', adim: 'a10_kapi.duvak' },
+        { t: 'Anneanneye uzat: “Bu danteli sen diktin.”', to: 'j1', set: 'duvak_anneanne', guven: { selin: +1 }, toast: 'Anneannen duvağı el yordamıyla değil, gözleriyle taktı.', adim: 'a10_kapi.duvak' },
+        { t: 'Kendin tak. Arkasından, aynada.', to: 'j1', set: 'duvak_sen', guven: { selin: +1 }, toast: 'Aynada iki kardeş. Biri gelin.', adim: 'a10_kapi.duvak' }] },
 
     j1: { set: 'kuzguncuk', on: ['baba', 'kemal', 'ege?!berlin_git', 'alaz?!kapak_git'], lines: [
       [N, 'Annen duvağı takarken elleri titriyor. Otuz iki yıl önce kendi annesinin elleri de titremiş.', 'duvak_anne'],
@@ -112,9 +194,9 @@ export const bolum10 = {
       [N, 'Napıyosun?']],
       ipucu: 'On beş dakika ve karanlık bir yokuş. Bir eski tesisatçı, kırk mum, bir mahalle. Işığı kimin getireceği, bu düğünün kime ait olduğunu söyler.',
       choices: [
-        { t: '“Kemal Bey! Sigorta!”', to: 'j2', set: 'isik_kemal', toast: 'Kemal Bey ceketini babana fırlattı.' },
-        { t: '“Kırk mum. Turgut Dayı, yak.”', to: 'j2', set: 'isik_mum', toast: 'Kırk mum, kırk el.' },
-        { t: '“Herkes kendi kapısından bir kablo!”', to: 'j2', set: 'isik_mahalle', toast: 'Berber, bakkal, kahve. Yokuş kendi ışığını yaktı.' }] },
+        { t: '“Kemal Bey! Sigorta!”', to: 'j2', set: 'isik_kemal', toast: 'Kemal Bey ceketini babana fırlattı.', adim: 'a10_yan.isik' },
+        { t: '“Kırk mum. Turgut Dayı, yak.”', to: 'j2', set: 'isik_mum', toast: 'Kırk mum, kırk el.', adim: 'a10_yan.isik' },
+        { t: '“Herkes kendi kapısından bir kablo!”', to: 'j2', set: 'isik_mahalle', toast: 'Berber, bakkal, kahve. Yokuş kendi ışığını yaktı.', adim: 'a10_yan.isik' }] },
 
     j2: { set: 'kuzguncuk', on: ['selin', 'onur', 'baba'], lines: [
       [N, 'Kemal Bey ceketini babana fırlatıp anneannenin sigorta kutusuna koşuyor ve iki dakika sonra ışıklar yanıyor.', 'isik_kemal'],
@@ -127,6 +209,8 @@ export const bolum10 = {
       [N, 'Baban pembe derili avucunu Selin’in elinin üstüne koyuyor.'],
       [N, 'Yokuşun tepesinden müzik başlıyor. Henüz ilk dans için seçtiğin şarkı değil, bir giriş.'],
       [N, 'Yokuşun dibinde lacivert takımlı, cebinde mendili olan, yüzü bembeyaz Onur bekliyor. Arkasında iskelenin feneri.'],
+      [N, 'Cebinde senin mesajın var: “Kravat. Mendil sol cepte.” Onur sol cebini yokluyor. Mendil orada.', 'g10_onur_sakin'],
+      [N, 'Onur kravatını üçüncü kere düzeltiyor. Sana attığı son mesaj hâlâ cevapsız: “efendim?”', 'g10_onur_panik'],
       [N, 'Ses masasında Ege var ve giriş müziği bir gitar. Kasetteki okul bahçesinin zil sesiyle başlıyor.', '!berlin_git'],
       [N, 'Kimse ne olduğunu bilmiyor, sen biliyorsun: Taraf C bir düğünün girişi oluyor.', '!berlin_git'],
       [N, 'Ses masasında Arda, Ege’nin listesindeki ilk şarkıyı çalıyor.', 'berlin_git'],
@@ -141,16 +225,18 @@ export const bolum10 = {
       [N, 'Baban yokuşun ortasında bir an durup Fethi Bey’in makinesine bakıyor ve bilerek, kocaman açıyor gözlerini.'],
       [N, 'Fethi Bey gülerek deklanşöre basıyor. Otuz iki yıl sonra, babanın gözleri açık bir kare.'],
       [N, 'Annen yokuşun dibinde Onur’un yanında. Elinde bant yok, cam bezi yok, telefon yok.'],
+      [N, 'Parmağında yalnızca iki yüzük, üst üste. Biri hastaneden beri orada.', 'g6_yuzuk'],
       [N, 'Annen hayatında ilk kere elleri boş bir şeyi bekliyor. Sevim Hanım yanına gelip elini tutuyor: iki anne, iki boş el.'],
       [N, 'Duvağın kenarındaki dantel ışıldağın ışığını yakalıyor.'],
       [N, 'Otuz iki yıl önceki bir gelinliğin artakalanı, elli iki yıl önceki bir makinede dikilmiş, bu akşam bir yokuşun ortasında parlıyor.'],
       [N, 'Gelinliğin eteği arnavut kaldırımında sürünüyor. Selin’in bir eli babanın kolunda, öbürü boşta.'],
       [N, 'Nerede duracaksın?']],
+      sure: 8,
       ipucu: 'Bir gelin yokuştan iniyor. Eteğini tutmak, önünden yol açmak ya da aşağıda damadın yanında beklemek: her biri bu karede senin nerede kalacağını belirler.',
       choices: [
         { t: 'Eteğini tut. Yanında in.', to: 'j2b', set: 'yokus_yan', guven: { selin: +1 }, toast: 'Selin’in boşta kalan eli seninkini buldu.' },
         { t: 'Önlerinden in, taşları kontrol et, yol aç', to: 'j2b', set: 'yokus_on', guven: { alaz: +1 }, toast: 'Işıldağın altından geçtin. Bir kare daha.' },
-        { t: 'Aşağıda Onur’un yanında bekle', to: 'j2b', set: 'yokus_onur', guven: { ege: +1 }, toast: 'Onur elini sıktı. Terliydi.' }] },
+        { t: 'Aşağıda Onur’un yanında bekle', to: 'j2b', set: 'yokus_onur', guven: { ege: +1 }, toast: 'Onur elini sıktı. Terliydi.', varsayilan: true }] },
 
     j2b: { set: 'kuzguncuk', on: ['selin', 'onur', 'arda', 'defne'], lines: [
       [N, 'Eteğini tutuyorsun ve Selin’in boşta kalan eli seninkini buluyor. Yokuşu üç kişi iniyorsunuz: bir baba, bir gelin ve bir kardeş.', 'yokus_yan'],
@@ -178,9 +264,9 @@ export const bolum10 = {
       [N, 'Napıyosun?']],
       ipucu: 'Bir buket bir sonraki düğünün habercisidir, derler. Onu tutmak, birine vermek ya da bırakmak; yokuşun geri kalanı bu geceyi buna göre hatırlayacak.',
       choices: [
-        { t: 'Tut. Kaldır. Gül.', to: 'j3', set: 'buket_tut', toast: 'Yokuş çığlık attı. Annen en yükseğinden.' },
-        { t: 'Defne’ye uzat: “Bu senin.”', to: 'j3', set: 'buket_defne', guven: { selin: +1 }, toast: 'Kemal Bey şapkasını çıkardı. Baban bıyığını sıvazladı.' },
-        { t: 'Anneanneye götür', to: 'j3', set: 'buket_anneanne', toast: 'Anneannen buketi kokladı. “Elli iki yıl sonra” dedi.' }] },
+        { t: 'Tut. Kaldır. Gül.', to: 'j3', set: 'buket_tut', toast: 'Yokuş çığlık attı. Annen en yükseğinden.', adim: 'a10_yan.buket' },
+        { t: 'Defne’ye uzat: “Bu senin.”', to: 'j3', set: 'buket_defne', guven: { selin: +1 }, toast: 'Kemal Bey şapkasını çıkardı. Baban bıyığını sıvazladı.', adim: 'a10_yan.buket' },
+        { t: 'Anneanneye götür', to: 'j3', set: 'buket_anneanne', toast: 'Anneannen buketi kokladı. “Elli iki yıl sonra” dedi.', adim: 'a10_yan.buket' }] },
 
     j3: { set: 'kuzguncuk', mood: 'gece', on: ['anneanne', 'turgut', 'selin'], lines: [
       [N, 'Gece oluyor. Yemekler yendi.'],
@@ -203,7 +289,10 @@ export const bolum10 = {
       [N, 'Rıza Usta’nın ekmekleri bitince ikinci tepsiyi fırından taksiyle getirtiyor.'],
       [N, 'Taksi şoförü de bir masaya oturuyor ve kimse kim olduğunu sormuyor.'],
       [N, 'Nebahat Hanım tutanağa yazıyor: “Saat dokuz. Kimse kavga etmedi. Kemal Bey ile Nihat Bey aynı rakıyı paylaştı. Dünürler aynı tatlıyı paylaştı. Kedi Paşa üç köfte yedi.”'],
-      [N, 'Paşa’nın davranışı ayrıca not edilmeli.'],
+      [N, 'Paşa’nın davranışı ayrıca not edilmeli.']],
+      next: 'g10sira' },
+
+    j3b: { set: 'kuzguncuk', mood: 'gece', on: ['anneanne', 'turgut', 'selin'], lines: [
       [N, 'Kâğıdı açıyor. Senin yazdıkların, onun harfleri.', 'konusma_yardim'],
       [N, 'Okuyor, yavaş ve düzgün: “Bu yokuşu Hikmet ile çıktım. Elli iki yıl önce. Ayağımda terlik vardı.”', 'konusma_yardim'],
       [N, 'Kâğıdı açıyor. Yedi satır, kendi kelimeleri.', 'konusma_kendi'],
@@ -213,6 +302,7 @@ export const bolum10 = {
       ['anneanne', 'Ben bu yokuşu gelin olarak çıktım. Selin gelin olarak iniyor.'],
       ['anneanne', 'Ev satılmadı. Ben okumayı öğrendim.'],
       ['anneanne', 'Kızım kocasının fırınını öğrendi. Torunlarım birbirlerinin sırlarını öğrendi.'],
+      [N, 'Anneannen kâğıttan başını kaldırıp yokuşa bakıyor.'],
       ['anneanne', 'Herkes bir şey öğrendi bu yaz. Yanlış gruplardan.'],
       ['anneanne', 'İyi ki yanlış gruplar var.'],
       [N, 'Anneannen bir an duruyor ve sadece yokuşa bakıyor. Yeni gözlüğüyle ya da eski bulanıklığıyla, dört yüz yüze.'],
@@ -229,6 +319,8 @@ export const bolum10 = {
       [N, 'Turgut Dayı mavi defterden kendi yazısıyla bir sayfa okuyor, ö harflerinin noktaları yerli yerinde: “Anne. Özür dilerim. Bir de teşekkür.”', 'turgut_yaz'],
       [N, 'Hepsi bu ve yeterli.', 'turgut_yaz'],
       [N, 'Sonra Kemal Bey mikrofonu istiyor.'],
+      [N, 'Necla Abla listeye bakıp başını sallıyor. Sıra tutuyor.', 'g10_mik_sira'],
+      [N, 'Necla Abla listeye bakıp kaşını kaldırıyor. Liste bir yana, Kemal Bey bir yana.', 'g10_mik_karisik'],
       [N, 'Kimse vermiyor, o da kendisi alıyor: “Ben bu ailenin komşusuyum. On iki yıl küstük. Bir park yeri yüzünden. Park yerine kapıcının damadı park ediyormuş.”'],
       [N, 'Yokuş kahkahaya boğuluyor. Hasan Efendi başını önüne eğiyor.'],
       [N, 'Damadı da burada.'],
@@ -239,7 +331,10 @@ export const bolum10 = {
       [N, 'Yokuşun tepesinden aşağı bakıyorsun: elli iki masa, annen, baban, Selin, Onur, Arda, Defne, Kemal Bey, Sevim Hanım, Turgut Dayı, Rıza Usta, Hayriye Hanım, Nebahat Hanım ve Paşa.'],
       [N, 'Bu yazın bütün yanlış mesajları bir yokuşta oturuyor.'],
       [N, 'Elin titriyor. Cebinde bir şey var: bir limon, bir okey taşı, yarım bir fotoğraf, bir kaset, ya da sadece katlanmış bir tablo.'],
-      [N, 'Hangisi olduğunu bilmeden elin onu cebinde buluyor.'],
+      [N, 'Hangisi olduğunu bilmeden elin onu cebinde buluyor.']],
+      next: 'g10kanit' },
+
+    j3c: { set: 'kuzguncuk', mood: 'gece', on: ['anneanne', 'turgut', 'selin'], lines: [
       [N, 'Anneannen mikrofonu sana uzatıyor: “Sen. Bu yazı sen yönettin. Bir şey söyle.” Dört yüz kişi sana bakıyor.'],
       [N, 'Napıyosun?']],
       ipucu: 'Bir mikrofon ve bu yazın bütün sırları. Kısa bir teşekkür, ablana bir kapı ya da her şeyi söylemek. Sonuncusu bir kez söylenir ve geri alınmaz.',
@@ -247,6 +342,52 @@ export const bolum10 = {
         { t: 'Kısa konuş: “Bu ailenin yöneticisi annemdir. Ama bu yokuş hepimizin.”', to: 'j4', set: 'mik_kisa', guven: { selin: +1 }, toast: 'Annen cam bezini çıkarıp gözlerine bastırdı.' },
         { t: 'Mikrofonu Selin’e ver: “Abla, senin söyleyeceğin bir şey var.”', to: 'j4', set: 'mik_selin', guven: { selin: +1 }, toast: 'Selin mikrofonu iki eliyle tuttu.' },
         { t: 'Bütün sırları say. Hepsini. Sırayla.', to: 'e_sessiz', if: 'koz_arda', set: 'son_sessiz', toast: 'Yokuş sustu.' }] },
+
+    // Mini oyun (sıra): Necla Abla'nın mikrofon listesi.
+    g10sira: { set: 'kuzguncuk', mood: 'gece', on: ['anneanne'], lines: [
+      [N, 'Necla Abla kocasının kırk yıllık mikrofonunu iki eliyle tutuyor. Önünde boş bir kâğıt: konuşma sırası.'],
+      [N, 'Sıra yazılmazsa mikrofon kavga çıkarır, diyor. Gazinoda kırk yıl görmüş. Kalemi sana uzatıyor.']],
+      ipucu: 'Yokuşun sahibi açar. Özür dileyen, affedenin hemen arkasından gelir. Komşu babandan önce konuşur, çünkü baban ona cevap verecek. Kapanış senin.',
+      oyun: { tur: 'sira', soru: 'Mikrofon listesini yaz.', hata: 2,
+        kartlar: ['Anneannen, yokuşun sahibi', 'Turgut Dayı, affedilen oğul', 'Kemal Bey, on iki yıllık komşu', 'Baban, tek kelimeyle', 'Sen, en son'],
+        sonucMetni: { dogru: 'Beş isim, beş satır. Necla Abla kâğıdı mikrofonun sapına bantlıyor.', yanlis: 'Baban komşusundan önce konuşursa ona cevap veremez. Necla Abla kâğıdı buruşturuyor.' } },
+      choices: [
+        { t: 'Mikrofon listesi hazır.', to: 'g10sira_iyi', sonuc: 'dogru', set: 'g10_mik_sira', adim: 'a10_kapi.sira' },
+        { t: 'Liste karıştı.', to: 'g10sira_kotu', set: 'g10_mik_karisik' }] },
+
+    g10sira_iyi: { set: 'kuzguncuk', mood: 'gece', on: ['anneanne'], lines: [
+      [N, 'Necla Abla listeyi okuyup bileziklerini şıkırdatıyor: “Gazino usulü. Aferin.”'],
+      [N, 'Anneannen kâğıdı okuyamayacak kadar uzakta. Ama adının en üstte olduğunu biliyor.']],
+      next: 'j3b' },
+
+    g10sira_kotu: { set: 'kuzguncuk', mood: 'gece', on: ['anneanne'], lines: [
+      [N, 'Necla Abla kâğıdı buruşturup cebine atıyor: “Boş ver. Yokuş kendi sırasını bilir.”'],
+      [N, 'Yokuş bilmiyor. Ama kimse söylemiyor.']],
+      next: 'j3b' },
+
+    // Mini oyun (kanıt): mikrofona çıkmadan cebinden ne çıkarıyorsun?
+    g10kanit: { set: 'kuzguncuk', mood: 'gece', on: ['anneanne'], lines: [
+      [N, 'Parmakların cebindeki şeylerin kenarlarını yokluyor. Mikrofona çıkmadan önce bir şeye tutunmak lazım.']],
+      ipucu: 'Bu yokuş bugün Selin’in. Mikrofonda ablanın sana verdiği bir şeye ya da onun gününden kalan bir şeye tutun.',
+      oyun: { tur: 'kanit', kim: 'anneanne', soru: 'Cebinden ne çıkarıyorsun?', esyalar: [
+        { id: 'papatya', ad: 'Belediyedeki papatya', t: 'Selin nikâh salonuna girmeden buketinden koparıp sana vermişti. Kurumuş ama duruyor.', sonuc: 'dogru', tepki: 'Papatyayı mikrofonun yanına koyuyorsun. Selin masasından görüyor, eli ağzına gidiyor.' },
+        { id: 'numara', ad: 'Kırk yedi numara', t: 'Belediyenin numara kâğıdı. Arkasında senin yazın.', if: 'a8_nikah', sonuc: 'dogru', tepki: 'Kırk yedi. Füsun Hanım masasında gülüyor. Yokuşun yarısı anlamıyor, yarısı alkışlıyor.' },
+        { id: 'pecete', ad: 'Arda’nın peçetesi', t: 'Senin adın, yanında bir soru işareti.', sonuc: 'yanlis', tepki: 'Bir soru işaretiyle mikrofona çıkılmaz. Arda uzaktan omuz silkiyor.' },
+        { id: 'cekirdek', ad: 'İki çekirdek', t: 'Belediye koridorundan, Kemal Bey’in avucundan.', sonuc: 'komik', tepki: 'Kemal Bey uzaktan göz kırpıyor. Pişman olmamışsın.' },
+        { id: 'limon', ad: 'Alaz’ın limonu', t: 'Dün gece iskelede cebine koymuştu.', if: 'gece_alaz', sonuc: 'komik', tepki: 'Limonu mikrofonun yanına koyuyorsun. Hayriye Hanım uzaktan uzanıyor. Vermiyorsun.' }] },
+      choices: [
+        { t: 'Mikrofonda bir şeye tutundun.', to: 'g10kanit_iyi', sonuc: 'dogru', set: 'g10_cep_tamam', adim: 'a10_kapi.cep' },
+        { t: 'Cebindeki şey cebine döndü.', to: 'g10kanit_kotu', set: 'g10_cep_bos' }] },
+
+    g10kanit_iyi: { set: 'kuzguncuk', mood: 'gece', on: ['anneanne'], lines: [
+      ['anneanne', 'Tamam. Şimdi konuş. Elin artık titremiyor.'],
+      [N, 'Titriyor aslında. Ama bir şeye tutunuyor.']],
+      next: 'j3c' },
+
+    g10kanit_kotu: { set: 'kuzguncuk', mood: 'gece', on: ['anneanne'], lines: [
+      ['anneanne', 'Onu cebine koy. Sen konuş, eşyalar sussun.'],
+      [N, 'Eşyayı cebine geri koyuyorsun. Elin boş, mikrofon ağır.']],
+      next: 'j3c' },
 
     j4: { set: 'kuzguncuk', mood: 'gece', on: ['selin', 'onur', 'anne'], lines: [
       [N, 'Selin mikrofonu alıp Onur’a bakıyor: “Onur. Bir şey söyleyeceğim. Bu sefer yanlış gruba değil. Dört yüz kişiye, ama doğru kişiye.”', 'selin_sir'],
@@ -260,6 +401,8 @@ export const bolum10 = {
       [N, 'Selin mikrofonu bırakmadan sana dönüyor: “Bir şey daha. Tablonun son satırı. Kardeşim. Durum sütunu boştu. Şimdi dolduruyorum.”', 'mik_selin'],
       [N, 'Mikrofona eğiliyor: “Yeşil.” Mektup satırı değil, o satır.', 'mik_selin'],
       [N, 'Ama sen anlıyorsun. İkisi artık aynı satır.', 'mik_selin'],
+      [N, 'Konuşmandan geriye masada bir şey kalıyor. Selin dansa kalkarken ona bir kere dokunuyor.', 'g10_cep_tamam'],
+      [N, 'Konuşman bitti. Ne dediğini hatırlamıyorsun. Selin hatırlıyor, o yeter.', 'g10_cep_bos'],
       [N, 'İlk dans zamanı. Yokuşun ortası boşaltılıyor, Selin ile Onur ortada duruyor ve şarkı başlıyor.'],
       [N, 'Ses masasının başındaki kişi ışıkları kısıyor: annenin gerdiği ip ışıkları, Kemal Bey’in sigortası, kırk mum ya da üç ayrı priz.'],
       [N, 'Yokuş bir an karanlıkta kalıyor, sonra sadece ortası aydınlanıyor. Alaz’ın ışıldağı ya da Fethi Bey’in elleri.'],
@@ -272,6 +415,7 @@ export const bolum10 = {
       [N, 'Bazı şeyler değişmez, değişmesin de.', 'sarki_aile'],
       [N, 'Sonra herkes ortaya dökülüyor: Arda ile Defne, Kemal Bey ile karısı, Sevim Hanım ile Necla Abla, anneannen ile Turgut Dayı.'],
       [N, 'Sevim Hanım dans ederken cebindeki telefon titriyor ve bakmıyor. Bu gece bakmıyor.'],
+      [N, 'Vedadaki halka ışıklı çubuk bir masanın altında yatıyor. Işığı sönük, kimse aramıyor.', 'g5_sevim_cubuk'],
       [N, 'Necla Abla onu döndürüyor: on iki bilezik ve çubuksuz bir anne.'],
       [N, 'Rıza Usta bir masada, önünde bir çayla, dans edenlere bakıyor. Hamursuz elleri dizlerinde, ne yapacaklarını bilmiyorlar.'],
       [N, 'Alaz geçerken ona bir limon dilimi bırakıyor, ya da Arda bir simit. Rıza Usta gülüyor.'],
@@ -325,6 +469,7 @@ export const bolum10 = {
       [N, 'Ege gülümsüyor: “Kardeşin iyi bir ses mühendisi olur.”'],
       [N, 'Ege kâğıda değil, sana bakıyor. Yedi yıl önce bir ekranın öbür ucundaydı.'],
       [N, 'Bayramda bir parmaklık boşluğun öbür yanında, yokuşun duvarında, bir sedirin öbür ucunda. Bu gece hiçbir şeyin öbür ucunda değil.'],
+      [N, 'Kalmak sütunu boş ve kalem senin elinde. Bu yaz ilk kere kimse senin yerine karar vermiyor.', 'a10_kapi'],
       [N, 'Su sakin, fener yanıyor. Yokuşun tepesinden, Kemal Bey’in teybinden, kısık bir okul zili sesi geliyor: Taraf C.'],
       [N, 'Napıyosun?']],
       ipucu: 'Yedi yılın sonu bir sütun kadar küçük. Onu doldurmak için kalbinin yeterince açık olması gerek. Ya da yokuş seni geri çağırır.',
@@ -355,6 +500,7 @@ export const bolum10 = {
       [N, 'Fethi Bey yukarıdan “Oğlum, eller!” diye bağırıyor.'],
       [N, 'Alaz ellerini senin ellerinin yanına, dokunmadan, bir parmak mesafeyle koyuyor.'],
       [N, 'Işıldak yüzünüze vuruyor. Fethi Bey makineyi kaldırıyor.'],
+      [N, 'Yarım bir fotoğraf bir adım uzakta. Bu yaz ilk kere kimse senin yerine karar vermiyor.', 'a10_kapi'],
       [N, 'Elleri titriyor ama sabırla bekliyor. Napıyosun?']],
       ipucu: 'Bir fotoğrafçı ilk kez kadraja girmek istiyor. Ona eşlik etmek için kalbinin yeterince açık olması gerek. Ya da yokuş seni geri çağırır.',
       choices: [
@@ -377,6 +523,7 @@ export const bolum10 = {
       ['baba', 'Hastanede sana sormuştum: hata mı yaptım. Bu gece cevabı biliyorum.'],
       ['baba', 'Sabah dörtte yokuşa sıcak ekmek gerek. Rıza Usta fırına gitti.'],
       ['baba', 'Benimle gelir misin? Bir kere.'],
+      [N, 'Baban bir an susuyor.'],
       ['baba', 'Ya da her sabah.'],
       [N, 'Baban cebinden katlanmış, yanık köşesi dışarıda duran dedenin önlüğünü çıkarıyor. Bütün düğün boyunca cebinde taşımış.'],
       [N, '“Annen yıkadı. Yanık yeri kaldı. Hatıra.” Önlüğü henüz sana uzatmıyor.'],
@@ -387,6 +534,7 @@ export const bolum10 = {
       [N, 'Baban sana “En güzel hata” dediğini hatırlıyor ve gülümsüyor.', 'baba_guzel_hata'],
       [N, 'Yokuşun dibinde bir taksinin farları yanıyor. Şoför, akşam ikinci tepsi ekmeği getiren ve masalardan birinde yemek yiyen adam.'],
       [N, '“Fırına mı?” diye soruyor. “Fırına” diyor baban ve sana bakıyor.'],
+      [N, 'Önlük babanın elinde, taksi aşağıda. Bu yaz ilk kere kimse senin yerine karar vermiyor.', 'a10_kapi'],
       [N, 'Moda’ya giden yol karanlık ve bir taksi bekliyor. Napıyosun?']],
       ipucu: 'Bir baba sana bir önlük uzatıyor. Ömür boyu sürebilir. Ya da yokuş seni geri çağırır.',
       choices: [
@@ -414,6 +562,7 @@ export const bolum10 = {
       [N, 'Bu yaz sana en çok yazan iki kişi.', '!berlin_git'],
       [N, 'Grupta yüz kırk bildirim birikmiş. Bayram sabahından bu yana herkesin sırrı orada.', 'arda_ifsa'],
       [N, 'Bir dokunuşla susacak ya da konuşmaya devam edecek kadar yakın.', 'arda_ifsa'],
+      [N, 'Telefon elinde, yokuş arkanda. Bu yaz ilk kere kimse senin yerine karar vermiyor.', 'a10_kapi'],
       [N, 'Su ayaklarını yalıyor, telefon elinde ağırlaşıyor. Napıyosun?']],
       ipucu: 'Yalnız bir iskele. Bir ekran, bir grup, bir cevap. Bazı sessizlikler geçicidir, bazıları uzun sürer.',
       choices: [

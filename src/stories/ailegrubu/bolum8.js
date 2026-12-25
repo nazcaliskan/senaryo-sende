@@ -26,11 +26,37 @@ import { N } from '../_ortak.js';
 //   alaz_yakin / alaz_kare / alaz_yavas          sahilde Alaz (yalnızca aksam_alaz)
 //   selin_hediye / selin_firin / selin_sir       fırında Selin (yalnızca aksam_selin)
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g8soguk (İ harfinin üstünde kalem); görev a8_nikah, yan a8_yan.
+//   h0 bölündü (h0b: kalemi kime vereceksin). g8sira (sıra): anneannenin adı harf harf, onun kendi benzetmeleriyle -> g8_harf_tam / g8_harf_ters (h2'de anılır)
+//   h4 bölündü (h4b: kırk yedi). g8cekirdek: koridorda baban ile Kemal Bey çekirdek çitliyor (uzun karşılıklı konuşma).
+//   g8ara (ara): kırk altıda anneannenin kalemi, kalemtıraşı, gözlüğü kayıp -> g8_kalem_tam / g8_kalem_yok (h5'te anılır). h5 süreli karar (varsayılan yaz_bekle).
+//   h8 bölündü (h8b: gece yarısı grup, bölüm sonu). g8sohbet (sohbet): evlendiği gece Selin yazıyor -> g8_selin_gece / g8_selin_kisa (h8b'de anılır)
+//   Geri çağrı: g5_ege_liste (h7e'de sandığın üstünde Ege'nin şarkı listesi).
 export const cast = {};
 
 export const bolum8 = {
-  start: 'h0',
+  start: 'g8soguk',
+  onceki: [
+    ['Ege’nin yedi yıllık mektubu açıldı. Selin onu yedi yıl saklamıştı.'],
+    ['Onur’un mesajı yanlış gruba düştü: perşembe sabah onda belediye. Gizli nikâh.'],
+    ['Gruba “Herkes gelsin” yazdın. Grup patladı.', 'bel_herkes'],
+    ['Selin’e kapıyı tutacağına söz verdin.', 'bel_selin'],
+    ['Annene “Bu sefer yazma” dedin. Yazmadı.', 'bel_anne'],
+    ['Anneannen şahit olacak. Adını kendi eliyle yazmak istiyor.']],
+  gorevler: [
+    { id: 'a8_nikah', ad: 'Gizli nikâh, kalabalık koridor', alt: 'Selin evet diyecek, anneannen adını yazacak. Arada her şey kaybolabilir.',
+      adimlar: [{ id: 'harf', ad: 'Anneannenin adını harf harf diz' }, { id: 'kapi', ad: 'Belediyenin kapısında bir karar ver' }, { id: 'kalem', ad: 'Kırk yediden önce kalemi bul' }, { id: 'anneanne', ad: 'İ harfinde anneannenin yanında ol' }], gerek: 3,
+      odul: { set: 'a8_nikah', not: 'Cebinde belediyeden kalma bir numara kâğıdı: kırk yedi.' } },
+    { id: 'a8_yan', ad: 'Akşamın sahibi', yan: true, alt: 'Gün bitiyor. Akşamı birine, gece yarısını ablana ayır.',
+      adimlar: [{ id: 'aksam', ad: 'Akşamı kiminle geçireceğini seç' }, { id: 'selin', ad: 'Evlendiği gece Selin’e cevap ver' }],
+      odul: { not: 'Selin’in tablosunda “Kardeşim” satırının yanına biri küçük bir yıldız koydu.' } }],
   nodes: {
+    g8soguk: { set: 'resmi_daire', soguk: true, lines: [
+      [N, 'Bir nikâh defteri açık. Şahit satırında titrek bir S, bir A, bir N.'],
+      [N, 'Salon nefesini tutuyor. Evlendirme memuru saatine bakıyor. Dışarıda kırk sekiz numara bekliyor.'],
+      [N, 'Kalemin ucu İ harfinin üstünde duruyor.']],
+      next: 'h0' },
+
     h0: { set: 'ev', bolum: 'Bölüm 8 · Nikâh Defteri', on: ['anneanne', 'anne'], lines: [
       [N, 'Perşembe, sabah yedi. Mutfakta anneannen, önünde bir kâğıt.'],
       [N, 'Kâğıtta yirmi kere aynı kelime: SANİYE. Yirmi birinciyi yazıyor.'],
@@ -58,6 +84,10 @@ export const bolum8 = {
       ['anneanne', 'Kızımın nikâhında da parmak bastım. Bu sefer yazacağım.'],
       [N, 'Yirmi birinci SANİYE kâğıttan taşıyor, E yarım kalıyor. Anneannenin elleri titriyor.'],
       [N, 'Yaşlılıktan değil, heyecandan.'],
+      [N, 'Kalemi bırakıp harfleri parmağıyla sayıyor. Altı harf. Her sabah biri yer değiştiriyor.']],
+      next: 'g8sira' },
+
+    h0b: { set: 'ev', on: ['anneanne', 'anne'], lines: [
       ['anneanne', 'Sen yanımda ol. Kaleme yardım mı edeceksin, yedek parmak mı olacaksın, yoksa beni kendi hâlime mi bırakacaksın?'],
       ['anneanne', 'Söyle. Bugün ne dersen o.'],
       [N, 'Kalemi sana uzatıyor. Ucu yine kırılmış.'],
@@ -67,6 +97,28 @@ export const bolum8 = {
         { t: 'Kalemi aç. Elini elinin üstüne koy. Birlikte yazın.', to: 'h1', set: 'imza_yardim', guven: { selin: +1 }, toast: 'İki el, bir kalem. S harfi düzgün çıktı.' },
         { t: '“Yazamazsan parmak bas anneanne. Ayıp değil.”', to: 'h1', set: 'imza_parmak', toast: 'Anneannen mürekkep yastığını çantasına koydu. Gizlice.' },
         { t: 'Kalemi aç, geri ver. “Sen yazarsın.” Bir şey yapma.', to: 'h1', set: 'imza_kendi', toast: 'Anneannen yirmi ikinci kez yazdı. Bu sefer kâğıda sığdı.' }] },
+
+    // Mini oyun (sıra): anneannenin adı, harf harf, onun benzetmeleriyle.
+    g8sira: { set: 'ev', on: ['anneanne'], lines: [
+      [N, 'Anneannen harfleri kafasında resimlerle tutuyor. Yılan, çatı, merdiven. Sabahları resimler karışıyor.'],
+      ['anneanne', 'Bir kere de sen diz. Ben bakayım. Doğru mu, ezberleyeyim.']],
+      ipucu: 'SANİYE. Yılan gibi kıvrılan S ile başlar, tarağa benzeyen E ile biter.',
+      oyun: { tur: 'sira', soru: 'Anneannenin adını harf harf diz.', hata: 2,
+        kartlar: ['S, yılan gibi kıvrılan', 'A, bir çatı', 'N, bir merdiven basamağı', 'İ, şapkalı bir çubuk', 'Y, bir erik dalı', 'E, bir tarak'],
+        sonucMetni: { dogru: 'S, A, N, İ, Y, E. Anneannen harfleri yüksek sesle sayıyor, sonra bir daha.', yanlis: 'Harfler karıştı. Anneannen gülüyor: “Sen de mi kursa geleceksin?”' } },
+      choices: [
+        { t: 'Anneannenin adı yerli yerinde.', to: 'g8sira_iyi', sonuc: 'dogru', set: 'g8_harf_tam', adim: 'a8_nikah.harf' },
+        { t: 'Harfler karıştı.', to: 'g8sira_kotu', set: 'g8_harf_ters' }] },
+
+    g8sira_iyi: { set: 'ev', on: ['anneanne'], lines: [
+      ['anneanne', 'Yılan, çatı, merdiven. Şapkalı çubuk, erik dalı, tarak.'],
+      [N, 'Yirmi ikinci SANİYE kâğıda tek seferde iniyor. Anneannen kâğıdı yakasına iğneliyor.']],
+      next: 'h0b' },
+
+    g8sira_kotu: { set: 'ev', on: ['anneanne'], lines: [
+      ['anneanne', 'Erik dalı nereye gidiyordu? Başa mı?'],
+      [N, 'Yirmi ikinci SANİYE’de Y yine ters. Anneannen kâğıdı yine de yakasına iğneliyor: “Ters olsun. Benim.”']],
+      next: 'h0b' },
 
     h1: { set: 'sokak', on: ['selin', 'onur', 'sevim', 'baba'], lines: [
       [N, 'Kalemi açıp anneannenin elinin üstüne kendi elini koyuyorsun ve birlikte yazıyorsunuz: S, A, N.', 'imza_yardim'],
@@ -119,9 +171,9 @@ export const bolum8 = {
       [N, 'Napıyosun?']],
       ipucu: 'Bir kapı, iki aile, bir gizli nikâh. Kapıyı açmak, tutmak ya da bir şartla açmak; içeride kimin evet diyeceğini değil, kimin duyacağını belirler.',
       choices: [
-        { t: 'Kapıyı ardına kadar aç: “Girin. Hepiniz.”', to: 'h2', set: 'kapi_ac', guven: { selin: -1 }, toast: 'Necla Abla’nın bilezikleri koridorda şıkırdadı.' },
-        { t: 'Kapıyı tut: “Sadece şahitler. Diğerleri dışarıda bekleyecek.”', to: 'h2', set: 'kapi_tut', guven: { selin: +1 }, toast: 'Nurten Teyze merdivende oturdu. Söylenerek.' },
-        { t: 'Bir sepet iste çiçekçiden: “Herkes girer, telefonlar sepete.”', to: 'h2', set: 'kapi_sepet', toast: 'Çiçekçi bir sepet verdi. İçinde biraz toprak vardı.' }] },
+        { t: 'Kapıyı ardına kadar aç: “Girin. Hepiniz.”', to: 'h2', set: 'kapi_ac', guven: { selin: -1 }, toast: 'Necla Abla’nın bilezikleri koridorda şıkırdadı.', adim: 'a8_nikah.kapi' },
+        { t: 'Kapıyı tut: “Sadece şahitler. Diğerleri dışarıda bekleyecek.”', to: 'h2', set: 'kapi_tut', guven: { selin: +1 }, toast: 'Nurten Teyze merdivende oturdu. Söylenerek.', adim: 'a8_nikah.kapi' },
+        { t: 'Bir sepet iste çiçekçiden: “Herkes girer, telefonlar sepete.”', to: 'h2', set: 'kapi_sepet', toast: 'Çiçekçi bir sepet verdi. İçinde biraz toprak vardı.', adim: 'a8_nikah.kapi' }] },
 
     h2: { set: 'resmi_daire', on: ['selin', 'onur', 'anneanne', 'ege'], lines: [
       [N, 'Kapıyı ardına kadar açıyorsun ve herkes içeri doluşuyor.', 'kapi_ac'],
@@ -147,6 +199,8 @@ export const bolum8 = {
       [N, 'Onur’un tablosu yok ama bir dileği var: Ege. Onur mendilini katlıyor: “Efendim, kardeşim de... yedi yıl sonra...”'],
       [N, 'Cümlesini bitiremiyor.'],
       [N, 'Anneannen kapının yanında çantasını göğsüne bastırmış. Yakasının altında yirmi ikinci SANİYE.'],
+      [N, 'Kâğıttaki altı harf dümdüz. Anneannen arada bir eliyle yoklayıp duruyor.', 'g8_harf_tam'],
+      [N, 'Kâğıttaki Y hâlâ ters. Anneannen onu bir imza gibi sahipleniyor.', 'g8_harf_ters'],
       [N, 'Sabahtan beri tek bir kelime için hazırlanıyor. Ege koridorun öbür ucunda, sırtı duvarda, kulaklığı boynunda.'],
       [N, 'Şahit olmak istemiyor gibi, ama gözü defterde.'],
       [N, 'Ege sana “Kal” dediğin günden beri her sabah anneannenin alt katında, dedenin sedirinde uyanıyor.', 'borc_ege_kira'],
@@ -160,7 +214,7 @@ export const bolum8 = {
         { t: '“Anneannem ve Ege.”', to: 'h3', set: 'sahit_anneanne_ege', guven: { ege: +1 }, toast: 'Onur mendilini yüzüne bastırdı.' },
         { t: '“Ben ve Ege. Anneannem anı defterine yazsın, kimse acele ettirmesin.”', to: 'h3', set: 'sahit_ben_ege', guven: { ege: +1, selin: -1 }, toast: 'Anneannen bir an durdu. Sonra başını salladı.' }] },
 
-    h3: { set: 'resmi_daire', on: ['selin', 'baba'], lines: [
+    h3: { set: 'resmi_daire', on: ['selin', 'baba', 'onur'], lines: [
       [N, '“Anneannem ve ben.” Anneannen çantasından kalemi çıkarıyor.', 'sahit_anneanne_ben'],
       [N, 'Mürekkep yastığı da çantada, görüyorsun, ama anneannen ona dokunmuyor. Füsun Hanım kimlikleri istiyor.', 'sahit_anneanne_ben'],
       [N, 'Anneannenin kimliği eski, fotoğrafı otuz yıllık. Füsun Hanım gülümsüyor: “Hiç değişmemişsiniz.”', 'sahit_anneanne_ben'],
@@ -217,7 +271,56 @@ export const bolum8 = {
       [N, 'Koridorun metal sıralarında herkes bekliyor. Dışarıda kalanlar kapı aralığından bakıyor, içeri girenler sıralara sıkışmış.'],
       [N, 'Metal sıralardan birinde baban ile Kemal Bey yan yana. Kemal Bey cebinden bir paket çekirdek çıkarıp babana uzatıyor.'],
       [N, 'Baban sargılı eliyle alamayınca Kemal Bey çekirdeği babanın avucuna döküyor.'],
-      [N, 'İki adam bir evlendirme dairesinin koridorunda çekirdek çitliyor. Füsun Hanım kapıdan bakıp, akıllıca, hiçbir şey demiyor.'],
+      [N, 'İki adam bir evlendirme dairesinin koridorunda çekirdek çitliyor. Füsun Hanım kapıdan bakıp, akıllıca, hiçbir şey demiyor.']],
+      next: 'g8cekirdek' },
+
+    // Koridorda baban ile Kemal Bey çekirdek çitliyor (uzun karşılıklı konuşma).
+    g8cekirdek: { set: 'resmi_daire', on: ['baba', 'kemal'], lines: [
+      [N, 'Kemal Bey çekirdeği dişinin arasında kırıp kabuğunu avucunda biriktiriyor. Baban da. Aynı hızda.'],
+      ['kemal', 'Nihat Bey. Siz kaç numaraydınız?'],
+      ['baba', 'Otuz iki yıl önce numara yoktu. Sıra vardı. Ben üçüncüydüm.'],
+      ['kemal', 'Ben birinciydim. Sabah sekizde. Hanım beklemez dedim.'],
+      ['baba', 'Bekledi mi?'],
+      ['kemal', 'Memur gecikti. Kırk dakika. Kırk dakika boyunca bana çekirdek çitletti.'],
+      [N, 'Baban gülüyor. Sargılı eli dizinin üstünde zıplıyor.'],
+      ['baba', 'Gülten bana çay getirtti. Üç kere. Üçüncüsünde “Kaçmıyorsun değil mi” dedi.'],
+      ['kemal', 'Kaçtınız mı?'],
+      ['baba', 'Çay ocağına kadar. Geri döndüm.'],
+      [N, 'Kemal Bey bir avuç çekirdeği babanın sağlam avucuna döküyor. Sonra sana da uzatıyor.'],
+      ['kemal', 'Al evladım. Nikâh koridorunda çekirdek çitlemeyen bir gün pişman olur.'],
+      ['baba', 'Neye pişman olur?'],
+      ['kemal', 'Bilmem. Ama olur.']],
+      next: 'g8ara' },
+
+    // Mini oyun (ara): kırk altıda anneannenin kalemi, kalemtıraşı ve gözlüğü kayıp.
+    g8ara: { set: 'resmi_daire', lines: [
+      [N, 'Numaratör kırk altı. Anneannen çantasını üçüncü kere açıp kapatıyor. Kalem yok. Gözlüğü de yok.'],
+      [N, 'Sabahki koşturmacada bir yere düşmüşler. Birazdan kırk yedi.']],
+      ipucu: 'Koridorda kimse oturmaz, herkes bir şeyin dibinde bekler. Saksının dibine, sıra makinesinin yanına, parlak zemine bak.',
+      oyun: { tur: 'ara', soru: 'Kırk yediden önce anneannenin üç eşyasını bul.', gerek: 3, hak: 3,
+        noktalar: [
+          { yer: 'saksi', ad: 'Büyük saksı', t: 'Saksının dibinde kurşun kalem. Ucu yine kırık ama kalem.' },
+          { yer: 'sira', ad: 'Sıra makinesi', t: 'Makinenin yanında Arda’nın eski kalemtıraşı. Anneannen numara alırken bırakmış.' },
+          { yer: 'zemin', ad: 'Parlak zemin', t: 'Zeminde anneannenin gözlüğü, camları yukarıda. Belediyenin kedisi koklayıp geçmiş.' },
+          { yer: 'islak', ad: 'Islak zemin levhası', bos: true, t: 'Levhanın dibinde bir pirinç tanesi. Biri erkenden atmaya başlamış.' },
+          { yer: 'tabela', ad: 'Yön tabelası', bos: true, t: 'Tabelada bir ok: “Nikâh Salonu.” Kalemin nerede olduğunu göstermiyor.' },
+          { yer: 'bayrak', ad: 'Bayrak', bos: true, t: 'Bayrağın dibinde kimse bir şey unutmamış. Bayrak bile dik duruyor.' }],
+        sonucMetni: { tamam: 'Kalem, kalemtıraş, gözlük. Anneannen üçünü birden göğsüne bastırıyor.', eksik: 'Kırk yedi yaklaşıyor. Anneannenin elleri boş.' } },
+      choices: [
+        { t: 'Üç eşya bulundu.', to: 'g8ara_iyi', sonuc: 'tamam', set: 'g8_kalem_tam', adim: 'a8_nikah.kalem' },
+        { t: 'Kalem bulunamadı.', to: 'g8ara_kotu', set: 'g8_kalem_yok' }] },
+
+    g8ara_iyi: { set: 'resmi_daire', on: ['anneanne'], lines: [
+      [N, 'Kalemi açıp anneannene veriyorsun. Kalemtıraşın içinden kıvrık bir talaş düşüyor.'],
+      ['anneanne', 'Talaş da uğurdur. Sabahtan beri benimle.']],
+      next: 'h4b' },
+
+    g8ara_kotu: { set: 'resmi_daire', on: ['anneanne'], lines: [
+      [N, 'Füsun Hanım kapıdan uzanıp kendi dolma kalemini anneannene veriyor: “On dokuz yıllık. Yazar.”'],
+      ['anneanne', 'Ben ömrümde dolma kalem tutmadım. Bugün tutarım.']],
+      next: 'h4b' },
+
+    h4b: { set: 'resmi_daire', on: ['alaz', 'ege', 'selin'], lines: [
       [N, 'Kırmızılı gelin koridora giriyor. Damadı nihayet gelmiş, saçı dağınık, nefes nefese.'],
       [N, 'Kırk sekiz numara onlar. Selin onlara, kırmızılı gelin de Selin’e gülümsüyor: iki gelin, bir koridor, iki numara arayla.'],
       [N, 'Koridorun öbür ucundan biri giriyor. Boynunda sadece küçük makine var.'],
@@ -279,16 +382,19 @@ export const bolum8 = {
       [N, 'İmzalar başlıyor. Selin düzgün, eğik bir imza atıyor.'],
       [N, 'Onur mendil elinde imzalıyor. Sonra şahitler: defterin şahit satırı açık, kalem bekliyor.'],
       [N, 'Anneannen kalemi alıyor, ya da anı defterinin başına geçiyor.'],
+      [N, 'Elindeki kalem saksının dibinden çıkan kalem. Ucunu Arda’nın kalemtıraşı açtı.', 'g8_kalem_tam'],
+      [N, 'Elindeki kalem Füsun Hanım’ın dolma kalemi. Mürekkep parmağına bulaşıyor.', 'g8_kalem_yok'],
       [N, 'Anneannen defterin üstüne eğilip kalemi tutuyor ve S harfini yazıyor. Yavaş, çok yavaş.'],
       [N, 'Füsun Hanım saatine bakıyor, öğleden sonra iki nikâhı var. Dışarıda kırk sekiz numara kapının önünde bekliyor.'],
       [N, 'A harfi. N harfi.'],
       [N, 'Füsun Hanım nazikçe eğiliyor: “Hanımefendi, isterseniz parmak basabilirsiniz. Hiç sorun değil. Burada çok kişi basar.”'],
       [N, 'Anneannenin kalemi İ harfinin üstünde duruyor ve salon nefesini tutuyor. Napıyosun?']],
+      sure: 8,
       ipucu: 'Anneannen hayatının ilk imzasını atıyor. Zamana karşı ona bir kapı açabilir, elini tutabilir ya da kararı ona bırakabilirsin. Bu satır kırk yıl sonra okunacak.',
       choices: [
-        { t: '“Bekleyin, Füsun Hanım. Yazıyor.”', to: 'h6', set: 'yaz_bekle', guven: { selin: +1 }, toast: 'Füsun Hanım kalemini bıraktı. Bekledi.' },
-        { t: 'Yanına diz çök, elini tut', to: 'h6', set: 'yaz_el', toast: 'Anneannenin eli bir an durdu, sonra devam etti.' },
-        { t: '“Anneanne, nasıl istersen. Parmak da güzel.”', to: 'h6', set: 'yaz_parmak', toast: 'Anneannen kalemi indirdi. Sonra yine kaldırdı.' }] },
+        { t: 'Kımıldama. Sadece fısılda: “Bekleyin, Füsun Hanım. Yazıyor.”', to: 'h6', set: 'yaz_bekle', guven: { selin: +1 }, toast: 'Füsun Hanım kalemini bıraktı. Bekledi.', varsayilan: true, adim: 'a8_nikah.anneanne' },
+        { t: 'Yanına diz çök, elini tut', to: 'h6', set: 'yaz_el', toast: 'Anneannenin eli bir an durdu, sonra devam etti.', adim: 'a8_nikah.anneanne' },
+        { t: '“Anneanne, nasıl istersen. Parmak da güzel.”', to: 'h6', set: 'yaz_parmak', toast: 'Anneannen kalemi indirdi. Sonra yine kaldırdı.', adim: 'a8_nikah.anneanne' }] },
 
     h6: { set: 'sokak', on: ['anneanne', 'anne', 'alaz'], lines: [
       [N, '“Bekleyin. Yazıyor.” Füsun Hanım kalemini bırakıp bekliyor.', 'yaz_bekle'],
@@ -340,9 +446,9 @@ export const bolum8 = {
       [N, 'Selin arabanın camından telefonunu sallayıp yazıyor: “Akşam fırına gel. Bir şey vereceğim.” Akşamı kiminle geçireceksin?']],
       ipucu: 'Bir nikâh günü bitiyor. Akşam kiminle olursan, düğün sabahı aynı kişinin yüzünü bir başka gözle göreceksin.',
       choices: [
-        { t: 'Ege’yle. Kuzguncuk’a. Alt kata.', to: 'h6r', set: 'aksam_ege', guven: { ege: +1 }, toast: 'Ege elini uzattı. Merdivenleri birlikte indiniz.' },
-        { t: 'Alaz’la. Sahile. Makinesiz.', to: 'h6r', set: 'aksam_alaz', guven: { alaz: +1 }, toast: 'Alaz çantasının fermuarını kapattı. Bilerek.' },
-        { t: 'Selin’le. Fırında.', to: 'h6r', set: 'aksam_selin', guven: { selin: +1 }, toast: 'Selin bir kalp attı. İlk kez bir mesajda kalp.' }] },
+        { t: 'Ege’yle. Kuzguncuk’a. Alt kata.', to: 'h6r', set: 'aksam_ege', guven: { ege: +1 }, toast: 'Ege elini uzattı. Merdivenleri birlikte indiniz.', adim: 'a8_yan.aksam' },
+        { t: 'Alaz’la. Sahile. Makinesiz.', to: 'h6r', set: 'aksam_alaz', guven: { alaz: +1 }, toast: 'Alaz çantasının fermuarını kapattı. Bilerek.', adim: 'a8_yan.aksam' },
+        { t: 'Selin’le. Fırında.', to: 'h6r', set: 'aksam_selin', guven: { selin: +1 }, toast: 'Selin bir kalp attı. İlk kez bir mesajda kalp.', adim: 'a8_yan.aksam' }] },
 
     h6r: { set: 'sokak', route: [['aksam_ege', 'h7e'], ['aksam_alaz', 'h7a'], ['', 'h7s']] },
 
@@ -369,6 +475,7 @@ export const bolum8 = {
       [N, 'Ege kasete bakıp başını sallıyor: “Teyp yukarıda. Gerek yok. Ben çalarım.”', 'tarafc_sakla'],
       [N, 'Taraf C’yi dinlemiştin: okul bahçesi, zil, yedi dakika sessizlik, Görüldü.', 'tarafc_dinle'],
       [N, 'Ege bunu sesinden anlıyor: “Dinledin. Biliyorum. Sesinden.”', 'tarafc_dinle'],
+      [N, 'Sandığın üstünde Ege’nin defteri açık. İskelede gördüğün sayfa: şarkılar, doğru sırayla, en altta senin adın.', 'g5_ege_liste'],
       [N, 'Ege çalmaya başlıyor: Görüldü. Sözler basit.'],
       [N, 'Bir ekran, bir gece, bir mesaj, bir “gitmemi ister misin” ve bir sessizlik.'],
       [N, 'Son kıtada sözler kasettekinden farklılaşıyor: “Yedi yıl sonra bir yokuşta biri bir kelime söyledi.”'],
@@ -412,6 +519,7 @@ export const bolum8 = {
       ['alaz', 'Ben insanlara fotoğraflarını veriyorum çünkü bir gün yırtarlarsa diye. Yırtmasınlar, saklasınlar diye.'],
       ['alaz', 'Kendime hiç saklamıyorum çünkü... Bilmiyorum.'],
       ['alaz', 'Yırtacak kimsem yok galiba. Sonra sen geldin.'],
+      [N, 'Alaz bir taş alıp suya atıyor. Taş sekmeden batıyor.'],
       ['alaz', 'Şimdi yedi tane sakladım, sonra verdim. Ve hâlâ cebimde bir boşluk var.'],
       [N, 'Sesli mesajında ona “Bir kere bir şey al. Benden” demiştin ve Alaz bunu hatırlıyor.', 'ses_alaz'],
       [N, 'Bu akşam bir şey almayı deniyor: bir anı, bir akşam, bir sahil. Beceremiyor, ama deniyor.', 'ses_alaz'],
@@ -449,6 +557,7 @@ export const bolum8 = {
       ['selin', 'Bu tabloyu dört aydır tutuyorum. Bugün evlendim.'],
       ['selin', 'Tabloda yazmayan bir şekilde. Şimdi bu tabloyu sana veriyorum.'],
       ['selin', 'Düğün günü sen yönet. Yokuşta.'],
+      [N, 'Rıza Usta gazetesinin üstünden bakıyor, bir şey demiyor.'],
       ['selin', 'Ben gelin olacağım. Sadece gelin.'],
       ['selin', 'Tablosuz.'],
       [N, 'Selin bunu söylerken tezgâhın unlu yüzeyine parmağıyla bir kutu, kutunun içine de bir zarf çiziyor.'],
@@ -469,7 +578,7 @@ export const bolum8 = {
         { t: 'Tabloyu katla, hamurun yanına koy: “Gel, önce birlikte bir ekmek yapalım.”', to: 'h8', set: 'selin_firin', guven: { selin: +1 }, toast: 'Rıza Usta iki önlük fırlattı.' },
         { t: '“Alırım. Ama bir şartla: sen de bana bir şey söyle, kimseye söylemediğin.”', to: 'h8', set: 'selin_sir', toast: 'Selin bir süre sustu. Sonra söyledi.' }] },
 
-    h8: { set: 'sokak', mood: 'gece', on: [], son: true, lines: [
+    h8: { set: 'sokak', mood: 'gece', on: [], lines: [
       [N, 'Sedirin öbür ucuna geçiyorsun. Yay bir kere inliyor ve ikiniz de gülüyorsunuz.', 'ege_yakin'],
       [N, 'Ege’nin omzu omzunda. Kırk yıllık bir oda, kepenk aralığından bir fener ışığı, bir gitar ve iki nefes.', 'ege_yakin'],
       [N, 'Ege başını başına yaslıyor ve tek kelime etmiyor. Bu, yedi yılın en uzun cümlesi.', 'ege_yakin'],
@@ -496,6 +605,43 @@ export const bolum8 = {
       [N, '“Sen de bana bir şey söyle.” Selin bir süre susuyor, sonra söylüyor: “Ben hamileyim.”', 'selin_sir'],
       [N, 'Fırının ağzı turuncu. Rıza Usta’nın gazetesi yere düşüyor.', 'selin_sir'],
       [N, 'Selin parmağını dudağına götürüyor: “Kimse bilmiyor. Onur bile. Düğünde söyleyeceğim. Yokuşta. Bu sefer yanlış gruba atmayacağım.”', 'selin_sir'],
+      [N, 'Eve dönüyorsun. Gün bitiyor ama telefonun bitmiyor.']],
+      next: 'g8sohbet' },
+
+    // Mini oyun (sohbet): evlendiği gece Selin yazıyor.
+    g8sohbet: { set: 'oda', mood: 'gece', lines: [
+      [N, 'Gece yarısına beş var. Telefonun titriyor. Selin. Evlendiği günün gecesi.']],
+      ipucu: 'Selin bugün ilk kere tablosuz yaşadı. Şimdi bunu birine söylemek istiyor. Uykuya kaçma.',
+      oyun: { tur: 'sohbet', kim: 'selin', soru: 'Selin yazıyor. Cevap ver.', akis: [
+        ['selin', 'uyudun mu'],
+        ['selin', 'onur uyudu. aksırarak. kedi yok, yastık tüyü'],
+        { secenek: [
+          { t: 'Uyumadım. Evli kadın naber?', y: 1, cevap: [['selin', 'evli kadın tablosuz. garip. hafif']] },
+          { t: 'Abla sen niye uyumuyorsun?', y: 0, cevap: [['selin', 'tablom yok. ne yapacağımı bilmiyorum']] },
+          { t: 'Uyuyordum.', y: -1, cevap: [['selin', 'pardon. sonra yaz']] }] },
+        ['selin', 'kimseye söylemedin di mi. o şeyi', 'selin_sir'],
+        ['selin', 'evet derken bir saniye sana baktım. gördün mü'],
+        { secenek: [
+          { t: 'Gördüm. O saniye benimdi.', y: 1, cevap: [['selin', 'yarım saniye. öbür yarısı kedinin']] },
+          { t: 'Kediye bakıyordum.', y: 0, cevap: [['selin', 'herkes kediye bakıyordu. onur bile']] },
+          { t: 'Yok, görmedim.', y: -1, cevap: [['selin', 'tamam. ben yine de baktım']] }] },
+        ['selin', 'iyi geceler. kardeşim']],
+      sonucMetni: { iyi: 'Selin bir kalp atıyor. Kalbi tablodan kopyalamış, yeşil.', orta: 'Selin “iyi geceler” yazıp çevrimdışı oluyor.', kotu: 'Ekranda “yazıyor…” beliriyor, kayboluyor. Selin bir şey yazmıyor.' } },
+      choices: [
+        { t: 'Ablanı gece yalnız bırakmadın.', to: 'g8sohbet_iyi', sonuc: 'iyi', set: 'g8_selin_gece', adim: 'a8_yan.selin' },
+        { t: 'Selin’le yazışma yarım kaldı.', to: 'g8sohbet_kotu', set: 'g8_selin_kisa' }] },
+
+    g8sohbet_iyi: { set: 'oda', mood: 'gece', lines: [
+      [N, 'Telefonu göğsüne koyuyorsun. Bugün bir kapı tuttun, bir kalem aradın, bir ablayı evlendirdin.'],
+      [N, 'Ekran bir daha aydınlanıyor. Ama yazan Selin değil.']],
+      next: 'h8b' },
+
+    g8sohbet_kotu: { set: 'oda', mood: 'gece', lines: [
+      [N, 'Telefonu yastığa bırakıyorsun. Selin’in son mesajı ekranda soğuyor.'],
+      [N, 'Tam uykuya dalarken telefon bir daha titriyor.']],
+      next: 'h8b' },
+
+    h8b: { set: 'sokak', mood: 'gece', on: [], son: true, lines: [
       [N, 'Gece yarısı telefonun titriyor.'],
       [N, 'Karaca ve Aydın Düğün grubu, Sevim Hanım: “Canlarım, bir şey itiraf etmem lazım. Bugün belediyede çantam açıkmış. Telefonum canlı yayındaymış. Kırk dakika. Çantanın içi ve nikâh. Bin iki yüz kişi izlemiş. Bin iki yüz.”'],
       [N, 'Altında Sevim Hanım’dan bir mesaj daha: “Ama iyi bir şey oldu. Bunu izleyenlerden biri Ege’nin Berlin’deki eski patronu. Ege’ye mesaj atmış. Ve bir dergi editörü. Alaz’a. Ben sadece iletiyorum.”'],
@@ -510,6 +656,9 @@ export const bolum8 = {
       [N, 'Gruba bir mesaj daha düşüyor.'],
       [N, 'Anneanneden, büyük harflerle ve bu sefer tek bir harfi bile ters değil: “BUGÜN ADIMI YAZDIM. YARIN NE YAZAYIM?”'],
       [N, 'Altına Selin bir kalp atıyor, sonra Onur. Sonra Turgut Dayı, bu sefer susmadan: “Ne istersen anne.”'],
+      [N, 'Selin’in “kardeşim” mesajı hâlâ en üstte. Grubun bütün gürültüsünün üstünde.', 'g8_selin_gece'],
+      [N, 'Selin’in “uyudun mu”su grubun gürültüsünün altında kalıyor. Cevapsız.', 'g8_selin_kisa'],
+      [N, 'Cebinden belediyenin numara kâğıdı düşüyor: kırk yedi. Arkasına yazıyorsun: “Herkes içerideydi.”', 'a8_nikah'],
       [N, 'Telefonu ters çeviriyorsun, sonra yine düzeltiyorsun. Ters çevirmek hiçbir zaman işe yaramadı.'],
       [N, 'Düğüne altmış beş gün var: iki teklif, bir yokuş, bir aile. Bu gece kimin yanındaysan, onun telefonu da şu an titriyor.']],
       gelecek: 'Düğünden önceki gece Kuzguncuk yokuşunda hazırlık: iki aile, bir apartman, bir mahalle. Ege’nin Berlin teklifi ve Alaz’ın Kapadokya teklifi masada. Herkes bir karar vermek zorunda; sen de.' }
