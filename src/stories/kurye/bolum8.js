@@ -14,11 +14,35 @@ import { N } from '../_ortak.js';
 //   kutlama_mert / kutlama_selin / kutlama_santral   eylem gecesi Lezzet Durağı'nda
 //   hesap_itiraz / hesap_koop / hesap_sus        cumartesi: hesabın
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g8soguk (dört yüz ekran); görev k8_kapat, yan k8_yan.
+//   h0 süreli karar (varsayılan ifade_sus). g8sira (sıra): Hülya'nın kurallarıyla salı planı -> g8_plan_tam / g8_plan_yok (h0c'de anılır).
+//   h0c'de Saadet, h0d'de annen sahnede. g8ara (ara): perşembe gecesi santralde cuma için üç şey -> g8_santral_hazir / g8_santral_eksik (h2, h4).
+//   g8sohbet (sohbet): cuma öğleden sonra Burak yazıyor -> g8_burak_mesafe / g8_burak_yakin (h1'de anılır). h2'de 6. bölümün g6_karsi_bonus'u.
 export const cast = {};
 
 export const bolum8 = {
-  start: 'h0',
+  start: 'g8soguk',
+  onceki: [
+    ['Volkan’a “pazartesi beraber karakola gidelim” dedin.', 'volkan_birlikte'],
+    ['Volkan’a “bekle” dedin. Kanalı sessize aldı.', 'volkan_bekle'],
+    ['Volkan Esra’ya söyledi. Esra “polise gitsin” dedi.', 'volkan_esra'],
+    ['Hülya Komiser üç şey istedi: mağdur, kurye, ses.'],
+    ['Cemo’nun kurallarıyla cuma akşamını sıraladın.', 'g7_plan_tam'],
+    ['Burak’tan kişisel bir not: “Cuma saat yedide ofise gel. Kimseye söyleme.”']],
+  gorevler: [
+    { id: 'k8_kapat', ad: 'Ekranlar kararsın', alt: 'Çarşamba ifade, perşembe santral, cuma sekizde dört yüz ekran.',
+      adimlar: [{ id: 'saadet', ad: 'Saadet Hanım’ın yanında dur' }, { id: 'plan', ad: 'Salı planını sırala' }, { id: 'santral', ad: 'Santrali cumaya hazırla' }, { id: 'burak', ad: 'Burak’a kapıyı aralık bırakma' }], gerek: 3,
+      odul: { set: 'k8_kapat', not: 'Santralin mandallı ipine bir kâğıt daha takıldı. Üstünde tek kelime: “Sekiz.”' } },
+    { id: 'k8_yan', ad: 'Kapıcık', yan: true, alt: 'Kostümün içinde biri var. Gece bir de kutlama.',
+      adimlar: [{ id: 'kapicik', ad: 'Kapıcık’la bir şey yap' }, { id: 'kutlama', ad: 'Gecenin sonunu birine ayır' }],
+      odul: { not: 'Tuba kristal kürenin yanına küçük bir Kapıcık çizdi. Kanatlı.' } }],
   nodes: {
+    g8soguk: { set: 'sokak', mood: 'gece', soguk: true, lines: [
+      [N, 'Köprünün altında dört yüz motor. Farlar yanık, motorlar kapalı.'],
+      [N, 'Biri “Şimdi” diye bağırıyor. Ekranlar birer birer kararıyor. Ters bir yıldız yağmuru.'],
+      [N, 'O bağırıştan iki gün önce bir karakol koridorunda biri yüze kadar sayıyor.']],
+      next: 'h0' },
+
     h0: { set: 'resmi_daire', bolum: 'Bölüm 8 · Uygulamayı Kapat', on: ['saadet', 'hulya'], lines: [
       [N, 'Çarşamba sabahı, on. Saadet Hanım karakolun koridorunda, plastik bir sandalyede oturuyor. Lacivert elbise. Elinde çantası, çantanın içinde bir mendil, bir gözlük, bir de buzdolabındaki not.'],
       [N, 'Sen yanındasın. Alçılı kolun babanın lacivert gömleğinden dikilmiş askıda. Saadet Hanım askıya bakıyor. “Güzel” diyor. “Annen mi dikti? Çizgileri eşit.”'],
@@ -33,11 +57,12 @@ export const bolum8 = {
       [N, 'Hülya Komiser yazmayı bırakıyor. Bekliyor. Saadet Hanım sayıyor. Elleri dizlerinin üstünde, parmakları her yılda bir kıpırdıyor. Doksan iki. Doksan üç.'],
       [N, 'Hülya Komiser’in bilgisayarının ekranında bir ekran koruyucu dönüyor: bir kız çocuğu, bir kaktüs tutuyor. Hülya Komiser ekrana bakmıyor. Saadet Hanım’a bakıyor. Bu odada yirmi yıldır kaç kişi saydı, bilmiyorsun.'],
       [N, 'Sen yanındasın. Bir şey yapabilirsin. Ya da hiçbir şey yapmamak da bir şeydir.']],
+      sure: 10,
       ipucu: 'Bir kadın bir ömrü sayarken yanında durmanın birkaç yolu var. Hangisi onu bu odada tutar, hangisi saymayı durdurur; ikisi aynı şey değil.',
       choices: [
-        { t: 'Elini tut. Saymayı onunla birlikte sürdür. “Doksan dört.”', to: 'h0b', set: 'ifade_el', guven: { saadet: +2 } },
-        { t: '“Rauf Bey bu odada olsaydı ne derdi Saadet Hanım?”', to: 'h0b', set: 'ifade_rauf', guven: { saadet: +1 } },
-        { t: 'Hiçbir şey deme. Bekle. Bitmesine izin ver.', to: 'h0b', set: 'ifade_sus', guven: { saadet: +1 } }] },
+        { t: 'Elini tut. Saymayı onunla birlikte sürdür. “Doksan dört.”', to: 'h0b', set: 'ifade_el', guven: { saadet: +2 }, adim: 'k8_kapat.saadet' },
+        { t: '“Rauf Bey bu odada olsaydı ne derdi Saadet Hanım?”', to: 'h0b', set: 'ifade_rauf', guven: { saadet: +1 }, adim: 'k8_kapat.saadet' },
+        { t: 'Hiçbir şey deme. Bekle. Bitmesine izin ver.', to: 'h0b', set: 'ifade_sus', guven: { saadet: +1 }, adim: 'k8_kapat.saadet', varsayilan: true }] },
 
     h0b: { set: 'resmi_daire', on: ['saadet', 'hulya'], lines: [
       [N, 'Saadet Hanım’ın elini tutuyorsun. Sağ elinle, alçısız elinle. “Doksan dört” diyorsun. O “Doksan beş” diyor. Sen “Doksan altı.” Birlikte iki bin on ikiye kadar sayıyorsunuz. Hülya Komiser kalemini masaya bırakmış, gözleri başka yerde.', 'ifade_el'],
@@ -54,11 +79,13 @@ export const bolum8 = {
       [N, 'Salı günü saat üçte senin yerin neresi? Saadet Hanım cevabı bekliyor. Hülya Komiser de.']],
       ipucu: 'Salı saat üçte kapıya en yakın yer en tehlikeli yer de olabilir. Saadet Hanım seni görmek isteyecek; dolandırıcılar ise hiç görmemek.',
       choices: [
-        { t: '“Mutfakta saklanırım. Kapıdan görünmeyen yerde. Saadet Hanım beni duysun.”', to: 'h0c', set: 'sali_mutfak', guven: { saadet: +1 } },
-        { t: '“Sokakta, santralde olurum. Cemo’nun haritasıyla. Gri aracı ben de izlerim.”', to: 'h0c', set: 'sali_sokak', guven: { cemo: +1 } },
-        { t: '“Karşı apartmanın balkonunda. Komşu teyzenin. Oradan her şeyi görürüm.”', to: 'h0c', set: 'sali_balkon', guven: { saadet: +1 } }] },
+        { t: '“Mutfakta saklanırım. Kapıdan görünmeyen yerde. Saadet Hanım beni duysun.”', to: 'g8sira', set: 'sali_mutfak', guven: { saadet: +1 } },
+        { t: '“Sokakta, santralde olurum. Cemo’nun haritasıyla. Gri aracı ben de izlerim.”', to: 'g8sira', set: 'sali_sokak', guven: { cemo: +1 } },
+        { t: '“Karşı apartmanın balkonunda. Komşu teyzenin. Oradan her şeyi görürüm.”', to: 'g8sira', set: 'sali_balkon', guven: { saadet: +1 } }] },
 
-    h0c: { set: 'resmi_daire', on: ['volkan', 'hulya'], lines: [
+    h0c: { set: 'resmi_daire', on: ['volkan', 'hulya', 'saadet'], lines: [
+      [N, 'Hülya Komiser senin sıraladığın planın fotoğrafını çekiyor. “Bunu ekibe atıyorum” diyor. “Kuryeden plan. İlk defa.”', 'g8_plan_tam'],
+      [N, 'Hülya Komiser planı kendi baştan anlatıyor, bu sefer yavaş. Kutu, telefon, şifre, teslim, takip. Parmaklarıyla sayıyor.', 'g8_plan_yok'],
       [N, 'Hülya Komiser kabul ediyor. Saadet Hanım bir şey demiyor ama çantasının fermuarını kapatırken eli bir an duruyor. Sonra kapatıyor. Anlaşma imzalandı.'],
       [N, 'Koridora çıkıyorsunuz. Bankta Volkan oturuyor. Yanında genç bir kadın, karnı burnunda. Esra. Elinde bir dosya, dosyanın içinde ultrason fotoğrafları.', 'volkan_birlikte'],
       [N, 'Koridora çıkıyorsunuz. Bankta Volkan oturuyor. Gelmiş. Kendisi. Kimse çağırmadan. Yanında genç bir kadın, karnı burnunda. Esra.', '!volkan_birlikte'],
@@ -74,7 +101,7 @@ export const bolum8 = {
       [N, 'Hülya Komiser bunu söyleyip kaktüsünün yanına dönüyor. Esra ona bakıyor. Bir polis bir bebek için pazarlığı reddetti. Esra’nın gözleri doluyor. Sonra gülüyor, karnını tutarak.']],
       next: 'h0d' },
 
-    h0d: { set: 'kafe', on: ['tuba', 'cemo', 'nazmi'], lines: [
+    h0d: { set: 'kafe', on: ['tuba', 'cemo', 'nazmi', 'anne'], lines: [
       [N, 'Perşembe. Lezzet Durağı. Santral. Duvarda Cemo’nun haritası, önünde eski kablolu telefon, yanında bir defter. Minderli sandalyede sen, ya da senin yerinde Tuba. Telefon hiç susmuyor.'],
       ['tuba', 'Mahalle kuryesi, buyurun! Mercimek mi? Kaç kişi? Kedi var mı kapıda? Bir kedi. Tamam, basmayacağız. Adres? Bozkurt Caddesi, numara? Tamam teyzem, yirmi dakika.'],
       [N, 'Tuba ahizeyi kapatıp kâğıdı mandala takıyor. Cemo kâğıdı alıp haritaya bakıyor. “Rahim” diye bağırıyor. Rahim kapıdan giriyor, kâğıdı alıyor, çıkıyor. Bir algoritma. İnsanlı.'],
@@ -88,12 +115,92 @@ export const bolum8 = {
       ['anne', 'Ben herkesin terzisiyim. Paça, fermuar, pankart. Kim gelirse.'],
       [N, 'Cemo annenin elini öpüyor. Annen elini çekmiyor. Nazmi Usta kepçeyi üç kere vuruyor. Bu sefer “geldin mi” değil. Bu sefer “hoş geldin.”'],
       [N, 'Telefonuna bir mesaj düşüyor. Burak: “Yarın saat yedi. Unutma. Kimseye söyleme.” Mesajı siliyorsun. Ama aklından silinmiyor.']],
+      next: 'g8ara' },
+
+    // Mini oyun (sıra): Hülya Komiser’in kurallarıyla salı günkü kontrollü teslimat.
+    g8sira: { set: 'resmi_daire', on: ['hulya', 'saadet'], lines: [
+      ['hulya', 'Salı. Kurallar şu. Kutu telefondan önce hazır olacak. Telefon gelince uzatacaksınız. Şifreyi kapıda görevli söyler, siz değil.'],
+      ['saadet', 'Kutuyu ne zaman veriyorum?'],
+      ['hulya', 'Şifreden sonra. Verince kimse kıpırdamıyor. Arabamız görevliyi gri araca kadar izliyor. En son.']],
+      ipucu: 'Kutu ilk. Telefon ikinci. Şifre kapıda, kutu şifreden sonra. Takip en sonda.',
+      oyun: { tur: 'sira', soru: 'Salı planını Hülya Komiser’in kurallarıyla sırala.', hata: 2,
+        kartlar: ['Kutu hazır: işaretli kâğıt, üstte iki gerçek banknot', 'Telefon gelir, Saadet Hanım konuşmayı uzatır', 'Görevli kapıda şifreyi söyler: Ankara', 'Kutu teslim edilir, kimse kıpırdamaz', 'Sivil araç görevliyi gri araca kadar izler'],
+        sonucMetni: { dogru: 'Beş adım. Hülya Komiser parmaklarını tek tek kapatıyor. Beşinci parmakta yumruk oluyor.', yanlis: 'Kutu şifreden önce verildi. Hülya Komiser kalemi masaya bırakıyor. “Böyle olursa zinciri değil, kutuyu kaybederiz.”' } },
+      choices: [
+        { t: 'Salı planı yerinde.', to: 'g8sira_iyi', sonuc: 'dogru', set: 'g8_plan_tam', adim: 'k8_kapat.plan' },
+        { t: 'Plan karıştı.', to: 'g8sira_kotu', set: 'g8_plan_yok' }] },
+
+    g8sira_iyi: { set: 'resmi_daire', on: ['hulya', 'saadet'], lines: [
+      ['saadet', 'Şifreden sonra. Kırk yıl sınav yaptım. Cevap kâğıdı sorudan önce verilmez.'],
+      [N, 'Hülya Komiser gülüyor. İlk defa. Kaktüs bile şaşırmış gibi.']],
+      next: 'h0c' },
+
+    g8sira_kotu: { set: 'resmi_daire', on: ['hulya', 'saadet'], lines: [
+      ['saadet', 'Bir daha anlatın. Ben not alayım. Öğretmenler not almadan öğrenemez.'],
+      [N, 'Saadet Hanım çantasından bir kalem çıkarıyor. Hülya Komiser yavaşça, beşe kadar sayıyor.']],
+      next: 'h0c' },
+
+    // Mini oyun (ara): perşembe gecesi santralde cuma için üç şey.
+    g8ara: { set: 'kafe', mood: 'gece', lines: [
+      [N, 'Perşembe gecesi. Lokanta kapandı. Mandallı ip boş, mutfakta yalnız buzdolabının sesi.'],
+      [N, 'Cemo’nun listesi tezgâhta: harita, yedek pil, megafon. Cuma sekizde üçü de sokakta olmalı.']],
+      ipucu: 'Harita duvarda asılı kalmaz, katlanıp gelir. Piller kavanozlarda. Nazmi Usta eski şeyleri tezgâhın altında saklar.',
+      oyun: { tur: 'ara', soru: 'Santralden cuma için üç şeyi topla.', gerek: 3, hak: 3,
+        noktalar: [
+          { yer: 'duvar', ad: 'Tuğla duvar', t: 'Cemo’nun haritası. İğneleri tek tek çıkarıp katlıyorsun. Kırmızılar lokanta, yeşiller kurye. Bir de senin iğnen, sarı.' },
+          { yer: 'raf', ad: 'Kavanoz rafı', t: 'Turşu kavanozunun arkasında iki yedek pil. Tuba saklamış, üstüne “astrolojik acil durum” yazmış.' },
+          { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Tezgâhın altında bir megafon. Nazmi Usta’nın, doksanlardan. Pili yok, sesi var.' },
+          { yer: 'menu', ad: 'Menü tahtası', bos: true, t: 'Menü tahtasında “Kurye çorbası: bedava.” Altına biri “Cuma iki tane” yazmış.' },
+          { yer: 'tabela', ad: 'Neon tabela', bos: true, t: 'Neon tabelanın fişi sarkıyor. Cuma akşamı tabela da kapalı olacak. Nazmi Usta söz verdi, tabela vermedi.' },
+          { yer: 'tabure', ad: 'Bar taburesi', bos: true, t: 'Taburenin üstünde Rahim’in kaskı. İçinde bir mercimek fişi, katlı. Babaannesinin siparişi.' }],
+        sonucMetni: { tamam: 'Harita, pil, megafon. Santral bir çantaya sığdı.', eksik: 'Çanta yarım. Buzdolabı motoru bir kere hıçkırıyor, sonra susuyor.' } },
+      choices: [
+        { t: 'Santral cumaya hazır.', to: 'g8ara_iyi', sonuc: 'tamam', set: 'g8_santral_hazir', adim: 'k8_kapat.santral' },
+        { t: 'Bir şey eksik kaldı.', to: 'g8ara_kotu', set: 'g8_santral_eksik' }] },
+
+    g8ara_iyi: { set: 'kafe', mood: 'gece', lines: [
+      [N, 'Çantayı kapının yanına koyuyorsun. Nazmi Usta’nın kepçesi çantanın üstüne asılı. Kimse koymadı, yine de orada.']],
+      next: 'g8sohbet' },
+
+    g8ara_kotu: { set: 'kafe', mood: 'gece', lines: [
+      [N, 'Işığı kapatıyorsun. Karanlıkta tezgâhın altından bir şey parlıyor. Bakmıyorsun. Yarın bakarsın.']],
+      next: 'g8sohbet' },
+
+    // Mini oyun (sohbet): cuma öğleden sonra Burak yazıyor.
+    g8sohbet: { set: 'sokak', lines: [
+      [N, 'Cuma öğleden sonra dört. Santralin önünde bir taburede oturuyorsun. Telefon titriyor. Burak. Büyük harf yok, ünlem yok.']],
+      ipucu: 'Burak bir kapı açıyor. Her “tamam” o kapıyı biraz daha açar. Kapıyı açık tutmadan da gidebilirsin.',
+      oyun: { tur: 'sohbet', kim: 'burak', soru: 'Burak yazıyor. Ne kadar yaklaşacaksın?', akis: [
+        ['burak', 'saat yedi. unutmadın değil mi'],
+        ['burak', 'kimseye söylemedin umarım. bu senin için'],
+        { secenek: [
+          { t: 'Cemo’ya söylemedim. Ama söylemem gerekirdi.', y: 1, cevap: [['burak', 'cemal bey iyi biri. ama bu onun kapısı değil']] },
+          { t: 'Söylemedim. Merak etme.', y: -1, cevap: [['burak', 'güzel. biz bir aileyiz']] },
+          { t: 'Neden gizli Burak Bey?', y: 0, cevap: [['burak', 'gizli değil. özel. fark var']] }] },
+        ['burak', 'bu akşam sokakta olmana gerek yok. içeride daha çok şey değiştirirsin'],
+        { secenek: [
+          { t: 'Gelirim. Ama dinlemeye.', y: 1, cevap: [['burak', 'dinlemek de bir başlangıç']] },
+          { t: 'Geliyorum. Kalemi hazırlayın.', y: -1, cevap: [['burak', 'kalem hazır. latte da']] },
+          { t: 'Sonra konuşuruz.', y: 0, cevap: [['burak', 'sonra diye bir şey yok bu akşam']] }] }],
+      sonucMetni: { iyi: 'Burak “görüşürüz” yazıyor. Kapı aralık, ama sen eşikte duruyorsun.', orta: 'Burak çevrimdışı. Mesajın okunmuş.', kotu: 'Burak bir el sıkışma emojisi atıyor. Daha imza yok, el sıkışma var.' } },
+      choices: [
+        { t: 'Burak’la arana mesafe koydun.', to: 'g8sohbet_iyi', sonuc: 'iyi', set: 'g8_burak_mesafe', adim: 'k8_kapat.burak' },
+        { t: 'Burak’a bir adım yaklaştın.', to: 'g8sohbet_kotu', set: 'g8_burak_yakin' }] },
+
+    g8sohbet_iyi: { set: 'sokak', lines: [
+      [N, 'Telefonu cebine koyuyorsun. Santralden Tuba’nın sesi geliyor: “Mahalle kuryesi, buyurun!” Burak’ın sesinden daha yüksek.']],
+      next: 'h1' },
+
+    g8sohbet_kotu: { set: 'sokak', lines: [
+      [N, 'Telefonu cebine koyuyorsun. Cemo kapıdan sana bakıyor. Bir şey sormuyor. Sormaması daha kötü.']],
       next: 'h1' },
 
     h1: { set: 'ofis', on: ['burak'], lines: [
       [N, 'Cuma akşamı, saat yedi. Maslak. Yirmi ikinci kat. Bir saat sonra İstanbul’daki kuryelerin bir kısmı uygulamayı kapatacak. Sen buradasın. Burak’ın odasında.'],
       [N, 'Cemo’ya söylemedin buraya geldiğini. Kimseye söylemedin. Burak “kimseye söyleme” demişti. Saadet Hanım’ın savcısı da aynı cümleyi kurmuştu. Bunu düşünüyorsun asansörde.'],
       [N, 'Burak bugün tişört değil gömlek giymiş. Kravatsız. Masasında yulaf sütlü latte yok. Su var. Bir de bir dosya, kalın, senin adın yazılı.'],
+      [N, 'Öğleden sonraki mesajlarına “sonra konuşuruz” yazmıştın. Burak o “sonra”yı bugün masasına koymuş.', 'g8_burak_mesafe'],
+      [N, 'Öğleden sonra ona “geleceğim” yazmıştın. Burak kapıyı açarken gülümsüyor. Bir satıcının ilk gülümsemesi.', 'g8_burak_yakin'],
       ['burak', 'Geldiğin için teşekkürler. Açık konuşacağım. Bu gece eylem var. Biliyoruz. Kaç kişi olacağını da biliyoruz. Yaklaşık dört yüz. Haritada görüyoruz.'],
       ['burak', 'Üst yönetim rahatsız. Basında Kapıcık’ın bandajı dolaşıyor. Ama ben üst yönetime dedim ki bu çocuklar haklı. Bir kısmı haklı. Bir köprü lazım. Gerçek bir köprü.'],
       [N, 'Burak dosyayı açıyor. Bir iş sözleşmesi. “Saha Deneyimi Analisti.” Tam zamanlı. Maaşlı. Sigortalı. SGK’lı. Plazada bir masa. Maaşın rakamına bakıyorsun. Kapıda’da üç ayda kazandığının iki katı.'],
@@ -121,6 +228,9 @@ export const bolum8 = {
       [N, 'Burak gülüyor. Sonra gülmüyor. “Bunu ben veremem” diyor. “Üst yönetim verir.” Telefonunu alıp odadan çıkıyor. On dakika. Dönüyor. “Bir pilot program” diyor. “Üç ay. Kaza sigortası. İstanbul’da. Herkese.” Kâğıda bir şey yazıyor. İmzalıyor. “Bunu kameraya söyle. Eylemi askıya almadan önce.”', 'burak_pazarlik'],
       [N, 'Maslak’tan Mecidiyeköy’e taksiyle iniyorsun. Taksici radyoyu açmış. Spiker: “Bu akşam İstanbul’da kuryelerin eylemi bekleniyor.” Taksici aynadan alçına bakıyor. “Sen de mi” diyor. Başını sallıyorsun. Taksimetreyi kapatıyor. “Bu yol benden” diyor.'],
       [N, 'Saat sekiz. Mecidiyeköy. Köprünün altı, metrobüs durağının yanı. Motorlar. Dört yüz motor. Belki daha fazla. Her renkten çanta. Farlar yanık, motorlar kapalı.'],
+      [N, 'Burak’ın katında gördüğün tablo aklında: cuma yirmi ile yirmi iki, üç kat bonus. O iki saat şimdi burada, karanlık ekranlarla.', 'g6_karsi_bonus'],
+      [N, 'Cebindeki yedek pil sıcak. Nazmi Usta’nın megafonu Ali’nin elinde. Santralin haritası kafanda, iğne iğne.', 'g8_santral_hazir'],
+      [N, 'Megafon santralde kaldı. Ali avuçlarını ağzına götürüp bağırıyor. Dört yüz kişiye avuç yetmiyor.', 'g8_santral_eksik'],
       [N, 'Ve telefonlar. Dört yüz telefon. Saat sekiz olduğunda biri “Şimdi” diye bağırıyor. Dört yüz ekran birer birer kararıyor. Bir yıldız yağmuru gibi, ters.'],
       [N, 'Ali kolunu kaldırıyor. Cemo bir benzin bidonunun üstünde. Rahim bir pankart tutuyor, Tuba’nın çizdiği: bir telefon, üstünde bir çarpı. “Uygulamayı kapat, kapıyı aç.”'],
       [N, 'Volkan da burada. Kırmızı ceketi yok. Gri montuyla, kalabalığın arkasında. Telefonunu çıkarıyor, herkesin göreceği şekilde havaya kaldırıyor, kapatıyor. Cemo onu görüyor. İkisi bir saniye bakışıyor. Cemo başını sallıyor. Bu kadar.', 'volkan_birlikte'],
@@ -136,9 +246,9 @@ export const bolum8 = {
       [N, 'Kalabalığın kenarında bir kamera ışığı yanıyor. Bir muhabir. Kapıcık’ı çekiyor. Seni çekiyor. İkinizi yan yana.']],
       ipucu: 'Bir maskotun içinde bir insan var. Ona nasıl davrandığın bu gecenin haberini değiştirir: bir şaka mı, bir öfke mi, bir hikâye mi.',
       choices: [
-        { t: 'Kapıcık’la dans et. Kalabalık gülsün. Kamera çeksin.', to: 'h3', set: 'kapicik_dans', guven: { puan: +1 } },
-        { t: 'Kostümün kafasına eğil: “Kardeşim, içeride kimsin? Sigortan var mı?”', to: 'h3', set: 'kapicik_konus', guven: { cemo: +1 } },
-        { t: 'Kameraya dön. Kapıcık’ı göster. “Bu kostümün içindekinin de sigortası yok.”', to: 'h3', set: 'kapicik_kamera', guven: { cemo: +2, puan: -2 } }] },
+        { t: 'Kapıcık’la dans et. Kalabalık gülsün. Kamera çeksin.', to: 'h3', set: 'kapicik_dans', guven: { puan: +1 }, adim: 'k8_yan.kapicik' },
+        { t: 'Kostümün kafasına eğil: “Kardeşim, içeride kimsin? Sigortan var mı?”', to: 'h3', set: 'kapicik_konus', guven: { cemo: +1 }, adim: 'k8_yan.kapicik' },
+        { t: 'Kameraya dön. Kapıcık’ı göster. “Bu kostümün içindekinin de sigortası yok.”', to: 'h3', set: 'kapicik_kamera', guven: { cemo: +2, puan: -2 }, adim: 'k8_yan.kapicik' }] },
 
     h3: { set: 'sokak', mood: 'gece', on: ['cemo', 'ali'], lines: [
       [N, 'Kapıcık’ın kanadını tutuyorsun, alçısız elinle. Bir tur dönüyorsunuz. Kalabalık gülüyor, alkışlıyor. Kostümün içinden bir kahkaha geliyor. Gerçek bir kahkaha. Kamera her şeyi çekiyor. Bu görüntü bu gece bir milyon kez izlenecek.', 'kapicik_dans'],
@@ -169,15 +279,16 @@ export const bolum8 = {
       [N, 'Gece on bir. Lezzet Durağı. Kapılar kapalı ama içerisi kalabalık. Nazmi Usta söz verdiği gibi bütün kuryelere bedava çorba dağıtıyor. Tuba kristal küreyi tezgâhın ortasına koymuş, yanında bir not: “Tahmin ettim.”'],
       [N, 'Duvardaki mandallı ip dolu. Seksen dört sipariş. Eylem saatinde mahallenin teyzeleri, amcaları telefonla sipariş vermiş. Uygulamadan değil. Lokantadan. Cemo ve üç motor iki saatte seksen dört kapı.'],
       ['tuba', 'Seksen dört! Seksen dört kapı. Hiçbirinde bir yıldız yok. Ama hepsinde bir “Allah razı olsun” var. Ben saydım. Altmış yedi “Allah razı olsun,” on iki “Sağ ol evladım,” beş tane “Nazmi’ye selam söyle.”'],
+      [N, 'Mandallı ipin en ucunda bir kâğıt: “Sekiz.” Kimin taktığını kimse söylemiyor. Herkes biliyor.', 'k8_kapat'],
       [N, 'Cemo telefonunu gösteriyor. Bir haber sitesi. Manşet: “Kuryeler uygulamayı kapattı: İstanbul’da iki saatlik sessizlik.” Altında fotoğraf. Mecidiyeköy. Dört yüz karanlık ekran. Ve ortada, alçılı bir kol. Ya da bir Kapıcık dansı.'],
       [N, 'Kapıcık’la dansın videosu bir milyon izlenmeyi geçmiş bile. Altındaki yorum: “Bu kurye Kapıda’nın reklam yüzü olmalı.” Bir başkası: “Kapıcık’ın içindeki çocuğa da sigorta.” Tuba her yorumu yüksek sesle okuyor.', 'kapicik_dans'],
       [N, 'Cemo kaskını çıkarıp tezgâhın üstüne koyuyor. İçindeki yazı ışıkta görünüyor: “Hakan. Yavaş git. Yalnız gitme.” Cemo kaska bakıyor. “Bu gece yalnız gitmedik” diyor kaska. Sonra kaskı ters çeviriyor, sanki Hakan duysun diye.'],
       [N, 'Kapının camına biri vuruyor. Tuba açıyor. İçeri biri giriyor, sonra bir başkası.']],
       ipucu: 'Bu gece bir şey kazanıldı ya da kaybedildi. Kiminle kutladığın, o kazancın ya da kaybın kime ait olduğunu söyler.',
       choices: [
-        { t: 'Mert’in yanına git. Kulaklıkları boynunda, elinde bir limon.', to: 'h4m', set: 'kutlama_mert', guven: { mert: +1 } },
-        { t: 'Selin’in yanına git. Nöbetten kaçmış, önlüğü üstünde.', to: 'h4s', set: 'kutlama_selin', guven: { selin: +1 } },
-        { t: 'Santral sandalyesine otur. Seksen dört kâğıdı tek tek oku.', to: 'h5', set: 'kutlama_santral', guven: { cemo: +1 } }] },
+        { t: 'Mert’in yanına git. Kulaklıkları boynunda, elinde bir limon.', to: 'h4m', set: 'kutlama_mert', guven: { mert: +1 }, adim: 'k8_yan.kutlama' },
+        { t: 'Selin’in yanına git. Nöbetten kaçmış, önlüğü üstünde.', to: 'h4s', set: 'kutlama_selin', guven: { selin: +1 }, adim: 'k8_yan.kutlama' },
+        { t: 'Santral sandalyesine otur. Seksen dört kâğıdı tek tek oku.', to: 'h5', set: 'kutlama_santral', guven: { cemo: +1 }, adim: 'k8_yan.kutlama' }] },
 
     h4m: { set: 'kafe', mood: 'gece', on: ['mert'], lines: [
       [N, 'Mert kapının yanında duruyor. Bütün eylemi kaydetmiş. Dört yüz motorun susuşunu. Ekranların kararma sesini, eğer bir sesi varsa. Bir sesi varmış. Mert buldu.'],

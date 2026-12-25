@@ -132,3 +132,23 @@ Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayra
   g6sira: Cemo’nun dilekçesi için perşembe → g6_sira_tam / g6_sira_karisik (f4’te annen anar). g6ara: yirmi ikinci kat; tahtada “Cuma 20.00-22.00 eylem saati.
   Bonus üç kat. Eylemi boğ.” ve kolonda madde 14 → g6_karsi_bonus (f3’te Burak tahtanın önünde, f4’te Cemo “saati biz söyleriz”) / g6_guvenlik (güvenlik Necati;
   f3’te Burak “aile içinde de kapı çalınır”). f7 süreli karar (varsayılan gece_sus).
+
+## Görevler ve mini oyunlar (7-10. bölüm eki)
+Kanonu değiştirmez. Oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; bayrak aynı bölümde bir satırda anılır. Görev ödüllerinde güven yok; sonların koşulları aynı.
+- 7: soğuk açılış (kaktüs, üç not, üç parmak). Görev `k7_halka` “Zincirin halkası” (volkan / santral / hulya / plan, 3 yeter). Yan `k7_yan` (cengiz / aksam). g1 süreli (varsayılan volkan_bekle).
+  g1b’deki Cemo telefonu anlatıcıya alındı. g7sohbet: pazar sabahı Volkan yazıyor (bebeğin odası mavi; g5_volkan_iz ise “perşembe üçte sarı apartmanın kapısında olacaktım”) → g7_volkan_sakin / _korku (g4).
+  g4’te g5_usta_ikna ise Hülya Komiser termosu kokluyor: “Limonsuz.” g4 bölündü (g4b). g7kanit: Hülya mağdurun evinden bir şey ister; dolap notu, banka zarfı ya da Saadet Hanım’ın
+  “Korkunun çaresi, onu söylemektir” sözü doğru, sahte SMS yanlış → g7_hulya_ikna / _suphe (g5). g5’te Nazmi sahnede; g5 bölündü (g5b). g7sira: Cemo’nun kurallarıyla cuma akşamı
+  (lokantalara haber → sekizde karanlık → kurye çorbası → kamera → saat on) → g7_plan_tam / _yok (g5b, g6). g8’de annen aksam_anne ise sahnede.
+- 8: soğuk açılış (dört yüz ekran). Görev `k8_kapat` (saadet / plan / santral / burak). Yan `k8_yan` (kapicik / kutlama). h0 süreli (varsayılan ifade_sus).
+  g8sira: Hülya’nın kurallarıyla salı planı (kutu → telefon → kapıda şifre → teslim → takip) → g8_plan_tam / _yok (h0c). h0c’de Saadet, h0d’de annen sahnede.
+  g8ara: perşembe gecesi santral (Cemo’nun haritası duvarda, Tuba’nın “astrolojik acil durum” pilleri, Nazmi’nin doksanlardan megafonu) → g8_santral_hazir / _eksik (h2).
+  g8sohbet: cuma dörtte Burak (“gizli değil, özel”) → g8_burak_mesafe / _yakin (h1). h2’de g6_karsi_bonus ise üç kat bonus tablosu anılır.
+- 9: soğuk açılış (gizli numara). Görev `k9_teslim` (salon / soru / kerem / hulya). Yan `k9_yan` (anne / bebek). i1 bölündü (i1s). g9ara: sabah sekiz buçuk, Saadet Hanım’ın salonu
+  (bilezikler vazoda, işaretli kutu kaloriferden kapıya, telefon şarjda) → g9_salon_hazir / _eksik (i1s). g9bekle: telefonu beklerken Saadet, Mert, Hülya (uzun konuşma).
+  i3 süreli (varsayılan takip_birak). g9kanit: Kerem’in bilmediğini gösteren kanalın beş kuralı ya da Telegram delili doğru, kayıt yanlış (savcının sesi) → g9_kerem_kurallar / _yok (i5); karar i4b’de.
+  g9sohbet: gece hastanede Hülya Komiser (“sabaha karşı giriyoruz”, kaktüs) → g9_hulya_iyi / _kotu (i7).
+- 10: soğuk açılış (turuncu kalem). Görev `k10_son` (anne / tuba / burak / usul; ödül: j5’te Cemo’nun kaskındaki yazıyla sonlara dair ipucu). Yan `k10_yan` (fistik / sandik).
+  j0 süreli (varsayılan saat_bes_bilmem). j1 iki kez bölündü (j1m, j1c). g10sohbet: metrobüste Tuba (kooperatif adı oylaması, dantel örtüye altlık) → g10_tuba_iyi / _kotu (j2).
+  g10kanit: Burak’a sahadan bir veri; santral defteri (84 sipariş, 67 “Allah razı olsun”) ya da çöpteki liste doğru → g10_burak_defter / _yok (j1b). j2 bölündü (j2b).
+  g10sira (uzun konuşma): kooperatifin usulü (okuma → imza → zarf → sicil → çorba) → g10_usul_tam / _yok (j3). j4’te Saadet Hanım’ın dört satırı bölündü. Sonlar, kimlikleri ve ödülleri değişmedi.

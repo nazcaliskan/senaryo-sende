@@ -13,11 +13,36 @@ import { N } from '../_ortak.js';
 //   bebek_hakan / bebek_osman / bebek_volkan      Volkan'ın oğlunun adı
 //   gece_mert / gece_selin / gece_yalniz          gece yarısı
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g9soguk (gizli numara); görev k9_teslim, yan k9_yan.
+//   i1 bölündü (i1s: saat bir, telefon). g9ara (ara): sabah sekiz buçuk, Saadet Hanım'ın salonunu hazırla -> g9_salon_hazir / g9_salon_eksik (i1s, i1b).
+//   g9bekle: Saadet Hanım, Mert ve Hülya Komiser telefonu bekliyor (uzun karşılıklı konuşma). i3 süreli karar (varsayılan takip_birak).
+//   i4 sonuna g9kanit (kanıt): Kerem’in bilmediğini gösteren şey -> g9_kerem_kurallar / g9_kerem_yok (i5'te anılır); karar i4b'de.
+//   g9sohbet (sohbet): gece hastanede Hülya Komiser yazıyor -> g9_hulya_iyi / g9_hulya_kotu (i7'de anılır).
 export const cast = {};
 
 export const bolum9 = {
-  start: 'i0',
+  start: 'g9soguk',
+  onceki: [
+    ['Çarşamba Saadet Hanım ifade verdi. Yüze kadar saydı.'],
+    ['Salı planını Hülya Komiser’in kurallarıyla sıraladın.', 'g8_plan_tam'],
+    ['Burak’ın sözleşmesini imzaladın. Kameraya “askıya alıyoruz” dedin.', 'kamera_askiya'],
+    ['Alçılı kolunu kameraya kaldırdın. Dört yüz ekran karardı.', 'kamera_kol'],
+    ['Cemo’nun hikâyesini anlattın: Hakan, logolu çelenk.', 'kamera_hakan'],
+    ['Kapanan otuz iki hesaptan biri seninki.']],
+  gorevler: [
+    { id: 'k9_teslim', ad: 'Kontrollü teslimat', alt: 'Saat bir telefon, saat üç kapı. Salonda bir komiser, bir ses mühendisi, bir öğretmen.',
+      adimlar: [{ id: 'salon', ad: 'Salonu telefondan önce hazırla' }, { id: 'soru', ad: 'Savcıya bir soru sordur' }, { id: 'kerem', ad: 'Kerem’in bilmediğini göster' }, { id: 'hulya', ad: 'Gece Hülya Komiser’e cevap ver' }], gerek: 3,
+      odul: { set: 'k9_teslim', not: 'Hülya Komiser’in dosyasının kapağına biri bir kaktüs çizdi. Komiser silmedi.' } },
+    { id: 'k9_yan', ad: 'Doğumhane koridoru', yan: true, alt: 'Annen nöbette ya da değil. Bir bebeğin adı yok.',
+      adimlar: [{ id: 'anne', ad: 'Annene doğruyu söyle' }, { id: 'bebek', ad: 'Bebeğin adı için bir şey söyle' }],
+      odul: { not: 'Annen hastanenin çay ocağından iki bardak getirdi. Birini Cemo’ya verdi.' } }],
   nodes: {
+    g9soguk: { set: 'apartman', soguk: true, lines: [
+      [N, 'Dantel örtünün üstünde bir telefon titriyor. Gizli numara.'],
+      [N, 'Bir komiser bir parmağını kaldırıyor: bekle. Bir ses mühendisi gözlerini kapatıyor.'],
+      [N, 'Yetmiş dokuz yaşında bir öğretmen telefonu açmak için elini uzatıyor. Eli titremiyor.']],
+      next: 'i0' },
+
     i0: { tel: { ad: 'Annen', tur: 'dm' }, set: 'apartman', bolum: 'Bölüm 9 · Kontrollü Teslimat', on: [], lines: [
       [N, 'Salı, sabah yedi. Uyumadın. Annenin hastanesinin önünde bütün gece sivil bir araba bekledi. Hülya Komiser yazdı: “Her şey sakin.” Sakin. Bu kelime bu sabah çok uzak.'],
       [N, 'Annen mutfakta. Sabah nöbeti yok, gece nöbeti var. Akşam yedide çıkacak. Saat üçe sekiz saat var. Annenin nöbetine on iki.'],
@@ -31,14 +56,19 @@ export const bolum9 = {
       ['anne', 'Konuş. Telefonda nefesin geliyor. Nefesini tanırım. Doğduğundan beri dinliyorum.']],
       ipucu: 'Annen bir soru sordu; tehdit ise henüz sormadı. Ona ne kadarını söylersen bu akşam nöbetine o kadar hazır gidecek ya da o kadar az uyuyacak.',
       choices: [
-        { t: '“Anne, dün gece adını söylediler. Dolandırıcılar. Bu gece dikkatli ol.”', to: 'i1', set: 'anneye_tehdit', guven: { anne: +2 } },
-        { t: '“Anne, bu gece nöbete gitme. İzin al. Bir gece. Lütfen.”', to: 'i1', set: 'anneye_izin', guven: { anne: +1 } },
+        { t: '“Anne, dün gece adını söylediler. Dolandırıcılar. Bu gece dikkatli ol.”', to: 'i1', set: 'anneye_tehdit', guven: { anne: +2 }, adim: 'k9_yan.anne' },
+        { t: '“Anne, bu gece nöbete gitme. İzin al. Bir gece. Lütfen.”', to: 'i1', set: 'anneye_izin', guven: { anne: +1 }, adim: 'k9_yan.anne' },
         { t: '“Bir şey yok anne. Peyniri akşam yerim.”', to: 'i1', set: 'anneye_sus', guven: { anne: -1 } }] },
 
     i1: { set: 'apartman', on: ['saadet', 'hulya', 'mert'], lines: [
       [N, 'Annen bir süre susuyor. Sonra “Tamam” diyor. “Yirmi yıldır hastanedeyim. Beni bıçaklı adamlar tehdit etti, sarhoşlar, hasta yakınları. Bir telefoncu da tehdit etsin. Ben dikkatliyim. Sen ol.” Telefonu kapatıyor. Sesi titremedi. Ama kapatmadan önce bir nefes aldı. Onu sen de duydun.', 'anneye_tehdit'],
       [N, 'Annen gülüyor. “Gitme mi? Yirmi yılda bir gece bile gitmeme demedin. Ne oldu?” Söylemiyorsun. Annen bir süre bekliyor. “Peki” diyor. “Başhemşireyi ararım. Bir gece. Ama yarın anlatacaksın.” Telefon kapanıyor.', 'anneye_izin'],
-      [N, 'Annen “Peki” diyor. Telefon kapanıyor. Peynir masada kalacak. Annen de bu akşam yedide nöbete gidecek. Bilmeden.', 'anneye_sus'],
+      [N, 'Annen “Peki” diyor. Telefon kapanıyor. Peynir masada kalacak. Annen de bu akşam yedide nöbete gidecek. Bilmeden.', 'anneye_sus']],
+      next: 'g9ara' },
+
+    i1s: { set: 'apartman', on: ['saadet', 'hulya', 'mert'], lines: [
+      [N, 'Kalorifer petekleri tıkırdıyor. İşaretli kutu kapının yanında, gerçek bilezikler vazoda. Salon hazır.', 'g9_salon_hazir'],
+      [N, 'İşaretli kutu hâlâ kaloriferin üstünde, ısınıyor. Hülya Komiser onu kendisi kapının yanına taşıyor. Bir şey demiyor.', 'g9_salon_eksik'],
       [N, 'Sabah dokuz. Saadet Hanım’ın salonu bir karakol odasına dönüşmüş. Sehpada dantel örtünün üstünde bir dizüstü bilgisayar, iki telsiz, bir termos. Hülya Komiser kaktüsünü getirmemiş. Ama aklı kaktüste belli, iki kere “Sulandı mı” diye telefonla soruyor.'],
       [N, 'Mert’in bir hafta önce koyduğu isim aklına geliyor: “Savcı Bey, Son Ses.” Bugün o albümün kaydı. Mert de hatırlıyor, sana göz kırpıyor.', 'mert_kayit_hazir'],
       [N, 'Mert pencerenin önünde, yere bağdaş kurmuş. Saadet Hanım’ın cep telefonuna ince bir kablo takmış, kablonun öbür ucu kulaklığında. Polisin cihazı bir yanda, Mert’inki bir yanda. İki kayıt.'],
@@ -53,9 +83,49 @@ export const bolum9 = {
       [N, 'Hülya Komiser bir kâğıda hızlı hızlı yazıyor ve sana uzatıyor: “Konuşturmamız lazım. Ne kadar uzun, o kadar iyi. Ona bir soru sordur. Ne soralım?” Kâğıdı Saadet Hanım’a gösterebilirsin. Bir soru. Saadet Hanım okuyacak, soracak.']],
       ipucu: 'Bir sorunun cevabı bazen bir isimdir, bazen bir adres, bazen sadece bir sesin daha uzun konuşması. Hangisini istersen kayıt ona göre dolar.',
       choices: [
-        { t: 'Yaz: “Tutanak için adınızı ve sicil numaranızı tam söyler misiniz?”', to: 'i1b', set: 'soru_ad', delil: 'kayit', guven: { saadet: +1 } },
-        { t: 'Yaz: “Gelecek görevlinin adı ne? Kimliğini nasıl tanıyacağım?”', to: 'i1b', set: 'soru_gorevli', delil: 'kayit' },
-        { t: 'Yaz: “Paramı nereye götüreceksiniz? Hangi emanet dairesi? Adresi?”', to: 'i1b', set: 'soru_para', delil: 'kayit', guven: { saadet: +1 } }] },
+        { t: 'Yaz: “Tutanak için adınızı ve sicil numaranızı tam söyler misiniz?”', to: 'i1b', set: 'soru_ad', delil: 'kayit', guven: { saadet: +1 }, adim: 'k9_teslim.soru' },
+        { t: 'Yaz: “Gelecek görevlinin adı ne? Kimliğini nasıl tanıyacağım?”', to: 'i1b', set: 'soru_gorevli', delil: 'kayit', adim: 'k9_teslim.soru' },
+        { t: 'Yaz: “Paramı nereye götüreceksiniz? Hangi emanet dairesi? Adresi?”', to: 'i1b', set: 'soru_para', delil: 'kayit', guven: { saadet: +1 }, adim: 'k9_teslim.soru' }] },
+
+    // Mini oyun (ara): sabah sekiz buçuk, telefondan önce Saadet Hanım’ın salonu.
+    g9ara: { set: 'apartman', lines: [
+      [N, 'Sabah sekiz buçuk. Kurtuluş, sarı apartman, kat dört. Hülya Komiser’in ekibi yarım saat sonra gelecek.'],
+      [N, 'Saadet Hanım bir liste yazmış, öğretmen el yazısıyla: “Gerçek bilezikler saklı. Sahte kutu kapıda. Telefon şarjda.”']],
+      ipucu: 'Rauf Bey çiçek almazdı, vazoya başka şey koyardı. Kutu sıcakta kalmamalı. Telefon yerde, kablosunun ucunda.',
+      oyun: { tur: 'ara', soru: 'Telefondan önce salonu hazırla: bilezikler, kutu, telefon.', gerek: 3, hak: 3,
+        noktalar: [
+          { yer: 'vazo', ad: 'Pervazdaki vazo', t: 'Vazonun dibinde kadife kese. Rauf’un yirmi dokuz bileziği. Saadet Hanım saklamış, “çiçek yerine” demiş.' },
+          { yer: 'kalorifer', ad: 'Kalorifer', t: 'Kaloriferin üstünde işaretli kutu, ısınmış. Alıp kapının yanına koyuyorsun. Görevli sıcak kutudan şüphelenir.' },
+          { yer: 'telefon', ad: 'Yerdeki telefon', t: 'Saadet Hanım’ın telefonu yerde, şarjda. Yüzde doksan bir. Mert’in kablosu yanında kıvrılmış bekliyor.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencereden sokak görünüyor. Karşı balkonda bigudili teyze, elinde bir dürbün. Bugün herkes polis.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının köşesi kalkık. Görevli takılırsa plan değişir. Düzeltiyorsun, tek elle, olmuyor.' },
+          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Tavandaki ışık zincirinde Pamuk’un tüyleri. Pamuk bugün herkesten önce gergin.' }],
+        sonucMetni: { tamam: 'Bilezikler saklı, kutu kapıda, telefon dolu. Saadet Hanım listenin üç satırını da çiziyor.', eksik: 'Listede bir satır çizilmeden kaldı. Kapı çalıyor. Ekip erken geldi.' } },
+      choices: [
+        { t: 'Salon hazır.', to: 'g9ara_iyi', sonuc: 'tamam', set: 'g9_salon_hazir', adim: 'k9_teslim.salon' },
+        { t: 'Bir şey eksik kaldı.', to: 'g9ara_kotu', set: 'g9_salon_eksik' }] },
+
+    g9ara_iyi: { set: 'apartman', on: ['saadet'], lines: [
+      ['saadet', 'Aferin evladım. Çiz bakalım. Üç satır, üç çizgi. Ben kırk yıl böyle ders bitirdim.']],
+      next: 'g9bekle' },
+
+    g9ara_kotu: { set: 'apartman', on: ['saadet'], lines: [
+      ['saadet', 'Bir satır kaldı. Olsun. Kırk yıl öğretmenlik, hiçbir ders tam bitmedi.']],
+      next: 'g9bekle' },
+
+    // Telefonu beklerken: Saadet Hanım, Mert, Hülya Komiser.
+    g9bekle: { set: 'apartman', on: ['saadet', 'mert', 'hulya'], lines: [
+      [N, 'Saat on iki elli. Saadet Hanım üçüncü kez dantel örtüyü düzeltiyor. Mert kulaklığını takıp çıkarıyor.'],
+      ['saadet', 'Mert evladım, bu kablo halıyı deliyor mu?'],
+      ['mert', 'Delmiyor teyze. Sadece dinliyor. Halı da dinlemiyor zaten.'],
+      ['hulya', 'Konuşmayın. Telefon bir dakika erken de çalabilir. Dolandırıcılar dakiktir.'],
+      ['saadet', 'Benim öğrencilerim de dakikti. Sınavdan bir dakika önce gelip kopya sorarlardı.'],
+      [N, 'Hülya Komiser gülmemek için kaktüsünü arıyor. Kaktüs karakolda. Gözü pencereye kayıyor.'],
+      ['mert', 'Teyze, konuşurken sesinizi değiştirmeyin. Ben sizi her zamanki sesinizle kaydediyorum.'],
+      ['saadet', 'Benim bir sesim yok ki evladım. Kırk yıl sınıfta bağırdım. Hepsi bu ses.'],
+      ['hulya', 'O ses yeter. Kibar adam o sesten korkacak.'],
+      [N, 'Saadet Hanım gözlüğünü takıyor, sonra çıkarıyor, sonra yine takıyor. Pamuk kucağına atlıyor.']],
+      next: 'i1s' },
 
     i1b: { set: 'apartman', on: ['saadet', 'hulya', 'mert'], lines: [
       [N, 'Saadet Hanım kâğıdı okuyor. Gözlüğünü burnunun ucuna indiriyor, tam bir öğretmen gibi. “Savcı Bey” diyor, “tutanak için adınızı ve sicil numaranızı tam söyler misiniz? Ben her şeyi kayda geçiririm. Kırk yıl öyle yaptım.”', 'soru_ad'],
@@ -131,11 +201,12 @@ export const bolum9 = {
       [N, 'Grupta bir mesaj daha. Kerem’in motoru mezarlık duvarında durmuş. Rahim yazıyor: “Çocuk paketi gri arabaya verdi. Gri araba çalıştı. Çocuk motorun üstünde oturuyor. Ağlıyor galiba. Başı önde.”'],
       [N, 'Elinde telefon. Bir yanda grup. Bir yanda Hülya Komiser’in numarası. Gri araç bir dakika sonra paketi alacak ve gidecek. Polis bir dakika uzakta. Kuryeler on saniye.'],
       [N, 'Zincirin başı o araçta. Ya da o aracın gideceği yerde. Bu bir dakikada ne yapacaksın?']],
+      sure: 10,
       ipucu: 'Bir şehrin en görünmez insanları bugün bir aracın en görünür takipçileri olabilir. Ama takip etmek bir risk; söylemek başka bir risk.',
       choices: [
         { t: 'Gruba yaz: “Takip edin. Uzaktan. Konumu bana atın, ben Hülya’ya iletirim.”', to: 'i3b', set: 'takip_ag', guven: { cemo: +2 } },
         { t: 'Hülya Komiser’i ara. Rahim’in mesajını oku. Bırak polis halletsin.', to: 'i3b', set: 'takip_hulya', guven: { anne: +1 } },
-        { t: 'Hiçbir şey yapma. Gri araç gitsin. Saadet Hanım’ın parası güvende ya.', to: 'i3b', set: 'takip_birak', guven: { saadet: +1, cemo: -1 } }] },
+        { t: 'Hiçbir şey yapma. Gri araç gitsin. Saadet Hanım’ın parası güvende ya.', to: 'i3b', set: 'takip_birak', guven: { saadet: +1, cemo: -1 }, varsayilan: true }] },
 
     i3b: { set: 'apartman', on: ['saadet'], lines: [
       [N, 'Yazıyorsun. Bir saniye sonra gruba bir konum düşüyor. Sonra bir başkası. Cemo, Rahim, Ali, iki eski Kapıda kuryesi. Beş motor, beş farklı sokaktan, beş farklı renkte çanta. Gri araç Kurtuluş’tan Dolapdere’ye iniyor. Her ışıkta bir kurye. Sen konumları Hülya Komiser’e okuyorsun. Santral gibi.', 'takip_ag'],
@@ -166,6 +237,10 @@ export const bolum9 = {
       [N, 'Kerem’in yeşil çantası yanında. Çantanın üstünde bir uygulamanın logosu var, yarısı sökülmüş. Hesabı kapanınca logoyu sökmeye başlamış, bitirememiş. Yarım bir logo. Yarım bir kurye.'],
       ['hulya', 'Kerem kuryelik yapıyormuş bir uygulamada. Hesabı geçen hafta kapatılmış, eylem yüzünden değil, kabul oranı yüzünden. Telegram’da ilanı görmüş. İlk işiymiş bu. İlk iş. Gri araca vereceği paketin içinde ne olduğunu bilmiyormuş. Çoğu bilmez. Ama bilmemek dosyayı kapatmaz.'],
       [N, 'Kerem başını kaldırıyor. Kapının aralığından seni görüyor. Bir saniye. Seni tanıyor. Otobüs durağı. Naneli şeker. Yağmur. Başını tekrar eğiyor.']],
+      next: 'g9kanit' },
+
+    i4b: { set: 'resmi_daire', on: ['hulya'], lines: [
+      [N, 'Hülya Komiser dosyayı kapatmıyor. Kalemi parmaklarının arasında döndürüyor. “Sen ne diyorsun?”']],
       ipucu: 'Kerem bir halka; ama bir insan da. Hülya Komiser’e onun için ne söylediğin, onun önümüzdeki yıllarının ilk cümlesi olabilir.',
       choices: [
         { t: '“Komiserim, bu çocuk da bilmiyordu. Volkan gibi. İfadesine benim de yazmamı istiyorum.”', to: 'i5', set: 'kerem_savun', guven: { cemo: +1 } },
@@ -177,6 +252,8 @@ export const bolum9 = {
       [N, 'Hülya Komiser başını sallıyor. “Kanun neyse o” diyor. Sonra kendi kendine ekliyor: “Ama kanunun yazmadığı bir şey var. Bu çocuklar neden bu ilanlara tıklıyor?” Kimse cevap vermiyor. Kaktüs de.', 'kerem_kanun'],
       [N, 'Kerem’in yanına oturuyorsun. Kerem sana bakmıyor. “Lezzet Durağı” diyorsun. “Kurtuluş’ta. Arka kapıdan gir. Kurye çorbası bedava.” Kerem bir şey demiyor. Ama başını sallıyor. Bir kere.', 'kerem_davet'],
       [N, 'Karakoldan çıkarken Saadet Hanım’ı Cengiz’in taksisine bindiriyorsun, ya da Nermin Teyze’nin koluna veriyorsun. Saadet Hanım camı indiriyor. “Merci” diyor. Yazmadan. İlk defa sesli.'],
+      [N, 'Hülya Komiser kapıda kanalın beş kuralını bir daha okuyor. “Paketi açma. Soru sorma.” Kerem’in dosyasına bir sayfa ekliyor.', 'g9_kerem_kurallar'],
+      [N, 'Kerem’in dosyası ince kalıyor. Hülya Komiser “avukatı ne derse” diyor, kapıyı kapatırken.', 'g9_kerem_yok'],
       [N, 'Gece on. Şişli’deki devlet hastanesi. Doğumhanenin koridoru. Annenin hastanesi. Annen bu gece nöbette. Ya da değil.'],
       [N, 'Annen izin almıştı. Ama Esra’nın doğum haberini duyunca gelmiş. Nöbetsiz. Hırkasıyla. Elinde bir termos çorba. Nazmi Usta’nın.', 'anneye_izin'],
       [N, 'Annen nöbette. Koridorda, hasta bakıcı önlüğüyle. Dolandırıcıların adını söylediği gece. Sivil bir polis koridorun ucunda oturuyor, bir gazete okuyormuş gibi. Annen onu fark etmiş, bir çay götürmüş.', '!anneye_izin'],
@@ -192,9 +269,60 @@ export const bolum9 = {
       [N, 'Kafanda isimler. Hakan, Cemo’nun kaskındaki isim. Osman, babanın adı, fırıncı Osman. Bir de Volkan. Babasının adı.']],
       ipucu: 'Bir isim bir hatıradır, bir söz ya da bir başlangıç. Hangisini verirsen bu koridordaki herkes onu bir şekilde taşıyacak.',
       choices: [
-        { t: '“Hakan.” Cemo’ya bak.', to: 'i6', set: 'bebek_hakan', guven: { cemo: +2 } },
-        { t: '“Osman.” Annene bak.', to: 'i6', set: 'bebek_osman', guven: { anne: +2 } },
-        { t: '“Benim koyacağım bir isim değil abi. Esra’yla ikiniz koyun. Ama Volkan olmasın, bir tane yeter.”', to: 'i6', set: 'bebek_volkan', guven: { anne: +1, cemo: +1 } }] },
+        { t: '“Hakan.” Cemo’ya bak.', to: 'g9sohbet', set: 'bebek_hakan', guven: { cemo: +2 }, adim: 'k9_yan.bebek' },
+        { t: '“Osman.” Annene bak.', to: 'g9sohbet', set: 'bebek_osman', guven: { anne: +2 }, adim: 'k9_yan.bebek' },
+        { t: '“Benim koyacağım bir isim değil abi. Esra’yla ikiniz koyun. Ama Volkan olmasın, bir tane yeter.”', to: 'g9sohbet', set: 'bebek_volkan', guven: { anne: +1, cemo: +1 }, adim: 'k9_yan.bebek' }] },
+
+    // Mini oyun (kanıt): Kerem’in bilmediğini gösteren şey.
+    g9kanit: { set: 'resmi_daire', on: ['hulya'], lines: [
+      ['hulya', 'Herkes bilmiyordum der. Bana bilmediğini gösteren bir şey getir. Hissiyat değil.'],
+      [N, 'Koridorda Kerem’in yeşil çantası. Yarım sökülmüş logo. Telefonunda pazar gecesinin ekran görüntüleri.']],
+      ipucu: 'Kanal kuryelere ne söylüyordu? İlk kuralı hatırla. Bir sesi kimin söylediğine bak.',
+      oyun: { tur: 'kanit', kim: 'hulya', soru: 'Hülya Komiser’e Kerem için ne gösteriyorsun?', esyalar: [
+        { id: 'kurallar', ad: 'Kanalın beş kuralı', t: 'Volkan’ın kanalından ekran görüntüsü: “Bir: paketi açma. İki: soru sorma.”', sonuc: 'dogru', tepki: 'Hülya Komiser ekranı Kerem’in dosyasının yanına koyuyor. “Soru sorma diye kural koyan, soru sorulmasın diye koyar.”' },
+        { id: 'telegram', delil: 'telegram', sonuc: 'dogru', tepki: 'Hülya Komiser son mesajı okuyor. “Paket: nakit ve takı. Kuryeye paketi açma deniyor. Tamam. Not aldım.”' },
+        { id: 'kayit', delil: 'kayit', sonuc: 'yanlis', tepki: 'Hülya Komiser başını sallıyor. “Bu savcının sesi. Kerem’in değil. Başka dosya.”' },
+        { id: 'alci', ad: 'Alçın', t: 'Üstünde Ali’nin yazısı: “Kaynar.”', sonuc: 'komik', tepki: 'Hülya Komiser alçıya bakıyor. “Duygusal kanıt. Mahkemede ağlatır, ikna etmez.”' }] },
+      choices: [
+        { t: 'Kerem’in bilmediğini gösterdin.', to: 'g9kanit_iyi', sonuc: 'dogru', set: 'g9_kerem_kurallar', adim: 'k9_teslim.kerem' },
+        { t: 'Hülya Komiser ikna olmadı.', to: 'g9kanit_kotu', set: 'g9_kerem_yok' }] },
+
+    g9kanit_iyi: { set: 'resmi_daire', on: ['hulya'], lines: [
+      [N, 'Hülya Komiser koridora bakıyor. Kerem başını kaldırmıyor. Bilmediğini kanıtlayan biri bilmiyormuş gibi oturmaz, gerçekten bilmez.']],
+      next: 'i4b' },
+
+    g9kanit_kotu: { set: 'resmi_daire', on: ['hulya'], lines: [
+      [N, 'Hülya Komiser telefonu sana geri uzatıyor. Kerem’in dosyası masada, ince, açık.']],
+      next: 'i4b' },
+
+    // Mini oyun (sohbet): gece, doğumhane koridorunda Hülya Komiser yazıyor.
+    g9sohbet: { set: 'hastane', mood: 'gece', lines: [
+      [N, 'Gece on bir. Koridorun ucundaki sivil polis gazetesinin sayfasını çeviriyor. Telefonun titriyor. Hülya Komiser.']],
+      ipucu: 'Hülya Komiser bir şey söylemiyor, soruyor. Kimseye söylememek de bir cevap.',
+      oyun: { tur: 'sohbet', kim: 'hulya', soru: 'Hülya Komiser yazıyor.', akis: [
+        ['hulya', 'uyanık mısın'],
+        ['hulya', 'gri aracın sürücüsü konuşuyor. bir adres verdi. sabaha karşı giriyoruz'],
+        ['hulya', 'senin motorcular olmasa aracı fırıncının önünde kaybediyorduk', 'takip_ag'],
+        { secenek: [
+          { t: 'Kimseye söylemem. Söz.', y: 1, cevap: [['hulya', 'biliyorum. o yüzden sana yazıyorum']] },
+          { t: 'Ben de geleyim mi?', y: -1, cevap: [['hulya', 'alçıyla mı. hayır']] },
+          { t: 'Bebek doğdu. Üç kilo iki yüz.', y: 0, cevap: [['hulya', 'hayırlı olsun. ben de onun için giriyorum zaten']] }] },
+        ['hulya', 'bir şey daha. kaktüsü kim suladı bugün bilmiyorum. iki kişi suladıysa ölür'],
+        { secenek: [
+          { t: 'Sulamayın. Yarın ben bakarım.', y: 1, cevap: [['hulya', 'tamam. kurye kaktüs de taşır']] },
+          { t: 'Ölmez. Dört kere öldü zaten.', y: 0, cevap: [['hulya', 'üç. dördüncüsü bu']] }] }],
+      sonucMetni: { iyi: 'Hülya Komiser bir polis arabası emojisi atıyor. Sonra siliyor. Sonra yine atıyor.', orta: 'Hülya Komiser çevrimdışı. Sabaha karşı bir kapı kırılacak.', kotu: 'Hülya Komiser “iyi geceler” yazıyor. Komiserler iyi geceler yazmaz.' } },
+      choices: [
+        { t: 'Hülya Komiser’e cevap verdin.', to: 'g9sohbet_iyi', sonuc: 'iyi', set: 'g9_hulya_iyi', adim: 'k9_teslim.hulya' },
+        { t: 'Mesajlar havada kaldı.', to: 'g9sohbet_kotu', set: 'g9_hulya_kotu' }] },
+
+    g9sohbet_iyi: { set: 'hastane', mood: 'gece', lines: [
+      [N, 'Telefonu cebine koyuyorsun. Koridorun ucundaki sivil polis başını kaldırıp sana bir kere bakıyor. Biliyor.']],
+      next: 'i6' },
+
+    g9sohbet_kotu: { set: 'hastane', mood: 'gece', lines: [
+      [N, 'Ekran kararıyor. Doğumhanenin camının arkasında bir bebek ağlıyor, sonra bir başkası. Sıra gibi.']],
+      next: 'i6' },
 
     i6: { set: 'hastane', mood: 'gece', on: ['anne'], lines: [
       [N, 'Cemo’nun yüzü bir an hiçbir şey göstermiyor. Sonra kırılıyor. Kasketini Volkan’ın kafasından alıp kendi göğsüne bastırıyor. “Hakan” diyor. “Hakan.” Volkan başını sallıyor. “Hakan Cemal” diyor. “İkisi de olsun.” Cemo duvara yaslanıyor. Konuşamıyor.', 'bebek_hakan'],
@@ -222,6 +350,9 @@ export const bolum9 = {
       [N, 'Koridorun camından doğumhanenin içi görünüyor. Bir sıra küçük yatak. Birinin üstünde mavi bir kart. Volkan’ın oğlu. Annen kalkıp cama gidiyor, bakıyor. “Burnu” diyor. “Babasına benziyor. Zavallı.” Gülüyorsunuz. Gece yarısı, bir hastanede, sessizce.'],
       [N, 'Sabah altı. Hastanenin bahçesi. Annen nöbetini bitirmiş ya da hiç başlamamış. İkiniz bankta oturuyorsunuz. Güneş Şişli’nin binalarının arasından çıkmaya çalışıyor. Simitçi geçiyor. Annen iki simit alıyor.'],
       [N, 'Telefonun titriyor. Hülya Komiser: “Esenyurt’taki daireye girdik. Üç kişi gözaltında. Dokuz telefon. Bir senaryo. Saadet Hanım’ın adı listede. Senin annenin adı da. Yanında yirmi iki yaşlı kadının adı daha. Hepsi bu ay aranacakmış. Aranmayacaklar artık. Teşekkürler. Uyu.”', '!takip_birak'],
+      [N, 'Gece yazdığın “kaktüsü sulamayın” mesajına bir cevap daha: “Sulamadık. Yaşıyor.”', 'g9_hulya_iyi'],
+      [N, 'Gece mesajlarına cevap vermemiştin. Hülya Komiser yine de yazmış. Komiserler cevap beklemez.', 'g9_hulya_kotu'],
+      [N, 'Bir fotoğraf daha geliyor: dosyanın kapağı. Biri köşesine bir kaktüs çizmiş. Altında: “Kurye, gönüllü. Tamamlandı.”', 'k9_teslim'],
       [N, 'Telefonun titriyor. Hülya Komiser: “İşaretli kâğıdın sinyalini Esenyurt’ta yeniden yakaladık. Gece girdik. Üç kişi gözaltında. Senin annenin adı da listedeydi. Yanında yirmi iki yaşlı kadın daha. Aranmayacaklar artık. Bir hafta değil, bir gece sürdü. Şanslıyız. Uyu.”', 'takip_birak'],
       [N, 'Yirmi iki yaşlı kadın. Yirmi iki gardırop. Yirmi iki kadife kutu, belki. Yirmi iki buzdolabının kapağında bir not, belki. Hiçbiri yazılmayacak artık.'],
       [N, 'Annen mesajı okuyor. Kendi adını görüyor. Bir süre simidine bakıyor. Sonra bir parça koparıp bir güvercine atıyor. Güvercin simidi alıp gidiyor.'],
