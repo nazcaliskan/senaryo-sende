@@ -222,3 +222,33 @@ Kanonu değiştirmez; kural eklenmez (sıra oyunları var olan pirinç kuralın�
   (g6) -> g3c. g3c bölündü -> g6kanit iki kuzenin arasına Kaan’ın boş bileği (boncuk pazartesi babaanneye gitti) ya da üç kız fotoğrafı doğru, kronometre
   yanlış, Arda’nın zili komik -> g6_kuzen_bag / _uzak (g4) -> g3k. g5b -> g6arda: Ece nakaratı bir kere çatlatmadan söyledi; cumartesi pirinç cezveyi kim
   taşısın -> g6_arda_ben / _sen / _ece (g7). g2’de Kaan monoloğu bölündü; g6’da anneannen sahnede.
+
+## Genişletme turu (2026-12, 3-9. bölümler)
+Bölümler 2.200+ kelimeye çıkarıldı; her bölüme kararlı yeni sahneler eklendi. Yeni bayrakların hepsi (f<bölüm>_*) yalnızca kendi
+bölümünde okunur; tek istisna f4_cicek (5. bölümde Köpük'teki amca). Karar omurgası, sonlar ve kapılar değişmedi.
+- 3: f3not kapının altından gümüş mürekkepli not “Sen dinleme.” (f3_not_anne / f3_not_cep → c3, c8 kartın yazısı) · f3ecanne Ece'nin
+  annesi arıyor, Ece'yi kolla ya da söyle (f3_ece_ortu → c6) · f3papyon korodaki çocuğun papyonu (f3_papyon → c4b) · f3mudur müdür
+  yardımcısı termosu açtırmak istiyor (f3_ilac → f3mudur2).
+- 4: f4onbir saat on birde Ece'nin araması (k3_ece_git okunur; f4_kostu → d2) · f4amca nişanlı amcanın ezilen çiçeği (f4_cicek → d4, 5.
+  bölüm f4) · f4fis Kaan'ın eczane fişi “G.F. · pazar · 9” (f4_fis → d8) · f4araba gazinonun önündeki siyah arabada Nermin'e yazılmış
+  gönderilmemiş zarflar (f4_araba → d6c) · d6/d6t gazinoda alkış mı, tık mı (f4_alkis / f4_tik).
+- 5: f5araba okul kapısında flaş (k4_lal_ret okunur; f5_kostu / f5_foto → f3b) · f5not sınav notu (k1_dilek_* okunur; f5_durust → f2b,
+  f5_katla → f5tost) · f5tost kantinde tostun büyük yarısı (f5_tost) · f5mert Mert annesinin bavul anahtarını kalesine saklamış
+  (f5_anahtar / f5_sir → f8 mesajı).
+- 6: f6ucak biyoloji dersinde kâğıt uçak (f6_ucak → g2) · f6mert İzmir'den Mert'in görüntülü araması (f6_kale → g7) · f6zabita “Tadilat”
+  kâğıdı zabıtayı getirir (f6_boya → g3e) · f6orkide defterin arasında kuru orkide (f6_orkide → g5c) · f6ekmek fırıncı Saniye'yi görür,
+  veresiye defteri (f6_ekmek → g5c) · f6mesaj Lâl cevap ister, “hayır” yazılamaz (k4_lal_* okunur; f6_olmaz / f6_sus → g6).
+- 7: f7nobet sınıf nöbetine ilk gerçek hayır (f7_nobet_hayir → h2b) · f7islik bisikletli ıslıkçı kartpostal bırakır, zil Rıza'nın
+  (f7_riza) · f7simit simitçinin arabası (f7_simit → h5, iskelede bedava simit) · f7arda perşembe yürüyüşü (k5_arda_* okunur;
+  f7_yuruyus) · f7annen annenin araması (anneye_hayir okunur; f7_anneye_soyle → h8).
+- 8: f8otomat orta yok, tekme (f8_tekme) · f8ip Kaan'ın boş bileği (k6_kaan_* okunur; f8_ip / f8_nane → i5d) · f8hemsire iki sandalyeyi
+  koyan hemşireye telefon (f8_hemsire → i3b, kartı bırakanın tarifi) · i2/f8sinav arka sıradaki çocuğa dördüncü soru (f8_kopya → i2b)
+  · f8kagit Ece'nin yazdığı yedinci kelime kâğıttan gitmiş (f8_bos / f8_sustu → i3) · f8kapi Arda kapıda bekler (f8_yalniz → i5d) ·
+  f8raf rafta adının yeni şişesi ya da “elveda · N.” (f8_sise / f8_etiket → i5d, i7) · f8nobet gece Nermin'in başında kal (f8_kal → i7:
+  anneannenin dileğini Nermin'in odasından görürsün).
+- 9: f9sandalye iki hasır sandalye (k8_anne_* okunur; f9_iki → j7) · f9komsu “düğün var” (f9_dugun → f9isik2) · f9hoca mahalleye döküm
+  dağıtılsın mı (k5_hoca_* okunur; f9_hatirla / f9_unut → j7) · f9amca (amca_soyle okunur; f9_amca / f9_gazete → f9isik2) · f9baba
+  Ece'nin babası Ece'ye hiç sormamış (f9_baba → j7) · f9mektup mahzende Leman'ın Nermin'e yazdığı elli gönderilmemiş mektup
+  (f9_mektup → j4c) · f9isik Ocak'tan önce ışıklar söner, annesinin gaz lambası (f9_lamba → j7, sekizinci ışık).
+Kanon ekleri: Leman her yıl Nermin'e mektup yazar, hiçbirini yollamaz (arabada ve mahzende). Rıza hâlâ mahallede, bisikletiyle her yıl
+kartpostalı elle bırakır; zilini bodrumun önünde kaybetmişti.

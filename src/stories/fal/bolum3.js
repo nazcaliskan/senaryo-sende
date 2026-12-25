@@ -88,6 +88,26 @@ export const bolum3 = {
       [N, 'Kaan’ın kulakları kızarıyor. Bir şey söyleyecek, vazgeçiyor. “Haklısın” diyor ve yokuştan iniyor.', 'kaan_sustu3'],
       [N, 'Kaan gülümsüyor. İlk defa boncuk duruyor. “Ön sırada, yanında” diyor ve yokuştan iniyor.', '!kaan_sustu3'],
       [N, 'Öğleden sonra Kaan’dan bir mesaj geliyor: “Saat beşte Ece seni yokuşta bekliyormuş. Bana da sordu nerede olduğunu.”']],
+      next: 'f3not' },
+
+    // Eklenen sahne (gizem): kapının altından gümüş mürekkepli bir not.
+    f3not: { set: 'oda', on: ['anne'], soru: 'Notu anneannene gösterecek misin?', lines: [
+      [N, 'Kaan gittikten sonra kapının altında katlanmış bir kâğıt buluyorsun. Az önce orada yoktu, zil de çalmadı.'],
+      [N, 'Kâğıtta tek satır var, gümüş mürekkeple, eğik ve sivri bir el yazısıyla: “Bu akşam bütün salon tek bir kişiyi dinleyecek. Sen dinleme.”'],
+      [N, 'Mürekkep hâlâ ıslak. Parmağının ucu gümüşe boyanıyor.'],
+      ['anne', 'Kim geldi kapıya? Ayak sesi duydum.'],
+      [N, 'Terlik sesi mutfaktan koridora doğru geliyor.']],
+      ipucu: 'Bu yazıyı tanıyan biri olabilir. Ya da tanımak onu korkutabilir.',
+      choices: [
+        { t: 'Notu anneanneme göster.', to: 'f3not2', set: 'f3_not_anne', guven: { anne: +1 } },
+        { t: 'Notu cebine koy. “Kimse yok, anneanne.”', to: 'f3not2', set: 'f3_not_cep' }] },
+
+    f3not2: { set: 'oda', on: ['anne'], lines: [
+      [N, 'Anneannen kâğıdı gözlüğünün altından okuyor. Mürekkebe dokunmamak için kenarından tutuyor.', 'f3_not_anne'],
+      ['anne', 'Bu el yazısını bir yerden biliyorum. Nereden, çıkaramıyorum. Elli yıl çok uzun.', 'f3_not_anne'],
+      [N, 'Kâğıdı katlayıp cebine geri koyuyor. “Atma” diyor. “Bir gün lazım olur.”', 'f3_not_anne'],
+      [N, 'Anneannen kapıya bakıyor, sonra sana. Hiçbir şey sormuyor ama kapıyı iki kere kilitliyor.', 'f3_not_cep'],
+      [N, 'Cebindeki kâğıt bütün gün olduğundan ağır geliyor.', 'f3_not_cep']],
       next: 'c2' },
 
     c2: { set: 'sokak', on: ['ece'], soru: 'Ece taşınıyor. Ona ne diyeceksin?', adim: 'f3_perde.ece', lines: [
@@ -115,7 +135,18 @@ export const bolum3 = {
       ['ece', 'Kulise erken gitmem lazım. Sesimi ısıtacağım. Sen salonda ol, tamam mı?'],
       [N, 'Yokuştan aşağı iniyor. Okula değil, sahil yoluna doğru. Arkasından seslenmek istiyorsun; kalabalığın içinde kayboluyor.'],
       [N, 'Kaldırımda bir şey parlıyor: elbisenin eksik düğmesi. Cebine koyuyorsun.']],
-      next: 'c2c' },
+      next: 'f3ecanne' },
+
+    // Eklenen sahne (komplikasyon): Ece'nin annesi arıyor.
+    f3ecanne: { set: 'sokak', on: [], soru: 'Ece’nin annesine ne diyeceksin?', lines: [
+      [N, 'Telefonun çalıyor. Ece’nin annesi. Arkasından koli bandının cırtlak sesi geliyor.'],
+      [N, 'Ece’nin telefonu kapalıymış. Kamyonetçi aramış, saatler karışmış, Ece’nin hemen eve gelip kendi kolisini bantlaması lazımmış.'],
+      [N, 'Ece cezveyi biliyor. Bu saatte bir fincana bir şey söylemeye gidiyor olabilir.', 'k1_ece_anlat'],
+      [N, 'Ece yokuştan inerken telefonuna bakıp okumadığı o mesajı cebine sokmuştu.']],
+      ipucu: 'Ece’yi korursan yalnız kalır. Söylersen birileri peşine düşer.',
+      choices: [
+        { t: '“Benimle, sesini ısıtıyor. Gösteriden sonra gelir.”', to: 'c2c', set: 'f3_ece_ortu' },
+        { t: '“Sahil yoluna indi. Ben bulurum.”', to: 'c2c', guven: { ece: -1 } }] },
 
     c2c: { set: 'sokak', on: [], soru: 'Ece’nin peşinden gidecek misin?', lines: [
       [N, 'Sahil yolu kalabalık. Ece’nin lacivert elbisesi bir an simitçinin arabasının arkasında görünüyor, sonra kayboluyor.'],
@@ -144,19 +175,31 @@ export const bolum3 = {
       oyun: { tur: 'sira', soru: 'Bu akşamın programını sırala.', hata: 3,
         kartlar: ['Sunucunun açılış konuşması', 'Koro', 'Şiir dinletisi', 'Skeç', 'Kapanış şarkısı'] },
       choices: [
-        { t: 'Programı ezberledin.', to: 'c3', sonuc: 'dogru', adim: 'f3_perde.program', set: 'program_bildi' },
-        { t: 'Programa göz gezdirdin.', to: 'c3', guven: { defne: -1 } }] },
+        { t: 'Programı ezberledin.', to: 'f3papyon', sonuc: 'dogru', adim: 'f3_perde.program', set: 'program_bildi' },
+        { t: 'Programa göz gezdirdin.', to: 'f3papyon', guven: { defne: -1 } }] },
+
+    // Eklenen sahne (yan karakter): korodaki çocuğun kopan papyonu.
+    f3papyon: { set: 'gazino', on: [], soru: 'Çocuğa yardım edecek misin?', lines: [
+      [N, 'Salon kapısının dibinde koro kıyafetli küçük bir oğlan basamağa oturmuş ağlıyor. Papyonu elinde, lastiği kopmuş.'],
+      [N, 'Annesi işten çıkamamış, öğretmeni sahnede. Papyonsuz çıkarsa onu en arkaya koyacaklarmış; en arkadan da annesine gelecek videoda görünmezmiş.'],
+      [N, 'İçeriden Kaan el sallıyor. Perdenin açılmasına beş dakika var ve Defne kulise girdi bile.'],
+      [N, 'Cebinde sınav kâğıtlarından kalma bir ataş var.']],
+      ipucu: 'Beş dakika ya bir çocuğa yeter ya bir cezveye.',
+      choices: [
+        { t: 'Diz çök, papyonu ataşla tuttur.', to: 'c3', set: 'f3_papyon' },
+        { t: 'Ataşı çocuğa ver, Kaan’ın yanına koş.', to: 'c3', guven: { kaan: +1 } }] },
 
     c3: { set: 'gazino', mood: 'gergin', on: ['defne', 'kaan', 'anne?anne_geliyor'], lines: [
       [N, 'Saat yedi. Perde açılıyor. Defne sahnenin ortasında, bordo kurdelesi saçında, elinde mikrofon.'],
       [N, 'Kaan ön sırada. Seni görünce yanındaki koltuktan çantasını alıyor.'],
+      [N, 'Cebindeki not aklına geliyor: “Sen dinleme.” Ama Defne mikrofona eğilince onu dinlememek elinde değil.'],
       ['defne', 'İyi akşamlar. Bu kişi bu gece sizin sunucunuz.'],
       [N, 'Salon susuyor. Ama sıradan bir susma değil. Üç yüz kişinin başı aynı anda Defne’ye dönüyor, aynı anda kalıyor.'],
       [N, 'Koro sahneye çıkıyor ve söylemeye başlıyor. Ağızlar açılıyor, kapanıyor. Ses yok. Salon yalnızca Defne’nin nefesini duyuyor.'],
       ['kaan', 'Dileğini tuttu. Kelimesi kelimesine. Herkes yalnızca onu dinliyor.'],
       [N, 'Kaan’ın sesini duyuyorsun, çünkü Defne şu an susuyor. Defne ağzını açınca Kaan’ın sesi de gidiyor.'],
       [N, 'Anneannen en arka sırada, kapının yanında oturuyor. Ellerini dizinin üstünde kenetlemiş.', 'anne_geliyor']],
-      tepki: [{ satir: 5, secenekler: [{ t: 'Nasıl durduracağız?', y: 0, cevap: 'Bilmiyorum. Perdenin arkasına bak.' }, { t: '(Defne’ye bak)', y: 0 }] }],
+      tepki: [{ satir: 6, secenekler: [{ t: 'Nasıl durduracağız?', y: 0, cevap: 'Bilmiyorum. Perdenin arkasına bak.' }, { t: '(Defne’ye bak)', y: 0 }] }],
       next: 'c3b' },
 
     c3b: { set: 'gazino', mood: 'gergin', on: ['defne', 'kaan'], lines: [
@@ -199,6 +242,8 @@ export const bolum3 = {
       [N, 'Salon kapkaranlık oluyor. Üç yüz kişi aynı anda Defne’den kopuyor; biri öksürüyor, biri gülüyor, koro birden şarkının ortasından sesli devam ediyor.', 'isik_kesti'],
       [N, 'Perdede kocaman harfler beliriyor: “Kapanışı Ece söyleyecek.” Salon okuyor. Okumak, dinlemek değil. Bakışlar Defne’den kayıyor.', 'yazi_perdede'],
       [N, 'Alarm çalıyor ve üç yüz kişi Defne’yi bırakıp kapılara koşuyor. Kimse yanmıyor. Herkes birbirine bağırıyor, herkes duyuluyor.', 'alarm'],
+      [N, 'Koronun en önünde ataşlı papyonuyla o küçük oğlan var. Herkesten yüksek söylüyor.', 'f3_papyon'],
+      [N, 'Papyonu kendi takmaya çalışmış çocuk; boynunda yamuk duruyor. Yine de en önde, bağıra bağıra söylüyor.', '!f3_papyon'],
       [N, 'Müdür yardımcısı mikrofonu alıp gösterinin durdurulduğunu söylüyor. On beş dakika ara.'],
       [N, 'Salon uğulduyor. İnsanlar birbirine ne olduğunu soruyor; kimse cevap veremiyor, ama herkes birbirini duyuyor.'],
       [N, 'Defne kulise kaçıyor. Arkasından gidiyorsun.']],
@@ -246,6 +291,8 @@ export const bolum3 = {
     c6: { set: 'gazino', on: ['ece', 'defne', 'kaan'], lines: [
       [N, 'Arada kulis kapısı açılıyor. Ece içeri giriyor. Gözleri kıpkırmızı, saçları rüzgârdan dağılmış.'],
       ['ece', 'Neredeydim, sorma. Sahil yolunda yürüdüm. Bir kafede oturdum. Sonra döndüm.'],
+      [N, 'Ece telefonunu açıyor. Annesinden on iki cevapsız arama ama tek bir kızgın mesaj yok. Sana bakıp “Sağ ol” diyor, başka bir şey demiyor.', 'f3_ece_ortu'],
+      [N, 'Ece telefonunu açıyor. Annesinin mesajı: “Arkadaşın söyledi, sahildeymişsin. Gösteriden sonra konuşacağız.” Ece telefonu ters çevirip masaya koyuyor.', '!f3_ece_ortu'],
       [N, 'Ece’nin üstünden kahve kokusu geliyor. Ama bakır değil. Başka, keskin, eski bir koku.'],
       [N, 'Defne başını kaldırıp Ece’ye bakıyor. Sonra mikrofonu ona uzatıyor.'],
       ['defne', 'Kapanış. Senin. Dört dakika değil. Ne kadar istersen.'],
@@ -270,6 +317,25 @@ export const bolum3 = {
       [N, 'Defne’nin gözleri yaşlı. Sessizce alkışlıyor; tek eliyle, öbür elini dizinin üstüne kapatarak.', 'sessiz_dinle'],
       [N, 'Ece sahneden iniyor, sana sarılıyor ve kulağına “Yarın” diyor. Neyin yarın olduğunu söylemiyor.'],
       [N, 'Kaan termosu koltuğunun altına sıkıştırıyor. “Yokuş” diyor. “Babaannem bahçede bekliyor.”']],
+      next: 'f3mudur' },
+
+    // Eklenen sahne (gündelik komedi): müdür yardımcısı termosu açtırmak istiyor.
+    f3mudur: { set: 'gazino', on: ['kaan'], soru: 'Müdür yardımcısına ne diyeceksin?', lines: [
+      [N, 'Kulis koridorunda müdür yardımcısı önünüzü kesiyor. Elinde telsiz, alnı terden parlıyor.'],
+      [N, 'Şalterle oynayanı, alarmı çalanı, ses sistemini bozanı arıyor. Gözü Kaan’ın koltuğunun altındaki termosa takılıyor.'],
+      [N, 'Kuliste çay ocağı kullanmak yasakmış. Termosu açıp içine bakmak istiyor.'],
+      ['kaan', 'Hocam, o şey...'],
+      [N, 'Kaan’ın sesi inceliyor. Boncuk saat yönünde dönmeye başladı bile.']],
+      ipucu: 'Kapak açılırsa buhar kaçar. Ama yalan da bir kelimedir.',
+      choices: [
+        { t: '“Anneannemin ilacı. Sıcak içmesi lazım.”', to: 'f3mudur2', set: 'f3_ilac' },
+        { t: '“Kahve. Açmadan koklayın isterseniz.”', to: 'f3mudur2', guven: { kaan: +1 } }] },
+
+    f3mudur2: { set: 'gazino', on: ['kaan'], lines: [
+      [N, 'Müdür yardımcısı bir sana, bir termosa bakıyor. “Geçmiş olsun” deyip kenara çekiliyor.', 'f3_ilac'],
+      [N, 'Kapıdan çıkınca Kaan gülmemek için dudağını ısırıyor. “İlaç ha” diyor. “Anneannen duysa seni yokuştan aşağı yuvarlar.”', 'f3_ilac'],
+      [N, 'Müdür yardımcısı burnunu termosun kapağına yaklaştırıyor. Bir an gözleri doluyor.', '!f3_ilac'],
+      [N, 'Annesinin de bakır cezvesi varmış. Termosu Kaan’ın koluna geri sıkıştırıp tek kelime etmeden yürüyor.', '!f3_ilac']],
       next: 'c6d' },
 
     c6d: { set: 'sokak', mood: 'gece', on: ['kaan'], soru: 'Termosu kim taşıyacak?', lines: [
@@ -310,6 +376,8 @@ export const bolum3 = {
       ['lal', 'Elli yıllık hesap bir termosla kapanmaz, çocuk.'],
       [N, 'Kadın anneannenin yüzüne bakıyor. Sesi alçak, sakin: “Kelimen hâlâ bende, Saniye.”', 'anne_geliyor'],
       [N, 'Kadın senin eline bir kart bırakıyor. Siyah, kenarları gümüş: “Gümüş Fincan Gazinosu.” Sonra arabasına binip gidiyor.'],
+      [N, 'Kartın üstündeki yazı, sabah kapının altından giren notun yazısı: eğik, sivri, gümüş.', 'f3_not_cep'],
+      [N, 'Kadının parmak uçları gümüş mürekkepli. Anneannenin sabah söylediği aklına geliyor: “Bu el yazısını bir yerden biliyorum.”', 'f3_not_anne'],
       [N, 'Kaan kartı görünce bir adım geri çekiliyor. Boncuğu saat yönünde dönüyor. Arabanın arkasından bakıyor, bir şey söylemiyor.'],
       [N, 'Uzakta, okulun açık penceresinden Ece’nin sesi geliyor. Bir kere daha söylüyor. Yüksek yere geliyor ve tam orada kesiliyor.']],
       gelecek: 'Gelecek bölümde: Raftaki Şişeler. Kaybolan her kelime bir yerde duruyor.' }

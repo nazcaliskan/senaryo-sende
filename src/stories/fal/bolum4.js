@@ -84,11 +84,25 @@ export const bolum4 = {
       [N, 'Lâl. Dilsiz demek. Kartın üstündeki ad da bu.'],
       [N, 'Anneannen kalkıp dolaptan siyah bir yelek çıkarıyor. Yakasından eteğine kadar gümüş düğmeler.'],
       ['anne', 'Annemin. Ocak’a giderken giyilir. Son düğmeyi açık bırak. Kaçmak gerekirse.']],
-      next: 'd2' },
+      next: 'f4onbir' },
+
+    // Eklenen sahne (3. bölümün kararı): saat on birde Ece arıyor.
+    f4onbir: { set: 'oda', on: ['anne'], soru: 'Ece’ye hemen koşacak mısın?', lines: [
+      [N, 'Saat on bir. Telefon çalıyor: iki kısa, bir uzun. Ece.'],
+      [N, 'Söz vermişti, her pazar on birde arayacaktı. Daha taşınmadı ama yine de arıyor.', 'k3_ece_git'],
+      [N, 'Sesi kısık. Tek kelime söylüyor: “Gel.” Arkadan bir koli bandının cırtlak sesi geliyor.'],
+      [N, 'Anneannen çayını yeni koymuş, bir bardak da senin önünde. Yeleğin düğmelerini parmağıyla tek tek sayıyor.'],
+      ['anne', 'Git istersen. Ama şu yeleği bir dene önce. Annemin kokusu hâlâ üstünde.']],
+      ipucu: 'Ece bekliyor. Anneannen de bekliyor, ama bunu söylemiyor.',
+      choices: [
+        { t: 'Yeleği kap, yokuştan koşarak in.', to: 'd2', set: 'f4_kostu', guven: { ece: +1 } },
+        { t: 'Yeleği giy, çayını anneannenle bitir.', to: 'd2', guven: { anne: +1 } }] },
 
     d2: { set: 'apartman', on: ['ece'], sure: 8, soru: 'Ece bir dilek tuttuğunu söylüyor. Ne yapacaksın?', lines: [
-      [N, 'Öğlen Ece’nin apartmanı. Salon kolilerle dolu; birinin üstünde Ece’nin el yazısıyla “Ece kırılır” yazıyor.'],
+      [N, 'Ece’nin apartmanı. Salon kolilerle dolu; birinin üstünde Ece’nin el yazısıyla “Ece kırılır” yazıyor.'],
       ['ece', 'Kamyonet yolda kaldı. İzmir’deki evin borusu patlamış. Babamın arabası çalışmıyor. Sabahtan beri üç kere.'],
+      [N, 'Hâlâ nefes nefesesin; yokuşu koşarak indin. Ece telefonunu cebine sokuyor, yüzü biraz gevşiyor.', 'f4_kostu'],
+      [N, 'Ağzında hâlâ çayın tadı var. Ece saate bakıyor ama bir şey demiyor.', '!f4_kostu'],
       ['ece', 'Dün akşam bir kafeye girdim. Köpük. Oradaki çocuk bir cezvede kahve yaptı. Sapında kırmızı kurdele vardı. Ben de fincana dedim ki...'],
       [N, 'Ece yutkunuyor. Çengelli iğneyi açıp kapatıyor.'],
       ['ece', '“Taşınmamız ertelensin.” Ne kadar, demedim. Süresiz.'],
@@ -164,9 +178,22 @@ export const bolum4 = {
       [N, 'Ece bir şey demiyor. Pencereden sahile bakıyor.'],
       ['arda', 'Bu akşam sahil yolunun sonuna gidiyorsunuz, değil mi? Kartın sende. Kokusundan belli.'],
       ['arda', 'Gümüş Fincan. Oraya giden ya bir şey kaybetmiştir ya kaybedecektir. Dikkatli ol.']],
-      next: 'd4' },
+      next: 'f4amca' },
+
+    // Eklenen sahne (yan karakter): nişanlı amcanın ezilen çiçeği.
+    f4amca: { set: 'kafe', on: ['arda', 'ece'], soru: 'Yaşlı adama yardım edecek misin?', lines: [
+      [N, 'Kalkarken köşedeki yaşlı adamın ceketinden solmuş çiçek yere düşüyor. Ece görmeden üstüne basıyor.'],
+      [N, 'Adam eğilip çiçeği alıyor. Ezilen yaprakları tek tek düzeltiyor, kimseye kızmıyor.'],
+      ['arda', 'Kırk yıldır her sabah aynı çiçekçiden alır. Çiçekçi bugün kapalı, pazar.'],
+      [N, 'Ece kıpkırmızı. Özür dilemek için ağzını açıyor; adam eliyle “Önemli değil” diyor.'],
+      [N, 'Sahil yolunun karşısında bir kadın kovalarla kasımpatı satıyor.']],
+      ipucu: 'Küçük bir iyilik bazen bir kapı açar. Bazen de yalnızca bir çiçek olur.',
+      choices: [
+        { t: 'Karşıya geç, bir dal kasımpatı al, adamın cebine tak.', to: 'd4', set: 'f4_cicek', guven: { arda: +1 } },
+        { t: 'Ece’nin elini tut. “Hadi, geç kalıyoruz.”', to: 'd4', guven: { ece: +1 } }] },
 
     d4: { set: 'sokak', on: ['kaan'], soru: 'Kaan yalan söylüyor. Ne yapacaksın?', lines: [
+      [N, 'Camın arkasında yaşlı adam cebindeki sarı kasımpatıyı düzeltiyor, sana bakıp başını hafifçe eğiyor.', 'f4_cicek'],
       [N, 'Köpük’ten çıkınca sahil yolunda Kaan’ı görüyorsun. Elinde bir poşet, babaannesinin ilacı.'],
       ['kaan', 'Dün gece o kadın... İyi misin? Anneannen iyi mi?'],
       [N, 'Kartı ona uzatıyorsun. “Bu kadını tanıyor musun?” diyorsun.'],
@@ -188,6 +215,23 @@ export const bolum4 = {
       [N, 'Kaan rahatlıyor. Omuzları iniyor. Sen ise onun ilaç poşetini tutan eline bakıyorsun; parmakları bembeyaz.', 'k4_kaan_izle'],
       ['kaan', 'Gazinoya gitme. Gidersen yalnız gitme. Ben gelemem. Gelemem işte.', 'k4_kaan_izle'],
       [N, 'Kaan yokuşa doğru yürüyor. Bir vitrinin önünde yine duruyor, arkasına bakıyor, sonra hızlanıyor.']],
+      next: 'f4fis' },
+
+    // Eklenen sahne (gizem): Kaan'ın düşürdüğü eczane fişi.
+    f4fis: { set: 'sokak', on: [], soru: 'Fişi ne yapacaksın?', lines: [
+      [N, 'Kaan’ın durduğu yerde, kaldırımda bir eczane fişi kalmış. Poşetten düşmüş olmalı.'],
+      [N, 'Ön yüzünde babaannesinin tansiyon ilacı yazıyor. Arka yüzünde Kaan’ın el yazısı, tükenmez kalemle bastırarak: “G.F. · pazar · 9.”'],
+      [N, 'Kaan daha köşeyi dönmedi. Seslensen duyar.']],
+      ipucu: 'Bir fiş yalnızca bir fiştir. Arkasında bir saat yazıyorsa değildir.',
+      choices: [
+        { t: 'Arkasından koş, fişi ver: “Düşürdün.”', to: 'f4fis2', guven: { kaan: +1 } },
+        { t: 'Fişi katla, yeleğin cebine koy.', to: 'd5', set: 'f4_fis' }] },
+
+    f4fis2: { set: 'sokak', on: ['kaan'], lines: [
+      [N, 'Kaan fişi alırken arkasını çeviriyor, yazıya bakıyor, sonra sana. Okuduğunu anlıyor.'],
+      ['kaan', 'Babaannemin ilacı. Arkası... arkası bir şey değil. Not almışım.'],
+      [N, 'Fişi buruşturup cebine sokuyor. Teşekkür ediyor, sesi teşekkür eder gibi çıkmıyor.'],
+      ['kaan', 'Bu akşam erken yat, olur mu? Lütfen.']],
       next: 'd5' },
 
     d5: { set: 'bahce', on: ['defne'], soru: 'Defne’ye fincanını verecek misin?', lines: [
@@ -228,17 +272,44 @@ export const bolum4 = {
       ['nermin', 'Tanırdım. Fotoğrafları o çekerdi. Hep kadrajın dışındaydı. Biz onu hiç kadraja almadık.', 'nermin_tanir'],
       [N, 'Nermin Hanım’ın gözleri doluyor. “İyi geceler” diyor. “Ona söyle, ben de diyorum. Elli yıldır her gece diyorum.”', '!nermin_tanir'],
       [N, 'Pencere kapanıyor. Sokak lambaları yanmaya başlıyor. Sahil yolu uzun.']],
+      next: 'f4araba' },
+
+    // Eklenen sahne (gizem): gazinonun önündeki siyah araba.
+    f4araba: { set: 'sokak', mood: 'gece', on: [], soru: 'Arabanın içine bakacak mısın?', lines: [
+      [N, 'Gazinoya yüz adım kala dün geceki siyah araba kaldırıma yanaşmış duruyor. Motoru soğumuş, camları buğulu.'],
+      [N, 'Arka koltukta eski bir fotoğraf makinesi var. Yanında bir deste zarf; hepsinin üstünde aynı eğik, sivri yazı.'],
+      [N, 'Gazinonun kapısı açılıyor, içeriden bir şarkı taşıyor. Kapıdaki adam sokağa bakıp sigarasını yakıyor.']],
+      ipucu: 'Gümüş saklar. Ama bazen sakladığını arka koltukta unutur.',
+      choices: [
+        { t: 'Buğuyu parmağınla sil, zarflara bak.', to: 'f4araba2', set: 'f4_araba' },
+        { t: 'Bakma. Düğmeni kontrol et, kapıya yürü.', to: 'd6', guven: { anne: +1 } }] },
+
+    f4araba2: { set: 'sokak', mood: 'gece', on: [], lines: [
+      [N, 'Zarfların hepsinde aynı ad yazıyor: Nermin. Pul yok, adres yok. Hiçbiri gönderilmemiş.'],
+      [N, 'En alttaki zarfın kenarı sararmış. Üstünde bir tarih okunuyor: 1974.'],
+      [N, 'Kapıdaki adam sana doğru bakıyor. Camdaki parmak izini silmeye vaktin yok.']],
       next: 'd6' },
 
     d6: { set: 'gazino', mood: 'gece', on: ['lal'], lines: [
       [N, 'Sahil yolunun sonu. İki palmiye, yarısı yanmış bir neon: GÜMÜŞ FİNCAN. Yeleğinin son düğmesi açık.'],
       [N, 'İçeride kırmızı kadife, kristalleri eksik bir avize, yamalı gümüş bir perde. Masalarda tek tük yaşlı insanlar.'],
       [N, 'Sahnede gece mavisi elbiseli kadın şarkı söylüyor. Anneannenin radyosundaki şarkı. Nakaratın yüksek yerini kusursuz söylüyor.'],
-      [N, 'Şarkı bitince kimse alkışlamıyor. Herkes fincanını tabağa bir kere vuruyor. Tık.'],
-      [N, 'Kadın sahneden inip masana oturuyor. Saçının topuzunda beyaz bir orkide.'],
+      [N, 'Şarkı bitiyor. Ellerin kendiliğinden alkışa kalkıyor, ama masalarda kimse kıpırdamıyor. Önündeki tabakta boş bir fincan duruyor.']],
+      soru: 'Şarkı bitti. Ne yapacaksın?',
+      ipucu: 'Burada herkesin bir usulü var. Usulü bozmak da bir şey söyler.',
+      choices: [
+        { t: 'Alkışla. Avuçların yanana kadar.', to: 'd6t', set: 'f4_alkis' },
+        { t: 'Yanındakilere bak, fincanını tabağa bir kere vur.', to: 'd6t', set: 'f4_tik' }] },
+
+    d6t: { set: 'gazino', mood: 'gece', on: ['lal'], lines: [
+      [N, 'Kadın sahneden inip doğruca masana geliyor. Saçının topuzunda beyaz bir orkide.'],
       ['lal', 'Bakırın kızı. Geleceğini biliyordum. Saniye’nin gözleri sende.'],
+      [N, 'Alkışın hâlâ salonda tek başına çınlıyor. Bütün başlar sana dönmüş.', 'f4_alkis'],
+      [N, 'Masalardan tık sesleri hâlâ geliyor. Seninki de onlarınkine karışmıştı.', 'f4_tik'],
+      ['lal', 'Burada alkışlanmaz. Alkış ses yapar, ses de kelime kaçırır.', 'f4_alkis'],
+      ['lal', 'Tık. Usulü çabuk kaptın. Saniye de çabuk kapardı.', 'f4_tik'],
       ['lal', 'Sana bir şey göstereceğim. Elini kutuya sürme.']],
-      tepki: [{ satir: 5, secenekler: [{ t: 'Siz kimsiniz?', y: 0, cevap: 'Kartımda yazıyor.' }, { t: '(düğmeni ilikle)', y: -1 }, { t: 'Gözleri mi?', y: 1, cevap: 'Aynı gözler. Aynı inat.' }] }],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Siz kimsiniz?', y: 0, cevap: 'Kartımda yazıyor.' }, { t: '(düğmeni ilikle)', y: -1 }, { t: 'Gözleri mi?', y: 1, cevap: 'Aynı gözler. Aynı inat.' }] }],
       next: 'd6a' },
 
     d6a: { set: 'gazino', mood: 'gece', on: ['lal'], adim: 't4_ocak.lal', lines: [
@@ -268,6 +339,7 @@ export const bolum4 = {
     d6c: { set: 'gazino', mood: 'gece', on: ['lal'], lines: [
       ['lal', 'Olmaz. Ne güzel kelime. Saniye de öyle derdi, hayırı yokken.', 'k4_lal_ret'],
       ['lal', 'Düşün. Düşünmek bedava. Gümüş acele etmez.', 'k4_lal_dusun'],
+      ['lal', 'Bir de arabamın camını silmişsin. Zarflara dokunmadın, iyi. Onlar gönderilmeyecek.', 'f4_araba'],
       [N, 'Şişelerin gümüş mürekkebi kartın arkasındaki kalbin mürekkebiyle aynı. Aynı eğik, sivri el.', 'k4_lal_dusun'],
       ['lal', 'Bir yolu daha var. Kelimeye kelime. Bir kelimeni kendi isteğinle verirsen, bir şişe geri alırsın.'],
       [N, 'Kapağı kapatıyor. Kalkıyor, elini yakana uzatıp düğmene dokunuyor. Parmakları soğuk.'],
@@ -299,6 +371,7 @@ export const bolum4 = {
     d8: { set: 'sokak', mood: 'gece', on: ['kaan?k4_kaan_izle'], son: true, lines: [
       ['hoca', 'Değil. Ama bazen tek çözüm odur. Pazartesi konuşuruz.', 'hocaya_cikis'],
       [N, 'Gazinodan çıkıyorsun. Sahil yolu bomboş. Cezve yeleğinin cebinde, ağır.'],
+      [N, 'Gazinonun saati dokuzu vuruyor. Cebindeki fişin arkasında da aynı saat yazıyordu.', 'f4_fis'],
       [N, 'Palmiyelerin altında biri duruyor. Kaan. Gelmeyeceğini söylemişti.', 'k4_kaan_izle'],
       [N, 'Kaan gazinonun kapısına bakıyor. İçeri bakmak istemiyor gibi, yine de bakıyor. Seni görünce arkasını dönüp gidiyor.', 'k4_kaan_izle'],
       [N, 'Yolun sonunda gazinonun neonu sönüyor. Yalnızca iki harf yanık kalıyor: G ve F.'],

@@ -16,7 +16,8 @@ import { N } from '../_ortak.js';
 export const cast = {
   nermin: { ad: 'Nermin Hanım', renk: 0x3d5a6b, sac: 0xe0dcd6, ek: ['topuz', 'baston'] },
   arda: { ad: 'Arda', renk: 0x8a3b1e, sac: 0x2b1a10, ek: ['onluk', 'pantolon'] },
-  lal: { ad: 'Lâl Hanım', renk: 0x23304f, sac: 0xc9cdd6, ek: ['topuz', 'orkide', 'ceket'] }
+  lal: { ad: 'Lâl Hanım', renk: 0x23304f, sac: 0xc9cdd6, ek: ['topuz', 'orkide', 'ceket'] },
+  hoca: { ad: 'Nurhan Hoca', renk: 0x6b6f5a, sac: 0x4a3a2a, ek: ['ceket', 'topuz'] }
 };
 
 export const bolum9 = {
@@ -69,7 +70,19 @@ export const bolum9 = {
       ['nermin', 'Ocak’ın yedinci masası fincan ailesinin. Cezvesi olmayanların. Annem fincanıyla giderdi.'],
       ['nermin', 'Bu gece yedinci masaya Defne oturacak. Fincan ailesi o. Torunum.'],
       [N, 'Nermin Hanım’ın sesi “torunum” derken titremiyor. İlk defa söylüyor gibi.']],
-      next: 'j1d' },
+      next: 'f9sandalye' },
+
+    // Eklenen sahne (8. bölümün kararı): iki sandalye.
+    f9sandalye: { set: 'oda', mood: 'safak', on: ['nermin', 'anne'], soru: 'Sandalyeleri nereye koyacaksın?', lines: [
+      [N, 'Nermin Hanım hasır sandalyesini gösteriyor. Bu gece Ocak’ta onun yeri o sandalye; çizginin içinde.'],
+      [N, 'Mutfakta bir hasır sandalye daha var. Elli yıldır kimse oturmamış; üstünde yarım mavi örgü duruyor.'],
+      [N, 'Anneannen hastanede o boş sandalyeye oturmuştu. Bu sabah bir tanesine daha bakıyor.', 'k8_anne_iceri'],
+      [N, 'Anneannen hastanede kapının önünde kalmıştı. Bu sabah sandalyeye bakıyor, ama yaklaşmıyor.', 'k8_anne_kapida'],
+      ['nermin', 'İkisini de bahçe kapısına taşır mısın? Nasıl istersen öyle koy. Ben çizgiden öteye taşıyamam.']],
+      ipucu: 'İki sandalye yan yana durabilir. Ya da karşı karşıya.',
+      choices: [
+        { t: 'İkisini yan yana koy. Biri çizginin içinde, biri dışında.', to: 'j1d', set: 'f9_iki', guven: { anne: +1 } },
+        { t: 'Birini kapıya koy. Ötekini anneannen nereye isterse oraya.', to: 'j1d', guven: { anne: +1, defne: +1 } }] },
 
     j1d: { set: 'sokak', mood: 'safak', on: ['anne'], soru: 'Annen sorunca ne diyeceksin?', lines: [
       [N, 'Eve döndüğünde annen kapıda bekliyor. Gece hiç uyumamış; ceketini bile çıkarmamış.'],
@@ -80,7 +93,31 @@ export const bolum9 = {
       ipucu: 'Annen ilk defa sırrın içinde. Onu yanına alabilir ya da evde tutabilirsin.',
       choices: [
         { t: '“Sen de gel anne. Kaldırımda dur. Yanımda.”', to: 'j2', guven: { anne: +1 }, set: 'annen_gelsin' },
-        { t: '“Evde kal anne. Biz döneceğiz.”', to: 'j2', guven: { anne: +1 } }] },
+        { t: '“Evde kal anne. Biz döneceğiz.”', to: 'f9komsu', guven: { anne: +1 } }] },
+
+    // Eklenen sahne (gündelik komedi): karşı komşu yokuşta ne olacağını soruyor.
+    f9komsu: { set: 'sokak', mood: 'safak', on: [], soru: 'Komşuya ne diyeceksin?', lines: [
+      [N, 'Kapıdan çıkarken karşı komşu balkondan sesleniyor. Elinde halı silkeleyecek sopası, saçında bigudiler.'],
+      [N, 'Sabahtan beri yokuşa fener asılıyormuş, Nermin Hanım’ın kapısının önüne masalar taşınıyormuş. Ne oluyormuş? Kaç kişiye çay demlesinmiş?'],
+      [N, 'Annen arkandan kapıyı kapatırken gülmemek için dudağını ısırıyor.', 'annen_gelsin'],
+      [N, 'Komşu cevap almadan içeri girmeyecek gibi duruyor. Alt kattaki balkondan bir baş daha uzanıyor; o da merak etmiş.']],
+      ipucu: 'Bir mahalleye gerçeği söylersen inanmaz. Yalan söylersen herkes gelir.',
+      choices: [
+        { t: '“Düğün var teyze. Akşam herkes gelsin.”', to: 'f9hoca', set: 'f9_dugun' },
+        { t: '“Eski arkadaşlar buluşuyor. Elli yıl sonra.”', to: 'f9hoca', guven: { anne: +1 } }] },
+
+    // Eklenen sahne (5. bölümün kararı): Nurhan Hoca mahalleye döküm dağıtmayı soruyor.
+    f9hoca: { set: 'sokak', mood: 'safak', on: ['hoca'], soru: 'Hoca’ya ne diyeceksin?', lines: [
+      [N, 'Yokuşun başında Nurhan Hoca bekliyor. Elinde bir file, filede döküm cezve ve bir paket kahve.'],
+      ['hoca', 'Bana her şeyi anlatmıştın. Defterimde yazıyor. Ben de sana soruyorum.', 'k5_hoca_guven'],
+      ['hoca', 'Bana bir şey anlatmadın. Yine de sana soruyorum. Defterim öyle diyor.', 'k5_hoca_kac'],
+      ['hoca', 'Bu gece bütün mahalle pencerede olacak. Ocak’tan sonra herkese döküm dağıtayım mı? Sabah kimse hatırlamaz.'],
+      [N, 'Gösteri gecesinden sonra da böyle yapmıştı. Okulda kimse bir şey hatırlamıyordu.'],
+      [N, 'Kahve paketinin üstüne Hoca kendi el yazısıyla yazmış: “Bu geceden sonra.” Neyin sonrası, yazmamış.']],
+      ipucu: 'Unutmak kolaylaştırır. Hatırlamak da bir şey borçlandırır.',
+      choices: [
+        { t: '“Dağıtmayın. Bu geceyi herkes hatırlasın.”', to: 'j2', set: 'f9_hatirla' },
+        { t: '“Dağıtın. Mahalle bu kadarını taşıyamaz.”', to: 'j2', set: 'f9_unut' }] },
 
     j2: { set: 'kafe', on: ['arda'], lines: [
       [N, 'Annen ceketini çıkarmıyor. “Gelirim” diyor. “Bu sefer kapının dışında kalmayacağım.”', 'annen_gelsin'],
@@ -91,7 +128,21 @@ export const bolum9 = {
       ['arda', 'Gümüşün mahzeni gazinonun altında. Arka avluda yeşil bir kapı, sarmaşıklı. Babaannem bir kere girmiş.'],
       ['arda', 'Bu gece pirinç masasına annem oturacak. Ben de yanında. Ece yeter derse dilek orada biter.'],
       [N, 'Arda pirinç cezveyi termosuyla birlikte bir çantaya koyuyor. Kırmızı kurdeleyi sapına yeniden bağlıyor.']],
-      next: 'j2b' },
+      next: 'f9amca' },
+
+    // Eklenen sahne (yan karakter): nişanlı amca.
+    f9amca: { set: 'kafe', on: ['arda'], soru: 'Amca için ne yapacaksın?', lines: [
+      [N, 'Kapının yanındaki masada nişanlı amca oturuyor. Hastaneden bu sabah çıkmış; cebinde taze bir çiçek, gazetesi açık.', 'amca_soyle'],
+      [N, 'Seni görünce gazeteyi indirip gülümsüyor. Kırk yıldır gülmemiş gibi, biraz beceriksiz.', 'amca_soyle'],
+      [N, 'Kırk yıldır ilk kez gazeteyi baştan sona okuyor. Saat yürüdüğünden beri her şeye yeni bakıyormuş.', 'amca_soyle'],
+      [N, 'Kapının yanındaki masa yine boş. Arda amcanın gazetesini katlayıp masaya koymuş, kimse oturmasın diye.', '!amca_soyle'],
+      [N, 'Amca hâlâ hastanede. Kelimesini söylemedi; doktorlar kalbinin yorgun olduğunu söylüyor. Gazetesini soruyormuş.', '!amca_soyle'],
+      ['arda', 'Bu gece Ocak’ta pirincin borcu da konuşulacak. Amcanınki de pirincin hesabında.']],
+      ipucu: 'Bir adam kırk yıldır bekliyor. Bu gece bir yere davet edilebilir. Ya da birinin ona gitmesi gerekir.',
+      choices: [
+        { t: 'Amcanın masasına otur: “Bu gece yokuşa gelin.”', to: 'j2b', if: 'amca_soyle', set: 'f9_amca' },
+        { t: '“Gazeteyi bana ver. Hastaneye uğrarım.”', to: 'j2b', if: '!amca_soyle', set: 'f9_gazete', guven: { arda: +1 } },
+        { t: 'Amcaya uzaktan selam ver, Arda’ya dön.', to: 'j2b', guven: { ece: +1 } }] },
 
     j2b: { set: 'kafe', on: ['arda'], soru: 'Arda’ya ne diyeceksin?', lines: [
       ['arda', 'Bir şey soracağım. Ece yeter dediğinde dilek biter. Ben de bir şey söylemek istiyorum. Önce mi, sonra mı?'],
@@ -161,13 +212,41 @@ export const bolum9 = {
       [N, 'Ece’nin babası koliyi yere bırakıp sana başıyla selam veriyor. Bir haftada ilk kez gülüyor.'],
       [N, 'Gazinonun yolu sahilin sonunda. Arka avlunun kapısı yeşil.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Veririm.', y: 1, cevap: 'Söz mü?' }, { t: '(kolileri taşı)', y: 0 }] }],
-      next: 'j4' },
+      next: 'f9baba' },
+
+    // Eklenen sahne (yan karakter): Ece'nin babası bir şey soruyor.
+    f9baba: { set: 'sokak', on: [], soru: 'Ece’nin babasına ne diyeceksin?', lines: [
+      [N, 'Ece kolilerden birini taşımaya gidince babası yanına geliyor. Elleri yine ceplerinde.'],
+      [N, 'Sesini alçaltıp soruyor: Ece gerçekten İzmir’e gitmek istiyor mu? Ona hiç sormamış. Bir haftadır kimse kimseye bir şey sormamış.'],
+      [N, 'Birkaç gün önce “Bu evde bir şey var, ben deliriyorum” diyen adam bu değil. Sakin; yalnızca yorgun.'],
+      [N, 'Ece birkaç adım ötede, koliyi göğsüne bastırmış, size bakmıyor.']],
+      ipucu: 'Bir babaya kızının ağzından cevap verebilirsin. Ya da soruyu sahibine geri yollarsın.',
+      choices: [
+        { t: '“Ona kendiniz sorun. Şimdi. Cevabı onun.”', to: 'j4', guven: { ece: +1 } },
+        { t: '“İstemiyor. Ama sizin için gidecek.”', to: 'j4', set: 'f9_baba' }] },
 
     j4: { set: 'mahzen', mood: 'gece', lines: [
       [N, 'Akşamüstü. Gazinonun arka avlusunda sarmaşıklı yeşil bir kapı. Yeleğinin en üst düğmesini ilikliyorsun.'],
       [N, 'Kapının ardında taş bir merdiven, tonozlu bir mahzen. Raflarda binlerce şişe. Tavanın altına kadar.'],
       [N, 'Raflarda yıllar yazılı. Deprem yılının rafında bir şişe: “Anne.” Savaş yılında: “Dön.” Bir şişede: “Hatçe · P.”'],
       [N, 'Gösteri gecesinin rafı kalabalık: “Ben.” “Herkes.” “Yalnızca.”']],
+      next: 'f9mektup' },
+
+    // Eklenen sahne (gizem): gönderilmemiş mektuplar.
+    f9mektup: { set: 'mahzen', mood: 'gece', on: [], soru: 'Mektuplara bakacak mısın?', lines: [
+      [N, 'Merdivenin dibinde, bir sandalyenin üstünde ip ile bağlanmış bir deste zarf. Hepsinde aynı ad: Nermin.'],
+      [N, 'En üstteki zarfın ağzı açık. İçinden bir kâğıdın ucu görünüyor, eğik ve sivri bir el yazısıyla.'],
+      [N, 'Pul yok, adres yok. En alttakinin kâğıdı sararmış; en üsttekinin mürekkebi daha dün yazılmış gibi parlıyor.'],
+      [N, 'Yukarıdan, gazinonun sahnesinden bir piyano sesi iniyor. Biri prova yapıyor.']],
+      ipucu: 'Elli yıl yazılmış ama hiç gönderilmemiş bir mektup kime aittir?',
+      choices: [
+        { t: 'En üstteki mektubu oku.', to: 'f9mektup2', set: 'f9_mektup' },
+        { t: 'Zarflara dokunma. Rafları tara.', to: 'j4ara', guven: { anne: +1 } }] },
+
+    f9mektup2: { set: 'mahzen', mood: 'gece', on: [], lines: [
+      [N, '“Nermin. Bu yıl da bahçenin önünden geçtim. Çizgi hâlâ orada. Çizgi benim. Bir gün söyleyeceğim. İmzam yok, biliyorsun neden.”'],
+      [N, 'Altında bir tarih var: dün. Destedeki zarfları sayıyorsun. Elli tane. Her yıla bir mektup.'],
+      [N, 'Kâğıdı zarfına geri koyuyorsun. İpin düğümü eskisi kadar sıkı değil artık.']],
       next: 'j4ara' },
 
     // Mini oyun (ara): gümüşün mahzeni.
@@ -204,6 +283,7 @@ export const bolum9 = {
       ['lal', 'Adımı ne söyleyebilirim ne yazabilirim. Yazılan gider. Adımı bilen biri bakır kahvesiyle söylemeli: “Leman adını geri alsın.”'],
       ['lal', 'Sen dün gece adımı söyledin. Elli yılda ilk kez.', 'k8_lal_leman'],
       ['lal', 'Sen bana hayır dedin. Doğru yaptın. Yine de soruyorum.', 'k8_lal_hayir'],
+      ['lal', 'Mektubumu da okudun. Elli yıldır yazıyorum. Hiçbirini yollamadım.', 'f9_mektup'],
       [N, 'Bu kadın elli yıl önce iki arkadaşı birbirinden ayırdı. Bir hafta önce senin hayırını aldı. Şimdi adını istiyor.']],
       ipucu: 'Bakırın tek bir dileği kaldı bu gece. Kimin için harcayacaksın?',
       choices: [
@@ -258,8 +338,30 @@ export const bolum9 = {
       [N, 'Radyo kendi kendine açılıyor gibi geliyor; değil. Anneannen açmış. Nakarat başlıyor ve yokuşun sonundan öbür radyo cevap veriyor.']],
       ipucu: 'Yelek Ocak’a giderken giyilir. Kim gidecekse o giyer.',
       choices: [
-        { t: 'Yeleği giy. Bütün düğmeleri ilikle.', to: 'j7', guven: { anne: +1 } },
-        { t: 'Yeleği anneanneme giydir. “Bu gece ikimiz gideceğiz.”', to: 'j7', guven: { anne: +2 }, set: 'yelek_anneye' }] },
+        { t: 'Yeleği giy. Bütün düğmeleri ilikle.', to: 'f9isik', guven: { anne: +1 } },
+        { t: 'Yeleği anneanneme giydir. “Bu gece ikimiz gideceğiz.”', to: 'f9isik', guven: { anne: +2 }, set: 'yelek_anneye' }] },
+
+    // Eklenen sahne (komplikasyon): mahallede elektrik kesiliyor.
+    f9isik: { set: 'oda', mood: 'gece', on: ['anne'], soru: 'Karanlıkta ne yapacaksın?', lines: [
+      [N, 'Nakaratın tam yüksek yerinde ışıklar sönüyor. Radyo susuyor; yokuşun bütün lambaları birden kararıyor.'],
+      [N, 'Karanlıkta anneannenin nefesini duyuyorsun. Masaya tutunuyor.'],
+      ['anne', 'Annemin gaz lambası dolapta. Elli yıldır yakmadım. Fitili kurumuştur.'],
+      [N, 'Kibrit kutusu ocağın yanında; el yordamıyla buluyorsun. İçinde yalnızca üç çöp kalmış, biri de ıslak.'],
+      [N, 'Pencereden yokuşun dibi görünüyor. Uzakta, sahil yolunda yedi küçük ışık kıpırdıyor.']],
+      ipucu: 'Bu gece yokuşa yedi fener geliyor. Sekizinci bir ışık kimin olur?',
+      choices: [
+        { t: 'Dolaptan gaz lambasını çıkar, yak.', to: 'f9isik2', set: 'f9_lamba' },
+        { t: 'Anneannenin elini tut. Karanlıkta bekleyin.', to: 'f9isik2', guven: { anne: +1 } }] },
+
+    f9isik2: { set: 'oda', mood: 'gece', on: ['anne'], lines: [
+      [N, 'Fitil üçüncü kibritte tutuşuyor. Camın içinde sarı, titrek bir ışık. Anneannen lambayı tutan eline bakıyor; annesinin eli gibi.', 'f9_lamba'],
+      ['anne', 'Annem bu lambayla Ocak’a inerdi. Ben hep pencereden bakardım.', 'f9_lamba'],
+      [N, 'Anneannenin eli soğuk. Bir süre karanlıkta oturuyorsunuz. Sonra yokuşun lambaları teker teker, aşağıdan yukarı yanıyor.', '!f9_lamba'],
+      [N, 'Kapıyı açıyorsunuz. Yokuşun dibinde fenerler tırmanmaya başlamış.'],
+      [N, 'Karşı komşu balkondan pirinç atıyor. Biri ona düğün olmadığını söylemeye çalışıyor; dinlemiyor.', 'f9_dugun'],
+      [N, 'Kaldırımda nişanlı amca, cebinde taze çiçeğiyle. Elinde bir kaşık ve bir çay bardağı; hazır bekliyor.', 'f9_amca'],
+      [N, 'Telefonunda Arda’dan bir fotoğraf: amca hastane yatağında, götürdüğün gazeteyi okuyor.', 'f9_gazete']],
+      next: 'j7' },
 
     j7: { set: 'sokak', mood: 'sihir', on: ['nermin', 'lal', 'arda'], son: true, lines: [
       [N, 'Annen kaldırımda, ceketiyle. Komşuların arasında, ama onlardan biraz önde.', 'annen_gelsin'],
@@ -268,8 +370,13 @@ export const bolum9 = {
       [N, 'Yüzleri gölgede iki kişi: biri camdan bir cezve taşıyor, öteki kırık bir toprak cezveyi bir mendile sarmış.'],
       [N, 'Yedi masa yeşil kapının önünde yarım daire. Yedinci masada Defne’nin mineli fincanı.'],
       [N, 'Anneannen yeleğiyle senin yanında. Son düğmeyi kendi eliyle ilikliyor.', 'yelek_anneye'],
+      [N, 'Senin elindeki gaz lambası yokuşun sekizinci ışığı. Nermin Hanım lambayı görünce tanıyor; başını eğiyor.', 'f9_lamba'],
+      [N, 'Nurhan Hoca döküm cezvesini cebinden çıkarmıyor. Bu gece yokuşta kimse unutmayacak.', 'f9_hatirla'],
+      [N, 'Nurhan Hoca pencerelere tek tek döküm kahvesi uzatıyor. Sabah kimse bu geceyi hatırlamayacak.', 'f9_unut'],
+      [N, 'Yeşil kapının önünde iki hasır sandalye yan yana. Biri çizginin içinde, biri dışında.', 'f9_iki'],
       ['nermin', 'Fincan ailesi adına. Elli yıl sonra. Ocak açılsın.'],
-      [N, 'Yokuştaki pencereler birer birer açılıyor. Bütün mahalle kaşıkla bardağa vuruyor. Tık. Ece babasıyla kaldırımda; telefonda Mert, hoparlörde.']],
+      [N, 'Yokuştaki pencereler birer birer açılıyor. Bütün mahalle kaşıkla bardağa vuruyor. Tık. Ece babasıyla kaldırımda; telefonda Mert, hoparlörde.'],
+      [N, 'Ece’nin babası kızının elini tutuyor. Öğleden sonra ona hiç sormadığı şeyi sormuş olmalı.', 'f9_baba']],
       gelecek: 'Sezon finali: Telve Kurumadan. Bu gece kim konuşacak, kim susacak? Ve son fincanı kim çevirecek?' }
   }
 };

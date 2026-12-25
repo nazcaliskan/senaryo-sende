@@ -78,6 +78,24 @@ export const bolum7 = {
       [N, 'Ece bir saniye bakıyor, sonra kahkahayı basıyor. “Hayır, gelmeyecek değilim” diyor taklit ederek. “Şu cümleye bak.”', '!ece_hayir'],
       [N, 'Ece’nin yüzü bir an düşüyor. Sonra gülüyor. “Tamam” diyor. “Hayır demeyi özlemişsin. Ama ben yine de bekleyeceğim.”', 'ece_hayir'],
       [N, 'Zil çalıyor. Ece sınıfa koşarken bağcığının yarısı ayakkabısından sarkıyor.']],
+      next: 'f7nobet' },
+
+    // Eklenen sahne (gündelik komedi): sınıf başkanı nöbeti sana yıkmak istiyor.
+    f7nobet: { set: 'okul', on: [], soru: 'Nöbete ne diyeceksin?', lines: [
+      [N, 'Sınıfa girer girmez sınıf başkanı önüne bir liste uzatıyor. Bu haftaki tahta nöbeti yine senin adının yanına yazılmış.'],
+      [N, 'Geçen hafta da sen tutmuştun. Ondan önceki hafta da. Kimse sana sormamıştı, sen de bir şey diyememiştin.'],
+      [N, 'Başkan kalemi uzatıyor. “İmzala, sen zaten hep tutuyorsun” diyor.'],
+      [N, 'Arka sıradakiler sırıtıyor. Bu sabah simitçiden beri ağzında bir kelime var.']],
+      ipucu: 'İlk gerçek hayır küçük bir şeye de söylenebilir.',
+      choices: [
+        { t: '“Hayır. Bu hafta sırası gelen tutsun.”', to: 'f7nobet2', set: 'f7_nobet_hayir' },
+        { t: 'Gülüp imzala. Bir hafta daha, ne olacak.', to: 'f7nobet2', guven: { ece: -1 } }] },
+
+    f7nobet2: { set: 'okul', on: [], lines: [
+      [N, 'Başkanın ağzı açık kalıyor. Listeye bakıyor, kalemi bir sonraki ada götürüyor. Arka sıradan biri yavaşça alkışlıyor.', 'f7_nobet_hayir'],
+      [N, 'İmzalıyorsun. Ece arka sıradan sana bakıp başını iki yana sallıyor: hayırın geri geldi, harcamıyorsun.', '!f7_nobet_hayir'],
+      [N, 'Sırana oturunca kalbin hâlâ hızlı. Bir liste, bir kalem, tek bir kelime. Bir haftadır böyle bir şeyi yapamıyordun.', 'f7_nobet_hayir'],
+      [N, 'Nurhan Hoca içeri giriyor ve sınıf susuyor.']],
       next: 'h2' },
 
     h2: { set: 'okul', on: ['hoca', 'ece'], lines: [
@@ -127,6 +145,7 @@ export const bolum7 = {
 
     h2b: { set: 'okul', on: ['defne', 'ece', 'kaan'], soru: 'Bodruma kim inecek?', lines: [
       [N, 'Öğle arası. Defne, Ece ve Kaan pervazın önünde toplanmış. Defne’nin kurdelesindeki üç anahtar tıkırdıyor.'],
+      [N, 'Ellerin tebeşir tozu içinde. Teneffüs boyunca tahtayı sildin.', '!f7_nobet_hayir'],
       ['defne', 'Bodruma üç kişi inebilir. Merdiven dar, ampul tek. Bu kişi ve sen. Bir kişi daha.'],
       ['ece', 'Ben gelirim. Fotoğraflara bakmak istiyorum. Annemin fincanları kırıldı, bari eski bir şey sağlam kalsın.'],
       ['kaan', 'Ben gelmeliyim. O kadın benim kapımı çaldı. Yüzünü görmem lazım.'],
@@ -191,8 +210,28 @@ export const bolum7 = {
       [N, 'Fotoğraf avucunda. Üç kızın yüzü yanık kenarın arasında gülüyor; biri kameranın arkasından bakıyor.']],
       ipucu: 'Elli yıllık bir fotoğraf iki evden birine gidecek.',
       choices: [
-        { t: '“Babaannene götür.”', to: 'h4', guven: { defne: +1 }, set: 'foto_nermine' },
-        { t: '“Ben anneanneme götüreyim.”', to: 'h4', guven: { anne: +1 } }] },
+        { t: '“Babaannene götür.”', to: 'f7islik', guven: { defne: +1 }, set: 'foto_nermine' },
+        { t: '“Ben anneanneme götüreyim.”', to: 'f7islik', guven: { anne: +1 } }] },
+
+    // Eklenen sahne (gizem): okul kapısında ıslık çalan bisikletli adam.
+    f7islik: { set: 'okul', on: ['defne'], soru: 'Bisikletliye ne yapacaksın?', lines: [
+      [N, 'Okulun bahçesine çıktığınızda ıslığı yeniden duyuyorsun. Kapının önünde yaşlı bir adam, eski bir bisikletin yanında.'],
+      [N, 'Öğretmenlerin posta kutusuna bir kartpostal bırakıyor. Bisikletinin zili yok; zilin yeri boş.'],
+      [N, 'Bodrum kapısının önünde bulduğun paslı zil cebinde. Defne de duymuş; kurdelesindeki anahtarları avucuna alıp susturuyor.'],
+      [N, 'Adam bisikletine biniyor. Islığı Nurhan Hoca’nın tahtaya yazdığı dizedeki gibi: bir zil değil, bir ıslık.']],
+      ipucu: 'Bir kartpostal kırk yıldır aynı kapıya geliyor. Getireni ilk kez görüyorsun.',
+      choices: [
+        { t: 'Arkasından koş: “Amca, zilin!”', to: 'f7islik2', set: 'f7_riza' },
+        { t: 'Posta kutusuna git, kartpostala bak.', to: 'f7islik2', guven: { anne: +1 } }] },
+
+    f7islik2: { set: 'okul', on: ['defne'], lines: [
+      [N, 'Adam frene basıyor. Zili avucunda görünce yüzü değişiyor; kırk yıl önce kaybettiği bir şeyi görmüş gibi.', 'f7_riza'],
+      [N, 'Zili alıp cebine koyuyor. “Nurhan’a söyleme” diyor. “Hatırlamasın. Ben hatırlıyorum, o yeter.” Sonra ıslık çalarak gidiyor.', 'f7_riza'],
+      [N, 'Kartpostalda bir vapur fotoğrafı var. Arkasında kısa bir satır: “Bu yıl da geçtim kapının önünden. Islık çaldım. R.”', '!f7_riza'],
+      [N, 'Pul yok, damga yok. Kırk yıldır elle getiriliyormuş.', '!f7_riza'],
+      [N, 'Kartpostalı posta kutusuna geri bırakıyorsun. Yarın Hoca onu okuyacak ve kimden geldiğini yine bilmeyecek.', '!f7_riza'],
+      [N, 'Islık köşede kayboluyor. Cebin hafifliyor; paslı zilin ağırlığı gitmiş.', 'f7_riza']],
+      next: 'h4' },
 
     h4: { set: 'kafe', on: ['arda'], lines: [
       [N, 'Defne fotoğrafı bir mendile sarıyor. “Bu akşam” diyor. “Babaannem pencereden bakarken önüne koyacağım.”', 'foto_nermine'],
@@ -213,10 +252,23 @@ export const bolum7 = {
       ['arda', 'Ece yeter derse ne kaybedecek, biliyor musun? Söylemediği en önemli kelimeyi. Yedinciyi. Sana olanı.']],
       ipucu: 'Arda Ece’yi korumak istiyor. Ama korumak bazen susmaktır.',
       choices: [
-        { t: '“Ece o kelimeyi söyleyecek. Yeter’den önce.”', to: 'h5', guven: { arda: +1, ece: +1 } },
-        { t: '“Bu Ece’nin işi, Arda. Bizim değil.”', to: 'h5', guven: { arda: -1, anne: +1 } }] },
+        { t: '“Ece o kelimeyi söyleyecek. Yeter’den önce.”', to: 'f7simit', guven: { arda: +1, ece: +1 } },
+        { t: '“Bu Ece’nin işi, Arda. Bizim değil.”', to: 'f7simit', guven: { arda: -1, anne: +1 } }] },
+
+    // Eklenen sahne (yan karakter): simitçinin arabası yokuşta kalıyor.
+    f7simit: { set: 'sokak', on: [], soru: 'Simitçiye yardım edecek misin?', lines: [
+      [N, 'Sahil yolundan yokuşa saparken simitçinin arabası tam dönemeçte kalmış. Tekerleğin biri çıkmış, tepsiler yamulmuş.'],
+      [N, 'Simitçi tekerleği bir eliyle tutuyor, öbür eliyle tezgâhı. Yokuş yukarı tek başına itemiyor.'],
+      [N, 'Yanından geçen iki adam başlarını çevirip yürüyor. Bir kedi kaldırıma düşen simidi kapıp kaçıyor.'],
+      [N, '“Hayır diyen müşteri!” diye sesleniyor sana. “Bir el atar mısın? Yoksa yine hayır mı?”']],
+      ipucu: 'Bugün herkese hayır diyebiliyorsun. Ama her soruya değil.',
+      choices: [
+        { t: 'Arabanın arkasına geç, birlikte yokuşa it.', to: 'h5', set: 'f7_simit' },
+        { t: '“Bugün hayır, abi. Anneannem bekliyor.”', to: 'h5', guven: { anne: +1 } }] },
 
     h5: { set: 'sokak', on: ['anne'], soru: 'Anneannene Leman’ı soracak mısın?', adim: 't7_hayir.yelek', lines: [
+      [N, 'Simitçiyle arabayı fırının önüne kadar itiyorsunuz. Kolların susam içinde. Simitçi “Akşama bekle beni” diyor, neden demiyor.', 'f7_simit'],
+      [N, 'Simitçi arkandan gülüyor: “Bu hafta ikinci hayır!” Eve erken varıyorsun.', '!f7_simit'],
       [N, 'Evin önünde anneannen basamakta oturuyor, kucağında annesinin yeleği. İğneyle bir düğmeyi sağlamlaştırıyor.'],
       [N, 'En üstteki gümüş düğme yok. İpliği makasla kesilmiş, düzgünce.'],
       ['anne', 'Pazar gecesi gazinoya giydin. Biri yakana dokundu mu?'],
@@ -254,6 +306,25 @@ export const bolum7 = {
       [N, 'İkisi nakarata giriyor. Yüksek yerden önce Ece gizli nefesi alıyor. Sesi çatlamıyor. Defne’ninki de.'],
       [N, 'Arda tenekeye vuruyor: iki kısa, bir uzun. Ece gülüyor; bir an Arda’ya bakıyor ve bakışını uzatıyor.', 'k5_arda_ece'],
       [N, 'Kaan iskelenin ucunda, tek başına. Sana bakıyor.']],
+      next: 'f7arda' },
+
+    // Eklenen sahne (5. bölümün kararı): perşembe yürüyüşü.
+    f7arda: { set: 'sokak', mood: 'gece', on: ['arda', 'ece'], soru: 'Perşembe yürüyüşü ne olacak?', lines: [
+      [N, 'Arda cezveyi tenekenin kenarına bırakıp yanına geliyor. Önlüğünü çıkarmış; ilk defa önlüksüz görüyorsun onu.'],
+      ['arda', 'Perşembe yürüyüşü sözü vardı. Büyüsüz. İskelenin bir ucundan öbür ucuna, beş dakika. Ateş söner mi o arada?', 'k5_arda_evet'],
+      ['arda', 'Ece’ye yürüyelim mi diyeceğim. Beş dakika. Diyeyim mi? Sen tanırsın onu.', 'k5_arda_ece'],
+      [N, 'Ece ateşin öbür yanında, karton bardağını iki eliyle tutuyor. Arda’ya bakmıyormuş gibi bakıyor.']],
+      ipucu: 'Beş dakikalık bir yürüyüş kimseyi bağlamaz. Ama kimin yürüdüğünü herkes görür.',
+      choices: [
+        { t: 'Arda’yla iskeleyi bir uçtan bir uca yürü.', to: 'f7arda2', set: 'f7_yuruyus', guven: { arda: +1 } },
+        { t: '“Bu yürüyüş Ece’nin, Arda. Git.”', to: 'f7arda2', guven: { arda: +1, ece: +1 } }] },
+
+    f7arda2: { set: 'sokak', mood: 'gece', on: ['arda', 'ece'], lines: [
+      [N, 'İskelenin tahtaları ayağınızın altında gıcırdıyor. Arda bütün yol konuşmuyor, sonra bir tek “Teşekkürler” diyor. Neye, söylemiyor.', 'f7_yuruyus'],
+      [N, 'Dönüşte Ece ikinize bakıp gülümsüyor. Gülüşü bir saniye geç geliyor.', 'f7_yuruyus'],
+      [N, 'Arda önlüğünü yeniden takıyor. Cebinden düşen kâğıt peçeteye Ece’nin adını yazmış, üstünü çizmiş, yeniden yazmış.', 'f7_yuruyus'],
+      [N, 'Arda derin bir nefes alıp ateşin öbür yanına geçiyor. Ece’nin yanına oturuyor ve beş dakika boyunca ikisi de denize bakıyor.', '!f7_yuruyus'],
+      [N, 'Yokuştan bir tepsi sesi geliyor. Simitçi, elinde dumanı tüten bir sıra simitle iskeleye iniyor. “Bedava” diyor. “Hayır diyen müşteriye.”', 'f7_simit']],
       next: 'h6a' },
 
     h6a: { set: 'sokak', mood: 'gece', on: ['arda', 'ece', 'defne'], soru: 'Ateşin başında ne yapacaksın?', lines: [
@@ -290,7 +361,19 @@ export const bolum7 = {
       [N, 'Kaan bir an kıpırdamıyor. Sonra başını sallıyor. “Doğru kelime” diyor. “Bir hafta önce diyemezdin.”', 'k7_kaan_hayir'],
       [N, 'Kaan çakıl taşını geri istemiyor. Ateşe dönerken bileğinde boş ip sallanıyor.', 'k7_kaan_hayir'],
       [N, 'Telefonun titriyor. Kaan’ın babaannesinin evinden bir mesaj, Kaan’ın telefonundan değil: “Gel. Babaannem kapının önünde.”']],
-      next: 'h7' },
+      next: 'f7annen' },
+
+    // Eklenen sahne (komplikasyon): annenin araması, verdiğin söz.
+    f7annen: { set: 'sokak', mood: 'gece', on: ['kaan'], soru: 'Annenin aramasını açacak mısın?', lines: [
+      [N, 'Kaan’la yokuşa koşarken telefon yeniden titriyor. Annen.'],
+      [N, 'Bir saat demiştin. Bir saat on dakika oldu.', '!anneye_hayir'],
+      [N, 'Ona dönünce anlatacağına söz vermiştin. Daha dönmedin bile.', 'anneye_hayir'],
+      [N, 'Kaan iki adım önde, sana dönüp bakıyor. Nefes nefese, yüzü bembeyaz, eli cebindeki anahtarda.'],
+      ['kaan', 'Aç istersen. Ama koşarak aç.']],
+      ipucu: 'Bir gecede iki kişiye söz verilir mi? Verilir. Tutmak başka.',
+      choices: [
+        { t: 'Aç, koşarken anlat: “Nermin Hanım’a gidiyorum anne. Gel.”', to: 'h7', guven: { anne: +1 }, set: 'f7_anneye_soyle' },
+        { t: 'Aramayı reddet. Koş.', to: 'h7', guven: { kaan: +1 } }] },
 
     h7: { set: 'bahce', mood: 'gece', on: ['nermin', 'kaan'], sure: 10, soru: 'Nermin Hanım çizgide. Ne yapacaksın?', lines: [
       [N, 'Yeşil kapının önü. Nermin Hanım bastonsuz, çizginin tam üstünde duruyor. Bahçedeki eski radyo fişe takılı, aynı şarkı çalıyor.'],
@@ -311,7 +394,9 @@ export const bolum7 = {
       [N, 'Ambulansın ışıkları limon ağacının yapraklarında dönüyor. Nermin Hanım’ın avucunda bir şey parlıyor: anneannenin yeleğinden eksik gümüş düğme.', '!nermine_el'],
       ['nermin', 'Leman dün gece geldi. Geç dedi. Saniye yarı yolda seni bekliyor dedi.'],
       [N, 'Telefonuna bir mesaj düşüyor, numarasız: “Bir adım. Gördün mü, gümüş bir çizgiyi silebilir. Cumartesi gerisini konuşuruz. L.”'],
-      [N, 'Yokuşun başında bir ışık yanıyor. Anneannen ambulansın arkasından yokuşu iniyor. Hiç durmadan.']],
+      [N, 'Yokuşun başında bir ışık yanıyor. Anneannen ambulansın arkasından yokuşu iniyor. Hiç durmadan.'],
+      [N, 'Annen arkasında, elinde anneannenin hırkası. Telefonda “Gel” dediğin için gelmiş.', 'f7_anneye_soyle'],
+      [N, 'Telefonunda annenden dört cevapsız arama. Beşincisi şimdi geliyor.', '!f7_anneye_soyle']],
       gelecek: 'Gelecek bölümde: İki Sandalye. Bir hastane odasında elli yıl sonra iki kadın. Ve gümüş fincanda bir teklif daha.' }
   }
 };
