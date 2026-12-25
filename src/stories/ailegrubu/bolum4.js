@@ -280,7 +280,7 @@ export const bolum4 = {
       [N, 'Selin masanın altından sana bir kâğıt uzatıyor: “Veda listesi. Yer: ? Müzik: ? Telefon: YASAK.” Altına küçük harflerle ekliyor: “Ege gelsin mi?”']],
       next: 'd8' },
 
-    d8: { set: 'kuzguncuk', mood: 'gece', on: [], son: true, lines: [
+    d8: { set: 'apartman', mood: 'gece', on: [], son: true, lines: [
       [N, 'Gece on bir. İki aile grubuna birden Sevim Hanım’dan uzun bir mesaj düşüyor.'],
       [N, 'Sevim Hanım’dan bir mesaj: “Almanya’dan bir zarf geldi, açtım. Ege işinden istifa etmiş. Bu sefer yayın yok. Sadece anneyim.”'],
       [N, 'Mesajın altına kimse bir şey yazmıyor. Onur bir kalp atıyor, sonra siliyor.'],
