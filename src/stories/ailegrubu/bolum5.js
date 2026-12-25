@@ -101,7 +101,19 @@ export const bolum5 = {
       [N, 'Selin listesini masaya koyuyor. Gizem, iki kuzen, annen, Sevim Hanım, Defne. Bir de en altta küçük harflerle bir isim: “Alaz?”'],
       ['selin', 'Fotoğrafçı aile bireyi değildir. Sözleşmede yazıyor. Ama vedaya gelirse bir şey olmaz, değil mi?'],
       [N, 'Selin bunu sana soruyor ama cevabı beklemeden listeyi katlayıp çantasına koyuyor.']],
-      next: 'e3' },
+      next: 'e2t' },
+
+    e2t: { set: 'kuzguncuk', on: ['turgut', 'anneanne'], lines: [
+      [N, 'Bahçe kapısı gıcırdıyor. Turgut Dayı elinde bir poşet simitle duruyor; kravatı yok, gömleğinin yakası açık.'],
+      [N, 'Sana bakmıyor. Simitleri masaya bırakıp gitmek için dönüyor. Anneannen “Otur” diyor, “Kaçma” demiyor ama öyle söylüyor.', 'k4_dayi_soyle'],
+      [N, 'Masaya oturmadan önce senin yanından geçerken avucuna katlanmış bir kâğıt bırakıyor. “Banka bir ay erteledi” yazıyor. “Sağ ol.”', 'k4_dayi_sakla'],
+      ['turgut', 'Bülent Bey yine aradı. Teklif hâlâ masada, diyor. Ben bir şey demedim.'],
+      [N, 'Anneannen simidin birini ikiye bölüyor. Yarısını Turgut Dayı’ya uzatıyor, öbür yarısı elinde kalıyor; kime vereceğini bilmiyor gibi.']],
+      ipucu: 'Dayın bu sofraya gelmek için cesaret topladı. Ona nasıl bir yer açacağın onun bir sonraki adımını belirler.',
+      choices: [
+        { t: 'Kendi sandalyeni dayına ver, sen ayakta dur.', to: 'e3', set: 'e2_dayi_otur' },
+        { t: '“Bülent Bey’e bir daha aramamasını söyle dayı.”', to: 'e3', set: 'e2_dayi_sert' },
+        { t: 'Anneannenin elindeki simit yarısını al ve sus.', to: 'e3', set: 'e2_dayi_sus' }] },
 
     e3: { set: 'gazino', mood: 'disko', on: ['selin', 'anne', 'sevim'], lines: [
       [N, 'Cumartesi gecesi, Moda sahilindeki eski gazino. Sahibi Necla Abla’nın saçları kırmızı, kolunda on iki bilezik var; kafesinde papağan değil bir saksı duruyor.'],
@@ -110,7 +122,18 @@ export const bolum5 = {
       ['anne', 'Ben mi? Ben hiç telefona bakıyor muyum?'],
       [N, 'Annen telefonunu sepete koyuyor, sonra ikinci telefonunu çantasından çıkarıp onu da koyuyor. Herkes kahkahayı basıyor.'],
       [N, 'Sevim Hanım gülerek telefonunu bırakıyor. Ama çantası hâlâ biraz şişkin.']],
-      next: 'g5ara' },
+      next: 'e3s' },
+
+    e3s: { set: 'gazino', mood: 'disko', on: ['selin', 'anne'], lines: [
+      [N, 'Kapıdan otuz kişilik bir kalabalık giriyor. Önlerinde beyaz pelerinli, başında tüylü şapka olan yedi yaşında bir çocuk.'],
+      [N, 'Necla Abla defterini açıp bakıyor ve bileziklerini şakırdatarak alnına vuruyor. Salonu aynı geceye iki kere vermiş: bir veda, bir sünnet eğlencesi.'],
+      ['selin', 'Bu tabloda yoktu. Bu hiçbir tabloda yoktu.'],
+      [N, 'Sünnet çocuğunun babası davul zurnayı kapıda bekletiyor. Annen seninle Selin’in arasında bakıp duruyor.']],
+      ipucu: 'İki kutlama, bir salon. Kimin gecesinin küçüleceğine sen karar veriyorsun.',
+      choices: [
+        { t: '“Salonu ikiye bölelim. Ortaya bir paravan, müzik ortak.”', to: 'g5ara', set: 'e3_salon_bol' },
+        { t: 'Sünnetçilere bahçeyi öner: “Davul açıkta daha güzel çalar.”', to: 'g5ara', set: 'e3_salon_bahce' },
+        { t: '“Biz gidelim, sizin çocuğun gecesi.” Selin’e dön: “Plan B?”', to: 'g5ara', set: 'e3_salon_ver' }] },
 
     g5ara: { set: 'gazino', mood: 'disko', lines: [
       [N, 'Sepette yedi telefon var ama masada on kişi oturuyor. Selin sana bakıp kaşını kaldırıyor: “Eksik var.”']],
@@ -124,8 +147,30 @@ export const bolum5 = {
           { yer: 'zemin', ad: 'Parke', bos: true, t: 'Parkede bir bilezik parlıyor. Necla Abla’nın on üçüncüsü mü?' }],
         sonucMetni: { tamam: 'Sepet doldu. Selin sepetin kapağını kapatıp üstüne oturuyor.', eksik: 'Selin iç geçiriyor. “Bu ailede telefonu olmayan kimse yok” diyor.' } },
       choices: [
-        { t: 'Telefonları topladın.', to: 'e4', sonuc: 'tamam', adim: 'a5_veda.sepet', set: 'g5_sepet' },
-        { t: 'Bir iki telefon kaçtı.', to: 'e4', set: 'g5_sepet_eksik' }] },
+        { t: 'Telefonları topladın.', to: 'e3k', sonuc: 'tamam', adim: 'a5_veda.sepet', set: 'g5_sepet' },
+        { t: 'Bir iki telefon kaçtı.', to: 'e3k', set: 'g5_sepet_eksik' }] },
+
+    e3k: { set: 'gazino', mood: 'disko', on: ['sevim', 'anne'], lines: [
+      [N, 'Sevim Hanım limonatasını alıp yanına geliyor. Gazinonun gürültüsünde sesini yükseltmek zorunda kalıyor.'],
+      ['sevim', 'O sesli mesajı senin attığına hiç inanmadım biliyor musun? Ama annen için yaptın. Bunu sevdim, bir yandan da sevmedim.', 'k3_mesaj_ustlen'],
+      ['sevim', 'Annen o gün özür diledi ya. Ben kırk yıldır kimseden özür duymadım. Kocamdan bile.', 'k3_mesaj_ozur'],
+      [N, 'Masanın öbür ucunda annen sizi izliyor. Cam bezi sepette, telefonları gibi; elleri boşta, ne yapacağını bilmiyor.'],
+      ['sevim', 'Bu gece bir şey yapalım mı? İki anne, bir şarkı. Ama biri bizi sahneye itmeli.']],
+      ipucu: 'İki anne bir sahneye çıkmak istiyor ama ilk adımı kimse atmıyor.',
+      choices: [
+        { t: 'İkisini de kolundan tutup sahneye götür.', to: 'e3p', set: 'e3_anne_sahne' },
+        { t: 'Sevim Hanım’a: “Annemi siz çağırın. Benden duyarsa kaçar.”', to: 'e3p', set: 'e3_anne_sevim' },
+        { t: '“Bu gece Selin’in gecesi. Siz oturun, ben size limonata getireyim.”', to: 'e3p', set: 'e3_anne_otur' }] },
+
+    e3p: { set: 'gazino', mood: 'disko', on: ['anne', 'sevim', 'ege'], lines: [
+      [N, 'Paravanın öbür tarafında davul çalıyor. Ege iki müziği birbirine uydurmaya çalışıyor; bir süre sonra annen ve Sevim Hanım zurnayla halaya kalkıyor.', 'e3_salon_bol'],
+      [N, 'Bahçeden davul sesi geliyor. Sünnetçilerin babası arada bir pencereden başını uzatıp “Bir şey lazım mı abla?” diye soruyor.', 'e3_salon_bahce'],
+      [N, 'Salondan çıkmak üzereyken çocuğun babası yolunuzu kesiyor. “Ayıp olur, kalın” diyor. Sünnetçiler masaları birleştiriyor; Selin’in vedası otuz kişi büyüyor.', 'e3_salon_ver'],
+      [N, 'İkisini kolundan tutup sahneye çıkarıyorsun. Sevim Hanım bir mikrofonu alıyor, annen ötekini; ikisi de sana “Sakın kaçma” diye bakıyor.', 'e3_anne_sahne'],
+      [N, 'Sevim Hanım annenin masasına gidip elini uzatıyor. Annen bir saniye bakıyor, sonra kalkıyor. Kimse onları itmiyor.', 'e3_anne_sevim'],
+      [N, 'Annenle Sevim Hanım limonatalarını bitirmeden kalkmıyor. Sonunda Necla Abla ikisini birden kolundan tutup sahneye çekiyor.', 'e3_anne_otur'],
+      [N, 'Pistin kenarında Necla Abla bileziklerini şakırdatıp ışıkları kısıyor. Gece asıl şimdi başlıyor.']],
+      next: 'e4' },
 
     e4: { set: 'gazino', mood: 'disko', on: ['ege', 'anne', 'sevim', 'selin'], lines: [
       [N, 'Ege ses masasında. Necla Abla’nın rahmetli kocasının gitarını akort ediyor; kulaklığı boynunda.'],
@@ -149,7 +194,18 @@ export const bolum5 = {
       [N, 'Ege gitarı alıyor ve bir kemençe ezgisini gitara uyduruyor. Alaz kapıda gülüyor.', 'sarki_alaz'],
       [N, 'Ege gitarı alıyor ve Bir Bahar Akşamı’nı çalıyor. Annen babanın yerine Necla Abla’yı dansa kaldırıyor.', 'sarki_aile'],
       [N, 'Şarkının ortasında Ege’nin bakışı bir an Selin’e kayıyor. Selin gözlerini kaçırıyor ve kalem kapağını arıyor; çantası sepette.']],
-      next: 'e5' },
+      next: 'e4c' },
+
+    e4c: { set: 'gazino', mood: 'disko', on: [], lines: [
+      [N, 'Lavaboya giderken vestiyerin karanlığında bir tüylü şapka görüyorsun. Sünnet çocuğu montların arasına saklanmış, pelerinine sarılmış.'],
+      [N, 'Adı Emir. Yarın sabah hastaneye gideceğini biliyor. “Acıyacak mı?” diye soruyor. “Herkes gülüyor ama kimse söylemiyor.”'],
+      [N, 'Elinde ezilmiş bir parça lokum var; bütün akşam saklamış. Şapkasının tüyü bir montun cebine takılmış.'],
+      [N, 'Dışarıdan babasının sesi geliyor: “Emir! Pasta kesiliyor!” Emir montların arasına biraz daha gömülüyor.']],
+      ipucu: 'Bir çocuğun korkusu bu gecenin en küçük meselesi. Belki de en dürüstü.',
+      choices: [
+        { t: 'Yanına çömel: “Biraz acır. Sonra geçer. Ben de korkmuştum, söyleyeyim mi neyden?”', to: 'e5', set: 'e4_emir_dogru' },
+        { t: '“Gel, seni Ege’nin ses masasına oturtalım. Bir şarkıyı sen seç.”', to: 'e5', set: 'e4_emir_muzik' },
+        { t: 'Babasına seslen: “Burada!”', to: 'e5', set: 'e4_emir_baba' }] },
 
     e5: { set: 'gazino', mood: 'disko', on: ['alaz', 'ege'], lines: [
       [N, 'Gece yarısına doğru pist doluyor. Alaz sana bir anlık fotoğraf uzatıyor: Ege’nin çaldığı an, sen de kenarda.'],
@@ -167,6 +223,9 @@ export const bolum5 = {
       [N, 'Ege kulaklığın bir tarafını sana uzatıyor. İçinde bir kayıt çalıyor: bir okul bahçesi, bir zil, uzak çocuk sesleri.', 'e5_dans_ege'],
       ['ege', 'Lisenin bahçesi. Gitmeden önce kaydettim. Kimseye dinletmedim?', 'e5_dans_ege'],
       [N, 'Selin seni görünce telefonunu hızla çantasına sokuyor. “Gizem’e yazıyordum” diyor. “Önemli değil.” Ama ekranı kapatamadan elinden düşürüyor.', 'e5_selin'],
+      [N, 'Emir pistin kenarında pastasını yiyor. Göz göze gelince sana başparmağını kaldırıyor; korkuyor, ama artık yalnız korkmuyor.', 'e4_emir_dogru'],
+      [N, 'Emir ses masasında Ege’nin kucağında oturmuş, kulaklığı başında. Bir şarkıyı bitirmeden ötekini açıyor; Ege hiç itiraz etmiyor.', 'e4_emir_muzik'],
+      [N, 'Emir babasının kucağında, pelerini yerde sürünüyor. Pasta kesilirken yüzünü babasının omzuna gömüyor.', 'e4_emir_baba'],
       [N, 'Saat biri on yedi geçe telefonun cebinde titriyor. Sepete koymayı unuttuğun tek telefon senin telefonun.', 'g5_sepet_eksik'],
       [N, 'Saat biri on yedi geçe sepetin yanından geçerken bir ekran yanıyor. Selin’in telefonu, sepetin dışında.', '!g5_sepet_eksik']],
       next: 'e6' },
@@ -192,14 +251,31 @@ export const bolum5 = {
       [N, 'Selin sana bakıyor. Gözleri doluyor ama ağlamıyor. Telefonunu kalkıp sepete koyuyor ve kapağını kapatıyor.', 'k5_mektup_bekle'],
       [N, 'Sonra pistin ortasına gidip seni dansa kaldırıyor. İki kardeş, yanlış adımlarla. Kimse bir şey sormuyor.', 'k5_mektup_bekle'],
       [N, 'Gece dörtte gazino kapanıyor. Necla Abla sandalyeleri masalara kaldırırken telefonları sahiplerine tek tek dağıtıyor.']],
-      next: 'e7' },
+      next: 'e6c' },
+
+    e6c: { set: 'gazino', mood: 'disko', on: ['selin'], lines: [
+      [N, 'Hesabı sormak için tezgâha gidiyorsun. Necla Abla defterine bakıp başını sallıyor: “Ödendi. Dün sabah. Nakit.”'],
+      [N, 'Paravanı katlarken Necla Abla gülüyor: “Sünnetçiler seneye de gelecekmiş. Sizinle beraber, aynı gece.”', 'e3_salon_bol'],
+      [N, 'Bahçede sünnetçilerin bıraktığı davul tokmağı duruyor. Necla Abla onu da kayıp eşya kutusuna atıyor.', 'e3_salon_bahce'],
+      [N, 'Emir’in babası çıkarken Selin’e “Sizin de bir Emir’iniz olsun” demiş. Selin bunu tabloya yazmadı ama yüzü kızardı.', 'e3_salon_ver'],
+      [N, 'Kimin ödediğini söylemiyor. “Söz verdim” diyor. “Bıyıklı bir beyefendi. Kaşında un vardı ama ben bir şey görmedim.”'],
+      [N, 'Selin arkanda montunu giyiyor. Hesabı kendisi ödeyecekti; cüzdanı elinde, tablosunda “Gazino: ödenecek” satırı hâlâ kırmızı.'],
+      ['selin', 'Ne kadar tuttu? Söyleyin, bölüşürüz. Bana kimse bir şey ısmarlamaz, bilirsiniz.']],
+      ipucu: 'Biri bu geceyi sessizce hediye etti. Sırrını korumak mı, teşekkür etmek mi?',
+      choices: [
+        { t: 'Selin’e: “Ödendi abla. Kim ödedi, sabah anlarsın.”', to: 'e7', set: 'e6_hesap_ima' },
+        { t: 'Necla Abla’ya bahşişi sen bırak, Selin’e hiçbir şey söyleme.', to: 'e7', set: 'e6_hesap_sus' },
+        { t: '“Babam ödemiş abla.”', to: 'e7', set: 'e6_hesap_soyle' }] },
 
     e7: { set: 'sokak', mood: 'safak', on: ['baba', 'kemal?oy_kemal'], lines: [
       [N, 'Eve dönerken yol fırının önünden geçiyor. Şafak sökmek üzere; ışık yanıyor.'],
       [N, 'Camdan içeri bakıyorsun. Baban ile Kemal Bey un çuvallarının üstüne oturmuşlar, ellerinde çay bardağı. Kemal Bey bir şey anlatıyor, baban gülüyor.', 'oy_kemal'],
       [N, 'Camdan bakıyorsun. Baban tek başına hamurun başında. Tezgâhta bir kâğıt duruyor: “Bedava. Bu seferlik. K.” Yanında bir çuval un.', '!oy_kemal'],
       [N, 'Baban ikisinin de yarı fiyata anlaştığını sana sonradan anlatacak. Kemal Bey tam fiyat istemiyor, baban bedava istemiyor.', 'k4_kemal_soyle'],
-      [N, 'Defterdeki satırın yanında yeni bir işaret var: “Selin’in salon kaporası” yazısının yanına bir tik atılmış. Ödendi.']],
+      [N, 'Defterdeki satırın yanında yeni bir işaret var: “Selin’in salon kaporası” yazısının yanına bir tik atılmış. Ödendi.'],
+      [N, 'Telefonuna Turgut Dayı’dan bir mesaj düşüyor: “Bülent Bey’in numarasını sildim. Sandalye için sağ ol.” Saat beşte uyanık olan tek kişi o değil.', 'e2_dayi_otur'],
+      [N, 'Telefonuna Turgut Dayı’dan bir mesaj düşüyor: “Bülent Bey’i aramadım. Ama o beni aradı. Açmadım.” Sonunda bir nokta var, başka bir şey yok.', 'e2_dayi_sert'],
+      [N, 'Telefonuna Turgut Dayı’dan bir mesaj düşüyor; bir simit fotoğrafı, yarısı yenmiş. Altında yazı yok.', 'e2_dayi_sus']],
       next: 'g5sohbet' },
 
     g5sohbet: { set: 'ev', lines: [
@@ -225,6 +301,9 @@ export const bolum5 = {
     e8: { set: 'ev', on: ['selin'], son: true, lines: [
       [N, 'Selin’e yazmana gerek kalmıyor. Kapıda beliriyor; dün geceki elbisesiyle, gözlerinin altı mor.'],
       ['selin', 'Duydum. Salon gitti. Düğüne yetmiş altı gün.'],
+      [N, 'Selin mutfağa bakıyor. Baban sabah fırından dönmüş, kaşında un, çayını koyuyor. Selin ona bakıp bir şey anlıyor ve babasının yanağını öpüyor.', 'e6_hesap_ima'],
+      [N, 'Selin cüzdanını masaya koyuyor. “Gazinonun hesabını kim ödedi bilmiyorum” diyor. “Tabloya yazamıyorum, sinir oluyorum.”', 'e6_hesap_sus'],
+      [N, 'Baban kapıdan girince Selin yerinden kalkıyor. “Gazino” diyor, başka bir şey diyemiyor. Baban bıyığını sıvazlayıp “Hangi gazino?” diyor.', 'e6_hesap_soyle'],
       [N, 'Selin buzdolabındaki kâğıdın “Panik yok” satırının üstünü çiziyor. Altına bir şey yazmıyor.'],
       ['selin', 'Bugün benim eski odama gel. Bir kutu var. Söz verdim.', 'k5_mektup_bekle'],
       ['selin', 'Bugün benim eski odama gel. Kutuyu açacağız. Ege de bilsin istiyorsan söyle.', 'k5_mektup_sor']],

@@ -29,9 +29,21 @@ export const bolum7 = {
       [N, 'Yatağın üstünde beyaz bir zarf. Yedi yıl önce kapatılmış; yapıştırıcısı sararmış.'],
       [N, 'Zarfın üstünde senin adın var. Köşesinde kurşun kalemle küçük bir kaset çizilmiş.'],
       [N, 'Yanında bir kaset daha duruyor. Etiketi: “Yan Yana, Taraf C.”']],
-      next: 'g0' },
+      next: 'g0f' },
 
-    g0: { set: 'oda', bolum: 'Bölüm 7 · Yedi Yıllık Mektup', on: ['selin', 'ege?k6_ses_selin', 'ege?k6_ses_ege'], lines: [
+    g0f: { set: 'sokak', mood: 'safak', bolum: 'Bölüm 7 · Yedi Yıllık Mektup', on: [], lines: [
+      [N, 'Pazartesi, sabah beşe çeyrek var. Fırının tezgâhında ilk tepsi çıkmış; dedenin önlüğü belinde iki kat dolanmış.', 'k6_firin_sen'],
+      [N, 'Pazartesi, sabah beşe çeyrek var. Fırına uğruyorsun; Arda un çuvalının üstünde uyuyakalmış, Defne tepsiyi tek başına çıkarıyor.', 'k6_firin_arda'],
+      [N, 'Pazartesi, sabah beşe çeyrek var. Fırının kepengi inik; annenin yazısı hâlâ asılı. Sen işe giderken önünden geçiyorsun.', 'k6_firin_kapat'],
+      [N, 'Kapının önünde Hasan Efendi duruyor. Avucunda bozuk paralar; sayıyor, bir daha sayıyor. Bir somuna yetmiyor.'],
+      [N, 'Ay sonu. Kapıcı maaşı perşembe yatıyor. Hasan Efendi sana bakıp utançla gülümsüyor: “Perşembe getiririm.”']],
+      ipucu: 'Bir somun ekmek küçük bir şey. Ama bu mahallede kimin kime borçlu olduğu hep hatırlanır.',
+      choices: [
+        { t: 'Bir defter aç, ilk satıra yaz: “Hasan Efendi, bir somun. Acelesi yok.”', to: 'g0', set: 'g0_hasan_defter' },
+        { t: 'Bir somunu kâğıda sar, eline ver: “Bugün dedemin günü. Bedava.”', to: 'g0', set: 'g0_hasan_bedava' },
+        { t: 'Eksik parayı kendi cebinden tamamla, bir şey söyleme.', to: 'g0', set: 'g0_hasan_cep' }] },
+
+    g0: { set: 'oda', on: ['selin', 'ege?k6_ses_selin', 'ege?k6_ses_ege'], lines: [
       [N, 'Pazartesi öğleden sonra. Selin’in eski odası. Kutu yatağın üstünde ve bu sefer kimse telefonu açmıyor.'],
       [N, 'Ege de odada, kapının yanında ayakta duruyor. Kulaklığını çıkarmış, iki eliyle tutuyor.', 'k6_ses_selin'],
       [N, 'Ege de geldi. Senin sesli mesajını dinledikten sonra Selin onu aramış: “Gel. Sen de bil.”', 'k6_ses_ege'],
@@ -105,7 +117,30 @@ export const bolum7 = {
       [N, 'Şarkının adı “Görüldü”. Son kıtası yarım: “Bir gün bir yokuşta biri bir kelime söyler mi?”', 'tarafc_dinle'],
       [N, 'Bant iki kez takılıyor. Şarkının sadece başını duyabiliyorsun; Ege’nin sesi on yedi yaşında, çatlak.', 'tarafc_yarim'],
       [N, 'Selin teybi kapatıyor. “Hadi” diyor. “Düğünün yeri yok. Yetmiş iki gün. Kriz masası.”']],
-      next: 'g5' },
+      next: 'g4c' },
+
+    g4c: { set: 'oda', on: ['defne'], lines: [
+      [N, 'Selin çıkınca Defne teybin kablosunu sarıyor, bir türlü bitiremiyor. Sarıp açıyor, sarıp açıyor.'],
+      ['defne', 'Babam hukuku bırakmamı istiyor. İşletmeye geç, dükkânı sen alırsın, diyor. Un dükkânını.'],
+      ['defne', 'Ben avukat olmak istiyorum. Arda’ya söyleyemedim, o da babamdan korkuyor zaten.'],
+      [N, 'Kabloyu bırakıp sana bakıyor. Plak dinleyen, toplantıda elini kaldırıp aday olan kız; şimdi on dokuz yaşında görünüyor.']],
+      ipucu: 'Defne bir akıl istemiyor belki. Ama ne dersen, bu gece borudaki vuruşlara kadar gidecek.',
+      choices: [
+        { t: '“Babana söyle. Toplantıda aday olduğun gibi. Ayağa kalk ve söyle.”', to: 'g5t', set: 'g4_defne_soyle' },
+        { t: '“Önce Arda’ya söyle. Sonra ikiniz söylersiniz.”', to: 'g5t', set: 'g4_defne_arda' },
+        { t: '“Bir yıl daha oku, sonra karar ver. Acele etme.”', to: 'g5t', set: 'g4_defne_bekle' }] },
+
+    g5t: { set: 'kafe', on: [], lines: [
+      [N, 'Kafenin kapısında yan masadaki iki teyze seni görünce dirsekleşiyor. Biri telefonunu kaldırıp ekranı arkadaşına gösteriyor.'],
+      [N, 'Ekrandan kendi sesin geliyor. Hastane bahçesinde kaydettiğin mesaj; Nurten Teyze’nin gruplarından birinden buraya kadar gelmiş.'],
+      [N, 'Teyzelerden biri sana el sallıyor. “Sen o sesli mesajdaki misin kuzum?” diye soruyor. “Biz üç gruba ilettik, kusura bakma.”', 'k6_ses_ege'],
+      [N, 'Teyzelerden biri sana el sallıyor. “Fotoğrafçıya söyleyen sen misin kuzum?” diye soruyor. “Kırk kişiye ilettim, bilmem ki iyi mi ettim.”', 'k6_ses_alaz'],
+      [N, 'Teyzelerden biri sana el sallıyor. “Ablana kutuyu açalım diyen sen misin kuzum?” diye soruyor. “Biz de merak ettik, ne çıktı?”', 'k6_ses_selin']],
+      ipucu: 'Sözün mahalleye yayıldı. Ona sahip çıkmak ya da kaçmak, hikâyenin geri kalanında nasıl anılacağını belirler.',
+      choices: [
+        { t: '“Benim teyzeciğim. Ne dediysem arkasındayım.”', to: 'g5', set: 'g5_teyze_sahip' },
+        { t: '“Benzetmişsiniz.” Başını önüne eğip içeri gir.', to: 'g5', set: 'g5_teyze_kac' },
+        { t: 'Gül: “Lütfen dördüncü gruba iletmeyin.”', to: 'g5', set: 'g5_teyze_gul' }] },
 
     g5: { set: 'kafe', on: ['anne', 'sevim', 'selin', 'anneanne'], lines: [
       [N, 'Akşam Moda’daki kafede iki aile bir masanın etrafında. Sevim Hanım’ın kuzeninin bir otelde balo salonu var; yarı fiyatına, kasımda.'],
@@ -129,7 +164,18 @@ export const bolum7 = {
       ['anneanne', 'Kasıma kadar bu evden ne kalır bilmem. Yokuş şimdi var. Yokuşta yapın.', 'yer_otel'],
       [N, 'Sonunda düğünün yeri belli oluyor: Kuzguncuk yokuşu, anneannenin evinin önü. Altmış dokuz gün sonra.'],
       [N, 'Anneannen kalkarken sana dönüyor. “Perşembe Bülent Bey son kez geliyor” diyor. “Sözleşmeyi bir daha okuyacağız. Sen de gel.”']],
-      next: 'g6' },
+      next: 'g5c' },
+
+    g5c: { set: 'kafe', on: ['anne', 'sevim', 'selin'], lines: [
+      [N, 'Garson hesabı masaya bırakıyor. Annen ile Sevim Hanım aynı anda uzanıyor; fiş ikisinin parmaklarının arasında kalıyor.'],
+      ['sevim', 'Gülten Hanım, ayıp ediyorsunuz. Siz kız tarafısınız.'],
+      ['anne', 'Kız tarafı hesap öder Sevim Hanım. Bırakın.'],
+      [N, 'Fiş bir annenin elinden ötekine geçiyor. Garson ikisinin arasında makineyle bekliyor; Selin gözlerini kapatmış, kalem kapağını çiğniyor.']],
+      ipucu: 'Bir kafe fişi, iki ailenin kimin evinde kimin misafir olduğunu soruyor.',
+      choices: [
+        { t: 'Kartını garsona uzat: “Ben ödedim, bitti.”', to: 'g6', set: 'g5_hesap_sen' },
+        { t: 'Fişi ikiye yırt: “Yarı yarıya. Selin’in tablosuna öyle yazılsın.”', to: 'g6', set: 'g5_hesap_yari' },
+        { t: 'Bırak, ikisi kendi aralarında çözsün.', to: 'g6', set: 'g5_hesap_birak' }] },
 
     g6: { set: 'kuzguncuk', on: ['anneanne', 'turgut'], soru: 'Anneannenin evi satılacak mı?', lines: [
       [N, 'Perşembe sabahı Kuzguncuk. Bülent Bey bu sefer güneş gözlüğüsüz geliyor; teklifi biraz yükseltmiş.'],
@@ -164,20 +210,37 @@ export const bolum7 = {
       [N, 'Annen kolundan iki bileziği çıkarıp masaya koyuyor. “Düğünümde annem takmıştı” diyor. “Şimdi sırası.”', 'k7_ev_kal'],
       [N, 'Öğlen anneannenin mutfağında ilk koliyi topluyorsunuz. Anneannen fincanları gazete kâğıdına sarıyor; gazeteleri artık okuyabiliyor, o yüzden her birinde biraz duruyor.', 'k7_ev_sat'],
       [N, 'Annen pencerenin önünde duruyor. Erik ağacına bakıyor ve hiçbir şey demiyor. Baban arkasından gelip omzuna dokunuyor.', 'k7_ev_sat'],
+      [N, 'Annen kafedeki hesabı hâlâ anlatıyor: “Çocuk benim yerime ödedi. Sevim Hanım’ın yüzünü görecektin.” Sevim Hanım’ı aramış, ertesi gün onun ısmarlamasına anlaşmışlar.', 'g5_hesap_sen'],
+      [N, 'Selin’in tablosunda yeni bir sütun var: “Kim ne ödedi.” İlk satırı yırtık bir kafe fişi.', 'g5_hesap_yari'],
+      [N, 'Kafedeki hesabı sonunda Sevim Hanım ödemiş; annen bu yüzden bugün ona üç tencere dolma göndermiş. Kavga dolmayla sürüyor.', 'g5_hesap_birak'],
       ['turgut', 'Ben bunu nasıl ödeyeceğim bilmiyorum. Hepinize.'],
       [N, 'Kimse cevap vermiyor. Turgut Dayı kravatını gevşetip çıkarıyor ve masanın üstüne, eriklerin yanına koyuyor.']],
       ipucu: 'Turgut Dayı bir şey bekliyor. Bir ceza mı, bir af mı, bilmiyor.',
       choices: [
-        { t: '“Ödeyeceksin dayı. Her pazar bu bahçeyi beraber çapalayarak.”', to: 'g7', set: 'g6c_capa', guven: { aile: +1 } },
-        { t: 'Kravatı ona geri ver: “Tak bunu. Düğüne geleceksin.”', to: 'g7', set: 'g6c_kravat', guven: { aile: +1 } },
-        { t: 'Bir şey deme. Bir erik ver.', to: 'g7', set: 'g6c_erik' }] },
+        { t: '“Ödeyeceksin dayı. Her pazar bu bahçeyi beraber çapalayarak.”', to: 'g7m', set: 'g6c_capa', guven: { aile: +1 } },
+        { t: 'Kravatı ona geri ver: “Tak bunu. Düğüne geleceksin.”', to: 'g7m', set: 'g6c_kravat', guven: { aile: +1 } },
+        { t: 'Bir şey deme. Bir erik ver.', to: 'g7m', set: 'g6c_erik' }] },
+
+    g7m: { set: 'kuzguncuk', on: ['alaz'], lines: [
+      [N, 'Alaz yokuşun duvarındaki eski boyayı kazıyor; ışık ölçümü için düz bir yüzey arıyor. Boyanın altından tebeşirle yazılmış silik harfler çıkıyor.'],
+      [N, 'İki harf, bir artı ve bir yıl. “S + H. 1962.” Harflerin etrafında, çocukça çizilmiş, yarım bir kalp.'],
+      ['alaz', 'Altmış küsur yıl. Yağmur, boya, belediye. Tebeşir hâlâ duruyor. Kim bunlar?'],
+      [N, 'Saniye ve Hikmet. Anneannenle deden. Anneannen bu duvarın önünden her gün geçiyor ve bunu göremiyor.']],
+      ipucu: 'Bu duvarı kimse görmedi. Şimdi gören sensin ve ne yapacağın bir sırrı ya korur ya da birini çok mutlu eder.',
+      choices: [
+        { t: 'Alaz’a: “Bir fotoğrafını çek. Anlık olanla. Anneannemin eline vereceğim.”', to: 'g7', set: 'g7_duvar_foto' },
+        { t: 'Telefonla arayıp anneanneni hemen yokuşa çağır.', to: 'g7', set: 'g7_duvar_cagir' },
+        { t: '“Dokunma. Yağmur silmediyse biz de silmeyelim.” Üstünü bir kartonla ört.', to: 'g7', set: 'g7_duvar_ort' }] },
 
     g7: { set: 'kuzguncuk', on: ['ege', 'alaz'], lines: [
       [N, 'Öğleden sonra yokuşu ölçüyorsunuz. Yüz on dört metre. Alaz gelinin yokuşu inerken güneşin tam arkasında olacağını hesaplıyor: saat altıyı on iki geçe.'],
       [N, 'Ege ses için en tepeyi istiyor. “Ses aşağı akar” diyor. “Yukarıdan çalarsam bütün yokuş duyar?”'],
       [N, 'Yokuşun duvarında bir tebeşir parçası duruyor. Ege kenara çekilip sana bakıyor; mektubun cevabını hâlâ vermedin.', '!mektup_iade'],
       [N, 'Ege tebeşiri sana uzatıyor. “Yedi yıl önce yazamadığın kelime” diyor. “Ya da başka bir kelime.”', 'mektup_iade'],
-      [N, 'Alaz biraz ötede durup makinesini indiriyor. Bu kez çekmiyor.']],
+      [N, 'Alaz biraz ötede durup makinesini indiriyor. Bu kez çekmiyor.'],
+      [N, 'Kafedeki teyzeleri Alaz da duymuş. “Arkasındayım demişsin” diyor gülerek. “Yokuşta herkes bunu konuşuyor.”', 'g5_teyze_sahip'],
+      [N, 'Kafedeki teyzeler yokuşta da çıkıyor karşına. “Benzettik demiştin” diyorlar. “Ama bu sefer benzetmedik.”', 'g5_teyze_kac'],
+      [N, 'Ege kafedeki teyzelerin videosunu telefonunda açıp gösteriyor. “Dördüncü gruba iletilmiş” diyor. “Beşinciye de?”', 'g5_teyze_gul']],
       ipucu: 'Duvara bir kelime yazmak, yedi yıllık bir soruyu cevaplamak demek. Ya da yeni bir soru sormak.',
       choices: [
         { t: 'Duvara yaz: “Kal.”', to: 'g7b', set: 'duvar_kal', guven: { ege: +2, alaz: -1 } },
@@ -199,19 +262,28 @@ export const bolum7 = {
 
     g8: { set: 'ev', mood: 'gece', on: ['anne', 'baba'], lines: [
       [N, 'Gece eve dönüyorsun. Buzdolabında yeni kâğıt: “Altmış dokuz. Panik yok.” Babanın sargılı eliyle yazdığı belli; harfler eğri.'],
+      [N, 'Kapının önünde bir kavanoz turşu duruyor. Üstünde Hasan Efendi’nin yazısı: “Defterdeki somun için. Perşembeyi beklemedim.”', 'g0_hasan_defter'],
+      [N, 'Kapının önünde bir kavanoz turşu duruyor. Üstünde Hasan Efendi’nin yazısı: “Zafer Usta’nın günü için. Allah rahmet eylesin.”', 'g0_hasan_bedava'],
+      [N, 'Merdivende Hasan Efendi’yle karşılaşıyorsun. Bir şey demiyor ama kapıya kadar çöp poşetini senin yerine taşıyor; bu ay her akşam taşıyacak.', 'g0_hasan_cep'],
       [N, 'Karacalar Resmi’ne bir mesaj düşüyor. Selin’den. Sana yazmış, belli ki gruba değil.', 'k3_selin_kac'],
       [N, 'Selin’den bir mesaj: “Perşembe sabah onda belediyede randevu aldım. Sadece ikimiz ve şahit kardeşim. Kimse bilmesin.”', 'k3_selin_kac'],
       [N, 'Karaca ve Aydın Düğün grubuna Onur’dan bir mesaj düşüyor. Selin’e yazmış, belli ki gruba değil.', '!k3_selin_kac'],
       [N, 'Onur’dan bir mesaj: “Belediyeden randevu aldım. Perşembe sabah onda. Sadece ikimiz ve iki şahit. Seni seviyorum efendim.”', '!k3_selin_kac'],
       [N, 'Grup bir dakika susuyor. Sonra Sevim Hanım yazıyor: “Ben de geliyorum.”'],
       [N, 'Ardından anneannen. Büyük harflerle, uzun bir aradan sonra: “BEN ŞAHİT OLACAĞIM.”'],
-      [N, 'Annen mutfakta hiçbir şey demeden cam bezini eline alıyor. Sonra bırakıyor ve gülmeye başlıyor.']],
+      [N, 'Annen mutfakta hiçbir şey demeden cam bezini eline alıyor. Sonra bırakıyor ve gülmeye başlıyor.'],
+      [N, 'Anneannenden bir sesli mesaj daha geliyor, sana özel: “Fotoğrafı yastığımın altına koydum. Hikmet o gün bana tebeşir çaldı diye okuldan atılıyordu.”', 'g7_duvar_foto'],
+      [N, 'Anneannen akşamüstü yokuşa gelmiş, parmağıyla harflere dokunup gülmüştü. Şimdi sana özel bir sesli mesaj atıyor: “Hikmet’in S’si hep tersti. Sen de gördün mü?”', 'g7_duvar_cagir'],
+      [N, 'Kartonun altındaki duvarı kimse bilmiyor. Düğünden sonra anneannene göstermek için bir not yazıyorsun telefonuna: “Yokuş. Kartonun altı.”', 'g7_duvar_ort']],
       next: 'g9' },
 
     g9: { set: 'ev', mood: 'gece', on: ['arda'], son: true, lines: [
       [N, 'Gece yarısı kalorifer borusuna bir vuruluyor. Sonra iki. Sonra bir daha iki.'],
       [N, 'Arda odasından fırlayıp balkona çıkıyor. Dönüyor, kapıda sana bakıyor; yüzü kıpkırmızı.'],
       ['arda', 'İki vuruş. Kararlaştırdık. “Seni seviyorum” demek. Kimseye söyleme.'],
+      ['arda', 'Bu akşam babasına söylemiş. Hukuku. Kemal Bey yarım saat susmuş, sonra “Avukat da un yer” demiş. Defne ağlayarak gülüyormuş.', 'g4_defne_soyle'],
+      ['arda', 'Bana anlattı. Hukuku. Yarın beraber Kemal Bey’e söyleyeceğiz. Ben de yanında duracağım. Yani titreyerek.', 'g4_defne_arda'],
+      ['arda', 'Bir şey diyecekti, demedi. “Bir yıl” dedi. Neyse. Bir yıl ne ki.', 'g4_defne_bekle'],
       [N, 'Telefonun titriyor. Ege’den bir ses kaydı: dedenin gitarıyla çalınmış birkaç akor. Altında tek satır: “Perşembe görüşürüz?”']],
       gelecek: 'Perşembe sabahı belediyede bir numaratör kırk yedi gösterecek. Ve anneannen adını yazmak için kalemi eline alacak.' }
   }

@@ -61,7 +61,28 @@ export const bolum4 = {
       ['arda', 'Kemal Bey bilmiyor. Daha. Sen oyaladın onu, sağ ol.', 'kemal_oyala'],
       ['arda', 'Defne seni sevdi bu arada. “Arda’nın kardeşi iyi biri” dedi.', 'defne_tanis']],
       tepki: [{ satir: 1, secenekler: [{ t: 'İki ne demek?', y: 0, cevap: 'Bilmiyorum. Daha karar vermedik.' }, { t: '(gül)', y: 1, ifade: 'gulumse' }] }],
-      next: 'd2' },
+      next: 'd1h' },
+
+    d1h: { set: 'apartman', on: ['arda'], lines: [
+      [N, 'Akşama doğru çöpü indirirken kapıcı dairesinin önünde Hasan Efendi’yi görüyorsun. Elinde buruşmuş bir kâğıt, gözlüğü alnında.'],
+      [N, 'Kâğıt bir dilekçe. Kalorifer kazanı her gece ikide bir sesle duruyor; Hasan Efendi her gece kalkıp yeniden yakıyor. Yönetimden bir ustanın gelmesini istiyor.'],
+      [N, 'Dilekçenin yarısı karalanmış. “Ben iyi yazamam” diyor. “Akşam okuyacaklar, gülerler.”'],
+      [N, 'Merdivenden Arda sesleniyor: “Toplantıya yarım saat var, gel artık! Annem börek yaptı, kimse dokunmasın diyor!”']],
+      ipucu: 'Bir kapıcının dilekçesi toplantının en kısa maddesi olabilir. Ya da kimsenin dinlemediği madde.',
+      choices: [
+        { t: 'Dilekçeyi al, merdivende baştan temize çek.', to: 'd1i', set: 'd1_hasan_yaz' },
+        { t: '“Toplantıda sizin yerinize ben söylerim Hasan Efendi.”', to: 'd1i', set: 'd1_hasan_soz' },
+        { t: '“Kemal Bey’e verin, o halleder.” Çöpü bırakıp yukarı çık.', to: 'd1i', set: 'd1_hasan_gec' }] },
+
+    d1i: { set: 'apartman', on: ['anne', 'baba', 'kemal', 'defne'], lines: [
+      [N, 'Annen toplantıya bir tepsi börekle iniyor. “Ellerim boş gitmem” diyor. Kemal Bey’in karısı da bir tepsi börekle inmiş; aynı börek, aynı tepsi.'],
+      [N, 'İki tepsi masanın iki ucuna konuyor. Kimse ikisinden birine uzanmıyor.'],
+      [N, 'Geriye üç boş sandalye kalmış: biri babanla Kemal Bey’in arasında, biri arkada Defne’nin yanında, biri Nebahat Hanım’ın yanında, tutanak defterinin dibinde.']],
+      ipucu: 'Bir toplantıda nereye oturduğun, kimin sözünü keseceğini belirler.',
+      choices: [
+        { t: 'Babanla Kemal Bey’in arasına otur. İki börekten birer dilim al.', to: 'd2', set: 'd1_otur_orta' },
+        { t: 'Arkaya, Defne’nin yanına geç.', to: 'd2', set: 'd1_otur_defne' },
+        { t: 'Nebahat Hanım’ın yanına otur: “Tutanakta yardım edeyim mi?”', to: 'd2', set: 'd1_otur_nebahat' }] },
 
     d2: { set: 'apartman', on: ['kemal', 'baba', 'defne'], lines: [
       [N, 'Akşam sekiz. Giriş katına on iki plastik sandalye dizilmiş; dördü kırmızı, sekizi beyaz. Kırmızılar hep aynı ailelere düşüyor.'],
@@ -81,6 +102,9 @@ export const bolum4 = {
       [N, 'Nebahat Hanım deftere yazıyor: “Altlık alınacak. Bedeli üçüncü kattan.” Kemal Bey bir şey diyemiyor; bu kadar kolay biteceğini beklememiş.', 'su_altlik'],
       [N, 'Baban sana dönüp bakıyor ve bir süre düşünüyor. “Asarım” diyor. “Mandal da benden.” Beşinci katın yeni evlileri alkışlıyor.', 'su_baba'],
       [N, 'Defne arkadan öne çıkıyor. “Ben suluyorum” diyor. “Bundan sonra az sularım.” Kemal Bey kızına ilk kez şaşkın şaşkın bakıyor.', 'su_defne'],
+      [N, 'Nebahat Hanım araya bir madde ekliyor. “Kapıcımızın dilekçesi var” diyor ve senin temize çektiğin kâğıdı okuyor. Kazan ustası oybirliğiyle kabul ediliyor.', 'd1_hasan_yaz'],
+      [N, 'Elini kaldırıp Hasan Efendi’nin kazanını anlatıyorsun. Kemal Bey “Kazan da benim işim” diyor ve deftere yazdırıyor. Hasan Efendi kapıda ellerini ovuşturuyor.', 'd1_hasan_soz'],
+      [N, 'Hasan Efendi dilekçesini Kemal Bey’e uzatıyor. Kemal Bey kâğıdı katlayıp cebine koyuyor; madde gündeme hiç gelmiyor.', 'd1_hasan_gec'],
       ['kemal', 'Gündem maddesi iki: üçüncü kattan gece gürültüleri. Saat birde, ikide boruya vuruluyor. Tak, tak, tak.'],
       [N, 'Herkes üçüncü kata, yani size dönüyor. Arda sandalyesinde küçülüyor.']],
       next: 'g4kanit' },
@@ -104,6 +128,9 @@ export const bolum4 = {
       ['kemal', 'Gündem maddesi son: yönetici seçimi. Adaylar ben ve Nihat Bey. Oylar kavanoza.'],
       [N, 'Defne elini kaldırıyor: “Ben de adayım. Hukuk okuyorum, tutanakları ben düzenlerim.” Nebahat Hanım memnun memnun başını sallıyor.'],
       [N, 'Kemal Bey kızına bakıyor, sonra babana. Baban bıyığını sıvazlıyor.'],
+      [N, 'Ortada oturduğun için iki börekten de yiyorsun. Annen sana, Kemal Bey’in karısı sana bakıyor; ikisi de “Hangisi?” diye soruyor ama sesli değil.', 'd1_otur_orta'],
+      [N, 'Defne yanında fısıldıyor: “Arda’nın oyunu bende. Babamı yazacakmış, söyleme ona.” Sonra gülüyor, kendi adını yazmış.', 'd1_otur_defne'],
+      [N, 'Nebahat Hanım tutanağın kenarına senin için bir not düşüyor: “Genç, düzgün yazı.” Sonra kalemini sana veriyor; oyları sen sayacaksın.', 'd1_otur_nebahat'],
       [N, 'Nebahat Hanım sana bir kâğıt uzatıyor. Kalemi ağzında, gözü sende.']],
       ipucu: 'Bir oy, bir apartmanın on iki yılı. Kimin adını yazarsan o kapı açılır.',
       choices: [
@@ -137,7 +164,20 @@ export const bolum4 = {
       ['ege', 'Bilmiyorum. Bir gün stüdyoda birinin kaydındaki nefesi silerken kendi nefesimi duydum. Sonra bilet aldım?', 'd4_ege_neden'],
       [N, 'Ege başını sallıyor. “Düğünden sonra” diyor. “Abimin düğününü benim yüzümden kimse hatırlamasın.”', 'd4_ege_onur'],
       [N, 'Ege kalkarken senin telefonuna bir mesaj düşüyor. Turgut Dayı: “Yarın on bir. Kuzguncuk. Alıcı geliyor. Gelmezsen gelme.”']],
-      next: 'd5' },
+      next: 'd4s' },
+
+    d4s: { set: 'iskele', on: ['selin'], lines: [
+      [N, 'Pazartesi sabahı, Üsküdar vapuru. Kuzguncuk’a giderken telefonun çalıyor. Selin; saat dokuzda, iş yerinden.'],
+      ['selin', 'Perşembe randevusu onaylandı. Saat on. Nüfus cüzdanını getir, fotokopi değil, aslı.', 'k3_selin_kac'],
+      ['selin', 'Onur’a söylemedim. Sen de söyleme. Bir de… bugün dayının işine karışma. Perşembeye kadar olay istemiyorum.', 'k3_selin_kac'],
+      ['selin', 'Salon menüyü değiştirmiş. Zeytinyağlı yaprak sarma çıkmış, yerine “füzyon başlangıç” gelmiş. Ne demek bu?', 'k3_selin_dur'],
+      ['selin', 'Annem sinirden cam siliyor. Sevim Hanım füzyonu sevdi. Bugün dayının işi de var, biliyorum. Sen hangisine yetişirsin?', 'k3_selin_dur'],
+      [N, 'Vapurun arkasında bir martı simit kapmak için bir çocuğun elinin üstünde bekliyor. Kuzguncuk iskelesi göründü bile.']],
+      ipucu: 'Selin bugün kendi işini düşünüyor. Ona ne söz vereceğin, akşam sofrasında yüzüne bakışını değiştirir.',
+      choices: [
+        { t: '“Perşembe orada olacağım abla. Söz.”', to: 'd5', set: 'd4_selin_soz', if: 'k3_selin_kac' },
+        { t: '“Sarmayı ben hallederim. Salonu akşam ararım.”', to: 'd5', set: 'd4_selin_soz', if: 'k3_selin_dur' },
+        { t: '“Abla, şu an dayımla anneannem var. Sonra konuşalım mı?”', to: 'd5', set: 'd4_selin_sonra' }] },
 
     d5: { set: 'kuzguncuk', on: ['turgut', 'anneanne'], lines: [
       [N, 'Pazartesi saat on bir. Anneannenin bahçesine mavi plastik bir masa örtüsü serilmiş; Turgut Dayı sabah erkenden getirmiş.'],
@@ -146,6 +186,24 @@ export const bolum4 = {
       [N, 'Levha parmaklıkta duruyor. Bülent Bey onu fotoğraflıyor, “Güzel, resmi” diyor.', 'k2_tabela_birak'],
       [N, 'Turgut Dayı sözleşmeyi masaya koyuyor. Anneannen gözlüğünü takıyor, kâğıda uzun uzun bakıyor, sonra gözlüğünü çıkarıyor.'],
       ['turgut', 'İmzala anne. Ben her şeyi okudum. Sorun yok.'],
+      [N, 'Bülent Bey kovayı daldan indirmek için uzanıyor. Kuşlar kaçıyor; yuvanın dibinden katlanmış, sararmış bir kâğıt düşüyor.']],
+      next: 'd5y' },
+
+    d5y: { set: 'kuzguncuk', on: ['turgut', 'anneanne'], lines: [
+      [N, 'Kâğıt ayağının dibine düşüyor. Açıyorsun: çizgili bir defter yaprağı, kurşun kalemle yazılmış titrek, büyük harfler.'],
+      [N, 'Tek cümle, üç kez yazılmış. Her seferinde harfler biraz daha düzgün: “BU EV BENİM. BU EV BENİM. BU EV BENİM.”'],
+      [N, 'Kimin yazdığını bilmiyorsun. Ama yuvaya bir kuştan başka kimse uzanmaz; bir de kovayı asan.'],
+      [N, 'Bülent Bey “Ne o, tapu mu?” diye gülüyor. Anneannen uzaktan sana bakıyor, gözlüğü elinde.']],
+      ipucu: 'Bu kâğıt bir mülk belgesi değil. Ama yazan için ondan daha önemli olabilir.',
+      choices: [
+        { t: 'Kâğıdı katla, Bülent Bey görmeden cebine koy.', to: 'd5z', set: 'd5_kagit_cep' },
+        { t: 'Kâğıdı yuvaya geri koy, kovayı Bülent Bey’in elinden alıp dala as.', to: 'd5z', set: 'd5_kagit_yuva' },
+        { t: 'Kâğıdı yüksek sesle oku: “Bu ev benim.”', to: 'd5z', set: 'd5_kagit_oku' }] },
+
+    d5z: { set: 'kuzguncuk', on: ['turgut', 'anneanne'], lines: [
+      [N, 'Kâğıt cebinde, göğsüne yakın duruyor. Bülent Bey çoktan ağacı ölçmeye dönmüş.', 'd5_kagit_cep'],
+      [N, 'Kovayı dala asıyorsun. Bülent Bey omuz silkiyor. Kuşlardan biri hemen geri dönüp kovanın kenarına konuyor.', 'd5_kagit_yuva'],
+      [N, 'Bahçede bir an kimse konuşmuyor. Turgut Dayı kravatını gevşetiyor. Anneannen ise başını dikleştirip gülümsüyor, sanki biri ona alkış tutmuş.', 'd5_kagit_oku'],
       [N, 'Kahve fincanını almak için mutfağa girdiğinde Turgut Dayı’nın telefonu tezgâhta titriyor. Ekranda bir banka bildirimi: “Kefil olduğunuz krediden 4. taksit gecikmiştir.”']],
       next: 'd6' },
 
@@ -192,6 +250,9 @@ export const bolum4 = {
       [N, 'Sayfaları çeviriyorsun. Anneannen başını sallıyor ama elleri dizinde kenetli.', 'd7_atla'],
       ['anneanne', 'Bir yıldır çarşamba akşamları okula gidiyorum. Kuzguncuk İlkokulu. Halk eğitim kursu. On iki kişiyiz, ben sondan ikinciyim.'],
       ['anneanne', 'Dedeniz okurdu. Bana hep o okurdu. Kırk yıldır kimse okumadı.'],
+      [N, 'Cebindeki kâğıdı çıkarıp ona uzatıyorsun. Anneannen kâğıdı tanıyor. “İlk düzgün yazdığım cümle” diyor. “Kime göstereceğimi bilemedim, kuşlara verdim.”', 'd5_kagit_cep'],
+      [N, 'Anneannen erik ağacına bakıyor. “Kuşlar benim kâğıdımı sakladı” diyor. “Sen de geri verdin. İkiniz de iyi ettiniz.”', 'd5_kagit_yuva'],
+      [N, 'Anneannen gülümsüyor. “Bülent Bey’in yüzünü gördün mü?” diyor. “Kırk yıldır kimse benim yazdığımı yüksek sesle okumadı.”', 'd5_kagit_oku'],
       [N, 'Bahçenin kapısında Alaz duruyor. Kovayı ve içindeki yuvayı çekmiş, anlık fotoğrafı sallaya sallaya kurutuyor. Fotoğrafı sana veriyor.', 'k1_foto_alaz'],
       [N, 'Telefonun titriyor. Selin yazıyor: “Cumartesi bekârlığa veda. Organizatör sensin. Şart: kimse telefona dokunmayacak. Özellikle ben.”']],
       next: 'd7c' },
@@ -202,6 +263,8 @@ export const bolum4 = {
       [N, 'Annen kaşığını bırakıyor. “Turgut bugün beni aradı” diyor. “Ağladı. Turgut hiç ağlamaz.”', 'k4_dayi_sakla'],
       ['anne', 'Bir şey biliyorsan söyle. Annemle ilgiliyse benim de bilmem lazım.'],
       [N, 'Selin tabağının kenarına bir liste yazıyor gibi çatalıyla çizgiler çekiyor. Baban ekmeği bölüyor, yarısını sana uzatıyor.'],
+      [N, 'Selin masanın altından ayağıyla ayağına dokunuyor. Sabahki sözünü hatırlatıyor; teşekkür ediyor.', 'd4_selin_soz'],
+      [N, 'Selin sabah telefonu kapattığından beri sana tek kelime söylemedi. Tuzu bile annenden istiyor.', 'd4_selin_sonra'],
       ['baba', 'Gülten, çocuğun üstüne gitme. Ne bildiyse kendisi söyler.'],
       ['anne', 'Bu ailede herkes kendisi söyleyecek diye bekliyoruz. Kimse söylemiyor.']],
       ipucu: 'Annenin bir kardeşi, bir annesi var. Ve ikisi de bu masada değil.',
@@ -223,6 +286,9 @@ export const bolum4 = {
       [N, 'Mesajın altına kimse bir şey yazmıyor. Onur bir kalp atıyor, sonra siliyor.'],
       [N, 'Ege’den bir mesaj geliyor: “Kuzguncuk’tayım. İskelede. Sen bilen tek kişiydin.”', 'd4_ege_kal'],
       [N, 'Ege’den bir mesaj geliyor: “Kuzguncuk’tayım. İskelede. Annem öğrendi.”', '!d4_ege_kal'],
+      [N, 'Aşağıdan kazanın bir kez öksürüp sustuğunu duyuyorsun. Hasan Efendi’nin terlikleri bodrum merdiveninde şaklıyor; usta perşembe gelecekmiş.', 'd1_hasan_yaz'],
+      [N, 'Aşağıdan kazanın bir kez öksürüp sustuğunu duyuyorsun. Hasan Efendi’nin terlikleri bodrum merdiveninde şaklıyor; usta perşembe gelecekmiş.', 'd1_hasan_soz'],
+      [N, 'Aşağıdan kazanın bir kez öksürüp sustuğunu duyuyorsun. Hasan Efendi yine kalkıyor; dilekçesi hâlâ Kemal Bey’in cebinde.', 'd1_hasan_gec'],
       [N, 'Son otobüse yirmi dakika var. Selin’in vedası ise cumartesi.']],
       gelecek: 'Gece yarısı bir iskele, cumartesi bir veda gecesi. Ve Selin’in telefonu sepetin dışında kalacak.' }
   }

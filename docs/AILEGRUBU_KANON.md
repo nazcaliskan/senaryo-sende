@@ -80,6 +80,34 @@ alaz_randevu / alaz_sonra / alaz_hayir (7), konusma_duzelt / konusma_oyle / konu
 - e_satildi "Son Bayram" (buruk, yeni; ödül: Dedenin Çivisi): k7_ev_sat.
 Her sondan önce bolum10.js'te bir ep_<son> düğümü oyuncunun büyük kararlarını adıyla anar (en az üç koşullu satır).
 
+## Genişletme (2026-12, ikinci geçiş)
+2-9. bölümler 2.200 kelimenin üstüne çıkarıldı. Eklenen sahnelerin hepsi kararlı; bayrakları yalnızca kendi bölümünde
+okunur (yol testi hızlı kalsın diye sonraki bölümlere taşınmaz, güven değiştirmez). Yan karakterler anlatıcı ağzından
+konuşur (Cemil Bey, Hasan Efendi, Nebahat Hanım, Rıza Usta, Melahat Hanım, Necla Abla, Füsun Hanım, Fethi Bey, Hayriye Hanım).
+- 2: b0c Cemil Bey’in kahvesi (tuz / şeker / Turgut’un fincanı, b5’te karşılığı) · b2k Onur’un kucağına komşunun kedisi atlar
+  (b8’de Onur’un mesajı ya da yayın kaydı) · b3/b3f aile portresinde nerede durduğun (b4b’de Alaz’ın kareleri) · b3m buzdolabında
+  Halk Eğitim duyurusu “Çarşamba 19.00 · GİT” (b9) · b4m mutfakta annenle baban (b8’de annenin kalbi).
+- 3: c2r Sevim Hanım’ın ruj izi gelinlikte (c4) · c4m terzinin pedal kayışı kopar (Alaz / hırdavatçı / elde; c5k) · c5k Selin kahve
+  kokusundan kaçar, papatya ister (hamileliğin ilk izi; c9) · c6t Turgut Dayı’nın levha mesajı sana gelir (c8).
+- 4: d1h Hasan Efendi’nin kazan dilekçesi (d2b, d8) · d1i iki börek tepsisi ve oturacak sandalye (d3) · d4s vapurda Selin’in
+  telefonu: perşembe randevusu ya da füzyon menü (d7c) · d5y/d5z kuş yuvasından anneannenin “BU EV BENİM” kâğıdı düşer (d7b).
+- 5: e2t Turgut Dayı kahvaltıya simitle gelir (e7’de mesajı) · e3s gazino aynı geceye bir sünnet eğlencesine de verilmiş (e4, e6c)
+  · e3k Sevim Hanım iki anne düeti ister (e4) · e4c sünnet çocuğu Emir vestiyerde saklanır (e5b) · e6c gazinonun hesabını
+  “kaşında un olan bıyıklı bir bey” ödemiş (e8).
+- 6: f1c Kemal Bey’in arabası yokuşta durur (f2, f5k) · f2z poşetten babanın “Selin’e. Düğün sabahı.” zarfı çıkar (f4) · f2r Rıza
+  Usta koridorda suçluluk içinde (f5) · f3o Onur yanığa bakmak ister (f4b) · f5k hastane bahçesinde Kemal Bey: “Kızım sizin oğlana
+  simit taşıyor” (f9).
+- 7: g0f sabah fırının önünde Hasan Efendi’nin parası bir somuna yetmez (g8) · g4c Defne hukuku bırakmak istemiyor (g9’da Arda)
+  · g5t kafede teyzeler sesli mesajını tanır (g7) · g5c iki anne hesap fişini çekiştirir (g6c) · g7m yokuş duvarında boyanın
+  altından “S + H. 1962” çıkar (g8’de anneannenin mesajı).
+- 8: h0e anneannen sana evin anahtarını (k7_ev_sat) ya da Turgut’un ilk taksit makbuzunu (k7_ev_kal) emanet eder (h9) · h1g kırk
+  sekiz numaralı gelin Melis’in şahidi eksik (h6, h9) · h5f Füsun Hanım’ın son haftası (h6c) · h6e Ege bahçede Almanca bir telefonu
+  kapatır, ekranda “Studio Kreuzberg 23.20” (h9) · h6a Arda evlilik belgeleri panosunun önünde yakalanır (h9) · h8k anneannenin
+  “YARIN NE YAZAYIM?” mesajına ilk cevabı sen verirsin (h9).
+- 9: i0d Sevim Hanım’ın dronu (i3, i6) · i0s üç tencere sarma (i3b) · i0e nikâh akşamını kiminle geçirdiysen o seninle prova yapar
+  (i6) · i0f Fethi Bey’in titreyen elleri ve reflektör (i5’te Alaz) · i2c dedenin çivisine biri yeni bir salıncak asmış; eldivende
+  parmaklığın yeşil boyası, yani Turgut Dayı (i6) · i2m Melahat Hanım gelinliği getirir, son ilmeği kim atacak (i3).
+
 ## Ses
 Ses dosyalarına ve manifeste dokunulmadı (ücretli kayıtlar; cümle düzeyinde yeniden kullanılacak). 1. bölümde eski kayıtlı
 satırların yirmisi aynı sözlerle sahnelere yerleştirildi (Onur'un simidi, Alaz'ın minibüsü ve "makineyle evliyim"i,

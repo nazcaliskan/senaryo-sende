@@ -54,7 +54,18 @@ export const bolum2 = {
       [N, 'Annen dudaklarını büzüyor ama itiraz etmiyor. “Annem ne derse o” diyor. “Şimdilik.”', 'k2_tabela_birak'],
       [N, 'Kapı açılıyor. Anneannen saçında mavi bir tarak, yakasında eski bir broşla eşikte duruyor.'],
       ['anneanne', 'Hoş geldiniz. Ayakkabıları çıkarın, terlikler orada. Yeşil iplikli olan senin, kuzum, unutmadım.']],
-      next: 'b1' },
+      next: 'b0c' },
+
+    b0c: { set: 'kuzguncuk', on: ['anneanne', 'turgut'], lines: [
+      [N, 'Anneannen seni mutfağa çekiyor. Ocakta iki cezve var, tezgâhta bir tuzluk ve bir şekerlik yan yana duruyor.'],
+      ['anneanne', 'Cemil Bey’in kahvesini sen yap. Biz eskiden istemediğimiz misafirin kahvesine tuz atardık. Sonra bir daha gelmezdi.'],
+      [N, 'Kapı aralığından bahçe görünüyor. Cemil Bey bir metreyle erik ağacının gövdesini ölçüyor, Turgut Dayı da not alıyor.'],
+      ['anneanne', 'Ben bir şey demedim ama. Kahve senin elinden çıkacak.']],
+      ipucu: 'Bir fincan kahve bu bahçede kimin misafir, kimin ev sahibi olduğunu söyleyebilir.',
+      choices: [
+        { t: 'Cemil Bey’in fincanına bir tutam tuz at.', to: 'b1', set: 'g2_kahve_tuz' },
+        { t: 'Bol köpüklü, orta şekerli yap. Misafir misafirdir.', to: 'b1', set: 'g2_kahve_seker' },
+        { t: 'İki fincanı da tuzsuz yap, tuzluğu Turgut Dayı’nın fincanının yanına koy.', to: 'b1', set: 'g2_kahve_turgut' }] },
 
     b1: { set: 'kuzguncuk', on: ['anneanne', 'anne', 'baba', 'selin', 'turgut'], lines: [
       [N, 'Bahçede erik ağacının altına bayram masası kurulmuş. Örtüde yıllar önce dökülmüş bir kahvenin lekesi duruyor; anneannen hiç değiştirmemiş.'],
@@ -88,7 +99,19 @@ export const bolum2 = {
       [N, 'Elinde bir kutu var. Kutunun üstünde “lokum değil” yazıyor.', 'a8_ege_yaz'],
       [N, 'Elleri boş. Seninle göz göze gelince bakışını hemen yere indiriyor.', 'g1_gorudu']],
       tepki: [{ satir: 3, secenekler: [{ t: 'Hoş geldin.', y: 1, ifade: 'gulumse', cevap: 'Hoş buldum. Değil mi?' }, { t: '(başınla selam ver)', y: 0 }, { t: 'Geç kaldın.', y: -1, cevap: 'Yedi yıl mı?' }] }],
-      next: 'b3' },
+      next: 'b2k' },
+
+    b2k: { set: 'kuzguncuk', on: ['onur', 'sevim', 'anneanne'], lines: [
+      [N, 'Komşunun sarman kedisi duvardan atlıyor ve dosdoğru Onur’un kucağına yerleşiyor. Onur kıpırdamıyor.'],
+      ['onur', 'Ne tatlı efendim. Çok tatlı.'],
+      [N, 'Gözleri sulanmaya başlamış. Bir elini cebindeki mendile atıyor, öbür eliyle kediyi sevmeye devam ediyor.'],
+      ['sevim', 'Onur, kediyle bir poz! Veteriner oğlum, hayvanlar ona bayılır!'],
+      [N, 'Telefon Onur’a dönüyor. Onur hapşırığını tutmaya çalışıyor ve kulakları kıpkırmızı oluyor.']],
+      ipucu: 'Onur bir şey saklıyor ve kamera tam üstünde. Ona yardım etmek senin elinde.',
+      choices: [
+        { t: 'Kediyi Onur’un kucağından al: “Bu benim kedim, kıskanırım.”', to: 'b3', set: 'g2_onur_kedi' },
+        { t: 'Sevim Hanım’ın önüne geç: “Önce anneannemle çekin, bayram!”', to: 'b3', set: 'g2_onur_yayin' },
+        { t: 'Karışma. Onur kendi başının çaresine baksın.', to: 'b3', set: 'g2_onur_bos' }] },
 
     b3: { set: 'kuzguncuk', on: ['alaz', 'selin', 'ege'], lines: [
       [N, 'Kapıdan biri daha giriyor. Alaz, iki makinesiyle ve ter içinde. Yokuşu koşarak çıkmış.'],
@@ -96,6 +119,17 @@ export const bolum2 = {
       ['alaz', 'Ablan form doldurttu, gelmesem ayıp olurdu. Aile portresi, tablonun on ikinci satırı.', '!a4_alaz_bayram'],
       [N, 'Fethi Bey de arkasından yavaş yavaş geliyor. Titreyen eliyle bir sandalyeye tutunup oturuyor ve Alaz’a “Sen çek” diyor.', 'k1_foto_fethi'],
       [N, 'Alaz herkesi erik ağacının altına diziyor. Herkes bir yandan telefonuna bakıyor; yalnızca anneannen dosdoğru makineye bakıyor.'],
+      [N, 'Ön sırada iki boşluk kalmış: biri Ege’nin yanında, biri anneannenin yanında. Alaz da makinenin arkasından “Bir kişi bana yardım etse, reflektörü tutacak” diye sesleniyor.']],
+      ipucu: 'Bir aile fotoğrafında nerede durduğun, yıllar sonra o fotoğrafa bakan herkese bir şey söyler.',
+      choices: [
+        { t: 'Ege’nin yanına geç.', to: 'b3f', set: 'g2_foto_ege' },
+        { t: 'Anneannenin yanına otur, elini tut.', to: 'b3f', set: 'g2_foto_anneanne' },
+        { t: 'Reflektörü al, Alaz’ın yanına geç.', to: 'b3f', set: 'g2_foto_alaz' }] },
+
+    b3f: { set: 'kuzguncuk', on: ['alaz', 'anneanne', 'ege'], lines: [
+      [N, 'Ege’nin yanında durunca omzu omzuna değiyor. İkiniz de bir santim kenara çekiliyorsunuz ve yine değiyor.', 'g2_foto_ege'],
+      [N, 'Anneannen elini sıkıca tutuyor. Parmakları soğuk, yüzüğü gevşek; kameraya bakarken başparmağıyla elinin üstünü okşuyor.', 'g2_foto_anneanne'],
+      [N, 'Reflektörü tutuyorsun. Alaz “Biraz sola, biraz daha” diyor, sonra fısıldıyor: “Işık tam senin yüzüne düşüyor ama sen karede yoksun.”', 'g2_foto_alaz'],
       [N, 'Deklanşör sesi geliyor. Sonra bir daha, bir daha. Alaz makinenin ekranına bakıp kaşlarını kaldırıyor.'],
       [N, 'Fotoğraftan sonra anneannen seni kolundan çekiyor. “Alt kattan kolonyayı getir” diyor. “Dedenin odasında. Merdivenlere dikkat.”']],
       next: 'g2ara' },
@@ -113,8 +147,19 @@ export const bolum2 = {
           { yer: 'afis', ad: 'Eski afiş', bos: true, t: 'Eski bir konser afişi. Altında küçük harflerle “Hikmet, ikinci gitar” yazıyor.' }],
         sonucMetni: { tamam: 'Kolonyayı aldın. Mavi defteri de gördün ama kimseye söylemedin.', eksik: 'Yukarıdan annen sesleniyor. Kolonyayı kapıp çıkıyorsun.' } },
       choices: [
-        { t: 'Kolonyayı ve mavi defteri buldun.', to: 'b4', sonuc: 'tamam', adim: 'a2_esik.defter', set: 'g2_defter' },
-        { t: 'Kolonyayı buldun.', to: 'b4', set: 'g2_kolonya' }] },
+        { t: 'Kolonyayı ve mavi defteri buldun.', to: 'b3m', sonuc: 'tamam', adim: 'a2_esik.defter', set: 'g2_defter' },
+        { t: 'Kolonyayı buldun.', to: 'b3m', set: 'g2_kolonya' }] },
+
+    b3m: { set: 'kuzguncuk', on: ['anneanne'], lines: [
+      [N, 'Kolonyayı mutfağa bırakırken buzdolabında bir kâğıt gözüne çarpıyor. Mıknatısın altında, takvimin arkasına yarı saklanmış.'],
+      [N, 'Halk Eğitim Merkezi’nin bir duyurusu. Bir satırın etrafına kırmızı kalemle üç kez daire çizilmiş: “Çarşamba, 19.00.”'],
+      [N, 'Satırın ne olduğu yazmıyor; kâğıdın üst yarısı yırtılmış. Alttaki boşluğa biri titrek, büyük harflerle “GİT” yazmış.'],
+      [N, 'Bahçeden anneannenin sesi geliyor: “Kuzum, kolonya bulunmadı mı?”']],
+      ipucu: 'Kâğıdı birisi hem saklamış hem de her gün göreceği yere asmış.',
+      choices: [
+        { t: 'Kâğıdın fotoğrafını çek, sonra yerine as.', to: 'b4', set: 'g2_bros_foto' },
+        { t: 'Kâğıdı alıp bahçeye götür: “Anneanne, bu ne?”', to: 'b4', set: 'g2_bros_sor' },
+        { t: 'Takvimi kâğıdın üstüne iyice çek. Kimse görmesin.', to: 'b4', set: 'g2_bros_sakla' }] },
 
     b4: { set: 'kuzguncuk', on: ['anneanne', 'turgut', 'sevim'], lines: [
       [N, 'Yukarıda okey masası kurulmuş. Anneannen, Turgut Dayı, Sevim Hanım ve sen.'],
@@ -135,7 +180,8 @@ export const bolum2 = {
       [N, 'Anneannen kazanıyor, her zamanki gibi. Turgut Dayı taşlarını masaya fırlatıyor.', 'hile_sus'],
       [N, 'Masadan kalktığında Alaz yanına geliyor. Makinenin ekranını sana doğru çeviriyor.'],
       ['alaz', 'Dört karede de aynı şey var. Bak.'],
-      [N, 'Dört aile portresinin dördünde de Ege sana bakıyor. Sen ise dördünde de Alaz’ın makinesine bakıyorsun.'],
+      [N, 'Dört aile portresinin dördünde de Ege sana bakıyor. Sen ise dördünde de Alaz’ın makinesine bakıyorsun.', '!g2_foto_alaz'],
+      [N, 'Dört karenin hiçbirinde yoksun. Ama dördünde de Ege kadrajın dışına, reflektörün tuttuğu yere bakıyor.', 'g2_foto_alaz'],
       ['alaz', 'Sözleşmenin on dördüncü maddesi aile bireylerini kapsıyor. Damadın kardeşi de aile sayılır mı? Hukuken soruyorum.']],
       next: 'b4t' },
 
@@ -161,10 +207,26 @@ export const bolum2 = {
       [N, 'Arda bunu söyler söylemez dilini ısırıyor. Defne’nin adını yüksek sesle ilk kez söylüyor.'],
       [N, 'Annen mutfak penceresinden bakıyor. Duydu mu duymadı mı, anlamak imkânsız.', 'arda_koz'],
       [N, 'Arda sana yalvaran gözlerle bakıyor. Sen de ona hafifçe başını sallıyorsun.', '!arda_koz']],
-      next: 'b5' },
+      next: 'b4m' },
+
+    b4m: { set: 'kuzguncuk', on: ['anne', 'baba'], lines: [
+      [N, 'Mutfakta annen bulaşık yıkıyor, baban kurulamak için havluyu almış. Aynı tezgâhın iki ucundalar.'],
+      [N, 'Annen bir tabağı babana uzatıyor ama bırakmıyor. Baban tabağı çekiyor, annen bırakmıyor.', 'k1_baba_soyle'],
+      ['anne', 'Kırk yıl önce kapanan fırını açmak için bana sormadın. Ben neymişim bu evde?', 'k1_baba_soyle'],
+      [N, 'Annen bir tabağı babana uzatıyor. “Bu sabah gruba ne attın da sildin?” diyor. “Bir daha soruyorum Nihat.”', 'k1_baba_ort'],
+      [N, 'Baban havluyla aynı tabağı üçüncü kez kuruluyor. Sana bakıyor.'],
+      ['baba', 'Çocuk bir şey bilmez Gülten.']],
+      ipucu: 'İki kişi aynı tezgâhta ama ayrı yerlerde duruyor. Araya girersen birinin tarafını tutmuş olursun.',
+      choices: [
+        { t: 'Babanın elinden havluyu al: “Baba, sen anlat. Ben kurularım.”', to: 'b5', set: 'g2_mutfak_anlat' },
+        { t: 'Annene: “Babam bunu senin için yaptı anne. Dedemin fırını.”', to: 'b5', set: 'g2_mutfak_savun' },
+        { t: 'Bir bardak su al, hiçbir şey duymamış gibi çık.', to: 'b5', set: 'g2_mutfak_cik' }] },
 
     b5: { set: 'kuzguncuk', on: ['turgut', 'anneanne', 'anne'], lines: [
       [N, 'Akşam üstü Cemil Bey gitmek için kalkıyor. Kapıda Turgut Dayı’nın kulağına bir şey fısıldıyor.'],
+      [N, 'Cemil Bey kahvesinin yarısını saksıya dökmüş. Giderken dudaklarını mendille siliyor; anneannen ona en tatlı gülümsemesiyle el sallıyor.', 'g2_kahve_tuz'],
+      [N, 'Cemil Bey kahvesini sonuna kadar içmiş, fincanı kapatıp falına bakılmasını istiyor. Anneannen fincana bakıp “Yol görünüyor” diyor. “Senin yolun.”', 'g2_kahve_seker'],
+      [N, 'Turgut Dayı tuzluğu görmüş. Fincanını eline alıp bir an tuzluğa, bir an sana bakmış; sonra kahvesini tek yudumda içmiş.', 'g2_kahve_turgut'],
       ['turgut', 'Pazartesi saat on birde alıcı geliyor anne. Müteahhit. Bir bakacak, o kadar.'],
       ['anneanne', 'Bakacak. Neye bakacak? Erik ağacına mı?'],
       [N, 'Annen bir şey söyleyecek gibi oluyor, sonra vazgeçip masadaki bardakları toplamaya başlıyor. Bardaklar zaten temiz.'],
@@ -240,6 +302,9 @@ export const bolum2 = {
       ['anneanne', 'Gelsene. Ayakta durma. Bu merdivenler bana artık bir çukur gibi görünüyor, sana nasıl görünüyor bilmem.'],
       [N, 'Mutfak masasının üstünde bir şey var ama anneannen önce davranıp üstüne bir bayram örtüsü örtüyor. Örtünün altından mavi bir köşe görünüyor.'],
       [N, 'Kolonya şişesini çıkarıp avucuna döküyor, sonra senin avucuna. Dedenin kolonyası; tütün kokuyor.'],
+      [N, 'Buzdolabındaki kâğıt yerinde yok. Gündüz bahçede sorduğunda anneannen “Muhtarlığın kâğıdı” demiş, kâğıdı önlüğünün cebine sokmuştu.', 'g2_bros_sor'],
+      [N, 'Telefonundaki fotoğrafta “Çarşamba, 19.00” hâlâ duruyor. Anneannen buzdolabına bakıyor, sonra sana; kâğıdın yerinin değiştiğini fark etmiş.', 'g2_bros_foto'],
+      [N, 'Buzdolabındaki takvim gündüz bıraktığın gibi duruyor. Anneannen takvimi düzeltirken altındaki kâğıda dokunuyor ve sana bakıp bir şey demiyor.', 'g2_bros_sakla'],
       ['anneanne', 'Turgut evi satsın istiyor. Ben de bazen istiyorum. Sonra bahçeye çıkıyorum, istemiyorum.'],
       [N, 'Masanın altında elleri birbirini ovuşturuyor. Bir şey söylemeni bekliyor ama ne söyleyeceğini sana bırakıyor.']],
       ipucu: 'Anneannen bir cevap istemiyor belki. Belki yalnızca biri kalsın istiyor.',
@@ -252,12 +317,18 @@ export const bolum2 = {
       [N, 'Divanda kolonya kokan bir yorganın altına giriyorsun. Anneannen ışığı söndürmeden önce bir süre kapıda durup sana bakıyor.', 'b9_kal'],
       [N, 'Anneannen elini yanağına koyuyor. “Biliyorum” diyor. “Hep tek elini verirsin ama verirsin.”', 'b9_yanindayim'],
       [N, 'Anneannen örtüyü daha sıkı çekiyor. “Bir gün” diyor. “O da bir gün.” Gülümsüyor ama gözleri gülmüyor.', 'b9_defter_sor'],
+      [N, 'Onur’dan bir mesaj geliyor: “Kedi için teşekkür ederim efendim. Siz anlamadınız ama yine de.”', 'g2_onur_kedi'],
+      [N, 'Sevim Hanım’ın yayınının kaydı gruba düşüyor. Onur kayıtta hiç yok; anneannen on dakika boyunca yayının yıldızı. Onur kayda bir gül atıyor.', 'g2_onur_yayin'],
+      [N, 'Sevim Hanım’ın yayınının kaydı gruba düşüyor. Onur’un kıpkırmızı gözleri tam ortada; altına “Oğlum duygusallaştı, bayram!” yazılmış.', 'g2_onur_bos'],
       [N, 'Gece yarısına doğru aile grubuna Turgut Dayı’dan bir mesaj düşüyor: “Pazartesi on birde alıcıyla görüşme. Herkes orada olsun. Paylaşmayan kalmasın.”'],
       [N, 'Mesajın altına kimse bir şey yazmıyor. Sonra anneannenden bir sesli mesaj geliyor. Bir saniye sürüyor.'],
       [N, 'Dinliyorsun. Tek kelime: “Hayır.”'],
       [N, 'Parmaklıktaki levha yerinde değil. Turgut Dayı onu ceketinin altında götürdü.', 'k2_tabela_sok'],
       [N, 'Parmaklıktaki levha hâlâ orada. Rüzgâr esince mandal çıtırdıyor.', 'k2_tabela_birak'],
-      [N, 'Bir dakika sonra grupta bir kalp beliriyor. Babandan. Hayatında ilk kez gruba kalp atıyor.']],
+      [N, 'Bir dakika sonra grupta bir kalp beliriyor. Babandan. Hayatında ilk kez gruba kalp atıyor.'],
+      [N, 'Annen kalbin altına bir şey yazmıyor ama dakikalar sonra o da bir kalp atıyor. Mutfakta havluyu babana bıraktığın an aklına geliyor.', 'g2_mutfak_anlat'],
+      [N, 'Annen yazıyor: “Dedenin fırını. Biliyorum.” Sonra siliyor. Ama sen okudun.', 'g2_mutfak_savun'],
+      [N, 'Annen kalbe hiçbir şey yazmıyor. Mutfakta duymamış gibi çıktığın an hâlâ aklında.', 'g2_mutfak_cik']],
       gelecek: 'Ertesi gün Moda’da gelinlik provası var. Annen dünürüyle kavga etmemeye yemin etti ve bu yemin öğlene kadar dayanmayacak.' }
   }
 };
