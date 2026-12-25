@@ -90,12 +90,29 @@ export const bolum5 = {
           { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının kenarında toplu iğneler var. Biri çorabının içinden ayağına batıyor.' }],
         sonucMetni: { tamam: 'Telefonun ekranı kararıyor. Mesaj orada, gönderilmemiş, bekliyor. Sahanlıktan terlik sesi geliyor.', eksik: 'Sahanlıktan terlik sesi geliyor. Teyze elinde mama paketiyle dönüyor.' } },
       choices: [
-        { t: 'Teyzenin göndermediği mesajı gördün.', to: 'e2', sonuc: 'tamam', set: 'g5_teyze_mesaj', adim: 'd5_baran.teyze' },
-        { t: 'Salonda bir şey bulamadın.', to: 'e2', set: 'g5_salon_bos' }] },
+        { t: 'Teyzenin göndermediği mesajı gördün.', to: 'e1x', sonuc: 'tamam', set: 'g5_teyze_mesaj', adim: 'd5_baran.teyze' },
+        { t: 'Salonda bir şey bulamadın.', to: 'e1x', set: 'g5_salon_bos' }] },
+
+    e1x: { set: 'kafe', mood: 'kafe', on: [], lines: [
+      [N, 'Öğlen Kurtuluş’taki pastanenin arka kapısındasın. Un çuvalları kapının önüne dizilmiş, içeriden fırının uğultusu geliyor.'],
+      [N, 'Usta Arşak kapıyı açıyor; yetmişlerinde, kollarına kadar un. Seni tepeden tırnağa süzüyor: “Ha, demek bu.”'],
+      [N, '“Baran tepsiyi bitirmeden çıkmaz. Sen de boş durma. Yıka elini, gel.” Önüne bir tepsi hamur bezesi, bir kâse de peynir koyuyor.'],
+      [N, 'Arşak Usta bir bezeyi avucunda açıp peyniri koyuyor, kenarlarını üç hareketle kapatıyor. Sonra sana bakıp bekliyor.']],
+      soru: 'Arşak Usta bekliyor. Poğaçaları nasıl kapatıyorsun?',
+      ipucu: 'Bir ustanın tezgâhında ne yaptığın, çırağına nasıl bakacağını değiştirir.',
+      choices: [
+        { t: 'Ustayı taklit et, üç hareketle kapat.', to: 'e1y', set: 'v5_hamur_duzgun' },
+        { t: 'Kenarlarını kalp gibi kıvır.', to: 'e1y', set: 'v5_hamur_kalp' },
+        { t: '“Usta, ben çevirmenim. Hamurdan anlamam.”', to: 'e1y', set: 'v5_hamur_yok' }] },
+
+    e1y: { set: 'kafe', mood: 'kafe', on: [], lines: [
+      [N, 'İlk üçü yamuk, dördüncüsü düzgün çıkıyor. Arşak Usta tek kelime etmeden tepsini fırının alt rafına sürüyor. Bu, ondan bir madalya.', 'v5_hamur_duzgun'],
+      [N, 'Arşak Usta kalp biçimli poğaçaya uzun uzun bakıyor. “Bunu satamam” diyor. “Ama yakarım.” Tepsiyi fırına sürüyor.', 'v5_hamur_kalp'],
+      [N, 'Arşak Usta omuz silkiyor. “Kırk yıl önce ben de öyle derdim” diyor. Hamuru senin önünden alıp kendisi kapatmaya devam ediyor.', 'v5_hamur_yok'],
+      [N, 'Sonra içeri sesleniyor: “Baran! Misafirin un yedi, çık artık!”']],
+      next: 'e2' },
 
     e2: { set: 'kafe', mood: 'kafe', on: ['baran'], lines: [
-      [N, 'Öğlen Kurtuluş’taki pastanenin arka kapısındasın. Un çuvalları kapının önüne dizilmiş, içeriden fırının uğultusu geliyor.'],
-      [N, 'Usta Arşak kapıyı açıyor; yetmişlerinde, kollarına kadar un. Seni tepeden tırnağa süzüyor: “Ha, demek bu.” Sonra içeri sesleniyor: “Baran!”'],
       [N, 'Baran önlüğüyle çıkıyor. Gözlerinin altı her zamankinden mor. Seni görünce bir an duruyor.'],
       ['baran', 'Grupta yazdığını gördüm. Kimse benim için öyle bir şey yazmamıştı.', 'k5_baran_savun'],
       ['baran', 'Sormaya geldin. Haklısın. İki yıldır sorulmayı bekliyordum zaten.', 'k5_baran_sor'],
@@ -197,10 +214,30 @@ export const bolum5 = {
       [N, 'Baran başını sallıyor. “Önce bina” diyor. “Ama merdiven de binanın içinde, unutma.”', 'flort_bina'],
       [N, 'Akşam yedi. Arka bahçede olağanüstü toplantı var; Tuncay Bey davet edildi ama “özel mesele” deyip gelmedi.'],
       [N, 'Haldun balkondan bir uzatma kablosuyla lamba sarkıtmış. Dut ağacının altına sandalyeler dizilmiş, Gülşen çay dağıtıyor.'],
+      [N, 'Gülşen çayını uzatırken “Sen o kâğıdı imzalamıştın, değil mi?” diye soruyor. Cevap beklemeden öbür sandalyeye geçiyor.', 'k1_niyet_imza'],
+      [N, 'Gülşen çayını uzatırken “İmzalamayan tek sen değilsin artık” diye fısıldıyor ve göz kırpıyor.', 'k1_niyet_ret'],
       [N, 'Necati Bey en önde oturuyor, Yönetim Defteri dizinde. Sana başıyla selam veriyor.', 'k3_necati_yardim'],
       [N, 'Necati Bey en arkada, bahçe kapısının yanında ayakta duruyor. Oturmuyor.', 'k3_necati_birak'],
       [N, 'Hayriye Teyze taburesinde, elinde sararmış bir zarf var. Zarfın üstünde mürekkeple “1971” yazıyor.'],
       ['hayriye', 'Bu zarfı elli beş yıldır açmadım. Bu akşam açıyorum. Herkes dinlesin, sonra kimse bana bir şey sormasın.']],
+      next: 'e5s' },
+
+    e5s: { set: 'bahce', mood: 'gece', on: ['hayriye', 'haldun'], lines: [
+      [N, 'Teyze zarfın ağzına parmağını sokarken 2 numaranın penceresinden bir hoparlör patlıyor. Tıp öğrencileri sınav çalışıyor; bas sesi dut yapraklarını titretiyor.'],
+      ['haldun', 'Şimdi mi? Elli beş yıllık zarf açılıyor, bunlar şimdi mi?'],
+      [N, 'Hayriye Teyze zarfı dizine bırakıyor. Kimseye bakmadan bekliyor; o beklerse bahçe de bekler.']],
+      soru: 'Müzik toplantıyı bastırıyor. Ne yapıyorsun?',
+      ipucu: 'Bu binada oyu olmayanlar da yaşıyor. Onlara nasıl seslendiğin, ne söyleyeceklerini belirler.',
+      choices: [
+        { t: 'Pencereye seslen: “Aşağı gelin, sizin de binanız.”', to: 'e5t', set: 'v5_ogrenci_davet' },
+        { t: 'Kapılarını çal: “Yarım saat kısar mısınız?”', to: 'e5t', set: 'v5_ogrenci_kis' },
+        { t: 'Haldun’a bırak.', to: 'e5t', set: 'v5_ogrenci_haldun' }] },
+
+    e5t: { set: 'bahce', mood: 'gece', on: ['hayriye', 'haldun'], lines: [
+      [N, 'Müzik kesiliyor. Bir dakika sonra üç öğrenci ellerinde ders kitaplarıyla bahçeye iniyor ve dut ağacının dibine, yere oturuyor.', 'v5_ogrenci_davet'],
+      [N, 'Kapıyı gözlüklü bir kız açıyor, özür dileyip müziği kısıyor. Kapıyı kapatmadan önce “Ne konuşuluyor?” diye soruyor; “Bina” diyorsun.', 'v5_ogrenci_kis'],
+      [N, 'Haldun pencereye bir taksici gibi bağırıyor. Müzik önce daha da yükseliyor, sonra birden susuyor. Pencereden bir el “Pardon” diye sallanıyor.', 'v5_ogrenci_haldun'],
+      ['hayriye', 'Tamam. Şimdi bahçe benim.']],
       next: 'e5b' },
 
     e5b: { set: 'bahce', mood: 'gece', on: ['hayriye', 'gulsen', 'haldun'], lines: [
@@ -230,6 +267,7 @@ export const bolum5 = {
       next: 'e6_t' },
 
     e6_t: { set: 'bahce', mood: 'gece', on: ['hayriye', 'gulsen', 'haldun'], lines: [
+      [N, 'Dut ağacının dibindeki öğrencilerden biri, gözlüklü bir kız, kalkarken sana dönüyor. “Girişteki kâğıdın altına biri ‘Biz de riskliyiz’ yazmış” diyor. “Kim yazdıysa bizim yerimize de yazmış. Oyumuz yok, ama riskimiz var.”', 'v5_ogrenci_davet'],
       [N, 'Toplantı dağılırken Necati Bey yanına geliyor, sesini alçaltıyor: “Bir dakika gelir misin? Defteri getireceğim.”']],
       next: 'e7' },
 
@@ -257,6 +295,8 @@ export const bolum5 = {
 
     e8b: { set: 'apartman', mood: 'safak', on: ['baran'], lines: [
       ['baran', 'Teyzeye uğradım. Kapısı açıktı. Kahvaltıyı onda yaptım, sana da artırdım.'],
+      ['baran', 'Bir de bu var. Arşak Usta senin tepsini ayrı pişirmiş. “Çırağa ver, yarın yine gelsin” dedi.', 'v5_hamur_duzgun'],
+      ['baran', 'Bir de bu var. Kalp biçimli, yanmış. Arşak Usta “Bunu sen götür, ben utanırım” dedi.', 'v5_hamur_kalp'],
       ['baran', 'Bana “yavrum” dedi. Annemden sonra kimse dememişti. Ağlamadım. Ama az kaldı.', 'teyze_davet'],
       [N, 'Poşette iki açma, bir de katlanmış bir kâğıt var. Kâğıtta kurşun kalemle yedi basamaklı bir merdiven çizilmiş.'],
       ['baran', 'Babam dün gece yazdı. “Artık saklanmana gerek yok” diyor. Ben saklanmıyordum ki. Ya da saklanıyordum, bilmiyorum.'],
@@ -298,6 +338,7 @@ export const bolum5 = {
       [N, 'Zarf masada kalıyor. Gece boyunca altyazı çeviriyorsun; dizide biri “Bu evden çıkmam” diye bağırıyor.', 'v5_birak'],
       [N, 'Telefona bir mesaj daha düşüyor, Tuncay Bey’den: “Kâğıdımız duruyor, değil mi? Yarın görüşürüz.”', 'k4_rusvet_kabul'],
       [N, 'Telefonundaki kaydı bir kez daha dinliyorsun. Tuncay Bey’in sesi: “Sana özel. Kimse bilmeyecek.”', 'k4_rusvet_kayit'],
+      [N, 'Gruba bilinmeyen bir numaradan mesaj düşüyor: “Bahçeye çağırdığınız için teşekkürler. 2 numaranın kiracıları. Kitap okurken sizi dinledik.” Necati Bey numarayı gruba kaydediyor: “Öğrenciler.”', 'v5_ogrenci_davet'],
       [N, 'Telefona bir mesaj düşüyor, Tuncay Bey’den: “Ablan yarın imzalarsa ortağız. Sen de gel, aile toplantısı olsun.”']],
       gelecek: 'Sabah onda noterin bekleme salonunda plastik bir çiçek var. Ablanın çantasında da bir avukatın kartı.' }
   }

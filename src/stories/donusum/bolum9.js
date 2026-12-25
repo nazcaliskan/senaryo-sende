@@ -101,6 +101,23 @@ export const bolum9 = {
       [N, 'Kapı açık kalmış. Hayriye Teyze eşikte duruyor, elinde dantel bir örtü daha.'],
       ['hayriye', 'O makine benim gençlik makinemdi. Annene ben verdim, evlenince. Şimdi sana gidiyor. Bu örtü de onunla gitsin, kızım.'],
       [N, 'Teyze ablana “kızım” diyor. Ablan örtüyü alıyor, ne diyeceğini bilemiyor, teyzeye sarılıyor.']],
+      next: 'i1x' },
+
+    i1x: { set: 'sokak', mood: 'sokak', on: [], lines: [
+      [N, 'Öğleye doğru bakkal Şükrü merdivenin dibinden sesleniyor. Elinde kenarları kıvrılmış, yağlı bir veresiye defteri var.'],
+      [N, '“Kapatıyorum ben de” diyor. “Defteri temizlemem lazım. Annenin bir sayfası var; on dört aydır açamadım.”'],
+      [N, 'Sayfada annenin yazısıyla değil, Şükrü’nün iri harfleriyle bir liste: “Saadet Hanım: bir ekmek, yarım kilo şeker, Necati Bey’e tansiyon ilacı.” Altında: “37 lira. Sonra öder.”']],
+      soru: 'Annenin bakkalda otuz yedi lira borcu kalmış. Ne yapıyorsun?',
+      ipucu: 'Bir veresiye sayfası, bir komşuluğun son satırı olabilir.',
+      choices: [
+        { t: 'Otuz yedi lirayı say, sayfayı kapat.', to: 'i1y', set: 'v9_veresiye_ode' },
+        { t: '“Sayfayı bana verir misin Şükrü Abi?”', to: 'i1y', set: 'v9_veresiye_sayfa' },
+        { t: '“Necati Bey’in ilacı mı? Annem ona da mı alırdı?”', to: 'i1y', set: 'v9_veresiye_sor' }] },
+
+    i1y: { set: 'sokak', mood: 'sokak', on: [], lines: [
+      [N, 'Şükrü parayı alıyor, sayfanın üstüne kalemiyle büyük bir çarpı atıyor. Sonra çarpının yanına “Kapandı. Allah rahmet eylesin” yazıyor.', 'v9_veresiye_ode'],
+      [N, 'Şükrü sayfayı dikkatle defterden koparıp uzatıyor. “Borç da hatıra” diyor. “Ama ödersen daha iyi hatıra.” Sayfa cebinde, parası tezgâhta.', 'v9_veresiye_sayfa'],
+      [N, 'Şükrü başını sallıyor. “Her ay” diyor. “Necati Abi’ye söyleme dedi. Adam utanır.” Parayı almıyor; sayfayı kapatıp defteri koltuğunun altına sıkıştırıyor.', 'v9_veresiye_sor']],
       next: 'i2' },
 
     i2: { set: 'apartman', mood: 'apartman', on: ['haldun', 'gulsen'], lines: [
@@ -144,14 +161,32 @@ export const bolum9 = {
       [N, 'İkisi de sana bakıyor. Girişteki belediye kâğıdının altındaki kurşun kalem yazı aklına geliyor.']],
       ipucu: 'Grubun adı yeni binada her sabah ekrana düşecek. Ne koyduğun, binanın kendini nasıl gördüğünü söyleyecek.',
       choices: [
-        { t: '“Nilüfer Yeniden.”', to: 'i3', set: 'grup_yeniden' },
-        { t: '“Biz de Riskliyiz.”', to: 'i3', set: 'grup_riskli', guven: { komsu: +1 } },
-        { t: '“Saç Bitirme Kooperatifi.”', to: 'i3', set: 'grup_sac' }] },
+        { t: '“Nilüfer Yeniden.”', to: 'i2x', set: 'grup_yeniden' },
+        { t: '“Biz de Riskliyiz.”', to: 'i2x', set: 'grup_riskli', guven: { komsu: +1 } },
+        { t: '“Saç Bitirme Kooperatifi.”', to: 'i2x', set: 'grup_sac' }] },
 
-    i3: { set: 'bahce', mood: 'gece', on: ['hayriye', 'gulsen', 'haldun', 'necati'], lines: [
+    i2x: { set: 'apartman', mood: 'apartman', on: ['hayriye'], lines: [
       [N, 'Necati Bey grubun adını değiştiriyor. Doğan Bey anında yazıyor: “NİLÜFER YENİDEN! GÜZEL!”', 'grup_yeniden'],
       [N, 'Necati Bey bir an duraksıyor, sonra yazıyor. Grubun yeni adı ekranda beliriyor; Gülşen alkışlıyor.', 'grup_riskli'],
       [N, 'Necati Bey iç çekip yazıyor. Doğan Bey büyük harflerle soruyor: “BEN DE Mİ DAHİLİM?” Gülşen “Sen en başta” diyor.', 'grup_sac'],
+      [N, 'Akşam altı. Mutfakta musluk bir hırıldıyor ve kuruyor. Su gece yarısı kesilecekti; altı saat erken kesilmiş.'],
+      [N, 'Aşağıdan teyzenin sesi geliyor: dolmaların yarısı ocakta, yarısı tepside, pirinç daha ıslanmamış.'],
+      ['hayriye', 'Yavrum! Su yok! Kırk sene bu binada dolma yaptım, bir kere su kesilmedi. Bugün mü?']],
+      soru: 'Su erken kesildi. Ne yapıyorsun?',
+      ipucu: 'Son sofra bir tencere suya bakıyor. Kime koştuğun, akşamın havasını belirler.',
+      choices: [
+        { t: '2 numaranın kapısını çal, öğrencilerin bidonlarını iste.', to: 'i2y', set: 'v9_su_ogrenci' },
+        { t: 'Haldun’la taksiye atla, parktaki çeşmeden su taşı.', to: 'i2y', set: 'v9_su_cesme' },
+        { t: 'Belediyeyi ara, şikâyet et.', to: 'i2y', set: 'v9_su_belediye' }] },
+
+    i2y: { set: 'apartman', mood: 'apartman', on: ['hayriye'], lines: [
+      [N, 'Öğrenciler dört bidonla iniyor; sınav haftası için doldurdukları sular. Biri teyzenin pirincini yıkarken “Anatomi bitti, dolma başladı” diyor.', 'v9_su_ogrenci'],
+      [N, 'Haldun taksiyi çeşmenin dibine yanaştırıyor. On iki şişe dolduruyorsunuz; taksimetreyi açmıyor. Dönüşte bagajdan su sızıyor, Haldun “Kurur” diyor.', 'v9_su_cesme'],
+      [N, 'Belediyenin hattında yirmi dakika bekliyorsun; arka planda aynı müzik. Sonunda biri açıp “Kentsel dönüşüm kapsamında planlı kesinti” diyor. Teyze bu arada komşulardan su toplamış bile.', 'v9_su_belediye'],
+      [N, 'Dolmalar yetişiyor. Teyze son tencerenin kapağını kapatıp terini siliyor.']],
+      next: 'i3' },
+
+    i3: { set: 'bahce', mood: 'gece', on: ['hayriye', 'gulsen', 'haldun', 'necati'], lines: [
       [N, 'Necati Bey defterin yeni bir sayfasına yazıyor: “Aday: 5 numara. Yardımcı: N.A.” Altını bir kez çiziyor.', 'k9_aday_ol'],
       [N, 'Necati Bey defterin yeni bir sayfasına yazıyor: “Aday: Gülşen Kaya.” Sonra düzeltiyor: “Gülşen Yılmaz Kaya.”', 'k9_aday_gulsen'],
       [N, 'Necati Bey başını sallıyor. Defterin kapağını açıp herkesin görebileceği şekilde sehpaya bırakıyor.', 'k9_aday_necati'],
@@ -278,6 +313,7 @@ export const bolum9 = {
       [N, 'Gece kaldırımda geçiyor. Kimse içeri girmiyor; girilecek bir içerisi kalmadı.'],
       [N, 'Doğan Bey gitarı akort ediyor, bu sefer doğru. Muhtar teyzenin kucağından inip kaldırımın ortasında uyuyor.'],
       [N, 'Saat üçte Şükrü kepengi tamamen indiriyor, sonra geri dönüp bir termos çay bırakıyor.'],
+      [N, 'Termosun yanına bir de katlanmış kâğıt koyuyor: annenin veresiye sayfası, çarpısıyla. “Sende dursun” diyor.', 'v9_veresiye_ode'],
       [N, 'Sabah 07.50. Sokağın başında iki kamyon beliriyor, arkalarında siyah bir araba.'],
       [N, 'Kaldırımda insanlar birer birer doğruluyor. Teyze taburesinden kalkmıyor; Muhtar kucağında, gözleri açık.'],
       [N, 'Tuncay Bey arabadan iniyor. Gece uyumamış; kravatı yok, ceketi koluna asılı.'],

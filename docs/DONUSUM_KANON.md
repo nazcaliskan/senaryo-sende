@@ -118,3 +118,26 @@ kararlarını aynı güven durumundaki öbür yollarla birleştirip budamasın d
 Kelime: 1. 2.330, 2. 2.110, 3. 2.200, 4. 2.180, 5. 2.060, 6. 2.050, 7. 1.940, 8. 1.920, 9. 1.960, 10. 2.730.
 Her bölümde 12-16 karar, 2 büyük karar, 2 mini oyun ve bir süreli karar. 7-9. bölümlere ikinci turda sahneler eklendi
 (Tuncay Bey'in teyzenin pantolonu, Tuncay'ın koridordaki ricası, son poğaça, grubun adı, Melek Teyze'nin içli köftesi, Haldun'un zarfı).
+
+## Genişletme turu (2026-12, 5-9. bölümler)
+Yeni sahnelerin bayrakları (v5_..v9_) yalnızca kendi bölümlerinde okunur; güven değiştirmezler.
+- 5: e1x-y Arşak Usta seni tezgâha koyar, poğaça kapatırsın (v5_hamur_duzgun / kalp / yok; pazar sabahı Baran poşette senin
+  poğaçanı getirir). Bahçede Gülşen niyet kâğıdını anar (k1_niyet_imza / k1_niyet_ret). e5s-t zarf açılırken 2 numaranın
+  öğrencileri müziği açar (v5_ogrenci_davet / kis / haldun); davet edersen dut ağacının dibinde dinlerler, gözlüklü kız
+  “Oyumuz yok, ama riskimiz var” der, gece gruba “Öğrenciler” diye eklenirler. (“Biz de riskliyiz”i Hayriye yazdı; 9. bölüm.)
+- 6: f0t Haldun’un taksisiyle notere; Halaskargazi kilitli (v6_taksi_dolan: “Ruhsat zaten bende değil”, akşam plaka itirafına
+  bağlanır / kos / ara). Hayriye sabah k5_fikir_* cevabını anar. Kuzguncuk iskelesinden önce Baran k5_baran_* göre gelir.
+  f9-f9m gece birde Muhtar kaybolur (v6_muhtar_cati / bodrum / bekle); 02.10’da Doğan Bey’in valizindeki portakalların
+  arasından çıkar, teyze onu kucağına alır.
+- 7: g0m Tuncay’ın arabasındaki maket dört katlı, çatı katı yok (v7_maket_foto: İpek “Projede yedi daire, makette altı” /
+  sor: “Çatıyı sonra koyarlar” / sus); gece mektupta “yedi numaranın tapusu” okunurken hatırlanır. g1c-d Doğan Bey kapı kapı
+  portakal dağıtır, annenin reçel tarifini sorar; takvimin şubat sayfasında “Doğan — reçel. Şekeri Hayriye’den al”
+  (v7_recete_bul / bilmem / birlikte). g5 karanlıkta öğrenci sınav için ışık ister (v7_mum_ver: “3” mumu, sabah teşekkür notu /
+  merdiven: “Merdiven Kütüphanesi” / fener).
+- 8: h0b-c plazada turnike açılmaz (v8_giris_baran: Baran’ın on yıllık iç mimari kartı hâlâ geçer, Tuncay “İptal ettirmedim”
+  der / pinar / kargo). h5x bahçede Tazminat ile Muhtar karşılaşır (v8_kopek_bagla / kedi_kucak / hayvan_bekle). h7y koli
+  sayımında yirmi üçüncü koli Muhtar’ın (v8_koli_muhtar / teyze / espri).
+- 9: i1x-y bakkal Şükrü annenin veresiye sayfasını getirir: “ekmek, şeker, Necati Bey’e tansiyon ilacı, 37 lira”
+  (v9_veresiye_ode: gece termosun yanına çarpılı sayfa / sayfa / sor: “Necati Abi’ye söyleme dedi”). i2x-y su altı saat
+  erken kesilir, dolmalar yarım (v9_su_ogrenci / cesme / belediye).
+Kelime: 5. 2.400, 6. 2.360, 7. 2.350, 8. 2.260, 9. 2.240.

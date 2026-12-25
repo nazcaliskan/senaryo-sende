@@ -51,13 +51,27 @@ export const bolum8 = {
       [N, 'Haldun’un taksisine beş kişi sığıyorsunuz: Gülşen, Necati Bey, Baran, sen ve bagajda teyzenin taburesi.', 'ofis_herkes'],
       ['haldun', 'Kimse bir şey söylemesin. Ben söylerim. Ben taksiciyim, kapıyı ben açarım.', 'ofis_herkes'],
       [N, 'Baran’ı yarım saat önden gönderiyorsun. Sen bir sonraki metroya biniyorsun; vagonda herkes bir yere geç kalmış gibi.', 'ofis_ayri'],
-      [N, 'Plazanın girişinde güvenlik görevlisi Tuncer Yapı’yı sorunca omuz silkiyor: “On dördüncü kat. Hâlâ oradalarsa.”']],
+      [N, 'Plazanın girişinde güvenlik görevlisi Tuncer Yapı’yı sorunca omuz silkiyor: “On dördüncü kat. Hâlâ oradalarsa.”'],
+      [N, 'Turnike yine de açılmıyor. Görevli ekrana bakıp başını sallıyor: “Şirketin ziyaretçi yetkisi dün kapatılmış. Kimseyi çıkaramam.”']],
+      soru: 'Turnike açılmıyor. Ne yapıyorsun?',
+      ipucu: 'Bir binaya kimin kartıyla girdiğin, yukarıda seni kimin karşılayacağını değiştirir.',
+      choices: [
+        { t: 'Baran’a dön: “Bu binayı sen çizdin, değil mi?”', to: 'h0c', set: 'v8_giris_baran' },
+        { t: 'Pınar Hanım’ı ara, aşağı insin.', to: 'h0c', set: 'v8_giris_pinar' },
+        { t: 'Kargo görevlisinin arkasından turnikeyi geç.', to: 'h0c', set: 'v8_giris_kargo' }] },
+
+    h0c: { set: 'sokak', mood: 'sokak', on: ['baran'], lines: [
+      [N, 'Baran cüzdanından eski, kenarı kırık bir kart çıkarıyor: “Tuncer Yapı · İç Mimari · B. Tuncer.” On yıllık kart turnikede bir an düşünüyor, sonra yeşil yanıyor.', 'v8_giris_baran'],
+      ['baran', 'Hiç iptal etmemişler. Ya unuttular ya beklediler.', 'v8_giris_baran'],
+      [N, 'Pınar Hanım beş dakika sonra lobiye iniyor, kendi kartını basıp sizi geçiriyor. Asansörde “Ben de yarın burada olmayacağım” diyor, kimseye bakmadan.', 'v8_giris_pinar'],
+      [N, 'Kargo görevlisi koliyi turnikeye dayayıp geçerken arkasından süzülüyorsun. Görevli bağırıyor ama koşmuyor. Baran arkandan gülmemeye çalışarak geliyor.', 'v8_giris_kargo']],
       next: 'h1' },
 
     h1: { set: 'ofis', mood: 'gergin', on: [], lines: [
       [N, 'On dördüncü katta “Güvenin Adresi” yazısının altın harflerinden ikisi düşmüş. Kapı açık.'],
       [N, 'Bekleme salonundaki maket gitmiş. Okmeydanı, Kağıthane, Bahçelievler; bütün proje fotoğrafları indirilmiş. Duvarlarda yalnızca çivi izleri var.'],
-      [N, 'Yerde koliler duruyor, üstlerinde “Arşiv” yazıyor. Pınar Hanım bir koliyi bantlıyor, seni görünce bandı bırakıyor.'],
+      [N, 'Yerde koliler duruyor, üstlerinde “Arşiv” yazıyor. Pınar Hanım bir koliyi bantlıyor, seni görünce bandı bırakıyor.', '!v8_giris_pinar'],
+      [N, 'Pınar Hanım sizi kapıya kadar getirip kolilerinin başına dönüyor. Bandı eline alıyor ama bantlamıyor.', 'v8_giris_pinar'],
       [N, 'Masasında açık bir banka yazısı var: Tuncer Yapı’nın teminat mektubu talebi reddedilmiş.']],
       ipucu: 'Bu ofis bir şey saklamıyor artık. Ama ne öğreneceğin, kime soracağına bağlı.',
       choices: [
@@ -101,6 +115,7 @@ export const bolum8 = {
       ['tuncay', 'Teminatı veremem. Ama büyük bir ortak bulabilirim. Ayaz. Benim eski çırağım. Teminat verir. Ben de onun yanında dururum.'],
       [N, 'Tuncay Bey masanın altından bir çerçeve çıkarıyor: baretli, elinde yara bandı olan çocuk. Fotoğrafı ters çevirip Baran’a uzatıyor.'],
       [N, 'Arkasında mavi mürekkeple bir kadın yazısı var: “Oğlum, bir gün kendi binanı yap. N.”'],
+      ['tuncay', 'Kartını da iptal ettirmedim, gördün. On yıl. Bir gün gelirsin diye.', 'v8_giris_baran'],
       ['tuncay', 'Annen çekmişti. On yıl sakladım. Senin mühendisliği yarım bıraktığını biliyorum. Melek Teyzenin binasını bitirmek istiyorum. Seninle.']],
       ipucu: 'Baran sana bakıyor, babasına değil. Bu odada söylediğin, bir babayla oğlunun arasında kalacak.',
       tepki: [{ satir: 1, secenekler: [{ t: '(Baran’a bak)', y: 1 }, { t: '(teyzeye bak)', y: 0 }] }],
@@ -193,9 +208,23 @@ export const bolum8 = {
       [N, 'Doğan Bey gelmemiş. Dairesi artık Tuncer Yapı’nın; Antalya’ya dönmüş.', 'k7_dogan_sat'],
       [N, 'Beş numaranın oyu bölünmüş: yarısı sende, yarısı Tuncer Yapı’da. İpek bunu kartonun köşesine not etmiş.', 'k6_tulay_sat'],
       [N, 'Tuncay Bey gelmiş. En arkada, bahçe kapısının yanında ayakta duruyor. Bu sefer baklava getirmemiş.']],
-      next: 'h5b' },
+      next: 'h5x' },
+
+    h5x: { set: 'bahce', mood: 'gece', on: ['ipek', 'hayriye'], lines: [
+      [N, 'Tam o sırada bahçe kapısından İpek’in köpeği Tazminat dalıyor; tasması yok. Dut ağacının dibindeki Muhtar’ı görünce olduğu yerde donup kalıyor.'],
+      [N, 'Muhtar sırtını kabartıp teyzenin taburesinin altına giriyor, tıslıyor. Tazminat’ın kuyruğu bir sağa bir sola gidiyor; sandalyeler geriye kayıyor.'],
+      ['ipek', 'Tazminat, otur. Otur dedim! Kimse bir şey yapmasın, o kediden korkar aslında.']],
+      soru: 'Bahçede bir köpek, bir kedi ve dokuz sandalye. Ne yapıyorsun?',
+      ipucu: 'Toplantı başlamadan bahçenin havası değişebilir. Kimin kimi sakinleştirdiği hatırlanır.',
+      choices: [
+        { t: 'Tazminat’ı yakasından tut, kapıya bağla.', to: 'h5b', set: 'v8_kopek_bagla' },
+        { t: 'Muhtar’ı kucakla, teyzenin dizine koy.', to: 'h5b', set: 'v8_kedi_kucak' },
+        { t: 'Hiçbir şey yapma. Bekle.', to: 'h5b', set: 'v8_hayvan_bekle' }] },
 
     h5b: { set: 'bahce', mood: 'gece', on: ['hayriye', 'gulsen', 'haldun', 'necati'], lines: [
+      [N, 'Tazminat’ı bahçe kapısının demirine bağlıyorsun. Köpek Tuncay Bey’in ayaklarının dibine yatıyor; Tuncay Bey uzun süre kımıldamadan duruyor.', 'v8_kopek_bagla'],
+      [N, 'Muhtar’ı alıp teyzenin dizine koyuyorsun. Tazminat gelip teyzenin terliğini kokluyor, sonra ayaklarının dibine uzanıyor. Teyze “Tamam, toplandık” diyor.', 'v8_kedi_kucak'],
+      [N, 'Bir dakika kimse kıpırdamıyor. Sonra Muhtar taburenin altından çıkıp Tazminat’ın burnuna pençesiyle bir kez vuruyor. Köpek İpek’in arkasına saklanıyor; bütün bahçe gülüyor.', 'v8_hayvan_bekle'],
       ['necati', 'Protokolü yırttığımı herkes biliyor. Bu toplantıyı yönetecek kişi ben değilim. 5 numara, sen yönet.', 'k7_protokol_yirt'],
       ['necati', 'Dükkân binanın oldu. Ben bir şey istemiyorum artık. Bu toplantıyı sen yönet 5 numara.', 'k7_protokol_ortak'],
       ['necati', 'Protokol hâlâ cebimde. Kullanmadım. Belki kullanmam. Bu toplantıyı sen yönet 5 numara.', 'k7_protokol_koz']],
@@ -271,17 +300,29 @@ export const bolum8 = {
       tepki: [{ satir: 1, secenekler: [{ t: '(fotoğrafı al)', y: 1 }, { t: 'Yap o zaman.', y: 1, cevap: 'Yapacağım. Bu binayı değilse bile bir binayı.' }] }],
       ipucu: 'Baran sana bir soru sordu, ama cevabı senden çok kendisinde. Ne söylediğin, onun hangi kapıya yürüyeceğini etkileyebilir.',
       choices: [
-        { t: '“Bu binanın önünde. Ama sen hangisine gidersen git, merdiven burada.”', to: 'h8', set: 'baran_bina', guven: { baran: +1 } },
-        { t: '“Senin önünde duruyorum Baran. Kapıyı sen seç.”', to: 'h8', set: 'baran_birlikte', guven: { baran: +1 } },
-        { t: '“Bilmiyorum. Bu gece bilmiyorum.”', to: 'h8', set: 'baran_bilmem' }] },
+        { t: '“Bu binanın önünde. Ama sen hangisine gidersen git, merdiven burada.”', to: 'h7y', set: 'baran_bina', guven: { baran: +1 } },
+        { t: '“Senin önünde duruyorum Baran. Kapıyı sen seç.”', to: 'h7y', set: 'baran_birlikte', guven: { baran: +1 } },
+        { t: '“Bilmiyorum. Bu gece bilmiyorum.”', to: 'h7y', set: 'baran_bilmem' }] },
 
-    h8: { set: 'ev', mood: 'gece', on: [], son: true, lines: [
+    h7y: { set: 'ev', mood: 'gece', on: ['necati'], lines: [
       [N, 'Baran gülümsüyor. “Merdiven burada” diye tekrar ediyor, bir söz verir gibi.', 'baran_bina'],
       [N, 'Baran seni alnından öpüyor. “Tamam” diyor. “Seçerim. Ama sen de orada ol.”', 'baran_birlikte'],
       [N, 'Baran başını sallıyor. “Ben de bilmiyorum” diyor. “İki kişi bilmezse bir şey olur belki.”', 'baran_bilmem'],
       [N, 'Günler koliler arasında geçiyor. Mutfakta annenin tabakları gazete kâğıdına sarılmış, duvarda yalnızca takvim kalmış.'],
       [N, 'Teyze mankeni sökmüyor; “O en son gider” diyor. Gülşen aynasını üç ayrı battaniyeye sarıyor, Haldun bunu her gün yeniden kontrol ediyor.'],
-      [N, 'Necati Bey her akşam kapı kapı dolaşıp koli sayısını deftere yazıyor. Sizinki yirmi iki.'],
+      [N, 'Necati Bey her akşam kapı kapı dolaşıp koli sayısını deftere yazıyor. Bu akşam senin kapında kaşlarını çatıyor: “Dün yirmi iki dedin. Ben yirmi üç sayıyorum.”'],
+      [N, 'Yirmi üçüncü koli kapının dibinde, ağzı açık. İçinde annenin battaniyesinin üstünde Muhtar kıvrılmış uyuyor.']],
+      soru: 'Muhtar bir koliyi kendine ayırmış. Ne yapıyorsun?',
+      ipucu: 'Bu binada herkesin bir kolisi var. Bir kedinin de olabilir.',
+      choices: [
+        { t: 'Kolinin üstüne yaz: “Muhtar. Kırılır.”', to: 'h8', set: 'v8_koli_muhtar' },
+        { t: 'Muhtar’ı kucakla, teyzeye götür.', to: 'h8', set: 'v8_koli_teyze' },
+        { t: '“Yirmi iki artı bir kedi, Necati Bey.”', to: 'h8', set: 'v8_koli_espri' }] },
+
+    h8: { set: 'ev', mood: 'gece', on: [], son: true, lines: [
+      [N, 'Kolinin üstüne kalın kalemle yazıyorsun. Necati Bey deftere “23 (Muhtar)” diye not düşüyor. Ertesi gün Gülşen ve Haldun da kendi kolilerinden birine Muhtar’ın adını yazıyor.', 'v8_koli_muhtar'],
+      [N, 'Muhtar’ı teyzeye götürüyorsun. Teyze kediyi alıp “Annenin battaniyesini biliyor” diyor. “Perşembeleri onun dizinde uyurdu.”', 'v8_koli_teyze'],
+      [N, 'Necati Bey defterine bakıyor, sonra kediye. “Kedi aidat ödemiyor” diyor. Ama kalemiyle “+1” yazıyor ve gülümsüyor.', 'v8_koli_espri'],
       [N, 'Elli dokuzuncu gün. Yarın gece yarısı elektrik, su ve doğalgaz kesilecek. Ertesi sabah kamyonlar gelecek.'],
       [N, 'Tuncay Bey’in kırk sekiz saati doldu; grupta bir şey yazmadı.', 'k8_yol_tuncay'],
       [N, 'Ayaz Yapı’dan bir mail geldi: devir belgesi hazır, imza bekliyor. Bir eksik var, ama ne olduğu yazmıyor.', 'k8_yol_ayaz'],

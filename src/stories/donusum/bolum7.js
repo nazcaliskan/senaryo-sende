@@ -81,11 +81,25 @@ export const bolum7 = {
       ['tuncay', 'Sen her şeye bir cevap buluyorsun 5 numara. Bakalım bu binanın bir cevabı var mı.']],
       ipucu: 'Tuncay Bey ilk kez sana açıkça meydan okuyor. Ona nasıl cevap verdiğin binada konuşulacak.',
       choices: [
-        { t: '“Binanın cevabı bahçede, akşam yedide. Siz de gelin.”', to: 'g0h', set: 'tuncay_davet_bahce', guven: { komsu: +1 } },
-        { t: '“Cevabı İpek Hanım yazacak, Tuncay Bey.”', to: 'g0h', set: 'tuncay_ipek' },
-        { t: 'Cevap verme. Doğan Bey’in koluna gir, içeri götür.', to: 'g0h', set: 'tuncay_sus' }] },
+        { t: '“Binanın cevabı bahçede, akşam yedide. Siz de gelin.”', to: 'g0m', set: 'tuncay_davet_bahce', guven: { komsu: +1 } },
+        { t: '“Cevabı İpek Hanım yazacak, Tuncay Bey.”', to: 'g0m', set: 'tuncay_ipek' },
+        { t: 'Cevap verme. Doğan Bey’in koluna gir, içeri götür.', to: 'g0m', set: 'tuncay_sus' }] },
+
+    g0m: { set: 'apartman', mood: 'gergin', on: ['tuncay'], lines: [
+      [N, 'Tuncay Bey’in arabasının arka koltuğunda yeni binanın maketi duruyor: beyaz köpükten, minicik balkonlu, cam kapılı.'],
+      [N, 'Katları sayıyorsun: zemin, bir, iki, üç. Dördüncü kat yok. Çatı terası dümdüz; üstünde iki plastik şezlong.'],
+      [N, 'Tuncay Bey bakışını fark etmiyor. Telefonuna bir şey yazıp arabanın kapısına uzanıyor.']],
+      soru: 'Maketin çatı katı yok. Ne yapıyorsun?',
+      ipucu: 'Bir maket bir sözden daha dürüst olabilir. Kime gösterdiğin önemli.',
+      choices: [
+        { t: 'Camdan maketin fotoğrafını çek.', to: 'g0h', set: 'v7_maket_foto' },
+        { t: '“Çatı katı nerede, Tuncay Bey?”', to: 'g0h', set: 'v7_maket_sor' },
+        { t: 'Bir şey deme.', to: 'g0h', set: 'v7_maket_sus' }] },
 
     g0h: { set: 'bahce', mood: 'bahce', on: ['hayriye'], lines: [
+      [N, 'Fotoğrafı İpek’e atıyorsun. Cevap bir dakikada geliyor: “Projede yedi daire yazıyor. Makette altı. İlginç.”', 'v7_maket_foto'],
+      [N, 'Tuncay Bey maketin üstüne ceketini atıyor. “Maket maket işte” diyor. “Çatıyı sonra koyarlar.” Gülümsemesi bu sefer de gecikiyor.', 'v7_maket_sor'],
+      [N, 'Arabanın arka camında iki plastik şezlong sallanıyor.', 'v7_maket_sus'],
       [N, 'Tuncay Bey gülümsüyor, gecikmeden. “Gelirim” diyor. “Ben her davete gelirim.” Sonra arabasına binip gidiyor.', 'tuncay_davet_bahce'],
       [N, 'Tuncay Bey’in yüzü bir an geriliyor. “İpek Hanım’a selam” diyor, arabanın kapısını biraz sert kapatıyor.', 'tuncay_ipek'],
       [N, 'Doğan Bey’in koluna giriyorsun. Arkanızdan Tuncay Bey’in arabasının motoru çalışıyor ama araba bir süre gitmiyor.', 'tuncay_sus'],
@@ -127,6 +141,24 @@ export const bolum7 = {
       [N, 'Tazminat adını duyunca kuyruğunu sallıyor. İpek dosyayı kapatıyor.']],
       ipucu: 'İpek sana bir yol haritası çizdi. Neyi alıp götürdüğün, bahçede elinde ne olacağını belirler.',
       tepki: [{ satir: 0, secenekler: [{ t: 'Bahçe mi?', y: 0, cevap: 'Bahçe. Dut ağacının altında karar verilir, bunu siz öğrettiniz bana.' }, { t: '(not al)', y: 0 }] }],
+      next: 'g1c' },
+
+    g1c: { set: 'apartman', mood: 'apartman', on: ['dogan'], lines: [
+      [N, 'Binaya döndüğünde Doğan Bey kapı kapı portakal dağıtıyor. Her kapıya üç tane, Necati Bey’inkine beş; “Tansiyona iyi gelir” diyor.'],
+      [N, 'Senin kapında duruyor, şapkasını çıkarıyor. Filenin dibinde bir avuç portakal kalmış.'],
+      ['dogan', 'Annen her şubat bunlardan reçel yapardı. Kabuklu, acımsı. Bir kavanoz da Antalya’ya yollardı. Tarifini bilir misin?'],
+      [N, 'Mutfaktaki takvimin şubat sayfası aklına geliyor; annenin yazısıyla küçük notlar vardı.']],
+      soru: 'Doğan Bey annenin reçelini soruyor. Ne diyorsun?',
+      ipucu: 'Annenin takviminde her komşunun bir satırı var. Birini açmak bir kapı açmak gibi.',
+      choices: [
+        { t: 'Takvimin şubat sayfasını aç, ona oku.', to: 'g1d', set: 'v7_recete_bul' },
+        { t: '“Bilmiyorum Doğan Bey. Hiç sormadım.”', to: 'g1d', set: 'v7_recete_bilmem' },
+        { t: '“Bilmiyorum. Ama birlikte deneriz.”', to: 'g1d', set: 'v7_recete_birlikte' }] },
+
+    g1d: { set: 'apartman', mood: 'apartman', on: ['dogan'], lines: [
+      [N, 'Şubatın ilk kutusunda annenin yazısı: “Doğan — reçel. Kabuğu bir gece suda beklet. Şekeri Hayriye’den al, onunki iyi.” Doğan Bey okurken gözlüğünü iki kez siliyor.', 'v7_recete_bul'],
+      [N, 'Doğan Bey başını sallıyor. “Ben de sormadım” diyor. “Kırk yıl yedim, bir kere sormadım.” Kalan portakalları kucağına bırakıyor.', 'v7_recete_bilmem'],
+      ['dogan', 'Deneriz! Yarın. Ben kabuğu soyarım, sen karıştırırsın. Hayriye de kusur bulur, tamam olur.', 'v7_recete_birlikte']],
       next: 'g2' },
 
     g2: { set: 'apartman', mood: 'gergin', on: ['necati'], lines: [
@@ -214,7 +246,21 @@ export const bolum7 = {
       [N, 'Gece dokuzda ışıklar sönüyor. Sokaktaki trafo patlamış; bütün Feriköy karanlıkta.'],
       [N, 'Birer birer kapılar açılıyor. Teyze pirinç şamdanını, Necati Bey deprem çantasından bir feneri, Haldun bir termos çay getiriyor.'],
       [N, 'Sen mutfak çekmecesinde tek bir mum buluyorsun: üstünde “3” yazan, pastadan kalma bir mum. Üç yaşını bu merdivende üflemişsin; annen anlatırdı.'],
+      [N, '2 numaranın kapısı açılıyor. Gözlüklü öğrenci kız elinde kalın bir anatomi kitabıyla sahanlığa çıkıyor: “Sabah sınavım var. Kimsede ışık var mı?”']],
+      soru: 'Öğrencinin ışığa ihtiyacı var. Ne yapıyorsun?',
+      ipucu: 'Karanlıkta bir mum az şey değil. Kime verdiğin, sabah kapında ne bulacağını belirler.',
+      choices: [
+        { t: '“3” yazan mumu ona ver.', to: 'g5c', set: 'v7_mum_ver' },
+        { t: '“Merdivene gelin, şamdanın dibinde çalışın.”', to: 'g5c', set: 'v7_mum_merdiven' },
+        { t: 'Necati Bey’in fenerini göster: “O sizde kalsın.”', to: 'g5c', set: 'v7_mum_fener' }] },
+
+    g5c: { set: 'apartman', mood: 'gece', on: ['hayriye', 'necati', 'dogan', 'gulsen', 'haldun'], lines: [
+      [N, 'Kız mumu iki eliyle alıyor, “Üç yaş” diye okuyup gülüyor. Kapısına dönerken alevi eliyle rüzgârdan koruyor.', 'v7_mum_ver'],
+      [N, 'Üç öğrenci kitaplarıyla merdivene oturuyor. Teyze şamdanını biraz onlara doğru itiyor. “Okuyun bakalım” diyor. “Doktor lazım bu binaya.”', 'v7_mum_merdiven'],
+      [N, 'Necati Bey fenerini öğrenciye uzatıyor, sonra birden geri çekip pilini kontrol ediyor. “Yüzde kırk” diyor. “Sabaha yeter.” Sonra yine uzatıyor.', 'v7_mum_fener'],
       [N, 'Doğan Bey valizinden bir gitar çıkarıyor. Akordu bozuk ama kimse söylemiyor.'],
+      [N, 'Akort ederken “Yarın reçel kaynatıyoruz, 5 numarayla” diye duyuruyor. Teyze “Şekeri benden alın” diyor, hiç düşünmeden.', 'v7_recete_birlikte'],
+      [N, 'Akort ederken teyzeye dönüyor: “Saadet senin şekerini istermiş reçele.” Teyze “Bilirim” diyor. “Hep benimkini isterdi.”', 'v7_recete_bul'],
       ['gulsen', 'Bir oyun oynayalım. Herkes söylesin: bu binada en çok neyi özleyeceksin?'],
       ['hayriye', 'Ben merdivenin üçüncü basamağını. Necati’nin bütçesini. Herkes ona basmamaya çalışırdı, ben basardım.'],
       [N, 'Herkes sana dönüyor. Mumun alevi titriyor.']],
@@ -267,6 +313,8 @@ export const bolum7 = {
       [N, 'Teyzenin masasında el yazısıyla bir mektup var. Altında Tuncay Bey’in imzası.'],
       ['hayriye', 'Oku. Sesli oku.'],
       [N, 'Okuyorsun: “İki oyunuzla imzalayın. Yeni binadaki yedi numaranın tapusunu Baran’ın adına yaparım. Nevin’in hatırına.”'],
+      [N, 'Öğlen arabadaki maket aklına geliyor: dört kat, altı daire, çatıda iki şezlong. Yedi numara nerede olacak?', 'v7_maket_foto'],
+      [N, 'Öğlen arabadaki maket aklına geliyor. “Çatıyı sonra koyarlar” demişti. Yedi numara o çatıda olacak.', 'v7_maket_sor'],
       ['hayriye', 'Ne diyorsun? Annen olsa ne derdi?']],
       ipucu: 'Tuncay Bey teyzeye Baran’ı teklif ediyor. Senin cevabın teyzenin yarın sabah hangi kapıyı çalacağını etkileyebilir.',
       choices: [
@@ -299,6 +347,8 @@ export const bolum7 = {
       [N, '“Tuncay Bey’le görüşmeye gittim. Tapularımı da aldım, ikisini. Muhtar’a mama verin. Akşam dönerim. Belki. H.”'],
       [N, 'Notu iki kez okuyorsun. “Belki” kelimesinin altı çizilmiş, sonra silinmeye çalışılmış.'],
       [N, 'Muhtar kapının önünde oturuyor, mama kabının yanında. Kab boş; teyze mamayı koymayı unutmuş, ilk kez.'],
+      [N, 'Kapının altında bir not var: “Mum için teşekkürler. Sınav dokuzda. 2 numara.” Notun yanında yarısı yanmış “3” mumu.', 'v7_mum_ver'],
+      [N, 'Merdivende unutulmuş bir anatomi kitabı duruyor. İlk sayfasına biri kurşun kalemle “Merdiven Kütüphanesi” yazmış.', 'v7_mum_merdiven'],
       [N, 'Merdivenin başında Baran duruyor, elinde telefon. Ekranda bir isim: “Tuncay Tuncer.” Son arama on yıl önce.'],
       ['baran', 'Teyzem babama gitmiş. Tek başına. Ben de gidiyorum. Ama önce onu arayacağım. On yıl sonra.']],
       gelecek: 'Baran on yıl sonra babasını arıyor. Telefon ikinci çalışta açılıyor.' }

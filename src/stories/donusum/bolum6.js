@@ -33,19 +33,35 @@ export const bolum6 = {
     f00: { set: 'apartman', mood: 'safak', bolum: 'Bölüm 6 · Noterde Saat On', on: ['hayriye', 'gulsen'], lines: [
       [N, 'Pazartesi sabahı, saat sekiz. Merdivende Hayriye Teyze ile Gülşen seni bekliyor; ikisi de sabahlıklı.'],
       ['gulsen', 'Notere öyle mi gidilir? Otur şuraya. Saçına iki dakika.'],
+      ['hayriye', 'Kooperatif dedin ya. Bütün gece düşündüm. Babam bostanı da böyle, kimseye sormadan ekmişti.', 'k5_fikir_koop'],
+      ['hayriye', 'Şart dedin ya. Bütün gece İpek Hanım’ın üç şartını sayıp uyudum. Koyun sayar gibi.', 'k5_fikir_sart'],
       [N, 'Gülşen basamağa oturtup saçını tarıyor. Teyze önlüğünün cebinden küçük, eski bir broş çıkarıyor; mavi taşlı, bir köşesi eğik.'],
       ['hayriye', 'Annenin. Bayramlık ceketine ben takmıştım, ölmeden önce bana geri verdi. “Bir gün lazım olur” dedi. Bugün lazım.'],
       [N, 'Broşun iğnesi biraz paslanmış. Teyze onu yakana takmak için elini uzatıyor.']],
       ipucu: 'Bu sabah binanın iki kadını seni notere hazırlıyor. Neyi kabul ettiğin, kimin yanında olduğunu gösterir.',
       choices: [
-        { t: 'Broşu yakana taktır. Gülşen saçını bitirsin.', to: 'f0', set: 'bros_tak', guven: { komsu: +1 } },
-        { t: 'Broşu al, cebine koy. “Ablama vereyim.”', to: 'f0', set: 'bros_abla', guven: { tulay: +1 } },
-        { t: '“Geç kalıyorum!” Saçının yarısı taranmış hâlde koş.', to: 'f0', set: 'bros_kos' }] },
+        { t: 'Broşu yakana taktır. Gülşen saçını bitirsin.', to: 'f0t', set: 'bros_tak', guven: { komsu: +1 } },
+        { t: 'Broşu al, cebine koy. “Ablama vereyim.”', to: 'f0t', set: 'bros_abla', guven: { tulay: +1 } },
+        { t: '“Geç kalıyorum!” Saçının yarısı taranmış hâlde koş.', to: 'f0t', set: 'bros_kos' }] },
 
-    f0: { set: 'resmi_daire', mood: 'resmi_daire', on: ['tulay', 'hakan', 'tuncay'], lines: [
+    f0t: { set: 'sokak', mood: 'sokak', on: ['haldun'], lines: [
       [N, 'Teyze broşu takıyor, Gülşen son bir kez tarağı geçiriyor. İkisi merdivenin başından el sallıyor; Muhtar da kuyruğunu.', 'bros_tak'],
       [N, 'Teyze başını sallıyor: “Doğru. Ablanın hakkı.” Broş cebinde, avucunun içinde ısınıyor.', 'bros_abla'],
       [N, 'Merdivenden koşarak iniyorsun. Arkandan Gülşen bağırıyor: “Yarısı güzel oldu en azından!”', 'bros_kos'],
+      [N, 'Kapının önünde Haldun’un taksisi motoru çalışır hâlde bekliyor. Haldun camı indiriyor: “Noter mi? Atla. Gülşen söyledi.”'],
+      [N, 'Halaskargazi Caddesi daha Pangaltı’da kilitlenmiş. Taksimetre kapalı; Haldun direksiyona parmaklarıyla vurup duruyor.'],
+      ['haldun', 'On beş dakika kaldı. Ara sokaklardan dolanırım, ama çevirme olursa beni sen kurtaracaksın.']],
+      soru: 'Trafik kilit. Noter on beş dakika sonra. Ne yapıyorsun?',
+      ipucu: 'Bir sabahın nasıl başladığı, o gün kime ne söyleyeceğini değiştirir.',
+      choices: [
+        { t: '“Dolan abi. Ne olursa olsun.”', to: 'f0', set: 'v6_taksi_dolan' },
+        { t: 'İn, Osmanbey’e kadar koş.', to: 'f0', set: 'v6_taksi_kos' },
+        { t: 'Ablanı ara: “Beş dakika geç kalacağım.”', to: 'f0', set: 'v6_taksi_ara' }] },
+
+    f0: { set: 'resmi_daire', mood: 'resmi_daire', on: ['tulay', 'hakan', 'tuncay'], lines: [
+      [N, 'Haldun üç ara sokaktan ve bir pazar yerinin arasından geçip seni noterin kapısına iki dakika kala bırakıyor. Para almıyor. “Ruhsat zaten bende değil” deyip gülüyor.', 'v6_taksi_dolan'],
+      [N, 'Osmanbey’e kadar koşuyorsun. Noterin kapısına vardığında nefes nefesesin; saçın yine dağılmış.', 'v6_taksi_kos'],
+      [N, 'Ablan ilk çalışta açıyor. “Tamam” diyor, hiç kızmadan. Sesinde bir şaşkınlık var; biri ona geç kalacağını ilk kez haber vermiş gibi.', 'v6_taksi_ara'],
       [N, 'Pazartesi, saat dokuzu kırk beş geçiyor. Şişli On Dördüncü Noterliği’nin bekleme salonunda plastik bir çiçek ve bir su sebili var.'],
       [N, 'Ablan lacivert tayyörünü giymiş. Çantasının ağzından bir zarfın köşesi görünüyor: “Avukat Sezin Ateş.”'],
       [N, 'Hakan sebilin yanında hesap makinesine bir şeyler yazıyor. Tuncay Bey kapıdan giriyor, elinde bir dosya.'],
@@ -211,7 +227,9 @@ export const bolum6 = {
 
     f6: { set: 'iskele', mood: 'iskele', on: ['baran'], lines: [
       [N, 'Hoca anahtarı veriyor: “Ne zaman isterseniz.” Evin sağlam olduğunu biliyorsun; içinin rahat olması buna bağlı değil, ama yardım ediyor.', 'g6_ev_saglam'],
-      [N, 'Hoca anahtarı veriyor. Bir dahaki sefere evin dışına da bakacaksın; bugün aklın başka yerdeydi.', 'g6_ev_bakilmadi']],
+      [N, 'Hoca anahtarı veriyor. Bir dahaki sefere evin dışına da bakacaksın; bugün aklın başka yerdeydi.', 'g6_ev_bakilmadi'],
+      [N, 'Grupta onu savunduğun günden beri Baran her şeyi önce sana söylüyor. Bunu da önce sana söyleyecek; yüzünden belli.', 'k5_baran_savun'],
+      [N, 'Pastanenin kapısında ona soru sorduğun günden beri Baran cevaplarını hazırlayıp geliyor. Bugün de bir kâğıda not almış, cebinden ucu görünüyor.', 'k5_baran_sor']],
       next: 'f6_t' },
 
     f6_t: { set: 'iskele', mood: 'iskele', on: ['baran'], lines: [
@@ -258,6 +276,7 @@ export const bolum6 = {
 
     f7h: { set: 'apartman', mood: 'gece', on: ['haldun'], lines: [
       [N, 'Sen aşağı inmeden Haldun seni merdivende durduruyor. Cebindeki katlanmış tebligatı bir an dışarı çıkarıp yine sokuyor.'],
+      ['haldun', 'Sabah “ruhsat bende değil” dedim ya. Şaka değildi.', 'v6_taksi_dolan'],
       ['haldun', 'Sana bir şey söyleyeyim, kimse bilmiyor. Taksi benim değil. Plaka Cevdet Bey’in. Yirmi yıldır onun plakasında çalışıyorum.'],
       ['haldun', 'Tuncay Bey yarı hisseme para teklif etti. O parayla plaka alırım. Yirmi yıl sonra ilk kez kendi taksimi sürerim.'],
       [N, 'Boynundaki anahtar sallanıyor. Taksinin değil, evin anahtarı olduğunu ilk kez fark ediyorsun.']],
@@ -283,14 +302,28 @@ export const bolum6 = {
         { t: '2 numaranın öğrencilerine ve Baran’a, kiracılara öncelik ver.', to: 'f9', set: 'form_kiraci', guven: { baran: +1 }, adim: 'd6_noter.form' },
         { t: 'Önce kendi formunu doldur.', to: 'f9', set: 'form_kendin' }] },
 
-    f9: { set: 'apartman', mood: 'gece', on: ['dogan'], lines: [
+    f9: { set: 'apartman', mood: 'gece', on: ['hayriye'], lines: [
       [N, 'Gece yarısına kadar mutfak masasında formları dolduruyorsun. Teyze yanına bir tabak kurabiye bırakıyor.', 'form_herkes'],
       [N, 'Öğrenciler formları alıp üçü birden sarılıyor. Baran’ın formunu kapısının altından itiyorsun.', 'form_kiraci'],
       [N, 'Kendi formunu bitiriyorsun. Yukarıdan, aşağıdan, yan daireden kalem sesleri geliyor; herkes kendi formunu dolduruyor.', 'form_kendin'],
+      [N, 'Gece bire doğru kapın çalıyor. Hayriye Teyze sabahlığıyla eşikte; arkasında kendi kapısı ardına kadar açık.'],
+      ['hayriye', 'Muhtar yok. Tebligatı okurken kapıyı açık bırakmışım. Bu binadan hiç çıkmamıştı, yavrum. On iki yıl.']],
+      soru: 'Muhtar kayıp. Nereye bakıyorsun?',
+      ipucu: 'Kediler saklanır. Asıl mesele, o gece kimin teyzenin yanında olduğu.',
+      choices: [
+        { t: 'Çatıya çık, Baran’ın kapısına bak.', to: 'f9m', set: 'v6_muhtar_cati' },
+        { t: 'Bodruma in, kömürlüğe bak.', to: 'f9m', set: 'v6_muhtar_bodrum' },
+        { t: 'Teyzenin yanına otur: “Kediler döner teyze.”', to: 'f9m', set: 'v6_muhtar_bekle' }] },
+
+    f9m: { set: 'apartman', mood: 'gece', on: ['dogan', 'hayriye'], lines: [
+      [N, 'Çatı katının önünde Muhtar yok. Baran’ın paspasında yalnızca birkaç tekir tüyü var; aşağı inerken her kapıya “pisi pisi” diye fısıldıyorsun.', 'v6_muhtar_cati'],
+      [N, 'Kömürlükte örümcek ağı, eski bir bisiklet ve yarım çuval kömür var; kedi yok. Elin yüzün kararmış hâlde yukarı çıkıyorsun.', 'v6_muhtar_bodrum'],
+      [N, 'Teyzenin yanına, basamağa oturuyorsun. İkiniz de merdiven boşluğuna bakıyorsunuz. Teyze “Annen de böyle derdi” diyor, başını omzuna yaslıyor.', 'v6_muhtar_bekle'],
       [N, 'Gece 02.10. Sokak kapısı açılıyor, bir valizin tekerlekleri merdivenin ilk basamağına çarpıyor.'],
       [N, 'Merdivenin başında Doğan Bey duruyor: şapkası başında, bir elinde valiz, öbüründe file dolusu portakal.'],
       ['dogan', 'BEN GELDİM ARKADAŞLAR! SÜRPRİZ!'],
       [N, 'Kapılar birer birer açılıyor. Doğan Bey valizi açıyor; portakalların altında çerçeveli bir fotoğraf var: 1972, binanın önü, genç bir Doğan, siyah saçlı bir Necati, elinde makasla Hayriye.'],
+      [N, 'Portakalların arasından tekir bir kafa uzanıyor. Muhtar. Valiz merdivende açılırken içine atlamış; Doğan Bey “Bunu Antalya’dan getirmedim” diyor.'],
       ['dogan', 'Dairemi Tuncay Bey’e satıyorum. Yarın. Size kendim söylemek istedim. Asansörlü bir yer lazım bana.']],
       ipucu: 'Doğan Bey kararını söyledi ama daha imzalamadı. Bu gece kimin ne dediği sabaha kalacak.',
       choices: [
@@ -302,7 +335,7 @@ export const bolum6 = {
       [N, 'Doğan Bey şapkasını çıkarıyor. Necati Bey kendi kapısından sesleniyor: “Bende kalır, kanepe hazır.” İki adam portakal filesini birlikte taşıyor.', 'dogan_misafir'],
       [N, 'Doğan Bey kaşlarını kaldırıyor. “Kiminle?” diye soruyor. Sen birinci kattaki kapıya bakıyorsun. Doğan Bey de bakıyor.', 'dogan_bekle'],
       [N, 'Fotoğraftaki Hayriye Teyze gülüyor; elindeki makas güneşte parlıyor. Doğan Bey’in genç yüzü ona dönük, objektife değil.', 'dogan_foto'],
-      [N, 'Birinci kattaki kapı açılıyor. Hayriye Teyze sabahlığıyla eşikte duruyor, Doğan Bey’e bakıyor.'],
+      [N, 'Hayriye Teyze kapısının eşiğinde, kucağında Muhtar, sabahlığıyla Doğan Bey’e bakıyor.'],
       ['hayriye', 'Elli yıl sonra gece yarısı mı gelinir Doğan?'],
       [N, 'Doğan Bey ilk kez büyük harfle konuşmuyor. “Geldim işte Hayriye” diyor, alçak sesle.']],
       gelecek: 'Sabah dokuzda Doğan Bey Hayriye Teyze’nin kapısını çalıyor. Elinde 1972’den kalma bir pantolon var.' }
