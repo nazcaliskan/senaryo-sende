@@ -234,7 +234,7 @@ export const bolum5 = {
       next: 'g5ara' },
 
     g5ara: { set: 'apartman', mood: 'gece', lines: [
-      [N, 'Elektrik yok, kaloriferler soğuk. Bir kedi bu gece en sıcak yeri bulur. Az önce sıcak olan neresiydi?']],
+      [N, 'Elektrik yok, girişteki şömine yıllardır soğuk. Bir kedi bu gece en sıcak yeri bulur. Az önce sıcak olan neresiydi?']],
       ipucu: 'Paşa sıcak sever. Az önce merdivende en sıcak şey neydi?',
       oyun: { tur: 'ara', soru: 'Karanlık merdivende Paşa’nın izini sür.', gerek: 2, hak: 2, noktalar: [
         { yer: 'hali', ad: 'Post halı', t: 'Girişteki post halıda gri kedi tüyleri var; dışarıya değil, merdivene, üçüncü katın sahanlığına doğru gidiyor.' },
