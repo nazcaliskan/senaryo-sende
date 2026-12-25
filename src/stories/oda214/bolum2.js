@@ -140,9 +140,12 @@ export const bolum2 = {
         { t: 'Telefonu açmasını bekle. Simit için teşekkür et, yukarı çık.', to: 'g2liste', set: 'b3b_birak' }] },
 
     // Ek sahne (yan karakter): müdürlüğün kapısında bekleme listesindeki Mert. Karşılığı b4b'de, listenin yedinci satırında.
-    g2liste: { set: 'resmi_daire', soru: 'Kapıdaki çocuğa ne diyeceksin?', lines: [
+    g2liste: { set: 'apartman', on: ['nurten'], lines: [
       [N, 'Nurten Abla başını iki yana sallıyor. “Sormadım” diyor. “Sorsaydım söylerdi. O yüzden sormadım.” Sonra telefonu açıyor.', 'b3b_anne'],
-      [N, 'Nurten Abla telefonu açıyor: “Yok canım, burada kimse kaybolmaz. Sadece geç kalır.”', 'b3b_birak'],
+      [N, 'Nurten Abla telefonu açıyor: “Yok canım, burada kimse kaybolmaz. Sadece geç kalır.”', 'b3b_birak']],
+      next: 'g2listeb' },
+
+    g2listeb: { set: 'resmi_daire', soru: 'Kapıdaki çocuğa ne diyeceksin?', lines: [
       [N, 'Öğleden sonra yurt müdürlüğüne iniyorsun. Kapının önünde bir çocuk oturuyor; dizlerinin arasında tekerleği bantlı bir valiz, kucağında şeffaf bir dosya.'],
       [N, 'Dosyanın üstünde kurşun kalemle yazılmış: “Bekleme listesi, 7.” Seni görünce ayağa kalkıyor, “C Blok’tan mısın?” diye soruyor.'],
       [N, '“Her sabah Tuzla’dan iki aktarmayla geliyorum” diyor. “Valizi de getirdim, belki bugün yatak çıkar diye. İki yüz on dörtte biri gitmiş diyorlar. Doğru mu?”'],
