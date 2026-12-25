@@ -249,3 +249,28 @@ geçişleri (yüz geçişi 0,10: ifadeyi düzleştirmiyor) ve WebP. Kuyruk: `scr
 yerden sürer; `$FOTO/tur5/bas`, `sifir` işaretleri; bellek yetmeyip öldürülen geçişi bitti saymaz). Sıra: oyuncu
 avatarları (bitti, 60/60; parça ve baş katmanları yeniden), yeni hikâyeler, sonra hepsi. Önce/sonra:
 `docs/ekran/foto/tur4/ifade5_avatarlar.webp` (sol: eski, sağ: yeni; nötr, gülümseme, endişe).
+
+**25 Aralık — 6. tur: duruşlar ve mekânlar.** Denetim (iPhone 13, `scripts/foto/ekran6.mjs`, 10 konuşma sahnesi + seçim):
+tariflerin ~%65'inde iki kol "serbest" (herkes aynı duruyor), B duruşunda sık sık kollar kavuşmuş; serbest kollar dik ve
+simetrik, avuçlar öne dönük, parmaklar yelpaze gibi açık (Rocketbox dinlenme duruşu); cep duruşunda el kemerin üstünde;
+bazı mekânlar boş (Kuzguncuk düz duvar, sokak), dokusuz yüzeyler pürüzsüz bilgisayar çizimi gibi; gece dış mekânda
+karakterler plakadan parlak. Düzeltmeler:
+- `insan_bl.py parmaklar`: kıvrım işaretten serçeye artar, uç boğumlar az; parmaklar orta parmağa doğru toplanır.
+  `serbest`: dirsek bükük, avuç uyluğa dönük, iki yan farklı; `cep`: bilek cep ağzında, el kumaşın içinde; yeni `arka`
+  (eller arkada).
+- `kisi.py CESIT_A/B`: tarifi serbest olan karakterlere kimliğin özetiyle yedi doğal A duruşundan biri (asimetrik serbest,
+  tek el cepte, iki el cepte, eller arkada, önde, el kalçada) ve ondan farklı bir B (kavuşmuş, cepler, önde, telefon...).
+  Oyuncu avatarları tek ortak duruşta (kıyafet parçaları piksel hizası ister).
+- Kuyruk `scripts/foto/tur6-poz.sh <önekler>`: karakter baştan çizilir (gövde A/B + 5. turun ifadeleri), sonra 3./4. tur
+  yapay zekâ geçişleri ve WebP; hikâye hikâye.
+- Plakalar (`plaka.py`): dokusuz malzemelere ince sıva/boya dokusu (ton dalgalanması, mikro tümsek, pürüz değişimi;
+  `duzDoku`), ayardan ek eşya (`ekModel`: Poly Haven CC0 modelleri, `$FOTO/phm`, `scripts/kapak/model-indir.py`).
+  19 mekâna eşya eklendi (televizyon dolabı, bitkiler, sehpa ve çay takımı, tavan lambası, bank, saksılar, kasalar,
+  fıçılar, kara tahta, yangın tüpü, kitaplık, şamdan...). Bütün plakalar yeniden çiziliyor (`foto/p3`).
+- `sahne.js tonUygula`: gece/yağmur dış mekânda (soğuk aile) karakter parlaklığının alt sınırı 0,72 → 0,60, çarpan 0,92.
+- Sokak (bütün ruh hâlleri): oyuncak kutu binalar yerine gerçek sokak fotoğrafı: `plaka.py hdriPlaka` mekânın
+  geometrisini gizler, Poly Haven'ın 16K HDRI'sı (CC0) kameranın yönünde arka plan olur (göz hizası, ufuk %40, aynı
+  kaydırma: karakterlerle perspektif uyumlu). Gündüz/şafak/gergin: `urban_alley_01` (balkonlu, kepenkli dar sokak, park
+  etmiş arabalar), gece: `cobblestone_street_night` (arnavut kaldırımı, sokak lambaları, park etmiş arabalar), yağmur:
+  `vignaioli_night` (ıslak taş zemin, fenerler) + yağmur damlaları. 16K görüntü belleği için dünya önem haritası kapalı.
+  Önce/sonra: `docs/ekran/foto/tur6/mekan_once_sonra_1.webp` (sokak, kafe, apartman).

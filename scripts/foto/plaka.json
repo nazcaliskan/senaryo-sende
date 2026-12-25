@@ -383,11 +383,126 @@
      1.6,
      3.6
     ]
-   }
+   },
+   "ekModel": [
+    {
+     "ad": "potted_plant_02",
+     "p": [
+      -3.0,
+      0,
+      -4.3
+     ],
+     "don": 10,
+     "boy": 1.5
+    },
+    {
+     "ad": "standing_chalkboard_01",
+     "p": [
+      -1.5,
+      0,
+      -4.2
+     ],
+     "don": 15,
+     "boy": 1.2
+    }
+   ]
   }
  },
  "apartman": {
-  "_hepsi": {}
+  "_hepsi": {
+   "ekModel": [
+    {
+     "ad": "modern_wooden_cabinet",
+     "p": [
+      3.1,
+      0,
+      -4.6
+     ],
+     "don": 0,
+     "boy": 0.75
+    },
+    {
+     "ad": "television_02",
+     "p": [
+      3.1,
+      0.75,
+      -4.62
+     ],
+     "don": 0,
+     "boy": 0.45
+    },
+    {
+     "ad": "ceramic_vase_02",
+     "p": [
+      3.9,
+      0.75,
+      -4.6
+     ],
+     "don": 0,
+     "boy": 0.32
+    },
+    {
+     "ad": "potted_plant_02",
+     "p": [
+      4.35,
+      0,
+      -4.3
+     ],
+     "don": 30,
+     "boy": 1.5
+    },
+    {
+     "ad": "potted_plant_01",
+     "p": [
+      -2.7,
+      0,
+      -4.5
+     ],
+     "don": 0,
+     "boy": 1.1
+    },
+    {
+     "ad": "modern_coffee_table_01",
+     "p": [
+      -1.6,
+      0,
+      -1.7
+     ],
+     "don": 0,
+     "boy": 0.42
+    },
+    {
+     "ad": "tea_set_01",
+     "p": [
+      -1.6,
+      0.42,
+      -1.7
+     ],
+     "don": 20,
+     "boy": 0.18
+    },
+    {
+     "ad": "modern_ceiling_lamp_01",
+     "p": [
+      0,
+      2.85,
+      -2.2
+     ],
+     "don": 0,
+     "boy": 0.65
+    },
+    {
+     "ad": "book_encyclopedia_set_01",
+     "p": [
+      -1.6,
+      0.42,
+      -1.45
+     ],
+     "don": 80,
+     "boy": 0.12
+    }
+   ]
+  }
  },
  "sokak": {
   "_hepsi": {
@@ -395,7 +510,126 @@
    "hdriGuc": 0.4,
    "gizle": [
     "ekip_minibusu"
+   ],
+   "ekModel": [
+    {
+     "ad": "utility_box_01",
+     "p": [
+      -3.7,
+      0.15,
+      -13.5
+     ],
+     "don": 90,
+     "boy": 1.3
+    },
+    {
+     "ad": "planter_pot_clay",
+     "p": [
+      3.6,
+      0.15,
+      -8.6
+     ],
+     "don": 0,
+     "boy": 0.55
+    },
+    {
+     "ad": "potted_plant_02",
+     "p": [
+      3.6,
+      0.15,
+      -8.6
+     ],
+     "don": 0,
+     "boy": 1.2
+    },
+    {
+     "ad": "plastic_crate_02",
+     "p": [
+      3.5,
+      0.15,
+      -15.5
+     ],
+     "don": 12,
+     "boy": 0.32
+    },
+    {
+     "ad": "plastic_crate_02",
+     "p": [
+      3.55,
+      0.47,
+      -15.5
+     ],
+     "don": -8,
+     "boy": 0.32
+    },
+    {
+     "ad": "planter_box_01",
+     "p": [
+      -3.6,
+      0.15,
+      -2.8
+     ],
+     "don": 90,
+     "boy": 0.6
+    }
    ]
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "urban_alley_01",
+    "cozunurluk": "16k"
+   },
+   "hdriDon": 270,
+   "pozEk": -0.35
+  },
+  "gece": {
+   "hdriPlaka": {
+    "ad": "cobblestone_street_night",
+    "cozunurluk": "16k"
+   },
+   "hdriDon": 205
+  },
+  "yagmur": {
+   "hdriPlaka": {
+    "ad": "vignaioli_night",
+    "cozunurluk": "16k"
+   },
+   "hdriDon": 270
+  },
+  "bahce": {
+   "hdriPlaka": {
+    "ad": "urban_alley_01",
+    "cozunurluk": "16k"
+   },
+   "hdriDon": 270,
+   "pozEk": -0.35
+  },
+  "safak": {
+   "hdriPlaka": {
+    "ad": "urban_alley_01",
+    "cozunurluk": "16k"
+   },
+   "hdriDon": 270,
+   "hdriRenk": [
+    1.08,
+    0.88,
+    0.72
+   ],
+   "pozEk": -0.35
+  },
+  "gergin": {
+   "hdriPlaka": {
+    "ad": "urban_alley_01",
+    "cozunurluk": "16k"
+   },
+   "hdriDon": 270,
+   "hdriDoygun": 0.75,
+   "hdriRenk": [
+    0.9,
+    0.92,
+    1.0
+   ],
+   "pozEk": -0.35
   }
  },
  "mahzen": {
@@ -410,6 +644,58 @@
     14,
     14,
     5
+   ],
+   "ekModel": [
+    {
+     "ad": "Barrel_01",
+     "p": [
+      -3.6,
+      0,
+      -3.2
+     ],
+     "don": 0,
+     "boy": 1.0
+    },
+    {
+     "ad": "Barrel_02",
+     "p": [
+      3.8,
+      0,
+      -2.6
+     ],
+     "don": 40,
+     "boy": 0.95
+    },
+    {
+     "ad": "wooden_crate_02",
+     "p": [
+      -4.1,
+      0,
+      -1.2
+     ],
+     "don": 15,
+     "boy": 0.5
+    },
+    {
+     "ad": "Lantern_01",
+     "p": [
+      -4.1,
+      0.5,
+      -1.2
+     ],
+     "don": 0,
+     "boy": 0.35
+    },
+    {
+     "ad": "wine_bottles_01",
+     "p": [
+      3.8,
+      0.95,
+      -2.6
+     ],
+     "don": 0,
+     "boy": 0.3
+    }
    ]
   }
  },
@@ -425,6 +711,28 @@
     14,
     14,
     5
+   ],
+   "ekModel": [
+    {
+     "ad": "potted_plant_02",
+     "p": [
+      4.3,
+      0,
+      -4.3
+     ],
+     "don": 0,
+     "boy": 1.5
+    },
+    {
+     "ad": "brass_candleholders",
+     "p": [
+      -0.3,
+      0.75,
+      -2.2
+     ],
+     "don": 0,
+     "boy": 0.3
+    }
    ]
   }
  },
@@ -447,6 +755,400 @@
   "_hepsi": {
    "gizleMalzeme": [
     "clay_roof_tiles"
+   ],
+   "ekModel": [
+    {
+     "ad": "planter_box_02",
+     "p": [
+      -2.2,
+      0,
+      -6.0
+     ],
+     "don": 0,
+     "boy": 0.6
+    },
+    {
+     "ad": "watering_can_metal_01",
+     "p": [
+      1.6,
+      0,
+      -3.2
+     ],
+     "don": 40,
+     "boy": 0.35
+    },
+    {
+     "ad": "painted_wooden_bench",
+     "p": [
+      2.6,
+      0,
+      -9.0
+     ],
+     "don": -90,
+     "boy": 0.9
+    },
+    {
+     "ad": "garden_gnome",
+     "p": [
+      -1.7,
+      0,
+      -2.6
+     ],
+     "don": 20,
+     "boy": 0.35
+    }
+   ]
+  }
+ },
+ "ev": {
+  "_hepsi": {
+   "ekModel": [
+    {
+     "ad": "potted_plant_01",
+     "p": [
+      -4.4,
+      0,
+      -4.6
+     ],
+     "don": 0,
+     "boy": 1.1
+    },
+    {
+     "ad": "book_encyclopedia_set_01",
+     "p": [
+      2.9,
+      0.42,
+      -2.7
+     ],
+     "don": 30,
+     "boy": 0.12
+    }
+   ]
+  }
+ },
+ "ofis": {
+  "_hepsi": {
+   "ekModel": [
+    {
+     "ad": "potted_plant_02",
+     "p": [
+      3.2,
+      0,
+      -5.4
+     ],
+     "don": 0,
+     "boy": 1.6
+    }
+   ]
+  }
+ },
+ "resmi_daire": {
+  "_hepsi": {
+   "ekModel": [
+    {
+     "ad": "korean_fire_extinguisher_01",
+     "p": [
+      -3.95,
+      0.5,
+      -5.0
+     ],
+     "don": 90,
+     "boy": 0.55
+    },
+    {
+     "ad": "potted_plant_01",
+     "p": [
+      3.7,
+      0,
+      -3.0
+     ],
+     "don": 0,
+     "boy": 1.1
+    },
+    {
+     "ad": "modular_street_seating",
+     "p": [
+      -3.4,
+      0,
+      -11.0
+     ],
+     "don": 90,
+     "boy": 0.8
+    }
+   ]
+  }
+ },
+ "iskele": {
+  "_hepsi": {
+   "ekModel": [
+    {
+     "ad": "wooden_barrels_01",
+     "p": [
+      1.75,
+      0,
+      -9.5
+     ],
+     "don": 20,
+     "boy": 0.9
+    },
+    {
+     "ad": "wooden_crate_01",
+     "p": [
+      -1.75,
+      0,
+      -6.8
+     ],
+     "don": 10,
+     "boy": 0.5
+    }
+   ]
+  }
+ },
+ "yali": {
+  "_hepsi": {
+   "ekModel": [
+    {
+     "ad": "brass_candleholders",
+     "p": [
+      0.0,
+      0.78,
+      -2.6
+     ],
+     "don": 0,
+     "boy": 0.35
+    },
+    {
+     "ad": "wine_bottles_01",
+     "p": [
+      0.6,
+      0.78,
+      -2.5
+     ],
+     "don": 0,
+     "boy": 0.32
+    }
+   ]
+  }
+ },
+ "hastane": {
+  "_hepsi": {
+   "ekModel": [
+    {
+     "ad": "industrial_storage_cart",
+     "p": [
+      2.8,
+      0,
+      -9.0
+     ],
+     "don": -90,
+     "boy": 1.0
+    },
+    {
+     "ad": "potted_plant_02",
+     "p": [
+      -3.0,
+      0,
+      -12.5
+     ],
+     "don": 0,
+     "boy": 1.5
+    }
+   ]
+  }
+ },
+ "avukat_burosu": {
+  "_hepsi": {
+   "ekModel": [
+    {
+     "ad": "wooden_bookshelf_worn",
+     "p": [
+      -4.8,
+      0,
+      -3.6
+     ],
+     "don": -90,
+     "boy": 2.0
+    },
+    {
+     "ad": "book_encyclopedia_set_01",
+     "p": [
+      -3.2,
+      0.45,
+      -0.9
+     ],
+     "don": 0,
+     "boy": 0.12
+    }
+   ]
+  }
+ },
+ "oda": {
+  "_hepsi": {
+   "ekModel": [
+    {
+     "ad": "wooden_bookshelf_worn",
+     "p": [
+      -2.7,
+      0,
+      -6.75
+     ],
+     "don": 0,
+     "boy": 1.9
+    },
+    {
+     "ad": "desk_lamp_arm_01",
+     "p": [
+      3.0,
+      0.76,
+      -3.4
+     ],
+     "don": 30,
+     "boy": 0.45
+    },
+    {
+     "ad": "potted_plant_04",
+     "p": [
+      -1.4,
+      0,
+      -6.7
+     ],
+     "don": 0,
+     "boy": 0.7
+    }
+   ]
+  }
+ },
+ "okul": {
+  "_hepsi": {
+   "ekModel": [
+    {
+     "ad": "standing_chalkboard_01",
+     "p": [
+      2.7,
+      0,
+      -6.0
+     ],
+     "don": -20,
+     "boy": 1.3
+    },
+    {
+     "ad": "potted_plant_01",
+     "p": [
+      -3.0,
+      0,
+      -9.0
+     ],
+     "don": 0,
+     "boy": 1.1
+    }
+   ]
+  }
+ },
+ "vapur": {
+  "_hepsi": {
+   "ekModel": [
+    {
+     "ad": "potted_plant_04",
+     "p": [
+      -3.6,
+      0,
+      -6.0
+     ],
+     "don": 0,
+     "boy": 0.6
+    }
+   ]
+  }
+ },
+ "sariyer_sahil": {
+  "_hepsi": {
+   "ekModel": [
+    {
+     "ad": "street_lamp_01",
+     "p": [
+      -3.0,
+      0,
+      -1.6
+     ],
+     "don": 0,
+     "boy": 4.0
+    },
+    {
+     "ad": "planter_box_01",
+     "p": [
+      3.2,
+      0,
+      -1.2
+     ],
+     "don": 0,
+     "boy": 0.6
+    }
+   ]
+  }
+ },
+ "kuzguncuk": {
+  "_hepsi": {
+   "ekModel": [
+    {
+     "ad": "painted_wooden_bench",
+     "p": [
+      0.7,
+      0,
+      -4.6
+     ],
+     "don": 0,
+     "boy": 0.9
+    },
+    {
+     "ad": "planter_pot_clay",
+     "p": [
+      1.9,
+      0,
+      -4.55
+     ],
+     "don": 0,
+     "boy": 0.5
+    },
+    {
+     "ad": "potted_plant_02",
+     "p": [
+      1.9,
+      0,
+      -4.55
+     ],
+     "don": 0,
+     "boy": 1.3
+    },
+    {
+     "ad": "watering_can_metal_01",
+     "p": [
+      -0.4,
+      0,
+      -4.4
+     ],
+     "don": 30,
+     "boy": 0.3
+    },
+    {
+     "ad": "street_lamp_01",
+     "p": [
+      -4.6,
+      0,
+      -4.3
+     ],
+     "don": 0,
+     "boy": 4.0
+    },
+    {
+     "ad": "plastic_crate_02",
+     "p": [
+      2.6,
+      0,
+      -4.5
+     ],
+     "don": 10,
+     "boy": 0.3
+    }
    ]
   }
  }

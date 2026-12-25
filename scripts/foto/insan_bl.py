@@ -420,22 +420,35 @@ def kol_burul(rig, s, derece):
     eksen_don(rig, 'lowerarm_' + s, b - a, derece)
 
 
-def parmaklar(rig, s, kivrim, bas=0.3):
+def parmaklar(rig, s, kivrim, bas=0.3, toplu=1.0):
+    """Doğal el: kıvrım işaret parmağından serçeye artar (gevşek elde serçe en kıvrık), uç boğumlar daha az; parmaklar
+    yana açılmaz (Rocketbox'ın dinlenme duruşunda parmaklar yelpaze gibi açık: 'toplu' ile birbirine yaklaşır)."""
     def P(n): return bas_noktasi(rig, n + '_' + s)
-    for f, ek in (('index', -0.15), ('middle', 0), ('ring', 0.1), ('pinky', 0.22)):
-        for n, c in (('01', 0.7), ('02', 1.0), ('03', 0.7)):
-            ad = f + '_' + n + '_' + s
+    def avuc_():
+        boy = (P('middle_02') - P('middle_01')).normalized(); en = (P('index_01') - P('pinky_01')).normalized()
+        return boy.cross(en).normalized() * (1 if s == 'l' else -1)
+    # 1) parmakları topla: kök boğum avuç normali çevresinde orta parmağa doğru döner
+    for f, aci in (('index', 5.0), ('ring', -4.0), ('pinky', -9.0)):
+        ad = f + '_01_' + s
+        if ad not in rig.pose.bones or 'middle_01_' + s not in rig.pose.bones: continue
+        # dönüş yönü: parmak ucunu orta parmağın ucuna yaklaştıran yön (ölçülür, işaret kuralına güvenilmez)
+        n = avuc_(); a = bas_noktasi(rig, ad); uc = uc_noktasi(rig, ad); m_uc = uc_noktasi(rig, 'middle_01_' + s)
+        yon = (uc - a); hedef = (m_uc - a)
+        isaret = 1 if yon.cross(hedef).dot(n) > 0 else -1
+        eksen_don(rig, ad, n, isaret * abs(aci) * toplu)
+    # 2) kıvrım
+    for f, ek in (('index', -0.25), ('middle', 0.0), ('ring', 0.15), ('pinky', 0.32)):
+        for n_, c in (('01', 0.65), ('02', 1.0), ('03', 0.6)):
+            ad = f + '_' + n_ + '_' + s
             if ad not in rig.pose.bones: continue
-            boy = (P('middle_02') - P('middle_01')).normalized(); en = (P('index_01') - P('pinky_01')).normalized()
-            avuc = boy.cross(en).normalized() * (1 if s == 'l' else -1)
-            sonraki = f + '_0' + str(int(n) + 1) + '_' + s
+            avuc = avuc_()
+            sonraki = f + '_0' + str(int(n_) + 1) + '_' + s
             yon = ((bas_noktasi(rig, sonraki) if sonraki in rig.pose.bones else uc_noktasi(rig, ad)) - bas_noktasi(rig, ad)).normalized()
             eksen_don(rig, ad, yon.cross(avuc).normalized(), (kivrim * (1 + ek)) * c)
-    for n, c in (('01', 0.4), ('02', 0.6), ('03', 0.5)):
-        ad = 'thumb_' + n + '_' + s
+    for n_, c in (('01', 0.4), ('02', 0.6), ('03', 0.5)):
+        ad = 'thumb_' + n_ + '_' + s
         if ad not in rig.pose.bones: continue
-        boy = (P('middle_02') - P('middle_01')).normalized(); en = (P('index_01') - P('pinky_01')).normalized()
-        avuc = boy.cross(en).normalized() * (1 if s == 'l' else -1)
+        avuc = avuc_()
         yon = (uc_noktasi(rig, ad) - bas_noktasi(rig, ad)).normalized()
         eksen_don(rig, ad, yon.cross(avuc).normalized(), bas * 100 * c)
 
@@ -461,15 +474,18 @@ def bak(rig, hedef, guc=1.0, gozler=True, goz_hedef=None):
 
 
 def kollar_uygula(rig, kollar):
-    """Kol duruşları: serbest (yanlarda, dirsek hafif bükük), onde (eller önde kavuşmuş), cep, kalca, kavus."""
+    """Kol duruşları: serbest (yanlarda, dirsek bükük), onde (eller önde kavuşmuş), cep, kalca, kavus, arka, telefon."""
     ileri, sol, yuk = govde_cercevesi(rig)
     pel = bas_noktasi(rig, 'pelvis'); gog = bas_noktasi(rig, 'spine_03'); oz = rig.scale[2]
     def nok(baz, x, y, z): return baz + sol * x * oz + ileri * y * oz + yuk * z * oz
     for s, sg in (('l', 1), ('r', -1)):
         k = kollar[s]
         if k == 'serbest':
-            iki_kemik_ik(rig, s, nok(pel, sg * 0.215, 0.1, -0.11), nok(pel, sg * 0.3, -0.6, 0.3)); kol_burul(rig, s, sg * -18)   # dirsek hafif bükük, el önde
-            parmaklar(rig, s, 24, 0.25)
+            # dirsek bükük, el uyluğun önünde; iki yan biraz farklı (dik ve simetrik "manken" duruşu olmasın)
+            fark = 0.025 if s == 'l' else -0.01
+            iki_kemik_ik(rig, s, nok(pel, sg * 0.215, 0.13 + fark, -0.09 + fark), nok(pel, sg * 0.3, -0.6, 0.3)); kol_burul(rig, s, sg * float(os.environ.get('FOTO_SB', '20')))
+            yonelt(rig, 'hand_' + s, (-sol * sg) * 0.25 + ileri * 0.25 - yuk * 1.0, 'middle_01_' + s)
+            parmaklar(rig, s, 30 if s == 'l' else 24, 0.22)
         elif k == 'onde':   # eller karın önünde üst üste
             ust = s == 'r'
             # bilek karın önünde (gövdenin 25 cm önü, kalçanın 6 cm altı): kol gövdeye girmesin
@@ -478,9 +494,10 @@ def kollar_uygula(rig, kollar):
             yonelt(rig, 'hand_' + s, (-sol * sg) * 0.9 + ileri * 0.15 - yuk * 0.4, 'middle_01_' + s)
             parmaklar(rig, s, 30, 0.2)
         elif k == 'cep':
-            iki_kemik_ik(rig, s, nok(pel, sg * 0.165, 0.065, -0.035), nok(pel, sg * 0.55, -0.35, 0.3)); kol_burul(rig, s, sg * 25)
-            parmaklar(rig, s, 25, 0.2)
-            yonelt(rig, 'hand_' + s, (nok(pel, sg * 0.14, 0.09, -0.16) - bas_noktasi(rig, 'hand_' + s)), 'middle_01_' + s)
+            # el cepte: bilek cep ağzında, el aşağı ve içe, parmaklar kumaşın içinde kalır (kemerin üstünde durmaz)
+            iki_kemik_ik(rig, s, nok(pel, sg * 0.16, 0.06, -0.075), nok(pel, sg * 0.55, -0.35, 0.3)); kol_burul(rig, s, sg * 25)
+            parmaklar(rig, s, 35, 0.25)
+            yonelt(rig, 'hand_' + s, (nok(pel, sg * 0.125, 0.045, -0.24) - bas_noktasi(rig, 'hand_' + s)), 'middle_01_' + s)
         elif k == 'kalca':
             iki_kemik_ik(rig, s, nok(pel, sg * 0.2, 0.01, 0.07), nok(pel, sg * 0.7, -0.25, 0.25)); kol_burul(rig, s, sg * 70)
             yonelt(rig, 'hand_' + s, nok(pel, sg * 0.12, 0.06, 0.02) - bas_noktasi(rig, 'hand_' + s), 'middle_01_' + s)
@@ -490,6 +507,10 @@ def kollar_uygula(rig, kollar):
             yonelt(rig, 'hand_' + s, (-sol * sg) * 0.35 + ileri * 0.9 + yuk * 0.12, 'middle_01_' + s)
             kol_burul(rig, s, sg * float(os.environ.get('FOTO_TEL_BURUL', '-70')))
             parmaklar(rig, s, 38, 0.35)
+        elif k == 'arka':   # eller arkada kavuşmuş (bilekler kalçanın arkasında), omuzlar hafif geride
+            iki_kemik_ik(rig, s, nok(pel, sg * 0.07, -0.16, -0.01 + (0.02 if s == 'r' else 0)), nok(pel, sg * 0.45, 0.2, 0.3))
+            kol_burul(rig, s, sg * -30)
+            parmaklar(rig, s, 35, 0.25)
         elif k == 'kavus':
             ust = s == 'r'
             iki_kemik_ik(rig, s, nok(gog, -sg * 0.1, 0.17 + (0.03 if ust else 0), -0.02 + (0.035 if ust else -0.01)), nok(gog, sg * 0.5, 0.6, -0.2))

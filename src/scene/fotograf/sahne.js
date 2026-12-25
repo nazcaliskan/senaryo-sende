@@ -148,7 +148,9 @@ function tonUygula() {
   if ((curMood === 'gece' || curMood === 'yagmur') && plakaAilesi(curSet, curMood) === 'sicak') r = [r[0], null, 0];
   if (plaka.ton0 === undefined) plaka.ton0 = plaka.ton;
   plaka.ton = r[1] ? karis(plaka.ton0 || '#ffffff', r[1], r[2]) : plaka.ton0;
-  const isik = Math.max(0.72, Math.min(1.08, (plaka.isik || 1) * r[0]));
+  // gece dış mekânda (soğuk aile) karakterler karanlık plakanın önünde parlak kalıyordu: alt sınır daha düşük
+  const karanlik = (curMood === 'gece' || curMood === 'yagmur') && plakaAilesi(curSet, curMood) === 'soguk';
+  const isik = Math.max(karanlik ? 0.6 : 0.72, Math.min(1.08, (plaka.isik || 1) * r[0] * (karanlik ? 0.92 : 1)));
   kok.style.setProperty('--fparlak', isik.toFixed(3));
   for (const k in kutular) { kutular[k].kirli = true; }
 }

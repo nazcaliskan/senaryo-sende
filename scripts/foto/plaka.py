@@ -121,6 +121,34 @@ for o in bpy.data.objects:
         cn = m.node_tree.nodes.new('ShaderNodeVertexColor'); cn.layer_name = ca
         m.node_tree.links.new(cn.outputs['Color'], b.inputs['Base Color'])
 
+# 6. tur: düz renkli yüzeyler (dokusuz duvar, tavan, dolap, sıva) bilgisayar çizimi gibi pürüzsüz ve tek tondu: ince
+# sıva/boya dokusu (çok ölçekli gürültü: hafif ton dalgalanması, mikro tümsek, pürüz değişimi). Dokulu, ışıyan, cam ve
+# köşe renkli malzemelere dokunulmaz. Ayar: duzDoku (0 kapatır), duzTon, duzTumsek.
+DUZ = A.get('duzDoku', 1.0)
+if DUZ:
+    for mat in bpy.data.materials:
+        if not mat.use_nodes or mat.name.startswith(('CAM|', 'NEON', 'PH|')): continue
+        nt = mat.node_tree
+        b = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        if not b or b.inputs['Base Color'].links or b.inputs['Emission Strength'].default_value > 0: continue
+        if b.inputs['Transmission Weight'].default_value > 0.1 or b.inputs['Alpha'].default_value < 0.95: continue
+        tc = nt.nodes.new('ShaderNodeTexCoord')
+        n1 = nt.nodes.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 3.0; n1.inputs['Detail'].default_value = 6; n1.inputs['Roughness'].default_value = 0.55
+        n2 = nt.nodes.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 140.0; n2.inputs['Detail'].default_value = 4
+        nt.links.new(tc.outputs['Object'], n1.inputs['Vector']); nt.links.new(tc.outputs['Object'], n2.inputs['Vector'])
+        c0 = tuple(b.inputs['Base Color'].default_value)
+        hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Color'].default_value = c0
+        mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 1 - 0.09 * A.get('duzTon', 1.0) * DUZ; mr.inputs['To Max'].default_value = 1 + 0.06 * A.get('duzTon', 1.0) * DUZ
+        nt.links.new(n1.outputs['Fac'], mr.inputs['Value']); nt.links.new(mr.outputs['Result'], hs.inputs['Value'])
+        nt.links.new(hs.outputs['Color'], b.inputs['Base Color'])
+        r0 = b.inputs['Roughness'].default_value
+        if not b.inputs['Roughness'].links:
+            mr2 = nt.nodes.new('ShaderNodeMapRange'); mr2.inputs['To Min'].default_value = max(0, r0 - 0.08); mr2.inputs['To Max'].default_value = min(1, r0 + 0.1)
+            nt.links.new(n1.outputs['Fac'], mr2.inputs['Value']); nt.links.new(mr2.outputs['Result'], b.inputs['Roughness'])
+        if not b.inputs['Normal'].links:
+            bm = nt.nodes.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = 0.12 * A.get('duzTumsek', 1.0) * DUZ; bm.inputs['Distance'].default_value = 0.002
+            nt.links.new(n2.outputs['Fac'], bm.inputs['Height']); nt.links.new(bm.outputs['Normal'], b.inputs['Normal'])
+
 # gölge düşürmeyen yüzeyler (oyunda golgesiz): tavan, ışıklı pencere, ampul
 for o in bpy.data.objects:
     if o.type == 'MESH' and 'GOLGESIZ' in o.name: o.visible_shadow = False
@@ -131,6 +159,16 @@ def _gizle(o):
 for ad in A.get('gizle', []):
     for o in list(bpy.data.objects):
         if ad in o.name: _gizle(o)
+# bölgeye göre gizle (6. tur: oyuncak kutu binaların yerine gerçek cephe modelleri): sınır kutusu tamamen
+# [xmin, xmax, ymin, ymax, zmin, zmax] (three koordinatı) içinde kalan ağlar
+for kb in A.get('gizleBolge', []):
+    bpy.context.view_layer.update()
+    for o in list(bpy.data.objects):
+        if o.type != 'MESH' or o.hide_render: continue
+        pts = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        xs = [p_.x for p_ in pts]; ys = [p_.z for p_ in pts]; zs = [-p_.y for p_ in pts]
+        if min(xs) >= kb[0] and max(xs) <= kb[1] and min(ys) >= kb[2] and max(ys) <= kb[3] and min(zs) >= kb[4] and max(zs) <= kb[5]:
+            o.hide_render = True
 # malzemesine göre gizle (ör. Blender'a bozuk aktarılan piramit çatı)
 for ad in A.get('gizleMalzeme', []):
     for o in list(bpy.data.objects):
@@ -154,6 +192,30 @@ def agac_ekle(a, i):
         o.scale = tuple(v * olc for v in o.scale); o.location = bv(a['p']); o.rotation_euler.z += (a.get('tohum', i) * 1.7) % 6.28
 AGACLAR = B.get('agaclar', [])
 for i, a in enumerate(AGACLAR): agac_ekle(a, i)
+
+# 6. tur: ek eşyalar (Poly Haven, CC0; $FOTO/phm/<ad>/*.gltf, scripts/kapak/model-indir.py ile): ayardaki 'ekModel'
+# listesi; her biri { ad, p: [x, y, z] (three koordinatı, taban noktası), don (derece, y çevresinde), boy (m, en yüksek
+# boyut ölçeği; yoksa modelin kendi ölçüsü), s (ölçek çarpanı) }
+def model_ekle(m):
+    import glob
+    yol = next(iter(glob.glob(os.path.join(FOTO, 'phm', m['ad'], '*.gltf'))), None)
+    if not yol: print('UYARI model yok', m['ad']); return
+    once = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=yol)
+    yeni = [o for o in bpy.data.objects if o not in once]
+    kok = [o for o in yeni if o.parent is None]
+    bpy.context.view_layer.update()
+    pts = [o.matrix_world @ Vector(c) for o in yeni if o.type == 'MESH' for c in o.bound_box]
+    if not pts: return
+    zmin = min(v.z for v in pts); boy = max(v.z for v in pts) - zmin
+    olc = (m['boy'] / max(boy, 1e-3) if m.get('boy') else 1.0) * m.get('s', 1.0)
+    for o in kok:
+        o.location = o.location - Vector((0, 0, zmin))
+    bpy.context.view_layer.update()
+    piv = bpy.data.objects.new('ek_' + m['ad'], None); sc_ = bpy.context.scene; sc_.collection.objects.link(piv)
+    for o in kok: o.parent = piv
+    piv.scale = (olc, olc, olc); piv.location = bv(m['p']); piv.rotation_euler.z = math.radians(m.get('don', 0))
+    print('EK', m['ad'], 'olcek %.2f' % olc, 'boy %.2f' % boy, flush=True)
+for m in A.get('ekModel', []): model_ekle(m)
 
 # ---------------------------------------------------------------- ışıklar
 # three.js (fiziksel ışık): nokta/spot şiddeti kandela, yönlü ışık lüks. Cycles: nokta W = 4π·cd·k
@@ -199,10 +261,20 @@ w = bpy.data.worlds.new('dunya'); sc.world = w; w.use_nodes = True
 wn = w.node_tree.nodes; wl = w.node_tree.links; wn.clear()
 wo = wn.new('ShaderNodeOutputWorld')
 hd = A.get('hdri')
+# 6. tur: fotoğraf arka plan (hdriPlaka): mekânın kendi geometrisi gizlenir, gerçek bir sokağın yüksek çözünürlüklü
+# HDRI'sı (Poly Haven, CC0) kamera yönünde arka plan olur (ufuk ve kamera yüksekliği plakalarla aynı: göz hizası)
+HP = A.get('hdriPlaka')
+if HP:
+    for o in bpy.data.objects:
+        if o.type in ('MESH', 'CURVE', 'LIGHT') and not o.name.startswith(('yagmur', 'damla')): o.hide_render = True
+    hd = HP['ad']
+HD_COZ = HP.get('cozunurluk', '2k') if HP else '2k'
+if HP:   # yalnızca arka plan: önem haritası gereksiz (16K'da bellek yetmiyordu)
+    w.cycles.sampling_method = 'NONE'
 bg = wn.new('ShaderNodeBackground'); bg.inputs[1].default_value = A.get('hdriGuc', 1.0)
-if hd and os.path.exists(os.path.join(FOTO, 'hdri', hd + '_2k.hdr')):
-    env = wn.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(os.path.join(FOTO, 'hdri', hd + '_2k.hdr'))
-    tc = wn.new('ShaderNodeTexCoord'); mp = wn.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (0, 0, math.radians(A.get('hdriDon', 0)))
+if hd and os.path.exists(os.path.join(FOTO, 'hdri', hd + '_' + HD_COZ + '.hdr')):
+    env = wn.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(os.path.join(FOTO, 'hdri', hd + '_' + HD_COZ + '.hdr')); env.interpolation = 'Cubic'
+    tc = wn.new('ShaderNodeTexCoord'); mp = wn.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (0, 0, math.radians(float(os.environ.get('PLAKA_HDRI_DON', A.get('hdriDon', 0)))))
     wl.new(tc.outputs['Generated'], mp.inputs[0]); wl.new(mp.outputs[0], env.inputs[0])
     hs = wn.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = A.get('hdriDoygun', 1.0); wl.new(env.outputs[0], hs.inputs['Color'])
     tn = wn.new('ShaderNodeMix'); tn.data_type = 'RGBA'; tn.blend_type = 'MULTIPLY'; tn.inputs[0].default_value = 1

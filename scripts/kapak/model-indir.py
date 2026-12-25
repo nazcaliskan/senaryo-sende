@@ -5,7 +5,9 @@ al = lambda url, yol: subprocess.run(['curl', '-sSfL', '-o', yol, url], check=Tr
 kl = sys.argv[1]
 for ad in sys.argv[2:]:
     d = os.path.join(kl, ad); os.makedirs(d, exist_ok=True)
-    g = json.loads(subprocess.run(['curl', '-sSfL', 'https://api.polyhaven.com/files/' + ad], check=True, capture_output=True).stdout)['gltf']['1k']['gltf']
+    js = json.loads(subprocess.run(['curl', '-sSfL', 'https://api.polyhaven.com/files/' + ad], check=True, capture_output=True).stdout)
+    if 'gltf' not in js: print(ad, 'glTF yok, atlandı'); continue
+    g = js['gltf']['1k']['gltf']
     hedef = os.path.join(d, ad + '_1k.gltf')
     if not os.path.exists(hedef): al(g['url'], hedef)
     for yol, f in g.get('include', {}).items():

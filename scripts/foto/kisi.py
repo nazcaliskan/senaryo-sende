@@ -37,7 +37,8 @@ IFADE = {
     # aşağı), şaşkınlık (kaşlar yukarı, gözler açık, çene düşük), endişe, utanç (bakış aşağı, tek yanlı küçük gülümseme).
     'notr': {},
     # Rocketbox ARKit şekilleri çok hafif: değerler 1'in üstüne taşınır (şekil doğrusal; karisim en çok 2,0'a izin verir)
-    'gulumse': {'smile': 1.6, 'cheekSquint': 1.4, 'eyeSquint': 0.8, 'upperUp': 0.12},
+    # gülümseme simetrik ve hafif açık (üst dişler görünür, dudaklar aralık): telefonda gerçek gülümseme okunur
+    'gulumse': {'smile': 1.6, 'cheekSquint': 1.4, 'eyeSquint': 0.8, 'upperUp': 0.45, 'lowerDown': 0.3, 'jawOpen': 0.1},
     'kahkaha': {'smile': 1.7, 'jawOpen': 0.5, 'lowerDown': 0.35, 'cheekSquint': 1.5, 'eyeSquint': 1.0, 'browOuterUp': 0.3, 'browInnerUp': 0.3, 'upperUp': 0.5},
     'uzgun': {'frown': 1.7, 'browInnerUp': 1.4, 'eyeLookDown': 0.4, 'press': 0.4, 'blink': 0.25, 'rollLower': 0.2, 'eyeSquint': 0.15},
     'kizgin': {'browDown': 1.6, 'noseSneer': 1.1, 'press': 1.2, 'eyeSquint': 0.5, 'frown': 0.6, 'mouthClose': 0.25},
@@ -81,10 +82,24 @@ up()
 # ---------------------------------------------------------------- duruş
 # B duruşu: karakterin kendi duruşundan farklı, onunla uyumlu ikinci bir duruş (oyunda sahneden sahneye değişir)
 IKINCI = {'serbest': ('cep', 'serbest'), 'onde': ('serbest', 'serbest'), 'cep': ('kavus', 'kavus'), 'kalca': ('serbest', 'cep'), 'kavus': ('onde', 'onde')}
+# 6. tur: tarifte "serbest" olan karakterler (çoğunluk) hep aynı duruyordu: kimliğin özetiyle doğal çeşitler seçilir
+# (iki kol serbest ama asimetrik, tek el cepte, iki el cepte, eller arkada, eller önde). Oyuncu avatarları hariç:
+# kıyafet parçaları avatarlar arasında piksel hizası ister (hepsi aynı duruş).
+CESIT_A = [('serbest', 'serbest'), ('cep', 'serbest'), ('serbest', 'cep'), ('cep', 'cep'), ('arka', 'arka'), ('onde', 'onde'), ('serbest', 'kalca')]
+CESIT_B = [('kavus', 'kavus'), ('cep', 'cep'), ('onde', 'onde'), ('serbest', 'cep'), ('kalca', 'serbest'), ('arka', 'arka')]
 def kollar_ab(b):
     kl, kr = K.get('kol_l', 'serbest'), K.get('kol_r', 'serbest')
+    oyuncu = K['kimlik'].startswith('oyuncu.')
+    if not oyuncu and K.get('poz') == 'serbest' and kl == kr == 'serbest' and not os.environ.get('FOTO_CESITSIZ'):
+        h = _ozet(K['kimlik'])
+        a = CESIT_A[h % len(CESIT_A)]
+        if not b: return {'l': a[0], 'r': a[1]}
+        adaylar = [x for x in CESIT_B if x != a]; x = adaylar[_ozet(K['kimlik'] + '/B') % len(adaylar)]
+        if TEL_B[0]: x = (x[0] if x[0] in ('cep', 'kalca', 'serbest') else 'serbest', 'telefon')
+        return {'l': x[0], 'r': x[1]}
     if not b: return {'l': kl, 'r': kr}
     x = IKINCI.get(K.get('poz'), ('cep', 'serbest')); return {'l': x[0], 'r': x[1]}
+TEL_B = [False]
 # Gençlerde ikinci duruş kimi zaman elde telefon (kimliğin özetiyle, sabit)
 def _ozet(x):
     h = 2166136261
@@ -92,6 +107,7 @@ def _ozet(x):
     return h
 if K.get('yas') == 'genc' and K.get('poz') in ('serbest', 'onde', 'kalca') and _ozet(K['kimlik']) % 2 == 0 or os.environ.get('FOTO_TELEFON'):
     IKINCI[K.get('poz')] = ('serbest', 'telefon') if K.get('poz') != 'kalca' else ('kalca', 'telefon')
+    TEL_B[0] = True
 TELEFON = [None]
 def poz_kur(b=False):
     if TELEFON[0]: bpy.data.objects.remove(TELEFON[0]); TELEFON[0] = None
@@ -118,7 +134,7 @@ SK = sekil_anahtarlari(meshler)
 # yetmediği yerde ifadeyi taşır. Değerler mm, başın eksenlerinde (dış, yukarı, ileri); 'x' çift kemikte iki yana
 # aynalanır, 'l'/'r' tek yan (karakterin solu/sağı). Yalnızca ifade karelerinde (gövde nötr).
 KEMIK = {
-    'gulumse': {'mouthcorner': (3.0, 5.0, -1.0), 'cheek': (0.8, 2.2, 0), 'eyeblinkbottom': (0, 1.4, 0), 'upperlip': (0, 0.8, 0)},
+    'gulumse': {'mouthcorner': (3.0, 5.0, -1.0), 'cheek': (0.8, 2.2, 0), 'eyeblinkbottom': (0, 1.4, 0), 'upperlip': (0, 1.8, 0), 'm:upperlip': (0, 1.5, 0), 'm:bottomlip': (0, -1.0, 0)},
     'kahkaha': {'mouthcorner': (4.0, 6.0, -1.0), 'cheek': (0.8, 3.0, 0), 'eyeblinkbottom': (0, 1.8, 0), 'upperlip': (0, 1.2, 0)},
     'uzgun': {'mouthcorner': (-1.0, -4.0, 0), 'innereyebrow': (-1.0, 3.5, 0), 'outereyebrow': (0, -2.0, 0), 'm:middleeyebrow': (0, 3.0, 0), 'm:bottomlip': (0, 1.0, 0.5)},
     'kizgin': {'innereyebrow': (-2.5, -5.0, 1.0), 'm:middleeyebrow': (0, -4.0, 0.5), 'outereyebrow': (0, -1.0, 0), 'mouthcorner': (-1.0, -1.5, 0),
