@@ -57,7 +57,7 @@ Kanon eklemeleri: 1984'te Müzeyyen kasaya Cevdet'e “açma” diye bir zarf ko
 genç garson Yaşar'ı o gece Cevdet kurtarmış olabilir (Balıkçı Yaşar'ın borcu); Rıfat 1984 baskınının küpürünü saklamış (krupiye Vahap Ş.,
 bugün Nevzat'ın şoförü); Nadide Hanım'ın kapısının arkasında “Saliha ve Hatice, 1967” fotoğrafı; Hatice'nin boynundaki ince zincir
 1984'te Müzeyyen'in (i_kiz_zincir ile); Kenan denizden bir şişeyle “Ben yakmadım” yazdı; Perihan'ın elindeki kredi dosyası sigortanın
-devrinin on ay önce Bekir'e yapıldığını gösterir; Nevzat j_nevzat_vahap ile satırı Vahap'a yazdırdığını itiraf eder.
+devrinin sekiz ay önce, senetten iki gün sonra Bekir'e yapıldığını gösterir; Nevzat j_nevzat_vahap ile satırı Vahap'a yazdırdığını itiraf eder.
 
 | Bölüm | Yeni sahne (düğüm) | Bayraklar | Nerede karşılık bulur |
 |---|---|---|---|

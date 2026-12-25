@@ -296,7 +296,7 @@ export const bolum9 = {
       [N, 'Bahçe kapısında Perihan komiserin yanında duruyor. Dönüp seni çağırıyor; komiser bir dakika izin veriyor.', 'k9_perihan_ihbar'],
       [N, 'Perihan mutfağın sağlam kalan köşesinde dilekçeyi yazıyor. Kalemi duruyor; seni yanına çağırıyor.', 'k9_perihan_anlas'],
       [N, 'Perihan bahçe kapısında duruyor. Gitmeden önce dosyasından tek bir kâğıt çıkarıp sana uzatıyor.', 'k9_perihan_kov'],
-      [N, 'Kâğıt Kenan’ın on ay önceki kredi başvurusu. Kenarında Perihan’ın el yazısı: “Sigorta poliçesinin devri bundan iki gün sonra. Bekir’e.”'],
+      [N, 'Kâğıt Kenan’ın sekiz ay önce Bekir’e imzaladığı senedin sureti. Kenarında Perihan’ın el yazısı: “Sigorta poliçesinin devri bundan iki gün sonra. Bekir’e.”'],
       ['perihan', 'Bunu kimin göreceğine siz karar verin. Ben kırk yıllık bir aileye bir kere yanlış imza attım, ikincisini atmam.']],
       ipucu: 'Bu kâğıt Kenan’ın borcunu da Bekir’in planını da gösteriyor. Kimin elinde duracağı yarın her şeyi değiştirebilir.',
       choices: [
@@ -306,7 +306,7 @@ export const bolum9 = {
 
     j7q: { set: 'bahce', mood: 'normal', on: ['perihan'], lines: [
       [N, 'Kenan kâğıdı okurken yüzünün rengi gidiyor. “Bilmiyordum” diyor. “Bekir ‘formalite’ demişti.” Kâğıdı katlayıp cebine koyuyor.', 'j_devir_kenan'],
-      [N, 'Komiser kâğıdı okuyup bir poşete koyuyor. “Sigortanın devri” diyor. “Yangından iki gün önce değil, on ay önce. Bekir sabırlı adam.”', 'j_devir_komiser'],
+      [N, 'Komiser kâğıdı okuyup bir poşete koyuyor. “Sigortanın devri” diyor. “Yangından iki gün önce değil, sekiz ay önce. Bekir sabırlı adam.”', 'j_devir_komiser'],
       ['perihan', 'Çünkü yangın gecesi yokuşta Bekir’in adamını gördüm ve hiçbir şey yapmadım. Bu kâğıt o gecenin borcu.', 'j_devir_neden'],
       [N, 'Hatice masanın başından sesleniyor: tabaklar dizilmiş, çatlak olanlar yine onun önünde; sofra bekliyor.']], next: 'j8' },
 
