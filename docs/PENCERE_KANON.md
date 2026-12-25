@@ -6,6 +6,38 @@ Her bölüm bitince özetini, bayraklarını ve kanona eklediği ayrıntıları 
 ## Ölçerler
 aras, deniz, ege (iliskiler: kalp), nermin (güven). 0-5, başlangıç 2. Koşul: 'aras>=3'.
 
+## Karar omurgası (2026-12 yeniden yazım)
+Bütün bölümler yeni kurallarla baştan yazıldı (doğal Türkçe, kısa sahneler, bölüm başına iki büyük karar ve iki mini oyun).
+Gizem ve çözüm aynı (Kaptan Bayram fırtınanın ertesi sabahı 7.40’ta bütün bina için başvurdu; Nermin onu korumak için yılbaşında
+yalandan üstlendi). Aşağıdaki eski bölüm özetleri arka plan için durur; bayrakların çoğu artık kullanılmıyor.
+Deliller: dilekce (4, her yolda), catlak (5, e2), vekalet (6, iki yolda), defne_listesi (7, h3), basvuru_no (8, i8), seyir_defteri
+(9, j4b her yolda). 10. bölümde doğru suçlama seyir_defteri ya da basvuru_no ile açılır; Bayram’a “anlat” dediysen kendisi anlatır.
+
+| Bölüm | Büyük karar 1 | Büyük karar 2 | Sonra nerede görünür |
+|---|---|---|---|
+| 1 | k1_ege_soyle / k1_ege_sakla (imzayı tanıdın mı) | k1_not_eski / k1_not_yeni / k1_kutu_kapali (teneke kutu) | 1 gece üç notu, 2 Telve’de Deniz’in sorusu, 10 ep_aras, ep_deniz, ep_ege |
+| 2 | k2_ege_dinle / k2_ege_kov (sahilde bir saat) | k2_oy_hayir / k2_oy_evet (ilk toplantı) | 2 Ege’nin sokaktaki cümlesi, 3 Ege’nin biletleri, 10 ep_ege, ep_lobi |
+| 3 | k3_nota_ver / k3_nota_sakla (dört nota) | k3_ege_git / k3_konser (son vapur ya da konser) | 3 sinemada şarkı biter ya da susar, 4 önceki, 5 çatıda Aras, 10 ege kapısı, ep_aras |
+| 4 | k4_mektup_ac / k4_mektup_ege / k4_mektup_kapali (on iki mektup) | k4_itiraz / k4_itiraz_yok (mühre itiraz) | 5 Ege’nin kapıdaki cümlesi, bodrum, 6 ikizler, 7 Ege’nin vedası, 10 oylama (k4r), ep_lobi |
+| 5 | k5_deniz_git / k5_deniz_kal (Kerem’in teklifi) | k5_sarki_sat / k5_sarki_tut (reklam) | 6 radyoda reklam ya da “Satılık” ilanı, ameliyatı kim ödedi, 7 Deniz’in anahtarlığı, 10 ep_deniz, ep_aras |
+| 6 | k6_nermin_sorgu / k6_vekalet_sakla (vekâlet) | k6_yb_aras / k6_yb_deniz / k6_yb_ege (yılbaşı) | 7 Nermin’in kapısı, 10 aras/deniz/ege kapıları, ep_nermin |
+| 7 | k7_zarf_nermin / k7_zarf_muammer / k7_zarf_acik (piyanodaki zarf) | k7_deniz_dur / k7_deniz_git / k7_deniz_vapur (gece vapuru) | 8 Muammer Bey’in cümlesi, Telve’de Deniz, 10 nermin kapısı, ep_deniz, ep_aras |
+| 8 | k8_defter_ac / k8_defter_nermin / k8_defter_geri (seyir defteri) | k8_davet_aras / _deniz / _ege / _yok (on dört şubat) | 9 önceki, 10 aras/deniz/ege/çöpçatan kapıları, ep_nermin, ep_copcatan |
+| 9 | k9_defne_ikna / k9_kumbara / k9_ege_halletsin (dört oy) | k9_bayram_anlatsin / k9_bayram_sir (Bayram’ın sırrı) | 10 toplantı (k3b ya da k3s), oylamanın satırları, ep_lobi |
+| 10 | k10_bayram / k10_nermin / k10_kimse (k10_gercek: Bayram anlattı) | k10_son_* (k8: yalnızca açılmış sonlar) | sonlar |
+
+## Sonlar ve açılma koşulları (10. bölüm k8)
+- p_aras Son Şarkı (klasik): aras>=4 ve (k8_davet_aras ya da k6_yb_aras) -> aras_acik.
+- p_deniz Telve (klasik): deniz>=4 ve (k8_davet_deniz ya da k6_yb_deniz) -> deniz_acik.
+- p_ege Lizbon (karanlık): ege>=4 ve (k8_davet_ege, k6_yb_ege ya da k3_ege_git) -> ege_acik.
+- p_nermin Altmış Yıllık İp (sapma): nermin>=4, k7_zarf_nermin ya da k7_zarf_muammer, ve Nermin’i suçlamadın -> nermin_acik.
+- p_copcatan Çöpçatan (komik): k8_davet_yok, aras>=3, deniz>=3 -> cop_acik.
+- p_lobi Lobi (karanlık, yeni): bina_kayip = gerçek söylenmedi ve 4. bölümde itiraz edilmedi.
+- p_kendin Kendi Penceren (buruk): her zaman.
+Bina: gerçek söylendiyse ya da k4_itiraz ise güçlendirilir (k4g), değilse yıkım (k4y).
+Mini oyunlar: 1 ara + sıra, 2 sohbet + ara, 3 sıra + ara, 4 ara + sohbet, 5 ara + kanıt, 6 sıra + ara, 7 sıra + sohbet,
+8 ara + sohbet, 9 kanıt + sıra, 10 ara + kanıt.
+
 ## Karakterler ve kanon ayrıntıları
 - Oyuncu ({ad}): 28 yaşında, solak (elinin yanında mürekkep lekesi). Leylak Apartmanı 7 numaraya kiracı olarak taşındı
   (babaannesi Saniye Hanım'ın eski dairesi; 11 yaşında son yazını burada geçirdi). İşi, evi, bir ilişkiyi bırakıp geldi.
