@@ -49,7 +49,7 @@ export const bolum1 = {
       [N, 'Yan masada Sarp oturuyor. Sarp dokuz buçuktan önce gelmez, ama bugün ceketi sandalyesinde, kravatı da boynunda.'],
       ['sarp', 'Günaydın {ad}! Pazartesi raporunu bugün beraber mi çalıştırsak? Bir göreyim nasıl yapıyorsun.'],
       [N, 'Sarp iki yıldır o makroyu merak eder ama bugüne kadar bir kez bile sormadı. Konuşurken kulakları kızarıyor.'],
-      [N, 'Karşı sıradan Eda bakıyor. Finanstaki en yakın arkadaşın, kaşını kaldırıp gözüyle camlı toplantı odasını gösteriyor.'],
+      [N, 'Finanstaki en yakın arkadaşın Eda karşı sıradan sana bakıyor. Kaşını kaldırıp gözüyle camlı toplantı odasını gösteriyor.'],
       [N, 'Boğaziçi odasında Burcu Hanım oturuyor. Önünde beyaz zarflar ve bir kutu peçete var.']],
       ipucu: 'Sarp bir şey biliyor. Sormak da susmak da bir şey söyler.',
       choices: [
@@ -64,13 +64,13 @@ export const bolum1 = {
       next: 'g1ara' },
 
     g1ara: { set: 'ofis', lines: [
-      [N, 'Saat dokuz on beş. Toplantıya on beş dakika var ve bir şey sana masanın çevresine bakmanı söylüyor.'],
+      [N, 'Saat dokuz on beş, toplantıya on beş dakika var. İçinden bir ses, masanın çevresine bir göz atmanı söylüyor.'],
       [N, 'Neye ihtiyacın olacağını bilmiyorsun. Ama bir şey olacaksa, elinin altında olsun istiyorsun.']],
       ipucu: 'Bir not, bir saat. İkisi yan yana gelince bir şey anlatıyor.',
       oyun: { tur: 'ara', soru: 'Toplantıdan önce masanın çevresine bak.', gerek: 2, hak: 4, noktalar: [
         { yer: 'saksi', ad: 'Sarkıt lamba', t: 'Sarkıt lambanın abajuruna sıkışmış bir not buluyorsun, eylülden kalma, kendi yazın: “12 Eylül. Hakan’a sor: iptaller prime dahil mi?”' },
         { yer: 'cam_oda', ad: 'Mutfak tezgâhı', t: 'Mutfak tezgâhının yanındaki ekranda Boğaziçi odasının rezervasyonunu okuyorsun: “Hakan Akın, pazar 21.05.” Toplantıyı dün gece kurmuş.' },
-        { yer: 'kolon', ad: 'Beton kolon', bos: true, t: 'Kolonda geçen yılbaşından kalma bir bant parçası. Kimse sökmeye üşenmemiş, kimse de sökmemiş.' },
+        { yer: 'kolon', ad: 'Beton kolon', bos: true, t: 'Kolonda geçen yılbaşından kalma bir süs bandı. Bir yıldır herkes “sökeceğim” diyor, kimse sökmüyor.' },
         { yer: 'hali', ad: 'Fayans zemin', bos: true, t: 'Fayansta bir kahve lekesi var. Sarp’ın çarşamba günü döktüğü.' },
         { yer: 'pencere', ad: 'Koridorun ucu', bos: true, t: 'Koridorun ucundaki pencereden karşı plazanın otoparkı görünüyor. Bu kattan Boğaz hiç görünmedi.' }] },
       choices: [
@@ -91,7 +91,7 @@ export const bolum1 = {
         { t: 'Hiçbir şey deme.', to: 'a4', set: 'sakin', varsayilan: true }] },
 
     a4: { set: 'ofis', mood: 'gergin', on: ['hakan', 'burcu'], soru: 'Kalemi alıyor musun?', lines: [
-      ['hakan', 'Kimseye neden diye sorulmuyor bu. Yapı değişti, o kadar.', 'neden_ben'],
+      ['hakan', 'Bunun bir nedeni yok {ad}, kişisel değil. Yapı değişti, o kadar.', 'neden_ben'],
       [N, 'Hakan Bey’in gülümsemesi bir an donuyor. Akıllı saatine bakıyor, sonra Burcu Hanım’a.', 'mail_ima'],
       ['hakan', 'Açıkçası hatırlamıyorum. Günde iki yüz mail geliyor bana.', 'mail_ima'],
       [N, 'Sesin çıkmıyor. Burcu Hanım bu sessizliği bekliyormuş gibi bir sonraki kâğıda geçiyor.', 'sakin'],
@@ -121,15 +121,15 @@ export const bolum1 = {
       ['burcu', 'Dizüstü bilgisayarınızı akşam altıda IT’den Tuna Bey teslim alacak. Yaka kartınız da aynı saatte kapanacak. Kişisel eşyalarınızı bugün toplamanız rica olunur.'],
       [N, 'Sesi hiç değişmiyor. Bunu bu sabah başka birine de okumuş olabilir; yarın başkasına da okuyacak.'],
       ['burcu', 'Sorunuz var mı?'],
-      [N, '“Hayır,” diyorsun. Sonra kendine şaşırıyorsun: altı yıl sonra sorulacak tek soru buysa, bir sorun bile kalmamış demek.'],
+      [N, '“Hayır,” diyorsun. Sonra buna sen de şaşırıyorsun: altı yılın sonunda soracak tek bir sorun bile kalmamış.'],
       [N, 'Koridorda yürürken telefonun titriyor: “Burcu Tezel sizi Satış Operasyon grubundan çıkardı.” Grupta en son sen yazmıştın, cuma akşamı: “İyi hafta sonları ekip.”']],
       next: 'a6' },
 
     a6: { set: 'ofis', on: ['sarp', 'eda'], soru: 'Bunları yanına alıyor musun?', lines: [
       [N, 'Masana döndüğünde ekranında sarı bir not var, Burcu Hanım’ın el yazısıyla: “Erişiminiz 18.00’de kapanacaktır.”'],
       [N, 'Sarp başını ekrandan kaldırmıyor. Eda kahve makinesinin önünde; bardak çoktan dolmuş, o hâlâ düğmeye basıyor.'],
-      [N, 'Gelen kutunda eylülden bir mail duruyor. Sen 12 Eylül’de Hakan Bey’e yazmışsın: “Çeyrek sonu sözleşmelerinin çoğu iki hafta sonra iptal oluyor. Bunlar prime dahil mi?”'],
-      [N, 'Cevabı aynı gece saat on’u on dört geçe gelmiş: “Yüz yüze konuşalım.” Yanında bir gülen yüz. O konuşma hiç olmadı.'],
+      [N, 'Gelen kutunda eylülden bir mail duruyor. 12 Eylül’de Hakan Bey’e sen yazmışsın: “Çeyrek sonu sözleşmelerinin çoğu iki hafta sonra iptal oluyor. Bunlar prime dahil mi?”'],
+      [N, 'Cevabı aynı gece, saat onu on dört geçe gelmiş: “Yüz yüze konuşalım.” Yanında bir gülen yüz. O konuşma hiç olmadı.'],
       [N, 'Makronun içinde bir de İptaller sayfası var. Eylülün son haftası girilen kırk bir sözleşmenin otuz sekizi, ekimin ilk on gününde “müşteri vazgeçti” diye iptal edilmiş. Hepsi Hakan Bey’in ekibinden.'],
       [N, 'Saat on bir. Kartının kapanmasına yedi saat var.']],
       ipucu: 'Mail iz bırakır, fotoğraf bırakmaz. Boş el ise hiçbir şey kanıtlamaz.',
@@ -142,7 +142,7 @@ export const bolum1 = {
           buyuk: 'Eli boş çıktın. Kimse seni bir şey almakla suçlayamaz, ama elinde bir şey de yok.' }] },
 
     g1eda: { set: 'ofis', lines: [
-      [N, 'Öğleye doğru Eda yazıyor. Üç masa ötede oturuyor ama yanına gelmiyor; herkes birbirine bakıyor bugün.']],
+      [N, 'Öğleye doğru Eda yazıyor. Üç masa ötede oturuyor ama yanına gelmiyor; bugün herkes herkesi izliyor.']],
       ipucu: 'Eda her şeyi duyar. Ona ne kadar açılırsan o da o kadar açılır.',
       oyun: { tur: 'sohbet', kim: 'eda', soru: 'Eda özelden yazıyor.', akis: [
         ['eda', 'duydum. burcu söyledi di mi'],
@@ -160,7 +160,7 @@ export const bolum1 = {
 
     a6m: { set: 'ofis', on: ['eda'], lines: [
       [N, 'Saat beşe çeyrek var. Mutfakta Eda’dan başka kimse yok; kapıyı ayağıyla itip kapatıyor ve sana sarılıyor. Üstüne sinmiş vanilya kokusunu altı yıldır tanıyorsun.'],
-      ['eda', 'Bir şey söyleyeceğim ama sesini çıkarma. Hakan geçen hafta Sarp’la iki kere öğle yemeğine çıktı. İki kere! Sarp’ı bir kere bile yemeğe götürmemişti.'],
+      ['eda', 'Bir şey söyleyeceğim ama sesini çıkarma. Hakan geçen hafta Sarp’la iki kere öğle yemeğine çıktı. İki kere! Bugüne kadar Sarp’ı bir kere bile yemeğe götürmemişti.'],
       ['eda', 'Bir de Burcu’nun listesi var ya. Üç isim varmış, biri son anda değişmiş. Kimin yerine kim girdi, onu bilmiyorum.'],
       [N, 'Eda sesini iyice alçaltıyor, gözü kapının camında.'],
       ['eda', 'Sen bir şey yapacaksan bana söyle. Ben bordrodayım, her kâğıt önümden geçiyor.', 'eda_bilir'],
@@ -174,7 +174,7 @@ export const bolum1 = {
       [N, 'Sarp bütün gün tek kelime etmedi. Şimdi yanına gelip kutunun bir kenarından tutuyor.'],
       ['sarp', 'Ben istemedim bunu {ad}. Gerçekten. Bana dün gece söylediler, ne diyeceğimi bilemedim.'],
       ['sarp', 'Makroyu da bozmam, merak etme. Sen nasıl bıraktıysan öyle kalır.', 'makro_ver'],
-      ['sarp', 'Şifreyi de bilmiyorum zaten. Pazartesi raporunu elle mi döküceğiz, bilmiyorum.', 'makro_sifre'],
+      ['sarp', 'Şifreyi de bilmiyorum zaten. Pazartesi raporunu elle mi dökeceğiz, ne yapacağız, hiç bilmiyorum.', 'makro_sifre'],
       [N, 'Kulakları yine kızarmış. Elini kutudan çekmiyor.']],
       ipucu: 'Sarp’ı bugün nasıl bıraktığın, bir gün sana ne getireceğini değiştirir.',
       choices: [
@@ -183,7 +183,7 @@ export const bolum1 = {
 
     a7: { set: 'ofis', lines: [
       [N, 'Saat altıya on var. IT’den Tuna Bey elinde bir naylon poşetle geliyor, dizüstü bilgisayarını poşete koyup ağzını bantlıyor.'],
-      [N, 'Ekrana kapatmadan önce bir saniye bakıyor. Gönderilmiş öğeler klasörü açık kalmış.', 'k1_dosya_mail'],
+      [N, 'Kapağı kapatmadan önce ekrana bir saniye bakıyor. Gönderilmiş öğeler klasörü açık kalmış.', 'k1_dosya_mail'],
       [N, '“Ben bir şey görmedim,” diyor Tuna Bey, sesini alçaltarak. “Ama sistem her şeyi görür, onu bil.”', 'k1_dosya_mail'],
       [N, 'Telefonun cebinde duruyor. İçinde iki fotoğraf var ve Tuna Bey’in poşetinde onlardan hiçbir iz yok.', 'k1_dosya_foto'],
       [N, 'Tuna Bey poşeti koltuğunun altına alıyor. Altı yılın bütün dosyaları artık bir naylon poşette.', 'k1_dosya_yok'],
@@ -212,9 +212,9 @@ export const bolum1 = {
       ['yusuf', 'Hoş geldiniz hocam. Burada kahve mesai içindir, çay mesaiden sonra. Siz hangisindesiniz?'],
       [N, '“Sanırım artık hep mesaiden sonrayım,” diyorsun.'],
       ['yusuf', 'O zaman çay. Benden olsun.'],
-      [N, 'Çayını önüne koyduktan sonra bir çay kaşığıyla kaktüse iki damla su veriyor. Ona kaktüsün adını kimse söylemedi.'],
+      [N, 'Çayını önüne koyduktan sonra bir çay kaşığıyla kaktüse iki damla su veriyor. Kaktüsün adını bilmiyor; sormuyor da.'],
       ['yusuf', 'Ben Yusuf. Yağmur dinene kadar oturun. Sabah yedi buçukta açarız, akşam onda kapatırız.'],
-      [N, 'Tezgâhın kenarında kenarları kıvrılmış bir defter duruyor. Yusuf onu senin baktığını görünce kapatmıyor, aksine biraz açıyor.'],
+      [N, 'Tezgâhın kenarında köşeleri kıvrılmış bir defter duruyor. Baktığını görünce Yusuf defteri kapatmıyor, tersine biraz daha açıyor.'],
       ['yusuf', 'Bu benim takım elbise defterim. Kovulduktan sonra da her sabah takım elbiseyle gelenler var, adlarını yazıyorum. Bu yıl yedi kişi oldu.'],
       ['yusuf', 'Siz yarın takım elbiseyle gelmezsiniz inşallah hocam.'],
       [N, 'Yağmur yirmi dakika sonra diniyor. Deniz’e “Yoldayım” yazıp metrobüse yürüyorsun.']],
@@ -252,8 +252,8 @@ export const bolum1 = {
       next: 'a9d' },
 
     a9d: { set: 'ev', on: ['deniz'], soru: 'Kapora ne olacak?', lines: [
-      ['deniz', 'Kapora meselesine gelince... Salonu arayıp iptal ettirebilirim. Yüzde yirmisini keserler ama gerisi döner.', 'k1_deniz_soyle'],
-      ['deniz', 'Ama o avizeyi bir daha bulamayız. Bu yüzden sana soruyorum.', 'k1_deniz_soyle'],
+      ['deniz', 'Kaporaya gelince... Salonu arayıp iptal edebilirim. Yüzde yirmisini keserler ama gerisi döner.', 'k1_deniz_soyle'],
+      ['deniz', 'Ama o avizeyi bir daha bulamayız. O yüzden sana soruyorum.', 'k1_deniz_soyle'],
       [N, 'Perşembe. Deniz perşembe öğlen Kristal Kule’nin önünde olacak; sen o binaya artık giremiyorsun.', 'k1_deniz_sakla'],
       [N, 'Deniz cevabını bekliyor. Mercimek tenceresi ocakta yavaşça soğuyor.']],
       ipucu: 'Bu gece verilen söz, haziranda hesap sorar.',

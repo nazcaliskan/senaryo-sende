@@ -26,7 +26,7 @@ export const bolum10 = {
   start: 'g10soguk',
   onceki: [
     ['Kapanış gecesi tepsiyi yirmi üçüncü kata kendin çıkardın.', 'k9_gece_gir'],
-    ['Sarp, Hakan Bey’in önünde “Benim adımla yalan ödemem” dedi.', 'sarp_red'],
+    ['Sarp, Hakan Bey’in önünde “Kendi adımla yalan yazmam” dedi.', 'sarp_red'],
     ['Gece her şeyi LinkedIn’de yayınladın. Ekran görüntüleri kaldı.', 'k9_ifsa_yayinla'],
     ['Gece Netra’nın Hollanda’daki etik hattına kendi adınla yazdın.', 'k9_etik_bildir'],
     ['Gece taslağı sildin ve uyudun.', 'k9_ifsa_sil'],
@@ -44,9 +44,9 @@ export const bolum10 = {
     j0: { set: 'ev', bolum: 'Bölüm 10 · Arabulucu Masası', mood: 'safak', soru: 'Sabahı kiminle paylaşıyorsun?', lines: [
       [N, 'İki Aralık, çarşamba, sabah altı buçuk. Pencerenin önünde Bütçe çiçek açmış. Altı yılda bir kez bile açmamıştı; tepesinde pembe, küçük bir çiçek.'],
       [N, 'Deniz yatak odasında uyuyor. Bodrum’a gitmesine bir ay var.', 'deniz_bodrum_git'],
-      [N, 'Yusuf kafeyi yedi buçukta açacak. Bugün kafeye uğramayacaksın; ilk kez.'],
+      [N, 'Yusuf kafeyi yedi buçukta açacak. Bugün ilk kez kafeye uğramayacaksın.'],
       [N, 'Annenin bıraktığı tarhananın son kaşığı tencerenin dibinde duruyor.'],
-      [N, 'Nevzat Bey’in lacivert kravatını çekmeceden çıkarıyorsun. Düğümü bu sefer ilk denemede oluyor.', 'nevzat_kravat']],
+      [N, 'Nevzat Bey’in lacivert kravatını çekmeceden çıkarıyorsun. Düğüm bu sefer ilk denemede oluyor.', 'nevzat_kravat']],
       ipucu: 'Bu sabah kimi uyandırdığın, akşam kimin yanında olacağını değiştirir.',
       choices: [
         { t: 'Deniz’i uyandır, çiçeği göster.', to: 'g10sohbet', set: 'son_cicek', guven: { deniz: +1 } },
@@ -56,7 +56,7 @@ export const bolum10 = {
     g10sohbet: { set: 'sokak', lines: [
       [N, 'Deniz çiçeğe bakıp gülüyor. “Bugün senin günün,” diyor, uykulu sesiyle.', 'son_cicek'],
       [N, 'Yusuf hemen cevap yazıyor: üç ünlem ve bir kaktüs.', 'son_yusuf'],
-      [N, 'Metrobüste Eda yazıyor.']],
+      [N, 'Metrobüste Eda’dan mesaj geliyor.']],
       ipucu: 'Eda bugün izin almış. Ama dişçiye gitmiyor.',
       oyun: { tur: 'sohbet', kim: 'eda', soru: 'Eda metrobüsten yazıyor.', akis: [
         ['eda', 'izin aldım. diş hekimi dedim'],
@@ -70,12 +70,12 @@ export const bolum10 = {
         { t: 'Eda yine de geliyor.', to: 'j1', set: 'g10_eda_orta' }] },
 
     j1: { set: 'resmi_daire', on: ['eda', 'nermin', 'sarp?sarp_gelsin'], soru: 'Eda’yı masaya çağırıyor musun?', lines: [
-      [N, 'Çağlayan Adliyesi. Koridorlar insanlarla, ellerinde dosyalarla dolu. Bir köşede simit satan adam bağırmıyor, sadece bekliyor.'],
+      [N, 'Çağlayan Adliyesi’nin koridorları elinde dosyayla dolaşan insanlarla dolu. Dört numaralı odanın önünde Eda bekliyor; köşede bir simitçi sesini çıkarmadan duruyor.'],
       [N, 'Hasan Bey seni tanıyor ve tepsisinden bir simit uzatıyor. “Ne istediğini biliyor musun bu sefer?” diye soruyor.', 'simit_hasan'],
       [N, 'Sarp da koridorda, duvara yaslanmış. Gece söz vermişti; gelmiş.', 'sarp_gelsin'],
       [N, 'Sarp’ın elinde folyoya sarılı bir paket var. “Annem gönderdi,” diyor. “Börek. Masada aç kalmasın diye.”', 'hulya_iyi'],
       [N, 'Kapının yanında Gül Hanım oturuyor, kucağında bir file mandalina. Nermin Hanım onu da çağırmış.', 'gul_numara'],
-      [N, 'Dört numaralı odanın önünde Eda bekliyor. Sarp kravatsız; gözleri uykusuz.', 'sarp_red'],
+      [N, 'Sarp’ın boynunda kravat yok; gözlerinden bütün gece uyumadığı belli.', 'sarp_red'],
       ['eda', 'Bak, düşündüm. Ben içeri girip konuşurum. Listenin üç hafta önce hazır olduğunu, adının sonradan eklendiğini söylerim. Bordroda tarihi var.'],
       ['eda', 'Hakan zaten biliyor senin yanında olduğumu. Kaybedecek bir şeyim kalmadı.', 'k5_ref_eda'],
       ['eda', 'Fotoğraflar da bende. Hepsini masaya koyarım.', 'eda_kasim'],
@@ -94,7 +94,7 @@ export const bolum10 = {
       ['hakan', 'Kızım kabul aldı. Amsterdam. Dün gece haber geldi.'],
       [N, 'Vapurda kızından bahsederken sesi aynı şekilde incelmişti.', 'hakan_kiz_iyi'],
       [N, 'Hakan Bey sana bakmadan ekliyor: “Ocakta ben de yeni bir yere geçiyorum. Duymuşsundur.” Duydun; Orhan Bey’in masasında okudun.', 'hakan_firat_vur'],
-      [N, 'Makinenin tam nereye vurulursa çay verdiğini bir aydır biliyorsun. Burcu Hanım göstermişti.']],
+      [N, 'Makinenin tam nereye vurulursa çay verdiğini iki haftadır biliyorsun. Levent Bey göstermişti.']],
       ipucu: 'Bir bardak çay kimseyi affettirmez. Ama masanın havasını değiştirir.',
       choices: [
         { t: 'Makinenin yanına vur, bir çay çıkar ve Hakan Bey’e uzat. “Tebrikler.”', to: 'g10sira', set: 'k10_cay_ismarla', adim: 'm10_masa.cay',
@@ -121,7 +121,7 @@ export const bolum10 = {
 
     j3b: { set: 'resmi_daire', on: ['burcu'], delil: 'liste', lines: [
       [N, 'Burcu Hanım koridordan geçerken yanında bir an duruyor. Elindeki dosyanın arasından bir zarf çıkarıp eline bırakıyor.'],
-      [N, 'Zarfın içinde bir fotoğraf var: eylül sonunun listesi. Üç isim, birinin üstü çizili, altına Hakan Bey’in el yazısıyla senin adın. Kenarda iki kelime: “Bu daha uygun.”'],
+      [N, 'Zarfın içinde bir fotoğraf var: ekimdeki liste. Üç isim, birinin üstü çizili, altına Hakan Bey’in el yazısıyla senin adın. Kenarda iki kelime: “Bu daha uygun.”'],
       [N, '“Ben size bunu vermedim,” diyor Burcu Hanım. Odaya senden önce giriyor.']],
       next: 'j4' },
 
@@ -207,7 +207,7 @@ export const bolum10 = {
     s_hak: { set: 'resmi_daire', on: ['nermin', 'levent'], lines: [
       [N, 'Levent Bey tutanağı yüksek sesle okuyor. Nermin Hanım’ın eklettiği cümle de içinde: “İşveren, fesih gerekçesinin yeniden yapılanma olmadığını kabul etmiştir.”'],
       [N, 'İki hafta sonra Hollanda’dan gelen denetçiler yirmi üçüncü katta bir oda istiyor. Etik hattına yazdığın mail dosyanın ilk sayfası.', 'k9_etik_bildir'],
-      [N, 'O gece eylül mailinin fotoğrafını çekmeseydin, bu masada ilk kâğıdın olmazdı.', 'k1_dosya_foto'],
+      [N, 'O gün eylül mailinin fotoğrafını çekmeseydin, bu masada ilk kâğıdın olmazdı.', 'k1_dosya_foto'],
       [N, 'O gün maili kendine yollamasaydın, Kerem Sayın’ın da elinde bir şey olmazdı. Ama sen de bu masaya bu kadar dolu gelemezdin.', 'k1_dosya_mail'],
       [N, 'Sarp ekip lideri kalıyor. İlk iş İptaller sayfasını pazartesi raporunun en önüne koyuyor.', 'sarp_red'],
       [N, 'Yedi Aralık’ta Fırat’ın turnikesinden geçiyorsun. Kartın yeşil kordonlu.', 'k8_firat_kabul'],
@@ -223,7 +223,7 @@ export const bolum10 = {
       [N, 'Eda’yı masaya çağırmasaydın sekiz maaş yine gelir miydi? Bunu hiç öğrenemeyeceksin.'],
       [N, 'Eda’nın fotoğrafları da tutanağa giriyor. Hakan Bey hangi masanın altından çekildiklerini hemen anlıyor.', 'eda_kasim'],
       [N, 'Pınar Hanım’a Eda’nın adını referans olarak vermiştin. Hakan Bey onu o günden beri izliyordu.', 'k5_ref_eda'],
-      [N, 'Yedi Aralık’ta Fırat’ta başlıyorsun. Eda’nın iş için aradığı ilk kişi sen oluyorsun; Pınar Hanım’a onun adını sen veriyorsun.', 'k8_firat_kabul'],
+      [N, 'Yedi Aralık’ta Fırat’ta başlıyorsun. Bir ay sonra Eda iş için ilk seni arayacak; Pınar Hanım’a onun adını sen vereceksin.', 'k8_firat_kabul'],
       [N, 'Üç hafta sonra Eda’nın masası boşaltılıyor. Yerine kimse gelmiyor; bordro bir süre elle yapılıyor.'],
       [N, 'Eda senin mesajlarına bir süre cevap vermiyor. Sonra bir gün yalnızca bir fotoğraf yolluyor: mutfaktaki kahve makinesi, fişi çekilmiş.']],
       next: 'e_eda' },
@@ -232,11 +232,11 @@ export const bolum10 = {
       [N, 'Kabul tutanağının mürekkebi kurumadan telefonu çıkarıyorsun. Deniz ilk çalışta açıyor. “Haziran on dört,” diyorsun.'],
       [N, 'İlk günden ona her şeyi anlatmıştın. Deniz o gece mercimeği soğuttu ama seni bırakmadı.', 'k1_deniz_soyle'],
       [N, 'Ona bir hafta yalan söylemiştin. Deniz bunu unutmadı ama affetti; düğünde bu hikâyeyi bir kez anlatıyor, herkes gülüyor.', 'k1_deniz_sakla'],
-      [N, 'Düğünü ertelemiştiniz. Yeni tarih yine haziran, yine on dört; salon kaporanın yarısını geri vermiyor ama avize aynı avize.', 'k4_dugun_ertele'],
+      [N, 'Düğünü ertelemiştiniz. Nisanı beklemiyorsunuz; yeni tarih yine on dört Haziran. Kaporanın yarısı yandı, ama avize aynı avize.', 'k4_dugun_ertele'],
       [N, 'Düğünü küçültmüştünüz. Avize yok, ama Deniz kendi çizdiği bir lambayı salonun ortasına astırıyor.', 'k4_dugun_kucuk'],
       [N, 'Kaporayı birlikte vermiştiniz. Düğün pastası Sıfırıncı Kat’tan geliyor.', 'k8_kapora_deniz'],
       [N, 'Bodrum’dan nisanda dönen Deniz, düğünden bir hafta önce saçını kısacık kestiriyor.', 'deniz_bodrum_git'],
-      [N, 'Kadıköy iskelesinde, yağmurda, şemsiyesiz bir öpücük. Bu kez ikiniz de şemsiye almamışsınız.']],
+      [N, 'Kadıköy iskelesinde, yağmurun altında öpüşüyorsunuz. Bu kez şemsiyeyi ikiniz de bilerek evde bıraktınız.']],
       next: 'e_dugun' },
 
     s_makro: { set: 'resmi_daire', on: ['hakan', 'kerem', 'levent'], lines: [
@@ -267,24 +267,24 @@ export const bolum10 = {
       [N, 'Burcu Hanım’ın zarfı cebinde kalıyor. Gizlilik maddesi onu da susturdu.', 'delil_liste'],
       [N, 'Vapurdaki kayıt telefonunda duruyor. Bir gece siliyorsun; dinlemeden.', 'k4_kayit_ac'],
       [N, 'Aralıkta altmış sözleşme “müşteri vazgeçti” diye iptal ediliyor. Şirket bülteninde “rekor kapanış” yazıyor.'],
-      [N, 'Sarp ocakta istifa ediyor. Sana bir mesaj atıyor: “Sen imzaladın, ben de yazamadım. Ödeştik.”', 'sarp_red'],
+      [N, 'Sarp ocakta istifa ediyor. Sana bir mesaj atıyor: “Sen sustun, ben yazmadım. Ödeştik.”', 'sarp_red'],
       [N, 'Yusuf’a hayır demiştin. Rıza Bey kafeyi zincirciye satıyor; Yusuf Edremit’e dönüyor ve takım elbise defterini sana bırakıyor.', 'k5_ortak_hayir'],
-      [N, 'Kaporayı vermiştin; elli bin Rıza Bey’de kaldı. Kafe yine de satılıyor, ama Yusuf’un payı onun cebine giriyor.', 'k8_kapora_ver']],
+      [N, 'Kaporayı vermiştin, ama devri tamamlayacak parayı bulamıyorsunuz. Rıza Bey kafeyi zincirciye satıyor ve elli binin yarısını geri yolluyor.', 'k8_kapora_ver']],
       next: 'e_imza' },
 
     s_icra: { set: 'ev', on: ['deniz'], lines: [
       [N, 'Masadan kalkıp çıkıyorsun. Kerem Sayın arkandan “Görüşeceğiz,” diyor. Bu kez sesi hiç kibar değil.'],
       [N, 'İlanı o gün herkesin önünde paylaşmıştın. Netra o paylaşımı unutmadı.', 'k3_ilan_paylas'],
       [N, 'O gece saat bir on dörtte yayınla tuşuna basmıştın. Ekran görüntüleri dosyanın en kalın kısmı.', 'k9_ifsa_yayinla'],
-      [N, 'Eylülde kişisel mailine yolladığın belgeler de davaya ekleniyor. Kerem Sayın onlara “çalıntı” diyor.', 'k1_dosya_mail'],
+      [N, 'Fesih günü kişisel mailine yolladığın belgeler de davaya ekleniyor. Kerem Sayın onlara “çalıntı” diyor.', 'k1_dosya_mail'],
       [N, 'Paylaşımın binlerce kişiye ulaşıyor. Gazeteler arıyor. Bir hafta boyunca herkes senin adını biliyor.'],
       [N, 'Sonra Netra hakaret davası açıyor. Mahkeme hesabına ihtiyati tedbir koyuyor; kıdem tazminatın bloke ediliyor.'],
       [N, 'Deniz Bodrum’a gidiyor. “Biraz uzaklaşmam lazım,” diyor. Ocakta gidiyor, nisanda dönmüyor.', 'deniz_bodrum_git'],
-      [N, 'Deniz salonun kaporasını kendi kartından ödüyor ve düğün tarihini kimseye söylemeden iptal ediyor.', '!deniz_bodrum_git']],
+      [N, 'Deniz bir sabah salonu arayıp düğünü iptal ediyor. Bunu sana akşam, mercimek çorbası koymadan söylüyor.', '!deniz_bodrum_git']],
       next: 'e_icra' },
 
     s_yalniz: { set: 'ev', lines: [
-      [N, 'Masadan bir şeyle kalkıyorsun. Ama eve geldiğinde salon boş: duvardaki yapışkan notlar sökülmüş, ipler katlanıp bir kutuya konmuş.'],
+      [N, 'Masadan elin dolu kalkıyorsun. Ama eve geldiğinde salon boş: duvardaki yapışkan notlar sökülmüş, ipler katlanıp bir kutuya konmuş.'],
       [N, 'Pazartesi gecesi Deniz’e “masaları değiştirdiler” demiştin. Deniz bunu ilk günden beri taşıyordu.', 'k1_deniz_sakla'],
       [N, 'Kumbaradan ona sormadan para çekmiştin. Deniz o rakamı hiç unutmadı.', 'kumbara_gizli'],
       [N, 'Düğünü ertelemiştiniz. Ertelenen düğünler bazen bir daha konuşulmaz.', 'k4_dugun_ertele'],

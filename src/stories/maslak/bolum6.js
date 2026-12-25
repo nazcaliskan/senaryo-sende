@@ -49,11 +49,11 @@ export const bolum6 = {
     f0k: { set: 'kafe', on: ['sarp'], lines: [
       [N, 'Sarp çorabının içinden bir flaş bellek çıkarıyor. Kendisi de gülüyor bu hâline.'],
       ['sarp', 'Kopyayı aldım. Sen dediğin için. İptaller sayfası, iki yıllık. Geçen kasım da içinde.'],
-      [N, 'Flaş belleği avucuna bırakıyor ve elini hemen çekiyor, sanki elini yakacakmış gibi.']],
+      [N, 'Flaş belleği avucuna bırakıyor ve elini hemen çekiyor, sanki avucunu yakıyormuş gibi.']],
       route: [['delil_iptal', 'f1'], ['', 'f0kd']] },
 
     f0kd: { set: 'kafe', delil: 'iptal', lines: [
-      [N, 'Pazartesi ofisten çıkarken hiçbir şey alamamıştın. Şimdi elinde iki yılın iptalleri var.']],
+      [N, 'Pazartesi ofisten eli boş çıkmıştın. Şimdi elinde iki yılın iptalleri var.']],
       next: 'f1' },
 
     f0s: { set: 'kafe', on: ['sarp'], lines: [
@@ -102,8 +102,8 @@ export const bolum6 = {
           buyuk: 'Prim tablosunu almadın. Sarp’ı korudun.' }] },
 
     f2e: { set: 'kafe', on: ['sarp', 'eda'], soru: 'Eda’ya ne diyorsun?', lines: [
-      [N, 'Kapı açılıyor ve Eda giriyor. Sarp’ı senin masanda görünce olduğu yerde duruyor; elindeki kahve bardağını sıkıyor.'],
-      ['eda', 'Ne oluyor burada? Sen buraya mı geliyorsun artık? Onun masasına mı oturuyorsun?'],
+      [N, 'Kapı açılıyor ve Eda giriyor. Sarp’ı seninle aynı masada görünce olduğu yerde duruyor; elindeki kahve bardağını sıkıyor.'],
+      ['eda', 'Ne oluyor burada? Sarp, sen ne arıyorsun burada? Yerine oturmak yetmedi, masasına da mı geldin?'],
       ['sarp', 'Eda, ben sadece...'],
       [N, 'Eda’nın gözünün altı mor. Pınar Hanım’ın aramasından beri Hakan’ın koridorda ona selam vermediğini biliyorsun.', 'k5_ref_eda'],
       ['eda', 'Sen sadece bir hafta önceden biliyordun. Ben de biliyorum bunu Sarp. Bordrodan her şey geçer.'],
@@ -116,7 +116,7 @@ export const bolum6 = {
     f3: { set: 'sokak', on: ['hakan'], lines: [
       [N, 'Sarp kravatını takıp karşıya geçiyor. Sen kafenin önünde durup onun arkasından bakıyorsun.', 'sarp_on'],
       [N, 'Sarp depodan arka sokağa çıkıyor. Yusuf çöp kapısını arkasından kilitliyor. Sen kafenin önüne çıkıp bekliyorsun.', 'sarp_arka'],
-      [N, 'Tam o sırada beyaz araba otoparkın girişinde yavaşlıyor. Cam iniyor. Hakan Bey’in güneş gözlükleri kasım ayında bile takılı.'],
+      [N, 'Tam o sırada beyaz araba otoparkın girişinde yavaşlıyor. Cam iniyor. Hakan Bey kasımda bile güneş gözlüğü takıyor.'],
       ['hakan', 'Günaydın {ad}! Kahvesi güzel mi buranın? Ben hiç denemedim.'],
       ['hakan', 'Tebligat geldi bu arada, arabulucudan. Avukatın Nermin Tok’muş. Eski toprak, iyidir. Pahalıdır da.'],
       ['hakan', 'Pınar Hanım’la da konuştum, merak etme. Hakkında iyi şeyler söyledim. Gerçekten.', 'k5_ref_hakan'],
@@ -126,7 +126,7 @@ export const bolum6 = {
 
     f3b: { set: 'sokak', soru: 'Nermin Hanım’a Sarp’ı anlatıyor musun?', lines: [
       [N, 'Telefonun çalıyor. Nermin Hanım, sabah dokuzda, selam vermeden başlıyor.'],
-      [N, '“Tebligat gitti. İlk toplantı on sekizinde, Çağlayan’da. Bu arada yeni bir şey var mı? Sesinizden var gibi.”'],
+      [N, '“Tebligat karşı tarafa ulaştı. Bu arada yeni bir şey var mı? Sesinizden var gibi.”'],
       [N, 'Arabadaki dosyaların fotoğrafını Nermin Hanım’a gönderiyorsun. “Fırat mı?” diyor. “İlginç. Saklayın.”', 'firat_koli'],
       [N, 'Sarp’ın anlattıklarını düşünüyorsun: altmış sözleşme, onun kullanıcı adı, aralıkta iptal. Nermin Hanım bunu duyarsa dosyaya yazar.'],
       [N, 'Dosyaya yazılan her şey bir gün masada okunur. Sarp’ın adı da.']],
@@ -140,8 +140,8 @@ export const bolum6 = {
       [N, 'Nermin Hanım kısa bir sessizlikten sonra “Kaynağınızı koruyun,” diyor. “Ama tarihleri bana yazın.”', 'nermin_plan'],
       [N, 'Nermin Hanım “Yazdım,” diyor. Kalemin kâğıtta gezindiğini duyuyorsun. Sarp’ın adı artık bir dosyada.', 'nermin_sarp'],
       [N, 'Sabah Sarp’a söz vermiştin. Daha öğlen olmadı.', 'sarp_soz'],
-      [N, 'Öğleden sonra Nevzat Bey son kez takım elbiseyle geliyor. Pazartesi bir lojistik firmasında işe başlıyormuş, eski maaşının yarısına.'],
-      [N, '“Eşime söyledim,” diyor. “Hiç kızmadı. Dört ay boşuna taşımışım.” Defterdeki adının üstünü kendi eliyle çiziyor.']],
+      [N, 'Öğleden sonra Nevzat Bey gazetesini katlayıp tezgâha gidiyor. Bugün son kez takım elbiseyle gelmiş; pazartesi bir lojistik firmasında işe başlıyormuş, eski maaşının yarısına.'],
+      [N, '“Bu sabah kravatımı eşim bağladı,” diyor. “O yalanı dört ay boşuna taşımışım.” Yusuf’un defterindeki adının üstünü kendi eliyle çiziyor.']],
       next: 'f4k' },
 
     f4c: { set: 'kafe', on: ['yusuf'], soru: 'Rıza Bey’e ne diyorsun?', lines: [
@@ -160,7 +160,7 @@ export const bolum6 = {
 
     f5b: { set: 'ev', mood: 'gece', on: ['deniz'], soru: 'Annene ne diyorsun?', lines: [
       [N, 'Cuma akşamı saat sekizde annen arıyor. Arkada televizyon kapalı; demek baban da dinliyor.'],
-      ['anne', 'Bileziklerin yerini bulduk mu kuzum? Bozdurdun mu?', 'bilezik_al'],
+      ['anne', 'Bilezikleri ne yaptın kuzum? Bozdurdun mu?', 'bilezik_al'],
       ['anne', 'Bileziklerin borç senedini baban buzdolabına yapıştırdı. Gülmekten öldüm kuzum.', 'bilezik_borc'],
       ['anne', 'Bilezikler hâlâ çekmecemde. Ne zaman istersen gönderirim, haberin olsun.', 'bilezik_ret'],
       ['anne', 'Teyzen her gün arıyor. “Selin’e söyleyelim mi,” diyor. Ben de “Kendi söyler,” dedim. Söyleyecek misin?', '!anne_bilir'],
@@ -172,8 +172,8 @@ export const bolum6 = {
         { t: '“Anne, şimdi değil. Bu hafta çok yoğun.”', to: 'f5e', set: 'anne_kisa' }] },
 
     f6: { set: 'apartman', sure: 10, soru: 'Murat’a ne diyorsun?', lines: [
-      [N, 'Deniz o gün erkenden kalkmış; duvarın önünde, elinde kahvesiyle, notları tek tek yeniden diziyor.'],
-      [N, 'Cumartesi sabahı kapı çalıyor. Cevdet Bey, yanında oğlu Murat ve Murat’ın nişanlısı. Nişanlının elinde bir metre.'],
+      [N, 'Cumartesi sabahı Deniz erkenden kalkmış; duvarın önünde, elinde kahvesiyle notları tek tek yeniden diziyor.'],
+      [N, 'Kapı çalıyor. Cevdet Bey, yanında oğlu Murat ve Murat’ın nişanlısı. Nişanlının elinde bir metre.'],
       [N, '“Kusura bakma,” diyor Cevdet Bey. “Bir ölçü alacaklarmış, mobilya için.” Gözünü kaçırıyor.'],
       [N, 'Murat salonda duvarları ölçmeye başlıyor. Deniz’in yapışkan notlarına bakıp gülüyor: “Burada dedektiflik mi yapıyorsunuz?”'],
       [N, 'Nişanlısı mutfağı ölçerken “Buzdolabı sığmaz bu köşeye,” diyor, sanki ev zaten onlarınmış gibi.']],
@@ -186,7 +186,7 @@ export const bolum6 = {
       [N, 'Cevdet Bey çıkarken sana dönüp göz kırpıyor. Murat’a senin işsiz olduğunu söylememiş belli ki.', 'cevdet_bilir'],
       [N, 'Murat çıkarken kapıyı biraz sert kapatıyor. Cevdet Bey merdivende bir an duraksıyor.', 'murat_sinir'],
       [N, 'Deniz banyodan saçları ıslak çıkıyor. “Deiz mi?” diyor provaya bakıp. “Üç bin lira mı? Bırak. Deiz olsun. Ben artık Deiz’im.” Gülmekten oturuyor.', 'davetiye_sor'],
-      [N, 'Akşam Deniz duvarın başında. Yeni notlar yazıp yapıştırıyor, sen de söylüyorsun.'],
+      [N, 'Akşam Deniz’le duvarın başındasınız. Sen söylüyorsun, o yazıp yapıştırıyor.'],
       [N, '“İlan, dört Kasım.” Deniz yapıştırıyor.', 'delil_ilan'],
       [N, '“Vapur. Yirmi dört dakika.” Deniz bunu kırmızı kalemle yazıyor.', 'k4_kayit_ac'],
       [N, '“Prim tablosu. Hakan en üstte.” Deniz bu notu ortadaki boşluğa yapıştırıyor ve bir adım geri çekiliyor.', 'k6_prim_al'],
@@ -194,7 +194,7 @@ export const bolum6 = {
       [N, '“Hakan’ın arabasında Fırat dosyaları.” Deniz bunu soru işaretiyle yazıyor ve kenara, Fırat notunun yanına yapıştırıyor.', 'firat_koli'],
       [N, '“Yılın Operasyon Çalışanı, 2022.” Deniz plaketin fotoğrafını telefonundan basıp duvarın en üstüne iğneliyor.', 'plaket_nermin'],
       [N, '“Arka kapı, sekiz elli.” Deniz bunu da yazıyor ve gülüyor: “Dizilerde hep bir arka kapı olur.”', 'sarp_arka'],
-      ['deniz', 'Pazartesi Fırat’ın genel müdürüyle görüşeceksin. Yusuf’un dayısı da bir ay dedi. Sen hangisini istiyorsun?']],
+      ['deniz', 'Perşembe Fırat’ın genel müdürüyle görüşeceksin. Yusuf’un dayısı da bir ay dedi. Sen hangisini istiyorsun?']],
       ipucu: 'Henüz karar vermek zorunda değilsin. Ama Deniz senin ne istediğini bilmek istiyor.',
       choices: [
         { t: '“Fırat. Düzenli bir iş, düzenli bir maaş.”', to: 'f7d', set: 'secim_firat', adim: 'm6_duvar.duvar' },
@@ -214,7 +214,7 @@ export const bolum6 = {
       ['cevdet', 'Murat’ın adına özür dilerim. Gençler acele eder. Ben de ederdim.'],
       [N, '“Haziran zor bir ay,” diyor balı uzatırken. “Ağustosa kadar kalabilirsiniz. Murat’a ben söylerim. Ama bu aramızda.”'],
       [N, 'Matbaa pazar akşamı yeni provayı yolluyor. Adam mesajın sonuna büyük harflerle eklemiş: “DENİZ.”', 'davetiye_duzelt'],
-      [N, 'Pazartesi sabahı kapı çalıyor. Cevdet Bey elinde bir zarfla duruyor. Postacı sen yokken getirmiş, o imzalayıp almış.'],
+      [N, 'Pazartesi sabahı kapı çalıyor. Cevdet Bey elinde bir zarfla duruyor. Postacı az önce getirmiş; sen duştayken o imzalayıp almış.'],
       [N, 'Zarfın üstünde Beşiktaş Noterliği’nin mührü var. Gönderen: Av. Kerem Sayın, Netra Ödeme Sistemleri vekili.'],
       ['cevdet', 'Noterden gelen zarf hayırlı olmaz. Ama açmadan da bilemezsin.']],
       son: true, gelecek: 'Zarfın içinde bir ihtarname var. Netra seni ilk kez yazılı olarak suçluyor.' },
@@ -241,10 +241,10 @@ export const bolum6 = {
         { t: 'Bakma. Araba gitsin.', to: 'f3b', set: 'firat_koli_yok' }] },
 
     f4k: { set: 'kafe', on: ['yusuf'], soru: 'Kravatı alıyor musun?', lines: [
-      [N, 'Nevzat Bey gitmeden masana uğruyor. Elinde lacivert, ince çizgili bir kravat var, özenle katlanmış.'],
+      [N, 'Nevzat Bey gitmeden senin masana uğruyor. Elinde lacivert, ince çizgili bir kravat var, özenle katlanmış.'],
       [N, '“Bölge müdürü olduğum gün taktım bunu,” diyor. “Arabulucuya giderken siz takın. Masanın öbür ucundakiler kravattan anlar.”'],
-      [N, '“Pivot tabloyu sordular,” diye ekliyor. “Gülümsedim. Sizin sayenizde.”', 'nevzat_ders'],
-      [N, '“Excel’i sordular. Bildiğim kadarını gösterdim, yetti,” diyor gülerek.', '!nevzat_ders']],
+      [N, '“Pivot tabloyu görünce müdürün kaşları kalktı,” diye ekliyor. “Sizin sayenizde.”', 'nevzat_ders'],
+      [N, '“Excel’imi beğenmediler ama yine de aldılar,” diyor gülerek.', '!nevzat_ders']],
       ipucu: 'Bir kravat. Nevzat Bey aslında dört ayını sana veriyor.',
       choices: [
         { t: 'Kravatı al. “On sekizinde takacağım.”', to: 'f4r', set: 'nevzat_kravat' },
@@ -255,7 +255,7 @@ export const bolum6 = {
       [N, 'Nevzat Bey kravatı boynuna bağlıyor, düğümü yerinde, aynaya bakmadan. “Haklısınız,” diyor. “Pazartesi.”', 'nevzat_kravat_yok'],
       [N, 'Nevzat Bey çıkınca Yusuf defteri açıp onun satırına bakıyor. Üstü çizili adın yanına küçük bir yıldız çiziyor, kimseye göstermeden.'],
       [N, 'Kafede kısa bir sessizlik oluyor. Kahve makinesi buhar salıyor.'],
-      [N, 'Akşama doğru kafenin sabit telefonu çalıyor. Yusuf hoparlöre alıyor. Edremit’ten, bıyıklı sesiyle Rıza Bey.'],
+      [N, 'Akşama doğru kafenin sabit telefonu çalıyor. Yusuf hoparlöre alıyor. Arayan Edremit’ten Rıza Bey; sesi kalın ve boğuk.'],
       [N, '“Yusuf, zincirci dört yüz yetmiş veriyor,” diyor Rıza Bey. “Peşin. Değerlemeci de bu yerin hakkı bu dedi. Ben yaşlandım oğlum, iki hafta içinde cevap vereceğim.”'],
       ['yusuf', 'Dayı, ortağım burada. Duyuyor.', 'k5_ortak_evet'],
       [N, 'Yusuf sana bakıyor. Telefon hâlâ hoparlörde, Rıza Bey öbür uçta öksürüyor.']],
@@ -296,7 +296,7 @@ export const bolum6 = {
     f6m: { set: 'ev', on: ['deniz'], soru: 'Matbaaya ne diyorsun?', lines: [
       [N, 'Murat’lar gidince telefonun çalıyor. Matbaa, davetiyelerin son provası için arıyor. Deniz duşta.'],
       [N, 'Adam provayı mesajla yolluyor. Kartın ortasında, altın yaldızla: “Deiz & {ad}.”'],
-      [N, '“Bin iki yüz tane basıldı bile,” diyor adam. “Düzeltirsek yeniden baskı, üç bin lira, bir hafta. Kimse fark etmez ama, sizden iyi bilir.”'],
+      [N, '“Bin iki yüz tane basıldı bile,” diyor adam. “Düzeltirsek yeniden baskı, üç bin lira, bir hafta. Kimse fark etmez ama, siz bilirsiniz.”'],
       [N, 'Banyodan Deniz’in şarkı söylediğini duyuyorsun. Bu hafta ilk kez.']],
       ipucu: 'Üç bin lira mı, bir harf mi? Deniz o harfi bir gün görecek.',
       choices: [

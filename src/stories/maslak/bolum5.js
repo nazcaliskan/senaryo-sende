@@ -31,7 +31,7 @@ export const bolum5 = {
     e0: { route: [['k3_anne_soyle', 'e0a'], ['', 'e0y']] },
 
     e0a: { set: 'ev', bolum: 'Bölüm 5 · Mülakatta Kırk Dakika', on: ['anne'], soru: 'Nazar boncuğunu takıyor musun?', lines: [
-      [N, 'Çarşamba, sabah altı buçuk. Annen dün gece gelmiş; şimdi salonda ütü masasının başında, senin gömleğini ütülüyor.'],
+      [N, 'Çarşamba, sabah altı buçuk. Annen beşte Bursa otobüsünden inip gelmiş; şimdi salonda ütü masasının başında, senin gömleğini ütülüyor.'],
       [N, 'Ocakta tarhana kaynıyor. Ev Bursa’daki mutfağınız gibi kokuyor.'],
       ['anne', 'Kalk kuzum, kalk. Mülakata aç gidilmez. Gömleğin hazır, yakasını iki kere bastırdım.'],
       [N, 'Annen çantasından katlanmış bir kâğıt çıkarıp uzatıyor. Babanın el yazısı: “Kötü yerden kurtuldun. Hadi.”'],
@@ -65,7 +65,7 @@ export const bolum5 = {
       [N, 'Metroda Deniz yanında. Ataşehir’e dönmeden seni Maslak’a kadar bırakmaya gelmiş.'],
       [N, 'Deniz pazar günkü kasayı anlatıp duruyor. “Yusuf’un rafları felaket,” diyor. “Bir gün o kafeyi baştan dizeceğim.”', 'deniz_kasa'],
       [N, 'Merdivende annenin Cevdet Bey’e akşam çayı sözü verdiğini duymuştun. Bu akşam sofrada bir tabak fazla olacak.', 'annen_cevdet'],
-      [N, 'Telefonunu çıkarıp yazmaya başlıyor, sanki yanında değilmişsin gibi. “Ben Pınar Hanım’ım,” diye yazıyor. “Hazırlan.”']],
+      [N, 'Deniz telefonunu çıkarıp yazmaya başlıyor, sanki yanında değilmişsin gibi. “Ben Pınar Hanım’ım,” diye yazıyor. “Hazırlan.”']],
       ipucu: 'Asıl soru “neden ayrıldınız” olacak. Deniz bunu biliyor.',
       oyun: { tur: 'sohbet', kim: 'deniz', soru: 'Deniz, Pınar Hanım’ı oynuyor.', akis: [
         ['deniz', 'Merhaba, hoş geldiniz. Netra’dan neden ayrıldınız?'],
@@ -84,7 +84,7 @@ export const bolum5 = {
 
     e2: { set: 'ofis', on: ['pinar'], soru: 'Neden ayrıldığını nasıl anlatıyorsun?', lines: [
       [N, 'Lobide Kaan’ın elindeki yeni çıktı hâlâ sıcak. Seni görünce iki başparmağını birden kaldırıyor.', 'kaan_yardim'],
-      [N, 'Fırat Ödeme’nin binası yirmi katlı; Kristal Kule’den bir kat eksik. İçerisi daha az cam, daha çok bitki.'],
+      [N, 'Fırat Ödeme’nin binası yirmi katlı, Kristal Kule’den on iki kat alçak. İçerisi daha az cam, daha çok bitki.'],
       [N, 'Toplantı odasının adı “Fırat”. Pınar Hanım kırmızı çerçeveli gözlüğünü düzeltip önüne bir tabak kurabiye itiyor.'],
       ['pinar', 'Ev yapımı, ben yaptım. Mülakatta kimse yemez ama ben yine de getiririm. Hoş geldiniz.'],
       ['pinar', 'Paylaşımınızı gördüm. Cesurdu. Bizim de bir yönetim kurulumuz var ama, onu da söyleyeyim.', 'k3_ilan_paylas'],
@@ -141,12 +141,12 @@ export const bolum5 = {
     e5b: { set: 'ofis', soru: 'Ne cevap veriyorsun?', lines: [
       [N, 'Pınar Hanım gülüyor. “Latteyi affettim,” diyor. “Kasayı da izledim. Bir kuruş açık vermediniz.”', 'pinar_kafe_durust'],
       [N, 'Pınar Hanım “Olabilir,” deyip elini kapıdan çekiyor. Kapı kapanırken hâlâ sana bakıyor.', 'pinar_kafe_inkar'],
-      [N, 'Asansöre binerken telefonun titriyor. Pınar Hanım’ın referans araması bu kadar hızlı olmuş.'],
+      [N, 'Asansöre binerken telefonun titriyor. Pınar Hanım referansı hemen aramış.'],
       [N, 'Eda yazıyor: “pınar hanım aradı!! ne diyeceğimi bilemedim, altı yılı anlattım. ağlamadım merak etme. hakan koridordan geçti, gördü mü bilmiyorum.”', 'k5_ref_eda'],
       [N, 'Kayıtsız numaradan bir mesaj: “Pınar aradı. Merak etme, iyi şeyler söyledim. Bir iyilik bir iyiliği doğurur. H.”', 'k5_ref_hakan'],
       [N, 'Burcu Hanım’dan resmî bir mail: “Fırat Ödeme’den gelen referans talebi tarafımıza iletilmiştir. Yalnızca çalışma süreniz ve unvanınız teyit edilecektir.”', 'k5_ref_yok'],
       [N, 'Pınar Hanım’dan da kısa bir mail var: “Tuz konusunda haklıydınız. Ekibe düzeltilmiş tarifi yolladım.”', 'kurabiye_durust'],
-      [N, 'Asansör yirminci kattan zemine iniyor. Aynada kravatının yamuk olduğunu ancak şimdi görüyorsun.']],
+      [N, 'Asansör yirminci kattan zemine iniyor. Aynada yakanın yamuk durduğunu ancak şimdi görüyorsun.']],
       ipucu: 'Referans bir telefonla biter sanılır. Ama arkasından bir mesaj gelir.',
       choices: [
         { t: 'Eda’ya yaz: “Sana bir pasta borçluyum.”', to: 'e6', set: 'ref_eda_tesekkur', guven: { eda: +1 }, if: 'k5_ref_eda' },
@@ -185,8 +185,8 @@ export const bolum5 = {
       [N, 'Yusuf peçeteyi katlayıp önlüğünün cebine koyuyor ve elini uzatıyor. Tokalaşıyorsunuz. Eli un içinde.', 'k5_ortak_evet'],
       [N, 'Yusuf peçeteyi kasanın altına sıkıştırıyor. “İki hafta,” diyor. “Saydım bak.”', 'k5_ortak_dusun'],
       [N, 'Yusuf başını sallıyor, peçeteyi buruşturmadan çöpe atıyor. Sonra çayını her zamanki gibi getiriyor.', 'k5_ortak_hayir'],
-      [N, 'Eda öğle arasında geliyor, telefonunu masaya kapatarak bırakıyor.'],
-      ['eda', 'Pınar Hanım beni aradı. İyi şeyler söyledim. Ama telefonu kapattığımda Hakan arkamdaydı. Duydu mu bilmiyorum.', 'k5_ref_eda'],
+      [N, 'Eda öğle arasının sonunda geliyor, telefonunu masaya ekranı aşağı dönük bırakıyor.'],
+      ['eda', 'Pınar Hanım’la konuştuktan sonra Hakan masamın önünden üç kere geçti. Üç kere! Hiç uğramazdı oraya.', 'k5_ref_eda'],
       ['eda', 'Hakan bugün Pınar Hanım’la telefonda konuştu. Kapısı aralıktı. “Biraz zor bir insandır,” dedi senin için.', 'k5_ref_hakan'],
       ['eda', 'Bir şey daha. Hakan’ın üçüncü çeyrek primi senin yıllık maaşından fazla. Bordroda gördüm.'],
       ['eda', 'Hukuk da senin için bir klasör açmış. Klasörün adı “Risk”.']],
@@ -229,7 +229,7 @@ export const bolum5 = {
       [N, 'Deniz kırk yedinci satıra bakıyor. Hakan Bey ve eşi hâlâ orada. Bir şey demeden dosyayı kapatıyor.', 'davet_hakan_kal'],
       [N, 'Annen yatmadan kapıda duruyor. “Çapa’nın bahçesinde beni bulduğun an,” diyor, “onu babana anlatacağım. Başka bir şey anlatmayacağım.”', 'capa_git'],
       [N, 'Gece yarısına doğru Sarp yazıyor: “Biliyorum, arama dedin. Ama başka kime yazacağımı bilmiyorum.”', 'k2_sarp_kapat'],
-      [N, 'Gece yarısına doğru Sarp’tan bir mesaj geliyor: “Hakan Bey kasım kapanışında benden bir şey istiyor. Yapamam.”'],
+      [N, 'Gece yarısını az geçe Sarp’ın asıl mesajı geliyor: “Hakan Bey kasım kapanışında benden bir şey istiyor. Yapamam.”'],
       [N, 'Bir dakika sonra bir mesaj daha: “Ve özür dilerim. Her şey için. Cuma sabah kafeye gelebilir miyim?”']],
       son: true, gelecek: 'Cuma sabahı Sarp kafeye gelecek ve sana Hakan Bey’in kasım planını anlatacak.' },
 
@@ -237,8 +237,8 @@ export const bolum5 = {
     e1l: { set: 'ofis', soru: 'Kaan’a yardım ediyor musun?', lines: [
       [N, 'Fırat Ödeme’nin lobisinde, bekleme koltuğunda yirmi iki yaşlarında bir çocuk oturuyor. Takım elbisesi omuzlarından taşıyor, elinde bir dosya.'],
       [N, 'Dosyayı açıp kapatıyor, sonra sana dönüyor. “Pardon, siz de mülakata mı geldiniz? Bir şeye bakabilir misiniz?”'],
-      [N, 'Adı Kaan. Stajyer pozisyonuna başvurmuş. Özgeçmişinin en üstünde, kalın harflerle: “Fırat Ödeme Sistemlerine katılmak için sabırsızlanıyorum.” Bir satır aşağıda: “Netra’daki deneyimimle...”'],
-      [N, 'Netra’da hiç çalışmamış. Aynı özgeçmişi dün Netra’ya da göndermiş, şirket adını değiştirmeyi unutmuş.'],
+      [N, 'Adı Kaan. Stajyer pozisyonuna başvurmuş. Özgeçmişinin en üstünde, kalın harflerle: “Fırat Ödeme Sistemlerine katılmak için sabırsızlanıyorum.” Bir satır aşağıda: “Netra ailesinin bir parçası olmak benim için...”'],
+      [N, 'Aynı özgeçmişi dün Netra’ya da göndermiş; ikinci satırda şirketin adını değiştirmeyi unutmuş.'],
       [N, 'Görevli “Kaan Bey, sizi bekliyorlar,” diyor. Lobideki yazıcı tam karşınızda.']],
       ipucu: 'Bir iyilik, kendi mülakatından birkaç dakika çalar. Kimse görmez; ama bir kişi hiç unutmaz.',
       choices: [
@@ -277,7 +277,7 @@ export const bolum5 = {
 
     e8b: { set: 'sokak', lines: [
       [N, 'Bir buçuk saat sonra Çapa’nın bahçesinde annenin koluna giriyorsun. Annen güneş gözlüğünün altından gülüyor. “Bir şey görmüyorum ama seni tanıdım,” diyor.', 'capa_git'],
-      [N, 'Taksiye binerken annen Cevdet Bey’in tarhanayı içip içmediğini soruyor. Ona göre bu önemli bir soru.', 'annen_cevdet'],
+      [N, 'Annen taksiye binerken telefonda Cevdet Bey’in tarhanayı içip içmediğini soruyor. Ona göre bu önemli bir soru.', 'annen_cevdet'],
       [N, 'Eda giderken masaya bir peçete bırakmış: “klasörü sonra anlatırım. dikkat et.”', 'capa_git'],
       [N, 'Taksinin plakasını annene mesajla atıyorsun. Annen sesli mesajla cevap veriyor: “Yazıyı okuyamıyorum kuzum, ama şoför çok efendi.”', 'capa_taksi'],
       [N, 'Eda sesini alçaltıyor. “Risk klasöründe senin eylül mailin var,” diyor. “Bir de bir not: ‘Gerekirse kod yirmi dokuz.’ Hakan’ın el yazısı.”', 'capa_taksi'],
@@ -309,7 +309,7 @@ export const bolum5 = {
       ['anne', 'Siz ev sahibimizsiniz değil mi? Buyurun, Bursa’dan tarhana. Ev yapımı.'],
       ['cevdet', 'Hanımefendi, zahmet etmişsiniz. Ben de bu sabah tam çorba ne içsem diye düşünüyordum.'],
       [N, 'Cevdet Bey ibriği bırakıp bıyığını düzeltiyor. Annen gülüyor; Bursa’dan beri ilk kez.'],
-      [N, 'Mülakata kırk dakikan var. Metro on iki dakika, yürüme sekiz.']],
+      [N, 'Mülakat saat onda. Yol bir buçuk saat sürüyor ve metrobüse hiç güven olmaz.']],
       ipucu: 'Annen burada kimseyi tanımıyor. Cevdet Bey de yalnız yaşıyor.',
       choices: [
         { t: 'Bir dakika dur. “Anne, Cevdet Bey emekli fizik öğretmeni. Çay sever.”', to: 'e1', set: 'annen_cevdet' },

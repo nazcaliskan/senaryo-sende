@@ -92,7 +92,7 @@ export const bolum7 = {
         { yer: 'gunes', ad: 'Ocağın yanı', t: 'Belgelerinin kopyaları ocağın yanında, Deniz’in sıraladığı gibi duruyor. Tencereye yağ sıçramadan hepsini dosyaya koyuyorsun.' },
         { yer: 'perde', ad: 'Tuğla duvar', t: 'Şarj aleti tuğla duvardaki prize takılı kalmış. Telefon yarın sabaha kadar dolar.' },
         { yer: 'saksi', ad: 'Saksı', t: 'Saksının kenarında Nermin Hanım’ın verdiği nane şekeri duruyor. “Ağzınız kurursa,” demişti.' },
-        { yer: 'hali', ad: 'Mutfak adası', bos: true, t: 'Adanın üstünde Deniz’in kaybettiği küpe çıkıyor. Bu da bir şey.' },
+        { yer: 'hali', ad: 'Mutfak adası', bos: true, t: 'Deniz’in iki haftadır aradığı küpe adanın üstünde çıkıyor. Yarın ona söylersin.' },
         { yer: 'balkon_kapi', ad: 'Davlumbaz', bos: true, t: 'Davlumbaz homurdanarak çalışıyor. Kimse yemek yapmıyor, kimse de kapatmıyor.' }] },
       choices: [
         { t: 'Çanta hazır.', to: 'g7d', sonuc: 'tamam', set: 'g7_hazir', adim: 'm7_masa.canta' },
@@ -100,10 +100,10 @@ export const bolum7 = {
 
     g2s: { set: 'resmi_daire', soru: 'Simitçiye ne diyorsun?', lines: [
       [N, 'Çarşamba, saat bire çeyrek var. Çağlayan Adliyesi’nin X-ray kuyruğunda yirmi dakika bekliyorsun. Önündeki adam kemerini üç kez çıkarıp takıyor.'],
-      [N, 'Annenin verdiği nazar boncuğunun iğnesi kapıdaki dedektörü öttürüyor. Görevli yakana bakıp gülüyor: “Geç, geç. Burada herkesin lazım.”', 'nazar_tak'],
+      [N, 'Annenin verdiği nazar boncuğunun iğnesi kapıdaki dedektörü öttürüyor. Görevli yakana bakıp gülüyor: “Geç, geç. Burada herkese lazım.”', 'nazar_tak'],
       [N, 'Çantanı bantta arıyorlar. Belgelerin dosyada, şarjın cebinde, nane şekeri avucunda.', 'g7_hazir'],
       [N, 'Çantanı bantta arıyorlar. Dosyanın köşesi buruşmuş, şarj aleti evde kalmış. Telefonun yüzde on dokuz.', 'g7_daginik'],
-      [N, 'Dördüncü katın koridorunda, arabuluculuk odalarının önünde, elinde bir tepsi simitle yaşlıca bir adam bekliyor. Simit satmıyor; tepsiyi kucağında tutuyor.'],
+      [N, 'Dördüncü katta, arabuluculuk odalarının önündeki bankta yaşlıca bir adam oturuyor. Kucağında bir tepsi simit var ama satmıyor.'],
       [N, '“Hasan,” diyor, sen ona bakınca. “Fabrikam kapandı, üç yıl oldu. Üç yıldır bu koridora geliyorum. Alacağım hâlâ masada.”'],
       [N, '“Sen yenisin,” diyor. “Yüzünden belli. Bir simit al, ilk gün açlıkla masaya oturulmaz.”']],
       ipucu: 'Bu koridorda yıllarca bekleyenler var. Onlardan biri sana bir şey söylemek istiyor.',
@@ -115,7 +115,7 @@ export const bolum7 = {
       [N, 'Hasan Bey simidi bir peçeteye sarıp uzatıyor, para almıyor. “Dayanmadım,” diyor. “İlk yıl imzalasaydım evim olurdu. İmzalamadım, hakkım olurdu. İkisi de olmadı.”'],
       [N, '“Sana bir şey söyleyeyim,” diye ekliyor. “Ne istediğini masaya oturmadan bil. Ben bilmiyordum, onlar bildi.”'],
       [N, 'Koridorun sonunda Deniz bir bankta oturuyor, elinde iki simit. Hasan Bey ona bakıp başını sallıyor: “Yanındaki iyi.”', 'deniz_caglayan'],
-      [N, 'Hasan Bey kravatına bakıyor. “Bankacı kravatı,” diyor. “Bunu takan adam rakamı bilir. Belli et.”', 'nevzat_kravat'],
+      [N, 'Hasan Bey senin kravatına bakıyor. “Bankacı kravatı,” diyor. “Bunu takan adam rakamı bilir. Belli et.”', 'nevzat_kravat'],
       [N, 'Kapı açılıyor ve Nermin Hanım başını uzatıyor. “Gelin,” diyor. “Başlıyoruz.”']],
       next: 'g2t' },
 
@@ -126,7 +126,7 @@ export const bolum7 = {
       [N, 'Hakan Bey gelmemiş. Netra adına Av. Kerem Sayın ve Burcu Hanım oturuyor. Kerem Sayın otuzunda bile değil; kravatı çok yeni.'],
       ['kerem', 'Müvekkilimiz iyi niyetle iki brüt maaş ek ödeme teklif ediyor. Karşılığında karşılıklı ibra ve gizlilik.'],
       ['levent', 'Sizi dinliyorum. Acelemiz yok, çay da var.'],
-      [N, 'Kerem Sayın seni görünce bir an duraksıyor. Sabahki kafeyi hatırlıyor; kravatını düzeltiyor.', 'kerem_tanis'],
+      [N, 'Kerem Sayın sana ikinci kez bakıyor. Dünkü kafeyi hatırlamış; kravatını düzeltiyor.', 'kerem_tanis'],
       [N, 'Kerem Sayın’ın önündeki dosyada sarı bir yapışkan not var: “3 → 4.” Peçetedeki rakamlar.', 'kerem_dinle'],
       [N, 'Babanın sözü aklında: çayını içme.', 'baba_konus'],
       [N, 'Nermin Hanım masanın altından dizine hafifçe vuruyor. Bu, “sen konuş” demek.']],
@@ -143,12 +143,12 @@ export const bolum7 = {
       ['levent', 'Tutanağa her şeyi yazarım evladım. Ama önce iki taraf da bir şeye razı olacak.', 'haksiz_soyle'],
       [N, 'Sessizliğin odayı dolduruyor. Kerem Sayın bunu beklemiyordu; iki kez saatine bakıyor.', 'sessiz_masa'],
       [N, 'Kerem Sayın gözünü ceketinin cebine dikiyor. “Telefonunuz kayıtta mı?” diye soruyor. Levent Bey “Söz verdi,” diyor, ama o da cebine bakıyor.', 'tel_cep'],
-      [N, 'Sepetteki telefonlar arada bir titriyor. Seninki susuyor; ekranı aşağıda.', 'tel_sepet'],
+      [N, 'Sepetteki telefonlar arada bir titriyor. Seninki susuyor; ekranı aşağı dönük.', 'tel_sepet'],
       [N, 'Kerem Sayın izin isteyip koridora çıkıyor. Camın arkasından telefonla konuştuğunu görüyorsun; elini sallıyor, bir şeye itiraz ediyor.'],
       ['kerem', 'Müvekkilimiz teklifini üç brüt maaşa çıkarıyor. Bu bugün için son rakamımız.'],
       ['nermin', 'Biz düşüneceğiz. İkinci toplantıyı isteriz.'],
       [N, 'Levent Bey takvimine bakıyor. “İki Aralık, çarşamba, saat on,” diyor. “Bir dahakine Hakan Bey de gelsin. Ben kalabalığı severim.”'],
-      [N, 'Kerem Sayın koridora çıkarken kapıda sana dönüyor: “Sabahki kahve güzeldi.” Nermin Hanım kaşını kaldırıyor.', 'kerem_tanis'],
+      [N, 'Kerem Sayın koridora çıkarken kapıda sana dönüyor: “Dünkü kahve güzeldi.” Nermin Hanım kaşını kaldırıyor.', 'kerem_tanis'],
       [N, 'Kerem Sayın Levent Bey’in uzattığı çayı içmeden önce şekerliği kokluyor.', 'kerem_tuz'],
       [N, 'Ara veriliyor. Burcu Hanım koridordaki çay makinesine doğru yürüyor, yalnız.']],
       next: 'g4' },
@@ -157,9 +157,9 @@ export const bolum7 = {
       [N, 'Burcu Hanım makineye iki lira atıyor, makine parayı yutuyor. Tekrar atıyor, yine yutuyor. Senin attığın paralar da içerde bir yerde.'],
       ['burcu', 'Eda dün asansörde yanıma geldi. Hiçbir şey sormadı. Sadece “Sen iyi misin?” dedi.', 'eda_burcu'],
       [N, 'Burcu Hanım makineye bakıyor, sana değil.', 'eda_burcu'],
-      ['burcu', 'Listede ilk başta senin adın yoktu. Üç isim vardı. Eylül sonunda Hakan Bey bir ismi çıkarıp seninkini ekledi. “Bu daha uygun,” dedi.'],
+      ['burcu', 'Listede ilk başta senin adın yoktu. Üç isim vardı. Ekimde Hakan Bey bir ismi çıkarıp seninkini ekledi. “Bu daha uygun,” dedi.'],
       ['burcu', 'Peçete kutusunu da o koydurdu. “Ağlarsa lazım olur,” dedi. Ben de koydum.'],
-      [N, 'Cüzdanındaki buruşuk kâğıt geliyor aklına; Hatice Abla’nın çöpten çıkardığı, üstü çizilmiş isim. Burcu Hanım onu görünce yüzü bembeyaz oluyor.', 'm1_bonus'],
+      [N, 'Cüzdanındaki buruşuk kâğıdı çıkarıyorsun: Hatice Abla’nın çöpten aldığı, bir ismin üstü çizili liste. Burcu Hanım kâğıdı görünce bembeyaz kesiliyor.', 'm1_bonus'],
       ['burcu', 'Bunu yazılı olarak veremem. İki çocuğum var, Netra’dan başka bir yerde çalışmadım. Ama bilmeni istedim.'],
       [N, 'Makine nihayet bir bardak çay veriyor. Burcu Hanım bardağı sana uzatıyor.']],
       ipucu: 'Burcu Hanım’ı zorlarsan kapıyı kapatır. Bırakırsan belki bir gün kendisi açar.',
@@ -201,7 +201,7 @@ export const bolum7 = {
     g6: { set: 'ev', mood: 'gece', lines: [
       [N, 'Deniz sana sarılıyor. “Daha kabul etmedim,” diyor. “Ama sen böyle deyince kabul etmek kolaylaştı.”', 'deniz_bodrum_git'],
       [N, 'Deniz bir süre susuyor. “Haklısın,” diyor. Ama telefondaki maili silmiyor.', 'deniz_bodrum_kal'],
-      [N, 'Gece Eda yazıyor: “Otuz Kasım pazartesi gece kapanış var. Hakan pizza söyleyecekmiş. Altmış bayi. Sarp da orada olacak.”'],
+      [N, 'Gece Eda yazıyor: “otuz kasım pazartesi gece kapanış var. hakan pizza söyleyecekmiş. altmış bayi. sarp da orada olacak.”'],
       [N, 'Ardından Sarp: “Pazartesi gece. Benim kullanıcı adımla. Bilmeni istedim.”', 'k6_sarp_affet'],
       [N, 'Sarp’tan ses yok. LinkedIn’deki “bugün öğrendiklerim” paylaşımlarını da silmiş.', 'k6_sarp_mesafe'],
       [N, 'Annen bir mesaj atıyor: “Baban ‘haksız yazılsın’ lafını akşam yemeğinde üç kere söyledi.”', 'baba_konus'],
@@ -261,7 +261,7 @@ export const bolum7 = {
       ['yusuf', 'Biliyorum, yarın büyük gün. Başka zaman da olur. Sadece... banka cuma kapatıyor başvuruları.']],
       ipucu: 'Bir gece. Ya Yusuf’un dosyası ya seninki.',
       choices: [
-        { t: 'Laptopu aç. “İki saat. Sonra eve giderim.”', to: 'g7ara', set: 'yusuf_kredi', guven: { yusuf: +1 } },
+        { t: 'Bilgisayarı aç. “İki saat. Sonra eve giderim.”', to: 'g7ara', set: 'yusuf_kredi', guven: { yusuf: +1 } },
         { t: '“Perşembe sabah ilk iş bunu yaparız Yusuf. Söz.”', to: 'g7ara', set: 'yusuf_kredi_sonra' }] },
 
     g2b: { set: 'resmi_daire', soru: 'Annene ne diyorsun?', lines: [
@@ -288,7 +288,7 @@ export const bolum7 = {
     g2t: { set: 'resmi_daire', on: ['levent'], soru: 'Telefonunu ne yapıyorsun?', lines: [
       [N, 'Odaya girmeden Levent Bey kapıda herkese küçük bir sepet uzatıyor. “Telefonlar burada durur,” diyor. “Kayıt yok, mesaj yok. Ben kâğıda yazarım.”'],
       [N, 'Kerem Sayın telefonunu sepete bırakıyor, ekranı yukarı. Burcu Hanım da.'],
-      [N, 'Seninki elinde. Yüzde on dokuz, ya da dolu; ama içinde vapur var, Hakan Bey’in gece mesajları var.']],
+      [N, 'Seninki hâlâ elinde. İçinde Hakan Bey’in gece yarısı mesajı, Eda’nın fısıltıları, bu üç haftanın hepsi var.']],
       ipucu: 'Sepete bırakmak güven verir. Cebinde tutmak, masadaki herkesi tedirgin eder.',
       choices: [
         { t: 'Telefonu sepete bırak, ekranı aşağı.', to: 'g2', set: 'tel_sepet' },
