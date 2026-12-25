@@ -48,7 +48,7 @@ export const bolum7 = {
         { yer: 'gunes', ad: 'Ocaktaki tencere', t: 'Tencerenin içinde bir kâse akide şekeri saklı. Ocağın sıcağında yumuşamış, birbirine yapışmışlar.' },
         { yer: 'balkon_kapi', ad: 'Davlumbaz', bos: true, t: 'Davlumbazın kancasında Hüsnü’nün kasketi asılı. Bayram eşyası değil, ama kaptan onu da arıyordu.' },
         { yer: 'hali', ad: 'Mutfak adası', bos: true, t: 'Adanın üstünde dünkü elektrik kesintisinden kalma bir mum damlası var. Kazınmıyor.' }],
-        sonucMetni: { tamam: 'Kolonya, harçlık, şeker. Babaannen üçünü sedirin yanına diziyor: “Bayram geldi.”', eksik: 'Bir şey eksik. Babaannen “Olsun” diyor ama gözü perdede kalıyor.' } },
+        sonucMetni: { tamam: 'Kolonya, harçlık, şeker. Babaannen üçünü sedirin yanına diziyor: “Bayram geldi.”', eksik: 'Bir şey eksik. Babaannen “Olsun” diyor ama gözü hâlâ mutfakta dolaşıyor.' } },
       choices: [
         { t: 'Bayram eşyaları bulundu.', to: 'g0b', sonuc: 'tamam', set: 'g7_bayram_hazir', adim: 'r7_canta.bayram' },
         { t: 'Bir eşya kayıp kaldı.', to: 'g0b', set: 'g7_bayram_eksik' }] },
@@ -68,9 +68,9 @@ export const bolum7 = {
         { t: 'Haluk Bey’i kenara çek. Bir adam boşuna terlemez.', to: 'g1h', set: 'el_haluk', guven: { baris: +1 } }] },
 
     g1t: { set: 'ev', mood: 'safak', on: ['turan'], lines: [
-      [N, 'Turan Amca avluda, kurban için hazırlanan bıçakları biliyor. Seni görünce bileme taşını bırakıp gülüyor.'],
+      [N, 'Turan Amca avluda kurban bıçaklarını bileme taşına sürtüyor. Seni görünce bileme taşını bırakıp gülüyor.'],
       ['turan', 'Yeğenim! Bayramın mübarek. Ne o, bir derdin mi var?'],
-      [N, 'Ceketinin cebinden bir zeytinyağı şişesi çıkıyor; sabah kooperatifin deposuna uğramış belli. Ama elinde çizik yok, çanta yok.'],
+      [N, 'Ceketinin cebinden küçük bir zeytinyağı şişesi görünüyor; sabah kooperatifin deposuna uğramış belli. Ama elinde çizik yok, çanta yok.'],
       ['turan', 'Çanta mı? Annem her şeyi kaybeder. Gözlüğünü kaybeder, kimliğini kaybeder. Bu yaşta normal. Sinan da öyle diyor.'],
       [N, 'Turan Amca bunu söylerken gözünü zeytinliğe doğru kaçırıyor. Zeytinlikte, bir ağacın dibinde kızıl bir saç görünüyor.']],
       next: 'g1' },
@@ -107,9 +107,9 @@ export const bolum7 = {
       [N, 'Gönül Hala zarfı göğsüne bastırıp ayağa kalkıyor. “Birlikte gidelim” diyor. “Ben yalnız gidemem.”', 'k7_zarf_ver'],
       [N, 'Zarfı cebine koyuyorsun. Gönül Hala çantayı alıp eve doğru yürüyor; “Mutfakta buldum” diyecek.', 'k7_zarf_sakla'],
       ['gonul', 'Annem bilmeyecek mi peki? Kaç gün? Bir gün? İki gün?', 'k7_zarf_sakla'],
-      [N, 'Gönül Hala zarfa uzun uzun bakıyor. Sonra başını kaldırıyor; bu bayramda ilk kez biri ona bir şey bıraktı.', 'k7_zarf_gonul'],
+      [N, 'Gönül Hala zarfa uzun uzun bakıyor. Sonra başını kaldırıyor; bu bayram ilk kez biri kararı ona bıraktı.', 'k7_zarf_gonul'],
       ['gonul', 'Ben mi? Ben hep yanlış karar veririm. Ama bu sefer… peki. Ben götüreceğim.', 'k7_zarf_gonul'],
-      [N, 'Gönül Hala yürümeden önce bir an duruyor ve sana dönüyor; elindeki çizik güneşte kırmızı bir çizgi gibi.'],
+      [N, 'Gönül Hala yürümeden önce bir an duruyor ve sana dönüyor; elinin üstündeki çizik güneşte kıpkırmızı görünüyor.'],
       ['gonul', 'Bana kötü bir kız mı diyeceksin şimdi? De. Hak ettim.']],
       ipucu: 'Gönül Hala kendini yargılıyor. Senin cevabın onu bir müttefik de yapabilir, düşman da.',
       choices: [
@@ -168,9 +168,9 @@ export const bolum7 = {
       [N, 'Öğlen evde. Gönül Hala babaannenin odasında, kapı kapalı. İçeriden önce Gönül Hala’nın sesi, sonra bir sessizlik geliyor.', 'k7_zarf_gonul'],
       [N, 'Öğlen evde. Babaannen ihtarnameyi gözlüğüyle iki kez okuyor. Sonra katlayıp önlüğünün cebine koyuyor ve hiçbir şey demiyor.', 'k7_zarf_ver'],
       [N, 'Öğlen evde. Babaannen çantasını geri almış, içini kontrol ediyor. Mektubu yerinde, lokum kutusu yerinde. Zarfı sormuyor; belki unuttu, belki unutmadı.', 'k7_zarf_sakla'],
-      ['nebahat', 'Turan’ın oğlu olduğunu unutmayacağım. Ama bunu da unutmayacağım.', 'k7_zarf_ver'],
+      ['nebahat', 'Turan’ın oğlum olduğunu unutmayacağım. Ama bunu da unutmayacağım.', 'k7_zarf_ver'],
       [N, 'Hüsnü babaannenin elini tutuyor. İkisi pencerenin önünde, dikiş makinesinin yanında oturuyor.'],
-      [N, 'Dikiş makinesinin üstünde dün geceki yüksük duruyor. Babaannen arada bir onu parmağına geçirip çıkarıyor.', 'g6_yuksuk'],
+      [N, 'Dikiş makinesinin üstünde dün avluda bulunan yüksük duruyor. Babaannen arada bir onu parmağına geçirip çıkarıyor.', 'g6_yuksuk'],
       [N, 'Babaannenin parmağında dünkü bant hâlâ duruyor. Yüksüğü bulunamadı; gelinliğin son düğmesini bantlı parmakla dikmiş.', 'g6_yuksuksuz'],
       ['husnu', 'Nebo, ben bir şey anlamam bu kâğıtlardan. Ama oğlun sana kötülük ettiyse, ben de onu affetmem.'],
       ['nebahat', 'Sen affetmezsin, ben affederim. Annelik böyle. Ama önce kulağını çekerim.'],
@@ -183,7 +183,7 @@ export const bolum7 = {
       oyun: { tur: 'sohbet', kim: 'efe', soru: 'Efe yazıyor. Cevap ver.', akis: [
         ['efe', 'babaannem babamın numarasını verdi. kâğıtta'],
         ['efe', 'geçen gün sağ ol baba yazmıştım. bir kalp attı', 'g5_efe_yazdi'],
-        ['efe', 'arayım mı. bayram diye'],
+        ['efe', 'arayayım mı. bayram diye'],
         { secenek: [
           { t: 'Ara. İki dakika. Bayramın kutlu olsun de, kapat.', y: 1, cevap: [['efe', 'iki dakika. tamam. ya üç dakika konuşursa']] },
           { t: 'Sen ne istiyorsun?', y: 0, cevap: [['efe', 'bilmiyorum. sesini unuttum galiba']] },
@@ -193,7 +193,7 @@ export const bolum7 = {
           { t: 'Aferin. Bazı şeyler sadece senin.', y: 1, cevap: [['efe', 'yüz bin kişi bunu bilmeyecek. garip his']] },
           { t: 'İstersen yanına gelirim.', y: 0, cevap: [['efe', 'gelme. ama kapının önünde dur']] },
           { t: 'Yayın açsan da olur.', y: -1, cevap: [['efe', 'yok. olmaz']] }] }],
-        sonucMetni: { iyi: 'Efe bir telefon simgesi gönderiyor. Sonra bir tane daha. Sonra “arıyorum”.', orta: 'Efe “bakarız” yazıyor. Yazıyor yazısı beliriyor, kayboluyor.', kotu: 'Efe çevrimdışı. Kâğıt kılıfın içinde bir gün daha bekleyecek.' } },
+        sonucMetni: { iyi: 'Efe bir telefon simgesi gönderiyor. Sonra bir tane daha. Sonra “arıyorum”.', orta: 'Efe “bakarız” yazıyor. Yazıyor yazısı beliriyor, kayboluyor.', kotu: 'Efe çevrimdışı. Kâğıttaki numara bir gün daha bekleyecek.' } },
       choices: [
         { t: 'Efe babasını aradı.', to: 'g3e', sonuc: 'iyi', set: 'g7_efe_aradi', guven: { efe: +1 } },
         { t: 'Efe aramayı erteledi.', to: 'g3e', set: 'g7_efe_erteledi' }] },
@@ -210,7 +210,7 @@ export const bolum7 = {
     g4: { set: 'ev', on: ['nehir', 'efe'], lines: [
       [N, 'Öğleden sonra muhtarlıkta Nehir bilgisayarın başında. E-Devlet ekranı açık; kimlik numarası kutusu dolu, şifre kutusu boş.'],
       [N, 'Nehir Turan Bey’in ses kaydını üç kez dinlemiş. “Vekâletname geçerli ama yenilemek lazım” cümlesini kâğıda yazmış.', 'k6_kayit_al'],
-      [N, 'Babaannenin Facebook şifresi “Nebahat1945”. Babaannen şifre değiştirmeyi sevmez ama e-Devlet üç yanlış denemede kilitlenir.'],
+      [N, 'Babaannenin Facebook şifresini sen koymuştun: “Nebahat1945”. Belki her yerde onu kullanıyordur; ama e-Devlet üç yanlış denemede kilitlenir.'],
       ['efe', 'Ben bulurum şifreyi. İnternette her şeyin bir yolu var. Bir video izledim.'],
       ['nehir', 'Hayır Efe. Bir muhtarlıkta yasa dışı bir şey yapılmaz. Hele bayramda.'],
       [N, 'Nehir sana bakıyor. Üç yol var: babaannene sormak, bildiğin şifreyi denemek ya da Efe’nin yolunu dinlemek.']],
@@ -223,7 +223,7 @@ export const bolum7 = {
     g4b: { set: 'ev', on: ['nehir', 'nebahat'], lines: [
       [N, 'Babaannen gözlüğünü takıp ekrana bakıyor. “Şifre mi?” diyor. “Hüsnü’nün doğum günü. Ve vapurun adı.” Yazıyor; giriş açılıyor.', 'sifre_sor'],
       ['nebahat', 'Neye bakacaksınız? Turan’a mı? Bakın. Ben de bakmak istiyorum artık.', 'sifre_sor'],
-      [N, 'Yazıyorsun. Ekran bir saniye donuyor, sonra “Hoş geldiniz” diyor. Babaannen değiştirmemiş.', 'sifre_tahmin'],
+      [N, 'Yazıyorsun. Ekran bir saniye donuyor, sonra “Hoş geldiniz” diyor. Babaannen her yerde aynı şifreyi kullanıyormuş.', 'sifre_tahmin'],
       [N, 'Efe’nin videosu on dört dakika sürüyor ve sonunda bir reklam çıkıyor. Nehir ekranı kapatıp babaannenin evine gidiyor; on dakika sonra şifreyle dönüyor.', 'sifre_efe'],
       ['nehir', 'Bir daha bunu yapma. Ben bu masada yalan söylemem.', 'sifre_efe'],
       [N, 'Ekranda iki menü var: Tapu ve E-Nabız. Nehir’in elinde zaman az; Turan Bey muhtarlığın önünden iki kez geçti.'],
@@ -248,7 +248,7 @@ export const bolum7 = {
       [N, 'Muhtarlığın kapısı açılıyor. Turan Amca elinde bir tabak kasap etiyle içeri giriyor; Paşa hâlâ zeytinlikte.', 'k7_pasa_kacir'],
       ['turan', 'Muhtar Hanım, bayram payınız. Ne yapıyorsunuz? Bilgisayar mı? Bayramda?'],
       [N, 'Turan Amca dün avluda karşısına çıktığından beri sana farklı bakıyor. Bugün de gözü önce sende, sonra ekranda.', 'k6_kayit_yuz'],
-      ['nehir', 'Nikâh evrakı Turan Bey. Bayramın ikinci günü nikâh var, biliyorsunuz.'],
+      ['nehir', 'Nikâh evrakı Turan Bey. Bayramın üçüncü günü nikâh var, biliyorsunuz.'],
       [N, 'Turan Amca gülümsüyor ve gözünü ekrana kaydırıyor. Nehir ekranı çoktan kapatmış.'],
       ['turan', 'Yarın sabah dokuzda annemi Sinan’a götürüyoruz. Rapor çıkarsa nikâh da biter, evrak da.'],
       [N, 'Turan Amca tabağı masaya bırakıp çıkıyor. Kapıyı kapatmadan önce sana bir kez bakıyor.']],
@@ -260,7 +260,7 @@ export const bolum7 = {
       ['haluk', 'Barış, ben Turan Bey’le bir anlaşma konuştum. Cunda’daki evi onun zeytinyağı şirketine ortaklık karşılığı verecektim.'],
       ['haluk', 'Borcum kapanacaktı. Ama bugün o kâğıdı gördüm. Şirketin kendisi batmış. Ben batmış bir gemiye ev verecekmişim.'],
       ['baris', 'Neden bana bunu şimdi söylüyorsun baba?'],
-      ['haluk', 'Çünkü sen bana dedeni şikâyet etmeyi düşünmüştün. Ben de babamı satmayı. İkimiz de bir şeyden döndük.'],
+      ['haluk', 'Çünkü sen dedeni jandarmaya şikâyet etmeyi düşünmüştün. Ben de babamı satmayı. İkimiz de bir şeyden döndük.'],
       [N, 'Barış sana bakıyor. Bu konuşmada senin de bir sözün olsun istiyor.']],
       ipucu: 'Barış babasıyla ilk kez gerçekten konuşuyor. Senin bir cümlen bu konuşmanın nereye gideceğini değiştirebilir.',
       choices: [
@@ -306,7 +306,7 @@ export const bolum7 = {
       ['nebahat', 'Yarın Sinan’a gideceğim. Saat çizeceğim. Ondan sonra da kimse bana ne yapacağımı söylemeyecek.'],
       ['nebahat', 'Turan, zarfı okudum. Yarın saati çizdikten sonra bu konuyu konuşacağız. Sen ve ben.', 'k7_zarf_ver'],
       ['nebahat', 'Gönül bana bir şey anlattı. Yarın saati çizdikten sonra konuşacağız Turan.', 'k7_zarf_gonul'],
-      [N, 'Turan Amca kadehini bırakıyor. Gülümsemesi ilk kez yüzünden tamamen siliniyor.', '!k7_zarf_sakla'],
+      [N, 'Turan Amca çay bardağını bırakıyor. Gülümsemesi ilk kez yüzünden tamamen siliniyor.', '!k7_zarf_sakla'],
       ['turan', 'Tabii anne. Ne istersen. Yeğenim de sabah benimle Edremit’e gelsin, ufak bir işim var.'],
       [N, 'Baban abisine bakıyor ve bu sefer gözlerini kaçırmıyor. Turan Amca bakışı fark ediyor, ama gülümsemesini toparlıyor.', 'baba_bilir'],
       [N, 'Hüsnü babaannenin bardağına çay koyuyor. Sonra herkese duyurur gibi konuşuyor: “Yarın Nebo saat çizecek. Ben de yanında vapur çizeceğim.”'],

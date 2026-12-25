@@ -24,12 +24,12 @@ export const bolum1 = {
       [N, 'Öğlen bir buçuk, Bursa çıkışında bir otoyol tesisi. Gri bir minibüsün ön camına el yazısıyla bir not sıkıştırılmış, köşesi rüzgârda titriyor.'],
       [N, 'Kaputun üstünde alüminyum folyoya sarılmış bir tabak dolma duruyor. Kimse dokunmuyor.'],
       [N, 'Altı kişi aynı kâğıda bakıyor. Biri jandarmayı arıyor, biri ağlıyor, biri canlı yayın açmış.'],
-      [N, 'Sen telefonuna bakıyorsun. Bu cama gelmeden önce, sabahın beşinde kırk kiloluk bir bavulu dört kat aşağı indirmen gerekecek.']],
+      [N, 'Sen telefonuna bakıyorsun. Oysa gün çok sıradan başlamıştı: sabahın beşinde, dört kat merdivenden kırk kiloluk bir bavul indirerek.']],
       next: 'a0' },
 
     a0: { set: 'ev', mood: 'safak', bolum: 'Bölüm 1 · Sabah Beşte Yola Çıkılır', on: ['baba', 'nebahat'], lines: [
       [N, 'Saat beşe beş var. Bakırköy’deki evin bütün ışıkları yanıyor; annen gece üçten beri mutfakta, sarma tenceresinin kapağını bantla sabitliyor.'],
-      [N, 'Kurban Bayramı’na iki gün kaldı. Her yıl olduğu gibi ailecek Edremit’e, babaannenin köyü Kozluca’ya gidiyorsunuz.'],
+      [N, 'Kurban Bayramı yaklaşıyor. Her yıl olduğu gibi ailecek Edremit’e, babaannenin köyü Kozluca’ya gidiyorsunuz.'],
       [N, 'Bu yıl bir fark var: arabayı sen kullanacaksın. Babanın ehliyetine ceza puanı yüzünden el kondu.'],
       ['baba', 'Kırk yıl kaza yapmadım. Bir hız kamerası, bir de o kırmızı ışık. İkisi bir oldu, bitti.'],
       [N, 'Koridorda babaannen duruyor. Lila hırkasını giymiş, inci küpelerini takmış, kocaman siyah el çantası kolunda.'],
@@ -44,22 +44,22 @@ export const bolum1 = {
     a0b: { set: 'ev', mood: 'safak', on: ['baba', 'nebahat', 'anne'], lines: [
       [N, 'Bavulu sırtlanıp dört kat iniyorsun. Her basamakta içinden bir şey tıngırdıyor; cam mı, metal mi, anlayamıyorsun.', 'bavul_tasi'],
       [N, 'Babaannen arkandan iniyor, tespihini şıkırdatıyor. Kapının önünde yanağını sıkıyor.', 'bavul_tasi'],
-      ['nebahat', 'Aferin. Bu bavulu taşıyan bir şeyi de taşır.', 'bavul_tasi'],
+      ['nebahat', 'Aferin. Bu bavulu taşıyan, bir sırrı da taşır.', 'bavul_tasi'],
       ['nebahat', 'Kumaş var. Terziyim ben, terzinin bavulunda kumaş olur. Başka sorun?', 'bavul_sor'],
-      [N, 'Kırk kilo kumaş diyor ve gözünü bile kırpmıyor. Sen bavulu taşırken o önden asansöre biniyor.', 'bavul_sor'],
+      [N, 'Kırk kilo kumaş diyor ve gözünü bile kırpmıyor. Sen bavulu taşırken o önden iniyor, tırabzana bile tutunmadan.', 'bavul_sor'],
       [N, 'Baban bavulu kaldırıyor, yüzü kızarıyor, bırakıyor. “Ne var bunun içinde anne?” diyor.', 'bavul_baba'],
       ['nebahat', 'Senin çocukluğun var, Necati. Taşı da gör.', 'bavul_baba'],
       [N, 'Baban bavulu iki basamakta bir dinlenerek indiriyor. Babaannen arkasından bakıp sana göz kırpıyor.', 'bavul_baba'],
-      [N, 'Annen kapıda tencereyi sana uzatıyor. “Kırk iki sarma” diyor. “Saydım. Yolda sayacağım yine.”']],
+      [N, 'Annen kapıda tencereyi sana uzatıyor. “Kırk iki sarma” diyor. “Saydım. Yolda yine sayacağım.”']],
       next: 'a1' },
 
     a1: { set: 'sokak', mood: 'safak', on: ['baba', 'gonul', 'efe'], lines: [
       [N, 'Apartmanın önünde hava hâlâ lacivert. Babanın gri minibüsü kaldırımın kenarında bekliyor: 2009 model, adı Bozkurt.'],
       [N, 'Ön paneldeki motor ışığı iki yıldır yanıp sönüyor. Baban “O ışık süs” diyor ve bir daha bu konuyu açmıyor.'],
-      [N, 'Kırk beş dakika gecikmeyle Gönül Hala’nın arabası köşeyi dönüyor. Halan kızıla boyattığı saçlarını savurarak iniyor.'],
+      [N, 'Kırk beş dakika gecikmeyle bir taksi köşeyi dönüyor. Gönül Hala kızıla boyattığı saçlarını savurarak iniyor.'],
       ['gonul', 'Geldik! Trafik vardı. Yok, trafik yoktu, Efe’yi yataktan kaldıramadım.'],
       [N, 'Arkasından Efe iniyor. On yedi yaşında, kapüşonu başında, telefonu elinde. Seni görünce başıyla selam veriyor.'],
-      ['baba', 'Yol benim. Eskihisar’dan feribot, sonra Bursa, sonra ben söylerim nereden gidileceğini.'],
+      ['baba', 'Yol benim. Eskihisar’dan feribot, sonra Bursa. Gerisini ben söylerim.'],
       [N, 'Ama direksiyon sende. Baban ön koltuğa oturmuş, katlanmış eski bir karayolu haritasını açıyor bile.']],
       ipucu: 'Bu arabada kimin sözü geçerse yolculuk ona göre şekillenir.',
       choices: [
@@ -73,7 +73,7 @@ export const bolum1 = {
       ['baba', 'Ben bu yolu bu kadın doğmadan biliyordum.', 'navi_app'],
       [N, 'Babaannen çantasından bir kaset çıkarıyor. Bozkurt’un teybi hâlâ çalışıyor; içeriyi Zeki Müren’in sesi dolduruyor.', 'muzik_nebahat'],
       ['nebahat', 'Bu şarkıyı ilk kez Ayvalık’ta dinlemiştim. Vapurun hoparlöründen.', 'muzik_nebahat'],
-      [N, 'Sekiz kişi, bir halı, iki soğuk çanta ve bir sarma tenceresiyle Bozkurt sahil yoluna çıkıyor.']],
+      [N, 'Altı kişi, bir halı, iki soğuk çanta ve bir sarma tenceresiyle Bozkurt sahil yoluna çıkıyor.']],
       next: 'a2' },
 
     a2: { set: 'sokak', on: ['efe', 'gonul', 'nebahat'], lines: [
@@ -93,14 +93,14 @@ export const bolum1 = {
       [N, 'Efe telefonu cama sabitliyor. Yorumlar akmaya başlıyor: biri “minibüs efsane” yazmış, biri “teyze çok tatlı.”', 'yayin_izin'],
       ['efe', 'Sağ ol. Bayramdan sonra seni etiketlerim.', 'yayin_izin'],
       [N, 'Yorumların birinde “şoför komik” yazıyor. Efe sana bakıp ilk kez gülüyor.', 'yayin_katil'],
-      [N, 'Efe gözlerini deviriyor ve telefonu kapatıyor. Sonra kapüşonunu indirip camı buğulayana kadar dışarıyı izliyor.', 'yayin_yasak'],
+      [N, 'Efe gözlerini deviriyor ve telefonu kapatıyor. Sonra kapüşonunu gözlerine kadar indirip alnını cama dayıyor.', 'yayin_yasak'],
       ['gonul', 'Aferin. Biri bu çocuğa hayır desin. Ben diyorum, dinlemiyor.', 'yayin_yasak'],
       [N, 'Babaannen arka koltukta telefonunu iki eliyle tutmuş, ekrana gülümsüyor. Kimse ona ne yazdığını sormuyor.']],
       next: 'a3' },
 
     a3: { set: 'iskele', mood: 'safak', on: ['nebahat'], lines: [
       [N, 'Eskihisar iskelesinde feribot kuyruğu uzun. Önünüzde kırk araba var; feribotun kalkmasına yarım saat kalmış.'],
-      [N, 'Herkes arabadan iniyor. Baban çay ocağına yürüyor, annen kuyruktaki bir kadınla sarma tarifi konuşmaya başlıyor bile.'],
+      [N, 'Herkes arabadan iniyor. Baban çay ocağına yürüyor, annen kuyruktaki bir kadınla sarma tarifi konuşmaya başladı bile.'],
       [N, 'Babaannen iskelenin ucuna gidip denize bakıyor. Yanına gittiğinde elindeki telefonun ekranı açık.'],
       [N, 'Ekranda bir sohbet var. En üstteki isim “Hüsnü”, yanında bir gül. Son mesaj iki dakika önce gelmiş: “Hepsi hazır. Saat on ikide.”'],
       [N, 'Üç hafta önce babaannene Facebook hesabını sen açtın. Şifresini de sen koydun. Hüsnü adını ise ilk kez görüyorsun.']],
@@ -116,7 +116,7 @@ export const bolum1 = {
       [N, 'Eski hikâye diyor, ama mesajda “saat on ikide” yazıyor. Eski hikâyelerin saati olmaz.', 'hus_sor'],
       ['nebahat', 'Büyük, hepsi büyük. Bir de çok konuşuyorlar.', 'hus_gormedin'],
       [N, 'Babaannen koluna giriyor ve hiçbir şey sormadığın için kolunu bir kez sıkıyor.', 'hus_gormedin'],
-      [N, 'Telefonun sessizde ama ekranın parlaması babaannenin camına yansıyor. Babaannen dönmüyor. Sadece telefonunu çantasına koyuyor.', 'hus_foto'],
+      [N, 'Telefonun sessizde ama flaşın ışığı babaannenin gözlüğüne yansıyor. Babaannen dönmüyor. Sadece telefonunu çantasına koyuyor.', 'hus_foto'],
       ['nebahat', 'Sen benim torunumsun. Fotoğrafını çekeceğine sorsana.', 'hus_foto'],
       [N, 'Feribotun düdüğü çalıyor. Baban elinde iki çayla koşa koşa geliyor: “Binin, binin, yer kapacaklar!”']],
       next: 'a4' },
@@ -124,7 +124,7 @@ export const bolum1 = {
     a4: { set: 'vapur', on: ['baba', 'anne', 'nebahat', 'gonul'], lines: [
       [N, 'Feribotun salonunda plastik koltuklar ve ince belli bardaklar var. Annen sonunda dayanamıyor, sarma tenceresinin bandını söküyor.'],
       ['anne', 'Buyurun, buyurun. Zeytinyağlı. Sabah dörtte sardım.'],
-      [N, 'Tam o sırada babanın telefonu çalıyor. Ekranda “Turan Abim” yazıyor; baban hoparlörü açıyor ki herkes bayramlaşsın.'],
+      [N, 'Tam o sırada babanın telefonu çalıyor. Ekranda “Turan Abim” yazıyor; baban herkes bayramlaşsın diye hoparlörü açıyor.'],
       ['turan', 'Necati! Bayramınız şimdiden mübarek. Yoldasınız değil mi? Annem iyi mi?'],
       ['turan', 'Bir de şu tapu meselesi var. Gelince annemle bir oturalım, ufak bir imza işi. Sen de ikna edersin onu.'],
       [N, 'Babaannen sarmasını yarıda bırakıyor. Masada kimse konuşmuyor; herkes kendi çayına bakıyor.']],
@@ -141,14 +141,14 @@ export const bolum1 = {
       [N, 'Baban “Tamam abi, gelince konuşuruz” deyip kapatıyor. Babaannen sana bakıyor, sonra bakışını denize çeviriyor.', 'turan_sus'],
       [N, 'Telefonu babanın elinden alıp kapatıyorsun. Gönül Hala kahkahayı basıyor; baban da kendini tutamayıp gülüyor.', 'turan_saka'],
       ['nebahat', 'Feribotta çekmez, bilinir. Herkes bilir.', 'turan_saka'],
-      ['gonul', 'Abi, Turan ağabey niye tapu tapu diyor? Ben bir şeyler seziyorum, söyleyeyim.'],
+      ['gonul', 'Abi, Turan abim niye tapu tapu diyor? Ben bu işte bir şey seziyorum, baştan söyleyeyim.'],
       [N, 'Kimse cevap vermiyor. Babaannen tepsiden bir sarma daha alıp yan masaya dönüyor.']],
       next: 'a4c' },
 
     a4c: { set: 'vapur', on: ['nebahat', 'anne', 'efe'], lines: [
-      [N, 'Yan masada yetmişlerinde, beyaz saçları jöleli bir amca oturuyor. Kravatını bayram için takmış belli; gözü babaannende.'],
+      [N, 'Yan masada yetmişlerinde, beyaz saçları jöleli bir amca oturuyor. Bayram için kravat takmış; gözü babaannende.'],
       ['anne', 'Buyurun amca, siz de alın. Zeytinyağlı.'],
-      [N, 'Amca bir sarma alıyor ve babaanneye bakarak yiyor. Sonra hanımefendinin yalnız mı seyahat ettiğini soruyor.'],
+      [N, 'Amca bir sarma alıyor ve babaanneye bakarak yiyor. Sonra boğazını temizleyip hanımefendinin yalnız mı seyahat ettiğini soruyor.'],
       ['nebahat', 'Sarmayı gelinim sardı, ben terziyim. Eşim rahmetli. Yalnız değilim ama boş da değilim.'],
       [N, 'Amca ne diyeceğini bilemiyor, kravatını düzeltip gazetesine dönüyor. Efe telefonun arkasında gülmemek için dudağını ısırıyor.'],
       ['efe', 'Boş da değilim ne demek babaanne?'],
@@ -198,7 +198,7 @@ export const bolum1 = {
     a5b: { set: 'vapur', on: ['nebahat'], lines: [
       [N, 'Babaannen gülüyor, gözlerinin kenarı kırışıyor. Naftalini senin avucuna bırakıyor.', 'k1_soz_asla'],
       ['nebahat', 'Bu sözü unutma. Ben unutmam. Yetmiş dokuz yıldır verilen hiçbir sözü unutmadım.', 'k1_soz_asla'],
-      ['nebahat', 'Söylersem karar vermezsin, kararı sana verdirirler. Ben de bunu istemem.', 'k1_soz_ne'],
+      ['nebahat', 'Söylersem kararı sen vermezsin, başkaları sana verdirir. Ben bunu istemem.', 'k1_soz_ne'],
       [N, 'Sana kızmıyor ama naftalini cebine geri koyuyor. Bir şey anlatacaktı, vazgeçti.', 'k1_soz_ne'],
       [N, 'Sonra telefonunu sana uzatıyor. Ekran parmak izi içinde, yazılar en büyük boyda.'],
       ['nebahat', 'Göster bakayım, şu konum dedikleri nasıl atılıyor? Bir de nasıl kapatılıyor?'],
@@ -232,7 +232,7 @@ export const bolum1 = {
     a7: { set: 'kafe', on: ['baris'], lines: [
       [N, 'Tesisin otoparkı bayram kalabalığıyla dolu. Herkes dağılıyor: annen lokantaya, Gönül Hala markete, Efe şarj aletini aramaya.'],
       [N, 'Babaannen kocaman el çantasını koluna takıp kadınlar tuvaletine yürüyor. Bir kez dönüp sana el sallıyor.'],
-      [N, 'Sen çay kuyruğundasın. Önünde ütülü gömleği ve uzun boyuyla biri telefonda konuşuyor; sesi yükseldikçe kuyruk ona dönüyor.'],
+      [N, 'Sen çay kuyruğundasın. Önünde uzun boylu, gömleği jilet gibi ütülü biri telefonda konuşuyor; sesi yükseldikçe kuyruk ona dönüyor.'],
       ['baris', 'Baba, bilmiyorum diyorum. Arabayı almış, gitmiş. Dün gece. Notu da yok. Seksen bir yaşında adam, ehliyeti bile yenilenmedi.'],
       [N, 'Telefonu kapatıp sana dönüyor, “Pardon” diyor. Yorgun ama yüzünü toparlamaya çalışıyor.']],
       ipucu: 'Bu tesiste kaybolan tek kişi senin babaannen değil.',
@@ -244,7 +244,7 @@ export const bolum1 = {
     a7b: { set: 'kafe', on: ['baris'], lines: [
       ['baris', 'Dedem. Emekli vapur kaptanı. Dün gece arabamın anahtarını alıp gitmiş.', 'baris_konus'],
       ['baris', 'Ben Barış. Kabin memuruyum. Normalde başkalarının kaybolan eşyasını ben bulurum.', 'baris_konus'],
-      [N, 'Barış kaşlarını kaldırıyor, sonra ilk kez gülümsüyor. Senin tesiste çalıştığını sanmış olmalı.', 'baris_yardim'],
+      [N, 'Barış kaşlarını kaldırıyor, sonra ilk kez gülümsüyor. Bir yabancının yardım teklif etmesini beklemiyordu belli ki.', 'baris_yardim'],
       ['baris', 'İyi fikir. Ben Barış. Anonsları severim, mesleğim. Dedem Hüsnü Bey, seksen bir yaşında, lacivert ceketli.', 'baris_yardim'],
       [N, 'Çayını alıp uzaklaşıyorsun. Arkandan birinin “Dedem Hüsnü Bey, lacivert ceketli” dediğini duyuyorsun, ama dönmüyorsun.', 'baris_gec'],
       [N, 'Hüsnü adı kafanın içinde çınlıyor. Saat on iki. İskeledeki ekran. Gül.']],
@@ -255,7 +255,7 @@ export const bolum1 = {
       ['anne', 'Annen nerede Necati? Tuvalete gitmişti. Bu kadar sürmez.'],
       ['gonul', 'Bayram kuyruğu vardır. Ben de on beş dakika bekledim.'],
       [N, 'Otuz dakika oluyor. Annen kadınlar tuvaletine girip “Nebahat Hanım” diye sesleniyor. Kabinlerin kapıları bir bir açılıyor.'],
-      [N, 'Annen dışarı çıktığında yüzü bembeyaz. Babanın da yüzü bembeyaz, eli cebindeki anahtarı arıyor.'],
+      [N, 'Annen dışarı çıktığında yüzü bembeyaz. Babanın eli cebindeki anahtara gidiyor, sonra ne yapacağını bilemeden orada kalıyor.'],
       ['baba', 'Dağılın. Herkes bir yere baksın. Sen de, hadi!']],
       ipucu: 'Babaannen kaybolmaz. Ama nereden çıktığını bilen bir tek sen olabilirsin.',
       choices: [
@@ -269,7 +269,7 @@ export const bolum1 = {
       [N, 'Güvenlikteki adam önce “aile izni” diyor, sonra babanın emekli gümrük kartını görünce kayıtları açıyor.', 'ara_kamera'],
       [N, 'Ekranda on bir yirmi üçü gösteren bir görüntü var: babaannen kırmızı bavulu sürükleyerek arka otoparka yürüyor. Hiç acele etmiyor.', 'ara_kamera'],
       [N, 'Arkandan Barış yetişiyor. Nefes nefese, telefonunu uzatıyor.'],
-      ['baris', 'Arabamın konumu açılmış. Burada. Bu tesiste. Yirmi dakika önce buradaymış.'],
+      ['baris', 'Arabamın konumu geldi. Bu tesiste, yirmi dakika önce buradaymış.'],
       [N, 'Bir an göz göze geliyorsunuz. İkiniz de aynı şeyi düşünüyorsunuz ama ikiniz de söylemiyorsunuz.']],
       next: 'g1ara' },
 
@@ -290,7 +290,7 @@ export const bolum1 = {
 
     a9: { set: 'kafe', mood: 'gergin', on: ['baba', 'anne', 'gonul', 'efe', 'baris'], soru: 'Facebook’u açanın sen olduğunu söyleyecek misin?', lines: [
       [N, 'Herkes Bozkurt’un başında toplanıyor. Bagaj açık; kırmızı bavul yok. Ön camda, silecek kolunun altında katlanmış bir kâğıt var.'],
-      [N, 'Elinde bir düğme ve bir peçete var. Peçeteyi kimseye göstermeden cebine koyuyorsun.', 'g1_iz'],
+      [N, 'Cebinde bir düğme, bir naftalin ve bir peçete var. Peçeteyi kimseye göstermiyorsun.', 'g1_iz'],
       [N, 'Elin boş. Kafede bir şey bulamadın, ama babaannenin kendi kendine kaybolmadığından eminsin.', 'g1_iz_yok'],
       [N, 'Annen kâğıdı alıyor, elleri titrediği için okuyamıyor. Gönül Hala kâğıdı annenin elinden kapıyor.'],
       ['gonul', '“Evleniyorum. Aramayın. Bayramınız mübarek olsun. Dolmalar soğuk çantada. Nebahat.”'],

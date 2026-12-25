@@ -40,7 +40,7 @@ mektup (1965 mektubu), kooperatif (zeytin teslim kaydı Turan adına), banka (ip
 1. Sabah Beşte Yola Çıkılır: ev, sokak, iskele, vapur, kafe. Not ve "Sen biliyordun zaten" mesajı.
 2. Konum Atmam: kafe, sokak, oda. Jandarma, Barış arabaya biner, Efe'nin yayını patlar; babaannenin bilmece fotoğrafları. Motel.
 3. Oda Yedide Biri Horluyor: oda, bahce (gece), sokak. Motel bahçesinde babaanne+Hüsnü tavla; 24 saat pazarlığı; mektup delili. Gönül'ün "vasi" fikri.
-4. Cunda'da Kimse Yok: iskele, sokak, kafe. Haluk Bey; iki aile balıkçı önünde. Nehir arar: nikâh köyde, bayramın ikinci günü; kimlik babanın torpidosunda.
+4. Cunda'da Kimse Yok: iskele, sokak, kafe. Haluk Bey; iki aile balıkçı önünde. Nehir arar: nikâh köyde, bayramın üçüncü günü; kimlik babanın torpidosunda.
 5. Torpidodaki Kimlik: sokak, ev. Babayla baş başa yol; itiraf kararı; Kozluca'ya varış; Turan "vekil benim".
 6. Arife Akşamı: ev, bahce, kafe (kahvehane). Babaanne traktörle köye giriş; sofra; kooperatif delili; elektrik kesilir, çanta çalınır.
 7. Bayramlaşma: ev, bahce, sokak. Çantayı kim aldı (Gönül, Turan'ın isteğiyle); içinden banka ihtarnamesi çıkar. Turan doktor getirecek.

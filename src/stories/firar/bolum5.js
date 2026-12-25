@@ -31,7 +31,7 @@ export const bolum5 = {
       next: 'e0' },
 
     e0: { set: 'ev', bolum: 'Bölüm 5 · Torpidodaki Kimlik', on: ['haluk', 'baris', 'baba'], lines: [
-      [N, 'Arife sabahı Cunda’daki evin önünde iki araba bekliyor: Bozkurt ve Haluk Bey’in kiralık gri Mercedes’i.'],
+      [N, 'Arifeden bir gün önce, sabah. Cunda’daki evin önünde iki araba bekliyor: Bozkurt ve Haluk Bey’in Ayvalık’tan kiraladığı gri Mercedes.'],
       [N, 'Gönül Hala, Efe ve annen Mercedes’e biniyor. Haluk Bey direksiyonda; dün geceden beri annenin sarmasından başka bir şey yememiş.'],
       ['haluk', 'Kozluca’ya ben de geliyorum. Babamın nikâhına bakmadan gitmem. Durdurabilirsem de durdururum.'],
       [N, 'Gönül Hala dün gece Turan Amca’yla iki kez telefonda konuştu. Sabah kahvaltıda yüzü asık; kimseye bakmıyor.', 'k4_turan_birak'],
@@ -57,7 +57,7 @@ export const bolum5 = {
     e1: { set: 'sokak', on: ['baba'], soru: 'Babana gerçekten nasıl olduğunu söyleyecek misin?', lines: [
       [N, 'Zeytinlikler arasında kıvrılan yol boş. Baban bir süre camdan dışarı bakıyor, sonra boğazını temizliyor.'],
       ['baba', 'Annen geçen ay telefonda dedi ki “Bu çocuk mutlu değil, Necati.” Ben de dedim ki “Çalışıyor, maaşı iyi, ne mutsuzluğu?”'],
-      ['baba', 'Kırk yıldır sana bir şey sormadım. Babam da bana sormazdı. Şimdi soruyorum. Mutlu musun?'],
+      ['baba', 'Bunca yıl sana bir şey sormadım. Babam da bana sormazdı. Şimdi soruyorum. Mutlu musun?'],
       [N, 'Taslaklar klasöründe üç aydır bir istifa mektubu bekliyor. Kimse bilmiyor; baban hiç bilmiyor.'],
       [N, 'Baban yüzünü yola çevirip bekliyor. Bıyığını sıvazlıyor; sıvazlamaya devam ediyor.']],
       ipucu: 'Baban ilk kez sordu. Ona ne söylersen, köyde de, köyden sonra da arkanda duracak.',
@@ -87,7 +87,7 @@ export const bolum5 = {
       [N, 'Baban sorarken camdan dışarı bakıyor. Cevabı yüzünde görmek istemiyor.'],
       ['baba', 'Babam öldüğünde annem otuz yedi yaşındaydı. Ben on yedi. Annem dikiş makinesinin başına oturdu, bir daha kalkmadı.'],
       ['baba', 'Kırk yıl. Kimseye bakmadı. Ben de bakmasın istedim galiba. Bencilce.'],
-      [N, 'Bunu söyledikten sonra torpidoya dokunuyor, sanki kapağın kapalı olduğundan emin olmak istiyor.']],
+      [N, 'Bunu söyledikten sonra torpidoya dokunuyor; kapağın kapalı olduğundan emin olmak ister gibi.']],
       ipucu: 'Baban Hüsnü’yü senin gözünle görecek. Ona nasıl anlattığın, yarın kaptanın elini sıkıp sıkmayacağını belirler.',
       choices: [
         { t: '“İyi biri baba. Yavaş konuşuyor, fıkraları kötü ama babaanneme bakışı başka.”', to: 'e1d', set: 'kaptan_iyi', guven: { baba: +1 } },
@@ -123,10 +123,10 @@ export const bolum5 = {
         { t: 'Efe beklemeye karar verdi.', to: 'e2', set: 'g5_efe_bekledi' }] },
 
     e2: { set: 'sokak', on: ['baba'], soru: 'Torpidodaki kimliği ne yapacaksın?', lines: [
-      [N, 'Edremit’e yirmi kilometre kala bir benzinliğe giriyorsun. Pompacı genç depoyu dolduruyor, cam silecekleriyle uğraşıyor.'],
+      [N, 'Edremit’e yirmi kilometre kala bir benzinliğe giriyorsun. Pompacı genç depoyu dolduruyor, sonra köpüklü bir süngerle ön camı siliyor.'],
       [N, 'Baban uyuyor. Anahtarlığı kucağına düşmüş; torpidonun küçük anahtarı en üstte, parlıyor.'],
       [N, 'Torpidoda plastik bir dosya var. İçinde ailenin bütün kimlikleri. Birinin üstünde lila bir kalemle “Annem” yazılmış.'],
-      [N, 'Nehir bekliyor. Kimlik yarın akşama kadar köyde olmazsa nikâh yok.', 'k4_nehir_evet'],
+      [N, 'Nehir bekliyor. Kimlik bu akşama kadar köyde olmazsa nikâh yok.', 'k4_nehir_evet'],
       [N, 'Nehir’e “getirmem” dedin. Ama kimlik hâlâ burada, elinin altında.', 'k4_nehir_hayir'],
       [N, 'Pompacı “Fişinizi alır mısınız?” diye camı tıklatıyor. Baban kıpırdanıyor ama uyanmıyor.']],
       ipucu: 'Bir kimliği almak kolay. Ama kimin elinden aldığın da bir şey söyler.',
@@ -144,7 +144,7 @@ export const bolum5 = {
       ['baba', 'Nikâh için mi? Benim annemin nikâhı için benden kimlik mi istiyorsun?'],
       [N, 'Sesi yükselmiyor ama elleri anahtarlığı sıkıyor. Pompacı fişi uzatıp çekiliyor.'],
       ['baba', 'Sen benim yerimde olsan verir miydin?'],
-      [N, 'Baban cevabını bekliyor. Bu soru, kırk yıldır kimseye sormadığı ikinci soru.']],
+      [N, 'Baban cevabını bekliyor. Bugün sana sorduğu ikinci soru bu.']],
       ipucu: 'Baban seni tartıyor. Bu yolda ona ne kadar dürüst davrandıysan, o da sana o kadar dürüst davranacak.',
       choices: [
         { t: 'Gözlerine bak: “Babaannem için baba. Ondan izin istemedi; senden istiyorum.”', to: 'e2b', set: 'baba_verdi', guven: { baba: +1 }, if: 'baba>=4', adim: 'r5_kimlik.kimlik' },
@@ -155,7 +155,7 @@ export const bolum5 = {
       [N, 'Torpidonun kilidi küçük bir tık sesiyle açılıyor. Lila kalemle “Annem” yazan kimliği alıp cebine koyuyorsun; kalbin kulaklarında atıyor.', 'k5_kimlik_al'],
       [N, 'Torpidoyu kapatıyorsun. Baban derin bir nefes alıp dönüyor, uyanmıyor.', 'k5_kimlik_al'],
       [N, 'Baban torpidoyu kendi açıyor. Kimliği dosyadan çıkarıp bir süre fotoğrafa bakıyor; yirmi yıl önceki annesi.', 'baba_verdi'],
-      ['baba', 'Al. Benden aldığını söyle. Ama bir şartım var: halaya ben söyleyeceğim.', 'baba_verdi'],
+      ['baba', 'Al. Benden aldığını söyle. Ama bir şartım var: halana ben söyleyeceğim.', 'baba_verdi'],
       [N, 'Baban torpidoyu kilitleyip anahtarı cebine koyuyor. “Önce bir göreyim şu kaptanı” diyor. “Sonra bakarız.”', 'kimlik_babada'],
       [N, 'Fişi alıp yola çıkıyorsun. Torpido kilitli; kimlik yerinde duruyor. Baban uyanıyor ve hiçbir şey olmamış gibi esniyor.', 'k5_kimlik_birak'],
       [N, 'Kozluca tabelası beliriyor. Köyün girişinde, meydanın öbür ucunda bir cip duruyor; motoru çalışıyor.']],
@@ -172,7 +172,7 @@ export const bolum5 = {
         { yer: 'golge', ad: 'Kepenkler', bos: true, t: 'İnik kepengin önünde bir kedi ile bir tavuk aynı gölgeyi paylaşıyor.' },
         { yer: 'pencere', ad: 'Karşı balkon', bos: true, t: 'Karşı balkondan bir teyze sana bakıyor. İçeri giriyor, perdenin aralığından bakmaya devam ediyor.' },
         { yer: 'kaldirim', ad: 'Kaldırım', bos: true, t: 'Kaldırımda zeytin çekirdekleri var. Biri buradan tükürerek geçmiş.' }],
-        sonucMetni: { tamam: 'Tebeşir silik, kurdele brandanın altında. Turan Amca’nın cipi meydandan geçiyor, durmuyor.', eksik: 'Turan Amca’nın cipi rögarın üstünden geçerken yavaşlıyor.' } },
+        sonucMetni: { tamam: 'Gazete ters dönmüş, kurdele bagajın içinde. Turan Amca’nın cipi meydandan geçiyor, durmuyor.', eksik: 'Turan Amca’nın cipi yerdeki gazetenin yanından geçerken yavaşlıyor.' } },
       choices: [
         { t: 'Nikâhın izlerini gizledin.', to: 'e2c', sonuc: 'tamam', set: 'g5_iz_sil', adim: 'r5_kimlik.iz' },
         { t: 'Bir iz meydanda kaldı.', to: 'e2c', set: 'g5_iz_kaldi' }] },
@@ -247,7 +247,7 @@ export const bolum5 = {
       [N, 'Akşam Turan Amca’nın evindesiniz. Köyün en büyük evi; iki katlı, yeni boyanmış, bahçesinde boynu kırmızı kurdeleli bir koç bağlı.'],
       [N, 'Koçun adı Paşa. Turan Amca her bayram koçuna Paşa der; bu yılki Paşa seni görünce meliyor.'],
       ['turan', 'Hoş geldiniz! Necati, kardeşim! Gönül, kızım! Sevda yenge! Haluk Bey, sizi de duydum, hoş geldiniz!'],
-      [N, 'Sana geliyor, kollarını açmış. Kucağı sıcak, kolonyalı ve biraz fazla uzun. Kulağına fısıldıyor:'],
+      [N, 'Sana geliyor, kollarını açmış. Sarılması sıcak, kolonyalı ve biraz fazla uzun. Kulağına fısıldıyor:'],
       ['turan', 'Annemin nerede olduğunu biliyorsun, değil mi? Sen hep onun gözdesiydin.'],
       ['turan', 'Kocazeytin’de sandalyeler dizilmiş. Gördüm. Merak etme, kimseye bir şey demedim. Henüz.', 'g5_iz_kaldi'],
       [N, 'Turan Amca geri çekilip sana bakıyor. Senin ne yapacağını bekliyor.']],
@@ -265,7 +265,7 @@ export const bolum5 = {
       [N, 'Sofra asmanın altında kurulmuş. Ortada bir şişe zeytinyağı var; etiketinde Turan Amca’nın bıyıklı fotoğrafı ve “Turanoil” yazısı.'],
       ['turan', 'Annem yarın gelirse bir doktora gösterelim. Sinan’la konuştum. Bir muayene, bir rapor. Hepsi onun iyiliği için.'],
       ['gonul', 'Ben de onu diyorum abi.', 'k3_vasi_destek'],
-      ['gonul', 'Abi, bu muayene ne kadar gerekli? Annem dün gece tavlada kaptanı yenmiş.', 'k3_vasi_karsi'],
+      ['gonul', 'Abi, bu muayene ne kadar gerekli? Annem motelde gece yarısı kaptanı tavlada yenmiş.', 'k3_vasi_karsi'],
       [N, 'Baban çatalını bırakıyor. Abisine bakıyor; ilk kez uzun uzun bakıyor.']],
       next: 'e4c' },
 
@@ -309,7 +309,7 @@ export const bolum5 = {
       [N, 'Babaannenden bir mesaj geliyor: “Yirmi dört saat doldu. Sözümü tuttum, sen de tuttun. Yarın arife. Herkes görecek.”', 'k3_pazarlik_saat'],
       [N, 'Babaannenden bir mesaj geliyor: “Yarın arife. Bütün köy görecek. Sen de gör.”', '!k3_pazarlik_saat'],
       [N, 'Ardından bir fotoğraf: bir traktörün römorkuna bağlanmış iki sandalye, üstlerinde lila ve lacivert iki minder.'],
-      [N, 'Cebindeki kimlik kartının köşesi bacağına batıyor. Yarın onu Nehir’in çekmecesine koyacaksın.', 'k5_kimlik_al'],
+      [N, 'Kimlik artık Nehir’in kilitli çekmecesinde. Babanın torpidosundaki dosyada şimdi bir kimlik eksik; baban henüz fark etmedi.', 'k5_kimlik_al'],
       [N, 'Kimlik hâlâ babanın torpidosunda. Torpido kilitli, anahtar babanın cebinde.', 'kimlik_babada'],
       [N, 'Kimlik hâlâ babanın torpidosunda. Torpido kilitli, anahtar babanın cebinde.', 'k5_kimlik_birak'],
       [N, 'Kapının altından avludaki ışık sızıyor. Turan Amca hâlâ telefonla konuşuyor; tek duyduğun kelime “rapor”.'],

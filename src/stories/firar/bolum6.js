@@ -36,10 +36,10 @@ export const bolum6 = {
       [N, 'Nehir mikrofonun kablosunu duvardaki prize takıyor. Köyün bütün hoparlörleri cızırdıyor.'],
       ['nehir', 'Nebahat Hanım öğlen geliyor. Köy hazırlıklı olsun istiyor. Sandalye, çay, davul.'],
       ['nehir', 'Ama anonsu ben yaparsam Turan Bey “muhtar karıştı” der. Siz yaparsanız “torunu çağırdı” der. Hangisi?'],
-      [N, 'Kimliği Nehir’in çekmecesine bırakıyorsun. Nehir çekmeceyi kilitleyip anahtarı boynundaki zincire takıyor.', 'k5_kimlik_al'],
+      [N, 'Nehir çekmeceyi açıp dünkü zarfı gösteriyor; kimlik yerinde. Sonra çekmeceyi kilitleyip anahtarı boynundaki zincire takıyor.', 'k5_kimlik_al'],
       [N, 'Barış kapıda duruyor, elinde iki simit. Birini sana, birini Nehir’e uzatıyor. Nehir bir an Barış’a, sonra sana bakıyor.'],
-      [N, 'Nehir kimliği istemiyor; ama çekmecesinde boş bir zarf hazır bekliyor. Gözü bir an zarfa kayıyor.', 'kimlik_babada'],
-      [N, 'Nehir kimliği istemiyor; ama çekmecesinde boş bir zarf hazır bekliyor. Gözü bir an zarfa kayıyor.', 'k5_kimlik_birak'],
+      [N, 'Nehir kimliği sormuyor; ama çekmecesinde boş bir zarf hazır bekliyor. Gözü bir an zarfa kayıyor.', 'kimlik_babada'],
+      [N, 'Nehir kimliği sormuyor; ama çekmecesinde boş bir zarf hazır bekliyor. Gözü bir an zarfa kayıyor.', 'k5_kimlik_birak'],
       ['baris', 'Efe de yayın yapmak istiyor. Bütün Türkiye duysun diyor.']],
       ipucu: 'Bu anonsu kim yaparsa köy babaannenin kime ait olduğunu ondan duyacak.',
       choices: [
@@ -75,7 +75,7 @@ export const bolum6 = {
       [N, 'Muhtarlıktan meydana inen yokuşta Nehir önden yürüyor, Barış arkandan geliyor. Taş duvarların üstünde kediler güneşleniyor.'],
       ['nehir', 'Turan Bey’in vekâletnamesi var dediniz. Tarihini biliyor musunuz?'],
       [N, 'Bilmiyorsun. Nehir başını sallıyor. “Noterde olur” diyor. “Edremit’te. Ama bayramda noter kapalı.”'],
-      ['baris', 'Nöbetçi noter vardır. Havalimanlarında da nöbetçi eczane olur, noter de olur herhalde.'],
+      ['baris', 'Bayramda nöbetçi eczane oluyor da nöbetçi noter olmaz mı? Vardır herhalde.'],
       ['nehir', 'Siz hep böyle bilmiş misiniz, yoksa sadece bayramlarda mı?'],
       ['baris', 'Sadece köylerde. Şehirde kimse bana bir şey sormaz.'],
       [N, 'İkisi de sana bakıyor; ikisi de son sözü sana bırakmış gibi.']],
@@ -133,7 +133,7 @@ export const bolum6 = {
       [N, 'Kalabalık dağılırken Efe kahvehanenin basamağına oturmuş, telefonuna bakıyor. Yayını kapatmış.'],
       ['efe', 'Kırk bin kişi izledi. Rekor. Babam da izledi. Bu sefer yorum yazdı.'],
       [N, 'Ekranı sana çeviriyor. Kenan_1975 yazmış: “Babaannene selam söyle. Çok güzel görünüyor.”'],
-      ['efe', 'Annem görürse ne olur biliyor musun? Saniye Teyze’yi arar. Sonra babamı arar. Sonra bayram biter.'],
+      ['efe', 'Annem görürse ekran görüntüsünü alıp bütün akrabalara yollar. Saniye Teyze dahil.'],
       ['efe', 'Ama ben babamı nikâha çağırmak istiyorum galiba. Deli miyim?'],
       [N, 'Nehir çay ocağının önünden geçerken duruyor. Konuşmayı duymuş; bir şey demeden Efe’ye bir bardak çay bırakıyor.']],
       ipucu: 'Efe bir şeyi ilk kez yüksek sesle söyledi. Cevabın, Efe’nin bu bayramı nasıl hatırlayacağını değiştirir.',
@@ -172,7 +172,7 @@ export const bolum6 = {
       ['baba', 'Nikâhta ben de olacağım. Ama şahit olur muyum, bilmiyorum.'],
       [N, 'Baban kapıda bir an duruyor. “Bir de işten ayrılıyor bu çocuk” diyor annesine. “Bana söyledi. Sana da söyleyeyim dedim.”', 'k5_is_itiraf'],
       ['nebahat', 'Ayrılsın. Ben de kırk yıl bir makinenin başında oturdum. Bir gün kalkmak lazım.', 'k5_is_itiraf'],
-      [N, 'Babaannen başını sallıyor. Sonra sana dönüp ağzındaki iğneleri tek tek çıkarıyor: gelinliğin yakası yarım kalmış.'],
+      [N, 'Babaannen başını sallıyor. Sonra dudaklarının arasındaki toplu iğneleri tek tek çıkarıp sana dönüyor: gelinliğin yakası yarım kalmış.'],
       ['nebahat', 'Yüksüğüm nerede? Bir de kurdelem. Fildişi olan. Akşam olmadan bul.']],
       next: 'g6ara' },
 
@@ -217,7 +217,7 @@ export const bolum6 = {
           buyuk: 'Duyduklarını Nehir’e anlattın.' }] },
 
     f3b: { set: 'kafe', on: ['turan', 'baris'], lines: [
-      [N, 'Kayıt tuşuna basıyorsun. Turan Amca ikinci numarayla konuşuyor: “Sinan, yarın sabah. Saat çizdir, iki soru sor, raporu yaz. Gerisini ben hallederim.”', 'k6_kayit_al'],
+      [N, 'Kayıt tuşuna basıyorsun. Turan Amca ikinci numarayla konuşuyor: “Sinan, bayramın ikinci günü sabah. Saat çizdir, iki soru sor, raporu yaz. Gerisini ben hallederim.”', 'k6_kayit_al'],
       [N, 'Kayıt kırk iki saniye sürüyor. Telefonu cebine koyduğunda elin hâlâ titriyor.', 'k6_kayit_al'],
       [N, 'Kapıyı itiyorsun. Turan Amca sigarasını düşürüyor, sonra gülümseyip ayağıyla eziyor.', 'k6_kayit_yuz'],
       ['turan', 'İcra mı? Yeğenim, ticaret bu. Her ay bir icra konuşulur, her ay biri öder. Sen İstanbul’dasın, bilmezsin.', 'k6_kayit_yuz'],
@@ -248,13 +248,13 @@ export const bolum6 = {
 
     f4: { set: 'bahce', mood: 'gece', on: ['nebahat', 'turan', 'gonul', 'baba'], soru: 'Muayene konusunda babaannenin yanında nasıl duracaksın?', lines: [
       [N, 'Arife akşamı avluda uzun bir sofra kuruluyor. Asmanın altında yirmi kişi; kuzu, pilav, dolmalar, bir de ortada Turanoil şişesi.'],
-      ['turan', 'Anne, yarın sabah Sinan’a bir uğra. Tansiyon, şeker, bir de ufak bir hafıza testi. Saat çizmek falan. Bu yaşta herkes yapıyor.'],
+      ['turan', 'Anne, bayramın ikinci günü Sinan’a bir uğra. Tansiyon, şeker, bir de ufak bir hafıza testi. Saat çizmek falan. Bu yaşta herkes yapıyor.'],
       ['gonul', '{ad} de öyle diyor zaten, değil mi? Bir bakılsın, içimiz rahatlasın.', 'k3_vasi_destek'],
       ['gonul', 'Abi, gerek var mı? Annem kaptanı tavlada yendi.', 'k3_vasi_karsi'],
       [N, 'Babaannen çatalını bırakıyor. Gönül’ün planını önceden duymuştu; yüzünde şaşkınlık yok.', 'k3_vasi_uyar'],
       ['nebahat', 'Hafıza testi. Saat çizmek. Benim hafızam yerinde, Turan. Ben her şeyi hatırlarım. Mesela bana bir kâğıt imzalatmaya çalıştığını.', 'k3_soz_imza'],
       [N, 'Sofrada kimse kıpırdamıyor. Herkes sana bakıyor; babaannen de.']],
-      ipucu: 'Babaannen bir teste girecek ya da girmeyecek. Ama kimin yanında oturduğu yarın sağlık ocağında belli olacak.',
+      ipucu: 'Babaannen bir teste girecek ya da girmeyecek. Ama kimin yanında oturduğu bayramda sağlık ocağında belli olacak.',
       sure: 12,
       choices: [
         { t: '“Babaannemin aklı hepimizden yerinde. Muayeneye gerek yok.”', to: 'f4b', set: 'k6_muayene_karsi', guven: { nebahat: +1 },
@@ -271,7 +271,7 @@ export const bolum6 = {
       ['husnu', 'Ben de geleyim. Bir saat de ben çizerim. Kim daha iyi çizecek, bakalım.', 'k6_muayene_destek'],
       [N, 'Babaannen sana bakıyor, bir şey bekliyor. Sonra bekleyecek bir şey olmadığını anlayıp başını Turan’a çeviriyor.', 'k6_muayene_sus'],
       ['nebahat', 'Peki Turan. Gideceğim. Torunum bile bir şey demiyor; demek ki gitmem lazım.', 'k6_muayene_sus'],
-      [N, 'Turan Amca kadehini kaldırıyor: “Anneme!” Herkes kaldırıyor. Hüsnü kaldırmıyor; çayını babaannenin bardağına doğru eğiyor.'],
+      [N, 'Turan Amca ayran bardağını kaldırıyor: “Anneme!” Herkes kaldırıyor. Hüsnü kaldırmıyor; çayını babaannenin bardağına doğru eğiyor.'],
       [N, 'Tam o sırada bütün köyün ışıkları aynı anda sönüyor.']],
       next: 'f5' },
 

@@ -30,13 +30,13 @@ export const bolum2 = {
       [N, 'Gece biri on dört geçiyor. Bir motel odasında, eğri asılmış bir zeytin ağacı tablosunun altında bir telefon ekranı yanıyor.'],
       [N, 'Babaannenden iki kelime gelmiş: “Uyudun mu?”'],
       [N, 'Yan yataktan biri “Cevap verecek misin?” diye soruyor. Sesi uykulu değil; hiç uyumamış.'],
-      [N, 'Bu odaya varmadan önce bir jandarmaya, bir tostçuya ve buharlar içinde kalmış bir minibüse katlanman gerekecek.']],
+      [N, 'Bu odaya gelene kadar bir jandarmayla, bir tostçuyla ve kaputundan buhar çıkan bir minibüsle uğraşman gerekecek.']],
       next: 'b0' },
 
     b0: { set: 'kafe', mood: 'gergin', bolum: 'Bölüm 2 · Konum Atmam', on: ['baba', 'baris', 'gonul'], soru: 'Barış dedesini şikâyet edecek mi?', lines: [
       [N, 'Jandarma aracı tesisin otoparkına giriyor. İnen astsubay genç, şapkasını çıkarıp notu okuyor ve iç çekiyor.'],
       [N, 'Baban astsubaya Facebook’u göstermek istiyor; telefonu senden alıp ekranı büyütüyor.', 'k1_not_goster'],
-      [N, 'Baban astsubaya babaannenin sesini taklit ediyor: “Ben iyiyim, aramayın.” Kimse gülmüyor.', 'k1_not_ara'],
+      [N, 'Baban astsubaya telefonda duyduklarını anlatıyor: “Ben iyiyim, aramayın, dedi.” Astsubay bunu not etmiyor bile.', 'k1_not_ara'],
       ['baba', 'Yetmiş dokuz yaşında bir kadın. İlaçları var. Kendi isteğiyle gitmiş olsa bile bir bakın.'],
       [N, 'Astsubay notu katlayıp geri veriyor. “Kendi el yazısıysa ve reşitse yapacak bir şey yok amca” diyor. “Ama araç çalıntıysa o başka.”'],
       [N, 'Herkes Barış’a dönüyor. Barış telefonunu elinde çeviriyor; ekranda babasının cevapsız aramaları birikmiş.'],
@@ -73,7 +73,7 @@ export const bolum2 = {
       next: 'b1' },
 
     b1: { set: 'sokak', on: ['baris', 'gonul', 'efe'], lines: [
-      [N, 'Barış kendi küçük valizini Bozkurt’un bagajına, halının yanına sıkıştırıyor. Minibüste bir koltuk boş: babaanneninki.'],
+      [N, 'Barış küçük valizini Bozkurt’un bagajına, halının yanına sıkıştırıyor. Minibüste bir koltuk boş, babaanneninki.'],
       [N, 'Gönül Hala Barış’ı yukarıdan aşağı süzüyor. Kabin memuru olduğunu öğrenince sesi yumuşuyor.'],
       ['gonul', 'Bekâr mısın sen? Sormak ayıp değil. Bizim ailede herkes sorar.'],
       ['baris', 'Şu an arabasızım. Gerisi önemli değil.'],
@@ -115,7 +115,7 @@ export const bolum2 = {
       [N, 'Bir dakika sonra babaannenden yeni bir mesaj geliyor: “Herkese göstermişsin. Gönül’ün sesini buradan duydum.”', 'k2_bilmece_aile'],
       [N, 'Telefonu cebine koyuyorsun. Susurluk tabelası geçiyor; sen sinyal vermeden sağ şeride geçiyorsun. Kimse bir şey anlamıyor.', 'k2_bilmece_sakla'],
       [N, 'Babaannenden bir gülen surat geliyor. Sonra bir kalp. Babaannen kalp göndermeyi de öğrenmiş.', 'k2_bilmece_sakla'],
-      [N, 'Barış fotoğrafa bakıp kaşlarını kaldırıyor. “Dedem tost sevmez” diyor alçak sesle. “Demek ki aşık.”', 'k2_bilmece_baris'],
+      [N, 'Barış fotoğrafa bakıp kaşlarını kaldırıyor. “Dedem tost sevmez” diyor alçak sesle. “Demek ki âşık.”', 'k2_bilmece_baris'],
       ['baris', 'Susurluk’a sapalım ama kimseye söylemeyelim. Ben “tuvalet” derim.', 'k2_bilmece_baris'],
       [N, 'Efe telefonunu iki eliyle tutmuş, yüzü ekranın ışığında. Yorumlar şelale gibi akıyor.'],
       ['efe', '{ad}, takipçiler tost fotoğrafı yağdırıyor. Hangisi babaannemin masası? Sen söyle, ben yayında okuyayım.']],
@@ -154,7 +154,7 @@ export const bolum2 = {
     b3b: { set: 'kafe', on: ['baris', 'efe', 'gonul'], lines: [
       ['efe', 'Tamam. Balıkesir. Takipçiler, bu iş sizde.', 'ihbar_inan'],
       [N, 'Efe yayının başlığını değiştiriyor: “Takipçiler Babaanneyi Arıyor.” İzleyen sayısı on bini geçiyor.', 'ihbar_inan'],
-      ['baris', 'Dedemin Ayvalık’ta evi yok aslında. Cunda’da var. Ama orası kilitli, anahtarı babamda.', 'ihbar_inanma'],
+      ['baris', 'Dedemin Ayvalık merkezde evi yok aslında. Cunda’da var. Ama orası kilitli, anahtarı babamda.', 'ihbar_inanma'],
       [N, 'Barış bunu söylerken telefonuna bakıyor; babası on birinci kez arıyor. Açmıyor.', 'ihbar_inanma'],
       ['gonul', 'Ben bir şey bilmiyorum. Bildiğim tek şey annemin bir sandığı vardı, kimseye açtırmazdı.', 'gonul_sor'],
       [N, 'Gönül Hala bunu söyleyip susuyor. Sonra peçeteyi alıp çantasına koyuyor; neden aldığını kendisi de bilmiyor gibi.', 'gonul_sor'],
@@ -200,7 +200,7 @@ export const bolum2 = {
     b4b: { set: 'sokak', mood: 'gergin', on: ['baba', 'baris', 'efe'], lines: [
       [N, 'Baban yarım saat kaputun başında bekliyor, sonra radyatöre bir şişe su döküyor. Bozkurt bir kez öksürüp çalışıyor.', 'tamir_baba'],
       ['baba', 'Gördünüz mü? Kırk yıl. Kırk yıl bu motoru bilirim.', 'tamir_baba'],
-      [N, 'Traktördeki amca iniyor, kaputa bakıp bir hortumu sıkıyor. “Kelepçe gevşemiş” diyor ve tel tokasıyla bağlıyor.', 'tamir_traktor'],
+      [N, 'Traktördeki amca iniyor, kaputa bakıp bir hortumu sıkıyor. “Kelepçe gevşemiş” diyor ve cebinden çıkardığı bir tel tokayla sıkıca bağlıyor.', 'tamir_traktor'],
       ['baris', 'Tel toka. Uçağa bunu yazsam işten atılırım.', 'tamir_traktor'],
       [N, 'Yol yardımı iki saat sonra geliyor. O sırada Efe yolun kenarında bir kaplumbağayla canlı yayın yapıyor; izleyenler kaplumbağaya isim buluyor.', 'tamir_cagir'],
       [N, 'Hava kararıyor. Balıkesir’e girmeden yolun kenarında tabelası yanıp sönen bir motel beliriyor: Zeytin Dalı.'],
@@ -253,7 +253,7 @@ export const bolum2 = {
         { t: 'Gönül Hala’yla yazıştın.', to: 'b5', set: 'g2_hala_orta' }] },
 
     b5: { set: 'oda', mood: 'gece', on: ['baris', 'efe'], lines: [
-      [N, 'Gönül Hala kalkıp boş tabağını mutfağa götürüyor. Geçerken elini bir an omzuna koyuyor.', 'g2_hala_iyi'],
+      [N, 'Gönül Hala kalkıp boş tabağını mutfağın kapısına bırakıyor. Geçerken elini bir an omzuna koyuyor.', 'g2_hala_iyi'],
       [N, 'Gönül Hala kalkarken telefonunu masada unutuyor. Ekranda Turan Amca’ya yazdığı son mesaj görünüyor: “Yeğen de öyle diyor.”', 'g2_hala_rapor'],
       [N, 'Motelde sadece üç oda boş. Biri annenle babana, biri Gönül Hala’ya gidiyor. Üçüncüsünde iki yatak var.'],
       [N, 'Anahtar senin elinde. Efe yatakların birine telefon şarjını çoktan takmış; Barış kapıda valiziyle bekliyor.'],
@@ -299,7 +299,7 @@ export const bolum2 = {
       [N, 'Ekranda “yazıyor” beliriyor, kayboluyor, yine beliriyor. Sonunda gelen mesaj kısa.'],
       ['nebahat', 'Kızmadın değil mi? Söz vermiştin.', 'k1_soz_asla'],
       ['nebahat', 'Kızgın mısınız? Doğru söyle.', '!k1_soz_asla'],
-      [N, 'Aklına baban, annen, Gönül Hala ve Turan Amca’nın feribottaki sesi geliyor: “Ufak bir imza işi.”']],
+      [N, 'Kulağında hâlâ Turan Amca’nın feribotta hoparlörden gelen sesi var: “Ufak bir imza işi.”']],
       ipucu: 'Babaannen gece yarısı bir pencere açtı. Bu pencereden ne geçireceğin yarın kimin kimi bulacağını belirler.',
       choices: [
         { t: '“Neredesin babaanne? Sadece bilmek istiyorum. Kimseye söylemem.”', to: 'b6b', set: 'msj_nerde' },

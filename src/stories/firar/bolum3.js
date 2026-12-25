@@ -27,16 +27,16 @@ export const bolum3 = {
     g3soguk: { set: 'bahce', mood: 'gece', soguk: true, lines: [
       [N, 'Gece üçte bir motel bahçesinde, incir ağacının altındaki sarı ampulün ışığında bir semaver kaynıyor.'],
       [N, 'İki el sıkışıyor ve üç kez sallanıyor, Kapalıçarşı usulü. Ellerden biri yetmiş dokuz yaşında, öbürü senin.'],
-      [N, 'Uzaktan düzenli bir horlama geliyor. Horlayan kişinin bu pazarlıktan haberi yok.']],
+      [N, 'Uzaktan, oda yediden düzenli bir horlama geliyor. Horlayan kişinin bu pazarlıktan haberi yok.']],
       next: 'c0' },
 
     c0: { set: 'oda', mood: 'gece', bolum: 'Bölüm 3 · Oda Yedide Biri Horluyor', on: ['baris'], soru: 'Yüz kırk metreyi kiminle yürüyeceksin?', lines: [
       [N, 'Ayakkabılarını karanlıkta buluyorsun. Barış yerde doğrulmuş, telefonunun ışığını avucuyla kapatıyor.', 'oda_baris'],
       [N, 'Efe yatakta, kulaklığı takılı, ağzı açık uyuyor. Barış yer yatağında oturmuş, seni bekliyor.', 'oda_efe'],
       [N, 'Bozkurt’un kapısını yavaşça açıyorsun. Barış motelin koridorundan çıkıp yanına geliyor, ceketini omzuna almış.', 'oda_araba'],
-      [N, 'Motelin arkasında bahçeye açılan bir kapı var. Resepsiyondaki televizyon hâlâ yarışmayı tekrar ediyor.'],
+      [N, 'Motelin arkasında bahçeye açılan bir kapı var. Resepsiyondaki televizyon hâlâ aynı yarışmanın tekrarını oynatıyor; sesi koridora kadar geliyor.'],
       [N, 'Koridorun sonundaki odada babanla annen yatıyor. Kapının altından ışık sızmıyor.'],
-      ['baris', 'Gidiyor muyuz? Ya da babanı mı uyandırıyoruz?'],
+      ['baris', 'Gidiyor muyuz, yoksa babanı mı uyandırıyoruz?'],
       [N, 'Bahçeden bir tavla zarının tahtaya düşme sesi geliyor. Sonra bir kadın kahkahası. O kahkahayı tanıyorsun.']],
       ipucu: 'Bu gece yanına aldığın kişi, sabah kimin sana kızacağını da belirler.',
       choices: [
@@ -47,7 +47,7 @@ export const bolum3 = {
     c0b: { set: 'oda', mood: 'gece', on: ['baba', 'baris'], lines: [
       [N, 'Baban kapıyı pijamasıyla açıyor, gözlüğünü takmadan sana bakıyor. “Burada mı?” diyor. “Bu motelde mi?”', 'gece_baba'],
       ['baba', 'Annene söyleme. Sabah söyleriz. Önce ben bir göreyim.', 'gece_baba'],
-      [N, 'Baban terliklerini giymeye bile uğraşmadan önüne geçiyor. Koridorda yürürken bir eli duvarda.', 'gece_baba'],
+      [N, 'Baban terliklerini bile giymeden önüne geçiyor. Koridorda yürürken bir eli duvarda.', 'gece_baba'],
       [N, 'Barış omuz silkiyor ve yatağa geri oturuyor. “Dedeme selam söyle” diyor. “Fıkra anlatırsa gülme, alışır.”', 'gece_yalniz'],
       [N, 'Barış önden yürüyor, kapıyı senin için tutuyor. Koridorda halı yok; ikiniz de ayakkabılarınızı elinizde taşıyorsunuz.', 'gece_baris'],
       ['baris', 'Dedemi görünce ne diyeceğimi bilmiyorum. Kızmalı mıyım, sarılmalı mıyım?', 'gece_baris'],
@@ -78,7 +78,7 @@ export const bolum3 = {
       [N, 'Fıkranın sonu hiç komik değil. Ama babaannen eliyle ağzını kapatıp gülüyor; elli dokuz yıllık bir gülüş bu.', 'tavla_yenil'],
       [N, 'Hüsnü tavlayı yavaşça kapatıyor. Babaannen semaverin musluğunu çevirip senin için bir bardak dolduruyor ama yüzüne bakmıyor.', 'tavla_yok'],
       ['nebahat', 'Sorgu mu bu? Otur önce. Sorgu oturarak yapılır.', 'tavla_yok'],
-      [N, 'Hüsnü ceketinin iç cebinden sararmış bir zarf çıkarıp masaya koyuyor. Zarfın üstünde bir kadın el yazısıyla tek bir kelime var: “Verilmeyecek.”']],
+      [N, 'Hüsnü ceketinin iç cebinden sararmış bir zarf çıkarıp masaya koyuyor. Zarfın üstünde bir kadının el yazısıyla tek bir kelime var: “Verilmeyecek.”']],
       next: 'c2' },
 
     c2: { set: 'bahce', mood: 'gece', on: ['nebahat', 'husnu'], soru: 'Mektubu ne yapacaksın?', lines: [
@@ -120,7 +120,7 @@ export const bolum3 = {
       [N, 'Babaannen semaver için su almaya içeri giriyor. Hüsnü’yle incir ağacının altında yalnız kalıyorsunuz.'],
       [N, 'Kaptan ceketini çıkarıp sandalyenin arkasına asıyor. Altında lacivert bir yelek var, düğmeleri pırıl pırıl.'],
       ['husnu', 'Bu yeleği Nebo dikti. Üç hafta önce kargoyla geldi. Ölçümü de sormadı, gözüyle almış.'],
-      ['husnu', 'Elli dokuz yıl önce bir kere görmüştü beni. Bedenim değişti ama yelek oldu. Terzi gözü işte.'],
+      ['husnu', 'Elli dokuz yıldır görmemişti beni. Bedenim değişti ama yelek tam oldu. Terzi gözü işte.'],
       [N, 'Kaptan yeleğin cebinden bir şey çıkarıp avucunda tutuyor. Lila bir düğme; babaannenin hırkasındakilerden.'],
       ['husnu', 'Bunu da iskelede, halatı tuttuğu gün koparmıştı. Ben sakladım. Barış bilir, hep sorardı.'],
       ['husnu', 'Sana bir şey soracağım. Senin babaannen bir gün bana kızarsa ne yapmam lazım?']],
@@ -141,7 +141,7 @@ export const bolum3 = {
 
     c3: { set: 'bahce', mood: 'gece', on: ['nebahat', 'husnu'], soru: 'Babaannenle neye el sıkışacaksın?', lines: [
       [N, 'Babaannen semaverin altını kısıyor. Sonra ellerini dizlerine koyup sana dönüyor; pazarlığa oturan bir esnaf gibi.'],
-      ['nebahat', 'Bayramın ikinci günü Kozluca’da, Kocazeytin’in altında evleniyoruz. Nehir ayarladı, köyün muhtarı. Her şey hazır.'],
+      ['nebahat', 'Bayramın üçüncü günü Kozluca’da, Kocazeytin’in altında evleniyoruz. Nehir ayarladı, köyün muhtarı. Her şey hazır.'],
       ['nebahat', 'Bana yirmi dört saat ver. Babana söyleme. Yarın akşama kadar ben kendim söyleyeceğim.', '!gece_baba'],
       ['nebahat', 'Necati, sen de duydun. Bana yirmi dört saat verin. Bir gün. Sonra ne derseniz dinlerim.', 'gece_baba'],
       [N, 'Baban bir şey diyecek oluyor, sonra sana bakıyor. Karar senin elinde kalmış.', 'gece_baba'],
@@ -160,8 +160,8 @@ export const bolum3 = {
       [N, 'Babaannen elini sıkıyor ve üç kez sallıyor. Sonra eline bir şey bırakıyor: lila bir düğme.', 'k3_pazarlik_saat'],
       ['nebahat', 'Her gece mesaj. Söz. Ben unutmam.', 'k3_pazarlik_saat'],
       [N, 'Babaannen elini geri çekiyor. Bir an hiçbir şey demiyor. Sonra telefonunu çıkarıp babanın numarasını tuşluyor.', 'k3_pazarlik_ara'],
-      [N, 'Koridordan babanın telefonunun çaldığını duyuyorsunuz. Babaannen hoparlöre konuşuyor: “Necati, benim. İyiyim. Bahçeye çık.”', 'k3_pazarlik_ara'],
-      [N, 'Baban elindeki telefona bakıyor. Annesi karşısında oturuyor ama o telefona bakıyor.', 'k3_pazarlik_ara'],
+      [N, 'Telefon iki kez çalıyor. Babaannen hoparlöre konuşuyor: “Necati, benim. İyiyim. Önce sesimi duy, sonra kız.”', 'k3_pazarlik_ara'],
+      [N, 'Hattın öbür ucunda uzun bir sessizlik oluyor. Sonra babanın kısık sesi geliyor: “Anne?”', 'k3_pazarlik_ara'],
       [N, 'Babaannen kaşlarını kaldırıyor, sonra gülüyor. “Turan’ın kâğıdı mı?” diyor. “Torunum avukat olmuş.”', 'k3_soz_imza'],
       ['nebahat', 'Söz. Turan’a imza yok. Elim kırılsın.', 'k3_soz_imza'],
       [N, 'Hüsnü kasketini çıkarıp masaya koyuyor. İçinden kurumuş bir papatya düşüyor; sapına “14 Mart” yazılı bir etiket bağlı.']],
@@ -196,7 +196,7 @@ export const bolum3 = {
 
     c5: { set: 'kafe', mood: 'safak', on: ['gonul', 'efe', 'baba', 'anne'], lines: [
       [N, 'Sabah yedide motelin lokantasında kahvaltı var. Domates, peynir, haşlanmış yumurta, bir de annenin dolmaları.'],
-      [N, 'Gönül Hala telefonunu masaya bırakıyor. Ekranda Efe’nin yayınından bir kare var: gece yarısı bahçede, sarı ampulün altında üç gölge.'],
+      [N, 'Gönül Hala telefonunu masaya bırakıyor. Ekranda Efe’nin yayınından bir kare var: gece yarısı bahçede, sarı ampulün altında birkaç gölge.'],
       ['gonul', 'Efe dün gece pencereden çekmiş. Bu sensin. Ortadaki de annem. Gece neredeydin?'],
       ['efe', 'Ben yayın açmadım. Sadece kaydettim. Fark var.'],
       [N, 'Baban yumurtasını soymayı bırakıyor. Sabahtan beri hiç konuşmadı; şimdi de konuşmuyor, ama dinliyor.', 'gece_baba'],
@@ -210,13 +210,13 @@ export const bolum3 = {
     c5baba: { set: 'sokak', on: ['baba'], lines: [
       [N, 'Kahvaltıdan sonra baban seni Bozkurt’un yanına çağırıyor. Kaputu açmış, yağ çubuğunu çekip bakıyor; sana bakmamak için.'],
       ['baba', 'Annem bir şey dedi mi bana dair? Bir şey sordu mu?', '!gece_baba'],
-      ['baba', 'Dün gece annemin yanında, o adamın yanında, kendimi on yaşında gibi hissettim.', 'gece_baba'],
+      ['baba', 'Dün gece annemin yanında, o adamın karşısında, on yaşına döndüm sanki.', 'gece_baba'],
       [N, 'Yağ çubuğunu bir bezle siliyor, yerine takıyor, sonra yine çekiyor. Üçüncü kez bakıyor.'],
       ['baba', 'Babam öldüğünde annem bir hafta konuşmadı. Sonra makinesinin başına oturdu, kırk yıl kalkmadı. Ben onu hep öyle bildim.'],
       ['baba', 'Bir kaptan. Bir vapur. Ben bunu hiç bilmedim. Sen biliyordun, değil mi?']],
       ipucu: 'Baban sana ilk kez bir şey soruyor. Cevabın ikinizin arasındaki mesafeyi ölçecek.',
       choices: [
-        { t: '“Biliyordum baba. Üç haftadır. Sana söylemeye korktum.”', to: 'c5baba2', set: 'baba_bildim', guven: { baba: +1 } },
+        { t: '“Sezmiştim baba. Sana söylemeye korktum.”', to: 'c5baba2', set: 'baba_bildim', guven: { baba: +1 } },
         { t: '“Ben de yeni öğreniyorum baba. Hepimiz gibi.”', to: 'c5baba2', set: 'baba_bilmedim' },
         { t: '“Sormadın ki baba. Kırk yıldır hiç sormadın.”', to: 'c5baba2', set: 'baba_sormadin', guven: { baba: -1, nebahat: +1 } }] },
 
@@ -267,7 +267,7 @@ export const bolum3 = {
       ['gonul', 'Annem kendi kararını veremiyorsa biz veririz. Kötülük için değil. Bu yaşta biri bir kaptana kaçarsa ne olur?'],
       ['gonul', 'Sen de dün öyle dedin ya, “biraz bunamış olabilir” diye. Abim de o yüzden hızlandı.', 'g2_hala_rapor'],
       [N, 'Baban birkaç metre ötede, Bozkurt’un lastiklerine bakıyor; bu konuşmayı duymuyormuş gibi yapıyor.'],
-      [N, 'Barış da duydu. Valizini bagaja koyarken elleri yavaşlıyor ve sana dönüp bakıyor.']],
+      [N, 'Barış da duymuş. Valizini bagaja koyarken elleri yavaşlıyor ve sana dönüp bakıyor.']],
       ipucu: 'Bir rapor kâğıt üstünde bir şey. Ama babaannenin yüzüne nasıl bakacağın o kâğıtta yazmıyor.',
       choices: [
         { t: '“Hala, babaanneme rapor mu aldıracaksın? Ciddi misin?”', to: 'c6b', set: 'k3_vasi_karsi', guven: { nebahat: +1 },
@@ -278,11 +278,11 @@ export const bolum3 = {
           buyuk: 'Gönül Hala’nın planını sessizce babaannene haber verdin.' }] },
 
     c6b: { set: 'sokak', on: ['gonul', 'baris', 'efe'], lines: [
-      [N, 'Gönül Hala geri çekiliyor, sanki tokat yemiş gibi. Sonra kollarını kavuşturuyor.', 'k3_vasi_karsi'],
+      [N, 'Gönül Hala tokat yemiş gibi geri çekiliyor. Sonra kollarını kavuşturuyor.', 'k3_vasi_karsi'],
       ['gonul', 'Ciddiyim. Biri ciddi olacak bu ailede. Annem bir kaptanla dağ bayır geziyor, siz gülüyorsunuz!', 'k3_vasi_karsi'],
       [N, 'Gönül Hala’nın yüzü yumuşuyor. Telefonunu açıp Turan Amca’ya yazıyor: “Yeğen de destek. Sinan’a söyle.”', 'k3_vasi_destek'],
       [N, 'Barış bagajı kapatıyor. Sana bakmadan Bozkurt’un yan kapısını açıyor ve içeri giriyor.', 'k3_vasi_destek'],
-      [N, 'Halanı başınla onaylıyormuş gibi yapıp telefonuna yazıyorsun. Babaannenin cevabı on saniyede geliyor: “Biliyordum. Gönül’ün yüzünden.”', 'k3_vasi_uyar'],
+      [N, 'Halana başınla hak veriyormuş gibi yapıp telefonuna yazıyorsun. Babaannenin cevabı on saniyede geliyor: “Biliyordum. Gönül’ün yüzünden.”', 'k3_vasi_uyar'],
       [N, 'Efe omzunun üstünden ekranı görüyor. Bir şey demiyor ama kolunu hafifçe senin koluna çarpıyor.', 'k3_vasi_uyar'],
       [N, 'Baban lastiklere bakmayı bırakıp doğruluyor. Kimseye bir şey sormadan bagajdaki halıyı düzeltiyor; düzeltilecek bir şey yok.'],
       [N, 'Barış telefonunu çıkarıyor. Arabasının konum uygulaması açılmış; mavi nokta Ayvalık’ın karşısında, adada duruyor.']],

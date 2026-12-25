@@ -41,7 +41,7 @@ export const bolum10 = {
       ['husnu', 'Ben o ağacın altında olacağım. Bunu söylemiştim.']],
       ipucu: 'Hüsnü’nün raporu üç yoldan çözülür. Hangisini seçtiğin, ağacın altında kimin yanında kimin oturacağını değiştirir.',
       choices: [
-        { t: 'Haluk Bey’in yanına git: “Fikret Bey’i siz arayın. Dilekçeyi yüzüne çekin. Babanız için değil, Barış için.”', to: 'j0b', set: 'k10_rapor_haluk', guven: { baris: +1 }, adim: 'r10_nikah.rapor',
+        { t: 'Haluk Bey’e git: “Dilekçeyi kendiniz geri çekin. Babanız için değil, Barış için.”', to: 'j0b', set: 'k10_rapor_haluk', guven: { baris: +1 }, adim: 'r10_nikah.rapor',
           buyuk: 'Haluk Bey’i dilekçesini kendi ağzıyla geri çekmeye ikna ettin.' },
         { t: 'Hüsnü’nün koluna gir: “Kaptan, sağlık ocağına gidiyoruz. Bir saat de siz çizeceksiniz.”', to: 'j0b', set: 'k10_rapor_kendi', guven: { nebahat: +1, kacis: +1 }, adim: 'r10_nikah.rapor',
           buyuk: 'Hüsnü Kaptan’ı nikâh sabahı saat çizmeye götürdün.' },
@@ -63,7 +63,7 @@ export const bolum10 = {
 
     j1a: { set: 'sokak', on: ['nehir', 'baba'], lines: [
       [N, 'Muhtarlıkta Nehir zinciri boynundan çıkarıp çekmeceyi açıyor. Babaannenin kimliği zarfın içinde, olduğu gibi duruyor.'],
-      ['nehir', 'Üç gündür bu çekmeceye her saat baktım. Kimse dokunmadı.'],
+      ['nehir', 'Dört gündür bu çekmeceye her saat baktım. Kimse dokunmadı, ben bile.'],
       [N, 'Baban zarfı alıp fotoğrafa bakıyor. Yirmi yıl önceki annesi.', 'k5_kimlik_al'],
       ['baba', 'Torpidodan aldın değil mi? Benzinlikte. Uyuyor sandın.', 'k5_kimlik_al'],
       ['baba', 'Uyumuyordum. Gözüm kapalıydı ama uyumuyordum.', 'k5_kimlik_al'],
@@ -92,12 +92,12 @@ export const bolum10 = {
       next: 'g10kanit' },
 
     g10kanit: { set: 'sokak', on: ['baba'], lines: [
-      ['baba', 'Bozkurt hazır. Ama camı boş. Bir şey as. Üç gündür senin araban.'],
+      ['baba', 'Bozkurt hazır. Ama camı boş. Bir şey as. Bir haftadır senin araban.'],
       [N, 'Ceplerinde, cüzdanında bu bayramın bütün kâğıtları duruyor.']],
-      ipucu: 'Bu hikâye bir camda başladı. Bir de babaannen dün gece sana on dokuz yaşındaki hâlini verdi.',
+      ipucu: 'Bu hikâye bir camda başladı. Bir de babaannen bu sabah sana on dokuz yaşındaki hâlini verdi.',
       oyun: { tur: 'kanit', kim: 'baba', soru: 'Gelin arabasının camına ne asıyorsun?', esyalar: [
         { id: 'not', ad: 'Camdaki ilk not', t: 'Bereket Tesisleri’nde camda bulduğun not: “Evleniyorum. Aramayın.” Cüzdanında katlı.', sonuc: 'dogru', tepki: 'Baban notu camın içine yapıştırıyor. “Bu sefer herkes aradı” diyor.' },
-        { id: 'foto', ad: 'Babaannenin 1965 fotoğrafı', t: 'Dün gece verdi. On dokuz yaşında bir kız, iskelede.', sonuc: 'dogru', tepki: 'Baban fotoğrafı camın köşesine sıkıştırıyor. On dokuz yaşında bir kız, yetmiş dokuzundaki düğününe gidiyor.' },
+        { id: 'foto', ad: 'Babaannenin 1965 fotoğrafı', t: 'Babaannen bu sabah gelinliği giyerken eline tutuşturdu. On dokuz yaşında bir kız, iskelede.', sonuc: 'dogru', tepki: 'Baban fotoğrafı camın köşesine sıkıştırıyor. On dokuz yaşında bir kız, yetmiş dokuzundaki düğününe gidiyor.' },
         { id: 'makbuz', ad: 'Ehliyet cezası makbuzu', t: 'Babanın. Bu yolculuk onun yüzünden senin direksiyonunda başladı.', sonuc: 'komik', tepki: 'Baban makbuzu buruşturup cebine koyuyor. “Bugün değil” diyor.' },
         { id: 'kurdele', ad: 'Bir kurdele daha', t: 'Kırmızı. Paşa’nınkinden artmış.', sonuc: 'yanlis', tepki: 'Bozkurt zaten kurdeleden görünmüyor. Baban “Yeter” diyor.' }] },
       choices: [
@@ -218,7 +218,7 @@ export const bolum10 = {
       [N, 'Barış’ın yanına geçiyorsun. Kınalı avucunu açıyor; iki halka yine üst üste geliyor.'],
       [N, 'Kına gecesinde ceviz ağacının altına onun yanına oturmuştun.', 'k9_an_baris'],
       [N, 'Tesiste ona “Dedeni hırsız gibi aratma” demiştin. Dedesini o gün kimse aramadı.', 'k2_sikayet_etme'],
-      [N, 'Tesiste ona dedesini şikâyet etmesini söylemiştin. Barış o tutanağı bugün yırtıp cebine koydu.', 'k2_sikayet_et'],
+      [N, 'Tesiste ona dedesini şikâyet etmesini söylemiştin. Barış o tutanağın kopyasını bu sabah yırttı.', 'k2_sikayet_et'],
       [N, 'Bilmeceyi bir tek onunla paylaşmıştın. Susurluk’ta “tuvalet” deyip sapmıştınız.', 'k2_bilmece_baris'],
       [N, 'Haluk Bey’i dilekçesini geri çekmeye sen ikna etmiştin. Barış babasına ilk kez sarıldı.', 'k10_rapor_haluk'],
       [N, 'Muayeneye dedesini sen sokmuştun. Kaptan ondan beri “torunum” diyor sana.', 'k8_refakat_husnu']],
@@ -228,7 +228,7 @@ export const bolum10 = {
       [N, 'Nehir’in yanına geçiyorsun. Mührü çantasından çıkarıyor; elleri ilk kez titriyor.'],
       [N, 'Kına gecesinde ona “Gitme” demiştin. Gitmedi.', 'k9_an_nehir'],
       [N, 'Cunda’da ona kimliği getireceğine söz vermiştin.', 'k4_nehir_evet'],
-      [N, 'Cunda’da ona kimliği getirmeyeceğini söylemiştin. Kimliği getiren yine sen oldun.', 'k4_nehir_hayir'],
+      [N, 'Cunda’da ona kimliği getirmeyeceğini söylemiştin. Nehir yine de bu bayram seni hep yanında istedi.', 'k4_nehir_hayir'],
       [N, 'Kahvehanenin arka kapısında duyduklarını ona yazmıştın. Vekâletnameyi birlikte bulmuştunuz.', 'k6_kayit_nehir'],
       [N, 'Kooperatifin kapısında elini bırakmamıştın.', 'nehir_yakin'],
       [N, 'Pikabın içinde “Belki dönmem” demiştin. Nehir o cümleyi unutmadı.', 'nehir_donmem']],
@@ -249,7 +249,7 @@ export const bolum10 = {
       [N, 'İlk sabah sahil yolunda Efe’nin yayınına izin vermiştin.', 'yayin_izin'],
       [N, 'Efe’ye babasına bir gün yazmasını söylemiştin. Bu sabah babası yayında.', 'efe_baba_yaz'],
       [N, 'Efe babasını bayram günü aramıştı. Üç dakika sürmüştü.', 'g7_efe_aradi'],
-      [N, 'Paşa önünden geçerken donup kalıp onu kaydetmiştin. O video dört milyon kez izlendi.', 'k7_pasa_cek'],
+      [N, 'Paşa önünden geçerken donup kalıp onu kaydetmiştin. O video milyonlarca kez izlendi.', 'k7_pasa_cek'],
       [N, 'Efe’ye “Aşk nasıl bir şey?” sorusunun cevabını göstermiştin.', 'g9_ask_cevap'],
       [N, 'Kornaya iki kez basmıştın. Yayının başlığı o kornadan geliyor.', 'bozkurt_korna']],
       next: 'e_canli' },

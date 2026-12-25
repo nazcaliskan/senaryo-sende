@@ -55,7 +55,7 @@ export const bolum9 = {
       [N, 'Gönül Hala tepsiyi titreyen elleriyle alıyor. Annesinin etrafında dönerken mumlardan biri sönüyor; Gönül Hala durup yeniden yakıyor.', 'tepsi_gonul'],
       ['nebahat', 'Sönen mumu yakmak, yakmaktan zordur Gönül. Aferin.', 'tepsi_gonul'],
       [N, 'Zehra Teyze elini kaldırıyor; türkü kesiliyor.'],
-      ['nebahat', 'Kınanın usulünü söyle bakalım. Ben de unuttum. Elli dört yıl önceydi.']],
+      ['nebahat', 'Kınanın usulünü söyle bakalım. Ben de unuttum. Neredeyse altmış yıl oldu.']],
       next: 'g9sira' },
 
     g9sira: { set: 'bahce', mood: 'gece', on: ['nebahat'], lines: [
@@ -92,7 +92,7 @@ export const bolum9 = {
 
     i0e: { set: 'kafe', mood: 'gece', on: ['husnu', 'baba', 'haluk'], lines: [
       [N, 'Köy kahvehanesinde masalar kenara itilmiş. Ortada bir sandalye, sandalyede Hüsnü; boynunda bir havlu.'],
-      [N, 'Hasan Amca köpük fırçasını kaptırmıyor. “Damat tıraşı oğulun işidir” diyor. “Ya da oğul gibi birinin.”'],
+      [N, 'Hasan Amca köpük fırçasını kaptırmıyor. “Damat tıraşı oğlun işidir” diyor. “Ya da oğul gibi birinin.”'],
       [N, 'Haluk Bey usturayı eline alıp bırakıyor. Baban kapının yanında duruyor, ellerini ceplerine sokmuş.'],
       ['husnu', 'Oğlum, korkma. Ben yetmiş yıldır tıraş oluyorum. Bir kere de sen kes.'],
       ['haluk', 'Elim titrer baba.'],
@@ -109,7 +109,7 @@ export const bolum9 = {
       [N, 'Haluk Bey bir şey diyemiyor. Tıraşı bitirdiğinde havluyu babasının omzuna kendisi koyuyor.', 'tiras_haluk'],
       [N, 'Baban usturaya bir süre bakıyor, sonra alıyor. Gümrükte pasaport damgalar gibi dikkatli, yavaş.', 'tiras_baba'],
       ['baba', 'Bu yüzü annem elli dokuz yıl bekledi. Bari temiz olsun.', 'tiras_baba'],
-      [N, 'Köpüğü fırçayla sürüyorsun. Hüsnü gözlerini kapatıyor. Kahvehanedekiler nefesini tutuyor; ilk çizikte Hasan Amca “Kan yok!” diye bağırıyor.', 'tiras_sen'],
+      [N, 'Köpüğü fırçayla sürüyorsun. Hüsnü gözlerini kapatıyor. Kahvehanedekiler nefesini tutuyor; ustura yanağa ilk değdiğinde Hasan Amca “Kan yok!” diye bağırıyor.', 'tiras_sen'],
       ['husnu', 'Torunum gibi oldun artık. Nebo bunu duyunca ağlar.', 'tiras_sen'],
       [N, 'Tıraş bitince Hüsnü aynaya bakıp kasketini düzeltiyor. Barış kapıda; dedesinin yüzüne bakıp gülüyor ve avluya geri yürüyor.'],
       [N, 'Avluya döndüğünde Nehir kapıya doğru yürüyor; muhtarlıktan bir telefon gelmiş. Gitmeden önce bir kez dönüp bakıyor.']],
@@ -158,7 +158,7 @@ export const bolum9 = {
       ['efe', 'Babam bu gece aradı. Bu sefer o aradı. “Nikâhı izleyeceğim” dedi.', 'g7_efe_aradi'],
       ['efe', 'Babamı aramadım. Bu gece de aramayacağım. Ama telefon elimde.', 'g7_efe_erteledi'],
       ['efe', 'Sana bir şey soracağım. Gülme. Aşk nasıl bir şey? Gerçekten soruyorum.'],
-      ['efe', 'Annemle babam aşık mıydı? Babaannemle dedem? Babaannemle kaptan? Hepsi aynı şey mi?'],
+      ['efe', 'Annemle babam âşık mıydı? Babaannemle dedem? Babaannemle kaptan? Hepsi aynı şey mi?'],
       [N, 'Efe telefonunu dizine koyuyor. Kırk bin takipçisi olan biri değil şimdi; on yedi yaşında bir çocuk.']],
       next: 'g9kanit' },
 
@@ -169,7 +169,7 @@ export const bolum9 = {
         { id: 'avuc', ad: 'Bu gecenin fotoğrafı', t: 'Telefonunda: babaannenin kınalı avucu, Hüsnü’nün nasırlı avucunun üstünde.', sonuc: 'dogru', tepki: 'Efe fotoğrafa uzun uzun bakıyor. “İkisinin eli de buruşuk” diyor. “Ama birbirini tutuyor.”' },
         { id: 'mektup', delil: 'mektup', sonuc: 'dogru', tepki: 'Efe mektubu okuyor. “Elli dokuz yıl sonra cevap mı verdi? Ben üç dakikada cevap vermeyene küsüyorum.”' },
         { id: 'kina', ad: 'Kınalı avucun', t: 'Nehir’in sürdüğü küçük halka.', sonuc: 'komik', tepki: 'Efe avucuna bakıp gülüyor. “Bu aşk mı, kına mı?”' },
-        { id: 'pasa', ad: 'Paşa’nın videosu', t: 'Dört milyon izlenme.', sonuc: 'yanlis', tepki: 'Efe kaşını kaldırıyor. “Bu bir koç.”' }] },
+        { id: 'pasa', ad: 'Paşa’nın videosu', t: 'Yüz binlerce izlenme.', sonuc: 'yanlis', tepki: 'Efe kaşını kaldırıyor. “Bu bir koç.”' }] },
       choices: [
         { t: 'Efe bir şey anladı.', to: 'i1f', sonuc: 'dogru', set: 'g9_ask_cevap', adim: 'r9_kina.ask', guven: { efe: +1 } },
         { t: 'Efe’nin sorusu havada kaldı.', to: 'i1f', set: 'g9_ask_bos' }] },
@@ -216,7 +216,7 @@ export const bolum9 = {
       [N, 'Cebinde ne var, telefonunda ne var, biliyorsun. Bu ağacın altında hangisini çıkaracağın her şeyi değiştirecek.']],
       ipucu: 'Yüzleşmenin bir tek doğru yolu yok. Ama elinde ne varsa, Turan Amca’nın ne söyleyeceğini o belirler.',
       choices: [
-        { t: 'Kâtibin notunu çıkar: “14 Mart, saat on altı kırk. Babaannem Balıkesir’deydi. Gözleri bantlıydı. O masada kim vardı?”', to: 'i2b', set: ['k9_yuz_belge', 'turan_itiraf'], guven: { baba: +1, nebahat: +1 }, if: 'delil_vekalet',
+        { t: 'Kâtibin notunu çıkar: “14 Mart, on altı kırk. Babaannem gözleri bantlı, Balıkesir’deydi. O masada kim vardı?”', to: 'i2b', set: ['k9_yuz_belge', 'turan_itiraf'], guven: { baba: +1, nebahat: +1 }, if: 'delil_vekalet',
           buyuk: 'Zeytinlikte Turan Amca’nın karşısına vekâletnameyle çıktın.' },
         { t: 'Telefonu çıkar, kaydı oynat: Turan Amca’nın kendi sesi.', to: 'i2b', set: ['k9_yuz_kayit', 'turan_itiraf'], guven: { baba: +1 }, if: 'k8_rusvet_oyun',
           buyuk: 'Zeytinlikte Turan Amca’ya kendi sesini dinlettin.' },
@@ -304,7 +304,7 @@ export const bolum9 = {
       ['gonul', 'Fikret Bey’e yarın iki kâğıt göstereceğim. Biri bu. Herkes görsün kim neyi kimin hakkında yazdı.', 'dilekce_sakla'],
       [N, 'Hüsnü sedirde oturuyor, kınalı avucuna bakıyor. Sonra başını kaldırıp sana bakıyor; bir kaptanın fırtına öncesi bakışıyla.'],
       ['husnu', 'Yarın on birde ben o ağacın altında olacağım. Raporla ya da raporsuz. Elli dokuz yıl bekledim. Bir saat daha beklemem.'],
-      [N, 'Haluk Bey dün gece babasını tıraş etmişti. Şimdi aynı babanın aklı hakkında yazdığı dilekçeye bakıyor.', 'tiras_haluk'],
+      [N, 'Haluk Bey birkaç saat önce babasını tıraş etmişti. Şimdi aynı babanın aklı hakkında yazdığı dilekçeye bakıyor.', 'tiras_haluk'],
       [N, 'Barış kapıdan çıkıp avluya iniyor. Haluk Bey arkasından bakıyor; telefonun ekranı elinde yanıp sönüyor.'],
       [N, 'Fikret Bey saat on birde gelecek. İki rapor isteyecek. Birinin raporu var, ötekinin yok.', 'rapor_temiz'],
       [N, 'Fikret Bey saat on birde gelecek. İki rapor isteyecek. Babaanneninki bile bayramdan sonraya kaldı.', 'rapor_supheli']],

@@ -36,7 +36,7 @@ export const bolum8 = {
       [N, 'Babaannen kapıda dimdik duruyor. Lila hırkası ilikli, saçları yeni toplanmış. Bu sabah aynada uzun durmuş belli.'],
       ['nebahat', 'Sinan, sen bana saat çizdireceksin. Ben de sana bir gömlek dikeceğim. Kim daha iyi iş çıkaracak, görürüz.', 'k6_muayene_destek'],
       ['nebahat', 'Gerek olmadığını söyledin. Ben de biliyorum. Ama girip çıkacağım ki kimse bir daha sormasın.', 'k6_muayene_karsi'],
-      ['nebahat', 'Kimse bir şey demedi dün. Ben de girerim o zaman. Ne olacaksa olsun.', 'k6_muayene_sus'],
+      ['nebahat', 'Sofrada kimse bir şey demedi. Ben de girerim o zaman. Ne olacaksa olsun.', 'k6_muayene_sus'],
       ['doktor', 'Yanına bir refakatçi alabilirsin Nebahat Teyze. Usul böyle.'],
       ['turan', 'Ben girerim. Oğluyum. Vekiliyim de.'],
       [N, 'Babaannen Turan’a bakmıyor. Sana bakıyor; kararı sana bırakmış.']],
@@ -68,7 +68,7 @@ export const bolum8 = {
         { yer: 'ilan', ad: 'Duvardaki yazılar', t: 'Duvardaki yazıların arasına toplu iğneyle lila bir mendil tutturulmuş. Babaannen her yere iğne taşır.' },
         { yer: 'saat', ad: 'Duvar paneli', bos: true, t: 'Paneldeki saat dokuzu geçiyor. Babaannen birazdan bunu çizecek.' },
         { yer: 'zemin', ad: 'Parlak zemin', bos: true, t: 'Zeminde Hasan Amca’nın bastonunun izleri var, bir de eski bir drahmi.' }],
-        sonucMetni: { tamam: 'Gözlük, kalem, mendil. Babaannen üçünü kapının aralığından alıp göz kırpıyor.', eksik: 'Bir şey eksik. Babaannen “Olsun” diyor ama sesi bir terzinin sesi.' } },
+        sonucMetni: { tamam: 'Gözlük, kalem, mendil. Babaannen üçünü kapının aralığından alıp göz kırpıyor.', eksik: 'Bir şey eksik. Babaannen “Olsun” diyor ama dudaklarını büzüyor.' } },
       choices: [
         { t: 'Babaannenin eşyaları bulundu.', to: 'h0c', sonuc: 'tamam', set: 'g8_kalem_tam', adim: 'r8_saat.kalem' },
         { t: 'Terzi kalemi bulunamadı.', to: 'h0c', set: 'g8_kalem_yok' }] },
@@ -81,7 +81,7 @@ export const bolum8 = {
       [N, 'Efe karşı sırada oturmuş, telefonunu ikinize çevirmiş. Kayıtta mı, değil mi, anlaşılmıyor.']],
       ipucu: 'Turan Amca seni yanına çekmeye çalışıyor. Cevabın, odanın içindeki doktora da ulaşabilir.',
       choices: [
-        { t: '“Amca, annen seni korumana ihtiyaç duymuyor. Bak, kendi kalemiyle çiziyor.”', to: 'h1', set: 'turan_koru_red', guven: { nebahat: +1 } },
+        { t: '“Amca, annenin korunmaya ihtiyacı yok. Bak, kendi eliyle çiziyor.”', to: 'h1', set: 'turan_koru_red', guven: { nebahat: +1 } },
         { t: 'Şekeri al, gülümse, bir şey deme.', to: 'h1', set: 'turan_koru_sus' },
         { t: 'Efe’ye işaret et: “Çekiyor musun?” Efe başını sallasın.', to: 'h1', set: 'turan_koru_kayit', guven: { efe: +1 } }] },
 
@@ -104,8 +104,8 @@ export const bolum8 = {
 
     h1b: { set: 'hastane', on: ['doktor'], lines: [
       [N, 'Doktor Sinan kalemini bırakıyor ve kulağındaki izi okşuyor. “Yedi yaşındaydım” diyor. “Kimse elimi tutmadı, Nebahat Teyze tuttu.”', 'sinan_vicdan'],
-      [N, 'Kayıttan Turan Amca’nın sesi geliyor: “Sinan, yarın sabah. Saat çizdir, iki soru sor, raporu yaz.” Doktor kaydı kapatıyor ve yüzünü ellerine gömüyor.', 'sinan_kayit'],
-      [N, 'Kapının dışında bekliyorsun. Saat on ikiyi gösteren duvar saatinin tıkırtısından başka ses yok.', 'sinan_sus'],
+      [N, 'Kayıttan Turan Amca’nın sesi geliyor: “Sinan, bayramın ikinci günü sabah. Saat çizdir, iki soru sor, raporu yaz.” Doktor kaydı kapatıyor ve yüzünü ellerine gömüyor.', 'sinan_kayit'],
+      [N, 'Kapının dışında bekliyorsun. Duvar saatinin tıkırtısından ve Turan Amca’nın şeker ambalajını kıvırmasından başka ses yok.', 'sinan_sus'],
       [N, 'Babaannen çizimini bitirmiş. Saat doğru, rakamlar yerli yerinde. Saatin altında küçük bir vapur var; dumanı bile.'],
       ['nebahat', 'Vapuru sen istemedin, biliyorum. Ben istedim. Saat yalnız durmasın.'],
       [N, 'Doktor Sinan kâğıda bakıyor, sonra rapor formuna. Kalemi formun üstünde duruyor.']],
@@ -124,7 +124,7 @@ export const bolum8 = {
       [N, 'Salonda bir uğultu kopuyor. Babaannen bir şey demiyor; saatin çizili olduğu kâğıdı katlayıp çantasına koyuyor. Turan Amca gülümsüyor.', 'rapor_supheli'],
       ['nebahat', 'Testi tekrarlasınlar. Ben de saati tekrar çizerim. Vapuru da.', 'rapor_supheli'],
       [N, 'Kapıda Nehir beliriyor, nefes nefese, elinde telefonu. Doğrudan sana yürüyor.'],
-      ['nehir', 'Edremit’te nöbetçi noter var. Saat ikiye kadar açık, öğlen arası on iki kırkta. Vekâletname oradaysa bugün görürüz.']],
+      ['nehir', 'Edremit’te nöbetçi noter var. Saat ikiye kadar açık. Vekâletname oradaysa bugün görürüz.']],
       next: 'h2b' },
 
     h2b: { set: 'hastane', on: ['nebahat', 'gonul', 'husnu'], lines: [
@@ -150,9 +150,9 @@ export const bolum8 = {
       ['turan', 'Anne, bu nikâh işi aceleye geldi. Bayramdan sonra oturur konuşuruz. Ben de bir imza işi için Edremit’e gidiyorum.'],
       ['nebahat', 'Senin imzaların hiç bitmiyor Turan. Babanın bir tek imzası vardı, nüfus kâğıdında. Senin yüz tane.'],
       ['nebahat', 'Torunuma söz verdim. Senin kâğıtlarına imza yok.', 'k3_soz_imza'],
-      [N, 'Turan Amca başını sallıyor ama sana bakıyor. Sonra kamyonetine binip Edremit yoluna çıkıyor.'],
+      [N, 'Turan Amca başını sallıyor ama sana bakıyor. Sonra cipine binip Edremit yoluna çıkıyor.'],
       [N, 'Gönül Hala kapının önünde abisine bakıyor. Dün zarfı annesine o götürmüştü; bugün abisinin yanından geçerken başını çeviriyor.', 'k7_zarf_gonul'],
-      [N, 'Baban sağlık ocağının basamağında duruyor. Abisinin kamyonetine binişini izliyor; elini kaldırmıyor.', 'baba_bilir'],
+      [N, 'Baban sağlık ocağının basamağında duruyor. Abisinin cipine binişini izliyor; elini kaldırmıyor.', 'baba_bilir'],
       [N, 'Nehir’in pikabı kapının önünde, motoru çalışıyor. Barış da yanında; ikisi de sana bakıyor.']],
       next: 'h3' },
 
@@ -160,7 +160,7 @@ export const bolum8 = {
       [N, 'Pikabın ön koltuğunda iki kişilik yer var, kasada ise samanlar. Nehir direksiyona geçmiş, Barış kapıyı tutuyor.'],
       ['nehir', 'Ben sürerim. Yolu bilirim. Ama kim geliyor, siz karar verin.'],
       ['baris', 'Ben gelebilirim. Ya da babaannenin yanında kalırım. Dedem bugün çok heyecanlı, ilacını unutabilir.'],
-      [N, 'Saat on bir. Noter ikide kapanıyor. Turan Amca on dakika önden gitti.'],
+      [N, 'Saat on bir. Noter ikide kapanıyor. Turan Amca on dakika önden gitti; cipinin kaldırdığı toz yolda hâlâ dağılmadı.'],
       [N, 'Nehir saman balyalarından birini kasaya geri itiyor. “Bu pikap Nebahat Hanım’ı da taşıdı” diyor. “Dört yıl önce, ilk geldiğim gün.”']],
       ipucu: 'Pikabın ön koltuğu dar. Kimin yanında oturduğun, yol boyunca kiminle konuşacağını belirler.',
       choices: [
@@ -217,10 +217,10 @@ export const bolum8 = {
       [N, 'Melek Abla gözlüğünün üstünden bakıyor. “Vekâletname sahibinden başkasına gösterilmez” diyor. “Usul.”'],
       [N, 'Nehir çantasından kooperatif defterinin mühürlü kopyasını çıkarıp masaya koyuyor. Melek Abla kopyaya bakıyor, mühre bakıyor.', 'defter_kopya'],
       [N, 'Nehir muhtarlık mührünü çantasından çıkarıp masaya koyuyor. Melek Abla mühre bakıyor, sonra Nehir’e. Bir şey demiyor.'],
-      [N, 'Bulmacanın bir kutusu boş kalmış: yedi harf, “denizci”. Kalemi kutunun üstünde bekliyor.']],
+      [N, 'Bulmacanın bir kutusu boş kalmış: altı harf, “denizci”. Kalemi kutunun üstünde bekliyor.']],
       ipucu: 'Bir kâtibin kapısı usulle açılmaz. Ama bazen bir kelimeyle, bir kanıtla ya da bir yüzle açılır.',
       choices: [
-        { t: 'Bulmacaya eğil: “Yedi harf, denizci. Gemici olabilir mi?”', to: 'h4b', set: 'katip_nazik', delil: 'vekalet', adim: 'r8_saat.noter' },
+        { t: 'Bulmacaya eğil: “Altı harf, denizci. Gemici olabilir mi?”', to: 'h4b', set: 'katip_nazik', delil: 'vekalet', adim: 'r8_saat.noter' },
         { t: 'Telefonu çıkar, hastane kaydını göster: “O gün babaannemin iki gözü bantlıydı.”', to: 'h4b', set: 'katip_kanit', if: 'delil_epikriz', delil: 'vekalet', adim: 'r8_saat.noter' },
         { t: 'Babaanneni görüntülü ara, telefonu Melek Abla’ya uzat.', to: 'h4b', set: 'katip_nebahat', guven: { nebahat: +1 }, delil: 'vekalet', adim: 'r8_saat.noter' }] },
 
@@ -232,7 +232,7 @@ export const bolum8 = {
       [N, 'On dört Mart 2021, saat on altı kırk, Edremit. Genel vekâletname. Vekil eden Nebahat Hanım, vekil Turan. Her türlü tapu, ipotek ve satış yetkisi.'],
       [N, 'Saat on altı kırk. Babaannen o saatte Balıkesir’de, hastanede, iki gözü kapalı yatıyordu. Balıkesir ile Edremit arası bir buçuk saat.'],
       [N, 'Melek Abla dosyanın kenarındaki kendi notunu okuyor: “Vekil eden koyu gözlüklü, başörtülü, konuşmadı. Oğlu konuştu. İmza titrek.”'],
-      ['nehir', 'Babaannenin kimliği o gün de Turan Bey’in elindeymiş. Kırk yıllık bir vesikalık, koyu bir gözlük. Yeter.']],
+      ['nehir', 'Nebahat Hanım’ın kimliği o gün de Turan Bey’in elindeymiş. Eski bir vesikalık, koyu bir gözlük. Yeter.']],
       next: 'h4c' },
 
     h4c: { set: 'resmi_daire', on: ['nehir'], lines: [
@@ -263,7 +263,7 @@ export const bolum8 = {
       ['nehir', 'Bu gece. Tamam. O zaman kınayı ben yakarım, sen de konuşursun. İkimiz birlikte.', 'yuzles_bu_gece'],
       ['nehir', 'Doğru. Bu onun zeytinliği, onun oğlu. Karar da onun.', 'yuzles_babaanne'],
       ['nehir', 'Nikâhtan sonra. Peki. Ama Turan Bey o zamana kadar boş durmaz, bilin.', 'yuzles_sonra'],
-      [N, 'Nehir pikabın kapısını açıyor. Tam binerken sokağın köşesinde tanıdık bir kamyonet görüyorsun.']],
+      [N, 'Nehir pikabın kapısını açıyor. Tam binerken sokağın köşesinde tanıdık bir cip görüyorsun.']],
       next: 'h5' },
 
     h5: { set: 'sokak', mood: 'gergin', on: ['turan'], soru: 'Turan Amca’nın elini sıkacak mısın?', lines: [
@@ -290,7 +290,7 @@ export const bolum8 = {
       ['turan', 'Aferin. Yarın sabah onda nöbetçi notere gel. Kâğıtları hazırlatırım.', 'k8_rusvet_oyun'],
       [N, 'Turan Amca’nın elini sıkıyorsun. Turan Amca seni kendine çekip sırtına üç kez vuruyor.', 'k8_rusvet_kabul'],
       ['turan', 'Yarın saat on birde nöbetçi noter. Annemin nikâhıyla aynı saatte. Kimse fark etmez.', 'k8_rusvet_kabul'],
-      [N, 'Turan Amca kamyonetine binip gidiyor. Nehir telefonu kapatıp sana dönüyor; yüzünden bir şey görmüş mü, anlayamıyorsun.'],
+      [N, 'Turan Amca cipine binip gidiyor. Nehir telefonu kapatıp sana dönüyor; yüzünden bir şey görmüş mü, anlayamıyorsun.'],
       ['nehir', 'Savcılıkla konuştum. Bayramdan sonra başvuru alırlar. Ama yarın nikâh var. O kadar beklemeyiz.'],
       [N, 'Bu gece kına gecesinde konuşacaksın. Nehir yanında olacak, baban da.', 'yuzles_bu_gece'],
       [N, 'Akşam babaannene her şeyi anlatacaksın. Ne yapacağına o karar verecek.', 'yuzles_babaanne'],
