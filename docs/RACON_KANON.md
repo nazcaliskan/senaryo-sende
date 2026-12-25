@@ -31,6 +31,48 @@ Papağan Cevdet konuşan karakter değil.
 ## Sonlar (10. bölümde; `sonlar.js`)
 e1 Yeni Reis (klasik üç + sigorta_policesi + seyir_defteri; Ferit'i göster), e7 Yarım Hesap (YENİ, buruk: klasik üç var ama Ferit'in delilleri eksik), e4 Kumarbaz (blöf: blofcu ya da sahin>=3), e2 Sabaha Kadar, e3 Papağan (cevdet_dost), e5 Ezan Vakti (leyla>=4), e6 Sol Kol (rustem_teklif).
 
+## 2026-12 yeniden yazım ve karar omurgası
+Kullanıcı: "Türkçesi bozuk, fazla konuşma var, daha çok karar ve kararlar sonu değiştirsin." 1-10. bölümler baştan yazıldı (src/stories/racon/).
+Konu, kadro, iki gizem ve çözümleri aynı; yan dallar sadeleşti. Anlatıcı yorum yapmıyor, olayı ilerletiyor. Ağızlar: Kadir Baba kısa ve ağır ("{evlat}"),
+Şahin Reis resmî ve kuru, Rüstem "kuzum", Saniye Hanım "evladım", Mualla Hanım "yavrum", Komiser Halit "Yazdım.", Ferit kibar ve soğuk.
+Takvim: gece 0 (1-3: gece yarısı → ezan → yangın), gün 1 yangın sabahı ve yedi günlük mühlet (4), gün 2 (5), gün 3 vapur yemeği (6), gün 4 kasa, hastane,
+karakol, Yusuf (7), gün 5 Kumru (8), gün 6 oyma sandalye ve bahçe sofrası (9), gün 7 ezan (10).
+Ses: 1. bölümde eski seslendirmeden uyan karakter satırları birebir korundu (ör. "Kadir." / "Şahin.", "Ateşin var mı?", Hüsnü Reis'in şahit sözü,
+"Adamlarıma kefilim", "Bu ip kopmaz..."); kapsama %50'nin altına düştüğü için sesli dizinden çıktı. Hiçbir ses dosyası silinmedi, manifest olduğu gibi duruyor.
+
+| Bölüm | Büyük karar 1 | Büyük karar 2 | Sonra nerede görünür |
+|---|---|---|---|
+| 1 | k1_kefil_kadir / _kendin | k1_tane_masaya / _sakla | 2 özet, Şahin'in "Sabır" sözü, Saniye ve Rüstem taneyi anar; 3 balkonda Kadir, ezanda tane; 4 Şahin'in mühleti; 10 açılış, e3, e9 |
+| 2 | k2_nejat_koru / _ver | k2_rustem_evet / _hayir | 3 iskelede Rüstem'in sözü, mahzende Nejat; 4 Nejat'ın listesi; 5 senet devri; 9 arka kapı (koru), Rüstem'in "ortaklık"ı; e2, e3, e6 |
+| 3 | k3_zarf_al / _ret | k3_ezan_isim / _bekle | 3 ezanda Tahsin'in "Paramı aldın!" çığlığı (zarf+isim); 4 Tahsin konakta ya da masada, Rüstem otogarda; 5 Tahsin'in sitemi; 9 "Zarfım sende mi?"; e4, e6, e7, e9 |
+| 4 | k4_ambar_gir / _kova | k4_tespih_sende / _sahin / _saniye | 4 şişe (elinden ya da enkazdan), yanık avuç; 7 Saniye'nin askısı; 10 tespihi kimin getirdiği; e3, e5 |
+| 5 | k5_kadir_bastir / _birak | k5_halit_ver / _sakla (süreli) | 6 Kadir'in "Kara Cemil" adını söylemesi; 7 Kadir'in itirafı, Komiser'in sigorta sureti (delil sigorta_policesi); 8 ceviz; 10 Kadir'in son sözü; e7, e9 |
+| 6 | k6_rustem_kurtar / k6_police_al | k6_kart_sakla / _ferit / _blof (blofcu) | 7 hastane (alçılı bilek ya da sargılı yüz), Rüstem'in sitemi; 9 Kaptan Rıza gelir (kurtar), Ferit'in masaya koyduğu kâğıt; e1, e4, e7, e9 |
+| 7 | k7_kasa_birlikte / _sen | k7_yusuf_soz / _tehdit | 8 motor (Yusuf'un oğlu ya da balıkçı); 9 bahçe sofrası (ekmek), Kaptan Rıza (soz); 10 seyir defteri geçerli mi, Yusuf kapıda; e1, e2, e7 |
+| 8 | k8_leyla_gel / _kal | k8_saniye_tanik / _kal / _tuzak | 9 vestiyer, Ferit'in gece gelişi (tuzak), Leyla'nın sitemi; 10 Saniye tanık; e5, e8 |
+| 9 | k9_tahsin_kefil / _sahin | k9_mualla_soyle / _sakla | 10 Tahsin masada (makas + imzasız poliçe sureti) ya da konakta; Şahin Ferit'i susturur ya da bilmeden oturur; e1, e8 |
+| 10 | k10_tespih_sen / _leyla / _sahin | k10_son_* (son seçim; seçenekler önceki kararlara bağlı) | sonlar |
+
+Küçük ama sonra okunan bayraklar: cevdet_dost (1, 6, 9), saniye_dert (2: defter verilmedi; 3'te özürle geri alınır), halit_davet (7), masaya_davet (8),
+riza_defter / kaptan_davet (9, yalnızca k7_yusuf_soz ya da k6_rustem_kurtar ise), rustem_son_evet / rustem_tanik (9), masayi_duzeltti / masa_ferit (9).
+
+## Sonlar ve açılma koşulları (bolum10.js başındaki not, sonlar.js)
+Masada delilleri koyma yolu: klasik üç (vestiyer_defteri, puro_makasi, ambar_sozlesmesi) eksikse "eksik" düğümü; tamsa Ferit'e geçilir:
+sigorta_policesi (6 police_al, 7 halit_ver, 9 tahsin_kefil) ve seyir_defteri (7, her yolda) var ve defter geçerliyse (k7_yusuf_soz ya da riza_defter) e1, değilse e7.
+- e1 Yeni Reis (klasik): yukarıdaki tam yol; Ferit Komiser'e (halit_davet) ya da babasının fotoğrafıyla uğurlanır.
+- e7 Yarım Hesap (buruk): klasik üç var, Ferit'i bağlayacak kâğıt yok ya da Ferit bırakılır.
+- e4 Kumarbaz (klasik): delil eksik ve blofcu (6) ya da sahin>=4.
+- e2 Sabaha Kadar (karanlık): Nejat'ı göstermek ya da eksik delille teslim olmak.
+- e3 Papağan (sapma): cevdet_dost.  e5 Ezan Vakti (buruk): leyla>=4.  e6 Sol Kol (karanlık): rustem_son_evet.
+- e8 Asıl Sahibi (sapma, YENİ, ödül Simli Sahne Ayakkabısı): masaya_davet (8. bölümde Mualla masaya çağrıldı).
+- e9 Körfez'in Adamı (karanlık, YENİ, ödül Körfez Bileti): k6_kart_ferit.
+Her sondan önce bir ep_ düğümü en az üç büyük kararı koşullu satırlarla anar; sonların ipucu sonlar.js'te.
+
+## Mini oyunlar (2026-12)
+1 t1ara (ara), a5b ve a9 (süreli), t1sira · 2 t2kanit (kesik ip her yolda doğru), b10 (süreli) · 3 c1 (süreli), t3ara (mahzen), t3sira ·
+4 g4ara (iskele) · 5 g5sira, g5kanit, f6 (süreli) · 6 g6ara (vapur salonu) · 7 h6c (süreli) · 8 i2b (süreli) · 9 j8 (ara, salon) · 10 k5 (süreli).
+
+## Eski plan notları (2026-12 öncesi; yeniden yazımla bayrak adları değişti)
 ## Bölümler (4-10) · plan ve bayraklar
 (her bölüm yazıldıkça aşağıya eklenir)
 
