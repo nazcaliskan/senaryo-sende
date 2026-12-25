@@ -131,7 +131,7 @@ export const bolum4 = {
       oyun: { tur: 'ara', soru: 'Sıran gelmeden bekleme salonuna bak.', gerek: 2, hak: 3,
         noktalar: [
           { yer: 'tabela', ad: 'Yön tabelası', t: 'Tabelanın altına bantlanmış bir kâğıt: “Riskli yapı tespitine itiraz: tebliğden itibaren on beş gün.” Biri on beşin altını üç kez çizmiş.' },
-          { yer: 'saksi', ad: 'Büyük saksı', t: 'Saksının toprağına buruşturulmuş bir broşür gömülmüş: Tuncer Yapı, “Yenibosna Konakları, Teslim 2023.”' },
+          { yer: 'saksi', ad: 'Büyük saksı', t: 'Saksının toprağına buruşturulmuş bir broşür gömülmüş: Tuncer Yapı, “Bahçelievler Konakları, Teslim 2023.”' },
           { yer: 'bayrak', ad: 'Bayrak', bos: true, t: 'Bayrak direğine biri sakız yapıştırmış. Kurumuş, taş gibi olmuş.' },
           { yer: 'sira', ad: 'Sıra makinesi', bos: true, t: 'Makineye yaslanınca bir numara daha basıyor: 249. Artık iki sıran var, ikisi de uzak.' },
           { yer: 'islak', ad: 'Islak zemin levhası', bos: true, t: 'Levhanın altındaki zemin kupkuru. Levha belli ki yıllardır orada duruyor.' },

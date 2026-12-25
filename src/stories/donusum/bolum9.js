@@ -56,7 +56,7 @@ export const bolum9 = {
           { yer: 'perde', ad: 'Tuğla duvar', t: 'Tuğla duvarın çivisinde annenin diktiği bir önlük asılı. Kenarında Singer’ın iğne izleri var, dikişi yamuk.' },
           { yer: 'hali', ad: 'Mutfak adası', bos: true, t: 'Adanın çekmecesinden bir kurşun kalem çıkıyor. Kalemin ucu kırık.' },
           { yer: 'gunes', ad: 'Ocaktaki tencere', bos: true, t: 'Tencere boş ve soğuk. Bu ocakta otuz yıl her akşam bir şey kaynadı.' }],
-        sonucMetni: { tamam: 'Pervazdaki çizgilerin fotoğrafını çekiyorsun. Notu cebine koyuyorsun. Kapı çalıyor.', eksik: 'Kapı çalıyor. Evin son kez dolaşılmayan köşelerine bakmadan kapıya gidiyorsun.' } },
+        sonucMetni: { tamam: 'Dolap kapağındaki çizgilerin fotoğrafını çekiyorsun. Notu cebine koyuyorsun. Kapı çalıyor.', eksik: 'Kapı çalıyor. Evin son kez dolaşılmayan köşelerine bakmadan kapıya gidiyorsun.' } },
       choices: [
         { t: 'Annenin evinde son kez dolaştın.', to: 'i0b', sonuc: 'tamam', set: 'g9_ev_tamam', adim: 'd9_bosalt.esya' },
         { t: 'Kapıya koştun.', to: 'i0b', set: 'g9_ev_yarim' }] },
