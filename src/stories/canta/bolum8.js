@@ -168,7 +168,8 @@ export const bolum8 = {
 
     h3b: { set: 'ev', on: ['duru'], lines: [
       [N, 'Kuzey’in arkasından telefonun çalıyor. Serkan Bey. Bu sefer arıyor.'],
-      [N, '“Bugün işe gitmedim” diyor. Sesi kırık. “Kızımın tahlilleri iyi. Ben iyi değilim. Kime ne vereceğimi bilmiyorum artık.”'],
+      [N, '“Bugün işe gitmedim” diyor. Sesi kırık. “Kızımın tahlilleri iyi. Ben iyi değilim. Kime ne vereceğimi bilmiyorum artık.”', '!k7_serkan_kabul'],
+      [N, '“Öğlen ofisten çıktım, kızımı tahliline ben götürdüm” diyor. Sesi kırık. “Tahliller iyi. Ben iyi değilim. Sana bir zarf verdim, şimdi kime ne vereceğimi bilmiyorum.”', 'k7_serkan_kabul'],
       [N, '“Sana bir şey söyleyeceğim. Cumartesi Cüneyt bir şey götürecek düğüne. Bir anahtar. Bana bir kere gösterdi.”'],
       [N, 'Hattın öbür ucunda bir çocuk sesi: “Baba, kiminle konuşuyorsun?”'],
       [N, 'Serkan Bey bir süre susuyor. Sonra “Duru’ya söyle, tutanakları yırttım” diyor. “Hepsini.”']],
