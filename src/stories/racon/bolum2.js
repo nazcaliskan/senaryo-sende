@@ -60,7 +60,8 @@ export const bolum2 = {
       ['saniye', 'Senin ceketini, ışıklar sönüp yandıktan sonra aldı. Beş dakika sonra getirdi. Ben de yazdım. Ben her şeyi yazarım.', '!saniye_dert'],
       [N, 'Saniye Hanım defteri kapatıp çekmeceye koyuyor, anahtarını boynundaki zincire takıyor.', 'saniye_dert'],
       ['saniye', 'Kırk yıl önce de biri bana böyle emir vermişti. O gün de açmadım. Kadir Bey bunu bilir.', 'saniye_dert'],
-      [N, 'Tezgâhtan dönerken bir şey dikkatini çekiyor. Saniye Hanım’ın tabağındaki kesme şekerin kâğıdında mavi bir dümen resmi var; mahzendeki sandıklarda gördüğün dümenin aynısı.']],
+      [N, 'Tezgâhtan dönerken bir şey dikkatini çekiyor. Saniye Hanım’ın tabağındaki kesme şekerin kâğıdında mavi bir dümen resmi var; mahzendeki sandıklarda gördüğün dümenin aynısı.'],
+      [N, 'Tabağın yanında yarım kalmış bir fincan kahve soğuyor. Saniye Hanım kahvesini hiç bitirmez; telvesini kimseye okutmaz.']],
       next: 'b2k' },
 
     b2k: { set: 'gazino', mood: 'gergin', on: ['saniye'], lines: [
@@ -79,7 +80,8 @@ export const bolum2 = {
       ['tahsin', 'Nasıl gidiyor evladım? Bir şey bulabildin mi? Bize de söyle, biz de yardım edelim.'],
       ['sahin', 'Tahsin, otur.'],
       [N, 'Tahsin oturmuyor. Şahin Reis kardeşine dönmeden yüzüğünü bir kez çeviriyor ve sana Nejat’ın odasını gösteriyor.'],
-      ['sahin', 'Gazinocu bir şey saklıyor. Benim adamlarım konuşturmadan önce sen konuştur.']],
+      ['sahin', 'Gazinocu bir şey saklıyor. Benim adamlarım konuşturmadan önce sen konuştur.'],
+      [N, 'Tahsin gözlüğünü çıkarıp mendiliyle siliyor, sonra yine takıyor. Camlar zaten temizdi.']],
       next: 'b3k' },
 
     b3k: { set: 'gazino', mood: 'gergin', on: ['kadir', 'sahin'], tepki: [{ satir: 3, secenekler: [{ t: 'Anlıyorum.', y: 1 }, { t: '(sus)', y: 0 }, { t: 'Emin misin?', y: -1 }] }], lines: [
@@ -101,7 +103,8 @@ export const bolum2 = {
       [N, 'Sürahiyi bırakıp merdivenlere yürüyorsun. Arkanda kimse su içmiyor.', 'su_yok'],
       [N, 'Merdivenin altında lavabo koridoru var. Işıklar söndüğünde Rüstem buraya doğru yürümüştü.'],
       [N, 'Koridorun sonundaki küçük pencere aralık kalmış. Pervazda buruşturulmuş bir nane şekeri kâğıdı, dışarıda da yağmur borusu var.'],
-      [N, 'Pencereden bakınca yağmur borusunun sahnenin arkasına, Cevdet’in kafesinin hizasına kadar indiğini görüyorsun.']],
+      [N, 'Pencereden bakınca yağmur borusunun sahnenin arkasına, Cevdet’in kafesinin hizasına kadar indiğini görüyorsun.'],
+      [N, 'Borunun dibinde, ıslak tahtanın üstünde küçük bir kuş tüyü yapışık duruyor.']],
       next: 'b4' },
 
     b4: { set: 'gazino_ust', mood: 'gergin', on: ['nejat'], soru: 'Nejat’ı ne yapacaksın?', tepki: [{ satir: 3, secenekler: [{ t: 'Haklısın.', y: 1 }, { t: '(başını salla)', y: 0 }, { t: 'Bilmiyorum ki.', y: -1 }] }], lines: [
@@ -128,7 +131,8 @@ export const bolum2 = {
       [N, 'Şahin Reis kardeşine uzun uzun bakıyor. Sonra adamlarına başıyla işaret ediyor ve Nejat mahzene götürülüyor. Giderken dönüp sana bakmıyor bile.', 'k2_nejat_ver'],
       [N, 'Tezgâhın önünde Tahsin bir sigara paketi uzatıyor. Sigara içmediğini söylediğin hâlde paketi geri çekmiyor.'],
       ['tahsin', 'Gece uzun evladım. İnsan uzun gecelerde yanlış kapılara çok vurur. Sonra da elleri acır.'],
-      [N, 'Paketi cebine koyup ağabeyinin yanına dönüyor. Merdivenin başında biri seni bekliyor.']],
+      [N, 'Paketi cebine koyup ağabeyinin yanına dönüyor. Merdivenin başında biri seni bekliyor.'],
+      [N, 'Nejat merdivenin trabzanına tutunuyor. Dizlerinin titrediğini saklamak için önlüğünü düzeltip duruyor.']],
       next: 'b5' },
 
     b5: { set: 'gazino_ust', mood: 'gergin', on: ['leyla'], tepki: [{ satir: 2, secenekler: [{ t: 'Devam et.', y: 1 }, { t: '(dinle)', y: 0 }, { t: 'Yeter artık.', y: -1 }] }], lines: [
@@ -168,7 +172,8 @@ export const bolum2 = {
       ['tahsin', 'Makasım mı? Buyur evladım. Babamdan kaldı.', 'makas_istedi'],
       [N, 'Makas tertemiz, ağzı yeni silinmiş. Tahsin onu geri alırken soğuk parmakları bir an parmaklarına değiyor.', 'makas_istedi'],
       ['tahsin', 'Bu gece herkes bir şey arıyor. Ama bazen aranan şey bulunmasa daha iyi olur. Bunu düşün.', 'makas_istedi'],
-      [N, 'Kafesin önünden geçerken Cevdet tellerine tutunup yine bağırıyor: “Sus kuzum, sus!”']],
+      [N, 'Kafesin önünden geçerken Cevdet tellerine tutunup yine bağırıyor: “Sus kuzum, sus!”'],
+      [N, 'Salonda birkaç kişi gülmemek için başını önüne eğiyor. Şahin Reis’in adamlarından biri bile.']],
       next: 'b6c' },
 
     b6c: { set: 'gazino', mood: 'gergin', on: ['leyla', 'nejat?k2_nejat_koru'], lines: [
@@ -188,7 +193,8 @@ export const bolum2 = {
       ['leyla', 'Sonra. Tamam. Bu gece galiba ikimiz bir şey saklıyoruz.', 'karnis_sonra'],
       [N, 'Cevdet leblebiyi alıp kanatlarını açıyor ve bir an karnişe doğru havalanacak gibi oluyor. Sonra vazgeçip tüneğine dönüyor.', 'cevdet_leblebi'],
       [N, 'Leyla bir şey demeden babasının masasına dönüyor. Sen de kafesin önünden ağır ağır uzaklaşıyorsun.', 'karnis_gizli'],
-      [N, 'Arka kapıdan Rüstem sesleniyor. Bir sigara içmeye çıkmış, seni de çağırıyor.']],
+      [N, 'Arka kapıdan Rüstem sesleniyor. Bir sigara içmeye çıkmış, seni de çağırıyor.'],
+      [N, 'Mutfaktan kızarmış ekmek kokusu geliyor. Hamdi kimse istemese de sabaha karşı tost yapıyor.']],
       next: 'b7' },
 
     b7: { set: 'sokak', mood: 'gece', on: ['rustem'], soru: 'Rüstem’in teklifini kabul edecek misin?', tepki: [{ satir: 6, secenekler: [{ t: 'Anlıyorum.', y: 1 }, { t: '(sus)', y: 0 }, { t: 'Emin misin?', y: -1 }] }], lines: [
@@ -215,7 +221,8 @@ export const bolum2 = {
       [N, 'Rüstem elini yavaşça indiriyor. Şaka yapan yüzü gidiyor, yerine dayısına benzeyen sert bir yüz geliyor.', 'k2_rustem_hayir'],
       ['rustem', 'Peki kuzum. Yolun açık olsun. Ama bu gece yanlış ipe tutundun.', 'k2_rustem_hayir'],
       [N, 'Giderken ceketinin cebi sokağa doğru açılıyor. İçinde büyük, eski bir anahtar görüyorsun.', 'k2_rustem_hayir'],
-      [N, 'Ambarın anahtarı Kadir Baba’nın halkasında olmalıydı.']],
+      [N, 'Ambarın anahtarı Kadir Baba’nın halkasında olmalıydı.'],
+      [N, 'Yokuşun dibinde ambarın siyah çatısı görünüyor. Penceresinde bir an bir ışık yanıp sönüyor, sonra karanlık.']],
       next: 'b8' },
 
     b8: { set: 'gazino', mood: 'gergin', on: ['kadir', 'leyla'], tepki: [{ satir: 4, secenekler: [{ t: 'Devam et.', y: 1 }, { t: '(dinle)', y: 0 }, { t: 'Yeter artık.', y: -1 }] }], lines: [
@@ -251,7 +258,8 @@ export const bolum2 = {
       ['leyla', 'Dedem bu kasayı ölmeden önce yaptırmış. İki anahtarı varmış, biri babamda, biri Kadir Baba’da. Hiç açılmadı diye biliyorum.', 'leyla_ambar'],
       [N, 'Masanın çekmecesinde bir dosya buluyorsun. Bir satış sözleşmesi: Eski Ambar, Mavi Körfez adında bir şirkete satılmış. Tarih üç hafta önce.'],
       [N, 'Satıcı hanesinde iki ailenin imzası var. Kadir Baba’nın K harfinin içi boş, nokta yok.'],
-      [N, 'Şahit hanesinde iki ad: Tahsin ve Rüstem.']],
+      [N, 'Şahit hanesinde iki ad: Tahsin ve Rüstem.'],
+      [N, 'Kâğıdın kenarı rutubetten dalgalanmış. Mürekkep yer yer dağılmış ama imzalar okunuyor.']],
       ipucu: 'Sözleşme sahte. Onu nerede taşıdığın, iskelede kimin eline geçeceğini belirler.',
       choices: [
         { t: 'Sözleşmeyi katla ve iç cebine koy.', to: 'b9k', set: 'sozlesme_sende', delil: 'ambar_sozlesmesi', adim: 't2_ezan.ambar' },
@@ -264,7 +272,8 @@ export const bolum2 = {
       [N, 'Kâğıdı dörde katlayıp ayakkabının içine, tabanın altına sokuyorsun. Her adımda hışırdıyor.', 'sozlesme_ayakkabi'],
       [N, 'Çıkmadan önce yerdeki demir kasaya eğiliyorsun. İki anahtar deliğinin ikisinin de çevresinde yeni çizikler var.'],
       [N, 'Biri bu kasayı yakın zamanda açmış. Kapağı kaldırmaya çalışıyorsun ama kilitli; iki anahtar olmadan kımıldamıyor.'],
-      [N, 'Dışarıdan bir motor sesi geliyor, sonra iki araba kapısı kapanıyor.']],
+      [N, 'Dışarıdan bir motor sesi geliyor, sonra iki araba kapısı kapanıyor.'],
+      [N, 'Rüzgâr dönüyor; iskelenin direğindeki eski fener gıcırdayarak sallanıyor.']],
       next: 'b10' },
 
     b10: { set: 'iskele', mood: 'gece', on: ['kadir', 'sahin', 'leyla?leyla_ambar'], sure: 10, tepki: [{ satir: 3, secenekler: [{ t: 'Anlıyorum.', y: 1 }, { t: '(sus)', y: 0 }, { t: 'Emin misin?', y: -1 }] }], lines: [

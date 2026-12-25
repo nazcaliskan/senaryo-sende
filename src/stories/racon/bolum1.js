@@ -47,7 +47,8 @@ export const bolum1 = {
       ['nejat', 'Vay be. O kuş bunu kırk yıldır yalnızca Mualla Hanım’a yapardı. Halama.', 'cevdet_dost'],
       [N, 'Arka kapı kilitli, mahzen merdiveninin ışığı yanıyor. Rüstem merdivenin başında durup aşağıya uzun uzun bakıyor.', 'rustem_kapi'],
       ['rustem', 'Temiz. Aşağıda şalterden, şarap fıçılarından başka bir şey yok. Hadi kuzum, dayım bekliyor.', 'rustem_kapi'],
-      [N, 'Vestiyerden yaşlı bir kadın sesi seni çağırıyor: “Ceketini ver evladım, sırtında kırışacak.”']],
+      [N, 'Vestiyerden yaşlı bir kadın sesi seni çağırıyor: “Ceketini ver evladım, sırtında kırışacak.”'],
+      [N, 'Salonun köşesinde iki garson masa örtülerini değiştiriyor; biri kırmızıyı, öbürü beyazı istiyor. Sonunda ikisini üst üste seriyorlar.']],
       next: 'a2v' },
 
     a2v: { set: 'gazino', mood: 'gergin', on: ['saniye'], lines: [
@@ -150,7 +151,8 @@ export const bolum1 = {
       ['kadir', 'Herkesin önünde benim sözümü geri çevirdin. Olsun. Ama bu gece tek başına olduğunu unutma.', 'k1_kefil_kendin'],
       [N, 'Masanın öbür ucunda Tahsin senedi çantasına geri koyuyor. Elleri titremiyor, ama çantanın tokasını üç kez açıp kapatıyor.'],
       ['tahsin', 'Ağabey, sakin. Hesap ortada. Bu salondan kimse çıkmadı. Tespih de çıkmadı. Bulunur.'],
-      [N, 'Kimse ona cevap vermiyor. Plak çoktan bitmiş, iğne son çizgide cızırdayıp duruyor.']],
+      [N, 'Kimse ona cevap vermiyor. Plak çoktan bitmiş, iğne son çizgide cızırdayıp duruyor.'],
+      [N, 'Avizenin kristallerinden biri hafifçe sallanıyor. Üst katta biri yürüyor; adımlar koridorun sonunda duruyor.']],
       next: 't1ara' },
 
     t1ara: { set: 'gazino', mood: 'gergin', lines: [
@@ -178,6 +180,7 @@ export const bolum1 = {
       ['nejat', 'Gece yarısı ışıkları on bir saniyeliğine indireceğim, plak çalacak, sonra ışıklar yanacak. Barışın şerefine bir sürpriz. Ben ne bileyim tespih kaybolacağını?'],
       [N, 'Plak kabının üstünde genç bir kadının fotoğrafı var. Saçında kehribar bir toka, altında “Mualla” yazıyor.'],
       [N, 'Mahzenin dibinde, şarap fıçılarının arkasında yeni sandıklar duruyor; tahtalarına mavi bir dümen damgalanmış. Bunları burada daha önce hiç görmedin.'],
+      [N, 'Tavandan su damlıyor. Damlalar bir kovanın kenarına düşüp sayar gibi tıkırdıyor.'],
       [N, '“Kim istedi bunu senden?” diye soruyorsun. Nejat yutkunuyor ve merdivene bakıyor.']],
       ipucu: 'Nejat korkuyor. Korkan adam ya bağırınca konuşur ya da güvenince.',
       choices: [
@@ -191,7 +194,8 @@ export const bolum1 = {
       [N, 'Kabın arkasında kurşun kalemle bir not var: “00.00. Tahsin Bey’in ricası.” Altında şarkının adı yazıyor: “Mavi Körfez.”', 'plak_bakti'],
       ['nejat', 'Ne yaptığını bilmiyordum. Bak, Tahsin Bey işaret verecekti. İki öksürük. Ben şalteri indirdim, saydım, kaldırdım.'],
       [N, 'Yukarıdan Şahin Reis’in sesi geliyor: “Bir kişi daha eksik!” Nejat titremeye başlıyor.'],
-      ['nejat', 'Beni yukarıda söyleme. Gazino rehinde, senetler Tahsin Bey’de. Beni söylersen her şeyim gider.']],
+      ['nejat', 'Beni yukarıda söyleme. Gazino rehinde, senetler Tahsin Bey’de. Beni söylersen her şeyim gider.'],
+      [N, 'Fıçıların arasından bir fare koşup merdivene kaçıyor. Nejat ondan bile korkup bir adım geri çekiliyor.']],
       next: 'a8', delil: 'plak' },
 
     a8: { set: 'sokak', mood: 'gece', on: ['leyla'], tepki: [{ satir: 5, secenekler: [{ t: 'Devam et.', y: 1 }, { t: '(dinle)', y: 0 }, { t: 'Yeter artık.', y: -1 }] }], lines: [
@@ -253,7 +257,8 @@ export const bolum1 = {
       [N, 'Sahnenin dibindeki kafeste Cevdet huzursuz. Bir tünekten ötekine geçiyor, yem kabını gagasıyla itiyor.'],
       ['nejat', 'Akşam doldurdum o kabı. Bu kuş hiç böyle huysuzlanmazdı.'],
       ['sahin', 'Arama birazdan başlıyor. Kimse yerinden kıpırdamasın.'],
-      [N, 'Aramaya bir iki dakika var. Bu iki dakikayı nereye harcıyorsun?']],
+      [N, 'Aramaya bir iki dakika var. Bu iki dakikayı nereye harcıyorsun?'],
+      [N, 'Saniye Hanım vestiyerin camını indirip anahtarı göğsündeki zincire takıyor. Gözü bir an sende kalıyor.']],
       ipucu: 'Kuş bir şeyi saklıyor olabilir. Ama arama başlamadan sana kimin baktığını görmek de bir şeydir.',
       choices: [
         { t: 'Kafesin kapısını arala, yem kabının dibini parmağınla yokla.', to: 'a10', set: 'kafese_bakti', delil: 'kafes_tozu', if: 'cevdet_dost' },
