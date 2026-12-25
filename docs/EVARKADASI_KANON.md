@@ -7,6 +7,41 @@ Gündelik dram, 10 bölümlük sezon. Doğaüstü ya da suç örgütü yok. Ton:
 Kadıköy Yeldeğirmeni'nde, Lale Apartmanı'nın 3. katında, 6 numarada Ece'yle aynı eve taşınıyor. Kira ikiye bölünüyor (aylık 18.000 TL,
 kişi başı 9.000). Ev sahibi Nevzat Bey; daire onun ve rahmetli karısı Melahat Hanım'ın eski evi, balkonda Melahat Hanım'ın sardunyaları.
 
+## Karar omurgası (2026-12 yeniden yazım)
+Bütün bölümler yeni kurallarla baştan yazıldı (doğal Türkçe, az konuşma, bölüm başına en az 2 büyük karar, ~8 satırda bir eylem).
+Büyük kararlar `buyuk` cümlesi taşır ve kalıcı `k<bölüm>_<konu>_<seçim>` bayrağı koyar. Eski küçük bayrakların çoğu (kapi_ac, ege_ortak,
+kaan_inan, teklif_dusun...) artık yok; sonraki bölümler yalnızca k-bayraklarını ve birkaç 9. bölüm bayrağını (noter_hastane / nevzat_gel /
+saglik) okur. Aşağıdaki eski "Bölümler" notları olay örgüsü için hâlâ geçerli; bayrak adları için bölüm dosyalarının başındaki notlara bak.
+Kanon değişiklikleri: Ege ilanı 7. bölümün başında bulur; Kaan çatı kapısı aralığından gördüklerini 7. bölümde vapurda anlatır;
+yeni ölçer yok, gizli sayaçlar kp_* yalnızca 10. bölümde (yol testi için).
+
+| Bölüm | Büyük karar 1 | Büyük karar 2 | Sonra nerede görünür |
+|---|---|---|---|
+| 1 | k1_ege_ortak / k1_ege_ret (bitirme projesi) | k1_gece_ac / _umut / _kayit (gece dörtteki ses, süreli) | 2. Umut ve sabah satırları, 3. iskelede Ege ya da Umut, 4. Kaan'ın "o gece" satırı, 5. ön jüri, 9. Ege'nin kalbi, 10. j8 (e_firin kapısı), ep_balkon, ep_bavul |
+| 2 | k2_ece_zorla / k2_ece_birak (telefondaki çocuk) | k2_kayit_sakla / k2_kayit_sil (Duvar_1) | 3. özet, 4. Ece'nin itirafının tonu, 9. Duvar_5 ya da Umut'un sözlü tanıklığı, 10. j2, ep_balkon, ep_onluk |
+| 3 | k3_kira_imza / k3_kira_ret (Tolga'nın ek protokolü) | k3_cati_gir / k3_cati_sus (çatı kapısı, süreli) | 4. açılış (çatıda ya da kapında Ece), 5. Leyla'nın yorumu, 9. Tolga'nın gece teklifi, 10. j3, ep_kaan, ep_imza |
+| 4 | k4_kaan_sakla / k4_kaan_aile (Kaan nerede kalacak) | k4_hulya_yaz / k4_hulya_sus (Hülya'ya gizli mesaj) | 5. kayıp ilanındaki not ve "bir haftanın üçüncü günü", 7. Hülya'nın mesajı ve Ece'nin sorusu, 8. Hülya'nın teşekkürü, ep_onluk, ep_bavul, ep_imza |
+| 5 | k5_avukat_dogru / k5_avukat_gizle (Leyla'ya Kaan'ı anlat) | k5_nevzat_anlat / k5_nevzat_sakla (boş kırmızı ip) | 6. Leyla'nın telefonu, 7. Nevzat Bey'in ilk cümlesi, 9. Leyla'nın kırgınlığı ve hastane, 10. j0b, ep_yonetici, ep_imza |
+| 6 | k6_anne_dogru / k6_anne_yalan (Kaan kim) | k6_kaan_inan / k6_kaan_suphe ("Bana inanıyor musun?", süreli) | 7. Kaan'ın notu ve vapur, annenin vedası, 9. Kaan'ın tanıklık isteği, annenin mesajı, 10. j5k (e_kaan kapısı), j9pre, ep_kaan, ep_bavul |
+| 7 | k7_ilan_yayinla / k7_ilan_sakla (ilanı mahalleye at) | k7_kaan_eve / k7_kaan_birak (vapurda Kaan) | 8. merdivende komşular, Hülya'nın Kaan'la karşılaşması, gece ilanın silinmesi, 10. j5s (e_yonetici kapısı), ep_firin, ep_yonetici, ep_kaan |
+| 8 | k8_onluk_gercek / k8_onluk_oyun (Ece annesine söylesin mi) | k8_tolga_kayit / k8_tolga_yuzles (merdivende Tolga) | 9. özet, 10. j2 (kayıt), j5s (yüzleşme → e_yonetici), j6 (e_onluk kapısı), ep_onluk, ep_yonetici, ep_balkon |
+| 9 | k9_izmir_evet / k9_izmir_hayir (İzmir mülakatı) · k9_kaan_tanik / k9_kaan_disari (delil tanik) | k9_teklif_ret / _kart / _kayit (Tolga'nın gece teklifi, süreli) | 10. j1 (kartvizit → e_imza), kanıt oyunu (tanık), j2 (kayıt), j9pre (annen), ep_bavul, ep_firin |
+| 10 | k10_imza_at / k10_imza_yirt (yalnızca kartvizit varsa) | k10_tolga_sikayet / k10_tolga_affet; son gece k10_son_* | sonlar |
+
+## Sonlar ve açılma koşulları (2026-12)
+Masada Tolga'yı gösteren kanıt (ilan, defter, makosen, tanık; ya da ikinci şansta ilan) kapıları açar; gösteremezsen (k10_suc_yok) tek son e_bavul.
+Kapılar 10. bölümün sahnelerinde konur; kapı kararı gizli bir sayaç da artırır (kp_*), çünkü yol testi son bölümü bayraklarla değil ölçerlerle ayıklar.
+Son seçim (j9) yalnızca açılmış kapılar arasından yapılır; her sondan önce bir ep_<son> düğümü oyuncunun büyük kararlarını adıyla anar.
+- e_imza Ortak Ev Sahibi (karanlık): k9_teklif_kart ve masada imza (j1). Doğrudan son.
+- e_bavul Son Kira (buruk): her zaman açık; masada kanıt yoksa tek son.
+- e_balkon Ortak Balkon (klasik): umut>=4, gece balkonda "Kal" (kapi_balkon).
+- e_firin Fırın ve Fincan (sapma): k1_ege_ortak, ege>=4, Ege'nin dükkân fikrine "evet" (kapi_firin).
+- e_yonetici Apartman Yöneticisi (komik): k8_tolga_yuzles ya da k7_ilan_yayinla, Saniye Teyze'ye "Adayım" (kapi_yonetici).
+- e_onluk Beyaz Önlük (klasik, yeni, ödül Yeşil Hırka): k8_onluk_gercek, ece>=4, "Fakülteye dön" (kapi_onluk).
+- e_kaan Kırk Üçüncü Basamak (sapma, yeni, ödül Kahon): k6_kaan_inan, kaan>=4, "Kal, sınava buradan gir" (kapi_kaan).
+İpuçları sonlar.js'te. Mini oyunlar: 1 ara + sohbet, 2 ara + sıra, 3 ara + sohbet, 4 ara + sohbet, 5 sohbet + kanıt, 6 sohbet + ara,
+7 ara + sıra, 8 kanıt, 9 sıra + ara, 10 kanıt + sohbet; süreli kararlar 1 (a8), 3 (c7), 6 (f8), 8 (h6), 9 (i5).
+
 ## Karakterler (index.js cast)
 - **ece** Ece (27): ev arkadaşı. "Çağrı merkezinde gece vardiyası" diyor. Gerçek: tıp fakültesini iki yıl önce bıraktı, ailesi (Bursa)
   hâlâ intern doktor sanıyor. Yeldeğirmeni'ndeki Gece Fırını'nda 22.00-06.00 hamurcu; perşembeleri Arka Oda'da şarkı söylüyor.
@@ -29,7 +64,7 @@ kişi başı 9.000). Ev sahibi Nevzat Bey; daire onun ve rahmetli karısı Melah
 - Kilit deliller: `kavanoz` (1), `koku` (2), `makosen` (3), `kapusonlu` (4), `anahtar` (5), `defter` (6), `ilan` (7), `tanik` (9).
 - Doğru suçlama 10. bölümde: Tolga, `delil_ilan` + (`delil_makosen` ya da `delil_koku`) ile açılır.
 
-## Sonlar (10. bölüm, sonlar.js)
+## Sonlar (eski, 2026-12 öncesi; güncel koşullar yukarıda)
 - `e_balkon` Ortak Balkon (klasik): doğru suçlama + son gece `umut>=4`.
 - `e_firin` Fırın ve Fincan (sapma): doğru suçlama + son gece `ege>=4`; Ece, Ege ve sen Gece Fırını'nın yanında fırın-kafe.
 - `e_yonetici` Apartman Yöneticisi (komik): doğru suçlama + Saniye'nin merdiven toplantısı (her zaman açık).

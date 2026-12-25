@@ -35,7 +35,7 @@ export default { id: 'evarkadasi', ad: 'Duvar İnce, Kira Kalın', tur: 'Gündel
     ilan: { ad: 'Günlük kiralık ilan', t: '“Moda’ya 5 dakika, tarihi Lale Apartmanı.” Ev sahibi: Tolga. Fotoğraflar salı sabahı çekilmiş: tezgâhta annenin folyolu börek tepsisi, köşede beyaz kira zarfı. Akşam zarf yoktu.' },
     tanik: { ad: 'Kaan’ın tanıklığı', t: 'Kaan çatı kapısının aralığından gördü: kırmızı ipli anahtar, gümüş yüzük kapıya “tık”, Ece’nin kapı kolu, “Kız uyuyor, hiçbir şey duymaz.” Annesinin izniyle yazıya ya da sese geçirildi.' }
   },
-  // Sonlar 10. bölümde (sonlar.js): e_balkon, e_firin, e_yonetici, e_bavul, e_imza.
+  // Sonlar 10. bölümde (sonlar.js): e_balkon, e_firin, e_yonetici, e_bavul, e_imza, e_onluk, e_kaan. Karar omurgası: docs/EVARKADASI_KANON.md
   sonlar,
   sezonlar: [{ ad: '1. Sezon', bolumler: [
     { ad: 'Yeni Anahtar', ...bolum1, cast: cast1 },
