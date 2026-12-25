@@ -255,7 +255,7 @@ export const bolum10 = {
       [N, 'Masadan kalkıp çıkıyorsun. Nermin Hanım arkandan “Gerisini ben hallederim,” diyor; sesinde ilk kez bir gülümseme var.'],
       [N, 'Yusuf’a o peçetede evet demiştin. Bütün hikâye o peçeteyle başladı.', 'k5_ortak_evet'],
       [N, 'Kaporayı Deniz’e sormadan göndermiştin. Deniz bunu açılışta bir kez söylüyor, bir daha hiç söylemiyor.', 'k8_kapora_ver'],
-      [N, 'Kaporayı Deniz’le birlikte göndermiştiniz. Tuğla duvarı Deniz kendi elleriyle temizliyor.', 'k8_kapora_deniz'],
+      [N, 'Kaporayı Deniz’le birlikte göndermiştiniz. Beyaz duvarları Deniz kendi elleriyle boyuyor.', 'k8_kapora_deniz'],
       [N, 'Fırat’ı reddetmiştin. Her sabah yedi buçukta kepengi Yusuf’la birlikte kaldırıyorsun.', 'k8_firat_ret'],
       [N, 'Fırat’ı kabul etmiştin. Bir hafta sonra Pınar Hanım’a istifa mektubunu kendi elinle götürüyorsun; kurabiyesinden bir tane alıyorsun.', 'k8_firat_kabul'],
       [N, 'Rıza Bey Edremit’ten devir için geliyor. Saati yedi dakika geri bırakmanızı şart koşuyor.'],

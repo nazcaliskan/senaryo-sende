@@ -68,11 +68,11 @@ export const bolum1 = {
       [N, 'Neye ihtiyacın olacağını bilmiyorsun. Ama bir şey olacaksa, elinin altında olsun istiyorsun.']],
       ipucu: 'Bir not, bir saat. İkisi yan yana gelince bir şey anlatıyor.',
       oyun: { tur: 'ara', soru: 'Toplantıdan önce masanın çevresine bak.', gerek: 2, hak: 4, noktalar: [
-        { yer: 'saksi', ad: 'Bütçe’nin saksısı', t: 'Saksının altına sıkışmış bir not buluyorsun, eylülden kalma, kendi yazın: “12 Eylül. Hakan’a sor: iptaller prime dahil mi?”' },
-        { yer: 'cam_oda', ad: 'Boğaziçi odası', t: 'Kapının yanındaki ekranda rezervasyonu okuyorsun: “Hakan Akın, pazar 21.05.” Toplantıyı dün gece kurmuş.' },
+        { yer: 'saksi', ad: 'Sarkıt lamba', t: 'Sarkıt lambanın abajuruna sıkışmış bir not buluyorsun, eylülden kalma, kendi yazın: “12 Eylül. Hakan’a sor: iptaller prime dahil mi?”' },
+        { yer: 'cam_oda', ad: 'Mutfak tezgâhı', t: 'Mutfak tezgâhının yanındaki ekranda Boğaziçi odasının rezervasyonunu okuyorsun: “Hakan Akın, pazar 21.05.” Toplantıyı dün gece kurmuş.' },
         { yer: 'kolon', ad: 'Beton kolon', bos: true, t: 'Kolonda geçen yılbaşından kalma bir bant parçası. Kimse sökmeye üşenmemiş, kimse de sökmemiş.' },
-        { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda bir kahve lekesi var. Sarp’ın çarşamba günü döktüğü.' },
-        { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Karşı plazanın otoparkı görünüyor. Bu kattan Boğaz hiç görünmedi.' }] },
+        { yer: 'hali', ad: 'Fayans zemin', bos: true, t: 'Fayansta bir kahve lekesi var. Sarp’ın çarşamba günü döktüğü.' },
+        { yer: 'pencere', ad: 'Koridorun ucu', bos: true, t: 'Koridorun ucundaki pencereden karşı plazanın otoparkı görünüyor. Bu kattan Boğaz hiç görünmedi.' }] },
       choices: [
         { t: 'Notu da rezervasyonu da gördün.', to: 'a3', sonuc: 'tamam', set: 'g1_masa_tam', adim: 'm1_iz.masa' },
         { t: 'Vakit doldu.', to: 'a3', set: 'g1_masa_yarim' }] },

@@ -97,11 +97,11 @@ export const bolum8 = {
       [N, 'Neyin satılık olmadığını bulursan, kaporanın neye verildiğini de bilirsin.']],
       ipucu: 'Satılık olmayan şeyler genelde en küçük olanlardır.',
       oyun: { tur: 'ara', soru: 'Kafede neyin satılık olmadığını bul.', gerek: 2, hak: 4, noktalar: [
-        { yer: 'raf', ad: 'Kavanoz rafı', t: 'Raftaki kavanozun üstünde “Askıda çay” yazıyor. İçinde kırk bir tane kâğıt fiş var. Parası olmayanın çayı.' },
-        { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Tezgâhın altında takım elbise defteri. Nevzat Bey’in adının üstü çizili, yanına “İşe girdi!” yazılmış.' },
-        { yer: 'tablo', ad: 'Küçük tablo', t: 'Duvardaki küçük çerçevenin içinde Deniz’in peçeteye çizdiği plan var. Yusuf çerçeveletmiş.' },
-        { yer: 'menu', ad: 'Menü tahtası', bos: true, t: 'Menü tahtasında “Günün tatlısı: revani” yazıyor. Bu satılık.' },
-        { yer: 'tabure', ad: 'Bar taburesi', bos: true, t: 'Taburenin ayağı sallanıyor. Zincirciler bunu da yazmış.' }] },
+        { yer: 'raf', ad: 'Asma kattaki masa', t: 'Asma kattaki masada bir kavanoz, üstünde “Askıda çay” yazıyor. İçinde kırk bir tane kâğıt fiş var. Parası olmayanın çayı.' },
+        { yer: 'tezgah', ad: 'Gri sandalye', t: 'Gri sandalyenin üstünde takım elbise defteri duruyor. Nevzat Bey’in adının üstü çizili, yanına “İşe girdi!” yazılmış.' },
+        { yer: 'tablo', ad: 'Duvardaki çerçeve', t: 'Duvardaki küçük çerçevenin içinde Deniz’in peçeteye çizdiği plan var. Yusuf çerçeveletmiş.' },
+        { yer: 'menu', ad: 'Askılık', bos: true, t: 'Askılıktaki kara tahtada “Günün tatlısı: revani” yazıyor. Bu satılık.' },
+        { yer: 'tabure', ad: 'Kanepe', bos: true, t: 'Kanepenin bir ayağı sallanıyor. Zincirciler bunu da yazmış.' }] },
       choices: [
         { t: 'Satılık olmayanları buldun.', to: 'h3k', sonuc: 'tamam', set: 'g8_deger', adim: 'm8_hafta.kafe' },
         { t: 'Göremedin.', to: 'h3k', set: 'g8_deger_yok' }] },

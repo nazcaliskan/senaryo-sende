@@ -180,11 +180,11 @@ export const bolum6 = {
       [N, 'Avluya çıkıyorsun. Kuyunun başında Hüsnü Kaptan kovayla uğraşıyor; ip kısa gelmiş.']],
       ipucu: 'Bir terzi yüksüğünü sık suladığı yerde unutur. Bir kaptan ise ipi kısa gelince eline geçen ilk şeyi bağlar.',
       oyun: { tur: 'ara', soru: 'Gelinlik için yüksüğü ve kurdeleyi bul.', gerek: 2, hak: 2, noktalar: [
-        { yer: 'sol_saksi', ad: 'Soldaki saksı', t: 'Fesleğenin dibinde gümüş bir yüksük var; babaannenin. Kırk yıllık, ucu ezik.' },
-        { yer: 'kapi', ad: 'Kapı', t: 'Kapının tokmağına fildişi bir kurdele düğümlenmiş; ucunda kova ipi. Hüsnü Kaptan ipi bununla uzatmış.' },
-        { yer: 'sag_saksi', ad: 'Sağdaki saksı', bos: true, t: 'Saksıda bir domates fidesi var. Kazığındaki etikette “Turan’ın. Dokunma.” yazıyor.' },
+        { yer: 'sol_saksi', ad: 'Mor çiçekler', t: 'Mor çiçeklerin dibinde gümüş bir yüksük var; babaannenin. Kırk yıllık, ucu ezik.' },
+        { yer: 'kapi', ad: 'Taş duvar', t: 'Taş duvarın çıkıntısına fildişi bir kurdele düğümlenmiş; ucunda kova ipi. Hüsnü Kaptan ipi bununla uzatmış.' },
+        { yer: 'sag_saksi', ad: 'Kırmızı çiçekler', bos: true, t: 'Kırmızı çiçeklerin arasına bir domates fidesi sıkışmış. Kazığındaki etikette “Turan’ın. Dokunma.” yazıyor.' },
         { yer: 'sol_tarh', ad: 'Çiçek tarhı', bos: true, t: 'Tarhta bir kaplumbağa var. Seni görünce kafasını içeri çekiyor.' },
-        { yer: 'yol', ad: 'Çakıllı yol', bos: true, t: 'Çakılların arasında şekeri erimiş bir lokum duruyor. Hasan Amca’nın cebinden düşmüş olmalı.' }],
+        { yer: 'yol', ad: 'Toprak yol', bos: true, t: 'Toprak yolda şekeri erimiş bir lokum duruyor. Hasan Amca’nın cebinden düşmüş olmalı.' }],
         sonucMetni: { tamam: 'Yüksük avucunda, kurdele elinde. Hüsnü Kaptan kovanın ipine bakıp utanıyor.', eksik: 'Akşam ezanı okunuyor. Yüksük de kurdele de bir yerde.' } },
       choices: [
         { t: 'Yüksüğü ve kurdeleyi buldun.', to: 'f2c', sonuc: 'tamam', set: 'g6_yuksuk', adim: 'r6_arife.yuksuk' },

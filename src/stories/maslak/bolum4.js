@@ -70,15 +70,15 @@ export const bolum4 = {
 
     g4ara: { set: 'vapur', lines: [
       [N, 'Hakan Bey omuz silkip paketi kendi cebine koyuyor.', 'pecete_ret'],
-      [N, 'Hakan Bey bardağını kaldırıp büfeyi gösteriyor. “İki çay daha alayım,” diyor ve kalkıyor. Montunu sıranın üstünde bırakıyor.'],
+      [N, 'Hakan Bey bardağını kaldırıp büfeyi gösteriyor. “İki çay daha alayım,” diyor ve kalkıyor. Montunu saksıların yanındaki koltukta bırakıyor.'],
       [N, 'Büfede kuyruk var. En az iki dakikan var.']],
       ipucu: 'Mont ceplidir. Ama herkes baktığını görmesin.',
       oyun: { tur: 'ara', soru: 'Hakan Bey büfedeyken çevrene bak.', gerek: 2, hak: 4, noktalar: [
-        { yer: 'sol_sira', ad: 'Hakan Bey’in montu', t: 'Montun iç cebinde ikinci bir telefon var: eski, ucuz, kapağı çizik. Hakan Bey’in elindeki akıllı telefondan başka.' },
-        { yer: 'koridor', ad: 'Kırmızı halı', t: 'Montun cebinden düşmüş bir otopark fişi halıda duruyor: Kristal Kule, perşembe 23.12. Avukattan haberim yok dediği gece ofisteymiş.' },
-        { yer: 'saat', ad: 'Duvar saati', bos: true, t: 'Saat on yirmiyi gösteriyor. Vapurun saati de en az beş dakika geri.' },
-        { yer: 'sag_sira', ad: 'Sağdaki sıra', bos: true, t: 'Sağdaki sırada biri gazetesini unutmuş. Bulmacası yarım.' },
-        { yer: 'can', ad: 'Can simidi', bos: true, t: 'Can simidinin üstünde “Şehir Hatları” yazıyor. Kimse bugüne kadar onu çözmemiş.' }] },
+        { yer: 'sol_sira', ad: 'Hakan Bey’in montu', t: 'Saksıların yanındaki montun iç cebinde ikinci bir telefon var: eski, ucuz, kapağı çizik. Hakan Bey’in elindeki akıllı telefondan başka.' },
+        { yer: 'koridor', ad: 'Merdiven', t: 'Montun cebinden düşmüş bir otopark fişi merdivenin basamağında duruyor: Kristal Kule, perşembe 23.12. Avukattan haberim yok dediği gece ofisteymiş.' },
+        { yer: 'saat', ad: 'Hoparlör', bos: true, t: 'Hoparlörden cızırtılı bir anons geliyor: “Kadıköy’e beş dakika.” Vapur her zamanki gibi beş dakika geç.' },
+        { yer: 'sag_sira', ad: 'Koltuklar', bos: true, t: 'Koltuklardan birinde biri gazetesini unutmuş. Bulmacası yarım.' },
+        { yer: 'can', ad: 'Mor lamba', bos: true, t: 'Mor lamba salona gece kulübü havası veriyor. Kimse dans etmiyor.' }] },
       choices: [
         { t: 'İkinci telefonu ve fişi gördün.', to: 'd2', sonuc: 'tamam', set: 'g4_iki_telefon', adim: 'm4_vapur.mont' },
         { t: 'Hakan Bey çaylarla döndü.', to: 'd2', set: 'g4_yakalandi' }] },

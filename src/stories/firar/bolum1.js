@@ -277,12 +277,12 @@ export const bolum1 = {
       [N, 'Tesisin kafesinde bayram kalabalığı, kaşık sesleri, televizyonda maç özeti var. Babaannen buradan geçtiyse bir şey bırakmıştır.']],
       ipucu: 'Babaannen terzidir. Terzi gittiği yerde ya bir düğme ya bir iplik unutur.',
       oyun: { tur: 'ara', soru: 'Babaannen kafeden geçmiş olmalı. İzini bul.', gerek: 2, hak: 3, noktalar: [
-        { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Yerde lila bir düğme duruyor; babaannenin hırkasından. İpliği temiz kesilmiş, kopmamış.' },
-        { yer: 'raf', ad: 'Kavanoz rafı', t: 'Kavanozların önünde tek bir naftalin var. Bu tesiste cebinde naftalin taşıyan bir tek kişi var.' },
-        { yer: 'tablo', ad: 'Küçük tablo', t: 'Tablonun çerçevesine bir peçete sıkıştırılmış. Üstünde titrek bir el yazısı: “Çay iki, kahve bir. Kaptan şekersiz.”' },
-        { yer: 'tabure', ad: 'Bar taburesi', bos: true, t: 'Taburede unutulmuş bir kasket var ama bir futbol takımının. Başka birinin derdi.' },
-        { yer: 'menu', ad: 'Menü tahtası', bos: true, t: 'Menüde havuçlu kek var. Babaannen “Havuç tatlı olmaz” der, kekin yanına bile yaklaşmaz.' },
-        { yer: 'duvar', ad: 'Tuğla duvar', bos: true, t: 'Duvarın dibinde uyuyan tır şoförü bir gözünü açıyor: “Teyzeyi görmedim.” Sormadın ama sağ olsun.' }],
+        { yer: 'tezgah', ad: 'Gri sandalyenin altı', t: 'Gri sandalyenin altında lila bir düğme duruyor; babaannenin hırkasından. İpliği temiz kesilmiş, kopmamış.' },
+        { yer: 'raf', ad: 'Asma kattaki masa', t: 'Asma kattaki masada tek bir naftalin duruyor. Bu tesiste cebinde naftalin taşıyan bir tek kişi var.' },
+        { yer: 'tablo', ad: 'Duvardaki fotoğraf', t: 'Fotoğrafın çerçevesine bir peçete sıkıştırılmış. Üstünde titrek bir el yazısı: “Çay iki, kahve bir. Kaptan şekersiz.”' },
+        { yer: 'tabure', ad: 'Kanepe', bos: true, t: 'Kanepede unutulmuş bir kasket var ama bir futbol takımının. Başka birinin derdi.' },
+        { yer: 'menu', ad: 'Askılık', bos: true, t: 'Askılıktaki önlüğün cebinden bir havuçlu kek fişi sarkıyor. Babaannen “Havuç tatlı olmaz” der, kekin yanına bile yaklaşmaz.' },
+        { yer: 'duvar', ad: 'Beyaz duvar', bos: true, t: 'Duvarın dibinde uyuyan tır şoförü bir gözünü açıyor: “Teyzeyi görmedim.” Sormadın ama sağ olsun.' }],
         sonucMetni: { tamam: 'Bir düğme, bir naftalin, bir peçete. Babaannen kaybolmamış; yol göstermiş.', eksik: 'Kafede bir şey bulamadın. Arkandan biri “Kaptan şekersiz” diye gülüyor.' } },
       choices: [
         { t: 'Babaannenin bıraktığı izleri buldun.', to: 'a9', sonuc: 'tamam', adim: 'f1_yol.iz', set: 'g1_iz' },

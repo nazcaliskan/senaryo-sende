@@ -33,7 +33,7 @@ export const bolum5 = {
     g5soguk: { set: 'kafe', soguk: true, lines: [
       [N, 'Sabah dokuz. Bir denetçi fenerini tezgâhın altına tutuyor ve uzun süre öyle bekliyor.'],
       [N, 'Bir zabıta tutanağın başında, kalemi havada. Kapının yanındaki taburede bastonunu iki eliyle kavramış bir dede oturuyor.'],
-      [N, 'Fenerin ışığı tuğla duvarın dibinde bir yerde duruyor. Herkes nefesini tutmuş.']],
+      [N, 'Fenerin ışığı duvarın dibindeki tuğlada duruyor. Herkes nefesini tutmuş.']],
       next: 'e0' },
 
     e0: { set: 'sokak', mood: 'gece', bolum: 'Bölüm 5 · Fare Kimin?', on: ['kerem?kerem_gec'], lines: [
@@ -152,16 +152,16 @@ export const bolum5 = {
       next: 'g5ara' },
 
     g5ara: { set: 'kafe', on: ['emre', 'sevgul'], lines: [
-      [N, 'Saat sekiz. Sevgül Teyze erkenden gelip anlatıyor: gece balkondan bakmış, beyaz-turuncu ayakkabılı biri avludan çıkmış, taburenin yanında eğilip bir şey toplamış.'],
+      [N, 'Saat sekiz. Sevgül Teyze erkenden gelip anlatıyor: gece balkondan bakmış, beyaz-turuncu ayakkabılı biri avludan çıkmış, kanepenin yanında eğilip bir şey toplamış.'],
       ['emre', 'Dizilerde hep bir şey düşürürler. Bir düğme, bir bağcık. Biz de bakalım mı? Rıza Dede gelmeden.']],
-      ipucu: 'Sevgül Teyze onu taburenin yanında eğilirken görmüş. Eğilen biri bir şey toplar ya da bir şey düşürür.',
+      ipucu: 'Sevgül Teyze onu kanepenin yanında eğilirken görmüş. Eğilen biri bir şey toplar ya da bir şey düşürür.',
       oyun: { tur: 'ara', soru: 'Rıza Dayı gelmeden kapüşonlunun izini bul.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'tabure', ad: 'Bar taburesi', t: 'Taburenin ayağına dolanmış beyaz bir bağcık. Ucundaki plastikte turuncu bir şerit var.' },
-          { yer: 'raf', ad: 'Kavanoz rafı', t: 'Kavanozların arkasına sıkışmış turuncu bir yaka ipi. Kartı yok, ama ipin üstünde bir logo basılı: tost dilimi.' },
-          { yer: 'tablo', ad: 'Küçük tablo', bos: true, t: 'Çerçevedeki 1984’ün ilk lirası yerinde. Kimse onu istememiş; sevindin mi üzüldün mü, emin değilsin.' },
-          { yer: 'menu', ad: 'Menü tahtası', bos: true, t: 'Tebeşirle çizilmiş fare. Emre siliyor, kuyruğu kalıyor.' },
-          { yer: 'duvar', ad: 'Tuğla duvar', bos: true, t: 'Tuğlanın dibindeki taze sıva. Kapüşonlu buraya bir şey bırakmış ama kendinden bir şey bırakmamış.' }],
+          { yer: 'tabure', ad: 'Kanepe', t: 'Kanepenin ayağına dolanmış beyaz bir bağcık. Ucundaki plastikte turuncu bir şerit var.' },
+          { yer: 'raf', ad: 'Asma kattaki masa', t: 'Asma kattaki masanın altına sıkışmış turuncu bir yaka ipi. Kartı yok, ama ipin üstünde bir logo basılı: tost dilimi.' },
+          { yer: 'tablo', ad: 'Duvardaki fotoğraf', bos: true, t: 'Fotoğrafın çerçevesindeki 1984’ün ilk lirası yerinde. Kimse onu istememiş; sevindin mi üzüldün mü, emin değilsin.' },
+          { yer: 'menu', ad: 'Askılık', bos: true, t: 'Askılıktaki kara tahtaya tebeşirle bir fare çizilmiş. Emre siliyor, kuyruğu kalıyor.' },
+          { yer: 'duvar', ad: 'Duvarın dibi', bos: true, t: 'Tuğlanın yanındaki taze sıva. Kapüşonlu buraya bir şey bırakmış ama kendinden bir şey bırakmamış.' }],
         sonucMetni: { tamam: 'Bir bağcık, bir yaka ipi. Kapüşonlu buradaydı ve aceleyle çıktı.', eksik: 'Hiçbir şey bulamadınız. Kapüşonlu dikkatliymiş.' } },
       choices: [
         { t: 'Kapüşonlunun izini buldun.', to: 'g5ara_iyi', sonuc: 'tamam', set: 'g5_bagcik', adim: 'd5_fare.iz' },

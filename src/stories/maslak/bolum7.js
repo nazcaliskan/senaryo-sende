@@ -89,11 +89,11 @@ export const bolum7 = {
       [N, 'Çantanı hazırlıyorsun. Yarın masada aradığın bir şeyi bulamazsan, Kerem Sayın bunu görür.']],
       ipucu: 'Belgeler, şarj ve bir şey daha: Nermin Hanım’ın sana verdiği.',
       oyun: { tur: 'ara', soru: 'Yarın için çantanı hazırla.', gerek: 2, hak: 4, noktalar: [
-        { yer: 'gunes', ad: 'Güneşli parke', t: 'Belgelerinin kopyaları parkenin üstünde, Deniz’in sıraladığı gibi duruyor. Hepsini dosyaya koyuyorsun.' },
-        { yer: 'perde', ad: 'Tül perde', t: 'Şarj aleti perdenin dibinde, prize takılı kalmış. Telefon yarın sabaha kadar dolar.' },
-        { yer: 'saksi', ad: 'Balkondaki saksı', t: 'Saksının kenarında Nermin Hanım’ın verdiği nane şekeri duruyor. “Ağzınız kurursa,” demişti.' },
-        { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının altında Deniz’in kaybettiği küpe çıkıyor. Bu da bir şey.' },
-        { yer: 'balkon_kapi', ad: 'Balkon kapısı', bos: true, t: 'Balkon kapısının önünde bir güvercin oturuyor. Seninle hiç ilgilenmiyor.' }] },
+        { yer: 'gunes', ad: 'Ocağın yanı', t: 'Belgelerinin kopyaları ocağın yanında, Deniz’in sıraladığı gibi duruyor. Tencereye yağ sıçramadan hepsini dosyaya koyuyorsun.' },
+        { yer: 'perde', ad: 'Tuğla duvar', t: 'Şarj aleti tuğla duvardaki prize takılı kalmış. Telefon yarın sabaha kadar dolar.' },
+        { yer: 'saksi', ad: 'Saksı', t: 'Saksının kenarında Nermin Hanım’ın verdiği nane şekeri duruyor. “Ağzınız kurursa,” demişti.' },
+        { yer: 'hali', ad: 'Mutfak adası', bos: true, t: 'Adanın üstünde Deniz’in kaybettiği küpe çıkıyor. Bu da bir şey.' },
+        { yer: 'balkon_kapi', ad: 'Davlumbaz', bos: true, t: 'Davlumbaz homurdanarak çalışıyor. Kimse yemek yapmıyor, kimse de kapatmıyor.' }] },
       choices: [
         { t: 'Çanta hazır.', to: 'g7d', sonuc: 'tamam', set: 'g7_hazir', adim: 'm7_masa.canta' },
         { t: 'Bir şeyler eksik kaldı.', to: 'g7d', set: 'g7_daginik' }] },

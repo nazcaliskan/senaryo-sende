@@ -61,12 +61,12 @@ export const bolum8 = {
 
     g8ara: { set: 'hastane', lines: [
       [N, 'Bekleme salonunda herkes sana bakıyor; kimse yardım etmiyor ama herkes bir şey biliyormuş gibi.']],
-      ipucu: 'Babaannen oturduğu yerin çevresine bırakır: ayağının dibindeki şeride, ıslak levhanın yanına, bir de ilan panosuna iğneyle.',
+      ipucu: 'Babaannen oturduğu yerin çevresine bırakır: duvardaki şeride, turuncu desenli zemine, bir de duvardaki yazılara iğneyle.',
       oyun: { tur: 'ara', soru: 'Babaannenin üç eşyasını bekleme salonunda bul.', gerek: 3, hak: 3, noktalar: [
-        { yer: 'serit', ad: 'Yerdeki şeritler', t: 'Sarı şeridin üstünde babaannenin gözlüğü duruyor. Camında bir parmak izi var, kaptanınki olsa gerek.' },
-        { yer: 'islak', ad: 'Islak zemin levhası', t: 'Levhanın dibinde ucu yassı bir terzi kalemi var. Elli yıldır aynı marka.' },
-        { yer: 'ilan', ad: 'Duvardaki ilan', t: 'İlan panosuna toplu iğneyle lila bir mendil tutturulmuş. Babaannen her yere iğne taşır.' },
-        { yer: 'saat', ad: 'Duvar saati', bos: true, t: 'Duvar saati dokuzu geçiyor. Babaannen birazdan bunu çizecek.' },
+        { yer: 'serit', ad: 'Mavi şerit', t: 'Duvardaki mavi şeridin üstünde babaannenin gözlüğü duruyor. Camında bir parmak izi var, kaptanınki olsa gerek.' },
+        { yer: 'islak', ad: 'Turuncu desenli zemin', t: 'Yerdeki turuncu desenin üstünde ucu yassı bir terzi kalemi var. Elli yıldır aynı marka.' },
+        { yer: 'ilan', ad: 'Duvardaki yazılar', t: 'Duvardaki yazıların arasına toplu iğneyle lila bir mendil tutturulmuş. Babaannen her yere iğne taşır.' },
+        { yer: 'saat', ad: 'Duvar paneli', bos: true, t: 'Paneldeki saat dokuzu geçiyor. Babaannen birazdan bunu çizecek.' },
         { yer: 'zemin', ad: 'Parlak zemin', bos: true, t: 'Zeminde Hasan Amca’nın bastonunun izleri var, bir de eski bir drahmi.' }],
         sonucMetni: { tamam: 'Gözlük, kalem, mendil. Babaannen üçünü kapının aralığından alıp göz kırpıyor.', eksik: 'Bir şey eksik. Babaannen “Olsun” diyor ama sesi bir terzinin sesi.' } },
       choices: [

@@ -99,7 +99,7 @@ export const bolum9 = {
     i1: { route: [['k9_gece_gir', 'i1g'], ['', 'i1d']] },
 
     i1g: { set: 'ofis', mood: 'gece', on: ['hakan', 'sarp', 'eda'], soru: 'Fotoğrafı çekiyor musun?', lines: [
-      [N, 'Yirmi üçüncü kat pizza ve yorgunluk kokuyor. Halıda bir parça peynir; biri basmış.'],
+      [N, 'Yirmi üçüncü kat pizza ve yorgunluk kokuyor. Fayansta bir parça peynir; biri basmış.'],
       [N, 'Hakan Bey seni görünce gülümsemesi yüzünde donup kalıyor. Sonra önlüğüne bakıyor.'],
       ['hakan', 'Sen mi? Ha... Kafe senin mi oldu? Hayırlı olsun. Koy şuraya.'],
       [N, 'Tepsiyi Hakan Bey’in masasına bırakırken ekranına bakıyorsun. Açık bir tablo: “Yıllık Prim Simülasyonu. Brüt.” En üst satırda onun adı.'],

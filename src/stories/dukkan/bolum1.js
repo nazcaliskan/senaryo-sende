@@ -63,12 +63,12 @@ export const bolum1 = {
       ipucu: 'Rıza Dayı’nın sistemi basit: makine çalışacak, çay demlenecek, emekli tostunun fiyatı tahtada duracak.',
       oyun: { tur: 'ara', soru: 'Tezgâhı Rıza Dayı’nın sistemine göre hazırla.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Tost makinesinin fişi tezgâhın altında, bir beze sarılı duruyor. Takıyorsun, makine homurdanarak ısınmaya başlıyor.' },
-          { yer: 'raf', ad: 'Kavanoz rafı', t: 'Çay kavanozunun üstünde Rıza Dayı’nın el yazısı var: “Rize. Karışık değil.” Semaveri dolduruyorsun.' },
-          { yer: 'menu', ad: 'Menü tahtası', t: 'Tahtanın köşesinde tebeşirle “Emekli tostu 30” yazıyor. Yazı silinmiş, üstünden yeniden geçiyorsun.' },
-          { yer: 'tabure', ad: 'Bar taburesi', bos: true, t: 'Tam oturacakken Rıza Dayı kapıdan sesleniyor: “Oturma, orası Sevgül’ün!”' },
-          { yer: 'tablo', ad: 'Küçük tablo', bos: true, t: 'Çerçevede bir lira ve altında “İlk kazanç, 1984” yazısı var. Bugün o lirayla peçete bile alınmıyor.' },
-          { yer: 'duvar', ad: 'Tuğla duvar', bos: true, t: 'Duvarda solmuş bir fotoğraf: genç Rıza ve aynı tost makinesi. Makine o zaman da eskiymiş.' }],
+          { yer: 'tezgah', ad: 'Gri sandalye', t: 'Tost makinesinin fişi gri sandalyenin üstünde, bir beze sarılı duruyor. Takıyorsun, makine homurdanarak ısınmaya başlıyor.' },
+          { yer: 'raf', ad: 'Asma kattaki masa', t: 'Asma kattaki masada bir çay kavanozu, üstünde Rıza Dayı’nın el yazısı: “Rize. Karışık değil.” Semaveri dolduruyorsun.' },
+          { yer: 'menu', ad: 'Askılıktaki tahta', t: 'Askılığa küçük bir kara tahta asılmış. Köşesinde tebeşirle “Emekli tostu 30” yazıyor. Yazı silinmiş, üstünden yeniden geçiyorsun.' },
+          { yer: 'tabure', ad: 'Kanepe', bos: true, t: 'Tam oturacakken Rıza Dayı kapıdan sesleniyor: “Oturma, orası Sevgül’ün!”' },
+          { yer: 'tablo', ad: 'Duvardaki fotoğraf', bos: true, t: 'Fotoğrafın çerçevesine bir lira iliştirilmiş, altında “İlk kazanç, 1984” yazıyor. Bugün o lirayla peçete bile alınmıyor.' },
+          { yer: 'duvar', ad: 'Beyaz duvar', bos: true, t: 'Beyaz duvara bantlanmış solmuş bir fotoğraf: genç Rıza ve aynı tost makinesi. Makine o zaman da eskiymiş.' }],
         sonucMetni: { tamam: 'Makine ısındı, çay demde, fiyat tahtada. Rıza Dayı taburesine dönüyor.', eksik: 'Rıza Dayı söylene söylene içeri girip eksikleri kendisi tamamlıyor.' } },
       choices: [
         { t: 'Tezgâhı Rıza Dayı’nın sistemine göre hazırladın.', to: 'a1', sonuc: 'tamam', adim: 'd1_kepenk.tezgah', guven: { riza: +1 } },

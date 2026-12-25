@@ -115,11 +115,11 @@ export const bolum7 = {
       ipucu: 'Sevgül Teyze listeyi göz önünde bir yere koyar. Tuncay kablosunu güneşte bırakmaz.',
       oyun: { tur: 'ara', soru: 'Festival hazırlığı: eksikleri bul.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'araba', ad: 'Brandalı araba', t: 'Brandanın altında Tuncay’ın kırmızı uzatma kablosu, kangal kangal. Üstünde “Tuncay’ındır, dokunma” yazan bir etiket.' },
-          { yer: 'pencere', ad: 'Karşı pencere', t: 'Sevgül Teyze’nin penceresinin kenarına sıkıştırılmış katlanmış bir kâğıt: davet listesi. Yüz kırk isim, hepsi el yazısı.' },
+          { yer: 'araba', ad: 'Park etmiş araba', t: 'Arabanın bagajında Tuncay’ın kırmızı uzatma kablosu, kangal kangal. Üstünde “Tuncay’ındır, dokunma” yazan bir etiket.' },
+          { yer: 'pencere', ad: 'Karşı balkon', t: 'Sevgül Teyze’nin balkonunda, demire sıkıştırılmış katlanmış bir kâğıt: davet listesi. Yüz kırk isim, hepsi el yazısı.' },
           { yer: 'kaldirim', ad: 'Kaldırım', t: 'Kaldırımın kenarında Melis’in bıraktığı bir koli. İçinde annenin bankasından kalma eski bir makbuz koçanı var.' },
-          { yer: 'rogar', ad: 'Rögar kapağı', bos: true, t: 'Rögar kapağının üstünde sokağın kedisi uyuyor. Festival onu ilgilendirmiyor.' },
-          { yer: 'golge', ad: 'Duvarın gölgesi', bos: true, t: 'Duvarın gölgesinde biri kepçe unutmuş. Tuncay’ın ikinci kepçesi. Ona söylemiyorsun.' }],
+          { yer: 'rogar', ad: 'Yerdeki gazete', bos: true, t: 'Yere serilmiş gazetenin üstünde sokağın kedisi uyuyor. Festival onu ilgilendirmiyor.' },
+          { yer: 'golge', ad: 'Kepenkler', bos: true, t: 'İnik kepengin önünde biri kepçe unutmuş. Tuncay’ın ikinci kepçesi. Ona söylemiyorsun.' }],
         sonucMetni: { tamam: 'Kablo, liste, koçan. Albay tahtaya üç tik atıyor: “Harekât hazır.”', eksik: 'Albay eksikleri kendi bulup söyleniyor: “Sivil.”' } },
       choices: [
         { t: 'Festival hazırlığını tamamladın.', to: 'g2', sonuc: 'tamam', adim: 'd7_gun.hazirlik', guven: { mahalle: +1 } },

@@ -233,11 +233,11 @@ export const bolum8 = {
       ipucu: 'Gaz şirketinin vanalarında bir mühür olur. Mührün yanında da hep bir iz kalır.',
       oyun: { tur: 'ara', soru: 'Gaz vanasına kim dokundu? İzi bul.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Vananın üstündeki gaz şirketi mührü kesilmiş ve yeniden yapıştırılmış. Yapıştırıcı daha kurumamış.' },
-          { yer: 'duvar', ad: 'Tuğla duvar', t: 'Tuğla duvardaki havalandırma deliğinden arka avluya bakılıyor. Vanaya dışarıdan, avludan bir uzun maşayla ulaşılabiliyor; duvarda taze çizikler var.' },
-          { yer: 'raf', ad: 'Kavanoz rafı', bos: true, t: 'Kavanozların arasında yedek bir çakmak. Gaz yoksa çakmak da bir işe yaramıyor.' },
-          { yer: 'menu', ad: 'Menü tahtası', bos: true, t: 'Tahtada Melis’in dünkü rakamı. Biri gece altına bir şey eklememiş, şükür.' },
-          { yer: 'tabure', ad: 'Bar taburesi', bos: true, t: 'Taburenin altında Rıza Dayı’nın dün geceden kalan terliği. Taksiye tek ayakla binmiş.' }],
+          { yer: 'tezgah', ad: 'Gri sandalyenin arkası', t: 'Gri sandalyenin arkasından geçen gaz borusu tezgâhın altındaki vanaya iniyor. Vananın mührü kesilmiş ve yeniden yapıştırılmış. Yapıştırıcı daha kurumamış.' },
+          { yer: 'duvar', ad: 'Beyaz duvar', t: 'Beyaz duvardaki havalandırma deliğinden arka avluya bakılıyor. Vanaya dışarıdan, avludan bir uzun maşayla ulaşılabiliyor; duvarda taze çizikler var.' },
+          { yer: 'raf', ad: 'Asma kattaki masa', bos: true, t: 'Asma kattaki masada yedek bir çakmak. Gaz yoksa çakmak da bir işe yaramıyor.' },
+          { yer: 'menu', ad: 'Askılık', bos: true, t: 'Askılıktaki kara tahtada Melis’in dünkü rakamı. Biri gece altına bir şey eklememiş, şükür.' },
+          { yer: 'tabure', ad: 'Kanepe', bos: true, t: 'Kanepenin altında Rıza Dayı’nın dün geceden kalan terliği. Taksiye tek ayakla binmiş.' }],
         sonucMetni: { tamam: 'Kesik bir mühür ve avludan uzanan bir iz. Biri bu vanaya dışarıdan, gece dokundu.', eksik: 'Vanayı açıyorsun ve çay demleniyor. Ama mühre dikkatle bakmadın.' } },
       choices: [
         { t: 'Kesik mührü buldun.', to: 'h3b', sonuc: 'tamam', delil: 'vana', adim: 'd8_isik.vana', set: 'g8_muhur' },

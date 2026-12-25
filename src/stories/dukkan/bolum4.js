@@ -267,11 +267,11 @@ export const bolum4 = {
       ipucu: 'Fotoğraftaki fare tezgâhın altındaydı, tuğlanın dibinde. Ama fareyi bir yere bırakmak için önce bir yer hazırlamak gerekir.',
       oyun: { tur: 'ara', soru: 'Denetimden önce dükkânı tara.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Tezgâhın en dibinde, poşete sarılı turuncu plastik bir fare kapanı var. İçinde bir parça peynir; kaşar bile değil, beyaz peynir.' },
-          { yer: 'duvar', ad: 'Tuğla duvar', t: 'Fotoğraftaki tuğlanın dibinde yeni sıvanmış küçük bir delik var. Sıva daha kurumamış, parmağın iz bırakıyor.' },
-          { yer: 'raf', ad: 'Kavanoz rafı', bos: true, t: 'Kavanozların arkasında kırk yıllık bir lokum kutusu. İçinde fare yok, sadece Nuri Bey’in lokumları.' },
-          { yer: 'menu', ad: 'Menü tahtası', bos: true, t: 'Tahtanın arkasında kırk yılın tebeşir tozu birikmiş. Fare yok ama sabah denetçi hapşırabilir; siliyorsun.' },
-          { yer: 'tabure', ad: 'Bar taburesi', bos: true, t: 'Taburenin altında Sevgül Teyze’nin unuttuğu gözlük kılıfı. Sabah sorar, kenara koyuyorsun.' }],
+          { yer: 'tezgah', ad: 'Gri sandalyenin altı', t: 'Gri sandalyenin altında, poşete sarılı turuncu plastik bir fare kapanı var. İçinde bir parça peynir; kaşar bile değil, beyaz peynir.' },
+          { yer: 'duvar', ad: 'Duvarın dibi', t: 'Beyaz duvarın dibinde, fotoğraftaki tuğlanın yanında yeni sıvanmış küçük bir delik var. Sıva daha kurumamış, parmağın iz bırakıyor.' },
+          { yer: 'raf', ad: 'Asma kattaki masa', bos: true, t: 'Asma kattaki masada kırk yıllık bir lokum kutusu. İçinde fare yok, sadece Nuri Bey’in lokumları.' },
+          { yer: 'menu', ad: 'Askılık', bos: true, t: 'Askılığın tepesinde kırk yılın tozu birikmiş. Fare yok ama sabah denetçi hapşırabilir; siliyorsun.' },
+          { yer: 'tabure', ad: 'Kanepe', bos: true, t: 'Kanepenin minderleri arasında Sevgül Teyze’nin unuttuğu gözlük kılıfı. Sabah sorar, kenara koyuyorsun.' }],
         sonucMetni: { tamam: 'Turuncu kapan ve taze sıva. Biri bu dükkânda fareye yer hazırlamış.', eksik: 'Dükkân parlıyor ama içinde bir şey sana rahat vermiyor.' } },
       choices: [
         { t: 'Dükkânda bir tuzak buldun.', to: 'g4ara_iyi', sonuc: 'tamam', set: 'g4_tuzak', adim: 'd4_teklif.tuzak' },

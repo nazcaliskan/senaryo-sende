@@ -165,12 +165,12 @@ export const bolum5 = {
       [N, 'Bozkurt’u bir duvarın dibine çekiyorsun. Cip Turan Amca’nın; meydanda bekliyor.'],
       [N, 'Turan Amca camı indirmiş, birini bekler gibi etrafa bakıyor. Nikâhı biliyor.', 'k4_turan_birak'],
       ['baba', 'Annem gizli dedi, değil mi? Bu köyde gizli bir şey kaldıysa bak bakalım.']],
-      ipucu: 'Köyde bir haberi önce çocuklar yazar, yere. Bir hazırlığı ise büyükler örter, brandayla.',
+      ipucu: 'Köyde bir haberi önce çocuklar yazar, yere. Bir hazırlığı ise büyükler saklar, bir arabanın bagajına.',
       oyun: { tur: 'ara', soru: 'Turan Amca görmeden nikâhın izlerini gizle.', gerek: 2, hak: 2, noktalar: [
-        { yer: 'rogar', ad: 'Rögar kapağı', t: 'Rögarın üstüne tebeşirle kocaman bir ok çizilmiş: “NİKÂH, KOCAZEYTİN.” Ayakkabınla siliyorsun.' },
-        { yer: 'araba', ad: 'Brandalı araba', t: 'Brandanın altında kırk sandalye var. Birine “Nebahat ve Hüsnü” yazılı bir kurdele bağlanmış. Kurdeleyi içeri sokuyorsun.' },
-        { yer: 'golge', ad: 'Duvarın gölgesi', bos: true, t: 'Gölgede bir kedi ile bir tavuk aynı serinliği paylaşıyor.' },
-        { yer: 'pencere', ad: 'Karşı pencere', bos: true, t: 'Pencereden bir teyze sana bakıyor. Perdeyi kapatıyor, aralığından bakmaya devam ediyor.' },
+        { yer: 'rogar', ad: 'Yerdeki gazete', t: 'Yerdeki gazetenin üstüne keçeliyle kocaman bir ok çizilmiş: “NİKÂH, KOCAZEYTİN.” Gazeteyi ters çevirip üstüne basıyorsun.' },
+        { yer: 'araba', ad: 'Park etmiş araba', t: 'Arabanın bagajı aralık; içinde kırk katlanır sandalye var. Birine “Nebahat ve Hüsnü” yazılı bir kurdele bağlanmış. Kurdeleyi içeri sokup bagajı kapatıyorsun.' },
+        { yer: 'golge', ad: 'Kepenkler', bos: true, t: 'İnik kepengin önünde bir kedi ile bir tavuk aynı gölgeyi paylaşıyor.' },
+        { yer: 'pencere', ad: 'Karşı balkon', bos: true, t: 'Karşı balkondan bir teyze sana bakıyor. İçeri giriyor, perdenin aralığından bakmaya devam ediyor.' },
         { yer: 'kaldirim', ad: 'Kaldırım', bos: true, t: 'Kaldırımda zeytin çekirdekleri var. Biri buradan tükürerek geçmiş.' }],
         sonucMetni: { tamam: 'Tebeşir silik, kurdele brandanın altında. Turan Amca’nın cipi meydandan geçiyor, durmuyor.', eksik: 'Turan Amca’nın cipi rögarın üstünden geçerken yavaşlıyor.' } },
       choices: [
@@ -198,7 +198,7 @@ export const bolum5 = {
       [N, 'Nehir babana da başıyla selam veriyor. Baban ona tepeden tırnağa bakıyor, sonra traktöre.'],
       ['baba', 'Muhtar sen misin? Bu kadar genç?'],
       ['nehir', 'Yirmi dokuz. Köyde benden genç bir tek koyunlar var. İçeri gelin, size bir şey göstereceğim.'],
-      [N, 'Rögardaki tebeşir silinmemiş. Nehir oka bakıp yüzünü buruşturuyor: “Çocuklar. Turan Bey görmüştür.”', 'g5_iz_kaldi']],
+      [N, 'Yerdeki gazetedeki ok hâlâ orada. Nehir oka bakıp yüzünü buruşturuyor: “Çocuklar. Turan Bey görmüştür.”', 'g5_iz_kaldi']],
       next: 'e3b' },
 
     e3b: { set: 'kafe', on: ['nehir'], lines: [

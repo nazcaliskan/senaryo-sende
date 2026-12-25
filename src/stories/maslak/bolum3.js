@@ -80,7 +80,7 @@ export const bolum3 = {
 
     c2a: { set: 'kafe', on: ['deniz', 'yusuf'], soru: 'Deniz’in fikrine ne diyorsun?', lines: [
       [N, 'Perşembe öğlen. Deniz Ataşehir’deki ofisinden çıkıp Maslak’a gelmiş, salonun sözleşmesini çantasında getirmiş.'],
-      [N, 'Sıfırıncı Kat’a girer girmez duruyor. Tavana, tuğla duvara, yedi dakika geri kalan saate bakıyor.'],
+      [N, 'Sıfırıncı Kat’a girer girmez duruyor. Tavana, beyaz duvarlara, yedi dakika geri kalan saate bakıyor.'],
       ['deniz', 'Burası çok iyi olabilir. Şu duvarı açık bıraksan, şuraya bir tezgâh uzatsan... Kim işletiyor burayı?'],
       ['yusuf', 'Ben işletiyorum. Ama dükkân dayımın. Dayım da satmak istiyor, o yüzden çok uzatmayın.'],
       [N, 'Deniz çantasından kalemini çıkarıyor ve bir peçetenin arkasına kafenin planını çizmeye başlıyor. İç mimardır; boş bir duvar gördü mü dayanamaz.'],

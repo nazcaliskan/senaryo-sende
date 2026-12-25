@@ -307,13 +307,13 @@ export const bolum4 = {
     g4ara: { set: 'ev', mood: 'gece', lines: [
       [N, 'Gece herkes bir odaya dağılıyor. Sana kaptanın balkona açılan odası düşüyor.'],
       [N, 'Ev uyuyor ama oda uyumuyor. Elli dokuz yıllık bir hikâyenin bir parçası bu duvarlarda olmalı.']],
-      ipucu: 'Bir denizci hatırasını rüzgârın girdiği yere asar. Bir âşığın hatırası ise başının üstünde durur.',
+      ipucu: 'Bir denizci hatırasını duvara asar. Bir âşığın hatırası ise başının üstünde durur.',
       oyun: { tur: 'ara', soru: 'Baban gelmeden kaptanın odasına bak.', gerek: 2, hak: 2, noktalar: [
-        { yer: 'perde', ad: 'Tül perde', t: 'Perdenin kıvrımına iğneyle tutturulmuş kuru bir papatya var. Sapındaki etikette “14 Mart” yazıyor, yıl yok.' },
-        { yer: 'balkon_kapi', ad: 'Balkon kapısı', t: 'Kapının arkasındaki çivide bir kaptan şapkası asılı. Astarın altında lila bir hırka düğmesi var.' },
-        { yer: 'korkuluk', ad: 'Balkon korkuluğu', bos: true, t: 'Korkulukta bir martı uyuyor. Seni görünce bir gözünü açıyor ve yine kapatıyor.' },
-        { yer: 'gunes', ad: 'Parke', bos: true, t: 'Parkede ay ışığı var, bir de vapur maketinden düşmüş minicik bir can simidi.' },
-        { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının altında bir tavla zarı buluyorsun. Altı gelmiş. Babaannen tavlada hile yapmaz, ama zar saklar mı?' }],
+        { yer: 'perde', ad: 'Tuğla duvar', t: 'Tuğlaların arasına iğneyle kuru bir papatya tutturulmuş. Sapındaki etikette “14 Mart” yazıyor, yıl yok.' },
+        { yer: 'balkon_kapi', ad: 'Davlumbaz', t: 'Davlumbazın kancasında bir kaptan şapkası asılı. Astarın altında lila bir hırka düğmesi var.' },
+        { yer: 'korkuluk', ad: 'Asılı spatula', bos: true, t: 'Duvardaki çubukta bir spatula ile iki tutacak asılı. Kaptan yemek yapmıyor belli; hepsinin etiketi hâlâ üstünde.' },
+        { yer: 'gunes', ad: 'Ocaktaki tencere', bos: true, t: 'Tencerenin içinde vapur maketinden düşmüş minicik bir can simidi var. Yemek yok.' },
+        { yer: 'hali', ad: 'Mutfak adası', bos: true, t: 'Adanın üstünde bir tavla zarı buluyorsun. Altı gelmiş. Babaannen tavlada hile yapmaz, ama zar saklar mı?' }],
         sonucMetni: { tamam: 'Papatyayı perdede, düğmeyi şapkada bırakıyorsun. Kapı çalıyor.', eksik: 'Kapı çalıyor. Oda hâlâ sırrını saklıyor.' } },
       choices: [
         { t: 'Kaptanın odasında elli dokuz yılın izini buldun.', to: 'd7', sonuc: 'tamam', set: 'g4_papatya', adim: 'r4_cunda.oda' },

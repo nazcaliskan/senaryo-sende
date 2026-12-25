@@ -41,13 +41,13 @@ export const bolum7 = {
 
     g7ara: { set: 'ev', mood: 'safak', lines: [
       [N, 'Babaannen eşyalarını güneşten, rüzgârdan ve çocuklardan saklar. Evde üç yer var.']],
-      ipucu: 'Babaannen eşyayı güneşten, rüzgârdan ve çocuklardan saklar. Perdenin arkası, balkon saksısının dibi, güneşin vurduğu yer.',
+      ipucu: 'Babaannen eşyayı çocuklardan saklar: tuğla duvarın dibine, saksının yanına, bir de tencerenin içine.',
       oyun: { tur: 'ara', soru: 'Babaannenin üç bayram eşyasını bul.', gerek: 3, hak: 3, noktalar: [
-        { yer: 'perde', ad: 'Tül perde', t: 'Perdenin arkasında, pervazda bir limon kolonyası duruyor. Babaannen elli yıldır başka koku tanımıyor.' },
-        { yer: 'saksi', ad: 'Balkondaki saksı', t: 'Saksının dibinde bir mendil bohçası var. İçinde katlanmış harçlıklar, her birinin üstünde bir çocuğun adı yazılı.' },
-        { yer: 'gunes', ad: 'Güneşli parke', t: 'Güneşin vurduğu yerde bir kâse akide şekeri duruyor. Şekerler güneşte yumuşamış, birbirine yapışmış.' },
-        { yer: 'balkon_kapi', ad: 'Balkon kapısı', bos: true, t: 'Balkon kapısının arkasında Hüsnü’nün kasketi asılı. Bayram eşyası değil, ama kaptan onu da arıyordu.' },
-        { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda dünkü elektrik kesintisinden kalma bir mum damlası var. Kazınmıyor.' }],
+        { yer: 'perde', ad: 'Tuğla duvar', t: 'Tuğla duvarın dibinde, tezgâhın köşesinde bir limon kolonyası duruyor. Babaannen elli yıldır başka koku tanımıyor.' },
+        { yer: 'saksi', ad: 'Saksı', t: 'Saksının dibinde bir mendil bohçası var. İçinde katlanmış harçlıklar, her birinin üstünde bir çocuğun adı yazılı.' },
+        { yer: 'gunes', ad: 'Ocaktaki tencere', t: 'Tencerenin içinde bir kâse akide şekeri saklı. Ocağın sıcağında yumuşamış, birbirine yapışmışlar.' },
+        { yer: 'balkon_kapi', ad: 'Davlumbaz', bos: true, t: 'Davlumbazın kancasında Hüsnü’nün kasketi asılı. Bayram eşyası değil, ama kaptan onu da arıyordu.' },
+        { yer: 'hali', ad: 'Mutfak adası', bos: true, t: 'Adanın üstünde dünkü elektrik kesintisinden kalma bir mum damlası var. Kazınmıyor.' }],
         sonucMetni: { tamam: 'Kolonya, harçlık, şeker. Babaannen üçünü sedirin yanına diziyor: “Bayram geldi.”', eksik: 'Bir şey eksik. Babaannen “Olsun” diyor ama gözü perdede kalıyor.' } },
       choices: [
         { t: 'Bayram eşyaları bulundu.', to: 'g0b', sonuc: 'tamam', set: 'g7_bayram_hazir', adim: 'r7_canta.bayram' },
