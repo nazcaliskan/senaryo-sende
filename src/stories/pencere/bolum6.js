@@ -31,10 +31,38 @@ export const cast = {
   lale: { ad: 'Lale', renk: 0x8a2a4a, sac: 0xb0502a, ek: ['uzun', 'ceket'] }
 };
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g6soguk (gece yarısı Telve’de bir itiraf); görev p6_aralik, yan p6_yan.
+//   f1 süreli karar (10 sn, varsayılan aras_kirgin).
+//   f2 bölündü -> g6kanit (kanıt): Lale’ye ipin gerçek olduğunu göster (teneke kutudaki not, dört nota her yolda doğru) -> g6_lale_kabul / g6_lale_israr (f5’te çekim) -> f2k (f2’nin kararı)
+//   f6 bölündü -> g6sira (sıra, iş adımları): annen ve Nermin Hanım’ın karışık ayva tatlısı tarifi -> g6_ayva_dogru / g6_ayva_karisik (f7’de sofrada) -> f6b (f6’nın kararı)
+//   f7 bölündü -> g6ara (ara, kafe plakası): gece yarısından önce Deniz’in istediklerini bul -> g6_telve_hazir / g6_telve_eksik (f9’da) -> f7b (f7’nin kararı)
+//   Uzun konuşma: f9. Monologlar anlatıcı vuruşlarıyla bölündü.
 export const bolum6 = {
-  start: 'f1',
+  start: 'g6soguk',
+  onceki: [
+    ['Kasımın son gecesi Telve’nin televizyonunda banka reklamı: Müzik Aras Yalın, söyleyen Lale.'],
+    ['Aras’a yazdın: “Satma. O şarkı bir pencerenin.”', 'sarki_satma'],
+    ['Aras’a yazdın: “O şarkı senin. Deden senin.”', 'sarki_senin'],
+    ['Aras’a dört notayı hediye ettin.', 'nota_hediye'],
+    ['Annen Eskişehir’e döndü.', 'anne_git'],
+    ['Çatıda annen babanın son mektubunu gösterdi: tek kelime, “Geliyorum.”']],
+  gorevler: [
+    { id: 'p6_aralik', ad: 'Susan pencere', alt: 'Şarkın her yerde çalıyor, pencere susuyor. Yılbaşına kadar bina, Aras ve sen bir cevap arıyorsunuz.',
+      adimlar: [{ id: 'aras', ad: 'Aras’ın zarfına cevap ver' }, { id: 'lale', ad: 'Lale’ye ipi göster' }, { id: 'dosya', ad: 'Mavi dosyaya karar ver' },
+        { id: 'ayva', ad: 'Ayva tatlısını sırayla yap' }, { id: 'telve', ad: 'Telve’yi gece yarısına hazırla' }], gerek: 3,
+      odul: { set: 'p6_aralik', guven: { aras: +1 }, not: 'Karşı pencerede lamba bir, bir, bir yandı. Sonra uzun bir kere: yeni bir işaret.' } },
+    { id: 'p6_yan', ad: 'Yılbaşı hediyeleri', yan: true, alt: 'Üç paket, bir çerçeve, bir eşik. Kime ne vereceksin?',
+      adimlar: [{ id: 'defne', ad: 'Eşikteki Defne’ye cevap ver' }, { id: 'hediye', ad: 'Çerçeveyi birine ayır' }], gerek: 2,
+      odul: { not: 'Remzi bakkalın camına yılbaşı süsü yerine sarı bir mandal astı. Kimse nedenini sormadı.' } }],
   nodes: {
-    f1: { set: 'apartman', mood: 'apartman', bolum: 'Bölüm 6 · Susan Pencere', on: [], lines: [
+    g6soguk: { set: 'kafe', mood: 'gergin', soguk: true, lines: [
+      [N, 'Yılbaşı gecesi. Bir kafede bütün bir sokak. Gece yarısını yeni geçmiş.'],
+      [N, 'Kırk bir yıllık bir yönetici ayağa kalkıyor. Elinde bir gümüş zil, sesi titremiyor.'],
+      [N, 'Kapının yanında beyaz şapkalı bir adam, yüzünü denize çevirmiş.'],
+      [N, 'Bundan önce bir ay var. Aralık. Bir şarkı her yerde çalıyor.']],
+      next: 'f1' },
+
+    f1: { set: 'apartman', mood: 'apartman', bolum: 'Bölüm 6 · Susan Pencere', on: [], sure: 10, lines: [
       [N, 'Aralık. Şarkın her yerde: vapurda, markette, taksi radyosunda.'],
       [N, 'Hani o iki pencere arasındaki şarkı? Artık banka reklamı.'],
       [N, 'Olay şu: Aras dedesinin ameliyat parası için şarkıyı sattı. Lale söylüyor, banka çalıyor, bütün şehir ıslıkla çalıyor.'],
@@ -61,9 +89,9 @@ export const bolum6 = {
       [N, 'Tik, tak. Napıyosun?']],
       ipucu: 'Aras sana kızmanı istedi; belki de istemedi. Ona verdiğin cevap, bu kışı iki pencere arasında nasıl geçireceğinizi belirleyecek.',
       choices: [
-        { t: 'Lambanı üç kere yak. Sonra bir not yaz: “Kızmıyorum. Deden iki adım attı. Bu benim de şarkım.”', to: 'f2', set: 'aras_affet', guven: { aras: +1 } },
-        { t: 'Perdeni çek. Cevap yazma. Kırgınlık da bir cevaptır.', to: 'f2', set: 'aras_kirgin', guven: { aras: -1, deniz: +1 } },
-        { t: 'Kâğıt yazma. Karşıya geç ve kapısını çal. Yüzüne söylesin.', to: 'f2', set: 'aras_yuz', guven: { aras: +1, nermin: +1 } }] },
+        { t: 'Lambanı üç kere yak. Sonra bir not yaz: “Kızmıyorum. Deden iki adım attı. Bu benim de şarkım.”', to: 'f2', set: 'aras_affet', adim: 'p6_aralik.aras', guven: { aras: +1 } },
+        { t: 'Perdeni çek. Cevap yazma. Kırgınlık da bir cevaptır.', to: 'f2', set: 'aras_kirgin', adim: 'p6_aralik.aras', varsayilan: true, guven: { aras: -1, deniz: +1 } },
+        { t: 'Kâğıt yazma. Karşıya geç ve kapısını çal. Yüzüne söylesin.', to: 'f2', set: 'aras_yuz', adim: 'p6_aralik.aras', guven: { aras: +1, nermin: +1 } }] },
 
     f2: { set: 'oda', mood: 'oda', bolum: 'Cihangir · Kayıt stüdyosu', on: ['lale', 'aras?aras_yuz'], lines: [
       [N, 'Lambanı üç kere yakıyorsun. Karşıda metronom bir an duruyor, sonra perdenin ardından bir lamba üç kere yanıyor.', 'aras_affet'],
@@ -94,6 +122,7 @@ export const bolum6 = {
       ['lale', 'Banka reklamı çok sevdi. O kadar sevdi ki ikinci bölümü istiyor.'],
       ['lale', 'Yılbaşı için. Bu sefer gerçek sokakta.'],
       ['lale', 'Gerçek iki pencere, gerçek ip, gerçek mandal.'],
+      [N, 'Lale bakır saçını ensesinde topluyor.'],
       ['lale', 'Senin pencerende. Yedi numarada.'],
       ['lale', 'Aras’ın penceresinin karşısında.'],
       [N, 'Ekrandaki dalga duruyor. Lale bir tuşa basınca dalga yeniden akıyor ve hoparlörden o ezgi geliyor.'],
@@ -105,6 +134,7 @@ export const bolum6 = {
       ['lale', 'Biliyor musun, on yıl önce bu adamla aynı stüdyodaydık. Her gece.'],
       ['lale', 'Şarkı yazdık, kavga ettik, bir kere bir otobüs durağında öpüştük. Yağmur yağıyordu, gülmekten bitti.'],
       ['lale', 'Ama bana hiç şarkı yazmadı. Bir kere bile.'],
+      [N, 'Lale tırnağıyla fincanın kenarına vuruyor.'],
       ['lale', 'Hep o pencereye yazdı. Ben de bir gün kalkıp İstanbul’a gittim, o kaldı.'],
       ['lale', 'Şimdi o pencerenin karşısında sen varsın.'],
       [N, 'Aras kapının yanında gözlerini yere dikmiş. Lale’nin her kelimesini bildiği yüzünden belli.', 'aras_yuz'],
@@ -115,6 +145,24 @@ export const bolum6 = {
       [N, 'Sana bir rakibe duyulan türden bir saygıyla bakıyor.', 'lale_kapi'],
       [N, 'Lale’yi Aras’ın kapısına sen götürmüştün ve Lale bunu unutmuyor: “Kapıyı açtığın için teşekkür ederim.”', 'lale_tanistir'],
       [N, 'Teşekkürün içinde bir iğne var mı, bilemiyorsun.', 'lale_tanistir'],
+      ['lale', 'Yine de soracağım. O ip bir reklam dekoru değil mi artık? Gerçekse göster. Değilse stüdyoya kurarız, kimse fark etmez.']],
+      next: 'g6kanit' },
+
+    // Mini oyun (kanıt): Lale’ye ipin gerçek olduğunu göster. Not ve dört nota her yolda elde.
+    g6kanit: { set: 'oda', mood: 'oda', on: ['lale', 'aras?aras_yuz'], lines: [
+      [N, 'Lale piyanonun kapağına yaslanıyor. Tozun üstündeki iki harf, A ve L, kolunun altında kalıyor.']],
+      ipucu: 'Lale on yıl önceki bir durağı biliyor ama on bir yaşındaki bir yazı bilmiyor. O yazdan kalanı göster.',
+      oyun: { tur: 'kanit', kim: 'lale', soru: 'Lale’ye ne gösteriyorsun?', esyalar: [
+        { id: 'not', ad: 'Teneke kutudaki not', t: 'On bir yaşındaki yazından. İmza: “Karşıdan.”', sonuc: 'dogru', tepki: 'Lale notu okuyor. İmzaya bakınca piyanodaki iki harfe bakıyor. “Karşıdan” diyor. “Bana hiç böyle imza atmadı.”' },
+        { id: 'nota', ad: 'Dört nota', t: 'Kutudan çıkan dört nota. Mi, re, do, sonra yine mi.', sonuc: 'dogru', tepki: 'Lale piyanoya dönüp dört notayı basıyor. Mi, re, do, mi. Duruyor. “Gerisini o pencere biliyor” diyor.' },
+        { id: 'form', ad: 'Bankanın izin formu', t: 'Yedi numara, kiracı, bir imza yeri.', sonuc: 'yanlis', tepki: 'Formu Lale’ye geri uzatıyorsun. “Bunu ben getirdim” diyor. “Bana kendi kâğıdımı gösterme.”' },
+        { id: 'aras', ad: 'Aras', if: 'aras_yuz', t: 'Kapının yanında, gözleri yerde.', sonuc: 'komik', tepki: 'Aras’ı gösteriyorsun. Aras bir adım geri çekiliyor. Lale gülüyor: “O kanıt değil, sanık.”' }],
+        sonucMetni: { dogru: 'Lale stüdyo planının yazılı olduğu kâğıdı katlayıp çöpe atıyor. İsabet ettiremiyor.', yanlis: 'Lale stüdyo planını masada açık bırakıyor. Yedek her zaman lazım.', komik: 'Lale hâlâ gülüyor. Stüdyo planı masada açık.' } },
+      choices: [
+        { t: 'Lale ipin gerçek olduğunu gördü.', to: 'f2k', sonuc: 'dogru', set: 'g6_lale_kabul', adim: 'p6_aralik.lale' },
+        { t: 'Lale stüdyo planından vazgeçmedi.', to: 'f2k', set: 'g6_lale_israr' }] },
+
+    f2k: { set: 'oda', mood: 'oda', on: ['lale', 'aras?aras_yuz'], lines: [
       [N, 'Lale bir kalem uzatıyor. Önünde bir izin formu var: yedi numara, kiracı, bir imza yeri.'],
       ['lale', 'İstersen imzala. İstemezsen başka bir sokak buluruz.'],
       ['lale', 'Ama başka bir sokakta o ip yok. O ip olmadan bu reklam bir yalan.']],
@@ -159,6 +207,7 @@ export const bolum6 = {
       ['deniz', 'Yılbaşı gecesi burada. Bütün sokak.'],
       ['deniz', 'Nermin Hanım istedi, Hüsnü Ağabey istedi, ikizler istedi. Ben de hayır demedim.'],
       ['deniz', 'Belki son yılbaşı. Bina ne olacak bilinmez.'],
+      [N, 'Deniz saçındaki tebeşir tozunu silkeliyor.'],
       ['deniz', 'Bari güzel olsun.'],
       [N, 'Deniz bunu söylerken tavana, senin tavanının altına, ilk gece su sızdırdığın lekeye bakıyor. Leke hâlâ orada.'],
       [N, 'Deniz üstünü boyatmamış, bir hatıra gibi bırakmış.'],
@@ -175,6 +224,7 @@ export const bolum6 = {
       ['deniz', 'Bir şey soracağım. Yılbaşı gecesi tezgâh kalabalık olacak.'],
       ['deniz', 'Kerem bir yere kadar, sonra Karaköy’de kendi partisine gidecek.'],
       ['deniz', 'Saat on ikide tezgâhın arkasında biri lazım. Biri.'],
+      [N, 'Deniz bir an susuyor, tırnağıyla bardağın kenarına vuruyor.'],
       ['deniz', 'Kahve dökmeyen biri. Tahtayı yamuk yazmayan biri.'],
       ['deniz', 'Yani sen değil.'],
       [N, 'Deniz bunu sana bakmadan, fincanları kurularken söylüyor. Ama fincanı çok uzun ve çok dikkatle kuruluyor.'],
@@ -188,6 +238,9 @@ export const bolum6 = {
         { t: 'İkisine de söz verme: “Yılbaşı gecesi kalbim nereye giderse.”', to: 'f4', set: 'yb_bos', guven: { aras: +1 } }] },
 
     f4: { set: 'sokak', mood: 'sokak', bolum: 'Yokuş · Aralık akşamüstü', on: ['ege', 'nermin'], delil: 'vekalet', lines: [
+      [N, 'Ege bir aydır her sabah yukarı çıkıp beş dakikada duş alıyor. Kronometre mutfak tezgâhında, onun için duruyor.', 'g5_ege_dus'],
+      [N, 'Ege bir aydır sabahları Telve’de ısınıyor. Deniz ona battaniye yerine önlük vermeye başlamış.', 'g5_ege_telve'],
+      [N, 'Ege’nin kombisi sonunda tamir oldu. Usta üç kere geldi, Ege üç kere çay ısmarladı.', 'g5_ege_kombi'],
       [N, 'Deniz bezi bırakıyor. Yüzü bir an aydınlanıyor, sonra hemen ciddileşiyor: “Yamuk yazarsan tahtaya adını yazarım.”', 'yb_deniz'],
       [N, 'Fırının başında Kerem gülümsüyor. Anlamış.', 'yb_deniz'],
       [N, 'Mesajı gönderiyorsun. Deniz başını kaldırmıyor.', 'yb_ege'],
@@ -199,6 +252,7 @@ export const bolum6 = {
       ['ege', 'Kâmil Bey’le ikinci görüşmeyi yaptık. Yedi numaranın sahibi.'],
       ['ege', 'Defne hâlâ dairesini almaya çalışıyor. Kâmil Bey hâlâ kiracım ne derse o diyor.'],
       ['ege', 'Ama bir şey söyledi. Belki söylememesi gereken bir şey.'],
+      [N, 'Ege çakıl taşını parmaklarının arasında çeviriyor.'],
       ['ege', 'Yıllar önce, Almanya’ya taşınırken, bütün işleri için birine vekâlet vermiş. Tapu, kira, vergi, belediye.'],
       ['ege', 'Hepsi.'],
       ['ege', 'Nermin Hanım’a.'],
@@ -209,6 +263,7 @@ export const bolum6 = {
       ['ege', 'Nermin Hanım yedi numara adına belediyeye gidebilirdi. Kimse ona neden diye sormazdı.'],
       ['ege', 'Kırk yıldır o masaya giden kadın o.'],
       ['ege', 'Bunu kimseye söylemedim. Defne’ye bile.'],
+      [N, 'Ege gözlüğünü çıkarıyor, takmıyor.'],
       ['ege', 'Önce sana.'],
       [N, 'Yokuşun başında Nermin Hanım görünüyor. Kucağında Paşa, kolunda bir file, filede bir paket şehriye ve yılbaşı için bir kutu lokum.'],
       [N, 'Sizi görünce el sallıyor.'],
@@ -227,6 +282,7 @@ export const bolum6 = {
       ['nermin', 'Mimar Bey, yılbaşı gecesi Telve’de misiniz? İki numara da bu binanın bir parçası artık.'],
       ['nermin', 'Tabağınızı getirin. Boş tabakla gelen sofradan aç kalkar.'],
       ['nermin', 'Sen de, {kh}. Annen geliyor, biliyorum.'],
+      [N, 'Nermin Hanım gözlüğünün üstünden bakıyor.'],
       ['nermin', 'Annenle ben bir lokum meselesini konuşacağız. Otuz yıllık bir mesele.'],
       [N, 'Nermin Hanım geçip gidiyor ve kapısının önündeki “Sil” yazan paspasa basmadan, üstünden atlayarak içeri giriyor.'],
       [N, 'Paspası yıpratmamak için hep böyle yapar.'],
@@ -234,9 +290,9 @@ export const bolum6 = {
       [N, 'Napıyosun?']],
       ipucu: 'Elinde bir kâğıt var ve bir kadının kırk yılı. Kâğıdı nereye götürürsen, o kırk yılı da oraya götürmüş olacaksın.',
       choices: [
-        { t: 'Nermin Hanım’ın kapısını çal ve dosyayı ona göster: “Bunu sizden duymak istiyorum.”', to: 'f5', set: 'nermin_sorgu', guven: { nermin: -1, ege: +1 } },
-        { t: 'Dosyayı kapat ve cebine koy: “Bunu şimdilik ikimiz biliyoruz. Yılbaşından sonra.”', to: 'f5', set: 'vekalet_sakla', guven: { ege: +1 } },
-        { t: 'Dosyayı Ege’ye geri ver: “Bırak, Ege. Bir vekâlet bir suç değil. O kadın bu binanın kalbi.”', to: 'f5', set: 'ege_birak', guven: { nermin: +1, ege: -1 } }] },
+        { t: 'Nermin Hanım’ın kapısını çal ve dosyayı ona göster: “Bunu sizden duymak istiyorum.”', to: 'f5', set: 'nermin_sorgu', adim: 'p6_aralik.dosya', guven: { nermin: -1, ege: +1 } },
+        { t: 'Dosyayı kapat ve cebine koy: “Bunu şimdilik ikimiz biliyoruz. Yılbaşından sonra.”', to: 'f5', set: 'vekalet_sakla', adim: 'p6_aralik.dosya', guven: { ege: +1 } },
+        { t: 'Dosyayı Ege’ye geri ver: “Bırak, Ege. Bir vekâlet bir suç değil. O kadın bu binanın kalbi.”', to: 'f5', set: 'ege_birak', adim: 'p6_aralik.dosya', guven: { nermin: +1, ege: -1 } }] },
 
     f5: { set: 'sokak', mood: 'sihir', bolum: 'Yapay kar', on: ['lale', 'aras', 'deniz', 'ege', 'husnu'], lines: [
       [N, 'Nermin Hanım kapıyı açıp dosyaya uzun süre bakıyor.', 'nermin_sorgu'],
@@ -266,6 +322,8 @@ export const bolum6 = {
       [N, 'Yönetmen ona iki kere çerçeveden çıkmasını söylüyor. İki kere geri giriyor.'],
       ['husnu', 'Bu benim kapım. Kırk yıllık.'],
       ['husnu', 'Kapı çerçevede olacaksa kapıcı da olur.'],
+      [N, 'Lale monitörde yalnızca iki pencereye bakıyor. Stüdyo planını çöpe attığını sabah söylemişti.', 'g6_lale_kabul'],
+      [N, 'Lale monitörde stüdyonun yedek planını açık tutuyor. Bir şey ters giderse ipi oraya kuracaklar.', 'g6_lale_israr'],
       [N, 'Lale bir monitörün başında, kulaklıkları boynunda. Arada bir yukarı, Aras’ın penceresine bakıyor.'],
       [N, 'Bir şey bekliyor gibi.'],
       [N, 'Deniz Telve’nin önüne bir tezgâh kurmuş, ekibe kahve dağıtıyor. Parayı banka ödüyor.'],
@@ -322,15 +380,18 @@ export const bolum6 = {
       ['defne', 'Ege bu binaya bir güçlendirme projesi çiziyor. Gece.'],
       ['defne', 'İki numarada. Ben görmedim ama biliyorum.'],
       ['defne', 'Işığı sabaha kadar yanıyor ve kâğıt kokusu merdivene kadar geliyor.'],
+      [N, 'Defne bardağı iki eliyle tutuyor. Kahve soğuyor.'],
       ['defne', 'Bu proje şirketi batırır. Bir otelin parasını bir apartmanın kolonlarına gömmek.'],
       ['defne', 'Ortaklarımız, yatırımcılarımız, hepsi. Ege bunu bilir.'],
       ['defne', 'Bilerek çiziyor.'],
+      [N, 'Defne bir an pencereye bakıyor. Sesi yumuşuyor.'],
       ['defne', 'Senin için.'],
       [N, 'Defne bardağından bir yudum alıyor ve sütlü kahve dudağının kenarında küçük bir köpük bırakıyor. Silmiyor.'],
       [N, 'Fark etmiyor.'],
       ['defne', 'Benden nefret etmeni anlarım. Ama bir şeyi bil.'],
       ['defne', 'Ben bu binayı yıkmak için mühür astırmadım. O sabah yedi kırkta Lizbon’dan dönen bir uçaktaydım.'],
       ['defne', 'Biletim hâlâ cüzdanımda.'],
+      [N, 'Defne saçını kulağının arkasına atıyor.'],
       ['defne', 'Fiyat listesini mühürden iki gün sonra hazırladım. Fırsatı gördüm, kullandım.'],
       ['defne', 'Bu benim işim. Ama fırsatı ben yaratmadım.'],
       [N, 'Defne cüzdanından bir uçuş kartı çıkarıyor. Tarih fırtınanın ertesi sabahı.'],
@@ -346,9 +407,9 @@ export const bolum6 = {
       [N, 'Ona ne diyeceksin?']],
       ipucu: 'Defne eşikte bekliyor; içeri girmeden. Ona açtığın kapı, bu binanın sırrına giden kapılardan birini de açacak ya da kapatacak.',
       choices: [
-        { t: 'Kapıyı kapatmadan önce söyle: “Kahve için teşekkürler. Ama bu kapı bir otelin kapısı değil.”', to: 'f6', set: 'defne_kapi', guven: { deniz: +1, ege: -1 } },
-        { t: 'Kenara çekil: “Gir. Annem uyuyor ama çaydanlık uyanık. Sütlü kahveyi bitir, sonra konuşuruz.”', to: 'f6', set: 'defne_cay', guven: { ege: +1, nermin: +1 } },
-        { t: 'Eşikte kal ama sor: “Defne. Fiyat listesinin tarihini bana gösterir misin? Yarın. Ege olmadan.”', to: 'f6', set: 'defne_dinle', guven: { ege: +1 } }] },
+        { t: 'Kapıyı kapatmadan önce söyle: “Kahve için teşekkürler. Ama bu kapı bir otelin kapısı değil.”', to: 'f6', set: 'defne_kapi', adim: 'p6_yan.defne', guven: { deniz: +1, ege: -1 } },
+        { t: 'Kenara çekil: “Gir. Annem uyuyor ama çaydanlık uyanık. Sütlü kahveyi bitir, sonra konuşuruz.”', to: 'f6', set: 'defne_cay', adim: 'p6_yan.defne', guven: { ege: +1, nermin: +1 } },
+        { t: 'Eşikte kal ama sor: “Defne. Fiyat listesinin tarihini bana gösterir misin? Yarın. Ege olmadan.”', to: 'f6', set: 'defne_dinle', adim: 'p6_yan.defne', guven: { ege: +1 } }] },
 
     f6: { set: 'apartman', mood: 'apartman', bolum: 'Yedi numara · Otuz bir aralık', on: ['anne', 'nermin'], lines: [
       [N, 'Defne başını sallıyor: “Haklısın. Otel kapılarında eşik olmaz.” Merdivenleri inerken iki numaranın önünde durmuyor.', 'defne_kapi'],
@@ -363,7 +424,34 @@ export const bolum6 = {
       [N, 'Yedi numaranın mutfağı Saniye’nin mutfağıymış ve Saniye’nin mutfağında her şey daha güzel olurmuş.'],
       [N, 'Tezgâhta bir tepsi kurabiye, bir tencere zeytinyağlı ve bir kâse ayva tatlısı var.'],
       [N, 'Annen ayvaları soyuyor, Nermin Hanım çekirdeklerini ayırıyor. Tatlının rengi çekirdeklerden gelirmiş.'],
-      [N, 'Annen bunu bilmiyordu ve biraz bozuldu.'],
+      [N, 'Annen bunu bilmiyordu ve biraz bozuldu.']],
+      next: 'g6sira' },
+
+    // Mini oyun (sıra, iş adımları): iki kadın ayva tatlısını karışık anlatır.
+    g6sira: { set: 'apartman', mood: 'apartman', on: ['anne', 'nermin'], lines: [
+      ['nermin', 'Çekirdekler tülbente, tülbent ayvaların ortasına. Ama önce ayva tencereye dizilecek, yoksa neyin ortasına koyacaksın?'],
+      ['anne', 'Şekeri dizdikten sonra serperim ben. Kaynamadan önce. Saniye Hanım öyle yapardı.'],
+      ['nermin', 'Kısık ateş en son, kapak kapalı, iki saat. Soymadan dizen de olur, Nuran, o da başka bir kadın.'],
+      [N, 'İkisi birden sana bakıyor. Kaşık sende.']],
+      ipucu: 'Soymadan dizilmez, dizmeden şeker serpilmez, tülbent şekerden sonra ortaya gömülür, ateş en son kısılır.',
+      oyun: { tur: 'sira', soru: 'Ayva tatlısını sırayla yap.', hata: 3,
+        kartlar: ['Ayvaları soy ve ikiye kes', 'Yarımları tencereye diz', 'Üstüne şekeri serp', 'Çekirdek tülbentini ortaya göm', 'Kapağı kapat, kısık ateşte iki saat'],
+        sonucMetni: { dogru: 'Nermin Hanım tencereye bakıp bir şey demiyor. Annen ona bakıp gülüyor: “Bak, bir şey diyemedi.”', yanlis: 'Annen tülbenti şekerden önce gömdüğünü görüyor. “Renk vermez şimdi” diyor. Nermin Hanım “Verir verir” diyor, inanmadan.' } },
+      choices: [
+        { t: 'Ayva tatlısını doğru sırayla yaptın.', to: 'g6sira_iyi', sonuc: 'dogru', set: 'g6_ayva_dogru', adim: 'p6_aralik.ayva' },
+        { t: 'Tatlının sırası karıştı.', to: 'g6sira_kotu', set: 'g6_ayva_karisik' }] },
+
+    g6sira_iyi: { set: 'apartman', mood: 'apartman', on: ['anne', 'nermin'], lines: [
+      ['nermin', 'Saniye’nin mutfağı. Burada yanlış yapmak zor. Duvarlar söylüyor.'],
+      [N, 'Annen kaşığı tencerede saat yönünde çeviriyor. Bu sefer Nermin Hanım da görüyor ve bir şey demiyor.']],
+      next: 'f6b' },
+
+    g6sira_kotu: { set: 'apartman', mood: 'apartman', on: ['anne', 'nermin'], lines: [
+      ['anne', 'Olsun. Saniye Hanım da bir kere yakmıştı. Bütün apartman bir hafta ayva kokmuştu.'],
+      [N, 'Nermin Hanım pencereyi aralıyor. Tatlı daha yanmadı, ama hazırlıklı olmak iyidir.']],
+      next: 'f6b' },
+
+    f6b: { set: 'apartman', mood: 'apartman', on: ['anne', 'nermin'], lines: [
       ['nermin', 'Otuz yıl önce düğün gecesi bu terasta lokum dağıtmıştın, Nuran. Bir tanesini Paşa’nın ninesi çaldı.'],
       ['nermin', 'Sen o kediye bakıp ağladın. Gelinlikle.'],
       ['anne', 'Ağlamadım. Gelinliğin eteğine basmıştım, ondan.'],
@@ -399,13 +487,46 @@ export const bolum6 = {
       [N, 'Annen çerçeveyi eline alıyor, camdaki yamuk yazıyı okuyup gülümsüyor. Bir şey söylemeden çerçeveyi masaya, senin önüne bırakıyor.']],
       ipucu: 'Elinde bir yazdan kalan bir not ve bir çerçeve var. Kime verirsen, o kişi bu yılı onunla kapatacak ve yenisini onunla açacak.',
       choices: [
-        { t: 'Çerçeveyi Aras için paketle. İçinde onun çocukken yazdığı bir not.', to: 'f7', set: 'hediye_aras', guven: { aras: +1 } },
-        { t: 'Çerçeveyi Deniz için paketle. İçinde senin Bülent’i anlattığın not.', to: 'f7', set: 'hediye_deniz', guven: { deniz: +1 } },
-        { t: 'Çerçeveyi Ege için paketle. İçine bu yazın değil, Ege’nin hastane mektubunun bir satırını koy.', to: 'f7', set: 'hediye_ege', guven: { ege: +1 } }] },
+        { t: 'Çerçeveyi Aras için paketle. İçinde onun çocukken yazdığı bir not.', to: 'f7', set: 'hediye_aras', adim: 'p6_yan.hediye', guven: { aras: +1 } },
+        { t: 'Çerçeveyi Deniz için paketle. İçinde senin Bülent’i anlattığın not.', to: 'f7', set: 'hediye_deniz', adim: 'p6_yan.hediye', guven: { deniz: +1 } },
+        { t: 'Çerçeveyi Ege için paketle. İçine bu yazın değil, Ege’nin hastane mektubunun bir satırını koy.', to: 'f7', set: 'hediye_ege', adim: 'p6_yan.hediye', guven: { ege: +1 } }] },
 
     f7: { set: 'kafe', mood: 'disko', bolum: 'Telve · Yılbaşı gecesi', on: ['deniz', 'ege', 'aras', 'lale', 'kerem', 'nermin', 'husnu', 'bayram'], lines: [
       [N, 'Yılbaşı gecesi Telve’nin kapısı ardına kadar açık ve bütün sokak içeride. Masalar yan yana çekilmiş.'],
       [N, 'Üstlerinde annenin ayva tatlısı, Remzi’nin turşuları, ikizlerin aldığı pastanın yarısı.'],
+      [N, 'Ayva tatlısı masanın ortasında, kıpkırmızı. Hüsnü Efendi üçüncü tabağı istiyor.', 'g6_ayva_dogru'],
+      [N, 'Ayva tatlısı biraz soluk. Nermin Hanım “Çekirdekler geç girdi” diyor, sana bakmadan.', 'g6_ayva_karisik'],
+      [N, 'Deniz tezgâhın arkasından sana bir liste uzatıyor, peçeteye yazılmış: tirbuşon, mum, plak iğnesi. “Gece yarısından önce” diyor. “Ben cezvenin başından ayrılamam.”']],
+      next: 'g6ara' },
+
+    // Mini oyun (ara): gece yarısından önce Telve’de Deniz’in istedikleri.
+    g6ara: { set: 'kafe', mood: 'disko', on: [], lines: [
+      [N, 'Telve kalabalık, müzik yüksek, herkes bir şey taşıyor. Peçetedeki üç kelime elinde.']],
+      ipucu: 'Bir kafede kayıp şeyler ya tezgâhın altına ya bir taburenin üstüne ya da hiç olmaması gereken bir yere konur.',
+      oyun: { tur: 'ara', soru: 'Gece yarısından önce Deniz’in listesindekileri bul.', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Tezgâhın altında tirbuşon. Yanında Bülent’in yedek contası ve bir kavanoz Etiyopya.' },
+          { yer: 'tabure', ad: 'Bar taburesi', t: 'Taburenin üstünde iki mum. Birinin üstüne tebeşirle yazılmış: “Gece yarısı.” Deniz her şeyi bir yere yazar.' },
+          { yer: 'fanus', ad: 'Pasta fanusu', t: 'Fanusun içinde kurabiyelerin arasında plak iğnesi. Hüsnü Efendi kurabiye sanıp koymuş olmalı.' },
+          { yer: 'menu', ad: 'Menü tahtası', bos: true, t: 'Tahtada bugün iki kelime var: “Yeni yıl. İnat.” Altına biri kalp çizmiş, Deniz silmemiş.' },
+          { yer: 'tablo', ad: 'Küçük tablo', bos: true, t: 'Tablonun arkasında bir örümcek yılbaşını bekliyor. O da davetli galiba.' },
+          { yer: 'duvar', ad: 'Tuğla duvar', bos: true, t: 'Duvardaki cezvelerden biri eksik. Çentikli olanı. Bu gece ocakta.' }],
+        sonucMetni: { tamam: 'Peçetedeki kelimelerin üstünü tek tek çiziyorsun. Deniz uzaktan başparmağını kaldırıyor.', eksik: 'Peçetede kelimeler hâlâ duruyor. Deniz omuz silkiyor: “Mumsuz da yeni yıl olur.”' } },
+      choices: [
+        { t: 'Telve gece yarısına hazır.', to: 'g6ara_iyi', sonuc: 'tamam', set: 'g6_telve_hazir', adim: 'p6_aralik.telve' },
+        { t: 'Listenin yarısı eksik kaldı.', to: 'g6ara_kotu', set: 'g6_telve_eksik' }] },
+
+    g6ara_iyi: { set: 'kafe', mood: 'disko', on: ['deniz'], lines: [
+      ['deniz', 'Plak iğnesi kurabiyede miymiş? Hüsnü Abi. Kesin Hüsnü Abi.'],
+      [N, 'Deniz iğneyi takıyor. Eski plak bir öksürüp başlıyor.']],
+      next: 'f7b' },
+
+    g6ara_kotu: { set: 'kafe', mood: 'disko', on: ['deniz'], lines: [
+      ['deniz', 'Boş ver. Mum yoksa lamba var. Lamba yoksa sokak lambası var.'],
+      [N, 'Hüsnü Efendi bir kurabiyeyi ısırıp yüzünü buruşturuyor. Kurabiyenin içinde bir şey var.']],
+      next: 'f7b' },
+
+    f7b: { set: 'kafe', mood: 'disko', on: ['deniz', 'ege', 'aras', 'lale', 'kerem', 'nermin', 'husnu', 'bayram'], lines: [
       [N, 'Hüsnü Efendi festivaldeki eski plakları getirmiş ve bu sefer insanlar dans ediyor.'],
       [N, 'Bayram Bey bile, kaptan şapkasıyla, ikizlerden biriyle ağır bir vals yapıyor.'],
       [N, 'Bayram Bey dans ederken bir an durup bodruma inen kapıya bakıyor.', 'bayram_catlak'],
@@ -495,6 +616,8 @@ export const bolum6 = {
 
     f9: { set: 'kafe', mood: 'gergin', bolum: 'Gece yarısı', on: ['nermin', 'anne', 'husnu', 'bayram', 'deniz', 'ege', 'aras'], son: true, lines: [
       [N, 'Altı, beş. Deniz’in nefesi kahve ve tarçın kokuyor.', 'dans_deniz'],
+      [N, 'Mumlar yanıyor, plak dönüyor. Telve gece yarısına hazırdı.', 'g6_telve_hazir'],
+      [N, 'Mum yok; sokak lambası camdan içeri vuruyor. Telve yine de gece yarısına yetişti.', 'g6_telve_eksik'],
       [N, 'Dört, üç. Atkı ikinizin arasında bir yerde.', 'dans_deniz'],
       [N, 'İki, bir. Gerisini kalabalığın çığlığı örtüyor.', 'dans_deniz'],
       [N, 'Altı, beş. Ege’nin elleri ceketin yakasında, ceket senin omuzlarında.', 'dans_ege'],
@@ -521,11 +644,13 @@ export const bolum6 = {
       ['nermin', 'Yeni yıla yalanla girilmez. Bu benim kuralım.'],
       ['nermin', 'Bu terasın kuralı. Bu binanın kuralı.'],
       ['nermin', 'Herkes merak ediyor. Kim belediyeye gitti, kim kapıya mühür astırdı.'],
+      [N, 'Nermin Hanım bir an susuyor, eteğini düzeltiyor.'],
       ['nermin', 'Mimar Bey merak ediyor, kapıcımız merak ediyor, yedi numara merak ediyor.'],
       [N, 'Nermin Hanım sana bakıyor. Mavi dosyayı, vekâleti ve senin bildiğini biliyor.'],
       ['nermin', 'Kâmil Bey daireyi alınca bana vekâlet verdi, altı yıl önce. Yedi numara adına her şeyi imzalayabilirim.'],
       ['nermin', 'Belediye dahil.'],
       ['nermin', 'Fırtına gecesinin sabahı yedi kırkta belediyedeydim. Bodrumun fotoğrafını ben çektim.'],
+      [N, 'Nermin Hanım derin bir nefes alıyor.'],
       ['nermin', 'Başvuruyu ben yaptım.'],
       [N, 'Telve’nin içinde bir bardak yere düşüyor ve kimse eğilip almıyor.'],
       [N, 'İkizlerden biri ağlamaya başlıyor. Hüsnü Efendi bıyığını, düşecekmiş gibi tutuyor.'],
@@ -533,6 +658,7 @@ export const bolum6 = {
       ['nermin', 'Bu binayı kırk bir yıl yönettim. Bir kolonun çatladığını gördüm.'],
       ['nermin', 'Susarsam herkesin ölümü benim sırtıma kalırdı. Konuşursam evlerimiz.'],
       ['nermin', 'Evleri seçtim.'],
+      [N, 'Nermin Hanım ellerini dizinde birleştiriyor.'],
       ['nermin', 'Yanılmış olabilirim. Ama yalan söylemiyorum.'],
       ['nermin', 'Bu gece değil.'],
       [N, 'Annen kaşığı tabağa bırakıyor. Bir saat önce bu kadınla ayva soyuyordu.'],

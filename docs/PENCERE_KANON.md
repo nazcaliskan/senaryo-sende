@@ -241,3 +241,23 @@ Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrınt�
   -> c4c. c6 bölündü: c6 -> p3ara (gazino plakası: ikinci kalem, Bayram Bey’in düdüğü, Paşa’nın tasması) -> c6c (süreli karar; varsayılan
   davet_yok).
 - Üç bölümde de monologlar anlatıcı vuruşlarıyla ve oyuncunun aktarılan kısa sözleriyle bölündü.
+
+## Görevler ve mini oyunlar (4-6. bölüm eki)
+Kanonu değiştirmez; yeni delil verilmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; o bayrak aynı bölümün sonraki bir sahnesinde ya da sonraki bölümde anılır. Başvurunun sırrına yeni ipucu eklenmedi; oyunlar itirazın yürüyüşüne, Telve’ye ve evin içine bakar (Bayram daha açık hâle getirilmedi).
+- 4: soğuk açılış (lodosta kopan ip). Görev `p4_mektup` (kutu = d2, defter = d3, plan = g4sira, liste = g4ara, memur = d7m; 3 yeter; ödül nermin +1). Yan `p4_yan`
+  (aras = d6, ip = ip_aras / ip_husnu, mandal = g4deniz). d5b bölündü -> g4sira: Nermin (önce imza), Ege (dekont dilekçeden önce, imzasız kavanoza para
+  atılmaz), Hüsnü (dilekçe gitmeden bodruma dokunmam; numune kuru bodrumdan) koşullarından plan; Deniz peçeteye yazdırır -> g4_plan_dogru / _karisik (5. bölüm e2)
+  -> d5c. d7 bölündü -> g4ara bekleme salonu: sıra makinesinin yanında “15 gün, bilirkişi ücreti peşin”, vezne panjurunda bilirkişi listesi (“iyi adam”) ->
+  g4_liste_tam / _eksik (d7b’de memur) -> d7m. d8 süreli (varsayılan ip_kopuk); kararları -> g4deniz: lodostan sonra Deniz yazıyor, Karaköy’den “Kavruk”
+  kahvesini sormuş (“ikinci koku asıl kokudur”) -> g4_deniz_kal / _git / _sus (5. bölüm e3’te Kerem gelince) -> d9. d6’da annen sahnede.
+- 5: soğuk açılış (Telve’nin televizyonunda reklam). Görev `p5_ayaz` (bodrum = g5ara, iz = e2c, telve = g5kanit, lale = e4, bayram = e8; ödül deniz +1). Yan `p5_yan`
+  (dus = e1, mesaj = g5ege). e2 bölündü (bodrumun betim satırları oyuna döndü) -> g5ara: 1987 kavanozu, kömürlükte eski çocuk bisikleti, Hüsnü’nün kovası ->
+  g5_bodrum_tam / _eksik (e7’de kestaneler kavanozdan) -> e2c. e3 bölündü -> g5kanit Kerem’e çentikli cezve ya da tahta doğru, Bülent komik (tıslar), Defne’nin
+  kartviziti yanlış -> g5_telve_kok / _tasinir (e9) -> e3k. e5b bölündü -> g5ege: gece Ege aşağıdan yazıyor (kombi, “bina mı ağlıyor”) -> g5_ege_dus / _telve /
+  _kombi (6. bölüm f4) -> e5c. e8 süreli (varsayılan bayram_sessiz). e9’da Deniz sahnede.
+- 6: soğuk açılış (gece yarısı Telve’de Nermin ayakta). Görev `p6_aralik` (aras = f1, lale = g6kanit, dosya = f4, ayva = g6sira, telve = g6ara; ödül aras +1). Yan
+  `p6_yan` (defne = f5b, hediye = f6b). f1 süreli (varsayılan aras_kirgin). f2 bölündü -> g6kanit Lale’ye teneke kutudaki “Karşıdan” notu ya da dört nota doğru,
+  izin formu yanlış, Aras komik (“O kanıt değil, sanık”) -> g6_lale_kabul / _israr (f5’te monitör) -> f2k. f6 bölündü -> g6sira annen ve Nermin’in ayva tatlısı
+  (soy, diz, şeker, tülbent, kısık ateş) -> g6_ayva_dogru / _karisik (f7 sofrası) -> f6b. f7 bölündü -> g6ara gece yarısından önce Deniz’in listesi (tirbuşon
+  tezgâhın altında, mum taburede, plak iğnesi pasta fanusunda) -> g6_telve_hazir / _eksik (f9) -> f7b.
+- Üç bölümde de monologlar konuşana özgü kısa anlatıcı vuruşlarıyla bölündü.

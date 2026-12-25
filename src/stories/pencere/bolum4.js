@@ -32,9 +32,37 @@ export const cast = {
   memur: { ad: 'Belediye Memuru', renk: 0x5a6070, sac: 0x2a2a2a, ek: ['kravat'] }
 };
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g4soguk (lodosta kopan ip); görev p4_mektup, yan p4_yan.
+//   d5b bölündü -> g4sira (sıra, plan): toplantıda Nermin, Ege ve Hüsnü’nün koşullarından itiraz planı -> g4_plan_dogru / g4_plan_karisik (5. bölüm e2’de) -> d5c (d5b’nin kararı)
+//   d7 bölündü -> g4ara (ara, resmi_daire plakası): numara beklerken itiraz duyurusu ve bilirkişi listesi -> g4_liste_tam / g4_liste_eksik (d7b’de memur) -> d7m (d7’nin kararı)
+//   d8 süreli karar (10 sn, varsayılan ip_kopuk); kararları -> g4deniz (sohbet): lodostan sonra Deniz yazıyor, Karaköy’den biri kahvesini sormuş -> g4_deniz_kal / g4_deniz_git / g4_deniz_sus (5. bölüm e3’te Kerem gelince) -> d9
+//   Uzun konuşma: d5b (Nermin, Hüsnü, Ege, ikizler). Monologlar anlatıcı vuruşlarıyla bölündü; d6’da annen sahnede.
 export const bolum4 = {
-  start: 'd1',
+  start: 'g4soguk',
+  onceki: [
+    ['Eski Yıldız Sineması’nda Aras’ın şarkısı yine yarıda kaldı. Gece kapına bir mühür asıldı.'],
+    ['Sahneye çıkmadan Aras’ın avucuna sarı mandalı koydun.', 'mandal_verdi'],
+    ['Gece yarısı ipin öbür ucuna, Aras’a gittin.', 'yari_aras'],
+    ['Gece yarısı bakır cezvenin başına, Deniz’e gittin.', 'yari_deniz'],
+    ['Gece yarısı iskeleye, Ege’nin yanına gittin.', 'yari_ege'],
+    ['Gece yarısı Nermin Hanım’ı Muammer Bey’e götürdün.', 'yari_nermin'],
+    ['Gece yarısı kimseye gitmedin. Kendi pencerene döndün.', 'yari_yalniz']],
+  gorevler: [
+    { id: 'p4_mektup', ad: 'Mühürlü kapı', alt: 'Bir mühür, on beş gün, bir kutu mektup. Bina da sen de bir itiraz hazırlıyorsunuz.',
+      adimlar: [{ id: 'kutu', ad: 'Mektup kutusuna karar ver' }, { id: 'defter', ad: 'Mühürlü kapının önünde bir adım at' }, { id: 'plan', ad: 'İtirazı sıraya koy' },
+        { id: 'liste', ad: 'Bekleme salonunda listeyi bul' }, { id: 'memur', ad: 'Memura bir şey söylet' }], gerek: 3,
+      odul: { set: 'p4_mektup', guven: { nermin: +1 }, not: 'Nermin Hanım itiraz defterinin ilk sayfasına senin adını yazdı. Altına iki kere çizdi.' } },
+    { id: 'p4_yan', ad: 'İpin iki ucu', yan: true, alt: 'Lodos, bir makara, bir mandal. İki pencere arasında ne kalacak?',
+      adimlar: [{ id: 'aras', ad: 'Aras’ın notuna cevap ver' }, { id: 'ip', ad: 'Lodosta ipi bağla' }, { id: 'mandal', ad: 'Deniz’e cevap ver' }], gerek: 2,
+      odul: { not: 'Remzi fırının camına bir kâğıt astı: “Mandal bulan Telve’ye getirsin. Ödül: simit.”' } }],
   nodes: {
+    g4soguk: { set: 'sokak', mood: 'gergin', soguk: true, lines: [
+      [N, 'Lodos. Bir çivi duvardan fırlıyor, bir makara pervazdan uçuyor.'],
+      [N, 'İki pencere arasındaki ip bir kırbaç gibi boşalıyor. Sarı bir mandal kaldırımda sekiyor.'],
+      [N, 'Bütün sokak aynı anda nefesini tutuyor.'],
+      [N, 'Bundan önce bir gece yarısı var. Kapıda bir kadın, kucağında kurdeleli bir kutu.']],
+      next: 'd1' },
+
     d1: { set: 'sokak', mood: 'gece', bolum: 'Bölüm 4 · Açılmamış Mektuplar', on: ['anne'], lines: [
       [N, 'Annen yokuşun dibinde, valizinin üstünde oturuyor. Kucağında kurdeleli bir ayakkabı kutusu.'],
       [N, 'Taksi gitmiş bile.'],
@@ -55,6 +83,7 @@ export const bolum4 = {
       ['anne', 'Üç hafta önce de geldim. Bu kapıya kadar.'],
       ['anne', 'Zile basamadım.'],
       ['anne', 'Geri döndüm. Otogarda iki saat oturdum, çay içtim, döndüm.'],
+      [N, 'Annen bir an susuyor. Kaşığı fincanın içinde saat yönünde çeviriyor.'],
       ['anne', 'Dün Ege aradı. Ondan sonra bir daha oturamadım.'],
       [N, 'Annen telefonda hep bir şey anlatırdı: komşuyu, tansiyonu, kaçan otobüsü. Şimdi hiçbir şey anlatmıyor.'],
       [N, 'Sadece kutuyu tutuyor.'],
@@ -94,11 +123,13 @@ export const bolum4 = {
       ['anne', 'On iki tane. Hepsi Lizbon damgalı.'],
       ['anne', 'İlki geldiğinde sen Ankara’daydın, staj yapıyordun. Telefonda sesin o kadar kötüydü ki.'],
       ['anne', 'Zarfı açmadım. Mutfak çekmecesine koydum.'],
+      [N, 'Annen paltosunun düğmesini açıp yeniden ilikliyor. Yine yanlış.'],
       ['anne', 'İkincisi geldi, onu da koydum. Sonra çekmece doldu, bir kutu aldım.'],
       [N, 'Annen kurdelenin ucunu parmağına doluyor, açıyor, yeniden doluyor.'],
       ['anne', 'Baban da mektup yazardı biliyor musun. Almanya’dan.'],
       ['anne', 'Sen üç yaşındaydın.'],
       ['anne', 'Her mektup “bir yıl daha” demekti. Bir yıl daha bekle, bir yıl daha.'],
+      [N, 'Annen pencereye bakıyor, sonra yine sana.'],
       ['anne', 'Dokuz yıl böyle geçti. Sonra mektuplar da gelmedi.'],
       ['anne', 'Ben seni bir zarfın başında bekleyen biri yapmak istemedim, {evlat}. Bunu anlatmaya çalışıyorum.'],
       ['anne', 'Doğru yaptım demiyorum.'],
@@ -113,9 +144,9 @@ export const bolum4 = {
       [N, 'Annen kutuyu sana doğru itiyor, sonra elini çekiyor. Saat gecenin ikisi ve karşı pencerede ışık hâlâ yanıyor.']],
       ipucu: 'On iki zarf dört yıldır kapalı. Hangisini ne zaman açacağın, eski bir kalbin bu sokakta nasıl yaşayacağını belirleyecek.',
       choices: [
-        { t: 'Kurdeleyi çöz. İlk zarfı aç ve sesli oku.', to: 'd3', set: 'mektup_acti', guven: { ege: +1 } },
-        { t: 'Kutuyu kapat ve dolabın üstüne, teneke kutunun yanına koy', to: 'd3', set: 'mektup_kapali', guven: { aras: +1 } },
-        { t: '“Bunlar Ege’nin. Sabah ona geri vereceğim. Açılmamış hâliyle.”', to: 'd3', set: 'mektup_ege', guven: { ege: -1, nermin: +1 } }] },
+        { t: 'Kurdeleyi çöz. İlk zarfı aç ve sesli oku.', to: 'd3', set: 'mektup_acti', adim: 'p4_mektup.kutu', guven: { ege: +1 } },
+        { t: 'Kutuyu kapat ve dolabın üstüne, teneke kutunun yanına koy', to: 'd3', set: 'mektup_kapali', adim: 'p4_mektup.kutu', guven: { aras: +1 } },
+        { t: '“Bunlar Ege’nin. Sabah ona geri vereceğim. Açılmamış hâliyle.”', to: 'd3', set: 'mektup_ege', adim: 'p4_mektup.kutu', guven: { ege: -1, nermin: +1 } }] },
 
     d3: { set: 'sokak', mood: 'sokak', bolum: 'Mühürlü kapı · Sabah', on: ['husnu', 'nermin', 'bayram', 'ege'], lines: [
       [N, 'İlk zarftan tek bir sayfa çıkıyor.', 'mektup_acti'],
@@ -141,6 +172,7 @@ export const bolum4 = {
       ['husnu', 'Altmış gün. Ben bu binada otuz yıldır kapıcıyım.'],
       ['husnu', 'Kapıcı dairesi bodrumda. Bina giderse benim evim de gider.'],
       ['husnu', 'Bir de tahmin oyunumuz vardı. Yedi numara kaç ay kalır diye.'],
+      [N, 'Hüsnü Efendi bıyığını sıvazlıyor.'],
       ['husnu', 'Kimse binayı hesaba katmamıştı.'],
       [N, 'Nermin Hanım lacivert elbisesinin üstüne bir hırka almış, broşunu düzeltmiş. Yüzünde gece hiç uyumamış birinin keskinliği var.'],
       [N, 'Elinde bir kalem ve bir defter.'],
@@ -159,6 +191,7 @@ export const bolum4 = {
       ['ege', 'Şirketimin bununla bir ilgisi yok. Ortağımı aradım.'],
       ['ege', 'Defne. Haberi bu sabah sistemden görmüş.'],
       ['ege', 'Öyle diyor.'],
+      [N, 'Ege çakıl taşını parmaklarının arasında çeviriyor.'],
       ['ege', 'Başvuruyu bir malik yapmış. Bu binanın içinden biri.'],
       [N, 'Ege’nin cümlesi bir taş gibi kaldırıma düşüyor ve herkes birbirine bakıyor: bir malik, bu binanın içinden biri.'],
       ['nermin', 'Bu binada kimse kendi evini yıkmak istemez, Mimar Bey. Size sormadım ama söyleyeyim.', 'oy_hayir'],
@@ -170,9 +203,9 @@ export const bolum4 = {
       [N, 'Bu sabah herkes birini suçlamak istiyor. Sen kimin yanında duracaksın?']],
       ipucu: 'Bu sabah sokak üçe bölünüyor: kâğıtla savaşanlar, bodrumdan korkanlar, birini suçlayanlar. Durduğun yer, kimin sana açılacağını belirleyecek.',
       choices: [
-        { t: 'Nermin Hanım’ın defterine adını yaz: “İtiraz dilekçesini birlikte yazalım.”', to: 'd4', set: 'itiraz_nermin', guven: { nermin: +1 } },
-        { t: 'Hüsnü Efendi’ye dön: “Önce bodrumu görelim. Kâğıt bir şey diyorsa, kolon da bir şey diyordur.”', to: 'd4', set: 'bodrum_sordu', guven: { nermin: -1 } },
-        { t: 'Ege’ye yürü: “Ortağın sistemden ne zaman gördü? Saatini söyle.”', to: 'd4', set: 'ege_sorgu', guven: { ege: -1, deniz: +1 } }] },
+        { t: 'Nermin Hanım’ın defterine adını yaz: “İtiraz dilekçesini birlikte yazalım.”', to: 'd4', set: 'itiraz_nermin', adim: 'p4_mektup.defter', guven: { nermin: +1 } },
+        { t: 'Hüsnü Efendi’ye dön: “Önce bodrumu görelim. Kâğıt bir şey diyorsa, kolon da bir şey diyordur.”', to: 'd4', set: 'bodrum_sordu', adim: 'p4_mektup.defter', guven: { nermin: -1 } },
+        { t: 'Ege’ye yürü: “Ortağın sistemden ne zaman gördü? Saatini söyle.”', to: 'd4', set: 'ege_sorgu', adim: 'p4_mektup.defter', guven: { ege: -1, deniz: +1 } }] },
 
     d4: { set: 'kafe', mood: 'kafe', bolum: 'Telve · Öğle', on: ['deniz', 'ege', 'defne'], lines: [
       [N, 'Nermin Hanım defteri sana uzatıyor ve adını yazıyorsun: yedi numara.', 'itiraz_nermin'],
@@ -189,6 +222,7 @@ export const bolum4 = {
       ['deniz', 'Altmış gün altmış sabah demek. Altmış kere tahta yazarım.'],
       ['deniz', 'Paketlemem.'],
       ['deniz', 'Bunları on bir yılda topladım. Bir sabahta indiremem.'],
+      [N, 'Deniz saçındaki tebeşir tozunu silkeliyor.'],
       ['deniz', 'Hem indirsem nereye koyacağım?'],
       [N, 'Kapının önündeki kara tahtada bugün iki kelime yazıyor: “Bugünün kahvesi: İnat.”'],
       [N, 'Altında küçük bir kale çizimi var ve burçlarında minicik cezveler nöbet tutuyor.'],
@@ -206,6 +240,7 @@ export const bolum4 = {
       ['defne', 'Defne. Defne Aksoy.'],
       ['defne', 'Ege’nin ortağıyım.'],
       ['defne', 'Burası Telve demek. Projede zemin katta lobi barı vardı.'],
+      [N, 'Defne tabletinin ekranını kapatıyor.'],
       ['defne', 'Tam şurada. Bakır tezgâh güzel.'],
       ['defne', 'Onu tutabilirdik.'],
       [N, 'Deniz elindeki cezveyi ses çıkmasın diye yavaş yavaş çivisine asıyor.'],
@@ -219,6 +254,7 @@ export const bolum4 = {
       ['defne', 'Riskli yapı kararı fiyatları düşürür. Bunu söylemek hoş değil ama doğru.'],
       ['defne', 'Ben hoş olmak için değil, doğru olmak için buradayım.'],
       ['defne', 'İsteyen bugün imzalar, yarınki fiyatı bugün alır. İsteyen altmış gün bekler, belediyenin yıkım ekibini kapıda karşılar.'],
+      [N, 'Defne bardağındaki suya bakıyor, içmiyor.'],
       ['defne', 'Kahvenizden alabilir miyim? Sade.'],
       [N, 'Ege kapının yanında kalmış. Defne’ye bir şey söylemek için ağzını açıp kapatıyor.'],
       [N, 'Deniz önce Ege’ye, sonra sana bakıyor.'],
@@ -297,6 +333,7 @@ export const bolum4 = {
       ['husnu', 'Bina dediğin bir yorgan gibidir. Herkes bir ucundan çeker.'],
       ['husnu', 'Çok çekersen yırtılır, hiç çekmezsen üşürsün.'],
       ['husnu', 'Bunu kim söylemişti? Ben söyledim galiba.'],
+      [N, 'Hüsnü Efendi anahtarlarını saymadan şıngırdatıyor.'],
       ['husnu', 'Neyse.'],
       [N, 'Deniz tezgâhın arkasında konuşmuyor. Kiracı, oyu yok.'],
       [N, 'Ama elleri boş değil: herkesin önüne bir fincan ve her fincanın yanına, bu sefer, bir bardak su koyuyor.'],
@@ -314,7 +351,34 @@ export const bolum4 = {
       [N, 'Nermin Hanım gözlüğünü çıkarıp siliyor ve yeniden takıyor. Ege’nin hareketi, farkında olmadan yapıyor.'],
       ['nermin', 'Bilirkişi kaç para?'],
       [N, 'Ege bir rakam söylüyor ve masa susuyor. Hüsnü Efendi kalemini kulağından alıp bırakıyor.'],
-      [N, 'Rakam büyük değil, ama bu masadaki kimsenin cebinde de değil.'],
+      [N, 'Rakam büyük değil, ama bu masadaki kimsenin cebinde de değil.']],
+      next: 'g4sira' },
+
+    // Mini oyun (sıra, plan kurma): masadakilerin koşullarından itirazın sırası.
+    g4sira: { set: 'kafe', mood: 'gergin', on: ['nermin', 'husnu', 'deniz', 'ege'], lines: [
+      ['nermin', 'Önce imza. İmzasız dilekçeyi belediye çöpe atar. Kırk yıldır görüyorum.'],
+      ['ege', 'Dilekçeye bilirkişi ücretinin dekontu eklenir. Para dilekçeden önce toplanacak. Ama kimse imzasız kavanoza para atmaz.'],
+      ['husnu', 'Dilekçe gitmeden bodruma dokunmam. Kurutursam “su yoktu” derler. Bilirkişi de kuru bodrumdan numune alır, ıslaktan değil.'],
+      [N, 'Deniz bir kâğıt peçeteyi önüne itiyor, bir de kalem. “Yaz” diyor. “Biz unuturuz, peçete unutmaz.”']],
+      ipucu: 'Her koşul bir “önce” söylüyor: imza paradan, para dilekçeden, dilekçe kurutmaktan, kurutmak numuneden önce.',
+      oyun: { tur: 'sira', soru: 'İtiraz planını peçeteye sırayla yaz.', hata: 3,
+        kartlar: ['Komşulardan imza topla', 'Kavanozda bilirkişi parasını topla', 'Dilekçeyi on beş gün dolmadan ver', 'Bodrumu kurut', 'Bilirkişi kolondan numune alsın'],
+        sonucMetni: { dogru: 'Peçete masada elden ele dolaşıyor. Hüsnü Efendi altına imzasını atıyor. Plana değil, peçeteye.', yanlis: 'Nermin Hanım peçeteye bakıp iki oku siliyor. “Böyle verirsek ikinci kere gideriz” diyor.' } },
+      choices: [
+        { t: 'İtiraz planını doğru kurdun.', to: 'g4sira_iyi', sonuc: 'dogru', set: 'g4_plan_dogru', adim: 'p4_mektup.plan' },
+        { t: 'Plan peçetede karıştı.', to: 'g4sira_kotu', set: 'g4_plan_karisik' }] },
+
+    g4sira_iyi: { set: 'kafe', mood: 'gergin', on: ['nermin', 'husnu', 'deniz', 'ege'], lines: [
+      ['husnu', 'Peçete tutanağa geçsin. Kırmızı kapaklı deftere yapıştırırım.'],
+      [N, 'Deniz peçetenin yanına bir kavanoz koyuyor. Boş. Şimdilik.']],
+      next: 'd5c' },
+
+    g4sira_kotu: { set: 'kafe', mood: 'gergin', on: ['nermin', 'husnu', 'deniz', 'ege'], lines: [
+      ['ege', 'Sorun değil. Plan peçetede karışır, belediyede düzelir. Ya da tersi.'],
+      [N, 'Nermin Hanım peçeteyi katlayıp çantasına koyuyor. “Ben düzeltirim” diyor. Kimse itiraz etmiyor.']],
+      next: 'd5c' },
+
+    d5c: { set: 'kafe', mood: 'gergin', on: ['nermin', 'husnu', 'deniz', 'ege'], lines: [
       [N, 'O sırada Telve’nin camına bir gölge düşüyor: kaldırımda beyaz bir şapka.'],
       [N, 'Bayram Bey kafenin önünden içeri bakmadan, bodrum kapısının olduğu yere doğru geçiyor.'],
       [N, 'Bir saniye duruyor, sonra yürüyüp gidiyor. Masada sadece sen görüyorsun.'],
@@ -326,7 +390,7 @@ export const bolum4 = {
         { t: 'İkizin elini tut: “Korkmakta haklısın. Altmış gün dolmadan kimse seni sokakta bırakmayacak.”', to: 'd6', set: 'toplanti_ikiz', guven: { ege: +1 } },
         { t: 'Kalk ve kapıya git: “Bir numara gelmediyse bir numaraya biz gidelim.”', to: 'd6', set: 'bayram_kapi', guven: { nermin: -1, aras: +1 } }] },
 
-    d6: { set: 'apartman', mood: 'gece', bolum: 'İki pencere · Gece', on: ['aras'], lines: [
+    d6: { set: 'apartman', mood: 'gece', bolum: 'İki pencere · Gece', on: ['aras', 'anne'], lines: [
       [N, 'Bilirkişi için açılan kumbaraya ilk parayı Hüsnü Efendi atıyor. Tutanak defterinin arasından çıkardığı katlanmış bir banknot.', 'toplanti_para'],
       [N, 'Kimse ne kadar olduğunu sormuyor.', 'toplanti_para'],
       [N, 'İkizlere altmış gün dolmadan kimsenin onları sokakta bırakmayacağına söz verdin. Nasıl tutacağını bilmediğin bir söz.', 'toplanti_ikiz'],
@@ -368,6 +432,7 @@ export const bolum4 = {
       ['anne', 'O çocuk. Alçılı bacaklı çocuk.'],
       ['anne', 'Saniye Hanım bana telefonda anlatırdı. Her yaz bir pencere, her yaz bir not.'],
       ['anne', 'Ben de dinlemezdim.'],
+      [N, 'Annen boğazını temizliyor. Devam ediyor.'],
       ['anne', 'Babaannen her şeyi biliyordu, {evlat}. Ben hiçbir şeyi bilmek istemedim.'],
       ['anne', 'Aramızdaki fark buydu.'],
       [N, 'Annen mutfağa dönüyor ve sen kalemi alıyorsun. Kâğıdın arkası boş.'],
@@ -377,9 +442,9 @@ export const bolum4 = {
       [N, 'Ama bu gece yüzünde beklemekten yorulmuş birinin yüzü var.']],
       ipucu: 'Aras yarım kaldığını yazdı. Ona yazacağın cevap, yarım kalanın hangi yarısına tutunacağını gösterecek.',
       choices: [
-        { t: 'Yaz: “Ne güzel. Gidemiyorsan kalıyorsun demektir. Ben buna yarım demem.”', to: 'd7', set: 'aras_kal', guven: { aras: +1 } },
-        { t: 'Yaz: “Muammer Bey’in parasını birlikte bulacağız. Satmadan. Söz.”', to: 'd7', set: 'aras_para', guven: { aras: +1, nermin: +1 } },
-        { t: 'Yaz: “Dün gece mühür asılınca neden aşağı inmedin? Herkes oradaydı.”', to: 'd7', set: 'aras_sitem', guven: { aras: -1, deniz: +1 } }] },
+        { t: 'Yaz: “Ne güzel. Gidemiyorsan kalıyorsun demektir. Ben buna yarım demem.”', to: 'd7', set: 'aras_kal', adim: 'p4_yan.aras', guven: { aras: +1 } },
+        { t: 'Yaz: “Muammer Bey’in parasını birlikte bulacağız. Satmadan. Söz.”', to: 'd7', set: 'aras_para', adim: 'p4_yan.aras', guven: { aras: +1, nermin: +1 } },
+        { t: 'Yaz: “Dün gece mühür asılınca neden aşağı inmedin? Herkes oradaydı.”', to: 'd7', set: 'aras_sitem', adim: 'p4_yan.aras', guven: { aras: -1, deniz: +1 } }] },
 
     d7: { set: 'resmi_daire', mood: 'normal', bolum: 'Belediye · Sabah sekiz', on: ['memur', 'ege?belediye_ege', 'aras?belediye_aras', 'nermin?belediye_nermin'], lines: [
       [N, 'Mandal geri gidiyor. Karşıda Aras notu okuyup gülüyor.', 'aras_kal'],
@@ -419,22 +484,51 @@ export const bolum4 = {
       [N, 'Nermin Hanım lacivert elbisesini yine giymiş. Kucağında Paşa yok, ama çantasında Paşa’nın tüyleri var.', 'belediye_nermin'],
       [N, 'Siyah kumaşta altın gibi parlıyorlar.', 'belediye_nermin'],
       ['nermin', 'Bu binaya kırk yıldır girerim. Önce emlak vergisi, sonra çatı tamiri, sonra kedi kısırlaştırma kampanyası.', 'belediye_nermin'],
-      ['nermin', 'Hepsi burada. Memurları bilirim.', 'belediye_nermin'],
+      ['nermin', 'Hepsi burada. Memurları bilirim.', 'belediye_nermin']],
+      next: 'g4ara' },
+
+    // Mini oyun (ara): numaratör ilerlerken bekleme salonu.
+    g4ara: { set: 'resmi_daire', mood: 'resmi_daire', on: [], lines: [
+      [N, 'Numaratör elli beşte takılıyor. Kimse şaşırmıyor.'],
+      [N, 'Kalkıp salonu dolaşıyorsun. On altı kader beklerken bir salon bir şeyler fısıldar.']],
+      ipucu: 'Belediyede asıl bilgi masada değil, makinenin yanına bantlanmış kâğıtlarda ve kapalı bir panjurun aralığında durur.',
+      oyun: { tur: 'ara', soru: 'Sıran gelmeden bekleme salonuna bak.', gerek: 2, hak: 4,
+        noktalar: [
+          { yer: 'sira', ad: 'Sıra makinesi', t: 'Makinenin yanına bantlanmış bir kâğıt: “Riskli yapı itirazı: tebliğden itibaren on beş gün. Bilirkişi ücreti peşin.”' },
+          { yer: 'panjur', ad: 'Vezne panjuru', t: 'Panjurun aralığına sıkışmış bir liste: lisanslı bilirkişiler. Biri en ucuzunu daire içine almış, yanına “iyi adam” yazmış.' },
+          { yer: 'tabela', ad: 'Yön tabelası', bos: true, t: 'Tabelada “Kentsel dönüşüm: 2. kat, koridor sonu.” Altına biri eklemiş: “Sabır: her kat.”' },
+          { yer: 'islak', ad: 'Islak zemin levhası', bos: true, t: 'Levhanın dibinde bir emzik. Kucağında bebekli kadın telefonda; bebek emziğe değil, levhaya uzanıyor.' },
+          { yer: 'zemin', ad: 'Parlak zemin', bos: true, t: 'Zeminde floresanın titremesi. Bir an deprem sanıyorsun. Sadece lamba.' }],
+        sonucMetni: { tamam: 'Listenin fotoğrafını çekiyorsun. On beş günü telefonuna hatırlatma olarak kuruyorsun. Numaratör altmışa atlıyor.', eksik: 'Salonu bir tur dolaşıp yerine dönüyorsun. Numaratör altmışa atlıyor. Sen bir yere atlamıyorsun.' } },
+      choices: [
+        { t: 'İtiraz duyurusunu ve bilirkişi listesini buldun.', to: 'g4ara_iyi', sonuc: 'tamam', set: 'g4_liste_tam', adim: 'p4_mektup.liste' },
+        { t: 'Salon sana bir şey söylemedi.', to: 'g4ara_kotu', set: 'g4_liste_eksik' }] },
+
+    g4ara_iyi: { set: 'resmi_daire', mood: 'resmi_daire', on: [], lines: [
+      [N, 'Yan sandalyedeki yaşlı adam listeye eğiliyor. “İyi adam” yazan satırı parmağıyla gösteriyor. “Doğru” diyor. “Bizim binaya o geldi. Yavaş ama doğru.”']],
+      next: 'd7m' },
+
+    g4ara_kotu: { set: 'resmi_daire', mood: 'resmi_daire', on: [], lines: [
+      [N, 'Yan sandalyedeki yaşlı adam dosyasını dizine vurmayı bırakıyor. “İlk gelişinde herkes dolaşır” diyor. “Üçüncüde oturursun.”']],
+      next: 'd7m' },
+
+    d7m: { set: 'resmi_daire', mood: 'resmi_daire', on: ['memur', 'ege?belediye_ege', 'aras?belediye_aras', 'nermin?belediye_nermin'], lines: [
       [N, 'Altmış üç.'],
       [N, 'Masanın arkasında kravatı gevşek, masasında yarısı yenmiş bir simit ve büyük bir çay bardağı olan genç bir memur oturuyor.'],
       [N, 'Dosya numarasını yazıp ekrana bakıyor. Uzun süre bakıyor.'],
       ['memur', 'Leylak Apartmanı. Moda.'],
       ['memur', 'Riskli yapı tespiti, malik başvurusu.'],
       ['memur', 'Başvuran kişinin adını veremem. Kişisel veri.'],
+      [N, 'Memur simidinden bir ısırık alıyor, çiğnerken bekletiyor.'],
       ['memur', 'Ama dosyada sizin görebileceğiniz şeyler var. Ne istiyorsunuz?'],
       [N, 'Masanın üstündeki kutuda ucu çiğnenmiş tükenmez kalemler var. Bu adam bu masada çok bekletilmiş, çok bağırılmış biri.'],
       [N, 'Memurun bakışı ekranla senin aranda gidip geliyor. Bir şey söylemek istiyor ama ne kadarını söyleyebileceğini bilmiyor.'],
       [N, 'Ne kadarını söyletebilirsin?']],
       ipucu: 'Masanın arkasındaki adam kuralların arasında sıkışmış. Ona ne uzatırsan, kuralların arasından sana o kadar ışık sızacak.',
       choices: [
-        { t: 'Gülümse: “Simidinizin yarısı soğumuş. Benden bir çay, sizden bir tarih?”', to: 'd7b', set: 'memur_guldu', guven: { nermin: +1 } },
-        { t: 'Sesini yükselt: “Altmış gün içinde evimden çıkacağım ve kimin yüzünden olduğunu bilmeyeceğim, öyle mi?”', to: 'd7b', set: 'memur_kizdi', guven: { aras: +1, nermin: -1 } },
-        { t: 'Yanındakine dön: “Sen konuş. Sen bu dili benden iyi biliyorsun.”', to: 'd7b', set: 'memur_birak', guven: { ege: +1, aras: +1 } }] },
+        { t: 'Gülümse: “Simidinizin yarısı soğumuş. Benden bir çay, sizden bir tarih?”', to: 'd7b', set: 'memur_guldu', adim: 'p4_mektup.memur', guven: { nermin: +1 } },
+        { t: 'Sesini yükselt: “Altmış gün içinde evimden çıkacağım ve kimin yüzünden olduğunu bilmeyeceğim, öyle mi?”', to: 'd7b', set: 'memur_kizdi', adim: 'p4_mektup.memur', guven: { aras: +1, nermin: -1 } },
+        { t: 'Yanındakine dön: “Sen konuş. Sen bu dili benden iyi biliyorsun.”', to: 'd7b', set: 'memur_birak', adim: 'p4_mektup.memur', guven: { ege: +1, aras: +1 } }] },
 
     d7b: { set: 'resmi_daire', mood: 'normal', on: ['memur', 'ege?belediye_ege', 'aras?belediye_aras', 'nermin?belediye_nermin'], delil: 'dilekce', lines: [
       [N, 'Memur önce sana, sonra simidine bakıyor ve gülüyor. Bu masada ilk kere gülüyor olmalı.', 'memur_guldu'],
@@ -455,6 +549,7 @@ export const bolum4 = {
       ['memur', 'Formun ekinde bir fotoğraf var. Bir kolon.'],
       ['memur', 'Su içinde. Çatlak tebeşirle işaretlenmiş.'],
       ['memur', 'Fotoğrafı gösteremem. Ama şunu söyleyeyim: bu başvuruyu yapan bodrumu iyi biliyor.'],
+      [N, 'Memur damgayı ıstampaya bastırıyor ama kâğıda basmıyor.'],
       ['memur', 'Fotoğraf bodrumun en dibinden çekilmiş, merdivenin arkasından.'],
       [N, 'Bodrum. Fırtına gecesi su basan, Hüsnü Efendi’nin bütün gece kovayla boşalttığı bodrum.'],
       [N, 'O şafakta herkes bir yerdeydi. Hüsnü Efendi öyle demişti.'],
@@ -462,7 +557,10 @@ export const bolum4 = {
       ['memur', 'Bir de. Başvuran malik kendi dairesi için değil, bütün bina için başvurmuş.'],
       ['memur', 'Bu nadirdir. İnsanlar genelde kendi dairesini kurtarmak için gelir.'],
       ['memur', 'Bu kişi kendi dairesini değil, binayı... Neyse.'],
+      [N, 'Memur simidinden bir ısırık alıyor, çiğnerken bekletiyor.'],
       ['memur', 'İtiraz süreniz on beş gün. Bilirkişi raporu isteyebilirsiniz.'],
+      [N, 'Cebindeki listenin fotoğrafını gösteriyorsun. Memur daire içindeki ada bakıp başını sallıyor: “İyi adam. Yavaş ama iyi.”', 'g4_liste_tam'],
+      [N, 'Memur bir bilirkişi listesi uzatıyor, fotokopinin fotokopisi. İsimlerin yarısı okunmuyor.', 'g4_liste_eksik'],
       [N, 'Defterine yazıyorsun: Şafak. Yedi kırk.'],
       [N, 'Elden. Bodrumun dibi.'],
       [N, 'Bütün bina.'],
@@ -479,7 +577,7 @@ export const bolum4 = {
       [N, 'Lodos bu sefer şaka yapmıyor.']],
       next: 'd8' },
 
-    d8: { set: 'sokak', mood: 'gergin', bolum: 'Lodos · Akşamüstü', on: ['husnu', 'aras', 'deniz'], lines: [
+    d8: { set: 'sokak', mood: 'gergin', bolum: 'Lodos · Akşamüstü', on: ['husnu', 'aras', 'deniz'], sure: 10, lines: [
       [N, 'Akşamüstü yokuşu çıkarken rüzgâr seni iki kere geri itiyor.'],
       [N, 'Çatılardan bir kiremit düşüyor, fırının tabelası menteşesinden sallanıyor, Remzi kasaları içeri taşıyor.'],
       [N, 'Telve’nin kara tahtası devrilmiş. Deniz onu kaldırıp kapının içine yaslıyor.'],
@@ -516,9 +614,39 @@ export const bolum4 = {
       [N, 'Bu nefeste ne yapacaksın?']],
       ipucu: 'İp koptu. Onu kiminle, nasıl bağlayacağın, bundan sonra iki pencere arasında neyin gidip geleceğini belirleyecek.',
       choices: [
-        { t: 'Yukarı koş. Aras’a seslen: “Makarayı bana fırlat. Bu ipi iki taraftan birlikte bağlayacağız.”', to: 'd9', set: 'ip_aras', guven: { aras: +1 } },
-        { t: 'Hüsnü Efendi’nin merdivenini tut: “Sen çık, ben tutarım. Deniz, mandalı bana ver.”', to: 'd9', set: 'ip_husnu', guven: { deniz: +1, nermin: +1 } },
-        { t: 'Ellerini indir: “Bu gece değil. Lodos dinsin. İp bir gece kopuk kalsın.”', to: 'd9', set: 'ip_kopuk', guven: { aras: -1 } }] },
+        { t: 'Yukarı koş. Aras’a seslen: “Makarayı bana fırlat. Bu ipi iki taraftan birlikte bağlayacağız.”', to: 'g4deniz', set: 'ip_aras', adim: 'p4_yan.ip', guven: { aras: +1 } },
+        { t: 'Hüsnü Efendi’nin merdivenini tut: “Sen çık, ben tutarım. Deniz, mandalı bana ver.”', to: 'g4deniz', set: 'ip_husnu', adim: 'p4_yan.ip', guven: { deniz: +1, nermin: +1 } },
+        { t: 'Ellerini indir: “Bu gece değil. Lodos dinsin. İp bir gece kopuk kalsın.”', to: 'g4deniz', set: 'ip_kopuk', varsayilan: true, guven: { aras: -1 } }] },
+
+    // Mini oyun (sohbet): lodostan sonra Deniz yazıyor; Karaköy’den gelen bir telefon.
+    g4deniz: { set: 'sokak', mood: 'gergin', on: [], lines: [
+      [N, 'Rüzgâr bir an duruyor. Telefonun titriyor. Deniz, yokuşun yarısından, mandal hâlâ avucunda.']],
+      ipucu: 'Deniz bir mandaldan söz ederek başlıyor ama aklı başka bir kapıda. Ona ne dediğin, Karaköy’den biri geldiğinde neyi hatırlayacağını belirler.',
+      oyun: { tur: 'sohbet', kim: 'deniz', soru: 'Deniz yazıyor.', akis: [
+        ['deniz', 'mandal bende. çizik ama sağlam. birazdan getiririm'],
+        ['deniz', 'bir şey soracağım. karaköy’den biri aradı bu sabah. kahvemi soruyor'],
+        { secenek: [
+          { t: 'Kim? Ne diyor?', y: 0, cevap: [['deniz', 'kavruk diye bir dükkân. sakallı. “ikinci koku asıl kokudur” diyor']] },
+          { t: 'Senin kahveni herkes sorar. Normal.', y: 1, cevap: [['deniz', 'herkes sormaz. bu sordu']] },
+          { t: 'Bina yıkılıyor Deniz, şimdi mi?', y: -1, cevap: [['deniz', 'tam da o yüzden şimdi']] }] },
+        ['deniz', 'sence telve’den başka bir yerde kahve yapabilir miyim. on bir yıl oldu'],
+        { secenek: [
+          { t: 'Yaparsın. Ama Telve’siz olmaz.', y: 1, sonuc: 'kal', cevap: [['deniz', 'telve’siz olmaz. tamam. tahtaya yazarım bunu']] },
+          { t: 'Yaparsın. Her yerde yaparsın.', y: 0, sonuc: 'git', cevap: [['deniz', 'her yerde. bunu duymak tuhafmış']] },
+          { t: 'Bunu lodosun ortasında mı soruyorsun?', y: -1, sonuc: 'sus', cevap: [['deniz', 'haklısın. sonra']] }] }],
+        sonucMetni: { kal: 'Deniz bir cezve emojisi atıyor. Sonra bir kale.', git: 'Deniz “tamam” yazıyor. Sonra bir şey daha yazıp siliyor.', sus: 'Deniz çevrimdışı. Mandal hâlâ onun avucunda.' } },
+      choices: [
+        { t: 'Deniz’e “Telve’siz olmaz” dedin.', to: 'g4deniz_iyi', sonuc: 'kal', set: 'g4_deniz_kal', guven: { deniz: +1 }, adim: 'p4_yan.mandal' },
+        { t: 'Deniz’e her yerde kahve yapabileceğini söyledin.', to: 'g4deniz_iyi', sonuc: 'git', set: 'g4_deniz_git', adim: 'p4_yan.mandal' },
+        { t: 'Deniz’i sonraya bıraktın.', to: 'g4deniz_kotu', set: 'g4_deniz_sus' }] },
+
+    g4deniz_iyi: { set: 'sokak', mood: 'gergin', on: [], lines: [
+      [N, 'Telefonu cebine koyuyorsun. Yokuşun yarısında Deniz sana mandalı kaldırıp gösteriyor. Rüzgâr saçını yüzüne yapıştırmış.']],
+      next: 'd9' },
+
+    g4deniz_kotu: { set: 'sokak', mood: 'gergin', on: [], lines: [
+      [N, 'Telefonu cebine koyuyorsun. Yokuşun yarısında Deniz mandalı önlüğünün cebine sokuyor. Sana bakmıyor.']],
+      next: 'd9' },
 
     d9: { set: 'apartman', mood: 'gece', bolum: 'Yedi numara · Gece yarısı', on: ['anne', 'ege', 'aras?ip_aras'], son: true, lines: [
       [N, 'Merdivenleri ikişer ikişer çıkıyorsun. Pencereni açtığın anda rüzgâr odaya dalıp masadaki kâğıtları uçuruyor.', 'ip_aras'],
@@ -574,6 +702,7 @@ export const bolum4 = {
       ['ege', 'Uyandırdım mı? Uyumadığını biliyordum.'],
       ['ege', 'Bu akşam Kâmil Bey’le görüşmede bir şey öğrendim. Şirket iki numarayı iki ay önce almış.'],
       ['ege', 'Defne almış. Bana söylememiş.'],
+      [N, 'Ege gözlüğünü çıkarıyor, takmıyor.'],
       ['ege', 'Yani bu binada bir malik daha var. Benim ortaklığım.'],
       [N, 'Ege önce anahtara, sonra sana bakıyor.'],
       ['ege', 'Kimin kapıya mühür astırdığını bulana kadar burada oturacağım. Altmış gün.'],
