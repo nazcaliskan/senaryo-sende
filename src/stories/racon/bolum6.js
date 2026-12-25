@@ -25,7 +25,7 @@ export const bolum6 = {
   nodes: {
     g0: { set: 'iskele', mood: 'gece', soguk: true, lines: [
       [N, 'Gece yarısı. Yanmış iskelenin kenarında iki adam yan yana duruyor ve ikisi de denize bakıyor.'],
-      [N, 'Kadir Baba ile Şahin Reis. Yirmi yıldır aynı yere bakmamışlardı.'],
+      [N, 'Kadir Baba ile Şahin Reis. Yirmi yıldır aynı yöne bakmamışlardı.'],
       [N, 'Denizden ışıkları yanan beyaz bir vapur, kimse emir vermeden iskeleye yanaşıyor.'],
       [N, 'Ama önce sabah oluyor.']],
       next: 'g1' },
@@ -44,7 +44,7 @@ export const bolum6 = {
 
     g1b: { set: 'gazino', mood: 'safak', on: ['saniye'], lines: [
       ['saniye', 'Bozuk o telefon. Kimseyle konuşmadım. Ben kimseyle konuşmam.', 'telefon_soruldu'],
-      [N, 'Ama ahizenin üstünde Saniye Hanım’ın kırmızı rujunun izi var. Gece konuştuğu kişi her kimse onu “çocuk” diye çağırıyor.', 'telefon_soruldu'],
+      [N, 'Ama ahizenin üstünde Saniye Hanım’ın kırmızı rujunun izi var. Gece telefonda “Kırk bir yıl yetti, o çocuğu bırak” dediğini kendi kulağınla duymuştun.', 'telefon_soruldu'],
       [N, 'Astarın içinde katlanmış, kalın kâğıtlar var; parmaklarının altında hışırdıyor. Saniye Hanım kürkü elinden çekip alıyor.', 'kurk_astin'],
       ['saniye', 'Ölmüş birinin eşyasını yoklamak ayıptır evladım.', 'kurk_astin'],
       [N, 'Battaniyeyi örtünce Saniye Hanım bir süre gözlerini kapatıyor. “Sen iyi çocuksun” diyor. “Ama bu semtte iyi çocuklar çabuk yorulur.”', 'saniye_birak'],
@@ -53,7 +53,7 @@ export const bolum6 = {
 
     g2: { set: 'gazino_ust', mood: 'gergin', on: ['kadir'], lines: [
       ['kadir', 'Gitme.'],
-      [N, 'Kadir Baba bir şeyi bir kere söyler. On iki yılda ikinci kez duyuyorsun bunu.'],
+      [N, 'Kadir Baba bu kelimeyi on iki yılda ikinci kez söylüyor.'],
       ['kadir', 'Kırk bir yıl önce Cemil o masadan kalkarken “Oğlum bu masayı yeniden kuracak” dedi. Ferit onun oğlu. Kara Cemil’in.', 'k5_kadir_bastir'],
       ['kadir', 'Kırk bir yıl önce o masadan kalkan adam “Oğlum bu masayı yeniden kuracak” dedi. Bu davet o masa.', 'k5_kadir_birak'],
       [N, 'Cüzdanını açıp maça kızını çıkarıyor. Kâğıdı avucuna koyuyor.'],
@@ -105,7 +105,7 @@ export const bolum6 = {
       next: 'g3l' },
 
     g3l: { set: 'gazino', mood: 'gergin', on: ['leyla'], lines: [
-      [N, 'Kafesin önünden geçerken Cevdet bağırıyor. Hilmi de kapıda, Kadir Baba’nın yolladığı bir tabancayı bir beze sarmış, sana uzatıyor.']],
+      [N, 'Kafesin önünden geçerken Cevdet bağırıyor. Kapıda Hilmi bekliyor; Kadir Baba’nın yolladığı tabancayı bir beze sarmış, sana uzatıyor.']],
       ipucu: 'Vapura silahla gitmek bir mesajdır. Silahsız gitmek de.',
       choices: [
         { t: 'Tabancayı alıp beline sok.', to: 'g3b', set: 'silahli' },
@@ -127,7 +127,7 @@ export const bolum6 = {
       [N, 'Komiser saatine bakıp defterine bir satır yazıyor. “Yirmi dört sıfır sıfır” diyor. “İskele.”', 'halit_haber'],
       [N, 'Komiser kalemini kulağına takıp arabasına biniyor. Farları yanıyor, sonra yokuşun başında sönüyor.', 'halit_habersiz'],
       [N, 'Akşam sekiz. Yanmış iskeleye Beyaz Körfez yanaşmış; bütün ışıkları yanıyor. Basamakta beyaz ceketli bir garson sizi bekliyor.'],
-      [N, 'Güvertede yaşlı bir kaptan dümenin başında, beyaz bıyıklı, sigarasını içiyor. Size bakmıyor ama vapura binerken başını bir kez sallıyor.'],
+      [N, 'Güvertede beyaz bıyıklı, yaşlı bir kaptan dümenin başında sigarasını içiyor. Size bakmıyor ama vapura binerken başını bir kez sallıyor.'],
       [N, 'İskelenin ucunda yaşlı bir balıkçı midye diziyor. Seni görünce elindeki bıçağı bırakıyor. “Barış sabahı bu vapuru gördüm” diyor, fısıldayarak. “Beş buçuk. Işıksız. Kimse bana sormadı.”'],
       [N, 'Basamağın başında iki tayfa misafirlerin ceplerini yokluyor. Leyla’ya dokunmuyorlar; balıkçı tayfaları görünce midyelerine dönüyor.']],
       ipucu: 'Bir tanık bedava konuşmaz. Ya bir sözle ya bir parayla konuşur. Ya da hiç.',
@@ -274,7 +274,7 @@ export const bolum6 = {
       [N, 'Leyla elini kulağına götürüyor. Ferit sana dönüyor ve sesini alçaltıyor.'],
       ['ferit', 'Maça kızı sizde. Biliyorum. Yedi günün sonunda o masada onu gösterin, Kadir Baba’nın hilekâr olduğunu herkes duysun. Barış biter.'],
       ['ferit', 'Karşılığında Körfez’de size bir yer var. Bir masa, bir sandalye. Arka masa değil, ön masa.'],
-      [N, 'Cebindeki kartın köşesi parmağına batıyor. Bu sesi daha önce bir yerde duydun; Saniye Hanım’ın telefonunda “çocuk” diye çağrılan ses.'],
+      [N, 'Cebindeki kartın köşesi parmağına batıyor. Saniye Hanım’ın gece telefonda söyledikleri aklına geliyor: “O çocuğu bırak.” Hattın öbür ucundaki Ferit miydi?'],
       [N, 'Koridordaki telefonu düşünüyorsun. “Hala” dedi. Saniye Hanım’ın ahizesindeki ruj izi gözünün önüne geliyor.', 'telefon_dinle'],
       [N, 'Ferit Leyla’nın tek küpesine bakıyor. “Öbürü?” diyor. Leyla cebine dokunuyor: “Bende. Her şeyi bir yere takmam.”', 'kupe_tek']],
       ipucu: 'Kartı Ferit’e verirsen yedi gün sonra masada o konuşur. Saklarsan bir düşmanın olur. Ama bir üçüncü yol da var.',
@@ -287,7 +287,7 @@ export const bolum6 = {
           buyuk: 'Ferit’e sahte bir maça kızı verdin. Bu blöf bir gün ya kazandıracak ya yakacak.' }] },
 
     g8b: { set: 'vapur_guverte', mood: 'gece', on: ['ferit', 'leyla'], lines: [
-      [N, 'Ferit gülümsüyor. Hiç kızmamış gibi.', 'k6_kart_sakla'],
+      [N, 'Ferit gülümsüyor; hiç kızmamış gibi.', 'k6_kart_sakla'],
       ['ferit', 'Bir gün kendiniz getirirsiniz. Herkes bir gün getirir.', 'k6_kart_sakla'],
       [N, 'Ferit kartı avucunda tutuyor, çentiğe başparmağıyla dokunuyor. Sonra kâğıt kayıklarının durduğu cebine koyuyor.', 'k6_kart_ferit'],
       ['ferit', 'Akıllı insanla iş yapmak güzel. Yedi günün sonunda görüşürüz.', 'k6_kart_ferit'],

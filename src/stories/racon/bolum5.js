@@ -59,14 +59,14 @@ export const bolum5 = {
       ['kadir', 'On iki yıldır ilk kez bana böyle konuşuyorsun. Peki. Saniye’ye sor. O gece vestiyerde o vardı. Ama sorarsan bir daha eskisi gibi bakmaz sana.', 'k5_kadir_bastir'],
       [N, 'Kadir Baba cevizi avucuna alıp bir süre tartıyor. Sonra sana geri veriyor.', 'k5_kadir_birak'],
       ['kadir', 'Bunu sende tut. Yedi gün sonra o masaya ben oturamazsam sen oturacaksın. Cevizin biri bende, biri sende.', 'k5_kadir_birak'],
-      [N, 'Aşağıdan Hilmi’nin sesi geliyor. Kadir Baba’nın yaşlı şoförü, Rüstem’in izini bulmuş.']],
+      [N, 'Aşağıdan Kadir Baba’nın yaşlı şoförü Hilmi’nin sesi geliyor; Rüstem’in izini bulmuş.']],
       next: 'f2' },
 
     f2: { set: 'sokak', mood: 'safak', lines: [
       [N, 'Gazinonun arka sokağında yağmur borusunun dibinde ezilmiş nane şekeri kâğıtları var. Hilmi bunları birer birer toplamış, mendiline dizmiş.'],
-      [N, 'Rüstem çocukken saklambaçta bulunmak isterdi. Şimdi de arkasında kâğıt bırakmış.'],
+      [N, 'Rüstem nereye gitse arkasında bir şeker kâğıdı bırakır. Bu gece de bırakmış.'],
       [N, 'Hilmi kâğıtların yolunu sabah fırının önünden iskeleye kadar izlemiş. İskele merdiveninde de bir bilet bulmuş: “Körfez Vapurları. 03.10. Eski Ambar İskelesi. Özel sefer.”'],
-      [N, 'Hilmi bir de fırıncının söylediğini aktarıyor: Gece üçe doğru biri fırının önünden ıslık çalarak geçmiş. Elinde bir şey yokmuş.']],
+      [N, 'Hilmi fırıncının söylediğini de aktarıyor: gece üçe doğru biri fırının önünden ıslık çalarak geçmiş, elinde hiçbir şey yokmuş.']],
       ipucu: 'Odadan iskeleye kadar her şey bir sırayla oldu. Önce pencere, en son vapur.',
       oyun: { tur: 'sira', soru: 'Rüstem’in gecesini Hilmi’nin defterine sırayla yaz.', hata: 3, kartlar: [
         'Pencereden çıkıp yağmur borusundan iniyor',
@@ -82,7 +82,7 @@ export const bolum5 = {
     f2b: { set: 'iskele', mood: 'safak', lines: [
       [N, 'Hilmi seni Körfez Vapurları’nın gişesine götürüyor. Gişede gözlüklü, genç bir memur bileti evirip çeviriyor.'],
       [N, '“Bu bizim biletimiz ama ben kesmedim” diyor. “Özel seferlerin biletini kaptan keser. Kaptanın yanında da hep aynı çarkçı olur, topal Yusuf.”'],
-      [N, 'Memur bileti geri vermek istemiyor. Sefer defterine bakmak için de bir bahane arıyor gibi.']],
+      [N, 'Memur bileti geri vermek istemiyor; sefer defterini açmamak için de bahane arıyor.']],
       ipucu: 'Memur ya bir ada ya bir paraya yumuşar. Ya da hiçbir şeye.',
       choices: [
         { t: 'Kadir Baba’nın adını söyle.', to: 'f2c', set: 'gise_kadir', guven: { kadir: +1 } },
@@ -105,7 +105,7 @@ export const bolum5 = {
 
     f2d: { set: 'sokak', mood: 'safak', lines: [
       [N, 'Arabayı itiyorsun. Yokuş aşağı kayınca motor bir kez hırlıyor ve çalışıyor; arka tekerin çamuru pantolonuna sıçrıyor. Hilmi camdan elini sallıyor.', 'araba_it'],
-      [N, 'Torpidoya bir kez vuruyorsun. Motor çalışıyor. Hilmi sana bakıp istavroz mu çıkarsın, dua mı etsin bilemiyor. “Sende de var o el” diyor.', 'araba_dua'],
+      [N, 'Torpidoya bir kez vuruyorsun. Motor çalışıyor. Hilmi sana bakıp gülsün mü, dua mı etsin bilemiyor. “Sende de var o el” diyor.', 'araba_dua'],
       [N, 'Minibüsçü seni tanıyor, para almıyor. Aynadan “Dün gece beyaz vapur yine çıktı” diyor. “Işıksız. Balıkçılar gördü. Söylemedim deme.”', 'araba_dolmus'],
       [N, 'Gazinonun önünde Hilmi arabadan inmeden konuşuyor, gözü yolda.', '!araba_dolmus'],
       [N, 'Gazinonun önünde Hilmi arabasını yanaştırıyor; sana yetişmiş, nefes nefese.', 'araba_dolmus'],
@@ -138,7 +138,7 @@ export const bolum5 = {
 
     f3b: { set: 'gazino', mood: 'gergin', on: ['saniye'], lines: [
       ['saniye', 'Bir ağabeyim vardı. Öldü. Gerisini sorma evladım.', 'saniye_agabey'],
-      [N, 'Saniye Hanım şekeri itiyor. Kâğıdın üstünde mavi dümen var, altında küçük harflerle “Körfez Vapurları”.', 'seker_alindi'],
+      [N, 'Saniye Hanım şekeri sana doğru itiyor. Kâğıdın üstünde mavi dümen var, altında küçük harflerle “Körfez Vapurları” yazıyor.', 'seker_alindi'],
       ['saniye', 'Koparmadım. Biri kopardı. Benim defterimden kimse sayfa koparmaz, ama biri kopardı.', 'defter_sayfasi'],
       [N, 'Şekerin kâğıdındaki dümen gözünün önünden gitmiyor. Saniye Hanım Ferit’in vapurlarının şekerini kırk yıldır neden saklıyor?']],
       next: 'f4' },
@@ -185,7 +185,7 @@ export const bolum5 = {
       ['tahsin', 'Kasadaki kâğıtlar artık bende değil. Birine emanet ettim. Kime, sorma. Ferit onları istiyor ama alamayacak.', 'tahsin_konustu'],
       [N, 'Tahsin ilk kez gülüyor. Sonra gülüşü yarıda kalıyor ve purosunu cebine geri koyuyor.', 'tahsin_guldu'],
       [N, 'Tahsin defterini kapatıp kapıya yürüyor. Bir şey söylemeyecek.', 'tahsin_sustu'],
-      [N, 'Aşağıda Şahin Reis salona girmiş. Leyla’yı almaya gelmiş; kızı bir haftadır konağa uğramıyor.'],
+      [N, 'Aşağıda Şahin Reis salona girmiş. Leyla’yı almaya gelmiş; kızı iki gündür konağa uğramıyor.'],
       ['sahin', 'Ferit beni aradı. Babamın hesabını kapatmak istiyormuş. Ne hesabıysa. Leyla, eve gidiyoruz.'],
       ['leyla', 'Ben burada kalıyorum baba. Ambar da bizimdi, kasa da.']],
       ipucu: 'Şahin Reis kızını almaya geldi. Araya girersen bir reisle kızının arasına girmiş olursun.',
@@ -195,7 +195,7 @@ export const bolum5 = {
         { t: 'Bir şey söyleme. Bu baba kız meselesi.', to: 'f5b', set: 'sahine_sus' }] },
 
     f5b: { set: 'gazino', mood: 'gergin', on: ['sahin', 'leyla'], lines: [
-      [N, 'Şahin Reis yüzüğünü durduruyor. “Kim gördü?” diye soruyor. Halat izini ve boş tarifeyi anlatıyorsun.', 'sahine_vapur'],
+      [N, 'Şahin Reis yüzüğünü durduruyor. “Kim gördü?” diye soruyor. İskeledeki izleri, mavi dümenli şeker kâğıtlarını anlatıyorsun.', 'sahine_vapur'],
       ['sahin', 'Yani bir adam babamın hesabını kapatmak için önce babamın ambarını yaktı. Peki. Aklımda.', 'sahine_vapur'],
       ['sahin', 'Sen bakarsın. Peki. Kızımı sana emanet ediyorum ama bu emanet tespihten ağır.', 'sahine_soz'],
       [N, 'Şahin Reis kızına bakıyor, sonra kapıya dönüyor. Leyla kalıyor.', 'sahine_sus'],
@@ -270,7 +270,7 @@ export const bolum5 = {
       ['leyla', 'Kasa boştu. Ama kilidi buldum. Dedem iki anahtarlı kilit taktırmış. Neden iki?', 'enkaz_leyla'],
       [N, 'Akşam ambara gitmek için kalkıyorsunuz, ama Leyla kapıda vazgeçiyor. “Yarın” diyor. “Bu gece şarkı lazım.”', 'enkaz_sonra'],
       [N, 'Akşam salon boş. Leyla plağı pikaba koyuyor; iğne cızırdıyor, sonra eski bir kadın sesi başlıyor.'],
-      [N, 'Leyla omzuna bakıyor; gömleğin pervaza çarpan yerden yırtılmış. “Kavga mı ettin?” diyor. “Omuz omuza” diyorsun. Leyla gülümsemiyor.', 'tespih_onune'],
+      [N, 'Leyla omzuna bakıyor; gömleğin omzundan yırtılmış. “Kavga mı ettin?” diyor. “Omuz omuza” diyorsun. Leyla gülümsemiyor.', 'tespih_onune'],
       ['leyla', 'Annem bu şarkının ilk dörtlüğünü mutfakta söylerdi. Babam duyunca susturur, kapıyı kapatırdı. Nedenini hiç söylemedi.'],
       [N, 'Leyla dörtlüğü plağın sesine karışarak alçak sesle söylüyor. Son dizede sesi titriyor.'],
       ['leyla', 'Mualla Hanım bu şarkıyı son kez bu sahnede söylemiş. Son dizede ağlamış, diyorlar. Sonra kimse onu bir daha görmemiş.']],
@@ -281,8 +281,8 @@ export const bolum5 = {
         { t: 'Gözünü kapıdan ayırma.', to: 'f7b', set: 'kapiyi_izledi' }] },
 
     f7b: { set: 'gazino', mood: 'gece', on: ['leyla', 'saniye'], lines: [
-      [N, 'Leyla bir an duraksıyor, sonra elini eline koyuyor. Boş salonda, devrik sandalyelerin arasında ağır ağır dönüyorsunuz.', 'dans'],
-      [N, 'Leyla gülmeye başlıyor; sözleri uyduruyorsun. Sonra o da uydurmaya başlıyor ve ikiniz plaktaki kadından daha kötü bir şarkı söylüyorsunuz.', 'sarki_soyledi'],
+      [N, 'Leyla bir an duraksıyor, sonra elini eline koyuyor. Boş salonda, masalara ters çevrilmiş sandalyelerin arasında ağır ağır dönüyorsunuz.', 'dans'],
+      [N, 'Sözleri uydurduğunu anlayınca Leyla gülmeye başlıyor. Sonra o da uyduruyor ve ikiniz, plaktaki kadının sesini bastıracak kadar kötü bir şarkı tutturuyorsunuz.', 'sarki_soyledi'],
       [N, 'Kapının camında bir gölge beliriyor, sonra kayboluyor. Leyla şarkıyı yarıda bırakıp senin baktığın yere bakıyor.', 'kapiyi_izledi'],
       [N, 'Şarkı bitince vestiyerden bir hıçkırık duyuluyor. Saniye Hanım tezgâhın arkasında, yüzünü defterine gömmüş.'],
       ['saniye', 'Bir şey yok evladım. Bu şarkı her çaldığında böyle olurum. Kırk bir yıldır.'],

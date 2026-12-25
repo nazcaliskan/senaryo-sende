@@ -45,7 +45,7 @@ export const bolum10 = {
       [N, 'Kadir Baba’nın sandalyesi yüzü kapıya dönük duruyor. Ferit bunu görünce kaşını kaldırıyor.', 'masayi_duzeltti'],
       [N, 'Kadir Baba’nın sandalyesi sırtı kapıya dönük. Kadir Baba bir an duraksıyor, sonra yine de oturuyor.', 'masa_ferit'],
       ['ferit', 'Hoş geldiniz. Ev sahibi olarak söylüyorum: ezana kadar herkes misafirimdir. Ezandan sonra hesap.'],
-      ['kadir', '{evlat}, bir dakika yukarı gel.']],
+      ['kadir', 'Bir dakika yukarı gel {evlat}.']],
       next: 'k2' },
 
     k2: { set: 'gazino_ust', mood: 'gergin', on: ['kadir'], tepki: [{ satir: 1, secenekler: [{ t: 'Anlıyorum.', y: 1 }, { t: '(sus)', y: 0 }, { t: 'Emin misin?', y: -1 }] }], lines: [
@@ -193,7 +193,7 @@ export const bolum10 = {
     // ---------- Sonsözler: her sondan önce büyük kararlar adıyla anılır ----------
     ep_e1: { set: 'gazino', mood: 'safak', on: ['kadir', 'sahin', 'leyla'], lines: [
       [N, 'Ezanın son sesi tavanda dağılırken masaya bir bir bakıyorsun.'],
-      [N, 'Vapurda poliçeyi almıştın; Rüstem o gece senin yüzünden ambarda kaldı ama poliçe bugün masada.', 'k6_police_al'],
+      [N, 'Vapurda poliçeyi almıştın; Rüstem o gece senin yüzünden vapurun ambarında kaldı, ama poliçe bugün masada.', 'k6_police_al'],
       [N, 'Vapurda Rüstem’i kurtarmıştın; kâğıdı Komiser ve Tahsin buldu, Rüstem de sana borcunu ödedi.', 'k6_rustem_kurtar'],
       [N, 'İki reis kasayı birlikte açmıştı. Bu sabah aynı masada ikisi de ayağa kalkıyor.', 'k7_kasa_birlikte'],
       [N, 'Kasayı sen açmıştın. İki reis hâlâ birbirine bakmakta zorlanıyor ama aynı yere bakıyorlar.', 'k7_kasa_sen'],
@@ -212,8 +212,8 @@ export const bolum10 = {
 
     ep_e4: { set: 'gazino', mood: 'safak', on: ['sahin', 'kadir'], lines: [
       [N, 'Elinde eksik bir el var ve bunu yalnızca sen biliyorsun.'],
-      [N, 'Vapurda Ferit’e sahte bir maça kızı vermiştin. O sabah Ferit yanık kenarlı bir kâğıt bekliyordu, temiz bir kâğıt koydu.', 'k6_kart_blof'],
-      [N, 'Şahin Reis sana bu hafta defalarca inandı: kefil istemediğinde, Nejat’ı verdiğinde, adları söylediğinde.', 'sahin>=4'],
+      [N, 'Vapurda Ferit’e sahte bir maça kızı vermiştin. Ferit bu sabah masaya, kırk bir yıllık sandığı temiz kenarlı bir kâğıt koydu.', 'k6_kart_blof'],
+      [N, 'Şahin Reis bu hafta sana defalarca inandı. Bu sabah da gözünü senden ayırmıyor.', 'sahin>=4'],
       [N, 'Tahsin’in zarfı hâlâ iç cebinde. Ağırlığı bu sabah bir silah gibi duruyor.', 'k3_zarf_al']],
       next: 'e4' },
 

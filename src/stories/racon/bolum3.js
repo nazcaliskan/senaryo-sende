@@ -42,9 +42,9 @@ export const bolum3 = {
         { t: 'Olduğun yerde kal.', to: 'c1b', set: 'ortada_kaldi', varsayilan: true }] },
 
     c1b: { set: 'iskele', mood: 'gece', on: ['rustem', 'kadir', 'sahin'], lines: [
-      [N, 'Rüstem dayısına bakıyor. Bir an küçük bir çocuk gibi dudakları titriyor.', 'rustem_dayiya'],
+      [N, 'Rüstem dayısına bakıyor. Bir an dudakları küçük bir çocuğunki gibi titriyor.', 'rustem_dayiya'],
       [N, 'Sen adım atınca Rüstem’in eli sarsılıyor ve namlu yana kayıyor.', 'rustem_adim'],
-      [N, 'Kimse kıpırdamıyor. Rüstem’in nefesi giderek hızlanıyor.', 'ortada_kaldi'],
+      [N, 'Kimse kıpırdamıyor. Rüstem’in nefesi gittikçe hızlanıyor.', 'ortada_kaldi'],
       [N, 'Kadir Baba arkasından gelip yeğeninin bileğine sert bir tokat indiriyor. Silah patlıyor; kurşun iskelenin kenarından denize gidiyor.'],
       [N, 'Kadir Baba tabancayı Rüstem’in elinden alıp ceketinin cebine koyuyor. Sonra hiçbir şey olmamış gibi cevizlerini çıkarıyor.'],
       ['kadir', 'Yirmi yıldır bu iskelede silah patlamadı. Bu gece sen patlattın. Bunun hesabını ezandan sonra konuşacağız.'],
@@ -74,10 +74,10 @@ export const bolum3 = {
       next: 'c2' },
 
     c2: { set: 'sokak', mood: 'gece', on: ['kadir'], lines: [
-      [N, 'Gazinoya yokuştan yürüyerek çıkıyorsunuz. Kadir Baba arabaya binmek istemiyor; yürürken düşünürmüş.'],
+      [N, 'Gazinoya yokuştan yürüyerek çıkıyorsunuz. Kadir Baba arabaya binmiyor; yürürken daha iyi düşünürmüş.'],
       [N, 'Sözleşmeyi gösterince sokak lambasının altında durup okuyor. K harfine gelince parmağını boşluğun üstünde tutuyor.'],
       ['kadir', 'Rüstem benim imzamı bilir. Noktayı da bilir, çocukken bana sorardı neden koyuyorsun diye. Bu imzayı o atmadı.'],
-      ['kadir', 'Bu imzayı benim kırk yıllık imzamı yalnızca kâğıttan tanıyan biri atmış. Bir kâtip mesela.'],
+      ['kadir', 'Bunu, kırk yıllık imzamı yalnızca kâğıttan tanıyan biri atmış. Bir kâtip mesela.'],
       [N, 'Kâğıdı sana geri veriyor. Yokuşun başında gazinonun ışıkları görünüyor.'],
       ['kadir', 'Ezanda bu kâğıdı masaya koyarsan yeğenimin adı da çıkar. Onu biliyorsun, değil mi?']],
       tepki: [{ satir: 5, secenekler: [{ t: 'Biliyorum Baba.', y: 1, cevap: 'Bilmen yetmez. Taşıman lazım.' }, { t: '(sus)', y: 0 }, { t: 'Kendi bilir.', y: -1, ifade: 'kizgin', cevap: 'O benim kız kardeşimin oğlu.' }] }],
@@ -104,7 +104,7 @@ export const bolum3 = {
       next: 'c3' },
 
     c3: { set: 'mahzen', mood: 'gergin', on: ['nejat'], lines: [
-      [N, 'Gazinoya döner dönmez mahzene iniyorsun. Mavi dümen damgalı sandıklar hâlâ fıçıların arkasında duruyor.'],
+      [N, 'Oradan doğruca mahzene iniyorsun. Mavi dümen damgalı sandıklar hâlâ fıçıların arkasında duruyor.'],
       [N, 'Nejat mutfaktan seninle iniyor. Elinde bir fener, ayakları titriyor ama yanından ayrılmıyor.', 'k2_nejat_koru'],
       [N, 'Nejat mahzenin köşesinde bir sandalyeye oturtulmuş. Dudağı patlamış, gözünün altı morarmış. Seni görünce başını çeviriyor.', 'k2_nejat_ver'],
       ['nejat', 'Bu sandıkları bir hafta önce getirdiler. Tahsin Bey “emanet” dedi, ben de sormadım.', 'k2_nejat_koru'],
@@ -141,7 +141,7 @@ export const bolum3 = {
       [N, 'Merdivenden çıkarken mutfağın önünden geçiyorsun. Aşçı Hamdi tezgâhın başında, sabaha karşı sigarasını içiyor.'],
       [N, 'Hamdi seni görünce sigarayı lavaboya atıyor. Gece yarısını yirmi geçe Rüstem Bey’in elinde bir ceketle mutfağa daldığını, kafesin arkasındaki küçük kapıdan çıkıp beş dakika sonra döndüğünü anlatıyor.'],
       [N, '“Ceket koltuğunun altındaydı” diyor Hamdi. “Bir de eli yem doluydu, kuşun yemi. Ne yapıyorsun bey dedim, bana göz kırptı.”'],
-      [N, 'Hamdi bunu masada söyler mi? Önlüğünü sıkıp bırakıyor. Kırk yıldır bu mutfakta, kimsenin kavgasına karışmamış.']],
+      [N, 'Hamdi bunu masada söyler mi? Önlüğünü sıkıp bırakıyor. Kırk yıldır bu mutfakta çalışıyor ve kimsenin kavgasına karışmamış.']],
       ipucu: 'Hamdi masada konuşursa Rüstem’in gecesi saat saat ortaya çıkar. Ama Hamdi bu ailelerin hiçbirine borçlu değil.',
       choices: [
         { t: '“Masada bunu söyler misin Hamdi Usta? Arkanda ben olacağım.”', to: 'c5', set: 'hamdi_tanik', guven: { kadir: +1 } },
@@ -187,7 +187,7 @@ export const bolum3 = {
       [N, 'Saniye Hanım defteri çekmeceye kilitleyip anahtarı göğsündeki zincire takıyor. “Sen bilirsin” diyor.', 'saniye_korudu'],
       [N, 'Saniye Hanım defteri koltuğunun altına alıyor. “Ezanda masanın üç adım gerisinde olacağım” diyor.', 'saniye_masaya'],
       [N, 'Saniye Hanım bir süre bakıyor, sonra defteri açıp on dört numaranın satırını gösteriyor: “00.20. Rüstem Bey aldı.”', 'saniye_ozur'],
-      ['saniye', 'Özür dileyen adam az gördüm. Al bak, yaz aklına.', 'saniye_ozur'],
+      ['saniye', 'Özür dileyen insan az gördüm. Al bak, yaz aklına.', 'saniye_ozur'],
       [N, 'Saniye Hanım başını eğip defterine dönüyor. Yanından geçerken bakmıyor bile.', 'saniye_gecti'],
       [N, 'Merdivenin başında Tahsin duruyor. Ceketinin cebinden kalın bir zarfın köşesi görünüyor.']],
       next: 'c7' },
@@ -217,7 +217,7 @@ export const bolum3 = {
     c8: { set: 'gazino_ust', mood: 'gergin', on: ['rustem'], lines: [
       [N, 'Rüstem’in kravatı gevşemiş, saçı alnına düşmüş. Bir nane şekerini dişlerinin arasında kırıyor.'],
       ['rustem', 'Masada adımı söyleyecek misin? Dayımın önünde?'],
-      ['rustem', 'Çocukken yokuşta saklambaç oynardık, hatırlıyor musun? Hep ben ebe olurdum. Bulunmak isterdim çünkü.'],
+      ['rustem', 'Çocukken yokuşta saklambaç oynardık, hatırlıyor musun? Hep aynı yere saklanırdım. Bulunmak isterdim çünkü.'],
       [N, 'Şekerin kâğıdını buruşturup yere atıyor. Ellerine bakıyor, sonra sana.'],
       ['rustem', 'Ben bulunmak istemiyorum bu sefer. Ama sen de beni saklamazsın. Biliyorum.']],
       ipucu: 'Rüstem’e verdiğin söz, masada dayısının yüzüne kimin bakacağını belirler.',
@@ -249,13 +249,13 @@ export const bolum3 = {
       [N, 'Leyla gözlerini kapatıp başını hafifçe eğiyor. Küpeyi takarken parmakların boynuna değiyor.', 'kupe_takti'],
       [N, 'Leyla küpeyi sana uzatıyor ama yüzüne bakmıyor.', 'kupe_sende'],
       [N, 'Leyla küpeyi avucunda sıkıp çantasına koyuyor.', 'kupe_leylada'],
-      [N, 'Merdivenden inerken masaya ne anlatacağını kafanda sıraya diziyorsun. Ezana on beş dakika var.']],
+      [N, 'Merdivenden inerken masaya ne anlatacağını kafanda sıraya diziyorsun. Ezana beş dakika var.']],
       ipucu: 'Önce satış oldu, sonra karanlık. Tespih makastan sonra kimin eline geçti, kuş onu nereye taşıdı?',
       oyun: { tur: 'sira', soru: 'Masada anlatacağın hikâye. Sırayla.', hata: 3, kartlar: [
         'Ambar üç hafta önce sahte imzayla satıldı',
         'Tahsin iki kez öksürdü, Nejat şalteri indirdi',
         'Karanlıkta ip makasla kesildi',
-        'Rüstem ceketini vestiyerden alıp tespihi yem kabına sakladı',
+        'Rüstem senin ceketini alıp tespihi yem kabına sakladı',
         'Bir tane senin ceketinin cebine kondu',
         'Cevdet tespihi karnişteki yuvasına taşıdı'],
         sonucMetni: { dogru: 'Hikâye yerine oturuyor. Her parçanın bir delili var.', yanlis: 'Parçalar elinde ama sırası karışık. Masada bunu toparlaman gerekecek.' } },
@@ -288,14 +288,14 @@ export const bolum3 = {
 
     c9z: { set: 'gazino', mood: 'safak', on: ['tahsin', 'kadir', 'sahin'], lines: [
       ['tahsin', 'Paramı aldın, adımı verdin! Herkes duysun, bu adam benden zarf aldı!'],
-      [N, 'Tahsin cebinden düşen bir banknotu gösteriyor gibi parmağını sana uzatıyor. Zarf hâlâ senin iç cebinde ve herkes onun şişkinliğine bakıyor.'],
+      [N, 'Tahsin titreyen parmağını sana uzatıyor. Zarf hâlâ senin iç cebinde; herkesin gözü ceketinin şişkinliğinde.'],
       [N, 'Kadir Baba sana dönüp bakıyor. Şahin Reis bakmıyor bile.']],
       next: 'c9b' },
 
     c10: { set: 'gazino', mood: 'safak', on: ['sahin', 'kadir', 'tahsin', 'leyla'], lines: [
       [N, 'Kapıdan bir garson koşarak giriyor. Nefes nefese, eliyle iskeleyi gösteriyor.'],
       [N, '“Yangın! Eski Ambar yanıyor!”'],
-      [N, 'Herkes kapıya koşuyor. Masada otuz üç tane kehribar, kesik bir ip ve gümüş bir lale imame kalıyor.']],
+      [N, 'Herkes kapıya koşuyor; sandalyeler devriliyor, birinin bardağı yerde kırılıyor. Masada otuz üç kehribar tane, kesik bir ip ve gümüş bir lale imame kalıyor.']],
       ipucu: 'Tespih masada tek başına kalacak. Ya da sen kalacaksın.',
       choices: [
         { t: 'Tespihi mendile sar, cebine koy ve kapıya koş.', to: 'c10b', set: 'tespih_cepte' },
@@ -304,8 +304,8 @@ export const bolum3 = {
     c10b: { set: 'gazino', mood: 'safak', on: ['sahin', 'kadir', 'tahsin', 'leyla'], son: true, lines: [
       [N, 'Kapıdan çıkarken Şahin Reis cebindeki tespihin şişkinliğine bakıp başını sallıyor.', 'tespih_cepte'],
       [N, 'Kapıdan çıkarken arkana bakıyorsun. Tespih masada; Saniye Hanım vestiyerden çıkıp yanına yürüyor.', 'tespih_masada'],
-      [N, 'Yokuşun dibinde, denizin kıyısında ambarın çatısından turuncu alevler yükseliyor.'],
-      [N, 'Tahsin yanından geçerken kulağına eğiliyor: “Ben yakmadım.” Sesi hayatında ilk kez korkmuş gibi.'],
+      [N, 'Yokuşun dibinde, denizin kıyısında ambarın çatısından turuncu alevler yükseliyor. Duman sabahın soluk ışığına karışıp yokuşa doğru yayılıyor.'],
+      [N, 'Tahsin yanından geçerken kulağına eğiliyor: “Ben yakmadım.” Sesi ilk kez korkmuş geliyor.'],
       [N, 'Leyla kolunu tutuyor ve iskeleyi gösteriyor. Tarifede olmayan beyaz bir vapur, ışıksız, iskeleden ayrılıyor.'],
       [N, 'Vapurun güvertesinde krem rengi takım elbiseli bir adam duruyor. Uzaktan yüzü seçilmiyor ama elini kaldırıp gazinoya doğru selam veriyor.'],
       [N, 'Kadir Baba ile Şahin Reis kapının eşiğinde yan yana duruyor. Yirmi yıl sonra ilk kez aynı yöne bakıyorlar.']],

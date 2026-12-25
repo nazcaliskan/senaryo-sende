@@ -34,7 +34,7 @@ export const bolum7 = {
 
     h1: { set: 'iskele', mood: 'gece', bolum: 'Bölüm 7 · İki Kilit, İki Anahtar', on: ['kadir', 'sahin', 'leyla'], lines: [
       [N, 'Gece yarısı, yanmış iskele. Ferit’in vapuru öfkeyle düdük çalıp uzaklaşıyor. İki reis sana bakıyor.'],
-      [N, 'Vapurda gördüğün her şey cebinde ya da aklında. Sofradaki boş sandalye, kamara, aşağıdaki Rüstem, güvertedeki teklif.'],
+      [N, 'Vapurda gördüğün her şey ya cebinde ya aklında: sofradaki boş sandalye, kamara, aşağıdaki Rüstem, güvertedeki teklif.'],
       ['leyla', 'Ben anlatabilirim. Ben de oradaydım.'],
       ['sahin', 'Sen sus kızım. {Kh} anlatsın.']],
       ipucu: 'Ne anlattığın, iki reisin sana ne anlatacağını belirler. Ferit’in teklifini söylersen Kadir Baba duyar.',
@@ -47,7 +47,7 @@ export const bolum7 = {
       [N, 'Ferit’in teklifini anlatırken Kadir Baba yüzünü denize çeviriyor. Kartı Ferit’e verdiğini söyleyince cevizler duruyor.', 'k6_kart_ferit'],
       [N, 'Ferit’in teklifini anlatıyorsun. Kadir Baba kartın hâlâ sende olduğunu duyunca bir kez başını sallıyor.', '!k6_kart_ferit'],
       ['leyla', 'Babasının yeri boştu. Kendi sofrasında babasına yer açmış. Bir de beni küpelerimden tanıdı. Mualla Hanım’ın küpeleriymiş.', 'leyla_anlatsin'],
-      [N, 'Şahin Reis Leyla’nın küpelerine uzun uzun bakıyor. Babasının bunları annesine taktığı günü hatırlıyor gibi.'],
+      [N, 'Şahin Reis Leyla’nın küpelerine uzun uzun bakıyor; babasının bu küpeleri kendi karısına taktığı günü hatırlıyor olmalı.'],
       ['sahin', 'Yirmi yıl önce o çocuk, Ferit, o kartı bana getirdi. Babam hastaydı. “Baban hileyle kazandı, ortağı da Kadir” dedi.'],
       ['sahin', 'O gece hayatımda ilk ve son kez içtim. Yakamoz’a geldim, Kadir’in önüne bir kupa ikilisi fırlattım. Sordum: “Hile yaptın mı?”']],
       next: 'h2' },
@@ -95,7 +95,7 @@ export const bolum7 = {
       delil: 'mualla_mektubu', next: 'h5b' },
 
     h5b: { set: 'iskele', mood: 'safak', on: ['leyla', 'kadir'], tepki: [{ satir: 1, secenekler: [{ t: 'Saniye Hanım’a soralım.', y: 1, cevap: 'Sorarız. Ama o anlatmak isteyince.' }, { t: '(mektuba bak)', y: 0 }, { t: 'Vestiyerci mi bilecek?', y: -1, cevap: 'Kırk bir yıldır her şeyi o asıyor evladım.' }] }], lines: [
-      ['leyla', 'O lambayı barış gecesi ben yaktım, sonra kıstım. Herkes yangını benim lambam çıkardı sanacak diye korktum.'],
+      ['leyla', 'O lamba barış gecesi yanıyordu. Ambara en son benim girdiğimi düşünürler, yangını o lamba çıkardı sanırlar diye korktum.'],
       ['kadir', 'Saniye bilir, diyor. Kırk bir yıldır vestiyerde duran Saniye.'],
       [N, 'Kadir Baba mektubu Leyla’nın elinden alıyor, sonra geri veriyor. “Sende dursun kızım. Deden senin.”'],
       [N, 'Yerde üç erimiş şişe dibi var; üçü de ambarın üç ayrı köşesinde. Taşlar yanmamış, yalnızca kararmış.']],
@@ -138,13 +138,13 @@ export const bolum7 = {
       [N, 'Kadir Baba anlatırken nefesi düzeliyor. Asansör bir sarsıntıyla yeniden kalkıyor; Kadir Baba cümlesini bitirmeden susuyor.', 'asansor_husnu'],
       [N, 'Kapıyı yumrukladıkça asansör daha çok sallanıyor. Yaşlı kadın “Evladım, yapma” diyor. On dakika sonra bir görevli dışarıdan kapıyı açıyor.', 'asansor_alarm'],
       [N, 'Kadir Baba dışarı çıkınca merdiven boşluğunun penceresini açıp derin derin nefes alıyor. Sana bakmıyor; bakarsa ne gördüğünü bileceksin.', 'asansor_alarm'],
-      [N, 'Kadın kutuyu açıyor, bir mumu çakmağınla yakıyorsun. Küçük alev üçünüzün yüzünü aydınlatıyor. Kadir Baba ilk kez gülüyor: “Kimin doğum günü?”', 'asansor_mum'],
+      [N, 'Kadın kutuyu açıyor; çantasından çıkan kibritle bir mumu yakıyorsun. Küçük alev üçünüzün yüzünü aydınlatıyor. Kadir Baba ilk kez gülüyor: “Kimin doğum günü?”', 'asansor_mum'],
       [N, 'Asansör yeniden kalkıyor. Kadın üçüncü katta inerken Kadir Baba’ya bir dilim pasta uzatıyor; Kadir Baba almıyor ama teşekkür ediyor.', 'asansor_mum']],
       next: 'h6' },
 
     h6: { set: 'hastane', mood: 'gergin', on: ['rustem'], lines: [
       [N, 'Öğlen. Devlet hastanesinin üçüncü katında Rüstem bir yatağa uzanmış. Sol bileği alçıda; filikaya inerken halata takılmış.', 'k6_rustem_kurtar'],
-      [N, 'Öğlen. Devlet hastanesinin üçüncü katında Rüstem bir yatağa uzanmış. Yüzü sargılı; sabaha karşı Ferit’in adamları onu iskeleye bırakıp gitmiş.', 'k6_police_al'],
+      [N, 'Öğlen. Devlet hastanesinin üçüncü katında Rüstem bir yatağa uzanmış. Yüzü sargılı, sol bileği alçıda; sabaha karşı Ferit’in adamları onu iskeleye bırakıp gitmiş.', 'k6_police_al'],
       ['rustem', 'Kuzum. Gel otur. Hayatımı sana borçluyum. Ne istersen söyleyeceğim.', 'k6_rustem_kurtar'],
       ['rustem', 'Beni o ambarın dibinde bıraktın. Bir kâğıt için. Ama söyleyeceğim, çünkü dayım istedi.', 'k6_police_al'],
       ['rustem', 'Beş buçukta vapur ambarın iskelesine yanaştı. İki adam indi, ellerinde üç şişe. Biri topallıyordu; çarkçı Yusuf, eski şehir hatlarından.'],
@@ -245,8 +245,8 @@ export const bolum7 = {
 
     h8: { set: 'sokak', on: [], soru: 'Yusuf’u nasıl konuşturacaksın?', lines: [
       [N, 'Kazın sahibi Nesrin. Elleri hamurlu, başörtüsünün ucunu dişlerinin arasına almış. Arkasında Yusuf’un aksak adımları duyuluyor.'],
-      [N, 'Yusuf altmışlarında, sol bacağı aksak bir adam. Seni görünce kapıyı kapatmak istiyor; Nesrin “Bırak gelsin” deyip önüne bir tabure çekiyor.'],
-      [N, 'Yusuf avludaki tabureye çöküyor. Barış sabahı vapurdaymış. Kaptan emir almış, vapur yanaşmış, kendisi ve bir tayfa üç şişeyi ambara taşımış.'],
+      [N, 'Yusuf altmışlarında, sol bacağı aksak. Seni görünce kapıyı kapatmak istiyor; Nesrin “Bırak gelsin” deyip önüne bir tabure çekiyor.'],
+      [N, 'Yusuf avludaki tabureye çöküyor. Barış sabahı vapurdaymış: kaptan emir almış, vapur yanaşmış, kendisiyle bir tayfa üç şişeyi ambara taşımış.'],
       [N, '“Bana lamba yağı dediler” diyor. “Sonra ateş gördüm. Seyir defterinin o sayfasını gece kopyaladım. Bir gün lazım olur diye.”'],
       [N, 'Kopyalanmış sayfa cebinde. “05.35 Eski Ambar İskelesi, armatör emri. 05.48 ayrılış.” Ama eli titriyor; oğlu Ferit’in vapurlarında çalışıyor.'],
       [N, 'Avlunun köşesinde kaz simidini bitirmiş, Yusuf’un ayağının dibine gelip oturuyor. Yusuf kazın başını okşarken eli biraz duruluyor.', 'kaz_simit'],
@@ -294,7 +294,7 @@ export const bolum7 = {
       [N, 'Valizi iskeleye kadar taşıyorsun. Saniye Hanım bir motorcuya işaret ediyor, sonra valizi elinden alıyor. “Buradan sonrası benim” diyor. Motor karanlığa karışıyor.', 'saniye_tasi'],
       [N, 'Saniye Hanım sana uzun uzun bakıyor. “Akıllı çocuksun” diyor. “Ama bazı yerlere insan yalnız gider.” Işığı söndürüyor ve seni kapıya kadar geçiriyor.', 'saniye_sor'],
       [N, 'Işığı birlikte söndürüyorsunuz. Karanlıkta Saniye Hanım’ın “Sağ ol” dediğini duyuyorsun, sonra kapının çıt sesini.', 'saniye_git'],
-      [N, 'Ertesi sabah dokuz. Saniye Hanım kırk bir yıldır her sabah dokuzda vestiyerde olur. Bugün yok.'],
+      [N, 'Ertesi sabah dokuz. Saniye Hanım kırk bir yıldır her sabah dokuzda vestiyerde olur; bugün yok.'],
       [N, 'Tezgâhın üstünde anahtarları duruyor. On bir numaralı askı boş; kürk gitmiş.', '!k4_tespih_saniye'],
       [N, 'Tezgâhın üstünde anahtarları duruyor. On bir numaralı askıda yalnızca Hüsnü Reis’in tespihi kalmış; kürk gitmiş.', 'k4_tespih_saniye'],
       [N, 'Defterin ilk sayfası açık: “11. Mualla Hanım’ın kürkü. Emanet. Sahibi dönene kadar.” Altında bugünün tarihi ve yeni bir satır: “11. Kürk. Sahibine götürüldü.”'],

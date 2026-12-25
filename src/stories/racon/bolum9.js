@@ -61,7 +61,7 @@ export const bolum9 = {
     j2: { set: 'gazino', mood: 'gergin', on: ['saniye?k8_saniye_tanik', 'saniye?k8_saniye_tuzak'], lines: [
       [N, 'Kilit levyenin altında çatırdayarak açılıyor. Ferit’in adamı bir şey demeden telefon kulübesine koşuyor.', 'kilidi_kirdi'],
       [N, 'Arka kapı inleyerek açılıyor. Nejat eşikte durup gazinosuna bakıyor, gözleri doluyor.', 'arka_kapi'],
-      [N, 'Adam bir süre düşünüyor, sonra anahtarı atıyor. “Ev sahibi kibar adamdır” diyor. “Kibar adama kibar cevap.”', 'ferit_adami'],
+      [N, 'Adam bir süre düşünüyor, sonra anahtarı sana atıyor. “Ev sahibi kibar adamdır” diyor. “Kibar adama kibar cevap.”', 'ferit_adami'],
       [N, 'Salon değişmiş. Tezgâhlar cilalanmış, perdeler yıkanmış. Barış masası yeniden kurulmuş ve başına oyma, maun bir sandalye konmuş.'],
       [N, 'Sandalyenin sırtında oyma bir dümen var. Kara Cemil’in sandalyesi bu; Ferit babasının yerini hazırlamış.'],
       ['saniye', 'Dokuzda buradayım evladım. Kırk bir yıldır öyle. Defterim de yanımda.', 'k8_saniye_tanik'],
@@ -112,7 +112,7 @@ export const bolum9 = {
       [N, 'Kapıdan beyaz bıyıklı yaşlı bir adam giriyor. Beyaz Körfez’in kaptanı; bileğinde solmuş bir çapa dövmesi var.'],
       [N, 'Kaptan Rıza kırk yıl önce Kara Cemil’in de kaptanıymış. Koltuğunun altında deri kaplı kalın bir defter taşıyor.'],
       [N, '“Yusuf sözünü tuttuğunuzu söyledi” diyor. “Oğluna kimse dokunmadı. Ben de kendi sözümü tutayım.”', 'k7_yusuf_soz'],
-      [N, '“Rüstem’i filikaya siz indirmişsiniz” diyor. “O çocuğu ben de ambara kapatamazdım. Ama kapattılar.”', 'k6_rustem_kurtar'],
+      [N, '“Rüstem’i filikaya siz indirmişsiniz” diyor. “O çocuğun ambarda bağlı durmasına ben de razı değildim. Ama sesimi çıkaramadım.”', 'k6_rustem_kurtar'],
       [N, 'Defteri açıp bir sayfayı gösteriyor. Kendi el yazısıyla: “05.35 Eski Ambar İskelesi. Armatör emri. 05.48 ayrılış.” Asıl seyir defteri bu.']],
       ipucu: 'Asıl defter masaya gelirse kimse “tadilat” diyemez. Kaptanı masaya getirmek daha da zor.',
       choices: [
@@ -125,7 +125,7 @@ export const bolum9 = {
       ['tahsin', 'Işıklar sönünce ipi makasımla kestim. İki öksürük, on bir saniye. Tespihi lavabo koridorunda Rüstem’e verdim. Taneyi senin cebine o koydu.'],
       ['tahsin', 'İki ailenin imzasını ben attım. Ağabeyimin S’sini kırk yıldır ben yazarım. Kadir’in K’sindeki noktayı bilmiyordum.'],
       [N, 'Kalemini bırakıp ellerine bakıyor.'],
-      ['tahsin', 'Hep arka masadaydım. Ferit bana ön masayı gösterdi. Poliçeyi de bana imzalatmak istedi; imzalamadım, suretini sakladım. Asılları Saniye’ye verdim.'],
+      ['tahsin', 'Hep arka masadaydım. Ferit bana ön masayı gösterdi. Poliçeyi de bana imzalatmak istedi; imzalamadım, suretini sakladım. Kasadaki kâğıtların asıllarını da Saniye’ye verdim.'],
       [N, 'Tahsin ceketinin cebinden yirmi yıllık purosunu çıkarıyor. Bir süre parmaklarının arasında çeviriyor. “Ateşin var mı?” diye soruyor, kendi sorusuna şaşırarak.']],
       ipucu: 'Tahsin konuştu. Onu ezanda tanık yaparsan sözünü tutman gerekir. Ağabeyine verirsen hesap evin içinde görülür.',
       choices: [
@@ -135,10 +135,10 @@ export const bolum9 = {
           buyuk: 'Tahsin’i ağabeyine teslim ettin. Tahsin artık masada susacak.' }] },
 
     j3a: { set: 'gazino_ust', mood: 'gergin', on: ['tahsin'], lines: [
-      [N, 'Tahsin purosunu hâlâ tutuyor. Gözü çakmağında.']],
+      [N, 'Tahsin purosunu hâlâ tutuyor; gözü senin elinde.']],
       ipucu: 'O puro yirmi yıldır bir sevinç günü bekliyor. Bugün o gün mü?',
       choices: [
-        { t: 'Çakmağı çak, purosunu yak.', to: 'j3b', set: 'puro_yak' },
+        { t: 'Bir kibrit çak, purosunu yak.', to: 'j3b', set: 'puro_yak' },
         { t: '“Ezandan sonra yak Tahsin Bey. O zaman bir sebebi olur.”', to: 'j3b', set: 'puro_bekle' }] },
 
     j3b: { set: 'gazino_ust', mood: 'gergin', on: ['tahsin', 'sahin'], lines: [
