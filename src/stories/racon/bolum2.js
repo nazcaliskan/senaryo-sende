@@ -124,6 +124,7 @@ export const bolum2 = {
         { id: 'defter', delil: 'vestiyer_defteri', sonuc: 'dogru', tepki: '“Sıfır sıfır yirmi, Rüstem” diye okuyor Leyla. “Senin ceketin. Senin ailen.” Sesi titremiyor. Yazık ki titremiyor.' },
         { id: 'makas', delil: 'puro_makasi', sonuc: 'dogru', tepki: 'Leyla ipek lifine bakıyor, sonra bir daha. “Amcamın makası. Amcam bu makasla yalnızca puro keser derdi.”' },
         { id: 'sigorta', delil: 'sigorta', sonuc: 'yanlis', tepki: '“Şalteri Nejat indirdi” diyor Leyla. “Bunu herkes biliyor. Kim indirtti, onu göster.”' },
+        { id: 'ip', ad: 'Kesik ip', t: 'Tespihin ipi koparılmamış, makasla kesilmiş.', sonuc: 'dogru', tepki: 'Leyla ipin ucunu parmaklarının arasında çeviriyor. “Koparılmamış, kesilmiş. Bunu yapan makasını yanında taşıyor.” Sana bakıyor. “Sende makas yok.”' },
         { id: 'leblebi', ad: 'Cebindeki leblebi', t: 'Cevdet için aldığın leblebinin son ikisi.', sonuc: 'komik', tepki: 'Leyla bir leblebiyi alıp ağzına atıyor. “Delil buysa ben de suçluyum artık.” İlk kez gülüyor.' }] },
       choices: [
         { t: 'Leyla’ya bir delil gösterdin.', to: 'b8c', sonuc: 'dogru', adim: 't2_ezan.leyla', guven: { leyla: +1 } },

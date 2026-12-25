@@ -349,7 +349,7 @@ export const bolum5 = {
       ['halit', 'Yirmi yıl önce de bu salonda bir tutanak yazdım. Bir masa devrildi, bir adam yaralandı, kimse şikâyetçi olmadı. Ama tutanakta bir şey yazdım ki kimse okumadı. Yerde bir iskambil kâğıdı vardı. Biri onu birinin yüzüne fırlatmıştı.'],
       [N, 'Yüzün değişmiş olmalı. Komiser kalemini alıp ucunu diliyle ıslatıyor.'],
       ['halit', 'Bir şey biliyorsun. Söylemek zorunda değilsin. Ben de sormak zorunda değilim. Ama emekliliğime bir yıl var ve ben bu semtte bir dosyayı yarım bırakmadan gitmek istemiyorum.'],
-      [N, 'Cebinde maça kızı, aklında sigorta etiketinin numarası, Komiser’in kalemi kâğıtta. Ne veriyorsun?']],
+      [N, 'Maça kızı Kadir Baba’nın cüzdanında; aklında o çentik ve sigorta etiketinin numarası var. Komiser’in kalemi kâğıtta. Ne veriyorsun?']],
       ipucu: 'Bir polise verdiğin şey bir daha senin olmaz; ama başka bir kapıyı açar. Neyi verdiğin, bu yaşlı adamın hangi dosyayı açacağını belirler.',
       choices: [
         { t: 'Sigorta etiketinin numarasını söyle: “Taşa sigorta yapılmış Komiserim. Yangından altı gün önce.”', to: 'f6c', set: 'halite_sigorta', adim: 'r5_kart.halit', guven: { sahin: +1 } },
