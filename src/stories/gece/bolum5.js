@@ -89,13 +89,13 @@ export const bolum5 = { start: 'g5soguk',
     next: 'e2c' },
 
   e2c: { set: 'iskele', on: ['orhan', 'salih'],
-    tepki: [{ satir: 1, secenekler: [{ t: 'Kayıkhane kilitli.', y: 1, cevap: 'Anahtar her zaman bulunur.' }, { t: '(Salih’e bak)', y: 0 }, { t: 'Buyurun.', y: -1, cevap: 'Teşekkür ederim. Çok naziksiniz.' }] }],
+    tepki: [{ satir: 2, secenekler: [{ t: 'Doğru.', y: 1, cevap: 'Doğru tabii.' }, { t: '(Orhan’a bak)', y: 0 }, { t: 'Bıraksana baksın.', y: -1, cevap: 'Bırakmam.' }] }],
     lines: [
     [N, 'Orhan gitmeden önce kayıkhanenin önünde duruyor. Demir kapının menteşelerine bakıyor; yağlı ve parlak.'],
-    ['orhan', 'Kayıkhaneye de bir göz atmam lazım. Eskiden mahzene açılan bir geçit varmış.', '!k5_plan_kerem'],
-    ['orhan', 'Kerem Bey beni bırakınca bir dakika dönüp kayıkhaneye bakayım dedim. Eskiden mahzene açılan bir geçit varmış.', 'k5_plan_kerem'],
-    [N, 'Salih kapının önüne geçiyor. Kollarını kavuşturmuyor, kapıyı da kapatmıyor; yalnızca orada duruyor.'],
+    [N, 'Salih, Orhan daha bir şey demeden kapının önüne geçiyor. Kollarını kavuşturmuyor; yalnızca orada duruyor.'],
     ['salih', 'Kayıkhanede kayık var, Orhan Bey. Başka bir şey yok.'],
+    ['orhan', 'Yine de bir göz atmam lazım. Eskiden mahzene açılan bir geçit varmış.', '!k5_plan_kerem'],
+    ['orhan', 'Kerem Bey beni bırakınca bir dakika dönüp bakayım dedim. Eskiden mahzene açılan bir geçit varmış.', 'k5_plan_kerem'],
     [N, 'Orhan gülümsüyor, bir adım geri çekiliyor. Islak taşta ayakkabısının izi kalıyor.']],
     ipucu: 'Bu adamı kayıkhaneye sokarsan ne aradığını görürsün. Sokmazsan, aradığı şey biraz daha saklı kalır.',
     choices: [

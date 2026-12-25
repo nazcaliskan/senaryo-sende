@@ -161,9 +161,7 @@ export const bolum2 = { start: 'g2soguk',
       { t: '“Haklısın. Bu cümle bir şey saklıyor.”', to: 'b3c', set: 'kereme_hak', guven: { kerem: +1 } },
       { t: 'Bir şey deme. Tutanağı katla, dosyaya koy.', to: 'b3c', set: 'tutanak_sustu' }] },
 
-  b3c: { set: 'yali', mood: 'gece', on: ['kerem'],
-    tepki: [{ satir: 2, secenekler: [{ t: 'Buradayım.', y: 1, cevap: 'İyi. Orada kal. Kıpırdama.' }, { t: '(feneri yak)', y: 0 }, { t: 'Korktun mu?', y: -1, cevap: 'Korkmadım. Gözlerim alışıyor sadece.' }] }],
-    lines: [
+  b3c: { set: 'yali', mood: 'gece', on: ['kerem'], lines: [
     ['kerem', 'Salih Usta’yı tanımıyorum ki. Ama sen tanıyorsun galiba.', 'salihi_savundu'],
     ['kerem', 'Değil mi? Ben de öyle düşünüyorum. Ama yüksek sesle söyleyemiyorum.', 'kereme_hak'],
     [N, 'Kerem dosyayı çantasına koyarken bütün ışıklar bir anda sönüyor. Elektrik kesildi.'],

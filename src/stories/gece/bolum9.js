@@ -82,7 +82,6 @@ export const bolum9 = { start: 'g9soguk',
       { t: 'Nermin düğümü kendisi bağladı.', to: 'i3', set: 'tel_nermin' }] },
 
   i3: { set: 'bahce', mood: 'gergin', bolum: 'İkindi', on: ['salih'],
-    tepki: [{ satir: 2, secenekler: [{ t: 'Anlat, Salih Usta.', y: 1, cevap: 'Anlatırım. Bir kere.' }, { t: '(yanına otur)', y: 0 }, { t: 'Şimdi mi?', y: -1, cevap: 'Fırtına geliyor. Fırtınada anlatılır.' }] }],
     lines: [
     [N, 'Düğüm sağlam. Nermin teli bir kere çekiyor; yukarıda, salonda, nota kısık ama temiz çalıyor.', 'tel_baglandi'],
     [N, 'Nermin düğümü iki saniyede atıyor. Teli çekiyor; yukarıda nota kısık ama temiz çalıyor.', 'tel_nermin'],

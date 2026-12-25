@@ -73,7 +73,7 @@ export const bolum3 = { start: 'g3soguk',
     next: 'c1d' },
 
   c1d: { set: 'iskele', bolum: 'Çarşamba', on: ['salih'],
-    tepki: [{ satir: 1, secenekler: [{ t: 'Ben tutarım.', y: 1, cevap: 'Tut. Sağlam tut.' }, { t: '(menteşeyi tut)', y: 0 }, { t: 'Neden bu kadar uğraşıyorsun?', y: -1, cevap: 'Kapı gıcırdarsa duyarlar.' }] }],
+    tepki: [{ satir: 1, secenekler: [{ t: 'Ben tutarım.', y: 1, cevap: 'Tut. Sağlam tut.' }, { t: '(menteşeyi tut)', y: 0 }, { t: 'Bu kadar uğraşma.', y: -1, cevap: 'Kapı gıcırdarsa duyarlar.' }] }],
     lines: [
     [N, 'Çarşamba sabahı Salih kayıkhanenin demir kapısının menteşelerini yağlıyor. Sen kapıyı tutuyorsun.'],
     ['salih', 'Bu kapı otuz yıldır gıcırdamadı. Ben bırakmadım.'],
@@ -258,7 +258,6 @@ export const bolum3 = { start: 'g3soguk',
       { t: 'Telefonu bıraktın.', to: 'c7', set: 'kerem_birakti' }] },
 
   c7: { set: 'bahce', mood: 'gece', bolum: 'Cumartesi gecesi', on: ['nermin'],
-    tepki: [{ satir: 2, secenekler: [{ t: 'Kapanmaz.', y: 1, cevap: 'İyi. Kapanmasın.' }, { t: '(yanında yürü)', y: 0 }, { t: 'Neden kapansın?', y: -1, cevap: 'Her şey kapanır. Sen yeni geldin, bilmezsin.' }] }],
     lines: [
     [N, 'Cumartesi gece üçte kayıkhanenin demir kapısı açılıyor. Nermin çıplak ayakla çimenlere basıyor.', 'bahce_davet'],
     [N, 'Cumartesi gece üçte, her gece olduğu gibi, kayıkhanenin demir kapısı açılıyor. Bu sefer sen gül ağacının yanında bekliyorsun.', '!bahce_davet'],

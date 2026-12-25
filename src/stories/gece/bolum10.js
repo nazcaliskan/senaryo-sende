@@ -61,7 +61,6 @@ export const bolum10 = { start: 'g10soguk',
     next: 'j0' },
 
   j0: { set: 'yali', mood: 'safak', bolum: 'Bölüm 10 · On Dört Kasım', on: ['nermin', 'feride', 'kerem'],
-    tepki: [{ satir: 2, secenekler: [{ t: 'Hazırız.', y: 1, cevap: 'Hazır mıyız? İyi.' }, { t: '(teli tut)', y: 0 }, { t: 'Ya olmazsa?', y: -1, cevap: 'Olmazsa da bir sabah olur.' }] }],
     lines: [
     [N, 'Sabah yedi. Nermin bu sabah merdiveni çıkarken üçüncüye bastı. Zil çaldı; kimse korkmadı.', 'k9_nermin_el'],
     [N, 'Sabah yedi. Nermin merdivenin başında, üçüncü basamağın önünde duruyor; yine atlıyor ama bu kez gülümseyerek.', '!k9_nermin_el'],

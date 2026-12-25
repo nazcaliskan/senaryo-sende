@@ -88,11 +88,11 @@ export const bolum8 = { start: 'g8soguk',
     next: 'h3' },
 
   h3: { set: 'apartman', bolum: 'Üsküdar', on: ['nazan', 'kerem?!k7_kerem_soguk'],
-    tepki: [{ satir: 2, secenekler: [{ t: 'Oğlunuz iyi biri.', y: 1, cevap: 'Biliyorum. Ona söyleme, şımarır.' }, { t: '(otur)', y: 0 }, { t: 'Deniz güzeldir ama.', y: -1, cevap: 'Sana güzel. Bana nem.' }] }],
+    tepki: [{ satir: 1, secenekler: [{ t: 'Benim, evet.', y: 1, cevap: 'Belli. Yüzün yorgun.' }, { t: '(otur)', y: 0 }, { t: 'Bekçi değilim.', y: -1, cevap: 'Bekçisin. Kerem öyle diyor.' }] }],
     lines: [
     [N, 'Üsküdar’da, arka sokakta dört katlı bir apartman. Nazan Hanım kapıyı açıyor; burnunda ince bir oksijen hortumu, saçı sıkı bir topuz.'],
-    [N, 'Kerem yanında, ceketinin kolunu çekiştiriyor.', '!k7_kerem_soguk'],
     ['nazan', 'Kerem’in bekçisi sen misin? Otur. Ayakkabını çıkarma, halı eski.'],
+    [N, 'Kerem yanında, ceketinin kolunu çekiştiriyor.', '!k7_kerem_soguk'],
     ['nazan', 'Oğlum gelmedi mi? Küsmüşsünüz. Belli. Telefonda sesinden anladım.', 'k7_kerem_soguk'],
     ['nazan', 'Geçen hafta Tayfun diye bir bey geldi. Deniz gören bir dairenin kaporasını uzattı. Yırttım. Ben denizi sevmem, nem yapar.'],
     [N, 'Nazan Hanım duvardaki eski çerçevelerden birine bakıyor, sonra sana.'],

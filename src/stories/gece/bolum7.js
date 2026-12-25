@@ -63,7 +63,6 @@ export const bolum7 = { start: 'g7soguk',
       { t: 'Feride’nin omzuna dokun. “Önce odaya bakalım.”', to: 'g2', set: 'feride_teselli', guven: { feride: +1 } }] },
 
   g2: { set: 'mahzen', mood: 'gece', on: ['feride', 'nermin'],
-    tepki: [{ satir: 4, secenekler: [{ t: 'Gel, birlikte bakalım.', y: 1, cevap: 'Birlikte. Peki.' }, { t: '(sus)', y: 0 }, { t: 'Dokunma bir şeye.', y: -1, cevap: 'Annemin odası. Dokunurum.' }] }],
     lines: [
     [N, 'Kesik bir maket bıçağının. Zarfı açan biri aceleyle değil, sakin sakin kesmiş; içinde bir şey bulacağından emin.', 'kesigi_inceledi'],
     [N, 'İzler sahanlığın kenarında suya iniyor. Adam yüzerek gelmiş. Dönerken zarfı boş bırakmış.', 'izleri_aradi'],
@@ -158,7 +157,6 @@ export const bolum7 = { start: 'g7soguk',
       { t: 'Feride’yi ara, evine baksın.', to: 'g5b', set: 'feride_ara7', guven: { feride: +1 } }] },
 
   g5b: { set: 'kuzguncuk', mood: 'kuzguncuk', on: ['orhan'],
-    tepki: [{ satir: 4, secenekler: [{ t: 'Ne arşivi?', y: 1, cevap: 'Tokmak. Kapı tokmağı. Hobim.' }, { t: '(ayakkabısına bak)', y: 0 }, { t: 'Yine mi siz?', y: -1, cevap: 'Kuzguncuk küçük. Hep karşılaşırız.' }] }],
     lines: [
     [N, 'Hayri lavantayı gazeteye sarıyor. “Sevim Hanım da böyle alırdı” diyor. “Hiç pazarlık etmezdi.”', 'lavanta_aldi'],
     [N, 'Hayri defteri parmağıyla tarıyor. “Salı öğlen. Çarşamba gece. Bir de bu sabah, erkenden.”', 'orhani_sordu7'],
