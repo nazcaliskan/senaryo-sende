@@ -53,39 +53,36 @@ nalan (güven), gulseren (güven), remzi (güven), lal (kalp), kaya (kalp).
 4. Sığınaktaki Dolap (mahzen) · 5. Yeşil Defter (ev, kafe) · 6. İkinci Toplantı (apartman) · 7. Vişneli Tütün (apartman, ev, resmi_daire)
 8. Metal Uç (ev, apartman) · 9. Kazandaki Kül (mahzen, resmi_daire) · 10. Kim Ödemedi? (apartman, sonlar)
 
-## Sonlar
-e_hukum (klasik: doğru suçlama, delillerle) · e_lal (Lal, klasik) · e_kaya (Kaya, klasik) · e_yonetici (komik: yönetici seçilirsin)
-· e_yanlis (karanlık: yanlış suçlama, Remzi tutuklanır) · e_kacti (buruk: delil eksik, Ferruh taşınır, dava düşer) · e_bilirkisi (sapma: Nalan seni ses bilirkişisi yapar)
+## Karar omurgası (2026-12 yeniden yazım)
+Bütün bölümler yeni kurallarla baştan yazıldı (doğal Türkçe, az konuşma, bölüm başına 2 büyük karar, ~2 mini oyun). Büyük kararlar `buyuk`
+cümlesi taşır ve kalıcı `k<bölüm>_<konu>_<seçim>` bayrağı koyar. Eski görev/mini oyun ekleri (aşağıda eskiden yazılı olan) artık geçersiz.
+Sadeleştirilenler: papağan, papyonlu kedi, Altın Saray yok; Defne yalnızca anlatıda. Remzi'nin zarfı, Burak'ın makinesi, Kaya'nın silinmiş
+kaydı ve Gülseren'in saat yalanı kırmızı ringa olarak duruyor. Ferruh belediyeye kedi şikâyetini Necdet'in öldüğü sabah yazar (3), Burak'ın
+polis ifadesini toplantıda ağzından kaçırır (6), Remzi'yi isimsiz ihbarla nezarete aldırır (7).
 
-## Görevler ve mini oyunlar (1-3. bölüm eki)
-Kanonu değiştirmez; deliller verilmez, yalnızca sezdirilir (adil çözüm aynen duruyor).
-- 1: soğuk açılış (23.52 kapı zili kaydı, yüz yok, tık tık). Görev `a1_toplanti` (lobi / kayit / grup / mesaj, 3’ü yeter).
-  g1remzi: Remzi Efendi iki bastonu anlatıyor (Ferruh’unki tık tık, Gülseren’inki kauçuk), Necdet’in otuz yedi kuruşu. g1ara lobi
-  (aidat çizelgesinde “Denetlendi. F.”, Remzi’nin telefonunda “ikinci anahtar kimde?”, yanan ampuller). g1grup apartman grubu
-  (Ferruh mesajlarını “F.” diye imzalar; Burak “uğultu benim değil”). a5b süreli (varsayılan kulaklığı tak = kapi_kulaklik).
-- 2: soğuk açılış (ses dalgası). Görev `a2_kaza` (ampul / siginak / komiser), yan `a2_yan` (lal). g2ara sığınak (boş raf izi,
-  zeminde metal uç çiziği, “İkinci anahtar: Denetim” etiketli boş çivi; Burak’ın makinesi ve turşular boş nokta). b3 süreli
-  (varsayılan yanına otur = lal_teselli). g2kanit karakolda Nalan’a ses dalgası / ses haritası notu. g2lal: “iki baston var” der,
-  ama kimseyi suçlamaz.
-- 3: soğuk açılış (belediye arabası, kauçuk baston). Görev `a3_kedi` (fatura / kahveci / nalan), yan `a3_yan` (Remzi’nin zarfı,
-  kırmızı ringa). g3remzi zarf yalanı (“elektrik, doğalgaz, su tek zarfta”), g3ara kahvecide Ticaret Sicil Gazetesi ve papyonlu
-  adam, g3nalan noktasız virgülsüz komiser mesajları.
+| Bölüm | Büyük karar 1 | Büyük karar 2 | Sonra nerede görünür |
+|---|---|---|---|
+| 1 | k1_kayit_ac (delil tutanak) / k1_soru_sor / k1_sus | k1_kapi_ac / k1_kapi_delik / k1_kapi_kulaklik (süreli) | 2. hatırlanan gece ve Ferruh'un ziyareti, 6. mektuptan sonra Necdet'in sesi lobide, 8. karanlık merdivende Ferruh "hırka", ep_hukum / ep_kacti / ep_yanlis |
+| 2 | k2_mesaj_herkes / k2_mesaj_nalan / k2_mesaj_sakla | k2_lal_dogru / k2_lal_teselli / k2_lal_sakla (süreli) | 2. Ferruh mesajı duyar, karakolda Nalan, 3. Lal'in sabahı, 4. herkes: zimmet sayfası koparılmış (Remzi'nin karbonu), ep_lal / ep_bilirkisi |
+| 3 | k3_kedi_koru / k3_kedi_soyle / k3_kedi_ikna (Gülseren'in gece defteri) | k3_kaya_anlasma / k3_kaya_tehdit / k3_kaya_flort | 4. Lal'in araması, Kaya'nın video gecesi üç türlü, 5. Gülseren'in kapısı, 8. keşifte defteri kim okur, 10. Gülseren'in tanıklığı, ep_kaya |
+| 4 | k4_burak_savun / k4_burak_teslim / k4_burak_sus (süreli) | k4_kamera_nalan / k4_kamera_sakla / k4_kamera_kes | 4. akşam Burak/Ezgi, 5. Nalan'ın telefonu, 6. toplantıda Burak, 7. tanık olabilir mi (burak_tanik), Kaya teyzesinin evini kaybeder (kamera_nalan), ep_kaya / ep_kacti |
+| 5 | k5_lal_yakin / k5_lal_is / k5_lal_ani | k5_teklif_kabul / k5_teklif_red / k5_teklif_kayit (süreli; Ferruh ikinci anahtarı uzatır) | 6. mezarlıkta Lal, toplantıda "anahtarı ona verdim", 7. Nalan "anahtar sende", 8. merdivende Ferruh, ep_lal / ep_yonetici / ep_yanlis |
+| 6 | k6_mektup_lal / k6_mektup_sen / k6_mektup_bekle | k6_oy_ferruh / k6_oy_lal / k6_oy_sen | 6. Lal'in tepkisi, 7. önceki bölümde, 10. masanın başında kim var, bekle: mektup 10. bölümde Lal tarafından okunur; e_yonetici (oy_sen) |
+| 7 | k7_remzi_kefil / k7_tutun_git (delil pipo) | k7_selim_yuz / k7_selim_kayit / k7_selim_nalan | 7. Remzi eve döner ya da gece nezarette, 8. Remzi kazan anahtarını sana mı komisere mi söyler, 9. kazanda Selim "hemen yak dedi", Remzi yedek anahtarla gelir, 10. halka |
+| 8 | k8_merdiven_sus / k8_merdiven_sor / k8_merdiven_kayit | k8_gece_lal / k8_gece_kaya / k8_gece_yalniz | 8. Nalan'ın üç cevabı, 9. kimle uyanıksın, ep_lal / ep_kaya |
+| 9 | k9_kazan_nalan / k9_kazan_yalniz / k9_kazan_kaya | k9_kul_al (delil yanik_fatura) / k9_kul_selim / k9_kul_kayit | 9. kazanda kim yetişir, 10. halka; ep_kaya / ep_bilirkisi / ep_kacti |
+| 10 | k10_suc_ferruh / k10_suc_burak / k10_suc_remzi / k10_suc_selim | k10_son_* (yalnızca açılmış sonlar arasından) | sonlar |
 
-## Görevler ve mini oyunlar (4-6. bölüm eki)
-Kanonu değiştirmez; yeni ipuçları yalnızca oyuncunun zaten gördüğü delillerden çıkar, çözüm (Ferruh) daha açık hâle getirilmedi.
-- 4: soğuk açılış (akıllı prizde 23.47 dikeni). Görev `a4_dolap` (dolap = bak_dolap, zimmet = zimmet_al / zimmet_nalan, burak = burak_savun /
-  burak_dinle, sira = g4sira, kamera = kamera_nalan / kamera_sakla; 3 yeter; ödül nalan +1). Yan `a4_yan` (remzi = g4ara, ezgi = g4sohbet).
-  d2 süreli karar (varsayılan burak_dinle). d2d bölündü (d2e): g4sira Komiser’in defterine Salı gecesi (Burak iner 23.30, sesli mesaj 23.38,
-  Necdet dolaba, “Ver onu Necdet”, Burak kaçar ve düşme, prizde diken) → g4_gece_sira / g4_gece_karisik (d4’te 23.52 ile “beş dakika”).
-  d3c -> g4ara kapıcı dairesi (kaloriferde Necdet’in “Ekim aidatları tamam. N.” koçanı, vazoda harç makbuzları “Oğlunun”; kırmızı ringa
-  Remzi’yi temize çıkarır) → g4_makbuz / g4_remzi_bos (5. bölüm e0c’de). d3d -> g4sohbet Ezgi “ne bakayım?” → g4_ezgi_bakar / g4_ezgi_uzak (5. bölüm e3’te).
-- 5: soğuk açılış (Kartal’da yarım tabela, kedi Tarçın). Görev `a5_defter` (foto = ev_foto, lal = lal_yakin / lal_is, selim = selim_hulusi /
-  selim_ezgi, cayci = g5kanit, anahtar = teklif_red / teklif_kayit; ödül lal +1). Yan `a5_yan` (nalan = g5sohbet). e4 süreli karar (varsayılan
-  teklif_red). e3b’de selim_hulusi ise Hulusi tapu dairesindeki fotoğrafı verir. e3d bölündü (e3d2): g5kanit çaycı “yüz okurum”: düğün fotoğrafı
-  (ev_foto) ya da Hulusi’nin fotoğrafı doğru (damat, jöleli), fatura yanlış, Kaya’nın kedi fotoğrafı komik → g5_cayci_tanidi / g5_cayci_tanimadi
-  (e4d’de Ezgi’nin çizelgesinde). e4b -> g5sohbet Komiser (Gülseren haber vermiş) → g5_nalan_gelir / g5_nalan_uzak (6. bölüm f00c’de).
-- 6: soğuk açılış (Necdet’in zili, saksıda kırmızı ışık). Görev `a6_toplanti` (mik = mik_saksi / mik_yaka, gizle = g6kanit, burak = burak_ferruh,
-  oy = oy_lal / oy_sen, sira = g6sira; ödül kaya +1). Yan `a6_yan` (mektup = mektup_lal / mektup_sen, kapi = gece_kapi / gece_kamera). f1 süreli
-  karar (varsayılan burak_otur). f0b -> g6kanit saygı duruşundan önce Ferruh telefonu soruyor: Gülseren’in baklavası doğru, kayıt ekranı yanlış,
-  toplantı kaydı (tutanak) komik → g6_ferruh_baklava / g6_ferruh_gordu (f4’te). f3d -> g6sira merdivende Lal’in defterine toplantı → g6_kayit_isaret /
-  g6_kayit_karisik (f4b’de dalga formunda).
+Zincir (10. bölüm): Ferruh'u suçla, avukata kanıt oyununda doğru delili göster (baston_ses / kamera / anahtar; her yolda var), sonra klasörün
+akıbetini bağlayan bir halka: delil_yanik_fatura (k9_kul_al) ya da delil_pipo (k7_tutun_git) ya da Burak'ın tanıklığı (burak_tanik: 7. bölümde
+istenir, k4_burak_teslim ise ayrı cümleyle).
+
+## Sonlar ve açılma koşulları
+- e_yanlis (karanlık): ZORUNLU, 10. bölümde Burak, Remzi ya da Selim suçlanırsa.
+- e_kacti (buruk): ZORUNLU, Ferruh suçlanır ama kanıt oyununda boşluk bulunur ya da klasör halkası yoksa.
+- e_hukum (klasik): zincir tamam, her zaman.
+- e_lal (klasik): zincir + lal>=4. e_kaya (klasik): zincir + kaya>=4. e_bilirkisi (sapma): zincir + nalan>=4. e_yonetici (komik): zincir + k6_oy_sen.
+Her sondan önce bolum10.js'te bir ep_<son> düğümü büyük kararları adıyla anar. İpuçları sonlar.js'te.
+Mini oyunlar: 1 ara (lobi) + sohbet (grup), 2 ara (sığınak) + kanıt (Nalan), 3 ara (kahveci) + sohbet (Nalan), 4 sıra (salı gecesi) + ara (kapıcı
+dairesi), 5 kanıt (çaycı), 6 kanıt (baklava) + sıra (toplantı kaydı), 7 kanıt (savcı; kefil yolu) + sohbet (Nalan), 8 ara (prova) + kanıt (keşif),
+9 sıra (yarının sırası), 10 kanıt (avukat).

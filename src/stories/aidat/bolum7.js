@@ -1,263 +1,241 @@
 import { N } from '../_ortak.js';
 
 // Aidat Ödenmeden Ölünmez · Sezonluk dizi · Bölüm 7: "Vişneli Tütün"
-// Kanon: docs/AIDAT_KANON.md
-// Mekânlar: resmi_daire (karakol), sokak (Moda, tütüncü), apartman (lobi, Selim), ev (gece).
-// KARAKTERLER: nalan, remzi, gulseren, ferruh, burak, ezgi, lal, kaya, hulusi.
-// Okunan önceki bayraklar: delil_ampul, delil_kamera, delil_fatura, delil_anahtar, delil_klasor, delil_sesli_mesaj, delil_tutanak,
-//   oy_ferruh / oy_lal / oy_sen, gece_kamera, mik_saksi / mik_yaka / mik_kaya, gulseren_nalan / gulseren_rahat / gulseren_kayit,
-//   teklif_kabul / teklif_kayit, lal_yakin, kaya_flort, remzi_sus.
-// Bu bölümün bayrakları:
-//   once_kamera / once_fatura / once_anahtar       Komiser'e ilk neyi verdin
-//   tutun_sor / tutun_satin / tutun_gulseren       tütüncüde (sor ve satin: delil pipo)
-//   selim_yuz / selim_kaya / selim_birak           Selim lobide
-//   burak_tanik / burak_rahat                      Burak deneyde tanık olsun mu
-//   gece_lal / gece_kaya2 / gece_yalniz            gece kimle
+// 2026-12 yeniden yazım (docs/YAZIM_REHBERI.md, yeni kurallar). Kanon ve karar omurgası: docs/AIDAT_KANON.md
+// Mekânlar: resmi_daire (Moda Karakolu, nezarethane), sokak (Moda, tütüncü), kafe (pastane), apartman (lobi, merdiven), ev (7 numara).
+// KARAKTERLER: nalan, remzi, gulseren, hulusi, kaya, burak, ezgi, lal.
+// Okunan önceki bayraklar: remzi_savun / remzi_sus, g4_makbuz, k4_kamera_nalan / k4_kamera_sakla / k4_kamera_kes, k4_burak_savun / k4_burak_teslim,
+//   k5_teklif_kabul / k5_teklif_kayit, k6_oy_ferruh / k6_oy_lal / k6_oy_sen, k6_mektup_bekle, burak_ferruh.
+// Büyük kararlar: k7_remzi_kefil / k7_tutun_git (g1), k7_selim_yuz / k7_selim_kayit / k7_selim_nalan (g2).
+// Küçük bayraklar: once_kamera / once_fatura / once_anahtar, tutun_sor / tutun_satin / tutun_gulseren, burak_tanik / burak_rahat,
+//   g7_gece_lal / g7_gece_kaya / g7_gece_yalniz, g7_savci_ikna / g7_savci_bos, g7_nalan_*.
+// Delil: pipo (yalnızca k7_tutun_git yolunda).
 
 export const cast = {};
 
 export const bolum7 = {
-  start: 'g0',
+  start: 'g7soguk',
+  gorevler: [
+    { id: 'a7_tutun', ad: 'Vişneli tütün', alt: 'Remzi Efendi nezarette. Moda’da bir tütüncü bir şey hatırlıyor. İkisine birden yetişemezsin.',
+      adimlar: [{ id: 'komiser', ad: 'Komisere elindekini göster' }, { id: 'secim', ad: 'Remzi Efendi’yi ya da tütüncüyü seç' }, { id: 'burak', ad: 'Burak’a tanıklık için sor' }], gerek: 2,
+      odul: { guven: { nalan: +1 }, not: 'Komiser Nalan sana daha çok güveniyor · sezon ipucu: yarın akşam merdivende bir baston yürüyecek.' } }],
+  onceki: [
+    ['Ferruh Bey’i yönetici seçtin.', 'k6_oy_ferruh'],
+    ['Lal’i yönetici seçtirdin. Dedesinin zili artık onda.', 'k6_oy_lal'],
+    ['İki haftalık kiracıyken yönetici seçildin.', 'k6_oy_sen'],
+    ['Necdet Bey’in mektubu lobide okundu: faturaları kesen şirket denetim başkanının damadının.', '!k6_mektup_bekle'],
+    ['Necdet Bey’in mektubunu okutmadın. Lal’in cebinde bekliyor.', 'k6_mektup_bekle'],
+    ['Toplantının kaydında Ferruh Bey’in bastonu salı gecesindeki sesle aynı: on bir milisaniye.']],
   nodes: {
+    g7soguk: { set: 'mahzen', soguk: true, lines: [
+      [N, 'Sığınaktaki dolabın altında, tozun içinde küçük, kahverengi bir şey duruyor. Bir pipo ağızlığı; ucu kırılmış, üstünde diş izleri var.'],
+      [N, 'Olay yeri teknisyeni onu cımbızla kaldırıp poşete koyuyor. Poşetin içinden hafif bir vişne kokusu yükseliyor.'],
+      [N, 'İlk aramada gözden kaçmış. İkinci aramada bulunmuş. Bu apartmanda bir tek kişi vişneli tütün içiyor.']],
+      next: 'g0' },
+
     g0: { set: 'resmi_daire', bolum: 'Bölüm 7 · Vişneli Tütün', on: ['nalan'], lines: [
-      [N, 'Cumartesi sabahı. Moda Karakolu. Komiser Nalan’ın odası. Sardunya hâlâ kurumuş. Sakız paketi bu sefer tamamen boş. Komiser yeni bir paket açıyor, iki tane birden atıyor ağzına.'],
-      ['nalan', 'Pazartesi sabah dokuzda amirim bir dosya kapatacak. Ya kaza, ya kapıcı. Benim elimde bir ampul, bir kapı zili kaydı, bir zimmet defteri, bir de senin kulağın var. Bunlar bir hikâye. Mahkeme hikâye istemez. Zincir ister.'],
-      [N, 'Komiser masaya bir poşet koyuyor. Şeffaf, mühürlü. İçinde siyah, küçük, kavisli bir şey. Bir ucu kırık. Plastik ya da kemik. Üstünde diş izleri.'],
-      ['nalan', 'Sığınakta, dolabın altında bulduk. Adli tıp ekibi ikinci aramada. Pipo ağızlığı. Kırık. Vişne kokuyor. Laboratuvar tükürük analizi yapacak ama iki hafta sürer. İki haftam yok.'],
-      [N, 'Pipo. Vişne. Ferruh Bey’in ceketinin cebinde her zaman bir pipo. Burak sığınakta vişne kokusu demişti. Gülseren Hanım merdivende.'],
-      ['nalan', 'Ferruh Bey parmak izi vermeyi reddetti. Hâkim emeklisi. Haklarını biliyor. Makul şüphe olmadan zorlayamam. Bana makul şüphe ver. Bir parça. En sağlam parça. Amirime bugün götüreceğim.'],
-      [N, 'Masanın üstünde topladığın her şey. Telefonunda, dizüstünde, bir bellekte. Komiser bir tanesini götürecek. En sağlamını.']],
-      ipucu: 'Komiser bir parça istiyor, ilk parça. Zincirin ilk halkası. Hangisini seçersen, amirin bugün neye bakacağını belirler.',
+      [N, 'Cumartesi sabahı Moda Karakolu. Komiser Nalan’ın odasındaki sardunya hâlâ kurumuş, sakız paketi yarılanmış.'],
+      ['nalan', 'Kötü haber önce. Dün gece amirime isimsiz bir ihbar gelmiş: “Kapıcı o gece bodrumdaydı, parayı o aldı.” Remzi Efendi’yi sabah altıda aldılar. Aşağıda.'],
+      ['nalan', 'İyi haber: sığınakta bir pipo ağızlığı bulundu. Kırık, diş izli, vişne kokulu. Moda’da vişneli tütünü tek bir yer satar.'],
+      [N, 'Remzi Efendi’nin zarfını sayarken sustuğunu hatırlıyorsun. O gün bir şey söyleseydin bu ihbar bu kadar ağır gelmezdi.', 'remzi_sus'],
+      [N, 'Remzi Efendi’yi o gün savunmuştun. Komiser bunu amirine de anlatmış ama ihbar daha yüksek sesle konuşmuş.', 'remzi_savun'],
+      ['nalan', 'Amirim pazartesi dosyayı kapatacak, ya kaza ya kapıcı. Bana bugün elindeki en sağlam şeyi göster.']],
+      ipucu: 'Komiserin amirine ne götüreceğini sen seçiyorsun. Bir hikâye değil, bir delil.',
       choices: [
-        { t: 'Kapı zili kaydı ve ses karşılaştırması: “Salı gecesinin tık sesi ile Ferruh Bey’in bastonu.”', to: 'g0b', set: 'once_kamera', if: 'delil_kamera', guven: { nalan: +1 } },
-        { t: 'Faturalar ve damat: “Dört yüz bin lira, Selim Aksoy’un şirketi, Ferruh Bey’in imzası.”', to: 'g0b', set: 'once_fatura', if: 'delil_fatura', guven: { nalan: +1 } },
-        { t: 'Zimmet defteri: “İkinci anahtar altı yıldır onda. Sığınağın kilidi kırılmamış.”', to: 'g0b', set: 'once_anahtar', if: 'delil_anahtar', guven: { nalan: +1 } },
-        { t: '“Elimde en sağlam olan bir sesli mesaj ve bir ampul. Ama biliyorum, yetmez.”', to: 'g0b', set: 'once_anahtar' }] },
+        { t: 'Kapı zili kaydı: “Salı gecesinin tık sesi ile Ferruh Bey’in bastonu aynı.”', to: 'g0b', set: 'once_kamera', if: 'delil_kamera', adim: 'a7_tutun.komiser', guven: { nalan: +1 } },
+        { t: 'Faturalar ve damat: “Dört yüz bin lira Selim Aksoy’un şirketine gitti.”', to: 'g0b', set: 'once_fatura', if: 'delil_fatura', adim: 'a7_tutun.komiser', guven: { nalan: +1 } },
+        { t: 'Zimmet defteri: “İkinci anahtar altı yıldır onda.”', to: 'g0b', set: 'once_anahtar', adim: 'a7_tutun.komiser' }] },
 
     g0b: { set: 'resmi_daire', on: ['nalan'], lines: [
-      [N, 'Ses programını açıyorsun, Komiser’in bilgisayarında. İki dalga formu. Salı gecesi, kapı zili. Perşembe gecesi, toplantı. İki dizi diken, üst üste. Komiser gözlüğünü takıyor, ekrana eğiliyor.', 'once_kamera'],
-      ['nalan', 'Bunlar aynı mı? Bana aynı gibi geliyor. Ama ben polisim, sesçi değilim. Bir avukat bunlara bakıp “benzer” der. Benzer, aynı değil. Ve bu perşembe kaydını nasıl aldın?', 'once_kamera'],
-      [N, 'Faturaları açıyorsun. Necdet Bey’in kasasındaki kopyalar. Yükselen Asansör. Selim Aksoy. Düğün fotoğrafı. Komiser her birine tek tek bakıyor. Sakızını çiğnemeyi bırakıyor.', 'once_fatura'],
-      ['nalan', 'Dolandırıcılık. Bu çok sağlam. Mali şube bunu sever. Ama ben cinayet arıyorum. Bir adam dört yüz bin çaldı diye bir adamı öldürdü mü? Bir motif. Ama bir eylem değil.', 'once_fatura'],
-      [N, 'Zimmet defterinin fotoğrafını gösteriyorsun. Komiser başını sallıyor. “Bunu zaten biliyorum” diyor. “Ben de gördüm. Anahtar onda. Ama ‘anahtarım çalındı’ derse? ‘Kaybettim’ derse? Anahtar bir kapı açar. Bir kafayı açmaz.”', 'once_anahtar'],
-      [N, 'Komiser arkasına yaslanıyor. Tavana bakıyor. Sonra sana dönüyor. Yüzünde bir şey var. Haber vermek istemediği bir şey.'],
-      ['nalan', 'Bir şey daha. Ferruh Bey dün akşam şikâyette bulundu. Senin hakkında. “Gizli ses kaydı, özel hayatın ihlali.” Toplantıyı kaydetmişsin. İzinsiz. Avukatı da var. Damadının avukatı.', 'mik_saksi'],
-      ['nalan', 'Bir şey daha. Ferruh Bey dün akşam şikâyette bulundu. Senin hakkında. “Gizli ses kaydı, özel hayatın ihlali.” Yakanda mikrofon görmüş. Avukatı da var. Damadının avukatı.', 'mik_yaka'],
-      ['nalan', 'Bir şey daha. Ferruh Bey dün akşam şikâyette bulundu. Kaya hakkında ve senin hakkında. “Kapı zili kamerasıyla gizli kayıt, özel hayatın ihlali.” Kameraya doğrudan bakmıştı, hatırlıyor musun?', 'mik_kaya'],
-      ['nalan', 'Yani o kayıtlar mahkemede geçmeyebilir. Hukuka aykırı delil. Ferruh Bey bunu biliyor. Otuz bir yıl bu salonlarda oturdu. Delilin yarısını çöpe atmayı bilir.'],
-      [N, 'Kayıtlar çöp. Belki. En azından toplantıdaki kayıt. Bir deney lazım. Hukuka uygun. Komiser’in gözetiminde. Ama Komiser’in amiri izin vermez, kaza dosyası için deney yapılmaz.'],
-      ['nalan', 'Ben o deneyi yaparım. Ama resmi bir sebep lazım. Bir keşif kararı. Bir savcı. Savcıya bir şey götürmem lazım. Bugün. Senin kulağın yetmez. Başka bir şey. Bir tanık. Bir nesne. Bir yalan.'],
-      [N, 'Bir yalan. Ferruh Bey ifadesinde ne demişti? “Saat on buçukta uyku ilacımı aldım. On bire çeyrek kala yattım.” Ve pipo. Kırık bir ağızlık. Bir pipo içicisi pipo olmadan bir gün bile durmaz.']],
+      [N, 'Bilgisayarında iki dalga formunu yan yana açıyorsun. Komiser kulaklığı takıp beş kez dinliyor. “On bir milisaniye” diyor sonunda. “Bunu bir laboratuvara anlatmam lazım.”', 'once_kamera'],
+      [N, 'Komiser dekontları ve ticaret sicilini yan yana koyuyor. “Dolandırıcılık bu, cinayet değil” diyor. “Ama dolandırıcılık bir sebep.”', 'once_fatura'],
+      [N, 'Komiser zimmet defterinin fotoğrafına bakıyor. “Anahtar onda. Ama bir anahtarın birinde olması, o kapıyı açtığı anlamına gelmez” diyor.', 'once_anahtar'],
+      [N, 'Komiser sana bir an bakıp çekmecesini açıyor. “O anahtar şimdi sende, biliyorum” diyor. “Bunu bir avukat da bilecek. Dikkat et.”', 'k5_teklif_kabul'],
+      [N, 'Kayıt cihazındaki Ferruh Bey’in sesini dinletiyorsun. Komiser başını sallıyor: “Mahkemede geçmez ama kafamda geçti.”', 'k5_teklif_kayit'],
+      ['nalan', 'Tamam. Yarın akşam merdivende bir keşif istiyorum. Savcılıktan izin, Ferruh Bey’in bastonu, senin kulağın. Ama önce bugünü kurtarmamız lazım.'],
+      [N, 'Telefonu çalıyor. Amiri. Komiser kalkıp pencereye gidiyor; konuşma kısa ve yüksek sesli. “Evet amirim. Pazartesi. Evet.”']],
+      next: 'g0l' },
+
+    g0l: { set: 'resmi_daire', on: ['lal'], lines: [
+      [N, 'Karakolun koridorunda Lal bekliyor; elinde bir poşet simit ve üç ayran. Seni görünce poşeti uzatıyor.'],
+      ['lal', 'Remzi Efendi’yi almışlar, Hatice Hanım bana ağlayarak anlattı. Dedem olsa şimdiye bu karakolun kapısında otururdu.'],
+      ['lal', 'İhbarı kimin yaptığını biliyorum aslında. Biliyoruz. Bir tek ispatlayamıyoruz.'],
+      [N, 'Lal simitlerden birini ikiye bölüp yarısını sana veriyor. Dedesinin yaptığı gibi.'],
+      [N, 'Merdivenin aşağısından bir kapı sesi geliyor; nezarethanenin demir kapısı.']],
+      tepki: [{ satir: 2, secenekler: [{ t: 'İspatlayacağız.', y: 1, cevap: 'Biliyorum. O yüzden buradayım.' }, { t: '(simidi al)', y: 0 }, { t: 'Kimden şüpheleniyorsun?', y: 0, cevap: 'Aynı kişiden. Sen de.' }] }],
       next: 'g0c' },
 
     g0c: { set: 'resmi_daire', on: ['remzi'], lines: [
-      [N, 'Karakolun alt katı. Nezarethane. Demir parmaklıklar, bir bank, bir battaniye. Remzi Efendi bankın kenarında oturuyor. Kasketi dizinde. İki gecedir burada. Pazartesi tutuklama istenecek.', 'remzi_sus'],
-      [N, 'Seni görünce ayağa kalkıyor. Parmaklıklara yaklaşıyor. Yüzü çökmüş. Ama gözlerinde kızgınlık yok. Sadece yorgunluk. Bir de bir şey anlatma isteği.', 'remzi_sus'],
-      ['remzi', 'Konuşmadın o gün. Biliyorum. Herkes konuşmadı. Kapıcı için kim konuşur? Ama bak, bir şey söyleyeceğim. Belki işine yarar.', 'remzi_sus'],
-      [N, 'Karakolun önü. Remzi Efendi bir bankta oturuyor, ifadesini yeni vermiş. Burak’ın beş yüz liraları yüzünden. Bir rüşvet ifadesi. Kasketi elinde. Seni görünce kalkıyor.', '!remzi_sus'],
-      ['remzi', 'Yedi numara. İyi ki geldin. Bir şey söyleyeceğim, komisere söyledim ama yazmadı, önemsiz dedi. Belki sen önemsersin.', '!remzi_sus'],
-      ['remzi', 'Benim dairemde bir pano var. Anahtar panosu. Bütün anahtarlar orada: çatı, kazan dairesi, bahçe kapısı. Polis perşembe günü dairemi aradı, kapıyı açık bıraktılar. Akşam baktım, kazan dairesinin anahtarı yerinde yoktu.'],
-      ['remzi', 'Sabah yerindeydi. Cuma sabahı. Yerinde. Ama asılı olduğu çivi değişmişti. Ben onu hep soldan ikinci çiviye asarım. Yirmi iki yıl. Cuma sabahı üçüncü çividaydı.'],
-      [N, 'Remzi Efendi’nin titizliği. Yirmi iki yıl aynı çivi. Bir hırsız bunu bilmez. Anahtarı alır, geri koyar, yanlış çiviye.'],
-      ['remzi', 'Bir de koku. Perşembe gece dairemde uyurken bir koku geldi. Kazan dairesinden, havalandırmadan. Yanık kâğıt. Ağustosta. Ben rüya sandım.'],
-      [N, 'Yanık kâğıt. Perşembe gecesi. Kazan dairesi. Ağustosta. Bir şey yakmak isteyen biri.'],
-      [N, 'Remzi Efendi kasketini başına geçiriyor. “Yirmi iki yıl” diyor. “O apartmana kendi dairem gibi baktım. Şimdi biri benim panomdan anahtar alıyor, benim kazanımda bir şey yakıyor ve ben burada oturuyorum.”']],
-      next: 'g0e' },
-
-    g0e: { set: 'resmi_daire', on: ['nalan'], lines: [
-      [N, 'Komiser’in odasına geri çıkıyorsun, bir imza için. Komiser telefonda. Amiri. Sesi yükselmiyor ama sakızı hızlanıyor. Telefonun öbür ucundan bir erkek sesi, kalın, sabırsız.'],
-      ['nalan', 'Amirim, kaza değil. Ampul gevşetilmiş. Hayır, ampul kendiliğinden gevşemez. Kırk watt. Necdet Bey değiştirirdi. Evet, kapıcı ifade verdi. Hayır, kapıcı yapmadı.'],
-      [N, 'Komiser dinliyor. Bir süre. Sonra pencereye dönüyor. Masanın kenarında kurumuş sardunya. Komiser bir yaprağına dokunuyor. Yaprak kırılıyor, toz gibi.'],
-      ['nalan', 'Emekli bir hâkim olduğunu biliyorum amirim. Dosyada yazıyor. Evet, biliyorum kimlerle tanıştığını. Pazartesi. Pazartesiye kadar bana süre verin. Bir şey getirmezsem kaza yazarım. Söz.'],
-      [N, 'Komiser telefonu kapatıyor. Masaya bırakıyor. Sert değil. Yavaş. Sonra sana dönüyor. Seni görüyor. Duyduğunu anlıyor.'],
-      ['nalan', 'Pazartesi. Amirim pazartesi dosyayı kapatmak istiyor. Bir emekli hâkim bir arkadaşını aramış. O arkadaş benim amirimi aramış. İstanbul böyle. Herkes birini arar.'],
-      [N, 'Komiser kurumuş sardunyaya bakıyor. “Bunu bana annem verdi” diyor. “Karakola ilk atandığım gün. ‘Sula’ dedi. Sulamadım. Üç yıl oldu. Hâlâ atamıyorum.”'],
-      ['nalan', 'Her şeyi yarım bırakırım ben. Sigarayı yarım bıraktım, cebimde bir tane. Sardunyayı yarım bıraktım. Evliliği yarım bıraktım. Bu dosyayı yarım bırakmayacağım.'],
-      [N, 'İmzayı atıyorsun. Komiser kâğıdı alıyor, dosyaya koyuyor. “Git” diyor. “Simitçi aşağıda. Bir simit al. Benim hesabıma. Ben iki dakika sonra iniyorum. Bir nefes almam lazım.”']],
-      next: 'g0d' },
-
-    g0d: { set: 'sokak', on: ['nalan'], lines: [
-      [N, 'Karakolun önünde, merdivenlerde. Komiser Nalan bir simitçiden iki simit alıyor. Birini sana uzatıyor. Sakız paketini cebine koyuyor. “Simit sakızdan iyidir” diyor. “Sigaradan da. Ama sigara gibi değil.”'],
-      [N, 'Merdivene oturuyorsunuz. Komiser simidinden bir parça koparıyor, bir güvercine atıyor. Güvercin geliyor. Sonra on güvercin. Komiser daha fazla atmıyor. “Bir kere verirsen hep beklerler” diyor. “Güvercin de, muhbir de.”'],
-      ['nalan', 'Ferruh Bey’i biliyor musun? Yani eskiden. Hâkimken.'],
-      [N, 'Bilmiyorsun. Komiser anlatıyor. Kadıköy Ağır Ceza. Yirmi yıl. Adliyede ona “Demir Hâkim” derlermiş. Hiç gülmez, hiç tahliye etmez, hiç kimseye torpil yapmaz. Polisler ondan korkarmış. Avukatlar da.'],
-      ['nalan', 'Ben stajyer polisken onun duruşmasına bir sanık götürdüm. Bir çocuk. On dokuz yaşında. Bir telefon çalmış. Ferruh Bey çocuğa iki yıl verdi. “Kanun kanundur” dedi. Çocuğun annesi koridorda bayıldı.'],
-      ['nalan', 'Sonra 2010’da bir müteahhit davası. Bir bina çökmüştü, üç kişi ölmüştü. Müteahhit beraat etti. Delil yetersiz. Ferruh Bey’in kararıyla. Bir hafta sonra Ferruh Bey Moda’da yeni bir araba aldı. Kimse bir şey demedi.'],
-      [N, 'Komiser simidini bitiriyor. Susamları dizinden silkeliyor. Güvercinler susamları yiyor.'],
-      ['nalan', 'Kanıt yok. Dedikodu. Adliye dedikodusu. Ama iki yıl telefon için, sıfır gün üç ölü için. Ben bunu unutmadım. Yirmi yıl oldu.'],
-      [N, 'Komiser kalkıyor. Ceketini düzeltiyor. Sana bakıyor. “Benim kişisel bir meselem yok bu adamla” diyor. “Bunu sana söylüyorum ki benim kişisel bir meselem olduğunu düşünme. Bir meselem var. Kişisel değil. Mesleki. Kanun kanundur. Herkes için.”'],
-      [N, 'Komiser içeri giriyor. Sen merdivende kalıyorsun, yarım bir simitle. Telefonun titriyor. Gülseren Hanım: “Sabah sana uğradım, yoktun. Yarım saate Bahariye’de ol. Bir tütüncü var. Ben de geliyorum, itiraz istemem.”']],
+      [N, 'Karakolun alt katında nezarethane var: demir parmaklıklar, bir bank, gri bir battaniye. Remzi Efendi bankın ucunda, kasketi dizlerinin üstünde oturuyor.'],
+      ['remzi', 'Geldin mi? Hatice’ye söyleme burada olduğumu. Kırk yıl kimsenin bir kuruşuna dokunmadım. Bunu Necdet Bey bilirdi.'],
+      ['remzi', 'Savcı bey on birde gelecekmiş. Biri benim için konuşursa belki akşam çıkarmışım. Kimse konuşmazsa pazartesiye kadar buradayım.'],
+      [N, 'Telefonun titriyor. Gülseren Hanım: “Tütüncü Hayri on ikide kapatır, cumartesi yarım gün. Ben kapıdayım. Gel.”']],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Biliyorum Remzi Efendi.', y: 1, cevap: 'Sen bilirsen yeter.' }, { t: '(parmaklığa dokun)', y: 0 }, { t: 'Hatice Hanım biliyor.', y: 0, cevap: 'Biliyordur. Kadın her şeyi bilir.' }] }],
       next: 'g1' },
 
-    g1: { set: 'sokak', on: ['gulseren'], lines: [
-      [N, 'Moda. Cumartesi öğleni. Sahil yolu, kafeler, köpekler, bisikletliler. Bir hafta önce burada bir apartman tutmak hayatının en mantıklı kararıydı. Şimdi her köşede bir tık sesi duyuyorsun.'],
-      [N, 'Gülseren Hanım yanında. Bir çantası, bir bastonu, bir de kararlılığı. Sabah kapını çaldı. “Ben de geliyorum” dedi. “Kırk yıldır Moda’dayım. Her dükkânı bilirim. Ferruh’un tütün aldığı yeri de.”'],
-      [N, 'Gülseren Hanım dün akşam lobide denetim kurulundan neden ayrıldığını söyledi ya da söylemedi. Ama bugün Ferruh Bey’den korkmuyor. Bastonunu yere vurarak yürüyor. Sessiz, kauçuk uç, ama kararlı.', 'gulseren_rahat'],
-      [N, 'Bahariye Caddesi’nin bir arka sokağında küçük bir dükkân. Camında pipolar, purolar, tütün kavanozları. Tabelası eski, harfleri solmuş: “Tütüncü Hayri. 1968.”'],
-      [N, 'İçeride yaşlı bir adam. Hayri Bey. Gözlüklü, yeleği tütün lekeli, arkasındaki rafta yüzlerce kavanoz. Her birinin üstünde bir etiket. Vanilya, bal, rom, vişne.'],
-      [N, 'Gülseren Hanım tezgâha yaslanıyor. “Hayri” diyor. “Kırk yıllık komşum. Bir şey soracağım, kimseye söylemeyeceksin.” Hayri Bey gözlüğünü indiriyor. Gülseren Hanım’ı tanıyor. Herkes tanıyor.'],
-      [N, 'Hayri Bey konuşmaya hazır. Ama ne soracaksın? Ferruh Bey’i mi? Pipoyu mu? Bir tütüncü müşterisini korur, bir eczacı gibi. Ya da başka bir yol var. Bir müşteri gibi davranmak.']],
-      ipucu: 'Bir tütüncü bir müşterinin sırrını tutar. Ama bir sırrı başka bir sırla, ya da doğru soruyla açabilirsin.',
+    g1: { set: 'resmi_daire', on: ['remzi', 'nalan'], lines: [
+      [N, 'Saat on buçuk. Savcı yardımcısı on birde gelecek; tütüncü on ikide kapanacak. Moda’ya yürüyerek yirmi dakika.'],
+      [N, 'Komiser merdivenin başında duruyor. “Ben ikisine birden gidemem” diyor. “Biri ifade için burada kalmalı. Biri de tütüncüye.”'],
+      [N, 'Remzi Efendi parmaklıkların arkasından sana bakıyor. Gülseren Hanım tütüncünün kapısında bekliyor.'],
+      [N, 'Burada kalırsan Remzi Efendi bu akşam evine dönebilir. Gidersen elinde bir pipo hikâyesi olur, ama Remzi Efendi geceyi burada geçirir.']],
+      ipucu: 'Bir insanı bu gece evine göndermekle bir hâkimin pipo hikâyesini öğrenmek arasında seçeceksin. İkisi de bir gün geri döner.',
       choices: [
-        { t: 'Doğrudan sor: “Hayri Bey, Ferruh Bey bu hafta buraya geldi mi? Pipo aldı mı?”', to: 'g1b', set: 'tutun_sor', delil: 'pipo' },
-        { t: 'Müşteri ol: “Bir pipo almak istiyorum. Vişneli tütün için. Ferruh Bey’in kullandığı gibi.”', to: 'g1b', set: 'tutun_satin', delil: 'pipo', guven: { kaya: +1 } },
-        { t: 'Sözü Gülseren Hanım’a bırak.', to: 'g1b', set: 'tutun_gulseren', guven: { gulseren: +1 } }] },
+        { t: 'Kal. Savcıya Remzi Efendi’yi anlat, makbuzları göster.', to: 'g1a', set: 'k7_remzi_kefil', adim: 'a7_tutun.secim', guven: { remzi: +2 },
+          buyuk: 'Remzi Efendi için savcının karşısına oturdun.' },
+        { t: 'Git. Gülseren Hanım’la tütüncüye yetiş.', to: 'g1t', set: 'k7_tutun_git', adim: 'a7_tutun.secim', guven: { remzi: -1, gulseren: +1 },
+          buyuk: 'Remzi Efendi’yi nezarette bırakıp tütüncüye koştun.' }] },
 
-    g1b: { set: 'sokak', on: ['gulseren'], lines: [
-      [N, 'Hayri Bey bir an düşünüyor. Gülseren Hanım’a bakıyor. Gülseren Hanım başını sallıyor. Hayri Bey iç çekiyor.', 'tutun_sor'],
-      [N, 'Hayri Bey anlatıyor. Çarşamba sabahı. Saat dokuz. Dükkânı yeni açmış. Ferruh Bey gelmiş. Takım elbiseli, papyonlu, ama yüzü solgun. Yeni bir pipo istemiş. “Eskisi kırıldı” demiş. Hangi pipo, sormuş Hayri Bey. Ferruh Bey cevap vermemiş.', 'tutun_sor'],
-      [N, 'Hayri Bey raftaki bir pipoyu indiriyor. Kahverengi, kavisli, ağızlığı siyah. “Bu” diyor. “Bu modelden. Ferruh Bey otuz yıldır aynı modeli kullanır. Ağızlığı kırılmış. Bu model ağızlıkları sert düşerse kırılır.”', 'tutun_satin'],
-      [N, 'Hayri Bey pipoyu paketlerken konuşuyor, sormadan. Ferruh Bey çarşamba sabahı aynısını almış. Saat dokuzda. “Eskisi kırıldı” demiş. Yirmi yıldır her ay vişneli tütün alır, ilk defa pipo aldı. Hayri Bey bunu not etmiş, defterine. Tütüncüler de defter tutar.', 'tutun_satin'],
-      [N, 'Pipoyu alıyorsun. Kahverengi, kavisli. Bunu bir gün bir masaya koyabilirsin. Sığınaktaki kırık ağızlığın yanına.', 'tutun_satin'],
-      [N, 'Gülseren Hanım tezgâha eğiliyor, sesini alçaltıyor. Kırk yıllık bir komşuluğun bütün ağırlığıyla. “Hayri, çarşamba sabahı Ferruh geldi mi?” Hayri Bey başını sallıyor. Yavaşça.', 'tutun_gulseren'],
-      [N, 'Ama başka bir şey de söylüyor. Ferruh Bey çarşamba sabahı yeni pipo almış, evet. Ama ondan önce, salı akşamı da gelmiş. Saat dokuzu çeyrek geçe. Toplantıdan hemen sonra. Dükkânı kapatıyormuş. Ferruh Bey kapıyı çalmış. Bir paket vişneli tütün almış. “Bu gece uzun olacak” demiş.', 'tutun_gulseren'],
-      ['gulseren', 'Bu gece uzun olacak. Uyku ilacı alıp on bire çeyrek kala yatan bir adam, saat dokuzda “bu gece uzun olacak” der mi, Hayri?', 'tutun_gulseren'],
-      [N, 'Hayri Bey gözlüğünü siliyor. “Ben bir şey demedim” diyor. “Ama sorarlarsa, hatırlarım.” Gülseren Hanım ona teşekkür ediyor, kedi madalyonunu öpüyor, dükkândan çıkıyor.', 'tutun_gulseren'],
-      [N, 'Dışarıda, kaldırımda, Gülseren Hanım sana dönüyor. Gözleri parlıyor. Yetmiş bir yaşında, kırk yıldır kimsenin dinlemediği bir kadın, birden bir davanın tanığı.'],
-      ['gulseren', 'Necdet’e söylerdim hep. “Ferruh’a güvenme.” Gülerdi. “Gülseren, sen herkese şüpheyle bakarsın.” Şimdi bak. Kim haklıymış?'],
-      [N, 'Kırık bir ağızlık. Yeni bir pipo. Bir alibi, bir uyku ilacı, bir uzun gece. Ferruh Bey’in hikâyesi bir çatlak verdi. Küçük, ama bir çatlak.', '!tutun_gulseren'],
-      [N, 'Bir uzun gece. Bir uyku ilacı. İkisi aynı geceye sığmıyor. Ferruh Bey’in ifadesinde bir yalan var. Komiser’in istediği yalan.', 'tutun_gulseren']],
-      next: 'g1c' },
+    g1a: { set: 'resmi_daire', on: ['nalan'], lines: [
+      [N, 'Savcı yardımcısı otuzlarında, yorgun gözlü bir adam. Dosyayı açıp “Kapıcı, para, anahtar” diye özetliyor. Komiser yanında, sakızını çiğnemiyor.'],
+      [N, 'Ona Remzi Efendi’nin neden korktuğunu anlatıyorsun: ölen yönetici, kime geçeceği belli olmayan bir hesap, kırk yıllık bir dürüstlük.'],
+      [N, 'Savcı yardımcısı “Bunu ispatlayacak bir şeyiniz var mı?” diye soruyor ve ellerini masaya koyuyor.']],
+      next: 'g7kanit' },
 
-    g1c: { set: 'kafe', on: ['gulseren'], lines: [
-      [N, 'Tütüncüden çıkınca Gülseren Hanım bir pastaneye giriyor. Kırk yıllık bir pastane, vitrinde profiterol, kadayıf, bir de “Moda’nın meşhur” yazan bir pasta. Gülseren Hanım iki profiterol söylüyor. Sana sormadan.'],
-      ['gulseren', 'Ferruh bu apartmana 1994’te geldi. Karısıyla. Nermin Hanım. Güzel kadındı. Piyano çalardı. Akşamları penceresi açık olurdu, bütün bahçe dinlerdi. Kediler bile.'],
-      ['gulseren', 'Ferruh o zaman gülerdi. İnanmazsın. Merdivende selam verirdi, şakalar yapardı. Bir kere Halit’le tavla oynadı, yendi, Halit’e bir şişe rakı borçlu kaldı. Hâlâ borçlu. Halit öldü, rakı kaldı.'],
-      [N, 'Gülseren Hanım profiterolünden bir kaşık alıyor. Çikolata bigudisiz saçlarına bulaşmış gibi. Fark etmiyor.'],
-      ['gulseren', '2015’te Nermin öldü. Kanser. Altı ay. Ferruh emekli oldu, aynı yıl. Bir daha piyano çalınmadı o evde. Bir daha gülmedi. Sadece pipo içti. Vişneli. Nermin vişneyi severdi.'],
-      ['gulseren', 'Kızı Selim’le evlendi 2017’de. Ferruh istemedi. Herkes duydu, kavga ettiler merdivende. Kız ağladı. Sonra düğün oldu. Ferruh gitti, oturdu, gülmedi. Necdet Bey de oradaydı. Fotoğraf oradan.'],
-      [N, 'Necdet Bey’in duvarındaki düğün fotoğrafı. Papyonlu bir Ferruh, jöleli bir damat. Bir hâkimin istemediği bir damat. Bir yıl sonra damadın şirketi apartmanın asansörüne bakmaya başlıyor.'],
-      ['gulseren', 'Bir babanın kızı için yapamayacağı şey yoktur derler. Ben inanmam. Halit kızımız için hiçbir kanunu çiğnemezdi. Ama Halit Ferruh değildi. Ferruh karısını kaybetmiş bir adam. Elinde bir kızı kalmış. O kız ağlıyorsa...'],
-      [N, 'Gülseren Hanım kaşığını bırakıyor. Profiterolün yarısı tabakta. Pencereden dışarı bakıyor. Bahariye Caddesi, cumartesi kalabalığı. Bir yaşlı adam bastonuyla yürüyor. Ferruh Bey değil. Ama Gülseren Hanım bir an irkiliyor.'],
-      ['gulseren', 'Bunu kimseye anlatmadım. Kırk yıl. Bir komşu bir komşunun acısını anlatmaz. Ama Necdet Bey öldü. Artık anlatmak lazım.']],
+    g7kanit: { set: 'resmi_daire', on: ['nalan'], lines: [
+      [N, 'Telefonunda ve cebinde ne varsa savcı yardımcısının önüne koyuyorsun.']],
+      ipucu: 'Bir kapıcıyı temize çıkaran şey onun kendi el yazısı değil, yöneticinin imzasıdır.',
+      oyun: { tur: 'kanit', kim: 'nalan', soru: 'Savcı yardımcısına ne gösteriyorsun?', esyalar: [
+        { id: 'makbuz', ad: 'Makbuz fotoğrafı', t: 'Necdet Bey’in imzası: “Ekim aidatları tamam, Remzi’de emanet. N.”', if: 'g4_makbuz', sonuc: 'dogru', tepki: 'Savcı yardımcısı fotoğrafı büyütüyor. “Yönetici parayı ona emanet etmiş” diyor. “Tarih de toplantı günü.” Dosyaya bir not düşüyor.' },
+        { id: 'defter', ad: 'Yeşil defter', t: 'Her ayın aidatı, kuruşu kuruşuna, Remzi’den alındı yazısıyla.', sonuc: 'dogru', tepki: 'Savcı yardımcısı sayfaları karşılaştırıyor. Zarftaki para defterdekiyle kuruşu kuruşuna aynı. “Hırsız bu kadar düzenli olmaz” diyor.' },
+        { id: 'kasket', ad: 'Remzi’nin kasketi', t: 'Bankın üstünden aldın.', sonuc: 'komik', tepki: 'Savcı yardımcısı kaskete bakıyor. “Bu bir delil mi?” diye soruyor. Komiser “Bir karakter tanığı” diyor, yüzü hiç gülmeden.' }] },
+      choices: [
+        { t: 'Savcı yardımcısını ikna ettin.', to: 'g1a2', sonuc: 'dogru', set: 'g7_savci_ikna', guven: { nalan: +1 } },
+        { t: 'Savcı yardımcısı kaskete güldü.', to: 'g1a2', sonuc: 'komik', set: 'g7_savci_kasket' },
+        { t: 'Savcı yardımcısı dosyayı kapattı.', to: 'g1a2', set: 'g7_savci_bos' }] },
+
+    g1a2: { set: 'resmi_daire', on: ['remzi'], lines: [
+      [N, 'Akşam beşte Remzi Efendi’yi bırakıyorlar. Karakolun kapısında Hatice Hanım bekliyor; kocasını görünce bir şey söylemiyor, kasketini başına geri koyuyor.'],
+      ['remzi', 'Kimse benim için konuşmazdı. Sen konuştun. Bunu ölene kadar unutmam.'],
+      [N, 'Telefonda Gülseren Hanım’dan bir mesaj: “Tütüncü kapattı. Hayri bana bir şey söylemedi, seni istedi. Pazartesiye.”'],
+      [N, 'Pazartesi dosya kapanacak. Ama Remzi Efendi evine gidiyor ve elinde Hatice Hanım’ın getirdiği bir poşet var: senin için kıymalı börek.']],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Sen de konuşurdun.', y: 1, cevap: 'Konuşurum. Bundan sonra hep konuşurum.' }, { t: '(börekleri al)', y: 0 }, { t: 'İşim buydu.', y: 0, cevap: 'Değildi. Ama yaptın.' }] }],
+      next: 'g2' },
+
+    g1t: { set: 'sokak', on: ['gulseren'], lines: [
+      [N, 'Moda Caddesi’ndeki tütüncü dükkânı. Camın arkasında pipolar, puro kutuları ve el yazısıyla etiketlenmiş tütün kavanozları var. Kapıda Gülseren Hanım, bastonuna dayanmış.'],
+      [N, 'Tütüncü Hayri Bey yetmişlerinde, beyaz bıyıklı bir adam. Gülseren Hanım’ı görünce “Gülseren Abla” diyor; kırk yıllık müşteri.'],
+      ['gulseren', 'Hayri, sana bir şey soracağız. Ama önce bu çocuğa bir pipo göster, merak ediyor.'],
+      [N, 'Saat on biri kırk geçiyor. Hayri Bey kepengi yarıya indirmiş, gitmeye hazırlanıyor.']],
+      ipucu: 'Bir esnaf müşterisini korur. Ama bir müşteri olursan, sana da anlatır.',
+      choices: [
+        { t: 'Doğrudan sor: “Ferruh Bey bu hafta pipo aldı mı?”', to: 'g1t2', set: 'tutun_sor', delil: 'pipo', guven: { nalan: +1 } },
+        { t: 'Müşteri ol: “Vişneli tütün için bir pipo istiyorum. Ferruh Bey’in aldığından.”', to: 'g1t2', set: 'tutun_satin', delil: 'pipo', guven: { kaya: +1 } },
+        { t: 'Sözü Gülseren Hanım’a bırak.', to: 'g1t2', set: 'tutun_gulseren', delil: 'pipo', guven: { gulseren: +1 } }] },
+
+    g1t2: { set: 'sokak', on: ['gulseren'], lines: [
+      [N, 'Hayri Bey bir an düşünüp Gülseren Hanım’a bakıyor. Gülseren Hanım başını sallıyor.', 'tutun_sor'],
+      [N, 'Hayri Bey vitrinden ceviz kökünden bir pipo indiriyor. “Bu Ferruh Bey’in aldığının ikizi” diyor. “Çarşamba sabahı aldı.”', 'tutun_satin'],
+      [N, 'Gülseren Hanım tezgâha yaslanıp “Hayri, Ferruh pipo kırdı mı bu hafta?” diye soruyor. Hayri Bey gülümsüyor: “Abla, sen her şeyi bilirsin.”', 'tutun_gulseren'],
+      [N, 'Hayri Bey defterini açıyor. “Çarşamba, sabah dokuz. Ferruh Bey. Yeni pipo, ceviz kökü. Eskisi kırılmış, ağızlığından. Bir de yeni ağızlık istedi, yedek.”'],
+      [N, 'Çarşamba sabah dokuz. Necdet Bey’in cesedi saat yedi onda bulunmuştu. Ferruh Bey takım elbiseyle merdivendeydi; iki saat sonra pipo almaya gitmiş.'],
+      [N, 'Gülseren Hanım dükkândan çıkınca bastonunu kaldırıp bir pastaneyi gösteriyor. “Bir şerbetli tatlı yiyelim” diyor. “Kafam karıştı, şeker lazım.”']],
+      next: 'g1t3' },
+
+    g1t3: { set: 'kafe', on: ['gulseren'], lines: [
+      [N, 'Kırk yıllık bir pastane; vitrinde şöbiyet, sütlaç, kazandibi. Gülseren Hanım iki porsiyon kazandibi ısmarlayıp birini kendine, birini sana itiyor.'],
+      ['gulseren', 'Halit öldüğünde Ferruh cenazeye gelmedi. “İşim var” dedi. Necdet geldi, tabutu taşıdı. Ben o gün ikisinin kim olduğunu anladım.'],
+      ['gulseren', 'Sen şimdi Remzi’yi orada bıraktın, biliyorum. Ben de olsam bırakırdım. Ama Remzi bunu bilmez. Akşam ona bir tabak bir şey götür.'],
+      [N, 'Kazandibinin yanığı tabağa yapışmış. Gülseren Hanım onu kaşıkla kazırken gözleri dolu.']],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Götürürüm.', y: 1, cevap: 'Aferin. Kıymalı götür, sever.' }, { t: '(kazandibini ye)', y: 0 }, { t: 'Belki yanlış yaptım.', y: -1, cevap: 'Yanlışsa düzeltirsin. Ölmeden.' }] }],
       next: 'g2' },
 
     g2: { set: 'apartman', on: ['hulusi', 'kaya'], lines: [
-      [N, 'Apartmana dönüyorsunuz. Lobide bir kalabalık. Ortada biri. Otuzlarında, takım elbiseli, jöleli saçlı. Elinde bir dosya. Yanında Emlakçı Hulusi, ellerini ovuşturarak.'],
-      ['hulusi', 'Kardeşim! Gel, gel. Tanıştırayım. Selim Bey. Ferruh Bey’in damadı. On bir numarayı satıyoruz. Alıcı da hazır. Pazartesi tapuda. Peşin!'],
-      [N, 'Selim Aksoy. Necdet Bey’in duvarındaki düğün fotoğrafındaki damat. Yükselen Asansör Limited Şirketi’nin tek ortağı. Dün gece senin kapını zorlayan adam belki.', 'gece_kamera'],
-      [N, 'Selim Aksoy. Necdet Bey’in duvarındaki düğün fotoğrafındaki damat. Yükselen Asansör Limited Şirketi’nin tek ortağı.', '!gece_kamera'],
-      [N, 'Selim sana bakıyor. Gülümsüyor. Bir sigortacının, bir bankacının, bir satıcının gülümsemesi. Elini uzatıyor.'],
-      ['hulusi', 'Selim Bey kayınpederini Bodrum’a götürüyor. Hava değişimi. Yaşlı adam, bu olaylardan çok etkilenmiş. Değil mi Selim Bey?'],
-      [N, 'Pazartesi tapuda. Pazartesi Komiser’in amiri dosyayı kapatacak. Pazartesi Ferruh Bey İstanbul’dan gidecek. Bodrum’a. Bir sahil, bir ev, bir mesafe.'],
-      [N, 'Kaya merdivenin başında duruyor. Kollarını kavuşturmuş. Telefonu elinde, kamera açık. Sana bakıyor. Bir işaret bekliyor.'],
-      [N, 'Selim’in eli hâlâ havada. Uzatılmış. Bekliyor.']],
-      ipucu: 'Selim, Ferruh’un elinin uzantısı. Bu elle nasıl karşılaştığın, pazartesiye kadar kimin hızlı hareket edeceğini belirler.',
+      [N, 'Apartmana döndüğünde lobide bir kalabalık var. Ortada otuzlarında, takım elbiseli, saçı jöleli bir adam: düğün fotoğrafındaki damat, Selim Aksoy. Yanında Hulusi, elinde bir dosya.'],
+      ['hulusi', 'Komşu! Tanıştırayım, Selim Bey, Ferruh Bey’in damadı. On bir numarayı satılığa çıkarıyoruz. Ferruh Bey Bodrum’a yerleşiyor, emekliliğin tadını çıkaracakmış.'],
+      [N, 'Selim elini uzatıyor. Avucu nemli, gülümsemesi hazır. Kaya merdivenin başında telefonuyla duruyor; ekranı kayıtta.'],
+      ['hulusi', 'Daire hızlı gider, Moda’da güneyli cephe. Ben komisyondan da indirim yaparım, aile dostuyuz.'],
+      [N, 'Ferruh Bey, polis bir sonuca varmadan şehirden ayrılmaya hazırlanıyor. Selim’in eli hâlâ havada.']],
+      ipucu: 'Selim’e bugün nasıl davrandığın, onun yarın neyi yakmaya ya da saklamaya koşacağını belirler.',
       choices: [
-        { t: 'Eli sıkma. “Selim Bey, Yükselen Asansör’ün teknisyenleri nerede? Altı yılda bir kere bile gelmediler.”', to: 'g2b', set: 'selim_yuz', guven: { nalan: -1, lal: +1 } },
-        { t: 'Eli sık, gülümse. Kaya’ya göz kırp: kaydet.', to: 'g2b', set: 'selim_kaya', guven: { kaya: +1 } },
-        { t: 'Eli sık, bir şey söyleme. Hemen yukarı çık, Komiser’e yaz: “Pazartesi tapu. Kaçıyor.”', to: 'g2b', set: 'selim_birak', guven: { nalan: +1 } }] },
+        { t: 'Eli sıkma. “Selim Bey, Yükselen Asansör’ün teknisyenleri nerede?”', to: 'g2b', set: 'k7_selim_yuz', guven: { lal: +1, nalan: -1 },
+          buyuk: 'Selim Aksoy’a herkesin önünde Yükselen Asansör’ü sordun.' },
+        { t: 'Eli sık, gülümse. Kaya’ya göz kırp: kaydetsin.', to: 'g2b', set: 'k7_selim_kayit', guven: { kaya: +1 },
+          buyuk: 'Selim’le gülümseyerek tokalaştın, Kaya her şeyi kaydetti.' },
+        { t: 'Eli sık, bir şey söyleme. Hemen komisere yaz: “Selim burada. Satış var.”', to: 'g2b', set: 'k7_selim_nalan', guven: { nalan: +2 },
+          buyuk: 'Selim’in geldiğini sessizce komisere bildirdin.' }] },
 
     g2b: { set: 'apartman', on: ['hulusi', 'kaya'], lines: [
-      [N, 'Selim’in eli havada kalıyor. Gülümsemesi donuyor. Hulusi’nin ağzı açık. Lobide bir sessizlik. Sonra Selim elini indiriyor, dosyasını koltuğunun altına alıyor.', 'selim_yuz'],
-      [N, 'Selim sana yaklaşıyor. Sesini alçaltıyor, Hulusi duymasın diye. “Avukatım sizinle konuşacak” diyor. “Gizli kayıt, iftira, taciz. Pazartesi. Tapudan sonra.” Kapıdan çıkıyor. Hulusi arkasından koşuyor, “Selim Bey, komisyon!”', 'selim_yuz'],
-      [N, 'Ama artık biliyor. Ferruh Bey de akşama bilecek. Biri faturaları biliyor. Pazartesi daha hızlı gelecek.', 'selim_yuz'],
-      [N, 'Selim’in elini sıkıyorsun. Gülümsüyorsun. Kaya merdivenin başında, telefonu yüksekte. Selim Hulusi’yle konuşmaya devam ediyor, sesi yüksek, kendinden emin. “Pazartesi on birde tapuda. Kayınpederim imzayı atar, ben parayı alırım, akşama Bodrum.”', 'selim_kaya'],
-      [N, 'Selim gidiyor. Kaya merdivenden iniyor, telefonu sana gösteriyor. “Tapu, Bodrum, para” diyor. “Hepsi kayıtta. Ama bu da gizli kayıt, değil mi?” Gülüyor, acı acı. “Bu apartmanda herkes herkesi kaydediyor artık.”', 'selim_kaya'],
-      [N, 'Selim’in elini sıkıyorsun. Bir şey söylemeden merdivene yürüyorsun. Komiser’e yazıyorsun. Cevap bir dakikada geliyor: “Biliyorum. Tapuya yazı yazamam, elimde karar yok. Pazar akşamına kadar bana bir şey getir. Yoksa pazartesi on birde Ferruh Bey Bodrum yolunda.”', 'selim_birak'],
-      [N, 'Kaya yanından geçerken fısıldıyor: “Bir şey biliyorum. Kazan dairesi. Perşembe gecesi biri kazanı yaktı. Ağustosta. Bacadan duman çıkıyordu, kamera görmüş. Saat ikide.”'],
-      [N, 'Kazan dairesi. Perşembe gecesi. Remzi Efendi o gece karakoldaydı ya da kendi dairesinde, uyuyordu. Kazan dairesinin anahtarı Remzi’nin anahtarlığında. Ama Remzi’nin dairesinin kapısı o gece açıktı, polis aramıştı.', 'remzi_sus'],
-      [N, 'Kazan dairesi. Perşembe gecesi. Ağustosta kim kazan yakar? Bir şey yakmak isteyen.', '!remzi_sus']],
-      next: 'g2b2' },
-
-    g2b2: { set: 'apartman', on: ['hulusi', 'kaya'], lines: [
-      [N, 'Selim gittikten sonra lobide Hulusi kalıyor. Dosyasını açıyor, kapatıyor, açıyor. Yüzü kızarmış. Kaya yanında, telefonunda bir şey arıyor. Bulunca gülmeye başlıyor.'],
-      ['kaya', 'Hulusi Bey. Sizin asansör ihalesine önerdiğiniz firma. Adı neydi?'],
-      ['hulusi', 'Yükseliş Lift. Çok iyi firma. Profesyonel. Bana teklif getirdiler, ben de yönetime önerdim. Komisyon yüzde beş.'],
-      [N, 'Kaya telefonunu çeviriyor. Bir web sitesi. Yükseliş Lift. “Hakkımızda.” Kurucu: Selim Aksoy. Kuruluş: geçen ay. Kaya ekrana dokunuyor. “Yükselen Asansör battı, Yükseliş Lift kuruldu. Aynı adam. Bir harf değiştirmiş.”'],
-      [N, 'Hulusi telefona bakıyor. Uzun uzun. Yüzü önce kırmızı, sonra beyaz, sonra tekrar kırmızı. Bir emlakçının yüz renkleri.'],
-      ['hulusi', 'Bu adam bana geldi. “Abi, benim firmam var, sen öner, komisyon senin.” Ben de önerdim. Bir de daire satacaktık. İki komisyon. Bir aile.'],
-      ['hulusi', 'Bir dakika. Yani bu adamın eski şirketi sahte faturalar kesmiş. Yeni şirketiyle de yeni asansörü alacakmış. Yüz seksen bin. Ve ben aracı. Ben!'],
-      [N, 'Hulusi dosyayı masaya çarpıyor. Kâğıtlar saçılıyor. Hulusi onları toplamıyor. Kendini plastik bir sandalyeye bırakıyor. Sandalye gıcırdıyor.'],
-      ['hulusi', 'Otuz yıl emlakçılık yaptım. Herkes beni dolandırıcı sanar. Ben kimseyi dolandırmadım. Abartırım, evet. Deniz manzarası derim, duvar çıkar. Ama dolandırmam. Bu adam beni dolandırıcının ortağı yapacaktı.'],
-      [N, 'Kaya Hulusi’nin omzuna vuruyor. “Hulusi Bey” diyor. “Siz bu apartmanın en dürüst insanısınız. Yalanlarınız herkesin önünde.” Hulusi buna ne diyeceğini bilmiyor. Sonra gülüyor. Sonra ciddileşiyor.'],
-      ['hulusi', 'Pazartesi tapu yok. Ben o daireyi satmam. Komisyon da istemem. Bir kere istemem. Ömrümde bir kere. Yazın bunu bir yere.']],
+      [N, 'Selim’in eli havada kalıyor. Gülümsemesi donuyor. “Teknisyen mi?” diyor. “Biz taşeronla çalışıyoruz.” Ses tonu bir anda değişiyor, bir buçuk ton.', 'k7_selim_yuz'],
+      [N, 'Selim bir saniye sonra Hulusi’ye “Ben çıkayım” diyor ve dosyayı almadan sokağa koşuyor. Hulusi arkasından “Komisyon!” diye bağırıyor.', 'k7_selim_yuz'],
+      [N, 'Selim’in elini sıkıyorsun. Selim seni boş bir komşu sanıp Bodrum’dan, deniz manzarasından, kayınpederinin “yorulmuş kalbinden” bahsediyor. Kaya her kelimesini kaydediyor.', 'k7_selim_kayit'],
+      [N, 'Selim’in elini sıkıyorsun. Cebinde telefonun bir kez titriyor. Komiser: “aldım ekip apartmanın önünde kalsın diyorum”.', 'k7_selim_nalan'],
+      [N, 'Selim gittikten sonra Hulusi dosyasını açıp kapatıyor. “On iki numarayı da satarız belki” diye mırıldanıyor. Kimse ona bakmıyor.']],
       next: 'g2c' },
 
     g2c: { set: 'apartman', on: ['burak', 'ezgi'], lines: [
-      [N, 'İkinci kat. Merdivende Burak ve Ezgi. Yan yana oturmuşlar, basamakta, kapılarının önünde. Bir haftadır ilk defa yan yanalar. Ezgi’nin elinde bir dosya. Burak’ın elinde bir fincan çay, Ezgi’nin fincanı.'],
-      ['ezgi', 'Ticaret Sicil Gazetesi’nin resmi çıktısı. Yükselen Asansör. Kuruluş, ortaklık, sermaye. Bürodan aldım. Bu sefer resmi yazıyla, kaşeli. Patronum imzaladı. Ona her şeyi anlattım.'],
-      ['burak', 'Ezgi patronuna “kocam elektrik hırsızı” dedi. Biliyor musun? Ben söyleyemezdim. Ezgi söyledi. Sonra “ama bir tanık” dedi.'],
-      [N, 'Burak gülüyor. Utanarak. Ezgi omzuna yaslanıyor. Bir hafta önce matkap sesleri ve kavga. Şimdi bir merdivende bir çay.'],
-      ['burak', 'Bak, ben o gece sığınakta o sesi duydum. Tık tık. Bir de “sen beni bilirsin Necdet.” Ben korkak biriyim. Kaçtım. Ama yarın bir deney olacakmış, duydum. Ben de orada olurum. İstersen. O sesi bir kere daha duyarsam tanırım.'],
-      [N, 'Burak tanık olmak istiyor. Bir deneyde, bir savcının önünde, Ferruh Bey’in avukatının karşısında. Bir elektrik hırsızının tanıklığı mahkemede ne kadar sayılır? Ama bir kulak, bir kulaktır.']],
-      ipucu: 'Burak yarın bir tanık olmayı teklif ediyor. Onu oraya koymak riskli; ama bir sesin iki kulakla duyulması, bir kulakla duyulmasından ağır basar.',
+      [N, 'İkinci katta, dokuz numaranın önündeki basamakta Burak’la Ezgi yan yana oturuyor. Burak’ın elinde bir priz, söküp söküp takıyor.'],
+      ['ezgi', 'Komiser yarın akşam merdivende bir keşif yapacakmış. Bastonla. Ses için. Burak’ı tanık olarak çağırabilirler.'],
+      ['burak', 'O sesi bir daha duymak istemiyorum. Ama Necdet Bey’in “bilirim” dediğini de unutmuyorum.', 'k4_burak_savun'],
+      ['burak', 'Beni karakola sen gönderdin. Şimdi tanık mı olayım? Ezgi “belki” diyor. Ben bilmiyorum.', 'k4_burak_teslim'],
+      ['burak', 'O gece bir şey diyebilirdin. Ben de diyebilirdim. Şimdi ikimiz de bir şey diyelim mi?', 'k4_burak_sus'],
+      [N, 'Ezgi sana bakıyor. Kararı Burak’a bırakmış gibi, ama bırakmamış.']],
+      ipucu: 'Burak’ın kulağı o gecenin en önemli tanığı. Onu yarın merdivende istemek ona çok şey yaşatabilir.',
       choices: [
-        { t: '“Gel Burak. Yarın akşam dokuzda merdivende ol.”', to: 'g2d', set: 'burak_tanik', guven: { nalan: +1 } },
-        { t: '“Sen yeterince yaşadın Burak. Ezgi’yle kal. Bu işi ben hallederim.”', to: 'g2d', set: 'burak_rahat' }] },
+        { t: '“Gel Burak. Yarın akşam merdivende ol. O sesi sen tanırsın.”', to: 'g2d', set: 'burak_tanik', adim: 'a7_tutun.burak', if: '!k4_burak_teslim', guven: { nalan: +1 } },
+        { t: '“Gelmek zorunda değilsin. Ama gelirsen yanında olurum.”', to: 'g2d', set: 'burak_tanik', adim: 'a7_tutun.burak', if: 'k4_burak_teslim', guven: { nalan: +1 } },
+        { t: '“Sen yeterince yaşadın. Ezgi’yle kal. Ben hallederim.”', to: 'g2d', set: 'burak_rahat' }] },
 
     g2d: { set: 'apartman', on: ['burak', 'ezgi'], lines: [
-      [N, 'Burak başını sallıyor. Ezgi elini sıkıyor. “Ben de gelirim” diyor Ezgi. “Bir avukat olacaksa, bir kâtip de olsun. Usulü ben de bilirim.” Burak gülüyor. Bu sefer utanmadan.', 'burak_tanik'],
-      [N, 'Burak bir an itiraz edecek gibi oluyor. Sonra Ezgi’ye bakıyor. Omuzları gevşiyor. “Sağ ol” diyor. “Gerçekten.” Ezgi sana dosyayı uzatıyor. “Bunu al. En azından bu senin yanında olsun.”', 'burak_rahat'],
-      [N, 'Merdivenden yukarı çıkıyorsun. Beşinci kattan bir ses. Ferruh Bey’in kapısı aralık. İçeriden kolilerin sesi, bant sesi. Taşınıyor. Pazartesi Bodrum.'],
-      [N, 'Kapının aralığından bir an görüyorsun. Salonda koliler. Bir piyano, örtülü. Duvarda bir hâkim cübbesi, çerçevede. Bir de bastonu, kapının yanında, şemsiyeliğin içinde. Pirinç ucu ışıkta parlıyor.'],
-      [N, 'Ferruh Bey kapıda beliriyor. Seni görüyor. Bir şey demiyor. Kapıyı yavaşça kapatıyor. İki kere tıkırdayarak kilitleniyor.']],
-      next: 'g2e' },
+      [N, 'Burak prizi bırakıyor. “Tamam” diyor. “Gelirim.” Ezgi elini sıkıyor ve “Ben de gelirim, bir avukat olmasa da avukat gibi” diyor.', 'burak_tanik'],
+      [N, 'Burak rahatlayıp sırtını duvara yaslıyor. Ezgi bir an sana bakıyor, sonra başını sallıyor. “Sağ ol” diyor. “Bunu söyleyen ilk kişisin.”', 'burak_rahat'],
+      [N, 'Merdivenden inerken sokak kapısının önünde Kaya’yı görüyorsun. Elinde telefon, yüzü telefonun ışığında beyaz.']],
+      next: 'g2k' },
 
-    g2e: { set: 'sokak', on: ['kaya'], lines: [
-      [N, 'Akşamüstü. Bakkala iniyorsun, ekmek için. Apartmanın köşesinde, sokak lambasının altında Selim. Telefonla konuşuyor. Sırtı sana dönük. Sesi alçak, sinirli. Ama sen alçak sesleri duyarsın. Mesleğin bu.'],
-      [N, 'Selim: “Baba, sakin ol. Klasör güvende. Kimse bilmiyor. Hayır, sığınakta değil artık. Senin dediğin yerde. Evet. Yarın gece hallederim. Kazan. Remzi’nin anahtarı sende değil mi? Tamam.”'],
-      [N, 'Bir duraklama. Öbür taraf konuşuyor. Selim dinliyor, ayağıyla kaldırımı tekmeliyor.'],
-      [N, 'Selim: “Baba, o yeni gelen kiracı... evet, kulaklı olan. Hulusi her şeyi söylemiş ona. Hayır, bir şey yapmayacağım. Sen de yapma. Bir tane yeter.”'],
-      [N, 'Bir tane yeter. Selim telefonu kapatıyor. Sigarasını yere atıyor, ezmiyor, yanarken bırakıyor. Arabasına biniyor. Bir BMW. Siyah. Kiralık, plakasından belli. Gidiyor.'],
-      [N, 'Bakkalın kapısında donup kalıyorsun. Telefonun cebinde. Kayıt açık mıydı? Hayır. Ne yazık. Ya da iyi ki. Bir telefon konuşması gizlice kaydedilirse mahkemede ne olur, Komiser söylemişti.'],
-      [N, 'Kaya arkandan yetişiyor. Elinde iki poşet. Teyzesinin arabasının bagajından Airbnb çarşafları. Senin yüzüne bakıyor. “Ne oldu? Hayalet mi gördün?”'],
-      [N, 'Anlatıyorsun. Kaya dinliyor. “Kazan” diyor. “Yarın gece.” Telefonunu çıkarıyor. Bir not alıyor. “Pazar. Gece. Kazan. Selim.” Sonra sana bakıyor. “Komiser’e söyleyecek misin?”'],
-      [N, 'Kaya cevabını beklemeden bir şey daha söylüyor. “Ben söylerim” diyor. “Benim kapı zilim, benim kameram, benim apartmanım. Teyzemin yani. Bu sefer silmeyeceğim. Bu sefer kaydedeceğim.”']],
-      next: 'g2f' },
-
-    g2f: { set: 'ev', on: ['kaya'], lines: [
-      [N, 'Kaya’nın dairesine çıkıyorsunuz. Çarşafları bırakmak için. Kaya’nın telefonu çalıyor. Görüntülü. Almanya’dan. Ekranda bir kadın, ellilerinde, sarı boyalı saç, ciddi gözlük. Teyze.'],
-      [N, 'Teyze Almanca bir şey söylüyor, sonra Türkçe: “Kaya! Gülseren Hanım aradı beni! Ne oluyor orada? Cinayet mi? Polis mi? Bir de... Airbnb mi?”'],
-      ['kaya', 'Teyze! Ne Airbnb’si? Kuzenler. Kuzenlerimiz.'],
-      [N, 'Teyze gözlüğünü indiriyor. “Kaya. Benim Norveç’te kuzenim yok. Hiçbir yerde kuzenim yok. Ben tek çocuğum.” Kaya telefonu sana çeviriyor, panikle. Teyze seni görüyor. “Bu kim? Bu da mı kuzen?”'],
-      [N, 'Kendini tanıtıyorsun. Yedi numara. Yeni kiracı. Teyze bir an düşünüyor. “Kulaklı olan mı? Gülseren Hanım anlattı. Sen iyi bir çocukmuşsun. Kaya’ya göz kulak ol.”'],
-      ['kaya', 'Teyze, ben otuz yaşındayım. Bana göz kulak olunmaz.'],
-      [N, 'Teyze Kaya’yı duymuyor. Sana konuşuyor. Kaya’nın on yaşındayken pencereden balon attığını anlatıyor. On beşinde motosikletle kaza yaptığını. Yirmisinde bir kızın peşinden Bodrum’a gidip parasız kaldığını. Kaya kıpkırmızı.'],
-      [N, 'Sonra teyze ciddileşiyor. “Kaya. Airbnb’yi kapat. Ama o kayıtları sakla. Kameradakileri. Gülseren Hanım dedi ki bir şey var o kayıtlarda. Necdet Bey benim de dostumdu. Bir şey varsa çıkar ortaya.”'],
-      ['kaya', 'Kapatacağım teyze. Söz. Bu ayın sonunda. Son misafirler gelince.'],
-      [N, 'Teyze “Kaya!” diye bağırıyor. Kaya “bu hafta” diyor. Teyze kapatıyor. Kaya telefonu kanepeye atıyor. Sana bakıyor. “Altı ay” diyor. “Altı ay kimse fark etmedi. Bir cinayet oldu, herkes her şeyi öğrendi.”']],
-      next: 'g2g' },
-
-    g2g: { set: 'apartman', on: ['gulseren', 'burak'], lines: [
-      [N, 'Kaya’nın dairesinden inerken lobide bir tören. Burak, elinde bir buket. Papatya, Gülseren Hanım’ın kapısının önünde. Kapıyı çalıyor. Gülseren Hanım açıyor. Burak buketi uzatıyor.'],
-      ['burak', 'Gülseren teyze. Elektrik için. Kurabiye için. Her şey için.'],
-      [N, 'Gülseren Hanım buketi alıyor. Kokluyor. Tam bir şey söyleyecekken bacaklarının arasından üç kedi fırlıyor. Kadir, Ayhan, Fatma Girik. Buketin kurdelesine saldırıyorlar. Papatyalar yere saçılıyor.'],
-      ['gulseren', 'Kadir! Bırak! Ayhan! Fatma, sen de mi?'],
-      [N, 'Kediler papatyaları sürüklüyor. Lobiye. Merdivene. Bir tanesi bir papatyayı ağzına alıp bahçeye kaçıyor. Burak elinde kalan kurdeleyle duruyor. Gülseren Hanım elinde kalan tek papatyayla.'],
-      ['burak', 'Ben bir şeyi de düzgün yapamıyorum değil mi?'],
-      [N, 'Gülseren Hanım tek papatyayı saçına takıyor. Bigudilerin arasına. Gülümsüyor. “Düzgün yaptın oğlum” diyor. “Bir papatya yeter. Halit bana bir kere bir buket getirdi, kediler yedi. Kırk yıl evli kaldık.”'],
-      [N, 'Burak bir şey diyemiyor. Gülseren Hanım ona bir kurabiye daha veriyor. Kedi şeklinde. Burak alıyor. Bunu da cebine koyuyor. Gülseren Hanım görüyor. “Ye onu” diyor. “Cebinde biriktirme. Kurabiye yemek içindir.”'],
-      [N, 'Burak kurabiyeyi cebinden çıkarıyor. Bakıyor. Sonra ısırıyor. Çiğniyor. Gözleri doluyor yine. “Çok güzel” diyor. Gülseren Hanım “tabii güzel” diyor. “Kırk yıllık tarif. Kediler de sever ama vermem.”']],
+    g2k: { set: 'sokak', on: ['kaya'], lines: [
+      [N, 'Sokak lambasının altında Kaya sigarasını yakmadan elinde döndürüyor. Seni görünce telefonu cebine koyuyor.'],
+      ['kaya', 'Teyzem aradı az önce. Almanya’dan.'],
+      ['kaya', 'Komiserden bir yazı gitmiş, kayıtta parti de varmış, on beş kişi. Teyzem daireyi istiyor. Ay sonuna kadar çıkıyorum.', 'k4_kamera_nalan'],
+      ['kaya', 'Bir şey bilmiyor. Kayıttan partiyi kimse görmedi, senin sayende. Sana bir borcum var, biliyorsun.', '!k4_kamera_nalan'],
+      [N, 'Kaya sana bakıyor; yüzünde ne öfke ne teşekkür, ikisinin arasında bir şey var.'],
+      ['kaya', 'Neyse. Gece dürüm alıyorum. Sana da alayım mı? Lal de gelecekmiş, onu da duydum.']],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Ne dedi?', y: 1, cevap: 'Dinle, söyleyeceğim.' }, { t: '(sigarayı elinden al)', y: 0 }, { t: 'Yine mi teyzen?', y: -1, cevap: 'Yine. Hep teyzem.' }] }],
       next: 'g3' },
 
     g3: { set: 'ev', mood: 'gece', on: ['lal', 'kaya'], lines: [
-      [N, 'Akşam. Dairende. Masanın üstünde yeni pipo, kırık ağızlığın fotoğrafının yanında. Bir zincir. Halka halka.', 'delil_pipo'],
-      [N, 'Akşam. Dairende. Masanın üstünde her şey. Bir zincir. Halka halka. Ama hepsi birbirine kenetlenmiyor henüz.', '!delil_pipo'],
-      [N, 'Lal kapıda. Elinde bir poşet, poşette iki dürüm. “Yemek yemedin, biliyorum” diyor. Bir de dedesinin zili koltuğunun altında. Yönetici seçildi ya da seçilmedi, ama zili bırakmıyor.'],
-      [N, 'Kaya da kapıda. Elinde bir şişe şarap, iki kadeh. Lal’i görünce bir an duruyor. Lal de Kaya’yı görünce. İkisi birbirine bakıyor. Sonra ikisi birden sana.'],
-      ['kaya', 'Ben... sonra uğrarım. Ya da şimdi. Sen bilirsin.'],
-      ['lal', 'Ben de... yemek getirdim sadece. Kalmam şart değil.'],
-      [N, 'İkisi kapıda, sen içeride. Bir dürüm, bir şarap. Bir veteriner, bir Airbnb hilecisi. Bir hafta önce ikisini de tanımıyordun. Şimdi ikisi de kapında, ikisi de bir şey bekliyor.'],
-      [N, 'Bu gece pazar gecesinden önceki son gece. Yarın bir deney. Bir baston, bir merdiven, bir mikrofon. Bu gece kimin yanında olmak istiyorsun?']],
-      ipucu: 'Bu gece kimin kalacağı, son günde kimin elini tutacağını belirleyebilir. Ya da kimseyi seçmezsin, kulağın sana yeter.',
+      [N, 'Akşam dairende Lal ve Kaya. Masada dürümler, bir şişe şarap ve duvarındaki ambalaj kâğıdı. Kâğıtta bir isim artık daha kalın yazılmış.'],
+      [N, 'Masanın üstünde yeni pipo duruyor, Hayri Bey’den aldığın. Lal ona bakıp yüzünü buruşturuyor: “Vişne. Dedem bu kokudan nefret ederdi.”', 'k7_tutun_git'],
+      [N, 'Kapıda Remzi Efendi’nin bıraktığı börek tabağı duruyor. Lal bir tane alıp “Sen bu adamı kurtardın” diyor.', 'k7_remzi_kefil'],
+      ['lal', 'Yarın keşif var. Ferruh Bey bastonunu verecekmiş. Neden kabul etti biliyor musun? Çünkü bir hâkim keşfi reddederse suçlu gibi görünür.'],
+      ['kaya', 'Bu gece kimse keşiften konuşmasın. Bir gece. Lütfen.'],
+      [N, 'İkisi de sana bakıyor. Bu gece masada kimin yanına oturacağın küçük bir şey gibi görünüyor, ama değil.']],
+      ipucu: 'Bir masada kimin yanına oturduğun, kimin sana yarın daha yakın duracağını belirler.',
       choices: [
-        { t: '“Lal, gel. Dürümler soğumasın.”', to: 'g3b', set: 'gece_lal', guven: { lal: +2 } },
-        { t: '“Kaya, şarabı aç. Bu gece biraz nefes alalım.”', to: 'g3b', set: 'gece_kaya2', guven: { kaya: +2 } },
-        { t: '“İkiniz de gelin. Ama erken gidin. Yarın uzun gün.”', to: 'g3b', set: 'gece_yalniz' }] },
+        { t: 'Lal’in yanına otur. “Dürümler soğumasın.”', to: 'g3b', set: 'g7_gece_lal', guven: { lal: +1 } },
+        { t: 'Kaya’nın yanına otur. “Şarabı aç. Bir gece nefes alalım.”', to: 'g3b', set: 'g7_gece_kaya', guven: { kaya: +1 } },
+        { t: 'Masanın başına geç. “İkiniz de buradasınız, bu yeter.”', to: 'g3b', set: 'g7_gece_yalniz', guven: { nalan: +1 } }] },
 
-    g3b: { set: 'ev', mood: 'gece', on: ['lal', 'kaya'], son: true, lines: [
-      [N, 'Kaya gülümsüyor. Bir saniye. Sonra şişeyi Lal’e uzatıyor. “Al” diyor. “Dürümün yanına iyi gider.” Gidiyor. Merdivenden iniyor. Tık tık değil, spor ayakkabı. Sessiz.', 'gece_lal'],
-      [N, 'Lal ile koliler arasında oturuyorsunuz. Dürümler. Lal dedesinden anlatıyor. Pazar kahvaltıları, kurabiyeler, para üstünü iki kere sayması. Bir yerde gülüyor, bir yerde ağlıyor. Sonra başını omzuna yaslıyor. Uyuyakalıyor. Sen uyumuyorsun. Uyumak istemiyorsun.', 'gece_lal'],
-      [N, 'Lal bir an duruyor. Sonra dürüm poşetini Kaya’ya uzatıyor. “Al” diyor. “Şarabın yanına iyi gider.” Gidiyor. Dedesinin zili koltuğunun altında, merdivenden iniyor.', 'gece_kaya2'],
-      [N, 'Kaya ile balkonda oturuyorsunuz. Şarap. Moda’nın çatıları. Uzakta Kadıköy iskelesi, son vapurlar. Kaya anlatıyor. Teyzesi, Almanya, babası, hiç tutunamadığı işler. “Ben hep bir otel gibi yaşadım” diyor. “Herkes gelir, gider. Sen gelmedin. Kaldın.” Elini omzuna koyuyor.', 'gece_kaya2'],
-      [N, 'İkisi de içeri giriyor. Bir dürüm, bir şarap, üç kişi. Koliler sandalye olmuş. Kaya fıkra anlatıyor, Lal gülüyor, sen dinliyorsun. Bir saat. Sonra ikisi birden kalkıyor, aynı anda. Birbirine bakıyorlar. “İyi geceler” diyorlar. Aynı anda.', 'gece_yalniz'],
-      [N, 'Gece yarısı. Herkes gitmiş ya da uyuyor. Kulaklığı takıyorsun. Ses programı. Yarın Komiser bir keşif kararı getirebilirse, merdivende bir deney yapacaksınız. İki baston, aynı basamaklar, aynı mikrofon.'],
-      [N, 'Ama bastonlardan biri Ferruh Bey’in. Bir hâkimin bastonunu bir deney için nasıl alırsın?'],
-      [N, 'Telefonun titriyor. Komiser Nalan. Bu sefer bir mesaj değil, bir arama. Sesi alçak, hızlı.'],
-      [N, 'Komiser anlatıyor: savcıya gitti. Tütüncünün ifadesi, kırık ağızlık, zimmet defteri. Savcı keşif kararı verdi. Yarın akşam, pazar, saat dokuzda. Merdivende ses deneyi. Ferruh Bey’in bastonuna el konulacak. Ama Ferruh Bey’in avukatı da orada olacak. Damadının avukatı.'],
-      [N, 'Ve bir şey daha. Komiser’in sesi daha da alçalıyor. Kazan dairesi. Kaya’nın kamerası perşembe gecesi bacadan duman görmüş. Komiser bu akşam kazana bakmış. Kazanın küllüğünde kül. Kâğıt külü. Ve bir parça. Yanmamış bir köşe.'],
-      [N, 'Yarın akşam dokuz. Bir merdiven. Bir baston. Bir avukat. Bir küllük. Ve bir mikrofon, senin elinde.']],
-      gelecek: 'Pazar akşamı merdivende savcılık gözetiminde bir deney: iki baston, on dört basamak, bir avukat ve sesin ancak kulağı olanın duyabileceği bir farkı.' }
+    g3b: { set: 'ev', mood: 'gece', on: ['lal', 'kaya'], lines: [
+      [N, 'Lal dürümünü yarıya kadar yiyip gerisini sana uzatıyor. “Dedem de yarısını bana verirdi” diyor. Kaya şarabı kendi kadehine dolduruyor.', 'g7_gece_lal'],
+      [N, 'Kaya şişeyi açıp ilk kadehi sana uzatıyor. Lal bir an bakıp gülümsüyor, sonra telefonunda kliniğini arıyor.', 'g7_gece_kaya'],
+      [N, 'İkisi de bir an şaşırıyor, sonra gülüyorlar. Lal “Dedem de toplantı masasının başına otururdu” diyor.', 'g7_gece_yalniz'],
+      [N, 'Gece yarısı ikisi gidiyor. Kapıyı kapatırken telefonuna komiserden bir mesaj düşüyor.']],
+      next: 'g7sohbet' },
+
+    g7sohbet: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Komiser Nalan. Nokta yok, virgül yok, saat gece yarısını geçmiş.']],
+      ipucu: 'Keşfin nasıl yapılacağını komiser soruyor. Ona ne söylediğin, yarın merdivende kimin olacağını belirler.',
+      oyun: { tur: 'sohbet', kim: 'nalan', soru: 'Komiser Nalan yarın akşamki keşfi soruyor.', akis: [
+        ['nalan', 'yarın dokuzda keşif savcı yardımcısı ferruh beyin avukatı bir de ben'],
+        ['nalan', 'remzi efendi bu akşam evinde aferin', 'k7_remzi_kefil'],
+        ['nalan', 'pipo dosyada aferin', 'k7_tutun_git'],
+        ['nalan', 'selimi ekip izledi bostancıya kadar', 'k7_selim_nalan'],
+        { secenek: [
+          { t: 'Keşfi lobide herkesin önünde yapalım.', y: 1, sonuc: 'herkes', cevap: [['nalan', 'cesur'], ['nalan', 'tamam herkes izlesin']] },
+          { t: 'Sadece siz, ben ve savcı olalım.', y: 0, cevap: [['nalan', 'akıllıca'], ['nalan', 'ama apartman yine de kapı aralığından izler']] },
+          { t: 'Bilmiyorum. Korkuyorum biraz.', y: -1, cevap: [['nalan', 'korkmayan adamdan korkarım ben']] }] },
+        ['nalan', 'bir şey daha avukat senin mesleğini soracak'],
+        { secenek: [
+          { t: 'Söylerim. Ses kurgucusuyum.', y: 1, cevap: [['nalan', 'iyi kibar söyle']] },
+          { t: 'Podcast anlatırım ona.', y: 0, cevap: [['nalan', 'anlatma']] }] }],
+        sonucMetni: { iyi: 'Komiser bir başparmak gönderiyor. Sonra bir tane daha.', orta: 'Komiser “tamam” yazıyor.', kotu: 'Komiser “uyu” yazıp çevrimdışı oluyor.' } },
+      choices: [
+        { t: 'Keşfi herkesin önünde istedin.', to: 'g4', sonuc: 'herkes', set: 'g7_nalan_herkes', guven: { nalan: +1 } },
+        { t: 'Komiserle keşfi konuştun.', to: 'g4', set: 'g7_nalan_konustu' }] },
+
+    g4: { set: 'ev', mood: 'gece', son: true, lines: [
+      [N, 'Gece bir. Uyuyamıyorsun. Kulaklığında iki dalga formu; biri salı gecesi, biri toplantı akşamı. Yan yana, aynı.'],
+      [N, 'Yarın bu iki sesin yanına üçüncüsünü koyacaksın: bir savcının önünde, Ferruh Bey’in bastonuyla, aynı merdivende.'],
+      [N, 'Yukarıdan bastonun sesi geliyor. Bu gece daha hızlı. Tık tık, tık tık. Ferruh Bey de uyuyamıyor.']],
+      gelecek: 'Yarın akşam merdivende iki baston yürüyecek. Biri hiç ses etmeyecek. Öteki on bir milisaniyede iki kez.' }
   }
 };
