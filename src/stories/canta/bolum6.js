@@ -62,7 +62,7 @@ export const bolum6 = {
       ['duru', 'Ben aslında hiç sigara içmedim. Derya içiyor. Yarın sabah Derya içeri giriyor, ben burada kalıyorum.'],
       ['rustem', 'Savcıyı arıyorum. Belki on üçe çeker. Belki.', 'g6_savci_ikna'],
       ['rustem', 'Peki. On dört. On dörde kadar kimse kahramanlık yapmıyor.', '!g6_savci_ikna']],
-      tepki: [{ satir: 1, secenekler: [{ t: 'Derya’yı sevdim.', y: 1, cevap: 'Ben de. Sert kadın.' }, { t: '(sigarayı al)', y: 0 }, { t: 'Gitme istersen.', y: -1, cevap: 'Gidiyorum. Sabahat Teyze için.' }] }],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Derya’yı sevdim.', y: 1, cevap: 'Ben de. Sert kadın.' }, { t: '(sigarayı al)', y: 0 }, { t: 'İstersen gitme.', y: -1, cevap: 'Gidiyorum. Sabahat Teyze için.' }] }],
       next: 'f0b' },
 
     f0b: { set: 'ev', mood: 'gece', on: ['duru', 'sabahat'], lines: [
@@ -72,7 +72,7 @@ export const bolum6 = {
       ['duru', 'Bilmiyorum. Rüstem gri bir ceket demişti. Dikkat çekmeyecek bir şey.'],
       [N, 'Sabahat Teyze ceketin yakasını düzeltip geri çekiliyor. Sana bakıyor; kararı sana bırakıyor.'],
       [N, 'Kuzey kapının pervazına yaslanmış, ikisine bakıyor. “Işık bu ceketi sever” diyor, yalnızca.'],
-      [N, 'Ceketin cebinden otuz yıllık bir terzi fişi çıkıyor: “Sigortacı hanım, prova üç.” Sabahat Teyze fişi okuyup gülümsüyor.']],
+      [N, 'Ceketin cebinden neredeyse kırk yıllık bir terzi fişi çıkıyor: “Sigortacı hanım, prova üç.” Sabahat Teyze fişi okuyup gülümsüyor.']],
       ipucu: 'Bir ceket bir yalanı taşır ya da ele verir. Ne seçtiğin, dokuzuncu katta Duru’ya nasıl bakılacağını değiştirebilir.',
       choices: [
         { t: '“Sabahat Teyze’nin ceketi. Derya bunu giyerdi.”', to: 'f1', set: 'c6_ceket_sabahat', guven: { sabahat: +1 } },
@@ -80,18 +80,18 @@ export const bolum6 = {
         { t: '“Ceketin içine gizli bir cep dikin teyze. Telefon sığsın.”', to: 'f1', set: 'c6_ceket_cep', guven: { sabahat: +1, duru: +1 } }] },
 
     f1: { set: 'sokak', on: ['duru', 'kuzey'], lines: [
-      [N, 'Pazartesi sabahı sekizi elli geçe plazanın önü. Turnikeler, kahve kuyrukları, sigara içenler. Duru gri bir ceket ve siyah bir pantolon giymiş; saçlarını toplamış.'],
+      [N, 'Pazartesi sabahı sekizi elli geçe plazanın önü. Turnikeler, kahve kuyrukları, sigara içenler. Duru siyah bir pantolon giymiş, saçlarını sıkıca toplamış.'],
       ['duru', 'Derya. Ben Derya. Derya kırk yaşında, iki kez boşanmış, sigortacılığı bırakmış. Derya korkmaz.'],
       [N, 'Kuzey bir ışık çantasıyla “bakım” yeleği giymiş, yangın kapısının önünde duruyor. Sana başıyla selam veriyor.'],
-      [N, 'Duru’nun omuzlarında Sabahat Teyze’nin vatkalı ceketi; gri pantolonla tuhaf ama inandırıcı. Turnikedeki güvenlik görevlisi ona “Buyurun hanımefendi” diyor.', 'c6_ceket_sabahat'],
+      [N, 'Duru’nun omuzlarında Sabahat Teyze’nin vatkalı ceketi; siyah pantolonla tuhaf ama inandırıcı. Turnikedeki güvenlik görevlisi ona “Buyurun hanımefendi” diyor.', 'c6_ceket_sabahat'],
       [N, 'Duru ceketin iç cebine dokunuyor. Sabahat Teyze gece yarısı bir cep dikmiş; telefon tam sığıyor, düğmesi bile var.', 'c6_ceket_cep'],
-      [N, 'Duru sana dönüp kulaklığını takıyor, minicik, saçının altında. “Beni duyuyor musun?” diye fısıldıyor. Kulağında kendi sesin gibi geliyor.']],
+      [N, 'Duru sana dönüp kulaklığını takıyor, minicik, saçının altında. “Beni duyuyor musun?” diye fısıldıyor. Sesi kulağının dibinde, kendi düşüncen kadar yakın.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Derya korkmaz.', y: 1, cevap: 'Korkmaz. Ben korkarım, o korkmaz.' }, { t: '(ceketini düzelt)', y: 1 }, { t: 'Duru, emin misin?', y: -1, cevap: 'Duru değil. Derya.' }] }],
       next: 'f2' },
 
     f2: { set: 'ofis', on: ['serkan'], lines: [
       [N, 'Dokuz, on ikinci kat. Masan, kulaklığın bir kulağında; öbür kulağında Duru’nun hattı. Serkan Bey cam bölmesinde, bugün panjurları inik.'],
-      [N, 'Serkan Bey cam bölmeden çıkıp masanın önünden geçiyor. Durmuyor, sana bakmıyor. Bu hafta ilk kez tableti elinde değil.', 'k3_izin_dogru'],
+      [N, 'Serkan Bey cam bölmeden çıkıp masanın önünden geçiyor. Durmuyor, sana bakmıyor. Tableti ilk kez elinde değil.', 'k3_izin_dogru'],
       [N, 'Serkan Bey cam bölmeden çıkıp masanın önünden geçiyor ve kulaklığına bakıyor. “Kampanya listesi bugün geliyor” diyor. “Hazır ol.”', 'serkan_evet'],
       [N, 'Duru’nun kulaklığından dokuzuncu katın sesleri geliyor: öğütücüler, otuz kişinin aynı anda konuştuğu bir oda, bir kadın sesi: “Derya Hanım, buyurun, masanız burası.”']],
       next: 'f2b' },
@@ -139,7 +139,7 @@ export const bolum6 = {
       ['cuneyt', 'Yine karşılaştık. Kargoyol, değil mi? On ikinci kat. Siz yaşlılarla iyi konuşuyorsunuz, öyle duydum.'],
       ['cuneyt', 'Nevin Hanım nasıl? Moda’daki. Kanaryası Paşa. Yedi dakika kırk iki saniye konuşmuşsunuz. Az kişi o kadar sabırlıdır.', 'k1_cagri_uzun'],
       ['cuneyt', 'Bazen bir çağrıyı kısa kesmek en iyisidir. Kimse bağlanmaz. Kimse üzülmez.', 'k1_cagri_kisa'],
-      [N, 'Kahvesini alıp gidiyor. Kasiyere “Bir de şu kızın kahvesini benden” diyor, seni göstererek. Sonra asansöre biniyor.']],
+      [N, 'Kahvesini alıp gidiyor. Kasiyere “Arkamdakinin kahvesi de benden” diyor, seni göstererek. Sonra asansöre biniyor.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Kim söyledi?', y: 0, cevap: 'Bir kuş. Belki bir kanarya.' }, { t: '(kahveni bırak)', y: 0 }, { t: 'İşim bu.', y: 0, cevap: 'Benim de.' }] }],
       next: 'f4' },
 
@@ -164,7 +164,7 @@ export const bolum6 = {
     f5: { set: 'ofis', mood: 'gergin', on: ['cuneyt', 'duru'], lines: [
       [N, 'On iki buçuk. Duru’nun kulaklığından Cüneyt Bey’in sesi geliyor. Asansördeki ses, Savcı Bey’in sesi; bu kez kibar değil.'],
       ['cuneyt', 'Arkadaşlar, bugünün listesi. Moda, yetmiş sekiz, Nevin Hanım. Kanaryası var, adı Paşa. Torunu üniversitede. Derya Hanım, ilk çağrıyı siz yapın, sesiniz güzel.'],
-      [N, 'Nevin Hanım. Senin son çağrın. Kanaryanın adını o çağrıdan biliyorlar.'],
+      [N, 'Nevin Hanım. Senin son çağrın; o çağrının kaydı Kargoyol’un sisteminde duruyor.'],
       ['duru', 'Ne yapayım? Bana bir metin verdi. “Savcı Bey” metni. Bir dakika içinde aramam lazım.']],
       ipucu: 'Nevin Hanım’ı kimin aradığı, onun bu telefonu ne zaman kapatacağını belirler.',
       choices: [
@@ -177,7 +177,7 @@ export const bolum6 = {
 
     f5r: { set: 'ofis', lines: [
       [N, 'Kendi telefonundan Kargoyol’un sistemindeki numarayı arıyorsun. Bir çalış, iki çalış. Nevin Hanım açıyor.'],
-      [N, '“Sen misin kızım, oğlum? Çorap giydin mi?” Seni tanıdı. Yedi dakika kırk iki saniye. Hatırlamış.', 'k1_cagri_uzun'],
+      [N, '“Sen misin kızım, oğlum? Çorap giydin mi?” Seni tanıyor; o yedi dakika kırk iki saniye boşa gitmemiş.', 'k1_cagri_uzun'],
       [N, '“Kimsin sen? Kargo mu? Kargocular yalan söyler, hep yarın derler.” Hat kapanıyor. İkinci kez arıyorsun, açmıyor.', 'k1_cagri_kisa'],
       [N, '“Nevin Hanım, birazdan biri sizi savcıyım diye arayacak. Kapatın. Kimseye bir şey vermeyin.” Nevin Hanım “Paşa da duydu” diyor. “İkimiz kapatırız.”', 'k1_cagri_uzun'],
       [N, 'Kulağında Duru’nun hattında bir telefon çalıyor, sonra bir ses: “Bu numara şu an meşgul.”']],
@@ -197,7 +197,7 @@ export const bolum6 = {
       [N, 'Yangın merdiveninden koşuyorsun; on ikiden dokuza, dokuzdan aşağı. Kuzey bir sahanlıkta yerde oturuyor, kolunu tutuyor.'],
       ['kuzey', 'Düştüm. Bir adam itti, kömür grisi takımlı. Elinde bir çanta vardı, aşağı koştu.'],
       [N, 'Aşağıdan bir motor sesi geliyor. Otoparkın rampasından beyaz bir araba çıkıyor ve köşeyi dönüp kayboluyor.'],
-      [N, 'Kim haber verdi? Serkan Bey’e “polis” demiştin. O gün biri bir numara çevirmişti.', 'k3_izin_dogru'],
+      [N, 'Kim haber verdi? Serkan Bey’e “polis” demiştin. O gün Serkan Bey hemen bir numara çevirmişti.', 'k3_izin_dogru'],
       [N, 'Kim haber verdi? Serkan Bey’e bekleme müziğini sormuştun. O gün yüzü bembeyaz olmuştu.', 'muzik_serkan']],
       tepki: [{ satir: 3, secenekler: [{ t: 'Kolun kırık mı?', y: 1, cevap: 'Değil. Gölgesi kırık.' }, { t: '(yanına diz çök)', y: 1 }, { t: 'Neden peşinden gittin?', y: -1, cevap: 'Kahramanlık yok demişti. Unuttum.' }] }],
       next: 'f6b' },
@@ -218,11 +218,11 @@ export const bolum6 = {
       [N, 'Kuzey’in kolu senin atkınla boynuna asılı. Merdivende her basamakta yüzünü buruşturuyor ama yürüyor.', 'c6_kuzey_kol'],
       [N, 'Kameranın son dakikası: merdivende bir el, kömür grisi bir kol, düşen bir ışık çantası. Yüz yok, ama ses var: “Çekil.”', 'c6_kamera'],
       [N, 'Rüstem’in ekibi otoparkın çıkışını kapatmış ama beyaz araba çoktan gitmiş. Ambulans Kuzey için geliyor.', 'c6_ambulans'],
-      [N, 'Saat ikiye on var. Rüstem erken geliyor; savcı bir saat öne çekmiş. Dokuzuncu katın cam kapısı açık, otuz dört masa, otuz genç ayakta, elleri havada.', 'g6_savci_ikna'],
+      [N, 'Saat bir buçuk. Savcı izni öne çekti; Rüstem erken geliyor. Dokuzuncu katın cam kapısı açık, otuz dört masa, otuz genç ayakta, elleri havada.', 'g6_savci_ikna'],
       [N, 'Saat iki. Rüstem geliyor. Dokuzuncu katın cam kapısı açık, otuz dört masa, otuz genç ayakta, elleri havada.', '!g6_savci_ikna'],
       [N, 'Öğütücülerin ağzında kâğıt şeritleri. Kaktüslü yazıcının alt rafı boş. Cüneyt Bey yok.'],
       [N, 'Duru köşede Derya’nın ceketini çıkarıp yere atıyor. Rüstem ona bir su uzatıyor.'],
-      ['rustem', 'Liste öğütülmüş. Ama biri bir sayfa almış, biri fotoğraf çekmiş. Gerisini bilgisayarlardan çıkarırız.', '!k6_liste_rustem'],
+      ['rustem', 'Liste öğütülmüş. Ama Duru Hanım’ın getirdiği elimizde. Gerisini bilgisayarlardan çıkarırız.', '!k6_liste_rustem'],
       ['rustem', 'Liste öğütülmüş. Alt rafta tek bir sayfa kalmış, öğütücüye sığmamış. Otuz yedinci satır. Şans.', 'k6_liste_rustem']],
       next: 'g6sira' },
 
@@ -242,11 +242,11 @@ export const bolum6 = {
 
     g6sira2: { set: 'ofis', mood: 'gergin', on: ['rustem', 'duru'], lines: [
       ['rustem', 'Bir on. Tek kelime. Bir telefon. O telefonu kim açtı, onu bulacağım. Biri bu adama haber verdi.', 'g6_rustem_saat'],
-      ['duru', 'USB önceydi. Ben yazıcıdayken Serkan Bey daha inmemişti. Ben de karıştırdım ama.', 'g6_rustem_karisik'],
+      ['duru', 'Yazıcı önceydi. Ben yazıcıdayken Serkan Bey daha inmemişti. Ben de karıştırdım ama.', 'g6_rustem_karisik'],
       [N, 'Rüstem tutanağı katlayıp ceketinin iç cebine koyuyor. Sonra Duru’ya dönüyor; sesi ilk kez yumuşak.'],
       ['rustem', 'Kızım, bugün kırk iki teyzeyi kurtardın. Kimse bilmeyecek. Ben bileceğim.'],
       ['rustem', 'Kuzey’in kamerasında bir ses var: “Çekil.” Asansördeki sesle aynı mı, yarın bilirkişi söyler.', 'c6_kamera'],
-      ['rustem', 'Bakırköy’deki amcanın numarasını aldım. Dün aranan kırk üçüncü kişi o. Kapatmış; senin sayende.', 'c6_amca_not']],
+      ['rustem', 'Bakırköy’deki amcanın numarasını aldım. Kırk üçüncü dosya o; ama bu sefer ortada verilmiş bir altın yok.', 'c6_amca_not']],
       next: 'f8' },
 
     f8: { set: 'sokak', mood: 'gece', on: ['duru', 'kuzey'], sure: 10, lines: [
@@ -263,7 +263,7 @@ export const bolum6 = {
     f8b: { set: 'sokak', mood: 'gece', on: ['duru', 'kuzey'], lines: [
       [N, 'Duru’ya sarılıyorsun. Bir an kaskatı, sonra bırakıyor. Yüzü omzunda. “Kendi sesimle ağlıyorum” diyor. “İyi bir şey bu, değil mi?”', 'duru_saril'],
       [N, 'Kuzey sağlam koluyla Duru’nun omzuna dokunuyor. Duru ona dönüp alnını göğsüne yaslıyor. Kuzey sana bakıyor; teşekkür eder gibi, ya da soru sorar gibi.', 'duru_kuzey'],
-      [N, 'Korkuluğa yaslanıyorsun. Duru bir süre sonra omzunu omzuna dayıyor. Aşağıdan bir metrobüs geçiyor ve üçünüz de sayıyorsunuz: bir, iki, üç vagon.', 'duru_sus'],
+      [N, 'Korkuluğa yaslanıyorsun. Duru bir süre sonra omzunu seninkine dayıyor. Aşağıdan bir metrobüs geçiyor ve üçünüz de sayıyorsunuz: bir, iki, üç vagon.', 'duru_sus'],
       [N, 'Kuzey’in telefonu çalıyor: Sabahat Teyze. “Kolun ne oldu?” diye bağırıyor, Kuzey daha bir şey söylemeden.']],
       next: 'f8c' },
 

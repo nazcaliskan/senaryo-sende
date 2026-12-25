@@ -33,7 +33,7 @@ export const bolum8 = {
       next: 'h0' },
 
     h0: { set: 'ev', bolum: 'Bölüm 8 · Emekli Maaşı Günü', on: ['sabahat', 'duru', 'fusun'], lines: [
-      [N, 'Sabah sekiz. Huzur Apartmanı, üçüncü kat. Sabahat Teyze’nin salonu bir çağrı merkezine dönmüş: masada on iki telefon, duvarda dört yüz on iki gelin, ortada bir beyaz tahta.'],
+      [N, 'Sabah sekiz. Huzur Apartmanı, üçüncü kat. Sabahat Teyze’nin salonu bir çağrı merkezine dönmüş: masada on iki telefon, duvarda çerçeveli gelinler, ortada bir beyaz tahta.'],
       ['duru', 'Kural basit. Biri “savcıyım” diye ararsa kapatmıyorsunuz. Konuşuyorsunuz. Fasulye, torun, kanarya, tansiyon. Ne kadar uzun, o kadar iyi.'],
       ['sabahat', 'Bir de kibar olun. Kibarlık da bir kumaş. Biz dikeriz, onlar giyer.'],
       [N, 'Altın Günü Hattı’nın ucunda senin numaran var. Telefonun yedi buçuktan beri susmuyor.', 'k5_hat_kur'],
@@ -73,13 +73,13 @@ export const bolum8 = {
       [N, 'Duru tabloya iki sütun ekliyor: “Numara” ve “Cümle.” Teyzeler her çağrıdan sonra kalkıp yazıyor; Füsun Hanım’ın el yazısı en düzgünü.', 'hat_kayit'],
       [N, 'Tahtanın köşesine bir börek resmi çiziliyor. Saadet Hanım kırk iki dakikayla önde; Füsun Hanım “Menekşelerim daha uzun sürer” diye itiraz ediyor.', 'hat_yaris'],
       [N, 'Öğlene doğru ikinci katta bir zil çalıyor. Füsun Hanım aşağı inip kapı deliğinden bakıyor, sonra yukarı sesleniyor: “Bir kız. Kargo yelekli. Çok genç.”'],
-      [N, 'Merdivenden iniyorsun. Füsun Hanım kızı mutfağına almış bile: on dokuz yaşında, kargo yelekli, elinde boş bir koli. Gözleri ağlamaktan şiş.']],
+      [N, 'Merdivenden iniyorsun. Füsun Hanım kızı mutfağına almış bile: on dokuzunda ya var ya yok, kargo yelekli, elinde boş bir koli. Gözleri ağlamaktan şiş.']],
       next: 'h2b' },
 
     h2b: { set: 'ev', on: ['fusun', 'sabahat'], lines: [
-      [N, 'Füsun Hanım’ın mutfağı. Yirmi menekşe, bir masa, bir demlik. Kız bir sandalyede oturuyor; telefonu masada, durmadan titriyor.'],
+      [N, 'Füsun Hanım’ın mutfağı. Pencerede menekşeler, ortada bir masa, bir demlik. Kız bir sandalyede oturuyor; telefonu masada, durmadan titriyor.'],
       [N, 'Kız fısıldıyor: “İlk günüm. Bir ilandan buldum. Bir teyzeden bir paket alacaktım. Telefon ‘Füsun Hanım’ dedi. Siz misiniz?” Füsun Hanım başını sallıyor.'],
-      ['fusun', 'İki yıl önce bana da bir kız geldi. Ya da bir oğlan. Hatırlamıyorum. Hiç yüzüne bakmamıştım.'],
+      ['fusun', 'İki yıl önce kapıma da biri geldi. Ben utancımdan yere baktım; o hiç utanmadı.'],
       [N, 'Kızın telefonu yine titriyor. Ekranda tek kelime: Ofis. Kız sana bakıyor; ne yapacağını senden bekliyor.']],
       ipucu: 'Bu kıza ne söylediğin, onun bu işi bugün mü bırakacağını yoksa sizin için mi yapacağını belirler.',
       choices: [
@@ -91,11 +91,11 @@ export const bolum8 = {
           buyuk: 'Kurye kızı Savcı Bey’e karşı kullandın.' }] },
 
     h2c: { set: 'ev', on: ['fusun', 'sabahat', 'rustem'], lines: [
-      [N, 'Kız telefonu kapatıyor. Telefon çalmaya devam ediyor; kapatıyor, sonra telefonu tamamen kapatıp yeleği çıkarıyor. Füsun Hanım ona bir revani paketliyor.', 'k8_kiz_eve'],
+      [N, 'Kız çağrıyı reddediyor. Telefon yine çalıyor; bu kez telefonu tamamen kapatıp yeleğini çıkarıyor. Füsun Hanım ona bir revani paketliyor.', 'k8_kiz_eve'],
       [N, 'Kız kapıda dönüp “Annem Gaziosmanpaşa’da” diyor. “Bir saatte giderim.” Füsun Hanım “Bir saatte git” diyor. “İki saat sürerse ara.”', 'k8_kiz_eve'],
       [N, 'Rüstem merdivenden çıkıp mutfağın kapısında duruyor. Kız ona bakınca ağlamaya başlıyor. Rüstem eğilip “Kızım, dürüm sever misin?” diyor.', 'k8_kiz_rustem'],
       [N, 'Kız telefonu açıp sesini toparlıyor: “Teslim aldım. Akşam getiriyorum.” Kapatınca elleri titriyor. Rüstem merdivende bir şey yazıyor: “Ofis, akşam altı.”', 'k8_kiz_ajan'],
-      ['rustem', 'Bu kız yarın Altın Saray’a çağrılacak. Bodrumda bir teslim var. Biz de orada olacağız.', 'k8_kiz_ajan'],
+      ['rustem', 'Bu kız cumartesi Altın Saray’a çağrılacak. Bodrumda bir teslim var. Biz de orada olacağız.', 'k8_kiz_ajan'],
       [N, 'Füsun Hanım kızın arkasından kapıyı kapatıyor ve bir süre kapıya yaslanıyor. “İki yıl önce biri bana da bir yol gösterseydi” diyor.']],
       next: 'h2f' },
 
@@ -116,8 +116,8 @@ export const bolum8 = {
       [N, 'Sabahat Teyze kamerada yalnızca elleriyle görünüyor; iğne izli, menekşe kokulu eller. “Kapatmayın, oyalayın” diyor. “Biz dikeriz, onlar giyer.”', 'c8_tv_sabahat'],
       [N, 'Duru kameraya Saadet Hanım’ın sesiyle konuşuyor; muhabir “Siz kaç yaşındasınız teyzeciğim?” diye soruyor. Duru “Seksen” diyor, yirmi yedi yaşında.', 'c8_tv_duru'],
       [N, 'Saat iki. Salonda ellinci çağrı. Sonra masanın ortasındaki tuşlu telefon titriyor. Ekranda: Savcı.'],
-      [N, 'Salon susuyor. On iki kadın aynı anda tuşlu telefona bakıyor. Sabahat Teyze gözlüğünü takıyor; kırk yılda ilk kez.'],
-      ['sabahat', 'Bu sefer ben konuşacağım. Ya da sen. Seç evladım. Bu telefon senin çantandan çıktı.'],
+      [N, 'Salon susuyor. On iki kadın aynı anda tuşlu telefona bakıyor. Sabahat Teyze gözlüğünü takıp ekrana bakıyor.'],
+      ['sabahat', 'Bu sefer ben konuşacağım. Ya da sen. Seç evladım. Bu telefon o akşam senin elindeydi.'],
       [N, 'Kibar ses bu hafta senin sesini de duydu; Sabahat Teyze’nin sesini, Duru’nun Sabahat Teyze sesini. Şimdi kimin sesini duyacak?']],
       ipucu: 'Savcı Bey’in bugün kimin sesini duyacağı, cumartesi bir bodrumda kime ne söyleyeceğini belirler.',
       choices: [
@@ -160,8 +160,8 @@ export const bolum8 = {
       [N, 'Balkondan içeri döndüğünde salonda bir alkış kopuyor. Nermin Hanım bir sahte savcıyı tam altmış bir dakika oyalamış; adam en sonunda “Teyzeciğim, ben aslında savcı değilim” deyip kapatmış.'],
       ['duru', 'İtiraf etti! Telefonda itiraf etti! Bunu tahtaya yazıyorum, kırmızıyla.'],
       ['sabahat', 'Nermin kırk yıldır kocasını da böyle konuşturur. Adam bir kere bile yalan söyleyemedi.'],
-      [N, 'Tahtada artık yetmiş iki çağrı var. Saat dört. Hiçbir teyzenin bir kuruşu gitmemiş. Füsun Hanım herkese limonata dağıtıyor.'],
-      [N, 'Kuzey kapıdan başını uzatıyor; kolu askıdan çıkmış. “Bayrampaşa’ya gidiyorum” diyor. “Altın Saray’a bakacağım. Gelir misin?”'],
+      [N, 'Saat dört; tahtada yetmiş iki çağrı var. Füsun Hanım herkese limonata dağıtıyor, bardakların dibinde nane yaprakları.'],
+      [N, 'Kuzey kapıdan başını uzatıyor; kolu hâlâ askıda. “Bayrampaşa’ya gidiyorum” diyor. “Altın Saray’a bakacağım. Gelir misin?”'],
       [N, 'Tam o sırada Füsun Hanım’ın telefonu “Kırmızı Gül” çalmaya başlıyor. Salon bir ağızdan şarkıya eşlik ediyor; Duru tahtaya bir nota çiziyor.', 'c8_telefon_gul']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Kırmızıyla yaz.', y: 1, cevap: 'Yazdım. İki kere.' }, { t: '(alkışla)', y: 1 }, { t: 'Belki yalan söylüyordu.', y: -1, cevap: 'Savcı değilim derken mi? Hiç sanmam.' }] }],
       next: 'h3b' },
@@ -179,20 +179,20 @@ export const bolum8 = {
         { t: 'Kapat. Bugün onun derdi değil.', to: 'h4', set: 'c8_serkan_kapat' }] },
 
     h4: { set: 'sokak', on: ['kuzey', 'tayfun'], lines: [
-      [N, 'Öğleden sonra dört, Bayrampaşa. Bir ana cadde, bir pazar yeri ve kocaman bir tabela: “Altın Saray Düğün Salonu.” Kuzey kolu askıda, karşı kaldırımda bekliyor; yanında Tayfun.'],
+      [N, 'Akşamüstü beş, Bayrampaşa. Bir ana cadde, bir pazar yeri ve kocaman bir tabela: “Altın Saray Düğün Salonu.” Kuzey kolu askıda, karşı kaldırımda bekliyor; yanında Tayfun.'],
       ['tayfun', 'Bodrum kapısı arkada. Mutfaktan girilir. Teslimi hep orada yaparlardı. Kasa da orada, et dolaplarının yanında.'],
       ['kuzey', 'Salonun şalteri de bodrumda. Işıkçılar her şeyi bilir. Cumartesi gece dokuzda takı töreninde ışıklar en parlak olur.'],
       [N, 'Tayfun kapüşonunu indirmiş, saçları taranmış. Rüstem onu bir sivil polisle buraya getirmiş.', 'k7_tayfun_rustem'],
       [N, 'Tayfun’un elinde öğrenci kartı var. “Okula kayıt yaptırdım” diyor ilk iş. “Sonra buraya geldim.”', 'k7_tayfun_kart'],
       [N, 'Tayfun’un annesi arka sokakta bir arabada bekliyor. “Annem gelmek istedi” diyor. “Beni bir daha bırakmıyor.”', 'k7_tayfun_anne'],
-      [N, 'Tayfun ile Kuzey bir an birbirine bakıyor; vapurdaki gece ikisinin de aklında.']],
-      tepki: [{ satir: 1, secenekler: [{ t: 'Sen de mi geleceksin?', y: 1, cevap: 'Gelirim. Bu sefer kurye değil.' }, { t: '(bodrum kapısına bak)', y: 0 }, { t: 'Tehlikeli Tayfun.', y: 0, cevap: 'Her şey tehlikeli. Annem bile.' }] }],
+      [N, 'Tayfun ile Kuzey bir an birbirine bakıyor; vapurdaki o akşam ikisinin de aklında.']],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Sen de mi geleceksin?', y: 1, cevap: 'Gelirim. Bu sefer kurye değil.' }, { t: '(bodrum kapısına bak)', y: 0 }, { t: 'Tehlikeli, Tayfun.', y: 0, cevap: 'Her şey tehlikeli. Annem bile.' }] }],
       next: 'h4c' },
 
     h4c: { set: 'sokak', on: ['tayfun'], lines: [
       [N, 'Arka sokaktan zayıf, başörtülü bir kadın yürüyerek geliyor; koluna hastane bilekliği takılı. Tayfun’un annesi.', 'k7_tayfun_anne'],
-      [N, 'Tayfun telefonda annesiyle konuşuyor; ameliyattan çıkmış. Kapatınca sana dönüyor: “Kan bulundu. Annem bulanlara dua ediyor.”', '!k7_tayfun_anne'],
-      [N, 'Tayfun Altın Saray’ın arka kapısına bakıyor. Cumartesi gece o kapıdan bir teslim için çağrıldı.'],
+      [N, 'Tayfun telefonda annesiyle konuşuyor; dünkü ameliyat iyi geçmiş. Kapatınca sana dönüyor: “Kan bulundu. Annem bulanlara dua ediyor.”', '!k7_tayfun_anne'],
+      [N, 'Tayfun Altın Saray’ın arka kapısına bakıyor. Cumartesi gecesi o kapıya bir teslim için çağrılmış.'],
       [N, 'Kapının yanında bir et kamyonu boşaltılıyor. Kasaplar Tayfun’u tanıyor gibi başlarıyla selam veriyor; Tayfun selam vermiyor.'],
       ['tayfun', 'Cumartesi gelirsem beni tanırlar. Gelmezsem şüphelenirler. Sen söyle, ne yapayım?']],
       ipucu: 'Tayfun bir kere daha bir kapıdan girecek ya da girmeyecek. Ne dediğin, cumartesi gecesi onun nerede olacağını belirler.',
@@ -202,7 +202,7 @@ export const bolum8 = {
         { t: '“Sen bilirsin Tayfun. Kendi kararın.”', to: 'h4b', set: 'c8_tayfun_kendi' }] },
 
     h4b: { set: 'gazino', on: ['kuzey'], lines: [
-      [N, 'Altın Saray’ın içi: kristal avizeler, desenli parke, yüz masa, her masada bir mum. Bir garson yarınki düğün için masa kartlarını diziyor.'],
+      [N, 'Altın Saray’ın içi: kristal avizeler, desenli parke, yüz masa, her masada bir mum. Bir garson cumartesi günkü düğün için masa kartlarını diziyor.'],
       [N, 'Kuzey sette çalıştığını söyleyip içeri girmenizi sağlıyor. Garson başını kaldırmadan “Işıkçı mısınız? Şalter aşağıda” diyor.']],
       next: 'h4d' },
 
@@ -211,8 +211,8 @@ export const bolum8 = {
       [N, 'Birincisi “Cüneyt Aksoy.” İkincisi “Sabahat Hanım.” Altında küçük bir not: “Kız tarafının terzisi, onur konuğu.”'],
       ['kuzey', 'Babaannemi davet etmiş. Kendi masasına. Bu adam bizimle oynuyor.'],
       [N, 'Kuzey’in sağlam eli kartın üstünde duruyor. Mutfaktan garsonun ayak sesleri geliyor.'],
-      [N, 'Masa on beşin kartında yalnızca “Kız tarafı, akrabalar” yazıyor. Mumlar yarın yakılacak; şimdilik soğuk ve beyaz.'],
-      [N, 'Avizenin altında bir merdiven duruyor; biri ampulleri tek tek değiştiriyor. Kuzey başını kaldırıp “Yarın burası gündüz gibi olacak” diyor.']],
+      [N, 'Masa on beşin kartında yalnızca “Kız tarafı, akrabalar” yazıyor. Mumlar cumartesi yakılacak; şimdilik soğuk ve beyaz.'],
+      [N, 'Avizenin altında bir merdiven duruyor; biri ampulleri tek tek değiştiriyor. Kuzey başını kaldırıp “Cumartesi burası gündüz gibi olacak” diyor.']],
       ipucu: 'Bir masa kartı bir tuzak da olabilir, bir fırsat da. Ne yaptığın, cumartesi gecesi masa on dörtte kimin oturacağını değiştirebilir.',
       choices: [
         { t: 'Sabahat Teyze’nin kartını cebine koy. O masaya oturmayacak.', to: 'g8ara', set: 'c8_kart_al' },
@@ -220,7 +220,7 @@ export const bolum8 = {
         { t: 'Sabahat Teyze’nin kartını başka masaya, on beşe koy. Yakın ama yan masada.', to: 'g8ara', set: 'c8_kart_degis' }] },
 
     g8ara: { set: 'gazino', lines: [
-      [N, 'Garson mutfağa girince salonda yalnız kalıyorsunuz. Yarın her şey burada olacak.']],
+      [N, 'Garson mutfağa girince salonda yalnız kalıyorsunuz. Cumartesi her şey burada olacak.']],
       ipucu: 'Masa kartları, mum dipleri ve masa örtülerinin altı. Bir düğün salonu her şeyi saklar.',
       oyun: { tur: 'ara', soru: 'Garson dönmeden salonu kolaçan et.', gerek: 2, hak: 3,
         noktalar: [
@@ -236,9 +236,9 @@ export const bolum8 = {
     h4e: { set: 'kafe', on: ['rustem'], lines: [
       [N, 'Akşam Vatan’ın karşısındaki çiğ köftecide Rüstem bir peçeteye salonun planını çiziyor; dürümün yağı kâğıda geçiyor.'],
       [N, 'Rüstem’in yanında bir kutu baklava var. “Hanım yolladı” diyor. “Otuzuncu yıl için. Herkese.”'],
-      ['rustem', 'Yarın üstünde ne taşıyacaksın, ona karar ver. Bir şey. Fazlası dikkat çeker.'],
+      ['rustem', 'Cumartesi gecesi üstünde ne taşıyacaksın, ona karar ver. Bir şey. Fazlası dikkat çeker.'],
       [N, 'Masaya üç şey koyuyor: minicik bir kulaklık, Duru’nun teyze sesinin kayıtlı olduğu eski bir telefon ve Sabahat Teyze’nin yollattığı iplikli bir iğne.']],
-      ipucu: 'Bir kulaklık, bir ses, bir iğne. Hangisini taşıdığın, yarın gece neye güveneceğini değiştirir.',
+      ipucu: 'Bir kulaklık, bir ses, bir iğne. Hangisini taşıdığın, cumartesi gecesi neye güveneceğini değiştirir.',
       choices: [
         { t: 'Kulaklık. Rüstem’in sesi kulağında olsun.', to: 'h5', set: 'c8_tasi_kulaklik' },
         { t: 'Duru’nun kayıtlı sesi. Bir teyze lazım olursa diye.', to: 'h5', set: 'c8_tasi_ses' },
@@ -258,7 +258,7 @@ export const bolum8 = {
     h5c: { set: 'sokak', mood: 'gece', on: ['duru', 'kuzey'], lines: [
       [N, 'Duru bir anda duruyor ve ayaklarına bakıyor. Spor ayakkabı; biri bantla yapıştırılmış.'],
       ['duru', 'Ayakkabı. Düğün ayakkabım yok. Bütün kolilerimi topladım, bir tane topuklu yok. Derya’nın bile yok.'],
-      [N, 'Kuzey alçılı koluyla telefonuna bakıyor; saat dokuz, dükkânlar kapanıyor. Sabahat Teyze’nin dolabında kırk yıllık bir çift rugan ayakkabı olduğunu ikiniz de biliyorsunuz.'],
+      [N, 'Kuzey alçılı koluyla telefonuna bakıyor; saat dokuz, dükkânlar kapanıyor. Sabahat Teyze’nin dolabında kırk yıllık bir çift rugan ayakkabı var; bunu Duru da biliyor, sen de.'],
       [N, 'Kadıköy çarşısında tek bir ayakkabıcı hâlâ açık; vitrini yarı karanlık.'],
       ['kuzey', 'Işıkçılar ayakkabıya bakar. Ayakkabı yanlışsa adam yanlış yürür, gölge yanlış düşer.'],
       [N, 'Duru bantlı ayakkabısının ucuyla kaldırımdaki bir taşı itiyor. “Derya topuklu giyerdi” diyor. “Duru giymez.”']],
@@ -277,7 +277,7 @@ export const bolum8 = {
       [N, 'Cebinde Sabahat Teyze’nin masa kartı. Masa on dörtte yarın onun yeri boş kalacak.', 'c8_kart_al'],
       [N, 'Rüstem kart fotoğrafına cevap yazmış: “Sabahat Hanım o masaya oturmayacak. Ama adam onu bekleyecek. İyi.”', 'c8_kart_foto'],
       [N, 'Masa on beşteki kartı düşünüyorsun. Sabahat Teyze yarın Cüneyt’e bir masa uzaklıkta olacak; bunu ona söylemedin.', 'c8_kart_degis'],
-      [N, 'Duru yeni ayakkabılarını kutusundan çıkarıp üst geçidin ortasında deniyor. Topuk sesi metrobüs gürültüsünü bir an bastırıyor.', 'c8_ayakkabi_al'],
+      [N, 'Duru yeni ayakkabılarını kutusundan çıkarıp kaldırımın ortasında deniyor. Topuk sesi metrobüs gürültüsünü bir an bastırıyor.', 'c8_ayakkabi_al'],
       [N, 'Sabahat Teyze’nin rugan ayakkabıları Duru’nun ayağında; bir numara büyük, burnuna pamuk konmuş. “Kırk yıl önce bir gelin giydi bunları” diyor Duru.', 'c8_ayakkabi_sabahat'],
       [N, 'Duru bantlı spor ayakkabısını yeniden bağlıyor. “Kaçmak gerekirse ilk ben kaçarım” diyor. Kuzey gülüyor.', 'c8_ayakkabi_spor'],
       [N, 'Kulaklık cebinde, minicik. Rüstem yarın gece hep kulağında olacak.', 'c8_tasi_kulaklik'],

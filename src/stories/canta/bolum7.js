@@ -34,7 +34,7 @@ export const bolum7 = {
       next: 'g0' },
 
     g0: { set: 'ofis', bolum: 'Bölüm 7 · Ortalama Görüşme Süresi', on: ['serkan'], lines: [
-      [N, 'Salı sabahı dokuz. Serkan Bey’in cam bölmesi; panjurlar ilk kez inik. Dışarıdan bakan biri burada ne konuşulduğunu göremez.'],
+      [N, 'Salı sabahı dokuz. Serkan Bey’in cam bölmesi; panjurlar yine inik. Dışarıdan bakan biri burada ne konuşulduğunu göremez.'],
       [N, 'Masada dört yaşında bir kızın fotoğrafı, bir banka zarfı ve kalın, beyaz bir zarf daha var. Serkan Bey zarfı sana doğru itiyor.'],
       ['serkan', 'Bölge takım lideri pozisyonu açılıyor. Maaş iki katı. Bir de bir prim; zarfın içinde. Otuz bin. Ortalama görüşme sürene ödül diyelim.'],
       ['serkan', 'Karşılığında bir şey istemiyorum. Yalnızca dün gördüklerini unut. Dokuzuncu katı, merdiveni, ekranı.'],
@@ -91,7 +91,7 @@ export const bolum7 = {
       ['serkan', 'Kızımın kontrolü bire alınmış. Takımın kuyruğu kırk çağrı. Biri bir saat panoya bakmalı. Sen bakar mısın?'],
       [N, 'Sesi bu sabahki kadar kibar değil; yorgun. Telefonunun kılıfında, kızının çizdiği yamuk bir güneş var.'],
       [N, 'Tableti masana bırakıyor. Takımın bütün rakamları ekranda; kırmızılar ve yeşiller.'],
-      [N, 'Duru yan masadan kaşlarını kaldırıp sana bakıyor. Sabah zarfı gören tek kişi o değil; ama bunu soran tek kişi o.']],
+      [N, 'Duru yan masadan kaşlarını kaldırıp sana bakıyor; sabah cam bölmeye girdiğini görmüş, sormak için fırsat kolluyor.']],
       ipucu: 'Serkan Bey senden bir saat istiyor. Ne yaptığın, onun bu hikâyede nereye düşeceğini değiştirmez; ama nasıl düşeceğini değiştirir.',
       choices: [
         { t: 'Tableti al. “Gidin Serkan Bey. Kızınızın yanına.”', to: 'g7ara', set: 'c7_serkan_kiz', guven: { duru: +1 } },
@@ -114,7 +114,7 @@ export const bolum7 = {
 
     g1b: { set: 'sokak', lines: [
       [N, 'Kaydın fotoğrafını çekip Rüstem’e yolluyorsun. Cevap bir dakikada geliyor: “On dört Kasım, sen. On beş Kasım, ssezer. Bu bir zincir.”', 'g7_kayit_bulundu'],
-      [N, 'Ekranındaki fotoğrafı Rüstem’e yolluyorsun. Cevap bir dakikada geliyor: “On beş Kasım, ssezer. Bu bir zincir.”', 'serkan_masa'],
+      [N, 'Dün Serkan Bey’in ekranından çektiğin fotoğrafı da Rüstem’e yolluyorsun. Rüstem tek kelime yazıyor: “Ssezer.”', 'serkan_masa'],
       [N, 'Öğle arasında plazadan çıkıyorsun. Telefonunda bir mesaj var, bilinmeyen bir numaradan.']],
       next: 'g1c' },
 
@@ -151,7 +151,7 @@ export const bolum7 = {
       ['tayfun', 'İnternette bir ilan vardı. “Kurye aranıyor, günlük iki bin.” Annem yine hastaneye yattı, borcum yüz kırk bin. Ben de başvurdum.'],
       ['tayfun', 'Bir telefon verdiler. Bir adres gelir, giderim, bir şey alırım, dokuzuncu kata çıkarım, bırakırım. Kimin parası, kimin altını, hiç sormadım.'],
       [N, 'Tayfun çayını karıştırıyor; şekeri atmamış. Elleri titriyor.'],
-      ['tayfun', 'Vapurdaki kadının bileziği. İçinde bir yazı vardı. Okudum. “Saadet’e, kırkıncı yılımızda.” O gece uyuyamadım.'],
+      ['tayfun', 'Keseden çıkan bilezik. İçinde bir yazı vardı. Okudum. “Saadet’e, kırkıncı yılımızda.” O gece uyuyamadım.'],
       [N, 'Kuzey’in babaannesinin altınları bu çocuğun elinden geçti. Şimdi bu çocuk senin karşında ve bir şey bekliyor.']],
       ipucu: 'Tayfun’a bugün ne önerdiğin, cumartesi bir bodrumun kapısında kimin duracağını belirler.',
       choices: [
@@ -163,7 +163,7 @@ export const bolum7 = {
           buyuk: 'Tayfun’a önce annesine her şeyi anlatmasını söyledin.' }] },
 
     g2c: { set: 'bahce', on: ['tayfun'], lines: [
-      [N, 'Tayfun uzun uzun sana bakıyor. “Polis beni alır” diyor. Bir süre susuyor. “Alsın. Annem bir hafta beni aramadı diye ağlıyor, alsın.”', 'k7_tayfun_rustem'],
+      [N, 'Tayfun uzun uzun sana bakıyor. “Polis beni alır” diyor. Bir süre susuyor. “Alsın. Annem bir haftadır benden haber alamıyor, ağlıyor. Alsın.”', 'k7_tayfun_rustem'],
       [N, 'Tayfun kartı alıp fotoğrafına bakıyor. Lise mezuniyetinde çekilmiş. “Bunu kaybettiğimi sanıyordum” diyor. “Kendimi de.”', 'k7_tayfun_kart'],
       ['tayfun', 'Okula dönebilirim belki. Açıktan. Bayrampaşa’da bir okul var. Bu kartla gidilir oraya.', 'k7_tayfun_kart'],
       [N, 'Tayfun telefonunu çıkarıp annesini arıyor. Sesi titriyor: “Anne, sana bir şey anlatacağım. Kızma.” Annesinin sesi hoparlörden geliyor: “Gel oğlum. Eve gel.”', 'k7_tayfun_anne'],
@@ -172,8 +172,8 @@ export const bolum7 = {
 
     g2d: { set: 'sokak', on: ['tayfun'], lines: [
       [N, 'Üsküdar iskelesine yürüyorsunuz. Tayfun bir simitçinin önünde durup iki simit alıyor; birini sana uzatıyor, parasını kendisi veriyor.'],
-      ['tayfun', 'Vapurda bağırdığında dönüp baktım ya. Yüzünü hatırladım sonra. Bütün gece. Bir yabancı beni neden tanısın diye düşündüm.'],
-      ['tayfun', 'Sonra anladım. Tanımıyordun. Sadece bakıyordun. Bu şehirde kimse kimseye bakmıyor.'],
+      ['tayfun', 'Vapurda yüzünü gördüm, bütün gece aklımdan çıkmadı. Bir yabancı bana neden öyle baksın diye düşündüm.'],
+      ['tayfun', 'Sonra anladım. Kızgın değildin. Sadece bakıyordun. Bu şehirde kimse kimseye bakmıyor.'],
       [N, 'Vapur düdüğünü çalıyor. Tayfun simidinin susamlarını avucuna döküp martılara atıyor.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Ben baktım.', y: 1, cevap: 'Baktın. Ben de şimdi bakıyorum.' }, { t: '(simidi ısır)', y: 0 }, { t: 'Herkes bakar aslında.', y: -1, cevap: 'Bakmaz. Ben bilirim.' }] }],
       next: 'g2e' },
@@ -192,13 +192,13 @@ export const bolum7 = {
     g3: { set: 'vapur_guverte', lines: [
       [N, 'Üsküdar–Beşiktaş vapuru, öğleden sonra üç. Güverte boş; bir martı korkuluğun üstünde, sana bakıyor.'],
       [N, 'Çantanda Serkan Bey’in zarfı duruyor. Martı zarfa bakıyor gibi; sonra kanatlanıp gidiyor.', 'k7_serkan_kabul'],
-      [N, 'Telefonunda Serkan Bey’in kendi sesiyle söylediği bir isim var: Cüneyt Aksoy. Martı sana bakıp gidiyor.', 'k7_serkan_oyna'],
-      [N, 'Ellerin boş, cebin boş. Martı sana bakıyor; sonra kanatlanıp gidiyor.', 'k7_serkan_red']],
+      [N, 'Telefonunda Serkan Bey’in kendi sesiyle söylediği bir isim var: Cüneyt Aksoy. Kaydı üçüncü kez dinliyorsun; martı sıkılıp uçuyor.', 'k7_serkan_oyna'],
+      [N, 'Zarf Serkan Bey’in masasında kaldı; ellerin boş, cebin hafif. Martı bir süre bekleyip kanatlanıyor.', 'k7_serkan_red']],
       next: 'g3b' },
 
     g3b: { set: 'vapur_guverte', on: ['duru'], lines: [
       [N, 'Beşiktaş’a yaklaşırken Duru arıyor. Sesi kısık; arkada bir taşınma kolisinin bandı cırtlıyor.'],
-      ['duru', 'Ev sahibi kirayı yüzde altmış artırıyor. Ay sonuna kadar ya imzalarım ya çıkarım. Bir hafta Derya oldum, bir haftada evsiz kalıyorum.'],
+      ['duru', 'Ev sahibi kirayı yüzde altmış artırıyor. Ay sonuna kadar ya imzalarım ya çıkarım. Bir gün Derya oldum, bir haftada evsiz kalıyorum.'],
       ['duru', 'İlk gün kibar ama sert bir mesaj yazmıştık ya. O mesaja “Kira artışı yasal” diye cevap vermiş.', 'c1_duru_mesaj'],
       [N, 'Duru gülmeye çalışıyor ama bant sesi duruyor. Martı korkuluğa geri konuyor.'],
       ['duru', 'Kolileri topluyorum ama nereye gideceğimi bilmiyorum. Derya’nın evi yok, benim de olmayacak.']],
@@ -253,11 +253,11 @@ export const bolum7 = {
       [N, 'Gece dokuz, Huzur Apartmanı, ikinci kat. Füsun Hanım’ın salonundasın, ilk kez. Her yerde menekşe; televizyonun üstünde, buzdolabının üstünde, pencere pervazında.'],
       ['fusun', 'Kızım bu sabah dosyamı okudu. Kırk bin. İki yıl. Ağladı, sonra güldü, sonra “Anne, belin seksen altı mı?” dedi. En çok ona şaşırdı.'],
       [N, 'Sabahat Teyze menekşeleri sayıyor; yirmi üç. Kuzey kolu askıda, köşede oturuyor. Lambanın ışığını kendi gölgesi düşmeyecek şekilde çevirmiş.'],
-      ['sabahat', 'Cumartesi bir düğün mü var? Ben bir gelinlik diktim o salonda. Altın Saray. Kırk yıl önce. Gelinin annesi beni tanır.'],
+      ['sabahat', 'Cumartesi Altın Saray’da bir düğün mü var? O salonda evlenen nice gelinin gelinliğini ben diktim. Gelinin annesi beni tanır.'],
       [N, 'Füsun Hanım çayları dolduruyor ve senin bardağına bir küp şeker fazla atıyor. “Sen bu hafta çok yoruldun” diyor.'],
-      ['sabahat', 'Pazartesi gece mercimek yetti mi size? Kuzey iki tabak içti, kolu kırık diye üçüncüyü ben içirdim.', 'c6_corba'],
+      ['sabahat', 'Dün gece mercimek yetti mi size? Kuzey iki tabak içti, kolu kırık diye üçüncüyü ben içirdim.', 'c6_corba'],
       ['kuzey', 'Çantayı almaya kaçmadım. Babaannem kapıda nöbet tuttu, dikiş makinesiyle.', 'c7_canta_bekle']],
-      tepki: [{ satir: 1, secenekler: [{ t: 'Seksen altı güzel.', y: 1, cevap: 'Güzel tabii. Seksen iki yalan.' }, { t: '(menekşeye bak)', y: 0 }, { t: 'Kızınız iyi biri.', y: 1, cevap: 'İyi. Ama bana kızdı.' }] }],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Seksen altı da olur.', y: 1, cevap: 'Olur. Artık saklamıyorum.' }, { t: '(menekşeye bak)', y: 0 }, { t: 'Kızınız iyi biri.', y: 1, cevap: 'İyi. Ama bana kızdı.' }] }],
       next: 'g5c' },
 
     g5c: { set: 'apartman', mood: 'gece', on: ['fusun'], lines: [

@@ -27,7 +27,7 @@ export const bolum10 = {
     g10soguk: { set: 'sokak', mood: 'safak', soguk: true, lines: [
       [N, 'Bir metrobüs Söğütlüçeşme’den kalkıyor. Kapının yanında biri kucağında bir kauçuk ağacı taşıyor; yaprakları üç kişinin yüzüne değiyor.'],
       [N, 'Köprünün ortasında metrobüs fren yapmıyor. Bu sabah kimsenin pazar arabası devrilmiyor, kimsenin çantası karışmıyor.'],
-      [N, 'Bir hafta önce aynı köprüde bir çanta karışmıştı. Bugün bütün çantalar sahibinin elinde.']],
+      [N, 'Geçen salı aynı köprüde bir çanta karışmıştı. Bugün bütün çantalar sahibinin elinde.']],
       next: 'j0' },
 
     j0: { set: 'ev', mood: 'safak', bolum: 'Bölüm 10 · Son Durak', lines: [
@@ -35,12 +35,12 @@ export const bolum10 = {
       [N, 'Yarı ölü bitkinin yanında Sabahat Teyze’nin mor atkısı katlı duruyor. Kuzey dün akşam bitkiye su vermiş; bir yaprağı dikleşmiş.'],
       [N, 'Masada Serkan Bey’in sözleşmesi duruyor. Bugün saat onda imza.', 'k7_serkan_kabul'],
       [N, 'Cebinde Cüneyt Bey’in gümüş anahtarı var. Rüstem’e vermedin.', 'k9_masa_anlasma'],
-      [N, 'Telefonunda üç mesaj var: Rüstem’den “Onbirde Kargoyol”, Duru’dan “Bugün istifa ediyorum, belki”, Sabahat Teyze’den “Akşam yedide altın günü. Gerçeği.”']],
+      [N, 'Telefonunda üç mesaj var: Rüstem’den “On birde Kargoyol”, Duru’dan “Bugün istifa ediyorum, belki”, Sabahat Teyze’den “Akşam yedide altın günü. Gerçeği.”']],
       next: 'j1' },
 
     j1: { set: 'sokak', mood: 'safak', on: ['kuzey', 'tayfun'], lines: [
       [N, 'Söğütlüçeşme metrobüs durağı. Sabahın ilk kalabalığı, turnikeler. Kuzey bir sütuna yaslanmış, elinde iki simit; kolu askıdan çıkmış.'],
-      ['kuzey', 'Mecidiyeköy’e kadar ayakta gideceğiz, biliyorsun. Bir hafta önce de öyleydi. Bu sefer çantanı ben tutarım.'],
+      ['kuzey', 'Mecidiyeköy’e kadar ayakta gideceğiz, biliyorsun. Geçen salı da öyleydi. Bu sefer çantanı ben tutarım.'],
       [N, 'Metrobüse biniyorsunuz. Köprünün başında bir durakta Tayfun biniyor; sırtında okul çantası, elinde öğrenci kartı. Seni görünce gülümsüyor.', 'k7_tayfun_kart'],
       [N, 'Köprünün başında bir durakta Tayfun biniyor; takım giymiş, elinde bir dosya. “Adliyeye gidiyorum” diyor. “Tanık olarak. Rüstem Bey bekliyor.”', 'k7_tayfun_rustem'],
       [N, 'Köprünün başında bir durakta Tayfun biniyor; yanında annesi. Annesi sana elini uzatıyor: “Oğlumu bulan sen misin?”', 'k7_tayfun_anne'],
@@ -52,7 +52,7 @@ export const bolum10 = {
         { t: 'Duru’yu ara. “Yolda mısın?”', to: 'j1b', set: 'son_metro_duru', guven: { duru: +1 } }] },
 
     j1b: { set: 'sokak', mood: 'safak', on: ['kuzey'], lines: [
-      [N, 'Kuzey simidin yarısını uzatıyor. Metrobüs sarsılınca omzunu omzuna dayıyor; bu sefer yaprak yok, gölge yok.', 'son_metro_kuzey'],
+      [N, 'Kuzey simidin yarısını uzatıyor. Metrobüs sarsılınca omzunu seninkine dayıyor; bu sefer yaprak yok, gölge yok.', 'son_metro_kuzey'],
       [N, 'Tayfun “İyiyim” diyor, sonra düzeltiyor: “Daha iyiyim. Borç hâlâ var ama annem biliyor. Bilince küçüldü.”', 'son_metro_tayfun'],
       [N, 'Duru açıyor; arkada bir otobüs anonsu. “Yoldayım” diyor. “İstifa mektubunu yazdım. Teyze sesiyle okudum, çok iyi oldu.”', 'son_metro_duru'],
       [N, 'Mecidiyeköy’de iniyorsunuz. Plazanın döner kapısında Kargoyol’un logosu sabah güneşinde parlıyor.']],
@@ -60,7 +60,7 @@ export const bolum10 = {
 
     j2: { set: 'ofis', on: ['serkan'], lines: [
       [N, 'On ikinci kat, dokuz. Serkan Bey’in cam bölmesi; panjurlar inik, kapı aralık. Masada sözleşme ve bir kalem.'],
-      ['serkan', 'Saat onbirde savcı burada. Ben ifade vereceğim. Kızım için. Ama senin adını vermeyeceğim. Sen de benimkini vermezsin.'],
+      ['serkan', 'Saat on birde savcı burada. Ben ifade vereceğim. Kızım için. Ama senin adını vermeyeceğim. Sen de benimkini vermezsin.'],
       ['serkan', 'İmzala. Bölge takım lideri. Bunu hak ettin, ortalaman bile düştü.'],
       [N, 'Kalem mavi. Serkan Bey zarfın içindekini hiç sormuyor; sormaması bir anlaşma.']],
       route: [['k9_masa_anlasma', 'j_kara'], ['', 'j3']] },
@@ -73,7 +73,7 @@ export const bolum10 = {
       choices: [
         { t: 'Kalemi al. İmzala. Anahtarı cebinde tut. Kimseye bir şey söyleme.', to: 'ep_dokuzuncu', set: 'k10_kara_sakla',
           buyuk: 'Sözleşmeyi imzaladın, anahtarı kimseye vermedin.' },
-        { t: 'İmzala. Ama onbirde anahtarı Rüstem’e ver. Geç ama tam.', to: 'ep_terfi', set: 'k10_kara_ver',
+        { t: 'İmzala. Ama on birde anahtarı Rüstem’e ver. Geç ama tam.', to: 'ep_terfi', set: 'k10_kara_ver',
           buyuk: 'Sözleşmeyi imzaladın ama anahtarı Rüstem’e verdin.' }] },
 
     j3: { set: 'resmi_daire', on: ['rustem', 'duru'], lines: [
@@ -98,9 +98,9 @@ export const bolum10 = {
     j3b: { set: 'kafe', on: ['rustem'], lines: [
       [N, 'Öğlen bir, Vatan’daki çiğ köfteci. Duvarda Rüstem’in gençlik fotoğrafının altında yeni bir fotoğraf: on iki teyze ve bir beyaz tahta.', 'k5_hat_kur'],
       [N, 'Öğlen bir, Vatan’daki çiğ köfteci. Duvarda Rüstem’in gençlik fotoğrafının altında yeni bir fotoğraf: Altın Saray’ın bodrumunda kırk iki kese.', '!k5_hat_kur'],
-      ['rustem', 'Kırk iki dosya kapandı. Bir tane açık kaldı: Füsun Hanım’ınki. Sahte kargocu iki yıl önceki kırk bini de söyledi. Pazartesi kızı gelip alacak.'],
+      ['rustem', 'Kırk bir dosya kapandı. Biri açık kaldı: Füsun Hanım’ınki. Sahte kargocu iki yıl önceki kırk bini de söyledi. Haftaya pazartesi kızı gelip alacak.'],
       ['rustem', 'Bir daha bir şey olursa beni ara. Kahramanlık yapma. Ama yaparsan da ara.'],
-      [N, 'Rüstem dürümünün yarısını sana uzatıyor. Acılı; gözlerin yaşarıyor. Rüstem gülüyor, bu hafta ilk kez.']],
+      [N, 'Rüstem dürümünün yarısını sana uzatıyor. Acılı; gözlerin yaşarıyor. Rüstem gülüyor; bıyığının altından, sesli sesli.']],
       next: 'j4' },
 
     j4: { set: 'vapur_guverte', on: ['kuzey', 'duru'], lines: [
@@ -119,11 +119,11 @@ export const bolum10 = {
       ipucu: 'Teyzeler bu akşam seni bekliyor. Onlara ne yazdığın, sofranın havasını belirler.',
       oyun: { tur: 'sohbet', kim: 'sabahat', soru: 'Sabahat Teyze yazıyor.', akis: [
         ['sabahat', 'evladım yedide altın günü. gerçeği'],
-        ['sabahat', 'saadet bileziğini getiriyor. polisten aldı'],
+        ['sabahat', 'saadet kırkıncı yılını kutlayacak. bilezikli bileziksiz'],
         ['sabahat', 'füsun menekşe getiriyor. yine'],
         { secenek: [
           { t: 'Geliyorum teyze. Kuzey ve Duru da.', y: 1, sonuc: 'gel', cevap: [['sabahat', 'börek otuz altı değil kırk iki olsun o zaman']] },
-          { t: 'Biraz gecikebilirim.', y: 0, cevap: [['sabahat', 'kargo geç gelmez. sen de gelme']] },
+          { t: 'Biraz gecikebilirim.', y: 0, cevap: [['sabahat', 'kargo geç gelmez. sen de geç kalma']] },
           { t: 'Ben gelmesem mi?', y: -1, cevap: [['sabahat', 'gel. bu bir emir. savcı değilim ama teyzeyim']] }] }],
         sonucMetni: { iyi: 'Sabahat Teyze bir kalp gönderiyor; ilk kez emoji kullanıyor.', orta: 'Sabahat Teyze “tamam” yazıyor.', kotu: 'Sabahat Teyze “gel” yazıyor, büyük harflerle.' } },
       choices: [
@@ -132,19 +132,20 @@ export const bolum10 = {
 
     j5a: { set: 'apartman', on: ['fusun'], lines: [
       [N, 'Huzur Apartmanı’nın merdiveni sardunya kokuyor. İkinci katta Füsun Hanım’ın kapısı açık; elinde bir menekşe saksısı.'],
-      ['fusun', 'Kızım kırk bini almaya gidiyor pazartesi. Ben de onunla gideceğim. Bir de bel ölçümü verdim polise. Seksen altı. Doğrusunu.'],
-      ['fusun', 'Bu menekşe senin. Yirmi dördüncü. Adını sen koy.'],
+      ['fusun', 'Kızım kırk bini almaya gidiyor haftaya pazartesi. Ben de onunla gideceğim. Bir de bel ölçümü verdim polise. Seksen altı. Doğrusunu.'],
+      ['fusun', 'Bu menekşe senin. Adını bu sefer sen koy.'],
       [N, 'Saksıyı alıyorsun; menekşenin yaprakları kadife gibi. Füsun Hanım kapısını açık bırakıp yukarı çıkıyor.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Adı Paşa olsun.', y: 1, cevap: 'Paşa mı? Kanarya gibi. Olsun.' }, { t: '(saksıyı kokla)', y: 0 }, { t: 'Ben bitki öldürürüm.', y: -1, cevap: 'Öldürmezsin. Ben öğretirim.' }] }],
       next: 'j5' },
 
     j5: { set: 'ev', on: ['sabahat', 'fusun', 'kuzey', 'duru'], lines: [
-      [N, 'Akşam yedi, Huzur Apartmanı’nın üçüncü katı. Gerçek altın günü: on iki kadın, on iki fincan, otuz altı börek. Bordo kese masanın ortasında, gizli dikişiyle.'],
-      [N, 'Saadet Hanım kırkıncı yıl bileziğini koluna takıyor; içindeki yazıyı yüksek sesle okuyor. Salon alkışlıyor.'],
+      [N, 'Akşam yedi, Huzur Apartmanı’nın üçüncü katı. Gerçek altın günü: on iki kadın, on iki fincan, tepsi tepsi börek. Bordo kese masanın ortasında, gizli dikişiyle.'],
+      [N, 'Saadet Hanım kırkıncı yıl bileziğini koluna takıyor; içindeki yazıyı yüksek sesle okuyor. Salon alkışlıyor.', '!c9_bilezik_kanun'],
+      [N, 'Saadet Hanım bileziğin poşetteki fotoğrafını masaya koyuyor; içindeki yazıyı ezberden okuyor. Salon alkışlıyor.', 'c9_bilezik_kanun'],
       [N, 'Sabahat Teyze kareli defteri açıp sana uzatıyor. On iki ismin altında boş bir satır var. Kalem yanında.'],
-      [N, 'Duru köşede Saadet Hanım’la yufka açıyor. Kuzey salonun lambasını gölgesiz bir ışığa çevirmiş. Telefonunda Rüstem’in son mesajı: “Ses lazım. Düşündün mü?”'],
+      [N, 'Duru köşede bir kâğıda oyununun ilk sahnesini karalıyor. Kuzey salonun lambasını gölgesiz bir ışığa çevirmiş. Telefonunda Rüstem’in son mesajı: “Ses lazım. Düşündün mü?”'],
       [N, 'Çantanda Serkan Bey’in imzalı sözleşmesi duruyor. Yarın bölge takım liderisin.', 'k7_serkan_kabul'],
-      [N, 'Bir hafta önce bu salonun adresini bir defterin son sayfasında okumuştun. Şimdi buradasın. Bundan sonra nereye gideceğine karar verme zamanı.']],
+      [N, 'Geçen salı bu salonun adresini bir defterin son sayfasında okumuştun. Şimdi buradasın. Bundan sonra nereye gideceğine karar verme zamanı.']],
       ipucu: 'Bu haftanın sonu, bu hafta kimin yanında durduğuna göre açılır.',
       choices: [
         { t: 'Kuzey’e dön. “Bir ışık lazım bu salona. Gölgesiz.”', to: 'ep_kuzey', if: 'kuzey>=4', set: 'k10_son_kuzey',
@@ -155,7 +156,7 @@ export const bolum10 = {
           buyuk: 'Altın Günü Hattı’nı büyütmeye karar verdin.' },
         { t: 'Telefonunu çıkar, Rüstem’i ara. “Bir ses lazım demiştiniz. Benimki olur mu?”', to: 'ep_ses', if: 'rustem>=4', set: 'k10_son_ses',
           buyuk: 'Rüstem’e sesini verdin.' },
-        { t: 'Cebindeki sözleşmeyi çıkar. “Yarın bölge takım lideriyim. Bunu da defterinize yazın.”', to: 'ep_terfi', if: 'k7_serkan_kabul', set: 'k10_son_terfi',
+        { t: 'Çantandaki sözleşmeyi çıkar. “Yarın bölge takım lideriyim. Bunu da defterinize yazın.”', to: 'ep_terfi', if: 'k7_serkan_kabul', set: 'k10_son_terfi',
           buyuk: 'Son akşam terfini seçtin.' },
         { t: 'Kalemi al. Defterin boş satırına adını yaz. “On üçüncü.”', to: 'ep_altin', set: 'k10_son_altin',
           buyuk: 'Altın gününün defterine adını yazdın.' }] },
