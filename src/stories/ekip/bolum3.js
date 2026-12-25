@@ -10,6 +10,7 @@ import { kadro } from './kadro.js';
 // Okunan önceki bayraklar: k1_nuri_*, k2_gani_*, k2_mesaj_*, delil_anahtar.
 // Büyük kararlar: k3_kutu_ac / k3_kutu_birak (r4) · k3_tarik_delil / k3_tarik_dayi (r7) · k3_baskin_ekip / _kayit / _yuz (r8, süreli).
 // Mini oyunlar: e3kanit Zeynep'e ne gösteriyorsun (kanıt) · e3ara sokağa yeniden bak (ara) · r8 süreli karar.
+// Genişletme (2026-12): r10s Saffet'in kedisi (e3_saffet_kedi / e3_saffet_ret -> r12a).
 
 export const cast = { mudur: kadro.mudur, vedat: kadro.vedat };
 
@@ -283,7 +284,17 @@ export const bolum3 = {
     ['cemil', 'Yarım mahalleyi uyandırdın. Müdür buna bayılacak. Ben bayılmadım.', 'k3_baskin_ekip'],
     ['cemil', 'Kayıt mı aldın? Aferin. Avukatlar çığlık atar.', 'k3_baskin_kayit'],
     ['zeynep', 'Kimliğini müdürden ben alacağım. Bu sabah. Bunu sen yaptın.']],
-    next: 'r10b' },
+    next: 'r10s' },
+
+  // Ek sahne (yan karakter): kelepçeli Saffet'in kedisi. Karşılığı r12a'da, kuyumcunun önünde.
+  r10s: { set: 'sariyer_barinak', mood: 'safak', on: ['saffet'], soru: 'Saffet’e ne diyeceksin?', lines: [
+    [N, 'Saffet ekip arabasına binmeden duruyor, kelepçeli ellerini kaldırıyor. “Bir şey isteyeceğim” diyor.'],
+    ['saffet', 'Dükkânın arkasında bir tekir var. Kuyruğu kıvrık. Her sabah yedide mamasını ben koyarım. Ben yokum artık. Aç kalır.'],
+    [N, 'Zeynep kaşını kaldırıyor. Dört milyonluk sigorta dolandırıcısı bir kedinin mamasını düşünüyor.']],
+    ipucu: 'Bu adam sana yalan söyledi. Ama kedi söylemedi.',
+    choices: [
+      { t: '“Mamasını ben koyarım Saffet Bey. Siz de ifadenizi eksiksiz verin.”', to: 'r10b', set: 'e3_saffet_kedi' },
+      { t: '“Kediyi şimdi mi hatırladınız? Binin arabaya.”', to: 'r10b', set: 'e3_saffet_ret' }] },
 
   r10b: { set: 'sariyer_barinak', mood: 'safak', on: ['sermet'], soru: 'Sermet’e ne soracaksın?', lines: [
     [N, 'Sermet arabanın arka koltuğunda, kelepçeli. Jöleli saçı sisten dağılmış. Sen kapıyı kapatmadan bir şey söylüyor.'],
@@ -334,6 +345,8 @@ export const bolum3 = {
     [N, 'Müdür ustaya göstermeye vakit olmadığını söyledi. Ama sen Hüsnü’ye bir mesaj attın; Hüsnü de birini getiriyor.', 'ustaya_goster'],
     [N, 'Nuri Amca kalabalığın arasından bastonuna dayanarak geliyor. Gözü sende değil; Cemil Amir’in kucağındaki kutuda.', '!k1_nuri_kelepce'],
     [N, 'Nuri Amca kalabalığın arasından geliyor. Seninle göz göze gelince başını çeviriyor; gözü Cemil Amir’in kucağındaki kutuda.', 'k1_nuri_kelepce'],
+    [N, 'Vitrinin altında Hüsnü’nün fırından getirdiğin bir kap mama. Tekir kedi başını kaldırıp sana bakıyor, kuyruğu kıvrık.', 'e3_saffet_kedi'],
+    [N, 'Tekir kedi vitrinin önünde kameraların arasında miyavlıyor. Kimse ona bakmıyor; Hüsnü bir parça simit atıyor.', 'e3_saffet_ret'],
     [N, 'Nuri Amca vitrinin önünde duruyor, şapkasını çıkarıyor.']],
     next: 'r12b' },
 

@@ -10,7 +10,10 @@ import { kadro } from './kadro.js';
 // Mekânlar: avukat_burosu (yanan büro), hastane, apartman (Tuna Yapı örnek dairesi), sokak (eczane önü).
 // Okunan önceki bayraklar: k3_baskin_yuz, k4_leyla_ortak, k6_leyla_*, k6_noter_*.
 // Büyük kararlar: k7_yangin_ayakkabi / k7_yangin_dosya / k7_yangin_teselli (h1) · k7_kamera_acik / k7_kamera_kapat (h6).
-// Mini oyunlar: g7ara yanık büroda tur (ara) · g7sohbet Ilgaz yazıyor (sohbet) · h1 süreli karar.
+// Mini oyunlar: g7ara yanık büroda tur (ara) · g7sira yangın gününün saatleri (sıra) · h1 süreli karar.
+// Genişletme (2026-12): h2n sekreterin çantası (g7_nesrin_* -> h2b, h3x) · g7sira (g7_saat_dogru -> h3x) · h3z noter kararının
+//   karşılığı (g7_zumrut_goster / g7_kerem_soyle / g7_leyla_anlatsin -> h3b) · h4d galoş (g7_galos* -> h5) · h5d müdürün telefonu
+//   (g7_mudur_* -> h7) · h6t kayıklardaki cam taş (g7_tas_lup / g7_tas_poset -> h7).
 
 export const cast = { leyla: kadro.leyla, behram: kadro.behram, mudur: kadro.mudur, kerem: kadro.kerem, selin: kadro.selin };
 
@@ -100,12 +103,37 @@ export const bolum7 = {
         { yer: 'fincan', ad: 'Yerdeki fincan', bos: true, t: 'Yerde kırık bir kahve fincanı. Leyla Hanım’ın değil; sekreterin, kenarında ruj izi var.' }],
       sonucMetni: { tamam: 'Bir raftan bir şey, bir duvardan bir kupür. İkisi de yangından önce gitmiş.', eksik: 'Zeynep seni çağırıyor. Kül sabaha kadar bekler, Leyla beklemez.' } },
     choices: [
-      { t: 'Yanık büroyu taradın.', to: 'h2b', sonuc: 'tamam', set: 'g7_buro_tam', guven: { zeynep: +1 }, adim: 'e7_kul.buro' },
-      { t: 'Büroya şöyle bir baktın.', to: 'h2b', set: 'g7_buro_yarim' }] },
+      { t: 'Yanık büroyu taradın.', to: 'h2n', sonuc: 'tamam', set: 'g7_buro_tam', guven: { zeynep: +1 }, adim: 'e7_kul.buro' },
+      { t: 'Büroya şöyle bir baktın.', to: 'h2n', set: 'g7_buro_yarim' }] },
+
+  // Ek sahne: sekreterin çantası (yan karakter). Ajanda h2b'de ve h3x'te karşılık bulur.
+  h2n: { set: 'avukat_burosu', mood: 'safak', on: ['zeynep'], soru: 'Nesrin Hanım’ın çantası ne olacak?', lines: [
+    [N, 'Merdivende yaşlı bir kadın bekliyor, elinde bir mendil. Leyla’nın sekreteri Nesrin Hanım; yirmi yıldır bu büroda.'],
+    [N, '“Çantam masamda kaldı” diyor. “Tansiyon ilacım, evin anahtarı, bir de ajandam. Çavuş beni yukarı bırakmıyor.”'],
+    [N, 'Nesrin Hanım’ın masası arşiv odasının kapısının hemen yanında. Isıdan kabarmış, ıslak ama yanmamış. Çantanın sapı sandalyenin arkasından sarkıyor.'],
+    ['zeynep', 'Olay yerinden bir şey çıkarmak yasak. Ama kadını ilaçsız da bırakamayız. Sen bilirsin.']],
+    ipucu: 'Bir çanta, bir yaşlı kadın ve bir kural. Kural seni korur; çanta onu.',
+    choices: [
+      { t: 'Yukarı çık, çantayı kül içinden al, Nesrin Hanım’ın eline ver', to: 'g7sira', set: 'g7_nesrin_canta' },
+      { t: '“Çavuş getirsin Nesrin Hanım. Ben olay yerine dokunamam.”', to: 'g7sira', set: 'g7_nesrin_bekle' }] },
+
+  // Mini oyun (sıra): yangın gecesinin saatleri. Sonucu h3x'te Leyla'nın anlattığıyla çarpışır.
+  g7sira: { set: 'avukat_burosu', mood: 'safak', on: ['zeynep'], lines: [
+    ['zeynep', 'Leyla Hanım’ın anlattığını, Nesrin Hanım’ın anlattığını, çavuşun söylediğini yan yana koyalım. Saat saat.'],
+    [N, 'Zeynep defterini dizine açıyor, yeşil kalemin kapağını dişliyor ve sana uzatıyor.']],
+    ipucu: 'Öğlenden gece yarısına: önce paket gelir, sonra Leyla çıkar, sonra geri döner. Yangın ondan sonra.',
+    oyun: { tur: 'sira', soru: 'Yangın gününü saat saat sırala.', hata: 3,
+      kartlar: ['Öğlen bereli bir adam paket bırakıyor', 'Akşam dokuzda Leyla büroyu kilitleyip çıkıyor', 'Saat onda Leyla “bir dosya için” geri dönüyor',
+        'Arşiv rafı tutuşuyor', 'Cam ısıdan sokağa patlıyor', 'Leyla merdivende, ayakkabıları kuru'],
+      sonucMetni: { dogru: 'Zeynep dokuzla onun arasına bir çizgi çekiyor. “Bir saat” diyor. “Bir daktiloyu aşağı indirmeye yeter.”', yanlis: 'Zeynep defteri kapatıyor. “Saatler birbirine girdi. Sonra yine bakarız.”' } },
+    choices: [
+      { t: 'Yangın gününü doğru sıraladın.', to: 'h2b', sonuc: 'dogru', set: 'g7_saat_dogru' },
+      { t: 'Saatler karıştı.', to: 'h2b', set: 'g7_saat_karisik' }] },
 
   h2b: { set: 'avukat_burosu', mood: 'safak', delil: 'daktilo_izi', on: ['zeynep'], soru: 'Zeynep’e ne diyeceksin?', lines: [
-    [N, 'Merdivende yaşlı bir kadın bekliyor, elinde bir mendil. Leyla’nın sekreteri Nesrin Hanım; yirmi yıldır bu büroda.'],
-    [N, '“Rafta babasının daktilosu dururdu” diyor. “Yeşil bir Olympia. Fahri Bey’den kalma. Kimseye dokundurmazdı. Daktilo yanmaz, demirdir. Nerede?”'],
+    [N, 'Nesrin Hanım çantasını göğsüne bastırıyor. Ajandasını açıp bir sayfayı gösteriyor: “Dün, 12.40. V. paket getirdi. L. H. kendisi imzaladı.”', 'g7_nesrin_canta'],
+    [N, 'Çavuş çantayı yarım saat sonra indiriyor. Ajanda sırılsıklam; dünün sayfası mavi bir mürekkep gölü.', 'g7_nesrin_bekle'],
+    [N, 'Nesrin Hanım sesini alçaltıyor. “Rafta babasının daktilosu dururdu” diyor. “Yeşil bir Olympia. Fahri Bey’den kalma. Kimseye dokundurmazdı. Daktilo yanmaz, demirdir. Nerede?”'],
     [N, '“Leyla Hanım dün akşam dokuzda çıktı. Yirmi yılda ilk kez gece geri döndü. Öğlen bereli bir adam bir paket bırakmıştı.”'],
     [N, 'Nesrin Hanım mendilini büküyor. “Babasının dükkânını hiç anlatmazdı” diyor. “Bir kere sordum, bir hafta benimle konuşmadı.”'],
     ['zeynep', 'Bereli. Vedat. Daktilo yok. Arşiv yandı. Leyla Hanım’dan şüpheleniyor musun?']],
@@ -117,7 +145,19 @@ export const bolum7 = {
   h3: { set: 'hastane', on: ['leyla', 'zeynep'], lines: [
     ['zeynep', 'Ben de. Ama müdüre bunu söylersek ikimizi de kapı dışarı eder. Kanıt. Bir tane, sağlam.', 'leyla_supheli'],
     ['zeynep', 'Behram. Peki. Ben Leyla’yı izlerim, sen Behram’a git.', 'leyla_bekle']],
-    next: 'h3a' },
+    next: 'h3z' },
+
+  // Ek sahne: 6. bölümdeki noter kararının karşılığı. Seçim h3b'de Leyla'nın tepkisini değiştirir.
+  h3z: { set: 'sokak', on: ['zeynep'], soru: 'Leyla’nın karşısına ne götüreceksin?', lines: [
+    [N, 'Hastaneye Zeynep’in arabasıyla gidiyorsunuz. Zeynep kırmızı ışıkta bile gözünü yoldan ayırmıyor. Torpidodaki telefonu iki kez titriyor; ikisinde de bakmıyor.'],
+    ['zeynep', 'Noterin çantasındaki zümrüt delil odasında. Fotoğrafı telefonunda. Bahçeli, gerçek. Bir eksper bunu bir bakışta tanır.', 'k6_noter_yakala'],
+    ['zeynep', 'Kerem o çantayı geri itti. Aklımdan çıkmıyor. Altı yıldır ilk kez bir şeye hayır dedi.', 'k6_noter_takip'],
+    ['zeynep', 'Leyla Hanım’a bir şey göstereceksen göster. Ama elini değil, yüzünü izle.']],
+    ipucu: 'Bir eksperin önüne ne koyarsan ona bakar. Hiçbir şey koymazsan sana bakar.',
+    choices: [
+      { t: 'Zümrüdün fotoğrafını aç: “Bunu göstereceğim komiserim.”', to: 'h3a', if: 'k6_noter_yakala', set: 'g7_zumrut_goster' },
+      { t: '“Kerem’in çantayı geri ittiğini söyleyeceğim. Bakalım ne diyecek.”', to: 'h3a', if: 'k6_noter_takip', set: 'g7_kerem_soyle' },
+      { t: '“Hiçbir şey göstermeyeceğim. Bırakalım o anlatsın.”', to: 'h3a', set: 'g7_leyla_anlatsin' }] },
 
   h3a: { set: 'hastane', on: ['leyla'], lines: [
     [N, 'Öğlen. Hastanenin üçüncü katı, tek kişilik bir oda. Leyla yatakta, sağ eli sargılı. Komodinde kocaman bir beyaz lilyum demeti; kartında Tuna Yapı.'],
@@ -129,6 +169,8 @@ export const bolum7 = {
     [N, 'Leyla sol eliyle telefonunu uzatıyor. Ön ödemeli bir hattan gelen bir mesaj, yangından üç gün önce: “Fazla konuşuyorsun eksper hanım.”'],
     ['leyla', 'Ben bir şey biliyorum. Bu yangınları kimin yaptırdığını. Bir liste yaptım, aklımdan. Behram Tuna. Müdür Hikmet. Belki başkaları.'],
     [N, 'Kâğıtta iki isim. Eksper adı yok. Sigortacı adı yok.'],
+    [N, 'Dokuzla on arası, Zeynep’in defterindeki o bir saat. Leyla o saatten hiç söz etmiyor.', 'g7_saat_dogru'],
+    [N, 'Aklında Nesrin Hanım’ın ajandası: 12.40, V., paket. Leyla bir paketten hiç bahsetmiyor.', 'g7_nesrin_canta'],
     ['leyla', 'Noter kaçmış, duydum. Ne yazık. Sen bana söylediğinde Cengiz Bey’i aramayı düşünmüştüm.', 'k6_leyla_soyle'],
     ['leyla', 'Noter kaçmış, duydum. Masa başı demiştin. Masa başında çok iş çıkarıyorsun.', 'k6_leyla_yalan']],
     ipucu: 'Bu kadın sana iki isim verdi. Sen de ona bir soru soracaksın; ya onun listesini ya onun eşyasını.',
@@ -141,6 +183,9 @@ export const bolum7 = {
     [N, 'Leyla’nın yüzü bir saniye kıpırdamıyor. Sonra gülümsüyor.', 'leyla_soru'],
     ['leyla', 'Daktilo mu? Geçen ay tamire verdim. Ş tuşu takılıyordu. Beyoğlu’nda bir usta. Adını hatırlamıyorum, ilaçlar.', 'leyla_soru'],
     [N, 'Ş tuşu takılıyordu. Kimse ona ş harfinden söz etmedi.', 'leyla_soru'],
+    [N, 'Çıkmadan telefonu uzatıyorsun: noterin çantasındaki zümrüt. Leyla bir saniye bakıyor. “Bahçeli” diyor. “Eski kesim, çarşı işi.” Fotoğrafta ölçek yok, ama taşın boyunu biliyor gibi konuşuyor.', 'g7_zumrut_goster'],
+    ['leyla', 'Kerem Bey çantayı geri mi itmiş? Demek o da korkuyor. Korkan adamdan iyi avukat olmaz.', 'g7_kerem_soyle'],
+    [N, 'Bir şey göstermiyorsun. Leyla da bir şey sormuyor; telefonunu alıp ekranını komodine ters çeviriyor.', 'g7_leyla_anlatsin'],
     [N, 'Leyla gözlerini kapatıyor. Hemşire içeri giriyor, serumu kontrol ediyor.']],
     next: 'h3c' },
 
@@ -182,12 +227,24 @@ export const bolum7 = {
     [N, 'Nuri Amca gazeteyi katlıyor. “Ne zaman geldi?” diye soruyorsun. Hüsnü düşünüyor.'],
     ['husnu', 'Bilezik meselesinden bir ay önce. Ekspertiz yapıyorum dedi. Kimin için, demedi.']],
     tepki: [{ satir: 2, secenekler: [{ t: 'Buraya mı geldi?', y: 1, cevap: 'Geldi. Simit bile aldı, parasını tam verdi.' }, { t: '(Nuri Amca’ya bak)', y: 0 }] }],
-    next: 'h5' },
+    next: 'h4d' },
+
+  // Ek sahne (gündelik, komik): Tuna Yapı'nın galoşu. h5'te Behram'ın ayakkabı sözü buna göre değişir.
+  h4d: { set: 'apartman', on: [], soru: 'Galoşu giyecek misin?', lines: [
+    [N, 'Tuna Yapı’nın lobisi baştan aşağı mermer. Resepsiyondaki genç kadın yakana bir kart iliştiriyor: “Tuna Yapı Ailesine Hoş Geldiniz.”'],
+    [N, 'Sonra tezgâhın altından bir çift mavi naylon galoş çıkarıyor. “Örnek dairenin halıları İtalyan” diyor. “Behram Bey bu konuda çok hassastır.”'],
+    [N, 'Ayakkabılarının kenarında hâlâ dün geceden kalma kül var. Arkanda bir kurye galoşlarını giymiş, elinde koca bir çiçek sepetiyle tek ayak üstünde sekiyor; sepetteki kart yine Tuna Yapı’nın.']],
+    ipucu: 'Bir çift naylon galoş. Giyersen misafirsin, giymezsen polis.',
+    choices: [
+      { t: 'Galoşları giy, kartı düzelt, asansöre bin', to: 'h5', set: 'g7_galos' },
+      { t: '“Polisim hanımefendi. Halıya dikkat ederim.” Galoşsuz bin', to: 'h5', set: 'g7_galossuz' }] },
 
   h5: { set: 'apartman', on: ['behram'], lines: [
     [N, 'Saat dört. Tuna Yapı’nın örnek dairesi, otuz ikinci kat. Duvarlar cam, aşağıda Boğaz bir harita gibi.'],
     [N, 'Salonun ortasında büyük bir maket: sahil boyunca kuleler, havuzlar. Çınaraltı yokuşunda mavi bir parselin üstünde kırmızı bir etiket: Rezerve.'],
     ['behram', 'Hoş geldiniz. Çay mı, kahve mi? Siz çay içersiniz, bilirim. Cemil Bey’in ekibindesiniz.'],
+    ['behram', 'Galoş giymişsiniz, sağ olun. Bir tek sigortanın eksperi galoş istemezdi. Kendi galoşunu çantasında getirirdi. Titiz kadın.', 'g7_galos'],
+    [N, 'İtalyan halıda iki gri ayak izi kalıyor. Behram bakıyor, bir şey demiyor. “Leyla Hanım buraya hep tertemiz ayakkabıyla gelir” diyor sonra. “Hep.”', 'g7_galossuz'],
     ['behram', 'Açık konuşayım. Ben alıcıyım. Yedi evin hepsini aldım. Kâğıtları doğru, mühürleri doğru. Bana kâğıt gelir, ben öderim.'],
     ['behram', 'Bir tek şey tuhaf. Her alışta bir taş istendi benden. Bir zümrüt. Hanımefendi böyle isterdi. Para değil, taş.']],
     tepki: [{ satir: 2, secenekler: [{ t: 'Çay.', y: 0, cevap: 'Bilirim. İnce belli.' }, { t: '(maketi izle)', y: 0 }] }],
@@ -213,7 +270,20 @@ export const bolum7 = {
     ['kerem', 'Bunu verdin demek. İyi. Ben söylemiştim. Bu mektubu getiren zarfı ben açtım. Zarfın içinde bir şey daha vardı: yeşil bir kese, içi boş.'],
     [N, 'Kerem’in kaşlarının arasındaki çizgi derin. Dosyada sana ilk kez doğru bir şey veriyor.']],
     tepki: [{ satir: 1, secenekler: [{ t: 'Boş mu?', y: 0, cevap: 'Boş. Bir taş için yapılmış bir kese. Taş başka yere gitmiş.' }, { t: '(Kerem’in kaşına bak)', y: 1 }] }],
-    next: 'h6' },
+    next: 'h5d' },
+
+  // Ek sahne (komplikasyon): müdür Tuna Yapı ziyaretini duymuş. Cevap h7'de Ilgaz'ın ağzından geri döner.
+  h5d: { set: 'sokak', mood: 'gece', on: ['mudur'], soru: 'Müdüre ne diyeceksin?', lines: [
+    [N, 'Akşam yedi. Tuna Yapı’nın döner kapısından çıkar çıkmaz telefonun çalıyor. Müdür Hikmet.'],
+    ['mudur', 'Behram Bey’in otuz ikinci katında ne işin vardı çaylak? Behram Bey beni aradı. Çok kibar aradı. Kibar aranmaktan hoşlanmıyorum.'],
+    ['mudur', 'Bir cümleyle anlat. İki cümle kurarsan yalan söylüyorsundur.', 'k4_mudur_karsi'],
+    ['mudur', 'Bana güveniyorsun, biliyorum. Ben de sana güveniyorum. O yüzden doğruyu söyle.', 'k4_mudur_sus'],
+    [N, 'Arkanda bir otobüs kornaya basıyor. Cebindeki mektubun kenarı parmaklarına batıyor.']],
+    tepki: [{ satir: 1, secenekler: [{ t: 'Kibar aradıysa iyi.', y: 0, cevap: 'İyi değil çaylak. Kibar adam hesap sormaz, hesap keser.' }, { t: '(sus, dinle)', y: 0 }] }],
+    ipucu: 'Müdürün masasına giden her kelime bir yere gider. Doğruyu söylersen kaydı olur; şaka yaparsan dedikodusu.',
+    choices: [
+      { t: '“Tanık ifadesi aldım müdürüm. Bir mektup verdi, yarın masanızda.”', to: 'h6', set: 'g7_mudur_dogru' },
+      { t: '“Daire bakıyordum müdürüm. Otuz ikinci kat, deniz manzaralı.”', to: 'h6', set: 'g7_mudur_saka' }] },
 
   h6: { set: 'sokak', mood: 'gece', on: ['ilgaz'], soru: 'Kamerayı ne yapacaksın?', lines: [
     [N, 'Gece iki. Telefonun çalıyor: Ilgaz. Sesi sakin ama nefesi hızlı. “Gel.”'],
@@ -226,14 +296,28 @@ export const bolum7 = {
     tepki: [{ satir: 4, secenekler: [{ t: 'İyi misin?', y: 1, cevap: 'İyiyim. Ellerim dışında.' }, { t: '(süpürgeyi al)', y: 1 }] }],
     ipucu: 'Kamera açık kalırsa biri bir daha gelir ve kayda girer. Kapanırsa Ilgaz güvende olur, sokak karanlıkta kalır.',
     choices: [
-      { t: 'Ceketini çıkar, tezgâhın arkasındaki tabureye otur: “Kamera açık kalsın. Bu gece nöbet ikimizin.”', to: 'h7', set: 'k7_kamera_acik', guven: { ilgaz: +1 }, adim: 'e7_kul.eczane',
+      { t: 'Ceketini çıkar, tezgâhın arkasındaki tabureye otur: “Kamera açık kalsın. Bu gece nöbet ikimizin.”', to: 'h6t', set: 'k7_kamera_acik', guven: { ilgaz: +1 }, adim: 'e7_kul.eczane',
         buyuk: 'Eczanenin kamerası açık kaldı. O gece nöbeti Ilgaz’la tuttun.' },
-      { t: 'Kamerayı kapat, notu poşetle, Zeynep’i ara: “Ilgaz bu dosyadan çıkıyor.”', to: 'h7', set: 'k7_kamera_kapat', guven: { zeynep: +1, ilgaz: -1 }, adim: 'e7_kul.eczane',
+      { t: 'Kamerayı kapat, notu poşetle, Zeynep’i ara: “Ilgaz bu dosyadan çıkıyor.”', to: 'h6t', set: 'k7_kamera_kapat', guven: { zeynep: +1, ilgaz: -1 }, adim: 'e7_kul.eczane',
         buyuk: 'Eczanenin kamerasını kapattın. Ilgaz güvende, sokak karanlıkta.' }] },
+
+  // Ek sahne (küçük gizem): kayıkların üstündeki cam taş. Karşılığı h8'de; 8. bölümün taşçısına bir adım.
+  h6t: { set: 'sokak', mood: 'gece', on: ['ilgaz'], soru: 'Cam taşı ne yapacaksın?', lines: [
+    [N, 'Cam taş kayıkların ortasında duruyor. Sermet’in arabasındaki taşın ikizi; aynı koyu yeşil, aynı eğik kenar. Biri onu buraya özenle, tam ortaya koymuş.'],
+    ['ilgaz', 'Tezgâhın çekmecesinde babaannemin lupu var. İlaç kutularının son kullanma tarihine bakardı onunla.'],
+    [N, 'Ilgaz çekmeceyi açıyor; lupun yanında yarım bir paket nane şekeri, bir de solmuş bir reçete. Lupu sana uzatırken elleri hâlâ titriyor.']],
+    ipucu: 'Bir taş iki türlü konuşur: ya bir laboratuvarda ya bir lupun altında.',
+    choices: [
+      { t: 'Lupu al, taşı ışığa tut, dibine bak', to: 'h7', set: 'g7_tas_lup' },
+      { t: 'Taşa dokunma; peçeteyle al, delil poşetine koy', to: 'h7', set: 'g7_tas_poset' }] },
 
   h7: { set: 'sokak', mood: 'gece', on: ['ilgaz', 'zeynep?k7_kamera_kapat'], soru: 'Ilgaz’a anlatacak mısın?', lines: [
     [N, 'Tabureye oturuyorsun. Ilgaz camın kırıklarını süpürüyor, sonra yanına oturuyor. Kırık kapıdan soğuk giriyor; ikiniz de kalkmıyorsunuz.', 'k7_kamera_acik'],
     [N, 'Kamera kapanıyor. Zeynep yirmi dakikada geliyor, notu alıyor, kapıya bir devriye diktiriyor. Ilgaz bir şey demiyor; rafları düzeltiyor.', 'k7_kamera_kapat'],
+    [N, 'Lupun altında taşın dibinde, bir toz tanesi kadar, kazınmış bir K duruyor. Nuri Amca’nın andığı, on yıl önce öldü denen taşçının harfi.', 'g7_tas_lup'],
+    [N, 'Cam taş delil poşetinde, tezgâhın üstünde. Üstünden parmak izi çıkmayacağını ikiniz de biliyorsunuz.', 'g7_tas_poset'],
+    ['ilgaz', 'Bu arada otuz ikinci katta daire bakıyormuşsun. Müdürün şoförü Hüsnü’ye söylemiş, Hüsnü bütün yokuşa. Polis maaşıyla, tebrikler.', 'g7_mudur_saka'],
+    [N, 'Zeynep’ten mesaj: “Müdür Behram’ın mektubunu tutanağa geçirtti. Kızgın ama mührü bastı.”', 'g7_mudur_dogru'],
     ['ilgaz', 'Bir şey söyleyeyim mi? Leyla Hanım haftada iki şişe lavanta kolonyası alır. Nakit. Yirmi yıldır. Bu ay üç şişe aldı.'],
     ['ilgaz', 'Sen bir şey biliyorsun. Yüzünden okunuyor. Ama söylemiyorsun.']],
     ipucu: 'Ilgaz bu gece bir camını kaybetti. Ona her şeyi söylersen yükünü paylaşır; söylemezsen korursun.',

@@ -11,6 +11,8 @@ import { kadro } from './kadro.js';
 // Okunan önceki bayraklar: k3_baskin_ekip, k4_mudur_*, k4_leyla_*.
 // Büyük kararlar: k5_selin_ortak / k5_selin_sus (f3c) · k5_zeynep_sor / k5_zeynep_sakla (f6, süreli).
 // Mini oyunlar: g5ara vapurda ilaçlar (ara) · g5sira yedi evin zinciri (sıra) · f6 süreli karar.
+// Genişletme (2026-12): f5k Şükran'ın ziyaretçi defteri (g5_defter / g5_sukran_haber -> f6b) · f5t Tarık'ın mektubu
+//   (g5_tarik_ac -> f6, g5_tarik_kapali -> f6b).
 
 export const cast = { mudur: kadro.mudur, selin: kadro.selin, melahat: kadro.melahat, sukran: kadro.sukran };
 
@@ -60,7 +62,18 @@ export const bolum5 = {
     ['zeynep', 'Ben tapuya gidiyorum. Altı evin kâğıtları orada. Sen Sarıyer’e. Yalıboyu on dört. Ev sahibi yaşıyor; Melahat Doğan, yetmiş sekiz yaşında.'],
     ['zeynep', 'Cemil Amir evde, bacağı alçıda. Sana üç kez mesaj attı. Hepsi aynı: “Dikkat et.”'],
     [N, 'İskelede vapur kalkmak üzere. Merdivenin başında, elinde eczane poşetiyle Ilgaz duruyor.']],
-    next: 'f2' },
+    next: 'f1v' },
+
+  // Ek sahne (gündelik, komik): turnike. Karşılığı f4e'de, dönüş vapurunda.
+  f1v: { set: 'vapur', on: ['ilgaz'], soru: 'Turnikeden nasıl geçeceksin?', lines: [
+    [N, 'Turnikeye kartını basıyorsun. Kırmızı ışık, kısa bir bip: “Yetersiz bakiye.” Arkandaki kuyruktan biri derin bir nefes veriyor.'],
+    [N, 'Vapur düdüğünü çalıyor. Görevli kulübesinden başını kaldırmadan “Kart dolum makinesi arızalı” diyor.'],
+    ['ilgaz', 'Ben basarım. Polis turnikede kalmaz, ayıp olur. Bütün iskele seyrediyor zaten.'],
+    [N, 'Gerçekten de seyrediyorlar: bir simitçi, iki öğrenci, sepetli bir teyze. Teyze “Polis de kart dolduramıyorsa biz ne yapalım” diye söyleniyor.']],
+    ipucu: 'Bir vapur, bir turnike, bir eczacı. Kimin kartıyla geçtiğin dönüşte hatırlanacak.',
+    choices: [
+      { t: 'Ilgaz’ın uzattığı kartı al: “Dönüşü ben ödüyorum.”', to: 'f2', set: 'g5_kart_ilgaz' },
+      { t: 'Kimliğini görevliye göster: “Görev. Dönüşte öderim.”', to: 'f2', set: 'g5_kart_kimlik' }] },
 
   f2: { set: 'vapur', on: ['ilgaz'], lines: [
     [N, 'Vapurun alt salonu. Çay ocağından demlik sesi, camlarda tuz. Ilgaz yanına oturuyor, poşeti dizlerinde.'],
@@ -192,7 +205,9 @@ export const bolum5 = {
     ['ilgaz', 'Melahat Teyze bir şey daha anlattı sen çıkınca. O sigortacı hanım evi gezerken çok güzel kokuyormuş. Lavanta.'],
     ['ilgaz', 'Teyze dedi ki “Annemin çamaşır dolabı gibi kokuyordu, sevdim onu.” Sevmiş. Evi yanmadan bir hafta önce.'],
     [N, 'Ilgaz bir şey daha söyleyecek gibi oluyor, söylemiyor. Denize bakıyor.'],
-    ['ilgaz', 'Ben eczacıyım. İsim vermem. Ama kokuları bilirim.']],
+    ['ilgaz', 'Ben eczacıyım. İsim vermem. Ama kokuları bilirim.'],
+    ['ilgaz', 'Bu arada dönüş senden. Kartıma yirmi lira yüklersin. Faizsiz.', 'g5_kart_ilgaz'],
+    [N, 'İnerken aynı görevli seni tanıyor; turnikeyi eliyle açıp “Buyur memur bey, görevdeyiz” diyor. Ilgaz kahkahayı zor tutuyor.', 'g5_kart_kimlik']],
     tepki: [{ satir: 2, secenekler: [{ t: 'Lavanta mı dedin?', y: 1, cevap: 'Lavanta. Haftada bir şişe. Söylemiştim.' }, { t: '(sus)', y: 0 }, { t: 'Herkes lavanta sürer.', y: -1, cevap: 'Herkes sürmez. Ama sen bilirsin.' }] }],
     next: 'f5' },
 
@@ -221,7 +236,17 @@ export const bolum5 = {
     ['sukran', 'Cengiz Bey mi? Karaköy’de, eski bir hanın ikinci katında. Oğlu kumarbaz. Geçen yıl bir gecede bütün borçları kapanmış.', 'noter_sor'],
     ['sukran', 'Ben bir şey demedim. Ama demiş olayım.', 'noter_sor'],
     ['zeynep', 'Yarın sabah notere gidiyoruz. Bu gece bu dosyaları kimseye söylemiyoruz.']],
-    next: 'g5sira' },
+    next: 'f5k' },
+
+  // Ek sahne (küçük gizem): Şükran Hanım'ın ziyaretçi defteri. Karşılığı f6b'de, gece.
+  f5k: { set: 'resmi_daire', on: ['sukran'], soru: 'Defteri ne yapacaksın?', lines: [
+    [N, 'Zeynep dosyaları toplarken Şükran Hanım çekmecesinden kalın, kareli bir defter çıkarıyor. “Ziyaretçi defteri” diyor. “Müdürlük istemiyor, ben tutuyorum.”'],
+    ['sukran', 'Otuz yıldır kim gelir, hangi dosyaya bakar, yazarım. Kimse sormaz. Sen sor diye çıkardım.'],
+    [N, 'Geçen salı: “L. Aksoy, 10.40, yedi dosya, kesme şeker.” Sayfaları geri çeviriyorsun. İki ay önce, satış vaadilerinin hiçbiri tapuya girmeden: yine L. Aksoy, yine aynı yedi dosya.']],
+    ipucu: 'Bir defter ya bir fotoğrafa girer ya bir kadının çekmecesinde senin gözün olur.',
+    choices: [
+      { t: 'Defterin o iki sayfasının fotoğrafını çek', to: 'g5sira', set: 'g5_defter' },
+      { t: '“Şükran Hanım, o hanım bir daha ararsa bana haber verin.”', to: 'g5sira', set: 'g5_sukran_haber' }] },
 
   // Mini oyun (sıra): tapu merdiveninde yedi evin zinciri.
   g5sira: { set: 'resmi_daire', on: [], lines: [
@@ -261,11 +286,22 @@ export const bolum5 = {
     ['nuri', 'Rahat mı? Evlat, ben seksen yaşındayım. Rahat uyumayı unuttum. Ama sağ ol.', 'nuri_bilmedi'],
     [N, 'Nuri Amca yalanı yüzünden okuyor gibi bakıyor ama bir şey demiyor. Çayını bitirip içeri giriyor.', 'nuri_bilmedi'],
     [N, 'Zeynep’in arabası yokuşun dibinde korna çalıyor.']],
-    next: 'f6' },
+    next: 'f5t' },
+
+  // Ek sahne (yan karakter): Tarık'ın dayısına mektubu. Açarsan f6'da, açmazsan f6b'de karşılık bulur.
+  f5t: { set: 'kuzguncuk', mood: 'safak', on: ['tarik'], soru: 'Tarık’ın mektubunu ne yapacaksın?', lines: [
+    [N, 'Arabaya yürürken arkandan biri koşuyor: Tarık, Hüsnü’nün önlüğüyle, elinde katlanmış bir zarf.'],
+    ['tarik', 'Abla, dayıma bir mektup yazdım. Cezaevine sen götürür müsün? Ben gidersem ağlarım, rezil olurum.'],
+    [N, 'Zarfın ağzı yapıştırılmış. Üstünde Tarık’ın yamuk harfleriyle tek kelime: DAYI. Bir köşesi yağlı; simit tezgâhında yazmış.']],
+    ipucu: 'Bir çocuk sana mektubunu verdi. Ya postacı olursun ya polis.',
+    choices: [
+      { t: 'Zarfı açmadan cebine koy: “Yarın sabah dayının elinde.”', to: 'f6', set: 'g5_tarik_kapali' },
+      { t: '“Tarık, içinde ne var? Bir polise mektup veriyorsun. Aç, okuyalım.”', to: 'f6', set: 'g5_tarik_ac' }] },
 
   f6: { set: 'sokak', mood: 'gece', on: ['zeynep'], lines: [
     [N, 'Gece on. Zeynep seni evine bırakıyor. Arabada radyo kapalı, yalnızca silecekler.'],
     ['zeynep', 'Yarın noter. Sonra belki Behram Tuna. Bu iş bir emlakçıyla bitmeyecek.'],
+    [N, 'Tarık’ın mektubu dizinin üstünde, açık. Üç satır: “Dayı, özür dilerim. Bir hanım telefonla dükkânın bodrum anahtarını sordu. Vermedim.”', 'g5_tarik_ac'],
     ['zeynep', 'Babam derdi ki bir dosya ne kadar büyürse içindeki insan o kadar küçülür. Ayran içerdi, her dosyadan sonra. Bir şişe, tek dikişte.'],
     [N, 'Kırmızı ışıkta duruyorsunuz. Zeynep’in telefonu torpidonun üstünde yanıyor. Ekranda bir mesaj; okumak istemiyorsun ama okuyorsun.'],
     [N, '“Kerem: O çaylağı dosyadan çek. Kimin için çalıştığımı bilmiyorsun.”'],
@@ -291,6 +327,9 @@ export const bolum5 = {
     [N, 'Telefonu cebine koyuyorsun. Zeynep arabayı çalıştırıyor. Kapının önünde iniyorsun; Zeynep “İyi geceler” demiyor.', 'k5_zeynep_sakla'],
     [N, 'Pencereden bakıyorsun. Zeynep’in arabası sokağın başında, farları kapalı, bir süre daha duruyor.', 'k5_zeynep_sakla'],
     [N, 'Eve girince Leyla’nın kartvizitini masaya bırakıyorsun. Aksoy Ekspertiz. Kartın üstünde hafif bir lavanta kokusu.'],
+    [N, 'Yanına Şükran Hanım’ın defterinin fotoğrafını koyuyorsun. Leyla yedi dosyaya iki kez bakmış: biri satışlardan önce, biri bu hafta.', 'g5_defter'],
+    [N, 'Telefonun titriyor. Şükran Hanım: “Evladım, o kibar hanım az önce aradı. Dosyaları kimin incelediğini sordu. Söylemedim.”', 'g5_sukran_haber'],
+    [N, 'Cebindeki zarfın yağlı köşesi parmağına değiyor. Tarık’ın DAYI’sı yarın sabah açılmadan cezaevinde olacak.', 'g5_tarik_kapali'],
     [N, 'Selin’in duvarındaki kupürü düşünüyorsun. Yirmi yıl önce bir yangının yalanını bulan topuzlu kadını. Uyku gelmiyor.']],
     gelecek: 'Sabah Zeynep’in masasında imzasız bir istifa dilekçesi var. Ve Karaköy’deki noterin çekmecesinde, kimsenin açmadığı bir zarf.' }
   }

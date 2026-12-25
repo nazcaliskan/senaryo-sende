@@ -11,7 +11,9 @@ import { kadro } from './kadro.js';
 // Okunan önceki bayraklar: k1_nuri_kelepce, k4_mudur_*, k7_yangin_dosya, k7_kamera_*.
 // Büyük kararlar: k8_kirkor_dosya / k8_kirkor_soz (i2x) · k8_sermet_kurtar / k8_vedat_yakala (i6, süreli) ·
 //   k8_kutu_zeynep / k8_kutu_ilgaz / k8_kutu_mudur (i7x).
-// Mini oyunlar: g8ara Kirkor'un atölyesi (ara) · i6 süreli karar.
+// Mini oyunlar: g8ara Kirkor'un atölyesi (ara) · i4s Ilgaz yolda yazıyor (sohbet) · i6 süreli karar.
+// Genişletme (2026-12): i1c çaycı çocuk (g8_cayci_yol / g8_kendi_yol -> i3) · i4d müdürün telefonu (g8_tel_* -> i5r, i7x) ·
+//   i5r Rıza Reis (g8_riza_anahtar / g8_riza_eve -> i6b) · i4s (g8_ilgaz_sabah / g8_ilgaz_kisa -> i7b) · i2b'de 7. bölümün ayakkabı/teselli karşılığı.
 
 export const cast = { kirkor: kadro.kirkor, vedat: kadro.vedat, mudur: kadro.mudur, kerem: kadro.kerem, leyla: kadro.leyla };
 
@@ -58,7 +60,18 @@ export const bolum8 = {
   i1b: { set: 'kuzguncuk', mood: 'safak', on: ['nuri', 'husnu'], lines: [
     [N, 'Nuri Amca bastonunu alıp kapıyı kilitliyor. Anahtarı Hüsnü’ye veriyor. “Bir şey olursa” diyor, “sen bilirsin.”', 'nuri_yanina'],
     [N, 'Nuri Amca yüzüğü avucuna bırakıyor ve elini bir süre üstünde tutuyor. “Kirkor’a söyle” diyor, “Nuri hâlâ ters tutuyor kalemi.”', 'nuri_yuzuk']],
-    next: 'i2' },
+    next: 'i1c' },
+
+  // Ek sahne (gündelik, komik): çarşının çaycı çocuğu. Seçim i3'te Kirkor'un "burası bilindi" sözünü doğrular ya da yalanlar.
+  i1c: { set: 'sokak', on: ['nuri?nuri_yanina'], soru: 'Çaycı çocuğa ne diyeceksin?', lines: [
+    [N, 'Kapalıçarşı’nın arkası. Hanlar birbirine girmiş; her köşede bir tabela, her tabelanın altında bir çaycı. Hamallar sırtlarındaki küfelerle yanından geçip “Destur!” diye bağırıyor.'],
+    [N, 'Tepsisinde on bardakla koşan bir çocuk önünü kesiyor. “Abi Zincirli mi? Kısa yol bende. Bir de çay alırsan, merdiveni de gösteririm.”'],
+    [N, 'Nuri Amca bastonunu kaldırıyor. “Bu yolları ben bu çocuğun dedesine öğrettim” diyor. Çocuk hiç bozulmuyor: “Dedem de öyle diyor amca.”', 'nuri_yanina'],
+    [N, 'Çocuğun gözü avucundaki gümüş yüzükte. “Usta yüzüğü bu abi” diyor. “Kimin?”', 'nuri_yuzuk']],
+    ipucu: 'Çarşıda kısa yol bilen herkes, gördüğünü de kısa yoldan anlatır.',
+    choices: [
+      { t: 'Bir çay al, çocuğun kısa yolundan git', to: 'i2', set: 'g8_cayci_yol' },
+      { t: '“Sağ ol aslanım, yolu biliyoruz.” Kendi yolundan yürü', to: 'i2', set: 'g8_kendi_yol' }] },
 
   i2: { set: 'mahzen', mood: 'gece', on: ['kirkor', 'nuri?nuri_yanina'], lines: [
     [N, 'Öğlen, ama burası gece. Zincirli Han’ın avlusundan bir merdiven iniyor; eski çay ocağının arkasında alçak, demir bir kapı. Kapının üstünde tebeşirle bir lale.'],
@@ -86,6 +99,9 @@ export const bolum8 = {
     ['kirkor', 'Rozet. Ölü adam rozetten korkmaz evlat. Ama peki. Ben de anlatmak istiyordum zaten.', 'kirkor_rozet'],
     ['kirkor', 'Bir kadın geldi. Eldivenli, koyu gözlüklü, başında eşarp. Kapıyı bir uzun iki kısa çaldı. Nuri’nin vuruşuyla. Çarşı çocuğu demek.'],
     ['kirkor', 'Eski İstanbul ağzıyla konuştu. Çok kibar. “Usta efendi” dedi. Lavanta kokuyordu. Yedi taş istedi, yedi cam. Bir gerdanlığın taşları gibi.'],
+    [N, 'Kirkor bir an duruyor. “Ayakkabıları boyalıydı” diyor. “Bu bodrumun tozunda bir leke bile almadan geldi, gitti.”'],
+    [N, 'Aklına yangın merdiveni geliyor: baştan aşağı is ve su, ortasında kupkuru, boyalı bir çift ayakkabı.', 'k7_yangin_ayakkabi'],
+    [N, 'Yangın gecesi başını omzuna yaslayan kadını düşünüyorsun. O gece de lavanta kokuyordu.', 'k7_yangin_teselli'],
     ['kirkor', 'Ölçü için fotoğraflar getirdi. Cetvelli, stüdyo ışığında. Nakit ödedi. Ben de kestim. Her taşa kendi kusurumu koydum. Usta adını bırakır.']],
     next: 'i2c' },
 
@@ -134,6 +150,8 @@ export const bolum8 = {
     [N, 'Kirkor dosyayı çekmeceye geri koyup kilitliyor. Anahtarı boynuna asıyor.', 'k8_kirkor_soz'],
     ['kirkor', 'Kadın çayı içmedi. Bardağı aldı, kulbunu saat üçe çevirdi, geri koydu. Çarşıda bunu yalnızca bir aile yapardı.', 'k8_kirkor_soz'],
     ['kirkor', 'Bir de bir zümrüt getirdi. Gerçek, bahçeli. Bir lale broşa taktırdı. Lale, eski bir dükkânın tabelasıydı. Hatırlayamıyorum hangisi.', 'k8_kirkor_soz'],
+    [N, 'Merdivenin başından çaycı çocuğun sesi geliyor: “Kirkor Usta’ya iki çay!” Çarşı öğrenmiş bile.', 'g8_cayci_yol'],
+    [N, 'Merdivenin başı sessiz. Yolda kimseye bir şey sormadın; bu kapıyı sizden başka bilen yok. Şimdilik.', 'g8_kendi_yol'],
     ['kirkor', 'Şimdi nereye gideyim? Burası artık bilindi.']],
     next: 'i3x' },
 
@@ -168,10 +186,49 @@ export const bolum8 = {
   i4c: { set: 'sariyer_sahil', mood: 'gece', on: ['zeynep', 'cemil'], lines: [
     [N, 'Sahil yolu. Zeynep sürüyor, sen yanında. Arkada Cemil Amir değneklerini dizlerine yatırmış.'],
     ['zeynep', 'Destek istemedim. Müdür duyarsa bu gece biter. Sermet’in sesi telefonda gerçekti. Bu kadarı yeter.'],
-    ['cemil', 'Rumelikavağı’nda Rıza Reis’in eski kahvesi vardı. Vedat orada çay taşırdı, on beş yaşında. Kimse ona bir şey öğretmedi, yüzmekten başka.'],
-    [N, 'Telefonunu çıkarıp Ilgaz’a tek kelime yazıyorsun: “Yoldayım.” Cevap hemen geliyor: “Biliyorum.”']],
+    ['cemil', 'Rumelikavağı’nda Rıza Reis’in eski kahvesi vardı. Vedat orada çay taşırdı, on beş yaşında. Kimse ona bir şey öğretmedi, yüzmekten başka.']],
     tepki: [{ satir: 2, secenekler: [{ t: 'Yüzmek iyidir amirim.', y: 0, cevap: 'İyi. Ama kaçmak için öğrenilmişse değil.' }, { t: '(denize bak)', y: 0 }] }],
-    next: 'i5' },
+    next: 'i4s' },
+
+  // Mini oyun (sohbet): yolda Ilgaz yazıyor. Söz i7b'de hastane koridorunda karşılık bulur.
+  i4s: { set: 'sariyer_sahil', mood: 'gece', on: [], lines: [
+    [N, 'Sarıyer’i geçerken telefonun titriyor. Ilgaz. Gece yarısına daha bir saat var; tek kelime istemişti ama önce o yazmış.']],
+    ipucu: 'Ilgaz tek kelime istemişti. Ne kadar yazacağın sana kalmış.',
+    oyun: { tur: 'sohbet', kim: 'ilgaz', soru: 'Ilgaz yazıyor.', akis: [
+      ['ilgaz', 'Fener yanıyor mu?'],
+      { secenek: [
+        { t: 'Yanıyor. Kayık da sapında.', y: 1, cevap: [['ilgaz', 'İyi. Kâğıt kayık su almaz. Bandı ben sardım.']] },
+        { t: 'Yoldayım.', y: 0, cevap: [['ilgaz', 'Biliyorum.']] }] },
+      ['ilgaz', 'Eczanede kimse yok. Raflar düzgün. Ben yine de düzeltiyorum.'],
+      { secenek: [
+        { t: 'Sabah ilk sana uğrarım.', y: 1, sonuc: 'yakin', cevap: [['ilgaz', 'Ihlamur demlerim. Ilık.']] },
+        { t: 'Uyu Ilgaz. Bu gece uzun.', y: 0, sonuc: 'kisa', cevap: [['ilgaz', 'Nöbetçiyim. Uyumam.']] }] }],
+      sonucMetni: { yakin: 'Ilgaz son bir mesaj yazıyor: “Bekliyorum.” Sonra çevrimdışı.', kisa: 'Ilgaz “Tamam.” yazıyor. Nokta da koymuş.' } },
+    choices: [
+      { t: 'Ilgaz’a sabahı söz verdin.', to: 'i4d', sonuc: 'yakin', set: 'g8_ilgaz_sabah' },
+      { t: 'Ilgaz’a kısa yazdın.', to: 'i4d', set: 'g8_ilgaz_kisa' }] },
+
+  // Ek sahne (komplikasyon): yolda müdür arıyor. Cevap i7x'te müdürün ağzından geri döner.
+  i4d: { set: 'sariyer_sahil', mood: 'gece', on: ['zeynep', 'cemil'], soru: 'Telefon açılsın mı?', lines: [
+    [N, 'Zeynep’in telefonu torpidoda çalmaya başlıyor. Ekranda: Müdür Hikmet. Saat on bir.'],
+    ['zeynep', 'Açarsam yalan söylemem lazım. Açmazsam sabah sorar. İkisini de sevmiyorum.'],
+    ['cemil', 'Ben açarım. Raporlu adam ne derse desin, kimse ciddiye almaz. Otuz bir yıldır bunu kullanırım.']],
+    ipucu: 'Bu telefon ya şimdi bir yalanla ya sabah bir sessizlikle cevaplanacak.',
+    choices: [
+      { t: '“Açmayın komiserim. Bu gece telefonunuz yok.”', to: 'i5r', set: 'g8_tel_kapali' },
+      { t: '“Cemil Amir açsın. Hoparlörden.”', to: 'i5r', set: 'g8_tel_cemil' }] },
+
+  // Ek sahne (yan karakter): iskelede Rıza Reis. Anahtar i6b'de Vedat'ın kaçışını değiştirir.
+  i5r: { set: 'sariyer_sahil', mood: 'gece', on: ['zeynep', 'cemil'], soru: 'Rıza Reis’ten ne isteyeceksin?', lines: [
+    [N, 'Cemil Amir telefonu kapatıyor. “Domates suluyorum dedim” diyor. “Gece on birde. İnandı galiba.”', 'g8_tel_cemil'],
+    [N, 'Rumelikavağı iskelesinde tek bir lamba yanıyor. Altında Rıza Reis ağ örüyor; gece yarısına az kala, tek başına.'],
+    [N, 'Cemil Amir camı indiriyor. “Rıza” diyor. Reis başını kaldırmadan “Cemil” diyor. “Bacağına ne oldu?” “Mendirek.” “Mendirek affetmez.”'],
+    [N, 'Reis iğnesiyle iskelenin ucunu gösteriyor. Mavi bir tekne, Deniz Yıldızı; motoru daha soğumamış, anahtarı kontakta.'],
+    ['zeynep', 'Vedat burada. Ya da az önce buradaydı. Motor soğumadan da geri gelir.']],
+    ipucu: 'Bu adam Vedat’ın eski ustası. Ondan bir iş istersen yapar, ama sonra bu iskelede yaşamak zorunda.',
+    choices: [
+      { t: '“Reis, şu teknenin anahtarını al, cebine koy. Bu gece kimse denize açılmasın.”', to: 'i5', set: 'g8_riza_anahtar' },
+      { t: '“Eve git Reis. Bu gece iskelede olma.”', to: 'i5', set: 'g8_riza_eve' }] },
 
   i5: { set: 'sariyer_sahil', mood: 'gece', on: ['zeynep', 'cemil'], soru: 'Eve nasıl gireceksin?', lines: [
     [N, 'Gece on bir. Rumelikavağı, iskelenin arkası. Yanık, iki katlı bir ev; pencereleri tahtayla kapatılmış. Kapıda yeni bir asma kilit.'],
@@ -210,9 +267,11 @@ export const bolum8 = {
 
   i6b: { set: 'sariyer_sahil', mood: 'yangin', on: ['sermet', 'vedat', 'zeynep', 'cemil'], lines: [
     [N, 'İpi kesip Sermet’i omzuna alıyorsun. Pencere boşluğundan kayalara düşüyorsunuz. Arkada ev bir nefeste turuncuya dönüyor.', 'k8_sermet_kurtar'],
-    [N, 'İskelede deniz polisinin projektörü yanıyor. Cemil Amir arabadan telsizle çağırmış. Vedat’ın teknesi on metre gidemeden duruyor.', 'k8_sermet_kurtar'],
+    [N, 'İskelede deniz polisinin projektörü yanıyor. Cemil Amir arabadan telsizle çağırmış. Vedat’ın teknesi iskeleden açılamadan duruyor.', 'k8_sermet_kurtar'],
     [N, 'Alevin içinden atlayıp iskeleye koşuyorsun. Vedat halatı çözüyor; üstüne atlıyorsun. İkiniz de tahtaların üstünde yuvarlanıyorsunuz.', 'k8_vedat_yakala'],
     [N, 'Arkada Zeynep ve koltuk değnekleriyle Cemil Amir Sermet’i sandalyesiyle birlikte kapıdan dışarı sürüklüyor.', 'k8_vedat_yakala'],
+    [N, 'İskelenin ucunda Rıza Reis duruyor, Deniz Yıldızı’nın anahtarı avucunda. Vedat kontağa uzandığında elinin boş kaldığını hâlâ anlamamış.', 'g8_riza_anahtar'],
+    [N, 'Rıza Reis’in penceresinde perde bir aralanıp kapanıyor. Ev ışığını söndürüyor.', 'g8_riza_eve'],
     ['vedat', 'Ben yalnızca zarfları alırım. Karaköy’de eski bir apartman, üçüncü kat, isimsiz bir posta kutusu. Hanımefendi’yi hiç görmedim.'],
     [N, 'Zeynep lokum kutusunu göğsüne bastırmış. Kutunun bir köşesi kararmış ama kapağı kapalı.']],
     next: 'i6c' },
@@ -224,7 +283,18 @@ export const bolum8 = {
     [N, 'Sermet bir şey söylemiyor. Sonra başını Cemil Amir’in alçılı bacağına doğru eğiyor; bir özür gibi, bir selam gibi.'],
     [N, 'Ambulansın sireni sahil yolundan duyuluyor. Ev arkanızda çöküyor; bir çatı kirişi suya düşüyor.']],
     tepki: [{ satir: 1, secenekler: [{ t: 'Yaşıyorsun Sermet.', y: 1, cevap: 'Yaşıyorum. Ne işe yarar bilmiyorum.' }, { t: '(sus)', y: 0 }] }],
-    next: 'i7' },
+    next: 'i7s' },
+
+  // Ek sahne (yan karakter): ambulansta Sermet'in annesi. Karşılığı i7c'de, hastane koridorunda.
+  i7s: { set: 'sariyer_sahil', mood: 'gece', on: ['sermet'], soru: 'Sermet’in annesini kim arayacak?', lines: [
+    [N, 'Ambulansın arka kapısı açık. Sermet sedyede, oksijen maskesini çenesine indirmiş. Bileklerindeki ip izleri morarmaya başlamış; kurumlu takımının cebinden bir lilyum yaprağı sarkıyor.'],
+    ['sermet', 'Annem Çınaraltı’nda, yokuşun altında oturur. Sabah gazeteyi açınca beni ölü sanacak. Haberlerde “kaçak emlakçı” diyorlar.'],
+    ['sermet', 'Arar mısın? Benim sesim titrer. Bir polis söylerse inanır.'],
+    [N, 'Sağlıkçı kapıyı kapatmak için bekliyor, saatine bakıyor. Telefonunda Sermet’in az önce titreyen bir sesle yazdırdığı bir numara.']],
+    ipucu: 'Bu adam altı yıl yaşlıların evlerini sattı. Şimdi kendi annesi için senden bir şey istiyor.',
+    choices: [
+      { t: 'Numarayı çevir: “Teyze, oğlunuz yaşıyor. Ben yanındayım.”', to: 'i7', set: 'g8_sermet_anne' },
+      { t: 'Telefonu Sermet’in eline ver: “Titresin. Sen ara.”', to: 'i7', set: 'g8_sermet_kendin' }] },
 
   i7: { set: 'hastane', on: ['sermet', 'zeynep'], lines: [
     [N, 'Sabah dört. Hastane. Sermet bir yatakta, bileklerinde ip izleri, yüzü is. Elli dört zarf Zeynep’in kucağında.'],
@@ -239,6 +309,8 @@ export const bolum8 = {
     ['mudur', 'İzinsiz bir operasyon. Raporlu bir amir. Bir çaylak. Bir yangın. Bu sabah bütün kanallarda olacak.'],
     ['mudur', 'Sana dün söylemiştim. Raporsuz konuşma demiştim. Sen raporsuz bir ev bastın.', 'k4_mudur_karsi'],
     ['mudur', 'Sana güvenmiştim. Kapım açıktı. Sen o kapıdan değil, pencereden girmeyi seçtin.', 'k4_mudur_sus'],
+    [N, 'Müdür Zeynep’e dönüyor: “Dün gece sizi üç kere aradım komiser. Açmadınız. Neden açmadığınızı şimdi anlıyorum.”', 'g8_tel_kapali'],
+    [N, 'Müdür alçılı bacağa bakıyor: “Cemil Bey dün gece domates suladığını söyledi. Hoparlörden dalga sesi geliyordu.”', 'g8_tel_cemil'],
     ['mudur', 'Kimliğin ve silahın masama. Bugünden itibaren görevden uzaklaştırıldın. Komiser, size de on beş gün zorunlu izin.'],
     [N, 'Kerem bir şey söylemiyor. Gözü Zeynep’in kucağındaki kutuda. Koridorun ucunda bir eczane poşetiyle Ilgaz duruyor.']],
     ipucu: 'Bu kutu bütün dosyanın kalbi. Kime verirsen, sabaha onun elinde olacak.',
@@ -254,6 +326,8 @@ export const bolum8 = {
     [N, 'Zeynep kutuyu bir delil poşetine koyup imzalıyor, müdürün önünde. Müdür bir şey diyemiyor.', 'k8_kutu_zeynep'],
     [N, 'Ilgaz kutuyu iki eliyle alıyor. “Kasada” diyor, “şifresini bir ben bilirim, bir de babaannem.” Koridordan çıkıyor.', 'k8_kutu_ilgaz'],
     [N, 'Müdür kutuyu alıp Kerem’e uzatıyor. “Hukuki inceleme” diyor. Kerem kutuyu alıyor; kaşlarının arasındaki çizgi kayboluyor.', 'k8_kutu_mudur'],
+    [N, 'Ilgaz koridorun ucundan yaklaşıyor, elinde bir termos. “Sabah uğrayacaktın” diyor. “Ben getirdim. Ilık.”', 'g8_ilgaz_sabah'],
+    [N, 'Ilgaz koridorun ucunda duruyor, yaklaşmıyor. Dün geceki “Tamam.”ın sonundaki nokta aklına geliyor.', 'g8_ilgaz_kisa'],
     [N, 'Kimliğini ve silahını müdürün eline bırakıyorsun. On iki gün önce bu kimliği ilk kez cebine koymuştun.'],
     ['zeynep', 'Bu bitmedi. Sadece rozet gitti.']],
     next: 'i7c' },
@@ -262,7 +336,9 @@ export const bolum8 = {
     [N, 'Müdür koridordan çıkıyor. Kerem kalıyor. Zeynep’le aralarında iki adım; altı yıldır kapanmayan iki adım.'],
     ['kerem', 'Zeynep. Babamızın dosyası. Fenerkapı. Hiç okudun mu?'],
     ['zeynep', 'Okumadım. Okusaydım seninle konuşmak zorunda kalırdım.'],
-    [N, 'Kerem bir şey söyleyecek gibi oluyor. Kaşlarının arasındaki çizgi derinleşiyor, sonra yalnızca başını sallayıp gidiyor.']],
+    [N, 'Kerem bir şey söyleyecek gibi oluyor. Kaşlarının arasındaki çizgi derinleşiyor, sonra yalnızca başını sallayıp gidiyor.'],
+    [N, 'Telefonuna bir mesaj düşüyor, bilmediğin bir numaradan: “Allah razı olsun evladım. Oğlum yaşıyormuş. Kapım hep açık.” Sermet’in annesi.', 'g8_sermet_anne'],
+    [N, 'Sermet’in odasının kapısı aralık. Telefonda konuşuyor, sesi titriyor: “Anne. Benim. Yaşıyorum. Ağlama.”', 'g8_sermet_kendin']],
     tepki: [{ satir: 2, secenekler: [{ t: '(araya girme)', y: 1 }, { t: 'Konuşun artık.', y: -1, cevap: 'Zeynep sana bakmıyor. “Bu senin işin değil.”' }] }],
     next: 'i8' },
 

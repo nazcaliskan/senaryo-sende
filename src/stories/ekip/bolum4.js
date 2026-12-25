@@ -11,6 +11,7 @@ import { kadro } from './kadro.js';
 // Okunan önceki bayraklar: k1_nuri_kelepce, k2_gani_*, k3_kutu_ac, k3_tarik_*, k3_baskin_*.
 // Büyük kararlar: k4_mudur_karsi / k4_mudur_sus (d1) · k4_leyla_ortak / k4_leyla_zeynep (d5b).
 // Mini oyunlar: g4kanit Sermet'e ne gösteriyorsun (kanıt) · g4sira Nuri Amca'nın taş dersi (sıra) · d8 süreli karar.
+// Genişletme (2026-12): d6t Tarık telefonda barınağı tarif eder (g4_tarik_tekne / g4_tarik_uzak -> d7).
 
 export const cast = { mudur: kadro.mudur, kerem: kadro.kerem, vedat: kadro.vedat, leyla: kadro.leyla, gani: kadro.gani };
 
@@ -265,10 +266,22 @@ export const bolum4 = {
     [N, 'Bir süre konuşmuyor. Sonra bardağı torpidodan alıp avucunda çeviriyor.'],
     ['cemil', 'Bu bardak dolmadan emekli olmam. Bunu da bil.']],
     tepki: [{ satir: 2, secenekler: [{ t: 'Domates güzeldir amirim.', y: 0, cevap: 'Güzeldir. Ama sorgulanmaz.' }, { t: 'Dolduracağız.', y: 1, cevap: 'Bak sen. Dolduracakmış.' }] }],
-    next: 'd7' },
+    next: 'd6t' },
+
+  // Ek sahne (yan karakter): Tarık yolda arıyor. Seçim d7'de teknenin nasıl bulunduğunu değiştirir.
+  d6t: { set: 'sariyer_barinak', mood: 'gece', on: ['cemil'], soru: 'Tarık’ı dinleyecek misin?', lines: [
+    [N, 'Telefonun çalıyor. Tarık; arkada Hüsnü’nün radyosu, bir de tavla zarı. Nuri Amca’nın sesi uzaktan geliyor: “Pul koyma oraya, kapılırsın.”'],
+    ['tarik', 'Abla, Hüsnü Abi söyledi, Sarıyer’e gidiyormuşsunuz. Ben o barınağı bilirim. Dayımın paketlerini gece oraya götürürdüm, kimse sormazdı. Deniz Yıldızı kırmızı şamandıranın yanındaki üçüncü tekne.'],
+    ['tarik', 'Geleyim mi? Motorla yirmi dakika. Kaskım da yeni. Vizörü kırık değil, söz.'],
+    ['cemil', 'O çocuğu bu gece yanımızda istemem. Ama dediği yer doğruysa yarım saat kazanırız. Gece yarım saat çok şeydir çaylak.']],
+    ipucu: 'Tarık sana bir yer söyledi. Dinlersen vakit kazanırsın; ama o da bu işin içinde kalır.',
+    choices: [
+      { t: '“Şamandırayı not ettim Tarık. Sen evde kal, Hüsnü Abi’ye çay koy.”', to: 'd7', set: 'g4_tarik_tekne' },
+      { t: '“Hiçbir yeri söyleme Tarık. Bu işten uzak dur. Telefonu kapat.”', to: 'd7', set: 'g4_tarik_uzak' }] },
 
   d7: { set: 'sariyer_barinak', mood: 'gece', on: ['cemil'], soru: 'Kamaraya girecek misin?', lines: [
-    [N, 'Gece on bir. Barınak bomboş. Mendireğin dibinde küçük, mavi bir balıkçı teknesi: Deniz Yıldızı. Kamaranın kapısı aralık.'],
+    [N, 'Gece on bir. Barınak bomboş. Kırmızı şamandıranın yanındaki üçüncü tekne, tam Tarık’ın dediği yerde, tam dediği gibi: küçük, mavi bir balıkçı teknesi, Deniz Yıldızı. Kamaranın kapısı aralık.', 'g4_tarik_tekne'],
+    [N, 'Gece on bir. Barınakta on iki tekne. Fenerle tek tek adlarını okuyorsun; Cemil Amir her birinin sahibini sayıyor. Yarım saat sonra mendireğin dibinde küçük, mavi bir tekne: Deniz Yıldızı. Kamaranın kapısı aralık.', 'g4_tarik_uzak'],
     [N, 'Cemil Amir bastonuna dayanmış, nefesi buhar. Kedi düdüğü boynunda, bir gümüş parıltı.', 'k3_kutu_ac'],
     ['cemil', 'Vedat. Yirmi yıl önce Rıza Reis’in yanında çırak. Sonra gitti, zengin döndü. Kimse bir şey sormadı. Bu sahilde kimse kimseye bir şey sormaz.'],
     ['cemil', 'Arama iznimiz yok çaylak. Bunu bil. Kapı açıksa açık, kapalıysa kapalı.']],

@@ -134,3 +134,33 @@ Kanonu değiştirmez; yeni delil verilmez. Mini oyun sonuçları kısa bir ara d
   yanlış (“daktilo kâğıt yazar, mühür basmaz”), simit komik -> g6_noter_hazir / _bos (g3). g5 süreli (varsayılan noter_takip). g5d -> g6zeynep (Kerem’in kaş
   çizgisi) -> g6_zeynep_cizgi / _konus / _uzak (g6b). g6 bölündü -> g6ara lokantada rezervasyon defteri “her perşembe”, Behram’la müdürün açılış fotoğrafı,
   şoförün ceketinde lavanta -> g6_lokanta_tam / _eksik (g8) -> g6m. g1b/g2/g5b/g8 telefon satırları anlatıcıya alındı.
+
+## Genişletme (2026-12, 3-9. bölüm)
+Bölümler 2.200+ kelimeye çıkarıldı; her ek sahnede en az bir karar var ve sonucu aynı bölümde görünür. Ek bayraklar yalnızca kendi
+bölümünde okunur (g<bölüm>_*, e3_*), güven değiştirmez; karar omurgası, kapılar ve sonlar değişmedi.
+- 3: r10s kelepçeli Saffet dükkânın arkasındaki tekirin mamasını ister (e3_saffet_kedi / _ret -> r12a kuyumcu önünde kedi).
+- 4: d6t Tarık telefonda Deniz Yıldızı'nın yerini söyler: kırmızı şamandıranın yanındaki üçüncü tekne (g4_tarik_tekne / _uzak -> d7).
+- 5: f1v vapur turnikesi, yetersiz bakiye (g5_kart_ilgaz / _kimlik -> f4e) · f5k Şükran Hanım'ın ziyaretçi defteri: L. Aksoy yedi dosyaya
+  iki kez bakmış, biri satışlardan önce (g5_defter / g5_sukran_haber -> f6b; Leyla arayıp dosyaları kimin incelediğini sorar) ·
+  f5t Tarık'ın dayısına mektubu: "bir hanım bodrum anahtarını sordu, vermedim" (g5_tarik_ac -> f6, g5_tarik_kapali -> f6b).
+- 6: g2d Karaköy'ün değnekçisi (g6_degnek_ode -> g5e taksinin plakası / _rozet -> park cezası) · g5s noterin sekreteri Saadet Hanım:
+  ajandada her ay "H" (aynı saatte aynı ses), perşembeleri "K.L. 20.00" (g6_ajanda -> g6 / g6_saadet_numara -> g8, "Hanım ajandayı
+  yakın dedi") · g5d ceket mi kazak mı (g6_ilgaz_ceket / _kazak -> g6, g8) · g6t müdür masaya gelir (g6_mudur_sevgili / _dogum -> g6m pasta).
+- 7: h2n sekreter Nesrin Hanım'ın çantası ve ajandası: "12.40 V. paket getirdi, L. H. kendisi imzaladı" (g7_nesrin_canta / _bekle -> h2b,
+  h3x) · g7sira yeni mini oyun (sıra): yangın gününün saatleri; doğruysa dokuzla on arasındaki bir saat (g7_saat_dogru -> h3x) ·
+  h3z arabada Zeynep, 6. bölümün noter kararının karşılığı (g7_zumrut_goster: Leyla ölçeksiz fotoğraftan taşın boyunu bilir /
+  g7_kerem_soyle / g7_leyla_anlatsin -> h3b) · h4d Tuna Yapı'nın galoşu (g7_galos: "eksper kendi galoşunu getirirdi" / g7_galossuz:
+  "Leyla Hanım hep tertemiz ayakkabıyla gelir" -> h5) · h5d müdür Tuna Yapı ziyaretini duymuş (g7_mudur_dogru / _saka -> h7) ·
+  h6t kayıklardaki cam taş: lupla dibinde minik K (Kirkor'a adım) ya da delil poşeti (g7_tas_lup / _poset -> h7).
+- 8: i1c çarşının çaycı çocuğu (g8_cayci_yol: "Kirkor Usta'ya iki çay!" / g8_kendi_yol -> i3) · i2b Kirkor: kadının ayakkabıları
+  boyalıydı (7. bölümün k7_yangin_ayakkabi / _teselli karşılığı) · i4s yeni mini oyun (sohbet): yolda Ilgaz yazar (g8_ilgaz_sabah /
+  _kisa -> i7b termos) · i4d müdür arıyor (g8_tel_kapali / g8_tel_cemil "domates suluyorum" -> i5r, i7x) · i5r iskelede Rıza Reis
+  (g8_riza_anahtar: Deniz Yıldızı'nın anahtarı onda / g8_riza_eve -> i6b) · i7s ambulansta Sermet annesini aratır (g8_sermet_anne /
+  _kendin -> i7c).
+- 9: j1f karargâhın siparişi, Rıfat Abi (g9_ayran -> j1a Zeynep'in babası / g9_ihlamur -> j1a, j5b) · j1k Karaköy'deki isimsiz posta
+  kutusunda "Perşembe" yazılı zarf; içinde "Saffet'in bodrumu perşembeye temizlensin" (g9_zarf_aldi -> j2, j4x "postam gelmedi" /
+  g9_zarf_birakti -> j4x açılmış zarf konsolda) · j1s rozetsiz cezaevi görüşü, Saffet: bodrumun ikinci anahtarı geçen ay bir hanıma
+  gitti (g9_saffet_tarik -> j8 Tarık "ilk kez oğlum dedi" / g9_saffet_sor: hanımın ayakkabıları boyalı) · j2c nöbetçi Cem Parlak
+  (g9_cem_dogru / _yalan -> j3, j3c) · j3k ölü sayılan Kirkor'un kalp ilacı (g9_kirkor_ilac / _sonra -> j5b) · j5c Leyla'nın çöp
+  torbası: üç boş kolonya şişesi (g9_cop_bakti / _atti -> j5b).
+Yeni konuşan karakter yok; Nesrin, Saadet, Rıfat Abi, Cem Parlak, değnekçi, çaycı çocuk ve Rıza Reis anlatıcı ağzından konuşur.
