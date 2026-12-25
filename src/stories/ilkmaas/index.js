@@ -34,9 +34,11 @@ export default { id: 'ilkmaas', ad: 'Annem Hâlâ KPSS Diyor', tur: 'Ofis dramı
     yazici_kaydi: { ad: 'Yazıcı kaydı', t: 'Perşembe 19.42: “misafir” kullanıcısı v3’ü beş kopya bastı. Dört istenmişti. Kayıtta kâğıt sıkışması yok.' },
     turnike: { ad: 'Turnike', t: 'Tolga baskı gecesi 19.50’de turnikeden çıktı ama puantaja 19.00-22.00 mesai yazdı. Basılı kopyalar 19.42’de çıkmıştı.' },
     kupa: { ad: 'Kulpu yapışık kupa', t: 'Parlak’ın “Kaynak_K” klasöründeki on sekizinci fotoğrafta, sızan sayfaların yanında beyaz bir kupa: “...EN İYİ ABİSİ”, kulpunun dibinde yapıştırıcı izi.' },
+    gazoz: { ad: 'Eski sızıntı', t: 'Mezarlık’taki kâğıt: Tolga’nın geçen mart bir maden suyu için yazdığı “Her yudum bir mola.” Kavanoz müşteriyi kaybetti, üç ay sonra Parlak aynı cümleyle bir gazoz reklamı yaptı.' },
+    cem_kaydi: { ad: 'Cem’in sesi', t: 'Köşe Kahve’de Cem Parlak’ın teklifini telefonunla kaydettin: “Tolga ucuzdur. Bir okul taksiti, bir bilet, on yıllık bir sessizlik.”' },
     kanarya: { ad: 'Kanarya', t: 'Dört kapanış karesinden C (“Beşinci dakika senin”) yalnızca Tolga’ya verildi. Parlak’ın güncellenmiş final sunumunun son karesi C.' }
   },
-  // Sonlar 10. bölümde (sonlar.js): e_sahne, e_kalem, e_kose, e_memur, e_cay, e_yanlis.
+  // Sonlar 10. bölümde (sonlar.js): e_sahne, e_kalem, e_kose, e_memur, e_cay, e_yanlis, e_parlak.
   sonlar,
   sezonlar: [{ ad: '1. Sezon', bolumler: [
     { ad: 'Seksen Altı Basamak', ...bolum1, cast: cast1 },
