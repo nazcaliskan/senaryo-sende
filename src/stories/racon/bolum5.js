@@ -30,9 +30,40 @@ import { N } from '../_ortak.js';
 
 export const cast = {};
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g5soguk (vestiyerde kürk, bozuk sanılan telefon); görev r5_kart, yan r5_yan.
+//   f2r -> g5sira (sıra, izlerden zaman çizelgesi): Hilmi’nin defterine Rüstem’in gecesi (pencere, ilk kâğıt, fırın, iskele merdiveni,
+//     03.10) -> g5sira_iyi / g5sira_kotu -> f3; g5_iz_sirali / g5_iz_karisik f8’de (Leyla, pusulanın “nane şekerlerini topla”sı).
+//   f5 bölündü (ilk kısım f5’te kaldı) -> g5kanit (kanıt): Tahsin’e eli boş gelinmez (Rüstem’in nane şekeri kâğıtları her yolda doğru;
+//     senet_devri doğru; seker_kagidi, yag_sisesi yanlış; puro komik) -> g5kanit_iyi / g5kanit_kotu -> f5b (suret satırında Tahsin).
+//   f6b süreli karar (12 sn, varsayılan halit_bekle).
+//   f6c -> g5leyla (sohbet): akşamüstü Leyla yazıyor (ezanda babasının arkasında mı, senin yanında mı) -> g5leyla_iyi /
+//     g5leyla_kotu -> f7; g5_leyla_yan / g5_leyla_goz / g5_leyla_sonra f7’de Leyla (bayraklar bölüm içinde kalır).
+
 export const bolum5 = {
-  start: 'f1',
+  start: 'g5soguk',
+  onceki: [
+    ['Rüstem kilitli odadan kayboldu. Çuhada köşesi çentikli bir maça kızı.'],
+    ['Yangında ambarın yan kapısından yarısı erimiş bir Yakamoz şişesi çıkardın.', 'ambara_girdi'],
+    ['Komiser’e Ferit’in vapurunu yazdırdın.', 'ferit_polise'],
+    ['Cevdet Ferit’in yüzüne kırk yıllık bir ad söyledi: “Cemil.”'],
+    ['Kadir Baba kâğıdı eline aldı: “Bunu ben işaretledim.”']],
+  gorevler: [
+    { id: 'r5_kart', ad: 'Kırk bir yıllık kâğıt', alt: 'Rüstem kayıp, maça kızı masada. Yedi günün ikincisinde izleri topla: yokuş, vestiyer, mahzen, kâtip.',
+      adimlar: [{ id: 'arama', ad: 'Rüstem’i kiminle arayacağına karar ver' }, { id: 'yol', ad: 'Rüstem’in gecesini sırala' }, { id: 'bilet', ad: 'Bileti bir yere koy' },
+        { id: 'saniye', ad: 'Saniye Hanım’a sor' }, { id: 'nejat', ad: 'Nejat’ın kâğıdını oku' }, { id: 'tahsin', ad: 'Tahsin’i konuştur' }, { id: 'halit', ad: 'Komiser’e cevap ver' }], gerek: 4,
+      odul: { set: 'r5_kart', not: 'Hilmi’nin defterinde yeni bir sayfa: “Gün iki. Rüstem yaşıyor. Baba pencereyi kapattı.”' } },
+    { id: 'r5_yan', ad: 'Mavi Körfez', yan: true, alt: 'Bir şarkının adı, bir şirketin adı. Bu gece Leyla’yla aranda ne kalacak?',
+      adimlar: [{ id: 'sahin', ad: 'Şahin Reis’e cevap ver' }, { id: 'sarki', ad: 'Şarkıda bir şey yap' }, { id: 'pusula', ad: 'Rüstem’in pusulasını sakla' },
+        { id: 'leyla', ad: 'Gece Leyla’ya cevap yaz' }], gerek: 3,
+      odul: { not: 'Sabah Nejat plağı kabına koyarken arka etikette kurşun kalemle iki küçük harf gördü. Biri L. Öbürünü sormadı.' } }],
   nodes: {
+    g5soguk: { set: 'gazino', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece. Vestiyerde ay ışığı. Bir kadının omzunda kar beyazı bir kürk.'],
+      [N, 'Herkesin bozuk sandığı bir telefon. Ahizeyi iki eliyle kulağına bastırıyor.'],
+      [N, '“Yeter” diyor. Sonra ahize yerine iniyor. Klik.'],
+      [N, 'Bundan önce boş bir oda var, açık bir pencere ve bir yağmur borusu.']],
+      next: 'f1' },
+
     // ---------- Üst kat: Kadir Baba'nın hikâyesi ----------
     f1: { set: 'gazino_ust', bolum: 'Bölüm 5 · Kırk Bir Yıl Önce', mood: 'gece', on: ['kadir'], lines: [
       [N, 'Rüstem kayıp. Çuhanın üstünde köşesi çentikli bir maça kızı. Kadir Baba da az önce “Bunu ben işaretledim” dedi.'],
@@ -54,9 +85,9 @@ export const bolum5 = {
       [N, 'Paltosunu giymiş, şapkası elinde, sana bakıyor. Rüstem’i kiminle arayacaksın?']],
       ipucu: 'Bir kaybı herkese duyurmak onu hem aratır hem büyütür. Sessizce aramak onu küçük tutar ama yalnız bırakır. Yanına aldığın kişi, bu arayışın kime ait olacağını belirler.',
       choices: [
-        { t: '“Şahin Reis’e haber verelim. Racon bunu ister. Saklarsak bozarız.”', to: 'f1r', set: 'arama_sahin', guven: { sahin: +1, kadir: -1 } },
-        { t: '“Kimseye söylemeyelim Baba. Ben ve Hilmi. Sabaha kadar.”', to: 'f1r', set: 'arama_sessiz', guven: { kadir: +1 } },
-        { t: '“Leyla’yı uyandırıyorum. Bu yokuşta benden iyi bakan biri varsa o.”', to: 'f1r', set: 'arama_leyla', guven: { leyla: +1 } }] },
+        { t: '“Şahin Reis’e haber verelim. Racon bunu ister. Saklarsak bozarız.”', to: 'f1r', set: 'arama_sahin', adim: 'r5_kart.arama', guven: { sahin: +1, kadir: -1 } },
+        { t: '“Kimseye söylemeyelim Baba. Ben ve Hilmi. Sabaha kadar.”', to: 'f1r', set: 'arama_sessiz', adim: 'r5_kart.arama', guven: { kadir: +1 } },
+        { t: '“Leyla’yı uyandırıyorum. Bu yokuşta benden iyi bakan biri varsa o.”', to: 'f1r', set: 'arama_leyla', adim: 'r5_kart.arama', guven: { leyla: +1 } }] },
 
     f1r: { set: 'gazino_ust', mood: 'gece', on: ['kadir', 'leyla?arama_leyla'], lines: [
       [N, 'Kadir Baba telefonu kaldırıp Şahin Reis’i yine ezberden arıyor. Kısa konuşuyor: “Yeğenim kayıp. Senin evinde değilse, kimsenin evinde değil.”', 'arama_sahin'],
@@ -90,11 +121,11 @@ export const bolum5 = {
       [N, 'Yağmur biletin mürekkebini akıtıyor. Ne yapıyorsun?']],
       ipucu: 'Bu bilet ya bir kanıt ya bir yem. Kimin eline geçtiği, onu kimin okuyacağını; kimin okuduğu da Rüstem’in kime ait olacağını belirler.',
       choices: [
-        { t: 'Bileti Kadir Baba’ya götür: “Yeğenin bir vapura binmiş.”', to: 'f2r', set: 'bilet_kadir', guven: { kadir: +1 } },
-        { t: 'Bileti kuru bir mendile sar, iç cebine koy; kimseye gösterme', to: 'f2r', set: 'bilet_cepte', guven: { kadir: -1, leyla: +1 } },
-        { t: 'İskeleye in; sabah ilk vapurun gişecisine bileti göster', to: 'f2r', set: 'bilet_iskele', guven: { sahin: +1 } }] },
+        { t: 'Bileti Kadir Baba’ya götür: “Yeğenin bir vapura binmiş.”', to: 'f2r', set: 'bilet_kadir', adim: 'r5_kart.bilet', guven: { kadir: +1 } },
+        { t: 'Bileti kuru bir mendile sar, iç cebine koy; kimseye gösterme', to: 'f2r', set: 'bilet_cepte', adim: 'r5_kart.bilet', guven: { kadir: -1, leyla: +1 } },
+        { t: 'İskeleye in; sabah ilk vapurun gişecisine bileti göster', to: 'f2r', set: 'bilet_iskele', adim: 'r5_kart.bilet', guven: { sahin: +1 } }] },
 
-    f2r: { set: 'sokak', mood: 'yagmur', on: ['kadir?bilet_kadir', 'leyla?arama_leyla'], lines: [
+    f2r: { set: 'sokak', mood: 'yagmur', on: ['kadir?bilet_kadir', 'leyla?arama_leyla', 'nejat?bilet_iskele'], lines: [
       [N, 'Kadir Baba bileti arabanın tavan lambasının altında okuyor. Katlayıp cüzdanına, maça kızının yanına koyuyor. “Körfez” diyor sadece. Arabanın içi soğuyor.', 'bilet_kadir'],
       ['kadir', 'Kendi bindiyse bir sebebi var. Bindirdilerse bir bedeli var. İkisini de ben öderim.', 'bilet_kadir'],
       [N, 'Bileti mendile sarıp iç cebine koyuyorsun. Sözleşmenin, cevizin yanına. Cebin arşive döndü; yakında numara vermen lazım.', 'bilet_cepte'],
@@ -104,6 +135,30 @@ export const bolum5 = {
       [N, 'Gişenin yanında simidini alan Nejat bilete bakıp gözünü kaçırıyor, gişeciyi dirseğiyle dürtüyor.', 'bilet_iskele'],
       [N, 'Yağmur diniyor, tabela sönüyor, gün ağarıyor. Yedi günün ikincisi başladı.'],
       [N, 'Yedi günün ikincisi. Rüstem kayıp, kâğıtlar kayıp, ve elinde bir vapur bileti var.']],
+      next: 'g5sira' },
+
+    // Mini oyun (sıra, izlerden zaman çizelgesi): Hilmi Kadir Baba için Rüstem’in gecesini defterine yazıyor.
+    g5sira: { set: 'sokak', mood: 'safak', on: ['leyla?arama_leyla'], lines: [
+      [N, 'Hilmi arabanın kaputuna eğilmiş, cebinden kısa bir kurşun kalem çıkarıyor. “Baba uyanınca soracak” diyor. “Sırasıyla anlat, ben yazayım.”'],
+      [N, 'Elinde ne var? Pervazda ve borunun dibinde aynı ayakkabı izi, burnu iskeleye dönük. Yokuştan inen yeşil kâğıtlar.'],
+      [N, 'Fırın çırağının “ıslık çalarak koştu” demesi. İskele merdiveninde son kâğıt. Bir de biletin üstünde bir saat: 03.10.'],
+      [N, 'Hilmi kalemi diliyle ıslatıyor. Komiser’den görmüş. Bu semtte herkes birinden bir şey kapıyor.']],
+      ipucu: 'İz yukarıdan aşağı iner: pencere, sokak, fırın, iskele. Biletteki saat en sona kalır; vapur kimseyi beklemez.',
+      oyun: { tur: 'sira', soru: 'Hilmi’nin defterine Rüstem’in gecesini sırayla yazdır.', hata: 3,
+        kartlar: ['Rüstem pencereden yağmur borusuna iniyor', 'Arka sokakta ilk nane şekeri kâğıdını bırakıyor', 'Fırının önünden ıslık çalarak koşuyor', 'İskele merdiveninin başına son kâğıdı koyuyor', 'Saat üçü on geçe özel sefer kalkıyor'],
+        sonucMetni: { dogru: 'Hilmi sayfayı yırtmadan kopardığı gibi katlıyor. “Baba bunu iki kere okur” diyor.', yanlis: 'Hilmi’nin defterinde fırın iskeleden sonra duruyor. Hilmi bakıp başını kaşıyor. “Ters koşmuş galiba.”' } },
+      choices: [
+        { t: 'Rüstem’in gecesini doğru sıraladın.', to: 'g5sira_iyi', sonuc: 'dogru', set: 'g5_iz_sirali', adim: 'r5_kart.yol' },
+        { t: 'Gecenin sırası karıştı.', to: 'g5sira_kotu', set: 'g5_iz_karisik' }] },
+
+    g5sira_iyi: { set: 'sokak', mood: 'safak', on: [], lines: [
+      [N, 'Hilmi sayfayı göğüs cebine koyup düğmesini iliklemeye çalışıyor. Düğme yok. Kırk yıldır yok.'],
+      [N, '“Saklambaçta da böyleydi” diyor Hilmi. “Kaybolurdu ama hep aynı yoldan. Bulunmak isterdi.”']],
+      next: 'f3' },
+
+    g5sira_kotu: { set: 'sokak', mood: 'safak', on: [], lines: [
+      [N, 'Hilmi sayfaya bir ok çiziyor, sonra bir ok daha. Sayfa bir harita değil, bir yumak oldu.'],
+      [N, '“Baba okur, anlamaz, bana kızar” diyor Hilmi. “Bana kızsın. Sana kızmasın.”']],
       next: 'f3' },
 
     // ---------- Vestiyer: Saniye ----------
@@ -127,9 +182,9 @@ export const bolum5 = {
       [N, 'Bir dakika, toparla: şeker Ferit’in vapurlarından, defterden bir sayfa koparılmış, kürk her bahar havalandırılıyor. Bu kadın bir şey saklıyor ama kimden, kimin için?']],
       ipucu: 'Kırk bir yıllık bir vestiyerde her şeyin bir askısı var. Senin uzandığın şey, Saniye Hanım’ın hangi askısını boşaltacağını belirler.',
       choices: [
-        { t: 'Şekeri kâğıdıyla al: “Bunu hiç kullanmıyorsunuz. Kimin şekeri bu?”', to: 'f3r', set: 'seker_alindi', delil: 'seker_kagidi', guven: { kadir: +1 } },
-        { t: '“Defterinizi açın Saniye Hanım. Barış gecesinin sayfasını göreyim.”', to: 'f3r', set: 'defter_sayfasi', delil: 'vestiyer_defteri', guven: { sahin: +1 }, if: '!delil_vestiyer_defteri' },
-        { t: '“Kürkü giyen son kişi kimdi Saniye Hanım? Mualla Hanım’dan sonra?”', to: 'f3r', set: 'kurk_soruldu', guven: { leyla: +1 } }] },
+        { t: 'Şekeri kâğıdıyla al: “Bunu hiç kullanmıyorsunuz. Kimin şekeri bu?”', to: 'f3r', set: 'seker_alindi', adim: 'r5_kart.saniye', delil: 'seker_kagidi', guven: { kadir: +1 } },
+        { t: '“Defterinizi açın Saniye Hanım. Barış gecesinin sayfasını göreyim.”', to: 'f3r', set: 'defter_sayfasi', adim: 'r5_kart.saniye', delil: 'vestiyer_defteri', guven: { sahin: +1 }, if: '!delil_vestiyer_defteri' },
+        { t: '“Kürkü giyen son kişi kimdi Saniye Hanım? Mualla Hanım’dan sonra?”', to: 'f3r', set: 'kurk_soruldu', adim: 'r5_kart.saniye', guven: { leyla: +1 } }] },
 
     f3r: { set: 'gazino', on: ['saniye'], lines: [
       [N, 'Şekeri alıyorsun. Saniye Hanım’ın eli havada kalıyor, uzanmıyor. Kâğıtta mavi bir dümen, altında: KÖRFEZ VAPURLARI.', 'seker_alindi'],
@@ -164,9 +219,9 @@ export const bolum5 = {
       ['nejat', 'Ne yapayım ben şimdi? Ben bir gazinocuyum. Kırk yıl masa kurdum, masa topladım. Bana kimse ne yapacağımı söylemedi. Herkes ne yapmayacağımı söyledi.']],
       ipucu: 'Bu adamın elinde artık hiçbir şey yok; bir kâğıttan başka. O kâğıdı ona ne yaptırarak geri verdiğin, Nejat’ı bir tanığa, bir gözcüye ya da yalnızca rahatlamış bir adama çevirir.',
       choices: [
-        { t: 'Noter kâğıdını katlayıp cebine koy: “Bu bende kalsın Nejat. Masaya ben getireceğim.”', to: 'f4r', set: 'senet_alindi', delil: 'senet_devri', guven: { kadir: +1 } },
-        { t: '“Ferit’e git. Borcunu konuşmak istediğini söyle. Gözün kulağın ol.”', to: 'f4r', set: 'nejat_casus', guven: { sahin: +1 } },
-        { t: 'Kâğıdı ona geri ver, elini omzuna koy: “Bu gazino senin. Kâğıt ne derse desin.”', to: 'f4r', set: 'nejat_rahat', guven: { leyla: +1 } }] },
+        { t: 'Noter kâğıdını katlayıp cebine koy: “Bu bende kalsın Nejat. Masaya ben getireceğim.”', to: 'f4r', set: 'senet_alindi', adim: 'r5_kart.nejat', delil: 'senet_devri', guven: { kadir: +1 } },
+        { t: '“Ferit’e git. Borcunu konuşmak istediğini söyle. Gözün kulağın ol.”', to: 'f4r', set: 'nejat_casus', adim: 'r5_kart.nejat', guven: { sahin: +1 } },
+        { t: 'Kâğıdı ona geri ver, elini omzuna koy: “Bu gazino senin. Kâğıt ne derse desin.”', to: 'f4r', set: 'nejat_rahat', adim: 'r5_kart.nejat', guven: { leyla: +1 } }] },
 
     f4r: { set: 'mahzen', mood: 'gergin', on: ['nejat'], lines: [
       [N, 'Kâğıt cebinde. Nejat fıçıda geri yaslanıyor. “Al. Bende kalsa kaybederdim. Ben her şeyi kaybederim.”', 'senet_alindi'],
@@ -190,11 +245,42 @@ export const bolum5 = {
       ['tahsin', 'Rüstem kaybolmuş. Duydum. Kaybolmadı. Kaybettirildi. Biri bana da bir pusula yolladı bu sabah. Bir kâğıt kayık. Ağzında tek kelime: “Sus.”'],
       [N, 'Duvardaki fotoğrafta garsonların arasında, elinde tepsi, gözü ön masada on yaşında bir çocuk. Camda Tahsin’in yansıması onun üstüne biniyor. Tahsin görmüyor, sen görüyorsun.'],
       [N, 'Tahsin cebinden peçeteden bir kayık çıkarıp çuhaya koyuyor. Ferit’in kayığıyla tıpatıp aynı katlanmış.'],
-      [N, 'Senin cebindeki kayıkla da aynı. Aynı harfler, başka cümleler.', 'ferit_kayik'],
+      [N, 'Senin cebindeki kayıkla da aynı. Aynı harfler, başka cümleler.', 'ferit_kayik']],
+      next: 'g5kanit' },
+
+    // Mini oyun (kanıt): Tahsin’e eli boş gelinmez. Nane şekeri kâğıtları her yolda elde (f2).
+    g5kanit: { set: 'gazino_ust', on: ['tahsin'], lines: [
+      [N, 'Tahsin kayığı parmağının ucuyla çuhada itiyor. Sana bakmadan konuşuyor.'],
+      ['tahsin', 'Kâtibin odasına eli boş girilmez evladım. Ne getirdin? Göster, sonra konuşalım.']],
+      ipucu: 'Tahsin bir hesap değil, bir çocuk için korkuyor. Ona korktuğu şeyin izini göster.',
+      oyun: { tur: 'kanit', kim: 'tahsin', soru: 'Tahsin’e ne gösteriyorsun?', esyalar: [
+        { id: 'nane', ad: 'Nane şekeri kâğıtları', t: 'Rüstem’in yokuştan iskeleye kadar bıraktığı yeşil kâğıtlar. Cebinde, hâlâ nemli.', sonuc: 'dogru', tepki: 'Tahsin kâğıtları çuhaya tek tek diziyor, kenarlarını hizalıyor. “Saklambaç” diyor. “Bunu da ben öğrettim ona. Kâtipliğe giriş dersi.”' },
+        { id: 'senet', delil: 'senet_devri', sonuc: 'dogru', tepki: 'Tahsin noter kâğıdına bakıp gözlüğünü çıkarıyor. “Devri ben imzaladım. Bir ay önce. O gün bu adamı ilk kez yakından gördüm. Elleri çok temizdi.”' },
+        { id: 'seker', delil: 'seker_kagidi', sonuc: 'yanlis', tepki: 'Tahsin şeker kâğıdına bakıyor. “Saniye’nin şekeri. Bana vapur sorma evladım. Ben hesap tutarım, tarife değil.”' },
+        { id: 'sise', delil: 'yag_sisesi', sonuc: 'yanlis', tepki: 'Tahsin şişeye bakmıyor bile. “Bunu Komiser’e göster. Ben yakmadım dedim. Bir kere söyledim, iki kere söylersem yalan olur.”' },
+        { id: 'puro', ad: 'Yeni bir puro', t: 'Nejat’ın tezgâhından aldın. Tahsin puroyu ısırır, hiç yakmaz.', sonuc: 'komik', tepki: 'Tahsin puroyu alıp ucunu ısırıyor. “Rüşvet mi bu?” diyor. “Ucuz. Ama kabul.” Konuşmuyor yine de.' }],
+        sonucMetni: { dogru: 'Tahsin gözlüğünü masaya koyuyor. Seni bulanık görecek ama dinleyecek.', yanlis: 'Tahsin defterini bir parmak aralığı kapatıyor.', komik: 'Tahsin puroyu ısırıyor. Defter kapalı.' } },
+      choices: [
+        { t: 'Tahsin’in kapısını araladın.', to: 'g5kanit_iyi', sonuc: 'dogru', set: 'g5_tahsin_acik', adim: 'r5_kart.tahsin' },
+        { t: 'Tahsin kâtip yüzünü takındı.', to: 'g5kanit_kotu', set: 'g5_tahsin_kapali' }] },
+
+    g5kanit_iyi: { set: 'gazino_ust', on: ['tahsin'], lines: [
+      [N, 'Tahsin kâğıtların üstüne avucunu koyuyor, sıcak bir şeyi korur gibi.'],
+      ['tahsin', 'Kırk yılda bana getirilen ilk kâğıt bu. Hep ben götürdüm.']],
+      next: 'f5b' },
+
+    g5kanit_kotu: { set: 'gazino_ust', on: ['tahsin'], lines: [
+      [N, 'Tahsin purosunu ısırıyor. Sana değil, deftere bakıyor.'],
+      ['tahsin', 'Hesaba yanlış kalem yazdın evladım. Kâtip bunu affetmez. Ama silgisi de vardır.']],
+      next: 'f5b' },
+
+    f5b: { set: 'gazino_ust', on: ['tahsin'], lines: [
       ['tahsin', 'Zarfımı almıştın. Hâlâ sende mi? Belki bir gün o zarfın sana ne kadara mal olduğunu konuşuruz.', 'tahsin_oyun'],
       ['tahsin', 'Rüstem sana kasayı anlattı mı? Anlattı. Biliyorum. Rüstem her şeyi anlatır; anlatmadığı şeyi de yüzünden okursun.', 'rustem_yalniz'],
       [N, 'Tahsin gözlüğünü çıkarıp masaya koyuyor. Seni bulanık görüyor ama bakmaktan vazgeçmiyor.'],
       ['tahsin', 'Kâtip her belgenin bir suretini saklar. Bunu ağabeyim bile bilmez. Kâtiplerin kendi kasası vardır. Ambarın kasasından ne çıktıysa, bir sureti bir yerde duruyor. Belki. Belki yanmıştır.'],
+      ['tahsin', 'Rüstem’in kâğıtlarını bana sen getirdin. Bunu deftere yazdım. Suret konusunu da yazarım.', 'g5_tahsin_acik'],
+      [N, 'Tahsin bunu söylerken kalemini kapatıyor. Kapıyı araladı ama içeri seni almıyor.', 'g5_tahsin_kapali'],
       [N, 'Puronun ucunda dişlerinin izi derin ve yeni. Bu gece çok ısırmış.'],
       [N, 'Tahsin bir kapı aralıyor ama ardını söylemiyor. Ne yapıyorsun?']],
       ipucu: 'Korkan bir kâtip ya hesap verir ya hesap sorar ya da birine sığınır. Senin sesinin tonu, Tahsin’in hangi kapıyı sana açacağını ya da hangisini kapatacağını belirler.',
@@ -234,9 +320,9 @@ export const bolum5 = {
       [N, 'Leyla basamakta, babası salonun ortasında. İkisi de sana bakıyor. Ne diyorsun?']],
       ipucu: 'Bir babanın karşısında kızını savunmak, ona meydan okumak ya da ona söz vermek; üçü de aynı cümleyle başlar. Ama Şahin Reis yalnızca birini affeder, biriyle pazarlık eder, birini hiç unutmaz.',
       choices: [
-        { t: '“Leyla’yı götüremezsiniz Reis. Kendisi kalmak istiyor. Bu kez sözü o söyler.”', to: 'f6r', set: 'sahine_kafa', guven: { leyla: +1, sahin: -1 } },
-        { t: '“Söz veriyorum Reis. Bu yedi gün kızınızın tek saçına zarar gelmeyecek.”', to: 'f6r', set: 'sahine_soz', guven: { sahin: +1 } },
-        { t: 'Leyla’ya dön: “Babanla git. Yedi gün sonra masada görüşürüz.”', to: 'f6r', set: 'sahine_teslim', guven: { sahin: +1, leyla: -1 } }] },
+        { t: '“Leyla’yı götüremezsiniz Reis. Kendisi kalmak istiyor. Bu kez sözü o söyler.”', to: 'f6r', set: 'sahine_kafa', adim: 'r5_yan.sahin', guven: { leyla: +1, sahin: -1 } },
+        { t: '“Söz veriyorum Reis. Bu yedi gün kızınızın tek saçına zarar gelmeyecek.”', to: 'f6r', set: 'sahine_soz', adim: 'r5_yan.sahin', guven: { sahin: +1 } },
+        { t: 'Leyla’ya dön: “Babanla git. Yedi gün sonra masada görüşürüz.”', to: 'f6r', set: 'sahine_teslim', adim: 'r5_yan.sahin', guven: { sahin: +1, leyla: -1 } }] },
 
     f6r: { set: 'gazino', on: ['sahin', 'leyla'], lines: [
       [N, 'Adamları bir adım öne çıkıyor. Şahin Reis elini kaldırıp durduruyor. Sana, sonra kızına uzun uzun bakıyor.', 'sahine_kafa'],
@@ -252,7 +338,7 @@ export const bolum5 = {
       next: 'f6b' },
 
     // ---------- Salon, akşamüstü: Komiser Halit ----------
-    f6b: { set: 'gazino', on: ['halit', 'nejat'], lines: [
+    f6b: { set: 'gazino', on: ['halit', 'nejat'], sure: 12, lines: [
       [N, 'Akşamüstü kapı açılıyor. Fötr, kulakta kalem, koltuk altında termos: Komiser Halit.'],
       [N, 'Komiser tabureye oturup şapkasını dizine koyuyor. Nejat çay getirmeye davranıyor; Komiser termosunu gösteriyor. Kendi çayını içer.'],
       ['halit', 'İtfaiyenin ilk bulguları geldi. Resmî değil. Resmî olanı bir hafta sürer. Ama itfaiye amiri benim eski komşum. Kahvesini benim evimde içer.'],
@@ -266,9 +352,9 @@ export const bolum5 = {
       [N, 'Cebinde maça kızı, aklında sigorta etiketinin numarası, Komiser’in kalemi kâğıtta. Ne veriyorsun?']],
       ipucu: 'Bir polise verdiğin şey bir daha senin olmaz; ama başka bir kapıyı açar. Neyi verdiğin, bu yaşlı adamın hangi dosyayı açacağını belirler.',
       choices: [
-        { t: 'Sigorta etiketinin numarasını söyle: “Taşa sigorta yapılmış Komiserim. Yangından altı gün önce.”', to: 'f6c', set: 'halite_sigorta', guven: { sahin: +1 } },
-        { t: 'Maça kızını tezgâha koy: “Yirmi yıl önce yere düşen kâğıt bu muydu?”', to: 'f6c', set: 'halite_kart', guven: { kadir: -1 } },
-        { t: '“Bir şey bilmiyorum Komiserim. Bildiğim gün ilk size gelirim.”', to: 'f6c', set: 'halit_bekle', guven: { kadir: +1 } }] },
+        { t: 'Sigorta etiketinin numarasını söyle: “Taşa sigorta yapılmış Komiserim. Yangından altı gün önce.”', to: 'f6c', set: 'halite_sigorta', adim: 'r5_kart.halit', guven: { sahin: +1 } },
+        { t: 'Maça kızını tezgâha koy: “Yirmi yıl önce yere düşen kâğıt bu muydu?”', to: 'f6c', set: 'halite_kart', adim: 'r5_kart.halit', guven: { kadir: -1 } },
+        { t: '“Bir şey bilmiyorum Komiserim. Bildiğim gün ilk size gelirim.”', to: 'f6c', set: 'halit_bekle', adim: 'r5_kart.halit', varsayilan: true, guven: { kadir: +1 } }] },
 
     f6c: { set: 'gazino', on: ['halit'], lines: [
       [N, 'Komiser numarayı her rakamı iki kere kontrol ederek yazıyor. “Sigortacılar polisten hızlı koşar, paranın kokusunu alırlar. Bakarız.”', 'halite_sigorta'],
@@ -279,6 +365,39 @@ export const bolum5 = {
       [N, 'Komiser başını sallıyor: “İyi. Bilmeyen adam iyi uyur. Ama sen uyumuyorsun, gözünden belli.” Termosunu alıyor.', 'halit_bekle'],
       [N, 'Kapıda Cevdet’e bakıyor. “Yirmi yıl önce de buradaydın. Tanığım sensin aslında. Bir konuşsan.”'],
       [N, 'Cevdet konuşmuyor. Komiser çıkıyor. Kapının camı önce kızıla, sonra mora dönüyor.']],
+      next: 'g5leyla' },
+
+    // Mini oyun (sohbet): akşamüstü, Komiser gidince Leyla yazıyor.
+    g5leyla: { set: 'gazino', on: [], lines: [
+      [N, 'Komiser’in termosunun kokusu tezgâhta kalıyor. Telefonun titriyor: Leyla.']],
+      ipucu: 'Leyla bir yer soruyor. Ezanda nerede duracağı, babasıyla arasında ne kalacağını belirleyecek.',
+      oyun: { tur: 'sohbet', kim: 'leyla', soru: 'Leyla yazıyor.', akis: [
+        ['leyla', 'komiser gitti mi'],
+        ['leyla', 'yazarak soruyorum çünkü yüzüne bakınca soramıyorum. babamın kızıyım, ne yapayım'],
+        { secenek: [
+          { t: 'Gitti. Sor.', y: 1, cevap: [['leyla', 'tamam. nefes aldım. bir daha alıyorum']] },
+          { t: 'Termosunu unuttu. Dönecek.', y: 0, cevap: [['leyla', 'o termos o adamdan uzun yaşayacak']] },
+          { t: 'Leyla, yüzüme bakarak sor.', y: -1, cevap: [['leyla', 'bakamıyorum dedim ya. okumuyor musun']] }] },
+        ['leyla', 'bir şey soracağım. ezanda masada ben babamın arkasında mı duracağım, senin yanında mı'],
+        { secenek: [
+          { t: 'Benim yanımda. Racon ne derse desin.', y: 1, sonuc: 'yan', cevap: [['leyla', 'racon bunu duysa kalp krizi geçirir. tamam']] },
+          { t: 'Babanın arkasında. Ama gözün bende olsun.', y: 0, sonuc: 'goz', cevap: [['leyla', 'gözüm sende. babamın ensesi bana yetmez zaten']] },
+          { t: 'Bunu ezanda konuşuruz.', y: -1, sonuc: 'sonra', cevap: [['leyla', 'peki. ezanda. senin her şeyin ezanda']] }] },
+        ['leyla', 'akşam aşağı iniyorum. ışığı açık bırak']],
+        sonucMetni: { yan: 'Leyla bir lamba emojisi atıyor. Sonra bir tane daha.', goz: 'Leyla bir göz emojisi atıyor. Sonra bir tane daha.', sonra: 'Leyla “tamam” yazıyor. Noktası yok.' } },
+      choices: [
+        { t: 'Leyla ezanda senin yanında duracak.', to: 'g5leyla_iyi', sonuc: 'yan', set: 'g5_leyla_yan', adim: 'r5_yan.leyla' },
+        { t: 'Leyla babasının arkasında, gözü sende.', to: 'g5leyla_iyi', sonuc: 'goz', set: 'g5_leyla_goz', adim: 'r5_yan.leyla' },
+        { t: 'Cevabı ezana bıraktın.', to: 'g5leyla_kotu', set: 'g5_leyla_sonra' }] },
+
+    g5leyla_iyi: { set: 'gazino', on: ['nejat'], lines: [
+      [N, 'Telefonu cebine koyuyorsun. Nejat tezgâhın arkasından bakıyor, bir şey görmemiş gibi yapıyor.'],
+      ['nejat', 'Sahne ışığını açık bırakayım mı? Bırakayım. Bir şey sormadım. Bırakıyorum.']],
+      next: 'f7' },
+
+    g5leyla_kotu: { set: 'gazino', on: ['nejat'], lines: [
+      [N, 'Ekran kararıyor. Ezanda. Bu kelimeyi bu hafta kaç kere söyledin? Saymıyorsun. Tahsin sayardı.'],
+      ['nejat', 'Kızdı mı? Kızmıştır. Halam da kızınca “tamam” derdi. Noktasız.']],
       next: 'f7' },
 
     // ---------- Boş sahne: plak ----------
@@ -287,6 +406,9 @@ export const bolum5 = {
       [N, 'Pikabın yanında Mualla Hanım’ın plak kabı. Barış gecesi karanlıkta çalan plak.'],
       [N, 'Leyla sahnenin kenarında, ayakkabıları çıkık, bacakları sarkıyor. Plağın arka yüzüne bakıyor.', '!sahine_teslim'],
       [N, 'Leyla gitti, ama sahnenin kenarı onu bekliyor gibi. Sonra kapı açılıyor, Leyla giriyor. Yokuşu yürüyerek çıkmış. “Ayakkabılarımı unuttum” diyor. Ayakkabıları ayağında.', 'sahine_teslim'],
+      ['leyla', 'Yazdığını düşündüm. Ezanda yanında duracağım. Racon kalp krizi geçirsin.', 'g5_leyla_yan'],
+      ['leyla', 'Babamın arkasında, gözüm sende. Yazdığın gibi. Babamın ensesi bana yetmez zaten.', 'g5_leyla_goz'],
+      ['leyla', 'Ezanda konuşuruz demiştin. Ben de ezana kadar konuşmayacaktım. Bak, konuşuyorum.', 'g5_leyla_sonra'],
       [N, 'Leyla plağı ışığa tutuyor. Arka etikette el yazısıyla şarkının adı. Okuyor, yüzü kıpırdamıyor.'],
       ['leyla', '“Mavi Körfez.” Bu şarkının adı Mavi Körfez’miş. Annem söylerdi. Hep ilk dörtlüğünü. Gerisini bilmezdi. Babam ona bu şarkıyı söyleme derdi; neden, söylemezdi.'],
       [N, 'Mavi Körfez. Bir şirketin adı, sahte sözleşmenin alıcısı, yangının sahibi. Ve kırk bir yıl önce bu sahnede söylenmiş bir şarkı. Ne alaka?'],
@@ -302,9 +424,9 @@ export const bolum5 = {
       [N, 'Nakarat. Leyla’nın kolu havada, gözü sende. Nejat pikabın başında, sırtı size dönük; bilerek. Ne yapıyorsun?']],
       ipucu: 'Bir şarkı herkese başka bir şey hatırlatır. Senin ona ne yaptığın, Leyla’ya bu şarkıyı bundan sonra kimle hatırlayacağını söyler.',
       choices: [
-        { t: 'Işık çemberine gir, Leyla’nın havada kalan elini tut', to: 'f7r', set: 'dans', guven: { leyla: +1 } },
-        { t: 'Nakaratı mırıldan; kırık sesinle, Cevdet’le birlikte', to: 'f7r', set: 'sarki_soyledi', guven: { leyla: +1, kadir: -1 } },
-        { t: 'Kapıya dön, karanlık sokağa bak: “Biri dinliyor Leyla.”', to: 'f7r', set: 'kapiyi_izledi', guven: { kadir: +1, leyla: -1 } }] },
+        { t: 'Işık çemberine gir, Leyla’nın havada kalan elini tut', to: 'f7r', set: 'dans', adim: 'r5_yan.sarki', guven: { leyla: +1 } },
+        { t: 'Nakaratı mırıldan; kırık sesinle, Cevdet’le birlikte', to: 'f7r', set: 'sarki_soyledi', adim: 'r5_yan.sarki', guven: { leyla: +1, kadir: -1 } },
+        { t: 'Kapıya dön, karanlık sokağa bak: “Biri dinliyor Leyla.”', to: 'f7r', set: 'kapiyi_izledi', adim: 'r5_yan.sarki', guven: { kadir: +1, leyla: -1 } }] },
 
     f7r: { set: 'gazino', mood: 'gece', on: ['leyla'], lines: [
       [N, 'Elini tutuyorsun. Parmakları kendiliğinden yerleşiyor. Işığın çemberi küçük; ikinizden başkasına yer yok.', 'dans'],
@@ -331,15 +453,17 @@ export const bolum5 = {
       [N, 'Dün Rüstem kasayı anlatmıştı: Tahsin kâğıtları saklamış. Şimdi onları da elinden çıkarmış. Bir kâtip kâğıdı kime emanet eder?', 'rustem_yalniz'],
       [N, 'Kulağında Ferit’in sesi: babamın da böyle bir sağ kolu olsaydı. Ferit’in babası, kırk bir yıl ve bir hala.', 'ferit_ret'],
       [N, 'Leyla omzunun üstünden okuyor. “Hala. Bu şehirde herkesin bir halası var. Ama herkesin halası her şeyi bilmez.”'],
+      ['leyla', 'Nane şekerlerini topla diyor. Sabah sen Hilmi’ye yolunu baştan sona yazdırdın. Pencereden iskeleye. Bunu biliyormuş gibi yazmış.', 'g5_iz_sirali'],
+      ['leyla', 'Nane şekerlerini topla diyor. Hilmi’nin defterinde fırın iskeleden sonraydı. Rüstem ters koşmaz. Sen ters yazdın.', 'g5_iz_karisik'],
       [N, 'Kâğıdın kenarında bir leke. Kâğıt ıslanıp kurumuş, yine ıslanmış. Bir gemide yazılmış gibi.'],
       [N, 'İmzanın yanında yine o eğri dümen, biletteki gibi. Rüstem bir şeyi iki kere çizdiyse ona bakmanı istiyordur.'],
       ['leyla', 'Bunu kime göstereceksin? Kadir Baba’ya gösterirsen yeğeninin hâlâ yaşadığını bilir. Ama başkası da bilir. Kimseye göstermezsen, bu kâğıt yalnızca ikimizin olur.'],
       [N, 'Yokuşun başında bir araba farlarını yakmadan duruyor. Kâğıt elinde. Ne yapıyorsun?']],
       ipucu: 'Bir pusula yalnızca okunmaz; kime gösterildiğiyle bir mektuba ya da bir tuzağa dönüşür. Kimin bildiği, Rüstem’i kimin arayacağını ve kimin bekleyeceğini belirler.',
       choices: [
-        { t: 'Kadir Baba’ya yolla: “Yeğenin yaşıyor Baba. Sabret.”', to: 'f8r', set: 'pusula_kadir', guven: { kadir: +1 } },
-        { t: 'Pusulayı Leyla’nın avucuna kapat: “Senin elin benimkinden temiz. Sende dursun.”', to: 'f8r', set: 'pusula_leyla', guven: { leyla: +1 } },
-        { t: 'Pusulayı katla, ayakkabının içine, tabanın altına koy', to: 'f8r', set: 'pusula_sakli', guven: { sahin: +1 } }] },
+        { t: 'Kadir Baba’ya yolla: “Yeğenin yaşıyor Baba. Sabret.”', to: 'f8r', set: 'pusula_kadir', adim: 'r5_yan.pusula', guven: { kadir: +1 } },
+        { t: 'Pusulayı Leyla’nın avucuna kapat: “Senin elin benimkinden temiz. Sende dursun.”', to: 'f8r', set: 'pusula_leyla', adim: 'r5_yan.pusula', guven: { leyla: +1 } },
+        { t: 'Pusulayı katla, ayakkabının içine, tabanın altına koy', to: 'f8r', set: 'pusula_sakli', adim: 'r5_yan.pusula', guven: { sahin: +1 } }] },
 
     f8r: { set: 'sokak', mood: 'gece', on: ['leyla'], lines: [
       [N, 'Pusulayı Hilmi’ye veriyorsun. Yarım saat sonra eli boş dönüyor: “Baba okudu. Bir şey demedi. Pencereye döndü.”', 'pusula_kadir'],
@@ -351,6 +475,7 @@ export const bolum5 = {
       [N, 'Nejat ışıkları tek tek söndürüyor. Avizeyi en sona bırakıyor, bir an bakıyor, bir daha göremeyecekmiş gibi.'],
       [N, 'Gece yarısı Leyla odasına çıkıyor. Kapıda dönüp bir şey diyecek oluyor, vazgeçiyor. “İyi geceler.” İki kelime ama yirmi yılın selamından uzun.']],
       next: 'f9' },
+
 
     // ---------- Vestiyer, karanlık: bölüm sonu ----------
     f9: { set: 'gazino', mood: 'gece', on: ['saniye'], son: true, lines: [
