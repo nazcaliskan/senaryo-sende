@@ -17,8 +17,34 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum6 = {
-  start: 'f0',
+  // GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g6soguk; görev r6_arife, yan r6_yan. f4 süreli karar (varsayılan muayene_sus).
+  //   f0 “Mikrofonu sen al” -> g6sira (sıra): köy anonsunun usulü -> g6_anons_tam / g6_anons_karisik (f0b’de anılır) -> f0b
+  //   f2c -> g6ara (ara): avluda gelinlik için babaannenin yüksüğü (fesleğenin dibinde) ve fildişi kurdele (Hüsnü kova ipini uzatmış) ->
+  //     g6_yuksuk / g6_yuksuksuz (f4’teki sofrada anılır) -> f3
+  start: 'g6soguk',
+  onceki: [
+    ['Torpidoyu açıp kimliği cebine koydun. Baban uyuyordu.', 'kimlik_al'],
+    ['Baban kimliği kendi eliyle sana verdi: “Babaannem için.”', 'baba_verdi'],
+    ['Kimliğe dokunmadın. Şimdi Turan Amca’nın gömlek cebinde.', 'kimlik_birak'],
+    ['Turan Amca’nın sofrasında “Ne noteri?” diye sordun. Gülüşü dondu.', 'turan_soru'],
+    ['Kooperatif defterinin mühürlü kopyasını aldın.', 'defter_kopya'],
+    ['Meydanda tebeşirle bir ok kaldı: “NİKÂH, KOCAZEYTİN.” Turan Amca gördü.', 'g5_iz_kaldi'],
+    ['Babaannen yazdı: “Yarın öğlen köydeyim. Gelişimi herkes görsün.”']],
+  gorevler: [
+    { id: 'r6_arife', ad: 'Arife akşamı', alt: 'Babaannen öğlen traktörle geliyor. Turan Amca’nın bir planı, köyün bir meydanı var.',
+      adimlar: [{ id: 'anons', ad: 'Köyü meydana çağır' }, { id: 'karsila', ad: 'Babaanneni meydanda karşıla' }, { id: 'yuksuk', ad: 'Gelinliğin eksiklerini bul' }, { id: 'kayit', ad: 'Turan Amca’nın telefonunu kayda geçir' }, { id: 'muayene', ad: 'Sofrada babaannenin yanında dur' }], gerek: 3,
+      odul: { set: 'r6_arife', guven: { nehir: +1 }, not: 'Nehir muhtarlığın defterine bir satır yazdı: “Arife. Köy meydanda. Kimse evde kalmadı.”' } },
+    { id: 'r6_yan', ad: 'Kırk sekiz yıllık soru', yan: true, alt: 'Bir mutfak, bir lokum kutusu, bir “soğan doğradım”.',
+      adimlar: [{ id: 'baba', ad: 'Babanın yanında kal' }, { id: 'usul', ad: 'Anonsu usulüne göre yap' }], gerek: 1,
+      odul: { not: 'Babaannen dikiş makinesinin çekmecesine bir not koyacak: “Necati sordu.” Kırk sekiz yıl sonra.' } }],
   nodes: {
+    g6soguk: { set: 'bahce', mood: 'gece', soguk: true, lines: [
+      [N, 'Karanlık. Zifiri. Köyün bütün ışıkları aynı anda sönmüş.'],
+      [N, 'Biri çay bardağını deviriyor. Bir sandalye gıcırdıyor. Avlunun taşlarında hızlı bir ayak sesi.'],
+      [N, 'Bir kadın sesi: “Mum! Mum nerede?” Bir erkek sesi, kaptan sesi: “Buradayım Nebo.”'],
+      [N, 'Bu karanlıktan önce bir köy anonsu yapılacak. Arife sabahı, saat sekiz, muhtarlık.']],
+      next: 'f0' },
+
     f0: { set: 'ev', bolum: 'Bölüm 6 · Arife Akşamı', on: ['nehir', 'baris'], lines: [
       [N, 'Sabah sekiz. Muhtarlık. Bir oda, bir masa, bir bayrak, bir de duvarda köyün haritası. Masanın üstünde bir mikrofon. Mikrofonun kablosu pencereden çıkıp caminin minaresine, oradan da köyün bütün hoparlörlerine gidiyor.'],
       [N, 'Nehir planını anlatıyor. Hızlı, net, ziraat mühendisi gibi. Turan Bey meydana adam dikti. İki adam, iki sandalye, bir termos çay. Ağacın altına sandalye kurulmasın diye.'],
@@ -31,15 +57,42 @@ export const bolum6 = {
       [N, 'Efe de kapıda beliriyor, telefonu elinde. “Abi, bunu canlı yayına verelim. Kırk bin kişi izler. Köy anonsu! Kimse görmedi böyle bir şey!”']],
       ipucu: 'Anonsu kim yaparsa, köy babaanneyi onun sesiyle karşılayacak. Bu ses, bayramın geri kalanında kimin yanında kimin duracağını belirler.',
       choices: [
-        { t: '“Nehir yapsın. Köyün muhtarı o.”', to: 'f0b', set: 'anons_nehir', guven: { nehir: +1 } },
-        { t: 'Mikrofonu sen al. Babaannenin torunu olarak.', to: 'f0b', set: 'anons_sen', guven: { nebahat: +1 } },
+        { t: '“Nehir yapsın. Köyün muhtarı o.”', to: 'f0b', set: 'anons_nehir', guven: { nehir: +1 }, adim: 'r6_arife.anons' },
+        { t: 'Mikrofonu sen al. Babaannenin torunu olarak.', to: 'g6sira', set: 'anons_sen', guven: { nebahat: +1 }, adim: 'r6_arife.anons' },
         { t: '“Efe yapsın, yayında. Bütün Türkiye duysun.”', to: 'f0b', set: 'anons_efe', guven: { efe: +2, nehir: -1 } }] },
 
+    // Mini oyun (sıra): köy anonsunun usulü.
+    g6sira: { set: 'ev', on: ['nehir'], lines: [
+      ['nehir', 'Dur. Köy anonsunun bir usulü var. Önce mikrofona vurulur, en son bayram kutlanır.'],
+      ['nehir', 'Arası senin. Ama haber, duyduk duymadık demeyin’den sonra gelir. Rıfat Dede dinliyor, bil.'],
+      [N, 'Mikrofonun düğmesi kırmızı yanıyor. Kahvehanenin önünde dört ihtiyar aynı anda tavladan başını kaldırıyor.']],
+      ipucu: 'Nehir başı ve sonu söyledi. Dikkat çekmeden kimseye haber verilmez, haberden önce de kimse uyarılmaz.',
+      oyun: { tur: 'sira', soru: 'Köy anonsunu usulüne göre sırala.', hata: 2, kartlar: [
+        'Mikrofona üç kere vur.',
+        '“Kozluca halkının dikkatine!”',
+        '“Duyduk duymadık demeyin!”',
+        '“Nebahat Teyzemiz öğlen köyüne dönüyor!”',
+        '“Hayırlı bayramlar!”'] },
+      choices: [
+        { t: 'Anons usulüne göre dizildi.', to: 'g6sira_iyi', sonuc: 'dogru', set: 'g6_anons_tam', adim: 'r6_yan.usul' },
+        { t: 'Anonsun sırası karıştı.', to: 'g6sira_kotu', set: 'g6_anons_karisik' }] },
+
+    g6sira_iyi: { set: 'ev', on: ['nehir'], lines: [
+      ['nehir', 'Tamam. Köylü gibi konuşuyorsun. Şimdi titreme yeter.'],
+      [N, 'Nehir mikrofonu sana doğru iki parmak itiyor. Bir muhtar için bu bir yetki devri.']],
+      next: 'f0b' },
+
+    g6sira_kotu: { set: 'ev', on: ['nehir'], lines: [
+      ['nehir', 'Olsun. Kozluca affeder. Bir kere bir muhtar ölüm haberini düğün davetiyle karıştırmıştı. Köy yine de geldi.'],
+      [N, 'Nehir alnını ovuyor. Kırmızı düğme hâlâ yanıyor.']],
+      next: 'f0b' },
     f0b: { set: 'ev', on: ['nehir', 'efe'], lines: [
       [N, 'Nehir mikrofona eğiliyor. Önce üç kere vuruyor, tık tık tık. Köyün her yerinde hoparlörler cızırdıyor. Sonra sesi, net ve kararlı.', 'anons_nehir'],
       ['nehir', 'Kozluca halkının dikkatine! Duyduk duymadık demeyin! Nebahat Teyzemiz bugün öğlen köyüne dönüyor! Bütün köy halkı saat on ikide meydana davetlidir! Çay muhtarlıktan, lokum Nebahat Teyze’den!', 'anons_nehir'],
       [N, 'Mikrofonu alıyorsun. Elin titriyor. Hayatında hiç köy anonsu yapmadın. Tık tık tık. Hoparlörler cızırdıyor. Köpekler havlamaya başlıyor.', 'anons_sen'],
       [N, 'Sesin bütün köye yayılıyor, biraz titrek, biraz fazla yüksek. “Kozluca halkı! Ben Nebahat Hanım’ın torunuyum! Babaannem öğlen geliyor! Gelin! Lütfen! Lokum var!” Son kısım biraz yalvarır gibi çıkıyor. Ama köy buna bayılıyor.', 'anons_sen'],
+      [N, 'Ama sıra tamam: önce dikkat, sonra duyduk duymadık, sonra haber, en son bayram. Rıfat Dede kahvenin önünde başını sallıyor. Usulüne uygun.', 'g6_anons_tam'],
+      [N, 'Bayramı haberden önce kutluyorsun. Kozluca bir an şaşırıyor, sonra gülüyor. Bir amca pencereden bağırıyor: “Bir daha söyle!”', 'g6_anons_karisik'],
       [N, 'Efe mikrofona eğiliyor, telefonu öbür elinde, yayında. Önce yayına, sonra mikrofona, sonra yine yayına konuşuyor.', 'anons_efe'],
       ['efe', 'Kozluca halkı ve canlı yayındaki kırk bin takipçim! Hashtag Babaanne Firarda finale geliyor! Saat on ikide meydanda! Gelemeyen yayından izlesin! Takip etmeyi unutmayın!', 'anons_efe'],
       [N, 'Köyün hoparlörlerinden “takip etmeyi unutmayın” cümlesi yankılanıyor. Kahvehanedeki amcalar birbirine bakıyor. Bir tanesi “Neyi takip edeceğiz?” diye soruyor. Nehir elini alnına koyuyor.', 'anons_efe'],
@@ -76,8 +129,8 @@ export const bolum6 = {
       [N, 'Ve babaannen sana bakıyor. Kalabalığın içinde seni buluyor. Gözlerinde bir şey var. Bir soru. Yanıma gelecek misin?']],
       ipucu: 'Bütün köy bakıyor. Babaanneye nasıl yaklaştığın, köyün senin hangi tarafta durduğunu nasıl hatırlayacağını belirler.',
       choices: [
-        { t: 'Kalabalığı yar, babaannene koş, sarıl. Herkesin önünde.', to: 'f1b', set: 'karsila_sarul', guven: { nebahat: +1 } },
-        { t: 'Babanın yanına git, onu da al, birlikte yaklaşın.', to: 'f1b', set: 'karsila_baba', guven: { baba: +1, nebahat: +1 } },
+        { t: 'Kalabalığı yar, babaannene koş, sarıl. Herkesin önünde.', to: 'f1b', set: 'karsila_sarul', guven: { nebahat: +1 }, adim: 'r6_arife.karsila' },
+        { t: 'Babanın yanına git, onu da al, birlikte yaklaşın.', to: 'f1b', set: 'karsila_baba', guven: { baba: +1, nebahat: +1 }, adim: 'r6_arife.karsila' },
         { t: 'Yerinden kıpırdama. Efe’nin telefonunu al, her şeyi kaydet.', to: 'f1b', set: 'karsila_cek', guven: { efe: +1 } }] },
 
     f1b: { set: 'sokak', on: ['nebahat', 'husnu', 'baba'], lines: [
@@ -139,7 +192,7 @@ export const bolum6 = {
       [N, 'İkisi bir şey konuşacak. Kırk sekiz yıllık bir şey. Mutfaktaki gece yarısı, lokum kutusu, “soğan doğradım”. Bu konuşma burada olacak. Ama sen burada olmalı mısın?']],
       ipucu: 'Bazı konuşmalar tanık ister, bazıları yalnızlık. Bir de bazıları, ortaya çıkması gereken birini.',
       choices: [
-        { t: 'Kal. Babanın yanında dur. Elini omzuna koy.', to: 'f2b', set: 'ev_kal', guven: { baba: +1 } },
+        { t: 'Kal. Babanın yanında dur. Elini omzuna koy.', to: 'f2b', set: 'ev_kal', guven: { baba: +1 }, adim: 'r6_yan.baba' },
         { t: '“Ben avluya çıkıyorum, kuyuya yardım edeceğim.” Onları yalnız bırak.', to: 'f2b', set: 'ev_cik', guven: { nebahat: +1, baba: +1 } },
         { t: '“Turan Amca’yı da çağırayım mı? O da babaannemin oğlu.”', to: 'f2b', set: 'ev_turan', guven: { nebahat: -1 } }] },
 
@@ -174,8 +227,34 @@ export const bolum6 = {
       [N, 'Babaannen iğneleri ağzından tek tek çıkarıyor. Bir, iki, üç. Sonra aynaya bakıyor. Odanın köşesindeki eski, lekeli, çerçevesi oyulmuş ayna. Kendine bakıyor. Uzun.'],
       ['nebahat', 'Kırk yıl makinenin başında oturdum. Ne diktiğimi biliyordum, ne yaşadığımı bilmiyordum. Şimdi biliyorum. Mutlu muyum? Korkuyorum. Mutluluk böyle bir şeymiş galiba.'],
       [N, 'Annen ağlıyor. Gönül Hala ağlıyor. Sen kapının eşiğinde, ağlamamaya çalışıyorsun. Babaannen size bakıp kahkahayı basıyor. “Ne bu, cenaze mi?” diyor. “Düğün bu. Gülün biraz.”']],
+      next: 'g6ara' },
+
+    // Mini oyun (ara): avluda gelinliğin eksikleri.
+    g6ara: { set: 'bahce', lines: [
+      [N, 'Babaannen gelinliğin yakasına bakıyor, ağzında iğneler. “Yüksüğüm nerede?” diyor. “Bir de kurdelem. Fildişi olan.”'],
+      [N, 'Avluya çıkıyorsun. Kuyunun başında Hüsnü Kaptan kovayla uğraşıyor. Akşam olmadan bul.']],
+      ipucu: 'Bir terzi yüksüğünü sık suladığı yerde unutur. Bir kaptan ise ipi kısa gelince eline geçen ilk şeyi bağlar.',
+      oyun: { tur: 'ara', soru: 'Gelinlik için yüksüğü ve kurdeleyi bul.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'sol_saksi', ad: 'Soldaki saksı', t: 'Fesleğenin dibinde gümüş bir yüksük. Babaannenin. Kırk yıllık, ucu ezik.' },
+          { yer: 'kapi', ad: 'Kapı', t: 'Kapının tokmağına fildişi bir kurdele düğümlenmiş. Ucunda kova ipi. Hüsnü Kaptan ipi bununla uzatmış.' },
+          { yer: 'sag_saksi', ad: 'Sağdaki saksı', bos: true, t: 'Saksıda bir domates fidesi. Kazığında bir etiket: “Turan’ın. Dokunma.” Mürekkep kırk yıllık.' },
+          { yer: 'sol_tarh', ad: 'Çiçek tarhı', bos: true, t: 'Tarhta bir kaplumbağa. Seni görünce kafasını içeri çekiyor. Bu köyde herkes bir şey saklıyor.' },
+          { yer: 'yol', ad: 'Çakıllı yol', bos: true, t: 'Çakılların arasında bir lokum, şekeri erimiş. Rıfat Dede’nin cebinden düşmüş olmalı.' }],
+        sonucMetni: { tamam: 'Yüksük avucunda, kurdele elinde. Hüsnü Kaptan kovanın ipine bakıp utanıyor.', eksik: 'Akşam ezanı okunuyor. Yüksük de kurdele de bir yerde. Babaannen seslenmiyor.' } },
+      choices: [
+        { t: 'Yüksüğü ve kurdeleyi buldun.', to: 'g6ara_iyi', sonuc: 'tamam', set: 'g6_yuksuk', adim: 'r6_arife.yuksuk' },
+        { t: 'Gelinliğin eksikleri bulunamadı.', to: 'g6ara_kotu', set: 'g6_yuksuksuz' }] },
+
+    g6ara_iyi: { set: 'bahce', on: ['husnu'], lines: [
+      ['husnu', 'Kurdeleyi ben aldım. İp kısaydı. Denizde ip kısaysa eline ne geçerse bağlarsın. Nebo’ya söyleme.'],
+      [N, 'Hüsnü Kaptan kurdeleyi çözüp avucuna koyuyor. Kova kuyuya bir daha düşüyor. Kimse kızmıyor.']],
       next: 'f3' },
 
+    g6ara_kotu: { set: 'bahce', on: ['husnu'], lines: [
+      ['husnu', 'Bir şey mi arıyorsun? Ben de kovayı arıyorum. Kuyu her şeyi yutuyor bu köyde.'],
+      [N, 'Kapının tokmağında fildişi bir şey sallanıyor. Bakmıyorsun. Akşam oluyor.']],
+      next: 'f3' },
     f3: { set: 'kafe', on: ['turan', 'husnu', 'haluk'], lines: [
       [N, 'Köy kahvehanesi. Duvarda bir televizyon, bir saat, bir takvim. Masalarda okey, tavla, iskambil. Duman, çay, çekirdek kabuğu. Arife akşamı, bütün köyün erkekleri burada.'],
       [N, 'Hüsnü Kaptan bir masada okey oynuyor, köyün üç amcasıyla. İlk elden kazanıyor. Amcalar şaşkın. Hüsnü “kırk yıl vapurda tayfalarla oynadım” diyor. Amcalar ikinci eli ciddiye alıyor.'],
@@ -188,9 +267,9 @@ export const bolum6 = {
       [N, 'Elinde telefonun var. Kayıt tuşu bir parmak uzakta. Turan Amca sigarasını içiyor, henüz içeri dönmedi. Belki bir telefon daha açacak. Belki dönüp seni görecek.']],
       ipucu: 'Duyduğun şey bir sırrın ucu. Onu tutmanın üç yolu var: kaydetmek, yüzleşmek ya da güvendiğin birine taşımak.',
       choices: [
-        { t: 'Kayıt tuşuna bas. Bir telefon daha açarsa her şeyi al.', to: 'f3b', set: 'kayit_al' },
+        { t: 'Kayıt tuşuna bas. Bir telefon daha açarsa her şeyi al.', to: 'f3b', set: 'kayit_al', adim: 'r6_arife.kayit' },
         { t: 'Kapıyı aç, avluya çık. “Amca, ne icrası?”', to: 'f3b', set: 'kayit_yuz', guven: { baba: -1 } },
-        { t: 'Sessizce geri çekil. Nehir’e her şeyi yaz.', to: 'f3b', set: 'kayit_nehir', guven: { nehir: +1 } }] },
+        { t: 'Sessizce geri çekil. Nehir’e her şeyi yaz.', to: 'f3b', set: 'kayit_nehir', guven: { nehir: +1 }, adim: 'r6_arife.kayit' }] },
 
     f3b: { set: 'kafe', on: ['turan', 'baris'], lines: [
       [N, 'Kayıt tuşuna basıyorsun. Turan Amca sigarasını bitirip bir telefon daha açıyor. Bu sefer biri onu arıyor. Turan Amca kısa konuşuyor: “Evet. Ağacın altına bir şey kurulmayacak. Sabah sandalyeleri yine toplayın. Doktor da gelecek. Sinan halleder.”', 'kayit_al'],
@@ -235,9 +314,11 @@ export const bolum6 = {
       [N, 'Gönül Hala avlunun öbür ucuna bakıyor. Haluk Bey masaları düzeltiyor, cetvelle ölçer gibi. Gönül Hala bir an ona bakıyor. Sonra saçını düzeltiyor. Sonra bir sandalye kapıp Haluk Bey’in yanına gidiyor. “Bu masa eğri” diyor. Haluk Bey “biliyorum” diyor. “Bir buçuk santim.”']],
       next: 'f4' },
 
-    f4: { set: 'bahce', mood: 'gece', on: ['nebahat', 'turan', 'gonul', 'baba'], lines: [
+    f4: { set: 'bahce', mood: 'gece', on: ['nebahat', 'turan', 'gonul', 'baba'], sure: 10, lines: [
       [N, 'Babaannenin avlusu. Asma, iki ceviz ağacı, bir uzun masa. Masa üç masanın birleşmesiyle yapılmış, üstünde üç farklı örtü. Lambalar asmanın dallarına asılmış, sarı sarı yanıyor.'],
       [N, 'Masada herkes var. Babaannen başta. Sağında Hüsnü Kaptan. Solunda baban. Sonra annen, Gönül Hala, Efe, Barış, Haluk Bey. Masanın öbür başında Turan Amca. Arife sofrası. İki aile, bir masa, on bir kişi.'],
+      [N, 'Babaannenin parmağında gümüş yüksük, gelinliğin yakasında fildişi kurdele. Bu akşam bile dikiş bitmiyor.', 'g6_yuksuk'],
+      [N, 'Babaannen kurdelesiz yakayı iki parmağıyla tutuyor. “Teyelli kalsın” diyor. “Teyel de bir sözdür.”', 'g6_yuksuksuz'],
       [N, 'Yemekler: annenin sarmaları, Haluk Bey’in Cunda’dan getirdiği balık, babaannenin eliyle yaptığı keşkek, Turan Amca’nın Turanoil’i. Turanoil şişesi masanın ortasında, Turan Amca’nın gülen fotoğrafı herkese bakıyor.'],
       [N, 'Yemek bitiyor. Çaylar geliyor. Ve Gönül Hala boğazını temizliyor. Herkes Gönül Hala’nın boğaz temizlemesinin ne demek olduğunu bilir.'],
       ['gonul', 'Anne. Sana bir şey söyleyeceğim. Kızma. Ben seni seviyorum. Ama yetmiş dokuz yaşındasın. Bir hafta önce Bakırköy’deydin, şimdi bir adamla evleniyorsun. Bu kararı... sağlıklı mı veriyorsun?'],
@@ -249,9 +330,9 @@ export const bolum6 = {
       [N, 'Babaannen bir şey söylemeden önce sana bakıyor. Bir şey diyecek misin, merak ediyor. Bu masada kim kimin yanında, şimdi belli olacak.']],
       ipucu: 'Doktor muayenesi bir tuzak olabilir, bir fırsat da olabilir. Senin sesin, babaannenin buna nasıl cevap vereceğini değiştirecek.',
       choices: [
-        { t: '“Babaannemin aklı hepimizden yerinde. Muayeneye gerek yok.”', to: 'f4b', set: 'muayene_karsi', guven: { nebahat: +1 } },
-        { t: 'Bir şey deme. Babaannen ne diyecek, dinle.', to: 'f4b', set: 'muayene_sus' },
-        { t: '“Olsun. Gitsin muayeneye. Tavlada beni yendi, doktoru da yener. Herkes görsün.”', to: 'f4b', set: 'muayene_destek', guven: { nebahat: +1, baba: +1 } }] },
+        { t: '“Babaannemin aklı hepimizden yerinde. Muayeneye gerek yok.”', to: 'f4b', set: 'muayene_karsi', guven: { nebahat: +1 }, adim: 'r6_arife.muayene' },
+        { t: 'Bir şey deme. Babaannen ne diyecek, dinle.', to: 'f4b', set: 'muayene_sus', varsayilan: true },
+        { t: '“Olsun. Gitsin muayeneye. Tavlada beni yendi, doktoru da yener. Herkes görsün.”', to: 'f4b', set: 'muayene_destek', guven: { nebahat: +1, baba: +1 }, adim: 'r6_arife.muayene' }] },
 
     f4b: { set: 'bahce', mood: 'gece', on: ['nebahat', 'turan', 'husnu', 'gonul'], lines: [
       [N, 'Turan Amca sana dönüyor. Gülümsemesi var ama gözleri gülmüyor. “Tabii yeğenim, tabii. Ama sağlık işi şakaya gelmez.”', 'muayene_karsi'],

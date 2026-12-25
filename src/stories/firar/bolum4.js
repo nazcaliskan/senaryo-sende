@@ -17,8 +17,32 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum4 = {
-  start: 'd0',
+  // GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g4soguk; görev r4_cunda, yan r4_yan. d6 süreli karar (varsayılan yorum_kalsin).
+  //   d4e -> g4sohbet (sohbet): babaanne Kozluca yolundan yazıyor -> g4_babaanne_soz / g4_babaanne_kus (d7’de anılır) -> d5
+  //   d6c -> g4ara (ara): gece Hüsnü’nün odası; perdede “14 Mart” etiketli kuru papatya, şapkanın astarında lila bir düğme -> g4_papatya / g4_papatya_yok (d7’de) -> d7
+  start: 'g4soguk',
+  onceki: [
+    ['Gece motelin bahçesine babanı da götürdün. Babaannen oradaydı.', 'gece_baba'],
+    ['Hüsnü Kaptan’la tavla oynadın ve onu yendin.', 'tavla_yen'],
+    ['1965’ten kalma mektubu okumadın. Babaanneye bıraktın.', 'mektup_okuma'],
+    ['Kahvaltıda yakalanınca her şeyi itiraf ettin.', 'sabah_itiraf'],
+    ['Gönül Hala avukat aradı. Vasiliğe karşı çıktın.', 'vasi_karsi'],
+    ['Cunda’ya geldiniz. Mavi panjurlu ev kilitli. Kapıda Hüsnü Kaptan’ın oğlu.']],
+  gorevler: [
+    { id: 'r4_cunda', ad: 'Cunda’da iz sür', alt: 'Ev kilitli, kaçaklar yok, iki aile kapıda. Bir muhtar telefonda kimlik istiyor.',
+      adimlar: [{ id: 'kavga', ad: 'Kapıdaki kavgayı bitir' }, { id: 'nehir', ad: 'Muhtar Nehir’e söz ver' }, { id: 'turan', ad: 'Turan Amca’ya haber sızdırma' }, { id: 'yorum', ad: 'Yayındaki Kozluca yorumunu sil' }, { id: 'oda', ad: 'Kaptanın odasında izi bul' }], gerek: 3,
+      odul: { set: 'r4_cunda', guven: { nebahat: +1 }, not: 'Rıfat Ağabey yarın sabah iskeleye bir papatya bırakacak. On dört Mart değil ama olsun.' } },
+    { id: 'r4_yan', ad: 'Kimse yalnız kalmasın', yan: true, alt: 'Efe’nin bir sırrı, Barış’ın bir iskelesi, babaannenin bir yolu var.',
+      adimlar: [{ id: 'efe', ad: 'Efe’nin sırrını taşı' }, { id: 'baris', ad: 'Gün batımında Barış’ın yanında kal' }, { id: 'babaanne', ad: 'Babaanneye moral ver' }], gerek: 2,
+      odul: { not: 'Efe yayının sonunda bir şey yazacak: “Bugünlük bu kadar. Ailemle yemekteyim.” On iki bin kişi bunu da beğenecek.' } }],
   nodes: {
+    g4soguk: { set: 'kafe', mood: 'gece', soguk: true, lines: [
+      [N, 'Gece, iskelenin üstünde bir balıkçı. Bir telefonda bir yayın: on iki bin kişi.'],
+      [N, 'Bir yorum düşüyor: “Muhtar bugün Kocazeytin’in altına sandalye diziyordu. Düğün mü var?”'],
+      [N, 'Üç beğeni. Dört. Beş. On yedi yaşında bir parmak ekranın üstünde, havada.'],
+      [N, 'Bu yorumdan önce iki yetişkin kırk saniye bağıracak. Cunda, öğlen.']],
+      next: 'd0' },
+
     d0: { set: 'sokak', bolum: 'Bölüm 4 · Cunda’da Kimse Yok', on: ['haluk', 'gonul', 'baris'], lines: [
       [N, 'Kırk saniye. Haluk Bey ile Gönül Hala’nın birbirine bağırmaya başlaması tam kırk saniye sürüyor. Efe kronometre tutuyor, yayında.'],
       [N, 'Haluk Bey takım elbiseli, kravatlı, ağustosun sonunda, Cunda’da. Elli yedi yaşında, saçları jöleli, saatini sık sık kontrol eden bir adam. Bir sigorta şirketinde bölge müdürüymüş. Belli.'],
@@ -34,8 +58,8 @@ export const bolum4 = {
       [N, 'Telefonun cebinde bir şey hatırlatıyor: babaannenin mesajı. “Hüsnü, evin anahtarını aldığı yerde bir şey unuttu.” Ve evin yan tarafında, begonvillerin arasından, iskeleye inen dar bir sokak.']],
       ipucu: 'Bu kavgayı durdurmak, seçmek ya da fırsat bilmek. Hangisini yaparsan yap, iki ailenin seni nasıl göreceği değişecek.',
       choices: [
-        { t: 'Gönül Hala’nın yanında dur: “Babaanneme ‘o kadın’ deme Haluk Bey.”', to: 'd0b', set: 'kavga_gonul', guven: { baris: -1 } },
-        { t: '“Bir dakika! İkiniz de aynı şeyi istiyorsunuz. Düğün olmasın. Neden kavga ediyorsunuz?”', to: 'd0b', set: 'kavga_ara', guven: { baba: +1, baris: +1 } },
+        { t: 'Gönül Hala’nın yanında dur: “Babaanneme ‘o kadın’ deme Haluk Bey.”', to: 'd0b', set: 'kavga_gonul', guven: { baris: -1 }, adim: 'r4_cunda.kavga' },
+        { t: '“Bir dakika! İkiniz de aynı şeyi istiyorsunuz. Düğün olmasın. Neden kavga ediyorsunuz?”', to: 'd0b', set: 'kavga_ara', guven: { baba: +1, baris: +1 }, adim: 'r4_cunda.kavga' },
         { t: 'Barış’ın kolundan tut, sessizce sokaktan aşağı süzül. Anahtarın yerini bul.', to: 'd0b', set: 'kavga_kac', guven: { baris: +1 } }] },
 
     d0b: { set: 'sokak', on: ['haluk', 'gonul', 'baris'], lines: [
@@ -128,9 +152,9 @@ export const bolum4 = {
       [N, 'Karşı tarafta bir saniye sessizlik. Bir de bir horoz. Köyde horozlar öğlen de öter.']],
       ipucu: 'Nehir’e verdiğin cevap, babanın torpidosunu ve bir sonraki gün kimin kime güveneceğini belirler.',
       choices: [
-        { t: '“Getireceğim. Bir yolunu bulurum.”', to: 'd3b', set: 'nehir_evet', guven: { nehir: +1, nebahat: +1 } },
+        { t: '“Getireceğim. Bir yolunu bulurum.”', to: 'd3b', set: 'nehir_evet', guven: { nehir: +1, nebahat: +1 }, adim: 'r4_cunda.nehir' },
         { t: '“Babamın torpidosunu karıştıramam. Bu bizim aile meselemiz.”', to: 'd3b', set: 'nehir_hayir', guven: { nehir: -1, baba: +1 } },
-        { t: '“Getiririm. Ama önce bana Turan Amca’nın rakamlarını anlatacaksınız.”', to: 'd3b', set: 'nehir_pazarlik', guven: { nehir: +1 } }] },
+        { t: '“Getiririm. Ama önce bana Turan Amca’nın rakamlarını anlatacaksınız.”', to: 'd3b', set: 'nehir_pazarlik', guven: { nehir: +1 }, adim: 'r4_cunda.nehir' }] },
 
     d3b: { set: 'kafe', on: ['nehir', 'baris'], lines: [
       ['nehir', 'Biliyordum. Nebahat Hanım “o getirir” dedi. “Tavlada bile hile yapmaz ama kimlik çalar.” Bilmem ne demek istedi.', 'nehir_evet'],
@@ -169,9 +193,9 @@ export const bolum4 = {
       [N, 'Gönül Hala’nın parmağı ekranın üstünde, havada. Efe yayında, Haluk Bey sarma çiğniyor, annen bekliyor. Sen de bir adım uzaktasın.']],
       ipucu: 'Bu telefon açılırsa Turan Amca oyuna erken girer. Açılmazsa sen de bir şey saklamış olursun.',
       choices: [
-        { t: 'Telefonu nazikçe elinden al: “Hala, şimdi değil. Önce babaannemle konuşalım.”', to: 'd4b', set: 'turan_engel', guven: { nebahat: +1 } },
+        { t: 'Telefonu nazikçe elinden al: “Hala, şimdi değil. Önce babaannemle konuşalım.”', to: 'd4b', set: 'turan_engel', guven: { nebahat: +1 }, adim: 'r4_cunda.turan' },
         { t: 'Bırak arasın. Turan Amca sonuçta babaannenin oğlu.', to: 'd4b', set: 'turan_birak', guven: { baba: +1 } },
-        { t: 'Önce sen ara Turan Amca’yı: “Amca, biz Ayvalık’ta tatil yapıyoruz, köye yarın akşam geliriz.”', to: 'd4b', set: 'turan_once' }] },
+        { t: 'Önce sen ara Turan Amca’yı: “Amca, biz Ayvalık’ta tatil yapıyoruz, köye yarın akşam geliriz.”', to: 'd4b', set: 'turan_once', adim: 'r4_cunda.turan' }] },
 
     d4b: { set: 'sokak', on: ['gonul', 'haluk', 'efe'], lines: [
       [N, 'Telefonu yavaşça Gönül Hala’nın elinden alıyorsun. Gönül Hala bir an şaşırıyor, sonra kızıyor, sonra bir şey görüyor gözlerinde. Ne görüyor, bilmiyorsun. Ama telefonu geri istemiyor.', 'turan_engel'],
@@ -199,9 +223,9 @@ export const bolum4 = {
       [N, 'Uzaktan Gönül Hala’nın sesi: “Efe! Neredesin? Sarma soğuyor!” Efe irkiliyor, telefonu kapatıyor. Sana bakıyor, bir cevap bekliyor.']],
       ipucu: 'Efe sana ilk defa bir sır verdi. Onu nasıl tutacağın, Efe’nin bu bayram kime güveneceğini belirler.',
       choices: [
-        { t: '“Kimseye söylemem. Ama babana bir gün sen yaz. Sadece bir kelime.”', to: 'd4d', set: 'efe_baba_yaz', guven: { efe: +2 } },
+        { t: '“Kimseye söylemem. Ama babana bir gün sen yaz. Sadece bir kelime.”', to: 'd4d', set: 'efe_baba_yaz', guven: { efe: +2 }, adim: 'r4_yan.efe' },
         { t: '“Annene söylemelisin Efe. Bunu tek başına taşıma.”', to: 'd4d', set: 'efe_anneye', guven: { efe: -1 } },
-        { t: 'Bir şey deme. Omzuna kolunu at, birlikte sarmaya yürü.', to: 'd4d', set: 'efe_sessiz', guven: { efe: +1 } }] },
+        { t: 'Bir şey deme. Omzuna kolunu at, birlikte sarmaya yürü.', to: 'd4d', set: 'efe_sessiz', guven: { efe: +1 }, adim: 'r4_yan.efe' }] },
 
     d4d: { set: 'sokak', on: ['efe', 'baris'], lines: [
       [N, 'Efe bir an duruyor. Sonra telefonu açıyor. Babasının son yorumunun altına bir şey yazıyor, siliyor, yazıyor. Sonunda tek kelime gönderiyor: “Tamam.”', 'efe_baba_yaz'],
@@ -226,8 +250,37 @@ export const bolum4 = {
       [N, 'Altıncı madde, en son, mürekkebi taze: “Torununa teşekkür et. Facebook’u o açtı.” Annen sana bakıyor. Kapı eşiğinde duruyorsun. Gönül Hala defteri kapatıyor, hızlıca, suçüstü yakalanmış iki kız gibi.'],
       ['anne', 'Biz bir şey görmedik. Tencere taşıyor.'],
       [N, 'Tencere taşmıyor. Annen yine de koşuyor. Gönül Hala defteri dolabın üstüne geri koyuyor, tam aynı açıyla, tozun izine göre. Terzinin kızı. Sonra sana dönüyor, fısıldıyor, Gönül Hala fısıltısıyla: “Bu adam annemi gerçekten seviyor galiba. Altı madde. Kenan bana bir madde bile yazmadı on dokuz yılda.”']],
+      next: 'g4sohbet' },
+
+    // Mini oyun (sohbet): mutfaktan çıkarken babaanne Kozluca yolundan yazıyor.
+    g4sohbet: { set: 'ev', lines: [
+      [N, 'Mutfaktan çıkarken telefonun titriyor. Babaannen. Babaannen yazarken noktalama kullanmaz, ünlem kullanır. Bugün ikisi de yok.']],
+      ipucu: 'Babaannen kötü haberi sevmez ama yalanı hiç sevmez. Ona ne verirsen, yarın Kozluca’ya o moralle girer.',
+      oyun: { tur: 'sohbet', kim: 'nebahat', soru: 'Babaannen yoldan yazıyor.', akis: [
+        ['nebahat', 'ben iyiyim. hüsnü traktör sürüyo ben arkada üzüm yiyorum'],
+        ['nebahat', 'kimliği getirdin mi'],
+        { secenek: [
+          { t: 'Getireceğim babaanne. Bir yolunu bulacağım.', y: 1, cevap: [['nebahat', 'bilirim. sen babanın torpidosunu benden iyi bilirsin']] },
+          { t: 'Babaanne, neredesiniz tam olarak?', y: 0, cevap: [['nebahat', 'söylemem. turan duyar. telefonların gözü var']] },
+          { t: 'Babaanne, bu çok çılgınca.', y: -1, cevap: [['nebahat', 'seksen yaşında çılgınlık yapmayacağım da ne zaman yapacağım']] }] },
+        ['nebahat', 'haluk geldi mi. hüsnü oğlundan korkuyor. ben korkmuyorum'],
+        { secenek: [
+          { t: 'Haluk Bey annemin sarmasını yedi. Yumuşadı.', y: 1, sonuc: 'soz', cevap: [['nebahat', 'o sarmayla savaş biter. annene selam söyle']] },
+          { t: 'Haluk Bey evi satacakmış. Borcu var.', y: -1, sonuc: 'kus', cevap: [['nebahat', 'hüsnüye söylemeyeceğim. bu gece değil']] }] }],
+        sonucMetni: { soz: 'Babaannen bir üzüm salkımı fotoğrafı atıyor. Arkada bir traktör tekerleği.', kus: 'Babaannen çevrimdışı. Traktör sesi kesilmiş olmalı.' } },
+      choices: [
+        { t: 'Babaanneye moral verdin.', to: 'g4sohbet_iyi', sonuc: 'soz', set: 'g4_babaanne_soz', guven: { nebahat: +1 }, adim: 'r4_yan.babaanne' },
+        { t: 'Babaanneye kötü haberi verdin.', to: 'g4sohbet_kotu', set: 'g4_babaanne_kus' }] },
+
+    g4sohbet_iyi: { set: 'ev', on: ['anne'], lines: [
+      [N, 'Mesajı annene gösteriyorsun. Annen ekrana bakıp tenceresinin kapağını kapatıyor.'],
+      ['anne', 'Selam söylemiş. Seksen yaşında kaçan kadın bana selam söylüyor. Sarma tutar bunu.']],
       next: 'd5' },
 
+    g4sohbet_kotu: { set: 'ev', lines: [
+      [N, 'Telefonu cebine koyuyorsun. Babaannen bir daha yazmıyor.'],
+      [N, 'Mutfakta annen tencerenin kapağını kaldırıyor, kapatıyor. Sarma her derdi çözmüyor.']],
+      next: 'd5' },
     d5: { set: 'iskele', mood: 'safak', on: ['baris'], lines: [
       [N, 'Cunda iskelesi. Taşlar güneşten hâlâ sıcak. Balıkçı kayıkları sallanıyor, ipleri gıcırdıyor. Uzakta bir vapur, Midilli’ye gidiyor ya da dönüyor.'],
       [N, 'Barış iskelenin ucuna oturuyor, ayaklarını sallandırıyor. Ütülü pantolonu, temiz ayakkabıları, denizin üstünde sallanıyor. Bir an kabin memuru değil. Sadece bir torun.'],
@@ -239,8 +292,8 @@ export const bolum4 = {
       [N, 'Telefonun cebinde bir kere titriyor. Muhtar Nehir’den bir mesaj olabilir. Babaanneden olabilir. Bakmıyorsun. Ya da bakıyorsun.']],
       ipucu: 'Gün batımında söylenen sözler unutulmaz. Barış’la aranda ne kuracağına sen karar veriyorsun.',
       choices: [
-        { t: '“Limanım şu an bu iskele galiba. Yanında.”', to: 'd5b', set: 'gunbatimi_flort', guven: { baris: +2 } },
-        { t: '“Benim limanım bir minibüs. Adı Bozkurt. Halısı bile var.”', to: 'd5b', set: 'gunbatimi_dost', guven: { baris: +1 } },
+        { t: '“Limanım şu an bu iskele galiba. Yanında.”', to: 'd5b', set: 'gunbatimi_flort', guven: { baris: +2 }, adim: 'r4_yan.baris' },
+        { t: '“Benim limanım bir minibüs. Adı Bozkurt. Halısı bile var.”', to: 'd5b', set: 'gunbatimi_dost', guven: { baris: +1 }, adim: 'r4_yan.baris' },
         { t: 'Telefona bak. Mesaj Nehir’den: “Yarın akşam. Kooperatifin önünde bekliyorum.” Barış’a “Pardon, iş” de.', to: 'd5b', set: 'gunbatimi_yalniz', guven: { baris: -1, nehir: +1 } }] },
 
     d5b: { set: 'iskele', mood: 'safak', on: ['baris'], lines: [
@@ -270,7 +323,7 @@ export const bolum4 = {
       [N, 'Gönül Hala fotoğrafa bakıyor. Uzun. Sonra kendi telefonunu çıkarıyor, babaannenin bir fotoğrafını gösteriyor: Nebahat, kırk yaşında, dikiş makinesinin başında, ağzında toplu iğneler. İki fotoğraf, iki telefon, bir masa. Garson rakıları getiriyor.']],
       next: 'd6' },
 
-    d6: { set: 'kafe', mood: 'gece', on: ['haluk', 'baba', 'gonul', 'efe'], lines: [
+    d6: { set: 'kafe', mood: 'gece', on: ['haluk', 'baba', 'gonul', 'efe'], sure: 8, lines: [
       [N, 'Balıkçı. İskelenin üstünde, denize sıfır. Masada rakı, meze, ızgara levrek, bir de annenin getirdiği sarmalar. Garson sarmalara bakıp bir şey demiyor. Ayvalık’ta her şeyi görmüşler.'],
       [N, 'İki aile tek masada. Haluk Bey babanın karşısında. İkisi de elli yaşın üstünde, ikisi de bıyıklı ya da bıyıksız ama aynı kaşlarla, ikisi de annesi ya da babası tarafından terk edilmiş.'],
       ['haluk', 'Benim babam hiç kural tanımazdı. Fırtınada vapuru çıkarırdı. Annem ağlardı. Ben ağlardım. O gülerdi.'],
@@ -283,8 +336,8 @@ export const bolum4 = {
       [N, 'Efe sana bakıyor, parmağı ekranın üstünde. Yorumu silebilir, kullanıcıyı engelleyebilir. Ya da bırakır, yorum diğerlerinin arasında kaybolur. Belki.']],
       ipucu: 'Bir yorum, bir köyün adı. Silinirse sır biraz daha yaşar. Kalırsa birileri onu okur.',
       choices: [
-        { t: '“Sil Efe. Hemen. Kimse görmeden.”', to: 'd6b', set: 'yorum_sil', guven: { efe: +1, nebahat: +1 } },
-        { t: '“Bırak. On iki bin yorumun arasında kimse görmez.”', to: 'd6b', set: 'yorum_kalsin' }] },
+        { t: '“Sil Efe. Hemen. Kimse görmeden.”', to: 'd6b', set: 'yorum_sil', guven: { efe: +1, nebahat: +1 }, adim: 'r4_cunda.yorum' },
+        { t: '“Bırak. On iki bin yorumun arasında kimse görmez.”', to: 'd6b', set: 'yorum_kalsin', varsayilan: true }] },
 
     d6b: { set: 'kafe', mood: 'gece', on: ['efe', 'gonul', 'haluk'], lines: [
       [N, 'Efe yorumu siliyor. Kullanıcıyı engelliyor. Sonra yayına yazıyor: “Konum tahmini yapanlar engellenecek. Babaannemin mahremiyetini koruyoruz.” Takipçiler alkış emojisi yağdırıyor.', 'yorum_sil'],
@@ -310,13 +363,41 @@ export const bolum4 = {
       [N, 'Baban bir süre denize bakıyor. Kayıkların ışıkları suda titriyor. Sonra Haluk Bey’e dönüyor, gümrük memuru sesiyle, bir kaçakçıya bakar gibi.'],
       ['baba', 'Babana söyle. Bayramdan önce. Kendisi bir bankadan duymasın. Annem bir bankadan duyarsa... ben bilmem ne olur.'],
       [N, 'Haluk Bey başını sallıyor. Kadehini kaldırıyor, boş. Baban da kaldırıyor, boş. İki boş kadeh tokuşuyor. Garson ışıkları söndürmeye başlıyor. Yan masada sen, bu konuşmayı duymamış gibi yapıyorsun. Ama duydun.']],
+      next: 'g4ara' },
+
+    // Mini oyun (ara): gece, Hüsnü Kaptan’ın odası. Baban kapıyı çalmadan.
+    g4ara: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Haluk Bey’in anahtarıyla girdiniz. Herkes bir odaya dağıldı. Sana kaptanın balkona açılan odası düştü.'],
+      [N, 'Ev uyuyor ama oda uyumuyor. Elli dokuz yıllık bir hikâye bu duvarlarda bir yere asılı olmalı.']],
+      ipucu: 'Bir denizci hatırasını rüzgârın girdiği yere asar. Bir aşığın hatırası ise başının üstünde durur.',
+      oyun: { tur: 'ara', soru: 'Baban gelmeden kaptanın odasına bak.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'perde', ad: 'Tül perde', t: 'Perdenin kıvrımına iğneyle tutturulmuş kuru bir papatya. Sapında bir etiket: “14 Mart.” Yıl yazmıyor.' },
+          { yer: 'balkon_kapi', ad: 'Balkon kapısı', t: 'Kapının arkasındaki çivide bir kaptan şapkası. Astarın altında lila bir hırka düğmesi.' },
+          { yer: 'korkuluk', ad: 'Balkon korkuluğu', bos: true, t: 'Korkulukta bir martı uyuyor. Seni görünce bir gözünü açıyor. Kaptan evinin bekçisi.' },
+          { yer: 'gunes', ad: 'Parke', bos: true, t: 'Parkede ay ışığı. Bir de vapur maketinden düşmüş minicik bir can simidi.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının altında bir tavla zarı. Altı. Babaannen tavlada hile yapmaz. Ama zar saklar mı?' }],
+        sonucMetni: { tamam: 'Papatyayı perdede, düğmeyi şapkada bırakıyorsun. Kapı çalıyor.', eksik: 'Kapı çalıyor. Oda hâlâ sırrını saklıyor.' } },
+      choices: [
+        { t: 'Kaptanın odasında elli dokuz yılın izini buldun.', to: 'g4ara_iyi', sonuc: 'tamam', set: 'g4_papatya', adim: 'r4_cunda.oda' },
+        { t: 'Odada bir şey bulamadın.', to: 'g4ara_kotu', set: 'g4_papatya_yok' }] },
+
+    g4ara_iyi: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Elli dokuz yıl her on dört Mart bir papatya. Bu yıl papatya yerine bir kadın götürmüş.'],
+      [N, 'Lila düğmeyi avucunda tartıyorsun. Babaannenin hırkasında bir düğme eksik miydi? Hatırlamaya çalışıyorsun. Eksikti.']],
       next: 'd7' },
 
+    g4ara_kotu: { set: 'ev', mood: 'gece', lines: [
+      [N, 'Martı balkondan uçuyor. Perde kıpırdıyor, bir şey hışırdıyor ama sen dönüp bakmıyorsun.'],
+      [N, 'Kaptan evleri sırlarını misafire hemen vermez. Kapı çalıyor.']],
+      next: 'd7' },
     d7: { set: 'ev', mood: 'gece', on: ['baba'], son: true, lines: [
       [N, 'Mavi panjurlu ev. İçerisi serin, taş duvarlar, ahşap tavan. Her yerde vapur maketleri. Duvarlarda haritalar, pusulalar, bir dümen. Bir kaptanın evi.'],
       [N, 'Sana dedenin çalışma odası düşüyor. Dar bir divan, bir masa, masanın üstünde bir lamba. Duvarda fotoğraflar. Bir düğün fotoğrafı: Hüsnü Kaptan ve rahmetli eşi, genç, mutlu. Hüsnü onu da sevmiş. Bunu fotoğraftan anlıyorsun.'],
       [N, 'Ama masanın çekmecesi yarım açık. İçinde bir defter. Bir takvim defteri. Her yılın on dört Mart’ı işaretlenmiş. Kırmızı kalemle. Elli dokuz yıl. Elli dokuz kırmızı daire.'],
       [N, 'En son sayfada, bu yılın on dört Mart’ında, dairenin yanına bir not düşülmüş: “Facebook. Bir torun. Nebahat yazdı. Bu sefer gidiyorum.”'],
+      [N, 'Perdedeki kuru papatya geliyor aklına. Elli dokuz on dört Mart. Bu yılki papatya perdede değil, bir kadının elinde.', 'g4_papatya'],
+      [N, 'Odada bir şey eksik gibi geldi. Ne olduğunu bulamadın. Belki de eksik olan Hüsnü Kaptan’ın kendisi.', 'g4_papatya_yok'],
       [N, 'Kapı çalıyor. Baban. Pijamalı, bu sefer ceketsiz. Elinde iki bardak çay. Haluk Bey’in mutfağından.'],
       ['baba', 'Uyuyamadım. Sen de uyuyamazsın diye düşündüm.'],
       [N, 'Divanın kenarına oturuyor. Bir süre konuşmuyor. Çayını üflüyor. Sonra cebinden telefonunu çıkarıyor, sana gösteriyor.'],
@@ -324,6 +405,8 @@ export const bolum4 = {
       [N, 'Ekranda Turan Amca’nın mesajı: “Necati, annemin kimliği sende mi? Bayramda bir noter işlemi yapacağız, zeytinlik için. Kimliği yanında getir. Kimseye verme. Önemli.”'],
       [N, 'Baban telefonu kapatıyor. Sana bakıyor. Gözleri yorgun, ama bir şey soruyor.'],
       ['baba', 'Kimlik torpidoda. Annemin kimliği. Ben bayramda abime mi vereyim, sence? Kırk yıl abimin her dediğini yaptım.'],
+      [N, 'Babaannenin akşamki mesajı aklında: “O sarmayla savaş biter.” Bu gece bir savaş daha var, pijamalı.', 'g4_babaanne_soz'],
+      [N, 'Babaannenin son mesajı aklında: “Bu gece değil.” O Hüsnü’ye söylemedi. Sen babana ne söyleyeceksin?', 'g4_babaanne_kus'],
       [N, 'Bir yanda Nehir: “Kimlik olmadan nikâh yok. Yarın akşama kadar.” Bir yanda Turan Amca: “Kimseye verme. Önemli.” Ortada babanın torpidosu. İçinde plastik bir dosya. Dosyanın içinde babaannenin kimliği. Fotoğrafında gülümsemiyor, çünkü vesikalıkta gülümsemek yasaktı o zamanlar.'],
       [N, 'Ve torpidonun anahtarı babanın anahtarlığında. Şu an babanın pijamasının cebinde.'],
       [N, 'Yarın bayram arifesi. Yarın Kozluca. Yarın akşama kadar bir kimlik, iki talip ve senin vermen gereken bir karar.']],

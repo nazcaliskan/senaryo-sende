@@ -61,3 +61,22 @@ e_zeytin (klasik) · e_kaptan (Barış, klasik) · e_muhur (Nehir, klasik) · e_
 - 3: soğuk açılış (gece üç, Kapalıçarşı usulü el sıkışma). Görev `f3_gece` (mektup / pazarlik / rapor), yan `f3_yan` (fikra).
   g3kaptan: Hüsnü Kaptan’ın Temel fıkrası, bavuldaki lacivert yelek (gece_baba yolunda atlanır). g3sira mektubun hikâyesi,
   g3sabah babaannenin sabah raporu (dolmalar soğuk yenir; “Gönül bir şey kuruyor”).
+
+## Görevler ve mini oyunlar (4-6. bölüm eki)
+Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; o bayrak aynı ya da sonraki bölümde bir satırda anılır.
+- 4: soğuk açılış (balıkçıda Efe’nin yayınına düşen “Kocazeytin’in altına sandalye” yorumu). Görev `r4_cunda` (kavga = kavga_gonul / kavga_ara,
+  nehir = nehir_evet / nehir_pazarlik, turan = turan_engel / turan_once, yorum = yorum_sil, oda = g4ara; 3 yeter; ödül nebahat +1). Yan `r4_yan`
+  (efe = efe_baba_yaz / efe_sessiz, baris = gunbatimi_flort / gunbatimi_dost, babaanne = g4sohbet). d6 süreli karar (varsayılan yorum_kalsin).
+  d4e -> g4sohbet: babaanne traktörün arkasından yazar (“hüsnü traktör sürüyo ben arkada üzüm yiyorum”) → g4_babaanne_soz (“o sarmayla savaş biter”) /
+  g4_babaanne_kus (Haluk’un borcu; “bu gece değil”), ikisi de d7’de. d6c -> g4ara: gece kaptanın odası; tül perdede “14 Mart” etiketli kuru papatya,
+  kaptan şapkasının astarında lila bir hırka düğmesi → g4_papatya / g4_papatya_yok (d7’de).
+- 5: soğuk açılış (köy yolunda halay, pembe oyalı mendil). Görev `r5_kimlik` (is = is_itiraf / is_baba, kimlik = baba_verdi, iz = g5ara, defter =
+  defter_foto / defter_kopya; ödül baba +1). Yan `r5_yan` (baris = baris_bozkurt, efe = g5sohbet, nehir = nehir_yakin). e2 süreli karar (varsayılan
+  kimlik_birak). e1d -> g5sohbet: Efe Mercedes’ten yazar (Gönül Hala ile Haluk Bey aynı şarkıyı yanlış söylüyor; babası “bayramın kutlu olsun oğlum”) →
+  g5_efe_yazdi (“Sağ ol baba”) / g5_efe_bekledi (e4c’de). e2c -> g5ara: Kozluca girişinde rögarda tebeşir “NİKÂH, KOCAZEYTİN” oku, brandalı arabada
+  “Nebahat ve Hüsnü” kurdeleli sandalyeler → g5_iz_sil / g5_iz_kaldi (e4c’de Turan Amca “Çocuklar işte” der, gözleri gülmez).
+- 6: soğuk açılış (karanlıkta “Mum! Mum nerede?”). Görev `r6_arife` (anons = anons_nehir / anons_sen, karsila = karsila_sarul / karsila_baba, yuksuk =
+  g6ara, kayit = kayit_al / kayit_nehir, muayene = muayene_karsi / muayene_destek; ödül nehir +1). Yan `r6_yan` (baba = ev_kal, usul = g6sira).
+  f4 süreli karar (varsayılan muayene_sus). anons_sen -> g6sira: köy anonsunun usulü (vur, dikkatine, duyduk duymadık, haber, hayırlı bayramlar) →
+  g6_anons_tam / g6_anons_karisik (f0b’de). f2c -> g6ara: avluda fesleğenin dibinde babaannenin gümüş yüksüğü, kapı tokmağında Hüsnü’nün kova ipine
+  bağladığı fildişi kurdele (sağdaki saksıda “Turan’ın. Dokunma.” domates fidesi) → g6_yuksuk / g6_yuksuksuz (f4’te).

@@ -19,8 +19,33 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum5 = {
-  start: 'e0',
+  // GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g5soguk; görev r5_kimlik, yan r5_yan. e2 süreli karar (varsayılan kimlik_birak).
+  //   e1d -> g5sohbet (sohbet): Efe Haluk Bey’in arabasından yazıyor; babası yine yazmış -> g5_efe_yazdi / g5_efe_bekledi (e4c’de anılır) -> e2
+  //   e2c -> g5ara (ara): Kozluca meydanına girmeden Turan Amca görmesin diye nikâh izleri (rögarda tebeşir ok, brandanın altında kurdele) ->
+  //     g5_iz_sil / g5_iz_kaldi (e4c’deki sofrada anılır) -> e3
+  start: 'g5soguk',
+  onceki: [
+    ['Muhtar Nehir’e kimliği getireceğine söz verdin.', 'nehir_evet'],
+    ['Muhtar Nehir’le pazarlık ettin: önce Turan Amca’nın rakamları.', 'nehir_pazarlik'],
+    ['Gönül Hala’nın elinden telefonu aldın. Turan Amca aranmadı.', 'turan_engel'],
+    ['Turan Amca’yı sen aradın: “Köye yarın akşam geliriz.”', 'turan_once'],
+    ['Efe’nin yayınındaki Kozluca yorumu kaldı. Beğeniler arttı.', 'yorum_kalsin'],
+    ['Gece baban kapına geldi: “Kimlik torpidoda. Abime mi vereyim?”']],
+  gorevler: [
+    { id: 'r5_kimlik', ad: 'Torpidodaki kimlik', alt: 'Arife sabahı. Kozluca’ya iki saat. Bir kimlik, iki talip, bir torpido anahtarı.',
+      adimlar: [{ id: 'is', ad: 'Babana bir doğru söyle' }, { id: 'kimlik', ad: 'Kimliği babanın elinden al' }, { id: 'iz', ad: 'Meydandaki nikâh izlerini gizle' }, { id: 'defter', ad: 'Kooperatif defterini belgele' }], gerek: 3,
+      odul: { set: 'r5_kimlik', guven: { baba: +1 }, not: 'Baban gece kapıya gelip pembe oyalı mendili uzatacak: “Annem bunu tanır. Nikâhta sende olsun.”' } },
+    { id: 'r5_yan', ad: 'Kozluca’ya hoş geldin', yan: true, alt: 'Köyde herkes herkesin ilk aşkını bilir.',
+      adimlar: [{ id: 'baris', ad: 'Barış’a Bozkurt’ta yer aç' }, { id: 'efe', ad: 'Efe’ye bir kelime yazdır' }, { id: 'nehir', ad: 'Nehir’le resmiyeti bırak' }], gerek: 2,
+      odul: { not: 'Dört ihtiyar tavlayı bırakıp sana bir taburede yer açacak. Kozluca’da bu bir nüfus kaydı demek.' } }],
   nodes: {
+    g5soguk: { set: 'sokak', soguk: true, lines: [
+      [N, 'Bir köy yolunun ortasında halay. Elli kişi, davul, zurna, mendiller havada.'],
+      [N, 'Halayın başında bıyıklı bir gümrük memuru. Elinde pembe oyalı bir mendil. Kırk yıldır ilk kez dans ediyor.'],
+      [N, 'Gelin arabasında gelin telefonunu kaldırmış, çekiyor. Gülüyor.'],
+      [N, 'Bu halaydan önce bir torpido açılacak ya da açılmayacak. Arife sabahı, Cunda.']],
+      next: 'e0' },
+
     e0: { set: 'ev', bolum: 'Bölüm 5 · Torpidodaki Kimlik', on: ['haluk', 'baris', 'baba'], lines: [
       [N, 'Arife sabahı. Kaptan evinde kahvaltı. Haluk Bey menemen yapmış. Takım elbisesiyle. Önlük bile takmamış. Kimse bir şey diyemiyor çünkü menemen çok güzel.'],
       [N, 'Masada bir karar alınıyor: herkes Kozluca’ya gidecek. Haluk Bey de. “Babamı bulmam lazım” diyor. Sonra ekliyor: “Bir de bu nikâh meselesini konuşmam lazım.” İkinci cümle birinciden daha ağır.'],
@@ -35,7 +60,7 @@ export const bolum5 = {
       [N, 'Barış sana bakıyor, sonra bakışını kaçırıyor. Dün akşam iskelede telefonuna bakıp “iş” dediğin aklında.', 'gunbatimi_yalniz']],
       ipucu: 'Barış’ın hangi arabaya bineceği, bugün kiminle baş başa kalacağını belirler. Ya babası onunla, ya baban seninle.',
       choices: [
-        { t: '“Barış, Bozkurt’ta yer var. Gel.”', to: 'e0b', set: 'baris_bozkurt', guven: { baris: +1 } },
+        { t: '“Barış, Bozkurt’ta yer var. Gel.”', to: 'e0b', set: 'baris_bozkurt', guven: { baris: +1 }, adim: 'r5_yan.baris' },
         { t: '“Barış, babanla git. Konuşmanız lazım. Yol uzun.”', to: 'e0b', set: 'baris_babasi', guven: { baris: +1, baba: +1 } }] },
 
     e0b: { set: 'sokak', on: ['baris', 'baba', 'haluk'], lines: [
@@ -75,9 +100,9 @@ export const bolum5 = {
       [N, 'İşin. Bir lojistik firmasında operasyon uzmanısın. Üç yıldır. Sabah sekiz, akşam yedi. Excel tabloları. Patronun sana hâlâ yanlış isimle sesleniyor. Geçen ay istifa mektubu yazdın. Taslaklarda duruyor. Kimse bilmiyor.']],
       ipucu: 'Baban kırk yıllık bir kapıyı aralıyor. Ne kadar açacağın, bundan sonra aranızda neyin konuşulabileceğini belirler.',
       choices: [
-        { t: '“Değilim baba. İşten ayrılmak istiyorum. Mektubu yazdım bile.”', to: 'e1b', set: 'is_itiraf', guven: { baba: +2 } },
+        { t: '“Değilim baba. İşten ayrılmak istiyorum. Mektubu yazdım bile.”', to: 'e1b', set: 'is_itiraf', guven: { baba: +2 }, adim: 'r5_kimlik.is' },
         { t: '“İyiyim baba. Gerçekten.”', to: 'e1b', set: 'is_iyiyim' },
-        { t: '“Önce sen söyle baba. Sen mutlu musun?”', to: 'e1b', set: 'is_baba', guven: { baba: +1 } }] },
+        { t: '“Önce sen söyle baba. Sen mutlu musun?”', to: 'e1b', set: 'is_baba', guven: { baba: +1 }, adim: 'r5_kimlik.is' }] },
 
     e1b: { set: 'sokak', on: ['baba'], lines: [
       [N, 'Baban sana dönüyor. Bir an kızacak gibi oluyor. “İşten mi ayrılacaksın? Bu ekonomide?” diye başlayacak. Başlamıyor. Bir nefes alıyor.', 'is_itiraf'],
@@ -119,9 +144,40 @@ export const bolum5 = {
       [N, 'Sen de katılıyorsun. Sözleri bilmiyorsun. Uyduruyorsun. Baban gülüyor. “Öyle değil” diyor. “‘Gönlüm seni arar’ diyor, ‘gönlüm seni sarar’ değil.” Sonra kendisi de yanlış söylüyor. İkiniz de gülüyorsunuz.'],
       [N, 'Bir kamyon sollarken korna çalıyor. Kamyoncu camdan bakıyor, iki kişinin bağıra bağıra şarkı söylediğini görüyor. Başparmağını kaldırıyor. Baban da kaldırıyor. Gümrükte kırk yıl kamyoncuları aradı. Şimdi bir kamyoncuyla selamlaşıyor.'],
       [N, 'Bellek bitiyor. Son şarkı. Sonra sessizlik. Baban radyoyu kapatıyor. “Belleği annem nikâhta ister mi dersin?” diyor. “Bu şarkılarla evlensin.”']],
+      next: 'g5sohbet' },
+
+    // Mini oyun (sohbet): bellek bitince Efe, Haluk Bey’in arabasından yazıyor.
+    g5sohbet: { set: 'sokak', lines: [
+      [N, 'Bellek bitince baban başını cama yaslıyor. Telefonun titriyor. Efe, önden giden Mercedes’in arka koltuğundan.']],
+      ipucu: 'Efe herkesi çeker ama kendini çekmez. Ona bir kelime cesaret vermek, yayından daha çok şey değiştirir.',
+      oyun: { tur: 'sohbet', kim: 'efe', soru: 'Efe öndeki arabadan yazıyor.', akis: [
+        ['efe', 'acil durum'],
+        ['efe', 'annem haluk beyle aynı şarkıyı söylüyor. ikisi de yanlış söylüyor'],
+        ['efe', 'annem camı açtı. klima açıkken. haluk bey bir şey demedi. DEMEDİ'],
+        { secenek: [
+          { t: 'Bırak söylesinler. Bayram.', y: 1, cevap: [['efe', 'tamam ama çekiyorum. arşiv için']] },
+          { t: 'Haluk Bey cama ses etmedi mi? Aşk bu.', y: 0, cevap: [['efe', 'bunu bana yazma. midem bulandı']] },
+          { t: 'Yayına mı veriyorsun bunu?', y: -1, cevap: [['efe', 'hayır. bunu sadece sen görüyorsun. yemin']] }] },
+        ['efe', 'bir şey daha. babam yine yazdı. bayramın kutlu olsun oğlum dedi'],
+        ['efe', 'cevap yazayım mı'],
+        { secenek: [
+          { t: 'Yaz. Bir kelime yeter.', y: 1, sonuc: 'yaz', cevap: [['efe', 'yazdım. sağ ol dedim. iki kelime oldu']] },
+          { t: 'Bayramdan sonra yaz. Acele etme.', y: -1, sonuc: 'bekle', cevap: [['efe', 'tamam. bekliyorum. hep bekliyorum zaten']] }] }],
+        sonucMetni: { yaz: 'Efe bir ekran görüntüsü atıyor: “Sağ ol baba.” Altında bir kalp. Kırmızı.', bekle: 'Efe çevrimdışı. Önde Mercedes sağa sinyal veriyor, dönmüyor.' } },
+      choices: [
+        { t: 'Efe babasına yazdı.', to: 'g5sohbet_iyi', sonuc: 'yaz', set: 'g5_efe_yazdi', guven: { efe: +1 }, adim: 'r5_yan.efe' },
+        { t: 'Efe beklemeye karar verdi.', to: 'g5sohbet_kotu', set: 'g5_efe_bekledi' }] },
+
+    g5sohbet_iyi: { set: 'sokak', on: ['baba'], lines: [
+      [N, 'Baban gözünü açmadan soruyor: “Kim yazıyor?” Efe diyorsun. “Babasına yazmış.”'],
+      ['baba', 'İyi. Yazsın. Ben de yazmalıydım. Kime yazacağımı bilmiyorum ama yazmalıydım.']],
       next: 'e2' },
 
-    e2: { set: 'sokak', on: ['baba'], lines: [
+    g5sohbet_kotu: { set: 'sokak', on: ['baba'], lines: [
+      [N, 'Baban gözünü açmadan soruyor: “Kim yazıyor?” Efe diyorsun. Baban başını sallıyor, uykuya geri dönüyor.'],
+      [N, 'Önde Mercedes’in arka camında Efe’nin kapüşonu. Kıpırdamıyor.']],
+      next: 'e2' },
+    e2: { set: 'sokak', on: ['baba'], sure: 10, lines: [
       [N, 'Benzinliğin pompacısı camı siliyor. Bir köpek pompanın gölgesinde uyuyor. Radyoda bayram şarkıları. Baban horluyor, ağzı yarı açık, bıyığı her nefeste kıpırdıyor.'],
       [N, 'Torpido önünde. Kilitli. İçinde plastik bir dosya. Dosyada ailenin bütün kimlikleri. Babaannenin kimliği en üstte, çünkü baban onu en son koydu. Kırk yıllık düzen.'],
       [N, 'Telefonda Nehir’in sesi kulağında: “Kimlik olmadan nikâh yok.” Telefonda Turan Amca’nın mesajı babanın ekranında: “Kimseye verme. Önemli.”', '!nehir_hayir'],
@@ -134,7 +190,7 @@ export const bolum5 = {
       choices: [
         { t: 'Anahtarı al. Torpidoyu aç. Kimliği cebine koy. Sessizce.', to: 'e2b', set: 'kimlik_al', guven: { nebahat: +1 } },
         { t: 'Babanı uyandır. “Baba, babaannemin kimliği lazım. Nikâh için.”', to: 'e2s', set: 'kimlik_sor' },
-        { t: 'Hiçbir şeye dokunma. Benzini al, yola devam et.', to: 'e2b', set: 'kimlik_birak', guven: { baba: +1 } }] },
+        { t: 'Hiçbir şeye dokunma. Benzini al, yola devam et.', to: 'e2b', set: 'kimlik_birak', guven: { baba: +1 }, varsayilan: true }] },
 
     e2s: { set: 'sokak', on: ['baba'], lines: [
       [N, 'Babanın omzuna dokunuyorsun. Baban irkilerek uyanıyor. “Ne oldu? Geldik mi? Annem mi?” Söylüyorsun. Nikâh. Kimlik. Muhtar. Yarın akşama kadar.'],
@@ -145,7 +201,7 @@ export const bolum5 = {
       [N, 'Baban kimliği bir süre elinde tutuyor. Bu sabah aranızda pek bir şey konuşulmadı. Bir gümrük memuru, kâğıtları kime vereceğini bilir.', 'baba<3']],
       ipucu: 'Baban kararını verecek. Ama ona ne diyeceğin, o kararın sonrasında ikinizi nasıl bırakacağını belirler.',
       choices: [
-        { t: 'Bekle. Babanın gözlerine bak. “Babaannem için baba.”', to: 'e2b', set: 'baba_verdi', if: 'baba>=3', guven: { baba: +1 } },
+        { t: 'Bekle. Babanın gözlerine bak. “Babaannem için baba.”', to: 'e2b', set: 'baba_verdi', if: 'baba>=3', guven: { baba: +1 }, adim: 'r5_kimlik.kimlik' },
         { t: '“Peki baba. Sen bilirsin.”', to: 'e2b', set: 'kimlik_babada' }] },
 
     e2b: { set: 'sokak', on: ['baba'], lines: [
@@ -175,8 +231,34 @@ export const bolum5 = {
       [N, 'Ama gelin arabasındaki gelin telefonunu kaldırmış, çekiyor. Gülüyor. Belki bu düğünde güldüğü ilk an.'],
       [N, 'Halay bitiyor. Amca babanın sırtına vuruyor. “Annene söyle” diyor, “Kozluca yolunda bir halay çektin, uğur getirir.” Konvoy yol açıyor. Gelin arabası geçerken gelin camdan bir şey atıyor. Bir mendil. Babanın kucağına düşüyor.'],
       [N, 'Baban mendile bakıyor. Pembe, işlemeli, kenarı oyalı. “Annem bunu dikerdi” diyor. “Bu oyayı.” Mendili katlayıp cebine koyuyor, ilaç kutusunun yanına.']],
+      next: 'g5ara' },
+
+    // Mini oyun (ara): Kozluca’ya girmeden, Turan Amca görmeden nikâh izleri.
+    g5ara: { set: 'sokak', on: ['baba'], lines: [
+      [N, 'Köyün girişinde Bozkurt’u bir duvarın dibine çekiyorsun. Turan Amca’nın cipi meydanın öbür ucunda, motoru çalışıyor.'],
+      ['baba', 'Annem gizli dedi, değil mi? Bu köyde gizli bir şey var mı? Bak bakalım.']],
+      ipucu: 'Köyde bir haberi önce çocuklar yazar, yere. Bir hazırlığı ise büyükler örter, brandayla.',
+      oyun: { tur: 'ara', soru: 'Turan Amca görmeden nikâhın izlerini gizle.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'rogar', ad: 'Rögar kapağı', t: 'Rögarın üstüne tebeşirle kocaman bir ok: “NİKÂH, KOCAZEYTİN.” Çocuk eli. Ayakkabınla siliyorsun.' },
+          { yer: 'araba', ad: 'Brandalı araba', t: 'Brandanın altında kırk sandalye daha. Birine kurdele bağlanmış: “Nebahat ve Hüsnü.” Kurdeleyi içeri sokuyorsun.' },
+          { yer: 'golge', ad: 'Duvarın gölgesi', bos: true, t: 'Gölgede bir kedi, bir de bir tavuk. Aynı gölgeyi paylaşıyorlar. Köyde barış böyle bir şey.' },
+          { yer: 'pencere', ad: 'Karşı pencere', bos: true, t: 'Pencereden bir teyze sana bakıyor. Sen de ona. Teyze perdeyi kapatıyor, aralığından bakmaya devam ediyor.' },
+          { yer: 'kaldirim', ad: 'Kaldırım', bos: true, t: 'Kaldırımda bir zeytin çekirdeği. Bir tane daha. Biri buradan tükürerek geçmiş. Baban değil, umarsın.' }],
+        sonucMetni: { tamam: 'Tebeşir silik, kurdele brandanın altında. Turan Amca’nın cipi meydandan geçiyor, durmuyor.', eksik: 'Turan Amca’nın cipi rögarın üstünden geçiyor. Yavaşlıyor.' } },
+      choices: [
+        { t: 'Nikâhın izlerini gizledin.', to: 'g5ara_iyi', sonuc: 'tamam', set: 'g5_iz_sil', adim: 'r5_kimlik.iz' },
+        { t: 'Bir iz meydanda kaldı.', to: 'g5ara_kotu', set: 'g5_iz_kaldi' }] },
+
+    g5ara_iyi: { set: 'sokak', on: ['baba'], lines: [
+      ['baba', 'Gümrükte otuz iki yıl kaçak aradım. İlk defa kaçak sakladım. Fena değilmiş.'],
+      [N, 'Baban ceketinin yakasını düzeltiyor. Bıyığının altında bir şey kıpırdıyor.']],
       next: 'e3' },
 
+    g5ara_kotu: { set: 'sokak', on: ['baba'], lines: [
+      [N, 'Cip rögarın başında bir an duruyor. Sonra yoluna devam ediyor. Tebeşir hâlâ orada, okun ucu Kocazeytin’i gösteriyor.'],
+      ['baba', 'Gördü mü? Görmedi. Gördü. Abimi bilirim, görmediği şeyi de görür.']],
+      next: 'e3' },
     e3: { set: 'sokak', on: ['nehir'], lines: [
       [N, 'Kozluca. Taş evler, dar sokaklar, her köşede bir zeytin ağacı. Meydanda bir çeşme, bir cami, bir kahvehane, bir de kooperatifin binası. Ve meydanın tam ortasında Kocazeytin.'],
       [N, 'Altı yüz yaşında. Gövdesi bir oda kadar geniş, burgu burgu, içi oyuk. Dalları meydanın yarısını gölgeliyor. Çocukken kovuğuna girip saklanırdın. Babaannen seni hep bulurdu. “Ağaç seni ele verir” derdi. “Yaprakları titrer.”'],
@@ -221,9 +303,9 @@ export const bolum5 = {
       ['nehir', 'Bu defter kooperatifin. Dışarı çıkaramam. Ama size gösterebilirim. Ne yapacağınız size kalmış.']],
       ipucu: 'Gördüğün şeyi kanıta çevirmek bir şey, söze güvenmek başka bir şey. Nehir de nasıl davrandığını izliyor.',
       choices: [
-        { t: '“İzin verirseniz fotoğrafını çekeyim. Sadece bu sayfanın.”', to: 'e3c', set: 'defter_foto', delil: 'kooperatif', guven: { nehir: +1 } },
+        { t: '“İzin verirseniz fotoğrafını çekeyim. Sadece bu sayfanın.”', to: 'e3c', set: 'defter_foto', delil: 'kooperatif', guven: { nehir: +1 }, adim: 'r5_kimlik.defter' },
         { t: '“Size inanıyorum. Fotoğrafa gerek yok.”', to: 'e3c', set: 'defter_soz', guven: { nehir: +1 } },
-        { t: '“Resmi bir kopya alabilir miyiz? Mühürlü. Mahkemede geçecek gibi.”', to: 'e3c', set: 'defter_kopya', delil: 'kooperatif' }] },
+        { t: '“Resmi bir kopya alabilir miyiz? Mühürlü. Mahkemede geçecek gibi.”', to: 'e3c', set: 'defter_kopya', delil: 'kooperatif', adim: 'r5_kimlik.defter' }] },
 
     e3c: { set: 'kafe', on: ['nehir'], lines: [
       [N, 'Nehir başını sallıyor. Defteri sana çeviriyor, lambayı yakıyor. Sayfanın fotoğrafını çekiyorsun. Üç yıl, on iki satır, on iki imza. Hepsi Turan.', 'defter_foto'],
@@ -238,7 +320,7 @@ export const bolum5 = {
       [N, 'Nehir kooperatifin kapısında duruyor. Sana elini uzatıyor. Ya da elini uzatmıyor, sadece başını sallıyor. Senin ne yapacağına bağlı.']],
       ipucu: 'Nehir’le ilk günün sonunda nasıl ayrıldığın, yarın ona ne kadar yakın duracağını belirler.',
       choices: [
-        { t: 'Elini sık ve bırakma. “Yarın görüşürüz Nehir. Muhtar Hanım değil, Nehir.”', to: 'e4', set: 'nehir_yakin', guven: { nehir: +2 } },
+        { t: 'Elini sık ve bırakma. “Yarın görüşürüz Nehir. Muhtar Hanım değil, Nehir.”', to: 'e4', set: 'nehir_yakin', guven: { nehir: +2 }, adim: 'r5_yan.nehir' },
         { t: '“Teşekkürler muhtarım. Her şey için.” Resmi kal.', to: 'e4', set: 'nehir_resmi' }] },
 
     e4: { set: 'ev', mood: 'gece', on: ['turan', 'baba', 'gonul'], lines: [
@@ -281,6 +363,10 @@ export const bolum5 = {
       [N, 'Turan Amca’nın sofrası. Yenge Hacer bütün gün mutfakta kalmış: kuzu, pilav, dolma, üç çeşit tatlı. Duvarda kocaman bir televizyon, sesi kısık, bir haber kanalı. Masanın başında Turan Amca, bir kadeh şalgamla.'],
       ['turan', 'Kardeşlerim geldi. Bayramım bayram. Annemiz de yarın gelir inşallah. Ne güzel, hep beraber.'],
       [N, 'Turan Amca’nın telefonu masada, ters çevrili. Titriyor. Turan Amca bakmadan çeviriyor, reddediyor. İki dakika sonra yine titriyor. Yine reddediyor. Üçüncüde telefonu cebine sokuyor.'],
+      [N, 'Turan Amca bugün meydandan iki kere geçmiş. Bir şey görmemiş. Kurdeleler brandanın altında, tebeşir silik.', 'g5_iz_sil'],
+      [N, '“Meydanda tebeşirle bir şey yazmışlar” diyor Turan Amca. “Nikâh mı ne. Çocuklar işte.” Gülüyor. Gözleri gülmüyor.', 'g5_iz_kaldi'],
+      [N, 'Efe masanın altında telefonuna bakıp gülümsüyor. Bir kelime yazmış, iki kelime gelmiş.', 'g5_efe_yazdi'],
+      [N, 'Efe masanın altında telefonunu açıp kapatıyor. Hâlâ yazmamış. Bekliyor.', 'g5_efe_bekledi'],
       ['gonul', 'Kim arıyor abi? Bayram akşamı bu kadar ısrar.'],
       ['turan', 'Kooperatiften. Fiyat işleri. Bayramdan sonra.'],
       [N, 'Ama telefonu cebine sokarken ekran bir an yanıyor. Sen görüyorsun. Arayan: “Ziraat Şube Müd.” Kooperatif değil. Banka.'],
