@@ -10,6 +10,8 @@ import { N } from '../_ortak.js';
 // Büyük kararlar: k2_ceren_gercek / k2_ceren_inkar / k2_ceren_soru (k7), k2_kina_deniz / k2_kina_toprak / k2_kina_kendin (k8).
 // Gizli ölçer: durust (doğruyu söyleyince +1, yalan söyleyince -1; yalnızca 10. bölümün kapıları okur).
 // Mini oyunlar: m2ara kayıp kına kesesi (ara) · m2mesaj Deniz bahçenin öbür ucundan yazıyor (sohbet).
+// Genişletme (2026-12): g2bebek Masa 7'deki bebek Saadet Hanım'ın kuğusunu istiyor (g2_kugu_bebek / _kucak / _emzik -> k8, k9b)
+//   · g2zarf merdivende Bora'nın antetli zarfı (g2_zarf_bora / _deniz / _bak -> k6, k7c).
 
 export const cast = {};
 
@@ -116,7 +118,18 @@ export const bolum2 = {
       [N, 'Deniz arkadan “Anne, lütfen” diyor. Saadet Hanım ona dönmeden “Sen sus, ben gelinimle konuşuyorum” diyor; sonra gelin lafına kendisi de gülüyor.'],
       [N, 'Kuğuyu avucuna alıyorsun. Saadet Hanım gülümsüyor ve bir şey daha söyleyecekken teyzen onu kolundan çekip götürüyor. Saadet Hanım giderken bir kere dönüp bakıyor.']],
       tepki: [{ satir: 4, secenekler: [{ t: 'Nasıl tutmalı?', y: 1, cevap: 'Onu sen bulacaksın kızım. Ben kuğu katlarım, gerisini bilmem.' }, { t: '(kuğuya bak)', y: 0 }] }],
-      next: 'k2b' },
+      next: 'g2bebek' },
+
+    // Ek sahne (komik, yan karakter): Masa 7'deki bebek Saadet Hanım'ın kuğusunu istiyor. Karşılığı k8'de ve k9b'de.
+    g2bebek: { set: 'bahce', mood: Y, soru: 'Bebek kuğuyu istiyor. Ne yapacaksın?', lines: [
+      [N, 'Masa 7’nin önünden geçerken mama sandalyesindeki bebek avucundaki kuğuyu görüyor ve iki kolunu birden uzatıyor.'],
+      [N, 'Dayı oğlu emziği arıyor, bir cebini, öbür cebini. “Kına gecesinde kayboldu” diyor. “Bulan olursa yüz lira.”'],
+      [N, 'Bebek ağlamaya başlıyor; önce sessiz, sonra bütün bahçenin duyacağı kadar. Dişçi kulaklarını kapatıp “Süt dişleri sağlam” diyor.']],
+      ipucu: 'Saadet Hanım’ın kuğusu ilk hediyen. Bebek de bunu biliyor gibi.',
+      choices: [
+        { t: 'Kuğuyu bebeğe ver.', to: 'k2b', set: 'g2_kugu_bebek' },
+        { t: 'Bebeği kucağına al, türküyü mırıldan.', to: 'k2b', set: 'g2_kugu_kucak' },
+        { t: 'Kuğuyu cebine koy, emziği aramaya çık.', to: 'k2b', set: 'g2_kugu_emzik' }] },
 
     k2b: { set: 'bahce', mood: Y, on: ['nermin', 'bora'], soru: 'Bora’ya ne diyeceksin?', lines: [
       [N, 'Bahçe kapısında elinde bir buket, koltuğunun altında kocaman bir karton kutuyla kravatlı biri beliriyor: mimar.'],
@@ -212,14 +225,26 @@ export const bolum2 = {
       ['nermin', 'Çantamı burada unutmuşum. Kafam yerinde değil bu gece, kızım evleniyor.'],
       ['nermin', 'Bir aydır seni bu kadar mutlu görmemiştim. Ben karışmam ama bunu bil.'],
       [N, 'Kapıda durup dönmeden ekliyor: “Ben de eniştenle bir düğünde tanıştım. Yanlış masaya oturmuştum. Masa 12. Otuz bir yıl sürdü.”']],
-      next: 'k6' },
+      next: 'g2zarf' },
+
+    // Ek sahne (küçük gizem): merdivende Bora'nın düşürdüğü antetli zarf. Karşılığı k7c'de, gelinin arkasında.
+    g2zarf: { set: 'oda', soru: 'Zarfı ne yapacaksın?', lines: [
+      [N, 'Merdivenden inerken üçüncü basamakta beyaz bir zarf görüyorsun. Antetli, köşesi kınaya bulanmış; Bora’nın ceketinden düşmüş olmalı.'],
+      [N, 'Zarfın ağzı açık. İçindeki kâğıdın üst kenarı görünüyor; bir şirket logosu, altında büyük harflerle bir kelimenin yarısı.'],
+      [N, 'Aşağıdan Bora’nın sesi geliyor: “Kimse benim ceketimi gördü mü?”']],
+      ipucu: 'Bora bir şey saklıyor ve sakladığı şey şu an elinde. Okursan bilirsin; bilirsen taşırsın.',
+      choices: [
+        { t: 'Açmadan Bora’ya götür.', to: 'k6', set: 'g2_zarf_bora' },
+        { t: 'Deniz’e ver: “Kardeşinin.”', to: 'k6', set: 'g2_zarf_deniz' },
+        { t: 'Kâğıdın üst kenarına bak, sonra cebine koy.', to: 'k6', set: 'g2_zarf_bak' }] },
 
     k6: { set: 'iskele', on: ['deniz'], lines: [
       [N, 'Kına başlamadan Deniz seni iskeleye çağırıyor. Tahtalar ıslak, köşkün ışıkları suya düşmüş.'],
       [N, 'Elinde yeni bir peçete var; bir kayık katlamış ama bırakmıyor.'],
       ['deniz', 'Bir ay oldu. Her akşam dokuzda sana bir peçete yolladım. Bir kere bile unutmadım. Ben her şeyi unuturum, bilirsin.'],
       ['deniz', 'Ceren de bunu fark etti. Bu akşam bana “Hiç bu kadar düzenli olmamıştın” dedi.'],
-      [N, 'Suyun üstünden bir martı geçiyor, iskelenin babasına konmadan uzaklaşıyor. Deniz arkasından bakıyor.']],
+      [N, 'Suyun üstünden bir martı geçiyor, iskelenin babasına konmadan uzaklaşıyor. Deniz arkasından bakıyor.'],
+      [N, 'Deniz’in ceketinin cebinden Bora’nın zarfının köşesi görünüyor. Konuşurken bir kere bile oraya bakmıyor.', 'g2_zarf_deniz']],
       tepki: [{ satir: 3, secenekler: [{ t: 'Necdet mi o?', y: 1, cevap: 'Değil. Necdet daha kibirli uçar.' }, { t: '(sus)', y: 0 }] }],
       next: 'k6x' },
 
@@ -270,7 +295,10 @@ export const bolum2 = {
       [N, 'Nedime Ceren. Ama Ezgi duvağın bir ucunu kaldırıp kalabalığın içinde seni arıyor.'],
       ['ezgi', 'Sen tut. Çocukken bisikletimi de sen tutardın, ben düşerdim, sen gülerdin.'],
       [N, 'Ceren iki adım ötede, elleri boş. Bütün akşamı bu ana göre ayarlamış; saçını bile duvağın rengine göre toplamış.'],
-      [N, 'Bora gelinin arkasında, kınalı serçe parmağını havada tutuyor. Kimse ona bakmıyor; o da bundan memnun.']],
+      [N, 'Bora gelinin arkasında, kınalı serçe parmağını havada tutuyor. Kimse ona bakmıyor; o da bundan memnun.'],
+      [N, 'Bora sana bakıp başını hafifçe eğiyor. Zarf artık ceketinin iç cebinde, cebin düğmesi ilikli.', 'g2_zarf_bora'],
+      [N, 'Deniz, Bora’nın yanında duruyor, eli kardeşinin omzunda. Zarfı ona verdin; ikisi de bir şey demiyor.', 'g2_zarf_deniz'],
+      [N, 'Zarf hâlâ senin cebinde. Kâğıdın kenarındaki iki kelime aklından çıkmıyor: “İnsan Kaynakları.”', 'g2_zarf_bak']],
       ipucu: 'Bir duvağın ucu küçük bir şey gibi görünür. Ceren için değil.',
       choices: [
         { t: 'Duvağın ucunu tut. Kuzenin istedi.', to: 'k7d', set: 'duvak_sen', guven: { nermin: +1 } },
@@ -289,7 +317,10 @@ export const bolum2 = {
       ['nermin', 'Şimdi sıra çiftimizde. Avucunu uzat yavrum. Kınayı kim yakacak, sen seç.'],
       [N, 'Sağında Deniz, elleri cebinde, gözü tepsideki adında. Solunda Toprak, makinesini indirmiş, bekliyor.'],
       [N, 'Bütün bahçe susmuş. Bir mum sönüyor, biri hemen yeniden yakıyor.'],
-      [N, 'Masa 7’de mimar telefonunu bırakıyor. Dişçi bile bıçağını masaya koymuş.']],
+      [N, 'Masa 7’de mimar telefonunu bırakıyor. Dişçi bile bıçağını masaya koymuş.'],
+      [N, 'Mama sandalyesindeki bebek senin verdiğin kuğuyu ağzına sokmuş; bütün bahçede susan tek o değil, ilk o.', 'g2_kugu_bebek'],
+      [N, 'Omzunda bebeğin bıraktığı küçük bir kına lekesi var. Bebek dayı oğlunun kucağında uyuyakalmış.', 'g2_kugu_kucak'],
+      [N, 'Cebinde kuğu, avucunda bulduğun emzik. Dayı oğlu uzaktan yüz lirayı sallıyor.', 'g2_kugu_emzik']],
       ipucu: 'Kınanın izi bir haftada geçer. Bu gece kime el uzattığını ise kimse unutmaz.',
       choices: [
         { t: 'Elini Deniz’e uzat', to: 'k9', set: 'k2_kina_deniz', guven: { deniz: +1 },
@@ -318,6 +349,7 @@ export const bolum2 = {
       ['ezgi', 'Anne. Anne, bir dakika. Ben açıklarım.'],
       [N, 'Teyzen kızını duymuyor. Tepsiyi yerden almadan dönüp köşke yürüyor; topuzundan bir toka düşüyor, eğilip almıyor.'],
       [N, 'Toprak makinesini indirmiş, yüzü bembeyaz. Saadet Hanım masasında bir peçeteyi katlayıp açıyor, katlayıp açıyor.'],
+      [N, 'Masa 7’de bebek Saadet Hanım’ın kuğusunu hâlâ bırakmıyor. Saadet Hanım ona bakıyor, sonra sana.', 'g2_kugu_bebek'],
       [N, 'Deniz perdeye değil, sana bakıyor. Perdenin köşesinde, peçetenin en altında, bir başparmağın kapattığı dördüncü bir satır var.']],
       gelecek: 'Gelecek bölüm: Madde Dört. Düğün sabahı Nermin Teyze seninle konuşmuyor, Deniz iki gündür peçete yollamıyor ve o dördüncü madde hâlâ okunmadı.' }
   }

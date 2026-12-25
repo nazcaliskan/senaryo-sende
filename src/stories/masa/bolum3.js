@@ -10,6 +10,8 @@ import { N } from '../_ortak.js';
 // Büyük kararlar: k3_teyze_ozur / k3_teyze_koz / k3_teyze_ertele (d0x), k3_soz_devam / k3_soz_saka / k3_soz_bitir (d2).
 // Sonraki bölümlerin okuduğu küçük bayrak: ayakkabi_yalniz (10. bölüm, Masa 7 kapısı).
 // Mini oyunlar: m3ara boş salonda bir tur (ara) · d4 süreli karar (şahit sandalyesi).
+// Genişletme (2026-12): g3plan girişteki oturma planı, kartın Masa 1'e taşınmış (g3_plan_birak / _masa7 / _takas -> d3, d5c)
+//   · g3hilmi nikâh memurunun gözlüğü ve kalemi (g3_hilmi_bant / _kalem / _teyze -> d4).
 
 export const cast = {};
 
@@ -98,9 +100,20 @@ export const bolum3 = {
       [N, 'Saadet Hanım gözlüğünü zincirinden tutup takıyor ve sana uzun uzun bakıyor. Bir şey soracak gibi; sormuyor.'],
       ['saadet', 'Kızma ona. Babası da böyleydi. Söyleyeceği şeyi bir kâğıda yazar, kâğıdı da cebinde unuturdu.'],
       [N, 'Öğleden sonra gazinoya iniyorsun. Elli yıllık bir salon: kadife duvarlar, kristal bir avize, cilalı bir dans pisti. Garsonlar mutfakta, orkestra daha gelmemiş.']],
-      next: 'm3ara' },
+      next: 'g3plan' },
 
     // Mini oyun (ara): boş salonda bir tur.
+    // Ek sahne (komik): girişteki oturma planı; biri kartını Masa 1'e taşımış. Karşılığı d3'te.
+    g3plan: { set: 'gazino', soru: 'Kartını ne yapacaksın?', lines: [
+      [N, 'Salonun girişinde oturma planı asılı: köpük bir pano, yirmi masa, her isim toplu iğneyle tutturulmuş küçük bir kartta.'],
+      [N, 'Senin kartın Masa 7’de değil. Biri onu Masa 1’e, gelinle damadın masasına, Deniz’in kartının yanına iğnelemiş. Kartın köşesinden menekşe parfümü kokusu geliyor.'],
+      [N, 'Masa 7’de senin yerinde başka bir kart var: Ceren. Arkanda bir garson tepsiyle bekliyor, “Pardon, geçebilir miyim?”']],
+      ipucu: 'Teyzen hâlâ plan yapıyor. Kartını nereye koyduğun, bu akşam kimin yanında oturacağını belirler.',
+      choices: [
+        { t: 'Kartına dokunma. Teyzenin planı.', to: 'm3ara', set: 'g3_plan_birak' },
+        { t: 'Kartını Masa 7’ye geri taşı.', to: 'm3ara', set: 'g3_plan_masa7' },
+        { t: 'Ceren’in kartını Deniz’in yanına, seninkini Masa 7’ye iğnele.', to: 'm3ara', set: 'g3_plan_takas' }] },
+
     m3ara: { set: 'gazino', mood: 'normal', lines: [
       [N, 'Nikâha saatler var. Salonda bir tur atıyorsun; bu akşam burada her şey olabilir.']],
       ipucu: 'Bu salonu bu sabah senden önce birileri dolaştı. Her biri bir şey bıraktı.',
@@ -166,6 +179,9 @@ export const bolum3 = {
     d3: { set: 'gazino', on: ['ceren'], soru: 'Ceren dördüncü maddeyi okusun mu?', lines: [
       [N, 'Akşam iniyor ve salon doluyor. Avizenin ampulleri yanıyor; orkestra sahnede saz akort ediyor. Garsonlar masaların arasında tepsilerle dolaşıyor, her masada Saadet Hanım’ın bir kuğusu.'],
       [N, 'Masa 7 yine denize en yakın masa. Mimar, dişçi, dayı oğlu, bir de artık yürümeye başlamış bebek. Mimar seni görünce elini kaldırıyor; dişçi gülüşünü bir kere daha puanlıyor.'],
+      [N, 'Sen Masa 1’desin, Deniz’in boş sandalyesinin yanında. Masa 7 sana uzaktan el sallıyor; bebek bile.', 'g3_plan_birak'],
+      [N, 'Kartın yine Masa 7’de. Mimar “Yapı sağlam” diyor; dişçi kartvizitini ikinci kez uzatıyor.', 'g3_plan_masa7'],
+      [N, 'Masa 1’de Ceren’in kartı Deniz’inkinin yanında. Teyzen panonun önünden geçerken duruyor, kaşlarını kaldırıyor, bir şey demiyor.', 'g3_plan_takas'],
       [N, 'Ceren masanın yanına geliyor. Bileziğini çevirip duruyor. “Durduramadım” diyor. “Gerçekten denedim.”', '!k2_ceren_inkar'],
       [N, 'Ceren masanın yanında duruyor. “Şaka güzeldi” diyor, yüzüne bakmadan. “Bütün aile güldü.”', 'k2_ceren_inkar'],
       ['ceren', 'Telefonumda perdenin fotoğrafı var. Başparmak dördüncü maddeyi kapatmış ama kenarından iki kelime okunuyor.'],
@@ -183,7 +199,18 @@ export const bolum3 = {
       [N, 'Nikâh memuru erken gelmiş: gri ceketli, beyaz bıyıklı, gözlüğünün sapı bantlı bir adam. Masasını hazırlarken gözü bir kere değil, üç kere Nermin Teyze’ye kayıyor. Defterini açıp kapatıyor.'],
       [N, 'Teyzen bunu görmüyor; ya da görmüyormuş gibi yapıyor.'],
       [N, 'Salonun öbür ucundan Toprak sana el sallıyor; bir eliyle değil, iki makinesiyle birden.']],
-      next: 'd3c' },
+      next: 'g3hilmi' },
+
+    // Ek sahne (yan karakter): nikâh memurunun gözlüğü ve kalemi. Karşılığı d4'te, nikâh masasında.
+    g3hilmi: { set: 'gazino', on: ['hilmi'], soru: 'Memur beye nasıl yardım edeceksin?', lines: [
+      [N, 'Koridorda nikâh memuru seni durduruyor. Gözlüğünün bir sapı elinde kalmış; bant yine açılmış.'],
+      ['hilmi', 'Kusura bakmayın. Otuz yıldır bu gözlükle nikâh kıyarım, ilk kez ihanet ediyor. Bir de kalemim yazmıyor.'],
+      [N, 'Salonun kapısında Nermin Teyze bir an duruyor. Memuru görünce topuzunu düzeltip geri dönüyor.']],
+      ipucu: 'Bu adam teyzeni görünce sustu, teyzen de onu görünce döndü. Yardım edersen bu akşam ona yakın olursun.',
+      choices: [
+        { t: 'Toprak’ın çantasından bant al, sapı sar.', to: 'd3c', set: 'g3_hilmi_bant' },
+        { t: 'Kendi kalemini uzat: “Bu yazar.”', to: 'd3c', set: 'g3_hilmi_kalem' },
+        { t: '“Teyzeme sorun. Onun çantasında her şey var.”', to: 'd3c', set: 'g3_hilmi_teyze' }] },
 
     d3c: { set: 'gazino', on: ['toprak'], soru: 'Toprak’ın ışık denemesine ne diyeceksin?', lines: [
       [N, 'Toprak nikâh masasının önünde, fötrü geride, ışık ölçeri avizeye kalkık. Avizenin bir yanı turuncu, bir yanı mavi yanıyor.'],
@@ -220,6 +247,9 @@ export const bolum3 = {
       [N, 'Şimdi teyzen şahit sandalyesinin yanında duruyor ve Ceren’e işaret ediyor. Salonda yüz kişi, hepsi aynı yere bakıyor: sana.'],
       [N, 'Damadın şahidi olarak Deniz karşı sandalyede oturuyor. Sana bakmıyor; ellerine bakıyor.'],
       [N, 'Nikâh memuru gözlüğünün bantlı sapını düzeltip öksürüyor. “Gelinin şahidi?” diye soruyor, sesini yükseltmeden.'],
+      [N, 'Sapındaki bandı sen sardın; biraz yamuk. Memur bey sana bakıp hafifçe başını eğiyor.', 'g3_hilmi_bant'],
+      [N, 'Defterin yanında senin kalemin duruyor. Ezgi imzasını onunla atacak.', 'g3_hilmi_kalem'],
+      [N, 'Defterin yanında teyzenin kalemi duruyor. Teyzen kalemi memur beye uzatırken ikisi de başka yere bakıyordu.', 'g3_hilmi_teyze'],
       ['ezgi', 'Gel. Sen benim şahidimsin. Annem ne derse desin.']],
       ipucu: 'Bir sandalye bir imzadır. Bu imza da bir defterde kalacak.',
       choices: [
@@ -267,6 +297,9 @@ export const bolum3 = {
       ['deniz', 'Dans bilmem. Ama bugün her şeyi kaybettim, bunu da kaybetmek istemiyorum.', 'k3_soz_devam'],
       [N, 'Pistte iki tur dönüyorsunuz. Deniz bir kere ayağına basıyor, özür dileyip bir daha basıyor. Gülüyorsunuz.', '!k3_soz_bitir'],
       [N, 'Deniz pistin kenarında Bora’yla dans ediyor; sana bakmamaya çalışıyor, beceremiyor.', 'k3_soz_bitir'],
+      [N, 'Masa 7’den dişçi pisti puanlıyor, parmaklarıyla: sekiz buçuk. Mimar “Statik olarak dokuz” diye itiraz ediyor.', 'g3_plan_masa7'],
+      [N, 'Masa 1’e döndüğünde Deniz’in tabağında bir peçete duruyor; bu sefer kuğu değil, kayık.', 'g3_plan_birak'],
+      [N, 'Masa 1’de Ceren, Deniz’in boş sandalyesinin yanında tek başına oturuyor. Kartı hâlâ önünde.', 'g3_plan_takas'],
       [N, 'Pistin kenarında Nermin Teyze ellerini çırpıyor ama gözü bir an dans edenlerde değil, nikâh masasında.']],
       next: 'd5d' },
 

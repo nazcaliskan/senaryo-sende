@@ -10,6 +10,8 @@ import { N } from '../_ortak.js';
 // Büyük kararlar: k5_bahis_kabul / k5_bahis_ret (s1), k5_ezgi_git / k5_ezgi_kal (s6).
 // Delil: parlama (s2 düğümü, her yolda).
 // Mini oyunlar: m5sira akşam masasının sırası (sıra) · m5ara haritasız Aya Yorgi yolu (ara).
+// Genişletme (2026-12): g5kaymak kahvaltıda son kaymak (g5_kaymak_al / _ver / _bol -> s1, s1b, s4d)
+//   · g5bora lobide Bora'nın özgeçmişi (g5_bora_cv / _satir / _ezgi -> s5).
 
 export const cast = {};
 
@@ -80,7 +82,18 @@ export const bolum5 = {
       [N, 'Deniz başını sallıyor. “Haklısın” diyor. “Gerçek haritalarda olmaz.” Ama noktayı silmiyor.', 'nokta_sil'],
       [N, 'Deniz defteri kapatıp “Teyzen bekler” diyor. “Teyzen bekletilmez.” Merdivenden inerken bir kere daha defterine bakıyor.', 'nokta_gec'],
       [N, 'Kahvaltı salonunda teyzen bir masayı çoktan ele geçirmiş. Ama masaya oturmuyor; pencereden bahçeye bakıyor.']],
-      next: 's1' },
+      next: 'g5kaymak' },
+
+    // Ek sahne (komik): kahvaltı büfesinde son kaymak. Karşılığı s1'de, iki masanın arasında.
+    g5kaymak: { set: 'kafe', on: ['nermin'], soru: 'Son kaymağı ne yapacaksın?', lines: [
+      [N, 'Büfede tek bir kâse kaymak kalmış. Teyzen pencereden dönmeden, dudağını oynatmadan “Al onu” diyor.'],
+      [N, 'Büfenin öbür ucundan Melis tabağıyla yaklaşıyor; arkasında yeşil şemsiye, masadan izliyor.'],
+      [N, 'Kâse tam ortada. Melis de görüyor, sen de görüyorsun. Garson ikinizin arasında bekliyor, kaşık elinde.']],
+      ipucu: 'Bu kahvaltı salonunda bir kâse kaymak bile iki çöpçatanın savaşı.',
+      choices: [
+        { t: 'Kâseyi al.', to: 's1', set: 'g5_kaymak_al' },
+        { t: 'Kâseyi Melis’e uzat.', to: 's1', set: 'g5_kaymak_ver' },
+        { t: 'Garsondan iki tabak iste, ikiye böl.', to: 's1', set: 'g5_kaymak_bol' }] },
 
     s1: { set: 'bahce', mood: 'bahce', on: ['nermin', 'sukran'], soru: 'Bahse girecek misin?', lines: [
       [N, 'Öğlen otelin bahçesinde iki masa kurulmuş. Birinin üstünde teyzenin el yazısıyla bir kart: “Balayı Masası.” Yirmi adım ötede öbürü: “Asıl Masa.”'],
@@ -88,6 +101,9 @@ export const bolum5 = {
       ['nermin', 'Şükran. Kırk yıl sonra karşıma bir masa kurdun. Ne istiyorsun?'],
       ['sukran', 'Bahse girelim, Nermin. Yüzük töreninde kimin çifti el ele dans ederse o kazanır. Kaybeden defterini verir.'],
       ['sukran', 'Senin çiftin: yeğenin ve Deniz. Benimki: Deniz ve Melis. Haritacıya haritacı. Bence daha mantıklı.'],
+      [N, 'Şükran Hanım konuşurken senin tarafına bakıyor. “Kaymağı da kaptı” diye ekliyor. “Nermin’in yeğeni, tabii.”', 'g5_kaymak_al'],
+      [N, 'Melis seni görünce gülümsüyor; sabahki kaymak ondaydı. Teyzen bunu hâlâ sindiremedi, yüzünden belli.', 'g5_kaymak_ver'],
+      [N, 'Melis’le kaymağı ikiye böldüğünüzü iki masa da gördü. Teyzen de Şükran Hanım da bunu kendi lehine saydı.', 'g5_kaymak_bol'],
       ['nermin', 'Yeğenim. Bu bahis senin. Bu sefer sormadan karar vermeyeceğim. Sen ne dersen o.']],
       ipucu: 'Bir bahis kırk yıllık bir kavgayı bitirebilir. Ya da seni o kavganın ortasına koyar.',
       choices: [
@@ -102,8 +118,10 @@ export const bolum5 = {
       ['saadet', 'Oğlumu bahse koymayın. O kendisi bir harita; nereye gideceğini kendi çizer.'],
       [N, 'Saadet Hanım bunu kimse onu çağırmamışken, iki masanın tam ortasında durup söylüyor. Sonra elindeki kuğuyu Balayı Masası’na bırakıp gidiyor.'],
       [N, 'Deniz kalabalığın kenarında, Melis’in açtığı haritaya eğilmiş. Ege kıyıları, elle çizilmiş, her koy ayrı renkte. Deniz bir koyun üstüne parmağını koyup uzun uzun tutuyor.'],
-      [N, 'Teyzen sana dönüyor. “Akşam yemeği bu masada” diyor. “Kim nereye oturacak, akşam sen söyleyeceksin bana.”']],
-      next: 's2' },
+      [N, 'Teyzen sana dönüyor. “Akşam yemeği bu masada” diyor. “Kim nereye oturacak, akşam sen söyleyeceksin bana.”'],
+      [N, 'Melis harita tüpünü sallayarak Deniz’in yanına geçiyor. Sabahki kaymağı unutmamış; sana bakmıyor.', 'g5_kaymak_al'],
+      [N, 'Melis haritayı Deniz’e açarken bir köşesini de sana tutturuyor. “Yarı yarıya” diyor, gülerek.', 'g5_kaymak_bol']],
+      next: 'g5bora' },
 
     // Mini oyun (sıra): akşam yemeğinin oturma düzeni.
     m5sira: { set: 'bahce', mood: 'bahce', lines: [
@@ -135,7 +153,10 @@ export const bolum5 = {
       [N, 'Toprak’ın yanına geçiyorsun. Toprak bir şey demiyor, sana ekmek uzatıyor. Masanın öbür ucunda Deniz bir an susup sana bakıyor.', 'melis_birak'],
       [N, 'Melis gemiyi anlatıyor: yirmi metrelik eski bir araştırma teknesi, dört kişilik bir ekip, bir yıl. “Deniz gelirse beş” diyor. Deniz tabağına bakıyor.', 'melis_sor'],
       [N, 'Yemeğin sonunda teyzen kalkıp kadehini kaldırıyor. “Balayımıza” diyor. “Bir de doğru masaya.” Şükran Hanım uzaktan aynı kadehi kaldırıyor.'],
-      [N, 'Masa dağılırken Bora misketi avucunda tutup Ezgi’nin kalktığı sandalyeye bakıyor. Ezgi odasına çıkmış.']],
+      [N, 'Masa dağılırken Bora misketi avucunda tutup Ezgi’nin kalktığı sandalyeye bakıyor. Ezgi odasına çıkmış.'],
+      [N, 'Melis giderken kurabiye tabağını sana bırakıyor. “Sabahki kaymağın karşılığı” diyor; teyzen kurabiyeye dokunmuyor.', 'g5_kaymak_ver'],
+      [N, 'Şükran Hanım kalkarken senin tabağına bakıyor. “Bu sefer kaymak yok mu?” diyor. Teyzen kadehini biraz daha yukarı kaldırıyor.', 'g5_kaymak_al'],
+      [N, 'Melis masadan kalkarken sana göz kırpıyor. Teyzen bunu görüyor ve ilk kez ne düşüneceğini bilemiyor.', 'g5_kaymak_bol']],
       next: 's4e' },
 
     s4e: { set: 'bahce', mood: 'bahce', on: ['sukran'], tepki: [{ satir: 1, secenekler: [{ t: 'Anlatmadı.', y: 0, cevap: 'Tabii anlatmaz. O zaman ben anlatayım.' }, { t: '(dinle)', y: 1 }] }], soru: 'Şükran Hanım’a ne diyeceksin?', lines: [
@@ -158,6 +179,17 @@ export const bolum5 = {
       [N, 'Şükran Hanım uzun uzun gülüyor. “Barışmak” diyor. “Biz çöpçatanız yavrum. Biz başkalarını barıştırırız.”', 'sukran_baris'],
       [N, 'Uzakta otelin ışıkları birer birer yanıyor. Denizden soğuk bir rüzgâr kalkmış. Şükran Hanım şemsiyesini açmadan yürüyüp gidiyor.']],
       next: 's5' },
+
+    // Ek sahne (yan karakter, 4. bölümdeki Bora kararının devamı): lobide Bora'nın özgeçmişi. Karşılığı s5'te, koridorda.
+    g5bora: { set: 'kafe', on: ['bora'], soru: 'Bora’ya ne diyeceksin?', lines: [
+      [N, 'Öğleden sonra Bora’yı otelin lobisinde, misafir bilgisayarının başında buluyorsun. Ekranda bir iş ilanı, yanında yarım bir özgeçmiş.'],
+      ['bora', 'Üç haftadır başvuru yapıyorum. Hiçbiri dönmedi. Bunda bir yanlış var ama ne, bilmiyorum.'],
+      [N, '“Hobiler” başlığının altında tek bir satır var: “Harita okuyamam ama eve hep yolu bulurum.”']],
+      ipucu: 'Bora işini kaybetti ama kendini kaybetmedi. Ne söylediğin, bu akşam koridorda yüzüne yansıyacak.',
+      choices: [
+        { t: 'Yanına otur, özgeçmişi birlikte düzeltin.', to: 's2', set: 'g5_bora_cv' },
+        { t: '“O satırı silme. En doğru satır o.”', to: 's2', set: 'g5_bora_satir' },
+        { t: '“Önce Ezgi’yle otur. Özgeçmiş bekler.”', to: 's2', set: 'g5_bora_ezgi' }] },
 
     s2: { set: 'bahce', mood: 'bahce', on: ['toprak'], delil: 'parlama', tepki: [{ satir: 2, secenekler: [{ t: 'Peki kimin?', y: 0, cevap: 'Bilmiyorum. Ama eski. Çok eski.' }, { t: '(objektife bak)', y: 1 }] }], lines: [
       [N, 'Yemekten önce Toprak’ı bahçenin dibinde, bir bankta buluyorsun. Objektiflerini tek tek bir beze sarıyor.'],
@@ -240,6 +272,9 @@ export const bolum5 = {
       [N, 'Yukarı çıktığında koridorda Bora’yla karşılaşıyorsun. Gözleri kızarmış, kravatı yok; ilk kez kravatsız görüyorsun.'],
       ['bora', 'Ezgi konuşmuyor. Vapurdan beri. Söyledim, iyi ki söyledim. Ama bir gün lazımmış ona. Ben de bir gün daha güvercinlerle konuşacağım galiba.', 'k4_bora_soyle'],
       ['bora', 'Bu gece söyleyeceğim. Az önce kendime söz verdim. Sana söylediğim gibi, ona da.', 'k4_bora_sakla'],
+      [N, 'Elinde öğlen birlikte düzelttiğiniz özgeçmişin çıktısı var, dört katlanmış. Kenarında senin el yazınla bir not: “Hobiler kalsın.”', 'g5_bora_cv'],
+      [N, 'Telefonunu gösteriyor: bir e-posta. “Hobileriniz ilgimizi çekti. Perşembe görüşelim.” Bora bunu okurken ilk kez gülüyor.', 'g5_bora_satir'],
+      [N, '“Ezgi’nin yanına oturdum” diyor Bora. “Bir şey demedim. O da demedi. Bu da bir şeydir herhalde.”', 'g5_bora_ezgi'],
       [N, 'Bora odasına giriyor. Koridorun ucunda Nermin Teyze, kulağını Ezgi’lerin duvarına dayadığı bir su bardağına bastırmış.'],
       [N, 'Teyzen seni görüyor, parmağını dudağına götürüyor. Bardağı bırakmıyor.']],
       ipucu: 'Bir duvarın öbür yanında bir evlilik konuşuyor. Teyzen de dinliyor.',

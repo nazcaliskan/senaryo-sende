@@ -12,6 +12,8 @@ import { N } from '../_ortak.js';
 // Büyük kararlar: k7_hilmi_yardim / k7_hilmi_birak (r1b), k7_defter_al / k7_defter_geri (r7).
 // Delil: gozluk (r4 düğümü, her yolda).
 // Mini oyunlar: m7sohbet Deniz'in kırk taslağı (sohbet) · m7ara karanlık odada yansıma (ara).
+// Genişletme (2026-12): g7kutu çarşamba sabahı yüzük kutusu kayıp sanılıyor, k6_yuzuk_* okunur (g7_kutu_kos / _bekle -> g7kutu2)
+//   · g7cift şahitsiz çiftin fotoğrafı (g7_cift_sen / _toprak / _teyze -> r3b) · g7koridor koridorda örgü çantalı kadın (g7_koridor_* -> r8).
 
 export const cast = {};
 
@@ -42,8 +44,27 @@ export const bolum7 = {
       [N, 'Kutu sende. Her sabah uyanınca ilk iş cebine bakıyorsun; her sabah yerinde, her sabah biraz daha ağır.', 'k6_yuzuk_sen'],
       [N, 'Kutu Deniz’de. Her sabah sekizde sana tek kelimelik bir mesaj atıyor: “Yerinde.” Bir kere “Yerinde mi?” yazdı; sonra düzeltti.', 'k6_yuzuk_deniz'],
       [N, 'Kutu teyzende. Teyzen onu rugan çantasının iç gözünde, bir mendile sarılı taşıyor; çantayı bir kere bile yere koymadı.', 'k6_yuzuk_teyze'],
-      [N, 'Deniz her akşam dokuzda yine bir peçete fotoğrafı yolluyor. Bu hafta peçetelerde ne kayık var ne kuğu; gagası boş bir martı çiziyor.'],
-      [N, 'Bu akşam saat dokuzda telefonun titriyor. Bu sefer fotoğraf değil, mesaj.']],
+      [N, 'Deniz her akşam dokuzda yine bir peçete fotoğrafı yolluyor. Bu hafta peçetelerde ne kayık var ne kuğu; gagası boş bir martı çiziyor.']],
+      next: 'g7kutu' },
+
+    // Ek sahne (6. bölümdeki yüzük kararının karşılığı): çarşamba sabahı kutu kayıp sanılıyor. Karşılığı g7kutu2'de.
+    g7kutu: { set: 'apartman', soru: 'Kutu yok gibi. Ne yapacaksın?', lines: [
+      [N, 'Çarşamba sabahı, sekizi beş geçiyor.'],
+      [N, 'Cebine bakıyorsun; kutu yok. Montun öbür cebi, pantolon, çanta. Sonra çamaşır makinesinin camının arkasında lacivert bir şey dönüyor.', 'k6_yuzuk_sen'],
+      [N, 'Deniz’in her sabah sekizde attığı “Yerinde” gelmedi. Sekizi beş geçiyor, sonra sekizi yedi.', 'k6_yuzuk_deniz'],
+      [N, 'Teyzen arıyor, sesi fısıltı: çantanın iç gözü boş. Gece kutuyu çıkarıp bir yere koymuş, nereye koyduğunu hatırlamıyor.', 'k6_yuzuk_teyze']],
+      ipucu: 'Yüzükleri bir kere bir martı aldı. Bu sabah ne kadar çabuk paniğe kapıldığını herkes duyacak.',
+      choices: [
+        { t: 'Hemen ara, koş, herkesi uyandır.', to: 'g7kutu2', set: 'g7_kutu_kos' },
+        { t: 'Bir dakika bekle. Derin bir nefes al.', to: 'g7kutu2', set: 'g7_kutu_bekle' }] },
+
+    g7kutu2: { set: 'apartman', lines: [
+      [N, 'Makineyi durdurup kapağı açıyorsun. Köpüğün içinden kadife kutu çıkıyor, sırılsıklam ama kapalı. Yüzükler kuru.', 'k6_yuzuk_sen'],
+      [N, 'Sekizi on iki geçe mesaj geliyor: “Yerinde. Pardon. Uyuyakalmışım.” Arkasından bir kayık fotoğrafı.', 'k6_yuzuk_deniz'],
+      [N, 'Dokuzu iki geçe teyzen yine arıyor: kutu yastığının altındaymış. “Yaşlılık değil” diyor. “Dikkat.”', 'k6_yuzuk_teyze'],
+      [N, 'O beş dakikada iki kişiyi uyandırdın. Ezgi aile grubuna “Kim öldü?” yazdı; teyzen “Kimse ölmedi, yeğenim panikledi” diye cevap verdi.', 'g7_kutu_kos'],
+      [N, 'O bir dakikada saatin bütün saniyelerini saydın. Kimseye bir şey söylemedin; söylemediğin için kimse bir şey sormadı.', 'g7_kutu_bekle'],
+      [N, 'Akşam saat dokuzda telefonun titriyor. Bu sefer fotoğraf değil, mesaj.']],
       next: 'm7sohbet' },
 
     // Mini oyun (sohbet): Deniz'in kırk taslağı.
@@ -122,7 +143,17 @@ export const bolum7 = {
       ['nermin', 'Bu mendili eniştenle tanıştığım gece kullanmıştım. Bir daha kullanırım sanmıyordum.'],
       [N, 'Hilmi Bey nikâhı kıyarken bir kere bile deftere bakmıyor. Teyzeye bakıyor.'],
       [N, 'Çıkarken teyzen koridorda duruyor, arkasına bakmadan. “Onaylı suret almadık” diyor. Sonra gülmeye başlıyor; uzun zamandır böyle gülmemişti.']],
-      next: 'r2c' },
+      next: 'g7cift' },
+
+    // Ek sahne (yan karakter): şahitsiz çiftin fotoğrafçısı da yok. Karşılığı r3b'de, karanlık odada.
+    g7cift: { set: 'resmi_daire', on: ['nermin'], soru: 'Çiftin fotoğrafını kim çekecek?', lines: [
+      [N, 'Kapının önünde yeni evli çift duruyor; kız papatyaları göğsüne bastırmış. “Fotoğrafçımız yok” diyor oğlan. “Bir tane çeker misiniz?”'],
+      [N, 'Telefonunu sana uzatıyor. Ekranın camı çatlak değil ama parmak iziyle dolu. Teyzen çoktan çantasından mendil çıkarmış, camı silmek için elini uzatıyor.']],
+      ipucu: 'Bir nikâhın tek fotoğrafı bu olacak. Kimin çektiği, nasıl çıktığını belirler.',
+      choices: [
+        { t: 'Telefonu al, papatyaları ortalayarak çek.', to: 'r2c', set: 'g7_cift_sen' },
+        { t: 'Toprak’ı ara, ışığı nasıl ayarlayacağını sor.', to: 'r2c', set: 'g7_cift_toprak' },
+        { t: 'Telefonu teyzene ver: “Kırk yılın şahidi sensin.”', to: 'r2c', set: 'g7_cift_teyze' }] },
 
     r2c: { set: 'resmi_daire', on: ['hilmi'], soru: 'Hilmi Bey’in çerçevesine ne diyeceksin?', tepki: [{ satir: 1, secenekler: [{ t: 'Başınız sağ olsun.', y: 1, cevap: 'Sağ olun. On iki yıl oldu. Hâlâ söylenince iyi geliyor.' }, { t: '(fotoğrafa bak)', y: 0 }] }], lines: [
       [N, 'Teyzen merdivende telefonla konuşurken çantanı almak için odaya dönüyorsun. Hilmi Bey masasında, arkası dönük çerçeveyi eline almış.'],
@@ -140,7 +171,18 @@ export const bolum7 = {
       [N, 'Hilmi Bey başını sallıyor. “Doğru” diyor. “Bunu bir tek ben bilirim.” Çerçeveyi ters bırakmıyor; yan çeviriyor, ikisinin arası.', 'cerceve_siz'],
       [N, 'Hilmi Bey gülümsüyor. “Derdi ki: Hilmi, otuz dokuz yıl başkalarını evlendirdin, bir kere de kendine bak.” Çerçeveyi düz koyuyor.', 'cerceve_es'],
       [N, 'Merdivenden teyzenin sesi geliyor: “Yeğenim! Kuzguncuk’a gidecektin, geç kalıyorsun!” Teyzen her şeyi duymuştur; teyzen hep her şeyi duyar.']],
-      next: 'r3' },
+      next: 'g7koridor' },
+
+    // Ek sahne (küçük gizem): evlendirme dairesinin koridorunda örgü çantalı bir kadın. Karşılığı r8'de.
+    g7koridor: { set: 'resmi_daire', soru: 'Koridordaki kadına ne yapacaksın?', lines: [
+      [N, 'Çıkarken koridorun ucunda, su sebilinin başında biri duruyor: sırtı dönük, başında bir eşarp, kolunda kocaman bir örgü çanta.'],
+      [N, 'Çantanın ağzından bir peçete destesinin ucu görünüyor. Kadın bardağını bırakıp merdiven kapısına yürüyor; acele etmeden ama dönmeden.'],
+      [N, 'Koridorda hafif bir lavanta kokusu kalıyor. Aşağıdan teyzen yine sesleniyor: “Yeğenim!”']],
+      ipucu: 'Bu koridordan bugün kimler geçti? Biri arkasına bakmadan geçti.',
+      choices: [
+        { t: 'Merdiven kapısına koş.', to: 'r3', set: 'g7_koridor_kos' },
+        { t: 'Seslen: “Hanımefendi, çantanız açık!”', to: 'r3', set: 'g7_koridor_seslen' },
+        { t: 'Teyzene yetiş. Kuzguncuk bekliyor.', to: 'r3', set: 'g7_koridor_birak' }] },
 
     r3: { set: 'kuzguncuk', on: ['toprak', 'ceren'], lines: [
       [N, 'Öğleden sonra Kuzguncuk’a geçiyorsun; yokuşun ortasındaki yeşil, iki katlı ahşap evin kapısında pirinç bir tabela var: “Toprak. Fotoğraf.” Kapıyı Ceren açıyor, elinde bir dosya; sergiye on dört gün kalmış.'],
@@ -156,7 +198,10 @@ export const bolum7 = {
       [N, 'Duvarda Martı Hesabı’nın şimdiye kadar attığı altı kare yan yana asılı: nikâh, vapur, iskele, fırtına, yuva, çatı. Her birinin altında Toprak’ın kurşun kalemle yazdığı bir tarih ve bir saat var.'],
       ['toprak', 'Altısını da büyüttüm. Her birinin köşesine kırmızı halka çizdim. Çizgi hep aynı yerde. Aynı çatlak, aynı telefon.'],
       [N, 'Toprak çatı gecesinin karesini ipten indirip sana uzatıyor. Kare sahil yolundan, aşağıdan çekilmiş.'],
-      ['toprak', 'Bu karede bir şey var ama bulamıyorum. Üç gecedir bakıyorum. Senin gözün temiz; bak bakalım.']],
+      ['toprak', 'Bu karede bir şey var ama bulamıyorum. Üç gecedir bakıyorum. Senin gözün temiz; bak bakalım.'],
+      [N, 'Önce sabahki çiftin fotoğrafını gösteriyorsun; papatyalar kadrajın yarısını kaplıyor. Toprak bakıp “Fena değil” diyor. Bu ağızdan büyük laf.', 'g7_cift_sen'],
+      [N, 'Sabah telefonda ışığı nasıl ayarlayacağını Toprak söylemişti. Çiftin fotoğrafına bakıp “Gördün mü” diyor, gülerek. “Pencereyi arkana alacaksın, hep.”', 'g7_cift_toprak'],
+      [N, 'Teyzenin çektiği fotoğrafın sol köşesinde onun parmağı var, pembe ve kocaman. Toprak gülmemek için duvara dönüyor.', 'g7_cift_teyze']],
       next: 'm7ara' },
 
     // Mini oyun (ara): karanlık odada yansıma.
@@ -285,6 +330,9 @@ export const bolum7 = {
       [N, 'Gece yarısı teyzenin telefonu titriyor. Aile grubundan değil; özel bir mesaj. Gönderen: Martı Hesabı.'],
       [N, 'Teyzen mesajı yüksek sesle okuyor, yavaş yavaş: “Nermin Hanım, özür dilerim. Bu fotoğrafı atmamalıydım.”'],
       [N, '“Yarın akşam dokuzda gazinonun iskelesinde olacağım. Yalnız gelin.”'],
+      [N, 'Evlendirme dairesinin merdivenini hatırlıyorsun: aşağı baktığında kimse yoktu, basamakta yalnızca bir peçete köşesi. Fotoğraf o dakikalarda çekilmiş olmalı.', 'g7_koridor_kos'],
+      [N, 'Koridordaki kadını hatırlıyorsun: “Çantanız açık” deyince durmuş, ama dönmemişti. Fotoğraf o dakikalarda çekilmiş olmalı.', 'g7_koridor_seslen'],
+      [N, 'Koridordaki örgü çantalı kadın aklına geliyor. Arkana bakmadan çıkmıştın; o da arkasına bakmamıştı.', 'g7_koridor_birak'],
       [N, 'Teyzen telefonu dizine koyuyor. Pencereden gazinonun bacası görünüyor; bacanın ağzında rüzgârda kıpırdayan beyaz bir şey var. “Gideceğim” diyor teyzen, sana değil, bacaya.']],
       gelecek: 'Gelecek bölüm: Martının Yuvası. Deniz’in gemi sözleşmesinin süresi doluyor, Saadet Hanım’ın çantası bir şey kokuyor ve teyzen dokuzda iskeleye yalnız gidiyor.' }
   }

@@ -11,6 +11,8 @@ import { N } from '../_ortak.js';
 // Büyük kararlar: k9_oto_sen / k9_oto_ayna / k9_oto_bos (z4), k9_tel_sor / k9_tel_sus / k9_tel_deniz (z5).
 // Sonraki bölümün okuduğu küçük bayrak: izmir_git. Delil: bantli_lens (z5 düğümü, her yolda).
 // Mini oyunlar: m9sira tören programı (sıra) · m9ara sergi duvarı (ara).
+// Genişletme (2026-12, yalnızca bayrak): g9pasta pastacı “Ezgi & Deniz” yazmış (g9_pasta_duzelt / _kazi / _birak -> z1, z2)
+//   · g9ceren sahil yolunda Ceren ve bilezik (g9_bilezik_at / _sakla / _cekmece -> z9).
 
 export const cast = {};
 
@@ -73,7 +75,18 @@ export const bolum9 = {
       [N, 'Şekerliyi Toprak’a uzatıyorsun. Toprak alıp “Doğru tahmin” diyor. Deniz sütlü bardağa bakıyor; demek senin kahven bu, diye düşündüğü yüzünden belli.', 'kahve_paylas'],
       [N, '“Çay” diyor Deniz, kalemini indirerek. “Çay. Tabii. Bir ay, ve çay.” Toprak gülmemek için kahvesine eğiliyor.', 'kahve_cay'],
       [N, 'Deniz kapıdan çıkarken Toprak arkasından bakıyor. “Akşam sergide görüşürüz” diyor sana. “Gelirsen.” Sonra bir şey eklemiyor; eklemiyor ama bekliyor.']],
-      next: 'z1' },
+      next: 'g9pasta' },
+
+    // Ek sahne (komik): pastacı tören pastasına yanlış isim yazmış. Karşılığı z1'de, teyzenin salonunda.
+    g9pasta: { set: 'sokak', soru: 'Pastadaki isim yanlış. Ne yapacaksın?', lines: [
+      [N, 'Teyzenin evine giderken pastaneye uğruyorsun; yarınki tören pastası hazır. Pastacı kutuyu açıp gururla gösteriyor.'],
+      [N, 'Beyaz kremanın üstünde mavi harflerle: “Ezgi & Deniz.” Pastacı sipariş fişine bakıyor: “Sağdıç Deniz yazıyor ya burada, ben de...”'],
+      [N, 'Arkandaki sırada bekleyen kadın kutuya eğilip “Ay ne güzel, yeni çift mi?” diyor.']],
+      ipucu: 'Yarın bu pasta yüz kişinin önünde kesilecek. Üstünde ne yazdığını teyzen ilk bakışta görecek.',
+      choices: [
+        { t: '“Düzeltin lütfen. Ezgi ve Bora.”', to: 'z1', set: 'g9_pasta_duzelt' },
+        { t: 'Bir kaşık iste, “Deniz”i kendin kazı.', to: 'z1', set: 'g9_pasta_kazi' },
+        { t: 'Kutuyu kapat: “Kimse okumaz.”', to: 'z1', set: 'g9_pasta_birak' }] },
 
     z1: { set: 'apartman', on: ['nermin'], tepki: [{ satir: 3, secenekler: [{ t: 'Ne var aralarında?', y: 0, cevap: 'Yarın öğrenirsin. Ben de yarın öğreneceğim galiba.' }, { t: '(plana bak)', y: 0 }] }], lines: [
       [N, 'Öğlen teyzenin evindesin. Salonun ortasındaki masaya kocaman bir kâğıt serilmiş: yarın gecenin oturma planı. Otuz masa, bir yüzük masası, bir kürsü, bir mikrofon.'],
@@ -82,6 +95,9 @@ export const bolum9 = {
       ['nermin', 'Şükran’ı Saadet Hanım’ın yanına oturttum. Kırk yıllık bir şey var aralarında. Ben de yeni öğrendim.'],
       ['nermin', 'Bana hâlâ kızgınım deme. Kızgınım. Ama bu masa planını yalnız bitiremem.', 'k8_iskele_izle'],
       ['nermin', 'Dün gece bankta beklediğin için sağ ol. Kırk yıldır ilk kez biri benim yerime bekledi.', 'k8_iskele_saygi'],
+      [N, 'Pasta iki saat sonra gelecek; pastacı “Ezgi & Bora”yı bu sefer harf harf okuyarak yazıyormuş. Teyzen saatine bakıp planına bir not ekliyor: “Pasta 14.00.”', 'g9_pasta_duzelt'],
+      [N, 'Teyzen kutuyu açıyor: kremanın üstünde yalnızca “Ezgi &” kalmış. “Yarım kalmış bir isim” diyor. “Bu aileye yakışır.” Gülmemeye çalışıyor.', 'g9_pasta_kazi'],
+      [N, 'Teyzen kutuyu açıp okuyor, kapatıyor. “Ezgi ve Deniz” diyor. “Kimse okumaz, değil mi?” Bunu sana değil, kendine soruyor.', 'g9_pasta_birak'],
       [N, 'Teyzen tören programını eline alıyor. “Şimdi bunu sırala” diyor. “Bir kere söyleyeceğim.”']],
       next: 'm9sira' },
 
@@ -98,6 +114,8 @@ export const bolum9 = {
     z2: { set: 'apartman', on: ['nermin'], soru: 'Teyzene ne diyeceksin?', lines: [
       [N, 'Teyzen programı katlayıp çantasına koyuyor. Ama sıralamadığı bir madde daha var; kâğıdın en altına, kendi eliyle küçücük yazmış: “Martı Hesabı.”', 'program_dogru'],
       [N, 'Teyzen programı düzeltip çantasına koyuyor. Kâğıdın en altına kendi eliyle küçücük bir madde daha eklemiş: “Martı Hesabı.”', 'program_karisik'],
+      [N, 'Saat ikide kapı çalıyor; pastacının çırağı kutuyu iki eliyle uzatıyor. Teyzen kapağı aralayıp “Bora” yazısına uzun uzun bakıyor, sonra kapatıyor.', 'g9_pasta_duzelt'],
+      [N, 'Kazınmış pasta buzdolabında. Teyzen kutunun üstüne bir kâğıt yapıştırmış: “Açmayın. Yarım.”', 'g9_pasta_kazi'],
       [N, 'Pencerenin pervazında bir vazo var; içinde kır çiçekleri. Yanında kırmızı kadife bir kese.'],
       ['nermin', 'Kapıyı açtım sonunda. Sadece çiçekleri aldım. Adam “Yarın gece bir soru soracağım” dedi ve gitti. Ne soracak, bilmiyorum.'],
       [N, 'Teyzen bilmiyormuş gibi yapıyor. Keseyi eline alıp tartıyor; içinde ince, küçük bir şey var.'],
@@ -262,7 +280,18 @@ export const bolum9 = {
       [N, 'Toprak başını sallıyor. “Bakarız” diyor. “İyi bir kelime. Fotoğrafçıların kelimesi.”', 'pazartesi_bekle'],
       [N, 'Toprak bir süre susuyor. “Biliyorum” diyor. “Kadrajda hep belliydi. Ben sadece bakmak istemedim.” Elini omzuna koyup gidiyor.', 'pazartesi_ret'],
       [N, 'Eve yürürken sahil yolunun lambaları birer birer sönüyor.']],
-      next: 'z7' },
+      next: 'g9ceren' },
+
+    // Ek sahne (yan karakter): sahil yolunda Ceren, bileziği denize atmak üzere. Karşılığı z9'da.
+    g9ceren: { set: 'sokak', mood: G, on: ['ceren'], soru: 'Ceren bileziği atsın mı?', lines: [
+      [N, 'Sahil yolunun bir bankında Ceren oturuyor; sergiden kalan bir kadeh elinde. Öbür avucunda ince altın bilezik.'],
+      ['ceren', 'Deniz’in hatırladığı tek doğum günü hediyesi. İki yıldır atamadım. Bu gece denize atacağım. Sen şahit ol.'],
+      [N, 'Bileziği parmaklarının arasında çeviriyor. Aşağıda dalgalar kayalara vuruyor.']],
+      ipucu: 'Ceren bir şeyi bitirmek istiyor. Nasıl bittiği, yarın gece onu nasıl göreceğini değiştirir.',
+      choices: [
+        { t: '“At. Ben buradayım.”', to: 'z7', set: 'g9_bilezik_at' },
+        { t: '“Atma. Bende dursun, bir yıl sonra yine sor.”', to: 'z7', set: 'g9_bilezik_sakla' },
+        { t: '“Bir çekmeceye koy. Denize atılan geri gelir.”', to: 'z7', set: 'g9_bilezik_cekmece' }] },
 
     z7: { set: 'sokak', mood: G, on: ['deniz'], lines: [
       [N, 'Eve döndüğünde cebine bakıyorsun. Kutu orada. Açıyorsun: boş. Yuvalarda iki yüzüğün izi; yerlerinde menekşe kokulu, pembe bir kâğıt.', 'k6_yuzuk_sen'],
@@ -288,7 +317,10 @@ export const bolum9 = {
       [N, 'Teyzen derin bir nefes alıyor. “Güven” diyor. “Bu kelimeyi en son eniştenden duymuştum.” Telefonu kapatmadan önce bir kere burnunu çekiyor.', 'teyze_guven'],
       [N, 'Teyzen bir süre susuyor. “Affeder” diyor. “Ezgi beni hep affeder. Sorun o değil; ben kendimi affeder miyim, ona bakacağız.”', 'teyze_uyar'],
       [N, 'Teyzen kahkahayı basıyor; radyonun sesini bastırıyor. “Hırsız” diyor. “Kırk yıllık hırsız. Bunu deftere yazacağım.”', 'teyze_gul'],
-      [N, 'Telefonu kapatıp pencereden bakıyorsun. Teyzenin balkonunun ışığı yanıyor, korkuluğun üstünde gri bir gölge oturuyor.']],
+      [N, 'Telefonu kapatıp pencereden bakıyorsun. Teyzenin balkonunun ışığı yanıyor, korkuluğun üstünde gri bir gölge oturuyor.'],
+      [N, 'Ceren’den bir mesaj düşüyor: “Attım. Ses bile çıkmadı. İyi geceler.”', 'g9_bilezik_at'],
+      [N, 'Cebinde Ceren’in bileziği duruyor; ince, hafif. Bir yıl sonra sorulacak bir soru.', 'g9_bilezik_sakla'],
+      [N, 'Ceren’den bir mesaj düşüyor: “Çekmeceye koydum, kilitledim. Anahtarı da denize attım.” Arkasından bir gülme.', 'g9_bilezik_cekmece']],
       gelecek: 'Final: Herkesin Bir Yeri. Yüzük töreni akşamı. Martı Hesabı kim, açıklanacak; Madde 4 okunacak; ve herkes kendi masasına oturacak.' }
   }
 };

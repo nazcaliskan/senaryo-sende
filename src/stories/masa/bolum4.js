@@ -10,6 +10,8 @@ import { N } from '../_ortak.js';
 // Büyük kararlar: k4_bora_soyle / k4_bora_sakla (p3), k4_guverte_kos / k4_guverte_kal (p4).
 // Delil: ust_guverte (iki yolda da: koşarsan kendin görürsün, kalırsan Toprak anlatır).
 // Mini oyunlar: m4grup aile grubu (sohbet) · m4kanit Kabataş turnikesi (kanıt).
+// Genişletme (2026-12): g4ezgi adaya yaklaşırken Ezgi, k4_bora_* okunur (g4_ezgi_bora / _ada / _el -> p4f)
+//   · g4fayton hangi faytona binilecek (g4_fayton_teyze / _sukran / _yuru -> p6k; resepsiyon satırı p6'dan p6k'ye taşındı).
 
 export const cast = {};
 
@@ -241,13 +243,28 @@ export const bolum4 = {
       [N, 'Teyzen defterini açıp bir şey yazıyor. “Çatı. Merdiven. Bekçi” diyor. Planın ilk üç kelimesi.', 'yuva_teyze'],
       [N, 'Vapur Kınalı’yı, Burgaz’ı, Heybeli’yi geçiyor. Her iskelede birkaç kişi iniyor; teyzen her inen bekâra bir kere bakıyor.'],
       [N, 'Büyükada göründüğünde Ezgi Sıra 8’den kalkıp pencereye yapışıyor. Bora arkasında duruyor.']],
-      next: 'p4f' },
+      next: 'g4ezgi' },
+
+    // Ek sahne (büyük kararın karşılığı, k4_bora_*): adaya yaklaşırken Ezgi seni çağırıyor. Karşılığı p4f'de, rampada.
+    g4ezgi: { set: 'vapur', on: ['ezgi', 'bora'], soru: 'Ezgi’ye ne diyeceksin?', lines: [
+      [N, 'Heybeli’den sonra Ezgi seni pencere kenarına çağırıyor. Elinde kâğıt bardakta yarısı soğumuş bir çay.'],
+      ['ezgi', 'Üç hafta. Sen biliyor muydun? Bana doğru söyle, bugün herkes doğru söylesin.', 'k4_bora_soyle'],
+      ['ezgi', 'Bora’nın gözleri kıpkırmızı. Rüzgâr dedi. Rüzgâr kimsenin gözünü o kadar kızartmaz.', 'k4_bora_sakla'],
+      [N, 'Bora iki sıra arkada oturuyor, iki eliyle valizinin sapını tutuyor. Bu tarafa bakmıyor.']],
+      ipucu: 'Ezgi adaya ne düşünerek ineceğini senden duymak istiyor.',
+      choices: [
+        { t: '“Ona sor, bana değil. Yanına otur.”', to: 'p4f', set: 'g4_ezgi_bora' },
+        { t: '“Bugün kimse kimseye kızmasın. Adaya varıyoruz.”', to: 'p4f', set: 'g4_ezgi_ada' },
+        { t: 'Elini tut. Bir şey deme.', to: 'p4f', set: 'g4_ezgi_el' }] },
 
     p4f: { set: 'iskele', mood: 'bahce', on: ['ezgi', 'bora'], tepki: [{ satir: 1, secenekler: [{ t: 'Ne güzel, değil mi?', y: 1, cevap: 'Güzel. Güzel olmasa daha kolaydı.' }, { t: '(sus)', y: 0 }] }], lines: [
       [N, 'Vapur iskeleye yanaşıyor. Halatlar atılıyor, rampanın demiri tahtalara çarpıyor.'],
       ['ezgi', 'Adaya ilk kez on yaşında gelmiştim. Annem beni bir faytona bindirdi, “Bir gün balayına burada geleceksin” dedi. Haklı çıktı. Annem hep haklı çıkıyor.'],
       [N, 'Ezgi valizini kendisi taşıyor; Bora’nın uzattığı eli görmüyor. Bora iki adım arkasından yürüyor.', 'k4_bora_soyle'],
-      [N, 'Ezgi Bora’nın koluna giriyor, rampadan birlikte iniyorlar. Bora’nın iç cebindeki zarf her adımda biraz daha ağırlaşıyor.', 'k4_bora_sakla']],
+      [N, 'Ezgi Bora’nın koluna giriyor, rampadan birlikte iniyorlar. Bora’nın iç cebindeki zarf her adımda biraz daha ağırlaşıyor.', 'k4_bora_sakla'],
+      [N, 'Ezgi son on dakikayı Bora’nın yanında oturarak geçirdi. Konuşmadılar ama Ezgi kalkmadı da.', 'g4_ezgi_bora'],
+      [N, 'Ezgi rampanın ucunda gözlüğünü takıyor. “Ada” diyor kendi kendine. “Bugün yalnızca ada.”', 'g4_ezgi_ada'],
+      [N, 'Ezgi rampadan inerken elini bir kez daha sıkıyor, sonra bırakıyor.', 'g4_ezgi_el']],
       next: 'p5' },
 
     p5: { set: 'iskele', mood: 'bahce', on: ['nermin', 'sukran', 'deniz'], soru: 'Şükran Hanım’a ne diyeceksin?', lines: [
@@ -268,15 +285,29 @@ export const bolum4 = {
       [N, 'Deniz’in elini tutuyorsun. Deniz bir an donuyor, sonra parmaklarını seninkilere geçiriyor. Şükran Hanım bunu not ediyor; yeşil kapaklı bir deftere.', 'sukran_el'],
       [N, 'Melis Deniz’e elini uzatıyor. “Ege kıyılarını çiziyorum” diyor. “Bir yıllık bir gemi projesi. Sizin adınızı çok duydum.”'],
       [N, 'Deniz elini sıkıyor ve bir an fazla tutuyor; harita konuşan biriyle ilk kez karşılaşmış gibi.'],
-      [N, 'Faytonlar yokuşa dizilmiş. Teyzen bir faytona biniyor, Şükran Hanım öbürüne. İki fayton aynı otele gidiyor.'],
-      [N, 'Otelin resepsiyonunda Ezgi ile Bora’ya avluya bakan standart bir oda veriliyor; iki ayrı yatak. Sana ve Deniz’e bir anahtar uzatılıyor: “Balayı süiti.”']],
-      next: 'p6k' },
+      [N, 'Faytonlar yokuşa dizilmiş. Teyzen bir faytona biniyor, Şükran Hanım öbürüne. İki fayton aynı otele gidiyor.']],
+      next: 'g4fayton' },
 
-    p6k: { set: 'sokak', mood: 'bahce', on: ['ezgi', 'nermin', 'deniz'], tepki: [{ satir: 2, secenekler: [{ t: 'Haklısın.', y: 1, cevap: 'Biliyorum. Annem de biliyor, sorun o.' }, { t: '(anahtara bak)', y: 0 }] }], soru: 'Süitin anahtarını ne yapacaksın?', lines: [
+    // Ek sahne (komik): hangi faytona bineceksin? Karşılığı p6k'de, resepsiyonda.
+    g4fayton: { set: 'sokak', mood: 'bahce', on: ['nermin', 'sukran', 'deniz'], soru: 'Hangi faytona bineceksin?', lines: [
+      [N, 'Faytoncu kırbacını omzuna atıp sana bakıyor. “İki faytonda da bir kişilik yer kaldı” diyor. “Hangisine bineceksin?”'],
+      [N, 'Teyzen faytonun içinden yanındaki minderi pat pat vuruyor. Öbür faytonda Şükran Hanım şemsiyesini kapatıp yer açıyor; Melis yanında.'],
+      [N, 'Deniz valizini yere bırakmış, yokuşa bakıyor. “Ben yürürüm” diyor. “Atlara yazık.”']],
+      ipucu: 'İki çöpçatan aynı yokuşu çıkıyor. Hangisinin yanında olduğun ikisi tarafından da not edilecek.',
+      choices: [
+        { t: 'Teyzenin yanına bin.', to: 'p6k', set: 'g4_fayton_teyze' },
+        { t: 'Şükran Hanım’ın faytonuna bin.', to: 'p6k', set: 'g4_fayton_sukran' },
+        { t: 'Deniz’le yokuşu yürü.', to: 'p6k', set: 'g4_fayton_yuru' }] },
+
+    p6k: { set: 'sokak', mood: 'bahce', on: ['ezgi', 'nermin', 'deniz'], tepki: [{ satir: 3, secenekler: [{ t: 'Haklısın.', y: 1, cevap: 'Biliyorum. Annem de biliyor, sorun o.' }, { t: '(anahtara bak)', y: 0 }] }], soru: 'Süitin anahtarını ne yapacaksın?', lines: [
+      [N, 'Otelin resepsiyonunda Ezgi ile Bora’ya avluya bakan standart bir oda veriliyor; iki ayrı yatak. Sana ve Deniz’e bir anahtar uzatılıyor: “Balayı süiti.”'],
       [N, 'Ezgi anahtara bakıyor, sonra annesine. Teyzen başka tarafa, çok uzaklara bakıyor.'],
       [N, 'Resepsiyondaki genç “Başka oda yok” diyor. “Son iki odayı da bir hanımefendi tuttu. Yeşil şemsiyeli.” Teyzenin yüzü bir an kararıyor.'],
       ['ezgi', 'Anne. Balayı benim balayım. Süit neden onlara?'],
       ['nermin', 'Çünkü sizin evliliğiniz kâğıtta, yavrum. Onlarınki daha kâğıtta bile değil. Yardıma ihtiyaçları var.'],
+      [N, 'Yokuş boyunca teyzen Şükran Hanım’ın kırk yıllık rekorunu saydı: on yedi çift, üçü boşandı. “Benimkilerden hiçbiri boşanmadı” dedi, iki kere.', 'g4_fayton_teyze'],
+      [N, 'Şükran Hanım faytonda Melis’in haritalarını anlattı; resepsiyonda da yeşil defterine bir şey yazıyor. Teyzen seni görünce dudaklarını büzüyor.', 'g4_fayton_sukran'],
+      [N, 'Deniz’le yokuşu yürüyerek çıktınız; ikiniz de terli, ayakkabılarınız tozlu. Deniz yolda iki kere durup haritaya bakmadan doğru sokağı buldu.', 'g4_fayton_yuru'],
       [N, 'Deniz anahtara bakıyor, sonra sana. Kulakları kızarmış. Anahtarlığın ucunda kocaman, kırmızı, kalp biçimli bir plastik sallanıyor.']],
       ipucu: 'Bir anahtar bir haftanın kimin olacağını belirler. Ezgi de bekliyor.',
       choices: [

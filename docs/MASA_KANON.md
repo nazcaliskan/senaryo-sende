@@ -155,3 +155,24 @@ Kanonu değiştirmez; Martı Hesabı gizemine yeni ipucu eklenmez (oyunlar yaln�
   s2 bölündü -> m5sira teyzen isim kartlarını karışık söylüyor (baş, kendisi, sağı Saadet, sen ve Deniz, en son Toprak), Şükran Hanım yirmi adım öteden laf atıyor -> m5_plan_dogru / _karisik s6k’da teyzen. s4 bölündü -> m5ara haritasız Aya Yorgi yolu (kaldırımda tebeşir ok, gölgede uçmuş dilek bezi, penceredeki teyze) -> m5_yol_bulundu / _kayip s4b’de Deniz. s6 bölündü -> m5toprak akşam Toprak bankından (“bir fotoğrafçı kendini çekmeli mi?”) -> m5_toprak_cek / _gor / _sus s7’de Toprak. s7 süreli (varsayılan ezgi_saril). s3’te Toprak’ın dört satırı bir anlatıcı vuruşuyla bölündü.
 - 6: soğuk açılış (çatıda Madde 4’ün ilk iki kelimesi, rüzgâr, martı). Görev `m6_kulup` (ezgi, tel, plan, aksam = m6sira, kahve, sergi, hilmi, oyun, bekci = m6kanit, cati; 5 yeter). Yan `m6_yan` (deniz = m6deniz, balkon = m3b, yuzuk = m5).
   m2 bölündü -> m6sira teyzen Kuruluş Yemeği’nin sırasını söylüyor (mum, kolonya ilk zilden önce, çorba ilk zilde, kâse tatlıdan önce, tatlı), Ezgi laf sokuyor -> m6_aksam_dogru / _karisik m3’te. m2c -> m6deniz Deniz davetiyeyi okuyor (“kıyafet: yeşil çorap”), ne götüreyim -> m6_deniz_kendin / _kayik / _harita m3’te Deniz. m3b süreli (varsayılan balkon_sen). m4 bölündü -> m6kanit bekçi çatıyı açmıyor: Martı Hesabı’nın yuva karesi (her yolda) ya da Toprak’ın düğün karesi (yuva_sir değilse) doğru, teyzenin defteri yanlış, kuru pasta komik -> m6_bekci_acti / _kizgin m5’te. m2k’de Ceren sahnede.
+
+## Genişletme (2026-12, 2-9. bölüm ek sahneleri)
+Karar omurgası, sonlar, kapılar ve gizemin çözümü aynı. Ek bayraklar (g2_… - g9_…) yalnızca kendi bölümlerinde okunur, güven ve
+durust değiştirmez. Bölümler 2.390-2.470 kelime. Yeni konuşan karakter yok (pastacı, kurye, faytoncu, komşu, yeni evli çift anlatıcı
+ağzından konuşur). 1. bölüme dokunulmadı.
+- 2: g2bebek: Masa 7’deki bebek Saadet Hanım’ın kuğusunu ister; kuğuyu verirsen kınada bütün bahçede ilk susan o olur, Saadet Hanım
+  gösteriden sonra ona bakar (k8, k9b). g2zarf: merdivende Bora’nın antetli zarfı; üst kenarına bakarsan “İnsan Kaynakları” (k6, k7c).
+- 3: g3plan: girişteki oturma planında kartın Masa 1’e, Deniz’in yanına iğnelenmiş, Ceren Masa 7’de (d3, d5c). g3hilmi: nikâh memurunun
+  gözlüğünün bandı açılmış, kalemi yazmıyor; teyzen onu görünce geri döner (d4’te bant, senin ya da teyzenin kalemi).
+- 4: g4ezgi: Heybeli’den sonra Ezgi seni çağırır, k4_bora_*’ya göre iki ayrı soru (p4f’de rampada). g4fayton: teyzenin, Şükran Hanım’ın
+  faytonu ya da Deniz’le yokuş (p6k’de resepsiyon; balayı süiti satırı p6’dan p6k’ye taşındı, tepki satırı 3 oldu).
+- 5: g5kaymak: kahvaltı büfesinde son kaymak, Melis’le (s1, s1b, s4d). g5bora: lobide Bora’nın özgeçmişi; “Hobiler” satırını
+  bırakırsan perşembeye iş görüşmesi gelir (s5).
+- 6: g6sandalye: kiralık sandalyelerden biri eksik; ayakta servis, karşı komşu ya da Ezgi’nin çocukluk taburesi (m2, m2e).
+  g6saadet: sabah Saadet Hanım arar, Deniz’in gece nereye gideceğini sorar (m6’da Martı Hesabı’nın çatı karesinden sonra).
+- 7: g7kutu: çarşamba sabahı yüzük kutusu kayıp sanılır, k6_yuzuk_*’ya göre çamaşır makinesi, Deniz’in gecikmiş “Yerinde”si ya da
+  teyzenin yastığı (g7kutu2). g7cift: şahitsiz çiftin fotoğrafını kim çeker (r3b’de Toprak bakar). g7koridor: evlendirme dairesinin
+  koridorunda sırtı dönük, örgü çantalı, lavanta kokan bir kadın (r8’de Martı Hesabı’nın mesajından sonra). Gizem kuralı korunur: kadının yüzü görünmez.
+- 8: g8tramvay: Deniz kaptana giderken dosyayı tramvayda unutur (y1c). g8buket: teyzenin kapısında Hilmi Bey’in kır çiçekleri,
+  hilmi_buket okunur; “Sonbaharı seversin” dersen teyzen kimden duyduğunu sorar (g8buket2).
+- 9: g9pasta: pastacı tören pastasına “Ezgi & Deniz” yazmış (z1, z2). g9ceren: sahil yolunda Ceren, bileziği denize atmak üzere (z9).

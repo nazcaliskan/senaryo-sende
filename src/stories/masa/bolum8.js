@@ -11,6 +11,8 @@ import { N } from '../_ortak.js';
 // Büyük kararlar: k8_gemi_git / k8_gemi_kal / k8_gemi_sart (y1), k8_iskele_izle / k8_iskele_saygi (y5).
 // Delil: zarf_koku (y0'da sorarsan ya da Deniz'e söylersen).
 // Mini oyunlar: m8ara Deniz'in evi (ara) · m8sohbet teyzen yazıyor (sohbet).
+// Genişletme (2026-12, yalnızca bayrak): g8tramvay Deniz dosyayı tramvayda unutuyor (g8_dosya_atla / _bagir / _sessiz -> y1c)
+//   · g8buket teyzenin kapısında Hilmi Bey'in buketi, hilmi_buket okunur (g8_buket_ver / _birak / _sonbahar -> g8buket2).
 
 export const cast = {};
 
@@ -106,11 +108,25 @@ export const bolum8 = {
       ['deniz', 'Şart. Sözleşmeye şart koymak. Bunu sen bana öğrettin, bir peçetede.', 'k8_gemi_sart'],
       [N, 'Deniz sözleşmenin en altına küçük harflerle bir satır ekliyor: “Son karar yüzük töreninden sonra.” Sonra imzalıyor.', 'k8_gemi_sart'],
       [N, 'Saat dörde çeyrek var. Deniz sözleşmeyi bir dosyaya koyup ceketini giyiyor; düğmeyi yanlış iliğe takıyor.']],
-      next: 'y1c' },
+      next: 'g8tramvay' },
+
+    // Ek sahne (komik): tramvayda Deniz dosyayı koltukta unutuyor. Karşılığı y1c'de, kaptanın merdiveninde.
+    g8tramvay: { set: 'sokak', on: ['deniz'], soru: 'Dosya koltukta kaldı. Ne yapacaksın?', lines: [
+      [N, 'Karaköy’e tramvayla iniyorsunuz. Deniz bütün yol camdan dışarı bakıp dudaklarının arasında bir şey tekrarlıyor; kaptana söyleyeceği cümle.'],
+      [N, 'Karaköy durağında kapılar açılıyor. Deniz fırlayıp iniyor. Dosya koltukta, onun oturduğu yerde kalıyor.'],
+      [N, 'Kapıların kapanma sesi başlıyor. Deniz perondan sana el sallıyor, eli boş, hiçbir şeyden habersiz.']],
+      ipucu: 'Deniz her şeyi kaybeder. Bu sefer kaybettiği şey bir yıl.',
+      choices: [
+        { t: 'Dosyayı kap, kapılar kapanmadan atla.', to: 'y1c', set: 'g8_dosya_atla' },
+        { t: 'Bağır: “Deniz, dosya!”', to: 'y1c', set: 'g8_dosya_bagir' },
+        { t: 'Dosyayı sessizce al, koltuğunun altına sıkıştır, in.', to: 'y1c', set: 'g8_dosya_sessiz' }] },
 
     y1c: { set: 'sokak', on: ['deniz'], soru: 'Kaptanın kapısında ne yapacaksın?', lines: [
       [N, 'Kaptanın ofisi Karaköy’de, bir gemi acentesinin üst katında. Merdivenin başında Deniz duruyor; dosya elinde, ceketi hâlâ yanlış iliklenmiş.'],
       ['deniz', 'Kaptan iyi adam. Karısının yüzüğünü de kırk yıl önce bir martı almış, biliyor musun? Bana ilk görüşmede anlattı. Bu şehirde herkesin bir martısı var.'],
+      [N, 'Kapılar arkandan kapanırken montunun eteği sıkıştı; peronda Deniz seni kapıdan çekip çıkardı. Dosya göğsünde, ikiniz de nefes nefese.', 'g8_dosya_atla'],
+      [N, 'Bağırdığında bütün vagon döndü. Deniz kapıdan elini uzatıp dosyayı kaptı; kapı koluna çarptı. Şimdi kolunu ovuşturuyor.', 'g8_dosya_bagir'],
+      [N, 'Merdivenin başında Deniz eline bakıyor; dosya yok. Sonra senin koltuğunun altında görüyor. “Ben bir şey kaybetmeden önce sen mi buluyorsun?” diyor.', 'g8_dosya_sessiz'],
       ['deniz', 'Benimle içeri gelir misin? Yani gelme. Yani gel. Bilmiyorum.'],
       [N, 'Deniz’in elindeki dosya hafifçe titriyor. Merdivenden aşağıya gemi yağı ve çay kokusu geliyor. Yukarıdan bir telsiz cızırdıyor.']],
       ipucu: 'Bazı kapılara bir kişi girer. Bazılarına iki. Deniz bunu sana bırakıyor.',
@@ -284,6 +300,24 @@ export const bolum8 = {
       [N, 'Grup kırk saniye susuyor. Sonra iki yüz on dört kişi aynı anda yazmaya başlıyor: dayılar, halalar, Masa 7’nin mimarı, bir de adı olmayan bir nokta. Martı Hesabı yalnızca bir kalp bırakıyor.'],
       [N, 'Ezgi ilk yazanlardan: “ANNE.” Sonra: “Organizatörümüz var.” Teyzen bunu okuyup sana bakıyor; bir şey demiyor.', 'organizator_ol'],
       [N, 'Ezgi ilk yazanlardan: “ANNE.” Sonra yalnızca bir kalp.', '!organizator_ol']],
+      next: 'g8buket' },
+
+    // Ek sahne (Hilmi Bey'in buketiyle verdiğin kararın karşılığı): teyzenin kapısında kır çiçekleri. Karşılığı g8buket2'de.
+    g8buket: { set: 'apartman', mood: 'gece', on: ['nermin'], soru: 'Buketi ne yapacaksın?', lines: [
+      [N, 'Teyzeni evine bırakıyorsun. Hilmi Bey’in buketi bütün akşam senin kolunun altındaydı; kâğıdı buruşmuş, bir papatyanın boynu kırılmış.', 'hilmi_buket'],
+      [N, 'Teyzeni evine bırakıyorsun. Kapının önündeki paspasta bir kır çiçeği buketi duruyor; Hilmi Bey sonunda bırakıp gitmiş.', '!hilmi_buket'],
+      [N, 'Teyzen bukete bakıyor, sonra sana. Anahtarı kilide sokmadan bekliyor.']],
+      ipucu: 'Teyzen kırk yıldır başkalarının çiçeğini taşıdı. Bu buket onun.',
+      choices: [
+        { t: 'Buketi teyzene uzat: “Hilmi Bey’den.”', to: 'g8buket2', set: 'g8_buket_ver' },
+        { t: 'Buketi kapının yanına bırak. Karar teyzenin.', to: 'g8buket2', set: 'g8_buket_birak' },
+        { t: '“Kır çiçeği bunlar. Sonbaharı seversin.”', to: 'g8buket2', set: 'g8_buket_sonbahar' }] },
+
+    g8buket2: { set: 'apartman', mood: 'gece', on: ['nermin'], lines: [
+      [N, 'Teyzen buketi alıp kokluyor, bir şey demiyor. Kapı kapanınca mutfağın ışığı yanıyor; dolap kapakları açılıp kapanıyor, vazo arıyor.', 'g8_buket_ver'],
+      [N, 'Teyzen içeri girip kapıyı kapatıyor. Bir dakika sonra kapı yeniden aralanıyor; bir el uzanıp buketi alıyor.', 'g8_buket_birak'],
+      [N, 'Teyzen dönüp sana bakıyor. “Sonbaharı sevdiğimi kimden duydun?” diyor. Cevap vermene fırsat vermeden buketi alıp içeri giriyor.', 'g8_buket_sonbahar'],
+      [N, 'Merdivenden inerken teyzenin penceresinde bir gölge görüyorsun; elinde bir şey var, bir pencereye bir vazoya bakıyor.']],
       next: 'y8a' },
 
     y8a: { set: 'sokak', mood: 'gece', on: ['deniz'], tepki: [{ satir: 1, secenekler: [{ t: 'Gelir birazdan.', y: 1, cevap: 'Gelir. Herhalde. Annem hep gelir.' }, { t: '(bacaya bak)', y: 0 }] }], soru: 'Deniz’e şüpheni söyleyecek misin?', lines: [

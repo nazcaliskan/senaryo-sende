@@ -11,6 +11,8 @@ import { N } from '../_ortak.js';
 // Büyük kararlar: k6_toprak_acik / k6_toprak_arkadas / k6_toprak_sergi (m3), k6_yuzuk_sen / k6_yuzuk_deniz / k6_yuzuk_teyze (m5b).
 // Delil: cati_kugu (m5 düğümü).
 // Mini oyunlar: m6sira kuruluş yemeğinin sırası (sıra) · m6kanit bekçiye ne gösterirsin (kanıt).
+// Genişletme (2026-12): g6sandalye kiralık sandalyelerden biri eksik (g6_sandalye_ayak / _komsu / _tabure -> m2, m2e)
+//   · g6saadet sabah Saadet Hanım Deniz'in gece nereye gideceğini soruyor (g6_saadet_soyle / _yalan / _pasta -> m6).
 
 export const cast = {};
 
@@ -56,7 +58,18 @@ export const bolum6 = {
       [N, 'Martı Hesabı’nın karelerindeki çapraz çizgiyi bu telefon bırakamaz. Ezgi’nin telefonu temiz.'],
       ['ezgi', 'Ne bakıyorsun? Telefonuma mı? Martı Hesabı ben miyim sanıyorsun? Ben fotoğraf çekmeyi bilsem çocukluğumun yarısında kadrajın ortasında olmazdım.'],
       [N, 'Dışarıdan bir tencere kapağı sesi geliyor, sonra teyzenin sesi: “Yemek yedide! Kim yardım edecek?”']],
-      next: 'm1' },
+      next: 'g6sandalye' },
+
+    // Ek sahne (komik): kiralık sandalyelerden biri eksik. Karşılığı m2'de, sofrada.
+    g6sandalye: { set: 'apartman', soru: 'Bir sandalye eksik. Ne yapacaksın?', lines: [
+      [N, 'Saat altıda kapı çalıyor. Sandalye kiralamadan bir kurye, katlanır sandalyeleri merdivenden ikişer ikişer taşıyor.'],
+      [N, 'Kurye son sandalyeyi bırakıp sayıyor: on üç. Teyzenin kâğıdında on dört yazıyor. Kurye omuz silkiyor: “Depoda bu kadar vardı.”'],
+      [N, 'Mutfaktan teyzenin sesi geliyor: “Bir sandalye eksikse bir misafir fazladır! Hangisi, sen bul!”']],
+      ipucu: 'Teyzenin sofrasında herkesin bir yeri var. Eksik olanı nasıl tamamladığın, bu akşam masada görünecek.',
+      choices: [
+        { t: '“Ben ayakta dururum, servis yaparım.”', to: 'm1', set: 'g6_sandalye_ayak' },
+        { t: 'Karşı komşunun kapısını çal, bir sandalye iste.', to: 'm1', set: 'g6_sandalye_komsu' },
+        { t: 'Ezgi’nin odasındaki çocukluk taburesini getir.', to: 'm1', set: 'g6_sandalye_tabure' }] },
 
     m1: { set: 'apartman', on: ['nermin'], tepki: [{ satir: 1, secenekler: [{ t: 'Ben gelmezdim.', y: -1, cevap: 'Sen gelirdin. Sen her yere gelirsin, sonra şikâyet edersin.' }, { t: '(önlüğü bağla)', y: 0 }] }], lines: [
       [N, 'Mutfakta teyzen dört ocağın dördünü de yakmış. Tezgâhta bir sıra kâse, bir sıra mum, bir şişe limon kolonyası.'],
@@ -105,6 +118,9 @@ export const bolum6 = {
       [N, 'Kapıyı Bora açıyor: beyaz gömlek, siyah önlük, kolunda bir peçete. Teyzen onu bu gece garson tutmuş. “İşsiz damat evde oturmaz” demiş.'],
       [N, 'Masa 7 dolup taşıyor. Mimar, dişçi, dayı oğlu, Ceren. Deniz en son geliyor; paçasının altından yeşil çorabı görünüyor. Davetiyede “Kıyafet: yeşil çorap” yazıyormuş.'],
       [N, 'Ceren masada senin karşına oturuyor. Bileziği bileğinde yok. “Mimar sordu, neden takıyorsun diye” diyor. “Bir cevap bulamadım, çıkardım.”'],
+      [N, 'Sen ayaktasın, elinde tepsi, masanın çevresinde dönüyorsun. Mimar sana iki kere yerini vermeye kalkıyor, dişçi bir kere.', 'g6_sandalye_ayak'],
+      [N, 'Karşı komşunun sandalyesi masanın başında; komşu da peşinden gelip oturmuş. Teyzen onu hemen Masa 7 Kulübü’ne yazıyor.', 'g6_sandalye_komsu'],
+      [N, 'Sen Ezgi’nin çocukluk taburesindesin; masanın kenarı çenene geliyor. Ceren gülmemek için peçetesini ısırıyor.', 'g6_sandalye_tabure'],
       ['nermin', 'Yeğenim. Kulübün ilk konuşmasını sen yapacaksın. Bir kadeh. Kime kaldırırsan kulüp onun adına kurulur.']],
       ipucu: 'Bir kadeh bir masanın kime ait olduğunu söyler. Bu masada herkesin gözü bardağında.',
       choices: [
@@ -143,6 +159,9 @@ export const bolum6 = {
       next: 'm2e' },
 
     m2e: { set: 'apartman', on: ['ezgi', 'bora'], soru: 'Ezgi’nin uzattığı kravatı ne yapacaksın?', lines: [
+      [N, 'Karşı komşu sandalyesini katlayıp kapıda teyzene kulübün ikinci toplantısının tarihini soruyor. Teyzen takvimini çıkarıyor.', 'g6_sandalye_komsu'],
+      [N, 'Bütün akşam ayaktaydın; ayakların sızlıyor. Bora geçerken elindeki tepsiyi sessizce senden alıyor.', 'g6_sandalye_ayak'],
+      [N, 'Ezgi taburesine bakıp gülümsüyor. “Ben bunun üstünde ödev yapardım” diyor. “Annem altına yastık koyardı.”', 'g6_sandalye_tabure'],
       [N, 'Misafirler gidince mutfak kapısında Ezgi’yi buluyorsun. Elinde lacivert, ipek bir kravat; Bora’nın düğün kravatı.'],
       ['ezgi', 'Bunu adadan beri saklıyorum. Bavulumda. Ona geri vermek istiyorum ama elden veremem; elden verirsem barışırız, barışırsam ağlarım.'],
       [N, 'Bora salonda tabakları topluyor; önlüğünü çıkarmamış. Mimarın kartviziti göğüs cebinde.'],
@@ -158,7 +177,18 @@ export const bolum6 = {
       [N, 'Kravatı Bora’nın önlük cebine sıkıştırıyorsun. Bora fark edip çıkarıyor, kravata bakıyor, sonra mutfak kapısındaki Ezgi’ye. Kimse bir şey demiyor.', 'kravat_cep'],
       [N, 'Ezgi kravatı katlayıp çantasına koyuyor. “Yarın” diyor. “Yarın iyi bir gün.” Bora salondan ona bakıyor; Ezgi bakışı bu sefer görüyor.', 'kravat_yarin'],
       [N, 'Teyzen mutfakta bulaşıkları yıkıyor, sırtı size dönük. Ama musluğu kapatmış; dinliyor.']],
-      next: 'm3' },
+      next: 'g6saadet' },
+
+    // Ek sahne (küçük gizem): sabah Saadet Hanım arıyor, Deniz'in gece nereye gideceğini soruyor. Karşılığı m6'da.
+    g6saadet: { set: 'apartman', on: ['saadet'], soru: 'Saadet Hanım’a ne diyeceksin?', lines: [
+      [N, 'Ertesi sabah sekizde telefonun çalıyor. Saadet Hanım; arkadan bir çaydanlığın ıslığı geliyor.'],
+      ['saadet', 'Pastalarım beğenildi mi? Deniz söylemez, sen söyle. Başım geçti, merak etme.'],
+      ['saadet', 'Bir de Deniz bu gece bir yere gidecekmiş, dün akşam mutfakta söylendi. Nereye, biliyor musun? Üşümesin diye soruyorum.']],
+      ipucu: 'Bu gece nereye gittiğinizi bilen herkes, oraya da gelebilir.',
+      choices: [
+        { t: '“Gazinonun çatısına. Yüzükleri arayacağız.”', to: 'm3', set: 'g6_saadet_soyle' },
+        { t: '“Bilmiyorum. Bir yürüyüş galiba.”', to: 'm3', set: 'g6_saadet_yalan' },
+        { t: '“Pastalar çok beğenildi.” Konuyu kapat.', to: 'm3', set: 'g6_saadet_pasta' }] },
 
     m3: { set: 'kafe', on: ['toprak'], soru: 'Toprak soruyor: “Bu kahve gerçek mi?”', lines: [
       [N, 'Ertesi sabah sahil yolundaki kafede mermer masalar, hasır sandalyeler ve camın arkasında Boğaz var. Toprak bir köşede; makinesi yanında değil. Elleri boş kalınca ne yapacağını bilmiyor; fincanı iki eliyle tutuyor.'],
@@ -286,6 +316,8 @@ export const bolum6 = {
     m6: { set: 'sokak', mood: 'gece', son: true, on: ['deniz'], lines: [
       [N, 'Telefonun titriyor. Martı Hesabı bir kare atmış: çatı, baca, fenerin ışığında iki silüet. Kare aşağıdan, sahil yolundan çekilmiş.'],
       [N, 'Altında tek satır: “Madde 4 artık bir martıda. Yirmi gün.”'],
+      [N, 'Sabah Saadet Hanım’a “çatı” demiştin. Bu çatıyı bu gece bilen üç kişi vardı. Belki dört.', 'g6_saadet_soyle'],
+      [N, 'Sabah Saadet Hanım’a “bir yürüyüş” demiştin. Martı Hesabı çatıyı yine de bulmuş.', 'g6_saadet_yalan'],
       [N, 'Durağın yanındaki bankta rüzgârda kıpırdayan küçük, beyaz bir şey var. Yaklaşınca kayboluyor; biri az önce oradan kalkmış.']],
       gelecek: 'Gelecek bölüm: Kırmızı Işık. Teyzen seni bir bahaneyle evlendirme dairesine sürüklüyor, Toprak karanlık odada bir yansıma buluyor ve Martı Hesabı ilk kez özür diliyor.' }
   }
