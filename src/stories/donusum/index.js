@@ -35,7 +35,9 @@ export default { id: 'donusum', ad: 'Biz de Riskliyiz', kategori: 'gundelik', tu
     protokol: { ad: 'Ek protokol', t: 'Necati Bey ile Tuncer Yapı arasında bir sayfa: yeni binanın zemin katındaki dükkân, yönetim hizmetleri karşılığı Necati Bey’e verilecek.' },
     tapu7: { ad: 'Yedi numaranın tapusu', t: 'Çatı katındaki yedi numara Hayriye Hacıoğlu adına kayıtlı. Hayriye Teyze’nin elinde iki daire, yani iki oy var.' },
     s1971: { ad: '1971 sözleşmesi', t: 'Hayriye Teyze’nin babasının, bostanı için imzaladığı ilk kat karşılığı sözleşme: üç daire sözü verilmiş, iki daire teslim edilmiş.' },
-    bahcelievler: { ad: 'Bahçelievler şantiyesi', t: 'Tuncer Yapı’nın 2021’de yıktığı bir binanın sakinleri beş yıldır kirada. İnşaat dördüncü katta durmuş.' }
+    bahcelievler: { ad: 'Bahçelievler şantiyesi', t: 'Tuncer Yapı’nın 2021’de yıktığı bir binanın sakinleri beş yıldır kirada. İnşaat dördüncü katta durmuş.' },
+    banka: { ad: 'Banka yazısı', t: 'Tuncer Yapı’nın teminat mektubu talebini banka reddetmiş. Şirketin üç projesi durmuş.' },
+    kayit: { ad: 'Kapıdaki kayıt', t: 'Tuncay Bey’in gece kapında sana kurasız güneye bakan daire ve yirmi dört ay kira yardımı teklif ettiği iki dakika kırk saniyelik kayıt.' }
   },
   // Sonlar 10. bölümde (sonlar.js).
   sonlar,
