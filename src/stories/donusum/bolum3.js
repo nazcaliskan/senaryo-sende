@@ -29,13 +29,14 @@ export const bolum3 = {
       [N, 'Adam sayfayı ters çevirip kapıya bakıyor. Birini bekliyor.']],
       next: 'c0' },
 
-    c0: { set: 'apartman', mood: 'safak', bolum: 'Bölüm 3 · Dört Dakikalık Sesli Mesaj', on: ['baran'], lines: [
+    c0: { set: 'apartman', mood: 'safak', bolum: 'Bölüm 3 · Dört Dakikalık Sesli Mesaj', on: ['baran?baran>=3'], lines: [
       [N, 'Sabah 06.20. Zil iki kez, kısa çalıyor. Kapıyı açtığında Baran elinde kâğıt bir poşetle duruyor.', 'baran>=3'],
       [N, 'Sabah 06.20. Kapının önünden ayak sesleri geçiyor, duruyor, sonra yukarı çıkıyor. Kapıyı açtığında kapı kolunda bir poşet asılı.', 'baran<3'],
       ['baran', 'Uyuyorsun diye basmayacaktım. Sonra bastım.', 'baran>=3'],
       [N, 'Poşette zeytinli açma var, hâlâ sıcak. Üstüne kalemle bir not yazılmış: “Usta keyifliydi. B.”'],
       [N, 'Notun altında bir satır daha var: “O geceyi kimseye anlatmamışsın. Sağ ol.”', 'k1_gece_cik'],
-      [N, 'Baran merdivenin başında, bir sonraki basamağa basmadan duruyor. Bir şey daha söyleyecek gibi.', 'baran>=3']],
+      [N, 'Baran merdivenin başında, bir sonraki basamağa basmadan duruyor. Bir şey daha söyleyecek gibi.', 'baran>=3'],
+      [N, 'Başını uzatıp merdiven boşluğuna bakıyorsun. Baran bir kat yukarıda, sahanlıkta durmuş; seslensen duyacak kadar yakın.', 'baran<3']],
       sure: 8,
       ipucu: 'Baran bir kapı aralığında bekliyor. Kısa bir an.',
       choices: [

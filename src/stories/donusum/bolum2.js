@@ -107,10 +107,14 @@ export const bolum2 = {
         { t: 'Gülmeni tutamıyorsun.', to: 'b2b', set: 'muhtar_gul' },
         { t: '“Kusura bakmayın, ben silerim.”', to: 'b2b', set: 'muhtar_ozur' }] },
 
-    b2b: { set: 'ofis', mood: 'ofis', on: ['tuncay', 'tulay'], lines: [
+    b2b: { set: 'apartman', mood: 'apartman', on: ['tuncay', 'tulay', 'hakan'], lines: [
       [N, 'Tuncay Bey bir an sana bakıyor, sonra gülümsüyor. Gülümsemesi yine bir saniye gecikiyor. “Hayvan sever misiniz?” diye soruyor.', 'muhtar_savun'],
       [N, 'Gülüyorsun. Ablan da gülüyor, gözlük hâlâ başında, Boğaz’a bakarak. Tuncay Bey gülmüyor.', 'muhtar_gul'],
       [N, 'Peçeteyle parkeyi siliyorsun. Tuncay Bey “Önemli değil” diyor, ama numuneyi kendi eliyle çöpe atıyor.', 'muhtar_ozur'],
+      [N, 'Tuncay Bey kahve makinesinin fişini çekiyor. “Sonra ofise buyurun” diyor. “Sözleşmeyi orada, masa başında konuşuruz.”']],
+      next: 'b2c' },
+
+    b2c: { set: 'ofis', mood: 'ofis', on: ['tulay'], lines: [
       [N, 'Öğleden sonra Mecidiyeköy’e gidiyorsunuz. Tuncer Yapı bir plazanın on dördüncü katında; kapının üstünde altın harflerle “Güvenin Adresi” yazıyor.'],
       [N, 'Sekreter Pınar Hanım sizi bekleme salonuna alıyor. Duvarda proje fotoğrafları asılı; birinin yeri boş kalmış, çivi izinden belli.'],
       [N, 'Köşede eski bir çerçeve var: genç bir Tuncay Bey, yanında baretli on yaşlarında bir çocuk. Çocuğun elinde yara bandı var.'],
