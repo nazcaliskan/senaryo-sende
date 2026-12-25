@@ -55,14 +55,14 @@ export const bolum8 = {
       [N, 'Seni görünce başını kaldırıyor. “Komiser Bekir’i sormuş” diyor. “Rıfat Efendi’nin borcunu ödediği adamın oğlunu.”', 'k7_suphe_bekir'],
       [N, 'Seni görünce kalkıp yanına geliyor. “Kimseyi söylememişsiniz” diyor. “Komiser bana da sordu. Ben de sizi söylemedim.”', 'k7_suphe_yok'],
       [N, 'Dizindeki kâğıdı açıp kapatıyor. Hanımın kapısı aralık; içeriden monitörün düzenli sesi geliyor.']],
-      ipucu: 'Hatice kayıp bir saatini kimseye anlatmadı. Sana anlatıp anlatmayacağı, şimdi ne söylediğine bağlı.',
+      ipucu: 'Hatice kayıp iki saatini kimseye anlatmadı. Sana anlatıp anlatmayacağı, şimdi ne söylediğine bağlı.',
       choices: [
         { t: '“Özür dilerim Hatice.”', to: 'i0i', set: 'i_hatice_ozur', guven: { hatice: +1 } },
-        { t: '“O bir saati bana anlat. Kimseye söylemem.”', to: 'i0i', set: 'i_hatice_sor' },
+        { t: '“O iki saati bana anlat. Kimseye söylemem.”', to: 'i0i', set: 'i_hatice_sor' },
         { t: 'Yanına otur. Bir şey söyleme.', to: 'i0i', set: 'i_hatice_otur', guven: { hatice: +1 } }] },
 
     i0i: { set: 'hastane', mood: 'safak', on: ['hatice'], lines: [
-      ['hatice', 'Ben de yerinizde olsam beni söylerdim. Kayıp bir saati olan kalfaya kim inanır?', 'i_hatice_ozur'],
+      ['hatice', 'Ben de yerinizde olsam beni söylerdim. Kayıp iki saati olan kalfaya kim inanır?', 'i_hatice_ozur'],
       [N, 'Hatice kâğıdı dizinde açıyor: Kuzguncuk’tan Üsküdar’a bir taksi fişi, 23.10. “Babamın evindeydim” diyor. “Bir şeyi unutmuştum, almaya gittim.”', 'i_hatice_sor'],
       [N, 'Neyi unuttuğunu sormuyorsun. Fişi katlayıp sana uzatıyor: “Komisere siz verin. Benden almaz.”', 'i_hatice_sor'],
       [N, 'Hatice bir şey söylemiyor. Bir dakika sonra başını omzuna yaslıyor, sonra kendini toparlayıp doğruluyor.', 'i_hatice_otur'],
@@ -82,8 +82,8 @@ export const bolum8 = {
         { t: '“Önce sen anlat. Masayı kim kurdurdu?”', to: 'i1b', set: 'i_once_sen', toast: 'Babaannen ilk kez gülümsedi.' }] },
 
     i1b: { set: 'hastane', mood: 'safak', on: ['muzeyyen'], lines: [
-      ['muzeyyen', 'İçi yok. Peki. Kırk yıl bir şey için bu kadar uğraşıp sonunda kendi içine bakmak zorunda kalınıyormuş.', 'i_ev_dogru'],
-      ['muzeyyen', 'Duman. Saçında duman değil, kül var evladım. Bana yalan söylemeyi benden öğrenmedin, bari şimdi başlama.', 'i_ev_sakla'],
+      ['muzeyyen', 'İçi yok. Peki. Kırk yıl o evin dışını korudum; içine bakmak hiç aklıma gelmedi.', 'i_ev_dogru'],
+      ['muzeyyen', 'Duman. Saçında duman değil, kül var evladım. Bu evde yalanı ben söylerim. Sen başlama.', 'i_ev_sakla'],
       ['muzeyyen', 'Sofrada da hep ilk sen sorardın. Peki.', 'i_once_sen'],
       ['muzeyyen', 'Defterlerim kurtulmuş, Hatice söyledi. Onları okuma. Ben anlatacağım.', 'k7_kurtar_defter'],
       ['muzeyyen', 'Cevdet’in portresini kurtarmışsın. Ondan ne istedin? Hep aynı yüzle bakar.', 'k7_kurtar_portre'],
@@ -126,7 +126,7 @@ export const bolum8 = {
       [N, 'Kocan sana ne söylerse söylesin, nereye gittiğini biliyorsun. Kravatını düzeltiyorsun.'],
       ['cevdet', 'Bir işim var. Geç dönerim.'],
       [N, '“Geç kalma” diyorsun. Bu iki kelimenin içinde bütün gece var.'],
-      [N, 'Arka merdivenden Hatice’nin paltoyu uzattığını görüyorsun. Kocan kıza öyle bakıyor ki, yirmi yıldır bildiğin bir şey yine midene oturuyor.'],
+      [N, 'Arka merdivenden Hatice’nin paltoyu uzattığını görüyorsun. Kocan kıza öyle bakıyor ki, on yedi yıldır bildiğin bir şey yine midene oturuyor.'],
       [N, 'Taksiye binerken şoföre “Kandilli” diyorsun. Köşeyi dönünce “Tarabya” diyorsun.']], next: 'i3t' },
 
     i3t: { set: 'sokak', mood: 'gece', on: [], lines: [
@@ -140,12 +140,12 @@ export const bolum8 = {
 
     i3u: { set: 'sokak', mood: 'gece', on: [], lines: [
       [N, 'Şoför omuz silkip radyonun sesini açıyor. Yol boyunca mendilini elinden bırakmıyorsun; lavanta arabanın içine siniyor.', 'i_esarp'],
-      [N, 'Şoför banknotu torpidoya koyuyor. “Ben kimseyi görmem abla” diyor. Kocan da ona aynı parayı verecek; bunu yıllar sonra defterde okuyacaksın.', 'i_sofor_para'],
+      [N, 'Şoför banknotu torpidoya koyuyor. “Ben kimseyi görmem abla” diyor. Belki bir saat sonra kocan da ona aynı parayı verecek.', 'i_sofor_para'],
       [N, 'Şoför başını sallıyor. Arka kapıda durduğunda “Kolay gelsin” diyor; sesinde soru yok.', 'i_sofor_acik'],
       [N, 'Gazinonun arka kapısında mutfaktan yağ ve kahve kokusu geliyor. Bir garson sigarasını söndürüp kapıyı tutuyor; merdiven seni bekliyor.']], next: 'i4' },
 
     i4: { set: 'gazino_ust', bolum: 'Tarabya · 22.30', mood: 'gece', on: ['nevzat84', 'krupiye'], lines: [
-      [N, 'Gazinonun üst katına Cevdet’ten önce geliyorsun. Trençkotunu portmantoya asıyor, üçüncü sandalyeye oturuyorsun.'],
+      [N, 'Gazinonun üst katına Cevdet’ten önce geliyorsun. Trençkotunu portmantoya asıp üçüncü sandalyeye oturuyorsun.'],
       [N, 'Krupiye Vahap’a ilk zarfı uzatıyorsun. İçinde çeyiz bileziklerin var.'],
       ['nevzat84', 'Müzeyyen Hanım. Planı bir kere daha konuşalım, sonra siz yan odaya geçin.'],
       ['nevzat84', 'İlk kapı: ikiye kadar Cevdet Bey’i kazandırırız. Sonra ben “Tapunu al, kalk, bir daha hiçbir masaya oturma” derim.'],
@@ -184,12 +184,12 @@ export const bolum8 = {
         { t: 'Planın bir yeri aklından kaydı.', to: 'i5', set: 'i_plan_eksik' }] },
 
     i5: { set: 'gazino_ust', bolum: 'Yan oda · 02.05', mood: 'gergin', on: ['krupiye'], lines: [
-      [N, 'Buzlu camın ardında Cevdet bir garson çocuğa kefil oluyor; çocuğun kolunu tutan adam elini çekiyor. Kocanın bu hâlini kırk yıl görmedin.', 'c_yasar_kefil'],
+      [N, 'Buzlu camın ardında Cevdet bir garson çocuğa kefil oluyor; çocuğun kolunu tutan adam elini çekiyor. Kocanın bu hâlini çoktandır görmemiştin.', 'c_yasar_kefil'],
       [N, 'Buzlu camın ardında Cevdet bir garsonun tepsisine bir fiş bırakıyor. Kendi fişleri erirken başkasına fiş veriyor.', 'c_yasar_bahsis'],
       [N, 'Gazinocunun buzlu camlı yazıhanesinde oturuyorsun. Duvardaki aynadan masa görünüyor.'],
       [N, 'Saat ikiyi geçti. Cevdet kazanıyor. Nevzat teklifini yaptı: “Tapunu al, kalk.”'],
       [N, 'Cevdet kalkmıyor. “Bir el daha” diyor. Sesi aynanın ardından bile duyuluyor.'],
-      [N, 'Vahap kapıyı aralayıp sana bakıyor. Elinde ikinci zarf için açılmış bir avuç var; annenden kalan iğne ve iki yüzük bu zarfta.'],
+      [N, 'Vahap kapıyı aralayıp sana bakıyor; ikinci zarf için avucunu açmış bekliyor. Zarf sende: annenden kalan iğne ve iki yüzük.'],
       [N, 'Zarfı verirsen dört papaz masaya düşecek. Vermezsen kocan bu gece kazanarak eve dönecek ve yarın yine oynayacak.']],
       ipucu: 'İzin verirsen yalıyı kocanın elinden sen alırsın. Vermezsen ne olacağını Nevzat’a bırakırsın.',
       sure: 12,
@@ -221,12 +221,12 @@ export const bolum8 = {
       lines: [
       ['rifat', 'Hanımım, siz bu gece burada yoktunuz.'],
       ['rifat', 'Bey’in yüzüne sabah nasıl bakacaksınız bilmem. Ben her sabah bakarım, alışırım.'],
-      [N, 'Rıfat motoruna iniyor. “Hatice’ye bir şey olmasın” diyor. Senin kızın değil o, ama kırk yıl senin evinde büyüyecek.']], next: 'i6v' },
+      [N, 'Rıfat motoruna iniyor. “Hatice’ye bir şey olmasın” diyor. Senin kızın değil o, ama kırk yıl senin evinde yaşayacak.']], next: 'i6v' },
 
     i6v: { set: 'gazino', mood: 'gergin', on: ['krupiye'], lines: [
       [N, 'Merdivenin dibinde Vahap seni bekliyor. Uzun parmakları tırabzanın üstünde, sesini alçaltıyor.'],
       ['krupiye', 'Hanımefendi, ikinci kapının parası konuşulmamıştı. Ben bu gece kendi elimle bir adamın evini aldım. Bunun bedeli başka.'],
-      [N, 'Çantanda çeyiz bileziklerinden iki tane kaldı. Yukarıda Cevdet, kapının önünde; ayak seslerini tanıyorsun.']],
+      [N, 'Çantanda çeyiz bileziklerinden iki tane kaldı. Bahçe kapısından Cevdet’in ayak sesleri geliyor; birazdan yukarı çıkacak.']],
       ipucu: 'Vahap bu gecenin tek tanığı değil ama tek eli. O elin kırk yıl ne yazacağı burada belirlenebilir.',
       choices: [
         { t: 'Son iki bileziği Vahap’ın avucuna bırak.', to: 'i7', set: 'i_vahap_ode', guven: { muzeyyen: -1 } },
@@ -285,7 +285,7 @@ export const bolum8 = {
       ['muzeyyen', 'Hatice nerede? Ona söyleyin, bu gece yanımda kalmasın. Bu gece ben bir şey düşüneceğim.'],
       [N, 'Dr. Aylin içeri girip serumu kontrol ediyor. “Yorulmasın” diyor sana, babaanne duymasın diye fısıltıyla.'],
       ['doktor', 'Ama bir şey söyleyeyim: bu sabah gözünü açar açmaz sizi sordu. Kenan’ı değil, Hatice’yi değil. Sizi.'],
-      [N, 'Koridora çıkınca telefonunda Kenan’dan tek satır var, numarası gizli: “Sağım. Az kaldı.”']],
+      [N, 'Koridora çıkınca telefonunda tanımadığın bir numaradan tek satır var: “Sağım. Az kaldı. K.”']],
       ipucu: 'Babaannen bu gece yalnız düşünmek istiyor. Yanında kalmak ya da gitmek ona bir şey söyler.',
       choices: [
         { t: 'Kapının önünde bir sandalyede bekle.', to: 'i8c', set: 'i_kapida', guven: { muzeyyen: +1 } },
@@ -295,7 +295,7 @@ export const bolum8 = {
       [N, 'Sandalyede otururken kapının ardından babaannenin bir şey mırıldandığını duyuyorsun. Bir isim: Saliha.', 'i_kapida'],
       [N, 'Kuzguncuk’taki kapının arkasındaki fotoğraf aklına geliyor: Saliha ve Hatice, 1967.', 'd_saliha_ver'],
       [N, 'Hatice kantinde, önünde soğumuş bir çay. Sözü iletince başını sallıyor: “Biliyorum. Hanımım böyle gecelerde yalnız kalmak ister.”', 'i_haticeye'],
-      [N, 'Hatice’nin yakasından ince bir zincir görünüyor. Kırk yıldır boynunda; çıkardığını hiç görmedin.', 'i_kiz_zincir'],
+      [N, 'Hatice’nin hastanede anahtarla birlikte bıraktığı ince zincir aklına geliyor. Kırk yıl önce onu boynuna kimin taktığını artık biliyorsun.', 'i_kiz_zincir'],
       ['hatice', 'Hanımım bir gece bana “kapıyı kilitle, kimseye açma” demişti. Sabaha kadar mutfağın ışığını söndürmedim.', 'i_kiz_kilit'],
       ['hatice', 'Ben kırk yıl onun kapısında bekledim {kh}. Bir gece de sen bekle.', 'i_haticeye'],
       [N, 'Kapı çalıyor. Hemşire başını uzatıyor: “Yalıda biri sizi soruyor. Bastonlu bir bey. Elinde bir kâğıt varmış.”']], next: 'i8k' },
@@ -334,9 +334,9 @@ export const bolum8 = {
       [N, 'Bahçe kül ve ıslak toprak kokuyor. Manolyanın yaprakları kavrulmuş; eşikte biri bekliyor.']], next: 'i9' },
 
     i9: { set: 'yali', bolum: 'Yanmış yalı · Akşam', mood: 'gece', on: ['nevzat'], son: true, lines: [
-      [N, 'Akşam yalıya dönüyorsun. Kapının çerçevesi kararmış, eşik kül içinde.'],
+      [N, 'Taksiden indiğinde kapının çerçevesi kararmış, eşik kül içinde.'],
       [N, 'Eşikte Nevzat Arslan duruyor. Bastonuna yaslanmış, elinde sararmış, katlı bir kâğıt var.'],
-      [N, 'Dün gece de eşikte durmuştu. Bu kez eşik kül içinde ve o yine aynı yerde.', 'e_nevzat_esik'],
+      [N, 'Dün akşam da eşikte durmuştu. Bu kez eşik kül içinde ve o yine aynı yerde.', 'e_nevzat_esik'],
       [N, 'Bu kez elinde orkide yok. Geri gönderilecek bir şey getirmemiş; yalnızca bir kâğıt.', 'd_orkide_iade'],
       [N, 'Selim arkanda duruyor. Babası onu görünce bastonunu bir an daha sıkı tutuyor.', 'i_selim_yanimda'],
       [N, 'Kâğıdın altında kırk yıllık iki imza görünüyor. Birini tanıyorsun: babaannenin imzası.'],

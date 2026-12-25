@@ -151,7 +151,7 @@ export const bolum2 = {
       lines: [
       [N, 'Hatice Selim’i baştan aşağı süzüyor. Sonra çantasından peçeteye sarılı bir dilim ekmek çıkarıp uzatıyor.'],
       ['hatice', 'Siz bir şey yemediniz Selim Bey. Sofradan aç kalktınız.'],
-      [N, 'Selim şaşırıyor, sonra gülümsüyor ve ekmeği alıyor. Kahve hâlâ sana uzalı duruyor.'],
+      [N, 'Selim şaşırıyor, sonra gülümsüyor ve ekmeği alıyor. Öbür elindeki kahve hâlâ sana uzanıyor.'],
       ['selim', 'Babam beni burada görürse kimin tarafında olduğumu anlar. Bundan sonra geri dönüşü yok.']],
       ipucu: 'Kahveyi alırsan bir şey söylemiş olursun, almazsan başka bir şey.',
       choices: [
@@ -286,7 +286,7 @@ export const bolum2 = {
       ['nevzat', 'Büyükannene sor. Uyanırsa.'],
       ['selim', 'Baba, yeter.', 'selim'],
       [N, 'Nevzat orkideleri hemşire bankosuna bırakıp asansöre yürüyor. Bastonunun sesi koridorda yankılanıyor.'],
-      [N, 'Kâğıttaki tarih 1984. Selim “Babam o yılı hiç anmaz” demişti; babası şimdi o yılı elinde tutuyor.', 'yuz_1984']], next: 'k6c' },
+      [N, 'Nevzat’ın anlattığı gece 1984’te. Selim “Babam o yılı hiç anmaz” demişti; babası şimdi o yılı kendi ağzıyla anlatıyor.', 'yuz_1984']], next: 'k6c' },
 
     k6c: { set: 'hastane', mood: 'gece', on: ['nevzat'], lines: [
       [N, 'Nevzat düğmeye basıyor. Kat göstergesi yavaş yavaş iniyor: sekiz, yedi, altı.'],
@@ -325,7 +325,7 @@ export const bolum2 = {
       [N, 'Cebinde dün geceki fener duruyor. Pili bitmek üzere; mahzendeki demir kapıyı ilk o fenerin titrek ışığında görmüştün.', 'fener_sende'],
       [N, 'Mahzende önce sandığı açmıştın. Demir kapıya bakmadın; ardındaki uğultuyu yalnızca Hatice duydu.', 'sandik_once'],
       [N, 'Selim’in “Babam o yılı hiç anmaz” dediği yıl, 1984, bu gece üçüncü kez karşına çıkıyor.', 'yuz_1984'],
-      [N, 'Babaannenin “Bir şey sor bana” dediği akşamı düşünüyorsun. Sorduğun sorunun cevabını hâlâ alamadın.', 'dede_soruldu'],
+      [N, 'Babaannenin sofrada “Bir şey sor bana” deyişini düşünüyorsun. Sorduğun sorunun cevabını hâlâ alamadın.', 'dede_soruldu'],
       [N, 'Merdivende gördüğün deri defter babaannenin göğsünde, sedyede gitmişti. Şimdi yoğun bakımda, bir komodinin üstünde.', 'merdivende']], next: 'k8' },
 
     k8: { set: 'hastane', mood: 'safak', on: ['doktor'], son: true, lines: [

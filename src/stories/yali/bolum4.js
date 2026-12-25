@@ -95,13 +95,13 @@ export const bolum4 = {
         { t: 'Önlüğü bankoya geri bırak: “Kendisi gelip alsın.”', to: 'd1d', set: 'd_onluk_banko', guven: { muzeyyen: +1 } }] },
 
     d1d: { set: 'sokak', mood: 'normal', on: [], lines: [
-      [N, 'Taksi sahil yolundan yalıya iniyor. Şoför radyoda bir türkü açmış, sesini kısmıyor.'],
+      [N, 'Taksi sahil yolundan yalıya doğru ilerliyor. Şoför radyoda bir türkü açmış, sesini kısmıyor.'],
       [N, 'Rıfat’ın bir evi olduğunu bilmiyordun. Kırk yıl bahçede yaşayan bir adamın Kuzguncuk’ta bir kapısı varmış.'],
       [N, 'Yalının yokuşunu çıkarken bahçe kapısının önünde siyah ceketli bir adam görüyorsun. Biri seni bekliyor.']], next: 'd2' },
 
     d2: { set: 'bahce', bolum: 'Yalının bahçe kapısı · 10.00', mood: 'normal', on: ['sahin'], lines: [
-      [N, 'Yalının bahçe kapısında siyah ceketli, genç bir adam bekliyor. Sigarasını sana bakarak söndürüyor.'],
-      ['sahin', 'Kenan Bey’e bakmıştım. Adım Şahin. Bekir Bey gönderdi.'],
+      [N, 'Adam genç; sigarasını gözünü senden ayırmadan söndürüyor.'],
+      ['sahin', 'Kenan Bey’i arıyorum. Adım Şahin. Bekir Bey gönderdi.'],
       ['sahin', 'Bekir Bey bugünü unutmadı, onu söyleyin. Akşam altıda kendisi gelecek.'],
       [N, 'Ceketinin altından bir şey görünmüyor ama duruşu yeterince açık. Kenan’ın telefonuna gelen mesajı hatırlıyorsun: “Vade yaklaşıyor.”']],
       ipucu: 'Doğruyu söylersen Şahin gider. Yalan söylersen bir süre daha burada kalır.',
@@ -187,7 +187,7 @@ export const bolum4 = {
       [N, 'Nadide Hanım’ın penceresinden mavi kapı görünüyor. Kapı aralanıyor; Hatice eşikte durmuş, sana bakıyor.']], next: 'd5f' },
 
     d5f: { set: 'kuzguncuk_oda', mood: 'normal', on: ['hatice'], lines: [
-      [N, 'Hatice kenara çekilip seni içeri alıyor. Kapının arkasındaki çivide solmuş bir fotoğraf asılı: genç bir Rıfat, yanında kucağı bebekli bir kadın.'],
+      [N, 'Hatice kenara çekilip seni içeri alıyor. Kapının arkasındaki çivide solmuş bir fotoğraf asılı: kırklarında bir Rıfat, yanında kucağında bebeğiyle genç bir kadın.'],
       [N, 'Köşesine mürekkeple yazılmış: “Saliha ve Hatice, 1967.” Hatice fotoğrafa bakmamak için başını çeviriyor.']],
       ipucu: 'Hatice kırk yıl bu kapının arkasını görmedi. Bu fotoğrafı ona nasıl göstereceğin sana kalmış.',
       choices: [
@@ -242,7 +242,7 @@ export const bolum4 = {
       { satir: 1, secenekler: [{ t: 'O seni çok severdi.', y: 1, cevap: 'Bilirim. Sevgisini de saklardı.' }, { t: '(elini tut)', y: 1 }, { t: 'Ne değişecek?', y: -1, cevap: 'Hiçbir şey. Her şey.' }] }],
       lines: [
       [N, 'Hatice zarfı dizinin üstünde çeviriyor. Mühür Rıfat’ın kasketindeki rozetle basılmış.'],
-      ['hatice', 'Babam sandığım adam dedemmiş. Dedem sandığım adam babammış. Kırk yıl bir mutfakta böyle yaşadım.'],
+      ['hatice', 'Babam sandığım adam dedemmiş. “Beyim” dediğim adam da babammış. Kırk yıl bir mutfakta böyle yaşadım.'],
       ['hatice', 'Bu zarfı açarsam Rıfat Efendi’nin sesini bir kere daha duyacağım. Açmazsam hep susacak.'],
       ['hatice', 'Hanımım hastanede. Gözünü açınca karşısında kimi görecek? Kalfasını mı, kocasının kızını mı?'],
       [N, 'Sana bakıyor. Kırk yıldır bu evde kimse ona ne yapacağını sormadı; şimdi soruyu o soruyor.'],
@@ -266,7 +266,7 @@ export const bolum4 = {
       [N, 'Telefonun titriyor. Kenan yazmış: “Yalıya gel. Hemen.”']], next: 'd6v' },
 
     d6v: { set: 'vapur_guverte', mood: 'normal', on: [], lines: [
-      [N, 'Kuzguncuk’tan Üsküdar’a yürüyüp ilk vapura biniyorsun.'],
+      [N, 'Kuzguncuk iskelesinden Boğaz’ın yukarısına giden ilk vapura biniyorsun.'],
       [N, 'Turnikeden Hatice’nin önlüğünden çıkan jetonla geçiyorsun.', 'd_onluk_sende'],
       [N, 'Yanındaki koltukta pazar filesiyle bir teyze oturuyor. Seni bir süre süzüp “Sen Karahanlıların torunu değil misin?” diyor.'],
       [N, '“Yalıyı satıyormuşsunuz” diye ekliyor, sesini hiç alçaltmadan. “Otelcilerin adamları geçen hafta bahçeyi metreyle ölçmüş. Bizim gelinin kardeşi görmüş.”']],
@@ -277,10 +277,10 @@ export const bolum4 = {
         { t: '“Yanlış kişi teyze. Ben Karahanlı değilim.”', to: 'd6w', set: 'd_vapur_inkar', guven: { muzeyyen: -1 } }] },
 
     d6w: { set: 'vapur_guverte', mood: 'normal', on: [], lines: [
-      [N, 'Teyze dudak büküyor ama arkadaki iki kadın başını sallıyor. Vapur Beşiktaş’a yanaşırken biri “Kolay gelsin evladım” diyor.', 'd_vapur_ilan'],
+      [N, 'Teyze dudak büküyor ama arkadaki iki kadın başını sallıyor. Vapur Kandilli’ye yanaşırken biri “Kolay gelsin evladım” diyor.', 'd_vapur_ilan'],
       [N, '“Salı günüydü” diyor teyze. “Üç kişi. Biri yaşlıca, bıyıklı, kravatlı. Arabadan hiç inmedi, camdan baktı.”', 'd_vapur_sor'],
       [N, 'Teyze “Benziyorsun ama” diyor ve filesini dizine çekiyor. Yolun geri kalanında sana bir daha bakmıyor.', 'd_vapur_inkar'],
-      [N, 'Beşiktaş iskelesinde taksiye biniyorsun; şoföre yalının adını söylemen yetiyor. Kenan’dan bir mesaj daha: “Neredesin?”']], next: 'd6x' },
+      [N, 'Kandilli iskelesinde taksiye biniyorsun; şoföre yalının adını söylemen yetiyor. Kenan’dan bir mesaj daha: “Neredesin?”']], next: 'd6x' },
 
     d6x: { set: 'bahce', mood: 'normal', on: [], lines: [
       [N, 'Yalının bahçe kapısında bir çiçekçi kamyoneti duruyor. Çocuk kucağında kocaman beyaz bir orkideyle bekliyor.'],
@@ -341,7 +341,7 @@ export const bolum4 = {
         { t: 'Kimseyi arama. Kenan’ın çalışma odasındaki çekmeceye bak.', to: 'd9', set: 'd_gece_cekmece', guven: { kenan: -1 } }] },
 
     d9: { set: 'sariyer_sahil', bolum: 'Sarıyer · 23.40', mood: 'gece', on: [], son: true, lines: [
-      [N, 'Hatice ilk çalışta açıyor: “Kenan Bey’i buldunuz mu?” Daha soru sormadan biliyor.', 'd_gece_hatice'],
+      [N, 'Hatice ilk çalışta açıyor: “Kenan Bey’i buldunuz mu?” Sen bir şey söylemeden biliyor.', 'd_gece_hatice'],
       [N, 'Selim’in sesi uykulu değil: “Babamın arabası bu akşam Sarıyer’e gitti. Kenan’la ilgisi var mı bilmiyorum.”', 'd_gece_selim'],
       [N, 'Çekmecede banka dekontları yok. Bir tek, Sarıyer’de bir otoparkın aylık abonman kartı var.', 'd_gece_cekmece'],
       [N, 'Telefonuna Selim’in cevabı düşüyor; küpürün fotoğrafının altına yazmış: “Vahap. Babamın şoförü. Yirmi yıldır.”', 'd_kupur_selim'],

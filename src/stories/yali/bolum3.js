@@ -48,11 +48,11 @@ export const bolum3 = {
       next: 'c1' },
 
     c1: { set: 'hastane', bolum: 'Bölüm 3 · Dedenin Defteri', mood: 'safak', on: ['doktor'], lines: [
-      [N, 'Dr. Aylin’in “Maalesef”i yarım kalmıyor: babaannen sabaha karşı bir kriz daha geçirmiş, atlatmış. Birkaç gün uyutacaklar.'],
+      [N, 'Dr. Aylin’in “Maalesef”inin arkası korktuğun kadar kötü değil: babaannen sabaha karşı bir kriz daha geçirmiş ve atlatmış. Birkaç gün uyutacaklar.'],
       ['doktor', 'Kötü haber değil, ama iyi de değil. Konuşamaz, ziyaretçi de istemiyoruz. Bir tek bunu bıraktı.'],
       [N, 'Elinde kahverengi, deri kaplı bir defter var. Babaannenin merdivende göğsüne bastırdığı defter.'],
       [N, 'Kapağında solmuş bir mürekkeple 1984 yazıyor. İçindeki el yazısını tanıyorsun; mahzendeki mektup da aynı elden çıkmıştı.'],
-      ['doktor', 'Ambulansta bile bırakmadı. Hemşire parmaklarını zor açtı. Size önemli bir şeydir herhalde.'],
+      ['doktor', 'Ambulansta bile bırakmadı. Hemşire parmaklarını zor açtı. Sizin için önemli bir şey herhalde.'],
       [N, 'Hatice’nin boş sandalyesi duruyor, Kenan’ın ceketi hâlâ öbür sandalyenin sırtında. Bu sabah koridorda bir tek sen varsın.'],
       [N, 'Telefonun titriyor. Kenan yazıyor. Defteri nerede okuyacaksın?']],
       ipucu: 'Yalnız okursan defter sana konuşur. Kenan’la okursan o da bir şey anlatır.',
@@ -137,7 +137,7 @@ export const bolum3 = {
       ipucu: 'Bu kıza bu gece söyleyeceğin cümle kırk yıl sonra bir mektupta karşına çıkabilir.',
       choices: [
         { t: 'Anahtarı avucuna bırak: “Bunu sakla. Sorma, sakla.”', to: 'c3b', set: 'c_kiz_soyle', guven: { hatice: +1 }, toast: 'Hatice anahtarı önlüğünün cebine koydu.' },
-        { t: '“Sağ ol kızım.” Kızım lafının ağzından nasıl çıktığını anlamadan kapıdan çık.', to: 'c3b', set: 'c_kiz_sus', toast: 'Hatice “kızım” lafına bir an takıldı.' }] },
+        { t: '“Sağ ol kızım.” Ne dediğini düşünmeden çık.', to: 'c3b', set: 'c_kiz_sus', toast: 'Hatice “kızım” lafına bir an takıldı.' }] },
 
     c3b: { set: 'bahce', mood: 'gece', on: ['rifat'], lines: [
       [N, 'Bahçede Rıfat çalıların dibine bir şey gömüyor gibi eğilmiş. Seni görünce doğruluyor, ellerini önlüğüne siliyor.'],
@@ -222,7 +222,7 @@ export const bolum3 = {
       [N, 'Bu kadar şans olmaz. Biri seni kazandırıyor. Ama neden?'],
       ['nevzat84', 'Bu gece sizin geceniz Cevdet Bey. Kalkmak isterseniz kimse ayıplamaz. Tapunuzu alır, fişlerinizi bozdurur, evinize gidersiniz.'],
       ['nevzat84', 'Tek şartım var: bir daha hiçbir masaya oturmayacaksınız.'],
-      [N, 'Garip bir şart bu. Kazanan adam neden kaybedenin bir daha oynamamasını istesin?']],
+      [N, 'Garip bir şart bu. Kaybeden bir adam, kazananın bir daha oynamamasını neden istesin?']],
       ipucu: 'Hile görürsen söyleyebilirsin. Ama hile senin lehine.',
       choices: [
         { t: 'Vahap’ın bileğini yakala: “Başparmağını destenin üstünden çek.”', to: 'c6', set: 'hile_gordu', adim: 'y3_masa.hile', toast: 'Vahap’ın yüzü bembeyaz oldu.' },
@@ -346,7 +346,7 @@ export const bolum3 = {
         { t: 'Saatler birbirine karıştı.', to: 'c10', set: 'c_sira_yok' }] },
 
     c10: { set: 'gazino_ust', bolum: 'Tarabya · 03.20', mood: 'gergin', on: ['nevzat84', 'krupiye'], son: true, lines: [
-      [N, 'Üst katın kapısını itiyorsun. Bir saniye önce konuşan oda aynı anda susuyor.'],
+      [N, 'Üst katın kapısını itiyorsun. İçerideki konuşma bir anda kesiliyor.'],
       [N, 'Vahap desteleri topluyor, seni görünce elleri duruyor. Nevzat ayakta; gülümsemiyor.'],
       ['nevzat84', 'Cevdet Bey. Dönmeyeceğinizi sanıyorduk.'],
       [N, 'Sanıyorduk, diyor. Biri değil, birkaç kişi.'],
@@ -357,7 +357,7 @@ export const bolum3 = {
       [N, 'Akşam ona doğruyu söylemiştin. “Geç kalma” demişti.', 'gercegi_soyledi'],
       [N, 'Akşam ona yalan söylemiştin. “Tarabya yolunda dikkat et” demişti.', 'yalan_soyledi'],
       [N, 'Şoförün sözleri aklına geliyor: başında bir eşarp, arka kapı, mutfak tarafı.', 'c_taksi_sor'],
-      [N, 'Kasadaki bilet aklına geliyor. Cumartesi sabahı, tek kişilik. Bu gece gitmek için bir provaymış belki.', 'c_kasa_ac'],
+      [N, 'Kasadaki bilet aklına geliyor. Cumartesi sabahı, tek kişilik. Gitmek isteyen kimdi: Müzeyyen mi, yoksa gönderilmesi istenen sen mi?', 'c_kasa_ac'],
       [N, 'Ceketinin cebinde Müzeyyen’in açmadığın zarfı duruyor. Şimdi açmak için çok geç.', 'c_kasa_al'],
       [N, 'Masada üçüncü bir sandalye var ve o sandalyede Müzeyyen oturuyor.']],
       gelecek: 'Gelecek bölümde: Hatice’nin izi Kuzguncuk’taki eski bahçıvan evine çıkıyor. O evin kapısı kırk yıldır ilk kez içeriden sürgülü.' }

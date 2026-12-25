@@ -100,9 +100,9 @@ export const bolum9 = {
       [N, 'Bahçe kapısının demiri gıcırdıyor. Nevzat çıkarken biri giriyor; adımları hızlı, ıslak.']], next: 'j3' },
 
     j3: { set: 'bahce', bolum: '22.10', mood: 'gece', on: ['nevzat', 'kenan'], lines: [
-      [N, 'Nevzat yokuşa doğru yürürken bahçe kapısında biri beliriyor. Başkasının paltosu, mazot ve balık kokusu, üç günlük sakal.'],
+      [N, 'Nevzat yokuşa doğru yürürken bahçe kapısında biri beliriyor. Başkasının paltosu, mazot ve balık kokusu, iki günlük sakal.'],
       [N, 'Kenan. Yaşar’ın teknesinde saklanmış olmalı.'],
-      [N, 'Gömleğinin sol kolunda düğme yok. Öteki düğmesi senin cebinde, Sarıyer’in kumundan.', 'e_dugme_cep'],
+      [N, 'Gömleğinin sol kolunda kol düğmesi yok. O düğme senin cebinde, Sarıyer’in kumundan.', 'e_dugme_cep'],
       ['kenan', 'Nevzat Bey. Perihan Sayar sizin avukatınız mı?'],
       ['nevzat', 'Benim parama çalışan bir avukat, Kenan Bey. Ama benim avukatım değil.'],
       [N, 'Nevzat yokuştan iniyor. Kenan sana dönüyor, kollarını açıp duruyor; ne yapacağını bilmiyor.'],
@@ -143,7 +143,7 @@ export const bolum9 = {
       lines: [
       [N, 'İskelede yan yana oturuyorsunuz. Kenan ayaklarını suya sallıyor, çocukken yaptığı gibi.'],
       ['kenan', 'Bekir’in senedini sonunda okudum. Teminat evin eşyaları. Eşyaların yangın sigortası da alacaklıya devredilmiş.'],
-      ['kenan', 'Ev yanarsa sigorta önce Bekir’e öder. Bankadan, bizden önce. Yanmaz, ödenir. Evi benim imzam yaktı.'],
+      ['kenan', 'Ev yanarsa sigorta önce Bekir’e öder. Bankadan da bizden de önce. Ev yanmasa Bekir alacağını yıllarca kovalardı. Evi benim imzam yaktı.'],
       [N, 'Kenan paltonun iç cebinden mühürlü bir zarf çıkarıyor. Üstünde babaannenin yazısı: “Vasiyetimdir. Ben yaşarken bir sofrada açılsın. M.K.”'],
       ['kenan', 'Bekir’in çekmecesinden aldım. Şahin yangından önce sandıktan almış, ona götürmüş. Zarfın kenarı kesik ama içi duruyor.'],
       [N, 'Şahin bu sabah beşi on geçe teknesinde yakalanmış. Komiser az önce yazdı.', 'h_kanit'],
@@ -158,7 +158,7 @@ export const bolum9 = {
 
     j4b: { set: 'iskele', mood: 'gece', on: ['kenan'], lines: [
       [N, 'Kenan iskelenin paslı halkasına bir ip dolayıp bir düğüm atıyor. Önce bir kere, sonra altından, sonra kendi içinden.'],
-      ['kenan', 'Rıfat Efendi’nin düğümü. Seni sudan çıkardığı gün bana öğretti. “Bu düğüm çözülmez, ama kesilmez de” demişti.'],
+      ['kenan', 'Rıfat Efendi’nin düğümü. Seni sudan çıkardığı gün bana öğretti. “Bu düğüm kendi kendine çözülmez” demişti.'],
       [N, 'Kenan ipi senin ellerine veriyor. Parmakların soğuktan uyuşmuş.'],
       [N, 'Şafakta karakola gideceksiniz. Kenan bunu söylerken sesi titremiyor; yıllardır ilk kez bir şeyden kaçmıyor.', 'k9_kenan_teslim'],
       [N, 'Kenan bu gece kulübede kalacak. Rıfat’ın divanı ona kısa gelecek ama sesini çıkarmayacak.', 'k9_kenan_sakla']],
@@ -171,7 +171,7 @@ export const bolum9 = {
       [N, 'Şafakta kulübenin kapısı vuruluyor. Hatice; elinde bir termos çorba, kolunda katlanmış bir havlu.'],
       [N, 'Kenan karakola gitmek için ayakkabılarını bağlıyor. Hatice onu görünce termosu bırakmıyor, iki eliyle sıkıyor.', 'k9_kenan_teslim'],
       [N, 'Kenan battaniyenin altında uyuyor. Hatice onu görünce sesini alçaltıyor: “Bütün gece burada mıydı?”', 'k9_kenan_sakla'],
-      [N, 'Hatice’nin hırkasının cebinden dünkü taksi fişinin ucu görünüyor.', 'i_hatice_sor'],
+      [N, 'Hatice sana dün verdiği taksi fişini soracakmış gibi bakıyor, sonra vazgeçiyor.', 'i_hatice_sor'],
       ['hatice', 'Kırk yıl bu çocuğu ben büyüttüm {kh}. Bana söyleyin, ne yaptı?']],
       ipucu: 'Hatice Kenan’ı herkesten önce tanır. Gerçeği kimden duyacağı ona çok şey söyler.',
       choices: [
@@ -194,7 +194,7 @@ export const bolum9 = {
       ['muzeyyen', 'Saçın kül değil, deniz kokuyor. İyi. Bugün öğlen bahçede bir sofra kurulacak. Sen de oturacaksın.'],
       ['kenan', 'Babaanne, ben...'],
       ['muzeyyen', 'Biliyorum. Sofrada konuşuruz. Sofra bu evde her şeyin konuşulduğu yerdir.'],
-      [N, 'Koridorda Komiser Tuncay bekliyor. Kenan’ı görünce elini cebine sokup bir şey çıkarmıyor.']], next: 'j5b' },
+      [N, 'Koridorda Komiser Tuncay bekliyor. Kenan’ı görünce elini cebine sokuyor ama bir şey çıkarmıyor.']], next: 'j5b' },
 
     j5b: { set: 'hastane', mood: 'safak', on: ['komiser', 'kenan'], lines: [
       ['komiser', 'Gönderdiğiniz numara işe yaradı. Kartlı hattın sinyali Yaşar Reis’in teknesinden çıkıyordu.', 'i_komiser_numara'],
@@ -213,7 +213,7 @@ export const bolum9 = {
     j5d: { set: 'hastane', mood: 'safak', on: ['doktor'], lines: [
       [N, 'Dr. Aylin bir kâğıt uzatıyor: bir saatlik izin, sorumluluk sizde. Altında üç imza yeri var.'],
       ['doktor', 'Tekerlekli sandalyeyi biri itecek. Yokuşta bırakmasın, sarsmasın. Ve bir saat, tek dakika fazla değil.'],
-      [N, 'Kenan’ın ifadesi saat onda; imzadan sonra komiserle karakola gidecek.', 'k9_kenan_teslim'],
+      [N, 'Kenan saat onda ifadesini imzalamak için komiserle bir kez daha karakola uğrayacak.', 'k9_kenan_teslim'],
       [N, 'Kenan kâğıda bakıyor, sonra sana. Hatice’nin numarası telefonunda açık, parmağın ekranın üstünde.']],
       ipucu: 'Sofraya babaanneni kimin getirdiği, sofrada herkesin gördüğü ilk şey olacak.',
       choices: [
@@ -261,7 +261,7 @@ export const bolum9 = {
       [N, 'Saat on biri geçiyor. Bahçe kapısında acele, sivri topuk sesleri duyuluyor.']], next: 'j6' },
 
     j6: { set: 'bahce', bolum: 'Yalının bahçesi · 11.00', mood: 'normal', on: ['perihan', 'komiser'], lines: [
-      [N, 'Bahçede Hatice komşulardan topladığı çarşafları çimene seriyor. Rıfat’ın eski masası kulübeden çıkarılmış.'],
+      [N, 'Bahçede Hatice komşulardan topladığı çarşafları çimene seriyor; masa kurulmayı bekliyor.'],
       [N, 'Perihan bahçe kapısından giriyor, elinde kalın bir dosya. Komiser Tuncay da yalının duvarına yaslanmış, sigara içiyor.'],
       [N, 'Perihan’ın gözleri uykusuz. Yangın gecesi yokuşun dibinde, arabasında bekleyen kadın.', 'f_perihan_cam'],
       ['perihan', 'Beni sofraya çağırmadınız ama dosyanız bende. Yalnız kalmanızı istemedim.', 'k5_perihan_sus'],
@@ -283,7 +283,7 @@ export const bolum9 = {
       ['perihan', 'On ay önce bir ölünün imzasını kullandım. Avukatımı arayacağım.', 'k9_perihan_ihbar'],
       [N, 'Komiser Perihan’ı bahçe kapısına kadar götürüyor. Kimse arkasından bakmıyor.', 'k9_perihan_ihbar'],
       [N, 'Perihan dosyasını açıp ilk sayfaya bir şey yazmaya başlıyor. Yüzü bembeyaz ama eli titremiyor.', 'k9_perihan_anlas'],
-      [N, 'Perihan dosyayı masaya bırakıp gidiyor. Babaannen bunu duyunca “Hesabını tutuyordum” diyecek.', 'k9_perihan_kov'],
+      [N, 'Perihan dosyayı masaya bırakıp gidiyor. Topuklarının sesi yokuşta uzun süre duyuluyor.', 'k9_perihan_kov'],
       [N, 'Hatice Kenan’a bakıyor. Kulübede saklandığını biliyor; ekmek götürdü.', 'k9_kenan_sakla'],
       [N, 'Babaannenin mühürlü zarfı elinde. Sofraya kimin taşıyacağına sen karar vereceksin.']],
       ipucu: 'Zarfı kim taşırsa sofrada ilk o konuşur.',
@@ -307,14 +307,14 @@ export const bolum9 = {
     j7q: { set: 'bahce', mood: 'normal', on: ['perihan'], lines: [
       [N, 'Kenan kâğıdı okurken yüzünün rengi gidiyor. “Bilmiyordum” diyor. “Bekir ‘formalite’ demişti.” Kâğıdı katlayıp cebine koyuyor.', 'j_devir_kenan'],
       [N, 'Komiser kâğıdı okuyup bir poşete koyuyor. “Sigortanın devri” diyor. “Yangından iki gün önce değil, on ay önce. Bekir sabırlı adam.”', 'j_devir_komiser'],
-      ['perihan', 'Çünkü dün gece yokuşta Bekir’in adamını gördüm ve hiçbir şey yapmadım. Bu kâğıt o gecenin borcu.', 'j_devir_neden'],
+      ['perihan', 'Çünkü yangın gecesi yokuşta Bekir’in adamını gördüm ve hiçbir şey yapmadım. Bu kâğıt o gecenin borcu.', 'j_devir_neden'],
       [N, 'Hatice masanın başından sesleniyor: tabaklar dizilmiş, çatlak olanlar yine onun önünde; sofra bekliyor.']], next: 'j8' },
 
     j8: { set: 'bahce', mood: 'normal', on: ['hatice'], lines: [
       [N, 'Hatice masaya tabakları diziyor. Çatlak olanları yine kendi tarafına çeviriyor.'],
       [N, 'Komisere adını verdiğin günden beri seninle göz göze gelmiyor. Ama bir tabağı senin önüne koyuyor.', 'k7_suphe_hatice'],
       [N, 'Masanın başında babaannenin sandalyesi var. Hatice kendi tabağını hangi sandalyenin önüne koyacağını bilmiyor.'],
-      [N, 'Kenan kulübeden Rıfat’ın taburesini getiriyor. Selim bahçe kapısından iki tepsi börek uzatıyor; komşular yapmış.'],
+      [N, 'Kenan mutfaktan Rıfat’ın hasır taburesini getiriyor. Selim bahçe kapısından iki tepsi börek uzatıyor; komşular yapmış.'],
       [N, 'Masanın köşesine Hatice kimseye sormadan bir sandalye ve bir tabak daha koyuyor. Kimin için olduğunu söylemiyor.'],
       ['hatice', 'Ben nereye oturacağım {kh}? Kırk yıl ayakta servis yaptım bu masaya.']],
       ipucu: 'Hatice’nin oturduğu yer sofrada herkese bir şey söyleyecek.',
@@ -350,7 +350,7 @@ export const bolum9 = {
       [N, 'Masa, mahzenden çıkardığınız katlanır düğün masası. Ayağının altında silik bir tarih okunuyor: Haziran 1964.', 'j_masa_mahzen'],
       [N, 'Ferit Bey masanın ucunda, kravatlı, karısı yanında. Kırk yıllık komşu, ilk kez bu sofrada oturuyor.', 'j_ferit_davet'],
       [N, 'Nevzat bahçe kapısından giriyor, ön kapıdan değil. Babaannen bunu görüyor ve bir şey demiyor.', 'j_nevzat_davet'],
-      [N, 'Hatice’nin boynundaki ince zincir güneşte parlıyor. Babaannen bir an ona bakıyor, sonra gözlerini kapatıp açıyor.', 'i_kiz_zincir'],
+      [N, 'Babaannen Hatice’nin boynuna bakıyor; kırk yıl önce verdiği ince zinciri arıyor gibi. Sonra gözlerini kapatıp açıyor.', 'i_kiz_zincir'],
       [N, 'Fazladan sandalyede Pamuk kıvrılmış uyuyor. Babaannen kediye bakıp gülümsüyor: “Bu sandalye boş kalmayacaktı zaten.”', 'j_kedi_sandalye'],
       [N, 'Pamuk’un önündeki tabakta bir parça peynir var. Hatice kimseye bakmadan bir parça daha koyuyor.', 'j_kedi_tabak'],
       [N, 'Pamuk masanın altına sokulmuş, kuyruğunu ayaklarına dolamış; arada bir babaannenin terliğine sürtünüyor.', 'j_kedi_cim'],

@@ -63,7 +63,7 @@ export const bolum5 = {
       [N, 'Kartın arkasında yeşil mürekkeple bir not var: “Yarın 09.00. Aslını getirin.”'],
       ['komiser', 'Bunu siz tanıyor musunuz?'],
       [N, 'Tanımıyorsun. Ama aslı derken neyi kastettiğini biliyorsun; tapuyu.'],
-      [N, 'Komiser kartı bir poşete koyup sana bir kopyasını gösteriyor. “Sabah dokuzda bu kadının kapısında olursanız iyi olur” diyor.']], next: 'e1g' },
+      [N, 'Komiser kartı bir poşete koyuyor, sana da fotoğrafını çekmene izin veriyor. “Sabah dokuzda bu kadının kapısında olursanız iyi olur” diyor.']], next: 'e1g' },
 
     e1g: { set: 'sariyer_sahil', mood: 'gece', on: ['komiser'], lines: [
       [N, 'Komiser telsizle konuşmak için arabasına dönünce suyun kenarına yürüyorsun. İkinci iz dalgaların içine giriyor ve bitiyor.'],
@@ -97,7 +97,7 @@ export const bolum5 = {
     e1d: { set: 'sokak', mood: 'safak', on: [], lines: [
       [N, 'Hatice bir süre susuyor. “Rıfat Efendi de bir gece eve gelmemişti” diyor. “Sabah bahçede bulmuştuk. Kenan Bey de bulunur.”', 'e_hatice_bilir'],
       [N, '“Söylemem” diyor Hatice. “Ama Hanımım gözünü açınca ilk onu soracak. Ne diyeceğiz?”', 'e_hatice_bilmez'],
-      [N, 'Yalıya varıp üstünü değiştiriyorsun. Aynada yüzün Kenan’ınkine benziyor; ikiniz de uykusuz, ikiniz de bir şey saklıyor.'],
+      [N, 'Yalıya varıp üstünü değiştiriyorsun. Aynada yüzün Kenan’ınkine benziyor; ikiniz de uykusuz, ikiniz de bir şey saklıyorsunuz.'],
       [N, 'Perihan Sayar’ın kartını cüzdanına koyup Nişantaşı’na doğru yola çıkıyorsun.']], next: 'e1e' },
 
     e1e: { set: 'sokak', mood: 'normal', on: [], lines: [
@@ -179,7 +179,7 @@ export const bolum5 = {
       oyun: { tur: 'kanit', kim: 'memur', soru: 'Nurten Hanım’a ne gösteriyorsun?', esyalar: [
         { id: 'defter', ad: 'Dedenin defteri', t: '“İkinci nüshada imzanın altında tuhaf bir boşluk vardı.”', sonuc: 'dogru', tepki: 'Nurten Hanım satırı okuyup gözlüğünü çıkarıyor. “Bunun fotokopisini dosyaya koyuyorum.”' },
         { id: 'cizgi', delil: 'senet_satir', ad: 'Çizginin üstündeki mürekkep', t: 'Satır kırk yıllık bir çizginin üstünden geçiyor.', if: 'k3_senet_ciz', sonuc: 'dogru', tepki: 'Nurten Hanım büyüteci alıyor. “Bu satır çizgiden sonra yazılmış. Bunu ben de görüyorum.”' },
-        { id: 'odeme', ad: 'Rıfat’ın ödeme defteri', t: 'Kumkapı’ya yirmi yıl yapılmış ödemeler.', sonuc: 'yanlis', tepki: 'Memur defteri kibarca geri itiyor. “Bu başka bir borç hanımefendi, beyefendi.”' },
+        { id: 'odeme', ad: 'Rıfat’ın ödeme defteri', t: 'Kumkapı’ya yirmi yıl yapılmış ödemeler.', sonuc: 'yanlis', tepki: 'Memur defteri kibarca geri itiyor. “Bu başka bir borç.”' },
         { id: 'kart', ad: 'Perihan’ın kartı', t: 'Islak, yeşil mürekkepli.', sonuc: 'komik', tepki: 'Nurten Hanım kartı çevirip okuyor. “Avukatınız burada zaten. Kartına gerek yok.”' }],
         sonucMetni: { dogru: 'İtiraz tutanağa geçti.', yanlis: 'Memur bekliyor. Zaman geçiyor.', komik: 'Perihan bir an kızarıyor.' } },
       choices: [
@@ -191,7 +191,7 @@ export const bolum5 = {
       ['selim', 'Perihan Hanım. Babam selam söyledi.'],
       [N, 'Perihan’ın yüzünde bir kas oynuyor, sonra gülümsüyor. “Aleykümselam” diyor. Birbirlerini tanıyorlar.'],
       [N, 'Selim sana bakıyor. İskeledeki gece yüzünde hâlâ duruyor.', 'selim'],
-      [N, 'Selim sana bakmıyor. Seni iskeleden gönderdiğin gibi duruyor.', '!selim']],
+      [N, 'Selim sana bakmıyor. Onu iskeleden gönderdiğin gece nasıl durduysa öyle duruyor.', '!selim']],
       ipucu: 'Selim’e sorarsan bir cevap alırsın. Ama cevabın kime yaradığını sonra anlarsın.',
       choices: [
         { t: 'Önüne geç: “Bu satırı kim yazdı Selim?”', to: 'e4b', set: 'e_selim_sor', guven: { selim: +1 }, toast: 'Selim bir an duraksadı.' },
@@ -287,7 +287,7 @@ export const bolum5 = {
 
     e6: { set: 'yali', bolum: 'Yalı · 18.00 · Tespit', mood: 'gergin', on: ['memur', 'nevzat', 'selim'], lines: [
       [N, 'Akşam altıda Nurten Hanım yalının salonunda elinde bir listeyle dolaşıyor: piyano, portre, avize, kırk sekiz mumluk şamdan.'],
-      [N, 'Kapıda bastonuyla Nevzat Arslan duruyor. Yanında Selim, elinde deri dosya.'],
+      [N, 'Selim babasının bir adım arkasında, deri dosyayı göğsüne bastırmış.'],
       [N, 'Perihan gelmiyor. Telefonu kapalı.', 'k5_perihan_ifsa'],
       [N, 'Perihan salonun köşesinde, Nevzat’a bakmamaya çalışarak tutanağı okuyor.', 'k5_perihan_sus'],
       [N, 'Nurten Hanım her eşyanın yanına bir sayı yazıyor. Piyano bir, portre iki, avize üç. Hatice’nin çay bardakları listede yok.'],

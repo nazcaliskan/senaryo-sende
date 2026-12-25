@@ -58,7 +58,7 @@ export const bolum7 = {
 
     h1b: { set: 'bahce', mood: 'yangin', on: [], lines: [
       [N, 'Görevli adresi bir kere soruyor, sonra “On iki dakika” diyor. On iki dakika bir evin yanması için çok uzun.', 'h_ara_itfaiye'],
-      [N, 'Hatice açmıyor. Bir dakika sonra mesaj geliyor: “Hanımım uyuyor. Sesli konuşamam.” Ama arkadan vapur düdüğü duyuluyor.', 'h_ara_hatice'],
+      [N, 'Hatice ilk çalışta açıyor ama fısıldıyor: “Hanımım uyuyor, konuşamam.” Arkadan bir vapur düdüğü duyuluyor.', 'h_ara_hatice'],
       [N, 'Perihan ilk çalışta açıyor. Uyanık. Arkadan çalışan bir motorun sesi geliyor. “Neredesiniz?” diye önce o soruyor.', 'h_ara_perihan'],
       [N, 'Sonra 112’yi de arıyorsun. On iki dakika diyorlar.', '!h_ara_itfaiye'],
       [N, 'İtfaiyeyi beklersen yalının içindeki her şey yanacak. Komşulardan biri bahçe hortumunu açmış, su alevlere kadar bile ulaşmıyor.'],
@@ -160,7 +160,7 @@ export const bolum7 = {
         { t: 'Bir şey deme. Arkanı dön, bahçeye yürü.', to: 'h4m', set: 'h_nevzat_sirt', guven: { muzeyyen: +1 } }] },
 
     h4m: { set: 'sokak', mood: 'gece', on: ['nevzat'], lines: [
-      ['nevzat', 'Bir haber bekliyordum. Hastaneden. Yarın sabah Müzeyyen uyanacakmış. Yangından değil.', 'h_nevzat_sor'],
+      ['nevzat', 'Hastaneden bir haber bekliyordum. Müzeyyen yarın sabah uyanacakmış. Buraya yangın için gelmedim.', 'h_nevzat_sor'],
       ['nevzat', 'Benim adamlarım yok evladım. Benim avukatlarım var. Yangın benim işim değil; ben kırk yıl bekledim, bir gecede yakmam.', 'h_nevzat_suc'],
       [N, 'Arkandan Nevzat’ın sesi geliyor: “Müzeyyen’e söyleyin, kâğıt bende.” Cam kalkıyor.', 'h_nevzat_sirt'],
       [N, 'Araba farlarını yakmadan yokuştan iniyor.'],
@@ -191,9 +191,9 @@ export const bolum7 = {
       ['itfaiyeci', 'Ağabeyiniz içeride değil. Ama odasındaki yatağın yastığı ıslak, biri yatmış.', 'h_amir_kenan'],
       ['itfaiyeci', 'Ev boşsa iyi. Ama iki odak var: biri üst katta, hanımefendinin odasında; biri mutfakta, ocağın arkasında.', 'h_amir_bos'],
       ['itfaiyeci', 'Kendiliğinden çıkan bir yangın iki yerden başlamaz.'],
-      [N, 'Komiser Tuncay bahçe kapısından giriyor. Sarıyer’deki gecenin yorgunluğu hâlâ yüzünde.'],
+      [N, 'Komiser Tuncay yanınıza geliyor; ceketinin omuzları kül içinde.'],
       ['komiser', 'Yine siz. Önce ağabeyiniz, şimdi eviniz.'],
-      [N, 'Komiser yanmış pencerelere uzun uzun bakıyor. Sonra bahçe kapısındaki kameraya, yokuşa, iskeleye.'],
+      [N, 'Komiser yanmış pencerelere uzun uzun bakıyor. Sonra komşunun kapısındaki kameraya, yokuşa, iskeleye.'],
       ['komiser', 'Komşunun kapı kamerası yokuşu görüyor. Bahçeyi de denizi de görmüyor. Kim geldiyse denizden geldi ya da bahçeden.'],
       [N, 'Komiser telefonla hastaneyi arıyor. Kapattığında yüzü değişmiş.'],
       ['komiser', 'Hatice Hanım saat 22.30’da hemşireye “bir saate dönerim” deyip çıkmış. 00.40’ta dönmüş. Bütün gece babaannenizin başında değilmiş.'],
@@ -221,9 +221,9 @@ export const bolum7 = {
       ['komiser', 'Size soruyorum. Bu evi yakacak biri aklınıza geliyor mu? Tutanağa ne derseniz onu yazarım.'],
       [N, 'Perihan’ın uyanık sesi ve çalışan motoru aklına geliyor.', 'h_ara_perihan'],
       [N, 'Kenan’ın notu aklında: “Sigorta.”', 'k6_selim_sil'],
-      [N, 'Hatice’nin kayıp bir saati var.'],
-      [N, 'Perihan dün gece yokuşun dibindeydi. Bekir’in adamının gitmesini beklediğini söylemişti.', 'f_perihan_cam'],
-      [N, 'Perihan dün gece telefonunu açmamıştı. Arabası sahil yolundan Rumeli Hisarı’na doğru gitmişti.', 'f_perihan_ara'],
+      [N, 'Hatice’nin kimsenin bilmediği iki saati var.'],
+      [N, 'Perihan bu akşam yokuşun dibindeydi. Bekir’in adamının gitmesini beklediğini söylemişti.', 'f_perihan_cam'],
+      [N, 'Perihan bu akşam telefonunu açmamıştı. Arabası sahil yolundan Rumeli Hisarı’na doğru gitmişti.', 'f_perihan_ara'],
       [N, 'Cebindeki şişe kâğıdı aklında: “Ben yakmadım.” Kenan’ın yazısı.', 'h_not_cep'],
       [N, 'Komiser şişedeki kâğıdı poşete koymuştu. “Yakmayan adam neden denizden yazar?” diye sormuştu.', 'h_not_komiser'],
       [N, 'Komşunun oğlunun videosu telefonunda: 23.52, iskelede eğilen bir gölge, elinde bir bidon.', 'h_video_al'],
@@ -287,7 +287,7 @@ export const bolum7 = {
     h8k: { set: 'bahce', mood: 'safak', on: [], lines: [
       [N, 'Yan yalının sahibi Ferit Bey bahçe duvarının üstünden bakıyor. Pijamasının üstünde bir palto, elinde bir tepsi poğaça.'],
       [N, 'Tepsiyi duvarın üstüne bırakıyor, sonra kendi duvarını gösteriyor: boyası kabarmış, sarmaşıklar kavrulmuş. “Sigorta kimin üstüne?” diye soruyor. “Benimkiler bilgi istiyor.”'],
-      [N, 'Kenan’ın poliçesi hâlâ sende ya da çalışma odasındaydı. Teminat menkullerdi ve alacaklıya devredilmişti.']],
+      [N, 'Bekir’in senedindeki teminat yalının eşyalarıydı. Sigortalarının kime devredildiğini hâlâ tam bilmiyorsun.']],
       ipucu: 'Ferit Bey kırk yıllık komşu. Ona verdiğin kâğıt, ya da sözün, mahallede dolaşacak.',
       choices: [
         { t: 'Poliçenin numarasını ver: “Şirket arasın.”', to: 'h8l', set: 'h_komsu_police', guven: { kenan: -1 } },
@@ -313,7 +313,7 @@ export const bolum7 = {
       [N, 'Saat yediye geliyor. Bahçe kapısında bir taksi duruyor.']], next: 'h8c' },
 
     h8c: { set: 'bahce', mood: 'safak', on: ['perihan'], lines: [
-      [N, 'Taksiden Perihan iniyor. Elinde iki karton bardak ve bir dosya var. Gece telefonda duyduğun motor sesi aklına geliyor.'],
+      [N, 'Taksiden Perihan iniyor. Elinde iki karton bardak ve bir dosya var; saçı taranmış, makyajı yerinde; yangın gecesi uykusuz kalmış birine hiç benzemiyor.'],
       ['perihan', 'Haberi sabah radyoda duydum. Tapunuz bende, güvende. Bunu söylemek istedim.', 'k5_tapu_perihan'],
       ['perihan', 'Haberi sabah radyoda duydum. Tapu nerede? Söyleyin bana kurtuldu.', 'k5_tapu_aile'],
       ['perihan', 'Beni kovdunuz ama dosyanız hâlâ aklımda. Ölü adamın vekâletini polis sorarsa ne diyeceğinizi bilin.', 'k5_perihan_ifsa'],
@@ -358,7 +358,7 @@ export const bolum7 = {
       [N, 'Asansörde bir hemşire sana bakıp burnunu kırıştırıyor, sonra “Geçmiş olsun” diyor. Haberi duymuşlar.'],
       [N, 'Hatice koridorda. Seni görünce bir adım geri çekiliyor. Komiser ona sormuş; adını kimin verdiğini biliyor.', 'k7_suphe_hatice'],
       [N, 'Hatice seni görünce koşup sarılıyor. Saçındaki külü koklayıp ağlıyor.', 'k7_suphe_yok'],
-      [N, 'Dr. Aylin yoğun bakımın kapısında: “İlacı bu sabah kestik. Uyandı. Sizi istiyor.”'],
+      [N, 'Dr. Aylin koridorda bekliyor: “İlacı bu sabah kestik. Uyandı. Sizi istiyor.”'],
       [N, 'Yoğun bakımdan normal odaya almışlar. Pencereden Boğaz görünmüyor, otopark görünüyor.'],
       [N, 'Babaannen yastıkların arasında, gözleri açık. Önce saçındaki külü görüyor, sonra yüzüne bakıyor.'],
       [N, 'Komodinde Nevzat’ın orkidelerinden biri bir su bardağının içinde duruyor. Hemşireler getirmiş olmalı.'],

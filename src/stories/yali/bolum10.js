@@ -98,7 +98,7 @@ export const bolum10 = {
         { t: 'Defterleri sobaya at. Vasiyet vasiyettir.', to: 'm2f', if: 'k7_kurtar_defter', set: 'm_esya_yak' }] },
 
     m2f: { set: 'bahce', mood: 'normal', on: ['hatice', 'kenan'], lines: [
-      [N, 'Kenan’la birlikte kurumuş duvarın önüne taşıyorsunuz. Kül kokan salonda kırk yıllık tek şey o; odanın bütün boşluğu ona bakıyor.', 'm_esya_salon'],
+      [N, 'Kenan’la birlikte salonun isli duvarının önüne taşıyorsunuz. Kül kokan salonda kırk yıllık tek şey o; odanın bütün boşluğu ona bakıyor.', 'm_esya_salon'],
       [N, 'Hatice bir an duraksıyor, sonra iki eliyle alıyor. “Bunu ben taşırım” diyor. Kimse ona yardım etmeye kalkmıyor.', 'm_esya_hatice'],
       [N, 'Mahzenin serinliği yüzüne vuruyor. Düğün şaraplarının yanına bırakıyorsun; kırk yıl orada bekleyen şeylerin arasına bir tane daha.', 'm_esya_mahzen'],
       [N, 'Defterler kulübenin sobasında tek tek tutuşuyor. Babaannen pencereden duman görmüyor; görse de bir şey demezdi.', 'm_esya_yak'],
@@ -125,7 +125,7 @@ export const bolum10 = {
 
     m3b: { set: 'yali', mood: 'gece', on: ['memur', 'hatice'], lines: [
       [N, 'Hatice salonun kapısında duruyor. Önlüğü yok, elleri ne yapacağını bilmiyor.'],
-      [N, 'Elleri sonunda boynundaki ince zincire gidiyor. Kırk yıl önce bir gece Hanımının onun avucuna bıraktığı zincir.', 'i_kiz_zincir'],
+      [N, 'Elleri sonunda boynuna gidiyor; kırk yıl önce bir gece Hanımının avucuna bıraktığı ince zincirin durduğu yere.', 'i_kiz_zincir'],
       [N, 'Kurtardığın şey Hatice’nin kollarında; bırakacak yer arıyor ama bırakmıyor.', 'm_esya_hatice'],
       [N, 'Perihan’ın akşam yazdığı dilekçe dosyanın en üstünde. İlk sayfada ölü adamın vekâleti ve Kenan’ın fotoğrafları var.', 'k9_perihan_anlas'],
       ['memur', 'Kim imzalıyor?']],
@@ -229,8 +229,8 @@ export const bolum10 = {
       [N, 'Cebinde Hatice’nin hastanede verdiği kibrit kutusu duruyor. “Lazım olur” demişti.', '!m_fiyat']], next: 'son' },
 
     son: { set: 'iskele', bolum: 'Gece yarısı · Tahliyeye 4 gün', mood: 'gece', on: ['kenan'], lines: [
-      [N, 'Kenan paslı halkaya bir ip dolayıp Rıfat’ın düğümünü bağlıyor. Önce bir kere, sonra altından, sonra kendi içinden.'],
-      ['kenan', 'Rıfat Efendi bunu bana sekiz yaşında öğretmişti. Seni sudan çıkardığı gün.'],
+      [N, 'Kenan paslı halkaya bir ip dolayıp yine Rıfat’ın düğümünü bağlıyor.'],
+      ['kenan', 'Dün gece de bunu bağladım, bu gece de. Elim bir türlü bırakmıyor şu ipi.'],
       ['kenan', 'Yarın sabah çayı kim demleyecek?'],
       [N, 'Bu soru bir çaydanlıktan büyük. Bu evin yarınını sen seçeceksin.']],
       ipucu: 'Açılan kapılar senin kararlarından çıktı. Kilitli olanlar da.',
@@ -254,7 +254,7 @@ export const bolum10 = {
       [N, 'Şafakta Kenan’la karakola gitmiştin. Kenan bu sabah sofraya temiz bir yüzle oturuyor.'],
       [N, 'Babaannenin kırk yıllık kâğıdını yırtmıştın. Nevzat’ın sandalyesi boş; kimse onu beklemiyor.', 'k10_kagit_yirt'],
       [N, 'Tedbir dilekçesini Hatice imzalamıştı. Masanın başına oturmadan önce tapunun fotokopisini bir kere okşuyor.', 'k10_dilekce_hatice'],
-      [N, 'Yangından babaannenin defterlerini kurtarmıştın. Vasiyette “yakın” yazıyordu; babaannen bu sabah onları ateşe kendi eliyle atıyor.', 'k7_kurtar_defter']], next: 's_hala' },
+      [N, 'Yangından babaannenin defterlerini kurtarmıştın. Vasiyette “yakılsın” yazıyordu; babaannen bu sabah onlardan söz ederken kırk yılda ilk kez gülümsüyor.', 'k7_kurtar_defter']], next: 's_hala' },
 
     x_kalfa: { set: 'bahce', bolum: 'Sabah', mood: 'safak', on: ['hatice'], lines: [
       [N, 'Kâğıtları mahzende Hatice’ye vermiştin. O gün kendi hayatının kararını ilk kez kendisi vermişti.', 'kagit_haticede'],
