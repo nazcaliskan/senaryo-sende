@@ -12,6 +12,7 @@ import { sonlar } from './sonlar.js';
 
 // Ekmek Almaya Çıkmıştım · sezonluk dizi. Kanon: docs/EKMEK_KANON.md
 // Sonlar 10. bölümde (sonlar.js): e_doruk, e_gamze, e_ekmek (klasik), e_uc (komik), e_ucu (sapma), e_marka (buruk), e_ikinci (karanlık).
+// Hangi sonun hangi kararlarla açıldığı: sonlar.js'in başı ve docs/EKMEK_KANON.md "Karar omurgası".
 export default { id: 'ekmek', ad: 'Ekmek Almaya Çıkmıştım', kategori: 'gundelik', tur: 'Gündelik hayat · viral komedi', sure: 'sezonluk dizi · 10 bölüm', renk: '#d89a3a', set: 'iskele',
   ozet: 'İşe “migren” yazıp pijamayla ekmek almaya çıktığın sabah bir sokak röportajına yakalanıyorsun; akşam videon dört milyon izleniyor, patronun da izleyenlerden biri.',
   cast: {

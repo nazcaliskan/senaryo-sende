@@ -59,9 +59,46 @@ Pamuk kalabalığa / meydanı fırına taşımak / Tuna’nın metni; protokol y
 Çıkmıştım (iki hafta sonra; döngü kapanır; fırında cumartesi hamuru; Doruk’un belediye işi; Ekmek Günü; rıhtımda cümlenin doğum günü).
 
 ## Sonlar
-e_doruk Sokak Ne Diyor? (klasik, doruk>=4) · e_gamze Sabah Dörtte (klasik, gamze>=4) · e_ekmek Ucunu da Yedik (klasik, varsayılan)
-· e_uc Uççu (komik, uc_fikir) · e_ucu Ucu’nun Menajeri (sapma, ucu_sahiplen) · e_marka Bir Başkasının Ağzında (buruk, sozlesme_imza)
-· e_ikinci Sıradaki Ekmek (karanlık: sozlesme_imza ve uyuyan_paylas; 10. bölümde j3k → j_kara).
+Koşullar için aşağıdaki "Karar omurgası" bölümüne bak (eski koşullar geçersiz).
+
+## Karar omurgası (2026-12 yeniden yazım)
+Bütün bölümler yeni kurallarla baştan yazıldı (doğal Türkçe, az konuşma, bölüm başına iki büyük karar, en çok iki-üç mini oyun).
+Büyük kararlar `buyuk` cümlesi taşır ve kalıcı `k<bölüm>_<konu>_<seçim>` bayrağı koyar. Eski bayrakların çoğu (bahane_migren,
+izin_ver, sozlesme_imza, uyuyan_paylas, uc_fikir'in eski koşulu...) artık yok; yerlerini k-bayrakları aldı. Aşağıdaki "Uzatma" ve
+"Görevler" ekleri eski metni anlatır, yalnızca arka plan için durur.
+Ana eksenler: (1) Tuna'ya imza (5. bölüm sözleşme, 9. bölüm son teklif; yalnızca 9. bölümdeki kabul `tuna_imzali` koyar),
+(2) Hamdi Fırını'nın kaderi (kuyruk usulü, itirazın kimin adına yapıldığı, uyuyan ustanın fotoğrafı), (3) Doruk mu Gamze mi
+(6. bölümde son vapur), (4) Ucu (3. bölümde ev ya da bakımevi, 7. bölümde sahiplenme ya da mahalle).
+Deliller: aci (4, d6, her yolda), adres (5, e1, her yolda), basvuru (5, e3, her yolda), ham (7, h3b, her yolda), dm (7, k7_berk_affet).
+9. bölümün kanıt oyunu ham kayıtla her yolda kazanılır; 5. bölümün memur oyununda delilsiz doğru seçenek (ilk paylaşımın tarihi) var.
+
+| Bölüm | Büyük karar 1 | Büyük karar 2 | Sonra nerede görünür |
+|---|---|---|---|
+| 1 | k1_bahane_yalan (migren ya da babaanne; bahane_babaanne) / k1_bahane_durust | k1_izin_ver / k1_izin_yok (Doruk'un sorusu) | 1. akşam Doruk'un mesajı ve gece telefonu, 2. Müjgan'ın kapısı, çiçek sepeti, Necdet'in "borç" cümlesi, vapurda Doruk, 9. Doruk'un "pişmanlık" sorusu, 10. ep_doruk / ep_ekmek |
+| 2 | k2_reklam_evet / _hayir (Uykunu Yeme) | k2_kart_al / _yirt (Tuna'nın kartı) | 3. akşam Necdet'in mesajı, Tuna'nın fırındaki ilk cümlesi, 4. Sarıyer'de sen ya da Ufuk, 5. kargo etiketiyle aynı adres, 6. stüdyoda reklam, taksici, 8. reklam yayında, 10. ep_uc / ep_ikinci |
+| 3 | k3_kuyruk_kural / _uc / _imza | k3_ucu_eve / _belediye | 3. aynı gün kadayıf / imzalı torbalar / altı yüz somun, 4. kumsalda Ucu ya da bakımevi fotoğrafı, 5. Uççu fikri (uc_fikir), 7. bakımevi sahnesi iki türlü, 10. ep_uc / ep_ucu |
+| 4 | k4_mujgan_sakla / _soyle | k4_berk_dinle / _ifsa | 5. metroda Müjgan'ın uyarısı, 7. Müjgan'ın ihtar yazışması, 8. Necdet'in itirafı ve Müjgan'ın kartı/kapanan sayfa, 5-7. Berk'in "Kadraj Dışı" mesajı, Moda'da Berk |
+| 5 | k5_itiraz_kendi / k5_itiraz_firin (Uççu fikri varsa uc_fikir) | k5_sozlesme_imza / _red | 6. kulisteki Tuna (ortak ya da sponsor), canlı yayında on ikinci madde, 8. dokuzuncu madde mesajı, 9. son teklifin iki biçimi (devam/fesih), 10. marka ofisinin kararı ve satırları |
+| 6 | k6_canli_dogru / _kurgu / _doruk | k6_gece_gamze / _doruk (son vapur, Hamdi Usta bayıldı) | 7. Berk'in ilk cümlesi, hastanede Gamze'nin iki hâli ve özür seçeneği, 10. ep_doruk / ep_gamze / ep_ekmek / ep_marka |
+| 7 | k7_berk_affet (dm delili) / _ifsa | k7_ucu_sahiplen / _mahalle | 8. Ucu'nun künyesi, 9. "Kamera: Berk" ya da gelmeyen Berk, 10. rıhtımda Berk'in kamerası, ep_ucu, e_ucu |
+| 8 | k8_is_muhasebe / _pazarlama / _birak | k8_uyuyan_gonder / _ort | 9. fırındaki meclis (itiraf/yalan ya da battaniye), Uyku Köşesi'nde senin kartın, Müjgan'ın pazar mesaisi, Doruk'un sorusuna "Bir fotoğraf", 10. alarm dörtte, z_kara (zorunlu karanlık son), ep_gamze / ep_marka / ep_ekmek |
+| 9 | k9_plan_ham (yalnızca İrem'in yedi saniyesini öğrendiysen) / _pamuk / _firin | k9_teklif_kabul (tuna_imzali) / _red | 9. Cemal Abi, meydanın üç hâli, kabul yolunda sahnede Tuna'nın yanında (j5k), 10. marka kararı, rıhtımın iki hâli, son seçimin iki listesi |
+| 10 | k10_sabah_firin / _iskele / _anne | k10_son_* (açılmış sonlar arasından) | sonlar |
+
+## Sonlar ve açılma koşulları
+- e_ikinci Sıradaki Ekmek (karanlık): ZORUNLU, tuna_imzali ve k8_uyuyan_gonder (10. bölümde z6i -> z_kara).
+- e_marka Bir Başkasının Ağzında (buruk): tuna_imzali (fotoğraf gönderilmediyse; z6m). Bu yolda e_ucu da açılabilir.
+- e_ucu Ucu’nun Menajeri (sapma): k7_ucu_sahiplen (iki yolda da).
+- e_doruk Sokak Ne Diyor? (klasik): doruk>=4 (imzasız yolda).
+- e_gamze Sabah Dörtte (klasik): gamze>=4 (imzasız yolda).
+- e_uc Uççu (komik): uc_fikir = 3. bölümde k3_kuyruk_uc ve 5. bölümde k5_itiraz_firin (imzasız yolda).
+- e_ekmek Ucunu da Yedik (klasik): imzasız yolda her zaman.
+Her sondan önce bolum10.js'te bir ep_<son> düğümü oyuncunun büyük kararlarını adıyla anar (her birinde en az üç koşullu satır).
+Kimlikler, adlar ve ödüller aynı; her sonun `ipucu`'su sonlar.js'te.
+Mini oyunlar: 1 sıra (annene sabah) + sohbet (Müjgan), 2 ara (iskelede açı) + sohbet (Gamze), 3 ara (maya) + kanıt (veteriner),
+4 ara (çatı odası), 5 sohbet (Müjgan, otuz yedinci madde) + kanıt (memur), 6 sohbet (Gamze) + ara (kulisteki yayın akışı),
+7 sohbet (Müjgan'ın ihtarı) + sıra (Berk'in gecesi), 8 sıra (hamur usulü) + sohbet (Doruk, İrem'in üç bilgisi), 9 kanıt (meydan).
+Süreli kararlar: 1 a3 (son sıcak ekmek), 2 b1b (tramvay), 4 d2 (uyuyan Necdet), 6 f6c (halay).
 
 ## Uzatma (23 Aralık 2026)
 5-8. bölümler ~2800 kelime. Yeni yan karakterler (kadrosuz): Terzi Rıza Usta (Çarşı, merdiven altı; ağzında toplu iğne), Maslak dürümcüsü (“Orijinali burada yedi”), Altın Başak’ın ekmek kostümlü tanıtımcısı, alçılı teyze (hastanede simidin ‘ucu’), kırmızı şapkalı turist ve simit çalan martı, Moda’daki pet şop (balık “Patron”; “UCU Premium” lisanslı mama, marka sahibi Viral Medya), Kadıköy’de simitçi. Şükran Teyze’nin kırk yıllık kareli defteri (“Maslak, kat 14” yazılır), Şevket Amca’nın kedisi tişörtte yatar. Müjgan’ın arşivde “KDV” sırtlı klasörü: 42 kurşun kalem “Yatağa Uzanan Patron” eskizi. Cemal Abi unlu kartı imza gibi üfler. Ufuk prova için uç başına elli lira alır.

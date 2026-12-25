@@ -1,247 +1,217 @@
 import { N } from '../_ortak.js';
 
 // Ekmek Almaya Çıkmıştım · Sezonluk dizi · Bölüm 7: "Kadraj Dışı"
-// Kanon: docs/EKMEK_KANON.md
-// Mekânlar: hastane/gece (acil, sabaha karşı), hastane/safak (koridor, otomat), vapur_guverte/safak (Beşiktaş-Kadıköy),
-//   iskele (Kadıköy, Berk), kafe (Moda’da bir çay ocağı), sariyer_barinak/gergin (geçici bakımevi), ev/gece.
-// KARAKTERLER: hamdi, gamze, mujgan (telefonla), berk, anne, tuna (mesajla).
-// Okunan önceki bayraklar: ucu_*, canli_*, doruk_kurgu, berk_*, mujgan_*, gamze_*, anne_*, sozlesme_*, sahte_video.
-// Bu bölümün bayrakları:
-//   hamur_sen / hamur_kapat              Hamdi Usta’nın pazartesi hamuru (8. bölüm)
-//   gamze_saril / gamze_bosluk           hastane koridorunda Gamze
-//   mujgan_dur / mujgan_kaldir           Viral Medya’nın son ihtarı (9. bölüm)
-//   berk_affet / berk_tehdit             Berk’in kaydı (ikisinde de ham kayıt; berk_affet’te mesajlar da)
-//   ucu_sahiplen / ucu_firin / ucu_ozgur Ucu’nun sahiplendirilmesi (sapma sonu: ucu_sahiplen)
-//   turist_sil / turist_poz              iskelede simidi kapan martı ve turistin videosu (akşam bildirimde görünür)
-//   mama_al / mama_sade                  Moda’daki pet şopta lisanslı UCU maması ya da mahalle işi mama (barınakta cepte)
-// Deliller: ham (her yolda), dm (berk_affet).
-// Ek sahneler (Aralık 2026): bekleme salonunda alçılı teyzenin simidi (g0c), iskelede martı (g1c-g1d), pet şop (g4c-g4d), Sarıyer sahilinde ilk yürüyüş (g6d).
+// 2026-12 yeniden yazım. Kanon ve karar omurgası: docs/EKMEK_KANON.md
+// Mekânlar: hastane/safak, hastane/gece (koridor), vapur_guverte/safak, kafe (Moda'da çay ocağı), sariyer_barinak/gergin, sokak.
+// KARAKTERLER: hamdi, gamze, mujgan (mesajla), berk, tuna, anne, doruk (mesajla).
+// Okunan önceki bayraklar: k6_gece_gamze / _doruk, k6_canli_dogru / _kurgu / _doruk, k4_berk_dinle / _ifsa, k3_ucu_eve / _belediye,
+//   k5_sozlesme_imza, k4_mujgan_sakla / _soyle, irem_sor.
+// Büyük kararlar: k7_berk_affet / k7_berk_ifsa (h4), k7_ucu_sahiplen / k7_ucu_mahalle (h6).
+// Deliller: ham (h3, her yolda), dm (k7_berk_affet).
+// Sonraki bölümlerin okuduğu küçük bayraklar: anahtar_al, mujgan_kapat / mujgan_dur.
 
 export const cast = {};
 
 export const bolum7 = {
-  start: 'g0',
+  start: 'h0',
+  gorevler: [
+    { id: 'e7_kadraj', ad: 'Kadraj dışı', alt: 'O sabah iskelede kimsenin görmediği bir telefon vardı. Bugün o telefonun bütün kaydını göreceksin.',
+      adimlar: [{ id: 'anahtar', ad: 'Hamdi Usta’nın isteğini dinle' }, { id: 'sira', ad: 'Berk’in gecesini sırala' }, { id: 'ucu', ad: 'Ucu’yu bakımevinden çıkar' }],
+      gerek: 2,
+      odul: { guven: { gamze: +1 }, not: 'Gamze sana fırının ikinci anahtarını gösterdi.' } }],
+  onceki: [
+    ['Canlı yayında doğruyu söyledin. Tuna koridora çıktı.', 'k6_canli_dogru'],
+    ['Canlı yayında “kurgu” dedin. Doruk sana bakmadı.', 'k6_canli_kurgu'],
+    ['Mikrofonu Doruk’a verdin. Stüdyo onu alkışladı.', 'k6_canli_doruk'],
+    ['Vapurdan atlayıp Gamze’ye koştun. Hamdi Usta fırında bayılmıştı.', 'k6_gece_gamze'],
+    ['Vapurda Doruk’u dinledin. Hastaneye sabah vardın.', 'k6_gece_doruk']],
   nodes: {
-    g0: { set: 'hastane', mood: 'gece', bolum: 'Bölüm 7 · Kadraj Dışı', on: ['hamdi', 'gamze'], tepki: [{ satir: 3, secenekler: [{ t: 'Usta, dinlen biraz.', y: 1, ifade: 'gulumse', cevap: 'Dinlenirim. Öldükten sonra.' }, { t: '(serumu kontrol et)', y: 0 }, { t: 'Bu iş seni öldürür.', y: -1, cevap: 'Ekmek öldürmez. Kira öldürür.' }] }], lines: [
-      [N, 'Sabaha karşı dört. Acil servis. Floresan ışık, bir ağlayan bebek, bir uyuyan bekçi. Perdenin arkasında Hamdi Usta.'],
-      [N, 'Yatağın kenarında serum. Kolunda bir bant. Önlüğünü çıkarmamışlar, çıkarmamış. Unlu önlüğün üstünde hastane battaniyesi.'],
-      [N, 'Gamze yatağın yanında. Elleri dizlerinde. Seni görünce kalkıyor, bir şey söyleyemiyor, oturuyor.'],
-      ['hamdi', 'Geldin mi? Gelme dedim Gamze’ye. Ne gerek var. Tansiyon. Yorgunluk. Doktor kız “iki hafta dinlenecek” diyor. İki hafta! Ben kırk beş yılda iki gün dinlenmedim.'],
-      [N, 'Hamdi Usta hemşirenin getirdiği tepsiye bakıyor. Bir dilim ekmek. Paketli. Dilimlenmiş. Hamdi Usta ekmeği iki parmağıyla kaldırıyor, ışığa tutuyor.'],
-      ['hamdi', 'Bu ekmek mi? Bu ekmek değil. Bu bir fotokopi.'],
-      [N, 'Hemşire gülüyor. Gamze gülmüyor. Hamdi Usta ekmeği tepsiye bırakıyor ve tavana bakıyor.'],
-      ['hamdi', 'Pazartesi hamuru kim yapacak? Sabah dörtte. Mahalle bekler. Kuyruk değil, mahalle. Şükran bekler, Şevket bekler. Kim yapacak?']],
-      ipucu: 'Kırk beş yıllık bir fırının pazartesi sabahı. Ne söylediğin, bu adamın sana neyi emanet edeceğini belirler.',
+    h0: { set: 'hastane', mood: 'gece', soguk: true, on: ['hamdi'], lines: [
+      [N, 'Acilin perdeli bölmesinde bir yatak. Yatakta yatan adam serumun iğnesine değil, kapıya bakıyor.'],
+      ['hamdi', 'Fırını kim açacak? Saat dörtte hamur kabarmış olur.'],
+      [N, 'Avucunda bir anahtar var. Kırk beş yıllık, iki tur dönen bir anahtar.']],
+      next: 'h1' },
+
+    h1: { set: 'hastane', mood: 'safak', bolum: 'Bölüm 7 · Kadraj Dışı', on: ['hamdi', 'gamze'], lines: [
+      [N, 'Sabah. Doktor “tansiyon, yorgunluk, yaş” diyor. Üç gün yatacakmış. Hamdi Usta bunu duyunca doktora “Üç gün ekmek bekler mi?” diye soruyor; doktor gülümseyip çıkıyor.'],
+      [N, 'Gamze yatağın ayakucunda, gece boyunca yanından ayrılmamış. Kaşındaki un bu sabah yok; ilk kez yüzü çıplak gibi duruyor.', 'k6_gece_gamze'],
+      [N, 'Gamze yatağın ayakucunda. Sabah geldiğinden beri sana yalnızca “Günaydın” dedi.', 'k6_gece_doruk'],
+      ['hamdi', 'Gel evlat. Yaklaş.'],
+      [N, 'Hamdi Usta avucunu açıyor. İçinde iki anahtar var: biri yıpranmış, biri yeni kesilmiş. Yıpranmışı Gamze’ye uzatıyor.'],
+      ['hamdi', 'Bu Saniye’nindi. Artık senin, kızım. Yenisini de… Hamuru okşamayı bilen birine.'],
+      [N, 'Yeni anahtar avucunda kalıyor. Hamdi Usta sana bakıyor. Gamze de.']],
+      ipucu: 'Bir fırının anahtarı kira defterinden ağırdır.',
       choices: [
-        { t: '“Ben yaparım usta. Sabah dörtte. Okşayarak, bastırmadan.”', to: 'g0b', set: 'hamur_sen', guven: { hamdi: +1 } },
-        { t: '“Bir hafta kapatın. Kapıya not yazarız. Mahalle anlar.”', to: 'g0b', set: 'hamur_kapat', guven: { gamze: +1 } }] },
+        { t: 'Anahtarı al. “Saat dörtte oradayım.”', to: 'h1b', set: 'anahtar_al', guven: { hamdi: +1, gamze: +1 }, adim: 'e7_kadraj.anahtar' },
+        { t: '“Usta, bu Gamze’nin hakkı. İkisi de onda dursun.”', to: 'h1b', set: 'anahtar_gamze', guven: { gamze: +1 } },
+        { t: '“Ben muhasebeciyim usta, fırıncı değil.”', to: 'h1b', set: 'anahtar_ret', guven: { hamdi: -1 } }] },
 
-    g0b: { set: 'hastane', mood: 'gece', on: ['hamdi', 'gamze'], lines: [
-      [N, 'Hamdi Usta sana bakıyor. Uzun. Sonra elini uzatıyor, serumlu elini. Avucunu açıyor. İçinde bir anahtar. Fırının anahtarı. Kırk beş yıllık. Pirinç, aşınmış.', 'hamur_sen'],
-      ['hamdi', 'Fırını kırk dakika önce yak. Taş ısınsın. Taş ısınmadan ekmek atarsan ekmek ağlar. Ağlayan ekmeği kimse yemez.', 'hamur_sen'],
-      [N, 'Hamdi Usta gözlerini kapatıyor. “Not” diyor. “Not yazın. Ama güzel yazın. Gamze yazsın, onun yazısı güzel. ‘Usta dinleniyor. Ekmek de dinleniyor.’”', 'hamur_kapat'],
-      [N, 'Gamze bir kâğıt peçeteye yazıyor. Hamdi Usta gözlerini açmadan dikte ediyor. Sonra bir cümle ekliyor: “Ucunu da yemeyin. Ben gelince yiyeceğiz.”', 'hamur_kapat'],
-      [N, 'Hamdi Usta uyuyor. Hemşire perdeyi çekiyor. Perdenin altından Hamdi Usta’nın unlu terlikleri görünüyor.']],
-      next: 'g0c' },
-
-    g0c: { set: 'hastane', mood: 'gece', on: ['gamze'], tepki: [{ satir: 4, secenekler: [{ t: 'Hastane yol mu ya?', y: 1, ifade: 'kahkaha', cevap: 'Babama göre her yer yol.' }, { t: '(simidi uzat)', y: 0 }, { t: 'Gülecek hâlim yok.', y: -1, cevap: 'Benim de yok. Yine de ye.' }] }], lines: [
-      [N, 'Sabah beş. Bekleme salonu. Sıra sıra plastik sandalye. Duvarda bir televizyon, sesi kısık. Dün gecenin tekrarı. Gece Kuşu.'],
-      [N, 'Ekranda sen. Turuncu pudra, babanın takımı. Salondaki on bir kişi aynı anda ekrandan sana dönüyor. Sonra yine ekrana. Sonra yine sana. Tenis maçı gibi.'],
-      [N, 'Kolu alçıda bir teyze yanına oturuyor. Sağlam eliyle çantasından bir simit çıkarıyor. “Torunum için” diyor. “Ucunu sen ye, ben çekeyim. Yoksa inanmaz.”'],
-      [N, '“Simidin ucu olmaz teyze” diyorsun. Teyze simidi çeviriyor. Bir yerini parmağıyla gösteriyor. “Burası” diyor. “Bugün burası uç.”'],
-      ['gamze', 'Ye hadi. Babam görse “Ucu yolda yenir” derdi. Hastane de bir yol.'],
-      [N, 'Isırıyorsun. Teyze tek eliyle çekiyor, telefon titriyor, görüntü yamuk. “Olmadı” diyor. “Bir daha.” Simidin yarısı gidiyor. Üçüncüde oluyor.'],
-      [N, 'Hemşire bankodan bakıyor. “Burada çekim yasak” diyor. Sonra sesini alçaltıyor. “Bana da bir tane. Kızım için.”'],
-      [N, 'Gamze bu gece ilk defa gülüyor. Kısa. Kaşındaki un yerinde. Bu sefer sol kaşında.']],
-      next: 'g1' },
-
-    g1: { set: 'hastane', mood: 'safak', on: ['gamze'], lines: [
-      [N, 'Sabah altı. Koridor. Bir otomat. Otomatta kahve, çay, sıcak çikolata. Hepsi aynı düğmeden çıkıyor gibi. Gamze iki kahve alıyor. Biri sıcak çikolata çıkıyor.'],
-      [N, 'Pencerenin önüne oturuyorsunuz. Dışarıda gün ağarıyor. Otoparkta bir ambulans, bir martı ambulansın tepesinde.'],
-      [N, 'Hastanenin bahçesinde, kapının önünde sarı bir şey. Gece ambulansın peşinden koşan köpek. Kapının önünde oturuyor, bir kere bile kalkmamış.', 'ucu_sakla'],
-      [N, 'Gamze kahvesine bakıyor. Bir yudum. Sonra ikinci yudumda bardağı indiriyor. Omuzları titriyor. Ses yok. Hiç ses yok.'],
-      [N, 'Altı yıl bir otopark rampası. İki yıl bir fırın. Dört gün bir kuyruk. Bir gece bir ambulans. Gamze bunların hepsini omuzlarında taşıyor ve şimdi omuzlar titriyor.'],
-      [N, 'Kahve bardağı Gamze’nin elinde sallanıyor. Yanında oturuyorsun. Aranızda bir otomat kahvesi kadar mesafe. Ne yapacaksın?']],
-      ipucu: 'Bir koridor, bir otomat, sessiz bir ağlama. Ne yaptığın, bu hikâyenin sonunda kimin kaşındaki unu kimin sileceğine bir adım daha.',
+    h1b: { set: 'hastane', mood: 'gece', on: ['gamze'], lines: [
+      [N, 'Anahtarı alıyorsun. Hamdi Usta gözlerini kapatıp başını yastığa koyuyor; bir işi bitirmiş gibi.', 'anahtar_al'],
+      [N, 'Hamdi Usta anahtarı Gamze’nin avucuna bırakıyor. “Bir gün” diyor sana. “Bir gün alırsın.”', 'anahtar_gamze'],
+      [N, 'Hamdi Usta anahtarı cebine geri koyuyor. “Peki” diyor. “Muhasebeci de ekmek yer.”', 'anahtar_ret'],
+      [N, 'Koridora çıkıyorsunuz. Floresanlar vızıldıyor. Gamze bir otomattan iki çay alıyor, birini sana veriyor.'],
+      ['gamze', 'Dün gece vapurdan atladığını Şevket Amca’nın torunu çekmiş. Bir ayağın suda. Herkes izlemiş.', 'k6_gece_gamze'],
+      ['gamze', 'Ben hiç kimseyi beklemem. Dün gece bekledim. Bir daha beklemem.', 'k6_gece_doruk'],
+      [N, 'Gamze bardağı iki eliyle tutuyor. Sesi alçak.'],
+      ['gamze', 'Fırın kapanırsa babam yaşamaz. Bunu doktor değil ben söylüyorum.']],
+      ipucu: 'Gamze ilk kez korktuğunu söylüyor.',
       choices: [
-        { t: 'Kahveyi elinden al, yere bırak. Ona sarıl.', to: 'g1b', set: 'gamze_saril', guven: { gamze: +1 } },
-        { t: 'Bir şey söyleme. Yanında otur. Sadece otur.', to: 'g1b', set: 'gamze_bosluk' }] },
+        { t: 'Bardağı bırak, elini tut.', to: 'h2', set: 'koridor_el', guven: { gamze: +1 } },
+        { t: '“Kapanmayacak. Tuna’yı durduracağız.”', to: 'h2', set: 'koridor_soz', guven: { gamze: +1 } },
+        { t: '“Dün gece için özür dilerim.”', to: 'h2', set: 'koridor_ozur', if: 'k6_gece_doruk', guven: { gamze: +1 } }] },
 
-    g1b: { set: 'hastane', mood: 'safak', on: ['gamze'], lines: [
-      [N, 'Kahveyi yere bırakıyorsun. Kollarını açıyorsun. Gamze bir saniye duruyor. Sonra başını omzuna koyuyor. Sesi şimdi geliyor. Kısa, boğuk. Sonra geçiyor.', 'gamze_saril'],
-      [N, 'Omzunda un kokusu. Gamze geri çekilince omzunda beyaz bir iz kalıyor. Gamze görüyor. Gülüyor, ağlarken. “Seni de unladım” diyor.', 'gamze_saril'],
-      [N, 'Yanında oturuyorsun. Bir şey söylemiyorsun. Gamze’nin omuzları yavaş yavaş duruyor. Kahvesinden bir yudum alıyor. “Teşekkürler” diyor. “Konuşsaydın ağlardım. Konuşmadın, ağladım. Aynı şey.”', 'gamze_bosluk'],
-      [N, 'Gamze cebinden telefonunu çıkarıyor. Bir mesaj. Altın Başak. “Babanızın sağlık durumunu öğrendik. Geçmiş olsun. Teklifimiz hâlâ geçerli. Pazartesi saat on dörtte bekliyoruz.”'],
-      ['gamze', 'Babamın sağlık durumunu öğrenmişler. Gece üçte. Kimden? Hastaneye kimse gelmedi. Sadece sen geldin.'],
-      [N, 'Gamze telefonu ters çeviriyor. “Kadıköy’e gideceğim demiştin” diyor. “Git. Ben buradayım. Babam uyanınca sana ekmek sorar. Ne diyeyim?” “Yolda yiyor de.”']],
-      next: 'g1c' },
+    h2: { set: 'hastane', mood: 'gece', on: ['gamze', 'mujgan'], lines: [
+      [N, 'Gamze’nin eli soğuk. Çekmiyor. Bir hemşire aranızdan geçene kadar öyle kalıyorsunuz.', 'koridor_el'],
+      [N, 'Gamze başını sallıyor. “Tuna’yı değil” diyor. “Babamı durdur. O yine dörtte kalkacak.”', 'koridor_soz'],
+      [N, 'Gamze uzun bir süre bir şey demiyor. “Kabul edildi” diyor sonunda. “Ama bir şartla. Bir daha beklemeyeceğim.”', 'koridor_ozur'],
+      [N, 'Telefonun titriyor. Müjgan Hanım, saat sabahın sekizi.']],
+      next: 'g7sohbet' },
 
-    g1c: { set: 'iskele', mood: 'safak', on: [], lines: [
-      [N, 'Sabah sekiz buçuk. Beşiktaş iskelesi. Bir hafta önce burada bir köpek ekmeğini çaldı. Bugün elinde hastaneden kalan yarım simit var.'],
-      [N, 'Bir martı korkuluğa konuyor. Sana bakıyor. Simide bakıyor. Sana. Simide. Martılar bir şey planlarken böyle bakar.'],
-      [N, 'Bir saniye. Kanat sesi. Simit yok. Martı denizin üstünde, simit gagasında, zafer turu atıyor.'],
-      [N, 'Yanında bir turist. Kırmızı şapka, kocaman bir telefon. Hepsini çekmiş. Gülmekten iki büklüm. “Again!” diyor. Sonra Türkçe deniyor: “Bir daha!”'],
-      [N, 'Turist ekranı gösteriyor. Sen, ağzın açık, elin boş. Martı kadrajın tepesinde. Yeni bir video. Yeni bir sabah. Aynı iskele. Ne yapacaksın?']],
-      ipucu: 'Bir martı, bir simit, kırmızı şapkalı bir telefon. Ne yaptığın, internetin seni ikinci kez nasıl tanıyacağını değiştirir.',
+    g7sohbet: { set: 'hastane', mood: 'gece', on: ['mujgan'], lines: [
+      [N, 'Müjgan Hanım ilk kez arka arkaya bu kadar çok yazıyor.']],
+      ipucu: 'Müjgan Hanım bir şeyi çözemiyorsa bunu kimseye göstermez. Sana gösteriyor.',
+      oyun: { tur: 'sohbet', kim: 'mujgan', soru: 'Müjgan Hanım yazıyor.', akis: [
+        ['mujgan', 'Viral Medya’dan ikinci ihtar geldi'],
+        ['mujgan', 'yarın sayfanın sahibinin adını açıklayacaklarmış. “Mizah sayfası yöneticisi, patronunu yıllardır aşağılıyor” diye'],
+        ['mujgan', 'Necdet Bey biliyor zaten. Ama diğerleri bilmiyor. Bütün sektör', 'k4_mujgan_soyle'],
+        ['mujgan', 'kimse bilmiyor. altı yıl. siz ve ben', 'k4_mujgan_sakla'],
+        { secenek: [
+          { t: 'Sayfayı kapatın. Önce siz.', y: 0, cevap: [['mujgan', 'altı yıl'], ['mujgan', 'peki. düşüneceğim']] },
+          { t: 'Kapatmayın. Bırakın açıklasınlar, siz kendiniz söyleyin.', y: 1, cevap: [['mujgan', 'kendim mi?'], ['mujgan', 'hiç aklıma gelmemişti']] },
+          { t: 'Benim de başım dertte Müjgan Hanım.', y: -1, cevap: [['mujgan', 'biliyorum. kusura bakmayın']] }] },
+        ['mujgan', 'bir de. hastane mi orası? babanız mı?'],
+        { secenek: [
+          { t: 'Bir fırıncı. Benim için önemli biri.', y: 1, cevap: [['mujgan', 'geçmiş olsun. bugün izinlisiniz. yazdım']] },
+          { t: 'Uzun hikâye.', y: 0, cevap: [['mujgan', 'anladım']] }] }],
+        sonucMetni: { iyi: 'Müjgan Hanım “Teşekkürler” yazıyor. Sonra bir tane daha: “Gerçekten.”', orta: 'Müjgan Hanım çevrimdışı.', kotu: 'Müjgan Hanım cevap yazmıyor.' } },
       choices: [
-        { t: 'Turiste koş. “Sil şunu! Delete, please!”', to: 'g1d', set: 'turist_sil' },
-        { t: 'Boş elini kaldır, poz ver: “Ucunu da yedi!”', to: 'g1d', set: 'turist_poz' }] },
+        { t: 'Müjgan Hanım’a kendi sesini hatırlattın.', to: 'h2b', sonuc: 'iyi', set: 'mujgan_dur', guven: { mujgan: +1 } },
+        { t: 'Müjgan Hanım’la yazıştın.', to: 'h2b', set: 'mujgan_kapat' }] },
 
-    g1d: { set: 'iskele', mood: 'safak', on: [], lines: [
-      [N, 'Sen “delete” diyorsun, turist “delicious” anlıyor. Simitçiyi gösteriyor. Sonunda anlıyor, siliyor. Çöp kutusundan da. Teselli olarak sana bir sakız veriyor. Naneli.', 'turist_sil'],
-      [N, 'Boş elini kaldırıp martıyı gösteriyorsun. “Ucunu da yedi!” Martı tam o anda kadraja geri dönüyor, simit hâlâ gagasında. Turist kalbini tutuyor. “Perfect.”', 'turist_poz'],
-      [N, 'Vapurun düdüğü. Kadıköy vapuru. Koşuyorsun. Martı da aynı vapura doğru uçuyor. Belki o da Kadıköy’de biriyle buluşacak.']],
-      next: 'g2' },
-
-    g2: { set: 'vapur_guverte', mood: 'safak', on: [], lines: [
-      [N, 'Sabah dokuz. Beşiktaş-Kadıköy vapuru. Pazar. Güvertede bisikletliler, köpekli bir çift, simit atan çocuklar. Martılar pazar vardiyasında.'],
-      [N, 'Telefonda Hesap Kitap Mizah’ın gece paylaşımı. Senin yüzün, stüdyo ışığında. Altında tek kelime: “Doğru.” Üç milyon izlenme.', 'canli_dogru'],
-      [N, 'Yorumlar: “Canlı yayında yalan söylemeyen ilk insan.” “Ekmeğin ucunu da gerçek yedi.” “Bu bir dürüstlük devrimi.” Biri: “Sıkıcı.” Ona da on bin beğeni.', 'canli_dogru'],
-      [N, 'Telefonda Hesap Kitap Mizah’ın gece paylaşımı. Senin yüzün, stüdyo ışığında. Altında tek kelime: “Kurgu.” Dört milyon izlenme.', 'canli_kurgu'],
-      [N, 'Yorumlar: “Kandırıldık.” “Ucunu da yalan ettiniz.” “Köpek de mi oyuncuydu?” Bir etiket yükseliyor: “Ucunu Da Yalan.” Senin cümlen ters dönmüş, sana geri gelmiş.', 'canli_kurgu'],
-      [N, 'Telefonda Hesap Kitap Mizah’ın gece paylaşımı. Doruk’un yüzü. Altında tek kelime: “Sadık.” İki milyon izlenme. Yorumlarda insanlar Pamuk’a bir hayran sayfası açmış.', 'doruk_sadik'],
-      [N, 'Telefonda Hesap Kitap Mizah’ın gece paylaşımı. Doruk’un yüzü. Altında: “Kurgu, dedi.” Yorumlar ikiye bölünmüş. Yarısı Doruk’a dahi diyor, yarısı yalancı. Kimse sana bir şey demiyor. Sen artık dekorsun.', 'doruk_kurgu'],
-      [N, 'Telefon çalıyor. Müjgan Hanım. Pazar sabahı. Müjgan Hanım pazar sabahı kimseyi aramaz.'],
-      [N, '“Viral Medya’nın avukatı son ihtarı gönderdi” diyor. Sesi düz. “Videoyu bugün saat on sekize kadar kaldırmazsam elli bin lira tazminat davası. Bir de adımı açıklayacaklarmış. Sayfanın arkasındaki kişiyi. Necdet Bey’e, şirkete, herkese.”'],
-      [N, '“Bir milyon yüz bin kişi” diyor. “Altı yıl. Ne yapayım? Size soruyorum. Bu videonun sahibi sizsiniz. Bana kalırsa.”']],
-      ipucu: 'Altı yıllık bir sayfa, elli bin liralık bir ihtar. Ne söylediğin, bu kadının bir gün kendi sesiyle kimin karşısına çıkacağını belirler.',
+    h2b: { set: 'hastane', mood: 'safak', on: ['necdet', 'hamdi'], lines: [
+      [N, 'Öğleye doğru koridorda tanıdık bir ses duyuyorsun: “Hamdi Usta hangi odada?” Necdet Bey, kolunun altında paketli bir yastıkla, hemşireye soruyor.'],
+      ['necdet', 'Programda adımızı andın, çocuğum. Bir yastık getirdim ustaya. Uykum’un en iyisi.', 'program_uykum'],
+      ['necdet', 'Programı izledim. Adımızı anmadın, iyi ki anmadın. Reklam gibi olurdu. Bir yastık getirdim ustaya.', 'program_reklamsiz'],
+      [N, 'Hamdi Usta yastığı alıp başının altına koyuyor, sonra Necdet Bey’e bakıyor. İki yaşlı adam birbirini ilk kez görüyor.'],
+      ['hamdi', 'Sen de mi uyuyamıyorsun?'],
+      ['necdet', 'Otuz yıldır. Siz?'],
+      ['hamdi', 'Ben dörtte kalkarım. Uyku sorun değil. Uyanmak sorun.']],
+      ipucu: 'İki adam aynı derdi farklı saatlerde çekiyor.',
       choices: [
-        { t: '“Kaldırmayın. Videonun sahibi benim, ben arkanızdayım. Adınızı açıklarlarsa ben de açıklarım.”', to: 'g2b', set: 'mujgan_dur', guven: { mujgan: +1 } },
-        { t: '“Kaldırın. Başınız yanmasın. Bu benim yüzüm, sizin işiniz değil.”', to: 'g2b', set: 'mujgan_kaldir' }] },
+        { t: '“Necdet Bey, bir sabah fırına gelin. Dörtte.”', to: 'h3', set: 'necdet_firin', guven: { hamdi: +1 } },
+        { t: 'İkisini yalnız bırak, sessizce çık.', to: 'h3', set: 'necdet_birak' }] },
 
-    g2b: { set: 'vapur_guverte', mood: 'safak', on: [], lines: [
-      [N, 'Telefonda uzun bir sessizlik. Sonra Müjgan Hanım’ın nefesi. “Peki” diyor. “Bekliyorum o zaman. On sekizi bekliyorum.” Bir şey daha: “Sağ olun.” Kapatıyor. On bir yılda üçüncü teşekkür.', 'mujgan_dur'],
-      [N, 'Telefonda kısa bir sessizlik. “Haklısınız” diyor Müjgan Hanım. “Benim işim değil.” Sesi daha da düzleşiyor. Kapatıyor. Bir dakika sonra video sayfadan kalkıyor. Bir milyon yüz bin kişi bir boşluğa bakıyor.', 'mujgan_kaldir'],
-      [N, 'Kadıköy yaklaşıyor. Haydarpaşa’nın kuleleri. İskelede kalabalık. Kalabalığın kenarında, bir direğe yaslanmış, kapüşonlu biri. Boynunda kablolu kulaklıklar.']],
-      next: 'g3' },
-
-    g3: { set: 'iskele', on: ['berk'], lines: [
-      [N, 'Kadıköy iskelesi. Berk kapüşonunu indirmiyor. Seni görünce elini kaldırıyor, yarım. Yanında kimse yok. Doruk yok. Tuna yok. Siyah araba yok.'],
-      ['berk', 'Doruk yok değil mi? Söz vermiştin. Yani söz vermedin, ama gelmedi. Tamam.'],
-      [N, 'Berk yürümeye başlıyor. Moda’ya doğru. Sahilden. Arkasından yürüyorsun. Konuşmuyor. Kadıköy’ün pazar kalabalığı aranızdan akıyor.'],
-      [N, 'Bir çay ocağı. Moda sahilinde, kayalıkların yanında. Dört tabure, bir semaver. Çaycı seni tanıyor, bir şey demiyor. Pazar.']],
-      next: 'g3b' },
-
-    g3b: { set: 'sokak', on: ['berk'], lines: [
-      [N, 'Kadıköy çarşısı. Balıkçılar, turşucular, bir kitapçı. Berk bir kitapçının vitrininde duruyor. Sinema kitapları. Bir tanesinin kapağında bir kamera, eski, makaralı.'],
-      ['berk', 'Film okuluna gittim bir yıl. Bıraktım. Para. Annem Bağcılar’da ütü yapıyor, başkalarının gömleklerini. Ben de başkalarının videolarını çekiyorum. Aynı iş.'],
-      [N, 'Berk vitrinden ayrılmıyor. Camda kendi yansıması, boynunda kablolu kulaklık. “Bu kulaklık babamındı” diyor. “Kablolu. Pili bitmez. Babam da bitmezdi. Sonra bitti.”'],
-      [N, 'Bir turşucu iki bardak turşu suyu uzatıyor. “Ucunu da yedim” diyor, sana. Sonra Berk’e: “Sen de kameraman değil misin? Arkada duran?” Berk donup kalıyor. Biri onu tanıdı. Kadrajın dışından.'],
-      [N, 'Berk turşu suyunu bir dikişte içiyor. Yüzü buruşuyor. Bir şey daha buruşuyor, içinde. Yürümeye devam ediyor. Moda’ya. Sahilde bir çay ocağı.']],
-      next: 'g4' },
-
-
-    g4: { set: 'kafe', on: ['berk'], tepki: [{ satir: 0, secenekler: [{ t: 'Anlat. Dinliyorum.', y: 1, cevap: 'Kimse dinlemez beni.' }, { t: '(çay koy)', y: 0 }, { t: 'Kısa kes.', y: -1, ifade: 'kizgin', cevap: 'Kısa keserim. Hep kısa kestim.' }] }], lines: [
-      ['berk', 'Pazartesi akşamı videoyu Hesap Kitap’a gönderdim. Tamam. Biliyorsun. Saat dokuzu on geçe biri yazdı. Tuna. Nasıl buldu, bilmiyorum. “Ham dosya ve bütün haklar. Yirmi bin.”'],
-      ['berk', 'Yirmi bin. Annem Bağcılar’da, kira dokuz. Ben Doruk’tan ayda dört alıyorum. Bazen. Yirmi bin bana beş ay demek. Bir de dedi ki: “Bundan sonra bütün videolarda isminin yazılacağı bir iş.”'],
-      [N, 'Berk çayını karıştırıyor. Şekersiz. Kaşık bardağa çarpıyor. Durmadan.'],
-      ['berk', 'Beş bin ödedi. Kalanı “sözleşme imzalanınca” dedi. Kimin sözleşmesi? Senin. Sen imzalamazsan bana para yok. Bir de bir kâğıt imzalattı bana. “Hiç kimseye konuşmayacağım.” Konuşursam dava.'],
-      [N, 'Berk telefonunu çıkarıyor. Ekranı çatlak. Bir galeri açıyor. Bir video. Yirmi bir dakika. “Bütün sabah” diyor. “Kesilmemiş. Sesler dahil.”'],
-      [N, 'Video oynuyor. Sekiz sıfır üç. Saat damgası köşede. İskele. Doruk’un sesi. Senin sesin. “Ucunu da yedim.” Köpek. Sonra telefon bir cebe giriyor, görüntü kararıyor, ses devam ediyor.'],
-      [N, 'Karanlıkta Doruk’un sesi soruyor: paylaşabilir miyim. Senin cevabın. Ve hemen ardından, çok yakından, bir fısıltı. Berk’in fısıltısı: “Bu para eder.”'],
-      [N, 'Berk videoyu durduruyor. Başını kaldırmıyor. “Duydun” diyor. “Ben de duydum. Her gece duyuyorum.”'],
-      ['berk', 'Dün gece televizyonda Doruk’u gördüm. Bana bir kere bile “Kamera: Berk” yazmadı. Ama sahnede, bütün Türkiye’nin önünde… Neyse. Kayıt senin. İstersen. Ama bir şey söyle bana önce.'],
-      [N, 'Berk’in kulaklıkları boynunda. Kablolu. Bir tanesi kopuk, bantla yapıştırılmış.', 'berk_bastir'],
-      [N, 'Berk çay bardağını iki eliyle tutuyor. Perşembe gecesi uzattığın ayranın kapağını cebinde taşıyor. Görüyorsun. Bir ayran kapağı.', 'berk_dinle'],
-      [N, 'Ne söyleyeceksin?']],
-      ipucu: 'Yirmi bir dakika, bir fısıltı, bir çocuk. Ona ne söylediğin, elindeki kayıtla birlikte neyi daha vereceğini belirler.',
+    h3: { set: 'vapur_guverte', mood: 'safak', lines: [
+      [N, 'Necdet Bey sandalyeyi yatağın yanına çekip “Dörtte mi?” diye soruyor. “Ben o saatte zaten uyanığım.” Hamdi Usta ilk kez gülüyor.', 'necdet_firin'],
+      [N, 'Kapıyı arkandan çekerken iki adamın sesi geliyor: biri un fiyatlarını, öbürü yay fiyatlarını anlatıyor.', 'necdet_birak'],
+      [N, 'Öğle vakti Kadraj Dışı hesabından bir mesaj geliyor: “Moda, iskelenin yanındaki çay ocağı. Saat üç. Yalnız gel lütfen.”'],
+      [N, 'Kadıköy vapurunda bir martı, kırmızı şapkalı bir turistin elindeki simidi kapıyor. Bütün güverte gülüyor, herkes çekiyor. Turist sana dönüp telefonunu uzatıyor: “You! Bread person! Photo?”']],
+      ipucu: 'Bir yabancı seni tanıdı. Başka bir yabancının videosu az önce doğdu.',
       choices: [
-        { t: '“Kimseye söylemem. Doruk’a da sen söyle. Kendi sesinle. Seni affediyorum.”', to: 'g4b', set: 'berk_affet', delil: ['ham', 'dm'] },
-        { t: '“Kaydı ver. Yoksa ilk davayı ben açarım. Tuna’dan önce.”', to: 'g4b', set: 'berk_tehdit', delil: 'ham', guven: { doruk: +1 } }] },
+        { t: 'Gülerek poz ver, simidini ona ver.', to: 'h3c', set: 'turist_poz', guven: { anne: +1 } },
+        { t: 'Martıyı çeken çocuğa dön: “Silsene onu. Adam utanıyor.”', to: 'h3c', set: 'turist_sil', guven: { doruk: +1 } }] },
 
-    g4b: { set: 'kafe', on: ['berk'], lines: [
-      [N, 'Berk başını kaldırıyor. Gözleri kızarık. “Affediyor musun?” diyor. “Neden?” Cevap vermiyorsun. Berk telefonunu sana uzatıyor. Kaydı gönderiyor. Sonra bir ekran görüntüsü daha.', 'berk_affet'],
-      [N, 'Ekran görüntüsü: Tuna’yla yazışma. “Ham dosya ve bütün haklar. Yirmi bin.” Tuna: “Anlaştık. Hesabı biz açarız, sen karışma.” Saat yirmi bir on. Pazartesi.', 'berk_affet'],
-      ['berk', 'Hesap. “Hesabı biz açarız.” Sahte hesap. Resmi hesap. Ne diyorsan. Onlar açtı. Ben açmadım. Ama ben… ben de karışmadım.', 'berk_affet'],
-      [N, 'Berk’in yüzü sertleşiyor. Sonra çöküyor. Telefonu masaya koyup kaydı sana gönderiyor. Kalkıyor. “Mesajları göndermem” diyor. “Mesajlar benim. Onlar beni hapse sokar.” Kapüşonunu çekip gidiyor.', 'berk_tehdit'],
-      [N, 'Kayıt telefonunda. Yirmi bir dakika. Saat damgası: Pazartesi, sekiz sıfır üç. Başvuru: Salı, sekiz on iki. Bir gün, dokuz dakika.'],
-      [N, 'Çaycı bardakları topluyor. Berk’in bardağına bakıyor. İçmemiş. “Gençler çay içmiyor artık” diyor. Kimse cevap vermiyor. Deniz cevap veriyor, kayalara bir dalga.']],
-      next: 'g4c' },
+    h3c: { set: 'kafe', on: ['berk'], lines: [
+      [N, 'Turistle fotoğraf çekiniyorsun. Adam simidi alıp sana uzun uzun teşekkür ediyor; martı tepenizde dönmeye devam ediyor.', 'turist_poz'],
+      [N, 'Çocuk bir an bakıyor, sonra videoyu siliyor. Turist sana kocaman bir başparmak kaldırıyor.', 'turist_sil'],
+      [N, 'Moda’daki çay ocağı denizin üstünde, birkaç tabure ve bir semaverden ibaret. Berk köşede oturuyor; kulaklığı yok, bileğindeki kırmızı ip duruyor.'],
+      ['berk', 'Programı izledim. Annem de izledi.', 'k6_canli_dogru'],
+      ['berk', 'Programı izledim. “Kurgu” dediniz. Benim çektiğim şeye kurgu dediniz.', 'k6_canli_kurgu'],
+      ['berk', 'Programı izledim. Doruk abi konuştu. Benim adımı söylemedi. Söyleyebilirdi.', 'k6_canli_doruk'],
+      [N, 'Berk telefonunu masaya koyuyor. Ekranda yirmi bir dakikalık bir video dosyası var.']],
+      next: 'h3b' },
 
-    g4c: { set: 'sokak', on: [], lines: [
-      [N, 'Öğlen. Moda’dan çıkan yokuşta bir pet şop. Camında bir akvaryum, içinde tek bir balık. Tabelada adı yazıyor: “Patron.”'],
-      [N, 'Ucu’ya bir tasma lazım. İçeri giriyorsun. Rafın en önünde parlak bir paket. Sarı bir köpek, boynunda ördekli fular. “UCU Premium. Ekmek Kırıntılı Mama. Lisanslı Ürün.”'],
-      [N, 'Paketi çeviriyorsun. Arkada küçücük harfler: “Marka sahibi: Viral Medya İletişim Ltd.” Sınıf otuz bir. Memur Bey’in ekranındaki satır, şimdi bir rafta.'],
-      [N, 'Tezgâhtaki çocuk paketi gösteriyor. “En çok satan bu” diyor. “Köpekler yemiyor ama. Sahipleri alıyor, fotoğrafını çekiyor, geri getiriyor.”'],
-      [N, 'Paket iki yüz kırk lira. Yanında kâğıt bir torba, üstünde tükenmez kalemle: “Köpek maması. Tavuklu. Mahalle işi.” Kırk lira. Ne alacaksın?']],
-      ipucu: 'Parlak bir paket, kâğıt bir torba. Seçtiğin, bu akşam barınakta cebinde ne taşıyacağını belirler.',
+    h3b: { set: 'kafe', on: ['berk'], delil: 'ham', lines: [
+      ['berk', 'Ham kayıt. Kesilmemiş. Telefonu cebime koyduktan sonra da kaydetmeye devam etmiş.'],
+      [N, 'Videoyu açıyorsun. Köşede saat damgası: Pazartesi, sekiz sıfır üç. İskele, Doruk’un sırtı, sen, cümle, köpek. Sonra görüntü kararıyor; telefon cebe girmiş.'],
+      [N, 'Karanlıkta Berk’in sesi duyuluyor, fısıltıyla: “Bu para eder.”'],
+      ['berk', 'Saat sekiz üç. Tuna başvuruyu ertesi gün sekiz on ikide yaptı. Sizin cümleniz ondan bir gün dokuz dakika önce.'],
+      [N, 'Berk çayını hiç içmeden soğumaya bırakıyor. Sana anlatmak istiyor ama nereden başlayacağını bilmiyor.']],
+      next: 'g7sira' },
+
+    g7sira: { set: 'kafe', on: ['berk'], lines: [
+      ['berk', 'O gece ne oldu, sırayla anlatayım. Siz de takip edin, ben karıştırıyorum.']],
+      ipucu: 'Önce kayıt, sonra para. Para en sonda değil.',
+      oyun: { tur: 'sira', soru: 'Berk’in o gün yaptıklarını sırala.', hata: 3,
+        kartlar: ['Sabah sekiz üçte gizlice kayıt', 'Akşam “Kadraj Dışı” hesabını açmak', 'Videoyu Hesap Kitap Mizah’a göndermek', 'Saat dokuzu on geçe ham dosyayı Tuna’ya satmak', 'Salı sekiz on ikide Tuna’nın başvurusu'],
+        sonucMetni: { dogru: 'Berk başını sallıyor. “Evet” diyor. “Böyle. Ben bile bu kadar düz anlatamazdım.”', yanlis: 'Berk düzeltmeye çalışıyor ama kendisi de karıştırıyor.' } },
       choices: [
-        { t: 'Lisanslı paketi al. Fişini sakla.', to: 'g4d', set: 'mama_al' },
-        { t: 'Mahalle işi torbayı al.', to: 'g4d', set: 'mama_sade' }] },
+        { t: 'Berk’in gecesini sıraladın.', to: 'h4', sonuc: 'dogru', set: 'g7_sira_dogru', adim: 'e7_kadraj.sira' },
+        { t: 'Berk’in gecesini karıştırdın.', to: 'h4', set: 'g7_sira_karisik' }] },
 
-    g4d: { set: 'sokak', on: [], lines: [
-      [N, 'Kasadan fiş uzuyor. “UCU Premium. İki yüz kırk lira.” Fişi katlayıp cüzdanına koyuyorsun. Müjgan Hanım görse gurur duyardı. Her fiş bir delildir.', 'mama_al'],
-      [N, 'Çocuk torbanın ağzını düğümlüyor. “Akıllı seçim” diyor. “Patron da bunu yiyor.” Akvaryumdaki balığı gösteriyor. Balık köpek maması yemez. Yine de inanıyorsun.', 'mama_sade'],
-      [N, 'Bir de kırmızı tasma. Doksan lira. Cebine koyuyorsun. Sarıyer’e iki vasıta var. Bir köpek bekliyor. Ya da beklemiyor. Köpekler bunu belli etmez.']],
-      next: 'g5' },
-
-    g5: { set: 'sariyer_barinak', mood: 'gergin', on: [], lines: [
-      [N, 'Akşamüstü beş. Sarıyer. Geçici bakımevi. Bir tel örgü, kırk kulübe, kırk havlama. Bir de bir ofis, konteyner. Konteynerin kapısında bir not: “Sahiplendirme görüşmesi: 3417.”'],
-      [N, 'Ucu’yu hastanenin bahçesinden aldın, öğlen. Gamze’nin arabasıyla. Ucu arka koltukta Hamdi Usta’nın önlüğüne sarılı oturdu, bütün yol camdan baktı.', 'ucu_sakla'],
-      [N, 'Ucu’yu evden getirdin. Taksiyle. Annen kapıda “mamasını unutma” dedi. Mamasını unutmadın. Ucu bütün yol başını dizine koydu.', 'ucu_sahip'],
-      [N, 'Ucu dört gündür burada. Bir kulübede, üç bin dört yüz on yedi numaralı. Seni görünce tel örgüye atılıyor, kuyruğu bir pervane.', 'ucu_git'],
-      [N, 'Konteynerin içinde biri daha var. Yirmi iki, yirmi üç yaşında. Yaka kartı. Viral Medya. Asansörün önündeki masada oturan çalışan. Kahvesini bırakıp ekranı kapatan.'],
-      [N, 'Elinde bir dosya. Dosyanın üstünde: “Sahiplendirme Başvurusu · Başvuru sahibi: Viral Medya İletişim Ltd. adına İrem Ak.” Bir de elinde küçük bir poşet. İçinde somon. Paşa’nın somonu.'],
-      [N, 'Veteriner hekim konteynerden çıkıyor. Elli yaşlarında, kısa saçlı, önlüğünde bir kedi tüyü. “Yasa basit” diyor. “Sahiplenen, bakar. Ama şirket köpek sahiplenemez. Bir kişi sahiplenir. Siz kendi adınıza mı, şirket adına mı?”'],
-      [N, 'İrem yutkunuyor. “Şirket adına” diyor. Sonra: “Yani, benim adıma. Ama şirket için.” Veteriner kaşını kaldırıyor.']],
-      next: 'g6' },
-
-    g6: { set: 'sariyer_barinak', mood: 'gergin', on: [], lines: [
-      [N, 'Veteriner Ucu’nun tasmasını çözüyor. “Bir şey deneyelim” diyor. “İkiniz iki uçta durun. Köpek kime giderse, onunla konuşuruz önce. Bilimsel değil. Ama yirmi yıllık.”'],
-      [N, 'İrem bir uçta. Somonu çıkarıyor. Kokusu bütün bakımevine yayılıyor. Kırk köpek birden susuyor.'],
-      [N, 'Sen öbür uçta. Cebinde ne var? Bir ekmek ucu. Sabah hastanede Hamdi Usta’nın tepsisinden aldığın fotokopi ekmeğin ucu değil. Fırından, Gamze’nin tezgâhından. Gerçek bir uç.'],
-      [N, 'Öbür cebinde UCU Premium’dan bir avuç. Ucu bir an o cebe bakıyor. Hapşırıyor.', 'mama_al'],
-      [N, 'Öbür cebinde mahalle işi mamadan bir avuç. Tavuk kokuyor. Gerçek tavuk.', 'mama_sade'],
-      [N, 'Ucu ortada. Somona bakıyor. Sana bakıyor. Bir adım somona. Durmuyor. İkinci adım. İrem gülümsüyor. Sonra Ucu duruyor.'],
-      [N, 'Ucu dönüyor. Sana doğru yürüyor. Koşmuyor. Yürüyor. Kibar. Ekmeğin ucunu ağzına alıyor. Ortasından değil, ucundan. Sonra ayağının dibine oturuyor.'],
-      [N, 'İrem somonu poşete koyuyor. Yüzünde ne mutluluk ne üzüntü. Bir yorgunluk. “Patronum bunu sevmeyecek” diyor. Sonra kısık sesle: “Ben sevdim ama.”'],
-      [N, 'Veteriner bir form uzatıyor. “Peki” diyor. “Şimdi nasıl yazıyoruz?”']],
-      ipucu: 'Bir köpek seçti. Şimdi sen seçiyorsun. Kimin adının forma yazıldığı, bu köpeğin hayatının nasıl devam edeceğini belirler.',
+    h4: { set: 'kafe', on: ['berk'], soru: 'Berk’e ne yapacaksın?', lines: [
+      ['berk', 'Yirmi bin dedi. Bütün haklar. Beşini verdi. Kalanı “başvuru kabul edilince”.'],
+      ['berk', 'Annem Bağcılar’da tek başına. Kira on iki bin. Ben dört yıldır Doruk abinin arkasında kamera tutuyorum, adım hiçbir yerde yazmıyor.'],
+      [N, 'Berk bileğindeki ipi parmağına doluyor. Bunu ilk Kuzguncuk’ta da yapmıştı.', 'k4_berk_ifsa'],
+      ['berk', 'Tuna’yla yazışmalarım da duruyor. “Hesabı biz açarız, sen karışma” demiş. İsterseniz verebilirim.'],
+      [N, 'Masanın üstünde iki telefon duruyor: seninki ve Berk’inki. Sen ne yaparsan yap, bu kayıt artık sende.']],
+      ipucu: 'Berk sana bir kayıt verdi. Karşılığında ne alacağını sen belirleyeceksin.',
       choices: [
-        { t: 'Kendi adına. Adres: annenin evi. “O artık bizim.”', to: 'g6b', set: 'ucu_sahiplen', guven: { anne: +1 } },
-        { t: '“Hamdi Fırını adına. O fırının köpeği. Hamdi Usta’nın.”', to: 'g6b', set: 'ucu_firin', guven: { hamdi: +1 } },
-        { t: '“Kimsenin adına değil. Sokak onun evi. Ben gönüllü bakarım.”', to: 'g6b', set: 'ucu_ozgur' }] },
+        { t: '“Seni affediyorum. Yazışmaları ver, tanıklık et. Bir de… ‘Kamera: Berk’ yazacağız.”', to: 'h4b', set: 'k7_berk_affet', delil: 'dm', guven: { doruk: +1 },
+          buyuk: 'Berk’i affettin. Artık senin tanığın.' },
+        { t: '“Bu itirafı ben paylaşacağım. Herkes senin ne yaptığını bilecek.”', to: 'h4b', set: 'k7_berk_ifsa', guven: { doruk: -1 },
+          buyuk: 'Berk’in itirafını herkese açtın. Adı artık bir videonun altında yazıyor, ama başka türlü.' }] },
 
-    g6b: { set: 'sariyer_barinak', mood: 'gergin', on: [], lines: [
-      [N, 'Formu dolduruyorsun. Adres: annenin evi. Sorumlu: sen. Veteriner annenin imzasını soruyor. Telefonla arıyorsun. Annen hemen açıyor, sanki telefonun başında bekliyormuş.', 'ucu_sahiplen'],
-      [N, '“İmzalarım” diyor annen. “Ama bir şartla. Adı Ucu kalsın. Şükran’ın koyduğu ad. Kurşun kalemle yazılmış bir ad silinmez. Mürekkepten bile kalıcıdır.”', 'ucu_sahiplen'],
-      [N, 'Formu dolduruyorsun. Sorumlu: Hamdi Fırını, Gamze adına. Gamze’yi arıyorsun. Gamze bir an susuyor. Sonra gülüyor. “Babam uyandı” diyor. “Söyleyeyim mi? Söylüyorum. Baba, fırının bir köpeği var artık.” Arkadan Hamdi Usta’nın sesi: “Hep vardı!”', 'ucu_firin'],
-      [N, 'Veteriner seni dinliyor. Sonra başını sallıyor. “Gönüllü bakıcı” diye yazıyor. “Sokakta yaşar, siz bakarsınız, kayıtta sizin adınız durur. Şirkete verilemez artık.” Ucu’nun küpesine dokunuyor. “Bu küpe kalıyor. Bu onun pasaportu.”', 'ucu_ozgur'],
-      [N, 'İrem kapıda duruyor. Gitmeden önce dönüyor. “Bir şey söyleyeyim mi” diyor. “Cumartesi Beşiktaş Meydanı’nda bir festival var. Bizim şirket yapıyor. Köpek de programda. Sahnede. Şimdi programda bir boşluk olacak.” Gidiyor.']],
-      next: 'g6d' },
+    h4b: { set: 'kafe', on: ['berk'], lines: [
+      [N, 'Berk telefonunu açıp ekran görüntülerini sana gönderiyor. Dokuzu on geçe: “Ham dosya ve bütün haklar, yirmi bin.” Tuna: “Anlaştık. Hesabı biz açarız, sen karışma.”', 'k7_berk_affet'],
+      ['berk', 'Kamera: Berk. Hiç kimse bunu dememişti.', 'k7_berk_affet'],
+      [N, 'Berk gülmeye çalışıyor, olmuyor; yüzünü elleriyle kapatıyor. Çay ocağının sahibi bir şey sormadan önüne taze bir çay bırakıyor.', 'k7_berk_affet'],
+      [N, 'Berk hiçbir şey demiyor. Kalkıyor, telefonunu cebine koyuyor. “Hak ettim” diyor. “Ama annem de izleyecek.” Arkasına bakmadan iskeleye yürüyor.', 'k7_berk_ifsa'],
+      [N, 'Akşam itirafın kısa bir kesitini paylaşıyorsun. Bir saatte iki milyon. Yorumlarda Berk’in adı, annesinin mahallesi, okuduğu lise. Telefonu kapatıyorsun.', 'k7_berk_ifsa'],
+      [N, 'Moda iskelesinde vapur beklerken telefonun çalıyor. Doruk.']],
+      next: 'h4c' },
 
-    g6d: { set: 'sariyer_sahil', on: [], lines: [
-      [N, 'Veteriner kırmızı tasmayı görüyor. Kaşını kaldırıyor. “Hazırlıklıymışsın” diyor. “İlk yürüyüş. Sahile kadar. Beş dakika. Kural bu.”'],
-      [N, 'Sarıyer sahili. Ucu ilk otuz metrede kibar. Yanında yürüyor, burnu havada, bir belediye müfettişi gibi. Sonra suyu görüyor.'],
-      [N, 'Tasma geriliyor. Kolun uzuyor. Ucu kayalardan suya, sen arkasından. Dizine kadar Boğaz. Ayakkabının içinde Boğaz.'],
-      [N, 'Bir balıkçı oltasını kaldırıyor. “Ucunu da yedim değil mi?” diyor. “Bugün ucunu da ıslattın.” Kovasındaki istavritlere gülüyor. İstavritler gülmüyor.'],
-      [N, 'Ucu suyun içinde duruyor. Sana dönüyor. Kuyruğu suyu dövüyor, yüzüne sıçratıyor. Bir şey diyor gibi. Hoş geldin. Ya da: sen de gel.'],
-      [N, 'Ucu sudan çıkıyor. Tam yanında silkiniyor. Kulaklar, sırt, kuyruk, sırayla. Şimdi ikiniz de aynı derecede ıslaksınız. Balıkçı alkışlıyor. Eşitlik.'],
-      [N, 'Uzakta, otoparkta İrem. Poşetteki somonu martılara atıyor. Martılar kavga ediyor. İrem bakıyor. Bu sefer gülüyor.']],
-      next: 'g6c' },
+    h4c: { set: 'iskele', on: ['doruk'], lines: [
+      ['doruk', 'Berk’i gördün mü? Annesi beni aradı. Oğlu bütün gün eve gelmemiş.'],
+      [N, 'İskelenin ucunda bir balıkçı oltasını topluyor. Doruk’un sesi her zamankinden kısık.'],
+      ['doruk', 'Bir şey biliyorsan söyle. Dört yıl, abi. Ben ona kamerayı aldım.']],
+      ipucu: 'Doruk’a her şeyi söylersen kanalının en acı gecesi olur. Söylemezsen sonra öğrenir.',
+      choices: [
+        { t: 'Her şeyi anlat: yirmi bin, ham kayıt, Tuna.', to: 'h4d', set: 'doruk_bilir', guven: { doruk: +1 } },
+        { t: '“Konuştuk. Kendisi anlatsın, o daha doğru.”', to: 'h4d', set: 'doruk_berk_anlatsin' }] },
 
-    g6c: { set: 'sokak', mood: 'gece', on: [], lines: [
-      [N, 'Sarıyer’den Beşiktaş’a sahil yolu. Akşam. Deniz koyu, karşı kıyı ışıklı. Bir köpek bir kere seçince insanın kafasından çıkmıyor.'],
-      [N, 'Telefonda Gamze’den bir ses kaydı. Arkada hastane gürültüsü. Hamdi Usta’nın sesi: “Ekmek yedi mi? Sor ona, ekmek yedi mi?” Gamze: “Baba, köpek de seçti onu.” Hamdi Usta: “Köpek bilir. Köpek her zaman bilir.”'],
-      [N, 'Bir mesaj daha. Doruk: “Berk aradı. Bir şey söyleyecekmiş. Yarın. Yüz yüze. Ne oldu? Sen bir şey mi yaptın?”', 'berk_affet'],
-      [N, 'Bir mesaj daha. Doruk: “Berk’in kanalımızdaki bütün videolardan adı silinmiş. Kendisi silmiş. Ne oldu?”', 'berk_tehdit'],
-      [N, 'Bir bildirim. Kırmızı şapkalı turist seni etiketlemiş: “Seagull ate the end!” Yedi yüz bin izlenme. Martıya hayran sayfası açılmış. Martı senden hızlı büyüyor.', 'turist_poz'],
-      [N, 'Martı videosu yok. Sabah iskelede olan iskelede kaldı. Bu hafta ilk defa bir şey sadece senin.', 'turist_sil'],
-      [N, 'Pencereden İstinye’nin koyu geçiyor. Bir tekne ışıklarını yakıyor. Ellerin hâlâ biraz un, biraz somon, biraz köpek kokuyor. Ayakkabıların hâlâ Boğaz.']],
-      next: 'g7' },
+    h4d: { set: 'iskele', on: ['doruk'], lines: [
+      [N, 'Doruk uzun bir süre bir şey demiyor. Hattın öbür ucunda bir kapı kapanıyor. “Yirmi bin” diyor sonunda. “Benim kanalım yirmi bin bile etmiyor.”', 'doruk_bilir'],
+      [N, 'Doruk “Peki” diyor. “Bekleyeceğim.” Sesi bir şeyi tahmin ettiğini söylüyor.', 'doruk_berk_anlatsin'],
+      [N, 'Telefonu kapatınca annenin mesajını görüyorsun: “Bakımevinden aradılar. Ucu’yla ilgili bir şey. Bugün gitmen gerekiyor.”']],
+      next: 'h5' },
 
+    h5: { set: 'sariyer_barinak', mood: 'gergin', on: ['anne', 'tuna'], lines: [
+      [N, 'Sarıyer’deki bakımevi bir yokuşun tepesinde, çam ağaçlarının arasında. Kapıda annen bekliyor; Ucu tasmasının ucunda, yanında.', 'k3_ucu_eve'],
+      [N, 'Geçici bakım süresi doldu. Görevli bir form uzatıyor: “Ya kalıcı sahiplenirsiniz, ya da yeniden sokağa, mahalle köpeği olarak kaydedilir.”', 'k3_ucu_eve'],
+      [N, 'Sarıyer’deki bakımevi bir yokuşun tepesinde, çam ağaçlarının arasında. Kapıda annen bekliyor. İçeriden yüz köpeğin havlaması geliyor.', 'k3_ucu_belediye'],
+      [N, 'Görevli seni Ucu’nun kafesine götürüyor. Ucu seni görünce telin arasından burnunu uzatıyor; kuyruğu durmadan sallanıyor.', 'k3_ucu_belediye'],
+      [N, 'Görevlinin yanında yaka kartında “UCU Premium” yazan biri duruyor; elinde bir kutu somonlu mama. Tuna’nın şirketinin sponsor olduğu yeni bir mama markası.'],
+      [N, '“Köpeği reklam yüzü olarak almak istiyoruz” diyor adam. “Özel bakım, özel ev. Şirketimiz bütün masrafları üstlenir. Kâğıtlar hazır.”'],
+      ['anne', 'Köpeğe soralım. O seçsin.']],
+      next: 'h5b' },
 
-    g7: { set: 'ev', mood: 'gece', on: ['anne'], son: true, lines: [
-      [N, 'Gece dokuz. Ev. Annen salonda. Ucu halının ortasında, sırtüstü, dört ayağı havada. Yeni evinde ilk gecesi.', 'ucu_sahiplen'],
-      [N, 'Gece dokuz. Ev. Annen salonda. Pencereden aşağı bakıyor. Ucu fırının sokağına gitmiş, kepengin önüne yatmış. Kapıda Gamze’nin notu: “Usta dinleniyor. Köpek nöbette.”', 'ucu_firin'],
-      [N, 'Gece dokuz. Ev. Annen salonda. Pencereden aşağı bakıyor. Ucu apartmanın önünde, Şükran Teyze’nin tabağının başında. Sonra kalkıp çarşıya doğru yürüyor. Kendi turunu atıyor.', 'ucu_ozgur'],
-      [N, 'Ayakkabıların kapının önünde. İçlerinden hâlâ Boğaz damlıyor. Annen içlerine gazete dolduruyor. Bugünkü gazete. Üçüncü sayfada sen varsın. Annen o sayfayı buruşturmadan, katlayıp ayrı koyuyor.'],
-      [N, '“Yüzüne basılmasın” diyor annen. “Ayakkabı bile olsa.” Sonra gazetenin kalanını ayakkabılara tıkıyor. Ekonomi sayfası. Ona basılabilir.'],
-      [N, 'Annen sana bir tabak uzatıyor. Menemen. Pazartesi sabahından beri ilk menemen. Bu sefer ekmek var.'],
-      [N, 'Telefonun titriyor. Necdet Bey: “Yarın akşam yedi elli beş. Ana haberden önce. Reklam yayında. Herkesi topla, izleyin.”'],
-      [N, 'Sonra Tuna. Yeni bir görsel. Bir afiş. Beşiktaş Meydanı, kartal heykeli, dev bir sahne. “UCUNU DA YEDİM FESTİVALİ · Cumartesi · Ana sponsor: Altın Başak · Yeni ürün lansmanı: Ucunu Da Yedim Ekmeği.”'],
-      [N, 'Afişin altında küçük harflerle: “Konuk: Doruk · Sokağın Yönetmeni.”', 'doruk_kurgu'],
-      [N, 'Tuna’dan mesaj: “Sahnede yerin hazır. Gelmezsen yerine Ufuk çıkar. Ufuk iyi çocuk. Ucunu da yiyebiliyor artık.”']],
-      gelecek: 'Pazartesi sabah dörtte yanan bir taş fırın, akşam yedi elli beşte bir reklam, saat on dörtte imzalanacak bir sözleşme; bir de fırının bodrumunda uyuyan bir usta.' }
+    h5b: { set: 'sariyer_barinak', mood: 'gergin', on: ['anne'], lines: [
+      [N, 'Görevli Ucu’yu serbest bırakıyor. Adam bir adım öne çıkıp somonlu mamanın kapağını açıyor. Koku avluya yayılıyor.'],
+      [N, 'Cebinde, sabah fırından aldığın ekmeğin ucu duruyor. Çıkarıp avucunda tutuyorsun.'],
+      [N, 'Ucu bir somona bakıyor, bir sana. Burnu havada, bir an kararsız. Sonra yavaşça yürüyor.'],
+      [N, 'Ekmeğin ucunu ağzına alıyor ve dizinin dibine oturuyor. Adam kutuyu kapatıp telefonunu çıkarıyor; birini arıyor.']],
+      next: 'h6' },
+
+    h6: { set: 'sariyer_barinak', mood: 'gergin', on: ['anne'], soru: 'Ucu’yu sahiplenecek misin?', lines: [
+      ['anne', 'Seçti işte. Sıra sende.'],
+      [N, 'Görevli iki form uzatıyor. Biri kalıcı sahiplenme: Ucu senin olur, bütün sorumluluğu da. Öbürü mahalle köpeği kaydı: Ucu fırının önünde, çarşıda yaşar; bütün mahalle bakar, kimse sahibi değildir.'],
+      [N, 'Ucu ekmeğin ucunu bitirmiş, avucunu yalıyor.'],
+      ['anne', 'Bak, evde yer var. Ama o çarşının köpeği. Bilemiyorum. Sen bilirsin.']],
+      ipucu: 'Bir köpeğin adını Şükran Teyze koydu. Sahibini kimin koyacağı sana kaldı.',
+      choices: [
+        { t: 'Kalıcı sahiplenme formunu imzala.', to: 'h6b', set: 'k7_ucu_sahiplen', guven: { anne: +1 }, adim: 'e7_kadraj.ucu',
+          buyuk: 'Ucu’yu sahiplendin. Artık o senin, sen de onun.' },
+        { t: 'Mahalle köpeği formunu imzala. “Çarşının köpeği o.”', to: 'h6b', set: 'k7_ucu_mahalle', guven: { hamdi: +1, gamze: +1 }, adim: 'e7_kadraj.ucu',
+          buyuk: 'Ucu’yu çarşıya, fırının önüne geri verdin. Bütün mahallenin köpeği.' }] },
+
+    h6b: { set: 'sokak', mood: 'gece', son: true, on: ['anne'], lines: [
+      [N, 'Formu imzalıyorsun. Görevli Ucu’nun tasmasına yeni bir künye takıyor: arkasında senin telefon numaran. Annen künyeyi çevirip numaranın doğru yazılıp yazılmadığını kontrol ediyor.', 'k7_ucu_sahiplen'],
+      [N, 'Formu imzalıyorsun. Görevli künyeye “Hamdi Fırını, Beşiktaş Çarşı” yazıyor. Ucu kâğıdı koklayıp onaylıyor gibi hapşırıyor.', 'k7_ucu_mahalle'],
+      [N, 'Beşiktaş’a döndüğünüzde çarşının girişinde kocaman, yeni asılmış bir afiş var. Sarı zemin üstünde lacivert harfler: “UCUNU DA YEDİM FESTİVALİ · Beşiktaş Meydanı · Pazar · Altın Başak sunar.”'],
+      [N, 'Afişin köşesinde, küçük harflerle bir satır: “Sürpriz konuk: Hamdi Usta’nın tarifiyle yeni ekmeğimiz.”'],
+      [N, 'Telefonun titriyor. Tuna: “Pazartesi ön protokolü imzalıyoruz. Fırının adı ya bizim olur ya kimsenin. Size son bir teklifim var.”']],
+      gelecek: 'Pazartesi sabah dörtte fırının kapısını açacaksın, Necdet Bey bir sır verecek ve Tuna sana un çuvallarının üstünde uyuyan bir adamın fotoğrafını isteyecek.' }
   }
 };
