@@ -51,3 +51,21 @@ Kanonu değiştirmez; yeni bayrak yok (yalnızca görev bayrakları).
 - 3: soğuk açılış (video). Görev `d3_viral` (kuyruk / kerem / yorum). g3sevgul “mahalle radyosu” kuyruğu yönetir. g3kerem lazer
   metre, sarı şerit, “tost kaldı mı?”. g3yorum sahte yorumlar: aynı gece 03.12’de açılmış hesaplar, “disruptif” kelimesi (Cansu’ya
   sezdirme; kanıtlanmaz).
+
+## Görevler ve mini oyunlar (4-6. bölüm eki)
+Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; o bayrak aynı ya da sonraki bölümde bir satırda anılır.
+- 4: soğuk açılış (TostLab’in turuncu yirminci katında Rıza Dayı’nın yüzü bir tost paketinde). Görev `d4_teklif` (makine = makine_tuncay / makine_tava,
+  rakam = teklif_rakam, riza = riza_anlat / riza_sor, tuzak = g4ara; 3 yeter; ödül riza +1). Yan `d4_yan` (melis = g4sohbet, asansor = melis_git /
+  melis_saka, kerem = kerem_gec). d2 süreli karar (varsayılan melis_sus). d0c -> g4sohbet: gece Melis yazar (“takım elbise mi önlük mü”) → g4_melis_hazir
+  (lobide iki kahve, önlüğünde kaşar lekesi) / g4_melis_tek. d4b -> g4ara: denetimden önce gece temizlik; tezgâhın altında turuncu plastik fare kapanı
+  (içinde peynir, kaşar bile değil), tuğlada yeni sıvalı sahte delik → g4_tuzak / g4_temiz_ama (d5’te).
+- 5: soğuk açılış (denetçinin feneri tezgâhın altında). Görev `d5_fare` (tanik = gece_kerem / gece_bekle, sakla = fare_goster / fare_tuzak, iz = g5ara,
+  anlat = denetim_anlat, hikmet = hikmet_yuz; ödül mahalle +1). Yan `d5_yan` (emre = g5sohbet, riza = riza_bilsin). e2 süreli karar (varsayılan denetim_sus).
+  e0b (doğrudan) ve e0c -> g5sohbet: gece üçte Emre (“denetimi canlı verelim, şeffaflık”) → g5_emre_kamerasiz / g5_emre_canli (e2’de). e1c -> g5kavga:
+  Tuncay boş bir ayakkabı kutusuyla fareye talip (“Düşmanımın faresini düşmanıma bırakmam”). -> g5ara: Sevgül Teyze’nin gördüğü beyaz-turuncu ayakkabının
+  izi; taburenin dibinde bağcık, kavanoz rafında kartsız turuncu yaka ipi → g5_bagcik / g5_iz_yok (e3’te Ozan’ın turuncu yaka kartıyla anılır).
+- 6: soğuk açılış (Bomonti’de Ozan’ın ayakkabıları). Görev `d6_madde` (oku = kagit_oku / kagit_anne, kepenk = kepenk_ac / kepenk_sevgul, yardim = yardim_kabul /
+  yardim_ode, hikmet = g6kanit, koz = ozan_koz; ödül kasa +1). Yan `d6_yan` (riza = g6sohbet, plan = plan_hisse). f0 süreli karar (varsayılan kagit_sakla).
+  f2c -> g6sohbet: Rıza Dayı hemşirenin telefonundan büyük harfle (“KEPENK AÇIK MI”, “EMEKLİ TOSTU KAÇ”) → g6_tost_otuz / g6_tost_kirk (f5’te tablonun
+  köşesinde). f4 bölündü (anlatım f4k): g6kanit Hikmet Bey “Laf değil, kâğıt isterim” (pet shop fişi, yedek anahtar, bağcık doğru; kendi anahtarın yanlış;
+  Sevgül’ün kekikli emekli tostu komik) → g6_hikmet_gordu (Ozan’ın sol ayakkabısında bağcık yok) / g6_hikmet_kibar (f4k’de).

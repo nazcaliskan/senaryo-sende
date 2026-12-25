@@ -15,8 +15,34 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum5 = {
-  start: 'e0',
+  // GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g5soguk; görev d5_fare, yan d5_yan. e2 süreli karar (varsayılan denetim_sus).
+  //   e0b (doğrudan) ve e0c -> g5sohbet (sohbet): gece üçte Emre yazıyor, yayın açılsın mı ->
+  //     g5_emre_kamerasiz / g5_emre_canli (e2’de anılır) -> e1
+  //   e1c -> g5kavga: sabah yedi buçukta Tuncay fareye talip (Emre, Sevgül Teyze) -> g5ara (ara): Sevgül’ün gördüğü beyaz-turuncu ayakkabının izi;
+  //     taburenin dibinde bağcık, rafta kartsız turuncu yaka ipi -> g5_bagcik / g5_iz_yok (e3’te anılır) -> e1d
+  start: 'g5soguk',
+  onceki: [
+    ['TostLab bir buçuk milyon teklif etti. Slaytta Rıza Dayı’nın yüzü bir tost paketinin üstündeydi.'],
+    ['Teklifin rakamını sordun: yüzde yirmi peşin, kira sözleşmesi onların.', 'teklif_rakam'],
+    ['Rıza Dayı’ya her şeyi anlattın. “Bıyığımı mı çizmişler?” dedi.', 'riza_anlat'],
+    ['Kerem gece dükkânın önünden geçeceğini söyledi.', 'kerem_gec'],
+    ['Tezgâhın altında turuncu bir fare kapanı buldun.', 'g4_tuzak'],
+    ['Belediyeye fotoğraflı bir fare ihbarı geldi. Sabah dokuzda denetim.']],
+  gorevler: [
+    { id: 'd5_fare', ad: 'Fare kimin?', alt: 'Gece ikide arka avluda biri, sabah dokuzda denetim. Kırk yılda bu dükkânda fare görülmedi.',
+      adimlar: [{ id: 'tanik', ad: 'Gece arka avluyu gözetle' }, { id: 'sakla', ad: 'Fareyi ve fişi delil olarak sakla' }, { id: 'iz', ad: 'Kapüşonlunun izini bul' }, { id: 'anlat', ad: 'Denetimde her şeyi anlat' }, { id: 'hikmet', ad: 'Hikmet Bey’e anahtarı sor' }], gerek: 3,
+      odul: { set: 'd5_fare', guven: { mahalle: +1 }, not: 'Sevgül Teyze tezgâha bir kâğıt yapıştırdı: “Bu dükkânda fare yoktur. Olsa ben bilirdim.”' } },
+    { id: 'd5_yan', ad: 'Rıza Dayı’nın kalbi', yan: true, alt: 'Doktor “stres yok” dedi. Bu dükkânda stres kaşardan bol.',
+      adimlar: [{ id: 'emre', ad: 'Denetimde kamerayı kapat' }, { id: 'riza', ad: 'Rıza Dayı’ya doğruyu söyle' }], gerek: 1,
+      odul: { not: 'Rıza Dayı taburesinin altına bir yastık koyacak. Kırk yılın ilk yastığı.' } }],
   nodes: {
+    g5soguk: { set: 'kafe', soguk: true, lines: [
+      [N, 'Sabah dokuz. Bir denetçi fenerini tezgâhın altına tutuyor. Uzun uzun.'],
+      [N, 'Bir zabıta tutanağın başında, kalemi havada. Bir dede taburesinde, bastonu iki elinde.'],
+      [N, 'Bir teyze bastonunu sallıyor: “Kırk yıl! Kırk yıl bu dükkânda fare görülmedi!”'],
+      [N, 'Bu fenerden önce gece ikide bir arka avluda bir motor sesi olacak.']],
+      next: 'e0' },
+
     e0: { set: 'sokak', mood: 'gece', bolum: 'Bölüm 5 · Fare Kimin?', on: [], lines: [
       [N, 'Gece ikiyi kırk geçiyor. Feriköy’ün arka sokağı. Sokak lambalarının yarısı yanmıyor. Bir çöp konteyneri, bir kedi, bir de dükkânın arka avlusunun demir kapısı.'],
       [N, 'Siyah araba yok. Gitmiş. Ama sokağın köşesinde, bir apartmanın gölgesinde, bir motor sesi var. Düşük, sabırlı. Biri bekliyor.'],
@@ -25,9 +51,9 @@ export const bolum5 = {
       [N, 'Anahtarın cebinde. Avlu kapısını açıp içeri girebilirsin. Ya da karşı apartmanın gölgesine saklanıp beklersin. Köşedeki motor sesi hâlâ çalışıyor. Biri gelecekse, yakında gelecek.']],
       ipucu: 'Gece yarısı bir avlu. İçeri girersen bir şey bulursun, beklersen birini görürsün. İkisini birden yapmak zor.',
       choices: [
-        { t: 'Karşı apartmanın gölgesine saklan. Bekle. Telefonun kamerası hazır.', to: 'e0b', set: 'gece_bekle' },
+        { t: 'Karşı apartmanın gölgesine saklan. Bekle. Telefonun kamerası hazır.', to: 'e0b', set: 'gece_bekle', adim: 'd5_fare.tanik' },
         { t: 'Avlu kapısını aç, içeri gir, arka kapıyı kontrol et.', to: 'e0b', set: 'gece_iceri', delil: 'fare' },
-        { t: '“Kerem, birlikte girelim. Bir zabıta tanık olsun.”', to: 'e0b', set: 'gece_kerem', delil: 'fare', if: 'kerem_gec', guven: { kerem: +1 } }] },
+        { t: '“Kerem, birlikte girelim. Bir zabıta tanık olsun.”', to: 'e0b', set: 'gece_kerem', delil: 'fare', if: 'kerem_gec', guven: { kerem: +1 }, adim: 'd5_fare.tanik' }] },
 
     e0b: { set: 'sokak', mood: 'gece', on: ['kerem'], lines: [
       [N, 'Karşı apartmanın gölgesine saklanıyorsun. Bir kapı girişinin içine. Bekliyorsun. On dakika. Yirmi. Saat üçü on geçe köşedeki motor susuyor. Ayak sesleri. Spor ayakkabı, yeni, gıcırdayan.', 'gece_bekle'],
@@ -43,15 +69,44 @@ export const bolum5 = {
       [N, 'Avlunun çöp kovasından Kerem bir fiş çıkarıyor. Eldivenle. “PetDünya Bomonti. Yem fare, canlı, 1 adet.” Dün akşam yedi. Kerem fişi bir poşete koyuyor. “Bu bir delil” diyor. “Resmi değil. Ama bir delil.”', 'gece_kerem'],
       [N, 'Fare kutuda titriyor. Kırmızı gözleri feneri yansıtıyor. Sabah dokuzda denetim. Bu kutu tezgâhın altında olsaydı, bir tarım müdürlüğü memuru bulacaktı. Ve dükkân kapanacaktı.'],
       [N, 'Şimdi kutu senin elinde. Bir hayat, bir tuzak, bir delil. Ne yapacaksın?']],
-      route: [['gece_bekle', 'e0c'], ['', 'e1']] },
+      route: [['gece_bekle', 'e0c'], ['', 'g5sohbet']] },
 
     e0c: { set: 'kafe', mood: 'gece', on: [], delil: 'fare', lines: [
       [N, 'Dükkâna giriyorsun, kapüşonlunun açıp kapattığı arka kapıdan. Telefonunun feneri. Tezgâhın altında bir ayakkabı kutusu. Beyaz, turuncu şeritli bir marka. Kapüşonlunun ayakkabıları gibi.'],
       [N, 'Kutunun içinde bir fare. Beyaz, kırmızı gözlü. Talaş, bir peynir parçası. Bir yılan yemi. Bir pet shop faresi.'],
       [N, 'Avluya çıkıp çöp kovasına bakıyorsun. En üstte buruşuk bir fiş. “PetDünya Bomonti. Yem fare, canlı, 1 adet.” Kapüşonlu fişi bile çöpe atmış. Senin çöpüne. Aceleyle.'],
       [N, 'Telefonunda bir video, bir yüz, bir anahtar. Elinde bir kutu, bir fare, bir fiş. Sabah dokuzda denetim.']],
+      next: 'g5sohbet' },
+
+    // Mini oyun (sohbet): gece üçte Emre yazıyor.
+    g5sohbet: { set: 'kafe', mood: 'gece', lines: [
+      [N, 'Saat üç. Telefonun titriyor. Emre. Emre gece üçte uyumaz, montaj yapar. Bu gece montaj da yapmıyor.']],
+      ipucu: 'Emre her şeyi çeker. Ona bu sefer kamerayı kapatmasını söylemek, denetimde kimin konuşacağını da belirler.',
+      oyun: { tur: 'sohbet', kim: 'emre', soru: 'Emre gece üçte yazıyor.', akis: [
+        ['emre', 'abi uyudun mu'],
+        ['emre', 'yarın denetim varmış. kerem abi sevgül teyzeye söylemiş. sevgül teyze bütün mahalleye'],
+        { secenek: [
+          { t: 'Uyumadım Emre. Bir fare buldum.', y: 1, cevap: [['emre', 'FARE MI. canlı mı. adı var mı']] },
+          { t: 'Uyu Emre. Sabah yedide dükkândasın.', y: 0, cevap: [['emre', 'yedide mi. ben yedide rüya görüyorum']] },
+          { t: 'Mahalleye sen mi söyledin?', y: -1, cevap: [['emre', 'ben değil. sevgül teyze. yemin. yayında da söylemedim']] }] },
+        ['emre', 'yarın yayın açayım mı. denetimi canlı verelim. şeffaflık'],
+        { secenek: [
+          { t: 'Açma. Bu sefer kamera kapalı.', y: 1, sonuc: 'kapali', cevap: [['emre', 'tamam. halka ışığı bile getirmem. sadece gelirim']] },
+          { t: 'Aç. Herkes görsün.', y: -1, sonuc: 'acik', cevap: [['emre', 'açıyorum. başlık hazır: fare kimin']] }] }],
+        sonucMetni: { kapali: 'Emre bir uyuyan yüz atıyor. Sonra bir fare. Sonra bir kalp.', acik: 'Emre bir başlık görseli atıyor: “FARE KİMİN?” Kocaman, turuncu harflerle.' } },
+      choices: [
+        { t: 'Emre kamerayı kapalı tutacak.', to: 'g5sohbet_iyi', sonuc: 'kapali', set: 'g5_emre_kamerasiz', adim: 'd5_yan.emre' },
+        { t: 'Emre denetimi canlı verecek.', to: 'g5sohbet_kotu', set: 'g5_emre_canli' }] },
+
+    g5sohbet_iyi: { set: 'kafe', mood: 'gece', lines: [
+      [N, 'Telefonu cebine koyuyorsun. Kutuda fare dönüyor. Bir tur, iki tur. Sonra talaşın içine gömülüyor.'],
+      [N, 'Bu dükkânda bu gece iki kişi uyumuyor: sen ve bir fare.']],
       next: 'e1' },
 
+    g5sohbet_kotu: { set: 'kafe', mood: 'gece', lines: [
+      [N, 'Telefonu cebine koyuyorsun. Turuncu bir başlık. Bu hikâyede her şey turuncuya çalıyor.'],
+      [N, 'Kutuda fare dönüyor. O da yayında olacak. Ona kimse sormadı.']],
+      next: 'e1' },
     e1: { set: 'kafe', mood: 'gece', on: ['kerem'], lines: [
       [N, 'Fare kutunun içinde dönüyor. Küçük, beyaz, korkmuş. O da bir tuzağın parçası. Kimse ona sormadı.'],
       [N, 'Kerem yanında. Sana bakıyor. Bir zabıta ne derdi? Bir kanıtı korumak lazım. Ama bir zabıta da bir faresiz dükkânı denetlemek ister.', 'gece_kerem'],
@@ -60,8 +115,8 @@ export const bolum5 = {
       ipucu: 'Bir fare bir tuzak. Onu nasıl kullandığın, sabah dokuzda kimin yüzünün kızaracağını belirler.',
       choices: [
         { t: 'Fareyi Maçka Parkı’na götür, bırak. Kutuyu at. Sabah temiz olsun.', to: 'e1b', set: 'fare_birak', guven: { kasa: +1 } },
-        { t: 'Fareyi, kutuyu, fişi sakla. Sabah denetçilere her şeyi anlat.', to: 'e1b', set: 'fare_goster', guven: { kerem: +1 } },
-        { t: 'Kutuyu geri koy. Tezgâhın üstüne telefonu yerleştir, kayıtta. Bekle, kim gelecek görelim.', to: 'e1b', set: 'fare_tuzak', guven: { mahalle: +1 } }] },
+        { t: 'Fareyi, kutuyu, fişi sakla. Sabah denetçilere her şeyi anlat.', to: 'e1b', set: 'fare_goster', guven: { kerem: +1 }, adim: 'd5_fare.sakla' },
+        { t: 'Kutuyu geri koy. Tezgâhın üstüne telefonu yerleştir, kayıtta. Bekle, kim gelecek görelim.', to: 'e1b', set: 'fare_tuzak', guven: { mahalle: +1 }, adim: 'd5_fare.sakla' }] },
 
     e1b: { set: 'kafe', mood: 'safak', on: ['riza', 'kerem'], lines: [
       [N, 'Maçka Parkı. Sabah dört. Kutuyu bir ağacın dibine koyuyorsun, kapağı açıyorsun. Fare bir an duruyor. Sonra talaştan çıkıyor, çimenlere atlıyor, kayboluyor. Kutuyu bir çöp kutusuna atıyorsun. Fişi cebine koyuyorsun. Belki bir gün.', 'fare_birak'],
@@ -86,15 +141,57 @@ export const bolum5 = {
       [N, 'Beyaz-turuncu spor ayakkabı. Turuncu. Emre sana bakıyor. Sen Emre’ye. Sevgül Teyze ikinize. “Ne?” diyor. “Bir şey mi dedim?”'],
       ['emre', 'Teyze, bunu Kerem abiye de söyler misin? Denetim gelince?'],
       ['sevgul', 'Zabıtaya mı? Ben zabıtaya kırk yıldır bir şey söylemem. Ama Kerem iyi çocuk. Babasını da tanırdım. Söylerim. Ama önce çayım.']],
+      next: 'g5kavga' },
+
+    // Sabah yedi buçuk: Tuncay fareye talip. Ortasından başlayan üçlü bir kavga.
+    g5kavga: { set: 'kafe', mood: 'safak', on: ['tuncay', 'emre', 'sevgul'], lines: [
+      [N, 'Sabah yedi buçuk. Karşıdan Tuncay geliyor. Elinde kokoreç tepsisi değil, bir ayakkabı kutusu. Boş.'],
+      ['tuncay', 'Duydum. Fare varmış. Emre söylemiş. Yani söylememiş ama yüzünden belliymiş.'],
+      ['emre', 'Ben bir şey söylemedim! Sadece bugün çok heyecanlı bir gün dedim.'],
+      ['sevgul', 'Heyecanlı gün fare demek. Bunu herkes bilir.'],
+      ['tuncay', 'Fareyi bana verin. Kokoreççinin faresi olur, kimse şaşırmaz. Tostçunun faresi olmaz.'],
+      ['sevgul', 'Tuncay, sen yirmi beş yıldır bu dükkânın düşmanısın. Şimdi faresine mi talipsin?'],
+      ['tuncay', 'Düşman başka, fare başka teyze. Düşmanımın faresini düşmanıma bırakmam.'],
+      [N, 'Emre bunu not ediyor. Telefonuna değil, eline, tükenmez kalemle: “Düşmanımın faresini düşmanıma bırakmam.”'],
+      ['emre', 'Bu cümle bir milyon izlenir.'],
+      ['sevgul', 'Bir milyon kişi fare mi izler? Ne günlere kaldık.'],
+      [N, 'Tuncay boş kutuyu tezgâhın kenarına bırakıp kapıya yürüyor. Eşikte duruyor: “Denetimde yanınızdayım. Uzaktan.”']],
+      tepki: [{ satir: 4, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Ciddiyim. Adını bile koydum: Kaşar.' }, { t: '(kutuyu al)', y: 0 }, { t: 'Git işine Tuncay.', y: -1, cevap: 'Gidiyorum. Kutu kalsın.' }] }],
+      next: 'g5ara' },
+
+    // Mini oyun (ara): Sevgül Teyze’nin gördüğü beyaz-turuncu ayakkabının izi.
+    g5ara: { set: 'kafe', mood: 'safak', on: ['emre'], lines: [
+      [N, 'Beyaz-turuncu bir spor ayakkabı, demişti Sevgül Teyze. Gece biri bu dükkâna o ayakkabıyla girdi.'],
+      ['emre', 'Abi, dizilerde hep bir şey düşürürler. Bir düğme, bir bağcık. Biz de bakalım mı?']],
+      ipucu: 'Aceleyle eğilen biri, eğildiği yerin dibine bir şey bırakır. Boynundan sarkan bir şeyi ise bir rafa takar.',
+      oyun: { tur: 'ara', soru: 'Rıza Dayı gelmeden kapüşonlunun izini bul.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'tabure', ad: 'Bar taburesi', t: 'Taburenin dibinde bir ayakkabı bağcığı. Beyaz-turuncu. Sevgül Teyze’nin dediği renk.' },
+          { yer: 'raf', ad: 'Kavanoz rafı', t: 'Kavanoz rafında, çay kutusunun arkasında bir yaka kartı ipi takılı kalmış. Turuncu. Kartı yok.' },
+          { yer: 'tezgah', ad: 'Tezgâhın altı', bos: true, t: 'Tezgâhın altı bomboş. Gece kutunun durduğu yerde tek bir talaş.' },
+          { yer: 'duvar', ad: 'Tuğla duvar', bos: true, t: 'Tuğlada Emre’nin yapıştırdığı bir çıkartma: “Tost Bir Duygudur.” Rıza Dayı daha görmemiş.' },
+          { yer: 'menu', ad: 'Menü tahtası', bos: true, t: 'Menü tahtasının köşesine biri tebeşirle küçük bir fare çizmiş. Emre. Kesin Emre.' }],
+        sonucMetni: { tamam: 'Bağcık ve yaka ipi bir poşette. Emre poşetin fotoğrafını çekiyor, paylaşmıyor.', eksik: 'Kapıda bastonun sesi. Rıza Dayı geliyor. Aramayı bırakıyorsunuz.' } },
+      choices: [
+        { t: 'Kapüşonlunun izini buldun.', to: 'g5ara_iyi', sonuc: 'tamam', set: 'g5_bagcik', adim: 'd5_fare.iz' },
+        { t: 'İz bulunamadı.', to: 'g5ara_kotu', set: 'g5_iz_yok' }] },
+
+    g5ara_iyi: { set: 'kafe', mood: 'safak', on: ['emre'], lines: [
+      ['emre', 'Turuncu. Dün yirminci kat da turuncuydu demiştin. Abi, bu bir dizi olsa şimdi müzik girerdi.'],
+      [N, 'Müzik girmiyor. Sadece Sevgül Teyze’nin çay kaşığı bardağa vuruyor. Tık tık.']],
       next: 'e1d' },
 
+    g5ara_kotu: { set: 'kafe', mood: 'safak', on: ['emre'], lines: [
+      ['emre', 'Dizilerde bulurlar ama. Bizim dizi bütçesiz galiba.'],
+      [N, 'Emre menü tahtasındaki fareyi siliyor. Yarısını. Kuyruğu kalıyor.']],
+      next: 'e1d' },
     e1d: { set: 'kafe', mood: 'safak', on: ['riza', 'emre'], lines: [
       [N, 'Sekiz buçuk. Rıza Dayı geliyor. Bastonuyla. Doktor “gelme” dedi. Geldi. Taburesine oturuyor. Sana bakıyor. Uykusuz gözlerine. Sonra Emre’ye. Sonra temizlenmiş, parlayan dükkânına.'],
       ['riza', 'Bu ne temizlik? Kırk yılda bu dükkân bu kadar temiz olmadı. Bir şey mi var?'],
       [N, 'Rıza Dayı’ya söylemek lazım mı? Bir fare, bir tuzak, dokuzda bir denetim. Kalbi yorgun. Doktor “stres yok” dedi. Ama bu onun dükkânı. Kırk yılı.']],
       ipucu: 'Rıza Dayı’nın kalbi yorgun ama dükkânı onun. Söylemek bir saygı; saklamak bir koruma.',
       choices: [
-        { t: 'Söyle. Hepsini. Fareyi, kapüşonluyu, denetimi.', to: 'e1e', set: 'riza_bilsin', guven: { riza: +1 } },
+        { t: 'Söyle. Hepsini. Fareyi, kapüşonluyu, denetimi.', to: 'e1e', set: 'riza_bilsin', guven: { riza: +1 }, adim: 'd5_yan.riza' },
         { t: '“Bir şey yok dayı. Emre temizlik videosu çekecek.”', to: 'e1e', set: 'riza_bilmesin' }] },
 
     e1e: { set: 'kafe', mood: 'safak', on: ['riza', 'emre'], lines: [
@@ -106,8 +203,10 @@ export const bolum5 = {
       [N, 'Saat dokuza beş var. Kapının önünde bir araç duruyor. Beyaz. Kapısında bir logo.']],
       next: 'e2' },
 
-    e2: { set: 'kafe', on: ['kerem', 'riza', 'sevgul'], lines: [
+    e2: { set: 'kafe', on: ['kerem', 'riza', 'sevgul'], sure: 10, lines: [
       [N, 'Kerem resmi bir sesle konuşuyor. Bir ihbar, bir denetim, bir tutanak. Tarım müdürlüğünden gelen iki kişi önlüklerini düzeltiyor, eldiven takıyor. Biri genç, biri yaşlı. Yaşlı olan sert yüzlü.'],
+      [N, 'Emre köşede. Telefonu cebinde, halka ışığı yok. Sadece izliyor. Bu bir ilk.', 'g5_emre_kamerasiz'],
+      [N, 'Emre köşede, yayında. Üç bin kişi denetimi izliyor. Denetçilerden biri kameraya bakıp yakasını düzeltiyor.', 'g5_emre_canli'],
       [N, 'Sevgül Teyze taburesinden kalkıyor. Bastonunu sallıyor. “Kırk yıl!” diyor. “Bu dükkânda kırk yıl bir fare görülmedi! Ben görürdüm! Ben her şeyi görürüm!” Yaşlı denetçi ona bakıyor, bir şey not ediyor.'],
       [N, 'Denetçiler tezgâhın arkasına geçiyor. Buzdolabı, raflar, lavabo. Feneriyle tezgâhın altına bakıyor biri. Uzun uzun.'],
       [N, 'Tezgâhın altında hiçbir şey yok. Temiz. Denetçi doğruluyor, formuna bir tik atıyor. Kerem sana bakmıyor. Bilerek bakmıyor.', 'fare_birak'],
@@ -116,8 +215,8 @@ export const bolum5 = {
       [N, 'Herkes sana bakıyor. Denetçiler, Kerem, Rıza Dayı, Sevgül Teyze, emekliler. Şimdi konuşma sırası sende.']],
       ipucu: 'Denetim bir sahne. Bu sahnede ne söylediğin, tutanağa neyin geçeceğini ve kimin yüzünün kızaracağını belirler.',
       choices: [
-        { t: 'Her şeyi anlat. Gece ikide arka avlu, siyah araba, anahtar, kutu, fiş.', to: 'e2b', set: 'denetim_anlat', guven: { kerem: +1, mahalle: +1 } },
-        { t: 'Bir şey söyleme. Denetim kendi kendine sonuçlansın.', to: 'e2b', set: 'denetim_sus' }] },
+        { t: 'Her şeyi anlat. Gece ikide arka avlu, siyah araba, anahtar, kutu, fiş.', to: 'e2b', set: 'denetim_anlat', guven: { kerem: +1, mahalle: +1 }, adim: 'd5_fare.anlat' },
+        { t: 'Bir şey söyleme. Denetim kendi kendine sonuçlansın.', to: 'e2b', set: 'denetim_sus', varsayilan: true }] },
 
     e2b: { set: 'kafe', on: ['kerem', 'riza'], lines: [
       [N, 'Anlatıyorsun. Denetçiler dinliyor. Yaşlı olan kaşlarını kaldırıyor. Bir fareyi ihbar eden biri, bir fareyi satın alan biri, bir anahtarla giren biri. Bir denetçi otuz yıllık meslek hayatında bunu duymamış.', 'denetim_anlat'],
@@ -152,12 +251,14 @@ export const bolum5 = {
       [N, 'Rıza Dayı taburesinden konuşmayı dinliyor. Telefon hoparlörde değil ama Rıza Dayı’nın kulakları kırk yılda bu sokağın her sesini duymayı öğrenmiş.'],
       [N, 'Elinde ne var? Bir video, bir kapüşonlu, bir yüz. Bir fiş. Bir anahtar, kırılmamış bir kilit. Rıza Dayı’nın gece söylediği: yedek anahtar kırk yıldır yalnızca Hikmet’te.', 'gece_bekle'],
       [N, 'Elinde ne var? Bir fiş. Bir anahtar, kırılmamış bir kilit. Rıza Dayı’nın gece söylediği: yedek anahtar kırk yıldır yalnızca Hikmet’te.', '!gece_bekle'],
+      [N, 'Cebinde bir de beyaz-turuncu bir bağcık ve kartsız bir yaka ipi. Turuncu. Ozan’ın yaka kartı da turuncuydu.', 'g5_bagcik'],
+      [N, 'Kapüşonlunun bir izini bulamamıştın. Sadece Sevgül Teyze’nin gördüğü bir renk var: beyaz-turuncu.', 'g5_iz_yok'],
       [N, 'Hikmet Bey bekliyor. Telefonun öbür ucunda. Bir orta yol, bir pazarlık, bir tehdit. Hepsi aynı kibar seste.']],
       ipucu: 'Hikmet Bey bir masa kurdu. Pazarlık edebilirsin, masayı devirebilirsin ya da masaya bir anahtar koyabilirsin.',
       choices: [
         { t: '“Otuz beş, ama altı ay. Ve sözleşme yazılı.” Pazarlık et.', to: 'e3b', set: 'hikmet_pazarlik', guven: { kasa: +1 } },
         { t: '“Hiçbir orta yol yok Hikmet Bey. Kontrat kontrat.” Kapat.', to: 'e3b', set: 'hikmet_red', guven: { riza: +1 } },
-        { t: '“Hikmet Bey, arka kapının yedek anahtarı kimde? Dün gece biri o anahtarla girdi.”', to: 'e3b', set: 'hikmet_yuz', delil: 'anahtar', guven: { mahalle: +1 } }] },
+        { t: '“Hikmet Bey, arka kapının yedek anahtarı kimde? Dün gece biri o anahtarla girdi.”', to: 'e3b', set: 'hikmet_yuz', delil: 'anahtar', guven: { mahalle: +1 }, adim: 'd5_fare.hikmet' }] },
 
     e3b: { set: 'sokak', on: ['hikmet', 'riza', 'tuncay'], lines: [
       [N, 'Hikmet Bey bir an duraksıyor. Sonra gülüyor, yumuşak. “Rıza’nın yeğenisin” diyor. “O da pazarlık ederdi.” Altı ay kabul etmiyor. Dört ay diyor. Otuz sekiz bin. Yazılı. “Avukatıma hazırlatırım.” Kapatıyor.', 'hikmet_pazarlik'],

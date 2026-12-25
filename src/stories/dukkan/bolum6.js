@@ -16,9 +16,34 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum6 = {
-  start: 'f0',
+  // GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g6soguk; görev d6_madde, yan d6_yan. f0 süreli karar (varsayılan kagit_sakla).
+  //   f2c -> g6sohbet (sohbet): gece Rıza Dayı hemşirenin telefonundan büyük harfle yazıyor -> g6_tost_otuz / g6_tost_kirk (f5’te anılır) -> f3
+  //   f4 bölündü: kapı ve Ozan’ın ayakkabısı f4’te, anlatım ve karar f4k’de. Arada g6kanit (kanıt): Hikmet Bey “Gösterin” der ->
+  //     g6_hikmet_gordu / g6_hikmet_kibar (f4k’de anılır)
+  start: 'g6soguk',
+  onceki: [
+    ['Rıza Dayı kaldırımda fenalaştı. Ambulansın kapısında sana sararmış bir kâğıt verdi.'],
+    ['Denetimde her şeyi anlattın. Kerem tutanağa “ihbar asılsız” yazdı.', 'denetim_anlat'],
+    ['Gece ikide kapüşonluyu videoya çektin. Beyaz-turuncu ayakkabılar.', 'gece_bekle'],
+    ['Hikmet Bey’e arka kapının yedek anahtarını sordun. Sustu.', 'hikmet_yuz'],
+    ['Taburenin dibinde beyaz-turuncu bir bağcık buldun.', 'g5_bagcik'],
+    ['Fareyi kutusuyla tezgâhın altına geri koydun, telefon kayıttaydı.', 'fare_tuzak']],
+  gorevler: [
+    { id: 'd6_madde', ad: 'Yedinci madde', alt: 'Rıza Dayı yoğun bakımda. Cebinde 1998’den kalma bir kontrat, bir madde, bir hak.',
+      adimlar: [{ id: 'oku', ad: 'Kâğıdı oku' }, { id: 'kepenk', ad: 'Kepengi açık tut' }, { id: 'yardim', ad: 'Mahallenin elini geri çevirme' }, { id: 'hikmet', ad: 'Hikmet Bey’e kanıtı göster' }, { id: 'koz', ad: 'Satış bildirimini yazılı iste' }], gerek: 3,
+      odul: { set: 'd6_madde', guven: { kasa: +1 }, not: 'Kasaya bir zarf daha düştü. Üstünde Sevgül Teyze’nin yazısı: “Hisse bir. Sevgül.”' } },
+    { id: 'd6_yan', ad: 'Hastane nöbeti', yan: true, alt: 'Doktor “stres yok” dedi. Rıza Dayı hemşirenin telefonunu ele geçirdi.',
+      adimlar: [{ id: 'riza', ad: 'Rıza Dayı’yı rahatlat' }, { id: 'plan', ad: 'Dükkânı mahalleyle al' }], gerek: 1,
+      odul: { not: 'Hemşire Rıza Dayı’nın monitörüne bir çıkartma yapıştıracak: “Emekli tostu 30.”' } }],
   nodes: {
-    f0: { set: 'hastane', mood: 'gece', bolum: 'Bölüm 6 · Yedinci Madde', on: ['anne'], lines: [
+    g6soguk: { set: 'apartman', soguk: true, lines: [
+      [N, 'On dördüncü kat. Deniz manzarası. Duvarda iki bıyıklı genç, bir dükkânın önünde gülüyor.'],
+      [N, 'Koltukta bir genç telefonunu kapatıp doğruluyor. Ayağında beyaz, turuncu şeritli spor ayakkabılar.'],
+      [N, 'Yaşlı bir adam yeğenine bakıyor. Uzun uzun. Sonra duvardaki fotoğrafa.'],
+      [N, 'Bu bakıştan önce bir hastane koridorunda sararmış bir kâğıt açılacak. Gece on bir, Şişli.']],
+      next: 'f0' },
+
+    f0: { set: 'hastane', mood: 'gece', bolum: 'Bölüm 6 · Yedinci Madde', on: ['anne'], sure: 10, lines: [
       [N, 'Gece on bir. Şişli Etfal. Acil servisin koridoru. Floresan ışıklar, plastik sandalyeler, bir sedye, bir çocuk ağlıyor, bir adam kolunu tutuyor. Rıza Dayı yoğun bakımda. Kapı kapalı. Kimse girmiyor.'],
       [N, 'Annen koşarak geliyor. Terlikleriyle. Saçları dağınık, hırkasını ters giymiş. Bileğinde Rıza Dayı’nın bileziği. Sana sarılıyor. Uzun. Sıkı. Sonra geri çekiliyor, yüzüne bakıyor.'],
       ['anne', 'Nasıl? Ne dediler? Konuşuyor mu? Rıza konuşuyor mu?'],
@@ -28,9 +53,9 @@ export const bolum6 = {
       ['anne', 'Bu ne? Rıza mı verdi? Ambulansta mı?']],
       ipucu: 'Rıza Dayı son nefesine yakın bir anda sana bir kâğıt verdi. Onu ne zaman okuyacağın, kimin elinde olacağı, önündeki savaşın silahını belirler.',
       choices: [
-        { t: 'Kâğıdı aç. Floresan ışığın altında oku. Şimdi.', to: 'f0b', set: 'kagit_oku', delil: 'madde7' },
-        { t: 'Kâğıdı cebine koy. Rıza Dayı uyanınca birlikte okursunuz.', to: 'f0b', set: 'kagit_sakla', guven: { riza: +1 } },
-        { t: 'Kâğıdı annene ver. “Sen oku anne. Senin abin.”', to: 'f0b', set: 'kagit_anne', delil: 'madde7', guven: { riza: +1 } }] },
+        { t: 'Kâğıdı aç. Floresan ışığın altında oku. Şimdi.', to: 'f0b', set: 'kagit_oku', delil: 'madde7', adim: 'd6_madde.oku' },
+        { t: 'Kâğıdı cebine koy. Rıza Dayı uyanınca birlikte okursunuz.', to: 'f0b', set: 'kagit_sakla', guven: { riza: +1 }, varsayilan: true },
+        { t: 'Kâğıdı annene ver. “Sen oku anne. Senin abin.”', to: 'f0b', set: 'kagit_anne', delil: 'madde7', guven: { riza: +1 }, adim: 'd6_madde.oku' }] },
 
     f0b: { set: 'hastane', mood: 'gece', on: ['anne'], lines: [
       [N, 'Kâğıdı açıyorsun. Daktilo yazısı, soluk mürekkep. Maddeler. Kira bedeli, artış oranı, depozito. Madde yedi, altı çizili, kurşun kalemle.', 'kagit_oku'],
@@ -56,9 +81,9 @@ export const bolum6 = {
       [N, 'Tuncay açabilir, iki dükkânı birden çevirir, karşı karşıya. Ya da Sevgül Teyze. Kırk yıldır o taburede. Bir dükkânın nasıl açıldığını herkesten iyi bilir. Ya da kapatırsın. Bir gün. Rıza Dayı için.', 'emre_yok']],
       ipucu: 'Rıza Dayı bir şey istedi. Kepenk açık kalsın. Bunu nasıl yapacağın, mahallenin bu dükkânı sahiplenip sahiplenmeyeceğini belirler.',
       choices: [
-        { t: 'Tuncay’ı ara: “Abi, sabah kepengi sen açar mısın? İki dükkân, bir kokoreççi.”', to: 'f1b', set: 'kepenk_ac', guven: { mahalle: +1, riza: +1 } },
+        { t: 'Tuncay’ı ara: “Abi, sabah kepengi sen açar mısın? İki dükkân, bir kokoreççi.”', to: 'f1b', set: 'kepenk_ac', guven: { mahalle: +1, riza: +1 }, adim: 'd6_madde.kepenk' },
         { t: 'Kepengi bir gün kapalı tut. Kâğıda yaz: “Rıza Dayı hastanede. Dua edin.”', to: 'f1b', set: 'kepenk_kapat', guven: { kasa: -1 } },
-        { t: 'Sevgül Teyze’yi ara. Gece yarısı. “Teyze, yarın dükkân senin.”', to: 'f1b', set: 'kepenk_sevgul', guven: { mahalle: +2 } }] },
+        { t: 'Sevgül Teyze’yi ara. Gece yarısı. “Teyze, yarın dükkân senin.”', to: 'f1b', set: 'kepenk_sevgul', guven: { mahalle: +2 }, adim: 'd6_madde.kepenk' }] },
 
     f1b: { set: 'sokak', mood: 'safak', on: ['tuncay', 'sevgul'], lines: [
       [N, 'Tuncay ilk çalışta açıyor. Gece yarısı. Uyumuyormuş. “Rıza abi nasıl?” diyor önce. Söylüyorsun. Tuncay bir süre susuyor. Sonra: “Sabah altıda açarım. İki kepenk. Merak etme. Rıza abiye söyle, Tuncay kokoreççi tost yapıyor. Gülsün.”', 'kepenk_ac'],
@@ -106,9 +131,9 @@ export const bolum6 = {
       [N, 'Tuncay yanına geliyor. Önlüğü yağlı, yüzü ter içinde. İki dükkân çevirmiş bütün sabah. “Kasa burada” diyor, bir zarf uzatıyor. “Bugünkü para. Benim kokoreççiyi ayrı tuttum. Bu senin.”']],
       ipucu: 'Mahalle sana bir şey veriyor. Onu nasıl kabul ettiğin, bu dükkânın kimin olduğuna dair sorunun cevabını değiştirebilir.',
       choices: [
-        { t: 'Zarfı al. Sevgül Teyze’ye sarıl. “Teşekkür ederim. Hepinize.”', to: 'f2b', set: 'yardim_kabul', guven: { mahalle: +2, kasa: +1 } },
+        { t: 'Zarfı al. Sevgül Teyze’ye sarıl. “Teşekkür ederim. Hepinize.”', to: 'f2b', set: 'yardim_kabul', guven: { mahalle: +2, kasa: +1 }, adim: 'd6_madde.yardim' },
         { t: '“Sağ olun ama ben hallederim. Herkes kendi işine dönsün.”', to: 'f2b', set: 'yardim_red', guven: { mahalle: -2 } },
-        { t: 'Zarfı al ama herkese saat başı ücret öde. “Gönüllü değil, çalışan olun.”', to: 'f2b', set: 'yardim_ode', guven: { kasa: -1, mahalle: +1 } }] },
+        { t: 'Zarfı al ama herkese saat başı ücret öde. “Gönüllü değil, çalışan olun.”', to: 'f2b', set: 'yardim_ode', guven: { kasa: -1, mahalle: +1 }, adim: 'd6_madde.yardim' }] },
 
     f2b: { set: 'sokak', on: ['sevgul', 'tuncay', 'melis'], lines: [
       [N, 'Zarfı alıyorsun. Sevgül Teyze’ye sarılıyorsun. Sevgül Teyze bir an kaskatı. Sonra gevşiyor. Bastonu yere düşüyor. Kimse almıyor. “Rıza’ya söyleme” diyor kulağına. “Sana sarıldığımı. Kıskanır.”', 'yardim_kabul'],
@@ -133,8 +158,37 @@ export const bolum6 = {
       [N, 'Melis sana bakıyor. Gözleri yorgun ama parlak. Bir şey söyleyecek. Bir şey söylemiyor. Sonra söylüyor, kısa.'],
       ['melis', 'Üç plan yaptım. Üç sütun. Biri banka, biri mahalle, biri... biri benim bile sevmediğim bir plan. Yarın avukata götüreceğim. Annenin avukatına. Hangisi olacağına sen karar vereceksin. Sen de gel.'],
       [N, 'Melis laptopu çantasına koyuyor. Kapıya yürüyor. Kapıda dönüyor. “Bir tost yapar mısın?” diyor. “Emekli tostu. Zararına. İki lira kırk kuruş.” Gülüyor. Yapıyorsun. Melis yiyor, kapının eşiğinde. Gece yarısı.']],
+      next: 'g6sohbet' },
+
+    // Mini oyun (sohbet): gece Rıza Dayı hemşirenin telefonundan yazıyor.
+    g6sohbet: { set: 'kafe', mood: 'gece', lines: [
+      [N, 'Melis gittikten sonra telefonun titriyor. Bilinmeyen bir numara. Büyük harflerle.']],
+      ipucu: 'Rıza Dayı’nın kalbi kepenge, kepengi de otuz liralık bir tosta bağlı. Ona hangisini söylersen monitör ona göre atar.',
+      oyun: { tur: 'sohbet', kim: 'riza', soru: 'Rıza Dayı hastaneden yazıyor.', akis: [
+        ['riza', 'KEPENK AÇIK MI'],
+        ['riza', 'HEMŞİRENİN TELEFONU BU. SESLİ YAZIYORUM. KIZ GÜLÜYOR'],
+        { secenek: [
+          { t: 'Açık dayı. Mahalle açtı. Sen yat.', y: 1, cevap: [['riza', 'MAHALLE Mİ. TUNCAY DA MI']] },
+          { t: 'Dayı, telefonu bırak, dinlen.', y: 0, cevap: [['riza', 'DİNLENİYORUM. YAZARKEN DİNLENİYORUM']] },
+          { t: 'Dayı, kontrat ne diyor?', y: -1, cevap: [['riza', 'YEDİNCİ MADDE. OKU. BEN OKUMADIM. AVUKAT YEĞEN YAZDI']] }] },
+        ['riza', 'EMEKLİ TOSTU KAÇ'],
+        { secenek: [
+          { t: 'Otuz lira. Hâlâ otuz.', y: 1, sonuc: 'otuz', cevap: [['riza', 'İYİ. BEN ÇIKANA KADAR OTUZ. ÇIKINCA DA OTUZ']] },
+          { t: 'Kırk yaptık dayı. Kira.', y: -1, sonuc: 'kirk', cevap: [['riza', 'KIRK MI. HEMŞİRE MONİTÖRE BAKIYOR. BİR ŞEY YOK DEDİM']] }] }],
+        sonucMetni: { otuz: 'Son mesaj: “HEMŞİRE TELEFONU ALDI. İYİ GECELER. OTUZ.”', kirk: 'Son mesaj: “HEMŞİRE TELEFONU ALDI.” Başka bir şey yok.' } },
+      choices: [
+        { t: 'Rıza Dayı’yı rahatlattın.', to: 'g6sohbet_iyi', sonuc: 'otuz', set: 'g6_tost_otuz', guven: { riza: +1 }, adim: 'd6_yan.riza' },
+        { t: 'Rıza Dayı’ya zammı söyledin.', to: 'g6sohbet_kotu', set: 'g6_tost_kirk' }] },
+
+    g6sohbet_iyi: { set: 'kafe', mood: 'gece', lines: [
+      [N, 'Menü tahtasına gidip tebeşirle yazıyorsun: “Emekli tostu 30.” Altını iki kere çiziyorsun.'],
+      [N, 'Tezgâhta Melis’in bıraktığı boş tabak. Emekli tostunun son kırıntıları.']],
       next: 'f3' },
 
+    g6sohbet_kotu: { set: 'kafe', mood: 'gece', lines: [
+      [N, 'Telefonu tezgâha koyuyorsun. Bir yoğun bakım odasında bir monitör biraz hızlı atıyor olabilir.'],
+      [N, 'Menü tahtasında kırk yazıyor. Silmiyorsun. Henüz.']],
+      next: 'f3' },
     f3: { set: 'resmi_daire', on: ['melis', 'anne'], lines: [
       [N, 'Ertesi sabah. Şişli’de bir avukatın odası. Annenin bankadan tanıdığı, emekli bir avukat. Kemal Bey’in, kontratı yazan yeğenin, stajyeri olmuş yıllar önce. Masa, dosyalar, bir kedi pencerenin önünde uyuyor.'],
       [N, 'Avukat kontratı okuyor. Gözlüğünü indiriyor. Bir şey söylemiyor bir süre. Sonra gülümsüyor. Avukatlar nadir gülümser.'],
@@ -147,7 +201,7 @@ export const bolum6 = {
       [N, 'Birinci sütun: “Mahalle Hissesi.” Dükkânı bir kooperatif gibi satın almak. Mahalleden yüz kişi, seksen yedi bin. Ya da bin kişi, sekiz bin yedi yüz. Her biri hissedar. Her biri ortak. İkinci sütun: “Kredi + Kefil.” Bir banka, bir kefil, yirmi yıl. Üçüncü sütun: “Cansu.” TostLab’le pazarlık. Dükkân sende kalsın, marka onlara gitsin, ortaklık.']],
       ipucu: 'Sekiz milyon yedi yüz bin lira. Hangi yoldan gideceğin, bu dükkânın sonunda kimin olacağını belirler.',
       choices: [
-        { t: '“Mahalle hissesi. Bu dükkân zaten mahallenin. Kâğıt üstünde de olsun.”', to: 'f3b', set: 'plan_hisse', guven: { mahalle: +2 } },
+        { t: '“Mahalle hissesi. Bu dükkân zaten mahallenin. Kâğıt üstünde de olsun.”', to: 'f3b', set: 'plan_hisse', guven: { mahalle: +2 }, adim: 'd6_yan.plan' },
         { t: '“Kredi. Ben öderim. Yirmi yıl. Rıza Dayı kırk yıl ödedi.”', to: 'f3b', set: 'plan_kredi', guven: { kasa: -1, riza: +1 } },
         { t: '“Cansu’yu arayalım. Belki bir ortaklık. Herkes bir şey kazanır.”', to: 'f3b', set: 'plan_cansu', guven: { kasa: +1, mahalle: -1 } }] },
 
@@ -166,7 +220,38 @@ export const bolum6 = {
       [N, 'Bomonti. On dördüncü kat. Kapıyı bu sefer Hikmet Bey açıyor. Altmış üç yaşında, gri saçlı, yelekli, gözlüklü. Bir emekli öğretmen gibi. Kibar. Yorgun.'],
       [N, 'Seni görünce bir an duraksıyor. Sonra kenara çekiliyor. “Gelin” diyor. Salon. Deniz manzarası. Duvarda bir fotoğraf: genç bir Hikmet, genç bir Rıza, dükkânın önünde, seksenlerde. İkisi de bıyıklı. İkisi de gülüyor.'],
       [N, 'Ozan koltukta. Telefonuyla. Seni görünce telefonu kapatıyor. Doğruluyor. Ayağında beyaz, turuncu şeritli spor ayakkabılar.'],
+      ], next: 'g6kanit' },
+
+    // Mini oyun (kanıt): Hikmet Bey “Gösterin” diyor.
+    g6kanit: { set: 'apartman', on: ['hikmet', 'ozan'], lines: [
+      ['hikmet', 'Bir şey anlatacaksanız gösterin. Ben öğretmendim. Laf değil, kâğıt isterim.'],
+      [N, 'Ozan koltuğunda kıpırdıyor. Ayakkabısının ucunu halının altına sokmaya çalışıyor.']],
+      ipucu: 'Hikmet Bey kâğıda inanır. Bir de ayakkabıya: yeğeni şu an onu saklamaya çalışıyor.',
+      oyun: { tur: 'kanit', kim: 'hikmet', soru: 'Hikmet Bey’e ne gösteriyorsun?', esyalar: [
+        { id: 'fis', delil: 'fare', sonuc: 'dogru', tepki: 'Hikmet Bey fişi gözlüğünün üstünden okuyor. “Bomonti. Yem fare.” Sonra pencereden aşağı bakıyor. Bomonti aşağıda.' },
+        { id: 'anahtar', delil: 'anahtar', sonuc: 'dogru', tepki: '“Kilit kırılmamış” diyor Hikmet Bey. “Demek anahtarla girilmiş. Yedek anahtar benim evraklarımdaydı.”' },
+        { id: 'bagcik', ad: 'Beyaz-turuncu bağcık', t: 'Taburenin dibinden. Bir poşette.', if: 'g5_bagcik', sonuc: 'dogru', tepki: 'Hikmet Bey bağcığa, sonra yeğeninin ayakkabısına bakıyor. Bir ayakkabının bağcığı eksik.' },
+        { id: 'anahtar_kendi', ad: 'Dükkânın kendi anahtarı', t: 'Senin anahtarın. Ön kepenk.', sonuc: 'yanlis', tepki: '“Bu sizin anahtarınız” diyor Hikmet Bey. “Bana bir şey söylemiyor.”' },
+        { id: 'tost', ad: 'Bir emekli tostu', t: 'Paketli. Sabah Sevgül Teyze yaptı, kekikli.', sonuc: 'komik', tepki: 'Hikmet Bey tostu alıyor, kokluyor. “Kekik mi koymuşlar? Rıza kekik koymaz.” Bir ısırık alıyor. Sonra bir ısırık daha.' }],
+        sonucMetni: { dogru: 'Hikmet Bey gözlüğünü çıkarıp Ozan’a dönüyor. Ozan’ın ayakkabısı halının altında, yarısı görünüyor.', yanlis: 'Hikmet Bey kibarca başını sallıyor. “Anlatın o zaman.”', komik: 'Hikmet Bey tostu bitiriyor. Peçeteyle bıyığını siliyor. “Anlatın.”' } },
+      choices: [
+        { t: 'Hikmet Bey kanıtı gördü.', to: 'g6kanit_iyi', sonuc: 'dogru', set: 'g6_hikmet_gordu', adim: 'd6_madde.hikmet' },
+        { t: 'Hikmet Bey’e bir şey kanıtlayamadın.', to: 'g6kanit_kotu', set: 'g6_hikmet_kibar' }] },
+
+    g6kanit_iyi: { set: 'apartman', on: ['hikmet', 'ozan'], lines: [
+      ['hikmet', 'Ozan. Ayağını halının altından çıkar. Otuz yaşında adam halının altına ayak saklamaz.'],
+      [N, 'Ozan ayağını çıkarıyor. Beyaz, turuncu şeritli. Sol ayakkabıda bağcık yok.']],
+      next: 'f4k' },
+
+    g6kanit_kotu: { set: 'apartman', on: ['hikmet'], lines: [
+      ['hikmet', 'Oturun. Çay söyleyeyim. Kâğıt yoksa söz olsun. Söz de bir şeydir.'],
+      [N, 'Ozan rahatlıyor. Ayağını halının altından çıkarmıyor.']],
+      next: 'f4k' },
+
+    f4k: { set: 'apartman', on: ['hikmet', 'ozan'], lines: [
       [N, 'Hikmet Bey’e anlatıyorsun. Fare. Kutu. Anahtar. Fiş. Sahte yorumlar. Siyah araba. Hikmet Bey dinliyor. Yüzü değişiyor. Önce şaşkınlık. Sonra bir şey. Sonra Ozan’a dönüyor.'],
+      [N, 'Hikmet Bey anlattıklarını dinlerken gözü yeğeninin ayağında. Bir öğretmen gibi: kopya kâğıdını bulmuş.', 'g6_hikmet_gordu'],
+      [N, 'Hikmet Bey kibarca dinliyor. Kâğıt yok, söz var. Söz yetecek mi, yüzünden okunmuyor.', 'g6_hikmet_kibar'],
       ['hikmet', 'Ozan. Yedek anahtar. Dükkânın arka kapısının anahtarı. Evraklarımın arasındaydı. Sen düzenliyordun evraklarımı. Nerede o anahtar?'],
       [N, 'Ozan bir şey diyecek. Demiyor. Yere bakıyor. Ayakkabılarına. Beyaz, turuncu şeritli. Telefonunda gece ikide çektiğin videodaki ayakkabılar.', 'gece_bekle'],
       ['ozan', 'Dayı, ben sadece... TostLab bana prim veriyor. Her lokasyon için. Bu lokasyon için çok büyük prim. Kiracı çıkmazsa satış zorlaşıyordu. Bir şey yapmam lazımdı. Bir fare. Bir fare kimseye zarar vermez.'],
@@ -176,7 +261,7 @@ export const bolum6 = {
       ipucu: 'Ozan’ın yaptığı bir suç. Hikmet Bey’in utancı bir fırsat. Bunu nasıl kullandığın, son pazarlığın şartlarını belirler.',
       choices: [
         { t: '“Savcılığa şikâyet edeceğim. Fiş, video, tutanak. Hepsi elimde.”', to: 'f4b', set: 'ozan_polis', guven: { kerem: +1 } },
-        { t: '“Şikâyet etmem, Hikmet Bey. Ama satış bildirimini bana yazılı yaparsınız. Madde yedi. Adil fiyat.”', to: 'f4b', set: 'ozan_koz', guven: { kasa: +1, riza: +1 } },
+        { t: '“Şikâyet etmem, Hikmet Bey. Ama satış bildirimini bana yazılı yaparsınız. Madde yedi. Adil fiyat.”', to: 'f4b', set: 'ozan_koz', guven: { kasa: +1, riza: +1 }, adim: 'd6_madde.koz' },
         { t: 'Ozan’a dön: “Bir fare kimseye zarar vermez, değil mi? Rıza Dayı yoğun bakımda. Git onu bir ziyaret et.”', to: 'f4b', set: 'ozan_af', guven: { mahalle: +1 } }] },
 
     f4b: { set: 'apartman', on: ['hikmet', 'ozan'], lines: [
@@ -207,6 +292,8 @@ export const bolum6 = {
     f5: { set: 'ev', mood: 'gece', on: ['anne', 'melis'], son: true, lines: [
       [N, 'Gece. Annenin evi. Mutfak masası. Annen, Melis ve sen. Masada laptop, bir tablo, bir kâğıt, bir bilezik. Bir de soğumuş bir tencere dolma, kimse yemiyor.'],
       [N, 'Dokuz milyon iki yüz bin. Melis tabloya yazıyor. Rakam kırmızı. Senin birikimin, annenin ikramiyesi, bilezik, arsa payı. Bir milyon iki yüz bin. Kalan sekiz milyon.'],
+      [N, 'Tablonun köşesinde küçük bir satır: “Emekli tostu: 30. Değişmez.” Melis yazmış. Kırmızıyla değil, siyahla.', 'g6_tost_otuz'],
+      [N, 'Tablonun köşesinde: “Emekli tostu: 40.” Annen kalemi alıp kırkın üstünü çiziyor, otuz yazıyor. Bir şey demiyor.', 'g6_tost_kirk'],
       ['melis', 'Otuz gün. Sekiz milyon. Günde iki yüz altmış altı bin lira. Bir tost dükkânının bir yıllık cirosu bir günde.'],
       [N, 'Melis bunu söylerken gülmüyor. Ama bir şey var sesinde. Bir meydan okuma. Plazada altı yıl imkânsız hedeflerin slaytlarını yaptı. Bir kere bile birine inanmadı. Şimdi bir dükkâna inanıyor.'],
       [N, 'Annen bileziği kolunda çeviriyor. “Rıza yarın ameliyata giriyor” diyor. “Bypass. Doktor şansımız iyi dedi. Ama Rıza yetmiş yaşında. İkinci kriz.”'],

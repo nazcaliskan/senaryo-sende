@@ -16,8 +16,33 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum4 = {
-  start: 'd0',
+  // GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g4soguk; görev d4_teklif, yan d4_yan. d2 süreli karar (varsayılan melis_sus).
+  //   d0c -> g4sohbet (sohbet): gece Melis yazıyor, yarınki sunum -> g4_melis_hazir / g4_melis_tek (d1’de lobide anılır) -> d1
+  //   d4b -> g4ara (ara): denetimden önce gece temizlik; tezgâhın altında turuncu plastik fare kapanı, tuğlada yeni açılmış delik ->
+  //     g4_tuzak / g4_temiz_ama (d5’te anılır) -> d4c
+  start: 'g4soguk',
+  onceki: [
+    ['Cansu’nun kartını yırttın. TostLab’e kapıyı kapattın.', 'kart_yirt'],
+    ['Cansu’nun kartını cebine koydun.', 'kart_al'],
+    ['Fenomenin teklifini geri çevirdin.', 'fenomen_red'],
+    ['Menüye avokado girdi. Rıza Dayı bıyığının altından küfretti.', 'menu_avokado'],
+    ['Menüde avokado yok. Emekli tostu otuz lira, klasik.', 'menu_klasik'],
+    ['Gece kırk yıllık tost makinesi yandı. Rıza Dayı taburesinde uyuyakaldı.']],
+  gorevler: [
+    { id: 'd4_teklif', ad: 'Teklifi tart', alt: 'Makine yandı, kuyruk seksen kişi, Maslak’ta turuncu bir teklif bekliyor.',
+      adimlar: [{ id: 'makine', ad: 'Makinesiz sabahı kurtar' }, { id: 'rakam', ad: 'Teklifin rakamını öğren' }, { id: 'riza', ad: 'Rıza Dayı’yı karanlıkta bırakma' }, { id: 'tuzak', ad: 'Denetimden önce dükkânı tara' }], gerek: 3,
+      odul: { set: 'd4_teklif', guven: { riza: +1 }, not: 'Rıza Dayı yeni makineye bir ad koydu: “Çırak.” Kaşarı hâlâ tanımıyor.' } },
+    { id: 'd4_yan', ad: 'Maslak’tan sağ dön', yan: true, alt: 'Altı yıl her sabah gittiğin bina. Bu sefer yaka kartın yok.',
+      adimlar: [{ id: 'melis', ad: 'Melis’le sözleş' }, { id: 'asansor', ad: 'Asansörde Melis’e bir yol göster' }, { id: 'kerem', ad: 'Kerem’den bir gece nöbeti iste' }], gerek: 2,
+      odul: { not: 'Melis dükkâna bir yaka kartı bırakacak, boş. Üstünde kalemle: “Rıza’nın Yeri. Kadrolu.”' } }],
   nodes: {
+    g4soguk: { set: 'ofis', soguk: true, lines: [
+      [N, 'Yirminci kat. Her yer turuncu. Duvarlar, koltuklar, fincanlar.'],
+      [N, 'Ekranda bir slayt. Bıyıklı bir dedenin yüzü bir tost paketinin üstünde, çizgi film gibi.'],
+      [N, 'Masanın altında biri telefonunda hesap makinesi açmış. Bir, beş, sıfır, sıfır, sıfır, sıfır, sıfır.'],
+      [N, 'Bu slayttan önce kırk yıllık bir makine soğuyacak. Sabah beş buçuk, Feriköy.']],
+      next: 'd0' },
+
     d0: { set: 'kafe', mood: 'safak', bolum: 'Bölüm 4 · TostLab’den Teklif Var', on: ['riza', 'emre'], lines: [
       [N, 'Sabah beş buçuk. Kuyrukta seksen kişi. Üç çadır. Biri termosla çay dağıtıyor, kendi getirdiği. Biri gitar çalıyor. Bir tost kuyruğu bir festivale dönmüş. Ve senin tost makinen yok.'],
       [N, 'Makine tezgâhın üstünde, beyaz tozun altında, kömür. Rıza Dayı gece eve gitmemiş. Taburesinde uyuyakalmış. Sen gelince uyanıyor, makineye bakıyor, sonra sana.'],
@@ -28,8 +53,8 @@ export const bolum4 = {
       [N, 'Emre yanında. Halka ışığı bu sefer kapalı. “Abi/abla, kuyruğa ne diyeceğiz?” diye fısıldıyor.', '!emre_yok']],
       ipucu: 'Makinesiz bir sabah. Kimin kapısını çaldığın, ya da hangi eski usule döndüğün, kuyruğun ve mahallenin seni nasıl hatırlayacağını belirler.',
       choices: [
-        { t: 'Karşıya geç. “Tuncay abi, ızgaranı bir sabahlığına ödünç verir misin?”', to: 'd0b', set: 'makine_tuncay', guven: { mahalle: +1 } },
-        { t: 'Ocağı yak, iki tava al. “Rıza Dayı, anneannemin usulünü göster.”', to: 'd0b', set: 'makine_tava', guven: { riza: +2 } },
+        { t: 'Karşıya geç. “Tuncay abi, ızgaranı bir sabahlığına ödünç verir misin?”', to: 'd0b', set: 'makine_tuncay', guven: { mahalle: +1 }, adim: 'd4_teklif.makine' },
+        { t: 'Ocağı yak, iki tava al. “Rıza Dayı, anneannemin usulünü göster.”', to: 'd0b', set: 'makine_tava', guven: { riza: +2 }, adim: 'd4_teklif.makine' },
         { t: 'Kuyruğa çık: “Bugün kapalıyız. Makine yandı. Herkese yarın bir çay borcumuz var.”', to: 'd0b', set: 'makine_kapat', guven: { kasa: -1 } }] },
 
     d0b: { set: 'kafe', mood: 'safak', on: ['tuncay', 'riza'], lines: [
@@ -58,11 +83,42 @@ export const bolum4 = {
       ['riza', 'Üç yüz euro mu? Kırk yıl önce makinenin kendisi iki yüz marktı.'],
       ['emre', 'Dede, bu artık antika. Antikalar pahalı olur. Siz de antikasınız. Yani... değerlisiniz.'],
       [N, 'Rıza Dayı Emre’ye bakıyor. Sonra gülüyor. Emre de gülüyor, kızararak. Rıza Dayı sana dönüyor. “Yarın Maslak’a gidiyorsun değil mi?” diyor. “O turuncu kıza. Git. Dinle. Ama imza atma. Bir esnaf ilk teklife imza atmaz. İlk teklif bir selamdır.”']],
+      next: 'g4sohbet' },
+
+    // Mini oyun (sohbet): gece Melis yazıyor. Yarın Maslak.
+    g4sohbet: { set: 'kafe', mood: 'gece', lines: [
+      [N, 'Gece yarısı. Telefonun titriyor. Melis. Altı yıl aynı asansörde susmuştunuz. Şimdi gece yarısı yazıyor.']],
+      ipucu: 'Melis teklifi değil seni merak ediyor. Ona ne söylersen yarın lobide elinde kaç kahve olacağı değişir.',
+      oyun: { tur: 'sohbet', kim: 'melis', soru: 'Melis yarın için yazıyor.', akis: [
+        ['melis', 'yarın onda lobideyim. yaka kartım var. seninki yok artık. güvenlik seni tanır mı acaba'],
+        ['melis', 'ne giyeceksin. takım elbise mi önlük mü'],
+        { secenek: [
+          { t: 'Önlük. Üstünde kaşar lekesi var. Gururla.', y: 1, cevap: [['melis', 'tamam. ben de bir leke bulurum. dayanışma']] },
+          { t: 'Takım elbise. Ciddi görünmem lazım.', y: 0, cevap: [['melis', 'altı yıl ciddi göründün. ne oldu']] },
+          { t: 'Bilmiyorum Melis, makine yandı.', y: -1, cevap: [['melis', 'makine mi yandı? bunu neden şimdi söylüyorsun']] }] },
+        ['melis', 'bir şey soracağım. teklif iyiyse alacak mısın'],
+        { secenek: [
+          { t: 'Önce Rıza Dayı’nın yüzüne bakacağım.', y: 1, sonuc: 'hazir', cevap: [['melis', 'iyi cevap. ben de yarın birinin yüzüne bakacağım. aynaya']] },
+          { t: 'Para paradır Melis.', y: -1, sonuc: 'tek', cevap: [['melis', 'altı yıl ben de öyle dedim']] }] }],
+        sonucMetni: { hazir: 'Melis bir kahve fincanı atıyor. Sonra bir tane daha.', tek: 'Melis “iyi geceler” yazıyor. Noktalı.' } },
+      choices: [
+        { t: 'Melis’le yarın için sözleştin.', to: 'g4sohbet_iyi', sonuc: 'hazir', set: 'g4_melis_hazir', guven: { melis: +1 }, adim: 'd4_yan.melis' },
+        { t: 'Melis’e para paradır dedin.', to: 'g4sohbet_kotu', set: 'g4_melis_tek' }] },
+
+    g4sohbet_iyi: { set: 'kafe', mood: 'gece', on: ['riza'], lines: [
+      [N, 'Telefonu cebine koyuyorsun. Rıza Dayı hâlâ makinenin başında, kapağını okşuyor.'],
+      ['riza', 'Kiminle yazışıyorsun gece yarısı? Gülüyorsun. Tost yapan adam gece gülmez, uyur. Git uyu.']],
       next: 'd1' },
 
+    g4sohbet_kotu: { set: 'kafe', mood: 'gece', on: ['riza'], lines: [
+      [N, 'Telefonu ters çeviriyorsun. Rıza Dayı makinenin kapağını kapatıyor, son kere.'],
+      ['riza', 'Para paradır. Doğru. Ama kaşar kaşardır. O da doğru. Git yat.']],
+      next: 'd1' },
     d1: { set: 'ofis', on: ['cansu', 'melis'], lines: [
       [N, 'Maslak. Altı yıl her sabah geldiğin bina. Cam cephe, turnikeler, güvenlikler. Yaka kartın artık yok. Güvenlik seni tanımıyor. “Misafir” kartı veriyor. Altı yıl, misafir.'],
       [N, 'Melis lobide bekliyor. Kendi yaka kartıyla. On sekizinci katta çalışıyor. TostLab yirminci katta. İki kat yukarıda. Asansörde Melis sessiz. Sonra fısıldıyor: “Altı yıl bu asansöre bindim. Yirminci kata hiç çıkmadım.”'],
+      [N, 'Elinde iki kahve. Biri senin. Önlüğünde de, söz verdiği gibi, bir kaşar lekesi.', 'g4_melis_hazir'],
+      [N, 'Elinde tek kahve. Kendi kahvesi. Dün gece son mesajın aklında kalmış, belli.', 'g4_melis_tek'],
       [N, 'Yirminci kat. Turuncu. Her yer turuncu. Duvarlar, koltuklar, kahve fincanları. Bir duvarda kocaman bir yazı: “We Don’t Make Toast. We Make Moments.” Tost yapmıyoruz, an yapıyoruz.'],
       [N, 'Bir toplantı odası. Cam duvarlar. Masada bir ekran, bir tabak tost. Ekşi maya, trüf yağı, artisan kaşar. Ortadan kesilmiş, kenarları tırtıklı, bir dergi kapağı gibi. Cansu tabağı sana itiyor.'],
       ['cansu', 'Deneyin. Bizim imza tostumuz. Yüz seksen lira. Şubelerimizde günde iki bin tane satıyoruz.'],
@@ -73,7 +129,7 @@ export const bolum4 = {
       [N, 'Ve slayt dört: Rıza Dayı’nın yüzü bir tost paketinin üstünde. Çizgi film gibi. Bıyığı, kaşları, “Avokado ne lan?” yazısı bir konuşma balonunda. Altında: “TostLab · Rıza’nın Klasikleri · Limited Edition.”']],
       ipucu: 'Bir teklif ne kadar parlaksa, altındaki küçük harfler o kadar önemlidir. Hangi soruyu sorduğun, bu odadan ne öğreneceğini belirler.',
       choices: [
-        { t: '“Rakamları konuşalım. Bir buçuk milyon, peşin mi? Taksit mi? Hikmet Bey’le ne konuştunuz?”', to: 'd1b', set: 'teklif_rakam', guven: { kasa: +1, melis: +1 } },
+        { t: '“Rakamları konuşalım. Bir buçuk milyon, peşin mi? Taksit mi? Hikmet Bey’le ne konuştunuz?”', to: 'd1b', set: 'teklif_rakam', guven: { kasa: +1, melis: +1 }, adim: 'd4_teklif.rakam' },
         { t: '“Emekli tostu ne olacak? Otuz lira mı kalacak?”', to: 'd1b', set: 'teklif_emekli', guven: { mahalle: +1, riza: +1 } },
         { t: 'Kalk. “Rıza Dayı’nın yüzü bir tost paketi değil.” Odadan çık.', to: 'd1b', set: 'teklif_kalk', guven: { riza: +1, kasa: -1 } }] },
 
@@ -90,7 +146,7 @@ export const bolum4 = {
       [N, 'Takım elbise, mavi kravat, yaka kartı, gümüş saat. Elinde bir tablet. Senin eski müdürün. “Sinerji” diyen adam. Seni görüyor. Bir saniye tanımıyor. Sonra tanıyor.']],
       next: 'd2' },
 
-    d2: { set: 'ofis', on: ['melis'], lines: [
+    d2: { set: 'ofis', on: ['melis'], sure: 10, lines: [
       [N, 'Eski müdürün gülümsüyor. Kocaman. “Vay! Hoş geldin! Duydum, duydum, tost dükkânı açmışsın! Videoyu gördüm! Ofiste herkes izledi! Çok cesursun! Ben de bir gün... yani emekli olunca...”'],
       [N, 'Melis’e dönüyor. “Melis, saat ikideki toplantıya sunum hazır mı? Sinerji slaytını güncelledin mi?” Melis başını sallıyor. “Hazır” diyor. Sesi düz.'],
       [N, 'Müdür on sekizinci katta iniyor. Kapı kapanmadan önce dönüp sana el sallıyor. “Bir gün gelirim tostuna!” Gelmeyecek. İkiniz de biliyorsunuz.'],
@@ -99,9 +155,9 @@ export const bolum4 = {
       [N, 'Asansör zemin kata geliyor. Kapı açılıyor. Melis çıkmıyor. Telefon elinde, parmağı “Gönder” tuşunun üstünde. Sana bakıyor.']],
       ipucu: 'Melis bir uçurumun kenarında. Ona ne dediğin, onun hayatını ve senin hayatındaki yerini değiştirebilir.',
       choices: [
-        { t: '“Gönder Melis. Ben de gönderdim. Bak, hâlâ yaşıyorum. Tost satıyorum ama yaşıyorum.”', to: 'd2b', set: 'melis_git', guven: { melis: +2 } },
-        { t: 'Bir şey söyleme. Bu onun kararı.', to: 'd2b', set: 'melis_sus' },
-        { t: '“Önce bir tost ye. Sonra karar ver. Aç karnına istifa edilmez.”', to: 'd2b', set: 'melis_saka', guven: { melis: +1 } }] },
+        { t: '“Gönder Melis. Ben de gönderdim. Bak, hâlâ yaşıyorum. Tost satıyorum ama yaşıyorum.”', to: 'd2b', set: 'melis_git', guven: { melis: +2 }, adim: 'd4_yan.asansor' },
+        { t: 'Bir şey söyleme. Bu onun kararı.', to: 'd2b', set: 'melis_sus', varsayilan: true },
+        { t: '“Önce bir tost ye. Sonra karar ver. Aç karnına istifa edilmez.”', to: 'd2b', set: 'melis_saka', guven: { melis: +1 }, adim: 'd4_yan.asansor' }] },
 
     d2b: { set: 'sokak', on: ['melis'], lines: [
       [N, 'Melis sana bakıyor. Bir saniye. İki. Sonra parmağını bastırıyor. “Gönderildi.” Asansör kapısı kapanmak üzere. Melis dışarı fırlıyor. Lobide durup tavana bakıyor. Sonra gülüyor. Sonra ağlıyor. Sonra yaka kartını boynundan çıkarıyor, turnikeye bırakıyor.', 'melis_git'],
@@ -136,9 +192,9 @@ export const bolum4 = {
       [N, 'Rıza Dayı’ya ne söyleyeceksin? Her şeyi mi? Hiçbir şeyi mi? Ya da ona soracak mısın, ne yapmak istediğini?']],
       ipucu: 'Rıza Dayı bu dükkânın kırk yılı. Ona ne kadar dürüst olduğun, kararı birlikte mi yoksa tek başına mı vereceğini belirler.',
       choices: [
-        { t: 'Her şeyi anlat. Bir buçuk milyon, kira, slaytlar, paketin üstündeki yüzü.', to: 'd3b', set: 'riza_anlat', guven: { riza: +2 } },
+        { t: 'Her şeyi anlat. Bir buçuk milyon, kira, slaytlar, paketin üstündeki yüzü.', to: 'd3b', set: 'riza_anlat', guven: { riza: +2 }, adim: 'd4_teklif.riza' },
         { t: '“Haber yalan dayı. Bir şey kabul etmedim. Merak etme.” Fazlasını söyleme.', to: 'd3b', set: 'riza_sakla', guven: { riza: -1 } },
-        { t: 'Yanına otur. “Dayı, sen ne istersin? Gerçekten. Bir buçuk milyon da olsa, ne istersin?”', to: 'd3b', set: 'riza_sor', guven: { riza: +1, mahalle: +1 } }] },
+        { t: 'Yanına otur. “Dayı, sen ne istersin? Gerçekten. Bir buçuk milyon da olsa, ne istersin?”', to: 'd3b', set: 'riza_sor', guven: { riza: +1, mahalle: +1 }, adim: 'd4_teklif.riza' }] },
 
     d3b: { set: 'sokak', on: ['riza', 'sevgul'], lines: [
       [N, 'Anlatıyorsun. Her şeyi. Rıza Dayı dinliyor. Slayt dört’e gelince, paketin üstündeki yüzüne gelince, kahkahayı basıyor. Gerçekten. Bütün sokak dönüp bakıyor.', 'riza_anlat'],
@@ -164,7 +220,7 @@ export const bolum4 = {
       choices: [
         { t: '“Teşekkür ederim Kerem. Bunu unutmam.” Sadece dinle.', to: 'd4b', set: 'kerem_dinle', guven: { kerem: +1 } },
         { t: '“Kerem, şirket alan adı turuncu bir logoyla mı başlıyor?”', to: 'd4b', set: 'kerem_sor', guven: { kerem: -1 } },
-        { t: '“Kerem, bu gece dükkânın önünden geçer misin? Güzergâhında değil ama. Bir kere.”', to: 'd4b', set: 'kerem_gec', guven: { kerem: +2 } }] },
+        { t: '“Kerem, bu gece dükkânın önünden geçer misin? Güzergâhında değil ama. Bir kere.”', to: 'd4b', set: 'kerem_gec', guven: { kerem: +2 }, adim: 'd4_yan.kerem' }] },
 
     d4b: { set: 'kafe', on: ['kerem', 'melis'], lines: [
       [N, 'Kerem başını sallıyor. Bir şey söylemiyor. Kaskeyi başına geçiriyor. Kapıda duruyor. “Tost” diyor. “Bir tane. Tam fiyat.” Makine yok. Tava tost ya da kokoreç ızgarası ya da hiçbiri. Kerem ne olursa yiyor. Tam fiyat ödüyor.', 'kerem_dinle'],
@@ -176,8 +232,35 @@ export const bolum4 = {
       [N, 'Rıza Dayı makineye bakıyor. Eğiliyor, kokluyor. Fişe takıyor. Makine ısınıyor. Rıza Dayı kaşar koyuyor, ekmek koyuyor, kapatıyor. Dört dakika. Açıyor. Tost. Bir ısırık alıyor.'],
       ['riza', 'Kaşarı tanımıyor. Ama öğrenir. Makineler de insanlar gibi. Öğrenir.'],
       [N, 'Gece. Dükkânı temizliyorsun. Yarın sabah dokuzda denetim. Her köşeyi, her rafı, buzdolabının arkasını, tezgâhın altını. Fare yok. Hiçbir yerde yok. Sabaha karşı ikide kepengi indiriyorsun.']],
+      next: 'g4ara' },
+
+    // Mini oyun (ara): denetimden önce gece temizlik.
+    g4ara: { set: 'kafe', mood: 'gece', lines: [
+      [N, 'Gece biri geçiyor. Rıza Dayı gitti. Paspas kovası yanında, bez elinde. Fotoğraflı bir fare ihbarı. Bu dükkânda fare yok. Olmamalı.'],
+      [N, 'Sabah dokuzda denetim. Her yere bak. Bir fare değilse bile, fareyi kimin getirdiğine dair bir şey.']],
+      ipucu: 'Bir ihbarı uyduran, izini en karanlık yere bırakır. Bir delik ise hep yeni sıvanın yanında açılır.',
+      oyun: { tur: 'ara', soru: 'Denetimden önce dükkânı tara.', gerek: 2, hak: 2,
+        noktalar: [
+          { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Tezgâhın altında bir fare kapanı. Yepyeni, plastik, turuncu. Sizin değil. İçinde fare yok, peynir var. Kaşar bile değil.' },
+          { yer: 'duvar', ad: 'Tuğla duvar', t: 'İki tuğlanın arasında yeni açılmış bir delik. Yanında taze sıva tozu. Fare deliği gibi. Fare yok.' },
+          { yer: 'menu', ad: 'Menü tahtası', bos: true, t: 'Tahtada “Avokadolu tost” yazısının üstü çizilmiş. Altında Rıza Dayı’nın el yazısı: “Yok.”' },
+          { yer: 'tablo', ad: 'Küçük tablo', bos: true, t: 'Tabloda 1984, dükkânın açılışı. Genç bir Rıza, bıyıklı, makineye sarılmış. Makine de genç.' },
+          { yer: 'fanus', ad: 'Pasta fanusu', bos: true, t: 'Fanusun altında Sevgül Teyze’nin unuttuğu bir poğaça. Üç günlük. Fare olsa bile bunu yemez.' },
+          { yer: 'tabure', ad: 'Bar taburesi', bos: true, t: 'Taburede Rıza Dayı’nın şekli kalmış. Kırk yıl aynı yere oturan bir adamın izi.' }],
+        sonucMetni: { tamam: 'Kapanı bir poşete koyuyorsun, deliğin fotoğrafını çekiyorsun. Saat iki.', eksik: 'Saat iki. Dükkân tertemiz. Tezgâhın altına bakmadın.' } },
+      choices: [
+        { t: 'Dükkânda bir tuzak buldun.', to: 'g4ara_iyi', sonuc: 'tamam', set: 'g4_tuzak', adim: 'd4_teklif.tuzak' },
+        { t: 'Dükkânı temizledin ama bir şey bulamadın.', to: 'g4ara_kotu', set: 'g4_temiz_ama' }] },
+
+    g4ara_iyi: { set: 'kafe', mood: 'gece', lines: [
+      [N, 'Poşetin içinde turuncu kapan. Turuncu. Yirminci katın rengi. Bir tesadüf olabilir. Turuncu bir tesadüf.'],
+      [N, 'Kepengin dışında bir ayak sesi. Durup bekliyorsun. Ayak sesi de duruyor.']],
       next: 'd4c' },
 
+    g4ara_kotu: { set: 'kafe', mood: 'gece', lines: [
+      [N, 'Paspası son kez geçiriyorsun. Dükkân parlıyor. Kırk yıldır hiç bu kadar parlamamıştı.'],
+      [N, 'Tezgâhın altında bir şey tıkırdıyor mu? Yorgunsun. Duymuyorsun. Kepengi indiriyorsun.']],
+      next: 'd4c' },
     d4c: { set: 'sokak', mood: 'gece', on: ['kerem'], lines: [
       [N, 'Gece iki. Kepengi indiriyorsun. Kaldırımda biri. Kerem. Üniforması yok. Kot pantolon, bir hırka. Elinde iki bardak çay, gece açık olan tek çay ocağından. Bir sivil zabıta.'],
       ['kerem', 'Fare bulamadın değil mi? Ben de bulamadım. Sabaha kadar aradım dedim kendime, sen de aramışsındır.'],
@@ -203,6 +286,8 @@ export const bolum4 = {
       [N, 'Rıza Dayı’yı arıyorsun. Gece ikide. Açıyor, uykulu.'],
       ['riza', 'Arka kapının anahtarı mı? Bende bir tane, sende bir tane. Bir de kırk yıldır ev sahibinde. Hikmet’te. Kontratta yazar. Mal sahibinin yedek anahtarı. Neden sordun? Gece ikide?'],
       [N, 'Hikmet Bey. Ve Hikmet Bey’in yeğeni Ozan. Ve Ozan’ın yaka kartında turuncu bir logo.'],
+      [N, 'Cebinde turuncu plastik bir fare kapanı. Tezgâhın altından çıktı. Fare yok, kapan var. Turuncu.', 'g4_tuzak'],
+      [N, 'Dükkânı tertemiz bıraktın. Ama tezgâhın altına bir kere bile eğilmedin. Şimdi aklın orada.', 'g4_temiz_ama'],
       [N, 'Sabah dokuzda denetim. Bir zabıta, bir tarım müdürlüğü, bir fotoğraflı ihbar. Ve gece ikide arka kapının önünde motoru çalışan bir araba.'],
       [N, 'Ayakkabılarını giyiyorsun. Gece ikide. Feriköy’e gidiyorsun.']],
       gelecek: 'Gece yarısı dükkânın arka kapısında beklemek mi, sabah dokuzda denetimde bir fareyle yüz yüze gelmek mi; bu dükkânın kaderi bir pet shop fişinde yazılı olabilir.' }
