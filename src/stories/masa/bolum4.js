@@ -1,474 +1,313 @@
 import { N } from '../_ortak.js';
 
-// Yüzüğü Martı Kaptı · Sezon uzatması · Bölüm 4: "Ada Vapuru"
-// Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
-// Düğünden sonraki ilk pazartesi: Madde 3'ün günü. Nermin Teyze sabah yedide kapıda, valizle. Kabataş iskelesi,
-// Büyükada vapuru, vapurda "Sıra 7" oturma planı, güvertede olgun ve medeni ayrılık, gizli fotoğrafçının ikinci karesi.
-// Bölüm Büyükada iskelesinde biter: balayı süiti oyuncuyla Deniz'in adına tutulmuştur ve rakip çöpçatan Şükran Hanım
-// arkadaki vapurdan iner.
-//
-// Mekânlar: apartman (oyuncunun apartmanı, sabah), iskele (Kabataş iskelesi sabah, 'bahce' ışığı; Büyükada iskelesi),
-//   vapur (vapurun salonu), vapur_guverte (açık güverte, 'bahce' ışığı).
-// YENİ KARAKTERLER (index.js cast): bora (damat), saadet (Deniz'in annesi), sukran (Şükran Hanım, rakip çöpçatan; yalnızca
-//   son düğümde görünür).
-// Önceki bölümlerden okunan bayraklar: acik_soz, saka, sonra, sahit, ceren_sahit, foto_cuzdan, foto_geri, kahve_sozu,
-//   belki, ozur, koz, ezgi_gunu, madde_ask, madde_el, reddetti, kina_deniz, kina_toprak, defter_yazdi, necdet.
-// Bu bölümün bayrakları:
-//   valiz_teyze / gelmiyorum / ezgi_aradi        kapıdaki teyzeye cevap
-//   iz_sur / teyze_suphe / foto_guzel            gizli fotoğrafa tepki (iz_sur: 5. bölüm okur)
-//   mektup_ac / mektup_vapur / mektup_geri       Deniz'in ayrılık mektubu
-//   kahve_iskele / kahve_sonra / kahve_saadet    Toprak'ın kâğıt bardak kahvesi
-//   saadet_sohbet / saadet_foto / sira_degis     vapurda Saadet Hanım
-//   bora_sor / telefona_bak / ezgiye_guven       Bora'nın telefonu (5. bölüm okur: Bora'nın sırrı)
-//   suphe_toprak / suphe_ceren / suphe_yok       teyzenin şüpheli listesine ilk ad (5. bölüm okur)
-//   yeniden_tanis / madde3_bozuk / ayrildik      Madde 3, güvertede (5. bölüm ve sonrası okur)
-//   yuva_toprak / yuva_deniz / yuva_sir          martının yuvası (gazinonun bacası) kimle paylaşıldı (6. bölüm okur)
-//   yukari_kos / toprak_sor / asagida_kal        gizli fotoğrafçının ikinci karesi (yukari_kos ve toprak_sor: delil ust_guverte)
+// Yüzüğü Martı Kaptı · Bölüm 4: "Ada Vapuru"
+// 2026-12 yeniden yazım. Kanon ve karar omurgası: docs/MASA_KANON.md
+// Pazartesi sabahı Nermin Teyze kapıda, valiz hazır. Aile grubuna "Martı Hesabı" katılır. Kabataş'ta Deniz (zarfı 3. bölümdeki
+// cevabına göre değişir), iki kahveli Toprak, davetsiz Saadet Hanım. Vapurda Bora'nın sırrı (işten çıkarılmış), üst güverteden
+// gelen ikinci gizli fotoğraf, Toprak'ın karesinde martının yuvası. Büyükada'da "Balayı Çifti" tabelası ve rakip çöpçatan Şükran Hanım.
+// Mekânlar: apartman (oyuncunun evi), iskele (Kabataş, Büyükada), vapur, vapur_guverte, sokak (Büyükada).
+// Okunan önceki bayraklar: k3_teyze_*, k3_soz_*, k2_kina_*, k1_yalan_evet, kahve_sozu, ayakkabi_yalniz yok.
+// Büyük kararlar: k4_bora_soyle / k4_bora_sakla (p3), k4_guverte_kos / k4_guverte_kal (p4).
+// Delil: ust_guverte (iki yolda da: koşarsan kendin görürsün, kalırsan Toprak anlatır).
+// Mini oyunlar: m4grup aile grubu (sohbet) · m4kanit Kabataş turnikesi (kanıt).
 
 export const cast = {};
 
-// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış p4soguk (Büyükada iskelesinde tabela, yeşil şemsiye); görev m4_ada, yan m4_yan.
-//   p2 bölündü (ilk kısım p2’de) -> m4ezgi (sohbet): taksiden Ezgi yazıyor (“Bora bu sabah üç kere telefonunu kapattı”) -> m4ezgi_iyi /
-//     m4ezgi_kotu -> p2k; m4_ezgi_sor / _mektup / _saka p2k’de Ezgi’nin ağzından.
-//   p3 bölündü (kahve satırları p3’te) -> m4kanit (kanıt): turnikede Deniz’in bileti yok, görevliye kefil göster (teyzenin çantasındaki
-//     yedek bilet her yolda doğru) -> m4kanit_iyi / m4kanit_kotu -> p3v; m4_deniz_bindi / m4_deniz_atladi p4’te Deniz.
-//   p4b süreli karar (8 sn, varsayılan asagida_kal: delil yok).
-//   p4c -> m4ara (ara, iskele plakası): Büyükada’da Deniz’in düşürdükleri (pusula, kalem, kayık) -> m4ara_iyi / m4ara_kotu -> p4d;
-//     m4_pusula_bulundu / m4_pusula_kayip p5’te Deniz. Bayraklar bölüm içinde kalır.
-
-const G = 'bahce'; // gündüz ışığı
-
 export const bolum4 = {
-  start: 'p4soguk',
+  start: 'm4soguk',
   onceki: [
-    ['Martı yüzük kutusunu kaptı. Nikâh yüzüksüz kıyıldı: “Kanunen evet.”'],
-    ['Deniz’e “bitmedim” dedin.', 'acik_soz'],
-    ['Deniz’e bir dans borçlu olduğunu söyledin. Cezai şart.', 'saka'],
-    ['Deniz: “Madde 4’ü yüzükler bulununca okuyacağım.”'],
-    ['Gece aile grubuna bilinmeyen bir numaradan bir fotoğraf düştü.']],
+    ['Nikâhta martı yüzük kutusunu yine kaptı. Nikâh yüzüksüz kıyıldı.'],
+    ['Düğün sabahı teyzenden özür diledin.', 'k3_teyze_ozur'],
+    ['Teyzene kendi yüzük oyununu hatırlattın.', 'k3_teyze_koz'],
+    ['Teyzenle konuşmayı düğünden sonraya bıraktın.', 'k3_teyze_ertele'],
+    ['Deniz’e “Sözleşme bitti ama ben bitmedim” dedin.', 'k3_soz_devam'],
+    ['Deniz’den cezai şart olarak bir dans istedin. Ayağına iki kere bastı.', 'k3_soz_saka'],
+    ['Deniz’e sözleşmenin bittiğini söyledin: pazartesi ayrılık.', 'k3_soz_bitir']],
   gorevler: [
-    { id: 'm4_ada', ad: 'Balayına herkes gidiyor', alt: 'Bugün Madde 3’ün günü. Ama teyzen bir vapur, bir ada ve bir oturma planı ayarlamış. Bir de biri fotoğraf çekiyor.',
-      adimlar: [{ id: 'valiz', ad: 'Teyzenin valizine cevap ver' }, { id: 'iz', ad: 'Fotoğrafçı için karar ver' }, { id: 'ezgi', ad: 'Ezgi’nin sorusuna cevap ver' },
-        { id: 'mektup', ad: 'Deniz’in zarfına karar ver' }, { id: 'bilet', ad: 'Deniz’i vapura bindir' }, { id: 'madde', ad: 'Güvertede Madde 3’ü konuş' },
-        { id: 'guverte', ad: 'Üst güverteye bak' }], gerek: 4,
-      odul: { not: 'Vapurun kaptanı inerken Nermin Teyze’ye kızının telefonunu verdi. Teyzen defterine bir yıldız koydu.' } },
-    { id: 'm4_yan', ad: 'Herkesin bir mektubu var', yan: true, alt: 'Bir zarf, bir telefon, bir liste. Pazartesi herkes bir şey taşıyor.',
-      adimlar: [{ id: 'kahve', ad: 'Toprak’ın kahvesine karar ver' }, { id: 'bora', ad: 'Bora’nın telefonuna karar ver' }, { id: 'suphe', ad: 'Teyzenin listesine bir şey yaz' },
-        { id: 'pusula', ad: 'Deniz’in pusulasını bul' }, { id: 'yuva', ad: 'Yuvanın karesine karar ver' }], gerek: 3,
-      odul: { not: 'Deniz akşam dokuzda bir peçete fotoğrafı yolladı. Bu sefer kayık değil, pusula çizmiş. İğnesi sana dönük.' } }],
+    { id: 'm4_ada', ad: 'Adaya sağ salim', alt: 'Teyzen herkesi bir adaya topladı. Aile grubunda adı olmayan biri fotoğraf atıyor.',
+      adimlar: [{ id: 'grup', ad: 'Aile grubunu yatıştır' }, { id: 'bilet', ad: 'Deniz’i vapura bindir' }, { id: 'bora', ad: 'Bora’yı dinle' },
+        { id: 'guverte', ad: 'Fotoğrafın nereden çekildiğini bul' }], gerek: 3,
+      odul: { guven: { deniz: +1 }, not: 'Deniz bunu beğendi · ipucu: gizli fotoğrafların hepsinde aynı köşede aynı ışık var. Bak.' } }],
   nodes: {
-    p4soguk: { set: 'iskele', mood: G, soguk: true, lines: [
-      [N, 'Sabah on bir. Bir ada iskelesi, martılar, bisiklet zilleri.'],
-      [N, 'Beyaz ceketli bir adamın elinde bir tabela. Altın harflerle “Balayı Çifti.” Altında senin adın.'],
-      [N, 'Tahta iskeleden açık yeşil, dantel kenarlı bir şemsiye iniyor.'],
-      [N, 'Bundan önce bir pazartesi sabahı var. Altıyı kırk geçe, üç kısa vuruş.']],
+    m4soguk: { set: 'iskele', mood: 'bahce', soguk: true, lines: [
+      [N, 'Büyükada iskelesinde bir otel görevlisi elinde tabela tutuyor. Tabelada iki ad yazıyor; biri senin, biri Deniz’in. Altında: “Balayı Çifti.”'],
+      [N, 'İskelenin ucunda açık yeşil, dantel bir şemsiye açılıyor.'],
+      [N, 'Şemsiyenin altından biri, sana değil teyzene, “Bu ada iki çöpçatana küçük gelir” diyor.']],
       next: 'p0' },
 
-    p0: { set: 'apartman', bolum: 'Bölüm 4 · Ada Vapuru', on: ['nermin'], lines: [
-      [N, 'Pazartesi sabahı, altıyı kırk geçe kapın çalıyor. Bugün Madde 3’ün günü: Deniz’le olgun ve medeni ayrılık.'],
-      [N, 'Dün düğündü. Yüzükleri bir martı kaptı, nikâh yüzüksüz kıyıldı. Gece de aile grubuna bilinmeyen bir numaradan gizli bir fotoğraf düştü.'],
-      [N, 'Kapı üç kere çalıyor, kısa kısa, mors alfabesi gibi. Bu apartmanda kapıyı böyle çalan biri yok. Çünkü o kişi bu apartmanda oturmuyor.'],
-      [N, 'Deliğe bakıyorsun: yalnızca bir topuz. Sahibi deliğe fazla yakın, belki içinden bakmaya çalışıyor.'],
-      [N, 'Açıyorsun. Nermin Teyze eşikte: bir elinde simit poşeti, öbüründe çiçek desenli tekerlekli bir valiz. Valiz senin değil ama etiketinde senin adın var.'],
-      ['nermin', 'Günaydın yavrum. Uyandırmadım değil mi? Uyandırdım. Olsun. Vapur dokuzda. Kabataş. Simitler sıcak, çay sende.'],
-      [N, 'Seni beklemeden içeri giriyor. Mutfağın yerini biliyor; hiç gelmediği hâlde biliyor.'],
-      [N, 'Kapının önüne attığın ayakkabıları hizalıyor, çaydanlığı ocağa koyuyor. Ev artık onun komutasında.'],
-      ['nermin', 'Pasta güzel olmuştu, değil mi? Martı onu da yiyecekti. Görmedim sanma. Kremasına bir kere gagasını değdirdi. Ben her şeyi görürüm.'],
-      [N, 'Avucunda kınadan soluk bir gölge kalmış. Deniz’in küçük dairesi bu sabah pusula izi gibi.', 'kina_deniz'],
-      [N, 'Avucunda Toprak’ın ufuk çizgisi iyice solmuş ama hâlâ orada.', 'kina_toprak'],
-      ['nermin', 'Valizi ben hazırladım. Dün gece. Ezgi’nin anahtarıyla. Korkma, çekmecelerini karıştırmadım. Sadece iç çamaşırlarını katladım. Kötü katlamışsın.'],
-      [N, 'Valizi açıyor: iki mayo, bir hasır şapka, üç aşk romanı ve yakasında etiketi sallanan beyaz keten bir gömlek.'],
-      [N, 'Romanlardan birinde ayraç var: düğünün oturma planından kesilmiş bir şerit. Üstünde iki isim. Seninki ve Deniz’inki.'],
-      ['nermin', 'O gömleği ben aldım. Adada herkes beyaz giyer. Fotoğrafta güzel durur. Toprak oğlum da öyle dedi.'],
-      [N, 'Çaydanlık ötüyor. Teyzen iki bardak çıkarıyor, birine şeker atmıyor, öbürüne iki tane. Seninkinin hangisi olduğunu biliyor tabii.'],
-      ['nermin', 'Bak yavrum. Ben dün gece mikrofonda bir saat sustum. Kırk yılın en uzun saatiydi. Şimdi yeniden konuşuyorum ve sözümü kesme.'],
-      ['nermin', 'Sözleşmenizi okudum. Bütün aile okudu. Perdede. Bugün bitiyor. Biliyorum. Ama ben yenisini yazdım.'],
-      [N, 'Çantasından bir düğün peçetesi çıkarıyor. Süslü el yazısıyla tek satır: “Madde 1: Balayına herkes gidiyor.” İmza yeri yok. Teyzen imza istemez, tebliğ eder.'],
-      [N, 'Ne alaka, balayı gelinle damadın değil mi? Teyzene göre değil. Kapının önünde valiz duruyor. Ne diyorsun?']],
-      ipucu: 'Teyzen sana sormadan valiz hazırladı. Ona ne kadar direnirsen, o kadar inatla çeker.',
+    p0: { set: 'apartman', bolum: 'Bölüm 4 · Ada Vapuru', on: ['nermin'], soru: 'Teyzenin hazırladığı valizi alacak mısın?', lines: [
+      [N, 'Pazartesi sabahı, altıyı kırk geçe. Kapın çalınmıyor, açılıyor. Nermin Teyze’de yedek anahtarın varmış; bunu da şimdi öğreniyorsun.'],
+      [N, 'Teyzen elinde senin valizinle duruyor. Hazırlamış: beyaz keten gömlek, güneş kremi, üç aşk romanı.'],
+      ['nermin', 'Özür diledin ya, ben de affettim. Affettiğim insanın valizini ben hazırlarım.', 'k3_teyze_ozur'],
+      ['nermin', 'Martıyı hesaba katmamıştım, haklısın. Bu sefer kattım. Vapurda simit yasak.', 'k3_teyze_koz'],
+      ['nermin', 'Hani düğünden sonra konuşacaktık? Konuşuyoruz. Vapurda. Üç saat yol var, kaçacak yerin yok.', 'k3_teyze_ertele'],
+      [N, 'Valizin üstünde yeni bir peçete: “Madde 1: Balayına herkes gidiyor. N.”'],
+      ['nermin', 'Deniz’le aranızda ne var, bilmiyorum. Kimse bilmiyor galiba, siz de dahil. Bir adada bir haftada öğrenirsiniz.']],
+      ipucu: 'Teyzen bu valizi senin için değil, bir hikâye için hazırladı. Ama hikâye senin.',
       choices: [
-        { t: 'Valizi kapat: “Simitler soğumasın teyze. Gidiyoruz.”', to: 'p1', set: 'valiz_teyze', adim: 'm4_ada.valiz', guven: { nermin: +1 }, toast: 'Nermin Teyze ellerini çırptı.' },
-        { t: '“Gelmiyorum teyze. Bugün ayrılık günü. Evde ağlayacağım.”', to: 'p1', set: 'gelmiyorum', adim: 'm4_ada.valiz', guven: { nermin: -1 } },
-        { t: 'Telefonu al, Ezgi’yi ara: “Bunu biliyor muydun?”', to: 'p1', set: 'ezgi_aradi', adim: 'm4_ada.valiz', toast: 'Ezgi telefonu ilk çalışta açtı.' }] },
+        { t: 'Valizi al: “Peki teyze. Ama romanları çıkarıyorum.”', to: 'p0b', set: 'valiz_al', guven: { nermin: +1 } },
+        { t: '“Gelmiyorum teyze. Bu sefer gelmiyorum.”', to: 'p0b', set: 'valiz_ret', guven: { nermin: -1 } }] },
 
-    p1: { set: 'apartman', on: ['nermin'], lines: [
-      [N, 'Valizin fermuarını çekiyorsun. Teyzen bir simidi ikiye bölüp yarısını sana uzatıyor: “Yarım simit. Bu aile için şanslı sayı.” Simidin susamları parkeye dökülüyor.', 'valiz_teyze'],
-      [N, 'Teyzen çay bardağını bırakıyor. “Ağlayacaksan vapurda ağla” diyor, “deniz kenarında ağlamak daha ucuz. Gözyaşı tuzlu, deniz tuzlu, kimse fark etmez.” Valizi kapının önüne çekiyor.', 'gelmiyorum'],
-      [N, 'Ezgi ilk çalışta açıyor, uykulu ve öfkeli. “Biliyordum. Dün gece öğrendim. Annem balayı otelimizin yan odasını kendine tutmuş. Yan odayı! Duvar ortak!” Arkada Bora’nın horultusu.', 'ezgi_aradi'],
-      [N, 'Teyzen telefonu senin elinden nazikçe alıp kulağına götürüyor. “Kızım, duvar ortaksa kulak da ortak” diyor ve kapatıyor; sonra telefonu ekranı aşağı bakacak şekilde masaya koyuyor.', 'ezgi_aradi'],
-      [N, 'Telefon masada bir kez daha titriyor; Ezgi. Teyzen bakmıyor bile: “Balayına gidiyor diye beni engelleyecek değil ya. Engellemeyi ben öğrettim ona. Ben engellenmem.”', 'ezgi_aradi'],
-      [N, 'Karşı balkonda bir kadın halı silkeliyor, çatının kenarında bir martı sana bakıyor. Gözünü kaçırıyorsun. Dün geceden beri martılarla göz göze gelmek istemiyorsun.'],
-      [N, 'Teyzen telefonunu çıkarıp ekranı sana çeviriyor: aile grubu, gece yarısından beri üç yüz kırk mesaj, hepsi aynı fotoğrafın altında.'],
-      [N, 'Nikâh masası, pervazda martı, senin elinde kalem. Fotoğraf ne bir misafirin ne de Toprak’ın durduğu yerden çekilmiş; salonun sol köşesinden, perdelerin arasından.', 'sahit'],
-      [N, 'Masa 7, pervazda martı; sen nikâh masasına, Deniz’e bakıyorsun. Fotoğraf ne bir misafirin ne de Toprak’ın durduğu yerden çekilmiş; salonun sol köşesinden, perdelerin arasından.', 'ceren_sahit'],
-      ['nermin', 'Bunu kim attı, biliyor musun? Ben de bilmiyorum. Kırk yıldır bu grubu ben yönetiyorum. Herkesi ben ekledim. Bu numarayı ben eklemedim.'],
-      [N, 'Grubun üyeleri: iki yüz on dört isim. Halalar, dayılar, komşular, nişandaki börek garsonu. En altta adı olmayan bir numara, profil fotoğrafı martı.'],
-      [N, 'Martı yakından çekilmiş: sarı göz, gri tüy, gagada kırmızı benek. Bu kadar yakın çekmek için ya çok sabırlı olacaksın ya elinde simit olacak.'],
-      ['nermin', 'Bak, bu martı bizim martı mı? Bütün martılar birbirine benzer derler. Benzemez. Annem hepsini ayırt ederdi. Ben de ederim. Bu o değil. Bu daha genç.'],
-      ['nermin', 'Onu kim ekledi diye baktım. Grup bilgisi diyor ki, kendisi katılmış. Davet bağlantısıyla. O bağlantıyı da ben düğün davetiyesinin arkasına bastırdım. Yani iki yüz kişi.'],
-      [N, 'Teyzen fotoğrafı büyütüyor ve parmaklarının arasında önce senin yüzün, sonra Deniz’in eli, sonra martının sarı gözü büyüyor. Fotoğraf iyi, çok iyi; birisi doğru anı sabırla beklemiş.'],
-      [N, 'Altındaki tek cümle hâlâ orada: “Pazartesi görüşürüz.” Sonra bu sabah altıyı on geçe bir mesaj daha gelmiş: “Dokuz vapuru. Arka taraf.”'],
-      ['nermin', 'Biri benim işimi yapıyor yavrum. Benden iyi yapıyor. Bunu kabul edemem. Bu fotoğrafçıyı bulacağız.'],
-      [N, 'Teyzenin sesi ilk kez biraz titriyor; kızgınlıktan değil. Bir yarışma jürisinin, sahnede kendinden daha iyi bir yarışmacı gördüğündeki titremesi bu. Sen ne yapacaksın?']],
-      ipucu: 'Bu fotoğrafların sahibi yakında. Onu aramaya karar verirsen, her karede bir iz göreceksin.',
-      choices: [
-        { t: '“Bulacağım teyze. Kim olduğunu ben bulacağım.”', to: 'p2', set: 'iz_sur', adim: 'm4_ada.iz', guven: { nermin: +1 } },
-        { t: 'Teyzenin gözlerinin içine bak: “Sen olmayasın teyze?”', to: 'p2', set: 'teyze_suphe', adim: 'm4_ada.iz', toast: 'Nermin Teyze bir an konuşamadı.' },
-        { t: '“Kim çekiyorsa iyi çekiyor. Bırak çeksin.”', to: 'p2', set: 'foto_guzel', adim: 'm4_ada.iz', guven: { toprak: +1 } }] },
+    p0b: { set: 'apartman', on: ['nermin'], lines: [
+      [N, 'Romanları çıkarıyorsun; teyzen birini geri koyuyor. Aşk romanı değil bu; haritalı, eski bir ada rehberi.', 'valiz_al'],
+      [N, 'Teyzen hiçbir şey demeden telefonunu çıkarıp hoparlöre alıyor. Ezgi’nin uykulu sesi: “Gelmezsen ben de gitmem. Bir hafta, bir adada, yalnız Bora’yla mı? Olmaz.”', 'valiz_ret'],
+      [N, 'İç çekip valizi alıyorsun. Teyzen başarısını belli etmemeye çalışıyor; beceremiyor.', 'valiz_ret'],
+      [N, 'Taksiye binerken telefonun titriyor. Aile grubu iki yüz on dört kişi olmuş. Gece biri katılmış: adı yok, yalnızca bir nokta. Profil fotoğrafı genç bir martı.'],
+      [N, 'Martı Hesabı tek bir mesaj atmış: “Dokuz vapuru. Arka taraf.”']],
+      next: 'm4grup' },
 
-    p2: { set: 'iskele', mood: G, on: ['deniz', 'ezgi', 'bora'], lines: [
-      [N, 'Teyzen sana uzun uzun bakıp çantasından defteri çıkarıyor ve yeni bir sayfa açıyor. Başına tek kelime yazıyor, “Fotoğrafçı”, altına da senin adını: “Dedektifimiz.”', 'iz_sur'],
-      [N, 'Teyzen önce kızarıyor, sonra çay bardağı elinde gülmeye başlıyor. “Ben olsam imzamı atardım yavrum. Ben hiçbir şeyi isimsiz yapmam. Hem bu kadar iyi fotoğraf çekemem; elim titrer.”', 'teyze_suphe'],
-      [N, 'Teyzen kaşlarını kaldırıyor: “Senin gibiler hep böyle der. Fotoğraf iyiyse sahibine bakmazlar; sonra bir gün o fotoğrafların hepsi bir perdeye yansır.” Kına gecesini hatırlatıyor ve haklı.', 'foto_guzel'],
-      [N, 'Taksi kapının önünde. Teyzen ön koltuğa oturup şoföre yolu anlatmaya başlıyor; şoför yolu bildiğini söylemekten vazgeçiyor.']],
-      next: 'm4ezgi' },
-
-    // Mini oyun (sohbet): taksiden Ezgi yazıyor.
-    m4ezgi: { set: 'sokak', mood: G, on: [], lines: [
-      [N, 'Arka koltukta valiz dizinde. Telefonun titriyor: Ezgi. Kabataş’a giden öbür taksiden.']],
-      ipucu: 'Ezgi bir şey seziyor ama soramıyor. Ona ne dersen, vapurda Bora’ya öyle bakacak.',
-      oyun: { tur: 'sohbet', kim: 'ezgi', soru: 'Ezgi yazıyor.', akis: [
-        ['ezgi', 'annem seni de mi topladı'],
-        ['ezgi', 'bana gece yarısı “balayı herkesin” yazdı. ünlem yok. ünlemsiz annem tehlikeli'],
+    // Mini oyun (sohbet): aile grubu Martı Hesabı'nı tartışıyor.
+    m4grup: { set: 'apartman', lines: [
+      [N, 'Grup sabahın köründe uyanmış. Herkes aynı şeyi soruyor ve kimse cevabı bilmiyor.']],
+      ipucu: 'Bu grupta panik bulaşıcıdır. Bir kişi sakin kalırsa herkes sakinleşir.',
+      oyun: { tur: 'sohbet', kim: 'ezgi', baslik: 'Ezgi’nin Nişanı · Aile', grup: true, soru: 'Aile grubu yine yanıyor.', akis: [
+        ['nermin', 'Bu numara kimin? Kim ekledi bunu?'],
+        ['ezgi', 'davet bağlantısıyla girmiş anne. bağlantıyı herkese sen attın'],
+        ['nermin', 'Ben düğün için attım! Martı için değil!'],
         { secenek: [
-          { t: 'Valizimi bile hazırlamış.', y: 1, cevap: [['ezgi', 'iç çamaşırlarını katlamıştır. kötü katlamışsın demiştir']] },
-          { t: 'Gelmiyorum Ezgi.', y: 0, cevap: [['ezgi', 'geliyorsun. konumunu görüyorum. taksidesin']] },
-          { t: 'Senin balayın, sen bilirsin.', y: -1, cevap: [['ezgi', 'benim balayım değil artık. aile toplantısı']] }] },
-        ['ezgi', 'bir şey soracağım. bora bu sabah üç kere telefonunu kapattı. sen bir şey biliyor musun'],
+          { t: 'Belki bir misafirdir. Fotoğrafı güzel çekmiş.', y: 1, cevap: [['ezgi', 'güzel çekmiş evet'], ['ezgi', 'nikâh masası. martının kanadı. bayıldım']] },
+          { t: 'Grubu kapatın, bitsin.', y: -1, cevap: [['nermin', 'Kırk yıllık aileyi kapatamam yavrum.']] },
+          { t: 'Dokuz vapurunda bakarız.', y: 0, cevap: [['ezgi', 'dokuz vapuru. arka taraf. dedektif gibiyiz']] }] },
+        ['deniz', 'günaydın. vapurdayım. yani iskeledeyim. yani yoldayım'],
         { secenek: [
-          { t: 'Bilmiyorum. Ama ona sor.', y: 1, sonuc: 'sor', cevap: [['ezgi', 'soracağım. adada. aynanın karşısında']] },
-          { t: 'Pazartesi herkesin bir mektubu var Ezgi.', y: 0, sonuc: 'mektup', cevap: [['ezgi', 'bu ne demek. kuzenim beni bilmeceyle mi avutuyor']] },
-          { t: 'Balayında telefona kim bakar?', y: -1, sonuc: 'saka', cevap: [['ezgi', 'haklısın. bakmam. bakmıyorum. şu an bakıyorum ama']] }] },
-        ['ezgi', 'kabataşta görüşürüz. şapkamı tanırsın. kocaman']],
-        sonucMetni: { sor: 'Ezgi bir şapka emojisi atıyor. Sonra bir tane daha, daha büyük olsun diye.', mektup: 'Ezgi üç nokta yazıyor, siliyor, yine yazıyor.', saka: 'Ezgi “haha” yazıyor. Tek “ha” eksik.' } },
+          { t: 'Biletin yanında mı?', y: 1, cevap: [['deniz', 'bilet'], ['deniz', 'bir dakika']] },
+          { t: 'Günaydın.', y: 0, cevap: [['deniz', 'günaydın. bir kere daha yazdım. pardon']] }] }],
+      sonucMetni: { iyi: 'Grup biraz sakinleşiyor. Teyzen bir kalp atıyor, sonra bir martı, sonra kendi mesajını siliyor.', orta: 'Grup akmaya devam ediyor. Bir dayı sabah çiçeği atıyor.', kotu: 'Grubu sessize alıyorsun. Martı Hesabı bir şey daha yazmıyor.' } },
       choices: [
-        { t: 'Ezgi’ye Bora’yla konuşmasını söyledin.', to: 'm4ezgi_iyi', sonuc: 'sor', set: 'm4_ezgi_sor', adim: 'm4_ada.ezgi' },
-        { t: 'Ezgi’ye bir bilmece bıraktın.', to: 'm4ezgi_iyi', sonuc: 'mektup', set: 'm4_ezgi_mektup', adim: 'm4_ada.ezgi' },
-        { t: 'Ezgi’nin sorusunu geçiştirdin.', to: 'm4ezgi_kotu', set: 'm4_ezgi_saka' }] },
+        { t: 'Aile grubunu yatıştırdın.', to: 'p1', sonuc: 'iyi', set: 'grup_sakin', adim: 'm4_ada.grup', guven: { nermin: +1 } },
+        { t: 'Grubu sessize aldın.', to: 'p1', set: 'grup_sessiz' }] },
 
-    m4ezgi_iyi: { set: 'sokak', mood: G, on: ['nermin'], lines: [
-      [N, 'Teyzen dikiz aynasından sana bakıyor. Arka koltukta telefona eğilmiş bir yeğen, ön koltukta her şeyi gören bir teyze.'],
-      ['nermin', 'Ezgi mi? Yazışıyorsunuz. Ben karışmam. Ne yazdı? Söyleme. Söyle.']],
-      next: 'p2k' },
-
-    m4ezgi_kotu: { set: 'sokak', mood: G, on: ['nermin'], lines: [
-      [N, 'Telefonu cebine koyuyorsun. Teyzen dikiz aynasından bakıyor, bir şey görmemiş gibi yapıyor.'],
-      ['nermin', 'Kızım sana bir şey sordu, sen güldün. Biliyorum. Annesiyim. Güldüğün sesi buradan duydum.']],
-      next: 'p2k' },
-
-    p2k: { set: 'iskele', mood: G, on: ['deniz', 'ezgi', 'bora'], lines: [
-      [N, 'Dokuza on var, Kabataş. Turnikelerde kuyruk, kâğıt bardaklarda buhar, simitçide kırk simit. Martılar saçakta sıraya girmiş; onların da bileti var sanki.'],
-      [N, 'Beyaz, eski, bacası siyah ada vapuru iskeleye yanaşmış; halatlar gerilip gevşiyor. Bir görevli tahta iskeleyi yerine itiyor ve tahta iskelenin taşına çarpıp ses veriyor.'],
-      [N, 'Ezgi ile Bora kuyruğun başında. Ezgi’de hasır şapka, kocaman güneş gözlüğü. Bora iki valiz taşıyor: biri Ezgi’nin, öbürü de Ezgi’nin.'],
-      [N, 'Ezgi’nin parmağında dün gecenin peçete yüzüğü duruyor; bir gecede yumuşamış, kenarları tüylenmiş, ama çıkarmamış.'],
-      [N, 'Nermin Teyze turnikelerin önünde, elinde yelpaze gibi açtığı biletlerle duruyor ve her gelene biletini kendi eliyle veriyor. Bir öğretmenin karne dağıtışı gibi; biraz gururlu, biraz tehditkâr.'],
-      [N, 'Seninkini uzatıyor; biletin üstünde teyzenin el yazısıyla “Şahit” yazıyor, altında senin adın. Teyzen biletleri nikâhtan önce bastırmış; masanın öbür ucuna kimin oturacağını o zamandan bilmiş.', 'sahit'],
-      [N, 'Seninkini uzatıyor. Biletin üstünde teyzenin yazısıyla “Şahit” ve senin adın. Teyzen biletleri nikâhtan önce bastırmış; geri adım atmayı sevmez.', 'ceren_sahit'],
-      ['ezgi', 'Balayım bu. Benim balayım. Annem yan odada, kuzenim karşı odada, sağdıç bilmem nerede, fotoğrafçı lobide. Bu bir balayı değil, bir aile toplantısı.'],
-      ['bora', 'Güzel tarafından bak sevgilim. Bir şey kaybolursa arayacak çok kişi var.'],
-      [N, 'Bora’nın telefonu titriyor. Bakıyor, kapatıyor, cebine koyuyor, bir dakika sonra yine çıkarıyor. Ezgi görüyor, bir şey demiyor, şapkasının kenarını aşağı çekiyor.'],
-      ['ezgi', 'Gördün mü? Dördüncü. Sor dedin. Soracağım. Adada.', 'm4_ezgi_sor'],
-      ['ezgi', 'Herkesin bir mektubu varmış. Kuzenim bilmece soruyor, kocam telefon kapatıyor. Balayı işte.', 'm4_ezgi_mektup'],
-      ['ezgi', 'Balayında telefona kim bakar demiştin. Kocam bakıyor. Bak.', 'm4_ezgi_saka'],
-      [N, 'Kalabalıktan bir haritacı çıkıyor: mavi keten gömlek, sırt çantası, elinde katlı bir harita. Çorapları yine yeşil, ayakkabısının biri dünden beri ıslak, her adımda gıcırdıyor.'],
-      [N, 'Kulağının arkasına bir kurşun kalem sıkıştırmış, gömleğinin cebinden otelden, kafeden, bir yerlerden toplanmış bir peçete destesinin köşesi görünüyor. Deniz artık yanında peçete taşımadan hiçbir yere gitmiyor.'],
-      [N, 'Seni görünce adımları yavaşlıyor ve haritayı katlıyor; yanlış katlıyor, bir daha katlıyor.'],
-      [N, 'Yanına gelip aranızda bir aydır hep bıraktığı o bir adımlık mesafeyi bırakıyor; bugün o mesafeyi ölçüyor gibi. Ayakkabısının ucuyla iskelenin taşındaki bir çizgiye dokunuyor.'],
-      ['deniz', 'Günaydın. Pazartesi. Biliyorum. Ben de biliyorum.'],
-      ['deniz', 'Dün gece söylediğin şeyi düşündüm. Bitmedim demiştin. Bütün gece bunu düşündüm. Bir haritacı için kötü bir cümle; nerede bittiğini bilmediğin bir sınır.', 'acik_soz'],
-      ['deniz', 'Cezai şart. Bir dans. Bütün gece ödemeyi düşündüm. Islak ayakkabıyla değil ama.', 'saka'],
-      ['deniz', 'Sonra konuşuruz demiştin. Sonra oldu. Bugün pazartesi.', 'sonra'],
-      [N, 'Sırt çantasının ön gözünden beyaz, düz bir zarf çıkarıyor; üstünde haritacı harfleriyle tek kelime: “Ayrılık.” Zarfın kenarı ıslak, bir köşesinden peçete dokusu görünüyor.'],
-      ['deniz', 'Madde 3. Olgun ve medeni bir ayrılık. Bir konuşma hazırladım. Kartlara yazmadım, mektuba yazdım. Kart kaybolur. Mektup... o da kaybolur aslında. Ama zarfın içinde daha zor kaybolur.'],
-      [N, 'Zarfı uzatıyor ve ellerinin titremediğini görüyorsun; titremesin diye bütün gücüyle tutuyor. Simitçi “Taze simit” diye bağırıyor, martılardan biri saçaktan iniyor; zarfla ne yapacaksın?']],
-      ipucu: 'Bu zarfın içinde bir ayrılık var. Ne zaman açtığın, nasıl okuyacağını değiştirecek.',
+    p1: { set: 'iskele', on: ['ezgi', 'bora'], soru: 'Ezgi’ye ne diyeceksin?', lines: [
+      [N, 'Kabataş iskelesi sabahın sekizinde martı, simit ve egzoz kokuyor. Ezgi taksiden iniyor; güneş gözlüğü takmış ama gözlüğün altından uykusuzluğu belli.'],
+      ['ezgi', 'Bora bu sabah üç kere telefonunu kapattı. Üç kere. Ben uyuyor sanıyordu. Kiminle konuşuyor bu adam sabahın altısında?'],
+      [N, 'Bora arkada, iki valizi birden taşıyor. Takım elbise giymiş; balayına takım elbiseyle gelen ilk damat.'],
+      ['ezgi', 'Annem “Ünlemsiz yazıyorsa tehlikelidir” der. Bora bugün bana üç mesaj attı. Üçü de ünlemsiz.'],
+      [N, 'Ezgi gözlüğünü indirip sana bakıyor. Bir şey biliyor musun diye soruyor; sormadan.']],
+      ipucu: 'Ezgi bir şey seziyor. Bildiğin bir şey yok; ama bir şeyler hissediyorsun.',
       choices: [
-        { t: 'Zarfı hemen aç ve oku', to: 'p2b', set: 'mektup_ac', adim: 'm4_ada.mektup', guven: { deniz: +1 } },
-        { t: 'Zarfı cebine koy: “Vapurda. Güvertede. Düzgünce.”', to: 'p2b', set: 'mektup_vapur', adim: 'm4_ada.mektup', toast: 'Deniz başını salladı. Bir kez.' },
-        { t: 'Zarfı açmadan geri ver: “Bunu ağzından duymak istiyorum.”', to: 'p2b', set: 'mektup_geri', adim: 'm4_ada.mektup', guven: { deniz: +1 } }] },
+        { t: '“Bilmiyorum. Ama vapurda ona sorarım.”', to: 'p1b', set: 'ezgi_sor', guven: { durust: +1 } },
+        { t: '“Balayı heyecanıdır. Erkekler öyle olur.”', to: 'p1b', set: 'ezgi_teselli' },
+        { t: '“Telefonunu denize at, bitsin.”', to: 'p1b', set: 'ezgi_saka', guven: { nermin: +1 } }] },
 
-    p2b: { set: 'iskele', mood: G, on: ['deniz', 'toprak', 'saadet'], lines: [
-      [N, 'Zarfı açıyorsun. Bir kâğıt, bir peçete. Kâğıtta tek satır: “Olgun ve medeni bir ayrılık için önce olgun ve medeni bir buluşma gerekir. Bu bizde hiç olmadı.” Peçetede yarım katlanmış bir kayık.', 'mektup_ac'],
-      [N, 'Deniz kâğıdı senin elinden, ters tarafından okuyor. “Daha uzundu” diyor, “gece üçte kısalttım. Gerisini kayığa sığdıramadım.”', 'mektup_ac'],
-      [N, 'Zarfı ceketinin iç cebine koyuyorsun. Deniz zarfın girdiği cebe, sonra kendi göğüs cebine bakıyor; ikinizin de iç cebinde artık bir kâğıt var, biri yazılmış, biri okunmamış.', 'mektup_vapur'],
-      [N, 'Zarfı geri uzatıyorsun. Deniz bir an zarfa, bir an sana bakıp zarfı ikiye katlıyor ve arka cebine sokuyor: “Ağzımdan. Ağzım kartsız çalışmaz ama; denerim.”', 'mektup_geri'],
-      [N, 'Turnikelerin öbür yanından bir deklanşör sesi geliyor, sonra bir tane daha. İskelede deklanşör sesi duyunca artık refleks olarak başını çeviriyorsun.'],
-      [N, 'Toprak; fötr başında, iki makine boynunda, sırtında bir çanta, bir elinde kapaklarından buhar çıkan iki kâğıt bardak kahve. Kahvenin kokusu simit kokusunu ikiye bölüyor.'],
-      [N, 'Gözlerinin altı hâlâ mor, ama gömleği bu sefer ütülü. Yakasında iskelenin rüzgârıyla kıpırdayan bir kolonya kokusu var: limon.'],
-      [N, 'Sırt çantasının yan cebinde on iki film kutusu. Bir haftalık balayına on iki rulo. Toprak bir şeyi kaçırmaktan korkan biri gibi hazırlanmış.'],
-      ['toprak', 'Günaydın. Teyzen beni balayı fotoğrafçısı olarak tuttu. Ücretini peşin ödedi. Bir de not iliştirdi. Okumayacağım. Tahmin edebiliyorsun.'],
-      ['toprak', 'Pazartesi. Sözleşmenin bittiği gün. Kahve sözünün de başladığı gün. Ben iki kahve aldım. Biri sade, biri sütlü. Hangisini içtiğini bilmiyorum. Kahve içerken seni hiç görmedim.', 'kahve_sozu'],
-      ['toprak', 'Belki demiştin. Belki için iki kahve aldım. Biri sade, biri sütlü. Belki ikisi de değil.', 'belki'],
-      ['toprak', 'Kahvenin biri benim için. Öbürü fazladan aldım. Fazla olan iyi, demiş biri dün gece. Bir masa daha kurulur.', '!kahve_sozu'],
-      [N, 'Ceketinin göğüs cebinden bir zarfın köşesi görünüyor; kına gecesinin fotoğrafı. Albüme koymamış, yanında taşıyor.', 'foto_geri'],
-      [N, 'Cüzdanında taşıdığın fotoğraf aklına geliyor; gümüşün içinde iki yüz, aynı anda. Toprak cüzdanına bakıyor ve bildiğini belli etmiyor.', 'foto_cuzdan'],
-      [N, 'Deniz kahveye, sonra kahvesiz kendi eline bakıyor. Haritasını açıp çok önemli bir şey arar gibi yapıyor; harita ters, ama bunu söyleyecek kadar zalim değilsin.'],
-      [N, 'Tam o sırada kalabalığın arasından gümüş saçlı, ufak tefek bir kadın beliriyor; boynunda zincirli gözlük, kolunda ağzından bir deste peçete taşan örgü bir çanta.'],
-      [N, 'Saadet Hanım, Deniz’in annesi. Teyzenin biletlerinde onun adı yoktu, ama elinde bir vapur jetonu var ve gülümsüyor.'],
-      ['saadet', 'Ben de geliyorum. Kimse beni davet etmedi, ben de kimseye sormadım. Elli sekiz yıldır bu şehirdeyim, adaya bir kere bile gitmedim. Bir balayı bahane.'],
-      ['deniz', 'Anne. Bu Ezgi’nin balayı.'],
-      ['saadet', 'Biliyorum oğlum. Ben de Ezgi’nin balayına gidiyorum. Kuğuları da getirdim. Otelin peçeteleri beyaz değilse ne yapacağız?'],
-      [N, 'Toprak’ın elindeki iki kahve hâlâ havada. Saadet Hanım önce bardaklara, sonra sana, sonra oğluna bakıyor, gözlüğünü takıp çıkarıyor; Toprak bardağın birini sana uzatıyor. Alacak mısın?']],
-      ipucu: 'Bir kahve bazen bir sözün ilk yudumudur. Bazen de yalnızca bir kahve. İskelede herkes elinin nereye gittiğine bakıyor.',
+    p1b: { set: 'iskele', on: ['ezgi'], lines: [
+      [N, 'Ezgi başını sallıyor. “Sor” diyor. “Sana söyler. Herkes sana söylüyor bu aralar; sende bir şey var.”', 'ezgi_sor'],
+      [N, 'Ezgi gözlüğünü yeniden takıyor. “Erkekler” diyor. “Tamam.” İnanmıyor ama bu sabah inanmak istiyor.', 'ezgi_teselli'],
+      [N, 'Ezgi gülüyor. “Annem duysa sevinir” diyor. “Bora’nın telefonu yok, Bora’nın sırrı yok.” Gülüşü çabuk bitiyor.', 'ezgi_saka'],
+      [N, 'Turnikelerin önünde Deniz bekliyor: mavi keten gömlek, ıslak ayakkabılar, kulağının arkasında bir kalem. Ayakkabılar neden ıslak, kimse sormuyor.']],
+      next: 'p2' },
+
+    p2: { set: 'iskele', on: ['deniz', 'toprak', 'saadet'], soru: 'Toprak’ın getirdiği kahveyi kime vereceksin?', lines: [
+      [N, 'Deniz sana beyaz bir zarf uzatıyor. Üstünde kendi yazısıyla tek kelime: “Ayrılık.” Madde 3 için hazırlamış.', 'k3_soz_bitir'],
+      [N, 'Deniz sana bir peçete kayık uzatıyor. İyi gün kayığı. Kanadında küçük harflerle: “Bitmedi.”', 'k3_soz_devam'],
+      [N, 'Deniz sana bir peçete uzatıyor. Üstünde: “Cezai şartın ikinci taksiti: adada bir dans daha.”', 'k3_soz_saka'],
+      [N, 'Toprak elinde iki kâğıt bardak kahveyle geliyor. Teyzen onu da tutmuş: balayı fotoğrafçısı, parası peşin ödenmiş.'],
+      [N, 'Arkasından, kimsenin çağırmadığı biri: Saadet Hanım. Kolunda örgü çantası, elinde kapaklı telefonu.'],
+      ['saadet', 'Elli sekiz yıldır bu şehirdeyim, adaya hiç gitmedim. Oğlum balayına gidiyormuş. Sahtesi de olsa ben de gelirim.'],
+      ['toprak', 'Bir kahve fazla aldım. Hesapta değildi. Ya da hesaptaydı.']],
+      ipucu: 'Bir kâğıt bardak kahve, bu iskelede üç kişiye üç ayrı şey söyler.',
       choices: [
-        { t: 'Kahveyi al: “Sade. Hep sadeydi.”', to: 'p3', set: 'kahve_iskele', adim: 'm4_yan.kahve', guven: { toprak: +1 } },
-        { t: '“Sözüm duruyor. Ama bu kahve değil, Toprak. Karada içeceğiz.”', to: 'p3', set: 'kahve_sonra', adim: 'm4_yan.kahve', guven: { deniz: +1 } },
-        { t: 'Kahveyi Saadet Hanım’a uzat: “Size, Saadet Hanım. Vapurda üşümeyin.”', to: 'p3', set: 'kahve_saadet', adim: 'm4_yan.kahve', guven: { nermin: +1 }, toast: 'Saadet Hanım gözlüğünü taktı.' }] },
+        { t: 'Kahveyi al, Toprak’a teşekkür et.', to: 'p2k', set: 'kahve_toprak', guven: { toprak: +1 } },
+        { t: 'Kahveyi Saadet Hanım’a uzat.', to: 'p2k', set: 'kahve_saadet', guven: { deniz: +1 } },
+        { t: '“Vapurda içerim.” De ve Deniz’in yanına geç.', to: 'p2k', set: 'kahve_sonra', guven: { deniz: +1, toprak: -1 } }] },
 
-    p3: { set: 'vapur', on: ['nermin', 'saadet'], lines: [
-      [N, 'Bardağı alıyorsun; sade. Toprak dudağının kenarıyla gülüp kendi bardağını seninkine hafifçe değdiriyor; karton bardaklar ses çıkarmıyor, ama ikiniz de sesi duymuş gibi yapıyorsunuz.', 'kahve_iskele'],
-      [N, 'Toprak bardağı geri çekmiyor, kendi kahvesinin yanında, iki bardak birden tutuyor. “Karada” diyor, “not ettim. Karada ve sade.” Deniz haritasını düz tutmaya başlıyor.', 'kahve_sonra'],
-      [N, 'Saadet Hanım bardağı iki eliyle alıyor. Toprak şaşırıp şapkasını kaldırıyor. Saadet Hanım kahveyi kokluyor: “Sade. Kimin için alındıysa, iyi bir insan.”', 'kahve_saadet'],
-      [N, 'Ama önce turnike. Kuyruk ilerliyor, Deniz ceplerini yokluyor.']],
+    p2k: { set: 'iskele', on: ['deniz', 'toprak', 'saadet'], lines: [
+      [N, 'Kahveyi alıyorsun. Toprak bardağın üstüne kalemle küçük bir martı çizmiş. Sen fark edince o fark etmemiş gibi yapıyor.', 'kahve_toprak'],
+      [N, 'Kahveyi Saadet Hanım’a uzatıyorsun. Saadet Hanım şaşırıyor, sonra iki eliyle alıyor. “Oğlum bana hiç kahve getirmez” diyor. Deniz kızarıyor.', 'kahve_saadet'],
+      [N, 'Deniz’in yanına geçiyorsun. Toprak kahveyi bir süre elinde tutuyor, sonra kendisi içiyor; iki bardak birden.', 'kahve_sonra'],
+      [N, 'Deniz zarfı eline tutuşturup “Vapurda aç” diyor. “Ya da hiç açma. İkisi de olur.”', 'k3_soz_bitir'],
+      [N, 'Dokuz vapuru düdük çalıyor. Herkes turnikeye yürüyor.'],
+      [N, 'Deniz ceplerini yokluyor: iç cep, arka cep, gömlek cebi. Sonra baştan, daha hızlı. Bileti yok.']],
       next: 'm4kanit' },
 
-    // Mini oyun (kanıt): turnikede Deniz’in bileti yok. Teyzenin yedek bileti her yolda çantada.
-    m4kanit: { set: 'iskele', mood: G, on: ['deniz', 'nermin'], lines: [
-      [N, 'Görevli kolunu turnikenin önüne uzatıyor, tam Deniz’in göğsüne. “Bilet, beyefendi.”'],
-      ['deniz', 'Bilet. Vardı. Cebimdeydi. Cebim de vardı.'],
-      [N, 'Deniz bütün ceplerini tek tek yokluyor: harita, iki kalem, bir deste peçete. Bilet yok. Vapur düdük çalıyor.'],
-      ['nermin', 'Ben karışmam. Ama vapur kalkıyor.'],
-      [N, 'Görevli sana dönüyor. “Bu bey sizinle mi? Kanıtlayın.”']],
-      ipucu: 'Teyzen bir oturma planını hiçbir zaman tek nüsha yapmaz. Bilet de bir plandır.',
-      oyun: { tur: 'kanit', soru: 'Görevliye ne gösteriyorsun?', esyalar: [
-        { id: 'canta', ad: 'Teyzenin rugan çantası', t: 'Teyzen bu çantadan her şeyi çıkarır: kolonya, defter, simit, yedek.', sonuc: 'dogru', tepki: 'Çantayı açıyorsun, teyzen itiraz etmiyor. En dipte bir bilet: “Deniz. Sıra 7. Yedek.” Teyzen omuz silkiyor: “Ben her şeyin yedeğini bastırırım.”' },
-        { id: 'harita', ad: 'Deniz’in haritası', t: 'Katlı, yanlış katlı. Üstünde adalar kalemle işaretli.', sonuc: 'komik', tepki: 'Haritayı görevlinin önüne açıyorsun. Görevli bakıyor: “Bu ada vapuru beyefendi, Ege seferi değil.”' },
-        { id: 'zarf', if: 'mektup_vapur', ad: 'Ayrılık zarfı', t: 'Cebinde. Üstünde haritacı harfleriyle tek kelime: Ayrılık.', sonuc: 'yanlis', tepki: 'Görevli zarfı okuyor. “Ayrılık” diyor. “Ayrılanlar ayrı vapura binsin.”' },
-        { id: 'kart', ad: 'Dişçinin kartviziti', t: 'Nişandan beri cüzdanında. “Gülüşünüz kaç puan?”', sonuc: 'yanlis', tepki: 'Görevli kartvizite bakıyor. “Dişçiyle işim yok” diyor. Sonra emin olmak için ağzını kapatıyor.' }],
-        sonucMetni: { dogru: 'Turnike dönüyor. Deniz yedek bileti göğüs cebine, peçetenin yanına koyuyor.', yanlis: 'Görevli kolunu indirmiyor. Arkadaki kuyruk homurdanıyor.', komik: 'Kuyruk gülüyor. Görevli gülmüyor.' } },
+    // Mini oyun (kanıt): turnikedeki görevliye ne gösterirsin?
+    m4kanit: { set: 'iskele', on: ['deniz'], lines: [
+      [N, 'Görevli turnikenin önünde kollarını kavuşturmuş. Vapur kalkmak üzere; Deniz’in yüzü bembeyaz.']],
+      ipucu: 'Bir çöpçatan her ihtimali düşünür. Çantasında her şeyin yedeği vardır.',
+      oyun: { tur: 'kanit', kim: 'deniz', soru: 'Görevliye ne gösteriyorsun?', esyalar: [
+        { id: 'canta', ad: 'Teyzenin rugan çantası', t: 'Fermuarı yarı açık.', sonuc: 'dogru', tepki: 'Çantanın iç gözünde altı tane bilet var. Teyzen herkesin biletini iki kere almış. Görevli bir tanesini kesip Deniz’e uzatıyor.' },
+        { id: 'zarf', ad: 'Deniz’in zarfı', t: 'Beyaz, ince bir zarf.', sonuc: 'yanlis', tepki: 'Görevli zarfı açıp okuyor, sonra Deniz’e acıyarak bakıyor. “Bilet değil bu, kardeşim” diyor.' },
+        { id: 'harita', ad: 'Deniz’in haritası', t: 'Bütün vapur hatları çizili.', sonuc: 'komik', tepki: 'Görevli haritaya bakıp hayranlıkla ıslık çalıyor. “Çok güzel olmuş” diyor. “Bilet yine de lazım.”' }],
+        sonucMetni: { dogru: 'Deniz turnikeden geçiyor. Vapurun rampası tam arkanızdan kalkıyor.', yanlis: 'Vapur düdük çalıyor. Teyzen sonunda kendi çantasını açıyor.', komik: 'Görevli gülüyor. Teyzen arkadan bileti uzatıyor.' } },
       choices: [
-        { t: 'Deniz bu sefer vapura bindi.', to: 'm4kanit_iyi', sonuc: 'dogru', set: 'm4_deniz_bindi', adim: 'm4_ada.bilet' },
-        { t: 'Deniz turnikenin üstünden atladı.', to: 'm4kanit_kotu', set: 'm4_deniz_atladi' }] },
+        { t: 'Deniz’i vapura bindirdin.', to: 'p3a', sonuc: 'dogru', set: 'bilet_sen', adim: 'm4_ada.bilet', guven: { deniz: +1 } },
+        { t: 'Bileti teyzen buldu.', to: 'p3a', set: 'bilet_teyze', guven: { nermin: +1 } }] },
 
-    m4kanit_iyi: { set: 'iskele', mood: G, on: ['deniz', 'nermin'], lines: [
-      [N, 'Deniz turnikeden geçip dönüyor, sana bakıyor. Sonra teyzene.'],
-      ['deniz', 'Teşekkür ederim Nermin Teyze.'],
-      ['nermin', 'Bana değil yavrum. Çantama.']],
-      next: 'p3v' },
+    p3a: { set: 'vapur', on: ['deniz', 'nermin'], lines: [
+      [N, 'Deniz bileti avucunda sıkıyor. “Yedi yaşında okul gezisinde biletimi kaybettim” diyor. “Herkes adaya gitti, ben iskelede kaldım. Bugün kalmadım.”', 'bilet_sen'],
+      [N, 'Teyzen bileti Deniz’in eline tutuşturup “Kaybetme” diyor. Deniz bileti cüzdanına, cüzdanı iç cebine koyuyor; sonra cebine iki kez vuruyor.', 'bilet_teyze']],
+      next: 'p3' },
 
-    m4kanit_kotu: { set: 'iskele', mood: G, on: ['deniz', 'nermin'], lines: [
-      [N, 'Vapur ikinci kez düdük çalıyor. Deniz turnikenin üstünden atlıyor; ıslak ayakkabısı gıcırdıyor, görevli arkasından bağırıyor.'],
-      ['nermin', 'Yedeği vardı. Çantamdaydı. Sorsaydınız.'],
-      ['deniz', 'Sormadık. Kurallar kurallardır. Bu kural değildi.']],
-      next: 'p3v' },
+    p3: { set: 'vapur', on: ['nermin', 'deniz', 'bora'], lines: [
+      [N, 'Vapurun içi tahta sıralar, çay tepsileri, simit kokusu. Teyzen herkesi oturtmuş: Sıra 7’de sen, ortada teyzen, sonra Deniz, en uçta Toprak.'],
+      [N, 'Gelinle damat Sıra 8’de. Ezgi başını Bora’nın omzuna koymuş, uyuyor. Bora uyumuyor; telefonuna bakıyor, kapatıyor, yine bakıyor.'],
+      ['nermin', 'Şimdi beni dinle. Martı Hesabı kim, ben bulacağım. Bir liste yaptım: Toprak, Ceren, bir de dişçi. Dişçi her şeyi fotoğraflıyor.'],
+      [N, 'Teyzen defterinin arkasına üç ad yazmış, birinin altını çizmiş. Hangisi olduğunu görmüyorsun.'],
+      [N, 'Çaycı tepsiyle geçiyor. Teyzen dört çay alıp kaptanın bekâr bir kızı olup olmadığını soruyor. Varmış. Defterine yazıyor.']],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Dişçi mi?', y: 0, cevap: 'Dişçi. Kim her şeyi fotoğraflar? Dişçi.' }, { t: 'Toprak değil.', y: -1, cevap: 'Göreceğiz yavrum. Ben karışmam.' }] }],
+      next: 'p3s' },
 
-    p3v: { set: 'vapur', on: ['nermin', 'saadet'], lines: [
-      [N, 'Vapurun salonu ahşap ve pirinç. Uzun sıralar, çay tepsili garson, camlarda buğu. Motorun gürültüsü ayaklarının altında kalp gibi atıyor.'],
-      [N, 'Sıraların üstünde, süslü el yazısıyla isimler yazılmış küçük kâğıt kartlar var. Bir vapurda, sabah dokuzda, bir oturma planı; teyzen kara, deniz, hava fark etmeksizin masa kurar.'],
-      [N, 'Pencerenin yanındaki sıranın başına bantla bir kart tutturulmuş: “Sıra 7.” Altında dört isim var: seninki, Deniz’inki, Toprak’ınki ve ortada, ikinizin arasında, Nermin Teyze’ninki.'],
-      ['nermin', 'Vapur benim değil, biliyorum. Kaptana söyledim. Çok anlayışlı bir adam. Kızı bekârmış. Defterime yazdım.'],
-      [N, 'Teyzen sıranın ortasına oturup rugan çantayı kucağına alıyor. Bir sağına, bir soluna bakıyor; bir masanın başına oturan bir başhakem gibi.'],
-      ['nermin', 'Gelin ile damat Sıra 8’de. Arkamızda. Göreyim onları. Balayının ilk saatleri önemlidir. Sonrası alışkanlık.'],
-      [N, 'Saadet Hanım’ın kartı yok ve umursamıyor. Karşı sıraya, pencerenin dibine oturup örgü çantasından peçeteleri çıkarıyor ve dizinin üstünde katlamaya başlıyor.'],
-      [N, 'Parmakları hızlı ve sakin: bir peçete, üç kat, bir boyun. Her kuğudan sonra başını kaldırıp vapuru süzüyor: kim nerede, kim kime bakıyor. Sonra yeni peçete.'],
-      [N, 'Telefonu çantasının yanında: kapaklı, kalemlik kadar kalın, eski bir telefon. Saadet Hanım ona hiç bakmıyor.'],
-      [N, 'Vapur iskeleden ayrılıyor ve martılar havalanıp peşine takılıyor. Bir çocuk pencereden simit atıyor; Saadet Hanım başını kaldırmadan “Atma yavrum, alışırlar” diyor.'],
-      [N, 'Pencerenin ardında Kabataş küçülüyor: saat kulesi, Beşiktaş, dün gece düğünün yapıldığı sahil. Gazinonun çatısı da orada bir yerde.'],
-      [N, 'Teyzen herkesin avucuna kolonya döküyor: limon. Toprak kendi kolonyasının kokusunu tanıyıp kaşlarını kaldırıyor. Teyzen göz kırpıyor; aynı markayı bilerek almış.'],
-      [N, 'Teyzenin planı gereği Deniz Toprak’ın yanında. İkisi aynı anda bacak bacak üstüne atıp aynı anda indiriyor, aynı anda bakışlarını kaçırıyor. Senkronize yüzme gibi, ama gergin.'],
-      [N, 'Garson çay tepsisini önünüze uzatıyor. Teyzen dört çay alıp birine iki şeker atıyor ve sana veriyor; seninkinin hangisi olduğunu vapurda da biliyor.'],
-      ['nermin', 'Yavrum, bir şey söyleyeceğim. Bugün ayrılacaksınız, biliyorum. Ayrılın. Ben karışmam. Ama vapurda ayrılırsanız adada barışırsınız. Adanın havası böyle. Bakın, uyardım.'],
-      [N, 'Karşı sıradaki Saadet Hanım yarım bir kuğu elinde, sana bakıp başıyla yanındaki boş yeri gösteriyor. Teyzen de bunu görüyor ve dudağının kenarı kasılıyor.'],
-      [N, 'Sıra 7’nin sonundaki boş köşede ise Toprak, makinesini dizine koymuş, kahvesini bitirmiş, sana yer açmış; teyzenin ortadaki yeri sabit. Sen nereye oturacaksın?']],
-      ipucu: 'Vapurda herkesin bir yeri var. Plana uymazsan teyzen fark eder; uyarsan başka biri fark eder.',
+    p3s: { set: 'vapur', on: ['saadet', 'nermin'], soru: 'Saadet Hanım’ın yanına oturacak mısın?', lines: [
+      [N, 'Saadet Hanım tek başına, pencere kenarında oturuyor. Örgü çantasından bir paket kuru simit çıkarıp kırıntıları avucunda topluyor.'],
+      ['saadet', 'Martılar için. Vapurda martılara simit atmak istedim hep. Kırk yıl istedim, bugün atacağım.'],
+      [N, 'Teyzen iki sıra öteden Saadet Hanım’a bakıyor; bakışında hem merak hem eski bir şey var. İkisi birbirine hiç kızgın görünmüyor, ama hiç konuşmuyorlar da.'],
+      ['saadet', 'Nermin Hanım’ı nişanda ilk kez gördüm sanıyor herkes. İlk kez görmedim. Bir düğünde görmüştüm, çok eskiden. O beni hatırlamaz.'],
+      [N, 'Kapaklı telefonu dizinin üstünde duruyor. Kapağın kenarında, kameranın olduğu yerde şeffaf bir bant parıldıyor; Saadet Hanım telefonu hemen çantasına koyuyor.']],
+      ipucu: 'Saadet Hanım az konuşur. Konuştuğunda dinleyen olursa biraz daha konuşur.',
       choices: [
-        { t: 'Saadet Hanım’ın yanına geç, bir peçete al', to: 'p3b', set: 'saadet_sohbet', guven: { deniz: +1 } },
-        { t: 'Saadet Hanım’a fotoğrafları sor: “Siz düğünde fotoğraf çektiniz mi?”', to: 'p3b', set: 'saadet_foto', toast: 'Saadet Hanım güldü.' },
-        { t: 'Kartını Toprak’ın yanına taşı', to: 'p3b', set: 'sira_degis', guven: { toprak: +1, nermin: -1 }, toast: 'Nermin Teyze kartın yerini ezberledi.' }] },
+        { t: 'Yanına otur: “Hangi düğündü?”', to: 'p3t', set: 'saadet_sor', guven: { deniz: +1 } },
+        { t: 'Simitten bir parça al: “Birlikte atalım.”', to: 'p3t', set: 'saadet_simit', guven: { deniz: +1 } },
+        { t: 'Gülümse ve Bora’nın peşinden arka güverteye çık.', to: 'p3t', set: 'saadet_gec' }] },
 
-    p3b: { set: 'vapur', on: ['saadet', 'ezgi', 'bora'], lines: [
-      [N, 'Saadet Hanım’ın yanına oturuyorsun ve sana bir peçete uzatıyor: “Kuğuyu hatırlıyor musun?” Hatırlıyorsun; ikinci denemen bu sefer bir ördeğe değil, kaza geçirmiş bir kuğuya benziyor. İlerleme.', 'saadet_sohbet'],
-      [N, '“Deniz yedi yaşında bu vapurla adaya gidecekti. Okul gezisi. Biletini kaybetti, vapur gitti, o iskelede kaldı. Ağlamadı; adaya nasıl yüzülür diye harita çizdi.” Gülüyor: “O gün haritacı oldu.”', 'saadet_sohbet'],
-      [N, 'Saadet Hanım’a fotoğrafları soruyorsun. Gözlüğünü burnunun ucuna indirip oğlununki gibi kısa ve burnundan bir gülüşle gülüyor: “Yavrum, benim telefonumla fotoğraf mı çekilir?” Kapaklı telefonu kaldırıp gösteriyor.', 'saadet_foto'],
-      [N, '“Ben kuğu katlarım” diyor, “fotoğrafı başkaları çeker. Ama o kare güzeldi; kim çektiyse eli hafifmiş.” Peçeteyi katlamaya devam ediyor ve kuğunun boynu kalkıyor.', 'saadet_foto'],
-      [N, 'Kartını Toprak’ın yanına taşıyorsun. Teyzen bir şey demeden defterine yazıyor. Toprak da bir şey demiyor ama makinesini öbür dizine alıp sana yer açıyor.', 'sira_degis'],
-      [N, 'Toprak pencereden suya bakıyor: “Vapurda fotoğraf çekmem. Herkes çeker; ben bakarım.” Bir martı pencerenin önünde rüzgârla aynı hızda asılı kalıyor; Toprak ona bakıyor, sen Toprak’a.', 'sira_degis'],
-      [N, 'Arkandaki sıradan alçak, sert, yeni evli bir ses yükseliyor.'],
-      ['ezgi', 'Kimle konuşuyorsun? Sabahtan beri o telefonla yatıp kalkıyorsun. Balayındayız Bora. Telefonun balayına gelmedi.'],
-      ['bora', 'Kimseyle sevgilim. İş. Pazartesi. Bilirsin.'],
-      ['ezgi', 'İzindesin. Bir hafta. Müdürün düğünde halay çekti. Senin yerine mendil salladı.'],
-      [N, 'Bora cevap vermiyor; telefonunu ters çevirip dizine koyuyor ve ekranın titreşimi kumaşın altından bile görünüyor. Ezgi pencereye dönüyor; şapkasının kenarı suyun yansımasını kesiyor.'],
-      [N, 'Ezgi parmağındaki peçete yüzükle oynuyor; kenarından bir lif çekiyor, bir lif daha. Çocukken heyecanlanınca düğme koparırdı; şimdi koparacak düğme yok, peçete yüzük ise ağır tehlike altında.'],
-      [N, 'Bora kalkıp lavaboya gidiyor ve telefon dizinden kayıp sıranın altına, ekranı yukarı bakacak şekilde düşüyor. Ezgi görmüyor; pencereye dönük.'],
-      [N, 'Ekranda bir şirketten gelen bir bildirim var. Konu satırının ilk iki kelimesi okunuyor: “İş Akdinizin...” Gerisi kesik.', '!bora_sor'],
-      [N, 'Ezgi sana dönüyor; gözlüğünün arkasında gözleri kızarmış. “Sen bir şey biliyor musun?” diye fısıldıyor, “kuzenim olarak değil. Şahidim olarak.”', 'sahit'],
-      [N, 'Ezgi sana dönüyor; gözlüğünün arkasında gözleri kızarmış. “Sen bir şey biliyor musun?” diye fısıldıyor, “şahidim olmadın. Ama kuzenimsin; bu daha eski.”', 'ceren_sahit'],
-      [N, 'Telefon sıranın altında hâlâ titriyor, Bora lavabonun kapısında, bir eli tokmakta. Ne yapacaksın?']],
-      ipucu: 'Bir sır üç yoldan açılır: sahibinin ağzından, bir ekrandan ya da hiç açılmaz. Hangisini seçersen, balayı ona göre başlar.',
+    p3t: { set: 'vapur', on: ['saadet', 'bora'], lines: [
+      ['saadet', 'Çok eski bir düğün. Masalar karışmıştı. Herkes yanlış yere oturmuştu, bir ben doğru yere. Sonra ben de kalktım.', 'saadet_sor'],
+      [N, 'Saadet Hanım başka bir şey söylemiyor; avucundaki kırıntılara bakıyor. Gözlüğünü zincirinden çıkarıp siliyor.', 'saadet_sor'],
+      [N, 'Kırıntıları ikiniz birden pencereden atıyorsunuz. Bir martı havada kapıyor. Saadet Hanım çocuk gibi gülüyor: “Gördün mü? Yakaladı.”', 'saadet_simit'],
+      [N, 'Saadet Hanım arkandan bakıyor. Sonra telefonunu çantadan çıkarıp kapağını açıyor, kapatıyor.', 'saadet_gec'],
+      [N, 'Bora yerinden kalkıp vapurun arkasına, açık güverteye çıkıyor. Kapıda dönüp sana bakıyor; gel der gibi.']],
+      next: 'p3b' },
+
+    p3b: { set: 'vapur_guverte', mood: 'bahce', on: ['bora'], soru: 'Bora’nın sırrını ne yapacaksın?', lines: [
+      [N, 'Arka güvertede martılar vapurun izini takip ediyor. Bora korkuluğa yaslanmış, elinde düğünde gördüğün antetli zarf.'],
+      ['bora', 'Bunu açtım. Sana gösteriyorum çünkü birine göstermezsem denize atacağım.'],
+      [N, 'Kâğıdın başında kalın harflerle: “İş Akdinizin Feshi.” Tarih, düğünden üç hafta önce.'],
+      ['bora', 'Üç haftadır her sabah takım elbiseyle evden çıkıyorum. Bir parka gidiyorum. Güvercinlerle konuşuyorum. Akşam eve dönüyorum.'],
+      ['bora', 'Ezgi bilmiyor. Yüzükleri on iki taksitle aldım, üçünü ödedim. Adada söyleyeceğim. Kendim. Galiba.'],
+      [N, 'Vapur bir dalgaya biniyor, Bora kâğıdı iki eliyle tutuyor. Gözleri kırmızı.']],
+      ipucu: 'Bir sırrı saklamak da bir karardır. Ezgi bunu bir gün öğrenecek; kimden ve ne zaman öğreneceği senin elinde.',
       choices: [
-        { t: 'Lavabonun önünde Bora’yı yakala: “Ezgi’ye söylemediğin ne?”', to: 'p3c', set: 'bora_sor', adim: 'm4_yan.bora', guven: { nermin: +1 } },
-        { t: 'Telefonu yerden al ve ekrana bak', to: 'p3c', set: 'telefona_bak', adim: 'm4_yan.bora', toast: 'Bildirimin tamamını okudun.' },
-        { t: 'Ezgi’nin elini tut: “Ona güven. Bugün pazartesi; herkesin bir mektubu var.”', to: 'p3c', set: 'ezgiye_guven', adim: 'm4_yan.bora', guven: { deniz: +1 } }] },
+        { t: '“Bugün söyle. Vapurdan inmeden. Ben yanında dururum.”', to: 'p3c', set: 'k4_bora_soyle', adim: 'm4_ada.bora', guven: { durust: +1 },
+          buyuk: 'Bora’yı Ezgi’ye bugün söylemeye ikna ettin.' },
+        { t: '“Sana söz, kimseye demem. Ne zaman hazırsan.”', to: 'p3c', set: 'k4_bora_sakla', adim: 'm4_ada.bora', guven: { durust: -1 },
+          buyuk: 'Bora’nın sırrını Ezgi’den saklamaya söz verdin.' }] },
 
-    p3c: { set: 'vapur', on: ['nermin', 'saadet'], lines: [
-      [N, 'Bora’yı lavabonun kapısında yakalıyorsun, kirpiklerinde su. “Söyleyeceğim. Adada, ilk akşam. Bir ay önce bir peçeteyle bir sağdıcı kurtardın. Şimdi beni kurtar: bir gün bekle.”', 'bora_sor'],
-      [N, 'Telefonu alıyorsun ve bildirimin tamamı ekranda: “İş Akdinizin Feshi Hakkında.” Tarih düğünden üç hafta önce; Bora üç haftadır işsiz ve her sabah evden takım elbiseyle çıkıyor.', 'telefona_bak'],
-      [N, 'Bora lavabodan dönüp telefonun senin elinde olduğunu görüyor ve bir an ikiniz de kıpırdamıyorsunuz. Sonra Bora telefonu alıp ekranı kapatıyor ve fısıldıyor: “Adada. Kendim. Lütfen.”', 'telefona_bak'],
-      [N, 'Ezgi’nin elini tutuyorsun. Ezgi bir şey demiyor ama başını omzuna yaslıyor. Bora döndüğünde ikinizi öyle buluyor, durup bir süre bakıyor, sonra telefonu cebine koyup tamamen kapatıyor.', 'ezgiye_guven'],
-      [N, 'Sıra 7’ye dönüyorsun. Nermin Teyze defterini dizinin üstünde açmış; yeni bir sayfanın başında tek kelime var, “Fotoğrafçı”, ve altında bir liste başlamış.'],
-      ['nermin', 'Otur yavrum. Bir soruşturma açtım. Düğün fotoğrafı salonun sol köşesinden çekilmiş. Perdelerin arasından. O köşede kim vardı, onu düşünüyorum.'],
-      [N, 'Listede üç isim var ve teyzenin kalemi her birinin yanında bir süre duruyor: “Toprak. Mesleği.” “Ceren. Perdeler, gösteri, eski sevgili.” “Dişçi. Her yerde.”'],
-      ['nermin', 'Dişçiyi yazdım çünkü dişçi her düğünde her yerdedir. Kınaya bile geldi. Kim çağırdı onu? Ben çağırmadım. Belki kendisi katıldı. Davet bağlantısıyla.'],
-      [N, 'Karşı sırada Saadet Hanım bitirdiği kuğunun gagasını düzeltiyor ve başını kaldırmıyor. Ama teyzen “perde” deyince parmakları bir an duruyor; sonra yeniden katlamaya başlıyor.'],
-      ['saadet', 'Nermin Hanım, fotoğrafı çekeni neden arıyorsunuz? Güzel bir fotoğraf. Teşekkür etmek için mi?'],
-      ['nermin', 'Teşekkür etmek için değil Saadet Hanım. İşe almak için. Ya da kovmak için. Henüz karar vermedim.'],
-      [N, 'Saadet Hanım gülümseyip kuğuyu Sıra 7’ye, teyzenin defterinin üstüne bırakıyor: “Bir masa daha kurulur.” Teyzen kuğuyu kaldırıp çantasına koyuyor; atamıyor.'],
-      [N, 'Vapur Burgaz’a yanaşıyor. Bir çocuk iskelede martıya el sallıyor. Martı bakmıyor bile.'],
-      [N, 'Teyzen kalemi sana uzatıyor. “Sen yaz” diyor, “listenin başına kimi yazacaksın? İlk şüpheli. Benim defterime ilk kez başka biri bir isim yazacak; dikkatli yaz.”', '!defter_yazdi'],
-      [N, 'Teyzen kalemi sana uzatıyor. “Sen yaz” diyor, “zaten bir kere yazdın, biliyorum: Plan B, gerek yok. Şimdi listenin başına kimi yazacaksın? İlk şüpheli.”', 'defter_yazdi'],
-      [N, 'Kalem elinde, sayfanın başında boş bir satır. Toprak üç sıra ötede makinesini siliyor, Deniz güverte kapısında seni bekliyor; kimin adını yazacaksın?']],
-      ipucu: 'Teyzenin defterine yazılan ad kolay silinmez. İlk şüpheliyi seçmek, o kişiye nasıl bakacağını da seçmektir.',
+    p3c: { set: 'vapur', on: ['bora', 'ezgi'], lines: [
+      [N, 'Bora derin bir nefes alıp Sıra 8’e dönüyor. Ezgi’yi uyandırıyor, zarfı kucağına koyuyor. Sen iki sıra geride duruyorsun, söz verdiğin gibi.', 'k4_bora_soyle'],
+      [N, 'Ezgi kâğıdı okuyor. Bir şey demiyor. Kâğıdı katlıyor, Bora’ya geri veriyor ve pencereden denize bakıyor.', 'k4_bora_soyle'],
+      ['ezgi', 'Üç hafta. Üç hafta her sabah kravat bağladın. Ben de sana kahvaltı hazırladım.', 'k4_bora_soyle'],
+      [N, 'Ezgi’nin elini tutmuyor ama elini çekmiyor da. Bora başını öne eğmiş, bekliyor.', 'k4_bora_soyle'],
+      [N, 'Bora zarfı iç cebine koyup başparmağını kaldırıyor; sana teşekkür, kendine bir gün daha. Sıra 8’e dönüp Ezgi’nin başını omzuna geri koyuyor.', 'k4_bora_sakla'],
+      [N, 'Ezgi uykusunda gülümsüyor. Sen de gülümsüyorsun ama midende bir şey düğümleniyor.', 'k4_bora_sakla'],
+      [N, 'Deniz yanına gelip “Açık güverteye çıkalım mı?” diyor. “Burada teyzen beni sorguya çekecek.”']],
+      next: 'p4' },
+
+    p4: { set: 'vapur_guverte', mood: 'bahce', on: ['deniz'], soru: 'Fotoğrafın peşinden mi gideceksin, Deniz’in yanında mı kalacaksın?', lines: [
+      [N, 'Açık güvertede rüzgâr saçlarını dağıtıyor. Deniz korkuluğa yaslanmış, Haydarpaşa’nın arkasından ada siluetleri görünüyor.'],
+      ['deniz', 'Madde 3’ü düşünüyordum. Pazartesi ayrılık. Bugün pazartesi.'],
+      ['deniz', 'Zarfı yazarken bir şey fark ettim: olgun ve medeni bir ayrılık için önce olgun ve medeni bir buluşma gerekir. Bizde hiç olmadı.', 'k3_soz_bitir'],
+      ['deniz', 'Sence olgun ve medeni bir buluşma nasıl olur? Benim hiç olmadı. Ceren’le bir sinema kuyruğunda tanıştık, ikimiz de yanlış filme girmiştik.', '!k3_soz_bitir'],
+      [N, 'Telefonun titriyor. Martı Hesabı yeni bir fotoğraf atmış: açık güverte, korkuluk, sen ve Deniz. Altında: “Olgun ve medeni.”'],
+      [N, 'Fotoğraf yukarıdan çekilmiş. Üst güverteden, vapurun kıçından. Merdiven üç adım ötede.'],
+      ['deniz', 'Bırak. Bir fotoğraf daha. Kimse bizi bu kadar güzel çekmedi zaten.']],
+      ipucu: 'Merdiven seni bir cevaba götürebilir. Ama Deniz bir şey söylemek üzere.',
       choices: [
-        { t: 'Listenin başına “Toprak” yaz', to: 'p4', set: 'suphe_toprak', adim: 'm4_yan.suphe', guven: { toprak: -1, nermin: +1 } },
-        { t: 'Listenin başına “Ceren” yaz', to: 'p4', set: 'suphe_ceren', adim: 'm4_yan.suphe', guven: { nermin: +1 } },
-        { t: 'Kalemi geri ver: “Önce delil, sonra isim, teyze.”', to: 'p4', set: 'suphe_yok', adim: 'm4_yan.suphe', guven: { toprak: +1 } }] },
+        { t: 'Merdivene koş. Kim çekiyorsa şimdi yukarıda.', to: 'p4b', set: 'k4_guverte_kos', adim: 'm4_ada.guverte', delil: 'ust_guverte', guven: { deniz: -1 },
+          buyuk: 'Gizli fotoğrafçının peşinden üst güverteye koştun.' },
+        { t: 'Kal. Deniz’e dön: “Anlat. Olgun ve medeni bir buluşma nasıl olur?”', to: 'p4c', set: 'k4_guverte_kal', guven: { deniz: +1 },
+          buyuk: 'Fotoğrafın peşine düşmedin; güvertede Deniz’in yanında kaldın.' }] },
 
-    p4: { set: 'vapur_guverte', mood: G, on: ['deniz'], lines: [
-      [N, 'Açık güvertede rüzgâr var. Vapurun kıçında köpüren su beyaz bir yol çiziyor; o yol Kabataş’a kadar uzanıyor ve yavaş yavaş kapanıyor.'],
-      [N, 'Martılar güvertenin çevresinde kanatlarını oynatmadan, rüzgârın üstünde asılı duruyor. Biri senin hizana kadar inip yüzüne bakıyor, sonra kayıp gidiyor; o mu? Artık her martıdan şüpheleniyorsun.'],
-      [N, 'Deniz korkuluğun dibinde, gömleğinin kolu rüzgârda bir yelken gibi. Elleri korkuluğun demirinde; dün iskelede titremeyen eller bugün yine titriyor.'],
-      [N, 'Yanına geliyorsun ve bir süre ikiniz de suya bakıyorsunuz. Kınalıada geçiyor, sonra uzaktan Burgaz; Deniz adaları bir bir sayıyor, dudakları kıpırdıyor, sesi yok.'],
-      [N, 'Garson çay getiriyor. Deniz iki çay alıp birine şeker sormadan iki şeker atıyor. Teyzeden öğrenmiş. Bir ayda kim kimden ne öğrendi, belli değil artık.'],
-      [N, 'Çayın buharı rüzgârda hemen dağılıyor. Deniz bardağı korkuluğun üstüne koyuyor, vapur sallanıyor, bardak kayıyor ve Deniz tam düşmeden yakalıyor; bunu yaptığına kendisi de şaşırıyor.'],
-      ['deniz', 'Gördün mü? Yakaladım. Bir ay önce olsa denize giderdi. Bu bir ayda bir şey değişti. Neyin değiştiğini bilmiyorum ama bardaklar artık düşmüyor.'],
-      ['deniz', 'Bir de bilet. Yedi yaşında bu iskelede kalmıştım. Bu sefer biri beni vapura bindirdi.', 'm4_deniz_bindi'],
-      ['deniz', 'Bir de turnike. Yedi yaşında atlayamamıştım. Bugün atladım. İlerleme.', 'm4_deniz_atladi'],
-      ['deniz', 'Hepsinin kıyı çizgisini ezbere biliyorum. Kınalıada’nın her koyunu. Burgaz’ın her iskelesini. Bir tek bu güvertede nerede durduğumu bilmiyorum.'],
-      ['deniz', 'Madde 3. Olgun ve medeni ayrılık. Gerekçe: iş yoğunluğu. Senin el yazınla. Benim imzamla. Bugün.', '!reddetti'],
-      ['deniz', 'Sen hiçbir şey imzalamadın. Ben senin yerine bir ay boyunca bir sözleşmeye uydum. Bugün senin yerine ayrılmam gerekiyor sanırım. Bu da tuhaf.', 'reddetti'],
-      ['deniz', 'Madde 1 kimse kimseye âşık olmayacak diyordu. Ben bütün maddelere uydum. Neredeyse bütün maddelere.', 'madde_ask'],
-      ['deniz', 'Madde 1’de el ele tutuşmak serbestti. Fazlası ücretliydi. Bir ayın faturasını kesmedin bana. Borçlu ayrılmak istemem.', 'madde_el'],
-      [N, 'Göğüs cebine dokunuyor; dün gece dişlerinin arasında taşıdığı peçete orada. Çıkarmıyor, elini bir yemin eder gibi cebin üstünde bırakıyor.'],
-      ['deniz', 'Madde 4’ü okumayacağım. Yüzükleri bulana kadar. Haritacı sözü. Ama Madde 3’ü bugün yapmak zorundayız. Kurallar kurallardır. Olgun ve medeni. Nasıl yapılır bilmiyorum. Sen biliyor musun?'],
-      [N, 'Rüzgâr bir an duruyor ve vapurun düdüğü Heybeli’nin önünden geçerken uzun bir kez ötüyor. Deniz sana dönüyor; yüzünde tek bir cümle bekleyen birinin ifadesi var.']],
-      ipucu: 'Madde 3’e üç türlü uyulur. Hangisini seçersen, ada sana o cümleyle karşılık verecek.',
-      choices: [
-        { t: '“Ayrılalım. Sonra yeniden tanışalım. Bu sefer doğru masada.”', to: 'p4b', set: 'yeniden_tanis', adim: 'm4_ada.madde', guven: { deniz: +1 } },
-        { t: '“Ayrılmıyorum. Madde 3’ü bozuyorum. Ceza neyse öderim.”', to: 'p4b', set: 'madde3_bozuk', adim: 'm4_ada.madde', guven: { deniz: +2, toprak: -1 }, toast: 'Deniz korkuluğu bıraktı.' },
-        { t: '“Ayrılalım, Deniz. Gerçekten. Bir ay yeter.”', to: 'p4b', set: 'ayrildik', adim: 'm4_ada.madde', guven: { deniz: -1, toprak: +1 }, toast: 'Deniz başını salladı. İki kez.' }] },
-
-    p4b: { set: 'vapur_guverte', mood: G, on: ['deniz'], sure: 8, lines: [
-      [N, 'Deniz bunu bir haritanın lejantını okur gibi tartıp elini uzatıyor. “Memnun oldum” diyor, “Deniz. Haritacıyım. Her şeyi kaybederim.” Elini sıkıyorsun: “Ben de memnun oldum.”', 'yeniden_tanis'],
-      [N, '“Bugün ayrıldık” diyor, “yarın tanışırız. Adada, kimse bizi tanımıyor gibi yaparız.” Gülüyor: “Annem, teyzen, fotoğrafçı, gelin, damat, bir de martılar hariç.”', 'yeniden_tanis'],
-      [N, 'Deniz korkuluğu bırakıyor; elleri iki yanına düşüyor, sonra ne yapacaklarını bilmiyormuş gibi ceplerine girip çıkıyor. “Bozuyorsun” diyor, “Madde 3’ü bozuyorsun.” Sesi çatallaşıyor; prova yapmamış.', 'madde3_bozuk'],
-      [N, '“Ceza” diyor sonra, “cezayı yazmamıştık. Ben yazarım; gece, kayığa.” Kulaklarına kadar kızarıyor ve rüzgâr saçlarını dağıtıyor; düzeltmiyor.', 'madde3_bozuk'],
-      [N, 'Deniz bir sınırı onaylayan bir haritacı gibi başını iki kez sallıyor. “Tamam” diyor, “gerçekten. Olgun ve medeni.” Elini uzatıyor ve sıkıyorsun; eli soğuk.', 'ayrildik'],
-      [N, '“Bir şey isteyeceğim” diyor, “peçete fotoğraflarını yollamaya devam edebilir miyim? Akşam dokuzda, bir alışkanlık. Cevap vermene gerek yok.” Bakışlarını suya çeviriyor.', 'ayrildik'],
-      [N, 'Tam o anda cebindeki telefon titriyor, sonra Deniz’inki; güvertedeki bütün yolcularınkiler değil, yalnızca ikinizinki. Aile grubu.'],
-      [N, 'Bir an ikiniz de telefona bakmak istemiyorsunuz, ama ikiniz de bakıyorsunuz. Bir aydır hiçbir şeyi aynı anda yapamayan iki kişi ekrana aynı anda eğiliyor.'],
-      [N, 'Bir fotoğraf: bu güverte, bu korkuluk ve bir dakika önce yan yana duran ikiniz. Rüzgâr Deniz’in gömleğini şişirmiş, senin saçın yüzünde; fotoğraf yukarıdan çekilmiş.'],
-      [N, 'Altında tek cümle var: “Olgun ve medeni.” Gönderen, martı profil fotoğraflı numara.'],
-      [N, 'Başını kaldırıyorsun; açık güvertenin üstünde bir kat daha var, vapurun üst güvertesi. Korkuluğu boş ve merdivenin başındaki bir kapı, az önce biri geçmiş gibi sallanıyor.'],
-      ['deniz', 'Yukarıdan. Üst güverteden çekilmiş. Açıyı bak; kıç tarafından. Orada şu an kim var?'],
-      [N, 'Deniz’in gözleri fotoğrafın içinde bir harita okur gibi geziniyor: gölgelerin yönü, korkuluğun açısı, suyun parıltısı. “Otuz saniye önce” diyor, “hâlâ oradadır.”'],
-      [N, 'Merdivenin altında elinde makinesiyle aşağı inen Toprak beliriyor ve seni görünce duruyor. Telefonuna bakmamış, ekranı karanlık; yukarıdan mı geliyor, yoksa yukarıya mı çıkıyordu?'],
-      [N, 'Vapurun düdüğü ötüyor ve Büyükada’nın köşkleri suyun üstünde beliriyor. Merdiven üç basamak ötende; ne yapacaksın?']],
-      ipucu: 'Fotoğrafçı hâlâ yakında. Yukarı çıkarsan bir iz bulabilirsin; aşağıda kalırsan başka bir şey.',
-      choices: [
-        { t: 'Merdivenlere koş, üst güverteye çık', to: 'p4c', set: 'yukari_kos', adim: 'm4_ada.guverte', delil: 'ust_guverte' },
-        { t: 'Toprak’ın önünü kes: “Yukarıda mıydın?”', to: 'p4c', set: 'toprak_sor', adim: 'm4_ada.guverte', delil: 'ust_guverte', guven: { toprak: -1 } },
-        { t: 'Deniz’in yanında kal: “Bırak çeksin. Bu kareyi biz de görmedik.”', to: 'p4c', set: 'asagida_kal', varsayilan: true, guven: { deniz: +1 } }] },
-
-    p4c: { set: 'vapur_guverte', mood: G, on: ['toprak', 'bora', 'saadet'], lines: [
-      [N, 'Merdivenleri ikişer ikişer çıkıyorsun. Üst güverte rüzgârın krallığı; sıralar yok, yalnızca beyaza boyanmış demir banklar ve bir can simidi var.', 'yukari_kos'],
-      [N, 'Rüzgâr ağzına doluyor, saçın gözüne giriyor. Son basamakta durup nefesini topluyorsun ve üst güverte önünde birden gökyüzü kadar geniş açılıyor.', 'yukari_kos'],
-      [N, 'Kıç tarafında üç şey var. Birincisi bir köşede, telefonu kulağında, sırtı sana dönük Bora: “Hayır, ben gelemem bu hafta. Balayındayım. Evet, ben de inanmıyorum.”', 'yukari_kos'],
-      [N, 'İkincisi Saadet Hanım; bankın ucunda, kucağındaki simidi parça parça martılara atıyor. Az önce aşağıda “Atma, alışırlar” diyen kadın bu; seni görünce el sallıyor.', 'yukari_kos'],
-      [N, 'Üçüncüsü korkuluğun dibinde rüzgârda yuvarlanan boş bir kâğıt bardak; Toprak’ın sabah aldığı bardakların aynısı. Kapağında dudak izi yok.', 'yukari_kos'],
-      [N, 'Fotoğrafın açısını düşünüyorsun: kıç taraftaki korkuluk, aşağıdaki güverte, siz. Üst güvertedeki üç kişiden her biri o korkuluğa iki adımda yetişirdi. Kim daha yakındı?', 'yukari_kos'],
-      [N, 'Saadet Hanım simidin son parçasını havaya atıyor, bir martı havada kapıyor. “Atma derim ama dayanamam. Martılar da insan gibi; alışırlar.”', 'yukari_kos'],
-      [N, 'Toprak’ın önünü kesiyorsun. Önce sana, sonra elindeki telefona, sonra yine sana bakıyor; yüzünden kırgınlıktan çok, bir fotoğrafın yanlış banyo edildiğini anlayan birinin ifadesi geçiyor.', 'toprak_sor'],
-      ['toprak', 'Yukarıdaydım. Martıları çekiyordum. Filmle. Telefonumla fotoğraf çekmem, bilirsin. Ama orada bir ben değildim. Bora vardı, telefonla konuşuyordu. Saadet Hanım vardı, martılara simit atıyordu.', 'toprak_sor'],
-      ['toprak', 'Bana inanmak zorunda değilsin. Ama bir fotoğrafçıya fotoğraf çektin mi diye sormak, bir haritacıya kayboldun mu diye sormak gibidir. Cevap hep evettir. Soru yanlıştır.', 'toprak_sor'],
-      [N, 'Deniz’in yanında kalıyorsun ve fotoğrafa birlikte bakıyorsunuz: rüzgâr, korkuluk, ikiniz. Deniz bir süre bakıp telefonunu kapatıyor: “Güzel. Bu kare bizim değil, ama biziz.”', 'asagida_kal'],
-      [N, 'Merdivenin başında Toprak aşağı inmekten vazgeçmiş gibi duruyor ve bir an ikinize bakıyor. Sonra makinesini kaldırıp sizi değil, martıları çekiyor.', 'asagida_kal'],
-      [N, 'Vapur Büyükada’ya yanaşıyor: saat kulesi, iskele binası ve önünde dizilmiş bisikletler. Faytonlar artık yok; yerlerinde sessiz, küçük elektrikli arabalar var.'],
-      [N, 'Yolcular kapılara yığılıyor. Nermin Teyze Sıra 7’nin kartlarını tek tek toplayıp bir anı defteri gibi çantasına koyuyor.'],
-      [N, 'Saadet Hanım örgü çantasını koluna takıyor; yarım kuğular çantanın ağzından sarkıyor. Telefonunun kapağı açık kalmış; kapatıp çantaya atıyor.'],
-      [N, 'Bora Ezgi’nin iki valizini birden alıyor. Ezgi ona bakmıyor, ama valizlerden birini elinden geri alıyor; paylaşmak gibi, ya da kavga etmek gibi.'],
-      [N, 'Tahta iskele uzatılıyor ve salona ada kokusu doluyor: çam, at gübresinin hatırası, kızarmış mısır, deniz. Hepiniz aynı anda iniyorsunuz; ada sizi bekliyor mu?']],
-      next: 'm4ara' },
-
-    // Mini oyun (ara): Büyükada iskelesinde Deniz’in düşürdükleri.
-    m4ara: { set: 'iskele', mood: G, on: [], lines: [
-      [N, 'İskeleye adım atar atmaz Deniz duruyor, ceplerini yokluyor. “Pusulam” diyor. “Vapurda vardı. Burada yok.”'],
-      [N, 'Deniz her şeyi kaybeder. Ama hep bir yere kaybeder.']],
-      ipucu: 'Deniz bir şeyi elinden bırakınca en yakın düz yere koyar. Kalemi kulağından düşer. Bir de iyi günlerde kayık katlar.',
-      oyun: { tur: 'ara', soru: 'Kalabalık dağılmadan Deniz’in düşürdüklerini bul.', gerek: 2, hak: 4,
-        noktalar: [
-          { yer: 'tabure', ad: 'Tabure', t: 'Taburenin üstünde pirinç bir pusula. İğnesi titriyor, kuzeyi bulamıyor. Sahibine benziyor.' },
-          { yer: 'fener', ad: 'Fener direği', t: 'Direğin dibinde bir kurşun kalem. Ucu yeni açılmış, sapında diş izi. Kulağın arkasından düşmüş.' },
-          { yer: 'gise', ad: 'İskele gişesi', t: 'Gişenin camının önünde peçeteden bir kayık. İyi günlerde katlanan cinsten.' },
-          { yer: 'kova', ad: 'Beyaz kova', bos: true, t: 'Kovada üç balık ve bir martı tüyü. Balıkçı kovasına bakan herkese “satılık değil” diye bağırıyor.' },
-          { yer: 'paspas', ad: 'İskele tahtaları', bos: true, t: 'Tahtaların arasından deniz görünüyor. Düşen bir şey varsa artık Deniz’in değil, denizin.' }],
-        sonucMetni: { tamam: 'Pusula, kalem, bir de kayık. Deniz üçünü de cebine koyuyor ve üçünü de bir daha yokluyor.', eksik: 'Kalabalık dağılıyor. İskelede Deniz’in hiçbir şeyi kalmadı, ya da her şeyi kaldı.' } },
-      choices: [
-        { t: 'Deniz’in düşürdüklerini buldun.', to: 'm4ara_iyi', sonuc: 'tamam', set: 'm4_pusula_bulundu', adim: 'm4_yan.pusula' },
-        { t: 'Pusula iskelede kaldı.', to: 'm4ara_kotu', set: 'm4_pusula_kayip' }] },
-
-    m4ara_iyi: { set: 'iskele', mood: G, on: ['deniz'], lines: [
-      [N, 'Pusulayı avucuna koyuyorsun. Deniz iğneye değil sana bakıyor; iğne de sonunda duruyor.'],
-      ['deniz', 'Hep kaybederim, hep biri bulur. Bu sefer sen buldun. Not ettim.']],
+    p4b: { set: 'vapur_guverte', mood: 'bahce', on: ['bora', 'saadet'], lines: [
+      [N, 'Merdiveni ikişer ikişer çıkıyorsun. Üst güvertede rüzgâr daha sert.'],
+      [N, 'Kıçta üç şey görüyorsun: telefonla konuşan Bora, martılara simit atan Saadet Hanım, bir de bankın üstünde boş bir kâğıt bardak.'],
+      [N, 'Bora seni görünce telefonu kapatıp “Bankayla konuşuyordum” diyor. Saadet Hanım dönmüyor bile; simidin son parçasını en yaşlı martıya uzatıyor.'],
+      ['saadet', 'Bunlar her vapurda aynı martılar mı, yoksa her seferinde başkası mı? Kırk yıl bakıyorum, hâlâ bilmiyorum.'],
+      [N, 'Kâğıt bardağın üstünde kalemle çizilmiş küçük bir martı var. Toprak’ın bardağı. Toprak burada değil.'],
+      [N, 'Aşağı indiğinde Deniz hâlâ korkulukta. Seni görünce gülümsüyor ama gülümsemesi yarım.']],
       next: 'p4d' },
 
-    m4ara_kotu: { set: 'iskele', mood: G, on: ['deniz'], lines: [
-      [N, 'Deniz bir süre tahtaların arasındaki suya bakıyor. Sonra omuz silkiyor; yedi yaşındaki bir çocuk gibi değil, otuzundaki bir adam gibi.'],
-      ['deniz', 'Kuzey bir yerlerde. Bulurum. Haritacılar pusulasız da bulur. Daha yavaş bulur.']],
+    p4c: { set: 'vapur_guverte', mood: 'bahce', on: ['deniz', 'toprak'], lines: [
+      ['deniz', 'Bilmiyorum. Herhalde iki kişi aynı yere bakar. Bir şey söylemezler. Sonra biri öbürüne kahve ısmarlar.'],
+      [N, 'Deniz korkuluktan bir adım uzaklaşıp sana dönüyor. Bir şey diyecek; vapurun düdüğü onu bastırıyor. Gülüyorsunuz.'],
+      [N, 'Bir süre ikiniz de aynı yere bakıyorsunuz. Hiçbir şey söylemiyorsunuz.'],
+      [N, 'Toprak merdivenden iniyor, elinde makinesi. “Yukarı baktım” diyor. “Üst güvertede üç kişi vardı: Bora, Saadet Hanım, bir de benim boş kahve bardağım.”'],
+      ['toprak', 'Fotoğraf oradan çekilmiş, açı belli. Ama ben çekmedim. Benim makinem bende.'],
+      [N, 'Toprak telefonunu açıp Martı Hesabı’nın karesini büyütüyor. Sol üst köşede ince, çapraz bir ışık çizgisi var.']],
       next: 'p4d' },
 
-    p4d: { set: 'iskele', mood: G, on: ['toprak', 'deniz'], lines: [
-      [N, 'İskelenin taşları güneşte ısınmış, kalabalık saat kulesine akıyor. Bir bisikletli zil çalıyor, bir simitçi tablasını başında dengeliyor, bir kedi bankın altında uyuyor.'],
-      [N, 'Toprak yanına gelip fötrünü çıkarıyor, alnını siliyor ve makinesini değil, telefonunu çıkarıyor; telefonla fotoğraf çekmeyen bir fotoğrafçının telefonu. Ekranında tek bir resim açık.'],
-      ['toprak', 'Dün gece çektiğim kare. Martı. Banyo edemedim, dijitaldi. Büyüttüm. Bak buraya.'],
-      [N, 'Ekranı iki parmağıyla büyütüyor: gün batımı, siyah bir martı, gagasında kutu, aralığından iki küçük altın parıltı. Yüzükler hâlâ kutuda. Martı düşürmemiş. Profesyonel.'],
-      ['toprak', 'Şimdi şuraya bak. Arka planda. Martının gittiği yön. Sahil yolu değil. Sahil yolunun üstü. Gazinonun çatısı. Orada eski bir baca var. Martılar bacalara yuva yapar.'],
-      [N, 'Fotoğrafın köşesinde gazinonun kiremitleri bulanık görünüyor; aralarında eğri, tuğladan bir baca. Bacanın ağzında dallar, iplikler ve bir şey daha var: tuhaf, beyaz, parlak bir şey.'],
-      ['toprak', 'Bunu kimseye göstermedim. Teyzene göstersem yarın sabah itfaiyeyle çatıya çıkar. Deniz’e göstersem bu akşam tek başına tırmanır ve düşer.'],
-      [N, 'Deniz birkaç adım ötede, haritasını açmış, otelin görevlisine adanın sokaklarını gösteriyor. Görevli, adayı Deniz’den çok daha iyi bilen biri olarak kibarca dinliyor.'],
-      [N, 'Deniz bir an başını çevirip ikinizi telefonun üstüne eğilmiş görüyor ve haritayı katlıyor; bu sefer doğru katlıyor, ama bakışı haritada değil.', 'yeniden_tanis'],
-      [N, 'Deniz bir an başını çevirip ikinizi telefonun üstüne eğilmiş görüyor. Bir saat önce Madde 3’ü bozdun; şimdi o bakışın ne demek olduğunu biliyorsun.', 'madde3_bozuk'],
-      [N, 'Deniz bir an başını çevirip ikinizi telefonun üstüne eğilmiş görüyor. Bir saat önce olgun ve medeni bir şekilde ayrıldınız; bakışını da medeni bir hızla çeviriyor.', 'ayrildik'],
-      ['toprak', 'Yüzükler bulununca Deniz Madde 4’ü okuyacak. Biliyorum. Dün gece Masa 7’de söyledi, ben de oradaydım. Yani bu fotoğraf sadece bir martı fotoğrafı değil.'],
-      [N, 'Bunu söylerken sesi bir ışığı tarif eder gibi düz. Ama telefonu tutan eli bir an duruyor; bir kareyi kendi eliyle başkasına verecek bir fotoğrafçının duraksaması bu.'],
-      ['toprak', 'Bu kareyi sana veriyorum. Ne yapacağına sen karar ver. Ben bakarım. Bakmak benim işim.'],
-      [N, 'Telefonuna bir bildirim düşüyor; Toprak’ın gönderdiği fotoğraf. Gazinonun bacası, bulanık, ama orada; iskelenin saçağında martı sesleri yükseliyor. Bu kareyle ne yapacaksın?']],
-      ipucu: 'Yüzüklerin yeri artık bir sır. Onu kiminle paylaşırsan, çatıya onunla çıkacaksın.',
+    p4d: { set: 'vapur', on: ['toprak', 'deniz'], delil: 'ust_guverte', tepki: [{ satir: 1, secenekler: [{ t: 'Sabaha kadar mı?', y: 1, cevap: 'Uyuyamadım. Kuş beni uyutmadı.' }, { t: '(ekrana eğil)', y: 0 }] }], soru: 'Toprak’ın bulduğunu kime söyleyeceksin?', lines: [
+      [N, 'Toprak makinesinin ekranını sana çeviriyor: düğün gecesinden bir kare.'],
+      ['toprak', 'Nikâhta martı kutuyu alıp çıktığında ben teras kapısındaydım. Bu kareyi çektim. Sonra sabaha kadar baktım.'],
+      [N, 'Karede martı, gagasında kutu, gazinonun çatısındaki eski tuğla bacaya doğru gidiyor. Bacanın ağzında bir şey parlıyor.'],
+      ['toprak', 'Orada bir yuva var. Yüzükler büyük ihtimalle orada. Bunu kime söyleyeceğimi bilmiyorum.'],
+      [N, 'Deniz iki sıra ötede, dürbününü çantasına koyuyor; konuşmayı duymamış.']],
+      ipucu: 'Yüzüklerin yeri bir sırdır. Kime söylersen o çatıya ilk o çıkar.',
       choices: [
-        { t: '“Döndüğümüzde çatıya birlikte çıkalım, Toprak. Sen ve ben.”', to: 'p5', set: 'yuva_toprak', adim: 'm4_yan.yuva', guven: { toprak: +1 } },
-        { t: 'Deniz’e seslen: “Deniz, gel bak. Yüzükler.”', to: 'p5', set: 'yuva_deniz', adim: 'm4_yan.yuva', guven: { deniz: +1 } },
-        { t: 'Fotoğrafı sil: “Yüzükler ben söyleyene kadar kayıp kalsın.”', to: 'p5', set: 'yuva_sir', adim: 'm4_yan.yuva', guven: { nermin: +1 }, toast: 'Toprak kaşlarını kaldırdı.' }] },
+        { t: '“Deniz’e söyle. Yüzükleri o kaybetti, o bulsun.”', to: 'p4e', set: 'yuva_deniz', guven: { deniz: +1 } },
+        { t: '“Şimdilik ikimizin arasında kalsın.”', to: 'p4e', set: 'yuva_sir', guven: { toprak: +1 } },
+        { t: '“Teyzeme söyle. Planı o yapar.”', to: 'p4e', set: 'yuva_teyze', guven: { nermin: +1 } }] },
 
-    p5: { set: 'iskele', mood: G, son: true, on: ['nermin', 'deniz', 'toprak', 'ezgi', 'bora', 'sukran'], lines: [
-      [N, 'Büyükada iskelesinde kalabalık, martılar ve bisiklet zilleri var. Çıkışta beyaz ceketli, genç bir adam, otelin görevlisi, elinde bir tabela tutuyor.'],
-      [N, 'Tabelada altın harflerle “Balayı Çifti” yazıyor ve altında iki isim var. Ezgi değil, Bora değil; senin adın ve Deniz’in adı.'],
-      [N, 'Ezgi tabelaya bakıp gözlüğünü çıkarıyor ve bir daha bakıyor. Bora gülmeye başlıyor, sonra Ezgi’nin yüzünü görünce gülmeyi bırakıyor; evliliğin ilk dersi.'],
-      [N, 'Deniz tabelaya bakmadan önce sana bakıyor. Yüzükleri iskelede gösterdin ve gözlerinde hâlâ o bacanın gölgesi var; şimdi bir de tabela. Bir sabaha iki harita fazla geliyor.', 'yuva_deniz'],
-      ['ezgi', 'Anne. Bu nedir?'],
-      ['nermin', 'Bir karışıklık kızım. Rezervasyonu telefonla yaptım. Adları ben söyledim. Ama heyecandan karıştırmışım. Balayı süiti onların adına çıkmış. Sizinki standart oda. İki ayrı yatak. Olur öyle.'],
-      [N, 'Teyzen bunu söylerken gözlerini kırpmıyor. Nermin Teyze heyecandan hiçbir şeyi karıştırmaz; bunu iskeledeki herkes biliyor, otelin görevlisi hariç.'],
-      [N, 'Otel görevlisi tabelayı biraz daha kaldırıp gülümsüyor. “Hoş geldiniz. Süitinizde sizi bir sürpriz bekliyor.”'],
-      [N, 'Ezgi “Ne sürprizi?” diye soruyor. Görevli Ezgi’ye, elindeki kâğıda, sonra yine Ezgi’ye bakıyor: “Siz de hoş geldiniz efendim. Standart odanız ikinci katta; manzarası avluya.”'],
-      [N, 'Deniz önce tabelaya, sonra sana, sonra yine tabelaya bakıyor ve haritacı yüzüyle bir kroki hesaplıyor: bir süit, iki kişi, bir sözleşme ve o sözleşme bugün bitti.'],
-      ['deniz', 'Biz bugün ayrıldık. Bir saat önce. Olgun ve medeni.', 'ayrildik'],
-      ['deniz', 'Biz bugün ayrıldık. Bir saat önce. Yarın yeniden tanışacaktık.', 'yeniden_tanis'],
-      ['deniz', 'Biz bugün ayrılmadık. Bir saat önce. Ama bu kadar hızlı da olmasın.', 'madde3_bozuk'],
-      ['deniz', 'Pusulam cebimde, sayende. Ama şu an kuzey neresi, hiç bilmiyorum.', 'm4_pusula_bulundu'],
-      ['deniz', 'Pusulamı da kaybettim. Bir süitim var, bir pusulam yok. Haritacı için kötü bir gün.', 'm4_pusula_kayip'],
-      ['nermin', 'Ben karışmam. Otel karıştırdı. Bir şey olmaz. Süitin balkonu denize bakıyormuş.'],
-      [N, 'Bora gülmeye karar veriyor. “Ben standart odayı severim. Standart iyidir, sürpriz yok.” Ezgi öyle bir bakıyor ki Bora gülmeyi yarıda kesiyor.'],
-      [N, 'Ezgi’nin bakışında vapurdan kalma bir soru var. Bora o soruyu görüyor ve başını öbür tarafa, saat kulesine çeviriyor; saat on bir, balayının ikinci saati.'],
-      [N, 'Toprak’ın makinesi bir kez tıklıyor; tabelayı çekmiş. Teyzen ona bakıp aferin der gibi başını sallıyor, Toprak sallamıyor; kareye uzun uzun bakıyor.'],
-      [N, 'Arkanızda bir vapur düdüğü yükseliyor; sizden on dakika sonra kalkan vapur iskeleye yanaşıyor. Kalabalık ikiye ayrılıyor, bir bisikletli kenara çekiliyor.'],
-      [N, 'Tahta iskeleden önce güneşe karşı açılmış, dantel kenarlı, açık yeşil bir şemsiye iniyor. Sonra şemsiyenin altında bir topuz; teyzeninkinden bir parmak daha yüksek.'],
-      [N, 'Saadet Hanım şemsiyeyi görünce gözlüğünü takıyor, sonra çıkarıp zincirinde sallanmaya bırakıyor. Bir şey söylemiyor, ama örgü çantasını öbür koluna, teyzenin tarafına geçiriyor.'],
-      [N, 'Kadın iskelenin ortasında duruyor; boynunda zincirli bir gözlük, kolunda teyzeninkinin aynısı bir rugan çanta, yalnız kırmızı. Arkasında valizlerini taşıyan genç bir kadın var.'],
-      [N, 'Nermin Teyze’nin elindeki çanta yavaşça aşağı iniyor ve topuzundan bir toka düşüyor; bu sefer almıyor.'],
-      ['sukran', 'Nermin. Ne tesadüf. Ben de yeğenimle bir haftalığına adaya geldim. Yeğenim haritacı. Duydum ki sizin de bir haritacınız varmış.'],
-      [N, 'Kadının bakışı, bir terzinin kumaşa baktığı gibi, Deniz’in üstünde duruyor. Arkasındaki genç kadın Deniz’e bakıp utangaç bir el sallıyor.'],
-      ['nermin', 'Şükran.'],
-      [N, 'Teyzen yalnızca bu adı söylüyor; kırk yıldır her şeyi söyleyen kadın yalnızca bir isim. İskelede martılar bile susuyor.'],
-      [N, 'Şükran Hanım şemsiyesini kapatıp çantasından yeşil kapaklı, köşeleri kıvrık, kalın bir defter çıkarıyor; Nermin Teyze’ninkinin ikizi. Çöpçatanlar da, belli ki, silahlarını eşleştirir.'],
-      ['sukran', 'Bu ada iki çöpçatana küçük gelir, Nermin. Bir haftan var.']],
-      gelecek: 'Gelecek bölüm: İki Kişilik Süit. Bir süit, iki ayrı oda, iki çöpçatan, bir haritacı yeğen ve Bora’nın sırrı. Bir de gizli fotoğrafçı adaya inmiş.' }
+    p4e: { set: 'vapur', on: ['deniz', 'nermin', 'toprak'], lines: [
+      [N, 'Deniz’in gözleri parlıyor. “Bir yuva” diyor. “Martının bir adresi var. Adresi olan her şey bulunur.”', 'yuva_deniz'],
+      [N, 'Toprak makinesini kapatıp “Tamam” diyor. “İkimizin arasında.” Bunu söylerken bir an fazla gülümsüyor.', 'yuva_sir'],
+      [N, 'Teyzen defterini açıp bir şey yazıyor. “Çatı. Merdiven. Bekçi” diyor. Planın ilk üç kelimesi.', 'yuva_teyze'],
+      [N, 'Vapur Kınalı’yı, Burgaz’ı, Heybeli’yi geçiyor. Her iskelede birkaç kişi iniyor; teyzen her inen bekâra bir kere bakıyor.'],
+      [N, 'Büyükada göründüğünde Ezgi Sıra 8’den kalkıp pencereye yapışıyor. Bora arkasında duruyor.']],
+      next: 'p4f' },
+
+    p4f: { set: 'iskele', mood: 'bahce', on: ['ezgi', 'bora'], tepki: [{ satir: 1, secenekler: [{ t: 'Ne güzel, değil mi?', y: 1, cevap: 'Güzel. Güzel olmasa daha kolaydı.' }, { t: '(sus)', y: 0 }] }], lines: [
+      [N, 'Vapur iskeleye yanaşıyor. Halatlar atılıyor, rampanın demiri tahtalara çarpıyor.'],
+      ['ezgi', 'Adaya ilk kez on yaşında gelmiştim. Annem beni bir faytona bindirdi, “Bir gün balayına burada geleceksin” dedi. Haklı çıktı. Annem hep haklı çıkıyor.'],
+      [N, 'Ezgi valizini kendisi taşıyor; Bora’nın uzattığı eli görmüyor. Bora iki adım arkasından yürüyor.', 'k4_bora_soyle'],
+      [N, 'Ezgi Bora’nın koluna giriyor, rampadan birlikte iniyorlar. Bora’nın iç cebindeki zarf her adımda biraz daha ağırlaşıyor.', 'k4_bora_sakla']],
+      next: 'p5' },
+
+    p5: { set: 'iskele', mood: 'bahce', on: ['nermin', 'sukran', 'deniz'], soru: 'Şükran Hanım’a ne diyeceksin?', lines: [
+      [N, 'Büyükada iskelesi. Bir otel görevlisi elinde tabela tutuyor: “Balayı Çifti.” Altında senin ve Deniz’in adı.'],
+      [N, 'Deniz tabelaya bakıp boğazını temizliyor. Teyzen görevlinin elini sıkıyor, sanki tabelayı kendisi yazmış. Yazmış.'],
+      [N, 'İskelenin ucunda açık yeşil, dantel bir şemsiye açılıyor. Altında zincirli gözlüklü, kırmızı rugan çantalı bir kadın; yanında gözlüklü, kısa saçlı genç bir kadın.'],
+      ['nermin', 'Şükran. Kırk yıldır görmedim, bugün görmek zorunda kaldım. Bu ailenin öbür çöpçatanı.'],
+      ['sukran', 'Nermin. Bu ada iki çöpçatana küçük gelir. Bir haftan var. Yeğenim Melis’le tanışın; haritacı.']],
+      ipucu: 'Şükran Hanım’ın gözü Deniz’de, yeğeni de haritacı. Bu bir selam değil, bir hamle.',
+      choices: [
+        { t: 'Gülümse: “Hoş geldiniz. Ada büyük, herkese yeter.”', to: 'p6', set: 'sukran_selam', guven: { nermin: -1 } },
+        { t: 'Teyzenin koluna gir: “Biz hep birlikteyiz, Şükran Hanım.”', to: 'p6', set: 'sukran_meydan', guven: { nermin: +1 } },
+        { t: 'Deniz’in elini tut. Bir şey söyleme.', to: 'p6', set: 'sukran_el', guven: { deniz: +1 } }] },
+
+    p6: { set: 'sokak', mood: 'bahce', on: ['sukran', 'nermin', 'deniz'], lines: [
+      [N, 'Şükran Hanım kaşlarını kaldırıyor. “Herkese yetmez yavrum” diyor. “Hiçbir ada yetmez.”', 'sukran_selam'],
+      [N, 'Şükran Hanım koluna giren eline bakıp gülüyor. “Nermin’in yeğeni” diyor. “Tabii. Aynı topuz, başka bir baş.”', 'sukran_meydan'],
+      [N, 'Deniz’in elini tutuyorsun. Deniz bir an donuyor, sonra parmaklarını seninkilere geçiriyor. Şükran Hanım bunu not ediyor; yeşil kapaklı bir deftere.', 'sukran_el'],
+      [N, 'Melis Deniz’e elini uzatıyor. “Ege kıyılarını çiziyorum” diyor. “Bir yıllık bir gemi projesi. Sizin adınızı çok duydum.”'],
+      [N, 'Deniz elini sıkıyor ve bir an fazla tutuyor; harita konuşan biriyle ilk kez karşılaşmış gibi.'],
+      [N, 'Faytonlar yokuşa dizilmiş. Teyzen bir faytona biniyor, Şükran Hanım öbürüne. İki fayton aynı otele gidiyor.'],
+      [N, 'Otelin resepsiyonunda Ezgi ile Bora’ya avluya bakan standart bir oda veriliyor; iki ayrı yatak. Sana ve Deniz’e bir anahtar uzatılıyor: “Balayı süiti.”']],
+      next: 'p6k' },
+
+    p6k: { set: 'sokak', mood: 'bahce', on: ['ezgi', 'nermin', 'deniz'], tepki: [{ satir: 2, secenekler: [{ t: 'Haklısın.', y: 1, cevap: 'Biliyorum. Annem de biliyor, sorun o.' }, { t: '(anahtara bak)', y: 0 }] }], soru: 'Süitin anahtarını ne yapacaksın?', lines: [
+      [N, 'Ezgi anahtara bakıyor, sonra annesine. Teyzen başka tarafa, çok uzaklara bakıyor.'],
+      [N, 'Resepsiyondaki genç “Başka oda yok” diyor. “Son iki odayı da bir hanımefendi tuttu. Yeşil şemsiyeli.” Teyzenin yüzü bir an kararıyor.'],
+      ['ezgi', 'Anne. Balayı benim balayım. Süit neden onlara?'],
+      ['nermin', 'Çünkü sizin evliliğiniz kâğıtta, yavrum. Onlarınki daha kâğıtta bile değil. Yardıma ihtiyaçları var.'],
+      [N, 'Deniz anahtara bakıyor, sonra sana. Kulakları kızarmış. Anahtarlığın ucunda kocaman, kırmızı, kalp biçimli bir plastik sallanıyor.']],
+      ipucu: 'Bir anahtar bir haftanın kimin olacağını belirler. Ezgi de bekliyor.',
+      choices: [
+        { t: 'Anahtarı Ezgi’ye uzat: “Al. Balayı senin.”', to: 'p7', set: 'anahtar_ezgi', guven: { nermin: -1 } },
+        { t: 'Anahtarı al. Teyzenin planı, teyzenin süiti.', to: 'p7', set: 'anahtar_sen', guven: { nermin: +1 } },
+        { t: 'Anahtarı Deniz’e uzat: “Sen kaybetme yeter.”', to: 'p7', set: 'anahtar_deniz', guven: { deniz: +1 } }] },
+
+    p7: { set: 'sokak', mood: 'bahce', on: ['ezgi', 'nermin', 'deniz'], lines: [
+      [N, 'Ezgi anahtarı alıyor ve bir saniye sonra geri veriyor. “Annem bu süiti ölse bize vermez” diyor. “Ama teşekkürler. Bunu unutmam.”', 'anahtar_ezgi'],
+      [N, 'Anahtarı alıyorsun. Teyzen başını sallıyor, bir şey demiyor; ama topuzu biraz daha dik duruyor.', 'anahtar_sen'],
+      [N, 'Deniz anahtarı alıp hemen cebine koyuyor, cebine iki kez vuruyor. “Kaybetmem” diyor. Kimse ona inanmıyor; sen bile.', 'anahtar_deniz'],
+      [N, 'Merdivenleri çıkarken telefonun titriyor. Martı Hesabı üçüncü fotoğrafı atmış: iskele, tabela, iki çöpçatan. Sol üst köşede aynı ince ışık çizgisi.']],
+      next: 'p8' },
+
+    p8: { set: 'oda', on: ['deniz'], soru: 'Deniz’in peçetesine ne katlayacaksın?', tepki: [{ satir: 1, secenekler: [{ t: 'Yine mi peçete?', y: 1, cevap: 'Her akşam dokuzda. Sözleşmede yazmıyor ama.' }, { t: '(saate bak)', y: 0 }] }], lines: [
+      [N, 'Saat dokuz. Süitin balkonunda Deniz, elinde otelin beyaz peçetesi, denize bakıyor. Aşağıda faytonların nalları taşlarda tıkırdıyor.'],
+      ['deniz', 'Bir aydır her akşam dokuzda sana bir peçete yolladım. Bu akşam yanındayım. Fotoğraf çekmeye gerek yok galiba.'],
+      [N, 'Deniz peçeteyi sana uzatıyor. “Bu akşam sen katla” diyor. “Ben hep katladım, sen hiç katlamadın.”'],
+      [N, 'Peçete elinde, ince ve beyaz. Saadet Hanım’ın kuğusunu, Deniz’in kayıklarını, nişandaki uçağı düşünüyorsun.']],
+      ipucu: 'Bir peçetenin ne olacağı katlayanın gününe bağlıdır. Deniz bunu bilir.',
+      choices: [
+        { t: 'Bir kayık katla. İyi gün kayığı.', to: 'p9', set: 'pecete_kayik', guven: { deniz: +1 } },
+        { t: 'Bir uçak katla, kanadına yaz: “Acil durum çıkışı: sağda.”', to: 'p9', set: 'pecete_ucak', guven: { deniz: +1 } },
+        { t: 'Peçeteyi katlamadan geri ver: “Ben bilmem, sen öğret.”', to: 'p9', set: 'pecete_ogret' }] },
+
+    p9: { set: 'oda', son: true, on: ['deniz'], lines: [
+      [N, 'Kayık biraz yamuk çıkıyor. Deniz onu avucuna alıp balkonun demirine, denize bakacak şekilde koyuyor. “İyi gün” diyor. “Bugün iyi gündü.”', 'pecete_kayik'],
+      [N, 'Uçağın kanadına yazıyorsun. Deniz okuyunca burnundan kısa bir gülüşle gülüyor. “Nişandaki” diyor. “Hatırlıyorsun.” Uçağı cebine koyuyor.', 'pecete_ucak'],
+      [N, 'Deniz peçeteyi alıp ellerini senin ellerinin üstüne koyuyor ve ilk katı birlikte yapıyorsunuz. Bir kuğu çıkıyor; kötü gün kuğusu, ama iki kişinin.', 'pecete_ogret'],
+      [N, 'İçeride kedi boyundaki kanepe, gül yapraklarından kalp ve iki şişe ayran bekliyor. Deniz kanepeye bakıp derin bir nefes alıyor.'],
+      [N, 'Yastığın üstünde bej bir zarf duruyor. Odaya girdiğinizde orada değildi.']],
+      gelecek: 'Gelecek bölüm: İki Kişilik Süit. Zarfın gönderen adresi yok, kokusu var; Şükran Hanım’ın da teyzene bir teklifi.' }
   }
 };

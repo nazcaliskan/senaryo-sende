@@ -1,276 +1,385 @@
 import { N } from '../_ortak.js';
 import { sonlar } from './sonlar.js';
 
-// Yüzüğü Martı Kaptı · Sezon uzatması · Bölüm 10 (final): "Herkesin Bir Yeri"
-// Biçim: yali/bolum2.js'in başındaki açıklamayla aynı.
-// Bu bölümde `son: true` düğümü YOK; bölüm sezonun sonlarıyla (`end`) biter. Sonlar sonlar.js'te; hikâyenin `sonlar`
-// sözlüğünde de aynı kimlikle durur. 3. bölümün eski final kararı (d4b'nin "Sen nereye koşacaksın?" sorusu) ve d5a-d5c
-// buraya taşındı; metinleri yüzük törenine göre yeniden yazıldı.
-// Akış: kulis (Nermin Teyze yüzükleri ve martının balkonuna bıraktığı peçeteyi aynı kutuya koymuş) > salon (yerin, Toprak
-// İzmir'den dönüyor) > suçlama (Martı Hesabı kim? Saadet seçeneği delil_bantli_lens ya da delil_zarf_koku ile açılır) >
-// Saadet Hanım'ın itirafı > Hilmi Bey'in sorusu > yüzük anı, martı kutuyu kapar > son karar > d5a / d5b / d5c / e_kac.
-//
-// Mekânlar: oda (gazinonun kulisi), gazino (salon), bahce (gece terası, 'yali' ışığı), iskele (gazinonun iskelesi, gece).
-// Önceki bölümlerden okunan bayraklar: masa_yedi, masa_deniz, masa_toprak, izmir_git, izmir_kal, izmir_telefon, oto_ayna,
-//   oto_sen, oto_bos, nermin_evet, nermin_bekle, nermin_kendi, hilmi_toren, hilmi_yavas, hilmi_simdi, bora_guvercin,
-//   bora_kartsiz, bora_prova, simit_bol, simit_sakla, simit_ver, soz_tahmin, imza_git, imza_kal, imza_sart, taslak_sen,
-//   ayakkabi_deniz, ayakkabi_toprak, ayakkabi_yalniz, acik_soz, defter, rulo_al, sukran_dans.
-// Bu bölümün bayrakları: ezgi_ayna / ezgi_kutu / ezgi_teyze, selam_deniz / selam_toprak / selam_masa,
-//   sucla_saadet / sucla_sukran / sucla_toprak / sucla_yok, saadet_saril / saadet_gul / deniz_saril,
-//   sandalye_son / mikrofon_ver / uzaktan, son_deniz / son_toprak / son_nermin / son_kapi,
-//   takas_son / itiraf, kadraj / masa7_don, defter_ac / kendi_masam.
+// Yüzüğü Martı Kaptı · Bölüm 10 (sezon finali): "Herkesin Bir Yeri"
+// 2026-12 yeniden yazım. Kanon ve karar omurgası: docs/MASA_KANON.md
+// Yüzük töreni akşamı, eski gazino. Kulis (kutuda yüzükler ve martının teyzenin balkonuna bıraktığı Madde 4), salon, teyzenin
+// mikrofonu: Martı Hesabı kim? (kanıt). Doğru kanıtla Saadet Hanım'ın itirafı; iki kez yanlış suçlama, bir ay boyunca yalan
+// söylemiş biri için karanlık sona gider (e_sahte). Kırk yılın sırası (sıra), Hilmi Bey'in mikrofonsuz sorusu, yüzük anı, martı kutuyu kapar.
+// Sonra kapılar: iki defter (e_liste), Masa 12 (e_masa12), Masa 7 (e_tac), teras (e_kare), iskele (e_dans / e_itiraf / e_pusula).
+// Son seçim (y9) yalnızca açılmış kapılar arasından; e_kac her zaman açık.
+// Kapı kararları gizli bir sayaç da artırır (kp_*): yol testi son bölümü bayraklarla değil ölçerlerle ayıklıyor.
+// Mekânlar: oda (kulis), gazino (salon, 'disko' ışığıyla da), bahce (teras, 'yali' ışığı), iskele (gece).
+// Okunan önceki bayraklar: bütün k-bayrakları (sonların ep_ düğümlerinde), izmir_git, ayakkabi_yalniz, delil_*, ölçerler
+//   (deniz, toprak, nermin, gizli durust).
+// Büyük kararlar: k10_teyze_evet / k10_teyze_kendin / k10_teyze_bekle (y3c), k10_son_* (y9).
+// Mini oyunlar: g10kanit Martı Hesabı kim (kanıt) · g10sira kırk yılın sırası (sıra).
 
 export const cast = {};
 
-const T = 'yali'; // gece terası
+const D = 'disko';
 
 export const bolum10 = {
-  start: 'y0',
+  start: 't0soguk',
+  onceki: [
+    ['Saadet Hanım’ın eski telefonunun kamerası çatlak ve bantlı.'],
+    ['Toprak’ın otoportresinde onunla birlikte çerçevenin içine girdin.', 'k9_oto_sen'],
+    ['Toprak’a kendini karşı evin camındaki yansımasından çektirdin.', 'k9_oto_ayna'],
+    ['Toprak’ın otoportresini boş bir çerçeve olarak bıraktın.', 'k9_oto_bos'],
+    ['Saadet Hanım’a telefonun ne zaman çatladığını sordun. “Yarın” dedi.', 'k9_tel_sor'],
+    ['Saadet Hanım’ın telefonunu bir şey sormadan geri verdin.', 'k9_tel_sus'],
+    ['Saadet Hanım’ın çatlak telefonunu Deniz’e gösterdin.', 'k9_tel_deniz']],
+  gorevler: [
+    { id: 'e10_toren', ad: 'Herkesin bir yeri', alt: 'Bu gece yüzükler takılacak, Martı Hesabı açıklanacak, Madde 4 okunacak. Herkes kendi masasına oturacak.',
+      adimlar: [{ id: 'kulis', ad: 'Kulisteki kutu' }, { id: 'marti', ad: 'Martı Hesabı’nı göster' }, { id: 'sira', ad: 'Kırk yılı sırala' },
+        { id: 'teyze', ad: 'Teyzenin cevabı' }, { id: 'son', ad: 'Kendi masanı seç' }], gerek: 3,
+      odul: { not: 'Bu gece kimin yanında durduysan, son kapı onun kapısı.' } }],
   nodes: {
-    y0: { set: 'oda', bolum: 'Bölüm 10 · Herkesin Bir Yeri', on: ['ezgi', 'nermin'], lines: [
-      [N, 'Yüzük töreni akşamı. Bu gece üç şey olacak: yüzükler parmaklara takılacak, Martı Hesabı kim, açıklanacak, ve Madde 4 sonunda okunacak.'],
-      [N, 'Yer yine düğünün yapıldığı eski gazino, yine o kulis. Aynanın çevresindeki ampullerden biri hâlâ yanıp sönüyor. Kimse değiştirmemiş.'],
-      [N, 'Ezgi aynanın önünde. Bu sefer gelinlik değil, açık mavi sade bir elbise. Saçında yine o küçük taç. Parmağı boş; bu gece dolacak, martı izin verirse.'],
-      [N, 'Afişin köşesine Ceren’in el yazısıyla bir not iliştirilmiş: “Ağlamayı bitirdim. Şarkıya geçiyorum. C.”'],
-      [N, 'Aynanın kenarında teyzenin el yazısıyla “Şahit” yazan bir vapur bileti. Ezgi onu adadan beri orada saklıyor.'],
-      ['ezgi', 'Düğün günü bu aynaya bakıp kalbim küt küt atıyordu. Bugün de atıyor. Ama başka. Bir ayda evlendim, balayına gittim, kocamdan kaçtım, kocama döndüm. Annem nişanlandı galiba. Sırada ne var?'],
-      [N, 'Bunu aynadan sana bakarak söylüyor. “Sırada ne var?” sorusu senin için. Sonra bir şey demiyor, yalnızca gülüyor. Haftalardır ilk kez aynaya gülen bir Ezgi.'],
-      [N, 'Kapı çalınmadan açılıyor. Nermin Teyze: topuz yerinde, ruj yerinde, yakasında gümüş bir kuğu broş. Elinde ağzı sıkıca bağlı kırmızı kadife bir kese.'],
-      ['nermin', 'Yüzükler. Söz verdiğim gibi. Yerlerinde. Dün gece kimse uyumadı, biliyorum. Ben de uyumadım. Kırk yıl önce de uyumamıştım.'],
-      [N, 'Hatırlatayım: yüzükler dün gece kaybolmuştu, yerinde teyzenin imzalı peçetesi vardı. Demek ki alan teyzenmiş.'],
-      [N, 'Keseden lacivert kadife kutuyu çıkarıp açıyor. Üstünde hâlâ martının gaga izleri. İçinde iki yüzük ve altlarında katlanmış, yıpranmış, kenarında diş izi olan bir peçete.'],
-      ['nermin', 'Dün gece yarısı martı balkonuma geldi. Çamaşır ipime kondu. Gagasında bu vardı. Ben de ona bir simit verdim. Pazarlık. Kırk yıllık çöpçatanım; martıyla da anlaşırım.'],
-      ['nermin', 'Okumadım. Yemin ederim. Biraz okudum. Bir kelime. Gerisini okumadım. Onu okuyacak olan belli.'],
-      [N, 'Yanakları kızarıyor ve hangi kelimeyi okuduğunu söylemiyor.'],
-      ['ezgi', 'Anne. Hangi kelime?'],
-      ['nermin', 'Ben karışmam.'],
-      [N, 'Deniz’in Madde 4’ü. Yirmi gündür kayıp, bir haftadır bir yuvada, bir gecedir bir kesede. Şimdi iki altın halkanın altında. Dünyanın en iyi korunan peçetesi, valla.'],
-      [N, 'Boş peçeteye sen bir cümle yazmıştın, Deniz onu göğüs cebinde taşıyor. Şimdi iki peçete aynı salonda. Birinin ne dediğini sen biliyorsun, öbürününkini o.', 'taslak_sen'],
-      [N, 'Ezgi düğündeki ayakkabılarını giymiş. Tabanında senin adın, Deniz’in adının yanında. Biraz silik ama duruyor.', 'ayakkabi_deniz'],
-      [N, 'Ezgi düğündeki ayakkabılarını giymiş. Tabanında senin adın, Toprak’ın adının yanında. Ezgi annesine “Plan B” diye fısıldıyor; teyzenin kaşı kalkıyor.', 'ayakkabi_toprak'],
-      [N, 'Ezgi düğündeki ayakkabılarını giymiş. Tabanında senin adın, kalbin ortasında tek başına. “Hâlâ silinmedi. Çok dans etmem lazım.”', 'ayakkabi_yalniz'],
-      [N, 'Kapının altından salonun sesi sızıyor: tabak sesi, koşan bir çocuk, denenen bir mikrofon. Düğün akşamındaki sesin aynısı.'],
-      [N, 'Teyzen kutuyu kapatıp sana uzatıyor, Ezgi aynadan bakıyor. Kutu iki kadının arasında havada. Ne yapıyorsun?']],
-      ipucu: 'Kutunun içinde iki yüzük ve bir söz var. Onu kime verirsen, bu gecenin ilk kapısını o açacak.',
+    t0soguk: { set: 'gazino', mood: D, soguk: true, lines: [
+      [N, 'Bir salon, otuz masa, bir kürsü. Avizenin kristalleri bu gece pembe.'],
+      [N, 'Teras kapısı açık; dışarıdaki numarasız masada bir tabak simit duruyor, yarısı eksik.'],
+      [N, 'Yüzük masasının üstünde lacivert bir kutu. Teras kapısının pervazında gri bir kanat.']],
+      next: 'y0' },
+
+    y0: { set: 'oda', bolum: 'Bölüm 10 · Herkesin Bir Yeri', on: ['ezgi', 'nermin'], tepki: [{ satir: 3, secenekler: [{ t: 'Hangi kelime?', y: 0, cevap: 'Söylemem. Sahibi söyleyecek.' }, { t: '(kutuya bak)', y: 0 }] }], lines: [
+      [N, 'Yüzük töreni akşamı. Gazinonun kulisindeki aynanın çevresindeki ampullerden biri hâlâ yanıp sönüyor; kimse değiştirmemiş.'],
+      [N, 'Ezgi açık mavi bir elbiseyle aynanın karşısında. Saçında bu sefer tel toka yok; yalnızca annesinin siyah sedefli tokası.'],
+      [N, 'Teyzen kadife kutuyu kucağında tutuyor. Açıyor: iki altın yüzük ve yanlarında katlanmış, yıpranmış bir peçete.'],
+      ['nermin', 'Martı dün gece balkonuma bıraktı. Sabah çayımı içerken buldum. Madde 4. Bir kelime okudum. Sadece bir kelime, yemin ederim.'],
+      [N, 'Teyzen kutuyu kapatıp sana uzatıyor. “Bu gece kim taşıyacak?” diyor. Kırk yılda ilk kez soruyor.']],
+      next: 'y0a' },
+
+    y0a: { set: 'oda', on: ['ezgi', 'nermin'], soru: 'Kutuyu bu gece kim taşıyacak?', lines: [
+      ['nermin', 'Kırk yıl önce de yüzükleri ben saklamıştım. Bir düğünde, yanlış bir masada. Ondan sonra bütün yüzükleri hep ben taşıdım.'],
+      [N, 'Ezgi aynadan annesine değil, annesinin yüzüne dönüyor. Kulisin kapısının ardında orkestra akort ediyor.']],
+      ipucu: 'Kutu bu gece bir martının da hedefi. Kimin elinde olursa olsun.',
       choices: [
-        { t: 'Kutuyu Ezgi’ye ver: “Senin törenin. Senin yüzüklerin.”', to: 'y1', set: 'ezgi_kutu', guven: { nermin: +1 } },
-        { t: 'Kutuyu teyzene geri ver: “Sen kurdun bu masayı teyze. Sen taşı.”', to: 'y1', set: 'ezgi_teyze', guven: { nermin: +1 } },
-        { t: 'Kutuyu cebine koy: “Martıya karşı benim cebim. Bu gece ben taşırım.”', to: 'y1', set: 'ezgi_ayna', guven: { deniz: +1 } }] },
+        { t: 'Kutuyu Ezgi’ye ver: “Senin törenin. Senin yüzüklerin.”', to: 'y0b', set: 'kutu_ezgi', adim: 'e10_toren.kulis', guven: { nermin: +1 } },
+        { t: 'Kutuyu teyzene geri ver: “Sen kurdun bu masayı teyze. Sen taşı.”', to: 'y0b', set: 'kutu_teyze', adim: 'e10_toren.kulis', guven: { nermin: +1 } },
+        { t: 'Kutuyu cebine koy: “Martıya karşı benim cebim. Bu gece ben taşırım.”', to: 'y0b', set: 'kutu_sen', adim: 'e10_toren.kulis', guven: { deniz: +1 } }] },
+
+    y0b: { set: 'gazino', on: ['deniz', 'toprak'], soru: 'Önce kimin yanına gideceksin?', lines: [
+      [N, 'Ezgi kutuyu alıp göğsüne bastırıyor: “Benim.” Teyzen bir an ne yapacağını bilmiyor, sonra kızına sarılıyor.', 'kutu_ezgi'],
+      [N, 'Teyzen kutuyu alıp rugan çantasına değil, eline koyuyor. “Bir kez daha taşırım” diyor. “Son kez.”', 'kutu_teyze'],
+      [N, 'Kutuyu cebine koyup fermuarı çekiyorsun. Teyzen fermuara bakıyor, başını sallıyor. “Martı seni tanıyor” diyor. “İyi.”', 'kutu_sen'],
+      [N, 'Salona çıkıyorsun. Masaların üstünde isim kartı yok; oturma planı Toprak’ın üç yüz düğün fotoğrafının arkasına yazılmış, her masada bir fotoğraf.'],
+      [N, 'Deniz Masa 7’nin yanında, lacivert takımı, yeşil çorapları. Cebinde katlanmış bir kâğıt var; gemi sözleşmesi.', 'k8_gemi_git'],
+      [N, 'Deniz Masa 7’nin yanında, lacivert takımı, yeşil çorapları. Kulağının arkasında bir kalem; cebinde hiçbir sözleşme yok.', 'k8_gemi_kal'],
+      [N, 'Deniz Masa 7’nin yanında. Cebinde şartlı bir sözleşme var; son karar bu geceden sonra.', 'k8_gemi_sart'],
+      [N, 'Toprak sekize beş kala kapıdan giriyor; fötrü elinde, ceketinde havaalanının kokusu. İzmir’den dönmüş; vitrin onun.', 'izmir_git'],
+      [N, 'Toprak salonun bir köşesinde makinesini kuruyor; bu gece makine sehpada, kendisi sehpanın önünde.', '!izmir_git']],
+      ipucu: 'Bu gece herkes bir yerde duracak. İlk kimin yanında durduğun görülecek.',
+      choices: [
+        { t: 'Deniz’in yanına git', to: 'y1', set: 'selam_deniz', guven: { deniz: +1 } },
+        { t: 'Toprak’ın yanına git', to: 'y1', set: 'selam_toprak', guven: { toprak: +1 } },
+        { t: 'Masa 7’ye otur, ikisine de el salla', to: 'y1', set: 'selam_masa', guven: { nermin: +1 } }] },
 
     y1: { set: 'gazino', on: ['deniz', 'toprak', 'nermin'], lines: [
-      [N, 'Ezgi kutuyu alıp göğsüne bastırıyor: “Benim.” Sonra annesine aynadan değil, yüzüne dönüyor. Teyzen bir an ne yapacağını bilmiyor, sonra kızına sarılıyor. Topuzundan bir toka düşüyor.', 'ezgi_kutu'],
-      [N, 'Teyzen kutuyu alıp rugan çantasına değil, elinde tutuyor. “Kırk yıl herkesin yüzüğünü taşıdım” diyor, “bir kez daha taşırım.” Ezgi annesine aynadan değil, yüzüne bakarak gülümsüyor.', 'ezgi_teyze'],
-      [N, 'Kutuyu cebine koyuyorsun. Teyzen bakıp başını sallıyor: “Organizatör. Sonunda gerçekten.” Ezgi aynadan göz kırpıyor ve sen cebinin üstüne iki kez hafifçe vuruyorsun.', 'ezgi_ayna'],
-      [N, 'Aynı gazino, aynı avize. Ama bu gece başka. Her masada bir kuğu ve yanında bir simit. Teyzenin “Simit yasak” notu bir gecede fikir değiştirmiş.'],
-      [N, 'Kuğuların hepsi aynı elden; boyun kıvrımları aynı, gagaları düzeltilmiş. Kaç tane olduklarını saymıyorsun, ama nişandaki börek garsonu sayıyor: “Yüz on iki. Yine bir tane fazla.”'],
-      [N, 'Girişte bir oturma planı; bu sefer Toprak’ın fotoğraflarının arkasına yazılmış, her masa bir fotoğraf. Masa 7’ninki: masaların altında, dizlerinin üstünde bir sağdıç.'],
-      [N, 'Nikâh masasının yerinde kadife yastıklı bir yüzük masası, yanında kürsü ve mikrofon. Teras kapısının dışında numarasız küçük bir masa, üstünde bir tabak simit.'],
-      [N, 'Masa 7 yine aynı yerde, aynı çiçekçinin kalp aranjmanıyla. Mimar ile bileği çıplak Ceren yan yana, dişçi ile Melis el ele. Bebek masanın etrafında daireler çiziyor.'],
-      [N, 'Dayı oğlu kırk tepsi böreğin ilkine dalmış. Dişçi ona diş ipi uzatıyor, dayı oğlu böreğe devam ediyor. Mimar: “Yük dağılımı.” Kimse anlamıyor.'],
-      [N, 'Ezgi ile Bora girişte. Bora’nın takımı gerçek, kravatı düz. Bir hala: “Damat bey, işler nasıl?” Bora: “Yedinci kat. Martı çıkmıyor.”'],
-      [N, 'Kartın kendi seçtiğin yerde, Masa 7’de. Mimar sana sandalye çekiyor, dişçi bu sefer Melis’in çizdiği bir haritanın arkasında yeni bir adres olan bir kartvizit uzatıyor.', 'masa_yedi'],
-      [N, 'Kartın yüzük masasının yanında, sağdıcın sandalyesinin yanında. Deniz sandalyesinin arkasında duruyor ve seni görünce sandalyeni çekiyor; eli titremiyor.', 'masa_deniz'],
-      [N, 'Kartın teras kapısının yanında, fotoğrafçının yerinde; Toprak’ın makine çantası sandalyenin altında. Kartın yanına kalemle küçük bir yıldız çizilmiş; teyzenin yıldızı.', 'masa_toprak'],
-      [N, 'Deniz yüzük masasının yanında: lacivert takım, yeşil çorap, yeni ayakkabılar. Kravat yok; o hâlâ bir yuvada. Göğüs cebine dokunuyor ama peçete orada değil; kutuda.'],
-      [N, 'Deniz peçetenin kutuda olduğunu bilmiyor; teyzen de, kimse de ona söylememiş. Yalnızca yüzüklerin bulunduğunu biliyor; bir ay önce bu salonda, yüzükler bulununca okuyacağım demişti.'],
-      [N, 'Deniz’in cebinde imzalı bir sözleşme var: pazartesi bir gemi, bir yıl. Bu gece bunu hiç söylemiyor, ama ara sıra pencereye, denize bakıyor.', 'imza_git'],
-      [N, 'Deniz’in cebinde imza yok; gemi başka bir haritacıyla gidecek. Deniz bu gece pencereye hiç bakmıyor, yalnızca salona, masalara ve sana bakıyor.', 'imza_kal'],
-      [N, 'Kaptanın verdiği bir ay bu gece doluyor. Deniz saatine bakıyor ve bir aydır ilk kez bir şeyin bitmesini değil, başlamasını bekliyor.', 'imza_sart'],
-      [N, 'Kapı açılıyor ve Toprak giriyor; fötr yamuk, ceket omzunda, gözleri yorgun ama parlak. İzmir’den altı uçağıyla gelmiş; bir elinde makine, öbüründe bir kâğıt.', 'izmir_git'],
-      ['toprak', 'Ev sahibi imzaladı. Galericinin parası ve Deniz’in haritası. Hanın koruma kararını görünce fiyatı yarıya indirdi. Vitrin benim. Babamın gelini hâlâ vitrinde gülüyor.', 'izmir_git'],
-      [N, 'Kapıdan Toprak giriyor, fötrü düz. İzmir’e gitmemiş, ev sahibine mektup yazmış. Bu sabah adam aramış. Toprak telefonu gösteriyor: “Mektubunuzu okudum. Babanızı tanırdım. Vitrin sizindir.”', 'izmir_kal'],
-      [N, 'Kapıdan Toprak giriyor, arkasından Deniz’in kahkahası. Bütün sabah ev sahibiyle telefonda: biri tapu okumuş, biri fotoğraf anlatmış. Adam sonunda “Peki. Bir haritacıya ve bir fotoğrafçıya hayır denmez” demiş.', 'izmir_telefon'],
-      [N, 'Toprak’ın göğüs cebinde babasının “Vitrin” etiketli film kutusu. Deniz’in yaptığı gibi cebine dokunuyor. Bir ayda bunu da birbirlerinden öğrenmişler.'],
-      [N, 'Toprak salonu bir kez süzüp seni buluyor; Deniz de seni buluyor, salonun iki ucundan, aynı anda. Kime ilk gideceksin?']],
-      ipucu: 'Bu gece herkesin bir yeri var. İlk kime gittiğin, gecenin sonunda kimin yanında olacağını değiştirebilir.',
-      choices: [
-        { t: 'Deniz’in yanına git', to: 'y2', set: 'selam_deniz', guven: { deniz: +1 } },
-        { t: 'Toprak’ın yanına git', to: 'y2', set: 'selam_toprak', guven: { toprak: +1 } },
-        { t: 'Masa 7’de otur, ikisine de el salla', to: 'y2', set: 'selam_masa', guven: { nermin: +1 } }] },
+      [N, 'Deniz’in yanına gidiyorsun. Bir şey demiyor; elini bir an havada tutup senin elinin üstüne, kınanın olduğu yere koyuyor. İz geçmiş ama yer aynı.', 'selam_deniz'],
+      [N, 'Toprak’ın yanına gidiyorsun. Toprak fötrünü çıkarıyor: “Buradayım.” Sonra makinesini sana uzatıyor: “Bu gece sen tut. Ben bakarım.”', 'selam_toprak'],
+      [N, 'Masa 7’ye oturuyorsun. Mimar sana ayran dolduruyor, dişçi gülüşünü puanlıyor: dokuz buçuk. İkisi de el sallıyor; Deniz de, Toprak da.', 'selam_masa'],
+      [N, 'Saadet Hanım ile Şükran Hanım yan yana oturuyor; Şükran’ın şemsiyesi ikisinin sandalyesinin arasına dayanmış. Hilmi Bey Masa 12’de, tek başına.'],
+      [N, 'Teyzen kürsüye çıkıyor ve mikrofonu iki eliyle, bir ödül gecesinin sunucusu gibi tutuyor.'],
+      ['nermin', 'Sevgili misafirler. Bu gece iki şey olacak. Biri yüzükler. Öbürü, bir aydır hepimizi çeken o hesap. Kim olduğunu söylemeyeceğim. Söz verdim.'],
+      ['nermin', 'Ama yeğenim biliyor. Söyle yavrum. Martı Hesabı kim?']],
+      next: 'g10kanit' },
 
-    y2: { set: 'gazino', on: ['nermin', 'saadet', 'sukran'], lines: [
-      [N, 'Deniz’in yanına gidiyorsun. Bir şey demiyor. Elini bir an havada tutup senin elinin üstüne, kınanın olduğu yere koyuyor. İz yok artık ama yer aynı.', 'selam_deniz'],
-      [N, 'Toprak’ın yanına gidiyorsun ve Toprak fötrünü çıkarıyor: “Döndüm.” Sonra makinesini sana uzatıyor: “Bu gece sen tut. Ben bakarım.”', 'selam_toprak'],
-      [N, 'Masa 7’de oturup ikisine de el sallıyorsun. İkisi de aynı anda el sallıyor, sonra birbirlerine bakıp gülüyorlar; mimar “Statik denge” diyor, Ceren “Sus” diyor.', 'selam_masa'],
-      [N, 'Mikrofon cızırdıyor ve salon artık irkilmiyor; alıştı. Nermin Teyze kürsüde, mikrofonu iki eliyle bir ödül gecesinin sunucusu gibi tutuyor; ama bu sefer sesi alçak değil, yerinde.'],
-      [N, 'Teyzen konuşmadan önce salonu kırk yıllık bakışıyla süzüyor: kim kimin yanında, kim kime bakıyor. Bu sefer hiçbirini deftere yazmıyor.'],
-      ['nermin', 'Sevgili misafirler. Bir ay önce bu salonda bir martı yüzükleri kaçırdı. Bu gece yüzükleri takacağız. Ama önce bir hesap kapanacak. Kırk yıllık bir hesap.'],
-      ['nermin', 'Bir aydır aile grubuna bir martı fotoğraf atıyor. Herkes merak etti. Ben de. Artık biliyorum. Söz verdim, söylemeyeceğim. Ama bu gece biri söyleyecek.'],
-      [N, 'Salonda uğultu. Bir hala: “Fotoğrafçıdır!” Bir dayı: “Damat!” Bora: “Ben değilim!” Herkes ona dönüyor, Ezgi kolunu sıkıyor.'],
-      [N, 'Şükran Hanım masasında inci zincirini parmaklarının arasında çeviriyor; yanında Saadet Hanım gözlüğünü takıp çıkarıyor. İkisi birbirine bakmıyor, ama dizleri masanın altında değiyor.'],
-      [N, 'Teyzen sana dönüyor ve bütün salon sana dönüyor: Masa 7, Ezgi, Bora, Hilmi Bey, Şükran Hanım, Saadet Hanım. Teyzen gülümsüyor.'],
-      ['nermin', 'Bir ay önce bir peçeteyle masamı ters çevirdin. Bu ay benim dedektifimdin. Söyle bakalım yavrum. Martı Hesabı kim?'],
-      [N, 'Bütün telefonlar aynı anda titriyor. Martı Hesabı. Bir fotoğraf: bu salon, bu an, kürsüdeki teyzen ve sana bakan iki yüz kişi. Sol üst köşede ince bir çizgi. Altında: “Söyle.”'],
-      [N, 'Fotoğraf bu salonun içinden, masaların arasından, oturan birinin hizasından çekilmiş. Salonda oturan birinin elinde bir telefon var; kimin? Kimse kıpırdamıyor.'],
-      [N, 'İskelede teyzenin kulağına bir isim fısıldamıştın ve teyzen ne evet ne hayır demişti. Şimdi sana bakarken o fısıltıyı hatırlıyor ve gözleri parlıyor.', 'soz_tahmin'],
-      [N, 'Aklında deliller: üst güvertede Toprak, Bora ve simit atan biri. Her karenin sol üst köşesinde çatlak bir camın çizgisi. Çatıda nemli bir kuğu. Durağın camında metal bir zincir.'],
-      [N, 'Bir zarfın kokusu: naftalin ve lavanta. Bir örgü çantanın kokusu.', 'delil_zarf_koku'],
-      [N, 'Bir sergide yere düşen kapaklı bir telefon; kamerasında sol üstten başlayan bir çatlak ve üstünde sararmış bir bant.', 'delil_bantli_lens'],
-      [N, 'Şükran Hanım masasında, inci zinciriyle; Saadet Hanım yanında, gözlüğü boynundaki metal zincirde. İkisi de sana bakıyor; Toprak teras kapısının yanında, makinesi elinde, ve herkes bekliyor.']],
-      route: [['delil_bantli_lens', 'y2a'], ['delil_zarf_koku', 'y2a'], ['', 'y2b']] },
-
-    y2a: { set: 'gazino', on: ['nermin', 'saadet', 'sukran'], lines: [
-      [N, 'Delilleri sırayla diziyorsun: üst güvertede simit atan biri, çatlak bir cam, çatıda bir kuğu, metal bir zincir, bir çantanın kokusu.'],
-      [N, 'Eleyelim: Şükran Hanım’ın zinciri inci, ışığı yutar. Toprak’ın objektifleri temiz. Ezgi’nin ekranı çatlak ama kamerası sağlam. Geriye bir isim kalıyor.'],
-      [N, 'O isim bu salonda bir masada oturuyor. Önünde bir kuğu, yanında bir kuzen, kucağında bir örgü çanta. Bir aydır her şeyi görmüş, hiçbir şey söylememiş biri.'],
-      [N, 'İsim dilinin ucunda: bir annenin çantası, bir annenin telefonu, bir annenin kuğuları. Saadet Hanım gözlüğünü takıyor, çıkarıyor, takıyor; kimi söyleyeceksin?']],
-      ipucu: 'Doğru isim, delillerin hepsinin baktığı yerdedir. Yanlış isim de bir şey anlatır; ama gecenin sahibine değil.',
+    // Mini oyun (kanıt): Martı Hesabı kim?
+    g10kanit: { set: 'gazino', on: ['nermin', 'saadet', 'sukran'], lines: [
+      [N, 'Salonun bütün başları sana dönüyor. Elinde bir ayda topladıkların var: kareler, kokular, çatlaklar, zincirler.']],
+      ipucu: 'Zincir iki kadının boynunda. Çizgi bir çatlaktan. Kimin çatlağı olduğunu gösteren tek bir şey var.',
+      oyun: { tur: 'kanit', kim: 'nermin', soru: 'Teyzene ne gösteriyorsun?', esyalar: [
+        { id: 'bant', delil: 'bantli_lens', sonuc: 'dogru', tepki: 'Kapaklı telefonun fotoğrafı: kameranın camı sol üstten çapraz çatlamış, üstünde sararmış bir bant. Bütün karelerin köşesindeki çizgi bu. Saadet Hanım gözlüğünü çıkarıyor.' },
+        { id: 'koku', delil: 'zarf_koku', sonuc: 'dogru', tepki: 'Adadaki zarf naftalin ve kuru lavanta kokuyordu; bir annenin dolabı. Saadet Hanım örgü çantasını kucağına alıyor ve bırakmıyor.' },
+        { id: 'zincir', delil: 'gozluk', sonuc: 'yanlis', tepki: 'Durak camındaki yansıma: gözlük zinciri. Salon Şükran Hanım’a dönüyor. Şükran Hanım incisini parmağıyla kaldırıp gülümsüyor: “İnci yavrum. Işığı yutar.”' },
+        { id: 'cizgi', delil: 'parlama', sonuc: 'yanlis', tepki: 'Köşedeki çizgi bir çatlak mercekten. Ama kimin merceği? Salon fotoğrafçıya bakıyor; Toprak bütün objektiflerini masaya diziyor, hepsi temiz.' },
+        { id: 'makine', ad: 'Toprak’ın makinesi', t: 'Filmli, babasından kalma.', sonuc: 'yanlis', tepki: 'Toprak makinesini kaldırıp gösteriyor. “Ben çekseydim” diyor, “bu kadar güzel çekemezdim.” Salon gülüyor; teyzen gülmüyor.' },
+        { id: 'simit', ad: 'Martı masasındaki simit', t: 'Yarısı eksik.', sonuc: 'komik', tepki: 'Simidi kaldırıyorsun. Teras kapısında bir martı başını uzatıyor. Salon kahkahaya boğuluyor.' }],
+        sonucMetni: { dogru: 'Salon susuyor. Saadet Hanım kalkıyor.', yanlis: 'Salonda bir uğultu. Teyzen sana bakıyor; bir şans daha veriyor.', komik: 'Salon gülüyor. Teyzen gülmüyor; bekliyor.' } },
       choices: [
-        { t: '“Saadet Hanım.”', to: 'y3', set: 'sucla_saadet', guven: { nermin: +1, deniz: +1 } },
-        { t: '“Şükran Hanım.”', to: 'y3', set: 'sucla_sukran', toast: 'Şükran Hanım kahkahayı bastı.' },
-        { t: '“Toprak.”', to: 'y3', set: 'sucla_toprak', guven: { toprak: -1 } },
-        { t: '“Ben söylemeyeceğim teyze. Kendisi söylesin.”', to: 'y3', set: 'sucla_yok', guven: { toprak: +1 } }] },
+        { t: 'Martı Hesabı’nı gösterdin.', to: 'y3', sonuc: 'dogru', set: 'k10_suc_dogru', adim: 'e10_toren.marti', guven: { nermin: +1 } },
+        { t: 'Salon bir an yanlış yöne döndü.', to: 'y2b', set: 'k10_suc_ilk' }] },
 
-    y2b: { set: 'gazino', on: ['nermin', 'saadet', 'sukran'], lines: [
-      [N, 'Delilleri diziyorsun ama bir parça eksik. Zincir iki kadının boynunda ve ikisi de bu salonda, aynı masada, yan yana.'],
-      [N, 'Bir de fotoğrafçı var; kendi kamerasıyla çekmediğini söyledi. İnanmak bir fiildir, Toprak öyle demişti; teyzen sana bakıp bir isim bekliyor.'],
-      [N, 'Deliller bir yeri gösteriyor ama sen o yeri seçemiyorsun. Salonda zincirli gözlük takan iki kadın ve bir fotoğrafçı var. Kimi söyleyeceksin?']],
-      ipucu: 'Eksik delille bir isim söylemek bir tahmindir. Bazen tahmin de bir cevaptır; ama gecenin sahibi onu düzeltecek.',
+    y2b: { set: 'gazino', mood: 'gece', on: ['nermin', 'saadet', 'sukran'], soru: 'Kimin adını söyleyeceksin?', lines: [
+      [N, 'Teyzen mikrofonu indirip sana bakıyor. “Bir daha” diyor. “Bu sefer düşün.”'],
+      [N, 'İki kadın yan yana oturuyor; ikisinin de gözlüğü boynunda bir zincirde. Birinin zinciri inci, öbürününki ince bir metal; avizenin ışığında parlıyor.'],
+      [N, 'Metal zincirli kadının örgü çantası kucağında. Çantanın ağzından kapaklı bir telefonun köşesi görünüyor.']],
+      ipucu: 'İnci ışığı yutar. Metal yansıtır. Durak camında parlayan zincir hangisiydi?',
       choices: [
-        { t: '“Şükran Hanım.”', to: 'y3', set: 'sucla_sukran', toast: 'Şükran Hanım kahkahayı bastı.' },
-        { t: '“Toprak.”', to: 'y3', set: 'sucla_toprak', guven: { toprak: -1 } },
-        { t: '“Bilmiyorum teyze. Kendisi söylesin.”', to: 'y3', set: 'sucla_yok', guven: { deniz: +1 } }] },
+        { t: '“Saadet Hanım.”', to: 'y3', set: 'k10_suc_dogru', adim: 'e10_toren.marti' },
+        { t: '“Şükran Hanım. Bahsi kazanmak için.”', to: 'y2s', set: 'k10_suc_yanlis', guven: { kp_sahte: +1 } },
+        { t: '“Bilmiyorum teyze. Kendisi söylesin.”', to: 'y3', set: 'k10_suc_yok' }] },
 
-    y3: { set: 'gazino', on: ['saadet', 'deniz', 'nermin'], lines: [
-      [N, 'Salon susuyor. Saadet Hanım masasından kalkıp örgü çantasını koluna takıyor ve kürsüye yürüyor; teyzen ona mikrofonu uzatıyor. Saadet Hanım gözlüğünü takıyor ve bu sefer çıkarmıyor.', 'sucla_saadet'],
-      [N, 'Şükran Hanım kahkahayı basıyor: “İnci yavrum. Işığı yutar.” Sonra yanındaki kadının elini tutup kaldırıyor: “Kuzenim söyleyecek.” Saadet Hanım kalkıp kürsüye yürüyor.', 'sucla_sukran'],
-      [N, 'Toprak gülüp makinesini kaldırıyor: “Telefonla çekmem. Ama keşke ben çekseydim; çok iyi kareler.” Sonra başıyla bir masayı gösteriyor; Saadet Hanım kalkıp kürsüye yürüyor.', 'sucla_toprak'],
-      [N, 'Teyzen başını sallayıp “Kendisi söylesin” diye tekrarlıyor ve salonda bir sandalye gıcırdıyor. Saadet Hanım örgü çantası kolunda, kalkıp kürsüye yürüyor.', 'sucla_yok'],
-      [N, 'Deniz yüzük masasının yanında donup kalıyor; mikrofonun önündeki kişi annesi. Saadet Hanım örgü çantasından kapaklı telefonu çıkarıp açıyor ve ekranı salona çeviriyor: aile grubu, Martı Hesabı.'],
-      ['saadet', 'Bin dokuz yüz seksen dokuz. Bir düğün. Masa 12. Kuzenim Şükran beni oraya oturtacaktı. İkinci sandalyeye. Peçetesiyle baş edemeyen bir adamın yanına.'],
-      [N, 'Teyzen gözlerini kapatıyor. Bin dokuz yüz seksen dokuz; Masa 4’ü bırakıp Masa 12’ye oturduğu gece. Kendi boş bıraktığı sandalyeye kimin oturduğunu kırk yıl boyunca hiç sormamıştı.'],
-      ['saadet', 'Bir kız o sandalyeye benden önce oturdu. Yanlış masaya. Peçeteyi çatalla tabağa tutturdu. Ben de onun boş bıraktığı yere oturdum. Masa 4. Yanımda bir adam vardı. Bir haritacı. Deniz’in babası.'],
-      [N, 'Salon nefesini tutuyor. Teyzen kürsünün yanında kıpırdamıyor, Şükran Hanım masasında mendilini gözüne bastırıyor; Hilmi Bey teyzenin arkasında, bir adım geride.'],
-      ['saadet', 'Nermin Hanım o gece Masa 12’de bir peçeteyi tabağa tuttururken ben Masa 4’te bir peçeteyi katlıyordum. Bir kuğu. İlk kuğum. Yanımdaki haritacı onu aldı, cebine koydu. Otuz bir yıl cebinde taşıdı.'],
-      [N, 'Deniz’in eli babasından kalma bir alışkanlıkla göğüs cebine gidiyor; bir şeyi cebinde taşımak. Saadet Hanım oğlunun elini görüp gülümsüyor.'],
-      ['saadet', 'O gece fotoğraf makinem vardı. Bir fotoğraf çektim. Masa 12. Bir kız, bir adam, bir peçete. Sonra bütün ömrüm boyunca o kızın fotoğraflarını çektim. Uzaktan. Hiç söylemeden. Bana bir masa verdi çünkü. Ben de ona kareler verdim.'],
-      ['saadet', 'Bu telefonun kamerası nişan sabahı çatladı. Sergide oğluma düğün sabahı dedim; yalandı. Oğlumu masaların altında çekerken düşürdüm. Bantladım. O günden beri o bantla çektim. Oğlumun mutluluğunu. Nermin Hanım’ın mutluluğunu. Bir de bir martıyı.'],
-      [N, 'Telefonun kamerasındaki sararmış bandı salona gösteriyor. Sol üstten başlayan çatlak avizenin ışığını kırıyor; duvara küçük, beyaz, çapraz bir çizgi düşüyor. Bir ayın imzası.'],
-      ['saadet', 'Oğlum, kızma. Sana kızma dedim. Annen bir aydır bir martıydı.'],
-      ['saadet', 'Bir de şu var. O martı. Gerçek olan. Benim değil. Ama onu ben besledim. Bir ay boyunca. Simitle. Gazinonun çatısına çıkıp. Bekçi biliyor. Yuvanın fotoğrafını ben çektim. Kuğumu orada düşürdüm.'],
-      [N, 'Bekçi salonun kapısında, terlikleriyle duruyor ve başını sallıyor. “Bir hanımefendi” diyor kimseye, “her gece terlikle çıkardı çatıya. Ben de terlikle çıkarım; anlaştık.”'],
-      ['saadet', 'Bu gece de bir kare çektim. Az önce. Sen bir isim söylemeden önce. O kareyi aile grubuna atmayacağım. Sana vereceğim. Senin karen.'],
-      [N, 'Doğru ismi söylemiştin. Saadet Hanım sana bir dedektife değil, bir kuğuyu sonunda doğru katlayan birine bakar gibi bakıyor ve başıyla küçük bir selam veriyor.', 'sucla_saadet'],
-      [N, 'Başka bir ismi söylemiştin. Saadet Hanım sana kızgınlıkla değil, gülümseyerek bakıyor: “Çok iyi saklandım. Kırk yıldır.”', '!sucla_saadet'],
-      [N, 'Deniz annesine uzun uzun bakıyor, sonra annesinin gülüşüyle, kısa ve burnundan gülmeye başlıyor; sonra gülüşü titriyor. Salon bekliyor; ne yapacaksın?']],
-      ipucu: 'Bir sırrın sonu bir sarılmayla, bir kahkahayla ya da bir sessizlikle kapanır. Hangisini seçersen, bu salon onu hatırlayacak.',
-      choices: [
-        { t: 'Kürsüye yürü, Saadet Hanım’a sarıl', to: 'y4', set: 'saadet_saril', guven: { deniz: +1, nermin: +1 } },
-        { t: 'Ayağa kalk, alkışla: “Kırk yılın en iyi fotoğrafçısı!”', to: 'y4', set: 'saadet_gul', guven: { toprak: +1, nermin: +1 } },
-        { t: 'Deniz’in yanına git, elini tut', to: 'y4', set: 'deniz_saril', guven: { deniz: +2 } }] },
+    // Yanlış suçlama: kınada Ceren'e yalan söylediysen ya da hem nişanda organizatör yalanını söyleyip hem Bora'nın sırrını
+    // sakladıysan karanlık son (e_sahte); yoksa Saadet Hanım kendisi kalkar.
+    y2s: { route: [['k2_ceren_inkar', 'y_sahte'], ['k1_yalan_evet', 'y2t'], ['', 'y2x']] },
+    y2t: { route: [['k4_bora_sakla', 'y_sahte'], ['', 'y2x']] },
 
-    y4: { set: 'gazino', on: ['nermin', 'saadet'], lines: [
-      [N, 'Kürsünün önünde Saadet Hanım’a sarılıyorsun; bir an şaşırıyor, sonra ince kollarıyla sıkıca sana sarılıyor ve kulağına fısıldıyor: “Kuğuyu öğrendin mi?” Öğrenmedin. “Öğrenirsin” diyor.', 'saadet_saril'],
-      [N, 'Ayağa kalkıp alkışlıyorsun; Toprak da kalkıyor, sonra Masa 7, sonra bütün salon. Saadet Hanım alkışın içinde kıpkırmızı; Toprak şapkasını çıkarıp ona bir ustaya eğilir gibi eğiliyor.', 'saadet_gul'],
-      [N, 'Deniz’in yanına gidip elini tutuyorsun; Deniz’in eli titriyor, sonra duruyor. Annesine bakıyor: “Bir aydır. Hep sen.” Saadet Hanım başını sallıyor ve Deniz bu sefer titremeden gülüyor.', 'deniz_saril'],
-      [N, 'Saadet Hanım mikrofonu teyzene geri veriyor; teyzen alıyor ama konuşmuyor, çünkü Hilmi Bey elinde kırmızı kadife küçük bir kutuyla bir adım öne çıkıyor.'],
-      [N, 'Şükran Hanım kalkıp Saadet Hanım’ın yanına, kürsünün dibine geliyor. Kırk yıl önce bir masa planını birlikte çizen iki kuzen yan yana. Kuzeninin elini tutuyor.'],
-      ['sukran', 'Nermin. Kırk yıl sustum. Kuzenim konuştu. Şimdi sıra sende. Ama bu sefer sen değil, o soracak. Dinle. Bir kere de dinle.'],
-      [N, 'Hilmi Bey mikrofonu istemiyor, mikrofonsuz konuşuyor. Salonun yarısı onu duymuyor; teyzen duyuyor.'],
-      [N, 'Gözlüğünün sapı artık bantlı değil, yenisini almış. Ceketinin cebinde bir peçete kuğu; bu sefer gerçekten kuğuya benziyor. Kırk birinci deneme.'],
-      ['hilmi', 'Nermin Hanım. Otuz dokuz yıl başkalarına sordum. Kabul ediyor musunuz. Emekli oldum. Bu sabah. Şimdi bir kere kendim için soruyorum. Bir sandalye. Sağ tarafınız. Kabul ediyor musunuz?'],
-      [N, 'Kutuyu açıyor. Yüzük değil: siyah, sedefli bir toka. Teyzenin tokasının eşi. Rahmetli eniştenin aldığı çiftin öbür teki. Hilmi Bey nikâh masasının altında iki toka bulmuş, birini bir ay saklamış.'],
-      [N, 'Teyzenin eli topuzuna gidiyor. Bir ay önce bir toka geri gelmişti, şimdi öbürü. Kırk yıllık bir çift, bir martının ve bir nikâh memurunun elinden geçip yine bir araya geliyor.'],
-      [N, 'Ezgi annesinin arkasında, bir şey söylemeden duruyor ve elini annesinin omzuna koyuyor; aynadan değil, yüzüne bakarak.'],
-      [N, 'Teyzene evet de demiştin. Teyzen tokaya bakıyor ve dudakları bir kelimeyi deneyerek kıpırdıyor.', 'nermin_evet'],
-      [N, 'Teyzene bekle demiştin. Teyzen tokaya bakıyor; elleri kıpırdamadan bekliyor, ama gözleri beklemiyor.', 'nermin_bekle'],
-      [N, 'Teyzene cevabın onun olduğunu söylemiştin. Teyzen önce tokaya, sonra sana bakıyor; bir sandalye bekliyor.', 'nermin_kendi'],
-      [N, 'Teyzenin arkasında boş bir sandalye var; kırk yıldır teyzen başkalarının sandalyesini çekti. Ne yapacaksın?']],
-      ipucu: 'Teyzenin cevabı onun. Ama bir sandalye, bir mikrofon ya da bir mesafe; bu cevabın nasıl duyulacağını sen belirleyebilirsin.',
-      choices: [
-        { t: 'Teyzenin sandalyesini çek', to: 'y5', set: 'sandalye_son', guven: { nermin: +1 } },
-        { t: 'Mikrofonu teyzenin elinden alıp kürsüye koy: “Bu sefer mikrofonsuz teyze.”', to: 'y5', set: 'mikrofon_ver', guven: { nermin: +1, deniz: +1 } },
-        { t: 'Masa 7’ye dön, uzaktan izle', to: 'y5', set: 'uzaktan', guven: { toprak: +1 } }] },
+    y2x: { set: 'gazino', mood: 'gece', on: ['sukran', 'saadet'], lines: [
+      [N, 'Şükran Hanım yerinden kalkmıyor. “Ben mi?” diyor. Salonda bir uğultu.'],
+      [N, 'Sonra yanındaki kadın kalkıyor. Saadet Hanım. “Şükran değil” diyor, mikrofonsuz. “Ben.”'],
+      [N, 'Şükran Hanım sana bakıyor; kızgın değil, yorgun. Bu ailede herkes bir aydır bir şeyi yanlış biliyor; sen de.']],
+      next: 'y3' },
 
-    y5: { set: 'gazino', on: ['ezgi', 'deniz', 'nermin', 'toprak'], lines: [
-      [N, 'Sandalyeyi çekiyorsun ve teyzen oturuyor; Hilmi Bey tokayı topuzuna, eski tokanın yanına takıyor. Teyzen mikrofonsuz “Evet” diyor; salonun yarısı duymuyor, duyanlar alkışlıyor, duymayanlar da onları görünce.', 'sandalye_son'],
-      [N, 'Mikrofonu kürsüye koyuyorsun ve teyzenin elleri bir an boş kalıyor; sonra Hilmi Bey’in elini tutup “Evet” diyor. Kırk yılın en kısa konuşması; salon ayağa kalkıyor.', 'mikrofon_ver'],
-      [N, 'Masa 7’ye dönüyorsun ve uzaktan teyzenin dudaklarının bir kelimeyle kıpırdadığını görüyorsun. Hilmi Bey gözlüğünü çıkarıp siliyor, bir daha siliyor; Masa 7 sen ne olduğunu anlatmadan alkışlıyor.', 'uzaktan'],
-      [N, 'Sonra orkestra susuyor, ışıklar kısılıyor ve Ezgi ile Bora yüzük masasına yürüyor. Kutu kadife yastığın üstünde, masada; yanında sağdıç olarak Deniz duruyor.'],
-      [N, 'Avizenin bütün kristalleri bir ay önceki gibi aynı anda parlıyor. Ezgi’nin elbisesinin eteği parkenin üstünde hışırdıyor, Bora’nın eli titriyor ve Ezgi onu sıkıca tutuyor.'],
-      [N, 'Bora yüzüğü almadan önce Ezgi’ye dönüp kartsız konuşuyor: “Bir parkta üç hafta güvercinlerle konuştum. Hepsine senden bahsettim.” Ezgi ağlıyor; salon hem gülüyor hem ağlıyor.', 'bora_guvercin'],
-      [N, 'Bora kartsız konuşmak için ağzını açıyor, hiçbir şey çıkmıyor. Cebinden mavi, burgulu bir misket çıkarıp Ezgi’nin avucuna koyuyor: “Söyleyemedim. Ama sakladım.”', 'bora_kartsiz'],
-      [N, 'Bora yüzüğü almadan önce Ezgi’ye dönüyor; provada zaten söylemişti, şimdi yalnızca “Güvercinler” diyor. Ezgi gülüyor; ikisi için tek bir kelime yetiyor.', 'bora_prova'],
-      [N, 'Deniz kutuyu açıyor: yüzükler orada, peçete orada. Deniz peçeteyi görünce bir an kıpırdamıyor.'],
-      [N, 'Peçetenin köşesinde düğün gecesinden kalma diş izi. Deniz başparmağını o izin üstüne koyup salonun öbür ucundan sana bakıyor. Bir cümle ağzına geliyor.'],
-      [N, 'Deniz kutuyu yastığın üstüne geri koyuyor: önce yüzükler, Bora’ya; sonra Madde 4. Haritacı sözü; sırası belli.'],
-      [N, 'Ve teras kapısı kendiliğinden açılıyor; akşam rüzgârı tülleri şişiriyor. Kapının ardında, numarasız küçük masanın üstünde, simit tabağının yanında gri sırtlı, sarı gözlü bir martı duruyor.'],
-      ['deniz', 'Necdet.', 'necdet'],
-      [N, 'Martı içeri süzülüyor, avizenin etrafında bir tur atıp yüzük masasına iniyor. Kutuyu gagasıyla kapatıp yüzüklerle, peçeteyle birlikte alıyor ve terastan çıkıyor. Tekrar gösterimde.'],
-      [N, 'Deniz’in elleri havada kalıyor. Bir ayda iki kez, aynı yerde, aynı kuş. Sonra bir şey değişiyor ve Deniz gülüyor. Bir ay önce gülmezdi.'],
-      [N, 'Salon bir an susuyor, sonra herkes aynı anda gülmeye başlıyor; teyzen bile. Teyzen en çok.'],
-      [N, 'Hilmi Bey gözlüğünü siliyor. “Kırk yıl. Yüzük kayboldu, damat bayıldı, gelin kaçtı. Martı ilk. Martı ikinci de oldu.” Bir köşeden bastırılmış bir kahkaha.'],
-      [N, 'Saadet Hanım alışkanlıkla kapaklı telefonunu açıp bantlı kamerasını terasa çeviriyor ve bir kare çekiyor. Sonra telefonu kapatıp oğluna bakıyor; bakışı “Koş” diyor.'],
-      ['nermin', 'Bu sefer ben değilim! Bu sefer gerçekten ben değilim! Simidi masasına koydum! Pazarlık bitmişti!'],
-      [N, 'Deniz yüzük masasından atlıyor, kadife yastık havalanıyor; iskeleye koşuyor. Toprak makinesini kapıp terasa. Teyzen defterini göğsüne bastırıyor. Çıkış kapısı açık; kimse ona bakmıyor.'],
-      [N, 'Ezgi Bora’ya bakıyor. Bora: “Yüzük olmadan da evliyiz.” Hilmi Bey: “Kanunen evet, annesine göre hayır.” Teyzen başını sallıyor. Kırk yılda ilk kez birine katılıyor.'],
-      [N, 'Masa 7 ayakta. Mimar terasın yüksekliğini hesaplıyor, dişçi martının gagasının kapanma kuvvetini tahmin ediyor, Melis martının uçuş rotasını bir peçeteye çiziyor; bebek alkışlıyor.'],
-      [N, 'Herkes bir yöne koşuyor; sen nereye koşacaksın?']],
-      ipucu: 'Gecenin sonunda kimin yanında olacağını bu koşu belirler. Bazı kapılar ancak kalbin yeterince açıksa görünür.',
-      choices: [
-        { t: 'İskeleye koş, Deniz’in peşinden', to: 'd5a', set: 'son_deniz' },
-        { t: 'Toprak’la terasa çık: “Flaşın hazır mı?”', to: 'd5b', if: 'toprak>=3', set: 'son_toprak' },
-        { t: 'Nermin Teyze’nin yanında kal: “Teyze, o defterde martılar da var mı?”', to: 'd5c', set: 'son_nermin' },
-        { t: 'Kalabalığın arasından sessizce çıkış kapısına yürü', to: 'e_kac', set: 'son_kapi' }] },
+    y_sahte: { set: 'gazino', mood: 'gece', on: ['sukran', 'nermin', 'saadet'], lines: [
+      [N, 'Şükran Hanım yerinden kalkıyor. Yüzü bembeyaz; bütün salon ona bakıyor. “Kırk yıl” diyor. “Kırk yıl sonra bir çocuk beni herkesin önünde hırsız yaptı.”'],
+      [N, 'Saadet Hanım kalkmıyor. Başını önüne eğiyor, çantasını kucağına bastırıyor. Kalkacak gücü yok.'],
+      [N, 'Teyzen mikrofonu kürsüye bırakıyor. Sana değil, Şükran’a yürüyor. Bir aydır bu ailede söylediğin her şey teyzenin yüzünden bir kere daha geçiyor.']],
+      next: 'ep_sahte' },
 
-    d5a: { set: 'iskele', mood: 'gece', on: ['deniz'], lines: [
-      [N, 'İskele salonun tam altında; tahtaları eski ve ıslak, bir ay önce de buradaydın. Martı iskelenin ucundaki demir babada, tabii ki, kutu gagasında.'],
-      [N, 'Deniz babaya üç adım kala nefes nefese durmuş, kravatsız. Seni görünce omuzları bir karış iniyor.'],
-      [N, 'Yukarıdan merdivenlerden inen ayak sesleri geliyor, sonra yavaşlıyor ve duruyor; galiba Ezgi onları durdurdu, ya da Saadet Hanım. İskelede yalnızca ikiniz ve bir martı varsınız.'],
-      [N, 'Martı kutu gagasında sallanırken ikinize bakıyor ve hiç acelesi yok. Bir aydır bu iskelenin, bu çatının, bu salonun efendisi; ve bunu çok iyi biliyor.'],
-      ['deniz', 'Geldin. Bir ay önce de geldin. Hep geliyorsun.'],
-      [N, 'Rüzgâr ikinizin arasından geçiyor; salondan kimsenin ne yapacağını bilemediği bir bekleme müziği geliyor. Martı bile bekliyor, tahtalar ayaklarınızın altında hafifçe sallanıyor.'],
-      [N, 'Deniz’in gömleğinin kolları sıvalı ve bileğinde adanın dilek ağacından beyaz, yıpranmış bir kurdele parçası var. Bir ay önce bileklerinde kına vardı; şimdi bir kurdele.'],
-      [N, 'Cebinde dün gece ikiye böldüğünüz simidin yarısı var; öbür yarısı Deniz’in cebinde.', 'simit_bol'],
-      [N, 'Cebinde dün gece Deniz’in verdiği, bölmeden duran bir bütün simit var.', 'simit_sakla'],
-      [N, 'Simit Deniz’in cebinde; dün gece ona geri vermiştin ve Deniz cebine dokunuyor.', 'simit_ver'],
-      [N, 'Ezgi’nin ayakkabısının altında, kalbin içinde adın Deniz’in adının yanında. Bu gece dans pistinde silinmeye başlamış mıdır?', 'ayakkabi_deniz'],
-      [N, 'Cebinde düğün gecesinden kalma, kanadı yamuk bir de Deniz’in kuğusu var; parmakların ona değiyor.', 'acik_soz'],
-      ['deniz', 'Kutunun içinde Madde 4 var. Okuyacaktım. Martı Madde 4’ü ikinci kez aldı. Benden. Ama bu sefer haritası belli. Bu iskele. Sen. Ben. Bir martı.'],
-      [N, 'Martı tüylerini kabartıyor, kutu sallanıyor. Yukarıda terasın korkuluğunda bütün tören: teyzen, Hilmi Bey, Saadet Hanım, Şükran Hanım. Ezgi’nin elbisesi rüzgârda bayrak gibi.'],
-      [N, 'Uzaktan, salonun açık pencerelerinden orkestranın beklerken çaldığı eski bir şarkı geliyor; nişandaki şarkı, Saadet Hanım’ın mırıldandığı şarkı. Kim istedi bunu? Herhalde biri istedi.'],
-      [N, 'Deniz’in gözleri seninkilerde; simit cebinizde, cümle ağzında. Hangisi önce?']],
-      ipucu: 'Martılar pazarlığa açıktır, ama yalnızca güvenen iki kişinin uzattığı ele. Gerçeğin ise martıyla işi yoktur.',
-      choices: [
-        { t: 'İki yarım simidi birlikte martıya uzat', to: 'e_dans', if: 'deniz>=4', set: 'takas_son' },
-        { t: '“Önce ben söyleyeceğim, Deniz.” De ve ona dön.', to: 'e_itiraf', set: 'itiraf' }] },
+    y3: { set: 'gazino', on: ['saadet', 'nermin', 'deniz'], tepki: [{ satir: 1, secenekler: [{ t: 'Anlatın.', y: 1, cevap: 'Anlatıyorum kızım. Kırk yıl sonra.' }, { t: '(Deniz’e bak)', y: 0 }] }], lines: [
+      [N, 'Saadet Hanım masasından kalkıp örgü çantasını koluna takıyor ve kürsüye yürüyor. Teyzen mikrofonu ona uzatıyor; Saadet Hanım gözlüğünü takıyor.'],
+      ['saadet', 'Bin dokuz yüz seksen dokuz. Bir düğün. Şükran beni Masa 12’nin ikinci sandalyesine oturtacaktı. Karşımda bir adam oturacaktı.'],
+      ['saadet', 'Geç kaldım. Geldiğimde o sandalyede Nermin oturuyordu. Ben de boş kalan Masa 4’e oturdum. Karşımda Deniz’in babası vardı.'],
+      [N, 'Salon susuyor. Teyzen mikrofonu tutan elini indirmiş, Saadet Hanım’a bakıyor; kırk yıllık bir masa planı gözünün önünde yeniden diziliyor.'],
+      ['saadet', 'O gece ilk kuğumu katladım. O aldı, cebine koydu. Masa 12’nin fotoğrafını da ben çektim: Nermin’in eşine ilk bakışını.'],
+      ['saadet', 'Kırk yıl Nermin’in mutluluğunun fotoğrafını çektim. Kimse bilmedi. Nişan sabahı oğlumu masaların altında çekerken telefonum düştü, kamera çatladı. Bantladım.'],
+      [N, 'Deniz Masa 7’nin yanında kıpırdamadan duruyor. Annesine bakıyor; annesi ona.']],
+      next: 'y3b' },
 
-    d5b: { set: 'bahce', mood: T, on: ['toprak'], lines: [
-      [N, 'Terasta fenerler, saksılar ve bir köşede yedek pasta var. Martı korkuluğun ucunda, pastanın tam üstünde, kutu gagasında; tatlıya karşı bir zaafı da var.'],
-      [N, 'Teras kapısının yanındaki numarasız masada simit tabağı yarıya inmiş. Martı pazarlığın yarısını almış, yarısını bırakmış; bir çöpçatanın masasında kendi payını almış bir kuş.'],
-      [N, 'Ezgi’nin ayakkabısının altında adın Toprak’ın adının yanında ve bunu ona hiç söylemedin. Toprak zaten her şeyi bir kare olarak görüyor.', 'ayakkabi_toprak'],
-      [N, 'Toprak hızlı ama sakin ellerle flaşı takıyor; fötrü uçmasın diye bir elini başına bastırıyor.'],
-      ['toprak', 'Martı pastanın üstünde. Flaş patlarsa kutu pastaya düşer. Bir ay önce de aynı sorun vardı. Bu sefer bir fark var. Bu sefer ben de kadraja girebiliyorum.'],
-      [N, 'Terasın taşları gün boyu güneşi emmiş, hâlâ ılık. Fenerlerin ışığı Toprak’ın yüzünün bir yarısını turuncuya boyamış; öbür yarısı denizin karanlığında.'],
-      [N, 'Aşağıda, iskelede Deniz’in lacivert ceketi görünüyor; martıya bir şey söylüyor, martı ona bakmıyor bile. Toprak önce aşağıya, sonra sana bakıyor: “İyi adam. Haritası iyi.”'],
-      [N, 'Sergide duvarda asılı olan kare aklına geliyor: kendine değil, kendine bakana bakan bir adam.', 'oto_ayna'],
-      [N, 'Sergide duvarda asılı olan kare aklına geliyor: boş bir çerçeve, iki kişi ve Kuzguncuk’un sabah ışığı.', 'oto_sen'],
-      [N, 'Sergide duvarda asılı olan boş çerçeve aklına geliyor: kadrajın arkası.', 'oto_bos'],
-      [N, 'Cebinde babasının “Vitrin” etiketli rulosu var; Toprak cebine bakıp gülümsüyor.', 'rulo_al'],
-      [N, 'Toprak babasının makinesini sana uzatıyor: “Sen çek. Martıyı. Ben kutuyu yakalarım.” Vizörden martıyı, pastayı ve kadrajın kenarında kollarını açmış, fötrü yamulmuş Toprak’ı görüyorsun. Kimi çekeceksin?']],
-      ipucu: 'Bir fotoğrafçıyı kadraja almak ona bir kapı açmaktır. Makineyi geri vermek de bir cevaptır.',
-      choices: [
-        { t: 'Makineyi çevir ve Toprak’ı çek', to: 'e_kare', set: 'kadraj', guven: { toprak: +1 } },
-        { t: 'Makineyi geri ver: “Teşekkür ederim, Toprak. Ben Masa 7’ye dönüyorum.”', to: 'e_tac', set: 'masa7_don' }] },
+    y3b: { set: 'gazino', on: ['saadet', 'deniz', 'nermin'], tepki: [{ satir: 0, secenekler: [{ t: 'Necdet’i siz mi?', y: 1, cevap: 'Necdet mi? Oğlum ad koymuş. Ben ona Bey derdim.' }, { t: '(sus)', y: 0 }] }], lines: [
+      ['saadet', 'Martıyı bir ay simitle besledim. Yuvayı ben buldum; kuğumu çatıda düşürdüm. Martı Hesabı’nı oğlum için açtım. Bir de Nermin için.'],
+      ['saadet', 'Dün senden bir gün istedim. Verdin. Teşekkür ederim.', 'k9_tel_sor'],
+      ['saadet', 'Dün telefonumu hiçbir şey sormadan geri verdin. Kırk yıl kimse bana bir şey sormadı; sen de sormadın. Belki de en iyisi buydu.', 'k9_tel_sus'],
+      ['saadet', 'Oğlum dün telefonu gördü. Bana kızmadı. Hâlâ kızmıyor; daha kötü.', 'k9_tel_deniz'],
+      [N, 'Teyzen iskelede seni görmüştü; şimdi Saadet Hanım’a bakarken bir an sana da bakıyor. Bu sırrı bir gün erken öğrenmek istemiştin.', 'k8_iskele_izle'],
+      [N, 'Teyzen sözünü tutmuş. Bir gün önce bilmesine rağmen kimseye söylememiş; sana bile.', 'k8_iskele_saygi'],
+      ['deniz', 'Anne. Kırk yıl mı?'],
+      ['saadet', 'Kırk yıl oğlum. Babanla tanıştığım geceden beri. Kızma bana.']],
+      next: 'g10sira' },
 
-    d5c: { set: 'gazino', on: ['nermin'], lines: [
-      [N, 'Salon boşalmış. Ön masada yalnızca topuzunda iki toka, kucağında defteriyle Nermin Teyze. Hilmi Bey bir adım geride.'],
-      [N, 'Teyzenin yanında, Ezgi’nin koşmak için çıkarıp annesine emanet ettiği beyaz saten bir ayakkabı duruyor. Tabanında, kalbin ortasında, tek başına senin adın.', 'ayakkabi_yalniz'],
-      [N, 'Teyzenin ruju hafif taşmış, aynaya bakmadan sürmüş olmalı; topuzundan bir toka sarkıyor. Nermin Teyze’yi ilk kez bu kadar dağınık ve bu kadar mutlu görüyorsun.'],
-      ['nermin', 'Bu sefer ben yapmadım. Gerçekten. Simidi masasına koydum. Pazarlık bitmişti. Martılar sözünü tutmaz yavrum. İnsanlar tutar. Bazen.'],
-      [N, 'Topuzunda iki toka: biri eski, biri yeni. Eniştenin aldığı çift, bir ay ayrı kaldıktan sonra yan yana. Teyzen dokunup bırakıyor.'],
-      [N, 'Hilmi Bey teyzenin omzuna bir el koyuyor ve teyzen o eli tutup sana dönüyor. Salonun öbür ucundan martının çığlığı geliyor; teyzen başını bile kaldırmıyor.'],
-      [N, 'Defterin kurdelesi artık yok, kapağı açık. Yanında Şükran Hanım’ın koşarken bıraktığı yeşil defter duruyor; iki defter, bir masada.', 'sukran_dans'],
-      [N, 'Teyzen defterin arka kapağını açıyor: üç kuşak martı. Son sayfada yeni mürekkep: “Gazino çatısı. Gri sırtlı. Simit pazarlığına sadık değil. Yüzük kutusu sever. Peçete de.”'],
-      [N, 'Masa 12 fotoğrafının yanına yeni, renkli bir fotoğraf iliştirilmiş: bir iskele, bir bank, aralarında bir çanta mesafesi olan iki yaşlı kadın. Arkasında: “Doğru masa. Kırk yıl sonra.”'],
-      [N, 'Defteri okumuştun ve teyzen bunu biliyor. “Sen benim defterimin ilk okuru oldun” diyor, “annemden sonra. Saadet’ten sonra.”', 'defter'],
-      [N, 'Defteri hiç okumadın ve teyzen bunu da biliyor. “Sen benim defterime hiç bakmadın” diyor, “bunu sevdim. Ama bakmayan, içinde ne olduğunu bilmez.”', '!defter'],
-      ['nermin', 'Şimdi söyle. Açayım mı? Martının adresi burada yazıyor. Ya da kapatayım, biz de herkes gibi kendi masamıza dönelim.'],
-      [N, 'Teras kapısından martının çığlığı, uzaktan Deniz’in sesi geliyor; salonun ortasında Masa 7 kalp biçimli aranjmanıyla bomboş. Teyzenin parmağı sayfaların arasında; ne diyeceksin?']],
-      ipucu: 'Bir defteri açtırmak için önce onu bir kez okumuş olmak gerekir. Masa 7 ise herkese her zaman açık.',
+    // Mini oyun (sıra): kırk yılın sırası.
+    g10sira: { set: 'gazino', on: ['saadet', 'nermin'], lines: [
+      [N, 'Teyzen mikrofonu geri alıyor ve sana uzatıyor. “Sırayla anlat” diyor. “Bu salon kırk yılı sırasıyla duysun.”']],
+      ipucu: 'Önce bir yanlış sandalye, sonra bir kuğu. Çatlak en son; martı ondan da sonra.',
+      oyun: { tur: 'sira', soru: 'Kırk yılı sırayla anlat.', hata: 3,
+        kartlar: ['Nermin Masa 12’de yanlış sandalyeye oturuyor', 'Saadet Masa 4’te ilk kuğusunu katlıyor', 'Nişan sabahı telefonun kamerası çatlıyor', 'Martı bir ay simitle besleniyor', 'Martı Hesabı aile grubuna katılıyor'] },
       choices: [
-        { t: '“Aç teyze. Bu defter bir hazine.”', to: 'e_liste', if: 'defter', set: 'defter_ac', guven: { nermin: +1 } },
-        { t: '“Kapat teyze. Bu gece kendi masama döneceğim.”', to: 'e_tac', set: 'kendi_masam' }] },
+        { t: 'Kırk yılı sırasıyla anlattın.', to: 'y3c', sonuc: 'dogru', set: 'sira_dogru', adim: 'e10_toren.sira', guven: { nermin: +1 } },
+        { t: 'Sıra biraz karıştı; Saadet Hanım düzeltti.', to: 'y3c', set: 'sira_karisik' }] },
+
+    y3c: { set: 'gazino', on: ['nermin', 'hilmi'], soru: 'Teyzen soruyor: “Ne diyeyim?”', lines: [
+      [N, 'Salon alkışlıyor; önce Masa 7, sonra herkes. Saadet Hanım yerine dönüyor ve Şükran Hanım elini tutuyor.'],
+      [N, 'Teyzen mikrofonu kürsüye koyarken Masa 12’den biri kalkıyor. Hilmi Bey. Elinde kırmızı kadife, küçük bir kutu.'],
+      [N, 'Teyzen bunu görünce sana dönüyor. Yüzünde kırk yılda hiç görmediğin bir şey var: bir soru.'],
+      ['nermin', 'Yeğenim. Bir şey soracak. Biliyorum ne soracağını. Ne diyeyim?']],
+      ipucu: 'Teyzen kırk yıl herkesin yerine karar verdi. Bu sefer senin cevabın onun cevabı olabilir; ya da olmayabilir.',
+      choices: [
+        { t: '“Evet de teyze. Bu sefer doğru zaman.”', to: 'y4', set: 'k10_teyze_evet', adim: 'e10_toren.teyze', guven: { nermin: +1, kp_teyze: +1 },
+          buyuk: 'Teyzene Hilmi Bey’e “evet” demesini söyledin.' },
+        { t: '“Bunu ben söyleyemem. Kendi kalbine sor.”', to: 'y4', set: 'k10_teyze_kendin', adim: 'e10_toren.teyze', guven: { nermin: +1, kp_teyze: +2 },
+          buyuk: 'Teyzene cevabı kendi kalbine sormasını söyledin.' },
+        { t: '“Acele etme teyze. Bir dans iste, sonra cevap ver.”', to: 'y4', set: 'k10_teyze_bekle', adim: 'e10_toren.teyze',
+          buyuk: 'Teyzene Hilmi Bey’e cevap vermeden önce beklemesini söyledin.' }] },
+
+    y4: { set: 'gazino', on: ['nermin', 'hilmi'], lines: [
+      [N, 'Hilmi Bey teyzenin masasına geliyor. Mikrofon yok; sesini yükseltmiyor. Salonun yarısı duymuyor, yarısı nefesini tutuyor.'],
+      ['hilmi', 'Nermin Hanım. Masanızın sağ tarafı kırk yıldır boş. Oturabilir miyim?'],
+      [N, 'Kutuyu açıyor: içinde siyah sedefli bir toka. Teyzenin saçındakinin eşi. Enişten kırk yıl önce bir çift almış; biri kaybolmuş.'],
+      [N, 'Hilmi Bey “Formda okudum” diyor, sana bakmadan. “Solda oturur, sağı boş.”', 'k7_hilmi_yardim'],
+      [N, 'Teyzen bir an sana bakıyor. Sonra Hilmi Bey’e. “Otur” diyor. Bu kadar. Salon ayağa kalkıyor.', 'k10_teyze_evet'],
+      [N, 'Teyzen uzun süre susuyor. Sonra “Otur” diyor. “Ama bunu ben söyledim. Kimse bana söyletmedi.” Salon ayağa kalkıyor.', 'k10_teyze_kendin'],
+      [N, 'Teyzen gülümsüyor. “Önce bir dans” diyor. “Sonra sorun. Kırk yıl bekledim, bir şarkı da siz bekleyin.” Hilmi Bey elini uzatıyor.', 'k10_teyze_bekle']],
+      route: [['k10_teyze_bekle', 'y5'], ['k7_hilmi_yardim', 'y4m'], ['', 'y5']] },
+
+    // Kapı: Masa 12 (e_masa12). Hilmi Bey'e formu sen doldurduysan ve teyzen bu gece cevap verdiyse.
+    y4m: { set: 'gazino', on: ['nermin', 'hilmi'], soru: 'Teyzenin defterini ne yapacaksın?', lines: [
+      [N, 'Hilmi Bey teyzenin sağına oturuyor. Teyzen tokayı topuzuna, eskisinin yanına takıyor. Kırk yıldır ilk kez iki toka yan yana.'],
+      [N, 'Teyzen sana dönüyor. “Formu sen doldurdun” diyor. “Benim yeğenim beni evlendirdi. Kırk yılın sonunda.”'],
+      ['nermin', 'Bu defter artık senin elinde mi olmalı, bilmiyorum. Ama bu sayfayı ben yazamam. Kendi sayfamı kimse yazamaz.']],
+      ipucu: 'Bir çöpçatanın sayfasını ancak başka bir çöpçatan yazar.',
+      choices: [
+        { t: 'Kalemi al: “Ben yazarım teyze. Senin sayfanı.”', to: 'y5', set: 'kapi_masa12', guven: { nermin: +1, kp_masa12: +1 } },
+        { t: '“Sonra teyze. Bu gece dans et.”', to: 'y5', set: 'masa12_sonra' }] },
+
+    y5: { set: 'gazino', on: ['ezgi', 'bora', 'deniz', 'nermin'], tepki: [{ satir: 2, secenekler: [{ t: 'Ah Bora.', y: 1, cevap: 'Biliyorum. Güvercinler de öyle dedi.' }, { t: '(Ezgi’ye bak)', y: 0 }] }], lines: [
+      [N, 'Sonra sıra yüzüklerde. Ezgi ile Bora yüzük masasının önünde. Bora cebinden mavi burgulu bir misket çıkarıp masaya, kutunun yanına koyuyor.'],
+      [N, 'Bora boğazını temizliyor; Deniz’in nişanda yazdığı konuşmanın kartları elinde, ama kartlara bakmıyor.'],
+      ['bora', 'Bir parkta üç hafta güvercinlerle konuştum. Hepsine senden bahsettim. Bir tanesi her sabah geldi; adını Ezgi koydum.'],
+      [N, 'Ezgi gülüyor, ağlıyor, ikisi birden. Teyzen kutuyu açıyor: iki yüzük ve yanlarında katlanmış peçete.'],
+      [N, 'Teras kapısından bir rüzgâr. Gri bir kanat alçaktan, masaların üstünden geçiyor. Kutu masadan kalkıyor.'],
+      [N, 'Martı kutuyu gagasında, yüzükler ve Madde 4 içinde, teras kapısından çıkıp karanlığa doğru uçuyor. Salon bir anda ayakta.'],
+      ['deniz', 'Üçüncü kez! Üçüncü kez! Necdet!']],
+      route: [['nermin>=4', 'r_liste'], ['', 'r_masa7']] },
+
+    // ---- Kapılar (her biri yalnızca belli büyük kararlar ve ölçerlerle açılır; seçilince gizli sayaç kp_* artar)
+    r_liste: { route: [['k5_bahis_kabul', 'g_liste'], ['k7_defter_al', 'g_liste'], ['', 'r_masa7']] },
+
+    g_liste: { set: 'gazino', on: ['nermin', 'sukran'], soru: 'İki defteri ne yapacaksın?', lines: [
+      [N, 'Salon teras kapısına koşarken teyzen ile Şükran Hanım yerlerinden kalkmıyor. Masada iki defter yan yana: bordo ve yeşil.'],
+      ['sukran', 'Martı yine kazandı, Nermin. Kırk yıldır her düğünde bir şey kazanıyor.'],
+      ['nermin', 'Yeğenim. Bu iki defter kırk yıldır aynı masaya gelmedi. Açayım mı? Üç kuşağın bütün yanlış masaları içinde.']],
+      ipucu: 'İki defter bir masada açılırsa bir şey başlar. Ama martı kaçıyor.',
+      choices: [
+        { t: 'İki defteri yan yana aç: “Aç teyze. Bu bir hazine.”', to: 'r_masa7', set: 'kapi_liste', guven: { nermin: +1, kp_liste: +1 } },
+        { t: '“Sonra teyze. Martı kaçıyor!”', to: 'r_masa7', set: 'liste_sonra' }] },
+
+    r_masa7: { route: [['k2_kina_kendin', 'g_tac'], ['ayakkabi_yalniz', 'g_tac'], ['k5_bahis_ret', 'g_tac'], ['', 'r_toprak']] },
+
+    g_tac: { set: 'gazino', mood: D, on: ['ezgi'], soru: 'Masa 7’de kalacak mısın?', lines: [
+      [N, 'Masa 7 bomboş; herkes teras kapısında. Kalp biçimli aranjmanın önünde senin isim kartın duruyor, altın yaldızlı kalbiyle.'],
+      [N, 'Nişan sabahı bu kartı ne yapacağını bilmiyordun. Bu ayın bütün kararlarını kendi başına verdin; kendi kınanı, kendi masanı.'],
+      ['ezgi', 'Gelmiyor musun? Martı terasta!']],
+      ipucu: 'Bazen bir martının peşinden koşmazsın. Kendi masana oturursun ve martı gelir.',
+      choices: [
+        { t: 'Masa 7’ye otur: “Kutu gelecekse buraya gelir.”', to: 'r_toprak', set: 'kapi_tac', guven: { kp_tac: +1 } },
+        { t: 'Kartı bırak, teras kapısına koş.', to: 'r_toprak', set: 'tac_kos' }] },
+
+    r_toprak: { route: [['toprak>=4', 'r_toprak2'], ['', 'r_iskele']] },
+    r_toprak2: { route: [['k9_oto_sen', 'g_kare'], ['k6_toprak_acik', 'g_kare'], ['', 'r_iskele']] },
+
+    g_kare: { set: 'bahce', mood: 'yali', on: ['toprak'], soru: 'Toprak’la terasa çıkacak mısın?', lines: [
+      [N, 'Teras kapısında Toprak, makinesi göğsünde. Martı terasın korkuluğunda, yedek pastanın tam üstünde, kutu gagasında.'],
+      ['toprak', 'Flaşım hazır. Nişanda bir kere işe yaramıştı. Gel. Bir kare daha.'],
+      [N, 'Toprak makineyi sana uzatıyor. Kadrajda martı var, pasta var; bir de kadrajın kenarında Toprak.']],
+      ipucu: 'Toprak bir kare için bütün düğünü bekler. Bu gece beklemiyor; seni çağırıyor.',
+      choices: [
+        { t: 'Makineyi al, Toprak’la terasa çık.', to: 'r_iskele', set: 'kapi_kare', guven: { toprak: +1, kp_kare: +1 } },
+        { t: '“Sen çek, Toprak. Ben iskeleye bakacağım.”', to: 'r_iskele', set: 'kare_sonra' }] },
+
+    r_iskele: { route: [['k8_gemi_git', 'g_gemi'], ['', 'g_iskele']] },
+
+    g_iskele: { set: 'iskele', mood: 'gece', on: ['deniz'], soru: 'İskelede Deniz’e ne yapacaksın?', lines: [
+      [N, 'Martı teras kapısından aşağı, iskeleye süzülüyor. Deniz merdivenlerden koşarak iniyor; kravatı yine yamuk.'],
+      [N, 'İskele bir ay önceki gibi: eski tahtalar, demir baba, babanın üstünde martı, gagasında kutu. Deniz babaya üç adım kala duruyor.'],
+      ['deniz', 'Bu kutuyu üç kere kaybettim. Üç kere buldun. Bu sefer ne yapacağımı bilmiyorum.']],
+      ipucu: 'İskelede yalnızca iki kişi ve bir martı var. Ne yaparsan sonun o olur.',
+      choices: [
+        { t: 'Yanına koş, elini tut. Cebindeki iki yarım simidi çıkar.', to: 'y9', if: 'deniz>=4', set: 'kapi_dans', guven: { kp_dans: +1 } },
+        { t: '“Önce ben söyleyeceğim, Deniz.”', to: 'y9', if: 'durust>=4', set: 'kapi_itiraf', guven: { kp_itiraf: +1 } },
+        { t: 'Merdivenin başında dur. Ona bak; yanına inme.', to: 'y9', set: 'iskele_bak' }] },
+
+    g_gemi: { set: 'iskele', mood: 'gece', on: ['deniz'], soru: 'Gemiye giden Deniz’e ne diyeceksin?', lines: [
+      [N, 'Martı teras kapısından aşağı, iskeleye süzülüyor. Deniz merdivenlerden koşarak iniyor; cebinden imzalı gemi sözleşmesinin köşesi görünüyor.'],
+      [N, 'Martı demir babada, kutu gagasında. Deniz babaya üç adım kala duruyor ve sana dönüyor.'],
+      ['deniz', 'Pazartesi gidiyorum. Bir yıl. Bu kutuyu bu gece bulursak, bir yıl boyunca seni düşüneceğim. Bulamazsak da düşüneceğim.']],
+      ipucu: 'Deniz bir yıl gidecek. Bir yıl kısa mı uzun mu, iskelede belli olacak.',
+      choices: [
+        { t: '“Gemide bir kişilik daha yer var mı?”', to: 'y9', if: 'deniz>=4', set: 'kapi_pusula', guven: { kp_pusula: +1 } },
+        { t: '“Önce ben söyleyeceğim, Deniz.”', to: 'y9', if: 'durust>=4', set: 'kapi_itiraf', guven: { kp_itiraf: +1 } },
+        { t: 'Merdivenin başında dur. Ona bak; yanına inme.', to: 'y9', set: 'iskele_bak' }] },
+
+    y9: { set: 'iskele', mood: 'gece', on: [], soru: 'Bu gece nerede olacaksın?', adim: 'e10_toren.son', lines: [
+      [N, 'İskelede Deniz’in eli senin elinde; martı simitlere bakıyor.', 'kapi_dans'],
+      [N, 'Deniz sana bakıyor; cümlenin ortasında olduğunu biliyor.', 'kapi_itiraf'],
+      [N, 'Deniz sözleşmeyi cebinden çıkarıp sana uzatıyor; ikinci bir imza için boş bir satır var.', 'kapi_pusula'],
+      [N, 'Terasta Toprak bekliyor; flaşı hazır.', 'kapi_kare'],
+      [N, 'Salonda iki defter açık; teyzen ile Şükran Hanım seni bekliyor.', 'kapi_liste'],
+      [N, 'Masa 12’de teyzenin defteri açık, kalem sende.', 'kapi_masa12'],
+      [N, 'Masa 7’de kartın duruyor; altın yaldızlı kalbiyle.', 'kapi_tac'],
+      [N, 'Salonun öbür ucunda çıkış kapısı açık. Kimse oraya bakmıyor.']],
+      ipucu: 'Bu gece yalnızca açtığın kapılar arasından seçebilirsin.',
+      choices: [
+        { t: 'İki yarım simidi martıya uzat.', to: 'ep_dans', if: 'kapi_dans', set: 'k10_son_dans', buyuk: 'Yüzük töreni gecesi iskelede Deniz’le kaldın.' },
+        { t: 'Deniz’e dön ve söyle.', to: 'ep_itiraf', if: 'kapi_itiraf', set: 'k10_son_itiraf', buyuk: 'İskelede Deniz’e her şeyi kendin söyledin.' },
+        { t: 'Sözleşmenin boş satırına adını yaz.', to: 'ep_pusula', if: 'kapi_pusula', set: 'k10_son_pusula', buyuk: 'Deniz’le Pusula’ya binmeye karar verdin.' },
+        { t: 'Terasa çık, makineyi çevir.', to: 'ep_kare', if: 'kapi_kare', set: 'k10_son_kare', buyuk: 'Terasta Toprak’ı kadraja aldın.' },
+        { t: 'İki defterin başına otur.', to: 'ep_liste', if: 'kapi_liste', set: 'k10_son_liste', buyuk: 'İki çöpçatanın defterini yan yana açtın.' },
+        { t: 'Teyzenin sayfasına ilk satırı yaz.', to: 'ep_masa12', if: 'kapi_masa12', set: 'k10_son_masa12', buyuk: 'Teyzenin çöpçatanı oldun.' },
+        { t: 'Masa 7’de kal.', to: 'ep_tac', if: 'kapi_tac', set: 'k10_son_tac', buyuk: 'Yüzük töreni gecesi Masa 7’de kaldın.' },
+        { t: 'Kalabalığın arasından çıkış kapısına yürü.', to: 'ep_kac', set: 'k10_son_kac', buyuk: 'Yüzük töreninden sessizce ayrıldın.' }] },
+
+    // ---- Sonlardan önce: büyük kararların adıyla anıldığı kısa düğümler
+    ep_dans: { set: 'iskele', mood: 'gece', on: ['deniz'], lines: [
+      [N, 'Nişan sabahı cebine attığın yarım simit, bu sefer iki tane.'],
+      [N, 'Nişanda Deniz’e organizatör olduğunu söylemiştin. Bir ay sonra gerçekten organizatör oldun.', 'k1_yalan_evet'],
+      [N, 'Nişanda Deniz’e en baştan doğruyu söylemiştin; sen de davetliydin.', 'k1_yalan_hayir'],
+      [N, 'Kınada avucunu ona uzatmıştın; bir “buradasınız” işareti çizmişti.', 'k2_kina_deniz'],
+      [N, 'Düğünde “Sözleşme bitti ama ben bitmedim” demiştin.', 'k3_soz_devam'],
+      [N, 'Düğünde cezai şart olarak bir dans istemiştin. Bu, ikinci taksit.', 'k3_soz_saka'],
+      [N, 'Vapurda fotoğrafın peşine düşmemiş, güvertede onun yanında kalmıştın.', 'k4_guverte_kal'],
+      [N, 'Fırtınada adada onunla kalmıştın; ıslak bir peçete yüzük erimişti.', 'k5_ezgi_kal'],
+      [N, 'Ona “Kal” demiştin. Kaldı.', 'k8_gemi_kal'],
+      [N, 'Sözleşmeye bir şart koymuştun. Şart bu geceydi.', 'k8_gemi_sart']],
+      next: 'e_dans' },
+
+    ep_itiraf: { set: 'iskele', mood: 'gece', on: ['deniz'], lines: [
+      [N, 'Bir aydır her şeyi biri senin yerine söyledi: bir mikrofon, bir perde, bir martı.'],
+      [N, 'Nişanda Deniz’e doğruyu söylemiştin: davetliydin, organizatör değil.', 'k1_yalan_hayir'],
+      [N, 'Peçeteyi imzalamamıştın: “Ben yalan söyleyemem” demiştin.', 'k1_madde_ret'],
+      [N, 'Kınada Ceren’e ilişkinin sahte başladığını söylemiştin.', 'k2_ceren_gercek'],
+      [N, 'Düğün sabahı teyzenden özür dilemiştin.', 'k3_teyze_ozur'],
+      [N, 'Vapurda Bora’yı Ezgi’ye söylemeye ikna etmiştin.', 'k4_bora_soyle'],
+      [N, 'İskelede teyzeni yalnız bırakmıştın.', 'k8_iskele_saygi'],
+      [N, 'Sergide Saadet Hanım’a telefonu sormuştun.', 'k9_tel_sor']],
+      next: 'e_itiraf' },
+
+    ep_pusula: { set: 'iskele', mood: 'gece', on: ['deniz'], lines: [
+      [N, 'Sözleşmenin en altında, Deniz’in imzasının yanında boş bir satır.'],
+      [N, 'Ada’da dilek ağacının yanında sana sormadan karar vermeyeceğini söylemişti. Sordu.'],
+      [N, 'Cumartesi sabahı ona “İmzala, git” demiştin. Bir yıl kısa, demiştin.', 'k8_gemi_git'],
+      [N, 'Kınada avucunu ona uzatmıştın.', 'k2_kina_deniz'],
+      [N, 'Vapurda güvertede onun yanında kalmıştın.', 'k4_guverte_kal'],
+      [N, 'Vapurda fotoğrafın peşinden koşmuştun; Deniz güvertede yalnız kalmıştı. Bu sefer kalmayacak.', 'k4_guverte_kos'],
+      [N, 'Yüzükleri çatıda ona geri vermiştin: “Bu sefer kaybetmeyeceksin.”', 'k6_yuzuk_deniz'],
+      [N, 'Yüzükleri çatıda sen almıştın; bir ay boyunca her sabah cebine baktın.', 'k6_yuzuk_sen'],
+      [N, 'Annesinin telefonunu ona göstermiştin. Bu gece annesi her şeyi anlattı.', 'k9_tel_deniz']],
+      next: 'e_pusula' },
+
+    ep_kare: { set: 'bahce', mood: 'yali', on: ['toprak'], lines: [
+      [N, 'Terasta fenerler, saksılar ve bir köşede yedek pasta.'],
+      [N, 'Kınada avucunu Toprak’a uzatmıştın; tek bir çizgi, bir ufuk.', 'k2_kina_toprak'],
+      [N, 'Sahil yolundaki kafede ona kahvenin gerçek olduğunu söylemiştin.', 'k6_toprak_acik'],
+      [N, 'Otoportresinde yanında olacağına söz vermiştin; sözünü tuttun.', 'k6_toprak_sergi'],
+      [N, 'Sergide onunla birlikte çerçevenin içine girmiştin. Dokuzuncu saniyede kalkmadı.', 'k9_oto_sen'],
+      [N, 'Sergide yansımasını çektirmiştin; kendini ilk kez bir camda gördü.', 'k9_oto_ayna'],
+      [N, 'Vapurda fotoğrafın peşinden koşmuştun; üst güvertede onun kahve bardağını bulmuştun.', 'k4_guverte_kos']],
+      next: 'e_kare' },
+
+    ep_liste: { set: 'gazino', mood: D, on: ['nermin', 'sukran'], lines: [
+      [N, 'Masada iki defter açık; bordo ve yeşil.'],
+      [N, 'Adada teyzenin bahsine girmiştin.', 'k5_bahis_kabul'],
+      [N, 'Teyzen defterini kapattığı gece onu sen almıştın.', 'k7_defter_al'],
+      [N, 'Teyzenin defterini kapattığı gece kendi eline geri vermiştin.', 'k7_defter_geri'],
+      [N, 'İskelede teyzeni yalnız bırakmış, Şükran Hanım’la bankta beklemiştin.', 'k8_iskele_saygi'],
+      [N, 'İskelede teyzeni gizlice izlemiştin. Teyzen kızmıştı; bu gece kızmıyor.', 'k8_iskele_izle'],
+      [N, 'Düğün sabahı teyzenden özür dilemiştin.', 'k3_teyze_ozur'],
+      [N, 'Düğün sabahı teyzene martıyı hatırlatmıştın; teyzen onu da defterine yazdı.', 'k3_teyze_koz']],
+      next: 'e_liste' },
+
+    ep_masa12: { set: 'gazino', on: ['nermin', 'hilmi'], lines: [
+      [N, 'Masa 12’de teyzen ile Hilmi Bey yan yana; teyzenin sağı ilk kez dolu.'],
+      [N, 'Evlendirme dairesinde teyzenin formunu Hilmi Bey için sen doldurmuştun.', 'k7_hilmi_yardim'],
+      [N, 'Bu gece teyzene “Evet de” demiştin.', 'k10_teyze_evet'],
+      [N, 'Bu gece teyzene cevabı kendi kalbine sormasını söylemiştin.', 'k10_teyze_kendin'],
+      [N, 'Teyzenin kapattığı defteri o gece sen almıştın.', 'k7_defter_al'],
+      [N, 'Teyzenin defterini o gece kendi eline geri vermiştin.', 'k7_defter_geri'],
+      [N, 'Adada iki çöpçatanın bahsine girmiştin.', 'k5_bahis_kabul'],
+      [N, 'Adada iki çöpçatanın bahsine girmeyi reddetmiştin.', 'k5_bahis_ret']],
+      next: 'e_masa12' },
+
+    ep_tac: { set: 'gazino', mood: D, on: ['ezgi'], lines: [
+      [N, 'Masa 7, denize en yakın masa, bomboş.'],
+      [N, 'Kınada kınanı kendin yakmıştın.', 'k2_kina_kendin'],
+      [N, 'Ezgi’nin ayakkabısına adını tek başına, kalbin ortasına yazmıştın.', 'ayakkabi_yalniz'],
+      [N, 'Adada iki çöpçatanın bahsine girmeyi reddetmiştin: “Beni bahse koymayın.”', 'k5_bahis_ret'],
+      [N, 'Fırtınada Ezgi’yle son vapura binmiştin.', 'k5_ezgi_git'],
+      [N, 'Nişanda peçeteye ilk maddeyi sen yazmıştın: kimse kimseye âşık olmayacak.', 'k1_madde_ask'],
+      [N, 'Toprak’a arkadaş olduğunuzu söylemiştin.', 'k6_toprak_arkadas']],
+      next: 'e_tac' },
+
+    ep_kac: { set: 'sokak', mood: 'gece', on: [], lines: [
+      [N, 'Kalabalığın arasından geçip salondan çıkıyorsun. Kimse fark etmiyor; herkes teras kapısında, herkes martıda.'],
+      [N, 'Nişanda peçeteyi imzalamamıştın; teyzenin mikrofonu senden hızlıydı.', 'k1_madde_ret'],
+      [N, 'Düğünde Deniz’e sözleşmenin bittiğini söylemiştin. Pazartesi ayrılık.', 'k3_soz_bitir'],
+      [N, 'Vapurda fotoğrafın peşinden koşmuştun.', 'k4_guverte_kos'],
+      [N, 'Vapurda Bora’nın sırrını saklamaya söz vermiştin.', 'k4_bora_sakla'],
+      [N, 'Fırtınada Ezgi’yle son vapura binmiş, Deniz’i iskelede bırakmıştın.', 'k5_ezgi_git'],
+      [N, 'Deniz’e gemiye binmesini söylemiştin.', 'k8_gemi_git'],
+      [N, 'Toprak’a arkadaş olduğunuzu söylemiştin.', 'k6_toprak_arkadas'],
+      [N, 'Toprak’ın çerçevesini boş bırakmıştın.', 'k9_oto_bos']],
+      next: 'e_kac' },
+
+    ep_sahte: { set: 'gazino', mood: 'gece', on: ['nermin', 'sukran'], lines: [
+      [N, 'Bir ay boyunca söylenen bütün yalanlar bir masada.'],
+      [N, 'Nişanda Deniz’e organizatör olduğunu söylemiştin.', 'k1_yalan_evet'],
+      [N, 'Kınada Ceren’e “Biz gerçekten birlikteyiz” demiştin.', 'k2_ceren_inkar'],
+      [N, 'Vapurda Bora’nın sırrını Ezgi’den saklamaya söz vermiştin.', 'k4_bora_sakla'],
+      [N, 'Düğün sabahı teyzene martıyı hatırlatmıştın; özür dilememiştin.', 'k3_teyze_koz'],
+      [N, 'İskelede teyzeni gizlice izlemiştin.', 'k8_iskele_izle'],
+      [N, 'Sergide Saadet Hanım’ın telefonunu Deniz’e göstermiştin; bu gece ise onu değil, Şükran Hanım’ı gösterdin.', 'k9_tel_deniz'],
+      [N, 'Bu gece herkesin önünde yanlış kişiyi gösterdin.']],
+      next: 'e_sahte' },
 
     ...sonlar
   }

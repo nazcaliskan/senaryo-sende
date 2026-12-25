@@ -3,6 +3,50 @@
 Yeni bölüm yazan herkes önce bunu, sonra YAZIM_REHBERI.md'yi ve önceki bölüm dosyalarını okur.
 Her bölüm bitince özetini, bayraklarını ve kanona eklediği ayrıntıları buraya ekler.
 
+## Karar omurgası (2026-12 yeniden yazım)
+Bütün bölümler yeni kurallarla baştan yazıldı (doğal Türkçe, az espri, bölüm başına en az 2 büyük karar, ~8 satırda bir eylem,
+bölüm başına iki mini oyun). Büyük kararlar `buyuk` cümlesi taşır ve kalıcı `k<bölüm>_<konu>_<seçim>` bayrağı koyar. Aşağıdaki eski
+bölüm notlarındaki bayrak adlarının çoğu artık yok; olay örgüsü için geçerli, bayraklar için bölüm dosyalarının başındaki notlara bak.
+Yeni gizli ölçer: `durust` (doğruyu söyleyince +1, yalan söyleyince -1; yalnızca 10. bölümdeki e_itiraf kapısı okur). 10. bölümün
+kapı kararları gizli sayaçlar (`kp_*`) da artırır; yol testi son bölümü bayraklarla değil ölçerlerle ayıklıyor.
+Kanon sadeleştirmeleri: Bora'nın işten çıkarıldığını Ezgi vapurda (k4_bora_soyle) ya da adada, Bora'nın ağzından ve senin bildiğini
+öğrenerek (k4_bora_sakla) duyar. Ceren'in gösterisi her yolda oynar; Ceren'e doğruyu söylediysen durdurmaya koşar. Gizemin çözümü aynı:
+Saadet Hanım (çatlak ve bantlı kapaklı telefon, naftalin-lavanta kokan çanta, metal gözlük zinciri; Şükran'ınki inci).
+
+| Bölüm | Büyük karar 1 | Büyük karar 2 | Sonra nerede görünür |
+|---|---|---|---|
+| 1 | b2 k1_yalan_evet / k1_yalan_hayir (organizatör müsün?) | b7a k1_madde_ask / k1_madde_el / k1_madde_ret (peçete) | 1. Ceren'in ilk sözü; 2. Ceren'in “organizatör” lafı, perdedeki madde; 3. Deniz'in “organizasyondan değilmişsin”i; 8. Ezgi'nin organizatör teklifi; 10. ep_dans / ep_itiraf / ep_kac / ep_sahte |
+| 2 | k7 k2_ceren_gercek / k2_ceren_inkar / k2_ceren_soru (sahte mi?) | k8 k2_kina_deniz / k2_kina_toprak / k2_kina_kendin (kına) | 2. gösteriyi durdurmaya koşar ya da durdurmaz; 3. Ceren'in mesajı ve sesi; 7, 9. Ceren'in karşılaması; 10. e_tac kapısı (kendin), e_sahte kapısı (inkar), ep_* |
+| 3 | d0x k3_teyze_ozur / k3_teyze_koz / k3_teyze_ertele | d2 k3_soz_devam / k3_soz_saka / k3_soz_bitir (sözleşme bitti mi?) | 3. teyzenin mikrofondaki bakışı; 4. kapıdaki teyze, Deniz'in zarfı/kayığı/peçetesi, güvertedeki “ayrılık” sözü; 5'in özeti; 8. gemi sahnesi; 10. ep_* |
+| 4 | p3b k4_bora_soyle / k4_bora_sakla (Bora'nın sırrı) | p4 k4_guverte_kos / k4_guverte_kal (fotoğrafçının peşi mi, Deniz mi) | 4. vapurda Ezgi; 5. süitteki Deniz, Bora'nın koridoru, fırtınada Ezgi'nin cümlesi; 6. Ezgi'nin ilk sözü; 10. e_sahte kapısı, ep_* |
+| 5 | s1 k5_bahis_kabul / k5_bahis_ret (iki çöpçatanın bahsi) | s6 k5_ezgi_git / k5_ezgi_kal (fırtınada son vapur) | 6. açılış, Deniz'in kapıdaki sözü, kulüp; 8. Şükran'ın bankı; 9. Şükran defteri kime verir; 10. e_liste ve e_tac kapıları, ep_* |
+| 6 | m3 k6_toprak_acik / k6_toprak_arkadas / k6_toprak_sergi (bu kahve gerçek mi?) | m5b k6_yuzuk_sen / k6_yuzuk_deniz / k6_yuzuk_teyze (yüzükleri kim saklar) | 7. stüdyo kapısında Toprak; 7, 8. kutu kimde; 9. Toprak'ın bileti, otoportre, yüzüklerin kayboluşu; 10. e_kare kapısı, ep_* |
+| 7 | r1b k7_hilmi_yardim / k7_hilmi_birak (teyzenin formunu doldur) | r7 k7_defter_al / k7_defter_geri (kapanan defter) | 7. teyzen yazını tanır; 8. Hilmi Bey'in sözü, Ezgi'nin “defter sende mi?”si; 9. teyzenin dizindeki boşluk; 10. Hilmi'nin “formda okudum”u, e_masa12 ve e_liste kapıları |
+| 8 | y1 k8_gemi_git / k8_gemi_kal / k8_gemi_sart (Pusula) | y5 k8_iskele_izle / k8_iskele_saygi (teyzenin buluşması) | 8. kaptanın kapısı, teyzenin kolu; 9. özet, teyzenin “kızgınım”ı; 10. Deniz'in cebi, Saadet'in itirafında teyzenin bakışı, e_dans / e_pusula kapıları |
+| 9 | z4 k9_oto_sen / k9_oto_ayna / k9_oto_bos (otoportre) | z5 k9_tel_sor / k9_tel_sus / k9_tel_deniz (çatlak telefon) | 9. galerici, Saadet'in “yarın”ı; 10. Saadet'in itirafındaki satır, e_kare kapısı, ep_* |
+| 10 | y3c k10_teyze_evet / k10_teyze_kendin / k10_teyze_bekle (Hilmi Bey'e ne desin) | y9 k10_son_* (yalnızca açılmış sonlar) | y4 teyzenin cevabı, e_masa12 kapısı; sonlar |
+
+Kalıcı küçük bayraklar: ayakkabi_yalniz (3 → 10, e_tac), izmir_git (9 → 10), kahve_sozu, defter_yazdi (2 → 3).
+
+## Sonlar ve açılma koşulları (sonlar.js; son seçim y9'da yalnızca açılmış kapılar arasından)
+- e_dans İskelede İlk Dans (klasik): deniz>=4 ve Deniz gemiye binmiyor (k8_gemi_kal / k8_gemi_sart); iskelede elini tut (kapi_dans).
+- e_itiraf Dürüstlük Krizi (komik): gizli durust>=4; iskelede “Önce ben söyleyeceğim” (kapi_itiraf).
+- e_pusula Pusula (sapma, yeni, ödül Pirinç Pusula): k8_gemi_git ve deniz>=4; “Gemide bir yer daha var mı?” (kapi_pusula).
+- e_kare Son Kare (klasik): toprak>=4 ve (k9_oto_sen ya da k6_toprak_acik); terasa çık (kapi_kare).
+- e_liste Nermin Teyze'nin Defteri (sapma): nermin>=4 ve (k5_bahis_kabul ya da k7_defter_al); iki defteri aç (kapi_liste).
+- e_masa12 Masa 12 (klasik, yeni, ödül Siyah Sedefli Toka): k7_hilmi_yardim ve k10_teyze_evet / k10_teyze_kendin; teyzenin sayfasını yaz (kapi_masa12).
+- e_tac Masa 7 (komik): k2_kina_kendin ya da ayakkabi_yalniz ya da k5_bahis_ret; Masa 7'de kal (kapi_tac).
+- e_kac Yanlış Zaman (buruk): her zaman açık.
+- e_sahte Sahte Çift (karanlık, yeni, ödül Yırtık Peçete): salonda iki kez yanlış kişiyi (Şükran Hanım) gösterdin ve k2_ceren_inkar ya da
+  (k1_yalan_evet ve k4_bora_sakla). Doğrudan son; yoksa Saadet Hanım kendisi kalkar.
+Her sondan önce bolum10.js'teki ep_<son> düğümü oyuncunun büyük kararlarını adıyla anar. Kanıt oyunu (g10kanit) her yolda kazanılır:
+bantli_lens 9. bölümde her yolda verilir; ikinci şansta Saadet seçeneği her zaman açık.
+
+## Mini oyunlar (bölüm başına iki)
+1 m1ara (ara), m1grup (sohbet) · 2 m2ara (ara), m2mesaj (sohbet) · 3 m3ara (ara), d4 süreli · 4 m4grup (sohbet), m4kanit (kanıt) ·
+5 m5sira (sıra), m5ara (ara) · 6 m6sira (sıra), m6kanit (kanıt) · 7 m7sohbet (sohbet), m7ara (ara) · 8 m8ara (ara), m8sohbet (sohbet) ·
+9 m9sira (sıra), m9ara (ara) · 10 g10kanit (kanıt), g10sira (sıra).
+
 ## Ölçerler
 deniz, toprak (iliskiler, kalp), nermin (gizli; Nermin Teyze'nin gönlü). 0-5, başlangıç 2.
 
