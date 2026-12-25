@@ -43,3 +43,44 @@ sonraki bölümde anılır.
   aysen = g6kanit, teklif = teklif_red). f4 süreli karar (varsayılan teklif_dusun). f1f -> g6sira kapıları dilekçeye (teyze, Mert, arsa, Paşa,
   Bodrum, Hakan) → g6_dilekce_sira / g6_dilekce_karisik (f3’te ve f3b’de). f3 bölündü (f3r): g6kanit Ayşen Hanım: hayalet listesi ya da Hakan’ın
   videosu doğru, babanın defteri yanlış (“kurul hatırayı mühürlemez”), arsadaki kedi komik → g6_aysen_ikna / g6_aysen_kusku (f3x’te).
+
+## Karar omurgası (2026-12 yeniden yazım)
+Bütün bölümler yeni kurallarla baştan yazıldı: akan cümleler, az yorum, her bölümde iki büyük karar (`buyuk`, kalıcı bayrak
+`k<bölüm>_<konu>_<seçim>`), 6+ karar, iki mini oyun, soğuk açılış ve büyük kararları anan "Önceki bölümde".
+Ölçerler: baba, anne, oy (güven); deniz, oguz (kalp). Gizli: `sehir` (eski hayatına, Levent'teki işine dönme isteği),
+`cevdet` (Cevdet'in vicdanı; sana ne kadar açıldığı). Kurgu sadeleşti: Tapu Müdürlüğü zarfı Cevdet'in üç yıl önce babana postaya
+vermesi için uzattığı zarftır (içinde bostanın Kuzguncuk Yapı'ya kiralanmasına muhtarlığın “olumlu” görüşü); baban onu bilerek
+teslim etmedi, otuz sekiz yılın tek teslim edilmemiş zarfı. Kiralama bu yüzden üç yıl gecikti; Murat şimdi seçimden sonra kaşeyi bekliyor.
+
+| Bölüm | Büyük karar 1 | Büyük karar 2 | Sonra nerede görünür |
+|---|---|---|---|
+| 1 | a3 k1_donus_kalici (anne+1) / k1_donus_gecici (sehir+1): annenin “Kalıcı mı geldin?” sorusu | a6 k1_aday_destek (baba+2, oy+1) / k1_aday_soru (anne+1) / k1_aday_saka (baba-2, oy-1): balkondaki ilan | 2. b0 annenin sözü, babanın tavrı; 4. d5; 8. h3 iş telefonu; 10. ep_muhtar, ep_vapur, ep_aza |
+| 2 | b2d k2_borc_ode (baba+1, oy+1) / k2_borc_sildir (oy-1, cevdet+1; süreli, varsayılan): Cevdet babanın veresiyesini herkesin önünde silmeyi teklif ediyor | b3 k2_canli_baba (oy+1, deniz-1) / k2_canli_deniz (deniz+2, baba-1): Deniz'in canlı yayındaki sorusu | 3. c2 Deniz'in tavrı; 6. f4 Cevdet'in “defterini sildim” pazarlığı; 7. g3 ittifak; 9. i1b balkon |
+| 3 | c3 k3_intikam_yok (baba+1) / k3_intikam_var (oy-1): bakkalın camındaki afiş | c4c k3_zabita_dir (oy+1) / k3_zabita_kapi (anne+1, baba+1; süreli): annenin gözleme tezgâhı | 4. d3 Cevdet'in münazarada afişi anması; 8. h3 annenin kapı kapı turu ya da kuyruğun annesini savunması; 10. ep satırları |
+| 4 | d3 k4_cevap_durust (baba+1, oy+1) / k4_cevap_saldir (oy+1, cevdet-1) / k4_cevap_incir (oguz+1): Hayriye Teyze'nin bostan sorusu | d3y k4_tane_ver (cevdet+2) / k4_tane_sakla (baba+1): Cevdet'in tespihinden düşen kehribar tane | 5. e1b Cevdet'in ofiste susması; 6. f4 teklifin tonu; 9. i1b balkonda itiraf (cevdet>=4) ya da tanenin ipe geçirilmesi; 10. j2b, ep_bostan / ep_muhtar |
+| 5 | e1 k5_plan_foto (delil plan) / k5_plan_birak: Murat'ın masasındaki imar taslağı | e3 k5_baba_bilsin (baba+2) / k5_baba_bilmesin (süreli, varsayılan): gece ikide mutfak | 6. f5 babanın zarfı anlatıp anlatmaması; 8. h2; 9. g9kanit'te plan; 10. ep_bostan |
+| 6 | f2 k6_itiraz_resmi (delil hayalet; hayaletler listeden düşer) / k6_itiraz_basin (oy+2; liste kalır): kırk bir hayalet | f4 k6_teklif_red (oy+1) / k6_teklif_dusun (oy-1, süreli, varsayılan): Cevdet'in gece teklifi | 7. g2 Murat'ın yaklaşması; 10. j1 sandıkta hayalet seçmen (yalnızca itiraz_basin), j3 sayım rotası |
+| 7 | g2 k7_rusvet_red (oy+1) / k7_rusvet_kayit (delil ses, hukuk) / k7_rusvet_al (oy-1, baba-2): vapurdaki baklava kutusu | g3 k7_ittifak_evet (oy+2, deniz+1) / k7_ittifak_hayir (baba+1, deniz-1): Deniz'in ittifak teklifi | 8. h4 Deniz'in ziyareti; 9. i2c kutu (yalnızca rusvet_al); 10. j1 Deniz'in pankartı, ep_deniz |
+| 8 | h2 k8_zarf_avukat (delil zarf, hukuk) / k8_zarf_iade (baba+2, cevdet+2): babanın zarfı | h3 k8_is_git (sehir+2, oy-1) / k8_is_birak (anne+1, sehir-2): Levent'teki sunum | 9. i0 Şükrü Bey ya da Cevdet'in gece mektubu; 10. ep_aza (is_birak), ep_vapur (sehir>=4) |
+| 9 | i2 k9_yayin_hepsi (oy+1) / k9_yayin_resmi (hukuk, baba+1) / k9_yayin_yok (baba+1, oy-1): yasaktan yarım saat önce Semih'in videosu; rusvet_al ise i2c k9_para_iade / k9_para_sakla (kaybettirir) | i3 k9_gece_oguz (oguz+2) / k9_gece_deniz (deniz+2) / k9_gece_aile (baba+1, anne+1): son gece | 10. j3 sayım rotası, j_kazan / j_berabere seçenekleri |
+| 10 | j1 k10_hayalet_dur (oy+1) / k10_hayalet_sus (oy-1) (liste kaldıysa) ya da k10_selcuk_konus (oy+1, cevdet+1) / k10_selcuk_gonder (liste temizlendiyse): sandık başında | j_kazan / j_berabere / j_kaybet k10_son_* (yalnızca açılmış sonlar) | ep_ düğümleri (her biri en az üç büyük kararı adıyla anar) |
+
+Kalıcı küçük bayraklar: telefon_tamir, oguz_yardim, masa_yardim, kamera_al (delil foto), selcuk_konus, tespih_tamam / tespih_al / tespih_birak,
+canta_al, hukuk (k7_rusvet_kayit, k8_zarf_avukat, k9_yayin_resmi).
+
+## Sayım ve sonlar (10. bölüm j3)
+Sayım rotası: k9_para_sakla → kaybet. Hayaletler listeden düştüyse (k6_itiraz_resmi ya da k10_hayalet_dur): oy>=4 kazan, oy>=2 berabere,
+yoksa kaybet. Düşmediyse kırk bir oy Cevdet'e gider: oy>=5 kazan, oy>=3 berabere, yoksa kaybet. Son seçim yalnızca açılmış sonlar arasından:
+- e_muhtar "Kapını Bilen Muhtar" (klasik): kazan.
+- e_aza "İhtiyar Heyeti" (sapma): kazan ve k8_is_birak.
+- e_deniz "Ortak Masa" (klasik): kazan ya da berabere, k9_gece_deniz.
+- e_oguz "İncirin Altında" (klasik): kazan ya da berabere, k9_gece_oguz.
+- e_kura "Bülbül Seçti" (komik): berabere.
+- e_bostan "Kaybettik, İncir Kaldı" (buruk): berabere ya da kaybet, hukuk.
+- e_rezidans "Otopark" (karanlık): kaybet.
+- e_vapur "Yedi Kırk Vapuru" (buruk, yeni; ödül Katlanmış Bir Afiş): gizli sehir>=4. Sonuç ne olursa olsun Levent'e dönersin.
+
+## Mini oyunlar (bölüm başına iki)
+1 g1ara (ara), g1grup (sohbet) · 2 g2sira (sira), g2deniz (sohbet) · 3 g3ara (ara), g3sohbet (sohbet) · 4 g4sira (sira), g4sohbet (sohbet) ·
+5 g5kanit (kanit), g5ara (ara) · 6 g6sira (sira), g6kanit (kanit) · 7 g7sohbet (sohbet), g7ara (ara) · 8 g8sira (sira), g8sohbet (sohbet) ·
+9 g9ara (ara), g9kanit (kanit) · 10 g10kanit (kanit), g10sira (sira). Süreli kararlar: a2, b2d, c4c, d1, e3, f4, g1d, h3, i2, j0.

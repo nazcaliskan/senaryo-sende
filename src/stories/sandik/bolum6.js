@@ -1,305 +1,338 @@
 import { N } from '../_ortak.js';
 
 // Sandıktan Babam Çıktı · Bölüm 6: "Kırk Bir Hayalet"
-// Mekânlar: kuzguncuk/safak (bakkalın arkası), apartman (kapı kapı), sokak (Üsküdar mezarlığı yolu), kafe (kahvehane), resmi_daire (seçim kurulu), kuzguncuk/gece, kuzguncuk_oda/gece.
-// KARAKTERLER: tahsin, semih, aysen, cevdet, nuran, hayriye.
-// Okunan: aysen_sabir / aysen_israr, baba_bilsin, intikam_var.
-// Bu bölümün bayrakları:
-//   itiraz_resmi / itiraz_basin         hayalet seçmenler (resmi: delil hayalet)
-//   teklif_red / teklif_dusun           Cevdet'in gece teklifi
+// 2026-12 yeniden yazım (docs/YAZIM_REHBERI.md, yeni kurallar). Kanon ve karar omurgası: docs/SANDIK_KANON.md
+// Bakkalın üstündeki depo, kapı kapı kırk bir isim, Paşa, Karacaahmet, itiraz ya da paylaşım, fırının önünde Cevdet'in teklifi, mutfakta Tapu zarfı.
+// Büyük kararlar: k6_itiraz_resmi / k6_itiraz_basin (f2), k6_teklif_red / k6_teklif_dusun (f4, süreli).
+// Sonraki bölümlerin okuduğu küçük bayraklar: selcuk_konus, mezar_foto, hakan_yazi / hakan_video, selcuk_koru, zarf_hikaye.
 
 export const cast = {};
 
 export const bolum6 = {
-  // GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g6soguk; görev s6_hayalet. f4 süreli karar (varsayılan teklif_dusun).
-  //   f1f -> g6sira (sıra): duvarın dibinde baban itiraz için kapıları sırayla yazdırıyor -> g6_dilekce_sira / g6_dilekce_karisik (f3’te ve f3b’de) -> f1b
-  //   f3 bölündü -> g6kanit (kanıt): Ayşen Hanım “ne var elinizde?” diyor; hayalet listesi ya da Hakan’ın videosu doğru, babanın defteri
-  //     kişisel not -> g6_aysen_ikna / g6_aysen_kusku (f3x’te iskelede) -> f3r
   start: 'g6soguk',
-  onceki: [
-    ['Bülbül’ün tasmasından gece görüntüsü: bostanda iki adam, bir ölçüm aleti, bir tespih.'],
-    ['Murat Bey’in masasındaki planın fotoğrafını çektin. Kaşe yeri boş.', 'plan_foto'],
-    ['Deniz planı gördü. Neon tabelasının fişini çekti.', 'g5_deniz_gordu'],
-    ['Bostanda bir kazık konuştu: “aplikasyon, kaşe bekleniyor.”', 'g5_kazik_etiket'],
-    ['Gece babana her şeyi anlattın. Maketi, kazıkları, palmiyeyi.', 'baba_bilsin'],
-    ['Babana domates diktiğinizi söyledin. Yattın.', 'baba_bilmesin']],
   gorevler: [
-    { id: 's6_hayalet', ad: 'Kırk bir hayalet', alt: 'Bakkalın üstünde kırk bir seçmen. Bir postacı hepsinin mektubunu taşımış.',
-      adimlar: [{ id: 'selcuk', ad: 'Depodaki tek gerçek kişiyle konuş' }, { id: 'dilekce', ad: 'Kapıları dilekçeye sırayla yaz' }, { id: 'itiraz', ad: 'Resmi itiraz et' },
-        { id: 'aysen', ad: 'Ayşen Hanım’a delili göster' }, { id: 'teklif', ad: 'Cevdet’in gece teklifini geri çevir' }], gerek: 3,
-      odul: { set: 's6_hayalet', guven: { oy: +1 }, not: 'Antalya’dan bir kartpostal geldi. Hakan yazmış, yine yamuk: “Silindim amca. Antalyalı gibi.”' } }],
+    { id: 's6_hayalet', ad: 'Kırk bir hayalet', alt: 'Bakkalın üstüne kayıtlı kırk bir seçmenin peşine düş. İtiraz için üç günün var.',
+      adimlar: [{ id: 'selcuk', ad: 'Depoda yaşayanla konuş' }, { id: 'dilekce', ad: 'Kapıları dilekçeye sırayla yaz' }, { id: 'itiraz', ad: 'Hayaletleri ortaya çıkar' },
+        { id: 'aysen', ad: 'Ayşen Hanım’ı belgeyle ikna et' }, { id: 'teklif', ad: 'Cevdet’in teklifine cevap ver' }], gerek: 3,
+      odul: { guven: { baba: +1 }, not: 'Baban teslim defterine yeni bir sayfa açtı: “Kırk bir.” Altına bir tek isim yazdı: “Selçuk. Yaşıyor.”' } }],
+  onceki: [
+    ['Murat’ın masasındaki imar taslağının fotoğrafını çektin.', 'k5_plan_foto'],
+    ['İmar taslağına dokunmadın; ofisten bir baklavayla çıktın.', 'k5_plan_birak'],
+    ['Gece ikide babana Kuzguncuk Yapı’nın planını anlattın.', 'k5_baba_bilsin'],
+    ['Babana bostanda olanları anlatmadın.', 'k5_baba_bilmesin'],
+    ['Oğuz’la incirin dibinde oturdun. Omzu omzundaydı.', 'gece_yakin'],
+    ['Semih saydı: bakkalın üstündeki tek odaya kırk bir seçmen kayıtlı.']],
   nodes: {
     g6soguk: { set: 'apartman', soguk: true, lines: [
-      [N, 'Bir kapı açılıyor. Bir arsa. Adresin yerinde bir kedi.'],
-      [N, 'Bir kangal ön patilerini emekli bir postacının omzuna koyuyor. Bıyık ıslak.'],
-      [N, 'Bir telefonda plajda bir adam dalış maskesi takıyor: “Hayalet seçmen konuşuyor.”'],
-      [N, 'Bu hayaletlerden önce bir bakkalın arkasındaki merdivende bir kapı vurulacak. Şafak. Kuzguncuk.']],
+      [N, 'Bir kapı açılıyor ve kapının arkasında ev yok, bir arsa var. Adresin tam ortasında bir kedi uyuyor.'],
+      [N, 'Bir kangal ön patilerini emekli bir postacının omuzlarına koyuyor. Postacı gülüyor, kangalın adını söylüyor.'],
+      [N, 'Bir telefonun ekranında dalış maskeli bir adam Bodrum’dan el sallıyor: “Ben Kuzguncuk’ta hiç oy kullanmadım ki!”'],
+      [N, 'Bu kapılara gelmeden önce bakkalın arkasındaki demir merdiveni çıkman gerekiyor.']],
       next: 'f0' },
 
     f0: { set: 'kuzguncuk', mood: 'safak', bolum: 'Bölüm 6 · Kırk Bir Hayalet', on: ['tahsin', 'semih'], lines: [
-      [N, 'Sabah altı. Bakkalın arkası. Bir demir merdiven, bir kapı. Üst kat. Penceresi karton kaplı.'],
-      [N, 'Semih liste elinde. Kırk bir isim. Baban defteri elinde. Otuz sekiz yıl.'],
-      ['tahsin', 'Oku.'],
-      ['semih', 'Bir. Halil Sarıkaya.'],
-      ['tahsin', 'Halil. 2011’de öldü. Cenazesine gittim. Mektuplarını kızı alıyordu.'],
-      ['semih', 'İki. Nebahat Sarıkaya.'],
-      ['tahsin', 'Halil’in karısı. Almanya’da. Duisburg. Her yılbaşı kart atar. Kartı ben getirirdim.'],
-      ['semih', 'Üç. Sultan Sarıkaya.'],
-      [N, 'Baban duruyor. Düşünüyor. Sonra gülüyor. Kahkaha.'],
-      ['tahsin', 'Sultan Halil’in kedisiydi. Ölünce bakkala geçti. Cevdet besledi. Kedi seçmen olmuş!'],
-      ['semih', 'Dört. Ahmet Sarıkaya.'],
-      ['tahsin', 'Kanada. Toronto. Kar fotoğrafı yollardı annesine. Annesi karı görmeden öldü, fotoğraflarını gördü.'],
-      ['semih', 'Beş. Yusuf Sarıkaya. Altı. İbrahim Sarıkaya. Yedi. Hatice...'],
-      [N, 'Baban elini kaldırıyor. Semih susuyor. Baban defteri kapatıyor. Gerek yok. Hepsini ezbere biliyor. Kırk bir kapı, kırk bir hikâye. Biri kedi.']],
+      [N, 'Sabah altıda bakkalın arkasındasınız. Paslı bir demir merdiven üst kattaki tek kapıya çıkıyor; penceresi kartonla kapatılmış.'],
+      [N, 'Semih’in elinde kırk bir ismin çıktısı, babanın elinde teslim defteri var. Baban isimleri tek tek okuyup defterde buluyor.'],
+      ['tahsin', 'Halil Sarıkaya. Bu adres. Rahmetli, 2011. Cenazesine ben de gittim.'],
+      ['tahsin', 'Nebahat Sarıkaya. Bu adres. Duisburg’da, otuz yıldır. Her bayram kart atar, ben getirirdim.'],
+      ['semih', 'Amca, bunların hepsini ezbere mi biliyorsun?'],
+      ['tahsin', 'Ezbere değil. Kapı kapı biliyorum. Ezber unutulur, kapı unutulmaz.']],
+      tepki: [{ satir: 4, secenekler: [{ t: 'Biliyor Semih.', y: 1, cevap: 'Abi bu adam bir veritabanı.' }, { t: '(say)', y: 0 }] }],
       next: 'f0b' },
 
     f0b: { set: 'kuzguncuk', mood: 'safak', on: ['tahsin', 'semih'], lines: [
-      [N, 'Demir merdiven gıcırdıyor. Üst kattaki kapı açılıyor. İçeriden biri çıkıyor. Esniyor. Kapüşonlu. Elinde bir diş fırçası. Selçuk. Cevdet’in yeğeni.'],
-      [N, 'Selçuk sizi görüyor. Diş fırçası ağzında kalıyor. Arkasındaki oda görünüyor. Bir portatif yatak, bir ocak, bir duvar dolusu bakkal kolisi. Bir de bir ayna. Kırık.'],
-      ['semih', 'Kırk bir kişi burada mı yaşıyor?'],
-      [N, 'Selçuk diş fırçasını ağzından çıkarıyor. Köpükler yanağında. “Kırk bir kişi değil” diyor. “Bir kişi. Ben. Babam evden attı. Amcam buraya koydu. Kira yok. Karşılığında koli taşıyorum.”'],
-      [N, 'Baban Selçuk’a bakıyor. Uzun. Postacı bakışı değil bu. Başka bir bakış. Selçuk’un ayakkabılarına bakıyor. Bağcıkları yok.'],
-      ['tahsin', 'Sen Gülten’in oğlusun. Sana doğum günü kartı getirmiştim. Yedi yaşındaydın. Kartın içinde para vardı, sen parayı değil kartı sevmiştin.'],
-      [N, 'Selçuk bir şey diyemiyor. Köpüğü siliyor. Merdivenin başında, diş fırçası elinde, bir afiş yırtan çocuk değil şimdi.']],
-      ipucu: 'Afiş gecesinin kapüşonlusu şimdi bir diş fırçasıyla karşında. Konuşursan bir kapı açılır; bırakırsan bir çocuk rahat nefes alır.',
+      [N, 'Merdiven gıcırdıyor ve üst kattaki kapı açılıyor. Kapüşonlu, elinde diş fırçası olan biri esneyerek çıkıyor: Selçuk.'],
+      [N, 'Sizi görünce donup kalıyor. Diş fırçası ağzında, bir an kaçacak gibi bakıyor.'],
+      [N, 'Merdivenin başında sana bir an daha uzun bakıyor. Bakkalda selam vermiştin, hatırlıyor.', 'selcuk_tanis'],
+      ['tahsin', 'Günaydın evlat. Korkma. Postacı Tahsin, seni bebekken bilirim.']],
+      ipucu: 'Bu merdivende yaşayan tek kişiyle konuşmak, kırk bir ismi okumaktan çok şey söyleyebilir.',
       choices: [
-        { t: '“Selçuk, bir çay içelim. Sadece konuşalım.”', to: 'f0c', set: 'selcuk_konus', adim: 's6_hayalet.selcuk', guven: { baba: +1 } },
-        { t: '“Kusura bakma, uyandırdık.” Merdivenden in.', to: 'f0c', set: 'selcuk_birak', guven: { oy: +1 } }] },
+        { t: '“Selçuk, bir çay içelim mi? Sadece konuşalım.”', to: 'f0c', set: 'selcuk_konus', guven: { baba: +1, cevdet: +1 }, adim: 's6_hayalet.selcuk' },
+        { t: '“Kusura bakma, uyandırdık.” Merdivenden in.', to: 'f0d', set: 'selcuk_birak', guven: { oy: +1 } }] },
 
     f0c: { set: 'kuzguncuk', mood: 'safak', on: ['tahsin', 'semih'], lines: [
-      [N, 'Selçuk bir an duruyor. Sonra içeri giriyor. Bir çaydanlık çıkarıyor. Üç bardak. Biri çatlak. Çatlağı kendine alıyor.', 'selcuk_konus'],
-      [N, 'Selçuk listeye bakıyor. “Ben bilmiyordum bunu” diyor. “Amcam bir kere ‘Bu adresler silinecek’ dedi. Telefonla biri ‘Dokunma’ dedi. Ben duydum. ‘Bey’ diyordu amcam ona. ‘Bey, peki Bey.’”', 'selcuk_konus'],
-      [N, 'Selçuk afiş gecesini anlatmıyor. Siz de sormuyorsunuz. Bardağı yıkarken bir şey söylüyor arkasını dönmeden: “Kusura bakmayın.” Duyulacak kadar.', 'selcuk_konus'],
-      [N, 'Merdivenden iniyorsunuz. Arkada kapı kapanmıyor. Selçuk kapıda duruyor, diş fırçasıyla. Sonra kapıyı yavaşça, sessizce kapatıyor. Teşekkür gibi.', 'selcuk_birak'],
-      [N, 'Semih listeye bir not düşüyor: “Bir: Selçuk. Gerçek. Yaşıyor.” Sonra siliyor. “O kayıtlı değil” diyor. “Burada yaşayan tek kişi listede yok.”']],
+      [N, 'Selçuk diş fırçasını cebine koyup merdivene oturuyor. Baban termostan bir bardak çay uzatıyor.'],
+      [N, 'Selçuk çayı iki eliyle tutuyor. Yukarıda tek bir oda olduğunu, depoyu beklediğini, geceleri orada uyuduğunu anlatıyor.'],
+      [N, '“Amcam Murat Bey’e borçlu” diyor. “Dükkânın tadilatı için. Ben arabasını kullanıyorum, borç bitsin diye.”'],
+      [N, 'Semih listeye bakıp başını kaldırıyor. “Abi sen listede yoksun” diyor.'],
+      [N, 'Selçuk omuz silkiyor. Kendisinin Üsküdar’a, annesinin evine kayıtlı olduğunu söylüyor. Burada yaşayan tek kişi listede değil.'],
+      [N, 'Çayın son yudumunu içip bardağı babana uzatıyor. “Amcama konuştuğumuzu söyleyecek misiniz?” diye soruyor.']],
+      ipucu: 'Selçuk’un amcasından korkusu, ona verdiğin sözün değerini belirler.',
+      choices: [
+        { t: '“Söylemeyiz. Bu çay aramızda.”', to: 'f0e', set: 'selcuk_sir', guven: { cevdet: +1 } },
+        { t: '“Saklayacak bir şey yok Selçuk. Sen de saklama.”', to: 'f0e', set: 'selcuk_acik', guven: { oy: +1 } }] },
+
+    f0e: { set: 'kuzguncuk', mood: 'safak', on: ['tahsin', 'semih'], lines: [
+      [N, 'Selçuk başını sallıyor ve ilk kez gülümsüyor. Gülünce yüzü Cevdet’in gençliğine benziyor.', 'selcuk_sir'],
+      [N, 'Selçuk bir süre yere bakıyor. “Haklısınız” diyor, ama merdivenin başına kadar çıkıp bir daha dönmüyor.', 'selcuk_acik'],
+      [N, 'Baban defterine yeni bir satır yazıyor: “Selçuk. Yaşıyor. Listede yok.”']],
+      next: 'f1' },
+
+    f0d: { set: 'kuzguncuk', mood: 'safak', on: ['tahsin', 'semih'], lines: [
+      [N, 'Merdivenden iniyorsunuz. Selçuk kapıyı yavaşça kapatıyor ama perdenin arkasından sizi izlediğini görüyorsun.'],
+      [N, 'Semih kapının yanındaki posta kutusuna bakıyor. Kutunun üstünde tek bir isim yazıyor: Selçuk Sarıkaya.'],
+      ['semih', 'Abi bu adam listede yok. Burada yaşayan tek kişi listede yok, hayaletler var.']],
       next: 'f1' },
 
     f1: { set: 'apartman', on: ['tahsin', 'semih'], lines: [
-      [N, 'Kırk bir isim. Baban hepsini biliyor. Kapı kapı dolaşıyorsunuz. Mahallenin her ucu.'],
-      [N, 'Bir apartman. Üçüncü kat. Bir teyze kapıyı açıyor. “Oğlum Hakan mı? Hakan on yıldır Antalya’da. Seçmen mi? Burada mı? Bakkalda mı?” Teyze telefonu kapıyor, Hakan’ı arıyor.'],
-      [N, 'Bir başka kapı. Bir delikanlı. “Benim adım Kemal ama ben Kemal değilim, ben Mert. Kemal dedem. 2015’te öldü.”'],
-      [N, 'Bir başka kapı. Hiç kapı yok. Bir arsa. Bir kedi. Adresin yerinde bir kedi. Semih kediye bakıyor. “Bu da mı seçmen?”'],
-      [N, 'Öğlene kadar on dokuz kapı. On dokuz hayalet. Yedi ölü. Dokuz yurt dışında. İki taşınmış. Bir kedi.'],
-      [N, 'Baban bir duvarın dibine oturuyor. Defterini açıyor. Her ismin yanına bir işaret koyuyor. Kırmızı kalem. Otuz sekiz yılda kırmızı kalemi hiç kullanmamış. İade edilen mektuplar için almıştı.']],
+      [N, 'Kapı kapı dolaşmaya başlıyorsunuz. Baban hangi zile basılacağını, hangi kapının arkadan dolaşılarak çalınacağını biliyor.'],
+      [N, 'Üçüncü kattaki teyze kapıyı açıp listeye bakıyor. “Oğlum Hakan mı?” diyor. “Hakan on yıldır Bodrum’da. Dalgıç oldu.”'],
+      [N, 'Bir sonraki kapıda Kemal Sarıkaya’yı soruyorsunuz. Kapıyı açan genç “Dedem” diyor, “2015’te öldü. Ben Mert.”'],
+      ['tahsin', 'Kemal Bey her pazartesi gazete beklerdi. Bir pazartesi gazete geç geldi, iki saat bekledi kapıda.'],
+      [N, 'Mert gülümsüyor. “Hâlâ anlatıyoruz o pazartesiyi” diyor.']],
+      tepki: [{ satir: 3, secenekler: [{ t: 'İki saat mi?', y: 1, cevap: 'İki saat. Ben de yanında bekledim.' }, { t: '(gülümse)', y: 0 }] }],
       next: 'f1c' },
 
-    f1c: { set: 'apartman', on: ['tahsin', 'semih'], tepki: [{ satir: 5, secenekler: [{ t: 'Paşa seni sevdi baba!', y: 1, ifade: 'kahkaha', cevap: 'Otuz sekiz yıl köfte verdim ona.' }, { t: '(geri çekil)', y: 0 }, { t: 'Köpek ısırır baba!', y: -1, ifade: 'endiseli', cevap: 'Paşa ısırmaz. Sadece öper.' }] }], lines: [
-      [N, 'Bir başka kapı. Bahçeli. Kapının önünde bir köpek. Kocaman. Kangal. Dişleri görünüyor. Semih iki adım geri çekiliyor. Sonra üç.'],
-      [N, 'Baban duruyor. Defterine bakmıyor bile. “Paşa” diyor. Alçak sesle. Köpek kulaklarını kaldırıyor. Dişler kayboluyor.'],
-      [N, 'Baban cebinden bir şey çıkarıyor. Kâğıda sarılı. Bir köfte. Sabahtan cebine koymuş. Bu kapıya geleceğini biliyormuş.'],
-      [N, 'Paşa köfteyi alıyor. Sonra ayağa kalkıyor. Ön patilerini babanın omzuna koyuyor. Boyu babandan uzun. Babanın yüzünü yalıyor. Bıyık ıslak.'],
-      [N, 'Kapıyı bir adam açıyor. Atlet, terlik, şaşkınlık. “Paşa kimseyi sevmez” diyor. “Bir tek postacıyı severdi.” Babana bakıyor. “Siz misiniz?”'],
-      ['tahsin', 'Benim. Babanız Rüştü Bey. Listede. Rüştü Bey hâlâ burada mı?'],
-      [N, 'Adam başını iki yana sallıyor. “Babam Bodrum’da” diyor. “On iki yıldır. Balık tutuyor. Seçmen mi? Burada mı? Bakkalda mı?” Adam terliklerini çıkarıyor, ayakkabılarını giyiyor. “Cevdet’le bir konuşacağım.”'],
-      [N, 'Semih köpeğe yaklaşmaya çalışıyor. Paşa ona bakıyor. Hırlamıyor ama dişlerini hatırlatıyor. Semih yine üç adım geri.']],
+    f1c: { set: 'apartman', on: ['tahsin', 'semih'], lines: [
+      [N, 'Bahçeli bir evin önünde kocaman bir kangal yatıyor. Dişleri görünüyor; Semih iki adım geri çekiliyor, sonra üç adım daha.'],
+      ['tahsin', 'Paşa! Otur Paşa.'],
+      [N, 'Kangal kalkıyor, babana yürüyor ve ön patilerini babanın omuzlarına koyuyor. Babanın bıyığı ıslanıyor; baban gülüyor.'],
+      [N, 'Kapıyı Rüştü Bey açıyor. Listede adını görünce kızarıyor: “Bakkalın üstünde mi kayıtlıyım? Ben elli yıldır bu evdeyim!”'],
+      ['semih', 'Amca, sen bu köpeği nereden tanıyorsun?'],
+      ['tahsin', 'Postacının en iyi arkadaşı köpektir Semih. Önce düşman, sonra arkadaş.']],
+      tepki: [{ satir: 4, secenekler: [{ t: 'Ben de sordum.', y: 0, cevap: 'Söyle abi, ben ısırılmadım bir.' }, { t: '(Paşa’yı sev)', y: 1 }] }],
+      ipucu: 'Rüştü Bey öfkeli. Öfkesi bir imzaya dönüşebilir.',
+      choices: [
+        { t: '“Rüştü Bey, bunu bir kâğıda yazar mısınız? İmzanızla.”', to: 'f1d', set: 'rustu_imza', guven: { oy: +1 } },
+        { t: '“Siz üzülmeyin Rüştü Bey. Biz hallederiz.”', to: 'f1d', set: 'rustu_teselli', guven: { baba: +1 } }] },
+
+    f1d: { set: 'apartman', on: ['tahsin', 'semih'], lines: [
+      [N, 'Rüştü Bey içeri girip gözlüğünü takıyor ve büyük harflerle yazıyor: “Ben buradayım. Bakkalın üstünde değilim.” Altına imzasını atıyor.', 'rustu_imza'],
+      [N, 'Rüştü Bey babana bir köfte uzatıyor, köfteyi Paşa alıyor. “Halledin” diyor. “Elli yıldır bu evdeyim.”', 'rustu_teselli'],
+      [N, 'Listedeki bir adresin yerinde bir arsa var. Ortasında gri bir kedi uyuyor.'],
+      ['tahsin', 'Burada Sarıkayalar otururdu. 2009’da yıkıldı. Kedileri kaldı.']],
       next: 'f1f' },
 
     f1f: { set: 'apartman', on: ['tahsin', 'semih'], lines: [
-      [N, 'Merdivende bir ses. Üçüncü kattaki teyze. Telefonu havada. Görüntülü arama. Ekranda bir adam, güneş gözlüklü, arkasında bir plaj.'],
-      [N, 'Teyze telefonu babanın yüzüne tutuyor. “Hakan, bu Tahsin amca. Postacı. Seni o buldu. Bakkalda kayıtlıymışsın!”'],
-      [N, 'Hakan gözlüğünü çıkarıyor. “Tahsin amca? Ben bakkalda mı yaşıyorum? Antalya’da dalış hocasıyım. On yıldır. Bir kere bile Kuzguncuk’ta oy vermedim.”'],
-      [N, 'Baban ekrana eğiliyor. Ekran babanın yalnızca burnunu gösteriyor. “Hakan” diyor burnuyla. “Yazıların hâlâ yamuk mu? Kartpostalda adresi yamuk yazardın.”'],
-      [N, 'Hakan kahkahayı basıyor. Plajda biri dönüp bakıyor. “Hâlâ yamuk” diyor. “Amca, ben bir dilekçe yazayım mı? Silinmek istiyorum. Ölü gibi değil, Antalyalı gibi.”'],
-      [N, 'Semih ekrana yaklaşıyor. “Abi, bunu çekebilir miyim?” Hakan gözlüğünü takıyor. Poz veriyor. Bir dalış maskesi kafasına geçiriyor. “Hayalet seçmen konuşuyor” diyor. Ses maskede boğuk.']],
-      next: 'g6sira' },
-
-    // Mini oyun (sıra): itiraz için kapıları sırala.
-    g6sira: { set: 'apartman', on: ['tahsin', 'semih'], lines: [
-      ['tahsin', 'Kurul kâğıt ister. Kâğıt da sıra ister. Hangi kapı önce, hangisi sonra. Sen yaz, benim elim titriyor.'],
-      ['semih', 'Ben de videoyu aynı sırayla keserim. İki iş birden.'],
-      [N, 'Baban kırmızı kalemi sana uzatıyor. Otuz sekiz yılda ilk kez kullandığı kalem.']],
-      ipucu: 'Sabah üçüncü kattaki teyzeyle başladınız. Arsa öğleden önceydi. Paşa’nın kapısı Bodrum’dan önce; Hakan’ın görüntülü araması en son, merdivende.',
-      oyun: { tur: 'sira', soru: 'Kapıları babanın dilekçesine sırayla yaz.', hata: 3, kartlar: [
-        'Üçüncü kattaki teyze: “Hakan Antalya’da.”',
-        'Kemal değil Mert: dede 2015’te öldü.',
-        'Adresin yerinde bir arsa ve bir kedi.',
-        'Paşa köfteyi alıyor.',
-        'Rüştü Bey Bodrum’da balık tutuyor.',
-        'Hakan görüntülü: “Silinmek istiyorum.”'] },
+      [N, 'Merdivende üçüncü kattaki teyze telefonunu havaya kaldırmış koşuyor. Görüntülü arama: ekranda dalış maskeli bir adam, arkasında deniz.'],
+      [N, 'Hakan maskesini alnına kaldırıyor. Kuzguncuk’ta adına oy kullanıldığını duyunca kahkahayı basıyor.'],
+      [N, '“On yıldır Bodrum’dayım. Ben Kuzguncuk’ta hiç oy kullanmadım ki!” diyor. “Silinmek istiyorum. Nasıl silinilir?”'],
+      [N, 'Semih telefonunu çoktan kaldırmış, kayıtta. Baban sana bakıyor.']],
+      ipucu: 'Bir kurul kâğıda inanır. Bir mahalle videoya.',
       choices: [
-        { t: 'Kapıları dilekçeye sırayla yazdın.', to: 'g6sira_iyi', sonuc: 'dogru', set: 'g6_dilekce_sira', guven: { baba: +1 }, adim: 's6_hayalet.dilekce' },
-        { t: 'Dilekçede kapılar birbirine girdi.', to: 'g6sira_kotu', set: 'g6_dilekce_karisik' }] },
+        { t: '“Hakan Bey, bunu bir dilekçeyle e-postalar mısınız? İmzalı.”', to: 'g6sira', set: 'hakan_yazi', guven: { baba: +1 } },
+        { t: '“Semih, kaydet. Hakan Bey, bir daha söyler misiniz?”', to: 'g6sira', set: 'hakan_video', guven: { oy: +1 } }] },
 
-    g6sira_iyi: { set: 'apartman', on: ['tahsin', 'semih'], lines: [
-      ['tahsin', 'Tamam. Bir dağıtım listesi gibi. Postacı listesiz yola çıkmaz.'],
-      [N, 'Baban kâğıdı katlayıp defterin arasına koyuyor. Kartpostalların yanına.']],
-      next: 'f1b' },
+    g6sira: { set: 'apartman', on: ['tahsin', 'semih'], lines: [
+      ['tahsin', 'Kurul kâğıt ister, kâğıt da sıra ister. Hangi kapı önce, hangisi sonra. Sen yaz, benim elim titriyor.'],
+      ['semih', 'Ben de videoyu aynı sırayla keserim. İki iş birden.']],
+      ipucu: 'Bu sabah kapıları hangi sırayla çaldınız?',
+      oyun: { tur: 'sira', soru: 'Kapıları babanın dilekçesine sırayla yaz.', hata: 3,
+        kartlar: ['Depodaki Selçuk: “Ben listede yokum.”', 'Üçüncü kattaki teyze: “Hakan Bodrum’da.”', 'Mert: “Dedem 2015’te öldü.”', 'Paşa ve Rüştü Bey', 'Adresin yerinde bir arsa ve bir kedi', 'Hakan görüntülü: “Silinmek istiyorum.”'],
+        sonucMetni: { dogru: 'Baban dilekçeyi okuyup katlıyor. “Bir dağıtım listesi gibi” diyor.', yanlis: 'Semih kartları düzeltiyor. “Köpek önce, kedi sonra” diyor baban.' } },
+      choices: [
+        { t: 'Kapıları dilekçeye sırayla yazdın.', to: 'f1b', sonuc: 'dogru', adim: 's6_hayalet.dilekce', set: 'g6_dilekce_sira', guven: { baba: +1 } },
+        { t: 'Dilekçede kapılar birbirine girdi.', to: 'f1b', set: 'g6_dilekce_karisik' }] },
 
-    g6sira_kotu: { set: 'apartman', on: ['tahsin', 'semih'], lines: [
-      ['semih', 'Paşa Rüştü Bey’in kapısıydı abi. Bodrum ondan sonra çıktı. Köpek önce, balık sonra.'],
-      ['tahsin', 'Köpek önce. Her zaman köpek önce. Otuz sekiz yılın kuralı.']],
-      next: 'f1b' },
     f1b: { set: 'sokak', on: ['tahsin'], lines: [
-      [N, 'Öğle. Üsküdar. Baban bir mezarlığın önünde duruyor. Listedeki yedi ölüden üçü burada. Karacaahmet’in bir köşesi.'],
-      [N, 'Baban mezar taşlarını buluyor. Halil Sarıkaya. 1938–2011. Taşın üstünde bir kumru.'],
-      ['tahsin', 'Halil’e son mektubunu ben getirdim. Hastanedeydi. Bir oğlundan. “Baba, geliyorum” yazıyordu. Oğlu gelmedi. Halil mektubu yastığının altında tuttu.'],
-      [N, 'Baban taşın tozunu siliyor. Mendiliyle. Sonra cebinden bir kalem çıkarıyor. Defterindeki ismin yanına bir şey yazıyor. Kırmızı değil. Mavi. “Rahmet olsun.”'],
-      [N, 'Mezarlığın kapısında bir simitçi. Baban iki simit alıyor. Birini sana veriyor. Birini Halil’in taşının üstüne bırakıyor. Kumruya.']],
-      next: 'f1e' },
+      [N, 'Öğlen baban Karacaahmet Mezarlığı’nın kapısında duruyor. Listedeki ölülerden üçü burada yatıyor.'],
+      [N, 'Mezar taşlarını bulmak uzun sürmüyor. Halil Sarıkaya, 1938-2011. Kemal Sarıkaya, 1931-2015. Saime Sarıkaya, 1940-2018.'],
+      [N, 'Baban Halil Bey’in taşının önünde şapkasını çıkarıyor. Uzun süre bir şey demiyor.'],
+      ['tahsin', 'Bunların hepsinin mektubunu ben getirdim. Halil Bey’in emekli maaşı kâğıdını öldüğü hafta getirdim. Kapıyı karısı açtı.'],
+      ['tahsin', 'Ölüler oy vermez evlat. Ölülere oy verdirilir.']],
+      tepki: [{ satir: 3, secenekler: [{ t: 'Baba…', y: 1, cevap: 'Bir şey yok. Hatırladım sadece.' }, { t: '(elini omzuna koy)', y: 1 }] }],
+      ipucu: 'Bir mezar taşı da bir belgedir. Ama bir mezar taşı bir belgeden fazlasıdır.',
+      choices: [
+        { t: 'Üç taşın da fotoğrafını çek. Tarihler okunsun.', to: 'f1e', set: 'mezar_foto', guven: { oy: +1 } },
+        { t: 'Fotoğraf çekme. Babanın yanında bir dakika dur.', to: 'f1e', set: 'mezar_dua', guven: { baba: +1 } }] },
 
-    f1e: { tel: { ad: 'Deniz', tur: 'dm' }, set: 'sokak', on: ['deniz'], lines: [
-      ['deniz', 'Semih’in hikâyesini gördüm. Bir kapı, bir köpek, bir liste. Ne arıyorsunuz?'],
-      [N, 'Kafenin arka kapısında planı görmüştü. Kaşe yerini. Bu sabah ilk yazan o.', 'g5_deniz_gordu'],
-      [N, 'Kafede sana inanmamıştı. Bu sabah yine de ilk yazan o. Bir kapı, bir köpek ona plandan daha çok şey söylemiş.', 'g5_deniz_inanmadi'],
-      [N, 'Yazıyorsun: “Kırk bir isim. Bakkalın üstünde. Yarısı ölü.”'],
-      ['deniz', 'Ciddi misin? Benim üç yüz bin takipçim var. Bir saatte bütün İstanbul bilir.'],
-      ['deniz', 'Ama dikkat et. Bir saatte bilen, bir saatte unutur. Kurul unutmaz. Ben olsam ikisini de düşünürdüm.'],
-      [N, 'Deniz bir fotoğraf atıyor. Kendi seçmen kâğıdı. Adresi, adı. “Ben buradayım en azından” diye yazmış. “Yaşıyorum, kira ödüyorum, oy veriyorum.”'],
-      ['deniz', 'Bir şey daha. Lacivert takımlı adam bu sabah yine geldi. “Seçmen listesi” diye bir şey sordu. Neden sorduğunu bilmiyorum.']],
+    f1e: { set: 'sokak', on: ['tahsin'], lines: [
+      [N, 'Telefonunla üç taşı tek tek çekiyorsun. Baban arkanda bekliyor ve yalnızca bir kez “Halil Bey, kusura bakma” diyor.', 'mezar_foto'],
+      [N, 'Babanın yanında duruyorsun. Rüzgâr selvilerin arasından geçiyor. Baban şapkasını takıp “Hadi” diyor.', 'mezar_dua'],
+      [N, 'Mezarlıktan çıkarken Deniz yazıyor: “Semih’in hikâyesini gördüm. Bir kapı, bir köpek, bir liste. Ne arıyorsunuz?”'],
+      [N, 'Kırk bir ismi yazıyorsun. Deniz hemen cevap veriyor: “Benim üç yüz bin takipçim var. Bir kelimen yeter.”']],
+      ipucu: 'Deniz’in üç yüz bin takipçisi bir kapı. Açarsan geri kapanmaz.',
+      choices: [
+        { t: 'Deniz’e yaz: “Bekle. Önce babamla karar vereceğiz.”', to: 'f1g', set: 'deniz_bekle', guven: { baba: +1 } },
+        { t: 'Deniz’e yaz: “Hazır ol. Belki bu akşam.”', to: 'f1g', set: 'deniz_hazir', guven: { deniz: +1 } }] },
+
+    f1g: { set: 'sokak', on: ['tahsin'], lines: [
+      [N, 'Deniz bir kalp gönderiyor, sonra bir saat. “Bekliyorum” yazıyor. “Ama haber benden önce başka yere düşerse kızma.”', 'deniz_bekle'],
+      [N, 'Deniz bir taslak gönderiyor: siyah bir ekran, ortasında “41” yazıyor. Altına “Hazırım” yazmış.', 'deniz_hazir'],
+      [N, 'Mezarlığın kapısında baban bir simitçiden iki simit alıyor. Birini sana veriyor, öbürünü yarıya bölüp kapının önündeki kedilere atıyor.'],
+      ['tahsin', 'Ölülerin de kedisi olur. Halil Bey’in kedisi şu sarı olandı. Hâlâ geliyor demek.']],
       next: 'f2' },
 
-    f2: { set: 'kafe', on: ['semih', 'hayriye'], lines: [
-      [N, 'Kahvehane. Öğle. Semih laptopunda. Bir tablo. Kırk bir isim. Yanlarında babanın notları. Bir de yeni bir sütun: soyadlar.'],
-      ['semih', 'Bak. Yirmi üçü Sarıkaya. Cevdet’in annesinin kızlık soyadı. Sivaslılar. Hepsi akraba. Hepsi bakkalın üstünde. Bir odada.'],
-      [N, 'Kahvehanenin kapısında Hayriye Teyze. Bülbül kucağında. Duyuyor.'],
-      ['hayriye', 'On sekiz yıl. Her seçimde Cevdet kırk oy farkla kazandı. Kırk. Ben hep “mahalle seviyor” derdim. Meğer mahalle değilmiş. Mezarlıkmış.'],
-      [N, 'Kahvehane susuyor. Okey taşları masada. Kahveci Rıza Abi çay bardağını bırakıyor.'],
-      [N, 'İtiraz süresi: seçimden on beş gün önce. Bugün. Saat beşe kadar. Seçim kurulu. Üsküdar. Saat bir buçuk.']],
-      ipucu: 'Kırk bir hayalet ya bir kurulun masasında ya bir telefonun ekranında ortaya çıkacak. Biri yavaş ve kesin, öbürü hızlı ve gürültülü.',
+    f2: { set: 'kafe', on: ['semih', 'hayriye', 'tahsin'], soru: 'Kırk bir hayaleti ne yapacaksın?', lines: [
+      [N, 'Kahvehanede Semih bilgisayarında bir tablo açmış: kırk bir isim, babanın notları ve yeni bir sütun, soyadlar.'],
+      ['semih', 'Bak. Yirmi üçü Sarıkaya. Gerisi akraba, komşu, kiracı. Hepsi aynı adreste.'],
+      ['hayriye', 'Sarıkaya Cevdet’in annesinin kızlık soyadı. Duisburg’a gidenler de onun kuzenleri. Ben düğünlerine gittim.'],
+      ['hayriye', 'Cevdet’in annesi Saime iyi kadındı. Tespihini hep elinde tutardı. Oğluna bıraktı, oğlu da sallıyor.'],
+      [N, 'Baban dilekçeyi masaya koyuyor. Semih telefonunu yanına koyuyor; ekranda hazırladığı video duruyor, başlığı yazılmış: “Kuzguncuk’un Kırk Bir Hayaleti.”'],
+      ['tahsin', 'Kurul üç gün bakar. İtiraz süresi bugün bitiyor. Ya kurul ya mahalle.']],
+      tepki: [{ satir: 3, secenekler: [{ t: 'Emin misiniz teyze?', y: 0, cevap: 'Ben düğünlerinde oynadım evladım.' }, { t: 'Vay be.', y: 1 }] }],
+      ipucu: 'Kurul hayaletleri listeden siler. Mahalle hayaletleri herkesin önüne koyar. İkisi aynı şey değil.',
       choices: [
-        { t: '“Seçim kuruluna. Şimdi. Resmi itiraz.”', to: 'f3', set: 'itiraz_resmi', adim: 's6_hayalet.itiraz', delil: 'hayalet', guven: { baba: +1 } },
-        { t: '“Semih, listeyi paylaş. Bütün Kuzguncuk görsün.”', to: 'f3b', set: 'itiraz_basin', guven: { oy: +2 } }] },
+        { t: '“Seçim kuruluna. Şimdi. Resmi itiraz.”', to: 'f3', set: 'k6_itiraz_resmi', guven: { baba: +1 }, delil: 'hayalet', adim: 's6_hayalet.itiraz',
+          buyuk: 'Kırk bir hayaleti seçim kuruluna resmi itirazla götürdün.' },
+        { t: '“Semih, paylaş. Bütün Kuzguncuk görsün.”', to: 'f3b', set: 'k6_itiraz_basin', guven: { oy: +2 }, adim: 's6_hayalet.itiraz',
+          buyuk: 'Kırk bir hayaleti kurula değil, internete verdin.' }] },
 
     f3: { set: 'resmi_daire', on: ['aysen', 'tahsin'], lines: [
-      [N, 'Üsküdar Seçim Kurulu. Saat dört. Numaratör: 211. Ekranda: 140.'],
-      [N, 'Babanın dilekçesinde kapılar sırayla: teyze, Mert, arsa, Paşa, Bodrum, Hakan. Kırmızı kalemle, senin el yazınla.', 'g6_dilekce_sira'],
-      [N, 'Babanın dilekçesinde oklar var. Paşa ile Bodrum yer değiştirmiş. Semih düzeltti, kenara.', 'g6_dilekce_karisik'],
-      [N, 'Ayşen Hanım masasından seni görüyor. Bir saniye. Sonra eliyle işaret ediyor. “Gelin.” Sıra beklemeden. “Kolay gelsin demiştiniz” diyor. “Unutmadım.”', 'aysen_sabir'],
-      [N, 'Yetmiş bir numara bekleniyor. Saat dört kırk. Baban numaratöre bakıyor. Sonra saatine. Sonra numaratöre. Dört elli beşte kalkıyor, masaya yürüyor. Ayşen Hanım kaşlarını çatıyor. Baban listeyi masaya koyuyor. Kırmızı işaretli. Ayşen Hanım bakıyor. Uzun. Sonra kâğıdı alıyor. “Bu sırayı beklemez” diyor.', 'aysen_israr'],
-      ['aysen', 'Kırk bir. Hepsi aynı adreste. Siz bunları nereden...'],
-      ['tahsin', 'Otuz sekiz yıl postacıydım hanımefendi. Hepsinin mektubunu ben taşıdım. Ölenlerinkini de.']],
+      [N, 'Saat dörtte seçim kurulundasınız. Numaratör iki yüz on biri gösteriyor; ekranda yüz kırk yazıyor.'],
+      [N, 'Ayşen Hanım sizi görünce sıradaki numarayı çağırmadan önce gözlüğünü çıkarıp siliyor.'],
+      ['aysen', 'Kırk bir. Hepsi aynı adreste. Siz bunları nereden…'],
+      ['tahsin', 'Otuz sekiz yıl postacıydım hanımefendi. Hepsinin mektubunu ben taşıdım.'],
+      ['aysen', 'Taşımak başka, ispat başka Tahsin Bey. İtiraz için belge lazım. Elinizde ne var?'],
+      [N, 'Ayşen Hanım kırk yedi numarayı unutmamış. “Öncelikli” kâğıdı hâlâ masasının kenarında duruyor.', 'aysen_sabir']],
+      tepki: [{ satir: 3, secenekler: [{ t: 'Hepsini, evet.', y: 1, cevap: 'Hepsini.' }, { t: '(dilekçeyi uzat)', y: 0 }] }],
       next: 'g6kanit' },
 
-    // Mini oyun (kanıt): Ayşen Hanım delil istiyor.
     g6kanit: { set: 'resmi_daire', on: ['aysen', 'tahsin'], lines: [
-      ['aysen', 'Taşımak başka, ispat başka Tahsin Bey. İtiraz için belge lazım. Elinizde ne var?'],
       [N, 'Ayşen Hanım gözlüğünü burnunun ucuna indiriyor. Mühür masada, bekliyor.']],
-      ipucu: 'Bir kurul hatırayı değil belgeyi mühürler. Listenin kendisi ya da yaşayan bir hayaletin kendi sesi işe yarar.',
+      ipucu: 'Kurul hatırayı mühürlemez. Bir isim, bir adres, bir beyan ister.',
       oyun: { tur: 'kanit', kim: 'aysen', soru: 'Ayşen Hanım’a ne gösteriyorsun?', esyalar: [
-        { id: 'liste', delil: 'hayalet', sonuc: 'dogru', tepki: 'Kırk bir isim, tek adres. Ayşen Hanım parmağını satırların üstünde gezdiriyor. Yedi ölünün yanında duruyor. Bir şey demiyor.' },
-        { id: 'video', ad: 'Hakan’ın videosu', t: 'Semih çekti. Antalya, plaj, dalış maskesi: “Silinmek istiyorum.”', sonuc: 'dogru', tepki: 'Ayşen Hanım videoyu izliyor. Dalış maskesinde gülmemek için dudağını ısırıyor. “Kendi sesi” diyor. “Bu bir beyan.”' },
-        { id: 'defter', ad: 'Babanın defteri', t: 'Kırmızı işaretli on dokuz isim. Otuz sekiz yıllık el yazısı.', sonuc: 'yanlis', tepki: 'Ayşen Hanım defteri saygıyla kapatıyor. “Bu bir hatıra Tahsin Bey. Kurul hatırayı mühürlemez. Ben mühürlemek isterdim ama.”' },
-        { id: 'kedi', ad: 'Arsadaki kedinin fotoğrafı', t: 'Adresin yerinde oturan tek canlı. Semih çekti.', sonuc: 'komik', tepki: 'Ayşen Hanım fotoğrafa bakıyor. “Bu da mı listede?” Baban: “Adreste oturan tek seçmen.” Ayşen Hanım mührün sapına bakıyor, gülmemek için.' }],
-        sonucMetni: { dogru: 'Ayşen Hanım belgeyi dosyanın en üstüne koyuyor. Mührü eline alıyor.', yanlis: 'Ayşen Hanım listeye dönüyor. “Siz bunları nereden” cümlesinin devamını bekliyor.', komik: 'Ayşen Hanım fotoğrafı geri veriyor. “Kediyi kayda alamam” diyor. “Ama unutmam.”' } },
+        { id: 'liste', delil: 'hayalet', sonuc: 'dogru', tepki: 'Kırk bir isim, tek adres. Ayşen Hanım parmağını satırların üstünde gezdiriyor ve ölülerin yanında duruyor.' },
+        { id: 'rustu', ad: 'Rüştü Bey’in yazısı', t: '“Ben buradayım. Bakkalın üstünde değilim.” Altında imzası.', if: 'rustu_imza', sonuc: 'dogru', tepki: 'Ayşen Hanım yazıyı okurken gülümsememek için dudağını ısırıyor. “Kendi el yazısı” diyor. “Bu bir beyan.”' },
+        { id: 'mezar', ad: 'Üç mezar taşının fotoğrafı', t: 'Halil, Kemal, Saime Sarıkaya. Doğum ve ölüm tarihleri okunuyor.', if: 'mezar_foto', sonuc: 'dogru', tepki: 'Ayşen Hanım fotoğraflara uzun uzun bakıyor. “Nüfustan da teyit ederim” diyor, sesi alçalmış.' },
+        { id: 'hakan', ad: 'Hakan’ın e-postası', t: 'Bodrum’dan gelen imzalı dilekçe: “Silinmek istiyorum.”', if: 'hakan_yazi', sonuc: 'dogru', tepki: 'Ayşen Hanım e-postayı yazdırıyor. “Kendi imzası” diyor. “Bu yeter.”' },
+        { id: 'defter', ad: 'Babanın teslim defteri', t: 'Kırmızı işaretli on dokuz isim. Otuz sekiz yıllık el yazısı.', sonuc: 'yanlis', tepki: 'Ayşen Hanım defteri saygıyla kapatıyor. “Bu bir hatıra Tahsin Bey. Kurul hatırayı mühürlemez. Ben mühürlemek isterdim ama.”' },
+        { id: 'kedi', ad: 'Arsadaki kedinin fotoğrafı', t: 'Adresin yerinde oturan tek canlı.', sonuc: 'komik', tepki: 'Ayşen Hanım fotoğrafa bakıyor. “Bu da mı listede?” Baban: “Adreste oturan tek seçmen.”' }],
+        sonucMetni: { dogru: 'Ayşen Hanım belgeyi dosyanın en üstüne koyuyor ve mührü eline alıyor.', yanlis: 'Ayşen Hanım listeye dönüyor. Belge masada zaten.', komik: 'Ayşen Hanım fotoğrafı geri veriyor. “Kediyi kayda alamam” diyor. “Ama unutmam.”' } },
       choices: [
-        { t: 'Ayşen Hanım’a belgeyi gösterdin.', to: 'g6kanit_iyi', sonuc: 'dogru', set: 'g6_aysen_ikna', adim: 's6_hayalet.aysen' },
+        { t: 'Ayşen Hanım’a belgeyi gösterdin.', to: 'g6kanit_iyi', sonuc: 'dogru', adim: 's6_hayalet.aysen', set: 'g6_aysen_ikna', guven: { oy: +1 } },
         { t: 'Ayşen Hanım belge bekliyor.', to: 'g6kanit_kotu', set: 'g6_aysen_kusku' }] },
 
     g6kanit_iyi: { set: 'resmi_daire', on: ['aysen', 'tahsin'], lines: [
       ['aysen', 'Bu yeter. Fazlası da var.'],
-      [N, 'Baban ellerini masanın kenarına koyuyor. Bir postacı teslim imzasını bekler gibi.']],
+      [N, 'Baban ellerini masanın kenarına koyuyor, bir teslim imzasını bekler gibi.']],
       next: 'f3r' },
 
     g6kanit_kotu: { set: 'resmi_daire', on: ['aysen', 'tahsin'], lines: [
       ['tahsin', 'Hepsinin mektubunu ben taşıdım. Bu da bir belge değil mi?'],
-      [N, 'Ayşen Hanım bir süre babana bakıyor. Sonra listeye. Belge masada zaten. Kırk bir isim, tek adres.']],
+      [N, 'Ayşen Hanım bir süre babana bakıyor, sonra listeye. Kırk bir isim, tek adres; liste kendisi zaten bir belge.']],
       next: 'f3r' },
 
     f3r: { set: 'resmi_daire', on: ['aysen', 'tahsin'], lines: [
-      [N, 'Ayşen Hanım gözlüğünü çıkarıyor. Babana bakıyor. Sonra listeye. Bir mühür. Tak. “İtiraz kayda alındı. Üç gün içinde inceleme.”'],
-      [N, 'Baban mührün sesini duyunca gözlerini kapatıyor. İkinci kez bu ay.']],
+      [N, 'Mühür kâğıda iniyor. “İtiraz kayda alındı. Üç gün içinde inceleme.”'],
+      [N, 'Baban mührün sesini duyunca gözlerini kapatıyor. Otuz sekiz yıl başkalarının mektubuna mühür bastı; ilk kez kendi kâğıdına basılıyor.'],
+      ['aysen', 'Tarafsızım Tahsin Bey. Ama listeyi ben de okudum. Okuduğumu unutmam.']],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Teşekkürler.', y: 1, cevap: 'Teşekkür etmeyin. İşim.' }, { t: '(gülümse)', y: 0 }] }],
       next: 'f3c' },
 
+    f3c: { set: 'resmi_daire', mood: 'gergin', on: ['aysen', 'tahsin'], lines: [
+      [N, 'Koridorda bankta biri oturuyor: lacivert takım, parlak ayakkabı, kulağında kablosuz kulaklık. Telefonda.'],
+      [N, 'Seni ve babanı görünce sesini alçaltıyor ama yine de duyuyorsun: “Postacı itiraz etti. Evet, kırk biri birden.”'],
+      [N, 'Telefonu kapatıp kalkıyor ve babanın önünde duruyor. Gülümsüyor.'],
+      [N, '“Tahsin Bey” diyor. “Bu işler uzar. Yaşınız da ilerlemiş. Kendinizi yormayın.”']],
+      ipucu: 'Bir tehdit kibar söylenince de tehdittir.',
+      choices: [
+        { t: 'Babanın önüne geç: “Babamın yaşını sen mi sayıyorsun?”', to: 'f3y', set: 'lacivert_karsi', guven: { baba: +1 } },
+        { t: 'Babanın koluna gir. “Hadi baba.” Arkanı dön.', to: 'f3y', set: 'lacivert_gec', guven: { anne: +1 } }] },
+
     f3b: { set: 'kuzguncuk', on: ['semih', 'cevdet'], lines: [
-      [N, 'Semih paylaşıyor. Bir video. Kapı kapı. Ölüler, Almanya’dakiler, kedi. Başlık: “Kuzguncuk’un 41 Hayaleti 👻”'],
-      [N, 'Semih videoyu senin yazdığın sırayla kesmiş. Kedi tam ortada. Hakan en sonda, maskesiyle.', 'g6_dilekce_sira'],
-      [N, 'Semih videoyu kendi sırasıyla kesmiş. Köpek önce, balık sonra. Yorumlarda kimse fark etmiyor.', 'g6_dilekce_karisik'],
-      [N, 'Bir saatte elli bin. İki saatte iki yüz bin. Bir haber sitesi alıyor. Akşam bir televizyon.'],
-      [N, 'Bakkalın önünde kalabalık. Telefonlar. Cevdet kapıda. Kepengi yarıya indirmiş. Tespih durmuş.'],
-      ['cevdet', 'Bu bir karalama kampanyası! Listeyi ben yapmadım! Nüfus müdürlüğü yaptı!'],
-      [N, 'Biri bağırıyor: “Kedin de mi nüfus müdürlüğünden?” Kahkaha. Cevdet kepengi tamamen indiriyor.'],
-      [N, 'Ama resmi bir itiraz yok. Süre saat beşte doldu. Liste aynen kalıyor. Kırk bir hayalet, viral ama sandıkta.']],
+      [N, 'Semih videoyu kurguluyor: kapılar, ölüler, Bodrum’daki dalgıç, arsadaki kedi. Bir yerde duruyor.'],
+      ['semih', 'Abi, Selçuk’un yüzü var bir karede. Merdivende, diş fırçasıyla. Kapatayım mı?']],
+      ipucu: 'Bir videoda kimin yüzü kalırsa bütün mahalle onu konuşur.',
+      choices: [
+        { t: '“Kapat. Selçuk hayalet değil, burada yaşayan tek kişi.”', to: 'f3e', set: 'selcuk_koru', guven: { cevdet: +1 } },
+        { t: '“Bırak. Herkes kimin yaşadığını görsün.”', to: 'f3e', set: 'selcuk_ifsa', guven: { oy: +1, cevdet: -1 } }] },
+
+    f3e: { set: 'kuzguncuk', on: ['semih', 'cevdet'], lines: [
+      [N, 'Semih paylaşıyor. Bir saatte elli bin, iki saatte iki yüz bin izlenme. Bir haber sitesi videoyu alıp “Kuzguncuk’ta Seçmen Skandalı” diye başlık atıyor.'],
+      [N, 'Selçuk’un yüzü bulanık. Yorumlarda kimse onu konuşmuyor; herkes Cevdet’i konuşuyor.', 'selcuk_koru'],
+      [N, 'Selçuk’un diş fırçalı karesi bir saatte caps olmuş. Biri altına “Kırk birinci hayalet” yazmış.', 'selcuk_ifsa'],
+      ['cevdet', 'Komşular, bu bir iftiradır. Liste devletin listesi. Ben kimseyi kaydetmedim. Hizmet süreklidir.'],
+      [N, 'Cevdet’in mesajının altına Hayriye Teyze tek bir kelime yazıyor: “Sarıkaya.”']],
       next: 'f3d' },
 
-    f3c: { set: 'resmi_daire', mood: 'gergin', on: ['aysen', 'tahsin'], lines: [
-      [N, 'Kurulun koridoru. Çıkıyorsunuz. Bankta biri oturuyor. Lacivert takım. Parlak ayakkabı. Kablosuz kulaklık. Telefonda.'],
-      [N, 'Adam seni görüyor. Babanı görüyor. Babanın elindeki itiraz makbuzunu görüyor. Telefona bir şey söylüyor. Çok alçak sesle. Bir kelime duyuluyor: “Mühür.”'],
-      [N, 'Ayşen Hanım odasının kapısında. Adamı da görüyor. Gözlüğünün üstünden bakıyor. Sonra sesini yükseltmeden söylüyor: “Beyefendi, numaranız yok. Koridor numaralı insanlar içindir.”'],
-      [N, 'Adam kalkıyor. Gülümsüyor. Gidiyor. Ayşen Hanım arkasından bakıyor. Sonra babana dönüyor. “Bu itiraz bende” diyor. “Kimseye vermem. Kanun bende.”'],
-      [N, 'Baban başını eğiyor. Hafifçe. Bir postacı selamı. Ayşen Hanım kapıyı kapatıyor. Kapının arkasından bir mühür sesi daha. Belki başka bir dosya. Belki değil.']],
+    f3d: { set: 'kuzguncuk', on: ['nuran', 'tahsin', 'semih'], lines: [
+      [N, 'Akşamüstü bir televizyon aracı dar sokağa giremiyor. Muhabir topuklularıyla merdivenli sokağı basamak basamak çıkıyor.'],
+      [N, 'Mikrofonu babana uzatıyor. Baban kameraya değil, muhabirin ayakkabılarına bakıyor.'],
+      ['tahsin', 'Kızım, bu sokağa topukluyla çıkılmaz. Otuz sekiz yıl ben bile lastik ayakkabıyla çıktım.'],
+      ['nuran', 'Gel kızım, bir gözleme ye. Sonra sor ne soracaksan.'],
+      [N, 'Akşam haberlerinde Kuzguncuk’un kırk bir hayaleti üçüncü haber oluyor. Kurula itiraz eden kimse yok; listede hepsi duruyor.']],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Baba, kamera!', y: 0, cevap: 'Kamera da topukluyla gelmiş.' }, { t: 'Haha!', y: 1, ifade: 'kahkaha' }] }],
       next: 'f3x' },
 
-    f3x: { set: 'iskele', on: ['tahsin'], tepki: [{ satir: 2, secenekler: [{ t: 'Afiyet olsun baba!', y: 1, ifade: 'gulumse', cevap: 'Sağ ol. Bu zafer balığı.' }, { t: '(limon sık)', y: 0 }, { t: 'Tansiyonun baba!', y: -1, cevap: 'Bir balık bir şey yapmaz.' }] }], lines: [
-      [N, 'Üsküdar iskelesi. Akşamüstü. Balık-ekmek teknesi sallanıyor. Baban iki tane söylüyor. Bol soğan.'],
-      [N, 'Bir bank. Baban balığı ısırıyor. Ekmek dağılıyor. Bıyığına soğan.'],
-      ['tahsin', 'Mühür. Duydun mu sesini? İkinci kez bu ay. Postacıyken her gün mühür sesi duyardım. Hiç böyle gelmemişti.'],
-      [N, 'Bir martı bankın arkasında bekliyor. Baban ekmeğin ucunu atıyor. Martı yakalıyor. Bir başka martı geliyor. Baban bir parça daha.'],
-      [N, 'Baban balığını bitiriyor. Sonra bir şey yapıyor, hiç yapmadığı bir şey. Telefonunu çıkarıyor. Semih’in hesabına bakıyor. Kendi videosuna. Yorumları okuyor. Yavaşça. Gözlüğünü takarak.'],
-      [N, '“Kırk bir hayalet, bir postacı. Film gibi.” “Tahsin amcaya oy yoksa ben de yokum.” “Benim dedem de postacıydı.”'],
-      ['tahsin', 'Bunlar kim? Tanımıyorum. Beni tanıyorlar mı?'],
-      [N, 'Kurulda Ayşen Hanım Hakan’ın videosunu da listeyi de dosyanın en üstüne koymuştu. Baban bunu yorumlardan daha çok hatırlıyor.', 'g6_aysen_ikna'],
-      [N, 'Kurulda Ayşen Hanım belge istemişti. Baban mektup taşıdığını söylemişti. Şimdi denize bakıp bunun belge olup olmadığını düşünüyor.', 'g6_aysen_kusku'],
-      [N, 'Telefonu cebine koyuyor. Denize bakıyor. Bir vapur geçiyor. Baban el sallıyor. Vapurdan biri el sallıyor. Tanımıyorlar birbirlerini. Sallıyorlar.']],
+    f3y: { set: 'resmi_daire', mood: 'gergin', on: ['tahsin'], lines: [
+      [N, 'Baban lacivert takımlıya bir an daha bakıyor. “Benim yaşımı sayan otuz sekiz yılı da saysın” diyor, sakin.', 'lacivert_karsi'],
+      [N, 'Merdivenleri inerken baban koluna yaslanıyor. Adam arkanızdan bir şey demiyor.', 'lacivert_gec']],
+      next: 'f3x' },
+
+    f3x: { set: 'iskele', on: ['tahsin'], lines: [
+      [N, 'Akşamüstü Üsküdar iskelesinde balık ekmek teknesi sallanıyor. Baban iki tane söylüyor, bol soğanlı.'],
+      [N, 'Bir bankta oturup yiyorsunuz. Ekmek dağılıyor, babanın bıyığına soğan takılıyor.'],
+      ['tahsin', 'Halil Bey’in karısı o hafta kapıyı açınca “Halil yok” dedi. Ben de “Biliyorum” dedim. Zarfı yine de uzattım. Başka ne yapacaktım?'],
+      ['tahsin', 'Şimdi Halil Bey her seçimde oy veriyor. Bu ayıp evlat. Postacılık değil, insanlık.']],
+      tepki: [{ satir: 3, secenekler: [{ t: 'Ayıp, evet.', y: 1, cevap: 'Ayıp.' }, { t: '(sus)', y: 0 }] }],
       next: 'f4' },
 
-    f3d: { set: 'kuzguncuk', on: ['nuran', 'tahsin', 'semih'], tepki: [{ satir: 4, secenekler: [{ t: 'Annem yıldız!', y: 1, ifade: 'kahkaha', cevap: 'Tarifi vermem ama!' }, { t: '(kameraya el salla)', y: 0 }, { t: 'Konu gözleme değil!', y: -1, ifade: 'kizgin', cevap: 'Her konu gözlemeye çıkar.' }] }], lines: [
-      [N, 'Akşamüstü. Bir televizyon aracı sokağa giremiyor. Dar. Muhabir yürüyerek geliyor. Topuklu. Merdivenli sokakta topuklu. Her basamakta bir tereddüt.'],
-      [N, 'Muhabir mikrofonu babana uzatıyor. “Tahsin Bey, kırk bir hayalet seçmen. Ne diyorsunuz?” Baban kameraya bakıyor. Kamera ona bakıyor. Baban dondu.'],
-      [N, 'Otuz saniye. Baban hiçbir şey demiyor. Bıyığı kıpırdıyor. Muhabir bekliyor. Kameraman bekliyor. Mahalle pencerelerde bekliyor.'],
-      [N, 'Annen kapıdan çıkıyor. Elinde bir tepsi. Muhabirin elinden mikrofonu alıp yerine bir gözleme koyuyor. Muhabir şaşkın. Isırıyor. Gözleri kapanıyor.'],
-      ['nuran', 'Hayaletler gözleme yemez kızım. Bu mahallede gözleme yiyen kim varsa, oyu odur.'],
-      [N, 'Akşam haberinde baban yok. Annen var. Gözleme tepsisiyle. Altyazı: “Kuzguncuk’ta seçim gerginliği: Teyze muhabire gözleme yedirdi.”'],
-      [N, 'Semih haberi izliyor. Başını tutuyor. “Hayalet seçmenler gözlemeye yenildi” diyor. Ama izlenme rekor.']],
-      next: 'f4' },
-
-    f4: { sure: 10, set: 'kuzguncuk', mood: 'gece', on: ['cevdet', 'tahsin'], lines: [
-      [N, 'Gece. Yokuş. Baban ekmek almaya çıkmış. Sen yanında. Fırının önünde bir gölge. Cevdet. Tek başına. Tespihsiz.'],
-      ['cevdet', 'Tahsin. Bir dakika. İki eski komşu.'],
-      [N, 'Cevdet fırının duvarına yaslanıyor. Yorgun. On sekiz yılın yorgunluğu.'],
-      ['cevdet', 'O isimler... annemin akrabaları. Sivas’tan geldiklerinde ilk benim üstümde kaldılar. Sonra gittiler, öldüler, ben silmedim. Silemedim. Annemin akrabaları.'],
-      ['cevdet', 'Bir teklif. Çekil. Seçimden sonra seni aza yaparım. İhtiyar heyeti. Maaşı var. Az ama var. Emekli maaşına ek. Nuran da sevinir.'],
-      [N, 'Baban ekmeği tutuyor. Sıcak. Buharı soğuk havada yükseliyor. Sana bakıyor.']],
-      ipucu: 'Cevdet bir yorgunluk ve bir teklif. Babana ne söyleyeceğini sen söyleyemezsin. Ama gözünle söylersin.',
+    f4: { set: 'kuzguncuk', mood: 'gece', on: ['cevdet', 'tahsin'], sure: 9, soru: 'Cevdet’e ne cevap vereceksin?', lines: [
+      [N, 'Gece baban ekmek almak için fırına çıkıyor, sen de yanında. Fırının önünde bir gölge bekliyor: Cevdet. Tek başına, tespihsiz.'],
+      ['cevdet', 'Tahsin. Bir dakika. İki eski komşu olarak.'],
+      ['cevdet', 'Çekil Tahsin. Sana ihtiyar heyetinde bir koltuk ayarlarım. Bostanın bir köşesi de senin derneğine kalır, söz.'],
+      ['cevdet', 'Defterini sildim, unutmadın değil mi? Bir iyilik de sen yap.', 'k2_borc_sildir'],
+      ['cevdet', 'Ben de istemiyorum bunu Tahsin. Ama iş benden çıktı. Bir köşe kurtarabilirim, fazlasını değil.', 'cevdet>=4'],
+      [N, 'Baban cevap vermiyor. Sana bakıyor; ekmek koltuğunun altında, hâlâ sıcak.']],
+      ipucu: 'Bir köşe bostan mı, bütün bostan mı? Düşünmek de bir cevaptır.',
       choices: [
-        { t: 'Babana bak, başını iki yana salla.', to: 'f4b', set: 'teklif_red', adim: 's6_hayalet.teklif', guven: { baba: +1, oy: +1 } },
-        { t: 'Babana bak. “Düşünürüz” de. Zaman kazan.', to: 'f4b', set: 'teklif_dusun', varsayilan: true }] },
+        { t: 'Babana bak ve başını iki yana salla.', to: 'f4b', set: 'k6_teklif_red', guven: { baba: +1, oy: +1 }, adim: 's6_hayalet.teklif',
+          buyuk: 'Cevdet’in ihtiyar heyeti teklifini geri çevirdin.' },
+        { t: '“Düşünürüz muhtarım.” Zaman kazan.', to: 'f4b', set: 'k6_teklif_dusun', guven: { oy: -1, cevdet: +1 }, varsayilan: true, adim: 's6_hayalet.teklif',
+          buyuk: 'Cevdet’e “Düşünürüz” dedin; kapıyı aralık bıraktın.' }] },
 
     f4b: { set: 'kuzguncuk', mood: 'gece', on: ['cevdet', 'tahsin'], lines: [
-      ['tahsin', 'Cevdet. Aza olmam. Otuz sekiz yıl postacıydım, aza olmak için değil. Ekmeğim sıcak. Gidiyorum.', 'teklif_red'],
-      [N, 'Cevdet başını sallıyor. Bir şey diyecek. Demiyor. Fırının ışığı yüzünde. Sonra tespihini cebinden çıkarıyor. Sallamıyor. Tutuyor.', 'teklif_red'],
-      ['tahsin', 'Düşünürüz Cevdet. İyi geceler.', 'teklif_dusun'],
-      [N, 'Cevdet gülümsüyor. Tespihini çıkarıyor. Şıkır şıkır. “Düşünün” diyor. “Murat Bey de düşünsün diyor. Hepimiz düşünelim.” Gidiyor. Murat Bey. Adını ilk defa senin önünde söyledi.', 'teklif_dusun'],
-      [N, 'Fırının camında Hamdi. Hamuru bırakmış, izliyor. Cevdet gidince kapıyı aralıyor. “Tahsin abi” diyor. “Bir şey söyleyeyim mi?”'],
-      [N, 'Hamdi sesini alçaltıyor. “Cevdet bu sabah üç ekmek veresiye yazdırdı. Bana. On sekiz yılda ilk defa kendi borçlandı. Kasası boş diyorlar. Seçime kadar bir şeyler bekliyormuş.”'],
-      [N, 'Eve yürüyorsunuz. Baban ekmeği koltuğunun altına sıkıştırmış. Sıcaklığından.']],
+      ['tahsin', 'Benim derneğim yok Cevdet. Benim bir mahallem var. Köşesini değil, hepsini istiyorum.', 'k6_teklif_red'],
+      [N, 'Cevdet başını sallayıp karanlığa yürüyor. Yürürken elini cebine atıyor; tespihi orada değil.', 'k6_teklif_red'],
+      [N, 'Cevdet gülümsüyor. “Düşünün” diyor. “Ama çok düşünmeyin, sandık bekler, müteahhit beklemez.” Baban sana dönüp uzun uzun bakıyor.', 'k6_teklif_dusun'],
+      [N, 'Fırının camında Hamdi hamuru bırakmış, izliyor. Cevdet gidince kapıyı aralıyor.'],
+      [N, 'Hamdi sesini alçaltıyor. “Cevdet bu sabah buraya bir lacivert takımlıyla geldi. Adam ekmek almadı, kartvizit bıraktı.”']],
       next: 'f4d' },
 
     f4d: { set: 'sokak', mood: 'gece', on: ['tahsin'], lines: [
-      [N, 'Yokuşun dibi. Sokak lambası bozuk. Bir gölge peşinizde. Baban duruyor. Gölge de duruyor.'],
-      [N, 'Gölge yaklaşıyor. Kapüşon. Selçuk. Elinde bir poşet. İçinde bir paket bisküvi ve bir defter. Bakkal defteri değil. Küçük, spiralli.', 'selcuk_konus'],
-      [N, 'Selçuk defteri babana uzatıyor. “Amcam telefonda konuştuklarını buraya yazdırır bana” diyor. “Saatleri. Kim aradı. Unutmasın diye. Kırk sekiz yazıyor bir yerde. Kırk sekiz ne bilmiyorum.”', 'selcuk_konus'],
-      [N, 'Baban defteri almıyor. Elini kaldırıyor. “Bu senin amcanın” diyor. “Bir postacı başkasının defterini taşımaz. Sakla. Lazım olursa sen getir. Kendi elinle.” Selçuk defteri cebine koyuyor. Gidiyor. Yavaş.', 'selcuk_konus'],
-      [N, 'Gölge yaklaşıyor. Bir kedi. Sultan. Listedeki kedi. Şimdi yaşlı, tombul, bakkalın kedisi. Babanın bacağına sürtünüyor.', 'selcuk_birak'],
-      [N, 'Baban eğiliyor. Kediyi okşuyor. “Seçmen hanım” diyor. “Oyunu kime vereceksin?” Kedi miyavlıyor. Bir kere. Baban “Kayda geçti” diyor.', 'selcuk_birak'],
-      [N, 'Ekmek hâlâ sıcak. Baban koltuğunun altından çıkarıp bir ucunu koparıyor. Sana veriyor. Yokuşu çıkıyorsunuz. Yavaş.']],
+      [N, 'Yokuşun dibinde sokak lambası bozuk. Bir gölge peşinizden geliyor. Baban duruyor, gölge de duruyor.'],
+      [N, 'Baban koltuğunun altındaki ekmekten bir uç koparıp karanlığa uzatıyor. Gölge yaklaşıyor: Selçuk.'],
+      [N, 'Selçuk ekmeği alıyor. “Amcam yalnız değil” diye fısıldıyor. “Cumartesi vapurdaki mitinge Murat Bey de gelecek. Ben getireceğim.”', 'selcuk_konus'],
+      [N, 'Selçuk ekmeği almadan geri dönüyor. Bir şey diyecekti, vazgeçti.', 'selcuk_birak'],
+      ['tahsin', 'O çocuk bebekken bu yokuşta düştü, dizini açtı. Ben taşıdım eve. Şimdi peşimizde.']],
+      ipucu: 'Karanlıkta peşinden gelen biri bir gün yanında yürüyebilir.',
+      choices: [
+        { t: 'Karanlığa seslen: “Selçuk, gel, bizimle yürü.”', to: 'f4e', set: 'selcuk_yuru', guven: { cevdet: +1, baba: +1 } },
+        { t: 'Babanın koluna gir. “Yürü baba, eve.”', to: 'f4c', set: 'selcuk_yalniz' }] },
+
+    f4e: { set: 'sokak', mood: 'gece', on: ['tahsin'], lines: [
+      [N, 'Selçuk karanlıktan çıkıp yanınızda yürümeye başlıyor. Bir süre kimse konuşmuyor; üç kişinin ayak sesi yokuşa yayılıyor.'],
+      [N, 'Kahvehanenin önünde Selçuk duruyor. “Ben buradan dönerim” diyor. “Amcam bekler.” Baban ona ekmeğin yarısını veriyor.']],
       next: 'f4c' },
 
     f4c: { set: 'kafe', mood: 'gece', on: ['semih', 'hayriye'], lines: [
-      [N, 'Eve dönmeden kahvehane. Saat on. Kepenk yarıda. İçeride Semih ve Hayriye Teyze. Bir masada. Tavla. Hayriye Teyze kazanıyor. Semih telefonuna bakıyor, zar atmayı unutuyor.'],
-      ['hayriye', 'Bu çocuk zar atmayı bilmiyor. Telefon atmayı biliyor.'],
-      [N, 'Semih telefonu çeviriyor. Hayalet seçmenler videosu. Ya da kurulun mühürlü itirazının fotoğrafı. Yorumlar. Biri Duisburg’dan: “Ben Nebahat Sarıkaya. Hâlâ seçmen miyim? Ben Almanya vatandaşıyım otuz yıldır.”'],
-      [N, 'Hayriye Teyze gözlüğünü takıyor. Okuyor. Gülüyor. “Nebahat’ı bilirim” diyor. “Halil’in karısı. Kocası ölünce Almanya’ya gitti. Her yılbaşı bana da kart atar. Tahsin getirirdi.”'],
-      [N, 'Kahveci Rıza Abi tezgâhın arkasından üç çay koyuyor. Kendine de. Oturuyor. Bir şey söylemiyor. Sonra söylüyor: “Kırk yıldır Cevdet’e oy verdim. Kahvehanenin ruhsatını o hallederdi. Bu sefer düşüneceğim.”'],
-      [N, 'Hayriye Teyze zarları atıyor. Dü-şeş. Semih’in bütün taşları kırılıyor. Semih telefonunu bırakıyor. İlk defa oyuna bakıyor. “Bir daha” diyor.']],
-      next: 'f4e' },
+      [N, 'Eve dönmeden kahvehaneye uğruyorsunuz. Kepenk yarıda; içeride Semih ve Hayriye Teyze tavla oynuyor.'],
+      [N, 'Hayriye Teyze kazanıyor. Semih telefonuna bakmaktan zar atmayı unutuyor.'],
+      ['semih', 'Abi, tabloya hayalet sütunu ekledim. Kırk bir oy düşerse fark kapanıyor. Düşmezse yine Cevdet.'],
+      ['hayriye', 'Düşer. Ayşen Hanım’ı tanırım, yeğenimin sınıf arkadaşı. Düşmezse ben düşürürüm.', 'k6_itiraz_resmi'],
+      ['hayriye', 'Haberlerde gördüm. Ama listeden kimse silmedi. Haber silmez evladım, kurul siler.', 'k6_itiraz_basin']],
+      tepki: [{ satir: 2, secenekler: [{ t: 'Düşecek.', y: 1, cevap: 'İnşallah abi.' }, { t: '(zarı at)', y: 0 }] }],
+      ipucu: 'Bir masada rakamlar, öbüründe tavla. İkisi de sana bir şey söyleyecek.',
+      choices: [
+        { t: 'Semih’in yanına otur, tabloya bak.', to: 'f4f', set: 'excel_semih', guven: { oy: +1 } },
+        { t: 'Hayriye Teyze’nin karşısına geç: “Bir el?”', to: 'f4f', set: 'tavla_hayriye', guven: { anne: +1 } }] },
 
-    f4e: { set: 'kuzguncuk_oda', mood: 'gece', on: ['semih'], lines: [
-      [N, 'Odan. Laptop. Excel. Sütun: Oy tahmini. Semih bir sütun ekliyor yanına. Kırmızı. Başlığı: “Hayalet.”'],
-      [N, 'Semih rakamları giriyor. Son seçimde Cevdet kırk iki oy farkla kazanmış. Kırk bir hayalet. Bir de kedi. Kırk iki.'],
-      ['semih', 'Hayaletler olmasa Cevdet abi her seçimde berabere kalıyormuş. Kırk bir ölü, bir kedi. On sekiz yıl.'],
-      [N, 'Excel’in köşesinde bir grafik. Semih çizmiş. Üç çizgi. Turuncu Deniz, mor baban, gri Cevdet. Gri çizgi hayaletlerle yukarıda, hayaletsiz aşağıda.'],
-      [N, 'Semih laptopu kapatıyor. Pencereye yürüyor. Çıkmadan dönüyor. “Bu bir dizi olsa” diyor, “burada müzik girerdi.” Pencereden atlıyor. Bir saksı düşüyor. Müzik yok. Saksı var.']],
+    f4f: { set: 'kafe', mood: 'gece', on: ['semih', 'hayriye'], lines: [
+      [N, 'Semih tabloya bir satır daha ekliyor: kararsızlar. Sayı iki yüz on. “Bunlar kapı ister abi” diyor. “Video değil.”', 'excel_semih'],
+      [N, 'Hayriye Teyze zarları sallarken konuşuyor. “Ayşen’in annesi de seçimde hep beni arardı” diyor. “Kime vereyim diye. Ben de hep söylerdim.”', 'tavla_hayriye'],
+      ['hayriye', 'Kızımın kızı Ankara’dan oy vermeye gelecek. Sırf benim için. Sen de babanın kapısını unutma.']],
       next: 'f5' },
 
-    f5: { set: 'kuzguncuk_oda', mood: 'gece', on: ['nuran', 'tahsin'], son: true, lines: [
-      [N, 'Mutfak. Masada o zarf. Tapu Müdürlüğü. Annen elinde. Işığa tutuyor.'],
-      ['nuran', 'Tahsin. Aç şunu. Üç yıldır bu zarf bu evde. Ne var içinde, bilelim.'],
-      ['tahsin', 'Açmam. Postacı zarf açmaz. Suç bu. Kanun.'],
-      ['nuran', 'Kırk bir ölü seçmen de suç. Kanun.'],
-      [N, 'Baban zarfı annenin elinden alıyor. Defterin arasına koyuyor. Lastiği takıyor. İki kere. Üç kere.'],
-      [N, 'Annen önlüğünü çıkarıyor. Katlıyor. Masaya bırakıyor. “Ben yatıyorum” diyor. Saat dokuz. Annen dokuzda hiç yatmaz.'],
-      [N, 'Baban mutfakta yalnız. Defter önünde. Lastikli. Sana bakıyor. “Kanun kanundur” diyor. “Ama annen haklı galiba. Ben otuz sekiz yıl başkalarının sırlarını taşıdım. Bir kere bile birinin sırrını açmadım. Şimdi açarsam ne olurum?”'],
-      [N, 'Telefonun titriyor. Deniz: “Cumartesi vapurda miting yapıyorum. Kiraladım. Bir fikrim var. Sen de gel. Baban da. İkimiz Cevdet’e karşı tek başımıza kaybederiz.”']],
-      gelecek: 'Vapurda miting: Deniz’in kiraladığı bir şehir hatları vapuru, bir ittifak teklifi, güvertede baklavayla dolaşan bir müteahhit ve bir zarfın içinden çıkan bir isim.' }
+    f5: { set: 'kuzguncuk_oda', mood: 'gece', on: ['nuran', 'tahsin'], lines: [
+      [N, 'Mutfakta annen o zarfı ışığa tutuyor: Üsküdar Tapu Müdürlüğü. Köşesinde babanın kırmızı notu.'],
+      ['nuran', 'Tahsin, aç şunu. Üç yıldır bu zarf bu evde. Ne var içinde, bilelim.'],
+      ['tahsin', 'Postacı zarf açmaz Nuran. Teslim eder ya da etmez.'],
+      ['tahsin', 'Üç yıl önce Cevdet bunu bana elden verdi, postaya ver diye. Gönderen muhtarlık. Gideceği yer Tapu. Ben göndermedim.', 'k5_baba_bilsin'],
+      ['tahsin', 'Kapıda telefonda konuşuyordu: “Kaşeyi bastım, bostan sizin.” Otuz sekiz yılın tek teslim etmediğim zarfı bu.', 'k5_baba_bilsin'],
+      ['tahsin', 'Teslim edilmedi. O kadar. Sorma.', 'k5_baba_bilmesin'],
+      [N, 'Annen zarfı masaya bırakıyor. Zarf babanın tabağıyla senin tabağın arasında duruyor.']],
+      ipucu: 'Bir zarfı kimin cebinde taşıdığı, onu kimin teslim edeceğini belirler.',
+      choices: [
+        { t: 'Zarfı al: “Bende dursun baba. Sen yorulma.”', to: 'f5b', set: 'zarf_sende', guven: { anne: +1 } },
+        { t: 'Zarfı babanın önüne it: “Senin zarfın. Sen bilirsin.”', to: 'f5b', set: 'zarf_babada', guven: { baba: +1 } }] },
+
+    f5b: { set: 'kuzguncuk_oda', mood: 'gece', on: ['nuran', 'tahsin'], son: true, lines: [
+      [N, 'Zarfı gömleğinin iç cebine koyuyorsun. Kâğıt göğsünde ağır duruyor; içinde ne olduğunu bilmediğin hâlde.', 'zarf_sende'],
+      [N, 'Baban zarfı alıp teslim defterinin arasına koyuyor ve defterin lastiğini iki kez dolaştırıyor.', 'zarf_babada'],
+      ['nuran', 'Ben bu evde otuz sekiz yıl bir postacıyla yaşadım. Bir zarfın bu kadar ağır olduğunu bilmiyordum.'],
+      ['tahsin', 'Ağır değil Nuran. Üç yıl taşıyınca ağırlaşıyor, o kadar. Bir gün de hafifler.'],
+      [N, 'Baban kalkıp pencereyi açıyor. Aşağıda, bakkalın üst katında bir ışık yanıp sönüyor.']],
+      gelecek: 'Vapurda miting: Deniz’in kiraladığı bir şehir hatları vapuru, güvertede baklavayla dolaşan bir müteahhit ve Deniz’in iskelede fısıldadığı bir teklif.' }
   }
 };

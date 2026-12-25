@@ -11,7 +11,8 @@ import { bolum10, cast as cast10 } from './bolum10.js';
 import { sonlar } from './sonlar.js';
 
 // Sandıktan Babam Çıktı · sezonluk dizi. Kanon: docs/SANDIK_KANON.md
-// Sonlar 10. bölümde (sonlar.js): e_muhtar, e_deniz, e_oguz (klasik), e_kura (komik), e_aza (sapma), e_bostan (buruk), e_rezidans (karanlık).
+// Sonlar 10. bölümde (sonlar.js): e_muhtar, e_deniz, e_oguz (klasik), e_kura (komik), e_aza (sapma), e_bostan, e_vapur (buruk), e_rezidans (karanlık).
+// Gizli ölçerler: sehir (Levent'e dönüş isteği), cevdet (Cevdet'in vicdanı). Karar omurgası: docs/SANDIK_KANON.md
 export default { id: 'sandik', ad: 'Sandıktan Babam Çıktı', kategori: 'gundelik', tur: 'Gündelik hayat · mahalle seçimi komedisi', sure: 'sezonluk dizi · 10 bölüm', renk: '#2e8b57', set: 'kuzguncuk',
   ozet: 'Kira üç katına çıkınca Kuzguncuk’taki baba evine dönüyorsun; ilk akşam emekli postacı baban balkondan bütün mahalleye bağırıyor: “Muhtar adayıyım!” Seçime otuz gün var, kampanya müdürü sensin.',
   cast: {
