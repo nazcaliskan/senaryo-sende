@@ -26,9 +26,38 @@ export const cast = {
 };
 
 export const bolum5 = {
-  start: 'e0',
+  // GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g5soguk; görev d5_baran, yan d5_yan. e0 süreli karar (varsayılan grup_baran_sus).
+  //   e1 bölündü -> g5ara (ara): teyze Muhtar’ın mamasına inince salon; vazoda lacivert makara ve 1998 tarihli ölçü kâğıdı, yerdeki
+  //     telefonda gönderilmemiş “Gel yavrum. Kapı açık.” -> g5_teyze_mesaj / g5_salon_bos (e2b’de Baran’la) -> e1b
+  //   e2 bölündü -> g5sohbet (sohbet): Kurtuluş yolunda Doğan Bey Antalya’dan büyük harfle yazıyor -> g5_dogan_dinler / g5_dogan_vekil (e6’da) -> e2b
+  //   e4 bölündü -> g5sira (sıra): Melek Teyze’nin beş yılını sırala, Baran peçeteye yazıyor -> g5_sira_dogru / g5_sira_karisik (e6’da) -> e4b
+  start: 'g5soguk',
+  onceki: [
+    ['Gece biri on geçe Tuncay Bey gruba yazdı: “Oğlum Baran yedi numarada oturuyor.”'],
+    ['Baran’a “Kapım açık” yazmıştın. Zil hiç çalmadı.', 'g4_baran_bekle'],
+    ['Sahanlıkta “matbaa hatası”nı iki maddeyle çürüttün.', 'g4_matbaa_coktu'],
+    ['Gece kapıda Tuncay Bey’e “Ben satılık değilim” dedin.', 'rusvet_ret'],
+    ['Tuncay Bey’in gece teklifini cebinde kayda aldın.', 'rusvet_kayit'],
+    ['Yirmi üçüncü sayfayı herkesin önünde sordun.', 'soz_sayfa23'],
+    ['Belediyede tapuya baktın: 3 ve 7, aynı isim.', 'belediye_tapu'],
+    ['Belediyede Tuncer Yapı’nın Bahçelievler dosyasını sordun.', 'belediye_bahce']],
+  gorevler: [
+    { id: 'd5_baran', ad: 'Müteahhidin oğlu', alt: 'Bütün bina onu casus sanıyor. Akşam yedide bahçede ya konuşacak ya gidecek.',
+      adimlar: [{ id: 'grup', ad: 'Grupta Baran’ı yalnız bırakma' }, { id: 'teyze', ad: 'Teyzenin salonunda izi bul' }, { id: 'dinle', ad: 'Un çuvallarında Baran’ı dinle' },
+        { id: 'sira', ad: 'Melek Teyze’nin beş yılını sırala' }, { id: 'bahce', ad: 'Bahçede Baran’ın sesi duyulsun' }], gerek: 3,
+      odul: { set: 'd5_baran', guven: { baran: +1 }, not: 'Gece yarısı kapı kolunda bir poşet: iki poğaça ve un çuvalından kesilmiş bir kâğıt. “Teşekkürler. B.”' } },
+    { id: 'd5_yan', ad: 'Bina ayakta kalsın', yan: true, alt: 'Antalya’daki bir büyük harf, dördüncü kattaki bir çift, kırk yıllık bir yönetici.',
+      adimlar: [{ id: 'dogan', ad: 'Doğan Bey’e kendi oyunu düşündür' }, { id: 'cift', ad: '4 numaraya bir yol göster' }, { id: 'necati', ad: 'Necati Bey’i defteriyle yalnız bırakma' }], gerek: 2,
+      odul: { not: 'Doğan Bey gruba küçük harfle yazdı: “iyi geceler nilüfer.” Herkes ekran görüntüsü aldı.' } }],
   nodes: {
-    e0: { tel: { ad: 'Nilüfer Apt. Kat Malikleri', tur: 'grup' }, set: 'apartman', mood: 'safak', bolum: 'Bölüm 5 · Müteahhidin Oğlu', on: [], lines: [
+    g5soguk: { set: 'sokak', mood: 'sokak', soguk: true, lines: [
+      [N, 'Teneke bir çit. Üstünde sprey boyayla: “5 YIL.” Altında başka bir el: “6 OLDU.”'],
+      [N, 'Çitin arkasında dört kat beton, göğe uzanan paslı demirler. Dördüncü katın köşesinde bir kuş yuvası.'],
+      [N, 'Karşı binanın penceresinde bir kadın el sallıyor. Her sabah aynı saatte. Kime sallıyor, kimse bilmiyor.'],
+      [N, 'Bu çitten önce bir grup sabah altıda alev alacak. Cumartesi. Feriköy.']],
+      next: 'e0' },
+
+    e0: { tel: { ad: 'Nilüfer Apt. Kat Malikleri', tur: 'grup' }, set: 'apartman', mood: 'safak', bolum: 'Bölüm 5 · Müteahhidin Oğlu', on: [], sure: 12, lines: [
       [N, 'Cumartesi sabahı. Kapı kolu boş. İki yıldır ilk kez kapı kolunda poğaça yok. Kol, çıplak ve soğuk.'],
       [N, 'Merdivende un izi de yok. Çatı katının kapısı kapalı. Gece yarısı çarpan sokak kapısından sonra kimse geri gelmemiş.'],
       [N, 'Grup sabah altıdan beri yanıyor. Gülşen yazıyor: “Yani bu çocuk iki yıldır aramızda casus muymuş????” Dört soru işareti.'],
@@ -48,9 +77,9 @@ export const bolum5 = {
       [N, 'Grupta herkes seni bekliyor. Bu bina artık her olayın sonunda senin yazmanı bekliyor. Bir altyazıcı için tuhaf bir görev: herkesin cümlesini sen kuruyorsun.']],
       ipucu: 'Baran grupta değil, kendini savunamaz. Senin yazdığın şey, onun bu binaya dönüp dönemeyeceğini etkiler.',
       choices: [
-        { t: 'Yaz: “Baran o sözleşmeyi bulmamıza yardım etti. Casus değil. Babası başka, o başka.”', to: 'e1', set: 'grup_baran_savun', guven: { baran: 1 }, toast: 'Haldun: “+1.” Gülşen: “Kanıt?” Doğan Bey: “KİM?”' },
-        { t: 'Yaz: “Kimseyi yargılamayalım. Akşam bahçede herkes konuşsun, Baran da.”', to: 'e1', set: 'grup_baran_bekle', guven: { komsu: 1 }, toast: 'Necati Bey yazdı: “Akşam yedi. Bahçe.” Görselsiz.' },
-        { t: 'Hiçbir şey yazma; telefonu kapat, Baran’ı bul', to: 'e1', set: 'grup_baran_sus', toast: 'Telefon karardı. Grup kendi kendine yanmaya devam etti.' }] },
+        { t: 'Yaz: “Baran o sözleşmeyi bulmamıza yardım etti. Casus değil. Babası başka, o başka.”', to: 'e1', set: 'grup_baran_savun', guven: { baran: 1 }, adim: 'd5_baran.grup', toast: 'Haldun: “+1.” Gülşen: “Kanıt?” Doğan Bey: “KİM?”' },
+        { t: 'Yaz: “Kimseyi yargılamayalım. Akşam bahçede herkes konuşsun, Baran da.”', to: 'e1', set: 'grup_baran_bekle', guven: { komsu: 1 }, adim: 'd5_baran.grup', toast: 'Necati Bey yazdı: “Akşam yedi. Bahçe.” Görselsiz.' },
+        { t: 'Hiçbir şey yazma; telefonu kapat, Baran’ı bul', to: 'e1', set: 'grup_baran_sus', varsayilan: true, toast: 'Telefon karardı. Grup kendi kendine yanmaya devam etti.' }] },
 
     e1: { set: 'apartman', mood: 'apartman', on: ['hayriye'], lines: [
       [N, 'Yazıyorsun. Haldun artı bir atıyor. Gülşen “Kanıt?” diyor. Doğan Bey “KİM?” Tuncay Bey hâlâ yazmıyor. Ama bir mesajı beğeniyor: seninkini. Bir kalp. Müteahhidin kalbi. Kimse bunu istemezdi.', 'grup_baran_savun'],
@@ -61,7 +90,38 @@ export const bolum5 = {
       [N, 'Zile basıyorsun. Bekliyorsun. Bir daha basıyorsun. İçeriden terlik sesi. Kapı yavaşça açılıyor. Teyze. Gözleri kırmızı, saçı topuzsuz, beyaz ve dağınık.'],
       ['hayriye', 'Gel. Ayakkabını çıkarma. Bugün ev temiz değil.'],
       [N, 'Teyzenin salonu. Duvarlarda eski fotoğraflar. Bir dikiş makinesi; annenin Singer’ının ablası gibi, daha eski. Bir köşede manken, üstünde yarım bir ceket. Teyze terziymiş.'],
-      [N, 'Kırk yıldır bu binadasın ve teyzenin terzi olduğunu bilmiyordun. Annen biliyordu tabii. Annenin bütün bayramlıkları bir yerden geliyordu.'],
+      [N, 'Kırk yıldır bu binadasın ve teyzenin terzi olduğunu bilmiyordun. Annen biliyordu tabii. Annenin bütün bayramlıkları bir yerden geliyordu.']],
+      next: 'g5ara' },
+
+    // Mini oyun (ara): teyze Muhtar’ın mamasına inince salon.
+    g5ara: { set: 'apartman', mood: 'apartman', on: [], lines: [
+      [N, 'Muhtar kapıda miyavlıyor. Teyze “Mamasını unuttum, bir dakika” deyip terlikleriyle sahanlığa çıkıyor.'],
+      [N, 'Salonda yalnızsın. Kırk yıllık bir terzinin salonu. Burada hiçbir şey rastgele durmaz; her şey bir yere iğnelenmiştir.']],
+      ipucu: 'Bir terzi sırlarını makaraların arasında saklar. Bir yaşlı kadın da göndermeye kıyamadığı mesajları telefonunda.',
+      oyun: { tur: 'ara', soru: 'Teyze dönmeden salona bak.', gerek: 2, hak: 3,
+        noktalar: [
+          { yer: 'vazo', ad: 'Pervazdaki vazo', t: 'Vazoda çiçek yok, makara var. Lacivert en önde. Altında bir ölçü kâğıdı: “Tuncay. Göğüs 102. 1998. N.” Nevin’in el yazısı.' },
+          { yer: 'telefon', ad: 'Yerdeki telefon', t: 'Teyzenin telefonu şarjda. Ekranda yazılmış, gönderilmemiş bir mesaj. Alıcı: Baran. “Gel yavrum. Kapı açık.”' },
+          { yer: 'kalorifer', ad: 'Kalorifer', bos: true, t: 'Kaloriferin üstünde yünden bir minder. Muhtar’ın. Sıcak. Kedi yokken bile kedi var.' },
+          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencereden 6 numaranın balkonu görünüyor. Balkonda bir VR gözlüğü kutusu, yağmurda kalmış.' },
+          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Tavanda bayramdan kalma bir ışık zinciri. Yarısı yanmıyor. Teyze yanmayan yarısını değiştirmemiş.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının kenarında iğneler. Üç tanesi ayağına batıyor. Terzi evinde çorapla yürünmez.' }],
+        sonucMetni: { tamam: 'Telefonun ekranı kararıyor. Mesaj orada, gönderilmemiş, bekliyor. Sahanlıktan terlik sesi.', eksik: 'Sahanlıktan terlik sesi. Teyze dönüyor. Elinde mama, yüzünde dört yıl.' } },
+      choices: [
+        { t: 'Teyzenin göndermediği mesajı gördün.', to: 'g5ara_iyi', sonuc: 'tamam', set: 'g5_teyze_mesaj', adim: 'd5_baran.teyze' },
+        { t: 'Salonda bir şey bulamadın.', to: 'g5ara_kotu', set: 'g5_salon_bos' }] },
+
+    g5ara_iyi: { set: 'apartman', mood: 'apartman', on: ['hayriye'], lines: [
+      ['hayriye', 'Makaralara mı baktın? Lacivert hep en önde durur. Bitmeyen iş önde durur.'],
+      [N, 'Teyze telefonunu yerden alıp ekranına bakmadan cebine koyuyor. Gördüğünü biliyor mu? Bilmiyor gibi yapıyor.']],
+      next: 'e1b' },
+
+    g5ara_kotu: { set: 'apartman', mood: 'apartman', on: ['hayriye'], lines: [
+      ['hayriye', 'Halıya mı bastın? İğne var orada. Kırk yıldır var. Ben de basarım.'],
+      [N, 'Teyze mamayı kaba boşaltıyor. Muhtar sana bakıyor; sen de bir şey bulamamışsın der gibi.']],
+      next: 'e1b' },
+
+    e1b: { set: 'apartman', mood: 'apartman', on: ['hayriye'], lines: [
       ['hayriye', 'Nevin benim çırağımdı. Baran’ın annesi. On altı yaşında geldi bana. İğneyi tutmayı bilmiyordu. Sonra benden iyi dikti.'],
       ['hayriye', 'Bir gün bir adam geldi, ceket diktirmeye. Genç, hırslı, ayakkabısı çamurlu. Tuncay. Nevin ona ceketi dikti. Sonra evlendiler. Ben düğününde gelinliğini diktim.'],
       [N, 'Teyze mankendeki yarım cekete bakıyor. Ceket lacivert. Bir müteahhidin rengi.'],
@@ -84,11 +144,46 @@ export const bolum5 = {
       ['hayriye', 'Pastanenin arka kapısı. Un çuvallarının orası. Küçükken de oraya kaçardı. Nevin ararken ben bilirdim nerede olduğunu.', 'hayriye_baran_sor'],
       ['hayriye', 'Akşam söylerim. Herkese. Bir kere söyleyeceğim, iki kere değil. Bu yaşta iki kere söyleyecek nefesim yok.', 'hayriye_oy_konus'],
       [N, 'Teyze bir şey söylemeden ekliyor: “Çocuk muhtemelen pastanededir. Arka kapıda. Git bak. Bana da bir açma getir.”', 'hayriye_oy_konus'],
-      [N, 'Tarağı alıp teyzenin saçını tarıyorsun. Beyaz, ince, uzun. Topuz yapıyorsun; beceremiyorsun. Teyze gülüyor. “Annen de beceremezdi” diyor. “Gel otur, ben yaparım. Sonra git, çocuğu bul. Pastanenin arka kapısında.”', 'hayriye_teselli'],
+      [N, 'Tarağı alıp teyzenin saçını tarıyorsun. Beyaz, ince, uzun. Topuz yapıyorsun; beceremiyorsun. Teyze gülüyor. “Annen de beceremezdi” diyor. “Gel otur, ben yaparım. Sonra git, çocuğu bul. Pastanenin arka kapısında.”', 'hayriye_teselli']],
+      next: 'g5sohbet' },
+
+    // Mini oyun (sohbet): Kurtuluş yolunda Doğan Bey Antalya’dan yazıyor.
+    g5sohbet: { set: 'sokak', mood: 'sokak', on: [], lines: [
+      [N, 'Kurtuluş yokuşunu çıkarken telefonun titriyor. Özel mesaj. Doğan Bey. Antalya’dan. Büyük harfle.']],
+      ipucu: 'Doğan Bey kararı sana bırakmak istiyor. Ona kendi kulağıyla dinlemeyi öğretirsen, akşam dalın ucundan başka bir adam bakar.',
+      oyun: { tur: 'sohbet', kim: 'dogan', soru: 'Doğan Bey Antalya’dan yazıyor.', akis: [
+        ['dogan', 'BARAN KİMİN OĞLU ŞİMDİ'],
+        ['dogan', 'AKŞAM TOPLANTI VARMIŞ. BEN ANTALYADAN NE OY VERİYORUM'],
+        { secenek: [
+          { t: 'Oy yok abi, konuşma var. Baran’ı dinleyeceğiz.', y: 1, cevap: [['dogan', 'DİNLERİM. PORTAKAL TOPLARKEN DİNLERİM']] },
+          { t: 'Abi önce büyük harfi kapat.', y: 0, cevap: [['dogan', 'KAPATTIM'], ['dogan', 'KAPANMIYOR']] },
+          { t: 'Sen hep Tuncay’a oy verirsin zaten.', y: -1, cevap: [['dogan', 'ADAM ASANSÖR DEDİ. ASANSÖR']] }] },
+        ['dogan', 'SEN NE DERSEN ONU DİYECEĞİM. PORTAKAL BİLE SEÇEMİYORUM ARTIK'],
+        { secenek: [
+          { t: 'Kendi kararını ver abi. Ama önce dinle.', y: 1, sonuc: 'dinler', cevap: [['dogan', 'TAMAM. ÖNCE DİNLE SONRA BAĞIR. ANLADIM']] },
+          { t: 'Tamam abi, oyunu bana bırak.', y: 0, sonuc: 'vekil', cevap: [['dogan', 'ANLAŞTIK. SEN BENİM ASANSÖRÜMSÜN']] }] }],
+        sonucMetni: { dinler: 'Doğan Bey bir portakal ağacı fotoğrafı atıyor. Altında: “DİNLİYORUM.”', vekil: 'Doğan Bey bir başparmak atıyor. Sonra bir tane daha. Sonra yedi tane.' } },
+      choices: [
+        { t: 'Doğan Bey’e önce dinlemesini söyledin.', to: 'g5sohbet_iyi', sonuc: 'dinler', set: 'g5_dogan_dinler', guven: { komsu: +1 }, adim: 'd5_yan.dogan' },
+        { t: 'Doğan Bey oyunu sana bıraktı.', to: 'g5sohbet_kotu', set: 'g5_dogan_vekil' }] },
+
+    g5sohbet_iyi: { set: 'sokak', mood: 'sokak', on: [], lines: [
+      [N, 'Telefonu cebine koyuyorsun. Antalya’da bir adam, portakal ağacının altında, ilk kez dinlemeye hazırlanıyor.'],
+      [N, 'Yokuşun başında pastanenin tabelası. Un kokusu sokağa kadar taşmış.']],
+      next: 'e2b' },
+
+    g5sohbet_kotu: { set: 'sokak', mood: 'sokak', on: [], lines: [
+      [N, 'Telefonu cebine koyuyorsun. Cebinde artık iki oy var: seninki ve Antalya’daki bir portakal bahçesininki.'],
+      [N, 'Yokuşun başında pastanenin tabelası. Un kokusu sokağa kadar taşmış.']],
+      next: 'e2b' },
+
+    e2b: { set: 'sokak', mood: 'sokak', on: ['baran'], lines: [
       [N, 'Kurtuluş. Öğlene doğru. Pastanenin önü kalabalık, cumartesi. Vitrinde dört katlı bir pasta, üstünde iki şeker bebek. Baran’ın dün geceki düğün siparişinin ikizi.'],
       [N, 'Arka sokağa dolanıyorsun. Bir çöp konteyneri, bir merdiven, bir de istif edilmiş un çuvalları. Çuvalların üstünde biri oturuyor. Önlüklü, unlu, yorgun.'],
       [N, 'Baran. Sabah vardiyasını bitirmiş, eve gitmemiş. Elinde soğumuş bir çay. Seni görünce kalkmıyor. Sadece bakıyor.'],
       ['baran', 'Teyze söyledi değil mi? Başka kimse bilmez burayı.'],
+      [N, 'Teyzenin telefonunda gönderilmemiş bir mesaj görmüştün: “Gel yavrum. Kapı açık.” Teyze mesajı göndermemiş. Seni göndermiş.', 'g5_teyze_mesaj'],
+      [N, 'Teyzenin salonunda bir şey bulamamıştın. Ama teyze seni buraya yolladı. Kırk yıllık bir terzi, iğneyi nereye batıracağını bilir.', 'g5_salon_bos'],
       [N, 'Yanına, bir başka un çuvalının üstüne oturuyorsun. Çuval yumuşak, beyaz bir toz kalkıyor. Siyah pantolonun bir anda gri oluyor.'],
       ['baran', 'Söyleyecektim. Bir gün. Doğru bir günde. Ama babam doğru günü hiç beklemez. Kendi gününü seçer. Bu da onun günüydü.'],
       [N, 'Baran çayı yere bırakıyor. Elinin üstündeki yanık izi gün ışığında daha belirgin. Ofisteki fotoğraftaki yara bandının yeri.'],
@@ -101,9 +196,9 @@ export const bolum5 = {
       [N, 'Pastanenin arka kapısı açılıyor. Usta Arşak, yaşlı, beyaz önlüklü, başını uzatıyor. Seni görüyor, Baran’ı görüyor. “Ha, demek bu” diyor. Kapıyı kapatıyor. Bu ne demek, sormuyorsun.']],
       ipucu: 'Baran bir yarayı gösterdi, saklamak yerine. Ne yaptığın, bundan sonra sana kaç yara göstereceğini belirler.',
       choices: [
-        { t: 'Sadece dinle; elini tut, bırakma', to: 'e3', set: 'baran_dinle', guven: { baran: 1 }, toast: 'Baran elini çekmedi. Çuvaldan biraz daha toz kalktı.' },
+        { t: 'Sadece dinle; elini tut, bırakma', to: 'e3', set: 'baran_dinle', guven: { baran: 1 }, adim: 'd5_baran.dinle', toast: 'Baran elini çekmedi. Çuvaldan biraz daha toz kalktı.' },
         { t: '“Bana söyleyebilirdin Baran. Ben söylemezdim kimseye.”', to: 'e3', set: 'baran_kiz', toast: 'Baran yere baktı. “Biliyorum. Ondan korktum.”' },
-        { t: '“Usta Arşak ‘demek bu’ dedi. Ben neyim? Bunu bir açıkla önce.”', to: 'e3', set: 'baran_gul', guven: { baran: 1 }, toast: 'Baran kıpkırmızı oldu. Unun altından bile görünüyordu.' }] },
+        { t: '“Usta Arşak ‘demek bu’ dedi. Ben neyim? Bunu bir açıkla önce.”', to: 'e3', set: 'baran_gul', guven: { baran: 1 }, adim: 'd5_baran.dinle', toast: 'Baran kıpkırmızı oldu. Unun altından bile görünüyordu.' }] },
 
     e3: { set: 'sokak', mood: 'sokak', on: ['baran'], lines: [
       [N, 'Elini tutuyorsun. Unlu, sıcak. Baran bırakmıyor. Bir süre hiç konuşmuyorsunuz. Arka sokakta bir kedi çöp kutusunu deviriyor, ikiniz de bakmıyorsunuz.', 'baran_dinle'],
@@ -112,7 +207,7 @@ export const bolum5 = {
       [N, 'Baran ayağa kalkıyor. Önlüğünü çıkarıp katlıyor. Bir şeye karar vermiş gibi.'],
       ['baran', 'Bahçelievler’i biliyorsun. Belediyede sormuşsun, Necati Abi söyledi. O binada benim teyzem oturuyordu. Annemin kız kardeşi. Melek Teyze.'],
       [N, 'Melek Teyze. Baran’ın annesinin kız kardeşi. Babası kendi baldızının binasını yıkmış ve dördüncü katta bırakmış.'],
-      ['baran', 'Babam annem öldükten bir yıl sonra o binaya girdi. Teyzem imzaladı. “Enişte” dedi, “aileyiz.” Beş yıl oldu. Teyzem kirada. Babam aramıyor.'],
+      ['baran', 'Babam, annem hastayken o binaya girdi. Teyzem imzaladı. “Enişte” dedi, “aileyiz.” Beş yıl oldu. Teyzem kirada. Babam aramıyor.'],
       [N, 'Aileyiz. Tuncay Bey’in ilk toplantıdaki ilk cümlesi. Biz müteahhit değiliz, biz aileyiz. Bu cümlenin bir kurbanı varmış, Yenibosna’da.'],
       [N, 'İlk gece sokakta Baran babasına “Bahçelievler’e de gezdirmiştin o maketi” demişti. Konteynerin arkasından duymuştun. Şimdi o cümlenin içi doluyor.', 'dinle_gizli'],
       [N, 'Pınar’ın fısıltısını hatırlıyorsun: sakinler ofise gelip bağırmış. Belki Melek Teyze de oradaydı. Belki çerçeveyi o yüzden kaldırttılar.', 'sekreter_sor'],
@@ -138,7 +233,36 @@ export const bolum5 = {
       [N, 'Karşı binada, ikinci katta bir pencere açık. Bir kadın elini sallıyor. Melek Teyze. Yarım binanın tam karşısına kiraya çıkmış. Her sabah evinin iskeletine bakıyor.'],
       [N, 'Melek Teyze’nin evi küçük, temiz. Duvarda Nevin’in fotoğrafı: Baran’ın annesi. Elinde bir iğne, ağzında toplu iğneler, gülüyor. Hayriye Teyze’nin atölyesinde çekilmiş.'],
       [N, 'Melek Teyze bir dosya getiriyor. Aynı kalınlıkta. Tuncer Yapı. Kat karşılığı inşaat sözleşmesi. Kırk iki sayfa.'],
-      ['melek', 'Bakın. Madde on dört. Ruhsattan itibaren. Avukat demişti, sorun yok. Enişte demişti, aileyiz. Ruhsat geldi, iptal oldu. Proje değişti. Dava açıldı. Sayfa yirmi üç vardı bende. Cayma bedeli. İmzadan dönersem ben ödeyecektim.'],
+      ['melek', 'Bakın. Madde on dört. Ruhsattan itibaren. Avukat demişti, sorun yok. Enişte demişti, aileyiz. Ruhsat geldi, iptal oldu. Proje değişti. Dava açıldı. Sayfa yirmi üç vardı bende. Cayma bedeli. İmzadan dönersem ben ödeyecektim.']],
+      next: 'g5sira' },
+
+    // Mini oyun (sıra): Melek Teyze’nin beş yılı.
+    g5sira: { set: 'sokak', mood: 'sokak', on: ['baran', 'melek'], lines: [
+      ['baran', 'Teyze, yavaş. Akşam bahçede anlatacağım. Karıştırırsam babam “görüyorsunuz, çocuk bilmiyor” der.'],
+      [N, 'Baran masadan bir peçete çekiyor. Kalemi sana uzatıyor. Melek Teyze kahve fincanını iki eliyle tutup bekliyor.']],
+      ipucu: 'Önce imza, sonra yıkım. Ruhsat yıkımdan sonra gelir; İpek tahtaya öyle çizmişti. Dördüncü kat ruhsatsız çıkılmaz.',
+      oyun: { tur: 'sira', soru: 'Melek Teyze’nin beş yılını peçeteye sırayla yaz.', hata: 3, kartlar: [
+        'Enişte geldi: “Aileyiz.” Teyze imzaladı.',
+        'Eski bina yıkıldı.',
+        'Ruhsat geldi, beton döküldü.',
+        'Dördüncü katta ruhsat iptal oldu.',
+        'Proje değişti, dava açıldı.',
+        'Çite yazdılar: “6 OLDU.”'] },
+      choices: [
+        { t: 'Beş yılı doğru sıraladın.', to: 'g5sira_iyi', sonuc: 'dogru', set: 'g5_sira_dogru', adim: 'd5_baran.sira' },
+        { t: 'Peçetede oklar birbirine girdi.', to: 'g5sira_kotu', set: 'g5_sira_karisik' }] },
+
+    g5sira_iyi: { set: 'sokak', mood: 'sokak', on: ['baran', 'melek'], lines: [
+      ['melek', 'Aynen böyle. Avukat bile bu kadar düzgün anlatmadı. O da benden para aldı.'],
+      [N, 'Baran peçeteyi katlayıp cüzdanına koyuyor. Annesinin fotoğrafının arkasına.']],
+      next: 'e4b' },
+
+    g5sira_kotu: { set: 'sokak', mood: 'sokak', on: ['baran', 'melek'], lines: [
+      ['melek', 'Yok yavrum, ruhsat yıkımdan sonra. Önce evini alıyorlar, sonra kâğıdını.'],
+      [N, 'Baran peçetedeki okları siliyor, yeniden çiziyor. Peçete delinmek üzere.']],
+      next: 'e4b' },
+
+    e4b: { set: 'sokak', mood: 'sokak', on: ['baran', 'melek'], lines: [
       [N, 'Melek Teyze ince, kısa saçlı, altmışlarında. Sesi Hayriye Teyze kadar yaşlı değil, ama yorgunluğu daha eski. Beş yıllık bir yorgunluk; her sabah pencereden bakılarak büyümüş.'],
       [N, 'Dosyanın içinde yirmi üçüncü sayfa. Sende eksik olan sayfa. Cayma bedeli: “İmzadan sonra sözleşmeden dönen malik, müteahhidin o güne kadarki masraflarını ve kâr kaybını öder.” Masrafları müteahhit hesaplar.'],
       [N, 'Baran teyzesinin elini tutuyor. Melek Teyze ona “Annen olsa senden razı olurdu” diyor. Tuncay Bey de aynı cümleyi kurmuştu, tersinden. İki kişi, bir anne, iki ayrı vasiyet.'],
@@ -188,16 +312,20 @@ export const bolum5 = {
       [N, 'Grupta bir şey yazmamıştın. Kimse senin ne düşündüğünü bilmiyor. Gülşen sana bakıyor: “Sen ne diyon?” Sen ne diyorsun?', 'grup_baran_sus'],
       [N, 'Baran kafede, burada konuşacağına söz vermişti. Önce teyzesi, cesaret için. Şimdi eşikte. Cesaret kapının dışında kalmış gibi.', 'baran_anlatsin'],
       [N, 'Melek Teyze’nin sesli mesajı yolda gruba gitmişti. Herkes dinlemiş. Necati Bey dinlerken gözlüğünü çıkarmış. Gülşen iki kere dinlemiş. Bahçede o ses hâlâ dolaşıyor.', 'melek_ses'],
+      [N, 'Cebinde Baran’ın peçetesi duruyor: imza, yıkım, ruhsat, dördüncü kat, iptal, dava. Sırası doğru. Bu akşam bu sırayı herkes duyacak.', 'g5_sira_dogru'],
+      [N, 'Cebinde Baran’ın peçetesi duruyor. Oklar birbirine girmiş. Yıkım mı önceydi, ruhsat mı? Melek Teyze bilir. Melek Teyze burada değil.', 'g5_sira_karisik'],
       ['necati', 'Baran, oğlum. Gir. Burası senin de bahçen. Kiracı da olsan.'],
       [N, 'Necati Bey bunu söylüyor ve herkes ona bakıyor. Yönetici, müteahhidin oğlunu bahçeye davet ediyor. Bu binanın hiçbir sırası mantıklı değil, ama işliyor.'],
       [N, 'Dut ağacının altına biri bir lamba asmış. Uzatma kablosuyla, Haldun’un balkonundan. Lamba sallanıyor; herkesin yüzü bir aydınlanıp bir kararıyor.'],
       [N, 'Öğrencilerden biri telefonunu kaldırmış, video çekiyor. Gülşen bakınca indiriyor. Bu binada artık herkes kaydın ne demek olduğunu biliyor.'],
       [N, 'Doğan Bey görüntülü bağlı, telefon dut ağacının bir dalına dayanmış. Antalya’dan bağırıyor: “BARAN OĞLUM, SEN PASTACI MISIN? BANA BİR KUTU YOLLA.” Gerilim bir anlığına dağılıyor.'],
+      [N, 'Öğlen sana “SEN NE DERSEN” yazmıştı. Şimdi daldan sana bakıyor. Bu akşam Antalya’nın oyu da senin ağzından çıkacak.', 'g5_dogan_vekil'],
+      [N, 'Öğlen ona “önce dinle” yazmıştın. Doğan Bey bir kere bağırdı, sonra sustu. Daldaki telefonda yalnızca bir kulak görünüyor.', 'g5_dogan_dinler'],
       [N, 'Baran bir adım atıyor. Bahçeye. Herkesin bakışı üstünde. Bakışların bir kısmı sana kayıyor. Yanında durursan, onunla birlikte bakılırsın.']],
       ipucu: 'Baran bahçeye adım attı. Kimin onun yerine, kimin onunla, kimin ondan önce konuşacağını sen belirleyebilirsin.',
       choices: [
-        { t: 'Yanına geç: “Baran’ın söyleyeceklerini ben de duydum. Hepsi doğru.”', to: 'e7', set: 'bahce_savun', guven: { baran: 1 }, toast: 'Gülşen saçını bıraktı. Haldun bir sandalye çekti.' },
-        { t: 'Geri çekil; Baran kendi anlatsın, sen sadece dinle', to: 'e7', set: 'bahce_baran_konus', guven: { komsu: 1 }, toast: 'Baran anlattı. On dakika. Bir kere bile babası demedi. “Tuncay Bey” dedi.' },
+        { t: 'Yanına geç: “Baran’ın söyleyeceklerini ben de duydum. Hepsi doğru.”', to: 'e7', set: 'bahce_savun', guven: { baran: 1 }, adim: 'd5_baran.bahce', toast: 'Gülşen saçını bıraktı. Haldun bir sandalye çekti.' },
+        { t: 'Geri çekil; Baran kendi anlatsın, sen sadece dinle', to: 'e7', set: 'bahce_baran_konus', guven: { komsu: 1 }, adim: 'd5_baran.bahce', toast: 'Baran anlattı. On dakika. Bir kere bile babası demedi. “Tuncay Bey” dedi.' },
         { t: '“Önce Hayriye Teyze konuşsun. Bu hikâye onunla başlıyor.”', to: 'e7', set: 'bahce_hayriye', toast: 'Bütün sandalyeler dut ağacının dibindeki tabureye döndü.' }] },
 
     e7: { set: 'bahce', mood: 'gece', on: ['hayriye', 'baran', 'necati', 'gulsen', 'haldun'], lines: [
@@ -243,8 +371,8 @@ export const bolum5 = {
       [N, 'Haldun’un taksi anahtarı boynunda sallanıyor. Gülşen eğilip düzeltiyor. Alışkanlık. İki yıl, yirmi iki yıl; eller bazı şeyleri unutmuyor.']],
       ipucu: 'İki kişi senden hakemlik istiyor. Neyi önerdiğin, 4 numaranın yeni binada nasıl yaşayacağını belirler.',
       choices: [
-        { t: '“Tek ev, tek kapı. Belki bir gün yeniden.”', to: 'e9', set: 'cift_tek_ev', toast: 'Gülşen “Hadi ya” dedi. Haldun hiçbir şey demedi. Ama gülümsedi.' },
-        { t: '“İki kapı. Mimar yapar. İpek de sözleşmeye yazdırır.”', to: 'e9', set: 'cift_iki_kapi', guven: { komsu: 1 }, toast: 'Gülşen Haldun’a döndü: “Gördün mü?” Haldun: “Pahalı dedim sadece.”' },
+        { t: '“Tek ev, tek kapı. Belki bir gün yeniden.”', to: 'e9', set: 'cift_tek_ev', adim: 'd5_yan.cift', toast: 'Gülşen “Hadi ya” dedi. Haldun hiçbir şey demedi. Ama gülümsedi.' },
+        { t: '“İki kapı. Mimar yapar. İpek de sözleşmeye yazdırır.”', to: 'e9', set: 'cift_iki_kapi', guven: { komsu: 1 }, adim: 'd5_yan.cift', toast: 'Gülşen Haldun’a döndü: “Gördün mü?” Haldun: “Pahalı dedim sadece.”' },
         { t: '“Bunu ben söyleyemem. Siz konuşun. Dokuzda.”', to: 'e9', set: 'cift_hakem_yok', toast: 'Saat dokuz. Bahçede, iki sandalyede, ilk kez gerçek bir konuşma.' }] },
 
     e9: { set: 'apartman', mood: 'gece', on: ['necati'], lines: [
@@ -266,8 +394,8 @@ export const bolum5 = {
       ipucu: 'Necati Bey defteri masaya bıraktı. Kabul edersen bir şey biter, etmezsen bir şey devam eder. Ya da üçüncü bir yol açılır.',
       choices: [
         { t: 'Kabul et: “Haklısın abi. Dinlen biraz.”', to: 'e10', set: 'necati_istifa_kabul', toast: 'Necati Bey ayağa kalktı. İlk kez terliklerini numarasız bıraktı.' },
-        { t: '“Kal abi. Ama bu sefer bizim için. Tuncay için değil.”', to: 'e10', set: 'necati_kal', guven: { komsu: 1 }, toast: 'Necati Bey defteri geri aldı. Kapağını eliyle sildi.' },
-        { t: '“Seçim yapalım. Herkes oy versin. Sen de aday ol istersen.”', to: 'e10', set: 'secim_oner', guven: { komsu: 1 }, toast: 'Necati Bey güldü. “Seçim mi? Bu binada?” Sonra: “Olabilir.”' }] },
+        { t: '“Kal abi. Ama bu sefer bizim için. Tuncay için değil.”', to: 'e10', set: 'necati_kal', guven: { komsu: 1 }, adim: 'd5_yan.necati', toast: 'Necati Bey defteri geri aldı. Kapağını eliyle sildi.' },
+        { t: '“Seçim yapalım. Herkes oy versin. Sen de aday ol istersen.”', to: 'e10', set: 'secim_oner', guven: { komsu: 1 }, adim: 'd5_yan.necati', toast: 'Necati Bey güldü. “Seçim mi? Bu binada?” Sonra: “Olabilir.”' }] },
 
     e10: { tel: { ad: 'Tülay', tur: 'dm' }, set: 'apartman', mood: 'gece', son: true, on: [], lines: [
       [N, 'Necati Bey kalkıyor. Kapıda terliklerine bakıyor; numaralı terlikler. Bırakıyor. Kendi ayakkabılarını giyip iniyor. Kırk yıl sonra numarasız bir adım.', 'necati_istifa_kabul'],

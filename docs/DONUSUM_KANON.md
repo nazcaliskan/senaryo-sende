@@ -258,3 +258,28 @@ Kanonu değiştirmez; deliller verilmez, sezdirilir. Uzun karşılıklı konuşm
   g2kanit özette “otuz ayda teslim” (neyin otuz ayı? ruhsat delili sonra gelir).
 - 3: soğuk açılış (dört dakikalık mesaj, yedi kişi dinledi). Görev `d3_mesaj` (kafe / necati / haldun). c1 süreli (varsayılan poşeti
   al = baran_kapi). g3ara Necati’nin kafesi (taburede “PROTOKOL. Zemin kat dükkân”, Tuncay’ın kartviziti, “hesabı Tuncay Bey’e”).
+
+## Görevler ve mini oyunlar (4-6. bölüm eki)
+Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; o bayrak aynı bölümün sonraki bir sahnesinde ya da sonraki bölümde anılır.
+- 4: soğuk açılış (İpek’in tahtasında yuvarlak içinde 78). Görev `d4_puntolar` (kapi = kapi_mudahale / kapi_topla, belediye = g4ara, matbaa = g4kanit,
+  soz = soz_yazili / soz_sayfa23, rusvet = rusvet_ret / rusvet_kayit; 3 yeter; ödül komsu +1). Yan `d4_yan` (haldun = bosanma_destek, baran = g4sohbet,
+  abla = abla_hile_anlat / abla_noter_dur). d0 süreli karar (varsayılan kapi_izle). d1 bölündü -> g4taksi: kapıda ön koltuk kavgası (Gülşen, Haldun,
+  Hayriye Teyze; “Seksen bir artı Muhtar on dört, doksan beş”), d1’in kararı orada. d5 bölündü (d5b memur): g4ara bekleme salonu; yön tabelasının altında
+  “Riskli yapı tespitine itiraz: tebliğden itibaren on beş gün”, saksıda buruşuk Tuncer Yapı broşürü “Yenibosna Konakları, Teslim 2023” → g4_itiraz /
+  g4_ara_bos (d6b’de). Belediye saati “öğleden sonra üç” oldu (sıra + yarım saat mesai). d6 bölündü (d6b merdiven): g4sohbet dönüş otobüsünde Baran
+  (“ben bozuldum biraz”, “akşam bir şey söyleyeceğim”) → g4_baran_bekle / g4_baran_kapali (d10’da Baran kapının önünden geçerken). d7 bölündü (d7b):
+  g4kanit Tuncay’a “matbaa hatası”na karşı brüt (madde 7) ya da ruhsat (madde 14) doğru; Gülşen’in 30/48 ay kâğıdı yanlış; lokum kartı komik →
+  g4_matbaa_coktu / g4_matbaa_gecti (d8’de gece kapıda).
+- 5: soğuk açılış (Yenibosna çiti “5 YIL / 6 OLDU”). Görev `d5_baran` (grup = grup_baran_savun / _bekle, teyze = g5ara, dinle = baran_dinle / baran_gul,
+  sira = g5sira, bahce = bahce_savun / bahce_baran_konus; ödül baran +1). Yan `d5_yan` (dogan = g5sohbet, cift = cift_tek_ev / cift_iki_kapi, necati =
+  necati_kal / secim_oner). e0 süreli karar (varsayılan grup_baran_sus). e1 bölündü (e1b): g5ara teyze mamaya inince salon; vazoda makaralar ve
+  “Tuncay. Göğüs 102. 1998. N.”, yerdeki telefonda gönderilmemiş “Gel yavrum. Kapı açık.” → g5_teyze_mesaj / g5_salon_bos (e2b’de). e2 bölündü (e2b):
+  g5sohbet Doğan Bey Antalya’dan büyük harfle (“SEN NE DERSEN”) → g5_dogan_dinler / g5_dogan_vekil (e6’da, 6. bölümde f3b ve f9’da). e4 bölündü (e4b):
+  g5sira Melek Teyze’nin beş yılı (imza, yıkım, ruhsat, dördüncü katta iptal, proje/dava, çit) → g5_sira_dogru / g5_sira_karisik (e6’da). e3’te Baran
+  “annem hastayken o binaya girdi” (Nevin 4 yıl önce öldü, bina 2021).
+- 6: soğuk açılış (yedi kapıda sarı tebligat). Görev `d6_noter` (yan = noter_abla_yan, oneri = abla_taksit / abla_bekle_net, hesap = g6kanit, tablo =
+  g6sira, form = form_herkes / form_kiraci; ödül tulay +1). Yan `d6_yan` (ev = g6ara, baran = izmir_sor, teyze = tebligat_teyze). f3 süreli karar
+  (varsayılan koridor_birak). f3b bölündü (f3c): g6kanit Tuncay’ın “beş eder” hesabına 1971 sözleşmesi ya da Bahçelievler doğru, tapu7 yanlış (hesabını
+  doğrular), Baran’ın poğaçası komik (“fazla tereyağı”) → g6_hesap_bozuk / g6_hesap_tam (f4’te arabada telefonla). f4 bölündü (f4b): g6sira Sezin Hanım
+  dilekçe için sabahı saat saat → g6_tablo_dogru / g6_tablo_karisik (f9’da ablanın mesajı). f5 bölündü (f5b): g6ara Kuzguncuk’ta evin dışı (temiz
+  oluk, yeni kilit, kedi kabı) → g6_ev_saglam / g6_ev_bakilmadi (f8’de “taşınılacak adres” kutusu).

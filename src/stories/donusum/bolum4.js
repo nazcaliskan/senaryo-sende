@@ -24,9 +24,40 @@ import { N } from '../_ortak.js';
 export const cast = {};
 
 export const bolum4 = {
-  start: 'd0',
+  // GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g4soguk; görev d4_puntolar, yan d4_yan. d0 süreli karar (varsayılan kapi_izle).
+  //   d1 bölündü -> g4taksi: kapıda dört kişilik taksiye beş kişi, ön koltuk kavgası (Gülşen, Haldun, Hayriye Teyze); d1’in kararı orada.
+  //   d5 bölündü -> g4ara (ara): belediyede sıra beklerken tabelanın altındaki itiraz notu, saksıdaki Tuncer Yapı broşürü ->
+  //     g4_itiraz / g4_ara_bos (d6b’de anılır) -> d5b (memur)
+  //   d6 bölündü -> g4sohbet (sohbet): dönüş otobüsünde Baran yazıyor, “akşam bir şey söyleyeceğim” -> g4_baran_bekle / g4_baran_kapali (d10’da) -> d6b
+  //   d7 bölündü -> g4kanit (kanıt): “matbaa hatası”na karşı Tuncay Bey’e madde göster -> g4_matbaa_coktu / g4_matbaa_gecti (d8’de) -> d7b
+  start: 'g4soguk',
+  onceki: [
+    ['Gece ikiyi on dört geçe Hayriye Teyze’nin cebinden gruba dört dakikalık bir kayıt düştü.'],
+    ['Kaydı telefonuna indirdin. Necati Bey’in sesi sende.', 'kayit_indir'],
+    ['Kaydı grupta bıraktın. Bütün bina Necati Bey’i duydu.', 'kayit_birak'],
+    ['Kaydı sildin. Ama yedi kişi çoktan dinlemişti.', 'kayit_sil'],
+    ['Kafede Necati Bey’e bir hafta süre verdin.', 'necati_soz'],
+    ['Necati Bey’in dükkân sırrını gruba taşıdın.', 'necati_ifsa'],
+    ['Gece kapında Baran’la yirmi üçüncü sayfayı konuştunuz.', 'baran_yakin'],
+    ['Kırk iki sayfalık taslağı sabaha kadar kendin okudun.', 'oku_kendin'],
+    ['Taslağı Hayriye Teyze’ye gösterdin. “Cevat da böyle yazmıştı” dedi.', 'hayriye_goster']],
+  gorevler: [
+    { id: 'd4_puntolar', ad: 'Küçük puntoları büyüt', alt: 'Kırk iki sayfa, bir avukat, bir belediye, bir merdiven. Akşama kadar herkes okuyacak.',
+      adimlar: [{ id: 'kapi', ad: 'Teyzeyi müteahhide bırakma' }, { id: 'belediye', ad: 'Belediyede iz bul' }, { id: 'matbaa', ad: '“Matbaa hatası”nı çürüt' },
+        { id: 'soz', ad: 'Sözü kâğıda geçir' }, { id: 'rusvet', ad: 'Gece teklifine boyun eğme' }], gerek: 3,
+      odul: { set: 'd4_puntolar', guven: { komsu: +1 }, not: 'Gülşen merdivene bir kâğıt astı: “Yetmiş sekiz değil, doksan bir.” Altına herkes imza attı. Muhtar pati izi bıraktı.' } },
+    { id: 'd4_yan', ad: 'Dört kişilik taksi', yan: true, alt: 'Bir taksi, bir boşanma, bir abla, bir kiracı. Kimse yolda kalmasın.',
+      adimlar: [{ id: 'haldun', ad: 'Haldun’la Gülşen’in sırrını taşı' }, { id: 'baran', ad: 'Baran’ın mesajına cevap ver' }, { id: 'abla', ad: 'Ablanı yalnız bırakma' }], gerek: 2,
+      odul: { not: 'Haldun taksimetrenin üstüne bir yapışkan not yapıştırdı: “Nilüfer’e bedava.” Altına küçük harflerle: “Teyze hariç. Teyze bahşiş verir.”' } }],
   nodes: {
-    d0: { set: 'apartman', mood: 'apartman', bolum: 'Bölüm 4 · Küçük Puntolar', on: ['tuncay', 'hayriye'], lines: [
+    g4soguk: { set: 'avukat_burosu', mood: 'avukat_burosu', soguk: true, lines: [
+      [N, 'Beyaz tahtada bir kare. Karenin içinde yuvarlak içine alınmış bir sayı: yetmiş sekiz.'],
+      [N, 'Bir taksici hesap makinesine üçüncü kez bakıyor. Makine üçüncü kez aynı şeyi söylüyor.'],
+      [N, 'Kırmızı saçlı bir kadın pencereye dönüyor. Arkasındaki kimse ona bakmaya cesaret edemiyor.'],
+      [N, 'Bu sayıdan önce bir sepet kedi maması kapıya gelecek. Sabah sekiz. Feriköy.']],
+      next: 'd0' },
+
+    d0: { set: 'apartman', mood: 'apartman', bolum: 'Bölüm 4 · Küçük Puntolar', on: ['tuncay', 'hayriye'], sure: 12, lines: [
       [N, 'Sabah sekiz. Kapı zili. Senin değil, aşağıdaki. Sonra bir daha. Sonra bir başkası. Biri bütün apartmanın zillerini sırayla çalıyor.'],
       [N, 'Merdiven boşluğundan aşağı bakıyorsun. Tuncay Bey. Elinde hasır bir sepet. Sepette çiçek, bir kutu lokum ve büyük bir paket kedi maması.'],
       [N, 'Kedi maması. Hayriye Teyze’nin kapısının önünde. Adam Muhtar’ı unutmamış. İş adamı dediğin, kediyi bile hedef kitleye ekler.'],
@@ -46,9 +77,9 @@ export const bolum4 = {
       [N, 'Teyze kapının pervazına yaslanmış. Seksen bir yaşında. Cevat Kalfa’dan sonra ikinci müteahhit kapısına geldi. Sen bir kat yukarıdasın.']],
       ipucu: 'Müteahhit en yaşlı kapıdan başladı. Araya girersen o kapı kapanır; beklersen ne konuşulduğunu öğrenirsin.',
       choices: [
-        { t: 'İn: “Teyze, dokuzda bir yere gidiyoruz. Hazırlan.”', to: 'd1', set: 'kapi_mudahale', guven: { komsu: 1 }, toast: 'Teyze Tuncay Bey’in yüzüne kapıyı nazikçe kapattı.' },
-        { t: 'Sessizce bekle; içeride ne konuşulacak, dinle', to: 'd1', set: 'kapi_izle', toast: 'Kapı kapandı. Ama teyzenin kapısı hiçbir zaman tam kapanmaz.' },
-        { t: 'Teyzeyi bırak; önce diğer kapıları sen çal, herkesi topla', to: 'd1', set: 'kapi_topla', guven: { komsu: 1 }, toast: 'Bu sabah iki kişi kapı çalıyor. Biri sepetle, biri boş elle.' }] },
+        { t: 'İn: “Teyze, dokuzda bir yere gidiyoruz. Hazırlan.”', to: 'd1', set: 'kapi_mudahale', guven: { komsu: 1 }, adim: 'd4_puntolar.kapi', toast: 'Teyze Tuncay Bey’in yüzüne kapıyı nazikçe kapattı.' },
+        { t: 'Sessizce bekle; içeride ne konuşulacak, dinle', to: 'd1', set: 'kapi_izle', varsayilan: true, toast: 'Kapı kapandı. Ama teyzenin kapısı hiçbir zaman tam kapanmaz.' },
+        { t: 'Teyzeyi bırak; önce diğer kapıları sen çal, herkesi topla', to: 'd1', set: 'kapi_topla', guven: { komsu: 1 }, adim: 'd4_puntolar.kapi', toast: 'Bu sabah iki kişi kapı çalıyor. Biri sepetle, biri boş elle.' }] },
 
     d1: { set: 'apartman', mood: 'apartman', on: ['gulsen', 'haldun', 'necati?davet_necati'], lines: [
       [N, 'İniyorsun. “Teyze, dokuzda bir yere gidiyoruz” diyorsun. Teyze “Neresi?” diye sormuyor bile. Tuncay Bey’e dönüp “Kızım beni çağırıyor” diyor ve kapıyı nazikçe kapatıyor. Nazik ama kesin.', 'kapi_mudahale'],
@@ -69,6 +100,22 @@ export const bolum4 = {
       [N, 'Merdivende Tuncay Bey’in bıraktığı lokum kutusu duruyor. Kutuda bir kart: “Komşuluk bir ömürdür. T.T.” İki T. Tuncay Tuncer. Adamın adı bile kendini tekrar ediyor.'],
       [N, '2 numaranın öğrencilerinden biri kapıyı açıp “Abla bizi de götürün, biz de kiracıyız” diyor. Gülşen “Siz derse” diyor. Öğrenci “Bugün ders yok, grev” diyor. Gülşen ikna olmuyor.'],
       [N, 'Taksiye kaç kişi sığar? Haldun’un taksisi dört kişilik. Sen, Gülşen, Haldun şoför. Bir yer daha.']],
+      next: 'g4taksi' },
+
+    // Uzun karşılıklı konuşma: kapının önünde ön koltuk kavgası. d1’in kararı buraya taşındı.
+    g4taksi: { set: 'apartman', mood: 'apartman', on: ['gulsen', 'haldun', 'hayriye'],
+      tepki: [{ satir: 5, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme. Ciddiyim.' }, { t: '(sus)', y: 0 }, { t: 'Saat dokuz, hadi!', y: -1, cevap: 'Taksimetre açık değil, acele yok.' }] }], lines: [
+      [N, 'Sokak kapısının önünde sarı bir taksi. Haldun anahtarı parmağında çeviriyor. Gülşen ön kapının koluna çoktan yapışmış.'],
+      ['gulsen', 'Ön koltuk benim. Ben hep önde otururum.'],
+      ['haldun', 'Önde hep sen oturdun, o yüzden geri vitesi hiç öğrenemedin.'],
+      ['gulsen', 'Geri vitesi sen öğrendin ya, iki yıldır geri geri gidiyorsun.'],
+      [N, 'Hayriye Teyze’nin kapısı aralanıyor. Önce Muhtar’ın burnu, sonra bir tabure, sonra teyze.'],
+      ['hayriye', 'Ön koltuk yaşlınındır. Ben seksen bir yaşındayım. Muhtar on dört. Topla, doksan beş.'],
+      ['haldun', 'Teyzem, kedi taksiye binmez. Yönetmelik.'],
+      ['hayriye', 'Hangi yönetmelik? Göster. Sen de sözleşme gibi konuşuyorsun.'],
+      ['gulsen', 'Tabure bagaja sığmaz bu arada. Ben ölçtüm. Geçen ay bavulum sığmadı.'],
+      ['haldun', 'Bavulun sığmadı çünkü içinde fön makinesi vardı. İki tane.'],
+      [N, 'Dördü birden sana bakıyor, Muhtar dahil. Gülşen bir koltuğu kapmış bile. Son koltuğu sen seçeceksin.']],
       ipucu: 'Taksi dört kişilik. Son koltuğa kimi oturttuğun, avukatın masasında kimin sesinin çıkacağını belirler.',
       choices: [
         { t: 'Necati Bey’in kapısını çal: “Abi, sen de gel.”', to: 'd2', set: 'davet_necati', guven: { komsu: 1 }, toast: 'Necati Bey kravatını takarak açtı. Sonra çıkardı.' },
@@ -144,7 +191,7 @@ export const bolum4 = {
       ['gulsen', 'Bir oy. İkimizin tek oyu. Hiç anlaşamadığımız bir konuda tek oyumuz var. Ne komik.']],
       ipucu: 'Bir sır ortaya döküldü. Odadaki havayı ne yaptığın, 4 numaranın oyunun hangi yöne döneceğini etkiler.',
       choices: [
-        { t: 'Gülşen’in yanına git: “İki yıl taşıdınız. Artık taşımayın.”', to: 'd5', set: 'bosanma_destek', guven: { komsu: 1 }, toast: 'Gülşen sana sarıldı. Saçı burnunu gıdıkladı.' },
+        { t: 'Gülşen’in yanına git: “İki yıl taşıdınız. Artık taşımayın.”', to: 'd5', set: 'bosanma_destek', guven: { komsu: 1 }, adim: 'd4_yan.haldun', toast: 'Gülşen sana sarıldı. Saçı burnunu gıdıkladı.' },
         { t: '“Yani dokuzdaki kavgalar tekrar mıydı? Bütün bina iddia oynuyordu!”', to: 'd5', set: 'bosanma_espri', toast: 'Haldun güldü. Sonra Gülşen güldü. İki yıl sonra ilk kez aynı anda.' },
         { t: '“İpek, devam edelim. Sırada kim var?”', to: 'd5', set: 'bosanma_konu', toast: 'İpek başıyla onayladı. Odadaki hava biraz kapandı.' }] },
 
@@ -152,10 +199,41 @@ export const bolum4 = {
       [N, 'Gülşen’e sarılıyorsun. Kırmızı saç burnunu gıdıklıyor. Gülşen kulağına “Ona da söyle bir şey” diyor. Haldun’a dönüyorsun. Haldun “Tamam, tamam” diyor ve gözlüklerini düzeltiyor. Haldun gözlük takmaz.', 'bosanma_destek'],
       [N, 'Haldun gülüyor. Gülşen gülüyor. İpek bile gülüyor. Gülşen “Senin iddian neydi?” diye soruyor. “On bir buçuk” diyorsun. “Hiç barışmazsınız sanıyordum.” “Barışmadık zaten” diyor Gülşen.', 'bosanma_espri'],
       [N, 'İpek başını sallayıp devam ediyor. Odadaki hava kapanıyor ama Gülşen’in gözündeki teşekkürü görüyorsun. Bazen konuyu değiştirmek de bir sarılmadır.', 'bosanma_konu'],
-      [N, 'Öğleden sonra iki. İpek “Belediyeye gidin” demişti. “Kentsel dönüşüm masası. Dosyanıza bakın. Kim ne başvurmuş, ruhsat var mı, şirketin başka dosyası var mı.”'],
+      [N, 'Öğleden sonra üç. İpek “Belediyeye gidin” demişti. “Kentsel dönüşüm masası. Dosyanıza bakın. Kim ne başvurmuş, ruhsat var mı, şirketin başka dosyası var mı.”'],
       [N, 'Şişli Belediyesi. Zemin kat. Bir koridor, sıra numarası makinesi, plastik sandalyeler. Sıra numaran 247. Ekranda 198 yazıyor.'],
       [N, 'Yanındaki sandalyede bir kadın; o da kentsel dönüşümden. Elinde bir dosya, dosyanın üstünde bir el yazısı: “Annemin evi.” Senin dosyan yok. Ama aynı cümle senin de kafanda yazılı.'],
-      [N, 'Kadın sana bakıp gülümsüyor. “İlk kez mi?” diyor. “Ben altıncı gelişim. Her gelişte başka bir belge istiyorlar. Bir keresinde dedemin askerlik belgesini istediler.”'],
+      [N, 'Kadın sana bakıp gülümsüyor. “İlk kez mi?” diyor. “Ben altıncı gelişim. Her gelişte başka bir belge istiyorlar. Bir keresinde dedemin askerlik belgesini istediler.”']],
+      next: 'g4ara' },
+
+    // Mini oyun (ara): sıra beklerken bekleme salonu.
+    g4ara: { set: 'resmi_daire', mood: 'resmi_daire', on: [], lines: [
+      [N, 'Ekranda 201. Önünde kırk altı kişi var. Plastik sandalye seni ikinci dakikada reddediyor.'],
+      [N, 'Kalkıp salonu dolaşıyorsun. Bu binada altıncı kez gelen biri varsa, duvarlar da bir şey biliyordur.']],
+      ipucu: 'Belediyede asıl bilgi masada değil, masaya gelmeden önce okunmayan kâğıtlarda durur. Bir de birinin öfkeyle attığı yerde.',
+      oyun: { tur: 'ara', soru: 'Sıran gelmeden bekleme salonuna bak.', gerek: 2, hak: 3,
+        noktalar: [
+          { yer: 'tabela', ad: 'Yön tabelası', t: 'Tabelanın altına bantlanmış bir kâğıt: “Riskli yapı tespitine itiraz: tebliğden itibaren on beş gün.” Biri “15”in altını üç kere çizmiş.' },
+          { yer: 'saksi', ad: 'Büyük saksı', t: 'Saksının toprağına buruşturulmuş bir broşür gömülmüş. Tuncer Yapı. “Yenibosna Konakları, Teslim 2023.” Biri onu buraya ekmiş.' },
+          { yer: 'bayrak', ad: 'Bayrak', bos: true, t: 'Bayrağın direğinde bir sakız. Kentsel dönüşümden önce de buradaymış belli.' },
+          { yer: 'sira', ad: 'Sıra makinesi', bos: true, t: 'Makineye yaslanıyorsun. Makine sana bir numara daha veriyor: 249. Artık iki sıran var. İkisi de uzak.' },
+          { yer: 'islak', ad: 'Islak zemin levhası', bos: true, t: 'Levhanın altındaki zemin kupkuru. Levha belli ki yıllardır burada. O da dönüşüm bekliyor.' },
+          { yer: 'zemin', ad: 'Parlak zemin', bos: true, t: 'Zeminde kendi yüzünü görüyorsun. Yorgun. Kırk iki sayfa okumuş bir yüz.' }],
+        sonucMetni: { tamam: 'İtiraz notunun fotoğrafını çekiyorsun. Broşürü katlayıp cebine koyuyorsun. Ekranda 236.', eksik: 'Ekranda 236. Salonda yürümekten başka bir şey yapmadın. Sandalye seni yine reddediyor.' } },
+      choices: [
+        { t: 'Bekleme salonunda iki iz buldun.', to: 'g4ara_iyi', sonuc: 'tamam', set: 'g4_itiraz', adim: 'd4_puntolar.belediye' },
+        { t: 'Bekleme salonunda bir şey bulamadın.', to: 'g4ara_kotu', set: 'g4_ara_bos' }] },
+
+    g4ara_iyi: { set: 'resmi_daire', mood: 'resmi_daire', on: [], lines: [
+      [N, 'Yanındaki kadın broşüre bakıyor. “Yenibosna mı?” diyor. “Orada bir tanıdığım var. Hâlâ kirada.” Sonra numarasına dönüyor.'],
+      [N, 'On beş gün. Tespit raporu kaç gün önce geldi? Annenin takviminde o günün kutusu boş kalmıştı.']],
+      next: 'd5b' },
+
+    g4ara_kotu: { set: 'resmi_daire', mood: 'resmi_daire', on: [], lines: [
+      [N, 'Yerine oturuyorsun. Yanındaki kadın sana bir kraker uzatıyor. “İlk gelişte herkes dolaşır” diyor. “Dördüncüde oturursun.”'],
+      [N, 'Kraker tuzlu. Ekrandaki sayılar ağır ağır değişiyor.']],
+      next: 'd5b' },
+
+    d5b: { set: 'resmi_daire', mood: 'resmi_daire', on: [], lines: [
       [N, 'Ekranda 247 yanıyor. Bir buçuk saat sonra. Masa yedi. Masada bir memur: orta yaşlı, gözlüklü, yorgun. Masasında bir saksı kaktüs. Kaktüs de yorgun.'],
       [N, 'Memur bilgisayara bakıyor. “Nilüfer Apartmanı. Feriköy. Riskli yapı tespiti yapılmış. Tespiti yapan lisanslı kuruluş… başvuru Tuncer Yapı adına yapılmış, ücretini de onlar ödemiş.”'],
       [N, 'Memur bunu olağan bir şey gibi söylüyor. Olağan. Müteahhitler tespiti hep kendileri yaptırır. Yasal. Ama yine de tuhaf. Binanın hastalık raporunu, binayı almak isteyen doktor yazmış.'],
@@ -178,7 +256,42 @@ export const bolum4 = {
       [N, 'Memur ekranı sana çeviriyor. Kat malikleri. 1 Necati Abacı. 2 Doğan Ersoy. 3 Hayriye Hacıoğlu. 4 Haldun Kaya, Gülşen Yılmaz. 5 sen ve Tülay. 6 Tuncer Yapı. 7… Hayriye Hacıoğlu.', 'belediye_tapu'],
       [N, 'Yedi numara. Çatı katı. Baran’ın evi. Sahibi Hayriye Teyze. Seksen bir yaşında kadının iki dairesi var. Yani iki oyu. Yani beşinci imza onun elinde. Hatta beşinci ve altıncı.', 'belediye_tapu'],
       [N, 'İlk gece bahçede “Oylarım” demişti. Ağzından kaçmıştı. Kaçmamış. Söylemiş.', 'hayriye_oy_sor'],
-      [N, 'Kapıda Tuncay Bey “iki daire” demişti teyzeye. O biliyor. Tabii ki biliyor. Tapuyu ilk o okur.', 'kapi_izle'],
+      [N, 'Kapıda Tuncay Bey “iki daire” demişti teyzeye. O biliyor. Tabii ki biliyor. Tapuyu ilk o okur.', 'kapi_izle']],
+      next: 'g4sohbet' },
+
+    // Mini oyun (sohbet): dönüş otobüsünde Baran yazıyor.
+    g4sohbet: { set: 'sokak', mood: 'sokak', on: [], lines: [
+      [N, 'Dönüş otobüsü Şişli’den Feriköy’e sürünüyor. Telefonun titriyor. Baran. Sabahtan beri ilk kez.']],
+      ipucu: 'Baran bir şey söylemek üzere ama söylemiyor. Ona kapıyı nasıl araladığın, akşam o kapıdan geçip geçmeyeceğini belirler.',
+      oyun: { tur: 'sohbet', kim: 'baran', soru: 'Baran yazıyor.', akis: [
+        ['baran', 'bu sabah poğaça yoktu biliyorum'],
+        ['baran', 'fırın bozulmadı. ben bozuldum biraz'],
+        { secenek: [
+          { t: 'Poğaça değil dert. Sen iyi misin?', y: 1, cevap: [['baran', 'iyiyim. yani iyi sayılırım. merdiven kadar iyi']] },
+          { t: 'Yetmiş sekiz metrekare öğrendik bugün. Sen?', y: 0, cevap: [['baran', 'yetmiş sekiz mi. o kadar mı küçülttü']] },
+          { t: 'Poğaçasız sabah olmaz Baran. Ceza yazıyorum.', y: 0, cevap: [['baran', 'cezayı akşam öderim. iki poğaça']] }] },
+        ['baran', 'akşam sana bir şey söyleyeceğim. ya da söylemeyeceğim. bilmiyorum'],
+        { secenek: [
+          { t: 'Söyle. Ne olursa. Kapım açık.', y: 1, sonuc: 'bekle', cevap: [['baran', 'tamam. akşam. zil uzun çalarsa benim']] },
+          { t: 'Bugün yeterince sır duydum Baran.', y: -1, sonuc: 'kapali', cevap: [['baran', 'haklısın. boş ver']] }] }],
+        sonucMetni: { bekle: 'Baran bir poğaça emojisi atıyor. Sonra siliyor. Sonra yine atıyor.', kapali: 'Baran “çevrimiçi”. Sonra değil.' } },
+      choices: [
+        { t: 'Baran’a kapının açık olduğunu yazdın.', to: 'g4sohbet_iyi', sonuc: 'bekle', set: 'g4_baran_bekle', guven: { baran: +1 }, adim: 'd4_yan.baran' },
+        { t: 'Baran’a kapıyı araladın ama açmadın.', to: 'g4sohbet_kotu', set: 'g4_baran_kapali' }] },
+
+    g4sohbet_iyi: { set: 'sokak', mood: 'sokak', on: [], lines: [
+      [N, 'Telefonu cebine koyuyorsun. Otobüs Feriköy’e dönüyor. Bir şey söyleyecek. Ya da söylemeyecek.'],
+      [N, 'Camda Şişli’nin vinçleri geçiyor. Birinin kolunda bir tabela: Tuncer Yapı.']],
+      next: 'd6b' },
+
+    g4sohbet_kotu: { set: 'sokak', mood: 'sokak', on: [], lines: [
+      [N, 'Telefonu cebine koyuyorsun. “Boş ver” yazdı. Bu binada kimse bir şeyi boş vermez, yalnızca erteler.'],
+      [N, 'Camda Şişli’nin vinçleri geçiyor. Birinin kolunda bir tabela: Tuncer Yapı.']],
+      next: 'd6b' },
+
+    d6b: { set: 'apartman', mood: 'apartman', on: ['gulsen', 'haldun', 'hayriye'], lines: [
+      [N, 'Telefonunda belediyedeki kâğıdın fotoğrafı: on beş gün. Tespit raporu bu binaya kimse okumadan girdi. İtiraz süresi de kimse okumadan geçiyor olabilir.', 'g4_itiraz'],
+      [N, 'Belediyede bir buçuk saat bekledin ve tek bir soru sorabildin. Gerisini bu merdivende bulacaksın.', 'g4_ara_bos'],
       [N, 'Akşam altı. Apartmana dönüyorsun. Merdivende Gülşen, Haldun ve teyze seni bekliyor. Haldun taksiyi kapının önüne park etmiş, dörtlüleri yanıyor.'],
       [N, 'Elinde İpek’in tahtasının fotoğrafı. Kare, kırmızı alan, yetmiş sekiz. Bir de madde yedi, on dört, on beş. Bunu bu binaya nasıl anlatacaksın?'],
       [N, 'Grupta dokuz kişi. Gruba atarsan herkes aynı anda görür. Doğan Bey Antalya’dan büyük harflerle bağırır. Ablan iki sütun yapar. Necati Bey okur ve susar.'],
@@ -202,7 +315,36 @@ export const bolum4 = {
       [N, 'Yirmi dakika sonra Tuncay Bey 6 numarada. Sen, Gülşen, Haldun ve teyze. Numune dairenin beyaz salonunda, VR koltuğunun etrafında. Tuncay Bey ayakta, sen ayakta.', 'hile_tuncay'],
       [N, 'Ona tahtanın fotoğrafını gösteriyorsun. Bakıyor. Uzun bakıyor. Sonra gülüyor; gecikmeli değil, hazırlıklı bir gülüş.', 'hile_tuncay'],
       ['tuncay', 'Ah! Bu mu? Matbaa hatası. Avukatlarımız eski bir şablon kullanmış. Brüt yazmışlar, net olacaktı tabii. Aynı metrekare dedim, aynı metrekare. Net.'],
-      [N, 'Matbaa hatası. Kırk iki sayfalık bir sözleşmede, en önemli maddede, matbaa hatası.'],
+      [N, 'Matbaa hatası. Kırk iki sayfalık bir sözleşmede, en önemli maddede, matbaa hatası.']],
+      next: 'g4kanit' },
+
+    // Mini oyun (kanıt): “matbaa hatası”na karşı bir madde göster.
+    g4kanit: { set: 'apartman', mood: 'gergin', on: ['tuncay', 'gulsen', 'haldun', 'hayriye', 'necati'], lines: [
+      [N, 'Herkes susuyor. Gülşen’in ayağı yere vurmayı bırakıyor. Tuncay Bey’in gülümsemesi yerinde, bekliyor.'],
+      ['haldun', 'Göster şuna bir şey. Ben taksimetreyle kandırılmam, bu adam matbaayla kandırıyor.']],
+      ipucu: 'Bir matbaa harf karıştırır, açıklama yazmaz. Bir de tek maddede kalır, sözleşmenin her yerine yayılmaz.',
+      oyun: { tur: 'kanit', kim: 'tuncay', soru: 'Tuncay Bey’e ne gösteriyorsun?', esyalar: [
+        { id: 'brut', delil: 'brut', sonuc: 'dogru', tepki: '“Brüt doksan beş, ortak alan payı dahil” diye okuyorsun. “Matbaa ‘dahil’ diye açıklama da mı yazar?” Tuncay Bey’in gülümsemesi bir milim kayıyor.' },
+        { id: 'ruhsat', delil: 'ruhsat', sonuc: 'dogru', tepki: '“On dördüncü madde de mi matbaa? Süre ruhsattan başlıyor, ruhsatın tarihi yok.” Necati Bey yere bakmayı bırakıyor.' },
+        { id: 'kart', ad: 'Lokum kutusundaki kart', t: '“Komşuluk bir ömürdür. T.T.” Sabah merdivende buldun.', sonuc: 'komik', tepki: 'Kartı uzatıyorsun. Tuncay Bey okuyor. “Bunu ben yazdım, doğru” diyor. “Bunda matbaa hatası yok.” Haldun elini alnına vuruyor.' },
+        { id: 'kagit', ad: 'Gülşen’in kâğıdı', t: 'Büroda yazdığı “30 ay” ve “48 ay”. Arasında bir kalp ya da bir çarpı.', sonuc: 'yanlis', tepki: 'Tuncay Bey kâğıda bakıyor. “Bu Gülşen Hanım’ın el yazısı. Bunu matbaa basmadı.” Gülşen kâğıdı elinden kapıyor.' }],
+        sonucMetni: { dogru: 'Sahanlıkta kimse gülmüyor. Matbaa hatası bir maddeden fazlaya yayılınca adı değişiyor.', yanlis: 'Tuncay Bey kâğıdı nazikçe geri veriyor. “Görüyorsunuz, hepimiz yanılırız.”', komik: 'Tuncay Bey kartı cebine koyuyor. “Hatıra” diyor. Muhtar ona tıslıyor.' } },
+      choices: [
+        { t: 'Matbaa hatasını iki maddeyle çürüttün.', to: 'g4kanit_iyi', sonuc: 'dogru', set: 'g4_matbaa_coktu', guven: { komsu: +1 }, adim: 'd4_puntolar.matbaa' },
+        { t: 'Matbaa hatası ayakta kaldı.', to: 'g4kanit_kotu', set: 'g4_matbaa_gecti' }] },
+
+    g4kanit_iyi: { set: 'apartman', mood: 'gergin', on: ['tuncay', 'gulsen', 'haldun', 'hayriye', 'necati'], lines: [
+      ['hayriye', 'Cevat da matbaa demişti. Yetmiş birde. Matbaa Cevat’ın eniştesiydi.'],
+      ['tuncay', 'Tamam, tamam. İki matbaa hatası. Düzeltiriz.'],
+      [N, 'Gülşen’in ayağı yeniden tempo tutmaya başlıyor. Bu sefer daha hızlı.']],
+      next: 'd7b' },
+
+    g4kanit_kotu: { set: 'apartman', mood: 'gergin', on: ['tuncay', 'gulsen', 'haldun', 'hayriye', 'necati'], lines: [
+      ['tuncay', 'Görüyorsunuz. Herkes yanılabilir. Ben de, matbaa da.'],
+      [N, 'Haldun hesap makinesini cebine koyuyor. Bir şey söyleyecek gibi oluyor, söylemiyor.']],
+      next: 'd7b' },
+
+    d7b: { set: 'apartman', mood: 'gergin', on: ['tuncay', 'gulsen', 'haldun', 'hayriye', 'necati'], lines: [
       ['tuncay', 'Ruhsat konusu da öyle. Biz ruhsatı altı ayda alırız. Bizim belediyede tanıdıklarımız var. Sorun değil. Yazarız.'],
       [N, 'Belediyede tanıdıklarımız var. Bu cümle bir güvence değil. Bu cümle bir itiraf.'],
       [N, 'Memur Bahçelievler demişti. Ruhsat iptali. Dava. Tuncay Bey’in tanıdıkları orada nerdeydi?', 'belediye_bahce'],
@@ -214,8 +356,8 @@ export const bolum4 = {
       ipucu: 'Müteahhit söz veriyor. Bir sözü nasıl kabul ettiğin, o sözün kâğıda geçip geçmeyeceğini belirler.',
       choices: [
         { t: '“Tamam. Versiyon beşi bekleriz.” El sıkış', to: 'd8', set: 'soz_sozlu', toast: 'Tuncay Bey’in eli sıcak. Bir saniye fazla tuttu.' },
-        { t: '“Sözlü değil. Yarın sabah İpek’in masasına yazılı.”', to: 'd8', set: 'soz_yazili', guven: { komsu: 1 }, toast: 'Tuncay Bey: “Tabii, tabii.” İki kere.' },
-        { t: '“Yirmi üçüncü sayfa nerede Tuncay Bey?”', to: 'd8', set: 'soz_sayfa23', guven: { komsu: 1 }, toast: 'Sahanlıkta ışık söndü. Kimse düğmeye basmadı.' }] },
+        { t: '“Sözlü değil. Yarın sabah İpek’in masasına yazılı.”', to: 'd8', set: 'soz_yazili', guven: { komsu: 1 }, adim: 'd4_puntolar.soz', toast: 'Tuncay Bey: “Tabii, tabii.” İki kere.' },
+        { t: '“Yirmi üçüncü sayfa nerede Tuncay Bey?”', to: 'd8', set: 'soz_sayfa23', guven: { komsu: 1 }, adim: 'd4_puntolar.soz', toast: 'Sahanlıkta ışık söndü. Kimse düğmeye basmadı.' }] },
 
     d8: { set: 'ev', mood: 'gece', on: ['tuncay'], lines: [
       [N, 'El sıkışıyorsunuz. Tuncay Bey’in eli sıcak. Bir saniye fazla tutuyor. Gülşen arkandan “Sözlü söz uçar” diye fısıldıyor. Haldun “Taksi gibi” diyor. Kimse gülmüyor.', 'soz_sozlu'],
@@ -224,6 +366,8 @@ export const bolum4 = {
       ['tuncay', 'Sayfa yirmi üç… Fotokopide atlanmış olmalı. Yarın getiririm. Standart bir sayfa. Cayma koşulları. Herkeste olur.', 'soz_sayfa23'],
       [N, 'Gece on bir. Herkes evine dağıldı. Kapın çalıyor. Kısa, kibar iki vuruş. Baran değil; Baran’ın zili uzun ve utangaç. Bu vuruş başka.'],
       [N, 'Kapıyı açıyorsun. Tuncay Bey. Yalnız. Ceketini çıkarmış, kravatını gevşetmiş. Elinde hiçbir şey yok. İlk kez elinde ne sepet ne baklava var.'],
+      [N, 'Az önce matbaa hatası iki maddede birden çökmüştü. Herkesin önünde. Şimdi gece, kimsenin önünde değil.', 'g4_matbaa_coktu'],
+      [N, 'Az önce matbaa hatası ayakta kalmıştı. Ama yine de kapına geldi. Demek ki o da emin değil.', 'g4_matbaa_gecti'],
       ['tuncay', 'Rahatsız etmiyorum değil mi? Sen gece çalışıyorsun, biliyorum. Altyazı. Güzel iş. Sabırlı iş.'],
       [N, 'Altyazı. Bunu nereden biliyor? Herkes her şeyi biliyor. Bu bina bir WhatsApp grubu gibi; mesajlar silinse bile herkes okumuş.'],
       ['tuncay', 'Sen bu binanın sesi oldun. Herkes seni dinliyor. Teyze bile. Bu çok değerli bir şey. Ben değerli şeylere değer veririm.'],
@@ -237,8 +381,8 @@ export const bolum4 = {
       [N, 'Telefon cebinde. Kayıt tuşu bir dokunuş uzakta.']],
       ipucu: 'Müteahhit gece yarısı kapında, eli boş, teklifi dolu. Ne yaptığın, onun seni rakip mi ortak mı göreceğini belirler.',
       choices: [
-        { t: '“Güneye bakan daire herkesin. Ben satılık değilim.”', to: 'd9', set: 'rusvet_ret', guven: { komsu: 1 }, toast: 'Tuncay Bey başını salladı. “Anneni çekmişsin” dedi. Yine.' },
-        { t: 'Telefonu cebinde kayda al, “Düşüneyim” de', to: 'd9', set: 'rusvet_kayit', toast: 'Kırmızı nokta cebinde yanıyor. Tuncay Bey her kelimeyi tekrar etti.' },
+        { t: '“Güneye bakan daire herkesin. Ben satılık değilim.”', to: 'd9', set: 'rusvet_ret', guven: { komsu: 1 }, adim: 'd4_puntolar.rusvet', toast: 'Tuncay Bey başını salladı. “Anneni çekmişsin” dedi. Yine.' },
+        { t: 'Telefonu cebinde kayda al, “Düşüneyim” de', to: 'd9', set: 'rusvet_kayit', adim: 'd4_puntolar.rusvet', toast: 'Kırmızı nokta cebinde yanıyor. Tuncay Bey her kelimeyi tekrar etti.' },
         { t: 'Hiçbir şey söyleme; kapıyı yüzüne kapat', to: 'd9', set: 'rusvet_kapi', toast: 'Kapının arkasında bir süre ses yok. Sonra ayak sesleri. 6 numaranın kapısı.' }] },
 
     d9: { tel: { ad: 'Tülay', tur: 'dm' }, set: 'ev', mood: 'gece', on: [], lines: [
@@ -258,8 +402,8 @@ export const bolum4 = {
       [N, 'Ablanın sesinde bir gülüş var, ama ağlamaya çok yakın bir gülüş. Elinde İpek’in tahtasının fotoğrafı var. Yetmiş sekiz. Kırmızı alan. Ablan bunları bilmiyor.']],
       ipucu: 'Ablanın pazartesiye kadar zamanı var. Bu gece ona ne verdiğin, noterde onun yanında mı karşısında mı duracağını belirler.',
       choices: [
-        { t: 'Ona her şeyi anlat: yetmiş sekiz, kırmızı alan, yirmi üçüncü sayfa', to: 'd10', set: 'abla_hile_anlat', guven: { tulay: 1 }, toast: 'Ablan sustu. Sonra: “Bana tabloyu at.”' },
-        { t: '“Abla, pazartesi noterde ben de olacağım. Ne olursa olsun.”', to: 'd10', set: 'abla_noter_dur', guven: { tulay: 1 }, toast: 'Ablan: “Gel. Ama karışma.”' },
+        { t: 'Ona her şeyi anlat: yetmiş sekiz, kırmızı alan, yirmi üçüncü sayfa', to: 'd10', set: 'abla_hile_anlat', guven: { tulay: 1 }, adim: 'd4_yan.abla', toast: 'Ablan sustu. Sonra: “Bana tabloyu at.”' },
+        { t: '“Abla, pazartesi noterde ben de olacağım. Ne olursa olsun.”', to: 'd10', set: 'abla_noter_dur', guven: { tulay: 1 }, adim: 'd4_yan.abla', toast: 'Ablan: “Gel. Ama karışma.”' },
         { t: '“Sat o zaman. Ben de kendi hesabımı yaparım.” Kapat', to: 'd10', set: 'abla_kapat', guven: { tulay: -1 }, toast: 'Hat kapandı. Sonra ablan geri aradı. Açmadın.' }] },
 
     d10: { tel: { ad: 'Nilüfer Apt. Kat Malikleri', tur: 'grup' }, set: 'ev', mood: 'gece', son: true, on: [], lines: [
@@ -280,7 +424,9 @@ export const bolum4 = {
       [N, 'İlk gece sokakta, çöp konteynerinin arkasında duymuştun: “Annen olsa bu inadını görmek istemezdi.” Bir müteahhit, bir kiracıya. Bir baba, bir oğula.', 'dinle_gizli'],
       [N, 'Gülşen: “NE????” Doğan Bey: “KİM BARAN ARKADAŞLAR.” Haldun: “Ulan.” Hayriye Teyze sesli mesaj atmıyor. Hayriye Teyze hiçbir şey atmıyor.'],
       [N, 'Tavandan ses. Baran evde değil, işte olmalı. Ama tavandan ses geliyor. Biri çatı katında hızlı hızlı yürüyor. Bir aşağı, bir yukarı.'],
-      [N, 'Sonra çatı katının kapısı. Sonra merdiven. Ayak sesleri iniyor. Hızlı. Senin kapının önünden geçiyor. Durmuyor. Aşağı iniyor. Sokak kapısı çarpıyor.']],
+      [N, 'Sonra çatı katının kapısı. Sonra merdiven. Ayak sesleri iniyor. Hızlı. Senin kapının önünden geçiyor. Durmuyor. Aşağı iniyor. Sokak kapısı çarpıyor.'],
+      [N, 'Öğleden sonra yazmıştı: “Zil uzun çalarsa benim.” Zil hiç çalmadı.', 'g4_baran_bekle'],
+      [N, 'Öğleden sonra “boş ver” yazmıştı. Boş vermemiş. Sadece söylememiş.', 'g4_baran_kapali']],
       gelecek: 'Baran gece yarısı binadan çıktı ve geri dönmedi. Sabah kapı kolunda poğaça yok. Ama Hayriye Teyze’nin kapısı ilk kez, tamamen kapalı.' }
   }
 };
