@@ -7,12 +7,16 @@ import { sesliMi } from '../src/audio/sesli.js';
 
 test('sesli bölüm dizini manifestlerden üretilenle aynı (node scripts/sesli-dizin.mjs)', () => {
   assert.deepEqual(SESLI, sesliDizin());
-  assert.ok(Object.keys(SESLI).length >= 14, 'en az 14 hikâyenin 1. bölümü seslendirildi');
+  // Sesli bölüm sayısı için sabit alt sınır yok: hikâyeler yeniden yazıldıkça eski ses kayıtları metne uymaz ve o bölüm
+  // dizinden düşer (yeni ses ancak kullanıcı ElevenLabs'a onay verince üretilir). Dizin her zaman gerçek kapsamla aynı olmalı (üstteki satır).
 });
 
 test('sesliMi: seslendirilmiş bölüm true, diğerleri false', () => {
-  assert.equal(sesliMi('yali', 0), true);
-  assert.equal(sesliMi('yali', 5), false);
+  const ilk = Object.keys(SESLI)[0];
+  if (ilk) {
+    const bol = Number(Object.keys(SESLI[ilk])[0] ?? 0);
+    assert.equal(sesliMi(ilk, bol), true);
+    assert.equal(sesliMi({ id: ilk }, bol), true);
+  }
   assert.equal(sesliMi('yok', 0), false);
-  assert.equal(sesliMi({ id: 'masa' }, 0), true);
 });
