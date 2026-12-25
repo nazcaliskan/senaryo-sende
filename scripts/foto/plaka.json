@@ -406,6 +406,72 @@
      "boy": 1.2
     }
    ]
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "comfy_cafe",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 315
+  },
+  "gece": {
+   "hdriPlaka": {
+    "ad": "comfy_cafe",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 315,
+   "hdriRenk": [
+    0.62,
+    0.66,
+    0.85
+   ],
+   "pozEk": -0.7
+  },
+  "safak": {
+   "hdriPlaka": {
+    "ad": "comfy_cafe",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 315,
+   "hdriRenk": [
+    1.08,
+    0.88,
+    0.72
+   ]
+  },
+  "gergin": {
+   "hdriPlaka": {
+    "ad": "comfy_cafe",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 315,
+   "hdriDoygun": 0.72,
+   "hdriRenk": [
+    0.92,
+    0.93,
+    1.0
+   ],
+   "pozEk": -0.3
+  },
+  "bahce": {
+   "hdriPlaka": {
+    "ad": "comfy_cafe",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 315
+  },
+  "disko": {
+   "hdriPlaka": {
+    "ad": "comfy_cafe",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 315,
+   "hdriRenk": [
+    1.1,
+    0.72,
+    1.0
+   ],
+   "pozEk": -0.4
   }
  },
  "apartman": {
@@ -502,6 +568,67 @@
      "boy": 0.12
     }
    ]
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "photo_studio_london_hall",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180
+  },
+  "gece": {
+   "hdriPlaka": {
+    "ad": "lythwood_lounge",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45
+  },
+  "gergin": {
+   "hdriPlaka": {
+    "ad": "photo_studio_london_hall",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180,
+   "hdriDoygun": 0.72,
+   "hdriRenk": [
+    0.92,
+    0.93,
+    1.0
+   ],
+   "pozEk": -0.3
+  },
+  "safak": {
+   "hdriPlaka": {
+    "ad": "photo_studio_london_hall",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180,
+   "hdriRenk": [
+    1.08,
+    0.88,
+    0.72
+   ]
+  },
+  "bahce": {
+   "hdriPlaka": {
+    "ad": "photo_studio_london_hall",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180
+  },
+  "yagmur": {
+   "hdriPlaka": {
+    "ad": "photo_studio_london_hall",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180,
+   "hdriRenk": [
+    0.75,
+    0.8,
+    0.9
+   ],
+   "pozEk": -0.4,
+   "hdriDoygun": 0.8
   }
  },
  "sokak": {
@@ -697,6 +824,91 @@
      "boy": 0.3
     }
    ]
+  },
+  "gergin": {
+   "hdriPlaka": {
+    "ad": "castle_zavelstein_cellar",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45,
+   "hdriDoygun": 0.72,
+   "hdriRenk": [
+    0.92,
+    0.93,
+    1.0
+   ],
+   "pozEk": -0.3
+  },
+  "gece": {
+   "hdriPlaka": {
+    "ad": "castle_zavelstein_cellar",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45,
+   "hdriRenk": [
+    0.62,
+    0.66,
+    0.85
+   ],
+   "pozEk": -0.7
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "castle_zavelstein_cellar",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45
+  },
+  "yangin": {
+   "hdriPlaka": {
+    "ad": "castle_zavelstein_cellar",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45,
+   "hdriRenk": [
+    1.15,
+    0.8,
+    0.6
+   ]
+  },
+  "yagmur": {
+   "hdriPlaka": {
+    "ad": "castle_zavelstein_cellar",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45,
+   "hdriRenk": [
+    0.75,
+    0.8,
+    0.9
+   ],
+   "pozEk": -0.4,
+   "hdriDoygun": 0.8
+  },
+  "sualti": {
+   "hdriPlaka": {
+    "ad": "castle_zavelstein_cellar",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45,
+   "hdriRenk": [
+    0.6,
+    0.85,
+    1.0
+   ]
+  },
+  "disko": {
+   "hdriPlaka": {
+    "ad": "castle_zavelstein_cellar",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45,
+   "hdriRenk": [
+    1.1,
+    0.72,
+    1.0
+   ],
+   "pozEk": -0.4
   }
  },
  "gazino_ust": {
@@ -734,6 +946,40 @@
      "boy": 0.3
     }
    ]
+  },
+  "gergin": {
+   "hdriPlaka": {
+    "ad": "music_hall_02",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 225,
+   "hdriDoygun": 0.72,
+   "hdriRenk": [
+    0.92,
+    0.93,
+    1.0
+   ],
+   "pozEk": -0.3
+  },
+  "gece": {
+   "hdriPlaka": {
+    "ad": "music_hall_02",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 225,
+   "hdriRenk": [
+    0.62,
+    0.66,
+    0.85
+   ],
+   "pozEk": -0.7
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "music_hall_02",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 225
   }
  },
  "gazino": {
@@ -748,6 +994,65 @@
     16,
     16,
     6
+   ]
+  },
+  "gergin": {
+   "hdriPlaka": {
+    "ad": "colorful_studio",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 90,
+   "hdriDoygun": 0.72,
+   "hdriRenk": [
+    0.92,
+    0.93,
+    1.0
+   ],
+   "pozEk": -0.3
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "colorful_studio",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 90
+  },
+  "gece": {
+   "hdriPlaka": {
+    "ad": "colorful_studio",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 90,
+   "hdriRenk": [
+    0.62,
+    0.66,
+    0.85
+   ],
+   "pozEk": -0.7
+  },
+  "disko": {
+   "hdriPlaka": {
+    "ad": "colorful_studio",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 90,
+   "hdriRenk": [
+    1.1,
+    0.72,
+    1.0
+   ],
+   "pozEk": -0.4
+  },
+  "safak": {
+   "hdriPlaka": {
+    "ad": "colorful_studio",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 90,
+   "hdriRenk": [
+    1.08,
+    0.88,
+    0.72
    ]
   }
  },
@@ -798,6 +1103,97 @@
      "boy": 0.35
     }
    ]
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "killesberg_park",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180
+  },
+  "gece": {
+   "hdriPlaka": {
+    "ad": "killesberg_park",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180,
+   "hdriRenk": [
+    0.62,
+    0.66,
+    0.85
+   ],
+   "pozEk": -0.7
+  },
+  "safak": {
+   "hdriPlaka": {
+    "ad": "killesberg_park",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180,
+   "hdriRenk": [
+    1.08,
+    0.88,
+    0.72
+   ]
+  },
+  "yali": {
+   "hdriPlaka": {
+    "ad": "killesberg_park",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180
+  },
+  "sihir": {
+   "hdriPlaka": {
+    "ad": "killesberg_park",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180,
+   "hdriRenk": [
+    0.85,
+    0.75,
+    1.1
+   ],
+   "pozEk": -0.3
+  },
+  "yangin": {
+   "hdriPlaka": {
+    "ad": "killesberg_park",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180,
+   "hdriRenk": [
+    1.15,
+    0.8,
+    0.6
+   ]
+  },
+  "gergin": {
+   "hdriPlaka": {
+    "ad": "killesberg_park",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180,
+   "hdriDoygun": 0.72,
+   "hdriRenk": [
+    0.92,
+    0.93,
+    1.0
+   ],
+   "pozEk": -0.3
+  },
+  "disko": {
+   "hdriPlaka": {
+    "ad": "killesberg_park",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180,
+   "hdriRenk": [
+    1.1,
+    0.72,
+    1.0
+   ],
+   "pozEk": -0.4
   }
  },
  "ev": {
@@ -824,6 +1220,39 @@
      "boy": 0.12
     }
    ]
+  },
+  "gece": {
+   "hdriPlaka": {
+    "ad": "lythwood_lounge",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 0
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "brown_photostudio_04",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 90
+  },
+  "safak": {
+   "hdriPlaka": {
+    "ad": "brown_photostudio_04",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 90,
+   "hdriRenk": [
+    1.08,
+    0.88,
+    0.72
+   ]
+  },
+  "bahce": {
+   "hdriPlaka": {
+    "ad": "brown_photostudio_04",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 90
   }
  },
  "ofis": {
@@ -840,6 +1269,54 @@
      "boy": 1.6
     }
    ]
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "poly_haven_studio",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45
+  },
+  "gece": {
+   "hdriPlaka": {
+    "ad": "poly_haven_studio",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45,
+   "hdriRenk": [
+    0.62,
+    0.66,
+    0.85
+   ],
+   "pozEk": -0.7
+  },
+  "gergin": {
+   "hdriPlaka": {
+    "ad": "poly_haven_studio",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45,
+   "hdriDoygun": 0.72,
+   "hdriRenk": [
+    0.92,
+    0.93,
+    1.0
+   ],
+   "pozEk": -0.3
+  },
+  "yagmur": {
+   "hdriPlaka": {
+    "ad": "poly_haven_studio",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45,
+   "hdriRenk": [
+    0.75,
+    0.8,
+    0.9
+   ],
+   "pozEk": -0.4,
+   "hdriDoygun": 0.8
   }
  },
  "resmi_daire": {
@@ -902,6 +1379,112 @@
      "boy": 0.5
     }
    ]
+  },
+  "gece": {
+   "hdriPlaka": {
+    "ad": "simons_town_harbour",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180,
+   "pozEk": -1.4,
+   "hdriRenk": [
+    0.45,
+    0.55,
+    0.85
+   ],
+   "hdriDoygun": 0.7
+  },
+  "safak": {
+   "hdriPlaka": {
+    "ad": "simons_town_harbour",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180,
+   "hdriRenk": [
+    1.08,
+    0.88,
+    0.72
+   ]
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "simons_town_harbour",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180
+  },
+  "bahce": {
+   "hdriPlaka": {
+    "ad": "simons_town_harbour",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180
+  },
+  "yagmur": {
+   "hdriPlaka": {
+    "ad": "simons_town_harbour",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180,
+   "hdriRenk": [
+    0.75,
+    0.8,
+    0.9
+   ],
+   "pozEk": -0.4,
+   "hdriDoygun": 0.8
+  },
+  "gergin": {
+   "hdriPlaka": {
+    "ad": "simons_town_harbour",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180,
+   "hdriDoygun": 0.72,
+   "hdriRenk": [
+    0.92,
+    0.93,
+    1.0
+   ],
+   "pozEk": -0.3
+  },
+  "yangin": {
+   "hdriPlaka": {
+    "ad": "simons_town_harbour",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180,
+   "hdriRenk": [
+    1.15,
+    0.8,
+    0.6
+   ]
+  },
+  "sihir": {
+   "hdriPlaka": {
+    "ad": "simons_town_harbour",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180,
+   "hdriRenk": [
+    0.85,
+    0.75,
+    1.1
+   ],
+   "pozEk": -0.3
+  },
+  "disko": {
+   "hdriPlaka": {
+    "ad": "simons_town_harbour",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180,
+   "hdriRenk": [
+    1.1,
+    0.72,
+    1.0
+   ],
+   "pozEk": -0.4
   }
  },
  "yali": {
@@ -927,6 +1510,78 @@
      "don": 0,
      "boy": 0.32
     }
+   ]
+  },
+  "gece": {
+   "hdriPlaka": {
+    "ad": "combination_room",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45,
+   "hdriRenk": [
+    0.62,
+    0.66,
+    0.85
+   ],
+   "pozEk": -0.7
+  },
+  "gergin": {
+   "hdriPlaka": {
+    "ad": "combination_room",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45,
+   "hdriDoygun": 0.72,
+   "hdriRenk": [
+    0.92,
+    0.93,
+    1.0
+   ],
+   "pozEk": -0.3
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "combination_room",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45
+  },
+  "safak": {
+   "hdriPlaka": {
+    "ad": "combination_room",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45,
+   "hdriRenk": [
+    1.08,
+    0.88,
+    0.72
+   ]
+  },
+  "yagmur": {
+   "hdriPlaka": {
+    "ad": "combination_room",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45,
+   "hdriRenk": [
+    0.75,
+    0.8,
+    0.9
+   ],
+   "pozEk": -0.4,
+   "hdriDoygun": 0.8
+  },
+  "yangin": {
+   "hdriPlaka": {
+    "ad": "combination_room",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45,
+   "hdriRenk": [
+    1.15,
+    0.8,
+    0.6
    ]
   }
  },
@@ -954,6 +1609,59 @@
      "boy": 1.5
     }
    ]
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "hospital_room_2",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135
+  },
+  "gece": {
+   "hdriPlaka": {
+    "ad": "hospital_room_2",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135,
+   "hdriRenk": [
+    0.62,
+    0.66,
+    0.85
+   ],
+   "pozEk": -0.7
+  },
+  "safak": {
+   "hdriPlaka": {
+    "ad": "hospital_room_2",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135,
+   "hdriRenk": [
+    1.08,
+    0.88,
+    0.72
+   ]
+  },
+  "bahce": {
+   "hdriPlaka": {
+    "ad": "hospital_room_2",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135
+  },
+  "gergin": {
+   "hdriPlaka": {
+    "ad": "hospital_room_2",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135,
+   "hdriDoygun": 0.72,
+   "hdriRenk": [
+    0.92,
+    0.93,
+    1.0
+   ],
+   "pozEk": -0.3
   }
  },
  "avukat_burosu": {
@@ -979,6 +1687,71 @@
      "don": 0,
      "boy": 0.12
     }
+   ]
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "photo_studio_loft_hall",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135
+  },
+  "gergin": {
+   "hdriPlaka": {
+    "ad": "photo_studio_loft_hall",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135,
+   "hdriDoygun": 0.72,
+   "hdriRenk": [
+    0.92,
+    0.93,
+    1.0
+   ],
+   "pozEk": -0.3
+  },
+  "gece": {
+   "hdriPlaka": {
+    "ad": "photo_studio_loft_hall",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135,
+   "hdriRenk": [
+    0.62,
+    0.66,
+    0.85
+   ],
+   "pozEk": -0.7
+  },
+  "bahce": {
+   "hdriPlaka": {
+    "ad": "photo_studio_loft_hall",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135
+  },
+  "yangin": {
+   "hdriPlaka": {
+    "ad": "photo_studio_loft_hall",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135,
+   "hdriRenk": [
+    1.15,
+    0.8,
+    0.6
+   ]
+  },
+  "safak": {
+   "hdriPlaka": {
+    "ad": "photo_studio_loft_hall",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135,
+   "hdriRenk": [
+    1.08,
+    0.88,
+    0.72
    ]
   }
  },
@@ -1016,6 +1789,65 @@
      "boy": 0.7
     }
    ]
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "hotel_room",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135
+  },
+  "gece": {
+   "hdriPlaka": {
+    "ad": "hotel_room",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135,
+   "hdriRenk": [
+    0.62,
+    0.66,
+    0.85
+   ],
+   "pozEk": -0.7
+  },
+  "safak": {
+   "hdriPlaka": {
+    "ad": "hotel_room",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135,
+   "hdriRenk": [
+    1.08,
+    0.88,
+    0.72
+   ]
+  },
+  "sihir": {
+   "hdriPlaka": {
+    "ad": "hotel_room",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135,
+   "hdriRenk": [
+    0.85,
+    0.75,
+    1.1
+   ],
+   "pozEk": -0.3
+  },
+  "gergin": {
+   "hdriPlaka": {
+    "ad": "hotel_room",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135,
+   "hdriDoygun": 0.72,
+   "hdriRenk": [
+    0.92,
+    0.93,
+    1.0
+   ],
+   "pozEk": -0.3
   }
  },
  "okul": {
@@ -1042,6 +1874,47 @@
      "boy": 1.1
     }
    ]
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "newman_locker_room",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180
+  },
+  "gece": {
+   "hdriPlaka": {
+    "ad": "newman_locker_room",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180,
+   "hdriRenk": [
+    0.62,
+    0.66,
+    0.85
+   ],
+   "pozEk": -0.7
+  },
+  "bahce": {
+   "hdriPlaka": {
+    "ad": "newman_locker_room",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180
+  },
+  "gergin": {
+   "hdriPlaka": {
+    "ad": "newman_locker_room",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180,
+   "hdriDoygun": 0.72,
+   "hdriRenk": [
+    0.92,
+    0.93,
+    1.0
+   ],
+   "pozEk": -0.3
   }
  },
  "vapur": {
@@ -1057,6 +1930,52 @@
      "don": 0,
      "boy": 0.6
     }
+   ]
+  },
+  "gece": {
+   "hdriPlaka": {
+    "ad": "aft_lounge",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 0,
+   "hdriRenk": [
+    0.62,
+    0.66,
+    0.85
+   ],
+   "pozEk": -0.7
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "aft_lounge",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 0
+  },
+  "gergin": {
+   "hdriPlaka": {
+    "ad": "aft_lounge",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 0,
+   "hdriDoygun": 0.72,
+   "hdriRenk": [
+    0.92,
+    0.93,
+    1.0
+   ],
+   "pozEk": -0.3
+  },
+  "safak": {
+   "hdriPlaka": {
+    "ad": "aft_lounge",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 0,
+   "hdriRenk": [
+    1.08,
+    0.88,
+    0.72
    ]
   }
  },
@@ -1083,6 +2002,46 @@
      "don": 0,
      "boy": 0.6
     }
+   ]
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "point_beach_promenade",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135
+  },
+  "gece": {
+   "hdriPlaka": {
+    "ad": "blue_lagoon_night",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 180
+  },
+  "gergin": {
+   "hdriPlaka": {
+    "ad": "point_beach_promenade",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135,
+   "hdriDoygun": 0.72,
+   "hdriRenk": [
+    0.92,
+    0.93,
+    1.0
+   ],
+   "pozEk": -0.3
+  },
+  "yangin": {
+   "hdriPlaka": {
+    "ad": "point_beach_promenade",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135,
+   "hdriRenk": [
+    1.15,
+    0.8,
+    0.6
    ]
   }
  },
@@ -1150,6 +2109,206 @@
      "boy": 0.3
     }
    ]
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "palermo_sidewalk",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45
+  },
+  "gece": {
+   "hdriPlaka": {
+    "ad": "vignaioli_night",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135
+  },
+  "safak": {
+   "hdriPlaka": {
+    "ad": "palermo_sidewalk",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45,
+   "hdriRenk": [
+    1.08,
+    0.88,
+    0.72
+   ]
+  },
+  "yangin": {
+   "hdriPlaka": {
+    "ad": "palermo_sidewalk",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45,
+   "hdriRenk": [
+    1.15,
+    0.8,
+    0.6
+   ]
+  }
+ },
+ "kuzguncuk_oda": {
+  "gece": {
+   "hdriPlaka": {
+    "ad": "lythwood_room",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 90,
+   "hdriRenk": [
+    0.62,
+    0.66,
+    0.85
+   ],
+   "pozEk": -0.7
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "lythwood_room",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 90
+  },
+  "yagmur": {
+   "hdriPlaka": {
+    "ad": "lythwood_room",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 90,
+   "hdriRenk": [
+    0.75,
+    0.8,
+    0.9
+   ],
+   "pozEk": -0.4,
+   "hdriDoygun": 0.8
+  },
+  "gergin": {
+   "hdriPlaka": {
+    "ad": "lythwood_room",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 90,
+   "hdriDoygun": 0.72,
+   "hdriRenk": [
+    0.92,
+    0.93,
+    1.0
+   ],
+   "pozEk": -0.3
+  }
+ },
+ "vapur_guverte": {
+  "gece": {
+   "hdriPlaka": {
+    "ad": "shark_rock_pier",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 90,
+   "pozEk": -1.0
+  },
+  "safak": {
+   "hdriPlaka": {
+    "ad": "shark_rock_pier",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 90,
+   "hdriRenk": [
+    1.08,
+    0.88,
+    0.72
+   ],
+   "pozEk": -1.0
+  },
+  "_": {
+   "hdriPlaka": {
+    "ad": "shark_rock_pier",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 90,
+   "pozEk": -1.0
+  },
+  "gergin": {
+   "hdriPlaka": {
+    "ad": "shark_rock_pier",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 90,
+   "hdriDoygun": 0.72,
+   "hdriRenk": [
+    0.92,
+    0.93,
+    1.0
+   ],
+   "pozEk": -1.0
+  },
+  "bahce": {
+   "hdriPlaka": {
+    "ad": "shark_rock_pier",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 90,
+   "pozEk": -1.0
+  }
+ },
+ "sariyer_barinak": {
+  "safak": {
+   "hdriPlaka": {
+    "ad": "simons_town_harbour",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 315,
+   "hdriRenk": [
+    1.08,
+    0.88,
+    0.72
+   ]
+  },
+  "gece": {
+   "hdriPlaka": {
+    "ad": "simons_town_harbour",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 315,
+   "hdriRenk": [
+    0.62,
+    0.66,
+    0.85
+   ],
+   "pozEk": -0.7
+  },
+  "gergin": {
+   "hdriPlaka": {
+    "ad": "simons_town_harbour",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 315,
+   "hdriDoygun": 0.72,
+   "hdriRenk": [
+    0.92,
+    0.93,
+    1.0
+   ],
+   "pozEk": -0.3
+  }
+ },
+ "gazino_bahce": {
+  "gece": {
+   "hdriPlaka": {
+    "ad": "golden_bay",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 135
+  }
+ },
+ "gazino_bugun": {
+  "gece": {
+   "hdriPlaka": {
+    "ad": "golden_bay",
+    "cozunurluk": "8k"
+   },
+   "hdriDon": 45
   }
  }
 }

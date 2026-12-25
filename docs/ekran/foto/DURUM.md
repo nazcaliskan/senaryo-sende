@@ -274,3 +274,14 @@ karakterler plakadan parlak. Düzeltmeler:
   etmiş arabalar), gece: `cobblestone_street_night` (arnavut kaldırımı, sokak lambaları, park etmiş arabalar), yağmur:
   `vignaioli_night` (ıslak taş zemin, fenerler) + yağmur damlaları. 16K görüntü belleği için dünya önem haritası kapalı.
   Önce/sonra: `docs/ekran/foto/tur6/mekan_once_sonra_1.webp` (sokak, kafe, apartman).
+- 2. parti: fotoğraf arka planlı plakalar bütün mekânlarda (resmi_daire hariç; sokak 1. partide). `scripts/foto/hdri-plaka.py`
+  Poly Haven HDRI'larının 8K tonlanmış JPG'sini (CC0; `$FOTO/hdrijpg`) plaka kamerasına (28 mm, ufuk %40, kaydırma) numpy
+  ile yansıtır (Blender'sız, ~10 sn/plaka, az bellek); ruh hâlleri doğrusal ışıkta ton/pozlama/doygunlukla (`plaka.json`:
+  hdriPlaka, hdriDon, hdriRenk, hdriDoygun, pozEk). Seçimler: kafe comfy_cafe; ev brown_photostudio_04 (gece
+  lythwood_lounge); apartman photo_studio_london_hall (gece lythwood_lounge); ofis poly_haven_studio; oda hotel_room;
+  kuzguncuk_oda lythwood_room; yalı combination_room; hastane hospital_room_2; okul newman_locker_room; mahzen
+  castle_zavelstein_cellar; gazino colorful_studio; gazino_ust music_hall_02; avukat bürosu photo_studio_loft_hall; vapur
+  aft_lounge; iskele simons_town_harbour (gece aynı fotoğraf alacakaranlık tonunda); sarıyer sahil point_beach_promenade
+  (gece blue_lagoon_night); kuzguncuk palermo_sidewalk (gece vignaioli_night); bahçe killesberg_park; vapur güvertesi
+  shark_rock_pier; sarıyer barınak simons_town_harbour; gazino bahçe/bugün golden_bay. Önce/sonra:
+  `docs/ekran/foto/tur6/mekan_once_sonra_2.webp`, `_3.webp`.
