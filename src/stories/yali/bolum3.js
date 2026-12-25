@@ -80,9 +80,7 @@ export const bolum3 = {
         { t: 'Kenan’a defteri anlattın.', to: 'c2', sonuc: 'iyi', adim: 'y3_masa.kenan', guven: { kenan: +1 } },
         { t: 'Kenan’la kısa yazıştın.', to: 'c2', set: 'c_kenan_kisa' }] },
 
-    c2: { set: 'yali', bolum: '21 Eylül 1984 · Yalı', mood: 'gece', on: [], tepki: [
-      { satir: 4, secenekler: [{ t: '(tapuyu katla)', y: 0 }, { t: '(portreye bak)', y: 0 }, { t: '(kasayı kapat)', y: 0 }] }],
-      lines: [
+    c2: { set: 'yali', bolum: '21 Eylül 1984 · Yalı', mood: 'gece', on: [], lines: [
       [N, 'İlk sayfayı çeviriyorsun ve satırlar seni içine çekiyor. Artık defteri okuyan değil, yazan adamsın.'],
       [N, 'Kırk beş yaşındasın. Çalışma odasında kasanın önünde duruyorsun. Kasanın kapağı açık, avucunda yalının tapusu var.'],
       [N, 'Kumkapı’daki Halim Efendi’ye olan borcun üç ayda ikiye katlandı. Adamları geçen hafta bahçe kapısına kadar geldi; Rıfat onları sessizce yolladı.'],

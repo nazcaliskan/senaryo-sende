@@ -128,7 +128,7 @@ export const bolum7 = {
         { t: '“Babaannemin penceresi içeriden açılmış. Biri vardı.”', to: 'h4n', set: 'h_amir_ses', guven: { muzeyyen: +1 }, toast: 'Amir telsizine bir şey söyledi.' },
         { t: '“Ağabeyim olabilir. Kenan. Günlerdir kayıp.”', to: 'h4n', set: 'h_amir_kenan', guven: { kenan: +1 }, toast: 'İki itfaiyeci içeri koştu.' }] },
 
-    h4n: { set: 'sokak', bolum: 'Yokuş · 00.30', mood: 'yangin', on: ['nevzat'], lines: [
+    h4n: { set: 'sokak', bolum: 'Yokuş · 00.30', mood: 'gece', on: ['nevzat'], lines: [
       [N, 'Yokuşun başında, sokak lambasının altında siyah bir araba duruyor. Farları kapalı, motoru çalışıyor.'],
       [N, 'Arka camı iniyor. Nevzat Arslan bastonunun başını iki eliyle tutmuş, yalıya bakıyor. Yüzü turuncu ışıkta yaşlı ve yorgun.'],
       ['nevzat', 'Kimse yaralanmadı mı? Müzeyyen hastanede, değil mi?'],
@@ -140,7 +140,7 @@ export const bolum7 = {
         { t: '“Adamlarınızı çekin buradan.”', to: 'h4m', set: 'h_nevzat_suc', guven: { kenan: +1 }, toast: 'Nevzat kaşlarını kaldırdı.' },
         { t: 'Bir şey deme. Arkanı dön, bahçeye yürü.', to: 'h4m', set: 'h_nevzat_sirt', guven: { muzeyyen: +1 } }] },
 
-    h4m: { set: 'sokak', mood: 'yangin', on: ['nevzat'], lines: [
+    h4m: { set: 'sokak', mood: 'gece', on: ['nevzat'], lines: [
       ['nevzat', 'Bir haber bekliyordum. Hastaneden. Yarın sabah Müzeyyen uyanacakmış. Yangından değil.', 'h_nevzat_sor'],
       ['nevzat', 'Benim adamlarım yok evladım. Benim avukatlarım var. Yangın benim işim değil; ben kırk yıl bekledim, bir gecede yakmam.', 'h_nevzat_suc'],
       [N, 'Arkandan Nevzat’ın sesi geliyor: “Müzeyyen’e söyleyin, kâğıt bende.” Cam kalkıyor.', 'h_nevzat_sirt'],

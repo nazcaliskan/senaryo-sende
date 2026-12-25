@@ -104,7 +104,7 @@ export const bolum8 = {
         { t: 'Son paragrafın üstünü çiz, öyle imzala.', to: 'i4c', set: 'i_imza_ciz', guven: { muzeyyen: +1 }, toast: 'Nevzat çizgiye baktı ve gülümsedi.' }] },
 
     i4c: { set: 'gazino_ust', mood: 'gece', on: ['nevzat84'], tepki: [
-      { satir: 3, secenekler: [{ t: 'Hatırlıyorum.', y: 1, cevap: 'Biliyordum.' }, { t: '(sus)', y: 0 }, { t: 'Saçmalama Nevzat.', y: -1, cevap: 'Kırk yıl sonra da saçmalarım.' }] }],
+      { satir: 2, secenekler: [{ t: 'Hatırlıyorum.', y: 1, cevap: 'Biliyordum.' }, { t: '(sus)', y: 0 }, { t: 'Saçmalama Nevzat.', y: -1, cevap: 'Kırk yıl sonra da saçmalarım.' }] }],
       lines: [
       [N, 'Nevzat kâğıdı katlayıp iç cebine koyuyor. Vahap desteleri saymak için aşağı iniyor; odada ikiniz kalıyorsunuz.'],
       ['nevzat84', 'Çocukken yalıya simit getirirdim. Arka kapıdan. Bir gün mutfakta genç bir gelin bana şekerli çay verdi.'],

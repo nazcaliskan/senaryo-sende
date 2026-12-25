@@ -116,7 +116,7 @@ export const bolum10 = {
           buyuk: 'Perihan’ın yazdığı dilekçeyi verdin. Kirli bir el yalıyı temiz bir kâğıtla kurtarmaya çalışıyor.' }] },
 
     m4: { set: 'mahzen', bolum: 'Mahzen · 18.00', mood: 'gergin', on: ['hatice'], tepki: [
-      { satir: 4, secenekler: [{ t: 'Dedem haklıymış.', y: 1, cevap: 'İkisi de haklıymış.' }, { t: '(sus)', y: 0 }, { t: 'Babaannem neden imzalamadı?', y: -1, cevap: 'İmzaladı. Bak. Babam imzalamamış.' }] }],
+      { satir: 4, secenekler: [{ t: 'Dedem haklıymış.', y: 1, cevap: 'İkisi de haklıymış.' }, { t: '(sus)', y: 0 }, { t: 'Neden imzalamadı?', y: -1, cevap: 'İmzaladı. Bak. Babam imzalamamış.' }] }],
       lines: [
       [N, 'Ateş mahzene inmemiş. Sandık yerinde, kapağı açık. Vasiyette “ikinci kâğıt mahzende, sandığın ikinci dibinde” yazıyordu.'],
       [N, 'Sandığın tabanını kaldırınca altından ikinci bir dip çıkıyor. İçinde iki kâğıt var.'],

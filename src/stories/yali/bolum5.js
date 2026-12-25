@@ -65,9 +65,7 @@ export const bolum5 = {
       [N, 'Tanımıyorsun. Ama aslı derken neyi kastettiğini biliyorsun; tapuyu.'],
       [N, 'Komiser kartı bir poşete koyup sana bir kopyasını gösteriyor. “Sabah dokuzda bu kadının kapısında olursanız iyi olur” diyor.']], next: 'e1c' },
 
-    e1c: { set: 'sokak', bolum: 'Sahil yolu · Şafak', mood: 'safak', on: [], tepki: [
-      { satir: 2, secenekler: [{ t: '(arabayı kenara çek)', y: 0 }, { t: '(radyoyu kapat)', y: 0 }, { t: '(Kenan’ı bir daha ara)', y: 0 }] }],
-      lines: [
+    e1c: { set: 'sokak', bolum: 'Sahil yolu · Şafak', mood: 'safak', on: [], lines: [
       [N, 'Şafak sökerken sahil yolundan yalıya dönüyorsun. Boğaz griden maviye dönüyor, ilk vapur Rumeli kıyısından ayrılıyor.'],
       [N, 'Telefonun titriyor. İcra dairesinden mesaj: “Tespit bugün 18.00’de. Tahliyeye 7 gün.”'],
       [N, 'Kenan’ın numarasını bir kere daha arıyorsun. Kapalı. Sesli mesaj bile almıyor.'],

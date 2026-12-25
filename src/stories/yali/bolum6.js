@@ -16,7 +16,7 @@ export const cast = {
   nevzat: { ad: 'Nevzat Arslan', renk: 0x1c1c22, sac: 0xb9b6b0, ek: ['kravat'] },
   perihan: { ad: 'Av. Perihan Sayar', renk: 0x2e3440, sac: 0x6e6862, ek: ['ceket', 'pantolon'] },
   balikci: { ad: 'Balıkçı Yaşar', renk: 0x3d4a3a, sac: 0x8a857e, ek: ['sapka', 'biyik', 'pantolon'] },
-  vahap: { ad: 'Vahap', renk: 0x141418, sac: 0xb9b6b0, ek: ['kravat', 'baston'] },
+  krupiye: { ad: 'Krupiye Vahap', renk: 0x141418, sac: 0x1c1410, ek: ['kravat'] },
   sahin: { ad: 'Şahin', renk: 0x18181c, sac: 0x1c1410, ek: ['ceket'] }
 };
 
@@ -42,9 +42,7 @@ export const bolum6 = {
       [N, 'Ama o pencerede bu gece lamba yanmamalıydı.']],
       next: 'f0b' },
 
-    f0b: { set: 'yali', bolum: 'Bölüm 6 · Tanıdık İmza', mood: 'gece', on: [], tepki: [
-      { satir: 3, secenekler: [{ t: '(listeyi katla)', y: 0 }, { t: '(piyanonun kapağını kapat)', y: 0 }, { t: '(ışığı söndür)', y: 0 }] }],
-      lines: [
+    f0b: { set: 'yali', bolum: 'Bölüm 6 · Tanıdık İmza', mood: 'gece', on: [], lines: [
       [N, 'Akşam sekiz. Tespit bitmiş, icra memurunun listesi piyanonun üstünde duruyor. Eşyaların her birine bir numara verilmiş.'],
       [N, 'Yalı hiç bu kadar sessiz olmamıştı. Hatice hastanede, babaannen yoğun bakımda, Kenan iki gündür yok.'],
       [N, 'Selim’in imzası listenin altında duruyor: “Ekleme yoktur. Selim Arslan.” Harfleri tek tek, yavaş yavaş atılmış.'],
@@ -276,21 +274,21 @@ export const bolum6 = {
       [N, 'Merdivenin başına koşuyorsun ama duman yüzüne çarpıp seni geri itiyor. Babaannenin kapısının altından turuncu bir ışık sızıyor.'],
       [N, 'Bahçeye çıkıyorsun. Yalının bütün pencereleri karanlık, bir tek üst kat yanıyor.']], next: 'f10' },
 
-    t6: { set: 'gazino_bahce', bolum: 'Gazinonun arka bahçesi', mood: 'gece', on: ['vahap', 'selim'], lines: [
+    t6: { set: 'gazino_bahce', bolum: 'Gazinonun arka bahçesi', mood: 'gece', on: ['krupiye', 'selim'], lines: [
       [N, 'Arabaya binmeden önce arka bahçenin basamaklarında bir gölge görüyorsun. Bankta yaşlı bir adam oturuyor, bastonu dizinde.'],
       [N, 'Uzun parmakları bastonun başında. Parmaklarının ucu mavi; mürekkep lekesi.'],
-      ['vahap', 'Selim Bey. Babanız beni buraya bu gece bekçilik için yolladı. Ben de denizi seyrediyordum.'],
+      ['krupiye', 'Selim Bey. Babanız beni buraya bu gece bekçilik için yolladı. Ben de denizi seyrediyordum.'],
       ['selim', 'Vahap Usta. Üç hafta önce salı günü babam size bir satır yazdırdı.'],
       [N, 'Yaşlı adam bir süre susuyor. Sonra ellerine bakıyor; kırk yıl önce bir destenin köşesinde duran başparmağa.'],
-      ['vahap', 'Ben yazarım Selim Bey. Kırk yıldır ne söylenirse onu yazarım. Söyleyeni sorun.']],
+      ['krupiye', 'Ben yazarım Selim Bey. Kırk yıldır ne söylenirse onu yazarım. Söyleyeni sorun.']],
       ipucu: 'Vahap’ı sıkıştırırsan bir şey söyleyebilir. Bırakırsan belki yarın söyler.',
       choices: [
         { t: '“Yarın bilirkişinin önünde bunu söyler misiniz?”', to: 't6b', set: 'f_vahap_soz', guven: { selim: +1 }, toast: 'Vahap başını salladı. Bir kere.' },
         { t: 'Ellerinin fotoğrafını çek: “Mürekkep yalan söylemez.”', to: 't6b', set: 'f_vahap_foto', guven: { kenan: +1 }, toast: 'Vahap ellerini cebine soktu.' },
         { t: 'Bırak: “Gidelim Selim.”', to: 't6b', set: 'f_vahap_birak', guven: { muzeyyen: +1 } }] },
 
-    t6b: { set: 'gazino_bahce', mood: 'gece', on: ['vahap'], lines: [
-      ['vahap', 'Söylerim. Kırk yıl önce de bir şey söylemem gerekiyordu, söylemedim. İkisi bir olsun.', 'f_vahap_soz'],
+    t6b: { set: 'gazino_bahce', mood: 'gece', on: ['krupiye'], lines: [
+      ['krupiye', 'Söylerim. Kırk yıl önce de bir şey söylemem gerekiyordu, söylemedim. İkisi bir olsun.', 'f_vahap_soz'],
       [N, 'Fotoğrafta mavi parmak uçları net çıkıyor. Vahap’ın yüzünde ne öfke var ne korku.', 'f_vahap_foto'],
       [N, 'Vahap arkanızdan bir şey söylüyor ama rüzgâr sözünü götürüyor.', 'f_vahap_birak'],
       [N, 'Selim arabanın kapısını açıyor. Saat on bir buçuğu geçiyor.']], next: 'f9' },
