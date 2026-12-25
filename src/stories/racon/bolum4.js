@@ -29,7 +29,7 @@ export const bolum4 = {
       [N, 'Sabah beşte ise her yer alevdi.']],
       next: 'd1' },
 
-    d1: { set: 'iskele', mood: 'yangin', bolum: 'Bölüm 4 · Beyaz Vapur', on: ['leyla', 'kadir', 'sahin'], soru: 'Ne yapıyorsun?', tepki: [{ satir: 4, secenekler: [{ t: 'Haklısın.', y: 1 }, { t: '(başını salla)', y: 0 }, { t: 'Bilmiyorum ki.', y: -1 }] }], lines: [
+    d1: { set: 'iskele', mood: 'yangin', bolum: 'Bölüm 4 · Beyaz Vapur', on: ['leyla', 'kadir', 'sahin'], soru: 'Ne yapıyorsun?', tepki: [{ satir: 4, secenekler: [{ t: 'Ben tutarım onu!', y: 1 }, { t: '(kovayı bırak)', y: 0 }, { t: 'Duymaz ki!', y: -1 }] }], lines: [
       [N, 'Eski Ambar’ın çatısı alev alev yanıyor. Kiremitler bir bir çatlayıp denize düşüyor; iskelede herkes bağırıyor.'],
       [N, 'İki ailenin adamları kovalarla koşuşturuyor ama herkes kendi başına koşuyor, su yangına yetişmiyor.'],
       [N, 'Leyla birden kalabalığın arasından fırlayıp ambarın kapısına doğru koşuyor.'],
@@ -51,10 +51,24 @@ export const bolum4 = {
       [N, 'İki ailenin adamlarını denizden kapıya kadar tek sıraya diziyorsun. Kova elden ele geçiyor: bir Kadir Baba’nın adamı, bir Şahin Reis’in.', 'k4_kova'],
       [N, 'Bir ara bakıyorsun; zincirin en başında, denize en yakın yerde Kadir Baba ile Şahin Reis yan yana kova taşıyor.', 'k4_kova'],
       [N, 'Saat yediye doğru çatı içine çöküyor. Alevler sönüyor, geriye siyah taş duvarlar ve dumanı tüten bir enkaz kalıyor.'],
-      ['kadir', 'Kırk yıl bu ambarın önünden geçtim. Bir gün böyle biteceğini hiç düşünmezdim.']],
+      ['kadir', 'Kırk yıl bu ambarın önünden geçtim. Bir gün böyle biteceğini hiç düşünmezdim.'],
+      [N, 'İskelenin ucunda, bir halat yığınının üstünde ambarın gece bekçisi İlyas oturuyor. Yetmişine yakın, elleri titriyor, ceketi kuru. Yangında hiç ıslanmamış.'],
+      [N, 'Seni görünce yerinden kalkmak istiyor, beceremiyor. “Ben yoktum” diyor, sormadan. “Biri bana para verdi, ‘kahvede otur’ dedi. Ben de oturdum.”'],
+      [N, 'Avucunu sıkı sıkı kapatmış, içinde bir şey var. Kadir Baba’nın adamlarından ikisi şimdiden ona doğru yürüyor.']],
+      ipucu: 'İlyas’ı kim önce bulursa, avucundakini de o görür.',
+      choices: [
+        { t: 'Adamların önüne geç: “Ona kimse dokunmayacak. Anlat İlyas Amca.”', to: 'd1c', set: 'bekci_koru' },
+        { t: '“Komiser gelince ona anlatacaksın. Ben yanında olacağım.”', to: 'd1c', set: 'bekci_halit' },
+        { t: 'Adamlara bırak. Sen Leyla’nın yanına dön.', to: 'd1c', set: 'bekci_birak' }] },
+
+    d1c: { set: 'iskele', mood: 'safak', on: ['kadir'], lines: [
+      [N, 'İlyas avucunu açıyor: buruşmuş beş yüz lira ve bir şeker kâğıdı. “Parayı veren topallıyordu” diyor. “Bir de bunu verdi, çay yanına.” Kâğıtta mavi bir dümen var.', 'bekci_koru'],
+      [N, 'İlyas başını sallıyor, avucunu açmıyor. “Komisere” diyor. “Polise anlatırım. Bu adamlara anlatırsam beni de yakarlar.”', 'bekci_halit'],
+      [N, 'Adamlar İlyas’ı kolundan tutup yokuşa çıkarıyor. Arkandan yaşlı bir adamın “Ben yoktum!” diye bağırdığını duyuyorsun.', 'bekci_birak'],
+      [N, 'Denizden ilk martılar dönüyor. Duman artık beyaz.']],
       next: 'd2' },
 
-    d2: { set: 'iskele', mood: 'safak', on: ['halit', 'kadir'], tepki: [{ satir: 5, secenekler: [{ t: 'Anlıyorum.', y: 1 }, { t: '(sus)', y: 0 }, { t: 'Emin misin?', y: -1 }] }], lines: [
+    d2: { set: 'iskele', mood: 'safak', on: ['halit', 'kadir'], tepki: [{ satir: 5, secenekler: [{ t: 'Buradaydım Komiserim.', y: 1, cevap: 'Burası geniş bir yer evladım.' }, { t: '(Kadir Baba’ya bak)', y: 0 }, { t: 'Siz neredeydiniz?', y: -1, cevap: 'Yatağımdaydım. Onu da yazdım.' }] }], lines: [
       [N, 'Sabahın ilk ışığında iskeleye eski bir polis arabası yanaşıyor. İnen adam altmışlarında, başında fötr şapka, kulağının arkasında bir kurşun kalem var.'],
       [N, 'Elindeki termostan bir kapağa çay dolduruyor ve yanmış ambara bir süre bakıyor.'],
       ['halit', 'Komiser Halit. Yirmi yıl önce Yakamoz’da bir masa devrildiğinde tutanağı ben yazmıştım. Genç polistim o zaman.'],
@@ -71,6 +85,8 @@ export const bolum4 = {
       ['halit', 'Tespih. Yazdım. Bir tespih için bir gece uyunmaz, bir ambar için de uyunmaz. İkisi aynı gecede olunca ben merak ederim.', 'halite_dogru'],
       ['halit', 'Görmedin. Yazdım. Bu semtte kimse bir şey görmez zaten. Ben de bu yüzden hâlâ emekli olamadım.', 'halite_sus'],
       ['kadir', '{Kh} benimleydi Halit. Bütün gece. Ben kefilim.', 'halite_kadir'],
+      [N, 'İlyas Komiser’in yanına gelip avucunu açıyor: beş yüz lira, bir şeker kâğıdı. “Parayı veren topallıyordu” diyor. Komiser kâğıdı bir zarfa koyuyor.', 'bekci_halit'],
+      ['halit', 'Topal bir adam, mavi bir şeker kâğıdı. Yazdım. Bir bekçiyi beş yüze satın alan, ambarı kaça yakar?', 'bekci_halit'],
       ['halit', 'Sen kefilsin. Yirmi yıl önce de kefildin. Yazdım.', 'halite_kadir'],
       [N, 'Komiser’in adamlarından biri enkazdan ağzı bezli, yarısı erimiş bir şişe çıkarıp ona uzatıyor.', 'k4_kova'],
       [N, 'Komiser senin elinden aldığı yarısı erimiş şişeye bakıyor. Yanık avucuna da bir göz atıyor.', 'k4_ambar_gir'],
@@ -94,6 +110,8 @@ export const bolum4 = {
       [N, 'Ferit kâğıt kayığı bitirip yanmış iskelenin kenarından suya bırakıyor. Kayık bir süre dönüyor, sonra akıntıya kapılıyor.'],
       ['ferit', 'Siz Kadir Bey’in sağ kolusunuz, değil mi? Adınızı duydum. Bu semtte her şey duyuluyor.'],
       [N, 'Gişenin tezgâhından bir kesme şeker alıp kâğıdıyla birlikte cebine atıyor. Kâğıtta mavi bir dümen var.'],
+      [N, 'İlyas’ın avucundaki kâğıt da aynıydı. Mavi dümen.', 'bekci_koru'],
+      [N, 'Komiser’in zarfındaki şeker kâğıdı da aynı. Halit cebindeki zarfa dokunuyor, bir şey demiyor.', 'bekci_halit'],
       [N, 'Gece ışıksız geçen vapurun bu vapur olduğunu biliyorsun. Ama elinde bunun kâğıdı yok.']],
       ipucu: 'Ferit konuşmayı seviyor. Ona soru sorarsan cevap verir, ama her cevabı bir hamledir.',
       choices: [
@@ -145,6 +163,22 @@ export const bolum4 = {
       [N, 'Leyla kolunu bırakmıyor. Birlikte yokuşa doğru yürürken Ferit’in arkanızdan baktığını hissediyorsun.', 'leylayi_aldi'],
       ['leyla', 'Babam beni beklemiyor. Ama sağ ol. Bunu söylediğin için.', 'leylayi_aldi'],
       [N, 'Vapur iskeleye bağlı kalıyor. Şahin Reis bütün aileleri öğlen gazinoya çağırıyor.']],
+      next: 'd5c' },
+
+    d5c: { set: 'gazino', mood: 'gergin', lines: [
+      [N, 'Gazinonun salonu duman kokuyor. Masa kurulmadan önce papağan Cevdet kafesinde bir aşağı bir yukarı yürüyor, durmadan aynı sesi çıkarıyor.'],
+      [N, 'Sesi tanıyorsun. Komiser’in sesi: “Yazdım! Yazdım!” Sabah iskelede bir saat dinlemiş olmalı. Garsonlar gülmemek için tepsileri yüzlerine kaldırıyor.'],
+      [N, 'Şahin Reis’in adamları kapıda görünüyor. Birazdan iki aile bu salonda yedi günün racon’unu konuşacak.']],
+      ipucu: 'Cevdet her şeyi tekrar eder. Bugün masada ne tekrar edileceğini sen seçebilirsin.',
+      choices: [
+        { t: 'Kafesin üstüne Saniye Hanım’ın bir örtüsünü at.', to: 'd5d', set: 'cevdet4_ort' },
+        { t: 'Cevdet’e cebindeki bir cevizi ver, susarsa diye.', to: 'd5d', set: 'cevdet4_ceviz' },
+        { t: 'Bırak konuşsun. Belki herkes biraz güler.', to: 'd5d', set: 'cevdet4_birak' }] },
+
+    d5d: { set: 'gazino', mood: 'gergin', lines: [
+      [N, 'Örtünün altından bir süre “Yazdım” sesi geliyor, sonra kesiliyor. Saniye Hanım vestiyerden bakıp başını sallıyor.', 'cevdet4_ort'],
+      [N, 'Cevdet cevizi gagasıyla çevirip duruyor; kırmaya uğraşırken susuyor. Cevizi nereden aldığını sonra fark ediyorsun: sabah Kadir Baba’nın cebinden düşmüştü.', 'cevdet4_ceviz'],
+      [N, 'Cevdet konuşmaya devam ediyor. Bir garson dayanamayıp kıkırdıyor, Nejat ona bir bakış atıyor.', 'cevdet4_birak']],
       next: 'd6' },
 
     d6: { set: 'gazino', mood: 'gergin', on: ['sahin', 'kadir', 'tahsin?k3_ezan_bekle'], soru: 'Tespihi kim saklayacak?', lines: [
@@ -153,6 +187,8 @@ export const bolum4 = {
       [N, 'Rüstem’i sabaha karşı otogarda Kadir Baba’nın adamları yakalamış. Şimdi üst kattaki odada kilitli.', 'k3_ezan_isim'],
       [N, 'Tahsin her zamanki gibi ağabeyinin arkasında ayakta duruyor. Rüstem’i Kadir Baba üst kattaki odaya kilitlemiş, “Masa kurulana kadar” demiş.', 'k3_ezan_bekle'],
       ['sahin', 'Yedi gün. Yedi gün sonra aynı saatte bu masaya yeniden oturacağız. O zamana kadar kim ne yaptıysa ortaya çıkacak.'],
+      [N, 'Köşedeki kafesten tek bir ses: “Yazdım!” Şahin Reis kafese bakıyor; masadakilerden biri öksürüp gülmesini saklıyor. Şahin Reis yüzüğünü çevirip devam ediyor.', 'cevdet4_birak'],
+      [N, 'Kadir Baba cebini yokluyor, bir ceviz eksik. Kafese bakıyor, sonra sana. Bıyığının altında bir şey kıpırdıyor.', 'cevdet4_ceviz'],
       ['sahin', 'Sen bu gazinoda kalacaksın. Kadir’in kefaleti seninle. Tespihi de biri yedi gün saklayacak.', 'k1_kefil_kadir'],
       ['sahin', 'Sen bu gazinoda kalacaksın. Kefil istemedin, kefaletin sensin. Tespihi de biri yedi gün saklayacak.', 'k1_kefil_kendin'],
       [N, 'Kadir Baba bir şey demiyor. İki reis de sana bakıyor; tespihi masadan kaldıracak eli sen seçeceksin.']],
@@ -175,7 +211,7 @@ export const bolum4 = {
       [N, 'Masa dağılıyor. Vestiyerin önünden geçerken Saniye Hanım seni yanına çağırıyor; yüzü bembeyaz.']],
       next: 'd7' },
 
-    d7: { set: 'gazino', mood: 'gergin', on: ['saniye'], tepki: [{ satir: 4, secenekler: [{ t: 'Anlıyorum.', y: 1 }, { t: '(sus)', y: 0 }, { t: 'Emin misin?', y: -1 }] }], lines: [
+    d7: { set: 'gazino', mood: 'gergin', on: ['saniye'], tepki: [{ satir: 4, secenekler: [{ t: 'Kırk bir yıl mı?', y: 1, cevap: 'Sen doğmamıştın evladım.' }, { t: '(defterine bak)', y: 0 }, { t: 'Yine mi kırk bir yıl?', y: -1, cevap: 'Yine. Çünkü bitmedi.' }] }], lines: [
       ['saniye', 'Komiser buraya da geldi. Mahzendeki gaz yağı şişelerini saydırdı. Üç şişe eksik.'],
       ['saniye', 'Mahzenin anahtarı iki kişide var. Biri Nejat’ta, biri bende. Ben bir hafta önce birine verdim. Vapur lambaları için dedi, sonra geri getirdi.'],
       [N, 'Kalemi parmaklarının arasında dönüyor ama hiçbir şey yazmıyor.'],
@@ -195,6 +231,19 @@ export const bolum4 = {
       ['nejat', 'Senin için. Gece boyunca bir şey yemedin. Mahzene kim girdi, kim çıktı, bir kâğıda yazdım. Al.', 'k2_nejat_koru'],
       ['nejat', 'Çay. Benim mekânımda çaya hayır denmez. Başka bir şey isteme benden.', 'k2_nejat_ver'],
       [N, 'Nejat’ın kâğıdında tek bir satırın altı çizilmiş: “Geçen salı. Vapurdan bir tayfa. Saniye Hanım’ın anahtarıyla.”', 'k2_nejat_koru'],
+      [N, 'Arka kapıdan biri Nejat’ın adını sesleniyor. Kapıda deri ceketli bir tahsildar, elinde küçük bir defter. Nejat tepsiyi bırakıp ellerini önlüğüne siliyor; elleri titriyor.'],
+      [N, '“Haftalık” diyor tahsildar. “Ama bu hafta parayı ben almayacağım. Senedin sahibi değişti. Yeni sahibi kendisi gelecek.” Nejat “Kim?” diye soruyor, cevap gelmiyor.']],
+      ipucu: 'Nejat’ın senetleri birinin elinden ötekine geçiyor. Kimin eline geçtiği, bütün yedi günü değiştirebilir.',
+      choices: [
+        { t: 'Tahsildarın önüne geç: “Kimin adına geldin? Adını söyle.”', to: 'd7c', set: 'tahsildar_sor' },
+        { t: '“Kadir Baba’nın gazinosu bu. Yedi gün kimse kapı çalmayacak.”', to: 'd7c', set: 'tahsildar_kadir' },
+        { t: 'Karışma. Nejat’ın borcu Nejat’ın.', to: 'd7c', set: 'tahsildar_birak' }] },
+
+    d7c: { set: 'gazino', mood: 'gergin', on: ['nejat'], lines: [
+      [N, 'Tahsildar defterini kapatıp cebine koyuyor. “Ben adını bilmem” diyor. “Ama parayı vapurda sayıyorlar. Beyaz vapurda.” Nejat duvara yaslanıyor.', 'tahsildar_sor'],
+      [N, 'Tahsildar seni baştan aşağı süzüyor. “Yedi gün” diyor. “Ben söylerim. Ama yeni sahibi Kadir Baba’yı tanımaz.” Kapıyı çekip gidiyor.', 'tahsildar_kadir'],
+      [N, 'Nejat cebinden buruşuk bir tomar çıkarıp sayıyor, eksik. Tahsildar sayılanı alıp “Eksiğini yeni sahibi sayar” diyor.', 'tahsildar_birak'],
+      ['nejat', 'Benim halam bu sahnede şarkı söylerdi. Şimdi ben kendi mutfağımın kapısında borç sayıyorum.'],
       [N, 'Üst kattan bir yumruk sesi geliyor. Rüstem kilitli kapıyı dövüyor.']],
       next: 'd8' },
 
@@ -243,10 +292,12 @@ export const bolum4 = {
       [N, 'Leyla bir şey demiyor. Çay bardağını tabağına bırakırken eli eline değiyor ve çekmiyor.', 'leyla_senin'],
       [N, 'Saat dokuz. Üst kattan bir pencere çarpması geliyor, sonra derin bir sessizlik.'],
       [N, 'Kadir Baba merdivenin başında beliriyor. Cebinden Rüstem’in odasının anahtarını çıkarıp sana uzatıyor.'],
-      ['kadir', 'Çocuğa yemek götür. Kapıyı da kilitle. Ben bakamıyorum ona.']],
+      ['kadir', 'Çocuğa yemek götür. Kapıyı da kilitle. Ben bakamıyorum ona.'],
+      ['kadir', 'Bir de. Nejat’ın kapısına benim adımı koymuşsun. Koydun, tamam. Yedi gün taşıyacaksın.', 'tahsildar_kadir'],
+      ['kadir', 'Nejat’ın senedi beyaz vapurda sayılıyormuş, duydum. O vapur bu sabahtan beri çok şey sayıyor.', 'tahsildar_sor']],
       next: 'd11' },
 
-    d11: { set: 'gazino_ust', mood: 'gece', on: ['kadir'], son: true, tepki: [{ satir: 5, secenekler: [{ t: 'Anlıyorum.', y: 1 }, { t: '(sus)', y: 0 }, { t: 'Emin misin?', y: -1 }] }], lines: [
+    d11: { set: 'gazino_ust', mood: 'gece', on: ['kadir'], son: true, tepki: [{ satir: 5, secenekler: [{ t: 'Neden Baba?', y: 1, cevap: 'Yarın. Bu gece değil.' }, { t: '(kartı ona uzat)', y: 0 }, { t: 'Hile mi yaptın?', y: -1, cevap: 'Yaptım. Sebebini yarın söylerim.' }] }], lines: [
       [N, 'Odanın kapısı kilitli. Anahtarı çevirip içeri giriyorsun ve pencerenin ardına kadar açık olduğunu görüyorsun.'],
       [N, 'Rüstem yok. Pervazda bir nane şekeri kâğıdı, aşağıda yağmur borusu ve karanlık bir sokak var.'],
       [N, 'Yeşil çuhalı masanın ortasında yüzü yukarı dönük tek bir iskambil kâğıdı duruyor. Kenarları yanmış bir maça kızı.'],

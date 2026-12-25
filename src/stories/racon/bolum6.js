@@ -69,13 +69,42 @@ export const bolum6 = {
       [N, 'Kadir Baba cevap vermiyor. Pencereye dönüp yokuşun dibindeki denize bakıyor.', 'kadire_ragmen'],
       [N, 'Kadir Baba kartı almıyor. Elini kapatıyor, kâğıt avucunun içinde kalıyor.', 'kart_geri'],
       ['kadir', 'Elin boş gidersen Ferit onu doldurur. Al bunu.', 'kart_geri'],
-      [N, 'Kartı iç cebine koyuyorsun. Merdivenin altında Nejat seni bekliyor, elinde katlanmış bir peçete var.']],
+      [N, 'Kartı iç cebine koyuyorsun. Merdivenin altında Nejat seni bekliyor; bir elinde katlanmış bir peçete, öbüründe askıda pullu, eski bir smokin.']],
+      next: 'g2c' },
+
+    g2c: { set: 'gazino', mood: 'safak', on: ['nejat'], lines: [
+      ['nejat', 'Vapura bununla git. Halamın son gecesinde orkestra şefi giymişti. Pulları biraz döküldü ama duruşu duruyor.'],
+      [N, 'Smokinin pulları ışıkta bir yanıp bir sönüyor. Yakasında hâlâ kurumuş bir karanfil var.'],
+      ['nejat', 'Halam o gece bunu bana bıraktı. “Büyüyünce giyersin” dedi. Büyüdüm, giyemedim. Yakışmadı.'],
+      [N, 'Kapının arkasında Kadir Baba’nın siyah ceketi asılı. Kırk yıldır aynı ceket; dirsekleri parlamış.']],
+      ipucu: 'Ferit o sofrada önce kıyafetine bakacak. Ne giydiğin kimin adına gittiğini söyler.',
+      choices: [
+        { t: 'Nejat’ın pullu smokinini giy.', to: 'g2d', set: 'giy_smokin' },
+        { t: 'Kadir Baba’nın siyah ceketini askıdan al.', to: 'g2d', set: 'giy_kadir' },
+        { t: 'Kendi ceketinle git.', to: 'g2d', set: 'giy_kendi' }] },
+
+    g2d: { set: 'gazino', mood: 'safak', on: ['nejat'], lines: [
+      [N, 'Smokin omuzlarından biraz düşüyor. Nejat yakadaki karanfili düzeltip geri çekiliyor, gözleri nemli. “Halam görse gülerdi” diyor. “Sonra alkışlardı.”', 'giy_smokin'],
+      [N, 'Ceket sırtına oturuyor; ceplerinden ceviz kabuğu ve tütün kokusu geliyor. Nejat bir şey demeden kapıyı tutuyor.', 'giy_kadir'],
+      [N, 'Nejat smokini askısına geri koyuyor. “Haklısın” diyor. “Başkasının kıyafetiyle hesap görülmez.”', 'giy_kendi']],
       next: 'g3' },
 
     g3: { set: 'gazino', mood: 'gergin', on: ['leyla'], lines: [
       [N, 'Peçeteye Leyla’nın el yazısıyla iki kelime yazılmış: “Akşam. İskele.” Ferit onu da çağırmış.'],
       [N, 'Öğleden sonra Leyla gazinoya geliyor. Lacivert bir elbise giymiş, saçını toplamış; kulağında annesinin iki küpesi var.'],
       ['leyla', 'Babam bilmiyor. Bilse kapıya kilit vururdu. Ama ben Ferit’in o vapurda ne sakladığını görmek istiyorum.'],
+      [N, 'Leyla avucunu açıyor: küpelerden birinin kilidi kopmuş. “Kırk yıllık” diyor. “Atölyem olsa iki dakikada yaparım. Elimde cımbız bile yok.”']],
+      ipucu: 'Leyla annesinin küpelerini Ferit’e göstermek için takıyor. İkisini birden mi, birini mi?',
+      choices: [
+        { t: 'Yakandaki toplu iğneyi çıkar, kilidin yerine tak.', to: 'g3k', set: 'kupe_igne' },
+        { t: '“Birini tak. Öbürü cebinde dursun.”', to: 'g3k', set: 'kupe_tek' }] },
+
+    g3k: { set: 'gazino', mood: 'gergin', on: ['leyla'], lines: [
+      [N, 'İğneyi kilidin yerine geçirirken parmakların Leyla’nın kulağına değiyor. Leyla kıpırdamıyor. “Restoratör olabilirsin” diyor. “Biraz kaba ama olur.”', 'kupe_igne'],
+      [N, 'Leyla küpeyi mendiline sarıp elbisesinin cebine koyuyor. Tek küpeyle aynaya bakıyor. “Annem olsa kızardı” diyor. “Sonra beğenirdi.”', 'kupe_tek']],
+      next: 'g3l' },
+
+    g3l: { set: 'gazino', mood: 'gergin', on: ['leyla'], lines: [
       [N, 'Kafesin önünden geçerken Cevdet bağırıyor. Hilmi de kapıda, Kadir Baba’nın yolladığı bir tabancayı bir beze sarmış, sana uzatıyor.']],
       ipucu: 'Vapura silahla gitmek bir mesajdır. Silahsız gitmek de.',
       choices: [
@@ -86,21 +115,52 @@ export const bolum6 = {
     g3b: { set: 'iskele', mood: 'gece', on: ['leyla'], lines: [
       [N, 'Belindeki ağırlık yürürken her adımda kendini hatırlatıyor. Leyla bir kez bakıp başka bir şey demiyor.', 'silahli'],
       ['leyla', 'İyi. Ferit silahtan korkmaz zaten. Kâğıttan korkar.', 'silahsiz'],
+      [N, 'İskelenin başında eski polis arabası duruyor. Komiser Halit termosuyla kaputa yaslanmış.'],
+      ['halit', 'Sigortacıdan suret istedim. Yarın gelir. Bu gece o vapura biniyorsan gözünü dört aç evladım. Yazdım.', 'k5_halit_ver'],
+      ['halit', 'Kapım açık demiştim. Vapurdan dönmezsen o kapıyı kim çalacak? Onu da yazayım mı?', 'k5_halit_sakla']],
+      ipucu: 'Komiser’e nereye gittiğini söylersen bir kapı açık kalır. Söylemezsen vapurda yalnızsın.',
+      choices: [
+        { t: '“Gece yarısı dönmezsem iskeleye bakın Komiserim.”', to: 'g3h', set: 'halit_haber' },
+        { t: '“Yemek bu Komiserim. Yazacak bir şey yok.”', to: 'g3h', set: 'halit_habersiz' }] },
+
+    g3h: { set: 'iskele', mood: 'gece', on: ['leyla'], lines: [
+      [N, 'Komiser saatine bakıp defterine bir satır yazıyor. “Yirmi dört sıfır sıfır” diyor. “İskele.”', 'halit_haber'],
+      [N, 'Komiser kalemini kulağına takıp arabasına biniyor. Farları yanıyor, sonra yokuşun başında sönüyor.', 'halit_habersiz'],
       [N, 'Akşam sekiz. Yanmış iskeleye Beyaz Körfez yanaşmış; bütün ışıkları yanıyor. Basamakta beyaz ceketli bir garson sizi bekliyor.'],
       [N, 'Güvertede yaşlı bir kaptan dümenin başında, beyaz bıyıklı, sigarasını içiyor. Size bakmıyor ama vapura binerken başını bir kez sallıyor.'],
-      [N, 'Basamağın başında iki tayfa misafirlerin ceplerini yokluyor. Leyla’ya dokunmuyorlar; sıra sana geliyor.']],
+      [N, 'İskelenin ucunda yaşlı bir balıkçı midye diziyor. Seni görünce elindeki bıçağı bırakıyor. “Barış sabahı bu vapuru gördüm” diyor, fısıldayarak. “Beş buçuk. Işıksız. Kimse bana sormadı.”'],
+      [N, 'Basamağın başında iki tayfa misafirlerin ceplerini yokluyor. Leyla’ya dokunmuyorlar; balıkçı tayfaları görünce midyelerine dönüyor.']],
+      ipucu: 'Bir tanık bedava konuşmaz. Ya bir sözle ya bir parayla konuşur. Ya da hiç.',
+      choices: [
+        { t: 'Balıkçıya fısılda: “Yedi gün sonra Yakamoz’da bir masa kurulacak. Gel, anlat.”', to: 'g3m', set: 'balikci_soz' },
+        { t: 'Avucuna katlanmış bir banknot sıkıştır: “Kimseye söyleme. Bana söyledin, yeter.”', to: 'g3m', set: 'balikci_para' },
+        { t: 'Tayfalar bakıyor. Balıkçıyı görmezden gel.', to: 'g3m', set: 'balikci_yok' }] },
+
+    g3m: { set: 'iskele', mood: 'gece', on: ['leyla'], lines: [
+      [N, 'Balıkçı başını kaldırmadan bir kez sallıyor. Midyenin kabuğunu bıçağıyla çıt diye açıyor.', 'balikci_soz'],
+      [N, 'Balıkçı parayı alıp önlüğünün cebine koyuyor. Tayfalardan biri ikinize bakıyor.', 'balikci_para'],
+      [N, 'Balıkçı midyelerine dönüyor. Bir daha başını kaldırmıyor.', 'balikci_yok'],
+      [N, 'Sıra sana geliyor.']],
       next: 'g3c' },
 
     g3c: { set: 'vapur', mood: 'gergin', on: ['leyla'], lines: [
       [N, 'Tayfanın eli belindeki tabancaya değiyor. Adam durup arkadaşına bakıyor.', 'silahli'],
       [N, 'Tayfa ceplerini yokluyor, iç cebindeki maça kızına dokunmadan geçiyor. Kâğıt sanıp önemsemiyor.', 'silahsiz'],
       [N, '“Ev sahibi misafirin silahını kapıda alır” diyor tayfa. “Çıkarken geri verilir.”', 'silahli'],
-      ['leyla', 'Bir yemek için bu kadar tören. Ferit hep böyleydi.']],
+      ['leyla', 'Bir yemek için bu kadar tören. Ferit hep böyleydi.'],
+      [N, 'Tayfa smokinin pullarına bakıp gülümsemesini saklıyor. “Orkestra mı geldi?” diye fısıldıyor arkadaşına.', 'giy_smokin']],
       ipucu: 'Kapıda verdiğin şey, içeride ne kadar rahat hareket edeceğini belirler.',
       choices: [
-        { t: 'Tabancayı tayfaya teslim et.', to: 'g4', set: 'silah_teslim', if: 'silahli', guven: { leyla: +1 } },
-        { t: '“Silah bende kalır. Ev sahibine söyle.”', to: 'g4', set: 'silah_inat', if: 'silahli' },
-        { t: 'Kollarını açıp aranmayı bekle, sonra içeri geç.', to: 'g4', set: 'arandi', if: 'silahsiz' }] },
+        { t: 'Tabancayı tayfaya teslim et.', to: 'g3z', set: 'silah_teslim', if: 'silahli', guven: { leyla: +1 } },
+        { t: '“Silah bende kalır. Ev sahibine söyle.”', to: 'g3z', set: 'silah_inat', if: 'silahli' },
+        { t: 'Kollarını açıp aranmayı bekle, sonra içeri geç.', to: 'g3z', set: 'arandi', if: 'silahsiz' }] },
+
+    g3z: { set: 'vapur', mood: 'gergin', on: ['ferit', 'leyla'], lines: [
+      [N, 'Salonun kapısında Ferit seni bekliyor; elinde bir kadeh su.'],
+      [N, 'Ferit kapıda seni karşılarken bir an smokinin pullarına bakıyor. “Orkestra şefinin smokini” diyor. “Babamın fotoğraflarında hep onun arkasında dururdu.”', 'giy_smokin'],
+      [N, 'Ferit kapıda seni karşılarken ceketine bakıyor, gülümsemesi bir an donuyor. “Bu ceketi tanıyorum” diyor. “Babamın karşısında oturan adamın ceketi.”', 'giy_kadir'],
+      [N, 'Ferit kenara çekilip sizi içeri buyur ediyor.']],
+      next: 'g4' },
 
     g4: { set: 'vapur', mood: 'gergin', on: ['ferit', 'leyla'], lines: [
       [N, 'Vapurun salonunda tek bir masa kurulmuş. Beyaz örtü, bir hokka mürekkep, lacivert kadife bir mendil. Yakamoz’daki barış masasının aynısı.'],
@@ -128,6 +188,31 @@ export const bolum6 = {
       [N, 'Ferit gülümsüyor. “Şimdilik” diye tekrar ediyor. “Dürüst bir misafir.”', 'ferite_kadeh'],
       [N, 'Ferit suyunu içtiğini görünce bir şey demiyor, ama gözü bir süre bardağında kalıyor.', 'kadeh_yok'],
       [N, 'Yemek uzun sürüyor. Ferit herkese şarap dolduruyor, Leyla’nın küpelerine sık sık bakıyor.'],
+      [N, 'Genç bir garson Leyla’nın kadehini doldururken şişeyi deviriyor. Şarap Leyla’nın elbisesine, beyaz örtüye yayılıyor. Garsonun yüzü bembeyaz; on sekizinde ya var ya yok.'],
+      [N, 'Ferit peçetesini katlayıp masaya bırakıyor. “Kaptana söyle” diyor garsona, sesini yükseltmeden. “Yarın sabah iskelede inersin.”']],
+      ipucu: 'Bu sofrada bir hata bedeli ödenir. Kimin ödeyeceğini sen değiştirebilirsin.',
+      choices: [
+        { t: '“Benim kolum çarptı Ferit Bey. Çocuğun suçu yok.”', to: 'g5g', set: 'garson_ustlen' },
+        { t: 'Leyla’ya peçeteni uzat, bir şey deme.', to: 'g5g', set: 'garson_sus' }] },
+
+    g5g: { set: 'vapur', mood: 'gergin', on: ['ferit', 'leyla'], lines: [
+      [N, 'Ferit sana bakıyor, sonra garsona. “Misafirin kolu” diyor. “Peki. Kalabilirsin.” Garson tepsiyi göğsüne bastırıp mutfağa koşuyor; kapıda dönüp sana bir an bakıyor.', 'garson_ustlen'],
+      [N, 'Garson başını önüne eğip mutfağa yürüyor. Leyla peçeteyle elbisesini siliyor, gözü garsonun arkasında.', 'garson_sus'],
+      [N, 'Ferit yeni bir şişe açtırıyor. Lekeli örtünün üstüne temiz bir peçete serip hiçbir şey olmamış gibi devam ediyor.'],
+      [N, 'Tatlı gelirken Ferit’in telefonu çalıyor. Ekrana bakıp “Affedersiniz” diyor ve koridora çıkıyor. Kapıyı tam kapatmıyor.']],
+      ipucu: 'Ferit bu sofradan kalkacak kadar önemli bir telefon bekliyormuş.',
+      choices: [
+        { t: 'Lavaboya gidiyormuş gibi kalk, koridorun ağzında dur.', to: 'g5t', set: 'telefon_dinle' },
+        { t: 'Leyla’yla kal, şarabın lekesine tuz dök.', to: 'g5t', set: 'telefon_kal' }] },
+
+    g5t: { set: 'vapur', mood: 'gergin', on: ['leyla'], lines: [
+      [N, 'Ferit’in sesi koridorda alçak ama net: “Yeter dedin, duydum. Ama hala, o çocuk konuşursa…” Sonra susuyor, karşıdakini dinliyor. “Peki. Bu gecelik.”', 'telefon_dinle'],
+      [N, 'Hala. Rüstem’in notu aklına geliyor: “Halaya sor.” Ferit telefonu kapatmadan önce geri dönüp masaya yürüyorsun.', 'telefon_dinle'],
+      [N, 'Leyla lekeye tuz serperken sesini alçaltıyor: “Telefona bakarken elleri titredi. Ferit’in elleri hiç titremez.”', 'telefon_kal'],
+      ['ferit', 'Kusura bakmayın. Ailevi bir mesele. Ailem küçük ama çok konuşur.']],
+      next: 'g5b' },
+
+    g5b: { set: 'vapur', mood: 'gergin', on: ['ferit', 'leyla'], lines: [
       ['ferit', 'Tatlıdan sonra güverteye çıkacağım. Hava almayı severim. Kaptanım çayını getirir, tayfalarım dokuzda kâğıt oynar. Burası benim evim.'],
       [N, 'Masadan kalkarken Ferit mendilini düşürüyor. Sen eğilip alana kadar gözü salonun dibindeki koridora kayıyor, sonra hemen sana dönüyor.'],
       [N, 'Ferit güverteye çıkıyor. Salonda yalnızca garsonlar ve Leyla kalıyor.']],
@@ -158,13 +243,14 @@ export const bolum6 = {
         { t: '“Git. On dakika.”', to: 'g7', set: 'leyla_oyalar', guven: { leyla: +1 } },
         { t: '“Hayır. Sen benimle kal, kapıda bekle.”', to: 'g7', set: 'leyla_kapida' }] },
 
-    g7: { set: 'vapur', mood: 'gergin', on: ['rustem', 'leyla?leyla_kapida'], soru: 'Rüstem’i mi, poliçeyi mi?', tepki: [{ satir: 4, secenekler: [{ t: 'Haklısın.', y: 1 }, { t: '(başını salla)', y: 0 }, { t: 'Bilmiyorum ki.', y: -1 }] }], lines: [
+    g7: { set: 'vapur', mood: 'gergin', on: ['rustem', 'leyla?leyla_kapida'], soru: 'Rüstem’i mi, poliçeyi mi?', tepki: [{ satir: 4, secenekler: [{ t: 'Sus, çıkarıyorum seni.', y: 1, cevap: 'Çabuk kuzum. Ayak sesi var.' }, { t: '(iplere bak)', y: 0 }, { t: 'Kendin geldin, aferin!', y: -1, cevap: 'Biliyorum. Sonra söversin, önce çöz.' }] }], lines: [
       [N, 'Kamaranın kapısında pirinç bir levha var: “Armatör.” İçeride bir masa, bir kasa, duvarda içi boş bir fotoğraf çerçevesi.'],
       [N, 'Masadaki dosyanın kapağında Mavi Körfez yazıyor. İçinde bir sigorta poliçesi: Eski Ambar’daki sandıklar yüklü bir bedelle sigortalanmış, yangından altı gün önce. Altında Ferit’in imzası var.'],
       [N, 'Ayağının altından boğuk bir ses geliyor. Halının altında bir ambar kapağı var; kaldırınca aşağıda Rüstem’i görüyorsun.'],
       [N, 'Elleri arkadan bağlı, yüzü morarmış. Seni görünce gözleri doluyor.'],
       ['rustem', 'Kendi geldim kuzum. Ferit beni korur sandım. Barış sabahı beş buçukta bu vapur ambarın iskelesine yanaştı. Salonun penceresinden gördüm. İki adam, üç şişe.'],
-      [N, 'Koridordan ayak sesleri geliyor. Tayfalar dokuzda kâğıt oynamak için iniyor; ya Rüstem’i çıkarırsın ya poliçeyi alırsın, ikisine vakit yok.']],
+      [N, 'Koridordan ayak sesleri geliyor. Tayfalar dokuzda kâğıt oynamak için iniyor; ya Rüstem’i çıkarırsın ya poliçeyi alırsın, ikisine vakit yok.'],
+      [N, 'Koridorun başından bir tepsi şangırtısı geliyor. Genç garson tabakları yere düşürmüş, tayfalar ona bağırıyor; ayak sesleri bir dakika duruyor.', 'garson_ustlen']],
       ipucu: 'Bir kâğıt seni masada kazandırabilir. Bir adam da sana hayatı boyunca borçlu kalabilir.',
       choices: [
         { t: 'Poliçeyi bırak. Rüstem’in iplerini kes, onu filikaya indir.', to: 'g7b', set: 'k6_rustem_kurtar', adim: 'r6_vapur.kamara', guven: { kadir: +1 },
@@ -178,16 +264,19 @@ export const bolum6 = {
       [N, 'Filika karanlığa doğru kürek çekerek uzaklaşıyor. Poliçe masada, açık bıraktığın yerde kalıyor.', 'k6_rustem_kurtar'],
       [N, 'Poliçeyi gömleğinin içine sokup kapağı kapatıyorsun. Aşağıdan Rüstem’in boğuk sesi geliyor: “Kuzum!”', 'k6_police_al'],
       [N, 'Kapıdan çıkarken bir tayfa koridora giriyor. Sana bakıyor, sonra kamara kapısına. Bir şey demeden yürüyüp geçiyor.', 'k6_police_al'],
+      [N, 'Merdivenin dibinde genç garson duruyor. Tepsiyi kaldırıp seni tayfaların gözünden saklıyor, sonra hiçbir şey olmamış gibi yürüyor.', 'garson_ustlen'],
       [N, 'Güverteden Leyla’nın kahkahası geliyor. Merdivenden çıkıyorsun.']],
       next: 'g8' },
 
-    g8: { set: 'vapur_guverte', mood: 'gece', on: ['ferit', 'leyla'], soru: 'Maça kızını ne yapacaksın?', tepki: [{ satir: 4, secenekler: [{ t: 'Anlıyorum.', y: 1 }, { t: '(sus)', y: 0 }, { t: 'Emin misin?', y: -1 }] }], lines: [
+    g8: { set: 'vapur_guverte', mood: 'gece', on: ['ferit', 'leyla'], soru: 'Maça kızını ne yapacaksın?', tepki: [{ satir: 4, secenekler: [{ t: 'Ön masa mı?', y: 1, cevap: 'Babamın hiç oturamadığı masa.' }, { t: '(denize bak)', y: 0 }, { t: 'Ben satılık değilim.', y: -1, ifade: 'kizgin', cevap: 'Herkes satılıktır. Yalnızca fiyat değişir.' }] }], lines: [
       [N, 'Ferit güvertenin korkuluğuna yaslanmış, Leyla’nın küpelerine bakıyor.'],
       ['ferit', 'Babamın tek bir fotoğrafı vardı. Yanında genç bir kadın, kulağında tam bu küpeler. Mualla Hanım. Hüsnü Reis bu küpeleri gelinine vermiş demek.'],
       [N, 'Leyla elini kulağına götürüyor. Ferit sana dönüyor ve sesini alçaltıyor.'],
       ['ferit', 'Maça kızı sizde. Biliyorum. Yedi günün sonunda o masada onu gösterin, Kadir Baba’nın hilekâr olduğunu herkes duysun. Barış biter.'],
       ['ferit', 'Karşılığında Körfez’de size bir yer var. Bir masa, bir sandalye. Arka masa değil, ön masa.'],
-      [N, 'Cebindeki kartın köşesi parmağına batıyor. Bu sesi daha önce bir yerde duydun; Saniye Hanım’ın telefonunda “çocuk” diye çağrılan ses.']],
+      [N, 'Cebindeki kartın köşesi parmağına batıyor. Bu sesi daha önce bir yerde duydun; Saniye Hanım’ın telefonunda “çocuk” diye çağrılan ses.'],
+      [N, 'Koridordaki telefonu düşünüyorsun. “Hala” dedi. Saniye Hanım’ın ahizesindeki ruj izi gözünün önüne geliyor.', 'telefon_dinle'],
+      [N, 'Ferit Leyla’nın tek küpesine bakıyor. “Öbürü?” diyor. Leyla cebine dokunuyor: “Bende. Her şeyi bir yere takmam.”', 'kupe_tek']],
       ipucu: 'Kartı Ferit’e verirsen yedi gün sonra masada o konuşur. Saklarsan bir düşmanın olur. Ama bir üçüncü yol da var.',
       choices: [
         { t: '“Kart bende kalacak Ferit Bey.”', to: 'g8b', set: 'k6_kart_sakla', adim: 'r6_vapur.kart', guven: { kadir: +1 },
@@ -230,8 +319,13 @@ export const bolum6 = {
       ['ferit', 'Kaptan! Ben emir vermedim!'],
       [N, 'Beyaz Körfez yanmış iskelenin dibine yanaşıyor. Kaptan dümenin başından seninle bir an göz göze geliyor, sonra sigarasını denize atıyor.'],
       [N, 'İskelede iki adam bekliyor. Kadir Baba ile Şahin Reis; adamları yok, yalnızlar.'],
+      [N, 'Balıkçı tezgâhını toplamış ama gitmemiş. İki reisin biraz gerisinde, elinde kova, bekliyor. Seni görünce başını bir kez sallıyor.', 'balikci_soz'],
+      [N, 'Balıkçının tezgâhı boş. Yerde ezilmiş bir midye kabuğu ve bir tayfa sigarasının izmariti kalmış.', 'balikci_para'],
       [N, 'Ambarın karanlığında bir filika kıyıya çekilmiş. Yanında ıslak bir iz yokuşa doğru uzanıyor.', 'k6_rustem_kurtar'],
       [N, 'Gömleğinin içindeki poliçe kâğıdı her adımda hışırdıyor.', 'k6_police_al'],
+      [N, 'Yokuşun başında bir polis arabasının farları yanıyor. Komiser saat tam on ikide gelmiş, motoru kapatmadan bekliyor.', 'halit_haber'],
+      [N, 'Kadir Baba sırtındaki ceketine bakıyor. “Ferit tanıdı mı?” diyor. Başını sallıyorsun. “İyi” diyor. “Tanısın.”', 'giy_kadir'],
+      [N, 'Şahin Reis smokinin pullarına bakıp bir an gülümsüyor. “Orkestra şefinin smokini” diyor. “Babam o adamı severdi.”', 'giy_smokin'],
       ['sahin', 'Yirmi yıl önceki geceyi ikimiz anlatacağız.'],
       ['kadir', 'Ama önce sen anlat {evlat}. Bu vapurda ne gördün?']],
       gelecek: 'İki reis yirmi yıl önceki geceyi anlatmaya hazır. Ambarın yerinde iki anahtarla açılan bir kasa bekliyor.' }

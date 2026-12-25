@@ -137,3 +137,29 @@ Kanonu değiştirmez; gizeme yeni delil eklenmez (oyunlar yalnızca görülmüş
   f2r -> g5sira Hilmi’nin defterine Rüstem’in gecesi (pencere ve yağmur borusu, ilk şeker kâğıdı, fırının önünde ıslık, iskele merdiveni, 03.10 özel sefer) -> g5sira_iyi / _kotu -> f3; g5_iz_sirali / _karisik f8’de Leyla (pusulanın “nane şekerlerini topla”sı). f5 bölündü (ilk kısım f5’te) -> g5kanit Tahsin’e eli boş gelinmez: Rüstem’in nane şekeri kâğıtları (her yolda) ya da senet_devri doğru, şeker kâğıdı ve yağ şişesi yanlış, puro komik -> g5kanit_iyi / _kotu -> f5b (suret satırında Tahsin). f6b süreli (varsayılan halit_bekle). f8r -> g5leyla gece yarısı Leyla üst kattan yazıyor (“ezanda babamın arkasında mı, senin yanında mı?”) -> g5_leyla_yan / _goz / _sonra (6. bölüm g3’te Leyla). f2r’de Nejat sahnede (bilet_iskele).
 - 6: soğuk açılış (yanmış iskelede iki reis yan yana). Görev `r6_vapur` (saniye = g1, kadir = g2, plan = g6sira, salon = g6ara, rustem = g6kanit, kart = g7; 4 yeter; ödül sahin +1). Yan `r6_yan` (leyla = g3, sofra = g4, secti = g4r, kupe = g6).
   g2c -> g6sira Nejat’ın çarkçı Yusuf’un karısı Nesrin’den aldığı peçete, Tahsin düzeltiyor (sofrada tatlıya kadar otur, kaptan çayına, Ferit tatlıdan sonra güverteye, tayfalar dokuzda kâğıtta, düdükle salona; bölümün uzun konuşması) -> g6sira_iyi / _kotu -> g3; g6_plan_tam / _karisik g3’te Leyla ve g4c’de. g4b bölündü -> g6ara vapur salonunda (Leyla’nın Floransa’da onardığı saat, can simidinde boyanın altından CEMİL REİS — Ferit adı sofrada söyledikten sonra, sırada üç kâğıt kayık) -> g6ara_iyi / _kotu -> g4c; g6_salon_tam / _eksik g8’de Leyla. g5 bölündü -> g6kanit bağlı Rüstem “seni Ferit mi yolladı?”: nane şekeri kâğıtları (her yolda), pusula (pusula_sakli) ya da bilet (bilet_cepte) doğru, şeker kâğıdı yanlış, lacivert mendil komik -> g6kanit_iyi / _kotu -> g5k; g6_rustem_guven / _suphe g5k’de Rüstem. g6 süreli (varsayılan sessiz_izle). g7’de Ferit’in dört satırı vapur düdüğüyle bölündü.
+
+## Genişletme (25 Aralık 2026, 4-9. bölüm ~2.200 kelimeye)
+Karar omurgası, sonlar ve koşulları değişmedi. Yeni sahnelerin bayrakları yalnızca kendi bölümünde okunur; 8-9. bölüm eklerinde güven
+değişikliği yok. Yeni konuşan karakter yok (İlyas, Hilmi, Yaşar Abi, Nesrin, balıkçı, motorcu anlatıcı ağzından). Genel tepki çipleri
+("Anlıyorum / (sus) / Emin misin?", "Haklısın / (başını salla) / Bilmiyorum ki") 4-9. bölümde satırına özgü hâle getirildi. 1. bölüme dokunulmadı.
+- 4: d1b ambarın bekçisi İlyas, beş yüz lira ve mavi dümenli şeker kâğıdı, “topallıyordu” (bekci_koru / _halit / _birak → d2b, d4);
+  d5c papağan Cevdet Komiser’in “Yazdım!”ını taklit ediyor (cevdet4_ort / _ceviz / _birak → d6); d7b Nejat’ın tahsildarı, senet el
+  değiştirdi, “parayı beyaz vapurda sayıyorlar” (tahsildar_sor / _kadir / _birak → d7c, d10).
+- 5: f2c Hilmi’nin arabası yokuşta durur (araba_it / _dua / _dolmus → f2d, f3, f4b), Ferit Hilmi’ye şoförlük teklif etmiş
+  (hilmi_soyle / _goz / _sen → f9); f5b Leyla enkaza gider ya da bekler (enkaz_leyla / _sonra → f6, f7: iki delikli erimiş kilit);
+  f6d Ferit’in adamı tespihi soruyor, k4_tespih_* okunur (tespih_onune / tespih_yalan → f7, f9).
+- 6: g2c Nejat’ın halasının son gecesinden kalma pullu smokin ya da Kadir Baba’nın ceketi (giy_smokin / _kadir / _kendi → g3z, g3c, g9);
+  g3 Leyla’nın kırık küpe kilidi (kupe_igne / _tek → g8); g3b Komiser iskelede, k5_halit_* okunur (halit_haber / _habersiz → g9);
+  balıkçı tanık (balikci_soz / _para / _yok → g9); g5 garson şarabı döker (garson_ustlen / _sus → g7, g7b); g5g Ferit’in telefonu:
+  “hala” (telefon_dinle / _kal → g8).
+- 7: h5e hastane asansörü durur, Kadir Baba dar yerden korkar (asansor_husnu / _alarm / _mum → h6b); h6k karakolda Nejat’ın dilekçesi
+  (nejat_imza / _bekle → h7); h7k Nesrin’in kazı (kaz_dur / _simit / _kac → h8, h9); h10 gece yarısı Saniye Hanım valizini topluyor
+  (saniye_tasi / _sor / _git → h10b).
+- 8: i1b Kadir Baba’nın kırk bir yıllık gazino programı (program_al / _kendi → i2, i6, i8k); i2c motorun mazot filtresi (kurek_cek /
+  motor_tamir → i2e, i8k); i2e kumda Ferit’in gözcüsünün filikası (filika_coz / _bak / _birak → i3, i3b, i9); i4b Mualla Hanım’ın kalp
+  ilacı (ilac_soz / _bugun → i4c, i8); i5 keçi “Kadir” astarı çiğniyor (keci_kov / _simit / _sor); i8r iskelede kilitlenen gazinonun
+  haberini getiren Nejat (nejat_ev8 / nejat_yaninda8 → i9).
+- 9: j1 kahvehanenin bahis tahtası (bahis_baris / _sil / _yok → j1b, j6c, j8b); j2p pikapta ezan için bekleyen “Mavi Körfez” plağı
+  (plak_al / _degis / _kal → j9); j2q kovulan garson Yaşar Abi (yasar_kal / _tasi → j8, j9); j3 Tahsin’in yirmi yıllık purosu
+  (puro_yak / _bekle → j3b); j6 sarman kedi peyniri kapar (kedi_kov / _birak → j6k, j6b); j7n yalnızca k2_nejat_ver yolunda iskelede
+  Nejat ve mühürlü şişe (nejat_kaldir / _otur → j8); j8c gece yarısı Kadir Baba’nın çayı (kadir_kapiya / _arkada → j8d, j9).
