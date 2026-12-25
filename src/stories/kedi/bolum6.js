@@ -90,7 +90,8 @@ export const bolum6 = {
     f0e: { set: 'ofis', mood: 'gergin', on: ['begum'], lines: [
       [N, 'Asansör zemin katta duruyor. Eksper kapı açılmadan düğmeye basıp kapıyı kapalı tutuyor.'],
       [N, '“Bu kaydı size dinlettiğimi kimse bilmemeli” diyor. “Dosya benim değil, müdürün. Üç çocuğum var, biri üniversitede.”'],
-      [N, 'Şerit metreyi iki eliyle sıkıyor. Gözlüğünün arkasında gözleri kapıya kayıyor.'],
+      [N, 'Şerit metreyi iki eliyle sıkıyor. Gözlüğünün arkasında gözleri kapıya kayıyor. Asansörün düğmesinin üstündeki parmağı beyazlamış.'],
+      [N, 'Begüm Hanım ona bir şey söylemek için ağzını açıyor, sonra kapatıyor. Kırk yıldır kimseye “Lütfen” dememiş; şimdi de diyemiyor.'],
       [N, '“Kayıt dosyada duruyor. Kaybolmaz. Ama benim adım bir yerde geçerse ben kaybolurum.”']],
       ipucu: 'Bir tanık seni korkarak yardım etti. Onu nasıl koruyacağın, yarın onun yerine kimin konuşacağını belirler.',
       choices: [

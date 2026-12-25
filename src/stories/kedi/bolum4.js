@@ -224,7 +224,8 @@ export const bolum4 = {
       [N, 'Hatice’den kurtulan postacı bir zarfı masaya bırakıp kaçıyor. Kırmızı damgalı: elektrik idaresi, son ihtar.'],
       [N, 'Ali zarfı açmadan çekmeceye koymaya çalışıyor. Çekmece aynı renk zarflarla dolu; kapanmıyor.'],
       ['ali', 'Cuma kesiyorlarmış. Kafeslerin ısıtıcısı, buzdolabındaki aşılar. Bir şey bulurum. Hep bulurum.'],
-      [N, 'Telefonunda Sultan’ın hesabı açık. Bir milyon takipçi. Ali’nin sesi rahat ama elleri zarfı buruşturuyor.']],
+      [N, 'Telefonunda Sultan’ın hesabı açık. Bir milyon takipçi. Ali’nin sesi rahat ama elleri zarfı buruşturuyor.'],
+      [N, 'Avluda Hatice postacının düşürdüğü kalemi gagasıyla alıp Ali’nin ayaklarının dibine bırakıyor, sonra tıslayıp uzaklaşıyor. Ali kalemi alıp önlüğünün cebine koyuyor.']],
       ipucu: 'Bir barınağın borcu senin sorunun değil. Ama elinde bir milyon kişiye ulaşan bir telefon var.',
       choices: [
         { t: 'Kendi kartınla faturanın bir kısmını öde.', to: 'd2y', set: 'd2_fatura_ode' },

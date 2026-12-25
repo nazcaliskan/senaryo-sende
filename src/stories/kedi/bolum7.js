@@ -106,6 +106,8 @@ export const bolum7 = {
       [N, 'Begüm Hanım formu imzalıyor. İmzası titrek, harfleri büyük. “Kırk yıldır bir kâğıdı kendim imzalamadım” diyor.', 'g0_para_begum'],
       [N, 'Tolga eski kahverengi çantayı alıyor, kapağını açıyor. İçinde Nihat Bey’in kırk yıllık çay peçeteleri katlı duruyor. Peçeteleri çıkarmadan gazeteleri üstüne diziyor.', 'g0_canta_nihat'],
       [N, 'Tolga Paris valizinin içine gazeteleri diziyor. “Can teyzesinin valizini görünce düşünmez bile” diyor. “İyi seçim.” Begüm Hanım valizine bir daha bakmıyor.', 'g0_canta_paris'],
+      [N, 'Banka müdürü kapıdan çıkarken salondaki boş kedi yatağına bir an bakıyor. Bir şey söylemiyor; görevliler çantayı salonun ortasında bırakıp çıkıyor.', 'k6_para_hazir'],
+      [N, 'Tolga kapıdan çıkarken salondaki boş kedi yatağına bir an bakıyor, sonra hapşırıyor. “Boşken bile” diyor. “Tüyü kalmış.”', 'k6_para_yok'],
       [N, 'Sonra Begüm Hanım seni giyinme odasına çağırıyor. “Gel” diyor. “Kedi şovuna böyle gidemezsin.”']],
       next: 'g0x' },
 
@@ -222,7 +224,7 @@ export const bolum7 = {
       next: 'g2k' },
 
     g2k: { set: 'gazino', on: [], lines: [
-      [N, 'Kadın seni görünce fönü kapatıyor. Elinde buruşmuş bir kartvizit var; üstünde altın renkli bir hurma ağacı.'],
+      [N, 'Kadın seni görünce fönü kapatıyor. Elinde buruşmuş bir kartvizit var; üstünde altın renkli bir hurma ağacı. Peruğuna bakmıyor; jüri kartına bakıyor.'],
       [N, '“Bir adam kedimi almak istedi” diyor. “Az önce. Dubai’ye, çok para verdi. Satmam dedim. ‘Satarsınız’ dedi, gülerek. Kedimin adını biliyordu.”'],
       [N, 'Kadın kedisinin kurdelesini düzeltirken parmakları titriyor. Kedinin boynunda yarışma numarası asılı: kırk iki. Kapıdan bir görevli “Kırk iki, beş dakika!” diye sesleniyor.'],
       [N, 'İran kedisi uyanıp sahibinin elini yalıyor. Kadın kartviziti sana uzatıyor; kartı bir an önce elinden çıkarmak ister gibi.']],

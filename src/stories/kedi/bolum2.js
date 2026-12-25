@@ -173,7 +173,8 @@ export const bolum2 = {
       [N, 'Kafeye yürürken eteğinden biri çekiştiriyor. Sekiz dokuz yaşında bir kız, elinde elle yazılmış bir ilan.'],
       [N, 'İlanda kurşun kalemle çizilmiş tekir bir kedi var. Altında: “PAMUK KAYIP. SOL KULAĞI YIRTIK. ÇOK SEVER.” Bir de bir telefon numarası.'],
       [N, 'Kız seni Sultan’ın videolarından tanıyor. “Siz kedi buluyorsunuz” diyor. “Benimkini de bulur musunuz?”'],
-      [N, 'Fikriye Teyze banktan size bakıyor. Arabasındaki mama kutularının üstünde telefonu duruyor; iki yüz teyze bir tık uzakta.']],
+      [N, 'Fikriye Teyze banktan size bakıyor. Arabasındaki mama kutularının üstünde telefonu duruyor; iki yüz teyze bir tık uzakta.'],
+      [N, 'Kızın ayakkabısının bağı çözülmüş, ilanın kenarı yağmurdan kabarmış. Sabahtan beri bütün sahili dolaşmış olmalı.']],
       ipucu: 'Sultan’ı arıyorsun ama sahilde kaybolan tek kedi o değil. Bir küçük kediyi bulmak büyüğünü bulmana engel mi?',
       choices: [
         { t: 'İlanın fotoğrafını çek, Fikriye Teyze’ye uzat: “Bunu da gruba atalım.”', to: 'b4', set: 'b3_pamuk_grup' },
