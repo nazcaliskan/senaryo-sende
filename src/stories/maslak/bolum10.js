@@ -68,9 +68,11 @@ export const bolum10 = {
         { t: 'Eda yolda.', to: 'j1', sonuc: 'iyi', set: 'g10_eda_iyi', adim: 'm10_masa.eda' },
         { t: 'Eda yine de geliyor.', to: 'j1', set: 'g10_eda_orta' }] },
 
-    j1: { set: 'resmi_daire', on: ['eda', 'nermin', 'sarp?sarp_red'], soru: 'Eda’yı masaya çağırıyor musun?', lines: [
+    j1: { set: 'resmi_daire', on: ['eda', 'nermin', 'sarp?sarp_gelsin'], soru: 'Eda’yı masaya çağırıyor musun?', lines: [
       [N, 'Çağlayan Adliyesi. Koridorlar insanlarla, ellerinde dosyalarla dolu. Bir köşede simit satan adam bağırmıyor, sadece bekliyor.'],
-      [N, 'Dört numaralı odanın önünde Eda bekliyor. Yanında Sarp; kravatsız, gözleri uykusuz.', 'sarp_red'],
+      [N, 'Hasan Bey seni tanıyor ve tepsisinden bir simit uzatıyor. “Ne istediğini biliyor musun bu sefer?” diye soruyor.', 'simit_hasan'],
+      [N, 'Sarp da koridorda, duvara yaslanmış. Gece söz vermişti; gelmiş.', 'sarp_gelsin'],
+      [N, 'Dört numaralı odanın önünde Eda bekliyor. Sarp kravatsız; gözleri uykusuz.', 'sarp_red'],
       ['eda', 'Bak, düşündüm. Ben içeri girip konuşurum. Listenin üç hafta önce hazır olduğunu, adının sonradan eklendiğini söylerim. Bordroda tarihi var.'],
       ['eda', 'Hakan zaten biliyor senin yanında olduğumu. Kaybedecek bir şeyim kalmadı.', 'k5_ref_eda'],
       ['eda', 'Fotoğraflar da bende. Hepsini masaya koyarım.', 'eda_kasim'],
@@ -122,11 +124,14 @@ export const bolum10 = {
     j4: { set: 'resmi_daire', on: ['levent', 'hakan', 'kerem', 'nermin', 'eda?k10_eda_cagir'], soru: 'Ne yapıyorsun?', lines: [
       [N, 'Dört numaralı oda. Levent Bey herkese Rize çayı koyuyor. Hakan Bey bu kez elini tek elle sıkıyor.'],
       ['kerem', 'Müvekkilimizin nihai teklifi: dört brüt maaş, olumlu referans mektubu, karşılıklı ibra ve gizlilik.'],
+      [N, 'Levent Bey bir kâğıdı okuyor: Kerem Sayın’ın kafede, avukatsız yaptığı görüşmenin tutanağı. Kerem Sayın’ın kulakları kızarıyor.', 'kerem_nermin'],
       ['kerem', 'Ayrıca LinkedIn paylaşımınızın ekran görüntüleri elimizde. İmza olmazsa hakaret davası açacağız.', 'k9_ifsa_yayinla'],
       [N, 'Kerem Sayın sayfayı çeviriyor. Hakan Bey pencereden dışarı bakıyor.'],
       ['kerem', 'İhtarnamedeki belgeleri sildiğinizi de biliyoruz. Bu, delil karartmadır.', 'k7_mail_sil'],
       ['kerem', 'Bir de hukuka aykırı bir ses kaydından haberdarız. Onu masaya koyamazsınız.', 'k4_kayit_ac'],
       ['levent', 'Sizi dinliyorum. Acelemiz yok.'],
+      [N, 'Levent Bey sana bakıp hafifçe başını sallıyor. Kâğıtla geleceğini söylemiştin.', 'levent_soz'],
+      [N, 'Nermin Hanım masaya bir ekran görüntüsü bırakıyor: “Dördü için ne yapman gerektiğini biliyorsun. H.” Hakan Bey’in yüzü bir an kayıyor.', 'h_nermin'],
       [N, 'Mavi kalem masanın ortasında. Nermin Hanım dizine hafifçe vuruyor: sen konuş.']],
       ipucu: 'Kâğıtlarını masaya koyabilirsin. Ya da kalemi alıp bitirebilirsin.',
       choices: [

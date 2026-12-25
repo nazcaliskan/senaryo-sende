@@ -125,12 +125,24 @@ export const bolum5 = {
       [N, 'Kimseyi yazmazsan Pınar Hanım İK’yı, yani Burcu Hanım’ı arar.']],
       ipucu: 'Referans verdiğin kişi, senin hakkında konuşurken kendisi hakkında da bir şey söyler.',
       choices: [
-        { t: '“Eda Kaya. Finanstan, altı yıllık çalışma arkadaşım.”', to: 'e6', set: 'k5_ref_eda', guven: { eda: +1 }, adim: 'm5_is.ref',
+        { t: '“Eda Kaya. Finanstan, altı yıllık çalışma arkadaşım.”', to: 'e5b', set: 'k5_ref_eda', guven: { eda: +1 }, adim: 'm5_is.ref',
           buyuk: 'Eda’nın adını verdin. Artık o da bu işin içinde.' },
-        { t: '“Hakan Akın. Satış direktörüm.”', to: 'e6', set: 'k5_ref_hakan', adim: 'm5_is.ref',
+        { t: '“Hakan Akın. Satış direktörüm.”', to: 'e5b', set: 'k5_ref_hakan', adim: 'm5_is.ref',
           buyuk: 'Hakan Bey’in adını verdin. Senin hakkında ne söyleneceğine o karar verecek.' },
-        { t: '“Netra’dan kimseyi yazmayın. İK arasın.”', to: 'e6', set: 'k5_ref_yok',
+        { t: '“Netra’dan kimseyi yazmayın. İK arasın.”', to: 'e5b', set: 'k5_ref_yok',
           buyuk: 'Kimsenin adını vermedin. Netra seni yalnızca İK’nın kâğıtlarıyla anlatacak.' }] },
+
+    e5b: { set: 'ofis', soru: 'Ne cevap veriyorsun?', lines: [
+      [N, 'Asansöre binerken telefonun titriyor. Pınar Hanım’ın referans araması bu kadar hızlı olmuş.'],
+      [N, 'Eda yazıyor: “pınar hanım aradı!! ne diyeceğimi bilemedim, altı yılı anlattım. ağlamadım merak etme. hakan koridordan geçti, gördü mü bilmiyorum.”', 'k5_ref_eda'],
+      [N, 'Kayıtsız numaradan bir mesaj: “Pınar aradı. Merak etme, iyi şeyler söyledim. Bir iyilik bir iyiliği doğurur. H.”', 'k5_ref_hakan'],
+      [N, 'Burcu Hanım’dan resmî bir mail: “Fırat Ödeme’den gelen referans talebi tarafımıza iletilmiştir. Yalnızca çalışma süreniz ve unvanınız teyit edilecektir.”', 'k5_ref_yok'],
+      [N, 'Asansör yirminci kattan zemine iniyor. Aynada kravatının yamuk olduğunu ancak şimdi görüyorsun.']],
+      ipucu: 'Referans bir telefonla biter sanılır. Ama arkasından bir mesaj gelir.',
+      choices: [
+        { t: 'Eda’ya yaz: “Sana bir pasta borçluyum.”', to: 'e6', set: 'ref_eda_tesekkur', guven: { eda: +1 }, if: 'k5_ref_eda' },
+        { t: 'Mesajı Nermin Hanım’a ilet.', to: 'e6', set: 'ref_hakan_nermin', if: 'k5_ref_hakan' },
+        { t: 'Cevap verme. Telefonu cebine koy.', to: 'e6', set: 'ref_sus' }] },
 
     e6: { set: 'ofis', lines: [
       [N, 'Bekleme salonunda kabanını alırken altmışlarında, kısa boylu bir kadın yanına oturuyor. Yüzü tanıdık geliyor.'],
@@ -164,10 +176,24 @@ export const bolum5 = {
       ['eda', 'Hakan bugün Pınar Hanım’la telefonda konuştu. Kapısı aralıktı. “Biraz zor bir insandır,” dedi senin için.', 'k5_ref_hakan'],
       ['eda', 'Bir şey daha. Hakan’ın üçüncü çeyrek primi senin yıllık maaşından fazla. Bordroda gördüm.'],
       ['eda', 'Hukuk da senin için bir klasör açmış. Klasörün adı “Risk”.']],
-      next: 'e9' },
+      next: 'e8n' },
+
+    e8n: { set: 'sokak', on: ['nermin'], soru: 'Nermin Hanım’a ne diyorsun?', lines: [
+      [N, 'Akşamüstü metrobüs durağında Nermin Hanım arıyor. Arabuluculuk başvurusu yapılmış, ilk toplantı on sekiz Kasım’da Çağlayan’da.'],
+      ['nermin', 'Bir de şunu sorayım: Fırat iş teklif ederse kabul edecek misiniz?'],
+      ['nermin', 'Ederseniz işe iade istemenin anlamı kalmaz. Masada para konuşuruz. Etmezseniz masada başka bir şey konuşuruz. İkisini aynı anda isteyemezsiniz.'],
+      [N, 'Metrobüs geliyor, kalabalık seni içeri itiyor. Nermin Hanım hâlâ hatta.']],
+      ipucu: 'Fırat bir iş. İşe iade ise Netra’ya dönmek. Nermin Hanım ikisini aynı masada savunamaz.',
+      choices: [
+        { t: '“Fırat teklif ederse alırım. Netra’ya dönmem.”', to: 'e9', set: 'nermin_firat', if: 'strateji_iade' },
+        { t: '“Netra’ya dönmek istiyorum. Fırat’ı beklemeyeceğim.”', to: 'e9', set: 'nermin_iade', if: 'strateji_iade' },
+        { t: '“Ben zaten hakkımı alıp çıkmak istiyorum. Fırat bunu değiştirmez.”', to: 'e9', set: 'nermin_para', if: 'strateji_para' }] },
 
     e9: { set: 'ev', on: ['anne'], soru: 'Bilezikleri alıyor musun?', lines: [
-      [N, 'Akşam Nermin Hanım’dan bir mesaj geliyor: arabuluculuk başvurusu yapılmış, ilk toplantı önümüzdeki hafta Çağlayan’da.'],
+      [N, 'Nermin Hanım “Peki,” diyor. “O zaman masada para konuşacağız. Pahalı konuşacağız.”', 'nermin_firat'],
+      [N, 'Nermin Hanım bir süre susuyor. “Zor ama doğru,” diyor. “Ben zoru severim.”', 'nermin_iade'],
+      [N, 'Nermin Hanım “Güzel,” diyor. “Net müvekkili severim.”', 'nermin_para'],
+      [N, 'Eve vardığında annen ile Deniz mutfakta. Annen Deniz’e tarhananın püf noktasını gösteriyor; Deniz not alıyor.', 'anne_bilir'],
       [N, 'Annen sofrayı topladıktan sonra yanına oturuyor ve çantasından bir mendil çıkarıyor. Mendilin içinde iki burgu bilezik var.', 'anne_bilir'],
       ['anne', 'Babanla evlenirken taktılar bunları. Otuz beş yıl. Bozdur, düğününe koy. Ben takmıyorum zaten.', 'anne_bilir'],
       [N, 'Teyzen sofrada Selin’in yeni arabasını anlatırken annen sana bakmıyor. Tabağına üçüncü kez tarhana koyuyor.', 'anne_yalan5'],

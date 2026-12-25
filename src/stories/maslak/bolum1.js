@@ -235,12 +235,12 @@ export const bolum1 = {
       [N, 'Kaşığı elinde, cevabını bekliyor.']],
       ipucu: 'Bu gece söylemezsen yarın sabah takım elbise giymen gerekecek.',
       choices: [
-        { t: '“Beni bugün işten çıkardılar.”', to: 'a9b', set: ['k1_deniz_soyle', 'deniz_bilir'], guven: { deniz: +1 },
+        { t: '“Beni bugün işten çıkardılar.”', to: 'a9f', set: ['k1_deniz_soyle', 'deniz_bilir'], guven: { deniz: +1 },
           buyuk: 'Deniz her şeyi ilk günden biliyor.' },
-        { t: '“Evet, masaları değiştirdiler. Boş ver, sen salonu anlat.”', to: 'a9b', set: 'k1_deniz_sakla',
+        { t: '“Evet, masaları değiştirdiler. Boş ver, sen salonu anlat.”', to: 'a9f', set: 'k1_deniz_sakla',
           buyuk: 'Deniz’e yalan söyledin. Bu yalanı yarın da taşıyacaksın.' }] },
 
-    a9b: { set: 'ev', on: ['deniz'], lines: [
+    a9f: { set: 'ev', on: ['deniz'], lines: [
       [N, 'Deniz kaşığı bırakıyor. Bir süre hiçbir şey demiyor, sonra kalkıp yanına oturuyor.', 'k1_deniz_soyle'],
       ['deniz', 'Kapora kimin umurunda. Sen iyi misin? Önce onu söyle.', 'k1_deniz_soyle'],
       [N, 'Ona her şeyi anlatıyorsun: Boğaziçi odasını, peçete kutusunu, mavi kalemi. Çorba soğuyor, ikiniz de fark etmiyorsunuz.', 'k1_deniz_soyle'],
@@ -277,10 +277,10 @@ export const bolum1 = {
       [N, 'Deniz yandan sana bakıyor. Annene söylemek, Bursa’daki bütün aileye söylemek demek; teyzen yarın sabaha herkese yetiştirir.']],
       ipucu: 'Annen bir şeyin ters gittiğini sesinden anlar. Ne kadarını duymak istediğini sen seçiyorsun.',
       choices: [
-        { t: '“Biraz yorgunum anne. Pazartesi işte.”', to: 'a10', set: 'anne_yorgun' },
-        { t: '“Anne, yarın uzun konuşalım olur mu? Bugün çok uzun bir gündü.”', to: 'a10', set: 'anne_yarin', guven: { anne: +1 } }] },
+        { t: '“Biraz yorgunum anne. Pazartesi işte.”', to: 'a9b', set: 'anne_yorgun' },
+        { t: '“Anne, yarın uzun konuşalım olur mu? Bugün çok uzun bir gündü.”', to: 'a9b', set: 'anne_yarin', guven: { anne: +1 } }] },
 
-    a10: { set: 'ev', mood: 'gece', on: ['deniz'], lines: [
+    a9b: { set: 'ev', mood: 'gece', on: ['deniz'], lines: [
       [N, 'Annen “Peki kuzum,” diyor, sonra sesini alçaltıp ekliyor: “Ama yarın unutma.” Telefonu kapattığında Deniz elini omzuna koyuyor.', 'anne_yarin'],
       [N, 'Annen Selin’in yeni odasını, pencereden görünen manzarayı anlatıyor. Sen “Ne güzel,” diyorsun, üç kere.', 'anne_yorgun'],
       [N, 'Yatmadan önce alarmı altı kırk beşe kuruyorsun. Takım elbiseni dolabın kapağına asıyorsun.', 'k1_deniz_sakla'],

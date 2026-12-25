@@ -60,12 +60,26 @@ export const bolum8 = {
       [N, 'Pınar Hanım cevabını pazartesiye kadar bekleyebileceğini yazmış. Ama sen cevabı şimdi biliyorsun gibi.']],
       ipucu: 'Fırat bir iş. Ama Orhan Bey de o işin içinde.',
       choices: [
-        { t: 'Teklifi kabul et. Yedi Aralık’ta başlıyorsun.', to: 'h3', set: 'k8_firat_kabul', adim: 'm8_hafta.firat',
-          buyuk: 'Fırat’ı kabul ettin. Yedi Aralık’ta yeni bir turnikeden geçeceksin.' },
-        { t: 'Teklifi reddet. Hakan Bey’in arkadaşının yanında çalışmayacaksın.', to: 'h3', set: 'k8_firat_ret', guven: { yusuf: +1 }, adim: 'm8_hafta.firat',
+        { t: 'Teklifi kabul et. Yedi Aralık’ta başlıyorsun.', set: 'k8_firat_kabul', adim: 'm8_hafta.firat',
+          buyuk: 'Fırat’ı kabul ettin. Yedi Aralık’ta yeni bir turnikeden geçeceksin.', to: 'h2b' },
+        { t: 'Teklifi reddet. Hakan Bey’in arkadaşının yanında çalışmayacaksın.', to: 'h2b', set: 'k8_firat_ret', guven: { yusuf: +1 }, adim: 'm8_hafta.firat',
           buyuk: 'Fırat’ı reddettin. Masaya işsiz oturacaksın.' }] },
 
+    h2b: { set: 'ev', soru: 'Gönül Hanım’a ne diyorsun?', lines: [
+      [N, 'Akşam telefonun çalıyor. Ekranda “Gönül Hanım” yazıyor: Deniz’in annesi. Seni ilk kez kendisi arıyor.'],
+      [N, '“Deniz bana her şeyi anlattı,” diyor, emekli öğretmen sesiyle. “Ben kırk bin koydum o salona. Şimdi bir şey soracağım, dürüst cevap ver.”'],
+      [N, '“Düğün olacak mı? Haziranda?”'],
+      [N, 'Masanın üstünde salonun sözleşmesi duruyor. Tarih kırmızı kalemle daire içine alınmış.', 'k4_dugun_ayni'],
+      [N, 'Salonun ertelenen tarihi için yeni sözleşme hâlâ imzasız. Deniz her akşam ona bakıp kaldırıyor.', 'k4_dugun_ertele'],
+      [N, 'Küçültülen düğünün yeni listesi buzdolabının kapağında. Gönül Hanım’ın adının yanında bir soru işareti var; kaç kişi getireceği belli değil.', 'k4_dugun_kucuk']],
+      ipucu: 'Deniz’in annesi bir söz istiyor. Verdiğin söz Deniz’e de ulaşacak.',
+      choices: [
+        { t: '“Olacak Gönül Hanım. Söz.”', to: 'h3', set: 'gonul_soz', guven: { deniz: +1 } },
+        { t: '“Bilmiyorum. Önce bu işin bitmesi lazım.”', to: 'h3', set: 'gonul_durust' }] },
+
     h3: { set: 'kafe', on: ['yusuf'], lines: [
+      [N, 'Gönül Hanım bir süre susuyor. “Peki,” diyor. “Ben de bilmeden bekleyeyim o zaman.”', 'gonul_durust'],
+      [N, 'Gönül Hanım “Bunu Deniz’e ben söylemeyeceğim,” diyor. “Sen söyleyeceksin.” Sesi biraz yumuşamış.', 'gonul_soz'],
       [N, 'Pazartesi sabahı bankadan bir mesaj geliyor: kıdem tazminatın hesabına yatmış. Rakam büyük, ama ömrünün altı yılı kadar büyük değil.'],
       [N, 'Sıfırıncı Kat’a girdiğinde içeride yeşil tişörtlü iki adam var. Biri metre çekiyor, öbürü tabletine bir şeyler yazıyor.'],
       [N, '“Bu tezgâh gider,” diyor metreli olan. “Şu saat de gider. Yedi dakika geri, atarız onu.”'],
@@ -85,10 +99,34 @@ export const bolum8 = {
         { yer: 'menu', ad: 'Menü tahtası', bos: true, t: 'Menü tahtasında “Günün tatlısı: revani” yazıyor. Bu satılık.' },
         { yer: 'tabure', ad: 'Bar taburesi', bos: true, t: 'Taburenin ayağı sallanıyor. Zincirciler bunu da yazmış.' }] },
       choices: [
-        { t: 'Satılık olmayanları buldun.', to: 'h4', sonuc: 'tamam', set: 'g8_deger', adim: 'm8_hafta.kafe' },
-        { t: 'Göremedin.', to: 'h4', set: 'g8_deger_yok' }] },
+        { t: 'Satılık olmayanları buldun.', to: 'h3k', sonuc: 'tamam', set: 'g8_deger', adim: 'm8_hafta.kafe' },
+        { t: 'Göremedin.', to: 'h3k', set: 'g8_deger_yok' }] },
+
+    h3k: { set: 'kafe', on: ['kerem', 'yusuf'], soru: 'Kerem Sayın’a ne diyorsun?', lines: [
+      [N, 'Salı öğleden sonra kapı açılıyor ve lacivert takım elbiseli genç bir adam giriyor. Av. Kerem Sayın. Masaya oturmadan önce sandalyenin tozunu peçeteyle siliyor.'],
+      ['kerem', 'Merhaba. Burada olduğunuzu tahmin ettim. Avukatınız olmadan konuşmamamız gerekiyor, biliyorum. Ben sadece bir kahve içmeye geldim.'],
+      ['kerem', 'Ama bir şey söyleyeyim: müvekkilim dört maaşa kadar çıkabilir. Bu rakamı Nermin Hanım’dan önce sizin duymanızı istedim.'],
+      [N, 'Yusuf kahveyi getiriyor ve fincanın tabağına her zamanki gibi küçük bir kaktüs çikolatası koyuyor. Kerem Sayın çikolataya dokunmuyor.'],
+      ['kerem', 'Rakamı duydunuz. Gerisi size kalmış.']],
+      ipucu: 'Kerem Sayın Nermin Hanım’ı atlayarak sana geldi. Bunu kimin bileceği önemli.',
+      choices: [
+        { t: 'Telefonu çıkar, Nermin Hanım’ı ara ve hoparlöre al.', to: 'h3b', set: 'kerem_nermin' },
+        { t: '“Kahveniz benden Kerem Bey. Rakamı da Nermin Hanım’a siz söyleyin.”', to: 'h3b', set: 'kerem_gonder' }] },
+
+    h3b: { set: 'kafe', on: ['yusuf'], soru: 'Tezgâhta ne yapıyorsun?', lines: [
+      [N, 'Nermin Hanım hoparlörden tek cümle söylüyor: “Kerem Bey, bu görüşmeyi tutanağa yazacağım.” Kerem Sayın kahvesini bitirmeden kalkıyor.', 'kerem_nermin'],
+      [N, 'Kerem Sayın bir an ne diyeceğini bilemiyor. Sonra kalkıp kahvesini ödüyor; bahşiş bırakmıyor.', 'kerem_gonder'],
+      [N, 'Akşamüstü kafe boşalınca Yusuf tezgâhın kapağını kaldırıp seni içeri çağırıyor. “Altı yıldır karşıda oturdun hocam. Bir de buradan bak.”'],
+      [N, 'Tezgâhın arkasından kafe başka görünüyor: kapı, masalar, yedi dakika geri saat. Yusuf süt potunu eline veriyor.'],
+      ['yusuf', 'Ya kahve yapmayı öğren ya kasaya bak. İkisini aynı anda yapan iflas eder, dayım öyle der.']],
+      ipucu: 'Bir kafede iki iş vardır. Hangisini seçtiğin, Yusuf’a nasıl bir ortak olacağını söyler.',
+      choices: [
+        { t: 'Süt potunu al. Fincana bir kaktüs çizmeyi dene.', to: 'h4', set: 'barista_dene', guven: { yusuf: +1 } },
+        { t: 'Kasanın raporunu aç. Saat saat satışlara bak.', to: 'h4', set: 'kasa_bak' }] },
 
     h4: { set: 'kafe', on: ['yusuf'], soru: 'Kaporayı veriyor musun?', lines: [
+      [N, 'Üçüncü denemede fincanın üstünde kaktüse benzeyen bir şey çıkıyor. Yusuf fotoğrafını çekip duvara asıyor: “Ortağın ilk latte’si.”', 'barista_dene'],
+      [N, 'Satış raporu sabah sekizle dokuz arasını gösteriyor: günün yarısı o bir saatte. Yusuf bunu hiç bilmiyormuş. “Sekizde iki kişi olmalıyız,” diyorsun.', 'kasa_bak'],
       ['yusuf', 'Dayım dün yine aradı. Bir hafta kaldı. Elli bin kapora olmazsa zincirciye verecek.'],
       [N, 'Kıdemin hesabında duruyor. Elli bini Rıza Bey’e yollarsan kafenin yarısına bir adım atmış olursun.'],
       [N, 'Ama salonun kalan yüz yirmi bini de aynı hesaptan çıkacaktı. Haziran on dört.', 'k4_dugun_ayni'],
