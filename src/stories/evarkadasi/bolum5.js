@@ -10,6 +10,10 @@ import { N } from '../_ortak.js';
 // Önceki bölümlerden okunanlar: k4_kaan_sakla / k4_kaan_aile, k4_hulya_yaz / k4_hulya_sus, k3_kira_imza / k3_kira_ret,
 //   k1_ege_ortak / k1_ege_ret.
 // Büyük kararlar: k5_avukat_dogru / k5_avukat_gizle (e2), k5_nevzat_anlat / k5_nevzat_sakla (e4).
+// Genişletme (2026-12): g5fatura posta kutusunda üç katına çıkmış elektrik faturası (g5_fatura_goster / g5_fatura_sakla -> e4d) ·
+// e4k Kaan'ın annesine taslak mesajı (g5_mesaj_gonder / g5_mesaj_bekle -> e7) · e4f Sevim Abla'nın cumartesi çift vardiyası
+// (g5_vardiya_gir / _ret / _ege -> e5_r) · e2k Leyla'nın kedisi Tarçın, bir gecelik emanet
+// (g5_kedi_al / g5_kedi_ret -> g5fatura, e4d).
 // Mini oyunlar: g5sohbet Kaan yazıyor (sohbet) · g5kanit Saniye Teyze'ye ne gösteriyorsun (kanıt).
 
 export const cast = {};
@@ -103,7 +107,17 @@ export const bolum5 = {
       [N, '“İmzalamamışsınız, iyi yapmışsınız” diyor Leyla. “Ama adamı kızdırmışsınız. Kızgın ev sahibi acele eder. Acele eden hata yapar.”', 'k3_kira_ret'],
       [N, 'Leyla ayağa kalkıyor. “Asıl mesele şu” diyor. “Biri sizin evinize sizin izniniz olmadan giriyorsa bu konut dokunulmazlığının ihlali. Suç.”'],
       [N, '“Bana üç şey getirin: kim, ne zaman, hangi anahtarla. Bir de ev sahibinin verdiği vekâletnameye bakın. Yeğen hangi yetkiyle imza atıyor?”']],
-      next: 'g5sohbet' },
+      next: 'e2k' },
+
+    // Ek sahne (yan karakter): Leyla bir gece için kedisini emanet etmek istiyor. Karşılığı g5fatura ve e4d'de.
+    e2k: { set: 'avukat_burosu', mood: G, on: ['ece?avukat_ece', 'umut?avukat_umut'], soru: 'Leyla’nın kedisini alacak mısın?', lines: [
+      [N, 'Leyla sizi kapıya kadar geçiriyor, sonra duruyor. Gözü masadaki turuncu kedide.'],
+      [N, '“Bir ricam var” diyor. “Bu gece Ankara’ya uçuyorum, sabah duruşmam var, yarın akşam dönerim. Bu kedi bir gece yalnız kalırsa perdeyi yer.”'],
+      [N, '“Sizden ücret almıyorum, Umut’un hatırına. Ama Tarçın’a bir gece bakarsanız ödeşiriz.” Kedi adını duyunca kuyruğunu bir kez sallıyor.']],
+      ipucu: 'Bir kedi bir avukatla aranızdaki hesabı kapatır. Evdeki birine de iyi gelebilir.',
+      choices: [
+        { t: '“Alırız. Evde bir hasta var, ona da iyi gelir.”', to: 'g5sohbet', set: 'g5_kedi_al' },
+        { t: '“Kusura bakmayın, evde zaten yeterince misafir var.”', to: 'g5sohbet', set: 'g5_kedi_ret' }] },
 
     // Mini oyun (sohbet): avukattan dönerken Kaan yazıyor.
     g5sohbet: { set: 'sokak', mood: G, lines: [
@@ -123,9 +137,20 @@ export const bolum5 = {
           { t: 'Sardunyayı bırak, uyu.', y: 0, cevap: [['kaan', 'uyuyamıyorum. buzdolabı fa diyor']] }] }],
         sonucMetni: { iyi: 'Kaan eğri bir sardunya çiziyor. Altına: “söz.”', orta: 'Kaan bir başparmak atıyor. Kaan başparmak atmaz.', kotu: 'Kaan çevrimdışı. Sonra çevrimiçi. Sonra yine dışı.' } },
       choices: [
-        { t: 'Kaan’a evde yalnız olmadığını hissettirdin.', to: 'g5kanit', sonuc: 'iyi', set: 'g5_kaan_yazdi', guven: { kaan: +1 }, adim: 'e5_damga.kaan' },
-        { t: 'Kaan’a sert yazdın.', to: 'g5kanit', sonuc: 'kotu', set: 'g5_kaan_kus' },
-        { t: 'Kaan’a kısaca yazdın.', to: 'g5kanit', set: 'g5_kaan_kisa' }] },
+        { t: 'Kaan’a evde yalnız olmadığını hissettirdin.', to: 'g5fatura', sonuc: 'iyi', set: 'g5_kaan_yazdi', guven: { kaan: +1 }, adim: 'e5_damga.kaan' },
+        { t: 'Kaan’a sert yazdın.', to: 'g5fatura', sonuc: 'kotu', set: 'g5_kaan_kus' },
+        { t: 'Kaan’a kısaca yazdın.', to: 'g5fatura', set: 'g5_kaan_kisa' }] },
+
+    // Ek sahne (karışıklık): posta kutusunda elektrik faturası. Karşılığı e4d'de, salonda.
+    g5fatura: { set: 'apartman', mood: G, on: [], soru: 'Faturayı ne yapacaksın?', lines: [
+      [N, 'Tarçın taşıma çantasının içinden posta kutularına homurdanıyor.', 'g5_kedi_al'],
+      [N, 'Apartmanın girişinde posta kutularının önünde duruyorsun. Altı numaranın kapağı yine aralık; kilidi zorlanmış gibi.'],
+      [N, 'İçinde tek bir zarf var: elektrik faturası. Geçen ay dokuz yüz liraydı. Bu ay iki bin sekiz yüz kırk.'],
+      [N, 'Çatıya çekilmiş uzatma kablosu, kamp lambası, üç hafta yanmış küçük bir ısıtıcı. Kaan’ın borç listesinde yazmayan tek kalem bu.']],
+      ipucu: 'Bu borcun sahibi belli. Kime gösterdiğin, onun kendini nasıl göreceğini değiştirir.',
+      choices: [
+        { t: 'Faturayı akşam salondaki masaya koy. Kaan görsün.', to: 'g5kanit', set: 'g5_fatura_goster' },
+        { t: 'Faturayı çantana at. Sessizce kendin öde.', to: 'g5kanit', set: 'g5_fatura_sakla' }] },
 
     // Mini oyun (kanıt): merdivende Saniye Teyze.
     g5kanit: { set: 'apartman', mood: G, on: ['saniye'], lines: [
@@ -187,6 +212,12 @@ export const bolum5 = {
     e4d: { set: 'ev', mood: 'gece', on: ['ece', 'kaan'], soru: 'Dosyayı nerede saklayacaksınız?', lines: [
       [N, 'Leyla’nın üç sorusunu bir kâğıda yazıyorsunuz: kim, ne zaman, hangi anahtarla. Altına bildiklerinizi diziyorsunuz.'],
       [N, 'Banyodaki makosen izinin fotoğrafı. Saniye Teyze’nin salı on biri beşi. Zarfın arkasındaki not. Boş kırmızı ip. Tolga’nın öğlen çektiği salon fotoğrafı.'],
+      [N, 'Kaan masadaki elektrik faturasını görüp eline alıyor. Hiçbir şey demeden cebinden borç listesini çıkarıyor, en alta yazıyor: “Elektrik, iki bin sekiz yüz kırk.”', 'g5_fatura_goster'],
+      [N, 'Çantanın dibindeki fatura aklına geliyor. Ece masanın öbür ucunda, bundan habersiz; Kaan da.', 'g5_fatura_sakla'],
+      [N, 'Tarçın masanın ortasına, tam dosyanın üstüne yatıyor. Kaan bugün ilk kez gülüyor; kedi onun dizine geçip orada kalıyor.', 'g5_kedi_al'],
+      [N, 'Leyla’dan bir mesaj geliyor: kediyi alt kattaki komşuya bırakmış, perdenin yarısı gitmiş. Altında gülen bir surat.', 'g5_kedi_ret'],
+      [N, 'Kaan mesajı görünce “Kedi mi vardı?” diye soruyor. “Bir dahakine alalım. Ben bakarım. Mamasını yemem, söz.”', 'g5_kedi_ret'],
+      [N, 'Ece kediyi Kaan’ın dizinden almıyor. “Kedi uyurken ateş düşer” diyor. “Tıpta yok ama doğru.”', 'g5_kedi_al'],
       ['kaan', 'Ben de yazayım. Salı sabahları tık tık. Kapı açılıyor. Klik klik. Ben gördüm.'],
       ['ece', 'Sen hiçbir yere yazılmıyorsun. Senin adın bir dosyada geçerse polis seni Bursa’ya götürür.'],
       [N, 'Kaan kalemi bırakıyor. Ece dosyayı kapatıyor. Bu evde bu dosyayı kimsenin bulamayacağı bir yer lazım; Tolga’nın anahtarı varken.']],
@@ -199,15 +230,41 @@ export const bolum5 = {
     e4e: { set: 'ev', mood: 'gece', on: [], lines: [
       [N, 'Umut dosyayı alıp mikrofonlarının arasına, en üst rafa koyuyor. “Burada kimse bir şey aramaz” diyor. “Her şey kablo.”', 'dosya_umut'],
       [N, 'Saniye Teyze dosyayı dikiş makinesinin çekmecesine koyuyor, üstüne bir kumaş topu bırakıyor. “Kırk yıllık çekmece” diyor. “Benden başkası açamaz.”', 'dosya_saniye'],
-      [N, 'Dosyayı çantana koyup çantayı omzuna asıyorsun. Ağır değil ama omzunda hissediyorsun.', 'dosya_sende'],
-      [N, 'Akşam Fincan’a uğruyorsun. Kapanışa yarım saat var. Ege tezgâhta, önlüğünün cebinde katlanmış bir kâğıt.']],
-      next: 'e5_r' },
+      [N, 'Dosyayı çantana koyup çantayı omzuna asıyorsun. Ağır değil ama omzunda hissediyorsun.', 'dosya_sende']],
+      next: 'e4k' },
+
+    // Ek sahne (önceki karar): Kaan annesine gönderilmemiş bir mesaj yazdı. Karşılığı e7'de, gece.
+    e4k: { set: 'ev', mood: 'gece', on: ['kaan'], soru: 'Kaan mesajı göndersin mi?', lines: [
+      [N, 'Ece hazırlanmak için odasına girince Kaan telefonunu sana uzatıyor. Ekranda yazılmış ama gönderilmemiş bir mesaj var.'],
+      [N, '“Anne iyiyim. Yemek yiyorum. Arama.” Alıcı: Annem. Kaan’ın başparmağı gönder tuşunun hemen üstünde bekliyor.'],
+      ['kaan', 'Ablam bilmesin. Sadece yaşadığımı bilsin. Yeri yazmadım. Üç kere yazdım, üç kere sildim. Ne dersin?'],
+      [N, 'Kaan’ın annesi bir arkadaştan haber aldı zaten. Ama oğlunun kendi cümlesi başka bir şey.', 'k4_hulya_yaz'],
+      [N, 'Bir haftanın üçüncü günü. Kaan sözünü tutmaya çalışıyor; yarısını.', 'k4_kaan_aile']],
+      ipucu: 'Bu mesaj bir annenin uykusunu geri getirir. Ama gönderilen her mesajın bir cevabı olur.',
+      choices: [
+        { t: '“Gönder. Annen bunu hak ediyor.”', to: 'e4f', set: 'g5_mesaj_gonder', guven: { kaan: +1 } },
+        { t: '“Bekle. Önce Ece’yle konuş.”', to: 'e4f', set: 'g5_mesaj_bekle' }] },
+
+    // Ek sahne (gündelik): Fincan'da Sevim Abla cumartesi çift vardiya istiyor. Karşılığı e5_r'de, Ege'de.
+    e4f: { set: 'kafe', mood: 'gece', on: ['ege'], soru: 'Sevim Abla’ya ne diyeceksin?', lines: [
+      [N, 'Akşam Fincan’a uğruyorsun. Kapanışa yarım saat var. Ege tezgâhta, önlüğünün cebinde katlanmış bir kâğıt.'],
+      [N, 'Sevim Abla seni kasanın arkasına çağırıyor. Elinde vardiya çizelgesi var, kalemi kulağının arkasında. Dede makinesi arkada homurdanıyor, kimse ona bakmıyor.'],
+      [N, '“Dün yoktun, bugün öğleden sonra yoktun” diyor. “Cumartesi çift vardiya lazım. Sabah yediden gece on bire. Girersen bir şey demem, girmezsen derim.”'],
+      [N, 'Çift vardiya iki yevmiye demek; kira zarfına iyi gelir. Ama cumartesi dosya, Leyla ve kanepedeki Kaan da seni bekliyor.']],
+      ipucu: 'Para mı, zaman mı? Sevim Abla ikisini birden vermiyor. Ege bu konuşmayı duyuyor.',
+      choices: [
+        { t: '“Girerim Sevim Abla. Para lazım.”', to: 'e5_r', set: 'g5_vardiya_gir' },
+        { t: '“Giremem. Evde bir hasta var, kusura bakmayın.”', to: 'e5_r', set: 'g5_vardiya_ret' },
+        { t: '“Ege’yle bölüşsek? Sabahı biri, akşamı öbürü.”', to: 'e5_r', set: 'g5_vardiya_ege', guven: { ege: +1 } }] },
 
     e5_r: { set: 'kafe', mood: 'gece', on: ['ege'], lines: [
       [N, 'Bugün öğlen ön jüri vardı. Sen avukattaydın; Ege ikinizin paftasını tek başına sundu.', 'k1_ege_ortak'],
       [N, 'Bugün öğlen ön jüri vardı. Ege kendi projesini tek başına sundu. Sen de kendininkini, sabah, aceleyle.', 'k1_ege_ret'],
       ['ege', 'Nuran Hoca gözlüğünü taktı. Sonra çıkardı. Sonra yine taktı. Ne demek bu bilmiyorum. Geçtik galiba.', 'k1_ege_ortak'],
-      ['ege', 'Nuran Hoca bana “Ortağın nerede?” dedi. Ortağım yok dedim. Gözlüğünü taktı.', 'k1_ege_ret']],
+      ['ege', 'Nuran Hoca bana “Ortağın nerede?” dedi. Ortağım yok dedim. Gözlüğünü taktı.', 'k1_ege_ret'],
+      ['ege', 'Cumartesi çift mi aldın? Ben de akşamcıyım. Kahveler senden, patatesler benden.', 'g5_vardiya_gir'],
+      [N, 'Sevim Abla çizelgede adının üstünü çiziyor. Ege bunu görüyor, kaşlarını kaldırıyor; bir şey sormuyor.', 'g5_vardiya_ret'],
+      ['ege', 'Bölüştük demek. Sabahı ben alayım. Sen sabah insanı değilsin, biliyorum.', 'g5_vardiya_ege']],
       next: 'e5' },
 
     e5: { set: 'kafe', mood: 'gece', on: ['ege'], soru: 'Ege’ye ne diyeceksin?', lines: [
@@ -263,6 +320,10 @@ export const bolum5 = {
       [N, 'Telefonuna bir mesaj düşüyor. Tolga’dan: “Misafiriniz çok yetenekli. Sözleşmenin dördüncü maddesini bir daha okuyun.”'],
       [N, 'Mesajın altında iki fotoğraf. Birinde Kaan, apartmanın kapısında. Öbüründe senin salonun; kanepede Kaan’ın battaniyesi, sehpada ilaçları.'],
       [N, 'İkinci fotoğrafın saati bugün, öğlen on iki. Sen avukattaydın. Biri kırmızı ipli anahtarla bir kez daha içeri girmiş.'],
+      [N, 'Kapıyı açtığınızda Tarçın perdenin dibinde, nöbetçi gibi oturuyor. Perde yerinde. Kaan kediyi kucaklayıp “Bekçimiz” diyor; kimse gülmüyor, çünkü doğru.', 'g5_kedi_al'],
+      [N, 'Merdivende telefonundan elektrik faturasını ödüyorsun. İki bin sekiz yüz kırk lira. Ekranda kalan bakiyeye bakmamaya çalışıyorsun.', 'g5_fatura_sakla'],
+      [N, 'Kaan’ın telefonu bir kez titriyor. Annesinden tek satır: “Neredesin?” Kaan cevap yazmıyor. Eve girince numarayı bir kâğıda yazıp buzdolabına asıyor.', 'g5_mesaj_gonder'],
+      [N, 'Eve girince Kaan taslağı silmeden telefonunu kapatıyor. Annesinin numarasını bir kâğıda yazıp buzdolabına asıyor. “Yarın” diyor. “Belki.”', 'g5_mesaj_bekle'],
       [N, 'Bir mesaj daha geliyor. Annenden: “Otobüsteyim. Salı sabah sekizde Harem’deyim. Börek yaptım. Beni karşıla.”']],
       gelecek: 'Annen dört poşetle geliyor. Aynı gün kira zarfı çekmeceden kayboluyor. Ve evde kaybolan her şey için herkes aynı kişiye bakıyor: Kaan’a.' }
   }

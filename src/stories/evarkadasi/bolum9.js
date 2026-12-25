@@ -10,6 +10,10 @@ import { N } from '../_ortak.js';
 //   k6_kaan_suphe, k6_anne_yalan, k8_tolga_kayit, k8_onluk_gercek, k1_ege_ortak.
 // Büyük kararlar: k9_izmir_evet / k9_izmir_hayir (i0), k9_kaan_tanik / k9_kaan_disari (i2b), k9_teklif_ret / k9_teklif_kart /
 //   k9_teklif_kayit (i5, süreli).
+// Genişletme (2026-12; yalnızca bayrak, güven değişmez): i1s Şule'nin ricası (g9_sule_soz / g9_sule_masa -> i2) · i2h Melahat'in yarım
+// helva tarifi (g9_helva_saniye / _nevzat / _uydur -> i2) · i2e Ece'nin iki kâğıdı (g9_ece_form / _pecete / _katla -> i6) · i3k Kaan'ın
+// kahonu ve Saniye Teyze (g9_kahon_cati / _bitti / _dinle -> i4) · i0h hastane kapısında Tolga (g9_tolga_takip / g9_tolga_birak -> i1) ·
+// i0b kuzen Burak yazıyor (g9_burak_sag / g9_burak_laf -> i0e) · i2f Cemal Abi'nin işveren yazısı (g9_cemal_yaz / g9_cemal_yok -> i6).
 // Mini oyunlar: g9sira salı sabahının saatleri (sıra) · g9ara Ege'nin denemeleri (ara).
 
 export const cast = {};
@@ -57,9 +61,21 @@ export const bolum9 = {
       [N, 'Kaan iki bardak çay getiriyor. Kapının aralığından her şeyi duymuş.'],
       ['kaan', 'Gidiyor musun? Gitme demeyeceğim. Ben gittiğimde herkes bir şey dedi. Sen gidersen ben bir şey derim.', 'k9_izmir_evet'],
       ['kaan', 'Kalıyorsun. İyi. Ablama söylemeyeceğim, kendin söyle. Sevinecek ama sevindiğini göstermeyecek.', 'k9_izmir_hayir']],
-      next: 'i0e' },
+      next: 'i0b' },
+
+    // Ek sahne (gündelik): kuzen Burak yazıyor. Karşılığı i0e'nin başında.
+    i0b: { set: 'ev', mood: 'safak', on: ['kaan'], soru: 'Burak’a ne yazacaksın?', lines: [
+      [N, 'Telefonun titriyor. Kuzenin Burak, ilk kez kendisi yazıyor: “Kuzen, teyzem beni sabah yedide aradı. Müdür yardımcısıyım diye her şeyi ben ayarlıyormuşum.”'],
+      [N, 'Bir mesaj daha: “Ayarlamadım. Sen ne istiyorsun, onu söyle. Teyzeme ben bir şey demem.”'],
+      [N, 'Kaan omzunun üstünden ekrana bakıyor, sonra hiç bakmamış gibi çayını karıştırıyor.']],
+      ipucu: 'Burak bu ailede baskının adı oldu. Ona ne yazdığın, annenle aranda bir kapı daha açar ya da kapatır.',
+      choices: [
+        { t: '“Sağ ol Burak. Ne istediğimi pazartesi söylerim.”', to: 'i0e', set: 'g9_burak_sag' },
+        { t: '“Annemi sen mi gaza getiriyorsun, müdür bey?”', to: 'i0e', set: 'g9_burak_laf' }] },
 
     i0e: { set: 'ev', mood: 'safak', on: ['ece'], soru: 'Ece’ye ne diyeceksin?', lines: [
+      [N, 'Burak bir kalp atıyor, ardından bir mesaj: “Bayramda gel, sana kahve ısmarlayayım. Bankanınkini değil.”', 'g9_burak_sag'],
+      [N, 'Burak gülen bir surat atıyor: “Ben gaza getirilen tarafım kuzen. Teyzem bana da her gün sen İstanbul’dasın diyor.”', 'g9_burak_laf'],
       [N, 'Dokuz buçukta anahtar iki kez dönüyor. Ece fırından geliyor, elinde iki sıcak poğaça. Kaan’ın yüzünden bir şey olduğunu anlıyor.'],
       ['ece', 'Ne oldu? Biri mi geldi? Tolga mı?'],
       ['ece', 'İzmir mi? Mülakat mı? Tamam. Anlarım. Burada her şey bu kadar karışıkken kim kalır ki.', 'k9_izmir_evet'],
@@ -67,11 +83,26 @@ export const bolum9 = {
       [N, 'Ece buzdolabındaki listeye bakıyor. Dört kural, altında boşluk. Bir buçuk yıldır hiç değişmemiş bir kâğıt.']],
       ipucu: 'Ece senin gidip gitmeyeceğini öğrendi. Ona ne söylediğin, pazartesi o masada ne kadar yanında duracağını gösterir.',
       choices: [
-        { t: '“Pazartesiye kadar karar vermedim, Ece. Ama masada yanındayım. Bunu bil.”', to: 'i1', set: 'ece_soz', guven: { ece: +1 } },
-        { t: 'Poğaçanın birini ona uzat: “Pazar kahvaltısı ortak. Kural 5.”', to: 'i1', set: 'ece_kahvalti', guven: { ece: +1 } }] },
+        { t: '“Pazartesiye kadar karar vermedim, Ece. Ama masada yanındayım. Bunu bil.”', to: 'i0h', set: 'ece_soz', guven: { ece: +1 } },
+        { t: 'Poğaçanın birini ona uzat: “Pazar kahvaltısı ortak. Kural 5.”', to: 'i0h', set: 'ece_kahvalti', guven: { ece: +1 } }] },
+
+    // Ek sahne (gizem): hastanenin kapısında Tolga. Karşılığı i1'de, Nevzat Bey'in odasında.
+    i0h: { set: 'hastane', mood: G, on: ['tolga'], soru: 'Tolga’nın peşinden gidecek misin?', lines: [
+      [N, 'Öğlen Kozyatağı. Hastanenin döner kapısından çıkarken biriyle omuz omuza geliyorsun. Nane sakızı.'],
+      [N, 'Tolga. Koltuğunun altında bir dosya, yüzü kıpkırmızı. Seni görmüyor bile; telefonla konuşarak otoparka yürüyor.'],
+      ['tolga', 'İmzalamadı. Kızı da oradaydı. Pazartesiye kadar hallederim dedim ya, hallederim.']],
+      ipucu: 'Tolga az önce amcasının odasındaydı. Peşinden gidersen ne taşıdığını görürsün; gitmezsen Nevzat Bey’i bir dakika erken görürsün.',
+      choices: [
+        { t: 'Otoparka kadar peşinden yürü.', to: 'i0h_r', set: 'g9_tolga_takip' },
+        { t: 'Bırak gitsin. Doğruca Nevzat Bey’in odasına çık.', to: 'i0h_r', set: 'g9_tolga_birak' }] },
+
+    i0h_r: { set: 'hastane', mood: G, on: [], lines: [
+      [N, 'Tolga siyah arabasının bagajını açıp dosyayı atıyor. Bagajda paketinden çıkmamış beyaz perdeler, bir tripod, üç tane yeni anahtarlık var. Bagaj kapanıyor, araba gidiyor.', 'g9_tolga_takip'],
+      [N, 'Nevzat Bey’in odasına girdiğinde Şule pencerenin önünde, kollarını kavuşturmuş duruyor. “Bir dakika önce gelseydiniz Tolga’yı görürdünüz” diyor. “Kovdum.”', 'g9_tolga_birak']],
+      next: 'i1' },
 
     i1: { set: 'hastane', mood: G, on: ['nevzat'], adim: 'e9_dosya.nevzat', lines: [
-      [N, 'Öğlen Kozyatağı. Nevzat Bey hastane yatağında oturuyor, burnunda oksijen. Yanında kızı Şule bir dosyayı dizinin üstünde tutuyor.'],
+      [N, 'Nevzat Bey hastane yatağında oturuyor, burnunda oksijen. Yanında kızı Şule bir dosyayı dizinin üstünde tutuyor.'],
       ['nevzat', 'Geldin mi, Sardunya? Gel. Otur. Sardunyaları suladın mı? Akşamüstü?'],
       [N, 'Şule dosyayı uzatıyor. İçinde noter onaylı bir vekâletname var: Melahat Hanım’ın ölümünden üç ay sonra, “her türlü işlem için” Tolga’ya verilmiş.'],
       [N, 'Kâğıdın altına Nevzat Bey mavi tükenmezle, titrek harflerle yazmış: “Bu vekâleti geri alıyorum. Benim evim, benim kiracılarım. Noterde iptal ettireceğim.” Tarih dün.'],
@@ -87,16 +118,44 @@ export const bolum9 = {
       ['nevzat', 'Benim evim. Benim masam. Ben oturmazsam o oturur.']],
       ipucu: 'Nevzat Bey’i masaya getirmek güçlü ama riskli. Noteri hastaneye getirmek vekâleti bugün bitirir. Sağlığını önce koymak bir adamı korur.',
       choices: [
-        { t: '“Noteri buraya getirelim. Vekâlet bugün bitsin. Siz dinlenin.”', to: 'i2', set: 'noter_hastane', guven: { nevzat: +1 } },
-        { t: '“Gelin. Ben sandalyenizi iterim.”', to: 'i2', set: 'nevzat_gel', guven: { nevzat: +1 } },
-        { t: '“Sağlığınız önce. Notunuzu biz götürürüz.”', to: 'i2', set: 'saglik' }] },
+        { t: '“Noteri buraya getirelim. Vekâlet bugün bitsin. Siz dinlenin.”', to: 'i1s', set: 'noter_hastane', guven: { nevzat: +1 } },
+        { t: '“Gelin. Ben sandalyenizi iterim.”', to: 'i1s', set: 'nevzat_gel', guven: { nevzat: +1 } },
+        { t: '“Sağlığınız önce. Notunuzu biz götürürüz.”', to: 'i1s', set: 'saglik' }] },
+
+    // Ek sahne (yan karakter): Şule asansörün önünde bir şey rica ediyor. Karşılığı i2'de.
+    i1s: { set: 'hastane', mood: G, on: [], soru: 'Şule’ye ne diyeceksin?', lines: [
+      [N, 'Şule seni asansöre kadar geçiriyor. Düğmeye basmadan duruyor.'],
+      [N, '“Bir ricam var” diyor. “Tolga babamın emekli maaşını iki kere çekmiş. Bunu mahalle bilmesin. Saniye Hanım bilmesin. Babam utanır.”'],
+      [N, '“Ama bunu masada söylerseniz Tolga’nın borcu da görünür” diye ekliyor. “Ben bilmiyorum. Siz bilirsiniz.” Asansör kapısı açılıp kapanıyor.']],
+      ipucu: 'Şule babasını utançtan korumak istiyor. Ama masada her kâğıt bir ağırlık.',
+      choices: [
+        { t: '“Söz. Maaş bu dosyaya girmeyecek.”', to: 'i2h', set: 'g9_sule_soz' },
+        { t: '“Masada söylenmesi lazım. Ama yalnızca masada.”', to: 'i2h', set: 'g9_sule_masa' }] },
+
+    // Ek sahne (gündelik): Hülya Hanım Melahat'in helvasını yapmak istiyor; tarifin yarısı yok. Karşılığı i2'de.
+    i2h: { set: 'ev', mood: G, on: ['hulya', 'ece'], soru: 'Tarifin eksik yarısını kime soracaksın?', lines: [
+      [N, 'Eve döndüğünde mutfak tereyağı kokuyor. Hülya Hanım tezgâhta Melahat Hanım’ın Ev Defteri’ni açmış, sayfaları çeviriyor.'],
+      ['hulya', 'Saniye Hanım “Melahat’in irmik helvası” dedi. Nevzat Bey’e götüreyim diye. Ama sayfa yırtılmış, yarısı yok.'],
+      [N, 'Yırtık sayfada “bir su bardağı irmik, yarım paket tereyağı” yazıyor. Şeker yok, süt yok, gerisi yok.']],
+      ipucu: 'Bir tarifin eksik yarısı genelde birinin hafızasında durur.',
+      choices: [
+        { t: '“Saniye Teyze’ye soralım. O bilir.”', to: 'i2', set: 'g9_helva_saniye' },
+        { t: '“Nevzat Bey’i arayalım. Hastanede canı sıkılıyordur.”', to: 'i2', set: 'g9_helva_nevzat' },
+        { t: '“Kendi tarifinizle yapın. Melahat Hanım da uydururmuş.”', to: 'i2', set: 'g9_helva_uydur' }] },
 
     i2: { set: 'ev', mood: G, on: ['ece', 'hulya', 'kaan'], lines: [
       [N, 'Akşamüstü noter hastaneye geliyor. Vekâlet iptal ediliyor. Şule kâğıdın fotoğrafını sana yolluyor: “Bitti.”', 'noter_hastane'],
       [N, 'Nevzat Bey yatağında doğruluyor, eliyle sandalyeyi itme hareketi yapıyor. Şule gözlerini deviriyor ama gülüyor.', 'nevzat_gel'],
       [N, 'Nevzat Bey notunu sana veriyor. “Sen götür” diyor. “Benim elimden çıksın ama benim sesimle konuşsun.”', 'saglik'],
+      [N, 'Şule’den bir mesaj daha: “Teşekkür ederim. Babamın maaşını kimse bilmesin.”', 'g9_sule_soz'],
+      [N, 'Şule’den bir mesaj daha: “Haklısınız. Maaş dökümlerini ben getireceğim. Babam bilmesin, ben getireyim.”', 'g9_sule_masa'],
+      [N, 'Saniye Teyze telefonda tarifi ezbere söylüyor: “Şekeri sonda, kaşık kaşık. Melahat hiç ölçmezdi.” Helva ilk seferde tutuyor.', 'g9_helva_saniye'],
+      [N, 'Nevzat Bey telefonda bir an susuyor, sonra gülüyor: “Şekeri bilmem. Ama sonuna bir tutam tarçın atardı, bana söylemezdi.” Arkadan Şule’nin “Babam güldü” diye fısıldadığını duyuyorsun.', 'g9_helva_nevzat'],
+      [N, 'Hülya Hanım şekeri gözüyle atıyor. Helva biraz fazla tatlı oluyor. Kaan üç tabak yiyor, kimse bir şey demiyor.', 'g9_helva_uydur'],
       [N, 'Akşam Leyla eve geliyor, kucağında turuncu kedi. Kedi içeri girer girmez Kaan’ın kucağına yerleşiyor.'],
       [N, 'Leyla Kaan’a, sonra sana bakıyor. “Misafir” diyor. “Bana bir misafir geldi gitti demiştiniz.” Kalemini masaya biraz sert koyuyor.', 'k5_avukat_gizle'],
+      [N, 'Leyla, Tolga’nın bagajındaki üç yeni anahtarlığı duyunca kalemini bırakıyor. “Üç daire” diyor. “Bu adam pazartesiden sonrasını çoktan planlamış.”', 'g9_tolga_takip'],
+      [N, 'Leyla, Şule’nin Tolga’yı odadan kovduğunu duyunca başını sallıyor. “İmza alamayan adam başka bir kapı çalar” diyor. “Kapınızı zincirleyin.”', 'g9_tolga_birak'],
       [N, 'Leyla salonun ortasına oturup dosyasını açıyor. “Pazartesi masada her şey sırayla olmalı” diyor. “Önce salı sabahı.”']],
       next: 'g9sira' },
 
@@ -135,7 +194,28 @@ export const bolum9 = {
       [N, 'Kaan kâğıdı katlayıp cebine koyuyor, sonra çıkarıp Leyla’ya veriyor. Leyla “Teşekkür ederim” diyor ve kâğıdı dosyaya değil, kendi cebine koyuyor.', 'k9_kaan_disari'],
       [N, 'Leyla dosyayı kapatıp çantasına koyuyor. “Pazartesi siz konuşmayın” diyor. “Ben konuşurum. Siz yalnızca doğru anda doğru kâğıdı gösterin.”'],
       [N, 'Leyla gitmeden önce kapıda duruyor. “Bir şey daha” diyor. “Tolga son günlerde çok sakin. Sakin adamdan korkarım. Bir şey önerecek.”']],
-      next: 'g9ara' },
+      next: 'i2e' },
+
+    // Ek sahne (karışıklık): Ece'nin önünde iki kâğıt, fakülte ve fırın. Karşılığı i6'da.
+    i2e: { set: 'ev', mood: 'gece', on: ['ece'], soru: 'Ece bu gece hangisine baksın?', lines: [
+      [N, 'Leyla gidince Ece masaya iki kâğıt bırakıyor, yan yana.'],
+      [N, 'Biri dekanlığın kayıt yenileme formu; köşesine Selim’in yazısıyla “Son gün 15 Ocak” notu düşülmüş. Öbürü Cemal Abi’nin el yazısıyla bir peçete: “Sabah vardiyası şefi. Maaş iki katı. Gece yok.”'],
+      ['ece', 'İkisi de pazartesiden sonra. Pazartesiden önce hiçbir şeye karar veremem. Ama bu gece birine bakarak çalışacağım. Hangisine?']],
+      ipucu: 'Ece seçmeni istemiyor, yalnızca bir yön istiyor. Hangi kâğıdı öne ittiğin bir şey söyler.',
+      choices: [
+        { t: 'Formu öne it: “Buna bak.”', to: 'i2f', set: 'g9_ece_form' },
+        { t: 'Peçeteyi öne it: “Buna bak.”', to: 'i2f', set: 'g9_ece_pecete' },
+        { t: 'İkisini de katla: “Bu gece hiçbirine bakma.”', to: 'i2f', set: 'g9_ece_katla' }] },
+
+    // Ek sahne (yan karakter): Cemal Abi'nin işveren yazısı. Karşılığı i6'da, Ece'nin elinde.
+    i2f: { set: 'sokak', mood: 'safak', on: [], soru: 'Cemal Abi yazıya ne eklesin?', lines: [
+      [N, 'Cumartesi sabahı yedi. Fincan’a giderken Gece Fırını’nın önünden geçiyorsun. Cemal Abi kepengi indiriyor.'],
+      [N, 'Unlu bir kâğıdı sana uzatıyor. “İşveren yazısı” diyor. “Ece bir buçuk yıldır bende, sigortalı, gece vardiyası. Avukat hanım istemiş.”'],
+      [N, '“Bir şey daha yazayım mı?” diyor. “Kiranın her ay bu fırından ödendiğini. Kızın kendi alın teriyle. Belki işe yarar. Belki Ece kızar.”']],
+      ipucu: 'Bir işverenin bir cümlesi, masada bir kızın bir buçuk yılını anlatabilir. Ya da onun yerine konuşmuş olur.',
+      choices: [
+        { t: '“Yazın. Masada herkes bilsin.”', to: 'g9ara', set: 'g9_cemal_yaz' },
+        { t: '“Yazmayın. Onu Ece kendisi söylesin.”', to: 'g9ara', set: 'g9_cemal_yok' }] },
 
     // Mini oyun (ara): Fincan'da Ege'nin denemeleri.
     g9ara: { set: 'kafe', lines: [
@@ -171,15 +251,30 @@ export const bolum9 = {
     i4_r: { set: 'ev', mood: 'gece', on: ['umut'], lines: [
       [N, 'Ege kızarıyor, sonra gülüyor. Önlüğünü ilk kez doğru bağlıyor. “Bunu yazmam lazım” diyor. “Peçeteye değil.”', 'ege_ask'],
       [N, 'Ege başını sallıyor. “Pazartesi” diyor. “Dört saat sonra.” Fincanı yıkarken ıslık çalıyor.', 'ege_bekle'],
-      [N, 'Ege bir an duruyor. Sonra gülümsüyor; biraz geç ama gerçek. “En iyi arkadaş” diyor. “Bu da bir kalp. Başka türlü.”', 'ege_dost'],
-      [N, 'Gece. Balkondasın. Bir karış ötede Umut, elinde dizüstüyle. Ekranda yedi dosya: Duvar_1’den Duvar_7’ye.', 'k2_kayit_sakla'],
-      ['umut', 'Duvar_5. Salı, on biri yirmi. Dinle. Bir zarfın yırtılma sesi. Sonra ıslık. Sonra kapı.', 'k2_kayit_sakla']],
-      next: 'i4' },
+      [N, 'Ege bir an duruyor. Sonra gülümsüyor; biraz geç ama gerçek. “En iyi arkadaş” diyor. “Bu da bir kalp. Başka türlü.”', 'ege_dost']],
+      next: 'i3k' },
+
+    // Ek sahne (yan karakter): Kaan'ın kahonu bütün binayı sallıyor; Saniye Teyze kapıda. Karşılığı i4'te, balkonda.
+    i3k: { set: 'ev', mood: 'gece', on: ['kaan', 'saniye'], soru: 'Kahon ne olacak?', lines: [
+      [N, 'Akşam yedi. Arka Oda’nın gitaristi bir kahon bırakmış. Kaan salonun ortasında kutunun üstüne oturmuş, avuçlarıyla vuruyor.'],
+      [N, 'Ritim duvarlardan, borulardan, kırk iki basamaktan aşağı iniyor. Kapı çalıyor. Saniye Teyze, kucağında Paşa.'],
+      ['saniye', 'Paşa masanın altına girdi, çıkmıyor. Ben de girecektim, dizlerim tutmadı. Bu çocuk ne zamana kadar çalacak?'],
+      [N, 'Kaan ellerini kutunun üstünde durduruyor ve sana bakıyor.']],
+      ipucu: 'Kaan’ın sesi bu binaya yeni geldi. Ona nerede yer açtığın, bu gece bütün binayı değiştirir.',
+      choices: [
+        { t: '“Saat ona kadar. Ama çatıda, kapıyı kapatarak.”', to: 'i4', set: 'g9_kahon_cati' },
+        { t: '“Bu akşamlık bitti Kaan. Saniye Teyze’nin hatırına.”', to: 'i4', set: 'g9_kahon_bitti' },
+        { t: '“Saniye Teyze, bir şarkı dinleyin. Sonra siz karar verin.”', to: 'i4', set: 'g9_kahon_dinle' }] },
 
     i4: { set: 'ev', mood: 'gece', on: ['umut'], adim: 'e9_dosya.duvar', lines: [
+      [N, 'Gece. Balkondasın. Bir karış ötede Umut, elinde dizüstüyle. Ekranda yedi dosya: Duvar_1’den Duvar_7’ye.', 'k2_kayit_sakla'],
+      ['umut', 'Duvar_5. Salı, on biri yirmi. Dinle. Bir zarfın yırtılma sesi. Sonra ıslık. Sonra kapı.', 'k2_kayit_sakla'],
       [N, 'Gece. Balkondasın. Bir karış ötede Umut, elinde boş bir kupa. Dizüstü kapalı.', 'k2_kayit_sil'],
       ['umut', 'Kaydetmedim. Sen istemedin. Ama salı sabahı duydum. Bir zarfın yırtılması, ıslık, kapı. Masada bunu kendi ağzımla söylerim.', 'k2_kayit_sil'],
-      ['umut', 'Babam radyoda ses teknisyeniydi. Derdi ki insan en çok kaydetmediği sesleri hatırlar. Haklıymış.']],
+      ['umut', 'Babam radyoda ses teknisyeniydi. Derdi ki insan en çok kaydetmediği sesleri hatırlar. Haklıymış.'],
+      [N, 'Çatıdan, kapalı bir kapının arkasından boğuk bir ritim geliyor. Umut ayağıyla balkonun demirine vurarak eşlik ediyor.', 'g9_kahon_cati'],
+      [N, 'Bina sessiz. Kaan kahonu kanepenin yanına koymuş, üstüne battaniyesini örtmüş. Umut “Bu sessizliğin bile ritmi var” diyor.', 'g9_kahon_bitti'],
+      [N, 'Aşağıdan, Saniye Teyze’nin açık kapısından kahon sesi geliyor. Kaan onun salonunda çalıyor; Paşa masanın altından çıkmış, kutunun yanına yatmış.', 'g9_kahon_dinle']],
       next: 'i4b' },
 
     i4b: { set: 'ev', mood: 'gece', on: ['umut'], soru: 'Umut’a ne diyeceksin?', lines: [
@@ -218,6 +313,11 @@ export const bolum9 = {
       [N, 'Kartviziti alıyorsun. Altın kabartmalı. Tolga gülümsüyor: “Pazartesi sabah dokuza kadar. Benim numaram.” Kartvizit cebinde ağırlaşıyor.', 'k9_teklif_kart'],
       [N, 'Tolga her şeyi bir daha söylüyor, daha yavaş, daha açık. “Ece ve kardeşi gider. Yüzde on beş senin.” Telefonunun ekranında kırmızı bir nokta yanıyor.', 'k9_teklif_kayit'],
       [N, 'Ece fırından dönüyor. Kapının önünde Tolga’nın kokusunu alıyor. Sana bakıyor. “Ne istedi?” diyor.'],
+      [N, 'Ece’nin çantasının cebinden dekanlığın formu görünüyor. Fırına da götürmüş.', 'g9_ece_form'],
+      [N, 'Ece’nin önlüğünün cebinden Cemal Abi’nin peçetesi görünüyor; un içinde, katlanmış.', 'g9_ece_pecete'],
+      [N, 'Ece’nin çantasında iki kâğıt da katlı duruyor, ikisi de açılmamış.', 'g9_ece_katla'],
+      [N, 'Ece’nin elinde Cemal Abi’nin yazısının fotokopisi var. “Kiramı da yazmış” diyor. “Bir buçuk yılın kirasını.” Kâğıdı katlayıp göğüs cebine koyuyor.', 'g9_cemal_yaz'],
+      [N, '“Cemal Abi bir yazı vermiş, kısacık” diyor Ece. “İyi ki uzun yazmamış. Gerisini ben söylerim.”', 'g9_cemal_yok'],
       [N, 'Elindeki ekmek torbası hâlâ sıcak. Bir buçuk yıldır her gece bu saatte bu kapıdan giriyor; bu gece kapının önünde duruyor.'],
       [N, 'Ona her şeyi anlatıyorsun. Ece bir süre susuyor. Sonra “Peki sen ne dedin?” diyor.', '!k9_teklif_kart'],
       [N, 'Cevabını dinleyince ekmek torbasını tezgâha bırakıyor. “Pazartesi” diyor yalnızca. “Pazartesi yanımda otur.”', '!k9_teklif_kart'],

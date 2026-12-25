@@ -297,3 +297,28 @@ ve bir bayrağa gider; bayrak aynı bölümde bir satırda anılır. Görev öd�
   j0 bölündü: g10kanit (uzun konuşma), Gülten Hanım’a zemin: kira sözleşmesi ya da Nevzat’ın vekâlet notu → g10_zemin / _yok (j2). j3 süreli (varsayılan kaan_secer).
   g10sohbet: Nevzat Bey Şule’nin arabasından (“Melahat akşam sulardı”) → g10_nevzat_iyi / _kotu (j6). j5 bölündü: g10ara, annene görüntülü evi gezdir (sardunya, perde, güneş) → g10_ev_tam / _yok (j5b).
   j5’teki annen satırları anlatıcıya alındı.
+
+## Genişletme (2026-12, 3-9. bölümler)
+Bölümler 2.200+ kelimeye çıkarıldı; her ek sahnede en az bir karar var ve karşılığı aynı bölümde görünür. Karar omurgası, kapılar,
+sonlar ve büyük kararlar değişmedi. Ek bayraklar (g3_* ... g9_*) yalnızca kendi bölümlerinde okunur; 8-9. bölüm eklerinde güven
+değişmez. Yeni konuşan karakter yok: Şükrü Usta, Sevim Abla, Leyla, Şule, Cemal Abi, amca, simitçi, görevli anlatıcı ağzından.
+- 3: c2s Şükrü Usta'nın bakım fişi ("bakım gerekmedi, 10.02-11.05") · c4k Hülya'dan kargo, "Dr. Ece Demir" kazınmış steteskop
+  (kapıya / masaya / geri gönder) · c5p Saniye Teyze'nin kedisi Paşa üç haftadır çatı kapısını tırmalıyor.
+- 4: d4a acil bekleme salonunda Ece'yi stajdan tanıyan amca, reçete · d5h Cemal Abi Ece'ye izin veriyor, gece ikideki antibiyotik ·
+  d6y Saniye Teyze Kaan'ı defterine "misafir" diye yazsın mı · d6t Kaan buzdolabının boş beşinci kuralına "Otuz dokuzuncu basamağa
+  basılmaz" yazmak istiyor · d7t Tolga yarın on bire fotoğrafçı göndermek istiyor ("evde hasta var" / "yazılı bildirin").
+- 5: e2k Leyla'nın kedisi Tarçın bir gecelik emanet · g5fatura zorlanmış posta kutusunda 2.840 TL'lik elektrik faturası (Kaan borç
+  listesine yazar / sessizce ödersin) · e4k Kaan'ın annesine taslak mesajı ("Anne iyiyim. Arama."); numara buzdolabına · e4f Sevim Abla
+  cumartesi çift vardiya istiyor.
+- 6: f1k annenin yeni vişne reçeli ("İstanbul'a"; Kaan'a ya da "Ortak") · f3s iskele simitçisi: Kaan çorap dolusu bozuk parayla
+  borcunu ödedi, on bir buçukta · f5b Ece'nin kapı kolundaki kremli iz (uyandır / fotoğraf / sil) · f5n Nevzat Bey'i geri arayıp zarfı
+  söylemek · f7y annen nerede yatacak (gece üçte horultu ya da "Kapı mı çarptı?") · f7u balkonda Umut'un yüz yüze sorusu: cumartesi kaydı.
+- 7: g1n Nevzat Bey Tolga'nın Bağdat Caddesi'ndeki ofisine gidecek (Şule'yle / önce Leyla) · g2t Ege misafir gibi yazar; Tolga
+  "Ocak'ın beşinden itibaren, şimdiki kiracılar çıkmış olur" · g2u Sevim Abla kayıp ilanını Fincan'ın camına assın mı · g4v vapur görevlisi
+  ("Kardeşim o") · g7o Hülya'nın önlük isteği: Selim'den önlük ya da yeşil hırka.
+- 8: h0d Hülya Hanım Ece'nin odasına girip "Son bir sınav" post-it'ini görür mü · h2c acildeki amca bahçede Ece'ye "Doktor hanım" der ·
+  h3k babası telefonda Kaan'ı istiyor · h4p Tolga'nın ihbarı: çocuk bürodan telefon (Hülya anlatır / memur gelir, tutanak) · h4e Ege'nin
+  proje başlığı ("Duvar İnce, Kira Kalın" / "Kırk İki Basamak") · h5f fırında on sekizinci dakika · h5l Leyla bugünün kanıtlarını istiyor.
+- 9: i0b kuzen Burak yazıyor · i0h hastane kapısında Tolga; bagajda beyaz perdeler, tripod, üç yeni anahtarlık · i1s Şule: maaş
+  meselesi dosyaya girsin mi · i2h Melahat'in yırtık helva tarifi (Saniye / Nevzat "bir tutam tarçın" / uydur) · i2e Ece'nin iki kâğıdı:
+  dekanlık formu ve Cemal Abi'nin "sabah vardiyası şefi" peçetesi · i2f Cemal Abi'nin işveren yazısı · i3k Kaan'ın kahonu ve Saniye Teyze.

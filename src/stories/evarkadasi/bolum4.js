@@ -9,6 +9,9 @@ import { N } from '../_ortak.js';
 // Önceki bölümlerden okunanlar: k3_cati_gir / k3_cati_sus, k2_ece_zorla / k2_ece_birak, k1_gece_ac / k1_gece_umut / k1_gece_kayit,
 //   k3_kira_imza / k3_kira_ret.
 // Büyük kararlar: k4_kaan_sakla / k4_kaan_aile (d6), k4_hulya_yaz / k4_hulya_sus (d8).
+// Genişletme (2026-12): d4a bekleme salonunda Ece'yi tanıyan amca (g4_amca_sen / g4_amca_ece -> d4) · d6t buzdolabındaki beşinci
+// kural (g4_kural_kaan / g4_kural_ece -> d9) · d6y Saniye Teyze'nin defteri
+// (g4_defter_yok / g4_defter_misafir -> d7) · d5h gece ikideki ilaç (g4_ilac_sen / g4_ilac_ece -> d9) · d7t Tolga'nın fotoğrafçı telefonu (g4_tolga_hasta / g4_tolga_ret -> d9).
 // Mini oyunlar: g4cati çatı arası (ara) · g4umut Umut yazıyor (sohbet).
 
 export const cast = {};
@@ -118,6 +121,22 @@ export const bolum4 = {
       [N, 'Hemşire “Ev arkadaşı” yazısına bakıp kaşını kaldırıyor. Selim araya giriyor: “Ablası da burada, sorun yok.” Bir sorun var ama şimdilik kimse açmıyor.', 'form_dogru'],
       [N, 'Kuzeni yazıyorsun. Hemşire formu alıp gidiyor. Ece sana bakıyor; yalanı ilk kez başkasının ağzından duymuş gibi.', 'form_yalan'],
       [N, 'Ece kalemi alıyor. “Ablası” yazıyor, altına adını. Sonra bir süre o kelimeye bakıyor.', 'form_ece']],
+      next: 'd4a' },
+
+    // Ek sahne (gizem): bekleme salonunda Ece'yi stajdan tanıyan bir amca. Karşılığı d4'te.
+    d4a: { set: 'hastane', on: ['ece'], soru: 'Amca reçeteyi uzatıyor. Ne yapacaksın?', lines: [
+      [N, 'Bekleme salonunda karşınızda yaşlı bir amca oturuyor. Gözlüğü yok; elindeki reçeteyi bir uzağa, bir yakına tutuyor.'],
+      [N, 'Ece’yi görünce yüzü aydınlanıyor. “Doktor hanım! Siz değil miydiniz? İki yıl önce, dahiliyede, benim tansiyonu ölçen?”'],
+      ['ece', 'Yok amca. Karıştırdınız.'],
+      [N, 'Amca bırakmıyor. “Karıştırmam. Kolumu sıvarken elleriniz soğuk diye özür dilemiştiniz. Kimse özür dilemez.” Reçeteyi Ece’ye uzatıyor: “Şunu bir okusanıza.”']],
+      ipucu: 'Ece’nin eski hayatı bu salonda oturuyor. Araya girersen onu korursun; girmezsen Ece kendi elleriyle tanışır.',
+      choices: [
+        { t: 'Reçeteyi sen al: “Ben okurum amca.”', to: 'd4a_r', set: 'g4_amca_sen' },
+        { t: 'Bir şey deme. Reçeteyi Ece alsın ya da almasın.', to: 'd4a_r', set: 'g4_amca_ece' }] },
+
+    d4a_r: { set: 'hastane', on: ['ece'], lines: [
+      [N, 'Reçeteyi yüksek sesle okuyorsun: günde iki kez, tok karnına. Amca teşekkür edip gidiyor. Ece arkasından bakıyor: “Hatırlıyorum onu. Stajda ilk ölçtüğüm tansiyondu.”', 'g4_amca_sen'],
+      [N, 'Ece bir an duruyor, sonra reçeteyi alıp okuyor. Sesi değişiyor, bir doktorun sesi oluyor: “Günde iki, tok karnına. Tuzu azaltın amca.” Amca gidince Ece ellerine bakıyor. Titremiyorlar.', 'g4_amca_ece']],
       next: 'd4' },
 
     d4: { set: 'hastane', on: ['ece'], lines: [
@@ -219,7 +238,17 @@ export const bolum4 = {
       ['kaan', 'Babam hiç böyle yapmadı. Saçıma dokunmadı yani. Saçımı kestirdi bir kere, zorla.'],
       [N, 'Ece bir adım önde yürüyor. Durup bekliyor, sonra yine bir adım önde. Kaan’ın elini tutmuyor ama hiç de uzaklaşmıyor.']],
       tepki: [{ satir: 3, secenekler: [{ t: '(Kaan’ın omzuna vur)', y: 1, cevap: 'Tamam. Tamam. İyiyim.' }, { t: '(sus)', y: 0 }] }],
-      next: 'd6' },
+      next: 'd5h' },
+
+    // Ek sahne (karışıklık): Cemal Abi Ece'ye bu gece izin veriyor; gece ikideki ilacı kim verecek? Karşılığı d9'da.
+    d5h: { set: 'sokak', mood: G, on: ['ece', 'kaan'], soru: 'Gece ikideki ilacı kim verecek?', lines: [
+      [N, 'Cemal Abi kepengin altından sesleniyor: “Ece, bu gece gelme. Kardeşinin başında dur. Hamuru ben yoğururum, bir gece bozuk olsun.”'],
+      ['ece', 'Gelirim abi. Antibiyotik on iki saatte bir. Gece ikide verip çıkarım, sabah dönerim.'],
+      [N, 'Cemal Abi cevap vermiyor, kepengi indiriyor. Ece ilaç kutusundaki saati okuyor, sonra sana bakıyor. Gözlerinin altı mor.']],
+      ipucu: 'Ece iki gündür uyumadı. Birinin gece ikide uyanması gerekiyor.',
+      choices: [
+        { t: '“Sen uyu. İkideki ilacı ben veririm, alarm kurarım.”', to: 'd6', set: 'g4_ilac_sen' },
+        { t: '“Cemal Abi haklı. Evde kal, ilacı sen ver.”', to: 'd6', set: 'g4_ilac_ece' }] },
 
     d6: { set: 'ev', mood: 'gece', on: ['ece', 'kaan', 'umut?g4_umut_haber'], soru: 'Kaan nerede, nasıl kalacak?', lines: [
       [N, 'Akşam. Kaan salondaki kanepede, battaniyenin altında. Elinde antibiyotik, sehpada Cemal Abi’nin yolladığı pekmez.'],
@@ -248,6 +277,21 @@ export const bolum4 = {
       [N, 'Saniye Teyze anlatıyor: Paşa bir hafta önce kapı önündeki mamayı kaybetmiş. Defterine “pıt pıt adımlar, gece üç” yazmış. Şimdi o adımların sahibini görüyor.'],
       ['kaan', 'Bir kere. Bir kere mamasını yedim. Çok açtım. Paşa kızmadı ama.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Hahaha!', y: 1, ifade: 'kahkaha', cevap: 'Gülme ama. Ciddiyim.' }, { t: '(Saniye Teyze’ye bak)', y: 0 }] }],
+      next: 'd6y' },
+
+    // Ek sahne (yan karakter): Saniye Teyze'nin defteri. Kaan deftere yazılsın mı? Karşılığı d7'de, kapıda.
+    d6y: { set: 'ev', mood: 'gece', on: ['saniye', 'kaan'], soru: 'Saniye Teyze defterine ne yazsın?', lines: [
+      [N, 'Saniye Teyze hırkasının cebinden küçük, kareli bir defter çıkarıyor. Kalemin ucunu diliyle ıslatıyor.'],
+      ['saniye', 'Kırk yıldır bu merdivenden kim geçtiyse yazarım. Adını yazmazsam olmaz. Ama nasıl yazayım, onu siz söyleyin.'],
+      [N, 'Kaan battaniyeyi çenesine kadar çekiyor. Ece mutfak kapısında, elinde kurulanmamış bir bardak.']],
+      ipucu: 'Saniye Teyze’nin defteri bu binanın tek tanığı. İçinde ne yazdığı, ileride kimin işine yarayacağını belirler.',
+      choices: [
+        { t: '“Yazmayın Saniye Teyze. Bu çocuk hiç gelmedi.”', to: 'd6y_r', set: 'g4_defter_yok' },
+        { t: '“Yazın. Misafir diye. Gelişi ve saati, o kadar.”', to: 'd6y_r', set: 'g4_defter_misafir' }] },
+
+    d6y_r: { set: 'ev', mood: 'gece', on: ['saniye', 'kaan'], lines: [
+      [N, 'Saniye Teyze Paşa’yı kucağına alıp gidiyor. Kapıda dönüp defterini gösteriyor: “Bir sayfayı boş bıraktım. Ben söylemem.”', 'g4_defter_yok'],
+      [N, 'Saniye Teyze Paşa’yı kucağına alıp gidiyor. Kapıda dönüp okuyor: “Misafir, on yedi yaşında, pıt pıt yürür. Gece üç.” Kaan gülmemek için yastığı ısırıyor.', 'g4_defter_misafir']],
       next: 'd6k' },
 
     d6k: { set: 'ev', mood: 'gece', on: ['ece', 'kaan'], soru: 'Kardeşler kavga ediyor. Ne yapacaksın?', lines: [
@@ -269,16 +313,37 @@ export const bolum4 = {
       [N, 'İkisi de bir süre susuyor. Sonra Kaan “Tamam” diyor. Ece “Tamam” diyor. Aynı anda. İkisi de buna gülmemeye çalışıyor.', 'kavga_orta'],
       [N, 'Kaan battaniyenin altından telefonunu çıkarıyor, bir şarkı açıyor. Kendi sesi. “Kırk İki Basamak.”'],
       ['kaan', 'Bu apartmanın şarkısı. Kırk iki basamak. Otuz dokuzuncu gıcırdıyor, o yüzden otuz dokuzuncu nota bozuk. Bilerek.']],
-      next: 'd7' },
+      next: 'd6t' },
+
+    // Ek sahne (gündelik): Kaan buzdolabındaki boş beşinci kurala bir şey yazmak istiyor. Karşılığı d9'da, sabah.
+    d6t: { set: 'ev', mood: 'gece', on: ['kaan', 'ece'], soru: 'Kaan beşinci kuralı yazsın mı?', lines: [
+      [N, 'Kaan battaniyeye sarınıp mutfağa kadar yürüyor. Buzdolabındaki dört kurala uzun uzun bakıyor, silinmiş beşincinin izinde parmağını gezdiriyor.'],
+      ['kaan', 'Beşinci kural boş. Bir şey yazabilir miyim? Burada kalacaksam kurallara uyarım. Kural yazmak daha kolay ama.'],
+      ['ece', 'Kaan, yat. Ateşin var.'],
+      [N, 'Kaan mıknatıslı kalemi kapmış bile. Ece’ye değil, sana bakıyor.']],
+      ipucu: 'Bu buzdolabı evin anayasası. Kime kalem verdiğin, evin kime ait olduğunu da söyler.',
+      choices: [
+        { t: '“Yaz. Ama kısa olsun.”', to: 'd7', set: 'g4_kural_kaan' },
+        { t: '“O satır Ece’nin. O karar versin.”', to: 'd7', set: 'g4_kural_ece' }] },
 
     d7: { set: 'ev', mood: 'gece', on: ['ece', 'kaan'], lines: [
-      [N, 'Saniye Teyze Paşa’yı kucağına alıp gidiyor. Kapıda dönüp yalnızca “Ben yazarım, söylemem” diyor.'],
       [N, 'Telefonuna mahalle grubundan bir bildirim düşüyor. Biri bir ilanı paylaşmış: “Lale Apartmanı’nda günlük kiralık daire, yakında. Moda’ya beş dakika.” Fotoğraf yok.'],
       [N, 'İlanın altında bir numara var. Tolga’nın kartvizitindeki numara.'],
       ['ece', 'Günlük kiralık mı? Hangi daire? Bizim mi?'],
       [N, 'Kaan kanepeden doğruluyor. Salı sabahları duyduğu deklanşör sesleri artık bir anlam kazanıyor.']],
-      tepki: [{ satir: 3, secenekler: [{ t: 'Bizim daire.', y: 0, cevap: 'Olamaz. Nevzat Bey izin vermez.' }, { t: '(sus)', y: 0 }] }],
-      next: 'd8' },
+      tepki: [{ satir: 2, secenekler: [{ t: 'Bizim daire.', y: 0, cevap: 'Olamaz. Nevzat Bey izin vermez.' }, { t: '(sus)', y: 0 }] }],
+      next: 'd7t' },
+
+    // Ek sahne (karışıklık): Tolga arıyor, yarın sabah eve fotoğrafçı göndermek istiyor. Karşılığı d9'da.
+    d7t: { set: 'ev', mood: 'gece', on: ['tolga'], soru: 'Tolga’ya ne diyeceksin?', lines: [
+      [N, 'Telefonun çalıyor. Kayıtlı olmayan bir numara, ama ilandaki numara. Mutfağa geçip açıyorsun.'],
+      ['tolga', 'İyi akşamlar. Rahatsız etmiyorum umarım. Yarın on bir gibi bir fotoğrafçı arkadaş uğrayacak. Sigorta için, ışık ölçümü. On dakika sürmez.'],
+      ['tolga', 'Siz okulda olursunuz zaten. Doktor hanım da uyur. Anahtar bende var, zahmet etmeyin.'],
+      [N, 'Salondan Kaan’ın öksürüğü geliyor. Telefonu göğsüne bastırıyorsun; çok geç mi kaldın, bilmiyorsun.']],
+      ipucu: 'Tolga bu evde kimin olduğunu bilmek istiyor. Cevabın ya kapıyı kapatır ya da ona yeni bir soru verir.',
+      choices: [
+        { t: '“Gelmeyin. Evde hasta var.”', to: 'd8', set: 'g4_tolga_hasta' },
+        { t: '“Kiracının evine randevusuz girilmez. Yazılı bildirin.”', to: 'd8', set: 'g4_tolga_ret' }] },
 
     d8: { set: 'ev', mood: 'gece', on: ['ece', 'kaan'], soru: 'Hülya Hanım’a bir şey yazacak mısın?', lines: [
       [N, 'Gece on bir. Ece’nin telefonu masada titriyor. Ekranda “Annem.” Ece açmıyor. Bir sesli mesaj düşüyor; Ece hoparlörü açıyor.'],
@@ -297,9 +362,15 @@ export const bolum4 = {
       [N, 'Saat ikide yazıyorsun. Mesaj iletiliyor. Bir dakika sonra “Görüldü.” Cevap gelmiyor. Sonra tek bir kelime: “Allahım.”', 'k4_hulya_yaz'],
       [N, 'Telefonu ters çevirip yatıyorsun. Yan odadan Ece’nin nefesi geliyor. Bilmiyor.', 'k4_hulya_yaz'],
       [N, 'Ece banyodan çıkıyor, telefonunu alıp odasına giriyor. Kapıyı kapatıyor, kilitlemiyor.', 'k4_hulya_sus'],
+      [N, 'İlaç için kurduğun alarm çalıyor. Kaan’a antibiyotiğini veriyorsun. Gözlerini açmadan içiyor, “Sağ ol” diye mırıldanıp yine uyuyor.', 'g4_ilac_sen'],
+      [N, 'Ece’nin ilaç alarmı çalıyor. Salondan bir bardak su ve bir kaşık şurup sesi geliyor, sonra Ece’nin çıplak ayakları.', 'g4_ilac_ece'],
       [N, 'Gece üçte salondan çok alçak bir gitar sesi geliyor. Kaan Umut’un ödünç verdiği eski gitarı çalıyor.', 'g4_umut_haber'],
       [N, 'Gece üçte salondan çok alçak bir mırıltı geliyor. Kaan gitarsız, ağzıyla bir şarkı söylüyor.', '!g4_umut_haber'],
       [N, '“Kırk iki basamak, otuz dokuzu kırık.” Otuz dokuzuncu notada sesi bilerek bozuluyor.'],
+      [N, 'Gece yarısı Tolga’dan bir mesaj: “Geçmiş olsun. Hastanız kim, sorabilir miyim?” Cevap vermiyorsun. Mesaj ekranda “görüldü” olarak kalıyor.', 'g4_tolga_hasta'],
+      [N, 'Gece yarısı Tolga’dan bir mesaj: “Peki. Yazılı bildiririz.” Arkasından göz kırpan bir surat.', 'g4_tolga_ret'],
+      [N, 'Sabah buzdolabında beşinci kural yazıyor, yuvarlak harflerle: “Otuz dokuzuncu basamağa basılmaz.” Altına Ece kendi köşeli yazısıyla eklemiş: “Ateşi olan da kalkmaz.”', 'g4_kural_kaan'],
+      [N, 'Sabah buzdolabında beşinci satır hâlâ boş. Kalemin kapağı açık kalmış; Ece bir şey yazmaya başlayıp vazgeçmiş.', 'g4_kural_ece'],
       [N, 'Sabah kapının altından kırmızı damgalı bir zarf giriyor. Üstünde “Noter” yazıyor.']],
       gelecek: 'Noterden gelen ihtarname “ihtiyaç nedeniyle tahliye” diyor. Ve dördüncü maddeyi hatırlatıyor: kiralananı başkasına kullandıramazsın.' }
   }

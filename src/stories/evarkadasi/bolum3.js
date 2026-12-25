@@ -8,6 +8,8 @@ import { N } from '../_ortak.js';
 // Mekânlar: ev, apartman, sokak, iskele.
 // Önceki bölümlerden okunanlar: k2_kayit_sakla / k2_kayit_sil, k2_ece_zorla / k2_ece_birak, k1_ege_ortak.
 // Büyük kararlar: k3_kira_imza / k3_kira_ret (c2, Tolga'nın zarfı), k3_cati_gir / k3_cati_sus (c7, çatı kapısı; süreli).
+// Genişletme (2026-12): c2s Şükrü Usta'nın bakım fişi (g3_sukru_fis / g3_sukru_cay -> c3r) · c4k Hülya'nın kargosu, steteskop
+// (g3_kutu_kapi / _masa / _geri -> c4e) · c5p Saniye Teyze'nin kaçan kedisi Paşa (g3_pasa_al / g3_pasa_birak -> c6, c8).
 // Mini oyunlar: g3ara Tolga'nın dokunduğu yerler (ara) · g3anne annenle yazışma (sohbet) · c7 süreli karar.
 
 export const cast = {};
@@ -133,14 +135,26 @@ export const bolum3 = {
       [N, 'Kuru toprağa parmağını sokuyor. Parmağı ıslak çıkıyor. Bu sabah biri sulamış.']],
       ipucu: 'Nevzat Bey yalnız bir adam. Bu balkonda ona söyleyeceğin şey, ileride kimin tarafında duracağını etkileyebilir.',
       choices: [
-        { t: '“Melahat Hanım’ın saatinde sularım. Akşamüstü.”', to: 'c3', set: 'nev_melahat', guven: { nevzat: +1 } },
-        { t: '“Nevzat Bey, bu evin kararını siz mi veriyorsunuz, Tolga mı?”', to: 'c3', set: 'nev_kim' },
-        { t: 'Bir şey deme. Yanında dur, sardunyalara bak.', to: 'c3', set: 'nev_sus' }] },
+        { t: '“Melahat Hanım’ın saatinde sularım. Akşamüstü.”', to: 'c2s', set: 'nev_melahat', guven: { nevzat: +1 } },
+        { t: '“Nevzat Bey, bu evin kararını siz mi veriyorsunuz, Tolga mı?”', to: 'c2s', set: 'nev_kim' },
+        { t: 'Bir şey deme. Yanında dur, sardunyalara bak.', to: 'c2s', set: 'nev_sus' }] },
 
-    c3: { set: 'apartman', mood: G, on: ['tolga'], soru: 'Tolga merdivende telefonla konuşuyor. Ne yapacaksın?', lines: [
+    // Ek sahne (gizem): kombici Şükrü Usta'nın bakım fişi. Karşılığı c3r'de, dosyada ya da buzdolabında.
+    c2s: { set: 'ev', mood: G, on: ['nevzat'], soru: 'Şükrü Usta fişe ne yazsın?', lines: [
       [N, 'Nevzat Bey gülümsüyor, bıyığı titriyor. “Akşamüstü” diyor. “Tamam. Akşamüstü.”', 'nev_melahat'],
       [N, 'Nevzat Bey uzun süre cevap vermiyor. “Ben veriyorum” diyor sonunda. “Ama Tolga yazıyor.” İkisinin aynı şey olmadığını o da biliyor.', 'nev_kim'],
       [N, 'Bir süre ikiniz de sardunyalara bakıyorsunuz. Nevzat Bey omzuna dokunup çıkıyor.', 'nev_sus'],
+      [N, 'Mutfakta Şükrü Usta kombinin kapağını kapatmış, aletlerini çantasına diziyor. Nevzat Bey merdivene çıkınca sesini alçaltıyor.'],
+      [N, '“Bu kombinin hiçbir şeyi yok” diyor. “Geçen ay da baktım. Tolga Bey sabah yedide aradı, git bir saat oyalan dedi. Ben de oyalandım.”'],
+      [N, 'Dizinin üstünde bakım fişini dolduruyor. “Yıllık bakım yapıldı, arıza giderildi” yazacak; Tolga öyle istemiş. Kalemi havada tutup sana bakıyor.']],
+      ipucu: 'Bir fişin üstünde yazan saat, ileride bir sözden daha çok işe yarayabilir.',
+      choices: [
+        { t: '“Usta, doğrusunu yazın. Bakım gerekmedi, saatiyle.”', to: 'c3', set: 'g3_sukru_fis' },
+        { t: 'Ustaya bir çay koy. “Kolay gelsin.” Fişe karışma.', to: 'c3', set: 'g3_sukru_cay' }] },
+
+    c3: { set: 'apartman', mood: G, on: ['tolga'], soru: 'Tolga merdivende telefonla konuşuyor. Ne yapacaksın?', lines: [
+      [N, 'Şükrü Usta bir an düşünüp fişin üstünü çiziyor. Yeniden yazıyor: “Kombi sağlam, bakım gerekmedi. 10.02-11.05.” Altına imzasını atıp sana veriyor.', 'g3_sukru_fis'],
+      [N, 'Şükrü Usta çayını iki yudumda bitiriyor. Giderken numarasını buzdolabına, Ece’nin kurallarının yanına yapıştırıyor: “Başka bir şey bozulursa ara.”', 'g3_sukru_cay'],
       [N, 'Tıp mı? Çağrı merkezi ne oldu? Avuçlarındaki yanıklar, hastane yalanı, annesinin telefonu. Hiçbiri tutmuyor.'],
       [N, 'Kapıyı kapatmadan önce merdivenden Tolga’nın sesi geliyor. Arabaya gitmemiş, merdivenin başında telefonla konuşuyor.'],
       ['tolga', 'Amca imzalar. Merak etme. Yıl sonuna kadar boşalır. Fotoğraflar hazır, perdeleri değiştiririz, o kadar.'],
@@ -155,6 +169,7 @@ export const bolum3 = {
       ['tolga', 'Kombinin fotoğrafları. Yıllık bakım belgesi. Mevzuat gereği.', 'tolga_sor'],
       [N, 'Tolga aşağıda siyah bir arabaya biniyor. Arka koltukta bir tripod ve paketinden çıkmamış beyaz perdeler duruyor.', 'tolga_takip'],
       [N, 'Dosyanın üstüne kalın harflerle yazıyorsun: “Tolga.” İçine zarfı, notu ve banyodaki izin fotoğrafını koyuyorsun.', 'tolga_dosya'],
+      [N, 'Şükrü Usta’nın fişini de katlayıp cebine koyuyorsun. Saat yazan her kâğıt artık önemli.', 'g3_sukru_fis'],
       [N, 'Öğleden sonra proje için Kadıköy iskelesine iniyorsun. Ege’yle orada buluşup vapur düdüklerini kaydedeceksiniz.', 'k1_ege_ortak'],
       [N, 'Öğleden sonra kafanı dağıtmak için Kadıköy iskelesine iniyorsun. Vapur düdüklerini kendi projen için kaydedeceksin.', 'k1_ege_ret']],
       next: 'g3anne' },
@@ -224,10 +239,24 @@ export const bolum3 = {
       [N, 'Fotoğrafta yalnızca sırtı ve beyaz ayakkabıları çıkıyor. Kapüşonun içinden bir tutam kıvırcık saç taşmış.', 'foto_cek'],
       [N, 'Genç vapura biniyor. Camın arkasından yarım simidi cebinden çıkarıp bir martıya atıyor, kalanını yiyor.', 'birak'],
       [N, 'Kayıt cihazında on dakikalık vapur sesi, bir simitçi bağırışı ve senin nefesin var.']],
-      next: 'c4e' },
+      next: 'c4k' },
+
+    // Ek sahne (karışıklık): Bursa'dan Ece'ye kargo. Karşılığı c4e'de, Ece çıkarken.
+    c4k: { set: 'ev', mood: 'gece', on: [], soru: 'Kutuyu ne yapacaksın?', lines: [
+      [N, 'Akşam sekiz. Kapı çalıyor. Kargocunun elinde küçük ama ağır bir kutu var. “Ece Demir” diyor. “Doktor Ece Demir. Siz misiniz?”'],
+      [N, 'Gönderen Hülya Demir, Bursa. Kutunun üstüne kalın kalemle “Kırılacak değil, değerli” yazılmış.'],
+      [N, 'Ece’nin odasından saç kurutma makinesinin sesi geliyor. Kargocu imza ekranını uzatıp bekliyor; arkasında daha kırk paket var.']],
+      ipucu: 'Bu kutu Ece’nin yalanının bir parçası. Onu nereye koyduğun, Ece’nin bu akşam neyle karşılaşacağını belirler.',
+      choices: [
+        { t: 'İmzala, kutuyu Ece’nin kapısının önüne bırak.', to: 'c4e', set: 'g3_kutu_kapi' },
+        { t: 'İmzala, kutuyu salondaki masaya koy.', to: 'c4e', set: 'g3_kutu_masa' },
+        { t: '“Kendisi yok, sonra gelin” de. Kutuyu alma.', to: 'c4e', set: 'g3_kutu_geri' }] },
 
     c4e: { set: 'ev', mood: 'gece', on: ['ece'], soru: 'Ece’nin odasının kapısı açık. Ne yapacaksın?', lines: [
       [N, 'Akşam dokuz buçuk. Ece işe hazırlanıyor. Bu sefer acele ediyor; montunu kaparken odasının kapısını açık bırakıyor.'],
+      [N, 'Kapıdan çıkarken kutuya takılıyor. Üstündeki kartı okuyor: “Bizim doktorumuza. Annen.” Kutuyu açmadan odasına, yatağın üstüne fırlatıyor.', 'g3_kutu_kapi'],
+      [N, 'Masadaki kutuyu görüp açıyor. İçinde üstüne “Dr. Ece Demir” kazınmış bir steteskop var. Bir süre elinde tutuyor, sonra çantasına koyuyor.', 'g3_kutu_masa'],
+      [N, 'Ece’nin telefonu çalıyor. Annesi: “Kargo geri dönmüş kızım, evde yok muydun?” Ece sana bakıyor. “Nöbetteydim anne” diyor.', 'g3_kutu_geri'],
       [N, 'Kapının aralığından masası görünüyor. Üstünde tozlu, kalın kitaplar: “Dahiliye”, “Farmakoloji”, “Anatomi Atlası.” Hiçbiri yeni açılmamış.'],
       [N, 'Masanın lambasına bir post-it yapıştırılmış. Yazı Ece’nin, köşeli ve düzgün: “Son bir sınav.”'],
       ['ece', 'Ben çıkıyorum. Bir şey olursa... yazma. Yani yaz ama ben geç görürüm.'],
@@ -263,7 +292,23 @@ export const bolum3 = {
       [N, 'Cemal Abi kapıya kadar gelip alçak sesle ekliyor: “Kardeşi hasta. Yani kuzeni. Neyse. Sen bilmiyor ol.”', 'firin_cemal'],
       [N, 'Sonra kapının yanındaki el yazısı bir ilanı gösteriyor: “Perşembe gecesi Arka Oda’da canlı müzik.” Altında küçük bir not: “Ece söylüyor.”', 'firin_cemal'],
       [N, 'Fırının camında Ece’nin yansıması kalıyor. Sen köşeyi dönüyorsun; o hamuru yoğurmaya devam ediyor, sana hiç bakmadan.', 'firin_yuru'],
-      [N, 'Apartmana girip merdiveni çıkıyorsun. Üçüncü katı geçince yukarıdan bir öksürük geliyor. Bu sefer uzun, boğuk, bitmeyen bir öksürük.']],
+      [N, 'Apartmana girip merdiveni çıkıyorsun. Birinci katın sahanlığında Saniye Teyze’nin kapısı açık, ışık yanıyor.']],
+      next: 'c5p' },
+
+    // Ek sahne (yan karakter): Saniye Teyze'nin kedisi Paşa çatıya kaçtı. Karşılığı c6 ve c8'de.
+    c5p: { set: 'apartman', mood: 'gece', on: ['saniye'], soru: 'Saniye Teyze’ye ne diyeceksin?', lines: [
+      [N, 'Saniye Teyze sabahlığının üstüne bir hırka almış, elinde bir mama kabı var.'],
+      ['saniye', 'Paşa kaçtı. Kapıyı açtım, ok gibi yukarı fırladı. On iki yaşında kedi, aklı hâlâ çatıda.'],
+      ['saniye', 'Üç haftadır her gece en üste çıkıp o çatı kapısını tırmalıyor. Ne var orada, bilmem. Benim dizlerim de o merdiveni çıkmıyor artık.'],
+      [N, 'Yukarıdan, en üst kattan kısa bir miyav geliyor. Arkasından bir öksürük; uzun, boğuk, bitmeyen bir öksürük.']],
+      ipucu: 'Paşa üç haftadır bir şey biliyor. Peşinden gidersen sen de öğrenebilirsin.',
+      choices: [
+        { t: 'Kabı al: “Ben getiririm Saniye Teyze.”', to: 'c5p_r', set: 'g3_pasa_al' },
+        { t: '“Acıkınca iner. Siz girin içeri, üşüyeceksiniz.”', to: 'c5p_r', set: 'g3_pasa_birak' }] },
+
+    c5p_r: { set: 'apartman', mood: 'gece', on: [], lines: [
+      [N, 'Mama kabını sallaya sallaya son kola çıkıyorsun. Paşa çatı kapısının önünde oturmuş, sana bakmıyor; kapıya bakıyor.', 'g3_pasa_al'],
+      [N, 'Kendi katına çıkmadan bir kat daha yukarı bakıyorsun. Paşa çatı kapısını tırmalıyor; seni görünce aşağı kaçıyor.', 'g3_pasa_birak']],
       next: 'c6' },
 
     c6: { set: 'apartman', mood: 'gece', on: ['ece', 'kaan'], lines: [
@@ -295,6 +340,8 @@ export const bolum3 = {
       [N, 'Sabaha karşı Ece kapının önünde, yere oturmuş. “Yarın her şeyi anlatacağım” diyor. “Bu gece değil.”', 'k3_cati_gir'],
       [N, 'Ateş düşürücüyü ve suyu kapının önüne bırakıp aşağı iniyorsun. Otuz dokuzuncu basamağa basmamaya dikkat ediyorsun.', 'k3_cati_sus'],
       [N, 'Yarım saat sonra yukarıdan bir kapı sesi geliyor. Kapının önündeki şişe alınmış. Yerine yuvarlak harflerle bir kâğıt bırakılmış: “Teşekkür ederim.”', 'k3_cati_sus'],
+      [N, 'Paşa’yı kucaklayıp aşağı indiriyorsun. Saniye Teyze kapıda bekliyor; kediyi alıp sana uzun uzun bakıyor. “Yukarıda ne vardı?” diye sormuyor.', 'g3_pasa_al'],
+      [N, 'Sabaha karşı merdivende Paşa’nın sesi geliyor. Saniye Teyze’nin kapısı açılıyor, kapanıyor. Kedi kendi inmiş.', 'g3_pasa_birak'],
       [N, 'Saat beşi on iki geçe telefonun titriyor. Ece’den.'],
       [N, 'Ece’den: “Bana bir şey olursa annem arayacak. Ona hiçbir şey söyleme. Hiçbir şey.”']],
       gelecek: 'Sabah Kaan’ın ateşi kırka çıkıyor. Ece’nin artık saklayacak zamanı yok: ya bir hastaneye gidecekler ya da her şeyi sana anlatacak.' }

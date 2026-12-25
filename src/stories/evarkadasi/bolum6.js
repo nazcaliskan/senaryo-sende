@@ -9,6 +9,10 @@ import { N } from '../_ortak.js';
 // Önceki bölümlerden okunanlar: k5_nevzat_anlat / k5_nevzat_sakla, k5_avukat_dogru / k5_avukat_gizle, k4_kaan_sakla / k4_kaan_aile,
 //   k4_hulya_yaz, k2_ece_birak.
 // Büyük kararlar: k6_anne_dogru / k6_anne_yalan (f1, Kaan kim), k6_kaan_inan / k6_kaan_suphe (f8, "Bana inanıyor musun?").
+// Genişletme (2026-12): f1k annenin yeni vişne reçeli (g6_recel_kaan / g6_recel_ortak -> f9) · f3s iskele simitçisi Kaan'ı hatırlıyor
+// (g6_simitci_saat / g6_simitci_al -> f8) · f5b Ece'nin kapı kolundaki iz (g6_ece_uyan / g6_kol_foto / g6_kol_sil -> f6) · f7y annen
+// nerede yatacak (g6_yatak_yer / g6_yatak_yan -> f9) · f5n Nevzat Bey'i geri ara (g6_nevzat_ara / g6_nevzat_bekle -> f7) · f7u balkonda
+// Umut'un sorusu, cumartesi kaydı (g6_umut_evet / g6_umut_sonra2 -> f7k, f9).
 // Mini oyunlar: g6umut Umut vapurdan yazıyor (sohbet) · g6ara evde ne değişmiş (ara).
 
 export const cast = {};
@@ -91,10 +95,22 @@ export const bolum6 = {
       [N, 'Annen Kaan’a bir baştan bir daha bakıyor. “Kuzen” diyor, kelimeyi tartar gibi. Sonra börek tepsisini açıp ona en büyük dilimi uzatıyor.', 'k6_anne_yalan'],
       ['anne', 'Kuzensen ye. Kuzenler aç gezmez.', 'k6_anne_yalan'],
       [N, 'Ece Kaan’ın yanına oturup omzuna yaslanıyor. Bir buçuk yıldır kimseye bu kadar yakın oturmamış gibi.', 'k2_ece_birak'],
-      [N, 'Kahvaltıdan sonra kira zarfını hazırlıyorsunuz: Ece’nin dokuz bini, senin dokuz binin. Nevzat Bey yarın alacak.']],
-      next: 'f2' },
+      [N, 'Annen üçüncü poşetten bir kavanoz çıkarıyor. Vişne reçeli. Kapağına kendi el yazısıyla “İstanbul’a” diye bir etiket yapıştırmış.']],
+      next: 'f1k' },
+
+    // Ek sahne (önceki olay): annenin yeni vişne reçeli. Karşılığı f9'da, Kaan'ın notunun yanında.
+    f1k: { set: 'ev', mood: G, on: ['anne', 'kaan'], soru: 'Reçeli ne yapacaksın?', lines: [
+      ['anne', 'Geçen sefer gönderdiğim iki günde bitmiş. Saniye söyledi. Demek ki sevilmiş.'],
+      [N, 'Kaan kanepeden kavanoza bakıyor, sonra hemen başka yere. İlk kavanozu kimin bitirdiğini bu odada en iyi o biliyor.'],
+      [N, 'Annen kavanozu sana uzatıyor. Kahvaltıdan sonra kira zarfını hazırlayacaksınız; Nevzat Bey yarın alacak.']],
+      ipucu: 'Bu evde ilk reçel bir sırdı. İkincisinin kime ait olduğunu sen söyleyeceksin.',
+      choices: [
+        { t: 'Kavanozu Kaan’a uzat: “Bu seferki senin.”', to: 'f2', set: 'g6_recel_kaan' },
+        { t: 'Buzdolabına koy, üstüne yaz: “Ortak.”', to: 'f2', set: 'g6_recel_ortak' }] },
 
     f2: { set: 'ev', mood: G, on: ['ece', 'kaan'], soru: 'Kira zarfını nereye koyacaksın?', lines: [
+      [N, 'Kaan kavanozu iki eliyle alıyor, etiketine bakıyor. “Bunu yemem” diyor. “Saklarım.” Kavanozu kanepenin yanına, battaniyesinin dibine koyuyor.', 'g6_recel_kaan'],
+      [N, 'Kavanozun kapağına keçeli kalemle “Ortak” yazıp buzdolabına koyuyorsun. Kaan yazıya uzun uzun bakıyor, sonra başını sallıyor.', 'g6_recel_ortak'],
       [N, 'Zarfı kapatıp üstüne “Kira, Ekim” yazıyorsun. On sekiz bin lira. İçin rahat değil; bu evin anahtarı başka birinde de var.'],
       [N, 'Umut kapıyı tıklatıyor. Kaan’ı bütün gün vapurla gezdirecek; ev boş kalmasın, Kaan da bir gün güneş görsün diye.'],
       ['kaan', 'Vapur! Üç haftadır çatı penceresinden bakıyorum vapurlara. Sonunda bineceğim.'],
@@ -127,7 +143,17 @@ export const bolum6 = {
       [N, 'Çantasından bir bilet çıkarıp gösteriyor. İkinci bir bilet. Senin adına.'],
       ['anne', 'Zorla değil. Ama düşün. Kira artıyor, ev sahibi seni atıyor, ev arkadaşın fırında gece çalışıyor. Ben anneyim, düşünürüm.']],
       tepki: [{ satir: 2, secenekler: [{ t: 'Anne, olmaz.', y: 0, cevap: 'Olmaz deme. Düşünürüm de.' }, { t: '(bilete bak)', y: 0 }, { t: 'Düşünürüm.', y: 1, cevap: 'Düşün. Ben de dua ederim.' }] }],
-      next: 'f3b' },
+      next: 'f3s' },
+
+    // Ek sahne (gizem): iskele simitçisi Kaan'ı hatırlıyor. Karşılığı f8'de, balkonda.
+    f3s: { set: 'iskele', mood: G, on: ['anne'], soru: 'Simitçiye ne soracaksın?', lines: [
+      [N, 'Fincan’a giderken iskelenin önünden geçiyorsunuz. Simitçi seni görünce tezgâhının arkasından el sallıyor.'],
+      [N, '“Kapüşonlu çocuğun arkadaşı değil misin?” diyor. “Bugün geldi. Bir çorap dolusu bozuk parayla bütün veresiyesini ödedi. Yanında kulaklıklı bir delikanlı vardı.”'],
+      [N, 'Annen sana bakıyor, simitçiye bakıyor. “Ne çocuğu?” diye sormuyor; simidin fiyatını soruyor. İzmir’le karşılaştırıp burnunu kırıştırıyor.']],
+      ipucu: 'Bu adam bugün Kaan’ı gördü. Saatini sorarsan elinde bir sözden fazlası olabilir.',
+      choices: [
+        { t: '“Saat kaçtı usta? Hatırlıyor musun?”', to: 'f3b', set: 'g6_simitci_saat' },
+        { t: 'Annene iki simit al. Bir şey sorma.', to: 'f3b', set: 'g6_simitci_al' }] },
 
     f3b: { set: 'kafe', mood: G, on: ['anne', 'ege'], lines: [
       [N, 'Dönüşte annen Fincan’ı görmek istiyor. Ege tezgâhta, önlüğü yine ters. Annesini görünce düzeltmeye çalışıyor, beceremiyor.'],
@@ -203,11 +229,34 @@ export const bolum6 = {
       ['anne', 'Para mı? Ne kadar? On sekiz bin mi? Allah’ım. O çocuk. Kanepedeki. O almıştır.'],
       [N, 'Telefonun çalıyor. Nevzat Bey: “Yarın öğleden sonra kira için uğrarım, evladım. Simit de getiririm.” Bir şey diyemeden kapatıyor.']],
       tepki: [{ satir: 1, secenekler: [{ t: 'Anne, dur.', y: 0, cevap: 'Durmam. Para bu.' }, { t: '(çekmeceye bak)', y: 0 }] }],
-      next: 'f6' },
+      next: 'f5b' },
+
+    // Ek sahne (karışıklık): Ece'nin kapı kolundaki kremli iz. Karşılığı f6'da, Ece uyanınca.
+    f5b: { set: 'ev', mood: G, on: ['anne'], soru: 'Kapı kolundaki izi ne yapacaksın?', lines: [
+      [N, 'Annen mutfakta söylene söylene çay demlerken Ece’nin kapısının önünde duruyorsun. Kolun üstünde parlak, kremli bir parmak izi var.'],
+      [N, 'İçeriden Ece’nin düzenli nefesi geliyor. Gece vardiyasından sonra akşamüstüne kadar uyur. Biri bu sabah o kolu, o uyurken indirmiş.']],
+      ipucu: 'Ece’nin uykusu onun tek güvenli yeri. Bu izi ona göstermek de saklamak da bir şey değiştirir.',
+      choices: [
+        { t: 'Kapıyı çal, Ece’yi uyandır. İzi kendisi görsün.', to: 'f5n', set: 'g6_ece_uyan' },
+        { t: 'İzin fotoğrafını çek. Ece uyusun.', to: 'f5n', set: 'g6_kol_foto' },
+        { t: 'Islak mendille sil. Ece bunu hiç bilmesin.', to: 'f5n', set: 'g6_kol_sil' }] },
+
+    // Ek sahne (yan karakter): Nevzat Bey'i geri aramak. Karşılığı f7'de, annenin parasından sonra.
+    f5n: { set: 'ev', mood: G, on: ['anne'], soru: 'Nevzat Bey’i geri arayacak mısın?', lines: [
+      [N, 'Telefon hâlâ elinde. Nevzat Bey yarın kira için gelecek, simitle. Zarf yok.'],
+      ['anne', 'Arama. Yarına kadar bir şey bulunur. Ev sahibine para kayboldu denmez, {evlat}, bilmez misin?'],
+      [N, 'Annenin kuralı eski: ev sahibine kötü haber verilmez. Ama bu ev sahibi, anahtarının kimde olduğunu belki senden iyi biliyor.']],
+      ipucu: 'Nevzat Bey’e bugün söylersen yarın kapıda başka bir adam olur. Söylemezsen yarın ilk sen konuşursun.',
+      choices: [
+        { t: 'Nevzat Bey’i ara: “Kira zarfı kayboldu. Yarın yüz yüze anlatırım.”', to: 'f6', set: 'g6_nevzat_ara' },
+        { t: 'Arama. Yarın kendin söylersin.', to: 'f6', set: 'g6_nevzat_bekle' }] },
 
     f6: { set: 'ev', mood: 'gece', on: ['anne', 'ece', 'kaan', 'umut?g6_umut_sicak'], soru: 'Annen parasını uzatıyor. Ne yapacaksın?', lines: [
       [N, 'Akşam beşte Kaan Umut’la dönüyor. Yanakları rüzgârdan kızarmış, elinde martı sayımının yazılı olduğu bir kâğıt.'],
       [N, 'Umut kapıda duruyor. Yüz yüze soracağı şeyi sormuyor; evin havasını görünce kulaklığını boynuna indirip bekliyor.', 'g6_umut_sicak'],
+      [N, 'Ece bütün öğleden sonra uyumadı. Kapı kolunu üç kez sabunla yıkadı; elleri hâlâ kıpkırmızı.', 'g6_ece_uyan'],
+      [N, 'Telefonundaki kremli izin fotoğrafı aklında. Ece kapısından çıkarken koluna bakmıyor; daha bilmiyor.', 'g6_kol_foto'],
+      [N, 'Ece kapısından çıkarken kola bakmıyor bile. Sildiğin iz yok artık. Yalnızca sen biliyorsun.', 'g6_kol_sil'],
       [N, 'Ece uyanmış. Çekmeceye, sana, annene, Kaan’a bakıyor. Kaan’ın elindeki kâğıt yere düşüyor.'],
       ['ece', 'Kaan. Bir şey mi aldın? Söyle. Kızmayacağım.'],
       ['kaan', 'Ben bütün gün vapurdaydım! Umut abiye sor! Ben hiçbir şey almadım!'],
@@ -222,10 +271,22 @@ export const bolum6 = {
       [N, 'Annen başını sallıyor. “Borç” diyor. “Annene borç olur mu?” Ama zarfı senin eline sıkıca kapatıyor.', 'anne_borc'],
       [N, 'Annen zarfı çantasına geri koyuyor. Sana, sonra Kaan’a uzun uzun bakıyor. Bir şey demiyor.', 'anne_para_ret'],
       [N, 'Zarfı alıp cebine koyuyorsun. Kaan bunu görüyor. Kimsenin ona bir şey söylemesine gerek kalmıyor.', 'anne_para_al'],
+      [N, 'Nevzat Bey’den bir mesaj geliyor, harfleri iri iri: “Para mühim değil evladım. Siz iyi olun. Yarın konuşuruz.” Annen mesajı okuyup ilk kez susuyor.', 'g6_nevzat_ara'],
+      [N, 'Nevzat Bey’e yarın kapıda ne diyeceğini kafanda kuruyorsun. Her cümle “zarf kayboldu” diye bitiyor, hiçbiri iyi bitmiyor.', 'g6_nevzat_bekle'],
       [N, 'Leyla’yı arıyorsun. Kaan’ı biliyor. “Polise gitmeyin” diyor hemen. “Çocuk polisi işin içine girer. Bana Saniye Hanım’ın defterinin fotoğrafını yollayın, yeter.”', 'k5_avukat_dogru'],
       [N, 'Leyla’yı arıyorsun. “Hemen polise gidin, tutanak tutturun” diyor. Polis Kaan’ı sorar. Telefonu kapatıp bir şey yapmıyorsun.', 'k5_avukat_gizle'],
-      [N, 'Annen erkenden yatıyor. Ece fırına gitmiyor; Cemal Abi’yi arayıp hasta olduğunu söylüyor. Bir buçuk yılda ilk kez.']],
-      next: 'f7e' },
+      [N, 'Ece fırına gitmiyor; Cemal Abi’yi arayıp hasta olduğunu söylüyor. Bir buçuk yılda ilk kez.']],
+      next: 'f7y' },
+
+    // Ek sahne (gündelik): annen nerede yatacak? Karşılığı f9'da, gece üçte.
+    f7y: { set: 'ev', mood: 'gece', on: ['anne'], soru: 'Annen nerede yatacak?', lines: [
+      [N, 'Annen koridorda, kolunun altında İzmir’den getirdiği kendi yastığıyla duruyor. Kanepede Kaan var, Ece’nin odası Ece’nin, banyoda üç diş fırçası.'],
+      ['anne', 'Ben yerde yatarım. Yer iyi gelir belime. Doktor söyledi.'],
+      [N, 'Hiçbir doktor annene yerde yat demedi. Annen yalnızca kimseyi rahatsız etmek istemiyor.']],
+      ipucu: 'Bu gece evde dört kişi var ve bir çocuk uyumuyor. Kimin nerede yattığı, gece neyin duyulacağını değiştirir.',
+      choices: [
+        { t: '“Sen benim yatağımda yat. Ben yere yatarım.”', to: 'f7e', set: 'g6_yatak_yer' },
+        { t: '“Yatak ikimize yeter anne. Yanımda yat.”', to: 'f7e', set: 'g6_yatak_yan' }] },
 
     f7e: { set: 'ev', mood: 'gece', on: ['ece'], soru: 'Ece’ye ne diyeceksin?', lines: [
       [N, 'Gece on bir. Ece mutfakta, temiz bardakları bir daha yıkıyor. Musluğu kapatıp tezgâha yaslanıyor.'],
@@ -241,13 +302,31 @@ export const bolum6 = {
       [N, 'Ece başını sallıyor. “Fark eder” diyor, kendi kendine. “Fark etmeli.”', 'ece_teselli'],
       [N, 'Ece’nin yüzü sertleşiyor. “Tolga” diyor. “Benim kapımın koluna da dokunmuş. Uyurken.” Bardağı öyle sıkıyor ki parmakları bembeyaz.', 'ece_tolga'],
       [N, 'Ece odasına gidiyor. Kapıyı kapatmadan önce “Kaan’a bak” diyor. “Benim yerime.”'],
-      [N, 'Gece yarısı Kaan balkonda. Sardunyaların yanında, dizlerini karnına çekmiş oturuyor. Yanına çıkıyorsun.']],
+      [N, 'Gece yarısına doğru balkona çıkıyorsun. Yan balkonda Umut, elinde bir bardak ıhlamur.']],
+      next: 'f7u' },
+
+    // Ek sahne (flört): Umut'un bütün gün yüz yüze soramadığı soru. Karşılığı f9'da, sabah kapıda.
+    f7u: { set: 'ev', mood: 'gece', on: ['umut'], soru: 'Umut’a ne diyeceksin?', lines: [
+      [N, 'Balkonlar yan yana; arada bir karış boşluk. Umut bardağı o boşluğun üstünden sana uzatıyor.'],
+      ['umut', 'Bugün soracaktım. Yüz yüze. Sonra zarf oldu, olmadı. Yine de soruyorum.'],
+      ['umut', 'Cumartesi Moda’da bir konser kaydım var. Kayıt odasında bir sandalye boş. Gelir misin? Kablo taşırsın, o kadar. Yani o kadar değil.'],
+      [N, 'İçeriden Kaan’ın kanepede dönüp durduğunu duyuyorsun. Umut da duyuyor; ama soruyu geri almıyor.']],
+      ipucu: 'Umut doğru zamanı beklemedi. Cevabın, bu evde zor bir günden sonra ne kaldığını söyleyecek.',
+      choices: [
+        { t: '“Gelirim. Kablo da taşırım.”', to: 'f7k', set: 'g6_umut_evet', guven: { umut: +1 } },
+        { t: '“Bu hafta değil Umut. Kaan’ı bulmadan olmaz.”', to: 'f7k', set: 'g6_umut_sonra2' }] },
+
+    f7k: { set: 'ev', mood: 'gece', on: ['kaan'], lines: [
+      [N, 'Umut gülümsüyor, bardağı geri almıyor. “Kablo ağırdır” diyor. “Uyarmadı deme.”', 'g6_umut_evet'],
+      [N, 'Umut başını sallıyor. “Haklısın” diyor. “Soru bekler.” Bardağı alıp içeri giriyor; ışığı kapatmıyor.', 'g6_umut_sonra2'],
+      [N, 'Kaan balkonun öbür ucuna çıkıyor. Sardunyaların yanında, dizlerini karnına çekip oturuyor. Yanına gidiyorsun.']],
       next: 'f8' },
 
     f8: { set: 'ev', mood: 'gece', on: ['kaan'], soru: 'Kaan soruyor: “Bana inanıyor musun?”', lines: [
       ['kaan', 'Ben almadım. Biliyorum, herkes ben aldım sanıyor. Ablam bile bir saniye düşündü. Gördüm.'],
       ['kaan', 'Ben yediklerimi yazıyorum. Reçeli, yoğurdu, peyniri. Hepsini ödeyeceğim. Para almam. Paradan korkarım ben.'],
       [N, 'Saniye Teyze’nin defteri on biri beş diyor. Kaan o saatte Umut’la vapurdaydı. Ama sende yalnızca bir defter ve bir çocuğun sözü var.'],
+      [N, 'Bir de simitçinin sözü var: “On bir buçuk gibiydi. Vapurdan yeni inmişlerdi.” Ama simitçi mahkemeye gelmez.', 'g6_simitci_saat'],
       ['kaan', 'Bana inanıyor musun? Sadece onu söyle.']],
       sure: 12,
       ipucu: 'Kaan senden bir kanıt istemiyor. Bir cümle istiyor. O cümle onun bu evde kalıp kalmayacağını belirleyecek.',
@@ -261,13 +340,19 @@ export const bolum6 = {
       [N, 'Kaan bir süre sardunyalara bakıyor. Sonra başını sallıyor. “Tamam” diyor. “Bu yeter.” Gözleri doluyor ama ağlamıyor.', 'k6_kaan_inan'],
       [N, 'Kaan başını eğiyor. “Tamam” diyor. Sesi çok sakin. Kalkıp içeri giriyor, battaniyeyi başına çekiyor.', 'k6_kaan_suphe'],
       [N, 'Gece üçü on iki geçe merdivenden hafif adımlar iniyor. Pıt pıt. Saniye Teyze ertesi sabah defterine bakıp “Sokak, sola” diyecek.'],
+      [N, 'Annen yatağında horluyor, sen yerdesin. Horultu bütün evi dolduruyor; pıt pıt seslerini duymuyorsun. Sabah annen “Hiç uyumadım” diyecek.', 'g6_yatak_yer'],
+      [N, 'Annen bir an doğruluyor. “Kapı mı çarptı?” diye fısıldıyor. “Rüzgârdır” diyorsun yarı uykuda. İkiniz de yeniden uyuyorsunuz.', 'g6_yatak_yan'],
       [N, 'Sabah kanepe boş. Battaniye katlanmış. Üstünde yuvarlak, eğri harflerle bir not var.'],
       [N, 'Kaan’ın notunda şöyle yazıyor: “Ben almadım. Sen inandın, o yüzden gidiyorum; ev benim yüzümden gitmesin. Kendi paramı kazanacağım. Yediklerimi geri ödeyeceğim.”', 'k6_kaan_inan'],
       [N, 'Kaan’ın notunda şöyle yazıyor: “Ben almadım. İnanmazsan da almadım. Kendi paramı kazanacağım. Yediklerimi geri ödeyeceğim. Parayı değil.”', 'k6_kaan_suphe'],
       [N, 'Notun en altında bir satır daha: “Otuz dokuzuncu basamağa basmayın.”'],
+      [N, 'Notun yanında açılmamış vişne reçeli duruyor. Kapağına yuvarlak harflerle yazılmış: “Hediyeyi götürmek ayıp. Geri gelince yerim.”', 'g6_recel_kaan'],
+      [N, 'Buzdolabındaki “Ortak” yazılı kavanozdan bir kaşık eksik. Kaşık yıkanmış, kavanozun yanına konmuş.', 'g6_recel_ortak'],
       [N, 'Ece notu okurken yere oturuyor. Annen mutfaktan çıkıp sessizce yanına çömeliyor ve yeşil hırkayı Ece’nin omzuna atıyor.'],
       [N, 'Ece Kaan’ı arıyor. Telefon kapalı. Bir daha arıyor. Kapalı.'],
-      [N, 'Duvardan üç tık geliyor. Bir dakika sonra Umut kapıda, montu sırtında. “Arayalım” diyor. “Ben iskeleleri bilirim.”']],
+      [N, 'Annen mutfakta, çaydanlığın altını yakıp söndürüyor, yine yakıyor. “Ben o çocuğa kötü baktım” diyor kendi kendine. “Akşam. Gördü.”'],
+      [N, 'Duvardan üç tık geliyor. Bir dakika sonra Umut kapıda, montu sırtında. “Arayalım” diyor. “Ben iskeleleri bilirim.”'],
+      [N, 'Elinde kayıt cihazının taşıma çantası var. “Cumartesi kaydı için aldım” diyor. “Şimdi Kaan’ı bulmak için.”', 'g6_umut_evet']],
       gelecek: 'Kaan yok. Telefonu kapalı. Nevzat Bey kirayı almaya geliyor. Ve Ege bir ilan buluyor: “Moda’ya beş dakika, tarihi Lale Apartmanı, gecelik iki bin beş yüz.”' }
   }
 };
