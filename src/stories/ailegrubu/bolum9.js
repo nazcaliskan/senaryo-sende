@@ -101,14 +101,14 @@ export const bolum9 = {
 
     g9ara: { set: 'kuzguncuk', lines: [
       [N, 'Selin’in listesi sende. Akşama kadar üç şeyin bulunması lazım ve hiçbiri listede yazdığı yerde değil.']],
-      ipucu: 'Düğün hazırlığında her şey ya bir duvarın dibinde ya bir saçağın altında kaybolur.',
+      ipucu: 'Düğün hazırlığında her şey ya bir duvarın dibinde ya bir balkonun altında kaybolur.',
       oyun: { tur: 'ara', soru: 'Yokuşta eksikleri bul.', gerek: 3, hak: 5,
         noktalar: [
-          { yer: 'sacak', ad: 'Saçak', t: 'Saçağın altına ışık zincirinin fişi takılmış, düğümlenmiş. Çözüp uzatma kablosuna bağlıyorsun. Bütün yokuş bir an yanıp sönüyor.' },
-          { yer: 'duvar', ad: 'Duvar dibi', t: 'Duvarın dibinde bir kutu: Selin’in beyaz spor ayakkabıları. Bağcıklarına birisi küçük mavi boncuklar dizmiş.' },
-          { yer: 'kapi', ad: 'Ahşap kapı', t: 'Kapının arkasında anneannenin mavi defteri. Son sayfada yarım bir konuşma var.' },
-          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencereden Hayriye Hanım ikinci tencereyi uzatıyor. “Bu da limonlu” diyor. “Az.”' },
-          { yer: 'zemin', ad: 'Toprak zemin', bos: true, t: 'Toprakta bir yığın kiraz çekirdeği. Kemal Bey ile baban sabahtan beri burada oturuyormuş.' }],
+          { yer: 'sacak', ad: 'Balkon', t: 'Balkonun demirine ışık zincirinin fişi düğümlenmiş. Çözüp uzatma kablosuna bağlıyorsun. Bütün yokuş bir an yanıp sönüyor.' },
+          { yer: 'duvar', ad: 'Saksıların dibi', t: 'Duvar dibindeki saksıların arasında bir kutu: Selin’in beyaz spor ayakkabıları. Bağcıklarına birisi küçük mavi boncuklar dizmiş.' },
+          { yer: 'kapi', ad: 'Kemerli kapı', t: 'Kemerli kapının arkasında anneannenin mavi defteri. Son sayfada yarım bir konuşma var.' },
+          { yer: 'pencere', ad: 'Pencere kepengi', bos: true, t: 'Kepenk aralanıyor, Hayriye Hanım ikinci tencereyi uzatıyor. “Bu da limonlu” diyor. “Az.”' },
+          { yer: 'zemin', ad: 'Taş döşeme', bos: true, t: 'Taş basamakta bir yığın kiraz çekirdeği. Kemal Bey ile baban sabahtan beri burada oturuyormuş.' }],
         sonucMetni: { tamam: 'Işık, ayakkabı ve defter. Yarın için üç şey yerinde.', eksik: 'Akşam oluyor. Bir şey eksik ama ne olduğunu ancak yarın anlayacaksın.' } },
       choices: [
         { t: 'Eksikleri buldun.', to: 'i0f', sonuc: 'tamam', adim: 'a9_gece.hazirlik', set: 'g9_hazir' },

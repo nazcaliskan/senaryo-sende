@@ -82,12 +82,12 @@ export const bolum5 = {
       ipucu: 'Bir terzi sırlarını makaraların arasında saklar. Bir yaşlı kadın da göndermeye kıyamadığı mesajları telefonunda.',
       oyun: { tur: 'ara', soru: 'Teyze dönmeden salona bak.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'vazo', ad: 'Pervazdaki vazo', t: 'Vazoda çiçek yok, makaralar var. Altında sararmış bir ölçü kâğıdı: “Tuncay. Göğüs 102. 1998. N.” Nevin’in el yazısı.' },
-          { yer: 'telefon', ad: 'Yerdeki telefon', t: 'Teyzenin telefonu şarjda. Ekranda yazılmış ama gönderilmemiş bir mesaj var. Alıcı Baran: “Gel yavrum. Kapı açık.”' },
-          { yer: 'kalorifer', ad: 'Kalorifer', bos: true, t: 'Kaloriferin üstünde yünden bir minder var, Muhtar’ın. Hâlâ sıcak.' },
-          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencereden 6 numaranın balkonu görünüyor. Balkonda bir gözlük kutusu yağmurda kalmış.' },
-          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Tavanda bayramdan kalma bir ışık zinciri asılı; yarısı yanmıyor.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının kenarında toplu iğneler var. Biri çorabının içinden ayağına batıyor.' }],
+          { yer: 'vazo', ad: 'Aslan kabartması', t: 'Aslan kabartmasının dibine bir kutu makara sıkıştırılmış. Altında sararmış bir ölçü kâğıdı: “Tuncay. Göğüs 102. 1998. N.” Nevin’in el yazısı.' },
+          { yer: 'telefon', ad: 'Raftaki telefon', t: 'Teyzenin telefonu şömine rafında şarjda. Ekranda yazılmış ama gönderilmemiş bir mesaj var. Alıcı Baran: “Gel yavrum. Kapı açık.”' },
+          { yer: 'kalorifer', ad: 'Şömine', bos: true, t: 'Şöminenin önünde yünden bir minder var, Muhtar’ın. Hâlâ sıcak.' },
+          { yer: 'pencere', ad: 'Duvar pervazı', bos: true, t: 'Pervazın kıvrımına bir mezura asılmış. Ucu yere kadar sarkıyor.' },
+          { yer: 'isik', ad: 'Duvar süslemesi', bos: true, t: 'Alçı süslemeye bayramdan kalma bir ışık zinciri dolanmış; yarısı yanmıyor.' },
+          { yer: 'hali', ad: 'Post halı', bos: true, t: 'Post halının içinde toplu iğneler var. Biri çorabının içinden ayağına batıyor.' }],
         sonucMetni: { tamam: 'Telefonun ekranı kararıyor. Mesaj orada, gönderilmemiş, bekliyor. Sahanlıktan terlik sesi geliyor.', eksik: 'Sahanlıktan terlik sesi geliyor. Teyze elinde mama paketiyle dönüyor.' } },
       choices: [
         { t: 'Teyzenin göndermediği mesajı gördün.', to: 'e1x', sonuc: 'tamam', set: 'g5_teyze_mesaj', adim: 'd5_baran.teyze' },

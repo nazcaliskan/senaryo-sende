@@ -55,16 +55,16 @@ export const bolum4 = {
       next: 'g4ara' },
 
     g4ara: { set: 'ofis', mood: 'yagmur', lines: [
-      [N, 'Brif’i kucaklayıp halıya bırakıyorsun. Kedi homurdanarak Demlik’in kapısına yürüyor. Yazıcının ekranı ısınıyor.']],
+      [N, 'Brif’i kucaklayıp yere bırakıyorsun. Kedi homurdanarak Demlik’in kapısına yürüyor. Yazıcının ekranı ısınıyor.']],
       ipucu: 'Kâğıdın da bir hesabı var. Kaç top açıldı, kaç sayfa kaldı.',
       oyun: { tur: 'ara', soru: 'Perşembe gecesinin izini sür.', gerek: 2, hak: 3,
         noktalar: [
           { yer: 'kolon', ad: 'Kolonun yanındaki yazıcı', t: 'Yazıcının iş geçmişi: perşembe 19.42, kullanıcı misafir, Yalinkat_On_Sunum_v3, beş kopya, otuz iki sayfa. Sıkışma kaydı yok.' },
-          { yer: 'saksi', ad: 'Saksının yanındaki defter', t: 'Nurten Abla’nın kâğıt defteri: “Perşembe akşam bir top açıldı, 500. Cuma sabah 340.” Yüz altmış sayfa gitmiş. Beş kopya.' },
-          { yer: 'cam_oda', ad: 'Demlik’in çöp kutusu', t: 'Kâğıt öğütücünün haznesi perşembeden beri boşaltılmamış. İçinde dört kopyanın şeritleri var. Sıkışmış, buruşmuş tek bir sayfa yok.' },
-          { yer: 'buyuk_saksi', ad: 'Büyük saksı', bos: true, t: '“Satmaz” yığını biraz daha kalınlaşmış. Bu hafta herkes çok fikir üretmiş.' },
-          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Galata Köprüsü yağmurda bomboş. Balıkçılar bile bugün evde.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda Kaan’ın ayakkabıları duruyor. Hâlâ ıslaklar.' }],
+          { yer: 'saksi', ad: 'Lambanın altındaki defter', t: 'Sarkıt lambanın altında Nurten Abla’nın kâğıt defteri açık: “Perşembe akşam bir top açıldı, 500. Cuma sabah 340.” Yüz altmış sayfa gitmiş. Beş kopya.' },
+          { yer: 'cam_oda', ad: 'Tezgâhın altındaki öğütücü', t: 'Mutfak tezgâhının altındaki kâğıt öğütücünün haznesi perşembeden beri boşaltılmamış. İçinde dört kopyanın şeritleri var. Sıkışmış, buruşmuş tek bir sayfa yok.' },
+          { yer: 'buyuk_saksi', ad: 'Siyah sepet', bos: true, t: 'Siyah sepetteki “Satmaz” yığını biraz daha kalınlaşmış. Bu hafta herkes çok fikir üretmiş.' },
+          { yer: 'pencere', ad: 'Koridorun ucu', bos: true, t: 'Koridorun ucundaki pencereden Galata Köprüsü görünüyor; yağmurda bomboş. Balıkçılar bile bugün evde.' },
+          { yer: 'hali', ad: 'Fayans zemin', bos: true, t: 'Fayansın üstünde Kaan’ın ayakkabıları duruyor. Hâlâ ıslaklar.' }],
         sonucMetni: { tamam: 'Beş kopya basılmış, sıkışma yok. “Kâğıt sıkıştı” diyen yalan söylemiş.', eksik: 'Kaan yazıcının başına geçip menülere kendisi bakıyor.' } },
       choices: [
         { t: 'Kaydı buldun.', to: 'm1', sonuc: 'tamam', set: 'g4_ara_tam', adim: ['i4_iz.yazici', 'i4_iz.kagit'] },

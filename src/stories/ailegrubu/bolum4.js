@@ -233,7 +233,7 @@ export const bolum4 = {
 
     d7: { set: 'kuzguncuk', on: ['anneanne'], lines: [
       [N, 'Anneannen cümlesini bitirmiyor. Gözü değil mesele; sen bunu biliyorsun.', 'g2_defter'],
-      [N, 'Alt kattaki sandıkta gördüğün mavi defter aklına geliyor: sayfalar dolusu A harfi.', 'g2_defter'],
+      [N, 'Alt kattaki rafta gördüğün mavi defter aklına geliyor: sayfalar dolusu A harfi.', 'g2_defter'],
       [N, 'Terzinin çekmecesindeki başparmak izi aklına geliyor. “Saniye Hanım hiçbir şeye imza atmaz.”', 'g3_kalip'],
       [N, 'Sözleşmenin üçüncü sayfasında küçük harflerle bir madde var: “Satıcı yapım süresince, yaklaşık iki yıl, kendi konutunu kendisi temin eder.”'],
       [N, 'Yani anneannen iki yıl evsiz kalacak. Turgut Dayı bu maddeyi okumamış olabilir. Ya da okumuş.']],

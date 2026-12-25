@@ -132,12 +132,12 @@ export const bolum1 = {
       ipucu: 'Bir müteahhit önce broşür bırakır. Bir yönetici telefonunu şarja takar. Karşı bina da bir şey söyler.',
       oyun: { tur: 'ara', soru: 'Necati Bey çayla dönmeden salona bak.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'kalorifer', ad: 'Kaloriferin üstü', t: 'Peteğin üstünde parlak bir broşür: “Hayalinizdeki ev, otuz ayda.” Rakamın yanında küçük bir yıldız var ama yıldızın açıklaması hiçbir yerde yok.' },
-          { yer: 'pencere', ad: 'Pencere', t: 'Karşıda geçen yıl yıkılan binanın yerinde dokuz katlı bir iskelet duruyor. Pankart solmuş: “Teslim: 2023.”' },
-          { yer: 'telefon', ad: 'Yerdeki telefon', t: 'Necati Bey’in telefonu şarjda. Ekranda yarım bir bildirim: “Tuncay Bey: Dükkân meselesini toplantıda açmayalım.”' },
-          { yer: 'lambader', ad: 'Lambader', bos: true, t: 'Ampul titriyor. Necati Bey’in bütçesinde “aydınlatma” diye bir kalem olduğunu hatırlıyorsun.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının püskülleri tarakla taranmış gibi dümdüz. Necati Bey bunu her sabah yapıyor olmalı.' },
-          { yer: 'isik', ad: 'Işık zinciri', bos: true, t: 'Pencerede yılbaşından kalma ampuller asılı. Yarısı yanıyor.' }],
+          { yer: 'kalorifer', ad: 'Şöminenin üstü', t: 'Şöminenin üstünde parlak bir broşür: “Hayalinizdeki ev, otuz ayda.” Rakamın yanında küçük bir yıldız var ama yıldızın açıklaması hiçbir yerde yok.' },
+          { yer: 'pencere', ad: 'Pervazdaki fotoğraf', t: 'Pervaza yaslanmış bir fotoğraf: karşıda geçen yıl yıkılan binanın yerinde dokuz katlı bir iskelet duruyor. Pankart solmuş: “Teslim: 2023.”' },
+          { yer: 'telefon', ad: 'Raftaki telefon', t: 'Necati Bey’in telefonu şömine rafında şarjda. Ekranda yarım bir bildirim: “Tuncay Bey: Dükkân meselesini toplantıda açmayalım.”' },
+          { yer: 'lambader', ad: 'Gümüş şamdan', bos: true, t: 'Şamdandaki mumlardan biri eğilmiş. Necati Bey’in bütçesinde “aydınlatma” diye bir kalem olduğunu hatırlıyorsun.' },
+          { yer: 'hali', ad: 'Post halı', bos: true, t: 'Post halının tüyleri tarakla taranmış gibi dümdüz. Necati Bey bunu her sabah yapıyor olmalı.' },
+          { yer: 'isik', ad: 'Duvar süslemesi', bos: true, t: 'Alçı süslemenin üstünde yılbaşından kalma ampuller asılı. Yarısı yanıyor.' }],
         sonucMetni: { tamam: 'Bir yıldız, bir tarih, bir bildirim. Zil çalıyor; ilk gelen Tuncay Bey, elinde bir tepsi baklava daha.', eksik: 'Zil çalıyor. Necati Bey çaydanlıkla salona dönüyor, sen de bir sandalyeye oturuyorsun.' } },
       choices: [
         { t: 'Toplantıdan önce salonu kolaçan ettin.', to: 'a4', sonuc: 'tamam', set: 'g1_salon', adim: 'd1_kurul.salon' },

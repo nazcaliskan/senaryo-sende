@@ -152,14 +152,14 @@ export const bolum3 = {
     g3ara: { set: 'apartman', lines: [
       [N, 'Melahat Hanım çay koymaya gidince salon sana kalıyor. Makinenin yanındaki çekmeceler yarı açık; içleri kâğıt kalıplarla dolu.'],
       [N, 'Annen otuz iki yıl önce burada bir gelinlik giydi. O kalıp hâlâ bir yerde olmalı.']],
-      ipucu: 'Eski kalıplar ısıdan uzak, ışığa yakın saklanır. Bir de kimsenin dokunmadığı yerde.',
+      ipucu: 'Eski kalıplar ateşten uzak saklanır. Bir de kimsenin dokunmadığı yerde.',
       oyun: { tur: 'ara', soru: 'Annenin otuz iki yıllık gelinlik kalıbını bul.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'pencere', ad: 'Pencere', t: 'Pencerenin önündeki makinenin çekmecesinde sararmış bir kalıp var. Üstünde kurşun kalemle “Gülten, 1994” yazıyor.' },
-          { yer: 'vazo', ad: 'Pervazdaki vazo', t: 'Vazonun altına bir kâğıt sıkıştırılmış: “Bel iki parmak daralt. Gelin heyecandan zayıfladı.” Altında mavi mürekkepli bir başparmak izi var.' },
-          { yer: 'kalorifer', ad: 'Kalorifer', bos: true, t: 'Kaloriferin üstünde kurumaya bırakılmış bir çift yün çorap var. Melahat Hanım’ın kışlık hazırlığı.' },
-          { yer: 'fincan', ad: 'Yerdeki fincan', bos: true, t: 'Yerde yarım kalmış bir Türk kahvesi. Melahat Hanım iğneyi bırakmadan içmeye çalışmış.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının üstünde bir yığın kesik iplik. Melahat Hanım süpürmeyi sevmiyor, belli.' }],
+          { yer: 'pencere', ad: 'Pervazın altındaki makine', t: 'Duvar pervazının altındaki dikiş makinesinin çekmecesinde sararmış bir kalıp var. Üstünde kurşun kalemle “Gülten, 1994” yazıyor.' },
+          { yer: 'vazo', ad: 'Aslan kabartması', t: 'Aslan kabartmasının arkasına bir kâğıt sıkıştırılmış: “Bel iki parmak daralt. Gelin heyecandan zayıfladı.” Altında mavi mürekkepli bir başparmak izi var.' },
+          { yer: 'kalorifer', ad: 'Şömine', bos: true, t: 'Şöminenin önünde kurumaya bırakılmış bir çift yün çorap var. Melahat Hanım’ın kışlık hazırlığı.' },
+          { yer: 'fincan', ad: 'Şöminedeki mumlar', bos: true, t: 'Mumların yanında yarım kalmış bir Türk kahvesi. Melahat Hanım iğneyi bırakmadan içmeye çalışmış.' },
+          { yer: 'hali', ad: 'Post halı', bos: true, t: 'Post halının üstünde bir yığın kesik iplik. Melahat Hanım süpürmeyi sevmiyor, belli.' }],
         sonucMetni: { tamam: 'Kalıbı ve notu buldun. Başparmak izi anneanneninmiş; Melahat Hanım öyle diyor: “Saniye Hanım hiçbir şeye imza atmaz, parmak basar.”', eksik: 'Melahat Hanım çay tepsisiyle dönüyor. Çekmeceyi kapatıyorsun.' } },
       choices: [
         { t: 'Kalıbı ve anneannenin parmak izini buldun.', to: 'c4m', sonuc: 'tamam', adim: 'a3_prova.kalip', set: 'g3_kalip' },

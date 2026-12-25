@@ -96,15 +96,15 @@ export const bolum3 = {
 
     g3ara: { set: 'kafe', mood: 'kafe', lines: [
       [N, 'Kafeye vardığında Necati Bey henüz yok. Masada onun dosyası duruyor; garson “Lavaboya gitti” diyor.']],
-      ipucu: 'Bir yönetici dosyasını taburede unutur. Bir müteahhit kartvizitini rafta bırakır.',
+      ipucu: 'Bir yönetici dosyasını kanepede unutur. Bir müteahhit kartvizitini masada bırakır.',
       oyun: { tur: 'ara', soru: 'Necati Bey dönmeden kafeye bak.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'tabure', ad: 'Bar taburesi', t: 'Taburede bir dosya, köşesi açık. İlk sayfada büyük harfle: “PROTOKOL. Zemin kat dükkân.”' },
-          { yer: 'raf', ad: 'Kavanoz rafı', t: 'Kavanozların arasında bir kartvizit: “Tuncer Yapı. Tuncay Tuncer.” Arkasına kurşun kalemle yazılmış: “Necati Abi’ye, dükkân için.”' },
-          { yer: 'menu', ad: 'Menü tahtası', t: 'Menünün altında tebeşirle bir not: “Necati Bey’in hesabı Tuncay Bey’e.” Garson silmeyi unutmuş.' },
-          { yer: 'tablo', ad: 'Küçük tablo', bos: true, t: 'Eski bir Feriköy fotoğrafı: bostanlar, bir dut ağacı, iki katlı bir ev.' },
-          { yer: 'duvar', ad: 'Tuğla duvar', bos: true, t: 'Duvarda bir priz var. Telefonunun şarjı yüzde on iki, ama şimdi sırası değil.' },
-          { yer: 'tezgah', ad: 'Tezgâhın altı', bos: true, t: 'Tezgâhın altında sarı bir kedi uyuyor. Muhtar’ın akrabası olabilir.' }],
+          { yer: 'tabure', ad: 'Kanepe', t: 'Kanepede bir dosya, köşesi açık. İlk sayfada büyük harfle: “PROTOKOL. Zemin kat dükkân.”' },
+          { yer: 'raf', ad: 'Asma kattaki masa', t: 'Asma kattaki masada bir kartvizit: “Tuncer Yapı. Tuncay Tuncer.” Arkasına kurşun kalemle yazılmış: “Necati Abi’ye, dükkân için.”' },
+          { yer: 'menu', ad: 'Askılık', t: 'Askılıktaki kara tahtanın altına tebeşirle bir not düşülmüş: “Necati Bey’in hesabı Tuncay Bey’e.” Garson silmeyi unutmuş.' },
+          { yer: 'tablo', ad: 'Duvardaki fotoğraf', bos: true, t: 'Eski bir Feriköy fotoğrafı: bostanlar, bir dut ağacı, iki katlı bir ev.' },
+          { yer: 'duvar', ad: 'Beyaz duvar', bos: true, t: 'Duvarda bir priz var. Telefonunun şarjı yüzde on iki, ama şimdi sırası değil.' },
+          { yer: 'tezgah', ad: 'Gri sandalye', bos: true, t: 'Gri sandalyenin altında sarı bir kedi uyuyor. Muhtar’ın akrabası olabilir.' }],
         sonucMetni: { tamam: 'Bir protokol, bir kartvizit, bir hesap. Lavabonun kapısı açılıyor.', eksik: 'Lavabonun kapısı açılıyor. Necati Bey masaya dönüyor.' } },
       choices: [
         { t: 'Necati Bey dönmeden kafeye baktın.', to: 'c2', sonuc: 'tamam', set: 'g3_kafe', adim: 'd3_mesaj.kafe' },
@@ -116,7 +116,7 @@ export const bolum3 = {
       [N, 'Cüzdanından küçük bir fotoğraf çıkarıp masaya koyuyor: genç bir kadın ve önlüklü bir çocuk, bir lokanta tabelasının önünde. “Fatma ölmeden açtık” diyor.'],
       ['necati', 'Tuncay Bey çıktı geldi. Beş imzayı toplarsam yeni binanın altındaki dükkân benim olacak. Dükkânı kiraya verirsem borç kapanır.'],
       [N, 'Dosyayı sana doğru itiyor. Tek sayfa, iki imza: Necati Abacı ve Tuncer Yapı. “Yönetim ve koordinasyon hizmetleri karşılığı.”', 'g3_kafe_bos'],
-      [N, 'Taburede gördüğün sayfa bu. Necati Bey senin baktığını bilmiyor; dosyayı yine de sana doğru itiyor.', 'g3_kafe'],
+      [N, 'Kanepede gördüğün sayfa bu. Necati Bey senin baktığını bilmiyor; dosyayı yine de sana doğru itiyor.', 'g3_kafe'],
       ['necati', 'Bir hafta sus. Yalnızca bir hafta. Oğlumun haberi yok bundan.', 'k2_kayit_sildir'],
       ['necati', 'Herkes duydu. Biliyorum. Yöneticiliği bırakırım, istifa ederim. Ama bu kâğıt hâlâ geçerli.', 'k2_kayit_birak'],
       [N, 'Çay bardağını tutan eli titriyor. Annenin takviminde yazan şeyi hatırlıyorsun: “Necati — tansiyon.”']],

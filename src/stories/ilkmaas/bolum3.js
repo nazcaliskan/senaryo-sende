@@ -209,12 +209,12 @@ export const bolum3 = {
       ipucu: 'Kâğıt iz bırakır. Biri onu nereye koyduysa, nerede beklettiyse.',
       oyun: { tur: 'ara', soru: 'Ofiste beşinci kopyanın izini ara.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'buyuk_saksi', ad: 'Büyük saksı', t: 'Saksının arkasındaki “Satmaz” yığınında yedinci sayfanın eski bir taslağı var. Marka adı doğru yazılmış. Hata yalnızca son baskıdaydı.' },
-          { yer: 'cam_oda', ad: 'Demlik’in masası', t: 'Masada dört çay halkası var, dört kopyanın durduğu yerlerde. Beşinci bir halka yok.' },
+          { yer: 'buyuk_saksi', ad: 'Siyah sepet', t: 'Siyah sepetteki “Satmaz” yığınında yedinci sayfanın eski bir taslağı var. Marka adı doğru yazılmış. Hata yalnızca son baskıdaydı.' },
+          { yer: 'cam_oda', ad: 'Tezgâhtaki halkalar', t: 'Mutfak tezgâhında dört çay halkası var, dört kopyanın durduğu yerlerde. Beşinci bir halka yok.' },
           { yer: 'kolon', ad: 'Kolon', t: 'Kolondaki çay listesinin altına biri yeni bir şey eklemiş: “Tolga: demli. Gece de.”' },
-          { yer: 'saksi', ad: 'Küçük saksı', bos: true, t: 'Kaktüs yine çay içmiş. Bu sefer biraz daha iyi görünüyor.' },
-          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencerenin pervazında Brif’in tüyleri var. Brif bu ofisteki her şeye tanıklık ediyor ama konuşmuyor.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının altına bir zımba teli kaçmış. Yarım saat önce bir sayfanın ayrıldığını söyleyebilirsin, ya da bir yıl önce.' }],
+          { yer: 'saksi', ad: 'Sarkıt lamba', bos: true, t: 'Lambanın altındaki kaktüs yine çay içmiş. Bu sefer biraz daha iyi görünüyor.' },
+          { yer: 'pencere', ad: 'Koridorun ucu', bos: true, t: 'Koridorun ucundaki pencerenin pervazında Brif’in tüyleri var. Brif bu ofisteki her şeye tanıklık ediyor ama konuşmuyor.' },
+          { yer: 'hali', ad: 'Fayans zemin', bos: true, t: 'Fayansların arasına bir zımba teli kaçmış. Yarım saat önce bir sayfanın ayrıldığını söyleyebilirsin, ya da bir yıl önce.' }],
         sonucMetni: { tamam: 'Hata yalnızca son baskıda vardı. Beşinci kopya bu odada hiç durmamış.', eksik: 'Kaan Demlik’ten çıkıyor. Sen hâlâ kaktüsün yanındasın.' } },
       choices: [
         { t: 'İzi buldun.', to: 's6', sonuc: 'tamam', set: 'g3_ara_tam', adim: 'i3_sizinti.ofis' },

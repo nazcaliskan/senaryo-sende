@@ -212,14 +212,14 @@ export const bolum6 = {
 
     g6ara: { set: 'kuzguncuk', mood: 'kuzguncuk', lines: [
       [N, 'Hoca içeride çay koyarken evin dışını dolaşıyorsun. İnşaat otuz ay sürerse burası evin olacak.']],
-      ipucu: 'Akan bir ev saçağından, güvensiz bir ev kilidinden belli olur. Bir de kediye kapı açan ev, kediyi önceden bekler.',
+      ipucu: 'Akan bir ev balkonunun oluğundan, güvensiz bir ev kilidinden belli olur. Bir de kediye kapı açan ev, kediyi önceden bekler.',
       oyun: { tur: 'ara', soru: 'Hoca çayla dönmeden evin dışına bak.', gerek: 2, hak: 2,
         noktalar: [
-          { yer: 'sacak', ad: 'Saçak', t: 'Oluk tertemiz. Biri her sonbahar yaprakları elle almış.' },
-          { yer: 'kapi', ad: 'Ahşap kapı', t: 'Kilit yepyeni. Eski anahtar deliği macunla kapatılmış.' },
-          { yer: 'duvar', ad: 'Duvar dibi', t: 'Duvar dibinde ağzına kadar su dolu bir kedi kabı var.' },
-          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Camda kendi yansımanı görüyorsun. Arkanda deniz yok, ama sesi geliyor.' },
-          { yer: 'zemin', ad: 'Toprak zemin', bos: true, t: 'Ayağının altında ezilmiş bir incir. Ayakkabın artık Kuzguncuk kokuyor.' }],
+          { yer: 'sacak', ad: 'Balkon', t: 'Balkonun oluğu tertemiz. Biri her sonbahar yaprakları elle almış.' },
+          { yer: 'kapi', ad: 'Kemerli kapı', t: 'Kilit yepyeni. Eski anahtar deliği macunla kapatılmış.' },
+          { yer: 'duvar', ad: 'Saksıların dibi', t: 'Duvar dibindeki saksıların arasında ağzına kadar su dolu bir kedi kabı var.' },
+          { yer: 'pencere', ad: 'Pencere kepengi', bos: true, t: 'Kepenk kapalı. Arkanda deniz yok, ama sesi geliyor.' },
+          { yer: 'zemin', ad: 'Taş döşeme', bos: true, t: 'Taşların arasında ezilmiş bir incir. Ayakkabın artık Kuzguncuk kokuyor.' }],
         sonucMetni: { tamam: 'Oluk temiz, kilit yeni, kedinin suyu hazır. Hoca kapıdan sesleniyor: “Çay demlendi.”', eksik: 'Hoca kapıdan sesleniyor: “Çay demlendi.” Ayakkabındaki inciri siliyorsun.' } },
       choices: [
         { t: 'Evin dışını da gördün.', to: 'f6', sonuc: 'tamam', set: 'g6_ev_saglam' },

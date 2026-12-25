@@ -140,10 +140,10 @@ export const bolum5 = {
       ipucu: 'Telefon saklayan insan onu hep eline yakın bir yere koyar. Bir de kendisinin oturmadığı bir yere.',
       oyun: { tur: 'ara', soru: 'Saklanan telefonları bul ve sepete koy.', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'ortu', ad: 'Masa örtüsü', t: 'Örtünün altında Sevim Hanım’ın telefonu, kamerası açık. Kayıt düğmesine basılmamış; bastırmadan kapatıyorsun.' },
-          { yer: 'mum', ad: 'Masadaki mum', t: 'Mumluğun arkasına yaslanmış bir telefon. Onur’un. Ekranında bir veteriner forumu açık: “Kedi alerjisi ve düğün.”' },
-          { yer: 'sandalye', ad: 'Sandalye', t: 'Boş bir sandalyenin minderinin altında annenin üçüncü telefonu. Üçüncü!' },
-          { yer: 'duvar', ad: 'Kadife duvar', bos: true, t: 'Duvarda Necla Abla’nın gençlik fotoğrafı asılı. Saçları o zaman da kırmızıymış.' },
+          { yer: 'ortu', ad: 'Sahne', t: 'Sahnenin kenarında Sevim Hanım’ın telefonu, kamerası açık. Kayıt düğmesine basılmamış; bastırmadan kapatıyorsun.' },
+          { yer: 'mum', ad: 'Sahne ışıkları', t: 'Sahne ışıklarının arkasına yaslanmış bir telefon. Onur’un. Ekranında bir veteriner forumu açık: “Kedi alerjisi ve düğün.”' },
+          { yer: 'sandalye', ad: 'Basamaklar', t: 'Sahnenin basamağında, bir minderin altında annenin üçüncü telefonu. Üçüncü!' },
+          { yer: 'duvar', ad: 'Sahne perdesi', bos: true, t: 'Perdenin yanında Necla Abla’nın gençlik fotoğrafı asılı. Saçları o zaman da kırmızıymış.' },
           { yer: 'zemin', ad: 'Parke', bos: true, t: 'Parkede bir bilezik parlıyor. Necla Abla’nın on üçüncüsü mü?' }],
         sonucMetni: { tamam: 'Sepet doldu. Selin sepetin kapağını kapatıp üstüne oturuyor.', eksik: 'Selin iç geçiriyor. “Bu ailede telefonu olmayan kimse yok” diyor.' } },
       choices: [

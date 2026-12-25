@@ -51,11 +51,11 @@ export const bolum9 = {
       ipucu: 'Boş bir evde en çok şey, eşyaların kalktığı yerde kalır.',
       oyun: { tur: 'ara', soru: 'Annenin evinde son kez dolaş.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'balkon_kapi', ad: 'Balkon kapısı', t: 'Kapının pervazında kurşun kalemle çizgiler var: senin boyun, ablanın boyu. En üstteki çizginin yanında annenin yazısı: “Tülay, 15. Son.”' },
+          { yer: 'balkon_kapi', ad: 'Davlumbazın yanı', t: 'Davlumbazın yanındaki dolap kapağında kurşun kalemle çizgiler var: senin boyun, ablanın boyu. En üstteki çizginin yanında annenin yazısı: “Tülay, 15. Son.”' },
           { yer: 'saksi', ad: 'Sardunya saksısı', t: 'Saksının altında bir not, naylona sarılmış: “Sardunyalar teyzenin. Ben ölünce o sulasın. S.” Teyze sulamış.' },
-          { yer: 'perde', ad: 'Perde', t: 'Perdenin kenarında Singer’ın iğne izleri var. Annen bu perdeyi kendi dikmiş, kenarı yamuk.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halı kaldırılınca altından bir kurşun kalem çıkıyor. Kalemin ucu kırık.' },
-          { yer: 'gunes', ad: 'Pencereden giren güneş', bos: true, t: 'Güneş boş duvara düşüyor. Takvimin durduğu yer daha açık renk kalmış.' }],
+          { yer: 'perde', ad: 'Tuğla duvar', t: 'Tuğla duvarın çivisinde annenin diktiği bir önlük asılı. Kenarında Singer’ın iğne izleri var, dikişi yamuk.' },
+          { yer: 'hali', ad: 'Mutfak adası', bos: true, t: 'Adanın çekmecesinden bir kurşun kalem çıkıyor. Kalemin ucu kırık.' },
+          { yer: 'gunes', ad: 'Ocaktaki tencere', bos: true, t: 'Tencere boş ve soğuk. Bu ocakta otuz yıl her akşam bir şey kaynadı.' }],
         sonucMetni: { tamam: 'Pervazdaki çizgilerin fotoğrafını çekiyorsun. Notu cebine koyuyorsun. Kapı çalıyor.', eksik: 'Kapı çalıyor. Evin son kez dolaşılmayan köşelerine bakmadan kapıya gidiyorsun.' } },
       choices: [
         { t: 'Annenin evinde son kez dolaştın.', to: 'i0b', sonuc: 'tamam', set: 'g9_ev_tamam', adim: 'd9_bosalt.esya' },

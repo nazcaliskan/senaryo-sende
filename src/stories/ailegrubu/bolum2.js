@@ -140,11 +140,11 @@ export const bolum2 = {
       ipucu: 'Bu odada bir şey kolonyadan daha çok saklanıyor. Kilitli olmayan ama açılmayan bir yerde.',
       oyun: { tur: 'ara', soru: 'Alt katta kolonyayı bul. Gözüne başka ne takılıyor?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'tablo', ad: 'Küçük tablo', t: 'Tablonun arkasındaki rafta dedenin kolonyası duruyor. Kapağını açınca tütün kokusu odaya yayılıyor.' },
-          { yer: 'sandik', ad: 'Sandık', t: 'Sandığın içinde mavi bir okul defteri var. Kapağına titrek, büyük harflerle “SANİYE” yazılmış. İçi baştan sona A harfleriyle dolu.' },
-          { yer: 'kilim', ad: 'Kilim', bos: true, t: 'Kilimin kenarında küçük bir yanık izi var. Dede burada sigara içermiş galiba.' },
-          { yer: 'kiris', ad: 'Tavan kirişi', bos: true, t: 'Kirişe bir gitar askısı çakılmış. Askı boş.' },
-          { yer: 'afis', ad: 'Eski afiş', bos: true, t: 'Eski bir konser afişi. Altında küçük harflerle “Hikmet, ikinci gitar” yazıyor.' }],
+          { yer: 'tablo', ad: 'Duvardaki tablo', t: 'Tablonun altındaki çıkıntıda dedenin kolonyası duruyor. Kapağını açınca tütün kokusu odaya yayılıyor.' },
+          { yer: 'sandik', ad: 'Ahşap raf', t: 'Ahşap rafın alt gözünde tozlu bir kutu. İçinde mavi bir okul defteri; kapağında titrek harflerle “SANİYE” yazıyor. İçi baştan sona A harfleriyle dolu.' },
+          { yer: 'kilim', ad: 'Kırmızı abajur', bos: true, t: 'Abajurun kenarında küçük bir yanık izi var. Dede burada sigara içermiş galiba.' },
+          { yer: 'kiris', ad: 'Duvar lambası', bos: true, t: 'Duvar lambasının yanına bir gitar askısı çakılmış. Askı boş.' },
+          { yer: 'afis', ad: 'Lambader', bos: true, t: 'Lambaderin direğine eski bir konser bileti bantlanmış. Arkasında küçük harflerle “Hikmet, ikinci gitar” yazıyor.' }],
         sonucMetni: { tamam: 'Kolonyayı aldın. Mavi defteri de gördün ama kimseye söylemedin.', eksik: 'Yukarıdan annen sesleniyor. Kolonyayı kapıp çıkıyorsun.' } },
       choices: [
         { t: 'Kolonyayı ve mavi defteri buldun.', to: 'b3m', sonuc: 'tamam', adim: 'a2_esik.defter', set: 'g2_defter' },

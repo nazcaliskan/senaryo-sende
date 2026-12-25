@@ -144,12 +144,12 @@ export const bolum1 = {
       ipucu: 'Bir ofiste insanlar en çok saklamaya çalıştıkları şeyleri ortada bırakır.',
       oyun: { tur: 'ara', soru: 'Ofisi tanı. Kim neyi nerede saklıyor?', gerek: 3, hak: 3,
         noktalar: [
-          { yer: 'buyuk_saksi', ad: 'Büyük saksı', t: 'Saksının arkasına kâğıtlar sıkıştırılmış. Hepsinin köşesinde kırmızı kalemle “Satmaz.” yazıyor.' },
+          { yer: 'buyuk_saksi', ad: 'Siyah sepet', t: 'Siyah sepete kâğıtlar tıkıştırılmış. Hepsinin köşesinde kırmızı kalemle “Satmaz.” yazıyor.' },
           { yer: 'kolon', ad: 'Kolon', t: 'Kolona bantlanmış bir çay listesi var: “Tolga: demli. Nurten: açık. Kaan: içmez. Selma Hanım: ne bulursa.”' },
-          { yer: 'cam_oda', ad: 'Camlı oda', t: 'Camlı odanın kapısında bir kâğıt asılı: “Demlik.” Toplantı odasının adı buymuş.' },
-          { yer: 'saksi', ad: 'Küçük saksı', bos: true, t: 'Küçük saksıda bir kaktüs var. Biri dibine çay dökmüş, kaktüs bundan pek memnun görünmüyor.' },
-          { yer: 'pencere', ad: 'Pencere', bos: true, t: 'Pencereden Galata Köprüsü görünüyor. Köprüdeki balıkçılar senden daha çok balık tutmuş.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının ortasında bir kedi tüyü yumağı duruyor. Brif burada da imzasını atmış.' }],
+          { yer: 'cam_oda', ad: 'Tezgâhın yanındaki oda', t: 'Mutfak tezgâhının yanındaki camlı odanın kapısında bir kâğıt asılı: “Demlik.” Toplantı odasının adı buymuş.' },
+          { yer: 'saksi', ad: 'Sarkıt lamba', bos: true, t: 'Sarkıt lambanın altındaki masada bir kaktüs var. Biri dibine çay dökmüş, kaktüs bundan pek memnun görünmüyor.' },
+          { yer: 'pencere', ad: 'Koridorun ucu', bos: true, t: 'Koridorun ucundaki pencereden Galata Köprüsü görünüyor. Köprüdeki balıkçılar senden daha çok balık tutmuş.' },
+          { yer: 'hali', ad: 'Fayans zemin', bos: true, t: 'Fayansın ortasında bir kedi tüyü yumağı duruyor. Brif burada da imzasını atmış.' }],
         sonucMetni: { tamam: 'Reddedilen fikirler, çay listesi, Demlik. Ofisi biraz tanıdın.', eksik: 'Kaan camlı odadan çıkıyor. Sen hâlâ kaktüsün başındasın.' } },
       choices: [
         { t: 'Ofisi tanıdın.', to: 'g1defne', sonuc: 'tamam', set: 'g1_ofis_tamam', adim: 'i1_ilk.ofis' },
@@ -157,7 +157,7 @@ export const bolum1 = {
 
     g1defne: { set: 'ofis', on: ['defne'], lines: [
       [N, 'Fotokopi makinesi bir sayfayı yutuyor, geri vermiyor. Defne makinenin kapağını açmış, içine bakıyor.', 'g1_ofis_yarim'],
-      [N, 'Fotokopi makinesi bir sayfayı yutuyor. Saksının arkasındaki “Satmaz” yığınını gördükten sonra makinenin bile bir şey saklamasına şaşırmıyorsun.', 'g1_ofis_tamam'],
+      [N, 'Fotokopi makinesi bir sayfayı yutuyor. Siyah sepetteki “Satmaz” yığınını gördükten sonra makinenin bile bir şey saklamasına şaşırmıyorsun.', 'g1_ofis_tamam'],
       [N, 'Sıkışan kâğıdı birlikte çekiyorsunuz. Kâğıt Kaan’ın yarım kalmış bir taslağı. Defne hemen katlayıp makinenin üstüne koyuyor.'],
       ['defne', 'Okumadık. Bir kural bu.'],
       ['defne', 'İkinci kural, birbirimizin ayağına basmayacağız. Üç ay sonra kim kalırsa kalsın, temiz kalsın.'],
@@ -220,7 +220,7 @@ export const bolum1 = {
       next: 'a6c' },
 
     a6c: { set: 'ofis', on: ['tolga', 'kaan'], lines: [
-      [N, 'Masana dönüp çantanı açtığın anda turuncu kitap kayıp yere düşüyor. Kapağı açılıyor, içindeki deneme sınavı kâğıtları halıya dağılıyor.'],
+      [N, 'Masana dönüp çantanı açtığın anda turuncu kitap kayıp yere düşüyor. Kapağı açılıyor, içindeki deneme sınavı kâğıtları yere dağılıyor.'],
       [N, 'Tolga eğilip kitabı alıyor, kapağını yüksek sesle okuyor: “KPSS Genel Kültür.” Ofiste birkaç kafa kalkıyor.'],
       ['tolga', 'Vay, çırağın bir B planı var.'],
       [N, 'Kaan camlı odanın kapısında duruyor. Kitaba bir an bakıyor, sonra sana.']],
@@ -234,7 +234,7 @@ export const bolum1 = {
       ['tolga', 'Bizimki de hâlâ “Gel bankaya gir” diyor, kırk iki yaşındayım. Annelerin işi bu.', 'kitap_anne'],
       [N, 'Kaan kaşını kaldırıyor. “Dürüst” diyor ve kapıyı kapatıyor. Bunun iyi mi kötü mü olduğunu çıkaramıyorsun.', 'kitap_benim'],
       [N, 'Kitabı alt çekmecene koyuyorsun. Tolga omzuna bir kez vurup masasına dönüyor, kimse bir daha sormuyor.', 'kitap_sus'],
-      [N, 'Halıda kalan son kâğıdı Defne alıp sana uzatıyor. Annenin el yazısıyla bir deneme sınavı: “Türkiye’nin en uzun nehri?” Altına “Kızılırmak” yazılmış ve üç kere çizilmiş.'],
+      [N, 'Yerde kalan son kâğıdı Defne alıp sana uzatıyor. Annenin el yazısıyla bir deneme sınavı: “Türkiye’nin en uzun nehri?” Altına “Kızılırmak” yazılmış ve üç kere çizilmiş.'],
       [N, 'Defne kâğıdı verirken gülmemek için dudağını ısırıyor.']],
       next: 'a7' },
 

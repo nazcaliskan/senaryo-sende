@@ -101,14 +101,14 @@ export const bolum10 = {
 
     g10ara: { set: 'apartman', mood: 'apartman', lines: [
       [N, 'Teyze taburesini sahanlığa koyup oturuyor. “Sen dolaş” diyor. “Ben buradan bakarım.”']],
-      ipucu: 'Bir bina boşalınca insanlar arkalarında küçük işaretler bırakır. Kalorifer, pencere, vazo.',
+      ipucu: 'Bir bina boşalınca insanlar arkalarında küçük işaretler bırakır. Şömine, pervaz, kabartma.',
       oyun: { tur: 'ara', soru: 'Boş binada son tur.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'kalorifer', ad: 'Kaloriferin üstü', t: 'Peteğin üstünde lacivert ceket katlanmış; iki kolu da takılmış. Yakasında iğneli bir not: “Tuncay’a. Ölçün artık doğru. H.”' },
-          { yer: 'pencere', ad: 'Pencere', t: 'Pervazda kurşun kalemle bir boy çizgisi ve bir yazı: “Emre, 12 yaş.” 6 numaranın eski sahiplerinin torunu.' },
-          { yer: 'vazo', ad: 'Vazo', t: 'Vazonun içine bir kâğıt sıkıştırılmış, Gülşen’in yazısıyla: “Kaya. Yakında.”' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halı yok, halının izi var. Zemin halının olduğu yerde daha koyu.' },
-          { yer: 'fincan', ad: 'Fincan', bos: true, t: 'Pervazda unutulmuş bir çay fincanı. Dibinde kurumuş bir yaprak.' }],
+          { yer: 'kalorifer', ad: 'Şöminenin üstü', t: 'Şöminenin üstünde lacivert ceket katlanmış; iki kolu da takılmış. Yakasında iğneli bir not: “Tuncay’a. Ölçün artık doğru. H.”' },
+          { yer: 'pencere', ad: 'Pervaz', t: 'Pervazda kurşun kalemle bir boy çizgisi ve bir yazı: “Emre, 12 yaş.” 6 numaranın eski sahiplerinin torunu.' },
+          { yer: 'vazo', ad: 'Aslan kabartması', t: 'Aslan kabartmasının ağzına bir kâğıt sıkıştırılmış, Gülşen’in yazısıyla: “Kaya. Yakında.”' },
+          { yer: 'hali', ad: 'Post halı', bos: true, t: 'Post halı kenara itilmiş. Altındaki zemin daha koyu kalmış.' },
+          { yer: 'fincan', ad: 'Şöminedeki mumlar', bos: true, t: 'Şöminedeki mumların arasında unutulmuş bir çay fincanı. Dibinde kurumuş bir yaprak.' }],
         sonucMetni: { tamam: 'Ceketi koluna alıyorsun, notu cebine koyuyorsun. Teyze merdivenden sesleniyor: “Son kapı kaldı.”', eksik: 'Teyze merdivenden sesleniyor: “Son kapı kaldı. Çabuk.”' } },
       choices: [
         { t: 'Boş binada son turu attın.', to: 'j3', sonuc: 'tamam', set: 'g10_tur', adim: 'd10_temel.tur' },

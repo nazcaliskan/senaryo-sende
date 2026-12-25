@@ -95,10 +95,10 @@ export const bolum6 = {
       ipucu: 'Baban üç şeyi hiç yanından ayırmaz: gözlüğü, yüzüğü ve bir şey daha.',
       oyun: { tur: 'ara', soru: 'Babanın saçılan eşyalarını topla.', gerek: 3, hak: 5,
         noktalar: [
-          { yer: 'islak', ad: 'Islak zemin levhası', t: 'Levhanın dibinde babanın gözlüğü. Sağ camı unlu.' },
-          { yer: 'saat', ad: 'Duvar saati', t: 'Saatin altındaki sıranın üstünde babanın alyansı. Yanmadan önce çıkarıp tezgâha koymuş olmalı.' },
-          { yer: 'serit', ad: 'Yerdeki şeritler', t: 'Sarı şeridin üstünde katlanmış bir kâğıt. Dedenin fırının ilk ruhsatının fotokopisi: “Zafer Karaca, 1958.”' },
-          { yer: 'ilan', ad: 'Duvardaki ilan', bos: true, t: 'İlanda “Refakatçi kartı olmayanlar giremez” yazıyor. On bir kişinin hiçbirinde kart yok.' },
+          { yer: 'islak', ad: 'Turuncu desenli zemin', t: 'Turuncu desenin üstünde babanın gözlüğü. Sağ camı unlu.' },
+          { yer: 'saat', ad: 'Duvar paneli', t: 'Duvar panelinin altındaki sıranın üstünde babanın alyansı. Yanmadan önce çıkarıp tezgâha koymuş olmalı.' },
+          { yer: 'serit', ad: 'Mavi şerit', t: 'Duvardaki mavi şeridin dibinde katlanmış bir kâğıt. Dedenin fırının ilk ruhsatının fotokopisi: “Zafer Karaca, 1958.”' },
+          { yer: 'ilan', ad: 'Duvardaki yazılar', bos: true, t: 'Duvardaki yazılardan biri: “Refakatçi kartı olmayanlar giremez.” On bir kişinin hiçbirinde kart yok.' },
           
           { yer: 'zemin', ad: 'Parlak zemin', bos: true, t: 'Zeminde Arda’nın simidinden düşmüş susamlar.' }],
         sonucMetni: { tamam: 'Gözlük, alyans ve dedenin ruhsatı. Babanın üç şeyi.', eksik: 'Bir hemşire poşeti senin yerine topluyor. Bir şey eksik mi, bilemiyorsun.' } },

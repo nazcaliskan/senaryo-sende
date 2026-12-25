@@ -121,12 +121,12 @@ export const bolum9 = {
       ipucu: 'Annen bir evi nasıl tanırsa, ofisi de öyle tanır.',
       oyun: { tur: 'ara', soru: 'Annen bakmadan ofisi toparla.', gerek: 3, hak: 4,
         noktalar: [
-          { yer: 'saksi', ad: 'Saksı', t: 'Kaktüsün toprağı kurumuş. Biraz su veriyorsun. Annen saksıya bakıp başını sallıyor.' },
-          { yer: 'hali', ad: 'Halı', t: 'Halıdaki kedi tüylerini topluyorsun. Annen halıya bakıp “Fena değil” diyor.' },
-          { yer: 'pencere', ad: 'Cam', t: 'Pencerenin camında Brif’in burun izleri var. Siliyorsun. Annen camdan köprüye bakıyor.' },
+          { yer: 'saksi', ad: 'Lambanın altındaki kaktüs', t: 'Sarkıt lambanın altındaki kaktüsün toprağı kurumuş. Biraz su veriyorsun. Annen saksıya bakıp başını sallıyor.' },
+          { yer: 'hali', ad: 'Fayans zemin', t: 'Fayanstaki kedi tüylerini topluyorsun. Annen yere bakıp “Fena değil” diyor.' },
+          { yer: 'pencere', ad: 'Koridorun ucundaki cam', t: 'Koridorun ucundaki camda Brif’in burun izleri var. Siliyorsun. Annen camdan köprüye bakıyor.' },
           { yer: 'kolon', ad: 'Kolon', bos: true, t: 'Kolondaki çay listesine biri “Anne: demli” yazmış. Tolga, tabii.' },
-          { yer: 'cam_oda', ad: 'Demlik', bos: true, t: 'Demlik’in kapısında yeni bir not: “Pazartesi 11.00. Telefonlar sepete.”' },
-          { yer: 'buyuk_saksi', ad: 'Büyük saksı', bos: true, t: '“Satmaz” yığını orada. Annen onu görmesin, görürse hepsini okur.' }],
+          { yer: 'cam_oda', ad: 'Mutfak tezgâhı', bos: true, t: 'Tezgâhın yanındaki Demlik’in kapısında yeni bir not: “Pazartesi 11.00. Telefonlar sepete.”' },
+          { yer: 'buyuk_saksi', ad: 'Siyah sepet', bos: true, t: 'Siyah sepetteki “Satmaz” yığını orada. Annen onu görmesin, görürse hepsini okur.' }],
         sonucMetni: { tamam: 'Annen ofisi beğendi. “Temiz” dedi. Bu ondan duyabileceğin en büyük övgü.', eksik: 'Annen camdaki burun izini görüyor. Peçetesini çıkarıp kendisi siliyor.' } },
       choices: [
         { t: 'Teftişi geçtin.', to: 'h3b', sonuc: 'tamam', set: 'g9_teftis_tam', guven: { anne: +1 }, adim: 'i9_dip.teftis' },

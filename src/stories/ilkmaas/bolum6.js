@@ -57,11 +57,11 @@ export const bolum6 = {
       ipucu: 'Bir bardak vapurda kaybolmaz. Ya biri almıştır ya biri kullanıyordur.',
       oyun: { tur: 'ara', soru: 'Kayıp bardağı bul.', gerek: 2, hak: 3,
         noktalar: [
-          { yer: 'sol_sira', ad: 'Sol sıra', t: 'Sıranın altında gazete kâğıdına sarılı bir şey var: bardağın altın kenarlı tabağı. Bardak yok.' },
-          { yer: 'sise', ad: 'Büfenin önü', t: 'Büfedeki çaycı Feride Hanım’ın bardağıyla birine çay satıyor. “Güzel bardak” diyor. “Benim sandım.”' },
-          { yer: 'can', ad: 'Can simidi', bos: true, t: 'Can simidinin yanında Tolga’nın çantası duruyor. Ağzından kupanın kulpu görünüyor, yapıştırıcı izi parlıyor.' },
-          { yer: 'sag_sira', ad: 'Sağ sıra', bos: true, t: 'Sağ sırada bir teyze uyukluyor. Kucağında bir saksı sardunya.' },
-          { yer: 'koridor', ad: 'Koridor', bos: true, t: 'Koridorda bir martı tüyü var. Martı bir dakika önce simit çalıp kaçmış.' }],
+          { yer: 'sol_sira', ad: 'Saksıların dibi', t: 'Saksıların dibinde gazete kâğıdına sarılı bir şey var: bardağın altın kenarlı tabağı. Bardak yok.' },
+          { yer: 'sise', ad: 'Raftaki vazonun yanı', t: 'Raftaki vazonun yanında, büfenin önünde çaycı Feride Hanım’ın bardağıyla birine çay satıyor. “Güzel bardak” diyor. “Benim sandım.”' },
+          { yer: 'can', ad: 'Mor lamba', bos: true, t: 'Mor lambanın altında Tolga’nın çantası duruyor. Ağzından kupanın kulpu görünüyor, yapıştırıcı izi parlıyor.' },
+          { yer: 'sag_sira', ad: 'Koltuklar', bos: true, t: 'Koltuklardan birinde bir teyze uyukluyor. Kucağında bir saksı sardunya.' },
+          { yer: 'koridor', ad: 'Merdiven', bos: true, t: 'Merdivende bir martı tüyü var. Martı bir dakika önce simit çalıp kaçmış.' }],
         sonucMetni: { tamam: 'Tabak sıranın altında, bardak çaycıda. On iki.', eksik: 'Vapur yanaşıyor. Defne bardağı büfeden kendisi alıyor.' } },
       choices: [
         { t: 'Bardağı buldun.', to: 'v0d', sonuc: 'tamam', set: 'g6_bardak_tam', adim: 'i6_bardak.bardak' },

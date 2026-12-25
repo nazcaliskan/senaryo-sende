@@ -182,14 +182,14 @@ export const bolum1 = {
 
     g1ara: { set: 'ev', mood: 'gece', lines: [
       [N, 'Gece yarısına doğru salon karanlık. Herkes uyudu. Baban “fırın yok” diyor ama bir şeyin izini silmek o kadar kolay değil.']],
-      ipucu: 'Un her yere yapışır. Saklanan şey de çoğu zaman perdenin arkasında durur.',
+      ipucu: 'Un her yere yapışır. Saklanan şey de çoğu zaman göz önünde, duvarın dibinde durur.',
       oyun: { tur: 'ara', soru: 'Babanın sırrı salonda nerede iz bırakmış?', gerek: 2, hak: 4,
         noktalar: [
-          { yer: 'korkuluk', ad: 'Balkon korkuluğu', t: 'Korkulukta beyaz bir leke var. Parmağını sürünce anlıyorsun: un. Baban sabah burada durmuş.' },
-          { yer: 'perde', ad: 'Tül perde', t: 'Perdenin arkasında babanın tavla kutusu duruyor. İçinde ne zar var ne pul; bir anahtar ve pamuklu bir önlük var.' },
-          { yer: 'balkon_kapi', ad: 'Balkon kapısı', bos: true, t: 'Kapı gıcırdıyor. Annen yirmi yıldır yağlanmasını istiyor, baban yirmi yıldır “hafta sonu” diyor.' },
-          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halının ortasında Arda’nın çocukluğundan kalma bir lego parçası. Basmadan geçmeyi yıllar önce öğrendin.' },
-          { yer: 'gunes', ad: 'Güneşli parke', bos: true, t: 'Parkede gece lambasının ışığı vuruyor. Annen bayram için buraya yeni bir halı istiyor; bütçe yok.' }],
+          { yer: 'korkuluk', ad: 'Asılı spatula', t: 'Asılı spatulanın sapında beyaz bir leke var. Parmağını sürünce anlıyorsun: un. Baban sabah burada durmuş.' },
+          { yer: 'perde', ad: 'Tuğla duvarın dibi', t: 'Tuğla duvarın dibinde, tezgâhın köşesinde babanın tavla kutusu duruyor. İçinde ne zar var ne pul; bir anahtar ve pamuklu bir önlük var.' },
+          { yer: 'balkon_kapi', ad: 'Davlumbaz', bos: true, t: 'Davlumbaz tıkırdıyor. Annen yirmi yıldır tamir edilmesini istiyor, baban yirmi yıldır “hafta sonu” diyor.' },
+          { yer: 'hali', ad: 'Mutfak adası', bos: true, t: 'Adanın altında Arda’nın çocukluğundan kalma bir lego parçası. Basmadan geçmeyi yıllar önce öğrendin.' },
+          { yer: 'gunes', ad: 'Ocaktaki tencere', bos: true, t: 'Tencerede yarın için ıslatılmış nohut var. Annen bayram için yeni bir tencere istiyor; bütçe yok.' }],
         sonucMetni: { tamam: 'Un ve bir anahtar. Demek fırın diye bir şey varmış.', eksik: 'Yatak odasından bir öksürük geliyor. Salon sırrını saklıyor.' } },
       choices: [
         { t: 'Babanın izlerini buldun.', to: 'a5', sonuc: 'tamam', adim: 'a1_ari.iz', set: 'g1_iz' },
