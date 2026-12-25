@@ -55,6 +55,22 @@ export const bolum9 = { start: 'g9soguk',
     [N, 'Tayfun çakmağını açıp kapatıyor. Bu sefer daha hızlı.', 'tayfuna_gitti'],
     [N, 'Zeynep çantasını kapatıyor, sana göz kırpıyor. “Ben avukatım” diyor. “Sen bekçisin. İşini yap.”', 'zeynebe_kaldi'],
     [N, 'Adliyeden çıkarken rüzgâr şemsiyeleri ters çeviriyor. Boğaz bembeyaz köpük.']],
+    next: 'g9bluz' },
+  // Eklenen sahne (gündelik komedi): Nazan Hanım'ın bluzu.
+  g9bluz: { set: 'sokak', on: ['kerem'], soru: 'Hangi bluzu seçeceksin?', lines: [
+    [N, 'Adliyenin merdivenlerinde Kerem’in telefonu çalıyor. Görüntülü arama: Nazan Hanım, iki elinde iki askı.'],
+    [N, 'Biri mavi, biri beyaz, ikisi de ütülü. Yarın tanıklık edecek, hangisini giyeceğine karar verememiş. Kerem’e sormuş; Kerem “ikisi de güzel” demiş.'],
+    [N, 'Nazan Hanım telefonu sana çevirtiyor. “Sen söyle” diyor. “Bu çocuk erkek, anlamaz.”'],
+    [N, 'Kerem ekranın kenarından bakıyor, kulakları kıpkırmızı kızarmış. Rüzgâr adliyenin bayrağını şaklatıyor.']],
+    ipucu: 'Bir bluz bir bluzdur. Ama yarın bir hâkimin karşısında bir kadının nasıl duracağını da söyler.',
+    choices: [
+      { t: '“Mavi. Deniz rengi.”', to: 'g9bluz2', set: 'g9_mavi' },
+      { t: '“Beyaz. Sevim Hanım’ın fotoğrafındaki gibi.”', to: 'g9bluz2', set: 'g9_beyaz' }] },
+  g9bluz2: { set: 'sokak', on: ['kerem'], lines: [
+    [N, 'Nazan Hanım burnunu kırıştırıyor. “Denizi sevmem” diyor. Sonra mavi askıyı dolabın kapağına geri asıyor; öbürünü değil.', 'g9_mavi'],
+    ['kerem', 'Mavi giyecek. Denizi sevmediğini söyleyip duruyor ama mavi giyecek.', 'g9_mavi'],
+    [N, 'Nazan Hanım bir süre sessiz kalıyor. “Beyaz” diyor. “Sevim de beyaz giyerdi. Haklısın.” Hortumunu düzeltip kapatıyor.', 'g9_beyaz'],
+    ['kerem', 'Annem sana bir şey söylemeden hak verdi. Ben otuz yaşıma kadar bekledim bunu.', 'g9_beyaz']],
     next: 'i1c' },
 
   i1c: { set: 'sokak', bolum: 'Vapur iskelesi', on: ['kerem'],
@@ -68,9 +84,43 @@ export const bolum9 = { start: 'g9soguk',
     [N, 'Vapur iskeleye yanaşırken dalga iskelenin tahtalarını aşıyor. İnsanlar çığlık atıp geri kaçıyor; Kerem kıpırdamıyor.']],
     ipucu: 'Kerem yarın orada olacak. Onu nasıl uğurladığın, yarın sana nasıl bakacağını değiştirir.',
     choices: [
-      { t: '“Yarın senin ışığın lazım, Kerem.”', to: 'i2', set: 'kerem_isik9', guven: { kerem: +1 } },
-      { t: '“Annene iyi bak. Yarın zor bir gün.”', to: 'i2', set: 'kerem_anne9', guven: { kerem: +1 } },
-      { t: 'Simidi yarıya böl, yarısını martılara at.', to: 'i2', set: 'marti9' }] },
+      { t: '“Yarın senin ışığın lazım, Kerem.”', to: 'g9simit', set: 'kerem_isik9', guven: { kerem: +1 } },
+      { t: '“Annene iyi bak. Yarın zor bir gün.”', to: 'g9simit', set: 'kerem_anne9', guven: { kerem: +1 } },
+      { t: 'Simidi yarıya böl, yarısını martılara at.', to: 'g9simit', set: 'marti9' }] },
+  // Eklenen sahne (yan karakter): lodosta simitçinin tablası.
+  g9simit: { set: 'sokak', on: ['kerem'], soru: 'Simitçiye yardım edecek misin?', lines: [
+    [N, 'Bir rüzgâr daha geliyor ve simitçinin tablası sehpasından kalkıyor. Simitler iskelenin ıslak taşlarına saçılıyor.'],
+    [N, 'Simitçi yaşlı, tek başına. Bir eliyle tablayı tutuyor, öbür eliyle simitleri toplamaya çalışıyor; rüzgâr kasketini de istiyor.'],
+    [N, 'Vapur iki kere düdük çalıyor. Kalkmak üzere; iskele memuru halatı çözmeye eğilmiş.']],
+    ipucu: 'Bir sonraki vapur her zaman gelir. Islanan simit gelmez.',
+    choices: [
+      { t: 'Diz çök, simitleri topla.', to: 'g9simit2', set: 'g9_simit' },
+      { t: 'Kerem’in kolundan çek: “Vapur kalkıyor!”', to: 'g9simit2', set: 'g9_vapur' }] },
+  g9simit2: { set: 'sokak', on: ['kerem'], lines: [
+    [N, 'Kerem de yanına çömeliyor. Kuru olanları tablaya, ıslakları martılara. Simitçi bir poşet dolusu simiti zorla eline tutuşturuyor: “Yarın için.”', 'g9_simit'],
+    [N, 'Vapur gidiyor. Bir sonraki yarım saat sonra. Kerem sırılsıklam ama gülüyor.', 'g9_simit'],
+    [N, 'Vapura son anda atlıyorsunuz. Arka güverteden simitçinin tablayı iki eliyle tutup rüzgâra karşı durduğunu görüyorsun.', 'g9_vapur'],
+    ['kerem', 'Yardım edebilirdik. Ama yetişmemiz lazımdı. Değil mi?', 'g9_vapur'],
+    [N, 'Kerem cevabını beklemiyor. Elindeki simidi ikiye bölüp yarısını sana uzatıyor, öbür yarısını cebine koyuyor.', 'g9_vapur']],
+    next: 'g9kayik' },
+  // Eklenen sahne (8. bölümün kararı): lodosta Salih'in kayığı.
+  g9kayik: { set: 'iskele', mood: 'yagmur', on: ['salih'], soru: 'Kayığı ne yapacaksın?', lines: [
+    [N, 'Yalıya dönünce kayıkhaneden bir gümbürtü geliyor. Dalga beyaz kayığı taş duvara vurup duruyor.'],
+    [N, 'Kayığın dibindeki battaniyeler ıslanmış, yakıt bidonu yan yatmış. Dün gece hazırladığın kaçış yolu dalgaların elinde.', 'k8_kayik_hazir'],
+    [N, 'Kayık bomboş. Dün hazırlamadın; şimdi bağsız ip suda yılan gibi kıvrılıyor.', 'k8_kayik_yok'],
+    ['salih', 'Fırtına çıkmadan bağlamazsak gece kayık kalmaz.'],
+    [N, 'Salih dizlerini tutarak iskelenin ucunda bekliyor. Suya girmesine ne doktor izin verir ne kalbi.']],
+    ipucu: 'Bir kayığı bağlamak kaçış yolunu açık tutar. Bırakmak, kalmaktan başka yol bırakmaz.',
+    choices: [
+      { t: 'Suya gir, ipi iki kat bağla.', to: 'g9kayik2', set: 'g9_bagla' },
+      { t: '“Bıraksın Salih Usta. Biz kalacağız.”', to: 'g9kayik2', set: 'g9_birak' }] },
+  g9kayik2: { set: 'iskele', mood: 'yagmur', on: ['salih'], lines: [
+    [N, 'Bel hizasına kadar soğuk suya giriyorsun. Salih düğümü tarif ediyor, sen atıyorsun. Kayık sakinleşiyor.', 'g9_bagla'],
+    ['salih', 'Babamın düğümü. Kırk yıl tutar. Bir gece de tutar.', 'g9_bagla'],
+    [N, 'Salih bir süre sana bakıyor. Sonra kayığın ipini kendi eliyle bir kez daha bağlıyor, ama gevşek. “Kendi bilir” diyor.', 'g9_birak'],
+    [N, 'Kayıkhanenin kapısını kapatırken mahzene giden demir kapının altından ince bir su sızıyor.'],
+    [N, 'Salih suya bakıyor, sonra gökyüzüne. “Akşama büyür” diyor. Bulutlar Çengelköy’ün üstünde kararmış.']],
+    next: 'i2' },
 
   i2: { set: 'mahzen', mood: 'gece', bolum: 'Öğle', on: ['nermin'],
     tepki: [{ satir: 1, secenekler: [{ t: 'Anladım.', y: 1, cevap: 'Anladın mı? İyi. Ben otuz yılda anladım.' }, { t: '(tele bak)', y: 0 }, { t: 'Karışık bir iş.', y: -1, cevap: 'Büyükannem karışık bir kadınmış.' }] }],
@@ -81,6 +131,23 @@ export const bolum9 = { start: 'g9soguk',
     [N, 'Kesik teli birleştirmek lazım. Aşağıda Nermin bir ucu tutacak, yukarıda biri öbür ucu.'],
     ['nermin', 'Halıcı düğümüyle bağlanır. Sevim abla öğretmişti. Çözülmez.'],
     ['nermin', 'Yarın mahkeme eve gelirse beni görecekler. Otuz yıl sonra yabancı bir göz.', 'k8_vekil_nermin']],
+    next: 'g9tayfun' },
+  // Eklenen sahne (6. bölümün kararı): Tayfun'un sesi mahzende.
+  g9tayfun: { set: 'mahzen', mood: 'gece', on: ['nermin'], soru: 'Tayfun’un sesini Nermin’e duyuracak mısın?', lines: [
+    [N, 'Telefonun titriyor. Tayfun Sabuncuzade. Nermin ekrandaki adı okuyor; kuzeninin adı.'],
+    [N, 'Hastanede ona İsmail’in defterini söylemiştin. Şimdi “defterler yanar” diyen adam arıyor.', 'k6_tayfun_tehdit'],
+    [N, 'Hastanede onu yalnızca dinlemiştin. Bu kez de dinleyebilirsin.', 'k6_tayfun_dinle'],
+    [N, 'Hastanede onu Salih’in odasından kovmuştun. Yine de arıyor.', 'k6_tayfun_kov'],
+    ['nermin', 'Onun sesini hiç duymadım. Çocuktu, Ankara’daydı. Babası gibi mi konuşuyor?']],
+    ipucu: 'Bir ses otuz yıllık bir korkuyu geri getirebilir. Ya da onu küçültebilir.',
+    choices: [
+      { t: 'Hoparlörü aç, sus.', to: 'g9tayfun2', set: 'g9_hoparlor' },
+      { t: 'Reddet. Telefonu ters çevir.', to: 'g9tayfun2', set: 'g9_kapat' }] },
+  g9tayfun2: { set: 'mahzen', mood: 'gece', on: ['nermin'], lines: [
+    [N, 'Tayfun’un sesi taş odada yankılanıyor: “Bekçi? Fırtına geliyor. Mahzene su basarsa piyano zarar görmesin.” Piyano. İnsan değil.', 'g9_hoparlor'],
+    ['nermin', 'Necdet amcamın sesi. Aynı. Ama daha küçük. Bir telefonun içinde ne kadar küçükmüş.', 'g9_hoparlor'],
+    [N, 'Telefon üç kere daha titriyor, sonra susuyor. Nermin ekranın karardığını izliyor.', 'g9_kapat'],
+    ['nermin', 'Otuz yıl sustum. Bir telefonu susturmak bu kadar kolay mıydı?', 'g9_kapat']],
     next: 'g9sira' },
 
   // Mini oyun (sıra): telin düğümü.
@@ -94,8 +161,18 @@ export const bolum9 = { start: 'g9soguk',
       'Öbür uçla aynısını ters yönden yap.',
       'İki ucu birden, yavaşça, çek.'] },
     choices: [
-      { t: 'Teli bağladın.', to: 'i3', sonuc: 'dogru', set: 'tel_baglandi', adim: 'g9_firtina.tel', guven: { nermin: +1 } },
-      { t: 'Nermin düğümü kendisi bağladı.', to: 'i3', set: 'tel_nermin' }] },
+      { t: 'Teli bağladın.', to: 'g9tel', sonuc: 'dogru', set: 'tel_baglandi', adim: 'g9_firtina.tel', guven: { nermin: +1 } },
+      { t: 'Nermin düğümü kendisi bağladı.', to: 'g9tel', set: 'tel_nermin' }] },
+  // Eklenen sahne (gizem): telin kesik ucu.
+  g9tel: { set: 'mahzen', mood: 'gece', on: ['nermin'], soru: 'Kesik tel parçasını ne yapacaksın?', lines: [
+    [N, 'Düğümden artan bir karış tel avucunda kalıyor. Ucu düz değil; iki yandan ezilmiş, ortada çentik var.'],
+    [N, 'Bir pensenin ağzı. Ağzında küçük bir diş eksik olan bir pense. Dün gece piyanonun içinde bu teli kesen pense.'],
+    ['nermin', 'At onu. Bir tel parçası. Bende tel çok.'],
+    [N, 'Ama gözü tel parçasında kalıyor. Penseyi kimin tuttuğunu o da biliyor.']],
+    ipucu: 'Bir parça tel bir aletin imzasını taşır.',
+    choices: [
+      { t: 'Parçayı mendile sar, sakla.', to: 'i3', set: 'g9_parca' },
+      { t: 'Nermin’in dediğini yap, tezgâhın dibine at.', to: 'i3', set: 'g9_at' }] },
 
   i3: { set: 'bahce', mood: 'gergin', bolum: 'İkindi', on: ['salih'],
     lines: [
@@ -221,7 +298,9 @@ export const bolum9 = { start: 'g9soguk',
     [N, 'Çantadaki fotoğrafları Feride’ye veriyorsun. Feride annesinin on altı yaşındaki yüzüne bakıyor ve gülümsüyor.', 'k9_orhan_canta'],
     ['zeynep', 'Sahil güvenlik kaydı: TERAS, 17.40, deniz duvarı. Elimde.', 'k9_orhan_sahil'],
     ['zeynep', 'Orhan’ın söyledikleri tanıklık sayılmaz ama bir telefon kaydı olsaydı... Neyse. Yarın.', 'k9_orhan_kurtar'],
-    ['zeynep', 'Yarın Nazan Hanım gelecek. Doktor raporu hazır. Şirket kaydı, Sevim’in nüfusu. Bir tek senet eksik.']],
+    ['zeynep', 'Yarın Nazan Hanım gelecek. Doktor raporu hazır. Şirket kaydı, Sevim’in nüfusu. Bir tek senet eksik.'],
+    [N, 'Mendildeki tel parçasını Zeynep’e veriyorsun. Bir zarfa koyup üstüne yazıyor: “Kesik tel. Pense izi, eksik diş.”', 'g9_parca'],
+    [N, 'Masada simitçinin poşeti duruyor. Kerem herkese birer tane dağıtıyor; yarın için ayırdığı ikisini saklıyor.', 'g9_simit']],
     ipucu: 'Teli ne zaman çekeceğiniz, kimin yanınızda olacağını ve kimin sizi engelleyebileceğini belirler.',
     choices: [
       { t: '“Teli sabah çekelim, gün ışığında.”', to: 'i7b', set: 'plan_sabah', guven: { nermin: +1 } },
@@ -238,9 +317,27 @@ export const bolum9 = { start: 'g9soguk',
     ['feride', 'Sonunu hiç anlatmazdı. Şimdi biliyorum, sonu yok. Kız hâlâ kaçıyor.']],
     ipucu: 'Fırtınalı bir gecede söylenen tek bir cümle, yarın kimin kendini nasıl hissedeceğini değiştirir.',
     choices: [
-      { t: '“Yarın masalın sonunu yazarız.”', to: 'i8', set: 'masal_son', guven: { feride: +1, nermin: +1 } },
-      { t: '“Uyuyun. Ben pencerede beklerim.”', to: 'i8', set: 'pencere9', guven: { feride: +1 } },
-      { t: 'Yalıya dön, piyanonun yanında yat.', to: 'i8', set: 'piyano_nobet', guven: { sir: +1 } }] },
+      { t: '“Yarın masalın sonunu yazarız.”', to: 'g9mum', set: 'masal_son', guven: { feride: +1, nermin: +1 } },
+      { t: '“Uyuyun. Ben pencerede beklerim.”', to: 'g9mum', set: 'pencere9', guven: { feride: +1 } },
+      { t: 'Yalıya dön, piyanonun yanında yat.', to: 'g9mum', set: 'piyano_nobet', guven: { sir: +1 } }] },
+  // Eklenen sahne (komplikasyon): fırtınada elektrik kesiliyor.
+  g9mum: { set: 'kuzguncuk_oda', mood: 'gece', on: ['feride'], soru: 'Karanlıkta ne yapacaksın?', lines: [
+    [N, 'Gece yarısına doğru bir şimşek çakıyor ve ışıklar sönüyor. Bütün sahil bir anda kararıyor.'],
+    [N, 'Feride’nin getirdiği mum sepeti kapının yanında. Kibrit kutusu ıslak; içinde üç kuru çöp kalmış.'],
+    ['feride', 'Annem fırtınada hep mum yakardı. Ama bir kere yakmamıştı. “Karanlıkta da bir şey görülür” demişti.'],
+    [N, 'Karanlıkta Nermin’in nefesi duyuluyor. Otuz yıl mum ışığında yaşamış biri için karanlık yabancı değil.']],
+    ipucu: 'Bir mum herkesi birbirine gösterir. Karanlık ise herkesi aynı yere oturtur.',
+    choices: [
+      { t: 'Üç çöpü de dene, mumları yak.', to: 'g9mum2', set: 'g9_mum' },
+      { t: 'Kibriti cebine koy. Karanlıkta otur, fırtınayı dinle.', to: 'g9mum2', set: 'g9_karanlik' }] },
+  g9mum2: { set: 'kuzguncuk_oda', mood: 'gece', on: ['feride'], lines: [
+    [N, 'Üçüncü çöp tutuşuyor. Mumun ışığında iki halının merdiveni duvarda titriyor. Nermin ışığa bakıp gözlerini kısmıyor; bu ışığı tanıyor.', 'g9_mum'],
+    ['feride', 'Annem de böyle bakardı mumlara. Bir şey sayar gibi.', 'g9_mum'],
+    [N, 'Karanlıkta oturuyorsunuz. Bir süre sonra Nermin alçak sesle saymaya başlıyor: bir, iki, üç. Yirmi bire kadar. Feride de katılıyor.', 'g9_karanlik'],
+    ['feride', 'Annem bunu pencerede sayardı. Şimdi yanımda biri sayıyor.', 'g9_karanlik'],
+    [N, 'Saat bire doğru elektrik geri geliyor. Kimse kalkıp ışığı yakmıyor.'],
+    [N, 'Dışarıda lodos hâlâ esiyor ama camlar artık titremiyor. Feride’nin başı koltuğun kenarına düşüyor; ilk kez uyuyor.']],
+    next: 'i8' },
 
   i8: { set: 'yali', mood: 'gece', on: [], son: true, lines: [
     [N, 'Gecenin üçünde yalının önünde bir motor sesi. Pencereden bakıyorsun: farları sönük bir minibüs yokuşta duruyor.', '!piyano_nobet'],

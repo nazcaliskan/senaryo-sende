@@ -110,6 +110,24 @@ export const bolum5 = { start: 'g5soguk',
     [N, 'Kayıkhaneye giriyorsunuz. Orhan kayığa bakmıyor bile; doğrudan taş duvardaki alçak demir kapıya gidiyor, kilidini parmağıyla yokluyor.', 'kayikhane_acik'],
     ['orhan', 'Bu kapı mahzene çıkıyor, değil mi? Ne güzel. Ne güzel korunmuş.', 'kayikhane_acik'],
     [N, 'Orhan’ın cipi yokuştan iniyor. Salih uzun süre kapının önünde dikiliyor, sonra kayıkhanenin kapısını iki kere kilitliyor.']],
+    next: 'g5kalem' },
+  // Eklenen sahne (gizem): Orhan'ın düşürdüğü kalem.
+  g5kalem: { set: 'bahce', on: [], soru: 'Kalemi ne yapacaksın?', lines: [
+    [N, 'Kuru havuzun kenarında, yaprakların arasında bir şey duruyor. Orhan’ın kulağındaki kalem; ucu dişlenmiş bir marangoz kalemi.'],
+    [N, 'Kalemin gövdesine ince bir kâğıt sarılmış, lastikle tutturulmuş. Teknik, köşeli büyük harflerle bir liste.'],
+    [N, '“BASAMAK 3, TAMAM. DEHLİZ, TAMAM. SARNIÇ, KURU KISIM, ?. SEVİM, ?.” Harfler cetvelle çizilmiş gibi düzgün.'],
+    [N, 'Yokuştan bir motor sesi geliyor, geri dönüyor gibi.']],
+    ipucu: 'Kalem kaybolursa sahibi aramaya gelir. Bulunduğu yerde durursa, bulunduğunu hiç bilmez.',
+    choices: [
+      { t: 'Listeyi cebine koy, kalemi havuza at.', to: 'g5kalem2', set: 'g5_liste' },
+      { t: 'Listenin fotoğrafını çek, kalemi olduğu yere bırak.', to: 'g5kalem2', set: 'g5_geri' }] },
+  g5kalem2: { set: 'bahce', on: [], lines: [
+    [N, 'Kalem ızgaranın arasından düşüp aşağıda bir yerde taşa çarpıyor. Liste cebinde, lastiği hâlâ üstünde.', 'g5_liste'],
+    [N, 'Cip bahçe kapısında duruyor. Orhan iniyor, yerlere bakıyor, kulağını yokluyor. Bir şey bulamadan geri biniyor.', 'g5_liste'],
+    [N, 'Fotoğrafı çekip kalemi yaprakların arasına geri bırakıyorsun. Beş dakika sonra cip kapıda duruyor.', 'g5_geri'],
+    [N, 'Orhan doğruca havuza yürüyor, kalemi alıp kulağına takıyor. Sana bakıp gülümsüyor: “Unutkanlık.”', 'g5_geri'],
+    [N, 'Sevim. Listede Feride’nin annesinin adı var, yanında bir soru işareti. Bu adam yıllar önce ölmüş bir kadını arıyor.'],
+    [N, 'Salih kulübenin kapısından sana bakıyor. Ne bulduğunu sormuyor, ama elindeki küreği bırakmıyor da.']],
     next: 'e3' },
 
   e3: { set: 'mahzen', mood: 'gergin', bolum: 'Öğle', on: ['salih', 'nermin'], lines: [
@@ -117,7 +135,8 @@ export const bolum5 = { start: 'g5soguk',
     ['salih', 'Hamdi’ye gidecek bu. Kapalıçarşı. Otuz yıldır ben götürürüm. Bugün dizlerim götürmüyor.'],
     [N, 'Nermin kayıkhane kapısından başını uzatıyor. Halının köşesini gösteriyor.'],
     ['nermin', 'Köşeye bir düğüm attım. Hamdi Bey anlar. Teşekkür düğümü. Salih götürmezse, Hamdi Bey bunu görmeden kimseye güvenmez.'],
-    [N, 'Halı ağır, sırtına alınca lavanta kokusu boynuna siniyor.']],
+    [N, 'Halı ağır, sırtına alınca lavanta kokusu boynuna siniyor.'],
+    [N, 'Nermin halının köşesini bir kere daha düzeltiyor. “Vapurda dik tut” diyor. “Yatırırsan deniz akar.”']],
     ipucu: 'Çarşıya kiminle gittiğin, oradan kiminle ne bilerek döneceğini değiştirir.',
     choices: [
       { t: 'Feride’yi çağır. Çarşıyı o bilir.', to: 'e4', set: 'carsi_feride', guven: { feride: +1 } },
@@ -161,7 +180,24 @@ export const bolum5 = { start: 'g5soguk',
     ['hamdi', 'Az konuşurdu. Sol bileğine hep bir bez sarardı. Kırk yaşında bile genç kız gibi utanırdı. Kızı olunca halı getirmeyi bıraktı.', 'sevimi_sordu'],
     ['hamdi', 'Oldu. Geçen ay bir adam geldi. Kulağında kalem vardı. L düğümlü halıları sordu, kimin getirdiğini sordu. Söylemedim.', 'hamdiye_sordu'],
     ['hamdi', 'Ama Sevim Hanım’ın adını defterden okudu galiba. Ben çay koyarken.', 'hamdiye_sordu'],
-    [N, 'Dükkândan çıkarken Hamdi arkandan sesleniyor: “Salih’e söyle, tabure bekliyor.”']],
+    [N, 'Dükkândan çıkmak üzereyken kapıdan bir turist çifti giriyor.']],
+    next: 'g5turist' },
+  // Eklenen sahne (gündelik komedi): turistler N halısını istiyor.
+  g5turist: { set: 'sokak', on: ['hamdi'], soru: 'Turistlere ne diyeceksin?', lines: [
+    [N, 'Kadın arka odanın aralık kapısından N düğümlü halılardan birini görmüş. İngilizce, hızlı hızlı soruyor: kaç para?'],
+    [N, 'Hamdi bir kelimesini anlamıyor. Bastonuyla sana işaret ediyor: “Sen söyle.”'],
+    [N, 'Adam cüzdanını çoktan çıkarmış. Döviz desteleri tezgâhın üstünde.'],
+    [N, 'Kadının parmakları halının kenarındaki maviye uzanıyor. Hamdi bastonunu sessizce araya koyuyor.']],
+    ipucu: 'Bir halının fiyatını söylemek, onu dokuyanın değerini söylemektir.',
+    choices: [
+      { t: '“Satılık değil. Hiçbiri.”', to: 'g5turist2', set: 'g5_satilmaz' },
+      { t: '“Fiyatı bir deniz. Bir de otuz yıl.”', to: 'g5turist2', set: 'g5_deniz' }] },
+  g5turist2: { set: 'sokak', on: ['hamdi'], lines: [
+    [N, 'Kadın omuz silkip vitrindeki başka bir kilime yöneliyor. Hamdi başını sallıyor; anlamadığı dilde ne dediğini anlamış.', 'g5_satilmaz'],
+    ['hamdi', 'Satılmaz. Doğru. Otuz yıldır bunu yabancı dilde nasıl söyleyeceğimi bilmiyordum.', 'g5_satilmaz'],
+    [N, 'Adam gülüyor, sonra gülmesi geçiyor. Halıya bir kere daha bakıp cüzdanını cebine koyuyor. “Anladım” diyor, Türkçe.', 'g5_deniz'],
+    ['hamdi', 'Ne dedin bilmiyorum ama doğru dedin. Salih de böyle bakardı onlara.', 'g5_deniz'],
+    [N, 'Kapıdan çıkarken Hamdi arkandan sesleniyor: “Salih’e söyle, tabure bekliyor.”']],
     next: 'e5' },
 
   e5: { set: 'sokak', bolum: 'İskele meydanı', on: ['tayfun', 'orhan'], lines: [
@@ -206,6 +242,25 @@ export const bolum5 = { start: 'g5soguk',
     [N, 'Kerem fotoğrafa bakınca bir süre hiçbir şey söylemiyor. “Alıcının mimarı satıcıyla baş başa” diyor sonunda. “Bu iyi değil.”', 'kereme_foto'],
     ['kerem', 'Alıcıyı hiç görmedim. Her şey Tayfun Bey’in üzerinden. Bir şirket. Adını bile tam hatırlamıyorum.', 'alici_sordu'],
     [N, 'Kerem giderken dönüp Feride’nin evine bakıyor. Sonra arabasına binip uzun süre çalıştırmıyor.']],
+    next: 'g5aku' },
+  // Eklenen sahne (komplikasyon): Kerem'in arabası çalışmıyor.
+  g5aku: { set: 'sokak', on: ['kerem'], soru: 'Kerem’e nasıl yardım edeceksin?', lines: [
+    [N, 'Sonunda anahtarı çeviriyor. Motor iki kere öksürüp susuyor. Üçüncüde hiçbir ses çıkmıyor.'],
+    ['kerem', 'Akü. Sabah farları açık unuttum. Annemi deniz gören eve götürürken.'],
+    [N, 'Yokuş arabanın önünden aşağı, iskeleye kadar iniyor. Kerem direksiyona alnını dayıyor.'],
+    [N, 'Arka koltukta lastikle bağlı rulo planlar duruyor. Birinin ucunda, köşeli harflerle: “SABUNCUZADE YALISI, RÖLEVE.”'],
+    ['kerem', 'Tayfun Bey’e “bir saat sonra oradayım” dedim. Orhan Bey’in planlarını getirecektim.']],
+    ipucu: 'Bir arabayı yokuştan itmek iki kişilik bir iştir. Oturup beklemek de.',
+    choices: [
+      { t: '“Vitese tak. Ben arkadan iterim.”', to: 'g5aku2', set: 'g5_itti' },
+      { t: '“Bırak gitmesin. İçeri gel, çay koyarım.”', to: 'g5aku2', set: 'g5_cay' }] },
+  g5aku2: { set: 'sokak', on: ['kerem'], lines: [
+    [N, 'Arabayı itiyorsun. Yokuşun yarısında motor homurdanıp çalışıyor. Kerem camdan kolunu çıkarıp sallıyor; ceketin kolu bileğine kadar iniyor.', 'g5_itti'],
+    [N, 'Telefonuna bir mesaj düşüyor: “Sağ ol. Planları Tayfun Bey’e götürüyorum. Keşke götürmesem.”', 'g5_itti'],
+    [N, 'Kerem salonda çayını iki eliyle tutuyor. Piyanoya bakıyor, dokunmuyor.', 'g5_cay'],
+    ['kerem', 'Tayfun Bey bir saat beklesin. Ben de bir saat burada oturayım. Burada korkmuyorum, garip.', 'g5_cay'],
+    [N, 'Pencereden yan eve bakıyor. Feride’nin perdesi aralık; o da bakıyor.', 'g5_cay'],
+    [N, 'Bir saat sonra Kerem’in telefonu üç kere çalıyor. Üçüncüsünde açmıyor; ekranı ters çevirip çayını yavaşça bitiriyor.', 'g5_cay']],
     next: 'e6' },
 
   e6: { set: 'kuzguncuk_oda', mood: 'gece', bolum: 'Akşam', on: ['feride'], soru: 'Feride’ye annesinin kim olduğunu söyleyecek misin?',
@@ -280,6 +335,8 @@ export const bolum5 = { start: 'g5soguk',
     [N, 'İskeleye koşuyorsun. Karanlıkta, ışıkları sönük bir tekne Çengelköy’e doğru açılıyor. Motoru kısık.'],
     [N, 'Döndüğünde mahzen kapısının asma kilidi açık. Üçüncü basamağın tahtası yerinden oynamış.'],
     [N, 'Kutuda Nermin’in kâğıtlarının üstünde yeni bir not var. Teknik, köşeli büyük harfler: “KIZI YUKARI ÇIKARIRSANIZ SARNIÇ ONU GERİ ALIR.”'],
+    [N, 'Bu harfleri tanıyorsun. Sabah havuzun kenarında bulduğun listedeki harflerin aynısı.', 'g5_liste'],
+    [N, 'Telefonundaki fotoğrafı açıyorsun. Listedeki harflerle aynı el, aynı köşeler.', 'g5_geri'],
     [N, 'Kâğıtları sayıyorsun. En eskisi eksik. Hiç okumadığın, sararmış, “Bugün sekizinci gün” diye başlayan kâğıt.']],
     ipucu: 'Bu not Nermin’i korkutmak için yazıldı. Onun görüp görmemesi senin elinde.',
     choices: [

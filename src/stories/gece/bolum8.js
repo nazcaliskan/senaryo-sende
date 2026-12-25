@@ -56,6 +56,25 @@ export const bolum8 = { start: 'g8soguk',
     [N, 'Kapıda Kerem beliriyor. Elinde iki simit, gözlerinde uykusuzluk.'],
     ['kerem', 'Zeynep öğlen bizi bekliyor. Kadıköy’de. Bir şey bulmuş.'],
     [N, 'Kerem kapıda bekliyor, içeri girip girmemekte kararsız. Dünden beri sana bakmaya çekiniyor.', 'k7_kerem_soguk']],
+    next: 'g8polis' },
+  // Eklenen sahne (7. bölümün kararı): kapıda bir resmî ses.
+  g8polis: { set: 'yali', mood: 'safak', on: ['kerem'], soru: 'Kapıdakine ne diyeceksin?', lines: [
+    [N, 'Çıkmak üzereyken telefon yeniden çalıyor. Dünkü polislerden biri: komiser yardımcısı, sesi kibar ama ısrarlı.', 'k7_polis_git'],
+    [N, 'Hırsız bahçe duvarından atlamış olabilirmiş. Yalının bahçesine ve kayıkhanesine de bakmak istiyorlarmış, bugün.', 'k7_polis_git'],
+    [N, 'Bahçe kapısında mahallenin gece bekçisi duruyor. Terzi ona hırsızlığı anlatmış; polise neden haber verilmediğini merak ediyor.', 'k7_polis_gitme'],
+    [N, 'Gece yalıdan sesler geldiğini de duymuş. Bahçeye bir bakmak istiyor.', 'k7_polis_gitme'],
+    [N, 'Aşağıda, mahzende, Nermin sürgünün arkasında. Kayıkhanenin kapısı aralık; sabah Salih’in yerine sen açmıştın.'],
+    [N, 'Kerem kapının pervazına yaslanmış, ne diyeceğini bekliyor. Elindeki iki simit yavaş yavaş soğuyor.']],
+    ipucu: 'Bir kapıyı erken açarsan içerisi görünür. Geç açarsan şüphe büyür.',
+    choices: [
+      { t: '“Pazartesi gelin. Bugün mahkeme işimiz var.”', to: 'g8polis2', set: 'g8_ertele' },
+      { t: '“Gelin, bahçeye bakın. Ben yanınızda olacağım.”', to: 'g8polis2', set: 'g8_bahce' }] },
+  g8polis2: { set: 'yali', mood: 'safak', on: ['kerem'], lines: [
+    [N, 'Karşı taraf bir an susuyor, sonra “Peki” diyor. “Pazartesi.” Ses tonu bir şeyi not ettiğini söylüyor.', 'g8_ertele'],
+    [N, 'Kayıkhanenin kapısını ayağınla itip kapatıyorsun. Kerem sana bakıyor; ne yaptığını anladı.', 'g8_ertele'],
+    ['kerem', 'Pazartesi. Pazartesiye kadar her şey değişebilir. Ya da hiçbir şey.', 'g8_ertele'],
+    [N, 'Bahçeyi birlikte dolaşıyorsunuz. Duvarın dibinde bir yağmurluk ipliği, kuru havuzun kenarında mavi toz. Kayıkhaneye gelince “Kayık var, o kadar” diyorsun.', 'g8_bahce'],
+    [N, 'Bakan göz kayığa takılıyor, taş duvardaki demir kapıya değil. Not alıp gidiyor. Kerem nefesini ancak bahçe kapısı kapanınca bırakıyor.', 'g8_bahce']],
     next: 'h1c' },
 
   h1c: { set: 'iskele', bolum: 'Vapur', on: ['kerem'],
@@ -69,9 +88,25 @@ export const bolum8 = { start: 'g8soguk',
     [N, 'Vapur Haydarpaşa’nın önünden dönerken Kerem ceketinin cebinden küçük bir defter çıkarıyor. İçinde Zeynep için yazdığı sorular var; numaralı.']],
     ipucu: 'Kerem bugün bir şey yapmak istiyor. Ona yer açıp açmamak senin elinde.',
     choices: [
-      { t: '“Soruları sen sor, ben dinlerim.”', to: 'h2', set: 'kerem_sorsun', guven: { kerem: +1 } },
-      { t: '“Defteri bana ver. Ben sorarım.”', to: 'h2', set: 'sen_sor8' },
-      { t: 'Defterin ilk sorusunu yüksek sesle oku: “Teras kimin?”', to: 'h2', set: 'soru_oku', guven: { sir: +1 } }] },
+      { t: '“Soruları sen sor, ben dinlerim.”', to: 'g8han', set: 'kerem_sorsun', guven: { kerem: +1 } },
+      { t: '“Defteri bana ver. Ben sorarım.”', to: 'g8han', set: 'sen_sor8' },
+      { t: 'Defterin ilk sorusunu yüksek sesle oku: “Teras kimin?”', to: 'g8han', set: 'soru_oku', guven: { sir: +1 } }] },
+  // Eklenen sahne (gündelik komedi): hanın eski asansörü.
+  g8han: { set: 'sokak', on: ['kerem'], soru: 'Asansöre binecek misiniz?', lines: [
+    [N, 'Hanın girişinde demir kafesli, yüz yıllık bir asansör. Kapısında elle yazılmış bir kâğıt: “Sallanırsa korkmayın.”'],
+    [N, 'Kerem asansöre bakıyor, sonra merdivene. Yüzü bembeyaz. Çocukken üç saat kaldığı asansör aklında.'],
+    ['kerem', 'Merdiven. Üç kat ne ki? Ama sen binmek istersen... ben de binerim. Galiba.']],
+    ipucu: 'Bir korkuyla yüzleşmek bazen bir kat sürer. Bazen bir ömür.',
+    choices: [
+      { t: '“Merdivenden çıkalım. Basamakları sayarız.”', to: 'g8han2', set: 'g8_merdiven' },
+      { t: 'Asansörün kafesini aç: “Elimi tut. Bir kat.”', to: 'g8han2', set: 'g8_asansor' }] },
+  g8han2: { set: 'sokak', on: ['kerem'], lines: [
+    [N, 'Kerem basamakları yüksek sesle sayıyor. Üçüncüye gelince durup sana bakıyor. “Basayım mı?” diyor. İkiniz de gülüyorsunuz.', 'g8_merdiven'],
+    [N, 'Asansör ikinci ile üçüncü katın arasında sarsılıp duruyor. Kerem’in eli avucunda buz gibi. On saniye. Sonra makine homurdanıp yeniden kalkıyor.', 'g8_asansor'],
+    ['kerem', 'On saniye. Sayıyordum. Otuz yıl önce üç saatti. Bu iyi bir oran.', 'g8_asansor'],
+    [N, 'Üçüncü katın koridorunda bir kapı aralık. İçeriden bir daktilo sesi geliyor; bu çağda kim daktilo kullanır?'],
+    [N, 'Kapıdaki pirinç tabelada “Av. Zeynep Aral” yazıyor. Kerem ceketini düzeltiyor, boğazını temizliyor, kapıyı iki kere çalıyor.']],
+    next: 'h2' },
 
   h2: { set: 'avukat_burosu', bolum: 'Kadıköy', on: ['zeynep', 'kerem'], soru: 'Mahkemede kim ortaya çıkacak?',
     tepki: [{ satir: 1, secenekler: [{ t: 'Simit getirdik.', y: 1, cevap: 'Kerem hâlâ simitle mi ödüyor? Peki. Kabul.' }, { t: '(otur)', y: 0 }, { t: 'Acelemiz var.', y: -1, cevap: 'Herkesin acelesi var. Otur.' }] }],
@@ -148,6 +183,22 @@ export const bolum8 = { start: 'g8soguk',
     ['nazan', 'Ver. Kızı onun. Ben fotoğraf olmadan da hatırlarım.', 'nazana_feride'],
     [N, 'Nazan Hanım uzun süre susuyor. Sonra “otuz yıl” diyor. “Ben kırk yedi yıl bir cümle taşıdım, o kız otuz yıl bir ev.”', 'nazana_anlatti'],
     ['nazan', 'Oğluma söyle: denizi sevmem ama onu severim. Komisyonsuz da severim.']],
+    next: 'g8tup' },
+  // Eklenen sahne (yan karakter): Nazan Hanım'ın oksijen tüpü.
+  g8tup: { set: 'apartman', on: ['nazan'], soru: 'Tüp için ne yapacaksın?', lines: [
+    [N, 'Kalkarken oksijen cihazının küçük ekranında kırmızı bir ışık yanıp sönmeye başlıyor. Tüp bitmek üzere.'],
+    [N, 'Yedek tüpü getirecek firma iki gündür kapıya gelmemiş. Nazan Hanım Kerem’e söylememiş; “Çocuğun işi var” diye.'],
+    ['nazan', 'Bir gece daha idare eder. Sen karışma. Kerem’e de söyleme.'],
+    [N, 'Cihazın sesi birden değişiyor, ince bir hırıltıya dönüyor. Nazan Hanım duymamış gibi çayını karıştırmaya devam ediyor.']],
+    ipucu: 'Bir annenin “karışma” demesi bazen “karış” demektir.',
+    choices: [
+      { t: 'Kerem’i ara: “Annenin tüpü bitiyor. Hemen gel.”', to: 'g8tup2', set: 'g8_kerem_ara' },
+      { t: 'Firmanın numarasını bul, arayıp sesini yükselt.', to: 'g8tup2', set: 'g8_firma' }] },
+  g8tup2: { set: 'apartman', on: ['nazan'], lines: [
+    [N, 'Kerem yirmi dakikada geliyor, elinde dolu bir tüp, nefes nefese. Annesine kızmıyor; yalnızca hortumu kendisi takıyor.', 'g8_kerem_ara'],
+    ['nazan', 'Söyleme dedim. Söyledin. İyi ki söyledin.', 'g8_kerem_ara'],
+    [N, 'Firmadaki kız önce “sistem” diyor, sonra adresi bir daha yazıyor. Bir saat sonra kapı çalıyor; tüp geliyor.', 'g8_firma'],
+    ['nazan', 'Bağırmadan istemeyi bilmiyorlar. Sen bağırmadan aldırdın. Sevim de böyleydi.', 'g8_firma']],
     next: 'h3d' },
 
   h3d: { set: 'kuzguncuk_oda', bolum: 'Öğleden sonra', on: ['feride'],
@@ -191,6 +242,23 @@ export const bolum8 = { start: 'g8soguk',
     [N, 'Salih sana uzun uzun bakıyor. Sonra kayığın ipini çözmeden kayıkhanenin kapısını kapatıyor.', 'k8_kayik_yok'],
     ['salih', 'Kalacağız. Peki. Babam kaçırdı, ben sakladım. Sen kalırsın. Belki doğrusu budur.', 'k8_kayik_yok'],
     [N, 'İsmail’in pirinç feneri avucunda ağır. Camında eski bir çatlak var.']],
+    next: 'g8tepsi' },
+  // Eklenen sahne (komplikasyon): doktor "merdiven yok" dedi.
+  g8tepsi: { set: 'yali', mood: 'gece', on: ['salih'], soru: 'Salih’in tepsisini ne yapacaksın?', lines: [
+    [N, 'Akşam tepsisinin vakti geliyor. Salih mutfakta, tepsiyi iki eliyle kavramış. Doktor “merdiven yok” demişti.'],
+    ['salih', 'Otuz yıl ben indirdim. Bir hastane bu sayıyı bozamaz.'],
+    [N, 'İlk basamakta dizi titriyor. Tepsideki çorba kâsenin kenarına kadar dalgalanıyor.'],
+    [N, 'Arkasında duruyorsun. Elini uzatsan tepsiyi alırsın; uzatmasan o iner.']],
+    ipucu: 'Bir adamın yükünü almak onu korur. Ya da onu otuz yılından eder.',
+    choices: [
+      { t: 'Tepsiyi elinden al: “Bu gece ben. Sen kapıda dur.”', to: 'g8tepsi2', set: 'g8_tepsi_al' },
+      { t: 'Bir basamak arkasında yürü, elin sırtında.', to: 'g8tepsi2', set: 'g8_arkasinda' }] },
+  g8tepsi2: { set: 'mahzen', mood: 'gece', on: ['salih'], lines: [
+    [N, 'Salih tepsiyi bırakmak istemiyor, bir an direniyor, sonra bırakıyor. Merdivenin başında duruyor; sen indikçe o da kafasıyla basamakları sayıyor.', 'g8_tepsi_al'],
+    ['salih', 'Üçüncüyü atla. Biliyorsun. Yine de söylüyorum.', 'g8_tepsi_al'],
+    [N, 'Basamak basamak iniyorsunuz. Üçüncünün önünde Salih durup nefesleniyor; sonra atlıyor, sen de atlıyorsun. Çorba dökülmüyor.', 'g8_arkasinda'],
+    ['salih', 'Babam da son yıllarında böyle inerdi. Ben arkasında.', 'g8_arkasinda'],
+    [N, 'Sürgünün öbür yanından Nermin’in sesi geliyor: “Salih? Döndün mü?” Salih cevap vermiyor; gözlerini siliyor.']],
     next: 'h5' },
 
   h5: { set: 'bahce', mood: 'gece', on: ['nermin'],
@@ -228,6 +296,24 @@ export const bolum8 = { start: 'g8soguk',
     ['orhan', 'Tabii. Ben de çıkıyordum zaten.', 'orhani_kovdu8'],
     [N, 'Orhan kapıdan çıkarken piyanoya bir kez bakıyor. Uzun, ölçer gibi.'],
     [N, 'Mimar gidince Feride’yle Kerem salonda kalıyor. Gece uzun.']],
+    next: 'g8klasor' },
+  // Eklenen sahne (gizem): Orhan'ın unuttuğu klasör.
+  g8klasor: { set: 'yali', mood: 'gece', on: ['feride'], soru: 'Klasörü ne yapacaksın?', lines: [
+    [N, 'Piyanonun üstünde Orhan’ın klasörü kalmış. Unutmuş ya da bırakmış.'],
+    [N, 'İçinde teslim listesinin kopyaları var. Arka sayfada, kurşun kalemle, köşeli harflerle bir not: “LEVHA ALTTAN. YAY VAR. TEL KESİLİRSE AŞAĞIDAN AÇILMAZ.”'],
+    ['feride', 'Bunu bilerek bırakmış olamaz. Değil mi?'],
+    [N, 'Notun altında bir ok çizilmiş, aşağıyı gösteriyor. Okun ucunda iki harf: “N.S.”'],
+    [N, 'Bahçe kapısında bir cipin farları yanıyor. Orhan geri dönüyor olabilir.']],
+    ipucu: 'Bir delili almak onu kaybettirir. Bırakmak, sahibine geri vermektir.',
+    choices: [
+      { t: 'Arka sayfanın fotoğrafını çek, klasörü yerine bırak.', to: 'g8klasor2', set: 'g8_foto' },
+      { t: 'Sayfayı yırt, cebine koy.', to: 'g8klasor2', set: 'g8_yirt' }] },
+  g8klasor2: { set: 'yali', mood: 'gece', on: ['feride'], lines: [
+    [N, 'Fotoğrafı çekip klasörü kapatıyorsun. Bir dakika sonra Orhan kapıda: “Klasörüm.” Alıp gülümseyerek gidiyor.', 'g8_foto'],
+    [N, 'Sayfayı katlayıp cebine sokuyorsun. Orhan kapıda klasörünü alıyor, açmadan koltuğunun altına sıkıştırıyor.', 'g8_yirt'],
+    [N, 'Cipin farları yokuşta kayboluyor. Ama yalının arka bahçesine doğru dönüyor, sahil yoluna değil.', 'g8_yirt'],
+    ['feride', 'Tel kesilirse aşağıdan açılmaz. Bunu bize mi yazdı, kendine mi?'],
+    [N, 'Kerem piyanonun kapağına uzun uzun bakıyor. Kapalı. Kimse açmadı; en azından sen görmedin.']],
     next: 'h7' },
 
   h7: { set: 'yali', mood: 'gece', on: ['feride', 'kerem'], lines: [

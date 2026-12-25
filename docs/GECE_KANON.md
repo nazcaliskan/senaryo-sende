@@ -258,3 +258,31 @@ Kanonu değiştirmez; gizemin ipuçlarına (yabancının izi, mavi tebeşir, Orh
   e4 bölündü -> g5kanit Hamdi Salih’in yerine gelen yabancıdan işaret istiyor: Nermin’in e3’te halıya koyduğu teşekkür düğümü doğru (her yolda), l_notu yanlış, dut yaprağı komik -> g5_hamdi_acik / _temkinli e5a’da Hamdi. e6 -> g5salih dönüşte Salih büyük harfle (“HAMDİ NE DEDİ”, “YATMAM”) -> g5_salih_yat / _bekle / _sondur e9’da Salih. e7 süreli (varsayılan feride_bekledi). e8a -> g5sira gece yarısı nöbeti (Salih oturmadan fener sönmez, fener sönmeden Nermin servinin altına çıkmaz, Nermin yerine geçmeden ızgaraya eğilinmez) -> g5_nobet_dogru / _karisik e9’da. e3’te Nermin, e4’te Hamdi, e6c’de Salih (eve_kostu) sahnede.
 - 6: soğuk açılış (dehlizde delik, kubbe, kırmızı kurdele). Görev `g6_havuz` (defter = f1, sira = g6sira, esya = g6ara, tayfun = f4, kerem = f5, gece = f6k, tebesir = f8, golge = f9; 5 yeter). Yan `g6_yan` (ambulans = f2, soz = f3, nermin = g6kanit, kayik = f7k).
   f1a bölündü (son satır f1b’de) -> g6sira dikişi çözülen bahçe defterinin 1971 haftası (kız yok, ızgaradan ekmek, Necdet kâğıtla, Necdet Ankara’da, yedinci gece kayık) -> g6_defter_sirali / _karisik f3a’da Salih. f2a -> g6ara bahçede Salih’in eşyaları (saksıda bantlı gözlük, yolda ters şapka, kapı çivisinde otuz anahtar) -> g6_esya_tam / _eksik f3’te Salih. f3a’da Salih’in büyük harfli notu (“NERMİN. İYİYİM. BASMA.”). f5 süreli (varsayılan kerem_eve). f6 bölündü -> g6kanit Nermin Salih’ten bir işaret istiyor: not doğru, hastane fotoğrafı yanlış, lavanta komik -> g6_nermin_inandi / _kaygili f6a’da.
+
+## Genişletme turu (2026-12, 2-9. bölümler)
+Bölümler 2.200 kelimeye çıkarıldı; her bölüme kararlı yeni sahneler eklendi (her biri iki düğüm: karar + sonucunu gösteren satırlar).
+Yeni bayrakların hepsi g<bölüm>_* adlıdır ve yalnızca kendi bölümünde okunur (yol testi maliyeti artmasın diye; güven değişikliği yok).
+Karar omurgası, kapı sayaçları, sonlar değişmedi.
+- 2: g2corba Salih'in tuzlu mercimeği (g2_tuz / g2_eline) · g2izmarit mahzen merdiveninde altın filtreli yabancı izmarit
+  (g2_izmarit / g2_karanlik → b8b).
+- 3: g3vapur Üsküdar iskelesinde kedi sepeti, üçüncü simit tepsiye (g3_kedi / g3_kostu) · g3tebesir kayıkhane duvarında mavi
+  tebeşir daire ve “3,20” (g3_sildi / g3_foto) · g3ceviri Feride'nin çevirisinde “home”: ev mi, yuva mı (g3_ev / g3_yuva).
+- 4: g4tayfun basamaktaki iz Tayfun'un değil: tabanı ya da kokusu (g4_taban / g4_koku) · d3c'de Kerem'in annesi Nazan telefonda
+  (yeni seçenek g4_nazan, eski kerem_deniz kalktı; → d3d, d8 ayrı helva paketi) · g4anahtar çilingirin üçüncü anahtarı Salih'in
+  saksısında ya da çorabında (g4_salih_anahtar / g4_yedek) · g4helva tepsi bitmeden kalkılmaz (g4_helva / g4_yarin → d8c).
+- 5: g5kalem Orhan'ın marangoz kalemine sarılı liste “BASAMAK 3, DEHLİZ, SARNIÇ ?, SEVİM ?” (g5_liste / g5_geri → e7 tehdit notunun
+  harfleri) · g5turist Hamdi'nin dükkânında N halısı isteyen turistler (g5_satilmaz / g5_deniz) · g5aku Kerem'in aküsü (g5_itti / g5_cay).
+- 6: g6isci genç işçi: Orhan parayı elden vermiş, “bir kâğıt çıkacak, bana verin” (g6_isci_soru / g6_isci_git) · g6balikci yan
+  yataktaki Çengelköylü balıkçı 1971'de kayıkla inen kızı görmüş (g6_balikci / g6_sus) · g6mesaj2 Tayfun anahtarı saksının altına
+  istiyor (k4_tayfun_* okunur; g6_yalan / g6_ret → f8).
+- 7: g7hali Leman'ın yarım halısında L ve sonradan dokunmuş F (g7_hali / g7_birak) · g7kahvalti otuz yıl sonra ilk menemen
+  (g7_menemen / g7_corba) · g7borc Hayri'nin defterinde Sevim'in ödenmemiş son lavantası, L ile başlayıp S'ye düzeltilmiş imza
+  (g7_borc / g7_soyle) · g7komsu üst kattaki terzi: lacivert yağmurluk, düşen TERAS anahtarlığı (g7_terzi / g7_kagit).
+- 8: g8polis komiser yardımcısı (k7_polis_git) ya da mahalle bekçisi (k7_polis_gitme) bahçeyi görmek istiyor (g8_ertele / g8_bahce) ·
+  g8han hanın kafesli asansörü, Kerem'in korkusu (g8_merdiven / g8_asansor) · g8tup Nazan Hanım'ın oksijen tüpü (g8_kerem_ara /
+  g8_firma) · g8tepsi doktor “merdiven yok” dedi (g8_tepsi_al / g8_arkasinda) · g8klasor Orhan'ın unuttuğu klasörde “LEVHA ALTTAN.
+  YAY VAR. TEL KESİLİRSE AŞAĞIDAN AÇILMAZ.” (g8_foto / g8_yirt).
+- 9: g9bluz Nazan Hanım'ın tanıklık bluzu (g9_mavi / g9_beyaz) · g9simit lodosta simitçinin tablası (g9_simit → i7) · g9kayik
+  lodosta kayık (k8_kayik_* okunur; g9_bagla / g9_birak) · g9tayfun Tayfun'un sesi hoparlörde (k6_tayfun_* okunur; g9_hoparlor /
+  g9_kapat) · g9tel kesik telin ucunda dişi eksik pense izi (g9_parca → i7 Zeynep'in zarfı) · g9mum fırtınada elektrik kesilir
+  (g9_mum / g9_karanlik).

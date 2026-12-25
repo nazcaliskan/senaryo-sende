@@ -54,6 +54,7 @@ export const bolum4 = { start: 'g4soguk',
     [N, 'Dehlizin ağzı mahzenin öbür köşesinde, eski fıçıların arkasında. İçeri iki adım atınca ayağın ıslak bir halata takılıyor.', 'dehlize_girdi'],
     [N, 'Halat temiz kesilmiş. Taşta yeni bir motor yağı lekesi var. Dehlizin ucunda deniz şıpırdıyor; kürek sesi çoktan gitmiş.', 'dehlize_girdi'],
     [N, 'Bezle izi siliyorsun. Tuz kolay çıkmıyor, mavi tebeşir parmaklarına bulaşıyor.', 'izi_sildi'],
+    [N, 'Bu mavi tanıdık. Geçen perşembe gecesi kayıkhanenin duvarında, 3,20 yazan dairenin yanında gördüğün mavi.'],
     [N, 'Yukarıda zil değil, kapı tokmağı çalıyor. Üç kere, sabırsızca.']],
     next: 'd2' },
 
@@ -86,6 +87,21 @@ export const bolum4 = { start: 'g4soguk',
     [N, 'Zarfı cebine koyarken Salih’e bakıyorsun. Salih bakışını yakalıyor; bir şey anlıyor mu, belli değil.', 'k4_tayfun_oyun'],
     ['tayfun', 'Bu arada mahzende kedi varmış. Babam söylerdi. Gece yirmi bir kere miyavlarmış. Ben inanmam.'],
     [N, 'Çakmağını kapatıp cebine koyuyor. Yirmi biri nereden biliyor?']],
+    next: 'g4tayfun' },
+  // Eklenen sahne (gizem): basamaktaki iz Tayfun'un mu?
+  g4tayfun: { set: 'yali', mood: 'gergin', on: ['tayfun'], soru: 'Tayfun’un neyine bakacaksın?', lines: [
+    [N, 'Tayfun paltosunu çıkarıp sandalyenin arkasına asıyor. Basamaktaki iz aklında: kırk dört, kırk beş numara, tıraş losyonu.'],
+    [N, 'Tayfun senden kısa. Ayakları da küçük görünüyor; parlak, bağcıklı, şehir ayakkabıları.'],
+    [N, 'Paltosunu düzeltmek için yanına bir adım atsan kokusunu alırsın. Eğilsen tabanını görürsün.']],
+    ipucu: 'Bir iz bir adamı gösterir. Ama hangi adamı?',
+    choices: [
+      { t: 'Yere düşen peçeteyi almak için eğil, tabanına bak.', to: 'g4tayfun2', set: 'g4_taban' },
+      { t: 'Paltoyu askıya sen as, kokuyu al.', to: 'g4tayfun2', set: 'g4_koku' }] },
+  g4tayfun2: { set: 'yali', mood: 'gergin', on: ['tayfun'], lines: [
+    [N, 'Ayakkabıların tabanı düz ve deri; balık kılçığı yok. Kırk bir numara, belki kırk iki. Basamağa basan bu ayak değil.', 'g4_taban'],
+    [N, 'Paltoda pahalı, ağır bir parfüm var, tütünle karışık. Basamağın üstündeki o hafif losyon kokusu değil.', 'g4_koku'],
+    [N, 'Tayfun senin baktığını fark ediyor. Çakmağını açıp kapatırken gülümsüyor; neye baktığını bilmeden.'],
+    [N, 'Basamağa basan adam bu değil. Ama bu adam, basan adamı tanıyor olabilir.']],
     next: 'd2c' },
 
   d2c: { set: 'yali', mood: 'gergin', on: ['tayfun', 'salih'],
@@ -146,22 +162,40 @@ export const bolum4 = { start: 'g4soguk',
     ['kerem', 'Bu sabah salonda birini gördüm sandım. Pencerenin önünde. Sonra yoktu. Uykusuzluk herhalde.', '!k3_tapu_dur'],
     [N, 'Bir kırmızı ışıkta duruyorsunuz. Kerem direksiyonu iki eliyle tutuyor.'],
     ['kerem', 'Babam emlakçıydı. İlk büyük satışını yapamadan öldü. Ceketi o yüzden bende.'],
-    ['kerem', 'Ben bu satışı yaparsam annem denizi görecek. Yapmazsam... Yapmazsam annem yine arka sokağı görecek.']],
+    ['kerem', 'Ben bu satışı yaparsam annem denizi görecek. Yapmazsam... Yapmazsam annem yine arka sokağı görecek.'],
+    [N, 'Telefonu çalıyor. Ekranda “Annem” yazıyor. Kerem açıp hoparlöre veriyor; kadın yanındaki arkadaşla konuşmak istiyor.']],
     ipucu: 'Kerem doğru olanı biliyor ama bedelini ödemekten korkuyor. Ona ne söylersen, o bedeli kimin ödeyeceği değişir.',
     choices: [
       { t: '“Annene başka bir yol buluruz. Yalan üstüne ev kurulmaz.”', to: 'd3d', set: 'kerem_yol', guven: { kerem: +1 } },
       { t: '“Sen kendi işine bak. Ben de kendi işime.”', to: 'd3d', set: 'kerem_is', guven: { kerem: -1 } },
-      { t: 'Bir şey deme. Camdan denize bak.', to: 'd3d', set: 'kerem_deniz' }] },
+      { t: 'Telefona eğil: “Merhaba teyze. Ben Kerem’in arkadaşıyım.”', to: 'd3d', set: 'g4_nazan' }] },
 
   d3d: { set: 'sokak', on: ['kerem'], lines: [
     ['kerem', 'Buluruz. Biz. Güzel kelime. Uzun zamandır kimse bana “biz” demedi.', 'kerem_yol'],
     ['kerem', 'Haklısın. Herkes kendi işine. Ben de öyle yapacağım.', 'kerem_is'],
-    [N, 'Denize bakıyorsun. Kerem de bakıyor. Işık yeşile dönünce ikiniz de fark etmiyorsunuz; arkadan korna çalıyor.', 'kerem_deniz'],
+    [N, 'Kadının sesi ince, nefesi kısa. “Kerem’e iyi bak” diyor. “Karanlıktan korkar, kimseye söylemez.” Kerem kulaklarına kadar kızarıyor.', 'g4_nazan'],
+    [N, 'Kadın “Seni bir gün yemeğe beklerim” diye kapatıyor. Işık yeşile dönmüş; arkadan korna çalıyor.', 'g4_nazan'],
     [N, 'Yalının önünde bir çilingir arabası duruyor. Usta mahzen kapısına parlak, yeni bir asma kilit takıyor.'],
     [N, 'Salih kenarda duruyor. Kilit kapandığında bir şey söylemiyor; yalnızca gözlerini kapatıyor.'],
+    [N, 'Çilingir kutusunu toplarken sana dönüp göz kırpıyor. Kilidin üç anahtarı varmış; Tayfun Bey iki tane saymış.'],
     [N, 'Anahtarın biri cebinde. Soğuk ve hafif.', 'k4_tayfun_al'],
     [N, 'Anahtarın biri cebinde. Bunu Tayfun’a kullanmayacaksın.', 'k4_tayfun_oyun'],
     [N, 'Anahtar sende değil. Tayfun’un cebinde.', 'k4_tayfun_ret']],
+    next: 'g4anahtar' },
+  // Eklenen sahne (komplikasyon): çilingirin üçüncü anahtarı.
+  g4anahtar: { set: 'yali', on: ['salih'], soru: 'Üçüncü anahtarı ne yapacaksın?', lines: [
+    [N, 'Çilingir üçüncü anahtarı avucuna bırakıp arabasına biniyor. Faturayı Tayfun Bey’e yollayacakmış.'],
+    [N, 'Anahtar yeni, keskin dişli. Tayfun’un bilmediği tek anahtar bu.'],
+    [N, 'Salih bahçe kapısında, sırtı sana dönük. Kilide değil, kayıkhaneye bakıyor.']],
+    ipucu: 'Bir anahtarın kimde olduğunu bilen kişi, kapının kime açılacağına karar verir.',
+    choices: [
+      { t: 'Anahtarı Salih’in avucuna koy.', to: 'g4anahtar2', set: 'g4_salih_anahtar' },
+      { t: 'Anahtarı çorabının içine sakla.', to: 'g4anahtar2', set: 'g4_yedek' }] },
+  g4anahtar2: { set: 'yali', on: ['salih'], lines: [
+    [N, 'Salih anahtarı tartıyor, cebine koymuyor. Kulübenin önündeki saksının altına gömüyor. “Tayfun Bey sayar” diyor. “Saksıyı saymaz.”', 'g4_salih_anahtar'],
+    [N, 'Anahtar çorabının içinde, bileğinin kemiğine değiyor. Yürürken her adımda orada olduğunu biliyorsun.', 'g4_yedek'],
+    [N, 'Akşam olurken mahzenin yeni kilidi güneşte parlıyor. Salih bir kere eliyle yokluyor, sonra kulübesine çekiliyor.'],
+    [N, 'Yokuşun başında siyah araba hâlâ duruyor. Motoru çalışıyor ama içinden kimse inmiyor.']],
     next: 'd4' },
 
   d4: { set: 'mahzen', mood: 'gece', bolum: 'Akşam', on: ['nermin'],
@@ -226,8 +260,17 @@ export const bolum4 = { start: 'g4soguk',
     ['feride', 'Nermin yaşıyor. Otuz yıl. Hâlâ inanamıyorum. Bugün pencereden ilk kez bir şey görmeden yalıya baktım.', 'k3_sir_feride'],
     ['feride', 'Sen bir şey saklıyorsun. Yüzünden okuyorum. Ama sormayacağım.', 'k3_sir_tut'],
     ['feride', 'Biri yaşıyor orada, değil mi? Sen bana söyledin, ben inanamadım.', 'k3_sir_cik'],
-    [N, 'Yemekten sonra Feride annesinin odasındaki sandığı açıyor. “Bunu sana göstereceğim” diyor. “Bir kutu var. Annem Çengelköy kutusu derdi.”']],
-    next: 'g4ara' },
+    [N, 'Yemekten sonra Feride annesinin odasındaki sandığa yürüyor. “Bunu sana göstereceğim” diyor. “Bir kutu var. Annem Çengelköy kutusu derdi.”']],
+    next: 'g4helva' },
+  // Eklenen sahne (gündelik komedi): tepsi bitmeden kalkılmaz.
+  g4helva: { set: 'kuzguncuk_oda', mood: 'gece', on: ['feride'], soru: 'İkinci tabağı yiyecek misin?', lines: [
+    [N, 'Sandığa gitmeden Feride dönüp tabağına ikinci bir kat helva koyuyor. Tepside hâlâ yarısı duruyor.'],
+    ['feride', 'Kural kural. Tepsi bitmeden kalkılmaz. Annem kapıyı kilitlerdi.'],
+    [N, 'Midende yer kalmadı. Feride kaşığı uzatmış, gözleri gülüyor.']],
+    ipucu: 'Bazı kurallar yalnızca bir evin içinde anlam taşır.',
+    choices: [
+      { t: 'Kaşığı al, bitir.', to: 'g4ara', set: 'g4_helva' },
+      { t: '“Yarına kalsın, Feride. Söz, gelip bitiririm.”', to: 'g4ara', set: 'g4_yarin' }] },
 
   // Mini oyun (ara): Feride'nin annesinin odası.
   g4ara: { set: 'kuzguncuk_oda', mood: 'gece', on: [], lines: [
@@ -264,7 +307,8 @@ export const bolum4 = { start: 'g4soguk',
     [N, 'Feride fotoğrafı sana uzatıyor. “Götür” diyor. “Ama geri getir.”', 'foto_nermin'],
     [N, 'Feride’nin eli soğuk. Elini çekmiyor; bir süre ikiniz de fotoğrafa bakıyorsunuz.', 'feride_el4'],
     [N, 'Kapı çalıyor. Kerem, elinde bir kutu tatlıyla. Feride’yi görünce duraksıyor.'],
-    ['kerem', 'Annem yolladı. Bir şey getirmeden kapıya gitme der. İrmik helvası.']],
+    ['kerem', 'Annem yolladı. Bir şey getirmeden kapıya gitme der. İrmik helvası.'],
+    [N, 'Kerem bir paket daha çıkarıyor, senin adın yazılı. “Telefonda konuştunuz ya” diyor. “Annem sana ayrı yaptı.”', 'g4_nazan']],
     next: 'd8c' },
 
   d8c: { set: 'kuzguncuk_oda', mood: 'gece', on: ['feride', 'kerem'],
@@ -272,6 +316,8 @@ export const bolum4 = { start: 'g4soguk',
     lines: [
     [N, 'Kerem’in kutusundaki helva masadaki tepsiyle aynı. Aynı biçim, üstünde aynı tarçın çizgileri.'],
     ['feride', 'Bunu annen nereden öğrendi?'],
+    [N, 'İkinci tabağı zor bitirmiştin. Kutuya bakınca midene bir sızı giriyor; Feride gülmemek için dudağını ısırıyor.', 'g4_helva'],
+    [N, 'Yarına bıraktığın tepsi masada duruyor. Şimdi yanında bir kutu daha var.', 'g4_yarin'],
     ['kerem', 'Gençliğinde Çengelköy’de bir komşusundan. Bir fırtına gecesi öğretmiş. Annem hep öyle anlatır.'],
     [N, 'Feride bir şey diyecek, demiyor. Tatlı kutusunu Kerem’in elinden alıp kendi tepsisinin yanına koyuyor. İkisi yan yana, aynı.'],
     ['feride', 'Annenin adı ne?'],

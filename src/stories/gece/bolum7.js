@@ -112,6 +112,38 @@ export const bolum7 = { start: 'g7soguk',
     ['nermin', 'Halam yedi gün burada kaldı, ben otuz yıl. Ona bir hafta yetmiş, bana yetmedi.'],
     ['feride', 'Annem çıktı ama hiç çıkmadı. Her on dört kasım pencerede saydı. Sen içeride saydın, o dışarıda.'],
     [N, 'Sahanlıktan çıkarken Nermin duvardaki yedi çentiğe elini koyuyor. Sonra iskele tahtasına basıp hiç durmadan yürüyor.']],
+    next: 'g7hali' },
+  // Eklenen sahne (gizem): Leman'ın yarım halısı.
+  g7hali: { set: 'mahzen', mood: 'gece', on: [], soru: 'Yarım halıyı ne yapacaksın?', lines: [
+    [N, 'Odadan en son sen çıkıyorsun. Kapıyı çekerken tezgâhtaki yarım halı gözüne takılıyor.'],
+    [N, 'İki basamaklı merdivenin üstünde, üçüncü basamağın yeri boş bırakılmış. Çözgü ipleri gergin; biri tamamlasın diye beklemiş gibi.'],
+    [N, 'Halının alt köşesinde, düğümlerin arasında bir harf seçiliyor: L. Yanında daha küçük bir harf daha: F.'],
+    [N, 'Tahtanın öbür ucundan Feride sesleniyor: “Geliyor musun?”']],
+    ipucu: 'Elli beş yıl bekleyen bir iş bir gün daha bekleyebilir. Ya da beklemez.',
+    choices: [
+      { t: 'Halıyı tezgâhtan dikkatle çöz, koluna al.', to: 'g7hali2', set: 'g7_hali' },
+      { t: 'Dokunma. Kapıyı kapat, oda olduğu gibi kalsın.', to: 'g7hali2', set: 'g7_birak' }] },
+  g7hali2: { set: 'iskele', on: ['feride', 'nermin'], lines: [
+    [N, 'Kayıkhanede halıyı açınca Feride köşedeki küçük harfi görüyor. F. Elini ağzına götürüyor; o yıl daha doğmamıştı bile.', 'g7_hali'],
+    ['nermin', 'Halam buraya sonra da gelmiş, defterin son sayfası gibi. Kızının harfini sonradan dokumuş. Üçüncü basamağı ona bırakmış.', 'g7_hali'],
+    [N, 'Kapıyı kapatıyorsun. Anahtar iki kere dönüyor. Arkada bir yarım halı, bir yarım merdiven kalıyor.', 'g7_birak'],
+    ['nermin', 'İyi yaptın. Bazı işler yerinde bitmeli. Bir gün ben inip bitiririm.', 'g7_birak']],
+    next: 'g7kahvalti' },
+  // Eklenen sahne (gündelik): otuz yıl sonra ilk yumurta.
+  g7kahvalti: { set: 'yali', bolum: 'Kahvaltı', on: ['nermin', 'feride'], soru: 'Nermin’e ne pişireceksin?', lines: [
+    [N, 'Yalının mutfağında üçünüz. Feride dolabı açıyor: yumurta, domates, biber, bir de Salih’in tenceresi.'],
+    ['nermin', 'Otuz yıldır tepsiden ne gelirse onu yedim. Mercimek, ekmek, bazen bir elma. Hiç seçmedim.'],
+    [N, 'Nermin mutfak masasına oturuyor. Çatalı eline alıp bakıyor, sonra bırakıyor. Pencereden giren gün ışığına gözlerini kısıyor.'],
+    [N, 'Feride kalkıp perdeyi yarıya kadar çekiyor. Hiçbir şey sormadan.']],
+    ipucu: 'Otuz yıl hep aynı tepsi. Bugün bir şey değişebilir, ya da hiç değişmemesi iyi gelebilir.',
+    choices: [
+      { t: 'Menemen yap. Bol domatesli.', to: 'g7kahvalti2', set: 'g7_menemen' },
+      { t: 'Salih’in çorbasını ısıt, tepsiye koy.', to: 'g7kahvalti2', set: 'g7_corba' }] },
+  g7kahvalti2: { set: 'yali', on: ['nermin', 'feride'], lines: [
+    [N, 'Nermin ilk lokmayı ağzında uzun uzun tutuyor. Gözleri doluyor. “Yumurta” diyor. “Unutmuşum.”', 'g7_menemen'],
+    [N, 'Feride ekmeği tavaya batırıp Nermin’e uzatıyor. Nermin bir an duraksıyor, sonra alıyor. Bir kere de kendisi batırıyor.', 'g7_menemen'],
+    [N, 'Nermin tepsiyi görünce gülümsüyor. Masada değil, tepsinin üstünde yiyor; eski alışkanlık.', 'g7_corba'],
+    ['nermin', 'Salih’in çorbası. Hastanede olsa da evde. İyi geldi.', 'g7_corba']],
     next: 'g3d' },
 
   g3d: { set: 'bahce', bolum: 'Sabah', on: [], lines: [
@@ -196,6 +228,24 @@ export const bolum7 = { start: 'g7soguk',
     ['orhan', 'Ah, siz! Kuzguncuk’un tokmaklarını arşivliyorum. Bir kitap hazırlıyorum.'],
     [N, 'Cipinin bagajı açık. İçinde katlanmış, lacivert bir yağmurluk var; hâlâ ıslak.'],
     [N, 'Ayakkabıları yine lacivert güverte ayakkabıları. Ökçenin önünde küçük bir çentik görüyor musun, emin değilsin.']],
+    next: 'g7borc' },
+  // Eklenen sahne (yan karakter): Sevim Hanım'ın veresiye borcu.
+  g7borc: { set: 'kuzguncuk', mood: 'kuzguncuk', on: [], soru: 'Hayri’nin defterindeki borcu ne yapacaksın?', lines: [
+    [N, 'Orhan gidince Hayri bakkalın kapısından sesleniyor. Elinde veresiye defteri.'],
+    [N, 'Sevim Hanım’ın son lavantası on dokuz yıl önce alınmış, parası hiç ödenmemiş. Ertesi hafta ölmüş. Hayri sayfayı yırtmaya kıyamamış.'],
+    [N, 'Feride’ye söylemek istememiş; utanır diye. Ama defter eskidi, sayfa dökülüyor.'],
+    [N, 'Hayri gözlüğünü alnına itip sana bakıyor. Bir yabancıya bu kadarını anlattığına kendi de şaşırmış.']],
+    ipucu: 'Küçük bir borç bazen büyük bir imzayı saklar.',
+    choices: [
+      { t: 'Cüzdanını çıkar: “Ben kapatayım.”', to: 'g7borc2', set: 'g7_borc' },
+      { t: '“Feride’ye kendiniz söyleyin. Annesinin borcu.”', to: 'g7borc2', set: 'g7_soyle' }] },
+  g7borc2: { set: 'kuzguncuk', mood: 'kuzguncuk', on: [], lines: [
+    [N, 'Hayri parayı almıyor ama sayfayı yırtıp sana veriyor. Satırın sonunda Sevim Hanım’ın imzası var.', 'g7_borc'],
+    [N, 'İmza bir L ile başlamış; sonra L’nin üstüne bastırılarak bir S çizilmiş. Elli yıllık bir el, son bir kere şaşırmış.', 'g7_borc'],
+    [N, 'Hayri defteri kapatıp başını sallıyor. “Söylerim” diyor. “Lavantayla birlikte söylerim. Sevim Hanım öyle severdi.”', 'g7_soyle'],
+    [N, 'Defterin kenarından sararmış bir sayfa ucu görünüyor. Altındaki imzanın ilk harfi bir L’ye benziyor; üstü bastırılarak düzeltilmiş.', 'g7_soyle'],
+    [N, 'Yokuşun başında akşam ezanı okunuyor. Yalıya dönmen lazım; Feride ile Nermin salonda yapayalnız.'],
+    [N, 'Yokuşun dibinde Orhan’ın cipi hâlâ duruyor. Motoru çalışıyor, farları sönük, içinde kimse yok gibi.']],
     next: 'g6' },
 
   // Mini oyun (kanıt): kızların sesinin çıktığı yer.
@@ -240,10 +290,26 @@ export const bolum7 = { start: 'g7soguk',
     ['feride', 'Polisi arayacağım. Bu sefer biri bir şey yapsın.']],
     ipucu: 'Polis gelirse Feride’nin evine bakar. Sonra yalıya da bakar. Mahzene de.',
     choices: [
-      { t: '“Ara. Ben de yanındayım.”', to: 'g8b', set: 'k7_polis_git', guven: { feride: +1, nermin: -1 },
+      { t: '“Ara. Ben de yanındayım.”', to: 'g7komsu', set: 'k7_polis_git', guven: { feride: +1, nermin: -1 },
         buyuk: 'Feride’yle polise gittin.' },
-      { t: '“Arama. Polis gelirse mahzene de iner. Nermin’i bulurlar.”', to: 'g8b', set: 'k7_polis_gitme', guven: { feride: -1, nermin: +1, saklama: +1 },
+      { t: '“Arama. Polis gelirse mahzene de iner. Nermin’i bulurlar.”', to: 'g7komsu', set: 'k7_polis_gitme', guven: { feride: -1, nermin: +1, saklama: +1 },
         buyuk: 'Feride’yi polisi aramaktan vazgeçirdin.' }] },
+  // Eklenen sahne (tanık): üst kattaki komşu.
+  g7komsu: { set: 'kuzguncuk_oda', mood: 'gergin', on: ['feride'], soru: 'Komşuyu dinleyecek misin?', lines: [
+    [N, 'Kapıda Feride’yi arayan komşu beliriyor: üst katta oturan yaşlı bir terzi, elinde mezura, ayağında terlik.'],
+    [N, 'Akşamüstü bir adam görmüş. Kapının önünde eğilmiş, ayakkabısını bağlıyormuş gibi yapmış. Sırtında lacivert bir yağmurluk.'],
+    [N, 'Terzi konuşmak istiyor; sesi titriyor. Feride ise yerdeki kâğıtları toplamaya çoktan başlamış, elleri bir an bile durmuyor.']],
+    ipucu: 'Bir tanık bir şey görür. Bir arkadaş ise ne gördüğünü taşır.',
+    choices: [
+      { t: 'Terziyi içeri al: “Ne gördünüz, her şeyi anlatın.”', to: 'g7komsu2', set: 'g7_terzi' },
+      { t: 'Feride’nin yanına diz çök, kâğıtları birlikte topla.', to: 'g7komsu2', set: 'g7_kagit' }] },
+  g7komsu2: { set: 'kuzguncuk_oda', mood: 'gergin', on: ['feride'], lines: [
+    [N, 'Terzi mezurasını parmağına dolayıp anlatıyor: uzun boylu, keten gömlekli. Kulağında bir şey varmış, kalem gibi.', 'g7_terzi'],
+    [N, 'Bir de giderken kaldırıma bir şey düşürmüş. Terzi önlüğünün cebinden çıkarıp veriyor: üstünde TERAS yazan küçük bir anahtarlık. Mavi bir yelken.', 'g7_terzi'],
+    [N, 'Kâğıtları yerden toplayıp sıraya koyuyorsun. Faturalar, eski çeviri müsveddeleri, bir de Feride’nin çocukken çizdiği bir piyano resmi.', 'g7_kagit'],
+    ['feride', 'Bunu almamışlar. Annem saklamış. Benim çizdiğim piyanoyu.', 'g7_kagit'],
+    [N, 'Feride resmi katlayıp göğsüne bastırıyor. Ellerinin titremesi ilk kez biraz duruyor.', 'g7_kagit']],
+    next: 'g8b' },
 
   g8b: { set: 'kuzguncuk_oda', mood: 'gergin', on: ['feride'], son: true, lines: [
     [N, 'Bir saat sonra iki polis Feride’nin evinde. Tutanak tutuyorlar, kilide bakıyorlar. Biri pencereden yalıya göz atıyor.', 'k7_polis_git'],

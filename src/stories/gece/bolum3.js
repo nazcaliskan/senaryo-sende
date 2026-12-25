@@ -57,19 +57,36 @@ export const bolum3 = { start: 'g3soguk',
     [N, 'Hepsi aynı gün, aynı hesaba aktarılmış: Nermin Sabuncuzade adına, 1995’te açılmış bir hesap.'],
     [N, 'Gönderenin adı her seferinde aynı: Hamdi Halı, Kapalıçarşı.'],
     [N, 'Salih kayıp bir kıza otuz yıldır para yatırıyor. Feride’nin halısının parası.']],
-    next: 'c1d' },
+    next: 'g3vapur' },
 
   c1b: { set: 'sokak', on: [], lines: [
     [N, 'Zarfı memura uzatıyorsun. Memur cüzdanı açıp hesabı yazıyor, gözünü bile kaldırmıyor.'],
     [N, 'Ekranı bir an sana dönük kalıyor. Hesabın sahibi: Nermin Sabuncuzade.'],
     [N, 'Bakmadan yatıracaktın. Ama bazı şeyler insanın gözüne kendiliğinden giriyor.']],
-    next: 'c1d' },
+    next: 'g3vapur' },
 
   c1c: { set: 'sokak', on: ['kerem'], lines: [
     [N, 'Kerem’le iskele meydanında buluşuyorsun. Cüzdanı açınca yüzü değişiyor.'],
     ['kerem', 'Nermin Sabuncuzade adına hesap. Otuz yıl. Kayıp bir kıza para yatırılmaz ki. Ölüye de yatırılmaz.'],
     ['kerem', 'Ya bu adam deli, ya da kız... Neyse. Ben bunu görmedim.'],
     [N, 'Ama gördü. Gözlerini cüzdandan alamıyor.']],
+    next: 'g3vapur' },
+  // Eklenen sahne (gündelik): Üsküdar iskelesinde kedi sepeti.
+  g3vapur: { set: 'sokak', on: [], soru: 'Kedi sepetini ne yapacaksın?', lines: [
+    [N, 'Dönüşte Üsküdar iskelesinde, elinde iki simit, motoru bekliyorsun. Salih iki tane demişti.'],
+    [N, 'Yaşlı bir kadın kedi sepetini kucağına tutuşturuyor. Bilet almaya gidiyor, “Bir dakika” diyor.'],
+    [N, 'Sepetin içinden turuncu bir kedi sana bakıp homurdanıyor. Motor iskeleye yanaşıyor, kadın gişe kuyruğunda hâlâ üçüncü sırada.'],
+    [N, 'Bir sonraki motor kırk dakika sonra.']],
+    ipucu: 'Bir dakika bazen bir dakika değildir.',
+    choices: [
+      { t: 'Kediyle bekle. Motor gitsin.', to: 'g3vapur2', set: 'g3_kedi' },
+      { t: 'Sepeti yanındaki adama ver, motora koş.', to: 'g3vapur2', set: 'g3_kostu' }] },
+  g3vapur2: { set: 'iskele', on: ['salih'], lines: [
+    [N, 'Kadın döndüğünde motor çoktan gitmiş. Sana bir simit daha alıyor, teşekkür olsun diye. Artık üç simitin var.', 'g3_kedi'],
+    [N, 'Kırk dakika geç dönüyorsun. Salih iskelede oturmuş, saatine bakmıyor. Üç simidi görünce bir tanesini alıp ikiye bölüyor.', 'g3_kedi'],
+    ['salih', 'Üçüncüsü onun. Akşam tepsiye koyarız.', 'g3_kedi'],
+    [N, 'Motorun kapısı kapanırken arkana bakıyorsun. Adam sepeti iki eliyle tutmuş, kedi ona tıslıyor, kadın kuyruktan bağırıyor.', 'g3_kostu'],
+    [N, 'Erken dönüyorsun. Salih simitleri alıp birini sana veriyor, birini cebine koyuyor. “Aşağıya” diyor.', 'g3_kostu']],
     next: 'c1d' },
 
   c1d: { set: 'iskele', bolum: 'Çarşamba', on: ['salih'],
@@ -196,6 +213,21 @@ export const bolum3 = { start: 'g3soguk',
     [N, 'Kapıyı arkandan kapatırken sürgünün yerine oturduğunu duyuyorsun. Nermin bir şey söylemedi; sen de söylemedin.', 'kapiyi_kapadi'],
     [N, 'Merdivende, üçüncü basamağın önünde duruyorsun. Aşağıda tezgâh yeniden çalışmaya başlıyor.'],
     [N, 'Yukarı çıktığında salonun penceresinden yan eve bakıyorsun. Feride’nin penceresinde fener iki kere yanıp sönüyor.']],
+    next: 'g3tebesir' },
+  // Eklenen sahne (gizem): bahçe duvarında mavi tebeşir.
+  g3tebesir: { set: 'bahce', mood: 'gece', on: [], soru: 'Duvardaki işareti ne yapacaksın?', lines: [
+    [N, 'Feride’nin işaretine bakmak için bahçeye çıkıyorsun. Kayıkhanenin duvarında, diz hizasında, yeni bir şey var.'],
+    [N, 'Mavi tebeşirle çizilmiş küçük bir daire. Yanında bir sayı: 3,20. Bir mimar ölçüsü gibi.'],
+    [N, 'Tebeşir tozu hâlâ duvarın dibinde. Birkaç saat önce çizilmiş.'],
+    [N, 'Bu akşam yalıya kimse gelmedi. Kayıkhanenin kapısı da kilitliydi.']],
+    ipucu: 'Bir işaret, bırakanın geri döneceği yeri gösterir.',
+    choices: [
+      { t: 'Avucunla sil.', to: 'g3tebesir2', set: 'g3_sildi' },
+      { t: 'Telefonla fotoğrafını çek, olduğu gibi bırak.', to: 'g3tebesir2', set: 'g3_foto' }] },
+  g3tebesir2: { set: 'bahce', mood: 'gece', on: [], lines: [
+    [N, 'Daire avucunun altında dağılıyor. Elin maviye boyanıyor. Sabah Salih elini görse soracak.', 'g3_sildi'],
+    [N, 'Flaş patlıyor. Fotoğrafta daire, sayı ve duvarın dibinde bir ayakkabı ucunun izi çıkıyor. Büyük bir erkek ayakkabısı.', 'g3_foto'],
+    [N, 'Kayıkhanenin içinden su sesi geliyor. Kayık değil; bir şey suyu hafifçe itiyor.']],
     next: 'c6' },
 
   c6: { set: 'kuzguncuk_oda', bolum: 'Cuma', on: ['feride'],
@@ -254,8 +286,23 @@ export const bolum3 = { start: 'g3soguk',
         { t: 'Güzel bir ev mi?', y: 0, cevap: [['kerem', 'deniz görüyor. o kadar']] }] }],
       sonucMetni: { iyi: 'Kerem bir deniz fotoğrafı gönderiyor. Arka planda bir kadın eli perdeyi tutuyor.', orta: 'Kerem “yarın görüşürüz” yazıyor.', kotu: 'Kerem çevrimdışı.' } },
     choices: [
-      { t: 'Kerem’le yazıştın.', to: 'c7', sonuc: 'iyi', set: 'kerem_yazisti', guven: { kerem: +1 } },
-      { t: 'Telefonu bıraktın.', to: 'c7', set: 'kerem_birakti' }] },
+      { t: 'Kerem’le yazıştın.', to: 'g3ceviri', sonuc: 'iyi', set: 'kerem_yazisti', guven: { kerem: +1 } },
+      { t: 'Telefonu bıraktın.', to: 'g3ceviri', set: 'kerem_birakti' }] },
+  // Eklenen sahne (yan karakter): Feride'nin çevirisi.
+  g3ceviri: { set: 'kuzguncuk_oda', on: ['feride'], soru: 'Feride’ye hangi kelimeyi söyleyeceksin?', lines: [
+    [N, 'Akşamüstü Feride kapısında seni çağırıyor. Masada çevirisi, yanında soğumuş üç fincan.'],
+    ['feride', 'Yarın teslim. Bir kelimede takıldım, iki gündür. İngilizcesi “home”.'],
+    ['feride', '“Ev” desem soğuk. “Yuva” desem fazla. Kitaptaki kadın otuz yıl sonra eski evine dönüyor. Sen ne derdin?'],
+    [N, 'Feride kalemini çiğniyor. Gözü pencereden yalının mahzen penceresine kayıyor.']],
+    ipucu: 'Bir çevirmene söylediğin kelime, onun neye baktığını da gösterir.',
+    choices: [
+      { t: '“Ev. Sade. Okuyan gerisini kendisi koyar.”', to: 'g3ceviri2', set: 'g3_ev' },
+      { t: '“Yuva. Otuz yıl sonra dönüyorsa yuvadır.”', to: 'g3ceviri2', set: 'g3_yuva' }] },
+  g3ceviri2: { set: 'kuzguncuk_oda', on: ['feride'], lines: [
+    [N, 'Feride kelimeyi yazıyor, bakıyor, silmiyor. “Ev” diyor. “Annem de öyle derdi. Yuva kuşlarındır.”', 'g3_ev'],
+    [N, 'Feride kelimeyi yazıyor. Kalemi bir an kâğıtta kalıyor. “Yuva” diyor, yalıya bakarak. Sesi titriyor.', 'g3_yuva'],
+    ['feride', 'İki gündür bulamadığımı sen bir dakikada buldun. Kahve borcum olsun.']],
+    next: 'c7' },
 
   c7: { set: 'bahce', mood: 'gece', bolum: 'Cumartesi gecesi', on: ['nermin'],
     lines: [

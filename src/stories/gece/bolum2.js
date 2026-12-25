@@ -328,6 +328,24 @@ export const bolum2 = { start: 'g2soguk',
     [N, 'Tepside katlanmış bir not da dönmüş. Kâğıt boş; yalnızca köşesine küçük bir soru işareti çizilmiş.', 'k2_cevap_bos'],
     ['salih', 'Tepsime karışıyorsun.'],
     [N, 'Kızgın değil. Tepsiyi yıkarken ıslık çalıyor; Feride’nin öğlen çaldığı şarkı bu. Son notada ıslığı kesiliyor.']],
+    next: 'g2corba' },
+  // Eklenen sahne (gündelik): Salih'in çorbası.
+  g2corba: { set: 'bahce', mood: 'gece', on: ['salih'], soru: 'Salih’e çorbayı nasıl bulduğunu söyleyecek misin?', lines: [
+    [N, 'Salih kulübenin önüne bir tabure daha çekiyor. Önüne bir tas mercimek koyuyor; tepsiye giden tencereden.'],
+    ['salih', 'İç. Bekçi aç kalmaz. Soğumadan.'],
+    [N, 'Kulübenin içinde radyo cızırdıyor; spiker deniz durumunu okuyor. Salih sesini kısmıyor, dinlemiyor da.'],
+    [N, 'İlk kaşıkta dilin yanıyor; tuz. Çorbanın yarısı tuz. Salih kendi tasından içiyor, yüzü kıpırdamıyor.'],
+    ['salih', 'Nasıl?']],
+    ipucu: 'Otuz yıldır aynı çorba aynı tepsiyle aşağı iniyor.',
+    choices: [
+      { t: '“Tuzlu, usta. Çok tuzlu.”', to: 'g2corba2', set: 'g2_tuz' },
+      { t: '“Eline sağlık.” Tası bitir.', to: 'g2corba2', set: 'g2_eline' }] },
+  g2corba2: { set: 'bahce', mood: 'gece', on: ['salih'], lines: [
+    [N, 'Salih kaşığını tasa bırakıyor. Bir süre sana bakıyor, sonra kendi tasına.', 'g2_tuz'],
+    ['salih', 'Otuz yıldır kimse söylemedi. Aşağıdaki de söylemedi. Hep bitirip yolladı.', 'g2_tuz'],
+    [N, 'Kalkıp tencereye bir bardak su ekliyor. “Yarın az koyarım” diyor, kendi kendine. “Ona da.”', 'g2_tuz'],
+    [N, 'Tası bitiriyorsun. Salih memnun, bir kepçe daha koyuyor. Gözlerin sulanıyor.', 'g2_eline'],
+    ['salih', 'Aşağıdaki de hep böyle bitirir. Tası boş döner. Otuz yıldır bir kere bile dolu dönmedi.', 'g2_eline']],
     next: 'b7' },
 
   // Mini oyun (ara): arka duvarın önünde.
@@ -343,8 +361,19 @@ export const bolum2 = { start: 'g2soguk',
         { yer: 'mum', ad: 'Mum', bos: true, t: 'Mumun alevi duvara doğru eğiliyor. Bir şey biliyor ama söylemiyor.' }],
       sonucMetni: { tamam: 'Harçsız taşlar, duvara giren izler. Bu duvar bir kapı.', eksik: 'Mum sönmek üzere. Duvarın önünde bekliyorsun.' } },
     choices: [
-      { t: 'Duvarın kapı olduğunu anladın.', to: 'b8', sonuc: 'tamam', set: 'duvar_kapi', adim: 'g2_ses.duvar' },
-      { t: 'Duvarın önüne oturdun.', to: 'b8', set: 'duvar_bekle' }] },
+      { t: 'Duvarın kapı olduğunu anladın.', to: 'g2izmarit', sonuc: 'tamam', set: 'duvar_kapi', adim: 'g2_ses.duvar' },
+      { t: 'Duvarın önüne oturdun.', to: 'g2izmarit', set: 'duvar_bekle' }] },
+  // Eklenen sahne (gizem): merdivende yabancı bir izmarit.
+  g2izmarit: { set: 'mahzen', mood: 'gece', on: [], soru: 'İzmariti ne yapacaksın?', lines: [
+    [N, 'Mumu yeniden yakmak için merdivene dönüyorsun. Dördüncü basamakta bir sigara izmariti var; altın yaldızlı filtreli, yeni söndürülmüş.'],
+    [N, 'Filtrenin üstünde küçük, altın harflerle yabancı bir marka yazıyor. Bu sahilde böyle sigara satan bakkal yok.'],
+    [N, 'Salih sigara içmez. Kerem de hiç içmez. Bu akşam yalıda başka kimse yoktu.'],
+    [N, 'Üçüncü basamağın tozunda iz yok. Biri buraya kadar inmiş ve üçüncüyü bilerek atlamış.'],
+    [N, 'Saat gece yarısına beş var. Duvarın ardı sessiz.']],
+    ipucu: 'Bir iz alınırsa delil olur. Bırakılırsa bırakan geri gelir.',
+    choices: [
+      { t: 'İzmariti bir peçeteye sar, cebine koy.', to: 'b8', set: 'g2_izmarit' },
+      { t: 'Dokunma. Mumu söndür, duvarın önüne dön.', to: 'b8', set: 'g2_karanlik' }] },
 
   b8: { set: 'mahzen', mood: 'gece', on: [], soru: 'Duvarın ardındaki sese ne yapacaksın?', lines: [
     [N, 'Gece yarısı. Avucun harçsız taşların üstünde.', 'duvar_kapi'],
@@ -365,6 +394,8 @@ export const bolum2 = { start: 'g2soguk',
     [N, 'Adını fısıldıyorsun. Öbür yanda biri adını tekrarlıyor, tadına bakar gibi.', 'adini_soyledi'],
     [N, 'Nefesini tutuyorsun. Öbür yanda da biri tutuyor. Uzun bir süre ikiniz de nefes almıyorsunuz.', 'bekledi'],
     ['ses', 'Salih yaşlandı. Sesinden anlıyorum. Merdivende artık dinleniyor.'],
+    [N, 'Cebindeki peçetede izmaritin kokusu var. Duvarın öbür yanındaki nefes bir an hızlanıyor; o da kokuyu almış.', 'g2_izmarit'],
+    [N, 'Karanlıkta merdivenden bir şey duyuyorsun: dördüncü basamağın gıcırtısı. Sonra hiçbir şey.', 'g2_karanlik'],
     ['ses', 'Yan evde hâlâ ışık yanıyor mu? Gece yarısı?']],
     ipucu: 'Duvarın ardındaki kişi dışarıyı otuz yıldır yalnızca sesinden tanıyor.',
     choices: [

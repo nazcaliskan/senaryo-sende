@@ -116,6 +116,23 @@ export const bolum6 = { start: 'g6soguk',
     ['nermin', 'Benim için. Otuz yıldır benim için. Götür bunu ona. Bir şey deme, yalnızca götür.', 'nermine_tam'],
     [N, 'Sürgünün kapanma sesini duyuyorsun. Sonra ikinci bir ses: Nermin tezgâhı kapının önüne çekiyor.', 'nermine_kilit'],
     [N, 'Kayıkhaneden çıkarken havuza bakıyorsun. Izgaranın kenarında bir hilti ucu kalmış, ucu mavi tozlu.']],
+    next: 'g6isci' },
+  // Eklenen sahne (yan karakter): geri dönen genç işçi.
+  g6isci: { set: 'bahce', on: [], soru: 'İşçiye ne yapacaksın?', lines: [
+    [N, 'Bahçe kapısında işçilerden biri, en genci, geri dönmüş. Telefonunu havuzun kenarında unutmuş.'],
+    [N, 'Elleri titriyor. Bugünkü yevmiyeyi alamayacakmış; Orhan Bey iş bitmeden para vermezmiş.'],
+    [N, 'Salih’in yığıldığı yere bakıyor, sonra sana. Bir şey söylemek istiyor gibi.'],
+    [N, 'Elindeki telefonun ekranı yanıp sönüyor. Arayanın adı “Patron”; genç ekrana bakıyor ama açmıyor.']],
+    ipucu: 'Korkan biri, ona su veren birine çok şey söyler.',
+    choices: [
+      { t: 'Bir bardak su ver: “Otur biraz. Orhan Bey ne dedi size?”', to: 'g6isci2', set: 'g6_isci_soru' },
+      { t: '“Telefonunu al ve git. Bir daha bu bahçeye girme.”', to: 'g6isci2', set: 'g6_isci_git' }] },
+  g6isci2: { set: 'bahce', on: [], lines: [
+    [N, 'Genç suyu bir dikişte içiyor. Orhan Bey parayı elden vermiş, kâğıtsız. Bir de tembih etmiş: Tayfun Bey sorarsa “zemin etüdü” diyecekler.', 'g6_isci_soru'],
+    [N, '“Aşağıda kuru bir oda var” demiş Orhan Bey. “Bir kâğıt çıkacak. Kâğıdı bana verin, başka bir şeye dokunmayın.”', 'g6_isci_soru'],
+    [N, 'Genç başını sallayıp telefonunu alıyor. Kapıda dönüp bir kere daha havuza bakıyor, sonra koşar adım yokuştan iniyor.', 'g6_isci_git'],
+    [N, 'Arkasından bakarken bir şeyi soramadığını fark ediyorsun. Ama artık yokuşun dibinde.', 'g6_isci_git'],
+    [N, 'Hastaneye giden taksi kapıda bekliyor. Şoför kornaya ikinci kez basıyor; Salih’in ambulansı çoktan yokuşu dönmüş.']],
     next: 'f3' },
 
   f3: { set: 'hastane', mood: 'hastane', bolum: 'Hastane', on: ['salih'],
@@ -160,6 +177,25 @@ export const bolum6 = { start: 'g6soguk',
     [N, 'Tayfun bir an kımıldamıyor. Sonra krizantemleri kapının yanındaki çöp kutusuna bırakıp çıkıyor.', 'k6_tayfun_kov'],
     ['salih', 'Sarı krizantem cenazeye götürülür. Bilir bunu. Bile bile getirdi.', 'k6_tayfun_kov'],
     [N, 'Kapı kapanınca Salih yüzünü duvara çeviriyor.']],
+    next: 'g6balikci' },
+  // Eklenen sahne (gündelik ve gizem): yan yataktaki balıkçı.
+  g6balikci: { set: 'hastane', mood: 'hastane', on: ['salih'], soru: 'Yan yataktaki adamı dinleyecek misin?', lines: [
+    [N, 'Yan yataktaki yaşlı adam perdeyi aralıyor. Çengelköylü bir balıkçı; kırk yıldır aynı kıyıda ağ atmış.'],
+    [N, 'Konuşmadan duramıyor. Sabuncuzade yalısını duyunca gözleri parlıyor: o evin her kuşakta bir kızını denize verdiğini herkes bilirmiş.'],
+    [N, 'Komodinin üstünde torununun getirdiği bir kutu lokum var. Hikâyeye başlamadan önce bir tane sana uzatıyor.'],
+    [N, 'Salih gözlerini açmadan iç çekiyor. Uyumak istiyor.']],
+    ipucu: 'Bir masal bazen yanlış anlatılmış bir tanıklıktır.',
+    choices: [
+      { t: '“Anlatın. Siz ne gördünüz?”', to: 'g6balikci2', set: 'g6_balikci' },
+      { t: '“Amca, Salih Usta uyusun biraz.”', to: 'g6balikci2', set: 'g6_sus' }] },
+  g6balikci2: { set: 'hastane', mood: 'hastane', on: ['salih'], lines: [
+    [N, 'Balıkçı sesini alçaltıyor. Yetmişlerin başında bir kasım gecesi, ışıksız bir kayık görmüş. Kürekte bıyıklı bir adam, burnunda bir kız.', 'g6_balikci'],
+    [N, 'Kız denize düşmemiş. Çengelköy’de, iskelenin dibinde kayıktan inmiş; adam kayığı geri çevirmiş. Kimse ona inanmamış.', 'g6_balikci'],
+    [N, 'Kızın elinde bir şey varmış, kırmızı bir şey. Kurdele mi, ip mi, bilmiyor. Bileğine sarılıymış.', 'g6_balikci'],
+    [N, 'Salih’in gözleri açık. Tavana bakıyor. “Babam” diyor, yalnızca dudaklarıyla.', 'g6_balikci'],
+    [N, 'Balıkçı alınmış gibi perdeyi çekiyor. Biraz sonra perdenin arkasından horultusu geliyor.', 'g6_sus'],
+    [N, 'Salih gözünü açmadan elini yorganın üstünde bir kere kaldırıp indiriyor. Teşekkür bu.', 'g6_sus'],
+    [N, 'Lokum hâlâ avucunda. Balıkçının hikâyesi perdenin öbür yanında, yarım kaldı.', 'g6_sus']],
     next: 'f3d' },
 
   f3d: { set: 'hastane', mood: 'safak', bolum: 'Otopark', on: ['tayfun'],
@@ -218,6 +254,25 @@ export const bolum6 = { start: 'g6soguk',
     [N, 'Akşam karanlığı bahçeye iniyor. Feride ayağa kalkıp hırkasını düzeltiyor.'],
     ['feride', 'Tepsiyi bu gece kim indirecek?'],
     [N, 'Cebindeki reçeteyi düşünüyorsun. Büyük harfler. NERMİN. İYİYİM. BASMA.']],
+    next: 'g6mesaj2' },
+  // Eklenen sahne (4. bölümün kararı): Tayfun mahzenin anahtarını istiyor.
+  g6mesaj2: { set: 'hastane', mood: 'gece', on: [], soru: 'Tayfun’a ne yazacaksın?', lines: [
+    [N, 'Taksiye binerken telefonun titriyor. Tayfun Sabuncuzade.'],
+    [N, '“Zarfımı aldınız. Bu gece mahzene inmeyin. Kilidin anahtarını kapının önündeki saksının altına bırakın. Orhan Bey bakacak.”', 'k4_tayfun_al'],
+    [N, '“Zarfımı aldınız. Bu gece mahzene inmeyin. Kilidin anahtarını kapının önündeki saksının altına bırakın. Orhan Bey bakacak.”', 'k4_tayfun_oyun'],
+    [N, '“Zarfımı almadınız, biliyorum. Yine de rica ediyorum: bu gece mahzene inmeyin. Orhan Bey bakacak.”', 'k4_tayfun_ret'],
+    [N, 'Orhan bu gece mahzene inmek istiyor. Salih hastanede. Nermin aşağıda yalnız, sürgüsünün arkasında.']],
+    ipucu: 'Bir yalan bu gece kapıyı açık tutar. Bir ret kapıyı kilitler ama karşı tarafı uyarır.',
+    choices: [
+      { t: '“Tabii, Tayfun Bey.” Ama anahtarı bırakma.', to: 'g6mesaj3', set: 'g6_yalan' },
+      { t: '“Bu gece bekçi benim. Mahzene kimse inmeyecek.”', to: 'g6mesaj3', set: 'g6_ret' }] },
+  g6mesaj3: { set: 'hastane', mood: 'gece', on: [], lines: [
+    [N, 'Tayfun bir başparmak gönderiyor. Saksının altı bu gece boş kalacak; Orhan saksıya bakıp ne düşünecek, bilmiyorsun.', 'g6_yalan'],
+    [N, 'Cevap bir dakika sonra geliyor: “Anlaşıldı.” Başka bir şey yok. Bir dakika, bu adam için uzun bir süre.', 'g6_ret'],
+    [N, 'Feride yanında oturuyor. Mesajı okumadı ama yüzünden her şeyi okudu; ayva kesesini dizlerine bastırıyor.', 'g6_ret'],
+    [N, 'Ekranı kapatıyorsun. Yalan söylemek kolaydı; bu kadar kolay olması canını sıkıyor. Feride bir şey sormuyor.', 'g6_yalan'],
+    [N, 'Taksi yalının önünde duruyor. Feride arka koltuktan inip ayva kesesini göğsüne bastırıyor.'],
+    [N, 'Yalının bütün pencereleri karanlık. Salih’in kulübesinde de ışık yok; otuz yılda ilk gece bu kulübe boş.']],
     next: 'f5b' },
 
   f5b: { set: 'yali', mood: 'gece', bolum: 'Akşam', on: ['feride'],
@@ -276,6 +331,7 @@ export const bolum6 = { start: 'g6soguk',
 
   f8: { set: 'mahzen', mood: 'gergin', on: [], soru: 'Dehlizdeki yabancıya ne yapacaksın?', delil: 'mavi_tebesir', lines: [
     [N, 'Dehlizin ağzındasın. Fenerin ışığı ıslak taşları yalıyor.'],
+    [N, 'Saksıya bakmadan gelmiş. Anahtar beklememiş; dehlizden girmiş.', 'g6_yalan'],
     [N, 'Yirmi adım ileride, kapüşonlu bir adam diz çökmüş, duvarı oyuyor. Elinde bir keski, yanında bir çanta.'],
     [N, 'Deniz duvarının dibinden bir motorun rölanti sesi geliyor. Işıksız bir tekne; burnunda beyaz harflerle TERAS yazıyor.'],
     [N, 'Adam seni duymadı. Henüz.']],
