@@ -77,3 +77,22 @@ Kanonu değiştirmez; yeni bayraklar sonraki bölümlerde kullanılmaz. Ayrınt�
   kalem komik) -> r2b. r3b bölündü: r3b -> e3ara (arka kapının kilidi zorlanmamış, bu akşamki motor izi, fırına kaçan kedi) -> r3c -> e3husnu
   (şafakta Hüsnü: Cemil Amir’in keçi yüzünden açığa alınışı, kediye yüzük ve gümüş kaşık; e3_husnu_kutu / _nuri / _simit) -> r4.
   r8 süreli karar (varsayılan kayit_aldi). Tarık’ın itirafı ve Zeynep’in avludaki konuşması anlatıcı vuruşlarıyla bölündü.
+
+## Görevler ve mini oyunlar (4-6. bölüm eki)
+Kanonu değiştirmez; yeni delil verilmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; o bayrak aynı bölümün sonraki bir sahnesinde ya da sonraki bölümde anılır. İpuçları yalnızca görülmüş delillerden; Leyla daha açık hâle getirilmedi, kırmızı ringalar (müdürün lavantası, Behram’la fotoğraf, Kerem) kanondaki kadarıyla anıldı.
+- 4: soğuk açılış (mendirekte fener, yere yığılan amir). Görev `e4_parilti` (sermet = g4kanit, tas = g4sira, tekne = d7, mudur = d1, gece = d9; 3 yeter; ödül cemil +1).
+  Yan `e4_yan` (iz = g4ara, cay = d5m, tarik = d3). d2 bölündü -> g4kanit Sermet’e sabah raporu ya da cam taş doğru (“Benim payım cam mıydı?”), icra kâğıdı
+  yanlış, Tarık’ın kırık vizörü komik -> g4_sermet_cam / _kapali (d2b) -> d2k. d4b -> g4sira Nuri Amca’nın taşa bakma dersi (ışık, kenar, nefes/buğu, lup, diş)
+  -> g4_tas_dersi / _karisik (5. bölüm f2b). d5 bölündü -> g4ara Liman Kafe’de Ilgaz gelmeden (bar taburesinin altında “Eczacı, üç çay”, tahtada iki şekerli
+  ıhlamur, tezgâhın altında “Nöbetçi” termos) -> g4_ilgaz_iz / _yok -> d5m (Ilgaz artık sonra gelir). d8 süreli (varsayılan cemil_yardim). d3b/d8b telefon
+  satırları anlatıcıya alındı; d7b’de Vedat sahnede.
+- 5: soğuk açılış (Yalıboyu 14, sardunya). Görev `e5_yanik` (ilac = g5ara, melahat = f3, tekneci = f4c, kagit = f5, zincir = g5sira; ödül zeynep +1). Yan `e5_yan`
+  (ilgaz = f2, cemil = g5cemil). f2c -> g5ara vapur yanaşırken Ilgaz’ın poşeti saçılır (tansiyon, kalp, uyku) -> g5_ilac_tam / _eksik (f3). f4d -> g5cemil
+  Cemil Amir yedek bastonla büyük harflerle yazar; Şükran Hanım’a kesme şeker -> g5_seker / _seker_yok (f5). f5b -> g5sira tapu merdiveninde yedi dosyanın
+  tarihlerinden zincir (rehin, aynı gün imza, sonra koyu daktilo, üç hafta sonra noter, iki gün sonra şerh) -> g5_zincir_dogru / _karisik (f6). f6 süreli
+  (varsayılan zeynep_sakla). f1b/f4b/f6b telefon satırları anlatıcıya alındı.
+- 6: soğuk açılış (gece telefon: büro yanıyor). Görev `e6_kuslik` (dilekce = g1, hazir = g6kanit, zarf = g3b, takip = g5, lokanta = g6ara; ödül zeynep +1). Yan
+  `e6_yan` (zeynep = g6zeynep, rol = g6). g2b -> g6kanit Cemil Amir “noter kendi mührünü görünce korkar”: noter mührü doğru; kayık ş, seyir defteri, cam taş
+  yanlış (“daktilo kâğıt yazar, mühür basmaz”), simit komik -> g6_noter_hazir / _bos (g3). g5 süreli (varsayılan noter_takip). g5d -> g6zeynep (Kerem’in kaş
+  çizgisi) -> g6_zeynep_cizgi / _konus / _uzak (g6b). g6 bölündü -> g6ara lokantada rezervasyon defteri “her perşembe”, Behram’la müdürün açılış fotoğrafı,
+  şoförün ceketinde lavanta -> g6_lokanta_tam / _eksik (g8) -> g6m. g1b/g2/g5b/g8 telefon satırları anlatıcıya alındı.

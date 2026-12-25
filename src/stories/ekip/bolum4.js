@@ -27,10 +27,39 @@ import { kadro } from './kadro.js';
 //   vedat_kovala / cemil_yardim       mendirekte ne yapıldı
 //   sermet_cemil / sermet_zeynep / sermet_yalniz   Sermet'in gece çağrısı kime söylendi
 // Deliller: yedi_adres.
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g4soguk (mendirekte fener, yere yığılan amir); görev e4_parilti, yan e4_yan.
+//   d2 bölündü -> g4kanit (kanıt): Sermet’e ne gösteriyorsun (sabah raporu her yolda, cam taş doğru) -> g4_sermet_cam / g4_sermet_kapali (d2b’de) -> d2k (d2’nin kararı)
+//   d4b -> g4sira (sıra, iş adımları): Nuri Amca’nın taşa bakma dersi -> g4_tas_dersi / g4_tas_karisik (5. bölüm f2’de lupla) -> d5
+//   d5 bölündü -> g4ara (ara, kafe plakası): Ilgaz gelmeden Liman Kafe’de onun izleri -> g4_ilgaz_iz / g4_ilgaz_yok (d5m’de) -> d5m
+//   d8 süreli karar (8 sn, varsayılan cemil_yardim). Uzun konuşma: d2b (Sermet, Cemil, Kerem, Zeynep). Telefondaki Hüsnü ve Sermet satırları anlatıcıya alındı.
 
 export const cast = { mudur: kadro.mudur, kerem: kadro.kerem, vedat: kadro.vedat, leyla: kadro.leyla, gani: kadro.gani };
 
-export const bolum4 = { set: 'resmi_daire', start: 'd1', nodes: {
+export const bolum4 = { set: 'resmi_daire', start: 'g4soguk',
+  onceki: [
+    ['Sabah dokuzda Nuri Amca kuyumcunun önünde gerdanlığa baktı: yedi taşın yedisi cam.'],
+    ['Kedinin peşinden çıkmaza gittin. Kutuda yüzükler, saat, bir düdük.', 'kutu_acildi'],
+    ['Cemil Amir’in iki yıllık kayıp düdüğünü cebine koydun.', 'dudugu_aldi'],
+    ['Ilgaz’ın elini bir an tuttun: “Bu bitince. Söz.”', 'ilgaz_soz'],
+    ['Ilgaz’a “Sonra” dedin ve koştun.', 'ilgaz_bekle'],
+    ['Tarık’a delilleri tek tek dizdin; o da anlattı.', 'tarik_delil'],
+    ['Tarık’ın yanına çömeldin: “Saffet seni harcadı.”', 'tarik_dayi']],
+  gorevler: [
+    { id: 'e4_parilti', ad: 'Sahte parıltı', alt: 'Takım bulundu ama taşlar cam. Müdür basına gülümsüyor, Sermet bir avukat bekliyor. Gerçek taşların izini sür.',
+      adimlar: [{ id: 'sermet', ad: 'Sermet’i konuştur' }, { id: 'tas', ad: 'Nuri Amca’dan taş dersi al' }, { id: 'tekne', ad: 'Deniz Yıldızı’na gir' },
+        { id: 'mudur', ad: 'Müdürün karşısında dur' }, { id: 'gece', ad: 'Sermet’in çağrısını birine söyle' }], gerek: 3,
+      odul: { set: 'e4_parilti', guven: { cemil: +1 }, not: 'Cemil Amir cebindeki boş bardağı masaya koydu. “Dibine bir parmak çay” dedi. “Daha dolmadı. Ama başladı.”' } },
+    { id: 'e4_yan', ad: 'Liman Kafe', yan: true, alt: 'Bir çay borcu, bir kâğıt kayık, bir eczacı. İş mi, başka bir şey mi?',
+      adimlar: [{ id: 'iz', ad: 'Ilgaz’ın masasını bul' }, { id: 'cay', ad: 'Ilgaz’a ne olduğunu söyle' }, { id: 'tarik', ad: 'Tarık’a bir yer bul' }], gerek: 2,
+      odul: { not: 'Liman Kafe’nin tahtasına biri yazmış: “Eczacının çayı ödendi. Polis ödedi.”' } }],
+  nodes: {
+
+  g4soguk: { set: 'sariyer_barinak', mood: 'gece', soguk: true, lines: [
+    [N, 'Gece. Bir balıkçı barınağı. Mendireğin taşlarında bir fener yuvarlanıyor, ışığı denize dönüyor.'],
+    [N, 'Bıyıklı bir amir yerde, şapkası iki adım ötede. Bir tekne motoru karanlıkta uzaklaşıyor.'],
+    [N, 'Bir telefon titriyor. Tanıdık, jöleli bir ses: “Bir saat ver bana.”'],
+    [N, 'Bundan önce bir basın toplantısı, bir ifade odası ve bir kâğıt kayık var. Sabah. Karakol.']],
+    next: 'd1' },
 
   d1: { set: 'resmi_daire', bolum: 'Bölüm 4 · Sahte Parıltı', on: ['mudur', 'zeynep', 'cemil'], lines: [
     [N, 'Basın toplantısına on dakika var. Müdürün masasında Nuri Amca’nın cam dediği yedi taş duruyor ve müdür birazdan kameraların önünde onlara zümrüt diyecek. Yüzü kızarmadan.'],
@@ -54,8 +83,8 @@ export const bolum4 = { set: 'resmi_daire', start: 'd1', nodes: {
     [N, 'Aşağıdan bir kameramanın “Ses geliyor mu?” diye bağırdığını duyuyorsun; merdivenlerde ayak sesleri var. Müdür ceketini ilikliyor.']],
     ipucu: 'Bir cümle bir raporu yırtar ya da yırtmaz. Komiserin gözü sende; amirinin gözü duvardaki fotoğrafta.',
     choices: [
-      { t: '“Taşlar cam müdürüm. Kameraya bakıp yalan söyleyemem.”', to: 'd1b', set: 'mudur_karsi', guven: { zeynep: +1 } },
-      { t: 'Başını eğ: “Bilirkişi raporu gelene kadar susarım müdürüm.”', to: 'd1b', set: 'mudur_uyum', guven: { cemil: +1, zeynep: -1 } }] },
+      { t: '“Taşlar cam müdürüm. Kameraya bakıp yalan söyleyemem.”', to: 'd1b', set: 'mudur_karsi', adim: 'e4_parilti.mudur', guven: { zeynep: +1 } },
+      { t: 'Başını eğ: “Bilirkişi raporu gelene kadar susarım müdürüm.”', to: 'd1b', set: 'mudur_uyum', adim: 'e4_parilti.mudur', guven: { cemil: +1, zeynep: -1 } }] },
 
   d1b: { set: 'resmi_daire', on: ['mudur', 'zeynep', 'cemil'], lines: [
     [N, 'Müdür ceketinin ikinci düğmesinde duruyor ve sana uzun uzun bakıyor; bir çaylağa değil, arıza veren bir makineye bakar gibi.', 'mudur_karsi'],
@@ -95,6 +124,32 @@ export const bolum4 = { set: 'resmi_daire', start: 'd1', nodes: {
     ['sermet', 'Takım iki ayda üç kasaya girdi çıktı. Benimki, Saffet’inki, bir de sigortanınki. Hangisinde camlaştı, sen bul. Bu senin işin.'],
     ['sermet', 'Benim işim şu: Ben bir halkayım çaylak. Zincir benim değil. Yokuştaki altı ev de benim değil. Ben yalnızca kâğıtları taşıdım.'],
     ['sermet', 'Yedi taş. Yedi ev. Benim payım bir taştı, o da parmağımdaydı. Gerisini sor bakalım, kim aldı.'],
+    [N, 'Sermet boş bardağı parmağıyla itecek gibi oluyor, itmiyor.'],
+    ['sermet', 'Ama sen bana önce bir şey göster çaylak. Elinde ne var? Elin boşsa ben de boşum.']], next: 'g4kanit' },
+
+  // Mini oyun (kanıt): Sermet’e ne gösteriyorsun? Sabah raporu her yolda, cam taş üçüncü bölümün sonunda elde.
+  g4kanit: { set: 'resmi_daire', on: ['sermet', 'cemil'], lines: [
+    [N, 'Cemil Amir bardağını cebinden çıkarıp masaya koyuyor. Boş. Sermet bardağa bakıyor, sonra sana.']],
+    ipucu: 'Sermet kendi payının ne olduğunu sanıyor. Ona payının ne çıktığını göster.',
+    oyun: { tur: 'kanit', kim: 'sermet', soru: 'Sermet’e ne gösteriyorsun?', esyalar: [
+      { id: 'rapor', ad: 'Sabah raporu', t: 'Kuyumcunun önü, 09.00: “Gerdanlığın yedi taşı cam.” Nuri Amca’nın gözüyle.', sonuc: 'dogru', tepki: 'Sermet raporu okuyor. Bir kere. Bir daha. “Cam” diyor. “Benim payım cam mıydı?” Parmağı yüzüğün olmadığı yere gidiyor.' },
+      { id: 'tas', delil: 'cam_tas', sonuc: 'dogru', tepki: 'Taşları masaya diziyorsun. Sermet birini ışığa tutuyor ve gülmeye başlıyor; kötü bir gülüş. “Yedi ev için yedi cam” diyor. “Kimse bana söylemedi.”' },
+      { id: 'icra', ad: 'İcra kâğıdı', t: 'Dört milyon. Sermet’in adı en üstte.', sonuc: 'yanlis', tepki: 'Sermet kâğıdı geri itiyor. “Bunu bütün mahalle biliyor çaylak. Simitçi bile.”' },
+      { id: 'kask', delil: 'kask', sonuc: 'komik', tepki: 'Kırık vizörü masaya koyuyorsun. Sermet bakıyor: “Benim motorum yok. Ben jöle sürerim, kask sürmem.”' }],
+      sonucMetni: { dogru: 'Sermet bardağı kendine çekiyor. Boş bardağa bakarak konuşmaya hazırlanıyor.', yanlis: 'Sermet arkasına yaslanıyor. Avukatını bekleyen bir adamın rahatlığıyla.', komik: 'Sermet saçını düzeltiyor. Avukatını bekliyor.' } },
+    choices: [
+      { t: 'Sermet payının cam olduğunu öğrendi.', to: 'g4kanit_iyi', sonuc: 'dogru', set: 'g4_sermet_cam', adim: 'e4_parilti.sermet' },
+      { t: 'Sermet kapandı.', to: 'g4kanit_kotu', set: 'g4_sermet_kapali' }] },
+
+  g4kanit_iyi: { set: 'resmi_daire', on: ['sermet', 'cemil'], lines: [
+    ['sermet', 'Bana kâğıtlar geldi dedim ya. Kâğıt gönderen taşı da göndermiş demek. Camını.'],
+    [N, 'Cemil Amir bardağı cebine geri koymuyor. Masada bırakıyor. Sermet’in önünde.']], next: 'd2k' },
+
+  g4kanit_kotu: { set: 'resmi_daire', on: ['sermet', 'cemil'], lines: [
+    ['sermet', 'Gördün mü? Elin boş. Avukatım geliyor, onun eli dolu.'],
+    [N, 'Cemil Amir bardağını cebine geri koyuyor. Bir şey demiyor.']], next: 'd2k' },
+
+  d2k: { set: 'resmi_daire', on: ['sermet', 'cemil'], lines: [
     [N, 'Bunu söyledikten sonra kapıya bakıyor, sanki arkasında biri dinliyormuş gibi; sesini alçaltıyor.'],
     ['sermet', 'Avukatım yolda. Tuna Yapı’nın avukatı. Ben avukat istemedim, gönderdiler. Bu ne demek, biliyor musun?'],
     ['sermet', 'Benim de bir patronum var demek. Avukat gelmeden bana bir şey teklif edecek misin, yoksa yine o yüzük hikâyesini mi anlatacaksın?']],
@@ -104,6 +159,8 @@ export const bolum4 = { set: 'resmi_daire', start: 'd1', nodes: {
       { t: '“Kâğıt taşıyan kimseyi yakmaz. Senin kâğıdın bir adamın kapısını yaktı.”', to: 'd2b', set: 'sermet_sikistir', guven: { zeynep: +1 } }] },
 
   d2b: { set: 'resmi_daire', on: ['sermet', 'cemil', 'kerem', 'zeynep'], lines: [
+    [N, 'Cam taşlar masada duruyor. Sermet her cümlede onlara bir bakış atıyor, bir borç senedine bakar gibi.', 'g4_sermet_cam'],
+    [N, 'Sermet her cümleden önce kapıya bakıyor. Avukatını bekliyor; sana değil, kapıya konuşuyor.', 'g4_sermet_kapali'],
     [N, 'Sermet gülüyor; bu sefer kısa ve yorgun bir gülüş.', 'sermet_teklif'],
     ['sermet', 'Beni koruyacaksın. Sen. Kimliği bir gece cebinden alınmış bir çaylak. Senin elinde ben, bir bardak çaydan daha çabuk soğurum.', 'sermet_teklif'],
     ['sermet', 'Ama dinle. Bu gece barınağa bak. Deniz Yıldızı diye bir tekne var. Mavi boyalı, pruvasında yarım bir yıldız.', 'sermet_teklif'],
@@ -148,8 +205,8 @@ export const bolum4 = { set: 'resmi_daire', start: 'd1', nodes: {
     ['cemil', 'Hüsnü’nün evinde Nuri Amca da kalıyor. Bunu da düşün.']],
     ipucu: 'Duvarlar korur ama konuşturmaz. Bir sofra konuşturur ama korumaz. Tarık’ın bildiği her şey nereye konduğuna bağlı.',
     choices: [
-      { t: 'Hüsnü’nün evine yerleştir: “Yemeğini Nuri Amca’yla ye. Özrünü de orada dile.”', to: 'd3b', set: 'tarik_husnu', guven: { cemil: +1 } },
-      { t: 'Karakolda, nöbetçinin gözünün önünde tut: “Bu gece dışarısı sana göre değil.”', to: 'd3b', set: 'tarik_karakol', guven: { zeynep: +1 } }] },
+      { t: 'Hüsnü’nün evine yerleştir: “Yemeğini Nuri Amca’yla ye. Özrünü de orada dile.”', to: 'd3b', set: 'tarik_husnu', adim: 'e4_yan.tarik', guven: { cemil: +1 } },
+      { t: 'Karakolda, nöbetçinin gözünün önünde tut: “Bu gece dışarısı sana göre değil.”', to: 'd3b', set: 'tarik_karakol', adim: 'e4_yan.tarik', guven: { zeynep: +1 } }] },
 
   d3b: { set: 'resmi_daire', on: ['tarik', 'cemil'], lines: [
     [N, 'Tarık’ın yüzü önce bembeyaz oluyor; Nuri Amca’yla aynı sofra. Sonra başını sallayıp poşetini kucağına alıyor.', 'tarik_husnu'],
@@ -160,7 +217,7 @@ export const bolum4 = { set: 'resmi_daire', start: 'd1', nodes: {
     ['cemil', 'Hücre olsa kapısı kilitli olurdu. Bunun kapısı açık. Sen açık kapıdan çıkmayacak kadar akıllısın, değil mi?', 'tarik_karakol'],
     [N, 'Tarık yatağın kenarına oturup ilaç kutusunu açıp kapatıyor. Ilgaz’ın el yazısına bakıp ilk kez, küçücük gülümsüyor.', 'tarik_karakol'],
     [N, 'Avludan çıkarken telefonun titriyor: Hüsnü. Arkasında çekiç sesleri ve Gani’nin kalın, öksürüklü kahkahası var.'],
-    ['husnu', 'Evlat, yokuşa gel. Gani hurdadan bir kapı bulmuş. Ceviz! Nuri Amca’nın kapısına takıyoruz. Bir de adam taşlardan bahsediyor, durmadan. Sen anlarsın.'],
+    [N, 'Hüsnü: “Evlat, yokuşa gel. Gani hurdadan bir kapı bulmuş. Ceviz! Nuri Amca’nın kapısına takıyoruz. Bir de adam taşlardan bahsediyor, durmadan. Sen anlarsın.”'],
     [N, 'Cemil Amir başıyla gitmeni işaret edip minibüsün kapısını açıyor.'],
     ['cemil', 'Ben savcılığa uğrayayım. Vedat diye bir isim, Deniz Yıldızı diye bir tekne. Bakalım kâğıtta ne çıkacak. Akşam dokuzda barınakta buluşuruz.']], next: 'd4' },
 
@@ -206,12 +263,56 @@ export const bolum4 = { set: 'resmi_daire', start: 'd1', nodes: {
     [N, '“Sabah sonra dedin. Şimdi sonra. Saat beş buçuk, Liman Kafe. Gelmezsen anlarım, gelirsen de anlarım.”', 'ilgaz_bekle'],
     [N, '“Bir çay borcun var. Saat beş buçuk, Liman Kafe. Eczanenin önünde değil. Kalemi düz tut.”', '!ilgaz_soz'],
     [N, 'Mesajı iki kez okuyorsun. Nuri Amca gözlüğü olmadan bile ekranı okuyormuş gibi sana bakıp gülümsüyor; seksen yaşında bir adamın sinsi gülümsemesi.'],
-    ['nuri', 'Saniye’yle ilk buluşmamızda ben bir saat erken gittim. O bir saat geç geldi. Kırk iki yıl o bir saati konuştuk. Git hadi.']], next: 'd5' },
+    ['nuri', 'Saniye’yle ilk buluşmamızda ben bir saat erken gittim. O bir saat geç geldi. Kırk iki yıl o bir saati konuştuk. Git hadi.']], next: 'g4sira' },
+
+  // Mini oyun (sıra, iş adımları): Nuri Amca taşa bakmayı öğretir.
+  g4sira: { set: 'kuzguncuk', on: ['nuri', 'gani', 'husnu'], lines: [
+    [N, 'Nuri Amca cebinden yeşil bir cam parçası çıkarıyor, gerdanlığınkine benzer. Avucuna koyuyor.'],
+    ['nuri', 'Taşa bakmak acele iş değil. Lupa en son gelirsin; çıplak göz görmeden lup bir şey göstermez.'],
+    ['nuri', 'Nefesi ışıktan sonra üflersin. Işık yoksa buğuyu göremezsin. Cam buğuyu tutar, taş hemen bırakır.'],
+    ['nuri', 'Dişe vurmak en son, her şeyden sonra. Usta dişini en son kullanır. Önce ışığa tutar, dönüp kenarına bakar.']],
+    ipucu: 'Nuri Amca sırayı sondan anlattı: diş en son, lup dişten önce, nefes ışıktan sonra. Işıkta kenar dönülür.',
+    oyun: { tur: 'sira', soru: 'Nuri Amca’nın taşa bakma dersini sırayla yap.', hata: 3,
+      kartlar: ['Taşı ışığa tut', 'Döndür, kenarına bak', 'Nefesini üfle, buğuyu say', 'Lupla dibine bak', 'Dişine hafifçe vur'],
+      sonucMetni: { dogru: 'Nuri Amca camı avucundan alıyor. “Taş kesiciden çırak olmaz” diyor. “Ama polis olur.”', yanlis: 'Nuri Amca camı dişine vuruyor, gülüyor. “Önce lup, sonra diş. Diş bir kere kırılır, evlat.”' } },
+    choices: [
+      { t: 'Nuri Amca’nın dersini doğru yaptın.', to: 'g4sira_iyi', sonuc: 'dogru', set: 'g4_tas_dersi', adim: 'e4_parilti.tas' },
+      { t: 'Dersin sırası karıştı.', to: 'g4sira_kotu', set: 'g4_tas_karisik' }] },
+
+  g4sira_iyi: { set: 'kuzguncuk', on: ['nuri', 'gani', 'husnu'], lines: [
+    ['husnu', 'Bu çaylak bir gün simitten de anlar. Susamın sahtesi var mı Nuri Amca?'],
+    ['nuri', 'Her şeyin sahtesi var Hüsnü. Bir tek simidin yok.']], next: 'd5' },
+
+  g4sira_kotu: { set: 'kuzguncuk', on: ['nuri', 'gani', 'husnu'], lines: [
+    ['gani', 'Ben de karıştırırdım. Ama ben hurdacıyım, her şey benim için demir.'],
+    [N, 'Nuri Amca camı cebine koyuyor. “Bir dahaki sefere” diyor. Bir dahaki sefer olacağını biliyor gibi.']], next: 'd5' },
 
   d5: { set: 'kafe', bolum: 'Liman Kafe · 17.30', on: ['ilgaz'], lines: [
     [N, 'Barınağa inen merdivenin başında küçük bir kafe: Liman Kafe. Kapıda çan, ahşap masalar, duvarda eski bir vapur saati. Kahve, tarçın ve deniz kokuyor.'],
-    [N, 'Ilgaz cam kenarında. Önlük yok, kolları sıvalı yeşil bir kazak. Gözlüksüz yüzü daha genç. Seni görünce gözlüğü takıyor, zırhı geri giyer gibi.'],
-    ['ilgaz', 'Geldin. Gelmezsin diye bir de kraker getirdim. Yalnız yersem bu kadar kraker ayıp olurdu.'],
+    [N, 'Ilgaz daha gelmemiş. On dakika erkencisin. Erken gelen biri bekler; bekleyen biri bakar.']], next: 'g4ara' },
+
+  // Mini oyun (ara): Ilgaz gelmeden kafede onun izleri.
+  g4ara: { set: 'kafe', on: [], lines: [
+    [N, 'Kapının çanı arkanda bir kere çalıp susuyor. Kafede iki balıkçı, bir kedi, bir de sen.']],
+    ipucu: 'Bir müdavim kafede üç yerde iz bırakır: oturduğu yerde, içtiği şeyde ve emanet bıraktığı şeyde.',
+    oyun: { tur: 'ara', soru: 'Ilgaz gelmeden kafede onun izlerini bul.', gerek: 2, hak: 4,
+      noktalar: [
+        { yer: 'tabure', ad: 'Bar taburesi', t: 'Taburenin altında katlanmış bir ilaç prospektüsü. Arkasına kalemle çay hesabı tutulmuş: “Eczacı, üç çay.”' },
+        { yer: 'menu', ad: 'Menü tahtası', t: 'Tahtanın köşesinde küçük harflerle: “Eczacıya ıhlamur. Şekersiz değil, iki şekerli.”' },
+        { yer: 'tezgah', ad: 'Tezgâhın altı', t: 'Tezgâhın altında bir termos. Üstüne bantla yapıştırılmış: “Nöbetçi.” Ilgaz’ın termosu, emanet.' },
+        { yer: 'tablo', ad: 'Küçük tablo', bos: true, t: 'Eski bir balıkçı teknesi resmi. Teknenin adı silinmiş. Bu sahilde herkes bir şeyin adını siliyor.' },
+        { yer: 'fanus', ad: 'Pasta fanusu', bos: true, t: 'Fanusta dünden kalma bir revani. Kedi de ona bakıyor. Kedi kazanacak.' },
+        { yer: 'duvar', ad: 'Tuğla duvar', bos: true, t: 'Duvarda bir kayıp kedi afişi. Afişteki kedi şu an senin ayağının dibinde oturuyor.' }],
+      sonucMetni: { tamam: 'Bar taburesine oturmuyorsun; o onun yeri. Yanındakine oturuyorsun ve iki şekerli bir ıhlamur söylüyorsun.', eksik: 'Cam kenarındaki bir masaya oturuyorsun. Kedi gelip ayağına yaslanıyor. En azından biri seni buldu.' } },
+    choices: [
+      { t: 'Ilgaz’ın yerini ve çayını buldun.', to: 'd5m', sonuc: 'tamam', set: 'g4_ilgaz_iz', adim: 'e4_yan.iz' },
+      { t: 'Kafede Ilgaz’ın izini bulamadın.', to: 'd5m', set: 'g4_ilgaz_yok' }] },
+
+  d5m: { set: 'kafe', on: ['ilgaz'], lines: [
+    [N, 'Ilgaz geliyor. İki şekerli ıhlamuru görünce duruyor, sonra gülüyor. “Tahtayı okumuşsun” diyor. “Polis gibi.”', 'g4_ilgaz_iz'],
+    [N, 'Ilgaz geliyor. Seni cam kenarında, kedinin yanında bulunca gülüyor. “Benim taburem orada” diyor. “Ama burası da olur.”', 'g4_ilgaz_yok'],
+    [N, 'Ilgaz cam kenarındaki masaya geçiyor. Önlük yok, kolları sıvalı yeşil bir kazak. Gözlüksüz yüzü daha genç. Seni görünce gözlüğü takıyor, zırhı geri giyer gibi.'],
+    ['ilgaz', 'Erkencisin. Gelmezsin diye bir de kraker getirdim. Yalnız yersem bu kadar kraker ayıp olurdu.'],
     [N, 'Masanın üstünde bir paket kraker, iki boş fincan ve bir eczane fişinden katlanmış küçük, kâğıttan bir kayık var.'],
     ['ilgaz', 'Bekleyince elim boş durmuyor. Gece nöbetinde de böyle. Sabaha kadar eczanede bir filo birikir.'],
     [N, 'Kayığı parmağınla itiyorsun ve masanın üstünde, bir çay lekesinin kıyısında yan yatıyor; ilk deniz kazan.'],
@@ -229,8 +330,8 @@ export const bolum4 = { set: 'resmi_daire', start: 'd1', nodes: {
     [N, 'Camın dışında bir martı korkuluğa konup kafasını yana yatırarak size bakıyor. Ilgaz’ın gözlüğünün camında batan güneşin turuncusu kıpırdıyor.']],
     ipucu: 'Bir soru bir masayı ikiye böler: iş masası ya da başka bir şey. Ilgaz hangisini seçtiğini unutmayacak.',
     choices: [
-      { t: 'Kayığı düzelt, gözüne bak: “İkisini de düzeltme. Bu bir randevu mu, onu söyle.”', to: 'd5b', set: 'ilgaz_acik', guven: { ilgaz: +1 } },
-      { t: 'Defterini çıkar: “Eczanenin kamerası kayıtları kaç gün tutuyor?”', to: 'd5b', set: 'ilgaz_is', guven: { zeynep: +1 } }] },
+      { t: 'Kayığı düzelt, gözüne bak: “İkisini de düzeltme. Bu bir randevu mu, onu söyle.”', to: 'd5b', set: 'ilgaz_acik', adim: 'e4_yan.cay', guven: { ilgaz: +1 } },
+      { t: 'Defterini çıkar: “Eczanenin kamerası kayıtları kaç gün tutuyor?”', to: 'd5b', set: 'ilgaz_is', adim: 'e4_yan.cay', guven: { zeynep: +1 } }] },
 
   d5b: { set: 'kafe', on: ['ilgaz', 'leyla'], lines: [
     [N, 'Ilgaz bardağını bırakıyor ve kulaklarının ucu kızarıyor; gözlüğü bunu saklamaya yetmiyor.', 'ilgaz_acik'],
@@ -291,10 +392,10 @@ export const bolum4 = { set: 'resmi_daire', start: 'd1', nodes: {
     ['cemil', 'Ne diyorsun? Usul mü, yol mu?']],
     ipucu: 'Usulsüz bir arama bir defteri bugün verir, yarın bir avukata. Bekleyen göz bir yüzü görür ama defteri kaçırabilir.',
     choices: [
-      { t: 'Kamaranın aralık kapısına yürü: “Kapı açıksa usul de açıktır amirim.”', to: 'd7b', set: 'tekne_ara', guven: { cemil: +1, zeynep: -1 } },
-      { t: 'Kasaların arkasına çömel: “Bekleyelim. Sahibi gelirse kapıyı o açsın.”', to: 'd7b', set: 'tekne_bekle', guven: { zeynep: +1 } }] },
+      { t: 'Kamaranın aralık kapısına yürü: “Kapı açıksa usul de açıktır amirim.”', to: 'd7b', set: 'tekne_ara', adim: 'e4_parilti.tekne', guven: { cemil: +1, zeynep: -1 } },
+      { t: 'Kasaların arkasına çömel: “Bekleyelim. Sahibi gelirse kapıyı o açsın.”', to: 'd7b', set: 'tekne_bekle', adim: 'e4_parilti.tekne', guven: { zeynep: +1 } }] },
 
-  d7b: { set: 'sariyer_barinak', mood: 'gece', on: ['cemil'], delil: 'yedi_adres', lines: [
+  d7b: { set: 'sariyer_barinak', mood: 'gece', on: ['cemil', 'vedat'], delil: 'yedi_adres', lines: [
     [N, 'Güverteye adım atıyorsun, tekne yana yatıp doğruluyor. Kamarada bir masa, bir ranza, ıslak battaniye, çaydanlık. Duvarda raptiyeli bir deniz haritası.', 'tekne_ara'],
     [N, 'İki saat bekliyorsunuz. Sonra bereli, iri, hızlı bir gölge geliyor, kamaradan bir çanta alıp kapıyı aralık bırakıp gidiyor.', 'tekne_bekle'],
     ['cemil', 'Sahibi kapıyı açtı, bıraktı. Usul de açık bıraktı demek. Hadi.', 'tekne_bekle'],
@@ -315,7 +416,7 @@ export const bolum4 = { set: 'resmi_daire', start: 'd1', nodes: {
     [N, 'Mendireğin betonu yosunlu, kaygan ve karanlık. Cemil Amir’in ilk adımında bir şey kayıyor: bir ses, bir küfür, sonra sert bir düşüş.']],
     next: 'd8' },
 
-  d8: { set: 'sariyer_barinak', mood: 'gergin', on: ['cemil', 'vedat'], lines: [
+  d8: { set: 'sariyer_barinak', mood: 'gergin', on: ['cemil', 'vedat'], sure: 8, lines: [
     [N, 'Cemil Amir mendireğin dibinde, ıslak betonun üstünde, bir dizi bükülmüş yatıyor; şapkası iki adım ötede, suyun kenarında. Belini tutuyor.'],
     ['cemil', 'Bir şeyim yok! Koş! Koş çaylak, dedim!'],
     [N, 'Bir şeyi var, sesinden belli. Bıyığının altında dişlerini sıkıyor; eli belinden kalçasına kayıyor ve orada kalıyor.'],
@@ -324,7 +425,7 @@ export const bolum4 = { set: 'resmi_daire', start: 'd1', nodes: {
     ipucu: 'Kaçan bir adamın bir şeyi geride kalır. Yere düşen bir adamın da. Hangisini toplarsan, gecenin geri kalanı ona göre şekillenir.',
     choices: [
       { t: 'Vedat’ın peşinden mendireğin ucuna koş', to: 'd8b', set: 'vedat_kovala' },
-      { t: 'Feneri bırak, Cemil Amir’in yanına diz çök', to: 'd8b', set: 'cemil_yardim', guven: { cemil: +1 } }] },
+      { t: 'Feneri bırak, Cemil Amir’in yanına diz çök', to: 'd8b', set: 'cemil_yardim', varsayilan: true, guven: { cemil: +1 } }] },
 
   d8b: { set: 'sariyer_barinak', mood: 'gece', on: ['cemil', 'vedat?vedat_kovala'], lines: [
     [N, 'Koşuyorsun. Botların yosunda kayıyor, bir kere elin betona çarpıyor ve kalkıyorsun. Vedat kayığın ipine eğilmiş, düğümü çözmeye çalışıyor.', 'vedat_kovala'],
@@ -345,9 +446,9 @@ export const bolum4 = { set: 'resmi_daire', start: 'd1', nodes: {
     [N, 'Saat bire geliyor ve barınak boşalmış; kulübenin önündeki ampul hâlâ yanıyor. Defter cebinde, ağırlığı bir taş gibi.'],
     [N, 'Telefonun çalıyor; kayıtlı olmayan bir numara. Bodrum gecesinden beri kayıtlı olmayan numaralardan korkuyorsun; bunun bir fobi adı olmalı.'],
     [N, 'Açıyorsun. Bir nefes, bir rüzgâr sesi; sonra tanıdık, jöleli bir ses, bu sefer yorgun ve alçak.'],
-    ['sermet', 'Çaylak. Benim. Sermet. Altıda çıktım, kimseye gitmedim. Gidecek kimsem yok zaten.'],
-    ['sermet', 'Barınaktayım. Mendireğin öbür ucunda, arabanın içinde. Seni gördüm. Vedat’ı da gördüm.'],
-    ['sermet', 'Konuşacağım. Ama yalnız seninle. Saat iki. Bir saat ver bana, düşüneyim, sonra her şeyi anlatacağım. Bana mektup yazanı da.']],
+    [N, 'Sermet: “Çaylak. Benim. Sermet. Altıda çıktım, kimseye gitmedim. Gidecek kimsem yok zaten.”'],
+    [N, '“Barınaktayım. Mendireğin öbür ucunda, arabanın içinde. Seni gördüm. Vedat’ı da gördüm.”'],
+    [N, '“Konuşacağım. Ama yalnız seninle. Saat iki. Bir saat ver bana, düşüneyim, sonra her şeyi anlatacağım. Bana mektup yazanı da.”']],
     next: 'd9' },
 
   d9: { set: 'sariyer_barinak', bolum: 'Barınak · 01.10', mood: 'gece', on: ['cemil'], lines: [
@@ -364,9 +465,9 @@ export const bolum4 = { set: 'resmi_daire', start: 'd1', nodes: {
     [N, 'Bir de kulağında Sermet’in sesi var: yorgun, korkmuş. Bu adamı ilk kez korkmuş duydun ve korkmuş insanlar ya gerçeği söyler ya da kaçar.']],
     ipucu: 'Sermet yalnız seni istiyor. Bu gece yanında kim olursa, yarın sabah anlatacağın hikâyeye o da tanık olacak.',
     choices: [
-      { t: 'Cemil Amir’in şapkasını kaldır: “Amirim, uyanık mısınız? Bir saat sonra yanımda olun.”', to: 'd10', set: 'sermet_cemil', guven: { cemil: +1 } },
-      { t: 'Zeynep’i ara: “Sermet konuşmak istiyor. Siz barınağın ağzında bekleyin.”', to: 'd10', set: 'sermet_zeynep', guven: { zeynep: +1 } },
-      { t: 'Kimseyi uyandırma. Bu sefer Sermet’in yüzüne yalnız bak.', to: 'd10', set: 'sermet_yalniz', guven: { zeynep: -1, cemil: -1 } }] },
+      { t: 'Cemil Amir’in şapkasını kaldır: “Amirim, uyanık mısınız? Bir saat sonra yanımda olun.”', to: 'd10', set: 'sermet_cemil', adim: 'e4_parilti.gece', guven: { cemil: +1 } },
+      { t: 'Zeynep’i ara: “Sermet konuşmak istiyor. Siz barınağın ağzında bekleyin.”', to: 'd10', set: 'sermet_zeynep', adim: 'e4_parilti.gece', guven: { zeynep: +1 } },
+      { t: 'Kimseyi uyandırma. Bu sefer Sermet’in yüzüne yalnız bak.', to: 'd10', set: 'sermet_yalniz', adim: 'e4_parilti.gece', guven: { zeynep: -1, cemil: -1 } }] },
 
   d10: { set: 'sariyer_barinak', bolum: 'Mendireğin Ucu · 02.00', mood: 'gece', on: ['cemil?sermet_cemil', 'zeynep?sermet_zeynep'], son: true, lines: [
     [N, 'Cemil Amir şapkayı yüzünden çekiyor; uyumuyormuş. Bacağını dikkatle minibüsten indirip belini tutarak doğruluyor.', 'sermet_cemil'],
