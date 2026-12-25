@@ -70,7 +70,7 @@ export const bolum6 = {
 
     f0d: { set: 'kuzguncuk', mood: 'safak', on: ['tahsin', 'semih'], lines: [
       [N, 'Merdivenden iniyorsunuz. Selçuk kapıyı yavaşça kapatıyor ama perdenin arkasından sizi izlediğini görüyorsun.'],
-      [N, 'Semih kapının yanındaki posta kutusuna bakıyor. Kutunun üstünde tek bir isim yazıyor: Selçuk Sarıkaya.'],
+      [N, 'Semih kapının yanındaki posta kutusuna bakıyor. Kutunun üstünde tek bir isim yazıyor: Selçuk Karabulut. Amcasının, Cevdet’in soyadı; listedeki Sarıkayalardan değil.'],
       ['semih', 'Bu adam listede yok. Burada yaşayan tek kişi listede yok, hayaletler var.']],
       next: 'f1' },
 

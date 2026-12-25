@@ -103,7 +103,7 @@ export const bolum5 = {
       [N, 'Ayşen Hanım dosyasını kucağına çekiyor. “Bunu ben söylemedim” demiyor; söylemesine gerek yok.', 'aysen_liste'],
       ['aysen', 'Çengelköy. Annenizin gözlemesini her pazar iskelede yerim. Bunu da kimseye söylemeyin, tarafsızlığım bozulur.', 'aysen_sohbet'],
       [N, 'Vapur Kadıköy’e yanaşıyor. Ayşen Hanım termosunu kapatıp kalkıyor ve kalabalığın arasında kayboluyor.']],
-      next: 'e0x' },
+      next: 'e0w' },
 
     e0w: { set: 'ofis', lines: [
       [N, 'Ataşehir’de cam bir kulenin lobisinde turnikelerin başında bir güvenlik görevlisi kime geldiğini soruyor. Murat Bey diyorsun.'],

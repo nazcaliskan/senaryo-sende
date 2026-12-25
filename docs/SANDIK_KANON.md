@@ -9,7 +9,7 @@ Bölümler: 1 Kirayla Gelen Felaket · 2 Bir Vesikalık, İki İmza · 3 Afiş G
 · 7 Vapurda Miting · 8 Tansiyon · 9 Yasak Başladı · 10 Sandık.
 Sonlar: e_muhtar, e_aza (sapma), e_deniz, e_oguz (klasik), e_kura (komik), e_bostan (buruk), e_rezidans (karanlık).
 Derinleştirme (Aralık 2026): yan iplikler: Cevdet'in tespihinden bostanda düşen kehribar tane (2. bölümde bulunur; tane_ver/tane_sakla, 9. bölümde tespih_tamam/tespih_al/tespih_birak),
-Selçuk bakkalın üstündeki depoda yaşayan tek gerçek kişi (selcuk_konus/selcuk_birak), Cevdet'in Murat'a borcu (Selçuk şoförlükle ödüyor), lacivert takımlı Murat adamı (kurul, kafe),
+Selçuk Karabulut (Cevdet Karabulut’un erkek kardeşinin oğlu; Sarıkaya Cevdet’in annesinin kızlık soyadı, listedeki hayaletler o taraftan akraba) bakkalın üstündeki depoda yaşayan tek gerçek kişi (selcuk_konus/selcuk_birak), Cevdet'in Murat'a borcu (Selçuk şoförlükle ödüyor), lacivert takımlı Murat adamı (kurul, kafe),
 Avukat Şükrü Erdem (annenin kırk yıllık müşterisi; kedisi Mahkeme), Paşa (kangal), Necati amca (telefon_tamir/telefon_ret), afiş ekibi üç çocuk (Wi-Fi şifresi “Postacı Tahsin 1986”),
 doksanlık Beylerbeyi adayı, babanın Cevdet'e elden mektubu (9-10). Yeni küçük bayraklar: depozito_*, telefon_*, vapur_prova/otur, masa_yardim/yarin, zabita_dir/kapi, minibus_it/cek,
 kafe_saklan/goster, yuh_espri/sus. Hiçbiri sonların route'unu değiştirmez.
@@ -92,7 +92,7 @@ Sonların route'u değişmedi. Not: tepki çipli düğümlerde çip satırından
 - 2: b0x Semih'in annesi otobüste arar (semih_dogru/yalan/kendin; b4'te Semih) · b2g'de afiş ekibinin gözlemesi.
 - 3: c0x kahvehanede sobaya değen afiş, yanan bıyık (afis_cay/sokak/cek; c4e raporu) · c3x merdiven altında dizi kanayan Selçuk (selcuk_yara/foto/gec; c3d grup mesajları).
 - 4: d1v Semih'in şarjı yüzde dört (sarj_benim/deniz/cevdet; d3w karanlık) · d4z Hayriye Teyze tavlayı sorar (hayriye_itiraf/kacamak/rovans; d5).
-- 5: e0n Necati amcanın sesli mesajı mahalle grubuna düşer (necati_sil/birak/ogret; e0b, e3b) · e2w gece Selçuk merdivende, "dayım bostana gitti" (selcuk_kim/soz/otur; e3b).
+- 5: e0n Necati amcanın sesli mesajı mahalle grubuna düşer (necati_sil/birak/ogret; e0b, e3b) · e2w gece Selçuk merdivende, "amcam bostana gitti" (selcuk_kim/soz/otur; e3b).
 - 6: f1x Karacaahmet bekçisi, Cevdet'in cumaları (bekci_haber/su/gec; f4) · f3z Rıza Abi Semih'i derse oturtur (semih_ders/baba/kurtar; f4f).
 - 7: g0x vapurda gazetenin arkasında Ayşen Hanım (aysen_selam/gorme/cay; g2y) · g3x Bülbül'ün kamerası vapurda kutuyu çekmiş (vapur_kamera_al/sil/birak; g4b).
 - 8: h2x Beylerbeyli amcanın sandığa gidecek kimsesi yok (amca_soz/cocuklar/takil; h2w, h5b) · h3w kapıda ikizler (ikiz_ninni/tepsi/don; h3v, h5b).
