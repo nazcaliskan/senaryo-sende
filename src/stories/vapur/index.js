@@ -58,7 +58,7 @@ export default { id: 'vapur', ad: 'Yedi Bindi, Altı İndi', tur: 'Cinayet', sur
     kemal: { ad: 'Kemal Usta', renk: 0xe8e2d4, sac: 0x9a948c, ek: ['biyik', 'onluk'] },
     cemal: { ad: 'Cemal Ulubay', renk: 0x2e2a36, sac: 0xd9d6d0, ek: ['kravat'] }
   },
-  guven: { metin: 2, ece: 2, nazli: 2, komiser: 2 },
+  guven: { metin: 2, ece: 2, nazli: 2, komiser: 2, fikret: 2 },
   iliskiler: { metin: { ad: 'Metin' }, komiser: { ad: 'Komiser Feride', tur: 'guven' } },
   deliller: {
     ihbar: { ad: 'İsimsiz e-posta', t: 'Seni vapura çağıran ileti: “Son vapur kimseyi beklemez; bu gece Cemal Ulubay her şeyi anlatacak.”' },

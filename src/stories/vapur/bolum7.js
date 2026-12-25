@@ -1,539 +1,311 @@
 import { N } from '../_ortak.js';
 import { komiser, yusuf } from './kadro.js';
 
-// Yedi Bindi, Altı İndi · 1. Sezon · Bölüm 7: "Telefondaki Ses"
-// Biçim: src/stories/yali/bolum2.js başındaki açıklamayla aynı. Kanon ve sezon planı: docs/VAPUR_KANON.md.
-// Yapı: Kadıköy Emniyeti, pazartesi sabahı (ifade, Nazlı’nın mesajı, 112 kaydı) -> Adli Tıp (Kaptanın otopsisi) ->
-// Adli Tıp’ın önü (Bora) -> Cihangir merdivenleri (Ece) -> Emniyet, akşam (Metin gözaltında) -> Moda sahili, gece (Nazlı)
-// -> oyuncunun apartmanı (kapıcının kamerası) -> gece telefonu: Nazlı karakola gelip ifade verdi (bölüm sonu).
-// MEKÂNLAR: resmi_daire (Kadıköy Emniyeti), hastane (Adli Tıp Kurumu: soğuk koridor, çelik kapılar, floresan),
-//   sokak (Adli Tıp’ın önü; Cihangir’in merdivenli sokakları; Moda sahili, gece), apartman (oyuncunun apartmanı:
-//   giriş katı, kapıcı dairesi, merdiven boşluğu, üçüncü kattaki ev).
-// Sahnede olmayan yeni kişi: Nurettin Efendi (apartmanın kapıcısı; oğlu kapının üstüne bir kamera taktı). Adli Tıp’ta
-//   Dr. Selma Kıray (yalnızca anlatıcı aktarır).
-//
-// Önceki bölümlerden okunan bayraklar: nazli_git / nazli_gitme / nazli_cevapsiz, nazliyi_aradin6, bilege_baktin,
-//   koske_baktin, kalasa_baktin, bora_nerede / bora_uyardin, ece_ozur / ece_sordun4 / ece_gectin, yokusta_opustun /
-//   yokusta_sordun, zarf_actin, tersaneye_kostun, metinle_gittin, iskeleden_gittin, nazliya_soyledin, salonda_kaldin.
-// Bu bölümün bayrakları (sonraki bölümler kullanır):
-//   mesaji_gosterdin / mesaji_sakladin / nazliya_once     Nazlı’nın 00.52 mesajını Komisere gösterdin mi
-//   kaydi_dinledin / ece_dinlesin / sevim_dinlesin       112 kaydını kim dinledi
-//   doktora_bilek / doktora_saat / doktora_cep           Adli Tıp’ta neyi sordun
-//   boraya_inandin / borayi_sikistirdin / bora_komisere  Bora’nın tersane anlatısı
-//   ece_tanik / ece_sus / ece_tuzak                      Ece’den ne istedin
-//   metine_inandim / metine_sordun / metine_sustun       gözaltındaki Metin’e ne dedin
-//   nazli_yalan_yuz / nazli_inanmis / nazli_takip         Moda sahilinde Nazlı
-//   kamera_izledin / kamera_komisere / kamera_sakla       kapıcının kamerası
+// Yedi Bindi, Altı İndi · 1. Sezon · Bölüm 7: "Telefondaki Ses" (pazartesi)
+// 2026-12 yeniden yazım. Kanon ve karar omurgası: docs/VAPUR_KANON.md
+// Mekânlar: resmi_daire/gergin ve resmi_daire/gece (emniyet), hastane/gece (Adli Tıp), sokak/gergin, sokak/gece (Moda sahili),
+//   apartman/gece.
+// KARAKTERLER: komiser, ece, sevim, bora, metin, yusuf, nazli. Konuşmayan: Dr. Selma Kıray, kapıcı Nurettin Efendi.
+// Büyük kararlar: k7_goster / k7_sakla (g1: Nazlı’nın 00.52 mesajı), k7_haber_hayri / k7_haber_soru / k7_haber_yok (g10: manşet).
+// Okunan önceki bayraklar: k2_ece_sakla, k4_bora_al, k4_anlasma, k5_hayri_sakla, k5_hayri_komiser, k6_opus, k6_sor, guvertede, bilege_baktin.
+// Mini oyunlar: g7sohbet (Ece yazıyor), g7kanit (Metin’in gecesi). Süreli karar: g1.
 
 export const cast = { komiser, yusuf };
 
 export const bolum7 = {
-  start: 'g1',
+  start: 'g7soguk',
+  gorevler: [
+    { id: 'v7_ses', ad: 'Telefondaki ses', alt: 'Kaptan Hayri öldü. 112’yi arayan bir kadın sesi var ve şehir bir katil istiyor.',
+      adimlar: [{ id: 'kayit', ad: '112 kaydını dinle' }, { id: 'doktor', ad: 'Adli Tıp’a bir şey sor' }, { id: 'metin', ad: 'Metin’in gecesini kanıtla' }], gerek: 2,
+      odul: { guven: { metin: +1 }, not: 'Metin sana daha çok güveniyor.' } }],
+  onceki: [
+    ['Nazlı’ya “git” dedin. Gitti.', 'k6_git'],
+    ['Nazlı’ya “gitme” dedin. Yine de gitti.', 'k6_gitme'],
+    ['Nazlı’nın sorusunu cevapsız bıraktın.', 'k6_cevapsiz'],
+    ['Kuzguncuk yokuşunda Metin’i öptün.', 'k6_opus'],
+    ['Kaptan Hayri Hasköy tersanesinde suda bulundu. Nazlı “Karaköy’de bekledim” diye yazdı; iskele bomboştu.']],
   nodes: {
-    // ---------- Emniyet, sabah ----------
-    g1: { set: 'resmi_daire', bolum: 'Bölüm 7 · Telefondaki Ses', mood: 'gergin', on: ['komiser'], lines: [
-      [N, 'Bir adam boğuldu ve son kelimeleri bir kadının sesiyle bir kayda geçti. Bu sabah o kaydı dinleyebilecek tek kişi sensin. Ya da dinletebilecek.'],
-      [N, 'Kadıköy Emniyeti, pazartesi, sabah yedi buçuk. Aynı kirli yeşil duvarlar, aynı sabit floresan. Masada bu sefer bir poşet değil, bir dizüstü bilgisayar var.'],
-      [N, 'Komiser Feride uyumamış. Gözaltları mor ama topuzu yine kusursuz. Önünde üç boş plastik bardak ve yarıya inmiş bir dördüncü.'],
-      ['komiser', 'Kaptan Hayri boğulmuş. Kalbi de durmuş; hangisi önce, Adli Tıp söyleyecek.'],
-      ['komiser', 'Gece yarısı Karaköy’deydiniz, Kaptanı beklediniz. Kaç kişi sizi gördü?'],
-      [N, 'Bir balıkçı, bir simitçinin indirilmiş tentesi, bir bank ve bankta çakıyla çizilmiş bir vapur. Kimse.'],
-      [N, 'Taksiye atlayıp tersaneye koştun. Taksicinin fişi cebinde, saat on iki kırk. Komiser fişe bakıp defterine yazıyor.', 'tersaneye_kostun'],
-      ['komiser', 'Kaptanla bir randevunuz vardı. Ona bir telefon geldi, yirmi üçü beşte. Rıza’nın kızı. Sonra yirmi üçü kırkta 112.'],
-      [N, 'Telefon cebinde ve içinde gece yarısını elli iki geçe gelmiş bir mesaj var: “Karaköy’de kalasın başında bekledim; Kaptan gelmedi.”'],
-      [N, 'O mesajın ilk cümlesini sen kurdun: git, dinle. Nazlı gitti. Ama nereye?', 'nazli_git'],
-      [N, 'Gitme demiştin, Nazlı da haklı olanı hiç seçmediğini yazmıştı. Gitti. Ama nereye?', 'nazli_gitme'],
-      [N, 'Cevap vermemiştin. Nazlı cevapsızlığı da bir cevap gibi okumuş ve gitmiş. Nereye?', 'nazli_cevapsiz'],
-      [N, 'Akşam sekizde onu aramıştın: evdeyim, yazıyorum, belki giderim, belki gitmem.', 'nazliyi_aradin6'],
-      [N, 'Komiser cebinde bir yük taşıdığını görüyor. Bu hafta bunu herkes görüyor.']],
-      ipucu: 'Bir mesajı göstermek bir kapıyı polise açar. Saklamak onu sana bırakır. Önce sahibine sormak ise bir kadına son bir şans vermektir; Kaptanın yaptığı gibi.',
+    g7soguk: { set: 'resmi_daire', mood: 'gece', soguk: true, lines: [
+      [N, 'Bir hoparlörden kırk saniyelik bir kayıt çalıyor. Arkada su sesi var.'],
+      [N, 'Alçak, fısıltıya yakın bir kadın sesi: “Yüz on iki. Hasköy tersanesi. Bir adam suya düştü.”'],
+      [N, 'Ses duraksıyor, bir cümlenin sonunu bekler gibi. “Son vapurun kaptanı. Çabuk.”'],
+      [N, 'Kayıt bitiyor. Odadaki herkes sana bakıyor.']],
+      next: 'g1' },
+
+    g1: { set: 'resmi_daire', mood: 'gergin', bolum: 'Bölüm 7 · Telefondaki Ses', on: ['komiser'], lines: [
+      [N, 'Pazartesi, sabah sekiz. Kadıköy Emniyeti’nde yine aynı oda, aynı karton bardak; ama Komiser bu sefer oturmuyor, pencerenin önünde ayakta duruyor.'],
+      ['komiser', 'Karaköy iskelesinin kameraları. On birden on iki buçuğa kadar saçağın altında kimse yok. Bankta yalnızca siz varsınız; on ikiye yirmi kala oturmuşsunuz.'],
+      ['komiser', 'Kaptan’ı bekliyordunuz. Size söz vermişti, değil mi? Ama bana söylemediniz.', 'k5_hayri_sakla'],
+      ['komiser', 'Size evde kalın dedim, kalmadınız. Ama en azından bana söylemiştiniz; bunu unutmuyorum.', 'k5_hayri_komiser'],
+      [N, 'Telefonun cebinde. Ekranda Nazlı’nın gece on ikiyi elli iki geçe yazdığı mesaj duruyor: “Karaköy’de kalasın başında bekledim.”'],
+      [N, 'Kameralar saçağın altında kimseyi görmedi. Nazlı yalan söylüyor ve Komiser bunu bilmiyor.'],
+      ['komiser', 'Bana göstermediğiniz bir şey var mı?']],
+      sure: 12, soru: 'Nazlı’nın mesajını Komiser’e gösterecek misin?',
+      ipucu: 'Mesajı gösterirsen Komiser Nazlı’ya gider. Saklarsan Nazlı’nın yalanı yalnızca senin elinde kalır.',
       choices: [
-        { t: 'Mesajı göster: “Bu saatte Karaköy’deydim. O yoktu.”', to: 'g1a', set: 'mesaji_gosterdin', guven: { komiser: +1 }, toast: 'Komiser ekrana uzun uzun baktı.' },
-        { t: 'Mesajı gösterme. Yalnızca saatleri anlat.', to: 'g1b', set: 'mesaji_sakladin' },
-        { t: '“Önce ona soracağım. Sonra size.”', to: 'g1b', set: 'nazliya_once', guven: { komiser: -1, nazli: +1 } }] },
+        { t: 'Telefonu masaya koy, mesajı göster.', to: 'g1a', set: 'k7_goster', guven: { komiser: +1, nazli: -1 },
+          buyuk: 'Nazlı’nın yalanını Komiser’e gösterdin.' },
+        { t: '“Hayır, yok.” Telefonu cebinde tut.', to: 'g1b', set: 'k7_sakla', guven: { komiser: -1 }, varsayilan: true,
+          buyuk: 'Nazlı’nın yalanını Komiser’den sakladın.' }] },
 
     g1a: { set: 'resmi_daire', mood: 'gergin', on: ['komiser'], lines: [
-      [N, 'Telefonu masaya koyup ekranı Komisere çeviriyorsun.'],
-      [N, 'İki kez okuyor, sonra mesajın üstündeki saate, sonra taksi fişine, sonra kendi defterine bakıyor.'],
-      ['komiser', 'On bir buçuktan on ikiye kadar Karaköy. Siz on ikiye yirmi kala oradaydınız.'],
-      ['komiser', 'İskele büyüktür. Saçak uzundur. Bir avukat bunu söyler.'],
-      [N, 'Bunu söylerken sesinde hiç inanç yok. Bir avukatın sesini taklit ediyor, hem de bilerek kötü taklit ediyor.'],
-      ['komiser', 'Karaköy iskelesinde üç kamera var. Bugün öğlene kadar kayıtlar gelir. Bir kadın saçağın altında yarım saat durduysa, görürüz.'],
-      [N, 'Telefonunun fotoğrafını çekiyor. Mesaj artık bir delil, yalnızca senin cebinde değil, bir dosyada.'],
-      ['komiser', 'Teşekkür ederim. Bunu göstermek kolay değildi. Bu kadın size romanını verdi.'],
-      [N, 'Bir memur kapıyı tıklatıp başını uzatıyor. Komiser elini kaldırıyor ve memur başını geri çekiyor, kapı yine kapanıyor.'],
-      [N, 'Telefonunu geri alıyorsun. Mesaj ekranda hâlâ duruyor. Artık yalnızca senin değil, ve bu tuhaf bir şekilde yükünü hem hafifletiyor hem ağırlaştırıyor.']],
+      [N, 'Komiser mesajı iki kez okuyor. Kalemini kulağının arkasından alıp saati defterine yazıyor: 00.52.'],
+      ['komiser', 'On bir buçuktan on ikiye kadar Karaköy’de beklemiş. Kameraya göre Karaköy’de bekleyen tek kişi sizsiniz.'],
+      ['komiser', 'Teşekkür ederim. Bunu bugün kendisine soracağım. Siz bir şey yapmayın. Gerçekten, hiçbir şey.']],
       next: 'g2' },
 
     g1b: { set: 'resmi_daire', mood: 'gergin', on: ['komiser'], lines: [
-      [N, 'Telefonu cebinde tutup saatleri anlatıyorsun: Karaköy, bank, balıkçı, Metin’in telefonu, tersane.'],
-      [N, 'Komiser yazıyor. Cebine bir kez bakıyor, sonra bir daha bakmıyor.'],
-      [N, '“Önce ona soracağım” diyorsun ve Komiser kalemini masaya bırakıyor.', 'nazliya_once'],
-      ['komiser', 'Kaptan da önce ona sormak istedi. Bir şans. Sonuç ortada.', 'nazliya_once'],
-      ['komiser', 'Ben size bir şey yasaklayamam. Ama bir şey isteyebilirim: o kadına bir şey sorarken bir kalasın üstünde durmayın.', 'nazliya_once'],
-      ['komiser', 'Bir şey saklıyorsunuz. Saklamak hakkınız. Ben de bulmayı hakkım sayarım.', 'mesaji_sakladin'],
-      ['komiser', 'Karaköy iskelesinin kameraları öğlene gelir. Siz söylemeseniz de oranın kamerası söyler.'],
-      [N, 'Telefonun cebinde ağırlaşıyor. Perşembe gecesi o cepte başkasının telefonu vardı. Şimdi kendi telefonun bile başkasının sırrını taşıyor.']],
+      [N, '“Yok” diyorsun. Komiser bir süre gözünün içine bakıyor; sonra defterine bir şey yazıp kapatıyor.'],
+      ['komiser', 'Peki. Bir yalan bazen yalnızca söyleyeni korur, bazen de yakar. Göreceğiz.'],
+      [N, 'Telefon cebinde ağırlaşıyor. Mesaj orada; Nazlı’yla aranızda.']],
       next: 'g2' },
 
-    g2: { set: 'resmi_daire', mood: 'gece', on: ['komiser'], lines: [
-      [N, 'Komiser dizüstü bilgisayarı kendine çevirip bir dosya açıyor. Ekranda kırk saniyelik kısa bir ses dalgası var.'],
-      ['komiser', '112 kaydı. Yirmi üçü kırk. Kaptanın telefonundan.'],
-      ['komiser', 'Bunu size dinletmem yasak değil. Ama doğru da değil. Bir tanık sesi tanıyabilir; ama bir tanık bir sesi tanıdığına da inanabilir. Bu ikisi farklı.'],
-      [N, 'Kulaklığı sana uzatmıyor. Yalnızca masanın üstüne, ikinizin arasına koyuyor.'],
-      [N, 'Kaptanı sen tanıyordun: iki gece, bir köşk, bir telefon. Ama bu sesi kim tanıyabilir? Bu sesi kim yıllarca, her hafta duymuş olabilir?'],
-      [N, 'Ece. Pazartesi prova okumaları. En ağır sahnede sesini kısar, demişti.', 'ece>=3'],
-      [N, 'Sevim. Otuz iki yıl bir yapımcının evinde. Yapımcının yanında yirmi yıl çalışmış bir kadının sesini tanımaması imkânsız.']],
-      ipucu: 'Sesi kendin dinlersen bir kayıt bilirsin. Birine dinletirsen bir tanık kazanırsın; doğru kişiyse.',
+    g2: { set: 'resmi_daire', mood: 'gece', on: ['komiser'], adim: 'v7_ses.kayit', delil: 'ses_kaydi', lines: [
+      [N, 'Komiser bir dizüstü bilgisayar açıp sana bir kulaklık uzatıyor. Kırk saniyelik kayıt yeniden çalıyor, bu sefer yalnızca senin için.'],
+      [N, '“Yüz on iki. Hasköy tersanesi. Bir adam suya düştü.” Bir duraklama oluyor; sanki cümlenin sonunda bir kalem kaldırılıp bekleniyor. “Son vapurun kaptanı. Çabuk.”'],
+      ['komiser', 'Kadın adını vermiyor. Kaptan’ın kendi telefonundan arıyor, sonra kapatıyor. Telefon suyun dibinden çıktı.'],
+      ['komiser', 'Bu sesi tanıyabilecek biri lazım. Ama kime dinletirsem o kişi de bir şey öğrenecek.'],
+      [N, 'Kulaklığı çıkarıyorsun. Sesin her kelimesi, her duraklaması kafanın içinde dönüp duruyor.']],
+      ipucu: 'Bir ses en iyi, onu yıllarca duyan biri tarafından tanınır. Ama dinleyen de korkabilir.',
       choices: [
-        { t: 'Kulaklığı tak. Dinle.', to: 'g2a', set: 'kaydi_dinledin', delil: 'ses_kaydi' },
-        { t: '“Ece Dalgıç’a dinletin. O sesleri tanır.”', to: 'g2b', set: 'ece_dinlesin', guven: { ece: +1, komiser: +1 } },
-        { t: '“Sevim Hanım’a dinletin.”', to: 'g2c', set: 'sevim_dinlesin' }] },
+        { t: '“Ece’ye dinletin. Yıllardır o sesi okuma provalarında duyuyor.”', to: 'g2e', set: 'ece_dinlesin' },
+        { t: '“Sevim Hanım’a dinletin.”', to: 'g2s', set: 'sevim_dinlesin' },
+        { t: '“Kimseye dinletmeyin. Bir sesle kimse tutuklanmaz.”', to: 'g2k', set: 'kaydi_dinledin' }] },
 
-    g2a: { set: 'resmi_daire', mood: 'gece', on: ['komiser'], lines: [
-      [N, 'Kulaklığı takıyorsun: bir cızırtı, bir rüzgâr, uzakta bir köpek.'],
-      [N, 'Sonra bir kadın sesi. Alçak, fısıltıya yakın, ama net, her kelime bir taş gibi yerine konuyor.'],
-      [N, '“112. Hasköy tersanesi. Bir adam suya düştü.”'],
-      [N, 'Bir duraklama. Kısa, bilinçli, bir cümleyi bitirmeden durduran bir duraklama.'],
-      [N, '“Son vapurun kaptanı. Çabuk.”'],
-      [N, 'Operatör adını ve yerini soruyor. Kadın cevap vermiyor ve hat kapanıyor.'],
-      [N, 'Son vapurun kaptanı. Bir adın değil, bir unvanın sesi. Kaptan da onu telefonuna Rıza’nın kızı diye kaydetmişti. Unvanlar, unvanlar.'],
-      [N, 'Kulaklığı çıkarıyorsun. Komiser yüzüne bakıyor ve bir şey sormuyor.'],
-      [N, 'Kaydın sonunda, hat kapanmadan hemen önce çok kısa bir ses daha vardı. Bir kâğıdın katlanışı mı, rüzgârın bir şeye çarpışı mı?'],
-      [N, 'Bir kez daha dinlemek istiyorsun ama Komiser bilgisayarı kapatıyor: “Bir kere yeter. İkincide kulağınız bir şey uydurmaya başlar.”']],
+    g2e: { set: 'resmi_daire', mood: 'gece', on: ['ece', 'komiser'], lines: [
+      [N, 'Bir saat sonra Ece geliyor; topuksuz ayakkabılar, rimelsiz gözler. Kulaklığı takıp kaydı dinliyor ve sonuna gelmeden çıkarıyor.'],
+      ['ece', 'Nazlı Abla. En ağır sahnede böyle okur. Cümleyi bitirmeden durur, sonra son kelimeyi söyler.'],
+      ['ece', 'Ama bunu mahkemede söylemem. Bir duraklamayla kimseyi yakmam. Sen de yakma.'],
+      [N, 'Komiser defterine bir şey yazıyor. Ece kulaklığı masaya bırakıp sana bakmadan çıkıyor.']],
       next: 'g3' },
 
-    g2b: { set: 'resmi_daire', mood: 'gece', on: ['komiser'], lines: [
-      [N, 'Komiser kaşını kaldırıp indiriyor.'],
-      ['komiser', 'Oyuncu. Her gün başka bir sesle konuşan biri. İyi fikir mi, kötü fikir mi, bilmiyorum.'],
-      ['komiser', 'Bir oyuncu bir sesi taklit edebilir de. Tanıyabilir de. Ben ikisini birbirinden ayıramam; belki siz ayırırsınız.'],
-      [N, 'Telefonunu alıp bir numara çeviriyor. Ece’nin numarası ifade gecesinden beri onda var.'],
-      [N, '“Öğleden sonra emniyete gelin” diyor telefona, “bir şey dinleteceğim.” Ve kapatıyor.'],
-      [N, 'Kulaklığı kilitlemeden çekmeceye koyuyor. Çekmece aralık kalıyor ve bir kablonun ucu dışarı sarkıyor.'],
-      ['komiser', 'Siz de gelin isterseniz. Ama dinlerken yanında oturmayın. Bir tanığın yanında biri otururken tanık kendi kulağıyla değil, yanındakinin yüzüyle dinler.']],
+    g2s: { set: 'resmi_daire', mood: 'gece', on: ['sevim', 'komiser'], lines: [
+      [N, 'Sevim Hanım gelip kaydı dinliyor. Eldivenlerini çıkarmamış.'],
+      ['sevim', 'Ece. Kızın sesi bu. Fısıldarken hep böyle konuşur.'],
+      [N, 'Kaydı bir daha istiyor. Bu sefer “Son vapurun kaptanı” kısmında gözlerini kapatıyor.'],
+      ['sevim', 'Hayır. Yanıldım. Ece böyle durmaz, hızlı konuşur. Bu başka biri. Bilmiyorum.']],
       next: 'g3' },
 
-    g2c: { set: 'resmi_daire', mood: 'gece', on: ['komiser'], lines: [
-      [N, 'Komiser bir an düşünüp başını sallıyor.'],
-      ['komiser', 'Dul bir kadın. Kocasının yirmi yıllık senaristini tanır. Mantıklı.'],
-      [N, 'Sevim’i arıyor. Konuşma kısa sürüyor ve kapatıyor.'],
-      ['komiser', 'Öğlen gelecek. “Kimin sesi olacak ki, Ece’nin” dedi. Daha dinlemeden.'],
-      [N, 'Daha dinlemeden. Sevim’in bu hafta Ece’ye bakışını hatırlıyorsun. Perşembe gecesi eldivenlerini çıkarıp ellerini dizlerinde bir mahkeme heyeti gibi birleştirdiği o an.'],
-      ['komiser', 'Bazen bir tanık sesi değil, kendi kuşkusunu tanır. Bunu da not ederim.']],
+    g2k: { set: 'resmi_daire', mood: 'gece', on: ['komiser'], lines: [
+      ['komiser', 'Haklısınız. Bir sesle kimse tutuklanmaz. Ama bir sesle bir kapı çalınır.'],
+      [N, 'Komiser bilgisayarı kapatıyor. Kaydın son duraklaması kulağında kalıyor: bir cümlenin sonunda bekleyen kalem.']],
       next: 'g3' },
 
-    // ---------- Adli Tıp ----------
     g3: { set: 'hastane', mood: 'gece', on: ['komiser'], lines: [
-      [N, 'Adli Tıp Kurumu: uzun, soğuk bir koridor, çelik kapılar, floresan ve dezenfektan. Bir yerde bir kapı açılıp kapanıyor, ardından bir ağlama sesi geliyor.'],
-      [N, 'Komiser seni buraya getirdi. Neden getirdiğini sormadın, belki o da bilmiyor.'],
-      [N, 'Dr. Selma Kıray elinde bir dosyayla çıkıyor. Kısa saçlı, gözlüklü, sesi koridorun soğuğu kadar düz.'],
-      [N, 'Ölüm sebebi boğulma, ama boğulmadan önce bir kalp krizi. Suyun içindeyken bilinci yarı açık olabilir, olmayabilir de.'],
-      [N, 'Ölüm saati yirmi üçü otuz ile yirmi üçü kırk beş arası. Midede çay var, alkol yok. Tırnakların altında pas, yosun ve başka bir şey.'],
-      [N, 'Siyah, ince yün lifleri. Kaşmir olabilir. Kaptanın ceketi kaşmir değil.'],
-      [N, 'Pervazda iki bardak görmüştün, biri içilmemişti. Midede çay olduğuna göre kendi bardağını içmiş.', 'koske_baktin'],
-      [N, 'Bileğindeki morlukları görmüştün: dört küçük oval, bir büyük. Doktor şimdi aynısını bir dosyadan okuyor.', 'bilege_baktin'],
-      [N, 'Kalasın üstünde ortasına kadar gidip dönen topuksuz bir iz görmüştün.', 'kalasa_baktin'],
-      [N, 'Doktor dosyayı kapatıp bir sorun olup olmadığını soruyor. Komisere değil, sana. Komiser seni “Tanık” diye tanıtmış.']],
-      ipucu: 'Bir doktor sana üç şeyden birini anlatır: bir bilek, bir saat, bir cep. Hangisi senin defterinde boşsa onu sor.',
+      [N, 'Öğle üzeri Komiser seni Adli Tıp’a götürüyor. Koridor soğuk ve lavanta kokuyor; bir odadan alçak sesle bir radyo geliyor.'],
+      [N, 'Doktor Selma Kıray elli yaşlarında, kısa saçlı, gözlüğünü alnına itmiş bir kadın. Raporu Komiser’e uzatıp sana bakıyor.'],
+      [N, '“Önce kalp krizi” diyor, “sonra boğulma. Ölüm saati on bir buçukla on biri kırk beş arası. Midede çay var, alkol yok. Suya düştüğünde yaşıyordu; beş, belki on dakika.”'],
+      [N, '“Tırnaklarının altında pas, yosun ve siyah, ince bir yün lifi var. Kaşmir olabilir. Biri ona sarılmış ya da o birine tutunmuş.”'],
+      ['komiser', 'Bir şey daha soracaksanız şimdi sorun. Doktor Hanım’ın yirmi dakikası var.']],
+      ipucu: 'Bir ceset üç şey anlatır: ne zaman, nasıl ve kimin dokunduğu.',
       choices: [
-        { t: '“Bileğindeki morluklar. Nasıl bir el?”', to: 'g3a', set: 'doktora_bilek', delil: 'bilek_izi' },
-        { t: '“Suya düştüğünde ölmüş müydü, yaşıyor muydu?”', to: 'g3b', set: 'doktora_saat' },
-        { t: '“Ceplerinden ne çıktı?”', to: 'g3c', set: 'doktora_cep', guven: { komiser: +1 } }] },
+        { t: '“Bileğindeki morluklar?”', to: 'g3a', set: 'doktora_bilek', delil: 'bilek_izi', adim: 'v7_ses.doktor' },
+        { t: '“Kesin saat verebilir misiniz?”', to: 'g3b', set: 'doktora_saat', adim: 'v7_ses.doktor' },
+        { t: '“Ceplerinde ne vardı?”', to: 'g3c', set: 'doktora_cep', adim: 'v7_ses.doktor' }] },
 
-    g3a: { set: 'hastane', mood: 'gece', on: ['komiser'], lines: [
-      [N, 'Doktor gözlüğünü düzeltip dosyadan bileğin yakın çekim fotoğrafını çıkarıyor.'],
-      [N, 'Bileğin iç tarafında yan yana, biraz eğik dört oval iz. Dış tarafta, başparmağın bastığı yerde daha büyük bir tane.'],
-      [N, '“Sağ el” diyor doktor, “küçük bir el. Parmaklar ince ve uzun, tırnaklar kısa kesilmiş, iz bırakmamış. Bir kadın eli olabilir; bir genç eli de.”'],
-      [N, '“Sıkıca tutmuş. Birkaç saniye değil, daha uzun; bir dakikaya yakın.”'],
-      [N, 'Bir dakika. Bir kadının ince eli, suyun üstünde ağır bir adamın bileğini bir dakika tutmuş. Sonra?'],
-      [N, '“Bırakmış” diyor doktor, “ya da kayıp gitmiş. Islak bilek tutulmaz.”'],
-      [N, 'Bir kadın eli, bir genç eli. Komiser iki ifadeyi defterine yazıyor. Aralarına bir çizgi değil, bir virgül koyuyor.'],
-      [N, 'Komiser önce fotoğrafa, sonra kendi eline bakıyor. Kendi parmaklarının kısa ve kalın olduğunu fark ettiğini görüyorsun.']],
+    g3a: { set: 'hastane', mood: 'gece', lines: [
+      [N, '“Sağ el” diyor doktor, “küçük ve ince parmaklı. Bir dakikaya yakın tutmuş. Bu kadar uzun tutan biri ya çekmeye çalışmıştır ya da bırakmamaya.”'],
+      [N, '“Ama ıslak bir bilek tutulmaz” diye ekliyor. “Kayar.” Tersanede örtünün kenarından gördüğün dört küçük morluk gözünün önüne geliyor.', 'bilege_baktin']],
       next: 'g4' },
 
-    g3b: { set: 'hastane', mood: 'gece', on: ['komiser'], lines: [
-      [N, 'Doktor bir an duraksıyor. Bu soruyu sevmiyor gibi, ya da çok seviyor.'],
-      [N, '“Yaşıyordu” diyor, “ciğerlerde su var, nefes almış. Kalbi tekliyordu ama durmamıştı.”'],
-      [N, '“Kalas kaygan; kalbi sıkıştı, dengesini kaybetti, düştü. Ya da itildi. İtildiğini kanıtlayan bir şey yok, itilmediğini kanıtlayan bir şey de.”'],
-      [N, '“Suya düştüğünde biri yanındaydı ve bileğinden tutmuş. Sonra...”'],
-      [N, 'Sonra yirmi üçü kırkta bir kadın 112’yi aramış: son vapurun kaptanı, çabuk.'],
-      [N, 'Ekip yirmi dakikada gelmiş ve kimseyi bulamamış. Kaptan suyun içinde, halatların arasında yarım saat daha yaşamış olabilir mi?'],
-      [N, 'Komiserin kalemi defterin üstünde donmuş. Yirmi dakika; “çabuk” diyen ses telefonu kapattıktan sonra nereye gitti?'],
-      [N, 'Doktor bu soruyu senin yüzünde görüyor: “Belki on dakika. Belki beş.” Gözlüğünü çıkarıp siliyor.']],
+    g3b: { set: 'hastane', mood: 'gece', lines: [
+      [N, '“Kalbi on bir buçuk gibi sıkıştı” diyor doktor. “Suya on bir otuz beşle otuz sekiz arası düştü. On biri kırkta biri 112’yi aradıysa, düştüğü anı görmüştür.”'],
+      [N, 'Biri onun düştüğünü gördü, iki dakika bekledi, sonra aradı ve kaçtı.']],
       next: 'g4' },
 
-    g3c: { set: 'hastane', mood: 'gece', on: ['komiser'], lines: [
-      [N, 'Doktor Komisere bakıyor, Komiser başıyla izin veriyor ve doktor bir poşet listesi okuyor.'],
-      [N, 'Bir cüzdan, bir anahtar destesi, kısa ve ucu kör bir kurşun kalem, katlanmış bir mendil.'],
-      [N, 'Bir de dört gündür bir cepte taşınmış, kabuğu sertleşmiş, kurumuş bir mandalina.'],
-      [N, 'Perşembe gecesi Fehime Teyze’nin filesinden kaçıp Kaptanın ayakkabısına çarpan mandalina. Kaptan onu alıp bir an bakmış ve cebine koymuştu.'],
-      [N, '“Bir şey daha” diyor doktor, “sol göğüs cebi boş ve düğmesi açık. Islanmadan önce açılmış; ipliği gerilmemiş.”'],
-      ['komiser', 'Biri cebinden bir şey almış. Kaptan suya düşmeden önce.'],
-      [N, 'Yırtık sayfa. Köşkteki defterde bu akşamın sayfasından sonrası yırtılmıştı. Kaptan onu göğüs cebine mi koymuştu?', 'koske_baktin']],
+    g3c: { set: 'hastane', mood: 'gece', lines: [
+      [N, '“Cüzdan, anahtar, kör bir kurşun kalem, bir mendil” diyor doktor. “Bir de sağ cebinde kurumuş bir mandalina vardı. Birkaç günlük.”'],
+      [N, '“Sol göğüs cebi suya düşmeden önce açılmış; düğmesi sağlam ama ilik değil. Cep boş.” Perşembe gecesi Fehime Teyze’nin eksik mandalinası Kaptan’ın cebine girmiş. Göğüs cebindeki her ne idiyse, biri onu almış.']],
       next: 'g4' },
 
-    // ---------- Adli Tıp’ın önü: Bora ----------
     g4: { set: 'sokak', mood: 'gergin', on: ['bora'], lines: [
-      [N, 'Adli Tıp’ın önünde gri bir gökyüzü, ıslak asfalt ve bir otobüs durağı var. Durakta kravatsız, tıraşsız biri tek başına oturuyor.'],
-      [N, 'Bora. Seni görünce kalkıyor. Ellerini cebine sokuyor, çıkarıyor, yine sokuyor.'],
-      ['bora', 'İfade verdim. Sabah altıda aldılar beni. Arabam tersanenin kamerasında. Yirmi üçten yirmi üçü yirmi beşe kadar.'],
-      [N, 'Gri, eski bir Alman arabası. Ona nerede olacağını sormuştun, on bir, tersanenin kapısında, demişti.', 'bora_nerede'],
-      [N, 'Onu uyarmıştın: Kaptana para teklif edersen ikinizi de yakarsın. Yine de gitmiş.', 'bora_uyardin'],
-      ['bora', 'Kaptanla konuştum. Köşkte. Para vermedim; yemin ederim vermedim. Teklif ettim; güldü.'],
-      ['bora', '“Ben bir kere para aldım” dedi. “Yirmi iki yıl önce. Bir daha almam. Ama sana tanıklık ederim, parasız. On biri kırkta seni gördüm.”'],
-      [N, 'Bunu söylerken sesi kırılıyor. Bir yabancının bedavaya verdiği şey, babasının otuz bir yılda vermediği şey.'],
-      ['bora', 'Sonra yirmi üçü yirmi gibi biri geldi. Kalasın başında. Kaptan beni gönderdi. “Git” dedi, “misafirim var.”'],
-      ['bora', 'Bir kadındı. Kalasın dibinde duruyordu. Yüzünü görmedim. Projektör arkasındaydı.'],
-      ['bora', 'Uzun, koyu bir palto. Şemsiyesi yoktu. Yağmur yoktu ama, o yüzden mi bilmiyorum.'],
-      [N, 'Polise de anlatmış ve Komiser defterine yazmış: bir kadın, bir palto, bir projektör.'],
-      ['bora', 'Bana inanmıyorlar. Ben de olsam inanmazdım. Borçlu oğul, tanık kaptan, ölü tanık.'],
-      [N, 'Cebinden boş gümüş matarasını çıkarıp kapağını açıyor, kokluyor ve kapatıyor. İçinde içecek bir şey yok, yalnızca alışkanlık.'],
-      ['bora', 'Dün gece eve dönünce bir şey yaptım. Bütün bahis uygulamalarını sildim. Saçma. Borç yine borç. Ama sildim.']],
-      ipucu: 'Bora doğruyu söylüyor olabilir. Ya da işine gelen doğruyu. İnanırsan yanında bir adam kazanırsın; sıkıştırırsan bir ayrıntı.',
+      [N, 'Adli Tıp’ın kapısında Bora bekliyor. Babasının gri Alman arabasını kaldırımın yarısına park etmiş; yüzü üç gecedir uyumamış gibi.'],
+      ['bora', 'Arabam tersanenin kamerasında, on birden on bir yirmi beşe kadar. Polis bana iki saat soru sordu. Sana anlatacağım, sonra hiç kimseye.'],
+      ['bora', 'Kaptan’a para teklif ettim, on biri kırkı tanıklık etsin diye. Güldü. “Babana benzemiyorsun” dedi, “bu iyi bir şey. Parasız da söylerim.”'],
+      ['bora', 'Senin aldığın paranın aynısıydı, biliyor musun? Aynı zarftan.', 'k4_bora_al'],
+      [N, 'Bora cebinden sigara paketini çıkarıyor, sigara içmediğini hatırlayıp geri koyuyor.'],
+      ['bora', 'On bir yirmi gibi kalasın dibine bir kadın geldi. Koyu, uzun palto, şemsiyesiz. Kısa, ince. Kalasta hiç ses çıkarmadan yürüdü, göğsüne bir dosya bastırıyordu.'],
+      ['bora', 'Kaptan ona bir kâğıt uzattı, almadı. Sonra bana döndü. “Rıza’nın kızı geldi” dedi. “Sen git.” Ben de gittim.']],
+      ipucu: 'Bora orada olduğunu söylüyor ve bir kadını gördüğünü. İnanırsan bir tanık kazanırsın; sıkıştırırsan bir yalanı yakalayabilirsin.',
       choices: [
-        { t: '“Sana inanıyorum.”', to: 'g4a', set: 'boraya_inandin', toast: 'Bora bir an gözlerini kapattı.' },
-        { t: '“Kadın. Boyu? Yürüyüşü? Kokusu? Bir şey hatırla.”', to: 'g4b', set: 'borayi_sikistirdin' },
-        { t: '“Bunu Komisere bir daha anlat. Benim yanımda.”', to: 'g4c', set: 'bora_komisere', guven: { komiser: +1 } }] },
+        { t: '“Sana inanıyorum, Bora.”', to: 'g4a', set: 'boraya_inandin' },
+        { t: '“On bir yirmi beşte çıkmışsın. Sonra geri döndün mü?”', to: 'g4a', set: 'borayi_sikistirdin' },
+        { t: '“Bunu Komiser’e kendin anlat. Şimdi.”', to: 'g4a', set: 'bora_komisere', guven: { komiser: +1 } }] },
 
     g4a: { set: 'sokak', mood: 'gergin', on: ['bora'], lines: [
-      [N, 'İnandığını söylüyorsun. Bora bir an gözlerini kapatıyor, açınca durağın camındaki kendi yansımasına bakıyor.'],
-      ['bora', 'Biri bana inanıyor. Yazmam lazım bunu bir yere.'],
-      [N, 'Bu sefer gerçekten gülüyor. Kısa, ama gerçek.'],
-      ['bora', 'Annem de inanmıyor. Annem bu sabah bana ilk kez “oğlum” demedi; “Bora” dedi. Otuz bir yılda ilk.'],
-      ['bora', 'Bir şey daha. Kaptan beni gönderirken bana bir şey söyledi. “Babana benzemiyorsun” dedi. “Bu iyi bir şey, bil.”'],
-      [N, 'Bunu söyleyip duraktan kalkıyor ve yürüyor. Arkasından bakarken omuzlarının ilk kez dik olduğunu görüyorsun.']],
-      next: 'g5' },
+      [N, 'Bora başını sallıyor. “İlk kez biri inanıyor” diyor. Telefonunu çıkarıp sana gösteriyor: bütün bahis uygulamalarını silmiş.', 'boraya_inandin'],
+      [N, 'Bora sana dik dik bakıyor. “Dönmedim” diyor. “Dönseydim belki hâlâ yaşardı. Bunu her gece düşüneceğim, sen merak etme.”', 'borayi_sikistirdin'],
+      [N, 'Bora Adli Tıp’ın kapısına dönüp bakıyor. Derin bir nefes alıp içeri yürüyor.', 'bora_komisere'],
+      [N, 'Telefonun titriyor. Ece yazıyor.']],
+      next: 'g7sohbet' },
 
-    g4b: { set: 'sokak', mood: 'gergin', on: ['bora'], lines: [
-      [N, 'Bora gözlerini kısıp hatırlamaya çalışıyor. Yüzü acıyormuş gibi.'],
-      ['bora', 'Boyu... benden kısa. Kaptandan kısa. İnce.'],
-      ['bora', 'Yürüyüşü... ses çıkarmadı. Kalasa bastığında ses çıkmadı. Ben bastığımda tahta gıcırdadı, o bastığında çıkmadı.'],
-      [N, 'Topuksuz. Kalasın üstünde küçük, düz tabanlı bir iz görmüştün.', 'kalasa_baktin'],
-      ['bora', 'Kokusu... yanından geçmedim. Uzaktaydı. Ama...'],
-      [N, 'Duruyor ve başını eğiyor.'],
-      ['bora', 'Bir şey vardı. Elinde. Bir defter mi, bir dosya mı. Göğsüne bastırıyordu. Kaptan ona bir şey uzattı, kâğıt gibi; o almadı.'],
-      [N, 'Göğsüne bastırılmış bir dosya. Perşembe gecesi Karaköy’de şemsiyesiz bir kadın da dosyasını yağmurdan korumak için paltosunun altına saklamıştı.', 'izledin_karakoy'],
-      [N, 'Bir kadın, bir dosya, uzatılan bir kâğıt. Defterine yazıyorsun. Bora yazdığını görüyor ve bu sefer itiraz etmiyor.']],
-      next: 'g5' },
-
-    g4c: { set: 'sokak', mood: 'gergin', on: ['bora', 'komiser'], lines: [
-      [N, 'Komiser kapıdan çıkıyor. Bora onu görünce bir adım geri çekiliyor, sonra durup bekliyor.'],
-      [N, 'Bora her şeyi yeniden, bu sefer daha yavaş anlatıyor. Komiser her cümlede saat, yer, ışık gibi bir şey soruyor.'],
-      ['komiser', 'Kalasın dibindeki kadın. Kaptanla konuştunuz mu önünde?'],
-      ['bora', 'Hayır. Kaptan beni hemen gönderdi. Ama onun adını söyledi. Adını değil; “misafirim” dedi. Sonra bir şey daha.'],
-      ['bora', '“Rıza’nın kızı geldi” dedi. Kendi kendine. Ben arabaya yürürken.'],
-      [N, 'Komiser defterine yazıp altını iki kez çiziyor.'],
-      ['komiser', 'Bunu sabah söylemediniz.'],
-      ['bora', 'Sabah sormadınız. Sabah herkes bana para sordu.'],
-      [N, 'Komiser bir an Bora’ya, sonra sana bakıyor. Yüzünde o çok kısa gülümseme, bir teşekkür.'],
-      ['komiser', 'Bora Bey, bir dahaki sefere sormadığım şeyleri de söyleyin. Size soru sormayı unutan çok olmuş belli.']],
-      next: 'g5' },
-
-    // ---------- Cihangir: Ece ----------
-    g5: { set: 'sokak', mood: 'gece', on: ['ece'], lines: [
-      [N, 'Öğleden sonra Cihangir. Basamaklarının kenarında saksılar, bir kedi ve bir bisiklet olan merdivenli bir sokak.'],
-      [N, 'Ece basamakların ortasına oturmuş. Siyah eşofman, beyaz spor ayakkabılar ve kimse tanımasın diye bir şapkanın altına sakladığı saçlar.'],
-      [N, 'Yine de herkes tanıyor. Aşağıdan geçen iki genç kız fısıldaşıp telefonlarını kaldırıyor, Ece görmezden geliyor. Şapka kamuflajı pek işe yaramadı.'],
-      [N, 'Emniyetten yeni çıkmış. Komiser ona kaydı dinletmiş.', 'ece_dinlesin'],
-      ['ece', 'Dinledim. Bir kere. İkinciye dayanamadım.', 'ece_dinlesin'],
-      ['ece', 'Son vapurun kaptanı. Çabuk. Arada bir duraklama.', 'ece_dinlesin'],
-      ['ece', 'Ben o duraklamayı biliyorum. Prova masasında yüz kere duydum. En ağır cümlede, cümleyi bitirmeden durur.', 'ece_dinlesin'],
-      ['ece', 'Nazlı Abla. Yüzde yüz demiyorum. Ama yüzde yüz demediğim bir şeyi hiç bu kadar bilmemiştim.', 'ece_dinlesin'],
-      [N, 'Komiser kaydı sana dinletmişti. Ece’ye kısa ve düz anlatıyorsun, o da dinlerken şapkasının siperini indiriyor.', 'kaydi_dinledin'],
-      [N, 'Sevim kaydı dinlemiş ve Ece bunu duymuş. Yüzü bembeyaz.', 'sevim_dinlesin'],
-      ['ece', 'Sevim Hanım “Ece’nin sesi” demiş. Biliyor musun? Sesimi taklit edebileceğimi söylemiş. Oyuncuymuşum ya.', 'sevim_dinlesin'],
-      ['ece', 'Dün gece set çekimindeydim. Kırk kişi beni gördü. Yine de.', 'sevim_dinlesin'],
-      [N, 'Koridorda ona özür dilemiştin. Bugün yanına oturduğunda omzunu omzuna hafifçe dokunduruyor, bir selam gibi.', 'ece_ozur'],
-      [N, 'Koridorda bergamotu neden söylemediğini sormuştun. Bugün o sorunun cevabını kendisi getirmiş gibi bakıyor.', 'ece_sordun4'],
-      ['ece', 'Bir şey daha. Nazlı Abla hiç topuklu giymez. Yirmi yıldır. Setlerde ses çıkarmamak için, der. Yazar bir sette görünmez olmalı.'],
-      ['ece', 'Ben de ondan öğrendim, sette ayakkabılarımı çıkarırım. Ondan öğrendim, her şeyi.'],
-      [N, 'Sesini kısıp basamakların aşağısına, şerit gibi görünen denize bakıyor.'],
-      ['ece', 'Ne yapmamı istiyorsun? Bir şey yapmak istiyorum. Yapmazsam bu hayatımın geri kalanında bu basamakta oturacağım.']],
-      ipucu: 'Ece bir tanık olabilir, bir oyuncu olabilir ya da yalnızca güvende kalabilir. Ne istediğin, onun bu hikâyede nerede duracağını belirler.',
+    g7sohbet: { set: 'sokak', mood: 'gece', on: ['ece'], lines: [
+      [N, 'Bir kaldırım taşına oturup mesajları açıyorsun.']],
+      ipucu: 'Ece bir şey biliyor. Ona ne sorduğun, sana ne kadarını söyleyeceğini belirler.',
+      oyun: { tur: 'sohbet', kim: 'ece', soru: 'Ece yazıyor.', akis: [
+        ['ece', 'haberleri gördün mü. kaptanı katil yapmaya hazırlanıyorlar'],
+        ['ece', 'anahtar meselesinde beni korudun. bunu unutmadım', 'k2_ece_sakla'],
+        ['ece', 'sana bir şey söyleyeceğim ama bir yere yazma'],
+        { secenek: [
+          { t: 'Yazmam. Söyle.', y: 1, cevap: [['ece', 'nazlı abla yirmi yıldır hiç topuklu giymedi'], ['ece', 'setlerde bile. sesi çıkmasın diye. hep düz taban']] },
+          { t: 'Komiser’e söyle.', y: 0, cevap: [['ece', 'söyledim. dinledi. bir şey demedi']] },
+          { t: 'Bilmek istemiyorum.', y: -1, cevap: [['ece', 'tamam. ben de söylemem']] }] },
+        ['ece', 'pazar gecesi onu aradım. açmadı'],
+        ['ece', 'gece birde geri aradı. sesi fısıltı gibiydi. ağlamış gibi değil. yorgun gibi'],
+        { secenek: [
+          { t: 'Ne dedi?', y: 1, cevap: [['ece', '“son vapurun kaptanı” dedi. “yirmi yıl bana bakmadı.” sonra kapattı']] },
+          { t: 'Sonra konuşalım.', y: 0 }] }],
+        sonucMetni: { iyi: 'Ece’nin son mesajı ekranda kalıyor. Okudukça kulağında o duraklama çınlıyor.', orta: 'Ece çevrimdışı oluyor.', kotu: 'Ece mesajları siliyor.' } },
       choices: [
-        { t: '“Komisere git. Her şeyi anlat: bergamotu, sesi, ayakkabıları.”', to: 'g5a', set: 'ece_tanik', guven: { komiser: +1 } },
-        { t: '“Hiçbir şey yapma. Uzak dur. Güvende kal.”', to: 'g5b', set: 'ece_sus', guven: { ece: +1 } },
-        { t: '“Onu ara. Pazartesi provasını sor. Neden iptal ettiğini.”', to: 'g5c', set: 'ece_tuzak', delil: 'ses_kaydi' }] },
+        { t: 'Ece’yle yazıştın.', to: 'g5', sonuc: 'iyi', set: 'ece_tanik', guven: { ece: +1 } },
+        { t: 'Ece’yle kısa yazıştın.', to: 'g5', set: 'ece_sus' }] },
 
-    g5a: { set: 'sokak', mood: 'gece', on: ['ece'], lines: [
-      [N, 'Ece bir süre sana bakıp kalkıyor ve şapkasını çıkarıyor. Saçları omuzlarına dökülüyor.'],
-      ['ece', 'Tamam. Gidiyorum. Kendi adımla. Kendi yüzümle.'],
-      ['ece', 'Perşembe gecesi bir sandalda saklandım. Bir daha saklanmayacağım.'],
-      [N, 'Basamakları iniyor. Aşağıdaki iki kız telefonlarını kaldırınca Ece onlara el sallıyor. Kızlar önce şaşırıyor, sonra gülüp el sallıyor.']],
-      next: 'g5x' },
-
-    g5b: { set: 'sokak', mood: 'gece', on: ['ece'], lines: [
-      [N, 'Ece’ye uzak durmasını, güvende kalmasını söylüyorsun.'],
-      [N, 'Ece ağlamak üzere olan birinin gülüşüyle gülüyor.'],
-      ['ece', 'Güvende. Bu hafta ilk kez biri bana güvende kal dedi. Herkes ya “konuş” dedi ya “sus”.'],
-      ['ece', 'Güvende kal demek başka. Sağ ol.'],
-      [N, 'Elini kısa ve sıkı bir şekilde bir saniyeliğine tutup bırakıyor.'],
-      ['ece', 'Ama bir şey lazım olursa. Ararsın. Sandaldan çıktım; bir daha girmem.']],
-      next: 'g5x' },
-
-    g5c: { set: 'sokak', mood: 'gece', on: ['ece'], lines: [
-      [N, 'Ece telefonunu çıkarıp ekrana bakıyor ve parmağı Nazlı’nın adının üstünde duruyor.'],
-      ['ece', 'Hoparlöre alıyorum. Sesini sen de duy.'],
-      [N, 'Bir, iki çalış, sonra açılıyor.'],
-      ['nazli', 'Ece. Canım.'],
-      ['ece', 'Abla, pazartesi provasını iptal ettin. Neden? Hiç iptal etmezdin.'],
-      [N, 'Hattın öbür ucunda bir duraklama. Kısa, bilinçli, bir cümleyi bitirmeden durduran bir duraklama.'],
-      ['nazli', 'Yorgunum. Kaptanı duydun mu?'],
-      [N, 'Bir duraklama daha. Sonra ses alçalıp fısıltıya iniyor ve her kelime bir taş gibi yerine konuyor.'],
-      ['nazli', 'Son vapurun kaptanı. Yirmi yıl bana bakmadı. Şimdi hiç bakmayacak.'],
-      [N, 'Ece telefonu kapatıyor. Elleri titriyor ve sana bakıyor.'],
-      [N, 'Son vapurun kaptanı: aynı iki kelime, aynı duraklama, aynı taş taş kurulan fısıltı. Bir kez bir kayıtta, bir kez de şimdi, bir merdivenin ortasında.']],
-      next: 'g5x' },
-
-    // ---------- Cihangir’den iniş: Komiser ve Sevim ----------
-    g5x: { set: 'sokak', mood: 'gece', on: ['sevim'], lines: [
-      [N, 'Cihangir’den Tophane’ye iniyorsun. Merdivenler bitmek bilmiyor ve her basamakta biraz daha deniz, biraz daha rüzgâr var.'],
-      [N, 'Telefon titriyor. Komiser, tek cümle: “Karaköy kameraları geldi.”'],
-      [N, '“Yirmi üçten yarıma kadar iskelenin saçağının altında kimse yok. Bir balıkçı, bir simitçi, bir de siz, bankta, on ikiye yirmi kala.”', 'mesaji_gosterdin'],
-      [N, '“Mesajı bana göstermediniz” diyor düz bir sesle, “ama kameralar bana sizi gösterdi. Bankta, yalnız. Ne beklediğinizi de artık biliyorum.”', '!mesaji_gosterdin'],
-      [N, 'Komiser kapatıyor. Merdivenin dibinde camları karartılmış siyah, uzun bir araba duruyor ve arka cam iniyor.'],
-      [N, 'Sevim Ulubay. Bu sefer siyah gözlük yok, yüzü yine çıplak.'],
-      ['sevim', 'Bin. Seni bir yere bırakırım. Konuşmamız lazım.'],
-      ['sevim', 'Kaydı dinledim. Ece’nin sesi dedim. Sonra eve gidip bir saat oturdum. Ece’nin sesi değil.', 'sevim_dinlesin'],
-      ['sevim', 'Ece’nin sesi olsun istedim. Bunu biliyorum artık. Otuz yaş küçük bir kızdan nefret etmek kolay.', 'sevim_dinlesin'],
-      ['sevim', 'Polis Cemal’in çantasını bana geri verdi. Bilgisayar, bülten, avukat zarfı. Bir de bir anahtar.'],
-      [N, 'Çantasından eski, küçük, pirinç bir anahtar çıkarıyor. Ucunda solmuş mavi bir kurdele.'],
-      ['sevim', 'Yirmi yıldır girmediğim odanın anahtarı. Cemal’in odası. Her şeyi sakladığı yer.'],
-      ['sevim', 'Bir defter aradığını söylemiştin. Kahverengi. Belki orada. Belki hiçbir şey yok.', 'sevime_defter'],
-      ['sevim', 'Yalnız açmak istemiyorum. Yanımda birinin olmasını istiyorum. Polis değil. Bora değil.'],
-      [N, 'Anahtarı avucunda tutuyor. Sana uzatmıyor, yalnızca avucunu ikinizin arasında açık tutuyor.']],
-      ipucu: 'Bir kapının anahtarı şimdi bir kadının avucunda. Yanında olursan bir şey görürsün; polisle açtırırsan bir şey kanıtlarsın; açmamasını söylersen bir şey korursun.',
+    g5: { set: 'sokak', mood: 'gece', on: ['sevim'], lines: [
+      [N, 'Akşamüstü siyah bir araba önünde duruyor. Arka cam iniyor; Sevim Hanım sana binmeni işaret ediyor.'],
+      ['sevim', 'Polis Cemal’in çantasını bugün geri verdi. İçinden bu çıktı.'],
+      [N, 'Avucunda eski, pirinç bir anahtar var. Halkasına solmuş, mavi bir kurdele bağlanmış.'],
+      ['sevim', 'Bebek’teki evde yirmi yıldır kimsenin girmediği oda. Cemal’in odası. O defter oradaysa, kocamın kim olduğu da orada.'],
+      ['sevim', 'Yalnız açmaya cesaretim yok. Polisle açmak da istemiyorum. Otuz iki yıl her şeyi başkalarının önünde yaşadım.']],
+      ipucu: 'Sevim Hanım odanın kapısını seninle açmak istiyor. Komiser’i çağırırsan oda daha güvenli olur, ama Sevim daha yalnız.',
       choices: [
-        { t: '“Yarın. Ben gelirim. Birlikte açarız.”', to: 'g5y', set: 'sevim_oda_evet', toast: 'Sevim avucunu kapattı.' },
-        { t: '“Komiser Feride’yle açın. Ne çıkarsa delil olsun.”', to: 'g5y', set: 'sevim_oda_komiser', guven: { komiser: +1 } },
-        { t: '“Açmayın. Yirmi yıl açmadınız; bir hafta daha bekleyin.”', to: 'g5y', set: 'sevim_oda_hayir' }] },
+        { t: '“Birlikte açarız. Yarın gece.”', to: 'g5a', set: 'sevim_oda_evet' },
+        { t: '“Komiser de gelsin. Bu bir delil olabilir.”', to: 'g5a', set: 'sevim_oda_komiser', guven: { komiser: +1 } },
+        { t: '“Bunu yapamam, Sevim Hanım. Sizin odanız.”', to: 'g5a', set: 'sevim_oda_hayir' }] },
 
-    g5y: { set: 'sokak', mood: 'gece', on: ['sevim'], lines: [
-      ['sevim', 'Yarın. Öğleden sonra. Bebek’teki ev. Adresi yollarım.', 'sevim_oda_evet'],
-      [N, 'Sevim anahtarı çantasına koymuyor. Araba Tophane’nin trafiğinde ilerlerken bile avucunda tutmaya devam ediyor.', 'sevim_oda_evet'],
-      ['sevim', 'Polis. Peki. Haklısın. Ne çıkarsa, kimin olursa olsun.', 'sevim_oda_komiser'],
-      [N, 'Telefonunu çıkarıp Komiserin numarasını arıyor ve mesaj bırakıyor. Sesi bir dul kadının değil, bir şirket yöneticisinin.', 'sevim_oda_komiser'],
-      ['sevim', 'Bir hafta. Yirmi yıla bir hafta eklemek kolay. Haklısın.', 'sevim_oda_hayir'],
-      [N, 'Ama bunu söylerken anahtarı avucunda daha sıkı tutuyor. Bir haftanın kolay olmayacağını ikiniz de biliyorsunuz.', 'sevim_oda_hayir'],
-      [N, 'Araba Karaköy’de duruyor ve iniyorsun. Sevim camı kapatmadan önce bir şey söylüyor.'],
-      ['sevim', 'Kaptan Hayri’yi tanırdım. Her perşembe Cemal’e salonu açardı. Cemal ona hep parayı masaya bırakırdı; eline vermezdi.'],
-      ['sevim', 'Bir kere sordum. “Eline vermeyi bir kere denedim” dedi. “Bir daha denemem.” Neden dediğini bugün anladım.'],
-      [N, 'Yirmi iki yıl önce bir zarf, sonra yirmi iki yıl boyunca masaya bırakılan paralar. Bir adam bir kez bir eli kirletmiş, sonra hep masayı.'],
-      [N, 'Cam kapanıyor ve araba uzaklaşıyor. Kaldırımda duruyor ve bir dükkân camında kendi yansımanı görüyorsun: yorgun, saçları ıslak.']],
+    g5a: { set: 'sokak', mood: 'gece', on: ['sevim'], lines: [
+      ['sevim', 'Yarın gece. Önce cenaze işleri. Hayri’nin cenazesi çarşamba; Karaköy’den vapurla Kadıköy’e götürecekler.', 'sevim_oda_evet'],
+      ['sevim', 'Komiser. Peki. Belki haklısın. Polis olunca ağlamak daha kolay olur.', 'sevim_oda_komiser'],
+      [N, 'Sevim anahtarı avucunda sıkıyor. “O zaman yalnız açarım” diyor. “Bir gün. Belki bu gece.”', 'sevim_oda_hayir'],
+      [N, 'Sevim’in telefonu çalıyor. Dinliyor, kapatıyor ve sana dönüyor.'],
+      ['sevim', 'Makinisti gözaltına almışlar. Metin’i. Kaptan’ın telefonunda parmak izleri çıkmış.']],
       next: 'g6' },
 
-    // ---------- Emniyet, akşam: Metin ----------
-    g6: { set: 'resmi_daire', mood: 'gergin', on: ['komiser', 'metin'], lines: [
-      [N, 'Akşam altı. Komiser tek cümleyle aramış: “Emniyete gelin.” Hiçbir şey sormadan gidiyorsun.'],
-      [N, 'Aynı linolyum koridor, aynı plastik sandalyeler. Birinde iki polisin arasında biri oturuyor.'],
-      [N, 'Lacivert tulum, avucunda dünkü kesiğin üstünde beyaz bir sargı, bileklerinde kelepçe.'],
-      [N, 'Metin.'],
-      [N, 'Seni görünce kalkmaya çalışıyor ama polis omzundan tutup oturtuyor. Yüzü kireç gibi. Gözleri seninkileri arıyor, bulunca kaçıyor.'],
-      ['komiser', 'Kaptanın telefonu. Üstünde onun parmak izleri var. Kenarlarda, ekranda, her yerde.'],
-      ['komiser', 'Kendisi diyor ki telefonu her gün makine dairesinde şarj ederdi; Kaptanın telefonu eskiymiş, şarjı tutmazmış. Olabilir.'],
-      ['komiser', 'Ama yirmi üçü kırkta nerede olduğunu söylemiyor. Akşam dokuzda vapurdan çıkmış. Gece yarısı tersaneye bekçi çağırmış. Arada üç saat.'],
-      ['komiser', 'Üç saat boyunca nerede olduğunu soruyorum. “Söyleyemem” diyor. Başka bir şey demiyor.'],
-      [N, 'Dün gece tersanede o ellere bir mendil sarmıştın. Şimdi aynı ellerde kelepçe var.'],
-      [N, 'Kuzguncuk yokuşunda bir balkon kapısı açılıp kapanmıştı. Bundan sonra burada başka bir şey oldu diyeceğim, demişti.', 'yokusta_opustun'],
-      [N, 'Kuzguncuk yokuşunda sana anlatsaydı o adamı onun öldürdüğünü düşüneceğini söylemişti.', 'yokusta_sordun'],
-      [N, 'Koridorun ucundaki açık bir kapıda Yusuf Reis bastonuna dayanmış bir memura bir şey anlatıyor. Sesini yükseltmiyor, ama memur ona dik dik bakamıyor.'],
-      [N, 'Oğlunu görmek için gelmiş. Yirmi iki yıl sonra, bir tayfanın inadıyla, bir karakola.'],
-      [N, 'Komiser seni koridorda bırakıyor: “Beş dakika. Benim bu beş dakikayı görmemem lazım.”']],
-      ipucu: 'Bir kelepçenin önünde ne dediğin, bir adamın sana neyi söyleyeceğini değil, neyi hiç söylemeyeceğini belirler.',
+    g6: { set: 'resmi_daire', mood: 'gergin', on: ['komiser', 'yusuf'], lines: [
+      [N, 'Emniyetin koridorunda Yusuf Reis bir sırada oturuyor; bastonu dizlerinin arasında, kasketi elinde. Seni görünce kalkmaya çalışıyor.'],
+      ['yusuf', 'Oğlumu aldılar. Kaptan’ın telefonunu makine dairesinde şarj ederdi, izleri ondan. Ama pazar gecesi dokuzdan on ikiye nerede olduğunu söylemiyor.'],
+      ['yusuf', 'Akşam sekizde fırından iki simit aldı. “Birine götüreceğim” dedi ve kızardı. Yirmi dokuz yaşında adam kızardı.'],
+      [N, 'Komiser kapıdan başını uzatıyor. Yüzü yorgun ve bir şeye kızgın.'],
+      ['komiser', 'Makinistiniz konuşmuyor. Ya beni kızdırmak istiyor ya da birini koruyor. Hangisi olduğunu bilen var mı burada?'],
+      [N, 'Koridorun ucunda yaşlı bir adam öksürüyor; kapıcı üniforması, elinde bir flaş bellek. Sizin apartmanın kapıcısı Nurettin Efendi.'],
+      [N, '“Kendim geldim” diyor. “Oğlanın kapıda kamerası var. Pazar gecesi on bir on’dan on ikiyi on yediye kadar biri basamakta oturmuş. Zile basmamış.”']],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Çıkaracağız onu.', y: 1, cevap: 'Allah razı olsun.' }, { t: '(sus)', y: 0 }, { t: 'Bir şey saklıyor.', y: -1, cevap: 'Oğlum bir şey saklıyorsa iyiliğinden saklar.' }] }],
+      next: 'g7kanit' },
+
+    g7kanit: { set: 'resmi_daire', mood: 'gergin', on: ['komiser'], lines: [
+      [N, 'Komiser flaş belleği alıp sana dönüyor. “Bir şey gösterebilir misiniz?” diyor. “Kanıt lazım, his değil.”']],
+      ipucu: 'Metin o gece neredeydi? Kamera bir şey gösterir, ama bir ayrıntı daha çok şey söyler.',
+      oyun: { tur: 'kanit', kim: 'komiser', soru: 'Komiser’e Metin’in gecesini ne kanıtlar?', esyalar: [
+        { id: 'kamera', ad: 'Kapıcının kaydı', t: 'Pazar gecesi 23.10 ile 00.17 arası, apartmanının kapısı.', sonuc: 'dogru', tepki: 'Komiser kaydı hızlı ileri sarıyor. Basamakta bir adam, kucağında bir poşet. On ikiyi on yedi geçe telefon çalıyor, adam koşarak çıkıyor.' },
+        { id: 'simit', ad: 'Basamaktaki simit', t: 'Sabah kapının önünde bulduğun, bir ısırık alınmış soğuk bir simit.', sonuc: 'dogru', tepki: 'Komiser simide bakıyor, sonra kayda. On biri kırkta adam simidi ısırıp kendi kendine gülüyor. “Hasköy’de değilmiş” diyor.' },
+        { id: 'sargi', ad: 'Metin’in sargısı', t: 'Kaptan’ı sudan çıkarırken kesilen avucu.', sonuc: 'yanlis', tepki: 'Komiser başını sallıyor. “Bu onun suya atladığını gösterir” diyor. “Suya kimin düştüğünü değil.”' },
+        { id: 'fikret', ad: 'Fikret', t: 'Tek ayaklı martı. Pazar akşamı Karaköy’deydi.', sonuc: 'komik', tepki: 'Komiser bir an sana bakıyor. “Martının ifadesini almadık” diyor. “Gerekirse alırım. Şimdilik kayda bakalım.”' }],
+        sonucMetni: { dogru: 'Komiser kaydı durduruyor. “Bırakın onu” diyor kapıdaki memura.', yanlis: 'Komiser kaydı yine de sonuna kadar izliyor ve başını sallıyor.', komik: 'Komiser kaydı açıyor. Gülümsemesini saklamaya çalışıyor.' } },
       choices: [
-        { t: 'Yanına otur: “Sana inanıyorum. Nerede olduğunu sormayacağım.”', to: 'g6a', set: 'metine_inandim', guven: { metin: +1 }, toast: 'Metin’in omuzları indi.' },
-        { t: '“Nerede olduğunu söyle. Bana söyle. Kimseye söylemem.”', to: 'g6b', set: 'metine_sordun' },
-        { t: 'Bir şey söyleme. Yalnızca bak.', to: 'g6c', set: 'metine_sustun', guven: { metin: -1 } }] },
+        { t: 'Metin’in gecesini kanıtladın.', to: 'g7', sonuc: 'dogru', set: 'metine_inandim', adim: 'v7_ses.metin', guven: { metin: +1 } },
+        { t: 'Komiser kaydı kendisi izledi.', to: 'g7', set: 'metine_sordun' }] },
 
-    g6a: { set: 'resmi_daire', mood: 'gergin', on: ['metin'], lines: [
-      [N, 'Yanına oturuyorsun. Polislerden biri bir adım geri çekiliyor, Komiser bir şey söylemiş olmalı.'],
-      [N, 'İnandığını ve hiçbir şey sormayacağını söylüyorsun.'],
-      [N, 'Metin’in omuzları iniyor. Başını duvara yaslayıp gözlerini kapatıyor.'],
-      ['metin', 'Sormaman... en kötüsü bu. Sormasan söylemek istiyorum.'],
-      ['metin', 'Ama söyleyemem. Söylersem... söylersem çok saçma olur. Bir adam öldü ve ben...'],
-      [N, 'Cümlesini bitirmiyor. Kelepçeli ellerini dizlerinin üstünde birleştiriyor, bir dua gibi değil, bir utanç gibi.'],
-      ['metin', 'Bir gün söylerim. Gülersin. Söz.'],
-      [N, 'Koridorun ucunda Yusuf Reis önce oğluna, sonra sana bakıyor ve bastonunun çapa biçimli sapını yere bir kez vuruyor. Bir selam, bir onay.']],
-      next: 'g6x' },
-
-    g6b: { set: 'resmi_daire', mood: 'gergin', on: ['metin'], lines: [
-      [N, 'Soruyorsun ve kimseye söylemeyeceğine söz veriyorsun.'],
-      [N, 'Metin sana uzun uzun bakıyor. Dudakları bir şey söyleyecek gibi kıpırdıyor, sonra kızarıyor. Bu sefer is yok. Kızarıklık çırılçıplak.'],
-      ['metin', 'Sana söyleyemem. Herkese söylerim belki; sana söyleyemem.'],
-      ['metin', 'Bu kadarını anla. Bu kadarı bir cevap.'],
-      [N, 'Anlamıyorsun. Ya da anlamaya başlıyorsun ama aklının bir köşesi buna izin vermiyor: bir adam öldü, kelepçeler var, saatler var.'],
-      [N, 'Metin başını eğiyor. Ensesinde, yakasının altında bir simit susamı var. Saçma bir ayrıntı, ama aklında kalıyor.']],
-      next: 'g6x' },
-
-    g6c: { set: 'resmi_daire', mood: 'gergin', on: ['metin'], lines: [
-      [N, 'Hiçbir şey söylemiyor, yalnızca bakıyorsun.'],
-      [N, 'Metin bakışını bir, iki saniye karşılıyor, sonra gözlerini indiriyor.'],
-      ['metin', 'Sen de mi?'],
-      [N, 'İki kelime. Ece’nin perşembe gecesi sana söylediği iki kelime: sen de.'],
-      [N, 'Artık bir şey söylemek istiyorsun, ama koridorun ucundan Komiser geliyor. Beş dakika bitmiş.'],
-      [N, 'Polis Metin’i kaldırıyor ve yanından geçerken omuzlarınız değmiyor. Aradaki mesafeyi ikiniz de koruyorsunuz, bir karış, bir yokuş, bir kelepçe.']],
-      next: 'g6x' },
-
-    g6x: { set: 'resmi_daire', mood: 'gece', on: ['yusuf'], lines: [
-      [N, 'Emniyetin merdivenlerinde Yusuf Reis bastonuna dayanmış, basamakların ortasında duruyor. Ne iniyor ne çıkıyor.'],
-      [N, 'Seni görünce bastonunu sol eline alıp sağ elini uzatıyor. Sıkıyorsun ve avucu kuru, sert, bir halatın hatırasını taşıyor.'],
-      ['yusuf', 'Oğlum katil değil. Bunu sana söylemem gerekmez. Ama söylüyorum; ben söylemeye yeni başladım, alışamadım.'],
-      ['yusuf', 'Dün akşam bana uğradı. Sekiz gibi. İki simit aldı fırından; birini bana bıraktı. Öbürünü poşete koydu.'],
-      ['yusuf', '“Kime” dedim. “Birine” dedi. Kızardı. Yirmi iki yıldır görmediğim bir şey; oğlum kızardı.'],
-      [N, 'Yaşlı adam bunu söylerken bıyığının altından gülümsüyor, sonra gülümsemesi gidiyor. Bir karakolun merdivenindeler.'],
-      ['yusuf', 'O birine sor. O biri biliyorsa, oğlum kurtulur. O biri bilmiyorsa, oğlum susmaya devam eder. Babasına çekmiş.'],
-      [N, 'Merdivenleri yavaşça, her basamakta önce bastonu, sonra ayağını koyarak iniyor. Bir tayfanın kalası inişi gibi.']],
-      next: 'g7' },
-
-    // ---------- Moda sahili, gece ----------
-    g7: { set: 'sokak', mood: 'gece', on: ['nazli'], lines: [
-      [N, 'Gece on, Moda sahili: rüzgâr, ıslak çimler, karanlıkta parlayan bir bank. Kalamış’ın ışıkları suyun üstünde titriyor.'],
-      [N, 'Sahildeki kapanmış çay bahçesinin masaları arasında koyu, uzun bir paltolu, yakası kalkık, elleri ceplerinde biri yürüyor.'],
-      [N, 'Ses çıkarmıyor, çakılların üstünde bile. Topuksuz.'],
-      [N, 'Nazlı. Seni görmedi. Ya da gördü ve görmemiş gibi yapıyor, Kaptanın yirmi yıl boyunca yaptığı gibi.'],
-      [N, 'Kıyıya inip Moda iskelesinin eski, kapalı ahşap binasının önünde durup denize bakıyor.'],
-      [N, 'Ona git, dinle demiştin. Dün gece bir kalasın başında bir kaptanı dinledi mi?', 'nazli_git'],
-      [N, 'Bu sabah Komisere önce ona soracağını söylemiştin. Şimdi soracak yerdesin.', 'nazliya_once'],
-      [N, 'Telefonunda onun mesajı, Karaköy’de kalasın başında bekledim. Ve senin kendi saatlerin: Karaköy, on ikiye yirmi kala, bomboş bir iskele.'],
-      [N, 'Bir 112 kaydı, bir bilek, topuksuz bir iz ve yanlış bileklerde bir kelepçe.'],
-      [N, 'Nazlı iskelenin eski ahşap korkuluğuna yaslanıyor. Bir eli cebinde, öbürünün parmakları tahtanın üstünde görünmez bir cümle yazar gibi kıpırdıyor.'],
-      [N, 'Rüzgâr paltosunun eteğini savurunca altından siyah, ince bir kazak görünüyor. Yumuşak, mat bir yün. Kaşmir olabilir.']],
-      ipucu: 'Yalanı yüzüne söylersen ne yapacağını görürsün. İnanmış gibi yaparsan ne yaptığını görürsün. Takip edersen ne sakladığını görürsün.',
+    g7: { set: 'resmi_daire', mood: 'gece', on: ['metin', 'yusuf'], lines: [
+      [N, 'Bir saat sonra Metin koridora çıkıyor. Elindeki sargı yenilenmiş; babasının önünde durup başını eğiyor.'],
+      ['yusuf', 'Kızardın diye mi söyleyemedin? Simit götürdüğünü?'],
+      ['metin', 'Bazı şeyler haber olmasın istedim, baba.'],
+      ['metin', 'Pazar gecesi kapında oturdum. Basamağa bir şey çizdim. Zile basmadım; seni uyandırmak istemedim, ya da kapıyı açıp beni görmeni.', 'k6_opus'],
+      ['metin', 'Pazar gecesi kapında oturdum. Kızgındın, biliyordum. Sana bir simit getirdim, o kadar. Zile basamadım.', 'k6_sor'],
+      [N, 'Yusuf Reis bastonuyla oğlunun dizine hafifçe vuruyor. “Bir dahaki sefere basarsın zile” diyor.']],
+      ipucu: 'Metin seni korumak için sustu. Ona ne dediğin, aranızdaki sessizliği büyütür ya da küçültür.',
       choices: [
-        { t: 'Yanına in: “Dün gece Karaköy’deydim. Sen yoktun.”', to: 'g7a', set: 'nazli_yalan_yuz', guven: { nazli: -1 } },
-        { t: 'Yanına in, yumuşak: “Kaptanı duydum. Üzgünüm. Sen iyi misin?”', to: 'g7b', set: 'nazli_inanmis', guven: { nazli: +1 } },
-        { t: 'Görünme. Uzaktan izle.', to: 'g7c', set: 'nazli_takip' }] },
+        { t: 'Sargılı elini tut. “Bir dahaki sefere bas.”', to: 'g7b', set: 'v7_metin_el', guven: { metin: +1 } },
+        { t: '“Susman az kalsın seni hapse sokuyordu.”', to: 'g7b', set: 'metine_sustun' }] },
 
-    g7a: { set: 'sokak', mood: 'gergin', on: ['nazli'], lines: [
-      [N, 'Yanına iniyorsun. Çakıllar senin ayağının altında ses çıkarıyor, onunkinin altında çıkarmamıştı.'],
-      [N, 'Dün gece Karaköy’de olduğunu söylüyorsun. On ikiye yirmi kala, bomboş bir iskele.'],
-      [N, 'Nazlı gözünü denizden ayırmadan bir süre hiçbir şey söylemiyor, sonra denize doğru gülümsüyor.'],
-      ['nazli', 'Biliyorum. Seni gördüm.'],
-      ['nazli', 'Bankta oturuyordun. Bankın tahtasında bir vapur çizili. Bacasından üç çizgi duman.'],
-      [N, 'Kanın donuyor. O banka oturdun, o vapuru gördün ve kimse yoktu.'],
-      ['nazli', 'Saçağın altındaydım. Karanlıkta. Sen bana bakmadın; ben sana baktım.'],
-      ['nazli', 'Bir gazeteci bir iskelede kimseyi görmezse, orada kimse yok demek değildir. Bunu yaz bir yere.'],
-      [N, 'Bankın üstündeki vapur çizimini nereden biliyor? Başka bir gece orada oturmuş olabilir. Her perşembe Karaköy’e gider.'],
-      ['nazli', 'İyi geceler. Üşüme. Kazağın yok bu gece.']],
-      next: 'g8' },
-
-    g7b: { set: 'sokak', mood: 'gece', on: ['nazli'], lines: [
-      [N, 'Yanına inip Kaptanı duyduğunu, üzgün olduğunu söylüyorsun.'],
-      [N, 'Nazlı başını sana çeviriyor. Yüzünde gerçek, kısa bir şaşkınlık var. Bu hafta kimse ona iyi olup olmadığını sormamış.'],
-      ['nazli', 'İyi miyim. Bilmiyorum. Yazarlar bunu bilmez; yazar, sonra okur, sonra anlar.'],
-      ['nazli', 'Dün gece bekledim. Gelmedi. Bu sabah haberlerde gördüm.'],
-      [N, 'Yalanı kolayca söylüyor, bir sahnenin bilinen satırı gibi. Ama sesi bir yerde, “gelmedi” kelimesinde bir milim kayıyor.'],
-      ['nazli', 'Yirmi iki yıl bana bakmadı. Dün gece bakacaktı. Bir şey söyleyecekti.'],
-      ['nazli', 'Ne söyleyecekti, biliyor musun? Sen biliyorsun. Yüzünden okunuyor.'],
-      [N, 'Babasının ölümünü ona sen anlatmıştın: para verdim, kalktı. Şimdi o parayı alan adam da öldü.', 'nazliya_soyledin'],
-      [N, 'Elini koluna koyuyor. Kuru, serin ve bergamot kokulu.'],
-      ['nazli', 'Teşekkür ederim. Sordun. Bu hafta kimse sormadı.'],
-      [N, 'Elini kolundan çekip paltosunun cebine sokuyor. Cebin içinden bir kâğıt hışırtısı geliyor.'],
-      [N, 'Kıyı boyunca yürüyüp gidiyor ve çakıllarda yine ses yok. Bir an dönüp gülümsüyor, sonra karanlıkta, Kadıköy’e doğru kayboluyor.']],
-      next: 'g8' },
-
-    g7c: { set: 'sokak', mood: 'gece', on: ['nazli'], lines: [
-      [N, 'Kapanmış çay bahçesinin tentesinin altında, karanlıkta duruyorsun. Nazlı seni görmüyor.'],
-      [N, 'Paltosunun iç cebinden katlanmış bir kâğıt çıkarıyor. Dört kez katlanmış, buradan bile görüyorsun.'],
-      [N, 'Açıp sahilin tek lambasının ışığına tutuyor ve dudakları kıpırdayarak okuyor.'],
-      [N, 'Kâğıdın kenarı tırtıklı, bir defterden koparılmış. Seyir defterlerinin sayfası gibi mavi çizgili bir sayfa.'],
-      [N, 'Rüzgâr kâğıdı bir an elinden çekince Nazlı iki eliyle tutuyor ve kâğıdın yüzü sana dönüyor: iri, yuvarlak, bastırılarak yazılmış bir el yazısı.'],
-      [N, 'Kaptanın yazısı, seyir defterindeki gibi: yirmi üçü otuz sekiz, makine arızası, telsiz arızalı. Aynı el.'],
-      [N, 'Nazlı kâğıdı yeniden dört kez katlayıp kenarlarını tırnağıyla bastırıyor ve iç cebine koyuyor.'],
-      [N, 'Sonra elini cebin üstüne koyup denize bakarak bir süre öyle duruyor. Göğsünde bir şeyi tutan biri gibi.'],
-      [N, 'Kaptanın sol göğüs cebi boştu, düğmesi açıktı. Kim aldı, ne aldı. Artık biliyorsun. Ama bildiğini kanıtlayamıyorsun.']],
-      next: 'g8' },
-
-    // ---------- Apartman: kapıcı ----------
-    g8: { set: 'apartman', mood: 'gece', on: [], lines: [
-      [N, 'Apartmanın kapısında, giriş katındaki kapıcı dairesinin ışığı yanık. Nurettin Efendi terlikleriyle kapının önünde sigara içiyor.'],
-      [N, 'Seni görünce sigarasını söndürüyor. Bu saatte söndürmez, demek bir şey söyleyecek.'],
-      [N, '“Evladım” diyor, “dün gece biri seni bekledi. Kapının önünde, şu basamakta.”'],
-      [N, '“Genç bir adam, lacivert tulumlu. Elinde simit kokan bir poşet. On biri geçe geldi, gece yarısını geçe gitti.”'],
-      [N, '“Zile basmadı. Basmadı ama gitmedi de. Bir ara poşetten bir simit çıkarıp yedi, sonra pişman oldu, poşeti katlayıp yine bekledi.”'],
-      [N, '“Sonra telefonu çaldı, fırladı. Simidi basamakta unuttu.”'],
-      [N, 'Nurettin Efendi’nin sesi utangaç. Kiracıların özel işine karışmaz ve otuz yıldır bu apartmanda kimsenin kimseyi beklediğini anlatmamış.'],
-      [N, 'Kapıcı içeri girip katlanmış, buruşmuş bir poşet getiriyor. İçinde soğuk, sert, susamları dökülen bir simit var.'],
-      [N, 'Ensesinde bir susam tanesi vardı, kelepçenin önünde. Saçma bir ayrıntı diye düşünmüştün.', 'metine_sordun'],
-      [N, 'Sana söyleyemem, demişti. Herkese söylerim belki, sana söyleyemem.'],
-      [N, '“Oğlan geçen ay kapının üstüne bir kamera taktı” diyor Nurettin Efendi, “hırsız var diye. Kaydediyor. Ben bakmasını bilmem; oğlan bilir.”'],
-      [N, 'Yirmi üçü kırk. Bir kadının sesi Hasköy’de 112’yi ararken bir adam Moda’da bir basamakta simit yiyordu. Ve kapının üstünde bir göz bunu görüyordu.']],
-      ipucu: 'Bir kamera bir adamı kurtarabilir. Ama kurtardığı şey bir adamın utancı da olabilir. Kime, nasıl göstereceğin önemli.',
+    g7b: { set: 'sokak', mood: 'gece', on: ['metin', 'yusuf'], lines: [
+      [N, 'Emniyetin önündeki çay ocağında üçünüz bir masaya oturuyorsunuz. Yusuf Reis tek şekerini tabağın kenarına diziyor, atmıyor.'],
+      ['yusuf', 'Hayri pazar sabahı beni bir daha aradı. “Yusuf” dedi, “bu gece Rıza’nın kızıyla konuşacağım. Sonra gazeteciyle.” Sesi iyiydi. Hafiflemiş gibiydi.'],
+      ['yusuf', 'Yirmi iki yıl sonra hafiflemiş bir adam suya düşmez. Bunu kimse bana anlatamaz.'],
+      [N, 'Metin sargılı elini masanın altına saklıyor. Babasının sözlerinin üstüne bir şey eklemiyor.'],
+      ['metin', 'Kaptan’ı sudan ben çıkardım. Gözleri açıktı. Bir şeye kızgın gibi değildi. Şaşırmış gibiydi.'],
+      [N, 'Yusuf Reis bastonunun çapasını avucunda çeviriyor. Gözü emniyetin ışıklı penceresinde; içeride Komiser hâlâ çalışıyor.']],
+      ipucu: 'Yusuf Reis bir şeyden emin. Ona ne dediğin, son seferde onun nerede duracağını belirleyebilir.',
       choices: [
-        { t: 'Kapıcının oğlunu çağır, kaydı birlikte izle.', to: 'g8a', set: 'kamera_izledin', guven: { metin: +1 } },
-        { t: 'Hemen Komiseri ara: “Metin’in yirmi üçü kırkta nerede olduğunu biliyorum.”', to: 'g8b', set: 'kamera_komisere', guven: { komiser: +1 } },
-        { t: '“Nurettin Efendi, bunu kimseye söylemeyin. Önce ben konuşacağım onunla.”', to: 'g8c', set: 'kamera_sakla' }] },
+        { t: '“Reis, perşembe gecesi son seferde siz de gelin.”', to: 'g8', set: 'v7_yusuf_davet' },
+        { t: '“Haklısınız. Hayri kendini atmadı.”', to: 'g8', set: 'v7_yusuf_hakli', guven: { metin: +1 } }] },
 
-    g8a: { set: 'apartman', mood: 'gece', on: [], lines: [
-      [N, 'Kapıcının on altı yaşındaki, uykulu, kulağında kulaklıklı oğlu telefonunda bir uygulama açıp kaydı geri sarıyor.'],
-      [N, 'Yirmi üç on iki: basamakta lacivert tulumlu bir gölge ve bir poşet.'],
-      [N, 'Yirmi üç yirmi: Metin zile uzanıyor, duruyor, elini çekiyor ve basamağa oturuyor.'],
-      [N, 'Yirmi üç otuz bir: kalkıp gidecek gibi oluyor, dönüp yeniden oturuyor.'],
-      [N, 'Yirmi üç kırk: poşetten bir simit çıkarıp bir ısırık alıyor, sonra simide bakıp kendi kendine gülerek başını iki yana sallıyor.'],
-      [N, 'Yirmi üç kırk: Hasköy’de bir kadın 112’yi arıyor, Moda’da bir adam simidine gülüyor.'],
-      [N, 'On iki on yedi: telefonu çalıyor. Fırlıyor, koşuyor ve simit basamakta kalıyor.'],
-      [N, 'Oğlan kaydı telefonuna aktarıp sana yolluyor: “Abla mı, abi mi, ne diyeyim; bu adam seni çok seviyor galiba.” On altı yaşında, ama durumu senden iyi özetledi.'],
-      [N, 'Kaydı bir daha, bu sefer yalnızca yirmi üçü kırkı izliyorsun: Metin’in ısırdığı simide bakıp gülüşü. Kendi kendine bir şey söylüyor. Ses yok, ama dudakları okunuyor.'],
-      [N, '“Aptal” diyor kendine, ya da “ayıp”, ya da adını. Emin olamıyorsun. Üçünü de istiyorsun.']],
+    g8: { set: 'sokak', mood: 'gece', on: ['nazli'], lines: [
+      [N, 'Yusuf Reis bastonunu yere vuruyor. “Gelirim” diyor. “Yirmi iki yıldır vapura binmedim. Bir kere daha binerim.”', 'v7_yusuf_davet'],
+      [N, 'Gece on. Moda sahilinde, çakılların üstünde yürüyorsun. Biri yanına geliyor; düz tabanlı ayakkabılar çakıllarda hiç ses çıkarmıyor.'],
+      ['nazli', 'Komiser bugün beni çağırdı. Mesajımı göstermişsin. Karaköy’de değilmişim, kameralar öyle diyor.', 'k7_goster'],
+      ['nazli', 'Mesajımı aldın mı? Cevap yazmadın. Karaköy’de bekledim, biliyorsun.', 'k7_sakla'],
+      [N, 'Nazlı paltosunun altına siyah, ince bir kazak giymiş. Elleri ceplerinde.'],
+      ['nazli', 'Seni gördüm. Bankta oturuyordun. Tahtasında üç çizgi dumanlı bir vapur çiziliydi.'],
+      [N, 'O bankı ve o çizimi o gece sen gördün. Ama saçağın altında kimse yoktu. Bunu ona kim anlatmış olabilir?']],
+      ipucu: 'Nazlı bir ayrıntıyla sana yaklaşıyor. Yüzüne söylersen kapanır; susarsan bir şey daha söyleyebilir.',
+      choices: [
+        { t: '“Saçağın altında kimse yoktu, Nazlı. Kamera da gördü.”', to: 'g8a', set: 'nazli_yalan_yuz', guven: { nazli: -1 } },
+        { t: 'Bir şey deme. Yanında yürümeye devam et.', to: 'g8b', set: 'nazli_takip' }] },
+
+    g8a: { set: 'sokak', mood: 'gece', on: ['nazli'], lines: [
+      [N, 'Nazlı duruyor. Çakılların arasından bir taş alıp denize atıyor; taş sekmeden batıyor.'],
+      ['nazli', 'Haklısın. Orada değildim. Hasköy’deydim. Korktum, yalan yazdım. Bu gece Komiser’e kendim söyleyeceğim. Her şeyi.'],
+      [N, 'Sesinde ne öfke ne korku var. Yalnızca bir kararın düzlüğü.']],
       next: 'g9' },
 
-    g8b: { set: 'apartman', mood: 'gece', on: [], lines: [
-      [N, 'Komiseri arıyorsun. Hattın öbür ucunda bir sessizlik, sonra bir iç çekiş.'],
-      [N, '“Kapıcınızın oğlunun kamerası” diyor, “bir saat önce öğrendik. Kapıcınız akşamüstü karakola gelip anlattı, siz yokken.”'],
-      [N, 'Şaşırıyorsun. Arkanda Nurettin Efendi başını kaşıyor, “Ben sana söylemedim mi” der gibi.'],
-      [N, '“Kayıt elimizde” diyor Komiser, “ama bir sorun var. Bu gece Metin’in serbest kalması o kayıt yüzünden olmayacak.”'],
-      [N, 'Ne demek istediğini soruyorsun ve Komiser bir süre susuyor.'],
-      [N, '“Bir saat önce biri kendi isteğiyle karakola geldi” diyor, “ifade veriyor. Hâlâ.”'],
-      [N, 'Kim olduğunu soruyorsun ama Komiser cevap vermiyor. Hattın öbür ucundan bir kapının açılıp kapanışı, bir masa, bir sandalye.'],
-      [N, '“Bekleyin” diyor, “size bir saat sonra ararım. Bu gece uyumayın.” Ve kapatıyor.']],
+    g8b: { set: 'sokak', mood: 'gece', on: ['nazli'], lines: [
+      [N, 'Sahilin sonuna kadar yan yana yürüyorsunuz. Nazlı bir bankın önünde durup paltosunun iç cebinden dört kez katlanmış bir kâğıt çıkarıyor, açmadan geri koyuyor.'],
+      ['nazli', 'Kaptan bana bir kâğıt uzattı. Almadım. Sonra çok şey oldu.'],
+      ['nazli', 'Bu gece Komiser’e gideceğim. Kendim, avukatsız. Bunu önce bir okura söylemek istedim.']],
       next: 'g9' },
 
-    g8c: { set: 'apartman', mood: 'gece', on: [], lines: [
-      [N, 'Nurettin Efendi’ye önce senin konuşacağını, kimseye söylememesini rica ediyorsun.'],
-      [N, 'Kapıcı başını kaşıyor: “Söyledim ama. Akşamüstü karakola gittim. Bir genç adam içerideymiş, haberlerde gördüm, tanıdım.”'],
-      [N, '“Vicdan” diyor, “simit yiyen adam katil olmaz. Ben öyle bilirim.” Hukuk fakültelerinde okutulmayan ama hiç yanılmayan bir ilke.'],
-      [N, '“Bir de” diyor, “o genç adam gitmeden önce basamağa tebeşirle bir şey yazdı. Sabah sildim, temizlik günüydü. Bir kalp miydi, bir vapur muydu, bilmem.”'],
-      [N, 'Gülüyorsun ve gözlerin yanıyor. Bir kapıcı, bir simit, bir vicdan. Bu hafta seni en çok kurtaran şeyler bunlar.'],
-      [N, 'Nurettin Efendi basamaktaki simit poşetini sana veriyor: “Al. Senin için alınmış. Sahibine sen götür.”'],
-      [N, 'Poşeti alıyorsun. Hafif, içinde yarım bir simit. Bir hafta önce bir simidin bu kadar ağır gelebileceğini bilmezdin.'],
-      [N, 'Telefonun titriyor. Komiser.']],
-      next: 'g9' },
+    g9: { set: 'apartman', mood: 'gece', on: ['komiser'], lines: [
+      [N, 'Gece yarısına doğru Komiser arıyor. Sesi hiç bu kadar yorgun olmamıştı.'],
+      ['komiser', 'Senarist saat on birde kendi geldi. Avukatsız. Bir saat yirmi dakika ifade verdi.'],
+      ['komiser', 'Pazar gecesi Hasköy’deymiş. Kaptan ona perşembe gecesi Cemal’i kendisinin öldürdüğünü itiraf etmiş. Cemal 2003’teki parayı basın toplantısında açıklayacakmış.'],
+      ['komiser', 'Motor durunca köşkten inip sürgülü kapıdan girmiş, vurmuş, mesajı kurmuş. Pazar gecesi itiraftan sonra kalasa çıkıp atlamış. Senarist bileğinden tutmuş, tutamamış, 112’yi aramış, korkup kaçmış.'],
+      [N, 'Komiser bir an susuyor. Arkada bir yazıcının sesi var.'],
+      ['komiser', 'İfadenin altına kendi el yazısıyla bir şey eklemiş: “Ölüler kendilerini savunamaz. Ben onu savundum; bu ifadeyle.” Savcı memnun. İki dosya, bir katil, bir intihar.'],
+      ['komiser', 'Ben memnun değilim. Perşembe gecesi on biri otuz sekizde Kaptan köşkte telsizle bağırıyordu. Bunu ben görmedim. Ama biri gördü.'],
+      [N, 'Sen gördün. Güvertede, halatı tutarken.', 'guvertede'],
+      ['komiser', 'Siz bu ifadeye inanıyor musunuz? Dürüst olun. Gece yarısı kimse kayıt tutmuyor.']],
+      tepki: [{ satir: 1, secenekler: [{ t: 'Kendi mi gelmiş?', y: 0, cevap: 'Kendi. Kimse çağırmadan.' }, { t: 'İnanmıyorum.', y: 1, cevap: 'Ben de.' }, { t: 'Bitti o zaman.', y: -1, cevap: 'Savcıya göre öyle.' }] }],
+      ipucu: 'Komiser yalnız. Ona ne söylediğin, yarın sabah kimin dosyasının açık kalacağını belirleyebilir.',
+      choices: [
+        { t: '“Hayır. Kaptan on biri otuz sekizde köşkteydi. Ben gördüm.”', to: 'g10', set: 'v7_ifade_yalan', if: 'guvertede', guven: { komiser: +1 } },
+        { t: '“Hayır. Ölü bir adamı katil yapmak çok kolay.”', to: 'g10', set: 'v7_ifade_kolay', guven: { komiser: +1 } },
+        { t: '“Bilmiyorum. Belki doğrudur.”', to: 'g10', set: 'v7_ifade_belki' }] },
 
-    g9: { set: 'apartman', mood: 'gergin', on: ['komiser'], son: true, lines: [
-      [N, 'Gece yarısını yirmi geçiyor. Telefon kulağında ve Komiserin sesi bu hafta hiç duymadığın kadar yorgun.'],
-      ['komiser', 'Metin serbest. Kapıcınızın kamerası doğruyu söylüyor; on bir buçukta Moda’daymış. Bir basamakta. Simit yiyormuş.'],
-      [N, 'Kaydı izlemiştin, o gülüşü görmüştün. Komiser de izlemiş olmalı, sesinde bir şey yumuşuyor.', 'kamera_izledin'],
-      ['komiser', 'Ama asıl haber o değil.'],
-      ['komiser', 'Saat on birde Nazlı Erk karakola geldi. Kendi isteğiyle. Avukatsız. Bir saat yirmi dakika ifade verdi.'],
-      ['komiser', 'Pazar gecesi Hasköy’deymiş. Karaköy değil. Size yalan söylediğini kabul ediyor; korktuğu için, diyor.'],
-      ['komiser', 'Kaptan onu tersaneye çağırmış. Köşkte konuşmuşlar. Kaptan ona bir şey itiraf etmiş.'],
-      [N, 'Komiser duruyor. Hattın içinden bir kâğıdın çevrilme sesi geliyor.'],
-      ['komiser', 'İfadesine göre Kaptan Hayri, perşembe gecesi Cemal Ulubay’ı kendisinin öldürdüğünü söylemiş.'],
-      ['komiser', '2003 yüzünden. Cemal basın toplantısında parayı, zarfı, Kaptanın adını söyleyecekmiş. Kaptan kırk yılını kaybedecekmiş.'],
-      ['komiser', 'Perşembe gecesi motor durduğunda köşkten inip sürgülü kapıdan girmiş, demiş. Sonra telefonu kurmuş. Sonra Nazlı’ya bir şans vermek istemiş; Rıza’nın kızına, itiraf ederek.'],
-      ['komiser', 'Sonra kalasa çıkmış. Atlamış. Nazlı Erk bileğinden tutmuş. Tutamamış. 112’yi aramış. Korkup kaçmış.'],
-      [N, 'Bilekteki ince parmaklı el, bir 112 kaydı, kalasta topuksuz bir iz, dört kez katlanmış bir peçete. Hepsi şimdi bir hikâyenin içinde, yerli yerinde.'],
-      [N, 'Kendi delillerini kendi eliyle bir hikâyeye diziyor, ve hikâyenin katili ölü. İtiraz edemez.'],
-      [N, 'Moda sahilinde göğsüne bastırdığı kâğıt, Kaptanın yazısı. Onu ifadesinde anlattı mı?', 'nazli_takip'],
-      [N, 'Moda sahilinde sana seni gördüğünü söylemişti, bankta, vapur çiziminin üstünde. O zaman da bu hikâyeyi kuruyor muydu?', 'nazli_yalan_yuz'],
-      ['komiser', 'İfadesini okurken bir kere ağladı. Bir kere. Babasından söz ederken değil; Kaptanın kasketinden söz ederken. Suya düşmüş, demiş, kasketi suyun üstünde kaldı.'],
-      ['komiser', 'Bir de sürekli bir şey düzeltiyordu. Ceketinin yakasını, defterinin köşesini, kalemin kapağını. Her cümlenin sonunda.'],
-      [N, 'Her cümlenin sonunda. Kalemini kâğıttan kaldırıp bir an bekleyen, sonra işaretini koyan bir el, bu kez bir ifade masasında, bir polisin önünde.'],
-      ['komiser', 'İfadenin sonunda imzasını attı. Altına bir şey ekledi. Kendi el yazısıyla. Okuyayım mı?'],
-      [N, 'Evet diyorsun. Sesin çıkmıyor, yine de duyuyor.'],
-      ['komiser', '“Kaptan bana bir şans vermek istedi; ben de ona bir şans vermek istedim. Ölüler kendilerini savunamaz. Ben onu savundum; bu ifadeyle.”'],
-      [N, 'Noktalı virgül. Komiser bunu okumuyor, ama sen duyuyorsun. Bir yerde, cümlenin ortasında o minicik, kıvrık durak.'],
-      ['komiser', 'Savcı memnun. İki dosya, bir katil, bir intihar. Basın memnun. Herkes memnun.'],
-      ['komiser', 'Ben memnun değilim. Ama ben kimim ki.'],
-      [N, 'Komiserin hattından bir çakmak sesi geliyor. Sigara içmediğini sanmıştın. Belki içmiyordur, belki yalnızca çakmağı açıp kapatıyordur.'],
-      [N, 'Bunu söylerken sesi bir an kırılıyor, sonra toparlanıyor.'],
-      ['komiser', 'Kaptanın cenazesi çarşamba. Karaköy’den kalkacak. Vapurla, Kadıköy’e. Şirket bir vapur ayırmış. Nilüfer Hanım değil.'],
-      ['komiser', 'Kaptan Hayri perşembe gecesi motor durduğunda neredeydi? Siz söyleyin. Ben size soruyorum; ilk kez.'],
-      [N, 'Yirmi üçü otuz sekizde motor durdu ve Kaptan köşkteydi. Camın arkasında, telsizin ahizesini ağzına dayamış, bağırıyordu. Sen gördün, Metin gördü.', 'guvertede'],
-      [N, 'Yirmi üçü otuz sekizde motor durdu ve sen salondaydın. Kaptan neredeydi? Gözünle görmedin, ama biri gördü.', 'izledin'],
-      [N, 'Ama Cemal yirmi üçü otuz civarında ölmüştü. O saatte Kaptan neredeydi? Kim biliyor?'],
-      [N, 'Kaptanın yırtık sayfasında ne yazıyordu? Ve o sayfa şimdi kimin göğsünde?'],
-      [N, 'Devam edecek.']],
-      gelecek: 'Gelecek bölümde: Kalem İzi. Bir ölüyü suçlu ilan eden bir şehir, Cihangir’de yirmi iki yıldır susan bir editör ve bir kalem izinin altından çıkan tek bir satır.' }
+    g10: { set: 'apartman', mood: 'gece', lines: [
+      [N, 'Telefonu kapatır kapatmaz Tarık Abi arıyor. Arkada haber masasının uğultusu var; bu saatte bile.'],
+      [N, '“Savcılık açıklama yaptı” diyor. “Katil son vapurun kaptanıymış. Herkes bunu manşet yapacak. Bizim elimizde senin dört günün var. Ne yazıyoruz?”'],
+      [N, '“Komiser’e söz verdin, biliyorum” diyor. “Ama savcı açıkladı. Artık herkes yazıyor. Sen de yaz.”', 'k4_anlasma'],
+      [N, 'Ekranda rakip sitenin manşeti şimdiden yanıyor: “Son vapurun katili kaptan çıktı.” Altında Kaptan Hayri’nin kasketli, gülümseyen bir fotoğrafı var.'],
+      [N, 'Kaptan perşembe gecesi köşkteydi. Pazar gecesi göğüs cebinde bir şey vardı ve biri onu aldı. Yine de bütün şehir aynı cümleyi kuruyor.']],
+      soru: 'Tarık Abi’ye ne yazıyorsun?',
+      ipucu: 'Herkesin yazdığını yazarsan sen de haklı çıkarsın, bir süre. Bir soru yazarsan yalnız kalırsın. Hiç yazmazsan sessizliğin de bir şey söyler.',
+      choices: [
+        { t: '“Manşet: Katil son vapurun kaptanı.”', to: 'g10a', set: 'k7_haber_hayri', guven: { komiser: -1 },
+          buyuk: 'Kaptan Hayri’yi katil diye yazdın. Adın o manşetin altında.' },
+        { t: '“Manşet bir soru olsun: Kaptan Hayri on biri otuzda neredeydi?”', to: 'g10b', set: 'k7_haber_soru',
+          buyuk: 'Herkes kaptanı katil diye yazarken sen bir soru yazdın.' },
+        { t: '“Bir şey yazmıyoruz, Abi. Henüz değil.”', to: 'g10c', set: 'k7_haber_yok', guven: { komiser: +1 },
+          buyuk: 'Savcının hikâyesini yazmadın.' }] },
+
+    g10a: { set: 'apartman', mood: 'gece', lines: [
+      [N, 'Yazıyı yarım saatte bitiriyorsun. Tarık Abi tek kelimesine dokunmadan yayımlıyor; bir saat içinde sitenin bütün yılını geçiyor.'],
+      [N, 'Telefon susmuyor. Biri seni tebrik ediyor, biri teşekkür ediyor. Kemal Usta’dan tek bir mesaj geliyor: “Kaptan kimseyi öldürmedi.” Sonra telefonunu kapatıyor.']],
+      next: 'g11' },
+
+    g10b: { set: 'apartman', mood: 'gece', lines: [
+      [N, 'Yazın kısa: yalnızca saatler ve bir soru. Tarık Abi “Kimse okumaz bunu” diyor, ama yayımlıyor.'],
+      [N, 'Gece ikide yazının altına adsız bir yorum düşüyor: “Ben o gece güvertedeydim. Kaptan köşkten hiç inmedi.”']],
+      next: 'g11' },
+
+    g10c: { set: 'apartman', mood: 'gece', lines: [
+      [N, 'Tarık Abi uzun süre bir şey demiyor. “Pişman olacaksın” diyor sonunda, “ya da ben olacağım.” Telefonu kapatıyor.'],
+      [N, 'Bütün sitelerin manşeti aynı. Seninki boş. Boşluğun da bir sesi var.']],
+      next: 'g11' },
+
+    g11: { set: 'apartman', mood: 'gece', son: true, lines: [
+      [N, 'Panonun önünde oturuyorsun. Kaptan Hayri’nin fotoğrafının yanına kırmızı kalemle bir saat yazıyorsun: 23.38. Köşkte, telsizin başında.'],
+      [N, 'Kapının önünde, basamağın tebeşirle çizilmiş kenarında, dünden kalma bir simit duruyor. Kimse almamış.'],
+      [N, 'Hayri’nin cenazesi çarşamba; Karaköy’den vapurla Kadıköy’e götürülecek. Komiser son bir şey söylemişti: “Kaptan’ın yırtık sayfası bulunamadı.”'],
+      [N, 'Perşembe gecesi on biri otuzda Kaptan neredeydi? Ve o yırtık sayfa şimdi kimin cebinde?']],
+      gelecek: 'Bir sahafın vitrininde sırtı boş bir kitap, bir manav tezgâhında uyanık bir göz ve bir kalem izi.' }
   }
 };

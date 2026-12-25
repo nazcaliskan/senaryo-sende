@@ -6,6 +6,40 @@ kanona eklediği ayrıntıları buraya ekler. Hikâye klasörü: src/stories/vap
 ## Ölçerler
 metin (kalp, flört), ece, nazli, komiser (Komiser Feride; tur guven, 4. bölümden itibaren değişir). 0-5, başlangıç 2.
 
+## Karar omurgası (2026-12 yeniden yazım)
+Bütün bölümler yeni kurallarla baştan yazıldı (doğal Türkçe, az konuşma, bölüm başına iki büyük karar, bölüm başına iki mini oyun).
+Çözüm ve kanon (aşağıdaki "Sezonun çözümü") aynı; ayrıntılar sadeleşti. Aşağıdaki bölüm özetleri eski metni anlatır, arka plan için
+durur; bayrak listelerinin çoğu artık yok. Ölçerler: metin, ece, nazli, komiser ve gizli fikret (Fikret’e iyilik: 1 v1_fikret,
+2 v2_mandalina, 3 v3_fikret, 8 k8_fehime_birak, 9 v9_fikret).
+Kilit deliller: zamanli (2 k2_telefon_bak, 4 rapor ya da ikinci dosya, 10 son hazırlık), noktali_virgul (1 a8, 5 yazi_karsilastir,
+10), ilk_cumle (1 k1_dosya_bak, 2 odayi_aradin, 5 cumle_ilk, 8 lale_mektup, 10). 10. bölümde eksik olanlardan biri alınabilir.
+
+| Bölüm | Büyük karar 1 | Büyük karar 2 | Sonra nerede görünür |
+|---|---|---|---|
+| 1 | k1_dosya_bak (ilk_cumle) / k1_dosya_kapali (Nazlı’nın dosyası) | k1_metinle / k1_salonda (karanlıkta nerede; bergamot) | 2 Nazlı “sayfaların sırası değişmişti”, mürettebat odasındaki şerit, 3 kalasta Nazlı’nın cümlesi, 4 kapıdaki Nazlı, 10 ep_tam/ep_kanitsiz/ep_okuyucu/ep_metin |
+| 2 | k2_ece_sakla / k2_ece_teslim (anahtarı kim aldı) | k2_telefon_bak (zamanli) / k2_telefon_teslim | 3 Ece’nin mesajı, Komiser’in ilk cümlesi, Sevim’e ne söylediğin, 4 telefon raporu ve koridorda Ece, 7 Ece’nin mesajı, 10 ep_sapma, ep_kendin |
+| 3 | k3_nazli / k3_hayri (güverte mi köşk mü) | k3_hepsi / k3_saat / k3_sus (Komiser’e ne anlattın) | 4 sorgu ve Nazlı’nın kapıdaki cümlesi, 5 mektuptan sonra Kaptan, Komiser’le yürüyüş, 10 ep_yanlis, ep_okuyucu, z_kendin kapısı |
+| 4 | k4_anlasma / k4_yaz (Komiser’in şartı) | k4_bora_al / k4_bora_ret (Bora’nın zarfı) | 4 ikinci dosya, akşam telefonu, 5 basın önünde konuşma, Bora merdivende, 7 Tarık’ın baskısı, Bora’nın “aynı zarf”, 9 Bora zarfı geri istemez, 10 ep_tam, ep_kendin, z_kendin |
+| 5 | k5_nazliya_soyle / k5_metine_soyle / k5_sakla (Cemal’in itirafı) | k5_hayri_sakla / k5_hayri_komiser (Kaptan’ın telefonu) | 6 Nazlı’ya cevap öncesi, Kaptan’ın köşkte son sözleri, memur tersanede, 7 Komiser’in ilk cümlesi, 10 ep_okuyucu, ep_metin, ep_yanlis, z_kendin |
+| 6 | k6_git / k6_gitme / k6_cevapsiz (Nazlı “gitmeli miyim”) | k6_opus / k6_sor (Kuzguncuk yokuşu) | 6 akşam mesajları, 7 Metin’in karakoldaki cümlesi, 9 cenazede el, 10 metin kapısı (k4m), ep_okuyucu, ep_metin |
+| 7 | k7_goster / k7_sakla (Nazlı’nın 00.52 mesajı) | k7_haber_hayri / k7_haber_soru / k7_haber_yok (manşet) | 7 Moda sahilinde Nazlı, 8 manşetler, Kemal Usta’nın tavrı, Komiser, 9 Komiser’e itiraf, 10 v_yanlis seçeneği, z_kendin |
+| 8 | k8_fehime_tanik (fehime_tanik) / k8_fehime_birak | k8_cagir / k8_bekle (Nazlı’yı şimdi mi çağırmalı) | 8 Nazlı’ya söyleyebileceğin, 9 Komiser’in duyurusu, 10 kalasta memur, k3b ve n3’te Fehime, ep_kanitsiz |
+| 9 | k9_defter_komiser / k9_defter_nazli / k9_defter_sende (Rıza Kaptan’ın defteri) | k9_yusuf_soyle / k9_sen_soyle / k9_soyleme (son sözler) | 9 kıç güvertesi, Komiser’in iskelede sözü, 10 okuyucu kapısı (k1n), n3’te Yusuf Reis, ep_okuyucu, ep_kanitsiz |
+| 10 | k10_nazli / k10_metin / k10_son (kalası kiminle geçtin) | k10_son_* (k6: suçlama, yalnızca açılmış sonlar) | sonlar |
+
+## Sonlar ve açılma koşulları (10. bölüm k6)
+- v_kendin Mavi Işıklar (karanlık): ZORUNLU, komiser<=3 iken k7_sakla ve (k3_sus, k4_yaz ya da k5_hayri_sakla) (k5 -> z_kendin).
+- v_tam Son Cümle (klasik): zincir_tam (üç kilit delil) -> n1 kanıt, n3 baskı (kalem izi, Fehime, Yusuf Reis), n4 itiraf, n5 son cümle.
+- v_kanitsiz Islak İskele (buruk): zincir_eksik iken Nazlı’yı suçlamak.
+- v_yanlis Yanlış Manşet (karanlık): k7_haber_hayri.
+- v_okuyucu Okuyucu (buruk, yeni): okuyucu_acik = k9_defter_nazli ve nazli>=4 (k1n). Nazlı kendisi itiraf eder.
+- v_metin İki Şeker (klasik, yeni): metin_acik = metin>=4 ve (k6_opus ya da iskelede_opustun) (k4m). Haberi bırakırsın.
+- v_sapma Sahne 41 (sapma): sahne_acik = delil_sahne41 ve ece>=3 (k3s).
+- v_komik Fikret Davası (komik): fikret>=4.
+Her sondan önce bir ep_<son> düğümü büyük kararları adıyla anar. İpuçları sonlar.js’te.
+Mini oyunlar: 1 sıra + ara, 2 ara + kanıt, 3 sohbet + ara, 4 sıra + ara, 5 kanıt + sıra, 6 kanıt + ara, 7 sohbet + kanıt,
+8 ara (Lodos Sahaf) + kanıt (Fehime), 9 ara (Cemal’in odası) + sıra (mektuplar), 10 sıra + kanıt.
+
 ## Sezonun çözümü (oyunda açık edilmez)
 - Cemal Ulubay'ı Nazlı Erk öldürdü (perşembe gecesi, 23.30, bronz vapur ödülüyle; 23.31'de 23.50 mesajını zamanladı;
   telefonu karanlıkta oyuncunun montuna koydu; isimsiz e-postayı 21.12'de kendisi yolladı).
