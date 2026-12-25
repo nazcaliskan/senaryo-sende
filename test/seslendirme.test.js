@@ -22,22 +22,32 @@ test('satır kimliği: anlatıcıda metnin özeti, karakterde anahtar|metin', ()
   assert.notEqual(satirAnahtari('eda', 'Selam.'), satirAnahtari('sarp', 'Selam.'));
 });
 
-test('manifest: her dosya var ve her kimlik hikâyedeki gerçek bir satıra karşılık geliyor', () => {
+// Ses arşivi: ElevenLabs'e ödenmiş hiçbir kayıt atılmaz. Hikâye yeniden yazılınca eski satırın kaydı bugünkü metne
+// uymayabilir; o kayıt arşivde kalır (başka satırlarda cümle cümle ya da aynen yeniden kullanılır), "sahipsiz" sayılmaz.
+test('manifest: her dosya var ve boş değil; klasördeki her mp3 manifestte (arşivde) kayıtlı', () => {
   assert.ok(hikayeler.length > 0, 'hiç seslendirilmiş hikâye yok');
   for (const id of hikayeler) {
-    const w = WORLDS.find(x => x.id === id);
-    assert.ok(w, 'manifest olan ama hikâyesi olmayan klasör: ' + id);
-    const gercek = new Set();
-    for (const ep of episodesOf(w)) for (const n of Object.values(ep.nodes || {})) for (const l of n.lines || []) gercek.add(satirAnahtari(l[0], l[1]));
+    assert.ok(WORLDS.find(x => x.id === id), 'manifest olan ama hikâyesi olmayan klasör: ' + id);
     const m = oku(path.join(SES, id, 'manifest.json'));
     for (const [k, dosya] of Object.entries(m)) {
-      assert.ok(gercek.has(k), `${id}: manifestteki ${k} hiçbir satıra karşılık gelmiyor`);
+      assert.match(k, /^[0-9a-f]{8}$/, `${id}: manifest kimliği bozuk: ${k}`);
       const f = path.join(SES, id, dosya);
       assert.ok(fs.existsSync(f) && fs.statSync(f).size > 500, `${id}: ${dosya} yok ya da boş`);
     }
-    // klasörde manifestte olmayan (sahipsiz) mp3 kalmasın
+    // klasördeki her mp3 manifestte olmalı (kaydı bilinmeyen dosya kalmasın)
     const dosyalar = new Set(Object.values(m));
-    for (const f of fs.readdirSync(path.join(SES, id))) if (f.endsWith('.mp3')) assert.ok(dosyalar.has(f), `${id}: sahipsiz dosya ${f}`);
+    for (const f of fs.readdirSync(path.join(SES, id))) if (f.endsWith('.mp3')) assert.ok(dosyalar.has(f), `${id}: manifestte olmayan dosya ${f}`);
+  }
+});
+
+test('ses arşivi: üretilmiş (scripts/ses_uretim.json) hiçbir kayıt silinmemiş', () => {
+  const f = 'scripts/ses_uretim.json'; if (!fs.existsSync(f)) return;
+  for (const [id, satirlar] of Object.entries(oku(f))) {
+    const m = fs.existsSync(path.join(SES, id, 'manifest.json')) ? oku(path.join(SES, id, 'manifest.json')) : {};
+    for (const k of Object.keys(satirlar)) {
+      assert.ok(m[k], `${id}: üretilmiş ${k} manifestten çıkarılmış (ses kayıtları silinmez, arşivde kalır)`);
+      assert.ok(fs.existsSync(path.join(SES, id, m[k])), `${id}: üretilmiş ${m[k]} silinmiş (git geçmişinden geri getirin)`);
+    }
   }
 });
 
