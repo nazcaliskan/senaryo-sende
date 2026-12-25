@@ -14,17 +14,45 @@ import { N } from '../_ortak.js';
 //   sifre_sor / sifre_tahmin / sifre_efe         e-Devlet şifresi (tapu ve epikriz)
 //   tapu_bak / nabiz_bak                         e-Devlet'te neye baktın (tapu: delil tapu, nabiz: delil epikriz)
 
+// GÖREVLER VE MİNİ OYUNLAR (docs/YAZIM_REHBERI.md): soğuk açılış g7soguk (kurdeleli koç köy yolunda); görev r7_canta, yan r7_yan.
+//   g0 bölündü (g0b: el öpme). g7ara (ara): çanta gidince babaannenin bayram eşyaları evin dört yanında -> g7_bayram_hazir / g7_bayram_eksik (g3d'de anılır)
+//   g3 süreli karar (varsayılan pasa_cek, "Donup kalıyorsun…"). g3d -> g7sohbet (sohbet): Efe babasının numarası için yazıyor -> g7_efe_aradi / g7_efe_erteledi (g3e'de anılır)
+//   g5d -> g7sira (sıra): Nehir'in kurban eti usulü -> g7_et_usul / g7_et_karisik (g5e'de anılır)
+//   Geri çağrılar: g6_yuksuk (g0), g5_efe_yazdi (g7sohbet akışında ve g3e'de). Yeni delil yok; ipoteğin ve vekâletin ipuçlarına dokunulmadı.
 export const cast = {};
 
 export const bolum7 = {
-  start: 'g0',
+  start: 'g7soguk',
+  onceki: [
+    ['Babaanne traktörle köye girdi. Arife sofrası kuruldu.'],
+    ['Kooperatif kaydı: zeytinler Turan Amca adına teslim edilmiş.', 'delil_kooperatif'],
+    ['Elektrik kesildi. Karanlıkta babaannenin çantası çalındı.'],
+    ['Avluda fesleğenin dibinde babaannenin gümüş yüksüğünü buldun.', 'g6_yuksuk']],
+  gorevler: [
+    { id: 'r7_canta', ad: 'Çanta nerede?', alt: 'Bayram sabahı. Çanta yok, mektup yok. Ama bayramlaşma var.',
+      adimlar: [{ id: 'bayram', ad: 'Babaannenin bayram eşyalarını bul' }, { id: 'el', ad: 'Bir elin peşine düş' }, { id: 'zarf', ad: 'Zarfa bir karar ver' }, { id: 'sifre', ad: 'E-Devlet’e bir yoldan gir' }], gerek: 3,
+      odul: { set: 'r7_canta', not: 'Akşam sofrasında ilk kez herkes sana bakıyor, kimse sormuyor.' } },
+    { id: 'r7_yan', ad: 'Bayram işleri', yan: true, alt: 'Bir çocuğun aranacak bir numarası, bir köyün dağıtılacak eti var.',
+      adimlar: [{ id: 'efe', ad: 'Efe’ye cevap ver' }, { id: 'et', ad: 'Kurban etini usulüyle dağıt' }],
+      odul: { not: 'Rıfat Dede kapıda “Tıraşın bende” dedi. Köyde bu bir şeref.' } }],
   nodes: {
+    g7soguk: { set: 'sokak', soguk: true, lines: [
+      [N, 'Köy yolunda kırmızı kurdeleli bir koç koşuyor. Arkasında yarım köy.'],
+      [N, 'Biri bağırıyor: “Tutun!” Biri canlı yayında: “Bu bayramın ikinci firarisi!”'],
+      [N, 'Koç bir köşeyi dönüp tam önünde duruyor. Gözlerin onunkilerle buluşuyor.']],
+      next: 'g0' },
+
     g0: { set: 'ev', mood: 'safak', bolum: 'Bölüm 7 · Bayramlaşma', on: ['nebahat', 'husnu'], lines: [
       [N, 'Bayram sabahı. Saat yedi. Caminin hoparlöründen bayram tekbiri yayılıyor bütün köye. Horozlar tekbirle yarışıyor. Kazanan belli değil.'],
       [N, 'Erkekler bayram namazından dönüyor. Baban, Hüsnü, Barış, Haluk Bey, Efe ve Turan Amca. Efe namaza ilk defa gitmiş. Kapüşonunu çıkarmayı unutmuş, imam bir şey dememiş, bayram.'],
       [N, 'Babaannenin evinde sofra. Börek, peynir, zeytin, bal, kaymak, bir de babaannenin bayram çöreği. Çöreğin tarifi kimseye verilmemiş. Elli yıldır sırdır.'],
+      [N, 'Babaannenin parmağında dün avluda bulduğun gümüş yüksük. Bayram sabahı bile çıkarmamış.', 'g6_yuksuk'],
       [N, 'Ama babaannen çörek yapmamış bu sabah. Gece boyunca uyumamış. Çantası yok. Mektubu yok. Lokum kutusu yok. Bir de açılmamış bir zarf. Yetmiş dokuz yıllık bir hayatın küçük bir çantaya sığan kısmı.'],
       [N, 'Yine de bayramlaşma yapılacak. Babaannen bunda ısrarlı. “Çantam gitti diye bayram gitmez” diyor. Sedirin başına oturuyor, elleri dizinde. Herkes sıraya giriyor.'],
+      [N, 'Ama kolonya da çantadaydı. Harçlık mendilleri de. Babaannen “Ben saklarım” deyip gece hepsini bir yerlere dağıtmış, şimdi nereye koyduğunu hatırlamıyor.']],
+      next: 'g7ara' },
+
+    g0b: { set: 'ev', mood: 'safak', on: ['nebahat', 'husnu'], lines: [
       [N, 'Hüsnü Kaptan’ın gece söylediği cümle kulağında: “El öperken herkesin elini görürsün. Ellere bak.”'],
       [N, 'İlk baban öpüyor. Eli titriyor ama temiz. Sonra annen, eli hamur kokuyor. Sonra Efe, eli telefon tutmaktan nasırlı. Barış, eli ütülü gibi düzgün. Haluk Bey, bir an tereddüt ediyor, sonra eğilip öpüyor. Eli soğuk, nemli. Terliyor.'],
       [N, 'Turan Amca öpüyor. Gür sesle “Bayramın mübarek anneciğim” diyor. Eli sıcak, kalın, bir yüzük var parmağında. Ve hafif bir zeytinyağı kokusu. Dün akşam masaya devrilen Turanoil şişesi mi?'],
@@ -32,9 +60,36 @@ export const bolum7 = {
       [N, 'Üç el. Bir zeytinyağı kokusu, bir soğuk ter, bir çizik. Hangisinin peşine düşeceksin?']],
       ipucu: 'Her elin bir hikâyesi var. Hangisini önce soracağın, çantaya ne kadar çabuk ulaşacağını ve kimi kaybedeceğini belirler.',
       choices: [
-        { t: 'Gönül Hala’yı takip et. O çizik tesadüf değil.', to: 'g1', set: 'el_gonul' },
-        { t: 'Turan Amca’yla konuş. Zeytinyağı kokusu bir şey anlatıyor.', to: 'g1t', set: 'el_turan' },
-        { t: 'Haluk Bey’i kenara çek. Bir adam boşuna terlemez.', to: 'g1h', set: 'el_haluk', guven: { baris: +1 } }] },
+        { t: 'Gönül Hala’yı takip et. O çizik tesadüf değil.', to: 'g1', set: 'el_gonul', adim: 'r7_canta.el' },
+        { t: 'Turan Amca’yla konuş. Zeytinyağı kokusu bir şey anlatıyor.', to: 'g1t', set: 'el_turan', adim: 'r7_canta.el' },
+        { t: 'Haluk Bey’i kenara çek. Bir adam boşuna terlemez.', to: 'g1h', set: 'el_haluk', guven: { baris: +1 }, adim: 'r7_canta.el' }] },
+
+    // Mini oyun (ara): babaannenin bayram eşyaları evin dört yanında.
+    g7ara: { set: 'ev', mood: 'safak', lines: [
+      [N, 'Babaannen sedirden sesleniyor: “Kolonya, şeker, harçlık. Üçü olmadan bayramlaşma olmaz. Evde bir yerde. Bul.”'],
+      [N, 'Kapıda kuyruk birikmeye başlıyor. Köyün çocukları bayramlık ayakkabılarıyla bekliyor.']],
+      ipucu: 'Babaannen eşyayı güneşten, rüzgârdan ve çocuklardan saklar. Perdenin arkası, balkon saksısının dibi, güneşin vurduğu yer.',
+      oyun: { tur: 'ara', soru: 'Babaannenin üç bayram eşyasını bul.', gerek: 3, hak: 3,
+        noktalar: [
+          { yer: 'perde', ad: 'Tül perde', t: 'Perdenin arkasında, pervazda bir kolonya şişesi. Limon. Babaannen elli yıldır başka koku tanımıyor.' },
+          { yer: 'saksi', ad: 'Balkondaki saksı', t: 'Saksının dibinde bir mendil bohçası. İçinde katlanmış harçlıklar, her birinin üstünde bir çocuğun adı.' },
+          { yer: 'gunes', ad: 'Güneşli parke', t: 'Güneşin vurduğu yerde bir kâse akide şekeri. Güneşte yumuşamış, birbirine yapışmış. Yine de şeker.' },
+          { yer: 'balkon_kapi', ad: 'Balkon kapısı', bos: true, t: 'Balkon kapısının arkasında Hüsnü’nün kasketi. Bayram eşyası değil, ama kaptan onu da arıyordu.' },
+          { yer: 'hali', ad: 'Halı', bos: true, t: 'Halıda dünkü elektrik kesintisinden kalma bir mum damlası. Kazınmaz.' }],
+        sonucMetni: { tamam: 'Kolonya, harçlık, şeker. Babaannen üçünü sedirin yanına diziyor. “Bayram geldi.”', eksik: 'Bir şey eksik. Babaannen “Olsun” diyor ama gözü perdede kalıyor.' } },
+      choices: [
+        { t: 'Bayram eşyaları bulundu.', to: 'g7ara_iyi', sonuc: 'tamam', set: 'g7_bayram_hazir', adim: 'r7_canta.bayram' },
+        { t: 'Bir eşya kayıp kaldı.', to: 'g7ara_kotu', set: 'g7_bayram_eksik' }] },
+
+    g7ara_iyi: { set: 'ev', mood: 'safak', on: ['nebahat', 'husnu'], lines: [
+      ['nebahat', 'Gördün mü? Çanta gider, bayram gitmez. Kolonya da gitmez.'],
+      ['husnu', 'Kasketimi de bulmuşsun. Bayram harçlığın benden.']],
+      next: 'g0b' },
+
+    g7ara_kotu: { set: 'ev', mood: 'safak', on: ['nebahat', 'husnu'], lines: [
+      ['nebahat', 'Olsun. Kolonya olmazsa limon sıkarız. Ben gençken öyleydi.'],
+      [N, 'Hüsnü bir limonu ikiye kesip sedirin yanına koyuyor. Ciddi ciddi.']],
+      next: 'g0b' },
 
     g1t: { set: 'ev', mood: 'safak', on: ['turan'], lines: [
       [N, 'Turan Amca bahçede, Paşa’nın yanında. Koçun kurdelesini düzeltiyor. Bıçakçı birazdan gelecek. Paşa bunu bilmiyor. Ot yiyor.'],
@@ -72,9 +127,9 @@ export const bolum7 = {
       [N, 'Gönül Hala zarfı elinde tutuyor. Sonra sana uzatıyor. Sonra geri çekiyor. Sonra yine uzatıyor. Ne yapacağını bilmiyor. Sana bakıyor. Bu ailede ilk defa birine “sen karar ver” diyor.']],
       ipucu: 'Bu zarf bir silah. Kimin elinde olacağı, Turan Amca’yla son yüzleşmede kimin konuşacağını belirler.',
       choices: [
-        { t: '“Babaanneme götürelim. Şimdi. Kendi zarfını kendisi okusun.”', to: 'g1b', set: 'zarf_ver', delil: 'banka', guven: { nebahat: +1 } },
-        { t: '“Çantayı geri verelim, zarf bende kalsın. Turan Amca’yla doğru anda yüzleşmek için.”', to: 'g1b', set: 'zarf_sakla', delil: 'banka' },
-        { t: '“Sen bul bunu hala. Sen götür. Karar senin.”', to: 'g1b', set: 'zarf_gonul' }] },
+        { t: '“Babaanneme götürelim. Şimdi. Kendi zarfını kendisi okusun.”', to: 'g1b', set: 'zarf_ver', delil: 'banka', guven: { nebahat: +1 }, adim: 'r7_canta.zarf' },
+        { t: '“Çantayı geri verelim, zarf bende kalsın. Turan Amca’yla doğru anda yüzleşmek için.”', to: 'g1b', set: 'zarf_sakla', delil: 'banka', adim: 'r7_canta.zarf' },
+        { t: '“Sen bul bunu hala. Sen götür. Karar senin.”', to: 'g1b', set: 'zarf_gonul', adim: 'r7_canta.zarf' }] },
 
     g1b: { set: 'bahce', on: ['gonul'], lines: [
       [N, 'Gönül Hala başını sallıyor. Zarfı çantaya koyuyor, çantayı göğsüne bastırıyor. Ayağa kalkıyor. Toprak elbisesine bulaşmış. Silkelemiyor.', 'zarf_ver'],
@@ -123,10 +178,11 @@ export const bolum7 = {
       [N, 'Turan Amca arkadan koşuyor, nefes nefese, kırmızı suratlı. “Tutun şunu!” diye bağırıyor. Kimse tutmuyor. Köylüler gülüyor. Bir kadın “Koç da kaçar, nikâh da kıyılır” diye bağırıyor. Köy gülmekten kırılıyor.'],
       [N, 'Hüsnü Kaptan kahvehanenin önünde durmuş, kasketini sallıyor. “Kaç Paşa, kaç!” diye bağırıyor. Turan Amca dönüp ona bakıyor, gözlerinde nefret. Hüsnü gülümsüyor.'],
       [N, 'Paşa bir köşeyi dönüyor ve tam önünde duruyor. Seninle göz göze geliyor. Kocaman, kıvrık boynuzlar, yorgun gözler, kırmızı kurdele. Sen dar sokağın ortasında, Paşa karşında. Kaçacak yeri yok. Ya da var. Arkandaki bahçe kapısı açık.']],
+      sure: 8,
       ipucu: 'Bir koçun kaderi senin elinde. Bu köy, bu bayramı Paşa yüzünden de hatırlayacak.',
       choices: [
         { t: 'Paşa’yı boynuzlarından yakala. Turan Amca’ya teslim et.', to: 'g3b', set: 'pasa_yakala' },
-        { t: 'Kenara çekil, telefonunu çıkar. Bu an kaydedilmeli.', to: 'g3b', set: 'pasa_cek', guven: { efe: +1 } },
+        { t: 'Donup kalıyorsun. Sonra telefonunu çıkarıyorsun: bu an kaydedilmeli.', to: 'g3b', set: 'pasa_cek', guven: { efe: +1 }, varsayilan: true },
         { t: 'Bahçe kapısını aç, Paşa’ya yol ver. Kaç Paşa.', to: 'g3b', set: 'pasa_kacir', guven: { nebahat: +1, efe: +1 } }] },
 
     g3b: { set: 'sokak', on: ['turan', 'efe', 'nehir'], lines: [
@@ -160,6 +216,8 @@ export const bolum7 = {
     g3d: { set: 'ev', on: ['nebahat', 'husnu', 'efe'], lines: [
       [N, 'Öğle. Bayramlaşma. Babaannenin evine bir kuyruk kuruluyor. Köyün bütün çocukları, bütün gençleri, bütün komşuları. El öpülecek, harçlık verilecek, şeker dağıtılacak.'],
       [N, 'Babaannen sedirde, bir yanında Hüsnü, bir yanında bir kâse şeker. Her öpülen el için bir şeker, bir de çocuklara para. Babaannen parayı katlıyor, avuca sıkıştırıyor, gizli gibi, ama herkes görüyor. Kırk yıllık terzi elleri, kırk yıllık bayram usulü.'],
+      [N, 'Kolonya da sabah perdenin arkasından çıkan şişe. Hüsnü her gelenin avucuna iki damla döküyor, kaptan cömertliğiyle.', 'g7_bayram_hazir'],
+      [N, 'Kolonya hâlâ kayıp. Hüsnü her gelene kolonya yerine bir fıkra veriyor. Çocuklar kolonyayı tercih ederdi.', 'g7_bayram_eksik'],
       [N, 'Bir çocuk Hüsnü’nün de elini öpüyor. Sonra bir tane daha. Sonra bütün kuyruk. Hüsnü şaşkın. Kaptanlığında kimse elini öpmemiş. Yolcular selam verir, el öpmez.'],
       ['husnu', 'Nebahat. Bunlar benim elimi neden öpüyor?'],
       ['nebahat', 'Damatsın. Köyün damadı. Alış.'],
@@ -168,10 +226,45 @@ export const bolum7 = {
       ['nebahat', 'Babanın yeni numarası. Gönül vermez. Ben verdim. Ara. Bayramda ara. Bayramda aranmazsa ne zaman aranır?'],
       [N, 'Efe kâğıda bakıyor. Bir şey söylemiyor. Katlayıp telefon kılıfının içine sokuyor. Sonra Hüsnü’nün elini öpüyor, kendiliğinden. Hüsnü ona da bir drahmi veriyor. Efe’nin üçüncü drahmisi.'],
       [N, 'Kuyruk bitince sıra sana geliyor. Babaannenin elini öpüyorsun. Babaannen yanağını sıkıyor. Avucuna bir şey koymuyor. “Seninki sonra” diyor. “Seninki büyük. Daha bitmedi.”']],
+      next: 'g7sohbet' },
+
+    // Mini oyun (sohbet): Efe babasının numarası için yazıyor.
+    g7sohbet: { set: 'ev', lines: [
+      [N, 'Kuyruk dağılırken telefonun titriyor. Efe. Aynı evin öbür odasından yazıyor. Yüz yüze söyleyemediği şeyler için.']],
+      ipucu: 'Efe karar vermiş aslında. Sadece birinin “ara” demesini bekliyor. Ama zorla değil.',
+      oyun: { tur: 'sohbet', kim: 'efe', soru: 'Efe yazıyor. Cevap ver.', akis: [
+        ['efe', 'abi babaannem babamın numarasını verdi. kâğıtta'],
+        ['efe', 'geçen gün sağ ol baba yazmıştım. bir kalp attı', 'g5_efe_yazdi'],
+        ['efe', 'arayım mı. bayram diye'],
+        { secenek: [
+          { t: 'Ara. İki dakika. Bayramın kutlu olsun de, kapat.', y: 1, cevap: [['efe', 'iki dakika. tamam. ya üç dakika konuşursa']] },
+          { t: 'Sen ne istiyorsun?', y: 0, cevap: [['efe', 'bilmiyorum. sesini unuttum galiba']] },
+          { t: 'Annene sor.', y: -1, cevap: [['efe', 'annem ağlar. sormam']] }] },
+        ['efe', 'yayın açmayacağım. söz. bu yayına girmez'],
+        { secenek: [
+          { t: 'Aferin. Bazı şeyler sadece senin.', y: 1, cevap: [['efe', 'yüz bin kişi bunu bilmeyecek. garip his']] },
+          { t: 'İstersen yanına gelirim.', y: 0, cevap: [['efe', 'gelme. ama kapının önünde dur']] },
+          { t: 'Yayın açsan da olur.', y: -1, cevap: [['efe', 'yok abi. olmaz']] }] }],
+      sonucMetni: { iyi: 'Efe bir telefon emojisi gönderiyor. Sonra bir tane daha. Sonra “arıyorum”.', orta: 'Efe “bakarız” yazıyor. Yazıyor… beliriyor, kayboluyor.', kotu: 'Efe çevrimdışı. Kâğıt kılıfın içinde bir gün daha bekleyecek.' } },
+      choices: [
+        { t: 'Efe babasını aradı.', to: 'g7sohbet_iyi', sonuc: 'iyi', set: 'g7_efe_aradi', adim: 'r7_yan.efe' },
+        { t: 'Efe aramayı erteledi.', to: 'g7sohbet_kotu', set: 'g7_efe_erteledi' }] },
+
+    g7sohbet_iyi: { set: 'ev', lines: [
+      [N, 'Öbür odadan Efe’nin sesi geliyor. Yayın sesi değil. Alçak, çatallı, on yedi yaşında bir ses: “Baba. Bayramın kutlu olsun.”'],
+      [N, 'İki dakika sürüyor. Sonra üç. Sonra Efe kapıdan çıkıp hiçbir şey olmamış gibi börek alıyor.']],
+      next: 'g3e' },
+
+    g7sohbet_kotu: { set: 'ev', lines: [
+      [N, 'Öbür odadan ses gelmiyor. Efe kapıdan çıkıyor, telefon elinde, kâğıt kılıfında.'],
+      [N, 'Bir börek alıp kimseye bakmadan yiyor. Bayramın yarısı geçti. Öbür yarısı var.']],
       next: 'g3e' },
 
     g3e: { set: 'ev', on: ['turan', 'efe'], lines: [
       [N, 'Öğleden sonra. Efe’nin telefonu durmadan çalıyor. Paşa videosu dört milyon izlenmiş. Bir televizyon kanalı arıyor. Bir sabah programı. Bir de bir reklam ajansı. Bir peynir markası, Paşa’yı reklam yüzü yapmak istiyor.'],
+      [N, 'Telefonunda bir arama kaydı da var: “Baba, iki dakika.” Efe kimseye söylemiyor ama sesi başka.', 'g7_efe_aradi'],
+      [N, 'Kılıfındaki katlanmış kâğıt hâlâ orada. Numara aranmamış. Efe kâğıda bakmamaya çalışıyor.', 'g7_efe_erteledi'],
+      [N, 'Geçen gün babasına “Sağ ol baba” yazmıştı. O mesajın altında hâlâ tek bir kalp duruyor.', 'g5_efe_yazdi'],
       [N, 'Turan Amca bunu duyuyor. Avlunun kapısından giriyor, yüzünde kocaman bir gülümseme. Efe’nin omzuna vuruyor, iki kere, amcavari.'],
       ['turan', 'Efe’ciğim, aslan yeğenim. Bu Paşa benim koçum. Reklama çıkacaksa Turanoil’in adı da geçsin. Bir şişe yağ koyarız yanına. Komisyon da veririm sana. Yüzde on.'],
       ['efe', 'Amca, Turanoil batmadı mı?'],
@@ -208,9 +301,9 @@ export const bolum7 = {
       [N, 'Üç yol var. Babaanneye gidip sormak. Kendi bildiğin şifreyi denemek. Ya da Efe’nin “yolunu” dinlemek. Nehir sana bakıyor. Seçim senin.']],
       ipucu: 'Bir şifre, bir kapı. Kapıyı nasıl açtığın, içeride bulduğun şeyin ne kadar temiz olacağını belirler.',
       choices: [
-        { t: 'Babaanneye git. Dürüstçe sor. Neden istediğini söyle.', to: 'g4b', set: 'sifre_sor', guven: { nebahat: +1, nehir: +1 } },
-        { t: '“Nebahat1945” yaz. Tek deneme.', to: 'g4b', set: 'sifre_tahmin' },
-        { t: '“Efe, bir bakalım şu videoya.”', to: 'g4b', set: 'sifre_efe', guven: { nehir: -2, efe: +1 } }] },
+        { t: 'Babaanneye git. Dürüstçe sor. Neden istediğini söyle.', to: 'g4b', set: 'sifre_sor', guven: { nebahat: +1, nehir: +1 }, adim: 'r7_canta.sifre' },
+        { t: '“Nebahat1945” yaz. Tek deneme.', to: 'g4b', set: 'sifre_tahmin', adim: 'r7_canta.sifre' },
+        { t: '“Efe, bir bakalım şu videoya.”', to: 'g4b', set: 'sifre_efe', guven: { nehir: -2, efe: +1 }, adim: 'r7_canta.sifre' }] },
 
     g4b: { set: 'ev', on: ['nehir', 'nebahat'], lines: [
       [N, 'Babaannenin evine gidiyorsun. Kapıyı çalıyorsun. Babaannen açıyor. Gözleri kırmızı, Gönül Hala’yla konuşmuş ya da konuşacak. Sana bakıyor.', 'sifre_sor'],
@@ -271,11 +364,35 @@ export const bolum7 = {
       [N, 'Hüsnü yukarı bakıyor, temkinle. Zeytin düşmüyor. Henüz yeşil, ağustos. Hüsnü rahatlıyor. Kasketini başına geçiriyor.'],
       [N, 'Babaannen sana dönüyor. El ediyor. Yanlarına yürüyorsun. Babaannen gövdedeki oyuğu gösteriyor. İçinde bir şey var. Bir naylon poşet. Babaannen çıkarıyor. İçinde bir kâğıt. Bir tapu fotokopisi. 1998.'],
       ['nebahat', 'Necmi’nin ağacına koymuştum. Kimse bilmez. Bu akşam lazım olabilir. Sende dursun.']],
+      next: 'g7sira' },
+
+    // Mini oyun (sıra): Nehir'in kurban eti usulü.
+    g7sira: { set: 'sokak', on: ['nehir'], lines: [
+      [N, 'Akşamüstü muhtarlığın önünde poşetler diziliyor. Nehir elinde bir liste, kalemi kulağının arkasında.'],
+      ['nehir', 'Köyün usulü var. Sırası karışırsa üç gün dedikodu olur. Bayram bitmeden.']],
+      ipucu: 'Et önce üçe bölünür. İlk pay yoksula gider, ikinci pay komşuya. Kendi payın en son eve girer. Kapıdan dönen tabak boş getirilmez.',
+      oyun: { tur: 'sira', soru: 'Kurban etini köyün usulüyle dağıt.', hata: 2,
+        kartlar: ['Eti üç paya böl', 'Yoksulun payını önce götür', 'Komşuların payını dağıt', 'Kendi payını en son eve götür', 'Dönen tabağı boş getirme'],
+        sonucMetni: { dogru: 'Beş adım. Nehir listesine bir tik atıyor, kalemi yine kulağının arkasına.', yanlis: 'Kendi payını önce eve götürdün. Nehir kaşını kaldırıyor: “Köy bunu bir yıl konuşur.”' } },
+      choices: [
+        { t: 'Et usulüyle dağıtıldı.', to: 'g7sira_iyi', sonuc: 'dogru', set: 'g7_et_usul', adim: 'r7_yan.et' },
+        { t: 'Usul karıştı.', to: 'g7sira_kotu', set: 'g7_et_karisik' }] },
+
+    g7sira_iyi: { set: 'sokak', on: ['nehir', 'baris'], lines: [
+      ['nehir', 'Şehirli için fena değil.'],
+      ['baris', 'Ben de şehirliyim. Bana da bir liste verir misin? Her şeyi listeyle yaparım.']],
+      next: 'g5e' },
+
+    g7sira_kotu: { set: 'sokak', on: ['nehir', 'baris'], lines: [
+      ['nehir', 'Neyse. Köy affeder. Bir yıl sonra.'],
+      ['baris', 'Uçakta da böyle. Yemeği yanlış sıraya verirsen kırk dakika şikâyet.']],
       next: 'g5e' },
 
     g5e: { set: 'sokak', on: ['baris', 'nehir'], lines: [
       [N, 'Akşama doğru kurban eti dağıtılıyor. Köyün başka evlerinin kurbanları. Paşa hâlâ yaşıyor. Nehir’in elinde bir liste: kırk iki ev. Sen ve Barış poşetleri taşıyorsunuz. Barış eti tutmamaya çalışıyor, poşeti iki parmağıyla.'],
       [N, 'Birinci ev: bir teyze. Poşeti alıyor, karşılığında bir tabak kurabiye. “Nebahat’ın torunu musun? Maşallah. Kaptan yakışıklı mı? Fotoğrafta yakışıklı.”'],
+      [N, 'Nehir’in listesindeki sıra tutuyor: önce yoksulun payı, sonra komşular. Kimse kapıda “Bize neden en son?” demiyor.', 'g7_et_usul'],
+      [N, 'Poşetler karışmış. Bir teyze iki pay alıyor, bir amca hiç. Nehir listeye bakıp iç çekiyor.', 'g7_et_karisik'],
       [N, 'Beşinci ev: bir amca. Poşeti alıyor, sizi içeri çağırıyor, bir çay. Çayın arasında bir şey söylüyor. Turan iki yıldır babaannenin zeytinlerini “Turanoil” diye satıyormuş. Ama kooperatife babaannenin adıyla teslim etmemiş. Kendi adıyla.'],
       ['nehir', 'Biliyorum Hasan Amca. Kayıtlar bende.'],
       [N, 'On ikinci ev: bir genç kadın, kucağında bir bebek. Poşeti alıyor, Barış’a bakıyor. “Siz kaptanın torunu musunuz?” Barış başını sallıyor. Kadın gülümsüyor. “Kaptan dün bebeğime bir drahmi verdi. Uğur getirsin diye. Bebek gece hiç ağlamadı.”'],
@@ -301,6 +418,7 @@ export const bolum7 = {
       [N, 'Babaannenin yüzü değişiyor. Kırışıklıkları sertleşiyor. Gözlüğünü çıkarıyor. Turan Amca’ya bakıyor. Turan Amca’nın gülüşü yüzünde donup kalıyor.', '!zarf_sakla'],
       ['nebahat', 'Turan. Oğlum. Bu ne?', '!zarf_sakla'],
       [N, 'Zarf ceketinin iç cebinde. Göğsünün üstünde. Turan Amca’nın gözleri bir an seninkilerle buluşuyor. Bir şey biliyor mu? Bilmiyor. Ama bir şey seziyor.', 'zarf_sakla'],
+      [N, 'Bugün bir çantanın peşinden zeytinliğe, bir koçun peşinden köye koştun. Akşam sofrasında ilk kez herkes sana bakıyor, kimse sormuyor.', 'r7_canta'],
       [N, 'Doktor Sinan’ın telefonu çalıyor. Açıyor, dinliyor, kapatıyor. Turan Amca’ya dönüyor. “Nikâh memuru aradı” diyor. “Edremit’ten Fikret Bey. Yarın on birde gelecek. Ama önce benim raporumu görmek istiyor. Biri ona şikâyette bulunmuş. Gelinin akli dengesi hakkında.”'],
       [N, 'Masada bir sessizlik. Herkes birbirine bakıyor. Biri nikâh memuruna şikâyette bulunmuş. Kim?'],
       [N, 'Ve babaannen sakin sakin çayını karıştırıyor. Kaşık bardağa çarpıyor. Bir. İki. Üç.'],

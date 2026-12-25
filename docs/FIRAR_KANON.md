@@ -80,3 +80,29 @@ Kanonu değiştirmez. Mini oyun sonuçları kısa bir ara düğüme ve bir bayra
   f4 süreli karar (varsayılan muayene_sus). anons_sen -> g6sira: köy anonsunun usulü (vur, dikkatine, duyduk duymadık, haber, hayırlı bayramlar) →
   g6_anons_tam / g6_anons_karisik (f0b’de). f2c -> g6ara: avluda fesleğenin dibinde babaannenin gümüş yüksüğü, kapı tokmağında Hüsnü’nün kova ipine
   bağladığı fildişi kurdele (sağdaki saksıda “Turan’ın. Dokunma.” domates fidesi) → g6_yuksuk / g6_yuksuksuz (f4’te).
+
+## Görevler ve mini oyunlar (7-10. bölüm eki)
+Kanonu değiştirmez. Oyun sonuçları kısa bir ara düğüme ve bir bayrağa gider; bayrak aynı bölümde bir satırda anılır. Görev ödüllerinde güven yok; sonların kimlikleri, koşulları ve ödülleri aynı.
+Gizem kuralı: yeni delil yok; çanta, ihtarname, vekâletname, epikriz ve zeytinlikteki yüzleşme (i2) değişmedi.
+- 7: soğuk açılış (köy yolunda kurdeleli koç). Görev `r7_canta` (bayram = g7ara, el = g0b kararı, zarf = g1 kararı, sifre = g4 kararı; 3 yeter; ödül r7_canta: g6’da “herkes sana bakıyor,
+  kimse sormuyor”). Yan `r7_yan` (efe = g7sohbet, et = g7sira). g0’da 6. bölümün g6_yuksuk’u; g0 bölündü (g0b): g7ara (ev: perdenin arkasında limon kolonyası, balkon saksısında
+  harçlık bohçası, güneşli parkede yapışmış akide şekeri) → g7_bayram_hazir / _eksik (g3d’de Hüsnü kolonya döker ya da fıkra verir). g3 süreli (varsayılan pasa_cek, “Donup kalıyorsun…”).
+  g3d -> g7sohbet: Efe babasının numarası için (“arayım mı. bayram diye”; g5_efe_yazdi ise “bir kalp attı”) → g7_efe_aradi / _erteledi (g3e; ertelerse 9. bölümdeki kına gecesinden
+  önce arar). g5d -> g7sira (Nehir’in kurban eti usulü: üçe böl → yoksul → komşular → kendi payın en son → dönen tabak boş getirilmez) → g7_et_usul / _karisik (g5e).
+- 8: soğuk açılış (kâğıtta saat, altında vapur). Görev `r8_saat` (refakat = h0 kararı, kalem = g8ara, deniz = g8kanit, noter = h4 kararı; 3 yeter; ödül r8_saat: h5b’de beyan).
+  Yan `r8_yan` (efe = g8sohbet, turan = h5 kararı). h0c -> g8ara (bekleme salonu: şeritte gözlük, ıslak levhada terzi kalemi, ilan panosunda iğneli lila mendil) →
+  g8_kalem_tam / _yok (h1). h1 süreli (varsayılan sinan_sus). h2’de nikâh memurunun telefonu anlatıcıya, Nehir sahnede. h3c -> g8kanit (kim baris; zeytinlikten körfezin göründüğü
+  fotoğraf ya da saatin altındaki vapur (refakat_sen) doğru, pikabın anahtarı yanlış, drahmi komik) → g8_deniz_var / _yok (h3d). h3d bölündü (h3e): g8sohbet (Efe: Rıfat Dede
+  tavlada ağlıyor, “notere niye gittiniz”, kına gecesi yayınsız) → g8_efe_haber / _sessiz (h5b). h4b’de babaannenin görüntülü araması anlatıcıya.
+  Düzeltme: noter 14.00’te kapanıyor (12.40-13.30 öğle arası), kâtip Melek Abla (hırkalı, “kravatı gevşek” değil); “on ikiye beş var” → “ikiye beş var”.
+- 9: soğuk açılış (kına tepsisi, kapıda damat). Görev `r9_kina` (kina = g9sira, tiras = g9ara, ask = g9kanit, sahit = i3b kararı; 3 yeter; ödül r9_kina: i4’te kına ve fotoğraf).
+  Yan `r9_yan` (yuz = i2 kararı, sir = i3 kararı). i0b bölündü (i0b3): g9sira (doksan iki yaşındaki teyzenin usulü: mum → tepsi döner → altın konunca avuç açılır → kına → kırmızı bez)
+  → g9_kina_usul / _karisik (i0c). i0d’de g4_babaanne_soz. i0e bölündü (i0e2): g9ara (kahve: tablonun arkasında kolonya, tezgâhın altında havlu, pasta fanusunda köpük fırçası)
+  → g9_tiras_tam / _eksik. i1c bölündü (i1c2): g9kanit (kim efe, “Aşk nasıl bir şey?”: bu gecenin kınalı avuçlar fotoğrafı, 1965 mektubu (delil) ya da Efe’nin “Baba, 3 dakika”
+  arama kaydı doğru, Paşa’nın videosu yanlış, kendi kınalı avucun komik) → g9_ask_cevap / _bos (i1d). i3 süreli (varsayılan sir_babaanne). i1e’de annen, i3’te Turan, i4’te Hüsnü sahnede.
+- 10: soğuk açılış (Kocazeytin, Bozkurt, “Bir dakika”). Görev `r10_nikah` (rapor = j0 kararı, cam = g10kanit, toren = g10sira; 2 yeter; ödülü yalnızca j3t ve j3’te son karardan
+  önce “kimse senin yerine karar vermedi” ipucu satırı). Yan `r10_yan` (nehir = g10sohbet, bozkurt = j1i kararı). j1a/b/c -> g10sohbet (Nehir: “sandalye yüz, gelen iki yüz”,
+  ilk mühür) → g10_nehir_yakin / _uzak (j1h). j1g -> g10kanit (kim baba, gelin arabasının camı: Bereket Tesisleri’ndeki ilk not ya da 1965 fotoğrafı doğru, kurdele yanlış, ceza
+  makbuzu ve drahmi komik) → g10_cam_tamam / _bos (j1i; j1i’de g5_iz_kaldi). j1i artık süreli bir karar: korna / el / bekle (yeni bayraklar bozkurt_*, varsayılan bozkurt_bekle;
+  j2’de anılır) -> g10sira (Fikret Bey’in tören kâğıdı: kimlik → şahitler → sorular → imzalar → aile cüzdanı geline) → g10_toren_tam / _karisik (j3t, j3).
+  Düzeltme: j2’de babaannen “evden çıkıyor” yerine “Bozkurt’tan iniyor”.
