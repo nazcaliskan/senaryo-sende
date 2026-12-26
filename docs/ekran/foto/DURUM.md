@@ -305,3 +305,4 @@ karakterler plakadan parlak. Düzeltmeler:
 - Duruş 3. parti: Dükkân karakterleri. Kollar kavuşmuş duruş düzeltildi (kollar daha aşağıda, önkollar çapraz açılı,
   üstteki el karşı pazıda, alttaki el koltuk altında); cepte el: bilek cep ağzında, dirsek dışarı-geride, el cebe
   batar (yalnızca bilek/manşet görünür). Önce/sonra: `docs/ekran/foto/tur6/poz_dukkan.webp`.
+- Duruş 4. parti: Maslak karakterleri (`docs/ekran/foto/tur6/poz_maslak.webp`).
