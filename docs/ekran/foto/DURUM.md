@@ -297,3 +297,8 @@ karakterler plakadan parlak. Düzeltmeler:
   gövde geçişi hız için sonraya bırakıldı, `TUR6_AI4=0`, bekleyenler `$FOTO/tur6/ai4_bekleyen.txt`). Önce/sonra:
   `docs/ekran/foto/tur6/poz_firar.webp` (A ve B duruşları). Tarifi kavuşmuş/önde olan karakterlerde değişiklik ellerde ve
   parmaklarda; tarifi serbest olanlarda duruş çeşitlendi.
+- Duruş 2. parti (inceleme: değişim fazla incelikliydi): her karakterde A ve B açıkça farklı (`kisi.py RAHAT/JEST`):
+  A ağırlığı bir bacakta rahat duruş, B jest ya da eşyalı duruş (kollar kavuşmuş, elde telefon, eller kalçada...);
+  tarifteki jest B olur; "eller önde kavuşmuş" yalnızca istisna; tek elli jestte öteki el de iş görür. Daha güçlü
+  kontrapost, karaktere özgü hafif baş eğimi (iki duruşta aynı). Kalçada el artık kalçanın önünde, dirsek dışarıda.
+  Aidat'ın karakterleri bu kurallarla: `docs/ekran/foto/tur6/poz_aidat.webp`. Firar bu kurallarla yeniden sırada.

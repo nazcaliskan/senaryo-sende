@@ -85,20 +85,36 @@ IKINCI = {'serbest': ('cep', 'serbest'), 'onde': ('serbest', 'serbest'), 'cep': 
 # 6. tur: tarifte "serbest" olan karakterler (çoğunluk) hep aynı duruyordu: kimliğin özetiyle doğal çeşitler seçilir
 # (iki kol serbest ama asimetrik, tek el cepte, iki el cepte, eller arkada, eller önde). Oyuncu avatarları hariç:
 # kıyafet parçaları avatarlar arasında piksel hizası ister (hepsi aynı duruş).
-CESIT_A = [('serbest', 'serbest'), ('cep', 'serbest'), ('serbest', 'cep'), ('cep', 'cep'), ('arka', 'arka'), ('onde', 'onde'), ('serbest', 'kalca')]
-CESIT_B = [('kavus', 'kavus'), ('cep', 'cep'), ('onde', 'onde'), ('serbest', 'cep'), ('kalca', 'serbest'), ('arka', 'arka')]
+# 6. tur (2): her karakterde A ve B açıkça farklı. A: ağırlığı bir bacakta, rahat duruş (eller cepte/yanda/arkada,
+# el kalçada); B: bir jest ya da eşyalı duruş (kollar kavuşmuş, elde telefon, el kalçada...). Tarifteki duruş A ya da B
+# olarak kullanılır; "eller önde kavuşmuş" (onde) artık yalnızca istisna (her beş karakterden biri). Oyuncu avatarları
+# hariç: kıyafet parçaları avatarlar arasında piksel hizası ister (hepsi aynı duruş).
+RAHAT = [('serbest', 'cep'), ('cep', 'serbest'), ('cep', 'cep'), ('serbest', 'kalca'), ('arka', 'arka'), ('kalca', 'serbest'), ('serbest', 'serbest')]
+JEST = [('kavus', 'kavus'), ('serbest', 'telefon'), ('kalca', 'kalca'), ('cep', 'telefon'), ('kavus', 'kavus'), ('kalca', 'telefon')]
+JEST_TUR = {'kavus', 'kalca'}
 def kollar_ab(b):
     kl, kr = K.get('kol_l', 'serbest'), K.get('kol_r', 'serbest')
-    oyuncu = K['kimlik'].startswith('oyuncu.')
-    if not oyuncu and K.get('poz') == 'serbest' and kl == kr == 'serbest' and not os.environ.get('FOTO_CESITSIZ'):
-        h = _ozet(K['kimlik'])
-        a = CESIT_A[h % len(CESIT_A)]
-        if not b: return {'l': a[0], 'r': a[1]}
-        adaylar = [x for x in CESIT_B if x != a]; x = adaylar[_ozet(K['kimlik'] + '/B') % len(adaylar)]
-        if TEL_B[0]: x = (x[0] if x[0] in ('cep', 'kalca', 'serbest') else 'serbest', 'telefon')
-        return {'l': x[0], 'r': x[1]}
-    if not b: return {'l': kl, 'r': kr}
-    x = IKINCI.get(K.get('poz'), ('cep', 'serbest')); return {'l': x[0], 'r': x[1]}
+    if K['kimlik'].startswith('oyuncu.') or os.environ.get('FOTO_CESITSIZ'):
+        if not b: return {'l': kl, 'r': kr}
+        x = IKINCI.get(K.get('poz'), ('cep', 'serbest')); return {'l': x[0], 'r': x[1]}
+    h = _ozet(K['kimlik']); poz = K.get('poz', 'serbest')
+    if poz == 'onde' and h % 5 == 0: tarif = ('onde', 'onde')
+    elif poz == 'onde': tarif = None
+    else: tarif = (kl, kr)
+    if tarif and (tarif[0] in JEST_TUR or tarif[1] in JEST_TUR or 'onde' in tarif):
+        a = RAHAT[h % len(RAHAT)]; bb = tarif          # tarif bir jestse B olur, A rahat duruş
+        # tek elli jest (bir el kalçada, öteki sarkık) zayıf görünüyordu: öteki ele de bir iş
+        if 'serbest' in bb and bb != ('serbest', 'serbest'):
+            j = bb[0] if bb[0] != 'serbest' else bb[1]
+            bb = (j, j) if K.get('yas') == 'yasli' or j == 'kavus' else (j, 'telefon')
+        if a[0] == bb[0] or a[1] == bb[1]: a = next(x for x in RAHAT if x[0] != bb[0] and x[1] != bb[1])
+    else:
+        a = tarif if tarif and tarif != ('serbest', 'serbest') else RAHAT[h % len(RAHAT)]
+        bb = JEST[_ozet(K['kimlik'] + '/B') % len(JEST)]
+    if TEL_B[0] and 'telefon' not in bb: bb = (bb[0] if bb[0] in ('cep', 'kalca', 'serbest') else 'serbest', 'telefon')
+    x = bb if b else a
+    print('KOLLAR', 'B' if b else 'A', x, flush=True)
+    return {'l': x[0], 'r': x[1]}
 TEL_B = [False]
 # Gençlerde ikinci duruş kimi zaman elde telefon (kimliğin özetiyle, sabit)
 def _ozet(x):
@@ -113,12 +129,16 @@ def poz_kur(b=False):
     if TELEFON[0]: bpy.data.objects.remove(TELEFON[0]); TELEFON[0] = None
     for pbn in rig.pose.bones: pbn.matrix_basis.identity()
     up()
-    kontrapost(rig, 1.4)
+    kontrapost(rig, 1.4 if K['kimlik'].startswith('oyuncu.') else 2.1)
     kol = kollar_ab(b)
     kollar_uygula(rig, kol)
     for s_ in ('l', 'r'):
         if kol[s_] == 'telefon': TELEFON[0] = telefon_kur(rig, s_)
     bak(rig, Vector(cam.location) + Vector((0.35, 0, 0.0)), 0.8, True, Vector(cam.location) + Vector((0.4, 0, 0.0)))
+    # 6. tur: manken gibi dimdik durmasın: karaktere özgü hafif baş eğimi (iki duruşta aynı; baş kareleri ortak)
+    if not K['kimlik'].startswith('oyuncu.'):
+        _e = ((_ozet(K['kimlik'] + '/bas') % 9) - 4) * 1.2
+        eksen_don(rig, 'head', kemik_ileri(rig, 'head'), _e); eksen_don(rig, 'neck_01', kemik_ileri(rig, 'head'), _e * 0.4)
     up()
 poz_kur(False)
 # saçın küresel normal merkezi: gözlerin biraz arkası ve üstü (kafatasının ortası)

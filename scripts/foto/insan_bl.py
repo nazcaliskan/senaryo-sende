@@ -499,8 +499,9 @@ def kollar_uygula(rig, kollar):
             parmaklar(rig, s, 35, 0.25)
             yonelt(rig, 'hand_' + s, (nok(pel, sg * 0.125, 0.045, -0.24) - bas_noktasi(rig, 'hand_' + s)), 'middle_01_' + s)
         elif k == 'kalca':
-            iki_kemik_ik(rig, s, nok(pel, sg * 0.2, 0.01, 0.07), nok(pel, sg * 0.7, -0.25, 0.25)); kol_burul(rig, s, sg * 70)
-            yonelt(rig, 'hand_' + s, nok(pel, sg * 0.12, 0.06, 0.02) - bas_noktasi(rig, 'hand_' + s), 'middle_01_' + s)
+            # el kalçanın önünde (avuç belde, parmaklar öne-aşağı), dirsek dışarıda: görüntüde el görünür, arkaya kaçmaz
+            iki_kemik_ik(rig, s, nok(pel, sg * 0.19, 0.07, 0.09), nok(pel, sg * 0.75, -0.1, 0.3)); kol_burul(rig, s, sg * 55)
+            yonelt(rig, 'hand_' + s, nok(pel, sg * 0.1, 0.13, 0.0) - bas_noktasi(rig, 'hand_' + s), 'middle_01_' + s)
             parmaklar(rig, s, 15, 0.1)
         elif k == 'telefon':   # telefon elde, karın önünde (ekranı yukarı-öne dönük), dirsek gövdeye yakın
             iki_kemik_ik(rig, s, nok(pel, sg * 0.1, 0.24, 0.19), nok(pel, sg * 0.45, -0.3, -0.1))
