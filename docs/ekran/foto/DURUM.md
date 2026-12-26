@@ -293,3 +293,7 @@ karakterler plakadan parlak. Düzeltmeler:
   urban_alley_01. "Ara" mini oyununun noktaları (`src/engine/plaka_yerleri.js`) yeni fotoğraflardaki gerçek eşyalara
   yeniden yerleştirildi (kimlikler aynı); doğrulama ekran görüntüleri `docs/ekran/foto/tur6/ara_noktalari_*.webp`
   (`scripts/foto/ekran6-ara.mjs`). Not: hikâyelerdeki nokta metinleri eski eşyaları anabilir (ör. "Islak zemin levhası").
+- Duruş 1. parti: Firar'ın 12 karakteri yeni duruşlar ve 5. turun ifadeleriyle baştan çizildi (3. tur yüz geçişi; 4. tur
+  gövde geçişi hız için sonraya bırakıldı, `TUR6_AI4=0`, bekleyenler `$FOTO/tur6/ai4_bekleyen.txt`). Önce/sonra:
+  `docs/ekran/foto/tur6/poz_firar.webp` (A ve B duruşları). Tarifi kavuşmuş/önde olan karakterlerde değişiklik ellerde ve
+  parmaklarda; tarifi serbest olanlarda duruş çeşitlendi.

@@ -36,7 +36,8 @@ for kim in $KIMLER; do
     rm -f "$FOTO/cizim_ai/$kim"/*/.tamam "$FOTO/cizim_ai/$kim/.son"
     if [ -d "$FOTO/cizim_ai4/$kim" ]; then rm -f "$FOTO/cizim_ai4/$kim"/*/.tamam "$FOTO/cizim_ai4/$kim/.son"; echo 4 > "$T/sifir/$kim"; else echo 3 > "$T/sifir/$kim"; fi
   fi
-  if [ "$(cat "$T/sifir/$kim")" = 4 ]; then AI4="$AI4 $kim"; else AI3="$AI3 $kim"; fi
+  # TUR6_AI4=0: 4. tur geçişi atlanır (önce duruşlar hızla yayınlansın; 4. tur sonra ayrı kuyrukta)
+  if [ "$(cat "$T/sifir/$kim")" = 4 ] && [ "${TUR6_AI4:-1}" != 0 ]; then AI4="$AI4 $kim"; else AI3="$AI3 $kim"; fi
 done
 sure_doldu && { echo "AI_SURE doldu"; exit 0; }
 F() { grep --line-buffered -v -i "warn\|loading\|deprecat"; }
@@ -54,5 +55,6 @@ fi
 sure_doldu && { echo "AI_SURE doldu"; exit 0; }
 # bitmeyen (ör. bellek yetmeyip öldürülen) varsa bitti denmez
 for kim in $AI3; do [ -e "$FOTO/cizim_ai/$kim/.son" ] || { echo "EKSIK $kim"; exit 0; }; done
+[ "${TUR6_AI4:-1}" = 0 ] && for kim in $KIMLER; do [ -s "$FOTO/tur6/sifir/$kim" ] && [ "$(cat "$FOTO/tur6/sifir/$kim")" = 4 ] && echo "$kim" >> "$FOTO/tur6/ai4_bekleyen.txt"; done
 for kim in $AI4; do [ -e "$FOTO/cizim_ai4/$kim/.son" ] || { echo "EKSIK $kim"; exit 0; }; done
 echo TUR6_BITTI "$@"
