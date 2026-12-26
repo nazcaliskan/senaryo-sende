@@ -311,3 +311,4 @@ karakterler plakadan parlak. Düzeltmeler:
 - Duruş 7. parti: Aşk-ı Kombi karakterleri (`docs/ekran/foto/tur6/poz_kombi.webp`).
 - Duruş 8. parti: Sandıktan Babam Çıktı karakterleri (`docs/ekran/foto/tur6/poz_sandik.webp`).
 - Duruş 9. parti: Kedi Gitti karakterleri (`docs/ekran/foto/tur6/poz_kedi.webp`).
+- Duruş 10. parti: Yanlış Çanta karakterleri (`docs/ekran/foto/tur6/poz_canta.webp`).
