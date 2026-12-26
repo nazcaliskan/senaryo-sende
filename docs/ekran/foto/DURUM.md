@@ -302,3 +302,6 @@ karakterler plakadan parlak. Düzeltmeler:
   tarifteki jest B olur; "eller önde kavuşmuş" yalnızca istisna; tek elli jestte öteki el de iş görür. Daha güçlü
   kontrapost, karaktere özgü hafif baş eğimi (iki duruşta aynı). Kalçada el artık kalçanın önünde, dirsek dışarıda.
   Aidat'ın karakterleri bu kurallarla: `docs/ekran/foto/tur6/poz_aidat.webp`. Firar bu kurallarla yeniden sırada.
+- Duruş 3. parti: Dükkân karakterleri. Kollar kavuşmuş duruş düzeltildi (kollar daha aşağıda, önkollar çapraz açılı,
+  üstteki el karşı pazıda, alttaki el koltuk altında); cepte el: bilek cep ağzında, dirsek dışarı-geride, el cebe
+  batar (yalnızca bilek/manşet görünür). Önce/sonra: `docs/ekran/foto/tur6/poz_dukkan.webp`.

@@ -495,9 +495,10 @@ def kollar_uygula(rig, kollar):
             parmaklar(rig, s, 30, 0.2)
         elif k == 'cep':
             # el cepte: bilek cep ağzında, el aşağı ve içe, parmaklar kumaşın içinde kalır (kemerin üstünde durmaz)
-            iki_kemik_ik(rig, s, nok(pel, sg * 0.16, 0.06, -0.075), nok(pel, sg * 0.55, -0.35, 0.3)); kol_burul(rig, s, sg * 25)
-            parmaklar(rig, s, 35, 0.25)
-            yonelt(rig, 'hand_' + s, (nok(pel, sg * 0.125, 0.045, -0.24) - bas_noktasi(rig, 'hand_' + s)), 'middle_01_' + s)
+            # bilek cep ağzının biraz altında, el iyice cebe batar: yalnızca bilek ve başparmak görünür; dirsek dışarıda
+            iki_kemik_ik(rig, s, nok(pel, sg * 0.185, 0.065, 0.01), nok(pel, sg * 0.9, -0.9, 0.2)); kol_burul(rig, s, sg * 25)
+            parmaklar(rig, s, 25, 0.15)
+            yonelt(rig, 'hand_' + s, (nok(pel, sg * 0.12, -0.02, -0.17) - bas_noktasi(rig, 'hand_' + s)), 'middle_01_' + s)
         elif k == 'kalca':
             # el kalçanın önünde (avuç belde, parmaklar öne-aşağı), dirsek dışarıda: görüntüde el görünür, arkaya kaçmaz
             iki_kemik_ik(rig, s, nok(pel, sg * 0.19, 0.07, 0.09), nok(pel, sg * 0.75, -0.1, 0.3)); kol_burul(rig, s, sg * 55)
@@ -513,11 +514,19 @@ def kollar_uygula(rig, kollar):
             kol_burul(rig, s, sg * -30)
             parmaklar(rig, s, 35, 0.25)
         elif k == 'kavus':
+            # kollar kavuşmuş ama "üst üste iki kütük" olmasın: kollar biraz aşağıda, önkollar çapraz açılı;
+            # üstteki elin parmakları karşı pazının üstünde, alttaki el karşı kolun altına (koltuk altına) girer
             ust = s == 'r'
-            iki_kemik_ik(rig, s, nok(gog, -sg * 0.1, 0.17 + (0.03 if ust else 0), -0.02 + (0.035 if ust else -0.01)), nok(gog, sg * 0.5, 0.6, -0.2))
-            kol_burul(rig, s, sg * (40 if ust else 15))
-            yonelt(rig, 'hand_' + s, (-sol * sg) * 0.55 + ileri * -1.0 + yuk * (0.2 if ust else -0.05), 'middle_01_' + s)
-            parmaklar(rig, s, 60 if ust else 70, 0.3)
+            if ust:
+                bilek = nok(gog, -sg * 0.09, 0.19, -0.06)
+                yon = (-sol * sg) * 0.6 + ileri * -0.8 + yuk * 0.45
+            else:
+                bilek = nok(gog, -sg * 0.12, 0.13, -0.13)
+                yon = (-sol * sg) * 0.5 + ileri * -1.0 + yuk * 0.25
+            iki_kemik_ik(rig, s, bilek, nok(gog, sg * 0.5, 0.5, -0.45))
+            kol_burul(rig, s, sg * (40 if ust else 20))
+            yonelt(rig, 'hand_' + s, yon, 'middle_01_' + s)
+            parmaklar(rig, s, 35 if ust else 75, 0.25 if ust else 0.35)
 
 
 def kontrapost(rig, agirlik=1.0):
