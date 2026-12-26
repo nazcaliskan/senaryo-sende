@@ -307,3 +307,4 @@ karakterler plakadan parlak. Düzeltmeler:
   batar (yalnızca bilek/manşet görünür). Önce/sonra: `docs/ekran/foto/tur6/poz_dukkan.webp`.
 - Duruş 4. parti: Maslak karakterleri (`docs/ekran/foto/tur6/poz_maslak.webp`).
 - Duruş 5. parti: Kurye karakterleri (`docs/ekran/foto/tur6/poz_kurye.webp`).
+- Duruş 6. parti: Yalı karakterleri (`docs/ekran/foto/tur6/poz_yali.webp`).
