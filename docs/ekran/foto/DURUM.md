@@ -313,3 +313,4 @@ karakterler plakadan parlak. Düzeltmeler:
 - Duruş 9. parti: Kedi Gitti karakterleri (`docs/ekran/foto/tur6/poz_kedi.webp`).
 - Duruş 10. parti: Yanlış Çanta karakterleri (`docs/ekran/foto/tur6/poz_canta.webp`).
 - Duruş 11. parti: Babaanne / Ekmek karakterleri (`docs/ekran/foto/tur6/poz_ekmek.webp`).
+- Duruş 12. parti: Aile Grubu karakterleri (`docs/ekran/foto/tur6/poz_ailegrubu.webp`).

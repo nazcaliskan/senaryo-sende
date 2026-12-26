@@ -112,6 +112,13 @@ def kollar_ab(b):
         a = tarif if tarif and tarif != ('serbest', 'serbest') else RAHAT[h % len(RAHAT)]
         bb = JEST[_ozet(K['kimlik'] + '/B') % len(JEST)]
     if TEL_B[0] and 'telefon' not in bb: bb = (bb[0] if bb[0] in ('cep', 'kalca', 'serbest') else 'serbest', 'telefon')
+    # 6. tur (3), inceleme: A'da kollar neredeyse dümdüz sarkıyordu (iki el yanda, iki el cepte ya da tek el cepte/öteki
+    # yanda: ceketin altında düz kol gibi) -> belirgin bükük duruş; B'de iki el birden kalçada pozluydu -> tek el kalçada.
+    if bb == ('kalca', 'kalca'): bb = ('kalca', 'cep') if K.get('yas') == 'yasli' or not K.get('yas') == 'genc' else ('kalca', 'telefon')
+    if set(a) <= {'serbest', 'cep'}:
+        GUCLU = [('cep', 'kalca'), ('kalca', 'cep'), ('arka', 'arka'), ('serbest', 'kalca'), ('kalca', 'serbest')]
+        aday = [y for y in GUCLU if y[0] != bb[0] and y[1] != bb[1] and not ('kalca' in y and 'kalca' in bb)]
+        a = aday[h % len(aday)]
     x = bb if b else a
     print('KOLLAR', 'B' if b else 'A', x, flush=True)
     return {'l': x[0], 'r': x[1]}
