@@ -315,3 +315,4 @@ karakterler plakadan parlak. Düzeltmeler:
 - Duruş 11. parti: Babaanne / Ekmek karakterleri (`docs/ekran/foto/tur6/poz_ekmek.webp`).
 - Duruş 12. parti: Aile Grubu karakterleri (`docs/ekran/foto/tur6/poz_ailegrubu.webp`).
 - Duruş 13. parti: Firar (yeni kurallar) karakterleri (`docs/ekran/foto/tur6/poz_firar.webp`).
+- Oyuncu avatarları: 6. turun parmakları ve 5. turun düzeltilmiş gülümsemesi (simetrik, hafif açık, üst dişler); hepsi aynı duruşta (kıyafet katmanları hizalı), parça katmanları yeniden üretildi (`docs/ekran/foto/tur6/poz_oyuncu.webp`).
