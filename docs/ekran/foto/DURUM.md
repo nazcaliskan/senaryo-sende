@@ -316,3 +316,7 @@ karakterler plakadan parlak. Düzeltmeler:
 - Duruş 12. parti: Aile Grubu karakterleri (`docs/ekran/foto/tur6/poz_ailegrubu.webp`).
 - Duruş 13. parti: Firar (yeni kurallar) karakterleri (`docs/ekran/foto/tur6/poz_firar.webp`).
 - Oyuncu avatarları: 6. turun parmakları ve 5. turun düzeltilmiş gülümsemesi (simetrik, hafif açık, üst dişler); hepsi aynı duruşta (kıyafet katmanları hizalı), parça katmanları yeniden üretildi (`docs/ekran/foto/tur6/poz_oyuncu.webp`).
+- Duruş düzeltme partisi (inceleme): A'da kollar neredeyse dümdüz sarkan duruşlar (iki el yanda, iki el cepte, tek el
+  cepte/öteki yanda, eller arkada) artık bükük: cep+kalça, kalçada el ya da (B'de kalça varsa) kollar kavuşmuş/ayna
+  kalça; B'de iki el birden kalçada olmuyor (tek el kalçada, öteki cepte ya da telefonda). Kural `kisi.py kollar_ab`
+  son denetimi; etkilenen 94 karakter yeniden çizildi (`docs/ekran/foto/tur6/poz_duzeltme_*.webp`).

@@ -95,7 +95,11 @@ JEST_TUR = {'kavus', 'kalca'}
 def kollar_ab(b):
     kl, kr = K.get('kol_l', 'serbest'), K.get('kol_r', 'serbest')
     if K['kimlik'].startswith('oyuncu.') or os.environ.get('FOTO_CESITSIZ'):
-        if not b: return {'l': kl, 'r': kr}
+        # avatarların ortak duruşu (kıyafet katmanları hizalı kalsın diye hepsinde aynı): kollar dümdüz sarkmasın,
+        # sol el cepte, sağ el kalçada (dirsekler bükük); OYUNCU_ESKI_POZ=1 eski tarif duruşu
+        if not b:
+            if K['kimlik'].startswith('oyuncu.') and not os.environ.get('OYUNCU_ESKI_POZ'): return {'l': 'cep', 'r': 'kalca'}
+            return {'l': kl, 'r': kr}
         x = IKINCI.get(K.get('poz'), ('cep', 'serbest')); return {'l': x[0], 'r': x[1]}
     h = _ozet(K['kimlik']); poz = K.get('poz', 'serbest')
     if poz == 'onde' and h % 5 == 0: tarif = ('onde', 'onde')
@@ -120,9 +124,13 @@ def kollar_ab(b):
         aday = [y for y in GUCLU if y[0] != bb[0] and y[1] != bb[1] and not ('kalca' in y and 'kalca' in bb)]
         a = aday[h % len(aday)]
     # "eller arkada" önden bakınca kollar dümdüz sarkıyor gibi görünüyor: yerine kalçada el / cep+kalça
-    if a == ('arka', 'arka'):
-        aday = [y for y in [('cep', 'kalca'), ('kalca', 'cep'), ('serbest', 'kalca'), ('kalca', 'serbest')] if y[0] != bb[0] and y[1] != bb[1] and not ('kalca' in bb and 'kalca' in y)]
-        a = aday[h % len(aday)] if aday else ('cep', 'serbest')
+    # son denetim: A bükük olsun (yalnızca yanda/cepte ya da arkada değil) ve B ile aynı kalça jesti olmasın;
+    # B'de kalçada el varsa A kollar kavuşmuş (B kavuşmuşsa cep+kalça)
+    # (yarısında B'nin kalçadaki elinin karşı tarafında kalçada el: ayna duruş yeter derecede farklı)
+    ayna = h % 2 == 0
+    if set(a) <= {'serbest', 'cep'} or a == ('arka', 'arka') or ('kalca' in a and 'kalca' in bb and not (ayna and a[0] != bb[0] and a[1] != bb[1])):
+        aday = [y for y in [('cep', 'kalca'), ('kalca', 'cep'), ('serbest', 'kalca'), ('kalca', 'serbest')] if y[0] != bb[0] and y[1] != bb[1] and (ayna or not ('kalca' in bb and 'kalca' in y))]
+        a = aday[h % len(aday)] if aday else (('kavus', 'kavus') if 'kavus' not in bb else ('cep', 'kalca'))
     x = bb if b else a
     print('KOLLAR', 'B' if b else 'A', x, flush=True)
     return {'l': x[0], 'r': x[1]}
