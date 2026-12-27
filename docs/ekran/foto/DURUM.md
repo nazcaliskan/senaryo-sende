@@ -314,3 +314,4 @@ karakterler plakadan parlak. Düzeltmeler:
 - Duruş 10. parti: Yanlış Çanta karakterleri (`docs/ekran/foto/tur6/poz_canta.webp`).
 - Duruş 11. parti: Babaanne / Ekmek karakterleri (`docs/ekran/foto/tur6/poz_ekmek.webp`).
 - Duruş 12. parti: Aile Grubu karakterleri (`docs/ekran/foto/tur6/poz_ailegrubu.webp`).
+- Duruş 13. parti: Firar (yeni kurallar) karakterleri (`docs/ekran/foto/tur6/poz_firar.webp`).

@@ -119,6 +119,10 @@ def kollar_ab(b):
         GUCLU = [('cep', 'kalca'), ('kalca', 'cep'), ('arka', 'arka'), ('serbest', 'kalca'), ('kalca', 'serbest')]
         aday = [y for y in GUCLU if y[0] != bb[0] and y[1] != bb[1] and not ('kalca' in y and 'kalca' in bb)]
         a = aday[h % len(aday)]
+    # "eller arkada" önden bakınca kollar dümdüz sarkıyor gibi görünüyor: yerine kalçada el / cep+kalça
+    if a == ('arka', 'arka'):
+        aday = [y for y in [('cep', 'kalca'), ('kalca', 'cep'), ('serbest', 'kalca'), ('kalca', 'serbest')] if y[0] != bb[0] and y[1] != bb[1] and not ('kalca' in bb and 'kalca' in y)]
+        a = aday[h % len(aday)] if aday else ('cep', 'serbest')
     x = bb if b else a
     print('KOLLAR', 'B' if b else 'A', x, flush=True)
     return {'l': x[0], 'r': x[1]}
