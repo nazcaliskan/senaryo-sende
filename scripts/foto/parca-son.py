@@ -57,6 +57,26 @@ def agirliklar(M, B, H, W):
                 sinifsiz=(M.max(-1) < 0.3).astype(np.float32))
 
 
+def bagli(m, y0, k=4):
+    """m içinde, y0 satırının altındaki (bacaklar) bölgeye bağlı kısım (kaba ölçekte jeodezik genişleme): alt giysiye
+    karışan, gövdeden kopuk kol/omuz parçalarını ayıklar."""
+    H, W = m.shape; h, w = H // k, W // k
+    km = m[:h * k, :w * k].reshape(h, k, w, k).any(axis=(1, 3))
+    t = np.zeros_like(km); t[y0 // k:] = km[y0 // k:]
+    while True:
+        g = t.copy(); g[1:] |= t[:-1]; g[:-1] |= t[1:]; g[:, 1:] |= t[:, :-1]; g[:, :-1] |= t[:, 1:]; g &= km
+        if (g == t).all(): break
+        t = g
+    b = np.zeros((H, W), bool); b[:h * k, :w * k] = np.repeat(np.repeat(t, k, 0), k, 1)
+    return (np.asarray(Image.fromarray((b * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(2 * k + 1))) > 0).astype(np.float32)
+
+
+def temizle(alfa, r=15):
+    """Ana siluetten (alfa > yarım) r pikselden uzak kalan soluk başıboş pikselleri siler (katman kenarı kalıntıları)."""
+    ana = np.asarray(Image.fromarray(((alfa > 128) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(r))) > 0
+    return alfa * ana
+
+
 def kaydet_katman(rgba, yol):
     im = Image.fromarray(np.clip(rgba + 0.5, 0, 255).astype(np.uint8), 'RGBA'); im.save(yol, 'WEBP', quality=Q, alpha_quality=85, method=6)
     return os.path.getsize(yol)
@@ -79,6 +99,7 @@ aileler = ['sicak', 'soguk', 'gun']
 for cins, yerler in PARCA.items():
     for yer, turler in yerler.items():
         for tur, kaynak in turler.items():
+            if os.environ.get('PARCA_SADECE') and '%s_%s_%s' % (cins, yer, tur) not in os.environ['PARCA_SADECE'].split(','): continue
             av = kaynak['av']; kim = 'oyuncu.' + av
             B = json.load(open(os.path.join(KAYNAK, kim, 'bilgi.json'))); M = maske(kim, B)
             pid = '%s_%s_%s' % (cins, yer, tur); out = os.path.join(HEDEF, '_parca', pid); os.makedirs(out, exist_ok=True)
@@ -89,8 +110,18 @@ for cins, yerler in PARCA.items():
                 if yer == 'ust':
                     a = np.maximum(w['ust'], np.maximum(w['govde_deri'] * (1 - w['bacak']), w['alt'] * kaynak.get('tam', 0)))
                     if kaynak.get('tam'): a = np.maximum(a, w['bacak'] * w['deri'])
+                    # manşet: maskede kol ile el arasında sınıfsız, tırtıklı bir şerit kalıyordu (gömlek manşeti);
+                    # hem giysiye hem ele yakın sınıfsız pikseller üst katmana katılır (kesik tırtık bırakmasın)
+                    def yak(m, r): return np.asarray(Image.fromarray((np.clip(m, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(r))).astype(np.float32) / 255
+                    a = np.maximum(a, yak(w['ust'], 61) * yak(w['deri'] * (1 - w['bacak']), 61))
                 else:
-                    a = np.maximum(w['alt'], w['bacak'] * w['deri'])
+                    # eller (bacak dışındaki deri) alt katmana girmesin: bel uzatmasında kopyalanınca manşette tırtık oluyordu
+                    a = np.maximum(w['alt'] * (1 - yum(w['deri'] * (1 - w['bacak']), 2.0)), w['bacak'] * w['deri'])
+                    # maskede üst giysinin ve kolların kenar yumuşatması mavi kanalda "alt" aralığından geçiyordu: ince
+                    # kenar çizgileri alt katmana karışıp aşağıdaki bel uzatmasıyla üç kez kopyalanınca omuz ve kol
+                    # yanında tarak gibi izler ve manşetlerde tırtık bırakıyordu. Yalnız kalın (gerçek) alt giysi kalır.
+                    cek = (np.asarray(Image.fromarray(((a > 0.6) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(9))) > 0)
+                    a = a * cek * bagli(a > 0.3, int(B['kalca'][1] + 0.1 * w['ppm']))
                     # bel: alt giysi üst giysinin altında ~5 cm yukarı uzatılır (üst giysi kısa kalırsa boşluk olmasın):
                     # katmanın yukarı kaydırılmış kopyaları altına konur (sütun sütun sürükleme çizgi bırakıyordu)
                     adim = max(1, int(0.015 * w['ppm']))
@@ -100,7 +131,7 @@ for cins, yerler in PARCA.items():
                         G[..., 3] = np.maximum(G[..., 3], gk[..., 3] * (yeni > 0)); a = np.maximum(a, ak * 0.9)
                 a = np.asarray(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3))).astype(np.float32) / 255
                 a = yum(a, 1.5)
-                K = G.copy(); K[..., :3] = netlik(G[..., :3], G[..., 3]); K[..., 3] = G[..., 3] * a
+                K = G.copy(); K[..., :3] = netlik(G[..., :3], G[..., 3]); K[..., 3] = temizle(G[..., 3] * a)
                 os.makedirs(os.path.join(out, aile), exist_ok=True)
                 kb += kaydet_katman(K, os.path.join(out, aile, 'p2048.webp'))
             Mk = M.copy(); Mk[..., 0] *= (1 if yer == 'ust' else 1); kaydet_maske(Mk, W, os.path.join(out, 'm2048.webp'))
@@ -119,7 +150,7 @@ for k in ([] if os.environ.get('PARCA_BASSIZ') else sorted(bildirim)):
         sac_bolge = np.clip((w['gy'] + 0.55 * w['ppm'] - w['yy']) / (0.05 * w['ppm']), 0, 1)
         sb = yum(w['sac'] * sac_bolge, 0.8)
         for ad, a in (('h', hb), ('s', sb)):
-            K = G.copy(); K[..., :3] = netlik(G[..., :3], G[..., 3]); K[..., 3] = G[..., 3] * a
+            K = G.copy(); K[..., :3] = netlik(G[..., :3], G[..., 3]); K[..., 3] = temizle(G[..., 3] * a, 21 if ad == 's' else 15)
             kb += kaydet_katman(K, os.path.join(out, aile, '%s2048.webp' % ad))
     kaydet_maske(M, W, os.path.join(out, 'hm2048.webp'))
     v = 0
