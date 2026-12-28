@@ -320,3 +320,4 @@ karakterler plakadan parlak. Düzeltmeler:
   cepte/öteki yanda, eller arkada) artık bükük: cep+kalça, kalçada el ya da (B'de kalça varsa) kollar kavuşmuş/ayna
   kalça; B'de iki el birden kalçada olmuyor (tek el kalçada, öteki cepte ya da telefonda). Kural `kisi.py kollar_ab`
   son denetimi; etkilenen 94 karakter yeniden çizildi (`docs/ekran/foto/tur6/poz_duzeltme_*.webp`).
+- Avatarların ortak duruşu artık rahat: sol el cepte, sağ el kalçada (`kisi.py` oyuncu dalı; `OYUNCU_ESKI_POZ=1` eski duruş); kıyafet parça katmanları bu duruştan yeniden üretildi; karışık üst/alt oyunda denendi (`docs/ekran/foto/tur6/poz_oyuncu2.webp`, `oyuncu2_kiyafet_karisik.webp`). Bilinen, önceden de olan kusur: bazı karışımlarda omuz yanında soluk tarak gibi kalıntı ve manşet kenarında tırtıklı kesik (parça maskesi; ayrıca düzeltilecek).
