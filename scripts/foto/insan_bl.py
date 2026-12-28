@@ -496,7 +496,7 @@ def kollar_uygula(rig, kollar):
         elif k == 'cep':
             # el cepte: bilek cep ağzında, el aşağı ve içe, parmaklar kumaşın içinde kalır (kemerin üstünde durmaz)
             # bilek cep ağzının biraz altında, el iyice cebe batar: yalnızca bilek ve başparmak görünür; dirsek dışarıda
-            iki_kemik_ik(rig, s, nok(pel, sg * 0.185, 0.065, 0.01), nok(pel, sg * 0.9, -0.9, 0.2)); kol_burul(rig, s, sg * 25)
+            iki_kemik_ik(rig, s, nok(pel, sg * 0.175, 0.06, -0.03), nok(pel, sg * 0.7, -0.6, 0.25)); kol_burul(rig, s, sg * 25)
             parmaklar(rig, s, 25, 0.15)
             yonelt(rig, 'hand_' + s, (nok(pel, sg * 0.12, -0.02, -0.17) - bas_noktasi(rig, 'hand_' + s)), 'middle_01_' + s)
         elif k == 'kalca':

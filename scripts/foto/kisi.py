@@ -119,6 +119,8 @@ def kollar_ab(b):
     # 6. tur (3), inceleme: A'da kollar neredeyse dümdüz sarkıyordu (iki el yanda, iki el cepte ya da tek el cepte/öteki
     # yanda: ceketin altında düz kol gibi) -> belirgin bükük duruş; B'de iki el birden kalçada pozluydu -> tek el kalçada.
     if bb == ('kalca', 'kalca'): bb = ('kalca', 'cep') if K.get('yas') == 'yasli' or not K.get('yas') == 'genc' else ('kalca', 'telefon')
+    # kalça+cep önden 'iki el kalçada' gibi okunuyordu: cep+telefon
+    if set(bb) == {'kalca', 'cep'}: bb = ('cep', 'telefon')
     if set(a) <= {'serbest', 'cep'}:
         GUCLU = [('cep', 'kalca'), ('kalca', 'cep'), ('arka', 'arka'), ('serbest', 'kalca'), ('kalca', 'serbest')]
         aday = [y for y in GUCLU if y[0] != bb[0] and y[1] != bb[1] and not ('kalca' in y and 'kalca' in bb)]
