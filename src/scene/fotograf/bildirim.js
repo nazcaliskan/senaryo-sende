@@ -29,8 +29,8 @@ export const kisiAdresi = (kimlik, aile, ad, boy, v) => KOK + 'kisi/' + kimlik +
 // ışığı 'gun'; gece/yağmurda dış mekânlar, sihir ve disko 'soguk' (loş mavi anahtar, güçlü kenar ışığı); iç mekânlar
 // gece de sıcak lambalarla aydınlandığı için akşam/gece iç mekânları, şafak, gerilim, yangın 'sicak'; hastane
 // floresanı nötr 'gun'. Listeler scripts/foto/plaka.json _zaman ile aynıdır (test denetler).
-export const GUN_MEKAN = ['bahce', 'kuzguncuk', 'okul', 'ev', 'ofis'];
-export const GECE_MEKAN = ['iskele', 'sokak', 'sariyer_sahil', 'vapur_guverte', 'gazino_bahce', 'sariyer_barinak', 'gazino_bugun', 'yali'];
+export const GUN_MEKAN = ['bahce', 'kuzguncuk', 'okul', 'ev', 'ofis', 'yali', 'iskele', 'sokak', 'sariyer_sahil'];
+export const GECE_MEKAN = ['vapur_guverte', 'gazino_bahce', 'sariyer_barinak', 'gazino_bugun'];
 export const DIS_MEKAN = ['sokak', 'iskele', 'kuzguncuk', 'sariyer_sahil', 'vapur_guverte', 'bahce', 'gazino_bahce', 'sariyer_barinak'];
 export function plakaAilesi(set, mood) {
   const r = plakaRuh(set, mood), dis = DIS_MEKAN.includes(set) || GECE_MEKAN.includes(set);

@@ -346,23 +346,8 @@
   }
  },
  "_zaman": {
-  "gun": [
-   "bahce",
-   "kuzguncuk",
-   "okul",
-   "ev",
-   "ofis"
-  ],
-  "gece": [
-   "iskele",
-   "sokak",
-   "sariyer_sahil",
-   "vapur_guverte",
-   "gazino_bahce",
-   "sariyer_barinak",
-   "gazino_bugun",
-   "yali"
-  ],
+  "gun": ["bahce", "kuzguncuk", "okul", "ev", "ofis", "yali", "iskele", "sokak", "sariyer_sahil"],
+  "gece": ["vapur_guverte", "gazino_bahce", "sariyer_barinak", "gazino_bugun"],
   "dis": [
    "sokak",
    "iskele",

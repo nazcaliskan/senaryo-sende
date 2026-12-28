@@ -34,7 +34,7 @@ test('plaka anahtarı: ruh hâli yoksa, normal ya da mekânın adıysa mekânın
   assert.equal(kisiAdresi('oyuncu.k02', '', 'm', 1600, 'x'), './foto/kisi/oyuncu.k02/m1600.webp?v=x');
   // ışık ailesi: plakayla karakterin ışığı aynı aileden
   assert.equal(plakaAilesi('kafe', null), 'sicak'); assert.equal(plakaAilesi('kafe', 'gece'), 'sicak'); assert.equal(plakaAilesi('sokak', 'yagmur'), 'soguk');
-  assert.equal(plakaAilesi('ofis', null), 'gun'); assert.equal(plakaAilesi('sokak', null), 'soguk'); assert.equal(plakaAilesi('apartman', 'bahce'), 'gun');
+  assert.equal(plakaAilesi('ofis', null), 'gun'); assert.equal(plakaAilesi('sokak', null), 'gun'); assert.equal(plakaAilesi('yali', null), 'gun'); assert.equal(plakaAilesi('vapur_guverte', null), 'soguk'); assert.equal(plakaAilesi('apartman', 'bahce'), 'gun');
   const Z = JSON.parse(readFileSync(join(KOK, 'scripts/foto/plaka.json'), 'utf8'))._zaman;
   assert.deepEqual(GUN_MEKAN, Z.gun); assert.deepEqual(GECE_MEKAN, Z.gece); assert.deepEqual(DIS_MEKAN, Z.dis);
   // eşleme: çizilmemiş ikili eşleme tablosundaki plakaya, o da yoksa mekânın kendi ışığına düşer
