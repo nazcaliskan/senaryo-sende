@@ -328,3 +328,4 @@ karakterler plakadan parlak. Düzeltmeler:
   (`docs/ekran/foto/tur6/cep_once_sonra.webp`, `poz_cep_*.webp`).
 - Duruş 14. parti: Dönüşüm karakterleri (`docs/ekran/foto/tur6/poz_donusum.webp`).
 - Duruş 15. parti: Fal karakterleri (`docs/ekran/foto/tur6/poz_fal.webp`).
+- Duruş 16. parti: Ev Arkadaşı karakterleri (`docs/ekran/foto/tur6/poz_evarkadasi.webp`).
