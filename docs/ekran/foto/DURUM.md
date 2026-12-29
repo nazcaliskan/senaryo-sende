@@ -335,3 +335,4 @@ karakterler plakadan parlak. Düzeltmeler:
 - Duruş 20. parti: Oda 214 karakterleri (`docs/ekran/foto/tur6/poz_oda214.webp`).
 - Duruş 21. parti: İlk Maaş karakterleri (`docs/ekran/foto/tur6/poz_ilkmaas.webp`).
 - Duruş 22. parti: Vapur karakterleri (`docs/ekran/foto/tur6/poz_vapur.webp`).
+- Duruş 23. parti: Pencere karakterleri (`docs/ekran/foto/tur6/poz_pencere.webp`).
