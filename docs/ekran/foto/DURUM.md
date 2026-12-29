@@ -331,3 +331,4 @@ karakterler plakadan parlak. Düzeltmeler:
 - Duruş 16. parti: Ev Arkadaşı karakterleri (`docs/ekran/foto/tur6/poz_evarkadasi.webp`).
 - Duruş 17. parti: Masa karakterleri (`docs/ekran/foto/tur6/poz_masa.webp`).
 - Duruş 18. parti: Racon karakterleri (`docs/ekran/foto/tur6/poz_racon.webp`).
+- Duruş 19. parti: Gece karakterleri (`docs/ekran/foto/tur6/poz_gece.webp`).

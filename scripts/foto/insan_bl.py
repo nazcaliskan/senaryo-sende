@@ -501,8 +501,13 @@ def kollar_uygula(rig, kollar):
             yonelt(rig, 'hand_' + s, (nok(pel, sg * 0.12, -0.02, -0.17) - bas_noktasi(rig, 'hand_' + s)), 'middle_01_' + s)
         elif k == 'kalca':
             # el kalçanın önünde (avuç belde, parmaklar öne-aşağı), dirsek dışarıda: görüntüde el görünür, arkaya kaçmaz
-            iki_kemik_ik(rig, s, nok(pel, sg * 0.19, 0.07, 0.09), nok(pel, sg * 0.75, -0.1, 0.3)); kol_burul(rig, s, sg * 55)
-            yonelt(rig, 'hand_' + s, nok(pel, sg * 0.1, 0.13, 0.0) - bas_noktasi(rig, 'hand_' + s), 'middle_01_' + s)
+            if CEKET[0]:
+                # ceketlilerde el ceket eteğinde kayboluyordu: el bel hizasında, dirsek daha dışarıda (jest okunur)
+                iki_kemik_ik(rig, s, nok(pel, sg * 0.2, 0.075, 0.17), nok(pel, sg * 1.0, -0.15, 0.35)); kol_burul(rig, s, sg * 60)
+                yonelt(rig, 'hand_' + s, nok(pel, sg * 0.11, 0.14, 0.08) - bas_noktasi(rig, 'hand_' + s), 'middle_01_' + s)
+            else:
+                iki_kemik_ik(rig, s, nok(pel, sg * 0.19, 0.07, 0.09), nok(pel, sg * 0.75, -0.1, 0.3)); kol_burul(rig, s, sg * 55)
+                yonelt(rig, 'hand_' + s, nok(pel, sg * 0.1, 0.13, 0.0) - bas_noktasi(rig, 'hand_' + s), 'middle_01_' + s)
             parmaklar(rig, s, 15, 0.1)
         elif k == 'telefon':   # telefon elde, karın önünde (ekranı yukarı-öne dönük), dirsek gövdeye yakın
             iki_kemik_ik(rig, s, nok(pel, sg * 0.1, 0.24, 0.19), nok(pel, sg * 0.45, -0.3, -0.1))
@@ -527,6 +532,9 @@ def kollar_uygula(rig, kollar):
             kol_burul(rig, s, sg * (40 if ust else 20))
             yonelt(rig, 'hand_' + s, yon, 'middle_01_' + s)
             parmaklar(rig, s, 35 if ust else 75, 0.25 if ust else 0.35)
+
+
+CEKET = [False]   # kisi.py: ceketli/takım elbiseli karakter (kalçada el bel hizasında)
 
 
 def kontrapost(rig, agirlik=1.0):
