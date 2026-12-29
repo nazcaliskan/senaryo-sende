@@ -133,6 +133,10 @@ def kollar_ab(b):
     if set(a) <= {'serbest', 'cep'} or a == ('arka', 'arka') or ('kalca' in a and 'kalca' in bb and not (ayna and a[0] != bb[0] and a[1] != bb[1])):
         aday = [y for y in [('cep', 'kalca'), ('kalca', 'cep'), ('serbest', 'kalca'), ('kalca', 'serbest')] if y[0] != bb[0] and y[1] != bb[1] and (ayna or not ('kalca' in bb and 'kalca' in y))]
         a = aday[h % len(aday)] if aday else (('kavus', 'kavus') if 'kavus' not in bb else ('cep', 'kalca'))
+    # 6. tur (4), inceleme: cep+kalça önden "iki el kalçada" gibi okunuyordu (cepteki dirsek dışarı açık): cepteki el
+    # yerine rahat sarkan el; B'de telefon varken öteki el cep yerine rahat sarkar
+    if set(a) == {'cep', 'kalca'}: a = tuple('serbest' if y == 'cep' else y for y in a)
+    if bb == ('cep', 'telefon'): bb = ('serbest', 'telefon')
     x = bb if b else a
     print('KOLLAR', 'B' if b else 'A', x, flush=True)
     return {'l': x[0], 'r': x[1]}

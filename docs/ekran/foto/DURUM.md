@@ -326,3 +326,4 @@ karakterler plakadan parlak. Düzeltmeler:
 - Cep düzeltmesi (inceleme): cepteki elin dirseği yarı yarıya içeri, bilek biraz aşağıda (önden "elini kalçaya koymuş"
   gibi okunmuyordu); B'de kalça+cep yerine cep+telefon. Cep kullanan 70 karakter yeniden çizildi
   (`docs/ekran/foto/tur6/cep_once_sonra.webp`, `poz_cep_*.webp`).
+- Duruş 14. parti: Dönüşüm karakterleri (`docs/ekran/foto/tur6/poz_donusum.webp`).
