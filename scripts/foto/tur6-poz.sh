@@ -19,12 +19,12 @@ sure_doldu() { [ -e "$T/DUR" ] && return 0; [ $(( $(date +%s) - BASLA )) -gt "${
 for kim in $KIMLER; do
   sure_doldu && { echo "AI_SURE doldu"; exit 0; }
   [ -e "$T/bas/$kim" ] && continue
-  d=$FOTO/cizim2/$kim; [ -s "$d/bilgi.json" ] || continue
+  d=$FOTO/cizim2/$kim; [ -s "$FOTO/tarif/$kim.json" ] || continue   # ara klasör yeniyse cizim2 boş olabilir
   if [[ $kim == oyuncu.* ]]; then ifd=notr,gulumse,endiseli; son=maske.png; else ifd=; son=sicak/govdeB.png; fi
   t=$(date +%s); rm -rf "$T/cizim/$kim"
   FOTO_BAS_ORNEK=${FOTO_BAS_ORNEK:-32} timeout 7000 nice "$BLENDER" -b --factory-startup -P scripts/foto/kisi.py -- "$FOTO/tarif/$kim.json" "$T/cizim" 1 "${ORNEK:-32}" "$ifd" > "$T/log/$kim.log" 2>&1 || { echo "HATA $kim"; tail -3 "$T/log/$kim.log"; continue; }
   [ -s "$T/cizim/$kim/$son" ] || { echo "HATA eksik $kim"; continue; }
-  rm -rf "$T/cizim/$kim/_exr"; rm -rf "$d.eski6"; mv "$d" "$d.eski6" && mv "$T/cizim/$kim" "$d" && rm -rf "$d.eski6"
+  rm -rf "$T/cizim/$kim/_exr"; rm -rf "$d.eski6"; mkdir -p "$FOTO/cizim2"; { [ ! -d "$d" ] || mv "$d" "$d.eski6"; } && mv "$T/cizim/$kim" "$d" && rm -rf "$d.eski6"
   touch "$T/bas/$kim"
   echo "bas $kim $(( $(date +%s) - t )) sn $(date +%H:%M)"
 done

@@ -341,3 +341,7 @@ karakterler plakadan parlak. Düzeltmeler:
   cep+telefon yerine rahat el+telefon; ceket/takım/blazer giyenlerde (katalog3d giysi) kalçadaki el bel hizasında,
   dirsek daha dışarıda (`insan_bl.py CEKET`). Daha önce yayınlanan etkilenen karakterler yeniden çizildi
   (`docs/ekran/foto/tur6/cep3_once_sonra.webp`, `ceket_kalca_once_sonra.webp`, `poz_cep3_*.webp`).
+- **Kurulum (kapsayıcı yenilenince):** `ARAC=<araç> FOTO=<ara> scripts/foto/kurulum.sh` Blender 4.5 LTS'yi, npm
+  bağımlılıklarını, CPU'lu yapay zekâ venv'ini ve modelleri (Realistic Vision V5.1 noVAE, LCM-LoRA, sd-vae-ft-mse;
+  Hugging Face, ücretsiz), HDRI'yı indirir ve tarifleri hazırlar; çizim kuyruğu `scripts/foto/kuyruk.sh <parça listeleri>`
+  (setsid/nohup ile kopuk, işaretlerle kaldığı yerden). `tur6-poz.sh` artık boş ara klasörle de çalışır.
