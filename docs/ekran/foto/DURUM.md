@@ -337,3 +337,7 @@ karakterler plakadan parlak. Düzeltmeler:
 - Duruş 22. parti: Vapur karakterleri (`docs/ekran/foto/tur6/poz_vapur.webp`).
 - Duruş 23. parti: Pencere karakterleri (`docs/ekran/foto/tur6/poz_pencere.webp`).
 - Duruş 24. parti: Ekip karakterleri (`docs/ekran/foto/tur6/poz_ekip.webp`).
+- Cep/kalça 2. düzeltme ve ceketliler: A'da cep+kalça yerine kalça+rahat el (önden "iki el kalçada" okunuyordu), B'de
+  cep+telefon yerine rahat el+telefon; ceket/takım/blazer giyenlerde (katalog3d giysi) kalçadaki el bel hizasında,
+  dirsek daha dışarıda (`insan_bl.py CEKET`). Daha önce yayınlanan etkilenen karakterler yeniden çizildi
+  (`docs/ekran/foto/tur6/cep3_once_sonra.webp`, `ceket_kalca_once_sonra.webp`, `poz_cep3_*.webp`).

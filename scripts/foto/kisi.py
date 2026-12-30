@@ -92,7 +92,7 @@ IKINCI = {'serbest': ('cep', 'serbest'), 'onde': ('serbest', 'serbest'), 'cep': 
 RAHAT = [('serbest', 'cep'), ('cep', 'serbest'), ('cep', 'cep'), ('serbest', 'kalca'), ('arka', 'arka'), ('kalca', 'serbest'), ('serbest', 'serbest')]
 JEST = [('kavus', 'kavus'), ('serbest', 'telefon'), ('kalca', 'kalca'), ('cep', 'telefon'), ('kavus', 'kavus'), ('kalca', 'telefon')]
 JEST_TUR = {'kavus', 'kalca'}
-CEKETLI = set('e03 e07 e21 e22 e23 e24 e25 e26 e27 k05 k07 k15 k21 k22 k23 k24'.split())   # katalog3d giysi: ceket/takım/blazer
+CEKETLI = set('e29 e03 e07 e21 e22 e23 e24 e25 e26 e27 k05 k07 k15 k21 k22 k23 k24'.split())   # katalog3d giysi: ceket/takım/blazer
 CEKET[0] = K.get('avatar') in CEKETLI and not K['kimlik'].startswith('oyuncu.')
 def kollar_ab(b):
     kl, kr = K.get('kol_l', 'serbest'), K.get('kol_r', 'serbest')
