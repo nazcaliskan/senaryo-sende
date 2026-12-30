@@ -336,3 +336,4 @@ karakterler plakadan parlak. Düzeltmeler:
 - Duruş 21. parti: İlk Maaş karakterleri (`docs/ekran/foto/tur6/poz_ilkmaas.webp`).
 - Duruş 22. parti: Vapur karakterleri (`docs/ekran/foto/tur6/poz_vapur.webp`).
 - Duruş 23. parti: Pencere karakterleri (`docs/ekran/foto/tur6/poz_pencere.webp`).
+- Duruş 24. parti: Ekip karakterleri (`docs/ekran/foto/tur6/poz_ekip.webp`).
