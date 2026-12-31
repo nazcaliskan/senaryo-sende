@@ -92,8 +92,10 @@ IKINCI = {'serbest': ('cep', 'serbest'), 'onde': ('serbest', 'serbest'), 'cep': 
 RAHAT = [('serbest', 'cep'), ('cep', 'serbest'), ('cep', 'cep'), ('serbest', 'kalca'), ('arka', 'arka'), ('kalca', 'serbest'), ('serbest', 'serbest')]
 JEST = [('kavus', 'kavus'), ('serbest', 'telefon'), ('kalca', 'kalca'), ('cep', 'telefon'), ('kavus', 'kavus'), ('kalca', 'telefon')]
 JEST_TUR = {'kavus', 'kalca'}
-CEKETLI = set('e29 e03 e07 e21 e22 e23 e24 e25 e26 e27 k05 k07 k15 k21 k22 k23 k24'.split())   # katalog3d giysi: ceket/takım/blazer
+CEKETLI = set('e32 e29 e03 e07 e21 e22 e23 e24 e25 e26 e27 k05 k07 k15 k21 k22 k23 k24'.split())   # katalog3d giysi: ceket/takım/blazer
 CEKET[0] = K.get('avatar') in CEKETLI and not K['kimlik'].startswith('oyuncu.')
+# firar.gonul: blazer + kalça/rahat el önden "iki el kalçada" okunuyordu -> A kollar kavuşmuş
+POZ_OZEL = {'firar.gonul': ('kavus', 'kavus')}
 def kollar_ab(b):
     kl, kr = K.get('kol_l', 'serbest'), K.get('kol_r', 'serbest')
     if K['kimlik'].startswith('oyuncu.') or os.environ.get('FOTO_CESITSIZ'):
@@ -139,6 +141,8 @@ def kollar_ab(b):
     # yerine rahat sarkan el; B'de telefon varken öteki el cep yerine rahat sarkar
     if set(a) == {'cep', 'kalca'}: a = tuple('serbest' if y == 'cep' else y for y in a)
     if bb == ('cep', 'telefon'): bb = ('serbest', 'telefon')
+    # tek tek inceleme düzeltmeleri (genel kuralın okunmadığı karakterler)
+    if K['kimlik'] in POZ_OZEL: a = POZ_OZEL[K['kimlik']]
     x = bb if b else a
     print('KOLLAR', 'B' if b else 'A', x, flush=True)
     return {'l': x[0], 'r': x[1]}
