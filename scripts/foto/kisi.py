@@ -95,7 +95,7 @@ JEST_TUR = {'kavus', 'kalca'}
 CEKETLI = set('e32 e29 e03 e07 e21 e22 e23 e24 e25 e26 e27 k05 k07 k15 k21 k22 k23 k24'.split())   # katalog3d giysi: ceket/takım/blazer
 CEKET[0] = K.get('avatar') in CEKETLI and not K['kimlik'].startswith('oyuncu.')
 # firar.gonul: blazer + kalça/rahat el önden "iki el kalçada" okunuyordu -> A kollar kavuşmuş
-POZ_OZEL = {'firar.gonul': ('kavus', 'kavus')}
+POZ_OZEL = {'firar.gonul': ('kavus', 'kavus'), 'kurye.volkan': ('kavus', 'kavus')}   # kurye.volkan: polo, serbest kol bükük -> iki el kalçada okunuyordu
 def kollar_ab(b):
     kl, kr = K.get('kol_l', 'serbest'), K.get('kol_r', 'serbest')
     if K['kimlik'].startswith('oyuncu.') or os.environ.get('FOTO_CESITSIZ'):

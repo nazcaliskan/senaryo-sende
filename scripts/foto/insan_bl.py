@@ -485,7 +485,9 @@ def kollar_uygula(rig, kollar):
             fark = 0.025 if s == 'l' else -0.01
             iki_kemik_ik(rig, s, nok(pel, sg * 0.215, 0.13 + fark, -0.09 + fark), nok(pel, sg * 0.3, -0.6, 0.3)); kol_burul(rig, s, sg * float(os.environ.get('FOTO_SB', '20')))
             yonelt(rig, 'hand_' + s, (-sol * sg) * 0.25 + ileri * 0.25 - yuk * 1.0, 'middle_01_' + s)
-            parmaklar(rig, s, 30 if s == 'l' else 24, 0.22)
+            # gevşek el: FOTO_GEVSEK<1 parmakları açar (tam kıvrımda el pençe gibi okunuyordu)
+            G = float(os.environ.get('FOTO_GEVSEK', '0.5'))
+            parmaklar(rig, s, (30 if s == 'l' else 24) * G, 0.22 * (0.5 + 0.5 * G))
         elif k == 'onde':   # eller karın önünde üst üste
             ust = s == 'r'
             # bilek karın önünde (gövdenin 25 cm önü, kalçanın 6 cm altı): kol gövdeye girmesin
