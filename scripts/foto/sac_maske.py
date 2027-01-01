@@ -32,7 +32,34 @@ for av in avs:
     mk = np.asarray(Image.open(tp if os.environ.get('TABAN') and os.path.exists(tp) else os.path.join(KAY, av, 'maske_bas.webp')).convert('RGB').resize((b.shape[1], b.shape[0]), Image.NEAREST)).copy()
     H, W = mk.shape[:2]
     deri = mk[..., 0] > 100; sac = mk[..., 1] > 100
+    # saç içindeki küçük "deri" adaları (sarışın saçta tel aralarının deri sınıfında kalması): yüz/boyun derisinin ana
+    # parçasından kopuk, çevresi çoğunlukla saç olan küçük deri bileşenleri saç sayılır
+    labd, nd = etiket(deri)
+    if nd > 1:
+        sy = np.bincount(labd.ravel()); sy[0] = 0; ana = sy.argmax()
+        sac_g = np.asarray(Image.fromarray((sac * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7))) > 0
+        kenar_sac = np.bincount(labd.ravel(), weights=sac_g.ravel(), minlength=nd + 1)
+        kucuk = [i for i in range(1, nd + 1) if i != ana and sy[i] < deri.size * 0.01 and kenar_sac[i] > 0.6 * sy[i]]
+        if kucuk:
+            ada = np.isin(labd, kucuk)
+            mk[..., 0] = np.where(ada, 0, mk[..., 0]); mk[..., 1] = np.where(ada, 255, mk[..., 1])
+            deri &= ~ada; sac |= ada
     lum = b @ np.array([0.2126, 0.7152, 0.0722])
+    # (deneysel, kapalı: deri gözeneklerini de saç sayıyor) sarışın avatarlarda saçın büyük kısmı "deri" sınıfında: üst bölgede, yüz çekirdeği (göz-burun-ağız elipsi) ve
+    # kulak dışında, tel dokulu (ince ölçekte parlaklık değişimi büyük) deri pikselleri saç sayılır
+    if os.environ.get('SAC_DOKU', '0') == '1':
+        yy0, xx0 = np.mgrid[0:H, 0:W] / np.array([H, W])[:, None, None]
+        L8 = np.clip(lum * 255, 0, 255)
+        o1 = np.asarray(Image.fromarray(L8.astype(np.uint8)).filter(ImageFilter.BoxBlur(2))).astype(np.float32)
+        o2 = np.asarray(Image.fromarray((L8 ** 2 / 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(2))).astype(np.float32) * 255
+        vv = np.sqrt(np.maximum(o2 - o1 ** 2, 0))
+        vv = np.asarray(Image.fromarray(np.clip(vv * 10, 0, 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(7))).astype(np.float32) / 10
+        cekirdek = ((xx0 - 0.5) / 0.17) ** 2 + ((yy0 - 0.36) / 0.16) ** 2 < 1
+        tel = (vv > 7) & deri & (yy0 < 0.5) & ~cekirdek
+        tel = np.asarray(Image.fromarray((tel * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(9)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))).astype(bool) & deri & (yy0 < 0.5) & ~cekirdek
+        if tel.sum() > deri.size * 0.002:
+            mk[..., 0] = np.where(tel, 0, mk[..., 0]); mk[..., 1] = np.where(tel, 255, mk[..., 1])
+            deri &= ~tel; sac |= tel
     ust = np.zeros((H, W), bool); ust[:int(H * 0.62)] = True
     # deri kenarından 3 piksel uzak (derinin kenar dolgusu saç sayılmasın)
     deri_g = np.asarray(Image.fromarray((deri * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7))) > 0
