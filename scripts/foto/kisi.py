@@ -148,6 +148,9 @@ def kollar_ab(b):
     if K.get('avatar') in AVATAR_KAVUS and not K['kimlik'].startswith('oyuncu.'):
         a = ('kavus', 'kavus')
         if bb == a: bb = ('serbest', 'telefon')
+    # inceleme: B'de eller önde karında kavuşmuş eski (durgun) görünümdü -> gençlerde telefon, diğerlerinde kollar kavuşmuş
+    if bb == ('onde', 'onde') and not K['kimlik'].startswith('oyuncu.'):
+        bb = ('serbest', 'telefon') if K.get('yas') == 'genc' or a == ('kavus', 'kavus') else ('kavus', 'kavus')
     x = bb if b else a
     print('KOLLAR', 'B' if b else 'A', x, flush=True)
     return {'l': x[0], 'r': x[1]}
