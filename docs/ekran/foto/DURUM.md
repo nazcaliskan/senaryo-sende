@@ -345,3 +345,12 @@ karakterler plakadan parlak. Düzeltmeler:
   bağımlılıklarını, CPU'lu yapay zekâ venv'ini ve modelleri (Realistic Vision V5.1 noVAE, LCM-LoRA, sd-vae-ft-mse;
   Hugging Face, ücretsiz), HDRI'yı indirir ve tarifleri hazırlar; çizim kuyruğu `scripts/foto/kuyruk.sh <parça listeleri>`
   (setsid/nohup ile kopuk, işaretlerle kaldığı yerden). `tur6-poz.sh` artık boş ara klasörle de çalışır.
+- **İnceleme düzeltmeleri (6. kısım):** `kisi.py` `POZ_OZEL` tek tek karakterlere A duruşu verir (firar.gonul, kurye.volkan; k12 ve e27 avatarlı herkes:
+  kollar kavuşmuş; "iki el kalçada" okunuyordu); kaptan üniforması (e32) ceketliler listesinde (kalçadaki el bel hizasında).
+  `insan_bl.py` gevşek el: `FOTO_GEVSEK` (varsayılan 0.5) serbest eldeki parmak kıvrımını yarıya indirir (pençe gibi
+  okunmasın). Bundan önce çizilen CEP3 karakterleri `poz_gevsek_*` parçalarıyla yeniden çiziliyor.
+  Kalça+serbest duruşta serbest kol neredeyse düz sarkar (`FOTO_DUZKOL`, dirsek gövdeye yakın).
+- **Saç maskesi onarımı:** Rocketbox `maske_bas` saç maskesinde delikler vardı (yüz yanındaki saç, tepe şeritleri); saç
+  yeniden boyanınca bu yerler özgün renkte kalıyor, kır saç alttan kahverengi görünüyordu (yapay zekâ geçişi değil, ham
+  çizim). `scripts/foto/sac_maske.py` her avatarın maskesini onarır (üst bölgede deri/ten renginde olmayan, saça bağlı
+  pikseller; delikler kapanışla dolar) -> `$FOTO/maske/<avatar>_maske_bas.png`; `kisi-hazirla.mjs` varsa onu kullanır.
