@@ -52,6 +52,39 @@ for av in avs:
     # kapanış: saçın içindeki çok koyu tel aralıkları (delikler) doldurulur
     im = Image.fromarray((yeni * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(11)).filter(ImageFilter.MinFilter(11))
     yeni |= (np.asarray(im) > 0) & ust & ~deri & ~tenli
+    # alt bölge (doku yüksekliğinin %62'sinden aşağısı): sarkan saç parçaları (örgü, arka saç) ayrı adalar olarak burada;
+    # saç renginde (üstteki saç piksellerinin dağılımı), tel dokulu (ince ölçekte parlaklık değişimi), deri olmayan, göz/ağız
+    # bloğunun (sol alt) dışındaki pikseller; küçük kırıntılar atılır
+    yy, xx = np.mgrid[0:H, 0:W] / np.array([H, W])[:, None, None]
+    hs = b[yeni & ust]
+    if len(hs) > 500 and os.environ.get('SAC_ALT', '1') == '1':
+        mu = np.median(hs, 0); sd = np.maximum(hs.std(0), 0.03)
+        d1 = np.sqrt((((b - mu) / sd) ** 2).sum(-1))
+        L8 = Image.fromarray(np.clip(lum * 255, 0, 255).astype(np.uint8))
+        o1 = np.asarray(L8.filter(ImageFilter.BoxBlur(2))).astype(np.float32)
+        o2 = np.asarray(Image.fromarray(np.clip((lum * 255) ** 2 / 255, 0, 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(2))).astype(np.float32) * 255
+        v = np.sqrt(np.maximum(o2 - o1 ** 2, 0))
+        aday2 = (yy >= 0.62) & ~(xx < 0.27) & ~deri & ~tenli & (d1 < 2.2) & (v > 6) & (lum > 0.03)
+        # ada düzeyinde karar: alt bölgedeki her doku adası (zeminle ayrılmış), pikselleri yeterince saç gibiyse
+        # ya da zaten saç sınıfındaysa bütünüyle saç (yama yama boyanmasın); deri içeren adalar (boyun) dokunulmaz
+        ada_m = (yy >= 0.62) & ~(xx < 0.27) & (lum > 0.02) & ~deri_g & ~tenli
+        ada_m = np.asarray(Image.fromarray((ada_m * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(5))) > 0
+        lab2, n2 = etiket(ada_m)
+        alt = np.zeros((H, W), bool)
+        if n2:
+            say = np.bincount(lab2.ravel(), minlength=n2 + 1)
+            sacli = np.bincount(lab2.ravel(), weights=aday2.ravel(), minlength=n2 + 1)
+            derili = np.bincount(lab2.ravel(), weights=deri.ravel(), minlength=n2 + 1)
+            ince = np.asarray(Image.fromarray((ada_m * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(31))) > 0
+            kalin = np.bincount(lab2.ravel(), weights=ince.ravel(), minlength=n2 + 1)   # ince şeritler (dikiş kenarı dolgusu) ada değil
+            dy = np.asarray(Image.fromarray((deri * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(25))) > 0
+            dyak = np.bincount(lab2.ravel(), weights=dy.ravel(), minlength=n2 + 1)   # derinin kenarını saran halka (dolgu) ada değil
+            sacV = np.bincount(lab2.ravel(), weights=sac.ravel(), minlength=n2 + 1)   # zaten saç olan (şapka vb. de olabilir) adalar olduğu gibi
+            sec = [i for i in range(1, n2 + 1) if say[i] > H * W * 0.001 and sacli[i] > 0.25 * say[i] and derili[i] < 0.05 * say[i] and sacV[i] < 0.9 * say[i] and (kalin[i] > 0.3 * say[i] or (sacV[i] > 0.2 * say[i] and sacli[i] > 0.5 * say[i]))]
+            alt = np.isin(lab2, sec)
+            alt = np.asarray(Image.fromarray((alt * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))) > 0
+            alt &= (yy >= 0.62) & ~(xx < 0.27) & ~deri & (lum > 0.015)
+        yeni |= alt
     out = mk.copy(); out[..., 1] = np.where(yeni, 255, mk[..., 1])
     Image.fromarray(out).save(os.path.join(CIK, av + '_maske_bas.png'))
     print(av, 'eklenen %.1f%%' % (100 * (yeni & ~sac).sum() / max(sac.sum(), 1)))
