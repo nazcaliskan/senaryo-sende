@@ -60,7 +60,7 @@ async function tarif(kimlik, g, ad, ten2d) {
     kimlik, ad, cins: g.cins, yas: g.yas, avatar: g.avatar, olcek: g.olcek, en: g.en, poz: g.poz, kol_l: kl, kol_r: kr,
     glb: await avatarGlb(g.avatar),
     doku: { bas: d('bas'), bas_n: d('bas_n'), govde: d('govde'), govde_n: A.normal.includes('govde') ? d('govde_n') : null, sac: A.malz.includes('sac') ? d('sac') : null,
-      maske_bas: d('maske_bas'), maske_govde: d('maske_govde'), ek: Object.fromEntries(A.ek.map(e => [e, [d(e), A.normal.includes(e) ? d(e + '_n') : null]])) },
+      maske_bas: fs.existsSync(path.join(OUT, 'maske', g.avatar + '_maske_bas.png')) ? path.join(OUT, 'maske', g.avatar + '_maske_bas.png') : d('maske_bas'),   // onarılmış saç maskesi (sac_maske.py) maske_govde: d('maske_govde'), ek: Object.fromEntries(A.ek.map(e => [e, [d(e), A.normal.includes(e) ? d(e + '_n') : null]])) },
     boya: { ten: tenCarp, sacBas: boya(g.sac, ref.sacBas || ref.sac), sac: boya(g.sac, ref.sac), ust: boya(g.ust, ref.ust), alt: boya(g.alt, ref.alt), goz: g.goz ? lin(g.goz) : null }
   };
 }

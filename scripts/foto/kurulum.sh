@@ -45,5 +45,7 @@ PY
 fi
 H="$FOTO/hdri/studio_small_09_2k.hdr"
 [ -s "$H" ] || curl -sSfo "$H" https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/studio_small_09_2k.hdr
+[ -d "$FOTO/maske" ] || { echo "[kurulum] saç maskeleri"; python3 scripts/foto/maske-bas-duzelt.py public/insan "$FOTO/maske_bas" >/dev/null
+  TABAN="$FOTO/maske_bas" python3 scripts/foto/sac_maske.py public/insan "$FOTO/maske" >/dev/null; }
 [ -s "$FOTO/liste.json" ] || { echo "[kurulum] tarifler"; node scripts/foto/kisi-hazirla.mjs "$FOTO" >/dev/null; }
 echo "[kurulum] tamam: BLENDER=$ARAC/blender/blender AI_VENV=$ARAC/ai AI_MODEL=$ARAC/modeller FOTO=$FOTO"

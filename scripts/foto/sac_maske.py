@@ -1,0 +1,57 @@
+# Baş dokusu saç maskesini (maske_bas G kanalı) onarır: Rocketbox maskesinde saç bölgesinde delikler var (yanlarda yüze
+# bitişik saç, tepe şeritleri). Üst bölgede (doku yüksekliğinin ilk %62'si) deri olmayan, zemin olmayan ve mevcut saç
+# maskesine bağlı her piksel saç sayılır. TABAN=<klasör> verilirse giriş maskesi oradaki <avatar>.png (4. turun
+# maske-bas-duzelt.py çıktısı: renk ve tel dokusuyla düzeltilmiş); bu betik onun üstüne kalan delikleri doldurur.
+#   python3 sac_maske.py <public/insan> <çıkış klasörü> [avatar ...]
+import sys, os
+import numpy as np
+from PIL import Image, ImageFilter
+KAY, CIK = sys.argv[1], sys.argv[2]; os.makedirs(CIK, exist_ok=True)
+avs = sys.argv[3:] or sorted(d for d in os.listdir(KAY) if os.path.exists(os.path.join(KAY, d, 'maske_bas.webp')))
+try:
+    from scipy import ndimage
+except ImportError:
+    ndimage = None
+def etiket(m):
+    # basit bağlı bileşen (4-komşu), scipy yoksa
+    if ndimage: return ndimage.label(m)
+    H, W = m.shape; lab = np.zeros((H, W), np.int32); n = 0
+    for y in range(H):
+        for x in range(W):
+            if m[y, x] and not lab[y, x]:
+                n += 1; st = [(y, x)]; lab[y, x] = n
+                while st:
+                    cy, cx = st.pop()
+                    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        ny, nx = cy + dy, cx + dx
+                        if 0 <= ny < H and 0 <= nx < W and m[ny, nx] and not lab[ny, nx]: lab[ny, nx] = n; st.append((ny, nx))
+    return lab, n
+for av in avs:
+    b = np.asarray(Image.open(os.path.join(KAY, av, 'bas.webp')).convert('RGB')).astype(np.float32) / 255
+    tp = os.path.join(os.environ.get('TABAN', ''), av + '.png')
+    mk = np.asarray(Image.open(tp if os.environ.get('TABAN') and os.path.exists(tp) else os.path.join(KAY, av, 'maske_bas.webp')).convert('RGB').resize((b.shape[1], b.shape[0]), Image.NEAREST)).copy()
+    H, W = mk.shape[:2]
+    deri = mk[..., 0] > 100; sac = mk[..., 1] > 100
+    lum = b @ np.array([0.2126, 0.7152, 0.0722])
+    ust = np.zeros((H, W), bool); ust[:int(H * 0.62)] = True
+    # deri kenarından 3 piksel uzak (derinin kenar dolgusu saç sayılmasın)
+    deri_g = np.asarray(Image.fromarray((deri * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7))) > 0
+    # deri renginde olan pikseller (deri kenarındaki doku dolgusu) aday değil
+    dr = b[deri].reshape(-1, 3); ort = np.median(dr, 0) if len(dr) else np.array([0.7, 0.5, 0.4])
+    tenli = np.sqrt(((b - ort) ** 2).sum(-1)) < 0.16
+    aday = ust & ~deri_g & (lum > 0.025) & ~tenli
+    if sac.sum() < 100: 
+        print(av, 'sac maskesi yok, atlandi'); continue
+    lab, n = etiket(aday | sac)
+    tut = np.unique(lab[sac & (lab > 0)])
+    yeni = np.isin(lab, tut) & ust
+    # deri kenarına kadar doldur (3 px boşluk): yeni saç komşuluğunda deri olmayan pikseller
+    yakin = np.asarray(Image.fromarray((yeni * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9))) > 0
+    yeni |= yakin & ust & ~deri & (lum > 0.025) & ~tenli
+    yeni |= sac
+    # kapanış: saçın içindeki çok koyu tel aralıkları (delikler) doldurulur
+    im = Image.fromarray((yeni * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(11)).filter(ImageFilter.MinFilter(11))
+    yeni |= (np.asarray(im) > 0) & ust & ~deri & ~tenli
+    out = mk.copy(); out[..., 1] = np.where(yeni, 255, mk[..., 1])
+    Image.fromarray(out).save(os.path.join(CIK, av + '_maske_bas.png'))
+    print(av, 'eklenen %.1f%%' % (100 * (yeni & ~sac).sum() / max(sac.sum(), 1)))
