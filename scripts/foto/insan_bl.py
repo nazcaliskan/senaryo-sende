@@ -483,7 +483,12 @@ def kollar_uygula(rig, kollar):
         if k == 'serbest':
             # dirsek bükük, el uyluğun önünde; iki yan biraz farklı (dik ve simetrik "manken" duruşu olmasın)
             fark = 0.025 if s == 'l' else -0.01
-            iki_kemik_ik(rig, s, nok(pel, sg * 0.215, 0.13 + fark, -0.09 + fark), nok(pel, sg * 0.3, -0.6, 0.3)); kol_burul(rig, s, sg * float(os.environ.get('FOTO_SB', '20')))
+            if 'kalca' in kollar.values() and os.environ.get('FOTO_DUZKOL', '1') == '1':
+                # öteki el kalçadayken bu kol neredeyse düz sarkar: bilek uyluğun yanında, dirsek gövdeye yakın ve geriye
+                # (bükük, dışa açık dirsek önden "iki el kalçada" gibi okunuyordu)
+                iki_kemik_ik(rig, s, nok(pel, sg * 0.2, 0.025, -0.16), nok(pel, sg * 0.22, -0.6, 0.35)); kol_burul(rig, s, sg * 8)
+            else:
+                iki_kemik_ik(rig, s, nok(pel, sg * 0.215, 0.13 + fark, -0.09 + fark), nok(pel, sg * 0.3, -0.6, 0.3)); kol_burul(rig, s, sg * float(os.environ.get('FOTO_SB', '20')))
             yonelt(rig, 'hand_' + s, (-sol * sg) * 0.25 + ileri * 0.25 - yuk * 1.0, 'middle_01_' + s)
             # gevşek el: FOTO_GEVSEK<1 parmakları açar (tam kıvrımda el pençe gibi okunuyordu)
             G = float(os.environ.get('FOTO_GEVSEK', '0.5'))
