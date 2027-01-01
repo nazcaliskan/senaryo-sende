@@ -96,6 +96,7 @@ CEKETLI = set('e32 e29 e03 e07 e21 e22 e23 e24 e25 e26 e27 k05 k07 k15 k21 k22 k
 CEKET[0] = K.get('avatar') in CEKETLI and not K['kimlik'].startswith('oyuncu.')
 # firar.gonul: blazer + kalça/rahat el önden "iki el kalçada" okunuyordu -> A kollar kavuşmuş
 POZ_OZEL = {'firar.gonul': ('kavus', 'kavus'), 'kurye.volkan': ('kavus', 'kavus')}   # kurye.volkan: polo, serbest kol bükük -> iki el kalçada okunuyordu
+AVATAR_KAVUS = {'k12', 'e27'}
 def kollar_ab(b):
     kl, kr = K.get('kol_l', 'serbest'), K.get('kol_r', 'serbest')
     if K['kimlik'].startswith('oyuncu.') or os.environ.get('FOTO_CESITSIZ'):
@@ -143,6 +144,10 @@ def kollar_ab(b):
     if bb == ('cep', 'telefon'): bb = ('serbest', 'telefon')
     # tek tek inceleme düzeltmeleri (genel kuralın okunmadığı karakterler)
     if K['kimlik'] in POZ_OZEL: a = POZ_OZEL[K['kimlik']]
+    # bu kıyafetlerde (k12 fermuarlı kapüşonlu, e27 gömlek-kravat) kalça+serbest kol önden "iki el kalçada" okunuyor
+    if K.get('avatar') in AVATAR_KAVUS and not K['kimlik'].startswith('oyuncu.'):
+        a = ('kavus', 'kavus')
+        if bb == a: bb = ('serbest', 'telefon')
     x = bb if b else a
     print('KOLLAR', 'B' if b else 'A', x, flush=True)
     return {'l': x[0], 'r': x[1]}
