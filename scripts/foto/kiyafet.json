@@ -1,0 +1,101 @@
+{
+ "_aciklama": "Kıyafet çeşitlemesi (aynı avatarı kullanan karakterler aynı görünmesin): kimlik -> üst/alt/iç giysi sRGB rengi (null: özgün). Maske: kiyafet_maske_<avatar>.py çıktısı. refL: özgün bölgenin doğrusal parlaklığı.",
+ "_avatar": {
+  "k22": {
+   "maske_govde": "k22_maske_govde.png",
+   "maske_ic": "k22_maske_ic.png",
+   "refL": {
+    "ust": null,
+    "alt": null,
+    "ic": 0.09621822088956833
+   }
+  }
+ },
+ "karakter": {
+  "ailegrubu.anneanne": {
+   "ust": "#1f2d4a",
+   "ic": "#1a1a1a",
+   "alt": "#4a4a4e"
+  },
+  "canta.fusun": {
+   "ust": "#a5794f",
+   "ic": "#1a1a1a",
+   "alt": "#1c2233"
+  },
+  "donusum.hayriye": {
+   "ust": "#2c4a36",
+   "ic": null,
+   "alt": "#1c2233"
+  },
+  "dukkan.sevgul": {
+   "ust": "#3a3c40",
+   "ic": "#8a8a8a",
+   "alt": "#1c2233"
+  },
+  "ekip.sukran": {
+   "ust": "#b08a2e",
+   "ic": null,
+   "alt": null
+  },
+  "evarkadasi.saniye": {
+   "ust": "#5a6a80",
+   "ic": "#8a8a8a",
+   "alt": null
+  },
+  "fal.anne": {
+   "ust": "#4a2a40",
+   "ic": "#5a2030",
+   "alt": "#4a4a4e"
+  },
+  "firar.nebahat": {
+   "ust": "#5a5a34",
+   "ic": "#5a2030",
+   "alt": "#4a4a4e"
+  },
+  "gece.nermin": {
+   "ust": "#8a7a68",
+   "ic": "#5a2030",
+   "alt": "#a89a80"
+  },
+  "ilkmaas.selma": {
+   "ust": "#1f2d4a",
+   "ic": "#8a8a8a",
+   "alt": "#a89a80"
+  },
+  "kurye.saadet": {
+   "ust": "#a5794f",
+   "ic": "#5a2030",
+   "alt": "#151515"
+  },
+  "masa.nermin": {
+   "ust": "#2c4a36",
+   "ic": "#eeeeee",
+   "alt": "#1c2233"
+  },
+  "maslak.nermin": {
+   "ust": "#3a3c40",
+   "ic": "#5a2030",
+   "alt": "#a89a80"
+  },
+  "pencere.nermin": {
+   "ust": "#b08a2e",
+   "ic": "#eeeeee",
+   "alt": "#4a4a4e"
+  },
+  "sandik.hayriye": {
+   "ust": "#4a2a40",
+   "ic": "#5a2030",
+   "alt": "#151515"
+  },
+  "vapur.fehime": {
+   "ust": "#5a5a34",
+   "ic": "#eeeeee",
+   "alt": "#4a4a4e"
+  },
+  "yali.muzeyyen": {
+   "ust": "#8a7a68",
+   "ic": "#eeeeee",
+   "alt": "#a89a80"
+  }
+ }
+}

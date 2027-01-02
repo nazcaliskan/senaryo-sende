@@ -119,6 +119,11 @@ def deri_malzeme(kisi, bas):
     else:
         renk = boya_uygula(t, renk, sm.outputs[1], Bo.get('ust'), False)
         renk = boya_uygula(t, renk, sm.outputs[2], Bo.get('alt'), False)
+        # iç giysi (balıkçı yaka vb.) ayrı maskeyle (doku.maske_ic, R kanalı) ve ayrı renkle (boya.ic): kıyafet çeşitlemesi
+        if D.get('maske_ic') and Bo.get('ic'):
+            mk2 = t('ShaderNodeTexImage', image=resim(D['maske_ic'], False)); t.bag(uv.outputs[0], mk2.inputs[0])
+            sm2 = t('ShaderNodeSeparateColor'); t.bag(mk2.outputs[0], sm2.inputs[0])
+            renk = boya_uygula(t, renk, sm2.outputs[0], Bo.get('ic'), False)
     b = t('ShaderNodeBsdfPrincipled'); t.bag(renk, b.inputs['Base Color'])
     # pürüzlülük: deride 0.42-0.5 (dokunun koyu gözenek/kırışık yerleri biraz daha mat), giyside 0.85
     bw = t('ShaderNodeRGBToBW'); t.bag(tex.outputs[0], bw.inputs[0])

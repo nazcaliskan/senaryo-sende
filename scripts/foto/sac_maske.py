@@ -26,7 +26,7 @@ def etiket(m):
                         ny, nx = cy + dy, cx + dx
                         if 0 <= ny < H and 0 <= nx < W and m[ny, nx] and not lab[ny, nx]: lab[ny, nx] = n; st.append((ny, nx))
     return lab, n
-ELLE = {'k22': [(0.12, 0.205, 0.26, 0.50), (0.80, 0.99, 0.33, 0.50)]}
+ELLE = {'k22': [(0.12, 0.205, 0.26, 0.50), (0.80, 0.99, 0.33, 0.50), (0.34, 1.0, 0.68, 1.0, 'hepsi'), (0.13, 0.34, 0.68, 0.84, 'hepsi'), (0.82, 1.0, 0.62, 0.68, 'hepsi')]}
 for av in avs:
     b = np.asarray(Image.open(os.path.join(KAY, av, 'bas.webp')).convert('RGB')).astype(np.float32) / 255
     tp = os.path.join(os.environ.get('TABAN', ''), av + '.png')
@@ -34,9 +34,11 @@ for av in avs:
     H, W = mk.shape[:2]
     # elle işaretlenen bölgeler (doku uzayı, [x0, x1, y0, y1] oran): özgün maskede yüz derisine bağlı olduğu için
     # otomatik ayrılamayan saç şeritleri (k22: kulak önü ve arkasındaki sarışın yan saç "deri" sınıfında)
-    for x0, x1, y0, y1 in ELLE.get(av, []):
+    for x0, x1, y0, y1, *tum in ELLE.get(av, []):
         kx0, kx1, ky0, ky1 = int(x0 * W), int(x1 * W), int(y0 * H), int(y1 * H)
         blok = mk[ky0:ky1, kx0:kx1]; dr = blok[..., 0] > 100
+        if tum:   # 'hepsi': bölgedeki zemin olmayan her piksel saç (alt saç adaları)
+            dr = b[ky0:ky1, kx0:kx1].mean(-1) > 0.03
         blok[..., 0] = np.where(dr, 0, blok[..., 0]); blok[..., 1] = np.where(dr, 255, blok[..., 1])
     deri = mk[..., 0] > 100; sac = mk[..., 1] > 100
     # sarışın avatarlarda saçın büyük kısmı "deri" sınıfında (yüze bağlı, ada değil): üst bölgede, yüz çekirdeği dışında,

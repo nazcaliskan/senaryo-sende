@@ -16,6 +16,7 @@ import { hikayeEsle } from '../../src/karakter2d/eslem.js';
 import { gorunum3d } from '../../src/insan/esle3d.js';
 import { AVATARLAR } from '../../src/insan/katalog3d.js';
 
+const KIYAFET = JSON.parse(fs.readFileSync(new URL('./kiyafet.json', import.meta.url), 'utf8'));
 const KOK = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const OUT = path.resolve(process.argv[2] || '/tmp/foto');
 const SUZ = process.argv.slice(3);
@@ -56,13 +57,23 @@ async function tarif(kimlik, g, ad, ten2d) {
   const boya = (h, r) => (h ? [lin(h), luma(lin(r || '#808080'))] : null);
   const tenCarp = g.ten ? lin(g.ten).map((x, i) => x / Math.max(lin(ref.ten)[i], 0.01)) : tenCarpan(ten2d, ref.ten);
   const [kl, kr] = KOLLAR[g.poz] || KOLLAR.serbest;
-  return {
+  // kıyafet çeşitlemesi (scripts/foto/kiyafet.json): onarılmış giysi maskesi ve kimliğe göre üst/alt/iç giysi rengi
+  const KY = KIYAFET.karakter[kimlik], KA = KIYAFET._avatar[g.avatar];
+  const kyMaske = a => (KA && KA[a] && fs.existsSync(path.join(OUT, 'maske', KA[a])) ? path.join(OUT, 'maske', KA[a]) : null);
+  const kyBoya = (alan, ozg) => (KY && KY[alan] ? [lin(KY[alan]), (KA.refL && KA.refL[alan]) || luma(lin(ozg || '#808080'))] : null);
+  const sonuc = {
     kimlik, ad, cins: g.cins, yas: g.yas, avatar: g.avatar, olcek: g.olcek, en: g.en, poz: g.poz, kol_l: kl, kol_r: kr,
     glb: await avatarGlb(g.avatar),
     doku: { bas: d('bas'), bas_n: d('bas_n'), govde: d('govde'), govde_n: A.normal.includes('govde') ? d('govde_n') : null, sac: A.malz.includes('sac') ? d('sac') : null,
-      maske_bas: fs.existsSync(path.join(OUT, 'maske', g.avatar + '_maske_bas.png')) ? path.join(OUT, 'maske', g.avatar + '_maske_bas.png') : d('maske_bas'),   // onarılmış saç maskesi (sac_maske.py) maske_govde: d('maske_govde'), ek: Object.fromEntries(A.ek.map(e => [e, [d(e), A.normal.includes(e) ? d(e + '_n') : null]])) },
+      maske_bas: fs.existsSync(path.join(OUT, 'maske', g.avatar + '_maske_bas.png')) ? path.join(OUT, 'maske', g.avatar + '_maske_bas.png') : d('maske_bas'), maske_govde: d('maske_govde'),   /* maske_bas: onarılmış saç maskesi (sac_maske.py) */ ek: Object.fromEntries(A.ek.map(e => [e, [d(e), A.normal.includes(e) ? d(e + '_n') : null]])) },
     boya: { ten: tenCarp, sacBas: boya(g.sac, ref.sacBas || ref.sac), sac: boya(g.sac, ref.sac), ust: boya(g.ust, ref.ust), alt: boya(g.alt, ref.alt), goz: g.goz ? lin(g.goz) : null }
   };
+  if (KY && kyMaske('maske_govde')) {
+    sonuc.doku.maske_govde = kyMaske('maske_govde'); if (kyMaske('maske_ic')) sonuc.doku.maske_ic = kyMaske('maske_ic');
+    sonuc.boya.ust = kyBoya('ust', ref.ust) || sonuc.boya.ust; sonuc.boya.alt = kyBoya('alt', ref.alt) || sonuc.boya.alt; sonuc.boya.ic = kyBoya('ic', null);
+  }
+  return sonuc;
+
 }
 
 const liste = [];
