@@ -39,6 +39,24 @@ for av in avs:
         blok = mk[ky0:ky1, kx0:kx1]; dr = blok[..., 0] > 100
         blok[..., 0] = np.where(dr, 0, blok[..., 0]); blok[..., 1] = np.where(dr, 255, blok[..., 1])
     deri = mk[..., 0] > 100; sac = mk[..., 1] > 100
+    # sarışın avatarlarda saçın büyük kısmı "deri" sınıfında (yüze bağlı, ada değil): üst bölgede, yüz çekirdeği dışında,
+    # tonu (hue) yüz derisinden belirgin sarıya kayan (+9°) ve doygun pikseller saç; aradaki açık teller kapanışla dolar
+    if os.environ.get('SAC_TON', '1') == '1':
+        bb_ = np.asarray(Image.open(os.path.join(KAY, av, 'bas.webp')).convert('RGB').resize((W, H), Image.LANCZOS)).astype(np.float32) / 255
+        yt, xt = np.mgrid[0:H, 0:W] / np.array([H, W])[:, None, None]
+        r_, g_, b_ = bb_[..., 0], bb_[..., 1], bb_[..., 2]; mx_ = bb_.max(-1); mn_ = bb_.min(-1); d_ = mx_ - mn_ + 1e-6
+        hue = np.where(mx_ == r_, ((g_ - b_) / d_) % 6, np.where(mx_ == g_, (b_ - r_) / d_ + 2, (r_ - g_) / d_ + 4)) * 60
+        sat_ = d_ / np.maximum(mx_, 1e-3)
+        dr_ = mk[..., 0] > 100
+        cek_ = ((xt - 0.5) / 0.16) ** 2 + ((yt - 0.36) / 0.15) ** 2 < 1
+        yuz = dr_ & (((xt - 0.5) / 0.1) ** 2 + ((yt - 0.36) / 0.08) ** 2 < 1)
+        if yuz.sum() > 200:
+            hd = np.median(hue[yuz])
+            bolge = dr_ & (yt < 0.6) & ~cek_
+            ton = bolge & (hue > hd + 9) & (hue < 75) & (sat_ > 0.15)
+            ton = np.asarray(Image.fromarray((ton * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(9))).astype(bool) & bolge
+            mk[..., 0] = np.where(ton, 0, mk[..., 0]); mk[..., 1] = np.where(ton, 255, mk[..., 1])
+    deri = mk[..., 0] > 100; sac = mk[..., 1] > 100
     # saç içindeki küçük "deri" adaları (sarışın saçta tel aralarının deri sınıfında kalması): yüz/boyun derisinin ana
     # parçasından kopuk, çevresi çoğunlukla saç olan küçük deri bileşenleri saç sayılır
     labd, nd = etiket(deri)
