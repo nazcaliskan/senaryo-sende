@@ -26,11 +26,18 @@ def etiket(m):
                         ny, nx = cy + dy, cx + dx
                         if 0 <= ny < H and 0 <= nx < W and m[ny, nx] and not lab[ny, nx]: lab[ny, nx] = n; st.append((ny, nx))
     return lab, n
+ELLE = {'k22': [(0.12, 0.205, 0.26, 0.50), (0.80, 0.99, 0.33, 0.50)]}
 for av in avs:
     b = np.asarray(Image.open(os.path.join(KAY, av, 'bas.webp')).convert('RGB')).astype(np.float32) / 255
     tp = os.path.join(os.environ.get('TABAN', ''), av + '.png')
     mk = np.asarray(Image.open(tp if os.environ.get('TABAN') and os.path.exists(tp) else os.path.join(KAY, av, 'maske_bas.webp')).convert('RGB').resize((b.shape[1], b.shape[0]), Image.NEAREST)).copy()
     H, W = mk.shape[:2]
+    # elle işaretlenen bölgeler (doku uzayı, [x0, x1, y0, y1] oran): özgün maskede yüz derisine bağlı olduğu için
+    # otomatik ayrılamayan saç şeritleri (k22: kulak önü ve arkasındaki sarışın yan saç "deri" sınıfında)
+    for x0, x1, y0, y1 in ELLE.get(av, []):
+        kx0, kx1, ky0, ky1 = int(x0 * W), int(x1 * W), int(y0 * H), int(y1 * H)
+        blok = mk[ky0:ky1, kx0:kx1]; dr = blok[..., 0] > 100
+        blok[..., 0] = np.where(dr, 0, blok[..., 0]); blok[..., 1] = np.where(dr, 255, blok[..., 1])
     deri = mk[..., 0] > 100; sac = mk[..., 1] > 100
     # saç içindeki küçük "deri" adaları (sarışın saçta tel aralarının deri sınıfında kalması): yüz/boyun derisinin ana
     # parçasından kopuk, çevresi çoğunlukla saç olan küçük deri bileşenleri saç sayılır
@@ -63,6 +70,19 @@ for av in avs:
     ust = np.zeros((H, W), bool); ust[:int(H * 0.62)] = True
     # deri kenarından 3 piksel uzak (derinin kenar dolgusu saç sayılmasın)
     deri_g = np.asarray(Image.fromarray((deri * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7))) > 0
+    # (deneysel, kapalı: çene altı gölgesini de saç sayıyor) saç renginde olup "deri" sınıfında kalan pikseller: üst bölgede, yüz çekirdeği
+    # dışında, rengi saç dağılımına deriden belirgin biçimde yakın olanlar saç sayılır
+    if os.environ.get('SAC_RENK', '0') == '1' and sac.sum() > 500 and deri.sum() > 500:
+        yy1, xx1 = np.mgrid[0:H, 0:W] / np.array([H, W])[:, None, None]
+        hs_ = b[sac & (yy1 < 0.62)]; ds_ = b[deri & (((xx1 - 0.5) / 0.1) ** 2 + ((yy1 - 0.36) / 0.08) ** 2 < 1)]
+        if len(hs_) > 500 and len(ds_) > 200:
+            mh, sh = np.median(hs_, 0), np.maximum(hs_.std(0), 0.03); md, sd_ = np.median(ds_, 0), np.maximum(ds_.std(0), 0.02)
+            dh = np.sqrt((((b - mh) / sh) ** 2).sum(-1)); dd = np.sqrt((((b - md) / sd_) ** 2).sum(-1))
+            cek = ((xx1 - 0.5) / 0.16) ** 2 + ((yy1 - 0.36) / 0.15) ** 2 < 1
+            rn = deri & (yy1 < 0.62) & ~cek & (dh < 1.6) & (dd > 3.5) & (dh < 0.4 * dd)
+            rn = np.asarray(Image.fromarray((rn * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(5))).astype(bool) & deri & (yy1 < 0.62) & ~cek
+            mk[..., 0] = np.where(rn, 0, mk[..., 0]); mk[..., 1] = np.where(rn, 255, mk[..., 1])
+            deri &= ~rn; sac |= rn
     # deri renginde olan pikseller (deri kenarındaki doku dolgusu) aday değil
     dr = b[deri].reshape(-1, 3); ort = np.median(dr, 0) if len(dr) else np.array([0.7, 0.5, 0.4])
     tenli = np.sqrt(((b - ort) ** 2).sum(-1)) < 0.16
